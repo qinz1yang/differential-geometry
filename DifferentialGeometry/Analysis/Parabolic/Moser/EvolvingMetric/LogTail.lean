@@ -1,6 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LogEnergy
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Tail
+module
 
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Oscillation
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Tail
+public import DifferentialGeometry.Analysis.Integration.Measure.WeightedChebyshev
+
+@[expose] public section
+
+section LogEnergy
 
 noncomputable section
 
@@ -9,11 +15,517 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+
+def evolvingLogCenterDrift
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (C H t : ℝ) : ℝ :=
+  2 * evolvingCutoffGradientError
+      (I := I) (M := M) g cutoff (fun _ _ => 1) t /
+      evolvingCutoffMass (I := I) (M := M) g cutoff t +
+    max 1 C * H ^ 2
+
+def evolvingShiftedLogCenter
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (u : ℝ → M → ℝ) (C H base t : ℝ) : ℝ :=
+  evolvingLocalizedAverage
+      (I := I) (M := M) g cutoff (fun s x => Real.log (u s x)) t +
+    ∫ s in base..t,
+      evolvingLogCenterDrift (I := I) (M := M) g cutoff C H s
+
+omit [I.Boundaryless] [CompactSpace M] in
+theorem evolvingLogCenterDrift_nonneg
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (C H t : ℝ) :
+    0 ≤ evolvingLogCenterDrift (I := I) (M := M) g cutoff C H t := by
+  exact add_nonneg
+    (div_nonneg
+      (mul_nonneg (by norm_num)
+        (evolvingCutoffGradientError_nonneg
+          (I := I) (M := M) g cutoff (fun _ _ => 1) t))
+      (evolvingCutoffMass_nonneg (I := I) (M := M) g cutoff t))
+    (mul_nonneg (zero_le_one.trans (le_max_left 1 C)) (sq_nonneg H))
+
+omit [I.Boundaryless] in
+theorem evolvingLogCenterDrift_continuous
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (C H : ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
+    (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
+      ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
+        (modelWithCornersSelf ℝ ℝ) ∞
+        (fun p : ℝ × M =>
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
+    (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
+    (hne : ∃ x, cutoff x ≠ 0) :
+    Continuous (evolvingLogCenterDrift
+      (I := I) (M := M) g cutoff C H) := by
+  have herror := evolvingCutoffGradientError_continuous
+    (I := I) (M := M) g cutoff (fun _ _ => 1) hg hgram hcutoff contMDiff_const
+  have hmass := evolvingCutoffMass_continuous
+    (I := I) (M := M) g cutoff hg hcutoff.continuous
+  have hnum : Continuous (fun t =>
+      2 * evolvingCutoffGradientError
+        (I := I) (M := M) g cutoff (fun _ _ => 1) t) :=
+    continuous_const.mul herror
+  have hratio : Continuous (fun t =>
+      2 * evolvingCutoffGradientError
+          (I := I) (M := M) g cutoff (fun _ _ => 1) t /
+        evolvingCutoffMass (I := I) (M := M) g cutoff t) :=
+    hnum.div hmass fun t =>
+      (evolvingCutoffMass_pos
+        (I := I) (M := M) g cutoff t hcutoff.continuous hne).ne'
+  change Continuous (fun t =>
+    2 * evolvingCutoffGradientError
+        (I := I) (M := M) g cutoff (fun _ _ => 1) t /
+        evolvingCutoffMass (I := I) (M := M) g cutoff t +
+      max 1 C * H ^ 2)
+  exact hratio.add continuous_const
+
+omit [I.Boundaryless] in
+theorem exists_nonnegative_evolving_log_center_drift_upper_bound
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (C H : ℝ) {a b : ℝ} (hab : a ≤ b)
+    (hg : MetricFamilyRegularAt (I := I) g)
+    (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
+      ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
+        (modelWithCornersSelf ℝ ℝ) ∞
+        (fun z : ℝ × M ↦
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+        (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
+    (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
+    (hne : ∃ x, cutoff x ≠ 0) :
+    ∃ rate : ℝ, 0 ≤ rate ∧ ∀ t ∈ Icc a b,
+      evolvingLogCenterDrift (I := I) (M := M) g cutoff C H t ≤ rate := by
+  let drift := evolvingLogCenterDrift (I := I) (M := M) g cutoff C H
+  have hdrift := evolvingLogCenterDrift_continuous
+    (I := I) (M := M) g cutoff C H hg hgram hcutoff hne
+  obtain ⟨t, ht, hmax⟩ := isCompact_Icc.exists_isMaxOn
+    (Set.nonempty_Icc.mpr hab) hdrift.continuousOn
+  refine ⟨drift t, ?_, ?_⟩
+  · exact evolvingLogCenterDrift_nonneg
+      (I := I) (M := M) g cutoff C H t
+  · intro s hs
+    exact hmax hs
+
+omit [I.Boundaryless] in
+theorem hasDerivAt_evolvingShiftedLogCenter
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (u : ℝ → M → ℝ)
+    (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
+      (modelWithCornersSelf ℝ ℝ) ∞
+      (fun p : ℝ × M => u p.1 p.2))
+    (hpos : ∀ t x, 0 < u t x)
+    (C H base t : ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
+    (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
+      ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
+        (modelWithCornersSelf ℝ ℝ) ∞
+        (fun p : ℝ × M =>
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
+    (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
+    (hne : ∃ x, cutoff x ≠ 0) :
+    HasDerivAt
+      (evolvingShiftedLogCenter
+        (I := I) (M := M) g cutoff u C H base)
+      (deriv (evolvingLocalizedAverage
+          (I := I) (M := M) g cutoff (fun s x => Real.log (u s x))) t +
+        evolvingLogCenterDrift (I := I) (M := M) g cutoff C H t) t := by
+  let logu : ℝ → M → ℝ := fun s x => Real.log (u s x)
+  let hlog := contMDiff_log_of_pos hu hpos
+  have hmass := (evolvingCutoffMass_pos
+    (I := I) (M := M) g cutoff t hcutoff.continuous hne).ne'
+  have haverage := hasDerivAt_evolvingLocalizedAverage
+    (I := I) (M := M) g cutoff logu t hg hcutoff hlog hmass
+  have haverage' : HasDerivAt
+      (evolvingLocalizedAverage (I := I) (M := M) g cutoff logu)
+      (deriv (evolvingLocalizedAverage (I := I) (M := M) g cutoff logu) t) t :=
+    haverage.differentiableAt.hasDerivAt
+  have hdrift := evolvingLogCenterDrift_continuous
+    (I := I) (M := M) g cutoff C H hg hgram hcutoff hne
+  have hprimitive : HasDerivAt
+      (fun q => ∫ s in base..q,
+        evolvingLogCenterDrift (I := I) (M := M) g cutoff C H s)
+      (evolvingLogCenterDrift (I := I) (M := M) g cutoff C H t) t :=
+    intervalIntegral.integral_hasDerivAt_right
+      (hdrift.intervalIntegrable base t)
+      hdrift.aestronglyMeasurable.stronglyMeasurableAtFilter hdrift.continuousAt
+  change HasDerivAt
+    ((evolvingLocalizedAverage (I := I) (M := M) g cutoff logu) +
+      fun q => ∫ s in base..q,
+        evolvingLogCenterDrift (I := I) (M := M) g cutoff C H s)
+    (deriv (evolvingLocalizedAverage (I := I) (M := M) g cutoff logu) t +
+      evolvingLogCenterDrift (I := I) (M := M) g cutoff C H t) t
+  exact haverage'.add hprimitive
+
+omit [I.Boundaryless] in
+theorem contDiff_evolvingShiftedLogCenter
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (u : ℝ → M → ℝ)
+    (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
+      (modelWithCornersSelf ℝ ℝ) ∞
+      (fun p : ℝ × M => u p.1 p.2))
+    (hpos : ∀ t x, 0 < u t x)
+    (C H base : ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
+    (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
+      ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
+        (modelWithCornersSelf ℝ ℝ) ∞
+        (fun p : ℝ × M =>
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
+    (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
+    (hne : ∃ x, cutoff x ≠ 0) :
+    ContDiff ℝ 1 (evolvingShiftedLogCenter
+      (I := I) (M := M) g cutoff u C H base) := by
+  let logu : ℝ → M → ℝ := fun s x => Real.log (u s x)
+  let average := evolvingLocalizedAverage
+    (I := I) (M := M) g cutoff logu
+  let mass := evolvingCutoffMass (I := I) (M := M) g cutoff
+  let trace : ℝ → M → ℝ := fun t x =>
+    (1 / 2) * traceTimeDerivMetric (I := I) g t x
+  let averageDerivativeIntegrand : ℝ → M → ℝ := fun t x =>
+    deriv (fun s => logu s x) t + trace t x * (logu t x - average t)
+  let averageDerivative : ℝ → ℝ := fun t =>
+    evolvingLocalizedIntegral
+      (I := I) (M := M) g cutoff averageDerivativeIntegrand t / mass t
+  let centerDerivative : ℝ → ℝ := fun t =>
+    averageDerivative t +
+      evolvingLogCenterDrift (I := I) (M := M) g cutoff C H t
+  let shifted := evolvingShiftedLogCenter
+    (I := I) (M := M) g cutoff u C H base
+  let hlog := contMDiff_log_of_pos hu hpos
+  let F : C^∞⟮(modelWithCornersSelf ℝ ℝ).prod I, ℝ × M; ℝ⟯ :=
+    ⟨fun p => logu p.1 p.2, hlog⟩
+  have htime : Continuous (fun p : ℝ × M =>
+      deriv (fun s => logu s p.2) p.1) := by
+    have h := (DifferentialGeometry.contMDiff_partial_deriv_fst I F).continuous
+    have heq : (fun p : ℝ × M => deriv (fun s => F (s, p.2)) p.1) =
+        (fun p : ℝ × M => deriv (fun s => logu s p.2) p.1) := by
+      funext p
+      congr 1
+    rw [← heq]
+    exact h
+  have htrace : Continuous (fun p : ℝ × M => trace p.1 p.2) := by
+    exact continuous_const.mul
+      (traceTimeDerivMetric_joint_continuous (I := I) (M := M) hg)
+  have haverage : Continuous average := by
+    exact evolvingLocalizedAverage_continuous
+      (I := I) (M := M) g cutoff logu hg hcutoff.continuous hlog.continuous hne
+  have hintegrand : Continuous (fun p : ℝ × M =>
+      averageDerivativeIntegrand p.1 p.2) := by
+    exact htime.add (htrace.mul
+      (hlog.continuous.sub (haverage.comp continuous_fst)))
+  have hnumerator : Continuous (fun t =>
+      evolvingLocalizedIntegral
+        (I := I) (M := M) g cutoff averageDerivativeIntegrand t) :=
+    evolvingLocalizedIntegral_continuous
+      (I := I) (M := M) g cutoff averageDerivativeIntegrand
+        hg hcutoff.continuous hintegrand
+  have hmass : Continuous mass :=
+    evolvingCutoffMass_continuous
+      (I := I) (M := M) g cutoff hg hcutoff.continuous
+  have haverageDerivative : Continuous averageDerivative :=
+    hnumerator.div hmass fun t =>
+      (evolvingCutoffMass_pos
+        (I := I) (M := M) g cutoff t hcutoff.continuous hne).ne'
+  have hdrift := evolvingLogCenterDrift_continuous
+    (I := I) (M := M) g cutoff C H hg hgram hcutoff hne
+  have hcenterDerivative : Continuous centerDerivative :=
+    haverageDerivative.add hdrift
+  have hshifted : ∀ t, HasDerivAt shifted (centerDerivative t) t := by
+    intro t
+    have hmass_t := (evolvingCutoffMass_pos
+      (I := I) (M := M) g cutoff t hcutoff.continuous hne).ne'
+    have haverage_eq := deriv_evolvingLocalizedAverage_eq_integral_centered
+      (I := I) (M := M) g cutoff logu t hg hcutoff hlog hmass_t
+    have hraw := hasDerivAt_evolvingShiftedLogCenter
+      (I := I) (M := M) g cutoff u hu hpos C H base t hg hgram hcutoff hne
+    convert hraw using 1
+    rw [haverage_eq]
+    rfl
+  apply contDiff_one_iff_deriv.mpr
+  constructor
+  · exact fun t => (hshifted t).differentiableAt
+  · rw [show deriv shifted = centerDerivative from funext fun t => (hshifted t).deriv]
+    exact hcenterDerivative
+
+theorem evolving_log_spatial_energy_differential_of_supersolution
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (u : ℝ → M → ℝ)
+    (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
+      (modelWithCornersSelf ℝ ℝ) ∞
+      (fun p : ℝ × M => u p.1 p.2))
+    (hpos : ∀ t x, 0 < u t x)
+    (t : ℝ)
+    (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
+    (hpde : ∀ x : M,
+      ΔG (I := I) (g t) (smoothScalarSlice (I := I) (g t) u hu t).toContMDiffMap x ≤
+        deriv (fun s => u s x) t) :
+    (1 / 2 : ℝ) * evolvingLocalizedDirichletEnergy
+        (I := I) (M := M) g cutoff (fun s x => Real.log (u s x)) t ≤
+      (∫ x, cutoff x ^ 2 * deriv (fun s => Real.log (u s x)) t
+        ∂(riemannianMeasureFamily (I := I) (M := M) g t)) +
+        2 * evolvingCutoffGradientError
+          (I := I) (M := M) g cutoff (fun _ _ => 1) t := by
+  let cutoff_t : SmoothScalar (g t) := ⟨cutoff, hcutoff⟩
+  let hlog := contMDiff_log_of_pos hu hpos
+  have hfixed := log_energy_differential_of_supersolution
+    (I := I) (M := M) (g t) cutoff_t u hu hpos t hpde
+  have hderiv := hasDerivAt_localizedIntegral
+    (I := I) (M := M) cutoff_t (fun s x => Real.log (u s x)) hlog t
+  rw [hderiv.deriv] at hfixed
+  simpa only [evolvingLocalizedDirichletEnergy, localizedDirichletEnergy,
+    evolvingCutoffGradientError, cutoffDirichletEnergy,
+    riemannianMeasureFamily_def, smoothScalarSlice_toFun_eq, cutoff_t,
+    one_pow, one_mul,
+    DifferentialGeometry.Geometry.Connection.gradient_eq_gradFun] using hfixed
+
+theorem evolving_log_average_deriv_lower_bound_of_supersolution
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (u : ℝ → M → ℝ)
+    (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
+      (modelWithCornersSelf ℝ ℝ) ∞
+      (fun p : ℝ × M => u p.1 p.2))
+    (hpos : ∀ t x, 0 < u t x)
+    (t C H : ℝ) (J : Set ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
+    (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
+    (hne : ∃ x, cutoff x ≠ 0)
+    (hP : HasEvolvingLocalizedPoincare
+      (I := I) (M := M) g cutoff cutoff C J)
+    (ht : t ∈ J)
+    (htrace : ∀ x : M,
+      |(1 / 2) * traceTimeDerivMetric (I := I) g t x| ≤ H)
+    (hpde : ∀ x : M,
+      ΔG (I := I) (g t) (smoothScalarSlice (I := I) (g t) u hu t).toContMDiffMap x ≤
+        deriv (fun s => u s x) t) :
+    ((1 / 4 : ℝ) * evolvingLocalizedDirichletEnergy
+          (I := I) (M := M) g cutoff (fun s x => Real.log (u s x)) t -
+        2 * evolvingCutoffGradientError
+          (I := I) (M := M) g cutoff (fun _ _ => 1) t) /
+        evolvingCutoffMass (I := I) (M := M) g cutoff t -
+      max 1 C * H ^ 2 ≤
+        deriv (evolvingLocalizedAverage
+          (I := I) (M := M) g cutoff (fun s x => Real.log (u s x))) t := by
+  let μ := riemannianMeasureFamily (I := I) (M := M) g t
+  let logu : ℝ → M → ℝ := fun s x => Real.log (u s x)
+  let mass := evolvingCutoffMass (I := I) (M := M) g cutoff t
+  let average := evolvingLocalizedAverage
+    (I := I) (M := M) g cutoff logu t
+  let dirichlet := evolvingLocalizedDirichletEnergy
+    (I := I) (M := M) g cutoff logu t
+  let cutoffError := evolvingCutoffGradientError
+    (I := I) (M := M) g cutoff (fun _ _ => 1) t
+  let K := max 1 C
+  let trace : M → ℝ := fun x =>
+    (1 / 2) * traceTimeDerivMetric (I := I) g t x
+  let timeIntegrand : M → ℝ := fun x =>
+    cutoff x ^ 2 * deriv (fun s => logu s x) t
+  let covarianceIntegrand : M → ℝ := fun x =>
+    cutoff x ^ 2 * trace x * (logu t x - average)
+  let hlog := contMDiff_log_of_pos hu hpos
+  let : IsFiniteMeasure μ := by
+    dsimp only [μ, riemannianMeasureFamily]
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (I := I) (M := M) (g t)
+  have hmass : 0 < mass := by
+    exact evolvingCutoffMass_pos
+      (I := I) (M := M) g cutoff t hcutoff.continuous hne
+  have hspatial :
+      (1 / 2 : ℝ) * dirichlet ≤ ∫ x, timeIntegrand x ∂μ + 2 * cutoffError := by
+    simpa only [dirichlet, timeIntegrand, cutoffError, logu, μ] using
+      evolving_log_spatial_energy_differential_of_supersolution
+        (I := I) (M := M) g cutoff u hu hpos t hcutoff hpde
+  have hcovariance :
+      -(1 / 4 : ℝ) * dirichlet - K * H ^ 2 * mass ≤
+        ∫ x, covarianceIntegrand x ∂μ := by
+    simpa only [dirichlet, K, mass, covarianceIntegrand, trace, logu, average, μ]
+      using evolving_volume_covariance_lower_bound_of_poincare
+        (I := I) (M := M) g cutoff cutoff logu t C H J hg hcutoff
+          (HasCompactSupport.of_compactSpace _) hlog hP ht htrace
+  let F : C^∞⟮(modelWithCornersSelf ℝ ℝ).prod I, ℝ × M; ℝ⟯ :=
+    ⟨fun p => logu p.1 p.2, hlog⟩
+  have htime : Continuous (fun x : M => deriv (fun s => logu s x) t) := by
+    exact ((DifferentialGeometry.contMDiff_partial_deriv_fst I F).comp
+      (contMDiff_const.prodMk contMDiff_id)).continuous
+  have htrace_cont : Continuous trace :=
+    continuous_const.mul
+      (traceTimeDerivMetric_continuous (I := I) (M := M) hg)
+  have hlog_t : Continuous (logu t) :=
+    (hlog.comp (contMDiff_const.prodMk contMDiff_id)).continuous
+  have htime_int : Integrable timeIntegrand μ := by
+    exact ((hcutoff.continuous.pow 2).mul htime).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+  have hcovariance_int : Integrable covarianceIntegrand μ := by
+    exact (((hcutoff.continuous.pow 2).mul htrace_cont).mul
+      (hlog_t.sub continuous_const)).integrable_of_hasCompactSupport
+        (HasCompactSupport.of_compactSpace _)
+  have hsum :
+      (1 / 4 : ℝ) * dirichlet - 2 * cutoffError - K * H ^ 2 * mass ≤
+        ∫ x, cutoff x ^ 2 *
+          (deriv (fun s => logu s x) t +
+            trace x * (logu t x - average)) ∂μ := by
+    calc
+      (1 / 4 : ℝ) * dirichlet - 2 * cutoffError - K * H ^ 2 * mass =
+          ((1 / 2 : ℝ) * dirichlet - 2 * cutoffError) +
+            (-(1 / 4 : ℝ) * dirichlet - K * H ^ 2 * mass) := by ring
+      _ ≤ (∫ x, timeIntegrand x ∂μ) +
+          ∫ x, covarianceIntegrand x ∂μ := by
+            exact add_le_add (by linarith) hcovariance
+      _ = ∫ x, cutoff x ^ 2 *
+          (deriv (fun s => logu s x) t +
+            trace x * (logu t x - average)) ∂μ := by
+            rw [← integral_add htime_int hcovariance_int]
+            exact integral_congr_ae (ae_of_all μ fun x => by
+              dsimp only [timeIntegrand, covarianceIntegrand]
+              ring)
+  have haverage := deriv_evolvingLocalizedAverage_eq_integral_centered
+    (I := I) (M := M) g cutoff logu t hg hcutoff hlog hmass.ne'
+  have hnormalized :
+      ((1 / 4 : ℝ) * dirichlet - 2 * cutoffError) / mass - K * H ^ 2 =
+        ((1 / 4 : ℝ) * dirichlet - 2 * cutoffError - K * H ^ 2 * mass) /
+          mass := by
+    field_simp [hmass.ne']
+  rw [hnormalized]
+  rw [haverage]
+  apply (div_le_div_iff_of_pos_right hmass).2
+  simpa only [logu, mass, average, trace, μ] using hsum
+
+theorem quarter_evolving_log_dirichlet_energy_le_shifted_center_deriv_of_supersolution
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (u : ℝ → M → ℝ)
+    (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
+      (modelWithCornersSelf ℝ ℝ) ∞
+      (fun p : ℝ × M => u p.1 p.2))
+    (hpos : ∀ t x, 0 < u t x)
+    (t C H base : ℝ) (J : Set ℝ)
+    (hg : MetricFamilyRegularAt (I := I) g)
+    (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
+      ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
+        (modelWithCornersSelf ℝ ℝ) ∞
+        (fun p : ℝ × M =>
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
+    (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
+    (hne : ∃ x, cutoff x ≠ 0)
+    (hP : HasEvolvingLocalizedPoincare
+      (I := I) (M := M) g cutoff cutoff C J)
+    (ht : t ∈ J)
+    (htrace : ∀ x : M,
+      |(1 / 2) * traceTimeDerivMetric (I := I) g t x| ≤ H)
+    (hpde : ∀ x : M,
+      ΔG (I := I) (g t) (smoothScalarSlice (I := I) (g t) u hu t).toContMDiffMap x ≤
+        deriv (fun s => u s x) t) :
+    ((1 / 4 : ℝ) * evolvingLocalizedDirichletEnergy
+        (I := I) (M := M) g cutoff (fun s x => Real.log (u s x)) t) /
+      evolvingCutoffMass (I := I) (M := M) g cutoff t ≤
+        deriv (evolvingShiftedLogCenter
+          (I := I) (M := M) g cutoff u C H base) t := by
+  have hlower := evolving_log_average_deriv_lower_bound_of_supersolution
+    (I := I) (M := M) g cutoff u hu hpos t C H J hg
+      hcutoff hne hP ht htrace hpde
+  have hshifted := hasDerivAt_evolvingShiftedLogCenter
+    (I := I) (M := M) g cutoff u hu hpos C H base t hg hgram hcutoff hne
+  rw [hshifted.deriv]
+  change _ ≤ deriv (evolvingLocalizedAverage
+      (I := I) (M := M) g cutoff (fun s x => Real.log (u s x))) t +
+    (2 * evolvingCutoffGradientError
+        (I := I) (M := M) g cutoff (fun _ _ => 1) t /
+        evolvingCutoffMass (I := I) (M := M) g cutoff t +
+      max 1 C * H ^ 2)
+  ring_nf at hlower ⊢
+  linarith
+
+theorem evolvingShiftedLogCenter_monotoneOn_of_supersolution
+    (g : ℝ → SmoothRiemannianMetric I M) (cutoff : M → ℝ)
+    (u : ℝ → M → ℝ)
+    (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
+      (modelWithCornersSelf ℝ ℝ) ∞
+      (fun p : ℝ × M => u p.1 p.2))
+    (hpos : ∀ t x, 0 < u t x)
+    (C H base : ℝ) {a b : ℝ}
+    (hg : MetricFamilyRegularAt (I := I) g)
+    (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
+      ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
+        (modelWithCornersSelf ℝ ℝ) ∞
+        (fun p : ℝ × M =>
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
+    (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
+    (hne : ∃ x, cutoff x ≠ 0)
+    (hP : HasEvolvingLocalizedPoincare
+      (I := I) (M := M) g cutoff cutoff C (Icc a b))
+    (htrace : ∀ t ∈ Icc a b, ∀ x : M,
+      |(1 / 2) * traceTimeDerivMetric (I := I) g t x| ≤ H)
+    (hpde : ∀ t ∈ Icc a b, ∀ x : M,
+      ΔG (I := I) (g t) (smoothScalarSlice (I := I) (g t) u hu t).toContMDiffMap x ≤
+        deriv (fun s => u s x) t) :
+    MonotoneOn
+      (evolvingShiftedLogCenter
+        (I := I) (M := M) g cutoff u C H base) (Icc a b) := by
+  let shifted := evolvingShiftedLogCenter
+    (I := I) (M := M) g cutoff u C H base
+  have hshifted : ∀ t, HasDerivAt shifted (deriv shifted t) t := by
+    intro t
+    exact (hasDerivAt_evolvingShiftedLogCenter
+      (I := I) (M := M) g cutoff u hu hpos C H base t hg hgram hcutoff hne)
+        |>.differentiableAt.hasDerivAt
+  apply monotoneOn_of_deriv_nonneg (convex_Icc a b)
+  · intro t _
+    exact (hshifted t).continuousAt.continuousWithinAt
+  · intro t _
+    exact (hshifted t).differentiableAt.differentiableWithinAt
+  · intro t ht
+    have ht' : t ∈ Icc a b := interior_subset ht
+    have henergy :=
+      quarter_evolving_log_dirichlet_energy_le_shifted_center_deriv_of_supersolution
+        (I := I) (M := M) g cutoff u hu hpos t C H base (Icc a b)
+          hg hgram hcutoff hne hP ht' (htrace t ht') (hpde t ht')
+    have hnonneg : 0 ≤
+        ((1 / 4 : ℝ) * evolvingLocalizedDirichletEnergy
+          (I := I) (M := M) g cutoff (fun s x => Real.log (u s x)) t) /
+          evolvingCutoffMass (I := I) (M := M) g cutoff t :=
+      div_nonneg
+        (mul_nonneg (by norm_num)
+          (evolvingLocalizedDirichletEnergy_nonneg
+            (I := I) (M := M) g cutoff (fun s x => Real.log (u s x)) t))
+        (evolvingCutoffMass_nonneg (I := I) (M := M) g cutoff t)
+    exact hnonneg.trans (by simpa only [shifted] using henergy)
+
+end DifferentialGeometry.Analysis.Parabolic.Moser
+
+end
+
+end LogEnergy
+
+section LogTail
+
+noncomputable section
+
+open Bundle Manifold MeasureTheory Set
+open scoped ContDiff Manifold Topology
+
+namespace DifferentialGeometry.Analysis.Parabolic.Moser
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Parabolic.Energy
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -132,7 +644,7 @@ theorem evolvingLocalizedSuperlevelMass_le_evolvingCutoffMass
   let μ := riemannianMeasureFamily (I := I) (M := M) g t
   let : IsFiniteMeasure μ := by
     dsimp only [μ, riemannianMeasureFamily_def]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (g t)
   have hweight_int : Integrable (fun x : M => cutoff x ^ 2) μ :=
     (hcutoff.pow 2).integrable_of_hasCompactSupport
@@ -154,7 +666,7 @@ theorem evolvingLocalizedSublevelMass_le_evolvingCutoffMass
   let μ := riemannianMeasureFamily (I := I) (M := M) g t
   let : IsFiniteMeasure μ := by
     dsimp only [μ, riemannianMeasureFamily_def]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (g t)
   have hweight_int : Integrable (fun x : M => cutoff x ^ 2) μ :=
     (hcutoff.pow 2).integrable_of_hasCompactSupport
@@ -177,7 +689,7 @@ theorem evolvingLocalizedSuperlevelMass_antitone
   let μ := riemannianMeasureFamily (I := I) (M := M) g t
   let : IsFiniteMeasure μ := by
     dsimp only [μ, riemannianMeasureFamily_def]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (g t)
   have hweight_int : Integrable (fun x : M => cutoff x ^ 2) μ :=
     (hcutoff.pow 2).integrable_of_hasCompactSupport
@@ -198,7 +710,7 @@ theorem evolvingLocalizedSublevelMass_mono
   let μ := riemannianMeasureFamily (I := I) (M := M) g t
   let : IsFiniteMeasure μ := by
     dsimp only [μ, riemannianMeasureFamily_def]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) (g t)
   have hweight_int : Integrable (fun x : M => cutoff x ^ 2) μ :=
     (hcutoff.pow 2).integrable_of_hasCompactSupport
@@ -214,8 +726,8 @@ theorem intervalIntegrable_evolvingLocalizedSuperlevelMass
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    (level : ℝ → ℝ) (hlevel : Continuous level) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (level : ℝ → ℝ) (hlevel : Continuous level)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (a b : ℝ) :
     IntervalIntegrable
@@ -232,8 +744,8 @@ theorem intervalIntegrable_evolvingLocalizedSublevelMass
     (hu : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
-    (level : ℝ → ℝ) (hlevel : Continuous level) {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (level : ℝ → ℝ) (hlevel : Continuous level)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hcutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ cutoff)
     (a b : ℝ) :
     IntervalIntegrable
@@ -281,14 +793,27 @@ theorem evolving_superlevel_chebyshev_of_center
         (I := I) (M := M) g cutoff u t level ≤
       evolvingLocalizedL2Deviation
         (I := I) (M := M) g cutoff u center t := by
-  let cutoff_t : SmoothScalar (g t) := ⟨cutoff, hcutoff⟩
-  let u_t : SmoothScalar (g t) :=
-    ⟨u t, hu.comp (contMDiff_const.prodMk contMDiff_id)⟩
-  have h := localized_superlevel_chebyshev_of_center
-    (I := I) (M := M) cutoff_t u_t center hr hlevel
-  simpa only [evolvingLocalizedSuperlevelMass, localizedSuperlevelMass,
-    evolvingLocalizedL2Deviation, localizedL2Deviation,
-    riemannianMeasureFamily_def, cutoff_t, u_t] using h
+  let μ := riemannianMeasureFamily (I := I) (M := M) g t
+  let : IsFiniteMeasure μ := by
+    dsimp only [μ, riemannianMeasureFamily]
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (I := I) (M := M) (g t)
+  have h := MeasureTheory.sq_mul_measure_superlevel_mul_le_integral
+    (mu := μ) (w := fun x : M => cutoff x ^ 2) (u := fun x : M => u t x)
+      (c := center) (r := r) (level := level) hr
+      (hcutoff.continuous.pow 2).measurable
+      (fun x => sq_nonneg (cutoff x)) hlevel
+      (hu.continuous.comp (continuous_const.prodMk continuous_id)).measurable
+      (by
+        have hu_t : Continuous (fun x : M => u t x) :=
+          hu.continuous.comp (continuous_const.prodMk continuous_id)
+        have hcont : Continuous
+            (fun x : M => cutoff x ^ 2 * (u t x - center) ^ 2) :=
+          (hcutoff.continuous.pow 2).mul ((hu_t.sub continuous_const).pow 2)
+        exact hcont.integrable_of_hasCompactSupport
+          (HasCompactSupport.of_compactSpace _))
+  simpa only [evolvingLocalizedSuperlevelMass, evolvingLocalizedL2Deviation,
+    riemannianMeasureFamily_def, μ] using h
 
 omit [I.Boundaryless] in
 theorem evolving_sublevel_chebyshev_of_center
@@ -304,14 +829,40 @@ theorem evolving_sublevel_chebyshev_of_center
         (I := I) (M := M) g cutoff u t level ≤
       evolvingLocalizedL2Deviation
         (I := I) (M := M) g cutoff u center t := by
-  let cutoff_t : SmoothScalar (g t) := ⟨cutoff, hcutoff⟩
-  let u_t : SmoothScalar (g t) :=
-    ⟨u t, hu.comp (contMDiff_const.prodMk contMDiff_id)⟩
-  have h := localized_sublevel_chebyshev_of_center
-    (I := I) (M := M) cutoff_t u_t center hr hlevel
-  simpa only [evolvingLocalizedSublevelMass, localizedSublevelMass,
-    evolvingLocalizedL2Deviation, localizedL2Deviation,
-    riemannianMeasureFamily_def, cutoff_t, u_t] using h
+  let μ := riemannianMeasureFamily (I := I) (M := M) g t
+  let : IsFiniteMeasure μ := by
+    dsimp only [μ, riemannianMeasureFamily]
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (I := I) (M := M) (g t)
+  have h := MeasureTheory.sq_mul_measure_superlevel_mul_le_integral
+    (mu := μ) (w := fun x : M => cutoff x ^ 2)
+      (u := fun x : M => -u t x) (c := -center) (r := r)
+      (level := -level) hr
+      (hcutoff.continuous.pow 2).measurable
+      (fun x => sq_nonneg (cutoff x)) (by linarith)
+      (hu.continuous.comp (continuous_const.prodMk continuous_id)).neg.measurable
+      (by
+        have hu_t : Continuous (fun x : M => u t x) :=
+          hu.continuous.comp (continuous_const.prodMk continuous_id)
+        have hcont : Continuous
+            (fun x : M => cutoff x ^ 2 * (u t x - center) ^ 2) :=
+          (hcutoff.continuous.pow 2).mul ((hu_t.sub continuous_const).pow 2)
+        have hcont_neg : Continuous
+            (fun x : M => cutoff x ^ 2 * (-u t x - -center) ^ 2) := by
+          convert hcont using 1
+          ext x
+          ring
+        exact hcont_neg.integrable_of_hasCompactSupport
+          (HasCompactSupport.of_compactSpace _))
+  have hintegral :
+      (∫ x, cutoff x ^ 2 * (-u t x - -center) ^ 2 ∂μ) =
+        ∫ x, cutoff x ^ 2 * (u t x - center) ^ 2 ∂μ := by
+    apply integral_congr_ae
+    filter_upwards with x
+    ring
+  rw [hintegral] at h
+  simpa only [evolvingLocalizedSublevelMass, evolvingLocalizedL2Deviation,
+    riemannianMeasureFamily_def, μ, neg_lt_neg_iff] using h
 
 omit [I.Boundaryless] in
 theorem evolving_superlevel_tail_of_poincareAtAverage
@@ -381,14 +932,14 @@ theorem early_evolving_log_superlevel_tail_with_center_gap_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H base : ℝ) {a τ s t₀ r : ℝ}
+    (Ccenter Ctail H base : ℝ) {a τ s r : ℝ}
     (haτ : a ≤ τ) (hs : s ∈ Icc a τ) (hr : 0 ≤ r)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hdeviationCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ deviationCutoff)
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ averagingCutoff)
@@ -452,14 +1003,14 @@ theorem late_evolving_log_sublevel_tail_with_center_gap_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H base : ℝ) {τ b s t₀ r : ℝ}
+    (Ccenter Ctail H base : ℝ) {τ b s r : ℝ}
     (hτb : τ ≤ b) (hs : s ∈ Icc τ b) (hr : 0 ≤ r)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hdeviationCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ deviationCutoff)
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ averagingCutoff)
@@ -523,14 +1074,14 @@ theorem integrated_early_evolving_log_superlevel_tail_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H base W : ℝ) {a τ t₀ r : ℝ}
+    (Ccenter Ctail H base W : ℝ) {a τ r : ℝ}
     (haτ : a ≤ τ) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hdeviationCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ deviationCutoff)
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ averagingCutoff)
@@ -651,14 +1202,14 @@ theorem integrated_late_evolving_log_sublevel_tail_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H base W : ℝ) {τ b t₀ r : ℝ}
+    (Ccenter Ctail H base W : ℝ) {τ b r : ℝ}
     (hτb : τ ≤ b) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hdeviationCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ deviationCutoff)
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ averagingCutoff)
@@ -779,14 +1330,14 @@ theorem integrated_early_centered_evolving_log_superlevel_tail_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H W Wdeviation : ℝ) {a τ t₀ r : ℝ}
+    (Ccenter Ctail H W Wdeviation : ℝ) {a τ r : ℝ}
     (haτ : a ≤ τ) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hdeviationCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ deviationCutoff)
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ averagingCutoff)
@@ -818,18 +1369,20 @@ theorem integrated_early_centered_evolving_log_superlevel_tail_of_supersolution
             ((τ - a) * Wdeviation))
           (8 * Ctail * W) / r := by
   let logu : ℝ → M → ℝ := fun q x => Real.log (u q x)
-  let drift := evolvingLogCenterDrift
+  let drift : ℝ → ℝ := evolvingLogCenterDrift
     (I := I) (M := M) g averagingCutoff Ccenter H
-  let D := ∫ q in a..τ, drift q
-  let Z := (τ - a) * Wdeviation
-  let K := 4 * Ctail * W
-  let center := evolvingLocalizedAverage
+  let D : ℝ := ∫ q in a..τ, drift q
+  let Z : ℝ := (τ - a) * Wdeviation
+  let K : ℝ := 4 * Ctail * W
+  let center : ℝ := evolvingLocalizedAverage
     (I := I) (M := M) g averagingCutoff logu τ
   let tailMass : ℝ → ℝ := fun s =>
     evolvingLocalizedSuperlevelMass
       (I := I) (M := M) g deviationCutoff logu s (center + r)
-  have hlog := contMDiff_log_of_pos hu hpos
-  have hdrift := evolvingLogCenterDrift_continuous
+  have hlog : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
+      (modelWithCornersSelf ℝ ℝ) ∞ (fun p : ℝ × M => logu p.1 p.2) :=
+    contMDiff_log_of_pos hu hpos
+  have hdrift : Continuous drift := evolvingLogCenterDrift_continuous
     (I := I) (M := M) g averagingCutoff Ccenter H hg hgram
       haveragingCutoff hne
   have hdrift_nonneg : ∀ q, 0 ≤ drift q := fun q =>
@@ -855,7 +1408,9 @@ theorem integrated_early_centered_evolving_log_superlevel_tail_of_supersolution
   have hsmall : (∫ s in a..τ, tailMass s) ≤ Z := by
     have hconst_int : IntervalIntegrable
         (fun _ : ℝ => Wdeviation) volume a τ := intervalIntegrable_const
-    have hmono := intervalIntegral.integral_mono_on haτ htail_int hconst_int
+    have hmono : (∫ s in a..τ, tailMass s) ≤
+        ∫ _ in a..τ, Wdeviation :=
+      intervalIntegral.integral_mono_on haτ htail_int hconst_int
       (fun s hs =>
         (evolvingLocalizedSuperlevelMass_le_evolvingCutoffMass
           (I := I) (M := M) g deviationCutoff logu s (center + r)
@@ -872,7 +1427,7 @@ theorem integrated_early_centered_evolving_log_superlevel_tail_of_supersolution
       add_zero, center, logu]
   have hlarge : D < r → (∫ s in a..τ, tailMass s) ≤ K / (r - D) := by
     intro hDr
-    let q := r - D
+    let q : ℝ := r - D
     let shiftedLevel : ℝ → ℝ := fun s =>
       evolvingShiftedLogCenter
           (I := I) (M := M) g averagingCutoff u Ccenter H τ τ -
@@ -892,16 +1447,23 @@ theorem integrated_early_centered_evolving_log_superlevel_tail_of_supersolution
             hlevel_cont hg hdeviationCutoff a τ
     have hlevel : ∀ s ∈ Icc a τ, shiftedLevel s ≤ center + r := by
       intro s hs
-      have hsaccum := haccum s hs
-      dsimp only [shiftedLevel, q]
+      change evolvingShiftedLogCenter
+          (I := I) (M := M) g averagingCutoff u Ccenter H τ τ -
+        (∫ z in τ..s, drift z) + (r - D) ≤ center + r
       rw [hcenter]
-      linarith
+      calc
+        center - (∫ z in τ..s, drift z) + (r - D) ≤
+            center + D + (r - D) :=
+          add_le_add (add_le_add (le_refl center) (haccum s hs))
+            (le_refl (r - D))
+        _ = center + r := by
+          rw [add_assoc, ← add_sub_assoc D r D, add_sub_cancel_left]
     have hmono : (∫ s in a..τ, tailMass s) ≤ ∫ s in a..τ, shiftedMass s := by
       exact intervalIntegral.integral_mono_on haτ htail_int hshifted_int
         (fun s hs => evolvingLocalizedSuperlevelMass_antitone
           (I := I) (M := M) g deviationCutoff logu s
             hdeviationCutoff.continuous (hlevel s hs))
-    have hbound :=
+    have hbound : (∫ s in a..τ, shiftedMass s) ≤ K / q :=
       integrated_early_evolving_log_superlevel_tail_of_supersolution
         (I := I) (M := M) g deviationCutoff averagingCutoff u hu hpos
           Ccenter Ctail H τ W haτ hq hCtail hg hgram hdeviationCutoff
@@ -910,10 +1472,11 @@ theorem integrated_early_centered_evolving_log_superlevel_tail_of_supersolution
       (∫ s in a..τ, tailMass s) ≤ ∫ s in a..τ, shiftedMass s := hmono
       _ ≤ K / (r - D) := by
         simpa only [shiftedMass, shiftedLevel, drift, logu, q, K] using hbound
-  have hresult := recentered_tail_le hZ hK hr hsmall hlarge
+  have hresult : (∫ s in a..τ, tailMass s) ≤
+      max (2 * D * Z) (2 * K) / r :=
+    recentered_tail_le hZ hK hr hsmall hlarge
   have hK_eq : 2 * K = 8 * Ctail * W := by
-    dsimp only [K]
-    ring
+    norm_num only [K, ← mul_assoc]
   rw [hK_eq] at hresult
   simpa only [tailMass, center, logu, D, Z, drift] using hresult
 
@@ -925,14 +1488,14 @@ theorem integrated_late_centered_evolving_log_sublevel_tail_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H W Wdeviation : ℝ) {τ b t₀ r : ℝ}
+    (Ccenter Ctail H W Wdeviation : ℝ) {τ b r : ℝ}
     (hτb : τ ≤ b) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hdeviationCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ deviationCutoff)
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ averagingCutoff)
@@ -1070,14 +1633,14 @@ theorem integrated_early_evolving_log_superlevel_tail_of_exponentialTimeRescale_
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M ↦ u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H W rate : ℝ) {a τ t₀ r : ℝ}
+    (Ccenter Ctail H W rate : ℝ) {a τ r : ℝ}
     (haτ : a ≤ τ) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hdeviationCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ deviationCutoff)
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ averagingCutoff)
@@ -1182,14 +1745,14 @@ theorem integrated_late_evolving_log_sublevel_tail_of_exponentialTimeRescale_of_
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M ↦ u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    (Ccenter Ctail H W rate : ℝ) {τ b t₀ r : ℝ}
+    (Ccenter Ctail H W rate : ℝ) {τ b r : ℝ}
     (hτb : τ ≤ b) (hr : 0 < r) (hCtail : 0 ≤ Ctail)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hdeviationCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ deviationCutoff)
     (haveragingCutoff : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ averagingCutoff)
@@ -1286,5 +1849,9 @@ theorem integrated_late_evolving_log_sublevel_tail_of_exponentialTimeRescale_of_
       evolvingShiftedLogCenter, intervalIntegral.integral_same, add_zero] using htail)
 
 end DifferentialGeometry.Analysis.Parabolic.Moser
+
+end
+
+end LogTail
 
 end

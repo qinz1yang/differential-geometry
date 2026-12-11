@@ -1,27 +1,20 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
+module
 
-/-!
-# Almost-lower curvature bounds pass to `C²`-close coefficient fields (general level `κ`)
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
 
-Lane CM-A (CM5.a). `eventually_coefficientRm04_lower` (B7) transfers the bound `Rm ≥ 0` of a
-limit coefficient field to `Rm ≥ -δ · Gram` for the approximating fields. Here the limit bound is
-`Rm ≥ κ · Gram` for an arbitrary real `κ`, and the transferred bound is `Rm ≥ (κ - δ) · Gram`.
-The Gram term `c(v,v) c(w,w) - c(v,w)²` converges uniformly on `L` times unit balls
-(`tendstoUniformlyOn_coefficientGramDet`), which absorbs the change of the Gram factor.
--/
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Topology
 open scoped ContDiff
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn tendstoUniformlyOn_of_cPConvergence)
-namespace DifferentialGeometry.Analysis
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn tendstoUniformlyOn_of_cPConvergence)
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {U L : Set E} {c : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {c₀ : E → E →L[ℝ] E →L[ℝ] ℝ}
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- The Gram determinant `B(v,v) B(w,w) - B(v,w)²` of a bilinear form. -/
 private theorem continuous_gramDet [NormedSpace ℝ E] :
     Continuous fun P : (E →L[ℝ] E →L[ℝ] ℝ) × E × E =>
       P.1 P.2.1 P.2.1 * P.1 P.2.2 P.2.2 - (P.1 P.2.1 P.2.2) ^ 2 := by
@@ -33,8 +26,6 @@ private theorem continuous_gramDet [NormedSpace ℝ E] :
   exact ((h2 _ _ (by fun_prop) (by fun_prop)).mul (h2 _ _ (by fun_prop) (by fun_prop))).sub
     ((h2 _ _ (by fun_prop) (by fun_prop)).pow 2)
 
-/-- Uniform convergence of the Gram determinants on `L` times unit balls, from uniform convergence
-of the coefficient fields on the compact set `L` where the limit is continuous. -/
 theorem tendstoUniformlyOn_coefficientGramDet (hL : IsCompact L) (hc₀ : ContinuousOn c₀ L)
     (hconv : TendstoUniformlyOn c c₀ atTop L) :
     TendstoUniformlyOn (fun k (q : E × E × E) =>
@@ -47,7 +38,7 @@ theorem tendstoUniformlyOn_coefficientGramDet (hL : IsCompact L) (hc₀ : Contin
     fun P => P.1 P.2.1 P.2.1 * P.1 P.2.2 P.2.2 - (P.1 P.2.1 P.2.2) ^ 2
   have hD : IsCompact D := hL.prod ((isCompact_closedBall _ _).prod (isCompact_closedBall _ _))
   have hG₀ : ContinuousOn G₀ D :=
-    (hc₀.comp continuousOn_fst fun q hq => hq.1).prodMk continuousOn_snd
+    (hc₀.comp continuousOn_fst fun q hq => by exact hq.1).prodMk continuousOn_snd
   have hK : IsCompact (G₀ '' D) := hD.image_of_continuousOn hG₀
   have hΦ : ∀ P ∈ G₀ '' D, ContinuousAt Φ P := fun P _ => continuous_gramDet.continuousAt
   refine Metric.tendstoUniformlyOn_iff.mpr fun ε hε => ?_
@@ -64,26 +55,23 @@ theorem tendstoUniformlyOn_coefficientGramDet (hL : IsCompact L) (hc₀ : Contin
 
 private theorem lower_transfer_level {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hb : ContDiffAt ℝ 2 b x)
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b x)) {μ : ℝ}
-    {V W : E} (h : μ * (b x V V * b x W W - (b x V W) ^ 2) ≤ coefficientRm04 b x V W W V)
+    {V W : E} (h : μ * (b x V V * b x W W - (b x V W) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x V W W V)
     {v w : E} (α β γ η : ℝ) (hv : α • V + β • W = v) (hw : γ • V + η • W = w) :
-    μ * (b x v v * b x w w - (b x v w) ^ 2) ≤ coefficientRm04 b x v w w v := by
+    μ * (b x v v * b x w w - (b x v w) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x v w w v := by
   subst hv hw
   rw [bilin_gram_change_of_basis hsymm.self_of_nhds,
     coefficientRm04_change_of_basis hb hsymm hco, mul_left_comm]
   exact mul_le_mul_of_nonneg_left h (sq_nonneg _)
 
-/-- **Almost-lower curvature bound at level `κ`.** If the limit coefficient field satisfies
-`Rm ≥ κ · Gram` on the compact set `L`, then for every `δ > 0` the approximating fields eventually
-satisfy `Rm ≥ (κ - δ) · Gram` on `L`. -/
 theorem eventually_coefficientRm04_lower_of_level (hU : IsOpen U) (hL : IsCompact L)
     (hLU : L ⊆ U) (hc : ∀ k, ContDiffOn ℝ 2 (c k) U) (hc₀ : ContDiffOn ℝ 2 c₀ U)
     (hsymm : ∀ k, ∀ y ∈ U, ∀ v w : E, c k y v w = c k y w v)
     (hpos : ∀ y ∈ U, ∀ v : E, v ≠ 0 → 0 < c₀ y v v) (hconv : MapCPConvergenceOn L 2 c c₀)
     {κ : ℝ}
     (hlow : ∀ y ∈ L, ∀ v w : E,
-      κ * (c₀ y v v * c₀ y w w - (c₀ y v w) ^ 2) ≤ coefficientRm04 c₀ y v w w v) :
+      κ * (c₀ y v v * c₀ y w w - (c₀ y v w) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c₀ y v w w v) :
     ∀ δ : ℝ, 0 < δ → ∀ᶠ k in atTop, ∀ y ∈ L, ∀ v w : E,
-      (κ - δ) * (c k y v v * c k y w w - (c k y v w) ^ 2) ≤ coefficientRm04 (c k) y v w w v := by
+      (κ - δ) * (c k y v v * c k y w w - (c k y v w) ^ 2) ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y v w w v := by
   intro δ hδ
   obtain ⟨lam, hlam, -, hco⟩ := exists_eventually_coercive hL hLU hc₀ hconv hpos
   have hR := Metric.tendstoUniformlyOn_iff.mp
@@ -98,17 +86,17 @@ theorem eventually_coefficientRm04_lower_of_level (hU : IsOpen U) (hL : IsCompac
   have hb : ContDiffAt ℝ 2 (c k) y := (hc k).contDiffAt hyU
   have hs : ∀ᶠ z in 𝓝 y, ∀ u t : E, c k z u t = c k z t u :=
     Filter.eventually_of_mem hyU fun z hz => hsymm k z hz
-  have hcoer : IsCoercive (c k y) := ⟨lam, hlam, fun u => by linarith [hk1 y hy u]⟩
+  have hcoer : IsCoercive (c k y) := ⟨lam, hlam, fun u => by linarith only [hk1 y hy u]⟩
   have hdeg : ∀ V : E, (κ - δ) * (c k y V V * c k y V V - (c k y V V) ^ 2) ≤
-      coefficientRm04 (c k) y V V V V := by
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y V V V V := by
     intro V
     have h := coefficientRm04_swap_left (c k) y V V V V
     have h0 : c k y V V * c k y V V - (c k y V V) ^ 2 = 0 := by ring
     rw [h0, mul_zero]
-    linarith
+    linarith only [h]
   have horth : ∀ V W : E, ‖V‖ = 1 → ‖W‖ = 1 → inner ℝ V W = 0 →
       (κ - δ) * (c k y V V * c k y W W - (c k y V W) ^ 2) ≤
-        coefficientRm04 (c k) y V W W V := by
+        DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (c k) y V W W V := by
     intro V W hV hW hVW
     have hWV : c k y W V = c k y V W := hsymm k y (hLU hy) W V
     have ha := hk1 y hy V
@@ -126,9 +114,9 @@ theorem eventually_coefficientRm04_lower_of_level (hU : IsOpen U) (hL : IsCompac
     have hapos : 0 < c k y V V := lt_of_lt_of_le hlam ha
     have hX : lam * c k y V V ≤ c k y V V * c k y W W - (c k y V W) ^ 2 := by
       refine le_of_mul_le_mul_left ?_ hapos
-      nlinarith [mul_nonneg hlam.le (sq_nonneg (c k y V W))]
+      nlinarith only [hq, mul_nonneg hlam.le (sq_nonneg (c k y V W))]
     have hGk : lam ^ 2 ≤ c k y V V * c k y W W - (c k y V W) ^ 2 := by
-      nlinarith [mul_le_mul_of_nonneg_left ha hlam.le]
+      nlinarith only [hX, mul_le_mul_of_nonneg_left ha hlam.le]
     have hVb : V ∈ Metric.closedBall (0 : E) 1 := mem_closedBall_zero_iff.2 hV.le
     have hWb : W ∈ Metric.closedBall (0 : E) 1 := mem_closedBall_zero_iff.2 hW.le
     have h1 := hk2 (y, V, W, W, V) ⟨hy, hVb, hWb, hWb, hVb⟩
@@ -145,9 +133,9 @@ theorem eventually_coefficientRm04_lower_of_level (hU : IsOpen U) (hL : IsCompac
         exact mul_le_mul_of_nonneg_left h3.le (abs_nonneg κ)
       have hfrac : |κ| * (δ * lam ^ 2 / (2 * (|κ| + 1))) ≤ δ * lam ^ 2 / 2 := by
         rw [mul_div_assoc', div_le_div_iff₀ (by positivity) (by positivity)]
-        nlinarith [abs_nonneg κ, mul_pos hδ (pow_pos hlam 2)]
-      linarith [neg_abs_le (κ * G₀ - κ * Gk)]
-    nlinarith [mul_le_mul_of_nonneg_left hGk hδ.le]
+        nlinarith only [abs_nonneg κ, mul_pos hδ (pow_pos hlam 2)]
+      linarith only [habs, hfrac, neg_abs_le (κ * G₀ - κ * Gk)]
+    nlinarith only [h0, h2, hκG, mul_le_mul_of_nonneg_left hGk hδ.le]
   by_cases hv0 : v = 0
   · exact lower_transfer_level hb hs hcoer (hdeg w) 0 0 1 0 (by simp [hv0]) (by simp)
   · have hnv : ‖v‖ ≠ 0 := norm_ne_zero_iff.2 hv0
@@ -171,4 +159,4 @@ theorem eventually_coefficientRm04_lower_of_level (hU : IsOpen U) (hL : IsCompac
         (by rw [zero_smul, add_zero, hVdef, smul_inv_smul₀ hnv]) ?_
       rw [hWdef, smul_inv_smul₀ hnw, hw'def, add_sub_cancel]
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet

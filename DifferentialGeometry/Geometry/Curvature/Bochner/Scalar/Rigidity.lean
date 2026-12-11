@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Identity
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,14 +23,14 @@ theorem covariantDerivative_gradFun_eq_zero_of_laplacian_normGradSqFun_nonpos
     (hnorm : ΔG g ⟨normGradSqFun g f, normGradSqFun_contMDiff g hf⟩ x ≤ 0)
     (hRic : 0 ≤ ricciTensor g x (gradFun g f x) (gradFun g f x))
     (hlap : 0 ≤ g.inner x (gradFun g f x) (gradFun g (ΔG g ⟨f, hf⟩) x)) :
-    (LeviCivita g).toFun (fun y => gradFun g f y) x = 0 := by
+    (leviCivitaConnection g).toFun (fun y => gradFun g f y) x = 0 := by
   by_cases hd : Module.finrank ℝ E = 0
   · let : Subsingleton E := Module.finrank_zero_iff.mp hd
     ext v
     exact @Subsingleton.elim E _ _ _
   · let : NeZero (Module.finrank ℝ E) := ⟨hd⟩
     apply (frobeniusSqGradVector_eq_zero_iff g (fun y => gradFun g f y) x).mp
-    have hbochner := bochner_pointwise_grad_normSq_of_boundaryless g hf x
+    have hbochner := bochner_identity g hf x
     have hnonneg := frobeniusSq_grad_vector_nonneg g (fun y => gradFun g f y) x
     linarith
 
@@ -36,7 +40,7 @@ theorem covariantDerivative_gradFun_eq_zero_of_harmonic_of_locally_constant_norm
     (hnorm : normGradSqFun g f =ᶠ[𝓝 x] fun _ => c)
     (hlap : ΔG g ⟨f, hf⟩ =ᶠ[𝓝 x] fun _ => 0)
     (hRic : 0 ≤ ricciTensor g x (gradFun g f x) (gradFun g f x)) :
-    (LeviCivita g).toFun (fun y => gradFun g f y) x = 0 := by
+    (leviCivitaConnection g).toFun (fun y => gradFun g f y) x = 0 := by
   apply covariantDerivative_gradFun_eq_zero_of_laplacian_normGradSqFun_nonpos g hf x
   · have heq := Δ_g_congr_of_eventuallyEq g (normGradSqFun_contMDiff g hf)
       contMDiff_const hnorm

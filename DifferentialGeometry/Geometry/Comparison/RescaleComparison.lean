@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.AngleShortening
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Geometry.Comparison.AngleShortening
+
+public section
 
 set_option autoImplicit false
 
-open Set Metric Real
+open Set Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem fourPointComparison_rescale_sqrt_iff
     {X : Type*} [m : MetricSpace X] {κ : ℝ} (hκ : 0 < κ) (Ω : Set X) :
@@ -31,4 +35,4 @@ theorem local_fourPointComparison_rescale_sqrt_iff
   · rintro ⟨Ω, hΩ, hcomp, hp⟩
     exact ⟨Ω, hΩ, (fourPointComparison_rescale_sqrt_iff hκ Ω).mpr hcomp, hp⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

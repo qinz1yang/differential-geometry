@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedBallStraightening
+module
+
+public import DifferentialGeometry.Topology.Manifold.EmbeddedBallStraightening
+
+public section
 
 noncomputable section
 open Set Metric Manifold

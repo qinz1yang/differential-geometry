@@ -1,5 +1,17 @@
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set
@@ -21,7 +33,6 @@ def interiorChartedSpace : ChartedSpace E M where
     (mem_interiorChart_source_iff I n x).mpr BoundarylessManifold.isInteriorPoint
   chart_mem_atlas x := ⟨x, rfl⟩
 
-
 theorem extChartAt_interiorAtlas_apply (x y : M) :
     let _ := interiorChartedSpace I n (M := M)
     extChartAt 𝓘(𝕜, E) x y = extChartAt I x y := rfl
@@ -41,7 +52,6 @@ theorem interiorIsManifold :
   convert! contMDiffOn_iff_contDiffOn.mp
     ((interiorChart I n x).symm.trans (interiorChart I n y)).contMDiffOn
 
-
 theorem contMDiff_interiorAtlas_id :
     let _ := interiorChartedSpace I n (M := M)
     ContMDiff 𝓘(𝕜, E) I n (id : M → M) := by
@@ -58,7 +68,6 @@ theorem contMDiff_interiorAtlas_id :
   change ContMDiffAt 𝓘(𝕜, E) I n (fun y => (extChartAt I x).symm y)
     (extChartAt I x x)
   exact h
-
 
 theorem contMDiff_id_interiorAtlas :
     let _ := interiorChartedSpace I n (M := M)
@@ -79,33 +88,55 @@ def interiorAtlasDiffeomorph :
           contMDiff_toFun := contMDiff_id_interiorAtlas I n
           contMDiff_invFun := contMDiff_interiorAtlas_id I n }
 
-
 @[simp]
 theorem interiorAtlasDiffeomorph_apply (x : M) :
     interiorAtlasDiffeomorph I n x = x := rfl
-
 
 theorem interiorAtlasDiffeomorph_symm_apply (x : M) :
     let _ := interiorChartedSpace I n (M := M)
     (interiorAtlasDiffeomorph I n).symm x = x := rfl
 
 omit [BoundarylessManifold I M] in
-def intrinsicInterior (hn : n ≠ 0) : TopologicalSpace.Opens M :=
+protected def intrinsicInterior (hn : n ≠ 0) : TopologicalSpace.Opens M :=
   ⟨I.interior M, I.isOpen_interior hn⟩
 
 omit [BoundarylessManifold I M] in
 instance boundarylessManifold_intrinsicInterior (hn : n ≠ 0) :
-    BoundarylessManifold I (intrinsicInterior I n hn (M := M)) where
+    BoundarylessManifold I (Manifold.intrinsicInterior I n hn (M := M)) where
   isInteriorPoint' x := I.isInteriorPoint_iff_isInteriorPoint_val.mpr x.property
 
 omit [BoundarylessManifold I M] in
 theorem contMDiff_intrinsicInterior_val (hn : n ≠ 0) :
-    let _ := interiorChartedSpace I n (M := intrinsicInterior I n hn (M := M))
+    let _ := interiorChartedSpace I n (M := Manifold.intrinsicInterior I n hn (M := M))
     ContMDiff 𝓘(𝕜, E) I n
-      (Subtype.val : intrinsicInterior I n hn (M := M) → M) := by
-  let U := intrinsicInterior I n hn (M := M)
+      (Subtype.val : Manifold.intrinsicInterior I n hn (M := M) → M) := by
+  let U := Manifold.intrinsicInterior I n hn (M := M)
   let _ := interiorChartedSpace I n (M := U)
   exact (contMDiff_subtype_val (I := I) (U := U)).comp
     (contMDiff_interiorAtlas_id I n (M := U))
 
 end DifferentialGeometry.Manifold
+
+namespace DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.Manifold
+
+theorem exists_partialDiffeomorph_pieceInterior
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
+    (I : ModelWithCorners ℝ E H) [IsManifold I (∞ : ℕ∞ω) M]
+    (U : TopologicalSpace.Opens M) [Nonempty U] [BoundarylessManifold I U] :
+    let _ := interiorChartedSpace I (∞ : ℕ∞ω) (M := U)
+    ∃ ι : PartialDiffeomorph 𝓘(ℝ, E) I U M ∞,
+      ι.source = univ ∧ ∀ y, (ι y : M) = y := by
+  let _ := interiorChartedSpace I (∞ : ℕ∞ω) (M := U)
+  have _ : IsManifold 𝓘(ℝ, E) (∞ : ℕ∞ω) U := interiorIsManifold I ∞
+  let Ψ := (interiorAtlasDiffeomorph I (∞ : ℕ∞ω) (M := U)).symm
+  refine ⟨PartialDiffeomorph.liftTargetOpen (I := 𝓘(ℝ, E)) (J := I) (M := U)
+    (N := M) (U := U) Ψ.toPartialDiffeomorph ?_, ?_, ?_⟩
+  · rfl
+  · rfl
+  · intro y
+    rfl
+
+end DifferentialGeometry.Topology.Manifold

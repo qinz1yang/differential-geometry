@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.RelativeOpenEmbedding
+module
+
+public import DifferentialGeometry.Topology.Homology.RelativeOpenEmbedding
+
+public section
 
 noncomputable section
 
@@ -34,7 +38,6 @@ theorem integralRelativeHomology_generator_bijective_iff_of_isOpenEmbedding
     rw [Function.comp_apply, map_zsmul, hab]
   rw [← hcomp]
   exact (hlocal.of_comp_iff' (fun z : ℤ => z • a)).symm
-
 
 theorem compact_homology_family_local_generator_iff_of_isOpenEmbedding
     {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] [T1Space Y]

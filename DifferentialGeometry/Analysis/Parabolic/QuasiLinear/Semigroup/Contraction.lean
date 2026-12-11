@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
+module
 
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
+
+@[expose] public section
 
 noncomputable section
 
@@ -53,13 +56,6 @@ private lemma continuousOn_semigroup_apply (S : BoundedC0Semigroup X)
   have h_nn : 0 ≤ t - τ := sub_nonneg.mpr hτ.2
   change S (t - τ) (w τ) = S (max 0 (t - τ)) (w τ)
   rw [max_eq_right h_nn]
-
-omit [CompleteSpace X] in
-private lemma intervalIntegrable_semigroup_apply (S : BoundedC0Semigroup X)
-    {w : ℝ → X} (hw : Continuous w) {t : ℝ} (ht : 0 ≤ t) :
-    IntervalIntegrable (fun τ => S (t - τ) (w τ))
-      MeasureTheory.volume 0 t :=
-  (continuousOn_semigroup_apply S hw ht).intervalIntegrable
 
 omit [CompleteSpace X] in
 theorem nlDuhamel_dist_le (S : BoundedC0Semigroup X) (u₀ : X)

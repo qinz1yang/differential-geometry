@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Line
-import DifferentialGeometry.Topology.SphereSeparation.PathCrossing
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Line
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
+public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
+public import DifferentialGeometry.Topology.SphereSeparation.PathCrossing
+
+public section
+
+
 
 set_option autoImplicit false
 noncomputable section
@@ -9,11 +15,9 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Geometry.Curvature
 open DifferentialGeometry.Topology.SphereSeparation
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 
 universe u uE uH
 
@@ -119,7 +123,6 @@ theorem exists_pointed_metric_line_of_minimizing_segments_intersecting_bounded_s
     (fun _ => 0) tendsto_const_nhds hsegment
   exact ⟨line, hline⟩
 
-
 theorem exists_pointed_metric_line_of_separating_minimizing_segments
     (C : MetricConvergenceData Phi)
     (href : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
@@ -182,7 +185,7 @@ theorem exists_pointed_metric_line_of_minimizing_segments_in_separated_open_sets
     (sep k).exists_mem_Ioo_of_continuousOn (hlength k) (hcont k) (hneg k) (hpos k)
   exact ⟨t, ⟨ht.1.le, ht.2.le⟩, ⟨gamma k t, htS, rfl⟩⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 set_option autoImplicit false
 noncomputable section
@@ -190,10 +193,9 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Geometry.Curvature
-open Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Distance
 open DifferentialGeometry.Topology.SphereSeparation
 
 universe u uE uH
@@ -273,7 +275,7 @@ theorem exists_pointed_metric_line_of_separated_points_in_compact_balls
       rw [hfinish, hqR, ENNReal.toReal_ofReal (hR k)]
     simpa only [hdist] using hRlim
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 set_option autoImplicit false
 noncomputable section
@@ -281,9 +283,8 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Geometry.Curvature
 open DifferentialGeometry.Topology.SphereSeparation
 
 universe u uE uH
@@ -345,7 +346,7 @@ theorem exists_pointed_metric_line_of_eventual_separated_points_in_compact_balls
     (fun n => (hthreshold (phi n) (f n) (le_max_right _ _)).1)
     (fun n => (hthreshold (phi n) (f n) (le_max_right _ _)).2.1)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end
 
@@ -355,9 +356,8 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Geometry.Curvature
 open DifferentialGeometry.Topology.SphereSeparation
 
 universe u uE uH
@@ -417,4 +417,4 @@ theorem exists_pointed_metric_line_of_eventual_minimizing_segments_intersecting_
   · simpa only [Function.comp_apply, hleft] using hlim
   · simpa only [Function.comp_apply, hright] using hlim
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

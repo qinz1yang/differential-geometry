@@ -3,7 +3,11 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCover
+module
+
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCover
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +16,7 @@ open scoped ContinuousMap
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 open Set
 
@@ -313,4 +317,4 @@ theorem simplyConnectedSpace_closure_sides
       SimplyConnectedSpace (closure h.positiveSide) :=
   h.simplyConnectedSpace_closure_sides_of_retractions h.sideRetractions
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

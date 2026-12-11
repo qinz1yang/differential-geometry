@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.EndpointInverse
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Smallness
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Smallness
+
+public section
+
 
 noncomputable section
 
@@ -10,8 +12,8 @@ universe u uE uH
 open Filter Set Topology Metric
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase
+
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -20,8 +22,8 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 theorem exists_normal_q
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X) {r : Real} (hr : 0 < r) :
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) {r : Real} (hr : 0 < r) :
     ∃ q : NNReal, 0 < q ∧
       4 * (q : Real) < r ∧
       3 * h.metricC 1 * (2 * (q : Real)) ^ 2 ≤ (q : Real) ∧
@@ -86,8 +88,8 @@ theorem exists_normal_q
   · simpa only [threshold] using herrQ
 
 theorem exists_normal_inv
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) {r : Real} (hr : 0 < r)
     (hrMetric : Metric.ball (0 : E) r ⊆
       Metric.ball (0 : E) (h.radius k x))
@@ -97,7 +99,7 @@ theorem exists_normal_inv
       letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
       letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
       Metric.ball (0 : E) r ⊆ Metric.ball (0 : E)
-        (Geometry.Riemannian.expMapC2Radius (I := I) (X.obj k).metric x / 4)) :
+        (Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x / 4)) :
     ∃ (q : NNReal) (Φ : (E × E) → Real → E × E)
         (e : OpenPartialHomeomorph (E × E) (E × E)) (δ : Real),
       0 < q ∧
@@ -124,5 +126,5 @@ theorem exists_normal_inv
   exact ⟨q, Φ, e, δ, hq, hqRadius, hΦ0, hΦcont, hΦderiv, hΦbox,
     hδ, hsource, hcoe, htarget⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase

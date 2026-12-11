@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
 
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.GlobalSmoothFrame
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -16,17 +19,14 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [ChartedSpace H M] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -44,7 +44,7 @@ private lemma regularSpace_M (I : ModelWithCorners ℝ E H)
   infer_instance
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma pouTsupport_subset_chartAt_source (α : M) :
+lemma pouTsupport_subset_chartAt_source (α : M) :
     tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
       (chartAt H α).source :=
@@ -80,7 +80,7 @@ private lemma exists_open_closure_open_closure_subset_open_of_isCompact
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_globalBump_data (α : M) :
+lemma exists_globalBump_data (α : M) :
     ∃ V₁ V₂ : Set M, ∃ ψ : M → ℝ,
       IsOpen V₁ ∧ IsOpen V₂ ∧
       tsupport (fun x : M =>
@@ -102,14 +102,8 @@ private lemma exists_globalBump_data (α : M) :
   set t : Set M := closure V₁
   have hs_closed : IsClosed s := isClosed_compl_iff.mpr hV₂_open
   have ht_closed : IsClosed t := isClosed_closure
-  have hdisjoint : Disjoint s t := by
-    rw [Set.disjoint_iff_inter_eq_empty]
-    ext x
-    refine ⟨?_, fun hx => (Set.notMem_empty x hx).elim⟩
-    rintro ⟨hx_s, hx_t⟩
-    have hx_V₂ : x ∈ V₂ := hclos_V₁_V₂ hx_t
-    have hx_notV₂ : x ∉ V₂ := hx_s
-    exact (hx_notV₂ hx_V₂).elim
+  have hdisjoint : Disjoint s t :=
+    Set.disjoint_left.mpr (fun x hx_s hx_t => hx_s (hclos_V₁_V₂ hx_t))
   have h_urysohn :
       ∃ f : M → ℝ,
         ContMDiff I 𝓘(ℝ) ((⊤ : ℕ∞) : WithTop ℕ∞) f ∧
@@ -119,21 +113,18 @@ private lemma exists_globalBump_data (α : M) :
     exists_contMDiff_zero_iff_one_iff_of_isClosed (n := (⊤ : ℕ∞)) I
       hs_closed ht_closed hdisjoint
   obtain ⟨ψ, hψ_smooth, hψ_range, hψ_s, hψ_t⟩ := h_urysohn
-  have hψ_smooth' : ContMDiff I 𝓘(ℝ) ∞ ψ := by
-    have : ((⊤ : ℕ∞) : WithTop ℕ∞) = (∞ : WithTop ℕ∞) := rfl
-    rw [this] at hψ_smooth
-    exact hψ_smooth
+  have hψ_smooth' : ContMDiff I 𝓘(ℝ) ∞ ψ := hψ_smooth
   exact ⟨V₁, V₂, ψ, hV₁_open, hV₂_open, hKV₁, hclos_V₁_V₂, hclos_V₂_source,
     hψ_smooth', hψ_range, hψ_t, hψ_s⟩
 
 private noncomputable def globalBumpV₁ (α : M) : Set M :=
   Classical.choose (exists_globalBump_data (I := I) (M := M) α)
 
-private noncomputable def globalBumpV₂ (α : M) : Set M :=
+noncomputable def globalBumpV₂ (α : M) : Set M :=
   Classical.choose (Classical.choose_spec
     (exists_globalBump_data (I := I) (M := M) α))
 
-private noncomputable def globalBumpψ (α : M) : M → ℝ :=
+noncomputable def globalBumpψ (α : M) : M → ℝ :=
   Classical.choose (Classical.choose_spec
     (Classical.choose_spec (exists_globalBump_data (I := I) (M := M) α)))
 
@@ -183,13 +174,13 @@ private lemma closure_globalBumpV₁_subset_globalBumpV₂ (α : M) :
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma closure_globalBumpV₂_subset_chartAt_source (α : M) :
+lemma closure_globalBumpV₂_subset_chartAt_source (α : M) :
     closure (globalBumpV₂ (I := I) (M := M) α) ⊆ (chartAt H α).source :=
   (globalBumpData_spec (I := I) (M := M) α).2.2.2.2.1
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma globalBumpψ_contMDiff (α : M) :
+lemma globalBumpψ_contMDiff (α : M) :
     ContMDiff I 𝓘(ℝ) ∞ (globalBumpψ (I := I) (M := M) α) :=
   (globalBumpData_spec (I := I) (M := M) α).2.2.2.2.2.1
 
@@ -202,7 +193,7 @@ private lemma globalBumpψ_eq_one_on_closure_V₁ (α : M) {b : M}
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma globalBumpψ_eq_zero_off_V₂ (α : M) {b : M}
+lemma globalBumpψ_eq_zero_off_V₂ (α : M) {b : M}
     (hb : b ∈ (globalBumpV₂ (I := I) (M := M) α)ᶜ) :
     globalBumpψ (I := I) (M := M) α b = 0 :=
   ((globalBumpData_spec (I := I) (M := M) α).2.2.2.2.2.2.2.2 b).mp hb
@@ -263,18 +254,24 @@ theorem chartFrameNormGlobalSmooth_eq_chartFrameNorm_on_pouTsupportNeighborhood
       ∀ b ∈ U, (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b =
         chartFrameNorm (I := I) g α i b := by
   classical
-  refine ⟨globalBumpV₁ (I := I) (M := M) α, ?_, ?_, ?_, ?_⟩
-  · exact globalBumpV₁_isOpen (I := I) (M := M) α
-  · exact pouTsupport_subset_globalBumpV₁ (I := I) (M := M) α
+  obtain ⟨V₁, _V₂, hV₁_open, _hV₂_open, hKV₁, _hclos_V₁_V₂, _hclos_V₂_source,
+    _ψ, _hψ_smooth, _hψ_range, _hψ_one, _hψ_zero, _hX⟩ :=
+    exists_contMDiff_section_eq_chartFrameNorm_on_nhds (I := I) (M := M) g α
+      (pouTsupport_isCompact (I := I) (M := M) α)
+      (pouTsupport_subset_chartAt_source (I := I) (M := M) α)
+  refine ⟨V₁ ∩ globalBumpV₁ (I := I) (M := M) α, hV₁_open.inter
+    (globalBumpV₁_isOpen (I := I) (M := M) α), ?_, ?_, ?_⟩
   · intro b hb
-    have h₁ : b ∈ closure (globalBumpV₁ (I := I) (M := M) α) := subset_closure hb
+    exact ⟨hKV₁ hb, pouTsupport_subset_globalBumpV₁ (I := I) (M := M) α hb⟩
+  · intro b hb
+    have h₁ : b ∈ closure (globalBumpV₁ (I := I) (M := M) α) := subset_closure hb.2
     have h₂ : b ∈ globalBumpV₂ (I := I) (M := M) α :=
       closure_globalBumpV₁_subset_globalBumpV₂ (I := I) (M := M) α h₁
     have h₃ : b ∈ closure (globalBumpV₂ (I := I) (M := M) α) := subset_closure h₂
     exact closure_globalBumpV₂_subset_chartAt_source (I := I) (M := M) α h₃
   · intro b hb
     have hψ : globalBumpψ (I := I) (M := M) α b = 1 :=
-      globalBumpψ_eq_one_on_closure_V₁ (I := I) (M := M) α (subset_closure hb)
+      globalBumpψ_eq_one_on_closure_V₁ (I := I) (M := M) α (subset_closure hb.2)
     rw [chartFrameNormGlobalSmooth_toFun_apply, hψ, one_smul]
 
 omit [I.Boundaryless] in

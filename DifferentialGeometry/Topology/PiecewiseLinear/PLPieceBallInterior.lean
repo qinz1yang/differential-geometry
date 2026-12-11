@@ -3,8 +3,15 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
+
+public section
 
 open Set Topology
 

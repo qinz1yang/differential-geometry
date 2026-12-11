@@ -1,33 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricGauss
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricPullback
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+module
 
-/-!
-# EXIT-51: the induced metric of a totally geodesic soul and its curvature (CMS3-CARRIER, G3)
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricGauss
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricPullback
+public import DifferentialGeometry.Geometry.Metric.Comparison.CoreEnclosure
 
-Frozen interface `exists_inducedMetric_sectional_eq` (D-CMS3 §13, review §14: correct; the immersion
-pullback metric and the finite Gauss identity are real proof leaves, disposition D10). On the smooth
-carrier `B` of a totally geodesic `C^r` soul (`r ≥ 4`, base contract with left inverse `R`), the
-induced metric `b^* g` has order `r − 2` and its sectional curvature is the sectional curvature of the
-ORIGINAL ambient metric `g` on the image planes (so `K ≥ 0` for LFR51). LFR47 is not re-applied.
-
-Route at `s₀` (slice chart `c` onto `A` at `b s₀`, `D = A.direction`, `J : D ↪ E`):
-* the chart coefficients of `b^* g` at `s₀` are the pullback of the restricted slice coefficients
-  `C_A z = C (a₀ + J z)|_{J D}` along `Φ₀ = proj_D ∘ (c ∘ b ∘ ψ⁻¹ − a₀)`, whose derivative is
-  invertible (injective because `dR ∘ db = id`; onto because `Φ₀ ∘ (ψ ∘ R ∘ c⁻¹ ∘ (a₀ + J ·)) = id`
-  near the base point, `finrank_eq_of_local_rightInverse`);
-* `CrossSpaceTransition.coefficientSectional_transition_cross` (F7-LFR11b) moves the curvature to
-  `C_A`;
-* total geodesy gives `Γ_C (J D, J D) ⊆ J D` along `A` (`projection_sliceChristoffelFinite_eq_zero`,
-  CMS3-PT), and the finite Gauss identity `coefficientSectional_affineSliceCoeff` moves it to `C`,
-  which is `g` read in the slice chart (`sectionalCurvature_eq_coefficientSectional`).
-
-Deviation (linter-forced): the frozen `[NeZero (finrank ℝ E)]`, `[CompactSpace B]`, `[T2Space B]` and
-`hbinj` are not used (injectivity follows from `R`); the verbatim statement is an `example` in
-`InducedMetricApplications.lean`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -36,13 +14,11 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Analysis (affineSliceCoeff affineSliceCoeff_apply
-  coefficientSectional_affineSliceCoeff coefficientSectional_transition_cross)
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul (affineSliceCoeff affineSliceCoeff_apply coefficientSectional_affineSliceCoeff)
+open DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet (coefficientSectional_transition_cross)
 
-/-- **Dimension from a local right inverse.** If `Φ₀ ∘ Ψ = id` near `z₀`, `Ψ z₀ = u₀`, both are
-differentiable there and `dΦ₀ (u₀)` is injective, the two model spaces have the same dimension. -/
 theorem finrank_eq_of_local_rightInverse {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup P] [NormedSpace ℝ P]
     {Φ₀ : V → P} {Ψ : P → V} {u₀ : V} {z₀ : P} (hΨ : Ψ z₀ = u₀)
@@ -74,7 +50,6 @@ variable {r : ℕ∞}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ EB] [IsManifold I ∞ M]
   [IsManifold 𝓘(ℝ, EB) ∞ B] in
-/-- `dR ∘ db = id` makes `db` injective. -/
 theorem injective_mfderiv_of_leftInverse_soulCarrier {n : ℕ∞ω} (hn : n ≠ 0) {b : B → M} {R : M → B}
     (hRb : ∀ s, R (b s) = s) {s : B} (hbs : ContMDiffAt 𝓘(ℝ, EB) I n b s)
     (hRs : ContMDiffAt I 𝓘(ℝ, EB) n R (b s)) : Injective (mfderiv 𝓘(ℝ, EB) I b s) := by
@@ -89,10 +64,8 @@ theorem injective_mfderiv_of_leftInverse_soulCarrier {n : ℕ∞ω} (hn : n ≠ 
   intro v w hvw
   rw [← key v, ← key w, hvw]
 
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [FiniteDimensional ℝ EB]
   [IsManifold 𝓘(ℝ, EB) ∞ B] in
-/-- Order bookkeeping for `4 ≤ r`. -/
 theorem soulCarrier_orders_of_four_le {k : ℕ∞} (hk : 4 ≤ k) :
     (3 : ℕ∞ω) ≤ ((k - 1 : ℕ∞) : ℕ∞ω) ∧ (2 : ℕ∞ω) ≤ ((k - 2 : ℕ∞) : ℕ∞ω) ∧
       ((k - 2 : ℕ∞) : ℕ∞ω) + 1 ≤ ((k - 1 : ℕ∞) : ℕ∞ω) ∧
@@ -126,9 +99,37 @@ theorem soulCarrier_orders_of_four_le {k : ℕ∞} (hk : 4 ≤ k) :
   refine ⟨WithTop.coe_le_coe.mpr a1, WithTop.coe_le_coe.mpr a2, by exact_mod_cast a3,
     by exact_mod_cast a4, by exact_mod_cast a5, WithTop.coe_le_coe.mpr a6⟩
 
-/-- **EXIT-51, pointwise curvature identity.** For any metric `gS` on the carrier with
-`gS = b^* g`, the sectional curvature of `gS` at `s₀` is the sectional curvature of `g` on the image
-plane. -/
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [FiniteDimensional ℝ EB] [IsManifold 𝓘(ℝ, EB) ∞ B] in
+private theorem soulCarrier_chart_fderiv {φ : EB → B} {b : B → M} {c : M → E} {y : EB}
+    (hφ : MDifferentiableAt 𝓘(ℝ, EB) 𝓘(ℝ, EB) φ y)
+    (hb : MDifferentiableAt 𝓘(ℝ, EB) I b (φ y))
+    (hc : MDifferentiableAt I 𝓘(ℝ, E) c (b (φ y))) (X : EB) :
+    fderiv ℝ (c ∘ (b ∘ φ)) y X =
+      mfderiv I 𝓘(ℝ, E) c (b (φ y))
+        (mfderiv 𝓘(ℝ, EB) I b (φ y) (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) φ y X)) := by
+  have h1 := mfderiv_comp y hb hφ
+  have h2 := mfderiv_comp y hc (hb.comp y hφ)
+  have e1 := congrArg (fun L : TangentSpace 𝓘(ℝ, EB) y →L[ℝ]
+    TangentSpace 𝓘(ℝ, E) (c (b (φ y))) => L X) h2
+  have e2 := congrArg (fun L : TangentSpace 𝓘(ℝ, EB) y →L[ℝ] TangentSpace I (b (φ y)) =>
+    mfderiv I 𝓘(ℝ, E) c (b (φ y)) (L X)) h1
+  exact (congrArg (fun L : EB →L[ℝ] E => L X)
+    (mfderiv_eq_fderiv (f := c ∘ (b ∘ φ)) (x := y))).symm.trans (e1.trans e2)
+
+omit [FiniteDimensional ℝ E] in
+private theorem soulCarrier_affineSliceCoeff_isCoercive
+    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    {C : E → E →L[ℝ] E →L[ℝ] ℝ} {a : E} {J : P →L[ℝ] E} {z : P}
+    (hC : IsCoercive (C (a + J z))) (hJ : Injective J) :
+    IsCoercive (affineSliceCoeff C a J z) := by
+  apply ContinuousLinearMap.isCoercive_of_posDef
+  intro u hu
+  rw [affineSliceCoeff_apply]
+  obtain ⟨κ, hκ, hκu⟩ := hC
+  have hJu : J u ≠ 0 := fun h => hu (hJ (h.trans (map_zero J).symm))
+  exact lt_of_lt_of_le (mul_pos (mul_pos hκ (norm_pos_iff.mpr hJu)) (norm_pos_iff.mpr hJu))
+    (hκu _)
+
 theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 4 ≤ r) (hD : g.geodesicFlowDomain = univ)
@@ -172,9 +173,8 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
   set W : Set D := (fun z : D => a₀ + J z) ⁻¹' c.target with hWdef
   have hWo : IsOpen W := c.open_target.preimage (continuous_const.add J.continuous)
   have hWU : MapsTo (fun z : D => a₀ + J z) W c.target := fun z hz => hz
-  -- vanishing second fundamental form along the slice
   have htg' : ∀ z ∈ W, ∀ X u : D, ∃ Z : D,
-      MetricKoszul.raisedKoszulOp (C (a₀ + J z)) (fderiv ℝ C (a₀ + J z)) (J X) (J u) = J Z := by
+      Geodesic.Equation.MetricSpray.raisedKoszulOp (C (a₀ + J z)) (fderiv ℝ C (a₀ + J z)) (J X) (J u) = J Z := by
     intro z hz X u
     have hy : c.symm (a₀ + J z) ∈ c.source := c.toPartialEquiv.map_target hz
     have hyS : c.symm (a₀ + J z) ∈ S := (himage.symm_apply_mem_iff hz).2 (hJA z)
@@ -186,19 +186,18 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     have h1 := (Submodule.starProjection_apply_eq_zero_iff Dᗮ).mp h0
     rw [Submodule.orthogonal_orthogonal] at h1
     exact ⟨⟨_, h1⟩, rfl⟩
-  -- the chart of the carrier
-  set ψ := DifferentialGeometry.PartialDiffeomorph.extChartAt 𝓘(ℝ, EB) 3 s₀ with hψ
+  set ψ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt 𝓘(ℝ, EB) 3 s₀ with hψ
   have hψs₀ : s₀ ∈ ψ.source := mem_extChartAt_source s₀
   have hψl : ∀ p ∈ ψ.source, ψ.symm (ψ p) = p := fun p hp => ψ.toPartialEquiv.left_inv hp
   have hcl : ∀ x ∈ c.source, c.symm (c x) = x := fun x hx => c.toPartialEquiv.left_inv hx
   have hcr : ∀ y ∈ c.target, c (c.symm y) = y := fun y hy => c.toPartialEquiv.right_inv hy
   set u₀ : EB := ψ s₀ with hu₀def
   have hps : ψ.symm u₀ = s₀ := hψl s₀ hψs₀
-  rw [gS.sectionalCurvature_eq_coefficientSectional hm ψ hψs₀ v w]
-  set c3 := DifferentialGeometry.PartialDiffeomorph.ofLE c h3r with hc3
-  rw [g.sectionalCurvature_eq_coefficientSectional (le_trans (by norm_num) (le_self_add.trans' h3r))
-    c3 hx₀c]
-  -- the transition map `Φ₀`
+  refine (gS.sectionalCurvature_eq_coefficientSectional hm ψ hψs₀ v w).trans ?_
+  set c3 := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE c h3r with hc3
+  refine Eq.trans ?_ (g.sectionalCurvature_eq_coefficientSectional
+    (le_trans (by norm_num) (le_self_add.trans' h3r)) c3 hx₀c
+    (mfderiv 𝓘(ℝ, EB) I b s₀ v) (mfderiv 𝓘(ℝ, EB) I b s₀ w)).symm
   set U : Set EB := ψ.target ∩ ψ.symm ⁻¹' (b ⁻¹' c.source) with hUdef
   have hUo : IsOpen U :=
     ψ.symm.contMDiffOn.continuousOn.isOpen_inter_preimage ψ.open_target
@@ -218,7 +217,7 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
       rw [Submodule.coe_orthogonalProjectionOnto_apply,
         Submodule.starProjection_eq_self_iff.mpr hmem]
     rw [hJ]
-    abel
+    exact (add_comm _ _).trans (sub_add_cancel _ _)
   have hΦs : ContMDiffOn 𝓘(ℝ, EB) 𝓘(ℝ, E) 3 Φ U := by
     have h1 : ContMDiffOn 𝓘(ℝ, EB) I 3 (fun y => b (ψ.symm y)) U :=
       (hb.of_le h3n1).comp_contMDiffOn (ψ.symm.contMDiffOn.mono inter_subset_left)
@@ -231,8 +230,8 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     intro y hy
     have hev : Φ =ᶠ[𝓝 y] fun y => a₀ + J (Φ₀ y) := by
       filter_upwards [hUo.mem_nhds hy] with y' hy' using (hΦeq y' hy').symm
-    rw [hev.fderiv_eq]
-    exact ((J.hasFDerivAt.comp y (hΦ₀diff y hy).hasFDerivAt).const_add a₀).fderiv
+    exact hev.fderiv_eq.trans
+      ((J.hasFDerivAt.comp y (hΦ₀diff y hy).hasFDerivAt).const_add a₀).fderiv
   have hchain : ∀ y ∈ U, ∀ X : EB, fderiv ℝ Φ y X =
       mfderiv I 𝓘(ℝ, E) c (b (ψ.symm y)) (mfderiv 𝓘(ℝ, EB) I b (ψ.symm y)
         (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y X)) := by
@@ -240,20 +239,7 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     have hψd : MDifferentiableAt 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y := ψ.symm.mdifferentiableAt h30 hy.1
     have hbd : MDifferentiableAt 𝓘(ℝ, EB) I b (ψ.symm y) := (hb _).mdifferentiableAt hn10
     have hcd : MDifferentiableAt I 𝓘(ℝ, E) c (b (ψ.symm y)) := c.mdifferentiableAt hk0 hy.2
-    have h1 := mfderiv_comp y hbd hψd
-    have h2 := mfderiv_comp y hcd (hbd.comp y hψd)
-    have h3 : mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, E) (c ∘ (b ∘ ψ.symm)) y X =
-        mfderiv I 𝓘(ℝ, E) c (b (ψ.symm y)) (mfderiv 𝓘(ℝ, EB) I b (ψ.symm y)
-          (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y X)) := by
-      have e1 := congrArg (fun L : TangentSpace 𝓘(ℝ, EB) y →L[ℝ]
-        TangentSpace 𝓘(ℝ, E) (c (b (ψ.symm y))) => L X) h2
-      have e2 := congrArg (fun L : TangentSpace 𝓘(ℝ, EB) y →L[ℝ] TangentSpace I (b (ψ.symm y)) =>
-        mfderiv I 𝓘(ℝ, E) c (b (ψ.symm y)) (L X)) h1
-      exact e1.trans e2
-    have h4 : fderiv ℝ Φ y X = mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, E) (c ∘ (b ∘ ψ.symm)) y X := by
-      rw [mfderiv_eq_fderiv]
-      rfl
-    exact h4.trans h3
+    exact soulCarrier_chart_fderiv hψd hbd hcd X
   have hpull : ∀ y ∈ U, ∀ X Y : EB,
       (gS.inner (ψ.symm y) : EB →L[ℝ] EB →L[ℝ] ℝ).bilinearComp
         (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y : EB →L[ℝ] EB)
@@ -274,40 +260,36 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
       rw [affineSliceCoeff_apply, hΦeq y hy]
     refine e1.trans (e2.trans ((congrArg₂ (fun a a' => C (Φ y) a a') hX.symm hY.symm).trans
       e3.symm))
-  -- invertibility of `dΦ₀`
   have hDbinj : ∀ s, Injective (mfderiv 𝓘(ℝ, EB) I b s) := fun s =>
     injective_mfderiv_of_leftInverse_soulCarrier hn10 hRb (hb s) (hR _ (hbS' s))
   have hinj : ∀ y ∈ U, Injective (fderiv ℝ Φ₀ y) := by
     intro y hy X Y hXY
-    have h1 : fderiv ℝ Φ y X = fderiv ℝ Φ y Y := by
-      rw [hfd y hy, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, hXY]
-    rw [hchain y hy, hchain y hy] at h1
-    have hcinj : Injective (mfderiv I 𝓘(ℝ, E) c (b (ψ.symm y))) := fun a a' h => by
-      rw [← mfderiv_symm_apply_mfderiv_ofOrder hk0 hy.2 a,
-        ← mfderiv_symm_apply_mfderiv_ofOrder hk0 hy.2 a', h]
-    have hψinj : Injective (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y) := fun a a' h => by
-      rw [← mfderiv_apply_mfderiv_symm_ofOrder h30 hy.1 a,
-        ← mfderiv_apply_mfderiv_symm_ofOrder h30 hy.1 a', h]
+    have h1 := (hchain y hy X).symm.trans
+      ((congrArg (fun L : EB →L[ℝ] E => L X) (hfd y hy)).trans
+        ((congrArg J hXY).trans
+          ((congrArg (fun L : EB →L[ℝ] E => L Y) (hfd y hy)).symm.trans (hchain y hy Y))))
+    have hcinj : Injective (mfderiv I 𝓘(ℝ, E) c (b (ψ.symm y))) :=
+      Function.LeftInverse.injective (mfderiv_symm_apply_mfderiv_ofOrder hk0 hy.2)
+    have hψinj : Injective (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y) :=
+      Function.LeftInverse.injective
+        (fun a : EB => mfderiv_apply_mfderiv_symm_ofOrder h30 hy.1 a)
     exact hψinj (hDbinj _ (hcinj h1))
   set z₀ : D := Φ₀ u₀ with hz₀def
-  have hcx₀ : c.symm (a₀ + J z₀) = x₀ := by
-    rw [hΦeq u₀ hu₀U]
-    change c.symm (c (b (ψ.symm u₀))) = x₀
-    rw [hps]
-    exact hcl x₀ hx₀c
+  have hcx₀ : c.symm (a₀ + J z₀) = x₀ :=
+    (congrArg c.symm (hΦeq u₀ hu₀U)).trans
+      ((congrArg (fun p => c.symm (c (b p))) hps).trans (hcl x₀ hx₀c))
   have hz₀W : z₀ ∈ W := by
     change a₀ + J z₀ ∈ c.target
     rw [hΦeq u₀ hu₀U]
     exact c.toPartialEquiv.map_source hu₀U.2
   set Ψ : D → EB := fun z => ψ (R (c.symm (a₀ + J z))) with hΨdef
-  have hΨz₀ : Ψ z₀ = u₀ := by
-    change ψ (R (c.symm (a₀ + J z₀))) = u₀
-    rw [hcx₀, hx₀, hRb]
+  have hΨz₀ : Ψ z₀ = u₀ :=
+    (congrArg (fun x => ψ (R x)) hcx₀).trans (congrArg ψ (hRb s₀))
   have hRc : ContinuousAt R x₀ := (hR x₀ (hbS' s₀)).continuousAt
   have hcsc : ContinuousAt (fun z : D => c.symm (a₀ + J z)) z₀ :=
     ContinuousAt.comp (g := c.symm) (f := fun z : D => a₀ + J z)
       (c.symm.contMDiffOn.continuousOn.continuousAt (c.open_target.mem_nhds hz₀W))
-      (by fun_prop : Continuous fun z : D => a₀ + J z).continuousAt
+      (continuous_const.add J.continuous).continuousAt
   have hRz : ContinuousAt (fun z : D => R (c.symm (a₀ + J z))) z₀ := by
     have hRc' : ContinuousAt R (c.symm (a₀ + J z₀)) := by rw [hcx₀]; exact hRc
     exact ContinuousAt.comp (g := R) (f := fun z : D => c.symm (a₀ + J z)) hRc' hcsc
@@ -340,27 +322,20 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     have hbij : Bijective (fderiv ℝ Φ₀ y : EB →ₗ[ℝ] D) :=
       ⟨hinj y hy, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp (hinj y hy)⟩
     exact ⟨(LinearEquiv.ofBijective (fderiv ℝ Φ₀ y : EB →ₗ[ℝ] D) hbij).toContinuousLinearEquiv,
-      by ext; rfl⟩
+      rfl⟩
   have hΦUW : MapsTo Φ₀ U W := fun y hy => by
     change a₀ + J (Φ₀ y) ∈ c.target
     rw [hΦeq y hy]
     exact c.toPartialEquiv.map_source hy.2
   have hCAsymm : ∀ z ∈ W, ∀ u v : D, affineSliceCoeff C a₀ J z u v = affineSliceCoeff C a₀ J z v u :=
-    fun z hz u v => by rw [affineSliceCoeff_apply, affineSliceCoeff_apply, hCsymm _ (hWU hz)]
-  have hCAco : ∀ z ∈ W, IsCoercive (affineSliceCoeff C a₀ J z) := by
-    intro z hz
-    apply ContinuousLinearMap.isCoercive_of_posDef
-    intro u hu
-    rw [affineSliceCoeff_apply]
-    obtain ⟨κ, hκ, hκu⟩ := hCco _ (hWU hz)
-    have hJu : J u ≠ 0 := fun h => hu (hJinj (h.trans (map_zero J).symm))
-    exact lt_of_lt_of_le (mul_pos (mul_pos hκ (norm_pos_iff.mpr hJu)) (norm_pos_iff.mpr hJu))
-      (hκu _)
+    fun z hz u v => hCsymm _ (hWU hz) (J u) (J v)
+  have hCAco : ∀ z ∈ W, IsCoercive (affineSliceCoeff C a₀ J z) :=
+    fun z hz => soulCarrier_affineSliceCoeff_isCoercive (hCco _ (hWU hz)) hJinj
   refine (coefficientSectional_transition_cross
     (b := fun y => (gS.inner (ψ.symm y) : EB →L[ℝ] EB →L[ℝ] ℝ).bilinearComp
       (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y : EB →L[ℝ] EB)
       (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y : EB →L[ℝ] EB))
-    hUo hWo (DifferentialGeometry.Analysis.contDiffOn_affineSliceCoeff hC2 a₀ J hWU) hCAsymm hCAco
+    hUo hWo (DifferentialGeometry.Geometry.Comparison.FiniteSoul.contDiffOn_affineSliceCoeff hC2 a₀ J hWU) hCAsymm hCAco
     hΦ₀d hΦUW hinv hpull hu₀U (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ s₀ v)
     (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ s₀ w)).trans ?_
   refine (coefficientSectional_affineSliceCoeff c.open_target hC2 hCsymm hCco a₀ hJinj hWo hWU htg'
@@ -379,12 +354,10 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
   have hJv : ∀ a : TangentSpace 𝓘(ℝ, EB) s₀,
       J (fderiv ℝ Φ₀ u₀ (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ s₀ a)) =
         mfderiv I 𝓘(ℝ, E) c x₀ (mfderiv 𝓘(ℝ, EB) I b s₀ a) := fun a => key s₀ hps a rfl
-  have hpt : a₀ + J (Φ₀ u₀) = a₀ := by
-    rw [hΦeq u₀ hu₀U]
-    change c (b (ψ.symm u₀)) = c x₀
-    rw [hps]
-  rw [hpt, hJv v, hJv w]
-  rfl
+  have hpt : a₀ + J (Φ₀ u₀) = a₀ :=
+    (hΦeq u₀ hu₀U).trans (congrArg (fun p => c (b p)) hps)
+  exact (congrArg (fun z => DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional C z _ _) hpt).trans
+    (congrArg₂ (DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional C a₀) (hJv v) (hJv w))
 
 end Pointwise
 
@@ -398,14 +371,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
   {B : Type*} [TopologicalSpace B] [ChartedSpace EB B] [IsManifold 𝓘(ℝ, EB) ∞ B]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- **EXIT-51** (`4 ≤ r`): the frozen statement minus the unused `[NeZero (finrank ℝ E)]`,
-`[CompactSpace B]`, `[T2Space B]`, `hbinj` (verbatim form: `InducedMetricApplications.lean`). The
-induced metric is `finiteImmersionPullbackMetric g b` of order `r − 2`. -/
 theorem exists_inducedMetric_sectional_eq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 4 ≤ r)
@@ -437,4 +407,127 @@ theorem exists_inducedMetric_sectional_eq
 
 end Frozen
 
-end DifferentialGeometry.Geometry.FiniteSoul
+section CoreEnclosure
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {N : Type*} [MetricSpace N] [ChartedSpace H N]
+
+theorem finite_core_sublevel_enclosure {M : Type*} [MetricSpace M] [ChartedSpace H M]
+    (j : PartialDiffeomorph I I N M ∞) (q n : N) {R : ℝ} (hnR : dist q n + 3 ≤ R)
+    (hsrc : ball q R ⊆ j.source)
+    (hdistj : ∀ x ∈ ball q R, ∀ y ∈ ball q R, |dist (j x) (j y) - dist x y| < 1 / 10)
+    (hcov : ball (j q) (dist q n + 1) ⊆ (j : N → M) '' ball q R)
+    {η : M → ℝ} {e : ℝ} (he : e < 1 / 40) (hclose : ∀ x, |η x - dist (j n) x| < e)
+    {D : Set N} (hin : closedBall n (1 / 2) ⊆ interior D) (hout : D ⊆ ball n 2) :
+    {x | η x ≤ 1 / 8} ⊆ interior ((j : N → M) '' D) ∧ (j : N → M) '' D ⊆ {x | η x < 3} := by
+  have hqn : 0 ≤ dist q n := dist_nonneg
+  have hRpos : 0 < R := by linarith only [hqn, hnR]
+  have hqR : q ∈ ball q R := mem_ball_self hRpos
+  have hnR' : n ∈ ball q R := by rw [mem_ball, dist_comm]; linarith only [hnR]
+  have hqsrc : q ∈ j.source := hsrc hqR
+  have hnsrc : n ∈ j.source := hsrc hnR'
+  have hDR : D ⊆ ball q R := fun x hx => by
+    have h := hout hx
+    rw [mem_ball] at h ⊢
+    have htri := dist_triangle x n q
+    rw [dist_comm n q] at htri
+    linarith only [h, htri, hnR]
+  let q' : j.source := ⟨q, hqsrc⟩
+  let n' : j.source := ⟨n, hnsrc⟩
+  let j' : j.source → M := fun x => j x
+  let D' : Set j.source := {x | (x : N) ∈ D}
+  have hj' : IsOpenMap j' := by
+    intro U hU
+    have hval : IsOpen ((fun x : j.source => (x : N)) '' U) :=
+      j.open_source.isOpenMap_subtype_val U hU
+    have hsub : ((fun x : j.source => (x : N)) '' U) ⊆ j.source := by
+      rintro x ⟨y, hy, rfl⟩
+      exact y.2
+    have hIm := j.toOpenPartialHomeomorph.isOpen_image_of_subset_source hval hsub
+    have hEq : j.toOpenPartialHomeomorph '' ((fun x : j.source => (x : N)) '' U) =
+        j' '' U := by
+      ext y
+      constructor
+      · rintro ⟨x, ⟨z, hz, rfl⟩, hxz⟩
+        exact ⟨z, hz, by simpa [j'] using hxz⟩
+      · rintro ⟨z, hz, rfl⟩
+        exact ⟨(z : N), ⟨z, hz, rfl⟩, by simp [j']⟩
+    rw [hEq] at hIm
+    exact hIm
+  have hdist' : ∀ x ∈ ball q' R, ∀ y ∈ ball q' R,
+      |dist (j' x) (j' y) - dist x y| < 1 / 10 := by
+    intro x hx y hy
+    exact hdistj x (by simpa [Subtype.dist_eq, q'] using hx)
+      y (by simpa [Subtype.dist_eq, q'] using hy)
+  have hcov' : ball (j' q') (dist q' n' + 1) ⊆ j' '' ball q' R := by
+    intro y hy
+    have hyN : y ∈ ball (j q) (dist q n + 1) := by
+      simpa [Subtype.dist_eq, j', q', n'] using hy
+    obtain ⟨x, hxR, hjx⟩ := hcov hyN
+    exact ⟨⟨x, hsrc hxR⟩, by simpa [Subtype.dist_eq, q'] using hxR,
+      by simpa [j'] using hjx⟩
+  have hin' : closedBall n' (1 / 2) ⊆ interior D' := by
+    intro x hx
+    have hxN : (x : N) ∈ closedBall n (1 / 2) := by
+      simpa [Subtype.dist_eq, n'] using hx
+    have hxint : (x : N) ∈ interior D := hin hxN
+    have hpre : (fun y : j.source => (y : N)) ⁻¹' interior D = interior D' :=
+      j.open_source.isOpenMap_subtype_val.preimage_interior_eq_interior_preimage
+        continuous_subtype_val D
+    rw [← hpre]
+    exact hxint
+  have hout' : D' ⊆ ball n' 2 := by
+    intro x hx
+    simpa [Subtype.dist_eq, n'] using hout hx
+  have himg : j' '' D' = j '' D := by
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨x, hx, rfl⟩
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨⟨x, hsrc (hDR hx)⟩, hx, rfl⟩
+  have hmain := DifferentialGeometry.Geometry.sublevel_subset_interior_image_of_distortion
+    j' hj' (by simpa [Subtype.dist_eq, q', n'] using hnR) hdist' hcov' he
+    (by simpa [j', n'] using hclose) hin' hout'
+  rw [himg] at hmain
+  exact hmain
+
+end CoreEnclosure
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
+variable {r : ℕ∞}
+
+theorem exists_inducedMetric_sectional_nonneg
+    {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
+    {B : Type*} [TopologicalSpace B] [ChartedSpace EB B] [IsManifold 𝓘(ℝ, EB) ∞ B]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 4 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    {S : Set M} {d : ℕ} (hS : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d S)
+    (htg : IsTotallyGeodesicFinite g S)
+    (b : B → M) (hb : ContMDiff 𝓘(ℝ, EB) I ((r - 1 : ℕ∞) : ℕ∞ω) b) (hbS : range b = S)
+    (hbinv : ∃ R : M → B, (∀ s, R (b s) = s) ∧
+      ∀ x ∈ S, ContMDiffAt I 𝓘(ℝ, EB) ((r - 1 : ℕ∞) : ℕ∞ω) R x) :
+    ∃ gS : ContMDiffRiemannianMetric 𝓘(ℝ, EB) ((r - 2 : ℕ∞) : ℕ∞ω) EB
+        (TangentSpace 𝓘(ℝ, EB) : B → Type _),
+      (∀ (s : B) (v w : TangentSpace 𝓘(ℝ, EB) s), gS.inner s v w =
+        g.inner (b s) (mfderiv 𝓘(ℝ, EB) I b s v) (mfderiv 𝓘(ℝ, EB) I b s w)) ∧
+      ∀ (s : B) (v w : TangentSpace 𝓘(ℝ, EB) s), 0 ≤ gS.sectionalCurvature s v w := by
+  obtain ⟨gS, hin, hsecS⟩ := exists_inducedMetric_sectional_eq g hr hnorm hS htg b hb hbS hbinv
+  exact ⟨gS, hin, fun s v w => (hsecS s v w).symm ▸ hsec _ _ _⟩
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

@@ -1,4 +1,20 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,8 +27,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem mapsTo_of_riemannianEDistOf_add_pathELength_lt
     (g : SmoothRiemannianMetric I M) (p : M) (s : Set M) (R : ℝ≥0∞)
     (hs : {q | riemannianEDistOf g p q < R} ⊆ s)
@@ -37,8 +53,8 @@ theorem mapsTo_of_riemannianEDistOf_add_pathELength_lt
       add_le_add le_rfl (pathELength_mono (I := I) (γ := γ) le_rfl ht.2)
     _ < R := hshort
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pos_short_path_mapsTo [RegularSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) (s : Set M) (hs : s ∈ 𝓝 p) :
     letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -57,8 +73,8 @@ theorem exists_pos_short_path_mapsTo [RegularSpace M]
     exact_mod_cast (show c / 3 + c / 3 < c by linarith)
   exact (ENNReal.add_lt_add hstart hlength).trans hsum
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem eventually_tangent_transport_le
     (g : SmoothRiemannianMetric I M) (p : M) {K : ℝ} (hK : 1 < K) :
     let e := trivializationAt E (TangentSpace I) p
@@ -93,8 +109,8 @@ theorem eventually_tangent_transport_le
     simp only [ContinuousLinearMap.comp_apply, norm_eq_sqrt_real_inner] at h'
     convert h' using 1 <;> rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem chart_displacement_le_pathELength
     (g : SmoothRiemannianMetric I M) (p : M) {K : ℝ} (hK : 0 ≤ K)
     (γ : ℝ → M) (hγ : ContMDiffOn 𝓘(ℝ) I 1 γ (Icc 0 1))
@@ -130,7 +146,7 @@ theorem chart_displacement_le_pathELength
   rw [hdisplacement]
   calc
     ‖Γ 1 - Γ 0‖ₑ ≤ ∫⁻ t in Icc (0 : ℝ) 1, ‖derivWithin Γ (Icc 0 1) t‖ₑ :=
-      enorm_sub_le_lintegral_derivWithin_Icc_of_contDiffOn_Icc hΓ zero_le_one
+      eNorm_sub_le_lintegral_derivWithin_Icc_of_contDiffOn_Icc hΓ zero_le_one
     _ ≤ ∫⁻ t in Icc (0 : ℝ) 1,
         ENNReal.ofReal K * ‖mfderivWithin 𝓘(ℝ) I γ (Icc 0 1) t 1‖ₑ := by
       apply MeasureTheory.setLIntegral_mono' measurableSet_Icc

@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import Mathlib.Geometry.Manifold.BumpFunction
+module
+
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+
+public section
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 
 noncomputable section
-
 
 open scoped Manifold ContDiff Topology
 open _root_.Bundle
@@ -19,32 +22,6 @@ variable
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem contMDiffOn_dual_apply
-    (α : Cₛ^∞⟮I; E →L[ℝ] ℝ, (_root_.Bundle.dual ℝ (TangentSpace I : M → Type _))⟯)
-    {V : (y : M) → TangentSpace I y} {u : Set M}
-    (hV : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (V y)) u) :
-    ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => α y (V y)) u := by
-  have hα : ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
-      (fun y => TotalSpace.mk' (E →L[ℝ] ℝ)
-        (E := fun x : M => (TangentSpace I x →L[ℝ] (_root_.Bundle.Trivial M ℝ) x))
-        y (α y)) u := α.contMDiff.contMDiffOn
-  have hap : ContMDiffOn I (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun y => TotalSpace.mk' ℝ (E := _root_.Bundle.Trivial M ℝ) y (α y (V y))) u :=
-    ContMDiffOn.clm_bundle_apply (b := id) hα hV
-  intro y hy
-  exact (contMDiffWithinAt_section (F := ℝ) (E := _root_.Bundle.Trivial M ℝ)).mp (hap y hy)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
-private theorem mvfderiv_congr_nhds
-    {f g : M → ℝ} {x : M} (V : TangentSpace I x) (h : f =ᶠ[𝓝 x] g) :
-    mvfderiv (I := I) f x V = mvfderiv (I := I) g x V := by
-  rw [DifferentialGeometry.mvfderiv_real_eq_mfderiv I f x V,
-    DifferentialGeometry.mvfderiv_real_eq_mfderiv I g x V,
-    Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(ℝ, ℝ)) h]
-  rfl
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem contMDiffAt_mvfderiv_apply
@@ -75,8 +52,16 @@ theorem contMDiffAt_mvfderiv_apply
     ⟨fun y => mvfderiv (I := I) ftil y,
       contMDiff_mvfderiv_section (I := I) (M := M) ⟨ftil, hftil⟩⟩
   have hpair : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun y => mvfderiv (I := I) ftil y (V y)) u :=
-    contMDiffOn_dual_apply (I := I) dα hV
+      (fun y => mvfderiv (I := I) ftil y (V y)) u := by
+    have hα : ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
+        (fun y => TotalSpace.mk' (E →L[ℝ] ℝ)
+          (E := fun x : M => (TangentSpace I x →L[ℝ] (_root_.Bundle.Trivial M ℝ) x))
+          y (dα y)) u := dα.contMDiff.contMDiffOn
+    have hap : ContMDiffOn I (I.prod 𝓘(ℝ, ℝ)) ∞
+        (fun y => TotalSpace.mk' ℝ (E := _root_.Bundle.Trivial M ℝ) y (dα y (V y))) u :=
+      ContMDiffOn.clm_bundle_apply (b := id) hα hV
+    intro y hy
+    exact (contMDiffWithinAt_section_iff (F := ℝ) (E := _root_.Bundle.Trivial M ℝ)).mp (hap y hy)
   have hAt : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun y => mvfderiv (I := I) ftil y (V y)) x :=
     hpair.contMDiffAt (hu.mem_nhds hx)
@@ -84,7 +69,7 @@ theorem contMDiffAt_mvfderiv_apply
   obtain ⟨w, hw_one, hw_open, hxw⟩ := eventually_nhds_iff.mp b.eventuallyEq_one
   refine eventually_nhds_iff.mpr ⟨w, ?_, hw_open, hxw⟩
   intro y hyw
-  refine mvfderiv_congr_nhds (I := I) (V y) ?_
+  refine Coordinates.MetricCompatibility.deriv_congr_nhds (I := I) (V y) ?_
   refine eventually_nhds_iff.mpr ⟨w, ?_, hw_open, hyw⟩
   intro z hzw
   simp [hftil_def, hw_one z hzw]

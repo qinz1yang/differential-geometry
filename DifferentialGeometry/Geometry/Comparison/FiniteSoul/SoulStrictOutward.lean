@@ -1,29 +1,27 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulArc
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationConsumers
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveConcavity
+module
 
-/-!
-# Strict outward directions off the finite surface soul (LFR45.1 in dimension two)
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTube
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.Separation
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveConcavity
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulArc
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-Review of the finite soul design, §3 ("application has no boundary exception"): along a minimizing
-segment from `q ∉ S` to the soul `S`, a function `φ` that is Lipschitz and convex along geodesic
-arcs in a totally convex `C ⊇ S ∪ {q}` and is smaller on `S` than at `q` drops at once, so the
-separation lemma S-SEP gives a unit vector with negative pairing against every minimizing
-direction. One kernel (`exists_unit_strict_outward_of_lt`) serves both non-arc layers:
-* `q ∉ C₀ = {f ≤ 0}`: `C = M`, `φ = f = rayExhaustion o` (`f q > 0 ≥ f` on `S`);
-* `q ∈ C₀ \ C₁`, `C₁ = argmax_{C₀} d(·, ∂C₀)`: `C = C₀`, `φ = -d(·, ∂C₀)` (CMS-B's boundary
-  concavity; `q` is not a maximum point, every point of `S ⊆ C₁` is), including `q ∈ ∂C₀`.
-The arc layer uses the unique direction to the midpoint (`SoulArc.lean`).
-
-Main statements:
-* K1 `lt_left_of_convexOn_Icc`, K2 `exists_unit_strict_outward_of_lt`;
-* `exists_soul_of_interior_eq_empty_dim_two`: the last flag set (compact, totally convex, empty
-  interior) contains a soul (a point or a simple closed geodesic) with strict outward directions
-  at its other points;
-* `exists_soul_of_layer_dim_two`: the flag assembly: a layer `C' ⊆ C₀` of this kind whose
-  complement in `C₀` is handled by the middle-layer kernel gives the S-SOUL2 conclusion;
-* `exists_unit_strict_outward_middle_layer`: the middle layer `q ∈ C₀ \ C₁`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -32,12 +30,11 @@ noncomputable section
 open Bundle Manifold Set Metric Filter Topology
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Geometry.Topology (rayExhaustion lipschitzWith_rayExhaustion
+open DifferentialGeometry.Geometry.Comparison.Soul (rayExhaustion lipschitzWith_rayExhaustion
   rayExhaustion_nonneg rayExhaustion_self)
 
-/-- **K1.** A function convex on `[0, d]` with `ψ d < ψ 0` is below `ψ 0` on `(0, d]`. -/
 theorem lt_left_of_convexOn_Icc {ψ : ℝ → ℝ} {d : ℝ} (hψ : ConvexOn ℝ (Icc 0 d) ψ)
     (hd : ψ d < ψ 0) : ∀ t ∈ Ioc 0 d, ψ t < ψ 0 := by
   intro t ht
@@ -60,14 +57,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- **K2.** Strict outward unit vectors from a drop on the soul: `S ⊆ C` closed and nonempty,
-`C` totally convex, `φ` Lipschitz and convex along the geodesic arcs in `C`, `q ∈ C \ S` with
-`φ < φ q` on `S`. -/
 theorem exists_unit_strict_outward_of_lt
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -105,10 +99,6 @@ theorem exists_unit_strict_outward_of_lt
   rw [g.geodesicFlow_zero hr1] at h
   exact (congrArg (fun y => φ y < φ q) (hflowE q u t)).mpr h
 
-/-- **The last flag set.** A compact, nonempty, totally convex set with empty interior in a
-complete surface contains a soul: a point or a simple closed unit geodesic, compact and totally
-convex, with strict outward unit vectors at every other point of the set. (Point and closed
-geodesic: the set itself; arc: its midpoint.) -/
 theorem exists_soul_of_interior_eq_empty_dim_two
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -140,10 +130,6 @@ theorem exists_soul_of_interior_eq_empty_dim_two
   · exact ⟨C, subset_rfl, hCne, hCc, hconv, Or.inr ⟨p, ℓ, hℓ, hunit, hper, hinj, hC⟩,
       fun q hq hqS => absurd hq hqS⟩
 
-/-- **The flag assembly.** Let `C₀ = {f ≤ 0}`, `f = rayExhaustion o`, and let `C' ⊆ C₀` be a
-compact, nonempty, totally convex set with empty interior such that every point of `C₀ \ C'` has
-strict outward unit vectors towards every closed nonempty `S ⊆ C'`. Then the S-SOUL2 conclusion
-holds. -/
 theorem exists_soul_of_layer_dim_two
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -177,8 +163,6 @@ theorem exists_soul_of_layer_dim_two
     have : rayExhaustion o s ≤ 0 := hC'C₀ (hSC' hs)
     linarith
 
-/-- **The middle layer** `q ∈ C₀ \ C₁`, `C₁ = argmax_{C₀} d(·, ∂C₀)`: strict outward unit vectors
-towards every closed nonempty `S ⊆ C₁` (CMS-B's boundary concavity; no boundary exception). -/
 theorem exists_unit_strict_outward_middle_layer
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -204,4 +188,77 @@ theorem exists_unit_strict_outward_middle_layer
   change -infDist s (frontier C₀) < -infDist q (frontier C₀)
   linarith
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+section SoulStrictOutwardExistence
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold Set Metric Filter Topology
+open scoped Manifold ContDiff ENNReal NNReal
+
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+open DifferentialGeometry.Geometry.Comparison.Soul (rayExhaustion rayExhaustion_self)
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
+variable {r : ℕ∞}
+
+theorem exists_finite_soul_strict_outward_of_interior_eq_empty
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (hdim : Module.finrank ℝ E = 2) (o : M)
+    (hint : interior {x : M | rayExhaustion o x ≤ 0} = ∅) :
+    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ IsTotallyConvexFinite g S ∧
+      ((∃ x, S = {x}) ∨
+        ∃ (p : TangentBundle I M) (ℓ : ℝ), 0 < ℓ ∧ g.inner p.proj p.snd p.snd = 1 ∧
+          g.geodesicFlow p ℓ = p ∧ InjOn (fun t => (g.geodesicFlow p t).proj) (Ico 0 ℓ) ∧
+          S = range (fun t => (g.geodesicFlow p t).proj)) ∧
+      ∀ q ∉ S, ∃ v : E, g.inner q v v = 1 ∧
+        ∀ u ∈ g.finiteMinimizingDirectionsTo S q, g.inner q v u < 0 := by
+  have : ProperSpace M := Manifold.properSpace_of_isRiemannianManifold I
+  obtain ⟨hC₀c, hC₀conv⟩ := isCompact_isTotallyConvexFinite_rayExhaustion_sublevel g hr hnorm hsec o 0
+  have hne : ({x : M | rayExhaustion o x ≤ 0} : Set M).Nonempty :=
+    ⟨o, by change rayExhaustion o o ≤ 0; rw [rayExhaustion_self]⟩
+  exact exists_soul_of_layer_dim_two g hr hnorm hsec hdim o hC₀c hne hC₀conv hint subset_rfl
+    fun _ _ _ _ q hq hq' => absurd hq hq'
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem closedGeodesic_soul_isConnected_isCompact_charts
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    {p : TangentBundle I M} {ℓ : ℝ} (hℓ : 0 < ℓ) (hunit : g.inner p.proj p.snd p.snd = 1)
+    (hper : g.geodesicFlow p ℓ = p)
+    (hinj : InjOn (fun t => (g.geodesicFlow p t).proj) (Ico 0 ℓ)) :
+    IsConnected (range (fun t => (g.geodesicFlow p t).proj)) ∧
+      IsCompact (range (fun t => (g.geodesicFlow p t).proj)) ∧
+      (∀ t, g.inner (g.geodesicFlow p t).proj (g.geodesicFlow p t).snd
+        (g.geodesicFlow p t).snd = 1) ∧
+      ∀ t₀ : ℝ, IsOpenEmbedding (fun t : Ioo (t₀ - ℓ / 2) (t₀ - ℓ / 2 + ℓ) =>
+        (⟨(g.geodesicFlow p t).proj, mem_range_self (t : ℝ)⟩ :
+          range (fun t => (g.geodesicFlow p t).proj))) :=
+  ⟨isConnected_range_proj_geodesicFlow g hr hnorm p,
+    isCompact_range_geodesicFlow g (one_le_two.trans hr)
+      (Bundle.ContMDiffRiemannianMetric.geodesicFlowDomain_eq_univ g hr hnorm) hℓ hper,
+    inner_snd_geodesicFlow_eq_one g hr hnorm hunit,
+    fun t₀ => isOpenEmbedding_restrict_proj_geodesicFlow g hr hnorm hℓ hunit hper hinj (t₀ - ℓ / 2)⟩
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+end
+
+end SoulStrictOutwardExistence

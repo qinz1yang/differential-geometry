@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Covering
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.UpperBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceMass
-import DifferentialGeometry.Topology.Covering.Fiber.FiniteCardinality
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceMass.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Covering
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.UpperBound
+public import DifferentialGeometry.Topology.Covering.Fiber.FiniteCardinality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,17 +15,15 @@ section
 open Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 
 variable {E H M N : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [CompactSpace M] [ConnectedSpace M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
-  [CompactSpace N] [ConnectedSpace N] {D : RealTimeInterval}
+  [CompactSpace N] [ConnectedSpace N] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
@@ -32,7 +33,7 @@ private local instance : BorelSpace N := ⟨rfl⟩
 variable [NeZero (Module.finrank ℝ E)]
 
 private theorem redVolume_le_one_of_compact
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (x : M) {tau : ℝ} (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular) : redVolume S T x tau ≤ 1 := by
   apply redVolume_le_one_of_rm S hS T (RiemannianMetricComplete.of_compact _) x ?_ htau hreg
@@ -41,7 +42,7 @@ private theorem redVolume_le_one_of_compact
   exact ⟨K, hK⟩
 
 theorem natCast_mul_asymptoticReducedVolume_le_one_of_compact_covering
-    (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn S D)
     (p : M → N) (hp : IsLocalDiffeomorph I I ∞ p) (hcover : IsCoveringMap p)
     (k : ℕ) (hcard : ∀ y : N, {x : M | p x = y}.encard = (k : ℕ∞))
     (T : ℝ) (hregular : Iic T ⊆ D.regular)
@@ -63,7 +64,7 @@ theorem natCast_mul_asymptoticReducedVolume_le_one_of_compact_covering
     tendsto_const_nhds.div_atTop (tendsto_id.const_mul_atTop (by norm_num))
   have hfactor : Tendsto (fun r : ℝ => ENNReal.ofReal (Real.exp (-C / (2 * r))))
       atTop (𝓝 1) := by
-    simpa only [Real.exp_zero, ENNReal.ofReal_one, Function.comp_def] using
+    simpa only [Real.exp_zero, _root_.ENNReal.ofReal_one, Function.comp_def] using
       ENNReal.continuous_ofReal.continuousAt.tendsto.comp
         (Real.continuous_exp.continuousAt.tendsto.comp hratio)
   have hlim := ENNReal.Tendsto.mul_const
@@ -76,7 +77,7 @@ theorem natCast_mul_asymptoticReducedVolume_le_one_of_compact_covering
   have hr2 : 1 < r ^ 2 := by nlinarith
   simpa only [Real.sqrt_sq hr0] using hforall (r ^ 2) hr2
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
@@ -85,9 +86,8 @@ section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E H M N : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -95,10 +95,10 @@ variable {E H M N : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [CompactSpace M] [ConnectedSpace M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
-  [CompactSpace N] [ConnectedSpace N] {D : RealTimeInterval}
+  [CompactSpace N] [ConnectedSpace N] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem covering_injective_of_one_half_lt_asymptoticReducedVolume
-    (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn S D)
     (p : M → N) (hp : IsLocalDiffeomorph I I ∞ p) (hcover : IsCoveringMap p)
     (T : ℝ) (hregular : Iic T ⊆ D.regular)
     (hscalar : ∀ t ≤ T, ∀ y : N, 0 ≤ S.scalar t y) (x : M)
@@ -127,6 +127,6 @@ theorem covering_injective_of_one_half_lt_asymptoticReducedVolume
     exact_mod_cast hk
   exact Set.encard_le_one_iff.mp hsmall y z rfl hyz.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

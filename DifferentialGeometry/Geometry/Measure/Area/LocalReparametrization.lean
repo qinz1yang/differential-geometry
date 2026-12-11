@@ -1,13 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
 
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
+public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -19,9 +16,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
-
-
-
 
 theorem riemannianArea_precomp_on (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {φ : ℂ → ℂ} {s : Set ℂ} {C K L : ℝ≥0}

@@ -1,10 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.GradientRegularity
-import DifferentialGeometry.Geometry.Metric.Pullback.ConvexBounds
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
-import DifferentialGeometry.Geometry.HarmonicMap.ChartEquation
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.System.QuadraticRegularity
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.SemilinearRegularity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.GradientRegularity
+public import DifferentialGeometry.Geometry.HarmonicMap.ChartEquation
+public import DifferentialGeometry.Geometry.Metric.Pullback.ConvexBounds
+public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
+
+public section
 
 section
 
@@ -80,10 +83,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set Filter MeasureTheory Metric
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
@@ -94,8 +95,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 local notation "H" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_smooth_centered_chart_of_local_minimality
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M) (y₀ : H)
     (Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ∞)
@@ -123,7 +124,7 @@ theorem exists_smooth_centered_chart_of_local_minimality
               (WithLp.toLp 2 (fun i => (hq i).weakGrad x j)))) :
     ∃ r : ℝ, 0 < r ∧ r < R ∧ ContDiffOn ℝ ∞ z (ball (0 : V) r) ∧
       (∀ k, DeGiorgi.HasWeakDiv (fun x => -(∑ j : Fin 2, ∑ i, ∑ l,
-        chartChristoffel g p i l k ((toEuclidean (E := E)).symm (z x + y₀)) *
+        Connection.ChartBridge.Christoffel.chartChristoffel g p i l k ((toEuclidean (E := E)).symm (z x + y₀)) *
           (hz i).weakGrad x j * (hz l).weakGrad x j)) (hz k).weakGrad (ball (0 : V) r)) := by
   let ψ : H → M := fun y => Φ ((toEuclidean (E := E)).symm y)
   let Ψc : H → M := fun y =>
@@ -145,8 +146,8 @@ theorem exists_smooth_centered_chart_of_local_minimality
   have hsr₀ : s < r₀ := half_lt_self hr₀
   have hsR : s < R := hsr₀.trans hr₀R
   have hclosed : closedBall (0 : V) s ⊆ ball 0 R := closedBall_subset_ball hsR
-  have hsub : ball (0 : V) s ⊆ ball 0 R := ball_subset_ball hsR.le
-  have hsub₀ : ball (0 : V) s ⊆ ball 0 r₀ := ball_subset_ball hsr₀.le
+  have hsub : ball (0 : V) s ⊆ ball 0 R := _root_.Metric.ball_subset_ball hsR.le
+  have hsub₀ : ball (0 : V) s ⊆ ball 0 r₀ := _root_.Metric.ball_subset_ball hsr₀.le
   let hzs (i : Fin (Module.finrank ℝ E)) := (hz i).restrict isOpen_ball hsub
   have hEL : ∀ φ : V → H, ContDiff ℝ ∞ φ → tsupport φ ⊆ ball (0 : V) s →
       (∫ x in ball (0 : V) s, ∑ j : Fin 2,
@@ -158,16 +159,17 @@ theorem exists_smooth_centered_chart_of_local_minimality
     have h := Analysis.Sobolev.integral_metric_energy_variation_eq_zero_of_ball_minimality
       hz hzc hzrange hU hKsource B hB (fun y _ v w => g.symm _ _ _)
       hmin hs hsR hφ hφsupp
-    simpa only [B, hψeq, hzs, DeGiorgi.MemW1pWitness.restrict, DeGiorgi.weakGradientColumn] using h
+    rw [← hψeq]
+    exact h
   obtain ⟨_, _, _, hPDE⟩ := exists_weak_chart_equation_of_centered_metric_variation g p y₀
     (hzc.mono hclosed) (hmap.mono_left hclosed) hzs hEL
   let A (k i l : Fin (Module.finrank ℝ E)) (y : H) :=
-    chartChristoffel g p i l k ((toEuclidean (E := E)).symm (y + y₀))
+    Connection.ChartBridge.Christoffel.chartChristoffel g p i l k ((toEuclidean (E := E)).symm (y + y₀))
   let W := (fun y : H => y + y₀) ⁻¹' chartTargetEuclid (I := 𝓘(ℝ, E)) p
   have hW : IsOpen W := (chartTargetEuclid_isOpen p).preimage (continuous_id.add continuous_const)
   have hA (k i l : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞ (A k i l) W := by
     have hh := chartChristoffel_contDiffOn_interior g p i l k
-    have ht : ContDiffOn ℝ ∞ (chartChristoffel g p i l k) (extChartAt 𝓘(ℝ, E) p).target := by
+    have ht : ContDiffOn ℝ ∞ (Connection.ChartBridge.Christoffel.chartChristoffel g p i l k) (extChartAt 𝓘(ℝ, E) p).target := by
       simpa only [(isOpen_extChartAt_target (I := 𝓘(ℝ, E)) p).interior_eq] using hh
     exact ht.comp ((toEuclidean (E := E)).symm.contDiff.comp
       (contDiff_id.add contDiff_const)).contDiffOn
@@ -178,20 +180,20 @@ theorem exists_smooth_centered_chart_of_local_minimality
     intro φ hφ hφc hφsupp
     have h := hPDE k φ hφ hφsupp
     simp only [neg_mul, integral_neg, neg_neg]
-    simpa only [DeGiorgi.weakGradientColumn, PiLp.toLp_apply, mul_comm, A] using h
+    simp only [DeGiorgi.weakGradientColumn, PiLp.toLp_apply] at h
+    rw [h]
+    exact integral_congr_ae (Filter.Eventually.of_forall fun x => mul_comm _ _)
   have hGeq (i : Fin (Module.finrank ℝ E)) :
       G i =ᵐ[volume.restrict (ball (0 : V) s)] (hzs i).weakGrad :=
     ae_restrict_of_ae_restrict_of_subset hsub₀ (hG i)
-  obtain ⟨r, hr, hrs, hzsm⟩ := exists_contDiffOn_of_quadratic_weak_system hs hzs
+  obtain ⟨r, hr, hrs, hzsm⟩ := Analysis.Elliptic.Euclidean.exists_contDiffOn_of_quadratic_weak_system hs hzs
     (hz1.mono hsub₀) hGeq (by norm_num : (0 : ℝ≥0) < 1 / 8)
     (by norm_num : (1 / 8 : ℝ≥0) < 1) C hC
-    (fun i x hx y hy => by
-      norm_num only [NNReal.coe_div, NNReal.coe_one, NNReal.coe_ofNat]
-      exact hHolder i x (hsub₀ hx) y (hsub₀ hy))
+    (fun i x hx y hy => hHolder i x (hsub₀ hx) y (hsub₀ hy))
     hW (hmap.mono_left hsub) A hA hdiv
   refine ⟨r, hr, hrs.trans hsR, hzsm, ?_⟩
   intro k
-  exact (hdiv k).restrict (ball_subset_ball hrs.le)
+  exact (hdiv k).restrict (_root_.Metric.ball_subset_ball hrs.le)
 
 end DifferentialGeometry.Geometry
 

@@ -1,7 +1,13 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleMultiplication
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.MultiplicationInclusion
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleMultiplication
+public import DifferentialGeometry.Analysis.Sobolev.AddCircle.IteratedMultiplication
+
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff
@@ -9,16 +15,13 @@ namespace AddCircle
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
 section
 open scoped BigOperators
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 theorem iteratedParameterDerivativeHs_scalarHsMul_succ
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n) (k : ℕ)
-    (u v : TensorHs g 0 0 ((n + (k + 1) : ℕ) : ℝ)) :
+    (u v : Tensor.SobolevScale.TensorHs g 0 0 ((n + (k + 1) : ℕ) : ℝ)) :
     let D := (parameterDerivativeHs g (n + k)).comp
       (tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; linarith :
@@ -43,35 +46,10 @@ theorem iteratedParameterDerivativeHs_scalarHsMul_succ
           (by simpa using (show 1 ≤ n + (k + 1) by omega)) u v)) = _
   rw [h, map_add]
 
-
-private theorem scalarH1ToContinuous_inclusion_scalarHsMul
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {n : ℕ} (hn : 1 ≤ n) (u v : TensorHs g 0 0 (n : ℝ))
-    (x : AddCircle (1 : ℝ)) :
-    scalarH1ToContinuous g
-        (tensorHsInclusion (by exact_mod_cast hn : (1 : ℝ) ≤ (n : ℝ))
-          (scalarHsMul g n (by simpa using hn) u v)) x =
-      scalarH1ToContinuous g
-        (tensorHsInclusion (by exact_mod_cast hn : (1 : ℝ) ≤ (n : ℝ)) u) x *
-      scalarH1ToContinuous g
-        (tensorHsInclusion (by exact_mod_cast hn : (1 : ℝ) ≤ (n : ℝ)) v) x := by
-  let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by exact_mod_cast hn : ((1 : ℕ) : ℝ) ≤ (n : ℝ))
-  let E₁ := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ))
-  have hmul : J (scalarHsMul g n (by simpa using hn) u v) =
-      scalarHsMul g 1 (by norm_num) (J u) (J v) :=
-    tensorHsInclusion_scalarHsMul g
-      (by norm_num : Module.finrank ℝ ℝ / 2 + 1 ≤ 1) hn u v
-  have hprod := congrArg (fun w => scalarH1ToContinuous g (E₁ w) x) hmul
-  have heval := scalarH1ToContinuous_scalarHsMul g (J u) (J v) x
-  have h := hprod.trans heval
-  simpa only [J, E₁, ← tensorHsInclusion_trans_apply] using h
-
 theorem iteratedParameterDerivativeHs_scalarHsMul
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n) (k : ℕ)
-    (u v : TensorHs g 0 0 ((n + k : ℕ) : ℝ)) :
+    (u v : Tensor.SobolevScale.TensorHs g 0 0 ((n + k : ℕ) : ℝ)) :
     let jet := fun (j : ℕ) (hj : j ≤ k) =>
       (iteratedParameterDerivativeHs g n j).comp
         (tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -84,68 +62,14 @@ theorem iteratedParameterDerivativeHs_scalarHsMul
           (jet j.val (by omega) u) (jet (k - j.val) (Nat.sub_le _ _) v) := by
   classical
   intro jet
-  let C := (scalarH1ToContinuous g).comp (tensorHsInclusion
-    (g := g) (r := 0) (s := 0)
-      (by exact_mod_cast hn : (1 : ℝ) ≤ (n : ℝ)))
-  let F := fun (w : TensorHs g 0 0 ((n + k : ℕ) : ℝ)) (x : ℝ) =>
-    scalarH1ToContinuous g (tensorHsInclusion
-      (by exact_mod_cast (show 1 ≤ n + k by omega) :
-        (1 : ℝ) ≤ ((n + k : ℕ) : ℝ)) w) (x : AddCircle (1 : ℝ))
-  have hreg (w : TensorHs g 0 0 ((n + k : ℕ) : ℝ)) : ContDiff ℝ k (F w) := by
-    have h := contDiff_scalarH1ToContinuous g k (tensorHsInclusion
-      (by push_cast; exact_mod_cast (show k + 1 ≤ n + k by omega) :
-        (k : ℝ) + 1 ≤ ((n + k : ℕ) : ℝ)) w)
-    simpa only [F, ← tensorHsInclusion_trans_apply] using h
-  have hjet (j : ℕ) (hj : j ≤ k)
-      (w : TensorHs g 0 0 ((n + k : ℕ) : ℝ)) (x : ℝ) :
-      C (jet j hj w) (x : AddCircle (1 : ℝ)) = iteratedDeriv j (F w) x := by
-    have h := congrFun (scalarH1ToContinuous_iteratedParameterDerivativeHs g hn j
-      (tensorHsInclusion (by exact_mod_cast Nat.add_le_add_left hj n :
-        ((n + j : ℕ) : ℝ) ≤ ((n + k : ℕ) : ℝ)) w)) x
-    simpa only [jet, C, F, ContinuousLinearMap.comp_apply,
-      ← tensorHsInclusion_trans_apply] using h
-  apply tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
-    (by exact_mod_cast hn : (1 : ℝ) ≤ (n : ℝ))
-  apply scalarH1ToContinuous_injective g
-  ext z
-  obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective z
-  let E := (ContinuousMap.evalCLM ℝ (x : AddCircle (1 : ℝ))).comp C
-  change E (iteratedParameterDerivativeHs g n k
-    (scalarHsMul g (n + k) (by simpa using (show 1 ≤ n + k by omega)) u v)) = E _
-  have hprod : F (scalarHsMul g (n + k)
-      (by simpa using (show 1 ≤ n + k by omega)) u v) = F u * F v := by
-    funext t
-    exact scalarH1ToContinuous_inclusion_scalarHsMul g (by omega) u v t
-  have hleft := congrFun (scalarH1ToContinuous_iteratedParameterDerivativeHs g hn k
-    (scalarHsMul g (n + k) (by simpa using (show 1 ≤ n + k by omega)) u v)) x
-  change E (iteratedParameterDerivativeHs g n k _) =
-    iteratedDeriv k (F (scalarHsMul g (n + k)
-      (by simpa using (show 1 ≤ n + k by omega)) u v)) x at hleft
-  rw [hprod] at hleft
-  rw [hleft, map_sum]
-  rw [iteratedDeriv_mul (hreg u).contDiffAt (hreg v).contDiffAt,
-    ← Fin.sum_univ_eq_sum_range]
-  apply Finset.sum_congr rfl
-  intro j _
-  have hj : j.val ≤ k := by omega
-  rw [map_smul]
-  change _ = (k.choose (j : ℕ) : ℝ) *
-    C (scalarHsMul g n (by simpa using hn)
-      (jet j.val hj u) (jet (k - j.val) (Nat.sub_le _ _) v)) x
-  rw [show C (scalarHsMul g n (by simpa using hn)
-        (jet j.val hj u) (jet (k - j.val) (Nat.sub_le _ _) v)) x =
-      C (jet j.val hj u) x * C (jet (k - j.val) (Nat.sub_le _ _) v) x from
-        scalarH1ToContinuous_inclusion_scalarHsMul g hn _ _ _]
-  rw [hjet j.val hj u x, hjet (k - j.val) (Nat.sub_le _ _) v x]
-  ring
+  simpa only [jet, ContinuousLinearMap.comp_apply] using iteratedDerivative_mul g hn u v
 
 end
 
 section
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-private def precompBilinear
+def precompBilinear
     {A B C X Y : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B]
@@ -156,7 +80,7 @@ private def precompBilinear
     X →L[ℝ] Y →L[ℝ] C :=
   ((ContinuousLinearMap.precompR Y M).flip R).comp L
 
-private def postcompBilinear
+def postcompBilinear
     {A B C X : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B]
@@ -170,19 +94,19 @@ def iteratedParameterDerivativeMulRemainderCcTensor
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     ℕ → SmoothCcTensor g 0 0 → SmoothCcTensor g 0 0 → SmoothCcTensor g 0 0
   | 0, S, T =>
-      ccOperatorFieldComp g 0 0 0
+      DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0
         (parameterDerivativeCcTensor g (parameterDerivativeCcTensor g S)) T
   | k + 1, S, T =>
       parameterDerivativeCcTensor g (iteratedParameterDerivativeMulRemainderCcTensor g k S T) +
-        ((k + 2 : ℕ) : ℝ) • ccOperatorFieldComp g 0 0 0
+        ((k + 2 : ℕ) : ℝ) • DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0
           (parameterDerivativeCcTensor g (parameterDerivativeCcTensor g S))
           ((parameterDerivativeCcTensor g)^[k + 1] T)
 
 def iteratedParameterDerivativeMulRemainderHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     (n : ℕ) → 1 ≤ n → (k : ℕ) →
-      TensorHs g 0 0 ((n + k + 2 : ℕ) : ℝ) →L[ℝ]
-        TensorHs g 0 0 ((n + k : ℕ) : ℝ) →L[ℝ] TensorHs g 0 0 (n : ℝ)
+      Tensor.SobolevScale.TensorHs g 0 0 ((n + k + 2 : ℕ) : ℝ) →L[ℝ]
+        Tensor.SobolevScale.TensorHs g 0 0 ((n + k : ℕ) : ℝ) →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 (n : ℝ)
   | n, hn, 0 =>
       (scalarHsMul g n (by simpa using hn)).comp (iteratedParameterDerivativeHs g n 2)
   | n, hn, k + 1 =>
@@ -207,15 +131,15 @@ def iteratedParameterDerivativeMulRemainderHs
 theorem iteratedParameterDerivativeMulRemainderHs_zero_apply
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n)
-    (a : TensorHs g 0 0 ((n + 2 : ℕ) : ℝ)) (w : TensorHs g 0 0 (n : ℝ)) :
+    (a : Tensor.SobolevScale.TensorHs g 0 0 ((n + 2 : ℕ) : ℝ)) (w : Tensor.SobolevScale.TensorHs g 0 0 (n : ℝ)) :
     iteratedParameterDerivativeMulRemainderHs g n hn 0 a w =
       scalarHsMul g n (by simpa using hn) (iteratedParameterDerivativeHs g n 2 a) w := rfl
 
 theorem iteratedParameterDerivativeMulRemainderHs_succ_apply
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n) (k : ℕ)
-    (a : TensorHs g 0 0 ((n + (k + 1) + 2 : ℕ) : ℝ))
-    (w : TensorHs g 0 0 ((n + (k + 1) : ℕ) : ℝ)) :
+    (a : Tensor.SobolevScale.TensorHs g 0 0 ((n + (k + 1) + 2 : ℕ) : ℝ))
+    (w : Tensor.SobolevScale.TensorHs g 0 0 ((n + (k + 1) : ℕ) : ℝ)) :
     iteratedParameterDerivativeMulRemainderHs g n hn (k + 1) a w =
       iteratedParameterDerivativeHs g n 1
         (iteratedParameterDerivativeMulRemainderHs g (n + 1) (by omega) k
@@ -234,9 +158,9 @@ theorem iteratedParameterDerivativeMulRemainderHs_apply_ccTensorToHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n) (k : ℕ) (S T : SmoothCcTensor g 0 0) :
     iteratedParameterDerivativeMulRemainderHs g n hn k
-        (ccTensorToHs g 0 ((n + k + 2 : ℕ) : ℝ) S)
-        (ccTensorToHs g 0 ((n + k : ℕ) : ℝ) T) =
-      ccTensorToHs g 0 (n : ℝ)
+        (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n + k + 2 : ℕ) : ℝ) S)
+        (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 ((n + k : ℕ) : ℝ) T) =
+      Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 (n : ℝ)
         (iteratedParameterDerivativeMulRemainderCcTensor g k S T) := by
   induction k generalizing n with
   | zero =>
@@ -249,14 +173,14 @@ theorem iteratedParameterDerivativeMulRemainderHs_apply_ccTensorToHs
       simp only [tensorHsInclusion_ccTensorToHs, ih,
         iteratedParameterDerivativeHs_apply_ccTensorToHs,
         scalarHsMul_apply_ccTensorToHs, iteratedParameterDerivativeMulRemainderCcTensor,
-        ccTensorToHs_add, ccTensorToHs_smul,
+        Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs_add, Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs_smul,
         Function.iterate_succ_apply, Function.iterate_zero, id_eq]
 
 theorem norm_iteratedParameterDerivativeMulRemainderHs_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n) (k : ℕ)
-    (a : TensorHs g 0 0 ((n + k + 2 : ℕ) : ℝ))
-    (w : TensorHs g 0 0 ((n + k : ℕ) : ℝ)) :
+    (a : Tensor.SobolevScale.TensorHs g 0 0 ((n + k + 2 : ℕ) : ℝ))
+    (w : Tensor.SobolevScale.TensorHs g 0 0 ((n + k : ℕ) : ℝ)) :
     ‖iteratedParameterDerivativeMulRemainderHs g n hn k a w‖ ≤
       ‖iteratedParameterDerivativeMulRemainderHs g n hn k‖ * ‖a‖ * ‖w‖ :=
   (iteratedParameterDerivativeMulRemainderHs g n hn k).le_opNorm₂ a w
@@ -264,10 +188,10 @@ theorem norm_iteratedParameterDerivativeMulRemainderHs_le
 end
 
 section
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 private theorem parameter_derivative_cc_add
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -275,36 +199,36 @@ private theorem parameter_derivative_cc_add
     parameterDerivativeCcTensor g (S + T) =
       parameterDerivativeCcTensor g S + parameterDerivativeCcTensor g T := by
   simp only [parameterDerivativeCcTensor, covGrad_add,
-    ← operatorFieldComposition_zero_eq_operatorFieldApply,
-    operatorFieldComposition_add_right]
+    ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply,
+    DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_add_right]
 
 private theorem parameter_derivative_cc_smul
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (c : ℝ) (S : SmoothCcTensor g 0 0) :
     parameterDerivativeCcTensor g (c • S) = c • parameterDerivativeCcTensor g S := by
   simp only [parameterDerivativeCcTensor, covGrad_smul,
-    ← operatorFieldComposition_zero_eq_operatorFieldApply,
-    operatorFieldComposition_smul_right]
+    ← DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply,
+    DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_smul_right]
 
 private theorem scalar0_operator_comp
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (S T : SmoothCcTensor g 0 0) (x : AddCircle (1 : ℝ)) :
-    TensorRSField.scalar0 (ccOperatorFieldComp g 0 0 0 S T).toSection x =
+    TensorRSField.scalar0 (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 S T).toSection x =
       TensorRSField.scalar0 S.toSection x * TensorRSField.scalar0 T.toSection x := by
   let f : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯ :=
     ⟨TensorRSField.scalar0 S.toSection, TensorRSField.scalar0_smooth S.toSection⟩
   have hS : scalarCc g f = S := SmoothCcTensor.ext_scalar0 (scalar0_scalarCc g f)
-  rw [← hS, operatorFieldComposition_zero_eq_operatorFieldApply, app_scalarCc,
+  rw [← hS, DifferentialGeometry.Geometry.Connection.OperatorField.operatorFieldComposition_zero_eq_operatorFieldApply, app_scalarCc,
     scalar0_smul_cc, scalar0_scalarCc]
 
 theorem iteratedParameterDerivativeMulRemainderCcTensor_add_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (k : ℕ) (S T : SmoothCcTensor g 0 0) :
     iteratedParameterDerivativeMulRemainderCcTensor g k S T +
-        ccOperatorFieldComp g 0 0 0 S ((parameterDerivativeCcTensor g)^[k + 2] T) +
-        ((k + 2 : ℕ) : ℝ) • ccOperatorFieldComp g 0 0 0
+        DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 S ((parameterDerivativeCcTensor g)^[k + 2] T) +
+        ((k + 2 : ℕ) : ℝ) • DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0
           (parameterDerivativeCcTensor g S) ((parameterDerivativeCcTensor g)^[k + 1] T) =
-      (parameterDerivativeCcTensor g)^[k + 2] (ccOperatorFieldComp g 0 0 0 S T) := by
+      (parameterDerivativeCcTensor g)^[k + 2] (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 S T) := by
   induction k with
   | zero =>
       simp only [iteratedParameterDerivativeMulRemainderCcTensor,
@@ -320,19 +244,19 @@ theorem iteratedParameterDerivativeMulRemainderCcTensor_add_eq
   | succ k ih =>
       change parameterDerivativeCcTensor g
           (iteratedParameterDerivativeMulRemainderCcTensor g k S T) +
-          ((k + 2 : ℕ) : ℝ) • ccOperatorFieldComp g 0 0 0
+          ((k + 2 : ℕ) : ℝ) • DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0
             (parameterDerivativeCcTensor g (parameterDerivativeCcTensor g S))
             ((parameterDerivativeCcTensor g)^[k + 1] T) +
-          ccOperatorFieldComp g 0 0 0 S ((parameterDerivativeCcTensor g)^[k + 1 + 2] T) +
-          ((k + 1 + 2 : ℕ) : ℝ) • ccOperatorFieldComp g 0 0 0
+          DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 S ((parameterDerivativeCcTensor g)^[k + 1 + 2] T) +
+          ((k + 1 + 2 : ℕ) : ℝ) • DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0
             (parameterDerivativeCcTensor g S)
             ((parameterDerivativeCcTensor g)^[k + 1 + 1] T) = _
       calc
         _ = parameterDerivativeCcTensor g
             (iteratedParameterDerivativeMulRemainderCcTensor g k S T +
-              ccOperatorFieldComp g 0 0 0 S
+              DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 S
                 ((parameterDerivativeCcTensor g)^[k + 2] T) +
-              ((k + 2 : ℕ) : ℝ) • ccOperatorFieldComp g 0 0 0
+              ((k + 2 : ℕ) : ℝ) • DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0
                 (parameterDerivativeCcTensor g S)
                 ((parameterDerivativeCcTensor g)^[k + 1] T)) := by
           have hnext : (parameterDerivativeCcTensor g)^[k + 1 + 2] T =
@@ -351,23 +275,22 @@ theorem iteratedParameterDerivativeMulRemainderCcTensor_add_eq
           push_cast
           ring
         _ = parameterDerivativeCcTensor g
-            ((parameterDerivativeCcTensor g)^[k + 2] (ccOperatorFieldComp g 0 0 0 S T)) :=
+            ((parameterDerivativeCcTensor g)^[k + 2] (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 S T)) :=
           congrArg (parameterDerivativeCcTensor g) ih
         _ = (parameterDerivativeCcTensor g)^[k + 1 + 2]
-            (ccOperatorFieldComp g 0 0 0 S T) :=
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 S T) :=
           (Function.iterate_succ_apply' (parameterDerivativeCcTensor g) (k + 2)
-            (ccOperatorFieldComp g 0 0 0 S T)).symm
+            (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 S T)).symm
 
 end
 
 section
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 theorem iteratedParameterDerivativeMulRemainderHs_add_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n) (k : ℕ)
-    (a w : TensorHs g 0 0 ((n + k + 2 : ℕ) : ℝ)) :
+    (a w : Tensor.SobolevScale.TensorHs g 0 0 ((n + k + 2 : ℕ) : ℝ)) :
     let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by exact_mod_cast (show n ≤ n + k + 2 by omega) :
         (n : ℝ) ≤ ((n + k + 2 : ℕ) : ℝ))
@@ -425,17 +348,16 @@ theorem iteratedParameterDerivativeMulRemainderHs_add_eq
 end
 
 section
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 private theorem scalarH0ContinuousMul_smooth_product
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (S T : SmoothCcTensor g 0 0) :
-    scalarH0ContinuousMul g (scalarH1ToContinuous g (ccTensorToHs g 0 1 S))
-        (ccTensorToHs g 0 0 T) =
-      ccTensorToHs g 0 0 (ccOperatorFieldComp g 0 0 0 S T) := by
+    scalarH0ContinuousMul g (scalarH1ToContinuous g (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1 S))
+        (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 0 T) =
+      Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 0 (DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp g 0 0 0 S T) := by
   have h := tensorHsInclusion_scalarHsMul_zero g
-    (ccTensorToHs g 0 ((1 : ℕ) : ℝ) S) (ccTensorToHs g 0 ((1 : ℕ) : ℝ) T)
+    (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) S) (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 ((1 : ℕ) : ℝ) T)
   dsimp only at h
   simp only [scalarHsMul_apply_ccTensorToHs, ContinuousLinearMap.comp_apply,
     tensorHsInclusion_ccTensorToHs] at h
@@ -443,8 +365,8 @@ private theorem scalarH0ContinuousMul_smooth_product
 
 theorem iteratedParameterDerivativeHs_scalarHsMul_zero
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
-    (a : TensorHs g 0 0 ((k + 3 : ℕ) : ℝ))
-    (w : TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) :
+    (a : Tensor.SobolevScale.TensorHs g 0 0 ((k + 3 : ℕ) : ℝ))
+    (w : Tensor.SobolevScale.TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) :
     let E₀ := tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (0 : ℝ) ≤ ((0 : ℕ) : ℝ))
     let D := E₀.comp ((iteratedParameterDerivativeHs g 0 (k + 2)).comp
@@ -513,9 +435,9 @@ theorem iteratedParameterDerivativeHs_scalarHsMul_zero
     scalarHsMul_apply_ccTensorToHs, iteratedParameterDerivativeHs_apply_ccTensorToHs,
     iteratedParameterDerivativeMulRemainderHs_apply_ccTensorToHs,
     Function.iterate_one, scalarH0ContinuousMul_smooth_product]
-  have h := congrArg (ccTensorToHs g 0 (0 : ℝ))
+  have h := congrArg (Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 (0 : ℝ))
     (iteratedParameterDerivativeMulRemainderCcTensor_add_eq g k S T)
-  simp only [ccTensorToHs_add, ccTensorToHs_smul] at h
+  simp only [Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs_add, Analysis.Sobolev.TensorHilbert.CovariantJet.ccTensorToHs_smul] at h
   exact h.symm
 
 end

@@ -1,23 +1,15 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Construction
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.LocalPiece
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.JetBlend
+module
 
-/-!
-# The local step of the collar straightening at a boundary point, in collar coordinates
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Construction
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.JetBlend
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.LocalPiece
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 
-`eventually_injOn_isInvertible_straighten`: at a boundary point `p` of `A`, the straightened maps
-`f j = cB ∘ (ret × projIcc) ∘ X j` on the collar `{rA < δ'}`, where
-`X j = straightenBlend rA (δ j) (M j) g` blends the model
-`M j x = (us j (πA x), 0) + rA x • ws j (πA x)` with the target data `g = (e ∘ πB ∘ h, rB ∘ h)`,
-are eventually injective with invertible `mfderiv` on one fixed neighbourhood of `p`.
-
-Coordinates: `κ (y, t) = cA (φ⁻¹ y, t)` on `S = ball y₀ r ×ˢ [0, r)` (`φ` the chart of `∂A` at
-`p`). In these coordinates `X j ∘ κ` is the Euclidean blend of `collarJet_close` for the data
-`a j = (us j ∘ φ⁻¹, 0)`, `b j = ws j ∘ φ⁻¹` with `G = g ∘ κ`; `Γ = (e ∘ πB, rB)` composed with
-`f j` is `P ∘ X j ∘ κ` with `P (v, s) = (e (ret v), s)`; `DG (y₀, 0)` is injective because
-`u = e ∘ πB ∘ h` is an immersion of `∂A` and the normal component `w p` of `∂_t G` is positive.
-Then `eventually_injOn_isInvertible_of_collarBlend`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -25,41 +17,40 @@ noncomputable section
 
 open Set Function Filter Metric
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.VectorField DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Boundary.Model
+open DifferentialGeometry.VectorField DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
 theorem norm_prod_mk_zero {F : Type*} [NormedAddCommGroup F] (v : F) : ‖(v, (0 : ℝ))‖ = ‖v‖ := by
   simp [Prod.norm_def]
 
-/-- **Local step of the collar straightening at a boundary point.** -/
 theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     {A : Type*} [TopologicalSpace A] [ChartedSpace (EuclideanHalfSpace (n + 1)) A]
     [IsManifold (𝓡∂ (n + 1)) ∞ A]
     {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanHalfSpace (n + 1)) B]
     [IsManifold (𝓡∂ (n + 1)) ∞ B] {N : ℕ}
     {aA : ℝ} [Fact ((0 : ℝ) < aA)]
-    {cA : BoundaryManifold (𝓡∂ (n + 1)) A × Icc (0 : ℝ) aA → A}
+    {cA : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A × Icc (0 : ℝ) aA → A}
     (hcA : ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
       (𝓡∂ (n + 1)) ∞ cA)
     (hcA0 : ∀ p, cA (p, ⟨0, le_rfl, (Fact.out : (0 : ℝ) < aA).le⟩) = p)
     {rA : A → ℝ} (hrA : Continuous rA) (hrA0 : ∀ x, 0 ≤ rA x)
     (hrcA : ∀ q, rA (cA q) = q.2.val)
-    {πA : A → BoundaryManifold (𝓡∂ (n + 1)) A} (hπA : ContinuousOn πA {x | rA x < aA})
-    (hπcA : ∀ q : BoundaryManifold (𝓡∂ (n + 1)) A × Icc (0 : ℝ) aA, q.2.val < aA → πA (cA q) = q.1)
+    {πA : A → DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A} (hπA : ContinuousOn πA {x | rA x < aA})
+    (hπcA : ∀ q : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A × Icc (0 : ℝ) aA, q.2.val < aA → πA (cA q) = q.1)
     (hcπA : ∀ x (hx : rA x < aA), cA (πA x, ⟨rA x, hrA0 x, hx.le⟩) = x)
     {aB : ℝ} [Fact ((0 : ℝ) < aB)]
-    {cB : BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB → B}
+    {cB : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB → B}
     {rB : B → ℝ} (hrB : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, ℝ) ∞ rB) (hrcB : ∀ q, rB (cB q) = q.2.val)
-    {πB : B → BoundaryManifold (𝓡∂ (n + 1)) B}
+    {πB : B → DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) B}
     (hπB : ContMDiffOn (𝓡∂ (n + 1)) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ πB
       {y | rB y < aB})
-    (hπcB : ∀ q : BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB, q.2.val < aB → πB (cB q) = q.1)
-    {e : BoundaryManifold (𝓡∂ (n + 1)) B → EuclideanSpace ℝ (Fin N)}
+    (hπcB : ∀ q : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB, q.2.val < aB → πB (cB q) = q.1)
+    {e : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) B → EuclideanSpace ℝ (Fin N)}
     (he : ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, EuclideanSpace ℝ (Fin N))
       ∞ e)
-    {ret : EuclideanSpace ℝ (Fin N) → BoundaryManifold (𝓡∂ (n + 1)) B}
+    {ret : EuclideanSpace ℝ (Fin N) → DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) B}
     {U : Set (EuclideanSpace ℝ (Fin N))} (hU : IsOpen U) (heU : range e ⊆ U)
     (hret : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin N))
       (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ ret U)
@@ -68,34 +59,34 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     {g : A → EuclideanSpace ℝ (Fin N) × ℝ}
     (hg : ContMDiffOn (𝓡∂ (n + 1)) 𝓘(ℝ, EuclideanSpace ℝ (Fin N) × ℝ) 1 g {x | rA x < δ'})
     (hge : ∀ x, rA x < δ' → (g x).1 ∈ range e)
-    {u : BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N)}
+    {u : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N)}
     (hu : ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, EuclideanSpace ℝ (Fin N))
       1 u)
     (hui : ∀ p, Injective (mfderiv (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))
       𝓘(ℝ, EuclideanSpace ℝ (Fin N)) u p))
-    (hgu : ∀ p : BoundaryManifold (𝓡∂ (n + 1)) A, g p = (u p, 0))
-    {w : BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N) × ℝ}
+    (hgu : ∀ p : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A, g p = (u p, 0))
+    {w : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N) × ℝ}
     (hw : ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))
       𝓘(ℝ, EuclideanSpace ℝ (Fin N) × ℝ) 1 w)
     (hwg : ∀ p, w p = derivWithin
       (fun t => g (cA (p, projIcc 0 aA (Fact.out : (0 : ℝ) < aA).le t))) (Icc 0 aA) 0)
     (hlam : ∀ p, 0 < (w p).2)
     {δ : ℕ → ℝ} (hδpos : ∀ j, 0 < δ j) (hδlim : Tendsto δ atTop (𝓝 0))
-    {us : ℕ → BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N)}
+    {us : ℕ → DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N)}
     (hus : ∀ j, ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))
       𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ (us j))
     (husU : ∀ j p, ‖us j p - u p‖ ≤ δ j / (j + 1))
-    (husC : ∀ (p : BoundaryManifold (𝓡∂ (n + 1)) A)
+    (husC : ∀ (p : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A)
       (K : Set (EuclideanSpace ℝ (Fin (n + 1 - 1)))), IsCompact K →
       K ⊆ (extChartAt (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) p).target →
       MapCPConvergenceOn K 1
         (fun j y => us j ((extChartAt (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) p).symm y))
         (fun y => u ((extChartAt (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) p).symm y)))
-    {ws : ℕ → BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N) × ℝ}
+    {ws : ℕ → DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A → EuclideanSpace ℝ (Fin N) × ℝ}
     (hws : ∀ j, ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))
       𝓘(ℝ, EuclideanSpace ℝ (Fin N) × ℝ) ∞ (ws j))
     (hwsU : TendstoUniformly ws w atTop)
-    (hwsC : ∀ (p : BoundaryManifold (𝓡∂ (n + 1)) A)
+    (hwsC : ∀ (p : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A)
       (K : Set (EuclideanSpace ℝ (Fin (n + 1 - 1)))), IsCompact K →
       K ⊆ (extChartAt (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) p).target →
       MapCPConvergenceOn K 1
@@ -107,7 +98,7 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     (hfX : ∀ j x, rA x < δ' → f j x = cB (ret (straightenBlend rA (δ j) (M j) g x).1,
       projIcc 0 aB (Fact.out : (0 : ℝ) < aB).le (straightenBlend rA (δ j) (M j) g x).2))
     (hX2 : ∀ j x, rA x < δ' → (straightenBlend rA (δ j) (M j) g x).2 ∈ Ico 0 aB)
-    (p : BoundaryManifold (𝓡∂ (n + 1)) A) :
+    (p : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A) :
     ∃ V ∈ 𝓝 (p : A), ∀ᶠ j in atTop,
       InjOn (f j) V ∧ ∀ x ∈ V, (mfderiv (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) (f j) x).IsInvertible := by
   have ha : (0 : ℝ) < aA := Fact.out
@@ -125,7 +116,6 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
         (fun z : EuclideanSpace ℝ (Fin (n + 1 - 1)) × ℝ => projIcc 0 aA ha.le z.2) T₀ :=
       contMDiffOn_projIcc.comp contDiff_snd.contMDiff.contMDiffOn (fun z hz => hz.2)
     exact hcA.comp_contMDiffOn (h1.prodMk h2)
-  -- the radius and the half-ball region
   have htgt : IsOpen φ.target := isOpen_extChartAt_target (I := (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))) p
   have hy₀t : y₀ ∈ φ.target := mem_extChartAt_target (I := (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)))) p
   obtain ⟨r₀, hr₀, hr₀t⟩ : ∃ r₀ > 0, closedBall y₀ r₀ ⊆ φ.target := by
@@ -156,7 +146,6 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
   have hπp : πA p = p := by
     have h1 := hπcA (p, ⟨0, le_rfl, ha.le⟩) ha
     rwa [hcA0] at h1
-  -- the target data in coordinates
   set G : EuclideanSpace ℝ (Fin (n + 1 - 1)) × ℝ → EuclideanSpace ℝ (Fin N) × ℝ :=
     fun z => g (κ z) with hG
   have hGS : ContDiffOn ℝ 1 G S := by
@@ -169,9 +158,8 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
   set L := fderivWithin ℝ G S (y₀, 0) with hL
   have hGd : HasFDerivWithinAt G L S (y₀, 0) :=
     ((hGS.differentiableOn one_ne_zero) _ hz₀).hasFDerivWithinAt
-  -- chart expressions of the boundary data
   have hchart : ∀ {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] {m : ℕ∞}
-      {v : BoundaryManifold (𝓡∂ (n + 1)) A → F}, ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, F) m v →
+      {v : DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold (𝓡∂ (n + 1)) A → F}, ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) 𝓘(ℝ, F) m v →
       ContDiffOn ℝ m (fun y => v (φ.symm y)) φ.target := fun hv =>
     contMDiffOn_iff_contDiffOn.mp (hv.comp_contMDiffOn
       ((contMDiffOn_extChartAt_symm (n := ∞) p).of_le (by exact_mod_cast le_top)))
@@ -252,7 +240,6 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     have hv1 : v.1 = 0 := hDinj (by rw [h1, map_zero])
     exact Prod.ext hv1 hv2
   obtain ⟨c, hc, hcL⟩ := exists_pos_mul_norm_le_of_injective hLinj
-  -- the projection `P` fixing `G`
   set P : EuclideanSpace ℝ (Fin N) × ℝ → EuclideanSpace ℝ (Fin N) × ℝ :=
     fun ζ => (e (ret ζ.1), ζ.2) with hPdef
   have heret : ContDiffOn ℝ ∞ (fun v => e (ret v)) U :=
@@ -278,7 +265,6 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     have h2 : HasFDerivWithinAt (fun z => P (G z)) L S (y₀, 0) :=
       hGd.congr (fun z hz => hPG z hz) (hPG _ hz₀)
     exact (hSu _ hz₀).eq h1 h2
-  -- the jet data
   have hinl : ∀ T : EuclideanSpace ℝ (Fin (n + 1 - 1)) →L[ℝ] EuclideanSpace ℝ (Fin N),
       ‖(ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin N)) ℝ).comp T‖ ≤ ‖T‖ := fun T =>
     ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun v => by
@@ -311,10 +297,11 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     refine (husU j _).trans ?_
     have hj' : (1 : ℝ) / ε < j + 1 := by
       have : (j₁ : ℝ) ≤ j := by exact_mod_cast hj
-      linarith
+      exact lt_of_lt_of_le hj₁ (this.trans (le_add_of_nonneg_right zero_le_one))
     rw [div_lt_iff₀ hε] at hj'
     rw [div_le_iff₀ (by positivity)]
-    nlinarith [hδpos j]
+    simpa only [one_mul, mul_one, mul_assoc, mul_left_comm, mul_comm] using
+      mul_le_mul_of_nonneg_right hj'.le (hδpos j).le
   have hha' : ∀ ε > 0, ∃ r' > 0, ∀ᶠ j in atTop, ∀ y ∈ ball y₀ r',
       ‖a' j y - L.comp (ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin (n + 1 - 1))) ℝ)‖ ≤ ε := by
     intro ε hε
@@ -354,14 +341,12 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
       _ ≤ ‖fderiv ℝ (b j) y - fderiv ℝ wc y₀‖ + ‖fderiv ℝ wc y₀‖ := norm_add_le _ _
       _ ≤ 1 + ‖fderiv ℝ wc y₀‖ := add_le_add h1 le_rfl
       _ = ‖fderiv ℝ wc y₀‖ + 1 := add_comm _ _
-  -- the Euclidean blends
   obtain ⟨Cρ, hCρ⟩ := exists_abs_deriv_collarTransition_le
   obtain ⟨X', hXd, hX⟩ := collarJet_close (ρ := collarTransition)
     (contDiff_collarTransition.differentiable (by simp)) hCρ
-    (fun t ht => collarTransition_eq_one (by linarith))
+    (fun t ht => collarTransition_eq_one (by linarith only [ht]))
     (fun t ht => deriv_collarTransition_eq_zero_of_one_le ht) collarTransition_mem_Icc hrpos hGS
     had hbd hδlim hδpos hha hha' hhb hhb'
-  -- the factorisation through `P`
   set Γ : B → EuclideanSpace ℝ (Fin N) × ℝ := fun y => (e (πB y), rB y) with hΓ
   have hXe : ∀ j, ∀ z ∈ S, straightenBlend rA (δ j) (M j) g (κ z) =
       collarBlend collarTransition (ContinuousLinearMap.snd ℝ (EuclideanSpace ℝ (Fin (n + 1 - 1))) ℝ)
@@ -392,7 +377,6 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
       exact h2.2
     exact (hΓs.contMDiffAt ((isOpen_lt hrB.continuous continuous_const).mem_nhds hlt)
       ).mdifferentiableAt (by simp)
-  -- the parametrisation `κ`
   have hκd : ∀ z ∈ S, MDifferentiableWithinAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1 - 1)) × ℝ) (𝓡∂ (n + 1)) κ
       S z := fun z hz => ((hκc.mono hST₀) z hz).mdifferentiableWithinAt (by simp)
   have hκn : ∀ r' > 0, κ '' (S ∩ ball (y₀, 0) r') ∈ 𝓝 (κ (y₀, 0)) := by
@@ -403,7 +387,7 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     have hφo : IsOpen (φ.source ∩ φ ⁻¹' ball y₀ s) :=
       (continuousOn_extChartAt p).isOpen_inter_preimage (isOpen_extChartAt_source p) isOpen_ball
     have hVo : IsOpen ({x | rA x < s} ∩ πA ⁻¹' (φ.source ∩ φ ⁻¹' ball y₀ s)) :=
-      (hπA.mono fun x (hx : rA x < s) => (lt_trans hx hsa : rA x < aA)).isOpen_inter_preimage
+      (hπA.mono (t := {x | rA x < s}) fun x (hx : rA x < s) => (lt_trans hx hsa : rA x < aA)).isOpen_inter_preimage
         (isOpen_lt hrA continuous_const) hφo
     have hpV : κ (y₀, 0) ∈ {x | rA x < s} ∩ πA ⁻¹' (φ.source ∩ φ ⁻¹' ball y₀ s) := by
       rw [hκz₀]
@@ -429,7 +413,6 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     · change cA (φ.symm (φ (πA x)), projIcc 0 aA ha.le (rA x)) = x
       rw [φ.left_inv hx2, projIcc_of_mem _ ⟨hrA0 x, hxa.le⟩]
       exact hcπA x hxa
-  -- dimensions
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1 - 1)) × ℝ) =
       Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) := by
     rw [Module.finrank_prod, finrank_euclideanSpace_fin, finrank_euclideanSpace_fin,

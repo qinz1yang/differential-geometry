@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticConvergence
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import DifferentialGeometry.Topology.Order.LiminfSum
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticConvergence
+public import DifferentialGeometry.Topology.Order.LiminfSum
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+public section
 
 noncomputable section
 

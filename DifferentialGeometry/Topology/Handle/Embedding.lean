@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import DifferentialGeometry.Topology.Embedding.Sphere
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.SmoothEmbedding
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Handle.Manifold
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology
 
@@ -15,12 +17,12 @@ variable (k : ℕ) [NeZero k]
 
 attribute [local instance] cellBoundaryChartedSpace cellBoundaryIsManifold
 
-private theorem cellBoundarySphereHomeomorph_contMDiff :
+theorem cellBoundarySphereHomeomorph_contMDiff :
     ContMDiff (𝓡 (k - 1)) (𝓡 (k - 1)) ∞ (cellBoundarySphereHomeomorph k) := by
   exact (cellBoundaryInclusion_contMDiff k).codRestrict_sphere
     (fun x => (cellBoundarySphereHomeomorph k x).property)
 
-private theorem cellBoundarySphereHomeomorph_symm_contMDiff :
+theorem cellBoundarySphereHomeomorph_symm_contMDiff :
     ContMDiff (𝓡 (k - 1)) (𝓡 (k - 1)) ∞ (cellBoundarySphereHomeomorph k).symm := by
   intro x
   let h := cellBoundarySphereHomeomorph k
@@ -74,7 +76,7 @@ private theorem closedCellBoundaryAmbientValue_contDiff (m : ℕ) (i : Fin (m + 
     ContDiff ℝ ∞ (closedCellBoundaryAmbientValue m i) := by
   exact closedCellCons_contDiff.comp
     ((contDiff_const.sub (contDiff_norm_sq ℝ)).prodMk
-      (closedCellTail_contDiff.comp (closedCellPermute_contDiff (Equiv.swap i 0))))
+      (closedCellTail_contDiff.comp ((closedCellPermute (Equiv.swap i 0)).contDiff)))
 
 private theorem closedCellPermute_swap_twice (m : ℕ) (i : Fin (m + 1))
     (x : EuclideanSpace ℝ (Fin (m + 1))) :
@@ -226,7 +228,9 @@ theorem closedCellInclusion_isSmoothEmbedding :
     ((modelWithCornersEuclideanHalfSpace (m + 1)).symm y)).val) = y
   rw [hval]
   rw [(chartAt (EuclideanHalfSpace (m + 1)) x).right_inv htarget.1]
-  exact congrArg Subtype.val (modelWithCornersEuclideanHalfSpace_symm_range y htarget.2)
+  exact congrArg Subtype.val
+    (modelWithCornersEuclideanHalfSpace_symm_apply_of_le (n := m + 1) (x := y)
+      (by rcases htarget.2 with ⟨w, rfl⟩; exact w.2))
 
 attribute [local instance] closedCellChartedSpace
 

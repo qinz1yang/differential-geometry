@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Function Manifold TopologicalSpace
@@ -26,11 +30,9 @@ def preimage (e : Diffeomorph I J M N n) (U : Opens N) :
     exact e.symm.contMDiff.comp contMDiff_subtype_val
   exact ⟨h.toEquiv, hf, hg⟩
 
-
 theorem preimage_apply (e : Diffeomorph I J M N n) (U : Opens N)
     (x : (⟨e ⁻¹' U, U.isOpen.preimage e.continuous⟩ : Opens M)) :
     (preimage e U x : N) = e x.val := rfl
-
 
 theorem preimage_symm_apply (e : Diffeomorph I J M N n) (U : Opens N) (y : U) :
     ((preimage e U).symm y : M) = e.symm y.val := rfl

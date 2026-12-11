@@ -1,16 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCornerThree
+module
 
-/-!
-# The apex germs of the spherical compact fold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
+public import DifferentialGeometry.Analysis.Complex.StereographicRotation
+public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 
-Lane CF-S, tier 2, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §0 and §4). The rotated disc coordinates are Möbius
-maps, holomorphic off the antipode of their vertex with nonvanishing derivative
-(`hasDerivAt_rotOne_sph`, `hasDerivAt_rotTwo_sph`), so the apex models `3/2 + rotOne^{p₁}/2` and
-`-3/2 + rotTwo^{p₂}/2` are smooth there (`contDiffAt_sphApexOne`, `contDiffAt_sphApexTwo`) and have
-positive Jacobian off their vertex (`det_fderiv_sphApexOne_pos`, `det_fderiv_sphApexTwo_pos`). The
-outer germ at `v₃ = 0` is the curvature-free `compactOuterGerm` (`CompactFoldGerms`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,18 +13,9 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-theorem hasDerivAt_sphMoeb {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
-    HasDerivAt (sphMoeb a) ((1 + conj a * a) / (1 + conj a * z) ^ 2) z := by
-  have h1 : HasDerivAt (fun u : ℂ => u - a) 1 z := (hasDerivAt_id z).sub_const a
-  have h2 : HasDerivAt (fun u : ℂ => 1 + conj a * u) (conj a) z := by
-    simpa using ((hasDerivAt_id z).const_mul (conj a)).const_add 1
-  refine (h1.div h2 h).congr_deriv ?_
-  field_simp
-  ring
 
-namespace CompactShape
 
 variable {σ : CompactShape}
 
@@ -49,21 +34,13 @@ theorem hasDerivAt_rotOne_sph {z : ℂ} (h : 1 + conj σ.vertexOne * z ≠ 0) :
   have e : σ.rotOne = fun w => -exp (-((σ.θ₃ : ℂ) * I)) * sphMoeb σ.vertexOne w :=
     funext (rotOne_eq_mul_sph hs)
   rw [e]
-  exact (hasDerivAt_sphMoeb h).const_mul _
+  exact (Complex.hasDerivAt_sphMoeb h).const_mul _
 
 theorem hasDerivAt_rotTwo_sph {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
     HasDerivAt σ.rotTwo (-exp ((σ.θ₂ : ℂ) * I) *
       ((1 + conj σ.vertexTwo * σ.vertexTwo) / (1 + conj σ.vertexTwo * z) ^ 2)) z := by
   rw [rotTwo_eq_fun_sph hs]
-  exact (hasDerivAt_sphMoeb (by rwa [conj_vertexTwo_sph])).const_mul _
-
-theorem contDiffAt_sphApexOne {z : ℂ} (h : 1 + conj σ.vertexOne * z ≠ 0) :
-    ContDiffAt ℝ ∞ σ.sphApexOne z :=
-  contDiffAt_const.add (((contDiffAt_rotOne_sph hs h).pow σ.p₁).div_const 2)
-
-theorem contDiffAt_sphApexTwo {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
-    ContDiffAt ℝ ∞ σ.sphApexTwo z :=
-  contDiffAt_const.add (((contDiffAt_rotTwo_sph hs h).pow σ.p₂).div_const 2)
+  exact (Complex.hasDerivAt_sphMoeb (by rwa [conj_vertexTwo_sph])).const_mul _
 
 theorem det_fderiv_sphApexOne_pos {z : ℂ} (h : 1 + conj σ.vertexOne * z ≠ 0)
     (hz : σ.rotOne z ≠ 0) : 0 < (fderiv ℝ σ.sphApexOne z).det := by
@@ -94,6 +71,6 @@ theorem det_fderiv_sphApexTwo_pos {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0)
 
 end Spherical
 
-end CompactShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

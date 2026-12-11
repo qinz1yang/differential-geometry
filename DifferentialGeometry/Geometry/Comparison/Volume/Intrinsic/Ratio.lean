@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
-import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
-import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.MeanCurvature
+public import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
+public import DifferentialGeometry.Analysis.Calculus.MonotoneRatio
+
+public section
+
 
 set_option autoImplicit false
 
@@ -10,18 +15,16 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped ContDiff Manifold Matrix Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic
 
-open CovariantDerivativeAlong
-open Exponential
-open Geodesic
-open Variation
-open BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Integral.Measure
+
+
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -32,8 +35,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [riemannianBundle : RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [pseudoEMetricSpace : PseudoEMetricSpace M]
@@ -45,13 +48,13 @@ variable [pseudoEMetricSpace : PseudoEMetricSpace M]
 omit [CompleteSpace E] in
 theorem intrinsicCross_anti
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (q b : Real)
     (hq : 0 ≤ q)
     (hd : 0 < Module.finrank Real E - 1)
     (hu : 0 < g.inner p u u)
     (hno : ∀ t ∈ Set.Ioo (0 : Real) b,
-      ¬ IsConjVec (I := I) g hEnorm p
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
         ((t • u : TangentSpace I p) : E))
     (hRic : RicciBoundedBelow (I := I) g
       (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2))) :
@@ -59,26 +62,26 @@ theorem intrinsicCross_anti
       LinearIndependent Real v ∧
       (∀ i, g.inner p u (v i) = 0) ∧
       let γ := intrinsicGeodesic (I := I) g hEnorm p u
-      let V := fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)
+      let V := fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
       let ell := Real.sqrt (g.inner p u u)
       ∀ s t, s ∈ Set.Ioo (0 : Real) b → t ∈ Set.Ioo (0 : Real) b → s ≤ t →
         curveDensity (I := I) g γ V t *
-            hyperbolicDensity (q * ell) (Module.finrank Real E - 1) s ≤
+            HyperbolicModel.hyperbolicDensity (q * ell) (Module.finrank Real E - 1) s ≤
           curveDensity (I := I) g γ V s *
-            hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t := by
+            HyperbolicModel.hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t := by
   obtain ⟨v, hv, hperp, hanti⟩ :=
-    exists_intrRatio (I := I) g hEnorm p u q b hq hd hu hno hRic
+    Bishop.exists_intrRatio (I := I) g hEnorm p u q b hq hd hu hno hRic
   refine ⟨v, hv, hperp, ?_⟩
   intro γ V ell s t hs ht hst
   have hqell : 0 ≤ q * ell := mul_nonneg hq (Real.sqrt_nonneg _)
-  have hps : 0 < hyperbolicDensity (q * ell) (Module.finrank Real E - 1) s :=
+  have hps : 0 < HyperbolicModel.hyperbolicDensity (q * ell) (Module.finrank Real E - 1) s :=
     hyperbolicDensity_pos hqell hs.1
-  have hpt : 0 < hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t :=
+  have hpt : 0 < HyperbolicModel.hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t :=
     hyperbolicDensity_pos hqell ht.1
   have hR : curveDensity (I := I) g γ V t /
-        hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t ≤
+        HyperbolicModel.hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t ≤
       curveDensity (I := I) g γ V s /
-        hyperbolicDensity (q * ell) (Module.finrank Real E - 1) s :=
+        HyperbolicModel.hyperbolicDensity (q * ell) (Module.finrank Real E - 1) s :=
     hanti hs ht hst
   rw [div_le_div_iff₀ hpt hps] at hR
   exact hR
@@ -95,49 +98,38 @@ omit riemannianBundle
   riemannianManifold
   completeSpaceM
   continuousRiemannianBundle in
-theorem densUB_of_pole
+theorem curveDensity_le_mul_hyperbolicDensity_of_antitoneOn_div_of_eventually_le
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (g : SmoothRiemannianMetric I M) (γ : Real → M)
     (V : ι → ∀ t, TangentSpace I (γ t)) {q' : Real} {d : ℕ} {b N : Real}
     (hq' : 0 ≤ q')
     (hanti : AntitoneOn
-      (fun t => curveDensity (I := I) g γ V t / hyperbolicDensity q' d t)
+      (fun t => curveDensity (I := I) g γ V t / HyperbolicModel.hyperbolicDensity q' d t)
       (Set.Ioo (0 : Real) b))
     (hcap : ∀ᶠ t in 𝓝[>] (0 : Real),
-      curveDensity (I := I) g γ V t / hyperbolicDensity q' d t ≤ N) :
+      curveDensity (I := I) g γ V t / HyperbolicModel.hyperbolicDensity q' d t ≤ N) :
     ∀ t ∈ Set.Ioo (0 : Real) b,
-      curveDensity (I := I) g γ V t ≤ N * hyperbolicDensity q' d t := by
-  intro t ht
-  have hev : ∀ᶠ s in 𝓝[>] (0 : Real),
-      curveDensity (I := I) g γ V s / hyperbolicDensity q' d s ≤ N ∧
-        s ∈ Set.Ioo (0 : Real) t := by
-    filter_upwards [hcap, Ioo_mem_nhdsGT ht.1] with s hsN hsIoo
-    exact ⟨hsN, hsIoo⟩
-  obtain ⟨s, hsN, hs⟩ := hev.exists
-  have hsb : s ∈ Set.Ioo (0 : Real) b := ⟨hs.1, hs.2.trans ht.2⟩
-  have hRt : curveDensity (I := I) g γ V t / hyperbolicDensity q' d t ≤ N :=
-    le_trans (hanti hsb ht hs.2.le) hsN
-  have hpt : 0 < hyperbolicDensity q' d t := hyperbolicDensity_pos hq' ht.1
-  rwa [div_le_iff₀ hpt] at hRt
-
+      curveDensity (I := I) g γ V t ≤ N * HyperbolicModel.hyperbolicDensity q' d t :=
+  DifferentialGeometry.Analysis.le_mul_of_antitoneOn_div_of_eventually_le
+    (fun _ ht => hyperbolicDensity_pos hq' ht.1) hanti hcap
 
 private lemma hyperbolicSn_ge_id {q : Real} (hq : 0 ≤ q) {t : Real} (ht : 0 ≤ t) :
-    t ≤ hyperbolicSn q t := by
+    t ≤ HyperbolicModel.hyperbolicSn q t := by
   by_cases hq0 : q = 0
-  · simp [hyperbolicSn, hq0]
+  · simp [HyperbolicModel.hyperbolicSn, hq0]
   · have hqpos : 0 < q := lt_of_le_of_ne hq (Ne.symm hq0)
-    rw [hyperbolicSn, ite_eq_right hq0, le_div_iff₀ hqpos]
+    rw [HyperbolicModel.hyperbolicSn, ite_eq_right hq0, le_div_iff₀ hqpos]
     calc t * q = q * t := mul_comm _ _
       _ ≤ Real.sinh (q * t) := Real.self_le_sinh_iff.mpr (mul_nonneg hq ht)
 
 private lemma hyperbolicDens_ge_pow {q : Real} (hq : 0 ≤ q) {d : ℕ} {t : Real}
-    (ht : 0 ≤ t) : t ^ d ≤ hyperbolicDensity q d t := by
-  rw [hyperbolicDensity]
+    (ht : 0 ≤ t) : t ^ d ≤ HyperbolicModel.hyperbolicDensity q d t := by
+  rw [HyperbolicModel.hyperbolicDensity]
   exact pow_le_pow_left₀ ht (hyperbolicSn_ge_id hq ht) d
 
 private theorem intrinsicPoleCap
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (q : Real) (hq : 0 ≤ q)
     (v : Fin (Module.finrank Real E - 1) → TangentSpace I p)
     (hv : LinearIndependent Real v)
@@ -145,11 +137,11 @@ private theorem intrinsicPoleCap
     (hu : 0 < g.inner p u u) :
     ∃ N : Real, 0 < N ∧ ∀ᶠ t in 𝓝[>] (0 : Real),
       curveDensity (I := I) g (intrinsicGeodesic (I := I) g hEnorm p u)
-          (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)) t /
-        hyperbolicDensity (q * Real.sqrt (g.inner p u u))
+          (fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)) t /
+        HyperbolicModel.hyperbolicDensity (q * Real.sqrt (g.inner p u u))
           (Module.finrank Real E - 1) t ≤ N := by
   classical
-  obtain ⟨B, hBnone, hBsome⟩ := exists_perp_basis (I := I) g p u v hv hperp hu
+  obtain ⟨B, hBnone, hBsome⟩ := DifferentialGeometry.Geometry.Metric.exists_perp_basis (I := I) g p u v hv hperp hu
   let ue : E := (u : E)
   set ell : Real := Real.sqrt (g.inner p u u) with hell_def
   have hqell : 0 ≤ q * ell := mul_nonneg hq (Real.sqrt_nonneg _)
@@ -159,11 +151,11 @@ private theorem intrinsicPoleCap
     simp at hu
   have hue_ne : ue ≠ 0 := hu_ne
   have hunorm : 0 < ‖ue‖ := norm_pos_iff.mpr hue_ne
-  set b₀ : Real := expMapC2Radius (I := I) g p / ‖ue‖ with hb₀_def
+  set b₀ : Real := Exponential.GaussLemma.expMapC2Radius (I := I) g p / ‖ue‖ with hb₀_def
   have hb₀ : 0 < b₀ :=
-    div_pos (expMapC2Radius_pos (I := I) g p) hunorm
+    div_pos (Exponential.GaussLemma.expMapC2Radius_pos (I := I) g p) hunorm
   have hrad : ∀ r ∈ Set.Ioo (0 : Real) b₀,
-      ‖r • ue‖ < expMapC2Radius (I := I) g p := by
+      ‖r • ue‖ < Exponential.GaussLemma.expMapC2Radius (I := I) g p := by
     intro r hr
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr.1, ← lt_div_iff₀ hunorm]
     exact hr.2
@@ -171,13 +163,13 @@ private theorem intrinsicPoleCap
       (expMapDiffeo (I := I) g p).source := by
     intro r hr
     change r • ue ∈ (expMapDiffeo (I := I) g p).source
-    exact mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p (hrad r hr)
+    exact Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p (hrad r hr)
   have hBperp : ∀ i, g.inner p ue (B (some i)) = 0 := by
     intro i
     rw [hBsome i]
     exact hperp i
   obtain ⟨c, hc, _hcval, hdensity⟩ :=
-    normalDensity_curve (I := I) g p ue B hBnone hBperp hsrc hrad
+    JacobiRiccati.normalDensity_curve (I := I) g p ue B hBnone hBperp hsrc hrad
   have hcontAt : ContinuousAt (normalChartDensity (I := I) g p) 0 := by
     have hcont : ContinuousOn (normalChartDensity (I := I) g p)
         (expMapDiffeo (I := I) g p).source := by
@@ -207,28 +199,28 @@ private theorem intrinsicPoleCap
     exact htend.eventually hbnd
   have hcurveEq : ∀ᶠ t in 𝓝[>] (0 : Real),
       curveDensity (I := I) g (intrinsicGeodesic (I := I) g hEnorm p u)
-          (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)) t =
-        curveDensity (I := I) g (radialCurve (I := I) g p ue)
-          (fun i => radialJacobiField (I := I) g p ue (B (some i))) t := by
+          (fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)) t =
+        curveDensity (I := I) g (Exponential.radialCurve (I := I) g p ue)
+          (fun i => Exponential.Variation.radialJacobiField (I := I) g p ue (B (some i))) t := by
     have hcurve : ∀ᶠ t in 𝓝[>] (0 : Real),
         intrinsicGeodesic (I := I) g hEnorm p u t =
-          radialCurve (I := I) g p ue t := by
-      filter_upwards [intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p ue (0 : E)]
+          Exponential.radialCurve (I := I) g p ue t := by
+      filter_upwards [Bishop.intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p ue (0 : E)]
         with t ht using ht.1
     have hfields : ∀ᶠ t in 𝓝[>] (0 : Real), ∀ i,
-        (intrinsicJacobi (I := I) g hEnorm p u (v i) t : E) =
-          (radialJacobiField (I := I) g p ue (B (some i)) t : E) := by
+        (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i) t : E) =
+          (Exponential.Variation.radialJacobiField (I := I) g p ue (B (some i)) t : E) := by
       refine Filter.eventually_all.2 (fun i => ?_)
-      filter_upwards [intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p ue (v i : E)]
+      filter_upwards [Bishop.intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p ue (v i : E)]
         with t ht
       rw [hBsome i]
       exact ht.2
     filter_upwards [hcurve, hfields] with t hct hft
     have hgram :
         curveGram (I := I) g (intrinsicGeodesic (I := I) g hEnorm p u)
-            (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)) t =
-          curveGram (I := I) g (radialCurve (I := I) g p ue)
-            (fun i => radialJacobiField (I := I) g p ue (B (some i))) t := by
+            (fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)) t =
+          curveGram (I := I) g (Exponential.radialCurve (I := I) g p ue)
+            (fun i => Exponential.Variation.radialJacobiField (I := I) g p ue (B (some i))) t := by
       ext i j
       simp only [curveGram, Matrix.of_apply]
       rw [hct, hft i, hft j]
@@ -239,16 +231,16 @@ private theorem intrinsicPoleCap
   filter_upwards [hncd_t, hcurveEq, self_mem_nhdsWithin, hwin]
     with t hncdt hcurvet htpos htwin
   have ht0 : 0 < t := htpos
-  set CDr : Real := curveDensity (I := I) g (radialCurve (I := I) g p ue)
-    (fun i => radialJacobiField (I := I) g p ue (B (some i))) t with hCDr_def
+  set CDr : Real := curveDensity (I := I) g (Exponential.radialCurve (I := I) g p ue)
+    (fun i => Exponential.Variation.radialJacobiField (I := I) g p ue (B (some i))) t with hCDr_def
   have hdens_t : t ^ (Module.finrank Real E - 1) *
       normalChartDensity (I := I) g p (t • ue) = c * CDr := by
     have := hdensity t htwin
     rwa [Fintype.card_fin] at this
-  have hHDpos : 0 < hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t :=
+  have hHDpos : 0 < HyperbolicModel.hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t :=
     hyperbolicDensity_pos hqell ht0
   have hHDge : t ^ (Module.finrank Real E - 1) ≤
-      hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t :=
+      HyperbolicModel.hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t :=
     hyperbolicDens_ge_pow hqell ht0.le
   rw [hcurvet, div_le_div_iff₀ hHDpos hc]
   have hCDrc : CDr * c = t ^ (Module.finrank Real E - 1) *
@@ -260,18 +252,18 @@ private theorem intrinsicPoleCap
       ≤ t ^ (Module.finrank Real E - 1) * M₀ :=
         mul_le_mul_of_nonneg_left hncdt.le (pow_nonneg ht0.le _)
     _ = M₀ * t ^ (Module.finrank Real E - 1) := by ring
-    _ ≤ M₀ * hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t :=
+    _ ≤ M₀ * HyperbolicModel.hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t :=
         mul_le_mul_of_nonneg_left hHDge hM₀pos.le
 
 theorem intrinsicDens_le_hyperbolic
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (q b : Real)
     (hq : 0 ≤ q)
     (hd : 0 < Module.finrank Real E - 1)
     (hu : 0 < g.inner p u u)
     (hno : ∀ t ∈ Set.Ioo (0 : Real) b,
-      ¬ IsConjVec (I := I) g hEnorm p
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
         ((t • u : TangentSpace I p) : E))
     (hRic : RicciBoundedBelow (I := I) g
       (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2))) :
@@ -279,40 +271,40 @@ theorem intrinsicDens_le_hyperbolic
       LinearIndependent Real v ∧
       (∀ i, g.inner p u (v i) = 0) ∧
       let γ := intrinsicGeodesic (I := I) g hEnorm p u
-      let V := fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)
+      let V := fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)
       let ell := Real.sqrt (g.inner p u u)
       ∃ N : Real, 0 < N ∧ ∀ t ∈ Set.Ioo (0 : Real) b,
         curveDensity (I := I) g γ V t ≤
-          N * hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t := by
+          N * HyperbolicModel.hyperbolicDensity (q * ell) (Module.finrank Real E - 1) t := by
   obtain ⟨v, hv, hperp, hanti⟩ :=
-    exists_intrRatio (I := I) g hEnorm p u q b hq hd hu hno hRic
+    Bishop.exists_intrRatio (I := I) g hEnorm p u q b hq hd hu hno hRic
   refine ⟨v, hv, hperp, ?_⟩
   intro γ V ell
   obtain ⟨N, hN, hcap⟩ := intrinsicPoleCap (I := I) g hEnorm p u q hq v hv hperp hu
   exact ⟨N, hN,
-    densUB_of_pole (I := I) g γ V (mul_nonneg hq (Real.sqrt_nonneg _)) hanti hcap⟩
+    curveDensity_le_mul_hyperbolicDensity_of_antitoneOn_div_of_eventually_le (I := I) g γ V (mul_nonneg hq (Real.sqrt_nonneg _)) hanti hcap⟩
 
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 theorem intrinsicNoConj_min
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {O x : M} (v : TangentSpace I O)
     (hexp : expMapIntrinsic (I := I) g hEnorm O v = x)
     (hlen : Real.sqrt (g.inner O v v) = (riemannianEDist I O x).toReal)
     (hr : 0 < (riemannianEDist I O x).toReal)
     {s₀ : Real} (hs₀ : s₀ ∈ Set.Ioo (0 : Real) 1) :
-    let z := intrinsicVelocityLift (I := I) g hEnorm O v s₀
+    let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀
     let uTail : TangentSpace I z.proj := (1 - s₀) • z.snd
     ∀ t ∈ Set.Ioo (0 : Real) 1,
-      ¬ IsConjVec (I := I) g hEnorm z.proj
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm z.proj
         ((t • uTail : TangentSpace I z.proj) : E) := by
   intro z uTail t ht
-  exact tail_no_conj (I := I) g hEnorm v hexp hlen hr hs₀ t
+  exact Variation.NoConjugatePoints.tail_no_conj (I := I) g hEnorm v hexp hlen hr hs₀ t
     (Set.Ioo_subset_Ioc_self ht)
 
-end VolumeComparison
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic
 
 end

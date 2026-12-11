@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.SmoothParametrization
-import DifferentialGeometry.Topology.Manifold.NestedBallShell
+module
+
+public import DifferentialGeometry.Geometry.Boundary.SmoothParametrization
+public import DifferentialGeometry.Topology.Manifold.NestedBallShell
+
+public section
 
 noncomputable section
 open Set Metric Topology Manifold
@@ -7,7 +11,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E H W F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceSupWeight
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceCutoff
+module
 
-open DifferentialGeometry.PDE.RicciFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceSupWeight
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -10,11 +13,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
-open scoped _root_.Manifold ContDiff BigOperators Bundle _root_.Topology
+open scoped _root_.Manifold ContDiff BigOperators _root_.Bundle _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -24,8 +27,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 variable [I.Boundaryless]
 variable [VectorBundle Real E (TangentSpace I : M → Type _)]
-
-
 
 section Solution
 
@@ -37,13 +38,12 @@ def shiFixedCutoffError (d : ℕ) (T r₁ r₂ Clap Cconn Hb : Real) : Real :=
     (shiInitialCutoffB d T 1 r₁ r₂ Clap +
       shiInitialCutoffD r₁ r₂ Cconn * (2 * Real.sqrt T * Hb))
 
-
 theorem shiFixedCutoffError_nonneg (d : ℕ) (T r₁ r₂ Clap Cconn Hb : Real) :
     0 ≤ shiFixedCutoffError d T r₁ r₂ Clap Cconn Hb :=
   le_trans (shiInitialCutoffA_nonneg _ _ _ _ _) (le_max_left _ _)
 
 def ShiInitialDistanceCutoff.toFixedCutoff
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T r₁ r₂ A Bcst Dcoef : Real} {p : M} {Theta : Real → M → Real}
     (idc : ShiInitialDistanceCutoff (I := I) S T p r₁ r₂ A Bcst Dcoef Theta)
     (hA : 0 ≤ A) (hD : 0 ≤ Dcoef)
@@ -53,7 +53,7 @@ def ShiInitialDistanceCutoff.toFixedCutoff
     (hTheta : ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M, 0 < idc.chi x →
       ∃ s ∈ Set.Ioc (0 : Real) t,
         Theta t x ≤ cn * Real.sqrt (s * nablaKRm04NormSqIntrinsic (I := I) S 1 s x)) :
-    ShiFixedCutoff (I := I) (flowG (I := I) S) T
+    ShiFixedCutoff (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
       (max A (Bcst + Dcoef * (cn * Hbound))) where
   chi := fun _ y => idc.chi y
   support := idc.support
@@ -104,48 +104,48 @@ variable [CompleteSpace E] [IsManifold I 2 M] [BoundarylessManifold I M]
 
 omit [VectorBundle Real E (TangentSpace I : M → Type _)] [BoundarylessManifold I M] in
 theorem exists_shiFixedCutoff_ball_error_of_curvature_continuousOn
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {T Ksec R r₁ r₂ Hb Clap Cconn : Real} (p : M)
     (hT : 0 < T) (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hcont : ∀ x : M, ContinuousOn
       (fun t => nablaKRm04NormSqIntrinsic (I := I) S 1 t x) (Set.Icc 0 T))
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R})
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
-          (S.base.metric 0) y Ksec)
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I)
+          (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ 1)
     (hr₁ : 0 < r₁) (hr₁₂ : r₁ < r₂) (hr₂R : r₂ ≤ R)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn)
     (hlap : InitialDistanceFlowLaplacianBound (I := I) S T p
-      {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal R}
       r₁ Ksec Clap Cconn (nablaRmSupWeight (I := I) S))
     (hHb0 : 0 ≤ Hb)
     (hHb : ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₂ →
+      riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₂ →
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) ≤ Hb / Real.sqrt t) :
-    ∃ fc : ShiFixedCutoff (I := I) (flowG (I := I) S) T
+    ∃ fc : ShiFixedCutoff (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
         (shiFixedCutoffError (Module.finrank Real E) T r₁ r₂ Clap Cconn Hb),
       (∀ t : Real, ∀ x : M,
-        riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₁ →
+        riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₁ →
           fc.chi t x = 1) ∧
       fc.support ⊆ {y : M |
-        riemannianEDistOf (I := I) (S.base.metric 0) p y < ENNReal.ofReal r₂} := by
+        riemannianEDistOf (I := I) (S.metric 0) p y < ENNReal.ofReal r₂} := by
   classical
   obtain ⟨idc⟩ :=
-    nonempty_shiInitialDistanceCutoff_of_solution (I := I) S hS (K := 1) p hT hslab
+    nonempty_shiInitialDistanceCutoff_of_solution (I := I) S hS (K := 1) p hslab
       hreg hball hKsec hsec hu hr₁ hr₁₂ hr₂R hClap
       hCconn (fun t y => nablaRmSupWeight_nonneg (I := I) S t y) hlap
   have hball : ∀ y : M, 0 < idc.chi y →
-      riemannianEDistOf (I := I) (S.base.metric 0) p y < ENNReal.ofReal r₂ := by
+      riemannianEDistOf (I := I) (S.metric 0) p y < ENNReal.ofReal r₂ := by
     intro y hy
     refine idc.support_subset_ball ?_
     by_contra hns
@@ -189,44 +189,43 @@ theorem exists_shiFixedCutoff_ball_error_of_curvature_continuousOn
 omit [VectorBundle Real E (TangentSpace I : M → Type _)] in
 theorem exists_shiFixedCutoff_ball_error_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega))
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     {T Ksec R r₁ r₂ Hb Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R})
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
-          (S.base.metric 0) y Ksec)
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I)
+          (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ 1)
     (hr₁ : 0 < r₁) (hr₁₂ : r₁ < r₂) (hr₂R : r₂ ≤ R)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn)
     (hlap : InitialDistanceFlowLaplacianBound (I := I) S T p
-      {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal R}
       r₁ Ksec Clap Cconn (nablaRmSupWeight (I := I) S))
     (hHb0 : 0 ≤ Hb)
     (hHb : ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₂ →
+      riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₂ →
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) ≤ Hb / Real.sqrt t) :
-    ∃ fc : ShiFixedCutoff (I := I) (flowG (I := I) S) T
+    ∃ fc : ShiFixedCutoff (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
         (shiFixedCutoffError (Module.finrank Real E) T r₁ r₂ Clap Cconn Hb),
       (∀ t : Real, ∀ x : M,
-        riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₁ →
+        riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₁ →
           fc.chi t x = 1) ∧
       fc.support ⊆ {y : M |
-        riemannianEDistOf (I := I) (S.base.metric 0) p y < ENNReal.ofReal r₂} := by
+        riemannianEDistOf (I := I) (S.metric 0) p y < ENNReal.ofReal r₂} := by
   have hslab : Set.Icc (0 : Real) T ⊆
-      (RealTimeInterval.closedOpen alpha omega halphaomega).carrier := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).carrier := by
     intro s hs
     exact ⟨le_trans halpha.le hs.1, lt_of_le_of_lt hs.2 hTomega⟩
   have hIccReg : Set.Icc (0 : Real) T ⊆
-      (RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
     intro s hs
     exact ⟨lt_of_lt_of_le halpha hs.1, lt_of_le_of_lt hs.2 hTomega⟩
   exact exists_shiFixedCutoff_ball_error_of_curvature_continuousOn S hS p hT hslab
@@ -237,59 +236,53 @@ theorem exists_shiFixedCutoff_ball_error_of_solution
 omit [VectorBundle Real E (TangentSpace I : M → Type _)] in
 theorem exists_shiFixedCutoff_ball_of_solution
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega))
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     {T Ksec R r₁ r₂ Hb Clap Cconn : Real} (p : M)
     (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega)
     (hball : IsCompact {y : M |
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R})
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R})
     (hKsec : Ksec ≤ 0)
     (hsec : ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
-        Geometry.Riemannian.SectionalBoundedBelowAt (I := I)
-          (S.base.metric 0) y Ksec)
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
+        DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (I := I)
+          (S.metric 0) y Ksec)
     (hu : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p y ≤ ENNReal.ofReal R →
+      riemannianEDistOf (I := I) (S.metric 0) p y ≤ ENNReal.ofReal R →
         nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ 1)
     (hr₁ : 0 < r₁) (hr₁₂ : r₁ < r₂) (hr₂R : r₂ ≤ R)
     (hClap : 0 ≤ Clap) (hCconn : 0 ≤ Cconn)
     (hlap : InitialDistanceFlowLaplacianBound (I := I) S T p
-      {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
+      {y : M | riemannianEDistOf (I := I) (S.metric 0) p y ≤
         ENNReal.ofReal R}
       r₁ Ksec Clap Cconn (nablaRmSupWeight (I := I) S))
     (hHb0 : 0 ≤ Hb)
     (hHb : ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₂ →
+      riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₂ →
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) ≤ Hb / Real.sqrt t) :
-    ∃ (e : Real) (fc : ShiFixedCutoff (I := I) (flowG (I := I) S) T e), 0 ≤ e ∧
+    ∃ (e : Real) (fc : ShiFixedCutoff (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T e), 0 ≤ e ∧
       (∀ t : Real, ∀ x : M,
-        riemannianEDistOf (I := I) (S.base.metric 0) p x ≤ ENNReal.ofReal r₁ →
+        riemannianEDistOf (I := I) (S.metric 0) p x ≤ ENNReal.ofReal r₁ →
           fc.chi t x = 1) ∧
       fc.support ⊆ {y : M |
-        riemannianEDistOf (I := I) (S.base.metric 0) p y < ENNReal.ofReal r₂} := by
+        riemannianEDistOf (I := I) (S.metric 0) p y < ENNReal.ofReal r₂} := by
   obtain ⟨fc, hone, hsupp⟩ :=
     exists_shiFixedCutoff_ball_error_of_solution (I := I) S hS (R := R) p halpha hT
       hTomega hball hKsec hsec hu hr₁ hr₁₂ hr₂R hClap hCconn hlap hHb0 hHb
   exact ⟨_, fc, shiFixedCutoffError_nonneg _ _ _ _ _ _ _, hone, hsupp⟩
 
-
-
 def shiLocalRadius (R : Real) (j : ℕ) : Real := R / 2 + R / 2 ^ (j + 2)
-
 
 theorem shiLocalRadius_zero (R : Real) : shiLocalRadius R 0 = 3 * R / 4 := by
   rw [shiLocalRadius]
   norm_num
   ring
 
-
 theorem half_lt_shiLocalRadius {R : Real} (hR : 0 < R) (j : ℕ) :
     R / 2 < shiLocalRadius R j := by
   have hpos : 0 < R / 2 ^ (j + 2) := by positivity
   rw [shiLocalRadius]
   linarith
-
 
 theorem shiLocalRadius_le {R : Real} (hR : 0 < R) (j : ℕ) : shiLocalRadius R j ≤ R := by
   have h2 : (2 : Real) ≤ 2 ^ (j + 2) := by
@@ -300,10 +293,8 @@ theorem shiLocalRadius_le {R : Real} (hR : 0 < R) (j : ℕ) : shiLocalRadius R j
   rw [shiLocalRadius]
   linarith
 
-
 theorem shiLocalRadius_pos {R : Real} (hR : 0 < R) (j : ℕ) : 0 < shiLocalRadius R j :=
   lt_trans (by linarith) (half_lt_shiLocalRadius hR j)
-
 
 theorem shiLocalRadius_antitone {R : Real} (hR : 0 < R) : Antitone (shiLocalRadius R) := by
   intro i j hij
@@ -313,7 +304,6 @@ theorem shiLocalRadius_antitone {R : Real} (hR : 0 < R) : Antitone (shiLocalRadi
     div_le_div_of_nonneg_left hR.le (by positivity) hpow
   rw [shiLocalRadius, shiLocalRadius]
   linarith
-
 
 theorem shiLocalRadius_succ_lt {R : Real} (hR : 0 < R) (j : ℕ) :
     shiLocalRadius R (j + 1) < shiLocalRadius R j := by
@@ -327,17 +317,17 @@ theorem shiLocalRadius_succ_lt {R : Real} (hR : 0 < R) (j : ℕ) :
 omit [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)]
   [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem shi_local_all_orders_unnormalized_of_normalized
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {T K R C : Real} {m : ℕ} (p : M)
-    (hK : 0 < K) (h0 : (0 : Real) ∈ D.carrier)
+    (hK : 0 < K)
     (hnorm : ∀ s ∈ Set.Ioc (0 : Real) (K * T), ∀ x : M,
       riemannianEDistOf (I := I)
-          ((parabolicSolution (I := I) S 0 K hK h0).base.metric 0) p x ≤
+          ((parabolicSolution (I := I) S 0 K hK).metric 0) p x ≤
             ENNReal.ofReal (R / 2) →
         Real.sqrt (s ^ m * nablaKRm04NormSqIntrinsic (I := I)
-          (parabolicSolution (I := I) S 0 K hK h0) m s x) ≤ C) :
+          (parabolicSolution (I := I) S 0 K hK) m s x) ≤ C) :
     ∀ t ∈ Set.Ioc (0 : Real) T, ∀ x : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) p x ≤
+      riemannianEDistOf (I := I) (S.metric 0) p x ≤
           ENNReal.ofReal (R / (2 * Real.sqrt K)) →
         Real.sqrt (t ^ m * nablaKRm04NormSqIntrinsic (I := I) S m t x) ≤ C * K := by
   intro t ht x hball
@@ -347,16 +337,16 @@ theorem shi_local_all_orders_unnormalized_of_normalized
   have hsqKne : Real.sqrt K ≠ 0 := ne_of_gt hsqK
   have hKt : K * t ∈ Set.Ioc (0 : Real) (K * T) :=
     ⟨mul_pos hK ht.1, mul_le_mul_of_nonneg_left ht.2 hK.le⟩
-  have hmetric : (parabolicSolution (I := I) S 0 K hK h0).base.metric 0 =
-      scaleMetric (I := I) K hK (S.base.metric 0) := by
-    have h := congrFun (parabolicSolution_metric (I := I) S 0 K hK h0) 0
+  have hmetric : (parabolicSolution (I := I) S 0 K hK).metric 0 =
+      scaleMetric (I := I) K hK (S.metric 0) := by
+    have h := congrFun (parabolicSolution_metric (I := I) S 0 K hK) 0
     rw [h, parabolicTime_zero]
   have hball' : riemannianEDistOf (I := I)
-      ((parabolicSolution (I := I) S 0 K hK h0).base.metric 0) p x ≤
+      ((parabolicSolution (I := I) S 0 K hK).metric 0) p x ≤
         ENNReal.ofReal (R / 2) := by
-    rw [hmetric, edistOf_scale K hK (S.base.metric 0) p x]
+    rw [hmetric, edistOf_scale K hK (S.metric 0) p x]
     calc ENNReal.ofReal (Real.sqrt K) *
-          riemannianEDistOf (I := I) (S.base.metric 0) p x
+          riemannianEDistOf (I := I) (S.metric 0) p x
         ≤ ENNReal.ofReal (Real.sqrt K) *
             ENNReal.ofReal (R / (2 * Real.sqrt K)) := mul_le_mul' le_rfl hball
       _ = ENNReal.ofReal (R / 2) := by
@@ -368,7 +358,7 @@ theorem shi_local_all_orders_unnormalized_of_normalized
     unfold parabolicTime
     field_simp
     ring
-  rw [parabolicNablaKRmNormSq (I := I) S 0 K hK h0 m (K * t) x, hptime] at hkey
+  rw [parabolicNablaKRmNormSq (I := I) S 0 K hK m (K * t) x, hptime] at hkey
   have hcancel : K ^ m * (K⁻¹) ^ m = 1 := by
     rw [← mul_pow, mul_inv_cancel₀ hKne, one_pow]
   have hrw : (K * t) ^ m *
@@ -389,6 +379,6 @@ theorem shi_local_all_orders_unnormalized_of_normalized
 
 end Solution
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

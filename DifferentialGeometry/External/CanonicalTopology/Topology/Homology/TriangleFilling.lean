@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.TriangleFaces
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.TrianglePathBoundary
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.ConvexPlaneExtension
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathEvaluation
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.TriangleFaces
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.TrianglePathBoundary
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.ConvexPlaneExtension
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathEvaluation
+
+@[expose] public section
 
 /-! # Actual singular triangle fillings from simple connectivity -/
 

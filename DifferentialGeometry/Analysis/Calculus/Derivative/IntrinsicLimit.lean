@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.SemiconcaveDerivativeLimit
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Analysis.Convex.SemiconcaveDerivativeLimit
+
+public section
 
 noncomputable section
 

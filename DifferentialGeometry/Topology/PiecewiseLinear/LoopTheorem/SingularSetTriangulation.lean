@@ -3,10 +3,34 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
-import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetOfCrossing
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.LocalAtTarget
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+public section
 
 open Set Topology
 
@@ -22,9 +46,9 @@ theorem card_le_two_of_locally_injOn_into_line
     {s : Finset E} (hs : s ∈ G.faces) : s.card ≤ 2 := by
   classical
   by_contra hcon
-  obtain ⟨x, hxopen⟩ : ∃ x, x ∈ openSimplex s :=
+  obtain ⟨x, hxopen⟩ : ∃ x, x ∈ Analysis.Convex.openSimplex s :=
     ⟨_, centroid_mem_openSimplex (G.nonempty_of_mem_faces hs)⟩
-  have hxhull : x ∈ convexHull ℝ (s : Set E) := openSimplex_subset_convexHull s hxopen
+  have hxhull : x ∈ convexHull ℝ (s : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxopen
   have hxspace : x ∈ G.space := G.convexHull_subset_space hs hxhull
   obtain ⟨g, L, S, hLdim, hS, hgpa, hginj, hgL⟩ := hgerm x hxspace
   obtain ⟨O, hO, hxO, hOS⟩ := mem_nhdsWithin.mp hS

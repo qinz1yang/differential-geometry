@@ -1,20 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.WeightedEnergy
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ExponentialWeight
-import DifferentialGeometry.Analysis.Calculus.Cutoff.RiemannianExhaustion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.WeightedIntegrability
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.RiemannianExhaustion
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ExponentialWeight
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.WeightedIntegrability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.WeightedEnergy
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Geometry.Metric.Coordinates
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -25,8 +28,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem forward_unique_on_Ioo_of_uniform_bounds_of_bounded_density_tendsto_zero [ConnectedSpace M]
     (g₁ g₂ : ℝ → SmoothRiemannianMetric I M)
     {a b : ℝ} (hab : a < b)
@@ -62,7 +65,7 @@ theorem forward_unique_on_Ioo_of_uniform_bounds_of_bounded_density_tendsto_zero 
           (metricCov_smooth (I := I) (g₂ t)))) x) ≤ D₂)
     (g₀ : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g₀)
     (p : M) {q Λ D : ℝ} (hq : 0 ≤ q) (hΛ : 1 ≤ Λ)
-    (hRic : Geometry.Riemannian.BonnetMyers.RicciBoundedBelow g₀
+    (hRic : DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow g₀
       (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2)))
     (hbase : ∀ t ∈ Ioo a b, ∀ x, ∀ v : TangentSpace I x,
       Λ⁻¹ * g₀.inner x v v ≤ (g₁ t).inner x v v ∧
@@ -77,25 +80,25 @@ theorem forward_unique_on_Ioo_of_uniform_bounds_of_bounded_density_tendsto_zero 
     dsimp only [c]
     linarith
   obtain ⟨η, hηpos, _, hηgrad, hηsq⟩ :=
-    exists_positive_smooth_exp_distance_weight_integrable_sq g₀ hcomplete p hq hRic hc
+    Integration.Measure.Riemannian.exists_positive_smooth_exp_distance_weight_integrable_sq g₀ hcomplete p hq hRic hc
   let μ : Measure M := ENNReal.ofReal (Real.sqrt (Λ ^ Module.finrank ℝ E)) •
-    riemannianVolumeMeasure (I := I) (M := M) g₀
+    Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g₀
   have hημ : Integrable (fun x => η x ^ 2) μ := hηsq.smul_measure ENNReal.ofReal_ne_top
   have hμ (t : ℝ) (ht : t ∈ Ioo a b) : riemannianMeasureFamily g₁ t ≤ μ := by
     rw [riemannianMeasureFamily_def]
-    exact volumeMeasure_le (I := I) (M := M) g₀ (g₁ t) (zero_lt_one.trans_le hΛ) (fun x v => (hbase t ht x v).2)
+    exact Integration.Measure.Riemannian.volumeMeasure_le (I := I) (M := M) g₀ (g₁ t) (zero_lt_one.trans_le hΛ) (fun x v => (hbase t ht x v).2)
   have hηgradAll : ∀ t ∈ Ioo a b, ∀ x,
       normSq0S (g₁ t) x 1 (differential1FormFun η x) ≤
         (Λ * (9 * c ^ 2)) * η x ^ 2 := by
     intro t ht x
-    have htensor := normSq0S_upper_le_of_equiv g₀ (g₁ t) x 1 hΛ (hbase t ht x)
+    have htensor := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_upper_le_of_equiv g₀ (g₁ t) x 1 hΛ (hbase t ht x)
       (differential1FormFun η x)
     rw [pow_one] at htensor
     exact (htensor.trans (mul_le_mul_of_nonneg_left (hηgrad x)
       (zero_le_one.trans hΛ))).trans_eq (mul_assoc _ _ _).symm
   let Kex := manifoldCompactExhaustion (I := I) (M := M)
   obtain ⟨L, _, χ, hχsupp, hχrange, hχone, hχgrad⟩ :=
-    Geometry.Metric.exists_contMDiff_compactExhaustion_cutoff_of_uniformEquivalent
+    Calculus.Cutoff.exists_contMDiff_compactExhaustion_cutoff_of_uniformEquivalent
       g₀ hcomplete p Kex g₁ (Ioo a b) hΛ hbase
   have hweighted (t : ℝ) (ht : t ∈ Ioo a b) :
       Integrable (fun x => η x ^ 2 * forwardUniqueDensity (I := I) g₁ g₂ t x)
@@ -131,4 +134,4 @@ theorem forward_unique_on_Ioo_of_uniform_bounds_of_bounded_density_tendsto_zero 
         (sq_nonneg _)).trans_eq (mul_comm _ _)
   · exact Eventually.of_forall hzero
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

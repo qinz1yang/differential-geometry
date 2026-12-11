@@ -1,24 +1,27 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
-import DifferentialGeometry.Topology.Attachment.BoundaryGluing
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Attachment.BoundaryGluing
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
-abbrev Torus := Circle × Circle
 abbrev torusModel := (𝓡 1).prod (𝓡 1)
 abbrev halfCollarModel := torusModel.prod (𝓡∂ 1)
 abbrev signedCollarModel := torusModel.prod 𝓘(ℝ, ℝ)
 
-def halfPoint (s : ℝ) (hs : 0 ≤ s) : EuclideanHalfSpace 1 :=
+def halfSpacePoint (s : ℝ) (hs : 0 ≤ s) : EuclideanHalfSpace 1 :=
   ⟨WithLp.toLp 2 (fun _ => s), hs⟩
 
-def halfZero : EuclideanHalfSpace 1 := halfPoint 0 le_rfl
+def halfZero : EuclideanHalfSpace 1 := halfSpacePoint 0 le_rfl
 
 def halfCollarSource : Set (Torus × EuclideanHalfSpace 1) :=
   {p | p.2.val 0 < 1}
@@ -54,7 +57,7 @@ instance (G : TorusGluing C) : T2Space G.Assembled :=
 def quotientMap (G : TorusGluing C) : C(C.Carrier, G.Assembled) :=
   ⟨Quotient.mk'', continuous_quotient_mk'⟩
 
-def torusMap (G : TorusGluing C) (i : Fin G.count) : C(Torus, G.Assembled) :=
+protected def torusMap (G : TorusGluing C) (i : Fin G.count) : C(Torus, G.Assembled) :=
   G.quotientMap.comp ⟨fun t => (G.leftParam i t).val,
     continuous_subtype_val.comp (G.leftParam i).continuous⟩
 
@@ -159,4 +162,4 @@ theorem descend_unique (G : TorusGluing C) {Y : Type*} (f : C.Carrier → Y)
   | h x => exact hg x
 
 end TorusGluing
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

@@ -1,19 +1,21 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
-import DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Operator.Pullback
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
-import DifferentialGeometry.Geometry.Operator.WeightedOmoriYau
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
+public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
+public import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
+public import DifferentialGeometry.Geometry.Operator.Pullback
+public import DifferentialGeometry.Geometry.Operator.WeightedOmoriYau
+import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+
+@[expose] public section
+
 set_option autoImplicit false
 
 noncomputable section
@@ -24,14 +26,13 @@ open scoped ContDiff ENNReal Manifold
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open Riemannian
-open Riemannian.BonnetMyers
-open Riemannian.CovariantDerivativeAlong
-open Riemannian.Exponential
-open Riemannian.Geodesic
-open Riemannian.Variation
-open Riemannian.Volume
-open Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Exponential.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati
+open DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -46,13 +47,8 @@ private theorem log_one_add_sq_hasDerivAt (t : Real) :
       (2 * t / (1 + t ^ 2)) t := by
   have hpoly : HasDerivAt (fun s : Real => 1 + s ^ 2) (2 * t) t := by
     convert! ((hasDerivAt_id t).pow 2).const_add 1 using 1
-    all_goals norm_num
+    norm_num
   exact hpoly.log (by positivity)
-
-private theorem deriv_log_one_add_sq (t : Real) :
-    deriv (fun s : Real => Real.log (1 + s ^ 2)) t =
-      2 * t / (1 + t ^ 2) :=
-  (log_one_add_sq_hasDerivAt t).deriv
 
 private theorem deriv_deriv_log_one_add_sq (t : Real) :
     deriv (deriv (fun s : Real => Real.log (1 + s ^ 2))) t =
@@ -61,14 +57,14 @@ private theorem deriv_deriv_log_one_add_sq (t : Real) :
       deriv (fun s : Real => Real.log (1 + s ^ 2)) =
         fun s => 2 * s / (1 + s ^ 2) := by
     funext s
-    exact deriv_log_one_add_sq s
+    exact (log_one_add_sq_hasDerivAt s).deriv
   rw [hfirst]
   have hnum : HasDerivAt (fun s : Real => 2 * s) 2 t := by
     convert! (hasDerivAt_id t).const_mul 2 using 1
-    all_goals norm_num
+    norm_num
   have hden : HasDerivAt (fun s : Real => 1 + s ^ 2) (2 * t) t := by
     convert! ((hasDerivAt_id t).pow 2).const_add 1 using 1
-    all_goals norm_num
+    norm_num
   have hquot := hnum.div hden (by positivity)
   change deriv ((fun s : Real => 2 * s) / fun s => 1 + s ^ 2) t = _
   rw [hquot.deriv]
@@ -99,11 +95,11 @@ private theorem exists_log_one_add_sq_distance_support_data
         (T% fun y : M => gradientFun (I := I) g phi y) x ∧
       Real.sqrt (g.inner x (gradientFun (I := I) g phi x)
         (gradientFun (I := I) g phi x)) = 2 * r / (1 + r ^ 2) ∧
-      laplacian (I := I) (LeviCivita (I := I) g) g phi x -
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g phi x -
           g.inner x (gradFun (I := I) g f x)
             (gradientFun (I := I) g phi x) =
         (2 * r / (1 + r ^ 2)) *
-          (laplacian (I := I) (LeviCivita (I := I) g) g rho x -
+          (laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x -
             g.inner x (gradFun (I := I) g f x)
               (gradientFun (I := I) g rho x)) +
           2 * (1 - r ^ 2) / (1 + r ^ 2) ^ 2 := by
@@ -145,20 +141,20 @@ private theorem exists_log_one_add_sq_distance_support_data
       (2 * r / (1 + r ^ 2)) • gradientFun (I := I) g rho x := by
     have h := gradientFun_comp (I := I) g houter_at hrho_mdiff
     change gradientFun (I := I) g phi x = _ at h
-    rw [hrho_x, deriv_log_one_add_sq] at h
+    rw [hrho_x, (log_one_add_sq_hasDerivAt _).deriv] at h
     exact h
   have hcoef : 0 ≤ 2 * r / (1 + r ^ 2) := by positivity
   have hgrad_norm : Real.sqrt
       (g.inner x (gradientFun (I := I) g phi x)
         (gradientFun (I := I) g phi x)) = 2 * r / (1 + r ^ 2) := by
-    rw [hgrad_eq, sqrt_inner_smul, abs_of_nonneg hcoef, hnorm, Real.sqrt_one,
+    rw [hgrad_eq, DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul, abs_of_nonneg hcoef, hnorm, Real.sqrt_one,
       mul_one]
   have houter_diff : Differentiable Real outer :=
     fun t => (log_one_add_sq_hasDerivAt t).differentiableAt
   have houter_deriv_diff : DifferentiableAt Real (deriv outer) r := by
     have hfirst : deriv outer = fun s => 2 * s / (1 + s ^ 2) := by
       funext s
-      exact deriv_log_one_add_sq s
+      exact (log_one_add_sq_hasDerivAt s).deriv
     rw [hfirst]
     have : 1 + r ^ 2 ≠ 0 := by positivity
     fun_prop
@@ -166,18 +162,18 @@ private theorem exists_log_one_add_sq_distance_support_data
     rw [hrho_x]
     exact houter_deriv_diff
   have hlap := laplacian_comp_at (I := I)
-    (LeviCivita (I := I) g) g houter_diff houter_deriv_diff_x
+    (leviCivitaConnection (I := I) g) g houter_diff houter_deriv_diff_x
       hrho_eventually hgrad_rho
-  change laplacian (I := I) (LeviCivita (I := I) g) g phi x = _ at hlap
-  rw [hrho_x, deriv_log_one_add_sq, deriv_deriv_log_one_add_sq, hnorm] at hlap
+  change laplacian (I := I) (leviCivitaConnection (I := I) g) g phi x = _ at hlap
+  rw [hrho_x, (log_one_add_sq_hasDerivAt _).deriv, deriv_deriv_log_one_add_sq, hnorm] at hlap
   refine ⟨phi, hphi_inf, ?_, hphi_upper, hphi_eventually, hgrad_phi,
     hgrad_norm, ?_⟩
   · simp only [phi, outer, hrho_x]
   · rw [hlap, hgrad_eq, map_smul, smul_eq_mul]
     ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem exists_log_one_add_sq_distance_base_support
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
@@ -187,7 +183,7 @@ private theorem exists_log_one_add_sq_distance_base_support
         (fun y => Real.log
           (1 + (riemannianEDistOf (I := I) g O y).toReal ^ 2))
         O 1
-        |laplacian (I := I) (LeviCivita (I := I) g) g phi O -
+        |laplacian (I := I) (leviCivitaConnection (I := I) g) g phi O -
           g.inner O (gradFun (I := I) g f O)
             (gradientFun (I := I) g phi O)| phi := by
   let _ : IsManifold I 1 M :=
@@ -206,46 +202,46 @@ private theorem exists_log_one_add_sq_distance_base_support
   have hEnorm : IsMetricNorm (I := I) (M := M) g := by
     intro y v
     exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y v
-  have hzero : ¬ IsConjVec (I := I) g hEnorm O (0 : E) := by
-    unfold IsConjVec
+  have hzero : ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm O (0 : E) := by
+    unfold ConjugatePoint.IsConjVec
     simp only [not_not]
     have hfun :
-        (fun b : E => expMapIntrinsic (I := I) g hEnorm O
+        (fun b : E => Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm O
           ((tangentSpaceModelContinuousLinearEquiv (I := I) O).symm b)) =
-          fun b : E => expMapIntrinsic (I := I) g hEnorm O
+          fun b : E => Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm O
             (show TangentSpace I O from b) := by
       funext b
       rw [tangentSpaceModelContinuousLinearEquiv_symm_apply]
-    rw [hfun, mfderiv_expMapIntrinsic_at_zero (I := I) g hEnorm O]
+    rw [hfun, Exponential.Smoothness.AtZero.mfderiv_expMapIntrinsic_at_zero (I := I) g hEnorm O]
     intro a b hab
     have habModel := congrArg
       (tangentSpaceModelContinuousLinearEquiv
         (I := I)
-        (expMapIntrinsic (I := I) g hEnorm O
+        (Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm O
           ((tangentSpaceModelContinuousLinearEquiv
             (I := I) O).symm (0 : E)))) hab
     change a = b at habModel
     exact habModel
-  obtain ⟨B, hBzero⟩ := branch_of_not_conj (I := I) g hEnorm hzero
-  have hOexp : expMapIntrinsic (I := I) g hEnorm O
+  obtain ⟨B, hBzero⟩ := Exponential.Inverse.branch_of_not_conj (I := I) g hEnorm hzero
+  have hOexp : Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm O
       (0 : TangentSpace I O) = O :=
-    expMapIntrinsic_zero (I := I) g hEnorm O
+    Exponential.expMapIntrinsic_zero (I := I) g hEnorm O
   have hOdom : O ∈ B.dom := by
     have hmap : B.hom (0 : E) ∈ B.dom := B.hom.map_source hBzero
     have hhom : B.hom (0 : E) = O := by
       have h := B.hom_eq hBzero
-      change expMapIntrinsic (I := I) g hEnorm O (0 : TangentSpace I O) =
+      change Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm O (0 : TangentSpace I O) =
         B.hom (0 : E) at h
       rw [hOexp] at h
       exact h.symm
     simpa only [hhom] using hmap
   have hBinvO : B.inv O = 0 := by
     have h := B.left_inv hBzero
-    change B.inv (expMapIntrinsic (I := I) g hEnorm O
+    change B.inv (Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm O
       (0 : TangentSpace I O)) = (0 : E) at h
     rw [hOexp] at h
     exact h
-  let energy : M → Real := branchEnergy (I := I) g B
+  let energy : M → Real := Exponential.Inverse.branchEnergy (I := I) g B
   let phi : M → Real := fun y => Real.log (1 + 2 * energy y)
   have henergyOn : ContMDiffOn I (modelWithCornersSelf Real Real) ∞ energy B.dom := by
     have hinv := B.inv_contMDiffOn
@@ -263,10 +259,10 @@ private theorem exists_log_one_add_sq_distance_base_support
       contMDiffOn_const.mul hinner
     refine henergy'.congr ?_
     intro y hy
-    simp only [energy, branchEnergy]
+    simp only [energy, Exponential.Inverse.branchEnergy]
     rfl
   have henergyO : energy O = 0 := by
-    simp only [energy, branchEnergy, hBinvO]
+    simp only [energy, Exponential.Inverse.branchEnergy, hBinvO]
     norm_num
   have hinsideOn : ContMDiffOn I (modelWithCornersSelf Real Real) ∞
       (fun y : M => 1 + 2 * energy y) B.dom :=
@@ -279,21 +275,21 @@ private theorem exists_log_one_add_sq_distance_base_support
       Real.log (1 + (riemannianEDistOf (I := I) g O y).toReal ^ 2) ≤ phi y := by
     filter_upwards [B.hom.open_target.mem_nhds hOdom] with y hy
     have hed := B.edist_le_radius hy
-    have hr_nonneg : 0 ≤ branchRadius (I := I) g B y := Real.sqrt_nonneg _
+    have hr_nonneg : 0 ≤ Exponential.Inverse.branchRadius (I := I) g B y := Real.sqrt_nonneg _
     have hreal : (riemannianEDist I O y).toReal ≤
-        branchRadius (I := I) g B y := by
+        Exponential.Inverse.branchRadius (I := I) g B y := by
       have := ENNReal.toReal_mono (by simp) hed
       simpa only [ENNReal.toReal_ofReal hr_nonneg] using this
     have hsquare : (riemannianEDist I O y).toReal ^ 2 ≤ 2 * energy y := by
       have hs : (riemannianEDist I O y).toReal ^ 2 ≤
-          branchRadius (I := I) g B y ^ 2 := by
+          Exponential.Inverse.branchRadius (I := I) g B y ^ 2 := by
         nlinarith [(ENNReal.toReal_nonneg :
           0 ≤ (riemannianEDist I O y).toReal)]
-      have hradiusSq : branchRadius (I := I) g B y ^ 2 = 2 * energy y := by
-        simp only [branchRadius, energy, branchEnergy]
+      have hradiusSq : Exponential.Inverse.branchRadius (I := I) g B y ^ 2 = 2 * energy y := by
+        simp only [Exponential.Inverse.branchRadius, energy, Exponential.Inverse.branchEnergy]
         rw [Real.sq_sqrt]
         · ring
-        · exact gInner_self_nonneg (I := I) g O _
+        · exact DifferentialGeometry.metric_inner_self_nonneg (I := I) g O _
       rwa [hradiusSq] at hs
     apply Real.log_le_log (by positivity)
     change 1 + (riemannianEDist I O y).toReal ^ 2 ≤ 1 + 2 * energy y
@@ -331,7 +327,7 @@ private theorem exists_log_one_add_sq_distance_base_support
     rw [hphi_value]
     exact le_trans (Real.log_nonneg (by norm_num)) hy
   have hgrad_zero : gradientFun (I := I) g phi O = 0 :=
-    gradientFun_eq_zero_at_spatial_min (I := I) g hlocalMin
+    gradientFun_eq_zero_of_isLocalMin (I := I) g hlocalMin
       (hphiO.mdifferentiableAt (by simp))
   refine ⟨phi, hphiO, ?_, hupper, hphi_eventually, hgrad_phi, ?_, ?_⟩
   · change phi O = Real.log
@@ -352,12 +348,12 @@ def isWeightedDistanceUpperSupport
       (T% fun y : M => gradientFun (I := I) g rho y) x ∧
     g.inner x (gradientFun (I := I) g rho x)
         (gradientFun (I := I) g rho x) = 1 ∧
-    laplacian (I := I) (LeviCivita (I := I) g) g rho x -
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x -
         g.inner x (gradFun (I := I) g f x)
           (gradientFun (I := I) g rho x) ≤ C - σ / 2 * r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem exists_local_soliton_control
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
     (hcomplete : RiemannianMetricComplete (I := I) g) (O : M) :
@@ -375,7 +371,7 @@ private theorem exists_local_soliton_control
   let K : Set M := {y : M |
     riemannianEDistOf (I := I) g O y ≤ ENNReal.ofReal 4}
   let A : M → Real := fun y =>
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
       (metricRm04 (I := I) (M := M) g y))
   let G : M → Real := fun y =>
     Real.sqrt (normGradSqFun (I := I) g f y)
@@ -388,7 +384,7 @@ private theorem exists_local_soliton_control
     exact bot_le
   have hA : Continuous A := by
     exact Real.continuous_sqrt.comp
-      (Tensor0SBundle.normSq0S_cont (I := I) g
+      (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_cont (I := I) g
         (metricRm04 (I := I) (M := M) g))
   have hG : Continuous G := by
     exact Real.continuous_sqrt.comp
@@ -417,7 +413,7 @@ private theorem exists_local_soliton_control
           ((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2 := by
       dsimp only [q]
       nlinarith
-    have hinner := gInner_self_nonneg (I := I) g y v
+    have hinner := DifferentialGeometry.metric_inner_self_nonneg (I := I) g y v
     have hmul := mul_le_mul_of_nonneg_right hcoef hinner
     apply le_trans _ hlocal
     calc
@@ -430,8 +426,8 @@ private theorem exists_local_soliton_control
   · intro y hy
     exact hb hy
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 private theorem gradientRicciSoliton_weightedMean_antitone
     [RiemannianBundle (fun y : M => TangentSpace I y)]
@@ -448,7 +444,7 @@ private theorem gradientRicciSoliton_weightedMean_antitone
     (hperp : ∀ i, g.inner tail.splitPoint tail.endpointVector (v i) = 0)
     {s : Real} (hs : 0 < s) :
     let γ : Real → M :=
-      intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector
+      Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector
     let V := fun i => intrinsicJacobi (I := I) g hEnorm tail.splitPoint tail.endpointVector (v i)
     let ell := Real.sqrt (g.inner tail.splitPoint tail.endpointVector tail.endpointVector)
     AntitoneOn
@@ -457,7 +453,7 @@ private theorem gradientRicciSoliton_weightedMean_antitone
   classical
   dsimp only
   let γ : Real → M :=
-    intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector
   let V : Fin (Module.finrank Real E - 1) → ∀ t, TangentSpace I (γ t) :=
     fun i => intrinsicJacobi (I := I) g hEnorm tail.splitPoint tail.endpointVector (v i)
   let ell : Real := Real.sqrt (g.inner tail.splitPoint tail.endpointVector tail.endpointVector)
@@ -469,7 +465,7 @@ private theorem gradientRicciSoliton_weightedMean_antitone
     rw [tail.endpointVector_norm]
     exact tail.terminalLength_pos
   have hγInf : ContMDiff 𝓘(Real, Real) I ∞ γ :=
-    intrinsicGeodesic_contMDiff (I := I) g hEnorm tail.splitPoint tail.endpointVector
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic_contMDiff (I := I) g hEnorm tail.splitPoint tail.endpointVector
   have hfγM : ContMDiff 𝓘(Real, Real) 𝓘(Real, Real) ∞ (f ∘ γ) :=
     f.contMDiff.comp hγInf
   have hfγ : ContDiff Real ∞ (f ∘ γ) :=
@@ -482,9 +478,9 @@ private theorem gradientRicciSoliton_weightedMean_antitone
       g.inner (γ t) (curveVelocity (I := I) γ t)
           (curveVelocity (I := I) γ t) =
           g.inner tail.splitPoint tail.endpointVector tail.endpointVector := by
-        exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm tail.splitPoint tail.endpointVector t
+        exact Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm tail.splitPoint tail.endpointVector t
       _ = ell ^ 2 := (Real.sq_sqrt
-        (gInner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)).symm
+        (DifferentialGeometry.metric_inner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)).symm
   have hderiv : ∀ t ∈ Set.Ioo (0 : Real) tail.conjugateScale,
       HasDerivAt z
           (-Matrix.trace ((curveShape (I := I) g γ V t) ^ 2)) t ∧
@@ -509,7 +505,7 @@ private theorem gradientRicciSoliton_weightedMean_antitone
         g.inner (γ t) (curveVelocity (I := I) γ t) (V i t) = 0 := by
       intro i
       simpa only [γ, V] using
-        Riemannian.VolumeComparison.intrinsicJacobi_perp_ne
+        Comparison.Volume.Bishop.intrinsicJacobi_perp_ne
           (I := I) g hEnorm tail.splitPoint tail.endpointVector (v i)
           ht.1.ne' (hperp i)
     have hDVperp : ∀ i,
@@ -541,13 +537,13 @@ private theorem gradientRicciSoliton_weightedMean_antitone
           (intrinsicJacobi_diff (I := I) g hEnorm tail.splitPoint tail.endpointVector (v j) a).2)
         (fun a _ => by
           change IsJacobiAt (I := I) g
-            (intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector)
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector)
             (intrinsicJacobi (I := I) g hEnorm tail.splitPoint tail.endpointVector (v i)) a
           exact intrinsic_jacobi
             (I := I) g hEnorm tail.splitPoint (tail.endpointVector : E) (v i : E) a)
         (fun a _ => by
           change IsJacobiAt (I := I) g
-            (intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector)
+            (Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector)
             (intrinsicJacobi (I := I) g hEnorm tail.splitPoint tail.endpointVector (v j)) a
           exact intrinsic_jacobi
             (I := I) g hEnorm tail.splitPoint (tail.endpointVector : E) (v j : E) a)
@@ -561,7 +557,7 @@ private theorem gradientRicciSoliton_weightedMean_antitone
       rw [hspeed]
       positivity
     obtain ⟨e, heON, heperp⟩ :=
-      exists_perp_pos (I := I) g (γ t) (curveVelocity (I := I) γ t) hspeedPos
+      Comparison.Variation.PerpendicularFrame.exists_perp_pos (I := I) g (γ t) (curveVelocity (I := I) γ t) hspeedPos
     have hmean := hasDerivAt_mean_perp (I := I) (n := (2 : WithTop ℕ∞))
       (by norm_num) g γ V t (curveVelocity (I := I) γ t) (by simp)
       hspeedPos hVperp hDVperp hγt hVdiff hDVdiff hLI hW hJ
@@ -583,8 +579,8 @@ private theorem gradientRicciSoliton_weightedMean_antitone
         have hdR : (0 : Real) < ((Module.finrank Real E - 1 : Nat) : Real) := by
           exact_mod_cast hd
         nlinarith [sq_nonneg (curveMean (I := I) g γ V t)]
-    have hpotSecond := deriv2_comp_geo (I := I) g f.contMDiff hγInf
-      (intrinsicGeodesic_isGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector) t
+    have hpotSecond := Comparison.Hessian.deriv2_comp_geo (I := I) g f.contMDiff hγInf
+      (Exponential.Intrinsic.Geodesic.intrinsicGeodesic_isGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector) t
     change (deriv^[2] (f ∘ γ)) t =
       hessFun (I := I) g f (γ t)
         (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t) at hpotSecond
@@ -621,8 +617,8 @@ private theorem gradientRicciSoliton_weightedMean_antitone
           (interior_subset ht).2.trans_lt tail.one_lt_conjugateScale⟩).2)
   simpa only [z] using hanti
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem gradientRicciSoliton_exists_weightedDistanceUpperSupport
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
@@ -660,22 +656,18 @@ theorem gradientRicciSoliton_exists_weightedDistanceUpperSupport
     dsimp only [r]
     linarith
   have hfin : riemannianEDist I O x ≠ (⊤ : ENNReal) :=
-    riemannianEDist_ne_top (I := I) O x
+    Exponential.riemannianEDist_ne_top (I := I) O x
   obtain ⟨u, hexp, hlen⟩ :=
-    minExp_of_ne_top (I := I) g hEnorm O x hfin
+    Exponential.minExp_of_ne_top (I := I) g hEnorm O x hfin
   have hr_eq : (riemannianEDist I O x).toReal = r := by
     rfl
   have hlen' : Real.sqrt (g.inner O u u) = r := hlen.trans hr_eq
-  have hs₀ : 1 / r ∈ Set.Ioo (0 : Real) 1 := by
-    constructor
-    · positivity
-    · apply (div_lt_one hr).2
-      linarith
+  have hs₀ : 0 < 1 / r := by positivity
   have hs₀half : 1 / r ≤ (1 : Real) / 2 := by
     apply (div_le_div_iff₀ hr (by norm_num : (0 : Real) < 2)).2
     linarith
   obtain ⟨tail, hleft, hell⟩ :=
-    exists_calabiTail_of_split (I := I) g hEnorm u hexp hlen' hr hr_eq.symm
+    exists_calabiTail_fraction (I := I) g hEnorm u hexp hlen' hr hr_eq.symm
       (1 / r) hs₀ hs₀half
   have hleft_one : tail.initialLength = 1 := by
     rw [hleft]
@@ -687,7 +679,7 @@ theorem gradientRicciSoliton_exists_weightedDistanceUpperSupport
     rw [hell_sub]
     linarith
   let γ : Real → M :=
-    intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector
   let s : Real := 1 / tail.terminalLength
   let b : Real := 2 / tail.terminalLength
   have hs : 0 < s := by
@@ -709,13 +701,13 @@ theorem gradientRicciSoliton_exists_weightedDistanceUpperSupport
     have hellt : 0 ≤ tail.terminalLength * t :=
       mul_nonneg tail.terminalLength_pos.le ht.1
     have hdist :=
-      intrinsicGeodesic_riemannianEDist_le
+      Exponential.intrinsicGeodesic_riemannianEDist_le
         (I := I) g hEnorm tail.splitPoint tail.endpointVector
           (s := (0 : Real)) (t := t) ht.1
     have hseg :
         riemannianEDist I tail.splitPoint (γ t) ≤
           ENNReal.ofReal (tail.terminalLength * t) := by
-      rw [intrinsicGeodesic_zero (I := I) g hEnorm tail.splitPoint tail.endpointVector] at hdist
+      rw [Exponential.Intrinsic.Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm tail.splitPoint tail.endpointVector] at hdist
       simpa only [γ, tail.endpointVector_norm, sub_zero] using hdist
     have hellb : tail.terminalLength * b = 2 := by
       dsimp only [b]
@@ -743,7 +735,7 @@ theorem gradientRicciSoliton_exists_weightedDistanceUpperSupport
     rw [tail.endpointVector_norm]
     exact tail.terminalLength_pos
   have hno : ∀ t ∈ Set.Ioo (0 : Real) b,
-      ¬ IsConjVec (I := I) g hEnorm tail.splitPoint
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm tail.splitPoint
         ((t • tail.endpointVector : TangentSpace I tail.splitPoint) : E) := by
     intro t ht
     exact tail.no_conjugate t ⟨ht.1, ht.2.trans hb_tail⟩
@@ -759,7 +751,7 @@ theorem gradientRicciSoliton_exists_weightedDistanceUpperSupport
     exact hRic hd (γ t) (hball t ⟨ht.1.le, ht.2.le⟩)
       (curveVelocity (I := I) γ t)
   obtain ⟨w, hwLI, hwperp, hmean⟩ :=
-    exists_intrMean_at_on (I := I) g hEnorm tail.splitPoint tail.endpointVector q s b
+    Bishop.exists_intrMean_at_on (I := I) g hEnorm tail.splitPoint tail.endpointVector q s b
       hq hs hsb hu_pos hno hRicSeed
   dsimp only at hmean
   rw [tail.endpointVector_norm] at hmean
@@ -779,9 +771,9 @@ theorem gradientRicciSoliton_exists_weightedDistanceUpperSupport
         (d + d * q) * tail.terminalLength :=
     (div_le_iff₀ tail.terminalLength_pos).1 hmean'
   have hγInf : ContMDiff 𝓘(Real, Real) I ∞ γ :=
-    intrinsicGeodesic_contMDiff (I := I) g hEnorm tail.splitPoint tail.endpointVector
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic_contMDiff (I := I) g hEnorm tail.splitPoint tail.endpointVector
   have hderivSeed :=
-    deriv_comp_eq_inner_grad_velocity (I := I) g f.contMDiff hγInf s
+    Comparison.Hessian.deriv_comp_eq_inner_grad_velocity (I := I) g f.contMDiff hγInf s
   change deriv (f ∘ γ) s =
     g.inner (γ s) (gradFun (I := I) g f (γ s))
       (curveVelocity (I := I) γ s) at hderivSeed
@@ -789,11 +781,11 @@ theorem gradientRicciSoliton_exists_weightedDistanceUpperSupport
       Real.sqrt (g.inner (γ s) (curveVelocity (I := I) γ s)
         (curveVelocity (I := I) γ s)) = tail.terminalLength := by
     have hspeed :=
-      intrinsicGeodesic_speedSq_eq (I := I) g hEnorm tail.splitPoint tail.endpointVector s
+      Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm tail.splitPoint tail.endpointVector s
     change g.inner (γ s) (curveVelocity (I := I) γ s)
       (curveVelocity (I := I) γ s) = g.inner tail.splitPoint tail.endpointVector tail.endpointVector at hspeed
     rw [hspeed, tail.endpointVector_norm]
-  have hcs := abs_inner_le_sqrt_mul_sqrt (I := I) g (γ s)
+  have hcs := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (I := I) g (γ s)
     (gradFun (I := I) g f (γ s)) (curveVelocity (I := I) γ s)
   change |g.inner (γ s) (gradFun (I := I) g f (γ s))
       (curveVelocity (I := I) γ s)| ≤
@@ -848,10 +840,10 @@ theorem gradientRicciSoliton_exists_weightedDistanceUpperSupport
       hgrad_norm, hlap_eq⟩ :=
     calabi_support_of_tail_of_frame (I := I) g hEnorm tail w hwLI hwperp
   let rho : M → Real := fun y =>
-    tail.initialLength + branchRadius (I := I) g tail.branch y
+    tail.initialLength + Exponential.Inverse.branchRadius (I := I) g tail.branch y
   have hinner_eq := tail.inner_grad_support_eq_deriv f
   have hweighted :
-      laplacian (I := I) (LeviCivita (I := I) g) g rho x -
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x -
           g.inner x (gradFun (I := I) g f x)
             (gradientFun (I := I) g rho x) ≤ C - σ / 2 * r := by
     rw [hlap_eq, hinner_eq]
@@ -866,8 +858,8 @@ theorem gradientRicciSoliton_exists_weightedDistanceUpperSupport
   · simpa only [riemannianEDistOf] using hupper
   · simpa only [r] using hweighted
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem gradientRicciSoliton_exists_weightedLogDistanceUpperSupport
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
@@ -904,7 +896,7 @@ theorem gradientRicciSoliton_exists_weightedLogDistanceUpperSupport
     exists_log_one_add_sq_distance_base_support (I := I) g hcomplete f O
   let d : Real := ((Module.finrank Real E - 1 : Nat) : Real)
   let baseBound : Real :=
-    |laplacian (I := I) (LeviCivita (I := I) g) g phiO O -
+    |laplacian (I := I) (leviCivitaConnection (I := I) g) g phiO O -
       g.inner O (gradFun (I := I) g f O)
         (gradientFun (I := I) g phiO O)|
   let radialBound : Real :=
@@ -991,10 +983,10 @@ theorem gradientRicciSoliton_exists_weightedLogDistanceUpperSupport
         linarith
   · let r : Real := (riemannianEDist I O x).toReal
     have hfin : riemannianEDist I O x ≠ (⊤ : ENNReal) :=
-      riemannianEDist_ne_top (I := I) O x
+      Exponential.riemannianEDist_ne_top (I := I) O x
     have hdist_ne : riemannianEDist I O x ≠ 0 := by
       intro hzero
-      exact hOx (riemannianEDist_eq_zero_imp_eq (I := I) O x hzero).symm
+      exact hOx (Exponential.riemannianEDist_eq_zero_imp_eq (I := I) O x hzero).symm
     have hr : 0 < r :=
       ENNReal.toReal_pos hdist_ne hfin
     have hcoef_nonneg : 0 ≤ 2 * r / (1 + r ^ 2) := by positivity
@@ -1018,7 +1010,7 @@ theorem gradientRicciSoliton_exists_weightedLogDistanceUpperSupport
       · rw [hweighted_phi]
         calc
           (2 * r / (1 + r ^ 2)) *
-                (laplacian (I := I) (LeviCivita (I := I) g) g rho x -
+                (laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x -
                   g.inner x (gradFun (I := I) g f x)
                     (gradientFun (I := I) g rho x)) +
               2 * (1 - r ^ 2) / (1 + r ^ 2) ^ 2 ≤
@@ -1047,7 +1039,7 @@ theorem gradientRicciSoliton_exists_weightedLogDistanceUpperSupport
         exists_calabiData_lt (I := I) g hEnorm q hq
           (O := O) (x := x) (R := 4) hRicBall (Ne.symm hOx) hfin hR
       let rho : M → Real := fun y =>
-        tail.initialLength + branchRadius (I := I) g tail.branch y
+        tail.initialLength + Exponential.Inverse.branchRadius (I := I) g tail.branch y
       change ContMDiffAt I (modelWithCornersSelf Real Real) ∞ rho x ∧
           rho x = r ∧
           (∀ᶠ y in nhds x, (riemannianEDist I O y).toReal ≤ rho y) ∧
@@ -1057,7 +1049,7 @@ theorem gradientRicciSoliton_exists_weightedLogDistanceUpperSupport
             (T% fun y : M => gradientFun (I := I) g rho y) x ∧
           g.inner x (gradientFun (I := I) g rho x)
               (gradientFun (I := I) g rho x) = 1 ∧
-          laplacian (I := I) (LeviCivita (I := I) g) g rho x ≤
+          laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x ≤
             2 * d / r + d * q at hdata
       obtain ⟨hrho_inf, hrho_value, hrho_upper, hrho_eventually,
         hgrad_rho, hnorm_rho, hlap_rho⟩ := hdata
@@ -1066,7 +1058,7 @@ theorem gradientRicciSoliton_exists_weightedLogDistanceUpperSupport
         rw [ENNReal.toReal_ofReal (by norm_num : (0 : Real) ≤ 4)]
         dsimp only [r] at hsmall
         linarith
-      have hcs := abs_inner_le_sqrt_mul_sqrt (I := I) g x
+      have hcs := DifferentialGeometry.Geometry.Metric.Coordinates.abs_inner_le_sqrt_mul_sqrt (I := I) g x
         (gradFun (I := I) g f x) (gradientFun (I := I) g rho x)
       change |g.inner x (gradFun (I := I) g f x)
           (gradientFun (I := I) g rho x)| ≤
@@ -1079,7 +1071,7 @@ theorem gradientRicciSoliton_exists_weightedLogDistanceUpperSupport
               (gradientFun (I := I) g rho x) ≤ G :=
         (neg_le_abs _).trans (hcs.trans (hGrad x hx4))
       have hweighted_rho :
-          laplacian (I := I) (LeviCivita (I := I) g) g rho x -
+          laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x -
               g.inner x (gradFun (I := I) g f x)
                 (gradientFun (I := I) g rho x) ≤
             2 * d / r + d * q + G := by
@@ -1102,7 +1094,7 @@ theorem gradientRicciSoliton_exists_weightedLogDistanceUpperSupport
       · rw [hweighted_phi]
         calc
           (2 * r / (1 + r ^ 2)) *
-                (laplacian (I := I) (LeviCivita (I := I) g) g rho x -
+                (laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x -
                   g.inner x (gradFun (I := I) g f x)
                     (gradientFun (I := I) g rho x)) +
               2 * (1 - r ^ 2) / (1 + r ^ 2) ^ 2 ≤
@@ -1190,9 +1182,11 @@ private theorem cutoff_scalar_bound
     nlinarith
   exact hlocal.trans hcut
 
-open _root_.DifferentialGeometry.Tensor0SBundle
-  (MetricFiberData MetricInverseInBasis TangentMetricData
-  diagonalInvMetric identityInvMetric tangentMetricData)
+open DifferentialGeometry.Geometry.Metric (MetricFiberData)
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent (MetricInverseInBasis)
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData (TangentMetricData)
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates (diagonalInvMetric identityInvMetric)
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber (tangentMetricData)
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [I.Boundaryless]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
@@ -1214,7 +1208,7 @@ private theorem exists_metric_onFrame
   have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
     MetricFiberData.toCore_inner D (ob i) (ob j)
   change g.inner x (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.inner_eq
+  rw [← TangentMetricData.realizes_inner
     (tangentMetricData (I := I) g x) (ob.toBasis i) (ob.toBasis j)]
   change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
   rw [← hinner]
@@ -1239,7 +1233,7 @@ private theorem scalar_sq_div_rank_le_ricci_normSq
     (g : SmoothRiemannianMetric I M) (x : M) :
     metricScalarAt (I := I) (M := M) g x ^ 2 /
         (Module.finrank Real E : Real) ≤
-      Tensor0SBundle.normSq0S (I := I) g x 2
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
         (metricRicciAt (I := I) (M := M) g x) := by
   classical
   obtain ⟨basis, hON⟩ := exists_metric_onFrame (I := I) g x
@@ -1263,15 +1257,10 @@ private theorem squared_cutoff_hasDerivAt (T t : Real) :
       (-4 * t * (T ^ 2 - t ^ 2)) t := by
   have hinner : HasDerivAt (fun s : Real => T ^ 2 - s ^ 2) (-2 * t) t := by
     convert! (hasDerivAt_const t (T ^ 2)).sub ((hasDerivAt_id t).pow 2) using 1
-    all_goals dsimp only [id]
-    all_goals ring
+    dsimp only [id]
+    ring
   convert! hinner.pow 2 using 1
-  all_goals ring
-
-private theorem deriv_squared_cutoff (T t : Real) :
-    deriv (fun s : Real => (T ^ 2 - s ^ 2) ^ 2) t =
-      -4 * t * (T ^ 2 - t ^ 2) :=
-  (squared_cutoff_hasDerivAt T t).deriv
+  ring
 
 private theorem deriv_deriv_squared_cutoff (T t : Real) :
     deriv (deriv (fun s : Real => (T ^ 2 - s ^ 2) ^ 2)) t =
@@ -1280,20 +1269,20 @@ private theorem deriv_deriv_squared_cutoff (T t : Real) :
       deriv (fun s : Real => (T ^ 2 - s ^ 2) ^ 2) =
         fun s => -4 * s * (T ^ 2 - s ^ 2) := by
     funext s
-    exact deriv_squared_cutoff T s
+    exact (squared_cutoff_hasDerivAt T s).deriv
   rw [hfirst]
   have hleft : HasDerivAt (fun s : Real => -4 * s) (-4) t := by
     convert! (hasDerivAt_id t).const_mul (-4) using 1
-    all_goals ring
+    ring
   have hright : HasDerivAt (fun s : Real => T ^ 2 - s ^ 2) (-2 * t) t := by
     convert! (hasDerivAt_const t (T ^ 2)).sub ((hasDerivAt_id t).pow 2) using 1
-    all_goals dsimp only [id]
-    all_goals ring
+    dsimp only [id]
+    ring
   convert! (hleft.mul hright).deriv using 1
-  all_goals ring
+  ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 private theorem weighted_scalar_cutoff_estimate
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
@@ -1309,7 +1298,7 @@ private theorem weighted_scalar_cutoff_estimate
     (hnorm_rho : g.inner x (gradientFun (I := I) g rho x)
       (gradientFun (I := I) g rho x) = 1)
     (hweighted_rho :
-      laplacian (I := I) (LeviCivita (I := I) g) g rho x -
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x -
           g.inner x (gradFun (I := I) g f x)
             (gradientFun (I := I) g rho x) ≤ C - sigma / 2 * r)
     (hRneg : metricScalarAt (I := I) (M := M) g x < 0)
@@ -1354,29 +1343,29 @@ private theorem weighted_scalar_cutoff_estimate
       (T% fun y : M => gradientFun (I := I) g v y) x :=
     (gradientFun_contMDiffAt (I := I) g hv_inf).mdifferentiableAt (by simp)
   have hmetric : IsMetricCompatible (I := I)
-      (LeviCivita (I := I) g) g := by
-    simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection (I := I) g) g := by
+    simpa [leviCivitaConnection] using
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hlap_v_nonneg :
-      0 ≤ laplacian (I := I) (LeviCivita (I := I) g) g v x :=
+      0 ≤ laplacian (I := I) (leviCivitaConnection (I := I) g) g v x :=
     laplacian_nonneg_at_spatial_min_of_metricCompatible
-      (I := I) (LeviCivita (I := I) g) g hmetric
+      (I := I) (leviCivitaConnection (I := I) g) g hmetric
         hmin hv_mdiff hv_eventually hgrad_v
   have hgrad_v_zero : gradientFun (I := I) g v x = 0 :=
-    gradientFun_eq_zero_at_spatial_min (I := I) g hmin hv_mdiff
+    gradientFun_eq_zero_of_isLocalMin (I := I) g hmin hv_mdiff
   have houter_diff : Differentiable Real outer :=
     fun t => (squared_cutoff_hasDerivAt T t).differentiableAt
   have houter_deriv_diff : DifferentiableAt Real (deriv outer) r := by
     have hfirst : deriv outer = fun s => -4 * s * (T ^ 2 - s ^ 2) := by
       funext s
-      exact deriv_squared_cutoff T s
+      exact (squared_cutoff_hasDerivAt T s).deriv
     rw [hfirst]
     fun_prop
   have hlap_cutoff := laplacian_comp_at (I := I)
-    (LeviCivita (I := I) g) g houter_diff
+    (leviCivitaConnection (I := I) g) g houter_diff
       (hrho_x ▸ houter_deriv_diff) hrho_eventually hgrad_rho
-  change laplacian (I := I) (LeviCivita (I := I) g) g cutoff x = _ at hlap_cutoff
-  rw [hrho_x, deriv_squared_cutoff, deriv_deriv_squared_cutoff,
+  change laplacian (I := I) (leviCivitaConnection (I := I) g) g cutoff x = _ at hlap_cutoff
+  rw [hrho_x, (squared_cutoff_hasDerivAt T _).deriv, deriv_deriv_squared_cutoff,
     hnorm_rho] at hlap_cutoff
   have hgrad_cutoff_eq : gradientFun (I := I) g cutoff x =
       (-4 * r * (T ^ 2 - r ^ 2)) •
@@ -1385,7 +1374,7 @@ private theorem weighted_scalar_cutoff_estimate
       (houter_diff (rho x))
       (hrho_inf.mdifferentiableAt (by simp))
     change gradientFun (I := I) g cutoff x = _ at h
-    rw [hrho_x, deriv_squared_cutoff] at h
+    rw [hrho_x, (squared_cutoff_hasDerivAt T _).deriv] at h
     exact h
   have hcutoff_x : cutoff x = (T ^ 2 - r ^ 2) ^ 2 := by
     simp only [cutoff, outer, hrho_x]
@@ -1400,7 +1389,7 @@ private theorem weighted_scalar_cutoff_estimate
         R x • gradientFun (I := I) g cutoff x = 0 := by
     rw [← hgrad_product]
     exact hgrad_v_zero
-  have hgap : 0 < T ^ 2 - r ^ 2 := by nlinarith
+  have hgap : 0 < T ^ 2 - r ^ 2 := by nlinarith only [hT, hr, hrT]
   have hcutoff_pos : 0 < cutoff x := by
     rw [hcutoff_x]
     positivity
@@ -1430,11 +1419,11 @@ private theorem weighted_scalar_cutoff_estimate
     field_simp [hgap.ne']
     ring
   have hweighted_cutoff :
-      laplacian (I := I) (LeviCivita (I := I) g) g cutoff x -
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g cutoff x -
           g.inner x (gradFun (I := I) g f x)
             (gradientFun (I := I) g cutoff x) =
         (-4 * r * (T ^ 2 - r ^ 2)) *
-            (laplacian (I := I) (LeviCivita (I := I) g) g rho x -
+            (laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x -
               g.inner x (gradFun (I := I) g f x)
                 (gradientFun (I := I) g rho x)) +
           8 * r ^ 2 - 4 * (T ^ 2 - r ^ 2) := by
@@ -1443,10 +1432,10 @@ private theorem weighted_scalar_cutoff_estimate
   have hweighted_R := gradientRicciSoliton_weightedLaplacian_scalar hsol x
   have hbridge := laplacian_levi_eq (I := I) g hR_inf x
   have hweighted_R_local :
-      laplacian (I := I) (LeviCivita (I := I) g) g R x -
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g R x -
           g.inner x (gradFun (I := I) g f x)
             (gradientFun (I := I) g R x) =
-        sigma * R x - 2 * Tensor0SBundle.normSq0S (I := I) g x 2
+        sigma * R x - 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
           (metricRicciAt (I := I) (M := M) g x) := by
     change ΔG (I := I) g
         (⟨R, hR_inf⟩ : C^∞⟮I, M; Real⟯) x -
@@ -1455,19 +1444,19 @@ private theorem weighted_scalar_cutoff_estimate
     rw [← hbridge] at hweighted_R
     simpa only [R, Connection.gradient_eq_gradFun] using hweighted_R
   have hlap_product := laplacian_mul_at (I := I)
-    (LeviCivita (I := I) g) g hcutoff_eventually hR_eventually
+    (leviCivitaConnection (I := I) g) g hcutoff_eventually hR_eventually
       hgrad_cutoff hgrad_R
-  change laplacian (I := I) (LeviCivita (I := I) g) g v x = _ at hlap_product
+  change laplacian (I := I) (leviCivitaConnection (I := I) g) g v x = _ at hlap_product
   have hweighted_product :
-      laplacian (I := I) (LeviCivita (I := I) g) g v x -
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g v x -
           g.inner x (gradFun (I := I) g f x)
             (gradientFun (I := I) g v x) =
         cutoff x *
-            (laplacian (I := I) (LeviCivita (I := I) g) g R x -
+            (laplacian (I := I) (leviCivitaConnection (I := I) g) g R x -
               g.inner x (gradFun (I := I) g f x)
                 (gradientFun (I := I) g R x)) +
           R x *
-            (laplacian (I := I) (LeviCivita (I := I) g) g cutoff x -
+            (laplacian (I := I) (leviCivitaConnection (I := I) g) g cutoff x -
               g.inner x (gradFun (I := I) g f x)
                 (gradientFun (I := I) g cutoff x)) +
           2 * g.inner x (gradientFun (I := I) g cutoff x)
@@ -1476,7 +1465,7 @@ private theorem weighted_scalar_cutoff_estimate
     simp only [smul_eq_mul]
     ring
   have hweighted_v_nonneg :
-      0 ≤ laplacian (I := I) (LeviCivita (I := I) g) g v x -
+      0 ≤ laplacian (I := I) (leviCivitaConnection (I := I) g) g v x -
         g.inner x (gradFun (I := I) g f x)
           (gradientFun (I := I) g v x) := by
     rw [hgrad_v_zero]
@@ -1491,13 +1480,13 @@ private theorem weighted_scalar_cutoff_estimate
   have hk : 0 ≤ (T ^ 2 - r ^ 2) ^ 2 := sq_nonneg _
   have hnorm_term :
       (T ^ 2 - r ^ 2) ^ 2 *
-          (sigma * R x - 2 * Tensor0SBundle.normSq0S (I := I) g x 2
+          (sigma * R x - 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
             (metricRicciAt (I := I) (M := M) g x)) ≤
         (T ^ 2 - r ^ 2) ^ 2 *
           (sigma * R x - 2 * (R x ^ 2 / n)) := by
     apply mul_le_mul_of_nonneg_left _ hk
     dsimp only [n]
-    nlinarith
+    exact sub_le_sub_left (mul_le_mul_of_nonneg_left hRic (by norm_num)) _
   have hcoeff_nonneg :
       0 ≤ R x * (-4 * r * (T ^ 2 - r ^ 2)) := by
     have hcoeff : -4 * r * (T ^ 2 - r ^ 2) ≤ 0 := by
@@ -1512,7 +1501,7 @@ private theorem weighted_scalar_cutoff_estimate
             (sigma * R x - 2 * (R x ^ 2 / n)) +
           R x *
             ((-4 * r * (T ^ 2 - r ^ 2)) *
-                (laplacian (I := I) (LeviCivita (I := I) g) g rho x -
+                (laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x -
                   g.inner x (gradFun (I := I) g f x)
                     (gradientFun (I := I) g rho x)) +
               8 * r ^ 2 - 4 * (T ^ 2 - r ^ 2)) +
@@ -1522,7 +1511,7 @@ private theorem weighted_scalar_cutoff_estimate
   have hrho_part :
       R x *
           ((-4 * r * (T ^ 2 - r ^ 2)) *
-              (laplacian (I := I) (LeviCivita (I := I) g) g rho x -
+              (laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x -
                 g.inner x (gradFun (I := I) g f x)
                   (gradientFun (I := I) g rho x)) +
             8 * r ^ 2 - 4 * (T ^ 2 - r ^ 2)) ≤
@@ -1548,8 +1537,8 @@ private theorem weighted_scalar_cutoff_estimate
     exact hineq'
   simpa only [R, n] using cutoff_scalar_bound hn hT hr hrT hRneg hineq
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem gradientRicciSoliton_scalar_boundedBelow
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
@@ -1571,12 +1560,12 @@ private theorem gradientRicciSoliton_scalar_boundedBelow
   let _ : PseudoEMetricSpace M := inferInstance
   let _ : CompleteSpace M := hcomplete.complete
   let _ : MetricSpace M :=
-    Riemannian.HopfRinow.riemMetricSpace (I := I) (M := M)
+    Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   have hEnorm : IsMetricNorm (I := I) (M := M) g := by
     intro y u
     exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y u
   let _ : ProperSpace M :=
-    Riemannian.HopfRinow.properSpace_riemMetric
+    Comparison.HopfRinow.properSpace_riemMetric
       (I := I) (M := M) hcomplete.complete g hEnorm
   let R : M → Real := fun y => metricScalarAt (I := I) (M := M) g y
   have hRcont : Continuous R :=
@@ -1615,11 +1604,11 @@ private theorem gradientRicciSoliton_scalar_boundedBelow
     have hrp : 0 ≤ rp := dist_nonneg
     have hT : 1 ≤ T := by
       dsimp only [T]
-      nlinarith
+      linarith only [hrp]
     have hTpos : 0 < T := lt_of_lt_of_le zero_lt_one hT
     have hrpT : rp < T := by
       dsimp only [T]
-      nlinarith
+      linarith only [hrp]
     have hpclosed : p ∈ Metric.closedBall O T := by
       rw [Metric.mem_closedBall]
       simpa only [dist_comm, rp] using hrpT.le
@@ -1633,7 +1622,7 @@ private theorem gradientRicciSoliton_scalar_boundedBelow
     have hp_gap_pos : 0 < T ^ 2 - rp ^ 2 := by
       have hprod : 0 < (T - rp) * (T + rp) :=
         mul_pos (sub_pos.mpr hrpT) (add_pos_of_pos_of_nonneg hTpos hrp)
-      nlinarith
+      nlinarith only [hprod]
     have hFpneg : F p < 0 := by
       apply mul_neg_of_pos_of_neg
       · exact sq_pos_of_pos hp_gap_pos
@@ -1649,38 +1638,46 @@ private theorem gradientRicciSoliton_scalar_boundedBelow
       intro heq
       have hzero : F z = 0 := by
         simp [F, rz, heq]
-      linarith
+      linarith only [hFzneg, hzero]
     have hRzneg : R z < 0 := by
       by_contra hnot
       have hnonneg : 0 ≤ R z := le_of_not_gt hnot
       have : 0 ≤ F z := by
         exact mul_nonneg (sq_nonneg _) hnonneg
-      linarith
+      linarith only [hFzneg, this]
     have hrp_half : 2 * rp ≤ T := by
       dsimp only [T]
-      nlinarith
-    have hrp_sq : 4 * rp ^ 2 ≤ T ^ 2 := by nlinarith
-    have hp_gap_half : T ^ 2 / 2 ≤ T ^ 2 - rp ^ 2 := by nlinarith
-    have hp_gap_nonneg : 0 ≤ T ^ 2 - rp ^ 2 := by nlinarith
+      linarith only [hrp]
+    have hrp_sq : 4 * rp ^ 2 ≤ T ^ 2 := by
+      have hprod : 0 ≤ (T - 2 * rp) * (T + 2 * rp) :=
+        mul_nonneg (sub_nonneg.mpr hrp_half) (by linarith only [hrp, hTpos])
+      nlinarith only [hprod]
+    have hp_gap_half : T ^ 2 / 2 ≤ T ^ 2 - rp ^ 2 := by
+      linarith only [hrp_sq, sq_nonneg T]
+    have hp_gap_nonneg : 0 ≤ T ^ 2 - rp ^ 2 := by
+      linarith only [hp_gap_half, sq_nonneg T]
     have hp_gap_sum : 0 ≤ T ^ 2 - rp ^ 2 + T ^ 2 / 2 := by
-      nlinarith [sq_nonneg T]
+      linarith only [hp_gap_nonneg, sq_nonneg T]
     have hp_cutoff_lower : T ^ 4 / 4 ≤ (T ^ 2 - rp ^ 2) ^ 2 := by
       have hprod := mul_nonneg
         (sub_nonneg.mpr hp_gap_half) hp_gap_sum
-      nlinarith
+      nlinarith only [hprod]
     have hT4pos : 0 < T ^ 4 := by positivity
     by_cases hzcore : rz ≤ 3
     · have hzcore_mem : z ∈ Metric.closedBall O 3 := by
         rw [Metric.mem_closedBall]
         simpa only [dist_comm, rz] using hzcore
       have hKz := hKcore z hzcore_mem
-      have hz_gap : 0 ≤ T ^ 2 - rz ^ 2 := by nlinarith
+      have hz_gap : 0 ≤ T ^ 2 - rz ^ 2 := by
+        have hfac : T ^ 2 - rz ^ 2 = (T - rz) * (T + rz) := by ring
+        rw [hfac]
+        exact mul_nonneg (sub_nonneg.mpr hrzT.le) (add_nonneg hTpos.le hrz)
       have hz_gap_le : T ^ 2 - rz ^ 2 ≤ T ^ 2 := by
-        nlinarith [sq_nonneg rz]
+        linarith only [sq_nonneg rz]
       have hz_cutoff_le : (T ^ 2 - rz ^ 2) ^ 2 ≤ T ^ 4 := by
         have hprod := mul_nonneg (sub_nonneg.mpr hz_gap_le)
           (add_nonneg (sq_nonneg T) hz_gap)
-        nlinarith
+        nlinarith only [hprod]
       have hTKF : T ^ 4 * K ≤ F p := by
         calc
           T ^ 4 * K ≤ (T ^ 2 - rz ^ 2) ^ 2 * K :=
@@ -1698,23 +1695,23 @@ private theorem gradientRicciSoliton_scalar_boundedBelow
           T ^ 4 * K ≤ F p := hTKF
           _ ≤ T ^ 4 / 4 * R p := hFp_upper
           _ = T ^ 4 * (R p / 4) := by ring
-      exact (min_le_left _ _).trans (by nlinarith)
+      exact (min_le_left _ _).trans (by linarith only [hKquarter])
     · have hrz3 : 3 ≤ rz := le_of_not_ge hzcore
       have hrz_support :
           3 ≤ (riemannianEDistOf (I := I) g O z).toReal := by
-        have hdist := Riemannian.HopfRinow.riemMetric_dist_eq
+        have hdist := Comparison.HopfRinow.riemMetric_dist_eq
           (I := I) (M := M) O z
         simpa only [riemannianEDistOf, rz] using hdist ▸ hrz3
       obtain ⟨rho, hrho_inf, hrho_value, hrho_upper, hrho_eventually,
           hgrad_rho, hnorm_rho, hweighted_rho⟩ :=
         hsupport z hrz_support
       have hrho_value' : rho z = rz := by
-        have hdist := Riemannian.HopfRinow.riemMetric_dist_eq
+        have hdist := Comparison.HopfRinow.riemMetric_dist_eq
           (I := I) (M := M) O z
         simpa only [riemannianEDistOf, rz] using hrho_value.trans hdist.symm
       have hrho_upper_dist : ∀ᶠ y in 𝓝 z, dist O y ≤ rho y := by
         filter_upwards [hrho_upper] with y hy
-        have hdist := Riemannian.HopfRinow.riemMetric_dist_eq
+        have hdist := Comparison.HopfRinow.riemMetric_dist_eq
           (I := I) (M := M) O y
         simpa only [riemannianEDistOf] using hdist.symm ▸ hy
       have hrho_range : ∀ᶠ y in 𝓝 z, rho y ∈ Set.Ioo 0 T := by
@@ -1745,7 +1742,7 @@ private theorem gradientRicciSoliton_scalar_boundedBelow
         have hdist_gap : 0 ≤ T ^ 2 - dist O y ^ 2 :=
           sub_nonneg.mpr hdist_sq_T
         have hgap_le : T ^ 2 - rho y ^ 2 ≤ T ^ 2 - dist O y ^ 2 := by
-          linarith
+          linarith only [hdist_sq]
         have hcutoff_le :
             (T ^ 2 - rho y ^ 2) ^ 2 ≤
               (T ^ 2 - dist O y ^ 2) ^ 2 :=
@@ -1774,7 +1771,7 @@ private theorem gradientRicciSoliton_scalar_boundedBelow
             mul_le_mul_of_nonneg_left hFcompare hscale_nonneg
           _ ≤ (4 * |C| + 28 + max 0 (-sigma)) * T ^ 4 := hcutoff
           _ = D * T ^ 4 := by rfl
-      have hnegRp : 0 ≤ -R p := by linarith
+      have hnegRp : 0 ≤ -R p := by linarith only [hRpneg]
       have hcutoff_mul :
           T ^ 4 / 4 * (-R p) ≤ (T ^ 2 - rp ^ 2) ^ 2 * (-R p) :=
         mul_le_mul_of_nonneg_right hp_cutoff_lower hnegRp
@@ -1860,8 +1857,8 @@ private theorem scalar_quadratic_mono
   rw [hfactor]
   exact mul_nonneg (sub_nonneg.mpr hra) hcoef.le
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem gradientRicciSoliton_scalar_lower_bound_of_connected
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
@@ -1883,12 +1880,12 @@ private theorem gradientRicciSoliton_scalar_lower_bound_of_connected
   let _ : PseudoEMetricSpace M := inferInstance
   let _ : CompleteSpace M := hcomplete.complete
   let _ : MetricSpace M :=
-    Riemannian.HopfRinow.riemMetricSpace (I := I) (M := M)
+    Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   have hEnorm : IsMetricNorm (I := I) (M := M) g := by
     intro y u
     exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y u
   let _ : ProperSpace M :=
-    Riemannian.HopfRinow.properSpace_riemMetric
+    Comparison.HopfRinow.properSpace_riemMetric
       (I := I) (M := M) hcomplete.complete g hEnorm
   let R : C^∞⟮I, M; Real⟯ :=
     ⟨(fun y : M => metricScalarAt (I := I) (M := M) g y),
@@ -1897,7 +1894,7 @@ private theorem gradientRicciSoliton_scalar_lower_bound_of_connected
     Real.log (1 + (riemannianEDistOf (I := I) g x y).toReal ^ 2)
   have hpsi_eq : psi = fun y : M => Real.log (1 + dist x y ^ 2) := by
     funext y
-    have hdist := Riemannian.HopfRinow.riemMetric_dist_eq
+    have hdist := Comparison.HopfRinow.riemMetric_dist_eq
       (I := I) (M := M) x y
     change Real.log (1 + (riemannianEDist I x y).toReal ^ 2) = _
     rw [← hdist]
@@ -2001,7 +1998,7 @@ private theorem gradientRicciSoliton_scalar_lower_bound_of_connected
         sigma * R z - 2 * (R z) ^ 2 / n := by
     rw [hweighted_eq]
     change sigma * metricScalarAt (I := I) (M := M) g z -
-        2 * Tensor0SBundle.normSq0S (I := I) g z 2
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g z 2
           (metricRicciAt (I := I) (M := M) g z) ≤
       sigma * metricScalarAt (I := I) (M := M) g z -
         2 * metricScalarAt (I := I) (M := M) g z ^ 2 /

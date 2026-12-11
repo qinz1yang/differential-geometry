@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.PullbackHom
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Connection.PullbackHom
+
+public section
 
 noncomputable section
 
 open Bundle CovariantDerivative
-open DifferentialGeometry.HomConnectionGen
+open DifferentialGeometry.Geometry.Connection.HomBundle.General
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
@@ -81,7 +85,6 @@ theorem map_secondCovDeriv_hom_conjugate
   have hf := congrArg (fun L => L w) (hfirst A x (base Y x X))
   exact congrArg₂ (fun a b : V₂ x => a - b) hs hf
 
-
 theorem map_rawBundleConnLap_hom_conjugate
     (φ : ∀ x, V₁ x ≃L[ℝ] V₂ x)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂)) 1
@@ -110,7 +113,7 @@ theorem map_rawBundleConnLap_hom_conjugate
   intro i _
   let _ : NeZero (Module.finrank ℝ E) :=
     ⟨Nat.ne_of_gt ((Nat.zero_le i.val).trans_lt i.isLt)⟩
-  have h := map_secondCovDeriv_hom_conjugate φ hφ cov (LeviCivita g) A
+  have h := map_secondCovDeriv_hom_conjugate φ hφ cov (leviCivitaConnection g) A
     ⟨smoothOrthoFrame g x i, smoothOrthoFrame_smooth g x i⟩ x
     (smoothOrthoFrame g x i x)
   simpa only [ContMDiffSection.coeFn_mk, ContinuousLinearMap.comp_apply, sub_apply, map_sub] using

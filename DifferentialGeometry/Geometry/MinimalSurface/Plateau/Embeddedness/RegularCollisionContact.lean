@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TangentGraphDifference
-import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphContact
-import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficient
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
+module
 
--- Exact original source body: IMS03Embeddedness.ActualMorreyIsothermalContact
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficient
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
+public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+public import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
+public import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphContact
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TangentGraphDifference
+public import Mathlib.RingTheory.Coalgebra.IsFrobenius
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+
+public section
 
 set_option autoImplicit false
 
@@ -14,14 +18,10 @@ noncomputable section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold Interval
 
-/-- The same original Morrey graph-height difference admits a local full scalar
-Laplacian equation. This changes only scalar graph coordinates and retains both
-lower-order terms and the exact zero-set image equation. -/
-theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_isothermal_height_difference_with_contact
+theorem CuspIncompressibility.morrey_regular_collision_isothermal_height_difference_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -43,7 +43,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_isothermal_
     let proj := chartLeadingPlaneProjection g p p ξ
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * ξ i).re)
     ∃ (N : E) (e₁ e₂ : OpenPartialHomeomorph ℂ ℂ) (O : Set ℂ),
       Q N N = 1 ∧ proj N = 0 ∧
@@ -80,11 +80,13 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_isothermal_
   classical
   intro U p s ξ Q proj X F lift
   with_reducible
-    obtain ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-      hdisj, he₁, he₂, hei₁, hei₂, hOo, haO, hOsub, hh₁, hh₂, hw, hrecon,
-      A, beta, c, hA, hbeta, hc, hpde⟩ :=
-      CuspIncompressibility.ConsumerAudit.morrey_regular_collision_elliptic_height_difference
+    obtain ⟨N, e₁, e₂, O, hNN, hPN, hrest1⟩ :=
+      _root_.CuspIncompressibility.morrey_regular_collision_elliptic_height_difference
         hu hd3 ha hb hab hvalue hDa hDb hnot
+    obtain ⟨hsplit, hae₁, hbe₂, he₁s, he₂s, hdisj, hrest2⟩ := hrest1
+    obtain ⟨he₁, he₂, hei₁, hei₂, hOo, haO, hrest3⟩ := hrest2
+    obtain ⟨hOsub, hh₁, hh₂, hw, hrecon, A, hrest4⟩ := hrest3
+    obtain ⟨beta, c, hA, hbeta, hc, hpde⟩ := hrest4
   let h₁ : ℂ → ℝ := fun y => Q N (X (e₁.symm y) - X a)
   let h₂ : ℂ → ℝ := fun y => Q N (X (e₂.symm y) - X a)
   let w : ℂ → ℝ := fun y => h₁ y - h₂ y
@@ -125,14 +127,13 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_isothermal_
     change fderiv ℝ (w ∘ e.symm) 0 = 0
     rw [fderiv_comp 0 hwdiff heidiff, hinv, hcontact.2,
       ContinuousLinearMap.zero_comp]
-  exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-    hdisj, he₁, he₂, hOo, haO, hOsub, hcontact.1, hcontact.2, hrecon, A, beta, c, e, lam,
-    fun y hy => ⟨(hpde y hy).1, hEq y hy⟩, hep, heO, he0, he, hei, hlam, hlampos,
-    hv0, hDv0, hv, hB, hq, hpdeIso, hmap, hzeros⟩
+  with_reducible
+    exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
+      hdisj, he₁, he₂, hOo, haO, hOsub, hcontact.1, hcontact.2, hrecon, A, beta, c, e, lam,
+      fun y hy => ⟨(hpde y hy).1, hEq y hy⟩, hep, heO, he0, he, hei, hlam, hlampos,
+      hv0, hDv0, hv, hB, hq, hpdeIso, hmap, hzeros⟩
 
-end -- original module scope boundary
-
--- Exact original source body: IMS03Embeddedness.ActualMorreyAugmentedContact
+end
 
 set_option autoImplicit false
 
@@ -140,14 +141,10 @@ noncomputable section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
-/-- The literal isothermal height difference of the original Morrey disk supplies
-an augmented first-order equation and a local differential inequality at contact.
-This preserves the original scalar equation, coordinates, and zero-set transport. -/
-theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_augmented_height_difference_with_contact
+theorem CuspIncompressibility.morrey_regular_collision_augmented_height_difference_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -169,7 +166,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_augmented_h
     let proj := chartLeadingPlaneProjection g p p ξ
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * ξ i).re)
     ∃ (N : E) (e₁ e₂ : OpenPartialHomeomorph ℂ ℂ) (O : Set ℂ),
       Q N N = 1 ∧ proj N = 0 ∧
@@ -222,12 +219,15 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_augmented_h
   classical
   intro U p s ξ Q proj X F lift
   with_reducible
-    obtain ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-      hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-      hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-      hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros⟩ :=
-      CuspIncompressibility.ConsumerAudit.morrey_regular_collision_isothermal_height_difference_with_contact
+    obtain ⟨N, e₁, e₂, O, hNN, hPN, hrest1⟩ :=
+      _root_.CuspIncompressibility.morrey_regular_collision_isothermal_height_difference_with_contact
         hu hd3 ha hb hab hvalue hDa hDb hnot
+    obtain ⟨hsplit, hae₁, hbe₂, he₁s, he₂s, hdisj, hrest2⟩ := hrest1
+    obtain ⟨he₁, he₂, hOo, haO, hOsub, hw0, hrest3⟩ := hrest2
+    obtain ⟨hDw0, hrecon, A, beta, c, e, hrest4⟩ := hrest3
+    obtain ⟨lam, hpdeOriginal, hep, heO, he0, he, hrest5⟩ := hrest4
+    obtain ⟨hei, hlam, hlampos, hv0, hDv0, hv, hrest6⟩ := hrest5
+    obtain ⟨hB, hq, hpde, hmap, hzeros⟩ := hrest6
   let h₁ : ℂ → ℝ := fun y => Q N (X (e₁.symm y) - X a)
   let h₂ : ℂ → ℝ := fun y => Q N (X (e₂.symm y) - X a)
   let w : ℂ → ℝ := fun y => h₁ y - h₂ y
@@ -244,20 +244,19 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_augmented_h
   have hcoeff := Analysis.contDiffOn_planarGradientCoefficients hB hq
   obtain ⟨T, C, hTo, h0T, hTe, hC, hbound⟩ :=
     Analysis.exists_local_planarGradientSection_dbar_bound e.open_target hv hB hq hpde hzero
-  refine ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-    hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-    hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-    hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hcoeff.1, hcoeff.2, ?_, ?_,
-    T, C, hTo, h0T, hTe, hC, hbound⟩
+  with_reducible
+    refine ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
+      hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
+      hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
+      hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hcoeff.1, hcoeff.2, ?_, ?_,
+      T, C, hTo, h0T, hTe, hC, hbound⟩
   · intro y hy
     exact Analysis.planarGradientSection_dbar_eq (drift y) (potential y)
       ((hv.contDiffAt (e.open_target.mem_nhds hy)).of_le (by simp)) (hpde y hy)
   · intro y _
     exact Analysis.planarGradientSection_eq_zero_iff v y
 
-end -- original module scope boundary
-
--- Exact original source body: IMS03Embeddedness.ActualMorreyBoundedGaugeContact
+end
 
 set_option autoImplicit false
 
@@ -265,8 +264,7 @@ noncomputable section
 
 open Set Metric Filter Manifold Bundle MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
 private theorem small_ball_pair_coefficient_data
@@ -289,11 +287,7 @@ private theorem small_ball_pair_coefficient_data
   · exact (hK.comp measurable_subtype_coe).aestronglyMeasurable
   · exact Eventually.of_forall fun z => hbound z
 
-
-/-- The same augmented Morrey section supplies the actual bounded measurable
-gauge data on a smaller disk. The constructed unit gauge uses that same coefficient
-and satisfies its literal weak equation; no gauge differentiability is assumed. -/
-theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gauge_with_contact
+theorem CuspIncompressibility.morrey_regular_collision_bounded_gauge_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -315,7 +309,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gau
     let proj := chartLeadingPlaneProjection g p p ξ
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * ξ i).re)
     ∃ (N : E) (e₁ e₂ : OpenPartialHomeomorph ℂ ℂ) (O : Set ℂ),
       Q N N = 1 ∧ proj N = 0 ∧
@@ -394,13 +388,18 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gau
   classical
   intro U p s ξ Q proj X F lift
   with_reducible
-    obtain ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-      hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-      hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-      hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
-      T, C, hTo, h0T, hTe, hC, hbound⟩ :=
-      CuspIncompressibility.ConsumerAudit.morrey_regular_collision_augmented_height_difference_with_contact
+    obtain ⟨N, e₁, e₂, O, hNN, hPN, hrest1⟩ :=
+      _root_.CuspIncompressibility.morrey_regular_collision_augmented_height_difference_with_contact
+        (E := E) (M := M) (g := g) (γ := γ) (u := u) (a := a) (b := b)
         hu hd3 ha hb hab hvalue hDa hDb hnot
+    obtain ⟨hsplit, hae₁, hbe₂, he₁s, he₂s, hdisj, hrest2⟩ := hrest1
+    obtain ⟨he₁, he₂, hOo, haO, hOsub, hw0, hrest3⟩ := hrest2
+    obtain ⟨hDw0, hrecon, A, beta, c, e, hrest4⟩ := hrest3
+    obtain ⟨lam, hpdeOriginal, hep, heO, he0, he, hrest5⟩ := hrest4
+    obtain ⟨hei, hlam, hlampos, hv0, hDv0, hv, hrest6⟩ := hrest5
+    obtain ⟨hB, hq, hpde, hmap, hzeros, hZ0, hrest7⟩ := hrest6
+    obtain ⟨hZ, hlinear, hconjugate, hsystem, hzero, T, hrest8⟩ := hrest7
+    obtain ⟨C, hTo, h0T, hTe, hC, hbound⟩ := hrest8
   obtain ⟨K, hKmeas, hKeq, hKbound, hKzero⟩ :=
     Analysis.exists_measurable_pair_dbar_coefficient hTo
       ((hZ.mono hTe).of_le (by simp)) hC.le hbound
@@ -408,7 +407,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gau
   obtain ⟨R, hR, hRT, hk, hKR, hKB⟩ :=
     small_ball_pair_coefficient_data hr hC.le hrT K hKmeas hKbound
   obtain ⟨P, _, hnear, hunit, hweak⟩ :=
-    DiskRegularity.ConsumerAudit.bounded_measurable_unit_gauge_with_weak_equation
+    DiskRegularity.bounded_measurable_unit_gauge_with_weak_equation
       0 R hR (fun z : closedBall (0 : ℂ) R => K z) hKR C hC.le hKB hk
   let v : ℂ → ℝ := fun y => Q N (X (e₁.symm (e.symm y)) - X a) -
     Q N (X (e₂.symm (e.symm y)) - X a)
@@ -418,16 +417,15 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gau
   have hH0 : Ring.inverse (P₀ 0) (Z 0) = 0 := by
     rw [show Z 0 = 0 from hZ0]
     exact map_zero _
-  exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-    hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-    hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-    hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
-    T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
-    hKbound, hKzero, P, hnear, hunit, hH0, hweak⟩
+  with_reducible
+    exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
+      hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
+      hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
+      hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
+      T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
+      hKbound, hKzero, P, hnear, hunit, hH0, hweak⟩
 
-end -- original module scope boundary
-
--- Exact original source body: IMS03Embeddedness.ActualMorreyWeakInverseGaugeContact
+end
 
 set_option autoImplicit false
 
@@ -435,14 +433,10 @@ noncomputable section
 
 open Set Metric Filter Manifold Bundle MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold Interval ComplexConjugate
 
-/-- The same actual Morrey graph section and same bounded integral gauge satisfy
-weak inverse-gauge cancellation. Every original graph, metric, scalar PDE and
-zero-set conclusion is retained in the same existential tuple. -/
-theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_weak_inverse_gauge_with_contact
+theorem CuspIncompressibility.morrey_regular_collision_weak_inverse_gauge_with_contact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -464,7 +458,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_weak_invers
     let proj := chartLeadingPlaneProjection g p p ξ
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * ξ i).re)
     ∃ (N : E) (e₁ e₂ : OpenPartialHomeomorph ℂ ℂ) (O : Set ℂ),
       Q N N = 1 ∧ proj N = 0 ∧
@@ -547,14 +541,20 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_weak_invers
   classical
   intro U p s ξ Q proj X F lift
   with_reducible
-    obtain ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-      hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-      hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-      hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
-      T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk,
-      K, hKmeas, hKeq, hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak⟩ :=
-      CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gauge_with_contact
+    obtain ⟨N, e₁, e₂, O, hNN, hPN, hrest1⟩ :=
+      _root_.CuspIncompressibility.morrey_regular_collision_bounded_gauge_with_contact
         hu hd3 ha hb hab hvalue hDa hDb hnot
+    obtain ⟨hsplit, hae₁, hbe₂, he₁s, he₂s, hdisj, hrest2⟩ := hrest1
+    obtain ⟨he₁, he₂, hOo, haO, hOsub, hw0, hrest3⟩ := hrest2
+    obtain ⟨hDw0, hrecon, A, beta, c, e, hrest4⟩ := hrest3
+    obtain ⟨lam, hpdeOriginal, hep, heO, he0, he, hrest5⟩ := hrest4
+    obtain ⟨hei, hlam, hlampos, hv0, hDv0, hv, hrest6⟩ := hrest5
+    obtain ⟨hB, hq, hpde, hmap, hzeros, hZ0, hrest7⟩ := hrest6
+    obtain ⟨hZ, hlinear, hconjugate, hsystem, hzero, T, hrest8⟩ := hrest7
+    obtain ⟨C, hTo, h0T, hTe, hC, hbound, hrest9⟩ := hrest8
+    obtain ⟨R, hR, hRT, hk, K, hKmeas, hrest10⟩ := hrest9
+    obtain ⟨hKeq, hKbound, hKzero, P, hnear, hunit, hrest11⟩ := hrest10
+    obtain ⟨hH0, hrep, hPunit, hweak⟩ := hrest11
   let v : ℂ → ℝ := fun y => Q N (X (e₁.symm (e.symm y)) - X a) -
     Q N (X (e₂.symm (e.symm y)) - X a)
   let Z : ℂ → ℂ × ℂ := Analysis.planarGradientSection v
@@ -576,12 +576,12 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_weak_invers
     0 R hR P P₀ K hrep hKmeas.aestronglyMeasurable hδ0 hδ hC.le hnear₀ hKbound
     (fun φ hφ hc hs => (hweak φ hφ hc hs).2) Z hZsmall
     (fun z hz => (hKeq z (hRT (ball_subset_closedBall hz))).symm)
-  exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-    hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-    hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-    hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
-    T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
-    hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak, hcontinuous, hintegral⟩
+  with_reducible
+    exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
+      hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
+      hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
+      hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
+      T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
+      hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak, hcontinuous, hintegral⟩
 
-end -- original module scope boundary
-
+end

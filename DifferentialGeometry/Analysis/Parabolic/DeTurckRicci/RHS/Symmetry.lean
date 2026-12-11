@@ -1,17 +1,40 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.DeTurckNonlinearity
+module
 
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+import all DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open Bundle DifferentialGeometry.Geometry.TensorField
+open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
 
-open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -31,13 +54,13 @@ theorem deTurckRicciRHS_symm
   simp only [deTurckRicciRHS, add_apply,
     smul_apply, smul_eq_mul, lieDerivMetricClm_apply]
   rw [ricciTensor_symm (I := I) (smoothRiemannianMetricToInfty (I := I) g) x v w,
-    DeTurck.lieDerivMetric_isPointwiseSymm (I := I)
+    DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric_isPointwiseSymm (I := I)
       (smoothRiemannianMetricToInfty (I := I) g)
-      (DeTurck.deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
+      (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
         (smoothRiemannianMetricToInfty (I := I) g_bg)) x v w]
 
 noncomputable def deTurckRHSSectionBackground (g_bg g : SmoothRiemannianMetric I M) :
-    DifferentialGeometry.Integral.L2.SmoothCcTensor g_bg 0 2 where
+    DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor g_bg 0 2 where
   toSection := (deTurckRHSSection (I := I) g_bg g).toSection
   hasCompactSupport := (deTurckRHSSection (I := I) g_bg g).hasCompactSupport
 
@@ -64,12 +87,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem deTurckRHSSection_ccTensorBilinSymm_eq_deTurckRicciRHS
     (g_bg g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) g_bg (deTurckRHSSectionBackground (I := I) g_bg g) x v w =
+    TensorHilbertSobolev.ccTensorBilinSymm (I := I) g_bg (deTurckRHSSectionBackground (I := I) g_bg g) x v w =
       deTurckRicciRHS (I := I) g_bg g x v w := by
-  rw [ccTensorBilinSymm_apply]
+  rw [TensorHilbertSobolev.ccTensorBilinSymm_apply]
   rw [ccTensorBilin_apply, ccTensorBilin_apply]
   unfold ccTensorModel
-  rw [ccTensorMultilinear_apply]
+  rw [Mixed.ccTensorMultilinear_apply]
   change (1 / 2 : ℝ) *
     (Tensor0SSpace.eval
         ((deTurckRHSSectionBackground (I := I) g_bg g).toSection x
@@ -84,4 +107,4 @@ theorem deTurckRHSSection_ccTensorBilinSymm_eq_deTurckRicciRHS
   rw [deTurckRicciRHS_symm (I := I) g_bg g x w v]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS

@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
-import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+module
 
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
-open Filter
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -22,18 +25,18 @@ theorem centralVariationAcceleration_eq_zero_of_geodesic_germ
     (hbeta : HasGeodesicEquationAt (I := I) g beta 0)
     (heq : (fun u ↦ f u b) =ᶠ[𝓝 (0 : ℝ)] beta) :
     centralVariationAcceleration (I := I) g f b = 0 := by
-  exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+  exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
     (I := I) g (fun u ↦ f u b) 0 hf
     (HasGeodesicEquationAt.congr_of_eventuallyEq_at heq.eq_of_nhds heq hbeta)
 
 theorem centralVariationAcceleration_eq_zero_of_isGeodesicAt_germ
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (b : ℝ) {beta : ℝ → M}
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (b : ℝ) {beta : ℝ → M}
     (hbeta : IsGeodesicAt (I := I) g beta 0)
     (heq : (fun u ↦ f u b) =ᶠ[𝓝 (0 : ℝ)] beta) :
     centralVariationAcceleration (I := I) g f b = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hcurve : ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) (fun u ↦ f u b) := by
     have hincl : ContMDiff 𝓘(ℝ, ℝ)
         (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (8 : ℕ) (fun u : ℝ ↦ (u, b)) :=
@@ -55,12 +58,12 @@ theorem centralVariationAcceleration_eq_zero_of_eventually_constant
     have hueq : (fun r ↦ f r c) =ᶠ[𝓝 u] fun _ ↦ p := hu
     rw [hueq.mfderiv_eq, mfderiv_const]
     rfl
-  change covDerivAlong (I := I) g (fun u ↦ f u c)
+  change CovariantDerivativeAlong.covDerivAlong (I := I) g (fun u ↦ f u c)
     (fun u ↦ mfderiv 𝓘(ℝ, ℝ) I (fun r ↦ f r c) u (1 : ℝ)) 0 = 0
   calc
-    _ = covDerivAlong (I := I) g (fun u ↦ f u c)
+    _ = CovariantDerivativeAlong.covDerivAlong (I := I) g (fun u ↦ f u c)
         (fun u ↦ (0 : TangentSpace I (f u c))) 0 :=
-      covDerivAlong_congr_of_eventuallyEq (I := I) g (fun u ↦ f u c) hvel
+      Connection.ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq (I := I) g (fun u ↦ f u c) hvel
     _ = 0 := covDerivAlong_zero (I := I) g (fun u ↦ f u c) 0
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation

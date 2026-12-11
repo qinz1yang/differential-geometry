@@ -1,10 +1,16 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
-import DifferentialGeometry.Bundle.HomNorm
-import DifferentialGeometry.Geometry.Metric.BundleContinuity
-import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankSpreading
+public import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
+public import DifferentialGeometry.Topology.VectorBundle.HomNorm
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
+public import DifferentialGeometry.Geometry.Metric.BundleContinuity
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TerminalKernel
+
+public section
 
 set_option autoImplicit false
 
@@ -16,9 +22,7 @@ open scoped Manifold ContDiff Topology InnerProductSpace
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Operator
 
 private theorem reaction_null
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
@@ -82,7 +86,7 @@ private theorem spacetime_endomorphism_contDiffOn_time
     let e := e₀.pullback c
     let _ : MemTrivializationAtlas e := ⟨⟨e₀, inferInstance, rfl⟩⟩
     have hpe : p ∈ e.baseSet := mem_baseSet_trivializationAt F V p.2
-    apply (e.contMDiffWithinAt_section _ hpe).mpr
+    apply (e.contMDiffWithinAt_section_iff _ hpe).mpr
     have hwcoord := (e₀.contMDiffAt_section_iff
       (mem_baseSet_trivializationAt F V p.2)).mp (w.contMDiff p.2)
     convert (hwcoord.comp p contMDiffAt_snd).contMDiffWithinAt using 1
@@ -124,8 +128,6 @@ private theorem deriv_apply_eq_zero_of_left_kernel
   exact (h.hasDerivWithinAt.derivWithin (uniqueDiffOn_Ioc a b b ⟨hab, le_rfl⟩)).symm.trans
     (hz.derivWithin (uniqueDiffOn_Ioc a b b ⟨hab, le_rfl⟩))
 
-
-
 theorem curvatureOperator_kernel_parallel_and_reaction_annihilated_of_constant_rank
     (g : ℝ → SmoothRiemannianMetric I M)
     (cov : ℝ → CovariantDerivative I F V)
@@ -144,7 +146,7 @@ theorem curvatureOperator_kernel_parallel_and_reaction_annihilated_of_constant_r
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t) :
     (∀ t ∈ Ioo a b,
@@ -172,7 +174,6 @@ theorem curvatureOperator_kernel_parallel_and_reaction_annihilated_of_constant_r
   intro t ht x v hv
   exact (hrigidity.2.2.2.1 t ht x v hv).trans (hann t ht x v hv)
 
-
 theorem curvatureOperator_kernel_and_range_eq_of_constant_rank
     (g : ℝ → SmoothRiemannianMetric I M)
     (cov : ℝ → CovariantDerivative I F V)
@@ -191,7 +192,7 @@ theorem curvatureOperator_kernel_and_range_eq_of_constant_rank
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {x : M} {s t : ℝ} (hs : s ∈ Ioo a b) (ht : t ∈ Ioo a b) :
@@ -208,10 +209,9 @@ theorem curvatureOperator_kernel_and_range_eq_of_constant_rank
     (fun t ht x => (hevolution t ht x).differentiableAt)
     (fun t ht x => (hevolution t ht x).deriv) hs ht
 
-
 theorem curvatureOperator_finrank_range_le_at_later_time
     [I.Boundaryless] [ConnectedSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -224,19 +224,19 @@ theorem curvatureOperator_finrank_range_le_at_later_time
         ℝ × M → TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T) (x y : M) :
@@ -270,10 +270,9 @@ theorem curvatureOperator_finrank_range_le_at_later_time
   intro B hB
   exact mem_closedBall_zero_iff.mpr hB.2
 
-
 theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
     [I.Boundaryless] [ConnectedSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -286,19 +285,19 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
         ℝ × M → TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t) :
     (∀ t ∈ Ioc 0 T, ∀ x y,
@@ -320,10 +319,9 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
     exact curvatureOperator_finrank_range_le_at_later_time G cov hcov hT A hAsymm hApos
       hAcont X hG hreg hX hGconn hevolution hs hst ht x y
 
-
 theorem curvatureOperator_kernel_and_range_locally_constant_from_left
     [I.Boundaryless] [ConnectedSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -339,19 +337,19 @@ theorem curvatureOperator_kernel_and_range_locally_constant_from_left
       (I := I) (F := F) (V := V) (n := ∞)
       (fun t x ↦ A t x) (Ioo 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {t : ℝ} (ht : t ∈ Ioc 0 T) :
@@ -406,7 +404,7 @@ theorem curvatureOperator_kernel_and_range_locally_constant_from_left
 
 theorem curvatureOperator_deriv_annihilates_kernel_at_positive_time
     [I.Boundaryless] [ConnectedSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -422,19 +420,19 @@ theorem curvatureOperator_deriv_annihilates_kernel_at_positive_time
       (I := I) (F := F) (V := V) (n := ∞)
       (fun t x ↦ A t x) (Ioo 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {t : ℝ} (ht : t ∈ Ioc 0 T) (x : M) (v : V x) (hv : A t x v = 0) :
@@ -450,7 +448,7 @@ theorem curvatureOperator_deriv_annihilates_kernel_at_positive_time
 
 theorem curvatureOperator_kernel_parallel_at_positive_time
     [I.Boundaryless] [ConnectedSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -466,19 +464,19 @@ theorem curvatureOperator_kernel_parallel_at_positive_time
       (I := I) (F := F) (V := V) (n := ∞)
       (fun t x ↦ A t x) (Ioo 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {t : ℝ} (ht : t ∈ Ioc 0 T) :
@@ -497,7 +495,7 @@ theorem curvatureOperator_kernel_parallel_at_positive_time
 
 theorem curvatureOperator_reaction_annihilates_kernel_at_positive_time
     [I.Boundaryless] [ConnectedSpace M]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -513,19 +511,19 @@ theorem curvatureOperator_reaction_annihilates_kernel_at_positive_time
       (I := I) (F := F) (V := V) (n := ∞)
       (fun t x ↦ A t x) (Ioo 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {t : ℝ} (ht : t ∈ Ioc 0 T) (x : M) (v : V x) (hv : A t x v = 0) :
@@ -565,7 +563,7 @@ theorem curvatureOperator_reaction_annihilates_kernel_at_positive_time
 theorem curvatureOperator_finrank_range_trichotomy_at_positive_time
     [I.Boundaryless] [ConnectedSpace M]
     (hF : Module.finrank ℝ F = 3)
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : ℝ → CovariantDerivative I F V)
     [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
     (hcov : ∀ t, (cov t).IsMetricCompatible)
@@ -581,19 +579,19 @@ theorem curvatureOperator_finrank_range_trichotomy_at_positive_time
       (I := I) (F := F) (V := V) (n := ∞)
       (fun t x ↦ A t x) (Ioo 0 T ×ˢ (Set.univ : Set M)))
     (X : ℝ → (x : M) → TangentSpace I x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hreg : Icc 0 T ⊆ D.regular)
     (hX : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (X p.1 p.2) : TangentBundle I M))
       (Icc 0 T ×ˢ (Set.univ : Set M)))
     (hGconn : ∀ t ∈ Icc 0 T,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
       HasDerivAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) t)
     {t : ℝ} (ht : t ∈ Ioc 0 T) (x : M) :
@@ -610,6 +608,13 @@ theorem curvatureOperator_finrank_range_trichotomy_at_positive_time
     G cov hcov hT A hAsymm hApos hAcont hAspace X hG hreg hX hGconn
     hevolution ht x v hv
 
+private theorem finrank_ker_eq_sub_of_finrank_range_eq
+    {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    (A : W →L[ℝ] W) (q d : ℕ) (hrange : Module.finrank ℝ A.range = q)
+    (hdim : Module.finrank ℝ W = d) : Module.finrank ℝ A.ker = d - q := by
+  have hsum : Module.finrank ℝ A.range + Module.finrank ℝ A.ker = Module.finrank ℝ W :=
+    A.toLinearMap.finrank_range_add_finrank_ker
+  omega
 
 theorem curvatureOperator_smooth_parallel_kernel_at_right_endpoint
     (g : ℝ → SmoothRiemannianMetric I M)
@@ -618,9 +623,6 @@ theorem curvatureOperator_smooth_parallel_kernel_at_right_endpoint
     (hcov : ∀ t, (cov t).IsMetricCompatible)
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M ↦ V x →L[ℝ] V x)⟯)
     {a b : ℝ} (hab : a < b)
-    (hAspace : ContMDiffOnSpacetimeEndomorphism
-      (I := I) (F := F) (V := V) (n := ∞)
-      (fun t x ↦ A t x) (Ioo a b ×ˢ (Set.univ : Set M)))
     (q : ℕ) (hrange : ∀ t ∈ Ioc a b, ∀ x,
       Module.finrank ℝ (A t x).range = q)
     (hApos : ∀ t ∈ Ioc a b, ∀ x, (A t x).IsPositive)
@@ -629,7 +631,7 @@ theorem curvatureOperator_smooth_parallel_kernel_at_right_endpoint
       HasDerivWithinAt (fun s ↦ A s x)
         (rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
             (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V (cov t) (cov t) (fun y ↦ A t y) x (X t x) +
           Q x (A t x)) (Ioc a b) t) :
     ∃ K : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := ∞),
@@ -639,84 +641,210 @@ theorem curvatureOperator_smooth_parallel_kernel_at_right_endpoint
   let _ : ∀ x, FiniteDimensional ℝ (V x) :=
     fun x => VectorBundle.finiteDimensional ℝ F V x
   let c := (a + b) / 2
-  have hc : c ∈ Ioo a b := ⟨by dsimp [c]; linarith, by dsimp [c]; linarith⟩
+  have hc : c ∈ Ioo a b :=
+    ⟨by dsimp [c]; linarith, by dsimp [c]; linarith⟩
+  have hcb : c < b := by dsimp [c]; linarith
   have hb : b ∈ Ioc a b := ⟨hab, le_rfl⟩
-  have hO : Ioo a b ⊆ Ioc a b := fun _ h => ⟨h.1, h.2.le⟩
-  have hpos := fun t (ht : t ∈ Ioo a b) => hApos t (hO ht)
-  have hevol := fun t (ht : t ∈ Ioo a b) x =>
-    (hevolution t (hO ht) x).hasDerivAt (Ioc_mem_nhds ht.1 ht.2)
-  have hrank := fun t (ht : t ∈ Ioo a b) => hrange t (hO ht)
-  have hrigidity := curvatureOperator_kernel_parallel_and_reaction_annihilated_of_constant_rank
-    g cov hcov A hAspace q hrank hpos X hevol
-  have hK (x : M) : ∀ t ∈ Ioo a b, (A t x).ker = (A c x).ker := by
-    intro t ht
-    exact (curvatureOperator_kernel_and_range_eq_of_constant_rank
-      g cov hcov A hAspace q hrank hpos X hevol ht hc).1
-  have hfin (x : M) : Module.finrank ℝ (A c x).ker = Module.finrank ℝ (A b x).ker := by
-    have hcDim := (A c x).toLinearMap.finrank_range_add_finrank_ker
-    have hbDim := (A b x).toLinearMap.finrank_range_add_finrank_ker
-    have hcRank := hrange c (hO hc) x
-    have hbRank := hrange b hb x
-    omega
-  have hcont (x : M) : ContinuousWithinAt (fun t => A t x) (Ioo a b) b :=
-    (hevolution b hb x).continuousWithinAt.mono hO
-  have hKb (x : M) : (A c x).ker = (A b x).ker := by
-    apply Submodule.eq_of_le_of_finrank_eq ?_ (hfin x)
-    intro v hv
-    apply LinearMap.mem_ker.mpr
-    let _ : (𝓝[Ioo a b] b).NeBot := right_nhdsWithin_Ioo_neBot hab
-    apply isClosed_singleton.mem_of_tendsto
-      ((hcont x).clm_apply continuousWithinAt_const).tendsto
-    filter_upwards [self_mem_nhdsWithin] with t ht
-    exact LinearMap.mem_ker.mp ((hK x t ht).symm ▸ hv)
-  have hQ (x : M) (v : V x) (hv : A b x v = 0) : Q x (A b x) v = 0 := by
-    have hvC : v ∈ (A c x).ker := (hKb x).symm ▸ LinearMap.mem_ker.mpr hv
-    have hQcont := (curvatureOperatorReactionEndomorphism3_contDiff.continuous.continuousAt.comp_continuousWithinAt
-      (hcont x)).clm_apply (continuousWithinAt_const (b := v))
-    let _ : (𝓝[Ioo a b] b).NeBot := right_nhdsWithin_Ioo_neBot hab
-    apply isClosed_singleton.mem_of_tendsto hQcont.tendsto
-    filter_upwards [self_mem_nhdsWithin] with t ht
-    exact hrigidity.2.1 t ht x v (LinearMap.mem_ker.mp ((hK x t ht).symm ▸ hvC))
-  have hder (x : M) (v : V x) (hv : A b x v = 0) :
-      (rawBundleEndomorphismConnLap (I := I) (g b) (cov b) (fun y => A b y) x +
-        HomConnectionGen.homBundleCovariantDerivativeGen
-          I M F V F V (cov b) (cov b) (fun y => A b y) x (X b x) +
-        Q x (A b x)) v = 0 := by
-    have hvC : v ∈ (A c x).ker := (hKb x).symm ▸ LinearMap.mem_ker.mpr hv
-    have hzero : ∀ t ∈ Ioc a b, A t x v = 0 := by
-      intro t ht
-      rcases ht.2.eq_or_lt with rfl | htb
-      · exact hv
-      · apply LinearMap.mem_ker.mp
-        rw [hK x t ⟨ht.1, htb⟩]
-        exact hvC
-    have hdiff := (hevolution b hb x).clm_apply (hasDerivWithinAt_const b (Ioc a b) v)
-    have hconst : HasDerivWithinAt (fun s => A s x v) 0 (Ioc a b) b :=
-      (hasDerivWithinAt_const b (Ioc a b) (0 : V x)).congr hzero hv
-    have hout := (hdiff.derivWithin (uniqueDiffOn_Ioc a b b hb)).symm.trans
-      (hconst.derivWithin (uniqueDiffOn_Ioc a b b hb))
-    simpa only [map_zero, add_zero] using hout
-  have hparallel : IsCovariantlyInvariantSubmoduleFamily (cov b) (fun x => (A b x).ker) := by
-    apply DifferentialGeometry.Analysis.Elliptic.kernel_isCovariantlyInvariant_of_laplacian_add_drift_nonpos_on_kernel
-      (g b) (cov b) (hcov b) (A b) (hApos b hb) (X b)
-    intro x v hv
-    have heval := congrArg (fun z => inner ℝ z v) (hder x v hv)
-    simp only [add_apply, hQ x v hv, inner_add_left, inner_zero_left, add_zero] at heval
-    simpa only [add_apply, inner_add_left] using heval.le
-  have hker : ∀ x, Module.finrank ℝ (A b x).ker = Module.finrank ℝ F - q := by
+  have hApos' : ∀ t ∈ Icc c b, ∀ x, (A t x).IsPositive := by
+    intro t ht x
+    exact hApos t ⟨lt_of_lt_of_le hc.1 ht.1, ht.2⟩ x
+  have hevolution' : ∀ x, HasDerivWithinAt (fun t ↦ A t x)
+      (rawBundleEndomorphismConnLap (I := I) (g b) (cov b)
+          (fun y ↦ A b y) x +
+        HomBundle.General.homBundleCovariantDerivativeGen
+          I M F V F V (cov b) (cov b) (fun y ↦ A b y) x (X b x) +
+        Q x (A b x)) (Iic b) b := by
     intro x
-    have hsum := (A b x).toLinearMap.finrank_range_add_finrank_ker
-    have hdim := VectorBundle.finrank_eq ℝ F V x
-    have hrank := hrange b hb x
-    omega
-  obtain ⟨K, -, hKeq⟩ := ContMDiffVectorSubbundle.exists_smooth_kernel
-    (fun x => A b x) (A b).contMDiff (Module.finrank ℝ F - q) hker
-  refine ⟨K, hKeq, ?_, ?_⟩
-  · have heq : K.fiber = fun x => (A b x).ker := funext hKeq
-    rw [heq]
-    exact hparallel
-  · intro x v hv
-    exact hQ x v (LinearMap.mem_ker.mp (hKeq x ▸ hv))
-
+    have hmem : Ioc a b ∈ 𝓝[Iic b] b := by
+      rw [← nhdsWithin_Ioc_eq_nhdsLE hab]
+      exact self_mem_nhdsWithin
+    exact (hevolution b hb x).mono_of_mem_nhdsWithin hmem
+  let k := Module.finrank ℝ F - q
+  have hker : ∀ x, Module.finrank ℝ (A b x).ker = k := by
+    intro x
+    exact finrank_ker_eq_sub_of_finrank_range_eq (A b x) q (Module.finrank ℝ F)
+      (hrange b hb x) (VectorBundle.finrank_eq ℝ F V x)
+  have hB : ∀ (x : M) (v : V x), A b x v = 0 →
+      0 ≤ inner ℝ (Q x (A b x) v) v := by
+    intro x v _
+    exact (curvatureOperatorReactionEndomorphism3_isPositive
+      (hApos b hb x).toLinearMap).inner_nonneg_left v
+  obtain ⟨K, -, hK, hinv, -, hinner⟩ :=
+    PositiveSystem.exists_parallel_kernel_at_right_endpoint_of_constant_rank
+      (g b) (cov b) (hcov b) A hcb hApos' (fun x ↦ X b x)
+      (fun x ↦ Q x (A b x)) hB hevolution' k hker
+  refine ⟨K, hK, hinv, ?_⟩
+  intro x v hv
+  have hvker : A b x v = 0 := LinearMap.mem_ker.mp (hK x ▸ hv)
+  have hzero : inner ℝ (Q x (A b x) v) v = 0 := hinner x v hvker
+  exact (curvatureOperatorReactionEndomorphism3_isPositive
+    (hApos b hb x).toLinearMap).inner_apply_self_eq_zero_iff v |>.mp hzero
 
 end DifferentialGeometry.Analysis.Parabolic
+
+noncomputable section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open _root_.Bundle Set
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+open CovariantDerivative
+open PositiveSystem
+open scoped ContDiff _root_.Manifold InnerProductSpace BigOperators
+
+namespace DifferentialGeometry.Analysis.Parabolic
+
+universe uE uH uM uF uV
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
+  [FiniteDimensional Real E] [CompleteSpace E]
+variable {H : Type uH} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M]
+variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace Real F]
+  [FiniteDimensional Real F]
+variable {V : M → Type uV} [TopologicalSpace (TotalSpace F V)]
+  [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace Real (V x)]
+  [∀ x, FiniteDimensional Real (V x)]
+  [FiberBundle F V] [VectorBundle Real F V]
+  [ContMDiffVectorBundle ∞ F V I]
+  [IsContMDiffRiemannianBundle I ∞ F V]
+
+omit [CompleteSpace E] in
+theorem positive_time_rank_spreading
+    [I.Boundaryless] [ConnectedSpace M] [Nonempty M]
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
+    (cov : Real → CovariantDerivative I F V)
+    [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
+    (hcov : ∀ t, (cov t).IsMetricCompatible)
+    {T : Real} (hT : 0 < T)
+    (A : Real → Cₛ^∞⟮I; F →L[Real] F, (fun x : M => V x →L[Real] V x)⟯)
+    (hAsymm : ∀ t x,
+      ((A t x : V x →L[Real] V x) : V x →ₗ[Real] V x).IsSymmetric)
+    (hApos : ∀ t ∈ Icc 0 T, ∀ x, (A t x).IsPositive)
+    (hphiCont : ∀ k, k ≤ Module.finrank Real F →
+      ContinuousOn (fun p : Real × M =>
+        (hAsymm p.1 p.2).lowerKyFanSum k)
+        (Set.prod (Icc 0 T) (Set.univ : Set M)))
+    (hA_bound : ∀ {s t : Real}, 0 ≤ s → s < t → t ≤ T →
+      ∀ {Kset : Set M}, IsCompact Kset →
+        ∃ R, ∀ q ∈ Icc s t, ∀ z ∈ Kset, ‖A q z‖ ≤ R)
+    (X : Real → (x : M) → TangentSpace I x)
+    (reaction : Real → (x : M) →
+      (V x →L[Real] V x) → V x →L[Real] V x)
+    (hreactionNull : ∀ t x, satisfiesNullEigenvectorCondition (reaction t x))
+    (hreactionLip : ∀ {s t : Real}, 0 ≤ s → s < t → t ≤ T →
+      ∀ {Kset : Set M}, IsCompact Kset → ∀ R,
+        ∃ Klip : NNReal, ∀ q ∈ Ioc s t, ∀ z ∈ interior Kset,
+          LipschitzOnWith Klip (reaction q z)
+            {B : V z →L[Real] V z | B.IsPositive ∧ ‖B‖ ≤ 2 * R})
+    (hdirichlet : ∀ {s t : Real}, 0 ≤ s → s < t → t ≤ T →
+      ∀ {Kset : Set M}, IsCompact Kset →
+        IsConnected (interior Kset) →
+        HasLocalScalarDirichletSolution (I := I) G T X s t Kset)
+    (hGconn : ∀ q ∈ Ioc 0 T,
+      G.connection q = DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) (G.metric q))
+    (hAt : ∀ t ∈ Ioc 0 T, ∀ x,
+      DifferentiableAt Real (fun s => A s x) t)
+    (hevolution : ∀ t ∈ Ioc 0 T, ∀ x,
+      deriv (fun s => A s x) t =
+        rawBundleEndomorphismConnLap (I := I) (G.metric t) (cov t)
+            (fun y => A t y) x +
+          HomBundle.General.homBundleCovariantDerivativeGen
+            I M F V F V (cov t) (cov t) (fun y => A t y) x (X t x) +
+          reaction t x (A t x)) :
+    (∀ t ∈ Ioc 0 T, ∀ x y,
+      Module.finrank Real (A t x).range =
+        Module.finrank Real (A t y).range) ∧
+      (∀ x, MonotoneOn
+        (fun t => Module.finrank Real (A t x).range) (Ioc 0 T)) ∧
+      (∀ t ∈ Ioc 0 T, ∀ x,
+        ∃ ε ∈ Ioc 0 t, ∀ s ∈ Ioc (t - ε) t,
+          Module.finrank Real (A s x).range =
+            Module.finrank Real (A t x).range) ∧
+      ∃ δ ∈ Ioc 0 T, ∃ q : Nat, ∀ t ∈ Ioc 0 δ, ∀ x,
+        Module.finrank Real (A t x).range = q := by
+  exact PositiveSystem.finrank_range_spatially_constant_and_locally_constant_of_local_dirichlet_solution_exists
+    (I := I) G cov hcov hT A hAsymm hApos hphiCont hA_bound X reaction
+    hreactionNull hreactionLip hdirichlet hGconn hAt hevolution
+
+omit [CompleteSpace E] [∀ x, FiniteDimensional Real (V x)] in
+theorem positive_time_kernel_rigidity
+    (g : Real → SmoothRiemannianMetric I M)
+    (cov : Real → CovariantDerivative I F V)
+    [∀ t, ContMDiffCovariantDerivative (cov t) ∞]
+    (hcov : ∀ t, (cov t).IsMetricCompatible)
+    (A : Real → Cₛ^∞⟮I; F →L[Real] F, (fun x : M => V x →L[Real] V x)⟯)
+    {a b : Real}
+    (hAspace : ContMDiffOnSpacetimeEndomorphism
+      (I := I) (F := F) (V := V) (n := ∞)
+      (fun t x => A t x) (Set.prod (Ioo a b) (Set.univ : Set M)))
+    (q : Nat) (hrange : ∀ t ∈ Ioo a b, ∀ x,
+      Module.finrank Real (A t x).range = q)
+    (hAsymm : ∀ t ∈ Ioo a b, ∀ x,
+      ((A t x : V x →L[Real] V x) : V x →ₗ[Real] V x).IsSymmetric)
+    (hApos : ∀ t ∈ Ioo a b, ∀ x, (A t x).IsPositive)
+    (X : Real → (x : M) → TangentSpace I x)
+    (reaction : Real → (x : M) →
+      (V x →L[Real] V x) → V x →L[Real] V x)
+    (hreactionNull : ∀ t x, satisfiesNullEigenvectorCondition (reaction t x))
+    (hAt : ∀ t ∈ Ioo a b, ∀ x,
+      DifferentiableAt Real (fun s => A s x) t)
+    (hevolution : ∀ t ∈ Ioo a b, ∀ x,
+      deriv (fun s => A s x) t =
+        rawBundleEndomorphismConnLap (I := I) (g t) (cov t)
+            (fun y => A t y) x +
+          HomBundle.General.homBundleCovariantDerivativeGen
+            I M F V F V (cov t) (cov t) (fun y => A t y) x (X t x) +
+          reaction t x (A t x)) :
+    And
+      (∀ p ∈ Set.prod (Ioo a b) (Set.univ : Set M),
+        ∃ (U : Set (Real × M)) (w : Fin (Module.finrank Real F - q) →
+          (p : Real × M) → V p.2),
+          And (IsOpen U)
+            (And (p ∈ U)
+              (And (U ⊆ Set.prod (Ioo a b) (Set.univ : Set M))
+                (And (∀ z ∈ U, LinearIndependent Real (w · z))
+                  (And (∀ z ∈ U,
+                    Submodule.span Real (Set.range (w · z)) = (A z.1 z.2).ker)
+                    (∀ i, ContMDiffOn (𝓘(Real, Real).prod I)
+                      ((𝓘(Real, Real).prod I).prod 𝓘(Real, F)) ∞
+                      (fun z => TotalSpace.mk' F z (w i z) : Real × M →
+                        TotalSpace F ((ContMDiffMap.snd :
+                          C^∞⟮𝓘(Real, Real).prod I, Real × M; I, M⟯) *ᵖ V)) U))))))
+      (And
+        (∀ t ∈ Ioo a b,
+          IsCovariantlyInvariantSubmoduleFamily (cov t)
+            (fun x => (A t x).ker))
+        (And
+          (∀ t ∈ Ioo a b, ∀ x v, A t x v = 0 →
+            inner Real (reaction t x (A t x) v) v = 0)
+          (And
+            (∀ t ∈ Ioo a b, ∀ x v, A t x v = 0 →
+              deriv (fun s => A s x) t v = reaction t x (A t x) v)
+            (∀ t ∈ Ioo a b,
+              ∀ (w : (p : Real × M) → V p.2) {U : Set (Real × M)},
+                IsOpen U → ∀ {x}, (t, x) ∈ U →
+                ContMDiffOn (𝓘(Real, Real).prod I)
+                  ((𝓘(Real, Real).prod I).prod 𝓘(Real, F)) ∞
+                  (fun p => TotalSpace.mk' F p (w p) : Real × M →
+                    TotalSpace F ((ContMDiffMap.snd :
+                      C^∞⟮𝓘(Real, Real).prod I, Real × M; I, M⟯) *ᵖ V)) U →
+                (∀ p ∈ U, A p.1 p.2 (w p) = 0) →
+                And (A t x (deriv (fun s => w (s, x)) t) =
+                    -reaction t x (A t x) (w (t, x)))
+                  (deriv (fun s => A s x) t (w (t, x)) =
+                    reaction t x (A t x) (w (t, x))))))) := by
+  exact PositiveSystem.kernel_rigidity_of_constant_range_rank
+    (I := I) g cov hcov A hAspace q hrange hAsymm hApos X reaction
+      hreactionNull hAt hevolution
+
+end DifferentialGeometry.Analysis.Parabolic
+
+end
+
+end

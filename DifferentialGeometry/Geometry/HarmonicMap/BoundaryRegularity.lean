@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalBoundaryRegularity
-import DifferentialGeometry.Geometry.Coordinates.ConformalEnergy
-import DifferentialGeometry.Geometry.Coordinates.EmbeddedCurve
-import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalHarmonic
+public import DifferentialGeometry.Geometry.Coordinates.ConformalEnergy
+public import DifferentialGeometry.Geometry.Coordinates.EmbeddedCurve
+public import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
+
+public section
 
 noncomputable section
 open Set Filter Metric Manifold
@@ -77,7 +80,7 @@ theorem exists_contMDiffOn_halfDisk_of_orthogonal_coordinates
   have hεη : ε < η := by dsimp [ε]; linarith [min_le_right δ (η / 2)]
   let L := Metric.closedBall x₀ ε
   have hLΩ : L ⊆ Ω := (Metric.closedBall_subset_ball hεη).trans hηs
-  have hLδ : L ⊆ Metric.closedBall x₀ δ := Metric.closedBall_subset_closedBall hεδ
+  have hLδ : L ⊆ Metric.closedBall x₀ δ := _root_.Metric.closedBall_subset_closedBall hεδ
   obtain ⟨Q, hQ, _, hQbound, hPDE⟩ := exists_quadratic_laplacian_coordinates g Φ a
   obtain ⟨A, hA, hQA⟩ := hQbound L (isCompact_closedBall _ _) hLΩ
   obtain ⟨r, hr, hrR, hXr⟩ := exists_halfDisk_mapsTo_of_continuousWithinAt hR (hX 0 h0K)
@@ -192,6 +195,5 @@ theorem exists_contMDiffOn_halfDisk_of_embedded_curve
     (hU.mono hKrK) (hUi.mono hSrS) hmap htrans horth
     (fun z hz => ho z (hSrS hz)) (fun z hz => he z (hSrS hz)) (fun z hz => hH z (hSrS hz))
   exact ⟨ρ, hρ, hρr.trans hrR, hreg⟩
-
 
 end DifferentialGeometry.Geometry

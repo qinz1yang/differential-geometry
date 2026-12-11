@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.ReconstructionRegions
-import DifferentialGeometry.Topology.SphereSeparation.NormalChartHalves
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.NormalChartHalves
+public import DifferentialGeometry.Topology.SphereSeparation.ReconstructionRegions
+
+public section
 
 open Set Manifold
 open scoped ContDiff Manifold

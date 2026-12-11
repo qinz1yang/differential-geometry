@@ -1,10 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
-import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
+public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+
+open DifferentialGeometry.Geometry.Geodesic.Equation
+
+public section
 
 set_option autoImplicit false
 
@@ -13,14 +18,14 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
+
+
+
 
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -47,7 +52,7 @@ theorem exists_clamped_geodesic_variation_on_compactCarrier
       ContDiff ℝ ∞ η ∧
       η =ᶠ[nhds (0 : ℝ)] id ∧
       (∀ r : ℝ, |η r| ≤ 1) ∧
-      IsSmoothVariation (I := I) f ∧
+      Coordinates.IsSmoothVariation (I := I) f ∧
       (∀ t : ℝ, f 0 t = γ t) ∧
       (∀ t ∈ S,
         (mfderiv 𝓘(ℝ, ℝ) I (fun r : ℝ ↦ f r t) 0 (1 : ℝ) : E) = W t) ∧
@@ -69,11 +74,11 @@ theorem exists_clamped_geodesic_variation_on_compactCarrier
   have hX : ContMDiff I.tangent I.tangent.tangent ∞
       (fun q : TangentBundle I M ↦
         (⟨q, X q⟩ : TangentBundle I.tangent (TangentBundle I M))) := by
-    exact hψ.smul_section (contMDiff_geodesicVectorField (I := I) g)
+    exact hψ.smul_section (Geodesic.Flow.contMDiff_geodesicVectorField (I := I) g)
   have hXcompact : IsCompact (tsupport X) := by
     change HasCompactSupport (ψ • geodesicVectorField (I := I) g)
     exact hψcompact.smul_right
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let hcomplete : ∀ q : TangentBundle I M,
       ∃ c : ℝ → TangentBundle I M, c 0 = q ∧ IsMIntegralCurve c X :=
     exists_globalIntegralCurve_of_compactSupport
@@ -91,7 +96,7 @@ theorem exists_clamped_geodesic_variation_on_compactCarrier
   have hηM : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (8 : ℕ) η := by
     rw [contMDiff_iff_contDiff]
     exact hηsmooth.of_le (by decide)
-  have hfSmooth : IsSmoothVariation (I := I) f := by
+  have hfSmooth : Coordinates.IsSmoothVariation (I := I) f := by
     have hin : ContMDiff
         (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ))
         (𝓘(ℝ, ℝ).prod I.tangent) (8 : ℕ)
@@ -141,14 +146,14 @@ theorem exists_clamped_geodesic_variation_on_compactCarrier
       have hXr : X (c r) = geodesicVectorFieldChart (I := I) g (γ t) (c r) := by
         change ψ (c r) • geodesicVectorField (I := I) g (c r) = _
         rw [hψr, one_smul]
-        exact (geodesicVectorFieldChart_eq_geodesicVectorField
+        exact (Geodesic.Flow.geodesicVectorFieldChart_eq_geodesicVectorField
           (I := I) g (γ t) hsrcr).symm
       rwa [← hXr]
     have hvel := hchart.mfderiv_proj_one hsrc0
     have hc0 : c 0 = init t := curveAt_zero X hcomplete (init t)
     rw [hc0] at hvel
     convert hvel using 1
-    all_goals rfl
+    rfl
   have hfField : ∀ t ∈ S,
       (mfderiv 𝓘(ℝ, ℝ) I (fun r : ℝ ↦ f r t) 0 (1 : ℝ) : E) = W t := by
     intro t ht
@@ -214,12 +219,12 @@ theorem exists_clamped_geodesic_variation_on_compactCarrier
       have hXr : X (c r) = geodesicVectorFieldChart (I := I) g (γ L) (c r) := by
         change ψ (c r) • geodesicVectorField (I := I) g (c r) = _
         rw [hψr, one_smul]
-        exact (geodesicVectorFieldChart_eq_geodesicVectorField
+        exact (Geodesic.Flow.geodesicVectorFieldChart_eq_geodesicVectorField
           (I := I) g (γ L) hsrcr).symm
       rwa [← hXr]
     have hc0 : c 0 = init L := curveAt_zero X hcomplete (init L)
     have hcb : c =ᶠ[nhds (0 : ℝ)] B :=
-      isMIntegralCurveAt_geodesicVectorFieldChart_eventuallyEq
+      Geodesic.Local.isMIntegralCurveAt_geodesicVectorFieldChart_eventuallyEq
         (I := I) (g := g) (t₀ := 0) hsrc0 hcChart hBint (hc0.trans hB0.symm)
     have hηtendsto : Tendsto η (nhds (0 : ℝ)) (nhds (0 : ℝ)) := by
       have hcont : ContinuousAt η (0 : ℝ) := hηsmooth.continuous.continuousAt
@@ -251,7 +256,7 @@ theorem exists_clamped_geodesic_variation
       ContDiff ℝ ∞ η ∧
       η =ᶠ[nhds (0 : ℝ)] id ∧
       (∀ r : ℝ, |η r| ≤ 1) ∧
-      IsSmoothVariation (I := I) f ∧
+      Coordinates.IsSmoothVariation (I := I) f ∧
       (∀ t : ℝ, f 0 t = γ t) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) L,
         (mfderiv 𝓘(ℝ, ℝ) I (fun r : ℝ ↦ f r t) 0 (1 : ℝ) : E) = W t) ∧
@@ -287,9 +292,9 @@ theorem exists_centered_lift_of_isGeodesicAt
       B 0 = (TotalSpace.mk' E
         (E := (TangentSpace I : M → Type _)) p v : TangentBundle I M) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨B, hBproj0, hBint0, hβB⟩ :=
-    gc_cross_vf_projection_uniqueness (I := I) (g := g) (t₀ := 0) hβgeo
+    Geodesic.Flow.gc_cross_vf_projection_uniqueness (I := I) (g := g) (t₀ := 0) hβgeo
   have hBint : IsMIntegralCurveAt B
       (geodesicVectorFieldChart (I := I) g p) 0 := by
     rw [← hβ0]
@@ -309,7 +314,7 @@ theorem exists_centered_lift_of_isGeodesicAt
   · exact hBproj0.trans hβ0
   · exact heq_of_eq hBsnd
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Resolvent
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import DifferentialGeometry.Analysis.Calculus.Resolvent
+public import Mathlib.Topology.Algebra.Module.PerfectSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -76,7 +81,7 @@ theorem norm_iteratedFDeriv_resolvent_le_of_small_derivatives
         δ * resolventDerivativeBound K B n * σ ^ n) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro hnm
       cases n with
       | zero =>
@@ -84,7 +89,7 @@ theorem norm_iteratedFDeriv_resolvent_le_of_small_derivatives
         simpa only [norm_iteratedFDeriv_zero, resolventDerivativeBound, pow_zero, mul_one] using hR
       | succ n =>
         let C : ℝ := resolventDerivativeBound K B n
-        have hC : 0 ≤ C := NNReal.coe_nonneg _
+        have : 0 ≤ C := NNReal.coe_nonneg _
         have hlow (j : ℕ) (hj : j ≤ n) :
             ‖iteratedFDeriv 𝕜 j (fun y => resolvent (f y) μ) x‖ ≤ C * σ ^ j := by
           apply ((ih j (by omega) (by omega)).1).trans

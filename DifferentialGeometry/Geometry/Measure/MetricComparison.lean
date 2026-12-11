@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold MeasureTheory Bundle
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.Geometry.Measure
 
@@ -13,7 +17,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance MetricComparison.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_apply_le_of_inner_le
@@ -26,9 +30,9 @@ theorem riemannianVolumeMeasure_apply_le_of_inner_le
   have hF : Measurable F := measurable_const.indicator hS
   let R : ℝ := Real.sqrt (C ^ Module.finrank ℝ E)
   have hlocal (α : M) :
-      ∫⁻ x, ENNReal.ofReal (chartAtlasPOU I M α x) * F x ∂chartLocalMeasure h α ≤
+      ∫⁻ x, ENNReal.ofReal (chartAtlasPOU I M α x) * F x ∂Analysis.Integration.Measure.Chart.chartLocalMeasure h α ≤
         ENNReal.ofReal R *
-          ∫⁻ x, ENNReal.ofReal (chartAtlasPOU I M α x) * F x ∂chartLocalMeasure g α := by
+          ∫⁻ x, ENNReal.ofReal (chartAtlasPOU I M α x) * F x ∂Analysis.Integration.Measure.Chart.chartLocalMeasure g α := by
     have hm : Measurable (fun x => ENNReal.ofReal (chartAtlasPOU I M α x) * F x) :=
       (measurable_ofReal_pou_weight (chartAtlasPOU I M) α).mul hF
     rw [chartLocalMeasure_lintegral h α hm, chartLocalMeasure_lintegral g α hm,
@@ -46,12 +50,12 @@ theorem riemannianVolumeMeasure_apply_le_of_inner_le
           exact chartAtlasPOU_isSubordinate I M α (subset_tsupport _ hρ)
         have hd := ENNReal.ofReal_le_ofReal (chartDensity_le g h hC α hbase (hcomp x hx))
         rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)] at hd
-        change ENNReal.ofReal (chartDensity h α x) *
+        change ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity h α x) *
           (ENNReal.ofReal (chartAtlasPOU I M α x) * F x) ≤
-          ENNReal.ofReal R * (ENNReal.ofReal (chartDensity g α x) *
+          ENNReal.ofReal R * (ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity g α x) *
             (ENNReal.ofReal (chartAtlasPOU I M α x) * F x))
         calc
-          _ ≤ (ENNReal.ofReal R * ENNReal.ofReal (chartDensity g α x)) *
+          _ ≤ (ENNReal.ofReal R * ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity g α x)) *
               (ENNReal.ofReal (chartAtlasPOU I M α x) * F x) := mul_le_mul' hd le_rfl
           _ = _ := mul_assoc _ _ _
     · have hz : F x = 0 := indicator_of_notMem hx _
@@ -62,6 +66,6 @@ theorem riemannianVolumeMeasure_apply_le_of_inner_le
     ENNReal.ofReal R * ∫⁻ x, F x ∂riemannianVolumeMeasure I M g
   rw [riemannianVolumeMeasure_def, riemannianVolumeMeasure_def,
     riemannianMeasure_lintegral_eq h _ hF, riemannianMeasure_lintegral_eq g _ hF]
-  exact (ENNReal.tsum_le_tsum hlocal).trans_eq ENNReal.tsum_mul_left
+  exact (tsum_le_tsum hlocal).trans_eq ENNReal.tsum_mul_left
 
 end DifferentialGeometry.Geometry.Measure

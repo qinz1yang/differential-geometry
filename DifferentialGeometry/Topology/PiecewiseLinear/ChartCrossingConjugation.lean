@@ -3,8 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallUpdate
-import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgeConjugation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallUpdate
+public import DifferentialGeometry.Topology.PiecewiseLinear.BranchSlideConjugation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgePush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSupportedMotionTopology
+
+public section
 
 open Set Topology
 

@@ -1,0 +1,170 @@
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFaces
+public import DifferentialGeometry.Topology.Manifold.OneManifold.LineCompactOneDomain
+public import DifferentialGeometry.Topology.Maps.Open.RelativeRegularity
+public import DifferentialGeometry.Topology.Fibration.LocalProductChart
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter Topology
+open scoped ContDiff Manifold Topology ENNReal
+open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+  {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
+    δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
+  {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
+  {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
+
+namespace BoundarySlimChartIntervals
+
+variable {Bs : Bases C} {ι : Type*} {At : GraphAtlas1 ι (Bs.base 2)}
+  (Ki : BoundarySlimChartIntervals Bs At)
+
+theorem genericEndpoints : At.GenericEndpoints Ki.chart Ki.lo Ki.hi := by
+  have hinj := Ki.ends_distinct
+  refine ⟨fun r h => ?_, fun r s hrs p hp hp' => ?_⟩
+  · have := @hinj (r, false) (r, true) (by simpa using h)
+    simp at this
+  · have hp1 : ∃ x : Bool, p = At.param (Ki.chart r) (if x then Ki.hi r else Ki.lo r) := by
+      rcases hp with rfl | rfl
+      · exact ⟨false, rfl⟩
+      · exact ⟨true, rfl⟩
+    have hp2 : ∃ y : Bool, p = At.param (Ki.chart s) (if y then Ki.hi s else Ki.lo s) := by
+      rcases hp' with rfl | rfl
+      · exact ⟨false, rfl⟩
+      · exact ⟨true, rfl⟩
+    obtain ⟨x, hx⟩ := hp1
+    obtain ⟨y, hy⟩ := hp2
+    have := @hinj (r, x) (s, y) (hx.symm.trans hy)
+    exact hrs (congrArg Prod.fst this)
+
+theorem exists_arcs (WF : WholeFiberSpec C Bs) :
+    ∃ Dm : SmoothCompactOneDomain (Bs.base 2), Dm.carrier = Ki.K₃ ∧ Dm.l = 0 ∧
+      (⋃ k, Dm.arc k '' Icc 0 1) = Ki.K₃ := by
+  have hch : ∀ y : Ki.K₃, ∃ d : HalfChart (Bs.base 2) Ki.K₃, y.1 ∈ d.O := fun y =>
+    At.exists_halfChart_of_cover (fun r => ⟨Ki.lo_lt_hi r, Ki.Icc_subset r⟩)
+      Ki.genericEndpoints y.2
+  choose ch hch using hch
+  obtain ⟨Dm, hDm⟩ := exists_smoothCompactOneDomain ⟨ch, hch⟩ Ki.slimCut.isCompact
+  have hl : Dm.l = 0 := by
+    by_contra hl
+    obtain ⟨j⟩ : Nonempty (Fin Dm.l) := ⟨⟨0, Nat.pos_of_ne_zero hl⟩⟩
+    have hsub : range (Dm.loop j) ⊆ Bs.base 2 := fun y hy =>
+      Dm.subset_base (Dm.carrier_eq ▸ Or.inr (mem_iUnion.mpr ⟨j, hy⟩))
+    exact Bs.no_closed_slimBase_component WF hsub (Dm.loop_range_isCompact j)
+      (Dm.loop_range_nonempty j) (Dm.loop_relOpen j)
+  refine ⟨Dm, hDm, hl, ?_⟩
+  have hloops : (⋃ j, range (Dm.loop j)) = ∅ := by
+    refine iUnion_eq_empty.mpr fun j => ?_
+    exact (Fin.elim0 (hl ▸ j))
+  rw [← hDm, Dm.carrier_eq, hloops, union_empty]
+
+end BoundarySlimChartIntervals
+
+theorem exists_compactSlimChoice_of_intervals {Bs : Bases C}
+    (WF : WholeFiberSpec C Bs) {ι : Type*} {At : GraphAtlas1 ι (Bs.base 2)}
+    (Ki : BoundarySlimChartIntervals Bs At) :
+    ∃ Kc : CompactSlimChoice Bs, Kc.K₃ = Ki.K₃ ∧ Kc.piece = Bs.slimPieceOf Ki.K₃ := by
+  obtain ⟨Dm, hDm, -, hU⟩ := Ki.exists_arcs WF
+  refine ⟨{
+    arcCount := Dm.m
+    arc := Dm.arc
+    arc_smooth := Dm.arc_smooth
+    arc_injOn := Dm.arc_injOn
+    arc_deriv := Dm.arc_deriv
+    arc_disjoint := Dm.arc_disjoint
+    arc_subset_base := fun k y hy =>
+      Dm.subset_base (Dm.carrier_eq ▸ Or.inl (mem_iUnion.mpr ⟨k, hy⟩))
+    slabs_subset := hU ▸ Ki.slabs_subset
+    faces_subset := hU ▸ Ki.faces_subset
+    piece_regular := hU ▸ Ki.piece_regular }, hU, ?_⟩
+  change Bs.source 2 ∩ C.stageMap 2 ⁻¹' ((⋃ k, Dm.arc k '' Icc 0 1) ∩ Bs.slimBaseDomain) =
+    Bs.slimPieceOf Ki.K₃
+  rw [hU]
+  rfl
+
+namespace WholeFiberSpec
+
+variable {Bs : Bases C}
+
+theorem slimStage_relOpen (WF : WholeFiberSpec C Bs) :
+    ∀ U ⊆ Bs.source 2, IsOpen U → ∃ O : Set (BoundaryAmbient S.IntTag
+      (Fin S.boundaryCollar.cusp.count)), IsOpen O ∧ O ∩ Bs.base 2 = C.stageMap 2 '' U := by
+  intro U hUX hU
+  have hloc : ∀ y ∈ C.stageMap 2 '' U, ∃ O : Set (BoundaryAmbient S.IntTag
+      (Fin S.boundaryCollar.cusp.count)), IsOpen O ∧ y ∈ O ∧ O ∩ Bs.base 2 ⊆ C.stageMap 2 '' U := by
+    rintro y ⟨p, hpU, rfl⟩
+    have hyB : C.stageMap 2 p ∈ Bs.base 2 := Bs.image_eq 2 ▸ mem_image_of_mem _ (hUX hpU)
+    rcases WF.slim_chart _ hyB with h | h
+    · exact SmoothProductChartAt.exists_relOpen_subset_image h hUX hU hpU rfl
+    · exact SmoothProductChartAt.exists_relOpen_subset_image h hUX hU hpU rfl
+  choose O hO hyO hOU using hloc
+  refine ⟨⋃ y, ⋃ hy : y ∈ C.stageMap 2 '' U, O y hy,
+    isOpen_iUnion fun y => isOpen_iUnion fun hy => hO y hy, ?_⟩
+  ext w
+  constructor
+  · rintro ⟨hw, hwB⟩
+    obtain ⟨y, hy, hwy⟩ := mem_iUnion₂.mp hw
+    exact hOU y hy ⟨hwy, hwB⟩
+  · intro hw
+    obtain ⟨p, hpU, rfl⟩ := hw
+    exact ⟨mem_iUnion₂.mpr ⟨_, ⟨p, hpU, rfl⟩, hyO _ ⟨p, hpU, rfl⟩⟩,
+      Bs.image_eq 2 ▸ mem_image_of_mem _ (hUX hpU)⟩
+
+end WholeFiberSpec
+
+theorem subset_closure_interior_inter_preimage {X H : Type*} [TopologicalSpace X]
+    [TopologicalSpace H] {f : X → H} {U : Set X} {Bs A : Set H} (hU : IsOpen U)
+    (hcont : ContinuousOn f U) (hmaps : MapsTo f U Bs)
+    (hopen : ∀ V ⊆ U, IsOpen V → ∃ O : Set H, IsOpen O ∧ O ∩ Bs = f '' V)
+    (hA : A ⊆ closure (relInterior Bs A)) :
+    U ∩ f ⁻¹' A ⊆ closure (interior (U ∩ f ⁻¹' A)) := by
+  simpa [relInterior] using
+    preimage_subset_closure_interior_of_subset_closure_relInterior hU hcont hmaps hopen
+      (by simpa [relInterior] using hA)
+
+theorem BoundaryZeroDomains.slimPiece_regular {Bs : Bases C}
+    (WF : WholeFiberSpec C Bs) (Z : BoundaryZeroDomains C Bs)
+    {Kset : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))} (hK : IsCompact Kset)
+    (hKB : Kset ⊆ Bs.base 2)
+    (hreg : Kset ∩ Bs.slimBaseDomain ⊆
+      closure (relInterior (Bs.base 2) (Kset ∩ Bs.slimBaseDomain))) :
+    closure (interior (Bs.slimPieceOf Kset)) = Bs.slimPieceOf Kset := by
+  have hmaps : MapsTo (C.stageMap 2) (Bs.source 2) (Bs.base 2) :=
+    fun p hp => Bs.image_eq 2 ▸ mem_image_of_mem _ hp
+  have hclosed : IsClosed (Bs.slimPieceOf Kset) := by
+    have heq : Bs.slimPieceOf Kset = (Bs.source 2 ∩ C.stageMap 2 ⁻¹' Kset) ∩ C.zeroDomainCuspCoreInteriorComplement := by
+      ext q
+      constructor
+      · intro hq
+        exact ⟨⟨hq.1, hq.2.1⟩, Z.slimPieceOf_subset_M₁ Kset hq⟩
+      · rintro ⟨⟨hqX, hqK⟩, hqM⟩
+        exact ⟨hqX, hqK, q, ⟨hqM, hqX⟩, rfl⟩
+    rw [heq]
+    exact ((Bs.proper 2 Kset hKB hK).inter_right C.isClosed_M₁).isClosed
+  refine Subset.antisymm ((closure_mono interior_subset).trans hclosed.closure_subset) ?_
+  exact subset_closure_interior_inter_preimage (Bs.isOpen_source 2 (by decide))
+    (Bs.continuousOn_stageMap 2) hmaps WF.slimStage_relOpen hreg
+
+end DifferentialGeometry.Geometry.Collapse

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.ConnectionLaplacian
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+public import DifferentialGeometry.Geometry.Metric.TensorInner.OrthonormalTrace
+
+@[expose] public section
+
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -23,8 +26,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 section OrthonormalFrameTrace
 
@@ -33,7 +34,7 @@ variable (g : SmoothRiemannianMetric I M) (x : M)
 private noncomputable def coBchange
     (B : Fin (Module.finrank ℝ E) → TangentSpace I x) :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-  Matrix.of fun i k => (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (B i) k
+  Matrix.of fun i k => (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr (B i) k
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
@@ -41,25 +42,25 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     (B : Fin (Module.finrank ℝ E) → TangentSpace I x)
     (i k : Fin (Module.finrank ℝ E)) :
     coBchange (I := I) (x := x) B i k =
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (B i) k := rfl
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr (B i) k := rfl
 
 private noncomputable def modelGramMatrix :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
   Matrix.of fun k l =>
-    g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l)
+    g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 @[simp] private lemma modelGramMatrix_apply
     (k l : Fin (Module.finrank ℝ E)) :
     modelGramMatrix (I := I) g x k l =
-      g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) := rfl
+      g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma modelGramMatrix_eq_chartGramMatrix :
-    modelGramMatrix (I := I) g x = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x := by
+    modelGramMatrix (I := I) g x = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x := by
   classical
   ext k l
-  rw [modelGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [modelGramMatrix_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   rw [chartBasisVecFiber_self (I := I) x k]
   rw [chartBasisVecFiber_self (I := I) x l]
 
@@ -70,9 +71,9 @@ private lemma decompose_in_modelBasis
     (i : Fin (Module.finrank ℝ E)) :
     B i = ∑ k : Fin (Module.finrank ℝ E),
       coBchange (I := I) (x := x) B i k •
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k : TangentSpace I x) := by
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k : TangentSpace I x) := by
   classical
-  have h := (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).sum_repr (B i)
+  have h := (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).sum_repr (B i)
   exact h.symm
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
@@ -85,50 +86,50 @@ private lemma bilin_expand_modelBasis
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         coBchange (I := I) (x := x) B i k *
           coBchange (I := I) (x := x) B j l *
-            Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) := by
+            Hb ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) := by
   classical
   have hHb_first : Hb (B i) =
       ∑ k : Fin (Module.finrank ℝ E),
         coBchange (I := I) (x := x) B i k •
-          Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) := by
+          Hb ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) := by
     have hi := decompose_in_modelBasis (I := I) (x := x) B i
     rw [show Hb (B i) = Hb (∑ k : Fin (Module.finrank ℝ E),
             coBchange (I := I) (x := x) B i k •
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k : TangentSpace I x))
+              ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k : TangentSpace I x))
           from congrArg Hb hi]
     rw [map_sum]
     refine Finset.sum_congr rfl ?_
     intro k _
     exact Hb.map_smul (coBchange (I := I) (x := x) B i k)
-      ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k : TangentSpace I x)
+      ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k : TangentSpace I x)
   rw [hHb_first]
   rw [sum_apply]
   refine Finset.sum_congr rfl ?_
   intro k _
   rw [smul_apply, smul_eq_mul]
-  have hHb_second : Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) (B j) =
+  have hHb_second : Hb ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) (B j) =
       ∑ l : Fin (Module.finrank ℝ E),
         coBchange (I := I) (x := x) B j l *
-          Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) := by
+          Hb ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) := by
     have hj := decompose_in_modelBasis (I := I) (x := x) B j
-    rw [show Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) (B j) =
-          Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k)
+    rw [show Hb ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) (B j) =
+          Hb ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k)
             (∑ l : Fin (Module.finrank ℝ E),
               coBchange (I := I) (x := x) B j l •
-                ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x))
-        from congrArg (Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k)) hj]
+                ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l : TangentSpace I x))
+        from congrArg (Hb ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k)) hj]
     rw [map_sum]
     refine Finset.sum_congr rfl ?_
     intro l _
-    have hsmul : Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k)
+    have hsmul : Hb ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k)
         (coBchange (I := I) (x := x) B j l •
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x)) =
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l : TangentSpace I x)) =
         coBchange (I := I) (x := x) B j l •
-          Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k)
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x) :=
-      (Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k)).map_smul
+          Hb ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k)
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l : TangentSpace I x) :=
+      (Hb ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k)).map_smul
         (coBchange (I := I) (x := x) B j l)
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l : TangentSpace I x)
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l : TangentSpace I x)
     rw [hsmul, smul_eq_mul]
   rw [hHb_second]
   rw [Finset.mul_sum]
@@ -237,12 +238,12 @@ private lemma sum_coBchange_eq_invGram
   have h := orthonormal_matrix_inverse (I := I) g x B hB
   have heq : (coBchange (I := I) (x := x) B).transpose *
       coBchange (I := I) (x := x) B =
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹ := by
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x)⁻¹ := by
     rw [h]
     rw [modelGramMatrix_eq_chartGramMatrix (I := I) g x]
   have heval : ((coBchange (I := I) (x := x) B).transpose *
       coBchange (I := I) (x := x) B) k l =
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹ k l := by
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x)⁻¹ k l := by
     rw [heq]
   rw [Matrix.mul_apply] at heval
   rw [show ∑ i, (coBchange (I := I) (x := x) B).transpose k i *
@@ -264,38 +265,59 @@ theorem orthonormal_basis_bilin_trace
     ∑ i : Fin (Module.finrank ℝ E), Hb (B i) (B i) =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g x x k l *
-          Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) := by
+          Hb ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) := by
   classical
-  have h_expand : ∀ i : Fin (Module.finrank ℝ E),
-      Hb (B i) (B i) =
-        ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          coBchange (I := I) (x := x) B i k *
-            coBchange (I := I) (x := x) B i l *
-              Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) :=
-    fun i => bilin_expand_modelBasis (I := I) (x := x) Hb B i i
-  rw [show ∑ i : Fin (Module.finrank ℝ E), Hb (B i) (B i) =
-      ∑ i : Fin (Module.finrank ℝ E),
-        ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          coBchange (I := I) (x := x) B i k *
-            coBchange (I := I) (x := x) B i l *
-              Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) from
-    Finset.sum_congr rfl (fun i _ => h_expand i)]
-  rw [Finset.sum_comm]
+  let b := DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
+  let : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
+  let : InnerProductSpace ℝ (TangentSpace I x) :=
+    @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
+  have hg : ∀ v w : TangentSpace I x,
+      g.inner x v w = Inner.inner ℝ v w := by
+    intro v w
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) v w]
+    change D.inner v w = Inner.inner ℝ v w
+    exact (DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D v w).symm
+  have hON : Orthonormal ℝ B := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    rw [← hg]
+    exact hB i j
+  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) =
+      Module.finrank ℝ (TangentSpace I x) := by
+    rw [Fintype.card_fin]
+    rfl
+  let : FiniteDimensional ℝ (TangentSpace I x) :=
+    inferInstanceAs (FiniteDimensional ℝ E)
+  have hspan : Submodule.span ℝ (Set.range B) = ⊤ :=
+    hON.linearIndependent.span_eq_top_of_card_eq_finrank' hcard
+  let β : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
+    (ContinuousLinearMap.coeLM ℝ).comp Hb.toLinearMap
+  have hmain := DifferentialGeometry.Geometry.Metric.bilinearTrace_eq_invGram_sum
+    (W := ℝ) β B b hON hspan
+  have hGram : Matrix.gram ℝ b =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x := by
+    ext k l
+    rw [Matrix.gram_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
+    rw [show b k = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x k x
+      from (DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x k).symm]
+    rw [show b l = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x l x
+      from (DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x l).symm]
+    exact hg _ _
+  change (∑ i, (β (B i)) (B i)) =
+    ∑ k, ∑ l, chartInvGramMatrix g x x k l * Hb (b k) (b l)
+  rw [hmain]
   refine Finset.sum_congr rfl ?_
   intro k _
-  rw [Finset.sum_comm]
   refine Finset.sum_congr rfl ?_
   intro l _
-  rw [show (∑ i : Fin (Module.finrank ℝ E),
-        coBchange (I := I) (x := x) B i k *
-          coBchange (I := I) (x := x) B i l *
-            Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l)) =
-      (∑ i : Fin (Module.finrank ℝ E),
-        coBchange (I := I) (x := x) B i k *
-          coBchange (I := I) (x := x) B i l) *
-        Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) from by
-    rw [Finset.sum_mul]]
-  rw [sum_coBchange_eq_invGram (I := I) g x B hB k l]
+  rw [hGram, smul_eq_mul]
+  change (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x)⁻¹ k l *
+      Hb (b k) (b l) = chartInvGramMatrix g x x k l * Hb (b k) (b l)
+  rfl
 
 end OrthonormalFrameTrace
 
@@ -304,69 +326,69 @@ section TraceIdentity
 variable (g : SmoothRiemannianMetric I M) (x : M)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma finBasis_repr_eq_invGram_inner_sum
+lemma centeredChartBasis_repr_eq_invGram_inner_sum
     (X : TangentSpace I x) (k : Fin (Module.finrank ℝ E)) :
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X k =
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X k =
       ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g x x k l *
-          g.inner x X ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) := by
+          g.inner x X ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) := by
   classical
   have hX_decomp : X = ∑ p : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X p •
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) p : TangentSpace I x) :=
-    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).sum_repr X).symm
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X p •
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) p : TangentSpace I x) :=
+    ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).sum_repr X).symm
   have h_inner_decomp : ∀ l : Fin (Module.finrank ℝ E),
-      g.inner x X ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) =
+      g.inner x X ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) =
         ∑ p : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X p *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p l := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X p *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p l := by
     intro l
-    rw [g.symm x X ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l)]
-    rw [show g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) X =
-          g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) (∑ p : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X p •
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) p : TangentSpace I x)) from
-      congrArg (g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l)) hX_decomp]
+    rw [g.symm x X ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l)]
+    rw [show g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) X =
+          g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) (∑ p : Fin (Module.finrank ℝ E),
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X p •
+              ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) p : TangentSpace I x)) from
+      congrArg (g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l)) hX_decomp]
     rw [map_sum]
     refine Finset.sum_congr rfl ?_
     intro p _
-    show g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l)
-        (((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X) p •
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) p : TangentSpace I x)) =
-      ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X) p *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p l
-    rw [show g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l)
-            (((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X) p •
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) p : TangentSpace I x)) =
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X) p •
-          g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l)
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) p) from
-      ContinuousLinearMap.map_smul (g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l)) _ _]
+    show g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l)
+        (((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X) p •
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) p : TangentSpace I x)) =
+      ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X) p *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p l
+    rw [show g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l)
+            (((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X) p •
+              ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) p : TangentSpace I x)) =
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X) p •
+          g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l)
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) p) from
+      ContinuousLinearMap.map_smul (g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l)) _ _]
     rw [smul_eq_mul]
-    rw [g.symm x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) p)]
-    rw [show g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) p) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) =
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p l from by
+    rw [g.symm x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) p)]
+    rw [show g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) p) ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) =
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p l from by
       rw [← modelGramMatrix_apply (I := I) g x p l,
           modelGramMatrix_eq_chartGramMatrix (I := I) g x]]
   rw [show (∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g x x k l *
-          g.inner x X ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l)) =
+          g.inner x X ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l)) =
       ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g x x k l *
           (∑ p : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X p *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p l) from
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X p *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p l) from
     Finset.sum_congr rfl (fun l _ => by rw [h_inner_decomp])]
   rw [show (∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g x x k l *
           (∑ p : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X p *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p l)) =
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X p *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p l)) =
       ∑ l : Fin (Module.finrank ℝ E),
         ∑ p : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x k l *
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X p *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p l) from by
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X p *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p l) from by
     refine Finset.sum_congr rfl ?_
     intro l _
     rw [Finset.mul_sum]]
@@ -374,13 +396,13 @@ private lemma finBasis_repr_eq_invGram_inner_sum
   rw [show (∑ p : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x k l *
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X p *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p l)) =
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X p *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p l)) =
       ∑ p : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X p *
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X p *
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x k l *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p l from by
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p l from by
     refine Finset.sum_congr rfl ?_
     intro p _
     rw [Finset.mul_sum]
@@ -390,20 +412,20 @@ private lemma finBasis_repr_eq_invGram_inner_sum
   have h_invGram_gram_eq : ∀ p : Fin (Module.finrank ℝ E),
       ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g x x k l *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p l =
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p l =
       if k = p then (1 : ℝ) else 0 := by
     intro p
     have h_gram_symm : ∀ l : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p l =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x l p := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p l =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x l p := by
       intro l
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, g.symm]
+      rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, g.symm]
     rw [show (∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g x x k l *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p l) =
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p l) =
         ∑ l : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x k l *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x l p from by
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x l p from by
       refine Finset.sum_congr rfl ?_
       intro l _
       rw [h_gram_symm]]
@@ -411,27 +433,27 @@ private lemma finBasis_repr_eq_invGram_inner_sum
       FiberBundle.mem_baseSet_trivializationAt' x
     have hmul := chartInvGramMatrix_mul_chartGramMatrix (I := I) g x hx_base
     have heval : (chartInvGramMatrix (I := I) g x x *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x) k p =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x) k p =
         (1 : Matrix (Fin (Module.finrank ℝ E))
           (Fin (Module.finrank ℝ E)) ℝ) k p := by
       rw [hmul]
     rw [Matrix.mul_apply] at heval
     rw [heval, Matrix.one_apply]
   rw [show (∑ p : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X p *
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X p *
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x k l *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p l) =
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p l) =
       ∑ p : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X p *
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X p *
           (if k = p then (1 : ℝ) else 0) from by
     refine Finset.sum_congr rfl ?_
     intro p _
     rw [h_invGram_gram_eq]]
   rw [show (∑ p : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X p *
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X p *
           (if k = p then (1 : ℝ) else 0)) =
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X k from by
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr X k from by
     rw [Finset.sum_eq_single k]
     · simp
     · intro p _ hpk
@@ -446,20 +468,20 @@ private lemma linearMap_trace_eq_invGram_bilin_sum
       ∑ k : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x k l *
-            g.inner x (T ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k))
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) := by
+            g.inner x (T ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k))
+              ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) := by
   classical
   have : FiniteDimensional ℝ (TangentSpace I x) :=
     inferInstanceAs (FiniteDimensional ℝ E)
   rw [LinearMap.trace_eq_matrix_trace ℝ
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) T]
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) T]
   unfold Matrix.trace
   refine Finset.sum_congr rfl ?_
   intro k _
   simp only [Matrix.diag_apply]
   rw [LinearMap.toMatrix_apply]
-  exact finBasis_repr_eq_invGram_inner_sum (I := I) g x
-    (T ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k)) k
+  exact centeredChartBasis_repr_eq_invGram_inner_sum (I := I) g x
+    (T ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k)) k
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem trace_eq_ortho_sum
@@ -476,7 +498,7 @@ theorem trace_eq_ortho_sum
     rw [Subsingleton.elim T 0]
     simp
   · let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
-    let D := (Tensor0SBundle.tangentMetricData (I := I) g x).metric
+    let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
     let : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
     let : NormedAddCommGroup (TangentSpace I x) :=
       @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
@@ -485,10 +507,10 @@ theorem trace_eq_ortho_sum
     have hg : ∀ v w : TangentSpace I x,
         g.inner x v w = Inner.inner ℝ v w := by
       intro v w
-      rw [← Tensor0SBundle.TangentMetricData.inner_eq
-        (Tensor0SBundle.tangentMetricData (I := I) g x) v w]
+      rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) v w]
       change D.inner v w = Inner.inner ℝ v w
-      exact (Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm
+      exact (DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D v w).symm
     have hON : Orthonormal ℝ B := by
       rw [orthonormal_iff_ite]
       intro i j
@@ -519,12 +541,12 @@ variable (g : SmoothRiemannianMetric I M) (x : M)
 private def riemannCurvatureEndo
     (v w : TangentSpace I x) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x where
-  toFun Z := riemannOp (LeviCivita (I := I) g) x Z v w
+  toFun Z := riemannOp (leviCivitaConnection (I := I) g) x Z v w
   map_add' Z Z' := by
-    have h := (riemannOp (LeviCivita (I := I) g) x).map_add Z Z'
+    have h := (riemannOp (leviCivitaConnection (I := I) g) x).map_add Z Z'
     simp
   map_smul' c Z := by
-    have h := (riemannOp (LeviCivita (I := I) g) x).map_smul c Z
+    have h := (riemannOp (leviCivitaConnection (I := I) g) x).map_smul c Z
     simp
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -532,7 +554,7 @@ omit [SigmaCompactSpace M] in
 @[simp] private lemma riemannCurvatureEndo_apply
     (v w Z : TangentSpace I x) :
     riemannCurvatureEndo (I := I) g x v w Z =
-      riemannOp (LeviCivita (I := I) g) x Z v w := rfl
+      riemannOp (leviCivitaConnection (I := I) g) x Z v w := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -543,7 +565,7 @@ theorem ricciTensor_eq_orthonormal_trace
       g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0) :
     ricciTensor (I := I) g x v w =
       ∑ i : Fin (Module.finrank ℝ E),
-        g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) v w) (B i) := by
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) v w) (B i) := by
   classical
   have hRic : ricciTensor (I := I) g x v w =
       LinearMap.trace ℝ (TangentSpace I x)
@@ -563,7 +585,7 @@ theorem heart_curvature_orthonormal_sum_eq_ricci
     {f : M → ℝ} (x : M)
     (w : TangentSpace I x) :
     ∑ i : Fin (Module.finrank ℝ E),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x
         (smoothOrthoFrame (I := I) g x i x) w (gradFun (I := I) g f x))
         (smoothOrthoFrame (I := I) g x i x) =
       ricciTensor (I := I) g x (gradFun (I := I) g f x) w := by
@@ -581,18 +603,19 @@ section OrthonormalFrameSkewDerivative
 variable (g : SmoothRiemannianMetric I M) (x : M)
 
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem smoothOrthoFrame_cov_skew
     (i j : Fin (Module.finrank ℝ E))
     (v : TangentSpace I x) :
-    g.inner x ((LeviCivita (I := I) g).toFun
+    g.inner x ((leviCivitaConnection (I := I) g).toFun
         (smoothOrthoFrame (I := I) g x i) x v)
         (smoothOrthoFrame (I := I) g x j x) =
       - g.inner x (smoothOrthoFrame (I := I) g x i x)
-          ((LeviCivita (I := I) g).toFun
+          ((leviCivitaConnection (I := I) g).toFun
             (smoothOrthoFrame (I := I) g x j) x v) := by
   classical
-  have hBi := smoothOrthoFrame_smooth (I := I) g x i
-  have hBj := smoothOrthoFrame_smooth (I := I) g x j
+  have hBi := DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x i
+  have hBj := DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x j
   have h_constant_on_neighborhood : ∀ᶠ b in 𝓝 x,
       g.inner b (smoothOrthoFrame (I := I) g x i b)
         (smoothOrthoFrame (I := I) g x j b) =
@@ -618,7 +641,7 @@ theorem smoothOrthoFrame_cov_skew
   have hBj_at : MDiffAt (T% (smoothOrthoFrame (I := I) g x j)) x :=
     (hBj x).mdifferentiableAt (by simp)
   have hmc :=
-    (LeviCivita_isMetricCompatible (I := I) g).apply hBi_at hBj_at v
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hBi_at hBj_at v
   have h_zero : (mfderiv I 𝓘(ℝ) (fun b : M =>
         g.inner b (smoothOrthoFrame (I := I) g x i b)
           (smoothOrthoFrame (I := I) g x j b)) x) v = 0 := by
@@ -673,13 +696,13 @@ theorem g_inner_eq_orthonormal_parseval_sum
     rw [show (∑ k : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x k l *
-              g.inner x (T ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k))
-                ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l)) =
+              g.inner x (T ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k))
+                ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l)) =
         ∑ k : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x k l *
-              (g.inner x X ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) *
-                g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) Y) from by
+              (g.inner x X ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) *
+                g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) Y) from by
       refine Finset.sum_congr rfl ?_
       intro k _
       refine Finset.sum_congr rfl ?_
@@ -688,13 +711,13 @@ theorem g_inner_eq_orthonormal_parseval_sum
     rw [show (∑ k : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x k l *
-              (g.inner x X ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) *
-                g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) Y)) =
+              (g.inner x X ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) *
+                g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) Y)) =
         ∑ k : Fin (Module.finrank ℝ E),
-          g.inner x X ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) *
+          g.inner x X ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) *
             (∑ l : Fin (Module.finrank ℝ E),
               chartInvGramMatrix (I := I) g x x k l *
-                g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) Y) from by
+                g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) Y) from by
       refine Finset.sum_congr rfl ?_
       intro k _
       rw [Finset.mul_sum]
@@ -702,47 +725,47 @@ theorem g_inner_eq_orthonormal_parseval_sum
       intro l _
       ring]
     rw [show (∑ k : Fin (Module.finrank ℝ E),
-          g.inner x X ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) *
+          g.inner x X ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) *
             (∑ l : Fin (Module.finrank ℝ E),
               chartInvGramMatrix (I := I) g x x k l *
-                g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) Y)) =
+                g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) Y)) =
         ∑ k : Fin (Module.finrank ℝ E),
-          g.inner x X ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) *
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr Y k from by
+          g.inner x X ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) *
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr Y k from by
       refine Finset.sum_congr rfl ?_
       intro k _
-      have h := finBasis_repr_eq_invGram_inner_sum (I := I) g x Y k
-      have h' : (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr Y k =
+      have h := centeredChartBasis_repr_eq_invGram_inner_sum (I := I) g x Y k
+      have h' : (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr Y k =
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x k l *
-              g.inner x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l) Y := by
+              g.inner x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l) Y := by
         rw [h]
         refine Finset.sum_congr rfl ?_
         intro l _
-        rw [g.symm x Y ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) l)]
+        rw [g.symm x Y ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) l)]
       rw [h']]
     have hY_decomp : Y = ∑ k : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr Y k •
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k : TangentSpace I x) :=
-      ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).sum_repr Y).symm
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr Y k •
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k : TangentSpace I x) :=
+      ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).sum_repr Y).symm
     rw [show g.inner x X Y = g.inner x X
             (∑ k : Fin (Module.finrank ℝ E),
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr Y k •
-                ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k : TangentSpace I x)) from
+              (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr Y k •
+                ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k : TangentSpace I x)) from
       congrArg (g.inner x X) hY_decomp]
     rw [map_sum]
     refine Finset.sum_congr rfl ?_
     intro k _
     rw [show g.inner x X
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr Y k •
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k : TangentSpace I x)) =
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr Y k *
-            g.inner x X ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) from by
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr Y k •
+              ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k : TangentSpace I x)) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr Y k *
+            g.inner x X ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) from by
       rw [show ((g.inner x) X)
-              (((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr Y k) •
-                ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k : TangentSpace I x)) =
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr Y k) •
-              ((g.inner x) X) ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k) from
+              (((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr Y k) •
+                ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k : TangentSpace I x)) =
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr Y k) •
+              ((g.inner x) X) ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) k) from
         ContinuousLinearMap.map_smul ((g.inner x) X) _ _]
       rw [smul_eq_mul]]
     ring

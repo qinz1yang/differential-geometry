@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.Perm.Fin
+module
+
+public import Mathlib.GroupTheory.Perm.Fin
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +29,6 @@ theorem succAbove_eraseLastPermutation {n : ℕ}
   change σ ((finSuccAboveEquiv (Fin.last n) i).1) = σ i.castSucc
   rw [finSuccAboveEquiv_apply]
   simp only [Fin.succAbove_last_apply]
-
 
 def extendLastPermutation {n : ℕ} (τ : Equiv.Perm (Fin n)) :
     Equiv.Perm (Fin (n + 1)) :=

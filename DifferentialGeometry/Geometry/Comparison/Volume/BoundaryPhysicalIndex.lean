@@ -1,30 +1,13 @@
-import DifferentialGeometry.Topology.Manifold.SmoothInterval
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalDomain
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAlivePrefixMinimum
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleInitialFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhasePhysicalFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonBirthPhase
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPoleContinuity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseRadialFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseBirthDensity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthGramDensity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngularContinuation
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthTangentMap
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.VariationPairing
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
 
-/-!
-Actual pole minima produce global smooth native curves near every positive truncated interval.
-Real minimizing subsegments yield nonnegative index forms on actual native smooth fields.
--/
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAlivePrefixMinimum
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhasePhysicalFrame
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
+public import DifferentialGeometry.Geometry.Curve.Reparametrization
+public import DifferentialGeometry.Topology.Manifold.SmoothInterval
+
+public section
 
 set_option autoImplicit false
 
@@ -32,14 +15,12 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Boundary.Model
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -48,15 +29,12 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-
-private theorem physicalIndex_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem exists_boundary_physical_index (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      physicalIndex_infty_ne_zero (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+    let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    let _ := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∃ G : SmoothRiemannianMetric 𝓘(ℝ, E) E, RiemannianMetricComplete G ∧
       ∃ O : Opens E, extChartAt I p p ∈ O ∧
@@ -84,7 +62,7 @@ theorem exists_boundary_physical_index (g : SmoothRiemannianMetric I M) (p : M)
                   (𝓝[>] (0 : ℝ)) (𝓝 p) ∧
                 (∀ e : Fin 2 → E,
                   (∀ i j, G.inner (extChartAt I p p) (e i) (e j) = if i = j then 1 else 0) →
-                  Tendsto (fun t : ℝ => curveDensity k
+                  Tendsto (fun t : ℝ => Variation.Jacobi.Gram.curveDensity k
                     (fun r => boundaryPhasePoint k σ v (r - a))
                     (fun i r => boundaryPhaseJacobiLinear k σ v (r - a) (e i)) t / t ^ 2)
                     (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ))) ∧
@@ -108,11 +86,11 @@ theorem exists_boundary_physical_index (g : SmoothRiemannianMetric I M) (p : M)
                       (∀ t ∈ Icc 0 (T - ε), k.inner (Γ t) (Z t)
                         (mfderiv 𝓘(ℝ) 𝓘(ℝ, E) Γ t 1) = 0) →
                       Z 0 = 0 → Z (T - ε) = 0 →
-                      0 ≤ indexForm k Γ 0 (T - ε) Z Z := by
+                      0 ≤ Variation.SecondVariation.indexForm k Γ 0 (T - ε) Z Z := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    physicalIndex_infty_ne_zero (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+  let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let _ := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   have hp : I.IsBoundaryPoint p := by
@@ -127,8 +105,6 @@ theorem exists_boundary_physical_index (g : SmoothRiemannianMetric I M) (p : M)
     hlaunch v hin hunit
   refine ⟨δ, hδ, a, ha, σ, W, hv, hσ, hbirth, hPole, hlimit, ?_⟩
   intro T hT hterminal ε hε
-  have hε0 : 0 < ε := hε.1
-  have hεT : ε < T := hε.2
   let φ : ℝ → U := fun t => boundaryPhasePoint k σ v (t - a)
   have hdomain := boundaryPhase_positive_physical_domain g p hp
     σ W hσ v hv δ a hδ ha (fun t ht => (hbirth t ht).2) hPole
@@ -148,7 +124,7 @@ theorem exists_boundary_physical_index (g : SmoothRiemannianMetric I M) (p : M)
   have hKopen : IsOpen K := (k.isOpen_geodesicFlowDomain (r := ⊤) le_top).preimage
     (continuous_const.prodMk ((continuous_id.add continuous_const).sub continuous_const))
   have hK (t : ℝ) (ht : t ∈ Icc 0 (T - ε)) : t ∈ K :=
-    hwhole (t + ε) ⟨by linarith [ht.1, hε.1], by linarith [ht.2]⟩
+    hwhole (t + ε) ⟨add_pos_of_nonneg_of_pos ht.1 hε.1, by linarith [ht.2]⟩
   have hshiftSmooth : ContMDiffOn 𝓘(ℝ) 𝓘(ℝ, E) ∞ (fun r => φ (r + ε)) K := by
     intro t ht
     have hadd : ContMDiffAt 𝓘(ℝ) 𝓘(ℝ) ∞ (fun r : ℝ => r + ε) t :=
@@ -183,19 +159,20 @@ theorem exists_boundary_physical_index (g : SmoothRiemannianMetric I M) (p : M)
         (by simpa only [one_mul] using (hframe (t + ε) (hK t ht)).2.1)
       simpa only [one_mul] using haff
     exact HasGeodesicEquationAt.congr_of_eventuallyEq_at (hpoint t ht) (heq t ht) hshift
-  have hΓ0 : Γ 0 = φ ε := by simpa only [zero_add] using hpoint 0 ⟨le_rfl, by linarith⟩
+  have hΓ0 : Γ 0 = φ ε := by
+    simpa only [zero_add] using hpoint 0 ⟨le_rfl, sub_nonneg.mpr hε.2.le⟩
   have hΓend : Γ (T - ε) = φ T := by
-    simpa only [sub_add_cancel] using hpoint (T - ε) ⟨by linarith, le_rfl⟩
+    simpa only [sub_add_cancel] using hpoint (T - ε) ⟨sub_nonneg.mpr hε.2.le, le_rfl⟩
   have hdist : DifferentialGeometry.riemannianEDistOf g (Γ 0 : M)
       (Γ (T - ε) : M) = ENNReal.ofReal (T - ε) :=
     (congrArg₂ (fun x y : U => DifferentialGeometry.riemannianEDistOf g (x : M) (y : M))
       hΓ0 hΓend).trans (hminimum.2.1 ε ⟨hε.1, hε.2.le⟩ T ⟨hpositive, le_rfl⟩ hε.2.le)
   have hΓmin := boundaryInterior_curve_minimizing g Γ 0 (T - ε)
-    (by linarith) (fun t ht => hΓunit t ⟨ht.1.le, ht.2.le⟩) (by
+    (sub_nonneg.mpr hε.2.le) (fun t ht => hΓunit t ⟨ht.1.le, ht.2.le⟩) (by
       simpa only [sub_zero] using hdist)
   refine ⟨Γ, hΓ, heq, hΓgeo, hΓunit, hΓmin, ?_⟩
   intro Z hZ hperp hzero hend
-  exact indexForm_nonneg_of_minimising_geodesic k Γ (T - ε) Z (by linarith)
+  exact Variation.SecondVariation.indexForm_nonneg_of_minimising_geodesic k Γ (T - ε) Z (sub_nonneg.mpr hε.2.le)
     hZ hΓgeo hΓmin hΓunit hperp hzero hend
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

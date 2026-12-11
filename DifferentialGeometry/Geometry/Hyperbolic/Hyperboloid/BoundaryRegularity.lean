@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryDiskControl
-import DifferentialGeometry.Analysis.Complex.DirectionalRegularity
+module
+
+public import DifferentialGeometry.Analysis.Complex.DirectionalRegularity
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryDiskControl
+
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

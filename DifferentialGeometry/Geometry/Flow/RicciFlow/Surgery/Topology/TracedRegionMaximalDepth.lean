@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
-import DifferentialGeometry.Topology.Sequences.NestedSubsequence
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,11 +11,13 @@ noncomputable section
 
 open Set Filter
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def DepthExtendable (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (σ : ℕ → ℕ) (T : ℝ) : Prop :=
@@ -35,19 +41,13 @@ theorem DepthExtendable.comp (h : DepthExtendable H t y R σ T) (hψ : StrictMon
   obtain ⟨K, hK, hev⟩ := h A hA
   exact ⟨K, hK, hψ.tendsto_atTop.eventually hev⟩
 
-theorem DepthExtendable.congr (h : DepthExtendable H t y R σ T)
+protected theorem DepthExtendable.congr (h : DepthExtendable H t y R σ T)
     (hσ : ∀ᶠ i in atTop, σ i = σ' i) : DepthExtendable H t y R σ' T := by
   intro A hA
   obtain ⟨K, hK, hev⟩ := h A hA
   refine ⟨K, hK, ?_⟩
-  have key : ∀ m m' : ℕ, m = m' →
-      (H m).isTracedRegion (t m) (y m) (A / Real.sqrt (R m)) (T / R m) (K * R m) →
-      (H m').isTracedRegion (t m') (y m') (A / Real.sqrt (R m')) (T / R m') (K * R m') := by
-    rintro m _ rfl hm
-    exact hm
-  filter_upwards [hev, hσ] with i hi he
-  exact key _ _ he hi
+  exact (hev.and hσ).mono fun i ⟨hi, he⟩ => he ▸ hi
 
-end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

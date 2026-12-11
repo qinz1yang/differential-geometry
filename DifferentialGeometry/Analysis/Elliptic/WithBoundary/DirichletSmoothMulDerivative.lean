@@ -1,19 +1,20 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakDerivative
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
+
+@[expose] public section
 
 noncomputable section
 
 open Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure
 open DifferentialGeometry.Geometry.Operator
 
 variable {n : ℕ} [NeZero n]
@@ -28,9 +29,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
-
 omit [T2Space M] [CompactSpace M] in
 private theorem exists_smooth_chart_multiplier
     (α : M) {Ω : Set EuStd}
@@ -79,7 +77,7 @@ theorem dirichletLocalWeakPartialLp_smoothMulH1ComplDirichlet
   intro P U D
   obtain ⟨ψ, hψ, hψc, heq⟩ := exists_smooth_chart_multiplier α hΩc hΩs φ
   have hu : MemLp U 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
   have hg : MemLp (D j u : EuStd → ℝ) 2 (volume.restrict Ω) := Lp.memLp _
   have hdψ : Continuous (fun z => fderiv ℝ ψ z (EuclideanSpace.single j 1)) :=
     (hψ.continuous_fderiv (by simp)).clm_apply continuous_const
@@ -95,7 +93,7 @@ theorem dirichletLocalWeakPartialLp_smoothMulH1ComplDirichlet
       fun z => ψ z * U z := by
     rw [H1ComplDirichletToLp_smoothMulH1ComplDirichlet]
     filter_upwards [ae_chartInverse_of_ae q α hΩ.measurableSet hΩc
-      (hΩs.trans (image_mono interior_subset)) (smoothMulLp_apply_coeFn q φ (H1ComplDirichletToLp q u)),
+      (hΩs.trans (image_mono interior_subset)) (Regularity.SmoothScalar.smoothMulLp_apply_coeFn q φ (H1ComplDirichletToLp q u)),
       ae_restrict_mem hΩ.measurableSet] with z hz hzΩ
     rw [hz, heq hzΩ]
   have hweak := hasWeakPartialDeriv_congr_left hp hval
@@ -108,4 +106,4 @@ theorem dirichletLocalWeakPartialLp_smoothMulH1ComplDirichlet
   have hd : fderiv ℝ ψ z = fderiv ℝ P z := (heq.eventuallyEq_of_mem (hΩ.mem_nhds hz)).fderiv_eq
   rw [heq hz, hd]
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

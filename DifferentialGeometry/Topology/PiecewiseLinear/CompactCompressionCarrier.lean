@@ -1,0 +1,109 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCompressionBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
+
+public section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {H : Finset E3 → Set E3}
+
+theorem CompactFaceBallInvariants.exists_isOpen_frontier_eq
+    {tgtV : CompactVertexIndex K K' → Set E3}
+    {tgtEBd : CompactEdgeIndex K K' → Set E3}
+    {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+    (hinv : CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
+    (hfin : K'.faces.Finite) (hV : ∀ w, IsClosed (tgtV w))
+    (s : CompactSimplexIndex K 3) :
+    ∃ O : Set E3, IsOpen O ∧ fbl s ⊆ O ∧
+      frontier (⋃ w, tgtV w) ∩ O = frontier (compactFaceTorus tgtV s) ∩ O ∧
+      ∀ w, ¬ Incident w.1 s.1 → Disjoint O (tgtV w) := by
+  let _ : Finite (CompactVertexIndex K K') :=
+    finite_compactGraphIndex hfin _ 1
+  let A := ⋃ w ∈ {w : CompactVertexIndex K K' | ¬ Incident w.1 s.1}, tgtV w
+  have hA : IsClosed A := (Set.toFinite _).isClosed_biUnion fun w _ => hV w
+  have hOV : ∀ w, ¬ Incident w.1 s.1 → Disjoint Aᶜ (tgtV w) :=
+    fun w hw => disjoint_left.mpr fun x hx hxw => hx (mem_iUnion₂.mpr ⟨w, hw, hxw⟩)
+  refine ⟨Aᶜ, hA.isOpen_compl, ?_,
+    frontier_iUnion_inter_eq_faceTorus_inter s hA.isOpen_compl hOV, hOV⟩
+  intro x hx hxA
+  obtain ⟨w, hw, hxw⟩ := mem_iUnion₂.mp hxA
+  exact notMem_empty x ((hinv.2.2.1 s w hw) ▸ ⟨hx, hxw⟩)
+
+theorem CompactCutFrame.exists_isOpen_compression_disk
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
+    {w : CompactVertexIndex K K'} {D : Set E3}
+    (hDw : D ⊆ compactVertexBallImage srcBd f₁ w)
+    (hDE : ∀ e, Disjoint D (compactSplitDiskImage src f₁ e)) :
+    ∃ O : Set E3, IsOpen O ∧ D ⊆ O ∧
+      frontier (⋃ v, compactVertexBallImage src f₁ v) ∩ O =
+        frontier (compactVertexBallImage src f₁ w) ∩ O ∧
+      (∀ v, v ≠ w → Disjoint O (compactVertexBallImage src f₁ v)) ∧
+      ∀ e, Disjoint O (compactSplitDiskImage src f₁ e) := by
+  let _ : Finite (CompactVertexIndex K K') :=
+    finite_compactGraphIndex hcut.2.2.1 _ 1
+  let _ : Finite (CompactEdgeIndex K K') :=
+    finite_compactGraphIndex hcut.2.2.1 _ 2
+  have hVcell := hcut.isPLCellOn_vertexBallImage hf₁
+  have hEcell := hcut.isPLCellOn_splitDiskImage hf₁
+  let A := ⋃ v ∈ {v : CompactVertexIndex K K' | v ≠ w},
+    compactVertexBallImage src f₁ v
+  let B := ⋃ e, compactSplitDiskImage src f₁ e
+  have hAc : IsClosed A := (Set.toFinite _).isClosed_biUnion fun v _ =>
+    (hVcell v).isCompact.isClosed
+  have hBc : IsClosed B := isClosed_iUnion_of_finite fun e => (hEcell e).isCompact.isClosed
+  have hOV : ∀ v, v ≠ w → Disjoint (A ∪ B)ᶜ (compactVertexBallImage src f₁ v) :=
+    fun v hv => disjoint_left.mpr fun x hx hxv =>
+      hx (Or.inl (mem_iUnion₂.mpr ⟨v, hv, hxv⟩))
+  refine ⟨(A ∪ B)ᶜ, (hAc.union hBc).isOpen_compl, ?_,
+    frontier_iUnion_inter_eq_vertexBall_inter w (hAc.union hBc).isOpen_compl hOV, hOV,
+    fun e => disjoint_left.mpr fun x hx hxe => hx (Or.inr (mem_iUnion.mpr ⟨e, hxe⟩))⟩
+  intro x hx
+  rintro (hxA | hxB)
+  · obtain ⟨v, hv, hxv⟩ := mem_iUnion₂.mp hxA
+    obtain ⟨e, hxe⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁ (Ne.symm hv)
+      ((hVcell w).boundary_subset (hDw hx)) hxv
+    exact disjoint_left.mp (hDE e) hx hxe
+  · obtain ⟨e, hxe⟩ := mem_iUnion.mp hxB
+    exact disjoint_left.mp (hDE e) hx hxe
+
+theorem CompactGraphFrame.isCompact_image_simplexRim
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (s : CompactSimplexIndex K 3) : IsCompact (h '' compactSimplexRim s.1) := by
+  obtain ⟨-, -, -, -, -, -, -, -, hnest, -⟩ := hgraph
+  obtain ⟨S₁, S₂, -, -, -, -, -, -, hspine⟩ := hnest s
+  exact hspine.isCompact
+
+theorem CompactGraphFrame.isConnected_image_simplexRim
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (s : CompactSimplexIndex K 3) : IsConnected (h '' compactSimplexRim s.1) := by
+  obtain ⟨-, -, -, -, -, -, -, -, hnest, -⟩ := hgraph
+  obtain ⟨S₁, S₂, -, -, -, -, -, -, hspine⟩ := hnest s
+  exact hspine.isConnected
+
+theorem CompactGraphFrame.carriesFirstHomologyOnto
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (s : CompactSimplexIndex K 3) :
+    CarriesFirstHomologyOnto (h '' compactSimplexRim s.1)
+      (compactFaceTorus (compactVertexBallImage src f₁) s) := by
+  obtain ⟨-, -, -, -, -, -, -, -, hnest, -⟩ := id hgraph
+  obtain ⟨S₁, S₂, -, -, hT, -⟩ := hnest s
+  exact (hgraph.carriesFundamentalGroupOnto s).carriesFirstHomologyOnto
+    (hgraph.isConnected_image_simplexRim s).nonempty hT.1.isPathConnected
+
+end DifferentialGeometry.Topology.PiecewiseLinear

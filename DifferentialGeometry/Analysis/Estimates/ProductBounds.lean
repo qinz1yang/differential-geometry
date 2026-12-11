@@ -1,13 +1,17 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+
+public section
 
 set_option autoImplicit false
 
@@ -61,6 +65,20 @@ theorem mul_three_le_mul_three {a b c A B C : ℝ}
 theorem sq_add_sq_le_sq_add_of_nonneg {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     a ^ 2 + b ^ 2 ≤ (a + b) ^ 2 := by
   nlinarith [mul_nonneg ha hb]
+
+theorem two_mul_sq_add_sq_le_sq_two_mul_add_of_nonneg
+    {K₁ K₂ N : ℝ} (hK₁ : 0 ≤ K₁) (hK₂ : 0 ≤ K₂) (hN : 0 ≤ N) :
+    2 * ((K₁ * N) ^ 2 + (K₂ * N) ^ 2) ≤
+      (2 * (K₁ + K₂) * N) ^ 2 := by
+  have h₁ : 0 ≤ K₁ * N := mul_nonneg hK₁ hN
+  have h₂ : 0 ≤ K₂ * N := mul_nonneg hK₂ hN
+  calc
+    2 * ((K₁ * N) ^ 2 + (K₂ * N) ^ 2) ≤
+        2 * (K₁ * N + K₂ * N) ^ 2 :=
+      mul_le_mul_of_nonneg_left (Analysis.sq_add_sq_le_sq_add_of_nonneg h₁ h₂) (by norm_num)
+    _ ≤ 4 * (K₁ * N + K₂ * N) ^ 2 :=
+      mul_le_mul_of_nonneg_right (by norm_num) (sq_nonneg _)
+    _ = (2 * (K₁ + K₂) * N) ^ 2 := by ring
 
 theorem three_term_sq_le_weighted_product {b0 b1 a p u d : ℝ}
     (hp1 : (1 : ℝ) ≤ p) (hpa : a ^ 2 ≤ p)
@@ -272,7 +290,7 @@ theorem sqrt_sq_add_sq_mono {x' x y' y : ℝ}
   have h2 : y' ^ 2 ≤ y ^ 2 := by nlinarith
   linarith
 
-theorem sqrt_two_step_endpoint
+theorem sqrt_sq_add_sq_le_of_two_step_bounds
     (u₂ u₃ a₁ a₂ a₃ q₁ q₂ : ℝ)
     (ha₁ : 0 ≤ a₁) (ha₂ : 0 ≤ a₂) (ha₃ : 0 ≤ a₃)
     (hq₁ : 0 ≤ q₁) (hq₂ : 0 ≤ q₂)
@@ -297,18 +315,6 @@ theorem sqrt_two_step_endpoint
       Real.sqrt_le_sqrt hsum
     _ = a₃ + Real.sqrt (1 + q₁ + q₂) * a₂ :=
       Real.sqrt_sq (add_nonneg ha₃ (mul_nonneg (Real.sqrt_nonneg _) ha₂))
-
-theorem sum_sq_le_sq_sum_of_nonneg
-    {n : ℕ} (u : ℕ → ℝ) (hu : ∀ i, 0 ≤ u i) :
-    ∑ i ∈ Finset.range n, u i ^ 2 ≤ (∑ i ∈ Finset.range n, u i) ^ 2 := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      rw [Finset.sum_range_succ, Finset.sum_range_succ]
-      have hsum : 0 ≤ ∑ i ∈ Finset.range n, u i :=
-        Finset.sum_nonneg fun i _ => hu i
-      nlinarith [ih, hu n, sq_nonneg (u n)]
-
 
 theorem prod_le_pow_card_mul_pow_of_sum_le {ι : Type*} (s : Finset ι) (d : ι → ℕ)
     (f : ι → ℝ) {D ρ : ℝ} {w : ℕ} (hD : 0 ≤ D) (hρ : 1 ≤ ρ)

@@ -1,12 +1,18 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Parabolic
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle Set
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -235,4 +241,4 @@ theorem tensor_positive_definite_on_of_null_reaction_lower_bound
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic

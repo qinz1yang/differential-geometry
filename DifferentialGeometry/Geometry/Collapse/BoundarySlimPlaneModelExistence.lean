@@ -1,0 +1,81 @@
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimTableApplications
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology ENNReal
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
+
+theorem exists_boundarySlimTable {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
+    (hsg : 0 < sg) (hsgΓ : sg < Γ / 250)
+    (hsgC : sg < Γ ^ 3 / (125 * (sgpGraphBound + 2 * bmConst)))
+    (heg : 0 < eg) (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) :
+    ∀ β₂ : ℝ, 0 < β₂ → β₂ < 1 → ∀ Δ : ℝ, 1200 ≤ Δ →
+    ∃ θs : ℝ, 0 < θs ∧ θs < 1 ∧ ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
+    ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+      {βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+      {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
+      {g : SmoothRiemannianMetric W.model W.Carrier} {δn : ℝ} {n : ℕ}
+      {B : NearlyCuspidalBoundary W g K δn} {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+      (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
+        θ W g δn n B oM),
+      0 ≤ Λ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 10 ^ 6 * Δ * Λ < 1 / 10 ^ 5 →
+      e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
+      β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 < σs → σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 →
+      0 < ζ → ζ < θs ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
+      εr < θs / (100 * (1000000 * Δ)) → 0 ≤ εr →
+      0 < Δ → 100 * Δ * Λ ≤ 1 / 100 → 0 ≤ V → 0 < β 1 → 0 < b → e ≤ 1 / 10 →
+      0 ≤ θ → 16 * bmConst * θ ≤ eg →
+      S.SeparatedCollarZero →
+      ∃ R : BoundaryStageReferences (actualSlots S) 2 ℝ S.slimEta
+        S.slimRow, BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg := by
+  intro β₂ hβ₂ hβ₂1 Δ hΔ
+  have hport := port_slim_interior_table_transfer hΓ hsg hsgΓ heg heg1 β₂ hβ₂ hβ₂1 Δ hΔ
+  obtain ⟨θs, hθs, hθs1, Lc, η₀, hLc, hη₀, h⟩ := hport
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  refine ⟨θs, hθs, hθs1, Lc, min η₀ (1 / (2 * (1000000 * Δ))), hLc,
+    lt_min hη₀ (by positivity), ?_⟩
+  intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _ g δn n B oM S
+    hΛ hμ hτ hΛΔ he40 hT hΛz hβ2 hβ1η hLcL hσs hσsθ hvs hζ hζθ hζΔ hεr hεr0 hΔ0' hΔΛ hV hβ1 hb he
+    hθ h16 hsep
+  have hβ1' : β 1 ≤ 1 / (2 * (1000000 * Δ)) := hβ1η.trans (min_le_right _ _)
+  have hβ1le : β 1 ≤ 1 :=
+    hβ1'.trans (by rw [div_le_one (by positivity)]; linarith only [hΔ])
+  have hreq : β 1 ^ 3 * (1000000 * Δ) < 1 := by
+    have h3 : β 1 ^ 3 ≤ β 1 := by
+      have := pow_le_pow_of_le_one hβ1.le hβ1le (by norm_num : 1 ≤ 3)
+      simpa using this
+    have hk : 1 / (2 * (1000000 * Δ)) * (1000000 * Δ) = 1 / 2 := by field_simp
+    have h4 : β 1 * (1000000 * Δ) ≤ 1 / 2 :=
+      (mul_le_mul_of_nonneg_right hβ1' (by positivity : (0 : ℝ) ≤ 1000000 * Δ)).trans_eq hk
+    exact lt_of_le_of_lt
+      ((mul_le_mul_of_nonneg_right h3 (by positivity)).trans h4) (by norm_num)
+  have hΛΔ' : 1000000 * Δ * Λ < 1 / 100000 := by norm_num at hΛΔ ⊢; exact hΛΔ
+  have hσs1 : σs ≤ 1 := by
+    have hθs2 : θs ^ 2 < 1 := by nlinarith only [hθs, hθs1]
+    exact (hσsθ.trans_le (div_le_self (sq_nonneg θs) (by norm_num))).le.trans hθs2.le
+  exact S.exists_boundarySlimSpec_of_port hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ hΛ
+    (by linarith only [hΔ]) hμ hτ
+    hΔΛ hV hβ1 hb he hΛΔ' hreq hσs.le hσs1 hθ h16 hsep
+    (h S hΛ hμ hτ hΛΔ he40 hT hΛz hβ2 (hβ1η.trans (min_le_left _ _)) hLcL hσs hσsθ hvs hζ hζθ hζΔ
+      hεr hεr0 hΔ0' hΔΛ hV hβ1 hb he hsep)
+    (port_slim_cloud_scale Δ hΔ S hΛ hμ hτ hΛΔ he40 hT hΛz hΔ0' hΔΛ hV hβ1 hb he hsep)
+
+end DifferentialGeometry.Geometry.Collapse

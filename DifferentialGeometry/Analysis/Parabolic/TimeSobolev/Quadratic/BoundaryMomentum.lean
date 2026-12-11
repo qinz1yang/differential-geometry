@@ -1,4 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.C1Regularity
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+
+public section
 
 set_option autoImplicit false
 

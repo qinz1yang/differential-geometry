@@ -1,7 +1,14 @@
-import DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+module
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum.Defs
 
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+public import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,17 +16,16 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Spectral.Scalar
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -29,36 +35,31 @@ private local instance : BorelSpace M := ⟨rfl⟩
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 lemma norm_H1ComplToLp_apply_le (g : SmoothRiemannianMetric I M)
-    (v : H1Compl g) :
-    ‖H1ComplToLp (I := I) (M := M) g v‖ ≤ ‖v‖ := by
-  refine UniformSpace.Completion.induction_on (α := SmoothScalar g) v ?_ ?_
-  · have h_cont_lhs : Continuous (fun w : H1Compl g =>
-        ‖H1ComplToLp (I := I) (M := M) g w‖) :=
-      (H1ComplToLp (I := I) (M := M) g).continuous.norm
-    have h_cont_rhs : Continuous (fun w : H1Compl g => ‖w‖) := continuous_norm
+    (v : Elliptic.Regularity.H1Compl g) :
+    ‖Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g v‖ ≤ ‖v‖ := by
+  refine UniformSpace.Completion.induction_on (α := Elliptic.Regularity.SmoothScalar g) v ?_ ?_
+  · have h_cont_lhs : Continuous (fun w : Elliptic.Regularity.H1Compl g =>
+        ‖Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g w‖) :=
+      (Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g).continuous.norm
+    have h_cont_rhs : Continuous (fun w : Elliptic.Regularity.H1Compl g => ‖w‖) := continuous_norm
     exact isClosed_le h_cont_lhs h_cont_rhs
   · intro a
-    have h_eq : H1ComplToLp (I := I) (M := M) g
-          ((a : H1Compl g)) =
-        smoothToLp (I := I) (M := M) g a := by
-      have h := H1ComplToLp_smoothToH1Compl (I := I) (M := M) g a
+    have h_eq : Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g
+          ((a : Elliptic.Regularity.H1Compl g)) =
+        Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g a := by
+      have h := Elliptic.Regularity.LaplacianDomain.H1ComplToLp_smoothToH1Compl (I := I) (M := M) g a
       simpa using h
-    have h_norm : ‖((a : H1Compl g) : H1Compl g)‖ = ‖a‖ := by
-      change ‖(UniformSpace.Completion.toCompl a : H1Compl g)‖ = ‖a‖
+    have h_norm : ‖((a : Elliptic.Regularity.H1Compl g) : Elliptic.Regularity.H1Compl g)‖ = ‖a‖ := by
+      change ‖(UniformSpace.Completion.toCompl a : Elliptic.Regularity.H1Compl g)‖ = ‖a‖
       exact UniformSpace.Completion.norm_coe a
     rw [h_eq, h_norm]
     exact a.norm_smoothToLp_le
 
-noncomputable def resolventEigenspace (g : SmoothRiemannianMetric I M) (μ : ℝ) :
-    Submodule ℝ (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :=
-  Module.End.eigenspace
-    ((resolventL2 (I := I) (M := M) g).toLinearMap) μ
-
 lemma mem_resolventEigenspace_iff (g : SmoothRiemannianMetric I M) (μ : ℝ)
     (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
-    u ∈ resolventEigenspace (I := I) (M := M) g μ ↔
+    u ∈ Spectrum.resolventEigenspace (I := I) (M := M) g μ ↔
       resolventL2 (I := I) (M := M) g u = μ • u := by
-  unfold resolventEigenspace
+  unfold Spectrum.resolventEigenspace
   rw [Module.End.mem_eigenspace_iff]
   rfl
 
@@ -66,42 +67,40 @@ theorem resolventEigenspace_finiteDim
     (g : SmoothRiemannianMetric I M)
     (hCompact : IsCompactOperator (resolventL2 (I := I) (M := M) g))
     {μ : ℝ} (hμ : μ ≠ 0) :
-    FiniteDimensional ℝ (resolventEigenspace (I := I) (M := M) g μ) := by
+    FiniteDimensional ℝ (Spectrum.resolventEigenspace (I := I) (M := M) g μ) := by
   exact ContinuousLinearMap.finite_dimensional_eigenspace hCompact μ hμ
 
 theorem resolventEigenspaces_iSup_orthogonal_eq_bot
     (g : SmoothRiemannianMetric I M)
     (hCompact : IsCompactOperator (resolventL2 (I := I) (M := M) g)) :
-    (⨆ μ : ℝ, resolventEigenspace (I := I) (M := M) g μ)ᗮ = ⊥ := by
+    (⨆ μ : ℝ, Spectrum.resolventEigenspace (I := I) (M := M) g μ)ᗮ = ⊥ := by
   have hSymm : (resolventL2 (I := I) (M := M) g).IsSymmetric :=
     (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric).mp
       (resolventL2_isSelfAdjoint (I := I) (M := M) g)
   exact ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot
     hCompact hSymm
 
-def laplacianEigenvalueOf (μ : ℝ) : ℝ := (1 - μ) / μ
-
 private lemma mul_norm_sq_eq_h1Norm_resolvent_sq
     (g : SmoothRiemannianMetric I M)
     {μ : ℝ}
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hu : u ∈ resolventEigenspace (I := I) (M := M) g μ) :
+    (hu : u ∈ Spectrum.resolventEigenspace (I := I) (M := M) g μ) :
     μ * (‖u‖ ^ 2) =
-      ‖resolvent (I := I) (M := M) g u‖ ^ 2 := by
+      ‖Elliptic.Operator.resolvent (I := I) (M := M) g u‖ ^ 2 := by
   have hRu : resolventL2 (I := I) (M := M) g u = μ • u :=
     (mem_resolventEigenspace_iff (I := I) (M := M) g μ u).mp hu
-  have h_h1 : ⟪resolvent (I := I) (M := M) g u,
-        resolvent (I := I) (M := M) g u⟫_ℝ =
-      ⟪H1ComplToLp (I := I) (M := M) g (resolvent (I := I) (M := M) g u),
+  have h_h1 : ⟪Elliptic.Operator.resolvent (I := I) (M := M) g u,
+        Elliptic.Operator.resolvent (I := I) (M := M) g u⟫_ℝ =
+      ⟪Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g (Elliptic.Operator.resolvent (I := I) (M := M) g u),
         u⟫_ℝ :=
-    resolvent_inner_eq_lpFunctional (I := I) (M := M) g u
-      (resolvent (I := I) (M := M) g u)
-  have h_lhs_to_norm : ⟪resolvent (I := I) (M := M) g u,
-        resolvent (I := I) (M := M) g u⟫_ℝ =
-      ‖resolvent (I := I) (M := M) g u‖ ^ 2 :=
+    Elliptic.Operator.resolvent_inner_eq_lpFunctional (I := I) (M := M) g u
+      (Elliptic.Operator.resolvent (I := I) (M := M) g u)
+  have h_lhs_to_norm : ⟪Elliptic.Operator.resolvent (I := I) (M := M) g u,
+        Elliptic.Operator.resolvent (I := I) (M := M) g u⟫_ℝ =
+      ‖Elliptic.Operator.resolvent (I := I) (M := M) g u‖ ^ 2 :=
     real_inner_self_eq_norm_sq _
-  have h_replace : H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g u) =
+  have h_replace : Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g
+        (Elliptic.Operator.resolvent (I := I) (M := M) g u) =
       resolventL2 (I := I) (M := M) g u := by
     rw [resolventL2_apply]
   rw [h_lhs_to_norm] at h_h1
@@ -113,40 +112,40 @@ private lemma mul_norm_sq_eq_h1Norm_resolvent_sq
 theorem resolvent_eigenvalue_nonneg
     (g : SmoothRiemannianMetric I M) {μ : ℝ}
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hu : u ∈ resolventEigenspace (I := I) (M := M) g μ) (hu_ne : u ≠ 0) :
+    (hu : u ∈ Spectrum.resolventEigenspace (I := I) (M := M) g μ) (hu_ne : u ≠ 0) :
     0 ≤ μ := by
   have h := mul_norm_sq_eq_h1Norm_resolvent_sq (I := I) (M := M) g hu
   have hu_pos : 0 < ‖u‖ ^ 2 := by
     have : 0 < ‖u‖ := norm_pos_iff.mpr hu_ne
     positivity
-  have h_rhs_nn : 0 ≤ ‖resolvent (I := I) (M := M) g u‖ ^ 2 := sq_nonneg _
+  have h_rhs_nn : 0 ≤ ‖Elliptic.Operator.resolvent (I := I) (M := M) g u‖ ^ 2 := sq_nonneg _
   have h_prod_nn : 0 ≤ μ * (‖u‖ ^ 2) := h.symm ▸ h_rhs_nn
   exact (mul_nonneg_iff_of_pos_right hu_pos).mp h_prod_nn
 
 theorem resolvent_eigenvalue_le_one
     (g : SmoothRiemannianMetric I M) {μ : ℝ}
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hu : u ∈ resolventEigenspace (I := I) (M := M) g μ) (hu_ne : u ≠ 0) :
+    (hu : u ∈ Spectrum.resolventEigenspace (I := I) (M := M) g μ) (hu_ne : u ≠ 0) :
     μ ≤ 1 := by
   have h_var := mul_norm_sq_eq_h1Norm_resolvent_sq (I := I) (M := M) g hu
   have h_norm_bound :
-      ‖H1ComplToLp (I := I) (M := M) g (resolvent (I := I) (M := M) g u)‖ ≤
-        ‖resolvent (I := I) (M := M) g u‖ :=
+      ‖Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g (Elliptic.Operator.resolvent (I := I) (M := M) g u)‖ ≤
+        ‖Elliptic.Operator.resolvent (I := I) (M := M) g u‖ :=
     norm_H1ComplToLp_apply_le (I := I) (M := M) g
-      (resolvent (I := I) (M := M) g u)
-  have hRu_eq_smul : H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g u) = μ • u := by
-    rw [show H1ComplToLp (I := I) (M := M) g (resolvent (I := I) (M := M) g u) =
+      (Elliptic.Operator.resolvent (I := I) (M := M) g u)
+  have hRu_eq_smul : Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g
+        (Elliptic.Operator.resolvent (I := I) (M := M) g u) = μ • u := by
+    rw [show Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g (Elliptic.Operator.resolvent (I := I) (M := M) g u) =
         resolventL2 (I := I) (M := M) g u from by rw [resolventL2_apply]]
     exact (mem_resolventEigenspace_iff (I := I) (M := M) g μ u).mp hu
-  have h_norm_smul : ‖H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g u)‖ = |μ| * ‖u‖ := by
+  have h_norm_smul : ‖Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g
+        (Elliptic.Operator.resolvent (I := I) (M := M) g u)‖ = |μ| * ‖u‖ := by
     rw [hRu_eq_smul, norm_smul]
     rfl
-  have h_abs_le_norm : |μ| * ‖u‖ ≤ ‖resolvent (I := I) (M := M) g u‖ :=
+  have h_abs_le_norm : |μ| * ‖u‖ ≤ ‖Elliptic.Operator.resolvent (I := I) (M := M) g u‖ :=
     h_norm_smul ▸ h_norm_bound
   have h_sq_bound : (|μ| * ‖u‖) ^ 2 ≤
-      ‖resolvent (I := I) (M := M) g u‖ ^ 2 := by
+      ‖Elliptic.Operator.resolvent (I := I) (M := M) g u‖ ^ 2 := by
     have h_lhs_nn : 0 ≤ |μ| * ‖u‖ := by positivity
     nlinarith [h_abs_le_norm, h_lhs_nn]
   have h_chain : (|μ| * ‖u‖) ^ 2 ≤ μ * ‖u‖ ^ 2 := h_var ▸ h_sq_bound
@@ -173,7 +172,7 @@ theorem resolvent_eigenvalue_le_one
 theorem resolvent_eigenvalue_mem_unit_interval
     (g : SmoothRiemannianMetric I M) {μ : ℝ}
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hu : u ∈ resolventEigenspace (I := I) (M := M) g μ) (hu_ne : u ≠ 0) :
+    (hu : u ∈ Spectrum.resolventEigenspace (I := I) (M := M) g μ) (hu_ne : u ≠ 0) :
     0 ≤ μ ∧ μ ≤ 1 :=
   ⟨resolvent_eigenvalue_nonneg (I := I) (M := M) g hu hu_ne,
     resolvent_eigenvalue_le_one (I := I) (M := M) g hu hu_ne⟩
@@ -181,10 +180,10 @@ theorem resolvent_eigenvalue_mem_unit_interval
 theorem laplacianEigenvalueOf_nonneg_of_resolventEigenvalue
     (g : SmoothRiemannianMetric I M) {μ : ℝ}
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hu : u ∈ resolventEigenspace (I := I) (M := M) g μ) (hu_ne : u ≠ 0)
+    (hu : u ∈ Spectrum.resolventEigenspace (I := I) (M := M) g μ) (hu_ne : u ≠ 0)
     (hμ_pos : 0 < μ) :
-    0 ≤ laplacianEigenvalueOf μ := by
-  unfold laplacianEigenvalueOf
+    0 ≤ Spectrum.laplacianEigenvalueOf μ := by
+  unfold Spectrum.laplacianEigenvalueOf
   have h_le_one : μ ≤ 1 :=
     resolvent_eigenvalue_le_one (I := I) (M := M) g hu hu_ne
   have h_num_nn : 0 ≤ 1 - μ := by linarith
@@ -193,57 +192,57 @@ theorem laplacianEigenvalueOf_nonneg_of_resolventEigenvalue
 theorem resolventEigenvector_lifts_to_laplacianDomain
     (g : SmoothRiemannianMetric I M) {μ : ℝ} (hμ : μ ≠ 0)
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hu : u ∈ resolventEigenspace (I := I) (M := M) g μ) :
-    ∃ v : H1Compl g,
-      v ∈ laplacianDomain (I := I) (M := M) g ∧
-      H1ComplToLp (I := I) (M := M) g v = u := by
-  refine ⟨μ⁻¹ • resolvent (I := I) (M := M) g u, ?_, ?_⟩
-  · rw [laplacianDomain_mem_iff]
+    (hu : u ∈ Spectrum.resolventEigenspace (I := I) (M := M) g μ) :
+    ∃ v : Elliptic.Regularity.H1Compl g,
+      v ∈ Elliptic.Operator.laplacianDomain (I := I) (M := M) g ∧
+      Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g v = u := by
+  refine ⟨μ⁻¹ • Elliptic.Operator.resolvent (I := I) (M := M) g u, ?_, ?_⟩
+  · rw [Elliptic.Operator.laplacianDomain_mem_iff]
     refine ⟨μ⁻¹ • u, ?_⟩
-    rw [(resolvent (I := I) (M := M) g).map_smul]
+    rw [(Elliptic.Operator.resolvent (I := I) (M := M) g).map_smul]
   · have hRu : resolventL2 (I := I) (M := M) g u = μ • u :=
       (mem_resolventEigenspace_iff (I := I) (M := M) g μ u).mp hu
-    have h_replace : H1ComplToLp (I := I) (M := M) g
-          (resolvent (I := I) (M := M) g u) =
+    have h_replace : Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g
+          (Elliptic.Operator.resolvent (I := I) (M := M) g u) =
         resolventL2 (I := I) (M := M) g u := by
       rw [resolventL2_apply]
-    rw [(H1ComplToLp (I := I) (M := M) g).map_smul]
+    rw [(Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g).map_smul]
     rw [h_replace, hRu, smul_smul, inv_mul_cancel₀ hμ, one_smul]
 
 theorem laplacianOp_of_resolventEigenvector_lift
     (g : SmoothRiemannianMetric I M) {μ : ℝ} (hμ : μ ≠ 0)
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hu : u ∈ resolventEigenspace (I := I) (M := M) g μ) :
-    laplacianOp (I := I) (M := M) g
-        ⟨μ⁻¹ • resolvent (I := I) (M := M) g u,
-          (laplacianDomain_mem_iff (I := I) (M := M) g).mpr
+    (hu : u ∈ Spectrum.resolventEigenspace (I := I) (M := M) g μ) :
+    Elliptic.Operator.laplacianOp (I := I) (M := M) g
+        ⟨μ⁻¹ • Elliptic.Operator.resolvent (I := I) (M := M) g u,
+          (Elliptic.Operator.laplacianDomain_mem_iff (I := I) (M := M) g).mpr
             ⟨μ⁻¹ • u, by
-              rw [(resolvent (I := I) (M := M) g).map_smul]⟩⟩ =
-      -(laplacianEigenvalueOf μ) • u := by
+              rw [(Elliptic.Operator.resolvent (I := I) (M := M) g).map_smul]⟩⟩ =
+      -(Spectrum.laplacianEigenvalueOf μ) • u := by
   have hRu : resolventL2 (I := I) (M := M) g u = μ • u :=
     (mem_resolventEigenspace_iff (I := I) (M := M) g μ u).mp hu
-  have h_eq : (μ⁻¹ • resolvent (I := I) (M := M) g u :
-        H1Compl (I := I) (M := M) g) =
-      resolvent (I := I) (M := M) g (μ⁻¹ • u) := by
-    rw [(resolvent (I := I) (M := M) g).map_smul]
-  rw [show (⟨μ⁻¹ • resolvent (I := I) (M := M) g u,
-        (laplacianDomain_mem_iff (I := I) (M := M) g).mpr
+  have h_eq : (μ⁻¹ • Elliptic.Operator.resolvent (I := I) (M := M) g u :
+        Elliptic.Regularity.H1Compl (I := I) (M := M) g) =
+      Elliptic.Operator.resolvent (I := I) (M := M) g (μ⁻¹ • u) := by
+    rw [(Elliptic.Operator.resolvent (I := I) (M := M) g).map_smul]
+  rw [show (⟨μ⁻¹ • Elliptic.Operator.resolvent (I := I) (M := M) g u,
+        (Elliptic.Operator.laplacianDomain_mem_iff (I := I) (M := M) g).mpr
           ⟨μ⁻¹ • u, by
-            rw [(resolvent (I := I) (M := M) g).map_smul]⟩⟩ :
-        laplacianDomain (I := I) (M := M) g) =
-      ⟨resolvent (I := I) (M := M) g (μ⁻¹ • u),
-        (laplacianDomain_mem_iff (I := I) (M := M) g).mpr
+            rw [(Elliptic.Operator.resolvent (I := I) (M := M) g).map_smul]⟩⟩ :
+        Elliptic.Operator.laplacianDomain (I := I) (M := M) g) =
+      ⟨Elliptic.Operator.resolvent (I := I) (M := M) g (μ⁻¹ • u),
+        (Elliptic.Operator.laplacianDomain_mem_iff (I := I) (M := M) g).mpr
           ⟨μ⁻¹ • u, rfl⟩⟩ from by
     apply Subtype.ext
     exact h_eq]
-  rw [laplacianOp_resolvent]
-  have h_HRl : H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g (μ⁻¹ • u)) =
+  rw [Elliptic.Operator.laplacianOp_resolvent]
+  have h_HRl : Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g
+        (Elliptic.Operator.resolvent (I := I) (M := M) g (μ⁻¹ • u)) =
       u := by
-    rw [(resolvent (I := I) (M := M) g).map_smul]
-    rw [(H1ComplToLp (I := I) (M := M) g).map_smul]
-    have h_replace : H1ComplToLp (I := I) (M := M) g
-          (resolvent (I := I) (M := M) g u) =
+    rw [(Elliptic.Operator.resolvent (I := I) (M := M) g).map_smul]
+    rw [(Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g).map_smul]
+    have h_replace : Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g
+          (Elliptic.Operator.resolvent (I := I) (M := M) g u) =
         resolventL2 (I := I) (M := M) g u := by
       rw [resolventL2_apply]
     rw [h_replace, hRu, smul_smul, inv_mul_cancel₀ hμ, one_smul]
@@ -251,7 +250,7 @@ theorem laplacianOp_of_resolventEigenvector_lift
   have h_eq_smul : u - (μ⁻¹ • u) = (1 - μ⁻¹) • u := by
     rw [sub_smul, one_smul]
   rw [h_eq_smul]
-  unfold laplacianEigenvalueOf
+  unfold Spectrum.laplacianEigenvalueOf
   have h_alg : (1 - μ⁻¹) = -((1 - μ) / μ) := by
     field_simp
     ring
@@ -262,13 +261,13 @@ private lemma exists_unit_eigenvector
     (hμ : Module.End.HasEigenvalue
       ((resolventL2 (I := I) (M := M) g).toLinearMap) μ) :
     ∃ u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g),
-      u ∈ resolventEigenspace (I := I) (M := M) g μ ∧ ‖u‖ = 1 := by
+      u ∈ Spectrum.resolventEigenspace (I := I) (M := M) g μ ∧ ‖u‖ = 1 := by
   obtain ⟨u, hu_mem, hu_ne⟩ := hμ.exists_hasEigenvector
   have hu_pos : 0 < ‖u‖ := norm_pos_iff.mpr hu_ne
   refine ⟨‖u‖⁻¹ • u, ?_, ?_⟩
   · rw [mem_resolventEigenspace_iff]
     have hRu : resolventL2 (I := I) (M := M) g u = μ • u := by
-      have hu_in : u ∈ resolventEigenspace (I := I) (M := M) g μ := hu_mem
+      have hu_in : u ∈ Spectrum.resolventEigenspace (I := I) (M := M) g μ := hu_mem
       exact (mem_resolventEigenspace_iff (I := I) (M := M) g μ u).mp hu_in
     rw [(resolventL2 (I := I) (M := M) g).map_smul, hRu, smul_comm]
   · rw [norm_smul, norm_inv, norm_norm]
@@ -277,8 +276,8 @@ private lemma exists_unit_eigenvector
 private lemma resolvent_eigenvectors_orthogonal
     (g : SmoothRiemannianMetric I M) {μ ν : ℝ} (hμν : μ ≠ ν)
     {u v : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hu : u ∈ resolventEigenspace (I := I) (M := M) g μ)
-    (hv : v ∈ resolventEigenspace (I := I) (M := M) g ν) :
+    (hu : u ∈ Spectrum.resolventEigenspace (I := I) (M := M) g μ)
+    (hv : v ∈ Spectrum.resolventEigenspace (I := I) (M := M) g ν) :
     ⟪u, v⟫_ℝ = 0 := by
   have hSymm : ((resolventL2 (I := I) (M := M) g).toLinearMap).IsSymmetric :=
     (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric).mp
@@ -289,7 +288,7 @@ private lemma resolvent_eigenvectors_orthogonal
 private lemma resolventL2_apply_eigenvector
     (g : SmoothRiemannianMetric I M) {μ : ℝ}
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hu : u ∈ resolventEigenspace (I := I) (M := M) g μ) :
+    (hu : u ∈ Spectrum.resolventEigenspace (I := I) (M := M) g μ) :
     resolventL2 (I := I) (M := M) g u = μ • u :=
   (mem_resolventEigenspace_iff (I := I) (M := M) g μ u).mp hu
 
@@ -299,7 +298,7 @@ private lemma resolventL2_image_separated_of_distinct_eigenvalues
     {f : ℕ → ℝ} (hf_inj : Function.Injective f)
     (hf_size : ∀ n, ε ≤ |f n|)
     (v : ℕ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (hv_mem : ∀ n, v n ∈ resolventEigenspace (I := I) (M := M) g (f n))
+    (hv_mem : ∀ n, v n ∈ Spectrum.resolventEigenspace (I := I) (M := M) g (f n))
     (hv_norm : ∀ n, ‖v n‖ = 1) :
     ∀ n m : ℕ, n ≠ m →
       Real.sqrt 2 * ε ≤ ‖resolventL2 (I := I) (M := M) g (v n) -
@@ -417,8 +416,65 @@ theorem resolvent_eigenvalues_finite_above
     dist_eq_norm _ _] at h_dist
   linarith [h_sep_specific, h_dist]
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
 
+
+end DifferentialGeometry.Analysis.Spectral.Scalar
+
+end
+
+noncomputable section
+namespace DifferentialGeometry.Analysis.Spectral.Scalar
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff RealInnerProductSpace
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  {V : M → Type*} [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]
+  [∀ x, TopologicalSpace (V x)] [∀ x, IsTopologicalAddGroup (V x)]
+  [∀ x, ContinuousConstSMul ℝ (V x)]
+
+theorem traceNormalizedCurvatureEndomorphism_metric_pullback_iInf_rayleighQuotient
+    (g : SmoothRiemannianMetric I M) (h : RiemannianMetric V)
+    (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)
+    (hι : ∀ x v w, g.inner x (ι x v) (ι x w) = h.inner x v w) (x : M)
+    (hdim : Module.finrank ℝ (V x) = 3)
+    (A : DifferentialGeometry.Geometry.Curvature.algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
+    let T : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => TangentSpace I x) ℝ := (A : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x)
+    let hT : DifferentialGeometry.Geometry.Curvature.IsAlgCurvForm (fun a b c d => T ![a, b, c, d]) := by
+      have heq : DifferentialGeometry.Geometry.Curvature.tensor04StandardAt (A : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x) =
+          fun a b c d => T ![a, b, c, d] := by
+        funext a b c d
+        unfold DifferentialGeometry.Geometry.Curvature.tensor04StandardAt
+        congr 1
+        ext k
+        fin_cases k <;> rfl
+      rw [← heq]
+      exact DifferentialGeometry.Geometry.Curvature.mem_algebraicCurvatureTensorSubmodule.mp A.property
+    letI : FiniteDimensional ℝ (V x) := (ι x).symm.toLinearEquiv.finiteDimensional
+    letI : RiemannianBundle V := ⟨h⟩
+    letI sourceNorm : ∀ y, NormedAddCommGroup (V y) := fun y =>
+      Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal y
+    letI : ∀ y, SeminormedAddCommGroup (V y) := fun y => (sourceNorm y).toSeminormedAddCommGroup
+    letI : ∀ y, InnerProductSpace ℝ (V y) := fun y => Bundle.instInnerProductSpaceReal y
+    let Rbar := exteriorPower.traceNormalizedCurvatureEndomorphism
+      (T.compContinuousLinearMap (fun _ => (ι x).toContinuousLinearMap))
+      (hT.compContinuousLinearMap (ι x).toContinuousLinearMap)
+    (⨅ v : {v : ⋀[ℝ]^2 (V x) // v ≠ 0}, Rbar.rayleighQuotient v) =
+      2 * DifferentialGeometry.Geometry.Curvature.leastCurvatureOperatorEigenvalueAt (I := I) g x A := by
+  intro T hT Rbar
+  let _ : FiniteDimensional ℝ (V x) := (ι x).symm.toLinearEquiv.finiteDimensional
+  let _ : RiemannianBundle V := ⟨h⟩
+  let sourceNorm : ∀ y, NormedAddCommGroup (V y) := fun y =>
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal y
+  let _ : ∀ y, SeminormedAddCommGroup (V y) := fun y => (sourceNorm y).toSeminormedAddCommGroup
+  let _ : ∀ y, InnerProductSpace ℝ (V y) := fun y => Bundle.instInnerProductSpaceReal y
+  let hRbar : Rbar.toLinearMap.IsSymmetric := exteriorPower.traceNormalizedCurvatureEndomorphism_isSymmetric
+    (T.compContinuousLinearMap (fun _ => (ι x).toContinuousLinearMap))
+    (hT.compContinuousLinearMap (ι x).toContinuousLinearMap)
+  let hdbar : Module.finrank ℝ (⋀[ℝ]^2 (V x)) = 3 := by
+    rw [exteriorPower.finrank_eq, hdim]
+    norm_num
+  rw [hRbar.iInf_rayleighQuotient_eq_eigenvalues_last (n := 2) hdbar]
+  exact DifferentialGeometry.Geometry.Curvature.DimensionThree.traceNormalizedCurvatureEndomorphism_metric_pullback_eigenvalues_last g h ι hι x hdim A
+end DifferentialGeometry.Analysis.Spectral.Scalar
 end

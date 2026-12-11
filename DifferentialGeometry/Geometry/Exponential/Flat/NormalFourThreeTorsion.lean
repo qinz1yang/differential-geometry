@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.NormalKleinThreeTorsion
-import DifferentialGeometry.Geometry.Exponential.Flat.SmallHolonomyClassification
+module
 
-/-!
-No actual normal four-element point subgroup can coexist with a nontrivial cubic motion in
-free positive lattice affine holonomy. The involutive branch gives genuine tetrahedral
-torsion; the cyclic-four branch forces cyclic holonomy with incompatible actual orders.
--/
+public import Mathlib.GroupTheory.IndexNormal
+public import DifferentialGeometry.Geometry.Exponential.Flat.NormalKleinThreeTorsion
+
+public section
 
 set_option autoImplicit false
 
@@ -13,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -126,9 +124,8 @@ private theorem normal_four_and_three_cyclic (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3
     g hg3 hgn hfixg
 
 private theorem cyclic_four_and_three_impossible (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
-    [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)
+    (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
-    (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, γ.val x ≠ x)
     (hpos : ∀ γ : G, 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearMap)
     [instC : IsCyclic (affineLinearHom.comp G.subtype).range]
     (r : (affineLinearHom.comp G.subtype).range) (hr : orderOf r = 4) (g : G)
@@ -150,7 +147,7 @@ private theorem cyclic_four_and_three_impossible (G : Subgroup (E3 ≃ᵃⁱ[ℝ
   have hord : orderOf γ.val.linearIsometryEquiv = Nat.card H := by
     rw [hγ]
     exact (orderOf_injective H.subtype Subtype.val_injective t).trans ht
-  have hcases := affineFree_linear_order_cases G b hb hfree γ (hpos γ)
+  have hcases := affineFree_linear_order_cases G b hb γ (hpos γ)
   rw [hord] at hcases
   rcases hcases with h | h | h | h | h
   · norm_num [h] at hd3
@@ -198,6 +195,6 @@ theorem affineFree_normal_four_three_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ
     have hn : (Subgroup.zpowers r).Normal := hzp.symm ▸ instN
     let instC : IsCyclic H :=
       normal_four_and_three_cyclic G b hb hfree hpos r horder hn g hg3 hgn
-    exact cyclic_four_and_three_impossible G b hb hfree hpos r horder g hg3 hgn
+    exact cyclic_four_and_three_impossible G b hb hpos r horder g hg3 hgn
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

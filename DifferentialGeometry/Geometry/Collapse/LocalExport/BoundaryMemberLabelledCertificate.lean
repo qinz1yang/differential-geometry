@@ -1,0 +1,49 @@
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Rim
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology ENNReal
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ} {βd εN : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ} {B : NearlyCuspidalBoundary W g K δn}
+
+theorem labelledCertificate_of_cuspComponents
+    (P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN))
+    (hcusp : P.cusp = B)
+    (h : ∃ Et : Geometrization.GraphPresentation.BoundaryTori W P.cusp.count,
+      Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
+        ∀ i, range (Et.torusMap i) = P.cusp.component i) :
+    ∃ Et : Geometrization.GraphPresentation.BoundaryTori W B.count,
+      Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
+        ∀ i, range (Et.torusMap i) = B.component i := by
+  rw [← hcusp]
+  exact h
+
+attribute [local instance] BoundaryStandingSequence.conn
+
+end DifferentialGeometry.Geometry.Collapse

@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphAreaEquation
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphAreaEquation
+public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open scoped Topology ContDiff Manifold Matrix
 
 namespace DifferentialGeometry.Geometry
@@ -18,7 +22,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Smoothness of the actual original metric evaluated on varying chart vectors. -/
 private theorem chartMetricBilin_contDiffOn
     {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M)
@@ -30,17 +33,19 @@ private theorem chartMetricBilin_contDiffOn
   classical
   have heq (z : Z) : chartMetricBilin g a (X z) (V z) (W z) =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        Operator.chartGramOnE g a i j (X z) * chartCoord (E := E) i (V z) *
-          chartCoord (E := E) j (W z) :=
-    inner_eq_chartGramOnE_bilinear_on_baseSet g a (V z) (W z)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE g a i j (X z) * chartCoord (E := E) i (V z) *
+          chartCoord (E := E) j (W z) := by
+    rw [chartMetricBilin_apply]
+    exact inner_eq_chartGramOnE_bilinear_on_baseSet g a (V z) (W z)
   simp_rw [heq]
   refine ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ => ?_
-  have hG := ((Operator.chartGramOnE_contDiffOn g a i j).of_le hn).comp hX hchart
-  have hVi := ((chartModelBasis E).coord i).toContinuousLinearMap.contDiff.comp_contDiffOn hV
-  have hWj := ((chartModelBasis E).coord j).toContinuousLinearMap.contDiff.comp_contDiffOn hW
+  have hG := ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn g a i j).of_le hn).comp hX hchart
+  have hVi : ContDiffOn ℝ n (fun z => chartCoord (E := E) i (V z)) s :=
+    (chartCoordCLM E i).contDiff.comp_contDiffOn hV
+  have hWj : ContDiffOn ℝ n (fun z => chartCoord (E := E) j (W z)) s :=
+    (chartCoordCLM E j).contDiff.comp_contDiffOn hW
   exact (hG.mul hVi).mul hWj
 
-/-- Smoothness of the original metric's Christoffel contraction on its actual chart. -/
 private theorem chartChristoffelContraction_contDiffOn
     {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M)
@@ -55,14 +60,11 @@ private theorem chartChristoffelContraction_contDiffOn
   refine ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ => ?_
   have hΓ := ((Operator.chartChristoffel_contDiffOn_interior g a i j k).of_le hn).comp hX
     (fun z hz => by rw [(isOpen_extChartAt_target a).interior_eq]; exact hchart hz)
-  have hVi := ((chartModelBasis E).coord i).toContinuousLinearMap.contDiff.comp_contDiffOn hV
-  have hWj := ((chartModelBasis E).coord j).toContinuousLinearMap.contDiff.comp_contDiffOn hW
+  have hVi := ((Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff.comp_contDiffOn hV
+  have hWj := ((Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff.comp_contDiffOn hW
   exact (hΓ.mul hVi).mul hWj
 
 omit [FiniteDimensional ℝ E] in
-/-- Projection supplies graph rank for every first jet, including the center.
-The determinant is positive for the original metric, without a current-normal
-assumption on the fixed vector `N`. -/
 theorem chartGraphArea_determinant_pos
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M)
     (x : E) (hx : x ∈ (extChartAt 𝓘(ℝ, E) a).target)
@@ -75,6 +77,8 @@ theorem chartGraphArea_determinant_pos
     0 < B V V * B W W - (B V W) ^ 2 := by
   let B := chartMetricBilin g a x
   let D : ℂ →L[ℝ] E := L + slope.smulRight N
+  change 0 < B (D 1) (D 1) * B (D Complex.I) (D Complex.I) -
+    (B (D 1) (D Complex.I)) ^ 2
   have hprojD (w : ℂ) : proj (D w) = w := by
     simp only [D, add_apply, ContinuousLinearMap.smulRight_apply,
       map_add, map_smul, hN, smul_zero, add_zero, hL]
@@ -89,36 +93,79 @@ theorem chartGraphArea_determinant_pos
       have hh := congrArg (T.continuousLinearMapAt ℝ b) h
       rw [T.continuousLinearMapAt_symmL hb, map_zero] at hh
       exact hv hh
-    exact g.pos b _ hne
-  let G : LinearMap.BilinForm ℝ ℂ :=
-    LinearMap.BilinForm.comp B.toLinearMap₁₂ D.toLinearMap D.toLinearMap
-  have hsym : G.IsSymm := by
-    refine ⟨fun v w => ?_⟩
+    exact g.pos b (T.symmL ℝ b v) hne
+  have hBsymm (u v : E) : B u v = B v u := by
+    change g.inner ((extChartAt 𝓘(ℝ, E) a).symm x)
+      (Connection.trivFromE 𝓘(ℝ, E) a ((extChartAt 𝓘(ℝ, E) a).symm x) u)
+      (Connection.trivFromE 𝓘(ℝ, E) a ((extChartAt 𝓘(ℝ, E) a).symm x) v) =
+      g.inner ((extChartAt 𝓘(ℝ, E) a).symm x)
+      (Connection.trivFromE 𝓘(ℝ, E) a ((extChartAt 𝓘(ℝ, E) a).symm x) v)
+      (Connection.trivFromE 𝓘(ℝ, E) a ((extChartAt 𝓘(ℝ, E) a).symm x) u)
     exact g.symm _ _ _
-  have hGp : G.toQuadraticMap.PosDef := by
-    intro v hv
-    apply hBpos (D v)
-    intro h
-    have hh := hprojD v
-    rw [h, map_zero] at hh
-    exact hv hh.symm
-  have hp := ((LinearMap.BilinForm.posDef_toQuadraticMap_iff_matrix
-    Complex.basisOneI G hsym).mp hGp).det_pos
-  have he (i j : Fin 2) : G.toMatrix Complex.basisOneI i j =
-      B (D (Complex.basisOneI i)) (D (Complex.basisOneI j)) := by
-    rw [LinearMap.BilinForm.toMatrix_apply]
-    rfl
-  rw [Matrix.det_fin_two] at hp
-  simp only [he, Complex.coe_basisOneI, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one] at hp
-  have hsymB : B (D Complex.I) (D 1) = B (D 1) (D Complex.I) := g.symm _ _ _
-  rw [hsymB] at hp
-  simpa only [B, D, add_apply, ContinuousLinearMap.smulRight_apply,
-    pow_two] using hp
-
-/-- The original graph-area flux and height source depend smoothly on the first
-jet whenever the retained projection splits it and the graph stays in its chart.
-No PDE or variable-normal assumption is used for this regularity assertion. -/
+  let core : InnerProductSpace.Core ℝ E :=
+  { inner := fun u v => B u v
+    conj_inner_symm := by
+      intro u v
+      simp only [RCLike.conj_to_real]
+      exact (hBsymm u v).symm
+    re_inner_nonneg := by
+      intro u
+      by_cases hu : u = 0
+      · simp only [hu, map_zero, le_refl]
+      · exact (hBpos u hu).le
+    add_left := by
+      intro u v w
+      simp only [map_add, add_apply]
+    smul_left := by
+      intro u v c
+      simp only [map_smul, smul_apply, smul_eq_mul, RCLike.conj_to_real]
+    definite := by
+      intro u hu
+      by_contra h
+      exact (hBpos u h).ne' hu }
+  let oldAdd : AddCommGroup E := inferInstance
+  let oldModule : Module ℝ E := inferInstance
+  let normed : NormedAddCommGroup E :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ E _ oldAdd oldModule core
+  let : NormedAddCommGroup E := normed
+  let : Module ℝ E := oldModule
+  let : InnerProductSpace ℝ E :=
+    @InnerProductSpace.ofCore ℝ E _ oldAdd oldModule core.toCore
+  have hcore : ∀ u v : E, inner ℝ u v = B u v := fun u v => rfl
+  have hDinj : Function.Injective D := by
+    intro u v huv
+    have h := congrArg proj huv
+    simpa only [hprojD] using h
+  let vec : Fin 2 → E := ![D 1, D Complex.I]
+  have hli : LinearIndependent ℝ vec := by
+    rw [linearIndependent_fin2]
+    change D Complex.I ≠ 0 ∧ ∀ a : ℝ, a • D Complex.I ≠ D 1
+    constructor
+    · intro h
+      have h' := congrArg proj h
+      simp only [hprojD, map_zero] at h'
+      exact Complex.I_ne_zero h'
+    · intro a ha
+      have h' := congrArg proj ha
+      simp only [hprojD, map_smul] at h'
+      have him := congrArg Complex.im h'
+      have hre := congrArg Complex.re h'
+      simp only [Complex.smul_im, Complex.smul_re, Complex.I_re, Complex.I_im,
+        Complex.one_re, Complex.one_im, smul_eq_mul, mul_zero, mul_one] at him hre
+      linarith
+  have hPD : (Matrix.gram ℝ vec).PosDef :=
+    Matrix.posDef_gram_iff_linearIndependent.mpr hli
+  have hgram : Matrix.gram ℝ vec =
+      !![B (D 1) (D 1), B (D 1) (D Complex.I);
+        B (D Complex.I) (D 1), B (D Complex.I) (D Complex.I)] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  have hdet := hPD.det_pos
+  rw [hgram, Matrix.det_fin_two] at hdet
+  change 0 < B (D 1) (D 1) * B (D Complex.I) (D Complex.I) -
+    B (D 1) (D Complex.I) * B (D Complex.I) (D 1) at hdet
+  rw [hBsymm (D Complex.I) (D 1)] at hdet
+  simpa only [pow_two] using hdet
 theorem chartGraphArea_firstJet_contDiffOn
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M)
     (x₀ : E) (c : ℂ) (proj : E →L[ℝ] ℂ) (L : ℂ →L[ℝ] E) (N : E)
@@ -176,12 +223,8 @@ theorem chartGraphArea_firstJet_contDiffOn
   have hsource :=
     (((hWW.mul (hpair hCV hV)).add (hVV.mul (hpair hCW hW))).sub
       (hVW.mul ((hpair hCV hW).add (hpair hCW hV)))).div hJ hJne
-  constructor
-  · simpa only [chartGraphAreaFlux, chartGraphAreaLagrangian, Y, V, W, B, J, Pi.div_apply, Pi.div_def] using hflux
-  · simpa only [chartGraphAreaSource, chartGraphAreaLagrangian, Y, V, W, B, J, Pi.div_apply, Pi.div_def] using hsource
+  exact ⟨hflux, hsource⟩
 
-/-- The original graph area integrand is smooth on the complete Euclidean first-jet
-chart domain, including slope directions away from the actual graph. -/
 theorem chartGraphAreaLagrangian_euclideanJet_regular
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M)
     (x₀ : E) (c : ℂ) (L : ℂ →L[ℝ] E) (proj : E →L[ℝ] ℂ) (N : E)
@@ -210,12 +253,14 @@ theorem chartGraphAreaLagrangian_euclideanJet_regular
     ((hpair hV hV).mul (hpair hW hW)).sub ((hpair hV hW).pow 2)
   apply hd.sqrt
   intro j hj
-  have hp := chartGraphArea_determinant_pos g a (Y j) hj proj L N hL hN
-    ((j.2.2 0) • Complex.reCLM + (j.2.2 1) • Complex.imCLM)
+  let slope : ℂ →L[ℝ] ℝ := (j.2.2 0) • Complex.reCLM + (j.2.2 1) • Complex.imCLM
+  have hp := chartGraphArea_determinant_pos g a (Y j) hj proj L N hL hN slope
+  have h1 : slope 1 = j.2.2 0 := by simp [slope]
+  have hI : slope Complex.I = j.2.2 1 := by simp [slope]
   have he : 0 < chartMetricBilin g a (Y j) (V j) (V j) *
       chartMetricBilin g a (Y j) (W j) (W j) -
         (chartMetricBilin g a (Y j) (V j) (W j)) ^ 2 := by
-    simpa [V, W] using hp
+    simpa only [V, W, h1, hI] using hp
   exact he.ne'
 
 end DifferentialGeometry.Geometry

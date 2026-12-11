@@ -2,18 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Batteries.Data.BitVec.Lemmas
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+module
+
+public import Batteries.Data.BitVec.Lemmas
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+
+public section
 
 open Filter Topology
 
-namespace DifferentialGeometry.HyperbolicFunctions
+namespace DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic
 
-theorem tendsto_exp_sub_of_cosh {d : ℝ → ℝ} (A B : ℝ) (hAB : 0 < A + B)
+theorem tendsto_sub_log_of_cosh {d : ℝ → ℝ} (A B : ℝ) (hAB : 0 < A + B)
     (hd : ∀ t, 0 ≤ d t) (hcosh : ∀ t, Real.cosh (d t) = Real.cosh t * A + Real.sinh t * B) :
-    Tendsto (fun t => Real.exp (d t - t)) atTop (𝓝 (A + B)) := by
+    Tendsto (fun t => d t - t) atTop (𝓝 (Real.log (A + B))) := by
   set M : ℝ → ℝ := fun t => Real.cosh t * A + Real.sinh t * B with hM
   have hsinh : ∀ t, Real.sinh (d t) = Real.sqrt ((M t) ^ 2 - 1) := by
     intro t
@@ -110,28 +114,29 @@ theorem tendsto_exp_sub_of_cosh {d : ℝ → ℝ} (A B : ℝ) (hAB : 0 < A + B)
       atTop (𝓝 ((A + B) / 2 + (A + B) / 2)) := hMe.add hS
   have hfin : (A + B) / 2 + (A + B) / 2 = A + B := by ring
   rw [hfin] at hsum
-  refine hsum.congr fun t => ?_
-  rw [hexp t, hexpd t]
-  ring
-
-theorem tendsto_sub_log_of_cosh {d : ℝ → ℝ} (A B : ℝ) (hAB : 0 < A + B)
-    (hd : ∀ t, 0 ≤ d t) (hcosh : ∀ t, Real.cosh (d t) = Real.cosh t * A + Real.sinh t * B) :
-    Tendsto (fun t => d t - t) atTop (𝓝 (Real.log (A + B))) := by
-  have hmain := tendsto_exp_sub_of_cosh A B hAB hd hcosh
+  have hExp : Tendsto (fun t => Real.exp (d t - t)) atTop (𝓝 (A + B)) := by
+    refine hsum.congr fun t => ?_
+    rw [hexp t, hexpd t]
+    ring
   have hlog : Tendsto (fun t => Real.log (Real.exp (d t - t))) atTop
       (𝓝 (Real.log (A + B))) :=
-    (Real.continuousAt_log (ne_of_gt hAB)).tendsto.comp hmain
+    (Real.continuousAt_log (ne_of_gt hAB)).tendsto.comp hExp
   exact hlog.congr fun t => Real.log_exp (d t - t)
 
-theorem sinh_add_sinh_gen (A B : ℝ) :
-    Real.sinh (A + B) + Real.sinh (A - B) = 2 * Real.sinh A * Real.cosh B := by
-  rw [Real.sinh_add, Real.sinh_sub]; ring
+theorem tendsto_exp_sub_of_cosh {d : ℝ → ℝ} (A B : ℝ) (hAB : 0 < A + B)
+    (hd : ∀ t, 0 ≤ d t) (hcosh : ∀ t, Real.cosh (d t) = Real.cosh t * A + Real.sinh t * B) :
+    Tendsto (fun t => Real.exp (d t - t)) atTop (𝓝 (A + B)) := by
+  have h := (Real.continuous_exp.tendsto (Real.log (A + B))).comp
+    (tendsto_sub_log_of_cosh A B hAB hd hcosh)
+  simpa only [Function.comp_def, Real.exp_log hAB] using h
 
 theorem sinh_sub_add_sinh_le {T t : ℝ} (hT : 0 ≤ T) (ht0 : 0 ≤ t) (htT : t ≤ T) :
     Real.sinh (T - t) + Real.sinh t ≤ Real.sinh T := by
   have hsum : Real.sinh (T - t) + Real.sinh t
       = 2 * Real.sinh (T / 2) * Real.cosh (T / 2 - t) := by
-    have h := sinh_add_sinh_gen (T / 2) (T / 2 - t)
+    have h : Real.sinh (T / 2 + (T / 2 - t)) + Real.sinh (T / 2 - (T / 2 - t))
+        = 2 * Real.sinh (T / 2) * Real.cosh (T / 2 - t) := by
+      rw [Real.sinh_sub, Real.sinh_add]; ring
     have e1 : T / 2 + (T / 2 - t) = T - t := by ring
     have e2 : T / 2 - (T / 2 - t) = t := by ring
     rw [e1, e2] at h
@@ -151,4 +156,4 @@ theorem sinh_sub_add_sinh_le {T t : ℝ} (hT : 0 ≤ T) (ht0 : 0 ≤ t) (htT : t
   rw [hsum, hT2]
   exact mul_le_mul_of_nonneg_left hcosh (mul_nonneg (by norm_num) hsinh_nn)
 
-end DifferentialGeometry.HyperbolicFunctions
+end DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic

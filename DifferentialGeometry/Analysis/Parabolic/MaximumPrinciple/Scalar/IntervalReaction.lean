@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicComparison
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Real.Sqrt
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicComparison
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology
@@ -193,15 +197,10 @@ private theorem hasDerivAt_intervalCutoff (R x : ℝ) :
   have h := ((((hasDerivAt_id x).div_const R).pow 2).const_sub 1).pow 2
   convert h using 1 <;> first | rfl | (simp only [Pi.pow_apply, id_eq]; ring)
 
-private theorem deriv_intervalCutoff (R : ℝ) :
-    deriv (intervalCutoff R) = fun x => -4 * x / R ^ 2 * (1 - (x / R) ^ 2) := by
-  funext x
-  exact (hasDerivAt_intervalCutoff R x).deriv
-
 private theorem hasDerivAt_deriv_intervalCutoff (R x : ℝ) :
     HasDerivAt (deriv (intervalCutoff R))
       (-4 / R ^ 2 + 12 * x ^ 2 / R ^ 4) x := by
-  rw [deriv_intervalCutoff]
+  rw [funext fun x => (hasDerivAt_intervalCutoff R x).deriv]
   have h := (((hasDerivAt_id x).const_mul (-4)).div_const (R ^ 2)).mul
     ((((hasDerivAt_id x).div_const R).pow 2).const_sub 1)
   convert h using 1 <;> first | rfl | (simp only [Pi.pow_apply, id_eq]; ring)
@@ -238,7 +237,8 @@ private theorem intervalCutoff_derivative_bounds {R x a Λ : ℝ}
     have hscaled := mul_le_mul_of_nonneg_right hax
       (show 0 ≤ 16 * (1 - (x / R) ^ 2) ^ 2 / R ^ 4 by positivity)
     dsimp [intervalCutoff]
-    convert hscaled using 1 <;> first | rfl | (field_simp [hR.ne'] <;> ring)
+    convert hscaled using 1 <;> field_simp [hR.ne']
+    ring
 
 theorem quadratic_reaction_interior_upper_bound_of_reaction_on_pos
     {u a : ℝ → ℝ → ℝ} {R T c Λ : ℝ}

@@ -3,9 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorus
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
-import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorus
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
+
+@[expose] public section
 
 open Set
 

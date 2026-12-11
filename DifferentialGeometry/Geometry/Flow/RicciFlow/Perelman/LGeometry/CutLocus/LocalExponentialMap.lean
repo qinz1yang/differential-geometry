@@ -1,15 +1,44 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ConjugatePoint
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ConjugatePoint
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -20,7 +49,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private theorem cut_hasFDerivAt_written
     {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
@@ -69,19 +98,19 @@ private theorem written_prod_inv
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lExpTime_local
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) :
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) :
     IsLocalDiffeomorphAt
       (𝓘(Real, E).prod 𝓘(Real, Real))
       (I.prod 𝓘(Real, Real)) ∞
-      (fun p : E × Real => (lExp S T x p.1 p.2, p.2)) (Z, tau) := by
+      (fun p : E × Real => (lExp S D T x p.1 p.2, p.2)) (Z, tau) := by
   let J := 𝓘(Real, E).prod 𝓘(Real, Real)
   let K := I.prod 𝓘(Real, Real)
-  let f : E × Real → M := fun p => lExp S T x p.1 p.2
+  let f : E × Real → M := fun p => lExp S D T x p.1 p.2
   let F : E × Real → M × Real := fun p => (f p, p.2)
-  let U : Set (E × Real) := lExpPosDom S T x
+  let U : Set (E × Real) := lExpPosDom S D T x
   let z : E := Z
   have hUopen : IsOpen U := lExpPosDom_open S hS T x
   have hZU : (z, tau) ∈ U := by
@@ -152,27 +181,27 @@ theorem lExpTime_local
         rw [hprod]
         rfl
       have hfix :
-          mfderiv 𝓘(Real, E) I (fun W : E => lExp S T x W tau) z v.1 =
+          mfderiv 𝓘(Real, E) I (fun W : E => lExp S D T x W tau) z v.1 =
             mfderiv J I f (z, tau) (v.1, 0) := by
         have hcompVal := congrArg (fun L => L v.1) hcomp
-        have hfun : f ∘ g = fun W : E => lExp S T x W tau := by
+        have hfun : f ∘ g = fun W : E => lExp S D T x W tau := by
           funext W
           rfl
         have hgz : g z = (z, tau) := rfl
         rw [hfun, hgz] at hcompVal
         change
-          mfderiv 𝓘(Real, E) I (fun W : E => lExp S T x W tau) z v.1 =
+          mfderiv 𝓘(Real, E) I (fun W : E => lExp S D T x W tau) z v.1 =
             ((mfderiv J I f (z, tau)).comp
               (mfderiv 𝓘(Real, E) J g z)) v.1 at hcompVal
         with_unfolding_all
           change mfderiv 𝓘(Real, E) I
-              (fun W : E => lExp S T x W tau) z v.1 =
+              (fun W : E => lExp S D T x W tau) z v.1 =
             mfderiv J I f (z, tau)
               (mfderiv 𝓘(Real, E) J g z v.1) at hcompVal
         rw [hgderiv] at hcompVal
         exact hcompVal
       have hzero :
-          mfderiv 𝓘(Real, E) I (fun W : E => lExp S T x W tau) z v.1 =
+          mfderiv 𝓘(Real, E) I (fun W : E => lExp S D T x W tau) z v.1 =
             0 := hfix.trans hfirst
       have hv1 : v.1 = 0 := by
         apply lExpDeriv_inj S T x z tau (by simpa only [z] using hdom)
@@ -192,7 +221,7 @@ theorem lExpTime_local
     rfl
   have hfdinv := written_prod_inv hFdiff hDinv
   obtain ⟨Psi, hZPsi, hPsiU, hEqPsi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn
       (I := J) (J := K) (n := 1) le_rfl
       (by exact_mod_cast (WithTop.one_ne_top : (1 : ℕ∞) ≠ ⊤))
       hUopen hZU (hFU.of_le (by exact_mod_cast le_top)) hfdinv
@@ -212,11 +241,11 @@ theorem lExpTime_local
         (by simp)
     exact written_prod_inv hFp hmfdinv
   obtain ⟨Phi, hZPhi, _hPhiPsi, hEqPhi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
       (I := J) (J := K) Psi.open_source hZPsi hFPsi hinvPsi
   exact ⟨Phi, by simpa only [z] using hZPhi,
     by simpa only [F, f, z] using hEqPhi⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

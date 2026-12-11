@@ -1,23 +1,38 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
+module
 
-/-!
-# Circle charts with their original long derivative tests (review-42 packet (i), kernels)
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
+public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundle
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankTwoAdaptedCoordinates
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
+public import DifferentialGeometry.Geometry.Metric.Scaling.Product
+public import DifferentialGeometry.Geometry.Metric.Scaling.ScaledDerivativeTests
 
-`exists_large_ball_rankTwo_coordinate_parameters` (`SimultaneousCircleProduction.lean`, Codex X77)
-builds the rank-two coordinate on `B(q, 200)` by rescaling with `1/201` and keeps only smoothness,
-rank, a Lipschitz bound and the value error; the original long derivative tests of
-`exists_rankTwo_adapted_coordinate_parameters` (RankTwoAdaptedCoordinates.lean) are dropped there.
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-* `rescaled_rankTwo_tests_LC87`: the tests of the coordinate `η_c` at the scale `201⁻¹ d` (metric
-  `201⁻² g`) give, for `η = 201 η_c`, the tests at the original scale: for `x ∈ B(q, 200)`,
-  `z ∈ B(q, 201R)`, `201 < d(x, z)` and a `g`-unit initial velocity `w` of a geodesic reaching `z`,
-  `‖dη_x(w) - d(x, z)⁻¹ (F(z) - F(x))₁‖ < ε` (geodesics of `201⁻² g` are those of `g`,
-  `intrinsicGeodesic_radialScaled_eq`, reparametrized by `intrinsicGeodesic_smul`).
-* `exists_large_ball_rankTwo_coordinate_with_tests`: X77's large-ball coordinate (same proof, with
-  the constant written `201⁻¹`) together with the `(1 + γ)`-Lipschitz bound and the original tests.
--/
+public section
 
 set_option autoImplicit false
 
@@ -27,9 +42,10 @@ open Set Function Metric Bundle Manifold
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -37,8 +53,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe uE uH u v w
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Transport
 
@@ -50,19 +66,78 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- **The tests at scale `201⁻¹ d` give the tests at the original scale** (see the module
-docstring). -/
-theorem rescaled_rankTwo_tests_LC87 (g : SmoothRiemannianMetric I M)
+private theorem rescaled_rankTwo_tests_original
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g) {Y : Type*} [MetricSpace Y] {q : M} {y₀ : Y}
+    {β c A : ℝ} (hc : 0 < c) (hA : A ≤ c)
+    (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), y₀)) β) (ηc : M → ℝ²)
+    {ε R : ℝ}
+    (htests :
+      let Ff := F.toFun
+      have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
+      letI := m.rescale c⁻¹ (inv_pos.mpr hc)
+      letI := radialScaledBundle g c⁻¹ (inv_pos.mpr hc)
+      letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric (c⁻¹ ^ 2) (pow_pos (inv_pos.mpr hc) 2) g).toContinuousRiemannianMetric)
+      letI : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric c⁻¹ (inv_pos.mpr hc)
+      letI : CompleteSpace M := (m.rescale_completeSpace_iff c⁻¹ (inv_pos.mpr hc)).mpr hM
+      let gc : SmoothRiemannianMetric I M := scaleMetric (c⁻¹ ^ 2) (by positivity) g
+      have hn : IsMetricNorm (I := I) (M := M) gc := isMetricNorm_of_riemannianBundle gc
+      ∀ x ∈ ball q 1, ∀ z ∈ ball q R, 1 < dist x z →
+        ∀ w : TangentSpace I x, gc.inner x w w = 1 →
+        intrinsicGeodesic gc hn x w (dist x z) = z →
+        ‖mvfderiv (I := I) ηc x w - (dist x z)⁻¹ •
+          (c⁻¹ • (Ff z).fst - c⁻¹ • (Ff x).fst)‖ < ε)
+    :
+    ∀ x ∈ ball q A, ∀ z ∈ ball q (c * R), c < dist x z →
+      ∀ w : TangentSpace I x, g.inner x w w = 1 →
+      intrinsicGeodesic g hEnorm x w (dist x z) = z →
+      ‖mvfderiv (I := I) ηc x (c • w) -
+        (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst)‖ < ε := by
+  intro x hx z hz hxz w hw hgeo
+  have hgeoEq := intrinsicGeodesic_radialScaled_eq g hEnorm hc x (c • w)
+  have hs1 := intrinsicGeodesic_smul g hEnorm x (c • w) (c⁻¹ * dist x z)
+  have hs2 := intrinsicGeodesic_smul g hEnorm x w (dist x z)
+  have hx' : c⁻¹ * dist x q < 1 := by
+    have := mem_ball.mp hx
+    rw [inv_mul_lt_iff₀ hc]
+    linarith
+  have hz' : c⁻¹ * dist z q < R := by
+    have := mem_ball.mp hz
+    rw [inv_mul_lt_iff₀ hc]
+    linarith
+  have hxz' : 1 < c⁻¹ * dist x z := by
+    rw [lt_inv_mul_iff₀ hc]
+    linarith
+  have hw' : (scaleMetric (c⁻¹ ^ 2) (by positivity) g).inner x (c • w) (c • w) = 1 := by
+    simp only [scaleMetric_inner, map_smul, smul_apply, smul_eq_mul, hw]
+    field_simp [hc.ne']
+  have hsm : (c⁻¹ * dist x z) • (c • w) = dist x z • w := by
+    rw [smul_smul]
+    congr 1
+    field_simp [hc.ne']
+  have h2 : intrinsicGeodesic g hEnorm x (c • w) (c⁻¹ * dist x z) = z := by
+    rw [← hs1, hsm, hs2, hgeo]
+  have h1 := congrFun hgeoEq (c⁻¹ * dist x z)
+  have h := htests x hx' z hz' hxz' (c • w) hw' (h1.trans h2)
+  have hrhs : (c⁻¹ * dist x z)⁻¹ • (c⁻¹ • (F.toFun z).fst - c⁻¹ • (F.toFun x).fst) =
+      (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst) := by
+    rw [← smul_sub, smul_smul]
+    congr 1
+    field_simp [hc.ne']
+  simpa only [MetricSpace.rescale_dist, hrhs] using h
+
+theorem rescaled_rankTwo_tests (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {Y : Type*} [MetricSpace Y] {q : M} {y₀ : Y}
     {β : ℝ} (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), y₀)) β) (ηc : M → ℝ²)
     {ε R : ℝ}
     (htests :
       let Ff := F.toFun
-      have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+      have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
       letI := m.rescale (201 : ℝ)⁻¹ (by norm_num)
       letI := radialScaledBundle g (201 : ℝ)⁻¹ (by norm_num)
       letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-        radialScaledContinuous g (201 : ℝ)⁻¹ (by norm_num)
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((201 : ℝ)⁻¹ ^ 2) (pow_pos (by norm_num) 2) g).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric (201 : ℝ)⁻¹
         (by norm_num)
       letI : CompleteSpace M := (m.rescale_completeSpace_iff (201 : ℝ)⁻¹ (by norm_num)).mpr hM
@@ -80,81 +155,12 @@ theorem rescaled_rankTwo_tests_LC87 (g : SmoothRiemannianMetric I M)
       intrinsicGeodesic g hEnorm x w (dist x z) = z →
       ‖mvfderiv (I := I) (fun y => (201 : ℝ) • ηc y) x w -
         (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst)‖ < ε := by
-  intro x hx z hz hxz w hw hgeo
-  have hgeoEq := intrinsicGeodesic_radialScaled_eq g hEnorm (show (0 : ℝ) < 201 by norm_num) x
-    ((201 : ℝ) • w)
-  have hs1 := intrinsicGeodesic_smul g hEnorm x ((201 : ℝ) • w) ((201 : ℝ)⁻¹ * dist x z)
-  have hs2 := intrinsicGeodesic_smul g hEnorm x w (dist x z)
-  have hd := hder x hx
-  have hdpos : 0 < dist x z := by linarith
-  have hx' : (201 : ℝ)⁻¹ * dist x q < 1 := by
-    have := mem_ball.mp hx
-    rw [inv_mul_lt_iff₀ (by norm_num)]
-    linarith
-  have hz' : (201 : ℝ)⁻¹ * dist z q < R := by
-    have := mem_ball.mp hz
-    rw [inv_mul_lt_iff₀ (by norm_num)]
-    linarith
-  have hxz' : 1 < (201 : ℝ)⁻¹ * dist x z := by
-    rw [lt_inv_mul_iff₀ (by norm_num)]
-    linarith
-  have hw' : (scaleMetric ((201 : ℝ)⁻¹ ^ 2) (by positivity) g).inner x ((201 : ℝ) • w)
-      ((201 : ℝ) • w) = 1 := by
-    simp only [scaleMetric_inner, map_smul, smul_apply, smul_eq_mul, hw]
-    norm_num
-  have hsm : ((201 : ℝ)⁻¹ * dist x z) • ((201 : ℝ) • w) = dist x z • w := by
-    rw [smul_smul]
-    congr 1
-    field_simp
-  have h2 : intrinsicGeodesic g hEnorm x ((201 : ℝ) • w) ((201 : ℝ)⁻¹ * dist x z) = z := by
-    rw [← hs1, hsm, hs2, hgeo]
-  have h1 := congrFun hgeoEq ((201 : ℝ)⁻¹ * dist x z)
-  have h := htests x hx' z hz' hxz' ((201 : ℝ) • w) hw' (h1.trans h2)
-  have heq : mvfderiv (I := I) (fun y => (201 : ℝ) • ηc y) x w -
-      (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst) =
-      mvfderiv (I := I) ηc x ((201 : ℝ) • w) - ((201 : ℝ)⁻¹ * dist x z)⁻¹ •
-        ((201 : ℝ)⁻¹ • (F.toFun z).fst - (201 : ℝ)⁻¹ • (F.toFun x).fst) := by
-    rw [hd, map_smul, smul_apply, ← smul_sub, smul_smul]
-    congr 2
-    field_simp
-  rw [heq]
-  exact h
-
+  have htests' := rescaled_rankTwo_tests_original (I := I) g hEnorm
+    (c := (201 : ℝ)) (A := 200) (by norm_num) (by norm_num) F ηc
+    (ε := ε) (R := R) htests
+  exact DifferentialGeometry.Geometry.Metric.Scaling.rescaled_rankTwo_tests_at_scale (I := I) (c := (201 : ℝ)) (A := 200)
+    g hEnorm F ηc (ε := ε) (R := R) htests' hder
 end Transport
-
-def circleProductRescale_LC87 {Y : Type*} [mY : MetricSpace Y]
-    (c : ℝ) (hc : 0 < c) :
-    @IsometryEquiv (WithLp 2 (ℝ² × Y)) (WithLp 2 (ℝ² × Y))
-      ((inferInstance : MetricSpace (WithLp 2 (ℝ² × Y))).rescale c hc).toPseudoEMetricSpace
-      (MetricSpace.scaledProduct inferInstance mY c hc).toPseudoEMetricSpace := by
-  let e : WithLp 2 (ℝ² × Y) ≃ WithLp 2 (ℝ² × Y) :=
-    { toFun := fun x => WithLp.toLp 2 (c • x.fst, x.snd)
-      invFun := fun x => WithLp.toLp 2 (c⁻¹ • x.fst, x.snd)
-      left_inv := by
-        intro x
-        apply (WithLp.equiv 2 _).injective
-        change (c⁻¹ • (c • x.fst), x.snd) = (x.fst, x.snd)
-        rw [smul_smul, inv_mul_cancel₀ hc.ne', one_smul]
-      right_inv := by
-        intro x
-        apply (WithLp.equiv 2 _).injective
-        change (c • (c⁻¹ • x.fst), x.snd) = (x.fst, x.snd)
-        rw [smul_smul, mul_inv_cancel₀ hc.ne', one_smul] }
-  refine @IsometryEquiv.mk (WithLp 2 (ℝ² × Y)) (WithLp 2 (ℝ² × Y))
-    ((inferInstance : MetricSpace (WithLp 2 (ℝ² × Y))).rescale c hc).toPseudoEMetricSpace
-    (MetricSpace.scaledProduct inferInstance mY c hc).toPseudoEMetricSpace e ?_
-  apply @Isometry.of_dist_eq (WithLp 2 (ℝ² × Y)) (WithLp 2 (ℝ² × Y))
-    ((inferInstance : MetricSpace (WithLp 2 (ℝ² × Y))).rescale c hc).toPseudoMetricSpace
-    (MetricSpace.scaledProduct inferInstance mY c hc).toPseudoMetricSpace
-  intro x y
-  change @dist (WithLp 2 (ℝ² × Y))
-    (MetricSpace.scaledProduct inferInstance mY c hc).toDist (e x) (e y) = c * dist x y
-  rw [MetricSpace.scaledProduct_dist, WithLp.prod_dist_eq_sqrt_sq_add_sq]
-  have hfirst : dist (e x).fst (e y).fst = c * dist x.fst y.fst := by
-    change dist (c • x.fst) (c • y.fst) = _
-    rw [dist_smul₀, Real.norm_eq_abs, abs_of_pos hc]
-  rw [hfirst, mul_pow, ← mul_add, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc.le]
-  rfl
 
 theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
     (hγ : 0 < γ) (hγone : γ < 1 / 10) :
@@ -170,7 +176,7 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
         (Y : Type w) [MetricSpace Y] (q : M) (a : Y),
       ∀ {β : ℝ}, β ≤ β₀ →
       ∀ F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β,
-      (∀ y ∈ ball q β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+      (∀ y ∈ ball q β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
       ∃ η : M → ℝ², ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball q 200) ∧ η q = 0 ∧
         (∀ x ∈ ball q 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x)) ∧
         LipschitzOnWith (Real.toNNReal (1 + γ)) η (ball q 200) ∧
@@ -196,7 +202,7 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
     M m instChart instManifold instSigma instComplete instRB instRiem instContinuous
     g hEnorm Y mY q a β hβ F hsec
   have htransport := fun (ηc : M → ℝ²) (ε' R : ℝ) =>
-    rescaled_rankTwo_tests_LC87 (I := I) g hEnorm F ηc (ε := ε') (R := R)
+    rescaled_rankTwo_tests (I := I) g hEnorm F ηc (ε := ε') (R := R)
   have hβp : 0 < β := F.error_pos
   have hβsmall : β ≤ 1 / 1000 := hβ.trans (min_le_right _ _)
   let ν : ℝ := 804 * β
@@ -218,11 +224,12 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
   let original := F.toFun
   let Fc := F.recenterRescale q (by norm_num : (0 : ℝ) < (201 : ℝ)⁻¹)
     hbudget hνone hdomain
-  let e := circleProductRescale_LC87 (Y := Y) (201 : ℝ)⁻¹ (by norm_num)
+  let e := DifferentialGeometry.Geometry.Metric.Scaling.rescaleProdIsometryEquiv (E := ℝ²) (Y := Y) (201 : ℝ)⁻¹ (by norm_num)
   have hbase : e (F.toFun q) = WithLp.toLp 2 ((0 : ℝ²), a) := by
     rw [F.basepoint]
-    change WithLp.toLp 2 ((201 : ℝ)⁻¹ • (0 : ℝ²), a) = _
-    rw [smul_zero]
+    dsimp only [e]
+    rw [DifferentialGeometry.Geometry.Metric.Scaling.rescaleProdIsometryEquiv_apply]
+    simp
   let F' := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ² × Y))
     (WithLp 2 (ℝ² × Y)) (m.rescale (201 : ℝ)⁻¹ (by norm_num))
     ((inferInstance : MetricSpace (WithLp 2 (ℝ² × Y))).rescale (201 : ℝ)⁻¹ (by norm_num))
@@ -236,14 +243,17 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
   let : CompleteSpace M := (m.rescale_completeSpace_iff (201 : ℝ)⁻¹ (by norm_num)).mpr
     instComplete
   let := radialScaledBundle g (201 : ℝ)⁻¹ (by norm_num)
-  let := radialScaledContinuous g (201 : ℝ)⁻¹ (by norm_num)
+  let  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((201 : ℝ)⁻¹ ^ 2) (pow_pos (by norm_num) 2) g).toContinuousRiemannianMetric)
   let := radialScaledManifold (m := m) g hmetric (201 : ℝ)⁻¹ (by norm_num)
   let gc := scaleMetric ((201 : ℝ)⁻¹ ^ 2) (by positivity) g
   have hn : IsMetricNorm gc := isMetricNorm_of_riemannianBundle gc
   let : MetricSpace Y := mY.rescale (201 : ℝ)⁻¹ (by norm_num)
   have hF' (x : M) : F'.toFun x =
-      WithLp.toLp 2 ((201 : ℝ)⁻¹ • (original x).fst, (original x).snd) := rfl
-  have hscaled : ∀ y ∈ ball q ν⁻¹, SectionalBoundedBelowAt gc y (-ν ^ 2) := by
+      WithLp.toLp 2 ((201 : ℝ)⁻¹ • (original x).fst, (original x).snd) := by
+    simp only [F', KleinerLottApprox.mapTargetIsometryAt_apply, e,
+      DifferentialGeometry.Geometry.Metric.Scaling.rescaleProdIsometryEquiv_apply]
+    rfl
+  have hscaled : ∀ y ∈ ball q ν⁻¹, Comparison.SectionalBoundedBelowAt gc y (-ν ^ 2) := by
     intro y hy
     have hball : y ∈ @ball M m.toPseudoMetricSpace q β⁻¹ := by
       change (201 : ℝ)⁻¹ * @dist M m.toDist y q < ν⁻¹ at hy
@@ -251,8 +261,8 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
       rw [he] at hy
       change @dist M m.toDist y q < β⁻¹
       linarith [inv_pos.mpr hβp]
-    apply (sectionalBoundedBelowAt_scaleMetric_iff (by positivity)).mpr
-    apply SectionalBoundedBelowAt.mono (hsec y hball)
+    apply (Comparison.SectionalBoundedBelowAt.scaleMetric_iff (by positivity)).mpr
+    apply Comparison.SectionalBoundedBelowAt.mono (hsec y hball)
     dsimp [ν]
     nlinarith [sq_nonneg β]
   obtain ⟨ηc, hc, hzero, hrank, hlip, hclose, himage, hcover, htests⟩ :=
@@ -265,11 +275,11 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
   have hsm : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (@ball M m.toPseudoMetricSpace q 200) :=
     ((show ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun x : M => (201 : ℝ)) (ball q 3)
       from contMDiffOn_const).smul hc).mono (fun x hx =>
-      ball_subset_ball (by norm_num) (h200 x hx))
+      _root_.Metric.ball_subset_ball (by norm_num) (h200 x hx))
   have hder (x : M) (hx : x ∈ @ball M m.toPseudoMetricSpace q 200) :
       mvfderiv (I := I) η x = (201 : ℝ) • mvfderiv (I := I) ηc x := by
-    have hmd := (hc x (ball_subset_ball (by norm_num) (h200 x hx))).contMDiffAt
-      (isOpen_ball.mem_nhds (ball_subset_ball (by norm_num) (h200 x hx)))
+    have hmd := (hc x (_root_.Metric.ball_subset_ball (by norm_num) (h200 x hx))).contMDiffAt
+      (isOpen_ball.mem_nhds (_root_.Metric.ball_subset_ball (by norm_num) (h200 x hx)))
       |>.mdifferentiableAt (by simp)
     simpa [η, mvfderiv_const] using
       (mvfderiv_fun_smul (I := I) (a := fun x : M => (201 : ℝ)) mdifferentiableAt_const hmd)
@@ -321,14 +331,18 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
       change @dist M m.toDist z q < 201 * (ε⁻¹ + 3)
       change @dist M m.toDist z q < 201 * 10000 at hz
       linarith
-    exact (htransport ηc ε (ε⁻¹ + 3) htests hder x hx z hz' hxz w hw hgeo).trans_le hγε
+    refine (htransport ηc ε (ε⁻¹ + 3) ?_ hder x hx z hz' hxz w hw hgeo).trans_le hγε
+    dsimp only
+    intro x hx z hz hxz w hw hgeo
+    have h := htests x hx z hz hxz w hw hgeo
+    have hz' : (F'.toFun z).fst = (201 : ℝ)⁻¹ • (original z).fst := by
+      simp only [hF']
+      rfl
+    have hx' : (F'.toFun x).fst = (201 : ℝ)⁻¹ • (original x).fst := by
+      simp only [hF']
+      rfl
+    rwa [hz', hx'] at h
 
-/-- **A circle chart with its original tests (X77 level).** The constants of X77
-(`exists_early_simultaneous_circle_packet_parameters`): `a₂` before `γ`, `β₀` from `γ`. For a
-normalized point with an actual Kleiner–Lott map to a two-dimensional nonnegative length space and
-an actual `(2, β)`-splitting `F` (with `sec ≥ -β²` on `B(q, β⁻¹)`) there is an LC83 circle chart
-centred at `q` whose coordinate is `(1 + γ)`-Lipschitz on `B(q, 200)`, within `γ` of `F₁`, at most
-`8` on `B(q, 2)`, and satisfies the original long derivative tests against the SAME `F`. -/
 theorem exists_circleChart_with_tests :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ (γ : ℝ), 0 < γ → γ < 1 / 10 →
       ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -345,10 +359,10 @@ theorem exists_circleChart_with_tests :
       (∀ x y : C, ∀ e : ℝ, 0 < e →
         ∃ ξ : unitInterval → C, Continuous ξ ∧ ξ 0 = x ∧ ξ 1 = y ∧
           eVariationOn ξ univ < ENNReal.ofReal (dist x y + e)) →
-      dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) →
+      dimH (univ : Set C) ≤ 2 → Comparison.fourPointComparison 0 (univ : Set C) →
       ∀ {σ β : ℝ}, σ ≤ a₂ → β ≤ β₀ → KleinerLottApprox q c σ →
       ∀ F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β,
-      (∀ y ∈ ball q β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) →
+      (∀ y ∈ ball q β⁻¹, Comparison.SectionalBoundedBelowAt g y (-β ^ 2)) →
       ∃ ch : CircleChart I M, ch.center = q ∧ (∀ x ∈ ball q 2, ‖ch.coord x‖ ≤ 8) ∧
         LipschitzOnWith (Real.toNNReal (1 + γ)) ch.coord (ball q 200) ∧
         (∀ x ∈ ball q 200, ‖ch.coord x - (F.toFun x).fst‖ < γ) ∧
@@ -358,7 +372,8 @@ theorem exists_circleChart_with_tests :
           ‖mvfderiv (I := I) ch.coord x w -
             (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst)‖ < γ := by
   obtain ⟨a₀, ha₀, ha₀small, hres⟩ :=
-    exists_simultaneous_circle_residual_threshold.{u, v, w}
+    exists_tested_residual_parameter_of_nonnegative_models.{u, v, w} (n := 2) (by norm_num) 201 1
+      zero_lt_one
   refine ⟨min a₀ (1 / 4), lt_min ha₀ (by norm_num), ?_⟩
   intro γ hγ hγone
   obtain ⟨β₀, hβ₀, hsmall, hcoordinates⟩ :=
@@ -383,9 +398,9 @@ theorem exists_circleChart_with_tests :
     rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ (by linarith)]
     push_cast
     linarith
-  obtain ⟨h102, h2⟩ := circlePacket_enclosures F hβsmall hres' hclose'
+  obtain ⟨h102, h2⟩ := circleFiberBundle_enclosures F hβsmall hres' hclose'
   obtain ⟨-, -, hprop, hsurj, hfib, htriv⟩ :=
-    circleFiber_local_model g hEnorm hη hrank hlip2 hq h102 h2
+    diskPreimageMap_local_model g hEnorm hη hrank hlip2 hq h102 h2
   refine ⟨{ center := q
             coord := η
             contMDiffOn_coord := hη

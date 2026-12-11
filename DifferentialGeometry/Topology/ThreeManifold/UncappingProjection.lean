@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.UncappingReparametrization
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.UncappingReparametrization
+
+@[expose] public section
 
 set_option autoImplicit false
 

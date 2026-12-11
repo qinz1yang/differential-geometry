@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarOrder
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -45,22 +49,20 @@ theorem upperAxis_connected {a : ℝ} (c : AxialInterval a) :
   rw [← hrange]
   exact isConnected_range hf
 
-
 theorem isConnected_lowerHalfImage
     {N : Type*} [TopologicalSpace N] {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (hΦ : Continuous Φ)
     (c : AxialInterval a) :
     IsConnected (lowerHalfImage Φ c) :=
-  (isConnected_sphereTwo.prod (lowerAxis_connected c)).image Φ
+  (isConnected_univ.prod (lowerAxis_connected c)).image Φ
     hΦ.continuousOn
-
 
 theorem isConnected_upperHalfImage
     {N : Type*} [TopologicalSpace N] {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (hΦ : Continuous Φ)
     (c : AxialInterval a) :
     IsConnected (upperHalfImage Φ c) :=
-  (isConnected_sphereTwo.prod (upperAxis_connected c)).image Φ
+  (isConnected_univ.prod (upperAxis_connected c)).image Φ
     hΦ.continuousOn
 
 theorem bicollar_halves_opposite_at
@@ -103,11 +105,11 @@ theorem bicollar_halves_opposite_at
         Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
           Module.finrank ℝ EuclideanThree := by
       norm_num [Module.finrank_prod, Module.finrank_fin_fun, EuclideanThree]
-    exact Manifold.isOpen_range_of_isSmoothEmbedding
+    exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
       (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
       (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ
   have hsliceNonempty : (sliceImage Φ c).Nonempty := by
-    obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty
+    obtain ⟨p, hp⟩ := (isConnected_univ : IsConnected (Set.univ : Set SphereTwo)).nonempty
     exact ⟨Φ (p, c), ⟨(p, c), ⟨hp, rfl⟩, rfl⟩⟩
   have hsliceRange : sliceImage Φ c ⊆ Set.range Φ := by
     rintro y ⟨p, -, rfl⟩
@@ -132,29 +134,12 @@ structure IsAxiallyOrientedAtZero
   upper_subset_end :
     upperHalfImage Φ (axialZero ha) ⊆ (d (axialZero ha)).endSide
 
-private theorem axialIcc_isCompact_orientation {a : ℝ}
-    (s t : AxialInterval a) :
-    IsCompact (Icc s t : Set (AxialInterval a)) := by
-  let f : Icc (s : ℝ) (t : ℝ) → AxialInterval a := fun r =>
-    ⟨r.1, lt_of_lt_of_le s.2.1 r.2.1,
-      lt_of_le_of_lt r.2.2 t.2.2⟩
-  have hf : Continuous f := by fun_prop
-  have hrange : Set.range f = Icc s t := by
-    ext r
-    constructor
-    · rintro ⟨q, rfl⟩
-      exact q.2
-    · intro hr
-      exact ⟨⟨r.1, hr⟩, Subtype.ext rfl⟩
-  rw [← hrange]
-  exact isCompact_range hf
-
 private theorem closedSlabImage_isCompact
     {N : Type*} [TopologicalSpace N] {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (hΦ : Continuous Φ)
     (s t : AxialInterval a) :
     IsCompact (closedSlabImage Φ s t) := by
-  exact (isCompact_univ.prod (axialIcc_isCompact_orientation s t)).image hΦ
+  exact (isCompact_univ.prod (IsAxiallyOriented.axialIcc_isCompact s t)).image hΦ
 
 private theorem lowerHalf_disjoint_slice
     {N : Type*} {a : ℝ} {Φ : SphereTwo × AxialInterval a → N}
@@ -203,7 +188,7 @@ private theorem positive_slice_oriented
         Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
           Module.finrank ℝ EuclideanThree := by
       norm_num [Module.finrank_prod, Module.finrank_fin_fun, EuclideanThree]
-    exact Manifold.isOpen_range_of_isSmoothEmbedding
+    exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
       (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
       (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ
   let hΦopen : IsOpenEmbedding Φ := ⟨hΦ.isEmbedding, hopenRange⟩
@@ -211,10 +196,10 @@ private theorem positive_slice_oriented
     exact (d z).isOpen_compactSide.union
       (hΦopen.isOpenMap _ (isOpen_univ.prod isOpen_Iio))
   have hlowerConn : IsConnected (lowerHalfImage Φ c) :=
-    (isConnected_sphereTwo.prod (lowerAxis_connected c)).image Φ
+    (isConnected_univ.prod (lowerAxis_connected c)).image Φ
       hΦ.contMDiff.continuous.continuousOn
   have hinter : ((d z).compactSide ∩ lowerHalfImage Φ c).Nonempty := by
-    obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty
+    obtain ⟨p, hp⟩ := (isConnected_univ : IsConnected (Set.univ : Set SphereTwo)).nonempty
     let r : AxialInterval a :=
       ⟨-a / 2, by linarith, by linarith⟩
     have hrz : r < z := by
@@ -313,7 +298,7 @@ private theorem negative_slice_oriented
         Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
           Module.finrank ℝ EuclideanThree := by
       norm_num [Module.finrank_prod, Module.finrank_fin_fun, EuclideanThree]
-    exact Manifold.isOpen_range_of_isSmoothEmbedding
+    exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
       (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
       (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ
   let hΦopen : IsOpenEmbedding Φ := ⟨hΦ.isEmbedding, hopenRange⟩
@@ -321,10 +306,10 @@ private theorem negative_slice_oriented
     exact (d z).isOpen_endSide.union
       (hΦopen.isOpenMap _ (isOpen_univ.prod isOpen_Ioi))
   have hupperConn : IsConnected (upperHalfImage Φ c) :=
-    (isConnected_sphereTwo.prod (upperAxis_connected c)).image Φ
+    (isConnected_univ.prod (upperAxis_connected c)).image Φ
       hΦ.contMDiff.continuous.continuousOn
   have hinter : ((d z).endSide ∩ upperHalfImage Φ c).Nonempty := by
-    obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty
+    obtain ⟨p, hp⟩ := (isConnected_univ : IsConnected (Set.univ : Set SphereTwo)).nonempty
     let r : AxialInterval a :=
       ⟨a / 2, by linarith, by linarith⟩
     have hzr : z < r := by
@@ -449,7 +434,7 @@ theorem bicollar_order_of_atZero
               Module.finrank ℝ EuclideanThree := by
           norm_num [Module.finrank_prod, Module.finrank_fin_fun,
             EuclideanThree]
-        exact Manifold.isOpen_range_of_isSmoothEmbedding
+        exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
           (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
           (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ⟩ hst,
     o.compl_closedSlab_eq_union_and_disjoint
@@ -459,7 +444,7 @@ theorem bicollar_order_of_atZero
               Module.finrank ℝ EuclideanThree := by
           norm_num [Module.finrank_prod, Module.finrank_fin_fun,
             EuclideanThree]
-        exact Manifold.isOpen_range_of_isSmoothEmbedding
+        exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
           (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
           (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ⟩ hst,
     o.compactClosure_ssubset_later_compact hst,

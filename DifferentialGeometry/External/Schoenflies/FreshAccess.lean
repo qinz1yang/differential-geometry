@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Accessible
-import DifferentialGeometry.External.Schoenflies.AccessibleJoin
-import DifferentialGeometry.External.Schoenflies.SkeletonAccess
+module
+
+public import DifferentialGeometry.External.Schoenflies.Accessible
+public import DifferentialGeometry.External.Schoenflies.AccessibleJoin
+public import DifferentialGeometry.External.Schoenflies.SkeletonAccess
+
+@[expose] public section
 
 /-!
 # Access from a fresh anchor, for `thm:finite-transfer`(b)

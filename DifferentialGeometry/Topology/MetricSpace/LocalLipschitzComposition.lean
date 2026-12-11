@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalLipschitzVariation
-import Mathlib.Topology.EMetricSpace.Lipschitz
+module
+
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzVariation
+
+public section
 
 set_option autoImplicit false
 open Set

@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
 open scoped Pointwise ENNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem hausdorffEDist_smul₀
     {𝕜 E : Type*} [NormedDivisionRing 𝕜] [SeminormedAddCommGroup E]
@@ -35,7 +39,7 @@ theorem hausdorffEDist_rescaled_image
     hausdorffEDist_image htrans]
   have hc : (‖r⁻¹‖₊ : ℝ≥0∞) = ENNReal.ofReal r⁻¹ := by
     rw [← ENNReal.ofReal_coe_nnreal]
-    simp only [coe_nnnorm, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr)]
+    simp only [coe_nnNorm, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr)]
   rw [hc]
 
 theorem hausdorffEDist_rescaled_ball
@@ -65,4 +69,4 @@ theorem hausdorffEDist_rescaled_closedBall
   rw [← image_inter_preimage, ← image_inter_preimage, hpre]
   exact hausdorffEDist_rescaled_image o hr _ _
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+
+public section
 
 noncomputable section
 

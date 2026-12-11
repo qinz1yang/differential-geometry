@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Support
-import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
-import DifferentialGeometry.Topology.Homology.Local.ChartTransport
-import DifferentialGeometry.Topology.Homology.Local.PointRestriction
-import DifferentialGeometry.Topology.Homology.Local.Injectivity
-import DifferentialGeometry.Topology.Homology.Spheres.SphereHomology
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Injectivity
+public import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
+
+public section
 
 open CategoryTheory Limits
 open scoped ContinuousMap
@@ -12,7 +12,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Local
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -27,7 +27,7 @@ lemma relπ_eq_zero_of_mem_range_inclMap {X : TopCat.{u}} {K B : Set X} (hKB : K
   rfl
 
 lemma relπ_comp_relativeHomologyMap_id {X : TopCat.{u}} {A B : Set X} (h : A ⊆ B) (n : ℕ) :
-    relπ R X A n ≫ relativeHomologyMap R (𝟙 X) (id_mapsTo h) n = relπ R X B n := by
+    relπ R X A n ≫ relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right h)) n = relπ R X B n := by
   rw [relπ_natural, singularHomologyMap_id, Category.id_comp]
 
 theorem eq_zero_of_relπ_eq_zero_of_isOpen {X : TopCat.{u}} {P Q : Set X} (hP : IsOpen P)
@@ -38,7 +38,7 @@ theorem eq_zero_of_relπ_eq_zero_of_isOpen {X : TopCat.{u}} {P Q : Set X} (hP : 
     have := isIso_relπ_empty R X n
     infer_instance
   have ha : relπ R X (P ∩ Q) n c = 0 := by
-    refine relMV_injective R hP hQ n h _ ?_ ?_
+    refine MayerVietoris.relMV_injective R hP hQ n h _ ?_ ?_
     · rw [← ModuleCat.comp_apply, relπ_comp_relativeHomologyMap_id R Set.inter_subset_left n, hcP]
     · rw [← ModuleCat.comp_apply, relπ_comp_relativeHomologyMap_id R Set.inter_subset_right n, hcQ]
   exact ((ModuleCat.mono_iff_injective (relπ R X (P ∩ Q) n)).1 hmono)
@@ -108,13 +108,13 @@ theorem pathConnectedSpace_of_homotopyEquiv_target {X Y : Type*} [TopologicalSpa
 theorem compactSpace_of_homotopyEquiv_sphere_of_one_le {n : ℕ} (hn : 1 ≤ n) {M : Type u}
     [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
     (e : M ≃ₕ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) : CompactSpace M := by
-  have : PathConnectedSpace (unitSphere n) := Sphere.pathConnectedSpace_of_one_le hn
+  have : PathConnectedSpace (Spheres.unitSphere n) := Spheres.pathConnectedSpace_of_one_le hn
   have : PathConnectedSpace M := pathConnectedSpace_of_homotopyEquiv_target e
   have : ConnectedSpace M := inferInstance
   by_contra hM
   exact not_isZero_integerCoefficients ((isZero_singularHomology_of_not_compactSpace integerCoefficients hn hM).of_iso
-    (Sphere.singularHomologyTopIsoOfHomotopyEquivSphere integerCoefficients e (by omega)).symm)
+    (Spheres.singularHomologyTopIsoOfHomotopyEquivSphere integerCoefficients e (by omega)).symm)
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Local
 
 end

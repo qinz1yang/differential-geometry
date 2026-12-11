@@ -1,13 +1,17 @@
-import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
-import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
-import DifferentialGeometry.Topology.Manifold.StereographicChart
+module
 
-/-! # Compact domains with a Jordan frontier -/
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+public import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open Set Metric Function
+open scoped EuclideanSpace
 
 noncomputable section
 
@@ -60,7 +64,7 @@ private theorem compact_eq_closure_inside {D C : Set Schoenflies.Plane}
   rw [closure_eq_self_union_frontier, hC.frontier_inside,
     ← hi, ← hfr, ← closure_eq_interior_union_frontier, hD.isClosed.closure_eq]
 
-theorem exists_disk_of_jordan_frontier_plane {D : Set Schoenflies.Plane}
+theorem exists_disk_of_jordan_frontier_plane_core {D : Set Schoenflies.Plane}
     (hD : IsCompact D) (hint : (interior D).Nonempty)
     {c : Circle → Schoenflies.Plane} (hc : Continuous c) (hinj : Injective c)
     (hfr : frontier D = range c) :
@@ -128,7 +132,7 @@ theorem exists_disk_of_jordan_frontier_openEmbedding
       (hf.isOpenMap _ isOpen_interior) (mem_image_of_mem f hx)
   have hcurve : frontier (f '' D) = range (f ∘ c) := by
     rw [hfront, hfr, range_comp]
-  obtain ⟨e, he, her, heb⟩ := exists_disk_of_jordan_frontier_plane hk hint'
+  obtain ⟨e, he, her, heb⟩ := exists_disk_of_jordan_frontier_plane_core hk hint'
     (hf.continuous.comp hc) (hf.injective.comp hinj) hcurve
   have hpreim : ∀ z, ∃ y ∈ D, f y = e z := by
     intro z
@@ -200,9 +204,6 @@ theorem exists_disk_of_jordan_frontier_openChart
     rw [image_comp, hab, ← range_comp]
     rfl
 
-private instance sphereThreeFinrank :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
 theorem exists_disk_of_jordan_frontier_sphereTwo {D : Set SphereTwo}
     (hD : IsCompact D) (hint : (interior D).Nonempty)
     {c : Circle → SphereTwo} (hc : Continuous c) (hinj : Injective c)
@@ -219,7 +220,7 @@ theorem exists_disk_of_jordan_frontier_sphereTwo {D : Set SphereTwo}
   rw [stereographic'_source]
   exact fun h => hx (h ▸ hy)
 
-private def circlePlaneSphere : Circle ≃ₜ sphere (0 : Schoenflies.Plane) 1 :=
+def circlePlaneSphere : Circle ≃ₜ sphere (0 : Schoenflies.Plane) 1 :=
   Complex.orthonormalBasisOneI.repr.toHomeomorph.subtype (fun z => by
     change z ∈ sphere (0 : ℂ) 1 ↔ Complex.orthonormalBasisOneI.repr z ∈ sphere 0 1
     rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm,
@@ -248,8 +249,7 @@ private def cylinderPolarSource : Circle × ℝ ≃ₜ
 def cylinderPlaneEmbedding (p : Circle × ℝ) : Schoenflies.Plane :=
   Real.exp p.2 • (circlePlaneSphere p.1 : Schoenflies.Plane)
 
-private instance planeFinrank : Fact (Module.finrank ℝ Schoenflies.Plane = 1 + 1) :=
-  ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem cylinderPlaneEmbedding_isOpenEmbedding :
     Topology.IsOpenEmbedding cylinderPlaneEmbedding := by

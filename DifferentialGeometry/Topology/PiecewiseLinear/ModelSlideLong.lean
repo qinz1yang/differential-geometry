@@ -3,9 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlide
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlide
+public import DifferentialGeometry.Topology.Homeomorph.Conjugate
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
+
+@[expose] public section
 
 open Set
+open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -83,20 +91,6 @@ theorem slideAmountLong_le_add {d R : ℝ} {p q : ℝ × ℝ × ℝ} (hyz : p.2 
   refine max_le (by linarith [slideAmountLong_nonneg d R p]) ?_
   linarith
 
-theorem injective_slideMapLong {d R : ℝ} : Function.Injective (slideMapLong d R) := by
-  intro p q hpq
-  have h2 : p.2 = q.2 := by
-    have h := congrArg Prod.snd hpq
-    exact h
-  have h1 : p.1 - slideAmountLong d R p = q.1 - slideAmountLong d R q := congrArg Prod.fst hpq
-  have hx : p.1 = q.1 := by
-    rcases le_total p.1 q.1 with h | h
-    · have hle := slideAmountLong_le_add (d := d) (R := R) h2 h
-      linarith
-    · have hle := slideAmountLong_le_add (d := d) (R := R) h2.symm h
-      linarith
-  exact Prod.ext hx h2
-
 theorem isPiecewiseAffineOn_slideMapLong {d R : ℝ} :
     IsPiecewiseAffineOn (slideMapLong d R) univ := by
   have hid : IsPiecewiseAffineOn (id : ℝ × ℝ × ℝ → ℝ × ℝ × ℝ) univ :=
@@ -136,30 +130,46 @@ theorem continuous_slideMapLong {d R : ℝ} : Continuous (slideMapLong d R) := b
   rw [← continuousOn_univ]
   exact isPiecewiseAffineOn_slideMapLong.continuousOn
 
-theorem surjective_slideMapLong {d R : ℝ} (hR : 0 ≤ R) :
-    Function.Surjective (slideMapLong d R) := by
-  intro w
-  have hcont : Continuous fun x : ℝ => (slideMapLong d R (x, w.2.1, w.2.2)).1 :=
-    continuous_fst.comp (continuous_slideMapLong.comp (by fun_prop))
-  rcases le_or_gt |w.1| R with hle | hgt
-  · have h3 : (slideMapLong d R ((R : ℝ), w.2.1, w.2.2)).1 = R := by
-      rw [slideMapLong_eq_self_of_taper (p := ((R : ℝ), w.2.1, w.2.2))
-        (by simp [abs_of_nonneg hR])]
-    have hm3 : (slideMapLong d R ((-R : ℝ), w.2.1, w.2.2)).1 = -R := by
-      rw [slideMapLong_eq_self_of_taper (p := ((-R : ℝ), w.2.1, w.2.2))
-        (by simp [abs_of_nonneg hR])]
-    have hmem : w.1 ∈ Icc ((slideMapLong d R ((-R : ℝ), w.2.1, w.2.2)).1)
-        ((slideMapLong d R ((R : ℝ), w.2.1, w.2.2)).1) := by
-      rw [h3, hm3]
-      exact abs_le.mp hle
-    obtain ⟨x, -, hgx⟩ :=
-      intermediate_value_Icc (by linarith : (-R : ℝ) ≤ R) hcont.continuousOn hmem
-    exact ⟨(x, w.2.1, w.2.2), Prod.ext hgx rfl⟩
-  · refine ⟨(w.1, w.2.1, w.2.2), ?_⟩
-    rw [slideMapLong_eq_self_of_taper (p := (w.1, w.2.1, w.2.2)) (by simpa using hgt.le)]
+theorem injective_slideMapLong {d R : ℝ} : Function.Injective (slideMapLong d R) := by
+  have ha : Continuous (slideAmountLong d R) := by
+    have hcont : Continuous fun p : ℝ × ℝ × ℝ => p.1 - (slideMapLong d R p).1 :=
+      continuous_fst.sub (continuous_fst.comp continuous_slideMapLong)
+    refine hcont.congr fun p => ?_
+    simp only [slideMapLong]
+    ring
+  have hzero : ∀ x y, |R| ≤ |x| → slideAmountLong d R (x, y) = 0 := by
+    intro x y hx
+    exact slideAmountLong_eq_zero_of_taper (d := d) (R := R) (p := (x, y))
+      (le_trans (le_abs_self R) hx)
+  have hslope : ∀ p q y, p ≤ q →
+      slideAmountLong d R (q, y) ≤ slideAmountLong d R (p, y) + (q - p) / 2 := by
+    intro p q y hpq
+    exact slideAmountLong_le_add rfl hpq
+  exact (bijective_shear_of_compactSupport_lipschitz (X := ℝ × ℝ)
+    (slideAmountLong d R) |R| (abs_nonneg R) ha hzero hslope).1
 
-theorem bijective_slideMapLong {d R : ℝ} (hR : 0 ≤ R) : Function.Bijective (slideMapLong d R) :=
-  ⟨injective_slideMapLong, surjective_slideMapLong hR⟩
+theorem bijective_slideMapLong {d R : ℝ} (hR : 0 ≤ R) : Function.Bijective (slideMapLong d R) := by
+  have ha : Continuous (slideAmountLong d R) := by
+    have hcont : Continuous fun p : ℝ × ℝ × ℝ => p.1 - (slideMapLong d R p).1 :=
+      continuous_fst.sub (continuous_fst.comp continuous_slideMapLong)
+    refine hcont.congr fun p => ?_
+    simp only [slideMapLong]
+    ring
+  have hzero : ∀ x y, R ≤ |x| → slideAmountLong d R (x, y) = 0 := by
+    intro x y hx
+    exact slideAmountLong_eq_zero_of_taper hx
+  have hslope : ∀ p q y, p ≤ q →
+      slideAmountLong d R (q, y) ≤ slideAmountLong d R (p, y) + (q - p) / 2 := by
+    intro p q y hpq
+    exact slideAmountLong_le_add rfl hpq
+  have h := bijective_shear_of_compactSupport_lipschitz (X := ℝ × ℝ)
+    (slideAmountLong d R) R hR ha hzero hslope
+  change Function.Bijective (fun p : ℝ × ℝ × ℝ => (p.1 - slideAmountLong d R p, p.2))
+  exact h
+
+theorem surjective_slideMapLong {d R : ℝ} (hR : 0 ≤ R) :
+    Function.Surjective (slideMapLong d R) :=
+  (bijective_slideMapLong hR).2
 
 theorem slideMapLong_snd (d R : ℝ) (p : ℝ × ℝ × ℝ) : (slideMapLong d R p).2 = p.2 := rfl
 
@@ -257,3 +267,71 @@ theorem disjoint_slideMapLong_image_slideBandA {d R a b c : ℝ} (hd : 0 ≤ d)
   linarith
 
 end DifferentialGeometry.Topology.PiecewiseLinear
+
+section ChartSlideLong
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {M : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M] [FiniteDimensional ℝ M]
+
+theorem isPiecewiseAffineOn_chartSlideLong {d R : ℝ} (hd : 0 ≤ d)
+    (e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ))
+    (he : IsPiecewiseAffineOn e e.source) (hei : IsPiecewiseAffineOn e.symm e.target)
+    (hsub : slideSupportLong R ⊆ e.target) :
+    IsPiecewiseAffineOn (e.conjugateMap (slideMapLong d R)) univ :=
+  isPiecewiseAffineOn_conjugateMap e he hei
+    (isPiecewiseAffineOn_slideMapLong.mono e.open_target (subset_univ _))
+    (mapsTo_slideMapLong_of_subset hd hsub) (isCompact_slideSupportLong R) hsub
+    (eqOn_slideMapLong_id_compl hd)
+
+omit [NormedSpace ℝ M] [FiniteDimensional ℝ M] in
+theorem injective_chartSlideLong {d R : ℝ} (hd : 0 ≤ d)
+    (e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)) (hsub : slideSupportLong R ⊆ e.target) :
+    Function.Injective (e.conjugateMap (slideMapLong d R)) := by
+  have hmaps := mapsTo_slideMapLong_of_subset (d := d) hd hsub
+  intro x y hxy
+  by_cases hx : x ∈ e.source
+  · by_cases hy : y ∈ e.source
+    · rw [e.conjugateMap_of_mem _ hx, e.conjugateMap_of_mem _ hy] at hxy
+      have h1 : slideMapLong d R (e x) ∈ e.target := hmaps (e.map_source hx)
+      have h2 : slideMapLong d R (e y) ∈ e.target := hmaps (e.map_source hy)
+      have hslide : slideMapLong d R (e x) = slideMapLong d R (e y) := by
+        have := congrArg e hxy
+        rwa [e.right_inv h1, e.right_inv h2] at this
+      have hex : e x = e y := injective_slideMapLong hslide
+      have := congrArg e.symm hex
+      rwa [e.left_inv hx, e.left_inv hy] at this
+    · rw [e.conjugateMap_of_mem _ hx, e.conjugateMap_of_notMem _ hy] at hxy
+      exact absurd (hxy ▸ e.map_target (hmaps (e.map_source hx))) hy
+  · by_cases hy : y ∈ e.source
+    · rw [e.conjugateMap_of_notMem _ hx, e.conjugateMap_of_mem _ hy] at hxy
+      exact absurd (hxy.symm ▸ e.map_target (hmaps (e.map_source hy))) hx
+    · rwa [e.conjugateMap_of_notMem _ hx, e.conjugateMap_of_notMem _ hy] at hxy
+
+omit [NormedSpace ℝ M] [FiniteDimensional ℝ M] in
+theorem disjoint_chartSlideLong_image {d R a b c : ℝ} (hd : 0 ≤ d) (hR : c + 2 * d ≤ R)
+    (hca : c - d < a) (e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ))
+    (hsub : slideSupportLong R ⊆ e.target) (hA : slideBandA c ⊆ e.target)
+    (hQ : slideBandQ a b ⊆ e.target) :
+    Disjoint (e.conjugateMap (slideMapLong d R) '' (e.symm '' slideBandA c))
+      (e.symm '' slideBandQ a b) := by
+  have hmaps := mapsTo_slideMapLong_of_subset (d := d) hd hsub
+  rw [Set.disjoint_left]
+  rintro w ⟨u, ⟨p, hp, rfl⟩, rfl⟩ ⟨q, hq, hqe⟩
+  have hps : e.symm p ∈ e.source := e.map_target (hA hp)
+  have hval : e.conjugateMap (slideMapLong d R) (e.symm p) = e.symm (slideMapLong d R p) := by
+    rw [e.conjugateMap_of_mem _ hps, e.right_inv (hA hp)]
+  rw [hval] at hqe
+  have h1 : slideMapLong d R p ∈ e.target := hmaps (hA hp)
+  have hpq : slideMapLong d R p = q := by
+    have hcong := congrArg e hqe
+    rw [e.right_inv h1, e.right_inv (hQ hq)] at hcong
+    exact hcong.symm
+  exact Set.disjoint_left.mp (disjoint_slideMapLong_image_slideBandA (b := b) hd hR hca)
+    ⟨p, hp, rfl⟩ (hpq ▸ hq)
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end ChartSlideLong

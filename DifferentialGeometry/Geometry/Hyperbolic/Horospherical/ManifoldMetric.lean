@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
-import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.MetricAlgebra
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.MetricAlgebra
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,9 +23,9 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "V₃" => Fin 3 → ℝ
 local notation "V₄" => Fin 4 → ℝ
 
-private def timeProjection : V₄ →L[ℝ] ℝ := ContinuousLinearMap.proj 0
+def timeProjection : V₄ →L[ℝ] ℝ := ContinuousLinearMap.proj 0
 
-private def spaceProjection : V₄ →L[ℝ] E₃ :=
+def spaceProjection : V₄ →L[ℝ] E₃ :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi
       ![ContinuousLinearMap.proj 1, ContinuousLinearMap.proj 2,
@@ -46,25 +50,8 @@ private theorem lorentzPair_projections (a b : V₄) :
   unfold lorentzPair
   ring
 
-private theorem metric_inner_time_space (p : Hyperboloid E₃)
-    (v w : TangentSpace 𝓘(ℝ, E₃) p) :
-    Hyperboloid.riemannianMetric.inner p v w =
-      -(mvfderiv 𝓘(ℝ, E₃) Hyperboloid.time p v *
-        mvfderiv 𝓘(ℝ, E₃) Hyperboloid.time p w) +
-      inner ℝ (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p v)
-        (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p w) := by
-  have ht (u : TangentSpace 𝓘(ℝ, E₃) p) :
-      mvfderiv 𝓘(ℝ, E₃) Hyperboloid.time p u =
-        inner ℝ p.space
-          (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p u) / p.time :=
-    Hyperboloid.mfderiv_time_apply p u
-  rw [Hyperboloid.riemannianMetric_inner, ht v, ht w, ← p.time_sq]
-  change inner ℝ (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p v)
-      (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p w) -
-    inner ℝ p.space (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p v) *
-      inner ℝ p.space (mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph p w) / p.time^2 = _
-  field_simp [p.time_pos.ne']
-  ring
+private theorem fromTangentSpace_apply_eq {x : E₃} (v : TangentSpace 𝓘(ℝ, E₃) x) :
+    NormedSpace.fromTangentSpace (𝕜 := ℝ) x v = v := rfl
 
 theorem metric_inner_comp (P : V₃ → Hyperboloid E₃) (x u v : V₃)
     (hP : MDifferentiableAt 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) P x) :
@@ -75,30 +62,42 @@ theorem metric_inner_comp (P : V₃ → Hyperboloid E₃) (x u v : V₃)
         fderiv ℝ (Hyperboloid.time ∘ P) x v) +
       inner ℝ (fderiv ℝ (Hyperboloid.spaceDiffeomorph ∘ P) x u)
         (fderiv ℝ (Hyperboloid.spaceDiffeomorph ∘ P) x v) := by
-  have ht := (Hyperboloid.contMDiff_time (E := E₃) (n := ∞)).mdifferentiableAt
-    (x := P x) (by simp)
-  have hs := (Hyperboloid.contMDiff_space (E := E₃) (n := ∞)).mdifferentiableAt
-    (x := P x) (by simp)
-  have htime (z : TangentSpace 𝓘(ℝ, V₃) x) :
-      mvfderiv 𝓘(ℝ, E₃) Hyperboloid.time (P x)
-        (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) P x z) =
-          fderiv ℝ (Hyperboloid.time ∘ P) x z := by
-    exact (mvfderiv_comp_apply x ht hP z).symm.trans
-      (congrArg (fun L : TangentSpace 𝓘(ℝ, V₃) x →L[ℝ] ℝ => L z)
-        (mvfderiv_eq_fderiv (f := Hyperboloid.time ∘ P) (x := x)))
-  have hspace (z : TangentSpace 𝓘(ℝ, V₃) x) :
+  have hspace (z : V₃) :
       mvfderiv 𝓘(ℝ, E₃) Hyperboloid.spaceDiffeomorph (P x)
         (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) P x z) =
           fderiv ℝ (Hyperboloid.spaceDiffeomorph ∘ P) x z := by
-    exact (mvfderiv_comp_apply x hs hP z).symm.trans
+    exact (mvfderiv_comp_apply x
+      ((Hyperboloid.contMDiff_space (E := E₃) (n := ∞)).mdifferentiableAt
+        (x := P x) (by simp)) hP z).symm.trans
       (congrArg (fun L : TangentSpace 𝓘(ℝ, V₃) x →L[ℝ] E₃ => L z)
         (mvfderiv_eq_fderiv (f := Hyperboloid.spaceDiffeomorph ∘ P) (x := x)))
-  exact (metric_inner_time_space (P x)
-    (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) P x u)
-    (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) P x v)).trans
-      (congrArg₂ (fun a b : ℝ => a + b)
-        (congrArg Neg.neg (congrArg₂ (fun a b : ℝ => a * b) (htime u) (htime v)))
-        (congrArg₂ (inner ℝ) (hspace u) (hspace v)))
+  have htime (z : V₃) :
+      mvfderiv 𝓘(ℝ, E₃) Hyperboloid.time (P x)
+        (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) P x z) =
+          fderiv ℝ (Hyperboloid.time ∘ P) x z := by
+    exact (mvfderiv_comp_apply x
+      ((Hyperboloid.contMDiff_time (E := E₃) (n := ∞)).mdifferentiableAt
+        (x := P x) (by simp)) hP z).symm.trans
+      (congrArg (fun L : TangentSpace 𝓘(ℝ, V₃) x →L[ℝ] ℝ => L z)
+        (mvfderiv_eq_fderiv (f := Hyperboloid.time ∘ P) (x := x)))
+  rw [Hyperboloid.riemannianMetric_inner]
+  erw [hspace u, hspace v]
+  have htu : fderiv ℝ (Hyperboloid.time ∘ P) x u =
+      inner ℝ (P x).space (fderiv ℝ (Hyperboloid.spaceDiffeomorph ∘ P) x u) /
+        (P x).time := by
+    erw [← htime u, Hyperboloid.mfderiv_time_apply]
+    congr 1
+    erw [fromTangentSpace_apply_eq, hspace u]
+  have htv : fderiv ℝ (Hyperboloid.time ∘ P) x v =
+      inner ℝ (P x).space (fderiv ℝ (Hyperboloid.spaceDiffeomorph ∘ P) x v) /
+        (P x).time := by
+    erw [← htime v, Hyperboloid.mfderiv_time_apply]
+    congr 1
+    erw [fromTangentSpace_apply_eq, hspace v]
+  have hptime : 1 + ‖(P x).space‖ ^ 2 = (P x).time ^ 2 := (P x).time_sq.symm
+  rw [htu, htv, hptime]
+  field_simp [(P x).time_pos.ne']
+  ring
 
 theorem metric_inner_of_warped_coordinates
     (P : V₃ → Hyperboloid E₃)
@@ -174,7 +173,7 @@ private theorem warpedPoint_time_sq (x : V₃) :
 def model : V₃ → Hyperboloid E₃ :=
   fun x => Hyperboloid.ofSpace (spaceProjection (warpedPoint x))
 
-theorem contMDiff_model : ContMDiff 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) ∞ model :=
+protected theorem contMDiff_model : ContMDiff 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) ∞ model :=
   Hyperboloid.contMDiff_ofSpace.comp
     (spaceProjection.contDiff.comp contDiff_warpedPoint).contMDiff
 
@@ -192,7 +191,7 @@ theorem model_metric (x u v : V₃) :
       (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) model x v) =
       (1 / 4) * (u 0 * v 0 + Real.exp (-x 0) *
         (u 1 * v 1 + u 2 * v 2)) :=
-  metric_inner_of_warped_coordinates model contMDiff_model
+  metric_inner_of_warped_coordinates model Horospherical.contMDiff_model
     (funext model_time) rfl x u v
 
 theorem model_slice_injective (r : ℝ) :

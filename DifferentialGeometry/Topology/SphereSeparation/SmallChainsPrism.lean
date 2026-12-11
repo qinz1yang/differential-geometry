@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.SphereSeparation.SubdivisionPrism
-import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
-import DifferentialGeometry.Topology.SphereSeparation.LocallyNilpotentHomotopy
-import DifferentialGeometry.Topology.SphereSeparation.SubdivisionSmallness
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.SubdivisionPrism
+public import DifferentialGeometry.Topology.SphereSeparation.SubdivisionSmallness
+public import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
+public import DifferentialGeometry.Topology.Homology.Excision
+import all DifferentialGeometry.Topology.SphereSeparation.SubdivisionPrism
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +17,7 @@ open scoped Simplicial
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-private noncomputable abbrev AmbientChains (X : TopCat) :
+noncomputable abbrev AmbientChains (X : TopCat) :
     ChainComplex (ModuleCat ℤ) ℕ :=
   integerSingularChainComplex X
 
@@ -51,7 +56,6 @@ theorem rightToSmallSingularSubcomplex_comp_inclusion
         (smallSingularSubcomplex X V W).ι =
       TopCat.toSSet.map (topologicalSubspaceInclusion W) := by
   exact SSet.Subcomplex.lift_ι _ _
-
 
 noncomputable def smallBarycentricPiece
     (X : TopCat) (V W : Set X) {n : ℕ}
@@ -198,8 +202,6 @@ theorem smallBarycentricSubdivisionChainEndomorphism_comp_inclusion
   intro n
   exact smallBarycentricSubdivisionDegreeMap_comp_inclusion X V W n
 
-
-
 noncomputable def leftToSmallSingularChainMap
     (X : TopCat) (V W : Set X) :
     AmbientChains (TopCat.of V) ⟶ smallSingularChainComplex X V W :=
@@ -246,13 +248,13 @@ theorem rightToSmallSingularChainMap_comp_inclusion
       (TopCat.toSSet.map (topologicalSubspaceInclusion W))
   rw [← Functor.map_comp, rightToSmallSingularSubcomplex_comp_inclusion]
 
-private def SmallSimplexFactorsLeftOf
+def SmallSimplexFactorsLeftOf
     (X : TopCat) (V W : Set X) {n : ℕ}
     (s : (smallSingularSubcomplex X V W : SSet) _⦋n⦌) : Prop :=
   ∃ t : (TopCat.toSSet.obj (TopCat.of V)) _⦋n⦌,
     (TopCat.toSSet.map (topologicalSubspaceInclusion V)).app _ t = s.1
 
-private def SmallSimplexFactorsRightOf
+def SmallSimplexFactorsRightOf
     (X : TopCat) (V W : Set X) {n : ℕ}
     (s : (smallSingularSubcomplex X V W : SSet) _⦋n⦌) : Prop :=
   ∃ t : (TopCat.toSSet.obj (TopCat.of W)) _⦋n⦌,
@@ -415,7 +417,7 @@ theorem smallBarycentricSubdivisionPrismComponent_comp_inclusion
     smallBarycentricSubdivisionPrismGenerator_comp_inclusion]
   rw [← Category.assoc, hι]
 
-private noncomputable def smallBarycentricSubdivisionPrismHomOfRel
+noncomputable def smallBarycentricSubdivisionPrismHomOfRel
     (X : TopCat) (V W : Set X) (i j : ℕ)
     (hji : (ComplexShape.down ℕ).Rel j i) :
     (smallSingularChainComplex X V W).X i ⟶
@@ -540,7 +542,6 @@ theorem smallBarycentricSubdivisionPrismNullMap_comp_inclusion
   exact smallBarycentricSubdivisionPrismHomOfRel_comp_inclusion
     X V W i j hji
 
-
 noncomputable def smallBarycentricSubdivisionDifference
     (X : TopCat) (V W : Set X) :
     smallSingularChainComplex X V W ⟶
@@ -586,8 +587,6 @@ noncomputable def smallBarycentricSubdivisionChainHomotopy
   _root_.Homotopy.equivSubZero.symm
     (smallBarycentricSubdivisionDifferenceNullHomotopy X V W)
 
-
-
 noncomputable def smallChainsCokernelSubdivision
     (X : TopCat) (V W : Set X) :
     cokernel (smallSingularChainInclusion X V W) ⟶
@@ -598,7 +597,6 @@ noncomputable def smallChainsCokernelSubdivision
     (signedBarycentricSubdivisionChainEndomorphism X)
     (smallBarycentricSubdivisionChainEndomorphism_comp_inclusion
       X V W).symm
-
 
 noncomputable def smallChainsCokernelSubdivisionPrismComponent
     (X : TopCat) (V W : Set X) (n : ℕ) :
@@ -670,7 +668,7 @@ theorem smallChainsCokernelProjection_comp_subdivisionPrismComponent
               (smallSingularChainInclusion X V W)).f (n + 1)) _) = _
   rw [← Category.assoc, hπ, cokernel.π_desc]
 
-private noncomputable def smallChainsCokernelSubdivisionPrismHomOfRel
+noncomputable def smallChainsCokernelSubdivisionPrismHomOfRel
     (X : TopCat) (V W : Set X) (i j : ℕ)
     (hji : (ComplexShape.down ℕ).Rel j i) :
     (cokernel (smallSingularChainInclusion X V W)).X i ⟶
@@ -679,14 +677,6 @@ private noncomputable def smallChainsCokernelSubdivisionPrismHomOfRel
   subst j
   exact smallChainsCokernelSubdivisionPrismComponent X V W i
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem smallChainsCokernelSubdivisionPrismHomOfRel_succ
-    (X : TopCat) (V W : Set X) (i : ℕ)
-    (h : (ComplexShape.down ℕ).Rel (i + 1) i) :
-    smallChainsCokernelSubdivisionPrismHomOfRel X V W i (i + 1) h =
-      smallChainsCokernelSubdivisionPrismComponent X V W i := by
-  unfold smallChainsCokernelSubdivisionPrismHomOfRel
-  rfl
 
 noncomputable def smallChainsCokernelSubdivisionPrismNullMap
     (X : TopCat) (V W : Set X) :
@@ -741,7 +731,6 @@ theorem smallChainsCokernelProjection_comp_subdivision
     (smallBarycentricSubdivisionChainEndomorphism_comp_inclusion
       X V W).symm
 
-
 noncomputable def smallChainsCokernelSubdivisionDifference
     (X : TopCat) (V W : Set X) :
     cokernel (smallSingularChainInclusion X V W) ⟶
@@ -786,8 +775,6 @@ noncomputable def smallChainsCokernelSubdivisionHomotopy
   _root_.Homotopy.equivSubZero.symm
     (smallChainsCokernelSubdivisionDifferenceNullHomotopy X V W)
 
-
-
 theorem smallChainsCokernelSubdivision_eventually_zero
     (X : TopCat) {V₀ W₀ V W : Set X}
     (hV₀ : IsOpen V₀) (hW₀ : IsOpen W₀)
@@ -812,22 +799,36 @@ theorem smallChainsCokernelSubdivision_eventually_zero
     _ = (smallChainsCokernelSubdivision X V W).f n 0 := by rw [hx]
     _ = 0 := map_zero _
 
+private theorem smallSingularSubcomplex_eq_smallSingularSimplices_twoSet
+    (X : TopCat) (V W : Set X) :
+    smallSingularSubcomplex X V W =
+      DifferentialGeometry.Homology.smallSingularSimplices X
+        (fun b : Bool => if b then V else W) := by
+  rw [DifferentialGeometry.Homology.smallSingularSimplices_eq_iSup_range,
+    iSup_bool_eq]
+  rfl
+
 theorem quasiIso_smallSingularChainInclusion
     (X : TopCat) (V W : Set X)
     (hV : IsOpen V) (hW : IsOpen W)
     (hcover : V ∪ W = Set.univ) :
     QuasiIso (smallSingularChainInclusion X V W) := by
-  let _ : Mono (smallSingularChainInclusion X V W) :=
-    mono_smallSingularChainInclusion X V W
-  apply quasiIso_of_cokernelSubdivision_eventually_zero
-    (smallSingularChainInclusion X V W)
-    (smallBarycentricSubdivisionChainEndomorphism X V W)
-    (signedBarycentricSubdivisionChainEndomorphism X)
-    (smallBarycentricSubdivisionChainEndomorphism_comp_inclusion X V W).symm
-    (smallChainsCokernelSubdivisionHomotopy X V W)
-  intro n x
-  exact smallChainsCokernelSubdivision_eventually_zero X
-    hV hW hcover (fun _ h ↦ h) (fun _ h ↦ h) n x
+  change QuasiIso (SSet.chainComplexMap (smallSingularSubcomplex X V W).ι
+    (ModuleCat.of ℤ ℤ))
+  rw [smallSingularSubcomplex_eq_smallSingularSimplices_twoSet]
+  exact DifferentialGeometry.Homology.quasiIso_smallChainMap X
+    (fun b : Bool => if b then V else W) (ModuleCat.of ℤ ℤ)
+    (by
+      intro b
+      cases b
+      · simpa using hW
+      · simpa using hV)
+    (by
+      intro x
+      have hx : x ∈ V ∪ W := by rw [hcover]; exact Set.mem_univ x
+      rcases hx with hx | hx
+      · exact ⟨true, by simpa using hx⟩
+      · exact ⟨false, by simpa using hx⟩)
 
 theorem quasiIso_smallSingularChainInclusion_of_openCover_refines
     (X : TopCat) {V₀ W₀ V W : Set X}
@@ -835,16 +836,21 @@ theorem quasiIso_smallSingularChainInclusion_of_openCover_refines
     (hcover : V₀ ∪ W₀ = Set.univ)
     (hV : V₀ ⊆ V) (hW : W₀ ⊆ W) :
     QuasiIso (smallSingularChainInclusion X V W) := by
-  let _ : Mono (smallSingularChainInclusion X V W) :=
-    mono_smallSingularChainInclusion X V W
-  apply quasiIso_of_cokernelSubdivision_eventually_zero
-    (smallSingularChainInclusion X V W)
-    (smallBarycentricSubdivisionChainEndomorphism X V W)
-    (signedBarycentricSubdivisionChainEndomorphism X)
-    (smallBarycentricSubdivisionChainEndomorphism_comp_inclusion X V W).symm
-    (smallChainsCokernelSubdivisionHomotopy X V W)
-  intro n x
-  exact smallChainsCokernelSubdivision_eventually_zero X
-    hV₀ hW₀ hcover hV hW n x
+  change QuasiIso (SSet.chainComplexMap (smallSingularSubcomplex X V W).ι
+    (ModuleCat.of ℤ ℤ))
+  rw [smallSingularSubcomplex_eq_smallSingularSimplices_twoSet]
+  apply DifferentialGeometry.Homology.quasiIso_smallChainMap_of_interior_cover X
+    (fun b : Bool => if b then V else W) (ModuleCat.of ℤ ℤ)
+  have hVint : V₀ ⊆ interior V := by
+    rw [← hV₀.interior_eq]
+    exact interior_mono hV
+  have hWint : W₀ ⊆ interior W := by
+    rw [← hW₀.interior_eq]
+    exact interior_mono hW
+  intro x
+  have hx : x ∈ V₀ ∪ W₀ := by rw [hcover]; exact Set.mem_univ x
+  rcases hx with hx | hx
+  · exact ⟨true, hVint hx⟩
+  · exact ⟨false, hWint hx⟩
 
 end DifferentialGeometry.Topology.SphereSeparation

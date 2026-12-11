@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopClassReparametrization
-import DifferentialGeometry.Topology.LoopSpace.CircleDegree
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.CircleDegree
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopClassReparametrization
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
+public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
+
+@[expose] public section
 
 open Set Topology
 
@@ -107,9 +111,9 @@ theorem EmbeddedDisk.exists_reparametrization {S : NormalSystem E} (D : Embedded
 theorem EmbeddedDisk.not_loopClassMeets_boundaryLoop {S : NormalSystem E}
     [PathConnectedSpace S.boundaryNeighborhoodSpace] (D : EmbeddedDisk S) :
     ¬loopClassMeets D.boundaryLoop S.basepoint S.normalSubgroup := by
-  have hclass : FreeLoop.conjugacyClass D.boundaryLoop S.basepoint =
+  have hclass : DifferentialGeometry.Topology.LoopSpace.conjugacyClass D.boundaryLoop S.basepoint =
       normalSystemLoopConjugacyClass S.basepoint D.boundaryLoop D.connector :=
-    FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong D.connector
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong D.connector
       (⟨D.boundaryLoop, rfl⟩ : basedCircleLoop (D.boundaryLoop 0))
   intro hmeet
   exact D.loopClass_avoids_normal (hclass ▸ hmeet)
@@ -159,61 +163,6 @@ theorem intCast_ne_intCast_add_half (i j : ℤ) : (i : ℝ) ≠ (j : ℝ) + 1 / 
   have h3 : (2 * i : ℤ) = 2 * j + 1 := Int.cast_injective h2
   omega
 
-theorem exists_real_lift_intShift (ρ : C(loopCircle, loopCircle)) :
-    ∃ (F : C(ℝ, ℝ)) (n : ℤ),
-      (∀ t : ℝ, ((F t : ℝ) : loopCircle) = ρ ((t : ℝ) : loopCircle)) ∧
-        ∀ t : ℝ, F (t + 1) = F t + (n : ℝ) := by
-  classical
-  have hcov : IsCoveringMap (fun t : ℝ => (t : loopCircle)) :=
-    AddCircle.isCoveringMap_coe (1 : ℝ)
-  obtain ⟨c, hc⟩ := QuotientAddGroup.mk_surjective (ρ ((0 : ℝ) : loopCircle))
-  obtain ⟨F, ⟨-, hFlift⟩, -⟩ := hcov.existsUnique_continuousMap_lifts
-    (ρ.comp ⟨fun t : ℝ => (t : loopCircle), AddCircle.continuous_mk' (1 : ℝ)⟩) 0 c (by
-      change ((c : ℝ) : loopCircle) = ρ (((0 : ℝ)) : loopCircle)
-      exact hc)
-  have hF : ∀ t : ℝ, ((F t : ℝ) : loopCircle) = ρ ((t : ℝ) : loopCircle) :=
-    fun t => congrFun hFlift t
-  have hshift : ∀ t : ℝ, ∃ j : ℤ, F (t + 1) - F t = (j : ℝ) := by
-    intro t
-    have hzero : ((F (t + 1) - F t : ℝ) : loopCircle) = 0 := by
-      rw [AddCircle.coe_sub, hF, hF, AddCircle.coe_add_period, sub_self]
-    obtain ⟨j, hj⟩ := (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).mp hzero
-    exact ⟨j, by simpa using hj.symm⟩
-  choose k hk using hshift
-  have hcont : Continuous fun t : ℝ => F (t + 1) - F t :=
-    (F.continuous.comp (continuous_id.add continuous_const)).sub F.continuous
-  have hconst : ∀ t : ℝ, k t = k 0 := by
-    intro t
-    by_contra hne
-    have hivt := intermediate_value_uIcc (a := t) (b := (0 : ℝ))
-      (f := fun s : ℝ => F (s + 1) - F s) hcont.continuousOn
-    have hmemx : ∃ x : ℝ, (∃ j : ℤ, x = (j : ℝ) + 1 / 2) ∧
-        x ∈ Set.uIcc (F (t + 1) - F t) (F (0 + 1) - F 0) := by
-      rcases lt_or_gt_of_ne hne with hlt | hlt
-      · refine ⟨(k t : ℝ) + 1 / 2, ⟨k t, rfl⟩, Set.mem_uIcc.mpr (Or.inl ⟨?_, ?_⟩)⟩
-        · rw [hk t]
-          linarith
-        · rw [hk 0]
-          have hle : k t + 1 ≤ k 0 := by omega
-          have hcast : ((k t + 1 : ℤ) : ℝ) ≤ ((k 0 : ℤ) : ℝ) := Int.cast_le.mpr hle
-          push_cast at hcast
-          linarith
-      · refine ⟨(k 0 : ℝ) + 1 / 2, ⟨k 0, rfl⟩, Set.mem_uIcc.mpr (Or.inr ⟨?_, ?_⟩)⟩
-        · rw [hk 0]
-          linarith
-        · rw [hk t]
-          have hle : k 0 + 1 ≤ k t := by omega
-          have hcast : ((k 0 + 1 : ℤ) : ℝ) ≤ ((k t : ℤ) : ℝ) := Int.cast_le.mpr hle
-          push_cast at hcast
-          linarith
-    obtain ⟨x, ⟨j, hj⟩, hx⟩ := hmemx
-    obtain ⟨s, -, hs⟩ := hivt hx
-    exact intCast_ne_intCast_add_half (k s) j ((hk s).symm.trans (hs.trans hj))
-  refine ⟨F, k 0, hF, fun t => ?_⟩
-  have ht := hk t
-  rw [hconst t] at ht
-  linarith
-
 theorem conjugacyClassMeets_mk_iff_mem {G : Type*} [Group G] (g : G) (N : Subgroup G)
     [N.Normal] : conjugacyClassMeets (ConjClasses.mk g) N ↔ g ∈ N := by
   refine ⟨fun h => (conjugacyClassMeets_iff_carrier_subset _ N).mp h
@@ -230,16 +179,16 @@ theorem not_conjugacyClassMeets_of_not_conjugacyClassMeets_zpow {G : Type*} [Gro
 theorem EmbeddedDisk.not_loopClassMeets_paramLoop_of_conjugacyClass_eq_zpow
     {S : NormalSystem E} [PathConnectedSpace S.boundaryNeighborhoodSpace] (D : EmbeddedDisk S)
     (a : loopCircle ≃ₜ frontier D.domain) (n : ℤ)
-    (hpow : FreeLoop.conjugacyClass D.boundaryLoop S.basepoint =
-      ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative (D.paramLoop a) S.basepoint ^ n)) :
+    (hpow : DifferentialGeometry.Topology.LoopSpace.conjugacyClass D.boundaryLoop S.basepoint =
+      ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative (D.paramLoop a) S.basepoint ^ n)) :
     ¬loopClassMeets (D.paramLoop a) S.basepoint S.normalSubgroup := by
   have := S.normal
   have hbase : loopClassMeets (D.paramLoop a) S.basepoint S.normalSubgroup ↔
-      FreeLoop.fundamentalGroupRepresentative (D.paramLoop a) S.basepoint ∈ S.normalSubgroup :=
+      DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative (D.paramLoop a) S.basepoint ∈ S.normalSubgroup :=
     conjugacyClassMeets_mk_iff_mem _ _
   intro hmeet
   refine D.not_loopClassMeets_boundaryLoop ?_
-  change conjugacyClassMeets (FreeLoop.conjugacyClass D.boundaryLoop S.basepoint) S.normalSubgroup
+  change conjugacyClassMeets (DifferentialGeometry.Topology.LoopSpace.conjugacyClass D.boundaryLoop S.basepoint) S.normalSubgroup
   rw [hpow]
   exact (conjugacyClassMeets_mk_iff_mem _ _).mpr
     (S.normalSubgroup.zpow_mem (hbase.mp hmeet) n)
@@ -251,7 +200,7 @@ theorem EmbeddedDisk.exists_reparametrization_intShift {S : NormalSystem E} (D :
         (∀ t : ℝ, ((F t : ℝ) : loopCircle) = ρ ((t : ℝ) : loopCircle)) ∧
           ∀ t : ℝ, F (t + 1) = F t + (n : ℝ) := by
   obtain ⟨ρ, hsurj, hfac⟩ := D.exists_reparametrization a
-  obtain ⟨F, n, hF, hshift⟩ := exists_real_lift_intShift ρ
+  obtain ⟨F, n, hF, hshift⟩ := exists_real_lift_with_integer_shift ρ
   exact ⟨ρ, F, n, hsurj, hfac, hF, hshift⟩
 
 theorem EmbeddedDisk.not_loopClassMeets_paramLoop {S : NormalSystem E}
@@ -261,7 +210,7 @@ theorem EmbeddedDisk.not_loopClassMeets_paramLoop {S : NormalSystem E}
   obtain ⟨ρ, F, n, -, hfac, hF, hshift⟩ := D.exists_reparametrization_intShift a
   refine D.not_loopClassMeets_paramLoop_of_conjugacyClass_eq_zpow a n ?_
   rw [hfac]
-  exact FreeLoop.conjugacyClass_comp_of_lift_intShift (D.paramLoop a) ρ F F.continuous n
+  exact DifferentialGeometry.Topology.LoopSpace.conjugacyClass_comp_of_lift_intShift (D.paramLoop a) ρ F F.continuous n
     hF hshift S.basepoint
 
 theorem EmbeddedDisk.exists_param_boundaryLoop {S : NormalSystem E}

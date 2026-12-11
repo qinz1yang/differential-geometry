@@ -1,13 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
-import DifferentialGeometry.Analysis.Calculus.Derivative.Diagonal
+module
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
+public import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
+public import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
 
+public section
 
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -16,12 +17,9 @@ variable {A E : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
-
 theorem hasDerivAt_metricFamilySourcePairing
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
     {U : A → M} {s : Set A} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, A) 𝓘(ℝ, E) ∞ U s)
     {W Z : ∀ q, TangentSpace 𝓘(ℝ, E) (U q)}
@@ -70,7 +68,6 @@ section
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -79,8 +76,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 theorem derivWithin_metricFamilyPairing
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
     {T : Set ℝ} (hT : UniqueDiffWithinAt ℝ T t) (htT : t ∈ T)
     {γ : ℝ → M} (hγ : ContMDiffWithinAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ T t)
     {W Z : ∀ r, TangentSpace 𝓘(ℝ, E) (γ r)}

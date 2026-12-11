@@ -1,0 +1,145 @@
+module
+
+public import Mathlib.Tactic.FinCases
+public import DifferentialGeometry.Geometry.TensorField.Evaluation
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace DifferentialGeometry
+
+open Bundle DifferentialGeometry.Geometry.TensorField
+open scoped Manifold ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+variable [FiniteDimensional Real E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+variable [IsManifold I 1 M]
+
+noncomputable def tensor0SPullbackModelEquiv {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) : E ≃L[Real] E :=
+  ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm.trans
+    e.toContinuousLinearEquiv).trans
+      (tangentSpaceModelContinuousLinearEquiv (I := I) y)
+
+noncomputable def tensor0SPullbackCLM (s : ℕ) {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) :
+    Tensor0SSpace s I y →L[Real] Tensor0SSpace s I x :=
+  let L := ContinuousLinearEquiv.continuousMultilinearMapCongrLeft Real
+    (fun _ : Fin s => tensor0SPullbackModelEquiv (I := I) e)
+  let ex := tensor0SSpaceContinuousLinearEquiv (I := I) s x
+  let ey := tensor0SSpaceContinuousLinearEquiv (I := I) s y
+  ex.symm.toContinuousLinearMap.comp (L.toContinuousLinearMap.comp ey.toContinuousLinearMap)
+
+private theorem tensor0SPullbackCLM_eq_continuousMultilinearMapCongrLeft (s : ℕ) {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) :
+    tensor0SPullbackCLM (I := I) (M := M) s e =
+      (tensor0SSpaceContinuousLinearEquiv (I := I) s x).symm.toContinuousLinearMap.comp
+        ((ContinuousLinearEquiv.continuousMultilinearMapCongrLeft Real
+          (fun _ : Fin s => tensor0SPullbackModelEquiv (I := I) e)).toContinuousLinearMap.comp
+          (tensor0SSpaceContinuousLinearEquiv (I := I) s y).toContinuousLinearMap) :=
+  rfl
+
+@[simp]
+theorem tensor0SPullbackCLM_apply (s : ℕ) {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
+    (A : Tensor0SSpace s I y) (v : Fin s → TangentSpace I x) :
+    tensor0SPullbackCLM (I := I) (M := M) s e A v = A (fun i ↦ e (v i)) := by
+  rw [tensor0SPullbackCLM_eq_continuousMultilinearMapCongrLeft]
+  change (tensor0SSpaceContinuousLinearEquiv (I := I) s x).symm
+      ((ContinuousLinearEquiv.continuousMultilinearMapCongrLeft Real
+        (fun _ : Fin s => tensor0SPullbackModelEquiv (I := I) e))
+        (Tensor0SSpace.toModel A)) v = A (fun i ↦ e (v i))
+  rw [tensor0SSpace_continuousLinearEquiv_symm_apply_apply]
+  rw [ContinuousLinearEquiv.continuousMultilinearMapCongrLeft_apply]
+  rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
+  rw [Tensor0SSpace.toModel_apply_model_vector]
+  refine congrArg A ?_
+  funext i
+  change (tangentSpaceModelContinuousLinearEquiv (I := I) y).symm
+      ((tensor0SPullbackModelEquiv (I := I) e)
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x) (v i))) = e (v i)
+  simp only [tensor0SPullbackModelEquiv, ContinuousLinearEquiv.trans_apply,
+    ContinuousLinearEquiv.symm_apply_apply]
+  rfl
+
+noncomputable def tensor0SPullbackCLE (s : ℕ) {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) :
+    Tensor0SSpace s I y ≃L[Real] Tensor0SSpace s I x :=
+  let L := ContinuousLinearEquiv.continuousMultilinearMapCongrLeft Real
+    (fun _ : Fin s => tensor0SPullbackModelEquiv (I := I) e)
+  let ex := tensor0SSpaceContinuousLinearEquiv (I := I) s x
+  let ey := tensor0SSpaceContinuousLinearEquiv (I := I) s y
+  ey.trans (L.trans ex.symm)
+
+@[simp]
+theorem tensor0SPullbackCLE_apply (s : ℕ) {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
+    (A : Tensor0SSpace s I y) :
+    tensor0SPullbackCLE (I := I) (M := M) s e A =
+      tensor0SPullbackCLM (I := I) (M := M) s e A :=
+  rfl
+
+@[simp]
+theorem tensor0SPullbackCLE_symm_apply (s : ℕ) {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
+    (A : Tensor0SSpace s I x) :
+    (tensor0SPullbackCLE (I := I) (M := M) s e).symm A =
+      tensor0SPullbackCLM (I := I) (M := M) s e.symm A :=
+  rfl
+
+noncomputable def tensor02PullbackCLM {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) :
+    Tensor0SSpace 2 I y →L[Real] Tensor0SSpace 2 I x :=
+  tensor0SPullbackCLM (I := I) (M := M) 2 e
+
+@[simp]
+theorem tensor02PullbackCLM_eval {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
+    (A : Tensor0SSpace 2 I y) (v w : TangentSpace I x) :
+    tensorBilinearEval (I := I) (M := M) (tensor02PullbackCLM (I := I) (M := M) e A) v w =
+      tensorBilinearEval (I := I) (M := M) A (e v) (e w) := by
+  unfold tensor02PullbackCLM tensorBilinearEval
+  rw [tensor0SPullbackCLM_apply]
+  change A (fun i : Fin 2 ↦ e (if i = 0 then v else w)) = _
+  congr 1
+  funext i
+  fin_cases i <;> simp
+
+@[simp]
+theorem tensor02PullbackCLM_quad {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
+    (A : Tensor0SSpace 2 I y) (v : TangentSpace I x) :
+    tensorQuadraticForm (I := I) (M := M) (tensor02PullbackCLM (I := I) (M := M) e A) v =
+      tensorQuadraticForm (I := I) (M := M) A (e v) := by
+  rw [← self, tensor02PullbackCLM_eval, self]
+
+noncomputable def tensor02PullbackCLE {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) :
+    Tensor0SSpace 2 I y ≃L[Real] Tensor0SSpace 2 I x :=
+  tensor0SPullbackCLE (I := I) (M := M) 2 e
+
+@[simp]
+theorem tensor02PullbackCLE_apply {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) (A : Tensor0SSpace 2 I y) :
+    tensor02PullbackCLE (I := I) (M := M) e A =
+      tensor02PullbackCLM (I := I) (M := M) e A := by
+  apply tensor0SSpace_ext 2 x
+  intro m
+  rfl
+
+@[simp]
+theorem tensor02PullbackCLE_symm_apply {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) (A : Tensor0SSpace 2 I x) :
+    (tensor02PullbackCLE (I := I) (M := M) e).symm A =
+      tensor02PullbackCLM (I := I) (M := M) e.symm A := by
+  apply tensor0SSpace_ext 2 y
+  intro m
+  rfl
+
+end DifferentialGeometry

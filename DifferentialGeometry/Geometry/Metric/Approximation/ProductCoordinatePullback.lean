@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FullProductLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.CoordinatePullback
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoordinatePullback
+public import DifferentialGeometry.Geometry.Metric.Approximation.FullProductLimit
+
+public section
 
 set_option autoImplicit false
 
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w z
 
@@ -18,7 +22,7 @@ variable {o : ∀ i, T i} {a : E} {q : Y} {b : ∀ i, Z i} {δ R ε : ℕ → �
 theorem exists_product_limit_with_coordinate_pullback
     (f : ∀ i, PointedBallApprox (o i) q (R i) (ε i))
     (hR : Tendsto R atTop atTop) (hε : Tendsto ε atTop (𝓝 0))
-    (Φ : ∀ i, KleinerLottApprox (o i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (Φ : ∀ i, KleinerLottApproximation.KleinerLottApprox (o i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0))
     (j : ∀ i, Y → T i)
     (hdom : ∀ K : Set Y, Bornology.IsBounded K →
@@ -72,4 +76,4 @@ theorem exists_product_limit_with_coordinate_pullback
       (g i).toFun ⟨((Φ (χ i)).toFun x.val).snd, hxg⟩))
     (e ((f (χ i)).toFun x))).trans (hdist hxg).le
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -1,15 +1,16 @@
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.WeingartenNorm
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.WeingartenNorm
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 open scoped ContDiff Manifold _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
@@ -18,7 +19,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem normalVariation_covariantDerivative_norm_sq_complex
+private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEquiv
+    (e : EuclideanSpace ℝ (Fin 2) ≃L[ℝ] ℂ)
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hdim : Module.finrank ℝ E = 3) (U : ℂ → M)
     (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
@@ -49,11 +51,6 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
   classical
   dsimp only
   let A := EuclideanSpace ℝ (Fin 2)
-  have hdimTwo : Module.finrank ℝ ℂ = 2 := by
-    rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
-  let L : ℂ ≃ₗᵢ[ℝ] A :=
-    ((stdOrthonormalBasis ℝ ℂ).reindex (finCongr hdimTwo)).repr
-  let e : A ≃L[ℝ] ℂ := L.symm.toContinuousLinearEquiv
   let O : TopologicalSpace.Opens A :=
     TopologicalSpace.Opens.mk (e ⁻¹' (N : Set ℂ)) (N.isOpen.preimage e.continuous)
   let ψ : O → N := fun q => ⟨e q, q.property⟩
@@ -83,13 +80,16 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
       (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun p : O => V p) q) := by
     rw [hdV]
     exact (hi (ψ q)).comp e.injective
-  let gN := g.pullback (fun q : N => U q) hU hi
-  let gO := g.pullback (fun q : O => V q) hV hj
+  let gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N :=
+    g.pullback (fun q : N => U q) hU hi
+  let gO : SmoothRiemannianMetric 𝓘(ℝ, A) O :=
+    g.pullback (fun q : O => V q) hV hj
   have hmetric (q : O) (a c : A) : gO.inner q a c = gN.inner (ψ q) (e a) (e c) := by
-    change g.inner (V q)
-      (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun p : O => V p) q a)
-      (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun p : O => V p) q c) = _
-    rw [hdV]
+    rw [show gO.inner q a c =
+        g.inner (V q) (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun p : O => V p) q a)
+          (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun p : O => V p) q c) from
+      DifferentialGeometry.SmoothRiemannianMetric.pullback_inner g (fun p : O => V p) hV hj q a c,
+      hdV]
     rfl
   let y : O := ⟨e.symm z, by change e (e.symm (z : ℂ)) ∈ (N : Set ℂ); simp⟩
   have hy : e (y : A) = (z : ℂ) := e.apply_symm_apply z
@@ -105,7 +105,6 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
   let ν₀ : N → E := fun q => ν q
   let W₀ : ℂ → E := W
   have hWmodel (q : N) : W₀ q = φ q • ν₀ q := hW_eq q
-  -- The representatives below are only used on the open preimage O.
   let n : ∀ q : A, TangentSpace 𝓘(ℝ, E) (V q) := fun q =>
     if h : e q ∈ (N : Set ℂ) then ν ⟨e q, h⟩ else 0
   let p : A → ℝ := fun q => if h : e q ∈ (N : Set ℂ) then φ ⟨e q, h⟩ else 0
@@ -173,6 +172,11 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
     exact congrArg (fun T : A →L[ℝ] E => T a) hc
   have hline (q a : A) (t : ℝ) : e (q + t • a) = e q + t • e a := by
     rw [map_add, map_smul]
+  have hline_tendsto (a : A) :
+      Tendsto (fun t : ℝ => (y : A) + t • a) (𝓝 0) (𝓝 (y : A)) := by
+    have hc : Continuous (fun t : ℝ => (y : A) + t • a) :=
+      continuous_const.add (continuous_id.smul continuous_const)
+    simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)
   let DW : ℂ → E := fun a => sourceSectionCovariantDerivative g U W z a
   let DW' : A → E := fun a =>
     sourceSectionCovariantDerivative g V (fun q => p q • n q) y a
@@ -185,10 +189,7 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
     · filter_upwards [] with t
       change U (e ((y : A) + t • a)) = U ((z : ℂ) + t • e a)
       rw [hline, hy]
-    · have ht : Tendsto (fun t : ℝ => (y : A) + t • a) (𝓝 0) (𝓝 (y : A)) := by
-        have hc : Continuous (fun t : ℝ => (y : A) + t • a) :=
-          continuous_const.add (continuous_id.smul continuous_const)
-        simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)
+    · have ht := hline_tendsto a
       filter_upwards [ht.eventually (O.isOpen.mem_nhds y.property)] with t ht
       let q : O := ⟨(y : A) + t • a, ht⟩
       change p q • n₀ q = W₀ ((z : ℂ) + t • e a)
@@ -206,10 +207,7 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
     · filter_upwards [] with t
       change U (e ((y : A) + t • a)) = U ((z : ℂ) + t • e a)
       rw [hline, hy]
-    · have ht : Tendsto (fun t : ℝ => (y : A) + t • a) (𝓝 0) (𝓝 (y : A)) := by
-        have hc : Continuous (fun t : ℝ => (y : A) + t • a) :=
-          continuous_const.add (continuous_id.smul continuous_const)
-        simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)
+    · have ht := hline_tendsto a
       filter_upwards [ht.eventually (O.isOpen.mem_nhds y.property)] with t ht
       rw [hdVfull _ ht, hline, hy]
   let Q : ℂ →L[ℝ] ℂ →L[ℝ] E :=
@@ -219,8 +217,7 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
   let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner (U z)
   let ℓ : E →L[ℝ] ℝ := B (ν₀ z)
   have hB : (g.inner (V y) : E →L[ℝ] E →L[ℝ] ℝ) = B := by
-    change (g.inner (U (e (y : A))) : E →L[ℝ] E →L[ℝ] ℝ) = B
-    rw [hy]
+    rw [show V y = U z from congrArg U hy]
   have hnormalU (a : ℂ) : B (ν₀ z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z a) = 0 := by
     rw [← DifferentialGeometry.mfderiv_restrict_open U N z]
     exact hnormal z a
@@ -229,7 +226,7 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
       (fun q : O => (a : TangentSpace 𝓘(ℝ, A) q)) y a
     let P' : A →L[ℝ] E := mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) V y
     have heq : Q' a a = C' a a - P' correction :=
-      (immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDiffOn
+      (Submanifold.immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDiffOn
         O V hVon g gO y a a).symm
     have hnormalV : ℓ (P' correction) = 0 := by
       have hd := hdVfull y y.property correction
@@ -241,9 +238,11 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
     exact (inner_secondFundamentalForm_disk_diagonal_eq_covariantPartial
       N gN g U hU z (ν z) hnormalU (e a)).symm
   have hQsym (a c : ℂ) : Q a c = Q c a :=
-    secondFundamentalFormAmbientAt_symmetric gN g (hU.contMDiffAt.of_le (by simp)) a c
+    secondFundamentalFormAmbientAt_symmetric (gN := gN) (gM := g) (iota := fun q : N => U q)
+      (x := z) ((hU.contMDiffAt (x := z)).of_le (by simp)) a c
   have hQ'sym (a c : A) : Q' a c = Q' c a :=
-    secondFundamentalFormAmbientAt_symmetric gO g (hV.contMDiffAt.of_le (by simp)) a c
+    secondFundamentalFormAmbientAt_symmetric (gN := gO) (gM := g) (iota := fun q : O => V q)
+      (x := y) ((hV.contMDiffAt (x := y)).of_le (by simp)) a c
   have hpair (a c : A) : ℓ (Q' a c) = ℓ (Q (e a) (e c)) := by
     have hsum := hdiag (a + c)
     simp only [map_add, _root_.add_apply, hQsym (e c) (e a), hQ'sym c a] at hsum
@@ -271,7 +270,7 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
     exact hdim.symm
   have hnorm (v : E) (hv : ∀ i : Fin 2, B v (P (b i)) = 0) : B v v = (ℓ v) ^ 2 := by
     have h : B v v = ∑ i : Option (Fin 2), (B (frame i) v) ^ 2 :=
-      inner_self_eq_sum_sq g (U z) hcard frame hframe v
+      DifferentialGeometry.Geometry.Metric.Coordinates.inner_self_eq_sum_sq g (U z) hcard frame hframe v
     change B v v = (B (ν₀ z) v) ^ 2
     rw [h]
     simp only [Fintype.sum_option, frame, Option.elim_none, Option.elim_some]
@@ -279,10 +278,16 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
     simp only [hzero, zero_pow (by decide : 2 ≠ 0), Finset.sum_const_zero, add_zero]
   have hQnormal (a c w : ℂ) : B (Q a c) (P w) = 0 :=
     secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero_of_inner_map
-      hU (fun _ _ _ => rfl) z a c w
+      hU (gN := gN) (gM := g)
+      (fun x u v =>
+        (DifferentialGeometry.SmoothRiemannianMetric.pullback_inner g (fun q : N => U q) hU hi x u v).symm)
+      z a c w
   have hQ'normal (a c : A) (w : ℂ) : B (Q' a c) (P w) = 0 := by
     have h := secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero_of_inner_map
-      hV (gN := gO) (gM := g) (fun _ _ _ => rfl) y a c (e.symm w)
+      hV (gN := gO) (gM := g)
+      (fun x u v =>
+        (DifferentialGeometry.SmoothRiemannianMetric.pullback_inner g (fun q : O => V q) hV hj x u v).symm)
+      y a c (e.symm w)
     change (g.inner (V y) : E →L[ℝ] E →L[ℝ] ℝ) (Q' a c)
       (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun q : O => V q) y (e.symm w)) = 0 at h
     rw [hB, hdV] at h
@@ -325,7 +330,7 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
       gO.inner y (gradFun gO (fun q : O => p q) y) (gradFun gO (fun q : O => p q) y) +
         p y ^ 2 * ∑ i : Fin 2, ∑ j : Fin 2,
           (g.inner (V y) : E →L[ℝ] E →L[ℝ] ℝ) (Q' (b' i) (b' j)) (Q' (b' i) (b' j)) at henergy
-  rw [hB, hgrad, hp, hψy] at henergy
+  rw [hB, hgrad, (hp y).trans (congrArg φ hψy)] at henergy
   have hbmap (i : Fin 2) : e (b' i) = b₀ i := e.apply_symm_apply (b₀ i)
   have hsumDW : (∑ i : Fin 2, B (DW' (b' i)) (DW' (b' i))) =
       ∑ i : Fin 2, B (DW (b₀ i)) (DW (b₀ i)) := by
@@ -348,5 +353,44 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
   exact hsumDW.symm.trans (henergyModel.trans
     (congrArg (fun q : ℝ => gN.inner z (gradFun gN φ z) (gradFun gN φ z) +
       φ z ^ 2 * q) hsumQ))
+
+theorem normalVariation_covariantDerivative_norm_sq_complex
+    (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    (hdim : Module.finrank ℝ E = 3) (U : ℂ → M)
+    (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
+    (hi : ∀ q : N, Function.Injective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q))
+    (ν : ∀ q : N, TangentSpace 𝓘(ℝ, E) (U q))
+    (hν : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, E).tangent) ∞
+      (fun q : N => (⟨U q, ν q⟩ : TangentBundle 𝓘(ℝ, E) M)))
+    (hunit : ∀ q : N, g.inner (U q) (ν q) (ν q) = 1)
+    (hnormal : ∀ (q : N) (v : ℂ), g.inner (U q) (ν q)
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q v) = 0)
+    (φ : N → ℝ) (hφ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ φ)
+    (W : ∀ q : ℂ, TangentSpace 𝓘(ℝ, E) (U q))
+    (hW : ContMDiffOn 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
+      (fun q : ℂ => (⟨U q, W q⟩ : TangentBundle 𝓘(ℝ, E) M)) (N : Set ℂ))
+    (hW_eq : ∀ q : N, (W q : E) = φ q • ν q)
+    (z : N) (b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) z))
+    (hb : ∀ i j, (g.pullback (fun q : N => U q) hU hi).inner z (b i) (b j) =
+      if i = j then 1 else 0) :
+    let gN := g.pullback (fun q : N => U q) hU hi
+    let II := secondFundamentalFormAmbientAt gN g (fun q : N => U q) z
+    (∑ i : Fin 2, g.inner (U z)
+      (sourceSectionCovariantDerivative g U W z (b i))
+      (sourceSectionCovariantDerivative g U W z (b i))) =
+      gN.inner z (gradFun gN φ z) (gradFun gN φ z) +
+        φ z ^ 2 * ∑ i : Fin 2, ∑ j : Fin 2,
+          g.inner (U z) (II (b i) (b j)) (II (b i) (b j)) := by
+  classical
+  dsimp only
+  let A := EuclideanSpace ℝ (Fin 2)
+  have hdimTwo : Module.finrank ℝ ℂ = 2 := by
+    rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
+  let L : ℂ ≃ₗᵢ[ℝ] A :=
+    ((stdOrthonormalBasis ℝ ℂ).reindex (finCongr hdimTwo)).repr
+  let e : A ≃L[ℝ] ℂ := L.symm.toContinuousLinearEquiv
+  exact normalVariation_covariantDerivative_norm_sq_complex_of_modelEquiv e
+    N g hdim U hU hi ν hν hunit hnormal φ hφ W hW hW_eq z b hb
 
 end DifferentialGeometry.Geometry

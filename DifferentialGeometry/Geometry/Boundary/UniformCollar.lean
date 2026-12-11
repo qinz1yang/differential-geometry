@@ -1,6 +1,30 @@
-import DifferentialGeometry.Geometry.Boundary.CollarCoordinates
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Boundary.CollarCoordinates
+public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
 
 noncomputable section
 open Set Filter Function Topology Manifold
@@ -46,12 +70,12 @@ private theorem exists_halfStrip_subset
   rwa [hleft] at hh
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open DifferentialGeometry.Topology.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  {I : ModelWithCorners ℝ E H} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_uniform_collar_of_one_sided
@@ -64,7 +88,7 @@ theorem exists_uniform_collar_of_one_sided
       HasMFDerivWithinAt 𝓘(ℝ) I (fun t ↦ φ (x, t)) (Icc 0 τ) 0
         (ContinuousLinearMap.toSpanSingleton ℝ v) ∧
       ∃ (w : TangentSpace hI.boundaryI x) (c : ℝ), 0 < c ∧
-        v = boundaryInclusionMfderiv x w + c • inwardCoord x) :
+        v = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w + c • DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x) :
     ∃ ε > 0, ε < τ ∧
       ∃ d : PartialDiffeomorph (hI.boundaryI.prod (𝓡∂ 1)) I
           (BoundaryManifold I M × EuclideanHalfSpace 1) M ∞,

@@ -1,12 +1,16 @@
-import Mathlib.Algebra.Homology.Homotopy
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.Algebra.Category.ModuleCat.Abelian
+module
+
+public import Mathlib.Algebra.Homology.Homotopy
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
 noncomputable section
 universe u v
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 variable {k : Type u} [Ring k]
   {A K : ChainComplex (ModuleCat.{v} k) ℕ} (i : A ⟶ K)
 
@@ -14,7 +18,6 @@ def cokernelDescAt (n : ℕ) {M : ModuleCat.{v} k} (φ : K.X n ⟶ M) (hφ : i.f
     (cokernel i).X n ⟶ M :=
   (PreservesCokernel.iso (_root_.HomologicalComplex.eval _ _ n) i).hom ≫
     cokernel.desc (i.f n) φ hφ
-
 
 @[reassoc (attr := simp)]
 theorem cokernel_π_descAt (n : ℕ) {M : ModuleCat.{v} k} (φ : K.X n ⟶ M) (hφ : i.f n ≫ φ = 0) :
@@ -25,9 +28,7 @@ theorem cokernel_π_descAt (n : ℕ) {M : ModuleCat.{v} k} (φ : K.X n ⟶ M) (h
 
 variable (a : A ⟶ A) (b : K ⟶ K) (hab : i ≫ b = a ≫ i)
 
-
 def cokernelEndomorphism : cokernel i ⟶ cokernel i := cokernel.map i i a b hab
-
 
 @[reassoc (attr := simp)]
 theorem cokernel_π_endomorphism :
@@ -39,14 +40,14 @@ variable (H : Homotopy b (𝟙 K))
   (hcompat : ∀ n, i.f n ≫ H.hom n (n + 1) = hA n ≫ i.f (n + 1))
 
 include hcompat in
-private theorem desc_condition (n : ℕ) :
+theorem desc_condition (n : ℕ) :
     i.f n ≫ (H.hom n (n + 1) ≫ (cokernel.π i).f (n + 1)) = 0 := by
   rw [← Category.assoc, hcompat, Category.assoc]
   have h := _root_.HomologicalComplex.congr_hom (cokernel.condition i) (n + 1)
   simp only [_root_.HomologicalComplex.comp_f, _root_.HomologicalComplex.zero_f_apply] at h
   rw [h, comp_zero]
 
-private def descHom (n : ℕ) : (cokernel i).X n ⟶ (cokernel i).X (n + 1) :=
+def descHom (n : ℕ) : (cokernel i).X n ⟶ (cokernel i).X (n + 1) :=
   cokernelDescAt i n (H.hom n (n + 1) ≫ (cokernel.π i).f (n + 1))
     (desc_condition i b H hA hcompat n)
 
@@ -89,4 +90,4 @@ def cokernelHomotopy : Homotopy (cokernelEndomorphism i a b hab) (𝟙 (cokernel
       simpa only [Preadditive.add_comp, Category.assoc, Category.id_comp] using
         congrArg (fun f ↦ f ≫ (cokernel.π i).f (n + 1)) hh
 
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex

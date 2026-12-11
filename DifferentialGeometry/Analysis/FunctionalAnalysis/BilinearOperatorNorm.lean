@@ -1,22 +1,26 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Topology.VectorBundle.Hom
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Separation.Basic
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.InnerProductSpace.Basic
+module
 
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Topology.VectorBundle.Hom
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Separation.Basic
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Analysis.FunctionalAnalysis
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -191,6 +195,6 @@ theorem bddAbove_opNorm_range_of_continuous_opNorm
   obtain ⟨W, hW_sub, hW_open, hy₀_mem⟩ := h_pre
   exact ⟨W, hW_open, hy₀_mem, ‖Δ y₀‖ + 1, by positivity, fun b hb => hW_sub hb⟩
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.FunctionalAnalysis

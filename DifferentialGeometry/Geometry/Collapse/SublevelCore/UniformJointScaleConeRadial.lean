@@ -1,28 +1,33 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+module
 
-/-!
-# LC58 binding, items (1)–(2): a uniformly bounded scale for the cone map and the radial function
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
+public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Analysis.Calculus.UniformParameter
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunctionAtScale
 
-Master207A, A:23194 (LC58), for LC57's first two conclusions. The manifolds `M^α` carry prescribed
-scales `ρ_α(p) > 0`; LC58's hypothesis "every normalized pointed sequence
-`(M^{α_i}, ρ_{α_i}(p_i)^{-2} g^{α_i}, p_i)` has a subsequence carrying ONE LC56 package" enters
-UNBUNDLED with the items LC57 (1)–(2) consume: the models are indexed by `ι`, each with its supplied
-LC21 cone package (radial cone data and Kleiner–Lott maps at every large scale), and along every
-sequence `α_i → ∞`, `p_i ∈ M^{α_i}` some subsequence has a model `b`, pointed Gromov–Hausdorff
-convergence of the normalized sources to `(N_b, n_b)` (LC56 (1)), and numbers `H_j → ∞` with the
-normalized curvature bounds `sec ≥ -H_j⁻²` on the normalized ball of radius `H_j` (LC56 (4)).
-
-The conclusion is LC58's for these witnesses: fixed `δ, ε, e, T`, there are `V ≥ T` and `α₀` such
-that for every `α > α₀` and every `p ∈ M^α` some `s ∈ [T, V]` gives, at the metric scale
-`(s ρ_α(p))⁻² g^α`, a Kleiner–Lott `δ`-map to the cone of one model, and an LC30 function with all
-its clauses together with LC31's cutoff (the SAME scale for both). The proof is the LC58 kernel
-`exists_uniform_scale_interval_of_eventual_witnesses` fed by LC57 (1)–(2),
-`exists_scale_eventually_normalized_cone_radial_witnesses` (LC57 (1)–(2) for normalized sources,
-stated at the scale `(R r_i)⁻² g_i` directly), on the normalized subsequence.
--/
+public section
 
 set_option autoImplicit false
 
@@ -30,27 +35,22 @@ noncomputable section
 
 open Bundle Manifold Set Real Filter
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
-open GC.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
-/-- **LC57 (1)–(2) for normalized sources.** The sources are normalized by scales `r_i > 0`:
-LC56's items (1) and (4) hold for `(M_i, r_i⁻² g_i, p_i)` (pointed convergence of the metric
-rescalings `r_i⁻¹ d_i`, curvature `sec ≥ -H_i⁻²` of `r_i⁻² g_i` on the normalized `H_i`-ball). Then
-there is `R₀ > 0` such that for every `R ≥ R₀` one tail has, at the metric scale `(R r_i)⁻² g_i`
-(stated directly, not as a nested rescaling), a Kleiner–Lott `δ`-map to `(C, o)`, an LC30 function
-with all its clauses, and LC31's cutoff with its bounds. -/
 theorem exists_scale_eventually_normalized_cone_radial_witnesses
     {M : ℕ → Type*} [mM : ∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I ∞ (M i)] [∀ i, SigmaCompactSpace (M i)] [∀ i, CompleteSpace (M i)]
@@ -58,9 +58,9 @@ theorem exists_scale_eventually_normalized_cone_radial_witnesses
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     (r : ℕ → ℝ) (hr : ∀ i, 0 < r i) {N : Type*} [mN : MetricSpace N] {p : ∀ i, M i} {n : N}
     (hGH : @PointedGHConverges M (fun i => (mM i).rescale (r i)⁻¹ (inv_pos.mpr (hr i))) N mN p n)
-    {C : Type*} [MetricSpace C] {o : C} (Hc : RadialConeData o)
+    {C : Type*} [MetricSpace C] {o : C} (Hc : DifferentialGeometry.Geometry.Metric.RadialConeData o)
     (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
     (Hb : ℕ → ℝ) (hHb : Tendsto Hb atTop atTop)
     (hsec : ∀ i, ∀ y ∈ @Metric.ball (M i)
         ((mM i).rescale (r i)⁻¹ (inv_pos.mpr (hr i))).toPseudoMetricSpace (p i) (Hb i),
@@ -69,7 +69,7 @@ theorem exists_scale_eventually_normalized_cone_radial_witnesses
     {δ ε e : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (hε1 : ε < 1) (he : 0 < e)
     (he1 : e < 1 / 40) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R → ∀ᶠ i in atTop,
-      Nonempty (@KleinerLottApprox (M i) C
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox (M i) C
         ((mM i).rescale (R * r i)⁻¹ (inv_pos.mpr (mul_pos hR (hr i)))) _ (p i) o δ) ∧
       (letI := (mM i).rescale (R * r i)⁻¹ (inv_pos.mpr (mul_pos hR (hr i)))
       let gR := scaleMetric ((R * r i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (mul_pos hR (hr i))) 2) (g i)
@@ -134,7 +134,6 @@ theorem exists_scale_eventually_normalized_cone_radial_witnesses
   refine ⟨hKL1, ?_⟩
   obtain ⟨φ⟩ := hKL2
   have hRr : 0 < R * r i := mul_pos hR (hr i)
-  -- the curvature buffer at the scale `R r_i`
   have hsecR : ∀ y ∈ Metric.ball (p i) (400 * (R * r i)),
       SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * (R * r i)⁻¹ ^ 2)) := by
     intro y hy
@@ -147,7 +146,7 @@ theorem exists_scale_eventually_normalized_cone_radial_witnesses
       have h4 : (r i)⁻¹ * (400 * (R * r i)) = 400 * R := by
         field_simp [(hr i).ne']
       linarith
-    have hb := (sectionalBoundedBelowAt_scaleMetric_iff (pow_pos (inv_pos.mpr (hr i)) 2)).mp (hsec i y hy')
+    have hb := (SectionalBoundedBelowAt.scaleMetric_iff (pow_pos (inv_pos.mpr (hr i)) 2)).mp (hsec i y hy')
     refine hb.mono ?_
     have h60 : 60 * R ≤ Hb i := by linarith
     have h60R : 0 < 60 * R := by positivity
@@ -162,7 +161,7 @@ theorem exists_scale_eventually_normalized_cone_radial_witnesses
     nlinarith
   obtain ⟨F, hFlip, hFO, hclose, hout, hdiff, hnn, hp0, hgrad, hrng, hsub, O', hO', hband, hFO',
       hne⟩ :=
-    exists_radialFunction_of_kleinerLottApprox_at_scale (g i) (hmetric i) hRr φ Hc hsecR hε hε1
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_radialFunction_of_kleinerLottApprox_at_scale (g i) (hmetric i) hRr φ Hc hsecR hε hε1
       hδ₂r he he1
   let := (mM i).rescale (R * r i)⁻¹ (inv_pos.mpr hRr)
   obtain ⟨L, hL0, hL, hc1, hc2, hc3, hc4, hc5⟩ :=
@@ -171,13 +170,6 @@ theorem exists_scale_eventually_normalized_cone_radial_witnesses
   exact ⟨F, hFlip, hFO, hclose, hout, hdiff, hnn, hp0, hgrad, hrng, hsub,
     ⟨O', hO', hband, hFO', hne⟩, L, hL0, hL, hc1, hc2, hc3, hc4, hc5⟩
 
-/-- **LC58 binding, items (1)–(2)** (master207A, A:23194). Under LC58's sequential hypothesis
-(unbundled: an LC56 model with its cone package, pointed convergence of the normalized sources,
-and the normalized curvature bounds along a subsequence of every sequence), every `0 < δ < 1`,
-`0 < ε < 1`, `0 < e < 1/40`, `T` admit `V ≥ T` and `α₀` such that for `α > α₀` and every
-`p ∈ M^α` one `s ∈ [T, V]` and one model `b` give, at the metric scale `(s ρ_α(p))⁻² g^α`, an
-actual Kleiner–Lott `δ`-map to `(C_b, o_b)` and an LC30 function with all LC30 clauses and LC31's
-cutoff with its bounds. -/
 theorem exists_uniform_scale_interval_cone_radial_witnesses
     {M : ℕ → Type*} [mM : ∀ α, MetricSpace (M α)] [∀ α, ChartedSpace H (M α)]
     [∀ α, IsManifold I ∞ (M α)] [∀ α, SigmaCompactSpace (M α)] [∀ α, CompleteSpace (M α)]
@@ -185,9 +177,9 @@ theorem exists_uniform_scale_interval_cone_radial_witnesses
     (hmetric : ∀ α a b, riemannianEDistOf (g α) a b = ENNReal.ofReal (dist a b))
     (ρ : ∀ α, M α → ℝ) (hρ : ∀ α x, 0 < ρ α x)
     {ι : Type*} {N C : ι → Type*} [mN : ∀ b, MetricSpace (N b)] [mC : ∀ b, MetricSpace (C b)]
-    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, RadialConeData (o b))
+    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, DifferentialGeometry.Geometry.Metric.RadialConeData (o b))
     (hcone : ∀ b : ι, ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b)
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b)
         (n b) (o b) τ))
     (hmodel : ∀ a : ℕ → ℕ, Tendsto a atTop atTop → ∀ z : ∀ j, M (a j),
       ∃ b : ι, ∃ k : ℕ → ℕ, StrictMono k ∧
@@ -204,7 +196,7 @@ theorem exists_uniform_scale_interval_cone_radial_witnesses
     (he1 : e < 1 / 40) :
     ∃ V : ℝ, T ≤ V ∧ ∃ α₀ : ℕ, ∀ α : ℕ, α₀ < α → ∀ p : M α, ∃ s ∈ Icc T V,
       ∃ hs : 0 < s, ∃ b : ι,
-        Nonempty (@KleinerLottApprox (M α) (C b)
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox (M α) (C b)
           ((mM α).rescale (s * ρ α p)⁻¹ (inv_pos.mpr (mul_pos hs (hρ α p)))) (mC b)
           p (o b) δ) ∧
         (letI := (mM α).rescale (s * ρ α p)⁻¹ (inv_pos.mpr (mul_pos hs (hρ α p)))
@@ -234,7 +226,8 @@ theorem exists_uniform_scale_interval_cone_radial_witnesses
               {x : M α | 1 / 5 - e < dist x p ∧ dist x p < 9 / 10 + e} ∧
             ∀ q, Real.sqrt (gR.inner q (gradFun gR (fun x => annularCutoff cutoffProfile (F x)) q)
               (gradFun gR (fun x => annularCutoff cutoffProfile (F x)) q)) ≤ L * (1 + ε)) := by
-  refine exists_uniform_scale_interval_of_eventual_witnesses (X := M) _ T ?_
+  refine DifferentialGeometry.Analysis.exists_uniform_parameter_interval_of_eventual_witnesses
+    (X := M) _ T ?_
   intro a ha z
   obtain ⟨b, k, hk, hGH, Hb, hHb, hsec⟩ := hmodel a ha z
   obtain ⟨R₀, hR₀, hall⟩ := exists_scale_eventually_normalized_cone_radial_witnesses
@@ -245,5 +238,48 @@ theorem exists_uniform_scale_interval_cone_radial_witnesses
   refine ⟨k, hk, max R₀ T, le_max_right _ _, ?_⟩
   filter_upwards [hall (max R₀ T) hs (le_max_left _ _)] with j hj
   exact ⟨hs, b, hj⟩
+
+theorem uniform_scale_interval_radial_value
+    {M : ℕ → Type*} [mM : ∀ α, MetricSpace (M α)] [∀ α, ChartedSpace H (M α)]
+    [∀ α, IsManifold I ∞ (M α)] [∀ α, SigmaCompactSpace (M α)] [∀ α, CompleteSpace (M α)]
+    (g : ∀ α, SmoothRiemannianMetric I (M α))
+    (hmetric : ∀ α a b, riemannianEDistOf (g α) a b = ENNReal.ofReal (dist a b))
+    (ρ : ∀ α, M α → ℝ) (hρ : ∀ α x, 0 < ρ α x)
+    {ι : Type*} {N C : ι → Type*} [mN : ∀ b, MetricSpace (N b)] [mC : ∀ b, MetricSpace (C b)]
+    (n : ∀ b, N b) (o : ∀ b, C b) (Hc : ∀ b, DifferentialGeometry.Geometry.Metric.RadialConeData (o b))
+    (hcone : ∀ b : ι, ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox (N b) (C b) ((mN b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b)
+        (n b) (o b) τ))
+    (hmodel : ∀ a : ℕ → ℕ, Tendsto a atTop atTop → ∀ z : ∀ j, M (a j),
+      ∃ b : ι, ∃ k : ℕ → ℕ, StrictMono k ∧
+        @PointedGHConverges (fun j => M (a (k j)))
+          (fun j => (mM (a (k j))).rescale (ρ (a (k j)) (z (k j)))⁻¹ (inv_pos.mpr (hρ _ _)))
+          (N b) (mN b) (fun j => z (k j)) (n b) ∧
+        ∃ Hb : ℕ → ℝ, Tendsto Hb atTop atTop ∧ ∀ j,
+          ∀ y ∈ @Metric.ball (M (a (k j)))
+            ((mM (a (k j))).rescale (ρ (a (k j)) (z (k j)))⁻¹
+              (inv_pos.mpr (hρ _ _))).toPseudoMetricSpace (z (k j)) (Hb j),
+            SectionalBoundedBelowAt (scaleMetric ((ρ (a (k j)) (z (k j)))⁻¹ ^ 2)
+              (pow_pos (inv_pos.mpr (hρ _ _)) 2) (g (a (k j)))) y (-((Hb j)⁻¹ ^ 2)))
+    {δ ε e T : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (hε1 : ε < 1) (he : 0 < e)
+    (he1 : e < 1 / 40) :
+    ∃ V : ℝ, T ≤ V ∧ ∃ α₀ : ℕ, ∀ α : ℕ, α₀ < α → ∀ p : M α, ∃ s ∈ Icc T V,
+      ∃ hs : 0 < s, ∃ b : ι,
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox (M α) (C b)
+          ((mM α).rescale (s * ρ α p)⁻¹ (inv_pos.mpr (mul_pos hs (hρ α p)))) (mC b)
+          p (o b) δ) ∧
+        ∃ η : M α → ℝ, η p = 0 ∧ (∀ x, |η x - dist x p / (s * ρ α p)| < e) ∧
+          ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => annularCutoff cutoffProfile (η x)) := by
+  obtain ⟨V, hTV, α₀, hα₀⟩ := exists_uniform_scale_interval_cone_radial_witnesses g hmetric ρ hρ
+    n o Hc hcone hmodel hδ hδ1 hε hε1 he he1 (T := T)
+  refine ⟨V, hTV, α₀, fun α hα p => ?_⟩
+  obtain ⟨s, hsI, hs, b, hKL, F, -, -, hclose, -, -, -, hp0, -, -, -, -, -, -, -, hsmooth, -⟩ :=
+    hα₀ α hα p
+  refine ⟨s, hsI, hs, b, hKL, F, hp0, fun x => ?_, hsmooth⟩
+  have h := hclose x
+  rw [@Metric.infDist_singleton (M α)
+    ((mM α).rescale (s * ρ α p)⁻¹ (inv_pos.mpr (mul_pos hs (hρ α p)))).toPseudoMetricSpace,
+    MetricSpace.rescale_dist, inv_mul_eq_div] at h
+  exact h
 
 end DifferentialGeometry.Geometry.Collapse

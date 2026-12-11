@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.Associated
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.ConvexFamily
-import DifferentialGeometry.Geometry.LieGroup.Representation.InvariantSet
-import DifferentialGeometry.Topology.Order.Interval
-import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
+module
+
+public import DifferentialGeometry.Geometry.Connection.Associated
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.ConvexFamily
+public import DifferentialGeometry.Geometry.LieGroup.Representation.InvariantSet
+public import DifferentialGeometry.Topology.Connected.ConnectedCompactNeighborhood
+
+public section
 
 noncomputable section
 
@@ -18,33 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {HP : Type*} [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP}
   {P : Type*} [TopologicalSpace P] [ChartedSpace HP P] [IsManifold IP 1 P]
   {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-
-private theorem continuousOn_apply_mfderiv_mfderivWithin
-    {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) {Ω : Set B} (hΩ : IsOpen Ω)
-    {γ : ℝ → B} (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ J) (hγΩ : MapsTo γ J Ω)
-    {s : B → P} (hs : ContMDiffOn I IP 1 s Ω)
-    (form : ∀ p : P, TangentSpace IP p →L[ℝ] Z)
-    (hform : Continuous (fun X : TangentBundle IP P => form X.proj X.snd)) :
-    ContinuousOn (fun t => form (s (γ t))
-      (mfderiv I IP s (γ t)
-        (mfderivWithin 𝓘(ℝ, ℝ) I γ J t ((NormedSpace.fromTangentSpace t).symm 1)))) J := by
-  let v : ℝ → TangentBundle 𝓘(ℝ, ℝ) ℝ := fun t =>
-    ⟨t, (NormedSpace.fromTangentSpace t).symm 1⟩
-  have hv : Continuous v := by
-    exact (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℝ)).symm.continuous.comp
-      (continuous_id.prodMk continuous_const)
-  have hvel : ContinuousOn (fun t => tangentMapWithin 𝓘(ℝ, ℝ) I γ J (v t)) J :=
-    (hγ.continuousOn_tangentMapWithin le_rfl hJ.uniqueMDiffOn).comp hv.continuousOn
-      (fun _ ht => ht)
-  have hsvel := (hs.continuousOn_tangentMapWithin le_rfl hΩ.uniqueMDiffOn).comp
-    hvel (fun t ht => hγΩ ht)
-  have hc := hform.comp_continuousOn hsvel
-  apply hc.congr
-  intro t ht
-  change form (s (γ t)) (mfderiv I IP s (γ t) _) =
-    form (s (γ t)) (mfderivWithin I IP s Ω (γ t) _)
-  rw [mfderivWithin_of_mem_nhds (hΩ.mem_nhds (hγΩ ht))]
-  rfl
 
 end
 
@@ -280,8 +256,31 @@ theorem mem_associatedSet_iff_of_parallel_in_chart [FiniteDimensional ℝ W] [IG
   by_cases hab : a < b
   · let := hA e he
     have hs := e.contMDiffOn_principalSection (hP e he).2
-    have hc := continuousOn_apply_mfderiv_mfderivWithin (Z := EG)
-      (uniqueDiffOn_Icc hab) e.open_baseSet hγ hJ hs form hforms
+    have hc : ContinuousOn (fun t =>
+        form ⟨γ t, e.principalSection (γ t)⟩
+          (mfderiv I IP (fun y => (⟨y, e.principalSection y⟩ : TotalSpace G P)) (γ t)
+            (mfderivWithin 𝓘(ℝ, ℝ) I γ (Icc a b) t ((NormedSpace.fromTangentSpace t).symm 1))))
+        (Icc a b) := by
+      let v : ℝ → TangentBundle 𝓘(ℝ, ℝ) ℝ := fun t =>
+        ⟨t, (NormedSpace.fromTangentSpace t).symm 1⟩
+      have hv : Continuous v := by
+        exact (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℝ)).symm.continuous.comp
+          (continuous_id.prodMk continuous_const)
+      have hvel : ContinuousOn (fun t => tangentMapWithin 𝓘(ℝ, ℝ) I γ (Icc a b) (v t)) (Icc a b) :=
+        (hγ.continuousOn_tangentMapWithin le_rfl (uniqueDiffOn_Icc hab).uniqueMDiffOn).comp
+          hv.continuousOn (fun _ ht => ht)
+      have hsvel := (hs.continuousOn_tangentMapWithin le_rfl e.open_baseSet.uniqueMDiffOn).comp
+        hvel (fun t ht => hJ ht)
+      have hc := hforms.comp_continuousOn hsvel
+      apply hc.congr
+      intro t ht
+      change form (⟨γ t, e.principalSection (γ t)⟩ : TotalSpace G P)
+          (mfderiv I IP (fun y => (⟨y, e.principalSection y⟩ : TotalSpace G P)) (γ t) _) =
+        form (⟨γ t, e.principalSection (γ t)⟩ : TotalSpace G P)
+          (mfderivWithin I IP (fun y => (⟨y, e.principalSection y⟩ : TotalSpace G P))
+            e.baseSet (γ t) _)
+      rw [mfderivWithin_of_mem_nhds (e.open_baseSet.mem_nhds (hJ ht))]
+      rfl
     exact ρ.mem_associatedSet_iff_of_parallel_within_chart
       I IG IP hρ A hA e₀ he₀ hx₀ hP form hform hnorm e he
       hclosed hconvex hC ht₀ ht hJ hc hZ hpar
@@ -369,7 +368,6 @@ theorem isParallelSet_associatedSet [FiniteDimensional ℝ W] [IG.Boundaryless]
         v.snd ∈ ρ.toRepresentation.associatedSet (P v.proj) C} := by
   exact ρ.isParallelSet_associatedSet_of_localSections I IG IP hρ A hA e₀ he₀ hx₀ hP
     form.toFun form.apply_smul form.apply_fundamental form.contMDiff.continuous hclosed hconvex hC
-
 
 theorem isParallelClosedConvexFamily_associatedSet {Q : Type*} [IG.Boundaryless]
     [IsManifold I 1 B] [IsManifold IP 1 (TotalSpace G P)] [ContMDiffMul IG 1 G]

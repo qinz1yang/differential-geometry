@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.BallBoundary
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import DifferentialGeometry.Analysis.Integration.BallBoundary
+public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
+
+public section
 
 noncomputable section
 
@@ -51,7 +55,6 @@ theorem integral_closedBall_sdiff_eq_integral_norm_annulus_complex
   have hzero : ∀ᵐ z : ℂ ∂volume, z ∉ Metric.sphere c a :=
     measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume c a)
   filter_upwards [hzero] with z hz
-  apply propext
   change (dist z c ≤ R ∧ ¬dist z c ≤ a) ↔ (a ≤ dist z c ∧ dist z c ≤ R)
   have hne : dist z c ≠ a := hz
   exact ⟨fun h => ⟨(lt_of_not_ge h.2).le, h.1⟩,

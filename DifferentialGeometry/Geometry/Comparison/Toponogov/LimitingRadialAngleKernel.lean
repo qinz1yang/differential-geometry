@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernel
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.AngleKernel
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Filter Set
-open scoped Topology
+open Set
 
 namespace DifferentialGeometry.Toponogov
 
@@ -18,13 +21,13 @@ theorem limitingRadialAngle_self {i : ι} (hL : 0 < L i)
     constructor
     · rintro ⟨s, hs, t, ht, rfl⟩
       change comparisonAngle s t (dist (gamma i s) (gamma i t)) = 0
-      rw [hmin s hs t ht, comparisonAngle_abs_sub hs.1 ht.1]
+      rw [hmin s hs t ht, Geometry.Comparison.Toponogov.comparisonAngle_abs_sub hs.1 ht.1]
     · intro hz
       rw [mem_singleton_iff] at hz
       subst z
       refine ⟨L i, ⟨hL, le_rfl⟩, L i, ⟨hL, le_rfl⟩, ?_⟩
       dsimp only [radialComparisonAngle]
-      rw [hmin _ ⟨hL, le_rfl⟩ _ ⟨hL, le_rfl⟩, comparisonAngle_abs_sub hL hL]
+      rw [hmin _ ⟨hL, le_rfl⟩ _ ⟨hL, le_rfl⟩, Geometry.Comparison.Toponogov.comparisonAngle_abs_sub hL hL]
   rw [limitingRadialAngle, hset, csSup_singleton]
 
 theorem limitingRadialAngle_triangle_of_minimizing
@@ -51,7 +54,7 @@ def limitingRadialAngleKernel
     (hL : ∀ i, 0 < L i) (hrad : IsRadialFamily z L gamma)
     (hmin : ∀ i, ∀ s ∈ Ioc 0 (L i), ∀ t ∈ Ioc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|)
     (hmono : ∀ i j, i ≠ j → CoordinatewiseNonincreasingOn (L i) (L j) (radialComparisonAngle gamma i j)) :
-    AngleKernel ι where
+    DifferentialGeometry.Topology.MetricSpace.AngleKernel ι where
   angle := limitingRadialAngle L gamma
   nonneg := fun i j => (limitingRadialAngle_mem_Icc gamma (hL i) (hL j)).1
   self := fun i => limitingRadialAngle_self (hL i) (hmin i)

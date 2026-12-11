@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackPointSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackPointSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -19,13 +22,11 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance klimCurvatureTopology : TopologicalSpace F.M := F.topology
 local instance klimCurvatureCharted : ChartedSpace H F.M := F.charted
 local instance klimCurvatureSmooth : IsManifold I ∞ F.M := F.smooth
-local instance klimCurvatureC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
 local instance klimCurvatureT2 : T2Space F.M := F.t2
 local instance klimCurvatureSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -34,17 +35,19 @@ theorem pointedFlow_rmNormLeScalar_of_nonnegativeOperator
     (hop : ∀ t ∈ D.carrier, PointedFlowNonnegativeCurvatureOperator (I := I) F t) :
     PointedFlowRmNormLeScalar (I := I) F (Real.sqrt 3) := by
   intro t ht x
-  have hnonnegative : curvatureOperatorLowerBoundAt (I := I) (F.S.base.metric t) x
-      ⟨F.S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (F.S.base.metric t) x⟩ 0 := by
+  have hnonnegative : curvatureOperatorLowerBoundAt (I := I) (F.S.metric t) x
+      ⟨F.S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (F.S.metric t) x⟩ 0 := by
     intro n c v w
     have h := hop t ht x n c v w
-    simpa [algebraicCurvatureOperatorQuadraticEval,
-      algebraicCurvatureIdentityQuadraticEval, tensor04StandardAt] using h
+    simpa only [curvatureOperatorLowerBoundAt,
+      algebraicCurvatureOperatorQuadraticEval,
+      algebraicCurvatureIdentityQuadraticEval, tensor04StandardAt,
+      zero_mul, add_zero] using h
   have hbound := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
     (I := I) F.S hdim t x hnonnegative
-  simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq,
-    SolutionOn.family] using hbound
+  simpa only [PointedFlowData.rmNormSq, Noncollapsing.FlowMetricBall.rmNormSq,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hbound
 
 variable {kappa : ℝ}
 
@@ -68,7 +71,7 @@ theorem KLim.rmNormSq_le_of_terminal_scalar_le (hK : KLim kappa F)
 theorem terminalCurvatureNormalizedFlowSeq_scalar_bound_mul (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) (r B : ℝ)
     (hlocal : ∀ z : F.M,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r →
         F.S.scalar 0 z ≤ B * F.S.scalar 0 (x i))
     {s : ℝ} (hs : s ≤ 0) (z : F.M)
     (hz : (@riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
@@ -77,7 +80,7 @@ theorem terminalCurvatureNormalizedFlowSeq_scalar_bound_mul (hK : KLim kappa F)
     0 ≤ ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.scalar s z ∧
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.scalar s z ≤ B := by
   rw [terminalCurvatureNormalizedFlowSeq_dist F hK x hQ i z (x i)] at hz
-  have hz0 : (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r :=
+  have hz0 : (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r :=
     (mul_lt_mul_iff_right₀ (Real.sqrt_pos.mpr (hQ i))).mp (by
       simpa only [mul_comm] using hz)
   have hs0 : s / F.S.scalar 0 (x i) ≤ 0 :=
@@ -95,7 +98,7 @@ theorem terminalCurvatureNormalizedFlowSeq_three_rmNormSq_bound_mul
     (hK : KLim kappa F) (hdim : Module.finrank ℝ E = 3)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) (r B : ℝ)
     (hlocal : ∀ z : F.M,
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) z (x i)).toReal < r →
+      (riemannianEDistOf (I := I) (F.S.metric 0) z (x i)).toReal < r →
         F.S.scalar 0 z ≤ B * F.S.scalar 0 (x i))
     {s : ℝ} (hs : s ≤ 0) (z : F.M)
     (hz : (@riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
@@ -104,7 +107,7 @@ theorem terminalCurvatureNormalizedFlowSeq_three_rmNormSq_bound_mul
     ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).rmNormSq (I := I) s z ≤
       3 * B ^ 2 := by
   let G := (terminalCurvatureNormalizedFlowSeq F hK x hQ).term i
-  have hsign : ∀ t ∈ ancientTimeInterval.carrier,
+  have hsign : ∀ t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier,
       PointedFlowNonnegativeCurvatureOperator (I := I) G t :=
     fun t ht => terminalCurvatureNormalizedFlowSeq_nonnegativeCurvatureOperator
       F hK x hQ i ht
@@ -117,6 +120,6 @@ theorem terminalCurvatureNormalizedFlowSeq_three_rmNormSq_bound_mul
     _ ≤ (Real.sqrt 3 * B) ^ 2 := (Real.sqrt_le_iff.mp hbound).2
     _ = 3 * B ^ 2 := by rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

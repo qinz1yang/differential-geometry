@@ -1,8 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
-namespace GC.Surgery
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapComponents
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+@[expose] public section
+
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 set_option autoImplicit false
 universe u
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
@@ -20,11 +30,11 @@ noncomputable def presentationComponentEquiv : ConnectedComponents E.capped.Carr
     rw [Continuous.connectedComponentsMap_mk, Continuous.connectedComponentsMap_mk,
       E.presentation.apply_symm_apply]
 
-theorem presentationComponentEquiv_actual (x : E.capped.Carrier) :
+theorem presentationComponentEquiv_mk (x : E.capped.Carrier) :
     presentationComponentEquiv E (ConnectedComponents.mk x) =
       ConnectedComponents.mk (E.presentation x) := rfl
 
-theorem retained_discarded_component_ne (q : Q.Carrier) (d : E.discarded.Carrier) :
+private theorem retained_discarded_component_ne (q : Q.Carrier) (d : E.discarded.Carrier) :
     ConnectedComponents.mk (Sum.inl q : Q.Carrier ⊕ E.discarded.Carrier) ≠
       ConnectedComponents.mk (Sum.inr d) := by
   intro h
@@ -51,24 +61,20 @@ theorem cap_component_retained_or_discarded (K : ConnectedComponents E.capped.Ca
   let e : ClosedOrientedManifold.OrientedDiffeomorph E.capped
       (ClosedOrientedManifold.sum Q E.discarded) :=
     ⟨E.presentation, E.presentation_preservesOrientation⟩
-  obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe K
-  rcases h : E.presentation x with q | d
+  rcases DifferentialGeometry.Topology.ThreeManifold.component_orientedDiffeomorph_sum_component
+    e K with ⟨q, hq, hd⟩ | ⟨d, hd, hdiff⟩
   · left
-    refine ⟨q, ?_, ?_⟩
-    · exact congrArg ConnectedComponents.mk h
-    · have hc : e.1.continuous.connectedComponentsMap (ConnectedComponents.mk x) =
-          ConnectedComponents.mk (Sum.inl q) := congrArg ConnectedComponents.mk h
-      refine ⟨(e.component (ConnectedComponents.mk x)).trans ?_⟩
-      rw [hc]
-      exact ClosedOrientedManifold.sumComponentInlOrientedDiffeomorph q
+    refine ⟨q, ?_, hd⟩
+    dsimp only [e] at hq
+    change E.presentation.continuous.connectedComponentsMap K =
+      ConnectedComponents.mk (Sum.inl q)
+    exact hq
   · right
-    refine ⟨d, ?_, ?_⟩
-    · exact congrArg ConnectedComponents.mk h
-    · have hc : e.1.continuous.connectedComponentsMap (ConnectedComponents.mk x) =
-          ConnectedComponents.mk (Sum.inr d) := congrArg ConnectedComponents.mk h
-      refine ⟨(e.component (ConnectedComponents.mk x)).trans ?_⟩
-      rw [hc]
-      exact ClosedOrientedManifold.sumComponentInrOrientedDiffeomorph d
+    refine ⟨d, ?_, hdiff⟩
+    dsimp only [e] at hd
+    change E.presentation.continuous.connectedComponentsMap K =
+      ConnectedComponents.mk (Sum.inr d)
+    exact hd
 
 noncomputable def reconstructedComponentEquiv (R : CutCapSumData E) :
     (Σ w : R.Group, {K // K ∈ R.factors w}) ≃
@@ -95,11 +101,11 @@ theorem terminal_component_coverage [IsEmpty Q.Carrier]
 theorem terminal_discarded_nonempty [IsEmpty Q.Carrier] :
     Nonempty E.discarded.Carrier := by
   classical
-  obtain ⟨R⟩ := actual_cutCapSumData E
+  obtain ⟨R⟩ := cutCapSumData E
   let x := Classical.choice E.source_nonempty
   let w := (R.reconstruct x).1
   obtain ⟨K, _⟩ := List.exists_mem_of_ne_nil (R.factors w) (R.nonempty_factors w)
   obtain ⟨d, _⟩ := terminal_component_coverage E K
   exact ⟨d⟩
 
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

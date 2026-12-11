@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+module
 
+public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 
+@[expose] public section
 
 noncomputable section
 
@@ -9,7 +11,6 @@ open Function
 open scoped NNReal
 
 namespace DifferentialGeometry.Topology
-
 
 def affineCircleMap (f : ℝ → ℝ) (hc : Continuous f)
     (hp : ∀ t, f (t + 1) = f t + 1) : C(loopCircle, loopCircle) :=
@@ -24,14 +25,11 @@ def affineCircleMap (f : ℝ → ℝ) (hc : Continuous f)
     (hp : ∀ t, f (t + 1) = f t + 1) (t : ℝ) :
     affineCircleMap f hc hp (t : loopCircle) = (f t : loopCircle) := rfl
 
-
 theorem inverse_affinePeriodic (f : ℝ ≃ₜ ℝ) (hp : ∀ t, f (t + 1) = f t + 1) :
     ∀ t, f.symm (t + 1) = f.symm t + 1 := by
   intro t
   apply f.injective
   rw [f.apply_symm_apply, hp, f.apply_symm_apply]
-
-
 
 def affineCircleHomeomorph (f : ℝ ≃ₜ ℝ) (hp : ∀ t, f (t + 1) = f t + 1) :
     loopCircle ≃ₜ loopCircle where
@@ -48,13 +46,11 @@ def affineCircleHomeomorph (f : ℝ ≃ₜ ℝ) (hp : ∀ t, f (t + 1) = f t + 1
   continuous_toFun := (affineCircleMap f f.continuous hp).continuous
   continuous_invFun := (affineCircleMap f.symm f.symm.continuous (inverse_affinePeriodic f hp)).continuous
 
-
 theorem affineCircleMap_lipschitz (f : ℝ → ℝ) (hc : Continuous f)
     (hp : ∀ t, f (t + 1) = f t + 1) {K : ℝ≥0} (hK : LipschitzWith K f) :
     LipschitzWith K (affineCircleMap f hc hp) := by
   apply loop_lipschitz_of_lift
   simpa only [one_mul, affineCircleMap_coe, Function.comp_def] using! loopCircle_projection_lipschitz.comp hK
-
 
 theorem affineCircleHomeomorph_lipschitz (f : ℝ ≃ₜ ℝ)
     (hp : ∀ t, f (t + 1) = f t + 1) {K L : ℝ≥0}

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Euclidean.Projection
+module
+
+public import Mathlib.Geometry.Euclidean.Projection
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 namespace Submodule
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]

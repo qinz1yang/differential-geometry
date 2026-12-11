@@ -1,16 +1,19 @@
-import DifferentialGeometry.Analysis.Integration.LpNorm
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergIntegration
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.NormBounds
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.NormBounds
+
+@[expose] public section
 
 noncomputable section
 
 open Manifold MeasureTheory Metric Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -27,8 +30,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
-
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 theorem exists_integral_cutoff_sq_diffQuot_chartInverse_le
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω Ω' Ω'' : Set EuStd}
@@ -38,7 +40,7 @@ theorem exists_integral_cutoff_sq_diffQuot_chartInverse_le
     (hΩ'c : IsCompact (closure Ω')) (hΩ'Ω : closure Ω' ⊆ Ω)
     (hΩ''c : IsCompact (closure Ω''))
     {η : EuStd → ℝ} (hη : Continuous η) (hηc : HasCompactSupport η)
-    (hηs : tsupport η ⊆ Ω'') {r : ℝ} (hr : 0 < r)
+    (hηs : tsupport η ⊆ Ω'') {r : ℝ}
     (hroom : Metric.cthickening r (closure Ω'') ⊆ Ω') :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : Fin (Module.finrank ℝ EuN)) (h : ℝ)
       (_ : |h| ≤ r) (u : H1ComplDirichlet q),
@@ -54,11 +56,11 @@ theorem exists_integral_cutoff_sq_diffQuot_chartInverse_le
   let U := fun z => H1ComplDirichletToLp q u
     ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))
   have hu : MemLp U 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
   have hd := hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k u
   have hb := integral_cutoff_sq_diffQuot_le_eLpNorm_weakPartial_sq hΩ hΩ' hΩ''
     hΩ'c hΩ'Ω hΩ''c hu (Lp.memLp (D k u)) hη hηc hηs hA
-    (fun x => by simpa only [Real.norm_eq_abs] using hηbound x) k hd hr hroom hh
+    (fun x => by simpa only [Real.norm_eq_abs] using hηbound x) k hd hroom hh
   have hnorm : (eLpNorm (D k u) 2 (volume.restrict Ω')).toReal ≤ K * ‖u‖ := by
     calc
       _ ≤ (eLpNorm (D k u) 2 (volume.restrict Ω)).toReal :=
@@ -76,10 +78,9 @@ theorem exists_integral_cutoff_sq_diffQuot_chartInverse_le
       mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ENNReal.toReal_nonneg hnorm 2) (sq_nonneg _)
     _ = _ := by ring
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-
-namespace DifferentialGeometry.Analysis.Sobolev
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -106,12 +107,11 @@ private theorem integral_sq_restrict_apply_le
       pow_le_pow_left₀ ENNReal.toReal_nonneg (eLpNorm_restrict_apply_le D hKΩ u) 2
     _ = _ := mul_pow _ _ _
 
-end DifferentialGeometry.Analysis.Sobolev
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -125,8 +125,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem exists_integral_sq_weakPartial_diffQuot_chartInverse_le
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω K : Set EuStd}
@@ -156,7 +154,7 @@ theorem exists_integral_sq_weakPartial_diffQuot_chartInverse_le
   let U := fun z => H1ComplDirichletToLp q u
     ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))
   have hU : MemLp U 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
   have hnorm (i) : (eLpNorm (D i u) 2 (volume.restrict Ω')).toReal ≤ ‖D i‖ * ‖u‖ :=
     eLpNorm_restrict_apply_le (D i) (subset_closure.trans hΩ'Ω) u
   have hgrad (i) : (∫ z in K, (D i u z)^2) ≤ ‖D i‖^2 * ‖u‖^2 :=
@@ -167,7 +165,7 @@ theorem exists_integral_sq_weakPartial_diffQuot_chartInverse_le
     rw [Analysis.Integration.integral_sq_eq_l2 hmem]
     have hd := eLpNorm_diffQuot_le_eLpNorm_weakPartial_local hΩ hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c
       hU (Lp.memLp (D k u)) k (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k u)
-      hδ hδroom hs
+      hδroom hs
     have hb : (eLpNorm (diffQuot k s U) 2 (volume.restrict K)).toReal ≤ ‖D k‖ * ‖u‖ := by
       calc
         _ ≤ (eLpNorm (D k u) 2 (volume.restrict Ω')).toReal :=
@@ -186,4 +184,4 @@ theorem exists_integral_sq_weakPartial_diffQuot_chartInverse_le
       add_le_add (Finset.sum_le_sum fun i _ => hgrad i) hdiff
     _ = _ := by rw [← Finset.sum_mul]; ring
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

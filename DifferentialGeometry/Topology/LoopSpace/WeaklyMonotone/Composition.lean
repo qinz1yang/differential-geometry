@@ -1,4 +1,10 @@
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+
+public section
 
 noncomputable section
 

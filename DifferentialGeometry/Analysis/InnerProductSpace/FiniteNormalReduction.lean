@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalSpectralSection
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalSpectralSection
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open scoped BigOperators
 

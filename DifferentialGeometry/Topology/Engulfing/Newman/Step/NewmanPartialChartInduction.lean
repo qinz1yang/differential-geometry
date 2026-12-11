@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanPartialChartStep
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotientData
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotientData
+public import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanPartialChartStep
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -75,10 +79,10 @@ theorem exists_simplex_step_of_relativeNewman_partial_chart
       hfixed hsat hd hRd hPd hkp hcovered hXclosed hV hXV hcodim hconn hdata
       b hnew haff T₀ hT₀ hT₀dim hXchart
   let : CompactSpace K.space := isCompact_iff_compactSpace.mp
-    (isCompact_space_of_finite_faces K hK)
+    (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   have htargetCompact : IsCompact (Subtype.val ⁻¹' (R.space ∪ P.space) : Set K.space) :=
-    (((isCompact_space_of_finite_faces R (hK.subset hRK)).union
-      (isCompact_space_of_finite_faces P (hK.subset hPK))).isClosed.preimage
+    (((PiecewiseLinear.Approximation.isCompact_space_of_finite_faces R (hK.subset hRK)).union
+      (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces P (hK.subset hPK))).isClosed.preimage
         continuous_subtype_val).isCompact
   have hqfixed : ∀ x ∈ (Subtype.val ⁻¹' L.space) ∪
       ((Subtype.val ⁻¹' (R.space ∪ P.space)) ∩ U), (q x).1 ∈ N.fixed.space := by

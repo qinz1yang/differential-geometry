@@ -1,5 +1,18 @@
-import DifferentialGeometry.Topology.Homology.SingularPair
-import Mathlib.CategoryTheory.Abelian.CommSq
+module
+
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Homology.QuasiIso
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+public import Mathlib.CategoryTheory.Preadditive.Biproducts
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
+
+@[expose] public section
 
 open CategoryTheory Limits Simplicial Opposite HomologicalComplex
 
@@ -7,7 +20,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.MayerVietoris
 
 section CokerIso
 
@@ -106,7 +119,7 @@ instance : Mono (j₂ A B R) :=
   inferInstanceAs (Mono (SSet.chainComplexMap
     (SSetPair.of (SSet.Subcomplex.homOfLE (le_sup_right : B ≤ A ⊔ B))).hom R))
 
-@[reassoc (attr := simp)]
+@[reassoc]
 lemma lift_desc :
     biprod.lift (ι₁ A B R) (-(ι₂ A B R)) ≫ biprod.desc (j₁ A B R) (j₂ A B R) = 0 := by
   simp [ι₁_j₁]
@@ -137,7 +150,10 @@ theorem mvShortComplex_shortExact : (mvShortComplex A B R).ShortExact where
   exact := (isPushout A B R).exact_shortComplex
   mono_f := by
     dsimp [mvShortComplex]
-    exact mono_of_mono_fac (biprod.lift_fst _ _)
+    have hι₁ : Mono (ι₁ A B R) :=
+      inferInstanceAs (Mono (SSet.chainComplexMap
+        (SSetPair.of (SSet.Subcomplex.homOfLE (inf_le_left : A ⊓ B ≤ A))).hom R))
+    exact @biprod.mono_lift_of_mono_left _ _ _ _ _ _ _ _ _ hι₁
   epi_g := (isPushout A B R).epi_shortComplex_g
 
 def mvδ (n : ℕ) :
@@ -341,4 +357,4 @@ lemma homologyπ_homologyCokerIso_hom (n : ℕ) :
       SSet.homologyMap (excisionPairMap A B).right R n ≫ (pairSup A B).homologyπ R n := by
   rw [← homologyMap_excisionPairMap, homologyMap_right_homologyπ]
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.MayerVietoris

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalDefect
-import DifferentialGeometry.Analysis.Asymptotics.SmallDrop
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.SmallDrop
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalDefect
+
+public section
 
 section
 
@@ -22,7 +26,6 @@ private theorem integral_annulus_eq_sub_closedBall
     filter_upwards [(measure_eq_zero_iff_ae_notMem).mp (Measure.addHaar_sphere volume b r)]
       with z hz
     have hne : dist z b ≠ r := by simpa only [mem_sphere] using hz
-    apply propext
     change (r ≤ dist z b ∧ dist z b ≤ R) ↔ (dist z b ≤ R ∧ ¬ dist z b ≤ r)
     constructor
     · rintro ⟨hr, hR⟩
@@ -30,7 +33,7 @@ private theorem integral_annulus_eq_sub_closedBall
     · rintro ⟨hR, hr⟩
       exact ⟨(lt_of_not_ge hr).le, hR⟩
   rw [setIntegral_congr_set heq]
-  exact setIntegral_sdiff measurableSet_closedBall hf (closedBall_subset_closedBall hrR)
+  exact setIntegral_sdiff measurableSet_closedBall hf (_root_.Metric.closedBall_subset_closedBall hrR)
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -84,7 +87,7 @@ theorem exists_dyadic_radius_energy_le_add_minimizing_defect
   have heanti : Antitone e := by
     intro i j hij
     exact setIntegral_mono_set (hi i) (Eventually.of_forall hn)
-      (Eventually.of_forall (closedBall_subset_closedBall (hradanti hij)))
+      (Eventually.of_forall (_root_.Metric.closedBall_subset_closedBall (hradanti hij)))
   have hetotal : e 0 ≤ B := by
     exact (setIntegral_mono_set (weaklyMonotoneDiskCompetitor_integrable_energy g hu)
       (Eventually.of_forall hn) (Eventually.of_forall (hball 0))).trans htotal

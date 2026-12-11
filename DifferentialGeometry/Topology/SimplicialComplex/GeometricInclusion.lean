@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationMap
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedMaps
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationMap
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedMaps
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +19,6 @@ theorem geometricSpace_mono (h : K ≤ L) : K.space ⊆ L.space := by
   obtain ⟨s, hs, hx⟩ := Geometry.SimplicialComplex.mem_space_iff.mp hx
   exact Geometry.SimplicialComplex.mem_space_iff.mpr ⟨s, h hs, hx⟩
 
-
 def geometricInclusion (h : K ≤ L) : TopCat.of K.space ⟶ TopCat.of L.space :=
   TopCat.ofHom ⟨Set.inclusion (geometricSpace_mono h), continuous_subtype_val.subtype_mk _⟩
 
@@ -23,7 +26,6 @@ omit [LinearOrder E] in
 @[simp]
 theorem geometricInclusion_val (h : K ≤ L) (x : K.space) :
     (geometricInclusion h x : E) = x := rfl
-
 
 @[reassoc]
 theorem geometricSingularMap_inclusion (h : K ≤ L) :

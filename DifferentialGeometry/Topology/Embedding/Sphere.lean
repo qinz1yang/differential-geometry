@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Euclidean.Inversion.Calculus
-import Mathlib.Analysis.Normed.Module.Span
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Analysis.Normed.Module.Span
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Embedding.LinearEquiv
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+
+public section
 
 open scoped Manifold ContDiff RealInnerProductSpace
 
@@ -41,7 +45,7 @@ private theorem sphereFlattening_mem_maximalAtlas (v : E) :
   · apply ContDiffOn.contMDiffOn
     change ContDiffOn ℝ ∞ (fun x => inversion v 2 x + v) _
     exact (contDiffOn_const.inversion contDiffOn_const contDiffOn_id
-      (fun x hx => hx.1)).add contDiffOn_const
+      (fun x hx => by exact hx.1)).add contDiffOn_const
   · apply ContDiffOn.contMDiffOn
     change ContDiffOn ℝ ∞ (fun x => inversion v 2 (x + -v)) _
     exact contDiffOn_const.inversion contDiffOn_const
@@ -77,7 +81,7 @@ private theorem sphereFlattening_apply (v x : Metric.sphere (0 : E) 1) (hx : x �
     _ = _ := by
       match_scalars
       all_goals field_simp
-      all_goals ring
+      ring
 
 def sphereChartEquiv {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
     (v : Metric.sphere (0 : E) 1) : (EuclideanSpace ℝ (Fin n) × ℝ) ≃L[ℝ] E := by
@@ -110,7 +114,6 @@ theorem sphereChartEquiv_norm_sq {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
     _ = ‖(U.symm p.1 : E)‖ ^ 2 + ‖p.2 • (v : E)‖ ^ 2 := by
       simpa only [← sq] using norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ ho
     _ = _ := by simp [Submodule.norm_coe, norm_smul, sq_abs]
-
 
 private theorem sphereChartEquiv_apply_zero {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
     (v : Metric.sphere (0 : E) 1) (u : EuclideanSpace ℝ (Fin n)) :

@@ -1,0 +1,50 @@
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Landing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereGlobalFaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointCertificate
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Manifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+def sphereStrongCertificateOfAdapted :
+    StrongCertificate sphereW (Geometrization.GraphPresentation.BoundaryTori.empty sphereW) :=
+  strongCertificateOfAdapted (spherePreparedGraphManifoldRows sphereJunctions)
+    (sphereSafe sphereJunctions) sphereJointPreparedAdaptedEdgeRimData
+
+theorem sphereStrongCertificateOfAdapted_handleCount :
+    sphereStrongCertificateOfAdapted.1.handleCount = 2 :=
+  rfl
+
+theorem sphereStrongCertificateOfAdapted_circ :
+    sphereStrongCertificateOfAdapted.1.circ = sphereStrongCertificate.1.circ :=
+  rfl
+
+theorem sphereStrongCertificateOfAdapted_handle (h : Fin 2) :
+    sphereStrongCertificateOfAdapted.1.handle h = sphereStrongCertificate.1.handle h :=
+  rfl
+
+theorem sphereStrongCertificateOfAdapted_rimChart (h : Fin 2) (b : Bool) :
+    sphereStrongCertificateOfAdapted.1.rimChart h b =
+      sphereStrongCertificate.1.rimChart h b :=
+  rfl
+
+theorem sphereStrongCertificateOfAdapted_handle_range (h : Fin 2) :
+    range (sphereStrongCertificateOfAdapted.1.handle h).map =
+      (spherePreparedGraphManifoldRows sphereJunctions).rows.edge.wholeComponent
+        ((spherePreparedGraphManifoldRows sphereJunctions).rows.edgeModels.componentEquiv
+          (.inl (sphereJointPreparedAdaptedEdgeRimData.labelled.edgeLink.handleEquiv h))) :=
+  strongCertificateOfAdapted_handle_range (spherePreparedGraphManifoldRows sphereJunctions)
+    (sphereSafe sphereJunctions) sphereJointPreparedAdaptedEdgeRimData h
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

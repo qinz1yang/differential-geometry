@@ -2,18 +2,20 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Faithfulness
-import Mathlib.RingTheory.Etale.Weakly
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.TotallySplit
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Faithfulness
 
-namespace DifferentialGeometry.HyperbolicBoundary
+@[expose] public section
+
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
+
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
 open DifferentialGeometry.Hyperbolic
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
 open Matrix
 
 variable {n : ℕ}
@@ -53,7 +55,8 @@ theorem inv_mul_mul_smul_eq {c x : ℝ} (d : ℝ) (hc : c ≠ 0) :
 theorem boundaryRep_smul {w : LorVec n} (c : ℝ) (hc : c ≠ 0) :
     boundaryRep (c • w) = boundaryRep w := by
   funext a
-  have htc : tc (c • w) = c * tc w := tc_smul c w
+  have htc : tc (c • w) = c * tc w := by
+    simpa only [tc, smul_eq_mul] using Pi.smul_apply c w (Sum.inr 0)
   change (tc (c • w))⁻¹ * ((c • w) a) = (tc w)⁻¹ * (w a)
   rw [htc, Pi.smul_apply, smul_eq_mul]
   exact inv_mul_mul_smul_eq (tc w) hc
@@ -123,7 +126,7 @@ section QuotientDescent
 
 theorem boundary_smul_eq_self_of_mem_center (hn : 1 ≤ n) (z : LorGrp n)
     (hz : z ∈ Subgroup.center (LorGrp n)) (v : BoundaryH n) : z • v = v := by
-  rcases DifferentialGeometry.ProjectiveOrthogonalGroup.Center.center_coe_eq hn hz with h1 | h1
+  rcases DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.center_coe_eq hn hz with h1 | h1
   · have hz1 : z = 1 := Subtype.ext h1
     rw [hz1]
     exact one_smul _ v
@@ -426,9 +429,9 @@ theorem po_boundary_smul_eq_one (hn : 2 ≤ n) {g : PO n 1}
     · have hA1 : A = 1 := Subtype.ext h1
       rw [hA1]
       exact Subgroup.one_mem _
-    · have hAneg : A = ⟨-1, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_unitary⟩ := Subtype.ext h1
+    · have hAneg : A = ⟨-1, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_unitary⟩ := Subtype.ext h1
       rw [hAneg]
-      exact DifferentialGeometry.ProjectiveOrthogonalGroup.Center.neg_one_mem_center (n := n)
+      exact DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.neg_one_mem_center (n := n)
   rw [QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff]
   exact hAcent
 
@@ -447,4 +450,4 @@ theorem eq_of_po_boundary_smul_eq (hn : 2 ≤ n) {a b : PO n 1}
 
 end BoundaryFaithfulness
 
-end DifferentialGeometry.HyperbolicBoundary
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

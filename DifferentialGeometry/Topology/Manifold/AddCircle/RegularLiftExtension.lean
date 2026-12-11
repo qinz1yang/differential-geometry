@@ -1,12 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Homeomorph.Ball
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+module
+
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Homeomorph.Ball
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,10 +16,6 @@ open scoped ContDiff Manifold
 
 namespace AddCircle
 
-/-- A regular degree-one lift yields the actual circle diffeomorphism and an
-ambient disk-preserving extension of that same phase. The extension is
-constructed by the existing periodic-curve isotopy theorem, with support away
-from the center. No diffeomorphism, injectivity, or extension is assumed. -/
 theorem exists_diffeomorph_extension_of_regular_degree_one_lift
     {σ : C(loopCircle, loopCircle)} {ψ : ℝ → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hperiod : ∀ t, ψ (t + 1) = ψ t + 1)
@@ -52,7 +47,7 @@ theorem exists_diffeomorph_extension_of_regular_degree_one_lift
     (isSmoothEmbedding_coe_sphere (E := ℂ) (n := 1)).comp_of_boundarylessManifold hA
       (by simp)
   obtain ⟨Φ, _, _, _, htrack, K, _, hK, hfix⟩ :=
-    PeriodicCurve.exists_compactly_supported_ambient_isotopy_of_increasing_lift
+    DifferentialGeometry.Topology.Embedding.exists_compactly_supported_ambient_isotopy_of_increasing_lift
       hf hψ hperiod hder isOpen_compl_singleton
       (show range f ⊆ ({0} : Set ℂ)ᶜ from by
         rintro _ ⟨θ, rfl⟩

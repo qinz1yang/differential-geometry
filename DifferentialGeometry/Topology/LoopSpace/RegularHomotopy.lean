@@ -1,13 +1,10 @@
-import DifferentialGeometry.Topology.LoopSpace.Regular
-import DifferentialGeometry.Analysis.Calculus.Derivative.AffineCurveFamilies
+module
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineCurveFamilies
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
+public import DifferentialGeometry.Topology.LoopSpace.Regular
 
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -20,8 +17,6 @@ variable {K E F : Type*} [TopologicalSpace K]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
-
-
 
 theorem exists_regular_affine_homotopy (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 e) {r : F → M} {U : Set F}

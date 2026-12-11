@@ -1,13 +1,17 @@
-import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
-import DifferentialGeometry.Geometry.Comparison.CanonicalLocalAngle
-import Mathlib.Tactic.FinCases
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Data.Fin.VecNotation
+public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
+public import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem germComparisonAngle_IccExtend_adjacent_sum_le_pi
     {X : Type*} [MetricSpace X] {κ a b h S : ℝ} (hκ : 0 ≤ κ)
@@ -53,4 +57,4 @@ theorem germComparisonAngle_IccExtend_adjacent_sum_le_pi
     germComparisonAngle κ β (fun t => IccExtend (hah.le.trans hhb.le) σ (h + t)) ≤ Real.pi at hadj
   rwa [germComparisonAngle_comm κ _ β] at hadj
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

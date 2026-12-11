@@ -3,8 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionBlocks
-import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingDoubleCrossing
+module
+
+public import DifferentialGeometry.Topology.Order.FinsetBounds
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetOfCrossing
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionBlocks
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionStarInj
+public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingDoubleCrossing
+
+public section
 
 open Set Topology Metric
 open scoped Manifold
@@ -176,9 +183,9 @@ theorem exists_pos_hasStableCrossingBlocks_regionGluedMap (D : SingularTwoCell M
   have hOu : IsOpen (⋃ p ∈ t, O p p.2) := isOpen_biUnion fun p _ => hOo p p.2
   obtain ⟨m₀, hm₀, hΦ⟩ := exists_pos_doublePointSet_inter_subset hS D.continuousOn hκ hQ'c hOu ht
   obtain ⟨e₁, he₁, he₁le⟩ :=
-    Finset.exists_pos_forall_le_of_pos t (fun p => ε₀ p p.2) fun p _ => hε₀ p p.2
+    _root_.Finset.exists_pos_forall_le_of_pos t (fun p => ε₀ p p.2) fun p _ => hε₀ p p.2
   obtain ⟨e₂, he₂, he₂le⟩ :=
-    Finset.exists_pos_forall_le_of_pos t (fun p => lam₀ p p.2) fun p _ => hlam₀ p p.2
+    _root_.Finset.exists_pos_forall_le_of_pos t (fun p => lam₀ p p.2) fun p _ => hlam₀ p p.2
   obtain ⟨Vs, Λ, hΛ, -, hdisp⟩ := exists_vertex_displacement_lipschitz R hRfin
   have hK₁ : IsCompact (⇑ec '' (⇑D '' Rc.space)) :=
     (hRcomp.image_of_continuousOn (D.continuousOn.mono hRdom)).image_of_continuousOn
@@ -311,25 +318,20 @@ theorem exists_pos_hasStableCrossingBlocks_regionGluedMap (D : SingularTwoCell M
 
 open Classical in
 theorem exists_protectedSubdivision_in_adaptedChart [CompactSpace M]
-    (D : SingularTwoCell M) {BdM C Z O W V : Set M} {η κ δ ε : ℝ}
+    (D : SingularTwoCell M) {BdM C Z W V : Set M} {η κ δ ε : ℝ}
     (hloc : ∀ x ∈ D.domain, ∃ U ∈ 𝓝[D.domain] x, InjOn (⇑D) U)
-    (hfiber : ∀ y, (D.domain ∩ ⇑D ⁻¹' {y}).encard ≤ 2)
     (hproper : D.domain ∩ ⇑D ⁻¹' BdM = frontier D.domain)
     (hmapC : MapsTo (⇑D) D.domain C)
-    (hnormal : ∀ y ∈ doublePointSet (⇑D) D.domain ∩ O,
-      ∃ e₀ ∈ atlas (EuclideanSpace ℝ (Fin 3)) M, y ∈ e₀.source ∧
-        HasPLNormalDoubleCrossingAt (e₀ ∘ ⇑D) (D.domain ∩ ⇑D ⁻¹' e₀.source)
-          (e₀ '' (e₀.source ∩ BdM)) (e₀ y))
-    (hZclosed : IsClosed Z) (hOopen : IsOpen O) (hZO : Z ⊆ O)
+    (hZclosed : IsClosed Z)
     (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
     (ℓ : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ) (hec : ec ∈ (plGroupoid 3).maximalAtlas M)
-    (hℓ : ℓ ≠ 0) (hVopen : IsOpen V) (hVec : closure V ⊆ ec.source)
+    (hVopen : IsOpen V) (hVec : closure V ⊆ ec.source)
     (hCchart : ∀ x ∈ ec.source, x ∈ C ↔ 0 ≤ ℓ (ec x))
     (hBdchart : ∀ x ∈ ec.source, x ∈ BdM ↔ ℓ (ec x) = 0)
     (Rc Lc Ac : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))
     {Ω Nb : Set (EuclideanSpace ℝ (Fin 2))}
-    (hRfin : Rc.faces.Finite) (hRman : IsCombinatorialManifoldWithBoundary 2 Rc)
-    (hLR : Lc.faces ⊆ Rc.faces) (hAR : Ac.faces ⊆ Rc.faces)
+    (hRfin : Rc.faces.Finite)
+    (hAR : Ac.faces ⊆ Rc.faces)
     (hRdom : Rc.space ⊆ D.domain) (hRV : Rc.space ⊆ ⇑D ⁻¹' V)
     (hLspace : Lc.space = Rc.space ∩ frontier D.domain)
     (hΩ : IsOpen Ω) (hΩR : D.domain ∩ Ω ⊆ Rc.space) (hNb : IsOpen Nb)
@@ -376,12 +378,6 @@ theorem exists_protectedSubdivision_in_adaptedChart [CompactSpace M]
                     (⇑e₁ '' (e₁.source ∩ BdM)) (e₁ y)) ∧
             HasStableCrossingBlocks (regionGluedMap D ec R φ Rc) D.domain ec ℓ BdM
               (Z ∩ closure (V \ closure W)) (η / 2) := by
-  let _ := hfiber
-  let _ := hnormal
-  let _ := hOopen
-  let _ := hZO
-  let _ := hRman
-  let _ := hLR
   have hVs : V ⊆ ec.source := subset_closure.trans hVec
   have hRsrc : Rc.space ⊆ ⇑D ⁻¹' ec.source := fun x hx => hVs (hRV hx)
   have : Finite Rc.faces := hRfin.to_subtype
@@ -472,7 +468,7 @@ theorem exists_protectedSubdivision_in_adaptedChart [CompactSpace M]
       toFun := regionGluedMap D ec R φ Rc
       isPLOn := isPLOn_regionGluedMap D hec hVs R Rc hRfin' hRsp hRdom φ c7 hΩ hΩR
         isClosed_closure hKcΩ hgK }
-  exact hasPLNormalDoubleCrossingAt_of_isStableCrossingBlock D' ec ℓ hec hℓ hBdchart (hblk i)
+  exact hasPLNormalDoubleCrossingAt_of_isStableCrossingBlock D' ec ℓ hec hBdchart (hblk i)
     hyDP hi
 
 end MetricAmbient

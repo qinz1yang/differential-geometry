@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+
+public section
 
 noncomputable section
 
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -17,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [IsManifold J 1 N]
 
-namespace tensor0SFamilyContinuousOnSet
+
 
 theorem of_surjective_localPullMetric
     {s : ℕ} {K : Set ℝ}
@@ -38,7 +42,7 @@ theorem of_surjective_localPullMetric
     let B : Set N := (trivializationAt F (TangentSpace J) (f x₀)).baseSet
     have hBopen : IsOpen B := (trivializationAt F (TangentSpace J) (f x₀)).open_baseSet
     let w : Fin s → (y : N) → TangentSpace J y := fun i y =>
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := J) (f x₀) (idx i) y
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := J) (f x₀) (idx i) y
     intro q hq
     obtain ⟨x, hx⟩ := hsurj q.2
     let Y := (hf x).localInverse
@@ -59,10 +63,10 @@ theorem of_surjective_localPullMetric
           (mfderiv J I Y y (w i y))) V := by
       intro i
       have hv : ContMDiffOn J (J.prod 𝓘(ℝ, F)) ∞
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := J) (f x₀) (idx i)) B :=
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (f x₀) (idx i)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := J) (f x₀) (idx i)) B :=
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (f x₀) (idx i)
       have hv' : ContMDiffOn J (J.prod 𝓘(ℝ, F)) ∞
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := J) (f x₀) (idx i)) V :=
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := J) (f x₀) (idx i)) V :=
         hv.mono inter_subset_right
       have ht : ContMDiffOn J.tangent I.tangent ∞
           (tangentMapWithin J I (Y : N → M) V) (TotalSpace.proj ⁻¹' V) :=
@@ -70,20 +74,20 @@ theorem of_surjective_localPullMetric
           hVopen.uniqueMDiffOn
       have ht' : ContMDiffOn J (I.prod 𝓘(ℝ, E)) ∞
           (fun y : N => tangentMapWithin J I (Y : N → M) V
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := J) (f x₀) (idx i) y)) V :=
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := J) (f x₀) (idx i) y)) V :=
         ht.comp hv' (fun y hy => hy)
       have ht'' : ContMDiffOn J (I.prod 𝓘(ℝ, E)) ∞
           (fun y : N => TotalSpace.mk' E (E := fun x : M => TangentSpace I x) (Y y)
             (mfderiv J I (Y : N → M) y
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
                 (I := J) (f x₀) (idx i) y))) V := by
         apply ht'.congr
         intro y hy
         change (⟨Y y, mfderiv J I (Y : N → M) y
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
               (I := J) (f x₀) (idx i) y)⟩ : TangentBundle I M) =
           ⟨Y y, mfderivWithin J I (Y : N → M) V y
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
               (I := J) (f x₀) (idx i) y)⟩
         rw [mfderivWithin_eq_mfderiv (hVopen.uniqueMDiffOn y hy) (hYDiff y hy.1)]
       exact ht''.continuousOn
@@ -136,6 +140,6 @@ theorem of_surjective_localPullMetric
       hGs.congr hev.symm
     exact hFa.continuousWithinAt
 
-end tensor0SFamilyContinuousOnSet
 
-end DifferentialGeometry.Geometry.Curvature
+
+end DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet

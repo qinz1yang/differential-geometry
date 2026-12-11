@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle
+open _root_.Bundle
 open CovariantDerivative
 open scoped Manifold ContDiff
 
@@ -20,28 +24,25 @@ section Smoothness
 variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 
 def ConnectionFamilySmooth
-    (G : MetricConnectionFamily (I := I) (M := M) Time) : Prop :=
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time) : Prop :=
   forall t : Time, ContMDiffCovariantDerivative (G.connection t) ∞
 
-
 theorem connection_smooth_at_of_connectionFamilySmooth
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (hG : ConnectionFamilySmooth G) (t : Time) :
     ContMDiffCovariantDerivative (G.connection t) ∞ :=
   hG t
 
-
 def ConnectionFamilySmoothOn
-    {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) : Prop :=
-  forall t : RealTimeInterval.FlowTime D, ContMDiffCovariantDerivative (G.connectionAt t) ∞
-
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) : Prop :=
+  forall t : Analysis.TimeInterval.RealTimeInterval.FlowTime D, ContMDiffCovariantDerivative (G.connectionAt t) ∞
 
 theorem connection_smooth_at_of_connectionFamilySmoothOn
-    {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D)
     (hG : ConnectionFamilySmoothOn (I := I) (M := M) G)
-    (t : RealTimeInterval.FlowTime D) :
+    (t : Analysis.TimeInterval.RealTimeInterval.FlowTime D) :
     ContMDiffCovariantDerivative (G.connectionAt t) ∞ :=
   hG t
 

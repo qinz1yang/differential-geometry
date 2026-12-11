@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.BoundaryFan
-import DifferentialGeometry.Topology.PlanarJordan.VertexArcs
+module
+
+public import DifferentialGeometry.Topology.PlanarJordan.BoundaryFan
+public import DifferentialGeometry.Topology.PlanarJordan.VertexArcs
+
+public section
 
 open Set
 
@@ -157,7 +161,7 @@ theorem exists_homeomorph_image_vertex_fan_of_nontrivial {ι : Type*} (s : Finse
       rintro rfl
       exact hx.2 (he₀p k hk)
     have hmem : e₀ y ∈ e₀ '' inside C := ⟨y, hAI k hk ⟨hy, hyp⟩, rfl⟩
-    rwa [image_inside, he₀C] at hmem
+    rwa [image_inside_homeomorph, he₀C] at hmem
   let P := B i ∪ B j
   have hP : IsArcBetween P (p i) (p j) := (hB i hi).reverse.concatenate (hB j hj)
     (fun _ hx hy => (hBB i hi j hj hij).subset ⟨hx, hy⟩)
@@ -356,7 +360,7 @@ end DifferentialGeometry.Topology.PlanarJordan
 
 namespace Graph
 
-open Schoenflies DifferentialGeometry.Topology.PlanarJordan
+open Schoenflies
 open scoped Graph
 
 theorem IsDrawing.exists_homeomorph_radial_vertex_fan

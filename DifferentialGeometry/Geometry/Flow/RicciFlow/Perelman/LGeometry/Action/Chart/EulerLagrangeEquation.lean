@@ -1,29 +1,32 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.ForceRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Variation.MovingMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Basic
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Inverse
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Christoffel
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.ForceRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Basic
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Christoffel
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Inverse
+public import DifferentialGeometry.Geometry.Geodesic.PhaseField
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Filter Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor.Coordinates (chartCoordCLM)
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear (chartCoordCLM)
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 universe u uE uH
 
@@ -33,28 +36,28 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lGramPair_deriv
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (p : M)
     (u q : Real → E) (r : Real) (q' z : E)
     (ht : T - r ^ 2 ∈ D.regular)
     (hy : u r ∈ interior (extChartAt I p).target)
     (hu : HasDerivAt u (q r) r) (hq : HasDerivAt q q' r) :
     HasDerivAt
       (fun s ↦ inner Real
-        (chartGramOp (I := I) S.family p (T - s ^ 2, u s) (q s)) z)
+        (Family.Gram.chartGramOp (I := I) (S.family D) p (T - s ^ 2, u s) (q s)) z)
       (inner Real
-          (chartGramOp (I := I) S.family p (T - r ^ 2, u r)
+          (Family.Gram.chartGramOp (I := I) (S.family D) p (T - r ^ 2, u r)
             (q' + chartChristoffelContraction (I := I)
-              (S.base.metric (T - r ^ 2)) p (q r) (q r) (u r))) z +
+              (S.metric (T - r ^ 2)) p (q r) (q r) (u r))) z +
         inner Real
-          (chartGramOp (I := I) S.family p (T - r ^ 2, u r) (q r))
+          (Family.Gram.chartGramOp (I := I) (S.family D) p (T - r ^ 2, u r) (q r))
           (chartChristoffelContraction (I := I)
-            (S.base.metric (T - r ^ 2)) p (q r) z (u r)) +
+            (S.metric (T - r ^ 2)) p (q r) z (u r)) +
         4 * r * S.ricciAt (T - r ^ 2)
           ((extChartAt I p).symm (u r))
           (vec2 (trivFromE (I := I) p ((extChartAt I p).symm (u r)) (q r))
@@ -64,7 +67,7 @@ private theorem lGramPair_deriv
   let alpha : Real → M := lPhaseCurve (I := I) p w
   let A : ∀ s, TangentSpace I (alpha s) := lPhaseVelocity (I := I) p w
   let Z : ∀ s, TangentSpace I (alpha s) := lPhaseVelocity (I := I) p wz
-  let g := S.base.metric (T - r ^ 2)
+  let g := S.metric (T - r ^ 2)
   have htarget : ∀ᶠ s in nhds r, u s ∈ (extChartAt I p).target :=
     hu.continuousAt.eventually
       ((isOpen_extChartAt_target (I := I) p).mem_nhds (interior_subset hy))
@@ -90,7 +93,7 @@ private theorem lGramPair_deriv
       lPhaseVelocity_diff (I := I) p wz r hu.differentiableAt hconst.differentiableAt hy
     refine hz.congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ ?_)
     rfl
-  have hcurve_eq : chartCurve (I := I) p alpha =ᶠ[nhds r] u := by
+  have hcurve_eq : AlongCurve.chartCurve (I := I) p alpha =ᶠ[nhds r] u := by
     filter_upwards [htarget] with s hs
     exact (extChartAt I p).right_inv hs
   have hA_eq : chartRepAtBase (I := I) p alpha A =ᶠ[nhds r] q := by
@@ -103,7 +106,7 @@ private theorem lGramPair_deriv
         (trivializationAt E (TangentSpace I) p).baseSet := by
       rw [TangentBundle.trivializationAt_baseSet]
       exact hssrc
-    exact trivToE_trivFromE (I := I) p hsbase (q s)
+    exact (trivializationAt E (TangentSpace (I)) (p)).continuousLinearMapAt_symmL (R := ℝ) hsbase (q s)
   have hZ_eq : chartRepAtBase (I := I) p alpha Z =ᶠ[nhds r]
       (fun _ : Real ↦ z) := by
     filter_upwards [htarget] with s hs
@@ -115,12 +118,12 @@ private theorem lGramPair_deriv
         (trivializationAt E (TangentSpace I) p).baseSet := by
       rw [TangentBundle.trivializationAt_baseSet]
       exact hssrc
-    exact trivToE_trivFromE (I := I) p hsbase z
+    exact (trivializationAt E (TangentSpace (I)) (p)).continuousLinearMapAt_symmL (R := ℝ) hsbase z
   have hcovA : covDerivAlong (I := I) g alpha A r =
       trivFromE (I := I) p (alpha r)
         (q' + chartChristoffelContraction (I := I) g p
           (q r) (q r) (u r)) := by
-    have hinv := covDeriv_chartAt (I := I) g alpha A r p
+    have hinv := Derivative.covDeriv_chartAt (I := I) g alpha A r p
       halpha hsource hAdiff
     rw [chartCovDerivAlong_def, hA_eq.deriv_eq, hq.deriv,
       hcurve_eq.deriv_eq, hu.deriv, hA_eq.eq_of_nhds,
@@ -130,7 +133,7 @@ private theorem lGramPair_deriv
       trivFromE (I := I) p (alpha r)
         (chartChristoffelContraction (I := I) g p
           (q r) z (u r)) := by
-    have hinv := covDeriv_chartAt (I := I) g alpha Z r p
+    have hinv := Derivative.covDeriv_chartAt (I := I) g alpha Z r p
       halpha hsource hZdiff
     rw [chartCovDerivAlong_def, hZ_eq.deriv_eq, hconst.deriv,
       hcurve_eq.deriv_eq, hu.deriv, hZ_eq.eq_of_nhds,
@@ -140,33 +143,33 @@ private theorem lGramPair_deriv
     halpha hAdiff hZdiff
   refine (hmove.congr_of_eventuallyEq ?_).congr_deriv ?_
   · filter_upwards [htarget] with s hs
-    rw [chartGramOp_inner]
+    rw [Family.Gram.chartGramOp_inner]
     rfl
   · rw [hcovA, hcovZ]
     rw [show alpha r = (extChartAt I p).symm (u r) from rfl]
     simp only [A, Z, w, wz, lPhaseVelocity, lPhaseCurve]
     have hgramA :
-        (S.base.metric (T - r ^ 2)).inner ((extChartAt I p).symm (u r))
+        (S.metric (T - r ^ 2)).inner ((extChartAt I p).symm (u r))
             (trivFromE (I := I) p ((extChartAt I p).symm (u r))
               (q' + chartChristoffelContraction (I := I) g p
                 (q r) (q r) (u r)))
             (trivFromE (I := I) p ((extChartAt I p).symm (u r)) z) =
           inner Real
-            (chartGramOp (I := I) S.family p (T - r ^ 2, u r)
+            (Family.Gram.chartGramOp (I := I) (S.family D) p (T - r ^ 2, u r)
               (q' + chartChristoffelContraction (I := I) g p
                 (q r) (q r) (u r))) z := by
-      exact (chartGramOp_inner (I := I) S.family p (T - r ^ 2, u r)
+      exact (Family.Gram.chartGramOp_inner (I := I) (S.family D) p (T - r ^ 2, u r)
         (q' + chartChristoffelContraction (I := I) g p
           (q r) (q r) (u r)) z).symm
     have hgramZ :
-        (S.base.metric (T - r ^ 2)).inner ((extChartAt I p).symm (u r))
+        (S.metric (T - r ^ 2)).inner ((extChartAt I p).symm (u r))
             (trivFromE (I := I) p ((extChartAt I p).symm (u r)) (q r))
             (trivFromE (I := I) p ((extChartAt I p).symm (u r))
               (chartChristoffelContraction (I := I) g p (q r) z (u r))) =
-          inner Real (chartGramOp (I := I) S.family p
+          inner Real (Family.Gram.chartGramOp (I := I) (S.family D) p
             (T - r ^ 2, u r) (q r))
             (chartChristoffelContraction (I := I) g p (q r) z (u r)) := by
-      exact (chartGramOp_inner (I := I) S.family p (T - r ^ 2, u r) (q r)
+      exact (Family.Gram.chartGramOp_inner (I := I) (S.family D) p (T - r ^ 2, u r) (q r)
         (chartChristoffelContraction (I := I) g p (q r) z (u r))).symm
     dsimp only [g] at hgramA hgramZ
     dsimp only [g]
@@ -176,26 +179,26 @@ private theorem lGramPair_deriv
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lGramPair_shift
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a : Real) (p : M) (u q : Real → E) (r : Real) (q' z : E)
     (ht : T - (a + r) ^ 2 ∈ D.regular)
     (hy : u r ∈ interior (extChartAt I p).target)
     (hu : HasDerivAt u (q r) r) (hq : HasDerivAt q q' r) :
     HasDerivAt
       (fun x => inner Real
-        (chartGramOp (I := I) S.family p
+        (Family.Gram.chartGramOp (I := I) (S.family D) p
           (T - (a + x) ^ 2, u x) (q x)) z)
       (inner Real
-          (chartGramOp (I := I) S.family p
+          (Family.Gram.chartGramOp (I := I) (S.family D) p
             (T - (a + r) ^ 2, u r)
             (q' + chartChristoffelContraction (I := I)
-              (S.base.metric (T - (a + r) ^ 2)) p
+              (S.metric (T - (a + r) ^ 2)) p
               (q r) (q r) (u r))) z +
         inner Real
-          (chartGramOp (I := I) S.family p
+          (Family.Gram.chartGramOp (I := I) (S.family D) p
             (T - (a + r) ^ 2, u r) (q r))
           (chartChristoffelContraction (I := I)
-            (S.base.metric (T - (a + r) ^ 2)) p
+            (S.metric (T - (a + r) ^ 2)) p
             (q r) z (u r)) +
         4 * (a + r) * S.ricciAt (T - (a + r) ^ 2)
           ((extChartAt I p).symm (u r))
@@ -229,9 +232,9 @@ private theorem lGramPair_shift
   have hcomp := habs.comp r hplus
   refine (hcomp.congr_of_eventuallyEq (Eventually.of_forall fun x ↦ ?_)).congr_deriv ?_
   · change inner Real
-        (chartGramOp (I := I) S.family p (T - (a + x) ^ 2, u x) (q x)) z =
+        (Family.Gram.chartGramOp (I := I) (S.family D) p (T - (a + x) ^ 2, u x) (q x)) z =
       inner Real
-        (chartGramOp (I := I) S.family p
+        (Family.Gram.chartGramOp (I := I) (S.family D) p
           (T - (a + x) ^ 2, u (a + x - a)) (q (a + x - a))) z
     have hax : a + x - a = x := by ring
     rw [hax]
@@ -241,47 +244,47 @@ private theorem lGramPair_shift
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
 private theorem lPosRep_apply
-    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (q : Real → E) (r : Real) (w : E) :
-    lChartPositionDerivativeRepresentative (I := I) S T a p u q r w =
+    lChartPositionDerivativeRepresentative (I := I) S D T a p u q r w =
       (1 / 2 : Real) *
           inner Real
-            (((fderiv Real (chartGramOp (I := I) S.family p)
+            (((fderiv Real (Family.Gram.chartGramOp (I := I) (S.family D) p)
               (T - (a + r) ^ 2, u.toFun r)) (0, w)) (q r)) (q r) +
         2 * (a + r) ^ 2 *
           chartScalCov (I := I) S p
             (T - (a + r) ^ 2, u.toFun r) w := by
   classical
   have hcoord (i : Fin (Module.finrank Real E)) :
-      chartCoordCLM E i w = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w i := rfl
+      chartCoordCLM E i w = (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr w i := rfl
   have hkin :
       (∑ i : Fin (Module.finrank Real E),
         inner Real
             (((1 / 2 : Real) •
-              (fderiv Real (chartGramOp (I := I) S.family p)
+              (fderiv Real (Family.Gram.chartGramOp (I := I) (S.family D) p)
                 (T - (a + r) ^ 2, u.toFun r))
-                (0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) (q r)) (q r) *
+                (0, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)) (q r)) (q r) *
           chartCoordCLM E i w) =
         (1 / 2 : Real) *
           inner Real
-            (((fderiv Real (chartGramOp (I := I) S.family p)
+            (((fderiv Real (Family.Gram.chartGramOp (I := I) (S.family D) p)
               (T - (a + r) ^ 2, u.toFun r)) (0, w)) (q r)) (q r) := by
     simp_rw [hcoord]
-    conv_rhs => rw [← (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr w]
+    conv_rhs => rw [← (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr w]
     simp only [smul_apply, real_inner_smul_left]
     change (∑ i : Fin (Module.finrank Real E),
         (1 / 2 : Real) *
           inner Real
-            ((((fderiv Real (chartGramOp (I := I) S.family p)
+            ((((fderiv Real (Family.Gram.chartGramOp (I := I) (S.family D) p)
               (T - (a + r) ^ 2, u.toFun r)).comp
                 (ContinuousLinearMap.inr Real Real E))
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) (q r)) (q r) *
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w i) =
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)) (q r)) (q r) *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr w i) =
       (1 / 2 : Real) * inner Real
-        ((((fderiv Real (chartGramOp (I := I) S.family p)
+        ((((fderiv Real (Family.Gram.chartGramOp (I := I) (S.family D) p)
           (T - (a + r) ^ 2, u.toFun r)).comp
             (ContinuousLinearMap.inr Real Real E))
-          (∑ i, ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w i) • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i))
+          (∑ i, ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr w i) • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i))
           (q r)) (q r)
     rw [map_sum, sum_apply, sum_inner]
     simp only [map_smul, smul_apply,
@@ -295,13 +298,13 @@ private theorem lPosRep_apply
       (∑ i : Fin (Module.finrank Real E),
         2 * (a + r) ^ 2 *
             chartScalCov (I := I) S p
-              (T - (a + r) ^ 2, u.toFun r) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) *
+              (T - (a + r) ^ 2, u.toFun r) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) *
           chartCoordCLM E i w) =
         2 * (a + r) ^ 2 *
           chartScalCov (I := I) S p
             (T - (a + r) ^ 2, u.toFun r) w := by
     simp_rw [hcoord]
-    conv_rhs => rw [← (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr w]
+    conv_rhs => rw [← (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr w]
     rw [map_sum]
     simp only [map_smul, smul_eq_mul, Finset.mul_sum]
     apply Finset.sum_congr rfl
@@ -317,17 +320,17 @@ private theorem lPosRep_apply
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
 private theorem lForcePair
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a : Real) (p : M) {L : Real} (u : timeH1 E L)
     (q : Real → E) (r : Real)
     (ht : T - (a + r) ^ 2 ∈ D.regular)
     (hy : u.toFun r ∈ interior (extChartAt I p).target) (w : E) :
-    inner Real (lChartForceRepresentative (I := I) S T a p u q r) w =
+    inner Real (lChartForceRepresentative (I := I) S D T a p u q r) w =
       inner Real
-          (chartGramOp (I := I) S.family p
+          (Family.Gram.chartGramOp (I := I) (S.family D) p
             (T - (a + r) ^ 2, u.toFun r) (q r))
           (chartChristoffelContraction (I := I)
-            (S.base.metric (T - (a + r) ^ 2)) p
+            (S.metric (T - (a + r) ^ 2)) p
             (q r) w (u.toFun r)) +
         2 * (a + r) ^ 2 *
           chartScalCov (I := I) S p
@@ -337,19 +340,18 @@ private theorem lForcePair
     rw [real_inner_eq_re_inner, RCLike.inner_apply]
     simp
   rw [hone, lPosRep_apply]
-  rw [chartGram_spatial (I := I) hS.smoothMetric p ht hy (q r) w]
-  congr 1
+  rw [Family.Gram.chartGram_spatial (I := I) hS.smoothMetric p ht hy (q r) w]
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
 private theorem lScalPair
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (p : M) {t : Real} {y : E} (ht : t ∈ D.regular)
     (hy : y ∈ interior (extChartAt I p).target) (w : E) :
     chartScalCov (I := I) S p (t, y) w =
       let x := (extChartAt I p).symm y
-      (S.base.metric t).inner x
-        (gradientFun (I := I) (S.base.metric t) (S.scalar t) x)
+      (S.metric t).inner x
+        (gradientFun (I := I) (S.metric t) (S.scalar t) x)
         (trivFromE (I := I) p x w) := by
   let x : M := (extChartAt I p).symm y
   let Y : TangentSpace I x := trivFromE (I := I) p x w
@@ -365,17 +367,17 @@ private theorem lScalPair
   have hf : MDifferentiableAt I 𝓘(Real, Real) (S.scalar t) x :=
     (scalarSmoothOfSolution (I := I) S t).mdifferentiableAt (by simp)
   rw [chartScalCov_apply (I := I) S hS p ht hy]
-  change _ = (S.base.metric t).inner x
-    (gradientFun (I := I) (S.base.metric t) (S.scalar t) x) Y
+  change _ = (S.metric t).inner x
+    (gradientFun (I := I) (S.metric t) (S.scalar t) x) Y
   rw [inner_gradientFun]
   have hmf := mfderiv_scalar_eq_chart_fderiv (I := I) p
     (S.scalar t) hxsrc (by simpa only [hright] using hy) hf Y
-  rw [trivToE_trivFromE (I := I) p hxbase w, hright] at hmf
+  rw [(trivializationAt E (TangentSpace (I)) (p)).continuousLinearMapAt_symmL (R := ℝ) hxbase w, hright] at hmf
   exact hmf.symm
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 private theorem lAccelPair
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T s : Real) (p : M) {y : E}
     (ht : T - s ^ 2 ∈ D.regular)
     (hy : y ∈ interior (extChartAt I p).target) (q w : E) :
@@ -383,7 +385,7 @@ private theorem lAccelPair
     let A := trivFromE (I := I) p x q
     let Y := trivFromE (I := I) p x w
     inner Real
-        (chartGramOp (I := I) S.family p (T - s ^ 2, y)
+        (Family.Gram.chartGramOp (I := I) (S.family D) p (T - s ^ 2, y)
           (trivToE (I := I) p x (lRegularizedAccel S T s x A))) w =
       2 * s ^ 2 * chartScalCov (I := I) S p (T - s ^ 2, y) w -
         4 * s * S.ricciAt (T - s ^ 2) x (vec2 A Y) := by
@@ -400,18 +402,18 @@ private theorem lAccelPair
     exact hxsrc
   have hright : (extChartAt I p).symm y = x := rfl
   dsimp only
-  rw [chartGramOp_inner]
-  change (S.base.metric (T - s ^ 2)).inner x
+  rw [Family.Gram.chartGramOp_inner]
+  change (S.metric (T - s ^ 2)).inner x
       (trivFromE (I := I) p x
         (trivToE (I := I) p x (lRegularizedAccel S T s x A))) Y = _
-  rw [trivFromE_trivToE (I := I) p hxbase]
-  rw [(S.base.metric (T - s ^ 2)).symm x]
+  rw [(trivializationAt E (TangentSpace (I)) (p)).symmL_continuousLinearMapAt (R := ℝ) hxbase]
+  rw [(S.metric (T - s ^ 2)).symm x]
   rw [lRegularizedAccel_inner]
   rw [← lScalPair (I := I) S hS p ht hy w]
   have hric : S.ricciAt (T - s ^ 2) x (vec2 Y A) =
       S.ricciAt (T - s ^ 2) x (vec2 A Y) := by
-    change metricRicciAt (I := I) (S.base.metric (T - s ^ 2)) x (vec2 Y A) =
-      metricRicciAt (I := I) (S.base.metric (T - s ^ 2)) x (vec2 A Y)
+    change metricRicciAt (I := I) (S.metric (T - s ^ 2)) x (vec2 Y A) =
+      metricRicciAt (I := I) (S.metric (T - s ^ 2)) x (vec2 A Y)
     rw [metricRicciAt_apply_eq_ricciTensor,
       metricRicciAt_apply_eq_ricciTensor, ricciTensor_symm]
   rw [hric]
@@ -419,24 +421,28 @@ private theorem lAccelPair
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lChart_momentum_deriv_eq_force_iff_velocity_deriv_eq_lPhaseField
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a : Real) (p : M) {L : Real} (u : timeH1 E L)
     (q : Real → E) (r : Real)
     (ht : T - (a + r) ^ 2 ∈ D.regular)
     (hy : u.toFun r ∈ interior (extChartAt I p).target)
     (hu : HasDerivAt u.toFun (q r) r)
     (hq : DifferentiableAt Real q r) :
-    deriv (fun z => chartGramOp (I := I) S.family p
+    deriv (fun z => Family.Gram.chartGramOp (I := I) (S.family D) p
       (T - (a + z) ^ 2, u.toFun z) (q z)) r =
-        lChartForceRepresentative (I := I) S T a p u q r ↔
+        lChartForceRepresentative (I := I) S D T a p u q r ↔
       deriv q r =
         (lPhaseField S T p (a + r) (u.toFun r, q r)).2 := by
-  let mom : Real → E := fun z => chartGramOp (I := I) S.family p
+  let Gfam : Real → E → E →L[Real] E := fun z y =>
+    Family.Gram.chartGramOp (I := I) (S.family D) p (T - (a + z) ^ 2, y)
+  let F : Real → E × E → E := fun z w =>
+    lChartForceRepresentative (I := I) S D T a p u (fun _ => w.2) z
+  let mom : Real → E := fun z => Family.Gram.chartGramOp (I := I) (S.family D) p
     (T - (a + z) ^ 2, u.toFun z) (q z)
-  let G : E →L[Real] E := chartGramOp (I := I) S.family p
+  let G : E →L[Real] E := Family.Gram.chartGramOp (I := I) (S.family D) p
     (T - (a + r) ^ 2, u.toFun r)
   let christ : E := chartChristoffelContraction (I := I)
-    (S.base.metric (T - (a + r) ^ 2)) p (q r) (q r) (u.toFun r)
+    (S.metric (T - (a + r) ^ 2)) p (q r) (q r) (u.toFun r)
   let x : M := (extChartAt I p).symm (u.toFun r)
   let A : TangentSpace I x := trivFromE (I := I) p x (q r)
   let accel : E := trivToE (I := I) p x
@@ -447,13 +453,24 @@ theorem lChart_momentum_deriv_eq_force_iff_velocity_deriv_eq_lPhaseField
       (((differentiableAt_const (c := a)).add differentiableAt_id).pow 2)).prodMk
         hu.differentiableAt)
   have hGram : DifferentiableAt Real
-      (chartGramOp (I := I) S.family p)
+      (Family.Gram.chartGramOp (I := I) (S.family D) p)
       (T - (a + r) ^ 2, u.toFun r) := by
-    have hs := chartGramOp_smooth (I := I) hS.smoothMetric p
+    have hs := Family.Gram.chartGramOp_smooth (I := I) hS.smoothMetric p
       (K := interior (extChartAt I p).target) Subset.rfl
     exact (hs.contDiffAt
       ((D.regular_isOpen.prod isOpen_interior).mem_nhds ⟨ht, hy⟩)).differentiableAt
         (by simp)
+  let Afun : Real → E →L[Real] E := fun z =>
+    Family.Gram.chartGramOp (I := I) (S.family D) p (T - (a + z) ^ 2, u.toFun z)
+  have hA : DifferentiableAt Real Afun r := by
+    exact DifferentiableAt.comp (x := r)
+      (f := fun z : Real => (T - (a + z) ^ 2, u.toFun z))
+      (g := fun w : Real × E => Family.Gram.chartGramOp (I := I) (S.family D) p w) hGram harg
+  let d : E := deriv (fun z => Afun z (q r)) r
+  have hd : d = deriv Afun r (q r) := by
+    dsimp only [d]
+    rw [deriv_clm_apply hA (differentiableAt_const (c := q r))]
+    simp
   have hmom : DifferentiableAt Real mom r := by
     exact (hGram.comp r harg).clm_apply hq
   have hpair (z : E) :
@@ -461,7 +478,7 @@ theorem lChart_momentum_deriv_eq_force_iff_velocity_deriv_eq_lPhaseField
         inner Real (G (deriv q r + christ)) z +
           inner Real (G (q r))
             (chartChristoffelContraction (I := I)
-              (S.base.metric (T - (a + r) ^ 2)) p
+              (S.metric (T - (a + r) ^ 2)) p
               (q r) z (u.toFun r)) +
           4 * (a + r) * S.ricciAt (T - (a + r) ^ 2) x
             (vec2 A (trivFromE (I := I) p x z)) := by
@@ -472,8 +489,24 @@ theorem lChart_momentum_deriv_eq_force_iff_velocity_deriv_eq_lPhaseField
     have hmove := lGramPair_shift (I := I) S hS T a p u.toFun q r
       (deriv q r) z ht hy hu hq.hasDerivAt
     exact hinner.unique hmove
+  have hmomA : deriv mom r = d + G (deriv q r) := by
+    change deriv (fun z => Afun z (q z)) r = d + Afun r (deriv q r)
+    rw [deriv_clm_apply hA hq, hd]
+  have hd_pair (z : E) :
+      inner Real d z =
+        inner Real (G christ) z +
+          inner Real (G (q r))
+            (chartChristoffelContraction (I := I)
+              (S.metric (T - (a + r) ^ 2)) p
+              (q r) z (u.toFun r)) +
+          4 * (a + r) * S.ricciAt (T - (a + r) ^ 2) x
+            (vec2 A (trivFromE (I := I) p x z)) := by
+    have hp := hpair z
+    rw [hmomA] at hp
+    simp only [map_add, inner_add_left] at hp
+    linarith
   have hunit : IsUnit G := by
-    exact chartGramOp_unit (I := I) hS.smoothMetric
+    exact Family.Gram.chartGramOp_unit (I := I) hS.smoothMetric
       (J := {T - (a + r) ^ 2})
       (by simpa only [singleton_subset_iff] using ht) p
       (K := {u.toFun r})
@@ -481,37 +514,16 @@ theorem lChart_momentum_deriv_eq_force_iff_velocity_deriv_eq_lPhaseField
       (T - (a + r) ^ 2, u.toFun r) (by simp)
   have hinj : Function.Injective G :=
     (ContinuousLinearMap.isUnit_iff_bijective.mp hunit).1
-  change deriv mom r = lChartForceRepresentative (I := I) S T a p u q r ↔ _
-  constructor
-  · intro heuler
-    have hGramEq : G (deriv q r + christ) = G accel := by
-      apply ext_inner_right Real
-      intro z
-      have hp := hpair z
-      rw [heuler, lForcePair (I := I) S hS T a p u q r ht hy z] at hp
-      have ha := lAccelPair (I := I) S hS T (a + r) p ht hy (q r) z
-      change inner Real (G accel) z =
-        2 * (a + r) ^ 2 *
-            chartScalCov (I := I) S p
-              (T - (a + r) ^ 2, u.toFun r) z -
-          4 * (a + r) * S.ricciAt (T - (a + r) ^ 2) x
-            (vec2 A (trivFromE (I := I) p x z)) at ha
-      linarith
-    have hsum : deriv q r + christ = accel := hinj hGramEq
-    have hphase : deriv q r = -christ + accel := by
-      rw [← hsum]
-      abel
-    simpa only [lPhaseField, christ, accel, x, A] using hphase
-  · intro hphase
-    have hphase' : deriv q r = -christ + accel := by
-      simpa only [lPhaseField, christ, accel, x, A] using hphase
-    have hsum : deriv q r + christ = accel := by
-      rw [hphase']
-      abel
-    apply ext_inner_right Real
-    intro z
-    have hp := hpair z
-    rw [hsum] at hp
+  have hgen := DifferentialGeometry.Geometry.Geodesic.momentum_deriv_eq_force_iff_velocity_deriv_eq_phaseField
+    (E := E) Gfam F u.toFun q r
+    (ContinuousLinearMap.isUnit_iff_bijective.mp hunit) hA hq
+  have hFforce : F r (u.toFun r, q r) =
+      lChartForceRepresentative (I := I) S D T a p u q r := rfl
+  have hPhase (z : E) :
+      inner Real (G (-christ + accel)) z =
+        inner Real (F r (u.toFun r, q r)) z - inner Real d z := by
+    have hf := lForcePair (I := I) S hS T a p u q r ht hy z
+    have hdp := hd_pair z
     have ha := lAccelPair (I := I) S hS T (a + r) p ht hy (q r) z
     change inner Real (G accel) z =
       2 * (a + r) ^ 2 *
@@ -519,9 +531,39 @@ theorem lChart_momentum_deriv_eq_force_iff_velocity_deriv_eq_lPhaseField
             (T - (a + r) ^ 2, u.toFun r) z -
         4 * (a + r) * S.ricciAt (T - (a + r) ^ 2) x
           (vec2 A (trivFromE (I := I) p x z)) at ha
-    rw [lForcePair (I := I) S hS T a p u q r ht hy z]
+    have hlin : inner Real (G (-christ + accel)) z =
+        inner Real (G accel) z - inner Real (G christ) z := by
+      rw [map_add, map_neg, inner_add_left, inner_neg_left]
+      abel
+    rw [hFforce, hlin, hf, hdp, ha]
     linarith
+  have hphaseG : G (lPhaseField S T p (a + r) (u.toFun r, q r)).2 =
+      F r (u.toFun r, q r) - d := by
+    apply ext_inner_right Real
+    intro z
+    have h := hPhase z
+    simpa only [lPhaseField, christ, accel, x, A, inner_sub_left] using h
+  have hGinv : G (DifferentialGeometry.Geometry.Geodesic.phaseField Gfam F u.toFun q r) =
+      F r (u.toFun r, q r) - d := by
+    let U : E →L[Real] E := ↑hunit.unit
+    let V : E →L[Real] E := ↑(hunit.unit)⁻¹
+    have hUA : U = G := hunit.unit_spec
+    have hVU (y : E) : U (V y) = y := by
+      dsimp only [U, V]
+      rw [← mul_apply_eq_comp, Units.mul_inv, one_apply_eq_self]
+    have hinv : Ring.inverse G = V := by
+      rw [show G = ↑hunit.unit from hunit.unit_spec.symm]
+      exact Ring.inverse_unit hunit.unit
+    change G ((Ring.inverse G) (F r (u.toFun r, q r) - d)) =
+      F r (u.toFun r, q r) - d
+    rw [hinv]
+    exact hVU _
+  have hphaseField : DifferentialGeometry.Geometry.Geodesic.phaseField Gfam F u.toFun q r =
+      (lPhaseField S T p (a + r) (u.toFun r, q r)).2 :=
+    hinj (hGinv.trans hphaseG.symm)
+  rw [hFforce, hphaseField] at hgen
+  simpa only [Gfam, mom] using hgen
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

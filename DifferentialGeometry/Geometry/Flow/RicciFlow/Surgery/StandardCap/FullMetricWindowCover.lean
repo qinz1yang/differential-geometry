@@ -1,19 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteFullWitnessMap
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapExhaustiveness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapExhaustiveness
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteFullWitnessMap
+
+@[expose] public section
 
 noncomputable section
 open Set Function TopologicalSpace Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (standardCapWindow)
+open DifferentialGeometry.Geometry.Neck.StaticCap (standardCapWindow)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricWindowCover.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H]
@@ -23,7 +25,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
   (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
   (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-  (hs : ∀ i, IsLocalDiffeomorph IC I ∞ (f i))
+  (hs : ∀ i, IsLocalDiffeomorph CylinderModel I ∞ (f i))
   (R : Set (ConnectedComponents (cutCore f))) (c : ℝ) (hc : 4 ≤ c)
 
 local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
@@ -40,7 +42,7 @@ theorem finiteFullWitnessMap_exists_window_preimage_of_notMem_retainedInterior
     (w : ∀ b : Boundary, CanonicalStaticInsertionWitness (d b) A hA D m ε)
     (hD : transitionEnd < D + 1) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace E3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricWindowCover.E3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     ∀ q : Ret,
       q ∉ interior (range (finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R)) →
       ∃ b : Boundary, ∃ x : standardCapWindow D,
@@ -48,11 +50,11 @@ theorem finiteFullWitnessMap_exists_window_preimage_of_notMem_retainedInterior
         finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
           ((w b).window x) = q := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace E3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricWindowCover.E3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   dsimp only
   intro q hq
   have hcap : q ∈ ⋃ b : Boundary,
-      range (fun x : {x : E3 // ‖x‖ ≤ transitionEnd} =>
+      range (fun x : {x : DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricWindowCover.E3 // ‖x‖ ≤ transitionEnd} =>
         (⟨finiteCapInclusion transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
           ⟨b.val, x⟩, b.property⟩ : Ret)) := by
     rw [← finiteRetained_compl_interior_core transitionEnd_pos hδ f hf hdisj R]
@@ -78,4 +80,4 @@ theorem finiteFullWitnessMap_exists_window_preimage_of_notMem_retainedInterior
   rw [hwindow]
   exact hplaced
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

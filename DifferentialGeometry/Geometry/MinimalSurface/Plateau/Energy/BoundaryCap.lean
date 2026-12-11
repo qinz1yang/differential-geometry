@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalComparison
-import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
-import DifferentialGeometry.Analysis.Integration.BallBoundary
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.BoundaryCap
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryCap
-import DifferentialGeometry.Analysis.Integration.Integral.CompactPlaneEnergy
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.CompactPlaneEnergy
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryCap
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalComparison
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
+
+public section
 
 noncomputable section
 
@@ -25,7 +26,7 @@ theorem integrable_pullback_energy_and_inf_le_of_lipschitzOn
     {r : F → M} {U : Set F} (hU : IsOpen U)
     (hr : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) 1 r U)
     (hΦU : range Φ ⊆ U) (hleft : Function.LeftInverse r Φ)
-    {γ : freeLoop M} {τ : C(loopCircle, loopCircle)} (hτ : IsWeaklyMonotoneOnce τ)
+    {γ : freeLoop M} {τ : C(loopCircle, loopCircle)} (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     {z : ℂ → F} {L : ℝ≥0} (hz : LipschitzOnWith L z (Metric.closedBall (0 : ℂ) 1))
     (hzΦ : MapsTo z (Metric.closedBall (0 : ℂ) 1) (range Φ))
     (htrace : ∀ θ, z (diskBoundary θ) = Φ (γ (τ θ))) :
@@ -88,7 +89,7 @@ theorem pullback_energy_boundaryLens_le_of_attachBoundaryCap
     (hr : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) 1 r U)
     (hΦU : range Φ ⊆ U) (hleft : Function.LeftInverse r Φ)
     {γ : freeLoop M} {σ τ : C(loopCircle, loopCircle)}
-    (hσ : IsWeaklyMonotoneOnce σ) (hτ : IsWeaklyMonotoneOnce τ)
+    (hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (u q : ℂ → F) (ρ : ℝ) {Lu Lq : ℝ≥0}
     (hu : LipschitzOnWith Lu u (Metric.closedBall (0 : ℂ) 1))
     (hq : LipschitzOnWith Lq q (Metric.closedBall (0 : ℂ) 1))
@@ -115,9 +116,9 @@ theorem pullback_energy_boundaryLens_le_of_attachBoundaryCap
   have hwK : MapsTo w (Metric.closedBall (0 : ℂ) 1) (range Φ) := by
     intro z hz
     by_cases hi : ‖z + 1‖ ≤ ρ
-    · rw [show w z = q z from attachBoundaryCap_inner u q ρ hi]
+    · rw [show w z = q z from ite_eq_left hi]
       exact hqK ⟨by simpa only [Metric.mem_closedBall, dist_eq_norm, sub_neg_eq_add] using hi, hz⟩
-    · rw [show w z = u z from attachBoundaryCap_outside u q ρ (lt_of_not_ge hi)]
+    · rw [show w z = u z from ite_eq_right (not_le.mpr (lt_of_not_ge hi))]
       exact huK hz
   obtain ⟨hwi, hInf⟩ := integrable_pullback_energy_and_inf_le_of_lipschitzOn
     g hΦ hU hr hΦU hleft hτ hw hwK htrace
@@ -230,9 +231,9 @@ theorem exists_uniform_metric_boundary_cap_comparison
   obtain ⟨Cq, hCq⟩ := hqLip
   let σ := affineCircleMap ψ hψ ψ.map_add_one
   let τ := affineCircleMap ψbar hψbar ψbar.map_add_one
-  have hσ : IsWeaklyMonotoneOnce σ :=
+  have hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ :=
     ⟨ψ, hψ, fun _ => rfl, Or.inl ⟨ψ.monotone, ψ.map_add_one⟩⟩
-  have hτ : IsWeaklyMonotoneOnce τ :=
+  have hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ :=
     ⟨ψbar, hψbar, fun _ => rfl, Or.inl ⟨ψbar.monotone, ψbar.map_add_one⟩⟩
   have htraceσ (θ : loopCircle) : f (diskBoundary θ) = Φ (γ (σ θ)) := by
     obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ
@@ -343,7 +344,7 @@ theorem exists_uniform_boundary_cap_energy_estimate
   obtain ⟨_, _, _, _, _, _, _, _, hlocal⟩ := hcomp f Kf hf hfK ψ hψ htrace ρ hρ0 hρ1
     (hshort ρ hρ) U η (hηU _ hpoint) hsmall' T LT hT hLT hmap hfix
   let σ := affineCircleMap ψ hψ ψ.map_add_one
-  have hσ : IsWeaklyMonotoneOnce σ :=
+  have hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ :=
     ⟨ψ, hψ, fun _ => rfl, Or.inl ⟨ψ.monotone, ψ.map_add_one⟩⟩
   have htraceσ (θ : loopCircle) : f (diskBoundary θ) = Φ (γ (σ θ)) := by
     obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ
@@ -358,7 +359,7 @@ theorem exists_uniform_boundary_cap_energy_estimate
       (metric_inner_self_nonneg g _ _)) (by norm_num)
   have hsub : boundaryLens a ⊆ boundaryLens ρ := by
     intro z hz
-    exact ⟨(closedBall_subset_closedBall hρ.1.le) hz.1, hz.2⟩
+    exact ⟨(_root_.Metric.closedBall_subset_closedBall hρ.1.le) hz.1, hz.2⟩
   have hmono : (∫ z in boundaryLens a, e f z) ≤ ∫ z in boundaryLens ρ, e f z :=
     setIntegral_mono_set (hi.mono_set inter_subset_right)
       (Filter.Eventually.of_forall hnonneg) (Filter.Eventually.of_forall hsub)

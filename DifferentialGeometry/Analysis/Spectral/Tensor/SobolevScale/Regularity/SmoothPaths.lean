@@ -1,19 +1,37 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.TimeDependentApplication
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.TimeDependentApplication
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
+
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-open Bundle Manifold Set Filter MeasureTheory DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter MeasureTheory DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators RealInnerProductSpace InnerProductSpace
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -21,31 +39,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M] in
-private theorem rankZero_one (x : M) (A : Tensor0SSpace 0 I x) :
-    tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) (M := M) x A •
-        Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
-          (I := I) (M := M) ∞ x = A := by
-  apply (tensor0SSpaceContinuousLinearEquiv 0 x).injective
-  apply ContinuousMultilinearMap.ext
-  intro v
-  change Tensor0SSpace.toModel
-      (tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) (M := M) x A •
-        Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
-          (I := I) (M := M) ∞ x) v = Tensor0SSpace.toModel A v
-  rw [Tensor0SSpace.toModel_smul, smul_apply, smul_eq_mul,
-    Tensor0SSpace.evalScalar_apply]
-  have hone : Tensor0SSpace.toModel
-      (Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
-        (I := I) (M := M) ∞ x) v = (1 : ℝ) :=
-    Tensor0SField.one0_apply (𝕜 := ℝ) (E := E) (H := H)
-      (I := I) (M := M) ∞ x v
-  rw [hone, mul_one]
-  exact congrArg (Tensor0SSpace.toModel A) (Subsingleton.elim Fin.elim0 v)
 
 private noncomputable def oneCc (g : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 0 0 :=
@@ -57,31 +50,32 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 private theorem oneCc_apply (g : SmoothRiemannianMetric I M)
     (x : M) (A : Tensor0SSpace 0 I x) :
     (oneCc (I := I) (M := M) g).toSection x A = A := by
-  simp only [oneCc, scalarCc, tensorRSField_smulByFun_apply]
+  simp only [oneCc, scalarCc, Coordinates.tensorRSField_smulByFun_apply]
   change
     (((1 : ℝ) •
-      (Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
+      (Coordinates.Field.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
         (I := I) (M := M) ∞).toTensorRSField ∞ x) A) = A
   rw [one_smul]
-  rw [Tensor0SField.toRS0_apply, rankZero_one (I := I) (M := M)]
+  rw [Coordinates.Field.Tensor0SField.toRS0_apply, tensor0SSpaceEvalScalar_smul_one0 (I := I) (M := M)]
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
 private theorem operatorFieldApplication_one (g : SmoothRiemannianMetric I M) (c : ℕ)
     (Phi : SmoothCcTensor g 0 c) :
-    operatorFieldApply (I := I) (M := M) g 0 c Phi (oneCc (I := I) (M := M) g) = Phi := by
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 0 c Phi (oneCc (I := I) (M := M) g) = Phi := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [operatorFieldApplication_toSection]
+  rw [DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApplication_toSection]
   apply ContinuousLinearMap.ext
   intro A
   rw [ContinuousLinearMap.comp_apply, oneCc_apply (I := I) (M := M)]
 
+omit [BoundarylessManifold I M] in
 theorem ccHs_eq_smoothHs (g : SmoothRiemannianMetric I M) (sigma : ℝ)
     (Phi : SmoothCcTensor g 0 2) :
-    ccTensorToHs (I := I) (M := M) g 2 sigma Phi =
+    TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 sigma Phi =
       smoothCcToTensorHs (I := I) (M := M) g sigma Phi := by
-  refine TensorHs.ext ?_
+  refine Tensor.SobolevScale.TensorHs.ext ?_
   funext i
   rfl
 
@@ -96,8 +90,8 @@ theorem smoothHs_path_cd
       ((Set.univ : Set M) ×ˢ S)) :
     ContDiffOn ℝ ∞
       (fun t => smoothCcToTensorHs (I := I) (M := M) g (n : ℝ) (Phi t)) S := by
-  let U : TensorHs (I := I) (M := M) g 0 0 (n : ℝ) :=
-    ccTensorToHs (I := I) (M := M) g 0 (n : ℝ)
+  let U : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 (n : ℝ) :=
+    TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (n : ℝ)
       (oneCc (I := I) (M := M) g)
   have h := appHs_path_cd (I := I) (M := M) g 0 2 n Phi hS hPhi U
   have hpath :
@@ -136,8 +130,8 @@ theorem smoothHs_deriv
     exists_timeDerivative_appHs (I := I) (M := M) g 0 2 Phi hS hPhi
   refine ⟨dPhi, hdPhi, hcomp, ?_⟩
   intro n t ht
-  let U : TensorHs (I := I) (M := M) g 0 0 (n : ℝ) :=
-    ccTensorToHs (I := I) (M := M) g 0 (n : ℝ)
+  let U : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 0 (n : ℝ) :=
+    TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 0 (n : ℝ)
       (oneCc (I := I) (M := M) g)
   have happ := hderiv n t ht U
   have hpath :

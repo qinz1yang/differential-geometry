@@ -1,12 +1,19 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.JetCongruence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SeminormCalculus
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.RawMetricDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla Bundle
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -17,8 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 private theorem tensor0SModelInChart_metricCovariantDerivative_eventuallyEq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A : (p : M) → Tensor0SSpace s I p) (x : M)
@@ -28,9 +33,9 @@ private theorem tensor0SModelInChart_metricCovariantDerivative_eventuallyEq
         (fun q => Tensor0SSpace s I q))) x) :
     tensor0SModelInChart (s + 1) x (metricCovariantDerivative g s A)
       =ᶠ[𝓝 (extChartAt I x x)]
-        (fun y => totalCovDerivTensor0SModelAt s
+        (fun y => Iterated.totalCovDerivTensor0SModelAt s
           (fderiv ℝ (tensor0SModelInChart s x A) y)
-          (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) x y)
+          (connectionEndomorphismInChartL (leviCivitaConnection g) x y)
           (tensor0SModelInChart s x A y)) := by
   have hnear := (contMDiffAt_iff_contMDiffAt_nhds (n := 1) (by norm_num)).mp hA
   have hnear' : ∀ᶠ y in 𝓝 (extChartAt I x x),
@@ -46,9 +51,6 @@ private theorem tensor0SModelInChart_metricCovariantDerivative_eventuallyEq
   rw [tensor0SModelInChart_metricCovariantDerivative g s A x hy hAy,
     fderivWithin_of_mem_nhds hIy]
 
-/-- One actual covariant derivative preserves the remaining coordinate jets:
-jets through order `n + 1` of finite-regularity raw tensors determine all
-coordinate jets through order `n` of their covariant derivatives. -/
 theorem iteratedFDeriv_metricCovariantDerivative_eq_of_coordinate_jets
     (g : SmoothRiemannianMetric I M) (n s : ℕ)
     (A B : (p : M) → Tensor0SSpace s I p) (x : M)
@@ -65,13 +67,13 @@ theorem iteratedFDeriv_metricCovariantDerivative_eq_of_coordinate_jets
       iteratedFDeriv ℝ k
         (tensor0SModelInChart (s + 1) x (metricCovariantDerivative g s B))
         (extChartAt I x x) := by
-  let Γ := connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) x
+  let Γ := connectionEndomorphismInChartL (leviCivitaConnection g) x
   let Φ : E × Tensor0SModel s ℝ E × (E →L[ℝ] Tensor0SModel s ℝ E) →
       Tensor0SModel (s + 1) ℝ E :=
-    fun z => totalCovDerivTensor0SModelAt s z.2.2 (Γ z.1) z.2.1
+    fun z => Iterated.totalCovDerivTensor0SModelAt s z.2.2 (Γ z.1) z.2.1
   have hΓ : ContDiffAt ℝ n Γ (extChartAt I x x) :=
-    ((connectionEndomorphismInChartL_contDiffWithinAt (leviCivitaConnectionOfMetric g)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally g) x
+    ((connectionEndomorphismInChartL_contDiffWithinAt (leviCivitaConnection g)
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally g) x
       (mem_extChartAt_target (I := I) x)).of_le (by simp)).contDiffAt hx
   have hΦ : ContDiffAt ℝ n Φ
       (extChartAt I x x, tensor0SModelInChart s x A (extChartAt I x x),
@@ -102,9 +104,6 @@ theorem iteratedFDeriv_metricCovariantDerivative_eq_of_coordinate_jets
         hA hB hΦ hjets k hk
     _ = _ := (hBgerm.iteratedFDeriv ℝ k).self_of_nhds.symm
 
-/-- Finite coordinate jets of raw tensors determine their actual iterated
-covariant derivatives through that same finite order, under one fixed smooth
-metric. The coordinate interior condition is local to the selected point. -/
 theorem iteratedMetricCovariantDerivative_eq_of_coordinate_jets
     (g : SmoothRiemannianMetric I M) (N s : ℕ)
     (A B : (p : M) → Tensor0SSpace s I p) (x : M)
@@ -168,7 +167,7 @@ theorem iteratedMetricCovariantDerivative_eq_of_coordinate_jets
       tensor0SModelAt (s + k) x x (iteratedMetricCovariantDerivative g s A k x) =
         tensor0SModelAt (s + k) x x (iteratedMetricCovariantDerivative g s B k x) := by
     simpa only [iteratedFDeriv_zero_apply,
-      tensor0SModelInChart_center_eq_tensor0SModelAt] using hzero
+      FixedChart.tensor0SModelInChart_center_eq_tensor0SModelAt] using hzero
   let := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (s + k)
   let e := trivializationAt (Tensor0SModel (s + k) ℝ E)
     (fun p : M => Tensor0SSpace (s + k) I p) x

@@ -1,14 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.TranslationLattice
-import DifferentialGeometry.Geometry.Exponential.Flat.RotationRestriction
+module
 
-/-!
-# The first Bieberbach theorem for actual free Euclidean actions
+public import DifferentialGeometry.Geometry.Exponential.Flat.RotationRestriction
+public import DifferentialGeometry.Geometry.Exponential.Flat.TranslationLattice
 
-A discrete cocompact free affine Euclidean group has a full translation lattice and finite
-quotient by that actual translation subgroup. The full span follows from the proved small
-rotation restriction and is then used by the lattice construction. Neither a lattice nor a
-finite-index assumption is supplied.
--/
+public section
 
 set_option autoImplicit false
 
@@ -16,7 +11,7 @@ noncomputable section
 
 open Module Set
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -32,4 +27,4 @@ theorem exists_bieberbach_lattice (G : Subgroup (V ≃ᵃⁱ[ℝ] V)) {R : ℝ}
   obtain ⟨b, hb⟩ := exists_affineTranslation_lattice G hdisc hspan
   exact ⟨b, hb, finite_affineTranslation_quotient G hdisc hspan⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.VectorField.CollarLinearization
-import DifferentialGeometry.Topology.LocalDegree.Product
-import DifferentialGeometry.Topology.LocalDegree.TriangularCoordinateLinear
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.LocalDegree.DomainComposition
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.DomainComposition
+public import DifferentialGeometry.Topology.LocalDegree.Product
+public import DifferentialGeometry.Topology.LocalDegree.TriangularCoordinateLinear
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
+public import DifferentialGeometry.Topology.VectorField.CollarLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric
@@ -11,7 +15,6 @@ noncomputable section
 namespace DifferentialGeometry.VectorField
 open DifferentialGeometry.LocalDegree
 variable {d : ℕ}
-
 
 def euclideanCollarExtension
     (T : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1)))

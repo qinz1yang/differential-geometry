@@ -1,20 +1,9 @@
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
-import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
+module
 
-/-!
-# Smooth maps out of a rank-one bundle through `S(V) × ℝ`
+public import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 
-Lane LFR54-QUOT. Let `ν : Σ → TotalSpace F V` be a smooth injective unit map onto the unit sphere
-bundle of a smooth Riemannian line bundle, intertwining an involution `τ` with `v ↦ -v`, such that
-`proj ∘ ν` is a local diffeomorphism. A smooth map `Θ : Σ × ℝ → M` with `Θ (τ p, -t) = Θ (p, t)`
-descends along `Φ (p, t) = t • ν p` to a smooth map on the total space
-(`exists_contMDiff_rankOneDescend`): near a point the local inverse `s` of `proj ∘ ν` and the fibre
-inner product `t = ⟪z, ν (s (proj z))⟫` are smooth coordinates inverting `Φ`.
-
-The closed `R`-disc bundle with its native boundary charts (`normClosedDiscBundleChartedSpace`):
-the inclusion is smooth (`contMDiff_normClosedDisc_val`) and a map into it is smooth exactly when its
-composite with the inclusion is smooth (`contMDiff_normClosedDisc_iff`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -39,7 +28,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*} [TopologicalSpace HM]
   {J : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
-/-- **Descent along `(p, t) ↦ t • ν p`.** -/
 theorem exists_contMDiff_rankOneDescend (hF : finrank ℝ F = 1)
     (ν : S → TotalSpace F V) (hν : ContMDiff IS (IB.prod 𝓘(ℝ, F)) ∞ ν)
     (hνS : ∀ p, ‖(ν p).2‖ = 1) (hνinj : Function.Injective ν)
@@ -72,7 +60,6 @@ theorem exists_contMDiff_rankOneDescend (hF : finrank ℝ F = 1)
     if h : z.proj = bz z then cast (congrArg V h) z.2 else 0
   let T : TotalSpace F V → ℝ := fun z => inner ℝ (wz z) (vz z)
   let κ : TotalSpace F V → S × ℝ := fun z => (s z.proj, T z)
-  -- near `z₀` the local inverse is a right inverse of `proj ∘ ν`
   have hev : ∀ᶠ z in 𝓝 z₀, bz z = z.proj := by
     have h1 := hl.localInverse_eventuallyEq_right
     rw [hb₀] at h1
@@ -86,7 +73,7 @@ theorem exists_contMDiff_rankOneDescend (hF : finrank ℝ F = 1)
     exact TotalSpace.mk_cast h' z.2
   have hκ : ∀ᶠ z in 𝓝 z₀, rankOneParam ν (κ z) = z := by
     filter_upwards [hmk] with z hz
-    have hrank : finrank ℝ (V (bz z)) = 1 := (finrank_fiber (F := F) (V := V) _).trans hF
+    have hrank : finrank ℝ (V (bz z)) = 1 := (finrank_fiber_eq (F := F) (V := V) _).trans hF
     have hw := eq_inner_smul_of_finrank_eq_one hrank (wz z) (vz z) (hνS _)
     change (⟨bz z, T z • vz z⟩ : TotalSpace F V) = z
     change (⟨bz z, inner ℝ (wz z) (vz z) • vz z⟩ : TotalSpace F V) = z
@@ -97,7 +84,6 @@ theorem exists_contMDiff_rankOneDescend (hF : finrank ℝ F = 1)
     change Ψ z = Θ (κ z)
     conv_lhs => rw [← hz]
     exact hΨ (κ z)
-  -- smoothness of the local coordinates
   have hs : ContMDiffAt (IB.prod 𝓘(ℝ, F)) IS ∞ (fun z : TotalSpace F V => s z.proj) z₀ := by
     have h1 := hl.contMDiffAt_localInverse
     change ContMDiffAt IB IS ∞ s (ν p₀).proj at h1
@@ -116,7 +102,6 @@ theorem exists_contMDiff_rankOneDescend (hF : finrank ℝ F = 1)
 variable [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless] [IsManifold IB ∞ B]
   [ContMDiffVectorBundle ∞ F V IB]
 
-/-- The inclusion of the closed `R`-disc bundle (native boundary charts) is smooth. -/
 theorem contMDiff_normClosedDisc_val {m : ℕ} (hd : finrank ℝ (EB × F) = m + 1) (R : ℝ)
     (hR : 0 < R) :
     letI := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd R hR
@@ -130,12 +115,11 @@ theorem contMDiff_normClosedDisc_val {m : ℕ} (hd : finrank ℝ (EB × F) = m +
   let D₁ := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
     (I := morseModelWithCornersHalfSpace m) (n := ∞) e₁
   have h := contMDiff_sublevel_inclusion (bundleRadiusBoundaryModel (IB := IB) hd)
-    (contMDiff_fiberRadiusSquared_boundaryModel (V := V) hd)
-    (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero hd hR z hz)
+    (radiusSquared_smooth (V := V) hd)
+    (fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular hd R hR z hz)
   have h2 := (bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_right.mp h
   exact h2.comp D₁.contMDiff
 
-/-- A map into the closed `R`-disc bundle is smooth iff its composite with the inclusion is. -/
 theorem contMDiff_normClosedDisc_iff {m : ℕ} (hd : finrank ℝ (EB × F) = m + 1) {R : ℝ}
     (hR : 0 < R) {EX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] {HX : Type*}
     [TopologicalSpace HX] {JX : ModelWithCorners ℝ EX HX} {X : Type*} [TopologicalSpace X]
@@ -154,8 +138,8 @@ theorem contMDiff_normClosedDisc_iff {m : ℕ} (hd : finrank ℝ (EB × F) = m +
     (I := morseModelWithCornersHalfSpace m) (n := ∞) e₁
   have h1 : ContMDiff JX (morseModelWithCornersHalfSpace m) ∞ (fun x => D₁ (g x)) := by
     apply (contMDiff_sublevel_iff (bundleRadiusBoundaryModel (IB := IB) hd) JX
-      (contMDiff_fiberRadiusSquared_boundaryModel (V := V) hd)
-      (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero hd hR z hz) le_rfl).mpr
+      (radiusSquared_smooth (V := V) hd)
+      (fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular hd R hR z hz) le_rfl).mpr
     exact (bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_right.mpr hg
   have h2 := D₁.symm.contMDiff.comp h1
   refine h2.congr fun x => ?_

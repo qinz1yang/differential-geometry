@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SmoothCheegerGromovLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedGlobal
-import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -17,11 +20,11 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.PDE.RicciFlow
-namespace HamiltonPositiveRicci
+namespace DifferentialGeometry.RicciFlow.DimensionThree.PositiveRicci
 
-open Bundle
-open scoped Manifold ContDiff
+
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -31,66 +34,65 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [SigmaCompactSpace M] [T2Space M]
 
 def hamiltonMetricConnectionFamilyCore
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (g0 : SmoothRiemannianMetric I M) :
-    DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real where
+    DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real where
   metric := fun t => by
     classical
-    exact if _ht : t ∈ D.carrier then S.family.metric t else g0
+    exact if _ht : t ∈ D.carrier then S.metric t else g0
   connection := fun t => by
     classical
     exact
-      if _ht : t ∈ D.carrier then S.family.connection t
-      else DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g0
+      if _ht : t ∈ D.carrier then S.connection t
+      else DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g0
   metricCompatible := by
     intro t
     classical
     by_cases ht : t ∈ D.carrier
-    · simpa [ht] using S.family.metricCompatible ⟨t, ht⟩
+    · simpa [ht] using (S.family D).metricCompatible ⟨t, ht⟩
     · simpa [ht] using
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
           (I := I) g0)
 
 structure HamiltonFiniteTimeFlow (g0 : SmoothRiemannianMetric I M) where
-  D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval
-  S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D
-  isSmooth : DifferentialGeometry.PDE.RicciFlow.IsSmoothSolutionOn (I := I) (M := M) S
-  startsAt : S.family.metric D.initial = g0
+  D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval
+  S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)
+  isSmooth : DifferentialGeometry.RicciFlow.IsSmoothSolutionOn (I := I) (M := M) S D
+  startsAt : S.metric D.initial = g0
   curvUnbounded : forall K : Real, exists t : Real, exists x : M,
     t ∈ D.carrier /\
-      K < Tensor0SBundle.normSq0S (I := I) (S.family.metric t) x 4
-        (S.base.rm04 t x)
+      K < DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4
+        (S.rm04 t x)
 
 abbrev hamiltonSolution
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0) :
-    DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) P.D :=
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
   P.S
 
 def hamiltonScalar
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0) :
     Real -> M -> Real :=
-  DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar (I := I) (hamiltonSolution (I := I) P)
+  DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar (I := I) (hamiltonSolution (I := I) P)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem hamilton_scalar_space_time_continuous
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0) :
-    DifferentialGeometry.PDE.RicciFlow.ScalarSTContOn
-      (I := I) (M := M) (hamiltonSolution (I := I) (M := M) P) := by
-  exact P.isSmooth.scalarSTCont
+    DifferentialGeometry.RicciFlow.ScalarContinuousOn
+      (I := I) (M := M) (hamiltonSolution (I := I) (M := M) P) P.D := by
+  exact P.isSmooth.scalarContinuousOn
 
 def hamiltonRiemannNormSq
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0) :
     Real -> M -> Real :=
   fun t x =>
-    Tensor0SBundle.normSq0S (I := I)
-      ((hamiltonSolution (I := I) (M := M) P).family.metric t) x 4
-      (((hamiltonSolution (I := I) (M := M) P).base.rm04 t) x)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
+      ((hamiltonSolution (I := I) (M := M) P).metric t) x 4
+      (((hamiltonSolution (I := I) (M := M) P).rm04 t) x)
 
 structure HamiltonBlowup (M : Type*) where
   point : Nat -> M
@@ -131,16 +133,16 @@ structure HamiltonCGHLimit (I : ModelWithCorners Real E H) (M : Type u)
   [t2 : T2Space N]
   [t2TangentBundle : T2Space (TangentBundle I N)]
   basepoint : N
-  D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval
-  S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := N) D
-  isSolution : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) S
+  D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval
+  S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)
+  isSolution : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S D
   sourceTerm : Nat ->
-    DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.{u} (I := I) D
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u} (I := I) D
   origIndex : Nat -> Nat
   origStrict : StrictMono origIndex
   cghSubseq : Nat -> Nat
   cghStrict : StrictMono cghSubseq
-  cgh : DifferentialGeometry.CheegerGromovCompactness.SmoothCGHConverges
+  cgh : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges
     (I := I)
     { D := D, term := sourceTerm }
     { M := N, topology := topology, charted := charted, smooth := smooth,
@@ -153,20 +155,20 @@ structure HamiltonCGHLimit (I : ModelWithCorners Real E H) (M : Type u)
     letI : ChartedSpace H (sourceTerm i).M := (sourceTerm i).charted
     (sourceTerm i).M ≃ₘ⟮I, I⟯ M
   limitComplete : forall t : Real, t ∈ D.carrier ->
-    DifferentialGeometry.CheegerGromovCompactness.MetricComplete (I := I)
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I)
       { M := N, topology := topology, charted := charted, smooth := smooth,
         sigmaCompact := sigmaCompact, t2 := t2,
         t2TangentBundle := t2TangentBundle, basepoint := basepoint,
-        metric := S.base.metric t }
+        metric := S.metric t }
 
 namespace HamiltonCGHLimit
 
 abbrev source (L : HamiltonCGHLimit (I := I) M) :
-    DifferentialGeometry.CheegerGromovCompactness.PointedFlowSeq.{u} (I := I) :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowSeq.{u} (I := I) :=
   { D := L.D, term := L.sourceTerm }
 
 abbrev limit (L : HamiltonCGHLimit (I := I) M) :
-    DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.{u} (I := I) L.D :=
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u} (I := I) L.D :=
   { M := L.N, topology := L.topology, charted := L.charted, smooth := L.smooth,
     sigmaCompact := L.sigmaCompact, t2 := L.t2,
     t2TangentBundle := L.t2TangentBundle, basepoint := L.basepoint,
@@ -220,8 +222,8 @@ def limitTracefreeRicciZeroAt (L : HamiltonCGHLimit (I := I) M) (t : Real) : Pro
   letI : SigmaCompactSpace L.N := L.sigmaCompact
   letI : T2Space L.N := L.t2
   forall x : L.N,
-    DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSq L.S.scalar
-      (DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I) L.S) t x = 0
+    DifferentialGeometry.RicciFlow.traceFreeRicciNormSq L.S.scalar
+      (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) L.S) t x = 0
 
 def limitTracefreeRicciDecayAt (L : HamiltonCGHLimit (I := I) M) (t : Real) : Prop :=
   letI : TopologicalSpace L.N := L.topology
@@ -231,8 +233,8 @@ def limitTracefreeRicciDecayAt (L : HamiltonCGHLimit (I := I) M) (t : Real) : Pr
   letI : SigmaCompactSpace L.N := L.sigmaCompact
   letI : T2Space L.N := L.t2
   forall x : L.N, forall η : Real, 0 < η ->
-    DifferentialGeometry.PDE.RicciFlow.traceFreeRicciNormSq L.S.scalar
-      (DifferentialGeometry.PDE.RicciFlow.ricciNorm (I := I) L.S) t x <= η
+    DifferentialGeometry.RicciFlow.traceFreeRicciNormSq L.S.scalar
+      (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) L.S) t x <= η
 
 def limitEinsteinAt (L : HamiltonCGHLimit (I := I) M) (t : Real) : Prop :=
   letI : TopologicalSpace L.N := L.topology
@@ -243,7 +245,7 @@ def limitEinsteinAt (L : HamiltonCGHLimit (I := I) M) (t : Real) : Prop :=
   letI : T2Space L.N := L.t2
   forall x : L.N, forall v w : TangentSpace I x,
     L.S.ricciAt t x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w) =
-      (L.S.scalar t x / 3) * (L.S.base.metric t).inner x v w
+      (L.S.scalar t x / 3) * (L.S.metric t).inner x v w
 
 def limitRoundAt (L : HamiltonCGHLimit (I := I) M) (t : Real) : Prop :=
   letI : TopologicalSpace L.N := L.topology
@@ -252,7 +254,7 @@ def limitRoundAt (L : HamiltonCGHLimit (I := I) M) (t : Real) : Prop :=
   letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) L.N := L.smooth_plus
   letI : SigmaCompactSpace L.N := L.sigmaCompact
   letI : T2Space L.N := L.t2
-  let g := L.S.base.metric t
+  let g := L.S.metric t
   exists K : Real, 0 < K /\
     (forall x : L.N, forall v : TangentSpace I x,
       (((Module.finrank Real E : Real) - 1) * K) * g.inner x v v <=
@@ -261,5 +263,4 @@ def limitRoundAt (L : HamiltonCGHLimit (I := I) M) (t : Real) : Prop :=
     constantPositiveSectionalCurvatureMetric (I := I) (M := L.N) g
 
 
-end HamiltonPositiveRicci
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow.DimensionThree.PositiveRicci

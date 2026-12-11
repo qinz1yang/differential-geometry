@@ -1,8 +1,11 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
+module
 
-section
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+
+public section
+
 
 open MeasureTheory
 open scoped BigOperators ENNReal
@@ -53,4 +56,3 @@ theorem integrable_sum_quadratic_bound
 
 end MeasureTheory
 
-end

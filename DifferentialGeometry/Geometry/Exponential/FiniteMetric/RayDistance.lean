@@ -1,22 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+module
 
-/-!
-# First-order distance between two rays of the exponential map of a finite metric
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteChartMetric
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
-For a `C^{r+1}` metric `g` (`1 ≤ r`) whose length distance is the ambient distance (`hnorm`), the
-exponential map at `o` read in the chart at `o` has derivative the identity at `0`
-(`hasFDerivAt_extChartAt_expMap_zero`, from CM-N's `hasMFDerivAt_expMap_zero`). With the inverse
-chart Lipschitz bound of lane CM-D (`exists_ball_dist_chart_symm_le_finite`, constant `κ > 1`
-against the norm of `g_o`) this gives the first-order upper bound
-`d(exp_o (s u), exp_o (s v)) ≤ s (|u - v|_{g_o} + ε)` for small `s > 0`
-(`eventually_dist_expMap_smul_le`), the analytic input of the Riemannian hinge comparison CM5.b.
-For a complete metric, a unit ray that realizes the distance at time `a` is an isometric segment on
-`[0, a]` (`dist_expMap_smul_eq_of_dist_eq`, from CM-H's Lipschitz bound
-`dist_expMap_smul_le_of_completeSpace` and the triangle inequality).
-Lane CM-A2, 2026-10-04.
--/
+public section
 
 set_option autoImplicit false
 
@@ -31,13 +19,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- The exponential map at `x`, read in the chart at `x`, has derivative the identity at `0`. -/
 theorem hasFDerivAt_extChartAt_expMap_zero (hr : 1 ≤ r) (x : M) :
     HasFDerivAt (fun v : E => extChartAt I x (g.expMap (⟨x, v⟩ : TangentBundle I M)))
       (ContinuousLinearMap.id ℝ E) 0 := by
@@ -56,15 +43,13 @@ theorem hasFDerivAt_extChartAt_expMap_zero (hr : 1 ≤ r) (x : M) :
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- **First-order distance bound along two rays** of a finite-regularity metric: for every
-`ε > 0`, eventually as `s → 0⁺`, `d(exp_o (s u), exp_o (s v)) ≤ s (|u - v|_{g_o} + ε)`. -/
 theorem eventually_dist_expMap_smul_le (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (o : M) (u v : E) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ s in 𝓝[>] (0 : ℝ), dist (g.expMap (⟨o, s • u⟩ : TangentBundle I M))
         (g.expMap (⟨o, s • v⟩ : TangentBundle I M)) ≤
       s * (Real.sqrt (g.inner o (u - v) (u - v)) + ε) := by
-  set N := DifferentialGeometry.Geometry.Collapse.finiteMetricSeminormAt g o with hN
+  set N := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finiteMetricSeminormAt g o with hN
   have hNapp (w : E) : N w = Real.sqrt (g.inner o w w) := rfl
   rw [← hNapp]
   set L := N (u - v) with hL
@@ -85,10 +70,9 @@ theorem eventually_dist_expMap_smul_le (hr : 1 ≤ r)
       nlinarith
     nlinarith
   obtain ⟨ρ, hρ, -, hlip⟩ :=
-    DifferentialGeometry.Geometry.Collapse.exists_ball_dist_chart_symm_le_finite g hnorm o hκ1
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_ball_dist_chart_symm_le_finite g hnorm o hκ1
   have hf := g.hasFDerivAt_extChartAt_expMap_zero hr o
   have hexp0 : g.expMap (⟨o, 0⟩ : TangentBundle I M) = o := g.expMap_zero hr o
-  -- the slope of the chart difference
   have hray (w : E) : HasDerivAt
       (fun s : ℝ => extChartAt I o (g.expMap (⟨o, s • w⟩ : TangentBundle I M))) w 0 := by
     have h1 : HasDerivAt (fun s : ℝ => s • w) w 0 := by
@@ -107,9 +91,8 @@ theorem eventually_dist_expMap_smul_le (hr : 1 ≤ r)
     simpa only [zero_add, hD0, sub_zero] using h
   have hNev : ∀ᶠ s in 𝓝[>] (0 : ℝ), N (s⁻¹ • D s) < L + ε₁ := by
     have hNc : Continuous fun w : E => N w :=
-      DifferentialGeometry.Geometry.Collapse.continuous_finiteMetricSeminormAt g o
+      DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.continuous_finiteMetricSeminormAt g o
     exact ((hNc.tendsto _).comp hslope).eventually (gt_mem_nhds (by linarith))
-  -- the chart points stay in the small ball, the points in the chart source
   have hsmul (w : E) : Tendsto (fun s : ℝ => s • w) (𝓝[>] 0) (𝓝 0) := by
     have h : Tendsto (fun s : ℝ => s • w) (𝓝 0) (𝓝 ((0 : ℝ) • w)) :=
       (continuous_id.smul continuous_const).tendsto 0
@@ -149,8 +132,6 @@ theorem eventually_dist_expMap_smul_le (hr : 1 ≤ r)
     _ ≤ s * (L + ε) := mul_le_mul_of_nonneg_left hκL hs0.le
 
 variable [CompleteSpace M] in
-/-- **Radial arms are segments.** For a complete finite metric, if the unit-speed ray
-`t ↦ exp_o (t u)` reaches distance `a` at time `a`, it is an isometric segment on `[0, a]`. -/
 theorem dist_expMap_smul_eq_of_dist_eq (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {o : M} {u : E} {a : ℝ} (hu : g.inner o u u = 1)

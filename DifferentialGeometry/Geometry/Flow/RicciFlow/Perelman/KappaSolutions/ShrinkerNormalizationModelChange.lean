@@ -1,17 +1,17 @@
-import DifferentialGeometry.Analysis.Integration.Measure.ModelChange
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
-import DifferentialGeometry.Geometry.Curvature.ModelChange
-import DifferentialGeometry.Geometry.Operator.ModelChange
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+module
 
+public import DifferentialGeometry.Geometry.Curvature.ModelChange
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization.Defs
+public import DifferentialGeometry.Geometry.Operator.ModelChange
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -45,11 +45,4 @@ theorem isHamiltonNormalizedPotential_transContinuousLinearEquiv_iff
 
 variable [SigmaCompactSpace M]
 
-theorem normalizedShrinkerMass_transContinuousLinearEquiv
-    (g : SmoothRiemannianMetric I M) (e : E ≃L[ℝ] F) (f : M → ℝ) :
-    normalizedShrinkerMass (g.transContinuousLinearEquiv e) f =
-      normalizedShrinkerMass g f := by
-  unfold normalizedShrinkerMass
-  rw [riemannianVolumeMeasure_transContinuousLinearEquiv, e.toLinearEquiv.finrank_eq]
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

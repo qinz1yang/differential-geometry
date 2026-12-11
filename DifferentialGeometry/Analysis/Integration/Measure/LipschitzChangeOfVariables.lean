@@ -1,17 +1,13 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Measure.Hausdorff
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
 
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Measure.Hausdorff
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.Topology.MetricSpace.Lipschitz
 
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -57,8 +53,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E]
   [Measure.IsAddHaarMeasure (volume : Measure E)]
 
-
-
 theorem volume_image_eq_zero_of_lipschitz {f : E → E} {K : ℝ≥0}
     (hf : LipschitzWith K f) {s : Set E} (hs : volume s = 0) :
     volume (f '' s) = 0 := by
@@ -82,8 +76,6 @@ theorem ae_comp_of_lipschitz_leftInverse_on {f k : E → E} {K : ℝ≥0}
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-
-
 theorem integral_image_eq_integral_abs_det_of_lipschitz {f : E → E} {K : ℝ≥0}
     (hf : LipschitzWith K f) {s : Set E} (hs : MeasurableSet s) (hi : InjOn f s)
     (g : E → F) :
@@ -93,7 +85,6 @@ theorem integral_image_eq_integral_abs_det_of_lipschitz {f : E → E} {K : ℝ�
   have ht : MeasurableSet t := hs.inter (measurableSet_of_differentiableAt ℝ f)
   have hts : t =ᵐ[volume] s := by
     filter_upwards [hf.ae_differentiableAt (μ := volume)] with x hx
-    apply propext
     change (x ∈ s ∧ DifferentiableAt ℝ f x) ↔ x ∈ s
     exact and_iff_left hx
   have hnull : volume (s \ t) = 0 := by
@@ -113,7 +104,6 @@ theorem integral_image_eq_integral_abs_det_of_lipschitz {f : E → E} {K : ℝ�
       ext x
       simp only [mem_ofPred_eq, not_not]
     filter_upwards [ha] with x hx
-    apply propext
     exact ⟨fun hxt => image_mono (show t ⊆ s from inter_subset_left) hxt, fun hxs =>
       not_not.mp (fun hxt => hx ⟨hxs, hxt⟩)⟩
   rw [← setIntegral_congr_set himage, ← setIntegral_congr_set hts]

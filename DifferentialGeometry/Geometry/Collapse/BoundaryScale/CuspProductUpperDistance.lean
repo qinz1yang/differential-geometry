@@ -1,43 +1,29 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFrozenProduct
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+module
 
-/-!
-# Upper distortion of an actual cusp collar against the frozen product (foundation F-f.U)
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
 
-For a cusp embedding `e : CuspEmbedding W g K δ X` and two points `p, p'` of the model cusp whose
-heights lie in `[z₀ - a, z₀ + a] ⊆ (0, 100)`:
-`d_g(e p, e p') ≤ √((1 + δ) e^a ((z' - z)² + e^{-z₀} d_q(t, t')²))`,
-where `q` is the flat torus metric of the cusp and `d_q` its length distance
-(`CuspEmbedding.riemannianEDistOf_le_frozen_product`). This is the upper half of the distortion
-of BCP02's actual splitting map `q ↦ ((z(q) - z₀)/r, t(q))` (blueprint 207B, `B:8234–8321`).
-
-Proof: join `t` to `t'` by a minimizing unit-speed `q`-geodesic `γ` (compact torus) or by the
-constant path, move the height affinely, `σ(r) = (γ r, z + r (z' - z)/L)`; along `σ` the cusp
-metric is at most `e^a` times the frozen product (`HyperbolicCusp.inner_le_exp_frozen`), the
-pulled-back metric is at most `(1 + δ)` times the cusp metric
-(`CuspEmbedding.pullback_inner_le_one_add_mul`), and the speed is constant.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-/-- The truncated affine height path `r ↦ max (z + r m) 0` in the half line agrees with the affine
-map `r ↦ z + r m` near every time where the latter is positive. -/
 private theorem eventuallyEq_halfPoint_affine (z m s : ℝ) (hs : 0 < z + s * m) :
-    (fun r : ℝ => (halfPoint (max (z + r * m) 0) (le_max_right _ _)).val) =ᶠ[𝓝 s]
+    (fun r : ℝ => (halfSpacePoint (max (z + r * m) 0) (le_max_right _ _)).val) =ᶠ[𝓝 s]
       fun r => WithLp.toLp 2 (fun _ : Fin 1 => z) + r • WithLp.toLp 2 (fun _ : Fin 1 => m) := by
   have hev : ∀ᶠ r in 𝓝 s, 0 < z + r * m :=
     (continuous_const.add (continuous_id.mul continuous_const)).continuousAt.eventually
@@ -45,19 +31,18 @@ private theorem eventuallyEq_halfPoint_affine (z m s : ℝ) (hs : 0 < z + s * m)
   filter_upwards [hev] with r hr
   have hmax : max (z + r * m) 0 = z + r * m := max_eq_left hr.le
   ext i
-  simp only [halfPoint, hmax]
+  simp only [halfSpacePoint, hmax]
   simp [mul_comm]
 
 private theorem continuous_halfPoint_affine (z m : ℝ) :
-    Continuous fun r : ℝ => halfPoint (max (z + r * m) 0) (le_max_right _ _) := by
+    Continuous fun r : ℝ => halfSpacePoint (max (z + r * m) 0) (le_max_right _ _) := by
   apply Continuous.subtype_mk
   exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun _ =>
     (continuous_const.add (continuous_id.mul continuous_const)).max continuous_const)
 
-/-- The derivative of the truncated affine height path where it is positive. -/
 theorem hasMFDerivAt_halfPoint_affine (z m s : ℝ) (hs : 0 < z + s * m) :
     HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡∂ 1)
-      (fun r : ℝ => halfPoint (max (z + r * m) 0) (le_max_right _ _)) s
+      (fun r : ℝ => halfSpacePoint (max (z + r * m) 0) (le_max_right _ _)) s
       (ContinuousLinearMap.toSpanSingleton ℝ (WithLp.toLp 2 (fun _ : Fin 1 => m))) := by
   have hlin : HasFDerivAt (fun r : ℝ => WithLp.toLp 2 (fun _ : Fin 1 => z) +
       r • WithLp.toLp 2 (fun _ : Fin 1 => m))
@@ -69,10 +54,9 @@ theorem hasMFDerivAt_halfPoint_affine (z m s : ℝ) (hs : 0 < z + s * m) :
   simp only [writtenInExtChartAt, mfld_simps]
   exact (hlin.congr_of_eventuallyEq (eventuallyEq_halfPoint_affine z m s hs)).hasFDerivWithinAt
 
-/-- The truncated affine height path is smooth where it is positive. -/
 theorem contMDiffAt_halfPoint_affine (z m s : ℝ) (hs : 0 < z + s * m) :
     ContMDiffAt 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞
-      (fun r : ℝ => halfPoint (max (z + r * m) 0) (le_max_right _ _)) s := by
+      (fun r : ℝ => halfSpacePoint (max (z + r * m) 0) (le_max_right _ _)) s := by
   rw [contMDiffAt_iff]
   refine ⟨(continuous_halfPoint_affine z m).continuousAt, ?_⟩
   simp only [mfld_simps]
@@ -83,23 +67,20 @@ theorem contMDiffAt_halfPoint_affine (z m s : ℝ) (hs : 0 < z + s * m) :
     (eventuallyEq_halfPoint_affine z m s hs)).contDiffWithinAt
 
 private theorem halfPoint_max_eq (q : EuclideanHalfSpace 1) {c : ℝ} (hc : c = q.val 0)
-    (h : 0 ≤ max c 0) : halfPoint (max c 0) h = q := by
+    (h : 0 ≤ max c 0) : halfSpacePoint (max c 0) h = q := by
   apply Subtype.ext
   ext i
   rw [Subsingleton.elim i 0]
   have hmax : max c 0 = q.val 0 := by rw [hc]; exact max_eq_left q.property
-  simp only [halfPoint, hmax]
+  simp only [halfSpacePoint, hmax]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Upper distortion along an explicit torus path: if `γ` joins the torus coordinates of `p` and
-`p'` in time `L > 0` with constant `q`-speed `s`, then
-`d_g(e p, e p') ≤ √((1 + δ) e^a ((z' - z)² + e^{-z₀} (s L)²))`. -/
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.riemannianEDistOf_le_of_torus_path {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p p' : CuspHalfSpace} {z₀ a : ℝ} (hlow : a < z₀)
     (hup : z₀ + a < 100) (hp : |p.2.val 0 - z₀| ≤ a) (hp' : |p'.2.val 0 - z₀| ≤ a)
-    {γ : ℝ → Torus} {L s : ℝ} (hL : 0 < L) (hγ : ContMDiff 𝓘(ℝ, ℝ) torusModel 1 γ)
+    {γ : ℝ → Topology.Torus} {L s : ℝ} (hL : 0 < L) (hγ : ContMDiff 𝓘(ℝ, ℝ) torusModel 1 γ)
     (hγ0 : γ 0 = p.1) (hγL : γ L = p'.1)
     (hspeed : ∀ r ∈ Ioo 0 L, e.cusp.torusMetric.inner (γ r)
       (mfderiv 𝓘(ℝ, ℝ) torusModel γ r 1) (mfderiv 𝓘(ℝ, ℝ) torusModel γ r 1) = s ^ 2) :
@@ -109,13 +90,12 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_torus_path {W : CompactCarrier.{u}
   set z' := p'.2.val 0 with hz'
   set m : ℝ := (z' - z) / L with hm
   set v : EuclideanSpace ℝ (Fin 1) := WithLp.toLp 2 (fun _ : Fin 1 => m) with hv
-  let ζ : ℝ → EuclideanHalfSpace 1 := fun r => halfPoint (max (z + r * m) 0) (le_max_right _ _)
+  let ζ : ℝ → EuclideanHalfSpace 1 := fun r => halfSpacePoint (max (z + r * m) 0) (le_max_right _ _)
   let σ : ℝ → CuspHalfSpace := fun r => (γ r, ζ r)
   have hopen : IsOpen cuspDomain := by
     change IsOpen ((fun q : CuspHalfSpace => q.2.val 0) ⁻¹' Iio cuspDepth)
     apply isOpen_Iio.preimage
     fun_prop
-  -- the heights along the path
   have hheight : ∀ r ∈ Icc 0 L, |z + r * m - z₀| ≤ a ∧ 0 < z + r * m ∧ z + r * m < 100 := by
     intro r hr
     have hθ0 : 0 ≤ r / L := div_nonneg hr.1 hL.le
@@ -124,11 +104,27 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_torus_path {W : CompactCarrier.{u}
       rw [hm]; field_simp; ring
     obtain ⟨h1, h2⟩ := abs_le.mp hp
     obtain ⟨h3, h4⟩ := abs_le.mp hp'
+    have hzlow : z₀ - a ≤ (1 - r / L) * z + r / L * z' := by
+      calc
+        z₀ - a = (1 - r / L) * (z₀ - a) + r / L * (z₀ - a) := by ring
+        _ ≤ (1 - r / L) * z + r / L * z' :=
+          add_le_add
+            (mul_le_mul_of_nonneg_left (by linarith only [h1]) (sub_nonneg.mpr hθ1))
+            (mul_le_mul_of_nonneg_left (by linarith only [h3]) hθ0)
+    have hzup : (1 - r / L) * z + r / L * z' ≤ z₀ + a := by
+      calc
+        (1 - r / L) * z + r / L * z' ≤
+            (1 - r / L) * (z₀ + a) + r / L * (z₀ + a) :=
+          add_le_add
+            (mul_le_mul_of_nonneg_left (by linarith only [h2]) (sub_nonneg.mpr hθ1))
+            (mul_le_mul_of_nonneg_left (by linarith only [h4]) hθ0)
+        _ = z₀ + a := by ring
     rw [hrm]
-    refine ⟨abs_le.mpr ⟨by nlinarith, by nlinarith⟩, by nlinarith, by nlinarith⟩
+    exact ⟨abs_le.mpr ⟨by linarith only [hzlow], by linarith only [hzup]⟩,
+      lt_of_lt_of_le (sub_pos.mpr hlow) hzlow, lt_of_le_of_lt hzup hup⟩
   have hζval : ∀ r ∈ Icc 0 L, (ζ r).val 0 = z + r * m := by
     intro r hr
-    simp [ζ, halfPoint, max_eq_left (hheight r hr).2.1.le]
+    simp [ζ, halfSpacePoint, max_eq_left (hheight r hr).2.1.le]
   have hσdom : ∀ r ∈ Icc 0 L, σ r ∈ cuspDomain := by
     intro r hr
     change (ζ r).val 0 < cuspDepth
@@ -151,7 +147,6 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_torus_path {W : CompactCarrier.{u}
     (e.contMDiffOn.contMDiffAt (hopen.mem_nhds (hσdom r hr))).of_le le_add_self
   have hc : ContMDiffOn 𝓘(ℝ, ℝ) W.model 1 (e.toFun ∘ σ) (Icc 0 L) := fun r hr =>
     ((he r hr).comp r (hσsm r hr)).contMDiffWithinAt
-  -- the speed bound
   set C : ℝ := Real.sqrt ((1 + δ) * Real.exp a * (m ^ 2 + Real.exp (-z₀) * s ^ 2)) with hC
   have hspeedC : ∀ r ∈ Ioo 0 L, Real.sqrt (g.inner ((e.toFun ∘ σ) r)
       (mfderiv 𝓘(ℝ, ℝ) W.model (e.toFun ∘ σ) r 1)
@@ -178,7 +173,7 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_torus_path {W : CompactCarrier.{u}
       exact hspeed r hr
     have hH := (HyperbolicCusp.inner_le_exp_frozen e.cusp (hσz r hrI) w).2
     rw [hq, hw2] at hH
-    have hg := e.pullback_inner_le_one_add_mul (hσdom r hrI) w
+    have hg := e.inner_mfderiv_self_le (σ r) (hσdom r hrI) w
     rw [hchain]
     change Real.sqrt (g.inner (e.toFun (σ r)) (mfderiv halfCollarModel W.model e.toFun (σ r) w)
       (mfderiv halfCollarModel W.model e.toFun (σ r) w)) ≤ C
@@ -190,7 +185,8 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_torus_path {W : CompactCarrier.{u}
         _ = _ := by ring
     · have hH0 : 0 ≤ e.cusp.metric.inner (σ r) w w := metric_inner_self_nonneg _ _ _
       have hneg : g.inner (e.toFun (σ r)) (mfderiv halfCollarModel W.model e.toFun (σ r) w)
-          (mfderiv halfCollarModel W.model e.toFun (σ r) w) ≤ 0 := by nlinarith
+          (mfderiv halfCollarModel W.model e.toFun (σ r) w) ≤ 0 :=
+        hg.trans (mul_nonpos_of_nonpos_of_nonneg hδ.le hH0)
       rw [Real.sqrt_eq_zero'.mpr hneg]
       exact Real.sqrt_nonneg _
   have hd := riemannianEDistOf_le_of_curve_speed_bound g hL.le hc hspeedC
@@ -211,56 +207,16 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_torus_path {W : CompactCarrier.{u}
         rw [hm]
         field_simp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-/-- On a compact connected boundaryless Riemannian manifold, any two points are joined in some time
-`L > 0` by a smooth path of constant speed `s` with `s L = d_g(t, t')`: a minimizing unit-speed
-geodesic, or the constant path. -/
-theorem exists_constant_speed_path_of_compact {E H M : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-    [ConnectedSpace M] [T2Space (TangentBundle I M)] (g : SmoothRiemannianMetric I M)
-    (t t' : M) :
-    ∃ (γ : ℝ → M) (L s : ℝ), 0 < L ∧ 0 ≤ s ∧ ContMDiff 𝓘(ℝ, ℝ) I 1 γ ∧
-      γ 0 = t ∧ γ L = t' ∧
-      (∀ r ∈ Ioo 0 L, g.inner (γ r) (mfderiv 𝓘(ℝ, ℝ) I γ r 1) (mfderiv 𝓘(ℝ, ℝ) I γ r 1) = s ^ 2) ∧
-      s * L = (riemannianEDistOf g t t').toReal := by
-  by_cases htt : t = t'
-  · subst htt
-    refine ⟨fun _ => t, 1, 0, one_pos, le_rfl, contMDiff_const, rfl, rfl, fun r _ => ?_, ?_⟩
-    · rw [mfderiv_const]
-      simp
-    · simp [riemannianEDistOf_self]
-  · let := inducedMetricSpace g
-    let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-    obtain ⟨hRM, hEnorm, hcont⟩ := inducedMetricSpace_riemannian g
-    have := hRM
-    have := hcont
-    have : CompleteSpace M := complete_of_compact
-    obtain ⟨γ, L, hL, hγ0, hγL, hγsm, -, hunit, -, hdist⟩ :=
-      Riemannian.Exponential.exists_smooth_unit_speed_minimizing_geodesic_between_points_of_ne
-        g hEnorm t t' htt
-    refine ⟨γ, L, 1, hL, zero_le_one, hγsm.of_le (by simp), hγ0, hγL,
-      fun r _ => by rw [one_pow]; exact hunit r, ?_⟩
-    change 1 * L = (riemannianEDist I t t').toReal
-    rw [hdist, ENNReal.toReal_ofReal hL.le, one_mul]
-
-/-- On the flat torus of a cusp, any two points are joined in some time `L > 0` by a smooth path of
-constant `q`-speed `s` with `s L = d_q(t, t')`. -/
-theorem HyperbolicCusp.exists_torus_path (Hc : HyperbolicCusp) (t t' : Torus) :
-    ∃ (γ : ℝ → Torus) (L s : ℝ), 0 < L ∧ 0 ≤ s ∧ ContMDiff 𝓘(ℝ, ℝ) torusModel 1 γ ∧
+theorem BoundaryScale.exists_torus_path (Hc : HyperbolicCusp) (t t' : Topology.Torus) :
+    ∃ (γ : ℝ → Topology.Torus) (L s : ℝ), 0 < L ∧ 0 ≤ s ∧ ContMDiff 𝓘(ℝ, ℝ) torusModel 1 γ ∧
       γ 0 = t ∧ γ L = t' ∧
       (∀ r ∈ Ioo 0 L, Hc.torusMetric.inner (γ r) (mfderiv 𝓘(ℝ, ℝ) torusModel γ r 1)
         (mfderiv 𝓘(ℝ, ℝ) torusModel γ r 1) = s ^ 2) ∧
       s * L = (riemannianEDistOf Hc.torusMetric t t').toReal := by
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :=
     ⟨by simp [Module.finrank_prod]⟩
-  exact exists_constant_speed_path_of_compact Hc.torusMetric t t'
+  exact DifferentialGeometry.Geometry.Exponential.exists_constant_speed_path_of_compact Hc.torusMetric t t'
 
-/-- F-f.U: upper distortion of an actual cusp collar against the frozen product at height `z₀`:
-for heights in `[z₀ - a, z₀ + a] ⊆ (0, 100)`,
-`d_g(e p, e p') ≤ √((1 + δ) e^a ((z' - z)² + e^{-z₀} d_q(t, t')²))`. -/
 theorem CuspEmbedding.riemannianEDistOf_le_frozen_product {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {p p' : CuspHalfSpace} {z₀ a : ℝ} (hlow : a < z₀)
@@ -269,8 +225,32 @@ theorem CuspEmbedding.riemannianEDistOf_le_frozen_product {W : CompactCarrier.{u
       ((1 + δ) * Real.exp a * ((p'.2.val 0 - p.2.val 0) ^ 2 +
         Real.exp (-z₀) * (riemannianEDistOf e.cusp.torusMetric p.1 p'.1).toReal ^ 2))) := by
   obtain ⟨γ, L, s, hL, -, hγ, hγ0, hγL, hspeed, hsL⟩ :=
-    HyperbolicCusp.exists_torus_path e.cusp p.1 p'.1
+    BoundaryScale.exists_torus_path e.cusp p.1 p'.1
   have h := e.riemannianEDistOf_le_of_torus_path hlow hup hp hp' hL hγ hγ0 hγL hspeed
   rwa [hsL] at h
+
+end DifferentialGeometry.Geometry.Collapse
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+universe u v
+
+theorem NearlyCuspidalBoundary.riemannianEDistOf_le_frozen_product {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
+    (B : NearlyCuspidalBoundary W g K δ) (i : Fin B.count) {p p' : CuspHalfSpace} {z₀ a : ℝ}
+    (hlow : a < z₀) (hup : z₀ + a < 100) (hp : |p.2.val 0 - z₀| ≤ a)
+    (hp' : |p'.2.val 0 - z₀| ≤ a) :
+    riemannianEDistOf g ((B.collar i).toFun p) ((B.collar i).toFun p') ≤
+      ENNReal.ofReal (Real.sqrt ((1 + δ) * Real.exp a * ((p'.2.val 0 - p.2.val 0) ^ 2 +
+        Real.exp (-z₀) * (riemannianEDistOf (B.collar i).cusp.torusMetric p.1 p'.1).toReal ^ 2))) :=
+  (B.collar i).riemannianEDistOf_le_frozen_product hlow hup hp hp'
 
 end DifferentialGeometry.Geometry.Collapse

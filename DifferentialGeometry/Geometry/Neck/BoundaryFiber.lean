@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.Chart
-import DifferentialGeometry.Geometry.Boundary.ChartCrossSection
+module
+
+public import DifferentialGeometry.Geometry.Boundary.ChartCrossSection
+public import DifferentialGeometry.Geometry.Neck.Chart
+
+public section
 
 noncomputable section
 open Set Topology
@@ -8,7 +12,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 theorem cylindricalChart.exists_boundaryLevel_sphere_parametrization
     {E H W F H' M : Type*}

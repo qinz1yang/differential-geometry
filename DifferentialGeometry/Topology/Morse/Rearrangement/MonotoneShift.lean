@@ -1,14 +1,19 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
+module
 
-namespace DifferentialGeometry.Topology
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
+public import DifferentialGeometry.Topology.Morse.ScalarComposition
+
+public section
+
+namespace DifferentialGeometry.Topology.Morse.Rearrangement
 
 open scoped Manifold ContDiff _root_.Topology
 open Set Filter
 
-namespace MonotoneShift
+
 
 section Shift
 
@@ -242,7 +247,7 @@ theorem hasFDerivAt_fderiv_of_contDiffAt {g : E → ℝ} {x : E} (hg : ContDiffA
 
 theorem eventually_differentiableAt_of_contDiffAt {g : E → ℝ} {x : E} (hg : ContDiffAt ℝ 2 g x) :
     ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ g y :=
-  (hg.eventually MorseExistence.two_ne_infty).mono fun _ hy => hy.differentiableAt (by norm_num)
+  (hg.eventually Strip.Foundations.two_ne_infty).mono fun _ hy => hy.differentiableAt (by norm_num)
 
 theorem chartHessianAt_add {g h : E → ℝ} {x : E} (hg : ContDiffAt ℝ 2 g x)
     (hh : ContDiffAt ℝ 2 h x) :
@@ -279,24 +284,6 @@ theorem chartHessianAt_sub {g h : E → ℝ} {x : E} (hg : ContDiffAt ℝ 2 g x)
   ext v
   simp [sub_eq_add_neg]
 
-theorem chartHessianAt_comp_of_fderiv_eq_zero {g : E → ℝ} {ρ : ℝ → ℝ} {x : E}
-    (hg : ContDiffAt ℝ 2 g x) (hρ : ContDiffAt ℝ 2 ρ (g x)) (h0 : fderiv ℝ g x = 0) :
-    DifferentialGeometry.Topology.Morse.chartHessianAt (ρ ∘ g) x = deriv ρ (g x) • DifferentialGeometry.Topology.Morse.chartHessianAt g x := by
-  have hρev : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ ρ (g y) :=
-    (hg.continuousAt.tendsto.eventually (hρ.eventually MorseExistence.two_ne_infty)).mono
-      fun _ hy => hy.differentiableAt (by norm_num)
-  have hfd : fderiv ℝ (ρ ∘ g) =ᶠ[𝓝 x] fun y => (fderiv ℝ ρ (g y)).comp (fderiv ℝ g y) := by
-    filter_upwards [eventually_differentiableAt_of_contDiffAt hg, hρev] with y hgy hρy
-    exact fderiv_comp y hρy hgy
-  have hc : HasFDerivAt (fun y => fderiv ℝ ρ (g y))
-      ((fderiv ℝ (fderiv ℝ ρ) (g x)).comp (fderiv ℝ g x)) x :=
-    (hasFDerivAt_fderiv_of_contDiffAt hρ).comp x (hg.differentiableAt (by norm_num)).hasFDerivAt
-  have hd := hasFDerivAt_fderiv_of_contDiffAt hg
-  have hcomp := hc.clm_comp hd
-  ext v
-  rw [smul_apply, chartHessianAt_apply, chartHessianAt_apply, hfd.fderiv_eq, hcomp.fderiv]
-  simp [h0, fderiv_eq_smul_deriv, mul_comm]
-
 end Hessian
 
 section Congr
@@ -317,7 +304,7 @@ theorem isCriticalPointAt_congr_nhds {g₁ g₂ : M → ℝ} {p : M} (h : g₁ =
 
 theorem hessianAt_congr_nhds {g₁ g₂ : M → ℝ} {p : M} (h : g₁ =ᶠ[𝓝 p] g₂) :
     hessianAt I g₁ p = hessianAt I g₂ p := by
-  apply MorseExistence.chartHessianAt_congr
+  apply Strip.Foundations.chartHessianAt_congr
   have ht : Tendsto (extChartAt I p).symm (𝓝 (extChartAt I p p)) (𝓝 p) := by
     have := (continuousAt_extChartAt_symm (I := I) p).tendsto
     rwa [extChartAt_to_inv] at this
@@ -352,7 +339,7 @@ end Congr
 
 section Manifold
 
-open MorseExistence
+open DifferentialGeometry.Topology.Morse.Strip.Foundations
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} [I.Boundaryless] [IsManifold I ∞ M]
@@ -391,7 +378,7 @@ theorem hessianAt_comp {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g) {
     hessianAt I (ρ ∘ g) p = deriv ρ (g p) • hessianAt I g p := by
   rw [hessianAt_eq, hessianAt_eq, chartRep_comp]
   have h0 := (isCriticalPointAt_iff_chart hg (mem_extChartAt_source p)).1 hp
-  rw [chartHessianAt_comp_of_fderiv_eq_zero
+  rw [Morse.chartHessianAt_scalar_comp_of_fderiv_eq_zero
     ((contDiffAt_chartRep hg (mem_extChartAt_target p)).of_le two_le_infty)
     (hρ.contDiffAt.of_le two_le_infty) h0, chartRep_apply_self]
 
@@ -436,6 +423,6 @@ theorem morseIndex_affineComb_of_isCriticalPointAt {g : M → ℝ} (hg : ContMDi
 
 end Manifold
 
-end MonotoneShift
 
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.Morse.Rearrangement

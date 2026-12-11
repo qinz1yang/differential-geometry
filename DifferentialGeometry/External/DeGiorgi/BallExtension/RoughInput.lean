@@ -1,5 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.BallExtension.Geometry
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.BallExtension.Geometry
+
+@[expose] public section
 
 /-!
 # Ball Extension Rough Input
@@ -418,7 +424,7 @@ theorem zeroExtend_memW01p_p
         · have hφx : φ n x = 0 := zero_outside_of_tsupport_subset (Ω := Ω) (hφ_sub n) hx
           simp [hx, hφx]
       rw [hFn, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-        (μ := volume) (s := Ω) (p := ENNReal.ofReal p) hΩ_meas]
+        (μ := volume) (s := Ω) (p := ENNReal.ofReal p) hΩ_meas.nullMeasurableSet]
     rw [Measure.restrict_univ, hEq]
     simpa using hφ_fun
   · intro i
@@ -445,7 +451,7 @@ theorem zeroExtend_memW01p_p
               (hsub := hφ_sub n) hx i
           simp [hwExt, zeroExtendMemW1pWitnessP, hx, hdx]
       rw [hFn, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-        (μ := volume) (s := Ω) (p := ENNReal.ofReal p) hΩ_meas]
+        (μ := volume) (s := Ω) (p := ENNReal.ofReal p) hΩ_meas.nullMeasurableSet]
     rw [Measure.restrict_univ, hEq]
     simpa using hφ_grad i
 
@@ -606,7 +612,7 @@ private theorem eLpNorm_le_of_lintegral_rpow_ofReal_le
     exact ne_of_gt (ENNReal.ofReal_pos.mpr hp)
   have hptop : (ENNReal.ofReal p) ≠ ∞ := by
     simp
-  rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hptop hf]
+  rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hptop hf]
   have hp_nonneg : 0 ≤ 1 / p := by
     positivity
   simpa [ENNReal.toReal_ofReal (le_of_lt hp)] using ENNReal.rpow_le_rpow hA hp_nonneg

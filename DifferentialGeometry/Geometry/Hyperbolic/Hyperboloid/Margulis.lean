@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryTopology
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
-import DifferentialGeometry.Geometry.Metric.Isometry.Margulis
-import Mathlib.Topology.Algebra.Group.Basic
+module
+
+public import Mathlib.Topology.Algebra.Group.Basic
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryTopology
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
+public import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
+public import DifferentialGeometry.Geometry.Metric.Isometry.Margulis
+
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

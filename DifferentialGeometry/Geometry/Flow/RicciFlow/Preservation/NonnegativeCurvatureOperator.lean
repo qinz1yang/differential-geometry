@@ -1,19 +1,26 @@
-import DifferentialGeometry.Geometry.Operator.Heat.Tensor
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.RicciUpperReaction
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
+public import DifferentialGeometry.Analysis.InnerProductSpace.PositiveSemidefinite
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Parabolic
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -23,70 +30,66 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
 noncomputable def ricciUpperBoundSec
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
     TwoTensorSecFamily (I := I) (M := M) :=
   fun t => (-1 : Real) • pinchSec (I := I) S (1 / 2) t
 
 theorem ricci_upper_bound_sec_at_point
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) :
     (ricciUpperBoundSec S) t x =
       ((1 / 2) * S.scalar t x) •
-        metricTensorField (I := I) (S.base.metric t) x - S.ricci t x := by
+        metricTensorField (I := I) (S.metric t) x - S.ricci t x := by
   unfold ricciUpperBoundSec
   simp only [ContMDiffSection.coe_smul, Pi.smul_apply]
   rw [pinchSec_at_trace (I := I) (M := M) S (1 / 2) t x]
   have hsc :
       S.scalar t x =
-        metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x) := by
-    simp [SolutionOn.scalar_eq_metricTrace, SolutionOn.ricci,
-      SolutionFamily.ricci, SolutionOn.ricciAt, SolutionFamily.ricciAt]
+        metricTracePair0SAt (I := I) (S.metric t) (S.ricci t x) := by
+    simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
   rw [hsc]
   apply ContinuousMultilinearMap.ext
   intro slots
-  let A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x := S.ricci t x
-  let B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
-    (1 / 2 * metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x)) •
-      metricTensorField (I := I) (S.base.metric t) x
+  let A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x := S.ricci t x
+  let B : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
+    (1 / 2 * metricTracePair0SAt (I := I) (S.metric t) (S.ricci t x)) •
+      metricTensorField (I := I) (S.metric t) x
   calc
     ((-1 : Real) • (A - B)) slots = (-1 : Real) * ((A - B) slots) := by
       rw [show ((-1 : Real) • (A - B)) slots = (-1 : Real) * ((A - B) slots) from
-        Tensor0SSpace.smul_apply 2 x (-1 : Real) (A - B) slots]
+        DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply 2 x (-1 : Real) (A - B) slots]
     _ = -1 * (A slots - B slots) := by
       rw [show (A - B) slots = A slots - B slots from
-        Tensor0SSpace.sub_apply 2 x A B slots]
+        DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply 2 x A B slots]
     _ = B slots - A slots := by ring
 
 @[simp]
 theorem ricci_upper_bound_sec_apply
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v w : TangentSpace I x) :
     ((ricciUpperBoundSec S) t x) (vec2 (I := I) v w) =
-      (1 / 2) * S.scalar t x * (S.base.metric t).inner x v w -
+      (1 / 2) * S.scalar t x * (S.metric t).inner x v w -
         S.ricciAt t x (vec2 (I := I) v w) := by
   rw [ricci_upper_bound_sec_at_point (I := I) S t x]
   calc
-    ((1 / 2 * S.scalar t x) • metricTensorField (I := I) (S.base.metric t) x - S.ricci t x)
+    ((1 / 2 * S.scalar t x) • metricTensorField (I := I) (S.metric t) x - S.ricci t x)
         (vec2 (I := I) v w)
-        = ((1 / 2 * S.scalar t x) • metricTensorField (I := I) (S.base.metric t) x)
+        = ((1 / 2 * S.scalar t x) • metricTensorField (I := I) (S.metric t) x)
             (vec2 (I := I) v w) - (S.ricci t x) (vec2 (I := I) v w) :=
-          Tensor0SSpace.sub_apply 2 x
-            ((1 / 2 * S.scalar t x) • metricTensorField (I := I) (S.base.metric t) x)
+          DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply 2 x
+            ((1 / 2 * S.scalar t x) • metricTensorField (I := I) (S.metric t) x)
             (S.ricci t x) (vec2 (I := I) v w)
-    _ = (1 / 2 * S.scalar t x) * (S.base.metric t).inner x v w -
+    _ = (1 / 2 * S.scalar t x) * (S.metric t).inner x v w -
           S.ricciAt t x (vec2 (I := I) v w) := by
-          rw [show ((1 / 2 * S.scalar t x) • metricTensorField (I := I) (S.base.metric t) x)
+          rw [show ((1 / 2 * S.scalar t x) • metricTensorField (I := I) (S.metric t) x)
                   (vec2 (I := I) v w) =
                 (1 / 2 * S.scalar t x) *
-                  metricTensorField (I := I) (S.base.metric t) x (vec2 (I := I) v w) from
-            Tensor0SSpace.smul_apply 2 x (1 / 2 * S.scalar t x)
-              (metricTensorField (I := I) (S.base.metric t) x) (vec2 (I := I) v w)]
+                  metricTensorField (I := I) (S.metric t) x (vec2 (I := I) v w) from
+            DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply 2 x (1 / 2 * S.scalar t x)
+              (metricTensorField (I := I) (S.metric t) x) (vec2 (I := I) v w)]
           simp only [metricTensorField_apply]
           have h0 : vec2 (I := I) v w 0 = v := by
             unfold DifferentialGeometry.Geometry.Curvature.vec2
@@ -95,82 +98,66 @@ theorem ricci_upper_bound_sec_apply
             unfold DifferentialGeometry.Geometry.Curvature.vec2
             norm_num
           rw [h0, h1]
-          simp [SolutionOn.ricciAt, SolutionFamily.ricciAt]
+          simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
 
 theorem ricci_upper_bound_sec_symm
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) (U : Set Real) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (U : Set Real) :
     TwoTensorFamilySymmetricOn (I := I) (M := M)
       (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S)) U := by
   intro t _ht x v w
-  have hRic := ricciAt_symm (I := I) S t x v w
-  have hg := (S.base.metric t).symm x v w
+  have hRic := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_symm (I := I) S t x v w
+  have hg := (S.metric t).symm x v w
   change (ricciUpperBoundSec S) t x (vec2 (I := I) v w) =
     (ricciUpperBoundSec S) t x (vec2 (I := I) w v)
   rw [ricci_upper_bound_sec_apply (I := I) S t x v w,
     ricci_upper_bound_sec_apply (I := I) S t x w v, hRic, hg]
 
 noncomputable def ricciUpperBoundNablaModel
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
     TensorNabla1SecFamily (I := I) (M := M) :=
   fun t => -pinchNablaModel (I := I) S (1 / 2) t
 
 noncomputable def ricciUpperBoundNab2ModelSec
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
     TensorNabla2SecFamily (I := I) (M := M) :=
   fun t => -pinchNab2ModelSec (I := I) S (1 / 2) t
 
 private def ricciUpperBoundCoordTime
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v : TangentSpace I x) : Real :=
   -(ricciCoordQuadRHS (I := I) S t x v) +
     (1 / 2) *
-      ((DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S) t
+      ((DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
             (S.scalar t) x +
-          2 * normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x)) *
-          (S.family.metric t).inner x v v +
+          2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 2 (S.ricci t x)) *
+          (S.metric t).inner x v v +
         S.scalar t x *
           ((-2 : Real) * S.ricciAt t x (vec2 (I := I) v v)))
 
 private def ricciUpperBoundCoordReact
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v : TangentSpace I x) : Real :=
-  normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x) *
-      (S.family.metric t).inner x v v -
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 2 (S.ricci t x) *
+      (S.metric t).inner x v v -
     S.scalar t x * S.ricciAt t x (vec2 (I := I) v v) -
       ricciCoordReact (I := I) S t x v
 
-noncomputable def ricciUpperBoundReactAt
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (A : Tensor02At (I := I) (M := M) x) :
-    Tensor02At (I := I) (M := M) x :=
-  let trA := metricTracePair0SAt (I := I) g A
-  let Ric := trA • metricTensorField (I := I) g x - A
-  let sc := metricTracePair0SAt (I := I) g Ric
-  inner0S (I := I) g x 2 Ric Ric • metricTensorField (I := I) g x -
-    sc • Ric - ricciReaction3At (I := I) (M := M) g Ric
-
 noncomputable def ricciUpperBoundReact : TwoTensorReaction (I := I) (M := M) :=
-  Tensor02ReactionAt.toRawSymm (I := I) (M := M)
+  DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm (I := I) (M := M)
     (fun _t g _x A => ricciUpperBoundReactAt (I := I) g A)
 
 private theorem ricciUpperBoundReact_eval
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v : TangentSpace I x) :
-    (ricciUpperBoundReact t (S.base.metric t)
+    (ricciUpperBoundReact t (S.metric t)
         (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S) t)) x v v =
-      ricciUpperBoundReactAt (S.base.metric t) ((ricciUpperBoundSec S) t x)
+      ricciUpperBoundReactAt (S.metric t) ((ricciUpperBoundSec S) t x)
         (vec2 (I := I) v v) := by
   let Araw : RawTwoTensorField (I := I) (M := M) :=
     twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S) t
@@ -182,9 +169,9 @@ private theorem ricciUpperBoundReact_eval
       (ricci_upper_bound_sec_symm (I := I) S Set.univ) t (by simp) x
   rw [show
       twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S) t = Araw by rfl]
-  rw [ricciUpperBoundReact, Tensor02ReactionAt.toRawSymm_eval_of_bilin
+  rw [ricciUpperBoundReact, DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_eval_of_bilin
     (I := I) (M := M) (fun _t g x A => ricciUpperBoundReactAt (I := I) g A)
-    t (S.base.metric t) Araw x hbilin]
+    t (S.metric t) Araw x hbilin]
   have hrealSec :
       Tensor02RealizesRawAt (I := I) (M := M)
         (rawSym2 (I := I) (M := M) Araw) x
@@ -209,67 +196,17 @@ private theorem ricciUpperBoundReact_eval
     tensor02_realizes_ext (I := I) (M := M) hrealBundled hrealSec
   rw [hT]
 
-private theorem ricciUpperBoundReactAt_eq_neg_shift
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (A : Tensor02At (I := I) (M := M) x) (v : TangentSpace I x) :
-    ricciUpperBoundReactAt (I := I) g A (vec2 (I := I) v v) =
-      -shiftNAt (I := I) (M := M) (1 / 2) 0 g x (-A) (vec2 (I := I) v v) := by
-  have hscalar :
-      shiftScalar3At (I := I) (M := M) (1 / 2) g (-A) =
-        2 * metricTracePair0SAt (I := I) g A := by
-    unfold shiftScalar3At
-    rw [metricTracePair0SAt_neg (I := I) g A]
-    field_simp
-    ring
-  have hshift :
-      shiftRic3At (I := I) (M := M) (1 / 2) g (-A) =
-        metricTracePair0SAt (I := I) g A • metricTensorField (I := I) g x - A := by
-    unfold shiftRic3At
-    rw [hscalar]
-    have hsc :
-        (1 / 2 * (2 * metricTracePair0SAt (I := I) g A)) =
-          metricTracePair0SAt (I := I) g A := by
-      ring
-    rw [hsc]
-    rw [sub_eq_add_neg, add_comm]
-  unfold ricciUpperBoundReactAt shiftNAt
-  rw [hshift]
-  let trA : Real := metricTracePair0SAt (I := I) g A
-  let Ric : Tensor02At (I := I) (M := M) x := trA • metricTensorField (I := I) g x - A
-  let P : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
-    inner0S (I := I) g x 2 Ric Ric • metricTensorField (I := I) g x
-  let Q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
-    metricTracePair0SAt (I := I) g Ric • Ric
-  let R : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
-    ricciReaction3At (I := I) (M := M) g Ric
-  let Y : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x := P - Q
-  calc
-    (P - Q - R) (vec2 (I := I) v v)
-        = (P - Q) (vec2 (I := I) v v) - R (vec2 (I := I) v v) :=
-          Tensor0SSpace.sub_apply 2 x (P - Q) R (vec2 (I := I) v v)
-    _ = (P (vec2 (I := I) v v) - Q (vec2 (I := I) v v)) - R (vec2 (I := I) v v) := by
-          rw [show (P - Q) (vec2 (I := I) v v) = P (vec2 (I := I) v v) - Q (vec2 (I := I) v v) from
-            Tensor0SSpace.sub_apply 2 x P Q (vec2 (I := I) v v)]
-    _ = -(R (vec2 (I := I) v v) - (P (vec2 (I := I) v v) - Q (vec2 (I := I) v v))) := by
-          ring
-    _ = -(R (vec2 (I := I) v v) - ((2 : Real) * (1 / 2)) * (P (vec2 (I := I) v v) - Q (vec2
-      (I := I) v v))) := by
-          ring_nf
-    _ = -((R - ((2 : Real) * (1 / 2)) • Y) (vec2 (I := I) v v)) := by
-          congr 1
-
 private theorem ricciUpperBoundReactAt_of_solution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {t : Real} {x : M}
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (v : TangentSpace I x) :
-    ricciUpperBoundReactAt (S.base.metric t) ((ricciUpperBoundSec S) t x)
+    ricciUpperBoundReactAt (S.metric t) ((ricciUpperBoundSec S) t x)
         (vec2 (I := I) v v) =
       ricciUpperBoundCoordReact S t x v := by
   have hshift :=
-    ricciUpperBoundReactAt_eq_neg_shift (I := I) (S.base.metric t)
+    ricciUpperBoundReactAt_eq_neg_shiftNAt (I := I) (S.metric t)
       ((ricciUpperBoundSec S) t x) v
   rw [hshift]
   have hP : -((ricciUpperBoundSec S) t x) = pinchSec (I := I) S (1 / 2) t x := by
@@ -278,80 +215,77 @@ private theorem ricciUpperBoundReactAt_of_solution
   rw [hP]
   rw [pinchSec_at_trace (I := I) (M := M) S (1 / 2) t x]
   obtain ⟨basis, horth⟩ :=
-    exists_orthonormalBasisAt (I := I) (S.base.metric t) x hdim
+    exists_orthonormalBasisAt (I := I) (S.metric t) x hdim
   have hshiftNAt :=
     shiftNAt_pinch (I := I) (M := M) (t := 0) basis horth
       (by norm_num : (1 : Real) - 3 * (1 / 2) ≠ 0) (S.ricci t x)
   have hsc :
       S.scalar t x =
-        metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x) := by
-    simp [SolutionOn.scalar_eq_metricTrace, SolutionOn.ricci,
-      SolutionFamily.ricci, SolutionOn.ricciAt, SolutionFamily.ricciAt]
+        metricTracePair0SAt (I := I) (S.metric t) (S.ricci t x) := by
+    simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
   have hreact := ricciCoordReact_eq_reaction3 (I := I) S hdim (t := t) (x := x) v
-  rw [show -shiftNAt (I := I) (M := M) (1 / 2) 0 (S.base.metric t) x
+  rw [show -shiftNAt (I := I) (M := M) (1 / 2) 0 (S.metric t) x
             (S.ricci t x -
-              (1 / 2 * metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x)) •
-                metricTensorField (I := I) (S.base.metric t) x) (vec2 (I := I) v v) =
-        (-shiftNAt (I := I) (M := M) (1 / 2) 0 (S.base.metric t) x
+              (1 / 2 * metricTracePair0SAt (I := I) (S.metric t) (S.ricci t x)) •
+                metricTensorField (I := I) (S.metric t) x) (vec2 (I := I) v v) =
+        (-shiftNAt (I := I) (M := M) (1 / 2) 0 (S.metric t) x
             (S.ricci t x -
-              (1 / 2 * metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x)) •
-                metricTensorField (I := I) (S.base.metric t) x)) (vec2 (I := I) v v) from
-      (Tensor0SSpace.neg_apply 2 x (shiftNAt (I := I) (M := M) (1 / 2) 0 (S.base.metric t) x
+              (1 / 2 * metricTracePair0SAt (I := I) (S.metric t) (S.ricci t x)) •
+                metricTensorField (I := I) (S.metric t) x)) (vec2 (I := I) v v) from
+      (neg_apply (shiftNAt (I := I) (M := M) (1 / 2) 0 (S.metric t) x
             (S.ricci t x -
-              (1 / 2 * metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x)) •
-                metricTensorField (I := I) (S.base.metric t) x)) (vec2 (I := I) v v)).symm]
+              (1 / 2 * metricTracePair0SAt (I := I) (S.metric t) (S.ricci t x)) •
+                metricTensorField (I := I) (S.metric t) x)) (vec2 (I := I) v v)).symm]
   rw [hshiftNAt]
-  change -(ricciReaction3At (I := I) (M := M) (S.base.metric t) (S.ricci t x)
+  change -(ricciReaction3At (I := I) (M := M) (S.metric t) (S.ricci t x)
         (vec2 (I := I) v v) -
       (2 * (1 / 2)) *
-        (inner0S (I := I) (S.base.metric t) x 2 (S.ricci t x) (S.ricci t x) *
-            (S.base.metric t).inner x v v -
-          metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x) *
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (S.metric t) x 2 (S.ricci t x) (S.ricci t x) *
+            (S.metric t).inner x v v -
+          metricTracePair0SAt (I := I) (S.metric t) (S.ricci t x) *
             (S.ricci t x) (vec2 (I := I) v v))) =
     ricciUpperBoundCoordReact S t x v
   rw [← hreact]
-  simp [ricciUpperBoundCoordReact, normSq0S_eq_inner,
-    SolutionOn.ricciAt, SolutionFamily.ricciAt]
+  simp [ricciUpperBoundCoordReact, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_inner,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
 
 private theorem ricciUpperBoundNab2ModelSec_neg
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) :
     (ricciUpperBoundNab2ModelSec S t) x = -pinchNab2Model S (1 / 2) t x := by
   simp [ricciUpperBoundNab2ModelSec, pinchNab2ModelSec_apply]
 
 private theorem ricciUpperBoundHeat_coord
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v : TangentSpace I x) :
-    tensorHeatWithDrift2QuadMetricAt (I := I) (S.base.metric t)
+    tensorHeatWithDrift2QuadMetricAt (I := I) (S.metric t)
         (fun _y : M => 0)
         (ricciUpperBoundNab2ModelSec S t x) (ricciUpperBoundNablaModel S t x) v =
       (1 / 2) *
-          (DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S) t
-            (S.scalar t) x) * (S.base.metric t).inner x v v -
+          (DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
+            (S.scalar t) x) * (S.metric t).inner x v v -
         ricciCoordRough S t x v := by
   classical
   rw [tensorHeatWithDrift2QuadMetricAt_zero_drift]
   rw [ricciUpperBoundNab2ModelSec_neg (I := I) S t x]
-  rw [metricTraceFirstTwo0SAt_neg (I := I) (S.base.metric t)
+  rw [metricTraceFirstTwo0SAt_neg (I := I) (S.metric t)
     (pinchNab2Model S (1 / 2) t x) (vec2 (I := I) v v)]
   classical
   let basis :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
+    DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
   let gInv :
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-        DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+        DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
     fun k l =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
-        (I := I) (S.base.metric t) x k l (extChartAt I x x)
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
+        (I := I) (S.metric t) x k l (extChartAt I x x)
   have hinv :
-      MetricInverseInBasis (I := I) (S.base.metric t) x basis gInv := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x basis gInv := by
     simpa [basis, gInv] using
-      Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
-        (I := I) (S.base.metric t) x
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
+        (I := I) (S.metric t) x
   rw [pinchNab2Model_trace (I := I) S (1 / 2) t basis gInv hinv v]
   rw [ricciRoughTrace_coord (I := I) S t x v]
   rw [scalarHessTrace_eq_lap (I := I) S t x]
@@ -359,11 +293,11 @@ private theorem ricciUpperBoundHeat_coord
   ring
 
 private theorem ricciUpperBoundQuadDeriv_coord
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M) (v : TangentSpace I x) :
     HasDerivWithinAt
       (fun s : Real =>
@@ -384,19 +318,18 @@ private theorem ricciUpperBoundQuadDeriv_coord
     rw [pinchSec_at_trace (I := I) (M := M) S (1 / 2) s x]
     have hsc :
         S.scalar s x =
-          metricTracePair0SAt (I := I) (S.base.metric s) (S.ricci s x) := by
-      simp [SolutionOn.scalar_eq_metricTrace, SolutionOn.ricci,
-        SolutionFamily.ricci, SolutionOn.ricciAt, SolutionFamily.ricciAt]
+          metricTracePair0SAt (I := I) (S.metric s) (S.ricci s x) := by
+      simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
     rw [hsc]
-    simp only [one_div, SolutionOn.ricci_eq, SolutionFamily.ricci_apply, SolutionOn.ricciAt_eq]
-    let A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
-      metricRicciAt (S.base.metric s) x
+    simp only [one_div, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply]
+    let A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
+      metricRicciAt (S.metric s) x
     let c : Real :=
-      (2 : ℝ)⁻¹ * metricTracePair0SAt (I := I) (S.base.metric s) A
-    change -((A - c • metricTensorField (I := I) (S.base.metric s) x) (vec2 (I := I) v v)) =
-      c * (S.base.metric s).inner x v v - A (vec2 (I := I) v v)
-    change -(A (vec2 (I := I) v v) - c * (S.base.metric s).inner x v v) =
-      c * (S.base.metric s).inner x v v - A (vec2 (I := I) v v)
+      (2 : ℝ)⁻¹ * metricTracePair0SAt (I := I) (S.metric s) A
+    change -((A - c • metricTensorField (I := I) (S.metric s) x) (vec2 (I := I) v v)) =
+      c * (S.metric s).inner x v v - A (vec2 (I := I) v v)
+    change -(A (vec2 (I := I) v v) - c * (S.metric s).inner x v v) =
+      c * (S.metric s).inner x v v - A (vec2 (I := I) v v)
     ring
   rw [← hfun]
   refine hP.neg.congr_deriv ?_
@@ -405,20 +338,20 @@ private theorem ricciUpperBoundQuadDeriv_coord
   ring
 
 private theorem ricci_upper_bound_parabolic_of_react
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
     (hTreg : Set.Ioc 0 T ⊆ D.regular)
     (hreact :
       ∀ t, t ∈ Set.Ioc 0 T -> ∀ x, ∀ v : TangentSpace I x,
-        (ricciUpperBoundReact t (S.base.metric t)
+        (ricciUpperBoundReact t (S.metric t)
           (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S) t)) x v v =
           ricciUpperBoundCoordReact S t x v) :
     TensorParabolicSupersolutionWithDriftOn (I := I) (M := M)
-      (fun t : Real => S.base.metric t)
+      (fun t : Real => S.metric t)
       (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S))
       (fun _t x => (0 : TangentSpace I x))
       ricciUpperBoundReact
@@ -436,33 +369,33 @@ private theorem ricci_upper_bound_parabolic_of_react
     have hN := hreact t ht x v
     apply le_of_eq
     calc
-      tensorHeatWithDrift2QuadMetricAt (I := I) (S.base.metric t)
+      tensorHeatWithDrift2QuadMetricAt (I := I) (S.metric t)
             (fun x => (0 : TangentSpace I x))
             (ricciUpperBoundNab2ModelSec S t x) (ricciUpperBoundNablaModel S t x) v +
-          (ricciUpperBoundReact t (S.base.metric t)
+          (ricciUpperBoundReact t (S.metric t)
             (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S) t)) x v v =
         ((1 / 2) *
-            (DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S) t
-              (S.scalar t) x) * (S.base.metric t).inner x v v -
+            (DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
+              (S.scalar t) x) * (S.metric t).inner x v v -
           ricciCoordRough S t x v) + ricciUpperBoundCoordReact S t x v := by
             rw [hheat, hN]
       _ = ricciUpperBoundCoordTime S t x v := by
             simp only [ricciUpperBoundCoordTime, ricciUpperBoundCoordReact, ricciCoordReact,
               ricciCoordQuadRHS, ricciCoordRough]
-            simp [SolutionOn.family]
+            simp
             ring
 
 theorem ricci_upper_bound_parabolic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
     (hTreg : Set.Ioc 0 T ⊆ D.regular) :
     TensorParabolicSupersolutionWithDriftOn (I := I) (M := M)
-      (fun t : Real => S.base.metric t)
+      (fun t : Real => S.metric t)
       (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S))
       (fun _t x => (0 : TangentSpace I x))
       ricciUpperBoundReact
@@ -472,61 +405,6 @@ theorem ricci_upper_bound_parabolic
     (fun t _ht x v => by
       rw [ricciUpperBoundReact_eval (I := I) S t x v]
       exact ricciUpperBoundReactAt_of_solution (I := I) S (hdim x) (t := t) (x := x) v)
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem twoBlockDet_nonneg
-    {A : RawTwoTensorField (I := I) (M := M)} {x : M}
-    (hsym : TwoTensorSymmetricAt (I := I) (M := M) A x)
-    (hbilin : TwoTensorBilinearAt (I := I) (M := M) A x)
-    (hpsd : TwoTensorNonnegativeAt (I := I) (M := M) A x)
-    (e1 e2 : TangentSpace I x) (a b c : Real)
-    (h11 : A x e1 e1 = a) (h22 : A x e2 e2 = b) (h12 : A x e1 e2 = c) :
-    0 ≤ a * b - c ^ 2 := by
-  have hb : 0 ≤ b := by
-    have h := hpsd e2
-    rwa [h22] at h
-  have ha : 0 ≤ a := by
-    have h := hpsd e1
-    rwa [h11] at h
-  by_cases ha0 : a = 0
-  · subst ha0
-    have h21 : A x e2 e1 = c := by
-      simpa [h12] using hsym e2 e1
-    by_cases hc0 : c = 0
-    · subst hc0
-      simp
-    · have hc : c ≠ 0 := hc0
-      let t : Real := -(b + 1) / c
-      have hw : 0 ≤ A x (e2 + t • e1) (e2 + t • e1) := hpsd _
-      rw [raw_quad_add_smul_eq (I := I) (M := M) hsym hbilin (v := e2) (w := e1) (a := t)] at hw
-      rw [h22, h21, h11] at hw
-      have hlt : b + 2 * t * c < 0 := by
-        dsimp [t]
-        field_simp [hc]
-        ring_nf
-        nlinarith
-      nlinarith [hlt, hb]
-  · have hpos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
-    have h21 : A x e2 e1 = c := by
-      simpa [h12] using hsym e2 e1
-    have hw : 0 ≤ A x ((-c) • e1 + a • e2) ((-c) • e1 + a • e2) := hpsd _
-    have hquad := raw_quad_add_smul_eq (I := I) (M := M) hsym hbilin
-      (v := (-c) • e1) (w := e2) (a := a)
-    rw [hquad] at hw
-    have hvc : A x ((-c) • e1) ((-c) • e1) = c ^ 2 * a := by
-      rw [hbilin.smul_left (-c) e1 ((-c) • e1),
-        hbilin.smul_right (-c) e1 e1, h11]
-      ring
-    have hvw : A x ((-c) • e1) e2 = -c * c := by
-      rw [hbilin.smul_left (-c) e1 e2, h12]
-    have hx : 0 ≤ a * (a * b - c ^ 2) := by
-      rw [hvc, hvw, h22] at hw
-      nlinarith
-    have hx2 : 0 ≤ (a * (a * b - c ^ 2)) * a⁻¹ :=
-      mul_nonneg hx (inv_nonneg.mpr (le_of_lt hpos))
-    have hcancel : (a * (a * b - c ^ 2)) * a⁻¹ = a * b - c ^ 2 := by
-      field_simp [ha0]
-    rwa [hcancel] at hx2
 
 private theorem ricciUpperBoundReactAt_block
     (g : SmoothRiemannianMetric I M) {x : M}
@@ -560,14 +438,14 @@ private theorem ricciUpperBoundReactAt_block
       ((a + b) • metricTensorField (I := I) g x - A) (vec2 (I := I) (basis i) (basis j))
           = ((a + b) • metricTensorField (I := I) g x) (vec2 (I := I) (basis i) (basis j)) -
               A (vec2 (I := I) (basis i) (basis j)) :=
-            Tensor0SSpace.sub_apply 2 x ((a + b) • metricTensorField (I := I) g x) A
+            DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply 2 x ((a + b) • metricTensorField (I := I) g x) A
               (vec2 (I := I) (basis i) (basis j))
       _ = (a + b) * DifferentialGeometry.Geometry.Curvature.delta3 i j -
               shiftBlockS3 a b c i j := by
             rw [show ((a + b) • metricTensorField (I := I) g x) (vec2 (I := I) (basis i)
               (basis j)) =
                   (a + b) * metricTensorField (I := I) g x (vec2 (I := I) (basis i) (basis j)) from
-              Tensor0SSpace.smul_apply 2 x (a + b) (metricTensorField (I := I) g x)
+              DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply 2 x (a + b) (metricTensorField (I := I) g x)
                 (vec2 (I := I) (basis i) (basis j))]
             rw [hmetric, hA]
   have hsc : metricTracePair0SAt (I := I) g Ric = 2 * (a + b) := by
@@ -576,7 +454,7 @@ private theorem ricciUpperBoundReactAt_block
     simp [RicComp, Fin.sum_univ_three, shiftBlockS3,
       DifferentialGeometry.Geometry.Curvature.delta3]
     ring
-  have hnorm : inner0S (I := I) g x 2 Ric Ric = ricciNorm3 RicComp := by
+  have hnorm : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric Ric = ricciNorm3 RicComp := by
     rw [ricciNorm3_comp_orthonormal (I := I) (M := M) basis horth Ric]
     simp_rw [hRicComp]
   have hreact :
@@ -598,20 +476,20 @@ private theorem ricciUpperBoundReactAt_block
       DifferentialGeometry.Geometry.Curvature.delta3]
   have hmain :
       ricciUpperBoundReactAt (I := I) g A (vec2 (I := I) (basis 0) (basis 0)) =
-        inner0S (I := I) g x 2 Ric Ric * 1 -
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric Ric * 1 -
           metricTracePair0SAt (I := I) g Ric * Ric (vec2 (I := I) (basis 0) (basis 0)) -
           ricciReaction3At (I := I) (M := M) g Ric (vec2 (I := I) (basis 0) (basis 0)) := by
     unfold ricciUpperBoundReactAt
     dsimp
     calc
-      (inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
             (trA • metricTensorField (I := I) g x - A) •
           metricTensorField (I := I) g x -
         metricTracePair0SAt (I := I) g (trA • metricTensorField (I := I) g x - A) •
             (trA • metricTensorField (I := I) g x - A) -
         ricciReaction3At (I := I) (M := M) g (trA • metricTensorField (I := I) g x - A))
         (vec2 (I := I) (basis 0) (basis 0))
-          = (inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
+          = (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
                 (trA • metricTensorField (I := I) g x - A) •
               metricTensorField (I := I) g x -
             metricTracePair0SAt (I := I) g (trA • metricTensorField (I := I) g x - A) •
@@ -619,65 +497,65 @@ private theorem ricciUpperBoundReactAt_block
               (vec2 (I := I) (basis 0) (basis 0)) -
             ricciReaction3At (I := I) (M := M) g (trA • metricTensorField (I := I) g x - A)
               (vec2 (I := I) (basis 0) (basis 0)) :=
-          Tensor0SSpace.sub_apply 2 x
-            (inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
+          DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply 2 x
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
                 (trA • metricTensorField (I := I) g x - A) •
               metricTensorField (I := I) g x -
             metricTracePair0SAt (I := I) g (trA • metricTensorField (I := I) g x - A) •
                 (trA • metricTensorField (I := I) g x - A))
             (ricciReaction3At (I := I) (M := M) g (trA • metricTensorField (I := I) g x - A))
             (vec2 (I := I) (basis 0) (basis 0))
-      _ = (inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
+      _ = (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
               (trA • metricTensorField (I := I) g x - A) •
             metricTensorField (I := I) g x) (vec2 (I := I) (basis 0) (basis 0)) -
             (metricTracePair0SAt (I := I) g (trA • metricTensorField (I := I) g x - A) •
                 (trA • metricTensorField (I := I) g x - A)) (vec2 (I := I) (basis 0) (basis 0)) -
             ricciReaction3At (I := I) (M := M) g (trA • metricTensorField (I := I) g x - A)
               (vec2 (I := I) (basis 0) (basis 0)) := by
-          rw [show (inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
+          rw [show (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
                 (trA • metricTensorField (I := I) g x - A) •
               metricTensorField (I := I) g x -
             metricTracePair0SAt (I := I) g (trA • metricTensorField (I := I) g x - A) •
                 (trA • metricTensorField (I := I) g x - A)) (vec2 (I := I) (basis 0) (basis 0)) =
-              (inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
+              (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
                     (trA • metricTensorField (I := I) g x - A) •
                 metricTensorField (I := I) g x) (vec2 (I := I) (basis 0) (basis 0)) -
                 (metricTracePair0SAt (I := I) g (trA • metricTensorField (I := I) g x - A) •
                     (trA • metricTensorField (I := I) g x - A)) (vec2 (I := I) (basis 0)
                       (basis 0)) from
-            Tensor0SSpace.sub_apply 2 x
-              (inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
+            DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply 2 x
+              (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
                   (trA • metricTensorField (I := I) g x - A) •
                 metricTensorField (I := I) g x)
               (metricTracePair0SAt (I := I) g (trA • metricTensorField (I := I) g x - A) •
                 (trA • metricTensorField (I := I) g x - A)) (vec2 (I := I) (basis 0) (basis 0))]
-      _ = inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
+      _ = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
               (trA • metricTensorField (I := I) g x - A) * 1 -
             metricTracePair0SAt (I := I) g (trA • metricTensorField (I := I) g x - A) *
                 (trA • metricTensorField (I := I) g x - A) (vec2 (I := I) (basis 0) (basis 0)) -
             ricciReaction3At (I := I) (M := M) g (trA • metricTensorField (I := I) g x - A)
               (vec2 (I := I) (basis 0) (basis 0)) := by
-          rw [show (inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
+          rw [show (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
                     (trA • metricTensorField (I := I) g x - A) •
                 metricTensorField (I := I) g x) (vec2 (I := I) (basis 0) (basis 0)) =
-              inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
+              DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
                   (trA • metricTensorField (I := I) g x - A) *
                 metricTensorField (I := I) g x (vec2 (I := I) (basis 0) (basis 0)) from
-            Tensor0SSpace.smul_apply 2 x
-              (inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
+            DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply 2 x
+              (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 (trA • metricTensorField (I := I) g x - A)
                 (trA • metricTensorField (I := I) g x - A))
               (metricTensorField (I := I) g x) (vec2 (I := I) (basis 0) (basis 0))]
           rw [show (metricTracePair0SAt (I := I) g (trA • metricTensorField (I := I) g x - A) •
                 (trA • metricTensorField (I := I) g x - A)) (vec2 (I := I) (basis 0) (basis 0)) =
               metricTracePair0SAt (I := I) g (trA • metricTensorField (I := I) g x - A) *
                 (trA • metricTensorField (I := I) g x - A) (vec2 (I := I) (basis 0) (basis 0)) from
-            Tensor0SSpace.smul_apply 2 x
+            DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply 2 x
               (metricTracePair0SAt (I := I) g (trA • metricTensorField (I := I) g x - A))
               (trA • metricTensorField (I := I) g x - A) (vec2 (I := I) (basis 0) (basis 0))]
           rw [hmetric00]
   calc
     ricciUpperBoundReactAt (I := I) g A (vec2 (I := I) (basis 0) (basis 0))
-        = inner0S (I := I) g x 2 Ric Ric * 1 -
+        = DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 Ric Ric * 1 -
             metricTracePair0SAt (I := I) g Ric * Ric (vec2 (I := I) (basis 0) (basis 0)) -
             ricciReaction3At (I := I) (M := M) g Ric (vec2 (I := I) (basis 0) (basis 0)) := hmain
     _ = ricciNorm3 RicComp * 1 -
@@ -700,7 +578,7 @@ private theorem ricciUpperBoundReact_realizes_block
         (tensor02OfRawAt (I := I) (M := M)
           (rawSym2 (I := I) (M := M) Araw) x
           (rawSym2_bilin (I := I) (M := M) hbilin)) (vec2 (I := I) (basis 0) (basis 0)) := by
-  rw [ricciUpperBoundReact, Tensor02ReactionAt.toRawSymm_eval_of_bilin
+  rw [ricciUpperBoundReact, DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_eval_of_bilin
     (I := I) (M := M) (fun _t g x A => ricciUpperBoundReactAt (I := I) g A)
     t g Araw x hbilin]
 
@@ -743,7 +621,7 @@ private theorem ricci_upper_bound_reaction_null_symm
   have hBout : TwoTensorBilinearAt (I := I) (M := M)
       (ricciUpperBoundReact t (G t) A) x := by
     simpa [ricciUpperBoundReact] using
-      (Tensor02ReactionAt.toRawSymm_output_bilin (I := I) (M := M) G
+      (DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_output_bilin (I := I) (M := M) G
         (fun _t g x A => ricciUpperBoundReactAt (I := I) g A) U t ht A x)
   by_cases hv0 : v = 0
   · subst v
@@ -761,9 +639,12 @@ private theorem ricci_upper_bound_reaction_null_symm
     have hblock : ShiftBlockAt (I := I) (M := M) (G t) A x nb.basis a b c :=
       shiftBlockOfNull (I := I) (M := M) nb.orthonormal hsym hbilin hpsd hv hscale hr
     have hdet : 0 ≤ a * b - c ^ 2 := by
-      exact twoBlockDet_nonneg (I := I) (M := M) hsym hbilin hpsd
-        (nb.basis 1) (nb.basis 2) a b c (by dsimp [a]) (by dsimp [b])
-        (by dsimp [c])
+      let B : LinearMap.BilinForm ℝ (TangentSpace I x) :=
+        LinearMap.mk₂ ℝ (A x) hbilin.add_left hbilin.smul_left hbilin.add_right hbilin.smul_right
+      have h := DifferentialGeometry.Analysis.InnerProductSpace.twoByTwo_det_nonneg_of_posSemidef
+        (A := B) (fun v w => by simpa [B] using hsym v w)
+        (fun v => by simpa [B] using hpsd v) (nb.basis 1) (nb.basis 2)
+      simpa [B, a, b, c] using h
     have heval :
         (ricciUpperBoundReact t (G t) A) x v v = r ^ 2 * (2 * (a * b - c ^ 2)) := by
       rw [hscale]
@@ -779,7 +660,7 @@ private theorem ricci_upper_bound_reaction_null_symm
 private theorem ricciUpperBoundReact_symmInputOn
     (G : Real → SmoothRiemannianMetric I M) (U : Set Real) :
     TensorReactionSymmInputOn (I := I) (M := M) G ricciUpperBoundReact U :=
-  Tensor02ReactionAt.toRawSymm_symmInputOn (I := I) (M := M) G
+  DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_symmInputOn (I := I) (M := M) G
     (fun _t g _x A => ricciUpperBoundReactAt (I := I) g A) U
 
 theorem ricci_upper_bound_reaction_null
@@ -789,58 +670,26 @@ theorem ricci_upper_bound_reaction_null
   null_of_symm (I := I) (M := M) (ricciUpperBoundReact_symmInputOn (I := I) G U)
     (ricci_upper_bound_reaction_null_symm (I := I) G U hdim)
 
-private theorem ricciUpperBoundReactAt_shift_invariant
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (hdim : Module.finrank Real (TangentSpace I x) = 3)
-    (A : Tensor02At (I := I) (M := M) x) (c : Real) (v : TangentSpace I x) :
-    ricciUpperBoundReactAt (I := I) g (A + c • metricTensorField (I := I) g x)
-        (vec2 (I := I) v v) =
-      ricciUpperBoundReactAt (I := I) g A (vec2 (I := I) v v) := by
-  have h1 := ricciUpperBoundReactAt_eq_neg_shift (I := I) g (A + c • metricTensorField
-    (I := I) g x) v
-  have h2 := ricciUpperBoundReactAt_eq_neg_shift (I := I) g A v
-  have hneg :
-      -(A + c • metricTensorField (I := I) g x) =
-        -A + (-c) • metricTensorField (I := I) g x := by
-    rw [neg_add]
-    rw [neg_smul]
-  have hshift' :
-      shiftNAt (I := I) (M := M) (1 / 2) 0 g x (-A + (-c) • metricTensorField (I := I) g x)
-          (vec2 (I := I) v v) =
-        shiftNAt (I := I) (M := M) (1 / 2) 0 g x (-A) (vec2 (I := I) v v) := by
-    have h := shiftNAt_add_g_quad (I := I) (M := M) (delta := 1 / 2) (c := -c) (t := 0) (g := g)
-      (by norm_num : (1 : Real) - 3 * (1 / 2) ≠ 0) hdim (-A) v
-    have hzero :
-        ((-c) / (1 - 3 * (1 / 2))) * (2 * (1 / 2) - 1) *
-            ((3 : Real) • shiftRic3At (I := I) (M := M) (1 / 2) g (-A) -
-              metricTracePair0SAt (I := I) g (shiftRic3At (I := I) (M := M) (1 / 2) g (-A)) •
-                metricTensorField (I := I) g x) (vec2 (I := I) v v) = 0 := by
-      norm_num
-    linarith
-  rw [h1, h2, hneg]
-  exact congrArg Neg.neg hshift'
-
 private theorem ricciUpperBoundReact_barrier_eq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {x : M}
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (epsilon d t0 t : Real) (v : TangentSpace I x) :
-    (ricciUpperBoundReact t (S.base.metric t)
-        (tensorBarrierFamily (fun s : Real => S.base.metric s)
+    (ricciUpperBoundReact t (S.metric t)
+        (tensorBarrierFamily (fun s : Real => S.metric s)
           (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S))
           epsilon d t0 t)) x v v =
-      (ricciUpperBoundReact t (S.base.metric t)
+      (ricciUpperBoundReact t (S.metric t)
         (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S) t)) x v v := by
   let Araw : RawTwoTensorField (I := I) (M := M) :=
     twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S) t
   let Barr : RawTwoTensorField (I := I) (M := M) :=
-    tensorBarrierFamily (fun s : Real => S.base.metric s)
+    tensorBarrierFamily (fun s : Real => S.metric s)
       (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S))
       epsilon d t0 t
   let c : Real := epsilon * (d + t - t0)
-  have hBarr : Barr = fun x v w => Araw x v w + c * (S.base.metric t).inner x v w := by
+  have hBarr : Barr = fun x v w => Araw x v w + c * (S.metric t).inner x v w := by
     funext x v w
     simp [Barr, Araw, c, tensorBarrierFamily_apply]
   have hbilinA : TwoTensorBilinearAt (I := I) (M := M) Araw x := by
@@ -849,33 +698,33 @@ private theorem ricciUpperBoundReact_barrier_eq
   have hbilinB : TwoTensorBilinearAt (I := I) (M := M) Barr x := by
     simpa [Barr] using
       barrierBilinearAt (I := I) (M := M)
-        (G := fun s : Real => S.base.metric s)
+        (G := fun s : Real => S.metric s)
         (S := twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S))
         (epsilon := epsilon) (delta := d) (t0 := t0) (t := t) (x := x)
         (twoTensorSecToFamily_bilin (I := I) (M := M) (ricciUpperBoundSec S) t x)
   have hsymB : TwoTensorSymmetricAt (I := I) (M := M) Barr x := by
     exact barrierSymmAt (I := I) (M := M)
-      (G := fun s : Real => S.base.metric s)
+      (G := fun s : Real => S.metric s)
       (S := twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S))
       (epsilon := epsilon) (delta := d) (t0 := t0) (t := t) (x := x)
       ((ricci_upper_bound_sec_symm (I := I) S Set.univ) t (by simp) x)
   have hrealB :
       Tensor02RealizesRawAt (I := I) (M := M) (rawSym2 (I := I) (M := M) Barr) x
-        ((ricciUpperBoundSec S) t x + c • metricTensorField (I := I) (S.base.metric t) x) := by
+        ((ricciUpperBoundSec S) t x + c • metricTensorField (I := I) (S.metric t) x) := by
     intro X Y
     rw [rawSym2_eq_of_symm (I := I) (M := M) hsymB X Y]
     rw [hBarr]
     have hadd :
-        ((ricciUpperBoundSec S) t x + c • metricTensorField (I := I) (S.base.metric t) x)
+        ((ricciUpperBoundSec S) t x + c • metricTensorField (I := I) (S.metric t) x)
             (vec2 (I := I) X Y) =
           (ricciUpperBoundSec S) t x (vec2 (I := I) X Y) +
-            (c • metricTensorField (I := I) (S.base.metric t) x) (vec2 (I := I) X Y) :=
-      Tensor0SSpace.add_apply 2 x ((ricciUpperBoundSec S) t x)
-        (c • metricTensorField (I := I) (S.base.metric t) x) (vec2 (I := I) X Y)
+            (c • metricTensorField (I := I) (S.metric t) x) (vec2 (I := I) X Y) :=
+      add_apply ((ricciUpperBoundSec S) t x)
+        (c • metricTensorField (I := I) (S.metric t) x) (vec2 (I := I) X Y)
     rw [hadd]
-    rw [show (c • metricTensorField (I := I) (S.base.metric t) x) (vec2 (I := I) X Y) =
-          c * metricTensorField (I := I) (S.base.metric t) x (vec2 (I := I) X Y) from
-        Tensor0SSpace.smul_apply 2 x c (metricTensorField (I := I) (S.base.metric t) x)
+    rw [show (c • metricTensorField (I := I) (S.metric t) x) (vec2 (I := I) X Y) =
+          c * metricTensorField (I := I) (S.metric t) x (vec2 (I := I) X Y) from
+        DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.smul_apply 2 x c (metricTensorField (I := I) (S.metric t) x)
           (vec2 (I := I) X Y)]
     simp only [metricTensorField_apply]
     have h0 : vec2 (I := I) X Y 0 = X := by
@@ -898,39 +747,37 @@ private theorem ricciUpperBoundReact_barrier_eq
   have hB : tensor02OfRawAt (I := I) (M := M)
         (rawSym2 (I := I) (M := M) Barr) x
         (rawSym2_bilin (I := I) (M := M) hbilinB) =
-      (ricciUpperBoundSec S) t x + c • metricTensorField (I := I) (S.base.metric t) x :=
+      (ricciUpperBoundSec S) t x + c • metricTensorField (I := I) (S.metric t) x :=
     tensor02_realizes_ext (I := I) (M := M) hrealBundled hrealB
-  rw [ricciUpperBoundReact, Tensor02ReactionAt.toRawSymm_eval_of_bilin
+  rw [ricciUpperBoundReact, DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_eval_of_bilin
     (I := I) (M := M) (fun _t g x A => ricciUpperBoundReactAt (I := I) g A)
-    t (S.base.metric t) Barr x hbilinB]
+    t (S.metric t) Barr x hbilinB]
   rw [hB]
-  rw [ricciUpperBoundReactAt_shift_invariant (I := I) (S.base.metric t) hdim
+  rw [ricciUpperBoundReactAt_add_smul_metric (I := I) (S.metric t) hdim
     ((ricciUpperBoundSec S) t x) c v]
   rw [← ricciUpperBoundReact_eval (I := I) S t x v]
   rfl
 
-private theorem ricciUpperBoundSpatialModel
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+theorem ricciUpperBoundSec_tensorSpatialDerivs
     [CompleteSpace E] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
     TensorSpatialDerivs (I := I) (M := M)
-      (fun t : Real => S.base.connection t) (ricciUpperBoundSec S)
+      (fun t : Real => S.connection t) (ricciUpperBoundSec S)
       (ricciUpperBoundNablaModel S) (ricciUpperBoundNab2ModelSec S) := by
   constructor
   · intro t
     have h := (pinchSpatialModel (I := I) S (1 / 2)).first t
-    have hneg := TotalNabla0SRealizes.smul (I := I) (M := M) (-1 : Real) h
+    have hneg := DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes.smul (I := I) (M := M) (-1 : Real) h
     simpa [ricciUpperBoundSec, ricciUpperBoundNablaModel, pinchNablaModel] using hneg
   · intro t
     have h := (pinchSpatialModel (I := I) S (1 / 2)).second t
-    have hneg := TotalNabla0SRealizes.smul (I := I) (M := M) (-1 : Real) h
+    have hneg := DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes.smul (I := I) (M := M) (-1 : Real) h
     simpa [ricciUpperBoundNablaModel, ricciUpperBoundNab2ModelSec, pinchNab2ModelSec,
       pinchNab2Model, pinchNablaModel] using hneg
 
 private theorem ricciUpperBoundSec_neg_pinch_eval
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) (v w : TangentSpace I x) :
     twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S) t x v w =
       -(twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S (1 / 2)) t x v w) := by
@@ -939,62 +786,60 @@ private theorem ricciUpperBoundSec_neg_pinch_eval
   rw [pinchSec_at_trace (I := I) (M := M) S (1 / 2) t x]
   have hsc :
       S.scalar t x =
-        metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x) := by
-    simp [SolutionOn.scalar_eq_metricTrace, SolutionOn.ricci,
-      SolutionFamily.ricci, SolutionOn.ricciAt, SolutionFamily.ricciAt]
+        metricTracePair0SAt (I := I) (S.metric t) (S.ricci t x) := by
+    simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
   rw [hsc]
-  simp only [one_div, SolutionOn.ricci_eq, SolutionFamily.ricci_apply, SolutionOn.ricciAt_eq]
-  let A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
-    metricRicciAt (S.base.metric t) x
+  simp only [one_div, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply]
+  let A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
+    metricRicciAt (S.metric t) x
   let c : Real :=
-    (2 : ℝ)⁻¹ * metricTracePair0SAt (I := I) (S.base.metric t) A
-  change (2 : ℝ)⁻¹ * metricTracePair0SAt (I := I) (S.base.metric t) A *
-        (S.base.metric t).inner x v w - A (vec2 (I := I) v w) =
-    -(A (vec2 (I := I) v w) - c * (S.base.metric t).inner x v w)
+    (2 : ℝ)⁻¹ * metricTracePair0SAt (I := I) (S.metric t) A
+  change (2 : ℝ)⁻¹ * metricTracePair0SAt (I := I) (S.metric t) A *
+        (S.metric t).inner x v w - A (vec2 (I := I) v w) =
+    -(A (vec2 (I := I) v w) - c * (S.metric t).inner x v w)
   ring
 
 private theorem ricciUpperBoundSecFamilyContinuousOnSet
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {T : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {T : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier) :
-    tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
+    DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 (Set.Icc 0 T)
       (fun t x => (ricciUpperBoundSec S) t x) := by
   have hP := pinchSecFamilyContinuousOnSet (I := I) (M := M) S hS (1 / 2)
-  have hneg := tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M)
+  have hneg := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.const_smul (I := I) (M := M)
     (s := 2) (K := D.carrier)
     (A := fun t x => (pinchSec (I := I) S (1 / 2)) t x) (-1 : Real) hP
-  have hmono := tensor0SFamilyContinuousOnSet.mono (I := I) (M := M) hneg hTsub
+  have hmono := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M) hneg hTsub
   simpa [ricciUpperBoundSec] using hmono
 
 private theorem ricciUpperBoundSec_tangentBundle_cont
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval} {K : Set Real}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval} {K : Set Real}
     [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {T : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {T : Real}
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
     (hK : K ⊆ Set.Icc 0 T) :
     Continuous (fun q : {t : Real // t ∈ K} × TangentBundle I M =>
-      TotalSpace.mk' (Tensor0SModel 2 Real E)
-        (E := fun x : M => Tensor0SSpace 2 I x) q.2.proj
+      TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 Real E)
+        (E := fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x) q.2.proj
         ((ricciUpperBoundSec S) q.1.1 q.2.proj)) := by
-  exact tensor0SFamilyContinuousOnSet.tangentBundle (I := I) (M := M)
-    (tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
+  exact DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.tangentBundle (I := I) (M := M)
+    (DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
       (ricciUpperBoundSecFamilyContinuousOnSet (I := I) S hS hTsub) hK)
 
 private theorem ricciUpperBoundBarrierRegularity
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompactSpace M] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {T : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {T : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
     (hTreg : Set.Ioc 0 T ⊆ D.regular) :
     TensorBarrierRegularityOn (I := I) (M := M)
-      (fun t : Real => S.base.metric t)
+      (fun t : Real => S.metric t)
       (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S))
-      (fun _t x => (0 : TangentSpace I x))
       ricciUpperBoundReact T where
   tensor_eval_continuous := by
     intro x v w
@@ -1011,7 +856,7 @@ private theorem ricciUpperBoundBarrierRegularity
     exact hneg
   metric_eval_continuous := by
     intro x v w
-    simpa [SolutionOn.family] using
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
       ((hS.smoothMetric.coeff_cont x v w).mono hTsub)
   barrier_eval_continuous := by
     intro epsilon d t0 hsub x v w
@@ -1033,14 +878,14 @@ private theorem ricciUpperBoundBarrierRegularity
       exact hneg
     have hGcont :
         ContinuousOn
-          (fun t : Real => (S.base.metric t).inner x v w)
+          (fun t : Real => (S.metric t).inner x v w)
           (Set.Icc t0 (t0 + d)) := by
       exact
         (by
-          simpa [SolutionOn.family] using
+          simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
             ((hS.smoothMetric.coeff_cont x v w).mono hTsub) :
           ContinuousOn
-            (fun t : Real => (S.base.metric t).inner x v w)
+            (fun t : Real => (S.metric t).inner x v w)
             (Set.Icc 0 T)).mono hsub
     have hcoef :
         ContinuousOn (fun t : Real => epsilon * (d + t - t0))
@@ -1053,8 +898,8 @@ private theorem ricciUpperBoundBarrierRegularity
         (fun t : Real => twoTensorSecToFamily (I := I) (M := M)
             (ricciUpperBoundSec S) t x v w) +
           (fun t : Real => epsilon * (d + t - t0)) *
-            (fun t : Real => (S.base.metric t).inner x v w) =
-          fun t => tensorBarrierFamily (I := I) (M := M) S.base.metric
+            (fun t : Real => (S.metric t).inner x v w) =
+          fun t => tensorBarrierFamily (I := I) (M := M) S.metric
             (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S))
             epsilon d t0 t x v w := by
       funext t
@@ -1073,22 +918,21 @@ private theorem ricciUpperBoundBarrierRegularity
     simp
 
 private theorem ricciUpperBoundSecCore
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompactSpace M] [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {T : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {T : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (hTsub : Set.Icc 0 T ⊆ D.carrier)
     (hTreg : Set.Ioc 0 T ⊆ D.regular) :
     TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M)
-      (fun t : Real => S.base.metric t) (ricciUpperBoundSec S)
-      (fun _t x => (0 : TangentSpace I x)) ricciUpperBoundReact T := by
-  exact TensorWeakMaximumPrincipleSectionCompactness.ofSmoothMetric (I := I) (M := M)
-    (G := S.family) (S := ricciUpperBoundSec S)
-    (X := fun _t x => (0 : TangentSpace I x)) (N := ricciUpperBoundReact) (T := T)
+      (fun t : Real => S.metric t) (ricciUpperBoundSec S) ricciUpperBoundReact T := by
+  exact DifferentialGeometry.Analysis.Parabolic.TensorWeakMaximumPrincipleSectionCompactness.ofSmoothMetric (I := I) (M := M)
+    (G := (S.family D)) (S := ricciUpperBoundSec S)
+    (N := ricciUpperBoundReact) (T := T)
     hTsub hS.smoothMetric
     (ricci_upper_bound_sec_symm (I := I) S (Set.Icc 0 T))
-    (by simpa [SolutionOn.family] using ricciUpperBoundBarrierRegularity (I := I) S hS hdim hTsub hTreg)
+    (by simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using ricciUpperBoundBarrierRegularity (I := I) S hS hdim hTsub hTreg)
     (fun d t0 _hd hsub =>
       ricciUpperBoundSec_tangentBundle_cont (I := I) S hS hTsub hsub)
     (fun epsilon d t0 _hepsilon _hd hsub x v =>
@@ -1099,10 +943,10 @@ theorem ricci_upper_bound_preserved
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (hT : 0 ≤ T)
@@ -1116,115 +960,21 @@ theorem ricci_upper_bound_preserved
     { time_nonneg := hT
       regularity := ricciUpperBoundSecCore (I := I) S hS.isSolution hdim hTsub hTreg
       parabolic := ricci_upper_bound_parabolic (I := I) S hS hdim hTsub hTreg
-      null := ricci_upper_bound_reaction_null (fun t : Real => S.base.metric t) (Set.Icc 0 T) hdim
+      null := ricci_upper_bound_reaction_null (fun t : Real => S.metric t) (Set.Icc 0 T) hdim
       initial := hinit
-      connection_contMDiff_one := fun t => ricciCov1 (I := I) S t
-      connection_contMDiff_infty := fun t => ricciCovInf (I := I) S t
-      metricCompatible := fun t => ricciMetricComp (I := I) S t
-      spatial := ricciUpperBoundSpatialModel (I := I) S }
-
-theorem ricci_upper_bound_of_metric_curvature_operator_nonnegative
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    {t : Real} {x : M}
-    (hdim : Module.finrank Real (TangentSpace I x) = 3)
-    (hcone : DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
-      DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegativeCone) :
-    ∀ v : TangentSpace I x,
-      S.ricciAt t x (vec2 (I := I) v v) ≤
-        (S.scalar t x / 2) * (S.base.metric t).inner x v v := by
-  have hsymm : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x) :=
-    ricciAt_symm (I := I) S t x
-  have htrace : ∀ basis : Module.Basis (Fin 3) Real (TangentSpace I x),
-      OrthonormalBasisAt (I := I) (S.base.metric t) x basis →
-        RiemannFromRicci3DTraceDataAt (I := I) (S.base.metric t) (-(S.ricciAt t x))
-          (-(S.scalar t x))
-          (DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-            (I := I) (M := M) (S.base.metric t) x :
-              DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x) basis := by
-    intro basis horth
-    have htd := traceData_metricTrace (I := I) (M := M) S (t := t) (x := x) horth
-    have hsc : S.scalar t x =
-        DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I)
-          (S.base.metric t) (S.ricciAt t x) := by
-      simp
-    have hrm : S.base.rm04 t x =
-        DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (M := M)
-          (S.base.metric t) x := by
-      rfl
-    rw [hrm] at htd
-    simpa [hsc] using htd
-  intro v
-  exact (DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3
-    (I := I) (M := M) (g := S.base.metric t) (Ric := S.ricciAt t x) (scalar := S.scalar t x)
-    (A := DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-      (I := I) (M := M) (S.base.metric t) x)
-    (hdim := hdim) (hsymm := hsymm) (htrace := htrace)).mp hcone v
-
-theorem metric_curvature_operator_nonnegative_of_ricci_upper_bound_at
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    {t : Real} {x : M}
-    (hdim : Module.finrank Real (TangentSpace I x) = 3)
-    (hUpper : ∀ v : TangentSpace I x,
-      S.ricciAt t x (vec2 (I := I) v v) ≤
-        (S.scalar t x / 2) * (S.base.metric t).inner x v v) :
-    DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
-      DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegativeCone := by
-  have hsymm : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x) :=
-    ricciAt_symm (I := I) S t x
-  have htrace : ∀ basis : Module.Basis (Fin 3) Real (TangentSpace I x),
-      OrthonormalBasisAt (I := I) (S.base.metric t) x basis →
-        RiemannFromRicci3DTraceDataAt (I := I) (S.base.metric t) (-(S.ricciAt t x))
-          (-(S.scalar t x))
-          (DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-            (I := I) (M := M) (S.base.metric t) x :
-              DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x) basis := by
-    intro basis horth
-    have htd := traceData_metricTrace (I := I) (M := M) S (t := t) (x := x) horth
-    have hsc : S.scalar t x =
-        DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I)
-          (S.base.metric t) (S.ricciAt t x) := by
-      simp
-    have hrm : S.base.rm04 t x =
-        DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (M := M)
-          (S.base.metric t) x := by
-      rfl
-    rw [hrm] at htd
-    simpa [hsc] using htd
-  exact (DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3
-    (I := I) (M := M) (g := S.base.metric t) (Ric := S.ricciAt t x) (scalar := S.scalar t x)
-    (A := DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-      (I := I) (M := M) (S.base.metric t) x)
-    (hdim := hdim) (hsymm := hsymm) (htrace := htrace)).mpr hUpper
-
-theorem metric_curvature_operator_nonnegative_of_ricci_upper_bound
-    [T2Space M] {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3)
-    (hUpper : ∀ (t : ℝ) (x : M) (v : TangentSpace I x),
-      S.ricciAt t x (vec2 (I := I) v v) ≤
-        (S.scalar t x / 2) * (S.base.metric t).inner x v v) :
-    ∀ (t : ℝ) (x : M),
-      DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
-          DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegativeCone :=
-  fun t x =>
-    metric_curvature_operator_nonnegative_of_ricci_upper_bound_at (I := I) S (hdim x)
-      (t := t) (x := x) (fun v => hUpper t x v)
+      connection_contMDiff_one := fun t => S.contMDiffCovariantDerivativeLocally_one t
+      connection_contMDiff_infty := fun t => S.connection_contMDiffLocally t
+      metricCompatible := fun t => DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t
+      spatial := ricciUpperBoundSec_tensorSpatialDerivs (I := I) S }
 
 theorem metric_curvature_operator_nonnegative_preserved
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
     {T : Real}
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (hT : 0 ≤ T)
@@ -1232,26 +982,26 @@ theorem metric_curvature_operator_nonnegative_preserved
     (hTreg : Set.Ioc 0 T ⊆ D.regular)
     (hinit : ∀ x : M,
       DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric 0) x ∈
+        (I := I) (M := M) (S.metric 0) x ∈
       DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegativeCone) :
     ∀ t, t ∈ Set.Icc 0 T -> ∀ x : M,
       DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
+        (I := I) (M := M) (S.metric t) x ∈
       DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegativeCone := by
   have hinitUpper :
       TwoTensorFamilyNonnegativeAtTime (I := I) (M := M)
         (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S)) 0 := by
     intro x v
     rw [twoTensorSecToFamily_apply, ricci_upper_bound_sec_apply (I := I) S 0 x v v]
-    have hb := ricci_upper_bound_of_metric_curvature_operator_nonnegative (I := I) S (hdim x)
+    have hb := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative (I := I) S (hdim x)
       (t := 0) (x := x) (hinit x) v
     linarith
   have hnonneg := ricci_upper_bound_preserved (I := I) hS (T := T) hdim hT hTsub hTreg hinitUpper
   intro t ht x
-  exact metric_curvature_operator_nonnegative_of_ricci_upper_bound_at (I := I) S (hdim x)
+  exact DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar (I := I) S (hdim x)
     (t := t) (x := x) (by
       intro v
       have hTv := hnonneg t ht x v
       rw [twoTensorSecToFamily_apply, ricci_upper_bound_sec_apply (I := I) S t x v v] at hTv
       linarith)
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

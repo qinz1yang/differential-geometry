@@ -1,28 +1,32 @@
-import DifferentialGeometry.Analysis.Convex.Closure
-import DifferentialGeometry.Geometry.Geodesic.EquationGerm
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
-import DifferentialGeometry.Geometry.Metric.Distance.Completion
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
-import DifferentialGeometry.Geometry.Curve.Reparametrization
+module
+
+public import DifferentialGeometry.Analysis.Convex.Closure
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
+public import DifferentialGeometry.Geometry.Curve.Reparametrization
+public import DifferentialGeometry.Geometry.Geodesic.EquationGerm
+public import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
+public import DifferentialGeometry.Geometry.Metric.Distance.Completion
+public import DifferentialGeometry.Geometry.Metric.Distance.PathLength
+
+public section
 
 set_option autoImplicit false
 noncomputable section
-open Filter Manifold Set
+open Filter Set
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Toponogov
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Geodesic.Minimizing
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem smooth_geodesic_rescale
     (g : SmoothRiemannianMetric I M) (gamma : ℝ → M)
     (hsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
@@ -48,7 +52,7 @@ private theorem smooth_geodesic_rescale
   change g.inner (gamma (L⁻¹ * t + 0))
     (mfderiv 𝓘(ℝ, ℝ) I (fun u => gamma (L⁻¹ * u + 0)) t 1)
     (mfderiv 𝓘(ℝ, ℝ) I (fun u => gamma (L⁻¹ * u + 0)) t 1) = 1
-  rw [hd', gInner_smul_self, hspeed _ (harg ht), ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
+  rw [hd', SmoothRiemannianMetric.metric_inner_smul_self, hspeed _ (harg ht), ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
 
 private theorem unitSpeedGeodesicOn_Ioo_of_smooth_geodesic [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {beta : ℝ → M} {L : ℝ}
@@ -57,7 +61,7 @@ private theorem unitSpeedGeodesicOn_Ioo_of_smooth_geodesic [I.Boundaryless]
     (hunit : ∀ t ∈ Icc 0 L, g.inner (beta t) (mfderiv 𝓘(ℝ, ℝ) I beta t 1)
       (mfderiv 𝓘(ℝ, ℝ) I beta t 1) = 1) :
     UnitSpeedGeodesicOn g beta (Ioo 0 L) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   refine ⟨hsmooth.continuous.continuousOn, hsmooth.contMDiffOn, ?_,
     fun t ht => hunit t ⟨ht.1.le, ht.2.le⟩⟩
   intro t ht
@@ -124,7 +128,7 @@ theorem convexOn_squared_distance_defect_of_completion_point_avoidance
     (hbeta : UnitSpeedGeodesicOn g beta J)
     (hsmall : ∀ t ∈ J, dist (beta t : UniformSpace.Completion M) z < r / 3) :
     ConvexOn ℝ J (fun t => t ^ 2 - dist p (beta t) ^ 2) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hconnectors : RealizedConnectors g p beta J := fun t ht =>
     nonempty_realizedMinimizingConnector_of_completion_point_avoidance
       g hmetric hz hcompact hcover havoid hp (hsmall t ht)
@@ -273,7 +277,7 @@ private theorem unitSpeedGeodesicOn_of_dist_eq
     {beta : ℝ → M} {J : Set ℝ} (hJ : IsOpen J)
     (hdist : ∀ s ∈ J, ∀ t ∈ J, dist (beta s) (beta t) = |s - t|) :
     UnitSpeedGeodesicOn g beta J := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hpoint (t : ℝ) (ht : t ∈ J) :
       ContMDiffAt 𝓘(ℝ, ℝ) I ∞ beta t ∧ HasGeodesicEquationAt g beta t ∧
       g.inner (beta t) (mfderiv 𝓘(ℝ, ℝ) I beta t 1) (mfderiv 𝓘(ℝ, ℝ) I beta t 1) = 1 := by
@@ -445,7 +449,6 @@ theorem radialComparisonAngle_nonincreasing_of_completion_segments
   · intro s t₁ t₂ hs ht₁ ht₂ ht
     have h := comparisonAngle_shorten_first_of_completion_segment g hmetric hsec hz hcompact hcover havoid
       hs.1 (hs.2.trans_lt (hLr i)) (hrad i s hs) (hL j) (hLr j) (hzero j) (hdist j) ht₁.1 ht ht₂.2
-    simpa only [radialComparisonAngle, comparisonAngle_comm, dist_comm] using h
-
+    simpa only [radialComparisonAngle, Comparison.Toponogov.comparisonAngle_comm, dist_comm] using h
 
 end DifferentialGeometry.Toponogov

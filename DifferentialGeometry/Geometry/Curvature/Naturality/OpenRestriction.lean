@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
+module
 
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 
-open DifferentialGeometry.Geometry.Curvature
+public section
+
 
 set_option autoImplicit false
 
@@ -10,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Curvature.CovariantDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.CircleEndpoint
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.MetricSpace.CircleEndpoint
+
+public section
 
 set_option autoImplicit false
 

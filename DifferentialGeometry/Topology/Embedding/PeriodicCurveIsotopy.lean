@@ -1,10 +1,15 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding
-import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
+module
+
+public import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+public import DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding
+
+public section
 
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.PeriodicCurve
+namespace DifferentialGeometry.Topology.Embedding
 
 theorem exists_compactly_supported_ambient_isotopy
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -116,4 +121,4 @@ theorem exists_compactly_supported_ambient_isotopy_of_increasing_lift
   simpa only [Function.comp_apply, F, γ, β, sub_zero, zero_mul, add_zero, one_mul] using
     (htrack t ht x).1
 
-end DifferentialGeometry.Topology.PeriodicCurve
+end DifferentialGeometry.Topology.Embedding

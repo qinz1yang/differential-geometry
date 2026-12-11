@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.CurveExtension
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+
+public section
 
 noncomputable section
 
@@ -8,7 +10,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry
 
-open Connection Riemannian.Geodesic Riemannian.CovariantDerivativeAlong
+open Connection DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F]
@@ -22,7 +24,7 @@ private theorem covariantAcceleration_opens_eq_deriv_deriv_add
           (deriv (fun s => (c s : F)) t)
           (deriv (fun s => (c s : F)) t) (c t) := by
   have h := covariantAcceleration_modelCoord G c t hc
-  have heq : Riemannian.AlongCurve.chartCurve (I := 𝓘(ℝ, F)) (c t) c =
+  have heq : ParallelTransport.AlongCurve.chartCurve (I := 𝓘(ℝ, F)) (c t) c =
       fun s => (c s : F) := by
     funext s
     change extChartAt 𝓘(ℝ, F) (c t) (c s) = (c s : F)
@@ -35,7 +37,6 @@ private theorem covariantAcceleration_opens_eq_deriv_deriv_add
         (deriv (fun s => (c s : F)) t)
         (deriv (fun s => (c s : F)) t) (c t))
   simpa only [tangentSpaceModelContinuousLinearEquiv_apply] using h
-
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -99,7 +100,7 @@ theorem retraction_christoffel_residual_eq_zero_open
     Function.iterate_zero_apply, iteratedFDeriv_two_apply, hPc] at hsecond
   have hacc : (covariantAcceleration G c 0 : F) =
       (mfderiv I 𝓘(ℝ, F) e (γ 0) (covariantAcceleration g γ 0) : F) :=
-    hgeo.covariantAcceleration_comp γ 0 hγ
+    HasVanishingSecondFundamentalFormAlongCurves.covariantAcceleration_comp hgeo γ 0 hγ
   have hfix : fderiv ℝ P (cVal 0) (covariantAcceleration G c 0) =
       covariantAcceleration G c 0 := by
     rw [hacc]
@@ -159,7 +160,6 @@ theorem retraction_christoffel_residual_fderiv_eq_zero_open
   dsimp [P] at h ⊢
   rw [hvel]
   exact h
-
 
 theorem retraction_christoffel_residual_eq_zero_of_extension
     (g : SmoothRiemannianMetric I M) {U : TopologicalSpace.Opens F}

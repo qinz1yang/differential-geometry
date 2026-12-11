@@ -1,19 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.Isometry.FiniteJetBounds
+module
+
+public import DifferentialGeometry.Geometry.Metric.Isometry.FiniteJetBounds
+
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
+namespace DifferentialGeometry.Geometry.Metric.Isometry
 
-open Filter Topology
+open Filter _root_.Topology
 open scoped ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-
-private noncomputable local instance finiteTransitionBilinearNormedGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
-
-private noncomputable local instance finiteTransitionBilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
 
 theorem exists_eventual_finite_isometry_jet_bound
     (N : ℕ)
@@ -80,4 +78,4 @@ theorem exists_eventual_finite_isometry_jet_bound
       exact ((hk ⟨i, by omega⟩ hi).2 z hz).trans
         ((hCD i hiN).2.trans (le_self_pow₀ hD1 (by omega)))
 
-end DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
+end DifferentialGeometry.Geometry.Metric.Isometry

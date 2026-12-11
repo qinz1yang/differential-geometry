@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
-import DifferentialGeometry.Topology.Manifold.ModelHomeomorph
-import Mathlib.Geometry.Manifold.Instances.Real
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Manifold.ModelHomeomorph
+public import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+
+@[expose] public section
 
 open scoped Manifold
 

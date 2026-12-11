@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+public section
 
 open Set
 
@@ -7,7 +11,7 @@ namespace DifferentialGeometry.Analysis
 
 theorem smoothTransition_one_sub (x : ℝ) :
     Real.smoothTransition (1 - x) = 1 - Real.smoothTransition x := by
-  have hden := (Real.smoothTransition.pos_denom x).ne'
+  have := (Real.smoothTransition.pos_denom x).ne'
   simp only [Real.smoothTransition, sub_sub_cancel]
   rw [add_comm (expNegInvGlue (1 - x)) (expNegInvGlue x)]
   field_simp
@@ -49,7 +53,7 @@ theorem integral_smoothTransition :
       ∫ x in (0 : ℝ)..1, Real.smoothTransition x := by
     simpa only [sub_self, sub_zero] using
       intervalIntegral.integral_comp_sub_left Real.smoothTransition 1 (a := 0) (b := 1)
-  simp_rw [smoothTransition_one_sub] at href
+  simp_rw [DifferentialGeometry.Analysis.smoothTransition_one_sub] at href
   rw [intervalIntegral.integral_sub intervalIntegrable_const hi] at href
   norm_num at href
   linarith

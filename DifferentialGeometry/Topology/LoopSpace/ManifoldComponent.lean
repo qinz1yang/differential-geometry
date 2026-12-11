@@ -1,20 +1,15 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
+module
 
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
 
-
-
-
-
-
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
-
-
 
 def loopComponentOpen (γ : freeLoop M) : TopologicalSpace.Opens M := by
   let : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace E M

@@ -1,12 +1,17 @@
-import DifferentialGeometry.Geometry.Comparison.EightChartCovering.Rescale
-import DifferentialGeometry.Geometry.Comparison.RiemannianCovering
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EightChartCovering.Rescale
+public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
+public import DifferentialGeometry.Geometry.Metric.AmbientSmoothChart
+public import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
+
+public section
 
 set_option autoImplicit false
-open Set Metric Manifold
-open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
+open Set Metric
+open scoped ContDiff
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison.RiemannianCovering
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,9 +41,9 @@ theorem exists_closedBall_net_of_arbitrary_sectional_lower_bound
   obtain ⟨δ, hδ, φ, hφ0, _, hφlower, hφupper, _⟩ :=
     DifferentialGeometry.Geometry.Metric.exists_centered_ambient_two_bilipschitz_ball_chart
       g hmetric o
-  exact exists_closedBall_net_of_positive_curvature_scale_and_chart hcurves o hκ hR
+  exact EightChartCovering.exists_closedBall_net_of_positive_curvature_scale_and_chart hcurves o hκ hR
     hlocal (Metric.mem_ball_self (half_pos hR))
     (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))) (by norm_num)
     hδ hε φ hφ0 hφlower hφupper
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison.RiemannianCovering

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.Defs
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.Defs
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -10,10 +14,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -21,8 +25,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -138,7 +141,7 @@ theorem TensorNonzeroResolventEigenvalue.finiteDimensional_ofCompact
   tensorResolventEigenspace_finiteDim
     (I := I) (M := M) g r s h_compact μ.val_ne_zero
 
-noncomputable def tensorResolventEigenspaceONB
+noncomputable def tensorResolventEigenspaceOrthonormalBasis
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
@@ -191,7 +194,7 @@ noncomputable def tensorResolventEigenbasisVec
             (tensorResolventEigenspace
               (I := I) (M := M) g r s μ.val))) :
     TensorL2 r s g :=
-  ((tensorResolventEigenspaceONB
+  ((tensorResolventEigenspaceOrthonormalBasis
         (I := I) (M := M) h_compact i.1 i.2 :
       tensorResolventEigenspace (I := I) (M := M) g r s i.1.val) :
     TensorL2 r s g)
@@ -209,7 +212,7 @@ theorem tensorResolventEigenbasisVec_mem
     tensorResolventEigenbasisVec (I := I) (M := M) h_compact i ∈
       tensorResolventEigenspace (I := I) (M := M) g r s i.1.val := by
   unfold tensorResolventEigenbasisVec
-  exact (tensorResolventEigenspaceONB
+  exact (tensorResolventEigenspaceOrthonormalBasis
     (I := I) (M := M) h_compact i.1 i.2).property
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -226,14 +229,13 @@ theorem tensorResolventEigenbasisVec_orthonormal
   have h_each : ∀ μ : TensorNonzeroResolventEigenvalue
         (I := I) (M := M) g r s,
       Orthonormal ℝ
-        (tensorResolventEigenspaceONB
+        (tensorResolventEigenspaceOrthonormalBasis
           (I := I) (M := M) h_compact μ) :=
     fun μ =>
-      (tensorResolventEigenspaceONB
+      (tensorResolventEigenspaceOrthonormalBasis
         (I := I) (M := M) h_compact μ).orthonormal
   have h_sig := h_fam.orthonormal_sigma_orthonormal h_each
-  convert h_sig using 1
-  rfl
+  exact h_sig
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma span_tensorResolventEigenbasisVec_le_iSup_eigenspace
@@ -267,81 +269,21 @@ private lemma tensorResolventEigenspace_le_span_tensorResolventEigenbasisVec
   let : FiniteDimensional ℝ
       (tensorResolventEigenspace (I := I) (M := M) g r s μ.val) :=
     μ.finiteDimensional_ofCompact h_compact
-  set b := tensorResolventEigenspaceONB
-    (I := I) (M := M) h_compact μ
-  have h_basis_span : Submodule.span ℝ
-      (Set.range (b.toBasis :
-        Fin (Module.finrank ℝ
-          (tensorResolventEigenspace (I := I) (M := M) g r s μ.val)) →
-        tensorResolventEigenspace (I := I) (M := M) g r s μ.val)) = ⊤ :=
-    b.toBasis.span_eq
-  have h_subtype_apply :
-      ((tensorResolventEigenspace
-          (I := I) (M := M) g r s μ.val).subtype '' Set.range b) =
-      Set.range (fun k =>
-        ((b k : tensorResolventEigenspace (I := I) (M := M) g r s μ.val) :
-          TensorL2 r s g)) := by
-    ext y
-    simp only [Set.mem_image, Set.mem_range]
-    constructor
-    · rintro ⟨z, ⟨k, hk⟩, hzy⟩
-      exact ⟨k, by rw [← hzy, ← hk]; rfl⟩
-    · rintro ⟨k, hk⟩
-      exact ⟨b k, ⟨k, rfl⟩, hk⟩
-  have h_in_basis_set : ∀ k : Fin (Module.finrank ℝ
-        (tensorResolventEigenspace (I := I) (M := M) g r s μ.val)),
-      ((b k :
-          tensorResolventEigenspace (I := I) (M := M) g r s μ.val) :
-            TensorL2 r s g) ∈
-      Set.range
-        (tensorResolventEigenbasisVec
-          (I := I) (M := M) (g := g) (r := r) (s := s) h_compact) := by
-    intro k
-    refine ⟨⟨μ, k⟩, ?_⟩
-    rfl
-  have h_subtype_subset : Set.range (fun k =>
-      ((b k :
-          tensorResolventEigenspace (I := I) (M := M) g r s μ.val) :
-            TensorL2 r s g)) ⊆
-      Set.range
-        (tensorResolventEigenbasisVec
-          (I := I) (M := M) (g := g) (r := r) (s := s) h_compact) := by
-    rintro y ⟨k, rfl⟩
-    exact h_in_basis_set k
-  have hx_subtype : x =
-      (tensorResolventEigenspace
-        (I := I) (M := M) g r s μ.val).subtype ⟨x, hx⟩ := rfl
-  have h_top_mem :
-      (⟨x, hx⟩ :
-        tensorResolventEigenspace (I := I) (M := M) g r s μ.val) ∈
-      Submodule.span ℝ (Set.range (b.toBasis :
-        Fin (Module.finrank ℝ
-          (tensorResolventEigenspace (I := I) (M := M) g r s μ.val)) →
-        tensorResolventEigenspace (I := I) (M := M) g r s μ.val)) := by
-    rw [h_basis_span]; trivial
-  have h_after_map : x ∈ Submodule.map
-        (tensorResolventEigenspace
-          (I := I) (M := M) g r s μ.val).subtype
-        (Submodule.span ℝ (Set.range (b.toBasis :
-          Fin (Module.finrank ℝ
-            (tensorResolventEigenspace
-              (I := I) (M := M) g r s μ.val)) →
-          tensorResolventEigenspace
-            (I := I) (M := M) g r s μ.val))) := by
-    refine ⟨⟨x, hx⟩, h_top_mem, rfl⟩
-  rw [Submodule.map_span] at h_after_map
-  have h_eq_basis : ((b.toBasis :
-        Fin (Module.finrank ℝ
-          (tensorResolventEigenspace
-            (I := I) (M := M) g r s μ.val)) →
-        tensorResolventEigenspace
-          (I := I) (M := M) g r s μ.val)) = (b : _ → _) := by
-    funext k
-    have := OrthonormalBasis.coe_toBasis b
-    exact congr_fun this k
-  rw [h_eq_basis] at h_after_map
-  rw [h_subtype_apply] at h_after_map
-  exact Submodule.span_mono h_subtype_subset h_after_map
+  let b := tensorResolventEigenspaceOrthonormalBasis (I := I) (M := M) h_compact μ
+  have hmap : Submodule.map
+      (tensorResolventEigenspace (I := I) (M := M) g r s μ.val).subtype
+      (Submodule.span ℝ (Set.range b)) ≤
+      Submodule.span ℝ (Set.range
+        (tensorResolventEigenbasisVec (I := I) (M := M)
+          (g := g) (r := r) (s := s) h_compact)) := by
+    rw [Submodule.map_span]
+    apply Submodule.span_mono
+    rintro y ⟨z, ⟨k, rfl⟩, rfl⟩
+    exact ⟨⟨μ, k⟩, rfl⟩
+  apply hmap
+  refine ⟨⟨x, hx⟩, ?_, rfl⟩
+  rw [← OrthonormalBasis.coe_toBasis b, b.toBasis.span_eq]
+  trivial
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem span_tensorResolventEigenbasisVec_eq_iSup_eigenspace
@@ -487,9 +429,9 @@ theorem tensorResolventHilbertEigenbasisSigma_ofCompact_isEigenvector
   exact (mem_tensorResolventEigenspace_iff
     (I := I) (M := M) g r s i.1.val _).mp h_mem
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 
 end

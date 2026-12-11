@@ -6,10 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Subarc
-import DifferentialGeometry.External.Schoenflies.Topology
-import DifferentialGeometry.External.Schoenflies.Polygonal
-import DifferentialGeometry.External.Schoenflies.Strip
+module
+
+public import DifferentialGeometry.External.Schoenflies.Subarc
+public import DifferentialGeometry.External.Schoenflies.Topology
+public import DifferentialGeometry.External.Schoenflies.Polygonal
+public import DifferentialGeometry.External.Schoenflies.Strip
+
+@[expose] public section
 
 /-!
 # A crosscut cuts a region into at most two pieces

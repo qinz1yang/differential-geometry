@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialSet.BoundaryRealization
-import DifferentialGeometry.Topology.Simplex.Face
-import Mathlib.Topology.LocallyFinite
+module
+
+public import Mathlib.Topology.LocallyFinite
+public import DifferentialGeometry.Topology.Simplex.Face
+public import DifferentialGeometry.Topology.SimplicialSet.BoundaryRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,9 +15,9 @@ open Convexity.StdSimplex
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
-private def coordinateRealizationHomeomorph (n : SimplexCategory) :
+def coordinateRealizationHomeomorph (n : SimplexCategory) :
     _root_.SSet.toTop.obj (_root_.SSet.stdSimplex.obj n : _root_.SSet.{u}) ≃ₜ
       coordinateSet ℝ (Fin (n.len + 1)) :=
   (SimplexCategory.toTopHomeo n).trans (coordinateHomeomorph ℝ _)
@@ -37,14 +41,12 @@ private theorem coordinateRealizationHomeomorph_symm_naturality_apply
   rw [coordinateHomeomorph_symm_map]
   exact SimplexCategory.toTopHomeo_symm_naturality_apply f _
 
-
 def boundaryFaceMap {n : ℕ} (i : Fin (n + 2)) :
     C(coordinateSet ℝ (Fin (n + 1)),
       _root_.SSet.toTop.obj (_root_.SSet.boundary (n + 1) : _root_.SSet.{u})) :=
   (_root_.SSet.toTop.map (_root_.SSet.boundary.ι i)).hom.comp
     ⟨(coordinateRealizationHomeomorph ⦋n⦌).symm,
       (coordinateRealizationHomeomorph ⦋n⦌).symm.continuous⟩
-
 
 theorem boundaryFaceMap_ambient {n : ℕ} (i : Fin (n + 2))
     (p : coordinateSet ℝ (Fin (n + 1))) :
@@ -83,7 +85,6 @@ private theorem boundary_face_overlap_morphism {n : ℕ}
     ((congrArg (fun f ↦ _root_.SSet.stdSimplex.map f) hc).trans
       (_root_.SSet.stdSimplex.map_comp _ _))
 
-
 theorem boundaryFaceMap_overlap {n : ℕ} (i : Fin (n + 3)) (j : Fin (n + 2))
     (p : coordinateSet ℝ (Fin (n + 1))) :
     boundaryFaceMap.{u} i (coordinateMap j.succAbove p) =
@@ -108,7 +109,6 @@ private theorem coordinate_faceDelete_map {n : ℕ} (i : Fin (n + 2))
     (p : coordinateSet ℝ (Fin (n + 2))) (hi : p.val i = 0) :
     coordinateMap i.succAbove (DifferentialGeometry.Simplex.faceDelete i ⟨p, hi⟩) = p :=
   congrArg Subtype.val (DifferentialGeometry.Simplex.faceInsert_faceDelete i ⟨p, hi⟩)
-
 
 theorem boundaryFaceMap_delete_eq {n : ℕ} (i j : Fin (n + 2))
     (p : coordinateSet ℝ (Fin (n + 2))) (hi : p.val i = 0) (hj : p.val j = 0) :
@@ -164,7 +164,7 @@ instance isEmpty_realization_boundary_zero :
     IsEmpty (_root_.SSet.toTop.obj (_root_.SSet.boundary 0 : _root_.SSet.{u})) :=
   ⟨fun x ↦ isEmptyElim (boundaryRealizationLift 0 x)⟩
 
-private def boundaryInverseSuccPoint (n : ℕ) (p : simplexBoundarySet.{u} (n + 1)) :
+def boundaryInverseSuccPoint (n : ℕ) (p : simplexBoundarySet.{u} (n + 1)) :
     _root_.SSet.toTop.obj (_root_.SSet.boundary (n + 1) : _root_.SSet.{u}) :=
   boundaryFaceMap p.property.choose
     (DifferentialGeometry.Simplex.faceDelete p.property.choose
@@ -176,7 +176,7 @@ private theorem boundaryInverseSuccPoint_face (n : ℕ) (p : simplexBoundarySet.
       (DifferentialGeometry.Simplex.faceDelete i ⟨coordinateHomeomorph ℝ _ p.val.down, hi⟩) :=
   boundaryFaceMap_delete_eq _ _ _ _ _
 
-private theorem continuous_boundaryInverseSuccPoint (n : ℕ) :
+theorem continuous_boundaryInverseSuccPoint (n : ℕ) :
     Continuous (boundaryInverseSuccPoint.{u} n) := by
   let F (i : Fin (n + 2)) : Set (simplexBoundarySet.{u} (n + 1)) :=
     {p | p.val.down.weights i = 0}
@@ -208,7 +208,6 @@ private theorem continuous_boundaryInverseSuccPoint (n : ℕ) :
     fun_prop
   exact hv.subtype_mk _
 
-
 def boundaryRealizationInverse (n : ℕ) :
     C(simplexBoundarySet.{u} n,
       _root_.SSet.toTop.obj (_root_.SSet.boundary n : _root_.SSet.{u})) :=
@@ -217,14 +216,12 @@ def boundaryRealizationInverse (n : ℕ) :
       continuous_iff_continuousAt.mpr (fun p ↦ isEmptyElim p)⟩
   | n + 1 => ⟨boundaryInverseSuccPoint n, continuous_boundaryInverseSuccPoint n⟩
 
-
 theorem boundaryRealizationInverse_face {n : ℕ} (p : simplexBoundarySet.{u} (n + 1))
     (i : Fin (n + 2)) (hi : p.val.down.weights i = 0) :
     boundaryRealizationInverse (n + 1) p =
       boundaryFaceMap i
         (DifferentialGeometry.Simplex.faceDelete i ⟨coordinateHomeomorph ℝ _ p.val.down, hi⟩) :=
   boundaryInverseSuccPoint_face n p i hi
-
 
 @[simp]
 theorem boundaryRealizationLift_inverse (n : ℕ) (p : simplexBoundarySet.{u} n) :
@@ -243,7 +240,6 @@ theorem boundaryRealizationLift_inverse (n : ℕ) (p : simplexBoundarySet.{u} n)
     exact (congrArg (coordinateHomeomorph ℝ _).symm
       (coordinate_faceDelete_map i (coordinateHomeomorph ℝ _ p.val.down) hi)).trans
         ((coordinateHomeomorph ℝ _).symm_apply_apply p.val.down)
-
 
 theorem boundaryRealizationInverse_boundaryFaceMap {n : ℕ} (i : Fin (n + 2))
     (q : coordinateSet ℝ (Fin (n + 1))) :
@@ -277,7 +273,6 @@ theorem boundaryRealization_hom_ext {n : ℕ} {X : TopCat.{u}}
   have he := congrArg (sSetTopAdj.homEquiv Δ[n] X) (h i)
   simpa only [sSetTopAdj.homEquiv_naturality_left] using he
 
-
 @[simp]
 theorem boundaryRealizationInverse_lift (n : ℕ)
     (x : _root_.SSet.toTop.obj (_root_.SSet.boundary n : _root_.SSet.{u})) :
@@ -305,7 +300,6 @@ theorem boundaryRealizationInverse_lift (n : ℕ)
       exact h
     exact ConcreteCategory.congr_hom he x
 
-
 theorem injective_boundaryRealizationLift (n : ℕ) :
     Function.Injective (boundaryRealizationLift.{u} n) :=
   Function.LeftInverse.injective (boundaryRealizationInverse_lift n)
@@ -319,12 +313,10 @@ def boundaryRealizationHomeomorph (n : ℕ) :
   continuous_toFun := (boundaryRealizationLift n).hom.continuous
   continuous_invFun := (boundaryRealizationInverse n).continuous
 
-
 @[simp]
 theorem boundaryRealizationHomeomorph_apply (n : ℕ)
     (x : _root_.SSet.toTop.obj (_root_.SSet.boundary n : _root_.SSet.{u})) :
     boundaryRealizationHomeomorph n x = boundaryRealizationLift n x := rfl
-
 
 theorem boundaryRealizationHomeomorph_symm_face {n : ℕ} (p : simplexBoundarySet.{u} (n + 1))
     (i : Fin (n + 2)) (hi : p.val.down.weights i = 0) :
@@ -333,12 +325,10 @@ theorem boundaryRealizationHomeomorph_symm_face {n : ℕ} (p : simplexBoundarySe
         (DifferentialGeometry.Simplex.faceDelete i ⟨coordinateHomeomorph ℝ _ p.val.down, hi⟩) :=
   boundaryRealizationInverse_face p i hi
 
-
 theorem boundaryRealizationHomeomorph_ambient (n : ℕ)
     (x : _root_.SSet.toTop.obj (_root_.SSet.boundary n : _root_.SSet.{u})) :
     (boundaryRealizationHomeomorph n x).val = boundaryRealizationMap n x :=
   ConcreteCategory.congr_hom (boundaryRealizationLift_inclusion n) x
-
 
 theorem isClosedEmbedding_boundaryRealizationMap (n : ℕ) :
     Topology.IsClosedEmbedding (boundaryRealizationMap.{u} n) := by
@@ -346,4 +336,4 @@ theorem isClosedEmbedding_boundaryRealizationMap (n : ℕ) :
     (boundaryRealizationHomeomorph.{u} n).isClosedEmbedding
   simpa only [Function.comp_def, boundaryRealizationHomeomorph_ambient] using h
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

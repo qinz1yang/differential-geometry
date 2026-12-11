@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
-import Mathlib.Analysis.ODE.Gronwall
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
+
+public section
 
 noncomputable section
 
@@ -12,11 +16,6 @@ namespace ODE
 namespace Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-
-noncomputable local instance variationalAugmentedEndNormedAddCommGroup :
-    NormedAddCommGroup
-      ((E × (E →L[ℝ] E)) →L[ℝ] (E × (E →L[ℝ] E))) :=
-  ContinuousLinearMap.toNormedAddCommGroup
 
 section OrbitEquality
 

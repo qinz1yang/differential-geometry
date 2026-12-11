@@ -1,0 +1,83 @@
+module
+
+public import DifferentialGeometry.Geometry.Thurston.FlatPrime
+public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactnessData
+public import DifferentialGeometry.Geometry.Curvature.SectionalBoundedBelowStandard
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.RoundMetricNonnegative
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
+public import DifferentialGeometry.Geometry.Curvature.SectionalBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SectionalLimitReturn
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function
+open scoped Manifold ContDiff Topology
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Curvature
+
+universe u
+
+theorem exists_sectionalBoundedBelow_zero_sphericalSpaceForm (G : SphericalSpaceFormGroup) :
+    ∃ g : SmoothRiemannianMetric (𝓡 3) G.manifold.Carrier, SectionalBoundedBelow g 0 :=
+  ⟨DifferentialGeometry.Geometry.sphericalMetric (sphericalSpaceFormQuotientModelOfSphericalSpaceFormGroup G),
+    DifferentialGeometry.Geometry.Curvature.sectionalBoundedBelow_zero_of_metricRm04StandardAt_eq_mul_gram _ zero_le_one (fun x X Y =>
+      (DifferentialGeometry.Geometry.sphericalMetric_sectional_one _ x X Y).trans (one_mul _).symm)⟩
+
+theorem exists_nonneg_metric_dihedral :
+    ∃ g : SmoothRiemannianMetric (𝓡 3)
+      (connectedSum projectiveThreeSpaceLift.{0} projectiveThreeSpaceLift.{0}).Carrier,
+      SectionalBoundedBelow g 0 :=
+  ⟨dihedralMetric 1 1 one_pos one_pos,
+    fun x => dihedralMetric_sectional_nonneg 1 1 one_pos one_pos x⟩
+
+theorem sectionalBoundedBelow_zero_of_euclidean {P : ConnectedClosedOrientedManifold.{u} 3}
+    (G : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hG : G.model = .euclidean) :
+    SectionalBoundedBelow G.metric 0 := by
+  have hA : DifferentialGeometry.Geometry.HasThurstonAtlas G.metric .euclidean :=
+    Eq.mp (congrArg (DifferentialGeometry.Geometry.HasThurstonAtlas G.metric) hG) G.atlas
+  have hc := (DifferentialGeometry.Geometry.hasConstantSectionalCurvature_iff G.metric 0).mp
+    (DifferentialGeometry.Geometry.hasConstantSectionalCurvature_of_hasThurstonAtlas_euclidean hA)
+  intro x v w
+  simpa only [pow_two] using (hc x v w).ge
+
+section SphereTwoTimesCircle
+
+def sphereTwoTimesCircleMetric :
+    SmoothRiemannianMetric ((𝓡 2).prod (𝓡 1)) SphereTwoTimesCircle :=
+  (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).prod
+    (roundMetric (E := EuclideanSpace ℝ (Fin 2)) (n := 1))
+
+theorem sectionalBoundedBelow_zero_sphereTwoTimesCircleMetric :
+    SectionalBoundedBelow sphereTwoTimesCircleMetric 0 := by
+  intro x v w
+  rw [zero_mul, metricRm04StandardAt_apply, sphereTwoTimesCircleMetric,
+    metricRm04At_productMetric_apply]
+  exact add_nonneg
+    (metricRm04At_round_nonneg (E := EuclideanSpace ℝ (Fin 3)) (n := 2) x.1 _ rfl rfl)
+    (metricRm04At_round_nonneg (E := EuclideanSpace ℝ (Fin 2)) (n := 1) x.2 _ rfl rfl)
+
+end SphereTwoTimesCircle
+
+theorem exists_sectionalBoundedBelow_zero_of_isCompactNonnegativeType
+    (P : ConnectedClosedOrientedManifold.{0} 3) (h : IsCompactNonnegativeType P) :
+    ∃ g : SmoothRiemannianMetric (𝓡 3) P.Carrier, SectionalBoundedBelow g 0 := by
+  rcases h with ⟨Γ, ⟨F⟩⟩ | ⟨⟨Φ⟩⟩ | ⟨⟨Φ⟩⟩ | ⟨⟨G, hG⟩, -⟩
+  · obtain ⟨g, hg⟩ := exists_sectionalBoundedBelow_zero_sphericalSpaceForm Γ
+    exact Naturality.Pullback.exists_sectionalBoundedBelow_of_diffeomorph F.1 g hg
+  · exact Naturality.Pullback.exists_sectionalBoundedBelow_of_diffeomorph Φ _ sectionalBoundedBelow_zero_sphereTwoTimesCircleMetric
+  · obtain ⟨g, hg⟩ := exists_nonneg_metric_dihedral
+    exact Naturality.Pullback.exists_sectionalBoundedBelow_of_diffeomorph Φ g hg
+  · exact ⟨G.metric, sectionalBoundedBelow_zero_of_euclidean G hG⟩
+
+end DifferentialGeometry.Geometry.Collapse

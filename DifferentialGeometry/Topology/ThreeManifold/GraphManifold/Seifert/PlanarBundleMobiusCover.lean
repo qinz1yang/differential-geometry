@@ -1,44 +1,142 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+module
 
-/-!
-# The double cover of a Möbius base by the annulus
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
 
-Chapter 6, lane MD5, tier T4 of the P1 Morse-decomposition plan
-(`docs/geometrization/handoffs/20261003-survey-p1-morse-decomposition.md`, §3, errata after
-review 8), first file. A circle fibration over a Möbius base is studied on the annulus that
-double covers the base, because the gluing of fibre coordinates needs an orientation of the base.
-
-The annulus `annulus = {1/2 ≤ ‖w‖ ≤ 3}` (`planarModel 2`, the surface `annulusSurface`) maps to
-the Möbius model by `model w = modelOf (w / ‖w‖) ((4‖w‖ - 7) / 5)`, where `modelOf z s` is the
-formula of `mobiusPoint` with `s = 2t - 1`; `unwrap z t = (1/2 + 5t/2) z` gives
-`model (unwrap z t) = mobiusPoint z t` (`model_unwrap`) and turns `mobiusDeck` into the involution
-`deck w = -((7/2 - ‖w‖)/‖w‖) w` (`unwrap_symm`). The fibres of `model` on the annulus are exactly
-`{w, deck w}` (`eq_or_eq_deck_of_model_eq`: the first two coordinates give `R z²` with
-`R = 2 + s re z ≥ 1`, hence `R` and `z²`; the third gives `s im z`). On the half annulus
-`re (w z̄₀) > 0` the explicit map `localInv z₀` inverts `model`, recovering `z = z₀ v` from
-`v² + 1 = 2 (re v) v` and `s = re z (R - 2) + im z X₂` without square roots (`localInv_model`), and
-it is smooth there (`contDiffAt_localInv`).
-
-For a smooth embedding `E` of a compact surface `B` onto `mobiusModel`, `cover = E⁻¹ ∘ model` is
-a smooth map `annulusSurface → B` (`contMDiff_cover`), surjective, with fibres `{x, annDeck x}`
-(`cover_eq_cover_iff`); on every half annulus `sheet z₀` it is injective with open image and has
-the smooth local inverse `localSection z₀` (`contMDiffOn_localSection`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusCover
 
-namespace MobiusCover
+
 
 def modelOf (z : ℂ) (s : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   !₂[(2 + s * z.re) * (z ^ 2).re, (2 + s * z.re) * (z ^ 2).im, s * z.im]
@@ -49,7 +147,7 @@ def ht (w : ℂ) : ℝ := (4 * ‖w‖ - 7) / 5
 
 def model (w : ℂ) : EuclideanSpace ℝ (Fin 3) := modelOf (dir w) (ht w)
 
-def deck (w : ℂ) : ℂ := -(((7 / 2 - ‖w‖) / ‖w‖) • w)
+protected def deck (w : ℂ) : ℂ := -(((7 / 2 - ‖w‖) / ‖w‖) • w)
 
 def unwrap (z : Circle) (t : unitInterval) : ℂ := (1 / 2 + 5 / 2 * (t : ℝ)) • (z : ℂ)
 
@@ -74,15 +172,6 @@ theorem norm_smul_dir (w : ℂ) : ‖w‖ • dir w = w := by
   · simp [h, dir]
   · rw [dir, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr h), one_smul]
 
-theorem re_sq_add_im_sq {z : ℂ} (hz : ‖z‖ = 1) : z.re ^ 2 + z.im ^ 2 = 1 := by
-  have h := Complex.sq_norm z
-  rw [hz, Complex.normSq_apply] at h
-  nlinarith
-
-theorem abs_re_le {z : ℂ} (hz : ‖z‖ = 1) : |z.re| ≤ 1 := by
-  rw [← hz]
-  exact Complex.abs_re_le_norm z
-
 theorem modelOf_neg (z : ℂ) (s : ℝ) : modelOf (-z) (-s) = modelOf z s := by
   ext i
   fin_cases i <;> simp [modelOf]
@@ -94,17 +183,17 @@ theorem eq_of_modelOf_eq {z z' : ℂ} {s s' : ℝ} (hz : ‖z‖ = 1) (hz' : ‖
   have h1 := congrArg (fun X : EuclideanSpace ℝ (Fin 3) => X 1) h
   have h2 := congrArg (fun X : EuclideanSpace ℝ (Fin 3) => X 2) h
   simp only [modelOf_apply_zero, modelOf_apply_one, modelOf_apply_two] at h0 h1 h2
-  have hzz := re_sq_add_im_sq hz
-  have hzz' := re_sq_add_im_sq hz'
+  have hzz := DifferentialGeometry.Analysis.re_sq_add_im_sq hz
+  have hzz' := DifferentialGeometry.Analysis.re_sq_add_im_sq hz'
   have hR : 1 ≤ 2 + s * z.re := by
     have h3 : |s * z.re| ≤ 1 := by
       rw [abs_mul]
-      nlinarith [abs_nonneg s, abs_nonneg z.re, abs_re_le hz]
+      nlinarith [abs_nonneg s, abs_nonneg z.re, DifferentialGeometry.Analysis.abs_re_le hz]
     linarith [neg_abs_le (s * z.re)]
   have hR' : 1 ≤ 2 + s' * z'.re := by
     have h3 : |s' * z'.re| ≤ 1 := by
       rw [abs_mul]
-      nlinarith [abs_nonneg s', abs_nonneg z'.re, abs_re_le hz']
+      nlinarith [abs_nonneg s', abs_nonneg z'.re, DifferentialGeometry.Analysis.abs_re_le hz']
     linarith [neg_abs_le (s' * z'.re)]
   have hc : (((2 + s * z.re : ℝ)) : ℂ) * z ^ 2 = (((2 + s' * z'.re : ℝ)) : ℂ) * z' ^ 2 := by
     apply Complex.ext
@@ -150,36 +239,36 @@ theorem norm_eq_of_ht (w : ℂ) : ‖w‖ = (5 * ht w + 7) / 4 := by
   rw [ht]
   ring
 
-theorem deck_eq_smul_dir (w : ℂ) : deck w = -((7 / 2 - ‖w‖) • dir w) := by
-  rw [deck, dir, smul_smul, div_eq_mul_inv]
+theorem deck_eq_smul_dir (w : ℂ) : PlanarBundleMobiusCover.deck w = -((7 / 2 - ‖w‖) • dir w) := by
+  rw [PlanarBundleMobiusCover.deck, dir, smul_smul, div_eq_mul_inv]
 
-theorem norm_deck {w : ℂ} (hw : w ∈ annulus) : ‖deck w‖ = 7 / 2 - ‖w‖ := by
+theorem norm_deck {w : ℂ} (hw : w ∈ annulus) : ‖PlanarBundleMobiusCover.deck w‖ = 7 / 2 - ‖w‖ := by
   rw [deck_eq_smul_dir w, norm_neg, norm_smul,
     norm_dir (ne_zero_of_mem_annulus hw), mul_one, Real.norm_eq_abs, abs_of_pos]
   linarith [hw.2]
 
-theorem deck_mem_annulus {w : ℂ} (hw : w ∈ annulus) : deck w ∈ annulus := by
+theorem deck_mem_annulus {w : ℂ} (hw : w ∈ annulus) : PlanarBundleMobiusCover.deck w ∈ annulus := by
   rw [annulus, mem_ofPred_eq, norm_deck hw]
   constructor <;> linarith [hw.1, hw.2]
 
-theorem dir_deck {w : ℂ} (hw : w ∈ annulus) : dir (deck w) = -dir w := by
+theorem dir_deck {w : ℂ} (hw : w ∈ annulus) : dir (PlanarBundleMobiusCover.deck w) = -dir w := by
   rw [dir, norm_deck hw, deck_eq_smul_dir w, smul_neg, smul_smul,
     inv_mul_cancel₀ (by linarith [hw.2]), one_smul]
 
-theorem ht_deck {w : ℂ} (hw : w ∈ annulus) : ht (deck w) = -ht w := by
+theorem ht_deck {w : ℂ} (hw : w ∈ annulus) : ht (PlanarBundleMobiusCover.deck w) = -ht w := by
   rw [ht, ht, norm_deck hw]
   ring
 
-theorem model_deck {w : ℂ} (hw : w ∈ annulus) : model (deck w) = model w := by
+theorem model_deck {w : ℂ} (hw : w ∈ annulus) : model (PlanarBundleMobiusCover.deck w) = model w := by
   rw [model, model, dir_deck hw, ht_deck hw, modelOf_neg]
 
-theorem deck_deck {w : ℂ} (hw : w ∈ annulus) : deck (deck w) = w := by
+theorem deck_deck {w : ℂ} (hw : w ∈ annulus) : PlanarBundleMobiusCover.deck (PlanarBundleMobiusCover.deck w) = w := by
   have hd := deck_mem_annulus hw
-  rw [deck_eq_smul_dir (deck w), norm_deck hw, dir_deck hw]
+  rw [deck_eq_smul_dir (PlanarBundleMobiusCover.deck w), norm_deck hw, dir_deck hw]
   rw [show (7 / 2 - (7 / 2 - ‖w‖) : ℝ) = ‖w‖ by ring, smul_neg, neg_neg, norm_smul_dir]
 
 theorem eq_or_eq_deck_of_model_eq {w w' : ℂ} (hw : w ∈ annulus) (hw' : w' ∈ annulus)
-    (h : model w = model w') : w' = w ∨ w' = deck w := by
+    (h : model w = model w') : w' = w ∨ w' = PlanarBundleMobiusCover.deck w := by
   rcases eq_of_modelOf_eq (norm_dir (ne_zero_of_mem_annulus hw))
     (norm_dir (ne_zero_of_mem_annulus hw')) (abs_ht_le hw) (abs_ht_le hw') h with
     ⟨h1, h2⟩ | ⟨h1, h2⟩
@@ -211,7 +300,7 @@ theorem model_unwrap (z : Circle) (t : unitInterval) : model (unwrap z t) = mobi
   rw [model, dir_unwrap, ht_unwrap, mobiusPoint_eq_modelOf]
 
 theorem unwrap_symm (z : Circle) (t : unitInterval) :
-    unwrap (-z) (unitInterval.symm t) = deck (unwrap z t) := by
+    unwrap (-z) (unitInterval.symm t) = PlanarBundleMobiusCover.deck (unwrap z t) := by
   rw [deck_eq_smul_dir (unwrap z t), dir_unwrap,
     norm_unwrap, unwrap, unitInterval.coe_symm_eq, Circle.coe_neg, smul_neg]
   congr 2
@@ -246,26 +335,11 @@ def localInv (z₀ : ℂ) (X : EuclideanSpace ℝ (Fin 3)) : ℂ :=
 theorem planeOf_modelOf (z : ℂ) (s : ℝ) : planeOf (modelOf z s) = (2 + s * z.re) • z ^ 2 := by
   apply Complex.ext <;> simp [planeOf, modelOf_apply_zero, modelOf_apply_one]
 
-theorem one_le_of_abs {z : ℂ} {s : ℝ} (hz : ‖z‖ = 1) (hs : |s| ≤ 1) : 1 ≤ 2 + s * z.re := by
-  have h3 : |s * z.re| ≤ 1 := by
-    rw [abs_mul]
-    nlinarith [abs_nonneg s, abs_nonneg z.re, abs_re_le hz]
-  linarith [neg_abs_le (s * z.re)]
-
 theorem norm_planeOf_model {w : ℂ} (hw : w ∈ annulus) :
     ‖planeOf (model w)‖ = 2 + ht w * (dir w).re := by
   rw [model, planeOf_modelOf, norm_smul, norm_pow, norm_dir (ne_zero_of_mem_annulus hw), one_pow,
     mul_one, Real.norm_eq_abs, abs_of_pos]
-  linarith [one_le_of_abs (norm_dir (ne_zero_of_mem_annulus hw)) (abs_ht_le hw)]
-
-theorem sq_add_one_eq {v : ℂ} (hv : ‖v‖ = 1) : v ^ 2 + 1 = (2 * v.re) • v := by
-  have h1 : v * conj v = 1 := by
-    rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hv]
-    norm_num
-  have h2 : v + conj v = ((2 * v.re : ℝ) : ℂ) := by
-    rw [Complex.add_conj]
-  rw [Complex.real_smul, ← h2, ← h1]
-  ring
+  linarith [DifferentialGeometry.Analysis.one_le_of_abs (norm_dir (ne_zero_of_mem_annulus hw)) (abs_ht_le hw)]
 
 theorem localInv_model {z₀ w : ℂ} (hz₀ : ‖z₀‖ = 1) (hw : w ∈ annulus)
     (hre : 0 < (w * conj z₀).re) : localInv z₀ (model w) = w := by
@@ -273,7 +347,7 @@ theorem localInv_model {z₀ w : ℂ} (hz₀ : ‖z₀‖ = 1) (hw : w ∈ annul
   set d := dir w with hd
   have hdn : ‖d‖ = 1 := norm_dir hw0
   have hR := norm_planeOf_model hw
-  have hR1 := one_le_of_abs hdn (abs_ht_le hw)
+  have hR1 := DifferentialGeometry.Analysis.one_le_of_abs hdn (abs_ht_le hw)
   have hu : ‖planeOf (model w)‖⁻¹ • planeOf (model w) = d ^ 2 := by
     rw [hR, model, planeOf_modelOf, smul_smul, inv_mul_cancel₀ (by linarith), one_smul]
   set v := d * conj z₀ with hv
@@ -284,7 +358,7 @@ theorem localInv_model {z₀ w : ℂ} (hz₀ : ‖z₀‖ = 1) (hw : w ∈ annul
     rw [e, Complex.smul_re] at hre
     exact pos_of_mul_pos_right hre (norm_nonneg w)
   have ha : d ^ 2 * conj z₀ ^ 2 + 1 = (2 * v.re) • v := by
-    rw [← sq_add_one_eq hvn, hv, mul_pow]
+    rw [← DifferentialGeometry.Analysis.sq_add_one_eq hvn, hv, mul_pow]
   have hz : z₀ * (‖(2 * v.re) • v‖⁻¹ • ((2 * v.re) • v)) = d := by
     rw [norm_smul, hvn, mul_one, Real.norm_eq_abs, abs_of_pos (by linarith), smul_smul,
       inv_mul_cancel₀ (by linarith), one_smul, hv, ← mul_assoc, mul_comm z₀ d, mul_assoc,
@@ -294,7 +368,7 @@ theorem localInv_model {z₀ w : ℂ} (hz₀ : ‖z₀‖ = 1) (hw : w ∈ annul
   rw [hu, ha, hz, hR]
   have hs : d.re * (2 + ht w * d.re - 2) + d.im * model w 2 = ht w := by
     rw [model, modelOf_apply_two, ← hd]
-    have := re_sq_add_im_sq hdn
+    have := DifferentialGeometry.Analysis.re_sq_add_im_sq hdn
     linear_combination ht w * this
   rw [hs, ← norm_eq_of_ht, hd, norm_smul_dir]
 
@@ -322,7 +396,7 @@ theorem contDiffAt_ht {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ ht w :=
 theorem contDiffAt_model {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ model w :=
   contDiff_modelOf.contDiffAt.comp w ((contDiffAt_dir hw).prodMk (contDiffAt_ht hw))
 
-theorem contDiffAt_deck {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ deck w :=
+theorem contDiffAt_deck {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ PlanarBundleMobiusCover.deck w :=
   (((contDiffAt_const.sub (contDiffAt_norm ℝ hw)).div (contDiffAt_norm ℝ hw)
     (norm_ne_zero_iff.mpr hw)).smul contDiffAt_id).neg
 
@@ -336,7 +410,7 @@ theorem contDiffAt_localInv {z₀ w : ℂ} (hz₀ : ‖z₀‖ = 1) (hw : w ∈ 
   have hw0 := ne_zero_of_mem_annulus hw
   have hdn : ‖dir w‖ = 1 := norm_dir hw0
   have hR := norm_planeOf_model hw
-  have hR1 := one_le_of_abs hdn (abs_ht_le hw)
+  have hR1 := DifferentialGeometry.Analysis.one_le_of_abs hdn (abs_ht_le hw)
   have hP0 : planeOf (model w) ≠ 0 := by
     intro h
     rw [h, norm_zero] at hR
@@ -359,7 +433,7 @@ theorem contDiffAt_localInv {z₀ w : ℂ} (hz₀ : ‖z₀‖ = 1) (hw : w ∈ 
       exact pos_of_mul_pos_right hre (norm_nonneg w)
     have hu : ‖planeOf (model w)‖⁻¹ • planeOf (model w) = dir w ^ 2 := by
       rw [hR, model, planeOf_modelOf, smul_smul, inv_mul_cancel₀ (by linarith), one_smul]
-    rw [hu, ← mul_pow, ← hv, sq_add_one_eq hvn]
+    rw [hu, ← mul_pow, ← hv, DifferentialGeometry.Analysis.sq_add_one_eq hvn]
     intro h
     rcases smul_eq_zero.mp h with h' | h'
     · linarith
@@ -393,7 +467,7 @@ def annEmb (x : annulusSurface.{u}.Carrier) : ℂ := annulusPlanarBase.{u}.embed
 theorem annEmb_apply (x : annulusSurface.{u}.Carrier) : annEmb x = x.val.down := rfl
 
 theorem isSmoothEmbedding_annEmb :
-    Manifold.IsSmoothEmbedding (SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) ∞
+    Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) ∞
       annEmb.{u} :=
   annulusPlanarBase.{u}.isSmoothEmbedding
 
@@ -405,9 +479,7 @@ theorem injective_annEmb : Function.Injective annEmb.{u} :=
   isSmoothEmbedding_annEmb.isEmbedding.injective
 
 def annMk (w : ℂ) (hw : w ∈ annulus) : annulusSurface.{u}.Carrier :=
-  ⟨ULift.up w, (mem_planarSet_iff (Or.inl rfl) (ULift.up w)).mpr (planarModel_two_eq ▸ hw)⟩
-
-theorem annEmb_annMk (w : ℂ) (hw : w ∈ annulus) : annEmb (annMk.{u} w hw) = w := rfl
+  ⟨ULift.up w, (mem_planarSet_iff.{u} (Or.inl rfl) (ULift.up w)).mpr (planarModel_two_eq ▸ hw)⟩
 
 theorem annMk_annEmb (x : annulusSurface.{u}.Carrier) : annMk (annEmb x) (annEmb_mem x) = x :=
   injective_annEmb rfl
@@ -417,23 +489,23 @@ theorem continuous_annMk {X : Type*} [TopologicalSpace X] {f : X → ℂ} (hf : 
   (continuous_uliftUp.comp hf).subtype_mk _
 
 def annDeck (x : annulusSurface.{u}.Carrier) : annulusSurface.{u}.Carrier :=
-  annMk (deck (annEmb x)) (deck_mem_annulus (annEmb_mem x))
+  annMk (PlanarBundleMobiusCover.deck (annEmb x)) (deck_mem_annulus (annEmb_mem x))
 
-theorem annEmb_annDeck (x : annulusSurface.{u}.Carrier) : annEmb (annDeck x) = deck (annEmb x) :=
+theorem annEmb_annDeck (x : annulusSurface.{u}.Carrier) : annEmb (annDeck x) = PlanarBundleMobiusCover.deck (annEmb x) :=
   rfl
 
 theorem annDeck_annDeck (x : annulusSurface.{u}.Carrier) : annDeck (annDeck x) = x :=
   injective_annEmb (deck_deck (annEmb_mem x))
 
 theorem continuous_deck_annEmb :
-    Continuous fun x : annulusSurface.{u}.Carrier => deck (annEmb x) :=
+    Continuous fun x : annulusSurface.{u}.Carrier => PlanarBundleMobiusCover.deck (annEmb x) :=
   continuous_iff_continuousAt.mpr fun x =>
     (contDiffAt_deck (ne_zero_of_mem_annulus (annEmb_mem x))).continuousAt.comp
       isSmoothEmbedding_annEmb.isEmbedding.continuous.continuousAt
 
 theorem contMDiff_annDeck :
-    ContMDiff (SurfaceModel.model annulusSurface.{u}.kind)
-      (SurfaceModel.model annulusSurface.{u}.kind) ∞ annDeck.{u} := by
+    ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind)
+      (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) ∞ annDeck.{u} := by
   refine (ContMDiff.iff_comp_isImmersion isSmoothEmbedding_annEmb.isImmersion).mpr
     ⟨continuous_annMk continuous_deck_annEmb _, fun x => ?_⟩
   exact (contDiffAt_deck (ne_zero_of_mem_annulus (annEmb_mem x))).comp_contMDiffAt
@@ -448,7 +520,7 @@ theorem isOpen_sheet (z₀ : ℂ) : IsOpen (sheet.{u} z₀) :=
 theorem re_annDeck (z₀ : ℂ) (x : annulusSurface.{u}.Carrier) :
     (annEmb (annDeck x) * conj z₀).re =
       -((7 / 2 - ‖annEmb x‖) / ‖annEmb x‖) * (annEmb x * conj z₀).re := by
-  rw [annEmb_annDeck, deck, neg_mul, Complex.neg_re, smul_mul_assoc, Complex.smul_re]
+  rw [annEmb_annDeck, PlanarBundleMobiusCover.deck, neg_mul, Complex.neg_re, smul_mul_assoc, Complex.smul_re]
   ring
 
 theorem re_annDeck_neg_iff (z₀ : ℂ) (x : annulusSurface.{u}.Carrier) :
@@ -475,7 +547,7 @@ theorem re_annDeck_eq_zero_iff (z₀ : ℂ) (x : annulusSurface.{u}.Carrier) :
 
 section Cover
 
-variable {B : CompactSurface.{u}} {E : B.Carrier → EuclideanSpace ℝ (Fin 3)}
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} {E : B.Carrier → EuclideanSpace ℝ (Fin 3)}
 
 theorem model_mem_range (hrange : range E = mobiusModel) (x : annulusSurface.{u}.Carrier) :
     model (annEmb x) ∈ range E :=
@@ -488,7 +560,7 @@ theorem E_cover (hrange : range E = mobiusModel) (x : annulusSurface.{u}.Carrier
     E (cover hrange x) = model (annEmb x) :=
   (model_mem_range hrange x).choose_spec
 
-variable (hE : Manifold.IsSmoothEmbedding (SurfaceModel.model B.kind)
+variable (hE : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
   𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ E) (hrange : range E = mobiusModel)
 
 omit hE hrange in
@@ -507,7 +579,7 @@ theorem continuous_cover : Continuous (cover.{u} hrange) := by
 
 include hE in
 theorem contMDiff_cover :
-    ContMDiff (SurfaceModel.model annulusSurface.{u}.kind) (SurfaceModel.model B.kind) ∞
+    ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞
       (cover.{u} hrange) := by
   refine (ContMDiff.iff_comp_isImmersion hE.isImmersion).mpr
     ⟨continuous_cover hE hrange, fun x => ?_⟩
@@ -542,7 +614,7 @@ theorem surjective_cover : Function.Surjective (cover.{u} hrange) := by
   have hb : E b ∈ mobiusModel := hrange ▸ mem_range_self b
   obtain ⟨w, hw, hwb⟩ := mobiusModel_subset hb
   refine ⟨annMk w hw, hE.isEmbedding.injective ?_⟩
-  rw [E_cover hrange, annEmb_annMk, hwb]
+  rw [E_cover hrange, show annEmb (annMk w hw) = w from @ULift.down_up.{0, u} ℂ w, hwb]
 
 include hE in
 theorem injOn_cover (z₀ : ℂ) : InjOn (cover.{u} hrange) (sheet z₀) := by
@@ -596,7 +668,12 @@ theorem localSection_cover {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) {x : annulusSur
     exact localInv_model hz₀ (annEmb_mem x) hx
   rw [localSection, dite_eq_left (h ▸ annEmb_mem x)]
   apply injective_annEmb
-  rw [annEmb_annMk, h]
+  rw [annEmb_apply]
+  change (ULift.up.{u, 0} (localInv z₀ (E (cover hrange x)))).down = annEmb x
+  rw [show (ULift.up.{u, 0} (localInv z₀ (E (cover hrange x)))).down =
+      localInv z₀ (E (cover hrange x)) from
+    @ULift.down_up.{0, u} ℂ (localInv z₀ (E (cover hrange x)))]
+  exact h
 
 theorem cover_localSection {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) {b : B.Carrier}
     (hb : b ∈ cover.{u} hrange '' sheet z₀) :
@@ -619,7 +696,7 @@ theorem annEmb_localSection {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) {b : B.Carrier
 include hE in
 theorem contMDiffAt_localSection {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) {b : B.Carrier}
     (hb : b ∈ cover.{u} hrange '' sheet z₀) :
-    ContMDiffAt (SurfaceModel.model B.kind) (SurfaceModel.model annulusSurface.{u}.kind) ∞
+    ContMDiffAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) ∞
       (localSection (E := E) z₀) b := by
   have hO := isOpen_cover_image_sheet hE hrange z₀
   have hev : (fun b' => annEmb (localSection (E := E) z₀ b')) =ᶠ[𝓝 b]
@@ -627,7 +704,7 @@ theorem contMDiffAt_localSection {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) {b : B.Ca
     filter_upwards [hO.mem_nhds hb] with b' hb'
     exact annEmb_localSection hrange hz₀ hb'
   obtain ⟨x, hx, rfl⟩ := hb
-  have hsm : ContMDiffAt (SurfaceModel.model B.kind) 𝓘(ℝ, ℂ) ∞
+  have hsm : ContMDiffAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℂ) ∞
       (fun b' => localInv z₀ (E b')) (cover hrange x) := by
     have h1 := contDiffAt_localInv hz₀ (annEmb_mem x) hx
     rw [← E_cover hrange x] at h1
@@ -641,12 +718,12 @@ theorem contMDiffAt_localSection {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) {b : B.Ca
 
 include hE in
 theorem contMDiffOn_localSection {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) :
-    ContMDiffOn (SurfaceModel.model B.kind) (SurfaceModel.model annulusSurface.{u}.kind) ∞
+    ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) ∞
       (localSection (E := E) z₀) (cover.{u} hrange '' sheet z₀) :=
   fun _ hb => (contMDiffAt_localSection hE hrange hz₀ hb).contMDiffWithinAt
 
 end Cover
 
-end MobiusCover
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusCover

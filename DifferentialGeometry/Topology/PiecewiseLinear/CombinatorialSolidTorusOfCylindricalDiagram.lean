@@ -3,16 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.BallGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
+
+public section
 
 open Set Topology
 
@@ -233,7 +232,7 @@ theorem isCombinatorialSolidTorus (h : IsCylindricalDiagram f P S) (hP : IsPLBal
   obtain ⟨T, -, hTcard, hMT⟩ := exists_affineIndependent_openSimplex_superset 3 hdim
     (isPolyhedron_space M).isCompact.isBounded
   have hor : IsOrientable 3 M := isOrientable_of_space_subset_convexHull M hM T hTcard
-    (hMT.trans (openSimplex_subset_convexHull T))
+    (hMT.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T))
   have hfM : IsCylindricalDiagram f P M.space := by
     rw [hMsp]
     exact h

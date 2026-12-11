@@ -3,9 +3,15 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedPLPieceConjugate
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34PiercedBallHeightMove
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
+public import DifferentialGeometry.Topology.Compactness.UniformTube
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalModels
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallHeightMove
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedPLPieceConjugate
+
+public section
 
 open Set Topology
 
@@ -22,7 +28,7 @@ theorem PLPieceIn.exists_supported_prism_shift {E : Type*} [NormedAddCommGroup E
       (∀ x ∈ P, ∀ t ∈ Icc (-1 : ℝ) 1, φ (T.map (x, t)) = T.map (x, β t)) ∧
       EqOn φ id Wᶜ := by
   have hcont : ContinuousOn T.map (P ×ˢ Icc (-1 : ℝ) 1) := hTP ▸ T.continuousOn
-  obtain ⟨a, ha, ha1, hslab⟩ := exists_pos_forall_prod_Icc_mem_of_isCompact
+  obtain ⟨a, ha, ha1, hslab⟩ := DifferentialGeometry.Topology.exists_pos_forall_prod_Icc_mem_of_isCompact
     hP.isCompact hcont isOpen_interior hzero
   let g : E → ℝ := fun _ => a / 4
   let τ := piercingHeightMove g a

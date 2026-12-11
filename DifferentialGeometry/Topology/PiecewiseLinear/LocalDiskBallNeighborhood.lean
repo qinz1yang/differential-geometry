@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LocalSurfaceLink
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalSurfaceLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
+
+public section
 
 open Set Topology
 
@@ -18,7 +21,7 @@ theorem isPLSphere_two_geometricLink_of_isSubdivision_of_forall_vertex
     {T : Geometry.SimplicialComplex ℝ E} [Finite T.faces] (hT : ∀ s ∈ T.faces, s.card ≤ 4)
     {t : Finset E} (ht : t ∈ T.faces)
     (hlk : ∀ w ∈ t, IsPLSphere 2 (SimplicialComplex.geometricLink T {w}).space) {x : E}
-    (hx : x ∈ openSimplex t) {J : Geometry.SimplicialComplex ℝ E} [Finite J.faces]
+    (hx : x ∈ Analysis.Convex.openSimplex t) {J : Geometry.SimplicialComplex ℝ E} [Finite J.faces]
     (hJ : IsSubdivision J T) (hxJ : ({x} : Finset E) ∈ J.faces) :
     IsPLSphere 2 (SimplicialComplex.geometricLink J {x}).space := by
   obtain ⟨w, hw⟩ := T.nonempty_of_mem_faces ht
@@ -68,7 +71,7 @@ theorem exists_isPLBall_nhdsWithin_of_isPLBall_two {T : Geometry.SimplicialCompl
       exact J.convexHull_subset_space hvJ (by simp)
     obtain ⟨t, ht, hvt⟩ := exists_face_mem_openSimplex T hvT
     exact Or.inl (isPLSphere_two_geometricLink_of_isSubdivision_of_forall_vertex hT ht
-      (hlk t ht ⟨v, openSimplex_subset_convexHull t hvt, hv⟩) hvt hJ hvJ)
+      (hlk t ht ⟨v, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hvt, hv⟩) hvt hJ hvJ)
   obtain ⟨K', L, hK', hK'fin, hLK', hL, hLO, hLn⟩ :=
     exists_isSubdivision_neighborhood_of_forall_geometricLink hD.isPolyhedron.isCompact hDT hO
       hDO hlink

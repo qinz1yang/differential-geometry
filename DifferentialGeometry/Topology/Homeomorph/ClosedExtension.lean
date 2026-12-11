@@ -3,8 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.MetricSpace.Bounded
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.MetricSpace.Bounded
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+public section
 
 open Set Topology
 
@@ -12,7 +19,7 @@ namespace Homeomorph
 
 variable {X : Type*} [TopologicalSpace X] {P : Set X}
 
-private noncomputable def extendByIdMap (e : P ≃ₜ P) : X → X := by
+noncomputable def extendByIdMap (e : P ≃ₜ P) : X → X := by
   classical
   exact fun x => if hx : x ∈ P then (e ⟨x, hx⟩ : X) else x
 

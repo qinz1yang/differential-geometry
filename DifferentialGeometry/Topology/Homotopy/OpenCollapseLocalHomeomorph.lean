@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.OpenCollapse
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Topology.Homotopy.OpenCollapse
+
+@[expose] public section
 
 noncomputable section
 

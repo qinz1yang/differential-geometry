@@ -1,13 +1,17 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.Manifold
 
 noncomputable section
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 universe u uE uH
 
@@ -56,7 +60,6 @@ def globalDiffeomorphOfUniv (e : PartialDiffeomorph I I M N n)
 
 end PartialDiffeomorph
 
-
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.Manifold

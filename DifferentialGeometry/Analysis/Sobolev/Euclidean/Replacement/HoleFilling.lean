@@ -1,14 +1,41 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Energy
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Density
-import DifferentialGeometry.Analysis.Integration.Integral.BallDecomposition
-import DifferentialGeometry.Analysis.Integration.BallBoundary
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Density
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Energy
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+public section
 
 noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ENNReal NNReal ContDiff
 
 namespace DifferentialGeometry.Analysis
+
+theorem integral_ball_add_collar
+    (f : EuclideanSpace ℝ (Fin 2) → ℝ) {r R : ℝ} (hrR : r ≤ R)
+    (hi : IntegrableOn f (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) R)) :
+    (∫ x in Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) r, f x) +
+      (∫ x in Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) R \ Metric.closedBall 0 r, f x) =
+      ∫ x in Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) R, f x := by
+  have hnull := measure_eq_zero_iff_ae_notMem.mp
+    (Measure.addHaar_sphere volume (0 : EuclideanSpace ℝ (Fin 2)) r)
+  have heq : Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) R \ Metric.closedBall 0 r =ᵐ[volume]
+      Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) R \ Metric.ball 0 r := by
+    filter_upwards [hnull] with x hx
+    have hn : dist x (0 : EuclideanSpace ℝ (Fin 2)) ≠ r := hx
+    change (dist x (0 : EuclideanSpace ℝ (Fin 2)) < R ∧ ¬ dist x 0 ≤ r) ↔
+      (dist x (0 : EuclideanSpace ℝ (Fin 2)) < R ∧ ¬ dist x 0 < r)
+    exact and_congr_right fun _ =>
+      ⟨fun h => (lt_of_not_ge h).le |> not_lt.mpr,
+        fun h => not_le.mpr (lt_of_le_of_ne (not_lt.mp h) hn.symm)⟩
+  have heqi := setIntegral_congr_set (f := f) heq
+  have hsplit := setIntegral_sdiff Metric.isOpen_ball.measurableSet hi (Metric.ball_subset_ball hrR)
+  have h := eq_sub_iff_add_eq.mp (heqi.trans hsplit)
+  convert h using 1
+  exact add_comm _ _
 
 private theorem integral_complex_annulus_eq_euclidean_annulus
     (f : EuclideanSpace ℝ (Fin 2) → ℝ) (r R : ℝ) :
@@ -29,7 +56,6 @@ private theorem integral_complex_annulus_eq_euclidean_annulus
   have hRzero := measure_eq_zero_iff_ae_notMem.mp
     (Measure.addHaar_sphere volume (0 : EuclideanSpace ℝ (Fin 2)) R)
   filter_upwards [hrzero, hRzero] with x hxr hxR
-  apply propext
   have hne_r : ‖x‖ ≠ r := by simpa only [Metric.mem_sphere, dist_zero_right] using hxr
   have hne_R : ‖x‖ ≠ R := by simpa only [Metric.mem_sphere, dist_zero_right] using hxR
   change (r ≤ ‖x‖ ∧ ‖x‖ ≤ R) ↔ (x ∈ Metric.ball 0 R ∧ x ∉ Metric.closedBall 0 r)
@@ -51,9 +77,6 @@ private theorem integral_complex_collar_eq_euclidean_collar
   have h := e.measurePreserving.setIntegral_preimage_emb
     e.toHomeomorph.toMeasurableEquiv.measurableEmbedding f S
   rwa [hpre] at h
-
-
-
 
 variable {ι : Type*} [Fintype ι]
 

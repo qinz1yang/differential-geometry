@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorEndomorphism
-import DifferentialGeometry.Geometry.Connection.Hessian.Map
-import DifferentialGeometry.Geometry.Connection.Laplacian.Map
+module
+
+public import DifferentialGeometry.Geometry.Connection.Hessian.Map
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Map
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorEndomorphism
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle
-open DifferentialGeometry.HomConnectionGen DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.HomBundle.General DifferentialGeometry.Geometry.Connection
 open scoped Bundle Manifold ContDiff RealInnerProductSpace BigOperators
 
 namespace CovariantDerivative
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -29,7 +32,7 @@ theorem IsMetricCompatible.multilinear_hessian_endomorphismTensor
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
     let c := cov.exteriorPower k
     let D := homBundleCovariantDerivativeGen I M (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x))
@@ -45,7 +48,7 @@ theorem IsMetricCompatible.multilinear_hessian_endomorphismTensor
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
   let c := cov.exteriorPower k
   let hc : ContMDiffCovariantDerivative c ∞ := cov.exteriorPower_contMDiff k
@@ -67,11 +70,10 @@ end CovariantDerivative
 
 open Bundle
 open DifferentialGeometry
-open DifferentialGeometry.HomConnectionGen DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.HomBundle.General DifferentialGeometry.Geometry.Connection
 open scoped Bundle Manifold ContDiff RealInnerProductSpace BigOperators
 
 namespace CovariantDerivative
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -88,7 +90,7 @@ theorem IsMetricCompatible.rawBundleConnLap_multilinear_endomorphismTensor
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
     let c := cov.exteriorPower k
     let D := homBundleCovariantDerivativeGen I M (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x))
@@ -104,7 +106,7 @@ theorem IsMetricCompatible.rawBundleConnLap_multilinear_endomorphismTensor
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
   let c := cov.exteriorPower k
   let hc : ContMDiffCovariantDerivative c ∞ := cov.exteriorPower_contMDiff k

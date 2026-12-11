@@ -1,24 +1,17 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
+module
 
-/-!
-# Gluing two solid tori into the three-sphere
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 
-The disjoint union of two copies of the standard solid torus maps to the standard three-sphere by
-the inclusion on the first copy and by the coordinate swap `(z₁, z₂) ↦ (z₂, z₁)` on the second.
-Both maps are smooth embeddings with images `{‖z₁‖ ≤ ‖z₂‖}` and `{‖z₂‖ ≤ ‖z₁‖}`. On the boundary
-tori they agree exactly after swapping the two circle factors, and the induced map from the
-quotient by this boundary gluing is a homeomorphism onto the three-sphere. We also equip the
-disjoint union with the orientation pulled back from the sphere.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 abbrev CliffordCut : Type u := solidTorusSet.{u} ⊕ solidTorusSet.{u}
@@ -133,21 +126,18 @@ theorem cliffordTorusPoint_val (t : Torus) :
   change cliffordSeamMap (t, -halfZero.val 0) = cliffordSeamMap (t, 0)
   rw [show halfZero.val 0 = 0 from rfl, neg_zero]
 
-theorem halfZero_mem_halfCollarSource (t : Torus) : (t, halfZero) ∈ halfCollarSource := by
-  change (0 : ℝ) < 1
-  norm_num
 
 theorem continuous_cliffordTorusPoint : Continuous cliffordTorusPoint.{u} := by
   have hs : ContMDiff torusModel (𝓡∂ 3) ∞
       (fun t : Torus => solidTorusCollar.{u} (t, halfZero)) :=
     solidTorusCollar.contMDiffOn.comp_contMDiff (contMDiff_id.prodMk contMDiff_const)
-      halfZero_mem_halfCollarSource
+      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource
   exact hs.continuous
 
 theorem cliffordTorusPoint_injective : Injective cliffordTorusPoint.{u} := by
   intro t s h
   exact congrArg Prod.fst (solidTorusCollar.{u}.toOpenPartialHomeomorph.injOn
-    (halfZero_mem_halfCollarSource t) (halfZero_mem_halfCollarSource s) h)
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t) (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource s) h)
 
 theorem cliffordHeight_cliffordTorusPoint (t : Torus) :
     cliffordHeight (cliffordTorusPoint.{u} t).val = 0 :=
@@ -164,7 +154,7 @@ theorem exists_cliffordTorusPoint_eq {p : solidTorusSet.{u}} (hp : cliffordHeigh
   refine ⟨(solidTorusCollar.{u}.symm p).1, ?_⟩
   have hinv : solidTorusCollar.{u}.symm p = ((solidTorusCollar.{u}.symm p).1, halfZero) := by
     refine Prod.ext rfl ?_
-    change halfPoint (-cliffordHeight p.val) _ = halfZero
+    change halfSpacePoint (-cliffordHeight p.val) _ = halfZero
     apply Subtype.ext
     ext i
     rw [Subsingleton.elim i 0]
@@ -203,8 +193,6 @@ def cliffordMatching : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
   Diffeomorph.prodComm (𝓡 1) (𝓡 1) Circle Circle ∞
 
 theorem cliffordMatching_apply (t : Torus) : cliffordMatching t = t.swap := rfl
-
-theorem cliffordMatching_symm_apply (t : Torus) : cliffordMatching.symm t = t.swap := rfl
 
 def cliffordLeftParam : Torus ≃ₜ range cliffordLeftTorus.{u} :=
   isEmbedding_cliffordLeftTorus.toHomeomorph
@@ -330,4 +318,4 @@ def cliffordReconstruction : Quotient cliffordGluing.{u}.setoid ≃ₜ SphereCar
 theorem cliffordReconstruction_mk (x : CliffordCut.{u}) :
     cliffordReconstruction (Quotient.mk _ x) = cliffordFold x := rfl
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

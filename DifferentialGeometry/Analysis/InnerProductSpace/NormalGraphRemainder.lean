@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Tactic
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Tactic
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -65,9 +69,9 @@ theorem normal_graph_remainder_small_of_scaled_bounds
         ≤ 1 / 2 := by
   have ha0 : 0 ≤ a := (norm_nonneg _).trans hfirst
   have hres : ‖g t - v‖ ≤ (a + 1) * R := by
-    have hh := (norm_sub_le (g t) v).trans (add_le_add hvalue hv)
+    have := (norm_sub_le (g t) v).trans (add_le_add hvalue hv)
     nlinarith
-  have haa := mul_le_mul_of_nonneg_left ha ha0
+  have := mul_le_mul_of_nonneg_left ha ha0
   have hquarter : a * (a + 1) ≤ (1:ℝ) / 4 := by nlinarith
   have hhalf : a ^ 2 + a * (a + 1) ≤ (1:ℝ) / 2 := by nlinarith
   constructor

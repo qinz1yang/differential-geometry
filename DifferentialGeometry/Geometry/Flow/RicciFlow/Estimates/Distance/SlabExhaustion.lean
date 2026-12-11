@@ -1,7 +1,38 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricFirstOrder
-import DifferentialGeometry.Geometry.Comparison.Distance.Exhaustion
-import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Distance.Exhaustion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricFirstOrder
+public import DifferentialGeometry.Geometry.Operator.MetricComparison
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
@@ -13,12 +44,12 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
+open _root_.Bundle Set
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -32,20 +63,20 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [I.Boundaryless]
     [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] in
 private theorem differential_normSq_eq_gradient_sq
     (g : SmoothRiemannianMetric I M) (f : M → Real) (x : M) :
-    normSq0S (I := I) g x 1 (differential1FormFun (I := I) f x) =
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 1 (differential1FormFun (I := I) f x) =
       g.inner x (gradientFun (I := I) g f x)
         (gradientFun (I := I) g f x) := by
   have hsharp :
       cotangentSharp (I := I) g x (differential1FormFun (I := I) f x) =
         gradientFun (I := I) g f x := by
-    apply tangentFlatLinear_injective (I := I) g x
+    apply DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_injective (I := I) g x
     ext v
     change g.inner x
         (cotangentSharp (I := I) g x (differential1FormFun (I := I) f x)) v =
       g.inner x (gradientFun (I := I) g f x) v
     rw [cotangentSharp_inner, cotangentToDual_apply]
     exact differential1FormFun_apply_eq_inner_gradientFun (I := I) g f x v
-  rw [normSq0S_eq_inner, inner0S_one_eq_cotangent, cotangentInner_eq_sharp,
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_inner, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_one_eq_cotangent, cotangentInner_eq_sharp,
     hsharp]
 
 omit [NeZero (Module.finrank Real E)]
@@ -68,133 +99,30 @@ private theorem support_bounds_of_metric_first_order
       hessFun (I := I) g0 f x v v ≤ C0 * g0.inner x v v) :
     Real.sqrt (gt.inner x (gradientFun (I := I) gt f x)
         (gradientFun (I := I) gt f x)) ≤ Real.sqrt (Lambda * C0) ∧
-      laplacian (I := I) (LeviCivita (I := I) gt) gt f x ≤
+      laplacian (I := I) (leviCivitaConnection (I := I) gt) gt f x ≤
         (Module.finrank Real E : Real) *
           (C0 * Lambda + Real.sqrt C0 *
             ((3 / 2 : Real) * Lambda ^ 3 * C1 * Lambda)) := by
-  classical
-  have hLambda0 : 0 ≤ Lambda := le_trans zero_le_one hLambda
-  have hgradient :
-      Real.sqrt (gt.inner x (gradientFun (I := I) gt f x)
-          (gradientFun (I := I) gt f x)) ≤ Real.sqrt (Lambda * C0) := by
-    have hnorm := normSq0S_upper_le_of_equiv
-      (I := I) g0 gt x 1 hLambda (hequiv.2 x (Set.mem_univ x))
-      (differential1FormFun (I := I) f x)
-    rw [differential_normSq_eq_gradient_sq (I := I) gt f x,
-      differential_normSq_eq_gradient_sq (I := I) g0 f x, pow_one] at hnorm
-    exact (Real.sqrt_le_sqrt hnorm).trans
-      (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left hgrad hLambda0))
-  refine ⟨hgradient, ?_⟩
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) gt x
-  have hinv : MetricInverseInBasis (I := I) gt x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
-    metricInverseInBasis_of_orthonormal (I := I) gt basis hON
-  have hlap :
-      laplacian (I := I) (LeviCivita (I := I) gt) gt f x =
-        ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
-          hessFun (I := I) gt f x (basis i) (basis i) := by
-    rw [lap_eq_hess_on (I := I) gt hU hf hx,
-      metricTracePair0SAt_eq_sum_basis (I := I) gt basis
-        (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x))))
-        hinv (hessTensorAt (I := I) gt f x)]
-    simp only [hessTensorAt_apply, identityInvMetric, diagonalInvMetric]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [Finset.sum_eq_single i]
-    · simp
-    · intro j _ hji
-      simp [Ne.symm hji]
-    · simp
-  rw [hlap]
-  let A : Real := (3 / 2 : Real) * Lambda ^ 3 * C1
-  have hA0 : 0 ≤ A := by
-    dsimp only [A]
-    positivity
-  have hsymm : MetricUniformEquivalentOn (I := I) Set.univ gt g0 Lambda :=
-    metricUniformEquivalentOn_symm (I := I) hequiv
-  have hone (i : Fin (Module.finrank Real (TangentSpace I x))) :
-      gt.inner x (basis i) (basis i) = 1 := by
-    simpa using hON i i
-  have hdiag : ∀ i : Fin (Module.finrank Real (TangentSpace I x)),
-      hessFun (I := I) gt f x (basis i) (basis i) ≤
-        C0 * Lambda + Real.sqrt C0 * (A * Lambda) := by
-    intro i
-    let e : TangentSpace I x := basis i
-    let Dv : TangentSpace I x :=
-      (CovariantDerivative.difference
-        (LeviCivita (I := I) gt) (LeviCivita (I := I) g0) x e) e
-    have he0 : 0 ≤ g0.inner x e e :=
-      Geometry.Riemannian.Exponential.gInner_self_nonneg (I := I) g0 x e
-    have he_le : g0.inner x e e ≤ Lambda := by
-      have h := (hsymm.2 x (Set.mem_univ x) e).2
-      rw [show gt.inner x e e = 1 by simpa [e] using hone i, mul_one] at h
-      exact h
-    have hD : Real.sqrt (g0.inner x Dv Dv) ≤ A * Lambda := by
-      have h := connectionDifference_gJet_le (I := I) hequiv hjet
-        (Set.mem_univ x) e e
-      change Real.sqrt (g0.inner x Dv Dv) ≤ _ at h
-      calc
-        Real.sqrt (g0.inner x Dv Dv) ≤
-            A * Real.sqrt (g0.inner x e e) * Real.sqrt (g0.inner x e e) := by
-          simpa only [A] using h
-        _ = A * g0.inner x e e := by
-          rw [mul_assoc, ← pow_two, Real.sq_sqrt he0]
-        _ ≤ A * Lambda := mul_le_mul_of_nonneg_left he_le hA0
-    have hdf : |mvfderiv (I := I) f x Dv| ≤ Real.sqrt C0 * (A * Lambda) := by
-      rw [← inner_gradientFun (I := I) g0 f x Dv]
-      calc
-        |g0.inner x (gradientFun (I := I) g0 f x) Dv| ≤
-            Real.sqrt (g0.inner x (gradientFun (I := I) g0 f x)
-              (gradientFun (I := I) g0 f x)) *
-              Real.sqrt (g0.inner x Dv Dv) :=
-          DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
-            (I := I) (M := M) g0 x _ _
-        _ ≤ Real.sqrt C0 * (A * Lambda) :=
-          mul_le_mul (Real.sqrt_le_sqrt hgrad) hD (Real.sqrt_nonneg _)
-            (Real.sqrt_nonneg _)
-    have hdiff := hessFun_sub_eq_neg_mvfderiv_connectionDifference
-      (I := I) gt g0 hU hf hx e e
-    change hessFun (I := I) gt f x e e - hessFun (I := I) g0 f x e e =
-      -mvfderiv (I := I) f x Dv at hdiff
-    have hh0 : hessFun (I := I) g0 f x e e ≤ C0 * Lambda :=
-      (hhess e).trans (mul_le_mul_of_nonneg_left he_le hC0)
-    change hessFun (I := I) gt f x e e ≤
-      C0 * Lambda + Real.sqrt C0 * (A * Lambda)
-    linarith [neg_le_abs (mvfderiv (I := I) f x Dv)]
-  calc
-    ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
-        hessFun (I := I) gt f x (basis i) (basis i) ≤
-      ∑ _i : Fin (Module.finrank Real (TangentSpace I x)),
-        (C0 * Lambda + Real.sqrt C0 * (A * Lambda)) :=
-      Finset.sum_le_sum fun i _ ↦ hdiag i
-    _ = (Module.finrank Real E : Real) *
-        (C0 * Lambda + Real.sqrt C0 * (A * Lambda)) := by
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-        nsmul_eq_mul]
-      rw [show Module.finrank Real (TangentSpace I x) =
-        Module.finrank Real E by rfl]
-    _ = (Module.finrank Real E : Real) *
-        (C0 * Lambda + Real.sqrt C0 *
-          ((3 / 2 : Real) * Lambda ^ 3 * C1 * Lambda)) := by
-      rfl
+  exact DifferentialGeometry.Geometry.Operator.gradient_sq_le_and_laplacian_le_of_metric_first_order
+    (I := I) g0 gt hLambda hC0 hC1 hequiv hjet hU hf hx hgrad hhess
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
     [T2Space (TangentBundle I M)] [ConnectedSpace M]
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {alphaMinus alpha b C : Real}
     (hbuffer : alphaMinus < alpha)
     (halphaB : alpha < b)
     (hslab : Set.Icc alphaMinus b ⊆ D.carrier)
     (hreg : Set.Ioc alphaMinus b ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric alphaMinus))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric alphaMinus))
     (hC : 0 ≤ C)
     (hcurv : ∀ t ∈ Set.Icc alphaMinus b, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
-    (hsec : ∀ x : M, metricRm04At (I := I) (S.base.metric alpha) x ∈
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C)
+    (hsec : ∀ x : M, metricRm04At (I := I) (S.metric alpha) x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M)) :
     ∃ h : M → Real, Continuous h ∧ IsProperMap h ∧
       (∀ x, 1 ≤ h x) ∧
@@ -203,11 +131,11 @@ theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
           ContMDiffOn I 𝓘(Real, Real) ∞ hbar U ∧
           hbar x = h x ∧
           (∀ᶠ y in nhds x, h y ≤ hbar y) ∧
-          Real.sqrt ((S.base.metric t).inner x
-              (gradientFun (I := I) (S.base.metric t) hbar x)
-              (gradientFun (I := I) (S.base.metric t) hbar x)) ≤ Ch * h x ∧
-          laplacian (I := I) (LeviCivita (I := I) (S.base.metric t))
-              (S.base.metric t) hbar x ≤ Ch * h x := by
+          Real.sqrt ((S.metric t).inner x
+              (gradientFun (I := I) (S.metric t) hbar x)
+              (gradientFun (I := I) (S.metric t) hbar x)) ≤ Ch * h x ∧
+          laplacian (I := I) (leviCivitaConnection (I := I) (S.metric t))
+              (S.metric t) hbar x ≤ Ch * h x := by
   classical
   cases isEmpty_or_nonempty M with
   | inl hEmpty =>
@@ -228,18 +156,18 @@ theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
       have hK : 0 ≤ K := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
       have hric : ∀ t ∈ Set.Icc alphaMinus b, ∀ x : M,
           ∀ v : TangentSpace I x,
-            |ricciTensor (I := I) (S.base.metric t) x v v| ≤
-              K * (S.base.metric t).inner x v v := by
+            |ricciTensor (I := I) (S.metric t) x v v| ≤
+              K * (S.metric t).inner x v v := by
         intro t ht x v
-        exact ricci_quadratic_form_bound_of_solution_curvature_bound
+        exact DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
           (I := I) S x v (hcurv t ht x)
       have hcompleteAlpha :
-          RiemannianMetricComplete (I := I) (S.base.metric alpha) :=
-        complete_of_ricBound (I := I) S hS hslab hreg hK hric hcomplete
+          RiemannianMetricComplete (I := I) (S.metric alpha) :=
+        complete_of_ricBound (I := I) S hS hslab hreg hric hcomplete
           ⟨hbuffer.le, halphaB.le⟩
       obtain ⟨h, hcont, hproper, hh, C0, hC0, hsupport⟩ :=
         DifferentialGeometry.exists_proper_distance_exhaustion_with_hessian_bound
-          (I := I) (S.base.metric alpha) hcompleteAlpha hsec
+          (I := I) (S.metric alpha) hcompleteAlpha hsec
           (Classical.choice hNonempty)
       obtain ⟨Lambda, C1, hLambda, hC1, hequiv, hjet⟩ :=
         exists_uniform_metric_first_order_bound_on_slab
@@ -258,7 +186,7 @@ theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
       obtain ⟨U, hU, hxU, hbar, hbarSmooth, hbarEq, hbarUpper,
           hbarGrad, hbarHess⟩ := hsupport x
       have htransfer := support_bounds_of_metric_first_order
-        (I := I) (S.base.metric alpha) (S.base.metric t)
+        (I := I) (S.metric alpha) (S.metric t)
         hLambda (le_trans zero_le_one hC0) hC1 (hequiv t ht) (hjet t ht)
         hU hbarSmooth hxU hbarGrad hbarHess
       have hscale : Ch ≤ Ch * h x := by
@@ -275,4 +203,4 @@ theorem exists_proper_exhaustion_with_gradient_laplacian_bound_on_slab
       · exact (htransfer.1.trans hgradCh).trans hscale
       · exact (htransfer.2.trans hBCh).trans hscale
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

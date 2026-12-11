@@ -3,11 +3,27 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
+
+@[expose] public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+private theorem exists_injOn_mem_nhdsWithin_comp_of_continuousWithinAt
+    {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {p : Y → Z} (hp : IsLocallyInjective p) {f : X → Y} {s : Set X} {x : X}
+    (hf : ContinuousWithinAt f s x) (hinj : InjOn f s) :
+    ∃ U, U ⊆ s ∧ U ∈ nhdsWithin x s ∧ InjOn (p ∘ f) U := by
+  obtain ⟨U, hU, hxU, hinjU⟩ := hp (f x)
+  refine ⟨s ∩ f ⁻¹' U, inter_subset_left, Filter.inter_mem self_mem_nhdsWithin
+    (hf.preimage_mem_nhdsWithin (hU.mem_nhds hxU)), ?_⟩
+  intro a ha b hb hab
+  apply hinj ha.1 hb.1
+  exact hinjU ha.2 hb.2 hab
 
 universe u
 
@@ -73,13 +89,6 @@ theorem apply_crossReglued_left (hH₁ : EqOn H (D ∘ f₁) P) (hGH : EqOn G (H
   have h₂ : ⇑H (h x) = ⇑D (f₁ (h x)) := hH₁ hhx
   rw [h₁, h₂]
 
-theorem apply_crossReglued_middle (hH₂ : EqOn H (D ∘ f₂) Q) (hGH : EqOn G (H ∘ h) P')
-    {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ P') (hhx : h x ∈ Q) :
-    ⇑G x = ⇑D (f₂ (h x)) := by
-  have h₁ : ⇑G x = ⇑H (h x) := hGH hx
-  have h₂ : ⇑H (h x) = ⇑D (f₂ (h x)) := hH₂ hhx
-  rw [h₁, h₂]
-
 theorem apply_crossReglued_right (hG₃ : EqOn G (D ∘ f₃) Q')
     {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ Q') : ⇑G x = ⇑D (f₃ x) := hG₃ hx
 
@@ -117,7 +126,7 @@ theorem map_crossRegluedPullback (hHdomain : H.domain = P ∪ Q) (hH₁ : EqOn H
     · rw [crossRegluedPullback_eq_left hxP' hhxP]
       exact (apply_crossReglued_left hH₁ hGH hxP' hhxP).symm
     · rw [crossRegluedPullback_eq_middle hxP' hhxP]
-      exact (apply_crossReglued_middle hH₂ hGH hxP' (hhx.resolve_left hhxP)).symm
+      exact (apply_crossReglued_left hH₂ hGH hxP' (hhx.resolve_left hhxP)).symm
   · rw [crossRegluedPullback_eq_right hxP']
     exact (apply_crossReglued_right hG₃ (hx.resolve_left hxP')).symm
 
@@ -345,16 +354,39 @@ theorem NormalSingularCellData.exists_mem_nhdsWithin_injOn_of_eqOn_comp
     {x : EuclideanSpace ℝ (Fin 2)} (hS : S ∈ 𝓝[G.domain] x) (hxS : x ∈ S)
     (hcont : ContinuousWithinAt φ S x) (hmaps : MapsTo φ S D.domain) (hinj : InjOn φ S)
     (heq : EqOn G (D ∘ φ) S) : ∃ V ∈ 𝓝[G.domain] x, InjOn (⇑G) V := by
-  obtain ⟨U, hU, hinjU⟩ := hD.locallyInjective (φ x) (hmaps hxS)
-  have hpre : φ ⁻¹' U ∈ 𝓝[S] x := hcont.tendsto_nhdsWithin hmaps hU
-  refine ⟨S ∩ φ ⁻¹' U, mem_nhdsWithin_of_mem_nhdsWithin_of_mem_nhdsWithin
-    (Filter.inter_mem self_mem_nhdsWithin hpre) hS, ?_⟩
-  intro w hw z hz hwz
-  apply hinj hw.1 hz.1
-  apply hinjU hw.2 hz.2
-  have h₁ : ⇑G w = ⇑D (φ w) := heq hw.1
-  have h₂ : ⇑G z = ⇑D (φ z) := heq hz.1
-  rw [← h₁, ← h₂, hwz]
+  classical
+  let p : D.domain → M := fun y => D.toFun (y : EuclideanSpace ℝ (Fin 2))
+  have hp : IsLocallyInjective p := by
+    intro y
+    obtain ⟨U, hU, hUinj⟩ := hD.locallyInjective (y : EuclideanSpace ℝ (Fin 2)) y.2
+    rw [mem_nhdsWithin] at hU
+    obtain ⟨V, hVopen, hyV, hVsub⟩ := hU
+    refine ⟨Subtype.val ⁻¹' V, hVopen.preimage continuous_subtype_val, hyV, ?_⟩
+    intro a ha b hb hab
+    apply Subtype.ext
+    exact hUinj (hVsub ⟨ha, a.2⟩) (hVsub ⟨hb, b.2⟩) hab
+  let φ' : EuclideanSpace ℝ (Fin 2) → D.domain :=
+    fun y => if hy : y ∈ S then ⟨φ y, hmaps hy⟩ else ⟨φ x, hmaps hxS⟩
+  have hφ'eq : (fun y => (φ' y : D.domain).val) =ᶠ[𝓝[S] x] φ := by
+    filter_upwards [self_mem_nhdsWithin] with y hy
+    simp only [φ', dite_eq_left hy]
+  have hcont' : ContinuousWithinAt φ' S x := by
+    rw [ContinuousWithinAt, tendsto_subtype_rng]
+    have hφx : (φ' x : D.domain).val = φ x := by
+      simp only [φ', dite_eq_left hxS]
+    rw [hφx]
+    exact hcont.congr' hφ'eq.symm
+  have hinj' : InjOn φ' S := by
+    intro a ha b hb hab
+    apply hinj ha hb
+    have hval : (φ' a : D.domain).val = (φ' b : D.domain).val := congrArg Subtype.val hab
+    simpa only [φ', dite_eq_left ha, dite_eq_left hb] using hval
+  obtain ⟨V, hVS, hV, hinjV⟩ :=
+    exists_injOn_mem_nhdsWithin_comp_of_continuousWithinAt hp hcont' hinj'
+  refine ⟨V, mem_nhdsWithin_of_mem_nhdsWithin_of_mem_nhdsWithin hV hS, ?_⟩
+  exact InjOn.congr hinjV (fun y hy => by
+    simp only [Function.comp_apply, p, φ', dite_eq_left (hVS hy)]
+    exact (heq (hVS hy)).symm)
 
 theorem NormalSingularCellData.doublePointSet_crossReglued_eq
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
@@ -567,7 +599,7 @@ theorem NormalSingularCellData.locallyInjective_crossReglued [T2Space M]
   have hGleft : ∀ {w : EuclideanSpace ℝ (Fin 2)}, w ∈ P' → h w ∈ P → ⇑G w = ⇑D (f₁ (h w)) :=
     fun hw hhw => apply_crossReglued_left hH₁ hGH hw hhw
   have hGmid : ∀ {w : EuclideanSpace ℝ (Fin 2)}, w ∈ P' → h w ∈ Q → ⇑G w = ⇑D (f₂ (h w)) :=
-    fun hw hhw => apply_crossReglued_middle hH₂ hGH hw hhw
+    fun hw hhw => apply_crossReglued_left hH₂ hGH hw hhw
   have hGright : ∀ {w : EuclideanSpace ℝ (Fin 2)}, w ∈ Q' → ⇑G w = ⇑D (f₃ w) :=
     fun hw => apply_crossReglued_right hG₃ hw
   have hbranchOf : ∀ {w : EuclideanSpace ℝ (Fin 2)}, w ∈ A →
@@ -734,14 +766,14 @@ theorem NormalSingularCellData.locallyInjective_crossReglued [T2Space M]
             Filter.inter_mem (Filter.inter_mem (Filter.inter_mem self_mem_nhdsWithin
               (hcontP.tendsto_nhdsWithin
                 (fun w hw => hU₁D (hf₁.bijOn.mapsTo hw.2)) hUA))
-              (nhdsWithin_mono x (fun w hw => hGdomain.symm.subset (Or.inl hw.1)) hGother))
+              (nhdsWithin_mono x (fun w hw => by exact hGdomain.symm.subset (Or.inl hw.1)) hGother))
               (mem_nhdsWithin_of_mem_nhds hQ'nhds)
           have hW₂ : (P' ∩ h ⁻¹' Q) ∩ (f₂ ∘ h) ⁻¹' UC ∩ ⇑G ⁻¹' otherBranchesᶜ ∩ Q'ᶜ ∈
               𝓝[P' ∩ h ⁻¹' Q] x :=
             Filter.inter_mem (Filter.inter_mem (Filter.inter_mem self_mem_nhdsWithin
               (hcontQ.tendsto_nhdsWithin
                 (fun w hw => hU₂D (hf₂.bijOn.mapsTo hw.2)) hUC))
-              (nhdsWithin_mono x (fun w hw => hGdomain.symm.subset (Or.inl hw.1)) hGother))
+              (nhdsWithin_mono x (fun w hw => by exact hGdomain.symm.subset (Or.inl hw.1)) hGother))
               (mem_nhdsWithin_of_mem_nhds hQ'nhds)
           have hP'split : P' = (P' ∩ h ⁻¹' P) ∪ (P' ∩ h ⁻¹' Q) := by
             ext w
@@ -875,20 +907,278 @@ theorem NormalSingularCellData.exists_cross_reglued_cell_fields_of_boundaryBranc
       ∃ (x y : M) (σ : Path x y) (ω : Path y x) (e : loopCircle ≃ₜ frontier G.domain),
         ∀ θ, ⇑G (e θ) = pathToCircle (σ.trans ω) θ := by
   obtain ⟨A, C, U₁, U₂, U₃, P, Q, P', Q', A', _, _, _, _, _, _, _, _, g, f₁, f₂, h, f₃, H, G,
-    -, -, hAC, hcover, hg, hcompat, -, -, -, -, -, hdomains, hinter₁₂, hinter₂₃,
-    hdisjoint₁₃, hP, hQ, hHdomain, hf₁, hf₂, hf₁seam, hf₂seam, hH₁, hH₂,
-    hA'def, -, hA'seam, -, -, hP', hQ', hGdomain, hh, hf₃, hhseam, hf₃seam, hGH, hG₃,
-    -, -, -, -, -, -, -, -, -,
-    hGimage, hbranch, x, y, σ, ω, e, -, -, hboundaryParam, -⟩ :=
-    hD.exists_cross_reglued_cell_of_boundaryBranch hc
-  exact ⟨G, hGimage, hbranch,
-    hD.doublePointSet_crossReglued_eq hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
-      hdisjoint₁₃ hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃ hbranch,
-    hD.locallyInjective_crossReglued hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
+    hdata⟩ := hD.exists_cross_reglued_cell_of_boundaryBranch hc
+  have hbranchData := hdata.2.2
+  have hAC := hbranchData.1
+  have hcover := hbranchData.2.1
+  have hg := hbranchData.2.2.1
+  have hcompat := hbranchData.2.2.2.1
+  have hdomainData := hbranchData.2.2.2.2.2.2.2.2.2
+  have hdomains := hdomainData.1
+  have hinter₁₂ := hdomainData.2.1
+  have hinter₂₃ := hdomainData.2.2.1
+  have hdisjoint₁₃ := hdomainData.2.2.2.1
+  have hP := hdomainData.2.2.2.2.1
+  have hQ := hdomainData.2.2.2.2.2.1
+  have hHdomain := hdomainData.2.2.2.2.2.2.1
+  have hfirstGlueData := hdomainData.2.2.2.2.2.2.2
+  have hf₁ := hfirstGlueData.1
+  have hf₂ := hfirstGlueData.2.1
+  have hf₁seam := hfirstGlueData.2.2.1
+  have hf₂seam := hfirstGlueData.2.2.2.1
+  have hH₁ := hfirstGlueData.2.2.2.2.1
+  have hH₂ := hfirstGlueData.2.2.2.2.2.1
+  have hA'def := hfirstGlueData.2.2.2.2.2.2.1
+  have hA'seam := hfirstGlueData.2.2.2.2.2.2.2.2.1
+  have hsecondGlueData := hfirstGlueData.2.2.2.2.2.2.2.2.2.2.2
+  have hP' := hsecondGlueData.1
+  have hQ' := hsecondGlueData.2.1
+  have hGdomain := hsecondGlueData.2.2.1
+  have hh := hsecondGlueData.2.2.2.1
+  have hf₃ := hsecondGlueData.2.2.2.2.1
+  have hhseam := hsecondGlueData.2.2.2.2.2.1
+  have hf₃seam := hsecondGlueData.2.2.2.2.2.2.1
+  have hGH := hsecondGlueData.2.2.2.2.2.2.2.1
+  have hG₃ := hsecondGlueData.2.2.2.2.2.2.2.2.1
+  have hboundaryData := hsecondGlueData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  obtain ⟨x, y, σ, ω, e, hboundary⟩ := hboundaryData.2.2
+  refine ⟨G, hboundaryData.1, hboundaryData.2.1, ?_, ?_, ?_,
+    x, y, σ, ω, e, hboundary.2.2.1⟩
+  · exact hD.doublePointSet_crossReglued_eq hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
+      hdisjoint₁₃ hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃
+      hboundaryData.2.1
+  · exact hD.locallyInjective_crossReglued hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
       hdisjoint₁₃ hP hQ hHdomain hf₁ hf₂ hf₁seam hf₂seam hH₁ hH₂ hA'def hA'seam hP' hQ'
-      hGdomain hh hf₃ hhseam hf₃seam hGH hG₃,
-    hD.fiber_le_two_crossReglued hAC hg hcompat hdomains hinter₁₂ hinter₂₃ hdisjoint₁₃
-      hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃,
-    x, y, σ, ω, e, hboundaryParam⟩
+      hGdomain hh hf₃ hhseam hf₃seam hGH hG₃
+  · exact hD.fiber_le_two_crossReglued hAC hg hcompat hdomains hinter₁₂ hinter₂₃ hdisjoint₁₃
+      hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃
 
 end DifferentialGeometry.Topology.PiecewiseLinear
+
+section CrossRegluedSource
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+def crossRegluedSourceVLeft (P' P : Set (EuclideanSpace ℝ (Fin 2)))
+    (h : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) :
+    Set (EuclideanSpace ℝ (Fin 2)) :=
+  P' ∩ h ⁻¹' P
+
+def crossRegluedSourceVMiddle (P' Q : Set (EuclideanSpace ℝ (Fin 2)))
+    (h : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) :
+    Set (EuclideanSpace ℝ (Fin 2)) :=
+  P' ∩ h ⁻¹' Q
+
+def crossRegluedSourceVRight (Q' : Set (EuclideanSpace ℝ (Fin 2))) :
+    Set (EuclideanSpace ℝ (Fin 2)) := Q'
+
+def crossRegluedSourceJFirst (P' P Q : Set (EuclideanSpace ℝ (Fin 2)))
+    (h : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) :
+    Set (EuclideanSpace ℝ (Fin 2)) :=
+  P' ∩ h ⁻¹' (P ∩ Q)
+
+def crossRegluedSourceJSecond (P' Q' : Set (EuclideanSpace ℝ (Fin 2))) :
+    Set (EuclideanSpace ℝ (Fin 2)) :=
+  P' ∩ Q'
+
+def crossRegluedSourceFLeft (f₁ h : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) :
+    EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) := f₁ ∘ h
+
+def crossRegluedSourceFMiddle (f₂ h : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) :
+    EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) := f₂ ∘ h
+
+def crossRegluedSourceFRight (f₃ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) := f₃
+
+section Reading
+
+variable {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+  {D H G : SingularTwoCell M}
+  {P Q P' Q' A' : Set (EuclideanSpace ℝ (Fin 2))}
+  {g f₁ f₂ h f₃ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)}
+
+theorem crossRegluedSource_reading
+    (hH₁ : EqOn H (D ∘ f₁) P) (hH₂ : EqOn H (D ∘ f₂) Q)
+    (hGH : EqOn G (H ∘ h) P') (hG₃ : EqOn G (D ∘ f₃) Q')
+    (hf₂f₁ : EqOn f₂ (g ∘ f₁) (P ∩ Q))
+    (hsource : EqOn f₃ ((g ∘ f₂) ∘ h) (P' ∩ Q'))
+    (hhseam : h '' (P' ∩ Q') = A') (hA'Q : A' ⊆ Q)
+    (hA'notP : Disjoint A' P) :
+    EqOn G (D ∘ crossRegluedSourceFLeft f₁ h)
+        (crossRegluedSourceVLeft P' P h) ∧
+      EqOn G (D ∘ crossRegluedSourceFMiddle f₂ h)
+        (crossRegluedSourceVMiddle P' Q h) ∧
+      EqOn G (D ∘ crossRegluedSourceFRight f₃)
+        (crossRegluedSourceVRight Q') ∧
+      crossRegluedSourceVLeft P' P h ∩ crossRegluedSourceVMiddle P' Q h =
+        crossRegluedSourceJFirst P' P Q h ∧
+      crossRegluedSourceVMiddle P' Q h ∩ crossRegluedSourceVRight Q' =
+        crossRegluedSourceJSecond P' Q' ∧
+      Disjoint (crossRegluedSourceVLeft P' P h) (crossRegluedSourceVRight Q') ∧
+      Disjoint (crossRegluedSourceJFirst P' P Q h)
+        (crossRegluedSourceJSecond P' Q') ∧
+      EqOn (crossRegluedSourceFMiddle f₂ h)
+        (g ∘ crossRegluedSourceFLeft f₁ h)
+        (crossRegluedSourceJFirst P' P Q h) ∧
+      EqOn (crossRegluedSourceFRight f₃)
+        (g ∘ crossRegluedSourceFMiddle f₂ h)
+        (crossRegluedSourceJSecond P' Q') := by
+  have hseamA' : ∀ x ∈ P' ∩ Q', h x ∈ A' := by
+    intro x hx
+    rw [← hhseam]
+    exact ⟨x, hx, rfl⟩
+  have hseamQ : P' ∩ Q' ⊆ h ⁻¹' Q := fun x hx => hA'Q (hseamA' x hx)
+  have hseamNotP : ∀ x ∈ P' ∩ Q', h x ∉ P := fun x hx hxP =>
+    Set.disjoint_left.mp hA'notP (hseamA' x hx) hxP
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro x hx
+    exact apply_crossReglued_left hH₁ hGH hx.1 hx.2
+  · intro x hx
+    exact apply_crossReglued_left hH₂ hGH hx.1 hx.2
+  · intro x hx
+    exact apply_crossReglued_right hG₃ hx
+  · ext x
+    exact ⟨fun hx => ⟨hx.1.1, hx.1.2, hx.2.2⟩,
+      fun hx => ⟨⟨hx.1, hx.2.1⟩, hx.1, hx.2.2⟩⟩
+  · exact Set.Subset.antisymm (fun x hx => ⟨hx.1.1, hx.2⟩)
+      (fun x hx => ⟨⟨hx.1, hseamQ hx⟩, hx.2⟩)
+  · exact Set.disjoint_left.mpr fun x hxV₁ hxV₃ => hseamNotP x ⟨hxV₁.1, hxV₃⟩ hxV₁.2
+  · exact Set.disjoint_left.mpr fun x hxJ₁₂ hxJ₂₃ =>
+      hseamNotP x ⟨hxJ₂₃.1, hxJ₂₃.2⟩ hxJ₁₂.2.1
+  · intro x hx
+    exact hf₂f₁ hx.2
+  · intro x hx
+    exact hsource hx
+
+end Reading
+
+section Producer
+
+variable {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+  {D : SingularTwoCell M} {A C U₁ U₂ U₃ : Set (EuclideanSpace ℝ (Fin 2))}
+  {g : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)}
+
+theorem exists_crossRegluedSource_of_isPLHomeomorphOn_disjoint_boundary_arcs
+    (D₁ D₂ D₃ : SingularTwoCell M) (hA : IsPLBall 1 A) (hAC : Disjoint A C)
+    {a₀ a₁ : EuclideanSpace ℝ (Fin 2)}
+    (hAfront₂ : A ⊆ frontier D₂.domain) (hCfront₂ : C ⊆ frontier D₂.domain)
+    (hcut₁ : Schoenflies.IsCutPair (frontier D₁.domain) a₀ a₁ A
+      (D₁.domain ∩ frontier D.domain))
+    (hcut₃ : Schoenflies.IsCutPair (frontier D₃.domain) (g a₀) (g a₁) C
+      (D₃.domain ∩ frontier D.domain))
+    (hg : IsPLHomeomorphOn g A C)
+    (hcompat₁₂ : EqOn D₁ (D₂ ∘ g) A) (hcompat₂₃ : EqOn D₂ (D₃ ∘ g) A)
+    (hfun₁ : D₁.toFun = D.toFun) (hfun₂ : D₂.toFun = D.toFun)
+    (hfun₃ : D₃.toFun = D.toFun) :
+    ∃ (H G : SingularTwoCell M) (P Q P' Q' A' : Set (EuclideanSpace ℝ (Fin 2)))
+      (f₁ f₂ h f₃ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)),
+      IsPLBall 2 P ∧ IsPLBall 2 Q ∧ H.domain = P ∪ Q ∧
+      IsPLHomeomorphOn f₁ P D₁.domain ∧ IsPLHomeomorphOn f₂ Q D₂.domain ∧
+      EqOn f₂ (g ∘ f₁) (P ∩ Q) ∧ f₁ '' (P ∩ Q) = A ∧ f₂ '' (P ∩ Q) = C ∧
+      EqOn H (D ∘ f₁) P ∧ EqOn H (D ∘ f₂) Q ∧
+      A' = Function.invFunOn f₂ Q '' A ∧ IsPLBall 1 A' ∧
+      Disjoint A' (P ∩ Q) ∧ A' ⊆ Q ∧ Disjoint A' P ∧
+      IsPLHomeomorphOn (g ∘ f₂) A' C ∧ IsPLBall 2 P' ∧ IsPLBall 2 Q' ∧
+      G.domain = P' ∪ Q' ∧ IsPLHomeomorphOn h P' H.domain ∧
+      IsPLHomeomorphOn f₃ Q' D₃.domain ∧ h '' (P' ∩ Q') = A' ∧
+      f₃ '' (P' ∩ Q') = C ∧ EqOn G (H ∘ h) P' ∧
+      EqOn G (D ∘ f₃) Q' ∧ EqOn f₃ ((g ∘ f₂) ∘ h) (P' ∩ Q') := by
+  obtain ⟨H, P, Q, f₁, f₂, hP, hQ, -, hHdomain, -, -, -, hf₁, hf₂, hf₂f₁,
+    hf₁seam, hf₂seam, hH₁, hH₂, pH, qH, R₀, T₀, hcutP, hcutQ, hR₀, -, hfrontH,
+    hf₁pH, hf₁qH, hf₂pH, hf₂qH⟩ :=
+    D₁.exists_glue_of_isPLHomeomorphOn_boundary_arc D₂ hA hcut₁.fst hcut₁.fst_subset hg
+      hCfront₂ hcompat₁₂
+  let j := Function.invFunOn f₂ Q
+  let A' := j '' A
+  have hAD₂ : A ⊆ D₂.domain :=
+    hAfront₂.trans D₂.isPLBall_domain.isPolyhedron.isClosed.frontier_subset
+  have hjA : IsPLHomeomorphOn j A A' := by
+    simpa only [j, A'] using hf₂.symm.restrict hA.isPolyhedron hAD₂
+  have hA' : IsPLBall 1 A' := hA.of_isPLHomeomorphOn hjA
+  have hA'arc : Schoenflies.IsArcBetween A' (j a₀) (j a₁) := by
+    obtain ⟨α, hαc, hαi, hαimage, hα0, hα1⟩ := hcut₁.fst
+    have hαA : ∀ t ∈ unitInterval, α t ∈ A := by
+      intro t ht
+      rw [← hαimage]
+      exact ⟨t, ht, rfl⟩
+    refine ⟨j ∘ α, hjA.isPiecewiseAffineOn.continuousOn.comp hαc hαA, ?_, ?_, ?_, ?_⟩
+    · intro s hs t ht hst
+      exact hαi hs ht (hjA.bijOn.injOn (hαA s hs) (hαA t ht) hst)
+    · calc
+        (j ∘ α) '' unitInterval = j '' (α '' unitInterval) := image_comp j α unitInterval
+        _ = j '' A := congrArg (j '' ·) hαimage
+        _ = A' := rfl
+    · exact congrArg j hα0
+    · exact congrArg j hα1
+  have hjfront : j '' frontier D₂.domain = frontier Q := by
+    simpa only [j] using hf₂.symm.image_frontier (by simp)
+      D₂.isPLBall_domain.isPolyhedron.isClosed hQ.isPolyhedron.isClosed
+  have hA'frontQ : A' ⊆ frontier Q := by
+    rw [← hjfront]
+    exact image_mono hAfront₂
+  have hA'seam : Disjoint A' (P ∩ Q) := by
+    rw [Set.disjoint_left]
+    rintro x ⟨y, hyA, rfl⟩ hxseam
+    have hyD₂ : y ∈ D₂.domain := hAD₂ hyA
+    have hf₂j : f₂ (j y) = y := hf₂.bijOn.invOn_invFunOn.2 hyD₂
+    have hCmem : f₂ (j y) ∈ C := by
+      rw [← hf₂seam]
+      exact ⟨j y, hxseam, rfl⟩
+    exact Set.disjoint_left.mp hAC hyA (hf₂j ▸ hCmem)
+  have hA'T : A' ⊆ T₀ := by
+    intro x hxA'
+    have hxfront := hA'frontQ hxA'
+    rw [← hcutQ.union_eq] at hxfront
+    exact hxfront.resolve_left (Set.disjoint_left.mp hA'seam hxA')
+  have hA'frontH : A' ⊆ frontier H.domain := by
+    rw [hfrontH]
+    exact hA'T.trans subset_union_right
+  have hA'Q : A' ⊆ Q := by
+    rintro x ⟨y, hyA, rfl⟩
+    exact hf₂.bijOn.surjOn.mapsTo_invFunOn (hAD₂ hyA)
+  have hA'notP : Disjoint A' P := by
+    rw [Set.disjoint_left]
+    intro x hxA' hxP
+    exact Set.disjoint_left.mp hA'seam hxA' ⟨hxP, hA'Q hxA'⟩
+  have hf₂A'image : f₂ '' A' = A := by
+    calc
+      f₂ '' A' = f₂ '' (j '' A) := rfl
+      _ = (f₂ ∘ j) '' A := (image_comp f₂ j A).symm
+      _ = id '' A := Set.image_congr fun y hy => hf₂.bijOn.invOn_invFunOn.2 (hAD₂ hy)
+      _ = A := image_id A
+  have hf₂A' : IsPLHomeomorphOn f₂ A' A := by
+    have h := hf₂.restrict hA'.isPolyhedron hA'Q
+    rwa [hf₂A'image] at h
+  have hk : IsPLHomeomorphOn (g ∘ f₂) A' C := hf₂A'.trans hg
+  have hcompatH₃ : EqOn H (D₃ ∘ (g ∘ f₂)) A' := by
+    intro x hx
+    calc
+      H x = D₂ (f₂ x) := hH₂ (hA'Q hx)
+      _ = D₃ (g (f₂ x)) := hcompat₂₃ (hf₂A'.bijOn.mapsTo hx)
+      _ = (D₃ ∘ (g ∘ f₂)) x := rfl
+  obtain ⟨G, P', Q', h, f₃, hP', hQ', -, hGdomain, -, -, -, hh, hf₃, hsource,
+    hhseam, hf₃seam, hGH, hG₃, a, b, R', T', hcutP', hcutQ', hR', hT', hfrontG,
+    hha, hhb, hf₃a, hf₃b⟩ :=
+    H.exists_glue_of_isPLHomeomorphOn_boundary_arc D₃ hA' hA'arc hA'frontH hk
+      hcut₃.fst_subset hcompatH₃
+  have hH₁' : EqOn H (D ∘ f₁) P := by
+    intro x hx
+    simpa only [Function.comp_apply, hfun₁] using hH₁ hx
+  have hH₂' : EqOn H (D ∘ f₂) Q := by
+    intro x hx
+    simpa only [Function.comp_apply, hfun₂] using hH₂ hx
+  have hG₃' : EqOn G (D ∘ f₃) Q' := by
+    intro x hx
+    simpa only [Function.comp_apply, hfun₃] using hG₃ hx
+  exact ⟨H, G, P, Q, P', Q', A', f₁, f₂, h, f₃, hP, hQ, hHdomain, hf₁, hf₂,
+    hf₂f₁, hf₁seam, hf₂seam, hH₁', hH₂', rfl, hA', hA'seam, hA'Q, hA'notP, hk,
+    hP', hQ', hGdomain, hh, hf₃, hhseam, hf₃seam, hGH, hG₃', hsource⟩
+
+end Producer
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end CrossRegluedSource

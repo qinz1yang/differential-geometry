@@ -1,24 +1,21 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
-import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionAtBasepoint
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+
+@[expose] public section
 
 
 noncomputable section
 
-
 open Bundle Manifold Set FiberBundle NormedSpace
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -32,15 +29,6 @@ omit [FiniteDimensional ℝ E] in
 @[simp] lemma tangentCoord_apply (x : M) (w : TangentSpace I x) :
     tangentCoord (I := I) x w =
       (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ x w := rfl
-
-omit [FiniteDimensional ℝ E] in
-lemma tangentCoord_zero (x : M) : tangentCoord (I := I) x 0 = 0 := by
-  simp [tangentCoord]
-
-omit [FiniteDimensional ℝ E] in
-lemma tangentCoord_smul (x : M) (c : ℝ) (w : TangentSpace I x) :
-    tangentCoord (I := I) x (c • w) = c • tangentCoord (I := I) x w := by
-  simp [tangentCoord]
 
 def coordExtensionTangent (x : M) (w : TangentSpace I x) (b : M) : TangentSpace I b :=
   (trivializationAt E (TangentSpace I) x).symmL ℝ b (tangentCoord (I := I) x w)
@@ -62,13 +50,13 @@ lemma coordExtensionTangent_self (x : M) (w : TangentSpace I x) :
 omit [FiniteDimensional ℝ E] in
 lemma coordExtensionTangent_map_zero (x : M) (b : M) :
     coordExtensionTangent (I := I) x (0 : TangentSpace I x) b = 0 := by
-  rw [coordExtensionTangent_apply, tangentCoord_zero, map_zero]
+  simp only [coordExtensionTangent_apply, tangentCoord, map_zero]
 
 omit [FiniteDimensional ℝ E] in
 lemma coordExtensionTangent_map_smul (x : M) (c : ℝ) (w : TangentSpace I x) (b : M) :
     coordExtensionTangent (I := I) x (c • w) b =
       c • coordExtensionTangent (I := I) x w b := by
-  simp only [coordExtensionTangent_apply, tangentCoord_smul, map_smul]
+  simp only [coordExtensionTangent_apply, tangentCoord, map_smul]
 
 omit [FiniteDimensional ℝ E] in
 lemma coordExtensionTangent_contMDiffOn (x : M) (w : TangentSpace I x) :
@@ -232,7 +220,7 @@ omit [SigmaCompactSpace M] in
 theorem covApply_linearExtensionTangent_basepoint_eq
     (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x)
     (v : TangentSpace I x) :
-    (LeviCivita (I := I) g).toFun (linearExtensionTangent (I := I) x w) x v =
+    (leviCivitaConnection (I := I) g).toFun (linearExtensionTangent (I := I) x w) x v =
       trivFromE (I := I) x x
         (christoffelCorrection (I := I) g x x (tangentCoord (I := I) x w) v) := by
   classical
@@ -240,7 +228,7 @@ theorem covApply_linearExtensionTangent_basepoint_eq
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
   have hMDiff : MDiffAt (T% (linearExtensionTangent (I := I) x w)) x :=
     (linearExtensionTangent_smooth (I := I) x w).mdifferentiableAt (by norm_num)
-  rw [LeviCivita_chart_apply (I := I) g x hself hMDiff v]
+  rw [leviCivitaConnection_chart_apply (I := I) g x hself hMDiff v]
   rw [chartLeviCivita_apply (I := I) g x (linearExtensionTangent (I := I) x w) hself v]
   rw [fderiv_chartE_section_repr_linearExtensionTangent_eq_zero (I := I) x w]
   have hreprx : chartESectionRepr (I := I) x (linearExtensionTangent (I := I) x w) x =

@@ -1,23 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtension
+module
 
-/-!
-# LC25: the multiplicative form of the outward-point bound
+public import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtension
 
-Blueprint 207A, LC25 (`lem:collapse-cone-outward-point`, A:20953–20998): "In particular,
-choosing also `15 δ < μ a` gives `d(q, q') < (1 + μ) r`." This file adds that clause to the
-existing annulus theorem `KleinerLottApprox.exists_outward_point_on_annulus`.
--/
+public section
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X C : Type*} [MetricSpace X] [MetricSpace C] {p q : X} {o : C} {δ : ℝ}
 
-/-- LC25 with its multiplicative clause: under the annulus hypotheses and `15 δ < μ a`, the
-outward point satisfies `d(p,q') = 2 d(p,q)`, `d(p,q) ≤ d(q,q') < d(p,q) + 15 δ` and
-`d(q,q') < (1 + μ) d(p,q)`. -/
-theorem KleinerLottApprox.exists_outward_point_on_annulus_lt_mul
+theorem exists_outward_point_on_annulus_lt_mul
     (φ : KleinerLottApprox p o δ) (H : RadialConeData o)
     (hsegments : ∀ a b : X, ∃ c : Set.Icc (0 : ℝ) 1 → X,
       Continuous c ∧ c ⟨0, by norm_num⟩ = a ∧ c ⟨1, by norm_num⟩ = b ∧
@@ -35,4 +28,4 @@ theorem KleinerLottApprox.exists_outward_point_on_annulus_lt_mul
   have hμr : μ * a ≤ μ * dist p q := mul_le_mul_of_nonneg_left hq.1 hμpos.le
   exact ⟨q', h1, h2, h3, by linarith⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

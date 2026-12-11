@@ -1,28 +1,16 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
+module
 
-/-!
-# The isometries of the fold model used by the filled pants assembly
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
+public import DifferentialGeometry.Geometry.Hyperbolic.CoordinateIsometries
 
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §2).
-In the log chart `(x, y, s) ↦ x + i eʸ` of `H² × ℝ` (`Seifert/PantsGeometry.lean`) the side
-pairings, the cone screws and the fibre translations of the assembly are all of the form
-`pairingDiffeo g t = mobiusLogMap g t`: a Möbius map `g ∈ GL₂⁺(ℝ)` in the base and a translation
-by `t` in the fibre; they are isometries of `coordinateModelMetric .hyperbolicProduct`
-(`pullbackMetric_pairingDiffeo`, from `mobiusLogMap_coordinateInner`) and compose by
-`pairingDiffeo_trans`. The lift `(x, y, s) ↦ (-x, y, c - s)` of the wall-0 reflection is the
-affine map `foldFlip c`, an involutive isometry (`pullbackMetric_foldFlip`). The other wall lifts
-are `foldFlip` conjugated by Möbius maps and are introduced where they are used.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
-
-private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
-  PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def pairingDiffeo (g : GL (Fin 2) ℝ) (hg : 0 < g.det.val) (t : ℝ) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates where
@@ -45,15 +33,14 @@ theorem pairingDiffeo_trans (g h : GL (Fin 2) ℝ) (hg : 0 < g.det.val) (hh : 0 
   mobiusLogMap_mobiusLogMap g h s t p
 
 theorem pullbackMetric_pairingDiffeo (g : GL (Fin 2) ℝ) (hg : 0 < g.det.val) (t : ℝ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (pairingDiffeo g hg t) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (pairingDiffeo g hg t) =
       coordinateModelMetric .hyperbolicProduct := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hfun : ((pairingDiffeo g hg t : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates) :
       ModelCoordinates → ModelCoordinates) = mobiusLogMap g t := rfl
-  rw [Diffeomorph.pullbackMetric_inner, hfun, mfderiv_eq_fderiv]
-  exact (coordinateModelMetric_inner _ _ _ _).trans
-    ((mobiusLogMap_coordinateInner hg t x v w).trans (coordinateModelMetric_inner _ _ _ _).symm)
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hfun]
+  exact mobiusLogMap_isometry hg t x v w
 
 def flipLinear : ModelCoordinates →ₗ[ℝ] ModelCoordinates where
   toFun p := !₂[-p 0, p 1, -p 2]
@@ -64,11 +51,10 @@ def flipLinear : ModelCoordinates →ₗ[ℝ] ModelCoordinates where
     ext i
     fin_cases i <;> simp
 
-def flipCLM : ModelCoordinates →L[ℝ] ModelCoordinates := LinearMap.toContinuousLinearMap flipLinear
 
-theorem flipCLM_apply (p : ModelCoordinates) : flipCLM p = !₂[-p 0, p 1, -p 2] := rfl
+theorem flipCLM_apply (p : ModelCoordinates) : (LinearMap.toContinuousLinearMap flipLinear) p = !₂[-p 0, p 1, -p 2] := rfl
 
-def flipMap (c : ℝ) (p : ModelCoordinates) : ModelCoordinates := flipCLM p + !₂[0, 0, c]
+def flipMap (c : ℝ) (p : ModelCoordinates) : ModelCoordinates := (LinearMap.toContinuousLinearMap flipLinear) p + !₂[0, 0, c]
 
 theorem flipMap_zero (c : ℝ) (p : ModelCoordinates) : flipMap c p 0 = -p 0 := by
   simp [flipMap, flipCLM_apply]
@@ -88,11 +74,11 @@ theorem flipMap_flipMap (c : ℝ) (p : ModelCoordinates) : flipMap c (flipMap c 
   · simp [flipMap_two]
 
 theorem contDiff_flipMap (c : ℝ) : ContDiff ℝ ∞ (flipMap c) :=
-  flipCLM.contDiff.add contDiff_const
+  (LinearMap.toContinuousLinearMap flipLinear).contDiff.add contDiff_const
 
 theorem hasFDerivAt_flipMap (c : ℝ) (p : ModelCoordinates) :
-    HasFDerivAt (flipMap c) flipCLM p :=
-  flipCLM.hasFDerivAt.add_const _
+    HasFDerivAt (flipMap c) (LinearMap.toContinuousLinearMap flipLinear) p :=
+  (LinearMap.toContinuousLinearMap flipLinear).hasFDerivAt.add_const _
 
 def foldFlip (c : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates where
   toFun := flipMap c
@@ -105,7 +91,7 @@ def foldFlip (c : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordi
 theorem foldFlip_apply (c : ℝ) (p : ModelCoordinates) : foldFlip c p = flipMap c p := rfl
 
 theorem coordinateInner_flipMap (c : ℝ) (p v w : ModelCoordinates) :
-    coordinateInner .hyperbolicProduct (flipMap c p) (flipCLM v) (flipCLM w) =
+    coordinateInner .hyperbolicProduct (flipMap c p) ((LinearMap.toContinuousLinearMap flipLinear) v) ((LinearMap.toContinuousLinearMap flipLinear) w) =
       coordinateInner .hyperbolicProduct p v w := by
   simp only [coordinateInner, coordinateCoframe, Fin.sum_univ_three, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, flipMap_one,
@@ -113,14 +99,14 @@ theorem coordinateInner_flipMap (c : ℝ) (p v w : ModelCoordinates) :
   simp
 
 theorem pullbackMetric_foldFlip (c : ℝ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (foldFlip c) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (foldFlip c) =
       coordinateModelMetric .hyperbolicProduct := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hfun : ((foldFlip c : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates) :
       ModelCoordinates → ModelCoordinates) = flipMap c := rfl
-  rw [Diffeomorph.pullbackMetric_inner, hfun, mfderiv_eq_fderiv, (hasFDerivAt_flipMap c x).fderiv]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hfun, mfderiv_eq_fderiv, (hasFDerivAt_flipMap c x).fderiv]
   exact (coordinateModelMetric_inner _ _ _ _).trans
     ((coordinateInner_flipMap c x v w).trans (coordinateModelMetric_inner _ _ _ _).symm)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Topology.FirstExit
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
-open Bundle Filter MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open scoped Manifold ContDiff Topology ENNReal
+open _root_.Bundle Filter MeasureTheory Set
+open DifferentialGeometry.Geometry.Comparison.Distance
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
 
@@ -25,7 +28,7 @@ variable {M N : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I âˆ
   [T2Space M] [TopologicalSpace N] [ChartedSpace H N] [IsManifold I âˆž N] [T2Space N]
 
 omit [CompleteSpace E] in
-private theorem continuous_riemannianEDistOf (g : SmoothRiemannianMetric I M) (p : M) :
+theorem continuous_riemannianEDistOf (g : SmoothRiemannianMetric I M) (p : M) :
     Continuous (fun y => riemannianEDistOf (I := I) g p y) := by
   exact continuous_riemannianEDist (I := I) g p
 
@@ -153,6 +156,6 @@ theorem closedBall_subset_image_of_metric_lower
 
 end Static
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 end

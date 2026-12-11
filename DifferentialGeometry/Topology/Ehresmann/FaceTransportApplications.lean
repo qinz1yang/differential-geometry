@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.FaceTransport
-import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
+public import DifferentialGeometry.Topology.Morse.FaceTransport
+
+public section
 
 set_option autoImplicit false
 
@@ -17,7 +21,6 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M] [I.Boundaryless]
 
-/-- Compact-carrier sublevel transport needs transversality only on the actual boundary level. -/
 theorem exists_diffeomorph_sublevel_of_level_transport
     (g : M × ℝ → ℝ) (hg : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ g) (c : ℝ)
     (hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ x, g (x, τ) = c →
@@ -25,11 +28,59 @@ theorem exists_diffeomorph_sublevel_of_level_transport
     ∃ Ψ : M ≃ₘ⟮I, I⟯ M,
       Ψ '' {x | g (x, 0) ≤ c} = {x | g (x, 1) ≤ c} ∧
       Ψ '' {x | g (x, 0) = c} = {x | g (x, 1) = c} := by
-  obtain ⟨ε, hε, hmargin⟩ := exists_band_margin_of_level_surjective g hg c hreg isCompact_univ
-  exact exists_diffeomorph_image_sublevel_of_band_transport g hg c hε
-    (fun τ hτ x hx => hmargin τ hτ x (mem_univ x) (by simpa only [Real.norm_eq_abs] using hx))
+  let Z := Fin 0 → ℝ
+  let h : M × ℝ → Z := fun _ => 0
+  let T : M × ℝ → ℝ := fun q => g q
+  have hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, Z) ∞ h := contMDiff_const
+  have hT : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ T := by
+    simpa only [T] using hg
+  obtain ⟨ε, hε, hmargin⟩ :=
+    exists_band_margin_of_level_surjective g hg c hreg isCompact_univ
+  have hreg' : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = (0 : Z) →
+      T (y, τ) ≤ c + ε →
+      Surjective (mfderiv I 𝓘(ℝ, Z) (fun z => h (z, τ)) y) := by
+    intro τ hτ y hy hle v
+    refine ⟨0, ?_⟩
+    have hconst : (fun z => h (z, τ)) = fun _ => (0 : Z) := rfl
+    rw [hconst, mfderiv_const]
+    change (0 : Z) = v
+    exact Subsingleton.elim _ _
+  have hface' : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = (0 : Z) →
+      |T (y, τ) - c| < ε →
+      Surjective (mfderiv I 𝓘(ℝ, Z × ℝ) (fun z => (h (z, τ), T (z, τ))) y) := by
+    intro τ hτ y hy hband v
+    have hslice : Surjective (mfderiv I 𝓘(ℝ) (fun z => T (z, τ)) y) := by
+      simpa only [T] using hmargin τ hτ y (mem_univ y)
+        (by simpa only [T, Real.norm_eq_abs] using hband)
+    obtain ⟨w, hw⟩ := hslice v.2
+    refine ⟨w, ?_⟩
+    have hhslice : MDifferentiableAt I 𝓘(ℝ, Z) (fun z => h (z, τ)) y :=
+      ((hh.comp (contMDiff_id.prodMk (contMDiff_const (c := τ)))) y).mdifferentiableAt (by simp)
+    have hTslice : MDifferentiableAt I 𝓘(ℝ) (fun z => T (z, τ)) y :=
+      ((hT.comp (contMDiff_id.prodMk (contMDiff_const (c := τ)))) y).mdifferentiableAt (by simp)
+    have hder : HasMFDerivAt I 𝓘(ℝ, Z × ℝ) (fun z => (h (z, τ), T (z, τ))) y
+        ((mfderiv I 𝓘(ℝ, Z) (fun z => h (z, τ)) y).prod
+          (mfderiv I 𝓘(ℝ) (fun z => T (z, τ)) y)) :=
+      hhslice.hasMFDerivAt.prodMk hTslice.hasMFDerivAt
+    have hhzero : mfderiv I 𝓘(ℝ, Z) (fun z => h (z, τ)) y = 0 := by
+      rw [show (fun z => h (z, τ)) = fun _ => (0 : Z) from rfl, mfderiv_const]
+    have hgoal : ((mfderiv I 𝓘(ℝ, Z) (fun z => h (z, τ)) y).prod
+        (mfderiv I 𝓘(ℝ) (fun z => T (z, τ)) y)) w = v := by
+      rw [hhzero]
+      apply Prod.ext
+      · change (0 : Z) = v.1
+        exact Subsingleton.elim _ _
+      · exact hw
+    rw [hder.mfderiv]
+    exact hgoal
+  obtain ⟨Ψ, -, himage, hfaceimage⟩ :=
+    Morse.exists_ambientDiffeomorph_sublevel_of_compact_transport
+      (Y := M) (F := Z) (E := E) (H := H) (I := I)
+      h T hh hT (0 : Z) c hε hreg' hface' isCompact_univ
+      (fun _ _ _ _ _ => mem_univ _)
+  exact ⟨Ψ, by simpa only [h, T, true_and] using himage,
+    by simpa only [h, T, true_and] using hfaceimage⟩
 
-/-- A compactly supported ambient diffeomorphism moves a round disk and its boundary circle. -/
 theorem exists_compactSupport_moving_roundDisk :
     ∃ Ψ : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ × ℝ)⟯ (ℝ × ℝ),
       (∃ K : Set (ℝ × ℝ), IsCompact K ∧ ∀ x ∉ K, Ψ x = x) ∧
@@ -58,12 +109,20 @@ theorem exists_compactSupport_moving_roundDisk :
       rfl
     exact ⟨subset_tsupport α (left_ne_zero_of_mul hne),
       subset_tsupport α (right_ne_zero_of_mul hne)⟩
+  have hsq : (1 / 4 : ℝ) ^ 2 = 1 / 16 := by norm_num
+  have hquarter_nonneg : (0 : ℝ) ≤ 1 / 4 := by norm_num
+  have hquarter_lt_two : (1 / 4 : ℝ) < 2 := by norm_num
+  have hquarter_le_two : (1 / 4 : ℝ) ≤ 2 := hquarter_lt_two.le
+  have hquarter_add_one_lt_two : (1 / 4 : ℝ) + 1 < 2 := by norm_num
+  have hneg_two_lt_neg_quarter : (-2 : ℝ) < -(1 / 4) := neg_lt_neg hquarter_lt_two
+  have hneg_two_lt_neg_quarter_add_one : (-2 : ℝ) < -(1 / 4) + 1 :=
+    lt_of_lt_of_le hneg_two_lt_neg_quarter (le_add_of_nonneg_right zero_le_one)
   have hzone (s : ℝ) (hs : |s| ≤ 1 / 4) (r : ℝ) (hr : |r| ≤ 2) :
       Z (s, r) = ((0 : ℝ), 1) := by
     change (0, α s * α r) = _
     rw [α.one_of_mem_closedBall (by
       simp only [Metric.mem_closedBall, Real.dist_eq, sub_zero]
-      exact hs.trans (by norm_num : (1 / 4 : ℝ) ≤ 2)),
+      exact hs.trans hquarter_le_two),
       α.one_of_mem_closedBall (by
         simp only [Metric.mem_closedBall, Real.dist_eq, sub_zero]
         exact hr), one_mul]
@@ -72,9 +131,8 @@ theorem exists_compactSupport_moving_roundDisk :
   let b : Bool → (ℝ × ℝ) → ℝ := fun i _x => if i then 1 else 0
   let stratum : Bool → Set (ℝ × ℝ) :=
     fun i => if i then {x | |x.1| ≤ 1 / 4 ∧ |x.2| ≤ 2} else univ
-  have hzout (x : ℝ × ℝ) (hx : x ∉ K) : Z x = 0 := by
-    by_contra hz
-    exact hx (hsupp (subset_tsupport Z hz))
+  have hzout (x : ℝ × ℝ) (hx : x ∉ K) : Z x = 0 :=
+    Classical.byContradiction fun hz => hx (hsupp (subset_tsupport Z hz))
   obtain ⟨X, hXa, hXs, hcompact⟩ := exists_smoothAffineConstraintSection_of_local A b stratum hK
     (fun _x => ⟨univ, Filter.univ_mem, Z, hZ.contMDiffOn, by
       intro x _hx i hi
@@ -96,24 +154,40 @@ theorem exists_compactSupport_moving_roundDisk :
     flow_eq_of_bump_eq_one X X.contMDiff hcompact (hone s hs) hr hrt
   have hbounds (s r : ℝ) (h : s ^ 2 + r ^ 2 ≤ (1 / 16 : ℝ)) :
       |s| ≤ 1 / 4 ∧ |r| ≤ 1 / 4 := by
-    constructor <;> apply abs_le.mpr <;> constructor <;>
-      nlinarith [sq_nonneg s, sq_nonneg r]
+    have hs : s ^ 2 ≤ (1 / 4 : ℝ) ^ 2 := by
+      rw [hsq]
+      exact le_trans (le_add_of_nonneg_right (sq_nonneg r)) h
+    have hr : r ^ 2 ≤ (1 / 4 : ℝ) ^ 2 := by
+      rw [hsq]
+      exact le_trans (le_add_of_nonneg_left (sq_nonneg s)) h
+    exact ⟨(sq_le_sq₀ (abs_nonneg s) hquarter_nonneg).mp (by simpa only [sq_abs] using hs),
+      (sq_le_sq₀ (abs_nonneg r) hquarter_nonneg).mp (by simpa only [sq_abs] using hr)⟩
   have hf (x : ℝ × ℝ) (hx : x.1 ^ 2 + x.2 ^ 2 ≤ (1 / 16 : ℝ)) :
       D 1 x = (x.1, x.2 + 1) := by
     obtain ⟨hs, hr⟩ := hbounds x.1 x.2 hx
-    exact hmove x.1 x.2 1 hs (by constructor <;> linarith [(abs_le.mp hr).1, (abs_le.mp hr).2])
-      (by constructor <;> linarith [(abs_le.mp hr).1, (abs_le.mp hr).2])
+    obtain ⟨hr₁, hr₂⟩ := abs_le.mp hr
+    exact hmove x.1 x.2 1 hs
+      ⟨lt_of_lt_of_le hneg_two_lt_neg_quarter hr₁, lt_of_le_of_lt hr₂ hquarter_lt_two⟩
+      ⟨lt_of_lt_of_le hneg_two_lt_neg_quarter_add_one (add_le_add hr₁ le_rfl),
+        lt_of_le_of_lt (add_le_add hr₂ le_rfl) hquarter_add_one_lt_two⟩
   have hb (x : ℝ × ℝ) (hx : x.1 ^ 2 + (x.2 - 1) ^ 2 ≤ (1 / 16 : ℝ)) :
       D (-1) x = (x.1, x.2 - 1) := by
     obtain ⟨hs, hr⟩ := hbounds x.1 (x.2 - 1) hx
-    simpa only [sub_eq_add_neg] using hmove x.1 x.2 (-1) hs
-      (by constructor <;> linarith [(abs_le.mp hr).1, (abs_le.mp hr).2])
-      (by constructor <;> linarith [(abs_le.mp hr).1, (abs_le.mp hr).2])
+    obtain ⟨hr₁, hr₂⟩ := abs_le.mp hr
+    have hx₂ : x.2 ∈ Ioo (-2 : ℝ) 2 := by
+      have h₁ : -(1 / 4) + 1 ≤ x.2 := by
+        simpa only [sub_add_cancel] using add_le_add hr₁ (le_refl (1 : ℝ))
+      have h₂ : x.2 ≤ 1 / 4 + 1 := by
+        simpa only [sub_add_cancel] using add_le_add hr₂ (le_refl (1 : ℝ))
+      exact ⟨lt_of_lt_of_le hneg_two_lt_neg_quarter_add_one h₁,
+        lt_of_le_of_lt h₂ hquarter_add_one_lt_two⟩
+    have hx₂' : x.2 - 1 ∈ Ioo (-2 : ℝ) 2 :=
+      ⟨lt_of_lt_of_le hneg_two_lt_neg_quarter hr₁, lt_of_le_of_lt hr₂ hquarter_lt_two⟩
+    simpa only [sub_eq_add_neg] using hmove x.1 x.2 (-1) hs hx₂ (by simpa only [sub_eq_add_neg] using hx₂')
   have hsymm : (D 1).symm = D (-1) := compactSupportFlowDiffeomorph_symm X X.contMDiff hcompact 1
   have hXout : ∀ t : ℝ, ∀ x : ℝ × ℝ, x ∉ K → X x = 0 := by
     intro _t x hx
-    by_contra hne
-    exact hx (hXs (subset_tsupport X hne))
+    exact Classical.byContradiction fun hne => hx (hXs (subset_tsupport X hne))
   obtain ⟨Ψ, hself, _hcomp, hout, hderiv⟩ := exists_compactSupport_ambientTransport
     (fun _t x => X x) (X.contMDiff.comp contMDiff_snd) hK hXout
   have hsame : Ψ 0 1 = D 1 := by

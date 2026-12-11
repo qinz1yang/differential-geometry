@@ -1,20 +1,25 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedFlowSlices
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedCurvatureOperator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedScalarConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedNoncollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit.Defs
+public import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedFlowSlices
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedNoncollapse
+public import DifferentialGeometry.Geometry.Comparison.Noncollapse.Pointed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Filter _root_.Manifold
+open _root_.Bundle Filter _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -24,15 +29,15 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section MetricImages
 
 variable [NeZero (Module.finrank ℝ E)]
   {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
-  {Phi : PointedRiemannianConvergenceMaps (I := I) X L phi}
+  {Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L phi}
 
 local instance klimUniformImageTopology : TopologicalSpace L.M := L.topology
 local instance klimUniformImageCharted : ChartedSpace H L.M := L.charted
@@ -48,7 +53,7 @@ local instance klimUniformImageApproxSmooth (k : ℕ) :
     IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
 
 private theorem klimUniform_pointed_image_bounded
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcomplete : MetricComplete (I := I) L) (hconnected : ConnectedSpace L.M)
     (y : L.M) :
@@ -63,7 +68,7 @@ private theorem klimUniform_pointed_image_bounded
     ⟨⟨L.metric.inner, L.metric.contMDiff.continuous, by intro z v w; rfl⟩⟩
   have hfinite : riemannianEDistOf (I := I) L.metric L.basepoint y ≠ ⊤ := by
     change riemannianEDist I L.basepoint y ≠ ⊤
-    exact DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+    exact DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
       (I := I) L.basepoint y
   let d : ℝ := (riemannianEDistOf (I := I) L.metric L.basepoint y).toReal
   let R : ℝ := d + 1
@@ -80,7 +85,7 @@ private theorem klimUniform_pointed_image_bounded
     exact MetricComplete.complete (I := I) L hcomplete
   have hcompact : IsCompact (riemannianClosedBallOf (I := I) L.metric L.basepoint R) :=
     RiemannianMetricComplete.closedEBall_isCompact hmetricComplete L.basepoint R
-  obtain ⟨k0, hk0⟩ := exists_pointed_full_ambient_quadratic_control C hreference
+  obtain ⟨k0, hk0⟩ := Convergence.exists_pointed_full_ambient_quadratic_control C hreference
     (riemannianClosedBallOf (I := I) L.metric L.basepoint R) hcompact 1 zero_lt_one
   refine ⟨2 * R, mul_pos (by norm_num) hR, ?_⟩
   filter_upwards [eventually_ge_atTop k0] with k hk
@@ -102,7 +107,7 @@ private theorem klimUniform_pointed_image_bounded
       · simp [hv]
       · exact (L.metric.pos z v hv).le
     nlinarith
-  have hmap := edistOf_map_le_of_metric_upper_on_ball L.metric (X.obj (phi k)).metric
+  have hmap := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball L.metric (X.obj (phi k)).metric
     f L.basepoint y hR (by norm_num : (0 : ℝ) < 2) (hk0 k hk).1 hupper hy
   have hbase : f L.basepoint = (X.obj (phi k)).basepoint := Phi.basepoint_map k
   rw [hbase] at hmap
@@ -110,7 +115,7 @@ private theorem klimUniform_pointed_image_bounded
     (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfinite) hmap
   have hbound : (riemannianEDistOf (I := I) (X.obj (phi k)).metric
       (X.obj (phi k)).basepoint (Phi.map k y)).toReal ≤ 2 * d := by
-    simpa only [f, d, PointedRiemannianConvergenceMaps.map,
+    simpa only [f, d, Convergence.PointedRiemannianConvergenceMaps.map,
       ENNReal.toReal_mul, ENNReal.toReal_ofReal (by norm_num : (0 : ℝ) ≤ 2)]
       using hreal
   exact hbound.trans (by dsimp only [R]; linarith)
@@ -119,9 +124,9 @@ end MetricImages
 
 section AncientLimit
 
-variable (X : PointedFlowSeq.{u, uE, uH} (I := I))
-  (L : PointedFlowData.{u, uE, uH} (I := I) X.D) {phi : ℕ → ℕ}
-  (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi)
+variable (X : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I))
+  (L : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D) {phi : ℕ → ℕ}
+  (Phi : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi)
 
 local instance klimUniformLimitTopology : TopologicalSpace L.M := L.topology
 local instance klimUniformLimitCharted : ChartedSpace H L.M := L.charted
@@ -143,19 +148,19 @@ local instance klimUniformLimitTermSigma (i : ℕ) :
     SigmaCompactSpace (X.term i).M := (X.term i).sigmaCompact
 
 theorem ancientKappaThree_of_uniformly_bounded_KLim_limit
-    {kappa : ℝ} (hdim : Module.finrank ℝ E = 3) (hD : X.D = ancientTimeInterval)
+    {kappa : ℝ} (hdim : Module.finrank ℝ E = 3) (hD : X.D = DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (B : ℝ) (hB : 1 ≤ B)
     (hsource : ∀ i, KLim (I := I) kappa (X.term i))
     (hbase : ∀ i, PointedFlowScalarAtBase (I := I) (X.term i) 1)
     (hphi : StrictMono phi)
     (hlocal : ∀ A : ℝ, ∀ᶠ i in atTop, ∀ t ∈ X.D.carrier, ∀ z : (X.term i).M,
-      (riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
+      (riemannianEDistOf (I := I) ((X.term i).S.metric 0)
           (X.term i).basepoint z).toReal ≤ A →
         0 ≤ (X.term i).S.scalar t z ∧ (X.term i).S.scalar t z ≤ B)
     (hconnected : ConnectedSpace L.M)
     (hcomplete : ∀ t ∈ X.D.carrier, MetricComplete (I := I) (L.atTime (I := I) t))
     (hconv : ∀ t ∈ X.D.carrier,
-      ∃ C : MetricConvergenceData (I := I)
+      ∃ C : Convergence.MetricConvergenceData (I := I)
           (Phi.atTime (X := X) (L := L) (phi := phi) t),
         ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
           (I := I) (Phi.atTime (X := X) (L := L) (phi := phi) t) k) :
@@ -167,13 +172,13 @@ theorem ancientKappaThree_of_uniformly_bounded_KLim_limit
   have ht0 : (0 : ℝ) ∈ X.D.carrier := by simp [hD]
   obtain ⟨C0, hc0⟩ := hconv 0 ht0
   have hscalarBase : PointedFlowScalarAtBase (I := I) L 1 := by
-    apply pointedScalar_base_eq_of_metricCG_canonical_domains C0 hc0
+    apply Convergence.pointedScalar_base_eq_of_metricCG_canonical_domains C0 hc0
     intro k
     exact hbase (phi k)
   have hscalar : PointedFlowScalarBounded (I := I) L B := by
     intro t ht y
     obtain ⟨Ct, hct⟩ := hconv t ht
-    have hlim := pointedScalar_tendsto_of_metricCG_canonical_domains Ct hct y
+    have hlim := Convergence.pointedScalar_tendsto_of_metricCG_canonical_domains Ct hct y
     change Tendsto (fun k => (X.term (phi k)).S.scalar t (Phi.map k y)) atTop
       (𝓝 (L.S.scalar t y)) at hlim
     obtain ⟨A, _hA, hA⟩ := klimUniform_pointed_image_bounded C0 hc0
@@ -191,33 +196,33 @@ theorem ancientKappaThree_of_uniformly_bounded_KLim_limit
     intro t ht
     obtain ⟨Ct, hct⟩ := hconv t ht
     have hcone : ∀ y : L.M,
-        metricAlgebraicCurvatureTensorAt (I := I) (L.S.base.metric t) y ∈
+        metricAlgebraicCurvatureTensorAt (I := I) (L.S.metric t) y ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) := by
       apply curvatureOperator_nonnegative_of_canonical_metricCGConvergence Ct hct
       intro K _hK
       refine Filter.Eventually.of_forall ?_
       intro k y _hy _hs
       change metricAlgebraicCurvatureTensorAt (I := I)
-          ((X.term (phi k)).S.base.metric t) (Phi.map k y) ∈
+          ((X.term (phi k)).S.metric t) (Phi.map k y) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I)
       apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
       intro n c v w
       have h := (hsource (phi k)).nonnegativeCurvatureOperator t ht
         (Phi.map k y) n c v w
       simpa only [algebraicCurvatureOperatorQuadraticEval,
-        metricAlgebraicCurvatureTensorAt, tensor04StandardAt, SolutionFamily.rm04,
+        metricAlgebraicCurvatureTensorAt, tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
         metricRm04_apply] using h
     intro y n c v w
     have h := (mem_algebraicCurvatureOperatorNonnegativeCone.mp (hcone y)) n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval,
-      metricAlgebraicCurvatureTensorAt, tensor04StandardAt, SolutionFamily.rm04,
+      metricAlgebraicCurvatureTensorAt, tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply] using h
   have hnoncollapsed : PointedFlowNoncollapsedAllScales (I := I) L kappa := by
     intro time ball hcurvature
     obtain ⟨Ct, hct⟩ := hconv time time.property
-    have hnc := tensor_noncollapsed_of_pointed_canonical_convergence Ct hct
+    have hnc := DifferentialGeometry.Geometry.Comparison.Noncollapse.tensor_noncollapsed_of_pointed_canonical_convergence Ct hct
       (hcomplete time time.property) kappa (fun i p r hr hcurv => by
-        let b : FlowMetricBall (X.term i).S time := ⟨p, r, hr⟩
+        let b : Noncollapsing.FlowMetricBall (X.term i).S time := ⟨p, r, hr⟩
         have hb : b.IsSpatiallyRmControlled := by
           intro z hz
           exact hcurv z hz
@@ -250,6 +255,6 @@ theorem ancientKappaThree_of_uniformly_bounded_KLim_limit
 
 end AncientLimit
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
+
+public section
 
 open Set
 
@@ -7,7 +11,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem affineMap_eq_iff_of_mem_openSimplex_of_ge (a : E →ᵃ[ℝ] ℝ) {s : Finset E}
-    {x : E} (hx : x ∈ openSimplex s) {r : ℝ} (hside : ∀ v ∈ s, r ≤ a v) :
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) {r : ℝ} (hside : ∀ v ∈ s, r ≤ a v) :
     a x = r ↔ ∀ v ∈ s, a v = r := by
   obtain ⟨μ, hμpos, hμsum, hμx⟩ := hx
   have hsum : ∑ v ∈ s, μ v * (a v - r) = a x - r := by
@@ -29,9 +33,9 @@ theorem affineMap_eq_iff_of_mem_openSimplex_of_ge (a : E →ᵃ[ℝ] ℝ) {s : F
     exact sub_eq_zero.mp (hsum.symm.trans hzero)
 
 theorem affineMap_eq_iff_of_mem_openSimplex_of_le (a : E →ᵃ[ℝ] ℝ) {s : Finset E}
-    {x : E} (hx : x ∈ openSimplex s) {r : ℝ} (hside : ∀ v ∈ s, a v ≤ r) :
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) {r : ℝ} (hside : ∀ v ∈ s, a v ≤ r) :
     a x = r ↔ ∀ v ∈ s, a v = r := by
-  simpa only [AffineMap.coe_neg, Pi.neg_apply, neg_inj] using
+  simpa only [FunLike.coe_neg, Pi.neg_apply, neg_inj] using
     affineMap_eq_iff_of_mem_openSimplex_of_ge (-a) hx
       (fun v hv => neg_le_neg (hside v hv))
 
@@ -54,7 +58,7 @@ theorem eq_height_iff_of_affine_on_faces (R : Geometry.SimplicialComplex ℝ E)
     change a v = r ↔ b (c v) = t
     rw [hcvert v hv]
     exact (hverts v (hvs v hv)).2.2
-  rw [hc (openSimplex_subset_convexHull s hxs)]
+  rw [hc (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)]
   change a x = r ↔ (b.comp c) x = t
   rcases hside s hs with hle | hge
   · have hleft : ∀ v ∈ s, a v ≤ r := fun v hv => hle (subset_convexHull ℝ _ hv)

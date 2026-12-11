@@ -1,15 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
-import DifferentialGeometry.Topology.Manifold.ImmersionRange
-import Mathlib.Topology.Connected.LocallyConnected
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+public import DifferentialGeometry.Geometry.Neck.ScalarDistanceBarrier
+public import DifferentialGeometry.Topology.Manifold.ImmersionRange
+public import DifferentialGeometry.Topology.ProperMap.HalfCylinder
+
+public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Manifold
+open Set Manifold Filter
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
@@ -17,10 +24,10 @@ variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D
 theorem isOpen_positive_horn
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c) :
     IsOpen (P.horn c e '' (univ ×ˢ Ioi (0 : ℝ))) := by
-  let V : TopologicalSpace.Opens NeckCylinder :=
+  let V : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder :=
     ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
   have h := Manifold.isOpen_range_of_isSmoothEmbedding
-    (by simp [ThreeSpace, Module.finrank_prod]) (P.horn_interior_embedding c e)
+    (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, Module.finrank_prod]) (P.horn_interior_embedding c e)
   have heq : range (fun x : V => P.horn c e x.val) = P.horn c e '' (univ ×ˢ Ioi (0 : ℝ)) := by
     ext x
     constructor
@@ -30,103 +37,123 @@ theorem isOpen_positive_horn
       exact ⟨⟨y, hy⟩, rfl⟩
   rwa [heq] at h
 
+private theorem horn_properNNReal
+    (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c) :
+    IsProperMap (fun p : (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) × NNReal => P.horn c e (p.1, p.2)) :=
+  (isProperMap_half_cylinder_iff
+    (N := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
+    (M := D.slab.terminalRegularOpen) (P.horn c e)).mp (by
+      convert P.horn_proper c e using 1)
+
+private theorem horn_injectiveNNReal
+    (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c) :
+    Function.Injective (fun p : (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) × NNReal => P.horn c e (p.1, p.2)) :=
+  injective_prodNNReal_of_injOn_halfCylinder (P.horn c e) (P.horn_injOn c e)
+
+private theorem horn_openNNReal
+    (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c) :
+    IsOpen ((fun p : (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) × NNReal => P.horn c e (p.1, p.2)) ''
+      (univ ×ˢ Ioi (0 : NNReal))) := by
+  rw [image_prodNNReal_Ioi_eq_image_prod_Ioi]
+  exact P.isOpen_positive_horn c e
+
 theorem isConnected_positive_horn
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c) :
     IsConnected (P.horn c e '' (univ ×ˢ Ioi (0 : ℝ))) := by
-  let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
-  apply (isConnected_univ.prod isConnected_Ioi).image (P.horn c e)
-  exact (P.horn_smooth c e).continuousOn.mono fun z hx => ⟨hx.1, (show 0 < z.2 from hx.2).le⟩
-
+  have hgen := image_prod_Ioi_eq_connectedComponentIn_compl_image_prod_zero
+    (fun p : (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) × NNReal => P.horn c e (p.1, p.2))
+    (P.horn_properNNReal c e) (P.horn_injectiveNNReal c e) (P.horn_openNNReal c e)
+    DifferentialGeometry.Topology.sphereTwoNorth (t := 1) zero_lt_one
+  have hcomponent := hgen.1
+  rw [image_prodNNReal_Ioi_eq_image_prod_Ioi] at hcomponent
+  have hcomponent' : P.horn c e '' (univ ×ˢ Ioi (0 : ℝ)) =
+      connectedComponentIn (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => P.horn c e (q, 0)))ᶜ
+        (P.horn c e (DifferentialGeometry.Topology.sphereTwoNorth, 1)) := by
+    simpa using hcomponent
+  refine ⟨?_, ?_⟩
+  · exact ⟨P.horn c e (DifferentialGeometry.Topology.sphereTwoNorth, 1),
+      mem_image_of_mem _ ⟨mem_univ _, by norm_num⟩⟩
+  · rw [hcomponent']
+    exact isPreconnected_connectedComponentIn
 theorem positive_horn_eq_half_range_sdiff_base
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c) :
     P.horn c e '' (univ ×ˢ Ioi (0 : ℝ)) =
       (range fun x : HalfNeckCylinder => P.horn c e x.val) \
-        range (fun y : Sphere 2 => P.horn c e (y, 0)) := by
+        range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => P.horn c e (y, 0)) := by
+  let F : (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) × NNReal → D.slab.terminalRegularOpen :=
+    fun p => P.horn c e (p.1, p.2)
+  have hsdiff := range_sdiff_image_positive_half_cylinder F (P.horn_injectiveNNReal c e)
+  dsimp only [F] at hsdiff
+  rw [image_prodNNReal_Ioi_eq_image_prod_Ioi,
+    range_prodNNReal_eq_range_halfCylinder] at hsdiff
+  have hsdiff' : (range fun x : HalfNeckCylinder => P.horn c e x.val) \
+      P.horn c e '' (univ ×ˢ Ioi (0 : ℝ)) =
+      range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => P.horn c e (y, 0)) := by
+    simpa using hsdiff
   ext x
   constructor
-  · rintro ⟨z, hz, rfl⟩
-    refine ⟨⟨⟨z, hz.2.le⟩, rfl⟩, ?_⟩
-    rintro ⟨y, hy⟩
-    have heq := P.horn_injOn c e (show (y, (0 : ℝ)) ∈ univ ×ˢ Ici (0 : ℝ) from
-      ⟨mem_univ _, by change (0 : ℝ) ≤ 0; rfl⟩) ⟨hz.1, (show 0 < z.2 from hz.2).le⟩ hy
-    exact hz.2.ne' (congrArg Prod.snd heq).symm
-  · rintro ⟨⟨z, rfl⟩, hnot⟩
-    refine ⟨z.val, ⟨mem_univ _, ?_⟩, rfl⟩
-    apply lt_of_le_of_ne z.property
-    intro hz
-    exact hnot ⟨z.val.1, congrArg (P.horn c e) (Prod.ext rfl hz)⟩
-
+  · rintro ⟨⟨z, u⟩, hu, rfl⟩
+    have hu0 : 0 ≤ u := by simpa using le_of_lt hu.2
+    have hu_pos : 0 < u := hu.2
+    refine ⟨⟨⟨(z, u), hu0⟩, rfl⟩, ?_⟩
+    rintro ⟨w, hw⟩
+    have hp : (z, u) ∈ univ ×ˢ Ici (0 : ℝ) := ⟨mem_univ z, hu0⟩
+    have hq : (w, (0 : ℝ)) ∈ univ ×ˢ Ici (0 : ℝ) := ⟨mem_univ w, by norm_num⟩
+    have hzu : (z, u) = (w, 0) := P.horn_injOn c e hp hq hw.symm
+    exact (ne_of_gt hu_pos) (by simpa using congrArg Prod.snd hzu)
+  · rintro ⟨hxA, hxB⟩
+    by_contra hxP
+    exact hxB (by rw [← hsdiff']; exact ⟨hxA, hxP⟩)
 theorem closure_positive_horn_subset_half_range
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c) :
     closure (P.horn c e '' (univ ×ˢ Ioi (0 : ℝ))) ⊆
       range (fun x : HalfNeckCylinder => P.horn c e x.val) := by
-  apply closure_minimal _ (P.horn_proper c e).isClosed_range
-  rintro x ⟨z,hz,rfl⟩
-  exact ⟨⟨z,hz.2.le⟩,rfl⟩
-
+  have hgen := image_prod_Ioi_eq_connectedComponentIn_compl_image_prod_zero
+    (fun p : (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) × NNReal => P.horn c e (p.1, p.2))
+    (P.horn_properNNReal c e) (P.horn_injectiveNNReal c e) (P.horn_openNNReal c e)
+    DifferentialGeometry.Topology.sphereTwoNorth (t := 1) zero_lt_one
+  have hclosure := hgen.2.1
+  rw [image_prodNNReal_Ioi_eq_image_prod_Ioi,
+    range_prodNNReal_eq_range_halfCylinder] at hclosure
+  rw [hclosure]
 theorem positive_horn_eq_connectedComponentIn_compl_base
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
-    (y : Sphere 2) {t : ℝ} (ht : 0 < t) :
-    connectedComponentIn (range (fun q : Sphere 2 => P.horn c e (q,0)))ᶜ
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {t : ℝ} (ht : 0 < t) :
+    connectedComponentIn (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => P.horn c e (q,0)))ᶜ
       (P.horn c e (y,t)) = P.horn c e '' (univ ×ˢ Ioi (0 : ℝ)) := by
-  let T := P.horn c e '' (univ ×ˢ Ioi (0 : ℝ))
-  let S := range (fun q : Sphere 2 => P.horn c e (q,0))
-  have hTS : T ⊆ Sᶜ := by
-    intro x hx
-    change x ∈ P.horn c e '' (univ ×ˢ Ioi (0 : ℝ)) at hx
-    rw [P.positive_horn_eq_half_range_sdiff_base] at hx
-    exact hx.2
-  have hx : P.horn c e (y,t) ∈ T := ⟨(y,t),⟨mem_univ _,ht⟩,rfl⟩
-  apply Subset.antisymm _
-    ((P.isConnected_positive_horn c e).isPreconnected.subset_connectedComponentIn hx hTS)
-  apply isPreconnected_connectedComponentIn.subset_of_closure_inter_subset
-    (P.isOpen_positive_horn c e)
-    ⟨P.horn c e (y,t),mem_connectedComponentIn (hTS hx),hx⟩
-  intro x hx
-  rw [P.positive_horn_eq_half_range_sdiff_base]
-  exact ⟨P.closure_positive_horn_subset_half_range c e hx.1,
-    connectedComponentIn_subset Sᶜ _ hx.2⟩
-
+  have hgen := image_prod_Ioi_eq_connectedComponentIn_compl_image_prod_zero
+    (fun p : (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) × NNReal => P.horn c e (p.1, p.2))
+    (P.horn_properNNReal c e) (P.horn_injectiveNNReal c e) (P.horn_openNNReal c e)
+    y (t := NNReal.mk t ht.le) ht
+  have hcomponent := hgen.1
+  rw [image_prodNNReal_Ioi_eq_image_prod_Ioi] at hcomponent
+  exact hcomponent.symm
 theorem closure_positive_horn_eq_half_range
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c) :
     closure (P.horn c e '' (univ ×ˢ Ioi (0 : ℝ))) =
       range (fun x : HalfNeckCylinder => P.horn c e x.val) := by
-  apply Subset.antisymm (P.closure_positive_horn_subset_half_range c e)
-  rintro x ⟨z, rfl⟩
-  by_cases hz : 0 < z.val.2
-  · exact subset_closure ⟨z.val, ⟨mem_univ _,hz⟩,rfl⟩
-  · have hz0 : z.val.2 = 0 := le_antisymm (le_of_not_gt hz) z.property
-    have hf : ContinuousOn (fun t : ℝ => P.horn c e (z.val.1,t)) (closure (Ioi (0 : ℝ))) := by
-      rw [closure_Ioi]
-      exact (P.horn_smooth c e).continuousOn.comp
-        (continuous_const.prodMk continuous_id).continuousOn (fun t ht => ⟨mem_univ _,ht⟩)
-    have hm : P.horn c e (z.val.1,0) ∈ closure ((fun t : ℝ => P.horn c e (z.val.1,t)) '' Ioi 0) :=
-      hf.image_closure ⟨(0 : ℝ), by simp, rfl⟩
-    have hsub : (fun t : ℝ => P.horn c e (z.val.1,t)) '' Ioi 0 ⊆
-        P.horn c e '' (univ ×ˢ Ioi (0 : ℝ)) := by
-      rintro x ⟨t,ht,rfl⟩
-      exact ⟨(z.val.1,t),⟨mem_univ _,ht⟩,rfl⟩
-    have heq : z.val = (z.val.1, (0 : ℝ)) := Prod.ext rfl hz0
-    change P.horn c e z.val ∈ _
-    exact (congrArg (P.horn c e) heq).symm ▸ closure_mono hsub hm
-
+  have hgen := image_prod_Ioi_eq_connectedComponentIn_compl_image_prod_zero
+    (fun p : (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) × NNReal => P.horn c e (p.1, p.2))
+    (P.horn_properNNReal c e) (P.horn_injectiveNNReal c e) (P.horn_openNNReal c e)
+    DifferentialGeometry.Topology.sphereTwoNorth (t := 1) zero_lt_one
+  have hclosure := hgen.2.1
+  rw [image_prodNNReal_Ioi_eq_image_prod_Ioi,
+    range_prodNNReal_eq_range_halfCylinder] at hclosure
+  exact hclosure
 theorem frontier_positive_horn_eq_base
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c) :
     frontier (P.horn c e '' (univ ×ˢ Ioi (0 : ℝ))) =
-      range (fun q : Sphere 2 => P.horn c e (q,0)) := by
-  rw [frontier, P.closure_positive_horn_eq_half_range,
-    (P.isOpen_positive_horn c e).interior_eq, P.positive_horn_eq_half_range_sdiff_base]
-  have hbase : range (fun q : Sphere 2 => P.horn c e (q,0)) ⊆
-      range (fun x : HalfNeckCylinder => P.horn c e x.val) := by
-    rintro x ⟨q,rfl⟩
-    exact ⟨⟨(q,0),le_rfl⟩,rfl⟩
-  exact sdiff_sdiff_cancel_left hbase
-
+      range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => P.horn c e (q,0)) := by
+  have hgen := image_prod_Ioi_eq_connectedComponentIn_compl_image_prod_zero
+    (fun p : (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) × NNReal => P.horn c e (p.1, p.2))
+    (P.horn_properNNReal c e) (P.horn_injectiveNNReal c e) (P.horn_openNNReal c e)
+    DifferentialGeometry.Topology.sphereTwoNorth (t := 1) zero_lt_one
+  have hfrontier := hgen.2.2
+  rw [image_prodNNReal_Ioi_eq_image_prod_Ioi] at hfrontier
+  exact hfrontier
 theorem horn_collar_mem_positive_horn_iff
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
-    (x : Sphere 2 × symmetricOpenInterval (P.hornCollar c e).radius) :
+    (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval (P.hornCollar c e).radius) :
     (P.hornCollar c e).toFun x ∈ P.horn c e '' (univ ×ˢ Ioi (0 : ℝ)) ↔ 0 < (x.2 : ℝ) := by
   constructor
   · intro hx
@@ -156,12 +183,68 @@ theorem not_isCompact_closure_positive_horn
 
 theorem horn_collar_mem_complement_component_iff
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
-    (y : Sphere 2) {t : ℝ} (ht : 0 < t)
-    (x : Sphere 2 × symmetricOpenInterval (P.hornCollar c e).radius) :
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {t : ℝ} (ht : 0 < t)
+    (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval (P.hornCollar c e).radius) :
     (P.hornCollar c e).toFun x ∈
-        connectedComponentIn (range (fun q : Sphere 2 => P.horn c e (q,0)))ᶜ
+        connectedComponentIn (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => P.horn c e (q,0)))ᶜ
           (P.horn c e (y,t)) ↔ 0 < (x.2 : ℝ) := by
   rw [P.positive_horn_eq_connectedComponentIn_compl_base c e y ht]
   exact P.horn_collar_mem_positive_horn_iff c e x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+theorem eventually_scaled_distance_to_horn_base_gt_of_base_necks
+    (D : ℕ → OneStepIncoming.{u}) {eps Lambda : ℝ}
+    (P : ∀ i, TerminalCorePresentation (D i) eps Lambda)
+    (c : ∀ i, ConnectedComponents (D i).slab.terminalRegularOpen)
+    (e : ∀ i, (P i).hornIndex (c i))
+    (x p : ∀ i, (D i).slab.terminalRegularOpen)
+    (N : ∀ i, Geometry.Neck.SpatialNeck (D i).terminal.metric (1 / 156000) (p i))
+    (level : ℕ → ℝ) (hlevel : ∀ i, |level i| ≤ 3)
+    (hbase : ∀ i y, (P i).horn (c i) (e i) (y, 0) = (N i).map (y, level i))
+    {B : ℝ} (hB : 0 < B)
+    (hscalar : ∀ i, metricScalarAt (D i).terminal.metric (p i) ≤ B)
+    (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i)
+    (hQeq : ∀ i, Q i = metricScalarAt (D i).terminal.metric (x i))
+    (hQlim : Tendsto Q atTop atTop) (R : ℝ) :
+    ∀ᶠ i in atTop, ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
+      ENNReal.ofReal R < riemannianEDistOf
+        (scaleMetric (Q i) (hQ i) (D i).terminal.metric) (x i)
+        ((P i).horn (c i) (e i) (y, 0)) := by
+  have h := Geometry.Neck.eventually_scaled_ball_disjoint_spatial_neck_sphere
+    (fun i => (D i).terminal.metric) p x le_rfl hB N level
+    (fun i => (hlevel i).trans (by norm_num)) hscalar Q hQ hQeq hQlim R
+  filter_upwards [h] with i hi y
+  apply lt_of_not_ge
+  intro hnear
+  exact disjoint_left.mp hi hnear ⟨y, (hbase i y).symm⟩
+
+theorem eventually_scaled_closedBall_subset_positive_horn_of_base_necks
+    (D : ℕ → OneStepIncoming.{u}) {eps Lambda : ℝ}
+    (P : ∀ i, TerminalCorePresentation (D i) eps Lambda)
+    (c : ∀ i, ConnectedComponents (D i).slab.terminalRegularOpen)
+    (e : ∀ i, (P i).hornIndex (c i))
+    (x p : ∀ i, (D i).slab.terminalRegularOpen)
+    (hx : ∀ i, x i ∈ (P i).horn (c i) (e i) '' (univ ×ˢ Ioi (0 : ℝ)))
+    (N : ∀ i, Geometry.Neck.SpatialNeck (D i).terminal.metric (1 / 156000) (p i))
+    (level : ℕ → ℝ) (hlevel : ∀ i, |level i| ≤ 3)
+    (hbase : ∀ i y, (P i).horn (c i) (e i) (y, 0) = (N i).map (y, level i))
+    {B : ℝ} (hB : 0 < B)
+    (hscalar : ∀ i, metricScalarAt (D i).terminal.metric (p i) ≤ B)
+    (Q : ℕ → ℝ) (hQ : ∀ i, 0 < Q i)
+    (hQeq : ∀ i, Q i = metricScalarAt (D i).terminal.metric (x i))
+    (hQlim : Tendsto Q atTop atTop) (R : ℝ) :
+    ∀ᶠ i in atTop,
+      riemannianClosedBallOf (scaleMetric (Q i) (hQ i) (D i).terminal.metric) (x i) R ⊆
+        (P i).horn (c i) (e i) '' (univ ×ˢ Ioi (0 : ℝ)) := by
+  have hfront (i : ℕ) : frontier ((P i).horn (c i) (e i) '' (univ ×ˢ Ioi (0 : ℝ))) =
+      range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (N i).map (y, level i)) := by
+    rw [(P i).frontier_positive_horn_eq_base]
+    exact congrArg range (funext (hbase i))
+  have h := Geometry.Neck.eventually_scaled_closedBall_subset_of_spatial_neck_frontier
+    (fun i => (D i).terminal.metric) p x le_rfl hB N level
+    (fun i => (hlevel i).trans (by norm_num)) hscalar
+    (fun i => (P i).horn (c i) (e i) '' (univ ×ˢ Ioi (0 : ℝ)))
+    (fun i => (P i).isOpen_positive_horn (c i) (e i) |>.interior_eq |>.symm ▸ hx i)
+    hfront Q hQ hQeq hQlim R
+  exact h.mono fun i hi => by rwa [(P i).isOpen_positive_horn (c i) (e i) |>.interior_eq] at hi
+
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

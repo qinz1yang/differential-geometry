@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,6 +17,11 @@ universe u
 def projectiveThreeSpaceLift : ConnectedClosedOrientedManifold.{u} 3 :=
   ConnectedClosedOrientedManifold.ulift.{0, u} SphericalSpaceFormGroup.antipodal.manifold
 
+instance rp3Y_secondCountable :
+    SecondCountableTopology projectiveThreeSpaceLift.{0}.Carrier :=
+  ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3))
+    projectiveThreeSpaceLift.{0}.Carrier
+
 theorem isStandardFactor_projectiveThreeSpaceLift :
     isStandardFactor projectiveThreeSpaceLift.{u} :=
   Or.inl ⟨SphericalSpaceFormGroup.antipodal,
@@ -22,9 +32,6 @@ theorem isPoincareStandard_projectiveThreeSpaceLift :
     isPoincareStandard projectiveThreeSpaceLift.{u}.Carrier :=
   isPoincareStandard_of_standard_factor projectiveThreeSpaceLift.{u}
     isStandardFactor_projectiveThreeSpaceLift
-
-theorem nonempty_projectiveThreeSpaceLift :
-    Nonempty projectiveThreeSpaceLift.{u}.Carrier := inferInstance
 
 def isProjectiveThreeSpaceConnectedSum
     (M : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
@@ -103,3 +110,26 @@ theorem poincareControlled_of_componentwiseStandardFactorOrProjectiveThreeSpaceS
 end SphericalCutCapTransition
 
 end DifferentialGeometry.Topology
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Topology
+
+universe u
+
+theorem isStandardConnectedSum_connectedSum_projectiveThreeSpaceLift :
+    isStandardConnectedSum (connectedSum projectiveThreeSpaceLift.{u}
+      projectiveThreeSpaceLift.{u}).Carrier :=
+  isPoincareStandard_connectedSum_projectiveThreeSpaceLift
+
+end DifferentialGeometry.Topology
+
+end
+
+end

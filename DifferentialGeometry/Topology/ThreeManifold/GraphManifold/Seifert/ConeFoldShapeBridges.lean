@@ -1,34 +1,22 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridges
+module
 
-/-!
-# The bridges of a cone shape
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridges
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §4).
-For a `ConeShape` `σ` with `K = σ.constK`, `ω = coneDisc v₁ z`, `r = |ω|`:
-
-* `σ.bridgeOne` (wall 1, `x = W`, between the cone `v₁` and the cusp `∞`) is the outer bridge
-  with `|u| = 3/2 + G y`, `|u + 3/2| = G η₁`, `η₁ = coneHeight v₁`, wall function `Im ω` and
-  cofactor `σ.cofOne`, from `coneHeight_sub_im`; it is defined and smooth on `σ.domOne`
-  (`0 < r + Re ω`: the upper half-plane minus the closed vertical ray below `v₁`), and
-  `bridgeOne ∘ refl 1 = conj ∘ bridgeOne` there;
-* for the `(p, ⊤, ⊤)` shapes (`θ₂ = 0`, the cusp at `0`), `σ.bridgeZero` (wall 0) is the outer
-  bridge with `|u - 3/2| = G η₀`, `η₀ = |z|²/Im z`, wall function `x` and cofactor `1/y`
-  (`η₀ - y = x²/y`), smooth on the whole upper half-plane and odd under `z ↦ -z̄`, and
-  `σ.bridgeTwo` (wall 2) is the inner bridge with `|u - 3/2| = G η₀`, `|u + 3/2| = G η₁`, wall
-  function `-Im(e^{-iθ₁} ω)` and cofactor `2K/((r + Re(e^{-iθ₁}ω))(1 - r)²)`, from
-  `coneHeight_mul_cuspZero_sub` and `constK_eq_normSq`, odd under the circle reflection.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Complex
+open DifferentialGeometry.Geometry.Hyperbolic
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -79,7 +67,7 @@ theorem cofOne_pos {z : ℂ} (hz : z ∈ σ.domOne) : 0 < σ.cofOne z := by
   positivity
 
 theorem contDiffAt_discOne {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ σ.discOne z :=
-  (contDiffAt_coneDisc σ.vertexOne_im_pos hz).restrict_scalars ℝ
+  (Geometry.Hyperbolic.contDiffAt_coneDisc σ.vertexOne_im_pos hz).restrict_scalars ℝ
 
 theorem contDiffAt_norm_discOne {z : ℂ} (hz : z ∈ σ.domOne) :
     ContDiffAt ℝ ∞ (fun u => ‖σ.discOne u‖) z :=
@@ -143,7 +131,7 @@ theorem discOne_refl_one (z : ℂ) : σ.discOne (σ.refl 1 z) = conj (σ.discOne
   σ.coneDisc_vertexOne_refl_one z
 
 theorem refl_one_im (z : ℂ) : (σ.refl 1 z).im = z.im := by
-  simp [refl]
+  simp [ConeShape.refl]
 
 theorem refl_one_mem_domOne {z : ℂ} (hz : z ∈ σ.domOne) : σ.refl 1 z ∈ σ.domOne := by
   refine ⟨by rw [refl_one_im]; exact hz.1, ?_⟩
@@ -185,29 +173,6 @@ section Cusp
 def bridgeZero (z : ℂ) : ℂ :=
   outerBridge σ.constK (3 / 2) z.im (cuspZeroHeight z) z.re (1 / z.im)
 
-theorem cuspZeroHeight_pos {z : ℂ} (hz : 0 < z.im) : 0 < cuspZeroHeight z := by
-  have : 0 < normSq z := normSq_pos.2 (fun h => by rw [h] at hz; simp at hz)
-  unfold cuspZeroHeight
-  positivity
-
-theorem cuspZeroHeight_sub_im {z : ℂ} (hz : 0 < z.im) :
-    cuspZeroHeight z - z.im = z.re ^ 2 * (1 / z.im) := by
-  unfold cuspZeroHeight
-  rw [normSq_apply]
-  field_simp
-  ring
-
-theorem contDiffAt_cuspZeroHeight {z : ℂ} (hz : 0 < z.im) :
-    ContDiffAt ℝ ∞ cuspZeroHeight z := by
-  have h1 : ContDiffAt ℝ ∞ (fun u : ℂ => normSq u) z := by
-    have : (fun u : ℂ => normSq u) = fun u => u.re * u.re + u.im * u.im := by
-      funext u
-      rw [normSq_apply]
-    rw [this]
-    exact ((reCLM.contDiff.contDiffAt.mul reCLM.contDiff.contDiffAt).add
-      (imCLM.contDiff.contDiffAt.mul imCLM.contDiff.contDiffAt))
-  exact h1.div imCLM.contDiff.contDiffAt hz.ne'
-
 theorem contDiffAt_bridgeZero {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ σ.bridgeZero z :=
   contDiffAt_outerBridge σ.constK_pos (Or.inl rfl) imCLM.contDiff.contDiffAt
     (contDiffAt_cuspZeroHeight hz) reCLM.contDiff.contDiffAt
@@ -216,9 +181,9 @@ theorem contDiffAt_bridgeZero {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ σ.
 
 theorem bridgeZero_refl_zero (z : ℂ) : σ.bridgeZero (σ.refl 0 z) = conj (σ.bridgeZero z) := by
   have e1 : cuspZeroHeight (σ.refl 0 z) = cuspZeroHeight z := by
-    simp [cuspZeroHeight, refl, normSq_apply]
-  have e2 : (σ.refl 0 z).im = z.im := by simp [refl]
-  have e3 : (σ.refl 0 z).re = -z.re := by simp [refl]
+    simp [cuspZeroHeight, ConeShape.refl, normSq_apply]
+  have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
+  have e3 : (σ.refl 0 z).re = -z.re := by simp [ConeShape.refl]
   rw [bridgeZero, bridgeZero, e1, e2, e3, outerBridge_neg]
 
 theorem norm_bridgeZero_sub {z : ℂ} (hz : 0 < z.im) :
@@ -322,7 +287,7 @@ theorem refl_two_eq_cusp (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
     have := congrArg Complex.im h
     simp at this
     linarith
-  simp only [refl, σ.cusp_centre hθ]
+  simp only [ConeShape.refl, σ.cusp_centre hθ]
   push_cast
   field_simp
   ring
@@ -370,6 +335,6 @@ theorem bridgeTwo_refl_two (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
 
 end Cusp
 
-end ConeShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

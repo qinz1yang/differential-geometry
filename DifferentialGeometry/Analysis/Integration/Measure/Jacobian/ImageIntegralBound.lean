@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Algebra.GroupWithZero.Indicator
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.Algebra.GroupWithZero.Indicator
+
+public section
 
 open MeasureTheory MeasureTheory.Measure Set Module
 open scoped ENNReal NNReal
@@ -46,11 +50,11 @@ private lemma image_simpleFunc_le (hf : Measurable f) {d : E → ℝ≥0∞}
   | @add φ₁ φ₂ _ h₁ h₂ =>
     have hL : ∫⁻ y in f '' s, (φ₁ + φ₂) y ∂μ
         = (∫⁻ y in f '' s, φ₁ y ∂μ) + ∫⁻ y in f '' s, φ₂ y ∂μ := by
-      simp only [SimpleFunc.coe_add, Pi.add_apply]
+      simp only [FunLike.coe_add, Pi.add_apply]
       exact lintegral_add_left φ₁.measurable _
     have hR : (∫⁻ x in s, φ₁ (f x) * d x ∂μ) + ∫⁻ x in s, φ₂ (f x) * d x ∂μ
         ≤ ∫⁻ x in s, (φ₁ + φ₂) (f x) * d x ∂μ := by
-      simp only [SimpleFunc.coe_add, Pi.add_apply, add_mul]
+      simp only [FunLike.coe_add, Pi.add_apply, add_mul]
       exact le_lintegral_add _ _
     calc ∫⁻ y in f '' s, (φ₁ + φ₂) y ∂μ
         = _ := hL

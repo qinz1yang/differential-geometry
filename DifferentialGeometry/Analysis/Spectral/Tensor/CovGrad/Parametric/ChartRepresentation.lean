@@ -1,44 +1,32 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.Kernel
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.CoefficientIntegral
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
-import Mathlib.Analysis.Calculus.ParametricIntegral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.CoefficientIntegral
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
+
+public section
 
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Interval
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (covGrad covGrad_toSection_apply
-  pathIntegralCoeffField pathIntegralFib pathIntegralCoeffField_toSection
-  pathIntegralCoeffField_toModel pathIntegralFib_toModel tensorCovDerivAt tensorCovDerivAt_def)
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (covGrad covGrad_toSection_apply tensorCovDerivAt tensorCovDerivAt_def)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric (pathIntegralCoeffField pathIntegralFib pathIntegralCoeffField_toSection pathIntegralCoeffField_toModel pathIntegralFib_toModel)
+open DifferentialGeometry.Geometry.TensorField
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-private local instance tensorRSModelNormedAddCommGroup_local (r s : ℕ) :
-    NormedAddCommGroup (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
-
-private local instance tensorRSModelNormedSpace_local (r s : ℕ) :
-    NormedSpace ℝ (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedSpace r s
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -128,10 +116,10 @@ theorem chartRepr_euclid_jointContDiffWithinAt
       (trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).baseSet =
         (chartAt H α).source := by
-    change ((trivializationAt (Tensor0SBundle.Tensor0SModel r ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace r I y) α).baseSet) ∩
-        ((trivializationAt (Tensor0SBundle.Tensor0SModel s ℝ E)
-          (fun y : M => Tensor0SBundle.Tensor0SSpace s I y) α).baseSet) =
+    change ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel r ℝ E)
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I y) α).baseSet) ∩
+        ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel s ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace s I y) α).baseSet) =
           (chartAt H α).source
     change (trivializationAt E (TangentSpace I) α).baseSet ∩
           (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
@@ -179,9 +167,8 @@ theorem chartRepr_euclid_jointContDiffWithinAt
   exact hself
 
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
 
 end

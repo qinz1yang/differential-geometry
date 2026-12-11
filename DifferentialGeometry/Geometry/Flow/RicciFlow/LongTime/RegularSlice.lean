@@ -1,36 +1,25 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.ClassifiedHistory
-import DifferentialGeometry.Geometry.Metric.CompactExistence
-import Mathlib.Order.Filter.AtTopBot.Finite
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Finite
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.ObservedHistory
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.SmoothReconstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.StandardCertificates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.ClassifiedHistory
+public import DifferentialGeometry.Topology.Connected.LevelComponentTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set Filter
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-structure RegularSlice {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (T : ObservationTower P g) where
-  time : ℝ
-  positive : 0 < time
-  regular : time ∉ T.eventTimes
-  preceding : (T.observe time positive.le).time
-    (Fin.last (T.observe time positive.le).eventCount) < time
-
 namespace RegularSlice
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {T : ObservationTower P g}
-
-abbrev history (s : RegularSlice T) : ObservedHistory := T.observe s.time s.positive.le
-
-abbrev stage (s : RegularSlice T) : OrientedThreeStage :=
-  s.history.stage (Fin.last s.history.eventCount)
-
-def metric (s : RegularSlice T) : s.stage.Metric :=
-  s.history.stageMetric (Fin.last s.history.eventCount) s.time
-
-def normalizedMetric (s : RegularSlice T) : s.stage.Metric :=
-  scaleMetric s.time⁻¹ (inv_pos.mpr s.positive) s.metric
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {T : ObservationTower P g}
 
 def curvatureOneMetric (s : RegularSlice T) : s.stage.Metric :=
   scaleMetric (4 * s.time)⁻¹ (inv_pos.mpr (mul_pos (by norm_num) s.positive)) s.metric
@@ -40,17 +29,17 @@ def initial (s : RegularSlice T) : InitialIdentification P g s.history :=
 
 end RegularSlice
 
-def hasArbitrarilyLateNonemptySlices {P : OrientedThreeStage.{u}} {g : P.Metric}
+def hasArbitrarilyLateNonemptySlices {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) : Prop :=
   ∀ B : ℝ, ∃ s : RegularSlice T, B < s.time ∧ Nonempty s.stage.Carrier
 
-theorem exists_regular_slice_after {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_regular_slice_after {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) (B : ℝ) :
     ∃ s : RegularSlice T, B < s.time := by
-  obtain ⟨t, ht, hBt, hreg, hpre, _⟩ := GC.Surgery.late_prefix_with_initial T B
+  obtain ⟨t, ht, hBt, hreg, hpre, _⟩ := DifferentialGeometry.RicciFlow.Surgery.late_prefix_with_initial T B
   exact ⟨⟨t, ht, hreg, hpre⟩, hBt⟩
 
-theorem empty_slice_or_arbitrarily_late {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem empty_slice_or_arbitrarily_late {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) :
     (∃ s : RegularSlice T, IsEmpty s.stage.Carrier) ∨
       hasArbitrarilyLateNonemptySlices T := by
@@ -64,7 +53,7 @@ theorem empty_slice_or_arbitrarily_late {P : OrientedThreeStage.{u}} {g : P.Metr
     obtain ⟨s, hs⟩ := exists_regular_slice_after T B
     exact ⟨s, hB s hs⟩
 
-theorem exists_common_late_slice {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_common_late_slice {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) (hlate : hasArbitrarilyLateNonemptySlices T)
     {ι : Type*} (indices : Finset ι) (q : ι → RegularSlice T → Prop)
     (eventually : ∀ i ∈ indices, ∃ B : ℝ, ∀ s : RegularSlice T,
@@ -90,17 +79,47 @@ theorem exists_common_late_slice {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem geometrizes_of_late_slice_supply
     (M : ConnectedClosedOrientedManifold.{u} 3)
-    {g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
-    (F : GC.Interface.RawSurgery
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+    {g : (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery
+      (ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
     (supply : ∃ B : ℝ, ∀ s : RegularSlice F.observation,
       B < s.time → Nonempty s.stage.Carrier →
-        GC.Endpoint.ComponentsGeometrize s.stage.toClosedOrientedManifold) :
-    GC.Endpoint.Geometrizes M := by
-  apply GC.Endpoint.geometrizes_of_raw_late M F
+        DifferentialGeometry.Topology.ThreeManifold.ComponentsGeometrize s.stage.toClosedOrientedManifold) :
+    DifferentialGeometry.Topology.ThreeManifold.Geometrizes M := by
+  apply DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.geometrizes_of_raw_late M F
   obtain ⟨B, hB⟩ := supply
   refine ⟨B, ?_⟩
   intro t ht hBt hreg hpre hne
   exact hB ⟨t, ht, hreg, hpre⟩ hBt hne
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime
+end
+
+section
+
+set_option autoImplicit false
+noncomputable section
+open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature
+open Set
+open DifferentialGeometry.RicciFlow.LongTime
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+universe u
+
+theorem slice_level_point {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+    (s : RegularSlice F.observation) (p : s.stage.Carrier) {ρ a b c : ℝ} (hρ : 0 < ρ)
+    {y₁ y₂ : s.stage.Carrier} (hy₁ : y₁ ∈ riemannianBallOf s.metric p ρ)
+    (hy₂ : y₂ ∈ riemannianBallOf s.metric p ρ)
+    (h₁ : metricScalarAt s.metric y₁ ≤ a) (h₂ : b ≤ metricScalarAt s.metric y₂) (hac : a ≤ c)
+    (hcb : c ≤ b) :
+    ∃ z ∈ riemannianBallOf s.metric p ρ, metricScalarAt s.metric z = c ∧
+      z ∈ connectedComponent p :=
+  DifferentialGeometry.Topology.exists_level_point_between s.metric p hρ hy₁ hy₂ h₁ h₂ hac hcb
+
+end DifferentialGeometry.RicciFlow.LongTime
+end
+end

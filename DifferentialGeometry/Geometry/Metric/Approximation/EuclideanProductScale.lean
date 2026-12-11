@@ -1,13 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
-import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
-import Mathlib.Analysis.Normed.Module.Basic
+module
 
-/-!
-Rescaling a normalized splitting in any real normed factor preserves its original full map.
-The Euclidean coordinate is multiplied by the scale after subtracting its value at the new
-centre, while the residual coordinate stays unchanged with its metric rescaled by the same factor.
--/
+public import Mathlib.Analysis.Normed.Module.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling
+public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -38,7 +36,10 @@ def normedProdRescale (c : ℝ) (hc : 0 < c) (u : E) :
   intro x y
   change @dist _ (MetricSpace.scaledProduct inferInstance mA c hc).toDist (e x) (e y) =
     c * dist x y
-  rw [MetricSpace.scaledProduct_dist, he, he, WithLp.prod_dist_eq_sqrt_sq_add_sq]
+  have hdist : dist x y = Real.sqrt (dist x.fst y.fst ^ 2 + dist x.snd y.snd ^ 2) := by
+    simpa [Real.sqrt_eq_rpow, Real.rpow_two] using
+      (WithLp.prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal) x y)
+  rw [MetricSpace.scaledProduct_dist, he, he, hdist]
   have hv : dist (c • (x.fst - u)) (c • (y.fst - u)) = c * dist x.fst y.fst := by
     rw [dist_eq_norm, ← smul_sub, sub_sub_sub_cancel_right, norm_smul,
       Real.norm_eq_abs, abs_of_pos hc, dist_eq_norm]
@@ -53,7 +54,7 @@ theorem normedProdRescale_apply (c : ℝ) (hc : 0 < c) (u : E) (x : WithLp 2 (E 
 
 end IsometryEquiv
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {E A X : Type*} [normE : NormedAddCommGroup E] [spaceE : NormedSpace ℝ E]
     [mA : MetricSpace A] [mX : MetricSpace X] {p : X} {q : A} {ε δ c : ℝ}
@@ -86,4 +87,4 @@ theorem recenterRescaleNormedProduct_apply
     (c • ((f.toFun x).fst + -(f.toFun a).fst), (f.toFun x).snd) = _
   rw [sub_eq_add_neg]
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

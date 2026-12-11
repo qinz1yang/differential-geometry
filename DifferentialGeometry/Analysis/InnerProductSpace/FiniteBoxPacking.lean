@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Lp.PiLp
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+public section
 
 set_option autoImplicit false
 
@@ -18,7 +22,7 @@ theorem card_le_of_bounded_separated_family {ι : Type*} [Fintype ι] {m : ℕ}
     (Fintype.card ι : ℝ) ≤ (1 + 4 * B * sqrt m / ε) ^ m := by
   classical
   have hmR : (0 : ℝ) < m := by exact_mod_cast hm
-  have hsqrt : 0 < sqrt (m : ℝ) := sqrt_pos.mpr hmR
+  have : 0 < sqrt (m : ℝ) := sqrt_pos.mpr hmR
   let h := ε / (2 * sqrt m)
   have hh : 0 < h := div_pos hε (by positivity)
   have hcoord (x : ι) (i : Fin m) : |f x i| ≤ B := by
@@ -35,9 +39,9 @@ theorem card_le_of_bounded_separated_family {ι : Type*} [Fintype ι] {m : ℕ}
     have hfloor : (⌊(f x i + B) / h⌋₊ : ℝ) = ⌊(f y i + B) / h⌋₊ := by
       exact_mod_cast congrArg Fin.val (congrFun heq i)
     have hxlo := (le_div_iff₀ hh).mp (Nat.floor_le (hnonneg x i))
-    have hylo := (le_div_iff₀ hh).mp (Nat.floor_le (hnonneg y i))
+    have := (le_div_iff₀ hh).mp (Nat.floor_le (hnonneg y i))
     have hxhi := (div_lt_iff₀ hh).mp (Nat.lt_floor_add_one ((f x i + B) / h))
-    have hyhi := (div_lt_iff₀ hh).mp (Nat.lt_floor_add_one ((f y i + B) / h))
+    have := (div_lt_iff₀ hh).mp (Nat.lt_floor_add_one ((f y i + B) / h))
     rw [hfloor] at hxlo hxhi
     exact abs_lt.mpr ⟨by nlinarith, by nlinarith⟩
   have hscale : (m : ℝ) * h ^ 2 = ε ^ 2 / 4 := by
@@ -57,7 +61,7 @@ theorem card_le_of_bounded_separated_family {ι : Type*} [Fintype ι] {m : ℕ}
         Finset.sum_le_sum (fun i (_ : i ∈ (Finset.univ : Finset (Fin m))) => hhcoord i)
     rw [hscale] at hsum
     have hsep' := hsep x y hxy
-    have hsq := (sq_le_sq₀ hε.le dist_nonneg).mpr hsep'
+    have := (sq_le_sq₀ hε.le dist_nonneg).mpr hsep'
     nlinarith [sq_pos_of_pos hε]
   have hcard : Fintype.card ι ≤ N ^ m := by
     simpa only [Fintype.card_fun, Fintype.card_fin] using Fintype.card_le_of_injective label hinj

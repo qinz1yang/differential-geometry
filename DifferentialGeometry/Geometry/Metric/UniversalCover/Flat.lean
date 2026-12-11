@@ -1,19 +1,23 @@
-import DifferentialGeometry.Geometry.Exponential.RadialFlat
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Exponential.RadialFlat
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
+
 open Bundle
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped Bundle Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -47,7 +51,7 @@ theorem hasEuclideanUniversalCover_of_riemannOp_eq_zero
     (g : SmoothRiemannianMetric I M)
     (hg : DifferentialGeometry.RiemannianMetricComplete (I := I) g)
     (hR : ∀ x (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x X Y Z = 0) :
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0) :
     HasEuclideanUniversalCover (I := I) (M := M) g := by
   let : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -77,7 +81,7 @@ theorem hasEuclideanUniversalCover_of_riemannOp_eq_zero
       (fun x : UniversalCover M => TangentSpace I x) :=
     ⟨gtilde.inner, gtilde.contMDiff.continuous, by intro x v w; rfl⟩
   let : IsRiemannianManifold I (UniversalCover M) :=
-    isRiemannianManifold (I := I) (M := M) gtilde
+    instIsRiemannianManifold I
   have hgtilde : DifferentialGeometry.RiemannianMetricComplete (I := I) gtilde :=
     liftedMetric_complete (I := I) (M := M) g hg
   let : CompleteSpace (UniversalCover M) := hgtilde.complete
@@ -85,19 +89,19 @@ theorem hasEuclideanUniversalCover_of_riemannOp_eq_zero
     intro x v
     exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) gtilde x v
   have hRtilde : ∀ x (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) gtilde) x X Y Z = 0 := by
+      riemannOp (leviCivitaConnection (I := I) gtilde) x X Y Z = 0 := by
     intro x X Y Z
     rw [riemannOp_lifted_natural (I := I) (M := M) g x X Y Z
-      (chartRiemannBasisIdentity_holds (I := I) gtilde x)
-      (chartRiemannBasisIdentity_holds (I := I) g (proj x))]
+      (chartRiemannBasisIdentity_LeviCivita (I := I) gtilde x)
+      (chartRiemannBasisIdentity_LeviCivita (I := I) g (proj x))]
     exact hR (proj x) X Y Z
   let p : UniversalCover M :=
     Classical.choice (inferInstance : Nonempty (UniversalCover M))
-  let F := Exponential.expMapIntrinsicDiffeomorphOfRiemannOpEqZero
+  let F := DifferentialGeometry.Geometry.Exponential.expMapIntrinsicDiffeomorphOfRiemannOpEqZero
     (I := I) gtilde hEnorm hRtilde p
   refine ⟨p, F, ?_⟩
   intro z a b
-  have hF := Exponential.expMapIntrinsic_diffeomorph_isometry_of_riemannOp_eq_zero
+  have hF := DifferentialGeometry.Geometry.Exponential.expMapIntrinsic_diffeomorph_isometry_of_riemannOp_eq_zero
     (I := I) gtilde hEnorm hRtilde p z a b
   change gtilde.inner (F z)
       (mfderiv (modelWithCornersSelf Real E) I F z a)
@@ -110,4 +114,4 @@ theorem hasEuclideanUniversalCover_of_riemannOp_eq_zero
         (show TangentSpace I p from (show E from b)) from rfl]
   simpa [F] using hF
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

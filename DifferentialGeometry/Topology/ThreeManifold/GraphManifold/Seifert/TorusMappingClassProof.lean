@@ -1,50 +1,66 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelativePush
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonAnnulus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
+module
 
-/-!
-# The mapping class group of the torus is linear
+import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonIsotopy
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelativePush
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveStraightening
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
+public import DifferentialGeometry.Analysis.Complex.Circle
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
 
-Chapter 6, packet K08, lane MC5 of the `TorusMappingClassLinear` programme (survey §5 MC5,
-review 12). The annulus push of MC2 (`exists_isotopic_annulus_push`) and the relative push of MC4
-(`exists_isotopic_beta_push`) discharge the two hypotheses of the curve-straightening chain, which
-gives the frozen stage (ii) and (i) statements and the kernel theorem
-`isotopic_refl_of_torusMatrix_eq_one` (a torus diffeomorphism with matrix `1` is isotopic to the
-identity); `torusMappingClassLinear_holds` follows from the reduction of MC0.
-
-Corollaries, each derived once from the theorem:
-- `exists_collar_concordance` (W2): the slice diffeomorphism `(x, s) ↦ (collarTwist s x, s)` of
-  `SF/LinearSeams.lean` built from the linear isotopy of `φ`.
-- `exists_solidTorus_extension` (EXT): for `ψ` with matrix `1` and an isotopy `F` from `ψ` to the
-  identity, `Θ (z, w) = (‖z‖ · u', w')` with `(u', w') = F (χ ‖z‖) (z / ‖z‖, w)`, where the cutoff
-  `χ` is `0` for `‖z‖ ≥ 1` and `1` for `‖z‖ ≤ 1/2`; it is the identity on `‖z‖ < 1/2` and the
-  radial extension of `ψ` on `‖z‖ ≥ 1`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open AnnulusStraightening
 
-theorem exists_isotopic_height_one_of_forall_ne (φ : TDiff) (h : torusMatrix φ = 1)
+theorem exists_isotopic_height_one_of_forall_ne (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     {s : Circle} (hs : ∀ z, heightOnCircle φ z ≠ s) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ ∀ z, heightOnCircle ψ z = 1 :=
   exists_isotopic_height_one_of_forall_ne_of_push exists_isotopic_annulus_push φ h hs
 
-theorem exists_isotopic_height_one (φ : TDiff) (h : torusMatrix φ = 1) :
+theorem exists_isotopic_height_one (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ ∀ z, heightOnCircle ψ z = 1 :=
   exists_isotopic_height_one_of_push exists_isotopic_annulus_push φ h
 
-theorem isotopic_refl_of_torusMatrix_eq_one (φ : TDiff) (h : torusMatrix φ = 1) :
+theorem isotopic_refl_of_torusMatrix_eq_one (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) :
     IsotopicDiffeomorph φ torusRefl :=
   isotopic_refl_of_torusMatrix_eq_one_of_push exists_isotopic_annulus_push
     exists_isotopic_beta_push φ h
@@ -82,13 +98,6 @@ def extMap (G : ℝ → TDiff) (x : ℂ × Circle) : ℂ × Circle :=
   (((‖x.1‖ : ℝ) : ℂ) * ((G (extCut ‖x.1‖) (unitOf x.1, x.2)).1 : ℂ),
     (G (extCut ‖x.1‖) (unitOf x.1, x.2)).2)
 
-theorem norm_real_mul_circle {r : ℝ} (hr : 0 ≤ r) (u : Circle) : ‖(r : ℂ) * (u : ℂ)‖ = r := by
-  rw [norm_mul, Complex.norm_real, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr]
-
-theorem unitOf_real_mul {r : ℝ} (hr : 0 < r) (u : Circle) : unitOf ((r : ℂ) * (u : ℂ)) = u := by
-  rw [← Complex.real_smul]
-  exact unitOf_smul hr u
-
 theorem extMap_of_lt {G : ℝ → TDiff} (hG1 : ∀ p, G 1 p = p) {x : ℂ × Circle}
     (hx : ‖x.1‖ < 1 / 2) : extMap G x = x := by
   simp only [extMap, extCut_of_le hx.le, hG1]
@@ -99,8 +108,11 @@ theorem extMap_of_lt {G : ℝ → TDiff} (hG1 : ∀ p, G 1 p = p) {x : ℂ × Ci
 
 theorem extMap_real_mul (G : ℝ → TDiff) {r : ℝ} (hr : 1 ≤ r) (u w : Circle) :
     extMap G ((r : ℂ) * (u : ℂ), w) = ((r : ℂ) * ((G 0 (u, w)).1 : ℂ), (G 0 (u, w)).2) := by
-  simp only [extMap, norm_real_mul_circle (by linarith : (0 : ℝ) ≤ r),
-    unitOf_real_mul (by linarith : (0 : ℝ) < r), extCut_of_ge hr]
+  have hcoe : unitOf ((r : ℂ) * (u : ℂ)) = u := by
+    rw [← Complex.real_smul]
+    exact unitOf_smul (by linarith : (0 : ℝ) < r) u
+  simp only [extMap, DifferentialGeometry.Analysis.norm_real_mul_circle (by linarith : (0 : ℝ) ≤ r),
+    hcoe, extCut_of_ge hr]
 
 theorem extMap_extMap {G H : ℝ → TDiff} (hG1 : ∀ p, G 1 p = p)
     (hHG : ∀ t p, H t (G t p) = p) (x : ℂ × Circle) : extMap H (extMap G x) = x := by
@@ -115,7 +127,10 @@ theorem extMap_extMap {G H : ℝ → TDiff} (hG1 : ∀ p, G 1 p = p)
     set q := G t (unitOf x.1, x.2) with hq
     have he : extMap G x = (((‖x.1‖ : ℝ) : ℂ) * (q.1 : ℂ), q.2) := rfl
     rw [he]
-    simp only [extMap, norm_real_mul_circle hpos.le, unitOf_real_mul hpos]
+    have hcoe : unitOf (((‖x.1‖ : ℝ) : ℂ) * (q.1 : ℂ)) = q.1 := by
+      rw [← Complex.real_smul]
+      exact unitOf_smul hpos q.1
+    simp only [extMap, DifferentialGeometry.Analysis.norm_real_mul_circle hpos.le, hcoe]
     change (((‖x.1‖ : ℝ) : ℂ) * ((H t (q.1, q.2)).1 : ℂ), (H t (q.1, q.2)).2) = x
     rw [show ((q.1, q.2) : Torus) = q from rfl, hq, hHG]
     refine Prod.ext ?_ rfl
@@ -161,7 +176,7 @@ theorem contMDiff_extMap {G : ℝ → TDiff}
       (contDiff_mul (𝕜 := ℝ) (𝔸 := ℂ)).contMDiff.contMDiffAt.comp x (hofn.prodMk_space hpc)
     exact hmul.prodMk (contMDiff_snd.contMDiffAt.comp x hp)
 
-theorem exists_solidTorus_extension (ψ : TDiff) (h : torusMatrix ψ = 1) :
+theorem exists_solidTorus_extension (ψ : TDiff) (h : DehnFilling.torusMatrix ψ = 1) :
     ∃ Θ : (ℂ × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯ (ℂ × Circle),
       ∀ (r : ℝ) (u w : Circle), 1 ≤ r →
         Θ ((r : ℂ) * (u : ℂ), w) = ((r : ℂ) * ((ψ (u, w)).1 : ℂ), (ψ (u, w)).2) := by
@@ -178,4 +193,4 @@ theorem exists_solidTorus_extension (ψ : TDiff) (h : torusMatrix ψ = 1) :
   change extMap F _ = _
   rw [extMap_real_mul F hr, h0]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

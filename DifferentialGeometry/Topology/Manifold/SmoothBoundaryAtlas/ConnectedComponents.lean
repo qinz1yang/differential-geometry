@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
-import DifferentialGeometry.Topology.Connected.RegularClosedComponents
+module
+
+public import DifferentialGeometry.Topology.Connected.RegularClosedComponents
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
+
+public section
 
 open Set
 open scoped Manifold ContDiff

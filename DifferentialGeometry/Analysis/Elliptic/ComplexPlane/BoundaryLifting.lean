@@ -1,26 +1,30 @@
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.Calculus.Deriv.Support
-import Mathlib.Topology.MetricSpace.Holder
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Tactic.Module
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.BumpFunction.Normed
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import Mathlib.Topology.MetricSpace.Holder
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Complex.ReImTopology
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Tactic.Module
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
+public import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
+public import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter Metric
@@ -318,7 +322,8 @@ theorem contDiffOn_quadraticBoundaryLifting
     {b : ℝ → F} (hb : LocallyIntegrable b volume) :
     ContDiffOn ℝ n (quadraticBoundaryLifting ρ b) {z : ℂ | 0 < z.im} := by
   have h := ((Complex.imCLM.contDiff.div_const 2).contDiffOn).smul
-    ((contDiffOn_integral_scaled_kernel hρ hc hb).mono (fun z hz => ne_of_gt hz))
+    ((contDiffOn_integral_scaled_kernel hρ hc hb).mono (t := {z : ℂ | 0 < z.im})
+      (fun z hz => ne_of_gt hz))
   exact h.congr (fun z hz => quadraticBoundaryLifting_of_im_pos ρ b hz)
 
 theorem continuous_quadraticBoundaryLifting
@@ -662,7 +667,7 @@ private theorem quadraticBoundaryLiftingHessian_real
     integral_sq_mul_deriv_deriv_compact_kernel hρ hc, neg_zero, zero_smul, smul_zero,
     ContinuousLinearMap.smulRight_zero, zero_add, add_zero, smul_smul, he]
 
-private theorem uniqueDiffOn_nonneg_im : UniqueDiffOn ℝ {z : ℂ | 0 ≤ z.im} := by
+theorem uniqueDiffOn_nonneg_im : UniqueDiffOn ℝ {z : ℂ | 0 ≤ z.im} := by
   apply uniqueDiffOn_convex (convex_halfSpace_im_ge 0)
   refine ⟨Complex.I, mem_interior_iff_mem_nhds.mpr ?_⟩
   have hH : {z : ℂ | 0 < z.im} ∈ 𝓝 Complex.I :=
@@ -877,18 +882,6 @@ private theorem contDiffOn_two_laplacian_trace_lifting
       laplacianWithin_quadraticBoundaryLifting_real η.contDiff_normed η.hasCompactSupport_normed hb s]
     rw [show (∫ q : ℝ, ρ q) = 1 from η.integral_normed, one_smul]
 
-theorem exists_contDiffOn_two_laplacian_trace_lifting
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
-    {b : ℝ → F} (hb : Continuous b) (hc : HasCompactSupport b) :
-    ∃ L : ℂ → F, HasCompactSupport L ∧
-      ContDiffOn ℝ 2 L {z : ℂ | 0 ≤ z.im} ∧
-      ContDiffOn ℝ ∞ L {z : ℂ | 0 < z.im} ∧
-      ∀ s : ℝ, L (s : ℂ) = 0 ∧
-        HasFDerivWithinAt L (0 : ℂ →L[ℝ] F) {z : ℂ | 0 ≤ z.im} (s : ℂ) ∧
-        InnerProductSpace.laplacianWithin L {z : ℂ | 0 ≤ z.im} (s : ℂ) = b s := by
-  exact ⟨_, contDiffOn_two_laplacian_trace_lifting hb hc
-    (⟨1, 2, by norm_num, by norm_num⟩ : ContDiffBump (0 : ℝ))⟩
-
 private theorem exists_holderWith_smul_comp_im_of_norm_le
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {a : ℝ → ℝ} (ha : ContDiff ℝ 1 a) (hc : HasCompactSupport a)
@@ -1068,5 +1061,22 @@ theorem exists_holderOnWith_laplacianWithin_lifting
   intro z hz w hw
   rw [heq hz, heq hw]
   exact hG z w
+
+theorem exists_contDiffOn_two_laplacian_trace_lifting
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    {b : ℝ → F} (hb : Continuous b) (hc : HasCompactSupport b) :
+    ∃ L : ℂ → F, HasCompactSupport L ∧
+      ContDiffOn ℝ 2 L {z : ℂ | 0 ≤ z.im} ∧
+      ContDiffOn ℝ ∞ L {z : ℂ | 0 < z.im} ∧
+      ∀ s : ℝ, L (s : ℂ) = 0 ∧
+        HasFDerivWithinAt L (0 : ℂ →L[ℝ] F) {z : ℂ | 0 ≤ z.im} (s : ℂ) ∧
+        InnerProductSpace.laplacianWithin L {z : ℂ | 0 ≤ z.im} (s : ℂ) = b s := by
+  obtain ⟨B, hB⟩ := hc.exists_bound_of_continuous hb
+  let Bn : ℝ≥0 := ⟨max B 0, le_max_right _ _⟩
+  have hBn : ∀ x, ‖b x‖ ≤ Bn := fun x => (hB x).trans (le_max_left _ _)
+  have hH : HolderWith (2 * Bn) 0 b := Schauder.holderWith_zero_of_norm_le hBn
+  obtain ⟨L, hL, hC2, hCinf, hjet, -⟩ :=
+    exists_holderOnWith_laplacianWithin_lifting hb hc hH (by norm_num)
+  exact ⟨L, hL, hC2, hCinf, hjet⟩
 
 end DifferentialGeometry.Analysis

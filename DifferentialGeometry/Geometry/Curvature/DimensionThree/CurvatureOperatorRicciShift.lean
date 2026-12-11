@@ -1,23 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+module
 
-/-!
-# Shifted sectional, curvature-operator and Ricci-upper bounds in dimension three
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciLowerBound
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-At a point of a Riemannian 3-manifold, for every real `K` the following are equivalent:
-* `sec ≥ -K` (`SectionalBoundedBelowAt g x (-K)`);
-* the curvature operator is bounded below by `-K` (`curvatureOperatorLowerBoundAt g x Rm K`);
-* `Ric ≤ (R / 2 + K) g`, i.e. `(R / 2) g - Ric + K g ≥ 0`.
-
-There is no factor `2`: a decomposable 2-form evaluates the curvature operator to
-`Rm(v, w, w, v)` and the identity to the Gram area (`curvatureOperatorLowerBoundAt` at `n = 1`).
-The proof uses a Ricci eigenframe, in which the curvature-operator matrix is
-`diag(R/2 - r₃, R/2 - r₂, R/2 - r₁)`. The case `K = 0` is
-`algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3`.
-
-We also record `Ric(v, v) ≤ 3 |Rm| g(v, v)`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -25,10 +14,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set _root_.Bundle _root_.Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
-open scoped Manifold ContDiff BigOperators
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Comparison
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -46,7 +35,7 @@ private theorem metric_traceData
       (metricRm04At g x) B := by
   have hLower :=
     rm04LowersRm13At_of_realizes
-      g (leviCivitaConnectionOfMetric g)
+      g (leviCivitaConnection g)
       (metricRm13 g) (metricRm04 g)
       (metricCurvatureSections g).rm13Realizes
       (metricCurvatureSections g).rm04Realizes x
@@ -74,8 +63,6 @@ private theorem metric_traceData
   simpa only [metricRicci_apply, metricRm04_apply] using
     traceDataOfFirst hB hcurv hRicFirst hScalar
 
-/-- In an orthonormal Ricci eigenframe `Ric = diag(r₁, r₂, r₃)` the curvature-operator matrix
-(bivector basis `e₀∧e₁, e₀∧e₂, e₁∧e₂`) is `diag(R/2 - r₃, R/2 - r₂, R/2 - r₁)`. -/
 theorem curvatureOperatorMatrixAt_eq_diagonal_of_ricciDiag
     (g : SmoothRiemannianMetric I M) (x : M)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace I x))
@@ -103,13 +90,13 @@ theorem curvatureOperatorMatrixAt_eq_diagonal_of_ricciDiag
   ext i j
   change metricRm04At g x
     (vec4 (I := I)
-      (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2)
-      (B (bivectorIndex3 j).2) (B (bivectorIndex3 j).1)) = _
+      (B (Analysis.LinearAlgebra.bivectorIndex3 i).1) (B (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+      (B (Analysis.LinearAlgebra.bivectorIndex3 j).2) (B (Analysis.LinearAlgebra.bivectorIndex3 j).1)) = _
   rw [← rm04CompAt_apply,
     rm04Comp_displayedRiemannFromRicci3D_at htrace]
   simp only [hneg]
   fin_cases i <;> fin_cases j <;>
-    norm_num [bivectorIndex3, Matrix.diagonal, ricciDiag3, delta3, hR,
+    norm_num [Analysis.LinearAlgebra.bivectorIndex3, Matrix.diagonal, ricciDiag3, delta3, hR,
       Matrix.cons_val_two,
       show (0 : Fin 3) ≠ 1 by decide, show (0 : Fin 3) ≠ 2 by decide,
       show (1 : Fin 3) ≠ 0 by decide, show (1 : Fin 3) ≠ 2 by decide,
@@ -127,6 +114,20 @@ private theorem exists_ricciEigenframe
     fun v w => metricRicciAt_symm g x v w
   obtain ⟨B, r1, r2, r3, hB, hdiag⟩ := ricciEigen3 g (metricRicciAt g x) hdim hsymm
   exact ⟨B, r1, r2, r3, hB, fun i j => by simpa only [ricciCompAt_apply] using hdiag.2 i j⟩
+
+private theorem exists_ordered_ricciEigenframe
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (hdim : Module.finrank ℝ (TangentSpace I x) = 3) :
+    ∃ (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (r1 r2 r3 : ℝ),
+      OrthonormalBasisAt g x B ∧ r2 ≤ r1 ∧ r3 ≤ r2 ∧
+        ∀ i j : Fin 3,
+          metricRicciAt g x (vec2 (I := I) (B i) (B j)) = ricciDiag3 r1 r2 r3 i j := by
+  have hsymm : RicciSymAt (I := I) (metricRicciAt g x) :=
+    fun v w => metricRicciAt_symm g x v w
+  obtain ⟨B, r1, r2, r3, hB, h21, h32, hdiag⟩ :=
+    ricciEigen3_ordered g (metricRicciAt g x) hdim hsymm
+  exact ⟨B, r1, r2, r3, hB, h21, h32,
+    fun i j => by simpa only [ricciCompAt_apply] using hdiag.2 i j⟩
 
 omit [T2Space M] in
 private theorem quad_expansion
@@ -148,26 +149,11 @@ private theorem quad_expansion
   · have hon : ∀ i j : Fin 3, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0 :=
       fun i j => hB i j
     have hv : v = ∑ i : Fin 3, B.repr v i • B i := (B.sum_repr v).symm
-    have h := DifferentialGeometry.Geometry.Riemannian.inner_sum_orthonormal g x B hon
+    have h := DifferentialGeometry.Geometry.Metric.Coordinates.inner_sum_orthonormal g x B hon
       (fun i => B.repr v i)
     rw [← hv, Fin.sum_univ_three] at h
     exact h
 
-/-- A curvature-operator lower bound `-K` gives `sec ≥ -K` (decomposable 2-forms, `n = 1`). -/
-theorem sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt
-    {g : SmoothRiemannianMetric I M} {x : M} {K : ℝ}
-    (hK : curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x) K) :
-    SectionalBoundedBelowAt g x (-K) := by
-  intro v w
-  have hh := hK 1 (fun _ => 1) (fun _ => v) (fun _ => w)
-  simp only [algebraicCurvatureOperatorQuadraticEval, algebraicCurvatureIdentityQuadraticEval,
-    Fin.sum_univ_one, one_mul] at hh
-  change 0 ≤ metricRm04StandardAt g x v w w v +
-    K * (g.inner x v v * g.inner x w w - g.inner x v w * g.inner x w v) at hh
-  rw [g.symm x w v] at hh
-  nlinarith [hh]
-
-/-- `sec ≥ -K` gives `Ric ≤ (R / 2 + K) g` in dimension three. -/
 theorem metricRicciAt_le_of_sectionalBoundedBelowAt
     {g : SmoothRiemannianMetric I M} {x : M}
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {K : ℝ}
@@ -177,15 +163,15 @@ theorem metricRicciAt_le_of_sectionalBoundedBelowAt
   have hmat := curvatureOperatorMatrixAt_eq_diagonal_of_ricciDiag g x B hB r1 r2 r3 hdiag
   have hplane (i : Fin 3) :
       -K ≤ curvatureOperatorMatrixAt x B (metricAlgebraicCurvatureTensorAt g x) i i := by
-    have hs := hsec (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2)
-    have hne : (bivectorIndex3 i).1 ≠ (bivectorIndex3 i).2 := by
+    have hs := hsec (B (Analysis.LinearAlgebra.bivectorIndex3 i).1) (B (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+    have hne : (Analysis.LinearAlgebra.bivectorIndex3 i).1 ≠ (Analysis.LinearAlgebra.bivectorIndex3 i).2 := by
       fin_cases i <;> decide
-    have h1 : g.inner x (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).1) = 1 := by
-      simpa [delta3] using hB (bivectorIndex3 i).1 (bivectorIndex3 i).1
-    have h2 : g.inner x (B (bivectorIndex3 i).2) (B (bivectorIndex3 i).2) = 1 := by
-      simpa [delta3] using hB (bivectorIndex3 i).2 (bivectorIndex3 i).2
-    have h12 : g.inner x (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2) = 0 := by
-      simpa [delta3, hne] using hB (bivectorIndex3 i).1 (bivectorIndex3 i).2
+    have h1 : g.inner x (B (Analysis.LinearAlgebra.bivectorIndex3 i).1) (B (Analysis.LinearAlgebra.bivectorIndex3 i).1) = 1 := by
+      simpa [delta3] using hB (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).1
+    have h2 : g.inner x (B (Analysis.LinearAlgebra.bivectorIndex3 i).2) (B (Analysis.LinearAlgebra.bivectorIndex3 i).2) = 1 := by
+      simpa [delta3] using hB (Analysis.LinearAlgebra.bivectorIndex3 i).2 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+    have h12 : g.inner x (B (Analysis.LinearAlgebra.bivectorIndex3 i).1) (B (Analysis.LinearAlgebra.bivectorIndex3 i).2) = 0 := by
+      simpa [delta3, hne] using hB (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
     rw [h1, h2, h12] at hs
     simp only [curvatureOperatorMatrixAt, metricAlgebraicCurvatureTensorAt_coe,
       tensor04StandardAt_apply]
@@ -205,7 +191,6 @@ theorem metricRicciAt_le_of_sectionalBoundedBelowAt
     mul_nonneg (sq_nonneg (B.repr v 2)) (by linarith : (0 : ℝ) ≤
       metricScalarAt g x / 2 + K - r3)]
 
-/-- `Ric ≤ (R / 2 + K) g` gives a curvature-operator lower bound `-K` in dimension three. -/
 theorem curvatureOperatorLowerBoundAt_of_metricRicciAt_le
     {g : SmoothRiemannianMetric I M} {x : M}
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {K : ℝ}
@@ -226,8 +211,8 @@ theorem curvatureOperatorLowerBoundAt_of_metricRicciAt_le
   intro n c v w
   let a : Fin 3 → ℝ := fun i =>
     ∑ k : Fin n, c k *
-      (B.repr (v k) (bivectorIndex3 i).1 * B.repr (w k) (bivectorIndex3 i).2 -
-        B.repr (v k) (bivectorIndex3 i).2 * B.repr (w k) (bivectorIndex3 i).1)
+      (B.repr (v k) (Analysis.LinearAlgebra.bivectorIndex3 i).1 * B.repr (w k) (Analysis.LinearAlgebra.bivectorIndex3 i).2 -
+        B.repr (v k) (Analysis.LinearAlgebra.bivectorIndex3 i).2 * B.repr (w k) (Analysis.LinearAlgebra.bivectorIndex3 i).1)
   have hid :
       algebraicCurvatureIdentityQuadraticEval g c v w = ∑ i : Fin 3, a i ^ 2 :=
     algebraicCurvatureIdentityQuadraticEval_eq_bivectorNormSq g x c v w B hB
@@ -246,7 +231,6 @@ theorem curvatureOperatorLowerBoundAt_of_metricRicciAt_le
     mul_nonneg (sq_nonneg (a 2)) (by linarith : (0 : ℝ) ≤
       metricScalarAt g x / 2 - r1 + K)]
 
-/-- In dimension three, `sec ≥ -K` iff `Ric ≤ (R / 2 + K) g`, for every real `K`. -/
 theorem sectionalBoundedBelowAt_iff_metricRicciAt_le
     {g : SmoothRiemannianMetric I M} {x : M}
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {K : ℝ} :
@@ -254,10 +238,81 @@ theorem sectionalBoundedBelowAt_iff_metricRicciAt_le
       ∀ v : TangentSpace I x,
         metricRicciAt g x (vec2 (I := I) v v) ≤ (metricScalarAt g x / 2 + K) * g.inner x v v :=
   ⟨fun hsec v => metricRicciAt_le_of_sectionalBoundedBelowAt hdim hsec v,
-    fun hRic => sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt
+    fun hRic => sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt g x
       (curvatureOperatorLowerBoundAt_of_metricRicciAt_le hdim hRic)⟩
 
-/-- In dimension three, `sec ≥ -K` iff the curvature operator is bounded below by `-K`. -/
+theorem _root_.DifferentialGeometry.Geometry.Curvature.leastCurvatureOperatorEigenvalue_eq_least_shiftedRicci
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (hdim : Module.finrank ℝ (TangentSpace I x) = 3) :
+    leastCurvatureOperatorEigenvalueAt g x (metricAlgebraicCurvatureTensorAt g x) =
+      sInf (Set.range fun v : {v : TangentSpace I x // v ≠ 0} =>
+        ((metricScalarAt g x / 2) * g.inner x v.1 v.1 -
+          metricRicciAt g x (vec2 (I := I) v.1 v.1)) / g.inner x v.1 v.1) := by
+  classical
+  obtain ⟨B, r1, r2, r3, hB, h21, h32, hdiag⟩ :=
+    exists_ordered_ricciEigenframe g x hdim
+  let f : {v : TangentSpace I x // v ≠ 0} → ℝ := fun v =>
+    ((metricScalarAt g x / 2) * g.inner x v.1 v.1 -
+      metricRicciAt g x (vec2 (I := I) v.1 v.1)) / g.inner x v.1 v.1
+  have hB0 : B 0 ≠ 0 := B.ne_zero 0
+  have hg0 : g.inner x (B 0) (B 0) = 1 := by
+    simpa [delta3] using hB 0 0
+  have hRic0 : metricRicciAt g x (vec2 (I := I) (B 0) (B 0)) = r1 := by
+    simpa [ricciDiag3] using hdiag 0 0
+  have hf0 : f ⟨B 0, hB0⟩ = metricScalarAt g x / 2 - r1 := by
+    simp only [f, hRic0, hg0, mul_one, div_one]
+  have hRicLe (v : TangentSpace I x) :
+      metricRicciAt g x (vec2 (I := I) v v) ≤ r1 * g.inner x v v := by
+    obtain ⟨hRic, hg⟩ := quad_expansion g x B hB r1 r2 r3 hdiag v
+    rw [hRic, hg]
+    nlinarith [mul_nonneg (sq_nonneg (B.repr v 1)) (sub_nonneg.mpr h21),
+      mul_nonneg (sq_nonneg (B.repr v 2)) (sub_nonneg.mpr (h32.trans h21))]
+  have hpoint (v : {v : TangentSpace I x // v ≠ 0}) :
+      metricScalarAt g x / 2 - r1 ≤ f v := by
+    dsimp [f]
+    rw [le_div_iff₀ (g.pos x v.1 v.property)]
+    nlinarith [hRicLe v.1]
+  have hnonempty : (Set.range f).Nonempty :=
+    ⟨f ⟨B 0, hB0⟩, Set.mem_range_self _⟩
+  have hbdd : BddBelow (Set.range f) :=
+    ⟨metricScalarAt g x / 2 - r1, by
+      rintro y ⟨v, rfl⟩
+      exact hpoint v⟩
+  have hinf : sInf (Set.range f) = metricScalarAt g x / 2 - r1 := by
+    apply le_antisymm
+    · calc
+        sInf (Set.range f) ≤ f ⟨B 0, hB0⟩ :=
+          csInf_le hbdd (Set.mem_range_self _)
+        _ = metricScalarAt g x / 2 - r1 := hf0
+    · exact le_csInf hnonempty (by
+        rintro y ⟨v, rfl⟩
+        exact hpoint v)
+  have hboundiff (K : ℝ) :
+      curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x) K ↔
+        -(metricScalarAt g x / 2 - r1) ≤ K := by
+    constructor
+    · intro hK
+      have hsec := sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt g x hK
+      have hRicB := metricRicciAt_le_of_sectionalBoundedBelowAt hdim hsec (B 0)
+      have hRic0' : metricRicciAt g x (vec2 (I := I) (B 0) (B 0)) = r1 := by
+        simpa [ricciDiag3] using hdiag 0 0
+      rw [hRic0', hg0, mul_one] at hRicB
+      linarith
+    · intro hK
+      apply curvatureOperatorLowerBoundAt_of_metricRicciAt_le hdim
+      intro v
+      have hcoeff : r1 ≤ metricScalarAt g x / 2 + K := by linarith
+      exact (hRicLe v).trans
+        (mul_le_mul_of_nonneg_right hcoeff (metric_inner_self_nonneg g x v))
+  have hset :
+      {K : ℝ | curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x) K} =
+        Set.Ici (-(metricScalarAt g x / 2 - r1)) := by
+    ext K
+    simpa only [Set.mem_ofPred_eq, Set.mem_Ici] using hboundiff K
+  unfold leastCurvatureOperatorEigenvalueAt
+  rw [hset, csInf_Ici, hinf]
+  ring
+
 theorem sectionalBoundedBelowAt_iff_curvatureOperatorLowerBoundAt
     {g : SmoothRiemannianMetric I M} {x : M}
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {K : ℝ} :
@@ -265,18 +320,17 @@ theorem sectionalBoundedBelowAt_iff_curvatureOperatorLowerBoundAt
       curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x) K :=
   ⟨fun hsec => curvatureOperatorLowerBoundAt_of_metricRicciAt_le hdim
       (fun v => metricRicciAt_le_of_sectionalBoundedBelowAt hdim hsec v),
-    sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt⟩
+    sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt g x⟩
 
-/-- `Ric(v, v) ≤ 3 |Rm| g(v, v)` in dimension three. -/
 theorem metricRicciAt_le_three_mul_of_rm_bound
     {g : SmoothRiemannianMetric I M} {x : M}
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {B : ℝ}
-    (hRm : Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤ B) (v : TangentSpace I x) :
+    (hRm : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x 4 (metricRm04 g x)) ≤ B) (v : TangentSpace I x) :
     metricRicciAt g x (vec2 (I := I) v v) ≤ 3 * B * g.inner x v v := by
   obtain ⟨F, r1, r2, r3, hF, hdiag⟩ := exists_ricciEigenframe g x hdim
   have hON : ∀ i j : Fin 3, g.inner x (F i) (F j) = if i = j then (1 : ℝ) else 0 :=
     fun i j => hF i j
-  have hRmAt : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ B := by
+  have hRmAt : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x 4 (metricRm04At g x)) ≤ B := by
     simpa only [metricRm04_apply] using hRm
   have hr (i : Fin 3) : ricciDiag3 r1 r2 r3 i i ≤ 3 * B := by
     have h := metricRicciComp_le g F hON i i

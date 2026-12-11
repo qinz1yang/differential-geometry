@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Order.Directed
+module
 
-open Set Manifold Bundle
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+
+public section
+
+open Set Bundle
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature (riemannOp riemannOp_metric_skew)
-open DifferentialGeometry.Geometry.Connection (LeviCivita)
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection (leviCivitaConnection)
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -28,53 +32,53 @@ theorem inner_curveVelocity_eq_add_mul_of_isJacobiAt
         TangentBundle I M)) t)
     (hJac : ∀ t ∈ interior s, IsJacobiAt (I := I) g γ J t)
     {a t : ℝ} (ha : a ∈ s) (ht : t ∈ s) :
-    g.inner (γ t) (J t) (curveVelocity (I := I) γ t) =
-      g.inner (γ a) (J a) (curveVelocity (I := I) γ a) +
+    g.inner (γ t) (J t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) =
+      g.inner (γ a) (J a) (Connection.ParallelTransport.curveVelocity (I := I) γ a) +
         (t - a) * g.inner (γ a) (covDerivAlong (I := I) g γ J a)
-          (curveVelocity (I := I) γ a) := by
-  let f : ℝ → ℝ := fun r => g.inner (γ r) (J r) (curveVelocity (I := I) γ r)
+          (Connection.ParallelTransport.curveVelocity (I := I) γ a) := by
+  let f : ℝ → ℝ := fun r => g.inner (γ r) (J r) (Connection.ParallelTransport.curveVelocity (I := I) γ r)
   let q : ℝ → ℝ := fun r => g.inner (γ r) (covDerivAlong (I := I) g γ J r)
-    (curveVelocity (I := I) γ r)
+    (Connection.ParallelTransport.curveVelocity (I := I) γ r)
   have hveldiff r (hr : r ∈ s) : DifferentiableAt ℝ
-      (chartRepAt (I := I) γ (curveVelocity (I := I) γ) r) r :=
-    differentiableAt_chartRepAt_curveVelocity (hγ r hr)
+      (chartRepAt (I := I) γ (Connection.ParallelTransport.curveVelocity (I := I) γ) r) r :=
+    Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_curveVelocity (hγ r hr)
   have hJdiff r (hr : r ∈ s) :=
-    (mdifferentiableAt_tangentField_iff.mp (hJ r hr)).2
+    (Connection.ParallelTransport.Derivative.mdifferentiableAt_tangentField_iff.mp (hJ r hr)).2
   have hDJdiff r (hr : r ∈ s) :=
-    (mdifferentiableAt_tangentField_iff.mp (hDJ r hr)).2
+    (Connection.ParallelTransport.Derivative.mdifferentiableAt_tangentField_iff.mp (hDJ r hr)).2
   have hvelpar r (hr : r ∈ interior s) :
-      covDerivAlong (I := I) g γ (curveVelocity (I := I) γ) r = 0 :=
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ r
+      covDerivAlong (I := I) g γ (Connection.ParallelTransport.curveVelocity (I := I) γ) r = 0 :=
+    Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ r
       (hγ r (interior_subset hr)) (hgeo.hasGeodesicEquationAt hr)
   have hcurvzero r :
       g.inner (γ r)
-        (riemannOp (LeviCivita (I := I) g) (γ r) (J r)
-          (curveVelocity (I := I) γ r) (curveVelocity (I := I) γ r))
-        (curveVelocity (I := I) γ r) = 0 := by
+        (riemannOp (leviCivitaConnection (I := I) g) (γ r) (J r)
+          (Connection.ParallelTransport.curveVelocity (I := I) γ r) (Connection.ParallelTransport.curveVelocity (I := I) γ r))
+        (Connection.ParallelTransport.curveVelocity (I := I) γ r) = 0 := by
     have h := riemannOp_metric_skew (I := I) g (γ r) (J r)
-      (curveVelocity (I := I) γ r) (curveVelocity (I := I) γ r)
-      (curveVelocity (I := I) γ r)
-    rw [g.symm (γ r) (curveVelocity (I := I) γ r)] at h
+      (Connection.ParallelTransport.curveVelocity (I := I) γ r) (Connection.ParallelTransport.curveVelocity (I := I) γ r)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ r)
+    rw [g.symm (γ r) (Connection.ParallelTransport.curveVelocity (I := I) γ r)] at h
     linarith
   have hfcont : ContinuousOn f s := by
     intro r hr
     exact (inner_deriv_at (I := I) (n := 2) (by norm_num) g γ J
-      (curveVelocity (I := I) γ) r (hγ r hr) (hJdiff r hr)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ) r (hγ r hr) (hJdiff r hr)
       (hveldiff r hr)).continuousAt.continuousWithinAt
   have hqcont : ContinuousOn q s := by
     intro r hr
     exact (inner_deriv_at (I := I) (n := 2) (by norm_num) g γ
-      (fun r => covDerivAlong (I := I) g γ J r) (curveVelocity (I := I) γ)
+      (fun r => covDerivAlong (I := I) g γ J r) (Connection.ParallelTransport.curveVelocity (I := I) γ)
       r (hγ r hr) (hDJdiff r hr) (hveldiff r hr)).continuousAt.continuousWithinAt
   have hfderiv r (hr : r ∈ interior s) : HasDerivAt f (q r) r := by
     have h := inner_deriv_at (I := I) (n := 2) (by norm_num) g γ J
-      (curveVelocity (I := I) γ) r (hγ r (interior_subset hr))
+      (Connection.ParallelTransport.curveVelocity (I := I) γ) r (hγ r (interior_subset hr))
       (hJdiff r (interior_subset hr)) (hveldiff r (interior_subset hr))
     rw [hvelpar r hr] at h
     simpa only [f, q, map_zero, add_zero] using h
   have hqderiv r (hr : r ∈ interior s) : HasDerivAt q 0 r := by
     have h := inner_deriv_at (I := I) (n := 2) (by norm_num) g γ
-      (fun r => covDerivAlong (I := I) g γ J r) (curveVelocity (I := I) γ)
+      (fun r => covDerivAlong (I := I) g γ J r) (Connection.ParallelTransport.curveVelocity (I := I) γ)
       r (hγ r (interior_subset hr)) (hDJdiff r (interior_subset hr))
       (hveldiff r (interior_subset hr))
     rw [hvelpar r hr, jacobi_d2_eq g γ J (hJac r hr)] at h
@@ -116,16 +120,16 @@ theorem inner_covDerivAlong_curveVelocity_eq_of_isJacobiAt
         TangentBundle I M)) t)
     (hJac : ∀ t ∈ interior s, IsJacobiAt (I := I) g γ J t)
     {a t : ℝ} (ha : a ∈ s) (ht : t ∈ s) :
-    g.inner (γ t) (covDerivAlong (I := I) g γ J t) (curveVelocity (I := I) γ t) =
-      g.inner (γ a) (covDerivAlong (I := I) g γ J a) (curveVelocity (I := I) γ a) := by
+    g.inner (γ t) (covDerivAlong (I := I) g γ J t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) =
+      g.inner (γ a) (covDerivAlong (I := I) g γ J a) (Connection.ParallelTransport.curveVelocity (I := I) γ a) := by
   by_cases hta : t = a
   · subst t
     rfl
   have h₁ := inner_curveVelocity_eq_add_mul_of_isJacobiAt g γ J hs hγ hgeo hJ hDJ hJac ha ht
   have h₂ := inner_curveVelocity_eq_add_mul_of_isJacobiAt g γ J hs hγ hgeo hJ hDJ hJac ht ha
   have hmul : (t - a) *
-      (g.inner (γ t) (covDerivAlong (I := I) g γ J t) (curveVelocity (I := I) γ t) -
-        g.inner (γ a) (covDerivAlong (I := I) g γ J a) (curveVelocity (I := I) γ a)) = 0 := by
+      (g.inner (γ t) (covDerivAlong (I := I) g γ J t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) -
+        g.inner (γ a) (covDerivAlong (I := I) g γ J a) (Connection.ParallelTransport.curveVelocity (I := I) γ a)) = 0 := by
     nlinarith
   exact sub_eq_zero.mp ((mul_eq_zero.mp hmul).resolve_left (sub_ne_zero.mpr hta))
 
@@ -141,13 +145,13 @@ theorem inner_covDerivAlong_curveVelocity_eq_zero_of_isJacobiAt
         TangentBundle I M)) t)
     (hJac : ∀ t ∈ interior s, IsJacobiAt (I := I) g γ J t)
     {a b t : ℝ} (ha : a ∈ s) (hb : b ∈ s) (ht : t ∈ s) (hab : a ≠ b)
-    (hinner : g.inner (γ a) (J a) (curveVelocity (I := I) γ a) =
-      g.inner (γ b) (J b) (curveVelocity (I := I) γ b)) :
-    g.inner (γ t) (covDerivAlong (I := I) g γ J t) (curveVelocity (I := I) γ t) = 0 := by
+    (hinner : g.inner (γ a) (J a) (Connection.ParallelTransport.curveVelocity (I := I) γ a) =
+      g.inner (γ b) (J b) (Connection.ParallelTransport.curveVelocity (I := I) γ b)) :
+    g.inner (γ t) (covDerivAlong (I := I) g γ J t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0 := by
   have h₁ := inner_curveVelocity_eq_add_mul_of_isJacobiAt g γ J hs hγ hgeo hJ hDJ hJac ht ha
   have h₂ := inner_curveVelocity_eq_add_mul_of_isJacobiAt g γ J hs hγ hgeo hJ hDJ hJac ht hb
   have hmul : (a - b) * g.inner (γ t) (covDerivAlong (I := I) g γ J t)
-      (curveVelocity (I := I) γ t) = 0 := by
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0 := by
     nlinarith
   exact (mul_eq_zero.mp hmul).resolve_left (sub_ne_zero.mpr hab)
 
@@ -163,9 +167,9 @@ theorem inner_curveVelocity_eq_zero_of_isJacobiAt
         TangentBundle I M)) t)
     (hJac : ∀ t ∈ interior s, IsJacobiAt (I := I) g γ J t)
     {a b t : ℝ} (ha : a ∈ s) (hb : b ∈ s) (ht : t ∈ s) (hab : a ≠ b)
-    (ha0 : g.inner (γ a) (J a) (curveVelocity (I := I) γ a) = 0)
-    (hb0 : g.inner (γ b) (J b) (curveVelocity (I := I) γ b) = 0) :
-    g.inner (γ t) (J t) (curveVelocity (I := I) γ t) = 0 := by
+    (ha0 : g.inner (γ a) (J a) (Connection.ParallelTransport.curveVelocity (I := I) γ a) = 0)
+    (hb0 : g.inner (γ b) (J b) (Connection.ParallelTransport.curveVelocity (I := I) γ b) = 0) :
+    g.inner (γ t) (J t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0 := by
   have hq := inner_covDerivAlong_curveVelocity_eq_zero_of_isJacobiAt g γ J hs
     hγ hgeo hJ hDJ hJac ha hb ha hab (ha0.trans hb0.symm)
   have hf := inner_curveVelocity_eq_add_mul_of_isJacobiAt g γ J hs hγ hgeo hJ hDJ hJac ha ht
@@ -185,17 +189,17 @@ theorem jacobi_perp_of_ends
         (fun s => covDerivAlong (I := I) g γ J s) t) t)
     (hJacobian : IsJacobiAlong (I := I) g γ J)
     (hJ0 : J 0 = 0) (hJc : J c = 0) :
-    ∀ t, g.inner (γ t) (J t) (curveVelocity (I := I) γ t) = 0 := by
+    ∀ t, g.inner (γ t) (J t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0 := by
   intro t
   exact inner_curveVelocity_eq_zero_of_isJacobiAt g γ J convex_univ
     (fun r _ => (hγ.contMDiffAt (x := r)).of_le (WithTop.coe_le_coe.2 le_top))
     (hgeo.isGeodesicOn _)
-    (fun r _ => mdifferentiableAt_tangentField_iff.mpr
+    (fun r _ => Connection.ParallelTransport.Derivative.mdifferentiableAt_tangentField_iff.mpr
       ⟨(hγ.mdifferentiable (by simp)) r, hJdiff r⟩)
-    (fun r _ => mdifferentiableAt_tangentField_iff.mpr
+    (fun r _ => Connection.ParallelTransport.Derivative.mdifferentiableAt_tangentField_iff.mpr
       ⟨(hγ.mdifferentiable (by simp)) r, hDJdiff r⟩)
     (fun r _ => hJacobian r) (mem_univ 0) (mem_univ c) (mem_univ t) hc.symm
     (by simp only [hJ0, map_zero, zero_apply])
     (by simp only [hJc, map_zero, zero_apply])
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Jacobi

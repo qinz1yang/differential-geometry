@@ -1,17 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.TranslationIsometry
+module
 
-/-!
-# SF4(b): a translation shifting a metric segment (producer for LFR23's torus exclusion)
+public import DifferentialGeometry.Geometry.Exponential.Flat.TranslationIsometry
 
-On a complete flat orientable surface, for a metric segment `γ` of length `2s` there is an isometry
-`τ` with `τ (γ 0) = γ s` and `τ (γ s) = γ (2s)` (`flat_exists_isometryEquiv_shift_segment`, and the
-`dist` form `flat_exists_isometryEquiv_shift_segment_dist` for a metric space carrier). This is the
-hypothesis of W4-F7c's `false_of_translation_of_lt` (`Collapse/FiniteSurface/TranslationExclusion.lean`).
-
-Proof: lift `γ s` to `a` with `‖a‖ = s` (Hopf–Rinow at `p = γ 0`), let `τ` be the translation by `a`;
-lift `τ⁻¹ (γ 2s)` to `b` with `‖b‖ = s`. Then `exp_p (a + b) = γ (2s)` and `exp_p` is `1`-Lipschitz,
-so `2s ≤ ‖a + b‖ ≤ ‖a‖ + ‖b‖ = 2s`; strict convexity forces `b = a`, so `τ (γ s) = exp_p (2a) = γ (2s)`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -20,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 open Connection Curvature
 
@@ -28,8 +19,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section EMetric
 
@@ -39,17 +30,15 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- SF4(b), producer: on a complete flat orientable surface a metric segment of length `2s` is
-shifted by `s` by an isometry. -/
 theorem flat_exists_isometryEquiv_shift_segment (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     {γ : ℝ → M} {s : ℝ} (hs : 0 ≤ s)
     (hγ : ∀ t ∈ Icc 0 (2 * s), ∀ t' ∈ Icc 0 (2 * s), edist (γ t) (γ t') = ENNReal.ofReal |t - t'|) :
     ∃ τ : M ≃ᵢ M, τ (γ 0) = γ s ∧ τ (γ s) = γ (2 * s) := by
   set p := γ 0 with hp
-  let F : TangentSpace I p → M := fun v => expMapIntrinsic (I := I) g hEnorm p v
+  let F : TangentSpace I p → M := fun v => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p v
   have hF0 : F 0 = p := expMapIntrinsic_zero (I := I) g hEnorm p
   have hHR : ∀ q : M, ∃ v : TangentSpace I p, F v = q ∧ ‖v‖ = (edist p q).toReal := by
     intro q
@@ -80,7 +69,7 @@ theorem flat_exists_isometryEquiv_shift_segment (hdim : Module.finrank ℝ E = 2
   have hFba : F (b + a) = γ (2 * s) := by rw [← hτF, hb, τ.apply_symm_apply]
   have hlip := edist_expMapIntrinsic_le_of_flat (I := I) g hEnorm hR p 0 (b + a)
   change edist (F 0) (F (b + a)) ≤ _ at hlip
-  rw [hF0, hFba, d3, zero_sub, enorm_neg, ← ofReal_norm,
+  rw [hF0, hFba, d3, zero_sub, eNorm_neg, ← ofReal_norm,
     ENNReal.ofReal_le_ofReal_iff (norm_nonneg _)] at hlip
   have hsum : ‖b + a‖ = ‖b‖ + ‖a‖ := by
     have := norm_add_le b a
@@ -99,11 +88,10 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- SF4(b), producer, `dist` form (the shape of `false_of_translation_of_lt`). -/
 theorem flat_exists_isometryEquiv_shift_segment_dist (hdim : Module.finrank ℝ E = 2)
     [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     {γ : ℝ → M} {s : ℝ} (hs : 0 ≤ s)
     (hγ : ∀ t ∈ Icc 0 (2 * s), ∀ t' ∈ Icc 0 (2 * s), dist (γ t) (γ t') = |t - t'|) :
     ∃ τ : M ≃ᵢ M, τ (γ 0) = γ s ∧ τ (γ s) = γ (2 * s) :=
@@ -112,4 +100,4 @@ theorem flat_exists_isometryEquiv_shift_segment_dist (hdim : Module.finrank ℝ 
 
 end Metric
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -1,19 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.Existence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Set
-open scoped Manifold ContDiff _root_.Topology
+open _root_.Bundle Filter Set
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -23,31 +25,31 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lRegularizedCurve_adaptedFrame
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {b : Real}
-    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S T x Z) :
+    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S D T x Z) :
     ∃ (P : Fin (Module.finrank Real E) →
-          ∀ s, TangentSpace I (lRegularizedCurve S T x Z s))
+          ∀ s, TangentSpace I (lRegularizedCurve S D T x Z s))
         (Ω : Set Real),
       IsOpen Ω ∧ Set.Icc (0 : Real) b ⊆ Ω ∧
       (∀ i, ContMDiffOn (modelWithCornersSelf Real Real) I.tangent ∞
         (fun s : Real ↦
           (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-            (lRegularizedCurve S T x Z s) (P i s) : TangentBundle I M)) Ω) ∧
-      (∀ i, IsLAdapted S T (lRegularizedCurve S T x Z) (P i) Ω) ∧
+            (lRegularizedCurve S D T x Z s) (P i s) : TangentBundle I M)) Ω) ∧
+      (∀ i, IsLAdapted S T (lRegularizedCurve S D T x Z) (P i) Ω) ∧
       ∀ i j,
-        (S.base.metric (T - b ^ 2)).inner (lRegularizedCurve S T x Z b)
+        (S.metric (T - b ^ 2)).inner (lRegularizedCurve S D T x Z b)
             (P i b) (P j b) = if i = j then 1 else 0 := by
   classical
   obtain ⟨rho, a, d, ha, hbd, hrho, hrho_id, _hrho_deriv, hrho_dom⟩ :=
     exists_lRegularizedDomain_smoothGerm S T x Z hb hbdom
-  let alpha : Real → M := fun s ↦ lRegularizedCurve S T x Z (rho s)
+  let alpha : Real → M := fun s ↦ lRegularizedCurve S D T x Z (rho s)
   have hrho_m : ContMDiff (modelWithCornersSelf Real Real)
       (modelWithCornersSelf Real Real) ∞ rho :=
     contMDiff_iff_contDiff.mpr hrho
@@ -60,16 +62,16 @@ theorem exists_lRegularizedCurve_adaptedFrame
     rw [← contMDiffOn_univ]
     exact (lRegularizedCurve_smoothOn S hS T x).comp hpair.contMDiffOn
       (fun s _hs ↦ by
-        change rho s ∈ lRegularizedDomain S T x Z
+        change rho s ∈ lRegularizedDomain S D T x Z
         exact hrho_dom s)
   have hreg : ∀ s ∈ Set.Ioo a d, T - s ^ 2 ∈ D.regular := by
     intro s hs
     have hsIcc : s ∈ Set.Icc a d := ⟨hs.1.le, hs.2.le⟩
     have hsreg := lRegularizedDomain_regularity S T x Z (hrho_dom s)
     simpa only [hrho_id hsIcc, id_eq] using hsreg
-  let q := S.base.metric (T - b ^ 2)
+  let q := S.metric (T - b ^ 2)
   obtain ⟨basis, hbasis⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) q (alpha b)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) q (alpha b)
   have hex (i : Fin (Module.finrank Real E)) :=
     exists_lAdaptedField S hS T alpha halpha ha hb hbd hreg (basis i)
   choose R Ωi hΩi hseg_i hsub_i hRsm hRb hRode using hex
@@ -82,7 +84,7 @@ theorem exists_lRegularizedCurve_adaptedFrame
     exact hseg_i i hs
   have hΩsub (s : Real) (hs : s ∈ Ω) : s ∈ Set.Ioo a d := by
     exact hsub_i 0 ((Set.mem_iInter.mp hs) 0)
-  let gamma : Real → M := lRegularizedCurve S T x Z
+  let gamma : Real → M := lRegularizedCurve S D T x Z
   let P : Fin (Module.finrank Real E) → ∀ s, TangentSpace I (gamma s) :=
     fun i s ↦ (R i s : E)
   have hbase (s : Real) (hs : s ∈ Ω) : alpha s = gamma s := by
@@ -112,13 +114,13 @@ theorem exists_lRegularizedCurve_adaptedFrame
       intro r
       rfl
     have hcov :=
-      DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
-        (I := I) (S.base.metric (T - s ^ 2)) (R i) (P i)
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
+        (I := I) (S.metric (T - s ^ 2)) (R i) (P i)
         (hcurve s hs) hfield
     have hraw := hRode i s ((Set.mem_iInter.mp hs) i)
-    change (covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+    change (covDerivAlong (I := I) (S.metric (T - s ^ 2))
       gamma (P i) s : E) =
-        (-2 * s) • (ricciSharp (I := I) (S.base.metric (T - s ^ 2))
+        (-2 * s) • (ricciSharp (I := I) (S.metric (T - s ^ 2))
           (gamma s) (P i s) : E)
     rw [← hcov]
     rw [← hbase s hs]
@@ -134,4 +136,4 @@ theorem exists_lRegularizedCurve_adaptedFrame
     rw [hRb i, hRb j]
     exact hbasis i j
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

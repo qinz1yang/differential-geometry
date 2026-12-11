@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DiskTraceCurvature
+module
 
+public import DifferentialGeometry.Geometry.Curvature.Curve
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
 
+@[expose] public section
 
 noncomputable section
 
@@ -12,16 +15,11 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
-
 def diskMapTraceBoundaryDensity (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (γ : ℝ → M) (φ : ℝ → ℝ) (θ : ℝ) : ℝ :=
   let z := circleMap 0 1 θ
   g.inner (U z) (riemannianCurveCurvature g γ (φ θ) : E) (diskMapInwardConormal g U z) *
     Real.sqrt (diskMapConformalCoefficient g U z)
-
-
 
 theorem diskMapTraceBoundaryDensity_eq_zero
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (γ : ℝ → M) (φ : ℝ → ℝ)
@@ -29,8 +27,8 @@ theorem diskMapTraceBoundaryDensity_eq_zero
     diskMapTraceBoundaryDensity g U γ φ θ = 0 := by
   simp [diskMapTraceBoundaryDensity, hz]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem contDiff_diskMapTraceBoundaryDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -70,12 +68,10 @@ theorem contDiff_diskMapTraceBoundaryDensity
       · exact g.contMDiff.contMDiffAt.comp θ hbase.contMDiffAt
       · exact hH.contMDiffAt
       · exact hR.contMDiffAt
-    exact (contMDiffAt_totalSpace.mp hp).2.contDiffAt
+    exact (contMDiffAt_totalSpace_iff.mp hp).2.contDiffAt
   convert hpair.neg using 1
   funext θ
   exact (hconf _ (hz θ)).inwardConormal_flux _
-
-
 
 theorem intervalIntegrable_diskMapTraceBoundaryDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

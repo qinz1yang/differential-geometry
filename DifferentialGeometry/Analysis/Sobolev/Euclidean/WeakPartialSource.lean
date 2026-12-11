@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
-import DifferentialGeometry.Analysis.Integration.Lp.Multiplication
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import DifferentialGeometry.Analysis.Integration.Lp.Multiplication
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
+
+public section
 
 noncomputable section
 
@@ -183,7 +187,7 @@ theorem exists_lp_spatial_weak_partials_of_ae_eq_finite_sum
   have hDfweak (k) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv k
       (fun x => Df k (t, x)) (fun x => f (t, x)) Ω := by
     filter_upwards [hweak k, Measure.ae_ae_of_ae_prod ((hS k).trans hf.symm)] with t ht he
-    exact hasWeakPartialDeriv_congr_ae hΩ k he ht
+    exact hasWeakPartialDeriv_congr_ae k he ht
   have hWkp := ae_memWkp_one_and_memLp_wkpNorm_of_weak_partials hΩ
     (by norm_num) (by norm_num) (Lp.memLp f) (fun k => Lp.memLp (Df k)) hDfweak
   exact ⟨Df, hDfweak, hDf, hnorm, hWkp.1, hWkp.2⟩
@@ -224,7 +228,6 @@ theorem exists_lp_spatial_weak_partials_of_ae_eq_finite_sum_family
       (fun i j => hYweak k i j) (hF k)
   exact ⟨DF, (fun k j => hDF k j), (fun k j => hDFformula k j),
     (fun k j => (hDFnorm k).1 j)⟩
-
 
 theorem exists_lp_second_spatial_weak_partials_of_ae_eq_finite_sum
     {Z ι κ : Type*} [Fintype ι] [MeasurableSpace Z]

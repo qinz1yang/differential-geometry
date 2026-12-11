@@ -1,17 +1,22 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Coordinates
 
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -34,7 +39,7 @@ theorem sqrt_inner_add_le
   have hnorm : ∀ z : TangentSpace I x,
       Real.sqrt (g.inner x z z) = ‖z‖ := by
     intro z
-    rw [← TangentMetricData.inner_eq
+    rw [← MetricData.TangentMetricData.realizes_inner
       (tangentMetricData (I := I) g x) z z]
     change Real.sqrt (D.inner z z) = ‖z‖
     rw [← MetricFiberData.toCore_inner D z z,
@@ -57,12 +62,23 @@ theorem sqrt_inner_smul
   have hnorm : ∀ z : TangentSpace I x,
       Real.sqrt (g.inner x z z) = ‖z‖ := by
     intro z
-    rw [← TangentMetricData.inner_eq
+    rw [← MetricData.TangentMetricData.realizes_inner
       (tangentMetricData (I := I) g x) z z]
     change Real.sqrt (D.inner z z) = ‖z‖
     rw [← MetricFiberData.toCore_inner D z z,
       real_inner_self_eq_norm_sq, Real.sqrt_sq_eq_abs, abs_norm]
   rw [hnorm, hnorm, norm_smul, Real.norm_eq_abs]
+
+omit [FiniteDimensional ℝ E] in
+theorem sqrt_inner_smul_of_nonneg
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (v : TangentSpace I x) (c : Real) (hc : 0 ≤ c) :
+    Real.sqrt (g.inner x (c • v) (c • v)) =
+      c * Real.sqrt (g.inner x v v) := by
+  have hEq : g.inner x (c • v) (c • v) = c ^ 2 * g.inner x v v := by
+    simp only [map_smul, smul_apply, smul_eq_mul]
+    ring
+  rw [hEq, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc]
 
 theorem abs_inner_le_sqrt_mul_sqrt
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -79,13 +95,13 @@ theorem abs_inner_le_sqrt_mul_sqrt
   have hnorm : ∀ z : TangentSpace I x,
       Real.sqrt (g.inner x z z) = ‖z‖ := by
     intro z
-    rw [← TangentMetricData.inner_eq
+    rw [← MetricData.TangentMetricData.realizes_inner
       (tangentMetricData (I := I) g x) z z]
     change Real.sqrt (D.inner z z) = ‖z‖
     rw [← MetricFiberData.toCore_inner D z z,
       real_inner_self_eq_norm_sq, Real.sqrt_sq_eq_abs, abs_norm]
   have hinner : g.inner x v w = inner Real v w := by
-    rw [← TangentMetricData.inner_eq
+    rw [← MetricData.TangentMetricData.realizes_inner
       (tangentMetricData (I := I) g x) v w]
     exact MetricFiberData.toCore_inner D v w
   rw [hinner, hnorm, hnorm]
@@ -129,7 +145,7 @@ theorem expand_orthonormal (g : SmoothRiemannianMetric I M) (x : M)
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have hg : ∀ a b : TangentSpace I x, g.inner x a b = Inner.inner ℝ a b := by
     intro a b
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x) a b]
+    rw [← MetricData.TangentMetricData.realizes_inner (tangentMetricData (I := I) g x) a b]
     change D.inner a b = Inner.inner ℝ a b
     exact (MetricFiberData.toCore_inner D a b).symm
   have hONi : Orthonormal ℝ v := by
@@ -159,6 +175,18 @@ theorem inner_self_eq_sum_sq (g : SmoothRiemannianMetric I M) (x : M)
   conv_lhs => rw [expand_orthonormal g x hcard v hON u]
   exact inner_sum_orthonormal g x v hON _
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+omit [FiniteDimensional ℝ E] in
+theorem inner_orthogonal_proj_add_smul_unit
+    (g : SmoothRiemannianMetric I M) (p : M)
+    (V T : TangentSpace I p) (alpha : ℝ) (hT : g.inner p T T = 1) :
+    (V + alpha • T) - g.inner p (V + alpha • T) T • T =
+      V - g.inner p V T • T := by
+  have hinner : g.inner p (V + alpha • T) T = g.inner p V T + alpha := by
+    simp [map_add, map_smul, hT]
+  rw [hinner, add_smul]
+  abel
+
+
+
+end DifferentialGeometry.Geometry.Metric.Coordinates

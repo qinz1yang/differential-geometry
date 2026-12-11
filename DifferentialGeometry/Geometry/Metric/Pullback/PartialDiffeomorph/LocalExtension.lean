@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.Construction.LocalExtension
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Geometry.Metric.Construction.LocalExtension
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -28,18 +32,18 @@ theorem exists_model_metric_eq_pullback_on_nhds
   let U : Opens E := ⟨Φ.source, Φ.open_source⟩
   let W : Opens M := ⟨Φ '' (U : Set E), image_opens_isOpen Φ (Set.Subset.refl _)⟩
   let Ψ : Diffeomorph 𝓘(ℝ, E) J U W ∞ :=
-    DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ (Set.Subset.refl _)
-  let gU := Diffeomorph.pullbackMetricCross (g.restrictOpen W) Ψ
-  obtain ⟨gE, V, hVU, hxV, heq⟩ := exists_model_metric_extension U gU ⟨x, hx⟩
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ (Set.Subset.refl _)
+  let gU := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen W) Ψ
+  obtain ⟨gE, V, hVU, hxV, heq⟩ := DifferentialGeometry.Geometry.Metric.Construction.exists_model_metric_extension U gU ⟨x, hx⟩
   refine ⟨gE, V, hxV, hVU, ?_⟩
   intro y hy v w
-  erw [heq ⟨y, hy⟩ v w, Diffeomorph.pullbackMetricCross_inner,
+  erw [heq ⟨y, hy⟩ v w, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     SmoothRiemannianMetric.restrictOpen_inner]
   have hd (a : E) : mfderiv 𝓘(ℝ, E) J Ψ (Opens.inclusion hVU ⟨y, hy⟩) a =
       mfderiv 𝓘(ℝ, E) J Φ y a :=
-    DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
       Φ (Set.Subset.refl _) (Opens.inclusion hVU ⟨y, hy⟩) a
   erw [hd, hd]
   rfl
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph

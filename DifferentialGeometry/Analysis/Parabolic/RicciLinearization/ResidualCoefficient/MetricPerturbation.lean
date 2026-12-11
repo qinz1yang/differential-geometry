@@ -1,16 +1,36 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.PointwiseBounds
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.PathLinearization
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.L2JetBound
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Curvature.DecompositionMonomialBounds
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
-open DifferentialGeometry.Tensor.Multilinear
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Geometry.Manifold.VectorBundle.Hom
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -18,22 +38,16 @@ open DifferentialGeometry.Geometry.Operator
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -42,7 +56,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 section NormedMetricPerturbation
 
@@ -53,7 +66,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 def metricCcTensorFib (g : SmoothRiemannianMetric I M) (x : M) : Tensor0SSpace 2 I x :=
   (show ContinuousMultilinearMap ℝ (fun _ : Fin 2 => TangentSpace I x) ℝ from
@@ -67,6 +79,7 @@ def metricCcTensorFib (g : SmoothRiemannianMetric I M) (x : M) : Tensor0SSpace 2
             Function.update_of_ne, h01, h10, not_false_eq_true, map_add,
             add_apply]
       map_update_smul' := by
+        simp only [RingHom.id_apply]
         have h01 : (0 : Fin 2) ≠ 1 := by decide
         have h10 : (1 : Fin 2) ≠ 0 := by decide
         intro _ m i c a
@@ -91,7 +104,7 @@ theorem metricCcTensorFib_section_contMDiff (g : SmoothRiemannianMetric I M) :
       (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SSpace 2 I z) x (metricCcTensorFib (I := I) g x)) := by
   classical
-  let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
+  let _ := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
   refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
       (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
       (fun x : M => (metricCcTensorFib (I := I) g x :
@@ -120,11 +133,11 @@ def metricCcTensor (g₀ g : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0
   toSection :=
     MixedSection.fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
       (E := (TangentSpace I : M → Type _)) ∞
-      (letI := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I)
+      (letI := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I)
         (M := M) 2
        (⟨fun x => metricCcTensorFib (I := I) g x,
          metricCcTensorFib_section_contMDiff (I := I) g⟩ :
-        Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 2))
+        Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 2))
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 def metricDifferenceCcTensor (g₀ g₁ : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 2 :=
@@ -141,7 +154,7 @@ def ccTensorUnitValueSection (g : SmoothRiemannianMetric I M) (T : SmoothCcTenso
     Π y : M, Tensor0SSpace 2 I y :=
   fun y =>
     (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 2 I y from T.toSection y)
-      (unitZeroSec (I := I) (M := M) y)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -158,40 +171,14 @@ theorem ccTensorUnitValueSection_contMDiff (g : SmoothRiemannianMetric I M)
     (IM := I) (IB := I) (b := id)
     (ϕ := fun y : M =>
       (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 2 I y from T.toSection y))
-    (v := fun y : M => unitZeroSec (I := I) (M := M) y)
-    T.toSection.contMDiff (unitZeroSec (I := I) (M := M)).contMDiff
-
-omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem metricCcTensor_ccTensorBilin (g₀ g : SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) g₀ (metricCcTensor (I := I) (M := M) g₀ g) x v w =
-      g.inner x v w := by
-  let _ := Tensor0SBundle.tensor0SBundleTopology
-    (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-  have hround : ccTensorMultilinear (I := I) g₀ (metricCcTensor (I := I) (M := M) g₀ g) x =
-      metricCcTensorFib (I := I) g x := by
-    unfold ccTensorMultilinear metricCcTensor
-    unfold MixedSection.toMultilinearSection MixedSection.fromMultilinearSection
-    change
-      (MixedSection.eval₀ (𝕜 := ℝ) (F := E)
-        (E := (TangentSpace I : M → Type _)) x).smulRight
-          (metricCcTensorFib (I := I) g x)
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ
-            (fun _ : Fin 0 => TangentSpace I x) 1) =
-        metricCcTensorFib (I := I) g x
-    rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-      ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  rw [ccTensorBilin_apply]
-  unfold ccTensorModel
-  rw [hround]
-  rfl
+    (v := fun y : M => DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y)
+    T.toSection.contMDiff (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M)).contMDiff
 
 end NormedMetricPerturbation
 
 def gInvDiffQuadResidualField (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 2 2 :=
-  connectionDifferenceBiContrCoeffField (I := I) (M := M) g₁ g₀ g₁ g₀
+  Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrCoeffField (I := I) (M := M) g₁ g₀ g₁ g₀
 
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -199,7 +186,7 @@ omit [I.Boundaryless] in
     (x : M) :
     (gInvDiffQuadResidualField (I := I) (M := M) g₀ g₁).toSection x =
       (show TensorRSSpace 2 2 I x from
-        TensorRSSpace.ofCLM (connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x)) := rfl
+        TensorRSSpace.ofCLM (Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x)) := rfl
 
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -209,26 +196,26 @@ theorem gInvDiffQuadResidualField_self (g₀ : SmoothRiemannianMetric I M) :
   refine SmoothCcTensor.ext ?_
   refine ContMDiffSection.ext (fun x => ?_)
   rw [gInvDiffQuadResidualField_toSection]
-  have hzero : connectionDifferenceBiContrFib (I := I) g₀ g₀ g₀ g₀ x = 0 := by
+  have hzero : Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrFib (I := I) g₀ g₀ g₀ g₀ x = 0 := by
     apply ContinuousLinearMap.ext
     intro D
     apply Tensor0SSpace.toModel_injective
     apply ContinuousMultilinearMap.ext
     intro v
-    rw [show connectionDifferenceBiContrFib (I := I) g₀ g₀ g₀ g₀ x =
-        connectionDifferenceBiContrFibFixedFrame (I := I) g₀ g₀ g₀ g₀
+    rw [show Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrFib (I := I) g₀ g₀ g₀ g₀ x =
+        Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrFibFixedFrame (I := I) g₀ g₀ g₀ g₀
           (smoothOrthoFrame (I := I) g₀ x) x from rfl]
-    rw [connectionDifferenceBiContrFibFixedFrame_toModel]
-    have hconn : PDE.DeTurck.connectionDifference (I := I) g₀ g₀ = 0 :=
-      PDE.DeTurck.connectionDifference_self (I := I) g₀
+    rw [Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.connectionDifferenceBiContrFibFixedFrame_toModel]
+    have hconn : DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₀ g₀ = 0 :=
+      DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference_self (I := I) g₀
     simp only [hconn, Pi.zero_apply, zero_apply, map_zero,
       zero_mul, Finset.sum_const_zero, Tensor0SSpace.toModel_zero]
   rw [hzero]
   rfl
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 
 end

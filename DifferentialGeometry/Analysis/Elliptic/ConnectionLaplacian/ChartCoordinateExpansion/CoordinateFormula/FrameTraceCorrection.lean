@@ -1,10 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.Decomposition
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.ChartPullbackSmoothness.LeviCivitaChartFrameSelfChartCoordPullback
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovDerivExpansion.SmoothExtensionComponent
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentFormula
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartForm
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.Decomposition
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.ChartPullbackSmoothness.LeviCivitaChartFrameSelfChartCoordPullback
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartForm
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -16,15 +18,11 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Sobolev.Chart hiding chartTargetEuclid
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -33,22 +31,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 private noncomputable def chartModelBasisProjE (m : Fin (Module.finrank ℝ E)) :
     E →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap
-    (((LinearMap.proj m).comp ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun.toLinearMap)) :
+    (((LinearMap.proj m).comp ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun.toLinearMap)) :
       E →ₗ[ℝ] ℝ)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] private lemma chartModelBasisProjE_apply (m : Fin (Module.finrank ℝ E))
     (v : E) :
     chartModelBasisProjE (E := E) m v =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) m := by
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr v) m := by
   classical
   unfold chartModelBasisProjE
-  change ((LinearMap.proj m).comp ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun.toLinearMap)) v = _
+  change ((LinearMap.proj m).comp ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun.toLinearMap)) v = _
   rw [LinearMap.comp_apply]
   simp [Module.Basis.equivFun]
 
@@ -58,8 +54,8 @@ private noncomputable def leviCivitaFrameSelfCoord
   classical
   exact
     if h : b ∈ (trivializationAt E (TangentSpace I) α).baseSet then
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α h).repr
-        ((LeviCivita (I := I) g).toFun
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α h).repr
+        ((leviCivitaConnection (I := I) g).toFun
           (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)) m
     else 0
@@ -71,8 +67,8 @@ private lemma lcFrameSelfCoord_of_mem
     (i m : Fin (Module.finrank ℝ E)) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     leviCivitaFrameSelfCoord (I := I) (M := M) g α i m b =
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb).repr
-        ((LeviCivita (I := I) g).toFun
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hb).repr
+        ((leviCivitaConnection (I := I) g).toFun
           (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)) m := by
   classical
@@ -88,12 +84,12 @@ private lemma lcFrameSelfCoord_eq_clmAt_proj
     leviCivitaFrameSelfCoord (I := I) (M := M) g α i m b =
       chartModelBasisProjE (E := E) m
         ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b
-          ((LeviCivita (I := I) g).toFun
+          ((leviCivitaConnection (I := I) g).toFun
             (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
             ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))) := by
   classical
   rw [lcFrameSelfCoord_of_mem (I := I) (M := M) g α i m hb]
-  unfold DifferentialGeometry.Tensor.Coordinates.chartBasisFamily
+  unfold DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily
   rw [Module.Basis.map_repr]
   simp only [LinearEquiv.trans_apply]
   rw [chartModelBasisProjE_apply]
@@ -101,7 +97,7 @@ private lemma lcFrameSelfCoord_eq_clmAt_proj
   have h := Trivialization.coe_continuousLinearEquivAt_eq (R := ℝ)
     (e := trivializationAt E (TangentSpace I) α) (b := b) hb
   exact congrArg (fun (f : TangentSpace I b → E) => f
-    ((LeviCivita (I := I) g).toFun
+    ((leviCivitaConnection (I := I) g).toFun
       (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
       ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))) h
 
@@ -111,24 +107,24 @@ private lemma lcFrameSelf_eq_lcFrameSelfCoord_sum
     (g : SmoothRiemannianMetric I M) (α : M)
     (i : Fin (Module.finrank ℝ E))
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
-    (LeviCivita (I := I) g).toFun
+    (leviCivitaConnection (I := I) g).toFun
         (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
         ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b) =
       ∑ m : Fin (Module.finrank ℝ E),
         leviCivitaFrameSelfCoord (I := I) (M := M) g α i m b •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b := by
   classical
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
-  have hsum := (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hb_base).sum_repr
-      ((LeviCivita (I := I) g).toFun
+  have hsum := (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) α hb_base).sum_repr
+      ((leviCivitaConnection (I := I) g).toFun
         (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
         ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))
   rw [← hsum]
   refine Finset.sum_congr rfl ?_
   intro m _
   rw [lcFrameSelfCoord_of_mem (I := I) (M := M) g α i m hb_base]
-  rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hb_base m]
+  rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply (I := I) α hb_base m]
 
 private noncomputable def lcFrameSelfCoordPullback
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -138,7 +134,7 @@ private noncomputable def lcFrameSelfCoordPullback
     chartModelBasisProjE (E := E) m
       ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
@@ -152,7 +148,7 @@ private lemma lcFrameSelfCoordPullback_contDiffOn
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   have h_sub4 :=
-    leviCivita_chartFrame_self_chartCoord_pullback_contDiffOn_chartTarget
+    TensorRegularity.ChartPullbackSmoothness.leviCivita_chartFrame_self_chartCoord_pullback_contDiffOn_chartTarget
       (I := I) (M := M) g α i m
   refine h_sub4.congr (fun y _ => ?_)
   rfl
@@ -218,6 +214,7 @@ private lemma chartFrameTraceΓZerothCoeff_contDiffOn
     (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α m Idx I' Jdx J')
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
@@ -228,10 +225,10 @@ private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
     tensorChartComponentProjection (E := E) r s Idx Jdx
         ((trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-          ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun
+          ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+              (leviCivitaConnection (I := I) g)).toFun
             (fun z : M => T₀.toSection z) b
-            ((LeviCivita (I := I) g).toFun
+            ((leviCivitaConnection (I := I) g).toFun
               (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
               ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b)))) =
       ∑ m : Fin (Module.finrank ℝ E),
@@ -239,10 +236,12 @@ private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
           tensorChartComponentProjection (E := E) r s Idx Jdx
             ((trivializationAt (TensorRSModel r s ℝ E)
                 (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-              ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g)).toFun
+              ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+                  (leviCivitaConnection (I := I) g)).toFun
                 (fun z : M => T₀.toSection z) b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))) := by
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b))) := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
   rw [lcFrameSelf_eq_lcFrameSelfCoord_sum (I := I) (M := M) g α i hb]
   set L : TensorRSSpace r s I b →L[ℝ] ℝ :=
@@ -251,17 +250,17 @@ private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b)
     with hL_def
   set Lcov : TangentSpace I b →L[ℝ] TensorRSSpace r s I b :=
-    (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).toFun
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+        (leviCivitaConnection (I := I) g)).toFun
       (fun z : M => T₀.toSection z) b
     with hLcov_def
   have hApply :
       L (Lcov (∑ m : Fin (Module.finrank ℝ E),
             leviCivitaFrameSelfCoord (I := I) (M := M) g α i m b •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)) =
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b)) =
         ∑ m : Fin (Module.finrank ℝ E),
           leviCivitaFrameSelfCoord (I := I) (M := M) g α i m b •
-            L (Lcov (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)) := by
+            L (Lcov (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b)) := by
     rw [map_sum]
     rw [map_sum]
     refine Finset.sum_congr rfl ?_
@@ -273,7 +272,8 @@ private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma chart_α_proj_covRS_T₀_at_chartBasisVec_eq_euclidPartial_plus_lower
+omit [BoundarylessManifold I M] in
+lemma tensorChartComponentProjection_covariantDerivative_chartBasisVec_eq_euclidPartial_add_lowerOrder
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
     (m : Fin (Module.finrank ℝ E))
@@ -283,16 +283,18 @@ private lemma chart_α_proj_covRS_T₀_at_chartBasisVec_eq_euclidPartial_plus_lo
     tensorChartComponentProjection (E := E) r s Idx Jdx
         ((trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-          ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun
+          ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+              (leviCivitaConnection (I := I) g)).toFun
             (fun z : M => T₀.toSection z) b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))) =
-      euclidPartial (E := E) m
-        (chartPushedRaw I α
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b))) =
+      DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+        (Integration.Measure.Chart.chartPushedRaw I α
           (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))
         ((toEuclidean (E := E)) ((extChartAt I α) b)) +
       covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx
         ((toEuclidean (E := E)) ((extChartAt I α) b)) := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
   set y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     (toEuclidean (E := E)) ((extChartAt I α) b) with hy_def
@@ -309,28 +311,78 @@ private lemma chart_α_proj_covRS_T₀_at_chartBasisVec_eq_euclidPartial_plus_lo
     (extChartAt I α).left_inv hb_source
   have hb_eq : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) = b := by
     rw [hsymm_te, hleft_inv]
-  have hagree : tensorCovDerivAt (I := I) (M := M) g r s T₀ b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b) =
+  have hagree : CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s T₀ b
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b) =
       chartTensorRSCovariantDerivative (I := I) r s g α T₀.toSection
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m) b :=
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m) b :=
     tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
       (I := I) (M := M) g r s T₀ α m hb
   have hLHS_eq :
-      (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)).toFun
+      (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+          (leviCivitaConnection (I := I) g)).toFun
         (fun z : M => T₀.toSection z) b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b) =
       chartTensorRSCovariantDerivative (I := I) r s g α T₀.toSection
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m) b := by
-    have htdef := tensorCovDerivAt_def (I := I) (M := M) g r s T₀ b
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m) b := by
+    have htdef := CovariantGradient.tensorCovDerivAt_def (I := I) (M := M) g r s T₀ b
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b)
     exact htdef.symm.trans hagree
   rw [hLHS_eq]
-  have hB1 := covDerivComponent_eq_euclidPartial_add_lowerOrder
+  have hB1 := DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.covDerivComponent_eq_euclidPartial_add_lowerOrder
     (I := I) (M := M) g r s T₀ α m Idx Jdx hy_mem
   rw [hb_eq] at hB1
   exact hB1
 
+private lemma frameTrace_principal_sum
+    {ι κ ρ σ : Type*} [Fintype ι] [Fintype κ] [Fintype ρ] [Fintype σ]
+    [DecidableEq ρ] [DecidableEq σ]
+    (C : ι → κ → ℝ) (D : ρ → σ → κ → ℝ) (a : ρ) (b : σ) :
+    (∑ i, ∑ m, C i m * D a b m) =
+      ∑ a', ∑ b', ∑ m,
+        ((if a' = a ∧ b' = b then (1 : ℝ) else 0) * ∑ i, C i m) * D a' b' m := by
+  classical
+  rw [Finset.sum_comm]
+  have hLHS : (∑ m, ∑ i, C i m * D a b m) =
+      ∑ m, (∑ i, C i m) * D a b m := by
+    refine Finset.sum_congr rfl (fun m _ => ?_)
+    rw [Finset.sum_mul]
+  rw [hLHS]
+  symm
+  rw [Finset.sum_eq_single a]
+  · rw [Finset.sum_eq_single b]
+    · simp
+    · intro b' _ hb
+      refine Finset.sum_eq_zero (fun m _ => ?_)
+      simp only [hb, and_false, ite_false, zero_mul]
+    · intro hb
+      exact absurd (Finset.mem_univ _) hb
+  · intro a' _ ha
+    refine Finset.sum_eq_zero (fun b' _ => ?_)
+    refine Finset.sum_eq_zero (fun m _ => ?_)
+    simp only [ha, false_and, ite_false, zero_mul]
+  · intro ha
+    exact absurd (Finset.mem_univ _) ha
+
+private lemma frameTrace_zeroth_sum
+    {ι κ ρ σ : Type*} [Fintype ι] [Fintype κ] [Fintype ρ] [Fintype σ]
+    (C : ι → κ → ℝ) (B : κ → ρ → σ → ℝ) (U : ρ → σ → ℝ) :
+    (∑ i, ∑ m, C i m * (∑ a, ∑ b, B m a b * U a b)) =
+      ∑ a, ∑ b, (∑ i, ∑ m, C i m * B m a b) * U a b := by
+  classical
+  simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]
+  calc
+    (∑ i, ∑ m, ∑ a, ∑ b, C i m * (B m a b * U a b)) =
+        ∑ i, ∑ a, ∑ m, ∑ b, C i m * (B m a b * U a b) :=
+      Finset.sum_congr rfl (fun i _ => Finset.sum_comm)
+    _ = ∑ a, ∑ i, ∑ m, ∑ b, C i m * (B m a b * U a b) :=
+      Finset.sum_comm
+    _ = ∑ a, ∑ i, ∑ b, ∑ m, C i m * (B m a b * U a b) :=
+      Finset.sum_congr rfl (fun a _ =>
+        Finset.sum_congr rfl (fun i _ => Finset.sum_comm))
+    _ = ∑ a, ∑ b, ∑ i, ∑ m, C i m * (B m a b * U a b) :=
+      Finset.sum_congr rfl (fun a _ => Finset.sum_comm)
+
+omit [BoundarylessManifold I M] in
 theorem chartFrameTraceΓCorrection_eq_T₀_linear
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -353,14 +405,14 @@ theorem chartFrameTraceΓCorrection_eq_T₀_linear
             ∑ J' : Fin s → Fin (Module.finrank ℝ E),
               ∑ m : Fin (Module.finrank ℝ E),
                 Coeff_1 I' J' m ((toEuclidean (E := E)) ((extChartAt I α) b)) *
-                  euclidPartial (E := E) m
-                    (chartPushedRaw I α
+                  DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+                    (Integration.Measure.Chart.chartPushedRaw I α
                       (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J'))
                     ((toEuclidean (E := E)) ((extChartAt I α) b))) +
           (∑ I' : Fin r → Fin (Module.finrank ℝ E),
             ∑ J' : Fin s → Fin (Module.finrank ℝ E),
               Coeff_0 I' J' ((toEuclidean (E := E)) ((extChartAt I α) b)) *
-                chartPushedRaw I α
+                Integration.Measure.Chart.chartPushedRaw I α
                   (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')
                   ((toEuclidean (E := E)) ((extChartAt I α) b))) := by
   classical
@@ -374,316 +426,79 @@ theorem chartFrameTraceΓCorrection_eq_T₀_linear
     exact chartFrameTraceΓZerothCoeff_contDiffOn
       (I := I) (M := M) g r s α Idx Jdx I' J'
   · intro T₀ b hb
-    set y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
-      (toEuclidean (E := E)) ((extChartAt I α) b) with hy_def
+    let y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
+      (toEuclidean (E := E)) ((extChartAt I α) b)
     have hb_source : b ∈ (extChartAt I α).source :=
       chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb
-    have hb_target : (extChartAt I α) b ∈ (extChartAt I α).target :=
-      (extChartAt I α).map_source hb_source
     have hy_mem : y ∈ chartTargetEuclid (I := I) (M := M) α :=
-      ⟨(extChartAt I α) b, hb_target, rfl⟩
-    have hsymm_te : (toEuclidean (E := E)).symm y = (extChartAt I α) b := by
-      rw [hy_def]
-      exact (toEuclidean (E := E)).symm_apply_apply _
-    have hleft_inv : (extChartAt I α).symm ((extChartAt I α) b) = b :=
-      (extChartAt I α).left_inv hb_source
+      ⟨(extChartAt I α) b, (extChartAt I α).map_source hb_source, rfl⟩
     have hb_eq : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) = b := by
-      rw [hsymm_te, hleft_inv]
-    unfold chartFrameTraceΓCorrection
-    have hStep1 :
-        (∑ i : Fin (Module.finrank ℝ E),
-          tensorChartComponentProjection (E := E) r s Idx Jdx
-            ((trivializationAt (TensorRSModel r s ℝ E)
-                (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-              ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g)).toFun
-                (fun z : M => T₀.toSection z) b
-                ((LeviCivita (I := I) g).toFun
-                  (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
-                  ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))))) =
-        ∑ i : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            leviCivitaFrameSelfCoord (I := I) (M := M) g α i m b *
-              tensorChartComponentProjection (E := E) r s Idx Jdx
-                ((trivializationAt (TensorRSModel r s ℝ E)
-                    (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-                  ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                      (LeviCivita (I := I) g)).toFun
-                    (fun z : M => T₀.toSection z) b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))) := by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      exact chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
-        (I := I) (M := M) g r s α T₀ Idx Jdx i hb
-    rw [hStep1]
-    have hStep2 :
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            leviCivitaFrameSelfCoord (I := I) (M := M) g α i m b *
-              tensorChartComponentProjection (E := E) r s Idx Jdx
-                ((trivializationAt (TensorRSModel r s ℝ E)
-                    (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-                  ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                      (LeviCivita (I := I) g)).toFun
-                    (fun z : M => T₀.toSection z) b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)))) =
-        ∑ i : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            leviCivitaFrameSelfCoord (I := I) (M := M) g α i m b *
-              (euclidPartial (E := E) m
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y +
-                covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y) := by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      refine Finset.sum_congr rfl (fun m _ => ?_)
-      rw [chart_α_proj_covRS_T₀_at_chartBasisVec_eq_euclidPartial_plus_lower
-        (I := I) (M := M) g r s α T₀ m Idx Jdx hb]
-    rw [hStep2]
+      change (extChartAt I α).symm
+        ((toEuclidean (E := E)).symm ((toEuclidean (E := E)) ((extChartAt I α) b))) = b
+      rw [(toEuclidean (E := E)).symm_apply_apply]
+      exact (extChartAt I α).left_inv hb_source
+    let C : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+      fun i m => lcFrameSelfCoordPullback (I := I) (M := M) g α i m y
+    let D : (Fin r → Fin (Module.finrank ℝ E)) →
+        (Fin s → Fin (Module.finrank ℝ E)) → Fin (Module.finrank ℝ E) → ℝ :=
+      fun I' J' m => DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+        (Integration.Measure.Chart.chartPushedRaw I α
+          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y
+    let U : (Fin r → Fin (Module.finrank ℝ E)) →
+        (Fin s → Fin (Module.finrank ℝ E)) → ℝ :=
+      fun I' J' => Integration.Measure.Chart.chartPushedRaw I α
+        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J') y
+    let B : Fin (Module.finrank ℝ E) → (Fin r → Fin (Module.finrank ℝ E)) →
+        (Fin s → Fin (Module.finrank ℝ E)) → ℝ :=
+      fun m I' J' => covDerivLowerOrderCoeff
+        (I := I) (M := M) g r s α m Idx I' Jdx J' y
+    let L : Fin (Module.finrank ℝ E) → ℝ :=
+      fun m => covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y
     have hcoord_eq : ∀ i m : Fin (Module.finrank ℝ E),
-        leviCivitaFrameSelfCoord (I := I) (M := M) g α i m b =
-        lcFrameSelfCoordPullback (I := I) (M := M) g α i m y := by
+        leviCivitaFrameSelfCoord (I := I) (M := M) g α i m b = C i m := by
       intro i m
       have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
         chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
       rw [lcFrameSelfCoord_eq_clmAt_proj (I := I) (M := M) g α i m hb_base]
-      unfold lcFrameSelfCoordPullback
+      dsimp only [C, lcFrameSelfCoordPullback]
       rw [hb_eq]
-    have hStep3 :
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            leviCivitaFrameSelfCoord (I := I) (M := M) g α i m b *
-              (euclidPartial (E := E) m
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y +
-                covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y)) =
-        ∑ i : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-              (euclidPartial (E := E) m
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y +
-                covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y) := by
+    have hTrace : chartFrameTraceΓCorrection (I := I) (M := M) g r s α T₀ Idx Jdx b =
+        ∑ i, ∑ m, C i m * (D Idx Jdx m + L m) := by
+      unfold chartFrameTraceΓCorrection
       refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
+        (I := I) (M := M) g r s α T₀ Idx Jdx i hb]
       refine Finset.sum_congr rfl (fun m _ => ?_)
-      rw [hcoord_eq i m]
-    rw [hStep3]
-    have hStep4 :
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-              (euclidPartial (E := E) m
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y +
-                covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y)) =
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-              euclidPartial (E := E) m
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y) +
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-              covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y) := by
-      rw [← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl (fun m _ => ?_)
-      ring
-    rw [hStep4]
-    have hPrincipal_block_eq :
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-              euclidPartial (E := E) m
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y) =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∑ m : Fin (Module.finrank ℝ E),
-              chartFrameTraceΓPrincipalCoeff
-                  (I := I) (M := M) g r s α Idx Jdx I' J' m y *
-                euclidPartial (E := E) m
-                  (chartPushedRaw I α
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y := by
-      rw [Finset.sum_comm]
-      have hLHS :
-          (∑ m : Fin (Module.finrank ℝ E),
-            ∑ i : Fin (Module.finrank ℝ E),
-              lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-                euclidPartial (E := E) m
-                  (chartPushedRaw I α
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y) =
-          ∑ m : Fin (Module.finrank ℝ E),
-            (∑ i : Fin (Module.finrank ℝ E),
-                lcFrameSelfCoordPullback (I := I) (M := M) g α i m y) *
-              euclidPartial (E := E) m
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y := by
-        refine Finset.sum_congr rfl (fun m _ => ?_)
-        rw [Finset.sum_mul]
-      rw [hLHS]
-      have hRHS :
-          (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-              ∑ m : Fin (Module.finrank ℝ E),
-                chartFrameTraceΓPrincipalCoeff
-                    (I := I) (M := M) g r s α Idx Jdx I' J' m y *
-                  euclidPartial (E := E) m
-                    (chartPushedRaw I α
-                      (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y) =
-          ∑ m : Fin (Module.finrank ℝ E),
-            (∑ i : Fin (Module.finrank ℝ E),
-                lcFrameSelfCoordPullback (I := I) (M := M) g α i m y) *
-              euclidPartial (E := E) m
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y := by
-        rw [Finset.sum_eq_single Idx]
-        · rw [Finset.sum_eq_single Jdx]
-          · refine Finset.sum_congr rfl (fun m _ => ?_)
-            unfold chartFrameTraceΓPrincipalCoeff
-            simp [and_self]
-          · intro J' _ hJne
-            refine Finset.sum_eq_zero (fun m _ => ?_)
-            unfold chartFrameTraceΓPrincipalCoeff
-            simp [hJne]
-          · intro hJ; exact absurd (Finset.mem_univ _) hJ
-        · intro I' _ hIne
-          refine Finset.sum_eq_zero (fun J' _ => ?_)
-          refine Finset.sum_eq_zero (fun m _ => ?_)
-          unfold chartFrameTraceΓPrincipalCoeff
-          simp [hIne]
-        · intro hI; exact absurd (Finset.mem_univ _) hI
-      rw [hRHS]
-    have hZeroth_block_eq :
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-              covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y) =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            chartFrameTraceΓZerothCoeff
-                (I := I) (M := M) g r s α Idx Jdx I' J' y *
-              chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')
-                y := by
-      have hLowerEq : ∀ m,
-          covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y =
-          ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-              covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx I' Jdx J' y *
-                chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J') y := by
-        intro m
-        rw [covDerivComponent_lowerOrder_eq_linearCombination
-          (I := I) (M := M) g r s T₀ α m Idx Jdx y]
-        rw [← Finset.sum_product']
-        refine Finset.sum_congr rfl (fun p _ => ?_)
-        rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α
-          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α p.1 p.2) hy_mem]
-      have hSubst :
-          (∑ i : Fin (Module.finrank ℝ E),
-            ∑ m : Fin (Module.finrank ℝ E),
-              lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-                covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y) =
-          ∑ i : Fin (Module.finrank ℝ E),
-            ∑ m : Fin (Module.finrank ℝ E),
-              ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-                ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-                  lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-                    (covDerivLowerOrderCoeff (I := I) (M := M)
-                        g r s α m Idx I' Jdx J' y *
-                      chartPushedRaw I α
-                        (tensorChartComponentRaw (I := I) (M := M)
-                          g r s T₀ α I' J') y) := by
-        refine Finset.sum_congr rfl (fun i _ => ?_)
-        refine Finset.sum_congr rfl (fun m _ => ?_)
-        rw [hLowerEq m, Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun I' _ => ?_)
-        rw [Finset.mul_sum]
-      rw [hSubst]
-      have hReorder :
-          (∑ i : Fin (Module.finrank ℝ E),
-            ∑ m : Fin (Module.finrank ℝ E),
-              ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-                ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-                  lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-                    (covDerivLowerOrderCoeff (I := I) (M := M)
-                        g r s α m Idx I' Jdx J' y *
-                      chartPushedRaw I α
-                        (tensorChartComponentRaw (I := I) (M := M)
-                          g r s T₀ α I' J') y)) =
-          ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-              ∑ i : Fin (Module.finrank ℝ E),
-                ∑ m : Fin (Module.finrank ℝ E),
-                  lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-                    (covDerivLowerOrderCoeff (I := I) (M := M)
-                        g r s α m Idx I' Jdx J' y *
-                      chartPushedRaw I α
-                        (tensorChartComponentRaw (I := I) (M := M)
-                          g r s T₀ α I' J') y) := by
-        have h1 :
-            (∑ i : Fin (Module.finrank ℝ E),
-              ∑ m : Fin (Module.finrank ℝ E),
-                ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-                  ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-                    lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-                      (covDerivLowerOrderCoeff (I := I) (M := M)
-                          g r s α m Idx I' Jdx J' y *
-                        chartPushedRaw I α
-                          (tensorChartComponentRaw (I := I) (M := M)
-                            g r s T₀ α I' J') y)) =
-            ∑ i : Fin (Module.finrank ℝ E),
-              ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-                ∑ m : Fin (Module.finrank ℝ E),
-                  ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-                    lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-                      (covDerivLowerOrderCoeff (I := I) (M := M)
-                          g r s α m Idx I' Jdx J' y *
-                        chartPushedRaw I α
-                          (tensorChartComponentRaw (I := I) (M := M)
-                            g r s T₀ α I' J') y) := by
-          refine Finset.sum_congr rfl (fun i _ => ?_)
-          rw [Finset.sum_comm]
-        rw [h1]
-        rw [Finset.sum_comm]
-        have h3 :
-            (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-              ∑ i : Fin (Module.finrank ℝ E),
-                ∑ m : Fin (Module.finrank ℝ E),
-                  ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-                    lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-                      (covDerivLowerOrderCoeff (I := I) (M := M)
-                          g r s α m Idx I' Jdx J' y *
-                        chartPushedRaw I α
-                          (tensorChartComponentRaw (I := I) (M := M)
-                            g r s T₀ α I' J') y)) =
-            ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-              ∑ i : Fin (Module.finrank ℝ E),
-                ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-                  ∑ m : Fin (Module.finrank ℝ E),
-                    lcFrameSelfCoordPullback (I := I) (M := M) g α i m y *
-                      (covDerivLowerOrderCoeff (I := I) (M := M)
-                          g r s α m Idx I' Jdx J' y *
-                        chartPushedRaw I α
-                          (tensorChartComponentRaw (I := I) (M := M)
-                            g r s T₀ α I' J') y) := by
-          refine Finset.sum_congr rfl (fun I' _ => ?_)
-          refine Finset.sum_congr rfl (fun i _ => ?_)
-          rw [Finset.sum_comm]
-        rw [h3]
-        refine Finset.sum_congr rfl (fun I' _ => ?_)
-        rw [Finset.sum_comm]
-      rw [hReorder]
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      refine Finset.sum_congr rfl (fun J' _ => ?_)
-      unfold chartFrameTraceΓZerothCoeff
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl (fun m _ => ?_)
-      ring
-    rw [hPrincipal_block_eq, hZeroth_block_eq]
+      rw [hcoord_eq i m,
+        tensorChartComponentProjection_covariantDerivative_chartBasisVec_eq_euclidPartial_add_lowerOrder
+          (I := I) (M := M) g r s α T₀ m Idx Jdx hb]
+    have hLowerEq : ∀ m, L m = ∑ I', ∑ J', B m I' J' * U I' J' := by
+      intro m
+      dsimp only [L, B, U]
+      rw [covDerivLowerOrderTerm_def
+        (I := I) (M := M) g r s T₀ α m Idx Jdx y]
+      rw [← Finset.sum_product']
+      refine Finset.sum_congr rfl (fun p _ => ?_)
+      rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α
+        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α p.1 p.2) hy_mem]
+    have hPrincipal : (∑ i, ∑ m, C i m * D Idx Jdx m) =
+        ∑ I', ∑ J', ∑ m,
+          chartFrameTraceΓPrincipalCoeff (I := I) (M := M)
+            g r s α Idx Jdx I' J' m y * D I' J' m :=
+      frameTrace_principal_sum C D Idx Jdx
+    have hZeroth : (∑ i, ∑ m, C i m * L m) =
+        ∑ I', ∑ J', chartFrameTraceΓZerothCoeff (I := I) (M := M)
+          g r s α Idx Jdx I' J' y * U I' J' := by
+      simp only [hLowerEq]
+      exact frameTrace_zeroth_sum C B U
+    change chartFrameTraceΓCorrection (I := I) (M := M) g r s α T₀ Idx Jdx b =
+      (∑ I', ∑ J', ∑ m, chartFrameTraceΓPrincipalCoeff (I := I) (M := M)
+        g r s α Idx Jdx I' J' m y * D I' J' m) +
+      ∑ I', ∑ J', chartFrameTraceΓZerothCoeff (I := I) (M := M)
+        g r s α Idx Jdx I' J' y * U I' J'
+    rw [hTrace]
+    simp only [mul_add, Finset.sum_add_distrib]
+    rw [hPrincipal, hZeroth]
 
 end Elliptic
 end Analysis

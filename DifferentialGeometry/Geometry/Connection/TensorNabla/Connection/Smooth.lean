@@ -1,11 +1,23 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.TensorRS
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Smoothness
-import DifferentialGeometry.Bundle.Section
-import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.Contraction
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.Tactic.Cases
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+
+@[expose] public section
 
 namespace CovariantDerivative
 
@@ -21,6 +33,30 @@ def ContMDiffCovariantDerivativeLocally
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (k : WithTop ℕ∞) : Prop :=
   ∀ ⦃u : Set M⦄, IsOpen u → ContMDiffCovariantDerivativeOn E k cov.toFun u
+
+theorem contMDiffCovariantDerivativeLocally_congr
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (k : WithTop ℕ∞) :
+    ContMDiffCovariantDerivativeLocally D k ↔ ContMDiffCovariantDerivativeLocally C k := by
+  have transfer (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+      (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+        MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+      (hD : ContMDiffCovariantDerivativeLocally D k) :
+      ContMDiffCovariantDerivativeLocally C k := by
+    intro u hu
+    constructor
+    intro σ hσ
+    apply ((hD hu).contMDiff hσ).congr
+    intro y hy
+    congr 1
+    exact (hDC σ y ((hσ.mdifferentiableOn (by simp)).mdifferentiableAt
+      (hu.mem_nhds hy))).symm
+  exact ⟨transfer D C hDC, transfer C D (fun σ y hσ => (hDC σ y hσ).symm)⟩
 
 theorem ContMDiffCovariantDerivative.contMDiff_apply
     {𝕜 : Type*} [NontriviallyNormedField 𝕜]

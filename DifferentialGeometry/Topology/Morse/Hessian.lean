@@ -1,5 +1,33 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.SecondOrderComposition
-import DifferentialGeometry.Topology.Morse.CriticalPoint
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Holder.SecondOrderComposition
+public import DifferentialGeometry.Topology.Morse.CriticalPoint
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.QuadraticForm.Signature
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+
+public section
 
 open scoped ContDiff Topology Manifold
 
@@ -123,20 +151,32 @@ theorem sigNeg_chartHessianAt_comp_diffeomorph
 
 end Boundaryless
 
+section Subtype
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
+  {I : ModelWithCorners ℝ E H}
+
 theorem chartHessianAt_subtype
     (U : TopologicalSpace.Opens M) (f : M → ℝ) (x : U) :
     chartHessianAt (fun z => f (((extChartAt I x).symm z : U) : M)) (extChartAt I x x) =
       chartHessianAt (fun z => f ((extChartAt I (x : M)).symm z))
         (extChartAt I (x : M) (x : M)) := by
   have hp : extChartAt I x x = extChartAt I (x : M) (x : M) := rfl
-  rw [← hp]
-  apply chartHessianAt_congr_eventuallyEq
   let e := (chartAt H (x : M)).subtypeRestr (s := U) (⟨x⟩ : Nonempty U)
   have ht : I.symm (extChartAt I x x) ∈ e.target :=
     ((extChartAt I x).map_source (mem_extChartAt_source x)).2
   have hn := I.continuous_symm.continuousAt.preimage_mem_nhds (e.open_target.mem_nhds ht)
-  filter_upwards [hn] with z hz
-  exact congrArg f ((chartAt H (x : M)).subtypeRestr_symm_apply (⟨x⟩ : Nonempty U) hz)
+  have heq : (fun z => f (((extChartAt I x).symm z : U) : M)) =ᶠ[𝓝 (extChartAt I x x)]
+      (fun z => f ((extChartAt I (x : M)).symm z)) := by
+    filter_upwards [hn] with z hz
+    exact congrArg f ((chartAt H (x : M)).subtypeRestr_symm_apply (⟨x⟩ : Nonempty U) hz)
+  ext v
+  change (fderiv ℝ (fderiv ℝ (fun z => f (((extChartAt I x).symm z : U) : M)))
+    (extChartAt I x x)) v v =
+    (fderiv ℝ (fderiv ℝ (fun z => f ((extChartAt I (x : M)).symm z)))
+      (extChartAt I (x : M) (x : M))) v v
+  rw [← hp, heq.fderiv.fderiv_eq]
 
 theorem isNondegenerateCriticalPointAt_subtype_iff
     (U : TopologicalSpace.Opens M) {f : M → ℝ} {x : U} :
@@ -144,6 +184,8 @@ theorem isNondegenerateCriticalPointAt_subtype_iff
       IsNondegenerateCriticalPointAt I f (x : M) := by
   simp only [IsNondegenerateCriticalPointAt, isCriticalPointAt_subtype_iff,
     chartHessianAt_subtype]
+
+end Subtype
 
 theorem isNondegenerateCriticalPointAt_congr_eventuallyEq {f g : M → ℝ} {x : M}
     (h : f =ᶠ[𝓝 x] g) :

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
-import DifferentialGeometry.Analysis.Calculus.DiniComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.MovingSlope
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinPrefix
+module
+
+public import DifferentialGeometry.Analysis.Calculus.DiniComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.MovingSlope
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinPrefix
+
+public section
+
+
+open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
@@ -11,18 +15,18 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle (normSq0S)
-open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric (normSq0S)
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 section Topological
 
@@ -30,16 +34,16 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem lInjDomain_subset_of_le
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M) {tau rho : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) {tau rho : ℝ}
     (h : tau ≤ rho) :
-    lInjDomain S T x rho ⊆ lInjDomain S T x tau := by
+    lInjDomain S D T x rho ⊆ lInjDomain S D T x tau := by
   rintro Z ⟨sigma, hsigma, hmin⟩
   exact ⟨sigma, lt_of_le_of_lt h hsigma, hmin⟩
 
 theorem mem_lInjDomain_of_mem_lMinDomain_of_lt
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
-    {Z : E} {tau sigma : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S T x)
-    (htau : tau < sigma) : Z ∈ lInjDomain S T x tau :=
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M)
+    {Z : E} {tau sigma : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S D T x)
+    (htau : tau < sigma) : Z ∈ lInjDomain S D T x tau :=
   ⟨sigma, htau, hmin⟩
 
 end Topological
@@ -50,9 +54,9 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem lMinDomain_subset_lInjDomain_iff_lCutDomain_eq_empty
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M) (tau : ℝ) :
-    {Z : E | (Z, tau) ∈ lMinDomain S T x} ⊆ lInjDomain S T x tau ↔
-      lCutDomain S T x tau = ∅ := by
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (tau : ℝ) :
+    {Z : E | (Z, tau) ∈ lMinDomain S D T x} ⊆ lInjDomain S D T x tau ↔
+      lCutDomain S D T x tau = ∅ := by
   constructor
   · intro hsub
     rw [Set.eq_empty_iff_forall_notMem]
@@ -61,26 +65,26 @@ theorem lMinDomain_subset_lInjDomain_iff_lCutDomain_eq_empty
     exact hnot (hsub hmin)
   · intro hempty Z hZ
     by_contra hZnot
-    have hcut : Z ∈ lCutDomain S T x tau :=
+    have hcut : Z ∈ lCutDomain S D T x tau :=
       (mem_lCutDomain S T x tau Z).2 ⟨hZ, hZnot⟩
     rw [hempty] at hcut
     exact hcut
 
 theorem not_lMinDomain_subset_lInjDomain_of_mem_lCutDomain
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M) (tau : ℝ) {Z : E}
-    (hZ : Z ∈ lCutDomain S T x tau) :
-    ¬ {Z : E | (Z, tau) ∈ lMinDomain S T x} ⊆ lInjDomain S T x tau := by
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x : M) (tau : ℝ) {Z : E}
+    (hZ : Z ∈ lCutDomain S D T x tau) :
+    ¬ {Z : E | (Z, tau) ∈ lMinDomain S D T x} ⊆ lInjDomain S D T x tau := by
   intro hsub
   obtain ⟨hmin, hnot⟩ := (mem_lCutDomain S T x tau Z).1 hZ
   exact hnot (hsub hmin)
 
 theorem mem_lMinDomain_of_mem_lInjDomain_of_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : ℝ) (x : M) {Z : E} {tau sigma : ℝ} (htau : 0 < tau)
-    (hsigma : tau ≤ sigma) (hmin : (Z, sigma) ∈ lMinDomain S T x)
+    (hsigma : tau ≤ sigma) (hmin : (Z, sigma) ∈ lMinDomain S D T x)
     (hRm : ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K) :
-    (Z, tau) ∈ lMinDomain S T x :=
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ K) :
+    (Z, tau) ∈ lMinDomain S D T x :=
   lMinDomain_down_of_rm S hS K T x Z hmin htau hsigma hRm
 
 end PseudoMetric
@@ -91,23 +95,22 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 
 theorem mem_lMinDomain_of_mem_lInjDomain
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x : M) {Z : TangentSpace I x} {tau : ℝ} (htau : 0 < tau)
-    (hZ : Z ∈ lInjDomain S T x tau) :
-    (Z, tau) ∈ lMinDomain S T x := by
+    (hZ : Z ∈ lInjDomain S D T x tau) :
+    (Z, tau) ∈ lMinDomain S D T x := by
   obtain ⟨sigma, hsigma, hmin⟩ := hZ
   exact lMinDomain_down S hS T x Z hmin htau hsigma.le
 
 end Compact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Manifold Set
+open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
-open scoped ENNReal Manifold ContDiff Topology Bundle
+open scoped ENNReal _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -115,84 +118,83 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] [PreconnectedSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem upperRightDiniLE_normalized_riemannianEDistOf_of_lt_two_mul
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T tau K r : ℝ} (ht : T - tau ∈ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric (T - tau)))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric (T - tau)))
     (hK : 0 ≤ K) (hr : 0 < r) (x y : ℝ → M)
     (hx : ContMDiffAt 𝓘(ℝ, ℝ) I 1 x tau)
     (hy : ContMDiffAt 𝓘(ℝ, ℝ) I 1 y tau)
-    (hshort : (riemannianEDistOf (I := I) (S.base.metric (T - tau))
+    (hshort : (riemannianEDistOf (I := I) (S.metric (T - tau))
         (x tau) (y tau)).toReal < 2 * r)
     (hRic : ∀ z : M, ∀ w : TangentSpace I z,
-      (riemannianEDistOf (I := I) (S.base.metric (T - tau)) (x tau) z <
+      (riemannianEDistOf (I := I) (S.metric (T - tau)) (x tau) z <
           ENNReal.ofReal r ∨
-        riemannianEDistOf (I := I) (S.base.metric (T - tau)) (y tau) z <
+        riemannianEDistOf (I := I) (S.metric (T - tau)) (y tau) z <
           ENNReal.ofReal r) →
-      ricciTensor (I := I) (S.base.metric (T - tau)) z w w ≤
+      ricciTensor (I := I) (S.metric (T - tau)) z w w ≤
         ((Module.finrank ℝ E : ℝ) - 1) * K *
-          (S.base.metric (T - tau)).inner z w w) :
+          (S.metric (T - tau)).inner z w w) :
     UpperRightDiniLE (fun u : ℝ => (Real.sqrt tau)⁻¹ *
-        (riemannianEDistOf (I := I) (S.base.metric (T - u))
+        (riemannianEDistOf (I := I) (S.metric (T - u))
           (x u) (y u)).toReal) tau
       ((Real.sqrt tau)⁻¹ *
         (2 * ((Module.finrank ℝ E : ℝ) - 1) * K * r +
-          Real.sqrt ((S.base.metric (T - tau)).inner (x tau)
+          Real.sqrt ((S.metric (T - tau)).inner (x tau)
             (mfderiv 𝓘(ℝ, ℝ) I x tau (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I x tau (1 : ℝ))) +
-          Real.sqrt ((S.base.metric (T - tau)).inner (y tau)
+          Real.sqrt ((S.metric (T - tau)).inner (y tau)
             (mfderiv 𝓘(ℝ, ℝ) I y tau (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I y tau (1 : ℝ))))) :=
-  Extinction.Families.upperRightDiniLE_const_mul
+  DifferentialGeometry.Analysis.Calculus.upperRightDiniLE_const_mul
     (inv_nonneg.mpr (Real.sqrt_nonneg tau))
-    (Extinction.Families.upperRightDiniLE_of_forall_lt fun ε hε =>
+    (DifferentialGeometry.Analysis.Calculus.upperRightDiniLE_of_forall_lt fun ε hε =>
       eventually_slope_riemannianEDistOf_lt_of_lt_two_mul
         S hS ht hcomplete hK hr x y hx hy hshort hRic ε hε)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem upperRightDiniLE_normalized_riemannianEDistOf_of_two_mul_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T tau K r : ℝ} (ht : T - tau ∈ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric (T - tau)))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric (T - tau)))
     (hr : 0 < r) (x y : ℝ → M)
     (hx : ContMDiffAt 𝓘(ℝ, ℝ) I 1 x tau)
     (hy : ContMDiffAt 𝓘(ℝ, ℝ) I 1 y tau)
-    (hlong : 2 * r ≤ (riemannianEDistOf (I := I) (S.base.metric (T - tau))
+    (hlong : 2 * r ≤ (riemannianEDistOf (I := I) (S.metric (T - tau))
         (x tau) (y tau)).toReal)
     (hRic : ∀ z : M, ∀ w : TangentSpace I z,
-      (riemannianEDistOf (I := I) (S.base.metric (T - tau)) (x tau) z <
+      (riemannianEDistOf (I := I) (S.metric (T - tau)) (x tau) z <
           ENNReal.ofReal r ∨
-        riemannianEDistOf (I := I) (S.base.metric (T - tau)) (y tau) z <
+        riemannianEDistOf (I := I) (S.metric (T - tau)) (y tau) z <
           ENNReal.ofReal r) →
-      ricciTensor (I := I) (S.base.metric (T - tau)) z w w ≤
+      ricciTensor (I := I) (S.metric (T - tau)) z w w ≤
         ((Module.finrank ℝ E : ℝ) - 1) * K *
-          (S.base.metric (T - tau)).inner z w w) :
+          (S.metric (T - tau)).inner z w w) :
     UpperRightDiniLE (fun u : ℝ => (Real.sqrt tau)⁻¹ *
-        (riemannianEDistOf (I := I) (S.base.metric (T - u))
+        (riemannianEDistOf (I := I) (S.metric (T - u))
           (x u) (y u)).toReal) tau
       ((Real.sqrt tau)⁻¹ *
         (2 * ((Module.finrank ℝ E : ℝ) - 1) * ((2 / 3 : ℝ) * K * r + 1 / r) +
-          Real.sqrt ((S.base.metric (T - tau)).inner (x tau)
+          Real.sqrt ((S.metric (T - tau)).inner (x tau)
             (mfderiv 𝓘(ℝ, ℝ) I x tau (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I x tau (1 : ℝ))) +
-          Real.sqrt ((S.base.metric (T - tau)).inner (y tau)
+          Real.sqrt ((S.metric (T - tau)).inner (y tau)
             (mfderiv 𝓘(ℝ, ℝ) I y tau (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I y tau (1 : ℝ))))) :=
-  Extinction.Families.upperRightDiniLE_const_mul
+  DifferentialGeometry.Analysis.Calculus.upperRightDiniLE_const_mul
     (inv_nonneg.mpr (Real.sqrt_nonneg tau))
-    (Extinction.Families.upperRightDiniLE_of_forall_lt fun ε hε =>
+    (DifferentialGeometry.Analysis.Calculus.upperRightDiniLE_of_forall_lt fun ε hε =>
       eventually_slope_riemannianEDistOf_lt_of_two_mul_le
         S hS ht hcomplete hr x y hx hy hlong hRic ε hε)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
-open scoped Topology
+open scoped _root_.Topology
 
 theorem exists_reducedCost_upperRightDiniLE (n Lm LM : ℝ) (hn : 1 ≤ n)
     (hLm : 0 ≤ Lm) :
@@ -252,4 +254,4 @@ theorem exists_reducedCost_upperRightDiniLE (n Lm LM : ℝ) (hn : 1 ≤ n)
     rw [hexpand]
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

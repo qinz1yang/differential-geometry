@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+public import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransitionProfile
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
@@ -24,111 +25,48 @@ private def distanceExhaustionProfile (s : Real) : Real :=
 
 private theorem distanceExhaustionProfile_contDiff :
     ContDiff Real ∞ distanceExhaustionProfile := by
-  exact contDiff_id.mul
-    (Real.smoothTransition.contDiff.comp (contDiff_id.sub contDiff_const))
+  change ContDiff Real ∞ smoothTransitionProfile
+  exact smoothTransitionProfile_contDiff
 
 private theorem distanceExhaustionProfile_eq_zero {s : Real} (hs : s ≤ 1) :
     distanceExhaustionProfile s = 0 := by
-  rw [distanceExhaustionProfile,
-    Real.smoothTransition.zero_of_nonpos (sub_nonpos.mpr hs), mul_zero]
+  change smoothTransitionProfile s = 0
+  exact smoothTransitionProfile_eq_zero hs
 
 private theorem distanceExhaustionProfile_eq_self {s : Real} (hs : 2 ≤ s) :
     distanceExhaustionProfile s = s := by
-  rw [distanceExhaustionProfile,
-    Real.smoothTransition.one_of_one_le (by linarith), mul_one]
+  change smoothTransitionProfile s = s
+  exact smoothTransitionProfile_eq_self hs
 
-private theorem distanceExhaustionProfile_nonneg {s : Real} (hs : 0 ≤ s) :
-    0 ≤ distanceExhaustionProfile s :=
-  mul_nonneg hs (Real.smoothTransition.nonneg _)
+private theorem distanceExhaustionProfile_nonneg {s : Real} :
+    0 ≤ distanceExhaustionProfile s := by
+  change 0 ≤ smoothTransitionProfile s
+  exact smoothTransitionProfile_nonneg s
 
 private theorem distanceExhaustionProfile_monotone :
     Monotone distanceExhaustionProfile := by
-  intro a b hab
-  by_cases hb : b ≤ 1
-  · rw [distanceExhaustionProfile_eq_zero hb,
-      distanceExhaustionProfile_eq_zero (hab.trans hb)]
-  · by_cases ha : a ≤ 1
-    · rw [distanceExhaustionProfile_eq_zero ha]
-      exact distanceExhaustionProfile_nonneg (le_trans (by norm_num) (lt_of_not_ge hb).le)
-    · unfold distanceExhaustionProfile
-      calc
-        a * Real.smoothTransition (a - 1) ≤
-            b * Real.smoothTransition (a - 1) :=
-          mul_le_mul_of_nonneg_right hab (Real.smoothTransition.nonneg _)
-        _ ≤ b * Real.smoothTransition (b - 1) :=
-          mul_le_mul_of_nonneg_left
-            (Real.smoothTransition.monotone (sub_le_sub_right hab 1))
-            (le_trans (by norm_num) (lt_of_not_ge hb).le)
+  change Monotone smoothTransitionProfile
+  exact smoothTransitionProfile_monotone
 
 private theorem distanceExhaustionProfile_deriv_eq_zero {s : Real} (hs : s < 1) :
     deriv distanceExhaustionProfile s = 0 := by
-  have hloc : distanceExhaustionProfile =ᶠ[nhds s] fun _ => (0 : Real) := by
-    filter_upwards [Iio_mem_nhds hs] with y hy
-    exact distanceExhaustionProfile_eq_zero hy.le
-  rw [hloc.deriv_eq, deriv_const]
-
-private theorem distanceExhaustionProfile_deriv_eq_one {s : Real} (hs : 2 < s) :
-    deriv distanceExhaustionProfile s = 1 := by
-  have hloc : distanceExhaustionProfile =ᶠ[nhds s] id := by
-    filter_upwards [Ioi_mem_nhds hs] with y hy
-    exact distanceExhaustionProfile_eq_self hy.le
-  rw [hloc.deriv_eq, deriv_id]
+  change deriv smoothTransitionProfile s = 0
+  exact smoothTransitionProfile_deriv_eq_zero hs
 
 private theorem distanceExhaustionProfile_second_deriv_eq_zero_of_lt_one
     {s : Real} (hs : s < 1) :
     deriv (deriv distanceExhaustionProfile) s = 0 := by
-  have hloc : deriv distanceExhaustionProfile =ᶠ[nhds s] fun _ => (0 : Real) := by
-    filter_upwards [Iio_mem_nhds hs] with y hy
-    exact distanceExhaustionProfile_deriv_eq_zero hy
-  rw [hloc.deriv_eq, deriv_const]
-
-private theorem distanceExhaustionProfile_second_deriv_eq_zero_of_two_lt
-    {s : Real} (hs : 2 < s) :
-    deriv (deriv distanceExhaustionProfile) s = 0 := by
-  have hloc : deriv distanceExhaustionProfile =ᶠ[nhds s] fun _ => (1 : Real) := by
-    filter_upwards [Ioi_mem_nhds hs] with y hy
-    exact distanceExhaustionProfile_deriv_eq_one hy
-  rw [hloc.deriv_eq, deriv_const]
+  change deriv (deriv smoothTransitionProfile) s = 0
+  exact smoothTransitionProfile_second_deriv_eq_zero_of_lt_one hs
 
 private theorem exists_distanceExhaustionProfile_deriv_bounds :
     ∃ C : Real, 1 ≤ C ∧
       (∀ s : Real, |deriv distanceExhaustionProfile s| ≤ C) ∧
       (∀ s : Real, |deriv (deriv distanceExhaustionProfile) s| ≤ C) := by
-  have hderivSmooth : ContDiff Real ∞ (deriv distanceExhaustionProfile) :=
-    (contDiff_infty_iff_deriv.mp distanceExhaustionProfile_contDiff).2
-  have hderivCont : Continuous (deriv distanceExhaustionProfile) :=
-    hderivSmooth.continuous
-  have hsecondCont : Continuous (deriv (deriv distanceExhaustionProfile)) :=
-    ((contDiff_infty_iff_deriv.mp hderivSmooth).2).continuous
-  obtain ⟨s₁, -, hs₁⟩ :=
-    (isCompact_Icc (a := (1 : Real)) (b := 2)).exists_isMaxOn
-      (Set.nonempty_Icc.2 (by norm_num)) hderivCont.norm.continuousOn
-  obtain ⟨s₂, -, hs₂⟩ :=
-    (isCompact_Icc (a := (1 : Real)) (b := 2)).exists_isMaxOn
-      (Set.nonempty_Icc.2 (by norm_num)) hsecondCont.norm.continuousOn
-  let C := max 1 (max |deriv distanceExhaustionProfile s₁|
-    |deriv (deriv distanceExhaustionProfile) s₂|)
-  refine ⟨C, le_max_left _ _, ?_, ?_⟩
-  · intro s
-    by_cases hslo : s < 1
-    · rw [distanceExhaustionProfile_deriv_eq_zero hslo, abs_zero]
-      exact le_trans (by norm_num) (le_max_left _ _)
-    · by_cases hshi : 2 < s
-      · rw [distanceExhaustionProfile_deriv_eq_one hshi, abs_one]
-        exact le_max_left _ _
-      · push Not at hslo hshi
-        have hmax := Filter.eventually_principal.mp hs₁ s (Set.mem_Icc.2 ⟨hslo, hshi⟩)
-        exact hmax.trans (le_trans (le_max_left _ _) (le_max_right _ _))
-  · intro s
-    by_cases hslo : s < 1
-    · rw [distanceExhaustionProfile_second_deriv_eq_zero_of_lt_one hslo, abs_zero]
-      exact le_trans (by norm_num) (le_max_left _ _)
-    · by_cases hshi : 2 < s
-      · rw [distanceExhaustionProfile_second_deriv_eq_zero_of_two_lt hshi, abs_zero]
-        exact le_trans (by norm_num) (le_max_left _ _)
-      · push Not at hslo hshi
-        have hmax := Filter.eventually_principal.mp hs₂ s (Set.mem_Icc.2 ⟨hslo, hshi⟩)
-        exact hmax.trans (le_trans (le_max_right _ _) (le_max_right _ _))
+  change ∃ C : Real, 1 ≤ C ∧
+    (∀ s : Real, |deriv smoothTransitionProfile s| ≤ C) ∧
+    (∀ s : Real, |deriv (deriv smoothTransitionProfile) s| ≤ C)
+  exact exists_smoothTransitionProfile_deriv_bounds
 
 private theorem laplacian_comp_of_eventually_mdiff
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -212,7 +150,7 @@ private theorem hessFun_comp_of_contDiff
     hphiDeriv.contMDiff.comp hf
   have hgradf : ContMDiff I (I.prod (modelWithCornersSelf Real E)) ∞
       (T% fun y : M ↦ gradFun (I := I) g f y) :=
-    gradFun_contMDiff_total_section (I := I) g hf
+    gradFun_contMDiff_total (I := I) g hf
   have hgradEq :
       (fun y : M ↦ gradFun (I := I) g (phi ∘ f) y) =
         coeffFun • fun y : M ↦ gradFun (I := I) g f y := by
@@ -238,7 +176,7 @@ private theorem hessFun_comp_of_contDiff
   change hessFun (I := I) g (phi ∘ f) x v w = _
   rw [hessFun_eq_cov_grad (I := I) g
     (hphi.contMDiff.comp hf) x v w, hgradEq]
-  rw [(LeviCivita (I := I) g).isCovariantDerivativeOnUniv.leibniz
+  rw [(leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.leibniz
     ((hgradf x).mdifferentiableAt (by simp))
     ((hcoeff x).mdifferentiableAt (by simp))]
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
@@ -321,26 +259,26 @@ private theorem gInner_sq_le_mul
     (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
     (g.inner x v w) ^ 2 ≤ g.inner x v v * g.inner x w w := by
-  let D := (Tensor0SBundle.tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : PreInnerProductSpace.Core Real (TangentSpace I x) := D.toCore.toCore
   let : Inner Real (TangentSpace I x) := D.toCore.toCore.toInner
   have hcs := InnerProductSpace.Core.inner_mul_inner_self_le
     (𝕜 := Real) (F := TangentSpace I x) v w
   have hvw : Inner.inner Real v w = g.inner x v w := by
-    exact Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I) g x) v w
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) v w
   have hwv : Inner.inner Real w v = g.inner x v w := by
     calc
       Inner.inner Real w v = g.inner x w v :=
-        Tensor0SBundle.TangentMetricData.inner_eq
-          (Tensor0SBundle.tangentMetricData (I := I) g x) w v
+        DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) w v
       _ = g.inner x v w := g.symm x w v
   have hvv : Inner.inner Real v v = g.inner x v v := by
-    exact Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I) g x) v v
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) v v
   have hww : Inner.inner Real w w = g.inner x w w := by
-    exact Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I) g x) w w
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) w w
   rw [hvw, hwv, hvv, hww] at hcs
   simpa [Real.norm_eq_abs, pow_two] using hcs
 
@@ -379,15 +317,15 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_proper_distance_exhaustion
     [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)]
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
     (q : Real) (hq : 0 ≤ q)
-    (hRic : Geometry.Riemannian.BonnetMyers.RicciBoundedBelow (I := I) g
+    (hRic : DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow (I := I) g
       (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2)))
     (O : M) :
     ∃ h : M → Real, Continuous h ∧ IsProperMap h ∧
@@ -399,7 +337,7 @@ theorem exists_proper_distance_exhaustion
         g.inner x
             (gradientFun (I := I) g hbar x)
             (gradientFun (I := I) g hbar x) ≤ C ∧
-        laplacian (I := I) (LeviCivita (I := I) g) g hbar x ≤ C := by
+        laplacian (I := I) (leviCivitaConnection (I := I) g) g hbar x ≤ C := by
   let _ : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞))
       (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
@@ -414,11 +352,11 @@ theorem exists_proper_distance_exhaustion
   let _ : PseudoEMetricSpace M := inferInstance
   let _ : CompleteSpace M := hcomplete.complete
   let _ : MetricSpace M :=
-    Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I) (M := M)
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   let _ : ProperSpace M :=
-    Geometry.Riemannian.HopfRinow.properSpace_riemMetric
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.properSpace_riemMetric
         (I := I) (M := M) hcomplete.complete g
-        (fun x v ↦ Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        (fun x v ↦ DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) g x v)
   obtain ⟨D, hD, hDfirst, hDsecond⟩ :=
     exists_distanceExhaustionProfile_deriv_bounds
@@ -433,7 +371,7 @@ theorem exists_proper_distance_exhaustion
     le_max_left _ _, ?_⟩
   · intro x
     exact le_add_of_nonneg_right
-      (distanceExhaustionProfile_nonneg dist_nonneg)
+      distanceExhaustionProfile_nonneg
   · intro x
     by_cases hx : x = O
     · subst x
@@ -452,14 +390,14 @@ theorem exists_proper_distance_exhaustion
     · have hfin :
           riemannianEDistOf (I := I) g O x ≠ (⊤ : ENNReal) := by
         simpa [riemannianEDistOf] using
-          (Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+          (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
             (I := I) O x)
       obtain ⟨tail, hrhoSmooth, hrhoValue, hrhoUpper, hrhoDiff,
           hrhoGrad, hrhoNorm, hrhoLap⟩ :=
         exists_calabiData_of_complete_metric (I := I) (M := M)
           g hcomplete q hq hRic (Ne.symm hx) hfin
       let rho : M → Real := fun y ↦
-        tail.initialLength + Geometry.Riemannian.Exponential.branchRadius
+        tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius
           (I := I) g tail.branch y
       let hbar : M → Real := fun y ↦
         1 + distanceExhaustionProfile (rho y)
@@ -470,7 +408,7 @@ theorem exists_proper_distance_exhaustion
         ((contDiff_infty_iff_deriv.mp
           distanceExhaustionProfile_contDiff).2).differentiable (by simp)
       have hrhoValue' : rho x = dist O x := by
-        rw [Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
+        rw [DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
           (I := I) (M := M)]
         exact hrhoValue
       have hbarSmooth : ContMDiffAt I 𝓘(Real, Real) ∞ hbar x := by
@@ -484,7 +422,7 @@ theorem exists_proper_distance_exhaustion
         have hprofile : distanceExhaustionProfile (dist O y) ≤
             distanceExhaustionProfile (rho y) := by
           apply distanceExhaustionProfile_monotone
-          rw [Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
+          rw [DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
             (I := I) (M := M)]
           exact hy
         linarith
@@ -513,7 +451,7 @@ theorem exists_proper_distance_exhaustion
           g.inner x
               (gradientFun (I := I) g hbar x)
               (gradientFun (I := I) g hbar x) ≤ C := by
-        rw [hgradEq, Geometry.Riemannian.Exponential.gInner_smul_self
+        rw [hgradEq, DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self
           (I := I) g x, hrhoNorm]
         simp only [mul_one]
         have habs := hDfirst (rho x)
@@ -522,15 +460,15 @@ theorem exists_proper_distance_exhaustion
           simpa [abs_of_nonneg (le_trans (by norm_num) hD)] using habs
         exact hsq.trans (le_trans (le_max_left _ _) (le_max_right _ _))
       have hlapEq := laplacian_comp_of_eventually_mdiff
-        (I := I) (LeviCivita (I := I) g) g hprofileDiff
+        (I := I) (leviCivitaConnection (I := I) g) g hprofileDiff
           (hprofileDerivDiff (rho x)) hrhoDiff hrhoGrad
       have hlapBound :
-          laplacian (I := I) (LeviCivita (I := I) g) g hbar x ≤ C := by
+          laplacian (I := I) (leviCivitaConnection (I := I) g) g hbar x ≤ C := by
         have hcompGrad := grad_comp_mdiffAt (I := I) g hprofileDiff
           (hprofileDerivDiff (rho x)) hrhoDiff hrhoGrad
         have haddLap :
-            laplacian (I := I) (LeviCivita (I := I) g) g hbar x =
-              laplacian (I := I) (LeviCivita (I := I) g) g
+            laplacian (I := I) (leviCivitaConnection (I := I) g) g hbar x =
+              laplacian (I := I) (leviCivitaConnection (I := I) g) g
                 (fun y ↦ distanceExhaustionProfile (rho y)) x := by
           apply laplacian_add_const (I := I)
           · exact Filter.Eventually.mono hrhoDiff fun y hy ↦
@@ -559,20 +497,20 @@ theorem exists_proper_distance_exhaustion
               deriv (deriv distanceExhaustionProfile) (rho x) ≤ D :=
             (le_abs_self _).trans (hDsecond (rho x))
           have hrhoLap' :
-              laplacian (I := I) (LeviCivita (I := I) g) g rho x ≤
+              laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x ≤
                 2 * n + n * q := by
             have hfrac : 2 * n / dist O x ≤ 2 * n := by
               rw [div_le_iff₀ hrpos]
               nlinarith
             have hdistEq : (riemannianEDist I O x).toReal = dist O x :=
               hrhoValue.symm.trans hrhoValue'
-            change laplacian (I := I) (LeviCivita (I := I) g) g rho x ≤
+            change laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x ≤
               2 * n / (riemannianEDist I O x).toReal + n * q at hrhoLap
             rw [hdistEq] at hrhoLap
             exact hrhoLap.trans (add_le_add hfrac le_rfl)
           have htarget :
               deriv distanceExhaustionProfile (rho x) *
-                    laplacian (I := I) (LeviCivita (I := I) g) g rho x +
+                    laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x +
                   deriv (deriv distanceExhaustionProfile) (rho x) ≤
                 D * (2 * n + n * q) + D := by
             have hbase : 0 ≤ 2 * n + n * q := by positivity
@@ -585,8 +523,8 @@ theorem exists_proper_distance_exhaustion
       refine ⟨hbar, hbarSmooth, ?_, hbarUpper, hgradBound, hlapBound⟩
       simp only [hbar, h, hrhoValue']
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_proper_distance_exhaustion_with_hessian_bound
     [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)]
     [ConnectedSpace M]
@@ -620,11 +558,11 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
   let _ : PseudoEMetricSpace M := inferInstance
   let _ : CompleteSpace M := hcomplete.complete
   let _ : MetricSpace M :=
-    Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I) (M := M)
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   let _ : ProperSpace M :=
-    Geometry.Riemannian.HopfRinow.properSpace_riemMetric
+    DifferentialGeometry.Geometry.Comparison.HopfRinow.properSpace_riemMetric
         (I := I) (M := M) hcomplete.complete g
-        (fun x v ↦ Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        (fun x v ↦ DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) g x v)
   obtain ⟨D, hD, hDfirst, hDsecond⟩ :=
     exists_distanceExhaustionProfile_deriv_bounds
@@ -638,7 +576,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
     le_max_left _ _, ?_⟩
   · intro x
     exact le_add_of_nonneg_right
-      (distanceExhaustionProfile_nonneg dist_nonneg)
+      distanceExhaustionProfile_nonneg
   · intro x
     by_cases hx : x = O
     · subst x
@@ -656,15 +594,15 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
       · intro v
         rw [hessFun_const]
         exact mul_nonneg (le_trans (by norm_num) (le_max_left _ _))
-          (Geometry.Riemannian.Exponential.gInner_self_nonneg (I := I) g O v)
+          (DifferentialGeometry.metric_inner_self_nonneg (I := I) g O v)
     · have hfin :
           riemannianEDistOf (I := I) g O x ≠ (⊤ : ENNReal) := by
         simpa [riemannianEDistOf] using
-          (Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+          (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
             (I := I) O x)
-      have hEnorm : Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g := by
+      have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
         intro y v
-        exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) g y v
       have hfin' : riemannianEDist I O x ≠ (⊤ : ENNReal) := by
         simpa [riemannianEDistOf] using hfin
@@ -679,7 +617,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
       have hprofileDiff : Differentiable Real distanceExhaustionProfile :=
         distanceExhaustionProfile_contDiff.differentiable (by simp)
       have hrhoValue' : rho x = dist O x := by
-        rw [Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
+        rw [DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
           (I := I) (M := M)]
         exact hrhoValue
       have hprofileOn : ContMDiffOn I 𝓘(Real, Real) ∞
@@ -695,7 +633,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
         have hprofile : distanceExhaustionProfile (dist O y) ≤
             distanceExhaustionProfile (rho y) := by
           apply distanceExhaustionProfile_monotone
-          rw [Geometry.Riemannian.HopfRinow.riemMetric_dist_eq
+          rw [DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_dist_eq
             (I := I) (M := M)]
           exact hy
         linarith
@@ -724,7 +662,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
           g.inner x
               (gradientFun (I := I) g hbar x)
               (gradientFun (I := I) g hbar x) ≤ C := by
-        rw [hgradEq, Geometry.Riemannian.Exponential.gInner_smul_self
+        rw [hgradEq, DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self
           (I := I) g x, hrhoNorm]
         simp only [mul_one]
         have habs := hDfirst (rho x)
@@ -748,7 +686,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
             distanceExhaustionProfile_second_deriv_eq_zero_of_lt_one hr]
           simp only [zero_mul, zero_add]
           exact mul_nonneg (le_trans (by norm_num) (le_max_left _ _))
-            (Geometry.Riemannian.Exponential.gInner_self_nonneg (I := I) g x v)
+            (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v)
         · have hrone : 1 ≤ dist O x := le_of_not_gt hr
           have hrpos : 0 < dist O x := lt_of_lt_of_le (by norm_num) hrone
           have hDnonneg : 0 ≤ D := le_trans (by norm_num) hD
@@ -761,7 +699,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
               deriv (deriv distanceExhaustionProfile) (rho x) ≤ D :=
             (le_abs_self _).trans (hDsecond (rho x))
           have hqnonneg : 0 ≤ g.inner x v v :=
-            Geometry.Riemannian.Exponential.gInner_self_nonneg (I := I) g x v
+            DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v
           have hfrac : 2 * g.inner x v v / dist O x ≤
               2 * g.inner x v v := by
             rw [div_le_iff₀ hrpos]
@@ -820,7 +758,7 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E]
@@ -828,7 +766,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
-
 
 omit [I.Boundaryless] [T2Space M] in
 theorem exists_constant_proper_exhaustion_with_gradient_laplacian_bound
@@ -844,7 +781,7 @@ theorem exists_constant_proper_exhaustion_with_gradient_laplacian_bound
           Real.sqrt ((G t).inner x
             (gradientFun (I := I) (G t) hbar x)
             (gradientFun (I := I) (G t) hbar x)) ≤ 1 * h x ∧
-          laplacian (I := I) (LeviCivita (I := I) (G t)) (G t) hbar x ≤ 1 * h x := by
+          laplacian (I := I) (leviCivitaConnection (I := I) (G t)) (G t) hbar x ≤ 1 * h x := by
   refine ⟨fun _ => 1, rfl, continuous_const, isProperMap_const 1,
     fun _ => le_rfl, ?_⟩
   intro t x

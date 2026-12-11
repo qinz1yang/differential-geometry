@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.MetricSpace.CompactBaseIsometry
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.MetricSpace.CompactBaseIsometry
+public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+
+public section
 
 set_option autoImplicit false
 

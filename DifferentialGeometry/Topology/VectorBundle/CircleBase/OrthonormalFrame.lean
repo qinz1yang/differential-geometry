@@ -1,21 +1,10 @@
-import DifferentialGeometry.Topology.VectorBundle.CircleBase.ZeroSectionOrientation
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.Quotient
+module
 
-/-!
-# Oriented rank-two bundles over the circle have a smooth orthonormal frame (P1a)
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+public import DifferentialGeometry.Topology.VectorBundle.CircleBase.ZeroSectionOrientation
 
-F7-LFR51 item P1a (frozen statement in `build-logs/scratch/F7-LFR51/P1Inputs.lean`), on the path
-LFR54 → `ZeroModel.solidTorus`: a smooth Riemannian rank-two bundle over `AddCircle 1` whose total
-space carries a smooth orientation has a smooth global orthonormal frame
-(`exists_orthonormal_frame_of_orientable_totalSpace_circle`).
-
-Route: a frame along the covering line on `(-1, 3)` (`exists_orthonormal_along_Ioo`); its holonomy
-over one period is a rotation by the orientation of the total space (`planeDet_frameShift_pos`);
-rotating back through `smoothTransition t · α` makes the frame agree with its shift at `t = 1`,
-where the two are blended (`exists_blend_along`); the resulting frame is periodic near a point and
-descends to the circle (`exists_orthonormal_frame_of_periodic_along`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -34,8 +23,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 
 omit [FiniteDimensional ℝ F] [∀ b, InnerProductSpace ℝ (V b)] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- Smoothness descends along the covering map at a point. -/
-theorem contMDiffAt_of_comp_coe {g : AddCircle (1 : ℝ) → TotalSpace F V} {t : ℝ}
+private theorem contMDiffAt_of_comp_coe {g : AddCircle (1 : ℝ) → TotalSpace F V} {t : ℝ}
     (h : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
       (fun s : ℝ => g ((s : ℝ) : AddCircle (1 : ℝ))) t) :
     ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞ g ((t : ℝ) : AddCircle (1 : ℝ)) := by
@@ -57,10 +45,7 @@ theorem contMDiffAt_of_comp_coe {g : AddCircle (1 : ℝ) → TotalSpace F V} {t 
 
 omit [FiniteDimensional ℝ F] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-/-- **Descent of a frame along the line.** A smooth orthonormal frame along the covering line on an
-open set containing `[c₀, c₀ + 1]` that is one-periodic near `c₀` gives a smooth orthonormal frame
-of the bundle over the circle. -/
-theorem exists_orthonormal_frame_of_periodic_along {D : Set ℝ} (hD : IsOpen D) {c₀ : ℝ}
+private theorem exists_orthonormal_frame_of_periodic_along {D : Set ℝ} (hD : IsOpen D) {c₀ : ℝ}
     (hIcc : Icc c₀ (c₀ + 1) ⊆ D) {w : Fin 2 → (t : ℝ) → V t}
     (hw : ∀ i, ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
       (fun t : ℝ => (⟨(t : AddCircle (1 : ℝ)), w i t⟩ : TotalSpace F V)) D)
@@ -86,7 +71,7 @@ theorem exists_orthonormal_frame_of_periodic_along {D : Set ℝ} (hD : IsOpen D)
   let s : Fin 2 → (b : AddCircle (1 : ℝ)) → V b := fun i b =>
     cast (congrArg V (hrep b)) (w i (rep b))
   have hs : ∀ i b, (⟨b, s i b⟩ : TotalSpace F V) = ⟨((rep b : ℝ) : AddCircle (1 : ℝ)), w i (rep b)⟩ :=
-    fun i b => totalSpace_mk_cast (hrep b) (w i (rep b))
+    fun i b => Bundle.TotalSpace.mk_cast (hrep b) (w i (rep b))
   have hDmem : ∀ b, rep b ∈ D := fun b => hIcc (Ico_subset_Icc_self (hrepmem b))
   refine ⟨s, fun i => ?_, fun b => ?_⟩
   · intro b
@@ -129,9 +114,6 @@ theorem exists_orthonormal_frame_of_periodic_along {D : Set ℝ} (hD : IsOpen D)
     · exact (inner_cast_cast (hrep b) _ _).trans (inner_self_of_orthonormal h 1)
     · exact (inner_cast_cast (hrep b) _ _).trans (inner_zero_one_of_orthonormal h)
 
-/-- **P1a (oriented rank-two bundles over the circle).** A smooth Riemannian bundle of rank two over
-`AddCircle 1` whose total space carries a smooth orientation has a smooth global orthonormal
-frame. -/
 theorem exists_orthonormal_frame_of_orientable_totalSpace_circle
     (hF : Module.finrank ℝ F = 2)
     (oV : DifferentialGeometry.Topology.Manifold.SmoothOrientation (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F))
@@ -161,7 +143,6 @@ theorem exists_orthonormal_frame_of_orientable_totalSpace_circle
     exact hhol
   obtain ⟨α, hα, hβ⟩ := exists_cos_sin_eq (inner_sq_add_inner_sq_eq_one h2 hy hx)
   have hrot : y = planeRot α x := eq_planeRot_of_planeDet_pos h2 hy hx hpos hα hβ
-  -- rotate the frame back through `smoothTransition t · α`
   let u' : Fin 2 → (t : ℝ) → V t := fun i t =>
     planeRot (-(Real.smoothTransition t * α)) (fun j => u j t) i
   have hst : ContDiff ℝ ∞ (fun t : ℝ => -(Real.smoothTransition t * α)) :=
@@ -186,7 +167,6 @@ theorem exists_orthonormal_frame_of_orientable_totalSpace_circle
   have heq : ∀ i, frameShift V u' i 1 = u' i 1 := fun i => by
     rw [hsh i]
     exact (congrFun hu'1 i).symm
-  -- blend `u'` with its shift at `t = 1`
   let U' : Set ℝ := (fun t => t - 1) ⁻¹' Ioo (-1) 3 ∩ Ioo (3 / 4) (5 / 4)
   have hU' : IsOpen U' :=
     (isOpen_Ioo.preimage (continuous_id.sub continuous_const)).inter isOpen_Ioo

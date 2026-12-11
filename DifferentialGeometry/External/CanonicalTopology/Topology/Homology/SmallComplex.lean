@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallChains
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallChains
+
+@[expose] public section
 
 /-! # The actual small singular chain subcomplex -/
 

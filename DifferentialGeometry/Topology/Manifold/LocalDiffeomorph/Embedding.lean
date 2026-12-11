@@ -1,14 +1,30 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.SmoothEmbedding
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.PUnit
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.PUnit
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.Manifold
 
-open Function Manifold Set
-open scoped ContDiff Manifold _root_.Topology
+open Function _root_.Manifold Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -99,6 +115,6 @@ theorem diffeomorph_isSmoothEmbedding (f : M ≃ₘ⟮I, J⟯ N) :
     IsSmoothEmbedding I J ∞ f :=
   localDiffeomorph_isSmoothEmbedding_of_injective f.isLocalDiffeomorph f.injective
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.Manifold
 
 end

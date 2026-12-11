@@ -1,27 +1,24 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStep
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
+module
 
-/-!
-# Frozen vertices in a relative terminal stage
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
+public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithToriProfile
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLedger
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+public import DifferentialGeometry.Topology.FundamentalGroup.InjectiveCompHomeomorph
 
-The protected branch of BR's existing stage invariant makes every port of a frozen piece
-incompressible. With a positive seam count, its actual interior hyperbolic geometry gives a
-freely indecomposable, noncyclic vertex group at every basepoint. If protected seams are empty
-and frozen pieces are present, the seam count is zero and the positive-port argument does not
-apply.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -38,37 +35,31 @@ theorem pieceBoundaryTori_incompressible_of_incident_protected
     (hr : ∀ j, σ.toTorus.rightPiece j = i → j ∈ σ.prot) :
     (σ.toTorus.pieceBoundaryTori i).incompressible := by
   intro m x
-  apply GC.Topology.injective_inner_of_composite _ (σ.toTorus.pieceToCarrier i) x
-  let s := (Fintype.equivFin (σ.toTorus.OwnedSide i)).symm m
-  obtain ⟨f, hf, hfeq⟩ : ∃ f : C(Torus, (NoCuts.carrier Q).Carrier),
-      (∀ t, Function.Injective (FundamentalGroup.map f t)) ∧ ∀ t,
-        σ.toTorus.cutMap (σ.toTorus.sideCollar s.val (t, halfZero)) = f t := by
-    rcases hs : s.val with j | j | j
-    · have hj : σ.toTorus.leftPiece j = i := by
-        have ho := s.property
-        rw [hs] at ho
-        exact ho
-      refine ⟨σ.toTorus.seamTorus j, hInc ⟨j, hl j hj⟩, ?_⟩
+  apply DifferentialGeometry.Topology.injective_inner_of_composite _ (σ.toTorus.pieceToCarrier i) x
+  have key : ∀ s : σ.toTorus.OwnedSide i,
+      ∃ f : C(Torus, (Geometrization.carrier Q).Carrier),
+        (∀ t, Function.Injective (FundamentalGroup.map f t)) ∧ ∀ t,
+          σ.toTorus.cutMap (σ.toTorus.sideCollar s.val (t, halfZero)) = f t := by
+    intro s
+    rcases s with ⟨s, hs⟩
+    rcases s with j | j | j
+    · refine ⟨σ.toTorus.seamTorus j, hInc ⟨j, hl j hs⟩, ?_⟩
       intro t
       change σ.toTorus.cutMap (σ.toTorus.pairing.leftCollar j (t, halfZero)) = _
       rw [σ.toTorus.pairing.left_zero]
       exact (σ.toTorus.seamTorus_eq_cutMap j t).symm
-    · have hj : σ.toTorus.rightPiece j = i := by
-        have ho := s.property
-        rw [hs] at ho
-        exact ho
-      let ψ := (σ.toTorus.pairing.matching j).symm.toHomeomorph
+    · let ψ := (σ.toTorus.pairing.matching j).symm.toHomeomorph
       refine ⟨(σ.toTorus.seamTorus j).comp (ψ : C(Torus, Torus)),
-        (forall_injective_comp_homeomorph_iff _ ψ).mpr (hInc ⟨j, hr j hj⟩), ?_⟩
+        (forall_injective_comp_homeomorph_iff _ ψ).mpr (hInc ⟨j, hr j hs⟩), ?_⟩
       intro t
-      change σ.toTorus.cutMap (σ.toTorus.pairing.rightCollar j (t, halfZero)) = _
-      rw [σ.toTorus.pairing.right_zero]
-      change σ.toTorus.cutMap (σ.toTorus.pairing.rightParam j t) =
+      change σ.toTorus.cutMap (σ.toTorus.pairing.rightCollar j (t, halfZero)) =
         σ.toTorus.seamTorus j ((σ.toTorus.pairing.matching j).symm t)
+      rw [σ.toTorus.pairing.right_zero]
       simpa only [Diffeomorph.apply_symm_apply] using
         (σ.toTorus.seamTorus_eq_cutMap_right j
           ((σ.toTorus.pairing.matching j).symm t)).symm
     · exact (Fin.cast σ.toTorus.externalCount_eq_zero j).elim0
+  obtain ⟨f, hf, hfeq⟩ := key ((Fintype.equivFin (σ.toTorus.OwnedSide i)).symm m)
   have heq : (σ.toTorus.pieceToCarrier i).comp
       ((σ.toTorus.pieceBoundaryTori i).boundaryMap m) = f := by
     ext t
@@ -97,4 +88,4 @@ theorem frozen_indecomposableNoncyclic
   exact σ.toTorus.indecomposableNoncyclic_of_hyperbolic i
     (σ.frozen_ports_incompressible hInc i hi) (σ.toTorus.card_ownedSide_pos hn i) g hg x
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

@@ -1,18 +1,20 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
-import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
+public import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
+public import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph
 
-open Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -22,10 +24,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_isCompact_basepoint_images_of_metric_bounds
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
     (hvol : riemannianVolumeMeasure I M g Set.univ < ⊤)
@@ -58,7 +59,7 @@ theorem exists_isCompact_basepoint_images_of_metric_bounds
       exact isCompact_empty⟩
   let μ := riemannianVolumeMeasure I M g
   let _ : MeasureTheory.IsFiniteMeasure μ := ⟨hvol⟩
-  let _ : μ.IsOpenPosMeasure := Integral.Measure.riemannianVolumeMeasure_isOpenPosMeasure g
+  let _ : μ.IsOpenPosMeasure := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure g
   let c : ℝ≥0∞ := ENNReal.ofReal (Real.sqrt (C ^ Module.finrank ℝ E))
   have hc : 0 < c := ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr (pow_pos hC _))
   have hctop : c ≠ ⊤ := ENNReal.ofReal_ne_top
@@ -94,7 +95,7 @@ theorem exists_isCompact_basepoint_images_of_metric_bounds
           · exact (g.pos y w hw).le
         have hcoef : C ≤ (C + 1) ^ 2 := by nlinarith
         exact (hquad y hy w).2.trans (mul_le_mul_of_nonneg_right hcoef hnn)
-      have hd := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      have hd := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
         g g Φ x z hr hL hsource hupper hz'
       change riemannianEDistOf g (Φ x) (Φ z) < ENNReal.ofReal ((C + 1) * r)
       rw [ENNReal.ofReal_mul hL.le]
@@ -136,4 +137,4 @@ theorem exists_isCompact_basepoint_images_of_metric_approximation
   have hb := mul_le_mul_of_nonneg_right hε hnn
   constructor <;> nlinarith only [hl, hu, hb, hnn]
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph

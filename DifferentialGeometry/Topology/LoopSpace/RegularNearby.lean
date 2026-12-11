@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularHomotopy
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+module
 
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+public import DifferentialGeometry.Topology.LoopSpace.RegularHomotopy
 
+public section
 
 noncomputable section
 
@@ -16,9 +18,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [Nonempty M]
-
-
-
 
 theorem exists_regular_nearby_homotopy_radius (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e) (hemb : _root_.Topology.IsEmbedding e)

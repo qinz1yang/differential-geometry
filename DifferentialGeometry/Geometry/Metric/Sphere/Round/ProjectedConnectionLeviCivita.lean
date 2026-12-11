@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
-import DifferentialGeometry.Geometry.Connection.Realization.Embedding
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import Mathlib.Analysis.InnerProductSpace.Calculus
+module
 
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Geometry.Connection.Realization.Embedding
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
+public import DifferentialGeometry.Analysis.Calculus.InnerProduct
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.LeviCivitaAgreement
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -20,45 +24,27 @@ namespace Geometry
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)]
 
-
 noncomputable def innerCoordFun (w : E) : C^∞⟮𝓡 n, sphere (0 : E) 1; ℝ⟯ :=
   ⟨fun p => ⟪w, (↑p : E)⟫, ((innerSL ℝ w).contMDiff).comp contMDiff_coe_sphere⟩
 
 omit [FiniteDimensional ℝ E] in
 theorem mfderiv_innerCoordFun (w : E) (p : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) p) :
     mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (innerCoordFun (E := E) (n := n) w) p v = ⟪w, dIncl (n := n) p v⟫ := by
-  have : InnerProductSpace ℝ (TangentSpace 𝓘(ℝ, E) (↑p : E)) :=
-    inferInstanceAs (InnerProductSpace ℝ E)
-  have hιC : ContMDiffAt (𝓡 n) 𝓘(ℝ, E) ∞ ((↑) : sphere (0 : E) 1 → E) p :=
-    contMDiff_coe_sphere.contMDiffAt
-  have hι : HasMFDerivAt (𝓡 n) 𝓘(ℝ, E) ((↑) : sphere (0 : E) 1 → E) p (dIncl (n := n) p) :=
-    (hιC.mdifferentiableAt (by simp)).hasMFDerivAt
-  have hL : HasMFDerivAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (innerSL ℝ w) ((↑p : E)) (innerSL ℝ w) :=
-    (innerSL ℝ w).hasFDerivAt.hasMFDerivAt
-  have hfun : (⇑(innerCoordFun (E := E) (n := n) w)) = (innerSL ℝ w) ∘
-    ((↑) : sphere (0 : E) 1 → E) := by
-    funext q
-    rfl
-  have hcomp : HasMFDerivAt (𝓡 n) 𝓘(ℝ, ℝ) ((innerSL ℝ w) ∘ ((↑) : sphere (0 : E) 1 → E)) p
-      ((innerSL ℝ w).comp (dIncl (n := n) p)) := hL.comp p hι
-  rw [hfun, hcomp.mfderiv]
-  rfl
+  have hcoe : MDifferentiableAt (𝓡 n) 𝓘(ℝ, E) ((↑) : sphere (0 : E) 1 → E) p :=
+    contMDiff_coe_sphere.mdifferentiableAt one_ne_zero
+  change mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (fun q : sphere (0 : E) 1 => ⟪w, (↑q : E)⟫) p v =
+    ⟪w, (show E from mfderiv (𝓡 n) 𝓘(ℝ, E) ((↑) : sphere (0 : E) 1 → E) p v)⟫
+  exact DifferentialGeometry.Analysis.mfderiv_inner_left (I := 𝓡 n)
+    (M := sphere (0 : E) 1) w hcoe v
 
 omit [FiniteDimensional ℝ E] in
 theorem mfderiv_inner_left (w : E) {F : sphere (0 : E) 1 → E} {x : sphere (0 : E) 1}
     (hF : MDifferentiableAt (𝓡 n) 𝓘(ℝ, E) F x) (v : TangentSpace (𝓡 n) x) :
     mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (fun p => ⟪w, F p⟫) x v
       = ⟪w, mfderiv (𝓡 n) 𝓘(ℝ, E) F x v⟫ := by
-  have : InnerProductSpace ℝ (TangentSpace 𝓘(ℝ, E) (F x)) :=
-    inferInstanceAs (InnerProductSpace ℝ E)
-  have hL : HasMFDerivAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (innerSL ℝ w) (F x) (innerSL ℝ w) :=
-    (innerSL ℝ w).hasFDerivAt.hasMFDerivAt
-  have hcomp : HasMFDerivAt (𝓡 n) 𝓘(ℝ, ℝ) ((innerSL ℝ w) ∘ F) x
-      ((innerSL ℝ w).comp (mfderiv (𝓡 n) 𝓘(ℝ, E) F x)) := hL.comp x hF.hasMFDerivAt
-  have hfun : (fun p => ⟪w, F p⟫) = (innerSL ℝ w) ∘ F := by
-    funext q; simp
-  rw [hfun, hcomp.mfderiv]
-  rfl
+  change mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (fun p => ⟪w, F p⟫) x v =
+    ⟪w, (show E from mfderiv (𝓡 n) 𝓘(ℝ, E) F x v)⟫
+  exact DifferentialGeometry.Analysis.mfderiv_inner_left (I := 𝓡 n) w hF v
 
 omit [FiniteDimensional ℝ E] in
 theorem mvfderiv_inner_left (w : E) {F : sphere (0 : E) 1 → E} {x : sphere (0 : E) 1}
@@ -76,18 +62,10 @@ theorem mfderiv_inner {F G : sphere (0 : E) 1 → E} {x : sphere (0 : E) 1}
     (v : TangentSpace (𝓡 n) x) :
     mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (fun b => ⟪F b, G b⟫) x v
       = ⟪mfderiv (𝓡 n) 𝓘(ℝ, E) F x v, G x⟫ + ⟪F x, mfderiv (𝓡 n) 𝓘(ℝ, E) G x v⟫ := by
-  have hB : HasMFDerivAt 𝓘(ℝ, E × E) 𝓘(ℝ, ℝ) (fun p : E × E => ⟪p.1, p.2⟫) (F x, G x)
-      (fderivInnerCLM ℝ (F x, G x)) :=
-    (isBoundedBilinearMap_inner (𝕜 := ℝ) (E := E) |>.hasFDerivAt (F x, G x)).hasMFDerivAt
-  have hpair : HasMFDerivAt (𝓡 n) 𝓘(ℝ, E × E) (fun b => (F b, G b)) x
-      ((mfderiv (𝓡 n) 𝓘(ℝ, E) F x).prod (mfderiv (𝓡 n) 𝓘(ℝ, E) G x)) :=
-    hF.hasMFDerivAt.prodMk hG.hasMFDerivAt
-  have hcomp := (hB.comp x hpair).mfderiv
-  rw [show (fun b => ⟪F b, G b⟫) = (fun p : E × E => ⟪p.1, p.2⟫) ∘ (fun b => (F b, G b)) from rfl,
-    hcomp]
-  change ⟪F x, mfderiv (𝓡 n) 𝓘(ℝ, E) G x v⟫ + ⟪mfderiv (𝓡 n) 𝓘(ℝ, E) F x v, G x⟫
-    = ⟪mfderiv (𝓡 n) 𝓘(ℝ, E) F x v, G x⟫ + ⟪F x, mfderiv (𝓡 n) 𝓘(ℝ, E) G x v⟫
-  ring
+  change mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (fun b => ⟪F b, G b⟫) x v =
+    ⟪(show E from mfderiv (𝓡 n) 𝓘(ℝ, E) F x v), G x⟫ +
+      ⟪F x, (show E from mfderiv (𝓡 n) 𝓘(ℝ, E) G x v)⟫
+  exact DifferentialGeometry.Analysis.mfderiv_inner (I := 𝓡 n) hF hG v
 
 omit [FiniteDimensional ℝ E] in
 theorem dIncl_mlieBracket
@@ -103,8 +81,8 @@ theorem dIncl_mlieBracket
       (embedDeriv (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w) : sphere (0 : E) 1 → ℝ) p
         = ⟪w, dIncl (n := n) p (Z p)⟫ := by
     intro Z p
-    change vectorFieldAction (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w) p = _
-    simp only [vectorFieldAction]
+    change VectorField.smoothVectorFieldAction (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w) p = _
+    simp only [VectorField.smoothVectorFieldAction]
     rw [show mvfderiv (I := 𝓡 n) (innerCoordFun w) p (Z p)
           = mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (innerCoordFun (E := E) (n := n) w) p (Z p) from rfl,
       mfderiv_innerCoordFun]
@@ -120,9 +98,9 @@ theorem dIncl_mlieBracket
     have hg : (⇑(embedDeriv (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w)) : sphere (0 : E) 1 → ℝ)
         = fun p => ⟪w, dInclField (n := n) (⇑Z) p⟫ := by
       funext p; rw [hact Z p]; rfl
-    change vectorFieldAction (𝓡 n) (sphere (0 : E) 1) W
+    change VectorField.smoothVectorFieldAction (𝓡 n) (sphere (0 : E) 1) W
       (embedDeriv (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w)) x = _
-    simp only [vectorFieldAction]
+    simp only [VectorField.smoothVectorFieldAction]
     rw [show mvfderiv (I := 𝓡 n) (embedDeriv (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w)) x
       (W x)
           = mfderiv (𝓡 n) 𝓘(ℝ, ℝ)
@@ -130,24 +108,27 @@ theorem dIncl_mlieBracket
       hg, mfderiv_inner_left w (dInclField_mdifferentiableAt (n := n) hZdiff) (W x), ambDeriv_apply]
     simp [mvfderiv, NormedSpace.fromTangentSpace]
     rfl
-  have hbrx : (embedDeriv (𝓡 n) (sphere (0 : E) 1)
-        (mlieBracketSection (𝓡 n) (sphere (0 : E) 1) X Y) (innerCoordFun w) : sphere (0 : E) 1 → ℝ)
-          x
-      = (embedDeriv (𝓡 n) (sphere (0 : E) 1) X
-          (embedDeriv (𝓡 n) (sphere (0 : E) 1) Y (innerCoordFun w)) : sphere (0 : E) 1 → ℝ) x
-        - (embedDeriv (𝓡 n) (sphere (0 : E) 1) Y
-            (embedDeriv (𝓡 n) (sphere (0 : E) 1) X (innerCoordFun w)) : sphere (0 : E) 1 → ℝ)
-              x := by
-    have h := DFunLike.congr_fun hbr x
-    simpa using h
-  rw [hact (mlieBracketSection (𝓡 n) (sphere (0 : E) 1) X Y) x, hsecond Y X, hsecond X Y] at hbrx
   rw [inner_sub_right]
-  exact hbrx
-
+  calc
+    ⟪w, dIncl (n := n) x (mlieBracket (𝓡 n) (⇑X) (⇑Y) x)⟫
+        = (embedDeriv (𝓡 n) (sphere (0 : E) 1)
+            (mlieBracketSection (𝓡 n) (sphere (0 : E) 1) X Y) (innerCoordFun w)
+            : sphere (0 : E) 1 → ℝ) x :=
+      (hact (mlieBracketSection (𝓡 n) (sphere (0 : E) 1) X Y) x).symm
+    _ = (embedDeriv (𝓡 n) (sphere (0 : E) 1) X
+          (embedDeriv (𝓡 n) (sphere (0 : E) 1) Y (innerCoordFun w))
+          : sphere (0 : E) 1 → ℝ) x
+        - (embedDeriv (𝓡 n) (sphere (0 : E) 1) Y
+            (embedDeriv (𝓡 n) (sphere (0 : E) 1) X (innerCoordFun w))
+            : sphere (0 : E) 1 → ℝ) x :=
+      DFunLike.congr_fun hbr x
+    _ = ⟪w, ambDeriv (n := n) (⇑Y) x (X x)⟫
+          - ⟪w, ambDeriv (n := n) (⇑X) x (Y x)⟫ :=
+      congrArg₂ (fun a b : ℝ => a - b) (hsecond Y X) (hsecond X Y)
 
 omit [FiniteDimensional ℝ E] in
 theorem projConn_torsion :
-    (projConnCD (E := E) (n := n)).torsion = 0 := by
+    (projectedCovariantDerivative (E := E) (n := n)).torsion = 0 := by
   have : IsManifold (𝓡 n) ∞ (sphere (0 : E) 1) :=
     EuclideanSpace.instIsManifoldSphere.of_le le_top
   funext x
@@ -165,7 +146,7 @@ theorem projConn_torsion :
       (fun y => (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) y (Y y))) x :=
     Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   simp only [Pi.zero_apply, zero_apply]
-  rw [← hX, ← hY, (projConnCD (E := E) (n := n)).torsion_apply hXd hYd, sub_eq_zero]
+  rw [← hX, ← hY, (projectedCovariantDerivative (E := E) (n := n)).torsion_apply hXd hYd, sub_eq_zero]
   refine injective_mvfderiv_subtypeVal_sphere x ?_
   change dIncl (n := n) x (projConn (n := n) (⇑Y) x (X x) - projConn (n := n) (⇑X) x (Y x))
     = dIncl (n := n) x (mlieBracket (𝓡 n) (⇑X) (⇑Y) x)
@@ -177,7 +158,7 @@ theorem projConn_torsion :
 
 omit [FiniteDimensional ℝ E] in
 theorem projConn_metricCompat :
-    DifferentialGeometry.Geometry.Connection.IsMetricCompatible (projConnCD (E := E) (n := n))
+    DifferentialGeometry.Geometry.Connection.IsMetricCompatible (projectedCovariantDerivative (E := E) (n := n))
       (roundMetric (E := E) (n := n)) := by
   intro Y Z x hY hZ _ v
   have hYd := dInclField_mdifferentiableAt (n := n) hY
@@ -213,7 +194,6 @@ theorem projConn_metricCompat :
   · exact horth _ _ hmemZ
   · exact horth_right _ _ hmemY
 
-
 omit [FiniteDimensional ℝ E] in
 theorem projConn_eq_metricCov
     {Y : ∀ x : sphere (0 : E) 1, TangentSpace (𝓡 n) x} {x : sphere (0 : E) 1}
@@ -228,17 +208,25 @@ theorem projConn_eq_metricCov
   have htor₂ : (DifferentialGeometry.Geometry.Curvature.metricCov (roundMetric (E := E)
     (n := n))).torsion = 0 :=
     funext fun y =>
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
         (roundMetric (E := E) (n := n)) y
   have hMC₂ : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (DifferentialGeometry.Geometry.Curvature.metricCov (roundMetric (E := E) (n := n)))
       (roundMetric (E := E) (n := n)) :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (roundMetric (E := E) (n := n))
-  exact DifferentialGeometry.Geometry.Connection.koszul_levi_civita_unique_of_torsionFree_metricCompatible
-    (projConnCD (E := E) (n := n)) (DifferentialGeometry.Geometry.Curvature.metricCov
-      (roundMetric (E := E) (n := n)))
-    projConn_torsion htor₂ projConn_metricCompat hMC₂ hY v
+  let : RiemannianBundle (fun x : sphere (0 : E) 1 => TangentSpace (𝓡 n) x) :=
+    ⟨(roundMetric (E := E) (n := n)).toRiemannianMetric⟩
+  have hproj : (projectedCovariantDerivative (E := E) (n := n)).IsLeviCivitaConnection :=
+    ⟨(isMetricCompatible_iff_covariantDerivative_isMetricCompatible
+      (projectedCovariantDerivative (E := E) (n := n))
+      (roundMetric (E := E) (n := n))).1 projConn_metricCompat, projConn_torsion⟩
+  have hmetric : (DifferentialGeometry.Geometry.Curvature.metricCov
+      (roundMetric (E := E) (n := n))).IsLeviCivitaConnection :=
+    ⟨(isMetricCompatible_iff_covariantDerivative_isMetricCompatible
+      (DifferentialGeometry.Geometry.Curvature.metricCov (roundMetric (E := E) (n := n)))
+      (roundMetric (E := E) (n := n))).1 hMC₂, htor₂⟩
+  exact CovariantDerivative.IsLeviCivitaConnection.uniqueness (𝓡 n) hproj hmetric hY v
 
 end Geometry
 end DifferentialGeometry

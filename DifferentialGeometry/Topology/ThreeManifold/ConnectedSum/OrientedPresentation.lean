@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
+module
 
-namespace GC.Topology
-open DifferentialGeometry.Topology
-open scoped Manifold ContDiff
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+
+public section
+
+namespace DifferentialGeometry.Topology
+open scoped _root_.Manifold ContDiff
 set_option autoImplicit false
 universe u
 
@@ -52,4 +55,4 @@ theorem oriented_presentation_carrier_indices
     simp only [h, List.get_eq_getElem, Fin.val_cast, List.getElem_map,
       ConnectedClosedOrientedManifold.opposite_carrier]
 
-end GC.Topology
+end DifferentialGeometry.Topology

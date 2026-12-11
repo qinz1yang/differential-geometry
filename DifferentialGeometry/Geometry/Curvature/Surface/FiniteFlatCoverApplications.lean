@@ -1,30 +1,53 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.FiniteFlatCover
-import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetApplications
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Convex.Contractible
+module
 
-/-!
-# Universal finite flat covers and a finite Euclidean consumer
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Geometry.Curvature.Surface.FiniteFlatCover
+public import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetApplications
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Convex.Contractible
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Convex
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.VectorBundle.Constructions
 
-The covering plane is actually simply connected. The Euclidean metric reindexed at finite order
-four supplies a concrete complete flat surface to the general finite-cover producer.
--/
-
-set_option autoImplicit false
+@[expose] public section
 
 noncomputable section
 
 open Bundle DifferentialGeometry Set Function
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteFlatSurface
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem euclideanCover_domain_simplyConnected : SimplyConnectedSpace E2 := inferInstance
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 def euclideanFiniteMetric : ContMDiffRiemannianMetric (𝓡 2) 4 E2
     (TangentSpace (𝓡 2) : E2 → Type _) :=
@@ -49,10 +72,10 @@ theorem euclideanFiniteMetric_flat (x : E2) (v w : TangentSpace (𝓡 2) x) :
   have hk := euclideanFiniteMetric.sectionalCurvature_eq_coefficientSectional
     (by norm_num) e (p := x) (mem_univ x) v w
   have hcoeff := congrArg (fun b : E2 → E2 →L[ℝ] E2 →L[ℝ] ℝ =>
-    Analysis.coefficientSectional b (e x) (mfderiv (𝓡 2) (𝓡 2) e x v)
+    Coordinates.MetricJet.coefficientSectional b (e x) (mfderiv (𝓡 2) (𝓡 2) e x v)
       (mfderiv (𝓡 2) (𝓡 2) e x w)) hc
   exact hk.trans (hcoeff.trans
-    (Analysis.coefficientSectional_const_eq_zero finrank_euclideanSpace_fin
+    (Surface.coefficientSectional_const_eq_zero finrank_euclideanSpace_fin
       (innerSL ℝ) (fun u v => by exact real_inner_comm v u)
       (fun u hu => real_inner_self_pos.mpr hu) _ _ _))
 
@@ -85,6 +108,6 @@ theorem exists_universalEuclideanCover_of_finite_flat {r : ℕ∞}
   obtain ⟨p⟩ := (inferInstance : Nonempty Z)
   obtain ⟨f, hf0, hfc, hfl, hfi, hcover, hsurj⟩ :=
     exists_euclideanCover_of_finite_flat k hr hnorm hflat p
-  exact ⟨f, euclideanCover_domain_simplyConnected, hfc, hfl, hfi, hcover, hsurj⟩
+  exact ⟨f, SimplyConnectedSpace.ofContractible E2, hfc, hfl, hfi, hcover, hsurj⟩
 
-end DifferentialGeometry.Geometry.FiniteFlatSurface
+end DifferentialGeometry.Geometry.Curvature.Surface

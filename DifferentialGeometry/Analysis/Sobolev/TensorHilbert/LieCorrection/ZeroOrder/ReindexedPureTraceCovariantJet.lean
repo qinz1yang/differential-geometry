@@ -1,15 +1,18 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.MixedConnectionExpansion
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.MixedConnectionExpansion
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
+
+public section
 
 noncomputable section
 
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Geometry.Operator.Tensor
 open DifferentialGeometry.Analysis.Spectral
 
 variable
@@ -33,7 +36,7 @@ theorem reindexedPureTrace_sub
           pureTrace (I := I) (M := M) g gU p) σ := by
   rw [reindexedPureTrace, reindexedPureTrace, ← reindexCoefficientInputSlots_sub]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem covariantJetNormSq_reindexedPureTrace
     (g gm : SmoothRiemannianMetric I M) (p m : ℕ)
     (σ : Equiv.Perm (Fin (p + 2))) :
@@ -43,4 +46,4 @@ theorem covariantJetNormSq_reindexedPureTrace
         (pureTrace (I := I) (M := M) g gm p) := by
   rw [reindexedPureTrace, covariantJetNormSq_reindexCoefficientInputSlots]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Sobolev

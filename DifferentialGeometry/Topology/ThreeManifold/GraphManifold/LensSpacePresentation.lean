@@ -1,26 +1,16 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensGluing
+module
 
-/-!
-# A raw graph presentation of the lens spaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensGluing
 
-For `p ≥ 1` and `q` coprime to `p`, the lens space `L(p, q)` of `lensSpaceFormGroup p q hpq` is the
-union of the images of the two solid tori `‖z₁‖ ≤ ‖z₂‖` and `‖z₂‖ ≤ ‖z₁‖` of the three-sphere.
-Each is a solid torus (`TwistedCover.pieceDiffeo`), the trivial circle bundle over the closed
-disc, and they are glued along their boundary tori by the linear map `lensMatching` with matrix
-`!![-q, a; p, b]`, `a p + b q = 1`, in their disc and circle coordinates. This gives the raw graph
-presentation `lensSpaceRawGraphPresentation p q hpq` with two pieces, one pairing torus and no
-external tori, the same shape as the presentation of the three-sphere.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
-
-namespace TwistedCover
+namespace DifferentialGeometry.Topology.ThreeManifold.TwistedCover
 
 variable {p : ℕ} [NeZero p] {e : ℤ} {W : Type} [TopologicalSpace W]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) W] [IsManifold (𝓡 3) ∞ W] (T : TwistedCover p e W)
@@ -48,23 +38,17 @@ theorem contMDiffAt_pieceOf {w : W} (hw : T.height w < 0) :
   exact contMDiffWithinAt_univ.mp ((T.pieceAtlas.contMDiffWithinAt_iff_subtype_val T.pieceOf
     univ w).mpr h.contMDiffWithinAt)
 
-end TwistedCover
+end DifferentialGeometry.Topology.ThreeManifold.TwistedCover
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Lens
 
 variable (p : ℕ) [NeZero p] (q : ℤ) (hpq : IsCoprime (p : ℤ) q)
 
-theorem cliffordHeight_lensAct (k : ZMod p) (x : LensSphere) :
-    cliffordHeight (lensAct p q k x) = cliffordHeight x :=
-  cliffordHeight_circlePairAct _ _ x
-
 theorem lensAct_mem_solidTorusSet_iff (k : ZMod p) (x : LensSphere) :
     lensAct p q k x ∈ solidTorusSet.{0} ↔ x ∈ solidTorusSet.{0} := by
   change cliffordHeight _ ≤ 0 ↔ cliffordHeight _ ≤ 0
-  rw [cliffordHeight_lensAct]
-
-theorem lensAct_mem_complement_iff (k : ZMod p) (x : LensSphere) :
-    0 ≤ cliffordHeight (lensAct p q k x) ↔ 0 ≤ cliffordHeight x := by
   rw [cliffordHeight_lensAct]
 
 theorem image_lensCover_solidTorusSet :
@@ -181,8 +165,12 @@ abbrev lensComponents : (lensCutCarrier p q hpq).Components where
     · exact isClosed_range_inr
   connected i := by
     fin_cases i
-    · exact isConnected_iff_connectedSpace.mp (isConnected_range continuous_inl)
-    · exact isConnected_iff_connectedSpace.mp (isConnected_range continuous_inr)
+    · have hconn : ConnectedSpace (lensLeftCover p q hpq).pieceSet :=
+        (lensLeftCover p q hpq).pieceDiffeo.toHomeomorph.connectedSpace_iff.mpr inferInstance
+      exact isConnected_iff_connectedSpace.mp (isConnected_range continuous_inl)
+    · have hconn : ConnectedSpace (lensRightCover p q hpq).pieceSet :=
+        (lensRightCover p q hpq).pieceDiffeo.toHomeomorph.connectedSpace_iff.mpr inferInstance
+      exact isConnected_iff_connectedSpace.mp (isConnected_range continuous_inr)
   disjoint i j h := by
     fin_cases i <;> fin_cases j
     · exact (h rfl).elim
@@ -211,16 +199,16 @@ abbrev lensComponents : (lensCutCarrier p q hpq).Components where
 
 def lensPieceTrivialization : (i : Fin 2) →
     (lensPieces p q hpq i) ≃ₘ⟮(lensCutCarrier p q hpq).model,
-      (SurfaceModel.model unitDiscSurface.{0}.kind).prod (𝓡 1)⟯
+      (Geometrization.GraphPresentation.SurfaceModel.model unitDiscSurface.{0}.kind).prod (𝓡 1)⟯
       unitDiscSurface.{0}.Carrier × Circle
   | ⟨0, _⟩ => (sumInlRangeDiffeomorph (I := 𝓡∂ 3)).trans (lensLeftCover p q hpq).pieceDiffeo
   | ⟨1, _⟩ => (sumInrRangeDiffeomorph (I := 𝓡∂ 3)).trans (lensRightCover p q hpq).pieceDiffeo
 
 def lensFibration (i : Fin (lensComponents p q hpq).count) :
-    CircleFibration (lensCutCarrier p q hpq) ((lensComponents p q hpq).piece i) :=
-  CircleFibration.ofProductDiffeomorph unitDiscSurface (lensPieceTrivialization p q hpq i)
+    Geometrization.GraphPresentation.CircleFibration (lensCutCarrier p q hpq) ((lensComponents p q hpq).piece i) :=
+  Geometrization.GraphPresentation.CircleFibration.ofProductDiffeomorph unitDiscSurface (lensPieceTrivialization p q hpq i)
 
-abbrev lensPairing : TorusPairing (lensCutCarrier p q hpq) where
+abbrev lensPairing : Geometrization.GraphPresentation.TorusPairing (lensCutCarrier p q hpq) where
   count := 1
   gluing := lensGluing p q hpq
   leftParam _ := lensLeftParam p q hpq
@@ -349,22 +337,22 @@ def lensInteriorDiffeomorph :
     (contMDiff_lensInteriorBackward_val p q hpq)
 
 def lensSpaceRawGraphPresentation :
-    RawGraphPresentation (NoCuts.carrier (GC.Seifert.lensSpaceFormGroup p q hpq).manifold) where
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier (ThreeManifold.lensSpaceFormGroup p q hpq).manifold) where
   cutCarrier := lensCutCarrier p q hpq
   components := lensComponents p q hpq
   fibration := lensFibration p q hpq
   pairing := lensPairing p q hpq
   externalCount := 0
-  external := emptyBoundaryTori _
-  cutExternal := emptyBoundaryTori _
+  external := Geometrization.GraphPresentation.BoundaryTori.empty _
+  cutExternal := Geometrization.GraphPresentation.BoundaryTori.empty _
   external_exhausted := by
-    rw [emptyBoundaryTori_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     exact ModelWithCorners.Boundaryless.boundary_eq_empty
   cut_boundary_exhausted := by
-    rw [emptyBoundaryTori_image, union_empty, lensPairing_blocks]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image, union_empty, lensPairing_blocks]
     exact lensCut_boundary p q hpq
   external_disjoint := by
-    rw [emptyBoundaryTori_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     exact disjoint_empty _
   reconstruction := lensReconstruction p q hpq
   quotient_smooth := contMDiff_lensFold p q hpq
@@ -378,11 +366,11 @@ def lensSpaceRawGraphPresentation :
   seam_source _ := rfl
   seam_zero _ t := ((lensLeftCover p q hpq).torusPoint_val t).symm
   seam_positive _ t s hs hs1 :=
-    (lensFold_lensRightCollar p q hpq (t, halfPoint s hs) hs1).symm
+    (lensFold_lensRightCollar p q hpq (t, halfSpacePoint s hs) hs1).symm
   seam_negative _ t s hs hs1 := by
     change (lensLeftCover p q hpq).seamMap (t, s) =
-      (lensLeftCover p q hpq).seamMap (t, -(halfPoint (-s) (neg_nonneg.mpr hs)).val 0)
-    rw [halfPoint_val_zero, neg_neg]
+      (lensLeftCover p q hpq).seamMap (t, -(halfSpacePoint (-s) (neg_nonneg.mpr hs)).val 0)
+    rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero, neg_neg]
   seam_interior _ _ _ := BoundarylessManifold.isInteriorPoint
   seam_disjoint i j h := (h (Subsingleton.elim i j)).elim
   marked_collar i := i.elim0
@@ -413,12 +401,7 @@ theorem lensSpaceRawGraphPresentation_matching (t : Torus) :
 
 theorem lensSpaceRawGraphPresentation_matching_eq :
     (lensSpaceRawGraphPresentation p q hpq).pairing.matching (0 : Fin 1) =
-      GC.Seifert.linearTorusDiffeomorph (lensMatrixUnit p q hpq) := rfl
-
-omit [NeZero p] in
-theorem lensMatrixUnit_val :
-    ((lensMatrixUnit p q hpq : GL (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) =
-      !![-q, lensCoeffP p q hpq; (p : ℤ), lensCoeffQ p q hpq] := rfl
+      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.linearTorusDiffeomorph (lensMatrixUnit p q hpq) := rfl
 
 theorem lensSpaceRawGraphPresentation_leftParam_coordinates (t : Torus) :
     ((lensLeftCover p q hpq).pieceDiffeo ((lensLeftCover p q hpq).torusPoint t)).1.down.val =
@@ -455,4 +438,4 @@ theorem lensSpaceRawGraphPresentation_one_one_shape :
       (lensSpaceRawGraphPresentation 1 1 isCoprime_one_left).externalCount = 0 :=
   ⟨rfl, rfl, rfl⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

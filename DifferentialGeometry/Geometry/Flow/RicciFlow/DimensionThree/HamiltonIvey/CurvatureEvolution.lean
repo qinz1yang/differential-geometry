@@ -1,22 +1,24 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorHeatReaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorHeatReaction
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
-open DifferentialGeometry.Analysis.Convex
+open _root_.Bundle Set
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Dim3Reaction
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra
 open DifferentialGeometry.Analysis.Parabolic
-open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators Matrix NNReal
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators _root_.Matrix NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -45,10 +47,10 @@ private lemma uhlenbeckCurvatureOperatorReaction_eq_reactionState
   funext ij
   let i : Fin 3 := ij.1
   let j : Fin 3 := ij.2
-  let a : Fin 3 := (bivectorIndex3 i).1
-  let b : Fin 3 := (bivectorIndex3 i).2
-  let c : Fin 3 := (bivectorIndex3 j).2
-  let d : Fin 3 := (bivectorIndex3 j).1
+  let a : Fin 3 := (Analysis.LinearAlgebra.bivectorIndex3 i).1
+  let b : Fin 3 := (Analysis.LinearAlgebra.bivectorIndex3 i).2
+  let c : Fin 3 := (Analysis.LinearAlgebra.bivectorIndex3 j).2
+  let d : Fin 3 := (Analysis.LinearAlgebra.bivectorIndex3 j).1
   have hB : ∀ p q r s : Fin 3,
       bTensorDown (fun a' b' c' d' => pulledRm t x a' b' c' d') p q r s = Bt R p q r s := by
     intro p q r s
@@ -67,12 +69,12 @@ private lemma uhlenbeckCurvatureOperatorReaction_eq_reactionState
   have hentry : -2 * Bsharp R a b c d =
       (hamiltonIveyMatrixReaction (curvatureOperatorMatrixOfRicci R)) i j := by
     have h := congrFun (congrFun hmain i) j
-    simpa [a, b, c, d, bivectorIndex3] using h
+    simpa [a, b, c, d, Analysis.LinearAlgebra.bivectorIndex3] using h
   have hA : euclideanToMatrix (uhlenbeckCurvatureOperatorMatrix pulledRm t x) =
       curvatureOperatorMatrixOfRicci R := by
     ext p q
     dsimp [euclideanToMatrix, uhlenbeckCurvatureOperatorMatrix, curvatureOperatorMatrixOfRicci]
-    rw [hrm (bivectorIndex3 p).1 (bivectorIndex3 p).2 (bivectorIndex3 q).2 (bivectorIndex3 q).1]
+    rw [hrm (Analysis.LinearAlgebra.bivectorIndex3 p).1 (Analysis.LinearAlgebra.bivectorIndex3 p).2 (Analysis.LinearAlgebra.bivectorIndex3 q).2 (Analysis.LinearAlgebra.bivectorIndex3 q).1]
   have hrhs : (hamiltonIveyMatrixReaction
       (euclideanToMatrix (uhlenbeckCurvatureOperatorMatrix pulledRm t x))) i j =
       (hamiltonIveyMatrixReaction (curvatureOperatorMatrixOfRicci R)) i j := by
@@ -104,10 +106,10 @@ lemma uhlenbeckReaction_eq_reactionState_at
     unfold uhlenbeckCurvatureOperatorReaction
     apply congrArg (WithLp.toLp 2)
     funext ij
-    let a : Fin 3 := (bivectorIndex3 ij.1).1
-    let b : Fin 3 := (bivectorIndex3 ij.1).2
-    let c : Fin 3 := (bivectorIndex3 ij.2).2
-    let d : Fin 3 := (bivectorIndex3 ij.2).1
+    let a : Fin 3 := (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1
+    let b : Fin 3 := (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2
+    let c : Fin 3 := (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2
+    let d : Fin 3 := (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1
     change -2 * (B t x a b c d - B t x a b d c + B t x a c b d - B t x a d b c) =
       -2 * (bTensorDown (fun a' b' c' d' => pulledRm t x a' b' c' d') a b c d -
             bTensorDown (fun a' b' c' d' => pulledRm t x a' b' c' d') a b d c +
@@ -118,14 +120,14 @@ lemma uhlenbeckReaction_eq_reactionState_at
 
 omit [CompleteSpace E] in
 theorem innerProductHeatReactionOn_of_uhlenbeckCurvatureOperator_quadratic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (pulledRm roughLapD B : FourComp M (Fin 3))
     (hU : UhlenbeckCurvatureEvolutionInFrameOn (D := D) pulledRm roughLapD B)
     (hlap : ∀ t : Real, t ∈ D.carrier → ∀ x : M, ∀ ij : Fin 3 × Fin 3,
-      roughLapD t x (bivectorIndex3 ij.1).1 (bivectorIndex3 ij.1).2
-          (bivectorIndex3 ij.2).2 (bivectorIndex3 ij.2).1 =
-        laplacianAt (I := I) G t
+      roughLapD t x (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1 (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2
+          (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2 (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1 =
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t
           (fun y : M => uhlenbeckCurvatureOperatorMatrix pulledRm t y ij) x)
     (hjoint : ContinuousOn (fun q : Real × M => uhlenbeckCurvatureOperatorMatrix pulledRm q.1 q.2)
       (D.carrier ×ˢ (Set.univ : Set M)))
@@ -159,13 +161,13 @@ theorem innerProductHeatReactionOn_of_uhlenbeckCurvatureOperator_quadratic
       rw [hre]
     have hderiv' : HasDerivAt (fun s : Real => innerScalarization
         (uhlenbeckCurvatureOperatorMatrix pulledRm) y s x)
-        (laplacianAt (I := I) G t (innerScalarization
+        (DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t (innerScalarization
           (uhlenbeckCurvatureOperatorMatrix pulledRm) y t) x +
           inner ℝ (hamiltonIveyMatrixReactionEuclidean
             (uhlenbeckCurvatureOperatorMatrix pulledRm t x)) y) t := by
       exact hderiv.congr_deriv (by rw [hinner])
     simpa using hderiv'
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

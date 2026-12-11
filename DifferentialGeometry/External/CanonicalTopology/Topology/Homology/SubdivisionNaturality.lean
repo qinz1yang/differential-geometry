@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineNaturality
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineNaturality
+
+@[expose] public section
 
 /-! # Naturality of the original affine subdivision under face maps -/
 

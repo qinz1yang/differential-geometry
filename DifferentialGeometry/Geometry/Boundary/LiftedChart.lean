@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.OpenEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Manifold.DiffeomorphRestriction
+module
+
+public import DifferentialGeometry.Geometry.Boundary.OpenEmbeddingDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphRestriction
+
+public section
 
 noncomputable section
 open Set Topology
@@ -7,7 +11,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 theorem exists_lifted_chart_of_interior_range
     {E H W F G M E' H' N : Type*}

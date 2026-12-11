@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
+module
 
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
 
 
 set_option autoImplicit false
@@ -14,7 +15,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open scoped Manifold ContDiff
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E] [NeZero (Module.finrank Real E)]
@@ -73,19 +74,18 @@ theorem mpullback_symm_apply
   exact congrArg
     (fun f : TangentSpace I x →L[Real] TangentSpace I (Phi x) => f (X x)) hinv
 
-private abbrev pushFwdField
+abbrev pushFwdField
     (Phi : M ≃ₘ⟮I, I⟯ N) (X : (p : M) -> TangentSpace I p) :
     (q : N) -> TangentSpace I q :=
   VectorField.mpullback I I (Phi.symm : N -> M) X
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
     [IsManifold I ∞ N] in
-@[simp] private theorem pushFwdField_apply_at_image
+@[simp high] private theorem pushFwdField_apply_at_image
     (Phi : M ≃ₘ⟮I, I⟯ N) (X : (p : M) -> TangentSpace I p) (x : M) :
     pushFwdField (I := I) Phi X (Phi x) =
       mfderiv I I (Phi : M -> N) x (X x) :=
   mpullback_symm_apply (I := I) Phi X x
-
 
 noncomputable def pushFwdSection
     [IsManifold I 1 M] [IsManifold I 1 N]
@@ -122,26 +122,22 @@ theorem directionalDeriv_pullback
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N)
     (A P Q : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) (x : M) :
-    DifferentialGeometry.Geometry.Connection.directionalDerivAlong (I := I) (fun p : M => A p)
-        (fun y : M =>
-          (Diffeomorph.pullbackMetric (I := I) g Phi).inner y (P y) (Q y)) x =
-      DifferentialGeometry.Geometry.Connection.directionalDerivAlong (I := I)
-        (fun q : N => pushFwdSection (I := I) Phi A q)
-        (fun q : N =>
+    mvfderiv (I := I) ((fun y : M =>
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi).inner y (P y) (Q y))) (x) (((fun p : M => A p)) (x)) =
+      mvfderiv (I := I) ((fun q : N =>
           g.inner q (pushFwdSection (I := I) Phi P q)
-            (pushFwdSection (I := I) Phi Q q)) (Phi x) := by
+            (pushFwdSection (I := I) Phi Q q))) ((Phi x)) (((fun q : N => pushFwdSection (I := I) Phi A q)) ((Phi x))) := by
   have hfun :
       (fun y : M =>
-          (Diffeomorph.pullbackMetric (I := I) g Phi).inner y (P y) (Q y)) =
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi).inner y (P y) (Q y)) =
         fun y : M =>
           (fun q : N =>
             g.inner q (pushFwdSection (I := I) Phi P q)
               (pushFwdSection (I := I) Phi Q q)) (Phi y) := by
     funext y
-    rw [Diffeomorph.pullbackMetric_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
     simp only [pushFwdSection_apply_at_image]
   rw [hfun]
-  unfold DifferentialGeometry.Geometry.Connection.directionalDerivAlong
   dsimp only
   rw [pushFwdSection_apply_at_image]
   rw [mvfderiv_real_eq_mfderiv, mvfderiv_real_eq_mfderiv]
@@ -172,7 +168,7 @@ private theorem inner_bracket_pullback_pushFwd
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N)
     (A P Q : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) (x : M) :
-    (Diffeomorph.pullbackMetric (I := I) g Phi).inner x (A x)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi).inner x (A x)
         (VectorField.mlieBracket I (fun p : M => P p) (fun p : M => Q p) x) =
       g.inner (Phi x) (pushFwdSection (I := I) Phi A (Phi x))
         (VectorField.mlieBracket I
@@ -208,9 +204,8 @@ private theorem inner_bracket_pullback_pushFwd
     simpa [pushFwdSection, pushFwdField] using hbr'
   rw [← hbr]
   rw [mpullback_symm_apply]
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   rw [pushFwdSection_apply_at_image]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem koszulScalar_pullback_pushFwd
@@ -220,7 +215,7 @@ private theorem koszulScalar_pullback_pushFwd
     (A B C : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) (x : M) :
     DifferentialGeometry.Geometry.Connection.koszulScalar (I := I)
-      (Diffeomorph.pullbackMetric (I := I) g Phi)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi)
         (fun p : M => A p) (fun p : M => B p) (fun p : M => C p) x =
       DifferentialGeometry.Geometry.Connection.koszulScalar (I := I) g
         (fun q : N => pushFwdSection (I := I) Phi A q)
@@ -242,7 +237,7 @@ theorem metricCov_pullback
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) (x : M) (v : TangentSpace I x) :
     mfderiv I I (Phi : M -> N) x
-        ((metricCov (I := I) (M := M) (Diffeomorph.pullbackMetric (I := I) g Phi)
+        ((metricCov (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi)
           (fun p : M => Y p) x) v)
       =
       (metricCov (I := I) (M := N) g
@@ -269,16 +264,16 @@ theorem metricCov_pullback
   have hkoszul_h :
       g.inner (Phi x)
           (mfderiv I I (Phi : M -> N) x
-            (metricCov (I := I) (M := M) (Diffeomorph.pullbackMetric (I := I) g Phi)
+            (metricCov (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi)
               (fun p : M => Y p) x v)) u
         = (1 / 2 : Real) *
             DifferentialGeometry.Geometry.Connection.koszulScalar (I := I)
-              (Diffeomorph.pullbackMetric (I := I) g Phi)
+              (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi)
               (fun p : M => Xv p) (fun p : M => Y p) (fun p : M => Zw p) x := by
-    rw [← hdw, ← Diffeomorph.pullbackMetric_inner, ← hXv, ← hZw]
+    rw [← hdw, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, ← hXv, ← hZw]
     exact
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_inner_eq_koszulScalar
-      (I := I) (Diffeomorph.pullbackMetric (I := I) g Phi)
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_inner_eq_koszulScalar
+      (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi)
       (fun p : M => Xv p) (fun p : M => Y p) (fun p : M => Zw p) x
       (Xv.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
       (Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
@@ -295,7 +290,7 @@ theorem metricCov_pullback
               (fun q : N => pushFwdSection (I := I) Phi Zw q) (Phi x) := by
     rw [← hu, ← hv]
     exact
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_inner_eq_koszulScalar
       (I := I) g
       (fun q : N => pushFwdSection (I := I) Phi Xv q)
       (fun q : N => pushFwdSection (I := I) Phi Y q)
@@ -315,7 +310,7 @@ private theorem connectionRiemannCurvatureField_pullback_pushFwd
     mfderiv I I (Phi : M -> N) x
         (DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField
           (I := I)
-          (metricCov (I := I) (M := M) (Diffeomorph.pullbackMetric (I := I) g Phi))
+          (metricCov (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi))
           (fun p : M => X p) (fun p : M => Y p) (fun p : M => Z p) x)
       =
       DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField
@@ -323,7 +318,7 @@ private theorem connectionRiemannCurvatureField_pullback_pushFwd
         (fun q : N => pushFwdSection (I := I) Phi X q)
         (fun q : N => pushFwdSection (I := I) Phi Y q)
         (fun q : N => pushFwdSection (I := I) Phi Z q) (Phi x) := by
-  let h : SmoothRiemannianMetric I M := Diffeomorph.pullbackMetric (I := I) g Phi
+  let h : SmoothRiemannianMetric I M := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi
   let covh : CovariantDerivative I E (TangentSpace I : M -> Type _) :=
     metricCov (I := I) (M := M) h
   let covg : CovariantDerivative I E (TangentSpace I : N -> Type _) :=
@@ -454,7 +449,7 @@ theorem metricRm04Standard_pullback
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N)
     (x : M) (X Y Z W : TangentSpace I x) :
     metricRm04StandardAt (I := I) (M := M)
-        (Diffeomorph.pullbackMetric (I := I) g Phi) x X Y Z W =
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi) x X Y Z W =
       metricRm04StandardAt (I := I) (M := N) g (Phi x)
         (mfderiv I I (Phi : M -> N) x X)
         (mfderiv I I (Phi : M -> N) x Y)
@@ -477,11 +472,11 @@ theorem metricRm04Standard_pullback
   have hleft :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.riemannCurvature04At_apply_smooth
       (I := I)
-      (g := Diffeomorph.pullbackMetric (I := I) g Phi)
+      (g := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi)
       (cov := metricCov (I := I) (M := M)
-        (Diffeomorph.pullbackMetric (I := I) g Phi))
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi))
       (hcov := metricCov_smooth (I := I) (M := M)
-        (Diffeomorph.pullbackMetric (I := I) g Phi))
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi))
       Xs Ys Zs Ws x
   have hright :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.riemannCurvature04At_apply_smooth
@@ -494,15 +489,15 @@ theorem metricRm04Standard_pullback
       (pushFwdSection (I := I) Phi Zs)
       (pushFwdSection (I := I) Phi Ws) (Phi x)
   rw [show DifferentialGeometry.Geometry.Curvature.CovariantDerivative.riemannCurvature04At
-        (Diffeomorph.pullbackMetric (I := I) g Phi)
-        (metricCov (I := I) (M := M) (Diffeomorph.pullbackMetric (I := I) g Phi))
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi)
+        (metricCov (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi))
         (metricCov_smooth (I := I) (M := M)
-          (Diffeomorph.pullbackMetric (I := I) g Phi))
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi))
         x (vec4 X Y Z W) =
-      (Diffeomorph.pullbackMetric (I := I) g Phi).inner x W
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi).inner x W
         (DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField
           (I := I)
-          (metricCov (I := I) (M := M) (Diffeomorph.pullbackMetric (I := I) g Phi))
+          (metricCov (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Phi))
           (fun p : M => Xs p) (fun p : M => Ys p) (fun p : M => Zs p) x) by
         simpa [hXs, hYs, hZs, hWs] using hleft]
   rw [show DifferentialGeometry.Geometry.Curvature.CovariantDerivative.riemannCurvature04At
@@ -520,8 +515,40 @@ theorem metricRm04Standard_pullback
           (fun q : N => pushFwdSection (I := I) Phi Ys q)
           (fun q : N => pushFwdSection (I := I) Phi Zs q) (Phi x)) by
         simpa [hXs, hYs, hZs, hWs] using hright]
-  rw [Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   rw [connectionRiemannCurvatureField_pullback_pushFwd
     (I := I) g Phi Xs Ys Zs x]
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem metricRm04_pullback_eval
+    [T2Space M]
+    [T2Space N]
+    [IsManifold I 1 M]
+    [IsManifold I 1 N]
+    (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (x : M)
+    (slots : Fin 4 → TangentSpace I x) :
+    metricRm04 (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ) x slots
+      = metricRm04 (I := I) g (Φ x)
+          (fun q : Fin 4 => mfderiv I I (Φ : M → N) x (slots q)) := by
+  have hLHS : metricRm04 (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ) x
+        (vec4 (slots 0) (slots 1) (slots 2) (slots 3))
+      = metricRm04StandardAt (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) g Φ) x
+          (slots 0) (slots 1) (slots 2) (slots 3) := by
+    rw [metricRm04_apply, metricRm04StandardAt_apply]
+  have hRHS : metricRm04 (I := I) g (Φ x)
+        (vec4 (mfderiv I I (Φ : M → N) x (slots 0)) (mfderiv I I (Φ : M → N) x (slots 1))
+          (mfderiv I I (Φ : M → N) x (slots 2)) (mfderiv I I (Φ : M → N) x (slots 3)))
+      = metricRm04StandardAt (I := I) g (Φ x)
+          (mfderiv I I (Φ : M → N) x (slots 0)) (mfderiv I I (Φ : M → N) x (slots 1))
+          (mfderiv I I (Φ : M → N) x (slots 2)) (mfderiv I I (Φ : M → N) x (slots 3)) := by
+    rw [metricRm04_apply, metricRm04StandardAt_apply]
+  have hpb := metricRm04Standard_pullback (I := I) g Φ x (slots 0) (slots 1) (slots 2) (slots 3)
+  rw [show vec4 (slots 0) (slots 1) (slots 2) (slots 3) = slots from by
+      funext i; fin_cases i <;> rfl] at hLHS
+  rw [show vec4 (mfderiv I I (Φ : M → N) x (slots 0)) (mfderiv I I (Φ : M → N) x (slots 1))
+          (mfderiv I I (Φ : M → N) x (slots 2)) (mfderiv I I (Φ : M → N) x (slots 3))
+        = (fun q : Fin 4 => mfderiv I I (Φ : M → N) x (slots q)) from by
+      funext i; fin_cases i <;> rfl] at hRHS
+  rw [hLHS, hpb, ← hRHS]
 
 end DifferentialGeometry.Geometry.Curvature

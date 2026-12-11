@@ -1,33 +1,57 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.GraphParametrization
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Geometry.Comparison.Volume.Model
-import Mathlib.MeasureTheory.Constructions.HaarToSphere
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+module
+
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.GraphParametrization
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Metric Set Module MeasureTheory
-open DifferentialGeometry.Integral.Measure (paramDensity paramGramMatrix paramGramMatrix_apply
-  modelHaar riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric (paramDensity paramGramMatrix paramGramMatrix_apply)
+open DifferentialGeometry.Analysis.Integration.Measure.Chart (modelHaar)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 open scoped Manifold ContDiff RealInnerProductSpace ENNReal Topology Matrix
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-private instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private instance : Fact (Module.finrank ℝ E2 = 1 + 1) := ⟨by simp⟩
-
 variable {v : E3}
 
-private local instance : MeasurableSpace E2 := borel E2
-private local instance : BorelSpace E2 := ⟨rfl⟩
+local instance instMeasurableSpaceArea : MeasurableSpace E2 := borel E2
+local instance instBorelSpaceArea : BorelSpace E2 := ⟨rfl⟩
 
 theorem det_add_smul_vecMulVec_transpose_mulVec (B : Matrix (Fin 2) (Fin 2) ℝ)
     (c : Fin 2 → ℝ) (k : ℝ) :
@@ -127,13 +151,6 @@ theorem sphereGraphParametrization_injOn (hv : ‖v‖ = 1) (R : E2 ≃ₗᵢ[�
   have hsq : Real.sqrt (1 - ‖y‖ ^ 2) = Real.sqrt (1 - ‖y'‖ ^ 2) := by
     have := congrArg (fun w : E3 => ⟪w, v⟫) hcoe
     simpa only [sphereGraphMap_inner_base hv R y, sphereGraphMap_inner_base hv R y'] using this
-  have hnorm : ‖y‖ = ‖y'‖ := by
-    have hle : ‖y‖ ≤ 1 := le_of_lt (mem_ball_zero_iff.mp hy)
-    have hle' : ‖y'‖ ≤ 1 := le_of_lt (mem_ball_zero_iff.mp hy')
-    have h1 : 1 - ‖y‖ ^ 2 = 1 - ‖y'‖ ^ 2 := by
-      refine (Real.sqrt_inj ?_ ?_).mp hsq <;> nlinarith [norm_nonneg y, norm_nonneg y', hle, hle']
-    have h2 : ‖y‖ ^ 2 = ‖y'‖ ^ 2 := by linarith
-    nlinarith [norm_nonneg y, norm_nonneg y']
   have hR : (R y : E3) = (R y' : E3) := by
     have h4 : (R y : E3) + Real.sqrt (1 - ‖y‖ ^ 2) • v =
         (R y' : E3) + Real.sqrt (1 - ‖y'‖ ^ 2) • v := hcoe
@@ -171,12 +188,12 @@ theorem dIncl_mfderiv_sphereGraphParametrization (hv : ‖v‖ = 1)
     with_unfolding_all rfl
   exact hkey.trans hcomp.symm
 
-private noncomputable def graphBasisIndex : Fin (Module.finrank ℝ E2) ≃ Fin 2 :=
+noncomputable def graphBasisIndex : Fin (Module.finrank ℝ E2) ≃ Fin 2 :=
   finCongr (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 2))
 
 theorem chartModelBasisTwo_apply_index (i : Fin 2) :
     chartModelBasisTwo i =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2) (graphBasisIndex.symm i) := by
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2) (graphBasisIndex.symm i) := by
   rw [chartModelBasisTwo, graphBasisIndex, Basis.reindex_apply]
 
 theorem paramGramMatrix_roundMetric_sphereGraphParametrization (hv : ‖v‖ = 1)
@@ -222,8 +239,8 @@ theorem paramDensity_roundMetric_sphereGraphParametrization (hv : ‖v‖ = 1)
 private theorem sphereGraphGram_eq_reindex_chartModelBasis :
     sphereGraphGram = Matrix.reindex graphBasisIndex graphBasisIndex
       (Matrix.of fun i j =>
-        ⟪(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2 i : E2),
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2 j : E2)⟫) := by
+        ⟪(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2 i : E2),
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2 j : E2)⟫) := by
   ext i j
   rw [Matrix.reindex_apply, Matrix.submatrix_apply, sphereGraphGram, Matrix.of_apply,
     Matrix.of_apply, chartModelBasisTwo_apply_index, chartModelBasisTwo_apply_index]
@@ -232,12 +249,12 @@ private theorem volume_eq_smul_modelHaar :
     (volume : Measure E2) =
       ENNReal.ofReal (Real.sqrt sphereGraphGram.det) • modelHaar (E := E2) := by
   have hdet : (Matrix.det (Matrix.of fun i j =>
-      ⟪(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2 i : E2),
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2 j : E2)⟫)) =
+      ⟪(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2 i : E2),
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2 j : E2)⟫)) =
       sphereGraphGram.det := by
     rw [sphereGraphGram_eq_reindex_chartModelBasis, Matrix.det_reindex_self]
-  have h := DifferentialGeometry.Integral.Measure.addHaar_withDensity_sqrt_det_gramMatrix_eq_volume
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2)
+  have h := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.addHaar_withDensity_sqrt_det_gramMatrix_eq_volume
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2)
   rw [← h, modelHaar, withDensity_const, hdet]
 
 theorem riemannianVolumeMeasure_roundMetric_sphereGraphParametrization_image_eq (hv : ‖v‖ = 1)
@@ -246,7 +263,7 @@ theorem riemannianVolumeMeasure_roundMetric_sphereGraphParametrization_image_eq 
         (roundMetric (E := E3) (n := 2)) (sphereGraphParametrization hv R '' ball (0 : E2) 1) =
       ∫⁻ y in ball (0 : E2) 1, ENNReal.ofReal (Real.sqrt ((1 - ‖y‖ ^ 2)⁻¹))
         ∂(volume : Measure E2) := by
-  rw [DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_image_eq
+  rw [DifferentialGeometry.Analysis.Integration.Measure.Parametric.riemannianVolumeMeasure_image_eq
     (I := 𝓡 2) (M := sphere (0 : E3) 1)
     (roundMetric (E := E3) (n := 2)) isOpen_ball measurableSet_ball (Subset.rfl)
     (contMDiffOn_sphereGraphParametrization hv R) (sphereGraphParametrization_injOn hv R)]
@@ -325,17 +342,11 @@ private theorem integral_Ioi_tangentDensity :
 private noncomputable def tangentProfile : ℝ → ℝ :=
   fun r => if r < 1 then Real.sqrt ((1 - r ^ 2)⁻¹) else 0
 
-private theorem tangentProfile_apply_of_lt {r : ℝ} (hr : r < 1) :
-    tangentProfile r = Real.sqrt ((1 - r ^ 2)⁻¹) := ite_eq_left hr
-
-private theorem tangentProfile_apply_of_ge {r : ℝ} (hr : 1 ≤ r) : tangentProfile r = 0 :=
-  ite_eq_right (not_lt.mpr hr)
-
 private theorem tangentProfile_mul_eq (r : ℝ) :
     r * tangentProfile r = r * Real.sqrt ((1 - r ^ 2)⁻¹) := by
   by_cases h : r < 1
-  · rw [tangentProfile_apply_of_lt h]
-  · rw [tangentProfile_apply_of_ge (le_of_not_gt h)]
+  · rw [tangentProfile, ite_eq_left h]
+  · rw [tangentProfile, ite_eq_right (not_lt.mpr (le_of_not_gt h))]
     rcases eq_or_lt_of_le (le_of_not_gt h) with h1 | h1
     · rw [← h1]
       simp
@@ -344,9 +355,9 @@ private theorem tangentProfile_mul_eq (r : ℝ) :
 
 private theorem tangentProfile_nonneg (r : ℝ) : 0 ≤ tangentProfile r := by
   by_cases h : r < 1
-  · rw [tangentProfile_apply_of_lt h]
+  · rw [tangentProfile, ite_eq_left h]
     exact Real.sqrt_nonneg _
-  · rw [tangentProfile_apply_of_ge (le_of_not_gt h)]
+  · rw [tangentProfile, ite_eq_right (not_lt.mpr (le_of_not_gt h))]
 
 private theorem tangentProfile_measurable : Measurable tangentProfile := by
   refine Measurable.ite measurableSet_Iio ?_ measurable_const
@@ -394,12 +405,12 @@ theorem lintegral_sphereGraphDensity_eq :
       ENNReal.ofReal (tangentProfile ‖y‖) := by
     intro y
     by_cases hy : y ∈ ball (0 : E2) 1
-    · rw [Set.indicator_of_mem hy,
-        tangentProfile_apply_of_lt (mem_ball_zero_iff.mp hy)]
+    · rw [Set.indicator_of_mem hy, tangentProfile,
+        ite_eq_left (mem_ball_zero_iff.mp hy)]
     · have hge : 1 ≤ ‖y‖ := by
         rw [mem_ball_zero_iff, not_lt] at hy
         exact hy
-      rw [Set.indicator_of_notMem hy, tangentProfile_apply_of_ge hge, ENNReal.ofReal_zero]
+      rw [Set.indicator_of_notMem hy, tangentProfile, ite_eq_right (not_lt.mpr hge), ENNReal.ofReal_zero]
   have hind : (fun y : E2 => (ball (0 : E2) 1).indicator
         (fun y : E2 => ENNReal.ofReal (Real.sqrt ((1 - ‖y‖ ^ 2)⁻¹))) y) =
       fun y : E2 => ENNReal.ofReal (tangentProfile ‖y‖) := funext hpoint
@@ -444,12 +455,12 @@ private theorem sphereGraphParametrization_mem_image (hv : ‖v‖ = 1)
     rw [← hdecomp] at h
     rw [← hynorm] at h
     rw [norm_smul, Real.norm_eq_abs, hv, mul_one, abs_of_pos hx] at h
-    nlinarith [h, hxnorm]
+    simpa only [hxnorm, pow_two, one_mul] using h
   have hlt : ‖y‖ < 1 := by
     have hpos : 0 < ⟪(x : E3), v⟫ ^ 2 := pow_pos hx 2
-    nlinarith [norm_nonneg y]
+    nlinarith only [hsq, hpos, norm_nonneg y]
   have hsqrt : Real.sqrt (1 - ‖y‖ ^ 2) = ⟪(x : E3), v⟫ := by
-    have h1 : 1 - ‖y‖ ^ 2 = ⟪(x : E3), v⟫ ^ 2 := by linarith [hsq]
+    have h1 : 1 - ‖y‖ ^ 2 = ⟪(x : E3), v⟫ ^ 2 := by linarith only [hsq]
     rw [h1, Real.sqrt_sq hx.le]
   refine ⟨y, mem_ball_zero_iff.mpr hlt, ?_⟩
   refine Subtype.ext ?_
@@ -467,7 +478,7 @@ private theorem sphereGraphParametrization_image_subset (hv : ‖v‖ = 1)
     have := mem_ball_zero_iff.mp hy
     nlinarith [norm_nonneg y])
 
-private theorem sphereGraphParametrization_image_eq (hv : ‖v‖ = 1)
+theorem sphereGraphParametrization_image_eq (hv : ‖v‖ = 1)
     (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ) :
     sphereGraphParametrization hv R '' ball (0 : E2) 1 =
       {x : sphere (0 : E3) 1 | 0 < ⟪(x : E3), v⟫} :=

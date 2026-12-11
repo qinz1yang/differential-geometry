@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.CapAnnulus
-import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
-import DifferentialGeometry.Topology.Attachment.Union
+module
+
+public import DifferentialGeometry.Topology.Attachment.Union
+public import DifferentialGeometry.Topology.ThreeManifold.CapAnnulus
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +19,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "Sphere" => Metric.sphere (0 : E3) 1
 local notation "Annulus" => Sphere × Icc (1 / 4 : ℝ) 1
-private local instance cellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+private local instance puncturedCappingCellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
 private local instance cellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellIsManifold 2
 
@@ -32,9 +37,6 @@ def capAnnuliAttachingMap (q : Σ _b : T.Boundary, Sphere) : range C.coreInclusi
 theorem capAnnuliAttachingMap_val (q : Σ _b : T.Boundary, Sphere) :
     (C.capAnnuliAttachingMap q).val = C.capAnnuliMap (capAnnuliBoundaryInclusion q) :=
   (C.capAnnulusMap_outer q.1 q.2).symm
-
-theorem capAnnuliMap_continuous : Continuous C.capAnnuliMap :=
-  continuous_sigma fun b => (C.capAnnulusMap b).continuous
 
 theorem capAnnuliMap_injective : Injective C.capAnnuliMap := by
   rintro ⟨b, p⟩ ⟨b', q⟩ h
@@ -81,7 +83,7 @@ private theorem capAnnulusMap_mem_core_iff (b : T.Boundary) (q : Annulus) :
     rw [hq, C.capAnnulusMap_outer]
     exact mem_range_self _
 
-private theorem capAnnuliMap_mem_core_boundary (q : Σ _b : T.Boundary, Annulus)
+theorem capAnnuliMap_mem_core_boundary (q : Σ _b : T.Boundary, Annulus)
     (hq : C.capAnnuliMap q ∈ range C.coreInclusion) : q ∈ range (capAnnuliBoundaryInclusion (T := T)) := by
   have ht := (C.capAnnulusMap_mem_core_iff q.1 q.2).mp hq
   refine ⟨⟨q.1, q.2.1⟩, ?_⟩
@@ -91,7 +93,7 @@ private theorem capAnnuliMap_mem_core_boundary (q : Σ _b : T.Boundary, Annulus)
       Prod.ext rfl (Subtype.ext ht.symm)
     exact congrArg (fun r : Annulus => (⟨b, r⟩ : Σ _b : T.Boundary, Annulus)) he
 
-private theorem isClosed_coreImage : IsClosed (range C.coreInclusion) := by
+theorem isClosed_coreImage : IsClosed (range C.coreInclusion) := by
   have hi : IsCompact (range C.coreInclusion) := by
     let _ : CompactSpace T.core := isCompact_iff_compactSpace.mp C.core_compact
     exact isCompact_range C.coreInclusion.continuous
@@ -103,7 +105,8 @@ abbrev PuncturedCapping :=
 def capAnnuliHomeomorph : C.PuncturedCapping ≃ₜ
     (range C.coreInclusion ∪ ⋃ b, range (C.capAnnulusMap b) : Set N.Carrier) :=
   (adjunctionHomeomorphUnionImage (capAnnuliBoundaryInclusion (T := T)) C.capAnnuliAttachingMap
-    C.capAnnuliMap C.capAnnuliAttachingMap_val C.capAnnuliMap_injective C.capAnnuliMap_continuous
+    C.capAnnuliMap C.capAnnuliAttachingMap_val C.capAnnuliMap_injective
+    (continuous_sigma fun b => (C.capAnnulusMap b).continuous)
     C.capAnnuliMap_mem_core_boundary C.isClosed_coreImage).trans
       (Homeomorph.setCongr (by rw [C.range_capAnnuliMap]))
 

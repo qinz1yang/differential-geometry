@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.Rotation
-import Mathlib.Topology.Connected.PathConnected
+module
 
+public import Mathlib.Topology.Connected.PathConnected
+public import DifferentialGeometry.Topology.LoopSpace.Rotation
 
+public section
 
 noncomputable section
 
@@ -12,8 +14,6 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] {x y : X}
 
-
-
 theorem pathToCircle_conjugate_homotopic (p : Path x y) (q : Path y y) :
     (pathToCircle (p.trans (q.trans p.symm))).Homotopic (pathToCircle q) := by
   apply (pathToCircle_trans_homotopic_comm p (q.trans p.symm)).trans
@@ -21,8 +21,6 @@ theorem pathToCircle_conjugate_homotopic (p : Path x y) (q : Path y y) :
   exact (Path.Homotopic.trans_assoc q p.symm p).trans
     (((Path.Homotopic.refl q).hcomp (Path.Homotopic.symm_trans p)).trans
       (Path.Homotopic.trans_refl q))
-
-
 
 theorem exists_basedCircle_free_homotopic [PathConnectedSpace X] (x : X) (γ : freeLoop X) :
     ∃ δ : basedCircleLoop x, δ.val.Homotopic γ := by

@@ -2,20 +2,23 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.EuclideanCharts
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.TripleCompactness
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.GeodesicFlow
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.EuclideanCharts
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.TripleCompactness
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.GeodesicFlow
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
-namespace DifferentialGeometry.BoundaryBlowupCompactness
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.RescalingCompactness
 
-open HyperbolicBoundary BoundaryTopology Horospherical EuclideanBoundary
-open GeodesicFlow MobiusBoundary BoundaryTripleCompactness
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
+open GeodesicFlow DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
 
 variable {m : ℕ}
 
@@ -46,8 +49,8 @@ theorem exists_mobius_of_normalized_limit (hm : 1 ≤ m)
     fun v => ψ (a • v)
   have hL (a : IsometryGroup m) : Function.Injective (L a) :=
     ψ.injective.comp (MulAction.injective a)
-  let t : ℕ → Triple (m + 1) := fun j => BoundaryTripleCompactness.map (L (s j)) (hL (s j)) t₀
-  let p : Triple (m + 1) := BoundaryTripleCompactness.map (L s₀) (hL s₀) t₀
+  let t : ℕ → Triple (m + 1) := fun j => LorentzModel.Boundary.map (L (s j)) (hL (s j)) t₀
+  let p : Triple (m + 1) := LorentzModel.Boundary.map (L s₀) (hL s₀) t₀
   let q : Triple (m + 1) := act (by omega) r t₀
   have hLt (v : BoundaryH (m + 1)) :
       Tendsto (fun j => ψ (s j • v)) atTop (𝓝 (ψ (s₀ • v))) :=
@@ -72,4 +75,4 @@ theorem exists_mobius_of_normalized_limit (hm : 1 ≤ m)
   have h := congrArg (fun v : BoundaryH (m + 1) => b₀⁻¹ • v) (hall (s₀⁻¹ • ξ))
   simpa only [smul_inv_smul, inv_smul_smul, mul_smul] using h
 
-end DifferentialGeometry.BoundaryBlowupCompactness
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.RescalingCompactness

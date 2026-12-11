@@ -6,8 +6,20 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Graph.Cycle
-import DifferentialGeometry.External.Schoenflies.Graph.Degree
+module
+
+public import DifferentialGeometry.External.Schoenflies.Graph.Cycle
+public import DifferentialGeometry.External.Schoenflies.Graph.Degree
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Nat.Units
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Combinatorics.Graph.Delete
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 /-!
 # Trees

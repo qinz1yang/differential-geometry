@@ -3,13 +3,19 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+public import Mathlib.Data.Nat.Find
+public import DifferentialGeometry.Topology.Connected.SeparatingComponent
+public import DifferentialGeometry.Topology.Connected.SeparatorLocation
+public import DifferentialGeometry.Topology.Homology.BettiNumber
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
+
+public section
 
 open Set Topology
 
@@ -271,7 +277,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_add_of_eq_inter
       hTXT, hTsp, hTX]
   have hYint : Disjoint Y.space (interior X.space) := by
     rw [hYsp]
-    exact (Set.disjoint_left.mpr fun x hx hxi => hx.2 (interior_subset hxi)).closure_left
+    exact (Set.disjoint_left.mpr fun x hx hxi => by exact hx.2 (interior_subset hxi)).closure_left
       isOpen_interior
   have hmemY : ∀ x ∈ interior A.space, x ∉ interior X.space → x ∈ Y.space := by
     intro x hxA hxX

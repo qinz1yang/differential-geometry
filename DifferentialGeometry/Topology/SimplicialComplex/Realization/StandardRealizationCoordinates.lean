@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Realization.SimplicialGluing
-import Mathlib.Analysis.Convex.Combination
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Analysis.Convex.Combination
+public import DifferentialGeometry.Topology.SimplicialComplex.Realization.SimplicialGluing
 
-set_option linter.unusedSectionVars false
+public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Realization
+
 
 open Set _root_.Geometry
 open scoped BigOperators
@@ -99,4 +102,4 @@ theorem vertexPushforward_apply_of_unique [Finite κ] (q : ι → κ) {i : ι}
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Realization

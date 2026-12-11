@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.FourSimplexConeHomotopy
-import DifferentialGeometry.Topology.Homology.ConeThreeSphereHomotopy
+module
+
+public import DifferentialGeometry.Topology.Homology.ConeThreeSphereHomotopy
+public import DifferentialGeometry.Topology.Homology.FourSimplexConeHomotopy
+
+public section
 
 noncomputable section
 

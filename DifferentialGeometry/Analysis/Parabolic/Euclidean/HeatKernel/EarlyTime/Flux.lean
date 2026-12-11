@@ -1,8 +1,14 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.GaussianBounds
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
-import DifferentialGeometry.External.DeGiorgi.FiniteCover
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+module
+
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.GaussianBounds
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Near
+public import DifferentialGeometry.External.DeGiorgi.FiniteCover
+public import Mathlib.Algebra.Order.Ring.Star
+
+@[expose] public section
 
 noncomputable section
 
@@ -48,21 +54,7 @@ section Cylinders
 
 variable {V : Type*} [NormedAddCommGroup V]
 
-def earlyFluxCylinder (t : ℝ) (x : V) : Set (ℝ × V) :=
-  Set.Ioc 0 (t / 2) ×ˢ Metric.ball x (heatScale t)
-
-theorem earlyFluxCylinder_subset {t : ℝ} (ht : 0 ≤ t) (x : V) :
-    earlyFluxCylinder t x ⊆ forwardParabolicCylinder x (heatScale t) := by
-  rintro z ⟨hzs, hzx⟩
-  refine ⟨⟨hzs.1, ?_⟩, hzx⟩
-  have hhalf : t / 2 ≤ t := by linarith
-  simpa [heatScale, Real.sq_sqrt ht] using hzs.2.trans hhalf
-
 variable [MeasurableSpace V] [BorelSpace V]
-
-theorem earlyFluxCylinder_measurable (t : ℝ) (x : V) :
-    MeasurableSet (earlyFluxCylinder t x) :=
-  measurableSet_Ioc.prod measurableSet_ball
 
 variable [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
   {F : Type*} [NormedAddCommGroup F]
@@ -74,10 +66,10 @@ def heatBallVol (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
       Real.Gamma (Module.finrank ℝ V / 2 + 1))
 
 theorem earlyFluxCylinder_volume_le {t : ℝ} (ht : 0 < t) (x : V) :
-    (spaceTimeVolume : Measure (ℝ × V)) (earlyFluxCylinder t x) ≤
+    (Euclidean.kochLammVolume : Measure (ℝ × V)) (earlyCylinder t x) ≤
       (ENNReal.ofReal (heatScale t)) ^ (Module.finrank ℝ V + 2) *
         heatBallVol V := by
-  rw [spaceTimeVolume, earlyFluxCylinder, Measure.prod_prod, Real.volume_Ioc,
+  rw [Euclidean.kochLammVolume, earlyCylinder, Measure.prod_prod, Real.volume_Ioc,
     InnerProductSpace.volume_ball]
   have ht2 : t / 2 ≤ t := by linarith
   have hs0 : 0 ≤ heatScale t := Real.sqrt_nonneg _
@@ -130,14 +122,14 @@ theorem parabolicSqrt_mul (r B C : ℝ≥0∞) (n : ℕ) :
 theorem earlyFlux_l1 {T t : ℝ} {C : ℝ≥0∞}
     (ht : 0 < t) (htT : t ≤ T) (f : ℝ × V → F) (x : V)
     (hsrc : GradientCarlesonBound T C f) :
-    (∫⁻ z in earlyFluxCylinder t x, ENNReal.ofReal ‖f z‖
-        ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
+    (∫⁻ z in earlyCylinder t x, ENNReal.ofReal ‖f z‖
+        ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) ≤
       ((ENNReal.ofReal (heatScale t)) ^ (Module.finrank ℝ V + 2) *
           heatBallVol V) ^ ((1 : ℝ) / 2) *
         (C * ENNReal.ofReal
           ((heatScale t) ^ Module.finrank ℝ V)) ^ ((1 : ℝ) / 2) := by
   let μ : Measure (ℝ × V) :=
-    (spaceTimeVolume : Measure (ℝ × V)).restrict (earlyFluxCylinder t x)
+    (Euclidean.kochLammVolume : Measure (ℝ × V)).restrict (earlyCylinder t x)
   have hholder := lintegral_enorm_le_sqrt μ f
     (hsrc.ae.mono_measure Measure.restrict_le_self)
   have hvol : μ Set.univ ≤
@@ -154,13 +146,13 @@ theorem earlyFlux_l1 {T t : ℝ} {C : ℝ≥0∞}
     calc
       (∫⁻ z, ENNReal.ofReal (‖f z‖ ^ 2) ∂μ) ≤
           gradientCarlesonMass f x (heatScale t) := by
-        exact lintegral_mono_set (earlyFluxCylinder_subset ht.le x)
+        exact lintegral_mono_set (earlyCylinder_subset ht.le x)
       _ ≤ C * ENNReal.ofReal
           ((heatScale t) ^ Module.finrank ℝ V) :=
         hsrc.bound x (heatScale t) (heatScale_pos ht) hscaleT
   calc
-    (∫⁻ z in earlyFluxCylinder t x, ENNReal.ofReal ‖f z‖
-        ∂(spaceTimeVolume : Measure (ℝ × V))) = ∫⁻ z, ‖f z‖ₑ ∂μ := by
+    (∫⁻ z in earlyCylinder t x, ENNReal.ofReal ‖f z‖
+        ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) = ∫⁻ z, ‖f z‖ₑ ∂μ := by
       change (∫⁻ z, ENNReal.ofReal ‖f z‖ ∂μ) = ∫⁻ z, ‖f z‖ₑ ∂μ
       apply lintegral_congr
       intro z
@@ -176,8 +168,8 @@ theorem earlyFlux_l1 {T t : ℝ} {C : ℝ≥0∞}
 theorem earlyFlux_l1_scale {T t : ℝ} {C : ℝ≥0∞}
     (ht : 0 < t) (htT : t ≤ T) (f : ℝ × V → F) (x : V)
     (hsrc : GradientCarlesonBound T C f) :
-    (∫⁻ z in earlyFluxCylinder t x, ENNReal.ofReal ‖f z‖
-        ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
+    (∫⁻ z in earlyCylinder t x, ENNReal.ofReal ‖f z‖
+        ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) ≤
       (ENNReal.ofReal (heatScale t)) ^ (Module.finrank ℝ V + 1) *
         (heatBallVol V) ^ ((1 : ℝ) / 2) * C ^ ((1 : ℝ) / 2) := by
   refine (earlyFlux_l1 ht htT f x hsrc).trans_eq ?_
@@ -194,11 +186,11 @@ theorem earlyFlux_cover_l1 {T t : ℝ} {C : ℝ≥0∞}
     (hcover : A ⊆ ⋃ c ∈ s, Metric.ball c (heatScale t))
     (hsrc : GradientCarlesonBound T C f) :
     (∫⁻ z in Set.Ioc 0 (t / 2) ×ˢ A, ENNReal.ofReal ‖f z‖
-        ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
+        ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) ≤
       (s.card : ℝ≥0∞) *
         ((ENNReal.ofReal (heatScale t)) ^ (Module.finrank ℝ V + 1) *
           (heatBallVol V) ^ ((1 : ℝ) / 2) * C ^ ((1 : ℝ) / 2)) := by
-  let U : V → Set (ℝ × V) := fun c => earlyFluxCylinder t c
+  let U : V → Set (ℝ × V) := fun c => earlyCylinder t c
   have hcyl : (Set.Ioc 0 (t / 2) ×ˢ A) ⊆ ⋃ c ∈ s, U c := by
     rintro z ⟨hzs, hzy⟩
     have hcov := hcover hzy
@@ -209,9 +201,9 @@ theorem earlyFlux_cover_l1 {T t : ℝ} {C : ℝ≥0∞}
     exact Set.mem_iUnion.2 ⟨c, Set.mem_iUnion.2 ⟨hc, hzs, hyc⟩⟩
   calc
     (∫⁻ z in Set.Ioc 0 (t / 2) ×ˢ A, ENNReal.ofReal ‖f z‖
-        ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
+        ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) ≤
         ∑ c ∈ s, ∫⁻ z in U c, ENNReal.ofReal ‖f z‖
-          ∂(spaceTimeVolume : Measure (ℝ × V)) :=
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
       DeGiorgi.lintegralOn_le_sum_lintegralOn_of_finite_cover hcyl
     _ ≤ ∑ _c ∈ s,
         (ENNReal.ofReal (heatScale t)) ^ (Module.finrank ℝ V + 1) *
@@ -302,15 +294,15 @@ theorem halfScale_cancel_succ {t : ℝ} (ht : 0 < t) :
   field_simp [hs.ne']
   ring
 
-def earlyFluxD1C (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+def earlyFluxDerivativeConstant (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     : ℝ :=
   (Real.sqrt 2) ^ (Module.finrank ℝ V + 1) *
     (((2 : ℝ)⁻¹ * Real.sqrt 2) * (baseHeatMass V)⁻¹)
 
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 omit [FiniteDimensional ℝ V] in
-theorem earlyFluxD1C_nonneg : 0 ≤ earlyFluxD1C V := by
-  unfold earlyFluxD1C
+theorem earlyFluxDerivativeConstant_nonneg : 0 ≤ earlyFluxDerivativeConstant V := by
+  unfold earlyFluxDerivativeConstant
   exact mul_nonneg (pow_nonneg (Real.sqrt_nonneg _) _)
     (mul_nonneg
       (mul_nonneg (by positivity) (Real.sqrt_nonneg _))
@@ -318,7 +310,7 @@ theorem earlyFluxD1C_nonneg : 0 ≤ earlyFluxD1C V := by
 
 def earlyFluxC (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     : ℝ≥0∞ :=
-  ENNReal.ofReal (earlyFluxD1C V) *
+  ENNReal.ofReal (earlyFluxDerivativeConstant V) *
     (heatBallVol V) ^ ((1 : ℝ) / 2)
 
 variable [NormedSpace ℝ F] [CompleteSpace F]
@@ -327,7 +319,7 @@ def fluxShellMass (t : ℝ) (w : V) (f : ℝ × V → F)
     (x : V) (k : ℕ) : ℝ≥0∞ :=
   ∫⁻ z in fluxShellCylinder t x k,
     ‖heatD1 (t - z.1) w (x - z.2) • f z‖ₑ
-      ∂(spaceTimeVolume : Measure (ℝ × V))
+      ∂(Euclidean.kochLammVolume : Measure (ℝ × V))
 
 omit [CompleteSpace F] in
 theorem fluxShellMass_le_of_finite_cover {T t : ℝ} {C : ℝ≥0∞}
@@ -373,7 +365,7 @@ theorem fluxShellMass_le_of_finite_cover {T t : ℝ} {C : ℝ≥0∞}
             (Real.exp_pos _).le)))
   have hsource :
       (∫⁻ z in fluxShellCylinder t x k, ENNReal.ofReal ‖f z‖
-          ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) ≤
         (s.card : ℝ≥0∞) *
           ((ENNReal.ofReal (heatScale t)) ^
               (Module.finrank ℝ V + 1) *
@@ -390,23 +382,23 @@ theorem fluxShellMass_le_of_finite_cover {T t : ℝ} {C : ℝ≥0∞}
       ENNReal.ofReal_mul (norm_nonneg _)]
     exact mul_le_mul_left (ENNReal.ofReal_le_ofReal hk) _
   have hm : AEMeasurable (fun z : ℝ × V => ENNReal.ofReal ‖f z‖)
-      ((spaceTimeVolume : Measure (ℝ × V)).restrict (fluxShellCylinder t x k)) :=
+      ((Euclidean.kochLammVolume : Measure (ℝ × V)).restrict (fluxShellCylinder t x k)) :=
     (hsrc.ae.norm.aemeasurable.ennreal_ofReal).mono_measure
       Measure.restrict_le_self
   unfold fluxShellMass
   calc
     (∫⁻ z in fluxShellCylinder t x k,
         ‖heatD1 (t - z.1) w (x - z.2) • f z‖ₑ
-          ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) ≤
         ∫⁻ z in fluxShellCylinder t x k,
           ENNReal.ofReal K * ENNReal.ofReal ‖f z‖
-            ∂(spaceTimeVolume : Measure (ℝ × V)) := by
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) := by
       apply lintegral_mono_ae
       filter_upwards [ae_restrict_mem (fluxShellCylinder_measurable t x k)] with z hz
       exact hpoint z hz
     _ = ENNReal.ofReal K *
         (∫⁻ z in fluxShellCylinder t x k, ENNReal.ofReal ‖f z‖
-          ∂(spaceTimeVolume : Measure (ℝ × V))) := by
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) := by
       rw [lintegral_const_mul'' _ hm]
     _ ≤ ENNReal.ofReal K *
         ((s.card : ℝ≥0∞) *
@@ -456,8 +448,8 @@ theorem fluxShellMass_le {T t : ℝ} {C : ℝ≥0∞}
           (mul_nonneg
             (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) hG0)))
   have hscale : K * (heatScale t) ^ (Module.finrank ℝ V + 1) =
-      ‖w‖ * earlyFluxD1C V * (q * G) := by
-    dsimp [K, earlyFluxD1C]
+      ‖w‖ * earlyFluxDerivativeConstant V * (q * G) := by
+    dsimp [K, earlyFluxDerivativeConstant]
     calc
       ‖w‖ *
             (((heatScale (t / 2)) ^ Module.finrank ℝ V)⁻¹ *
@@ -522,16 +514,16 @@ theorem fluxShellMass_le {T t : ℝ} {C : ℝ≥0∞}
             (s.card : ℝ≥0∞) * (heatBallVol V) ^ ((1 : ℝ) / 2) *
               C ^ ((1 : ℝ) / 2) := by
       rw [← hpow, ← ENNReal.ofReal_mul hK0]
-    _ = ENNReal.ofReal (‖w‖ * earlyFluxD1C V * (q * G)) *
+    _ = ENNReal.ofReal (‖w‖ * earlyFluxDerivativeConstant V * (q * G)) *
           (s.card : ℝ≥0∞) * (heatBallVol V) ^ ((1 : ℝ) / 2) *
             C ^ ((1 : ℝ) / 2) := by rw [hscale]
-    _ = (ENNReal.ofReal ‖w‖ * ENNReal.ofReal (earlyFluxD1C V) *
+    _ = (ENNReal.ofReal ‖w‖ * ENNReal.ofReal (earlyFluxDerivativeConstant V) *
           ENNReal.ofReal (q * G)) * (s.card : ℝ≥0∞) *
             (heatBallVol V) ^ ((1 : ℝ) / 2) * C ^ ((1 : ℝ) / 2) := by
       rw [ENNReal.ofReal_mul
-          (mul_nonneg (norm_nonneg w) earlyFluxD1C_nonneg),
+          (mul_nonneg (norm_nonneg w) earlyFluxDerivativeConstant_nonneg),
         ENNReal.ofReal_mul (norm_nonneg w)]
-    _ ≤ (ENNReal.ofReal ‖w‖ * ENNReal.ofReal (earlyFluxD1C V) *
+    _ ≤ (ENNReal.ofReal ‖w‖ * ENNReal.ofReal (earlyFluxDerivativeConstant V) *
           ENNReal.ofReal (q * G)) * ENNReal.ofReal P *
             (heatBallVol V) ^ ((1 : ℝ) / 2) * C ^ ((1 : ℝ) / 2) := by
       gcongr
@@ -551,12 +543,12 @@ theorem fluxShellMass_le {T t : ℝ} {C : ℝ≥0∞}
               Real.exp (-(4 : ℝ)⁻¹ * (k : ℝ))) := by
       dsimp [P, q]
       congr 2
-      all_goals ring
+      ring
 
 def heatEarly1Near (t : ℝ) (w : V) (f : ℝ × V → F) (x : V) : F :=
-  ∫ z in earlyFluxCylinder t x,
+  ∫ z in earlyCylinder t x,
     heatD1 (t - z.1) w (x - z.2) • f z
-      ∂(spaceTimeVolume : Measure (ℝ × V))
+      ∂(Euclidean.kochLammVolume : Measure (ℝ × V))
 
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 omit [FiniteDimensional ℝ V] in
@@ -611,7 +603,7 @@ theorem heatEarly1Near_norm {T t : ℝ} {C : ℝ≥0∞}
         (mul_nonneg
           (mul_nonneg (by positivity) (Real.sqrt_nonneg _))
           (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le)))
-  have hpoint : ∀ z ∈ earlyFluxCylinder t x,
+  have hpoint : ∀ z ∈ earlyCylinder t x,
       ‖heatD1 (t - z.1) w (x - z.2) • f z‖ₑ ≤
         ENNReal.ofReal K * ENNReal.ofReal ‖f z‖ := by
     intro z hz
@@ -620,7 +612,7 @@ theorem heatEarly1Near_norm {T t : ℝ} {C : ℝ≥0∞}
       ENNReal.ofReal_mul (norm_nonneg _)]
     exact mul_le_mul_left (ENNReal.ofReal_le_ofReal hk) _
   have hm : AEMeasurable (fun z : ℝ × V => ENNReal.ofReal ‖f z‖)
-      ((spaceTimeVolume : Measure (ℝ × V)).restrict (earlyFluxCylinder t x)) :=
+      ((Euclidean.kochLammVolume : Measure (ℝ × V)).restrict (earlyCylinder t x)) :=
     (hsrc.ae.norm.aemeasurable.ennreal_ofReal).mono_measure
       Measure.restrict_le_self
   have hraw : ‖heatEarly1Near t w f x‖ₑ ≤
@@ -629,30 +621,30 @@ theorem heatEarly1Near_norm {T t : ℝ} {C : ℝ≥0∞}
           (heatBallVol V) ^ ((1 : ℝ) / 2) * C ^ ((1 : ℝ) / 2)) := by
     unfold heatEarly1Near
     calc
-      ‖∫ z in earlyFluxCylinder t x,
+      ‖∫ z in earlyCylinder t x,
           heatD1 (t - z.1) w (x - z.2) • f z
-            ∂(spaceTimeVolume : Measure (ℝ × V))‖ₑ ≤
-          ∫⁻ z in earlyFluxCylinder t x,
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V))‖ₑ ≤
+          ∫⁻ z in earlyCylinder t x,
             ‖heatD1 (t - z.1) w (x - z.2) • f z‖ₑ
-              ∂(spaceTimeVolume : Measure (ℝ × V)) :=
-        enorm_integral_le_lintegral_enorm _
-      _ ≤ ∫⁻ z in earlyFluxCylinder t x,
+              ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
+        eNorm_integral_le_lintegral_eNorm _
+      _ ≤ ∫⁻ z in earlyCylinder t x,
           ENNReal.ofReal K * ENNReal.ofReal ‖f z‖
-            ∂(spaceTimeVolume : Measure (ℝ × V)) := by
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) := by
         apply lintegral_mono_ae
-        filter_upwards [ae_restrict_mem (earlyFluxCylinder_measurable t x)] with z hz
+        filter_upwards [ae_restrict_mem (measurableSet_Ioc.prod measurableSet_ball)] with z hz
         exact hpoint z hz
       _ = ENNReal.ofReal K *
-          (∫⁻ z in earlyFluxCylinder t x, ENNReal.ofReal ‖f z‖
-            ∂(spaceTimeVolume : Measure (ℝ × V))) := by
+          (∫⁻ z in earlyCylinder t x, ENNReal.ofReal ‖f z‖
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) := by
         rw [lintegral_const_mul'' _ hm]
       _ ≤ ENNReal.ofReal K *
           ((ENNReal.ofReal (heatScale t)) ^ (Module.finrank ℝ V + 1) *
             (heatBallVol V) ^ ((1 : ℝ) / 2) * C ^ ((1 : ℝ) / 2)) :=
         mul_le_mul_right (earlyFlux_l1_scale ht htT f x hsrc) _
   have hKscale : K * (heatScale t) ^ (Module.finrank ℝ V + 1) =
-      ‖w‖ * earlyFluxD1C V := by
-    dsimp [K, earlyFluxD1C]
+      ‖w‖ * earlyFluxDerivativeConstant V := by
+    dsimp [K, earlyFluxDerivativeConstant]
     calc
       ‖w‖ *
           (((heatScale (t / 2)) ^ Module.finrank ℝ V)⁻¹ *
@@ -687,7 +679,7 @@ theorem heatEarly1Near_norm {T t : ℝ} {C : ℝ≥0∞}
           (K * (heatScale t) ^ (Module.finrank ℝ V + 1)) *
             (heatBallVol V) ^ ((1 : ℝ) / 2) * C ^ ((1 : ℝ) / 2) := by
       rw [← hpow, ← ENNReal.ofReal_mul hK0]
-    _ = ENNReal.ofReal (‖w‖ * earlyFluxD1C V) *
+    _ = ENNReal.ofReal (‖w‖ * earlyFluxDerivativeConstant V) *
           (heatBallVol V) ^ ((1 : ℝ) / 2) * C ^ ((1 : ℝ) / 2) := by
       rw [hKscale]
     _ = ENNReal.ofReal ‖w‖ * earlyFluxC V * C ^ ((1 : ℝ) / 2) := by
@@ -724,7 +716,7 @@ theorem earlyFluxSlab_sub {t : ℝ} (ht : 0 < t) (x : V) :
 def heatEarly1 (t : ℝ) (w : V) (f : ℝ × V → F) (x : V) : F :=
   ∫ z in (Set.Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)),
     heatD1 (t - z.1) w (x - z.2) • f z
-      ∂(spaceTimeVolume : Measure (ℝ × V))
+      ∂(Euclidean.kochLammVolume : Measure (ℝ × V))
 
 omit [CompleteSpace F] in
 theorem heatEarly1_norm {T t : ℝ} {C S : ℝ≥0∞}
@@ -745,15 +737,15 @@ theorem heatEarly1_norm {T t : ℝ} {C S : ℝ≥0∞}
   calc
     ‖∫ z in (Set.Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)),
         heatD1 (t - z.1) w (x - z.2) • f z
-          ∂(spaceTimeVolume : Measure (ℝ × V))‖ₑ ≤
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V))‖ₑ ≤
         ∫⁻ z in (Set.Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)), q z
-          ∂(spaceTimeVolume : Measure (ℝ × V)) :=
-      enorm_integral_le_lintegral_enorm _
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
+      eNorm_integral_le_lintegral_eNorm _
     _ ≤ ∫⁻ z in (⋃ k : ℕ, fluxShellCylinder t x k), q z
-        ∂(spaceTimeVolume : Measure (ℝ × V)) :=
+        ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
       lintegral_mono_set (earlyFluxSlab_sub ht x)
     _ ≤ ∑' k : ℕ, ∫⁻ z in fluxShellCylinder t x k, q z
-        ∂(spaceTimeVolume : Measure (ℝ × V)) :=
+        ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
       lintegral_iUnion_le _ _
     _ = ∑' k : ℕ, fluxShellMass t w f x k := by rfl
     _ ≤ ∑' k : ℕ,
@@ -762,7 +754,7 @@ theorem heatEarly1_norm {T t : ℝ} {C S : ℝ≥0∞}
             ((5 * ((k + 1 : ℕ) : ℝ)) ^ Module.finrank ℝ V *
               ((k + 1 : ℕ) : ℝ) *
                 Real.exp (-(4 : ℝ)⁻¹ * (k : ℝ))) := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro k
       obtain ⟨s, hcard, hcover⟩ := hcovers k
       exact fluxShellMass_le ht htT w f x k s hcard hcover hsrc

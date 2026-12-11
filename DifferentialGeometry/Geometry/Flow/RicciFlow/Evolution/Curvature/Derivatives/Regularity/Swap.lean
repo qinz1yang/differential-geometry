@@ -1,19 +1,20 @@
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TailRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Frame
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TailRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Frame
 
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
+public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 
-open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff
+open DifferentialGeometry.Geometry.Coordinates.Connection
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -27,9 +28,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem frameTowerSwap
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     {Idx : Type} [Fintype Idx]
     (frame : Idx -> (y : M) -> TangentSpace I y) {u : Set M}
     (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u)
@@ -37,43 +37,43 @@ theorem frameTowerSwap
     (hu : IsOpen u)
     (baseDt : Real -> M -> (Fin 4 -> Idx) -> Real)
     (chrDt : Real -> M -> Idx -> Idx -> Idx -> Real)
-    (hrm : ∀ (t : RealTimeInterval.RegularTime
-        (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
+    (hrm : ∀ (t : Analysis.TimeInterval.RealTimeInterval.RegularTime
+        (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
         (x : M), x ∈ u -> ∀ m : Fin 4 -> Idx,
       HasDerivWithinAt
-        (fun s : Real => frameComp0S (I := I) (S.base.rm04 s) frame x m)
+        (fun s : Real => frameComp0S (I := I) (S.rm04 s) frame x m)
         (baseDt (t : Real) x m)
-        (RealTimeInterval.closedOpen alpha omega hAlphaOmega).carrier (t : Real))
-    (hchr : ∀ (t : RealTimeInterval.RegularTime
-        (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
+        (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega).carrier (t : Real))
+    (hchr : ∀ (t : Analysis.TimeInterval.RealTimeInterval.RegularTime
+        (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
         (x : M), x ∈ u -> ∀ i a p : Idx,
       HasDerivWithinAt
         (fun s : Real => christoffelSymbolInFrame
-          (S.family.connection s) frame hframe1 x i a p)
+          (S.connection s) frame hframe1 x i a p)
         (chrDt (t : Real) x i a p)
-        (RealTimeInterval.closedOpen alpha omega hAlphaOmega).carrier (t : Real)) :
+        (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega).carrier (t : Real)) :
     ∀ (k : Nat) (m : Fin (4 + k) -> Idx),
       FixedBaseExtDerivTimeDerivativeOnRegular (I := I)
-        (RealTimeInterval.closedOpen alpha omega hAlphaOmega).carrier
-        (RealTimeInterval.closedOpen alpha omega hAlphaOmega).regular u
+        (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega).carrier
+        (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega).regular u
         (fun s x =>
           iteratedRmComp (I := I) frame
             (fun r y => christoffelSymbolInFrame
-              (S.family.connection r) frame hframe1 y)
-            (fun r => frameComp0S (I := I) (S.base.rm04 r) frame)
+              (S.connection r) frame hframe1 y)
+            (fun r => frameComp0S (I := I) (S.rm04 r) frame)
             k s x m)
         (fun t x =>
           iteratedRmCompDt (I := I) frame
             (fun r y => christoffelSymbolInFrame
-              (S.family.connection r) frame hframe1 y)
-            chrDt (fun r => frameComp0S (I := I) (S.base.rm04 r) frame)
+              (S.connection r) frame hframe1 y)
+            chrDt (fun r => frameComp0S (I := I) (S.rm04 r) frame)
             baseDt k t x m) := by
   classical
-  let D := RealTimeInterval.closedOpen alpha omega hAlphaOmega
+  let D := Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega
   let chr : Real -> M -> Idx -> Idx -> Idx -> Real := fun r y =>
-    christoffelSymbolInFrame (S.family.connection r) frame hframe1 y
+    christoffelSymbolInFrame (S.connection r) frame hframe1 y
   let base : Real -> M -> (Fin 4 -> Idx) -> Real := fun r =>
-    frameComp0S (I := I) (S.base.rm04 r) frame
+    frameComp0S (I := I) (S.rm04 r) frame
   change ∀ (k : Nat) (m : Fin (4 + k) -> Idx),
     FixedBaseExtDerivTimeDerivativeOnRegular (I := I) D.carrier D.regular u
       (fun s x => iteratedRmComp (I := I) frame chr base k s x m)
@@ -147,9 +147,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem exists_tail_curvature_component_time_derivative_tower
     {alpha t0 omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (hAlphaT0 : alpha < t0) (hT0Omega : t0 < omega)
     {Idx : Type} [Fintype Idx] [DecidableEq Idx]
     (frame : Idx -> (y : M) -> TangentSpace I y) {u : Set M}
@@ -158,93 +157,83 @@ theorem exists_tail_curvature_component_time_derivative_tower
     ∃ hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u,
       ∃ baseDt : Real -> M -> (Fin 4 -> Idx) -> Real,
         ∃ chrDt : Real -> M -> Idx -> Idx -> Idx -> Real,
-          (∀ (t : RealTimeInterval.RegularTime
-              (RealTimeInterval.closedOpen t0 omega hT0Omega))
+          (∀ (t : Analysis.TimeInterval.RealTimeInterval.RegularTime
+              (Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega))
               (x : M), x ∈ u -> ∀ m : Fin 4 -> Idx,
             HasDerivWithinAt
               (fun s : Real => frameComp0S (I := I)
-                ((S.timeRestrict
-                  (RealTimeInterval.closedOpen t0 omega hT0Omega)).base.rm04 s)
+                (S.rm04 s)
                 frame x m)
               (baseDt (t : Real) x m)
-              (RealTimeInterval.closedOpen t0 omega hT0Omega).carrier (t : Real)) ∧
-          (∀ (t : RealTimeInterval.RegularTime
-              (RealTimeInterval.closedOpen t0 omega hT0Omega))
+              (Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega).carrier (t : Real)) ∧
+          (∀ (t : Analysis.TimeInterval.RealTimeInterval.RegularTime
+              (Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega))
               (x : M), x ∈ u -> ∀ i a p : Idx,
             HasDerivWithinAt
               (fun s : Real => christoffelSymbolInFrame
-                ((S.timeRestrict
-                  (RealTimeInterval.closedOpen t0 omega hT0Omega)).family.connection s)
+                (S.connection s)
                 frame hframe1 x i a p)
               (chrDt (t : Real) x i a p)
-              (RealTimeInterval.closedOpen t0 omega hT0Omega).carrier (t : Real)) ∧
-          (∀ (t : RealTimeInterval.RegularTime
-              (RealTimeInterval.closedOpen t0 omega hT0Omega))
+              (Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega).carrier (t : Real)) ∧
+          (∀ (t : Analysis.TimeInterval.RealTimeInterval.RegularTime
+              (Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega))
               (x : M), x ∈ u ->
               (∀ i j : Idx,
-                ((S.timeRestrict
-                  (RealTimeInterval.closedOpen t0 omega hT0Omega)).base.metric
+                (S.metric
                     (t : Real)).inner x (frame i x) (frame j x) =
                   if i = j then (1 : Real) else 0) ->
               ∀ i j p : Idx,
                 chrDt (t : Real) x i j p =
                   -ricciCovDerivCompInFrame (I := I)
-                      (S.timeRestrict
-                        (RealTimeInterval.closedOpen t0 omega hT0Omega))
+                      S
                       frame (t : Real) x i j p
                   -ricciCovDerivCompInFrame (I := I)
-                      (S.timeRestrict
-                        (RealTimeInterval.closedOpen t0 omega hT0Omega))
+                      S
                       frame (t : Real) x j i p
                   +ricciCovDerivCompInFrame (I := I)
-                      (S.timeRestrict
-                        (RealTimeInterval.closedOpen t0 omega hT0Omega))
+                      S
                       frame (t : Real) x p i j) ∧
           ∀ (k : Nat) (m : Fin (4 + k) -> Idx),
             FixedBaseExtDerivTimeDerivativeOnRegular (I := I)
-              (RealTimeInterval.closedOpen t0 omega hT0Omega).carrier
-              (RealTimeInterval.closedOpen t0 omega hT0Omega).regular u
+              (Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega).carrier
+              (Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega).regular u
               (fun s x =>
                 iteratedRmComp (I := I) frame
                   (fun r y => christoffelSymbolInFrame
-                    ((S.timeRestrict
-                      (RealTimeInterval.closedOpen t0 omega hT0Omega)).family.connection r)
+                    (S.connection r)
                     frame hframe1 y)
                   (fun r => frameComp0S (I := I)
-                    ((S.timeRestrict
-                      (RealTimeInterval.closedOpen t0 omega hT0Omega)).base.rm04 r)
+                    (S.rm04 r)
                     frame)
                   k s x m)
               (fun t x =>
                 iteratedRmCompDt (I := I) frame
                   (fun r y => christoffelSymbolInFrame
-                    ((S.timeRestrict
-                      (RealTimeInterval.closedOpen t0 omega hT0Omega)).family.connection r)
+                    (S.connection r)
                     frame hframe1 y)
                   chrDt
                   (fun r => frameComp0S (I := I)
-                    ((S.timeRestrict
-                      (RealTimeInterval.closedOpen t0 omega hT0Omega)).base.rm04 r)
+                    (S.rm04 r)
                     frame)
                   baseDt k t x m) := by
   classical
-  let D' := RealTimeInterval.closedOpen t0 omega hT0Omega
-  let S' := S.timeRestrict D'
-  have hS' : IsSolutionOn (I := I) S' := by
+  let D' := Analysis.TimeInterval.RealTimeInterval.closedOpen t0 omega hT0Omega
+  let S' := S
+  have hS' : IsSolutionOn (I := I) S' D' := by
     simpa [S', D'] using isSolutionOn_tailRestrict (I := I) hS hAlphaT0 hT0Omega
   obtain ⟨hframe1, hgamma⟩ :=
     tailChristoffel (I := I) (Idx := Idx) hS hAlphaT0 hT0Omega frame hframe hu
   let baseDt : Real -> M -> (Fin 4 -> Idx) -> Real := fun r x m =>
-    deriv (fun s : Real => frameComp0S (I := I) (S'.base.rm04 s) frame x m) r
+    deriv (fun s : Real => frameComp0S (I := I) (S'.rm04 s) frame x m) r
   let gInv := localFrameInv (E := E) (I := I) S' frame hframe
   let nablaRic := fun (r : Real) (x : M) (d a b : Idx) =>
     ricciCovDerivCompInFrame (I := I) S' frame r x d a b
   let chrDt : Real -> M -> Idx -> Idx -> Idx -> Real := fun r x i j p =>
     christoffelEvolutionRHSInFrame (M := M) gInv nablaRic r x i j p
-  have hrm : ∀ (t : RealTimeInterval.RegularTime D')
+  have hrm : ∀ (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D')
       (x : M), x ∈ u -> ∀ m : Fin 4 -> Idx,
         HasDerivWithinAt
-          (fun s : Real => frameComp0S (I := I) (S'.base.rm04 s) frame x m)
+          (fun s : Real => frameComp0S (I := I) (S'.rm04 s) frame x m)
           (baseDt (t : Real) x m) D'.carrier (t : Real) := by
     intro t x hx m
     have hinf := frameTowerSmooth (I := I) hS' frame hframe hframe1 hu
@@ -255,29 +244,29 @@ theorem exists_tail_curvature_component_time_derivative_tower
       contMDiffAt_id.prodMk contMDiffAt_const
     have hslice := hinf.comp (t : Real) hline
     have hdiff : DifferentiableAt Real
-        (fun s : Real => frameComp0S (I := I) (S'.base.rm04 s) frame x m)
+        (fun s : Real => frameComp0S (I := I) (S'.rm04 s) frame x m)
         (t : Real) := by
       have hcd : ContDiffAt Real ∞
-          (fun s : Real => frameComp0S (I := I) (S'.base.rm04 s) frame x m)
+          (fun s : Real => frameComp0S (I := I) (S'.rm04 s) frame x m)
           (t : Real) := by
         rw [← contMDiffAt_iff_contDiffAt]
         have hslice' := hslice
         simp only [iteratedRmComp_zero] at hslice'
         have hfun :
-            ((fun p : Real × M ↦ frameComp0S (I := I) (S'.base.rm04 p.1) frame p.2 m) ∘
+            ((fun p : Real × M ↦ frameComp0S (I := I) (S'.rm04 p.1) frame p.2 m) ∘
                 fun s : Real ↦ (s, x)) =
-              fun s : Real ↦ frameComp0S (I := I) (S'.base.rm04 s) frame x m := by
+              fun s : Real ↦ frameComp0S (I := I) (S'.rm04 s) frame x m := by
           funext s
           rfl
         rw [← hfun]
         exact hslice'
       exact hcd.differentiableAt (by simp)
     simpa only [baseDt] using hdiff.hasDerivAt.hasDerivWithinAt
-  have hchr : ∀ (t : RealTimeInterval.RegularTime D')
+  have hchr : ∀ (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D')
       (x : M), x ∈ u -> ∀ i a p : Idx,
         HasDerivWithinAt
           (fun s : Real => christoffelSymbolInFrame
-            (S'.family.connection s) frame hframe1 x i a p)
+            (S'.connection s) frame hframe1 x i a p)
           (chrDt (t : Real) x i a p) D'.carrier (t : Real) := by
     intro t x hx i a p
     simpa only [chrDt, gInv, nablaRic, S', D'] using hgamma t x hx i a p
@@ -296,7 +285,7 @@ theorem exists_tail_curvature_component_time_derivative_tower
           metricCompInFrame (I := I) S' frame (t : Real) x a b =
             if a = b then (1 : Real) else 0 := by
         intro a b
-        simpa only [metricCompInFrame, SolutionOn.family_metric, S', D'] using
+        simpa only [metricCompInFrame, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, S', D'] using
           horth a b
       simpa only [horth', mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
         Finset.mem_univ, ite_true] using hleft
@@ -307,28 +296,28 @@ theorem exists_tail_curvature_component_time_derivative_tower
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem towerDataAt
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    (t : RealTimeInterval.RegularTime D)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     {Idx : Type} [Fintype Idx] [DecidableEq Idx]
     (frame : Idx → (y : M) → TangentSpace I y) {u : Set M}
     (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u)
     (hu : IsOpen u)
     (horthU : ∀ y : M, y ∈ u → ∀ i j : Idx,
-      (S.base.metric (t : Real)).inner y (frame i y) (frame j y) =
+      (S.metric (t : Real)).inner y (frame i y) (frame j y) =
         if i = j then (1 : Real) else 0) :
     ∃ hframe1 : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u,
       ∃ baseDt : Real → M → (Fin 4 → Idx) → Real,
         ∃ chrDt : Real → M → Idx → Idx → Idx → Real,
           (∀ (y : M), y ∈ u → ∀ m : Fin 4 → Idx,
             HasDerivWithinAt
-              (fun s : Real => frameComp0S (I := I) (S.base.rm04 s) frame y m)
+              (fun s : Real => frameComp0S (I := I) (S.rm04 s) frame y m)
               (baseDt (t : Real) y m) D.carrier (t : Real)) ∧
           (∀ (y : M), y ∈ u → ∀ i a p : Idx,
             HasDerivWithinAt
               (fun s : Real => christoffelSymbolInFrame
-                (S.family.connection s) frame hframe1 y i a p)
+                (S.connection s) frame hframe1 y i a p)
               (chrDt (t : Real) y i a p) D.carrier (t : Real)) ∧
           (∀ (y : M), y ∈ u → ∀ i j p : Idx,
             chrDt (t : Real) y i j p =
@@ -342,26 +331,26 @@ theorem towerDataAt
                   (fun z : M =>
                     iteratedRmComp (I := I) frame
                       (fun r x => christoffelSymbolInFrame
-                        (S.family.connection r) frame hframe1 x)
-                      (fun r => frameComp0S (I := I) (S.base.rm04 r) frame)
+                        (S.connection r) frame hframe1 x)
+                      (fun r => frameComp0S (I := I) (S.rm04 r) frame)
                       k s z m)
                   y (frame d y))
               (mvfderiv (I := I)
                 (fun z : M =>
                   iteratedRmCompDt (I := I) frame
                     (fun r x => christoffelSymbolInFrame
-                      (S.family.connection r) frame hframe1 x)
+                      (S.connection r) frame hframe1 x)
                     chrDt
-                    (fun r => frameComp0S (I := I) (S.base.rm04 r) frame)
+                    (fun r => frameComp0S (I := I) (S.rm04 r) frame)
                     baseDt k (t : Real) z m)
                 y (frame d y))
               D.carrier (t : Real) := by
   classical
   obtain ⟨a, b, htab, hwin⟩ := D.exists_Icc_regular t.2
   have hab : a < b := htab.1.trans htab.2
-  let Dab := RealTimeInterval.closedOpen a b hab
-  let Sab : SolutionOn (I := I) (M := M) Dab := S.timeRestrict Dab
-  have hSab : IsSolutionOn (I := I) Sab := by
+  let Dab := Analysis.TimeInterval.RealTimeInterval.closedOpen a b hab
+  let Sab : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) := S
+  have hSab : IsSolutionOn (I := I) Sab Dab := by
     apply isSolutionOn_timeRestrict (I := I) hS
     · intro s hs
       exact D.regular_subset (hwin ⟨hs.1, hs.2.le⟩)
@@ -375,31 +364,30 @@ theorem towerDataAt
     dsimp only [t0]
     linarith [htab.1]
   have ht0b : t0 < b := ht0t.trans htab.2
-  let Dt := RealTimeInterval.closedOpen t0 b ht0b
+  let Dt := Analysis.TimeInterval.RealTimeInterval.closedOpen t0 b ht0b
   obtain ⟨hframe1, baseDt, chrDt, hrm, hchr, hchrId, hswap⟩ :=
     exists_tail_curvature_component_time_derivative_tower (I := I) hSab hat0 ht0b frame hframe hu
   have htDt : (t : Real) ∈ Dt.regular := ⟨ht0t, htab.2⟩
-  let tt : RealTimeInterval.RegularTime Dt := ⟨(t : Real), htDt⟩
+  let tt : Analysis.TimeInterval.RealTimeInterval.RegularTime Dt := ⟨(t : Real), htDt⟩
   have hDt : Dt.carrier ∈ nhds (t : Real) := Dt.regular_mem_nhds htDt
   refine ⟨hframe1, baseDt, chrDt, ?_, ?_, ?_, ?_⟩
   · intro y hy m
     have h := (hrm tt y hy m).hasDerivAt hDt
-    simpa only [Sab, Dab, Dt, SolutionOn.timeRestrict_base] using h.hasDerivWithinAt
+    simpa only [Sab, Dab, Dt] using h.hasDerivWithinAt
   · intro y hy i a' p
     have h := (hchr tt y hy i a' p).hasDerivAt hDt
-    simpa only [Sab, Dab, Dt, SolutionOn.timeRestrict,
-      SolutionOn.family] using h.hasDerivWithinAt
+    simpa only [Sab, Dab, Dt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using h.hasDerivWithinAt
   · intro y hy i j p
     have horth : ∀ a' b' : Idx,
-        ((Sab.timeRestrict Dt).base.metric (tt : Real)).inner y
+        ((Sab).metric (tt : Real)).inner y
             (frame a' y) (frame b' y) =
           if a' = b' then (1 : Real) else 0 := by
       intro a' b'
-      simpa only [Sab, Dab, Dt, SolutionOn.timeRestrict_base] using
+      simpa only [Sab, Dab, Dt] using
         horthU y hy a' b'
     have hid := hchrId tt y hy horth i j p
-    simp only [Sab, Dab, SolutionOn.timeRestrict, tt] at hid
-    have hSid : ({ base := S.base } : SolutionOn (I := I) (M := M) D) = S := by
+    simp only [Sab, tt] at hid
+    have hSid : (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) = S := by
       cases S
       rfl
     rw [hSid] at hid
@@ -407,7 +395,6 @@ theorem towerDataAt
   · intro y hy k d m
     have h := hswap k m (t : Real) htDt y hy (frame d y)
     have h' := h.hasDerivAt hDt
-    simpa only [Sab, Dab, Dt, SolutionOn.timeRestrict,
-      SolutionOn.family, tt] using h'.hasDerivWithinAt
+    simpa only [Sab, Dab, Dt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, tt] using h'.hasDerivWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

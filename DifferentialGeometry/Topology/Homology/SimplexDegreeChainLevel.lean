@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Relative.Basic
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimplexBlend
-import DifferentialGeometry.Topology.Homology.EuclideanLocalTop
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyClasses
-import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
+public import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
+public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
+
+@[expose] public section
 
 noncomputable section
 
@@ -13,13 +13,13 @@ open Convexity.StdSimplex (coordinateSet coordinateMap continuous_coordinateMap
   coordinateEquiv coordinateHomeomorph coordinateEquiv_map)
 open scoped Simplicial Topology
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Homology
 
-namespace SimplexDegree
+
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
 def orientedSimplexFace (i : Fin 4) :
     C(coordinateSet ℝ (Fin 3), coordinateSet ℝ (Fin 4)) :=
@@ -41,7 +41,7 @@ def integralSimplexChain {X : Type u} [TopologicalSpace X] (n : ℕ)
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm
       (σ.comp ⟨coordinateEquiv ℝ _, (coordinateHomeomorph ℝ _).continuous⟩))
 
-private def puncturedFace {X : Type u} [TopologicalSpace X] (p : X)
+def puncturedFace {X : Type u} [TopologicalSpace X] (p : X)
     (σ : C(coordinateSet ℝ (Fin 4), X))
     (hσ : ∀ (i : Fin 4) (q : coordinateSet ℝ (Fin 3)), σ (orientedSimplexFace i q) ≠ p)
     (i : Fin 4) : C(coordinateSet ℝ (Fin 3), ({p}ᶜ : Set X)) :=
@@ -87,7 +87,7 @@ private theorem simplexChain_boundary {X : Type u} [TopologicalSpace X]
   rw [hd]
   rfl
 
-private theorem relativeChain_boundary {X : Type u} [TopologicalSpace X] (p : X)
+theorem relativeChain_boundary {X : Type u} [TopologicalSpace X] (p : X)
     (σ : C(coordinateSet ℝ (Fin 4), X))
     (hσ : ∀ (i : Fin 4) (q : coordinateSet ℝ (Fin 3)), σ (orientedSimplexFace i q) ≠ p) :
     (integralSimplexChain 3 σ ≫ (cokernel.π (integralSingularChainMap
@@ -123,8 +123,8 @@ def standardTetrahedronSimplex :
   toFun q := (ULift.up (positiveTetrahedron ((coordinateHomeomorph ℝ _).symm q)) :
     liftedSphereSpace.{u} 1)
   continuous_toFun :=
-    (Homeomorph.ulift (X := ThreeSpace) :
-        liftedSphereSpace.{u} 1 ≃ₜ ThreeSpace).symm.continuous.comp
+    (Homeomorph.ulift (X := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :
+        liftedSphereSpace.{u} 1 ≃ₜ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).symm.continuous.comp
       (positiveTetrahedron.continuous.comp (coordinateHomeomorph ℝ _).symm.continuous)
 
 theorem standardTetrahedronSimplex_face_ne_zero (i : Fin 4)
@@ -201,33 +201,6 @@ theorem integralRelativeConnecting_euclideanStandardSimplexClass :
   integralRelativeConnecting_simplexLocalClass 0 standardTetrahedronSimplex
     (fun i q => standardTetrahedronSimplex_face_ne_zero i q)
 
-theorem isUnit_apply_iff_bijective_zsmul {A : Type*} [AddCommGroup A] [Module ℤ A]
-    (e : A ≃ₗ[ℤ] ℤ) (c : A) :
-    IsUnit (e c) ↔ Function.Bijective (fun z : ℤ => z • c) := by
-  constructor
-  · intro h
-    obtain ⟨u, hu⟩ := h
-    have hfun : (fun z : ℤ => z • c) = fun z : ℤ => e.symm ((z : ℤ) * (u : ℤ)) := by
-      funext z
-      apply e.injective
-      rw [map_zsmul, hu, smul_eq_mul, LinearEquiv.apply_symm_apply]
-    rw [hfun]
-    constructor
-    · intro a b hab
-      have h2 : (a : ℤ) * (u : ℤ) = (b : ℤ) * (u : ℤ) := e.symm.injective hab
-      exact mul_right_cancel₀ (Units.ne_zero u) h2
-    · intro w
-      refine ⟨e w * ((u⁻¹ : ℤˣ) : ℤ), ?_⟩
-      change e.symm ((e w * ((u⁻¹ : ℤˣ) : ℤ)) * (u : ℤ)) = w
-      rw [mul_assoc, Units.inv_mul, mul_one, e.symm_apply_apply]
-  · intro h
-    obtain ⟨k, hk⟩ := h.surjective (e.symm 1)
-    have hk' : k * e c = 1 := by
-      have h := congrArg e hk
-      rw [map_zsmul, LinearEquiv.apply_symm_apply, smul_eq_mul] at h
-      exact h
-    exact isUnit_iff_exists_inv.mpr ⟨k, by rw [mul_comm]; exact hk'⟩
-
 theorem bijective_zsmul_iff_of_linearEquiv {A B : Type*} [AddCommGroup A] [Module ℤ A]
     [AddCommGroup B] [Module ℤ B] (f : A ≃ₗ[ℤ] B) (c : A) :
     Function.Bijective (fun z : ℤ => z • f c) ↔
@@ -245,7 +218,7 @@ theorem euclideanStandardSimplexClass_generator_iff_isUnit_boundaryClass :
         (integralPuncturedSpaceSphereHomologyEquiv
           (liftedSphereSpace.{u} 1) 2
           euclideanStandardSimplexBoundaryClass)) := by
-  rw [← isUnit_apply_iff_bijective_zsmul
+  rw [← DifferentialGeometry.Topology.ThreeManifold.isUnit_apply_iff_bijective_zsmul
     (integralEuclideanLocalTopZeroEquiv (liftedSphereSpace.{u} 1) 1
       (liftedSphereSpace_finrank 1)) euclideanStandardSimplexClass]
   have h : integralEuclideanLocalTopZeroEquiv (liftedSphereSpace.{u} 1) 1
@@ -348,7 +321,7 @@ theorem euclideanStandardSimplexClass_generator_iff_puncturedBoundaryClass_gener
           (liftedSphereSpace.{u} 1) 2
           euclideanStandardSimplexBoundaryClass.{u}) :=
   (euclideanStandardSimplexClass_generator_iff_isUnit_boundaryClass).trans
-    (isUnit_apply_iff_bijective_zsmul
+    (DifferentialGeometry.Topology.ThreeManifold.isUnit_apply_iff_bijective_zsmul
       (integralSphereTopHomologyEquiv 1
         (liftedSphereSpace.{u} 1) (liftedSphereSpace_finrank 1))
       (integralPuncturedSpaceSphereHomologyEquiv
@@ -451,7 +424,7 @@ theorem integralChainHom_ext {n : ℕ}
   have hk : (ULift.up k : ULift.{u} ℤ) = k • (ULift.up (1 : ℤ) : ULift.{u} ℤ) := by
     ext
     simp
-  rw [hk, map_zsmul, map_zsmul, h, integralChainHom_apply_one]
+  rw [hk, map_zsmul, map_zsmul, h, DifferentialGeometry.Topology.Homology.integralChainHom_apply_one]
 
 theorem integralChainHom_sub (n : ℕ) (c d : (integralSingularChains X).X n) :
     integralChainHom n (c - d) = integralChainHom n c - integralChainHom n d := by
@@ -487,7 +460,7 @@ theorem integralChainLiftCycle_apply (n : ℕ) (c : (integralSingularChains X).X
     ((integralSingularChains X).liftCycles_i (integralChainHom (n + 1) c) n
       ((ComplexShape.down ℕ).next_eq' (by rfl))
       (by rw [integralChainHom_d n c, hc, integralChainHom_zero]))
-  rw [ModuleCat.comp_apply, integralChainHom_apply_one] at h
+  rw [ModuleCat.comp_apply, DifferentialGeometry.Topology.Homology.integralChainHom_apply_one] at h
   rw [integralChainLiftCycle]
   exact h
 
@@ -573,7 +546,7 @@ theorem simplexBoundaryLiftedChain_apply_boundary :
 theorem integralChainHom_simplexBoundaryLiftedChain :
     integralChainHom 2 (simplexBoundaryLiftedChain.{u} (ULift.up (1 : ℤ))) =
       simplexBoundaryLiftedChain.{u} :=
-  (integralChainHom_ext (M := simplexBoundaryLiftedChain.{u})
+  (DifferentialGeometry.Topology.Homology.integralChainHom_ext (M := simplexBoundaryLiftedChain.{u})
     (c := simplexBoundaryLiftedChain.{u} (ULift.up (1 : ℤ))) rfl).symm
 
 theorem simplexBoundaryLiftedChain_class_eq_integralHomologyClass :
@@ -636,7 +609,7 @@ theorem simplexBoundarySphereFilling_of_integralHomologyClass_eq
     simplexBoundaryLiftedChain_apply_boundary squareSphereFundamentalChain_boundary h
   unfold SimplexBoundarySphereFilling
   exact ⟨integralChainHom 3 b, Or.inl (by
-    rw [integralChainHom_d 2 b, hb, integralChainHom_sub,
+    rw [integralChainHom_d 2 b, hb, DifferentialGeometry.Topology.Homology.integralChainHom_sub,
       integralChainHom_simplexBoundaryLiftedChain])⟩
 
 theorem simplexBoundarySphereFilling_iff_integralHomologyClass_eq :
@@ -705,6 +678,6 @@ theorem euclideanStandardSimplexClass_generator_iff_simplexBoundarySphereFilling
   (euclideanStandardSimplexClass_generator_iff_simplexBoundarySphereAlignment hg).trans
     simplexBoundarySphereAlignment_iff_filling_or_class_eq_neg
 
-end SimplexDegree
 
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.Homology

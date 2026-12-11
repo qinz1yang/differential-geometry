@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.LocalTrivialization
-import DifferentialGeometry.Bundle.SmoothSubbundle.Defs
-import DifferentialGeometry.Bundle.Hom.Regularity
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Defs
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.LocalTrivialization
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,15 +26,15 @@ variable [IsContMDiffRiemannianBundle I n F V]
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
 
 omit [ContMDiffVectorBundle n F V I] in
-private theorem contMDiffOn_conj_coframe {U : Set M} {q : ∀ x, V x ≃ₗᵢ[ℝ] G}
+theorem contMDiffOn_conj_coframe {U : Set M} {q : ∀ x, V x ≃ₗᵢ[ℝ] G}
     (hq : ∀ w : G, ContMDiffOn I (I.prod 𝓘(ℝ, F)) n
       (fun x => TotalSpace.mk' F x ((q x).symm w)) U) (A : G →L[ℝ] G) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
     ContMDiffOn I (I.prod 𝓘(ℝ, F →L[ℝ] F)) n
       (fun x => TotalSpace.mk' (F →L[ℝ] F) x ((q x).symm.conjStarAlgEquiv A)) U := by
   let _ : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-  let _ : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+  let _ : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
   have hinv := ContinuousLinearMap.contMDiffOn_bundle_apply_of_pointwise
     (φ := fun x => (q x).symm.toContinuousLinearEquiv.toContinuousLinearMap) hq
   have hforw := LinearIsometryEquiv.contMDiffOn_coframe_to hq
@@ -44,7 +48,7 @@ private theorem contMDiffOn_conj_coframe {U : Set M} {q : ∀ x, V x ≃ₗᵢ[�
   exact ContMDiffOn.clm_bundle_of_map
     (φ := fun x => (q x).symm.conjStarAlgEquiv A) hmap
 
-private theorem map_selfAdjoint_conj
+theorem map_selfAdjoint_conj
     {P Q : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P] [CompleteSpace P]
     [NormedAddCommGroup Q] [InnerProductSpace ℝ Q] [CompleteSpace Q]
     (e : P ≃ₗᵢ[ℝ] Q) :
@@ -68,11 +72,11 @@ namespace Bundle
 
 def selfAdjointSubbundle :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
     ContMDiffVectorSubbundle (I := I) (F := F →L[ℝ] F)
       (V := fun x => V x →L[ℝ] V x) (n := n) := by
   letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-  letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+  letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
   let G := EuclideanSpace ℝ (Fin (Module.finrank ℝ F))
   let b := Module.finBasis ℝ (selfAdjoint.submodule ℝ (G →L[ℝ] G))
   refine ⟨fun x => selfAdjoint.submodule ℝ (V x →L[ℝ] V x),
@@ -105,7 +109,7 @@ def selfAdjointSubbundle :
 @[simp]
 theorem selfAdjointSubbundle_fiber (x : M) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
     (selfAdjointSubbundle (I := I) (F := F) (V := V) (n := n)).fiber x =
       selfAdjoint.submodule ℝ (V x →L[ℝ] V x) := rfl
 

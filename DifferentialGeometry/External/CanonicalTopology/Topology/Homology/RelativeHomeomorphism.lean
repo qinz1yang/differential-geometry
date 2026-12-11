@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalHomology
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalHomology
+public import Mathlib.Topology.Homeomorph.Lemmas
+
+@[expose] public section
 
 /-! # Original relative and local homology under the same homeomorphism -/
 

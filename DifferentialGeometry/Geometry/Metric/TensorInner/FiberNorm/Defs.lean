@@ -1,19 +1,22 @@
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Topology.VectorBundle.Riemannian
+module
 
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 
-open DifferentialGeometry.Tensor0SBundle
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -30,16 +33,6 @@ noncomputable def fiberNormSqSummand
         ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
           (fun k => g.inner b (e (K k))))))
     (fun k => e (J k))) ^ 2
-
-omit [FiniteDimensional ℝ E] in
-lemma fiberNormSqSummand_nonneg
-    (g : SmoothRiemannianMetric I M) (b : M) (r s : ℕ)
-    (T : TensorRSSpace r s I b)
-    (n : ℕ) (e : Fin n → TangentSpace I b)
-    (K : Fin r → Fin n) (J : Fin s → Fin n) :
-    0 ≤ fiberNormSqSummand (I := I) (M := M) g b r s T n e K J := by
-  unfold fiberNormSqSummand
-  exact sq_nonneg _
 
 omit [FiniteDimensional ℝ E] in
 private lemma fiberNormSqSummand_zero
@@ -77,7 +70,7 @@ theorem riemannianFiberNormSq_nonneg
   unfold riemannianFiberNormSq
   refine Finset.sum_nonneg (fun K _ => ?_)
   refine Finset.sum_nonneg (fun J _ => ?_)
-  exact fiberNormSqSummand_nonneg (I := I) (M := M) g b r s T _ _ K J
+  simpa only [fiberNormSqSummand] using sq_nonneg _
 
 theorem riemannianFiberNormSq_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
@@ -88,5 +81,5 @@ theorem riemannianFiberNormSq_zero
   refine Finset.sum_eq_zero (fun J _ => ?_)
   exact fiberNormSqSummand_zero (I := I) (M := M) g b r s _ _ K J
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm

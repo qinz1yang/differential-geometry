@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
-import Mathlib.Analysis.Normed.Module.Convex
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
+public import Mathlib.Analysis.Normed.Module.Convex
+
+@[expose] public section
 
 /-! # Actual affine singular simplices and their original faces -/
 

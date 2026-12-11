@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ChartField
-import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ChartField
+public import Mathlib.Analysis.ODE.ExistUnique
+
+public section
 
 open Set Function Filter Manifold
 open scoped ContDiff Topology
@@ -9,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Manifold.BoundaryCollar
 
-private theorem hasDerivWithinAt_chartField
+theorem hasDerivWithinAt_extChartAt_comp_of_isMIntegralCurveOn
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
     (I : ModelWithCorners ℝ E H) [IsManifold I 1 M]
@@ -98,12 +103,12 @@ theorem isMIntegralCurveOn_Icc_local_unique
   have hXd : ∀ t ∈ Ico (0 : ℝ) δ,
       HasDerivWithinAt X (chartField I p V (X t)) (Ici t) t := by
     intro t ht
-    exact (hasDerivWithinAt_chartField I p hγ (hsub ⟨ht.1, ht.2.le⟩)
+    exact (hasDerivWithinAt_extChartAt_comp_of_isMIntegralCurveOn I p hγ (hsub ⟨ht.1, ht.2.le⟩)
       (hsmall t ⟨ht.1, ht.2.le⟩).1).mono_of_mem_nhdsWithin (htime t ht)
   have hYd : ∀ t ∈ Ico (0 : ℝ) δ,
       HasDerivWithinAt Y (chartField I p V (Y t)) (Ici t) t := by
     intro t ht
-    exact (hasDerivWithinAt_chartField I p hη (hsub ⟨ht.1, ht.2.le⟩)
+    exact (hasDerivWithinAt_extChartAt_comp_of_isMIntegralCurveOn I p hη (hsub ⟨ht.1, ht.2.le⟩)
       (hsmall t ⟨ht.1, ht.2.le⟩).2.1).mono_of_mem_nhdsWithin (htime t ht)
   have hXY : EqOn X Y (Icc (0 : ℝ) δ) :=
     ODE_solution_unique_of_mem_Icc_right (fun _ _ => hLip)
@@ -137,7 +142,7 @@ theorem isMIntegralCurveOn_Icc_unique_of_interior
   apply hopen.of_subset_closure hγ.continuousOn hη.continuousOn Ioo_subset_Icc_self
   rw [closure_Ioo hb.ne]
 
-private theorem isMIntegralCurveOn_reverse
+theorem isMIntegralCurveOn_reverse
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
     (I : ModelWithCorners ℝ E H)

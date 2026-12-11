@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
-import DifferentialGeometry.Topology.LocalDegree.LinearSphere
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
+module
+
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+public import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
+public import DifferentialGeometry.Topology.LocalDegree.LinearSphere
+
+public section
 
 set_option autoImplicit false
 open Metric Set
@@ -8,7 +12,6 @@ noncomputable section
 namespace DifferentialGeometry.LocalDegree
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
-
 
 theorem IsolatingRadius.isometry_conjugate (A : E ≃ₗᵢ[ℝ] F)
     {f : F → F} {x : E} {R : ℝ} (h : IsolatingRadius f (A x) R) :

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Cylinder
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Metric.Cylinder
+
+public section
 
 noncomputable section
 
@@ -27,7 +31,7 @@ theorem contMDiff_vertical_inner
     ContMDiff.clm_bundle_apply₂ (g.contMDiff.comp hs) hV hV
   intro x
   have hx := htotal x
-  rw [contMDiffAt_totalSpace] at hx
+  rw [contMDiffAt_totalSpace_iff] at hx
   exact hx.2
 
 theorem vertical_inner_pos
@@ -45,10 +49,5 @@ theorem contMDiff_sqrt_vertical_inner
   intro x
   exact (Real.contDiffAt_sqrt (g.vertical_inner_pos x t).ne').contMDiffAt.comp x
     (g.contMDiff_vertical_inner t).contMDiffAt
-
-theorem sqrt_vertical_inner_pos
-    (g : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ)) (x : M) (t : ℝ) :
-    0 < Real.sqrt (g.inner (x, t) (0, 1) (0, 1)) :=
-  Real.sqrt_pos.mpr (g.vertical_inner_pos x t)
 
 end DifferentialGeometry.SmoothRiemannianMetric

@@ -1,51 +1,54 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalBackwardExtension
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.StaticTerminal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-def _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.staticTerminalLimitOfWindow
-    {X : FlowSequence.{u}} (P : MetricCompactLimit (X.atTime 0))
+def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricCompactLimit.staticTerminalLimitOfWindow
+    {X : Compactness.Foundations.FlowSequence.{u}} (P : Convergence.MetricCompactLimit (X.atTime 0))
     (hcanonical : ∀ k, P.convergence.metrics.domain k =
       CanonicalMetricCompactness.canonicalSourceData P.maps k)
     (hconnected : ConnectedSpace P.limit.M)
     (hprecompact : ∀ i, IsCompact (closure (P.maps.source i)))
     (hsourceconn : ∀ i, IsConnected (P.maps.source i))
     (hnested : ∀ i, closure (P.maps.source i) ⊆ P.maps.source (i + 1))
-    (hcapture : MetricSourceCapture P.maps)
+    (hcapture : Convergence.MetricSourceCapture P.maps)
     (hnonnegative : SecLower P.limit.metric 0 Set.univ)
     {A C : ℝ} (rho : ℕ → ℕ) (hrho : StrictMono rho)
     (hcarrier : ∀ i, Icc (-A) 0 ⊆ (X.interval (P.subseq (rho i))).carrier)
     (hregular : ∀ i, Ioo (-A) 0 ⊆ (X.interval (P.subseq (rho i))).regular)
     (hcurv : ∀ᶠ i in atTop, ∀ t ∈ (X.interval i).carrier,
-      ∀ y, PointedFlowData.rmNormSq (X.term i) t y ≤ C) :
-    StaticTerminalLimit
+      ∀ y, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.rmNormSq (X.term i) t y ≤ C) :
+    Compactness.Limits.StaticTerminalLimit
       { interval := fun i => X.interval (P.subseq (rho i))
         term := fun i => X.term (P.subseq (rho i)) } A := by
-  let Y : FlowSequence :=
+  let Y : Compactness.Foundations.FlowSequence :=
     { interval := fun i => X.interval (P.subseq (rho i))
       term := fun i => X.term (P.subseq (rho i)) }
-  let F : PointedRiemannianConvergenceMaps (Y.atTime 0) P.limit id :=
+  let F : Convergence.PointedRiemannianConvergenceMaps (Y.atTime 0) P.limit id :=
     { partialDiffeomorph := fun i => P.maps.partialDiffeomorph (rho i)
       source_exhausts := P.maps.source_exhausts.comp_subseq hrho
       base_mem := fun i => P.maps.base_mem (rho i)
       basepoint_map := fun i => P.maps.basepoint_map (rho i) }
-  let hconv : MetricConvergenceData F := {
+  let hconv : Convergence.MetricConvergenceData F := {
     domain := CanonicalMetricCompactness.canonicalSourceData F
     converges := by
       intro K hK p epsilon hepsilon
@@ -80,4 +83,4 @@ def _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.stat
     intro t ht y _hy
     exact hi t (hcarrier i ⟨(neg_le_neg hwd.le).trans ht.1, ht.2⟩) (F.map i y)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

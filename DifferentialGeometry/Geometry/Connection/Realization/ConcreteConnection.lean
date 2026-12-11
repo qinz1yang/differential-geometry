@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.Realization.Embedding
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import DifferentialGeometry.Geometry.Connection.Realization.Embedding
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 
@@ -60,29 +64,8 @@ theorem concreteConn_add_right
   have hY : MDiffAt (T% fun x => Y x) x := Y.mdifferentiableAt
   have hZ : MDiffAt (T% fun x => Z x) x := Z.mdifferentiableAt
   rw [show (fun x => Y x + Z x) = ((fun x => Y x) + fun x => Z x) from rfl,
-    cov.isCovariantDerivativeOn.add hY hZ]
+    cov.isCovariantDerivativeOn.add (hx := Set.mem_univ _) hY hZ]
   simp [add_apply]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem concreteConn_add_left
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    [ContMDiffCovariantDerivative cov ∞]
-    (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    concreteConn I M cov (X + Y) Z = concreteConn I M cov X Z + concreteConn I M cov Y Z := by
-  apply ContMDiffSection.ext; intro x
-  change cov Z x (X x + Y x) = cov Z x (X x) + cov Z x (Y x)
-  exact ContinuousLinearMap.map_add (cov Z x) (X x) (Y x)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem concreteConn_smul_left
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    [ContMDiffCovariantDerivative cov ∞]
-    (f : C^∞⟮I, M; ℝ⟯)
-    (X Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    concreteConn I M cov (f • X) Z = f • concreteConn I M cov X Z := by
-  apply ContMDiffSection.ext; intro x
-  change cov Z x (f x • X x) = f x • cov Z x (X x)
-  exact ContinuousLinearMap.map_smul (cov Z x) (f x) (X x)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem concreteConn_leibniz
@@ -100,10 +83,11 @@ theorem concreteConn_leibniz
   have hf : MDiffAt (f : M → ℝ) x :=
     f.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   have hfY_eq : (fun x => (f : M → ℝ) x • Y x) = ((f : M → ℝ) • fun x => Y x) := rfl
-  rw [hfY_eq, cov.isCovariantDerivativeOn.leibniz hY hf]
+  rw [hfY_eq, cov.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) hY hf]
   simp only [add_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply]
-  simp only [vectorFieldActionSmooth, ContMDiffMap.coeFn_mk, vectorFieldAction]
+  change f x • cov Y x (X x) + mvfderiv (I := I) f x (X x) • Y x =
+    mvfderiv (I := I) f x (X x) • Y x + f x • cov Y x (X x)
   abel
 end Connection
 

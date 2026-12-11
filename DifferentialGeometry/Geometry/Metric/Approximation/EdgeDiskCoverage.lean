@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.L2Product
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 
@@ -13,7 +17,7 @@ def edgeDiskDomain (p : X) (Δ : ℝ) (f : ball p (100 * Δ) → ℝ) (P ρ : X 
   {x | ∃ hx : x ∈ ball p (100 * Δ), |f ⟨x, hx⟩| < 4 * Δ ∧ P x / ρ x ≤ 4 * Δ}
 
 theorem ball_subset_edgeDiskDomain_and_cutoff_one {p : X} {q : Y} {Δ b μ : ℝ} {Λ : NNReal}
-    (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) b)
+    (F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) b)
     (hΔ : 1 ≤ Δ) (hb : b < 1 / 100) (hμ : μ ≤ 1 / 1000000)
     (hsource : 100 * Δ < b⁻¹)
     (ρ P : X → ℝ) (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x)
@@ -86,4 +90,4 @@ theorem ball_subset_edgeDiskDomain_and_cutoff_one {p : X} {q : Y} {Δ b μ : ℝ
       show edgeHeightProfile (P x / (Δ * ρ x)) = 1 from
         descendingIntervalProfile_one (by norm_num) hheight, mul_one]
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -1,16 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.BufferedFibreStability
+module
 
-/-!
-# Consumers of the fibre-stability theorems (LFR03, LC82)
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.BufferedFibreStability
 
-* `lfr03_exists_isotopy_point_fibre`: the case of a point `X = {c}` (no side boundary), with
-  transversality stated as surjectivity of `D f_t` along `f_t⁻¹ c`. This is the form used by the
-  zero-fibre consumers LFR20 (A:26494) and LC85 (A:30968).
-* `exists_smooth_isotopy_sublevel_interval`: an explicit family on `ℝ` whose preimages are manifolds
-  with nonempty boundary: `f_t x = 1 + t - x²`, `X = [0, ∞)` (pure sublevel, `G = Fin 0 → ℝ`).
-  LC82 gives a compactly supported smooth isotopy of `ℝ` carrying `{x² ≤ 1}` onto `{x² ≤ 2}` and
-  `{x² = 1}` onto `{x² = 2}`. All hypotheses of `lc82_exists_smooth_isotopy_fibre` are verified.
--/
+public section
 
 set_option autoImplicit false
 
@@ -19,7 +11,7 @@ noncomputable section
 open Set Function Filter
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
 
 section PointFibre
 
@@ -29,13 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [BoundarylessManifold I M] [SigmaCompactSpace M]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
 
-/-- **LFR03 for fibres over a point.** Let `2 ≤ r`, let `F` be jointly `C^r` on `[0, 1] × M` with
-values in a finite-dimensional space `E'`, and let `c : E'`. If `D f_t` is surjective at every
-point of `f_t⁻¹ c`, `t ∈ [0, 1]`, and all these fibres lie in a compact `Q` and in an open `N`,
-then a jointly `C^{r-1}` isotopy `Φ`, `Φ 0 = id`, the identity off a compact `K ⊆ N`, carries
-`f_0⁻¹ c` onto `f_{σ t}⁻¹ c` (`σ = Real.smoothTransition`), in particular onto `f_1⁻¹ c` at
-`t = 1`. -/
-theorem lfr03_exists_isotopy_point_fibre {r : ℕ} (hr : 2 ≤ r)
+theorem exists_isotopy_point_fibre {r : ℕ} (hr : 2 ≤ r)
     {F : ℝ × M → E'} (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E') r F (Icc 0 1 ×ˢ univ))
     (c : E')
     (htrans : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x, F (t, x) = c →
@@ -71,7 +57,7 @@ theorem lfr03_exists_isotopy_point_fibre {r : ℕ} (hr : 2 ≤ r)
     rw [he]
     exact htrans t ht x ((hmem _).1 hx)
   obtain ⟨K, Φ, hK, hKN, hΦ, h0, hoff, himg, -, h1, -⟩ :=
-    lfr03_exists_isotopy_fibre (G := E') (φ := fun y => y - c) (β := fun _ => (1 : ℝ))
+    exists_isotopy_fibre (G := E') (φ := fun y => y - c) (β := fun _ => (1 : ℝ))
       (X := {y : E' | y - c = 0 ∧ (0 : ℝ) ≤ 1}) (Xb := {y : E' | y - c = 0 ∧ (1 : ℝ) = 0})
       hr hF (contDiff_id.sub contDiff_const) contDiff_const rfl rfl htrans'
       (fun _ _ _ hx => absurd hx.2 one_ne_zero) hQ
@@ -87,17 +73,6 @@ end PointFibre
 
 section Interval
 
-/-- The time-dependent family `f_t x = 1 + t - x²` on `ℝ`. -/
-theorem contMDiff_one_add_fst_sub_snd_sq :
-    ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × ℝ => 1 + q.1 - q.2 ^ 2) := by
-  have hcd : ContDiff ℝ ∞ (fun q : ℝ × ℝ => 1 + q.1 - q.2 ^ 2) :=
-    (contDiff_const.add contDiff_fst).sub (contDiff_snd.pow 2)
-  exact hcd.contMDiff.comp (contMDiff_fst.prodMk_space contMDiff_snd)
-
-/-- **An explicit moving manifold with boundary (consumer of LC82).** The preimages of `[0, ∞)`
-under `f_t x = 1 + t - x²` are the intervals `{x² ≤ 1 + t}` with boundary `{x² = 1 + t}`; LC82
-gives a compactly supported jointly smooth isotopy of `ℝ` by smooth diffeomorphisms with
-`Φ 0 = id`, carrying `{x² ≤ 1}` onto `{x² ≤ 2}` and `{x² = 1}` onto `{x² = 2}`. -/
 theorem exists_smooth_isotopy_sublevel_interval :
     ∃ Φ : ℝ → ℝ ≃ₘ^∞⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ,
       ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × ℝ => Φ q.1 q.2) ∧
@@ -135,10 +110,15 @@ theorem exists_smooth_isotopy_sublevel_interval :
     rw [smul_eq_mul, div_mul_cancel₀]
     simpa using hx0
   obtain ⟨Φ, hΦ, h0, hK, -, -, h1, h1b⟩ :=
-    lc82_exists_smooth_isotopy_fibre (I := 𝓘(ℝ, ℝ)) (M := ℝ) (G := Fin 0 → ℝ)
+    exists_smooth_isotopy_fibre (I := 𝓘(ℝ, ℝ)) (M := ℝ) (G := Fin 0 → ℝ)
       (F := fun q : ℝ × ℝ => 1 + q.1 - q.2 ^ 2)
       (φ := fun _ : ℝ => (0 : Fin 0 → ℝ)) (β := id)
-      contMDiff_one_add_fst_sub_snd_sq.contMDiffOn contDiff_const contDiff_id rfl rfl htrans htransb
+      (show ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
+          (fun q : ℝ × ℝ => 1 + q.1 - q.2 ^ 2) from by
+        have hcd : ContDiff ℝ ∞ (fun q : ℝ × ℝ => 1 + q.1 - q.2 ^ 2) :=
+          (contDiff_const.add contDiff_fst).sub (contDiff_snd.pow 2)
+        exact hcd.contMDiff.comp (contMDiff_fst.prodMk_space contMDiff_snd)).contMDiffOn
+        contDiff_const contDiff_id rfl rfl htrans htransb
       (Q := Icc (-2) 2) isCompact_Icc
       (fun t ht x hx => by
         have h : 0 ≤ 1 + t - x ^ 2 := hx.2
@@ -172,4 +152,4 @@ theorem exists_smooth_isotopy_sublevel_interval :
 
 end Interval
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Topology.Manifold.FiniteOrderFlow

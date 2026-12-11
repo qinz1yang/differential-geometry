@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightCapVelocity
-import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
-import DifferentialGeometry.Topology.Embedding.RelativeAmbientIsotopy
-import DifferentialGeometry.Topology.Embedding.Factor
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
+module
+
+public import DifferentialGeometry.Topology.Embedding.RelativeAmbientIsotopy
+public import DifferentialGeometry.Topology.SphereSeparation.HeightCapVelocity
+public import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
+
+public section
 
 open Set Metric Filter Manifold
 open scoped ContDiff Manifold Topology

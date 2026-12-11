@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
-import DifferentialGeometry.Analysis.Spectral.LowerKyFan
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.LowerKyFan
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
+
+public section
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Bundle
-open scoped Manifold ContDiff RealInnerProductSpace
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -50,11 +54,11 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_lowerKyFanSum_one
     rw [traceNormalizedCurvatureEndomorphism_toMatrix]
     ext i j
     change 2 * (C : Tensor04At (I := I) (M := M) x)
-        (fun k => ι (![b (bivectorIndex3 i).1, b (bivectorIndex3 i).2,
-          b (bivectorIndex3 j).2, b (bivectorIndex3 j).1] k)) =
+        (fun k => ι (![b (Analysis.LinearAlgebra.bivectorIndex3 i).1, b (Analysis.LinearAlgebra.bivectorIndex3 i).2,
+          b (Analysis.LinearAlgebra.bivectorIndex3 j).2, b (Analysis.LinearAlgebra.bivectorIndex3 j).1] k)) =
       2 * (C : Tensor04At (I := I) (M := M) x)
-        (vec4 (ι (b (bivectorIndex3 i).1)) (ι (b (bivectorIndex3 i).2))
-          (ι (b (bivectorIndex3 j).2)) (ι (b (bivectorIndex3 j).1)))
+        (vec4 (ι (b (Analysis.LinearAlgebra.bivectorIndex3 i).1)) (ι (b (Analysis.LinearAlgebra.bivectorIndex3 i).2))
+          (ι (b (Analysis.LinearAlgebra.bivectorIndex3 j).2)) (ι (b (Analysis.LinearAlgebra.bivectorIndex3 j).1)))
     congr 2
     ext k
     fin_cases k <;> rfl

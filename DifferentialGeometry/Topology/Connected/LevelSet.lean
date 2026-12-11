@@ -1,4 +1,8 @@
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+
+public section
 
 open Set
 

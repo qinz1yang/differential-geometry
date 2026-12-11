@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialSet.BoundaryHomeomorphism
-import DifferentialGeometry.Topology.Simplex.ULift
-import DifferentialGeometry.Topology.Simplex.AttachmentRelativeHomology
+module
+
+public import DifferentialGeometry.Topology.Simplex.AttachmentRelativeHomology
+public import DifferentialGeometry.Topology.Simplex.ULift
+public import DifferentialGeometry.Topology.SimplicialSet.BoundaryHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,13 +15,13 @@ open Convexity.StdSimplex (coordinateSet coordinateHomeomorph)
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
-private def simplexCoordinateULiftHomeomorph (n : ℕ) :
+def simplexCoordinateULiftHomeomorph (n : ℕ) :
     SimplexCategory.toTop.{u}.obj ⦋n⦌ ≃ₜ ULift.{u} (coordinateSet ℝ (Fin (n + 1))) :=
   Homeomorph.ulift.trans ((coordinateHomeomorph ℝ _).trans Homeomorph.ulift.symm)
 
-private def boundaryCoordinateULiftHomeomorph (n : ℕ) :
+def boundaryCoordinateULiftHomeomorph (n : ℕ) :
     simplexBoundarySet.{u} n ≃ₜ
       {p : ULift.{u} (coordinateSet ℝ (Fin (n + 1))) //
         p.down ∈ DifferentialGeometry.Simplex.boundary (Fin (n + 1))} :=
@@ -54,7 +58,6 @@ theorem nativeBoundaryHomeomorph_inclusion (n : ℕ) :
   exact congrArg (fun p => DifferentialGeometry.Simplex.uliftHomeomorph (Fin (n + 1))
     (simplexCoordinateULiftHomeomorph n p)) (boundaryRealizationHomeomorph_ambient n x).symm
 
-
 theorem nativeSimplexHomeomorph_mem_boundary (n : ℕ)
     (x : _root_.SSet.toTop.obj (Δ[n] : _root_.SSet.{u})) :
     x ∈ Set.range (_root_.SSet.toTop.map (_root_.SSet.boundary n).ι) ↔
@@ -71,7 +74,6 @@ theorem nativeSimplexHomeomorph_mem_boundary (n : ℕ)
     refine ⟨(nativeBoundaryHomeomorph n).symm ⟨nativeSimplexHomeomorph n x, hx⟩, ?_⟩
     apply (nativeSimplexHomeomorph n).injective
     rw [he, Homeomorph.apply_symm_apply]
-
 
 theorem isClosedEmbedding_toTop_boundaryι (n : ℕ) :
     IsClosedEmbedding (_root_.SSet.toTop.map (_root_.SSet.boundary n :
@@ -101,11 +103,9 @@ def nativeSimplexRelativeChainIso (n : ℕ) :
 variable {n : ℕ} {X Y : _root_.SSet.{u}}
   (g : (_root_.SSet.boundary n : _root_.SSet.{u}) ⟶ X) (r : Δ[n] ⟶ Y)
 
-
 def nativeAttachingMap :
     TopCat.of (DifferentialGeometry.Simplex.boundary (ULift.{u} (Fin (n + 1)))) ⟶ _root_.SSet.toTop.obj X :=
   (TopCat.isoOfHomeo (nativeBoundaryHomeomorph n)).inv ≫ _root_.SSet.toTop.map g
-
 
 def nativeCellMap :
     TopCat.of (coordinateSet ℝ (ULift.{u} (Fin (n + 1)))) ⟶ _root_.SSet.toTop.obj Y :=
@@ -142,9 +142,8 @@ theorem nativeAttachment_isPushout :
   · simp
 
 theorem isClosedEmbedding_toTop_attachment : IsClosedEmbedding (_root_.SSet.toTop.map b) :=
-  DifferentialGeometry.TopCat.Pushout.isClosedEmbedding_inr (nativeAttachment_isPushout h)
+  DifferentialGeometry.TopCat.isClosedEmbedding_inr (nativeAttachment_isPushout h)
     DifferentialGeometry.Simplex.Attachment.isClosedEmbedding_boundaryι
-
 
 theorem realizedCell_mapsTo_range :
     Set.MapsTo (_root_.SSet.toTop.map r)
@@ -153,7 +152,6 @@ theorem realizedCell_mapsTo_range :
   rintro x ⟨a, rfl⟩
   exact ⟨(_root_.SSet.toTop.map g) a,
     (ConcreteCategory.congr_hom (h.map _root_.SSet.toTop).w a).symm⟩
-
 
 def realizedCellRelativeChainMap :
     DifferentialGeometry.Homology.relativeChainComplex (_root_.SSet.toTop.obj (Δ[n] : _root_.SSet.{u}))
@@ -164,22 +162,22 @@ def realizedCellRelativeChainMap :
 
 theorem nativeSimplexRelativeChainIso_cellMap :
     (nativeSimplexRelativeChainIso R n).hom ≫
-        DifferentialGeometry.Simplex.Attachment.cellRelativeChainMap R (nativeAttachment_isPushout h) =
+        DifferentialGeometry.Simplex.cellRelativeChainMap R (nativeAttachment_isPushout h) =
       realizedCellRelativeChainMap R h := by
   change DifferentialGeometry.Homology.relativeChainMap R
       (TopCat.isoOfHomeo (nativeSimplexHomeomorph n)).hom
       (fun x hx ↦ (nativeSimplexHomeomorph_mem_boundary n x).mp hx) ≫
         DifferentialGeometry.Homology.relativeChainMap R (nativeCellMap r)
-          (DifferentialGeometry.Simplex.Attachment.mapsTo_boundary_range_inr (nativeAttachment_isPushout h)) =
+          (DifferentialGeometry.Simplex.mapsTo_boundary_range_inr (nativeAttachment_isPushout h)) =
     DifferentialGeometry.Homology.relativeChainMap R (_root_.SSet.toTop.map r) (realizedCell_mapsTo_range h)
   erw [← DifferentialGeometry.Homology.relativeChainMap_comp]
   exact DifferentialGeometry.Homology.relativeChainMap_congr R _ _ (nativeSimplexHomeomorph_nativeCellMap r)
 
 theorem quasiIso_realizedCellRelativeChainMap : QuasiIso (realizedCellRelativeChainMap R h) := by
   rw [← nativeSimplexRelativeChainIso_cellMap]
-  have : QuasiIso (DifferentialGeometry.Simplex.Attachment.cellRelativeChainMap R
+  have : QuasiIso (DifferentialGeometry.Simplex.cellRelativeChainMap R
       (nativeAttachment_isPushout h)) :=
-    DifferentialGeometry.Simplex.Attachment.quasiIso_cellRelativeChainMap R (nativeAttachment_isPushout h)
+    DifferentialGeometry.Simplex.quasiIso_cellRelativeChainMap R (nativeAttachment_isPushout h)
   exact quasiIso_comp _ _
 
 @[reassoc (attr := simp)]
@@ -193,4 +191,4 @@ theorem relativeProjection_realizedCellRelativeChainMap :
           (Set.range (_root_.SSet.toTop.map b)) R :=
   DifferentialGeometry.Homology.relativeProjection_chainMap R _ _
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

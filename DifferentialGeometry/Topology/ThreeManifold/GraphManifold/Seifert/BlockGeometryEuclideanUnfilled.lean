@@ -1,27 +1,29 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBlockGeometryUnconditional
+module
 
-/-!
-# Whole interiors of unfilled annulus and pants blocks
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBlockInteriorGeometry
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
 
-With no filling tubes, the product chart covers the actual carrier interior. Transport from the
-standard annulus and unconditional pants geometries gives Euclidean and hyperbolic-product models.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
-private theorem unfilled_productRegion_eq (C : SeifertBlockCharts W d)
+theorem unfilled_productRegion_eq (C : BlockCharts.SeifertBlockCharts W d)
     (h0 : d.fillingCount = 0) : C.productRegion = W.pieceInterior ⊤ := by
   apply TopologicalSpace.Opens.ext
   ext x
@@ -34,51 +36,51 @@ private theorem unfilled_productRegion_eq (C : SeifertBlockCharts W d)
     · exact hp
     · exact Fin.elim0 (h0 ▸ m)
 
-def SeifertBlockCharts.unfilledProductInteriorDiffeomorph
+def BlockCharts.SeifertBlockCharts.unfilledProductInteriorDiffeomorph
     (C : SeifertBlockCharts W d) (h0 : d.fillingCount = 0) :
     W.pieceInterior ⊤ ≃ₘ⟮W.model, PlaneCircleModel⟯ (planarOpen d.k × Circle) := by
   rw [← unfilled_productRegion_eq C h0]
   exact C.product.symm
 
-def unfilledT2IntervalGeometry (C : SeifertBlockCharts W d)
+def unfilledT2IntervalGeometry (C : BlockCharts.SeifertBlockCharts W d)
     (h0 : d.fillingCount = 0) (hk : d.k = 2) : W.InteriorGeometry ⊤ := by
-  have e : W.pieceInterior ⊤ ≃ₘ⟮W.model, PlaneCircleModel⟯ (planarOpen 2 × Circle) := by
+  have e : W.pieceInterior ⊤ ≃ₘ⟮W.model, PlaneCircleModel⟯ (BlockCharts.planarOpen 2 × Circle) := by
     have f := C.unfilledProductInteriorDiffeomorph h0
     rw [hk] at f
     exact f
   exact transportInteriorGeometry
     (e.trans annulusCirclePiece.{u}.chartPieceInteriorDiffeomorph)
-    annulusCircleBlock_interiorGeometry.{u}
+    annulusCircleBlockInteriorGeometry.{u}
 
-theorem unfilledT2IntervalGeometry_model (C : SeifertBlockCharts W d)
+theorem unfilledT2IntervalGeometry_model (C : BlockCharts.SeifertBlockCharts W d)
     (h0 : d.fillingCount = 0) (hk : d.k = 2) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
     (unfilledT2IntervalGeometry C h0 hk).model = ThurstonModel.euclidean :=
   rfl
 
-def unfilledPantsBlockGeometry (C : SeifertBlockCharts W d)
+def unfilledPantsBlockGeometry (C : BlockCharts.SeifertBlockCharts W d)
     (h0 : d.fillingCount = 0) (hk : d.k = 3) : W.InteriorGeometry ⊤ := by
-  have e : W.pieceInterior ⊤ ≃ₘ⟮W.model, PlaneCircleModel⟯ (planarOpen 3 × Circle) := by
+  have e : W.pieceInterior ⊤ ≃ₘ⟮W.model, PlaneCircleModel⟯ (BlockCharts.planarOpen 3 × Circle) := by
     have f := C.unfilledProductInteriorDiffeomorph h0
     rw [hk] at f
     exact f
   exact transportInteriorGeometry (e.trans pantsCirclePiece.{u}.chartPieceInteriorDiffeomorph)
     productPantsInteriorGeometry'.{u}
 
-theorem unfilledPantsBlockGeometry_model (C : SeifertBlockCharts W d)
+theorem unfilledPantsBlockGeometry_model (C : BlockCharts.SeifertBlockCharts W d)
     (h0 : d.fillingCount = 0) (hk : d.k = 3) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
     (unfilledPantsBlockGeometry C h0 hk).model = ThurstonModel.hyperbolicProduct :=
   rfl
 
-def unfilledBlockGeometry (C : SeifertBlockCharts W d)
+def unfilledBlockGeometry (C : BlockCharts.SeifertBlockCharts W d)
     (h0 : d.fillingCount = 0) (hk : d.k = 2 ∨ d.k = 3) : W.InteriorGeometry ⊤ :=
   if htwo : d.k = 2 then unfilledT2IntervalGeometry C h0 htwo
   else unfilledPantsBlockGeometry C h0 (hk.resolve_left htwo)
 
-theorem unfilledBlockGeometry_model (C : SeifertBlockCharts W d)
+theorem unfilledBlockGeometry_model (C : BlockCharts.SeifertBlockCharts W d)
     (h0 : d.fillingCount = 0) (hk : d.k = 2 ∨ d.k = 3) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
@@ -92,7 +94,7 @@ theorem unfilledBlockGeometry_model (C : SeifertBlockCharts W d)
 
 def SeifertBlock.unfilledBlockGeometry (B : SeifertBlock W d)
     (h0 : d.fillingCount = 0) (hk : d.k = 2 ∨ d.k = 3) : W.InteriorGeometry ⊤ :=
-  GC.Seifert.unfilledBlockGeometry (B.unfilledCharts h0) h0 hk
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.unfilledBlockGeometry (B.unfilledCharts h0) h0 hk
 
 theorem SeifertBlock.unfilledBlockGeometry_model (B : SeifertBlock W d)
     (h0 : d.fillingCount = 0) (hk : d.k = 2 ∨ d.k = 3) :
@@ -100,6 +102,6 @@ theorem SeifertBlock.unfilledBlockGeometry_model (B : SeifertBlock W d)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
     (B.unfilledBlockGeometry h0 hk).model =
       if d.k = 2 then ThurstonModel.euclidean else ThurstonModel.hyperbolicProduct :=
-  GC.Seifert.unfilledBlockGeometry_model (B.unfilledCharts h0) h0 hk
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.unfilledBlockGeometry_model (B.unfilledCharts h0) h0 hk
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

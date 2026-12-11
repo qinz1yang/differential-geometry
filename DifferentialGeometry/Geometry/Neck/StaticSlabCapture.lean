@@ -1,20 +1,28 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
-import DifferentialGeometry.Geometry.Neck.SpatialChart
+module
 
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
+public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
+
+public section
+
+set_option autoImplicit false
 noncomputable section
-open Set Manifold
-open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff ENNReal
+open Set
+open scoped Manifold ContDiff Topology ENNReal Bundle
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Geometry.Curvature
 
 universe u
+
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {eps : ℝ} {p y : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] {eps : ℝ} {p y : M}
 
 theorem SpatialNeck.image_slab_subset_of_ball_subset
-    {g : SmoothRiemannianMetric I3 M} (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 8646)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 8646)
     (q : Sphere 2) {level : ℝ} (hlevel : |level| ≤ 4) (hy : nk.map (q, level) = y)
     {V : Set M}
     (hball : riemannianBallOf g y (1000 / Real.sqrt (metricScalarAt g y)) ⊆ V) :
@@ -77,5 +85,4 @@ theorem SpatialNeck.image_slab_subset_of_ball_subset
   exact (hdist.trans_eq hsum).trans_lt
     ((ENNReal.ofReal_lt_ofReal_iff (div_pos (by norm_num) (Real.sqrt_pos.mpr hypos))).mpr hRlt)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

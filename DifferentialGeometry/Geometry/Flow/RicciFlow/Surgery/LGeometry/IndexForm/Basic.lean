@@ -1,15 +1,25 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.GramIndexBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.JacobiMinimality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndpointSecondVariation
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.PairRealization
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Integrability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Uniqueness
-import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
-import DifferentialGeometry.Bundle.Section
+module
+public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndsSecondVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.GramIndexBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Order.Interval.Set.IsoIoo
+public import DifferentialGeometry.Analysis.ODE.IndexForm.Chain
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
+public import DifferentialGeometry.Geometry.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.InnerProductCongruence
+
+open DifferentialGeometry.Geometry.Metric.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,285 +28,15 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
-section ChartCorrection
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem IsSmoothVariation.contMDiff_slice {f : ℝ → ℝ → M}
-    (hf : IsSmoothVariation (I := 𝓘(ℝ, E)) f) (u : ℝ) : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 8 (f u) :=
-  hf.comp (contMDiff_const.prodMk contMDiff_id)
-
-omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem IsSmoothVariation.contMDiff_curve {f : ℝ → ℝ → M}
-    (hf : IsSmoothVariation (I := 𝓘(ℝ, E)) f) (s : ℝ) :
-    ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 8 (fun u => f u s) :=
-  hf.comp (contMDiff_id.prodMk contMDiff_const)
-
-omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-private theorem mfderiv_extChartAt_congr (x₀ : M) {x y : M} (h : x = y)
-    (a : TangentSpace 𝓘(ℝ, E) x) (b : TangentSpace 𝓘(ℝ, E) y) (hab : (a : E) = b) :
-    mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) x₀) x a =
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) x₀) y b := by
-  subst h
-  rw [show a = b from hab]
-
-private theorem hasFDerivAt_extChartAt_comp (x₀ : M) {γ : ℝ → M}
-    (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ 0)
-    (hs : γ 0 ∈ (chartAt E x₀).source) :
-    HasFDerivAt (fun u => extChartAt 𝓘(ℝ, E) x₀ (γ u))
-      ((mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) x₀) (γ 0)).comp
-        (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ 0)) 0 := by
-  have h := ((mdifferentiableAt_extChartAt hs).hasMFDerivAt.comp 0 hγ.hasMFDerivAt)
-  rwa [hasMFDerivAt_iff_hasFDerivAt] at h
-
-private theorem mfderiv_symm_comp_eq (x₀ : M) {g₀ g₁ : ℝ → E} {L : ℝ →L[ℝ] E}
-    (hg₀ : HasFDerivAt g₀ L 0) (hg₁ : HasFDerivAt g₁ L 0) (h0 : g₁ 0 = g₀ 0)
-    (ht : g₀ 0 ∈ (extChartAt 𝓘(ℝ, E) x₀).target) :
-    (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun u => (extChartAt 𝓘(ℝ, E) x₀).symm (g₁ u)) 0 1 : E) =
-      mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun u => (extChartAt 𝓘(ℝ, E) x₀).symm (g₀ u)) 0 1 := by
-  have hs : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) x₀).symm (g₀ 0) :=
-    ((contMDiffOn_extChartAt_symm (n := 1) x₀).contMDiffAt
-      ((isOpen_extChartAt_target x₀).mem_nhds ht)).mdifferentiableAt (by norm_num)
-  have hs₁ : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) x₀).symm (g₁ 0) := by
-    rw [h0]
-    exact hs
-  have h₀ := (hs.hasMFDerivAt.comp 0 (hasMFDerivAt_iff_hasFDerivAt.2 hg₀)).mfderiv
-  have h₁ := (hs₁.hasMFDerivAt.comp 0 (hasMFDerivAt_iff_hasFDerivAt.2 hg₁)).mfderiv
-  change (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ((extChartAt 𝓘(ℝ, E) x₀).symm ∘ g₁) 0 1 : E) =
-    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ((extChartAt 𝓘(ℝ, E) x₀).symm ∘ g₀) 0 1
-  rw [h₁, h₀]
-  exact congrArg (fun x => ((mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) x₀).symm x).comp L)
-    (1 : ℝ)) h0
-
-theorem exists_isSmoothVariation_eq_curve (f₀ : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := 𝓘(ℝ, E)) f₀) (c ε : ℝ) (hε : 0 < ε) (σ : ℝ → M)
-    (hσ : ∀ᶠ u in 𝓝 (0 : ℝ), ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 8 σ u) (hσ0 : σ 0 = f₀ 0 c)
-    (hσ' : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) σ 0 1 : E) =
-      mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun u => f₀ u c) 0 1) :
-    ∃ f : ℝ → ℝ → M, IsSmoothVariation (I := 𝓘(ℝ, E)) f ∧ (∀ s, f 0 s = f₀ 0 s) ∧
-      (∀ s, (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun u => f u s) 0 1 : E) =
-        mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun u => f₀ u s) 0 1) ∧
-      (∀ᶠ u in 𝓝 (0 : ℝ), f u c = σ u) ∧ (∀ u s, ε ≤ |s - c| → f u s = f₀ u s) := by
-  classical
-  set x₀ := f₀ 0 c with hx₀
-  set φ := extChartAt 𝓘(ℝ, E) x₀
-  have hsrc : φ.source = (chartAt E x₀).source := extChartAt_source 𝓘(ℝ, E) x₀
-  have hsrcO : IsOpen φ.source := isOpen_extChartAt_source x₀
-  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 (isOpen_extChartAt_target (I := 𝓘(ℝ, E)) x₀)
-    (φ x₀) (mem_extChartAt_target x₀)
-  have hfc : Continuous (fun p : ℝ × ℝ => f₀ p.1 p.2) := hf.continuous
-  have hP : ∀ᶠ y in 𝓝 x₀, y ∈ φ.source ∧ dist (φ y) (φ x₀) < r / 2 :=
-    (Filter.eventually_of_mem (hsrcO.mem_nhds (mem_extChartAt_source x₀)) fun _ hy => hy).and
-      ((continuousAt_extChartAt (I := 𝓘(ℝ, E)) x₀).eventually
-        (Metric.ball_mem_nhds _ (half_pos hr)))
-  have hP' : ∀ᶠ p in 𝓝 ((0 : ℝ), c), f₀ p.1 p.2 ∈ φ.source ∧
-      dist (φ (f₀ p.1 p.2)) (φ x₀) < r / 2 := (hfc.continuousAt (x := ((0 : ℝ), c))).eventually hP
-  have hσc : ContinuousAt σ 0 := (hσ.self_of_nhds).continuousAt
-  have hf₀c : Continuous (fun u => f₀ u c) :=
-    hfc.comp (continuous_id.prodMk continuous_const)
-  have hσs : ∀ᶠ u in 𝓝 (0 : ℝ), σ u ∈ φ.source :=
-    hσc.preimage_mem_nhds (by rw [hσ0]; exact hsrcO.mem_nhds (mem_extChartAt_source x₀))
-  have hfs : ∀ᶠ u in 𝓝 (0 : ℝ), f₀ u c ∈ φ.source :=
-    (hf₀c.continuousAt (x := (0 : ℝ))).preimage_mem_nhds
-      (hsrcO.mem_nhds (mem_extChartAt_source x₀))
-  have hD : Filter.Tendsto (fun u => φ (σ u) - φ (f₀ u c)) (𝓝 0) (𝓝 0) := by
-    have h1 : Filter.Tendsto (fun u => φ (σ u)) (𝓝 0) (𝓝 (φ x₀)) := by
-      have := (continuousAt_extChartAt (I := 𝓘(ℝ, E)) x₀).tendsto.comp
-        (show Filter.Tendsto σ (𝓝 0) (𝓝 x₀)
-        from hσ0 ▸ hσc.tendsto)
-      exact this
-    have h2 : Filter.Tendsto (fun u => φ (f₀ u c)) (𝓝 0) (𝓝 (φ x₀)) :=
-      (continuousAt_extChartAt (I := 𝓘(ℝ, E)) x₀).tendsto.comp hf₀c.continuousAt.tendsto
-    simpa using h1.sub h2
-  have hQ : ∀ᶠ u in 𝓝 (0 : ℝ), σ u ∈ φ.source ∧ f₀ u c ∈ φ.source ∧
-      ‖φ (σ u) - φ (f₀ u c)‖ < r / 2 ∧ ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 8 σ u :=
-    hσs.and (hfs.and ((hD.eventually (Metric.ball_mem_nhds _ (half_pos hr))).mono
-      (fun u hu => by simpa using hu) |>.and hσ))
-  obtain ⟨η₁, hη₁, h₁⟩ := Metric.eventually_nhds_iff.1 hP'
-  obtain ⟨η₂, hη₂, h₂⟩ := Metric.eventually_nhds_iff.1 hQ
-  set η := min (min η₁ η₂) ε
-  have hη : 0 < η := lt_min (lt_min hη₁ hη₂) hε
-  have hbox : ∀ u s, |u| < η → |s - c| < η →
-      (f₀ u s ∈ φ.source ∧ dist (φ (f₀ u s)) (φ x₀) < r / 2) ∧
-      (σ u ∈ φ.source ∧ f₀ u c ∈ φ.source ∧ ‖φ (σ u) - φ (f₀ u c)‖ < r / 2 ∧
-        ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 8 σ u) := by
-    intro u s hu hs
-    have hη1 : η ≤ η₁ := (min_le_left _ _).trans (min_le_left _ _)
-    have hη2 : η ≤ η₂ := (min_le_left _ _).trans (min_le_right _ _)
-    refine ⟨h₁ (y := (u, s)) ?_, h₂ ?_⟩
-    · rw [Prod.dist_eq, max_lt_iff, Real.dist_eq, Real.dist_eq, sub_zero]
-      exact ⟨hu.trans_le hη1, hs.trans_le hη1⟩
-    · rw [Real.dist_eq, sub_zero]
-      exact hu.trans_le hη2
-  let ψ : ContDiffBump (0 : ℝ) := ⟨η / 4, η / 2, by positivity, by linarith⟩
-  let ρ : ContDiffBump c := ⟨η / 4, η / 2, by positivity, by linarith⟩
-  let κ : ℝ → ℝ → ℝ := fun u s => ρ s * ψ u
-  have hκ0 : ∀ u s, (η / 2 ≤ |u| ∨ η / 2 ≤ |s - c|) → κ u s = 0 := by
-    intro u s h
-    rcases h with h | h
-    · have : ψ u = 0 := Function.notMem_support.1 (by
-        rw [ψ.support_eq, Metric.mem_ball, Real.dist_eq, sub_zero]
-        exact not_lt.2 h)
-      simp [κ, this]
-    · have : ρ s = 0 := Function.notMem_support.1 (by
-        rw [ρ.support_eq, Metric.mem_ball, Real.dist_eq]
-        exact not_lt.2 h)
-      simp [κ, this]
-  have hκ01 : ∀ u s, 0 ≤ κ u s ∧ κ u s ≤ 1 := fun u s =>
-    ⟨mul_nonneg ρ.nonneg ψ.nonneg, (mul_le_mul_of_nonneg_right ρ.le_one ψ.nonneg).trans (by simpa only [one_mul] using ψ.le_one)⟩
-  let G : ℝ × ℝ → E := fun p => φ (f₀ p.1 p.2) + κ p.1 p.2 • (φ (σ p.1) - φ (f₀ p.1 c))
-  let B : Set (ℝ × ℝ) := {p | |p.1| < η ∧ |p.2 - c| < η}
-  have hBo : IsOpen B :=
-    (isOpen_lt (continuous_abs.comp continuous_fst) continuous_const).inter
-      (isOpen_lt (continuous_abs.comp (continuous_snd.sub continuous_const)) continuous_const)
-  have hGt : ∀ p ∈ B, G p ∈ φ.target := by
-    intro p hp
-    obtain ⟨⟨_, hd⟩, ⟨_, _, hn, _⟩⟩ := hbox p.1 p.2 hp.1 hp.2
-    apply hball
-    rw [Metric.mem_ball, dist_eq_norm]
-    calc ‖G p - φ x₀‖ ≤ ‖φ (f₀ p.1 p.2) - φ x₀‖ + ‖κ p.1 p.2 • (φ (σ p.1) - φ (f₀ p.1 c))‖ := by
-          simp only [G]; rw [add_sub_right_comm]; exact norm_add_le _ _
-      _ < r / 2 + r / 2 := by
-          rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (hκ01 _ _).1]
-          rw [← dist_eq_norm]
-          exact add_lt_add_of_lt_of_le hd ((mul_le_of_le_one_left (norm_nonneg _)
-            (hκ01 _ _).2).trans hn.le)
-      _ = r := by ring
-  let f : ℝ → ℝ → M := fun u s => if (u, s) ∈ B then φ.symm (G (u, s)) else f₀ u s
-  have hfB : ∀ p ∈ B, f p.1 p.2 = φ.symm (G p) := fun p hp => by simp [f, hp]
-  have hf₀B : ∀ p ∈ B, κ p.1 p.2 = 0 → f p.1 p.2 = f₀ p.1 p.2 := by
-    intro p hp hκ
-    rw [hfB p hp]
-    simp only [G, hκ, zero_smul, add_zero]
-    exact φ.left_inv (hbox p.1 p.2 hp.1 hp.2).1.1
-  let C : Set (ℝ × ℝ) := {p | |p.1| < η / 2 ∧ |p.2 - c| < η / 2}
-  have hCB : C ⊆ B := fun p hp => ⟨hp.1.trans (by linarith), hp.2.trans (by linarith)⟩
-  have hout : ∀ p, p ∉ C → f p.1 p.2 = f₀ p.1 p.2 := by
-    intro p hp
-    by_cases hB : p ∈ B
-    · refine hf₀B p hB (hκ0 _ _ ?_)
-      rcases not_and_or.1 hp with h | h
-      · exact Or.inl (not_lt.1 h)
-      · exact Or.inr (not_lt.1 h)
-    · simp [f, hB]
-  have hCc : IsClosed {p : ℝ × ℝ | |p.1| ≤ η / 2 ∧ |p.2 - c| ≤ η / 2} :=
-    (isClosed_le (continuous_abs.comp continuous_fst) continuous_const).inter
-      (isClosed_le (continuous_abs.comp (continuous_snd.sub continuous_const)) continuous_const)
-  have hGs : ∀ p ∈ B, ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) 8 G p := by
-    intro p hp
-    obtain ⟨⟨hs₁, _⟩, ⟨hs₂, hs₃, _, hσp⟩⟩ := hbox p.1 p.2 hp.1 hp.2
-    rw [hsrc] at hs₁ hs₂ hs₃
-    have e1 : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) 8 (fun q : ℝ × ℝ => φ (f₀ q.1 q.2)) p :=
-      (contMDiffAt_extChartAt' hs₁).comp p (hf p)
-    have e2 : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) 8 (fun q : ℝ × ℝ => φ (σ q.1)) p :=
-      ((contMDiffAt_extChartAt' hs₂).comp p.1 hσp).comp p contMDiffAt_fst
-    have e3 : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) 8 (fun q : ℝ × ℝ => φ (f₀ q.1 c)) p :=
-      ((contMDiffAt_extChartAt' hs₃).comp p.1 ((hf.comp (contMDiff_id.prodMk
-        contMDiff_const)).contMDiffAt)).comp p contMDiffAt_fst
-    have e4 : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 8 (fun q : ℝ × ℝ => κ q.1 q.2) p :=
-      ((ρ.contDiff.contMDiff.comp contMDiff_snd).mul
-        (ψ.contDiff.contMDiff.comp contMDiff_fst)).contMDiffAt
-    exact e1.add (e4.smul (e2.sub e3))
-  have hG0 : ∀ s, G (0, s) = φ (f₀ 0 s) := by
-    intro s
-    simp only [G, hσ0, ← hx₀, sub_self, smul_zero, add_zero]
-  refine ⟨f, ?_, ?_, ?_, ?_, ?_⟩
-  · intro p
-    by_cases hp : p ∈ B
-    · have hev : (fun q : ℝ × ℝ => f q.1 q.2) =ᶠ[𝓝 p] fun q => φ.symm (G q) := by
-        filter_upwards [hBo.mem_nhds hp] with q hq
-        exact hfB q hq
-      refine ContMDiffAt.congr_of_eventuallyEq ?_ hev
-      exact ((contMDiffOn_extChartAt_symm x₀).contMDiffAt
-        ((isOpen_extChartAt_target x₀).mem_nhds (hGt p hp))).comp p (hGs p hp)
-    · have hpC : p ∉ {q : ℝ × ℝ | |q.1| ≤ η / 2 ∧ |q.2 - c| ≤ η / 2} := by
-        intro h
-        exact hp ⟨h.1.trans_lt (by linarith), h.2.trans_lt (by linarith)⟩
-      have hev : (fun q : ℝ × ℝ => f q.1 q.2) =ᶠ[𝓝 p] fun q => f₀ q.1 q.2 := by
-        filter_upwards [hCc.isOpen_compl.mem_nhds hpC] with q hq
-        exact hout q fun h => hq ⟨h.1.le, h.2.le⟩
-      exact (hf p).congr_of_eventuallyEq hev
-  · intro s
-    by_cases hB : ((0 : ℝ), s) ∈ B
-    · rw [hfB _ hB, hG0]
-      exact φ.left_inv (hbox 0 s hB.1 hB.2).1.1
-    · simp [f, hB]
-  · intro s
-    by_cases hB : ((0 : ℝ), s) ∈ B
-    · obtain ⟨⟨hs₁, _⟩, ⟨hs₂, hs₃, _, hσp⟩⟩ := hbox 0 s hB.1 hB.2
-      have hBu : ∀ᶠ u in 𝓝 (0 : ℝ), (u, s) ∈ B :=
-        (hBo.preimage (continuous_id.prodMk continuous_const)).mem_nhds hB
-      have hev₁ : (fun u => f u s) =ᶠ[𝓝 0] fun u => φ.symm (G (u, s)) := by
-        filter_upwards [hBu] with u hu
-        exact hfB (u, s) hu
-      have hev₀ : (fun u => f₀ u s) =ᶠ[𝓝 0] fun u => φ.symm (φ (f₀ u s)) := by
-        filter_upwards [hBu] with u hu
-        exact (φ.left_inv (hbox u s hu.1 hu.2).1.1).symm
-      rw [hev₁.mfderiv_eq, hev₀.mfderiv_eq]
-      have hg₀ := hasFDerivAt_extChartAt_comp x₀ (γ := fun u => f₀ u s)
-        (((hf.comp (contMDiff_id.prodMk contMDiff_const)) 0).mdifferentiableAt (by norm_num))
-        (hsrc ▸ hs₁)
-      have hσd := hasFDerivAt_extChartAt_comp x₀ (γ := σ) (hσp.mdifferentiableAt (by norm_num))
-        (hsrc ▸ hs₂)
-      have hfd := hasFDerivAt_extChartAt_comp x₀ (γ := fun u => f₀ u c)
-        (((hf.comp (contMDiff_id.prodMk contMDiff_const)) 0).mdifferentiableAt (by norm_num))
-        (hsrc ▸ hs₃)
-      have hA : (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) x₀) (σ 0)).comp
-          (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) σ 0) =
-          (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) x₀) (f₀ 0 c)).comp
-            (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun u => f₀ u c) 0) := by
-        refine ContinuousLinearMap.ext_ring ?_
-        exact mfderiv_extChartAt_congr x₀ hσ0 _ _ hσ'
-      have hDd : HasFDerivAt (fun u => φ (σ u) - φ (f₀ u c)) (0 : ℝ →L[ℝ] E) 0 :=
-        (hσd.sub hfd).congr_fderiv (sub_eq_zero.2 hA)
-      have hκd := ((ψ.contDiff (n := 1)).differentiable one_ne_zero 0).hasFDerivAt.const_mul
-        (ρ s)
-      have hD0 : φ (σ 0) - φ (f₀ 0 c) = 0 := by rw [hσ0, ← hx₀, sub_self]
-      have hκD : HasFDerivAt (fun u => κ u s • (φ (σ u) - φ (f₀ u c))) (0 : ℝ →L[ℝ] E) 0 :=
-        (hκd.smul hDd).congr_fderiv (by
-          refine ContinuousLinearMap.ext_ring ?_
-          simp [hD0])
-      have hg₁' : HasFDerivAt (fun u => G (u, s)) ((mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E)
-          (extChartAt 𝓘(ℝ, E) x₀) (f₀ 0 s)).comp (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-            (fun u => f₀ u s) 0)) 0 :=
-        (hg₀.add hκD).congr_fderiv (add_zero _)
-      exact mfderiv_symm_comp_eq x₀ hg₀ hg₁' (hG0 s) (φ.map_source hs₁)
-    · have hs : ∀ u, f u s = f₀ u s := fun u => hout (u, s) fun h => hB
-        ⟨by simpa using hη, h.2.trans (by linarith)⟩
-      rw [show (fun u => f u s) = fun u => f₀ u s from funext hs]
-      rfl
-  · have hu : ∀ᶠ u in 𝓝 (0 : ℝ), |u| < η / 4 := by
-      filter_upwards [Metric.ball_mem_nhds (0 : ℝ) (by positivity : 0 < η / 4)] with u hu
-      simpa [Real.dist_eq] using hu
-    filter_upwards [hu] with u hu
-    have hB : (u, c) ∈ B := ⟨hu.trans (by linarith), by simpa using hη⟩
-    rw [hfB (u, c) hB]
-    have hκ1 : κ u c = 1 := by
-      simp only [κ]
-      rw [ρ.one_of_mem_closedBall (Metric.mem_closedBall_self (by positivity)),
-        ψ.one_of_mem_closedBall (by simpa [Real.dist_eq] using hu.le), one_mul]
-    simp only [G, hκ1, one_smul, add_sub_cancel]
-    exact φ.left_inv (hbox u c hB.1 hB.2).2.1
-  · intro u s hs
-    apply hout (u, s)
-    intro hC
-    have h1 := hC.2
-    have h2 : η ≤ ε := min_le_right _ _
-    change |s - c| < η / 2 at h1
-    linarith
-
-end ChartCorrection
-
 end DifferentialGeometry.Geometry.Riemannian.Variation
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation (IsSmoothVariation)
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates (IsSmoothVariation)
 
 universe u
 
@@ -314,13 +54,13 @@ structure LWindowChain (H : ObservedHistory.{u}) {first last : Fin (H.eventCount
   W : (k : ℕ) → H.LWindow (lo k) (hi k) T
   γ : (k : ℕ) → ℝ → (W k).X
   geodesic : ∀ k < n, ∃ a b : ℝ, a < c k ∧ c (k + 1) < b ∧
-    IsLRegularizedGeodesicOn (W k).S T (γ k) (Ioo a b)
+    IsLRegularizedGeodesicOn (W k).S (W k).D T (γ k) (Ioo a b)
   piece : ∀ k < n, Icc (c k) (c (k + 1)) ⊆ Icc (W k).a (W k).b
   eqOn : ∀ k < n, ∀ j : H.StageInterval (lo k) (hi k),
     EqOn ((W k).f j ∘ γ k)
       (α ⟨j.val, (first_le k).trans j.property.1, j.property.2.trans (le_last k)⟩)
       (Icc (H.regularizedStageStart T (W k).a j.val) (H.regularizedStageEnd T (W k).b j.val))
-  contMDiff : ∀ k, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ (γ k)
+  contMDiff : ∀ k, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (γ k)
   stage : ℕ → Fin (H.eventCount + 1)
   stage_zero : stage 0 = last
   stage_n : stage n = first
@@ -333,27 +73,14 @@ structure LWindowChain (H : ObservedHistory.{u}) {first last : Fin (H.eventCount
     c (k + 1) ∈ Ioo (H.regularizedStageStart T (W (k + 1)).a (stage (k + 1)))
       (H.regularizedStageEnd T (W (k + 1)).b (stage (k + 1)))
 
-private theorem le_of_mem_stageDomain {H : ObservedHistory.{u}} {j k : Fin (H.eventCount + 1)}
-    {t t' : ℝ} (ht : t ∈ H.stageDomain j) (ht' : t' ∈ H.stageDomain k) (htt' : t ≤ t') :
-    j ≤ k := by
-  by_contra h
-  have h1 := H.stageEndTime_le_time_of_lt (not_le.1 h)
-  have h2 : t' < H.stageEndTime k := by
-    cases k using Fin.lastCases with
-    | last => exact absurd (not_le.1 h) (not_lt.2 (Fin.le_last j))
-    | cast i =>
-      simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico] at ht'
-      rw [stageEndTime_castSucc]
-      exact ht'.2
-  linarith [H.time_le_of_mem_stageDomain ht]
-
 namespace LWindowChain
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {T v : ℝ}
   {α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
   (ch : H.LWindowChain T v α)
 
-abbrev Field : Type := (k : ℕ) → (s : ℝ) → TangentSpace ThreeModel (ch.γ k s)
+protected abbrev Field : Type := (k : ℕ) → (s : ℝ) → TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ k s)
 
 def historyLIndex (Y Y' : ch.Field) : ℝ :=
   ∑ k ∈ Finset.range ch.n,
@@ -365,7 +92,7 @@ theorem c_nonneg {k : ℕ} (hk : k < ch.n) : 0 ≤ ch.c k :=
 theorem stage_succ_le {k : ℕ} (hk : k < ch.n) : ch.stage (k + 1) ≤ ch.stage k := by
   have h0 := ch.c_nonneg hk
   have h1 := ch.lt k hk
-  exact le_of_mem_stageDomain (ch.mem_stageDomain (k + 1) hk) (ch.mem_stageDomain k hk.le)
+  exact stageIndex_le_of_mem_stageDomain_of_le (ch.mem_stageDomain (k + 1) hk) (ch.mem_stageDomain k hk.le)
     (by nlinarith)
 
 def bottom {k : ℕ} (hk : k < ch.n) : H.StageInterval (ch.lo k) (ch.hi k) :=
@@ -382,27 +109,26 @@ theorem bottom_eq_top {k : ℕ} (hk : k + 1 < ch.n) :
     (ch.eqOn (k + 1) hk (ch.top hk) (Ioo_subset_Icc_self (ch.node k hk).2)).symm
 
 def GluedAt (Y : ch.Field) {k : ℕ} (hk : k + 1 < ch.n) : Prop :=
-  (mfderiv ThreeModel ThreeModel ((ch.W k).f (ch.bottom (Nat.lt_of_succ_lt hk)))
-      (ch.γ k (ch.c (k + 1))) (Y k (ch.c (k + 1))) : ThreeSpace) =
-    mfderiv ThreeModel ThreeModel ((ch.W (k + 1)).f (ch.top hk))
+  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((ch.W k).f (ch.bottom (Nat.lt_of_succ_lt hk)))
+      (ch.γ k (ch.c (k + 1))) (Y k (ch.c (k + 1))) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+    mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((ch.W (k + 1)).f (ch.top hk))
       (ch.γ (k + 1) (ch.c (k + 1))) (Y (k + 1) (ch.c (k + 1)))
 
 def IsGlued (Y : ch.Field) : Prop :=
   ∀ k (hk : k + 1 < ch.n), ch.GluedAt Y hk
 
-
 def IsRegularField (Y : ch.Field) : Prop :=
   ∀ k < ch.n, ∀ s ∈ uIcc (ch.c k) (ch.c (k + 1)),
-    DifferentiableAt ℝ (chartRepAt (I := ThreeModel) (ch.γ k) (Y k) s) s
+    DifferentiableAt ℝ (chartRepAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (ch.γ k) (Y k) s) s
 
 def covDerivField (Y : ch.Field) : ch.Field := fun k s =>
-  covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - s ^ 2)) (ch.γ k) (Y k) s
+  covDerivAlong (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) ((ch.W k).S.metric (T - s ^ 2)) (ch.γ k) (Y k) s
 
 def IsHistoryLJacobi (J : ch.Field) : Prop :=
   (∀ k < ch.n, IsLRegularizedJacobi (ch.W k).S T (ch.γ k) (J k) (uIcc (ch.c k) (ch.c (k + 1)))) ∧
     ch.IsGlued J ∧ ch.IsGlued (ch.covDerivField J)
 
-def evalAt (k : ℕ) (s : ℝ) : ch.Field →ₗ[ℝ] TangentSpace ThreeModel (ch.γ k s) where
+def evalAt (k : ℕ) (s : ℝ) : ch.Field →ₗ[ℝ] TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ k s) where
   toFun Y := Y k s
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -430,16 +156,8 @@ theorem historyLIndex_add {Y Z Y' : ch.Field} (hY : ch.IsRegularField Y)
   have hk' := Finset.mem_range.1 hk
   exact lRegularizedIndex_add _ _ _ _ _ _ _ _ (hY k hk') (hZ k hk') (hYi k hk') (hZi k hk')
 
-def boundaryForm (J : ch.Field) (k : ℕ) (s : ℝ) : TangentSpace ThreeModel (ch.γ k s) →ₗ[ℝ] ℝ :=
-  ((ch.W k).S.base.metric (T - s ^ 2)).inner (ch.γ k s) (ch.covDerivField J k s) |>.toLinearMap
-
-private theorem inner_congr_point {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N] (g : SmoothRiemannianMetric ThreeModel N) {p q : N} (h : p = q)
-    (a b : TangentSpace ThreeModel p) (a' b' : TangentSpace ThreeModel q)
-    (ha : (a : ThreeSpace) = a') (hb : (b : ThreeSpace) = b') :
-    g.inner p a b = g.inner q a' b' := by
-  subst h
-  rw [show a = a' from ha, show b = b' from hb]
+def boundaryForm (J : ch.Field) (k : ℕ) (s : ℝ) : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ k s) →ₗ[ℝ] ℝ :=
+  ((ch.W k).S.metric (T - s ^ 2)).inner (ch.γ k s) (ch.covDerivField J k s) |>.toLinearMap
 
 theorem boundaryForm_node {J X : ch.Field} {k : ℕ} (hk : k + 1 < ch.n)
     (hJ : ch.GluedAt (ch.covDerivField J) hk) (hX : ch.GluedAt X hk) :
@@ -449,12 +167,12 @@ theorem boundaryForm_node {J X : ch.Field} {k : ℕ} (hk : k + 1 < ch.n)
   rw [(ch.W k).metric (ch.bottom (Nat.lt_of_succ_lt hk)) _ (ch.node k hk).1,
     (ch.W (k + 1)).metric (ch.top hk) _ (ch.node k hk).2, localPullMetric_inner,
     localPullMetric_inner]
-  exact inner_congr_point _ (ch.bottom_eq_top hk) _ _ _ _ hJ hX
+  exact DifferentialGeometry.inner_eq_of_eq_point_and_coe_eq _ (ch.bottom_eq_top hk) _ _ _ _ hJ hX
 
 theorem lRegularizedIndex_piece_eq_half_boundary {J X : ch.Field} {k : ℕ} (hk : k < ch.n)
     (hJ : IsLRegularizedJacobi (ch.W k).S T (ch.γ k) (J k) (uIcc (ch.c k) (ch.c (k + 1))))
     (hX : ∀ s ∈ uIcc (ch.c k) (ch.c (k + 1)),
-      DifferentiableAt ℝ (chartRepAt (I := ThreeModel) (ch.γ k) (X k) s) s)
+      DifferentiableAt ℝ (chartRepAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (ch.γ k) (X k) s) s)
     (hint : IntervalIntegrable (lRegularizedIndexIntegrand (ch.W k).S T (ch.γ k) (J k) (X k))
       MeasureTheory.volume (ch.c k) (ch.c (k + 1))) :
     lRegularizedIndex (ch.W k).S T (ch.γ k) (J k) (X k) (ch.c k) (ch.c (k + 1)) =
@@ -476,7 +194,7 @@ theorem sum_range_lRegularizedIndex_eq_half_boundary {J X : ch.Field} {m : ℕ} 
       (uIcc (ch.c k) (ch.c (k + 1))))
     (hJg : ∀ k (hk : k + 1 < ch.n), k + 1 < m → ch.GluedAt (ch.covDerivField J) hk)
     (hX : ∀ k < m, ∀ s ∈ uIcc (ch.c k) (ch.c (k + 1)),
-      DifferentiableAt ℝ (chartRepAt (I := ThreeModel) (ch.γ k) (X k) s) s)
+      DifferentiableAt ℝ (chartRepAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (ch.γ k) (X k) s) s)
     (hXg : ∀ k (hk : k + 1 < ch.n), k + 1 < m → ch.GluedAt X hk)
     (hint : ∀ k < m, IntervalIntegrable
       (lRegularizedIndexIntegrand (ch.W k).S T (ch.γ k) (J k) (X k)) MeasureTheory.volume
@@ -499,8 +217,8 @@ theorem sum_range_lRegularizedIndex_eq_half_boundary {J X : ch.Field} {m : ℕ} 
       change (1 / 2) * (_ - _) = (1 / 2) * (ch.boundaryForm J (j + 1) (ch.c (j + 1 + 1))
         (X (j + 1) (ch.c (j + 1 + 1))) - ch.boundaryForm J j (ch.c (j + 1)) (X j (ch.c (j + 1))))
       rw [this]
-  rw [Finset.sum_congr rfl fun k hk => hstep k (Finset.mem_range.1 hk), ← Finset.mul_sum,
-    Finset.sum_range_sub F]
+  simpa only [F] using
+    DifferentialGeometry.Analysis.ODE.sum_range_eq_half_sub_of_piece (B := F) hstep
 
 theorem historyLIndex_eq_half_boundary {J X : ch.Field}
     (hJ : ch.IsHistoryLJacobi J) (hX : ch.IsRegularField X) (hXg : ch.IsGlued X)
@@ -519,15 +237,15 @@ section Span
 variable {lo hi : Fin (H.eventCount + 1)} (Wd : H.LWindow lo hi T) (γ : ℝ → Wd.X)
 
 private theorem differentiableAt_chartRepAt_of_mem_span
-    (G : Set (∀ r, TangentSpace ThreeModel (γ r))) (K : Set ℝ)
-    (hG : ∀ Y ∈ G, ∀ s ∈ K, DifferentiableAt ℝ (chartRepAt (I := ThreeModel) γ Y s) s)
-    {Y : ∀ r, TangentSpace ThreeModel (γ r)} (hY : Y ∈ Submodule.span ℝ G) :
-    ∀ s ∈ K, DifferentiableAt ℝ (chartRepAt (I := ThreeModel) γ Y s) s := by
+    (G : Set (∀ r, TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (γ r))) (K : Set ℝ)
+    (hG : ∀ Y ∈ G, ∀ s ∈ K, DifferentiableAt ℝ (chartRepAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) γ Y s) s)
+    {Y : ∀ r, TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (γ r)} (hY : Y ∈ Submodule.span ℝ G) :
+    ∀ s ∈ K, DifferentiableAt ℝ (chartRepAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) γ Y s) s := by
   induction hY using Submodule.span_induction with
   | mem x hx => exact hG x hx
   | zero =>
     intro s _
-    have h0 : chartRepAt (I := ThreeModel) γ (0 : ∀ r, TangentSpace ThreeModel (γ r)) s =
+    have h0 : chartRepAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) γ (0 : ∀ r, TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (γ r)) s =
         fun _ => 0 := by
       funext u
       simp [chartRepAt]
@@ -535,22 +253,22 @@ private theorem differentiableAt_chartRepAt_of_mem_span
     exact differentiableAt_const _
   | add x y _ _ hx hy =>
     intro s hs
-    rw [show x + y = fun r => x r + y r from rfl, chartRepAt_add]
+    rw [show x + y = fun r => x r + y r from rfl, DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRepAt_add]
     exact (hx s hs).add (hy s hs)
   | smul r x _ hx =>
     intro s hs
-    rw [show r • x = fun t => r • x t from rfl, chartRepAt_smul]
+    rw [show r • x = fun t => r • x t from rfl, DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRepAt_smul]
     exact (hx s hs).const_smul r
 
 private theorem intervalIntegrable_integrand_of_mem_span
-    (G : Set (∀ r, TangentSpace ThreeModel (γ r))) (a b : ℝ)
-    (hG : ∀ Y ∈ G, ∀ s ∈ uIcc a b, DifferentiableAt ℝ (chartRepAt (I := ThreeModel) γ Y s) s)
+    (G : Set (∀ r, TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (γ r))) (a b : ℝ)
+    (hG : ∀ Y ∈ G, ∀ s ∈ uIcc a b, DifferentiableAt ℝ (chartRepAt (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) γ Y s) s)
     (hGint : ∀ Y ∈ G, ∀ Y' ∈ G, IntervalIntegrable (lRegularizedIndexIntegrand Wd.S T γ Y Y')
       MeasureTheory.volume a b)
-    {Y Y' : ∀ r, TangentSpace ThreeModel (γ r)} (hY : Y ∈ Submodule.span ℝ G)
+    {Y Y' : ∀ r, TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (γ r)} (hY : Y ∈ Submodule.span ℝ G)
     (hY' : Y' ∈ Submodule.span ℝ G) :
     IntervalIntegrable (lRegularizedIndexIntegrand Wd.S T γ Y Y') MeasureTheory.volume a b := by
-  have hd := fun {Z : ∀ r, TangentSpace ThreeModel (γ r)} (hZ : Z ∈ Submodule.span ℝ G) =>
+  have hd := fun {Z : ∀ r, TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (γ r)} (hZ : Z ∈ Submodule.span ℝ G) =>
     differentiableAt_chartRepAt_of_mem_span Wd γ G (uIcc a b) hG hZ
   have hstep : ∀ X ∈ G, ∀ Z ∈ Submodule.span ℝ G,
       IntervalIntegrable (lRegularizedIndexIntegrand Wd.S T γ X Z) MeasureTheory.volume a b := by
@@ -606,7 +324,7 @@ theorem isGlued_of_mem_span {G : Set ch.Field} (hG : ∀ Y ∈ G, ch.IsGlued Y) 
   | mem x hx => exact hG x hx
   | zero =>
     intro k hk
-    exact (map_zero (mfderiv ThreeModel ThreeModel ((ch.W k).f (ch.bottom (Nat.lt_of_succ_lt hk)))
+    exact (map_zero (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((ch.W k).f (ch.bottom (Nat.lt_of_succ_lt hk)))
       (ch.γ k (ch.c (k + 1))))).trans (map_zero _).symm
   | add x y _ _ hx hy =>
     intro k hk
@@ -651,9 +369,9 @@ theorem trace_inv_gram_mul_boundaryForm_le_sum_historyLIndex {ι : Type*} [Finty
       0 ≤ ch.historyLIndex X X)
     (hJa : ∀ i, J i 0 0 = 0) (hYa : ∀ l, Y l 0 0 = 0)
     (hspan : ∀ l, Y l (ch.n - 1) v ∈ Submodule.span ℝ (range fun i => J i (ch.n - 1) v))
-    (hON : ∀ l l', ((ch.W (ch.n - 1)).S.base.metric (T - v ^ 2)).inner (ch.γ (ch.n - 1) v)
+    (hON : ∀ l l', ((ch.W (ch.n - 1)).S.metric (T - v ^ 2)).inner (ch.γ (ch.n - 1) v)
       (Y l (ch.n - 1) v) (Y l' (ch.n - 1) v) = if l = l' then 1 else 0) :
-    Matrix.trace ((Matrix.of fun i i' => ((ch.W (ch.n - 1)).S.base.metric (T - v ^ 2)).inner
+    Matrix.trace ((Matrix.of fun i i' => ((ch.W (ch.n - 1)).S.metric (T - v ^ 2)).inner
         (ch.γ (ch.n - 1) v) (J i (ch.n - 1) v) (J i' (ch.n - 1) v))⁻¹ *
       Matrix.of fun i i' => ch.boundaryForm (J i) (ch.n - 1) v (J i' (ch.n - 1) v)) ≤
       2 * ∑ l, ch.historyLIndex (Y l) (Y l) := by
@@ -676,7 +394,7 @@ theorem trace_inv_gram_mul_boundaryForm_le_sum_historyLIndex {ι : Type*} [Finty
   have hYA : ∀ l, Y l ∈ A := fun l => Submodule.subset_span (Or.inr ⟨l, rfl⟩)
   exact trace_inv_gram_mul_boundary_le_sum_index ch.historyLIndex A (ch.evalAt 0 0)
     (ch.evalAt (ch.n - 1) v)
-    (ContinuousLinearMap.toLinearMap₁₂ (((ch.W (ch.n - 1)).S.base.metric (T - v ^ 2)).inner
+    (ContinuousLinearMap.toLinearMap₁₂ (((ch.W (ch.n - 1)).S.metric (T - v ^ 2)).inner
       (ch.γ (ch.n - 1) v)))
     (fun i => ch.boundaryForm (J i) 0 0) (fun i => ch.boundaryForm (J i) (ch.n - 1) v) J Y
     (fun x hx y hy z hz => ch.historyLIndex_add (hr x hx) (hr y hy) (hi x hx z hz) (hi y hy z hz))
@@ -722,7 +440,7 @@ variable (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier
 include hfloor
 
 theorem coe_lRegularizedAction_mem {k : ℕ} (hk : k < ch.n) (δ : ℝ → (ch.W k).X)
-    (hδ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 δ) :
+    (hδ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 δ) :
     (lRegularizedAction (ch.W k).S T δ (ch.c k) (ch.c (k + 1)) : WithTop ℝ) ∈
       H.regularizedActionValues (ch.stage (k + 1)) (ch.stage k) (ch.stage_succ_le hk) T B
         (ch.c k) (ch.c (k + 1)) ((ch.W k).f (ch.top hk) (δ (ch.c k)))
@@ -731,7 +449,7 @@ theorem coe_lRegularizedAction_mem {k : ℕ} (hk : k < ch.n) (δ : ℝ → (ch.W
     (fun j => scalar_of_floor hfloor j.val _ _) δ hδ
 
 theorem sum_mem_regularizedActionValues (δ : (k : ℕ) → ℝ → (ch.W k).X)
-    (hδ : ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (δ k))
+    (hδ : ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (δ k))
     (hmatch : ∀ k (hk : k + 1 < ch.n),
       (ch.W k).f (ch.bottom (Nat.lt_of_succ_lt hk)) (δ k (ch.c (k + 1))) =
         (ch.W (k + 1)).f (ch.top hk) (δ (k + 1) (ch.c (k + 1)))) :
@@ -772,22 +490,6 @@ theorem first_le_stage {m : ℕ} (hm : m ≤ ch.n) : first ≤ ch.stage m :=
 theorem stage_le_last {m : ℕ} (hm : m ≤ ch.n) : ch.stage m ≤ last :=
   (ch.stage_anti (Nat.zero_le m) hm).trans ch.stage_zero.le
 
-private theorem mem_regularizedStage_Icc {T a b r : ℝ} (ha : 0 ≤ a) (hr : r ∈ Icc a b)
-    {j : Fin (H.eventCount + 1)} (ht : T - r ^ 2 ∈ Icc (H.time j) (H.stageEndTime j)) :
-    r ∈ Icc (H.regularizedStageStart T a j) (H.regularizedStageEnd T b j) := by
-  have hr0 : 0 ≤ r := ha.trans hr.1
-  have ha2 : a ^ 2 ≤ r ^ 2 := pow_le_pow_left₀ ha hr.1 2
-  have hb2 : r ^ 2 ≤ b ^ 2 := pow_le_pow_left₀ hr0 hr.2 2
-  constructor
-  · apply (Real.sqrt_le_left hr0).2
-    have := le_min (show T - r ^ 2 ≤ T - a ^ 2 by linarith) ht.2
-    linarith
-  · apply (Real.le_sqrt hr0 ?_).2
-    · have := max_le (show T - b ^ 2 ≤ T - r ^ 2 by linarith) ht.1
-      linarith
-    · have := max_le (show T - b ^ 2 ≤ T - r ^ 2 by linarith) ht.1
-      nlinarith
-
 theorem mem_piece_stage {k m : ℕ} (hk : k < ch.n) (hm : m = k ∨ m = k + 1) :
     ch.c m ∈ Icc (H.regularizedStageStart T (ch.W k).a (ch.stage m))
       (H.regularizedStageEnd T (ch.W k).b (ch.stage m)) := by
@@ -806,7 +508,7 @@ theorem regularizedExtendedAction_piece (hfloor : ∀ j, ∀ t ∈ H.stageDomain
       (fun j => α ⟨j.val, (ch.first_le_stage hk).trans j.property.1,
         j.property.2.trans (ch.stage_le_last hk.le)⟩) =
       (lRegularizedAction (ch.W k).S T (ch.γ k) (ch.c k) (ch.c (k + 1)) : WithTop ℝ) := by
-  have hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (ch.γ k) := (ch.contMDiff k).of_le (by decide)
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (ch.γ k) := (ch.contMDiff k).of_le (by decide)
   have hsub := ch.piece k hk
   have hlt := ch.lt k hk
   refine (ch.restrictPiece hk).regularizedExtendedAction_eq_coe
@@ -825,7 +527,7 @@ theorem regularizedExtendedAction_piece (hfloor : ∀ j, ∀ t ∈ H.stageDomain
 
 theorem regularizedExtendedAction_eq_sum_range (hfloor : ∀ j, ∀ t ∈ H.stageDomain j,
     ∀ x : (H.stage j).Carrier, -B ≤ metricScalarAt (H.stageMetric j t) x)
-    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) :
     ∀ m (hm : m < ch.n), H.regularizedExtendedAction (ch.stage (m + 1)) (ch.stage 0) T B
       (ch.c 0) (ch.c (m + 1)) (fun j => α ⟨j.val, (ch.first_le_stage hm).trans j.property.1,
@@ -859,39 +561,6 @@ theorem regularizedExtendedAction_eq_sum_range (hfloor : ∀ j, ∀ t ∈ H.stag
         (ch.c_nonneg (Nat.zero_lt_of_lt hm)) j.val) (regularizedStageEnd_le_of_le
           ((ch.c_nonneg (Nat.zero_lt_of_lt hm)).trans (ch.c_mono (Nat.zero_le _) hm)) hv j.val)
 
-private theorem regularizedExtendedAction_transport {K₁ K₂ L₁ L₂ : Fin (H.eventCount + 1)}
-    (hK : K₁ = K₂) (hL : L₁ = L₂) {u₁ u₂ w₁ w₂ : ℝ} (hu : u₁ = u₂) (hw : w₁ = w₂)
-    {β₁ : (j : H.StageInterval K₁ L₁) → ℝ → (H.stage j.val).Carrier}
-    {β₂ : (j : H.StageInterval K₂ L₂) → ℝ → (H.stage j.val).Carrier} (hβ : HEq β₁ β₂) :
-    H.regularizedExtendedAction K₁ L₁ T B u₁ w₁ β₁ =
-      H.regularizedExtendedAction K₂ L₂ T B u₂ w₂ β₂ := by
-  subst hK hL hu hw
-  obtain rfl := eq_of_heq hβ
-  rfl
-
-private theorem mem_regularizedActionValues_transport {K₁ K₂ L₁ L₂ : Fin (H.eventCount + 1)}
-    (hK : K₁ = K₂) (hL : L₁ = L₂) {h₁ : K₁ ≤ L₁} {h₂ : K₂ ≤ L₂} {u₁ u₂ w₁ w₂ : ℝ}
-    (hu : u₁ = u₂) (hw : w₁ = w₂) {p₁ : (H.stage L₁).Carrier} {p₂ : (H.stage L₂).Carrier}
-    {q₁ : (H.stage K₁).Carrier} {q₂ : (H.stage K₂).Carrier} (hp : HEq p₁ p₂) (hq : HEq q₁ q₂)
-    {A : WithTop ℝ} (hA : A ∈ H.regularizedActionValues K₁ L₁ h₁ T B u₁ w₁ p₁ q₁) :
-    A ∈ H.regularizedActionValues K₂ L₂ h₂ T B u₂ w₂ p₂ q₂ := by
-  subst hK hL hu hw
-  obtain rfl := eq_of_heq hp
-  obtain rfl := eq_of_heq hq
-  exact hA
-
-private theorem heq_restrict {K L : Fin (H.eventCount + 1)} (hK : K = first) (hL : L = last)
-    (h₁ : ∀ j : H.StageInterval K L, first ≤ j.val) (h₂ : ∀ j : H.StageInterval K L, j.val ≤ last) :
-    HEq (fun j : H.StageInterval K L => α ⟨j.val, h₁ j, h₂ j⟩) α := by
-  subst hK hL
-  rfl
-
-private theorem heq_apply {j j' : H.StageInterval first last} (h : j.val = j'.val) {s s' : ℝ}
-    (hs : s = s') : HEq (α j s) (α j' s') := by
-  obtain rfl : j = j' := Subtype.ext h
-  subst hs
-  rfl
-
 theorem stage_n_sub_one_add_one (hn : 0 < ch.n) : ch.stage (ch.n - 1 + 1) = first := by
   rw [Nat.sub_add_cancel hn]
   exact ch.stage_n
@@ -899,7 +568,7 @@ theorem stage_n_sub_one_add_one (hn : 0 < ch.n) : ch.stage (ch.n - 1 + 1) = firs
 theorem regularizedExtendedAction_eq_sum (hn : 0 < ch.n)
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j,
     ∀ x : (H.stage j).Carrier, -B ≤ metricScalarAt (H.stageMetric j t) x)
-    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) :
     H.regularizedExtendedAction first last T B 0 v α =
       ((∑ k ∈ Finset.range ch.n,
@@ -908,11 +577,40 @@ theorem regularizedExtendedAction_eq_sum (hn : 0 < ch.n)
   have hs : Finset.range (ch.n - 1 + 1) = Finset.range ch.n := by rw [Nat.sub_add_cancel hn]
   rw [hs] at h
   rw [← h]
-  exact regularizedExtendedAction_transport (ch.stage_n_sub_one_add_one hn).symm
-    ch.stage_zero.symm ch.c_zero.symm (by rw [Nat.sub_add_cancel hn, ch.c_n])
-    (heq_restrict (ch.stage_n_sub_one_add_one hn) ch.stage_zero
+  have hβ : HEq α
+      (fun j : H.StageInterval (ch.stage (ch.n - 1 + 1)) (ch.stage 0) =>
+        α ⟨j.val, (ch.first_le_stage (by omega)).trans j.property.1,
+          j.property.2.trans (ch.stage_le_last (Nat.zero_le _))⟩) := by
+    have hgen : ∀ {K L : Fin (H.eventCount + 1)} (hK : K = first) (hL : L = last)
+        (h₁ : ∀ j : H.StageInterval K L, first ≤ j.val)
+        (h₂ : ∀ j : H.StageInterval K L, j.val ≤ last),
+        HEq (fun j : H.StageInterval K L => α ⟨j.val, h₁ j, h₂ j⟩) α := by
+      intro K L hK hL h₁ h₂
+      subst hK hL
+      rfl
+    exact (hgen (ch.stage_n_sub_one_add_one hn) ch.stage_zero
       (fun j => (ch.first_le_stage (by omega)).trans j.property.1)
       (fun j => j.property.2.trans (ch.stage_le_last (Nat.zero_le _)))).symm
+  have hact : H.regularizedExtendedAction first last T B 0 v α =
+      H.regularizedExtendedAction (ch.stage (ch.n - 1 + 1)) (ch.stage 0) T B
+        (ch.c 0) (ch.c (ch.n - 1 + 1))
+        (fun j : H.StageInterval (ch.stage (ch.n - 1 + 1)) (ch.stage 0) =>
+          α ⟨j.val, (ch.first_le_stage (by omega)).trans j.property.1,
+            j.property.2.trans (ch.stage_le_last (Nat.zero_le _))⟩) := by
+    have hgen : ∀ {K₁ K₂ L₁ L₂ : Fin (H.eventCount + 1)}
+        (hK : K₁ = K₂) (hL : L₁ = L₂) {u₁ u₂ w₁ w₂ : ℝ} (hu : u₁ = u₂) (hw : w₁ = w₂)
+        {β₁ : (j : H.StageInterval K₁ L₁) → ℝ → (H.stage j.val).Carrier}
+        {β₂ : (j : H.StageInterval K₂ L₂) → ℝ → (H.stage j.val).Carrier}
+        (hβ : HEq β₁ β₂),
+        H.regularizedExtendedAction K₁ L₁ T B u₁ w₁ β₁ =
+          H.regularizedExtendedAction K₂ L₂ T B u₂ w₂ β₂ := by
+      intro K₁ K₂ L₁ L₂ hK hL u₁ u₂ w₁ w₂ hu hw β₁ β₂ hβ
+      subst hK hL hu hw
+      obtain rfl := eq_of_heq hβ
+      rfl
+    exact hgen (ch.stage_n_sub_one_add_one hn).symm ch.stage_zero.symm
+      ch.c_zero.symm (by rw [Nat.sub_add_cancel hn, ch.c_n]) hβ
+  exact hact
 
 end Action
 
@@ -923,7 +621,7 @@ variable {B : ℝ}
 theorem sum_mem_regularizedActionValues_of_endpoints (hn : 0 < ch.n) (hle : first ≤ last)
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
       -B ≤ metricScalarAt (H.stageMetric j t) x)
-    (δ : (k : ℕ) → ℝ → (ch.W k).X) (hδ : ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (δ k))
+    (δ : (k : ℕ) → ℝ → (ch.W k).X) (hδ : ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (δ k))
     (hmatch : ∀ k (hk : k + 1 < ch.n),
       (ch.W k).f (ch.bottom (Nat.lt_of_succ_lt hk)) (δ k (ch.c (k + 1))) =
         (ch.W (k + 1)).f (ch.top hk) (δ (k + 1) (ch.c (k + 1))))
@@ -936,26 +634,53 @@ theorem sum_mem_regularizedActionValues_of_endpoints (hn : 0 < ch.n) (hle : firs
   have hs : Finset.range (ch.n - 1 + 1) = Finset.range ch.n := by rw [Nat.sub_add_cancel hn]
   rw [hs] at h
   have hc : ch.c (ch.n - 1 + 1) = ch.c ch.n := by rw [Nat.sub_add_cancel hn]
-  refine mem_regularizedActionValues_transport (ch.stage_n_sub_one_add_one hn) ch.stage_zero
-    ch.c_zero (hc.trans ch.c_n) ?_ ?_ h
-  · have e := ch.eqOn 0 hn (ch.top hn) (ch.mem_piece_stage (k := 0) (m := 0) hn (Or.inl rfl))
+  have happly : ∀ {j j' : H.StageInterval first last} (h : j.val = j'.val) {s s' : ℝ}
+      (hs : s = s'), HEq (α j s) (α j' s') := by
+    intro j j' h s s' hs
+    obtain rfl : j = j' := Subtype.ext h
+    subst hs
+    rfl
+  have hp : HEq ((ch.W 0).f (ch.top hn) (δ 0 (ch.c 0)))
+      (α ⟨last, hle, le_rfl⟩ 0) := by
+    have e := ch.eqOn 0 hn (ch.top hn) (ch.mem_piece_stage (k := 0) (m := 0) hn (Or.inl rfl))
     rw [h0]
-    exact (heq_of_eq e).trans (heq_apply ch.stage_zero ch.c_zero)
-  · have h1' : δ (ch.n - 1) (ch.c (ch.n - 1 + 1)) = ch.γ (ch.n - 1) (ch.c (ch.n - 1 + 1)) := by
+    exact (heq_of_eq e).trans (happly ch.stage_zero ch.c_zero)
+  have hq : HEq ((ch.W (ch.n - 1)).f (ch.bottom (by omega))
+      (δ (ch.n - 1) (ch.c (ch.n - 1 + 1)))) (α ⟨first, le_rfl, hle⟩ v) := by
+    have h1' : δ (ch.n - 1) (ch.c (ch.n - 1 + 1)) = ch.γ (ch.n - 1) (ch.c (ch.n - 1 + 1)) := by
       rw [hc]
       exact h1
     have e := ch.eqOn (ch.n - 1) (by omega) (ch.bottom (by omega))
       (ch.mem_piece_stage (k := ch.n - 1) (m := ch.n - 1 + 1) (by omega) (Or.inr rfl))
     rw [h1']
-    exact (heq_of_eq e).trans (heq_apply (ch.stage_n_sub_one_add_one hn) (hc.trans ch.c_n))
+    exact (heq_of_eq e).trans (happly (ch.stage_n_sub_one_add_one hn) (hc.trans ch.c_n))
+  have hmem : ((∑ k ∈ Finset.range ch.n,
+      lRegularizedAction (ch.W k).S T (δ k) (ch.c k) (ch.c (k + 1)) : ℝ) : WithTop ℝ) ∈
+      H.regularizedActionValues first last hle T B 0 v
+        (α ⟨last, hle, le_rfl⟩ 0) (α ⟨first, le_rfl, hle⟩ v) := by
+    have hgen : ∀ {K₁ K₂ L₁ L₂ : Fin (H.eventCount + 1)}
+        (hK : K₁ = K₂) (hL : L₁ = L₂) {h₁ : K₁ ≤ L₁} {h₂ : K₂ ≤ L₂} {u₁ u₂ w₁ w₂ : ℝ}
+        (hu : u₁ = u₂) (hw : w₁ = w₂) {p₁ : (H.stage L₁).Carrier}
+        {p₂ : (H.stage L₂).Carrier} {q₁ : (H.stage K₁).Carrier} {q₂ : (H.stage K₂).Carrier}
+        (hp : HEq p₁ p₂) (hq : HEq q₁ q₂) {A : WithTop ℝ}
+        (hA : A ∈ H.regularizedActionValues K₁ L₁ h₁ T B u₁ w₁ p₁ q₁),
+        A ∈ H.regularizedActionValues K₂ L₂ h₂ T B u₂ w₂ p₂ q₂ := by
+      intro K₁ K₂ L₁ L₂ hK hL h₁ h₂ u₁ u₂ w₁ w₂ hu hw p₁ p₂ q₁ q₂ hp hq A hA
+      subst hK hL hu hw
+      obtain rfl := eq_of_heq hp
+      obtain rfl := eq_of_heq hq
+      exact hA
+    exact hgen (ch.stage_n_sub_one_add_one hn) ch.stage_zero ch.c_zero
+      (hc.trans ch.c_n) hp hq h
+  exact hmem
 
 private theorem differentiableAt_lRegularizedAction {X : Type u} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X] {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S) (f : ℝ → ℝ → X)
-    (hf : IsSmoothVariation (I := ThreeModel) f) (a b : ℝ)
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X] {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X)) (hS : IsSolutionOn S D) (f : ℝ → ℝ → X)
+    (hf : IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) f) (a b : ℝ)
     (ht : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular) (u : ℝ) :
     DifferentiableAt ℝ (fun w => lRegularizedAction S T (f w) a b) u := by
-  have hF : IsSmoothVariation (I := ThreeModel) (fun w s => f (u + w) s) :=
+  have hF : IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun w s => f (u + w) s) :=
     hf.comp ((contMDiff_const.add contMDiff_fst).prodMk contMDiff_snd)
   have h := (lRegularizedAction_first_variation S hS T _ hF a b ht).differentiableAt
   have h₀ : DifferentiableAt ℝ (fun w => lRegularizedAction S T (fun s => f (u + w) s) a b)
@@ -967,20 +692,14 @@ private theorem differentiableAt_lRegularizedAction {X : Type u} [TopologicalSpa
     (Filter.Eventually.of_forall fun w => ?_)
   simp only [Function.comp_apply, add_sub_cancel]
 
-private theorem lVelocity_eq_of_eventuallyEq {N : Type*} [TopologicalSpace N]
-    [ChartedSpace ThreeSpace N] {γ δ : ℝ → N} {t : ℝ} (h : γ =ᶠ[𝓝 t] δ) :
-    (lVelocity (I := ThreeModel) γ t : ThreeSpace) = lVelocity (I := ThreeModel) δ t := by
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) h
-  with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
-
 def boundaryAccel (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X) (k : ℕ) (s : ℝ) : ℝ :=
-  ((ch.W k).S.base.metric (T - s ^ 2)).inner (f k 0 s)
-    (covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - s ^ 2)) (fun u => f k u s)
-      (fun u => lVelocity (I := ThreeModel) (fun w => f k w s) u) 0)
-    (lVelocity (I := ThreeModel) (f k 0) s)
+  ((ch.W k).S.metric (T - s ^ 2)).inner (f k 0 s)
+    (covDerivAlong (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) ((ch.W k).S.metric (T - s ^ 2)) (fun u => f k u s)
+      (fun u => lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun w => f k w s) u) 0)
+    (lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (f k 0) s)
 
 theorem boundaryAccel_node (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X)
-    (hf : ∀ k < ch.n, IsSmoothVariation (I := ThreeModel) (f k))
+    (hf : ∀ k < ch.n, IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (f k))
     (hf0 : ∀ k < ch.n, ∀ s, f k 0 s = ch.γ k s)
     (hmatch : ∀ᶠ u in 𝓝 (0 : ℝ), ∀ k (hk : k + 1 < ch.n),
       (ch.W k).f (ch.bottom (Nat.lt_of_succ_lt hk)) (f k u (ch.c (k + 1))) =
@@ -1001,26 +720,26 @@ theorem boundaryAccel_node (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X)
     filter_upwards [hmatch] with u hu
     exact hu k hk
   have hvel : ∀ᶠ u in 𝓝 (0 : ℝ),
-      (mfderiv ThreeModel ThreeModel F₁ (f k u c)
-        (lVelocity (I := ThreeModel) (fun w => f k w c) u) : ThreeSpace) =
-      mfderiv ThreeModel ThreeModel F₂ (f (k + 1) u c)
-        (lVelocity (I := ThreeModel) (fun w => f (k + 1) w c) u) := by
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F₁ (f k u c)
+        (lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun w => f k w c) u) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+      mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F₂ (f (k + 1) u c)
+        (lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun w => f (k + 1) w c) u) := by
     filter_upwards [hcurve.eventuallyEq_nhds] with u hu
     rw [← lVelocity_comp_of_isLocalDiffeomorph hF₁ ((hσ₁ u).mdifferentiableAt (by norm_num)),
       ← lVelocity_comp_of_isLocalDiffeomorph hF₂ ((hσ₂ u).mdifferentiableAt (by norm_num))]
-    exact lVelocity_eq_of_eventuallyEq hu
-  have hacc₁ := mfderiv_covDerivAlong_of_isLocalDiffeomorph
-    ((ch.W k).S.base.metric (T - c ^ 2)) (H.stageMetric (ch.bottom hk').val (T - c ^ 2)) hF₁
+    exact DifferentialGeometry.Geometry.Metric.lVelocity_eq_of_eventuallyEq hu
+  have hacc₁ := DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.mfderiv_covDerivAlong_of_isLocalDiffeomorph
+    ((ch.W k).S.metric (T - c ^ 2)) (H.stageMetric (ch.bottom hk').val (T - c ^ 2)) hF₁
     (fun x v w => by rw [hm₁, localPullMetric_inner]) (fun u => f k u c)
-    (fun u => lVelocity (I := ThreeModel) (fun w => f k w c) u)
+    (fun u => lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun w => f k w c) u)
     ((hσ₁ 0).mdifferentiableAt (by norm_num))
-    (differentiableAt_chartRepAt_lVelocity _ _ ((hσ₁ 0).of_le (by norm_num)))
-  have hacc₂ := mfderiv_covDerivAlong_of_isLocalDiffeomorph
-    ((ch.W (k + 1)).S.base.metric (T - c ^ 2)) (H.stageMetric (ch.top hk).val (T - c ^ 2))
+    (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_curveVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (γ := fun u => f k u c) (t := 0) ((hσ₁ 0).of_le (by norm_num)))
+  have hacc₂ := DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.mfderiv_covDerivAlong_of_isLocalDiffeomorph
+    ((ch.W (k + 1)).S.metric (T - c ^ 2)) (H.stageMetric (ch.top hk).val (T - c ^ 2))
     hF₂ (fun x v w => by rw [hm₂, localPullMetric_inner]) (fun u => f (k + 1) u c)
-    (fun u => lVelocity (I := ThreeModel) (fun w => f (k + 1) w c) u)
+    (fun u => lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun w => f (k + 1) w c) u)
     ((hσ₂ 0).mdifferentiableAt (by norm_num))
-    (differentiableAt_chartRepAt_lVelocity _ _ ((hσ₂ 0).of_le (by norm_num)))
+    (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_curveVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (γ := fun u => f (k + 1) u c) (t := 0) ((hσ₂ 0).of_le (by norm_num)))
   have hγeq : (F₁ ∘ f k 0) =ᶠ[𝓝 c] (F₂ ∘ f (k + 1) 0) := by
     filter_upwards [isOpen_Ioo.mem_nhds (ch.node k hk).1,
       isOpen_Ioo.mem_nhds (ch.node k hk).2] with s h₁ h₂
@@ -1029,19 +748,19 @@ theorem boundaryAccel_node (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X)
         (Ioo_subset_Icc_self h₂)).symm.trans (congrArg F₂ (hf0 (k + 1) hk s).symm)))
   rw [hm₁] at hacc₁
   rw [hm₂] at hacc₂
-  have hsm₁ : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (f k 0) c :=
-    ((hf k hk').contMDiff_slice 0 c).mdifferentiableAt (by norm_num)
-  have hsm₂ : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (f (k + 1) 0) c :=
-    ((hf (k + 1) hk).contMDiff_slice 0 c).mdifferentiableAt (by norm_num)
+  have hsm₁ : MDifferentiableAt 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (f k 0) c :=
+    (ContMDiff.curry_right (x := 0) (hf k hk') c).mdifferentiableAt (by norm_num)
+  have hsm₂ : MDifferentiableAt 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (f (k + 1) 0) c :=
+    (ContMDiff.curry_right (x := 0) (hf (k + 1) hk) c).mdifferentiableAt (by norm_num)
   simp only [boundaryAccel]
   rw [hm₁, hm₂, localPullMetric_inner, localPullMetric_inner]
-  refine inner_congr_point _ ?_ _ _ _ _ ?_ ?_
+  refine DifferentialGeometry.inner_eq_of_eq_point_and_coe_eq _ ?_ _ _ _ _ ?_ ?_
   · exact hγeq.eq_of_nhds
   · rw [hacc₁, hacc₂]
-    exact DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve _ _ _ hcurve hvel
+    exact DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve _ _ _ hcurve hvel
   · rw [← lVelocity_comp_of_isLocalDiffeomorph hF₁ hsm₁,
       ← lVelocity_comp_of_isLocalDiffeomorph hF₂ hsm₂]
-    exact lVelocity_eq_of_eventuallyEq hγeq
+    exact DifferentialGeometry.Geometry.Metric.lVelocity_eq_of_eventuallyEq hγeq
 
 end SecondVariation
 
@@ -1056,7 +775,7 @@ theorem regular_of_mem_piece {k : ℕ} (hk : k < ch.n) :
   exact (ch.W k).regular s (ch.piece k hk hs)
 
 theorem isLRegularizedGeodesicOn_piece {k : ℕ} (hk : k < ch.n) :
-    IsLRegularizedGeodesicOn (ch.W k).S T (ch.γ k) (uIcc (ch.c k) (ch.c (k + 1))) := by
+    IsLRegularizedGeodesicOn (ch.W k).S (ch.W k).D T (ch.γ k) (uIcc (ch.c k) (ch.c (k + 1))) := by
   obtain ⟨a, b, ha, hb, hgeo⟩ := ch.geodesic k hk
   intro s hs
   rw [uIcc_of_le (ch.lt k hk).le] at hs
@@ -1065,38 +784,38 @@ theorem isLRegularizedGeodesicOn_piece {k : ℕ} (hk : k < ch.n) :
 theorem boundaryAccel_eq_zero_of_const (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X) {k : ℕ} {s : ℝ}
     (hconst : ∀ u, f k u s = f k 0 s) : ch.boundaryAccel f k s = 0 := by
   have hc : (fun w => f k w s) = fun _ => f k 0 s := funext hconst
-  have h1 := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve (I := ThreeModel)
-    ((ch.W k).S.base.metric (T - s ^ 2)) (γ := fun u => f k u s) (γ' := fun u => f k u s)
-    (fun u => lVelocity (I := ThreeModel) (fun w => f k w s) u)
-    (fun u => (0 : TangentSpace ThreeModel (f k u s))) (t := 0) (Filter.EventuallyEq.refl _ _)
+  have h1 := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    ((ch.W k).S.metric (T - s ^ 2)) (γ := fun u => f k u s) (γ' := fun u => f k u s)
+    (fun u => lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun w => f k w s) u)
+    (fun u => (0 : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (f k u s))) (t := 0) (Filter.EventuallyEq.refl _ _)
     (Filter.Eventually.of_forall fun u => by
-      change (mfderiv 𝓘(ℝ, ℝ) ThreeModel (fun w => f k w s) u 1 : ThreeSpace) = 0
+      change (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun w => f k w s) u 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = 0
       rw [hc, mfderiv_const]
       rfl)
-  rw [covDerivAlong_zero] at h1
+  rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_zero] at h1
   unfold boundaryAccel
-  rw [show covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - s ^ 2))
-    (fun u => f k u s) (fun u => lVelocity (I := ThreeModel) (fun w => f k w s) u) 0 = 0 from h1,
+  rw [show covDerivAlong (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) ((ch.W k).S.metric (T - s ^ 2))
+    (fun u => f k u s) (fun u => lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun w => f k w s) u) 0 = 0 from h1,
     map_zero]
   rfl
 
 theorem historyLIndex_nonneg_of_variation (hn : 0 < ch.n) (hle : first ≤ last)
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
       -B ≤ metricScalarAt (H.stageMetric j t) x)
-    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
     (hmin : H.regularizedExtendedAction first last T B 0 v α =
       H.regularizedCost first last hle T B 0 v (α ⟨last, hle, le_rfl⟩ 0) (α ⟨first, le_rfl, hle⟩ v))
     (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X)
-    (hf : ∀ k < ch.n, IsSmoothVariation (I := ThreeModel) (f k))
+    (hf : ∀ k < ch.n, IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (f k))
     (hf0 : ∀ k < ch.n, ∀ s, f k 0 s = ch.γ k s)
     (hmatch : ∀ᶠ u in 𝓝 (0 : ℝ), ∀ k (hk : k + 1 < ch.n),
       (ch.W k).f (ch.bottom (Nat.lt_of_succ_lt hk)) (f k u (ch.c (k + 1))) =
         (ch.W (k + 1)).f (ch.top hk) (f (k + 1) u (ch.c (k + 1))))
     (hstart : ∀ u, f 0 u (ch.c 0) = ch.γ 0 (ch.c 0))
     (hend : ∀ u, f (ch.n - 1) u (ch.c ch.n) = ch.γ (ch.n - 1) (ch.c ch.n)) :
-    0 ≤ ch.historyLIndex (fun k s => lVelocity (I := ThreeModel) (fun u => f k u s) 0)
-      (fun k s => lVelocity (I := ThreeModel) (fun u => f k u s) 0) := by
+    0 ≤ ch.historyLIndex (fun k s => lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun u => f k u s) 0)
+      (fun k s => lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun u => f k u s) 0) := by
   set L : ℕ → ℝ → ℝ := fun k u => lRegularizedAction (ch.W k).S T (f k u) (ch.c k) (ch.c (k + 1))
   set A : ℝ → ℝ := fun u => ∑ k ∈ Finset.range ch.n, L k u
   have hdiff : ∀ k ∈ Finset.range ch.n, ∀ u, DifferentiableAt ℝ (L k) u := fun k hk u =>
@@ -1105,7 +824,7 @@ theorem historyLIndex_nonneg_of_variation (hn : 0 < ch.n) (hle : first ≤ last)
   have hderivA : deriv A = fun u => ∑ k ∈ Finset.range ch.n, deriv (L k) u := by
     funext u
     exact deriv_fun_sum fun k hk => hdiff k hk u
-  have hgeo : ∀ k < ch.n, IsLRegularizedGeodesicOn (ch.W k).S T (f k 0)
+  have hgeo : ∀ k < ch.n, IsLRegularizedGeodesicOn (ch.W k).S (ch.W k).D T (f k 0)
       (uIcc (ch.c k) (ch.c (k + 1))) := by
     intro k hk
     rw [show f k 0 = ch.γ k from funext (hf0 k hk)]
@@ -1133,16 +852,16 @@ theorem historyLIndex_nonneg_of_variation (hn : 0 < ch.n) (hle : first ≤ last)
     rw [ch.boundaryAccel_eq_zero_of_const f (fun u => (hstart u).trans (hstart 0).symm),
       ch.boundaryAccel_eq_zero_of_const f (fun u => (hend u).trans (hend 0).symm), sub_zero]
   have hderiv2 : deriv (deriv A) 0 = 2 * ch.historyLIndex
-      (fun k s => lVelocity (I := ThreeModel) (fun u => f k u s) 0)
-      (fun k s => lVelocity (I := ThreeModel) (fun u => f k u s) 0) := by
+      (fun k s => lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun u => f k u s) 0)
+      (fun k s => lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun u => f k u s) 0) := by
     have hterm : ∀ k ∈ Finset.range ch.n,
         2 * lRegularizedIndex (ch.W k).S T (f k 0)
-          (fun s => lVelocity (I := ThreeModel) (fun u => f k u s) 0)
-          (fun s => lVelocity (I := ThreeModel) (fun u => f k u s) 0) (ch.c k) (ch.c (k + 1)) +
+          (fun s => lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun u => f k u s) 0)
+          (fun s => lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun u => f k u s) 0) (ch.c k) (ch.c (k + 1)) +
           ch.boundaryAccel f k (ch.c (k + 1)) - ch.boundaryAccel f k (ch.c k) =
         2 * lRegularizedIndex (ch.W k).S T (ch.γ k)
-          (fun s => lVelocity (I := ThreeModel) (fun u => f k u s) 0)
-          (fun s => lVelocity (I := ThreeModel) (fun u => f k u s) 0) (ch.c k) (ch.c (k + 1)) +
+          (fun s => lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun u => f k u s) 0)
+          (fun s => lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun u => f k u s) 0) (ch.c k) (ch.c (k + 1)) +
           (ch.boundaryAccel f k (ch.c (k + 1)) - ch.boundaryAccel f k (ch.c k)) := by
       intro k hk
       rw [show f k 0 = ch.γ k from funext (hf0 k (Finset.mem_range.1 hk))]
@@ -1154,7 +873,7 @@ theorem historyLIndex_nonneg_of_variation (hn : 0 < ch.n) (hle : first ≤ last)
   have hloc : IsLocalMin A 0 := by
     filter_upwards [hmatch] with u hu
     have hmem := ch.sum_mem_regularizedActionValues_of_endpoints hn hle hfloor
-      (fun k => f k u) (fun k hk => ((hf k hk).contMDiff_slice u).of_le (by norm_num))
+      (fun k => f k u) (fun k hk => (ContMDiff.curry_right (x := u) (hf k hk)).of_le (by norm_num))
       hu (hstart u) (hend u)
     have hc := H.regularizedCost_le_of_competitor first last hle T B 0 v _ _ hmem
     rw [← hmin, ch.regularizedExtendedAction_eq_sum hn hfloor hα] at hc
@@ -1174,12 +893,12 @@ end SecondVariationNonneg
 
 section Realization
 
-open DifferentialGeometry.Geometry.Riemannian.Variation
-  (exists_var_pair exists_isSmoothVariation_eq_curve)
+open DifferentialGeometry.Geometry.Comparison.Variation.Field (exists_var_pair)
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates (exists_isSmoothVariation_eq_curve)
 
 private theorem contMDiffAt_invFun_f {lo hi : Fin (H.eventCount + 1)} (Wd : H.LWindow lo hi T)
     (j : H.StageInterval lo hi) [Nonempty Wd.X] (x : Wd.X) :
-    ContMDiffAt ThreeModel ThreeModel 8 (Function.invFun (Wd.f j)) (Wd.f j x) := by
+    ContMDiffAt DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel 8 (Function.invFun (Wd.f j)) (Wd.f j x) := by
   have hx := Wd.localDiffeomorph j x
   have hev : Function.invFun (Wd.f j) =ᶠ[𝓝 (Wd.f j x)] hx.localInverse := by
     filter_upwards [hx.localInverse_open_source.mem_nhds hx.localInverse_mem_source] with y hy
@@ -1188,57 +907,57 @@ private theorem contMDiffAt_invFun_f {lo hi : Fin (H.eventCount + 1)} (Wd : H.LW
   exact (hx.contMDiffAt_localInverse.of_le (by decide)).congr_of_eventuallyEq hev
 
 private theorem mfderiv_congr_point {X N : Type u} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [TopologicalSpace N] [ChartedSpace ThreeSpace N] {F : X → N}
-    {x y : X} (h : x = y) (a : TangentSpace ThreeModel x) (b : TangentSpace ThreeModel y)
-    (hab : (a : ThreeSpace) = b) :
-    (mfderiv ThreeModel ThreeModel F x a : ThreeSpace) = mfderiv ThreeModel ThreeModel F y b := by
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X] [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] {F : X → N}
+    {x y : X} (h : x = y) (a : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) (b : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y)
+    (hab : (a : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = b) :
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F x a : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F y b := by
   subst h
   rw [show a = b from hab]
 
 private theorem mfderiv_injective_congr {X N : Type u} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [TopologicalSpace N] [ChartedSpace ThreeSpace N] {F : X → N}
-    (hF : IsLocalDiffeomorph ThreeModel ThreeModel ∞ F) {x y : X} (h : x = y)
-    (a : TangentSpace ThreeModel x) (b : TangentSpace ThreeModel y)
-    (hab : (mfderiv ThreeModel ThreeModel F x a : ThreeSpace) =
-      mfderiv ThreeModel ThreeModel F y b) :
-    (a : ThreeSpace) = b := by
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X] [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace N] {F : X → N}
+    (hF : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ F) {x y : X} (h : x = y)
+    (a : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) (b : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y)
+    (hab : (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F x a : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+      mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F y b) :
+    (a : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = b := by
   subst h
-  rw [← hF.mfderivToContinuousLinearEquiv_coe infty_ne_zero] at hab
-  exact (hF.mfderivToContinuousLinearEquiv infty_ne_zero x).injective hab
+  rw [← hF.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)] at hab
+  exact (hF.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).injective hab
 
-theorem exists_isSmoothVariation_zero (V : ch.Field) (hV : ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent 8
-    (fun t => (Bundle.TotalSpace.mk' ThreeSpace
-      (E := (TangentSpace ThreeModel : (ch.W 0).X → Type _)) (ch.γ 0 t) (V 0 t) :
-        TangentBundle ThreeModel (ch.W 0).X))) :
-    ∃ f : ℝ → ℝ → (ch.W 0).X, IsSmoothVariation (I := ThreeModel) f ∧
+theorem exists_isSmoothVariation_zero (V : ch.Field) (hV : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent 8
+    (fun t => (Bundle.TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+      (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W 0).X → Type _)) (ch.γ 0 t) (V 0 t) :
+        TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W 0).X))) :
+    ∃ f : ℝ → ℝ → (ch.W 0).X, IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) f ∧
       (∀ s, f 0 s = ch.γ 0 s) ∧
       (∀ s ∈ uIcc (ch.c 0) (ch.c 1),
-        (mfderiv 𝓘(ℝ, ℝ) ThreeModel (fun u => f u s) 0 1 : ThreeSpace) = V 0 s) ∧
+        (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun u => f u s) 0 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = V 0 s) ∧
       (∀ s, V 0 s = 0 → ∀ u, f u s = ch.γ 0 s) := by
-  obtain ⟨f, -, hf, -, hf0, -, hfV, -, -, hz, -⟩ := exists_var_pair (I := ThreeModel)
-    ((ch.W 0).S.base.metric T) (ch.γ 0) (fun t => (V 0 t : ThreeSpace))
-    (fun t => (V 0 t : ThreeSpace)) (ch.c 0) (ch.c 1) hV hV
+  obtain ⟨f, -, hf, -, hf0, -, hfV, -, -, hz, -⟩ := exists_var_pair (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    ((ch.W 0).S.metric T) (ch.γ 0) (fun t => (V 0 t : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
+    (fun t => (V 0 t : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) (ch.c 0) (ch.c 1) hV hV
   exact ⟨f, hf, hf0, hfV, hz⟩
 
 theorem exists_isSmoothVariation_succ (V : ch.Field) {k : ℕ} (hk : k + 1 < ch.n)
     (hVg : ch.IsGlued V)
-    (hV : ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent 8 (fun t => (Bundle.TotalSpace.mk' ThreeSpace
-      (E := (TangentSpace ThreeModel : (ch.W (k + 1)).X → Type _)) (ch.γ (k + 1) t)
-        (V (k + 1) t) : TangentBundle ThreeModel (ch.W (k + 1)).X)))
-    (g : ℝ → ℝ → (ch.W k).X) (hg : IsSmoothVariation (I := ThreeModel) g)
+    (hV : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent 8 (fun t => (Bundle.TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+      (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W (k + 1)).X → Type _)) (ch.γ (k + 1) t)
+        (V (k + 1) t) : TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W (k + 1)).X)))
+    (g : ℝ → ℝ → (ch.W k).X) (hg : IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) g)
     (hg0 : ∀ s, g 0 s = ch.γ k s)
-    (hgV : (mfderiv 𝓘(ℝ, ℝ) ThreeModel (fun u => g u (ch.c (k + 1))) 0 1 : ThreeSpace) =
+    (hgV : (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun u => g u (ch.c (k + 1))) 0 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
       V k (ch.c (k + 1))) :
-    ∃ f : ℝ → ℝ → (ch.W (k + 1)).X, IsSmoothVariation (I := ThreeModel) f ∧
+    ∃ f : ℝ → ℝ → (ch.W (k + 1)).X, IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) f ∧
       (∀ s, f 0 s = ch.γ (k + 1) s) ∧
       (∀ s ∈ uIcc (ch.c (k + 1)) (ch.c (k + 2)),
-        (mfderiv 𝓘(ℝ, ℝ) ThreeModel (fun u => f u s) 0 1 : ThreeSpace) = V (k + 1) s) ∧
+        (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun u => f u s) 0 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = V (k + 1) s) ∧
       (∀ᶠ u in 𝓝 (0 : ℝ), (ch.W k).f (ch.bottom (Nat.lt_of_succ_lt hk)) (g u (ch.c (k + 1))) =
         (ch.W (k + 1)).f (ch.top hk) (f u (ch.c (k + 1)))) ∧
       (V (k + 1) (ch.c (k + 2)) = 0 → ∀ u, f u (ch.c (k + 2)) = ch.γ (k + 1) (ch.c (k + 2))) := by
-  obtain ⟨f₀, -, hf₀, -, hf₀0, -, hf₀V, -, -, hz, -⟩ := exists_var_pair (I := ThreeModel)
-    ((ch.W (k + 1)).S.base.metric T) (ch.γ (k + 1)) (fun t => (V (k + 1) t : ThreeSpace))
-    (fun t => (V (k + 1) t : ThreeSpace)) (ch.c (k + 1)) (ch.c (k + 2)) hV hV
+  obtain ⟨f₀, -, hf₀, -, hf₀0, -, hf₀V, -, -, hz, -⟩ := exists_var_pair (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    ((ch.W (k + 1)).S.metric T) (ch.γ (k + 1)) (fun t => (V (k + 1) t : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))
+    (fun t => (V (k + 1) t : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace)) (ch.c (k + 1)) (ch.c (k + 2)) hV hV
   have hk' := Nat.lt_of_succ_lt hk
   set c := ch.c (k + 1)
   set F₁ := (ch.W k).f (ch.bottom hk')
@@ -1246,7 +965,7 @@ theorem exists_isSmoothVariation_succ (V : ch.Field) {k : ℕ} (hk : k + 1 < ch.
   have hF₁ := (ch.W k).localDiffeomorph (ch.bottom hk')
   have hF₂ := (ch.W (k + 1)).localDiffeomorph (ch.top hk)
   have : Nonempty (ch.W (k + 1)).X := ⟨ch.γ (k + 1) 0⟩
-  have hgc : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 8 (fun u => g u c) := hg.contMDiff_curve c
+  have hgc : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 8 (fun u => g u c) := hg.contMDiff_curve c
   have hnode : F₁ (g 0 c) = F₂ (ch.γ (k + 1) c) := by rw [hg0]; exact ch.bottom_eq_top hk
   have hrange : ∀ᶠ u in 𝓝 (0 : ℝ), F₁ (g u c) ∈ range F₂ :=
     (((hF₁.contMDiff.of_le (by decide)).comp hgc).continuous.continuousAt
@@ -1256,7 +975,7 @@ theorem exists_isSmoothVariation_succ (V : ch.Field) {k : ℕ} (hk : k + 1 < ch.
   have hσF : ∀ᶠ u in 𝓝 (0 : ℝ), F₂ (σ u) = F₁ (g u c) := by
     filter_upwards [hrange] with u hu
     exact Function.invFun_eq hu
-  have hσ : ∀ᶠ u in 𝓝 (0 : ℝ), ContMDiffAt 𝓘(ℝ, ℝ) ThreeModel 8 σ u := by
+  have hσ : ∀ᶠ u in 𝓝 (0 : ℝ), ContMDiffAt 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 8 σ u := by
     filter_upwards [hrange] with u hu
     obtain ⟨x, hx⟩ := hu
     have h := contMDiffAt_invFun_f (ch.W (k + 1)) (ch.top hk) x
@@ -1265,20 +984,20 @@ theorem exists_isSmoothVariation_succ (V : ch.Field) {k : ℕ} (hk : k + 1 < ch.
   have hσ0 : σ 0 = f₀ 0 c := by
     simp only [σ, hnode, hf₀0]
     exact Function.leftInverse_invFun ((ch.W (k + 1)).injective _) _
-  have hVc : (V (k + 1) c : ThreeSpace) =
-      mfderiv 𝓘(ℝ, ℝ) ThreeModel (fun u => f₀ u c) 0 1 :=
+  have hVc : (V (k + 1) c : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+      mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun u => f₀ u c) 0 1 :=
     (hf₀V c left_mem_uIcc).symm
-  have hσ' : (mfderiv 𝓘(ℝ, ℝ) ThreeModel σ 0 1 : ThreeSpace) =
-      mfderiv 𝓘(ℝ, ℝ) ThreeModel (fun u => f₀ u c) 0 1 := by
+  have hσ' : (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel σ 0 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+      mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun u => f₀ u c) 0 1 := by
     rw [← hVc]
     refine mfderiv_injective_congr hF₂ (hσ0.trans (hf₀0 c)) _ _ ?_
     have h1 := lVelocity_comp_of_isLocalDiffeomorph hF₂ (hσ.self_of_nhds.mdifferentiableAt
       (by norm_num))
     have h2 := lVelocity_comp_of_isLocalDiffeomorph hF₁ ((hgc 0).mdifferentiableAt
       (by norm_num))
-    have h3 : (lVelocity (I := ThreeModel) (F₂ ∘ σ) 0 : ThreeSpace) =
-        lVelocity (I := ThreeModel) (F₁ ∘ fun u => g u c) 0 :=
-      lVelocity_eq_of_eventuallyEq hσF
+    have h3 : (lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (F₂ ∘ σ) 0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+        lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (F₁ ∘ fun u => g u c) 0 :=
+      DifferentialGeometry.Geometry.Metric.lVelocity_eq_of_eventuallyEq hσF
     rw [h1, h2] at h3
     refine h3.trans ?_
     exact (mfderiv_congr_point (hg0 c) _ _ hgV).trans (hVg k hk)
@@ -1296,14 +1015,14 @@ end Realization
 section Nonnegativity
 
 theorem exists_isSmoothVariation_glued (V : ch.Field)
-    (hV : ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent 8 (fun t => (Bundle.TotalSpace.mk'
-      ThreeSpace (E := (TangentSpace ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (V k t) :
-        TangentBundle ThreeModel (ch.W k).X)))
+    (hV : ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent 8 (fun t => (Bundle.TotalSpace.mk'
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (V k t) :
+        TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X)))
     (hVg : ch.IsGlued V) :
     ∀ m < ch.n, ∃ f : (k : ℕ) → ℝ → ℝ → (ch.W k).X,
-      (∀ k ≤ m, IsSmoothVariation (I := ThreeModel) (f k)) ∧ (∀ k ≤ m, ∀ s, f k 0 s = ch.γ k s) ∧
+      (∀ k ≤ m, IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (f k)) ∧ (∀ k ≤ m, ∀ s, f k 0 s = ch.γ k s) ∧
       (∀ k ≤ m, ∀ s ∈ uIcc (ch.c k) (ch.c (k + 1)),
-        (mfderiv 𝓘(ℝ, ℝ) ThreeModel (fun u => f k u s) 0 1 : ThreeSpace) = V k s) ∧
+        (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun u => f k u s) 0 1 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = V k s) ∧
       (∀ᶠ u in 𝓝 (0 : ℝ), ∀ k (hk : k + 1 < ch.n), k + 1 ≤ m →
         (ch.W k).f (ch.bottom (Nat.lt_of_succ_lt hk)) (f k u (ch.c (k + 1))) =
           (ch.W (k + 1)).f (ch.top hk) (f (k + 1) u (ch.c (k + 1)))) ∧
@@ -1382,14 +1101,14 @@ variable {B : ℝ}
 theorem historyLIndex_nonneg (hn : 0 < ch.n) (hle : first ≤ last)
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
       -B ≤ metricScalarAt (H.stageMetric j t) x)
-    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
     (hmin : H.regularizedExtendedAction first last T B 0 v α =
       H.regularizedCost first last hle T B 0 v (α ⟨last, hle, le_rfl⟩ 0) (α ⟨first, le_rfl, hle⟩ v))
     (V : ch.Field)
-    (hV : ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent 8 (fun t => (Bundle.TotalSpace.mk'
-      ThreeSpace (E := (TangentSpace ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (V k t) :
-        TangentBundle ThreeModel (ch.W k).X)))
+    (hV : ∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent 8 (fun t => (Bundle.TotalSpace.mk'
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (V k t) :
+        TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X)))
     (hVg : ch.IsGlued V) (hV0 : V 0 0 = 0) (hVv : V (ch.n - 1) v = 0) :
     0 ≤ ch.historyLIndex V V := by
   obtain ⟨f, hf, hf0, hfV, hmatch, hz0, hz⟩ :=
@@ -1414,48 +1133,35 @@ end Nonnegativity
 
 section NonConjugacy
 
-private theorem exists_neg_scale {a b : ℝ} (ha : 0 < a) : ∃ ε : ℝ, 2 * ε * a + ε ^ 2 * b < 0 := by
-  have hden : 0 < |b| + 1 := by positivity
-  refine ⟨-a / (|b| + 1), ?_⟩
-  have hneg : -a / (|b| + 1) < 0 := div_neg_of_neg_of_pos (neg_neg_of_pos ha) hden
-  have hsb : |(-a / (|b| + 1)) * b| < a := by
-    rw [abs_mul, abs_div, abs_neg, abs_of_pos ha, abs_of_pos hden, div_mul_eq_mul_div,
-      div_lt_iff₀ hden]
-    nlinarith [abs_nonneg b]
-  have hsum : 0 < 2 * a + (-a / (|b| + 1)) * b := by linarith [(abs_lt.mp hsb).1]
-  calc 2 * (-a / (|b| + 1)) * a + (-a / (|b| + 1)) ^ 2 * b =
-        (-a / (|b| + 1)) * (2 * a + (-a / (|b| + 1)) * b) := by ring
-    _ < 0 := mul_neg_of_neg_of_pos hneg hsum
-
 theorem exists_testField {k : ℕ} (hk : k + 1 < ch.n)
-    (P : TangentSpace ThreeModel (ch.γ k (ch.c (k + 1)))) :
-    ∃ Y : ch.Field, (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞ (fun s => (Bundle.TotalSpace.mk'
-      ThreeSpace (E := (TangentSpace ThreeModel : (ch.W j).X → Type _)) (ch.γ j s) (Y j s) :
-        TangentBundle ThreeModel (ch.W j).X))) ∧ ch.IsGlued Y ∧ Y 0 (ch.c 0) = 0 ∧
+    (P : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ k (ch.c (k + 1)))) :
+    ∃ Y : ch.Field, (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞ (fun s => (Bundle.TotalSpace.mk'
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W j).X → Type _)) (ch.γ j s) (Y j s) :
+        TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W j).X))) ∧ ch.IsGlued Y ∧ Y 0 (ch.c 0) = 0 ∧
       Y (ch.n - 1) (ch.c ch.n) = 0 ∧ Y k (ch.c (k + 1)) = P ∧
       (∀ j, j ≠ k → j ≠ k + 1 → Y j = fun _ => 0) := by
   have hk' := Nat.lt_of_succ_lt hk
   have hl₁ := ch.lt k hk'
   have hl₂ := ch.lt (k + 1) hk
   obtain ⟨A, hA, hA0, -, hAc⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_contMDiff_vectorFieldAlong_zero_endpoints
-    (I := ThreeModel) (ch.γ k) (ch.contMDiff k) (ch.c k) (ch.c (k + 1)) (ch.c (k + 1) + 1)
+    DifferentialGeometry.Geometry.Metric.VectorField.exists_contMDiff_vectorFieldAlong_zero_endpoints
+    (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (ch.γ k) (ch.contMDiff k) (ch.c k) (ch.c (k + 1)) (ch.c (k + 1) + 1)
     (((ch.c (k + 1) - ch.c k) * (ch.c (k + 1) + 1 - ch.c (k + 1)))⁻¹ • P)
   have hF₂ := (ch.W (k + 1)).localDiffeomorph (ch.top hk)
-  let Q : TangentSpace ThreeModel (ch.γ (k + 1) (ch.c (k + 1))) :=
-    (hF₂.mfderivToContinuousLinearEquiv infty_ne_zero (ch.γ (k + 1) (ch.c (k + 1)))).symm
-      (mfderiv ThreeModel ThreeModel ((ch.W k).f (ch.bottom hk')) (ch.γ k (ch.c (k + 1))) P)
+  let Q : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ (k + 1) (ch.c (k + 1))) :=
+    (hF₂.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (ch.γ (k + 1) (ch.c (k + 1)))).symm
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((ch.W k).f (ch.bottom hk')) (ch.γ k (ch.c (k + 1))) P)
   obtain ⟨C, hC, -, hCb, hCc⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_contMDiff_vectorFieldAlong_zero_endpoints
-    (I := ThreeModel) (ch.γ (k + 1)) (ch.contMDiff (k + 1)) (ch.c (k + 1) - 1) (ch.c (k + 1))
+    DifferentialGeometry.Geometry.Metric.VectorField.exists_contMDiff_vectorFieldAlong_zero_endpoints
+    (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (ch.γ (k + 1)) (ch.contMDiff (k + 1)) (ch.c (k + 1) - 1) (ch.c (k + 1))
     (ch.c (k + 2)) (((ch.c (k + 1) - (ch.c (k + 1) - 1)) * (ch.c (k + 2) - ch.c (k + 1)))⁻¹ • Q)
   have hAP : A (ch.c (k + 1)) = P := by
     rw [hAc, smul_smul, mul_inv_cancel₀ (by nlinarith), one_smul]
   have hCQ : C (ch.c (k + 1)) = Q := by
     rw [hCc, smul_smul, mul_inv_cancel₀ (by nlinarith), one_smul]
-  let Z : ch.Field := fun j s => (0 : TangentSpace ThreeModel (ch.γ j s))
-  let Ak : (s : ℝ) → TangentSpace ThreeModel (ch.γ k s) := fun s => A s
-  let Ck : (s : ℝ) → TangentSpace ThreeModel (ch.γ (k + 1) s) := fun s => C s
+  let Z : ch.Field := fun j s => (0 : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ j s))
+  let Ak : (s : ℝ) → TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ k s) := fun s => A s
+  let Ck : (s : ℝ) → TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ (k + 1) s) := fun s => C s
   let Y : ch.Field := Function.update (Function.update Z k Ak) (k + 1) Ck
   have hYk : Y k = Ak := by
     simp only [Y]
@@ -1467,9 +1173,9 @@ theorem exists_testField {k : ℕ} (hk : k + 1 < ch.n)
     intro j h₁ h₂
     simp only [Y]
     rw [Function.update_of_ne h₂, Function.update_of_ne h₁]
-  have hZs : ∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞ (fun s => (Bundle.TotalSpace.mk'
-      ThreeSpace (E := (TangentSpace ThreeModel : (ch.W j).X → Type _)) (ch.γ j s)
-        (0 : TangentSpace ThreeModel (ch.γ j s)) : TangentBundle ThreeModel (ch.W j).X)) :=
+  have hZs : ∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞ (fun s => (Bundle.TotalSpace.mk'
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W j).X → Type _)) (ch.γ j s)
+        (0 : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ j s)) : TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W j).X)) :=
     fun j => (Bundle.contMDiff_zeroSection _ _).comp (ch.contMDiff j)
   refine ⟨Y, ?_, ?_, ?_, ?_, ?_, hYz⟩
   · intro j
@@ -1488,12 +1194,12 @@ theorem exists_testField {k : ℕ} (hk : k + 1 < ch.n)
     by_cases h₁ : j = k
     · subst h₁
       rw [hYk, hYk1]
-      change (mfderiv ThreeModel ThreeModel ((ch.W j).f (ch.bottom hk')) (ch.γ j (ch.c (j + 1)))
-        (Ak (ch.c (j + 1))) : ThreeSpace) = mfderiv ThreeModel ThreeModel
+      change (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((ch.W j).f (ch.bottom hk')) (ch.γ j (ch.c (j + 1)))
+        (Ak (ch.c (j + 1))) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           ((ch.W (j + 1)).f (ch.top hk)) (ch.γ (j + 1) (ch.c (j + 1))) (Ck (ch.c (j + 1)))
       rw [show Ak (ch.c (j + 1)) = P from hAP, show Ck (ch.c (j + 1)) = Q from hCQ]
       exact (ContinuousLinearEquiv.apply_symm_apply
-        (hF₂.mfderivToContinuousLinearEquiv infty_ne_zero _) _).symm
+        (hF₂.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) _) _).symm
     by_cases h₂ : j + 1 = k
     · subst h₂
       rw [hYz j (by omega) (by omega), hYk]
@@ -1528,27 +1234,27 @@ section NonConjugacyMain
 
 variable {B : ℝ}
 
-private theorem lRegularizedIndex_zero_left {k : ℕ} (Y : ∀ s, TangentSpace ThreeModel (ch.γ k s))
+private theorem lRegularizedIndex_zero_left {k : ℕ} (Y : ∀ s, TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ k s))
     (a b : ℝ) :
     lRegularizedIndex (ch.W k).S T (ch.γ k) (fun _ => 0) Y a b = 0 := by
-  rw [show (fun _ => (0 : TangentSpace ThreeModel _)) =
+  rw [show (fun _ => (0 : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel _)) =
       fun s => (0 : ℝ) • Y s from funext fun s => (zero_smul ℝ _).symm,
     lRegularizedIndex_smul, zero_mul]
 
 theorem covDerivAlong_eq_zero_of_eventually_eq_zero {k : ℕ}
-    (Y : ∀ s, TangentSpace ThreeModel (ch.γ k s)) {s : ℝ} (hY : ∀ᶠ r in 𝓝 s, Y r = 0) :
-    covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - s ^ 2)) (ch.γ k) Y s = 0 := by
-  have h := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve (I := ThreeModel)
-    ((ch.W k).S.base.metric (T - s ^ 2)) Y (fun r => (0 : TangentSpace ThreeModel (ch.γ k r)))
+    (Y : ∀ s, TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ k s)) {s : ℝ} (hY : ∀ᶠ r in 𝓝 s, Y r = 0) :
+    covDerivAlong (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) ((ch.W k).S.metric (T - s ^ 2)) (ch.γ k) Y s = 0 := by
+  have h := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    ((ch.W k).S.metric (T - s ^ 2)) Y (fun r => (0 : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ k r)))
     (Filter.EventuallyEq.refl _ _) (hY.mono fun r hr => by rw [hr])
-  rw [covDerivAlong_zero] at h
+  rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_zero] at h
   exact h
 
 theorem exists_eqOn_zero_of_isLRegularizedJacobi {k : ℕ} (hk : k < ch.n)
-    (Y : ∀ s, TangentSpace ThreeModel (ch.γ k s)) {a b : ℝ} (ha : a < ch.c k)
+    (Y : ∀ s, TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ k s)) {a b : ℝ} (ha : a < ch.c k)
     (hb : ch.c (k + 1) < b) (hY : IsLRegularizedJacobi (ch.W k).S T (ch.γ k) Y (Ioo a b))
     (h0 : Y (ch.c (k + 1)) = 0)
-    (hD : covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - ch.c (k + 1) ^ 2))
+    (hD : covDerivAlong (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) ((ch.W k).S.metric (T - ch.c (k + 1) ^ 2))
       (ch.γ k) Y (ch.c (k + 1)) = 0) :
     ∃ a' b', a' < ch.c k ∧ ch.c (k + 1) < b' ∧ ∀ s ∈ Ioo a' b', Y s = 0 := by
   obtain ⟨a₁, b₁, ha₁, hb₁, hgeo⟩ := ch.geodesic k hk
@@ -1562,11 +1268,11 @@ theorem exists_eqOn_zero_of_isLRegularizedJacobi {k : ℕ} (hk : k < ch.n)
   have hYO : IsLRegularizedJacobi (ch.W k).S T (ch.γ k) Y (Ioo (max a a₁) (min b b₁)) :=
     fun s hs => hY s (hO hs)
   have hsub := hYO.sub isOpen_Ioo hYO
-  have hz : (fun r => Y r - Y r) = fun r => (0 : TangentSpace ThreeModel (ch.γ k r)) :=
+  have hz : (fun r => Y r - Y r) = fun r => (0 : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ k r)) :=
     funext fun r => sub_self _
   have heq := lRegularizedJacobi_unique (ch.W k).S (ch.W k).solution T isOpen_Ioo
     isPreconnected_Ioo hs0 (fun s hs => (hgeo s (hO₁ hs)).1) (fun s hs => (hgeo s (hO₁ hs)).2.2.1)
-    hYO hsub (by rw [h0, sub_self]) (by rw [hD, hz, covDerivAlong_zero])
+    hYO hsub (by rw [h0, sub_self]) (by rw [hD, hz, DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_zero])
   intro s hs
   rw [heq hs]
   exact sub_self _
@@ -1574,14 +1280,14 @@ theorem exists_eqOn_zero_of_isLRegularizedJacobi {k : ℕ} (hk : k < ch.n)
 theorem covDerivField_eq_zero_of_conjugate (hle : first ≤ last)
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
       -B ≤ metricScalarAt (H.stageMetric j t) x)
-    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
     (hmin : H.regularizedExtendedAction first last T B 0 v α =
       H.regularizedCost first last hle T B 0 v (α ⟨last, hle, le_rfl⟩ 0) (α ⟨first, le_rfl, hle⟩ v))
     {k₀ : ℕ} (hk₀ : k₀ + 1 < ch.n) (J : ch.Field)
-    (hJs : ∀ k ≤ k₀, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞ (fun t => (Bundle.TotalSpace.mk'
-      ThreeSpace (E := (TangentSpace ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (J k t) :
-        TangentBundle ThreeModel (ch.W k).X)))
+    (hJs : ∀ k ≤ k₀, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞ (fun t => (Bundle.TotalSpace.mk'
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (J k t) :
+        TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X)))
     (hJj : ∀ k ≤ k₀, IsLRegularizedJacobi (ch.W k).S T (ch.γ k) (J k)
       (uIcc (ch.c k) (ch.c (k + 1))))
     (hJg : ∀ k (hk : k + 1 < ch.n), k + 1 ≤ k₀ →
@@ -1595,13 +1301,13 @@ theorem covDerivField_eq_zero_of_conjugate (hle : first ≤ last)
   let X : ch.Field := fun k s => if k ≤ k₀ then J k s else 0
   have hXk : ∀ k ≤ k₀, X k = J k := fun k hk => funext fun s => ite_eq_left hk
   have hXz : ∀ k, k₀ < k → X k = fun _ => 0 := fun k hk => funext fun s => ite_eq_right (by omega)
-  have hZ : ∀ k, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞ (fun t => (Bundle.TotalSpace.mk'
-      ThreeSpace (E := (TangentSpace ThreeModel : (ch.W k).X → Type _)) (ch.γ k t)
-        (0 : TangentSpace ThreeModel (ch.γ k t)) : TangentBundle ThreeModel (ch.W k).X)) :=
+  have hZ : ∀ k, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞ (fun t => (Bundle.TotalSpace.mk'
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W k).X → Type _)) (ch.γ k t)
+        (0 : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.γ k t)) : TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X)) :=
     fun k => (Bundle.contMDiff_zeroSection _ _).comp (ch.contMDiff k)
-  have hXs : ∀ k, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞ (fun t => (Bundle.TotalSpace.mk'
-      ThreeSpace (E := (TangentSpace ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (X k t) :
-        TangentBundle ThreeModel (ch.W k).X)) := by
+  have hXs : ∀ k, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞ (fun t => (Bundle.TotalSpace.mk'
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (X k t) :
+        TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X)) := by
     intro k
     by_cases hk : k ≤ k₀
     · rw [hXk k hk]
@@ -1634,18 +1340,18 @@ theorem covDerivField_eq_zero_of_conjugate (hle : first ≤ last)
     exact h
   have hX0 : X 0 0 = 0 := by rw [hXk 0 (Nat.zero_le _)]; exact hJ0
   have hXn : X (ch.n - 1) v = 0 := by rw [hXz (ch.n - 1) (by omega)]
-  have hdiff : ∀ (Y : ch.Field), (∀ k, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞
-      (fun t => (Bundle.TotalSpace.mk' ThreeSpace
-        (E := (TangentSpace ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (Y k t) :
-          TangentBundle ThreeModel (ch.W k).X))) → ch.IsRegularField Y :=
-    fun Y hY k _ s _ => chartRep_diff (I := ThreeModel) (ch.γ k) (Y k) (hY k) s
-  have hint : ∀ (Y Y' : ch.Field), (∀ k, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞
-      (fun t => (Bundle.TotalSpace.mk' ThreeSpace
-        (E := (TangentSpace ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (Y k t) :
-          TangentBundle ThreeModel (ch.W k).X))) → (∀ k, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞
-      (fun t => (Bundle.TotalSpace.mk' ThreeSpace
-        (E := (TangentSpace ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (Y' k t) :
-          TangentBundle ThreeModel (ch.W k).X))) → ∀ k < ch.n, IntervalIntegrable
+  have hdiff : ∀ (Y : ch.Field), (∀ k, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞
+      (fun t => (Bundle.TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+        (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (Y k t) :
+          TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X))) → ch.IsRegularField Y :=
+    fun Y hY k _ s _ => DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRep_diff (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (ch.γ k) (Y k) (hY k) s
+  have hint : ∀ (Y Y' : ch.Field), (∀ k, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞
+      (fun t => (Bundle.TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+        (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (Y k t) :
+          TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X))) → (∀ k, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞
+      (fun t => (Bundle.TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+        (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (Y' k t) :
+          TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X))) → ∀ k < ch.n, IntervalIntegrable
       (lRegularizedIndexIntegrand (ch.W k).S T (ch.γ k) (Y k) (Y' k)) MeasureTheory.volume
       (ch.c k) (ch.c (k + 1)) :=
     fun Y Y' hY hY' k hk => intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiff
@@ -1672,10 +1378,10 @@ theorem covDerivField_eq_zero_of_conjugate (hle : first ≤ last)
         exact ch.lRegularizedIndex_zero_left (Y k) _ _, add_zero]
     refine Finset.sum_congr rfl fun k hk => ?_
     rw [hXk k (by simp at hk; omega)]
-  have hβ : ∀ Y : ch.Field, (∀ k, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞
-      (fun t => (Bundle.TotalSpace.mk' ThreeSpace
-        (E := (TangentSpace ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (Y k t) :
-          TangentBundle ThreeModel (ch.W k).X))) → ch.IsGlued Y →
+  have hβ : ∀ Y : ch.Field, (∀ k, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞
+      (fun t => (Bundle.TotalSpace.mk' DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+        (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (Y k t) :
+          TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X))) → ch.IsGlued Y →
       ch.historyLIndex X Y = (1 / 2) * (ch.boundaryForm J k₀ (ch.c (k₀ + 1))
         (Y k₀ (ch.c (k₀ + 1))) - ch.boundaryForm J 0 (ch.c 0) (Y 0 (ch.c 0))) := by
     intro Y hY hYg
@@ -1691,12 +1397,12 @@ theorem covDerivField_eq_zero_of_conjugate (hle : first ≤ last)
       hJ1, show X 0 (ch.c 0) = J 0 (ch.c 0) by rw [hXk 0 (Nat.zero_le _)], ch.c_zero, hJ0]
     simp
   have hXW : ch.historyLIndex X Wt = (1 / 2) *
-      ((ch.W k₀).S.base.metric (T - ch.c (k₀ + 1) ^ 2)).inner (ch.γ k₀ (ch.c (k₀ + 1))) P P := by
+      ((ch.W k₀).S.metric (T - ch.c (k₀ + 1) ^ 2)).inner (ch.γ k₀ (ch.c (k₀ + 1))) P P := by
     rw [hβ Wt hWs hWg, hWP, hW0, map_zero, sub_zero]
     rfl
-  have hPpos : 0 < ((ch.W k₀).S.base.metric (T - ch.c (k₀ + 1) ^ 2)).inner
-      (ch.γ k₀ (ch.c (k₀ + 1))) P P := ((ch.W k₀).S.base.metric _).pos _ P hP
-  obtain ⟨ε, hε⟩ := exists_neg_scale (a := ch.historyLIndex X Wt) (b := ch.historyLIndex Wt Wt)
+  have hPpos : 0 < ((ch.W k₀).S.metric (T - ch.c (k₀ + 1) ^ 2)).inner
+      (ch.γ k₀ (ch.c (k₀ + 1))) P P := ((ch.W k₀).S.metric _).pos _ P hP
+  obtain ⟨ε, hε⟩ := Analysis.ODE.exists_quadratic_neg_of_pos_linear_term (κ := ch.historyLIndex X Wt) (Q := ch.historyLIndex Wt Wt)
     (by rw [hXW]; positivity)
   have hnn := ch.historyLIndex_nonneg hn hle hfloor hα hmin (X + ε • Wt)
     (fun k _ => ((hXs k).add_bundle (contMDiff_const.smul_bundle (hWs k))).of_le (by decide))
@@ -1723,14 +1429,14 @@ variable {B : ℝ}
 theorem eqOn_zero_of_conjugate (hle : first ≤ last)
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
       -B ≤ metricScalarAt (H.stageMetric j t) x)
-    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (α j)
+    (hα : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (α j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
     (hmin : H.regularizedExtendedAction first last T B 0 v α =
       H.regularizedCost first last hle T B 0 v (α ⟨last, hle, le_rfl⟩ 0) (α ⟨first, le_rfl, hle⟩ v))
     {k₀ : ℕ} (hk₀ : k₀ + 1 < ch.n) (J : ch.Field)
-    (hJs : ∀ k ≤ k₀, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞ (fun t => (Bundle.TotalSpace.mk'
-      ThreeSpace (E := (TangentSpace ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (J k t) :
-        TangentBundle ThreeModel (ch.W k).X)))
+    (hJs : ∀ k ≤ k₀, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel.tangent ∞ (fun t => (Bundle.TotalSpace.mk'
+      DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (E := (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel : (ch.W k).X → Type _)) (ch.γ k t) (J k t) :
+        TangentBundle DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ch.W k).X)))
     (hJj : ∀ k ≤ k₀, ∃ a b, a < ch.c k ∧ ch.c (k + 1) < b ∧
       IsLRegularizedJacobi (ch.W k).S T (ch.γ k) (J k) (Ioo a b))
     (hJg : ∀ k (hk : k + 1 < ch.n), k + 1 ≤ k₀ →
@@ -1768,13 +1474,13 @@ theorem eqOn_zero_of_conjugate (hle : first ≤ last)
       have hDc := ch.covDerivAlong_eq_zero_of_eventually_eq_zero (J (k + 1)) hev
       obtain ⟨hg₁, hg₂⟩ := hJg k hkn (by omega)
       have hF := (ch.W k).localDiffeomorph (ch.bottom hk')
-      have h0 : (J k (ch.c (k + 1)) : ThreeSpace) = 0 := by
-        refine mfderiv_injective_congr hF rfl _ (0 : TangentSpace ThreeModel _) ?_
+      have h0 : (J k (ch.c (k + 1)) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = 0 := by
+        refine mfderiv_injective_congr hF rfl _ (0 : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel _) ?_
         refine hg₁.trans ?_
         rw [hJc, map_zero, map_zero]
         rfl
-      have hD : (ch.covDerivField J k (ch.c (k + 1)) : ThreeSpace) = 0 := by
-        refine mfderiv_injective_congr hF rfl _ (0 : TangentSpace ThreeModel _) ?_
+      have hD : (ch.covDerivField J k (ch.c (k + 1)) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = 0 := by
+        refine mfderiv_injective_congr hF rfl _ (0 : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel _) ?_
         refine hg₂.trans ?_
         rw [show ch.covDerivField J (k + 1) (ch.c (k + 1)) = 0 from hDc, map_zero, map_zero]
         rfl
@@ -1789,4 +1495,4 @@ end NotConjugate
 
 end LWindowChain
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

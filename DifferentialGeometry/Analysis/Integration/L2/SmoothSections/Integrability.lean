@@ -1,45 +1,37 @@
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Algebra
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Topology.VectorBundle.Basic
-import Mathlib.Topology.VectorBundle.Hom
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Topology.Algebra.Support
+module
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_zero_left)
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Topology.VectorBundle.Hom
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
 
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_zero_left)
 
 noncomputable section
 
-
-open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
-open DifferentialGeometry.Tensor.TensorRSRiemannian
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -48,17 +40,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 namespace SmoothCcTensor
-
 
 theorem hasCompactSupport_toFun
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) : HasCompactSupport S.toFun :=
   S.hasCompactSupport
-
 
 theorem hasCompactSupport_inner_self
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
@@ -75,7 +65,6 @@ theorem hasCompactSupport_inner_self
   rw [hSx_zero]
   exact tensorInnerPointwise_zero_left (I := I) (M := M) g r s x 0
 
-
 theorem hasCompactSupport_inner_cross
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S T : SmoothCcTensor g r s) :
@@ -91,67 +80,12 @@ theorem hasCompactSupport_inner_cross
   rw [hSx_zero]
   exact tensorInnerPointwise_zero_left (I := I) (M := M) g r s x (T.toFun x)
 
-private lemma rs_baseSet_eq_chart_source (α : M) (r s : ℕ) :
-    (trivializationAt (TensorRSModel r s ℝ E)
-        (fun x : M => TensorRSSpace r s I x) α).baseSet =
-      (chartAt H α).source := by
-  change ((trivializationAt (Tensor0SModel r ℝ E) (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
-      ((trivializationAt (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x) α).baseSet) =
-        (chartAt H α).source
-  change (trivializationAt E (TangentSpace I) α).baseSet ∩
-        (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
-  rw [Set.inter_self]
-  rfl
-
-omit [Module.Finite ℝ E] in
-private lemma tangent_baseSet_eq_chart_source (α : M) :
-    (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source := rfl
-
-private lemma contMDiffOn_trivProj_chart_source
-    {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (S : SmoothCcTensor g r s) (α : M) :
-    ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun x : M => (trivializationAt (TensorRSModel r s ℝ E)
-        (fun x : M => TensorRSSpace r s I x) α
-          ⟨x, S.toSection x⟩).2)
-      ((chartAt H α).source) := by
-  have hbase := rs_baseSet_eq_chart_source (E := E) (I := I) (M := M) α r s
-  have hsmooth_total :
-      ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun x : M => TotalSpace.mk' (TensorRSModel r s ℝ E) x (S.toSection x)) :=
-    S.toSection.contMDiff
-  have hrewrite := (Bundle.Trivialization.contMDiffOn_section_baseSet_iff
-    (e := trivializationAt (TensorRSModel r s ℝ E)
-      (fun x : M => TensorRSSpace r s I x) α)).mp hsmooth_total.contMDiffOn
-  rw [hbase] at hrewrite
-  exact hrewrite
-
-private lemma continuousOn_trivProj_chart_source
-    {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (S : SmoothCcTensor g r s) (α : M) :
-    ContinuousOn
-      (fun x : M => (trivializationAt (TensorRSModel r s ℝ E)
-        (fun x : M => TensorRSSpace r s I x) α
-          ⟨x, S.toSection x⟩).2)
-      ((chartAt H α).source) :=
-  (contMDiffOn_trivProj_chart_source (I := I) (M := M) S α).continuousOn
-
 private lemma continuous_totalSpace_section
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) :
     Continuous
       (fun x : M => TotalSpace.mk' (TensorRSModel r s ℝ E) x (S.toSection x)) :=
   S.toSection.contMDiff.continuous
-
-omit [Module.Finite ℝ E] in
-private lemma tangent_continuousLinearMapAt_self (x : M) :
-    (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ x =
-      (1 : E →L[ℝ] E) := by
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core
-    (b₀ := x) (b := x) (mem_chart_source H x)]
-  ext v
-  exact (tangentBundleCore I M).coordChange_self (achart H x) x
-    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H x) v
 
 omit [Module.Finite ℝ E] in
 private lemma tangent_symmL_self (x : M) :
@@ -246,7 +180,6 @@ private lemma inner_cross_eq_zero_off_S_support
   rw [hSx_zero]
   exact tensorInnerPointwise_zero_left (I := I) (M := M) g r s x (T.toFun x)
 
-
 theorem continuous_inner_self
     {g : SmoothRiemannianMetric I M} {r s : ℕ} (S : SmoothCcTensor g r s) :
     Continuous (fun b : M =>
@@ -256,12 +189,11 @@ theorem continuous_inner_self
     (I := I) (M := M) g r s
     (fun b : M => S.toSection b) (fun b : M => S.toSection b)
     (fun α : M =>
-      TensorMetricLowering.continuous_loweredCompose
-        (I := I) (M := M) g r s S.toSection α)
+      (DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose
+        (I := I) (M := M) g r s S.toSection α).continuousOn)
     (fun α : M =>
-      TensorMetricLowering.continuous_loweredCompose
-        (I := I) (M := M) g r s S.toSection α)
-
+      (DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose
+        (I := I) (M := M) g r s S.toSection α).continuousOn)
 
 theorem continuous_inner_cross
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
@@ -273,12 +205,11 @@ theorem continuous_inner_cross
     (I := I) (M := M) g r s
     (fun b : M => S.toSection b) (fun b : M => T.toSection b)
     (fun α : M =>
-      TensorMetricLowering.continuous_loweredCompose
-        (I := I) (M := M) g r s S.toSection α)
+      (DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose
+        (I := I) (M := M) g r s S.toSection α).continuousOn)
     (fun α : M =>
-      TensorMetricLowering.continuous_loweredCompose
-        (I := I) (M := M) g r s T.toSection α)
-
+      (DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose
+        (I := I) (M := M) g r s T.toSection α).continuousOn)
 
 theorem aestronglyMeasurable_inner_self
     [T2Space M] [SigmaCompactSpace M]
@@ -289,7 +220,6 @@ theorem aestronglyMeasurable_inner_self
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
   (continuous_inner_self (I := I) (M := M) S).aestronglyMeasurable
 
-
 theorem aestronglyMeasurable_inner_cross
     [T2Space M] [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
@@ -299,7 +229,6 @@ theorem aestronglyMeasurable_inner_cross
         (S.toFun x) (T.toFun x))
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
   (continuous_inner_cross (I := I) (M := M) S T).aestronglyMeasurable
-
 
 theorem integrable_inner_cross
     [T2Space M] [SigmaCompactSpace M]
@@ -315,17 +244,16 @@ theorem integrable_inner_cross
   exact (continuous_inner_cross (I := I) (M := M) S T).integrable_of_hasCompactSupport
     (hasCompactSupport_inner_cross (I := I) (M := M) S T)
 
-
 theorem memL2_toFun
     [T2Space M] [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric I M} {r s : ℕ} (S : SmoothCcTensor g r s) :
-    MemL2 (I := I) (M := M) g r s S.toFun :=
+    Pairing.MemL2 (I := I) (M := M) g r s S.toFun :=
   integrable_inner_cross (I := I) (M := M) S S
 
 end SmoothCcTensor
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 end

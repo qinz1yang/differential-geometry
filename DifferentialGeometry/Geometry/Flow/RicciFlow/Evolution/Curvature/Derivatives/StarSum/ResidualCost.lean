@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TimeRecursion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.ResidualDecomposition
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TimeRecursion
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 def rmTowerCost (d k : ℕ) : Real :=
   2 * Real.sqrt (Fintype.card (Fin (4 + k) -> Fin d) : Real) *
@@ -29,13 +32,13 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 omit [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem e0Field_cost_any {Idx : Type*} [Fintype Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    StarSum2Cost (I := I) Idx S t 0 (e0Field (I := I) S t)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
+    StarSum2Cost (I := I) Idx S D t 0 (e0Field (I := I) S t)
       (12 * (Fintype.card Idx : Real) ^ 2) := by
   unfold e0Field
   convert StarSum2Cost.add (StarSum2Cost.add (StarSum2Cost.add (StarSum2Cost.add
@@ -47,7 +50,7 @@ theorem e0Field_cost_any {Idx : Type*} [Fintype Idx]
       (StarSum2Cost.base 0 0 0 0 σD1))
       (StarSum2Cost.base 0 0 0 0 σD2))
       (StarSum2Cost.base 0 0 0 0 σD3))
-      (StarSum2Cost.base 0 0 0 0 σD4) using 1
+      (StarSum2Cost.base 0 0 0 0 driftTermFourStarPermutation) using 1
   all_goals ring
 
 def rmBaseReact {Idx : Type*} [Fintype Idx]
@@ -57,15 +60,15 @@ def rmBaseReact {Idx : Type*} [Fintype Idx]
 omit [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem e0Field_comp_any {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) {x : M}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
-      (S.family.metric t).inner x (basis i) (basis j) =
+      (S.metric t).inner x (basis i) (basis j) =
         if i = j then (1 : Real) else 0)
     (m : Fin 4 -> Idx) :
     e0Field (I := I) S t x (fun p => basis (m p)) =
       rmBaseReact
-        (fun q => nablaKRm04Field (I := I) S t 0 x (fun p => basis (q p))) m := by
+        (fun q => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 0 x (fun p => basis (q p))) m := by
   have hev :
       e0Field (I := I) S t x (fun p => basis (m p)) =
         -2 * starBaseField (I := I) S t 0 0 0 0 btPermE x (fun p => basis (m p))
@@ -75,7 +78,7 @@ theorem e0Field_comp_any {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
           + starBaseField (I := I) S t 0 0 0 0 σD1 x (fun p => basis (m p))
           + starBaseField (I := I) S t 0 0 0 0 σD2 x (fun p => basis (m p))
           + starBaseField (I := I) S t 0 0 0 0 σD3 x (fun p => basis (m p))
-          + starBaseField (I := I) S t 0 0 0 0 σD4 x (fun p => basis (m p)) := rfl
+          + starBaseField (I := I) S t 0 0 0 0 driftTermFourStarPermutation x (fun p => basis (m p)) := rfl
   rw [hev, btStar_eq (I := I) S t basis horth m,
     btStar2 (I := I) S t basis horth m, btStar3 (I := I) S t basis horth m,
     btStar4 (I := I) S t basis horth m, drStar1 (I := I) S t basis horth m,
@@ -95,4 +98,4 @@ theorem rmResidualCost_three (k : ℕ) :
       simp only [rmResidualCost, resStarCost]
       rw [ih, rmGammaCost_three]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

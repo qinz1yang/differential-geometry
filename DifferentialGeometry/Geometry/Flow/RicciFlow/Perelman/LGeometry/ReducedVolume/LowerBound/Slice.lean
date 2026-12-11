@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.LowerBound.SliceLengthBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.SetLowerBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.LowerBound.SliceLengthBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.SetLowerBound
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle MeasureTheory Set
-open scoped ContDiff ENNReal Manifold Topology
+open _root_.Bundle MeasureTheory Set
+open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u uE uH
 
@@ -21,14 +24,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem redVolume_slice_low
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {a₀ a₁ a omega l₀ : Real} (ha₀a₁ : a₀ < a₁) (ha₁a : a₁ < a)
     (haomega : a < omega) (hregFwd : Icc a₀ a₁ ⊆ D.regular)
     (x₀ : M) :
@@ -36,10 +39,10 @@ theorem redVolume_slice_low
       ∀ {T : Real}, a ≤ T → T < omega →
         ∀ {x : M} {W : TangentSpace I x},
           Icc a₀ T ⊆ D.regular →
-          Real.sqrt (T - a₀) ∈ lRegularizedDomain S T x W →
-          (W, T - a₁) ∈ lMinDomain S T x →
+          Real.sqrt (T - a₀) ∈ lRegularizedDomain S D T x W →
+          (W, T - a₁) ∈ lMinDomain S D T x →
           redLength S T x
-              (lRegularizedCurve S T x W (Real.sqrt (T - a₁))) (T - a₁) ≤ l₀ →
+              (lRegularizedCurve S D T x W (Real.sqrt (T - a₁))) (T - a₁) ≤ l₀ →
           v₀ ≤ redVolume S T x (T - a₀) := by
   classical
   obtain ⟨K, v, _hK, hv, hslice⟩ :=
@@ -80,7 +83,7 @@ theorem redVolume_slice_low
     exact ENNReal.ofReal_le_ofReal hexp
   have hAvol' :
       v ≤ riemannianVolumeMeasure (I := I) (M := M)
-        (S.base.metric (T - (T - a₀))) A := by
+        (S.metric (T - (T - a₀))) A := by
     have htime : T - (T - a₀) = a₀ := by linarith
     rw [htime]
     exact hAvol
@@ -89,7 +92,7 @@ theorem redVolume_slice_low
   calc
     v₀ = v * ENNReal.ofReal c := rfl
     _ ≤ riemannianVolumeMeasure (I := I) (M := M)
-          (S.base.metric (T - (T - a₀))) A *
+          (S.metric (T - (T - a₀))) A *
         ENNReal.ofReal
           (Real.exp
             (-K -
@@ -98,6 +101,6 @@ theorem redVolume_slice_low
       mul_le_mul' hAvol' hfactor
     _ ≤ redVolume S T x (T - a₀) := hset
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

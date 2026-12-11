@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.LocalDegree.BoundaryHomotopy
-import DifferentialGeometry.Topology.LocalDegree.Determinant
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.BoundaryHomotopy
+public import DifferentialGeometry.Topology.LocalDegree.Determinant
+public import Mathlib.Topology.LocallyConstant.Basic
+
+public section
 
 open Metric Set Filter
 open scoped Topology unitInterval

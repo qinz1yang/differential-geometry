@@ -3,17 +3,20 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Homeomorph.Alexander
-import DifferentialGeometry.Topology.Homeomorph.PlanarLocalization
-import DifferentialGeometry.Topology.Homeomorph.RadialCompactification
-import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
+public import DifferentialGeometry.Topology.Homeomorph.PlanarLocalization
+public import DifferentialGeometry.Topology.Homeomorph.RadialCompactification
+
+public section
 
 open Set Metric Filter Topology Schoenflies
 open DifferentialGeometry.Topology
 
 namespace OpenPartialHomeomorph
 
-theorem exists_supported_isotopy_linearizing_germ (e : OpenPartialHomeomorph Plane Plane)
+private theorem exists_supported_isotopy_linearizing_germ (e : OpenPartialHomeomorph Plane Plane)
     (h0 : (0 : Plane) ∈ e.source) (he0 : e 0 = 0) :
     ∃ L : Plane ≃ₗᵢ[ℝ] Plane,
       (L = LinearIsometryEquiv.refl ℝ _ ∨ L = planarReflection) ∧

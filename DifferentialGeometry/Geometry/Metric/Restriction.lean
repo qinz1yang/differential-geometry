@@ -1,7 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+public section
 
 set_option autoImplicit false
 
@@ -68,8 +75,8 @@ open Bundle
 
 variable [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem RiemannianMetricComplete.restrictOpen
     {g : SmoothRiemannianMetric I M} (hg : RiemannianMetricComplete g)
     (U : TopologicalSpace.Opens M) (hU : IsClosed (U : Set M)) :
@@ -103,5 +110,25 @@ theorem RiemannianMetricComplete.restrictOpen
   change IsComplete (Set.range (Subtype.val : U → M))
   rw [Subtype.range_coe_subtype]
   exact hU.isComplete
+
+
+namespace Geometry.Metric
+
+open DifferentialGeometry.Topology.Manifold.Background
+
+theorem ricci_restrict {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold ThreeModel ∞ M] [T2Space M] [BoundarylessManifold ThreeModel M]
+    (g : SmoothRiemannianMetric ThreeModel M) (U : TopologicalSpace.Opens M) (x : U)
+    (v : TangentSpace ThreeModel (x : M)) :
+    Curvature.ricciTensor (g.restrictOpen U) x v v = Curvature.ricciTensor g (x : M) v v ∧
+      (g.restrictOpen U).inner x v v = g.inner (x : M) v v := by
+  refine ⟨?_, SmoothRiemannianMetric.restrictOpen_inner g U x v v⟩
+  have h := Curvature.ricciTensor_restrictOpen (I := ThreeModel) g U x v v
+  refine h.trans ?_
+  exact congrArg₂ (fun a b => Curvature.ricciTensor g (x : M) a b)
+    (mfderiv_subtype_val_apply (I := ThreeModel) U x v)
+    (mfderiv_subtype_val_apply (I := ThreeModel) U x v)
+
+end Geometry.Metric
 
 end DifferentialGeometry

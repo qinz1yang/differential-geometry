@@ -1,13 +1,20 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Order.Basic
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.Order.Basic
+public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
+
+public section
+
+
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open Filter
 open scoped Matrix _root_.Topology
@@ -17,29 +24,29 @@ theorem matrix_rank_le_eventually_of_tendsto
     {A : α → Matrix (Fin 3) (Fin 3) ℝ} {B : Matrix (Fin 3) (Fin 3) ℝ}
     (hA : Tendsto A l (𝓝 B)) : ∀ᶠ t in l, B.rank ≤ (A t).rank := by
   classical
-  let R := LinearMap.range B.mulVecLin
-  let β := Module.finBasis ℝ R
-  let v : Fin (Module.finrank ℝ R) → Fin 3 → ℝ :=
-    fun i => Classical.choose (β i).property
-  have hv (i : Fin (Module.finrank ℝ R)) : B *ᵥ v i = (β i : Fin 3 → ℝ) :=
-    Classical.choose_spec (β i).property
-  have hLI : LinearIndependent ℝ (fun i => B *ᵥ v i) := by
-    have heq : (fun i => B *ᵥ v i) = (fun i => (β i : Fin 3 → ℝ)) := funext hv
-    rw [heq]
-    exact β.linearIndependent.map' R.subtype
-      (LinearMap.ker_eq_bot.mpr Subtype.val_injective)
-  have hlim : Tendsto (fun t => fun i => A t *ᵥ v i) l
-      (𝓝 (fun i => B *ᵥ v i)) := by
-    refine tendsto_pi_nhds.mpr fun i => ?_
-    have hc : Continuous (fun C : Matrix (Fin 3) (Fin 3) ℝ => C *ᵥ v i) :=
-      continuous_id.matrix_mulVec continuous_const
-    exact (hc.tendsto B).comp hA
-  filter_upwards [hlim.eventually hLI.eventually] with t ht
-  have hLIrange : LinearIndependent ℝ
-      (fun i : Fin (Module.finrank ℝ R) =>
-        (⟨A t *ᵥ v i, ⟨v i, rfl⟩⟩ : LinearMap.range (A t).mulVecLin)) :=
-    LinearIndependent.of_comp (LinearMap.range (A t).mulVecLin).subtype ht
-  simpa only [Fintype.card_fin, Matrix.rank, R] using hLIrange.fintype_card_le_finrank
+  let Φ : Matrix (Fin 3) (Fin 3) ℝ →ₗ[ℝ]
+      ((Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ)) :=
+    { toFun := fun M => LinearMap.toContinuousLinearMap M.mulVecLin
+      map_add' := by
+        intro M N
+        ext v
+        simp
+      map_smul' := by
+        intro c M
+        ext v
+        simp }
+  have hΦ : Continuous Φ := Φ.continuous_of_finiteDimensional
+  have hpoint : ∀ᶠ Y in 𝓝 B,
+      Module.finrank ℝ (Φ B).range ≤ Module.finrank ℝ (Φ Y).range :=
+    hΦ.continuousAt.eventually_finrank_range_ge
+  have hrange : ∀ M : Matrix (Fin 3) (Fin 3) ℝ,
+      (Φ M).range = M.mulVecLin.range := by
+    intro M
+    ext v
+    rfl
+  filter_upwards [hA.eventually hpoint] with t ht
+  rw [hrange B, hrange (A t)] at ht
+  simpa only [Matrix.rank] using ht
 
 theorem curvatureRank_terminal_constancy_of_spreading
     {X : Type*} (A : X → ℝ → Matrix (Fin 3) (Fin 3) ℝ)
@@ -103,6 +110,6 @@ theorem curvatureRank_positive_time_constancy_of_spreading
   rw [hrδ]
   exact Nat.find_min' hvalues ⟨t, htT, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 end

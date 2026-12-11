@@ -1,12 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
-import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
-import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
-import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
+module
 
-/-!
-Actual shortened arms retain their original triangle excess, and the tested circle residual
-threshold is chosen before all model, source and approximation data.
--/
+public import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
+public import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
+public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
+public import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
+public import DifferentialGeometry.Topology.MetricSpace.TriangleExcess
+
+open DifferentialGeometry.Geometry.Comparison
+
+public section
 
 set_option autoImplicit false
 
@@ -14,32 +16,10 @@ noncomputable section
 
 open Set Metric Real
 open scoped Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 variable {X : Type*} [MetricSpace X]
-
-theorem simultaneous_prefix_excess_le (q a b u v : X)
-    (hu : dist q u + dist u a = dist q a)
-    (hv : dist q v + dist v b = dist q b) :
-    0 ≤ dist q u + dist q v - dist u v ∧
-      dist q u + dist q v - dist u v ≤ dist q a + dist q b - dist a b := by
-  have htri := dist_triangle u q v
-  have h1 := dist_triangle a u b
-  have h2 := dist_triangle u v b
-  rw [dist_comm u q] at htri
-  rw [dist_comm a u] at h1
-  constructor <;> linarith
-
-theorem simultaneous_mixed_prefix_excess_le (q p z v : X)
-    (hv : dist q v + dist v z = dist q z) :
-    0 ≤ dist q p + dist q v - dist p v ∧
-      dist q p + dist q v - dist p v ≤ dist q p + dist q z - dist p z := by
-  have h1 := dist_triangle p q v
-  have h2 := dist_triangle p v z
-  rw [dist_comm p q] at h1
-  constructor <;> linarith
 
 theorem simultaneous_annular_prefix_model_angle (p q z u v : X)
     {κ a δ τ : ℝ} (hκ : 0 ≤ κ) (ha : 0 < a) (har : a ≤ dist q p)
@@ -51,7 +31,7 @@ theorem simultaneous_annular_prefix_model_angle (p q z u v : X)
     (hexcess : dist q p + dist q z - dist p z < 15 * δ)
     (hτ : 0 ≤ τ) (hbudget : 90 * δ / a < 1 - cos τ) :
     π - τ < comparisonAngleNegCurvature (κ ^ 2) (dist q u) (dist q v) (dist u v) := by
-  obtain ⟨hnonneg, hle⟩ := simultaneous_prefix_excess_le q p z u v hup hvz
+  obtain ⟨hnonneg, hle⟩ := Topology.MetricSpace.prefix_excess_le q p z u v hup hvz
   rw [hu, hv] at hnonneg hle
   rw [hqp] at hle hexcess
   rw [hu, hv]
@@ -137,23 +117,3 @@ theorem simultaneous_edge_model_angle_bound {κ Δ τ a b c : ℝ}
   · exact hcoef
 
 end DifferentialGeometry.Geometry.Collapse
-
-namespace GC.MetricGeometry
-
-universe u v w
-
-theorem exists_simultaneous_circle_residual_threshold :
-    ∃ η : ℝ, 0 < η ∧ η < 1 / 10 ∧
-      ∀ (Z : Type u) [MetricSpace Z] (z : Z)
-        (C : Type v) [MetricSpace C] [CompleteSpace C] (c : C),
-      (∀ x y : C, ∀ e : ℝ, 0 < e →
-        ∃ γ : unitInterval → C, Continuous γ ∧ γ 0 = x ∧ γ 1 = y ∧
-          eVariationOn γ univ < ENNReal.ofReal (dist x y + e)) →
-      dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) →
-      ∀ (A : Type w) [MetricSpace A] (a : A) (σ β : ℝ), σ ≤ η → β ≤ η →
-        KleinerLottApprox z c σ →
-        ∀ F : KleinerLottApprox z (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), a)) β,
-          ∀ x : Z, dist x z ≤ 201 → dist (F.toFun x).snd a < 1 :=
-  exists_tested_residual_parameter_of_nonnegative_models (by norm_num) 201 1 zero_lt_one
-
-end GC.MetricGeometry

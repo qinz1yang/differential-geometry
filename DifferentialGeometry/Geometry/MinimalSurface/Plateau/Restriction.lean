@@ -1,9 +1,47 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeakJordanDensity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeakJordanDensity
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,15 +52,42 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- The literal affine restriction, using the existing disk extension.
-The proper-subdisk hypotheses in the theorems below ensure that no value is
-taken outside the original open disk. -/
 def affineSubdisk {M : Type*} [TopologicalSpace M]
     (u : C(closedDisk, M)) (a : ℂ) (r : ℝ) : C(closedDisk, M) :=
   ⟨fun z => diskExtension u (a + r • (z : ℂ)),
     (u.continuous.comp diskRetraction_lipschitz.continuous).comp
       (continuous_const.add
         ((continuous_const : Continuous (fun _ : closedDisk => r)).smul continuous_subtype_val))⟩
+
+theorem range_affineSubdisk {M : Type*} [TopologicalSpace M] {ρ : M → ℝ}
+    {q : C(closedDisk, M)} (hneg : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ρ (q z) < 0)
+    {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
+    IsCompact (range (affineSubdisk q 0 r)) ∧ IsPreconnected (range (affineSubdisk q 0 r)) ∧
+      ∀ x ∈ range (affineSubdisk q 0 r), ρ x < 0 := by
+  refine ⟨isCompact_range (affineSubdisk q 0 r).continuous,
+    isPreconnected_range (affineSubdisk q 0 r).continuous, ?_⟩
+  rintro _ ⟨z, rfl⟩
+  change ρ (diskExtension q (0 + r • (z : ℂ))) < 0
+  rw [zero_add]
+  let w : closedDisk := ⟨r • (z : ℂ), by
+    rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg hr0]
+    have hz : ‖(z : ℂ)‖ ≤ 1 := by
+      simpa only [Metric.mem_closedBall, dist_zero_right] using z.property
+    exact (mul_le_of_le_one_right hr0 hz).trans hr1.le⟩
+  have hw : (w : ℂ) = r • (z : ℂ) := rfl
+  rw [← hw, diskExtension_coe]
+  refine hneg w ?_
+  change ‖r • (z : ℂ)‖ < 1
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hr0]
+  have hz : ‖(z : ℂ)‖ ≤ 1 := by
+    simpa only [Metric.mem_closedBall, dist_zero_right] using z.property
+  nlinarith
+
+theorem affineSubdisk_comp {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
+    (f : C(M, N)) (q : C(closedDisk, M)) {r : ℝ} :
+    affineSubdisk (f.comp q) 0 r = f.comp (affineSubdisk q 0 r) := by
+  ext z
+  rfl
 
 private def affineSourceDiffeomorph (a : ℂ) (r : ℝ) (hr : r ≠ 0) :
     Diffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ where
@@ -57,9 +122,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- Every Lipschitz weak-phase filling of the induced regular boundary loop
-has at least the area of the literal source-chart restriction. The comparison
-uses the original metric and the original disk's minimality. -/
 theorem IsMorreyDisk.minimizesLipschitz_diskThroughSourceChart
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u) {L : ℝ≥0}
@@ -91,13 +153,11 @@ theorem IsMorreyDisk.minimizesLipschitz_diskThroughSourceChart
   exact (not_lt_of_ge (hu.minimizesLipschitz w hw ⟨K, hwLip⟩)) hwarea
 
 omit [T3Space M] in
-/-- An interior affine restriction has the literal smooth extension obtained
-by composing the original disk extension with that same affine map. -/
 theorem IsMorreyDisk.smoothDiskExtension_affineSubdisk
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     (a : ℂ) (r : ℝ) (hr : 0 ≤ r) (hinside : ‖a‖ + r < 1) :
-    SmoothDiskExtension (E := E) (affineSubdisk u a r)
+    SmoothDiskExtension (E := E) (Geometry.affineSubdisk u a r)
       (fun z => diskExtension u (a + r • z)) := by
   have hφ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (fun z : ℂ => a + r • z) :=
     (contDiff_const.add (contDiff_const_smul r)).contMDiff
@@ -105,17 +165,14 @@ theorem IsMorreyDisk.smoothDiskExtension_affineSubdisk
     Metric.isOpen_ball.preimage hφ.continuous, affineSubdisk_mapsTo hr hinside, ?_⟩
   exact hu.smoothInterior.comp hφ.contMDiffOn (fun _ hz => hz)
 
-/-- The same disk restricted to a proper interior round subdisk remains a
-Morrey disk for its literal induced trace and the original metric. Regularity
-of that boundary parametrization is explicit; no rank is inferred from smoothness. -/
 theorem IsMorreyDisk.affineSubdisk
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u) {L : ℝ≥0}
     (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w)
     (a : ℂ) (r : ℝ) (hr : 0 < r) (hinside : ‖a‖ + r < 1)
     (himmersed : ∀ t : ℝ, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-      (fun s : ℝ => diskTrace (affineSubdisk u a r) (s : loopCircle)) t 1 ≠ 0) :
-    IsMorreyDisk g (diskTrace (affineSubdisk u a r)) (affineSubdisk u a r) := by
+      (fun s : ℝ => diskTrace (Geometry.affineSubdisk u a r) (s : loopCircle)) t 1 ≠ 0) :
+    IsMorreyDisk g (diskTrace (Geometry.affineSubdisk u a r)) (Geometry.affineSubdisk u a r) := by
   let φ : ℂ → ℂ := fun z => a + r • z
   let d := DifferentialGeometry.Geometry.affineSubdisk u a r
   have hExt : SmoothDiskExtension (E := E) d (diskExtension u ∘ φ) :=

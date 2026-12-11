@@ -8,8 +8,12 @@ Adapted mesh-side arguments from PolygonalCrosscut.lean at
  e3c7230fe78d7b056a415d9ecae6f77887046b32 to native crosscuts and inside regions.
 See MODIFICATIONS.md and CROSSCUT_PROVENANCE.json for the source and local changes.
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangle
-import DifferentialGeometry.External.Schoenflies.JordanClosed
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangle
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+
+@[expose] public section
 
 /-! Triangle Mesh Crosscut. -/
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import Mathlib.Topology.MetricSpace.GromovHausdorff
+module
+
+public import Mathlib.Topology.MetricSpace.GromovHausdorff
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+
+public section
 
 open scoped Topology
 open Set Filter
@@ -25,7 +29,7 @@ theorem ghDist_le_of_map {X : Type u} {Y : Type v}
 
 end GromovHausdorff
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem PointedBallApprox.ghDist_le_of_global
     {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
@@ -76,4 +80,4 @@ theorem PointedGHConverges.tendsto_ghDist_of_uniform_diam
   rw [Real.dist_eq, sub_zero, abs_of_nonneg hnonneg]
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

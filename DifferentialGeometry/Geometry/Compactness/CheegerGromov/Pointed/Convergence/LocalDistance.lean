@@ -1,18 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
-import DifferentialGeometry.Geometry.Comparison.BallCapture
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+
+public section
 
 noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u v uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -22,8 +22,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : ℕ → Type v} [∀ k, TopologicalSpace (N k)] [∀ k, ChartedSpace H (N k)]
   [∀ k, IsManifold I ∞ (N k)] [∀ k, T2Space (N k)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem exists_isCompact_closedBall_subset_open
     (g : SmoothRiemannianMetric I M) (V : TopologicalSpace.Opens M)
     {q : M} (hq : q ∈ V) :
@@ -48,7 +48,7 @@ private theorem exists_isCompact_closedBall_subset_open
       rw [← ENNReal.ofReal_coe_nnreal]
       exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity) |>.2 (by linarith))
   refine ⟨(c : ℝ) / 2, by positivity, hK.of_isClosed_subset ?_ hsub, hsub.trans hKV⟩
-  exact isClosed_le (Geometry.Riemannian.continuous_riemannianEDist g q) continuous_const
+  exact isClosed_le (Comparison.Distance.continuous_riemannianEDist g q) continuous_const
 
 omit [SigmaCompactSpace M] [∀ k, T2Space (N k)] in
 private theorem eventually_pullback_metric_quadratic_bounds
@@ -56,7 +56,7 @@ private theorem eventually_pullback_metric_quadratic_bounds
     (h : ∀ k, SmoothRiemannianMetric I (N k))
     (F : ∀ k, PartialDiffeomorph I I M (N k) ∞)
     (G : ℕ → SmoothRiemannianMetric I U)
-    (hG : MetricCInfConvergenceOnCompacts G (g.restrictOpen U) (g.restrictOpen U))
+    (hG : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G (g.restrictOpen U) (g.restrictOpen U))
     (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace I x),
       (G k).inner x v w = (h k).inner (F k x)
         (mfderiv I I (F k) x v) (mfderiv I I (F k) x w))
@@ -66,7 +66,7 @@ private theorem eventually_pullback_metric_quadratic_bounds
         (h k).inner (F k x) (mfderiv I I (F k) x v) (mfderiv I I (F k) x v) ∧
       (h k).inner (F k x) (mfderiv I I (F k) x v) (mfderiv I I (F k) x v) ≤
         (1 + eps) * g.inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let KU : Set U := Subtype.val ⁻¹' K
   have hKUcompact : IsCompact KU := by
     apply (Topology.IsEmbedding.subtypeVal.isCompact_iff).2
@@ -85,10 +85,10 @@ private theorem eventually_pullback_metric_quadratic_bounds
   filter_upwards [eventually_ge_atTop k0, hmetric] with k hk hmet
   intro x hx v
   let xu : U := ⟨x, hKU hx⟩
-  have hnorm : metricDerivNorm 0 (G k) (g.restrictOpen U) (g.restrictOpen U) xu ≤
+  have hnorm : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm 0 (G k) (g.restrictOpen U) (g.restrictOpen U) xu ≤
       eps / (n + 1) :=
-    (derivNorm_le_sup hKUcompact le_rfl _ _ _ hx).trans (hk0 k hk).le
-  have hquad := metricQuadFormDiff_le_metricDerivNorm (G k) (g.restrictOpen U)
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hKUcompact le_rfl _ _ _ hx).trans (hk0 k hk).le
+  have hquad := DifferentialGeometry.Geometry.Metric.Convergence.metricQuadFormDiff_le_metricDerivNorm (G k) (g.restrictOpen U)
     (g.restrictOpen U) xu v
   have hbound : |(G k).inner xu v v - g.inner x v v| ≤ eps * g.inner x v v := by
     have hv : 0 ≤ g.inner x v v := _root_.DifferentialGeometry.metric_inner_self_nonneg g x v
@@ -108,7 +108,7 @@ theorem exists_uniform_local_distance_convergence_and_inverse_capture
     (h : ∀ k, SmoothRiemannianMetric I (N k))
     (F : ∀ k, PartialDiffeomorph I I M (N k) ∞)
     (G : ℕ → SmoothRiemannianMetric I U)
-    (hG : MetricCInfConvergenceOnCompacts G (g.restrictOpen U) (g.restrictOpen U))
+    (hG : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G (g.restrictOpen U) (g.restrictOpen U))
     (hsource : ∀ᶠ k in atTop, (U : Set M) ⊆ (F k).source)
     (hmetric : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace I x),
       (G k).inner x v w = (h k).inner (F k x)
@@ -131,7 +131,7 @@ theorem exists_uniform_local_distance_convergence_and_inverse_capture
   have hKR : K ⊆ riemannianClosedBallOf g q R :=
     riemannianClosedBallOf_mono g q (by linarith)
   have hKcompact : IsCompact K := hRcompact.of_isClosed_subset
-    (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist g q) continuous_const) hKR
+    (isClosed_le (Comparison.Distance.continuous_riemannianEDist g q) continuous_const) hKR
   have hRU : riemannianClosedBallOf g q R ⊆ U := hRV.trans hVU
   have hrestricted : ∀ x y : V, (x : M) ∈ K → (y : M) ∈ K →
       riemannianEDistOf (g.restrictOpen V) x y = riemannianEDistOf g x y := by
@@ -180,7 +180,7 @@ theorem exists_uniform_local_distance_convergence_and_inverse_capture
       nlinarith [mul_le_mul_of_nonneg_right hplus2 hR.le,
         mul_le_mul_of_nonneg_right hminus2 hR.le]
     intro a ha b hb
-    obtain ⟨hlow, hupp⟩ := crossModel_toReal_transfer g (h k) (F k) q hR hdelta.le
+    obtain ⟨hlow, hupp⟩ := Geometry.Comparison.crossModel_toReal_transfer g (h k) (F k) q hR hdelta.le
       (by linarith) (by positivity : 0 ≤ R / 16) hRcompact (hRU.trans hsrc) hk hroom a ha b hb
     have hdist : riemannianEDistOf g a b ≤ ENNReal.ofReal (R / 8) := by
       calc
@@ -207,7 +207,7 @@ theorem exists_uniform_local_distance_convergence_and_inverse_capture
       hRcompact hRU (by norm_num : (0 : ℝ) < 1 / 2)
     filter_upwards [hquad, hsource] with k hk hsrc
     have hKsource : K ⊆ (F k).source := (hKR.trans hRU).trans hsrc
-    have hcapture := _root_.DifferentialGeometry.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower g (h k) (F k) q
+    have hcapture := _root_.DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower g (h k) (F k) q
       (R := R / 16) (L := 2) (r := R / 64) (by positivity) (by norm_num)
       (by linarith) hKcompact hKsource (by
         intro x hx v
@@ -225,4 +225,4 @@ theorem exists_uniform_local_distance_convergence_and_inverse_capture
       exact (F k).left_inv hxsource
     exact ⟨hytarget, hinverse ▸ hx, (F k).right_inv hytarget⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.NetTransfer
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Order.Floor.Ring
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.Order.Floor.Ring
+public import DifferentialGeometry.Geometry.Metric.Approximation.NetTransfer
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+
+public section
 
 open Filter Set
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 variable {X : ℕ → Type u} {Y : Type v}
@@ -28,7 +32,7 @@ theorem PointedGHConverges.exists_internal_finset_net
   obtain ⟨f⟩ := hi
   obtain ⟨F, hFcard, hFin, hFnet⟩ := hFi
   obtain ⟨T, hTcard, hTin, hTnet⟩ :=
-    f.exists_internal_finset_net hR hδ hεquarter hεδ F hFin hFnet
+    f.exists_internal_finset_net hεquarter hεδ F hFin hFnet
   refine ⟨T, ?_, hTin, hTnet⟩
   exact (show (T.card : ℝ) ≤ F.card by exact_mod_cast hTcard).trans hFcard
 
@@ -86,4 +90,4 @@ theorem PointedGHConverges.exists_internal_finset_net_of_ceil_covering
   exact (show (F.card : ℝ) ≤ ((1 + Nat.ceil (B / (δ / 4))) ^ n : ℕ) by
     exact_mod_cast hcard).trans (ceil_covering_bound hB hδ hδone n)
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

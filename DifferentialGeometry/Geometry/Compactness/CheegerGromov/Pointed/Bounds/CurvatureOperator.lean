@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureDerivative
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Tower
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Tower
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasCurvDerivBound
+
 
 universe u uE uH
 
@@ -21,7 +24,7 @@ variable {E : Type uE} [eAdd : NormedAddCommGroup E] [nE : NormedSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [boundarylessI : I.Boundaryless]
 
-namespace HasCurvDerivBound
+
 
 private theorem sqrt_le_of_sq_le_mul {q A : Real}
     (hq : 0 <= q) (hA : 0 <= A) (h : q ^ 2 <= A * q) :
@@ -30,18 +33,6 @@ private theorem sqrt_le_of_sq_le_mul {q A : Real}
   · rw [← hq0]
     exact hA
   · exact le_of_mul_le_mul_right (by simpa only [pow_two] using h) hqpos
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit fdE in
-private theorem inner_self_nonneg
-    {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M)
-    (x : M) (v : TangentSpace I x) :
-    0 <= g.inner x v v := by
-  rcases eq_or_ne v 0 with hv | hv
-  · rw [hv]
-    simp
-  · exact le_of_lt (g.pos x v hv)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [CompleteSpace E] in
@@ -54,7 +45,7 @@ theorem curv_op_n_le
     letI : SigmaCompactSpace P.M := P.sigmaCompact
     letI : T2Space P.M := P.t2
     ∀ (x : P.M) (v : Fin (k + 3) -> TangentSpace I x),
-      let R := curvOpN (I := I) P.metric k x v
+      let R := CurvatureOperator.Derivatives.curvOpN (I := I) P.metric k x v
       Real.sqrt (P.metric.inner x R R) <=
         C * ∏ a : Fin (k + 3),
           Real.sqrt (P.metric.inner x (v a) (v a)) := by
@@ -64,21 +55,21 @@ theorem curv_op_n_le
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let : T2Space P.M := P.t2
   intro x v
-  let R := curvOpN (I := I) P.metric k x v
+  let R := CurvatureOperator.Derivatives.curvOpN (I := I) P.metric k x v
   let q := Real.sqrt (P.metric.inner x R R)
   let A :=
     C * ∏ a : Fin (k + 3),
       Real.sqrt (P.metric.inner x (v a) (v a))
   have hC : 0 <= C := by
     exact (Real.sqrt_nonneg
-      (curvDerivNormSq (I := I) (M := P.M) k P.metric x)).trans (hP x)
+      (CurvatureOperator.Derivatives.curvDerivNormSq (I := I) (M := P.M) k P.metric x)).trans (hP x)
   have hA : 0 <= A := by
     dsimp only [A]
     exact mul_nonneg hC (Finset.prod_nonneg fun _ _ => Real.sqrt_nonneg _)
   have hRR : 0 <= P.metric.inner x R R :=
-    inner_self_nonneg (I := I) P.metric x R
+    HasCurvDerivBound.inner_self_nonneg (I := I) P.metric x R
   have hbound := apply_le (I := I) P hP x (Fin.snoc v R)
-  rw [← curvOpN_inner (I := I) P.metric k x v R] at hbound
+  rw [← CurvatureOperator.Derivatives.curvOpN_inner (I := I) P.metric k x v R] at hbound
   have hprod :
       (∏ a : Fin (k + 4),
           Real.sqrt (P.metric.inner x
@@ -106,7 +97,7 @@ theorem curvature_along_le
     ∀ (γ : Real -> P.M)
       (X Y Z : ∀ s, TangentSpace I (γ s)) (t : Real),
       let R :=
-        Geometry.Riemannian.Variation.curvAlong (I := I)
+        Comparison.Variation.Covariant.TwoParameterFields.curvAlong (I := I)
           P.metric γ X Y Z t
       Real.sqrt (P.metric.inner (γ t) R R) <=
         C * Real.sqrt (P.metric.inner (γ t) (X t) (X t)) *
@@ -118,7 +109,7 @@ theorem curvature_along_le
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let : T2Space P.M := P.t2
   intro γ X Y Z t
-  simpa only [Geometry.Riemannian.Variation.curvAlong] using
+  simpa only [Comparison.Variation.Covariant.TwoParameterFields.curvAlong] using
     (HasCurvDerivBound.riemann_op_le (I := I) P hP
       (γ t) (X t) (Y t) (Z t))
 
@@ -147,7 +138,7 @@ theorem curvature_derivative_along_le
           (TotalSpace.mk' E (E := (TangentSpace I : P.M -> Type _))
             (γ s) (Z s) : TangentBundle I P.M)) ->
       let R :=
-        Geometry.Riemannian.Variation.curvDerivAlong (I := I)
+        Comparison.Variation.Covariant.TwoParameterFields.curvDerivAlong (I := I)
           P.metric γ X Y Z t
       let D :=
         (mfderiv 𝓘(Real, Real) I γ t : Real →L[Real] TangentSpace I (γ t))
@@ -163,7 +154,7 @@ theorem curvature_derivative_along_le
   let : SigmaCompactSpace P.M := P.sigmaCompact
   let : T2Space P.M := P.t2
   intro γ X Y Z t hγ hX hY hZ
-  rw [Geometry.Riemannian.Variation.curvDeriv_eq_nabla
+  rw [Comparison.Variation.Covariant.curvDeriv_eq_nabla
     (I := I) P.metric γ X Y Z t hγ hX hY hZ]
   exact HasCurvDerivBound.nabla_riemann_op_le (I := I) P hP
     (γ t)
@@ -171,7 +162,7 @@ theorem curvature_derivative_along_le
       Real →L[Real] TangentSpace I (γ t)) (1 : Real))
     (X t) (Y t) (Z t)
 
-end HasCurvDerivBound
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasCurvDerivBound

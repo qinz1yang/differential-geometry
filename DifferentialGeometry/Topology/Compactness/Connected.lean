@@ -1,6 +1,11 @@
-import Mathlib.Topology.Compactness.Paracompact
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Connected.Basic
+module
+
+public import Mathlib.Topology.Compactness.Paracompact
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Connected.Basic
+public import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+
+public section
 
 section
 
@@ -8,16 +13,22 @@ open Set
 
 namespace DifferentialGeometry.Topology
 
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [SigmaCompactSpace M]
+
+instance sigmaCompactSpace_connectedComponentOpen (p : M) :
+    SigmaCompactSpace (connectedComponentOpen (I := I) p) :=
+  (isClosed_connectedComponent (x := p)).sigmaCompactSpace
+
 theorem sigmaCompactSpace_of_preconnected (X : Type*) [TopologicalSpace X]
     [WeaklyLocallyCompactSpace X] [ParacompactSpace X]
     [PreconnectedSpace X] : SigmaCompactSpace X := by
   classical
   cases isEmpty_or_nonempty X with
   | inl h =>
-      let _ := h
       exact inferInstance
   | inr h =>
-      let _ := h
       choose K hKc hKn using fun x : X => exists_compact_mem_nhds x
       obtain ⟨V, hVo, hVcov, hVfin, hVK⟩ := precise_refinement
         (fun x => interior (K x)) (fun _ => isOpen_interior)

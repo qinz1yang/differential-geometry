@@ -1,22 +1,17 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+module
 
-/-!
-# A raw graph presentation of the standard three-sphere
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
-The standard three-sphere is the union of the two solid tori `‖z₁‖ ≤ ‖z₂‖` and `‖z₂‖ ≤ ‖z₁‖`
-glued along the Clifford torus by the map exchanging the two circle factors. Each solid torus is
-the trivial circle bundle over the closed disc. This gives a raw graph presentation of the
-standard three-sphere with two pieces, one pairing torus and no external tori.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open Set Metric
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 def sumInlRangeDiffeomorph {E H M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -137,7 +132,7 @@ theorem solidTorus_interior_eq_image :
     congrFun (solidTorusDiscCircle.{u}.toHomeomorph.image_symm) _]
   ext a
   change cliffordHeight a.val < 0 ↔ ‖(discOfSolidTorus a).down.val‖ ^ 2 < 1 ∧ True
-  rw [discOfSolidTorus_val, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, sqrt_two_sq,
+  rw [discOfSolidTorus_val, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2),
     norm_sphereFirst_sq_eq, and_true]
   constructor <;> intro h <;> linarith
 
@@ -210,15 +205,15 @@ abbrev cliffordComponents : cliffordCutCarrier.{u}.Components where
 
 def cliffordPieceTrivialization : (i : Fin 2) →
     (cliffordPieces.{u} i) ≃ₘ⟮cliffordCutCarrier.{u}.model,
-      (SurfaceModel.model unitDiscSurface.{u}.kind).prod (𝓡 1)⟯ unitDiscSurface.{u}.Carrier × Circle
+      (Geometrization.GraphPresentation.SurfaceModel.model unitDiscSurface.{u}.kind).prod (𝓡 1)⟯ unitDiscSurface.{u}.Carrier × Circle
   | ⟨0, _⟩ => (sumInlRangeDiffeomorph (I := 𝓡∂ 3)).trans solidTorusDiscCircle
   | ⟨1, _⟩ => (sumInrRangeDiffeomorph (I := 𝓡∂ 3)).trans solidTorusDiscCircle
 
 def cliffordFibration (i : Fin cliffordComponents.{u}.count) :
-    CircleFibration cliffordCutCarrier.{u} (cliffordComponents.{u}.piece i) :=
-  CircleFibration.ofProductDiffeomorph unitDiscSurface (cliffordPieceTrivialization i)
+    Geometrization.GraphPresentation.CircleFibration cliffordCutCarrier.{u} (cliffordComponents.{u}.piece i) :=
+  Geometrization.GraphPresentation.CircleFibration.ofProductDiffeomorph unitDiscSurface (cliffordPieceTrivialization i)
 
-abbrev cliffordPairing : TorusPairing cliffordCutCarrier.{u} where
+abbrev cliffordPairing : Geometrization.GraphPresentation.TorusPairing cliffordCutCarrier.{u} where
   count := 1
   gluing := cliffordGluing
   leftParam _ := cliffordLeftParam
@@ -232,15 +227,6 @@ abbrev cliffordPairing : TorusPairing cliffordCutCarrier.{u} where
   left_zero _ _ := rfl
   right_zero _ _ := rfl
   reversing _ := cliffordReversing
-
-def emptyBoundaryTori (C : CompactCarrier.{u}) : BoundaryTori C 0 where
-  collar i := i.elim0
-  source_eq i := i.elim0
-  boundary_zero i := i.elim0
-  disjoint i := i.elim0
-
-theorem emptyBoundaryTori_image (C : CompactCarrier.{u}) : (emptyBoundaryTori C).image = ∅ := by
-  simp [BoundaryTori.image]
 
 theorem cliffordPairing_blocks :
     (⋃ i, cliffordPairing.{u}.gluing.block i) =
@@ -369,22 +355,22 @@ theorem cliffordReconstruction_quotientMap (x : CliffordCut.{u}) :
     cliffordReconstruction (cliffordPairing.{u}.quotientMap x) = cliffordFold x := rfl
 
 def standardThreeSphereLiftRawGraphPresentation :
-    RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}) where
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier standardThreeSphereLift.{u}) where
   cutCarrier := cliffordCutCarrier
   components := cliffordComponents
   fibration := cliffordFibration
   pairing := cliffordPairing
   externalCount := 0
-  external := emptyBoundaryTori _
-  cutExternal := emptyBoundaryTori _
+  external := Geometrization.GraphPresentation.BoundaryTori.empty _
+  cutExternal := Geometrization.GraphPresentation.BoundaryTori.empty _
   external_exhausted := by
-    rw [emptyBoundaryTori_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     exact ModelWithCorners.Boundaryless.boundary_eq_empty
   cut_boundary_exhausted := by
-    rw [emptyBoundaryTori_image, union_empty, cliffordPairing_blocks]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image, union_empty, cliffordPairing_blocks]
     exact cliffordCut_boundary
   external_disjoint := by
-    rw [emptyBoundaryTori_image]
+    rw [Geometrization.GraphPresentation.BoundaryTori.empty_image]
     exact disjoint_empty _
   reconstruction := cliffordReconstruction
   quotient_smooth := contMDiff_cliffordFold
@@ -399,13 +385,13 @@ def standardThreeSphereLiftRawGraphPresentation :
   seam_zero _ t := (cliffordTorusPoint_val t).symm
   seam_positive _ t s hs hs1 := by
     change cliffordSeamMap (t, s) =
-      sphereSwap (cliffordSeamMap (((cliffordMatching t), -(halfPoint s hs).val 0)))
-    rw [halfPoint_val_zero, cliffordMatching_apply]
+      sphereSwap (cliffordSeamMap (((cliffordMatching t), -(halfSpacePoint s hs).val 0)))
+    rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero, cliffordMatching_apply]
     exact (sphereSwap_cliffordSeamMap_swap t (by linarith) hs1.le).symm
   seam_negative _ t s hs hs1 := by
     change cliffordSeamMap (t, s) =
-      cliffordSeamMap (t, -(halfPoint (-s) (neg_nonneg.mpr hs)).val 0)
-    rw [halfPoint_val_zero, neg_neg]
+      cliffordSeamMap (t, -(halfSpacePoint (-s) (neg_nonneg.mpr hs)).val 0)
+    rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero, neg_neg]
   seam_interior _ _ _ := BoundarylessManifold.isInteriorPoint
   seam_disjoint i j h := (h (Subsingleton.elim i j)).elim
   marked_collar i := i.elim0
@@ -421,4 +407,4 @@ def standardThreeSphereLiftRawGraphPresentation :
   externalPiece i := i.elim0
   external_owned i := i.elim0
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

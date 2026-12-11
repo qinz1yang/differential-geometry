@@ -1,55 +1,58 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.PrescribedRadii
-import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PointedBallImage
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chain
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PointedBallImage
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.PrescribedRadii
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chain
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  CheegerGromov.Pointed.PointedRiemannianManifold.charted CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2 CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_subsequence_metric_approximation_maps_on_radii
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k, ConnectedSpace (X.obj k).M)
     (r R ε : ℕ → ℝ) (p : ℕ → ℕ)
     (hr : ∀ n, 0 ≤ r n) (hrR : ∀ n, r n < R n)
     (hε : ∀ n, 0 < ε n) (hε1 : ∀ n, ε n < 1)
     (hjets : ∀ n p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ k in atTop, HasLocalCurvDerivBound (I := I)
+      ∀ᶠ k in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (I := I)
         (X.obj k) (X.obj k).basepoint (R n) p C)
     (hinj : ∀ n, ∃ η : ℝ, 0 < η ∧
       ∀ᶠ k in atTop, ∀ x : (X.obj k).M,
         riemannianEDistOf (I := I) (X.obj k).metric (X.obj k).basepoint x ≤
-          ENNReal.ofReal (r n) → HasInjRadiusAt (I := I) (X.obj k) x η) :
+          ENNReal.ofReal (r n) → CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (X.obj k) x η) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧
       ∃ Ψ : ∀ n, PartialDiffeomorph I I (X.obj (σ n)).M (X.obj (σ (n + 1))).M ∞,
         ∀ n, Ψ n (X.obj (σ n)).basepoint = (X.obj (σ (n + 1))).basepoint ∧
-          Nonempty (PartialDiffeomorphMetricApproximation
+          Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation
             (riemannianClosedBallOf (X.obj (σ n)).metric (X.obj (σ n)).basepoint (r n))
             (ε n) (p n) (Ψ n) (X.obj (σ n)).metric (X.obj (σ (n + 1))).metric) := by
   classical
   obtain ⟨phi, hphi, hpair⟩ :=
-    exists_subsequence_pairwise_metric_approximation_on_radii X hcomplete hconn r R hr hrR
+    PairwiseApproximation.exists_subsequence_pairwise_metric_approximation_on_radii X hcomplete hconn r R hr hrR
       hjets hinj
   choose N hN using fun n => hpair n (ε n) (hε n) (hε1 n) (p n)
-  obtain ⟨tau, htau, hNtau⟩ := exists_strictMono_ge N
+  obtain ⟨tau, htau, hNtau⟩ := Analysis.Calculus.Compactness.exists_strictMono_ge N
   have hmaps : ∀ n, ∃ Ψ : PartialDiffeomorph I I (X.obj (phi (tau n))).M
       (X.obj (phi (tau (n + 1)))).M ∞,
       Ψ (X.obj (phi (tau n))).basepoint = (X.obj (phi (tau (n + 1)))).basepoint ∧
-        Nonempty (PartialDiffeomorphMetricApproximation
+        Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation
           (riemannianClosedBallOf (X.obj (phi (tau n))).metric
             (X.obj (phi (tau n))).basepoint (r n))
           (ε n) (p n) Ψ (X.obj (phi (tau n))).metric
@@ -83,23 +86,23 @@ private theorem exists_radius_error {r R ε : ℝ} (hr : 0 < r) (hrR : r < R)
   nlinarith
 
 theorem exists_subsequence_metric_approximation_chain_on_radii
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k, ConnectedSpace (X.obj k).M)
     (s r R ε : ℕ → ℝ) (hs : ∀ n, 0 < s n) (hmono : StrictMono s)
     (hsr : ∀ n, s n < r n) (hrR : ∀ n, r n < R n) (hε : ∀ n, 0 < ε n)
     (hjets : ∀ n p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ k in atTop, HasLocalCurvDerivBound (I := I)
+      ∀ᶠ k in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (I := I)
         (X.obj k) (X.obj k).basepoint (R n) p C)
     (hinj : ∀ n, ∃ η : ℝ, 0 < η ∧
       ∀ᶠ k in atTop, ∀ x : (X.obj k).M,
         riemannianEDistOf (I := I) (X.obj k).metric (X.obj k).basepoint x ≤
-          ENNReal.ofReal (r n) → HasInjRadiusAt (I := I) (X.obj k) x η) :
+          ENNReal.ofReal (r n) → CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (X.obj k) x η) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ δ : ℕ → ℝ,
       (∀ n, 0 < δ n ∧ δ n ≤ ε n ∧ δ n ≤ (1 / 2 : ℝ) ^ (n + 1)) ∧
       ∃ Ψ : ∀ n, PartialDiffeomorph I I (X.obj (σ n)).M (X.obj (σ (n + 1))).M ∞,
         (∀ n, Ψ n (X.obj (σ n)).basepoint = (X.obj (σ (n + 1))).basepoint) ∧
-        (∀ n, Nonempty (PartialDiffeomorphMetricApproximation
+        (∀ n, Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation
           (riemannianClosedBallOf (X.obj (σ n)).metric (X.obj (σ n)).basepoint (r n))
           (δ n) n (Ψ n) (X.obj (σ n)).metric (X.obj (σ (n + 1))).metric)) ∧
         (∀ n, Set.MapsTo (Ψ n)
@@ -107,7 +110,7 @@ theorem exists_subsequence_metric_approximation_chain_on_radii
           (riemannianBallOf (X.obj (σ (n + 1))).metric
             (X.obj (σ (n + 1))).basepoint (s (n + 1)))) ∧
         ∀ j k, riemannianClosedBallOf (X.obj (σ j)).metric
-            (X.obj (σ j)).basepoint (s j) ⊆ (chainComp Ψ j k).source := by
+            (X.obj (σ j)).basepoint (s j) ⊆ (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ j k).source := by
   classical
   let m : ℕ → ℝ := fun n => min (r n) ((s n + s (n + 1)) / 2)
   have hsm : ∀ n, s n < m n := by
@@ -148,6 +151,6 @@ theorem exists_subsequence_metric_approximation_chain_on_radii
       (riemannianClosedBallOf_mono _ _ (hsr n).le hx)
   exact ⟨σ, hσ, δ, fun n => ⟨hδpos n, hδe n, hδpow n⟩,
     Ψ, fun n => (hΨ n).1, fun n => (hΨ n).2, himage,
-    subset_chainComp_source Ψ K hsource hmaps⟩
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.subset_chainComp_source Ψ K hsource hmaps⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence

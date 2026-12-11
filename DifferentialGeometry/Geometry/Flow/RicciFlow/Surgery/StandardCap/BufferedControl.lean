@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Metric
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.TensorNorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.TensorNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 set_option autoImplicit false
 
@@ -12,16 +16,17 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.StandardCap
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 
 universe u
 
 structure StandardCapModel where
-  solution : SmoothRiemannianMetric ThreeModel ThreeSpace
-  initial : solution = standardCapMetric
-  tip : ThreeSpace
+  solution : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+  initial : solution = DifferentialGeometry.Geometry.Neck.standardCapMetric
+  tip : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
 
 structure CapClass where
   horizon : ℝ
@@ -59,9 +64,9 @@ structure OldData where
   energyBound : ℝ
   olderLength_le_energy : olderLength ≤ energyBound
 
-structure PreparedCapSeed (H : ObservedHistory.{u}) (L : ℝ) (N : ℕ) (ζ : ℝ) where
-  chart : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace (H.stage 0).Carrier ∞
-  ball_subset_source : Metric.ball (0 : ThreeSpace) L ⊆ chart.source
+structure PreparedCapSeed (H : EventData.ObservedHistory.{u}) (L : ℝ) (N : ℕ) (ζ : ℝ) where
+  chart : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (H.stage 0).Carrier ∞
+  ball_subset_source : Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) L ⊆ chart.source
   scale : ℝ
   scale_pos : 0 < scale
   order : ℕ
@@ -69,47 +74,47 @@ structure PreparedCapSeed (H : ObservedHistory.{u}) (L : ℝ) (N : ℕ) (ζ : �
   accuracy_pos : 0 < ζ
 
 structure BackwardRealization {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (metric : ℝ → SmoothRiemannianMetric ThreeModel M) (t s : ℝ) where
-  chart : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace M ∞
-  zero_mem_source : (0 : ThreeSpace) ∈ chart.source
-  ball_subset_source : Metric.ball (0 : ThreeSpace) (4 * s) ⊆ chart.source
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    (metric : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (t s : ℝ) where
+  chart : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M ∞
+  zero_mem_source : (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ∈ chart.source
+  ball_subset_source : Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (4 * s) ⊆ chart.source
   curvature_bound : ∀ u ∈ Icc (t - 4 * s ^ 2) t,
-    ∀ x ∈ Metric.ball (0 : ThreeSpace) (4 * s),
+    ∀ x ∈ Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (4 * s),
       curvatureNormSq (metric u) (chart x)
-        (DifferentialGeometry.Geometry.Curvature.metricRm04At (I := ThreeModel)
+        (DifferentialGeometry.Geometry.Curvature.metricRm04At (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
           (M := M) (metric u) (chart x)) ≤ (s ^ 2)⁻¹
 
 inductive TrackedFace where
   | incoming
   | observed
 
-structure TrackedChart (P : OrientedThreeStage.{u}) (G : ℝ → P.Metric)
-    (J : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace P.Carrier ∞) (q L K : ℝ) where
+structure TrackedChart (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (G : ℝ → P.Metric)
+    (J : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace P.Carrier ∞) (q L K : ℝ) where
   time : ℝ
   time_nonneg : 0 ≤ time
   time_le : time ≤ q
   face : TrackedFace
-  flow : ℝ → ThreeSpace → P.Carrier
-  flow_zero : Set.EqOn (flow 0) ⇑J (Metric.ball (0 : ThreeSpace) L)
+  flow : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace → P.Carrier
+  flow_zero : Set.EqOn (flow 0) ⇑J (Metric.ball (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) L)
   flow_injective : ∀ s ∈ Icc (0 : ℝ) time, Function.Injective (flow s)
-  domain : Set ThreeSpace
+  domain : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
   domain_open : IsOpen domain
-  wide : ∀ x : ThreeSpace, ‖x‖ ≤ L → x ∈ domain
-  normalizedMetric : ℝ → SmoothRiemannianMetric ThreeModel ThreeSpace
+  wide : ∀ x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, ‖x‖ ≤ L → x ∈ domain
+  normalizedMetric : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
   normalized_metric_eq : ∀ s ∈ Icc (0 : ℝ) time,
-    ∀ (x : ThreeSpace) (V W : TangentSpace ThreeModel x),
+    ∀ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
       (normalizedMetric s).inner x V W = (q - s)⁻¹ *
         (G (q - s)).inner (flow s x)
-          (mfderiv ThreeModel ThreeModel (flow s) x V)
-          (mfderiv ThreeModel ThreeModel (flow s) x W)
-  curvature_bound : ∀ s ∈ Icc (0 : ℝ) time, ∀ x : ThreeSpace, ‖x‖ ≤ L →
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (flow s) x V)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (flow s) x W)
+  curvature_bound : ∀ s ∈ Icc (0 : ℝ) time, ∀ x : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace, ‖x‖ ≤ L →
     curvatureNormSq (normalizedMetric s) x
-      (DifferentialGeometry.Geometry.Curvature.metricRm04At (I := ThreeModel)
-        (M := ThreeSpace) (normalizedMetric s) x) ≤ K ^ 2
+      (DifferentialGeometry.Geometry.Curvature.metricRm04At (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+        (M := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (normalizedMetric s) x) ≤ K ^ 2
 
 structure AdmissibleDatum (c : CapClass) where
-  history : ObservedHistory.{u}
+  history : EventData.ObservedHistory.{u}
   eventCount_pos : 0 < history.eventCount
   horizon_le : history.horizon ≤ c.horizon
   ambientMetric : ℝ → (history.stage 0).Metric
@@ -121,7 +126,7 @@ structure AdmissibleDatum (c : CapClass) where
 def ProtectedSurvives {c : CapClass} (D : AdmissibleDatum.{u} c) (a : ℝ)
     (i : Fin D.history.eventCount) : Prop :=
   Nonempty (BackwardRealization
-    (fun u => (D.history.event i).incoming.flow.base.metric u) (D.history.time i.succ) (a / 4))
+    (fun u => (D.history.event i).incoming.flow.metric u) (D.history.time i.succ) (a / 4))
 
 def IsLossEvent {c : CapClass} (D : AdmissibleDatum.{u} c) (a : ℝ)
     (i : Fin D.history.eventCount) : Prop :=
@@ -159,17 +164,17 @@ structure CapEscapeModel where
   radius_pos : 0 < radius
   tolerance : ℝ
   tolerance_pos : 0 < tolerance
-  action : ℝ → (ℝ → ThreeSpace) → ℝ≥0∞
+  action : ℝ → (ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) → ℝ≥0∞
 
 def isCapEscapeCostBarrier (C : CapEscapeModel) : Prop :=
   ∀ H : ℝ, 0 < H →
     ∃ A : ℝ, A < C.radius ∧ ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧
       ∀ v : ℝ, 0 < v → v ≤ θ →
-      ∀ ξ : ℝ → ThreeSpace,
-        (∀ u ∈ Icc 0 v, dist (ξ u) (0 : ThreeSpace) ≤ C.radius) →
+      ∀ ξ : ℝ → DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace,
+        (∀ u ∈ Icc 0 v, dist (ξ u) (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) ≤ C.radius) →
         ENNReal.ofReal H < C.action v ξ
 
-structure CapEscapeTransfer (H : ObservedHistory.{u}) where
+structure CapEscapeTransfer where
   insertionTime : ℝ
   duration : ℝ
   duration_pos : 0 < duration
@@ -182,14 +187,14 @@ def isOldTubeInput (d : OldData) : Prop :=
   ∀ ρ : ℝ, 0 < ρ →
     ∃ s : ℝ, 0 < s ∧ s ≤ min (d.epsilon / 2) (Real.sqrt (d.energyBound / 24)) ∧
       ∃ dOld : ℝ, 0 < dOld ∧
-        ∀ (H : ObservedHistory.{u}) (P : CutoffParameters) (i : Fin H.eventCount) (t : ℝ)
+        ∀ (H : EventData.ObservedHistory.{u}) (P : Surgery.Topology.CutoffParameters) (i : Fin H.eventCount) (t : ℝ)
           (x : (H.stage i.castSucc).Carrier),
           P.delta t ≤ dOld →
           H.time i.castSucc + (H.time i.succ - H.time i.castSucc) / 3 ≤ t →
           t ≤ H.time i.castSucc + 2 * (H.time i.succ - H.time i.castSucc) / 3 →
-          metricScalarAt ((H.event i).incoming.flow.base.metric t) x ≤ ρ →
+          metricScalarAt ((H.event i).incoming.flow.metric t) x ≤ ρ →
           Nonempty (BackwardRealization
-            (fun u => (H.event i).incoming.flow.base.metric u) t s)
+            (fun u => (H.event i).incoming.flow.metric u) t s)
 
 theorem nonempty_oldData : Nonempty OldData :=
   ⟨{ horizon := 1, horizon_pos := one_pos
@@ -244,13 +249,13 @@ def isOldTubeInputWithoutCutoff (d : OldData) : Prop :=
   ∀ ρ : ℝ, 0 < ρ →
     ∃ s : ℝ, 0 < s ∧ s ≤ min (d.epsilon / 2) (Real.sqrt (d.energyBound / 24)) ∧
       ∃ dOld : ℝ, 0 < dOld ∧
-        ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount) (t : ℝ)
+        ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount) (t : ℝ)
           (x : (H.stage i.castSucc).Carrier),
           H.time i.castSucc + (H.time i.succ - H.time i.castSucc) / 3 ≤ t →
           t ≤ H.time i.castSucc + 2 * (H.time i.succ - H.time i.castSucc) / 3 →
-          metricScalarAt ((H.event i).incoming.flow.base.metric t) x ≤ ρ →
+          metricScalarAt ((H.event i).incoming.flow.metric t) x ≤ ρ →
           Nonempty (BackwardRealization
-            (fun u => (H.event i).incoming.flow.base.metric u) t s)
+            (fun u => (H.event i).incoming.flow.metric u) t s)
 
 theorem isOldTubeInput_of_withoutCutoff {d : OldData}
     (h : isOldTubeInputWithoutCutoff.{u} d) : isOldTubeInput.{u} d := by
@@ -259,7 +264,7 @@ theorem isOldTubeInput_of_withoutCutoff {d : OldData}
   exact ⟨s, hs, hsle, dOld, hdOld, fun H _ i t x _ hmid1 hmid2 hscal =>
     hrest H i t x hmid1 hmid2 hscal⟩
 
-theorem isOldTubeInput_of_isEmpty {d : OldData} (h : IsEmpty CutoffParameters) :
+theorem isOldTubeInput_of_isEmpty {d : OldData} (h : IsEmpty Surgery.Topology.CutoffParameters) :
     isOldTubeInput.{u} d := by
   have hrad : 0 < min (d.epsilon / 2) (Real.sqrt (d.energyBound / 24)) :=
     lt_min (by linarith [d.epsilon_pos])
@@ -271,7 +276,7 @@ theorem isOldTubeInput_of_isEmpty {d : OldData} (h : IsEmpty CutoffParameters) :
   intro H P i t x _ _ _ _
   exact (h.false P).elim
 
-theorem exists_isOldTubeInput_of_isEmpty (h : IsEmpty CutoffParameters) :
+theorem exists_isOldTubeInput_of_isEmpty (h : IsEmpty Surgery.Topology.CutoffParameters) :
     ∃ d : OldData, isOldTubeInput.{u} d :=
   ⟨{ horizon := 1
      horizon_pos := one_pos
@@ -292,4 +297,4 @@ theorem exists_isOldTubeInput_of_isEmpty (h : IsEmpty CutoffParameters) :
      energyBound := 1
      olderLength_le_energy := le_rfl }, isOldTubeInput_of_isEmpty h⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.StandardCap

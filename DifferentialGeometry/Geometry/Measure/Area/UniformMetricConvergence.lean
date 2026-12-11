@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Measure.Area.MetricContinuity
-import DifferentialGeometry.Geometry.Metric.UniformTensorConvergence
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.MetricContinuity
+public import DifferentialGeometry.Geometry.Metric.UniformTensorConvergence
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
+public section
 
 noncomputable section
 
 open Set Filter Function ContinuousMap Manifold DifferentialGeometry
-  DifferentialGeometry.CheegerGromovCompactness
+  DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold ENNReal NNReal
 
@@ -15,8 +18,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M] {n : ℕ}
-
-
 
 theorem tendsto_regularLeastArea_of_metricCPConv
     (G : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)

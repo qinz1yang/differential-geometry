@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
-import DifferentialGeometry.Geometry.Metric.LoopLengthBounds
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
+public import DifferentialGeometry.Geometry.Metric.LoopLengthBounds
 
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -19,8 +16,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [PreconnectedSpace M] [Nonempty M]
-
-
 
 theorem exists_short_loop_filling_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     ∃ σ K : ℝ≥0, 0 < σ ∧ 0 < K ∧ ∀ (γ : freeLoop M) (L : ℝ≥0),
@@ -58,8 +53,6 @@ theorem exists_short_loop_filling_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E)
             riemannianCurveLength g (fun t => γ (t : loopCircle)) 0 1 := by
           gcongr
     _ = _ := by ring
-
-
 
 theorem exists_short_loop_contractibility_radius (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     ∃ σ : ℝ≥0, 0 < σ ∧ ∀ (γ : freeLoop M) (L : ℝ≥0),

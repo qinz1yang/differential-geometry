@@ -1,6 +1,188 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceExpansion
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedTimeSpatialRegularity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientSource
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedTimeSpatialRegularity
+
+@[expose] public section
+
+section
+
+noncomputable section
+
+open Filter MeasureTheory
+open scoped BigOperators
+
+namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
+
+section
+
+variable {d : ℕ}
+local notation "E" => EuclideanSpace ℝ (Fin d)
+
+def gradientSourceCoefficient (ρ : ℝ × E → ℝ)
+    (A : Fin d → Fin d → ℝ × E → ℝ) (C : Fin d → ℝ × E → ℝ)
+    (C₀ : ℝ × E → ℝ) (k : Fin d) :
+    ((Fin d × Fin d) × Bool) ⊕ (Fin d × Bool) ⊕ (Bool × Bool) → ℝ × E → ℝ :=
+  Sum.elim
+    (fun s p => if s.2 then
+      fderiv ℝ (fun z => fderiv ℝ (fun y => A s.1.1 s.1.2 (p.1, y)) z
+        (EuclideanSpace.single k 1)) p.2 (EuclideanSpace.single s.1.2 1)
+      else fderiv ℝ (fun z => A s.1.1 s.1.2 (p.1, z)) p.2
+        (EuclideanSpace.single k 1))
+    (Sum.elim
+      (fun s p => if s.2 then C s.1 p
+        else fderiv ℝ (fun z => C s.1 (p.1, z)) p.2 (EuclideanSpace.single k 1))
+      (fun s p => if s.1 then
+        if s.2 then -fderiv ℝ ρ p (0, EuclideanSpace.single k 1) else C₀ p
+        else if s.2 then
+          -fderiv ℝ (fun y => fderiv ℝ ρ y (0, EuclideanSpace.single k 1)) p (1, 0)
+        else fderiv ℝ (fun z => C₀ (p.1, z)) p.2 (EuclideanSpace.single k 1)))
+
+def gradientSourceField {Q : Type*} (U : Q) (V : Fin d → Q)
+    (H : Fin d → Fin d → Q) (R : Q) (k : Fin d) :
+    ((Fin d × Fin d) × Bool) ⊕ (Fin d × Bool) ⊕ (Bool × Bool) → Q :=
+  Sum.elim
+    (fun s => if s.2 then V s.1.1 else H s.1.1 s.1.2)
+    (Sum.elim (fun s => if s.2 then H s.1 k else V s.1)
+      (fun s => if s.1 then if s.2 then R else V k else U))
+
+theorem gradientSourceField_map {Q Q' : Type*} (f : Q → Q')
+    (U : Q) (V : Fin d → Q) (H : Fin d → Fin d → Q) (R : Q) (k : Fin d)
+    (s : ((Fin d × Fin d) × Bool) ⊕ (Fin d × Bool) ⊕ (Bool × Bool)) :
+    f (gradientSourceField U V H R k s) =
+      gradientSourceField (f U) (fun i => f (V i)) (fun i j => f (H i j)) (f R) k s := by
+  rcases s with ⟨ij, b⟩ | (⟨i, b⟩ | ⟨a, b⟩)
+  · cases b <;> rfl
+  · cases b <;> rfl
+  · cases a <;> cases b <;> rfl
+
+theorem sum_gradientSourceCoefficient_mul_field
+    (ρ : ℝ × E → ℝ) (A : Fin d → Fin d → ℝ × E → ℝ)
+    (C : Fin d → ℝ × E → ℝ) (C₀ U R : ℝ × E → ℝ)
+    (V : Fin d → ℝ × E → ℝ) (H : Fin d → Fin d → ℝ × E → ℝ)
+    (k : Fin d) (p : ℝ × E) :
+    (∑ s, gradientSourceCoefficient ρ A C C₀ k s p *
+      gradientSourceField U V H R k s p) =
+      (∑ i, ∑ j,
+        (fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single k 1) * H i j p +
+          fderiv ℝ (fun z => fderiv ℝ (fun y => A i j (p.1, y)) z
+            (EuclideanSpace.single k 1)) p.2 (EuclideanSpace.single j 1) * V i p)) +
+        (∑ i, (fderiv ℝ (fun z => C i (p.1, z)) p.2 (EuclideanSpace.single k 1) * V i p +
+          C i p * H i k p)) +
+        (fderiv ℝ (fun z => C₀ (p.1, z)) p.2 (EuclideanSpace.single k 1) -
+          fderiv ℝ (fun y => fderiv ℝ ρ y (0, EuclideanSpace.single k 1)) p (1, 0)) * U p +
+        C₀ p * V k p - fderiv ℝ ρ p (0, EuclideanSpace.single k 1) * R p := by
+  simp only [Fintype.sum_sum_type, Fintype.sum_prod_type, Fintype.sum_bool,
+    gradientSourceCoefficient, gradientSourceField, Sum.elim_inl, Sum.elim_inr,
+    Bool.false_eq_true, ↓reduceIte]
+  have hm : (∑ i, ∑ j,
+      (fderiv ℝ (fun z => fderiv ℝ (fun y => A i j (p.1, y)) z
+          (EuclideanSpace.single k 1)) p.2 (EuclideanSpace.single j 1) * V i p +
+        fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single k 1) * H i j p)) =
+      ∑ i, ∑ j,
+        (fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single k 1) * H i j p +
+          fderiv ℝ (fun z => fderiv ℝ (fun y => A i j (p.1, y)) z
+            (EuclideanSpace.single k 1)) p.2 (EuclideanSpace.single j 1) * V i p) := by
+    simp only [add_comm]
+  rw [hm]
+  simp only [add_comm (C _ _ * H _ _ _)]
+  ring
+
+end
+
+open _root_.Bundle _root_.Manifold Set
+open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
+
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+
+variable {n : ℕ} [NeZero n]
+variable {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanHalfSpace n) M]
+  [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
+  [T2Space M] [CompactSpace M]
+
+local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
+local notation "EuN" => EuclideanSpace ℝ (Fin n)
+local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
+
+theorem IsWeakEvolutionSolution.weak_gradient_source_eq_finite_sum
+    {q : SmoothRiemannianMetric I_hs M}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
+    {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
+      (TangentSpace I_hs : M → Type _)⟯}
+    (hXcont : ContinuousOn
+      (fun p : ℝ × M ↦
+        (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
+          TangentBundle I_hs M))
+      (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
+    {a : ℝ → ℝ} (hacont : ContinuousOn a (Icc (0 : ℝ) T))
+    {Bx Bv : ℝ}
+    {hX : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
+      (G.metric t).inner x (X t x) (X t x) ≤ Bx}
+    {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
+      |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
+    {f₀ : Lp ℝ 2
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+    {u : timeL2 (H1ComplDirichlet q) T}
+    (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
+    (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
+    (hΩs : closure Ω ⊆ toEuclidean (E := EuclideanSpace ℝ (Fin n)) '' interior (extChartAt I_hs α).target)
+    (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
+      (fun t ht => hX t ⟨ht.1, ht.2.le⟩) htrace f₀ u)
+    (hXsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I_hs) ((I_hs).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) ∞
+      (fun p : ℝ × M => Bundle.TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2))
+      (D.regular ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin n)) (TangentSpace I_hs) α).baseSet))
+    {t₀ t₁ : ℝ} (ht₀ : 0 < t₀) (ht₁ : t₁ < T)
+    {Ω₀ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
+    (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω) :
+    let μ := (timeMeasure T).restrict (Icc t₀ t₁)
+    let ν := μ.prod (volume.restrict Ω₀)
+    let ρ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
+    let A := fun i j (p : ℝ × EuStd) =>
+      Elliptic.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
+    let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
+      (hΩs.trans (image_mono interior_subset)) (timeMeasure T) u
+    let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
+    let B := fun i (p : ℝ × EuStd) =>
+      DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeffOnE (I := I_hs) α (X p.1) i
+        ((toEuclidean (E := EuN)).symm p.2)
+    let τ := fun (p : ℝ × EuStd) => traceTimeDerivMetric (I := I_hs) G.metric p.1
+      ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2))
+    let C := fun i (p : ℝ × EuStd) => ρ p * B i p
+    let C₀ := fun (p : ℝ × EuStd) => ρ p * ((1 / 2 : ℝ) * τ p - a p.1)
+    ∀ (R : Lp ℝ 2 ν)
+      (H : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν)
+      (k : Fin (Module.finrank ℝ EuN)) (F : Lp ℝ 2 ν),
+      (∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+        tsupport φ ⊆ Ioo t₀ t₁ ×ˢ Ω₀ →
+        (∫ p, U p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, R p * φ p ∂ν) →
+      (∀ i j, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv j (fun z => H i j (t, z))
+        (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) Ω₀) →
+      (∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+        tsupport φ ⊆ Ioo t₀ t₁ ×ˢ Ω₀ →
+        (∫ p, ρ p * V k p * fderiv ℝ φ p (1, 0) ∂ν) =
+          (∑ i, ∑ j, ∫ p, A i j p * H k i p *
+            fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, F p * φ p ∂ν) →
+      F =ᵐ[ν] fun p => ∑ s,
+        gradientSourceCoefficient ρ A C C₀ k s p *
+          gradientSourceField (fun p => U p) (fun i p => V i p)
+            (fun i j p => H i j p) (fun p => R p) k s p := by
+  intro μ ν ρ A U V B τ C C₀ R H k F hR hH hF
+  have hf := hu.weak_gradient_source_eq hXcont hacont α hΩ hΩc hΩs
+    hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω R H k F hR hH hF
+  filter_upwards [hf] with p hp
+  rw [sum_gradientSourceCoefficient_mul_field]
+  exact hp
+
+end DifferentialGeometry.Analysis.Parabolic.Dirichlet
+
+end
 
 noncomputable section
 
@@ -9,12 +191,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 section
 
@@ -51,10 +231,10 @@ private theorem coefficient_regular_of_eq_sub_mul
   have hjet (N : ℕ) (v : Fin N → E) :
       MemLp (fun p : ℝ × E => iteratedFDeriv ℝ N (fun y => b (p.1, y)) p.2 v) ∞ ν := by
     have h := DifferentialGeometry.Analysis.memLp_iterated_spatial_fderiv_apply_of_eq_sub_smul
-      hS hW hJS hL hP ha heq (hJ.prod hΩc) (prod_mono Subset.rfl hΩW)
+      hS hW hJS hL hP ha heq (hJ.prod hΩc) (_root_.Set.prod_mono Subset.rfl hΩW)
       N (by exact_mod_cast (le_top : (N : ℕ∞) ≤ ⊤)) v (volume.prod volume)
     have h' := h.mono_measure (Measure.restrict_mono
-      (prod_mono (Subset.rfl (s := J)) (subset_closure (s := Ω))) le_rfl)
+      (_root_.Set.prod_mono (Subset.rfl (s := J)) (subset_closure (s := Ω))) le_rfl)
     simpa only [ν, Measure.prod_restrict] using h'
   refine ⟨?_, ?_, ?_⟩
   · simpa only [iteratedFDeriv_zero_apply] using hjet 0 (fun i => Fin.elim0 i)
@@ -209,16 +389,16 @@ private theorem exists_gradient_source_weak_partials
   have hex (k) := exists_lp_spatial_weak_partials_of_ae_eq_finite_sum hΩ
     (F k) (Y k) (DY k) (Co k) (fun s => (hCo k s).1)
       (fun s j => (hCo k s).2.1 j) (fun s => (hCo k s).2.2) (hYweak k) (hFformula k)
-  choose DF hDF hDFformula hDFnorm hWkp hNorm using hex
-  refine ⟨DF, hDF, ?_, hWkp, hNorm⟩
+  choose DF hDFdata using hex
+  refine ⟨DF, (fun k => (hDFdata k).1), ?_,
+    (fun k => (hDFdata k).2.2.2.1), (fun k => (hDFdata k).2.2.2.2)⟩
   · intro k j
-    filter_upwards [hDFformula k j, ae_all_iff.mpr (hYeq k),
+    filter_upwards [(hDFdata k).2.1 j, ae_all_iff.mpr (hYeq k),
       ae_all_iff.mpr (fun s => hDYeq k s j)] with p hp hy hdy
     rw [hp]
     apply Finset.sum_congr rfl
     intro s hs
     rw [hy s, hdy s]
-
 
 end
 
@@ -271,7 +451,7 @@ private theorem exists_local_spatial_weak_jet
       (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs (timeMeasure T) i u)
     filter_upwards [hH i j, Measure.ae_ae_of_ae_prod (hV₀ i), hVi] with t ht he hv
     change (fun z => V₀ i (t, z)) =ᵐ[volume.restrict Ω₀] (fun z => V i (t, z)) at he
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ j
+    exact hasWeakPartialDeriv_congr_ae j
       (he.trans (hv.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl)))).symm ht
   have hUweak (j) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv j
       (fun z => V₀ j (t, z)) (fun z => U₀ (t, z)) Ω₀ := by
@@ -281,7 +461,7 @@ private theorem exists_local_spatial_weak_jet
       Measure.ae_ae_of_ae_prod (hV₀ j)] with t ht hu hv
     change (fun z => U₀ (t, z)) =ᵐ[volume.restrict Ω₀] (fun z => U (t, z)) at hu
     change (fun z => V₀ j (t, z)) =ᵐ[volume.restrict Ω₀] (fun z => V j (t, z)) at hv
-    have he := hasWeakPartialDeriv_congr_ae hΩ₀ j hu.symm (ht.restrict hΩ₀ hsub)
+    have he := hasWeakPartialDeriv_congr_ae j hu.symm (ht.restrict hΩ₀ hsub)
     intro φ hφ hφc hφs
     rw [he φ hφ hφc hφs]
     congr 1
@@ -292,9 +472,9 @@ private theorem exists_local_spatial_weak_jet
 
 omit [T2Space M] [CompactSpace M] in
 private theorem local_gradient_source_coefficients_regular
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -310,11 +490,11 @@ private theorem local_gradient_source_coefficients_regular
     (hΩ₀Ω : closure Ω₀ ⊆ Ω) :
     let μ := (timeMeasure T).restrict (Icc t₀ t₁)
     let ν := μ.prod (volume.restrict Ω₀)
-    let ρ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
+    let ρ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
     let A := fun i j (p : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
     let B := fun i (p : ℝ × EuStd) =>
-      DifferentialGeometry.Integral.DivergenceTheorem.chartCoeffOnE (I := I_hs) α (X p.1) i
+      DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeffOnE (I := I_hs) α (X p.1) i
         ((toEuclidean (E := EuN)).symm p.2)
     let τ := fun (p : ℝ × EuStd) => traceTimeDerivMetric (I := I_hs) G.metric p.1
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2))
@@ -333,18 +513,18 @@ private theorem local_gradient_source_coefficients_regular
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   have hΩ₀W : closure Ω₀ ⊆ W := hΩ₀Ω.trans (subset_closure.trans hΩs)
   have hρ : ContDiffOn ℝ ∞ ρ (D.regular ×ˢ W) :=
-    (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
-      (prod_mono Subset.rfl (image_mono interior_subset))
+    (Dirichlet.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
+      (_root_.Set.prod_mono Subset.rfl (image_mono interior_subset))
   have hτ : ContDiffOn ℝ ∞ τ (D.regular ×ˢ W) :=
-    MetricExtension.traceTimeDerivMetric_comp_chartInverse_contDiffOn hG Subset.rfl α Subset.rfl
+    Dirichlet.traceTimeDerivMetric_comp_chartInverse_contDiffOn hG Subset.rfl α Subset.rfl
   let Q := fun p : ℝ × EuStd => ρ p * ((1 / 2 : ℝ) * τ p)
   have hQ : ContDiffOn ℝ ∞ Q (D.regular ×ˢ W) :=
     hρ.mul (contDiffOn_const.mul hτ)
   have hA (i j) : ContDiffOn ℝ ∞ (A i j) (D.regular ×ˢ W) :=
-    MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α Subset.rfl i j
+    Dirichlet.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α Subset.rfl i j
   have hC (i) : ContDiffOn ℝ ∞ (C i) (D.regular ×ˢ W) :=
-    hρ.mul ((MetricExtension.chartCoeffOnE_comp_toEuclidean_symm_family_contDiffOn X α
-      hXsmooth i).mono (prod_mono Subset.rfl (image_mono interior_subset)))
+    hρ.mul ((Dirichlet.chartCoeffOnE_comp_toEuclidean_symm_family_contDiffOn X α
+      hXsmooth i).mono (_root_.Set.prod_mono Subset.rfl (image_mono interior_subset)))
   have hC₀ : C₀ = fun p => Q p - a p.1 * ρ p := by
     funext p
     dsimp only [C₀, Q]
@@ -364,9 +544,9 @@ private theorem local_gradient_source_coefficients_regular
 
 private theorem source_spatial_derivative_of_weak_gradient_equation
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -382,7 +562,7 @@ private theorem source_spatial_derivative_of_weak_gradient_equation
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -397,14 +577,14 @@ private theorem source_spatial_derivative_of_weak_gradient_equation
     (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω) :
     let μ := (timeMeasure T).restrict (Icc t₀ t₁)
     let ν := μ.prod (volume.restrict Ω₀)
-    let ρ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
+    let ρ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
     let A := fun i j (p : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
     let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) (timeMeasure T) u
     let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
     let B := fun i (p : ℝ × EuStd) =>
-      DifferentialGeometry.Integral.DivergenceTheorem.chartCoeffOnE (I := I_hs) α (X p.1) i
+      DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeffOnE (I := I_hs) α (X p.1) i
         ((toEuclidean (E := EuN)).symm p.2)
     let τ := fun (p : ℝ × EuStd) => traceTimeDerivMetric (I := I_hs) G.metric p.1
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2))
@@ -444,25 +624,27 @@ private theorem source_spatial_derivative_of_weak_gradient_equation
         ∀ k, MemLp (fun t => (iteratedWeakSobolevNorm 1 2
           (fun x => F k (t, x)) Ω₀).toReal) 2 μ := by
   intro μ ν ρ A U V B τ C C₀ R H F hR hH hFinite
-  obtain ⟨K, hK⟩ := hu.exists_local_third_weak_derivative hXcont hacont
-    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω H hH
-  obtain ⟨DR, hDR, _, _⟩ := hu.exists_spatial_weak_derivative_time_derivative hXcont hacont
-    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω R hR
-  obtain ⟨U₀, V₀, hU₀, hV₀, hVweak, hUweak⟩ :=
-    exists_local_spatial_weak_jet q u α hΩ hΩc hΩs hΩ₀ hΩ₀Ω H hH
+  refine (hu.exists_local_third_weak_derivative hXcont hacont
+    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω H hH).elim (fun K hK => ?_)
+  refine (hu.exists_spatial_weak_derivative_time_derivative hXcont hacont
+    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω R hR).elim (fun DR hDRData => ?_)
+  have hDR := hDRData.1
+  refine (exists_local_spatial_weak_jet q u α hΩ hΩc hΩs hΩ₀ hΩ₀Ω H hH).elim
+    (fun U₀ hV₀ => ?_)
+  refine hV₀.elim (fun V₀ hjet => ?_)
   let Co := gradientSourceCoefficient ρ A C C₀
   have hCo := local_gradient_source_coefficients_regular (hG := hG) (hreg := hreg)
     hacont α hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀Ω
-  obtain ⟨DF, hDF, hDFformula, hWkp, hNorm⟩ := exists_gradient_source_weak_partials hΩ₀
-    (fun p => U p) (fun i p => V i p) U₀ V₀ H R K DR F Co hU₀ hV₀ hUweak hVweak hK hDR hCo hFinite
-  exact ⟨K, DR, DF, hK, hDR, hDF, hDFformula, hWkp, hNorm⟩
-
+  refine (exists_gradient_source_weak_partials hΩ₀
+    (fun p => U p) (fun i p => V i p) U₀ V₀ H R K DR F Co
+      hjet.1 hjet.2.1 hjet.2.2.2 hjet.2.2.1 hK hDR hCo hFinite).elim (fun DF hDFData => ?_)
+  exact ⟨K, DR, DF, hK, hDR, hDFData.1, hDFData.2.1, hDFData.2.2.1, hDFData.2.2.2⟩
 
 theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_spatial_derivative
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -478,7 +660,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_spa
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -493,14 +675,14 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_spa
     (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω) :
     let μ := (timeMeasure T).restrict (Icc t₀ t₁)
     let ν := μ.prod (volume.restrict Ω₀)
-    let ρ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
+    let ρ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
     let A := fun i j (p : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
     let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) (timeMeasure T) u
     let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
     let B := fun i (p : ℝ × EuStd) =>
-      DifferentialGeometry.Integral.DivergenceTheorem.chartCoeffOnE (I := I_hs) α (X p.1) i
+      DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeffOnE (I := I_hs) α (X p.1) i
         ((toEuclidean (E := EuN)).symm p.2)
     let τ := fun (p : ℝ × EuStd) => traceTimeDerivMetric (I := I_hs) G.metric p.1
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2))
@@ -547,16 +729,18 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_spa
           (fun x => F k (t, x)) Ω₀).toReal) 2 μ := by
   intro μ ν ρ A U V B τ C C₀
   classical
-  obtain ⟨R, H, F, hR, hH, hHsym, hFormula, hF⟩ :=
-    hu.exists_lp_weak_gradient_equation_with_source_formula hXcont hacont
-      α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
+  refine (hu.exists_lp_weak_gradient_equation_with_source_formula hXcont hacont
+    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω).elim (fun R hHData => ?_)
+  refine hHData.elim (fun H hFData => ?_)
+  refine hFData.elim (fun F hData => ?_)
   have hFinite (k) : F k =ᵐ[ν] fun p => ∑ s,
       gradientSourceCoefficient ρ A C C₀ k s p *
         gradientSourceField (fun p => U p) (fun i p => V i p)
           (fun i j p => H i j p) (fun p => R p) k s p := by
-    simpa only [sum_gradientSourceCoefficient_mul_field] using hFormula k
+    simpa only [sum_gradientSourceCoefficient_mul_field] using hData.2.2.2.1 k
   have hsource := source_spatial_derivative_of_weak_gradient_equation
-    hXcont hacont α hΩ hΩc hΩs hu hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω R H F hR hH hFinite
-  exact ⟨R, H, F, hR, hH, hHsym, hFinite, hF, hsource⟩
+    hXcont hacont α hΩ hΩc hΩs hu hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω R H F
+      hData.1 hData.2.1 hFinite
+  exact ⟨R, H, F, hData.1, hData.2.1, hData.2.2.1, hFinite, hData.2.2.2.2, hsource⟩
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

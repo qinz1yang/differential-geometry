@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.Adjunction
+module
 
+public import DifferentialGeometry.Topology.Homotopy.LoopTopology
+public import DifferentialGeometry.Topology.Homotopy.Map
 
+@[expose] public section
 
 noncomputable section
 
@@ -11,11 +14,9 @@ namespace DifferentialGeometry.Topology
 
 variable {K N X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-
 def genLoopPostcomposeMap (f : C(X, Y)) (x : X) : C(GenLoop N X x, GenLoop N Y (f x)) :=
   ⟨genLoopPostcompose f x,
     ((continuous_postcomp f).comp continuous_subtype_val).subtype_mk _⟩
-
 
 theorem genLoop_uncurry_natural (f : C(X, Y)) (x : X)
     (p : GenLoop K (GenLoop N X x) GenLoop.const) :
@@ -24,8 +25,6 @@ theorem genLoop_uncurry_natural (f : C(X, Y)) (x : X)
         genLoopPostcompose f x (GenLoop.genLoopGenLoopEquiv x p) := by
   ext t
   rfl
-
-
 
 theorem homotopyGroupIteratedLoopEquiv_natural (f : C(X, Y)) (x : X)
     (a : HomotopyGroup K (GenLoop N X x) GenLoop.const) :

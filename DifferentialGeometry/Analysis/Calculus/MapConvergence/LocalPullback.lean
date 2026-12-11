@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+
+public section
 
 section
 
@@ -6,13 +10,13 @@ set_option autoImplicit false
 noncomputable section
 open Filter Set
 open scoped ContDiff Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-theorem MapCInfConvergenceOnCompacts.pullbackForm_comp_fderiv_locally
+theorem pullbackForm_comp_fderiv_locally
     {U : Set E} {V : Set F} (hV : IsOpen V)
     {A : ℕ → E → F} {Ainf : E → F}
     {B : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ} {Binf : F → F →L[ℝ] F →L[ℝ] ℝ}
@@ -26,9 +30,9 @@ theorem MapCInfConvergenceOnCompacts.pullbackForm_comp_fderiv_locally
     (hBinfC : ContDiffOn ℝ ∞ Binf V)
     (hmap : MapsTo Ainf U V) :
     MapCInfConvergenceOnCompacts U
-      (fun k z => _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+      (fun k z => _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
         (B k (A k z), fderiv ℝ (A k) z))
-      (fun z => _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+      (fun z => _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
         (Binf (Ainf z), fderiv ℝ Ainf z)) := by
   classical
   let : ProperSpace F := FiniteDimensional.proper ℝ F
@@ -59,16 +63,16 @@ theorem MapCInfConvergenceOnCompacts.pullbackForm_comp_fderiv_locally
   have hP := hA'.pullbackForm_comp_fderiv hW hV hB hA'c
     (hAinfC.mono hWU) hBc hBinfC (hmap.mono_left hWU) hA'map
   have hPeq : ∀ᶠ k in atTop,
-      EqOn (fun z => _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+      EqOn (fun z => _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
         (B k (A k z), fderiv ℝ (A k) z))
-        (fun z => _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+        (fun z => _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
           (B k (A' k z), fderiv ℝ (A' k) z)) W := by
     filter_upwards [eventually_ge_atTop N] with k hk
     intro z _
     simp only [A', ite_eq_left hk]
   exact (hP.congr_eventually hW hPeq (fun _ _ => rfl)) K hK hKW p
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
 
 end
 

@@ -1,25 +1,8 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Compact
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
 
-/-!
-# Cones over planar curves avoiding the origin (kernel of S-SHAPE2)
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-In a real normed space of dimension two, let `c : [a, b] → E` be a continuous curve that never
-passes through `0` and whose endpoints are linearly independent. Then the cone
-`{λ • c s | s ∈ [a, b], λ ∈ [0, 1]}` contains a nonempty open set
-(`exists_isOpen_subset_cone_of_finrank_two`).
-
-Route (review of the finite soul design, §5: a positive radial lower bound and one sweep of
-directions, not only continuity of an angle):
-* the radial lower bound `m = min ‖c‖ > 0` comes from compactness;
-* in the basis `(c a, c b)` let `s₁` be the last time at which the second coordinate is `≤ 0`;
-  it vanishes there, so `c s₁ = α • c a` with `α ≠ 0`;
-* on `[s₁, b]` the second coordinate is positive, and the intermediate value theorem for the
-  functional `f₀ - k f₁` hits every ray of slope `k` with `α k > 0` beyond radius `m`;
-* hence the open set `{α f₀ > 0, f₁ > 0, ‖·‖ < m}` lies in the cone.
--/
+public section
 
 set_option autoImplicit false
 
@@ -27,11 +10,8 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-/-- **Planar cone lemma.** A continuous curve in a two-dimensional space that avoids the origin
-and has linearly independent endpoints spans, by radial segments from the origin, a set with
-nonempty interior. -/
 theorem exists_isOpen_subset_cone_of_finrank_two {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (hdim : Module.finrank ℝ E = 2) {c : ℝ → E} {a b : ℝ} (hab : a ≤ b)
     (hc : ContinuousOn c (Icc a b)) (hne : ∀ s ∈ Icc a b, c s ≠ 0)
@@ -57,7 +37,6 @@ theorem exists_isOpen_subset_cone_of_finrank_two {E : Type*} [NormedAddCommGroup
   have hf₀b : f₀ (c b) = 0 := by rw [hf₀, ← hB1, B.repr_self]; simp
   have hf₁a : f₁ (c a) = 0 := by rw [hf₁, ← hB0, B.repr_self]; simp
   have hf₁b : f₁ (c b) = 1 := by rw [hf₁, ← hB1, B.repr_self]; simp
-  -- the last time at which the second coordinate is `≤ 0`
   set h : ℝ → ℝ := fun s => f₁ (c s) with hhdef
   have hh : ContinuousOn h (Icc a b) := f₁.continuous.comp_continuousOn hc
   set T : Set ℝ := Icc a b ∩ h ⁻¹' Iic 0 with hTdef
@@ -91,7 +70,6 @@ theorem exists_isOpen_subset_cone_of_finrank_two {E : Type*} [NormedAddCommGroup
     intro h0
     apply hne s₁ hs₁ab
     rw [hcs₁, h0, zero_smul]
-  -- the radial lower bound
   obtain ⟨sm, hsm, hmin⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.2 hab)
     (continuous_norm.comp_continuousOn hc)
   set m : ℝ := ‖c sm‖ with hmdef
@@ -182,4 +160,4 @@ theorem exists_isOpen_subset_cone_of_finrank_two {E : Type*} [NormedAddCommGroup
     refine ⟨s, hsab, μ⁻¹, ⟨inv_nonneg.2 hμ.le, inv_le_one_of_one_le₀ hμ1.le⟩, ?_⟩
     rw [hcs, smul_smul, inv_mul_cancel₀ hμ.ne', one_smul]
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

@@ -1,11 +1,16 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Sigma
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.Sigma
+
+public section
+
 set_option autoImplicit false
 noncomputable section
 open Set
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v
 
-theorem surjective_fundamentalGroup_sigmaMk {ι : Type u} (X : ι → Type v)
+private theorem surjective_fundamentalGroup_sigmaMk {ι : Type u} (X : ι → Type v)
     [∀ i, TopologicalSpace (X i)] (i : ι) (x₀ : X i) :
     Function.Surjective (FundamentalGroup.map
       (⟨Sigma.mk i, continuous_sigmaMk⟩ : C(X i, Σ j, X j)) x₀) := by
@@ -19,9 +24,9 @@ theorem surjective_fundamentalGroup_sigmaMk {ι : Type u} (X : ι → Type v)
         · subst j
           simp only
           exact continuous_id
-        · simp only [dif_neg h]
+        · simp only [dite_eq_right h]
           exact continuous_const }
-  intro p
+  rintro ⟨p⟩
   induction p using Path.Homotopic.Quotient.ind with
   | mk γ =>
       have hγ (t) : γ t ∈ range (Sigma.mk i : X i → Σ j, X j) := by
@@ -32,7 +37,8 @@ theorem surjective_fundamentalGroup_sigmaMk {ι : Type u} (X : ι → Type v)
         exact hsub ⟨t, rfl⟩
       have hr₀ : r (⟨i, x₀⟩ : Σ j, X j) = x₀ := by simp [r]
       let δ : Path x₀ x₀ := (γ.map r.continuous).cast hr₀.symm hr₀.symm
-      refine ⟨Path.Homotopic.Quotient.mk δ, ?_⟩
+      refine ⟨FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk δ), ?_⟩
+      apply CategoryTheory.End.ext
       change Path.Homotopic.Quotient.mk (δ.map continuous_sigmaMk) =
         Path.Homotopic.Quotient.mk γ
       congr 1
@@ -51,4 +57,4 @@ def fundamentalGroupSigmaEquiv {ι : Type u} (X : ι → Type v)
     ⟨DifferentialGeometry.Topology.injective_fundamentalGroup_sigmaMk X i x₀,
       surjective_fundamentalGroup_sigmaMk X i x₀⟩
 
-end GC.Topology
+end DifferentialGeometry.Topology

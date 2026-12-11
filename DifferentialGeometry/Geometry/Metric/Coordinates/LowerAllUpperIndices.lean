@@ -1,0 +1,514 @@
+module
+
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+public import DifferentialGeometry.Analysis.Calculus.Manifold.FiniteDimensional
+
+@[expose] public section
+
+noncomputable section
+
+open Bundle Set IsManifold ContinuousLinearMap
+open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
+
+namespace DifferentialGeometry.Geometry.Metric.Coordinates
+
+
+
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
+open DifferentialGeometry.Geometry.TensorField
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [Module.Finite ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+def chartSeparableFormAt
+    (g : SmoothRiemannianMetric I M) (α b : M) (r : ℕ) (v : Fin r → E) :
+    ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ :=
+  (ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
+    (fun k => DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b (v k))
+
+@[simp]
+lemma chartSeparableFormAt_apply
+    (g : SmoothRiemannianMetric I M) (α b : M) (r : ℕ) (v w : Fin r → E) :
+    chartSeparableFormAt (I := I) (M := M) g α b r v w =
+      ∏ k : Fin r,
+        DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b (v k) (w k) := by
+  unfold chartSeparableFormAt
+  rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
+    ContinuousMultilinearMap.mkPiAlgebra_apply]
+
+lemma chartSeparableFormAt_update_add
+    (g : SmoothRiemannianMetric I M) (α b : M) (r : ℕ)
+    (v : Fin r → E) (i : Fin r) (a c : E) :
+    chartSeparableFormAt (I := I) (M := M) g α b r
+        (Function.update v i (a + c))
+      = chartSeparableFormAt (I := I) (M := M) g α b r (Function.update v i a) +
+        chartSeparableFormAt (I := I) (M := M) g α b r (Function.update v i c) := by
+  classical
+  refine ContinuousMultilinearMap.ext ?_
+  intro w
+  simp only [chartSeparableFormAt_apply, add_apply]
+  rw [Finset.prod_eq_mul_prod_sdiff_singleton_of_mem (Finset.mem_univ i)]
+  rw [Finset.prod_eq_mul_prod_sdiff_singleton_of_mem (Finset.mem_univ i)]
+  rw [Finset.prod_eq_mul_prod_sdiff_singleton_of_mem (Finset.mem_univ i)]
+  simp only [Finset.sdiff_singleton_eq_erase, Function.update_self]
+  have hrest : ∀ (d : E),
+      ∏ k ∈ Finset.univ.erase i,
+          DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b
+            (Function.update v i d k) (w k)
+        = ∏ k ∈ Finset.univ.erase i,
+            DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b (v k) (w k) := by
+    intro d
+    refine Finset.prod_congr rfl ?_
+    intro k hk
+    rw [Finset.mem_erase] at hk
+    rw [Function.update_of_ne hk.1]
+  rw [hrest, hrest, hrest]
+  have h_bilin_add :
+      DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b (a + c) (w i) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b a (w i) +
+          DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b c (w i) := by
+    rw [ContinuousLinearMap.map_add, add_apply]
+  rw [h_bilin_add]
+  ring
+
+lemma chartSeparableFormAt_update_smul
+    (g : SmoothRiemannianMetric I M) (α b : M) (r : ℕ)
+    (v : Fin r → E) (i : Fin r) (c : ℝ) (a : E) :
+    chartSeparableFormAt (I := I) (M := M) g α b r
+        (Function.update v i (c • a))
+      = c • chartSeparableFormAt (I := I) (M := M) g α b r (Function.update v i a) := by
+  classical
+  refine ContinuousMultilinearMap.ext ?_
+  intro w
+  simp only [chartSeparableFormAt_apply, smul_apply,
+    smul_eq_mul]
+  rw [Finset.prod_eq_mul_prod_sdiff_singleton_of_mem (Finset.mem_univ i)]
+  rw [Finset.prod_eq_mul_prod_sdiff_singleton_of_mem (Finset.mem_univ i)]
+  simp only [Finset.sdiff_singleton_eq_erase, Function.update_self]
+  have hrest : ∀ (d : E),
+      ∏ k ∈ Finset.univ.erase i,
+          DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b
+            (Function.update v i d k) (w k)
+        = ∏ k ∈ Finset.univ.erase i,
+            DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b (v k) (w k) := by
+    intro d
+    refine Finset.prod_congr rfl ?_
+    intro k hk
+    rw [Finset.mem_erase] at hk
+    rw [Function.update_of_ne hk.1]
+  rw [hrest, hrest]
+  have h_bilin_smul :
+      DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b (c • a) (w i) =
+        c * DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b a (w i) := by
+    rw [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul]
+  rw [h_bilin_smul]
+  ring
+
+def chartLowerAllUpperIndicesModelFunction
+    (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
+    (T : TensorRSModel r s ℝ E) (v : Fin (r + s) → E) : ℝ :=
+  T (chartSeparableFormAt (I := I) (M := M) g α b r
+      (fun i : Fin r => v (Fin.castAdd s i)))
+    (fun j : Fin s => v (Fin.natAdd r j))
+
+noncomputable def chartLowerAllUpperIndicesModelMultilinear
+    (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
+    (T : TensorRSModel r s ℝ E) :
+    MultilinearMap (RingHom.id ℝ) (fun _ : Fin (r + s) => E) ℝ := by
+  classical
+  refine MultilinearMap.mk'
+    (fun v => chartLowerAllUpperIndicesModelFunction (I := I) (M := M) r s g α b T v)
+    (fun v i a c => ?_) (fun v i c a => ?_)
+  · refine Fin.addCases ?_ ?_ i
+    · intro i'
+      simp only [chartLowerAllUpperIndicesModelFunction]
+      rw [update_castAdd_apply_natAdd,
+          update_castAdd_apply_natAdd,
+          update_castAdd_apply_natAdd,
+          update_castAdd_eq_update,
+          update_castAdd_eq_update,
+          update_castAdd_eq_update]
+      rw [chartSeparableFormAt_update_add,
+          ContinuousLinearMap.map_add,
+          add_apply]
+    · intro j'
+      simp only [chartLowerAllUpperIndicesModelFunction]
+      rw [update_natAdd_apply_castAdd,
+          update_natAdd_apply_castAdd,
+          update_natAdd_apply_castAdd,
+          update_natAdd_eq_update,
+          update_natAdd_eq_update,
+          update_natAdd_eq_update]
+      rw [ContinuousMultilinearMap.map_update_add]
+  · refine Fin.addCases ?_ ?_ i
+    · intro i'
+      simp only [chartLowerAllUpperIndicesModelFunction]
+      rw [update_castAdd_apply_natAdd,
+          update_castAdd_apply_natAdd,
+          update_castAdd_eq_update,
+          update_castAdd_eq_update]
+      rw [chartSeparableFormAt_update_smul,
+          ContinuousLinearMap.map_smul,
+          smul_apply, RingHom.id_apply]
+    · intro j'
+      simp only [chartLowerAllUpperIndicesModelFunction]
+      rw [update_natAdd_apply_castAdd,
+          update_natAdd_apply_castAdd,
+          update_natAdd_eq_update,
+          update_natAdd_eq_update]
+      rw [ContinuousMultilinearMap.map_update_smul, RingHom.id_apply]
+
+@[simp]
+private lemma chartLowerAllUpperIndicesModelMultilinear_apply
+    (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
+    (T : TensorRSModel r s ℝ E) (v : Fin (r + s) → E) :
+    chartLowerAllUpperIndicesModelMultilinear (I := I) (M := M) r s g α b T v =
+      T (chartSeparableFormAt (I := I) (M := M) g α b r
+          (fun i : Fin r => v (Fin.castAdd s i)))
+        (fun j : Fin s => v (Fin.natAdd r j)) := by
+  classical
+  unfold chartLowerAllUpperIndicesModelMultilinear
+  rfl
+
+lemma chartLowerAllUpperIndicesModelMultilinear_norm_bound
+    (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
+    (T : TensorRSModel r s ℝ E) (v : Fin (r + s) → E) :
+    ‖chartLowerAllUpperIndicesModelMultilinear (I := I) (M := M) r s g α b T v‖ ≤
+      (‖T‖ * ∏ _i : Fin r, ‖DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b‖) *
+        ∏ k : Fin (r + s), ‖v k‖ := by
+  classical
+  rw [chartLowerAllUpperIndicesModelMultilinear_apply]
+  have hsplit : ∏ j : Fin (r + s), ‖v j‖
+      = (∏ i : Fin r, ‖v (Fin.castAdd s i)‖) *
+        ∏ j : Fin s, ‖v (Fin.natAdd r j)‖ := by
+    rw [Fin.prod_univ_add]
+  set α' := chartSeparableFormAt (I := I) (M := M) g α b r
+      (fun i : Fin r => v (Fin.castAdd s i)) with hα'_def
+  have hα'_norm :
+      ‖α'‖ ≤ ∏ i : Fin r, ‖DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b‖ *
+              ‖v (Fin.castAdd s i)‖ := by
+    rw [hα'_def]
+    unfold chartSeparableFormAt
+    have h₁ :
+        ‖(ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
+            (fun i : Fin r =>
+              DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b (v (Fin.castAdd s i)))‖
+          ≤ ‖ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ‖ *
+            ∏ i : Fin r,
+              ‖DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b (v (Fin.castAdd s i))‖ :=
+      ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _
+    have h_mkPi : ‖ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ‖ = 1 :=
+      ContinuousMultilinearMap.norm_mkPiAlgebra
+    rw [h_mkPi, one_mul] at h₁
+    refine h₁.trans ?_
+    refine Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) ?_
+    intro i _
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b).le_opNorm
+      (v (Fin.castAdd s i))
+  have h_step1 :
+      ‖T α' (fun j : Fin s => v (Fin.natAdd r j))‖
+        ≤ ‖T α'‖ * ∏ j : Fin s, ‖v (Fin.natAdd r j)‖ :=
+    (T α').le_opNorm (fun j : Fin s => v (Fin.natAdd r j))
+  have h_step2 :
+      ‖T α'‖ * ∏ j : Fin s, ‖v (Fin.natAdd r j)‖
+        ≤ (‖T‖ * ‖α'‖) * ∏ j : Fin s, ‖v (Fin.natAdd r j)‖ := by
+    gcongr
+    exact T.le_opNorm α'
+  have h_step3 :
+      (‖T‖ * ‖α'‖) * ∏ j : Fin s, ‖v (Fin.natAdd r j)‖
+        ≤ (‖T‖ * (∏ i : Fin r,
+              ‖DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b‖ *
+                ‖v (Fin.castAdd s i)‖)) *
+            ∏ j : Fin s, ‖v (Fin.natAdd r j)‖ := by
+    gcongr
+  have h_step4 :
+      (‖T‖ * (∏ i : Fin r,
+              ‖DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b‖ *
+                ‖v (Fin.castAdd s i)‖)) *
+            ∏ j : Fin s, ‖v (Fin.natAdd r j)‖
+        = (‖T‖ * ∏ _i : Fin r, ‖DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b‖) *
+            ((∏ i : Fin r, ‖v (Fin.castAdd s i)‖) *
+              ∏ j : Fin s, ‖v (Fin.natAdd r j)‖) := by
+    rw [Finset.prod_mul_distrib]; ring
+  have h_step5 :
+      (‖T‖ * ∏ _i : Fin r, ‖DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b‖) *
+            ((∏ i : Fin r, ‖v (Fin.castAdd s i)‖) *
+              ∏ j : Fin s, ‖v (Fin.natAdd r j)‖)
+        = (‖T‖ * ∏ _i : Fin r, ‖DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b‖) *
+            ∏ j : Fin (r + s), ‖v j‖ := by
+    rw [← hsplit]
+  linarith [h_step1, h_step2, h_step3, h_step4, h_step5]
+
+def chartLowerAllUpperIndicesModel
+    (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
+    (T : TensorRSModel r s ℝ E) : Tensor0SModel (r + s) ℝ E :=
+  (chartLowerAllUpperIndicesModelMultilinear (I := I) (M := M) r s g α b T).mkContinuous
+    (‖T‖ * ∏ _i : Fin r, ‖DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b‖)
+    (chartLowerAllUpperIndicesModelMultilinear_norm_bound (I := I) (M := M)
+      r s g α b T)
+
+@[simp]
+lemma chartLowerAllUpperIndices_model_apply
+    (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
+    (T : TensorRSModel r s ℝ E) (v : Fin (r + s) → E) :
+    chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T v =
+      T (chartSeparableFormAt (I := I) (M := M) g α b r
+          (fun i : Fin r => v (Fin.castAdd s i)))
+        (fun j : Fin s => v (Fin.natAdd r j)) := by
+  unfold chartLowerAllUpperIndicesModel
+  change chartLowerAllUpperIndicesModelMultilinear (I := I) (M := M)
+      r s g α b T v = _
+  rw [chartLowerAllUpperIndicesModelMultilinear_apply]
+
+lemma chartLowerAllUpperIndices_model_zero
+    (s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
+    (T : TensorRSModel 0 s ℝ E) (v : Fin (0 + s) → E) :
+    chartLowerAllUpperIndicesModel (I := I) (M := M) 0 s g α b T v =
+      T (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ))
+        (fun j : Fin s => v (Fin.natAdd 0 j)) := by
+  rw [chartLowerAllUpperIndices_model_apply]
+  have h_empty :
+      chartSeparableFormAt (I := I) (M := M) g α b 0
+          (fun i : Fin 0 => v (Fin.castAdd s i))
+        = ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E)
+            (1 : ℝ) := by
+    refine ContinuousMultilinearMap.ext ?_
+    intro w
+    rw [chartSeparableFormAt_apply]
+    simp
+  rw [h_empty]
+
+lemma chartLowerAllUpperIndices_model_succ
+    (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
+    (T : TensorRSModel (r + 1) s ℝ E) (v : Fin ((r + 1) + s) → E) :
+    chartLowerAllUpperIndicesModel (I := I) (M := M) (r + 1) s g α b T v =
+      T (chartSeparableFormAt (I := I) (M := M) g α b (r + 1)
+          (fun i : Fin (r + 1) => v (Fin.castAdd s i)))
+        (fun j : Fin s => v (Fin.natAdd (r + 1) j)) := by
+  rw [chartLowerAllUpperIndices_model_apply]
+
+lemma chartLowerAllUpperIndices_model_zero_tensor
+    (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M) :
+    chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b
+        (0 : TensorRSModel r s ℝ E) = 0 := by
+  refine ContinuousMultilinearMap.ext ?_
+  intro v
+  rw [chartLowerAllUpperIndices_model_apply, zero_apply]
+  rfl
+
+lemma chartLowerAllUpperIndices_model_add
+    (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
+    (T₁ T₂ : TensorRSModel r s ℝ E) :
+    chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b (T₁ + T₂) =
+      chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T₁ +
+        chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T₂ := by
+  refine ContinuousMultilinearMap.ext ?_
+  intro v
+  simp [chartLowerAllUpperIndices_model_apply,
+    add_apply, add_apply]
+
+lemma chartLowerAllUpperIndices_model_smul
+    (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
+    (c : ℝ) (T : TensorRSModel r s ℝ E) :
+    chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b (c • T) =
+      c • chartLowerAllUpperIndicesModel (I := I) (M := M) r s g α b T := by
+  refine ContinuousMultilinearMap.ext ?_
+  intro v
+  simp [chartLowerAllUpperIndices_model_apply,
+    smul_apply, smul_apply]
+
+section Smoothness
+
+omit [IsManifold I ∞ M] in
+lemma contMDiffOn_into_tensor0SModel_of_eval_basisTuple
+    {n : ℕ} {U : Set M} (Φ : M → Tensor0SModel n ℝ E)
+    (h : ∀ φ : Fin n → Fin (Module.finrank ℝ E),
+      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b : M =>
+        Φ b (fun k : Fin n => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ k))) U) :
+    ContMDiffOn I 𝓘(ℝ, Tensor0SModel n ℝ E) ∞ Φ U := by
+  let B : Module.Basis (Fin n → Fin (Module.finrank ℝ E)) ℝ (Tensor0SModel n ℝ E) :=
+    DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMapBasis
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) n
+  have hB : ∀ (φ : Fin n → Fin (Module.finrank ℝ E)) (Φ : Tensor0SModel n ℝ E),
+      B.coord φ Φ =
+        Φ (fun k : Fin n => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ k)) := by
+    intro φ Φ
+    rw [Module.Basis.coord_apply,
+      DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_basis_repr]
+  exact (ContMDiffOn.iff_components (b := B)).mpr
+    (fun φ => (h φ).congr (fun b _ => hB φ (Φ b)))
+
+private lemma chartGramBilin_basis_basis
+    (g : SmoothRiemannianMetric I M) (α b : M)
+    (i j : Fin (Module.finrank ℝ E)) :
+    DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (I := I) (M := M) g α b
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j := by
+  classical
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_apply]
+  have hcollapse :
+      ∀ j' : Fin (Module.finrank ℝ E),
+        (∑ k : Fin (Module.finrank ℝ E),
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b j' k *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) j' *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) k)
+          = if j' = i then DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j else 0 := by
+    intro j'
+    by_cases hj' : j' = i
+    · rw [hj']
+      have hself_i :
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) i = 1 := by
+        rw [(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun_self]
+        simp
+      have hk_sum :
+          (∑ k : Fin (Module.finrank ℝ E),
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i k *
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) i *
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) k)
+            = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j := by
+        rw [Finset.sum_eq_single j]
+        · rw [hself_i, mul_one]
+          have hjj :
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) j = 1 := by
+            rw [(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun_self]; simp
+          rw [hjj, mul_one]
+        · intro k _ hk
+          have hkj_zero :
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) k = 0 := by
+            rw [(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun_self]
+            simp [hk.symm]
+          rw [hkj_zero, mul_zero]
+        · intro h
+          exact (h (Finset.mem_univ _)).elim
+      rw [hk_sum]
+      simp
+    · have hzero :
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) j' = 0 := by
+        rw [(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun_self]
+        simp [Ne.symm hj']
+      have h_sum_zero :
+          (∑ k : Fin (Module.finrank ℝ E),
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b j' k *
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) j' *
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) k)
+            = 0 := by
+        refine Finset.sum_eq_zero ?_
+        intro k _
+        rw [hzero]; ring
+      rw [h_sum_zero]
+      simp [hj']
+  have houter :
+      (∑ j' : Fin (Module.finrank ℝ E),
+          ∑ k : Fin (Module.finrank ℝ E),
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b j' k *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) j' *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) k)
+        = ∑ j' : Fin (Module.finrank ℝ E),
+            if j' = i then DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j else 0 := by
+    refine Finset.sum_congr rfl ?_
+    intro j' _
+    exact hcollapse j'
+  rw [houter, Finset.sum_ite_eq' Finset.univ i (fun _ =>
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b i j)]
+  simp
+
+private lemma chartSeparableFormAt_basis_basis
+    (g : SmoothRiemannianMetric I M) (α b : M) (r : ℕ)
+    (φ_first ψ : Fin r → Fin (Module.finrank ℝ E)) :
+    chartSeparableFormAt (I := I) (M := M) g α b r
+        (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ_first k))
+        (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ k)) =
+      ∏ k : Fin r,
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b (φ_first k) (ψ k) := by
+  rw [chartSeparableFormAt_apply]
+  refine Finset.prod_congr rfl ?_
+  intro k _
+  exact chartGramBilin_basis_basis (I := I) (M := M) g α b
+    (φ_first k) (ψ k)
+
+private lemma chartSeparableFormAt_basis_contMDiffOn
+    {r : ℕ} (g : SmoothRiemannianMetric I M) (α : M)
+    (φ_first : Fin r → Fin (Module.finrank ℝ E)) :
+    ContMDiffOn I 𝓘(ℝ, Tensor0SModel r ℝ E) ∞
+      (fun b : M => chartSeparableFormAt (I := I) (M := M) g α b r
+        (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ_first k)))
+      (trivializationAt E (TangentSpace I) α).baseSet := by
+  refine contMDiffOn_into_tensor0SModel_of_eval_basisTuple _ ?_
+  intro ψ
+  have heq :
+      (fun b : M =>
+          chartSeparableFormAt (I := I) (M := M) g α b r
+            (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ_first k))
+            (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (ψ k)))
+        = fun b : M =>
+            ∏ k : Fin r,
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b (φ_first k) (ψ k) := by
+    funext b
+    exact chartSeparableFormAt_basis_basis (I := I) (M := M) g α b r φ_first ψ
+  rw [heq]
+  refine contMDiffOn_finsetProd (fun k _ => ?_)
+  exact DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α (φ_first k) (ψ k)
+
+theorem chartLowerAllUpperIndices_model_contMDiffOn
+    (g : SmoothRiemannianMetric I M)
+    (r s : ℕ) (α : M) (T : TensorRSModel r s ℝ E) :
+    ContMDiffOn I 𝓘(ℝ, Tensor0SModel (r + s) ℝ E) ∞
+      (fun b : M => chartLowerAllUpperIndicesModel
+        (I := I) (M := M) r s g α b T)
+      (trivializationAt E (TangentSpace I) α).baseSet := by
+  refine contMDiffOn_into_tensor0SModel_of_eval_basisTuple _ ?_
+  intro φ
+  set v_first : Fin r → E :=
+    fun k => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ (Fin.castAdd s k)) with hv_first
+  set v_last : Fin s → E :=
+    fun j => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ (Fin.natAdd r j)) with hv_last
+  have hrewrite :
+      (fun b : M =>
+          chartLowerAllUpperIndicesModel
+              (I := I) (M := M) r s g α b T
+            (fun k : Fin (r + s) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ k)))
+        = fun b : M =>
+            T (chartSeparableFormAt (I := I) (M := M) g α b r v_first) v_last := by
+    funext b
+    rw [chartLowerAllUpperIndices_model_apply]
+  rw [hrewrite]
+  let evalLast : Tensor0SModel s ℝ E →L[ℝ] ℝ :=
+    ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ v_last
+  let composed : Tensor0SModel r ℝ E →L[ℝ] ℝ := evalLast.comp T
+  have hcomposed_apply : ∀ Φ : Tensor0SModel r ℝ E,
+      composed Φ = T Φ v_last := by
+    intro Φ; rfl
+  have hΦ : ContMDiffOn I 𝓘(ℝ, Tensor0SModel r ℝ E) ∞
+      (fun b : M => chartSeparableFormAt (I := I) (M := M) g α b r v_first)
+      (trivializationAt E (TangentSpace I) α).baseSet := by
+    have :=
+      chartSeparableFormAt_basis_contMDiffOn (I := I) (M := M) (r := r) g α
+        (fun k : Fin r => φ (Fin.castAdd s k))
+    convert this using 2
+  have hcomp : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
+      (fun b : M => composed
+        (chartSeparableFormAt (I := I) (M := M) g α b r v_first))
+      (trivializationAt E (TangentSpace I) α).baseSet :=
+    composed.contMDiff.comp_contMDiffOn hΦ
+  refine hcomp.congr ?_
+  intro b _
+  exact hcomposed_apply _
+
+end Smoothness
+
+
+
+
+end DifferentialGeometry.Geometry.Metric.Coordinates
+
+end

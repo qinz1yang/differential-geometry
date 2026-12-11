@@ -1,8 +1,13 @@
-import DifferentialGeometry.Topology.Embedding.LocalSeparation
-import DifferentialGeometry.Topology.Connected.OpenPartition
-import DifferentialGeometry.Topology.Connected.Frontier
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+module
+
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Connected.OpenPartition
+public import DifferentialGeometry.Topology.Embedding.LocalSeparation
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+
+public section
 
 noncomputable section
 

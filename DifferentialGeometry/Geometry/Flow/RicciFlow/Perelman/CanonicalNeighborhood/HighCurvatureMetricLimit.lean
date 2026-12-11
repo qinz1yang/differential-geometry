@@ -1,45 +1,48 @@
-import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureSequenceEstimates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureInjectivity
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalCurvatureInjectivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedPinchingLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedNoncollapse
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureModelFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureInjectivity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureSequenceEstimates
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalCurvatureInjectivity
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-  [T2Space (TangentBundle I3 M)]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+  [T2Space (TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)]
 
 private theorem exists_highCurvatureFlowSequence_metric_compact_limit
     {T theta : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) (x : ℕ → M) (t : ℕ → ℝ)
     (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
     (hpos : ∀ i, 0 < S.scalar (t i) (x i))
     (hmax : ∀ i s, s ∈ Icc 0 (t i) → ∀ y : M,
       S.scalar s y ≤ S.scalar (t i) (x i))
     (htheta : 0 < theta) (htlower : ∀ᶠ i in atTop, theta ≤ t i)
     (hscalar : Tendsto (fun i => S.scalar (t i) (x i)) atTop atTop) :
-    ∃ P : MetricCompactLimit
+    ∃ P : Convergence.MetricCompactLimit
         ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0),
       (∀ k, P.convergence.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData P.maps k) ∧
@@ -55,7 +58,7 @@ private theorem exists_highCurvatureFlowSequence_metric_compact_limit
   have hspatial := highCurvatureFlowSequence_curvDerivNorm_eventually_le_on_closed_window
     hT S hS x t htmem htpos hpos hmax htheta htlower hscalar 0
   have hjets : ∀ R : ℝ, 0 < R → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ i in atTop, HasLocalCurvDerivBound (X.obj i) (X.obj i).basepoint R p C := by
+      ∀ᶠ i in atTop, DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (X.obj i) (X.obj i).basepoint R p C := by
     intro R hR p
     refine ⟨shiLocalUniformBound 3 p 16 4 * 16,
       mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) (by norm_num), ?_⟩
@@ -70,11 +73,10 @@ private theorem exists_highCurvatureFlowSequence_metric_compact_limit
       (fun _ _ => ⟨rho, hrho, hinj.mono fun _ hi y _ => hi y⟩)
   exact ⟨P, hcanonical, hgeometry⟩
 
-
 theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)) :
     ∃ kappa : ℝ, 0 < kappa ∧ ∀ theta : ℝ, 0 < theta →
       ∀ (x : ℕ → M) (t : ℕ → ℝ)
         (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
@@ -82,7 +84,7 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
         (∀ i s, s ∈ Icc 0 (t i) → ∀ y : M, S.scalar s y ≤ S.scalar (t i) (x i)) →
         (∀ᶠ i in atTop, theta ≤ t i) →
         Tendsto (fun i => S.scalar (t i) (x i)) atTop atTop →
-        ∃ P : MetricCompactLimit
+        ∃ P : Convergence.MetricCompactLimit
             ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0),
           (∀ k, P.convergence.metrics.domain k =
             CanonicalMetricCompactness.canonicalSourceData P.maps k) ∧
@@ -92,12 +94,14 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
           (∀ n, closure (P.maps.source n) ⊆ P.maps.source (n + 1)) ∧
           metricScalarAt P.limit.metric P.limit.basepoint = 1 ∧
           (∀ y : P.limit.M, metricScalarAt P.limit.metric y ∈ Icc (0 : ℝ) 1) ∧
-          (∀ (y : P.limit.M) (v w : TangentSpace I3 y),
+          (∀ (y : P.limit.M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y),
             0 ≤ metricRm04StandardAt P.limit.metric y v w w v) ∧
           MetricNoncollapsed P.limit kappa univ := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 M :=
+    IsManifold.of_le (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   obtain ⟨kappa, hkappa, hbelow⟩ :=
-    spatial_no_local_collapsing (I := I3) hT S hS hdim (rho := 1) one_pos
+    spatial_no_local_collapsing (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) hT S hS hdim (rho := 1) one_pos
   obtain ⟨Phi, hPhi, hpinching⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen hT S hS hdim
   refine ⟨kappa, hkappa, ?_⟩
@@ -106,36 +110,39 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
     exists_highCurvatureFlowSequence_metric_compact_limit
       hT S hS x t htmem htpos hpos hmax htheta htlower hscalar
   let X := highCurvatureFlowSequence hT S hS x t htmem htpos hpos
-  have hconv : ∀ K : Set P.limit.M, IsCompact K → metricSourceConvergesOn
+  have : FiniteDimensional ℝ ThreeSpace := inferInstance
+  have : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 1 P.limit.M :=
+    IsManifold.of_le (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P.limit.M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  have hconv : ∀ K : Set P.limit.M, IsCompact K → Convergence.metricSourceConvergesOn
       P.maps (CanonicalMetricCompactness.canonicalSourceData P.maps) K 2 := by
     intro K hK
     have hc := P.convergence.metrics.converges K hK 2
     rwa [show P.convergence.metrics.domain =
       CanonicalMetricCompactness.canonicalSourceData P.maps from funext hcanonical] at hc
   have hbase : metricScalarAt P.limit.metric P.limit.basepoint = 1 :=
-    metricScalar_base_eq_one_of_canonical_metricConvergence P.maps hconv
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.metricScalar_base_eq_one_of_canonical_metricConvergence P.maps hconv
       (fun i => highCurvatureFlowSequence_scalar_at_base
         hT S hS x t htmem htpos hpos (P.subseq i))
   have hupper : ∀ y : P.limit.M, metricScalarAt P.limit.metric y ≤ 1 := by
-    apply metricScalar_le_one_of_canonical_metric_convergence
+    apply DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.metricScalar_le_one_of_canonical_metric_convergence
       (X.atTime 0) P.limit P.maps P.strictMono hconv
     exact Eventually.of_forall fun i =>
       highCurvatureFlowSequence_scalar_le_one_of_pastMaximum
         hT S hS x t htmem htpos hpos hmax i 0
         ⟨neg_nonpos.mpr (mul_pos (htpos i) (hpos i)).le, le_rfl⟩
-  have hsec : ∀ (y : P.limit.M) (v w : TangentSpace I3 y),
+  have hsec : ∀ (y : P.limit.M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y),
       0 ≤ metricRm04StandardAt P.limit.metric y v w w v := by
-    apply sectional_nonnegative_of_pointed_admissible_pinching
+    apply DifferentialGeometry.Geometry.Compactness.CheegerGromov.sectional_nonnegative_of_pointed_admissible_pinching
       P.convergence.metrics hcanonical hPhi (fun i => S.scalar (t i) (x i)) hpos
       (hscalar.comp P.strictMono.tendsto_atTop)
     intro i y
-    have hp := phiAlmostNonnegative_paraSolution S (hpos i) (htmem i) hpinching
+    have hp := phiAlmostNonnegative_paraSolution (tau := t i) S (hpos i) hpinching
       0 (by simpa only [Set.mem_ofPred_eq, parabolicTime, zero_div, add_zero] using htmem i) y
     exact hp
   have hlower (y : P.limit.M) : 0 ≤ metricScalarAt P.limit.metric y := by
     classical
-    obtain ⟨b, hb⟩ := Tensor0SBundle.exists_orthonormal_basis P.limit.metric y
-    rw [KappaSolutions.metricScalarAt_eq_sum_sum_rm04_of_orthonormal P.limit.metric b hb]
+    obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis P.limit.metric y
+    rw [Geometry.Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal P.limit.metric b hb]
     exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => hsec y (b j) (b i)
   refine ⟨P, hcanonical, hconnected, hcompact, hsourceconn, hnested, hbase,
     fun y => ⟨hlower y, hupper y⟩, hsec, ?_⟩
@@ -145,9 +152,10 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
     P.convergence.metrics hcanonical P.limit_complete kappa
     (fun i => Real.sqrt (S.scalar (t i) (x i))) hscales (by
       intro i p r hr hrscale hcurv
-      let B : FlowMetricBall
-          (parabolicSolution S (t i) (S.scalar (t i) (x i)) (hpos i) (htmem i))
-          ⟨0, by simpa only [parabolicInterval, RealTimeInterval.closedOpen, Set.mem_ofPred_eq, parabolicTime, zero_div, add_zero]
+      let B : Noncollapsing.FlowMetricBall
+          (D := parabolicInterval (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) (t i) (S.scalar (t i) (x i)) (htmem i))
+          (parabolicSolution S (t i) (S.scalar (t i) (x i)) (hpos i))
+          ⟨0, by simpa only [parabolicInterval, Analysis.TimeInterval.RealTimeInterval.closedOpen, Set.mem_ofPred_eq, parabolicTime, zero_div, add_zero]
             using htmem i⟩ := ⟨p, r, hr⟩
       have hn := parabolic_spatial_noncollapse S (t i)
         (S.scalar (t i) (x i)) (hpos i) (htmem i) kappa 1 hbelow
@@ -157,4 +165,4 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
   simpa only [hdim, ENNReal.ofReal_mul hkappa.le, ENNReal.ofReal_pow hr.le] using
     hn y r hr hcurv
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

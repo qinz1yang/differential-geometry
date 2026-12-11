@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTensorEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeDual
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientMassPairing
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientMassPairing
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTensorEquation
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeDual
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,12 +17,9 @@ open scoped ContDiff Manifold NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -33,8 +33,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem deriv_ae_eq_of_cutoff_gradient_tensor_identity
     {q : SmoothRiemannianMetric I_hs M} (α : M) {Ω Ω₀ : Set EuStd}
@@ -67,7 +65,7 @@ theorem deriv_ae_eq_of_cutoff_gradient_tensor_identity
     (htensor : ∀ (z : SmoothScalarDirichlet q) (τ : ℝ → ℝ),
       ContDiff ℝ (⊤ : ℕ∞) τ → HasCompactSupport τ → tsupport τ ⊆ Ioo t₀ t₁ →
       let ψ := fun x => z.toFun ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm x))
-      (∫ p, deriv τ p.1 * (η p.2 * (MetricExtension.densityOnEuclid q α p.2 *
+      (∫ p, deriv τ p.1 * (η p.2 * (Elliptic.densityOnEuclid q α p.2 *
           dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) k u p)) * ψ p.2
           ∂((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀)) =
         (∑ j, ∫ p, τ p.1 * Q j p * fderiv ℝ ψ p.2 (EuclideanSpace.single j 1)
@@ -76,7 +74,7 @@ theorem deriv_ae_eq_of_cutoff_gradient_tensor_identity
             ∂((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀)) :
     w.deriv =ᵐ[timeMeasure (t₁ - t₀)] fun s => ℓ (t₀ + s) := by
   let μ := (timeMeasure T).restrict (Icc t₀ t₁)
-  let σ := fun p : ℝ × EuStd => MetricExtension.densityOnEuclid q α p.2
+  let σ := fun p : ℝ × EuStd => Elliptic.densityOnEuclid q α p.2
   let V := dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) k u
   let mass : H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
     (innerSL ℝ).bilinearComp (H1ComplDirichletToLp q) (H1ComplDirichletToLp q)
@@ -106,9 +104,9 @@ theorem deriv_ae_eq_of_cutoff_gradient_tensor_identity
 
 theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_dual_deriv
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -122,7 +120,7 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_dual_deriv
     {hX : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
+      |Integration.Measure.Family.traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
       (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
@@ -141,11 +139,11 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_dual_deriv
     (hηs : tsupport η ⊆ Ω₀) :
     let μ := (timeMeasure T).restrict (Icc t₀ t₁)
     let ν := μ.prod (volume.restrict Ω₀)
-    let ρ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
-    let σ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) q α p.2
+    let ρ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
+    let σ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) q α p.2
     let r := fun p => ρ p / σ p
     let A := fun i j (p : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
     let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) (timeMeasure T) u
     let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
@@ -200,27 +198,26 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_dual_deriv
               dirichletLocalWeakPartialLp q α hΩ₀
                 (hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure))
                 (hΩ₀Ω.trans (subset_closure.trans hΩs)) j z p.2 ∂ν := by
-  have hmass := fun k => hu.exists_timeH1_cutoff_gradient_mass_dual hXcont hacont
-    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηc hηs k
-  choose v w hv hw using hmass
   intro μ ν ρ σ r A U V
   classical
-  obtain ⟨R, H, F, hR, hH, hHsym, hF, hfixed, hsource⟩ :=
+  obtain ⟨R, H, F, hRH⟩ :=
     hu.exists_lp_cutoff_gradient_tensor_identity hXcont hacont α hΩ hΩc hΩs hXsmooth
       ht₀ ht₁ hΩ₀ hΩ₀Ω hη hηc hηs
-  refine ⟨R, H, F, hR, hH, hHsym, hF, hfixed, ?_⟩
+  refine ⟨R, H, F, hRH.1, hRH.2.1, hRH.2.2.1, hRH.2.2.2.1, hRH.2.2.2.2.1, ?_⟩
   intro C Q B
-  obtain ⟨hQ, hB, hdual, htensor⟩ := hsource
-  refine ⟨hQ, hB, ?_⟩
+  have hsource := hRH.2.2.2.2.2
+  refine ⟨hsource.1, hsource.2.1, ?_⟩
   intro k
-  obtain ⟨ℓ, hℓ⟩ := hdual k
+  obtain ⟨v, w, hvw⟩ := hu.exists_timeH1_cutoff_gradient_mass_dual hXcont hacont
+    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηc hηs k
+  obtain ⟨ℓ, hℓ⟩ := hsource.2.2.1 k
   have hd := deriv_ae_eq_of_cutoff_gradient_tensor_identity α hΩ hΩc hΩs hΩ₀
     (hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure))
     (hΩ₀Ω.trans (subset_closure.trans hΩs)) (subset_closure.trans hΩ₀Ω)
-    hη hηc hηs ht₀.le ht₁.le ht₀₁ u (v k) (w k) ℓ (Q k) (B k) k (hv k) (hw k) hℓ (htensor k)
-  exact ⟨v k, w k, ℓ, hv k, hw k, hd,
+    hη hηc hηs ht₀.le ht₁.le ht₀₁ u v w ℓ (Q k) (B k) k hvw.1 hvw.2 hℓ (hsource.2.2.2 k)
+  exact ⟨v, w, ℓ, hvw.1, hvw.2, hd,
     fun ζ hζ0 hζ1 => integral_timeH1_test_of_mass_dual ht₀₁.le
       ((innerSL ℝ).bilinearComp (H1ComplDirichletToLp q) (H1ComplDirichletToLp q))
-      (v k) (w k) ℓ (hw k) hd ζ hζ0 hζ1, hℓ⟩
+      v w ℓ hvw.2 hd ζ hζ0 hζ1, hℓ⟩
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

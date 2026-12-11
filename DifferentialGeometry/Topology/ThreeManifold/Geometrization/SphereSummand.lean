@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u
 
 structure SphereSummand (M P : ConnectedClosedOrientedManifold.{u} 3) where
@@ -21,4 +25,4 @@ def SphereSummand.ofPrimeDecomposition {M : ConnectedClosedOrientedManifold.{u} 
   factor_eq := rfl
   reconstruction := D.reconstruction
 
-end GC.Topology
+end DifferentialGeometry.Topology

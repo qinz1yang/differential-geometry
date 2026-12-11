@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Construction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -15,9 +19,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem model_metric_nonempty :
     Nonempty (SmoothRiemannianMetric 𝓘(ℝ, E) E) := by
   let F := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-  obtain ⟨g⟩ := DifferentialGeometry.Geometry.nonempty_smoothRiemannianMetric
+  obtain ⟨g⟩ := DifferentialGeometry.Geometry.nonempty_contMDiffRiemannianMetric_of_sigmaCompact
     (I := 𝓘(ℝ, F)) (M := F)
-  exact ⟨Diffeomorph.pullbackMetricCross g (toEuclidean (E := E)).toDiffeomorph⟩
+  exact ⟨DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g (toEuclidean (E := E)).toDiffeomorph⟩
 
 theorem exists_model_metric_extension (U : Opens E)
     (gU : SmoothRiemannianMetric 𝓘(ℝ, E) U) (x : U) :
@@ -34,4 +38,4 @@ theorem exists_model_metric_extension (U : Opens E)
   intro y v w
   exact heq y y.2 v w
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Construction

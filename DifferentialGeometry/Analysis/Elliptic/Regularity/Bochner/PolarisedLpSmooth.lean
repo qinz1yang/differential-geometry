@@ -1,7 +1,13 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.Polarised
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.Polarised
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -9,23 +15,19 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace BochnerPolarisedLpSmooth
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
-open DifferentialGeometry.Analysis.Laplacian.GradInnerLpIdentity
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainSmoothMul
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingChart
-open DifferentialGeometry.Analysis.Laplacian.BochnerPolarised
+open DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -33,20 +35,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma contMDiff_phi_add_v
-    (φ v : C^∞⟮I, M; ℝ⟯) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => (φ : M → ℝ) y + (v : M → ℝ) y) :=
-  φ.contMDiff.add v.contMDiff
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma contMDiff_phi_sub_v
-    (φ v : C^∞⟮I, M; ℝ⟯) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => (φ : M → ℝ) y - (v : M → ℝ) y) :=
-  φ.contMDiff.sub v.contMDiff
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -77,8 +65,8 @@ theorem bochner_polarised_pointwise
               (gradFun (I := I) g (φ : M → ℝ) x)
               (gradFun (I := I) g (v : M → ℝ) x) :=
   bochner_polarised_pointwise_of_smoothness (I := I) (M := M) g φ v
-    (contMDiff_phi_add_v (I := I) (M := M) φ v)
-    (contMDiff_phi_sub_v (I := I) (M := M) φ v)
+    (Hessian.Pairing.contMDiff_add (I := I) (M := M) φ v)
+    (contMDiff_sub (I := I) (M := M) φ v)
     (contMDiff_g_inner_grad_phi_grad_v (I := I) (M := M) g φ v) x
 
 omit [CompactSpace M] in
@@ -103,19 +91,9 @@ theorem bochner_polarised_pointwise_oneSubLap
               (gradFun (I := I) g (φ : M → ℝ) x)
               (gradFun (I := I) g (v : M → ℝ) x) :=
   bochner_polarised_pointwise_oneSubLap_of_smoothness (I := I) (M := M) g φ v
-    (contMDiff_phi_add_v (I := I) (M := M) φ v)
-    (contMDiff_phi_sub_v (I := I) (M := M) φ v)
+    (Hessian.Pairing.contMDiff_add (I := I) (M := M) φ v)
+    (contMDiff_sub (I := I) (M := M) φ v)
     (contMDiff_g_inner_grad_phi_grad_v (I := I) (M := M) g φ v) x
-
-omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma gradInnerSmoothBundle_toFun
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) (b : M) :
-    (gradInnerSmoothBundle (I := I) (M := M) g φ v).toFun b =
-      g.inner b
-        (gradFun (I := I) g (φ : M → ℝ) b)
-        (gradFun (I := I) g v.toFun b) :=
-  rfl
 
 omit [T2Space M] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -127,9 +105,9 @@ lemma Δ_g_gradInnerSmoothBundle_eq_contMDiff_g_inner
         v.smooth⟩)⟩ x := by
   apply Δ_g_congr_func
 
-end BochnerPolarisedLpSmooth
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner
 
 end

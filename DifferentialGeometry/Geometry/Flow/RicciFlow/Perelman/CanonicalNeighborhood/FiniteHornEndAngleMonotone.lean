@@ -1,55 +1,50 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornArmComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornEndAngle
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornRayApproximation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornArmComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornEndAngle
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornRayApproximation
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Toponogov
 
 universe u
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-omit [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W] [SigmaCompactSpace W] in
-theorem endComparisonAngle_eq_comparisonAngle {E : UniformSpace.Completion W} (a b : EndRay E)
+omit [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
+theorem endComparisonAngle_eq_comparisonAngle {E : UniformSpace.Completion W} (a b : Geometry.EndRay E)
     (s t : ℝ) :
-    endComparisonAngle a b s t = comparisonAngle s t (dist (a.point s) (b.point t)) :=
+    Perelman.CanonicalNeighborhood.endComparisonAngle a b s t = comparisonAngle s t (dist (a.point s) (b.point t)) :=
   rfl
 
-private theorem tendsto_comparisonAngle' {A : Type*} {l : Filter A} {a b c : A → ℝ}
-    {a₀ b₀ c₀ : ℝ} (ha : Tendsto a l (𝓝 a₀)) (hb : Tendsto b l (𝓝 b₀))
-    (hc : Tendsto c l (𝓝 c₀)) (ha₀ : 0 < a₀) (hb₀ : 0 < b₀) :
-    Tendsto (fun i => comparisonAngle (a i) (b i) (c i)) l (𝓝 (comparisonAngle a₀ b₀ c₀)) := by
-  simp only [comparisonAngle, comparisonCosine]
-  exact Real.continuous_arccos.continuousAt.tendsto.comp
-    (((ha.pow 2).add (hb.pow 2)).sub (hc.pow 2) |>.div
-      ((tendsto_const_nhds.mul ha).mul hb) (by positivity))
-
 omit [SigmaCompactSpace W] in
-private theorem endComparisonAngle_mono_of_ray_approximation {g : SmoothRiemannianMetric I3 W}
-    (H : FiniteHorn g) {inner : ℕ} {d : ℝ}
+private theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.endComparisonAngle_mono_of_ray_approximation {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    (H : Comparison.Ends.FiniteHorn g) {inner : ℕ} {d : ℝ}
     (hcmp : ∀ (arm : Fin 2 → ℝ → W) (L : Fin 2 → ℝ), (∀ k, 0 < L k) →
-      (∀ k, ContMDiffOn 𝓘(ℝ, ℝ) I3 ∞ (arm k) (Icc 0 (L k))) →
+      (∀ k, ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (arm k) (Icc 0 (L k))) →
       (∀ k s, s ∈ Icc 0 (L k) → arm k s ∈ H.subend inner) →
       arm 0 0 = arm 1 0 →
       (∀ k s, s ∈ Icc 0 (L k) → ∀ t ∈ Icc 0 (L k), dist (arm k s) (arm k t) = |s - t|) →
       ∀ a1 a2 b1 b2 : ℝ, 0 < a1 → a1 ≤ a2 → a2 ≤ L 0 → 0 < b1 → b1 ≤ b2 → b2 ≤ L 1 →
         comparisonAngle a2 b2 (dist (arm 0 a2) (arm 1 b2)) ≤
           comparisonAngle a1 b1 (dist (arm 0 a1) (arm 1 b1)))
-    (hrx : ∀ a b : EndRay H.endpoint, ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) →
+    (hrx : ∀ a b : Geometry.EndRay H.endpoint, ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) →
       (∀ k, lo k ≤ hi k) → hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-      ∃ A : RayApproximation H a b lo hi, A.connectorIndex = inner)
-    (a b : EndRay H.endpoint) {s₁ s₂ t₁ t₂ : ℝ}
+      ∃ A : Comparison.Ends.FiniteHorn.RayApproximation H a b lo hi, A.connectorIndex = inner)
+    (a b : Geometry.EndRay H.endpoint) {s₁ s₂ t₁ t₂ : ℝ}
     (hs₁ : 0 < s₁) (hs₁₂ : s₁ ≤ s₂) (hs₂ : s₂ ≤ min a.length d)
     (ht₁ : 0 < t₁) (ht₁₂ : t₁ ≤ t₂) (ht₂ : t₂ ≤ min b.length d) :
-    endComparisonAngle a b s₂ t₂ ≤ endComparisonAngle a b s₁ t₁ := by
+    Perelman.CanonicalNeighborhood.endComparisonAngle a b s₂ t₂ ≤ Perelman.CanonicalNeighborhood.endComparisonAngle a b s₁ t₁ := by
   let lo : Fin 2 → ℝ := ![s₁ / 2, t₁ / 2]
   let hi : Fin 2 → ℝ := ![min a.length d, min b.length d]
   have hlo : ∀ k, 0 < lo k := by
@@ -155,7 +150,7 @@ private theorem endComparisonAngle_mono_of_ray_approximation {g : SmoothRiemanni
     intro eta heta
     filter_upwards [A.uniform eta heta] with i hi
     simpa only [Real.dist_eq] using (hi.2 s₂ hs₂I t₂ ht₂I).2.2.2.2
-  have hlim₂ := tendsto_comparisonAngle' (hlimσ s₂ hs₂I) (hlimτ t₂ ht₂I) hlimΔ
+  have hlim₂ := Geometry.Comparison.Toponogov.tendsto_comparisonAngle (hlimσ s₂ hs₂I) (hlimτ t₂ ht₂I) hlimΔ
     (hs₁.trans_le hs₁₂) (ht₁.trans_le ht₁₂)
   have hlimΔ₁ : Tendsto
       (fun i => dist (A.arm 0 i (A.parameter 0 i s₁)) (A.arm 1 i (A.parameter 1 i t₁)))
@@ -164,7 +159,7 @@ private theorem endComparisonAngle_mono_of_ray_approximation {g : SmoothRiemanni
     intro eta heta
     filter_upwards [A.uniform eta heta] with i hi
     simpa only [Real.dist_eq] using (hi.2 s₁ hs₁I t₁ ht₁I).2.2.2.2
-  have hlim₁ := tendsto_comparisonAngle' (hlimσ s₁ hs₁I) (hlimτ t₁ ht₁I) hlimΔ₁ hs₁ ht₁
+  have hlim₁ := Geometry.Comparison.Toponogov.tendsto_comparisonAngle (hlimσ s₁ hs₁I) (hlimτ t₁ ht₁I) hlimΔ₁ hs₁ ht₁
   have hfinal : comparisonAngle s₂ t₂ (dist (a.point s₂) (b.point t₂)) ≤
       comparisonAngle s₁ t₁ (dist (a.point s₁) (b.point t₁)) :=
     le_of_tendsto_of_tendsto hlim₂ hlim₁ hineq
@@ -173,72 +168,70 @@ private theorem endComparisonAngle_mono_of_ray_approximation {g : SmoothRiemanni
   exact hfinal
 
 theorem finite_horn_end_angle_monotone :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
-      H₀ ≤ H.collarDepth → ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : Comparison.Ends.FiniteHorn g),
+      H₀ ≤ H.collarDepth → ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
         CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
           (radialComparisonAngle (endRayFamily H.endpoint) a b) := by
-  obtain ⟨H₁, hH₁, hcmp⟩ := exists_finiteHorn_arm_comparison_depth (W := W)
-  obtain ⟨H₂, hH₂, happ⟩ := exists_finiteHorn_ray_approximation_in_subend_depth (W := W)
+  obtain ⟨H₁, hH₁, hcmp⟩ := Comparison.Ends.exists_finiteHorn_arm_comparison_depth (W := W)
+  obtain ⟨H₂, hH₂, happ⟩ := Perelman.CanonicalNeighborhood.exists_finiteHorn_ray_approximation_in_subend_depth (W := W)
   refine ⟨max H₁ H₂, lt_max_of_lt_left hH₁, ?_⟩
   intro g H hdepth
   obtain ⟨inner, hinner⟩ := hcmp g H ((le_max_left H₁ H₂).trans hdepth)
   obtain ⟨d, hd, hlocal⟩ := happ g H ((le_max_right H₁ H₂).trans hdepth) inner
-  have hfull : ∀ a b : EndRay H.endpoint,
-      CoordinatewiseNonincreasingOn (min a.length d) (min b.length d) (endComparisonAngle a b) := by
+  have hfull : ∀ a b : Geometry.EndRay H.endpoint,
+      CoordinatewiseNonincreasingOn (min a.length d) (min b.length d) (Perelman.CanonicalNeighborhood.endComparisonAngle a b) := by
     intro a b
     constructor
     · intro s₁ s₂ t hs₁ hs₂ ht hs₁₂
-      exact endComparisonAngle_mono_of_ray_approximation H hinner hlocal a b
+      exact _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.endComparisonAngle_mono_of_ray_approximation H hinner hlocal a b
         hs₁.1 hs₁₂ hs₂.2 ht.1 le_rfl ht.2
     · intro s t₁ t₂ hs ht₁ ht₂ ht₁₂
-      exact endComparisonAngle_mono_of_ray_approximation H hinner hlocal a b
+      exact _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.endComparisonAngle_mono_of_ray_approximation H hinner hlocal a b
         hs.1 le_rfl hs.2 ht₁.1 ht₁₂ ht₂.2
   refine ⟨d, hd, fun a b => ?_⟩
-  have hfun : radialComparisonAngle (endRayFamily H.endpoint) a b = endComparisonAngle a b :=
+  have hfun : radialComparisonAngle (endRayFamily H.endpoint) a b = Perelman.CanonicalNeighborhood.endComparisonAngle a b :=
     funext fun s => funext fun t => radialComparisonAngle_endRay a b s t
   rw [endRayLength, endRayLength, hfun]
   exact hfull a b
 
 theorem finite_horn_end_angle_of_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
-      H₀ ≤ H.collarDepth → Nonempty (EndAngles H) := by
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : Comparison.Ends.FiniteHorn g),
+      H₀ ≤ H.collarDepth → Nonempty (Comparison.Ends.FiniteHorn.EndAngles H) := by
   obtain ⟨H₀, hH₀, hmono⟩ := finite_horn_end_angle_monotone (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth
   obtain ⟨d, hd, hmono'⟩ := hmono g H hdepth
-  exact finite_horn_end_angle_of_monotone H d hd hmono'
-
+  exact Comparison.Ends.FiniteHorn.finite_horn_end_angle_of_monotone H d hd hmono'
 
 omit [SigmaCompactSpace W] in
-theorem finiteHorn_end_angle_monotone_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    (hsave : ∀ a b : EndRay H.endpoint,
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.finiteHorn_end_angle_monotone_of_endRay_dist_lt_sum
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : Comparison.Ends.FiniteHorn g)
+    (hsave : ∀ a b : Geometry.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
-    ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
+    ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
       CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
         (radialComparisonAngle (endRayFamily H.endpoint) a b) := by
-  obtain ⟨inner, hcmp⟩ := finiteHorn_arm_comparison_of_endRay_dist_lt_sum g H hsave
+  obtain ⟨inner, hcmp⟩ := Comparison.Ends.FiniteHorn.arm_comparison_of_endRay_dist_lt_sum g H hsave
   obtain ⟨d, hd, hlocal⟩ :=
-    finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum g H hsave inner
-  have hfull : ∀ a b : EndRay H.endpoint,
-      CoordinatewiseNonincreasingOn (min a.length d) (min b.length d) (endComparisonAngle a b) := by
+    Comparison.Ends.FiniteHorn.finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum g H hsave inner
+  have hfull : ∀ a b : Geometry.EndRay H.endpoint,
+      CoordinatewiseNonincreasingOn (min a.length d) (min b.length d) (Perelman.CanonicalNeighborhood.endComparisonAngle a b) := by
     intro a b
     constructor
     · intro s1 s2 t hs1 hs2 ht hs12
-      exact endComparisonAngle_mono_of_ray_approximation H
+      exact _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.endComparisonAngle_mono_of_ray_approximation H
         (fun arm L _hL _hsmooth hmem hstart hmetric => hcmp arm L hmem hstart hmetric)
         (fun a b lo hi hlo _hlohi hia hib hid => hlocal a b lo hi hlo hia hib hid) a b
         hs1.1 hs12 hs2.2 ht.1 le_rfl ht.2
     · intro s t1 t2 hs ht1 ht2 ht12
-      exact endComparisonAngle_mono_of_ray_approximation H
+      exact _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.endComparisonAngle_mono_of_ray_approximation H
         (fun arm L _hL _hsmooth hmem hstart hmetric => hcmp arm L hmem hstart hmetric)
         (fun a b lo hi hlo _hlohi hia hib hid => hlocal a b lo hi hlo hia hib hid) a b
         hs.1 le_rfl hs.2 ht1.1 ht12 ht2.2
   refine ⟨d, hd, fun a b => ?_⟩
-  have hfun : radialComparisonAngle (endRayFamily H.endpoint) a b = endComparisonAngle a b :=
+  have hfun : radialComparisonAngle (endRayFamily H.endpoint) a b = Perelman.CanonicalNeighborhood.endComparisonAngle a b :=
     funext fun s => funext fun t => radialComparisonAngle_endRay a b s t
   rw [endRayLength, endRayLength, hfun]
   exact hfull a b
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood

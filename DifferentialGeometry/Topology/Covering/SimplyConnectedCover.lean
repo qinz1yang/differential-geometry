@@ -1,4 +1,8 @@
-import Mathlib.Topology.Homotopy.Lifting
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -45,7 +49,6 @@ noncomputable def homeomorphOfSimplyConnected [ConnectedSpace X]
       right_inv := hg.2
       continuous_toFun := hf.continuous
       continuous_invFun := g.continuous }
-
 
 @[simp] theorem homeomorphOfSimplyConnected_apply [ConnectedSpace X]
     (hf : IsCoveringMap f) (x : X) :

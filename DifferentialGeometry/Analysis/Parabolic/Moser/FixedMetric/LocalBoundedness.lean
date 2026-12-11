@@ -1,8 +1,62 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Cutoff
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Iteration
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Power
-import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
+module
 
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Cutoff
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Iteration
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Power
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import all Mathlib.MeasureTheory.Measure.OpenPos
+import all Mathlib.Order.Defs.Prop
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Order.Group
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,10 +68,9 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -25,8 +78,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
 
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
+local instance instMeasurableSpaceLocalBoundedness : MeasurableSpace M := borel M
+local instance instBorelSpaceLocalBoundedness : BorelSpace M := ⟨rfl⟩
 
 def moserLocalizedMass
     (n : ℕ) {g : SmoothRiemannianMetric I M} (rho : SmoothScalar g)
@@ -91,9 +144,8 @@ theorem moserLocalBoundFactor_eq_exp
             (parabolicMoserDecay (Module.finrank ℝ E) /
               (1 - parabolicMoserDecay (Module.finrank ℝ E)) ^ 2)) := by
   let n := Module.finrank ℝ E
-  let : NeZero n := by
-    refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+  let : NeZero n :=
+    ⟨Nat.ne_of_gt (Nat.cast_pos.mp ((by norm_num : (0 : ℝ) < 2).trans hdim))⟩
   unfold moserLocalBoundFactor
   rw [tsum_moserIterationCost (parabolicMoserDecay_pos n).le
     (parabolicMoserDecay_lt_one n)]
@@ -105,9 +157,8 @@ theorem one_le_moserLocalBoundFactor
     1 ≤ moserLocalBoundFactor (I := I) (M := M)
       g hdim rho p₀ a τ t₁ := by
   let n := Module.finrank ℝ E
-  let : NeZero n := by
-    refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+  let : NeZero n :=
+    ⟨Nat.ne_of_gt (Nat.cast_pos.mp ((by norm_num : (0 : ℝ) < 2).trans hdim))⟩
   have hSobolev :
       1 ≤ max 1 (localizedSobolevConstant (I := I) (M := M) g hdim) :=
     le_max_left _ _
@@ -263,7 +314,7 @@ theorem integral_rpow_le_moserLocalizedMass
       change 1 < rho.toFun z.2 at hzV
       exact hzV
     apply spatialMoserCutoff_eq_one_of_level_le
-    linarith [moserCutoffLevel_lt_one (2 * k + 1)]
+    exact (moserCutoffLevel_lt_one (2 * k + 1)).le.trans hzrho.le
   have hUf : ∫ z in U, f z ∂ν = ∫ z in U, weighted z ∂ν := by
     apply setIntegral_congr_fun hU
     intro z hz
@@ -318,7 +369,7 @@ theorem moserLocalizedMass_succ_le
     exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
   have hcritical : 0 ≤ critical := by
     dsimp only [critical]
-    positivity
+    exact add_nonneg (by norm_num) (div_nonneg (by norm_num) hn.le)
   have hleft_joint : Continuous (fun z : ℝ × M =>
       (spatialMoserCutoff rho (2 * (k + 1))).toFun z.2 ^ 2 * u z.1 z.2 ^ p) :=
     ((spatialMoserCutoff rho (2 * (k + 1))).smooth.continuous.comp
@@ -337,13 +388,13 @@ theorem moserLocalizedMass_succ_le
     dsimp only [lower]
     exact (moserTimeLevel_lt haτ (k + 1)).le.trans hτt₁
   have hleft_cont : ContinuousOn left (Icc lower t₁) := by
-    have h := DifferentialGeometry.Integral.Measure.integral_contOn_compact
+    have h := DifferentialGeometry.Analysis.Integration.Measure.Parametric.integral_contOn_compact
       (K := Icc lower t₁) μ
       (fun t x => (spatialMoserCutoff rho (2 * (k + 1))).toFun x ^ 2 * u t x ^ p)
       isCompact_Icc hleft_joint.continuousOn
     simpa only [left] using h
   have hright_cont : ContinuousOn right (Icc lower t₁) := by
-    have h := DifferentialGeometry.Integral.Measure.integral_contOn_compact
+    have h := DifferentialGeometry.Analysis.Integration.Measure.Parametric.integral_contOn_compact
       (K := Icc lower t₁) μ
       (fun t x => |(spatialMoserCutoff rho (2 * k + 1)).toFun x *
         u t x ^ (parabolicMoserExponent n p₀ k / 2)| ^ critical)
@@ -351,10 +402,10 @@ theorem moserLocalizedMass_succ_le
     simpa only [right] using h
   have hleft_int : IntervalIntegrable left volume lower t₁ := by
     apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le hlower] using hleft_cont
+    simpa only [uIcc_of_le hlower] using hleft_cont
   have hright_int : IntervalIntegrable right volume lower t₁ := by
     apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le hlower] using hright_cont
+    simpa only [uIcc_of_le hlower] using hright_cont
   have hpoint : ∀ t ∈ Icc lower t₁, left t ≤ right t := by
     intro t _
     have hu_slice : Continuous (u t) :=
@@ -412,9 +463,8 @@ theorem moserLocalizedMass_succ_le_of_subsolution
             rho u p₀ a τ t₁ k) ^
           parabolicMoserGain (Module.finrank ℝ E) := by
   let n := Module.finrank ℝ E
-  let : NeZero n := by
-    refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+  let : NeZero n :=
+    ⟨Nat.ne_of_gt (Nat.cast_pos.mp ((by norm_num : (0 : ℝ) < 2).trans hdim))⟩
   let p := parabolicMoserExponent n p₀ k
   let q := p / 2
   let L := moserLocalizedMass (I := I) (M := M) n rho u p₀ a τ t₁ k
@@ -503,41 +553,34 @@ theorem moserLocalizedMass_succ_le_of_subsolution
             ((t₁ - moserTimeLevel a τ (k + 1) + 1) * (D + 4 * K) + K) * L
         ring
 
-theorem moserTimeDerivativeCost_nonneg
-    {a τ : ℝ} (haτ : a < τ) (k : ℕ) :
-    0 ≤ moserTimeDerivativeCost a τ k := by
-  exact mul_nonneg
-    (div_nonneg
-      (mul_nonneg (by norm_num) timeCutoffDerivConstant_nonneg)
-      (sub_pos.mpr haτ).le)
-    (pow_nonneg (by norm_num) k)
-
-omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in
-theorem moserSpatialGradientCost_nonneg
-    {g : SmoothRiemannianMetric I M} (rho : SmoothScalar g) (k : ℕ) :
-    0 ≤ moserSpatialGradientCost (I := I) rho k := by
-  exact mul_nonneg (spatialMoserCutoffGradientConstant_nonneg (I := I) g rho)
-    (pow_nonneg (by norm_num) _)
-
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in
 theorem moserStepCoefficient_nonneg
     {g : SmoothRiemannianMetric I M} (rho : SmoothScalar g)
     {a τ t₁ : ℝ} (haτ : a < τ) (hτt₁ : τ ≤ t₁) (k : ℕ) :
     0 ≤ moserStepCoefficient (I := I) rho a τ t₁ k := by
-  have hduration : 0 ≤ t₁ - moserTimeLevel a τ (k + 1) + 1 := by
-    linarith [moserTimeLevel_lt haτ (k + 1)]
+  have hduration : 0 ≤ t₁ - moserTimeLevel a τ (k + 1) + 1 :=
+    add_nonneg (sub_nonneg.mpr ((moserTimeLevel_lt haτ (k + 1)).le.trans hτt₁)) zero_le_one
   exact add_nonneg
     (mul_nonneg hduration
-      (add_nonneg (moserTimeDerivativeCost_nonneg haτ k)
-        (mul_nonneg (by norm_num) (moserSpatialGradientCost_nonneg rho k))))
-    (moserSpatialGradientCost_nonneg rho k)
+      (add_nonneg
+        (mul_nonneg
+          (div_nonneg
+            (mul_nonneg (by norm_num) timeCutoffDerivConstant_nonneg)
+            (sub_pos.mpr haτ).le)
+          (pow_nonneg (by norm_num) k))
+        (mul_nonneg (by norm_num)
+          (mul_nonneg (spatialMoserCutoffGradientConstant_nonneg (I := I) g rho)
+            (pow_nonneg (by norm_num) (2 * k))))))
+    (mul_nonneg (spatialMoserCutoffGradientConstant_nonneg (I := I) g rho)
+      (pow_nonneg (by norm_num) (2 * k)))
 
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in
 theorem moserStepConstant_nonneg
     {g : SmoothRiemannianMetric I M} (rho : SmoothScalar g)
     {a τ t₁ : ℝ} (haτ : a < τ) (hτt₁ : τ ≤ t₁) :
     0 ≤ moserStepConstant (I := I) rho a τ t₁ := by
-  have hduration : 0 ≤ t₁ - a + 1 := by linarith
+  have hduration : 0 ≤ t₁ - a + 1 :=
+    add_nonneg (sub_nonneg.mpr (haτ.le.trans hτt₁)) zero_le_one
   exact add_nonneg
     (mul_nonneg hduration
       (add_nonneg
@@ -569,18 +612,19 @@ theorem moserStepCoefficient_le
     rw [pow_mul]
     norm_num
   have htime : moserTimeDerivativeCost a τ k = D * 2 ^ k := rfl
-  have hduration_nonneg : 0 ≤ t₁ - moserTimeLevel a τ (k + 1) + 1 := by
-    linarith [moserTimeLevel_lt haτ (k + 1)]
+  have hduration_nonneg : 0 ≤ t₁ - moserTimeLevel a τ (k + 1) + 1 :=
+    add_nonneg (sub_nonneg.mpr ((moserTimeLevel_lt haτ (k + 1)).le.trans hτt₁)) zero_le_one
   have hduration_le :
-      t₁ - moserTimeLevel a τ (k + 1) + 1 ≤ t₁ - a + 1 := by
-    linarith [moserTimeLevel_le haτ (k + 1)]
-  have hduration_max_nonneg : 0 ≤ t₁ - a + 1 := by linarith
+      t₁ - moserTimeLevel a τ (k + 1) + 1 ≤ t₁ - a + 1 :=
+    add_le_add (sub_le_sub_left (moserTimeLevel_le haτ (k + 1)) t₁) le_rfl
+  have hduration_max_nonneg : 0 ≤ t₁ - a + 1 :=
+    add_nonneg (sub_nonneg.mpr (haτ.le.trans hτt₁)) zero_le_one
   have hcost_le :
       D * 2 ^ k + 4 * (K * 16 ^ k) ≤ (D + 4 * K) * 16 ^ k := by
     calc
       D * 2 ^ k + 4 * (K * 16 ^ k) ≤
           D * 16 ^ k + 4 * (K * 16 ^ k) := by
-        gcongr
+        exact add_le_add (mul_le_mul_of_nonneg_left hpow hD) le_rfl
       _ = (D + 4 * K) * 16 ^ k := by ring
   rw [moserStepCoefficient, moserStepConstant, htime, hgradient]
   change
@@ -589,7 +633,11 @@ theorem moserStepCoefficient_le
       ((t₁ - a + 1) * (D + 4 * K) + K) * 16 ^ k
   calc
     _ ≤ (t₁ - a + 1) * ((D + 4 * K) * 16 ^ k) + K * 16 ^ k := by
-      gcongr
+      have hcost_nonneg : 0 ≤ D * 2 ^ k + 4 * (K * 16 ^ k) :=
+        add_nonneg (mul_nonneg hD (pow_nonneg (by norm_num) k))
+          (mul_nonneg (by norm_num) (mul_nonneg hK (pow_nonneg (by norm_num) k)))
+      exact add_le_add
+        (mul_le_mul hduration_le hcost_le hcost_nonneg hduration_max_nonneg) le_rfl
     _ = ((t₁ - a + 1) * (D + 4 * K) + K) * 16 ^ k := by ring
 
 theorem moserLocalizedMass_succ_le_majorant
@@ -612,9 +660,8 @@ theorem moserLocalizedMass_succ_le_majorant
           moserLocalizedMass (I := I) (M := M) (Module.finrank ℝ E)
             rho u p₀ a τ t₁ k) ^ parabolicMoserGain (Module.finrank ℝ E) := by
   let n := Module.finrank ℝ E
-  let : NeZero n := by
-    refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+  let : NeZero n :=
+    ⟨Nat.ne_of_gt (Nat.cast_pos.mp ((by norm_num : (0 : ℝ) < 2).trans hdim))⟩
   let C := localizedSobolevConstant (I := I) (M := M) g hdim
   let A := moserStepConstant (I := I) rho a τ t₁
   let coefficient := moserStepCoefficient (I := I) rho a τ t₁ k
@@ -629,20 +676,27 @@ theorem moserLocalizedMass_succ_le_majorant
   have hcoefficient_le : coefficient ≤ A * 16 ^ k :=
     moserStepCoefficient_le rho haτ hτt₁ k
   have hA_le : A * 16 ^ k * L ≤ max 1 A * 16 ^ k * L := by
-    gcongr
-    exact le_max_right 1 A
+    exact mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (le_max_right 1 A) (pow_nonneg (by norm_num) k)) hL
   have hfirst := moserLocalizedMass_succ_le_of_subsolution
     (I := I) (M := M) g hdim rho u hu hpos hp₀ haτ hτt₁ hpde k
   calc
     _ ≤ C * (coefficient * L) ^ gain := by
       simpa only [n, C, coefficient, L, gain] using hfirst
     _ ≤ C * (A * 16 ^ k * L) ^ gain := by
-      gcongr
+      have hbase : coefficient * L ≤ A * 16 ^ k * L :=
+        mul_le_mul_of_nonneg_right hcoefficient_le hL
+      have hbase_nonneg : 0 ≤ coefficient * L := mul_nonneg hcoefficient hL
+      exact mul_le_mul_of_nonneg_left
+        (Real.rpow_le_rpow hbase_nonneg hbase hgain) hC
     _ ≤ max 1 C * (A * 16 ^ k * L) ^ gain := by
-      gcongr
-      exact le_max_right 1 C
+      have hleft_nonneg : 0 ≤ A * 16 ^ k * L :=
+        mul_nonneg (mul_nonneg hA (pow_nonneg (by norm_num) k)) hL
+      exact mul_le_mul_of_nonneg_right (le_max_right 1 C)
+        (Real.rpow_nonneg hleft_nonneg gain)
     _ ≤ max 1 C * ((max 1 A * 16 ^ k) * L) ^ gain := by
-      have hleft_nonneg : 0 ≤ A * 16 ^ k * L := by positivity
+      have hleft_nonneg : 0 ≤ A * 16 ^ k * L :=
+        mul_nonneg (mul_nonneg hA (pow_nonneg (by norm_num) k)) hL
       have hrpow := Real.rpow_le_rpow hleft_nonneg hA_le hgain
       exact mul_le_mul_of_nonneg_left hrpow
         ((by norm_num : (0 : ℝ) ≤ 1).trans (le_max_left 1 C))
@@ -674,9 +728,8 @@ theorem moserNormalizedMass_succ_le_of_subsolution
         moserNormalizedMass (I := I) (M := M) (Module.finrank ℝ E)
           rho u p₀ a τ t₁ k := by
   let n := Module.finrank ℝ E
-  let : NeZero n := by
-    refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+  let : NeZero n :=
+    ⟨Nat.ne_of_gt (Nat.cast_pos.mp ((by norm_num : (0 : ℝ) < 2).trans hdim))⟩
   let C := max 1 (localizedSobolevConstant (I := I) (M := M) g hdim)
   let A := max 1 (moserStepConstant (I := I) rho a τ t₁)
   let L := moserLocalizedMass (I := I) (M := M) n rho u p₀ a τ t₁ k
@@ -719,9 +772,8 @@ theorem moserNormalizedMass_le_of_subsolution
         moserNormalizedMass (I := I) (M := M) (Module.finrank ℝ E)
           rho u p₀ a τ t₁ 0 := by
   let n := Module.finrank ℝ E
-  let : NeZero n := by
-    refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+  let : NeZero n :=
+    ⟨Nat.ne_of_gt (Nat.cast_pos.mp ((by norm_num : (0 : ℝ) < 2).trans hdim))⟩
   let theta := parabolicMoserDecay n
   let C := max 1 (localizedSobolevConstant (I := I) (M := M) g hdim)
   let A := max 1 (moserStepConstant (I := I) rho a τ t₁)
@@ -768,9 +820,8 @@ theorem local_boundedness_of_subsolution
     ∀ t ∈ Ioo τ t₁, ∀ x : M, 1 < rho.toFun x →
       u t x ≤ moserLocalBound (I := I) (M := M) g hdim rho u p₀ a τ t₁ := by
   let n := Module.finrank ℝ E
-  let : NeZero n := by
-    refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+  let : NeZero n :=
+    ⟨Nat.ne_of_gt (Nat.cast_pos.mp ((by norm_num : (0 : ℝ) < 2).trans hdim))⟩
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
   let ν := (volume : Measure ℝ).prod μ
   let V : Set M := {x | 1 < rho.toFun x}
@@ -837,7 +888,7 @@ theorem local_boundedness_of_subsolution
         L = L ^ (1 : ℝ) := (Real.rpow_one L).symm
         _ = L ^ ((1 / p) * p) := by
           congr 2
-          field_simp [hp.ne']
+          rw [div_mul_cancel₀ 1 hp.ne']
         _ = (L ^ (1 / p)) ^ p := by
           rw [Real.rpow_mul hL]
         _ ≤ bound ^ p :=
@@ -880,7 +931,8 @@ theorem reciprocal_local_boundedness_of_supersolution
   intro t ht x
   have h := rpow_subsolution_of_supersolution
     (I := I) (M := M) g u (fun _ _ => 0) hu hpos
-    (q := -1) (by norm_num) (t := t) (x := x) (by simpa using hpde t ht x)
+    (q := -1) (by norm_num) (t := t) (x := x)
+      (by simpa only [add_zero] using hpde t ht x)
   simpa only [v, Real.rpow_neg_one, rpowSource, mul_zero, add_zero] using h
 
 theorem reciprocal_local_boundedness_of_supersolution_rpow
@@ -918,8 +970,10 @@ theorem reciprocal_local_boundedness_of_supersolution_rpow
     intro t ht x
     have h := rpow_subsolution_of_supersolution
       (I := I) (M := M) g u (fun _ _ => 0) hu hpos
-      (q := -p / 2) (by linarith) (t := t) (x := x)
-      (by simpa using hpde t ht x)
+      (q := -p / 2)
+        (by rw [neg_div]; exact neg_nonpos.mpr (div_nonneg hp.le (by norm_num)))
+        (t := t) (x := x)
+      (by simpa only [add_zero] using hpde t ht x)
     simpa only [v, rpowSource, mul_zero, add_zero] using h
   have hB : 0 ≤ B := (Real.exp_pos _).le
   have hD : 0 ≤ D := by
@@ -952,6 +1006,28 @@ theorem reciprocal_local_boundedness_of_supersolution_rpow
   rw [hvpower, hright] at hpower
   exact hpower
 
+private theorem rpow_reverse_holder_constant_mul
+    {B N p q : ℝ} (hB : 0 < B) (hN : 0 < N)
+    (hp : 0 < p) (hpq : p ≤ q) :
+    N ^ (p / q) * (B ^ (2 / p) * N) ^ (1 - p / q) =
+      (B ^ (2 : ℝ)) ^ (1 / p - 1 / q) * N := by
+  have hratio : 0 ≤ p / q := div_nonneg hp.le (hp.trans_le hpq).le
+  have hsratio : 0 ≤ 1 - p / q :=
+    sub_nonneg.mpr ((div_le_one (hp.trans_le hpq)).2 hpq)
+  rw [Real.mul_rpow (Real.rpow_nonneg hB.le _) hN.le]
+  rw [← Real.rpow_mul hB.le, ← Real.rpow_mul hB.le]
+  have hsum : p / q + (1 - p / q) = 1 := by ring
+  calc
+    N ^ (p / q) *
+          (B ^ (2 / p * (1 - p / q)) * N ^ (1 - p / q)) =
+        B ^ (2 / p * (1 - p / q)) *
+          (N ^ (p / q) * N ^ (1 - p / q)) := by ring
+    _ = B ^ (2 / p * (1 - p / q)) * N := by
+      rw [← Real.rpow_add_of_nonneg hN.le hratio hsratio, hsum, Real.rpow_one]
+    _ = B ^ (2 * (1 / p - 1 / q)) * N := by
+      congr 1
+      field_simp [hp.ne', (hp.trans_le hpq).ne']
+
 theorem localizedSpacetimeRpowNorm_inv_reverse_holder_of_supersolution
     (g : SmoothRiemannianMetric I M)
     (hdim : 2 < (Module.finrank ℝ E : ℝ))
@@ -963,7 +1039,7 @@ theorem localizedSpacetimeRpowNorm_inv_reverse_holder_of_supersolution
     {p q a τ t₁ c d : ℝ}
     (hp : 0 < p) (hpq : p ≤ q)
     (haτ : a < τ) (hτt₁ : τ ≤ t₁)
-    (hac : a ≤ c) (hτc : τ < c) (hcd : c ≤ d) (hdt₁ : d < t₁)
+    (hac : a ≤ c) (hτc : τ < c) (hdt₁ : d < t₁)
     (hinner : ∀ x, inner.toFun x ≠ 0 → 1 < rho.toFun x)
     (hcutoff : ∀ x,
       inner.toFun x ^ 2 ≤ (spatialMoserCutoff rho 0).toFun x ^ 2)
@@ -987,90 +1063,59 @@ theorem localizedSpacetimeRpowNorm_inv_reverse_holder_of_supersolution
     rho v 2 a τ t₁ 0
   let N := localizedSpacetimeRpowNorm (I := I) (M := M)
     (spatialMoserCutoff rho 0) f p a t₁
-  let S := B ^ (2 / p) * D ^ (1 / p)
+  let S := B ^ (2 / p) * N
   change localizedSpacetimeRpowNorm (I := I) (M := M) inner f q c d ≤
     (B ^ (2 : ℝ)) ^ (1 / p - 1 / q) * N
-  have hf : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun z : ℝ × M => f z.1 z.2) := by
-    simpa only [f, Real.rpow_neg_one] using
-      contMDiff_rpow_of_pos hu hpos (-1 : ℝ)
+  have hf : Continuous (fun z : ℝ × M => f z.1 z.2) :=
+    hu.continuous.inv₀ (fun z => (hpos z.1 z.2).ne')
   have hfpos : ∀ t x, 0 < f t x := fun t x => inv_pos.mpr (hpos t x)
   have hD_eq : D = localizedSpacetimeRpowMoment (I := I) (M := M)
-      (spatialMoserCutoff rho 0) f p a t₁ := by
-    calc
-      D = localizedSpacetimeRpowMoment (I := I) (M := M)
-          (spatialMoserCutoff rho 0) u (-p) a t₁ := by
-        simpa only [D, v, neg_div] using
-          (moserLocalizedMass_rpow_half_eq_localizedSpacetimeRpowMoment
-            (I := I) (M := M) (Module.finrank ℝ E) rho u hu hpos
-              (p := -p) (τ := τ) (haτ.le.trans hτt₁))
-      _ = localizedSpacetimeRpowMoment (I := I) (M := M)
-          (spatialMoserCutoff rho 0) f p a t₁ := by
-        symm
-        simpa only [f] using
-          (localizedSpacetimeRpowMoment_inv (I := I) (M := M)
-            (spatialMoserCutoff rho 0) u p a t₁)
-  have hD : 0 < D := by
-    rw [hD_eq]
-    exact localizedSpacetimeRpowMoment_pos (I := I) (M := M)
-      (spatialMoserCutoff rho 0) f hf.continuous hfpos p a t₁ hmeasure
+      (spatialMoserCutoff rho 0) f p a t₁ :=
+    (moserLocalizedMass_rpow_half_eq_localizedSpacetimeRpowMoment
+      (I := I) (M := M) (Module.finrank ℝ E) rho u hu hpos
+        (p := -p) (τ := τ) (haτ.le.trans hτt₁)).trans
+      (localizedSpacetimeRpowMoment_inv (I := I) (M := M)
+        (spatialMoserCutoff rho 0) u p a t₁).symm
+  have hDroot : D ^ (1 / p) = N :=
+    congrArg (fun r : ℝ => r ^ (1 / p)) hD_eq
+  have hN : 0 < N :=
+    Real.rpow_pos_of_pos
+      (localizedSpacetimeRpowMoment_pos (I := I) (M := M)
+        (spatialMoserCutoff rho 0) f hf hfpos p a t₁ hmeasure) _
   have hB : 0 < B := Real.exp_pos _
   have hS : 0 < S := mul_pos
-    (Real.rpow_pos_of_pos hB _) (Real.rpow_pos_of_pos hD _)
+    (Real.rpow_pos_of_pos hB _) hN
   have hpoint : ∀ t ∈ Icc c d, ∀ x, inner.toFun x ≠ 0 → f t x ≤ S := by
     intro t ht x hx
     have htInterior : t ∈ Ioo τ t₁ :=
       ⟨hτc.trans_le ht.1, ht.2.trans_lt hdt₁⟩
-    change (u t x)⁻¹ ≤ B ^ (2 / p) * D ^ (1 / p)
-    simpa only [B, D, v] using
-      (reciprocal_local_boundedness_of_supersolution_rpow
-        (I := I) (M := M) g hdim rho u hu hpos hp haτ hτt₁ hpde
-          t htInterior x (hinner x hx))
+    calc
+      f t x ≤ B ^ (2 / p) * D ^ (1 / p) :=
+        reciprocal_local_boundedness_of_supersolution_rpow
+          (I := I) (M := M) g hdim rho u hu hpos hp haτ hτt₁ hpde
+            t htInterior x (hinner x hx)
+      _ = S := congrArg (fun r : ℝ => B ^ (2 / p) * r) hDroot
   have hinterpolation := localizedSpacetimeRpowNorm_le_of_bound_on_cutoff
-    (I := I) (M := M) inner f hf.continuous hfpos hp hpq hcd hS hpoint
-  have hmono : localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d ≤ N := by
-    simpa only [N] using
-      (localizedSpacetimeRpowNorm_mono_measure
-        (I := I) (M := M) f hf.continuous hfpos hp hac hdt₁.le hcutoff)
+    (I := I) (M := M) inner f hf hfpos hp hpq hS hpoint
+  have hmono : localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d ≤ N :=
+    localizedSpacetimeRpowNorm_mono_measure
+      (I := I) (M := M) f hf hfpos hp hac hdt₁.le hcutoff
   have hratio : 0 ≤ p / q := div_nonneg hp.le (hp.trans_le hpq).le
   have hinnerNorm : 0 ≤
       localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d :=
     localizedSpacetimeRpowNorm_nonneg (I := I) (M := M)
       inner f (fun t x => (hfpos t x).le) p c d
-  have hN : 0 < N := by
-    dsimp only [N, localizedSpacetimeRpowNorm]
-    rw [← hD_eq]
-    exact Real.rpow_pos_of_pos hD _
   have hfirst :
       localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d ^ (p / q) ≤
         N ^ (p / q) := Real.rpow_le_rpow hinnerNorm hmono hratio
-  have hsratio : 0 ≤ 1 - p / q := by
-    exact sub_nonneg.mpr ((div_le_one (hp.trans_le hpq)).2 hpq)
-  have hDroot : D ^ (1 / p) = N := by
-    dsimp only [N, localizedSpacetimeRpowNorm]
-    rw [← hD_eq]
   calc
     localizedSpacetimeRpowNorm (I := I) (M := M) inner f q c d ≤
         localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d ^ (p / q) *
           S ^ (1 - p / q) := hinterpolation
     _ ≤ N ^ (p / q) * S ^ (1 - p / q) :=
       mul_le_mul_of_nonneg_right hfirst (Real.rpow_nonneg hS.le _)
-    _ = (B ^ (2 : ℝ)) ^ (1 / p - 1 / q) * N := by
-      dsimp only [S]
-      rw [hDroot, Real.mul_rpow (Real.rpow_nonneg hB.le _) hN.le]
-      rw [← Real.rpow_mul hB.le, ← Real.rpow_mul hB.le]
-      have hsum : p / q + (1 - p / q) = 1 := by ring
-      calc
-        N ^ (p / q) *
-              (B ^ (2 / p * (1 - p / q)) * N ^ (1 - p / q)) =
-            B ^ (2 / p * (1 - p / q)) *
-              (N ^ (p / q) * N ^ (1 - p / q)) := by ring
-        _ = B ^ (2 / p * (1 - p / q)) * N := by
-          rw [← Real.rpow_add_of_nonneg hN.le hratio hsratio, hsum,
-            Real.rpow_one]
-        _ = B ^ (2 * (1 / p - 1 / q)) * N := by
-          congr 1
-          field_simp [hp.ne', (hp.trans_le hpq).ne']
+    _ = (B ^ (2 : ℝ)) ^ (1 / p - 1 / q) * N :=
+      rpow_reverse_holder_constant_mul hB hN hp hpq
 
 end DifferentialGeometry.Analysis.Parabolic.Moser
 

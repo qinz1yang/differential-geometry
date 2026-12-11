@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -9,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,12 +32,12 @@ private theorem metricTraceFirstTwo0SAt_zero
           (s + 2) x)
         tail = 0 := by
   rw [metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g
-    (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x)
-    (fun k l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent (I := I) g x k
+    (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x)
+    (fun k l : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E =>
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x k
         l
         (extChartAt I x x))
-    (Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+    (Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
       (I := I) g x)
     (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (s + 2) x)
@@ -60,7 +64,7 @@ theorem tensorHeat0SMetricAt_apply
   exact roughLap0STensor_apply (I := I) g nabla2A tail
 
 def tensorHeat0SAt
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (t : Time) {x : M} {s : ℕ}
     (nabla2A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (s + 2) x) :
@@ -69,7 +73,7 @@ def tensorHeat0SAt
 
 @[simp]
 theorem tensorHeat0SAt_apply
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (t : Time) {x : M} {s : ℕ}
     (nabla2A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (s + 2) x)
@@ -96,7 +100,7 @@ theorem tensorDrift0SAt_apply
     (tail : Fin s -> TangentSpace I x) :
     tensorDrift0SAt (I := I) X nablaA tail =
       nablaA (Fin.cons (X x) tail) := by
-  exact Tensor0SBundle.tensor0S_curry_apply_cons (I := I) s nablaA (X x) tail
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons (I := I) s nablaA (X x) tail
 
 def tensorHeatWithDrift0SMetricAt
     (g : SmoothRiemannianMetric I M)
@@ -125,7 +129,7 @@ theorem tensorHeatWithDrift0SMetricAt_apply
   simp [tensorHeatWithDrift0SMetricAt]
 
 def tensorHeatWithDrift0SAt
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (t : Time) (X : (x : M) -> TangentSpace I x)
     {x : M} {s : ℕ}
     (nabla2A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -137,7 +141,7 @@ def tensorHeatWithDrift0SAt
 
 @[simp]
 theorem tensorHeatWithDrift0SAt_apply
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (t : Time) (X : (x : M) -> TangentSpace I x)
     {x : M} {s : ℕ}
     (nabla2A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -177,7 +181,7 @@ theorem tensorHeatWithDrift2MetricAt_apply
   simp [tensorHeatWithDrift2MetricAt]
 
 def tensorHeatWithDrift2At
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (t : Time) (X : (x : M) -> TangentSpace I x)
     {x : M}
     (nabla2A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -189,7 +193,7 @@ def tensorHeatWithDrift2At
 
 @[simp]
 theorem tensorHeatWithDrift2At_apply
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (t : Time) (X : (x : M) -> TangentSpace I x)
     {x : M}
     (nabla2A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -283,7 +287,7 @@ theorem tensorHeatWithDrift2QuadMetricAt_zero
   simp
 
 def tensorHeatWithDrift2QuadAt
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (t : Time) (X : (x : M) -> TangentSpace I x)
     {x : M}
     (nabla2A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -295,7 +299,7 @@ def tensorHeatWithDrift2QuadAt
 
 @[simp]
 theorem tensorHeatWithDrift2QuadAt_eq
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (t : Time) (X : (x : M) -> TangentSpace I x)
     {x : M}
     (nabla2A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -309,7 +313,7 @@ theorem tensorHeatWithDrift2QuadAt_eq
   exact tensorHeatWithDrift2QuadMetricAt_eq (I := I) (G.metric t) X nabla2A nablaA v
 
 theorem tensorHeatWithDrift2QuadAt_zero
-    (G : MetricConnectionFamily (I := I) (M := M) Time)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Time)
     (t : Time) (X : (x : M) -> TangentSpace I x)
     {x : M} (v : TangentSpace I x) :
     tensorHeatWithDrift2QuadAt (I := I) G t X

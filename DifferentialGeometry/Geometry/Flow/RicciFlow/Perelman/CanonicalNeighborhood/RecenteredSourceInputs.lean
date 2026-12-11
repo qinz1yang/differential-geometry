@@ -1,19 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessParabolicTransport
+module
+
+public import DifferentialGeometry.Analysis.Real.Inequalities
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessParabolicTransport
+public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Geometry.Curvature.OperatorScaling
+public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
-
-theorem recenterScale_bounds (A : ℝ) :
-    A < max (A + 1) 3 ∧ 2 < max (A + 1) 3 := by
-  constructor
-  · linarith [le_max_left (A + 1) (3 : ℝ)]
-  · linarith [le_max_right (A + 1) (3 : ℝ)]
 
 theorem parabolicTime_mem_recenteredWindow {Hd s B u : ℝ} (hB : 0 < B)
     (hs : s ≤ 0) (hu : u ∈ Set.Icc (-(B * (Hd + s))) 0) :
@@ -25,54 +29,24 @@ theorem parabolicTime_mem_recenteredWindow {Hd s B u : ℝ} (hB : 0 < B)
   change -Hd ≤ s + u / B ∧ s + u / B ≤ 0
   constructor <;> linarith
 
-theorem recenteredDepth_ge_half {Hd s B : ℝ} (hB : 0 ≤ B)
-    (hs : -(Hd / 2) ≤ s) :
-    B * Hd / 2 ≤ B * (Hd + s) := by
-  nlinarith [mul_le_mul_of_nonneg_left hs hB]
-
-theorem tendsto_recenteredDepth {iota : Type*} {l : Filter iota}
-    {Hd s : iota → ℝ} {B : ℝ} (hB : 0 < B)
-    (hHd : Filter.Tendsto Hd l Filter.atTop)
-    (hs : ∀ᶠ i in l, -(Hd i / 2) ≤ s i) :
-    Filter.Tendsto (fun i => B * (Hd i + s i)) l Filter.atTop := by
-  refine Filter.tendsto_atTop.2 fun b => ?_
-  filter_upwards [hHd.eventually_ge_atTop (2 * b / B), hs] with i hi hsi
-  have hmul := (div_le_iff₀ hB).1 hi
-  have hhalf := recenteredDepth_ge_half hB.le hsi
-  nlinarith
-
-theorem rescalePinchingFunction_rescale (B Q : ℝ) (Phi : ℝ → ℝ) :
-    rescalePinchingFunction B (rescalePinchingFunction Q Phi) =
-      rescalePinchingFunction (B * Q) Phi := by
-  funext u
-  simp only [rescalePinchingFunction, mul_inv]
-  have harg : Q * (B * u) = B * Q * u := by ring
-  rw [harg]
-  ring
-
-theorem recentered_noncollapse_scale {B : ℝ} (hB : 0 ≤ B) (Q sigma : ℝ) :
-    Real.sqrt B * (Real.sqrt Q * sigma) = Real.sqrt (B * Q) * sigma := by
-  rw [Real.sqrt_mul hB]
-  ring
-
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [IsManifold I 1 M] {D : RealTimeInterval}
+  [IsManifold I 1 M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem isGoodPoint_recentered_of_two_le
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Hd s B eps kappa : ℝ} (hB : 1 ≤ B) (hs : s ≤ 0)
     (hts : s ∈ D.carrier)
     (hgood : ∀ (x : M) (t : ℝ), t ∈ Set.Icc (-Hd) 0 →
-      2 ≤ S.scalar t x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S x t)
+      2 ≤ S.scalar t x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t)
     {x : M} {u : ℝ} (hu : u ∈ Set.Icc (-(B * (Hd + s))) 0)
-    (hR : 2 ≤ (parabolicSolution S s B (lt_of_lt_of_le zero_lt_one hB) hts).scalar u x) :
+    (hR : 2 ≤ (parabolicSolution S s B (lt_of_lt_of_le zero_lt_one hB)).scalar u x) :
     IsGoodPoint.{u, uE, uH} (I := I) eps kappa
-      (parabolicSolution S s B (lt_of_lt_of_le zero_lt_one hB) hts) x u := by
+      (parabolicSolution S s B (lt_of_lt_of_le zero_lt_one hB)) (parabolicInterval D s B hts) x u := by
   have hBpos : 0 < B := lt_of_lt_of_le zero_lt_one hB
   apply (isGoodPoint_paraSolution_iff S s B hBpos hts u x eps kappa).2
   apply hgood x (parabolicTime s B u) (parabolicTime_mem_recenteredWindow hBpos hs hu)
@@ -82,26 +56,26 @@ theorem isGoodPoint_recentered_of_two_le
   linarith
 
 theorem recenteredSource_inputs [T2Space M] [SigmaCompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Hd s B eps kappa rho : ℝ} (hB : 2 < B)
     (hs : s ∈ Set.Icc (-Hd) 0)
     (hwindow : Set.Icc (-Hd) 0 ⊆ D.carrier)
     {Phi : ℝ → ℝ}
     (hpinch : PhiAlmostNonnegative (I := I) (M := M) S (Set.Icc (-Hd) 0) Phi)
-    (hnc : SpatiallyKappaNoncollapsedBelowScale (I := I) S kappa rho)
+    (hnc : SpatiallyKappaNoncollapsedBelowScale (I := I) S D kappa rho)
     (hgood : ∀ (x : M) (t : ℝ), t ∈ Set.Icc (-Hd) 0 →
-      2 ≤ S.scalar t x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S x t)
+      2 ≤ S.scalar t x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa S D x t)
     {w : M} (hw : S.scalar s w = B) :
     let hBpos : 0 < B := lt_trans (by norm_num : (0 : ℝ) < 2) hB
-    let SR := parabolicSolution S s B hBpos (hwindow hs)
+    let SR := parabolicSolution S s B hBpos
     SR.scalar 0 w = 1 ∧
-      IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR w 0 ∧
+      IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR (parabolicInterval D s B (hwindow hs)) w 0 ∧
       Set.Icc (-(B * (Hd + s))) 0 ⊆ (parabolicInterval D s B (hwindow hs)).carrier ∧
       (∀ (x : M) (u : ℝ), u ∈ Set.Icc (-(B * (Hd + s))) 0 →
-        2 ≤ SR.scalar u x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR x u) ∧
+        2 ≤ SR.scalar u x → IsGoodPoint.{u, uE, uH} (I := I) eps kappa SR (parabolicInterval D s B (hwindow hs)) x u) ∧
       PhiAlmostNonnegative (I := I) (M := M) SR (Set.Icc (-(B * (Hd + s))) 0)
-        (rescalePinchingFunction B Phi) ∧
-      SpatiallyKappaNoncollapsedBelowScale (I := I) SR kappa (Real.sqrt B * rho) := by
+        (DifferentialGeometry.Analysis.rescalePinchingFunction B Phi) ∧
+      SpatiallyKappaNoncollapsedBelowScale (I := I) SR (DifferentialGeometry.RicciFlow.parabolicInterval D s B (hwindow hs)) kappa (Real.sqrt B * rho) := by
   dsimp only
   have hBpos : 0 < B := by linarith
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -115,11 +89,57 @@ theorem recenteredSource_inputs [T2Space M] [SigmaCompactSpace M]
   · intro x u hu hR
     exact isGoodPoint_recentered_of_two_le S (by linarith) hs.2 (hwindow hs)
       hgood hu hR
-  · have htransport := phiAlmostNonnegative_paraSolution S hBpos (hwindow hs) hpinch
+  · have htransport := phiAlmostNonnegative_paraSolution (tau := s) S hBpos hpinch
     intro u hu x
     exact htransport u (parabolicTime_mem_recenteredWindow hBpos hs.2 hu) x
   · exact parabolic_spatial_noncollapse S s B hBpos (hwindow hs) kappa rho hnc
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
+
+section NormalizedPinching
+noncomputable section
+
+open Set Filter
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+
+universe u
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+  PointedFlowData.t2TangentBundle
+
+theorem NormalizedSequence.curvatureOperatorLowerBoundAt_scaleMetric
+    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
+    (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ)
+    {Q : ℝ} (hQ : 0 < Q) (t : ℝ) (ht : t / Q ∈ (X.interval i).carrier)
+    (y : (X.term i).M) :
+    let g := scaleMetric Q hQ ((X.term i).S.metric (t / Q))
+    curvatureOperatorLowerBoundAt g y (metricAlgebraicCurvatureTensorAt g y)
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Q * X.scale i) Phi (metricScalarAt g y)) := by
+  let g := (X.term i).S.metric (t / Q)
+  have hbase := X.pinching i (t / Q) ht y
+  have hp : curvatureOperatorLowerBoundAt g y (metricAlgebraicCurvatureTensorAt g y)
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (metricScalarAt g y)) := by
+    exact hbase
+  dsimp only
+  rw [curvatureOperatorLowerBoundAt_scaleMetric_iff]
+  have hcoefficient : Q * DifferentialGeometry.Analysis.rescalePinchingFunction (Q * X.scale i) Phi
+      (metricScalarAt (scaleMetric Q hQ g) y) =
+      DifferentialGeometry.Analysis.rescalePinchingFunction (X.scale i) Phi (metricScalarAt g y) := by
+    rw [metricScalarAt_scaleMetric, DifferentialGeometry.Analysis.rescalePinchingFunction, DifferentialGeometry.Analysis.rescalePinchingFunction]
+    rw [show Q * X.scale i * (Q⁻¹ * metricScalarAt g y) =
+      X.scale i * metricScalarAt g y by field_simp]
+    rw [mul_inv]
+    field_simp
+  change curvatureOperatorLowerBoundAt g y (metricAlgebraicCurvatureTensorAt g y) _
+  rw [hcoefficient]
+  exact hp
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end
+end NormalizedPinching

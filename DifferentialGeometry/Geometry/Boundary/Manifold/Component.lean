@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff
@@ -8,7 +12,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

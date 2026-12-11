@@ -1,7 +1,31 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.WeightedIntegrability
+module
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.WeightedIntegrability
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -9,10 +33,10 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -20,14 +44,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension hiding chartTargetEuclid
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
@@ -37,7 +57,6 @@ section ExplicitNormBound
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
 
 theorem eLpNorm_weighted_contDiffOn_mul_le
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -66,7 +85,7 @@ theorem eLpNorm_weighted_contDiffOn_mul_le
   · refine ⟨1, zero_le_one, ?_⟩
     have htop : eLpNorm w 2 μw = (⊤ : ℝ≥0∞) := top_unique (not_lt.mp hw)
     change eLpNorm (fun y => c y * w y) 2 μw ≤ ENNReal.ofReal 1 * eLpNorm w 2 μw
-    rw [htop, ENNReal.ofReal_one, one_mul]
+    rw [htop, _root_.ENNReal.ofReal_one, one_mul]
     exact le_top
   have hcontOn_K : ContinuousOn c K := hc.continuousOn.mono hK_in
   have hbdd : ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ‖c y‖ ≤ C := by
@@ -95,7 +114,7 @@ theorem eLpNorm_weighted_contDiffOn_mul_le
       eLpNorm (fun y => (C : ℝ) • w y) 2 μw
         = ENNReal.ofReal C * eLpNorm w 2 μw := by
     have h := eLpNorm_const_smul (μ := μw) (p := 2) (C : ℝ) w
-    rw [Real.enorm_of_nonneg hC_nn] at h
+    rw [Real.eNorm_of_nonneg hC_nn] at h
     change eLpNorm (fun y => (C : ℝ) • w y) 2 μw =
       ENNReal.ofReal C * eLpNorm w 2 μw at h
     exact h
@@ -155,7 +174,7 @@ theorem eLpNorm_weighted_contDiffOn_mul_le_uniform
       eLpNorm (fun y => (C : ℝ) • w y) 2 μw
         = ENNReal.ofReal C * eLpNorm w 2 μw := by
     have h := eLpNorm_const_smul (μ := μw) (p := 2) (C : ℝ) w
-    rw [Real.enorm_of_nonneg hC_nn] at h
+    rw [Real.eNorm_of_nonneg hC_nn] at h
     change eLpNorm (fun y => (C : ℝ) • w y) 2 μw =
       ENNReal.ofReal C * eLpNorm w 2 μw at h
     exact h
@@ -166,9 +185,9 @@ theorem eLpNorm_weighted_contDiffOn_mul_le_uniform
 
 end ExplicitNormBound
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound
 
 end

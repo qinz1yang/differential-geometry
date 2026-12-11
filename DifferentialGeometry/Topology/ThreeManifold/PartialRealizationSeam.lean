@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationAnalytic
-import DifferentialGeometry.Topology.Attachment.SequentialGluing
+module
+
+public import Mathlib.Data.Set.Inclusion
+public import DifferentialGeometry.Topology.Attachment.SequentialGluing
+public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationAnalytic
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,17 +23,6 @@ universe u
 
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "Tube" => S² × Set.Icc (-2 : ℝ) 2
-
-theorem sphereToClosedCell_injective : Function.Injective sphereToClosedCell := by
-  intro z w h
-  exact Subtype.ext (congrArg (fun u : ClosedCell 3 => (u : EuclideanSpace ℝ (Fin 3))) h)
-
-theorem isEmbedding_sphereToClosedCell : Topology.IsEmbedding sphereToClosedCell :=
-  ⟨Topology.IsInducing.subtypeVal.of_comp_iff.mp
-      (show Topology.IsInducing
-        ((Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) ∘ sphereToClosedCell)
-        from Topology.IsInducing.subtypeVal),
-    sphereToClosedCell_injective⟩
 
 theorem tubeEndLevel_false_ne_true : tubeEndLevel false ≠ tubeEndLevel true := by
   intro h
@@ -64,11 +58,19 @@ theorem flagBoundary_injective (S : Finset G.Edge) (e : G.Edge) (b : Bool) :
   intro z w h
   have hb : (G.flag e b).ball (sphereToClosedCell z) =
       (G.flag e b).ball (sphereToClosedCell w) := congrArg Subtype.val h
-  exact sphereToClosedCell_injective ((G.flag e b).ball_embedding.isEmbedding.injective hb)
+  exact Set.inclusion_injective
+    (s := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+    (t := {x | ‖x‖ ≤ 1})
+    (fun x hx => le_of_eq (by simpa only [Metric.mem_sphere, dist_zero_right] using hx))
+    ((G.flag e b).ball_embedding.isEmbedding.injective hb)
 
 theorem isEmbedding_flagBoundaryPoint (S : Finset G.Edge) (e : G.Edge) (b : Bool) :
     Topology.IsEmbedding (G.flagBoundaryPoint S e b) :=
-  ((G.flag e b).ball_embedding.isEmbedding.comp isEmbedding_sphereToClosedCell).codRestrict
+  ((G.flag e b).ball_embedding.isEmbedding.comp
+    (Topology.IsEmbedding.inclusion
+      (s := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+      (t := {x | ‖x‖ ≤ 1})
+      (fun x hx => le_of_eq (by simpa only [Metric.mem_sphere, dist_zero_right] using hx)))).codRestrict
     {x | x ∉ G.removedBallSet S (G.endpoint e b)} fun z => (G.flagBoundaryPoint S e b z).2
 
 def stepLeftLeg (S : Finset G.Edge) (e : G.Edge) : Bool → S² → G.stepCarrier S e
@@ -311,15 +313,11 @@ theorem stepBoundaryGluing_setoid_eq_sup (S : Finset G.Edge) (e : G.Edge) :
   rw [huniv, BoundaryGluing.setoid_restrict_univ] at hsup
   exact hsup
 
-theorem t2Space_stepQuotient (S : Finset G.Edge) (e : G.Edge)
-    [CompactSpace (G.stepCarrier S e)] : T2Space (G.stepQuotient S e) :=
-  Homeomorph.t2Space (G.stepQuotientHomeomorphBoundaryGluing S e).symm
-
 abbrev assemblyCarrier (S : Finset G.Edge) : Type u :=
   (Σ v : G.Vertex, G.puncturedCarrier S v) ⊕
     (Σ f : {f : G.Edge // f ∈ S}, G.cylinderCarrier f.1)
 
-def stepAssemblyRel (S : Finset G.Edge) (e : G.Edge) :
+def stepGluingRel (S : Finset G.Edge) (e : G.Edge) :
     G.assemblyCarrier (insert e S) → G.assemblyCarrier (insert e S) → Prop :=
   fun x y =>
     (∃ z : S², x = Sum.inl ⟨G.endpoint e false,
@@ -335,22 +333,22 @@ def stepAssemblyRel (S : Finset G.Edge) (e : G.Edge) :
       x = Sum.inl ⟨G.endpoint e true,
         G.flagBoundaryPoint (insert e S) e true z⟩)
 
-theorem stepAssemblyRel_quot_mk_pointSet (S : Finset G.Edge) (e : G.Edge) :
-    Continuous (Quot.mk (G.stepAssemblyRel S e)) ∧
-      Function.Surjective (Quot.mk (G.stepAssemblyRel S e)) ∧
-      (∀ z : S², Quot.mk (G.stepAssemblyRel S e)
+theorem stepRel_quot_mk_pointSet (S : Finset G.Edge) (e : G.Edge) :
+    Continuous (Quot.mk (G.stepGluingRel S e)) ∧
+      Function.Surjective (Quot.mk (G.stepGluingRel S e)) ∧
+      (∀ z : S², Quot.mk (G.stepGluingRel S e)
           (Sum.inl ⟨G.endpoint e false,
             G.flagBoundaryPoint (insert e S) e false z⟩) =
-        Quot.mk (G.stepAssemblyRel S e)
+        Quot.mk (G.stepGluingRel S e)
           (Sum.inr ⟨⟨e, Finset.mem_insert_self e S⟩, (z, tubeEndLevel false)⟩)) ∧
-      (∀ z : S², Quot.mk (G.stepAssemblyRel S e)
+      (∀ z : S², Quot.mk (G.stepGluingRel S e)
           (Sum.inr ⟨⟨e, Finset.mem_insert_self e S⟩, (z, tubeEndLevel true)⟩) =
-        Quot.mk (G.stepAssemblyRel S e)
+        Quot.mk (G.stepGluingRel S e)
           (Sum.inl ⟨G.endpoint e true,
             G.flagBoundaryPoint (insert e S) e true z⟩)) ∧
       (∀ p q : G.assemblyCarrier (insert e S),
-        Quot.mk (G.stepAssemblyRel S e) p = Quot.mk (G.stepAssemblyRel S e) q →
-          Relation.EqvGen (G.stepAssemblyRel S e) p q) :=
+        Quot.mk (G.stepGluingRel S e) p = Quot.mk (G.stepGluingRel S e) q →
+          Relation.EqvGen (G.stepGluingRel S e) p q) :=
   ⟨continuous_quot_mk, Quot.exists_rep, fun z => Quot.sound (Or.inl ⟨z, rfl, rfl⟩),
     fun z => Quot.sound (Or.inr (Or.inr (Or.inl ⟨z, rfl, rfl⟩))),
     fun _ _ h => Quot.eq.mp h⟩
@@ -419,44 +417,44 @@ theorem seamEquation_iff_boundaryGluing_rel (P : PartialRealization G (insert e 
     exact (P.seamEquation_iff_stepRel_related).mpr fun x y hxy =>
       h x y (MarkedManifoldGraph.stepBoundaryGluing_rel_of_stepRel G S e hxy)
 
-structure StepAssemblyData (G : MarkedManifoldGraph.{u}) (S : Finset G.Edge) (e : G.Edge) where
+structure StepData (G : MarkedManifoldGraph.{u}) (S : Finset G.Edge) (e : G.Edge) where
   realization : ClosedOrientedManifold.{u} 3
-  quotient : Quot (G.stepAssemblyRel S e) ≃ₜ realization.Carrier
+  quotient : Quot (G.stepGluingRel S e) ≃ₜ realization.Carrier
   survivingFlag : (f : G.Edge) → (b : Bool) → f ∉ insert e S → MarkedBall realization
   survivingFlag_transport : ∀ (f : G.Edge) (b : Bool) (hf : f ∉ insert e S)
     (x : ClosedCell 3),
-    (survivingFlag f b hf).ball x = quotient (Quot.mk (G.stepAssemblyRel S e)
+    (survivingFlag f b hf).ball x = quotient (Quot.mk (G.stepGluingRel S e)
       (Sum.inl ⟨G.endpoint f b, G.flagBallPoint (insert e S) f b hf x⟩))
   survivingFlag_neighborhood_disjoint : ∀ (f f' : G.Edge) (b b' : Bool) (hf : f ∉ insert e S)
     (hf' : f' ∉ insert e S), (f, b) ≠ (f', b') →
     Disjoint (survivingFlag f b hf).neighborhood (survivingFlag f' b' hf').neighborhood
 
-namespace StepAssemblyData
+namespace StepData
 
 variable {G : MarkedManifoldGraph.{u}} {S : Finset G.Edge} {e : G.Edge}
-variable (D : StepAssemblyData G S e)
+variable (D : PartialRealization.StepData G S e)
 
 def partialRealization : PartialRealization G (insert e S) where
   realization := D.realization
   vertexPiece v :=
-    ⟨fun y => D.quotient (Quot.mk (G.stepAssemblyRel S e) (Sum.inl ⟨v, y⟩)),
+    ⟨fun y => D.quotient (Quot.mk (G.stepGluingRel S e) (Sum.inl ⟨v, y⟩)),
       D.quotient.continuous.comp ((continuous_quot_mk).comp
         (continuous_inl.comp continuous_sigmaMk))⟩
   cylinderPiece f hf :=
-    ⟨fun q => D.quotient (Quot.mk (G.stepAssemblyRel S e) (Sum.inr ⟨⟨f, hf⟩, q⟩)),
+    ⟨fun q => D.quotient (Quot.mk (G.stepGluingRel S e) (Sum.inr ⟨⟨f, hf⟩, q⟩)),
       D.quotient.continuous.comp ((continuous_quot_mk).comp
         (continuous_inr.comp continuous_sigmaMk))⟩
   survivingFlag f hf := D.survivingFlag f false hf
   covers x := by
     obtain ⟨s, hs⟩ := Quot.exists_rep (D.quotient.symm x)
-    have hx : D.quotient (Quot.mk (G.stepAssemblyRel S e) s) = x := by
+    have hx : D.quotient (Quot.mk (G.stepGluingRel S e) s) = x := by
       rw [hs, Homeomorph.apply_symm_apply]
     rcases s with p | q
     · refine Or.inl ⟨p.1, ⟨p.2, ?_⟩⟩
-      change D.quotient (Quot.mk (G.stepAssemblyRel S e) (Sum.inl ⟨p.1, p.2⟩)) = x
+      change D.quotient (Quot.mk (G.stepGluingRel S e) (Sum.inl ⟨p.1, p.2⟩)) = x
       exact hx
     · refine Or.inr ⟨q.1.1, q.1.2, ⟨q.2, ?_⟩⟩
-      change D.quotient (Quot.mk (G.stepAssemblyRel S e) (Sum.inr ⟨q.1, q.2⟩)) = x
+      change D.quotient (Quot.mk (G.stepGluingRel S e) (Sum.inr ⟨q.1, q.2⟩)) = x
       exact hx
   survivingFlag_neighborhood_disjoint f f' hf hf' hne :=
     D.survivingFlag_neighborhood_disjoint f f' false false hf hf'
@@ -466,16 +464,16 @@ theorem partialRealization_seamEquation :
     (D.partialRealization).SeamEquation e (Finset.mem_insert_self e S) := by
   constructor
   · intro z
-    have hq : Quot.mk (G.stepAssemblyRel S e)
+    have hq : Quot.mk (G.stepGluingRel S e)
           (Sum.inr ⟨⟨e, Finset.mem_insert_self e S⟩, (z, tubeEndLevel false)⟩) =
-        Quot.mk (G.stepAssemblyRel S e)
+        Quot.mk (G.stepGluingRel S e)
           (Sum.inl ⟨G.endpoint e false, G.flagBoundaryPoint (insert e S) e false z⟩) :=
       Quot.sound (Or.inr (Or.inl ⟨z, rfl, rfl⟩))
     exact congrArg D.quotient hq
   · intro z
-    have hq : Quot.mk (G.stepAssemblyRel S e)
+    have hq : Quot.mk (G.stepGluingRel S e)
           (Sum.inr ⟨⟨e, Finset.mem_insert_self e S⟩, (z, tubeEndLevel true)⟩) =
-        Quot.mk (G.stepAssemblyRel S e)
+        Quot.mk (G.stepGluingRel S e)
           (Sum.inl ⟨G.endpoint e true, G.flagBoundaryPoint (insert e S) e true z⟩) :=
       Quot.sound (Or.inr (Or.inr (Or.inl ⟨z, rfl, rfl⟩)))
     exact congrArg D.quotient hq
@@ -486,13 +484,13 @@ def partialRealizationFlagMarking : (D.partialRealization).FlagMarking where
   neighborhood_disjoint := fun f f' b b' hf hf' hne =>
     D.survivingFlag_neighborhood_disjoint f f' b b' hf hf' hne
 
-theorem exists_partialRealization_and_flagMarking (D : StepAssemblyData G S e) :
+theorem exists_partialRealization_and_flagMarking (D : StepData G S e) :
     ∃ P' : PartialRealization G (insert e S),
       P'.SeamEquation e (Finset.mem_insert_self e S) ∧ Nonempty P'.FlagMarking :=
   ⟨D.partialRealization, D.partialRealization_seamEquation,
     ⟨D.partialRealizationFlagMarking⟩⟩
 
-end StepAssemblyData
+end StepData
 
 end PartialRealization
 

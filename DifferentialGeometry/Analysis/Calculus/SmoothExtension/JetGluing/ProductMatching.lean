@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.TangentCone.Prod
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+
+public section
+
+section
 open Set Filter Topology
 open scoped ContDiff
 

@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ContDiff
 
 private theorem prefactor_mul_sqrt_pow (n : ℕ) {c tau : ℝ} (hc : 0 < c) (htau : 0 < tau) :
@@ -47,4 +51,4 @@ theorem setLIntegral_perelmanDensity_scaleMetric
   dsimp only [perelmanDensity]
   rw [← mul_assoc, mul_comm (Real.sqrt c ^ Module.finrank ℝ E), prefactor_mul_sqrt_pow _ hc htau]
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

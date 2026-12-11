@@ -1,13 +1,18 @@
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm
-import DifferentialGeometry.Geometry.Measure.Area.NormalSecondVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.NormalSecondVariation
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm
+
+public section
 
 set_option autoImplicit false
+
+
 noncomputable section
 
 open Bundle Filter Manifold Set DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric.Coordinates
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold _root_.Topology BigOperators
 
@@ -15,6 +20,16 @@ namespace DifferentialGeometry.Geometry
 
 local notation "D" =>
   TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric.isOpen_ball
+
+private theorem normalJacobiSecondVariation_shape_identity (a b c : ℝ) :
+    (a - c) ^ 2 + 4 * b ^ 2 =
+      2 * (a ^ 2 + b ^ 2 + (b ^ 2 + c ^ 2)) - (a + c) ^ 2 := by
+  ring
+
+private theorem normalJacobiSecondVariation_density_identity (ρ e f s c m a : ℝ) :
+    ρ * (e + f ^ 2 * s + a - f ^ 2 * c - f ^ 2 * (2 * s - m ^ 2)) =
+      ρ * (e - f ^ 2 * (c + s) + f ^ 2 * m ^ 2 + a) := by
+  ring
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -51,7 +66,7 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
           mfderiv 𝓘(ℝ, ℂ) (𝓡 3) U z (b i)
         let II := secondFundamentalFormAmbientAt gD g (fun q : D => U q) z
         let A : ∀ x : M, TangentSpace (𝓡 3) x := fun x =>
-          (LeviCivita g).toFun X x (X x)
+          (leviCivitaConnection g).toFun X x (X x)
         let DA : Fin 2 → TangentSpace (𝓡 3) (U z) := fun i =>
           sourceSectionCovariantDerivative g U (fun q => A (U q)) z (b i)
         HasDerivAt (deriv (fun t => riemannianAreaDensity g (Φ t ∘ U) z))
@@ -59,7 +74,7 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
             (gD.inner z (gradFun gD φ z) (gradFun gD φ z) -
               φ z ^ 2 *
                 ((∑ i : Fin 2, g.inner (U z)
-                    ((riemannOp (LeviCivita g) (U z)) (ν z) (P i) (P i)) (ν z)) +
+                    ((riemannOp (leviCivitaConnection g) (U z)) (ν z) (P i) (P i)) (ν z)) +
                   ∑ i : Fin 2, ∑ j : Fin 2,
                     g.inner (U z) (II (b i) (b j)) (II (b i) (b j))) +
               φ z ^ 2 * (∑ i : Fin 2, g.inner (U z) (ν z) (II (b i) (b i))) ^ 2 +
@@ -79,9 +94,8 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
       g.inner (U q) (ν q) (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) U q v) = 0 := by
     have hd := DifferentialGeometry.mfderiv_restrict_open
       (I := 𝓘(ℝ, ℂ)) (J := 𝓡 3) U D q
-    exact (congrArg
-      (fun L : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 3) => g.inner (U q) (ν q) (L v)) hd).symm.trans
-      (hnormal q v)
+    rw [← hd]
+    exact hnormal q v
   refine ⟨hf, hi, ?_⟩
   dsimp only
   intro φ hφ _hφc X hX hXc hvelocity z b hb
@@ -118,11 +132,11 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
   let T : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 3) := mfderiv 𝓘(ℝ, ℂ) (𝓡 3) U z
   let DX : Fin 2 → EuclideanSpace ℝ (Fin 3) := fun i =>
     sourceSectionCovariantDerivative g U (fun q => X (U q)) z (b i)
-  let A : ∀ x : M, TangentSpace (𝓡 3) x := fun x => (LeviCivita g).toFun X x (X x)
+  let A : ∀ x : M, TangentSpace (𝓡 3) x := fun x => (leviCivitaConnection g).toFun X x (X x)
   let DA : Fin 2 → EuclideanSpace ℝ (Fin 3) := fun i =>
     sourceSectionCovariantDerivative g U (fun q => A (U q)) z (b i)
   let C : ℝ := ∑ i : Fin 2, B
-    ((riemannOp (LeviCivita g) (U z)) (ν z) (T (b i)) (T (b i))) (ν z)
+    ((riemannOp (leviCivitaConnection g) (U z)) (ν z) (T (b i)) (T (b i))) (ν z)
   have henergy : (∑ i : Fin 2, B (DX i) (DX i)) =
       gD.inner z (gradFun gD φ z) (gradFun gD φ z) +
         φ z ^ 2 * ∑ i : Fin 2, ∑ j : Fin 2, B (Q (b i) (b j)) (Q (b i) (b j)) :=
@@ -140,7 +154,7 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
       | some j => exact hnormal z (b j)
     | some i =>
       cases j with
-      | none => exact (g.symm (U z) _ _).trans (hnormal z (b i))
+      | none => exact (g.symm (U z) (P (b i)) (ν z)).trans (hnormal z (b i))
       | some j =>
         have h : B (P (b i)) (P (b j)) = if i = j then 1 else 0 := hb i j
         simpa only [frame, Option.elim_some, Option.some.injEq] using h
@@ -159,7 +173,7 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
     rw [h]
     simp only [Fintype.sum_option, frame, Option.elim_none, Option.elim_some]
     have hz (i : Fin 2) : B (P (b i)) (Q a c) = 0 :=
-      (g.symm (U z) _ _).trans (hIInormal a c (b i))
+      (g.symm (U z) (P (b i)) (Q a c)).trans (hIInormal a c (b i))
     simp only [ℓ, hz, zero_pow (by decide : 2 ≠ 0), Finset.sum_const_zero, add_zero]
   have hsym : Q (b 1) (b 0) = Q (b 0) (b 1) :=
     secondFundamentalFormAmbientAt_symmetric gD g (hf.contMDiffAt.of_le (by simp)) (b 1) (b 0)
@@ -175,7 +189,7 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
             (∑ i : Fin 2, ℓ (Q (β i) (β i))) ^ 2
     simp_rw [hIInorm]
     simp only [Fin.sum_univ_two, hsymModel]
-    ring
+    exact normalJacobiSecondVariation_shape_identity _ _ _
   have hsecond := hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
     D g U hf hi ν hnormalU φ X hX hXc hvelocity z b hb
   apply hsecond.congr_deriv
@@ -189,6 +203,6 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
         φ z ^ 2 * (∑ i : Fin 2, ℓ (Q (b i) (b i))) ^ 2 +
         ∑ i : Fin 2, B (DA i) (T (b i)))
   rw [Finset.sum_add_distrib, henergy, hshape]
-  ring
+  exact normalJacobiSecondVariation_density_identity _ _ _ _ _ _ _
 
 end DifferentialGeometry.Geometry

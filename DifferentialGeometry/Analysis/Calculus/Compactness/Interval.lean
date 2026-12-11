@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
-import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubsequence
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubsequence
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+public import DifferentialGeometry.Topology.UniformSpace.Equicontinuity
+
+public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,19 @@
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Logic.Equiv.Basic
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Logic.Equiv.Basic
+public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+public import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.Notation
+
+public section
 
 namespace DifferentialGeometry.Topology
 
@@ -11,7 +23,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 private theorem continuous_subtypeCongr_identity {C : Set X} (hC : IsClosed C)
     (e : C ≃ₜ C) (hfix : ∀ x : C, (x : X) ∈ frontier C → e x = x) :
-    Continuous (by
+    Continuous (show X → X from by
       classical
       exact fun x : X => e.toEquiv.subtypeCongr (Equiv.refl {x // x ∉ C}) x) := by
   classical
@@ -61,7 +73,7 @@ theorem extendHomeomorphClosed_apply {C : Set X} (hC : IsClosed C)
   classical
   exact Equiv.Perm.subtypeCongr.left_apply_subtype _ _ x
 
-theorem extendHomeomorphClosed_eq_self {C : Set X} (hC : IsClosed C)
+private theorem extendHomeomorphClosed_eq_self {C : Set X} (hC : IsClosed C)
     (e : C ≃ₜ C) (hfix : ∀ x : C, (x : X) ∈ frontier C → e x = x)
     {x : X} (hx : x ∉ C) : extendHomeomorphClosed hC e hfix x = x := by
   classical
@@ -87,15 +99,16 @@ theorem exists_homeomorph_extension_of_isClosedEmbedding {f : Y → X}
     have hk : f (k.symm x) = x := congrArg Subtype.val (k.apply_symm_apply x)
     change k (e (k.symm x)) = x
     rw [hfix (k.symm x) (hk.symm ▸ hx), k.apply_symm_apply]
-  refine ⟨extendHomeomorphClosed hf.isClosed_range e' he', ?_, ?_⟩
+  refine ⟨e'.extendById hf.isClosed_range he', ?_, ?_⟩
   · intro y
-    change extendHomeomorphClosed hf.isClosed_range e' he' (k y : range f) = _
-    rw [extendHomeomorphClosed_apply]
+    change e'.extendById hf.isClosed_range he' (k y : range f) = _
+    rw [Homeomorph.extendById_apply_of_mem e' hf.isClosed_range he' (k y).2]
     change f (e (k.symm (k y))) = f (e y)
     rw [k.symm_apply_apply]
-  · exact fun x hx => extendHomeomorphClosed_eq_self_of_not_mem_interior _ _ _ hx
+  · exact fun x hx =>
+      Homeomorph.extendById_eqOn_compl_interior e' hf.isClosed_range he' hx
 
-theorem frontier_range_subset_image_diskSphere {n : ℕ} {f : Disk n → X}
+private theorem frontier_range_subset_image_diskSphere {n : ℕ} {f : Disk n → X}
     (hf : IsClosedEmbedding f) (hopen : IsOpen (f '' diskInterior n)) :
     frontier (range f) ⊆ f '' diskSphere n := by
   intro x hx
@@ -108,7 +121,7 @@ theorem frontier_range_subset_image_diskSphere {n : ℕ} {f : Disk n → X}
   rw [mem_diskSphere]
   exact le_antisymm hnorm (not_lt.mp (mem_diskInterior.not.mp hy))
 
-theorem exists_homeomorph_extension_disk_supported {n : ℕ} {f : Disk n → X}
+private theorem exists_homeomorph_extension_disk_supported {n : ℕ} {f : Disk n → X}
     (hf : IsClosedEmbedding f) (hopen : IsOpen (f '' diskInterior n))
     (e : Disk n ≃ₜ Disk n) (hfix : ∀ y ∈ diskSphere n, e y = y) :
     ∃ H : X ≃ₜ X, (∀ y, H (f y) = f (e y)) ∧

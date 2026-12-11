@@ -1,8 +1,13 @@
-import DifferentialGeometry.Bundle.TangentChart
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import Mathlib.Geometry.Manifold.IntegralCurve.Basic
-import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Defs
+public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
+public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+public import DifferentialGeometry.Geometry.Bundle.TangentChart
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+
+public section
+
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -13,25 +18,16 @@ open scoped Manifold Topology ContDiff Matrix
 open TangentBundle
   (chartFiberCoord chartFiberCoord_self_zero)
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Equation
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-
-def chartCoord (i : Fin (Module.finrank ℝ E)) (v : E) : ℝ :=
-  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v i
-
-omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma chartCoord_def (i : Fin (Module.finrank ℝ E)) (v : E) :
-    chartCoord (E := E) i v = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v i := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartCoord_smul (i : Fin (Module.finrank ℝ E)) (a : ℝ) (v : E) :
@@ -42,24 +38,6 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma chartCoord_zero (i : Fin (Module.finrank ℝ E)) :
     chartCoord (E := E) i (0 : E) = 0 := by
   simp [chartCoord]
-
-def chartChristoffelContraction (g : SmoothRiemannianMetric I M) (α : M)
-    (v w : E) (y : E) : E :=
-  ∑ k : Fin (Module.finrank ℝ E),
-    (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k y *
-          chartCoord (E := E) i v * chartCoord (E := E) j w) •
-      DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k
-
-omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma chartChristoffelContraction_def
-    (g : SmoothRiemannianMetric I M) (α : M) (v w : E) (y : E) :
-    chartChristoffelContraction (I := I) g α v w y =
-      ∑ k : Fin (Module.finrank ℝ E),
-        (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g α i j k y *
-              chartCoord (E := E) i v * chartCoord (E := E) j w) •
-          DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartChristoffelContraction_symm
@@ -76,7 +54,7 @@ lemma chartChristoffelContraction_symm
   intro i _
   refine Finset.sum_congr rfl ?_
   intro j _
-  rw [chartChristoffel_symm (I := I) g α j i k y]
+  rw [Connection.ChartBridge.chartChristoffel_symm (I := I) g α j i k y]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -88,7 +66,7 @@ lemma chartChristoffelContraction_zero_left
   refine Finset.sum_eq_zero ?_
   intro k _
   have : (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k y *
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
           chartCoord (E := E) i (0 : E) * chartCoord (E := E) j w) = 0 := by
     refine Finset.sum_eq_zero ?_
     intro i _
@@ -109,16 +87,16 @@ lemma chartChristoffelContraction_smul_smul
   intro k _
   rw [smul_smul]
   congr 1
-  calc ∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
+  calc ∑ i, ∑ j, Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
           chartCoord (E := E) i (a • v) * chartCoord (E := E) j (a • v)
-      = ∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
+      = ∑ i, ∑ j, Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
           (a * chartCoord (E := E) i v) * (a * chartCoord (E := E) j v) := by
         refine Finset.sum_congr rfl ?_
         intro i _
         refine Finset.sum_congr rfl ?_
         intro j _
         rw [chartCoord_smul, chartCoord_smul]
-    _ = (a * a) * ∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
+    _ = (a * a) * ∑ i, ∑ j, Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
           chartCoord (E := E) i v * chartCoord (E := E) j v := by
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl ?_
@@ -146,13 +124,13 @@ theorem contDiffAt_chartChristoffelContraction
   classical
   have hC : ∀ k : Fin (Module.finrank ℝ E), ContDiffAt ℝ ∞
       (fun p : E × E × E => ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j k p.2.2 * chartCoord (E := E) i p.1 *
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k p.2.2 * chartCoord (E := E) i p.1 *
           chartCoord (E := E) j p.2.1) (u, w, y) := by
     intro k
     refine ContDiffAt.sum (fun i _ => ?_)
     refine ContDiffAt.sum (fun j _ => ?_)
     refine ContDiffAt.mul (ContDiffAt.mul ?_ ?_) ?_
-    · set Γk : E → ℝ := chartChristoffel (I := I) g α i j k with hΓk
+    · set Γk : E → ℝ := Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k with hΓk
       have hΓksmooth : ContDiffAt ℝ ∞ Γk y := by
         have h := (chartChristoffel_contDiffOn_interior (I := I) g α i j k).contDiffAt
           (isOpen_interior.mem_nhds hy)
@@ -161,48 +139,24 @@ theorem contDiffAt_chartChristoffelContraction
         hΓksmooth (by fun_prop)
     · have hci : ContDiffAt ℝ ∞ (fun v : E => chartCoord (E := E) i v) u :=
         (ContinuousLinearMap.contDiff
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap)).contDiffAt
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap)).contDiffAt
       exact ContDiffAt.comp (x := (u, w, y)) (g := fun v : E => chartCoord (E := E) i v)
         (f := fun p : E × E × E => p.1) hci (by fun_prop)
     · have hcj : ContDiffAt ℝ ∞ (fun v : E => chartCoord (E := E) j v) w :=
         (ContinuousLinearMap.contDiff
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap)).contDiffAt
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap)).contDiffAt
       exact ContDiffAt.comp (x := (u, w, y)) (g := fun v : E => chartCoord (E := E) j v)
         (f := fun p : E × E × E => p.2.1) hcj (by fun_prop)
   have hrewrite : (fun p : E × E × E => chartChristoffelContraction g α p.1 p.2.1 p.2.2)
       = fun p : E × E × E => ∑ k : Fin (Module.finrank ℝ E),
           (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g α i j k p.2.2 * chartCoord (E := E) i p.1 *
+            Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k p.2.2 * chartCoord (E := E) i p.1 *
               chartCoord (E := E) j p.2.1) •
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := by
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k := by
     funext p
     rw [chartChristoffelContraction_def]
   rw [hrewrite]
   exact ContDiffAt.sum (fun k _ => (hC k).smul contDiffAt_const)
-
-def geodesicVectorField (g : SmoothRiemannianMetric I M)
-    (p : TangentBundle I M) : TangentSpace I.tangent p :=
-  (p.2, - chartChristoffelContraction (I := I) g p.proj p.2 p.2
-      (extChartAt I p.proj p.proj))
-
-omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma geodesicVectorField_def
-    (g : SmoothRiemannianMetric I M) (p : TangentBundle I M) :
-    geodesicVectorField (I := I) g p =
-      (p.2, - chartChristoffelContraction (I := I) g p.proj p.2 p.2
-          (extChartAt I p.proj p.proj)) := rfl
-
-omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma geodesicVectorField_fst
-    (g : SmoothRiemannianMetric I M) (p : TangentBundle I M) :
-    (geodesicVectorField (I := I) g p).1 = p.2 := rfl
-
-omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma geodesicVectorField_snd
-    (g : SmoothRiemannianMetric I M) (p : TangentBundle I M) :
-    (geodesicVectorField (I := I) g p).2 =
-      - chartChristoffelContraction (I := I) g p.proj p.2 p.2
-          (extChartAt I p.proj p.proj) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma geodesicVectorField_zero_section
@@ -214,45 +168,11 @@ lemma geodesicVectorField_zero_section
   rw [chartChristoffelContraction_zero_left]
   simp
 
-def chartLocalCurve (γ : ℝ → M) (t : ℝ) : ℝ → E :=
-  fun s => extChartAt I (γ t) (γ s)
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-@[simp] lemma chartLocalCurve_def (γ : ℝ → M) (t s : ℝ) :
-    chartLocalCurve (I := I) γ t s = extChartAt I (γ t) (γ s) := rfl
-
-def HasGeodesicEquationAt (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (t : ℝ) : Prop :=
-  ∃ v a : E,
-    HasDerivAt (chartLocalCurve (I := I) γ t) v t ∧
-    (∀ᶠ s in nhds t, HasDerivAt (chartLocalCurve (I := I) γ t)
-        (deriv (chartLocalCurve (I := I) γ t) s) s) ∧
-    HasDerivAt (fun s => deriv (chartLocalCurve (I := I) γ t) s) a t ∧
-    a + chartChristoffelContraction (I := I) g (γ t) v v
-        (extChartAt I (γ t) (γ t)) = 0
-
-def geodesicVectorFieldChartFiber (g : SmoothRiemannianMetric I M) (α : M)
-    (p : TangentBundle I M) : E × E :=
-  let v := chartFiberCoord (I := I) α p
-  (v, - chartChristoffelContraction (I := I) g α v v
-    (extChartAt I α p.proj))
-
 omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma geodesicVectorFieldChartFiber_def
-    (g : SmoothRiemannianMetric I M) (α : M) (p : TangentBundle I M) :
-    geodesicVectorFieldChartFiber (I := I) g α p =
-      let v := chartFiberCoord (I := I) α p
-      (v, - chartChristoffelContraction (I := I) g α v v
-        (extChartAt I α p.proj)) := rfl
-
-def geodesicVectorFieldChart (g : SmoothRiemannianMetric I M) (α : M)
-    (p : TangentBundle I M) : TangentSpace I.tangent p :=
-  (trivializationAt (E × E) (TangentSpace I.tangent)
-      (⟨α, (0 : E)⟩ : TangentBundle I M)).symmL ℝ p
-    (geodesicVectorFieldChartFiber (I := I) g α p)
-
-def geodesicChartDomain (α : M) : Set (TangentBundle I M) :=
-  (Bundle.TotalSpace.proj : TangentBundle I M → M) ⁻¹' (chartAt H α).source
+lemma HasGeodesicEquationAt.continuousAt {g : SmoothRiemannianMetric I M}
+    {γ : ℝ → M} {t : ℝ} (hγ : HasGeodesicEquationAt (I := I) g γ t) :
+    ContinuousAt γ t :=
+  hγ.1
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma geodesicChartDomain_isOpen (α : M) :
@@ -308,25 +228,17 @@ lemma geodesicVectorFieldChart_zero_section
     simp [e]
   exact map_zero (e.symmL ℝ (⟨α, (0 : E)⟩ : TangentBundle I M))
 
-def IsGeodesicAt (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (t₀ : ℝ) : Prop :=
-  ∃ (α : M) (f : ℝ → TangentBundle I M),
-    (∀ t, (f t).proj = γ t) ∧
-    (f t₀).proj ∈ (chartAt H α).source ∧
-    IsMIntegralCurveAt f (geodesicVectorFieldChart (I := I) g α) t₀
-
-def IsGeodesic (g : SmoothRiemannianMetric I M) (γ : ℝ → M) : Prop :=
-  ∀ t : ℝ, HasGeodesicEquationAt (I := I) g γ t
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma IsGeodesic.hasGeodesicEquationAt {g : SmoothRiemannianMetric I M}
     {γ : ℝ → M} (hγ : IsGeodesic (I := I) g γ) (t : ℝ) :
     HasGeodesicEquationAt (I := I) g γ t :=
   hγ t
 
-def IsGeodesicOn (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (s : Set ℝ) : Prop :=
-  ∀ t ∈ s, HasGeodesicEquationAt (I := I) g γ t
+omit [NeZero (Module.finrank ℝ E)] in
+lemma IsGeodesic.continuous {g : SmoothRiemannianMetric I M}
+    {γ : ℝ → M} (hγ : IsGeodesic (I := I) g γ) :
+    Continuous γ :=
+  continuous_iff_continuousAt.mpr fun t => (hγ t).continuousAt
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma IsGeodesicOn.hasGeodesicEquationAt {g : SmoothRiemannianMetric I M}
@@ -334,6 +246,12 @@ lemma IsGeodesicOn.hasGeodesicEquationAt {g : SmoothRiemannianMetric I M}
     (hγ : IsGeodesicOn (I := I) g γ s) (ht : t ∈ s) :
     HasGeodesicEquationAt (I := I) g γ t :=
   hγ t ht
+
+omit [NeZero (Module.finrank ℝ E)] in
+lemma IsGeodesicOn.continuousOn {g : SmoothRiemannianMetric I M}
+    {γ : ℝ → M} {s : Set ℝ} (hγ : IsGeodesicOn (I := I) g γ s) :
+    ContinuousOn γ s :=
+  fun t ht => (hγ t ht).continuousAt.continuousWithinAt
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma IsGeodesicOn.mono {g : SmoothRiemannianMetric I M}
@@ -356,7 +274,7 @@ theorem isGeodesic_const (g : SmoothRiemannianMetric I M) (p : M) :
   have hconst : chartLocalCurve (I := I) (fun _ : ℝ => p) t =
       fun _ : ℝ => extChartAt I p p := by
     funext s; rfl
-  refine ⟨(0 : E), (0 : E), ?_, ?_, ?_, ?_⟩
+  refine ⟨continuousAt_const, (0 : E), (0 : E), ?_, ?_, ?_, ?_⟩
   · rw [hconst]; exact hasDerivAt_const t (extChartAt I p p)
   · refine Filter.Eventually.of_forall (fun s => ?_)
     rw [hconst]
@@ -384,11 +302,12 @@ theorem isGeodesic_comp_add
     (hγ : IsGeodesic (I := I) g γ) (b : ℝ) :
     IsGeodesic (I := I) g (fun s => γ (s + b)) := by
   intro t
-  obtain ⟨v, a, hv, hev, ha, hgeo⟩ := hγ (t + b)
+  obtain ⟨hcont_γ, v, a, hv, hev, ha, hgeo⟩ := hγ (t + b)
   have hshift : chartLocalCurve (I := I) (fun s => γ (s + b)) t =
       fun s => chartLocalCurve (I := I) γ (t + b) (s + b) := by
     funext s; rfl
-  refine ⟨v, a, ?_, ?_, ?_, ?_⟩
+  refine ⟨ContinuousAt.comp (f := fun s => s + b) hcont_γ
+    (continuous_add_const b).continuousAt, v, a, ?_, ?_, ?_, ?_⟩
   · rw [hshift]
     exact hv.comp_add_const t b
   · rw [hshift]
@@ -426,14 +345,14 @@ theorem hasGeodesicEquationAt_comp_neg
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M} {τ : ℝ}
     (hγ : HasGeodesicEquationAt (I := I) g γ (-τ)) :
     HasGeodesicEquationAt (I := I) g (fun s => γ (-s)) τ := by
-  obtain ⟨v, a, hv, hev, ha, hgeo⟩ := hγ
+  obtain ⟨hcont_γ, v, a, hv, hev, ha, hgeo⟩ := hγ
   set u : ℝ → E := chartLocalCurve (I := I) γ (-τ) with hu_def
   have hrev : chartLocalCurve (I := I) (fun s => γ (-s)) τ = (fun s => u (-s)) :=
     chartLocalCurve_comp_neg (I := I) γ τ
   have hderiv_rev : deriv (chartLocalCurve (I := I) (fun s => γ (-s)) τ) =
       (fun s => -(deriv u (-s))) := by
     rw [hrev]; funext s; exact deriv_comp_neg u s
-  refine ⟨-v, a, ?_, ?_, ?_, ?_⟩
+  refine ⟨hcont_γ.comp continuous_neg.continuousAt, -v, a, ?_, ?_, ?_, ?_⟩
   · rw [hrev]
     have hcomp : HasDerivAt (fun s => u (-s)) ((-1 : ℝ) • v) τ := by
       have := (hv.scomp τ (hasDerivAt_neg τ))
@@ -488,7 +407,7 @@ theorem hasGeodesicEquationAt_comp_affine
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M} {c d t : ℝ}
     (hγ : HasGeodesicEquationAt (I := I) g γ (c * t + d)) :
     HasGeodesicEquationAt (I := I) g (fun s => γ (c * s + d)) t := by
-  obtain ⟨v, a, hv, hev, ha, hgeo⟩ := hγ
+  obtain ⟨hcont_γ, v, a, hv, hev, ha, hgeo⟩ := hγ
   set u : ℝ → E := chartLocalCurve (I := I) γ (c * t + d) with hu_def
   have haff : ∀ s : ℝ, HasDerivAt (fun x : ℝ => c * x + d) c s := fun s => by
     simpa using ((hasDerivAt_id s).const_mul c).add_const d
@@ -503,7 +422,8 @@ theorem hasGeodesicEquationAt_comp_affine
     filter_upwards [hev_pb] with s hs
     have hch := hs.scomp s (haff s)
     simpa [Function.comp_def] using hch.deriv
-  refine ⟨c • v, (c * c) • a, ?_, ?_, ?_, ?_⟩
+  refine ⟨ContinuousAt.comp (f := fun s => c * s + d) hcont_γ hcont,
+    c • v, (c * c) • a, ?_, ?_, ?_, ?_⟩
   · rw [hshift]
     have := hv.scomp t (haff t)
     simpa [Function.comp_def] using this
@@ -563,12 +483,6 @@ lemma chartFiberCoord_contMDiffOn (α : M) :
   exact (hiff.mp hid).2
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma proj_contMDiffOn (s : Set (TangentBundle I M)) :
-    ContMDiffOn I.tangent I ∞
-      (Bundle.TotalSpace.proj : TangentBundle I M → M) s :=
-  (Bundle.contMDiff_proj (TangentSpace I) (n := (∞ : WithTop ℕ∞))).contMDiffOn
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma extChartAt_proj_contMDiffOn (α : M) :
     ContMDiffOn I.tangent 𝓘(ℝ, E) ∞
       (fun p : TangentBundle I M => extChartAt I α p.proj)
@@ -577,7 +491,7 @@ lemma extChartAt_proj_contMDiffOn (α : M) :
   have hproj : ContMDiffOn I.tangent I ∞
       (Bundle.TotalSpace.proj : TangentBundle I M → M)
       (geodesicChartDomain (I := I) α) :=
-    proj_contMDiffOn (I := I) (M := M) _
+    Bundle.contMDiffOn_proj (TangentSpace I) (n := (∞ : WithTop ℕ∞))
   have hchart : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α : M → E)
       (chartAt H α).source := contMDiffOn_extChartAt
   have hsubset : geodesicChartDomain (I := I) α ⊆
@@ -591,7 +505,7 @@ lemma chartChristoffel_extChartAt_proj_contMDiffOn
     (i j k : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I.tangent 𝓘(ℝ) ∞
       (fun p : TangentBundle I M =>
-        chartChristoffel (I := I) g α i j k (extChartAt I α p.proj))
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α p.proj))
       (geodesicChartDomain (I := I) α) := by
   classical
   intro p hp
@@ -602,7 +516,7 @@ lemma chartChristoffel_extChartAt_proj_contMDiffOn
     (extChartAt I α).map_source hp_ext_source
   have hp_int : extChartAt I α p.proj ∈ interior (extChartAt I α).target :=
     extChartAt_target_subset_interior_of_boundaryless (I := I) α hp_target
-  set Γ : E → ℝ := chartChristoffel (I := I) g α i j k with hΓ_eq
+  set Γ : E → ℝ := Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k with hΓ_eq
   have hΓ_on : ContDiffOn ℝ ∞ Γ (interior (extChartAt I α).target) :=
     chartChristoffel_contDiffOn_interior (I := I) g α i j k
   have hΓ_at : ContDiffAt ℝ ∞ Γ (extChartAt I α p.proj) :=
@@ -621,7 +535,7 @@ lemma chartChristoffelContraction_scalarCoeff_contMDiffOn
     ContMDiffOn I.tangent 𝓘(ℝ) ∞
       (fun p : TangentBundle I M =>
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j k (extChartAt I α p.proj) *
+          Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α p.proj) *
             chartCoord (E := E) i (chartFiberCoord (I := I) α p) *
             chartCoord (E := E) j (chartFiberCoord (I := I) α p))
       (geodesicChartDomain (I := I) α) := by
@@ -630,18 +544,18 @@ lemma chartChristoffelContraction_scalarCoeff_contMDiffOn
   refine contMDiffOn_finsetSum (fun j _ => ?_)
   have hΓ : ContMDiffOn I.tangent 𝓘(ℝ) ∞
       (fun p : TangentBundle I M =>
-        chartChristoffel (I := I) g α i j k (extChartAt I α p.proj))
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α p.proj))
       (geodesicChartDomain (I := I) α) :=
     chartChristoffel_extChartAt_proj_contMDiffOn (I := I) g α i j k
   have hv : ContMDiffOn I.tangent 𝓘(ℝ, E) ∞
       (chartFiberCoord (I := I) (α := α)) (geodesicChartDomain (I := I) α) :=
     chartFiberCoord_contMDiffOn (I := I) α
   have hCLM_i : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap) :=
-    (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).contMDiff
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap) :=
+    (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).contMDiff
   have hCLM_j : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
-    (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).contMDiff
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
+    (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).contMDiff
   have hci : ContMDiffOn I.tangent 𝓘(ℝ) ∞
       (fun p : TangentBundle I M => chartCoord (E := E) i (chartFiberCoord (I := I) α p))
       (geodesicChartDomain (I := I) α) := by
@@ -669,7 +583,7 @@ lemma chartChristoffelContraction_chartFiber_contMDiffOn
   refine contMDiffOn_finsetSum (fun k _ => ?_)
   have hscalar := chartChristoffelContraction_scalarCoeff_contMDiffOn (I := I) g α k
   have hconst : ContMDiffOn I.tangent 𝓘(ℝ, E) ∞
-      (fun _ : TangentBundle I M => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+      (fun _ : TangentBundle I M => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
       (geodesicChartDomain (I := I) α) := contMDiffOn_const
   exact hscalar.smul hconst
 
@@ -699,12 +613,6 @@ lemma geodesicVectorFieldChartFiber_contMDiffOn
           (extChartAt I α p.proj))
       (geodesicChartDomain (I := I) α) := hΓ.neg
   exact hfst.prodMk_space hsnd
-
-private instance trivializationAt_tangent_tangent_isAtlas (α : M) :
-    MemTrivializationAtlas
-      (trivializationAt (E × E) (TangentSpace I.tangent)
-        (⟨α, (0 : E)⟩ : TangentBundle I M)) :=
-  ⟨FiberBundle.trivialization_mem_atlas (E × E) (TangentSpace I.tangent) _⟩
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma trivializationAt_apply_geodesicVectorFieldChart
@@ -781,9 +689,9 @@ theorem geodesicVectorFieldChart_contMDiffAt
 
 end ChartFixedSmoothness
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Equation
 
 end

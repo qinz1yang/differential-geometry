@@ -1,25 +1,20 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTorusAction
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Algebra.Group.Action.Hom
-import Mathlib.Topology.Algebra.ConstMulAction
+module
 
-/-!
-# The actual torus quotient of an affine deck group
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Algebra.Group.Action.Hom
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTorusAction
 
-The induced torus action factors faithfully through the actual translation kernel. Freeness
-is inherited from the original affine action, and the torus orbit quotient is identified with
-the same covering base by the literal periodic and covering maps.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Topology
-open GC.GraphManifold.FlatTorus
 open scoped Manifold
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "T3" => ((AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) × AddCircle (1 : ℝ))
@@ -36,7 +31,7 @@ def finiteTorusDeckHom : G ⧸ affineTranslationKernel G →* (T3 ≃ₜ T3) :=
   MulAction.compHom T3 (finiteTorusDeckHom G b hb)
 
 abbrev finiteTorusDeckQuotient :=
-  letI _instAction := finiteTorusDeckAction G b hb
+  letI := finiteTorusDeckAction G b hb
   MulAction.orbitRel.Quotient (G ⧸ affineTranslationKernel G) T3
 
 theorem finiteTorusDeckHom_injective : Injective (finiteTorusDeckHom G b hb) :=
@@ -52,24 +47,17 @@ theorem finiteTorusDeckHom_apply (g : G) (x : E3) :
   affineTorusHom_apply G b hb g x
 
 theorem finiteTorusDeckContinuousConstSMul :
-    letI _instAction := finiteTorusDeckAction G b hb
+    letI := finiteTorusDeckAction G b hb
     ContinuousConstSMul (G ⧸ affineTranslationKernel G) T3 := by
-  let _instAction := finiteTorusDeckAction G b hb
+  let := finiteTorusDeckAction G b hb
   exact ⟨fun γ => (finiteTorusDeckHom G b hb γ).continuous⟩
-
-private theorem finiteTorus_period_eq {G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)}
-    {b : Module.Basis (Fin 3) ℝ E3}
-    {hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G} {x y : E3} :
-    periodicTriple b x = periodicTriple b y ↔ y - x ∈ affineTranslationModule G := by
-  rw [← hb, periodicTriple_eq_iff, Submodule.mem_span_range_iff_exists_fun ℤ]
-  exact exists_congr fun m => eq_comm
 
 include hb in
 private theorem finiteTorus_fixed_translation
     (hfree : ∀ g : G, g ≠ 1 → ∀ x : E3, (g : E3 ≃ᵃⁱ[ℝ] E3) x ≠ x)
     (g : G) (x : E3) (he : periodicTriple b ((g : E3 ≃ᵃⁱ[ℝ] E3) x) =
       periodicTriple b x) : g ∈ affineTranslationKernel G := by
-  have hv := (finiteTorus_period_eq (hb := hb)).mp he
+  have hv := (periodicTriple_eq_iff_sub_mem_affineTranslationModule (hb := hb)).mp he
   let τ : G := ⟨AffineIsometryEquiv.constVAdd ℝ E3 (x - (g : E3 ≃ᵃⁱ[ℝ] E3) x), hv⟩
   have hfix : ((τ * g : G) : E3 ≃ᵃⁱ[ℝ] E3) x = x := by
     change x - (g : E3 ≃ᵃⁱ[ℝ] E3) x + (g : E3 ≃ᵃⁱ[ℝ] E3) x = x
@@ -102,9 +90,9 @@ theorem finiteTorusDeckHom_free
 
 theorem finiteTorusDeckIsCancelSMul
     (hfree : ∀ g : G, g ≠ 1 → ∀ x : E3, (g : E3 ≃ᵃⁱ[ℝ] E3) x ≠ x) :
-    letI _instAction := finiteTorusDeckAction G b hb
+    letI := finiteTorusDeckAction G b hb
     IsCancelSMul (G ⧸ affineTranslationKernel G) T3 := by
-  let _instAction := finiteTorusDeckAction G b hb
+  let := finiteTorusDeckAction G b hb
   apply isCancelSMul_iff_eq_one_of_smul_eq.mpr
   intro γ z hfix
   exact finiteTorusDeckHom_eq_one_of_fixed G b hb hfree γ z hfix
@@ -116,7 +104,7 @@ include hb in
 private theorem finiteTorus_cover_periods {p : E3 → Y}
     (hrel : ∀ x y, p x = p y ↔ ∃ g : G, (g : E3 ≃ᵃⁱ[ℝ] E3) x = y)
     {x y : E3} (he : periodicTriple b x = periodicTriple b y) : p x = p y := by
-  have hv := (finiteTorus_period_eq (hb := hb)).mp he
+  have hv := (periodicTriple_eq_iff_sub_mem_affineTranslationModule (hb := hb)).mp he
   let τ : G := ⟨AffineIsometryEquiv.constVAdd ℝ E3 (y - x), hv⟩
   apply (hrel x y).mpr
   refine ⟨τ, ?_⟩
@@ -129,7 +117,6 @@ private theorem finiteTorus_quotient_fibres {p : E3 → Y}
     {x y : E3} :
     (Quotient.mk'' (periodicTriple b x) : finiteTorusDeckQuotient G b hb) =
       Quotient.mk'' (periodicTriple b y) ↔ p x = p y := by
-  let _instAction := finiteTorusDeckAction G b hb
   constructor
   · intro he
     obtain ⟨γ, hγ⟩ := Quotient.exact he.symm
@@ -153,7 +140,6 @@ theorem exists_finiteTorusDeckQuotientHomeomorph (p : E3 → Y)
     (hrel : ∀ x y, p x = p y ↔ ∃ g : G, (g : E3 ≃ᵃⁱ[ℝ] E3) x = y) :
     ∃ e : finiteTorusDeckQuotient G b hb ≃ₜ Y,
       ∀ x : E3, e (Quotient.mk'' (periodicTriple b x)) = p x := by
-  let _instAction := finiteTorusDeckAction G b hb
   let Q := finiteTorusDeckQuotient G b hb
   let q : E3 → Q := fun x => Quotient.mk'' (periodicTriple b x)
   have hqs : Surjective q := by
@@ -195,4 +181,4 @@ theorem exists_finiteTorusDeckQuotientHomeomorph (p : E3 → Y)
     rw [hc]
     exact hq.continuous
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

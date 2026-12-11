@@ -1,96 +1,29 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceField
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulFlow
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceField
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulFlow
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open DifferentialGeometry.Analysis.ODE
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 private theorem growth_of_upper_support {f : ℝ → ℝ} {a b c : ℝ}
     (hab : a ≤ b) (hf : ContinuousOn f (Icc a b))
     (hsupp : ∀ t ∈ Ioc a b, ∃ φ : ℝ → ℝ, ∃ d : ℝ,
       HasDerivAt φ d t ∧ φ t = f t ∧ (∀ᶠ s in 𝓝 t, f s ≤ φ s) ∧ c ≤ d) :
     c * (b - a) ≤ f b - f a := by
-  rcases eq_or_lt_of_le hab with rfl | hab
-  · simp
-  by_contra h
-  have hquot : (f b - f a) / (b - a) < c :=
-    (div_lt_iff₀ (sub_pos.mpr hab)).mpr (lt_of_not_ge h)
-  obtain ⟨k, hk, hkc⟩ := exists_between hquot
-  let F : ℝ → ℝ := fun t => f t - k * t
-  have hFab : F b < F a := by
-    have hh := (div_lt_iff₀ (sub_pos.mpr hab)).mp hk
-    dsimp only [F]
-    nlinarith
-  obtain ⟨m, hm, hmin⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr hab.le)
-    (hf.sub (continuousOn_const.mul continuousOn_id) : ContinuousOn F (Icc a b))
-  have ham : a < m := by
-    by_contra hma
-    have hma : m = a := le_antisymm (le_of_not_gt hma) hm.1
-    have hh := hmin (right_mem_Icc.mpr hab.le)
-    rw [hma] at hh
-    exact (not_lt_of_ge hh) hFab
-  obtain ⟨φ, d, hφ, hcontact, hupper, hcd⟩ := hsupp m ⟨ham, hm.2⟩
-  let ψ : ℝ → ℝ := fun s => φ s - k * s
-  have hψ : HasDerivAt ψ (d - k) m := by
-    convert! hφ.sub ((hasDerivAt_id m).const_mul k) using 1
-    simp only [mul_one]
-  have hsl : ∀ᶠ s in 𝓝[<] m, 0 < slope ψ m s :=
-    (hψ.tendsto_slope.mono_left (nhdsLT_le_nhdsNE m)).eventually
-      (lt_mem_nhds (by linarith : 0 < d - k))
-  have hfalse : ∀ᶠ s in 𝓝[<] m, False := by
-    filter_upwards [hsl, Ioo_mem_nhdsLT ham, nhdsWithin_le_nhds hupper] with s hs hsm hu
-    rw [slope_def_field] at hs
-    have hlt := (lt_div_iff_of_neg (sub_neg.mpr hsm.2)).mp hs
-    have hms := hmin (show s ∈ Icc a b from ⟨hsm.1.le, hsm.2.le.trans hm.2⟩)
-    change f m - k * m ≤ f s - k * s at hms
-    dsimp only [ψ, F] at hlt hms
-    rw [hcontact] at hlt
-    nlinarith
-  exact hfalse.exists.elim (fun _ h => h)
-
-private theorem escape_of_growth {f : ℝ → ℝ} {R c : ℝ}
-    (hf : Continuous f) (hstart : R < f 0) (hc : 0 ≤ c)
-    (hg : ∀ a b : ℝ, a ≤ b → (∀ t ∈ Ioc a b, R ≤ f t) →
-      c * (b - a) ≤ f b - f a) :
-    ∀ t : ℝ, 0 ≤ t → R < f t ∧ c * t ≤ f t - f 0 := by
-  have hstay (t : ℝ) (ht : 0 ≤ t) : R < f t := by
-    by_contra h
-    have hft : f t ≤ R := le_of_not_gt h
-    let A : Set ℝ := Icc 0 t ∩ {s | f s = R}
-    have hAc : IsCompact A := isCompact_Icc.inter_right (isClosed_eq hf continuous_const)
-    have hAne : A.Nonempty := by
-      obtain ⟨s, hs, hfs⟩ := intermediate_value_Icc' ht hf.continuousOn ⟨hft, hstart.le⟩
-      exact ⟨s, hs, hfs⟩
-    obtain ⟨m, hm, hleast⟩ := hAc.exists_isLeast hAne
-    have hm0 : 0 ≤ m := hm.1.1
-    have hmR : f m = R := hm.2
-    have hfar : ∀ s ∈ Ioc 0 m, R ≤ f s := by
-      intro s hs
-      by_contra hRs
-      have hsR : f s < R := lt_of_not_ge hRs
-      obtain ⟨z, hz, hfz⟩ := intermediate_value_Icc' hs.1.le hf.continuousOn ⟨hsR.le, hstart.le⟩
-      have hzs : z < s := lt_of_le_of_ne hz.2 (by intro hzs; rw [hzs] at hfz; linarith)
-      have hmz := hleast (show z ∈ A from ⟨⟨hz.1, hz.2.trans (hs.2.trans hm.1.2)⟩, hfz⟩)
-      linarith [hs.2]
-    have hh := hg 0 m hm0 hfar
-    rw [sub_zero, hmR] at hh
-    have := mul_nonneg hc hm0
-    linarith
-  intro t ht
-  refine ⟨hstay t ht, ?_⟩
-  simpa only [sub_zero] using hg 0 t ht (fun s hs => (hstay s hs.1.le).le)
+  exact DifferentialGeometry.Analysis.Calculus.growth_of_upper_support hab hf hsupp
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -98,62 +31,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem riemannian_toReal (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
-
-private theorem point_distance_upper_support
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
-    (p q : M) (hpq : 0 < dist p q) :
-    ∃ ρ : M → ℝ, ∃ u : TangentSpace I q,
-      ContMDiffAt I 𝓘(ℝ, ℝ) ∞ ρ q ∧ ρ q = dist p q ∧
-      (∀ᶠ y in 𝓝 q, dist p y ≤ ρ y) ∧
-      g.inner q u u = 1 ∧ intrinsicGeodesic g hEnorm q u (dist p q) = p ∧
-      gradientFun g ρ q = -u := by
-  have hfin : riemannianEDist I p q ≠ ⊤ := by
-    rw [← IsRiemannianManifold.out (I := I)]
-    exact edist_ne_top p q
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm p q hfin
-  change intrinsicGeodesic g hEnorm p v 1 = q at hv
-  have hlen' : Real.sqrt (g.inner p v v) = dist p q := by
-    simpa only [riemannian_toReal (I := I)] using hlen
-  have hvpos : 0 < g.inner p v v := Real.sqrt_pos.mp (hlen'.symm ▸ hpq)
-  have hs := smooth_distance_upper_support_of_minimizing_exp g hEnorm p v hvpos
-    (by rw [hv]; exact hlen)
-  dsimp only at hs
-  let w : TangentSpace I q := curveVelocity (I := I) (intrinsicGeodesic g hEnorm p v) 1
-  have hspeed : g.inner q w w = (dist p q) ^ 2 := by
-    have hh := intrinsicGeodesic_speedSq_eq g hEnorm p v 1
-    rw [hv] at hh
-    change g.inner q w w = _ at hh
-    rw [hh, ← Real.sq_sqrt (gInner_self_nonneg g p v), hlen']
-  rw [hv, hlen'] at hs
-  obtain ⟨ρ, hρ, hval, hupper, hgrad⟩ := hs
-  let u : TangentSpace I q := -(dist p q)⁻¹ • w
-  refine ⟨ρ, u, hρ, hval, ?_, ?_, ?_, ?_⟩
-  · simpa only [riemannian_toReal (I := I)] using hupper
-  · dsimp only [u]
-    rw [gInner_smul_self, hspeed, neg_sq, ← mul_pow,
-      inv_mul_cancel₀ hpq.ne', one_pow]
-  · have hcont := congrFun (intrinsicGeodesic_continuation g hEnorm p v 1) (-1)
-    rw [neg_add_cancel, intrinsicGeodesic_zero, hv] at hcont
-    have hmul : -(dist p q)⁻¹ * dist p q = -1 := by rw [neg_mul, inv_mul_cancel₀ hpq.ne']
-    have hsm := intrinsicGeo_smul_apply g hEnorm q w (-(dist p q)⁻¹) (dist p q)
-    rw [hmul] at hsm
-    convert! hsm.trans hcont.symm using 1
-  · change (gradientFun g ρ q : E) = (dist p q)⁻¹ • (w : E) at hgrad
-    simpa only [u, neg_smul, neg_neg] using hgrad
 
 theorem infDist_upper_support
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
@@ -167,7 +50,7 @@ theorem infDist_upper_support
   obtain ⟨p, hp, hd⟩ := hS.exists_infDist_eq_dist hSne q
   have hpd : dist p q = Metric.infDist q S := by simpa only [dist_comm] using hd.symm
   obtain ⟨ρ, u, hρ, hval, hupper, hu, hup, hgrad⟩ :=
-    point_distance_upper_support g hEnorm p q (hpd.symm ▸ hq)
+    exists_smooth_distance_upper_support_of_dist_pos g hEnorm p q (hpd.symm ▸ hq)
   refine ⟨ρ, u, hρ, hval.trans hpd, ?_, hu, ?_, hgrad⟩
   · filter_upwards [hupper] with y hy
     exact (Metric.infDist_le_dist_of_mem hp).trans (by simpa only [dist_comm] using hy)
@@ -205,44 +88,6 @@ theorem infDist_growth_of_outward_integralCurve
     rw [g.symm (γ t) (V (γ t)) u] at hh
     linarith
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [CompleteSpace M] [IsRiemannianManifold I M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] in
-private theorem continuous_scaled_vector
-    {P : Type*} [TopologicalSpace P] {b : P → M}
-    {v : (x : P) → TangentSpace I (b x)} {f : P → ℝ}
-    (hv : Continuous (fun x => (⟨b x, v x⟩ : TangentBundle I M)))
-    (hf : Continuous f) :
-    Continuous (fun x => (⟨b x, f x • v x⟩ : TangentBundle I M)) := by
-  rw [continuous_iff_continuousAt]
-  intro x
-  have hvc := (FiberBundle.continuousAt_totalSpace E _).mp (hv.continuousAt (x := x))
-  rw [FiberBundle.continuousAt_totalSpace]
-  refine ⟨hvc.1, ?_⟩
-  let e := trivializationAt E (TangentSpace I) (b x)
-  have he : ∀ᶠ y in 𝓝 x, b y ∈ e.baseSet :=
-    hvc.1.preimage_mem_nhds (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt E _ _))
-  apply (hf.continuousAt.smul hvc.2).congr_of_eventuallyEq
-  filter_upwards [he] with y hy
-  exact (e.linear ℝ hy).map_smul (f y) (v y)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [CompleteSpace M] [IsRiemannianManifold I M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] in
-private theorem continuous_metric_inner
-    (g : SmoothRiemannianMetric I M)
-    {P : Type*} [TopologicalSpace P] {b : P → M}
-    {v w : (x : P) → TangentSpace I (b x)}
-    (hv : Continuous (fun x => (⟨b x, v x⟩ : TangentBundle I M)))
-    (hw : Continuous (fun x => (⟨b x, w x⟩ : TangentBundle I M))) :
-    Continuous (fun x => g.inner (b x) (v x) (w x)) := by
-  let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  exact hv.inner_bundle hw
-
 theorem exists_uniform_infDist_outward_margin
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     {S K : Set M} (hS : IsClosed S) (hK : IsCompact K)
@@ -258,11 +103,11 @@ theorem exists_uniform_infDist_outward_margin
   have hb : Continuous b :=
     (FiberBundle.continuous_proj E (TangentSpace I)).comp continuous_subtype_val
   have hv : Continuous (fun z => (⟨b z, v z⟩ : TangentBundle I M)) := continuous_subtype_val
-  have hscale := continuous_scaled_vector (I := I)
+  have hscale := Soul.continuous_tangent_smul (I := I)
     (f := fun z => Metric.infDist (b z) S) hv ((Metric.continuous_infDist_pt S).comp hb)
   have hend : Continuous (fun z => expMapIntrinsic g hEnorm (b z)
       (Metric.infDist (b z) S • v z)) :=
-    (intrinsicExp_smooth g hEnorm).continuous.comp hscale
+    (Exponential.Intrinsic.intrinsicExp_smooth g hEnorm).continuous.comp hscale
   let F : MetricUnitTangent (I := I) g → ℝ := fun z => g.inner (b z) (V (b z)) (v z)
   have hF : Continuous F := continuous_metric_inner g (hV.comp hb) hv
   let T : Set (MetricUnitTangent (I := I) g) :=
@@ -292,7 +137,7 @@ theorem isCompact_infDist_sublevel
     {S : Set M} (hS : IsCompact S) (hSne : S.Nonempty) (R : ℝ) :
     IsCompact {q : M | Metric.infDist q S ≤ R} := by
   obtain ⟨p, hp⟩ := hSne
-  apply (soul_isCompact_closedBall g hEnorm p (R + Metric.diam S)).of_isClosed_subset
+  apply (Exponential.soul_isCompact_closedBall g hEnorm p (R + Metric.diam S)).of_isClosed_subset
     (isClosed_le (Metric.continuous_infDist_pt S) continuous_const)
   intro q hq
   exact (Metric.dist_le_infDist_add_diam hS.isBounded hp).trans (add_le_add hq le_rfl)
@@ -384,7 +229,7 @@ theorem infDist_stays_exterior_of_outward_integralCurve
       ∀ t : ℝ, 0 ≤ t → b < Metric.infDist (γ (t + δ)) S := by
     have hc : Continuous (fun t : ℝ => Metric.infDist (γ (t + δ)) S) :=
       ((Metric.continuous_infDist_pt S).comp hγc).comp (continuous_id.add continuous_const)
-    have hh := escape_of_growth (c := 0) hc (by simpa only [zero_add] using hδ) le_rfl
+    have hh := Analysis.Calculus.escape_of_growth (c := 0) hc (by simpa only [zero_add] using hδ) le_rfl
       (by
         intro a z haz hfar
         exact infDist_growth_of_outward_integralCurve g hEnorm hS hSne V (hγ.comp_add δ) haz
@@ -495,4 +340,4 @@ theorem exists_complete_infDist_escape_flow
     tendsto_infDist_atTop_of_outward_integralCurve g hEnorm hS hSne V
       V.contMDiff.continuous hγ hb hout hstart⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

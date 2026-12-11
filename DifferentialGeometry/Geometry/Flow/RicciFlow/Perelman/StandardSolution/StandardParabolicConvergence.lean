@@ -1,46 +1,48 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalGeometry
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter Manifold
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicConvergence.E3 := EuclideanSpace ℝ (Fin 3)
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
 @[simp] theorem standardParabolicSequence_atTime_zero
     (B : ℝ) (hB : 0 < B) (S : ℕ → PartialStandardSolution)
-    (time : ℕ → ℝ) (point : ℕ → E3)
+    (time : ℕ → ℝ) (point : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicConvergence.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1) :
     (standardParabolicSequence B hB S time point htime).atTime 0 =
       (⟨fun i => ((S i).pointedFlow.atTime (time i)).repoint (point i)⟩ :
         PointedRiemannianSeq (𝓡 3)).scaleMetric B hB := by
-  unfold FlowSequence.atTime PointedRiemannianSeq.scaleMetric
+  unfold Compactness.Foundations.FlowSequence.atTime PointedRiemannianSeq.scaleMetric
   congr 1
   funext i
-  unfold PointedFlowData.atTime PointedRiemannianManifold.repoint
+  unfold DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.atTime PointedRiemannianManifold.repoint
     PointedRiemannianManifold.scaleMetric
   congr 1
   change scaleMetric B hB ((S i).metric (time i + 0 / B)) =
     scaleMetric B hB ((S i).metric (time i))
   rw [zero_div, add_zero]
 
-
 theorem exists_standard_parabolic_pointed_convergence_within_radius
     (B : ℝ) (hB : 0 < B) (S : ℕ → PartialStandardSolution)
-    (time : ℕ → ℝ) (point : ℕ → E3) {rho : ℝ} (hrho : 0 < rho)
+    (time : ℕ → ℝ) (point : ℕ → DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardParabolicConvergence.E3) {rho : ℝ} (hrho : 0 < rho)
     (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1)
     (hscalar : ∀ r : ℝ, 0 < r → r < rho → ∃ A : ℝ, ∀ᶠ i in atTop,
       ∀ y ∈ riemannianClosedBallOf ((S i).metric (time i)) (point i) r,
@@ -50,8 +52,8 @@ theorem exists_standard_parabolic_pointed_convergence_within_radius
       (∀ k, 0 < radius k ∧ radius k < Real.sqrt B * rho) ∧
       Tendsto radius atTop (𝓝 (Real.sqrt B * rho)) ∧
       ∃ L : PointedRiemannianManifold (𝓡 3),
-      ∃ maps : PointedRiemannianConvergenceMaps X L phi,
-      ∃ C : PointedRiemannianConverges X L phi maps,
+      ∃ maps : Convergence.PointedRiemannianConvergenceMaps X L phi,
+      ∃ C : Convergence.PointedRiemannianConverges X L phi maps,
         (∀ k, C.metrics.domain k = CanonicalMetricCompactness.canonicalSourceData maps k) ∧
         (∀ k, maps.target k = riemannianBallOf (X.obj (phi k)).metric
           (X.obj (phi k)).basepoint (radius k)) ∧
@@ -114,4 +116,4 @@ theorem exists_standard_parabolic_pointed_convergence_within_radius
     exact hcompact (r / Real.sqrt B) (div_nonneg hr hsqrt.le)
       ((div_lt_iff₀ hsqrt).mpr (by simpa only [mul_comm] using hrrho))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

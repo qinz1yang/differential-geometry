@@ -3,13 +3,17 @@ name: Lean Build CI
 on:
   push:
     branches: [ "main" ]
-  pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: build-main
+  cancel-in-progress: true
 
 jobs:
   audit:
     name: Audit Project
-    runs-on: self-hosted
+    runs-on: [self-hosted, linux, dgdev-ci]
+    timeout-minutes: 220
 
     steps:
       - name: Checkout code

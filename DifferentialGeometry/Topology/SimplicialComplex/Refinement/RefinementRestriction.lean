@@ -1,14 +1,19 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+
+public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Refinement
 
 open Set _root_.Geometry
 
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [DecidableEq E] in
-theorem simplicialRefines.face_card_le_bound
-    {G K : SimplicialComplex ℝ E} (href : simplicialRefines G K)
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines.face_card_le_bound
+    {G K : SimplicialComplex ℝ E} (href : Barycentric.Subdivision.simplicialRefines G K)
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d) :
     ∀ s ∈ G.faces, s.card ≤ d := by
   intro s hs
@@ -18,15 +23,15 @@ theorem simplicialRefines.face_card_le_bound
       (hd t ht)
 
 omit [DecidableEq E] in
-theorem simplicialRefines.convexHull_inter_old_face
-    {G K : SimplicialComplex ℝ E} (href : simplicialRefines G K)
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines.convexHull_inter_old_face
+    {G K : SimplicialComplex ℝ E} (href : Barycentric.Subdivision.simplicialRefines G K)
     {s t : Finset E} [DecidablePred (fun x => x ∈ convexHull ℝ (t : Set E))]
     (hs : s ∈ G.faces) (ht : t ∈ K.faces) :
     convexHull ℝ (s : Set E) ∩ convexHull ℝ (t : Set E) =
       convexHull ℝ (s.filter (fun x => x ∈ convexHull ℝ (t : Set E)) : Set E) := by
   classical
   obtain ⟨r, hr, hsr⟩ := href s hs
-  obtain ⟨A, hA⟩ := exists_affineMap_of_affineIndependent (K.indep hr)
+  obtain ⟨A, hA⟩ := PiecewiseLinear.exists_affineMap_of_affineIndependent (K.indep hr)
     (fun x : E => if x ∈ t then (0 : ℝ) else 1)
   have hAnonneg : ∀ x ∈ convexHull ℝ (r : Set E), 0 ≤ A x := by
     apply convexHull_min _ ((convex_Ici (0 : ℝ)).affine_preimage A)
@@ -43,7 +48,7 @@ theorem simplicialRefines.convexHull_inter_old_face
     split_ifs <;> simp_all
   have hparent : convexHull ℝ (r : Set E) ∩ {x | A x = 0} =
       convexHull ℝ (r : Set E) ∩ convexHull ℝ (t : Set E) := by
-    rw [convexHull_inter_affine_zero_of_nonneg r A
+    rw [Stellar.convexHull_inter_affine_zero_of_nonneg r A
       (fun x hx => hAnonneg x (subset_convexHull ℝ _ hx)), hfilter,
       K.convexHull_inter_convexHull hr ht]
     simp only [Finset.coe_inter]
@@ -55,7 +60,7 @@ theorem simplicialRefines.convexHull_inter_old_face
       convexHull ℝ (s : Set E) ∩ {x | A x = 0} := by
     ext x
     exact and_congr_right (fun hx => (hiff x hx).symm)
-  rw [hinter, convexHull_inter_affine_zero_of_nonneg s A
+  rw [hinter, Stellar.convexHull_inter_affine_zero_of_nonneg s A
     (fun x hx => hAnonneg x (hsr (subset_convexHull ℝ _ hx)))]
   congr 2
   apply Finset.filter_congr
@@ -63,18 +68,18 @@ theorem simplicialRefines.convexHull_inter_old_face
   exact hiff x (subset_convexHull ℝ _ hx)
 
 omit [DecidableEq E] in
-theorem simplicialRefines.vertexRestriction_space
-    {G K : SimplicialComplex ℝ E} (href : simplicialRefines G K)
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines.vertexRestriction_space
+    {G K : SimplicialComplex ℝ E} (href : Barycentric.Subdivision.simplicialRefines G K)
     {t : Finset E} (ht : t ∈ K.faces) :
-    (vertexRestriction G (convexHull ℝ (t : Set E))).space =
+    (Stellar.vertexRestriction G (convexHull ℝ (t : Set E))).space =
       G.space ∩ convexHull ℝ (t : Set E) := by
   classical
-  exact vertexRestriction_space_of_facewise_inter G _
+  exact PiecewiseLinear.Polyhedral.Maps.vertexRestriction_space_of_facewise_inter G _
     (fun s hs => href.convexHull_inter_old_face hs ht)
 
 omit [DecidableEq E] in
 theorem complexRestriction_space_of_refines
-    (G K H : SimplicialComplex ℝ E) (href : simplicialRefines G K)
+    (G K H : SimplicialComplex ℝ E) (href : Barycentric.Subdivision.simplicialRefines G K)
     (hspace : G.space = K.space) (hHK : H.faces ⊆ K.faces) :
     (complexRestriction G H).space = H.space := by
   classical
@@ -85,4 +90,4 @@ theorem complexRestriction_space_of_refines
   obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp hx
   exact K.convexHull_subset_space (hHK hs) hxs
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Refinement

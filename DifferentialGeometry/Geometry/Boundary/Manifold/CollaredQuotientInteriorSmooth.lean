@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientInteriorAtlas
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientInteriorAtlas
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff
@@ -9,7 +13,6 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 universe u v
 
@@ -20,18 +23,18 @@ variable {ι : Type v} [Finite ι]
 
 namespace CollaredGluing
 
-private def intrinsicInteriorOpen (I : ModelWithCorners ℝ E H) (X : Type u)
+def intrinsicInteriorOpen (I : ModelWithCorners ℝ E H) (X : Type u)
     [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] :
     TopologicalSpace.Opens X :=
   DifferentialGeometry.Manifold.intrinsicInterior I ∞ (by norm_num)
 
-private noncomputable def intrinsicInteriorHomeomorph (I : ModelWithCorners ℝ E H) (X : Type u)
+noncomputable def intrinsicInteriorHomeomorph (I : ModelWithCorners ℝ E H) (X : Type u)
     [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] :
     ↥(I.interior X) ≃ₜ intrinsicInteriorOpen I X :=
   Homeomorph.setCongr (by rfl)
 
 @[instance_reducible]
-private noncomputable def intrinsicInteriorChartedSpace (I : ModelWithCorners ℝ E H)
+noncomputable def intrinsicInteriorChartedSpace (I : ModelWithCorners ℝ E H)
     (X : Type u) [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] :
     ChartedSpace E ↥(I.interior X) := by
   let _ : BoundarylessManifold I (intrinsicInteriorOpen I X) :=
@@ -52,29 +55,8 @@ private theorem intrinsicInteriorIsManifold (I : ModelWithCorners ℝ E H) (X : 
     DifferentialGeometry.Manifold.interiorChartedSpace I ∞
   let _ : IsManifold 𝓘(ℝ, E) ∞ U :=
     DifferentialGeometry.Manifold.interiorIsManifold I ∞
-  have hchart : ChartedSpace E ↥(I.interior X) := intrinsicInteriorChartedSpace I X
   exact DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
     (H := E) (I := 𝓘(ℝ, E)) (n := ∞) (intrinsicInteriorHomeomorph I X)
-
-private theorem intrinsicInteriorBoundaryless (I : ModelWithCorners ℝ E H)
-    (X : Type u) [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] :
-    @BoundarylessManifold ℝ _ E _ _ E _ (𝓘(ℝ, E)) ↥(I.interior X) _
-      (intrinsicInteriorChartedSpace I X) := by
-  let U := intrinsicInteriorOpen I X
-  let _ : BoundarylessManifold I U :=
-    DifferentialGeometry.Manifold.boundarylessManifold_intrinsicInterior I ∞ (by norm_num)
-  let _ : ChartedSpace E U :=
-    DifferentialGeometry.Manifold.interiorChartedSpace I ∞
-  let _ : IsManifold 𝓘(ℝ, E) ∞ U :=
-    DifferentialGeometry.Manifold.interiorIsManifold I ∞
-  have hchart : ChartedSpace E ↥(I.interior X) := intrinsicInteriorChartedSpace I X
-  have hboundaryless : @BoundarylessManifold ℝ _ E _ _ E _ (𝓘(ℝ, E)) ↥(I.interior X) _
-      (intrinsicInteriorChartedSpace I X) :=
-    by
-      simpa only using DifferentialGeometry.Manifold.Homeomorph.boundaryless_manifold_pullback
-        (H := E) (I := 𝓘(ℝ, E)) (n := ∞) (intrinsicInteriorHomeomorph I X) (by norm_num)
-  exact DifferentialGeometry.Manifold.Homeomorph.boundaryless_manifold_pullback
-    (H := E) (I := 𝓘(ℝ, E)) (n := ∞) (intrinsicInteriorHomeomorph I X) (by norm_num)
 
 noncomputable def interiorPieceHomeomorph (G : CollaredGluing I X ι) [IsManifold I ∞ X]
     (hne : Nonempty ↥(I.interior X)) :
@@ -82,12 +64,14 @@ noncomputable def interiorPieceHomeomorph (G : CollaredGluing I X ι) [IsManifol
   (Homeomorph.Set.univ ↥(I.interior X)).symm.trans
     (G.interiorPiece hne).toHomeomorphSourceTarget
 
+omit [Finite ι] in
 @[simp]
 theorem interiorPieceHomeomorph_apply (G : CollaredGluing I X ι) [IsManifold I ∞ X]
     (hne : Nonempty ↥(I.interior X)) (x : ↥(I.interior X)) :
     G.interiorPieceHomeomorph hne x =
       ⟨G.interiorPiece hne x, (G.interiorPiece hne).map_source (Set.mem_univ x)⟩ := rfl
 
+omit [Finite ι] in
 theorem isOpen_interiorPiece_target (G : CollaredGluing I X ι) [IsManifold I ∞ X]
     (hne : Nonempty ↥(I.interior X)) :
     IsOpen (G.interiorPiece hne).target := by
@@ -102,36 +86,19 @@ noncomputable def interiorPieceChartedSpace (G : CollaredGluing I X ι) [IsManif
     ↥(G.interiorPiece hne).target _ _ (intrinsicInteriorChartedSpace I X) _
     (G.interiorPieceHomeomorph hne).symm
 
+omit [Finite ι] in
 theorem interiorPiece_isManifold (G : CollaredGluing I X ι) [IsManifold I ∞ X]
     (hne : Nonempty ↥(I.interior X)) :
     @IsManifold ℝ _ E _ _ E _ (𝓘(ℝ, E)) ∞ ↥(G.interiorPiece hne).target _
       (G.interiorPieceChartedSpace hne) := by
-  have hchart : ChartedSpace E ↥(I.interior X) := intrinsicInteriorChartedSpace I X
-  have hman : @IsManifold ℝ _ E _ _ E _ (𝓘(ℝ, E)) ∞ ↥(I.interior X) _
-      (intrinsicInteriorChartedSpace I X) := intrinsicInteriorIsManifold I X
   exact @DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback E ↥(I.interior X)
     ↥(G.interiorPiece hne).target _ _ (intrinsicInteriorChartedSpace I X) _ ℝ E _ _ _
-    (𝓘(ℝ, E)) ∞ hman (G.interiorPieceHomeomorph hne).symm
-
-theorem interiorPiece_boundarylessManifold (G : CollaredGluing I X ι) [IsManifold I ∞ X]
-    (hne : Nonempty ↥(I.interior X)) :
-    @BoundarylessManifold ℝ _ E _ _ E _ (𝓘(ℝ, E)) ↥(G.interiorPiece hne).target _
-      (G.interiorPieceChartedSpace hne) := by
-  have hchart : ChartedSpace E ↥(I.interior X) := intrinsicInteriorChartedSpace I X
-  have hman : @IsManifold ℝ _ E _ _ E _ (𝓘(ℝ, E)) ∞ ↥(I.interior X) _
-      (intrinsicInteriorChartedSpace I X) := intrinsicInteriorIsManifold I X
-  have hboundaryless : @BoundarylessManifold ℝ _ E _ _ E _ (𝓘(ℝ, E)) ↥(I.interior X) _
-      (intrinsicInteriorChartedSpace I X) := intrinsicInteriorBoundaryless I X
-  exact @DifferentialGeometry.Manifold.Homeomorph.boundaryless_manifold_pullback E
-    ↥(I.interior X) ↥(G.interiorPiece hne).target _ _ (intrinsicInteriorChartedSpace I X) _
-    ℝ E _ _ _ (𝓘(ℝ, E)) ∞ hman hboundaryless (G.interiorPieceHomeomorph hne).symm
-    (by norm_num)
+    (𝓘(ℝ, E)) ∞ (intrinsicInteriorIsManifold I X) (G.interiorPieceHomeomorph hne).symm
 
 end CollaredGluing
 
 section UnitInterval
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 theorem unitIntervalCollaredGluing_interiorPiece_target_nonempty :
     (unitIntervalCollaredGluing.interiorPiece
@@ -151,16 +118,6 @@ theorem unitIntervalCollaredGluing_interiorPiece_isManifold :
       (unitIntervalCollaredGluing.interiorPieceChartedSpace
         unitIntervalCollaredGluing_interior_nonempty) :=
   CollaredGluing.interiorPiece_isManifold unitIntervalCollaredGluing
-    unitIntervalCollaredGluing_interior_nonempty
-
-theorem unitIntervalCollaredGluing_interiorPiece_boundarylessManifold :
-    @BoundarylessManifold ℝ _ (EuclideanSpace ℝ (Fin 1)) _ _
-      (EuclideanSpace ℝ (Fin 1)) _ (𝓘(ℝ, EuclideanSpace ℝ (Fin 1)))
-      ↥(unitIntervalCollaredGluing.interiorPiece
-        unitIntervalCollaredGluing_interior_nonempty).target _
-      (unitIntervalCollaredGluing.interiorPieceChartedSpace
-        unitIntervalCollaredGluing_interior_nonempty) :=
-  CollaredGluing.interiorPiece_boundarylessManifold unitIntervalCollaredGluing
     unitIntervalCollaredGluing_interior_nonempty
 
 end UnitInterval

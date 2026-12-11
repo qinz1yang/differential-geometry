@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubspace
-import DifferentialGeometry.Topology.PiecewiseLinear.PointedConvexification
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PointedConvexification
+
+public section
 
 open Set
 
@@ -43,7 +46,7 @@ theorem finrank_vectorSpan_inf_ker_eq_one_of_affineIndependent_card_three
       exact congrArg (fun g : E →ₗ[ℝ] ℝ => g x) hz
     apply hfd
     rw [hfzero, zero_apply]
-  have hker := Module.Dual.finrank_ker_add_one_of_ne_zero hf
+  have := Module.Dual.finrank_ker_add_one_of_ne_zero hf
   have hdim := Submodule.finrank_sup_add_finrank_inf_eq P (LinearMap.ker f.toLinearMap)
   rw [hsup, finrank_top, hP] at hdim
   change Module.finrank ℝ (P ⊓ LinearMap.ker f.toLinearMap : Submodule ℝ E) = 1
@@ -102,11 +105,11 @@ theorem geometricLink_section_subsingleton_of_simplex_vertex
     eq_span_singleton_of_mem_of_finrank_eq_one hinf haI (sub_ne_zero.mpr haq)
   rw [hspan] at hbI
   obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hbI
-  have hma : 0 < m (a - q) := by
+  have : 0 < m (a - q) := by
     have := hm a ⟨haC, by simpa only [mem_singleton_iff] using haq⟩
     rw [map_sub]
     linarith
-  have hmb : 0 < m (b - q) := by
+  have : 0 < m (b - q) := by
     have := hm b ⟨hbC, by simpa only [mem_singleton_iff] using hbq⟩
     rw [map_sub]
     linarith

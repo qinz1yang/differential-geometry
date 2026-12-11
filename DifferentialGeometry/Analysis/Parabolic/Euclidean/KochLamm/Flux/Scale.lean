@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Kernel
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Kernel
+
+@[expose] public section
 
 noncomputable section
-
 
 open MeasureTheory Real
 open scoped RealInnerProductSpace
@@ -26,11 +29,6 @@ def kochLammLate1C (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] : ℝ :=
   kochLammFluxRoot (V := V) 1
 
-theorem baseD1Pow_nonneg (p : ℝ) :
-    0 ≤ baseD1PowMass V p := by
-  unfold baseD1PowMass
-  exact integral_nonneg fun x ↦ Real.rpow_nonneg (baseD1Maj_nonneg x) p
-
 theorem kochLammFluxCore_nonneg {t : ℝ} (ht : 0 < t) :
     0 ≤ kochLammFluxMassCore (V := V) t := by
   have ha : 0 ≤ kochLammD1Exp V + 1 := by
@@ -38,7 +36,7 @@ theorem kochLammFluxCore_nonneg {t : ℝ} (ht : 0 < t) :
   unfold kochLammFluxMassCore
   exact mul_nonneg
     (div_nonneg (Real.rpow_nonneg (half_pos ht).le _) ha)
-    (baseD1Pow_nonneg (V := V) (kochLammPDual V))
+    (by unfold baseD1PowMass; exact integral_nonneg fun x ↦ Real.rpow_nonneg (baseD1Maj_nonneg x) (kochLammPDual V))
 
 theorem kochLammFluxCore_scale {R : ℝ} (hR : 0 < R) :
     kochLammFluxMassCore (V := V) (R ^ 2) =

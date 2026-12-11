@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationHomeomorphism
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedRealizationEuler
-import Mathlib.SetTheory.Cardinal.Order
+module
+
+public import Mathlib.SetTheory.Cardinal.Order
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationHomeomorphism
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedRealizationEuler
+
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,22 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.Pi
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.QuotientEquivalence
+module
+
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.QuotientEquivalence
+public import DifferentialGeometry.Topology.Manifold.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Quotient
+
+public section
 
 open scoped ContDiff Manifold
 
@@ -25,11 +41,11 @@ theorem isLocalDiffeomorph_pi_coe {ι : Type*} [Fintype ι] :
         intro i
         exact ((d i).contMDiffOn_toFun.comp
           (s := Set.pi Set.univ (fun j => (d j).source))
-          (contDiff_apply ℝ ℝ i).contMDiff.contMDiffOn
+          (contDiff_apply ℝ (fun _ => ℝ) i).contMDiff.contMDiffOn
           (fun _ hy => hy i trivial)) z hz
       contMDiffOn_invFun := by
         intro z hz
-        apply contMDiffWithinAt_pi_space.mpr
+        apply contMDiffWithinAt_pi_module_iff.mpr
         intro i
         exact ((d i).contMDiffOn_invFun.comp
           (s := Set.pi Set.univ (fun j => (d j).target))

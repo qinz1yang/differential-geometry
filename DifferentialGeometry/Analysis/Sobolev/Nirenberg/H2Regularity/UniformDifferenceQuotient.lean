@@ -1,45 +1,22 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.MasterInequalityNonSmooth
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivativeBound
+module
+
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.MasterInequalityNonSmooth
+
+public section
 
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 
 local notation "Eucl" => EuclideanSpace ℝ (Fin d)
-
-private lemma sq_le_finset_sum_sq
-    {n : ℕ} {α : Type*} (f : Fin n → α → ℝ) (i : Fin n) (x : α) :
-    (f i x)^2 ≤ ∑ l : Fin n, (f l x)^2 :=
-  Finset.single_le_sum (f := fun l => (f l x)^2)
-    (fun _ _ => sq_nonneg _) (Finset.mem_univ i)
-
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {α : Type*} [MeasurableSpace α] (μ : Measure α) (f : α → ℝ)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-  classical
-  have h2_ne_zero : (2 : ℝ≥0∞) ≠ 0 := by norm_num
-  have h2_ne_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ) h2_ne_zero h2_ne_top hf]
-  have h2_toReal : ((2 : ℝ≥0∞)).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
-  rw [h2_toReal]
-  have h_inner_eq : ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂μ =
-      ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-    refine lintegral_congr_ae ?_
-    filter_upwards with x
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, ENNReal.rpow_natCast]
-  rw [h_inner_eq]
-  rw [← ENNReal.rpow_natCast _ 2]
-  rw [← ENNReal.rpow_mul]
-  norm_num
 
 private lemma lintegral_ofReal_eq_ofReal_integral
     {α : Type*} [MeasurableSpace α] {μ : Measure α}
@@ -66,10 +43,10 @@ private lemma sq_eLpNorm_two_le_of_integral_sum_sq_le
     intro x
     have h_lhs_eq :
         (‖f i x‖ₑ : ℝ≥0∞)^ 2 = ENNReal.ofReal ((f i x)^2) := by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]
     rw [h_lhs_eq]
-    exact ENNReal.ofReal_le_ofReal (sq_le_finset_sum_sq f i x)
+    exact ENNReal.ofReal_le_ofReal (Finset.single_le_sum (f := fun l => (f l x)^2) (fun _ _ => sq_nonneg _) (Finset.mem_univ i))
   have h_lint_le :
       ∫⁻ x, (‖f i x‖ₑ : ℝ≥0∞)^ 2 ∂μ ≤
         ∫⁻ x, ENNReal.ofReal (∑ l : Fin n, (f l x)^2) ∂μ := by
@@ -79,12 +56,12 @@ private lemma sq_eLpNorm_two_le_of_integral_sum_sq_le
       ∫⁻ x, ENNReal.ofReal (∑ l : Fin n, (f l x)^2) ∂μ =
         ENNReal.ofReal (∫ x, ∑ l : Fin n, (f l x)^2 ∂μ) :=
     lintegral_ofReal_eq_ofReal_integral h_sum_int h_sum_nn
-  rw [sq_eLpNorm_two_eq_lintegral_enorm_sq μ (f i) hfi]
+  rw [DifferentialGeometry.Analysis.Integration.eLpNorm_two_sq_eq_lintegral_enorm_sq (f i) hfi]
   refine h_lint_le.trans ?_
   rw [h_sum_int_eq]
   exact ENNReal.ofReal_le_ofReal h_sum_le
 
-private lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
+lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
     x ≤ y ^ ((1 : ℝ) / 2) := by
   have h_xpow : x = (x^ 2) ^ ((1 : ℝ) / 2) := by
     rw [← ENNReal.rpow_natCast x 2]
@@ -93,7 +70,7 @@ private lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
   conv_lhs => rw [h_xpow]
   exact ENNReal.rpow_le_rpow h (by norm_num)
 
-private lemma sqrt_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
+lemma sqrt_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
     (ENNReal.ofReal S) ^ ((1 : ℝ) / 2) = ENNReal.ofReal (Real.sqrt S) := by
   rw [show S = Real.sqrt S * Real.sqrt S from (Real.mul_self_sqrt hS).symm]
   rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
@@ -103,7 +80,7 @@ private lemma sqrt_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
   rw [← ENNReal.rpow_mul]
   norm_num
 
-private lemma eLpNorm_two_le_ofReal_sqrt
+lemma eLpNorm_two_le_ofReal_sqrt
     {α : Type*} [MeasurableSpace α] {μ : Measure α} {f : α → ℝ}
     {S : ℝ} (hS : 0 ≤ S)
     (h_sq : (eLpNorm f 2 μ) ^ 2 ≤ ENNReal.ofReal S) :
@@ -143,7 +120,7 @@ theorem uniform_diffQuot_bound
     (h_testFunction_sq_bound :
       ∀ (k : Fin d),
       ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-        ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x)^2 ∂(volume : Measure Eucl) ≤
           8 * N^2 *
             ∫ x in tsupport η,
@@ -183,10 +160,10 @@ theorem uniform_diffQuot_bound
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h u_g x
             ∂(volume : Measure Eucl)| +
         |∫ x in (Set.univ : Set Eucl), f_g x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x| +
         |∫ x in (Set.univ : Set Eucl), B.c x * u_g x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x ∂(volume : Measure Eucl)|) :
     ∃ MBound : Fin d → Fin d → ℝ,
       (∀ i k, 0 ≤ MBound i k) ∧
@@ -286,7 +263,7 @@ theorem uniform_diffQuot_bound
             (DifferentialGeometry.Analysis.Sobolev.diffQuot
               (d := d) k h (g_g l)) 2
             (volume : Measure Eucl) :=
-        memLp_diffQuot_two (d := d) k h (hg_g_l2 l)
+        CrossTermBoundsNonSmooth.memLp_diffQuot_two (d := d) k h (hg_g_l2 l)
       have h_dq_l2_restrict :
           MemLp
             (DifferentialGeometry.Analysis.Sobolev.diffQuot
@@ -322,7 +299,7 @@ theorem uniform_diffQuot_bound
         (μ := (volume : Measure Eucl).restrict Ω'')
         (fun l => DifferentialGeometry.Analysis.Sobolev.diffQuot
           (d := d) k h (g_g l)) h_sum_int i
-        ((memLp_diffQuot_two (d := d) k h (hg_g_l2 i)).restrict Ω'').aestronglyMeasurable ?_
+        ((CrossTermBoundsNonSmooth.memLp_diffQuot_two (d := d) k h (hg_g_l2 i)).restrict Ω'').aestronglyMeasurable ?_
       exact h_sumInt_le_S
     have h_concl :
         eLpNorm (DifferentialGeometry.Analysis.Sobolev.diffQuot
@@ -365,7 +342,7 @@ theorem uniform_diffQuot_bound_quantitative
     (h_testFunction_sq_bound :
       ∀ (k : Fin d),
       ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-        ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x)^2 ∂(volume : Measure Eucl) ≤
           8 * N^2 *
             ∫ x in tsupport η,
@@ -405,10 +382,10 @@ theorem uniform_diffQuot_bound_quantitative
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h u_g x
             ∂(volume : Measure Eucl)| +
         |∫ x in (Set.univ : Set Eucl), f_g x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x| +
         |∫ x in (Set.univ : Set Eucl), B.c x * u_g x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x ∂(volume : Measure Eucl)|) :
     ∀ ⦃i k : Fin d⦄ ⦃h : ℝ⦄,
       0 < |h| → |h| ≤ R₀ →
@@ -501,7 +478,7 @@ theorem uniform_diffQuot_bound_quantitative
           (DifferentialGeometry.Analysis.Sobolev.diffQuot
             (d := d) k h (g_g l)) 2
           (volume : Measure Eucl) :=
-      memLp_diffQuot_two (d := d) k h (hg_g_l2 l)
+      CrossTermBoundsNonSmooth.memLp_diffQuot_two (d := d) k h (hg_g_l2 l)
     have h_dq_l2_restrict :
         MemLp
           (DifferentialGeometry.Analysis.Sobolev.diffQuot
@@ -537,8 +514,8 @@ theorem uniform_diffQuot_bound_quantitative
       (μ := (volume : Measure Eucl).restrict Ω'')
       (fun l => DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := d) k h (g_g l)) h_sum_int i
-      ((memLp_diffQuot_two (d := d) k h (hg_g_l2 i)).restrict Ω'').aestronglyMeasurable ?_
+      ((CrossTermBoundsNonSmooth.memLp_diffQuot_two (d := d) k h (hg_g_l2 i)).restrict Ω'').aestronglyMeasurable ?_
     exact h_sumInt_le_S
   exact eLpNorm_two_le_ofReal_sqrt hS_nn h_per_i_sq
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity

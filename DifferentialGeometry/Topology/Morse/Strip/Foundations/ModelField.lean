@@ -1,12 +1,18 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.InnerProductSpace.Calculus
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+
+@[expose] public section
 
 open scoped ContDiff _root_.Topology RealInnerProductSpace
-open Set DifferentialGeometry.Topology.Morse.CellAttachment
+open Set DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
-namespace DifferentialGeometry.Topology.ModelField
+namespace DifferentialGeometry.Topology.Morse.Strip.Foundations
 
 noncomputable section
 
@@ -25,26 +31,6 @@ def posPartL : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin (n - k)) :=
 
 theorem negPart_apply (y : Fin n → ℝ) (i : Fin k) : negPart hk y i = y (negIdx hk i) := rfl
 theorem posPart_apply (y : Fin n → ℝ) (j : Fin (n - k)) : posPart hk y j = y (posIdx hk j) := rfl
-
-theorem negPart_smul (a : ℝ) (y : Fin n → ℝ) : negPart hk (a • y) = a • negPart hk y :=
-  (negPartL hk).map_smul a y
-theorem posPart_smul (a : ℝ) (y : Fin n → ℝ) : posPart hk (a • y) = a • posPart hk y :=
-  (posPartL hk).map_smul a y
-theorem negPart_add (y z : Fin n → ℝ) : negPart hk (y + z) = negPart hk y + negPart hk z :=
-  (negPartL hk).map_add y z
-theorem posPart_add (y z : Fin n → ℝ) : posPart hk (y + z) = posPart hk y + posPart hk z :=
-  (posPartL hk).map_add y z
-theorem negPart_neg (y : Fin n → ℝ) : negPart hk (-y) = -negPart hk y :=
-  (negPartL hk).map_neg y
-theorem posPart_neg (y : Fin n → ℝ) : posPart hk (-y) = -posPart hk y :=
-  (posPartL hk).map_neg y
-
-theorem negPart_recombine (a : EuclideanSpace ℝ (Fin k)) (b : EuclideanSpace ℝ (Fin (n - k))) :
-    negPart hk (recombine hk a b) = a := by
-  ext i; exact recombine_negPart hk a b i
-theorem posPart_recombine (a : EuclideanSpace ℝ (Fin k)) (b : EuclideanSpace ℝ (Fin (n - k))) :
-    posPart hk (recombine hk a b) = b := by
-  ext j; exact recombine_posPart hk a b j
 
 theorem morseNorm_sq_eq (y : Fin n → ℝ) :
     morseNorm n y ^ 2 = ‖(EuclideanSpace.equiv (Fin n) ℝ).symm y‖ ^ 2 := rfl
@@ -187,8 +173,8 @@ theorem posPart_modelDesc (y : Fin n → ℝ) : posPart hk (modelDesc k y) = -po
 theorem contDiff_modelDesc : ContDiff ℝ ∞ (modelDesc (n := n) k) := by
   refine contDiff_pi.2 fun i => ?_
   by_cases h : i.val < k
-  · simp only [modelDesc, h, ite_true]; exact contDiff_apply ℝ ℝ i
-  · simp only [modelDesc, h, ite_false]; exact (contDiff_apply ℝ ℝ i).neg
+  · simp only [modelDesc, h, ite_true]; exact contDiff_apply ℝ (fun _ => ℝ) i
+  · simp only [modelDesc, h, ite_false]; exact (contDiff_apply ℝ (fun _ => ℝ) i).neg
 
 theorem modelDesc_zero : modelDesc k (0 : Fin n → ℝ) = 0 := by
   ext i; simp [modelDesc]
@@ -204,11 +190,13 @@ theorem modelField_zero (r₀ : ℝ) : modelField k r₀ (0 : Fin n → ℝ) = 0
 
 theorem negPart_modelField (r₀ : ℝ) (y : Fin n → ℝ) :
     negPart hk (modelField k r₀ y) = theta r₀ y • negPart hk y := by
-  rw [modelField, negPart_smul, negPart_modelDesc]
+  rw [modelField, ← negPartL_apply (y := theta r₀ y • modelDesc k y),
+    ContinuousLinearMap.map_smul, negPartL_apply, negPart_modelDesc]
 
 theorem posPart_modelField (r₀ : ℝ) (y : Fin n → ℝ) :
     posPart hk (modelField k r₀ y) = -(theta r₀ y • posPart hk y) := by
-  rw [modelField, posPart_smul, posPart_modelDesc, smul_neg]
+  rw [modelField, ← posPartL_apply (y := theta r₀ y • modelDesc k y),
+    ContinuousLinearMap.map_smul, posPartL_apply, posPart_modelDesc, smul_neg]
 
 theorem fderiv_nf_modelField (c r₀ : ℝ) (y : Fin n → ℝ) :
     fderiv ℝ (morseNormalForm hk c) y (modelField k r₀ y) =
@@ -282,10 +270,6 @@ theorem hasDerivAt_nf_curve (c : ℝ)
   have := (hasFDerivAt_nf hk c (γ t)).comp_hasDerivAt t (hγ t ht)
   rw [← fderiv_nf_modelField hk c r₀ (γ t), (hasFDerivAt_nf hk c (γ t)).fderiv]
   exact this
-
-theorem continuousOn_curve (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (modelField k r₀ (γ t)) t) :
-    ContinuousOn γ (Icc t₀ t₁) :=
-  HasDerivAt.continuousOn hγ
 
 theorem normSq_negPart_mul_posPart_const
     (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (modelField k r₀ (γ t)) t) :
@@ -379,7 +363,7 @@ theorem exists_theta_bound {r₀ : ℝ} (hr₀ : 0 < r₀)
     (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (modelField k r₀ (γ t)) t) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc t₀ t₁, theta r₀ (γ t) ≤ C := by
   obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn
-    ((continuous_theta hr₀).comp_continuousOn (continuousOn_curve hγ))
+    ((continuous_theta hr₀).comp_continuousOn (HasDerivAt.continuousOn hγ))
   refine ⟨max C 0, le_max_right _ _, fun t ht => ?_⟩
   exact le_trans (le_abs_self _) (le_trans (hC t ht) (le_max_left _ _))
 
@@ -1217,4 +1201,4 @@ theorem exists_avoid_image_euclidean {k l : ℕ} (hlt : k < l) {O : Set (Fin k �
 
 end
 
-end DifferentialGeometry.Topology.ModelField
+end DifferentialGeometry.Topology.Morse.Strip.Foundations

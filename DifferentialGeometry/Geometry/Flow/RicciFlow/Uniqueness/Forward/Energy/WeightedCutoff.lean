@@ -1,19 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.UniformCutoff
-import DifferentialGeometry.Geometry.Operator.Gradient.ProductEstimate
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CovariantSlotNorm
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.UniformCutoff
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CovariantSlotNorm
+public import DifferentialGeometry.Geometry.Operator.Gradient.ProductEstimate
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.DivergenceTheorem
-open scoped Topology
-open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open scoped _root_.Topology
+open DifferentialGeometry.Geometry.Metric.Coordinates
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -82,8 +85,8 @@ theorem forward_uniqueness_weighted_cutoff_energy_uniform_bound_on_Ioo
     simp [ψ, hzero]
   have he := henergy ψ hψ t ht
   dsimp only at he
-  simp_rw [normSq0S_covGradBundleEquiv_smulRight, unitScalarRSLiftSection_apply_unit] at he
-  let μ := riemannianVolumeMeasure (I := I) (M := M) (g₁ t)
+  simp_rw [DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.normSq0S_covGradBundleEquiv_smulRight, unitScalarRSLiftSection_apply_unit] at he
+  let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g₁ t)
   let d := forwardUniqueDensity (I := I) g₁ g₂ t
   let w := fun x => normSq0S (I := I) (g₁ t) x 4
     (forwardUniquenessSfield (I := I) g₁ g₂ t x)
@@ -109,14 +112,14 @@ theorem forward_uniqueness_weighted_cutoff_energy_uniform_bound_on_Ioo
   have hdc : Continuous d := dens_continuous (I := I) g₁ g₂ t
   have hqc : Continuous q := normSq0S_cont (I := I) (g₁ t) (duSec (I := I) χ χ.contMDiff)
   have hEi : Integrable (fun x => (η x * χ x) ^ 2 * d x) μ := by
-    apply Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (g₁ t)
+    apply DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (g₁ t)
       ((η.contMDiff.continuous.mul χ.contMDiff.continuous).pow 2 |>.mul hdc)
     apply HasCompactSupport.mono hχ
     intro x hx hzero
     apply hx
     simp [hzero]
   have hqi : Integrable (fun x => η x ^ 2 * q x * d x) μ := by
-    apply Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (g₁ t)
+    apply DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure (g₁ t)
       (((η.contMDiff.continuous.pow 2).mul hqc).mul hdc)
     apply hχ.mono' ?_
     intro x hx
@@ -167,4 +170,4 @@ theorem forward_uniqueness_weighted_cutoff_energy_uniform_bound_on_Ioo
     20 * (∫ x, η x ^ 2 * q x * d x ∂μ)
   linarith only [he, hi]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

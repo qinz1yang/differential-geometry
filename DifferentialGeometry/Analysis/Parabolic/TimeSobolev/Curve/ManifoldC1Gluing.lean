@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.C1Gluing
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.C1Gluing
+
+public section
 
 set_option autoImplicit false
 
@@ -66,7 +70,6 @@ theorem curve_c1_join {gamma : Real → M} {a c b : Real}
     exact (by simpa only [phi] using hchart.contDiffOn)
   have hsetL : Icc d c =ᶠ[𝓝 c] Icc a c := by
     filter_upwards [Ioi_mem_nhds hdc] with x hx
-    apply propext
     constructor
     · intro h
       exact hsubL h
@@ -74,7 +77,6 @@ theorem curve_c1_join {gamma : Real → M} {a c b : Real}
       exact ⟨hx.le, h.2⟩
   have hsetR : Icc c e =ᶠ[𝓝 c] Icc c b := by
     filter_upwards [Iio_mem_nhds hce] with x hx
-    apply propext
     constructor
     · intro h
       exact hsubR h

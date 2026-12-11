@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Handle.Extension
-import DifferentialGeometry.Topology.Manifold.BallDiffeomorphExtension
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import Mathlib.Analysis.Normed.Operator.Banach
+module
+
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import DifferentialGeometry.Topology.Handle.Extension
+public import DifferentialGeometry.Topology.Manifold.BallDiffeomorphExtension
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+
+public section
 
 open scoped ContDiff Manifold
 
@@ -33,7 +36,7 @@ theorem exists_partialDiffeomorph_extension_closedCell (m : ℕ)
     have h : u a = u b := (hFu a).symm.trans (hxy.trans (hFu b))
     exact congrArg Subtype.val (hu.isEmbedding.injective h)
   obtain ⟨φ, hsrc, hφ⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
       hloc (isCompact_closedBall _ _) ⟨0, Metric.mem_closedBall_self zero_le_one⟩ hinj
   exact ⟨φ, hsrc, fun x => by rw [hφ, hFu x]⟩
 

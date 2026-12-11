@@ -1,29 +1,17 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
+module
 
-/-!
-# 指标形式的逐点代数恒等式（S-W-GEO G2）
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
 
-曲线 `c`（速度 `a = (a₁, a₂) = c′`，加速度 `b = (b₁, b₂) = c″`，`r = ‖a‖`，`r² = a₁² + a₂²`），
-`ρ > 0`（`R = ρ(c)`，`g = Dρ(c)`，`h = D²ρ(c)` 的坐标），单位法向 `ν = (−a₂, a₁)/r`，
-欧氏法向位移 `f`（`f₁ = f′`）。三个量：
-
-* `d2`：变分场 `X = f ν` 的二阶变分被积函数（向量场形式，见 `WeightedLengthVariationGE`）；
-* `d1`：变分场 `Y ν`（`Y = f² ρ_ν/ρ`）的一阶变分被积函数；
-* `zp`：`(ρ_T f²)′`（`ρ_T = Dρ(c)(a)/r`）；
-* `I`：指标形式被积函数 `ψ′²/(ρ r) + (r/ρ) Δ log ρ ψ²`，`ψ = ρ f`。
-
-恒等式 `I = d2 + zp − d1`（模 `r² = a₁² + a₂²`）。证明：两边之差乘以 `R r⁹` 等于
-`Q · (r² − a₁² − a₂²)`（纯 `ring` 恒等式，`Q` 为多项式）。
--/
+public section
 
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry
 
-theorem index_identity_GE {a1 a2 b1 b2 r R g1 g2 h11 h12 h21 h22 f f1 Yp : ℝ}
+theorem index_identity {a1 a2 b1 b2 r R g1 g2 h11 h12 h21 h22 f f1 Yp : ℝ}
     (hr : 0 < r) (hR : 0 < R) (hr2 : r ^ 2 = a1 ^ 2 + a2 ^ 2) {d2 d1 zp I : ℝ}
     (hd2 : d2 = (f * (-a2 / r)) * (f * (-a2 / r)) * h11 * r +
       (f * (-a2 / r)) * (f * (a1 / r)) * h12 * r +

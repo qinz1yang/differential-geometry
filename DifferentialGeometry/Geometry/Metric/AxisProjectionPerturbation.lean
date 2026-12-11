@@ -1,10 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -18,7 +23,7 @@ theorem axis_projection_difference_bound
     let d := (g.inner x v z / g.inner x v v) • v - (gRef.inner x v z) • v
     Real.sqrt (gRef.inner x d d) ≤
       (2 * δ / (1 - δ)) * Real.sqrt (gRef.inner x z z) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hδ0 : 0 ≤ δ := (Real.sqrt_nonneg _).trans hmetric
   let s := g.inner x v v
   let a := g.inner x v z
@@ -57,7 +62,7 @@ theorem axis_projection_difference_bound
       rw [mul_right_comm, div_mul_cancel₀ _ (ne_of_gt (show 0 < 1 - δ by linarith))]
     exact hnum.trans (by rw [he] at hm; exact hm)
   dsimp only
-  rw [← sub_smul, DifferentialGeometry.Geometry.Riemannian.sqrt_inner_smul,
+  rw [← sub_smul, DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_smul,
     hv, Real.sqrt_one, mul_one]
   exact hc
 

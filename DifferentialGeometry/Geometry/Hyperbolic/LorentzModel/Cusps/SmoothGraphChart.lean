@@ -1,29 +1,32 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open CuspCrossSections (endStabilizer)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer)
 
 variable {m : ℕ}
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
+local instance SmoothGraphChart.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+  EquivariantMaps.subAction (Nat.le_add_left 1 m) Δ
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
+local instance SmoothGraphChart.instContinuousConstSMulSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 private local instance (Δ : Subgroup (PO (m + 1) 1)) :
     ContMDiffConstSMul 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) ∞ Δ (HUpper (m + 1)) :=
-  ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
+  ⟨fun γ => LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 
 variable {Γ : Subgroup (PO (m + 1) 1)} [DiscreteTopology Γ]
   [IsCancelSMul Γ (HUpper (m + 1))] {r : ℝ}
@@ -41,23 +44,23 @@ local notation "J" => ModelWithCorners.prod K 𝓘(ℝ, ℝ)
 local notation "E" => D.horosphereHeightHomeomorph hΓ ξ
 local notation "A" => D.horosphereGraphChart hΓ ξ
 
-private local instance : IsCancelSMul P (HUpper (m + 1)) :=
-  EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 m) (show P ≤ Γ from inf_le_left)
+local instance SmoothGraphChart.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper : IsCancelSMul P (HUpper (m + 1)) :=
+  LorentzModel.isCancelSMul_subAction (Nat.le_add_left 1 m) (show P ≤ Γ from inf_le_left)
 
-private local instance : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) P ((hΓ).mono inf_le_left)
+local instance instProperlyDiscontinuousSMulSmoothGraphChart : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
+  Orbifolds.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) P ((hΓ).mono inf_le_left)
 
-private local instance : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) Γ hΓ
+local instance SmoothGraphChart.instProperlyDiscontinuousSMulSubtypePOHAddNatOfNatMemSubgroupHUpper : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
+  Orbifolds.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) Γ hΓ
 
-private local instance : ChartedSpace (Fin m → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
+local instance SmoothGraphChart.instChartedSpaceForallFinRealElemQuotientHUpperHAddNatOfNatOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel : ChartedSpace (Fin m → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
 
 private local instance : IsManifold K ∞ S := D.isManifold_quotient_horosphere hΓ ξ
 
 def horosphereHeightDiffeomorph : QP ≃ₘ⟮I, J⟯ S × ℝ := by
-  let hhor := CuspCrossSections.horospherical_endStabilizer
+  let hhor := CrossSections.horospherical_endStabilizer
     (Nat.le_add_left 1 m) Γ hΓ (D.region_nonempty ξ)
-  let e := HorosphereProjection.quotientHorosphereDiffeomorph
+  let e := Horosphere.quotientHorosphereDiffeomorph
     P ξ.val hhor (D.level ξ)
   refine
     { toEquiv := (E).toEquiv
@@ -69,8 +72,8 @@ def horosphereHeightDiffeomorph : QP ≃ₘ⟮I, J⟯ S × ℝ := by
     intro q
     apply Prod.ext
     · rfl
-    · change HorosphereProjection.quotientBusemann (Nat.le_add_left 1 m) P ξ.val hhor q =
-        D.level ξ - (D.level ξ - HorosphereProjection.quotientBusemann (Nat.le_add_left 1 m) P ξ.val hhor q)
+    · change Horosphere.quotientBusemann (Nat.le_add_left 1 m) P ξ.val hhor q =
+        D.level ξ - (D.level ξ - Horosphere.quotientBusemann (Nat.le_add_left 1 m) P ξ.val hhor q)
       ring
   · have hs : ContMDiff J J ∞ (fun z : S × ℝ => (z.1, D.level ξ - z.2)) :=
       contMDiff_fst.prodMk (contMDiff_const.sub contMDiff_snd)
@@ -86,7 +89,7 @@ theorem horosphereHeightDiffeomorph_toHomeomorph :
     (D.horosphereHeightDiffeomorph ξ).symm z = (E).symm z := rfl
 
 theorem isLocalDiffeomorph_horosphereGraphChart : IsLocalDiffeomorph J I ∞ A := by
-  have hj := EquivariantMap.isLocalDiffeomorph_quotientInclusion (show P ≤ Γ from inf_le_left) ∞
+  have hj := LorentzModel.isLocalDiffeomorph_quotientInclusion (show P ≤ Γ from inf_le_left) ∞
   have h := DifferentialGeometry.isLocalDiffeomorph_comp
     (f := (D.horosphereHeightDiffeomorph ξ).symm) hj
     (D.horosphereHeightDiffeomorph ξ).symm.isLocalDiffeomorph
@@ -111,4 +114,4 @@ theorem horosphereGraphPartialDiffeomorph_toOpenPartialHomeomorph :
 @[simp] theorem horosphereGraphPartialDiffeomorph_symm_apply (y : QΓ) :
     (D.horosphereGraphPartialDiffeomorph ξ).symm y = (A).symm y := rfl
 
-end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation

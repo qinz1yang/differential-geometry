@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
-import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Basic
+
+public section
 
 set_option autoImplicit false
 
@@ -9,11 +13,11 @@ noncomputable section
 open Set Function Filter Bundle Manifold MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -25,8 +29,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace ℝ E] [T2Space (TangentBundle I M)] in
 theorem segmentDom_no_conj
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -38,9 +42,9 @@ theorem segmentDom_no_conj
     (hv : v ∈ SegmentDom (I := I) g hEnorm x)
     (hv0 : v ≠ 0) :
     ∀ t ∈ Ioo (0 : ℝ) 1,
-      ¬ IsConjVec (I := I) g hEnorm x
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm x
         ((t • v : TangentSpace I x) : E) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   classical
   let L : ℝ := Real.sqrt (g.inner x v v)
   let u : TangentSpace I x := L⁻¹ • v
@@ -48,11 +52,11 @@ theorem segmentDom_no_conj
     exact Real.sqrt_pos.mpr (g.pos x v hv0)
   have hL_ne : L ≠ 0 := hL_pos.ne'
   have hinner : g.inner x v v = L ^ 2 := by
-    have h := Real.sq_sqrt (gInner_self_nonneg (I := I) g x v)
+    have h := Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v)
     simpa only [L] using h.symm
   have hu_unit : g.inner x u u = 1 := by
     dsimp only [u]
-    rw [gInner_smul_self (I := I) g x, hinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x, hinner]
     field_simp [hL_ne]
   have hscale : L • u = v := by
     dsimp only [u]
@@ -103,7 +107,7 @@ theorem segmentDom_no_conj
         L = (riemannianEDist I x
               (expMapIntrinsic (I := I) g hEnorm x v)).toReal := hLdist
         _ ≤ arcLength (I := I) g η 0 L := hreal
-    rw [arcLength_radial (I := I) g hEnorm x u 0 L,
+    rw [HalfSquaredDistance.arcLength_radial (I := I) g hEnorm x u 0 L,
       hu_unit, Real.sqrt_one, sub_zero, mul_one]
     exact hL_le
   intro t ht
@@ -111,7 +115,7 @@ theorem segmentDom_no_conj
     ⟨mul_pos ht.1 hL_pos,
       (mul_lt_iff_lt_one_left hL_pos).mpr ht.2⟩
   have hno :=
-    not_conj_of_min_len
+    Variation.NoConjugatePoints.not_conj_of_min_len
       (I := I) g hEnorm x (u : E)
       hu_unit L hmin hc
   have hvec :
@@ -124,6 +128,62 @@ theorem segmentDom_no_conj
   apply hno
   exact hvec.symm ▸ hconj
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
+
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold Set
+open scoped Bundle Manifold ContDiff Topology ENNReal
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)]
+  [PseudoEMetricSpace M] [CompleteSpace M]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem exists_uniform_conjugate_radius [riemannianManifold : IsRiemannianManifold I M]
+    [metricContinuous : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (p : M) :
+    ∃ r : ℝ, 0 < r ∧ ∀ u : TangentSpace I p, g.inner p u u = 1 →
+      ∀ t ∈ Ioo (0 : ℝ) r,
+        ¬ ConjugatePoint.IsConjVec g hEnorm p ((t • u : TangentSpace I p) : E) := by
+  obtain ⟨r, hr, hdist⟩ := Exponential.radial_riemannianEDist_eq_of_small (I := I) g hEnorm p
+  refine ⟨r, hr, ?_⟩
+  intro u hu t ht
+  have hu0 : u ≠ 0 := by
+    intro hz
+    rw [hz] at hu
+    simp at hu
+  let T : ℝ := (t + r) / 2
+  have htT : t < T := by dsimp only [T]; linarith only [ht.2]
+  have hTr : T < r := by dsimp only [T]; linarith only [ht.2]
+  have hT0 : 0 < T := ht.1.trans htT
+  have hTu : (T • u : TangentSpace I p) ≠ 0 :=
+    smul_ne_zero hT0.ne' hu0
+  have hmem : (T • u : TangentSpace I p) ∈ SegmentDom g hEnorm p := by
+    rw [mem_segmentDom, Exponential.sqrt_gInner_smul_self (I := I) g p hT0.le u, hu,
+      Real.sqrt_one, mul_one, hdist hu hT0.le hTr,
+      ENNReal.toReal_ofReal hT0.le]
+  have hno := segmentDom_no_conj (I := I) g hEnorm hmem hTu
+    (t := t / T) ⟨div_pos ht.1 hT0, (div_lt_one hT0).mpr htT⟩
+  simpa only [smul_smul, div_mul_cancel₀ t hT0.ne'] using hno
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
+
+end
 
 end

@@ -1,20 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
+
+public section
 
 noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem exists_uniform_identified_initial_pinching_and_static_cap_scale
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
     {c ρ q₀ C₀ : ℝ} (hc : 0 < c) (hρ : 0 < ρ) (hC₀ : 0 < C₀) :
     ∃ a₀ δ₀ : ℝ, 0 < a₀ ∧ 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}), InitialIdentification P g H →
+      ∀ (H : EventData.ObservedHistory.{u}), InitialIdentification P g H →
       ∀ p : CutoffParameters, p.recenterConstant ≤ c →
       ∀ records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p,
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) ∧
@@ -44,4 +47,4 @@ theorem exists_uniform_identified_initial_pinching_and_static_cap_scale
   · have hh := mul_le_mul_of_nonneg_left ha ha₀.le
     simpa only [mul_inv_cancel₀ ha₀.ne'] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

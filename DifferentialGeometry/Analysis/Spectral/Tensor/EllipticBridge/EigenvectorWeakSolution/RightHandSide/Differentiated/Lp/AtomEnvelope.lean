@@ -1,5 +1,20 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Defs
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Defs
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 noncomputable section
 
@@ -7,10 +22,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -18,16 +33,9 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.Chart
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
+open DifferentialGeometry.Analysis.Elliptic
+
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -39,8 +47,8 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 def diffNumeratorAggregate
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ)
     (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
     (fChartEffectivePrev : EuclN → ℝ) : ℝ≥0∞ :=
   (∑ a : Fin (Module.finrank ℝ E),
@@ -58,11 +66,37 @@ def diffNumeratorAggregate
         ((volume : Measure EuclN).restrict
           (chartPouKernel (I := I) (M := M) α))
 
+omit [CompleteSpace E] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+private lemma eLpNorm_restrict_chartPouKernel_le_wkpNorm
+    (k : ℕ) (α : M) (u : EuclN → ℝ) :
+    eLpNorm u 2 ((volume : Measure EuclN).restrict
+        (chartPouKernel (I := I) (M := M) α))
+      ≤ iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k 2 u
+          (chartTargetEuclid (I := I) (M := M) α) := by
+  classical
+  have hK_meas : MeasurableSet (chartPouKernel (I := I) (M := M) α) :=
+    chartPouKernel_measurableSet (I := I) (M := M) α
+  have hK_in : chartPouKernel (I := I) (M := M) α ⊆
+      chartTargetEuclid (I := I) (M := M) α :=
+    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
+  have h_eq : (volume : Measure EuclN).restrict
+        (chartPouKernel (I := I) (M := M) α) =
+      ((volume : Measure EuclN).restrict
+        (chartTargetEuclid (I := I) (M := M) α)).restrict
+        (chartPouKernel (I := I) (M := M) α) := by
+    rw [Measure.restrict_restrict hK_meas,
+      Set.inter_eq_self_of_subset_left hK_in]
+  rw [h_eq]
+  exact le_trans (eLpNorm_mono_measure _ (Measure.restrict_le_self))
+    (eLpNorm_le_wkpNorm (d := Module.finrank ℝ E) k 2
+      (chartTargetEuclid (I := I) (M := M) α) u)
+
 section AtomBounds
 
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
-  (i : TensorEigenIdx (I := I) (M := M) g r s)
-  (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+  (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+  (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ)
   (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
 
 omit [CompleteSpace E] in
@@ -76,24 +110,7 @@ lemma eLpNorm_iteratedPartial_succ_le
           (eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
           (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hK_meas : MeasurableSet (chartPouKernel (I := I) (M := M) α) :=
-    chartPouKernel_measurableSet (I := I) (M := M) α
-  have hK_in : chartPouKernel (I := I) (M := M) α ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-  have h_eq : (volume : Measure EuclN).restrict
-        (chartPouKernel (I := I) (M := M) α) =
-      ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)).restrict
-        (chartPouKernel (I := I) (M := M) α) := by
-    rw [Measure.restrict_restrict hK_meas,
-      Set.inter_eq_self_of_subset_left hK_in]
-  rw [h_eq]
-  refine le_trans (eLpNorm_mono_measure _
-    (Measure.restrict_le_self)) ?_
-  exact eLpNorm_le_wkpNorm (d := Module.finrank ℝ E) 2 2
-    (chartTargetEuclid (I := I) (M := M) α) _
+  exact eLpNorm_restrict_chartPouKernel_le_wkpNorm (I := I) (M := M) 2 α _
 
 omit [CompleteSpace E] in
 lemma eLpNorm_iteratedPartial_le :
@@ -105,24 +122,7 @@ lemma eLpNorm_iteratedPartial_le :
           (eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ m (Fin.init l))
           (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hK_meas : MeasurableSet (chartPouKernel (I := I) (M := M) α) :=
-    chartPouKernel_measurableSet (I := I) (M := M) α
-  have hK_in : chartPouKernel (I := I) (M := M) α ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-  have h_eq : (volume : Measure EuclN).restrict
-        (chartPouKernel (I := I) (M := M) α) =
-      ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)).restrict
-        (chartPouKernel (I := I) (M := M) α) := by
-    rw [Measure.restrict_restrict hK_meas,
-      Set.inter_eq_self_of_subset_left hK_in]
-  rw [h_eq]
-  refine le_trans (eLpNorm_mono_measure _
-    (Measure.restrict_le_self)) ?_
-  exact eLpNorm_le_wkpNorm (d := Module.finrank ℝ E) 2 2
-    (chartTargetEuclid (I := I) (M := M) α) _
+  exact eLpNorm_restrict_chartPouKernel_le_wkpNorm (I := I) (M := M) 2 α _
 
 omit [CompleteSpace E] in
 lemma eLpNorm_chosenWeakPartial_iteratedPartial_succ_le
@@ -137,49 +137,15 @@ lemma eLpNorm_chosenWeakPartial_iteratedPartial_succ_le
           (eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
           (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hK_meas : MeasurableSet (chartPouKernel (I := I) (M := M) α) :=
-    chartPouKernel_measurableSet (I := I) (M := M) α
-  have hK_in : chartPouKernel (I := I) (M := M) α ⊆ Ω :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-  have h_eq : (volume : Measure EuclN).restrict
-        (chartPouKernel (I := I) (M := M) α) =
-      ((volume : Measure EuclN).restrict Ω).restrict
-        (chartPouKernel (I := I) (M := M) α) := by
-    rw [Measure.restrict_restrict hK_meas,
-      Set.inter_eq_self_of_subset_left hK_in]
-  rw [h_eq]
-  refine le_trans (eLpNorm_mono_measure _ (Measure.restrict_le_self)) ?_
-  refine le_trans (eLpNorm_le_wkpNorm (d := Module.finrank ℝ E) 1 2 Ω _) ?_
-  exact wkpNorm_chosenWeakPartial_le (d := Module.finrank ℝ E) 1 _ b
+  refine le_trans (eLpNorm_restrict_chartPouKernel_le_wkpNorm
+    (I := I) (M := M) 1 α _) ?_
+  exact wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E) 1 _ b
 
 end AtomBounds
 
-omit [CompleteSpace E] in
-lemma iter_memLp_volume_restrict
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
-    (m : ℕ) (l : Fin m → Fin (Module.finrank ℝ E))
-    {K : Set EuclN} (hK_meas : MeasurableSet K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (eigenvectorChartIteratedPartial (I := I) (M := M)
-        g r s i α P₀ m l) 2
-      ((volume : Measure EuclN).restrict K) := by
-  have h_global := eigenvectorChartIteratedPartial_memLp_volume
-    (I := I) (M := M) g r s i α P₀ m l
-  have h_eq : ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)).restrict K =
-      (volume : Measure EuclN).restrict K := by
-    rw [Measure.restrict_restrict hK_meas]
-    exact congrArg _ (Set.inter_eq_self_of_subset_left hK_in)
-  exact h_eq ▸ h_global.restrict K
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp
 
 end

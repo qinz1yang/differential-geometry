@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Topology.Manifold.OpenTarget
+module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
 
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -18,9 +15,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
-
-
-
 
 theorem SmoothDiskExtension.exists_open_corestriction
     (N : TopologicalSpace.Opens M) {u : C(closedDisk, N)} {U : ℂ → M}

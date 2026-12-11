@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
-import DifferentialGeometry.Geometry.Metric.SourcePartialCoordinates
-import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionAtBasepoint
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+module
 
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
+public import DifferentialGeometry.Geometry.Metric.SourcePartialCoordinates
 
+@[expose] public section
 
 noncomputable section
 
@@ -13,26 +13,17 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
 def sourceCovariantPartial (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : A → M) (z v w : A) : TangentSpace 𝓘(ℝ, E) (U z) :=
   sourceSectionCovariantDerivative g U (fun q => mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) U q w) z v
-
-omit [FiniteDimensional ℝ E] in
-private theorem chartCoord_self (p : M) (X : TangentSpace 𝓘(ℝ, E) p) :
-    (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ p X = X :=
-  (DifferentialGeometry.Geometry.Connection.trivToE_basepoint p X).trans
-    (tangentSpaceModelContinuousLinearEquiv_apply p X)
-
-
 
 theorem sourceCovariantPartial_chart
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : A → M} {s : Set A}
@@ -74,22 +65,23 @@ theorem sourceCovariantPartial_chart
     ((hF.fderiv_right (m := 1) (by norm_num)).clm_apply contDiffAt_const).differentiableAt
       (by norm_num)
   have hrepderiv := (hdpartial.hasFDerivAt.comp_hasDerivAt_of_eq (x := 0) hl hl0.symm).congr_of_eventuallyEq hrep
-  have hcurvederiv : HasDerivAt (chartCurve (I := 𝓘(ℝ, E)) (U z) (U ∘ line))
+  have hcurvederiv : HasDerivAt (AlongCurve.chartCurve (I := 𝓘(ℝ, E)) (U z) (U ∘ line))
       (fderiv ℝ F z v) 0 :=
     (hF.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt_of_eq
       (x := 0) hl hl0.symm
-  have hcov := covDerivAlong_chartCoord g (U ∘ line)
+  have hcov := Derivative.covDerivAlong_chartCoord g (U ∘ line)
     (fun t => mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) U (line t) w) 0
-  rw [chartCoord_self] at hcov ⊢
+  have hchartCoord_self : ∀ (p : M) (X : TangentSpace 𝓘(ℝ, E) p),
+      (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ p X = X :=
+    fun p X => (DifferentialGeometry.Geometry.Connection.trivToE_basepoint p X).trans
+      (tangentSpaceModelContinuousLinearEquiv_apply p X)
+  rw [hchartCoord_self] at hcov ⊢
   refine hcov.trans ?_
   rw [chartCovDerivAlong_def, hrepderiv.deriv, hrep.eq_of_nhds]
   simp only [Function.comp_apply, hl0]
   rw [hcurvederiv.deriv]
   simp only [hl0, chartCurve_def, Function.comp_apply]
   rfl
-
-
-
 
 theorem sourceCovariantPartial_symm
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : A → M} {s : Set A}
@@ -109,7 +101,11 @@ theorem sourceCovariantPartial_symm
     simp
   have hvw := sourceCovariantPartial_chart g hs hU hz v w
   have hwv := sourceCovariantPartial_chart g hs hU hz w v
-  rw [chartCoord_self] at hvw hwv
+  have hchartCoord_self : ∀ (p : M) (X : TangentSpace 𝓘(ℝ, E) p),
+      (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ p X = X :=
+    fun p X => (DifferentialGeometry.Geometry.Connection.trivToE_basepoint p X).trans
+      (tangentSpaceModelContinuousLinearEquiv_apply p X)
+  rw [hchartCoord_self] at hvw hwv
   rw [hvw, hwv]
   change fderiv ℝ (fun q => fderiv ℝ F q w) z v + _ =
     fderiv ℝ (fun q => fderiv ℝ F q v) z w + _

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.L2Product
-import DifferentialGeometry.Analysis.InnerProductSpace.SeparatedGrid
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
-import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.InnerProductSpace.SeparatedGrid
+public import DifferentialGeometry.Geometry.Metric.L2Product
+public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+public import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
+
+public section
 
 set_option autoImplicit false
 

@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCell
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetLocalModel
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetLocalModel
+
+@[expose] public section
 
 open Set Topology
 namespace DifferentialGeometry.Topology.PiecewiseLinear
@@ -88,28 +91,7 @@ theorem PLPieceIn.exists_transport_isPLHomeomorphOn {F : Type*} [NormedAddCommGr
   rw [hspaceim]
   exact (isPLHomeomorphOn_simplicialImage T.complex (L : E → F) hind hinjmap).congr hmapeq.symm
 end Restrict
-section Subdivision
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-theorem exists_isSubdivision_singleton_mem_of_finset (K : Geometry.SimplicialComplex ℝ E)
-    [Finite K.faces] (t : Finset E) (hsub : (t : Set E) ⊆ K.space) :
-    ∃ K' : Geometry.SimplicialComplex ℝ E, IsSubdivision K' K ∧ K'.faces.Finite ∧
-      ∀ x ∈ t, ({x} : Finset E) ∈ K'.faces := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => exact ⟨K, IsSubdivision.refl K, Set.toFinite _, by simp⟩
-  | insert a s ha ih =>
-      obtain ⟨K₁, hK₁sub, hK₁fin, hK₁vert⟩ := ih
-        (subset_trans (by simp) hsub)
-      have _ : Finite K₁.faces := hK₁fin.to_subtype
-      have haK₁ : a ∈ K₁.space := by
-        rw [hK₁sub.space_eq]
-        exact hsub (by simp)
-      obtain ⟨K₂, hK₂sub, hK₂fin, haK₂⟩ := exists_isSubdivision_singleton_mem K₁ haK₁
-      refine ⟨K₂, hK₂sub.trans hK₁sub, hK₂fin, fun x hx => ?_⟩
-      rcases Finset.mem_insert.mp hx with rfl | hxs
-      · exact haK₂
-      · exact hK₂sub.singleton_mem (hK₁vert x hxs)
-end Subdivision
+
 section Recognition
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 open Classical in

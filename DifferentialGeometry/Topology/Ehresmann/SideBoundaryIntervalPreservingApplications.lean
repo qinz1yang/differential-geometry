@@ -1,13 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
+module
 
-/-!
-# Consumer of the side-function-preserving trivialization: the rims are slices
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
 
-`exists_sideBoundary_interval_trivialization_rim`: for the trivialization of
-`exists_sideBoundary_interval_trivialization_preserving`, the rim `{P = t, B = 0}` of every level
-`t ∈ (a₀, b₀)` is exactly the slice `Θ (∂F₀ × {t})`, `∂F₀ = {B = 0}` (the side boundary is
-carried to itself level by level, not only as a set).
--/
+public section
 
 set_option autoImplicit false
 
@@ -24,7 +19,6 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 open DifferentialGeometry.Manifold.RegularLevel
 
-/-- **Consumer.** The rims of the levels are the slices of the boundary of the fibre. -/
 theorem exists_sideBoundary_interval_trivialization_rim {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ ℝ)
     {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B) {a b : ℝ}

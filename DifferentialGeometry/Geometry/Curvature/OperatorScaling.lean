@@ -1,18 +1,19 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import Mathlib.Basic.Real.Pointwise
+module
+
+public import Mathlib.Basic.Real.Pointwise
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators Pointwise
 namespace DifferentialGeometry.Geometry.Curvature
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem actual_curvature_quadratic_scale
     (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c) (x : M)
@@ -23,7 +24,7 @@ private theorem actual_curvature_quadratic_scale
   change (∑ i, ∑ j, a i * a j * metricRm04StandardAt (scaleMetric c hc g) x
       (v i) (w i) (w j) (v j)) =
     c * ∑ i, ∑ j, a i * a j * metricRm04StandardAt g x (v i) (w i) (w j) (v j)
-  simp_rw [metricRmStandard_scale]
+  simp_rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _

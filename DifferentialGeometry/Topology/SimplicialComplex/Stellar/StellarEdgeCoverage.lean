@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.Tactic
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Tactic
+
+public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Stellar
 
 open Set
 
@@ -68,4 +72,4 @@ theorem convexHull_eq_union_stellar_edge [DecidableEq E] {V : Finset E} {a b p :
   simpa only [Finset.coe_insert, Finset.coe_erase] using
     convexHull_eq_union_of_edge_point ha hb hab hp
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Stellar

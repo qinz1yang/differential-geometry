@@ -1,20 +1,14 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence.Compact
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ComponentDisk
-import DifferentialGeometry.Geometry.Metric.LoopLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactHomogeneousRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MetricCompleteness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SelectedConformalDisk
-import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
-import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactHomogeneousRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ComponentDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence.Compact
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MetricCompleteness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SelectedConformalDisk
 
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -27,10 +21,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M]
-
-
-
-
 
 theorem selectedMorreyDisk_conformal_output_of_compact
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hd : Module.finrank ℝ E = 3)
@@ -52,12 +42,8 @@ theorem selectedMorreyDisk_conformal_output_of_compact
     (spanningDiskCompetitors_nonempty_of_compact g γ.property.choose_spec γ.val.property)
   exact ⟨v, σ, U, hid, harea, hconf, hconf.area_eq_leastSpanningArea hγ.smooth⟩
 
-
-
-
-
 theorem exists_conformalMinimizingDisk_of_compact
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hd : Module.finrank ℝ E = 3)
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : freeLoop M) (hγ : IsSmoothEmbeddedLoop (E := E) γ) (hnull : γ.Nullhomotopic) :
     ∃ (u : C(closedDisk, M)) (σ : C(loopCircle, loopCircle)) (U : ℂ → M),
       IsConformalMinimizingDisk g γ u σ U := by
@@ -76,8 +62,7 @@ theorem exists_conformalMinimizingDisk_of_compact
   obtain ⟨Q, hQ⟩ := exists_smooth_extension_of_conformal_harmonic_disk
     (g.restrictOpen N) hγN q hq.smoothInterior hq.conformal hq.harmonic τ htrace
   obtain ⟨u, σ, U, _, _, hu⟩ := hq.exists_conformal_minimizing_disk
-    (g.restrictOpen N) hd hγN ⟨Q, hQ⟩
+    (g.restrictOpen N) hγN ⟨Q, hQ⟩
   exact ⟨_, σ, _, hu.component_inclusion g γ⟩
-
 
 end DifferentialGeometry.Geometry

@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.Regularity
-import DifferentialGeometry.Bundle.PartialMfderiv.Parameter
-import DifferentialGeometry.Bundle.TangentSpace
-import DifferentialGeometry.Bundle.Equiv
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Geometry.Connection.Regularity
+
+@[expose] public section
 
 noncomputable section
 
@@ -154,6 +158,21 @@ private theorem trivializationDerivative_symmL
   simp only [trivializationDerivative, mvfderiv, hd.mfderiv,
     ContinuousLinearMap.comp_zero]
 
+theorem connectionForm_congr
+    (D C : CovariantDerivative I F V) {x : M}
+    (hDC : ∀ σ : (y : M) → V y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) x → D σ x = C σ x)
+    (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M))
+    [MemTrivializationAtlas e] :
+    D.connectionForm e x = C.connectionForm e x := by
+  by_cases hx : x ∈ e.baseSet
+  · ext X v
+    rw [connectionForm_apply D e hx, connectionForm_apply C e hx,
+      hDC (fun y => e.symmL ℝ y v)
+        ((contMDiffAt_trivialization_symmL (I := I) (n := 1) e v hx).mdifferentiableAt
+          (by simp))]
+  · simp only [connectionForm, dite_eq_right hx]
+
 theorem covariant_derivative_coord (cov : CovariantDerivative I F V)
     (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M))
     [MemTrivializationAtlas e] {σ : ∀ x : M, V x} {x : M}
@@ -181,17 +200,6 @@ theorem covariant_derivative_coord (cov : CovariantDerivative I F V)
     ContinuousLinearMap.comp_apply, e.continuousLinearMapAt_symmL hx] at h
   exact sub_eq_iff_eq_add.mp h |>.trans (add_comm _ _)
 
-omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle 1 F V I]
-  [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)] in
-private theorem coordChangeL_eq
-    (e e' : Trivialization F (TotalSpace.proj : TotalSpace F V → M))
-    [MemTrivializationAtlas e] [MemTrivializationAtlas e'] {x : M}
-    (hx : x ∈ e.baseSet) (hx' : x ∈ e'.baseSet) (v : F) :
-    e'.coordChangeL ℝ e x v =
-      e.continuousLinearMapAt ℝ x (e'.symmL ℝ x v) := by
-  rw [e'.coordChangeL_apply' e ⟨hx', hx⟩, e.continuousLinearMapAt_apply_of_mem ℝ hx,
-    e'.symmL_apply hx', e'.mk_symm hx']
-
 theorem connectionForm_coordChange (cov : CovariantDerivative I F V)
     (e e' : Trivialization F (TotalSpace.proj : TotalSpace F V → M))
     [MemTrivializationAtlas e] [MemTrivializationAtlas e'] {x : M}
@@ -205,13 +213,18 @@ theorem connectionForm_coordChange (cov : CovariantDerivative I F V)
   have heq : (fun y => e'.coordChangeL ℝ e y v) =ᶠ[𝓝 x]
       (fun y => e.continuousLinearMapAt ℝ y (e'.symmL ℝ y v)) := by
     filter_upwards [e.open_baseSet.mem_nhds hx, e'.open_baseSet.mem_nhds hx'] with y hy hy'
-    exact coordChangeL_eq e e' hy hy' v
+    rw [e'.coordChangeL_apply' e ⟨hy', hy⟩, e.continuousLinearMapAt_apply_of_mem ℝ hy,
+      e'.symmL_apply hy', e'.mk_symm hy']
   have hd : mvfderiv I (fun y => e'.coordChangeL ℝ e y v) x =
       mvfderiv I (fun y => e.continuousLinearMapAt ℝ y (e'.symmL ℝ y v)) x := by
     simp only [mvfderiv, heq.mfderiv_eq]
     rfl
-  rw [coordChangeL_eq e e' hx hx', connectionForm_apply cov e' hx',
-    e'.symmL_continuousLinearMapAt hx', hd, coordChangeL_eq e e' hx hx']
+  have hcoord (w : F) : e'.coordChangeL ℝ e x w =
+      e.continuousLinearMapAt ℝ x (e'.symmL ℝ x w) := by
+    rw [e'.coordChangeL_apply' e ⟨hx', hx⟩, e.continuousLinearMapAt_apply_of_mem ℝ hx,
+      e'.symmL_apply hx', e'.mk_symm hx']
+  rw [hcoord, connectionForm_apply cov e' hx',
+    e'.symmL_continuousLinearMapAt hx', hd, hcoord]
   exact cov.covariant_derivative_coord e hx hv X
 
 end FirstOrder
@@ -275,7 +288,7 @@ theorem ContMDiffCovariantDerivative.contMDiffAt_partial
   let z : P → M → F := fun a y => e.continuousLinearMapAt ℝ y (σ a y)
   have hz : ContMDiffAt (IP.prod I) 𝓘(ℝ, F) ((m : ℕ∞ω) + 1)
       (Function.uncurry z) p := by
-    have h := (Bundle.contMDiffAt_totalSpace.mp (hσ.of_le hmn)).2
+    have h := (Bundle.contMDiffAt_totalSpace_iff.mp (hσ.of_le hmn)).2
     apply h.congr_of_eventuallyEq
     filter_upwards [(e.open_baseSet.preimage continuous_snd).mem_nhds he] with q hq
     exact e.continuousLinearMapAt_apply_of_mem ℝ hq (σ q.1 q.2)

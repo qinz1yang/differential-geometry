@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Pi
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.Pi
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 

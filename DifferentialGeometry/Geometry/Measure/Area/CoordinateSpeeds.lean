@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 
+public section
 
 noncomputable section
 
@@ -14,7 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem riemannianCurveSpeed_affine_line (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {z : ℂ} (hu : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u z)
@@ -31,9 +32,6 @@ theorem riemannianCurveSpeed_affine_line (g : SmoothRiemannianMetric 𝓘(ℝ, E
       (t := a) hu' hδ.differentiableAt
   erw [hδ.deriv, sub_self, zero_smul, add_zero] at hs
   exact hs
-
-
-
 
 theorem riemannianAreaDensity_le_coordinate_speeds
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : ℂ → M) (z : ℂ) (a b : ℝ) :

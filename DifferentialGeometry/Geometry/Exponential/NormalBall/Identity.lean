@@ -1,15 +1,20 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+module
+
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Defs
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 noncomputable section
 open Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 def identity {r : ℝ} (hr : 0 < r) : NormalBallChart (I := 𝓘(ℝ, E)) (0 : E) where
   radius := r
@@ -48,7 +53,6 @@ def identity {r : ℝ} (hr : 0 < r) : NormalBallChart (I := 𝓘(ℝ, E)) (0 : E
   rw [mfderiv_id]
   rfl
 
-
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end

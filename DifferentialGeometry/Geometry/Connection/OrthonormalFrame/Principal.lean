@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
-import DifferentialGeometry.Geometry.Connection.Principal
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Principal
+module
+
+public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
+public import DifferentialGeometry.Geometry.Connection.Principal
+
+@[expose] public section
 
 noncomputable section
 
@@ -80,6 +83,7 @@ def orthonormalFramePrincipalConnectionForm (cov : CovariantDerivative I F V)
     rw [φ.apply_symm_apply]
     exact cov.orthonormalFrameConnectionForm_fundamental_apply (by simp) p U w
   · intro g p X
+    let Y := mfderiv (I.prod O) (I.prod O) (fun q : P => g • q) p X
     apply φ.injective
     apply Subtype.ext
     apply ContinuousLinearMap.ext
@@ -87,9 +91,8 @@ def orthonormalFramePrincipalConnectionForm (cov : CovariantDerivative I F V)
     change (φ (φ.symm _)).val w =
       (φ (mfderiv O O (fun h => g * h * g⁻¹) 1 (omegaForm p X))).val w
     rw [φ.apply_symm_apply, LinearIsometryEquiv.groupLieAlgebraEquiv_conj]
-    change cov.orthonormalFrameConnectionForm (by simp) (g • p)
-      (mfderiv (I.prod O) (I.prod O) (fun q : P => g • q) p X) w =
-        g ((φ (φ.symm _)).val (g.symm w))
+    change cov.orthonormalFrameConnectionForm (by simp) (g • p) Y w =
+      g ((φ (φ.symm _)).val (g.symm w))
     rw [φ.apply_symm_apply]
     exact cov.orthonormalFrameConnectionForm_smul_apply (by simp) g p X w
 
@@ -110,7 +113,7 @@ theorem orthonormalFramePrincipalConnectionForm_apply (cov : CovariantDerivative
         cov.orthonormalFrameConnectionForm (by simp) p U := by
   intro p U
   exact congrArg Subtype.val
-    (LinearIsometryEquiv.groupLieAlgebraEquiv.apply_symm_apply _)
+    ((LinearIsometryEquiv.groupLieAlgebraEquiv (E := F)).apply_symm_apply _)
 
 theorem orthonormalFramePrincipalConnectionForm_comp_apply
     (cov : CovariantDerivative I F V)

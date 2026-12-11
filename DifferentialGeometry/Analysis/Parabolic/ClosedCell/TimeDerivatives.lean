@@ -1,6 +1,40 @@
-import DifferentialGeometry.Analysis.Parabolic.ClosedCell.WeakEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity.TimeDerivatives
-import DifferentialGeometry.Topology.Attachment.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.WeakEquation
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity.TimeDerivatives
+public import DifferentialGeometry.Topology.Attachment.Basic
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.MeasureTheory.Measure.CompleteLattice
+import all Mathlib.MeasureTheory.Measure.Filter
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,17 +43,15 @@ open scoped ContDiff ENNReal Manifold Matrix Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Handle
 
-private local instance (m : ℕ) :
+local instance ClosedCell.TimeDerivatives.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 
-private local instance (m : ℕ) :
+local instance instIsManifoldTimeDerivatives (m : ℕ) :
     IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   closedCellIsManifold m
 
@@ -31,14 +63,31 @@ variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "V" => EuclideanSpace ℝ (Fin (m + 1))
 local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
-private local instance : T2Space V := inferInstance
+attribute [local instance] DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellCoefficients.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry
 
-private local instance : MeasurableSpace W :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ V)) → ℝ)
+private theorem integral_mul_eq_zero_of_ae_zero {β : Type*} [MeasurableSpace β]
+    (μ : Measure β) (f g : β → ℝ) (hf : f =ᵐ[μ] fun _ => (0 : ℝ)) :
+    (∫ q, f q * g q ∂μ) = 0 := by
+  calc
+    _ = ∫ q, (0 : ℝ) ∂μ := by
+      apply integral_congr_ae
+      exact hf.mono fun q hq => by
+        change f q * g q = 0
+        change f q = 0 at hq
+        rw [hq, zero_mul]
+    _ = 0 := integral_zero _ _
+
+private theorem eq_sub_of_eq_of_zero_forcing {x y z : ℝ}
+    (h : x = y) (hz : z = 0) : x = y - z := by
+  simpa only [hz, sub_zero] using h
+
+private theorem eq_of_eq_sub_of_zero_forcing {x y z : ℝ}
+    (h : x = y - z) (hz : z = 0) : x = y := by
+  simpa only [hz, sub_zero] using h
 
 theorem exists_closedCell_time_weak_partial_trees
-    (k l : ℕ) (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g)
+    (k l : ℕ) (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     (Φ : PartialDiffeomorph (𝓡 (m + 1)) I V M ∞)
     (c : V) {r : ℝ} (hr : 0 < r)
     (hsource : Metric.closedBall c r ⊆ Φ.source)
@@ -77,10 +126,10 @@ theorem exists_closedCell_time_weak_partial_trees
           (∀ j n, n < k + 2 * (l + 1 - j.val) → ∀ β i,
             ∀ᵐ t ∂volume.restrict (Icc a' b'), DeGiorgi.HasWeakPartialDeriv i
               (fun x => X j (n + 1) (Fin.cons i β) (t, x)) (fun x => X j n β (t, x)) Ω₀) ∧
-          (let G := closedCellPullbackMetricFamily D g Φ c hr hsource
-           let ρ := fun q : ℝ × W => MetricExtension.densityOnEuclid (G.metric q.1) α q.2
+          (let G := DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource
+           let ρ := fun q : ℝ × W => Elliptic.densityOnEuclid (G.metric q.1) α q.2
            let A := fun i j (q : ℝ × W) =>
-             MetricExtension.weightedInvGramOnEuclid (G.metric q.1) α i j q.2
+             Elliptic.weightedInvGramOnEuclid (G.metric q.1) α i j q.2
            X 1 0 e =ᵐ[ν] fun q => (ρ q)⁻¹ *
              ((∑ i, ∑ j, (A i j q * X 0 2 (Fin.cons j (Fin.cons i e)) q +
                fderiv ℝ (fun x => A i j (q.1, x)) q.2 (EuclideanSpace.single j 1) *
@@ -104,50 +153,31 @@ theorem exists_closedCell_time_weak_partial_trees
         (∑ j, ∫ q, (∑ i, (Real.sqrt (Q q).det * (Q q)⁻¹ i j) * K i q) *
           fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂μ.prod (volume.restrict Ω)) -
           ∫ q, F q * φ q ∂μ.prod (volume.restrict Ω) := by
-    have hz : (∫ q, F q * φ q ∂μ.prod (volume.restrict Ω)) = 0 := by
-      calc
-        _ = ∫ q, (0 : ℝ) ∂μ.prod (volume.restrict Ω) := by
-          apply integral_congr_ae
-          filter_upwards [hFzero] with q hq
-          rw [hq, zero_mul]
-        _ = 0 := integral_zero _ _
-    simpa only [hz, sub_zero] using hweak φ hφ hφc hφs
+    exact eq_sub_of_eq_of_zero_forcing (hweak φ hφ hφc hφs)
+      (integral_mul_eq_zero_of_ae_zero _ F φ hFzero)
   obtain ⟨Uh, Fh, Kh, hU, hF, hK, hspatialH, hweakH⟩ :=
     exists_closedCell_lp_weighted_weak_equation D g Φ c hr hsource α hα μ (Ioo a b) Ω
       (subset_closure.trans hΩhs) U F K hspatial hweakF
   have hFhzero : Fh =ᵐ[νh] fun _ => (0 : ℝ) := by
     have hmap := quasiMeasurePreserving_prod_add_smul_restrict μ volume z hr.ne' Ω
-    filter_upwards [hF, hmap.ae hFzero] with q hq hz
+    filter_upwards [hF, hmap.2.ae hFzero] with q hq hz
     change Fh q = r ^ Module.finrank ℝ V * F (q.1, z + r • q.2) at hq
     rw [hz, mul_zero] at hq
     exact hq
-  let G := closedCellPullbackMetricFamily D g Φ c hr hsource
+  let G := DifferentialGeometry.Geometry.Metric.Family.closedCellPullbackMetricFamily D g Φ c hr hsource
   have hweakZero (φ : ℝ × W → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a b ×ˢ Ωh) :
-      (∫ q, MetricExtension.densityOnEuclid (G.metric q.1) α q.2 * Uh q *
+      (∫ q, Elliptic.densityOnEuclid (G.metric q.1) α q.2 * Uh q *
         fderiv ℝ φ q (1, 0) ∂νh) =
-        ∑ j, ∫ q, (∑ i, MetricExtension.weightedInvGramOnEuclid
+        ∑ j, ∫ q, (∑ i, Elliptic.weightedInvGramOnEuclid
           (G.metric q.1) α i j q.2 * Kh i q) *
             fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂νh := by
-    have hz : (∫ q, Fh q * φ q ∂νh) = 0 := by
-      calc
-        _ = ∫ q, (0 : ℝ) ∂νh := by
-          apply integral_congr_ae
-          filter_upwards [hFhzero] with q hq
-          rw [hq, zero_mul]
-        _ = 0 := integral_zero _ _
-    have h := hweakH φ hφ hφc hφs
-    change (∫ q, MetricExtension.densityOnEuclid (G.metric q.1) α q.2 * Uh q *
-      fderiv ℝ φ q (1, 0) ∂νh) =
-        (∑ j, ∫ q, (∑ i, MetricExtension.weightedInvGramOnEuclid
-          (G.metric q.1) α i j q.2 * Kh i q) *
-            fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂νh) -
-              ∫ q, Fh q * φ q ∂νh at h
-    simpa only [hz, sub_zero] using h
+    exact eq_of_eq_sub_of_zero_forcing (hweakH φ hφ hφc hφs)
+      (integral_mul_eq_zero_of_ae_zero _ Fh φ hFhzero)
   have hΩh : IsOpen Ωh := hΩ.preimage (by fun_prop)
   obtain ⟨X, hXzero, hXone, hXweak, hXformula, hXtime⟩ :=
     Dirichlet.exists_local_lp_time_weak_partial_trees_of_homogeneous_weighted_weak_equation
-      k l (metricFamilySmoothOn_closedCellPullbackMetricFamily D g Φ c hr hsource hg)
+      k l (DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_closedCellPullbackMetricFamily D g Φ c hr hsource hg)
       hab hreg α hΩh hΩhc hΩhs Uh Kh hspatialH hweakZero haa hbb hΩ₀ hΩ₀Ω
   have hν : ν ≤ νh := Measure.prod_mono
     (Measure.restrict_mono (Icc_subset_Icc haa.le hbb.le) le_rfl)

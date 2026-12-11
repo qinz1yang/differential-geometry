@@ -3,10 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbationSymmetry
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeHeightDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightSides
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCapSingularComparisonSymmetry
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightSides
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeHeightDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCapSingularComparison
+
+public section
 
 open Set Topology
 

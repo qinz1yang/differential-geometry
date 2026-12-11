@@ -1,10 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
+module
+
+public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
+
+public section
+
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open scoped BigOperators
 
@@ -56,4 +61,4 @@ theorem covDerivStepComp_smul {r : ℕ} (c : Real)
   rw [hsum]
   ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Connection

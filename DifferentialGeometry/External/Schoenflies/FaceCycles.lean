@@ -6,10 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Graph.CycleJordan
-import DifferentialGeometry.External.Schoenflies.Graph.RelativeEar
-import DifferentialGeometry.External.Schoenflies.Graph.OuterFace
-import DifferentialGeometry.External.Schoenflies.Subarc
+module
+
+public import DifferentialGeometry.External.Schoenflies.Graph.CycleJordan
+public import DifferentialGeometry.External.Schoenflies.Graph.RelativeEar
+public import DifferentialGeometry.External.Schoenflies.Graph.OuterFace
+public import DifferentialGeometry.External.Schoenflies.Subarc
+
+@[expose] public section
 
 /-!
 # Face cycles: the base cycle, and the faces of a plane graph that grows by ears

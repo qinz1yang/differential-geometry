@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexTangentCone
-import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexTangentCone
+public import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,11 +11,10 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -19,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -43,102 +46,10 @@ private theorem dist_intrinsicGeodesic_le (g : SmoothRiemannianMetric I M)
     dist (intrinsicGeodesic (I := I) g hEnorm p v s)
         (intrinsicGeodesic (I := I) g hEnorm p v t)
       ≤ Real.sqrt (g.inner p v v) * (t - s) := by
-  have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v hst
+  have h := Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v hst
   rw [← riemannian_toReal_eq_dist (I := I)]
   refine (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans ?_
   rw [ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _) (by linarith))]
-
-omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
-private theorem branch_source_tube
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
-    {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
-    ∃ A ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧ ∀ y ∈ A, ∀ v : TangentSpace I y,
-      Real.sqrt (g.inner y v v) < r → (⟨y, v⟩ : TangentBundle I M) ∈ B.hom.source := by
-  let e := trivializationAt E (TangentSpace I) p
-  let O : Set (M × E) := e '' (e.source ∩ B.hom.source)
-  have hpbase : p ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' p
-  have hO : IsOpen O := e.toOpenPartialHomeomorph.isOpen_image_source_inter B.hom.open_source
-  have hpO : (p, (0 : E)) ∈ O := by
-    refine ⟨⟨p, 0⟩, ⟨?_, B.zero_mem⟩, e.zeroSection ℝ hpbase⟩
-    rwa [e.mem_source]
-  obtain ⟨U, hU, V, hV, hUV⟩ := mem_nhds_prod_iff.1 (hO.mem_nhds hpO)
-  obtain ⟨r, hr, hrV⟩ := Metric.mem_nhds_iff.1 hV
-  obtain ⟨C, hC, hbound⟩ := eventually_norm_trivializationAt_lt E (fun x : M => TangentSpace I x) p
-  change ∀ᶠ y in 𝓝 p, ‖e.continuousLinearMapAt ℝ y‖ < C at hbound
-  let A := (U ∩ {y | ‖e.continuousLinearMapAt ℝ y‖ < C}) ∩ e.baseSet
-  have hA : A ∈ 𝓝 p := inter_mem (inter_mem hU hbound) (e.open_baseSet.mem_nhds hpbase)
-  refine ⟨A, hA, r / C, div_pos hr hC, ?_⟩
-  intro y hy v hv
-  have hnorm : ‖v‖ = Real.sqrt (g.inner y v v) := by
-    have h := hEnorm y v
-    rw [← ofReal_norm] at h
-    exact (ENNReal.ofReal_eq_ofReal_iff (norm_nonneg v) (Real.sqrt_nonneg _)).1 h
-  let w := e.continuousLinearMapAt ℝ y v
-  have hw : ‖w‖ < r := by
-    calc
-      ‖w‖ ≤ ‖e.continuousLinearMapAt ℝ y‖ * ‖v‖ := (e.continuousLinearMapAt ℝ y).le_opNorm v
-      _ ≤ C * ‖v‖ := mul_le_mul_of_nonneg_right hy.1.2.le (norm_nonneg v)
-      _ < C * (r / C) := mul_lt_mul_of_pos_left (by rwa [hnorm]) hC
-      _ = r := mul_div_cancel₀ r hC.ne'
-  have hwV : w ∈ V := hrV (by simpa only [Metric.mem_ball, dist_zero_right] using hw)
-  obtain ⟨z, hz, hez⟩ := hUV (Set.mk_mem_prod hy.1.1 hwV)
-  have hvsource : (⟨y, v⟩ : TangentBundle I M) ∈ e.source := by
-    rw [e.mem_source]
-    exact hy.2
-  have hev : e (⟨y, v⟩ : TangentBundle I M) = (y, w) := by
-    rw [e.apply_eq_prod_continuousLinearEquivAt ℝ y hy.2 v]
-    exact congrArg (fun a : E => (y, a)) (congrFun (e.coe_continuousLinearEquivAt_eq hy.2) v)
-  have hzv := e.toOpenPartialHomeomorph.injOn hz.1 hvsource (hez.trans hev.symm)
-  exact hzv ▸ hz.2
-
-private theorem branch_minimizing_pair
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
-    {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
-    ∀ᶠ yz : M × M in 𝓝 (p, p),
-      yz.2 ∈ (B.fixed yz.1).hom.target ∧
-      (B.fixed yz.1).hom.symm yz.2 = (minimizingVec (I := I) g hEnorm yz.1 yz.2 : E) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1, t • (B.fixed yz.1).hom.symm yz.2 ∈ (B.fixed yz.1).hom.source) ∧
-      ∀ t ∈ Icc (0 : ℝ) 1,
-        (B.fixed yz.1).hom (t • (B.fixed yz.1).hom.symm yz.2) =
-          minJoin (I := I) g hEnorm yz.1 yz.2 t := by
-  obtain ⟨A, hA, r, hr, hsource⟩ := branch_source_tube B
-  have hdist : {yz : M × M | dist yz.1 yz.2 < r} ∈ 𝓝 (p, p) :=
-    (isOpen_lt (continuous_fst.dist continuous_snd) continuous_const).mem_nhds (by simpa using hr)
-  filter_upwards [continuous_fst.continuousAt hA, hdist] with yz hyA hyd
-  have hseg (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
-      (⟨yz.1, t • minimizingVec (I := I) g hEnorm yz.1 yz.2⟩ : TangentBundle I M)
-        ∈ B.hom.source := by
-    apply hsource yz.1 hyA
-    rw [sqrt_gInner_smul_self (I := I) g yz.1 ht.1, minimizingVec_len,
-      riemannian_toReal_eq_dist (I := I)]
-    exact (mul_le_of_le_one_left dist_nonneg ht.2).trans_lt hyd
-  have hvsource : (⟨yz.1, minimizingVec (I := I) g hEnorm yz.1 yz.2⟩ : TangentBundle I M)
-      ∈ B.hom.source := by
-    simpa only [one_smul] using hseg 1 ⟨zero_le_one, le_rfl⟩
-  have hEq := B.inv_eq_of_exp hvsource (minimizingVec_exp (I := I) g hEnorm yz.1 yz.2)
-  have hinv : (B.fixed yz.1).hom.symm yz.2 = (minimizingVec (I := I) g hEnorm yz.1 yz.2 : E) :=
-    congrArg (fun z : TangentBundle I M => (z.snd : E)) hEq
-  have htarget : yz.2 ∈ (B.fixed yz.1).hom.target := by
-    have hh := B.hom.map_source hvsource
-    have heq : B.hom (⟨yz.1, minimizingVec (I := I) g hEnorm yz.1 yz.2⟩ : TangentBundle I M) =
-        diagExp (I := I) g hEnorm ⟨yz.1, minimizingVec (I := I) g hEnorm yz.1 yz.2⟩ :=
-      B.hom_eq hvsource
-    rw [heq] at hh
-    have hpairmem : (yz.1, yz.2) ∈ B.hom.target := by
-      simpa only [diagExp, minimizingVec_exp] using hh
-    exact (DiagonalInverseBranch.fixed_target (p := yz.1) B yz.2).2 hpairmem
-  refine ⟨htarget, hinv, ?_, ?_⟩
-  · intro t ht
-    rw [hinv]
-    exact hseg t ht
-  · intro t ht
-    rw [hinv]
-    change expMapIntrinsic (I := I) g hEnorm yz.1
-      (t • minimizingVec (I := I) g hEnorm yz.1 yz.2) = minJoin (I := I) g hEnorm yz.1 yz.2 t
-    exact intrinsicGeodesic_smul (I := I) g hEnorm yz.1
-      (minimizingVec (I := I) g hEnorm yz.1 yz.2) t
-
-
 
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
 theorem mem_sliceTangent_of_isInnerDirection
@@ -147,7 +58,7 @@ theorem mem_sliceTangent_of_isInnerDirection
     (hv : IsInnerDirection (I := I) g hEnorm C x v) :
     v ∈ sliceTangent I (maxSliceLocus I C) x := by
   have hgeo : ContMDiff 𝓘(ℝ, ℝ) I ∞ (intrinsicGeodesic (I := I) g hEnorm x v) :=
-    isGeodesic_contMDiff (I := I) g (intrinsicGeodesic_isGeodesic (I := I) g hEnorm x v)
+    Exponential.isGeodesic_contMDiff (I := I) g (intrinsicGeodesic_isGeodesic (I := I) g hEnorm x v)
       (intrinsicGeodesic_continuous (I := I) g hEnorm x v)
   have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm x v) 0 :=
     hgeo.contMDiffAt.mdifferentiableAt (by simp)
@@ -162,20 +73,18 @@ theorem mem_sliceTangent_of_isInnerDirection
 
 theorem finrank_sliceTangent_maxSliceLocus
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) {x : M}
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) {x : M}
     (hx : x ∈ maxSliceLocus I C) :
     Module.finrank ℝ (sliceTangent I (maxSliceLocus I C) x) = maxSliceDim I C :=
   finrank_sliceTangent (isEmbeddedSlice_maxSliceLocus hEnorm hC) hx
 
-
-
 theorem isInnerDirection_of_mem_sliceTangent
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) {x : M}
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) {x : M}
     (hx : x ∈ maxSliceLocus I C) {v : TangentSpace I x}
     (hv : v ∈ sliceTangent I (maxSliceLocus I C) x) :
     IsInnerDirection (I := I) g hEnorm C x v := by
-  set B := standardDiagonalInverseBranch (I := I) g hEnorm x with hBdef
+  set B := Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm x with hBdef
   set Ψ := tangentSpaceModelContinuousLinearEquiv (I := I) (M := M) x with hΨdef
   have happ : ∀ u ∈ (B.fixed x).hom.source,
       (B.fixed x).hom u = expMapIntrinsic (I := I) g hEnorm x (Ψ.symm u) :=
@@ -183,7 +92,7 @@ theorem isInnerDirection_of_mem_sliceTangent
   have h0src : (0 : E) ∈ (B.fixed x).hom.source := B.zero_mem
   have hzeroexp : (B.fixed x).hom (0 : E) = x := by
     rw [happ 0 h0src, ContinuousLinearEquiv.map_zero]
-    exact expMapIntrinsic_zero (I := I) g hEnorm x
+    exact Exponential.expMapIntrinsic_zero (I := I) g hEnorm x
   have hxT : x ∈ (B.fixed x).hom.target := by
     have hmap := (B.fixed x).hom.map_source h0src
     rwa [hzeroexp] at hmap
@@ -194,14 +103,14 @@ theorem isInnerDirection_of_mem_sliceTangent
     (continuous_const.prodMk continuous_id).continuousAt
   have hmap2 : Tendsto (fun y : M => (y, x)) (𝓝 x) (𝓝 (x, x)) :=
     (continuous_id.prodMk continuous_const).continuousAt
-  have hmin := hmap1.eventually (branch_minimizing_pair (I := I) B)
+  have hmin := hmap1.eventually (eventually_branch_symm_eq_minimizingVec (I := I) B)
   have hjoin := hmap2.eventually (maxSliceLocus_minJoin (C := C) hEnorm hC B)
   have hgood : ∀ᶠ y in 𝓝 x,
       (∀ t ∈ Icc (0 : ℝ) 1, t • (B.fixed x).hom.symm y ∈ (B.fixed x).hom.source) ∧
       (∀ t ∈ Icc (0 : ℝ) 1, (B.fixed x).hom (t • (B.fixed x).hom.symm y) =
-        minJoin (I := I) g hEnorm x y t) ∧
+        Comparison.Convexity.minJoin (I := I) g hEnorm x y t) ∧
       (y ∈ maxSliceLocus I C →
-        ∀ t ∈ Icc (0 : ℝ) 1, minJoin (I := I) g hEnorm x y t ∈ maxSliceLocus I C) ∧
+        ∀ t ∈ Icc (0 : ℝ) 1, Comparison.Convexity.minJoin (I := I) g hEnorm x y t ∈ maxSliceLocus I C) ∧
       y ∈ (B.fixed x).hom.target := by
     filter_upwards [hmin, hjoin, (B.fixed x).hom.open_target.mem_nhds hxT] with y h1 h2 h3
     exact ⟨h1.2.2.1, h1.2.2.2, fun hy => h2 hy hx, h3⟩
@@ -264,11 +173,9 @@ theorem isInnerDirection_of_mem_sliceTangent
   rw [hgeo, ← hpsi, ← happ _ hsrcs, ← hy, hval]
   exact hyN
 
-
-
 theorem mem_maxSliceLocus_of_mem_sliceTangent
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     {x : M} (hx : x ∈ maxSliceLocus I C) {v : TangentSpace I x}
     (hv : v ∈ sliceTangent I (maxSliceLocus I C) x)
     {O : Set M} (hOsub : O ∩ C ⊆ maxSliceLocus I C) {T : ℝ} (hT : 0 ≤ T)
@@ -319,7 +226,7 @@ theorem mem_maxSliceLocus_of_mem_sliceTangent
   have hbeqT : sSup A = T := by
     by_contra hne
     have hblt : sSup A < T := lt_of_le_of_ne hbT hne
-    have hcontn := intrinsicGeodesic_continuation (I := I) g hEnorm x v (sSup A)
+    have hcontn := Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm x v (sSup A)
     rw [← hγdef] at hcontn
     have huT : mfderiv 𝓘(ℝ, ℝ) I γ (sSup A) (1 : ℝ) ∈
         sliceTangent I (maxSliceLocus I C) (γ (sSup A)) := by
@@ -374,7 +281,7 @@ theorem mem_maxSliceLocus_of_mem_sliceTangent
 
 theorem expMapIntrinsic_mem_maxSliceLocus
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     {x : M} (hx : x ∈ maxSliceLocus I C) {v : TangentSpace I x}
     (hv : v ∈ sliceTangent I (maxSliceLocus I C) x)
     (hlen : Real.sqrt (g.inner x v v) < Metric.infDist x (relBoundary I C)) :
@@ -396,14 +303,12 @@ theorem expMapIntrinsic_mem_maxSliceLocus
 
 theorem isInnerDirection_iff_mem_sliceTangent
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) {x : M}
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) {x : M}
     (hx : x ∈ maxSliceLocus I C) {v : TangentSpace I x} :
     IsInnerDirection (I := I) g hEnorm C x v ↔
       v ∈ sliceTangent I (maxSliceLocus I C) x :=
   ⟨mem_sliceTangent_of_isInnerDirection,
     isInnerDirection_of_mem_sliceTangent hEnorm hC hx⟩
-
-
 
 def HasTangentConeSpan (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (C : Set M) : Prop :=
@@ -413,12 +318,12 @@ def HasTangentConeSpan (g : SmoothRiemannianMetric I M)
 
 theorem hasOpenTangentCone_of_hasTangentConeSpan
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C)
     (hspan : HasTangentConeSpan (I := I) g hEnorm C) :
     HasOpenTangentCone (I := I) g hEnorm C := by
   intro p hp v w hvin hwin
   obtain ⟨L, hLdim, hLcone⟩ := hspan p hp
-  set B := standardDiagonalInverseBranch (I := I) g hEnorm p with hBdef
+  set B := Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm p with hBdef
   set Ψ := tangentSpaceModelContinuousLinearEquiv (I := I) (M := M) p with hΨdef
   have happ : ∀ u ∈ (B.fixed p).hom.source,
       (B.fixed p).hom u = expMapIntrinsic (I := I) g hEnorm p (Ψ.symm u) :=
@@ -426,7 +331,7 @@ theorem hasOpenTangentCone_of_hasTangentConeSpan
   have h0src : (0 : E) ∈ (B.fixed p).hom.source := B.zero_mem
   have hzeroexp : (B.fixed p).hom (0 : E) = p := by
     rw [happ 0 h0src, ContinuousLinearEquiv.map_zero]
-    exact expMapIntrinsic_zero (I := I) g hEnorm p
+    exact Exponential.expMapIntrinsic_zero (I := I) g hEnorm p
   have hpT : p ∈ (B.fixed p).hom.target := by
     have hmap := (B.fixed p).hom.map_source h0src
     rwa [hzeroexp] at hmap
@@ -434,14 +339,14 @@ theorem hasOpenTangentCone_of_hasTangentConeSpan
     (continuous_const.prodMk continuous_id).continuousAt
   have hmap2 : Tendsto (fun y : M => (y, p)) (𝓝 p) (𝓝 (p, p)) :=
     (continuous_id.prodMk continuous_const).continuousAt
-  have hmin := hmap1.eventually (branch_minimizing_pair (I := I) B)
+  have hmin := hmap1.eventually (eventually_branch_symm_eq_minimizingVec (I := I) B)
   have hpair := hmap2.eventually (maxSliceLocus_pair (C := C) hEnorm hC B)
   have hgood : ∀ᶠ y in 𝓝 p,
       (∀ t ∈ Icc (0 : ℝ) 1, t • (B.fixed p).hom.symm y ∈ (B.fixed p).hom.source) ∧
       (∀ t ∈ Icc (0 : ℝ) 1, (B.fixed p).hom (t • (B.fixed p).hom.symm y) =
-        minJoin (I := I) g hEnorm p y t) ∧
+        Comparison.Convexity.minJoin (I := I) g hEnorm p y t) ∧
       (y ∈ maxSliceLocus I C →
-        ∀ t ∈ Ioc (0 : ℝ) 1, minJoin (I := I) g hEnorm p y t ∈ maxSliceLocus I C) ∧
+        ∀ t ∈ Ioc (0 : ℝ) 1, Comparison.Convexity.minJoin (I := I) g hEnorm p y t ∈ maxSliceLocus I C) ∧
       y ∈ (B.fixed p).hom.target := by
     filter_upwards [hmin, hpair, (B.fixed p).hom.open_target.mem_nhds hpT] with y h1 h2 h3
     exact ⟨h1.2.2.1, h1.2.2.2, fun hy => h2 hy hp.1, h3⟩
@@ -539,10 +444,10 @@ theorem hasOpenTangentCone_of_hasTangentConeSpan
 
 theorem hasTangentConeSpan_of_isPreconnected
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hconn : IsPreconnected C) :
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hconn : IsPreconnected C) :
     HasTangentConeSpan (I := I) g hEnorm C := by
   intro p hp
-  set B := standardDiagonalInverseBranch (I := I) g hEnorm p with hBdef
+  set B := Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm p with hBdef
   have hswap : Tendsto (fun qy : M × M => (qy.2, qy.1)) (𝓝 (p, p)) (𝓝 (p, p)) :=
     (continuous_snd.prodMk continuous_fst).continuousAt
   have hjoin := hswap.eventually (maxSliceLocus_minJoin (C := C) hEnorm hC B)
@@ -551,11 +456,11 @@ theorem hasTangentConeSpan_of_isPreconnected
         (∀ t ∈ Icc (0 : ℝ) 1,
           t • (B.fixed qy.1).hom.symm qy.2 ∈ (B.fixed qy.1).hom.source) ∧
         ∀ t ∈ Icc (0 : ℝ) 1, (B.fixed qy.1).hom (t • (B.fixed qy.1).hom.symm qy.2) =
-          minJoin (I := I) g hEnorm qy.1 qy.2 t) ∧
+          Comparison.Convexity.minJoin (I := I) g hEnorm qy.1 qy.2 t) ∧
       (qy.2 ∈ maxSliceLocus I C → qy.1 ∈ maxSliceLocus I C →
         ∀ t ∈ Icc (0 : ℝ) 1,
-          minJoin (I := I) g hEnorm qy.1 qy.2 t ∈ maxSliceLocus I C) := by
-    filter_upwards [branch_minimizing_pair (I := I) B, hjoin] with qy h1 h2
+          Comparison.Convexity.minJoin (I := I) g hEnorm qy.1 qy.2 t ∈ maxSliceLocus I C) := by
+    filter_upwards [eventually_branch_symm_eq_minimizingVec (I := I) B, hjoin] with qy h1 h2
     exact ⟨⟨h1.1, h1.2.2.1, h1.2.2.2⟩, h2⟩
   obtain ⟨P, Q, hPopen, hpP, hQopen, hpQ, hPQ⟩ := mem_nhds_prod_iff'.1 hcomb
   have hpclos : p ∈ closure (maxSliceLocus I C) :=
@@ -579,7 +484,7 @@ theorem hasTangentConeSpan_of_isPreconnected
   have hKdim : Module.finrank ℝ K = maxSliceDim I C := by
     rw [hKdef, LinearEquiv.finrank_map_eq]
     exact finrank_sliceTangent_maxSliceLocus hEnorm hC hqN
-  have hKclosed : IsClosed (K : Set E) := K.closed_of_finiteDimensional
+  have hKclosed : IsClosed (K : Set E) := K.isClosed_of_finiteDimensional
   have hKmem : ∀ y ∈ maxSliceLocus I C ∩ Q, (Φ.symm y : E) ∈ K := by
     rintro y ⟨hyN, hyQ⟩
     obtain ⟨⟨-, hsrc, hchord⟩, hjoinN⟩ := hPQ (Set.mk_mem_prod hqP hyQ)
@@ -634,7 +539,7 @@ theorem hasTangentConeSpan_of_isPreconnected
 
 theorem hasOpenTangentCone_of_totallyConvex
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hconn : IsPreconnected C) :
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hconn : IsPreconnected C) :
     HasOpenTangentCone (I := I) g hEnorm C :=
   hasOpenTangentCone_of_hasTangentConeSpan hEnorm hC
     (hasTangentConeSpan_of_isPreconnected hEnorm hC hconn)
@@ -643,11 +548,11 @@ theorem hasSupportingHalfSpaces_relBoundary_of_hasAcuteTangentCone
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     (hconn : IsPreconnected C)
     (hacute : HasAcuteTangentCone (I := I) g hEnorm C) :
-    HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C) :=
+    Nonnegative.HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C) :=
   hasSupportingHalfSpaces_relBoundary g hEnorm hsec hC hCclosed
     (hasOpenTangentCone_of_totallyConvex hEnorm hC hconn) hacute
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison

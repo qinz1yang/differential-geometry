@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Banach
+module
 
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -42,13 +45,13 @@ def wkpNormChartWithPartition
 theorem MemWkpChartWithPartition_chartAtlasPOU
     [T2Space M] [SigmaCompactSpace M] (k : ℕ) (p : ℝ≥0∞) (u : M → ℝ) :
     MemWkpChartWithPartition (I := I) (M := M) k p
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) u ↔
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) u ↔
       MemWkpChart (I := I) (M := M) k p u := Iff.rfl
 
 theorem wkpNormChartWithPartition_chartAtlasPOU
     [T2Space M] [SigmaCompactSpace M] (k : ℕ) (p : ℝ≥0∞) (u : M → ℝ) :
     wkpNormChartWithPartition (I := I) (M := M) k p
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) u =
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) u =
       wkpNormChart (I := I) (M := M) k p u := rfl
 
 omit [IsManifold I ∞ M] in
@@ -195,9 +198,10 @@ theorem wkpNormChartWithPartition_add_le
       wkpNormChartWithPartition (I := I) (M := M) k p ρ u +
         wkpNormChartWithPartition (I := I) (M := M) k p ρ v := by
   unfold wkpNormChartWithPartition
-  rw [← ENNReal.tsum_add]
-  refine ENNReal.tsum_le_tsum ?_
+  rw [← tsum_add]
+  refine tsum_le_tsum ?_
   intro α
+  beta_reduce
   rw [chartPushed_add]
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_add_le
     (d := Module.finrank ℝ E) hp
@@ -314,12 +318,6 @@ theorem support_set_finite_of_compactSpace
     (ρ : SmoothPartitionOfUnity M I M Set.univ) :
     {α : M | (Function.support (ρ α : M → ℝ)).Nonempty}.Finite :=
   ρ.locallyFinite.finite_nonempty_of_compact
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem fintsupport_finite
-    (ρ : SmoothPartitionOfUnity M I M Set.univ) (x₀ : M) :
-    {α : M | x₀ ∈ tsupport (ρ α : M → ℝ)}.Finite :=
-  ρ.finite_tsupport x₀
 
 omit [IsManifold I ∞ M] in
 omit [FiniteDimensional ℝ E] in
@@ -474,7 +472,7 @@ theorem chartAt_transition_hasFDerivWithinAt_overlap
           (tangentCoordChange I α β ((extChartAt I α).symm y))
           ((extChartAt I α) ''
             ((chartAt H α).source ∩ (chartAt H β).source)) y :=
-  DifferentialGeometry.Integral.Measure.extChartAt_transition_hasFDerivWithinAt_on_overlap_image
+  DifferentialGeometry.Analysis.Integration.Measure.Riemannian.extChartAt_transition_hasFDerivWithinAt_on_overlap_image
     (I := I) α β Set.inter_subset_left Set.inter_subset_right
 
 end Chart

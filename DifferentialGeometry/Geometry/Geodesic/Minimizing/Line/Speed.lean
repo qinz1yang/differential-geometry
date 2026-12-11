@@ -1,26 +1,30 @@
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Regularity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Geometry.Comparison.Distance.EndpointRate
-import Mathlib.Topology.Separation.Connected
+module
+
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
+public import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Regularity
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+
+public section
 
 open Bundle Filter Manifold Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem IsMinimizingLine.inner_mfderiv_self_eq_one
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem inner_mfderiv_self_eq_one
     [I.Boundaryless] [T2Space M]
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
     (hγ : IsMinimizingLine (I := I) g γ)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g) (t : ℝ) :
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g) (t : ℝ) :
     g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) = 1 := by
   let _ : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
@@ -34,7 +38,7 @@ theorem IsMinimizingLine.inner_mfderiv_self_eq_one
     have hd := hγ.edist_eq (s := 0) (t := 1) zero_le_one
     rw [heq, riemannianEDist_self] at hd
     norm_num at hd⟩
-  have hspeed := riemannianEDistOf_div_tendsto_speed g γ t
+  have hspeed := Comparison.Distance.riemannianEDistOf_div_tendsto_speed g γ t
     (hγ.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
   have hlimit : Tendsto
       (fun h : ℝ => (riemannianEDistOf (I := I) g (γ (t + h)) (γ t)).toReal / h)
@@ -48,4 +52,4 @@ theorem IsMinimizingLine.inner_mfderiv_self_eq_one
   have hsqrt := tendsto_nhds_unique hspeed hlimit
   rw [← Real.sq_sqrt (metric_inner_self_nonneg (I := I) g _ _), hsqrt, one_pow]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine

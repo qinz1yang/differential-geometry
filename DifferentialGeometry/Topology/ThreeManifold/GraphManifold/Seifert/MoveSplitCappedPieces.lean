@@ -1,37 +1,48 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.Manifold.Components
+module
 
-/-!
-# Piece systems of closed manifolds indexed by finite types
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.IntermediateValue
 
-Lane N2c, tier 2 (assembly, generic part). A `ClosedPieceSystem M` is the product form of an
-embedded piece system (`EmbeddedPieceSystem` of `Seifert/EmbeddedPieces.lean`) of a closed
-`3`-manifold `M`, with the pieces and the seams indexed by arbitrary finite types instead of
-`Fin`: product pieces `Pₖ × S¹` over planar bases mapped into `M` with bijective differential and
-covering `M`, a bijection from the sides of the seams to the ports of the pieces, seam charts
-reading the two sides, and the overlap condition. `toEmbeddedPieceSystem` reindexes it through
-`Fintype.equivFin`, so `toElementaryPresentation` is an elementary presentation of a closed
-connected `A` with as many seams as the seam type has elements
-(`complexity_toElementaryPresentation`).
-
-On a closed but possibly disconnected `N`, every piece and every seam lies in one connected
-component (`mk_map`, `mk_seam`), and `restrict` is the piece system of the component `K`
-(pieces and seams in `K`, maps and seam charts restricted to the open component), so the seam
-counts of two components exhausting all seams add up (`card_seam_restrict_add`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 universe u
-
 
 structure ClosedPieceSystem (M : Type u) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] where
@@ -44,10 +55,10 @@ structure ClosedPieceSystem (M : Type u) [TopologicalSpace M]
   kind_mem : ∀ i, kind i ∈ ({1, 2, 3} : Finset ℕ)
   base : ∀ i, PlanarBase.{u} (kind i)
   map : ∀ i, (base i).surface.Carrier × Circle → M
-  smooth : ∀ i, ContMDiff ((SurfaceModel.model (base i).surface.kind).prod (𝓡 1)) (𝓡 3) ∞
+  smooth : ∀ i, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (base i).surface.kind).prod (𝓡 1)) (𝓡 3) ∞
     (map i)
   mfderiv_bijective : ∀ i q, Bijective
-    (mfderiv ((SurfaceModel.model (base i).surface.kind).prod (𝓡 1)) (𝓡 3) (map i) q)
+    (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (base i).surface.kind).prod (𝓡 1)) (𝓡 3) (map i) q)
   covers : ⋃ i, range (map i) = univ
   side : Seam → Bool → Σ i, Fin (kind i)
   side_bijective : Bijective (uncurry side)
@@ -56,10 +67,10 @@ structure ClosedPieceSystem (M : Type u) [TopologicalSpace M]
   seam_source : ∀ c, (seam c).source = signedCollarSource
   seam_neg : ∀ c t s (hs : s ≤ 0), -1 < s → seam c (t, s) =
     map (side c true).1 ((base _).collar (side c true).2
-      (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2)
+      (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2)
   seam_pos : ∀ c t s (hs : 0 ≤ s), s < 1 → seam c (t, s) =
     map (side c false).1 ((base _).collar (side c false).2
-      ((matching c t).1, halfPoint s hs), (matching c t).2)
+      ((matching c t).1, halfSpacePoint s hs), (matching c t).2)
   overlap : ∀ i i' q q', map i q = map i' q' →
     (⟨i, q⟩ : Σ i, (base i).surface.Carrier × Circle) = ⟨i', q'⟩ ∨
       ∃ c t, map i q = seam c (t, 0)
@@ -67,10 +78,6 @@ structure ClosedPieceSystem (M : Type u) [TopologicalSpace M]
 attribute [instance] ClosedPieceSystem.fintypePiece ClosedPieceSystem.fintypeSeam
 
 namespace ClosedPieceSystem
-
-theorem interior_mem {A : ConnectedClosedOrientedManifold.{u} 3} (x : A.Carrier) :
-    x ∈ (NoCuts.carrier A).interior :=
-  BoundarylessManifold.isInteriorPoint
 
 section Reindex
 
@@ -103,8 +110,7 @@ theorem collarPoint_portEquiv_symm (u : Circle) (r : EuclideanHalfSpace 1) (v : 
   rw [← h]
   rfl
 
-
-def toEmbeddedPieceSystem : EmbeddedPieceSystem (NoCuts.carrier A) where
+def toEmbeddedPieceSystem : EmbeddedPieceSystem (Geometrization.carrier A) where
   count := Fintype.card P.Piece
   count_pos := Fintype.card_pos_iff.mpr P.nonempty
   kind j := P.kind (P.pieceEquiv j)
@@ -142,7 +148,7 @@ def toEmbeddedPieceSystem : EmbeddedPieceSystem (NoCuts.carrier A) where
     (P.collarPoint_portEquiv_symm _ _ _ _).symm
   seam_pos c t s hs h1 := (P.seam_pos _ t s hs h1).trans
     (P.collarPoint_portEquiv_symm _ _ _ _).symm
-  seam_interior c x _ := interior_mem x
+  seam_interior c x _ := BoundarylessManifold.isInteriorPoint
   external_local i := i.elim0
   overlap j j' q q' hq := by
     rcases P.overlap _ _ q q' hq with he | he
@@ -184,7 +190,7 @@ theorem pieceComp_side (c : P.Seam) : ∀ b, P.pieceComp (P.side c b).1 = P.seam
     have h1 := P.seam_neg c 1 0 le_rfl (by norm_num)
     have h2 := P.seam_pos c 1 0 le_rfl one_pos
     rw [← P.mk_map _ (((P.base _).collar (P.side c false).2
-      ((P.matching c 1).1, halfPoint 0 le_rfl), (P.matching c 1).2)), ← h2, h1, P.mk_map]
+      ((P.matching c 1).1, halfSpacePoint 0 le_rfl), (P.matching c 1).2)), ← h2, h1, P.mk_map]
     rfl
 
 theorem mk_seam (c : P.Seam) {p : Torus × ℝ} (hp : p ∈ (P.seam c).source) :
@@ -222,10 +228,6 @@ theorem liftPort_injective (K : ConnectedComponents N.Carrier) : Injective (P.li
   subst h2
   rfl
 
-theorem mem_componentOpen {K : ConnectedComponents N.Carrier} {y : N.Carrier}
-    (hy : ConnectedComponents.mk y = K) : y ∈ (N.componentOpen K : Set N.Carrier) :=
-  hy
-
 def compPoint (K : ConnectedComponents N.Carrier) {y : N.Carrier}
     (hy : ConnectedComponents.mk y = K) : (N.component K).Carrier :=
   ⟨y, hy⟩
@@ -234,7 +236,7 @@ theorem seam_target_subset (K : ConnectedComponents N.Carrier)
     (c : {c : P.Seam // P.seamComp c = K}) :
     (P.seam c.1).target ⊆ (N.componentOpen K : Set N.Carrier) := by
   intro y hy
-  exact mem_componentOpen ((P.mk_seam_target c.1 hy).trans c.2)
+  exact (ClosedOrientedManifold.mem_componentSet N K y).mpr ((P.mk_seam_target c.1 hy).trans c.2)
 
 theorem seam_mem (K : ConnectedComponents N.Carrier) (c : {c : P.Seam // P.seamComp c = K})
     {p : Torus × ℝ} (hp : p ∈ (P.seam c.1).source) : P.seam c.1 p ∈ N.componentOpen K :=
@@ -254,7 +256,7 @@ def restrict (K : ConnectedComponents N.Carrier) (hK : ∃ i, P.pieceComp i = K)
   smooth i := fun q => codRestr_contMDiffAt (V := N.componentOpen K)
     (fun q => (P.mk_map i.1 q).trans i.2) ((P.smooth i.1) q)
   mfderiv_bijective i q := by
-    have hf' : MDifferentiableAt ((SurfaceModel.model (P.base i.1).surface.kind).prod (𝓡 1))
+    have hf' : MDifferentiableAt ((Geometrization.GraphPresentation.SurfaceModel.model (P.base i.1).surface.kind).prod (𝓡 1))
         (𝓡 3) (fun q => compPoint K ((P.mk_map i.1 q).trans i.2)) q :=
       (codRestr_contMDiffAt (V := N.componentOpen K) (fun q => (P.mk_map i.1 q).trans i.2)
         ((P.smooth i.1) q)).mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
@@ -325,15 +327,12 @@ def restrict (K : ConnectedComponents N.Carrier) (hK : ∃ i, P.pieceComp i = K)
       exact hc.trans (codRestrictOpens_apply _ _ _ (P.seam_mem K ⟨c, hcK⟩ h0)).symm
 
 open Classical in
-theorem card_seam_restrict (K : ConnectedComponents N.Carrier) (hK : ∃ i, P.pieceComp i = K) :
-    Fintype.card (P.restrict K hK).Seam = Fintype.card {c : P.Seam // P.seamComp c = K} :=
-  Fintype.card_congr (Equiv.refl _)
-
-open Classical in
 theorem card_seam_restrict_of_forall (K : ConnectedComponents N.Carrier)
     (hK : ∃ i, P.pieceComp i = K) (hall : ∀ c, P.seamComp c = K) :
     Fintype.card (P.restrict K hK).Seam = Fintype.card P.Seam := by
-  rw [card_seam_restrict]
+  rw [show Fintype.card (P.restrict K hK).Seam =
+      Fintype.card {c : P.Seam // P.seamComp c = K} from
+    Fintype.card_congr (Equiv.refl _)]
   exact Fintype.card_congr (Equiv.subtypeUnivEquiv hall)
 
 open Classical in
@@ -343,7 +342,12 @@ theorem card_seam_restrict_add (K₁ K₂ : ConnectedComponents N.Carrier) (hne 
     Fintype.card (P.restrict K₁ h₁).Seam + Fintype.card (P.restrict K₂ h₂).Seam =
       Fintype.card P.Seam := by
   classical
-  rw [card_seam_restrict, card_seam_restrict]
+  rw [show Fintype.card (P.restrict K₁ h₁).Seam =
+        Fintype.card {c : P.Seam // P.seamComp c = K₁} from
+      Fintype.card_congr (Equiv.refl _),
+    show Fintype.card (P.restrict K₂ h₂).Seam =
+        Fintype.card {c : P.Seam // P.seamComp c = K₂} from
+      Fintype.card_congr (Equiv.refl _)]
   have e : {c : P.Seam // P.seamComp c = K₂} ≃ {c : P.Seam // ¬ P.seamComp c = K₁} :=
     Equiv.subtypeEquivRight fun c => by
       constructor
@@ -358,4 +362,4 @@ end Component
 
 end ClosedPieceSystem
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

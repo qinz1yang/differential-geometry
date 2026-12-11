@@ -1,22 +1,44 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic.Cases
+public import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
+public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Chart
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -159,13 +181,6 @@ lemma chartTransitionMap_self_apply
   change extChartAt I α ((extChartAt I α).symm x) = x
   exact (extChartAt I α).right_inv hx
 
-omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-lemma chartTransitionMap_value_on_overlap
-    (α β : M) {x : M}
-    (hx_α : x ∈ (chartAt H α).source) :
-    chartTransitionMap (I := I) α β ((extChartAt I α) x) = extChartAt I β x :=
-  chartTransitionMap_apply_extChartAt (I := I) α β hx_α
-
 omit [Module.Finite ℝ E] in
 theorem chartTransitionMap_continuousOn (α β : M) :
     ContinuousOn (chartTransitionMap (I := I) α β)
@@ -229,37 +244,28 @@ theorem chartTransitionAt_comp_chartTransitionAt [I.Boundaryless]
     (chartTransitionAt (I := I) β α (chartTransitionMap (I := I) α β y)).comp
         (chartTransitionAt (I := I) α β y) =
       ContinuousLinearMap.id ℝ E := by
-  classical
-  have h_open : IsOpen (chartTransitionSource (I := I) α β) :=
-    chartTransitionSource_isOpen (I := I) α β
-  have h_nhds : chartTransitionSource (I := I) α β ∈ nhds y :=
-    h_open.mem_nhds hy
-  have h_eq : (chartTransitionMap (I := I) β α ∘ chartTransitionMap (I := I) α β)
-      =ᶠ[nhds y] id := by
-    filter_upwards [h_nhds] with z hz
-    simp only [Function.comp_apply, id_eq]
-    exact chartTransitionMap_comp_self_of_mem_source (I := I) α β hz
-  have hdiff_f : DifferentiableAt ℝ (chartTransitionMap (I := I) α β) y :=
-    chartTransitionMap_differentiableAt (I := I) α β hy
-  have hy' : chartTransitionMap (I := I) α β y ∈ chartTransitionSource (I := I) β α :=
-    chartTransitionMap_mapsTo_source (I := I) α β hy
-  have hdiff_g : DifferentiableAt ℝ (chartTransitionMap (I := I) β α)
-      (chartTransitionMap (I := I) α β y) :=
-    chartTransitionMap_differentiableAt (I := I) β α hy'
-  have h_fderiv_comp :
-      fderiv ℝ (chartTransitionMap (I := I) β α ∘ chartTransitionMap (I := I) α β) y =
-        (fderiv ℝ (chartTransitionMap (I := I) β α)
-            (chartTransitionMap (I := I) α β y)).comp
-          (fderiv ℝ (chartTransitionMap (I := I) α β) y) :=
-    fderiv_comp y hdiff_g hdiff_f
-  have h_fderiv_id : fderiv ℝ (id : E → E) y = ContinuousLinearMap.id ℝ E :=
-    fderiv_id
-  have h_chain : fderiv ℝ
-      (chartTransitionMap (I := I) β α ∘ chartTransitionMap (I := I) α β) y =
-      ContinuousLinearMap.id ℝ E := by
-    rw [h_eq.fderiv_eq, h_fderiv_id]
-  rw [chartTransitionAt_def, chartTransitionAt_def]
-  rw [← h_fderiv_comp, h_chain]
+  let c : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞ :=
+    { toPartialEquiv :=
+        { toFun := chartTransitionMap (I := I) α β
+          invFun := chartTransitionMap (I := I) β α
+          source := chartTransitionSource (I := I) α β
+          target := chartTransitionSource (I := I) β α
+          map_source' := chartTransitionMap_mapsTo_source (I := I) α β
+          map_target' := chartTransitionMap_mapsTo_source (I := I) β α
+          left_inv' := fun x hx =>
+            chartTransitionMap_comp_self_of_mem_source (I := I) α β hx
+          right_inv' := fun x hx =>
+            chartTransitionMap_comp_self_of_mem_source (I := I) β α hx }
+      open_source := chartTransitionSource_isOpen (I := I) α β
+      open_target := chartTransitionSource_isOpen (I := I) β α
+      contMDiffOn_toFun := (chartTransitionMap_contDiffOn (I := I) α β).contMDiffOn
+      contMDiffOn_invFun := (chartTransitionMap_contDiffOn (I := I) β α).contMDiffOn }
+  change (fderiv ℝ (chartTransitionMap (I := I) β α)
+      (chartTransitionMap (I := I) α β y)).comp
+      (fderiv ℝ (chartTransitionMap (I := I) α β) y) =
+    ContinuousLinearMap.id ℝ E
+  exact DifferentialGeometry.Analysis.fderiv_symm_comp_fderiv_of_partialDiffeomorph
+    (c := c) hy
 
 omit [Module.Finite ℝ E] in
 theorem chartTransitionAt_reverse_comp [I.Boundaryless]
@@ -275,7 +281,7 @@ theorem chartTransitionAt_reverse_comp [I.Boundaryless]
   rw [hback] at h
   exact h
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Chart

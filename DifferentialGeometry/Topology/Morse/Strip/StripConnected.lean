@@ -1,10 +1,15 @@
-import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
+public import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split)
 
 noncomputable section
@@ -58,11 +63,6 @@ variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] {f : 
 namespace GradientLikeStrip
 
 variable (D : GradientLikeStrip I f a b crit)
-
-theorem constant_of_locallyConstant (hconn : ConnectedSpace (f ⁻¹' Icc a b)) {α : Type*}
-    {cls : M → α} (hloc : ∀ x, f x ∈ Icc a b → ∀ᶠ y in 𝓝 x, cls y = cls x) :
-    ∀ x y, f x ∈ Icc a b → f y ∈ Icc a b → cls x = cls y :=
-  strip_constant_of_locallyConstant hconn hloc
 
 theorem notMem_smallBall_of_notMem_Ioo {z : M} (hz : f z ∉ Ioo a b) (p : M) (hp : p ∈ crit) :
     z ∉ D.smallBall p hp := fun h =>
@@ -257,7 +257,7 @@ theorem abs_f_sub_lt_of_mem_smallBall {p : M} (hp : p ∈ crit) {x : M}
   have hR : morseNorm n y ≤ (D.chart p hp).R := hy'.le.trans (D.r₀_lt_R p hp).le
   rw [(D.chart p hp).hnorm y hR, morseNormalForm_split]
   have hsq := morseNorm_sq_eq_negPart_add_posPart (D.chart p hp).hk y
-  have h0 : 0 ≤ morseNorm n y := ModelField.morseNorm_nonneg y
+  have h0 : 0 ≤ morseNorm n y := Morse.Strip.Foundations.morseNorm_nonneg y
   have hlt : morseNorm n y ^ 2 < (D.chart p hp).r₀ ^ 2 := by
     have := (D.chart p hp).hr₀
     nlinarith
@@ -273,18 +273,23 @@ theorem exists_critical_gap (I : ModelWithCorners ℝ (Fin n → ℝ) H) {a' b' 
     (hcol : ∀ x, f x ∈ Icc a b → (f x ≤ a' ∨ b' ≤ f x) → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) :
     ∃ g > 0, ∀ p ∈ crit, g ≤ f p - a' ∧ g ≤ b' - f p := by
   classical
-  have hpos : ∀ p ∈ crit, 0 < min (f p - a') (b' - f p) := by
-    intro p hp
+  have hsub : f '' (crit : Set M) ⊆ Ioo a' b' := by
+    rintro y ⟨p, hp, rfl⟩
     obtain ⟨hpo, hpc⟩ := (hcrit p).1 hp
-    have h := hcol p (Ioo_subset_Icc_self hpo)
-    refine lt_min (sub_pos.2 (lt_of_not_ge fun h' => h (Or.inl h') hpc))
-      (sub_pos.2 (lt_of_not_ge fun h' => h (Or.inr h') hpc))
-  rcases crit.eq_empty_or_nonempty with hne | hne
-  · exact ⟨1, one_pos, fun p hp => by simp [hne] at hp⟩
-  · refine ⟨crit.inf' hne fun p => min (f p - a') (b' - f p), (Finset.lt_inf'_iff hne).2 hpos,
-      fun p hp => ?_⟩
-    have := Finset.inf'_le (fun p => min (f p - a') (b' - f p)) hp
-    exact ⟨this.trans (min_le_left _ _), this.trans (min_le_right _ _)⟩
+    have hx : f p ∈ Icc a b := Ioo_subset_Icc_self hpo
+    refine ⟨lt_of_not_ge fun h => ?_, lt_of_not_ge fun h => ?_⟩
+    · exact (hcol p hx (Or.inl h)) hpc
+    · exact (hcol p hx (Or.inr h)) hpc
+  rcases crit.eq_empty_or_nonempty with h | hne
+  · exact ⟨1, one_pos, fun p hp => by simp [h] at hp⟩
+  obtain ⟨p, hp⟩ := hne
+  have hpI := hsub ⟨p, hp, rfl⟩
+  have hab : a' < b' := hpI.1.trans hpI.2
+  have hK : IsCompact (f '' (crit : Set M)) := (crit.finite_toSet.image f).isCompact
+  obtain ⟨g, hg, hKg⟩ := exists_pos_subset_Icc_of_isCompact hab hK hsub
+  refine ⟨g, hg, fun p hp => ?_⟩
+  have hb := hKg ⟨p, hp, rfl⟩
+  exact ⟨by linarith [hb.1], by linarith [hb.2]⟩
 
 theorem MorseStrip.connectedSpace_substrip [T2Space M] [I.Boundaryless] [SigmaCompactSpace M]
     (hf : MorseStrip I f a b) (hconn : ConnectedSpace (f ⁻¹' Icc a b)) {a' b' : ℝ}
@@ -299,7 +304,7 @@ theorem MorseStrip.connectedSpace_substrip [T2Space M] [I.Boundaryless] [SigmaCo
     exact Iff.rfl
   obtain ⟨g, hg, hgap⟩ := exists_critical_gap I hcrit hcol
   have hR₀ : 0 < min 1 g := lt_min one_pos hg
-  obtain ⟨D, hR, -, -⟩ := exists_gradientLikeStrip hf le_rfl hf.lt le_rfl hf.regular crit hcrit hR₀
+  obtain ⟨D, hR, -, -⟩ := exists_gradientLikeStrip hf le_rfl le_rfl hf.regular crit hcrit hR₀
   have hsmall : ∀ p hp, ∀ y ∈ D.smallBall p hp, |f y - f p| < g := by
     intro p hp y hy
     have h1 := GradientLikeStrip.abs_f_sub_lt_of_mem_smallBall hp hy

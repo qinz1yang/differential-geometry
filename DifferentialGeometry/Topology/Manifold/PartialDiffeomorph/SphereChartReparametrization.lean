@@ -1,5 +1,22 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CylinderBoundary
-import DifferentialGeometry.Topology.Diffeomorph.SphereExtension
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.SphereExtension
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CylinderBoundary
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+public section
 
 noncomputable section
 
@@ -46,7 +63,7 @@ theorem exists_sphere_chart_reparametrization_of_cylinder_boundary
   obtain ⟨η, hη, _hηinv⟩ :=
     exists_sphere_diffeomorph_of_sphere_chart_and_cylinder_boundary
       (b.trans F) T hA hT hboundary'
-  obtain ⟨D, hnorm, hD⟩ := exists_norm_preserving_diffeomorph_extension_sphere η
+  obtain ⟨D, hnorm, hD⟩ := DifferentialGeometry.Topology.Diffeomorph.exists_norm_preserving_diffeomorph_extension_sphere η
   let b' := D.toPartialDiffeomorph.trans b
   have hDinvnorm (x : E3) : ‖D.symm x‖ = ‖x‖ := by
     rw [← hnorm (D.symm x), D.apply_symm_apply]

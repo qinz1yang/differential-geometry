@@ -3,13 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
-import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+
+public section
 
 open Set Topology
 
@@ -106,7 +104,7 @@ theorem SingularTwoCell.exists_cutOutPiece_of_closure_subset [T2Space M] (D : Si
     obtain ⟨σ', ⟨hσ'T, q, hqσ', hqK₀⟩, hτσ', hτne⟩ := hτ
     have hcτ : τ.centroid ℝ id ∈ convexHull ℝ (σ' : Set _) :=
       convexHull_mono (Finset.coe_subset.mpr hτσ')
-        (openSimplex_subset_convexHull τ (centroid_mem_openSimplex hτne))
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ (centroid_mem_openSimplex hτne))
     have hd₁ : dist x (τ.centroid ℝ id) < δ / 2 :=
       (Metric.dist_le_diam_of_mem (σ.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).isBounded (huσ hxu)
         hτσ).trans_lt (hTdiam σ hσ)
@@ -143,7 +141,7 @@ theorem SingularTwoCell.exists_cutOutPiece_of_closure_subset [T2Space M] (D : Si
         exact hxF
       have hu₀B : u₀ ∈ (secondDerived B).faces :=
         mem_faces_of_mem_openSimplex_of_mem_space (secondDerived_faces_subset hBT) hu₀ hxu₀ hxB
-      refine mem_iUnion₂.mpr ⟨u₀, ⟨hu₀R, ?_⟩, openSimplex_subset_convexHull u₀ hxu₀⟩
+      refine mem_iUnion₂.mpr ⟨u₀, ⟨hu₀R, ?_⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u₀ hxu₀⟩
       rw [hBsp, ← (secondDerived_isSubdivision B).space_eq]
       exact (secondDerived B).convexHull_subset_space hu₀B
   refine ⟨Rc, Lc, Ac, Ω, Nb, derivedNeighborhood_faces_finite T L,

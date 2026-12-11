@@ -1,13 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
-import DifferentialGeometry.Geometry.Exponential.Flat.LatticePointGroup
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
 
-/-!
-The actual spanning translation module of a bounded-orbit discrete affine group is an integer
-lattice with a constructed full real basis. Its rotational image is contained in the existing
-finite lattice point group, so the actual quotient by translations is finite.
--/
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+public import DifferentialGeometry.Geometry.Exponential.Flat.LatticePointGroup
+
+public section
 
 set_option autoImplicit false
 
@@ -15,7 +13,7 @@ noncomputable section
 
 open Set Module Submodule
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -79,4 +77,4 @@ theorem finite_affineTranslation_quotient (G : Subgroup (V ≃ᵃⁱ[ℝ] V))
   change Finite (G ⧸ φ.ker)
   exact Finite.of_equiv φ.range (QuotientGroup.quotientKerEquivRange φ).symm.toEquiv
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

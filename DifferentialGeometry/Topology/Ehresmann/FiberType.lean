@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
+
+public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology
@@ -65,7 +69,7 @@ private def fiberDiffeomorphOfTrivialization (y : N)
   · apply (contMDiff_regularFiber_iff f z.1 hf (fun x _ ↦ hreg x) _).mpr
     exact contMDiff_subtype_val.comp (Θ.contMDiff.comp (contMDiff_id.prodMk contMDiff_const))
 
-theorem eventually_nonempty_diffeomorph_regularFiber
+private theorem eventually_nonempty_diffeomorph_regularFiber
     [T2Space M] [SigmaCompactSpace M] [T2Space N]
     (hproper : IsProperMap f) (y : N) :
     let _ (w : N) := regularFiberChartedSpace f w hf (fun x _ ↦ hreg x)
@@ -78,7 +82,7 @@ theorem eventually_nonempty_diffeomorph_regularFiber
   filter_upwards [Q.isOpen.mem_nhds hy] with z hz
   exact ⟨fiberDiffeomorphOfTrivialization f hf hreg y Q ⟨z, hz⟩ Θ hover⟩
 
-theorem nonempty_diffeomorph_regularFiber_of_mem_connectedComponent
+private theorem nonempty_diffeomorph_regularFiber_of_mem_connectedComponent
     [T2Space M] [SigmaCompactSpace M] [T2Space N]
     (hproper : IsProperMap f) (y z : N) (hz : z ∈ connectedComponent y) :
     let _ (w : N) := regularFiberChartedSpace f w hf (fun x _ ↦ hreg x)
@@ -105,5 +109,30 @@ theorem nonempty_diffeomorph_regularFiber_of_mem_connectedComponent
     exact ha ⟨hya.some.trans hb.some.symm⟩
   exact (IsClopen.connectedComponent_subset ⟨hclosed, hopen⟩
     (show R y y from ⟨Diffeomorph.refl 𝓘(ℝ, K) _ ∞⟩)) hz
+
+theorem nonempty_diffeomorph_regularFiber_of_proper_submersion
+    [T2Space M] [SigmaCompactSpace M] [T2Space N]
+    (hproper : IsProperMap f) (y z : N) (hz : z ∈ connectedComponent y) :
+    let _ (w : N) := regularFiberChartedSpace f w hf (fun x _ ↦ hreg x)
+    Nonempty
+      ({x : M // f x = y} ≃ₘ⟮𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ),
+        𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ)⟯ {x : M // f x = z}) ∧
+    IsCompact (f ⁻¹' {y}) ∧
+    ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I ∞
+      (Subtype.val : {x : M // f x = y} → M) ∧
+    Topology.IsEmbedding (Subtype.val : {x : M // f x = y} → M) ∧
+    (∀ x, Function.Injective
+      (mfderiv 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I
+        (Subtype.val : {x : M // f x = y} → M) x)) ∧
+    Set.range (Subtype.val : {x : M // f x = y} → M) = f ⁻¹' {y} := by
+  let _ (w : N) := regularFiberChartedSpace f w hf (fun x _ ↦ hreg x)
+  refine ⟨nonempty_diffeomorph_regularFiber_of_mem_connectedComponent
+      f hf hreg hproper y z hz,
+    isCompact_fiber_of_isProperMap f hproper y,
+    contMDiff_regularFiberInclusion f y hf (fun x _ ↦ hreg x),
+    Topology.IsEmbedding.subtypeVal,
+    mfderiv_regularFiberInclusion_injective f y hf (fun x _ ↦ hreg x), ?_⟩
+  ext x
+  simp
 
 end DifferentialGeometry.Topology.Ehresmann

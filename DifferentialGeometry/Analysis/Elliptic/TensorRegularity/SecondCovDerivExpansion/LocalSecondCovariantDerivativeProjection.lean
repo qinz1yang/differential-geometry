@@ -1,21 +1,26 @@
-import DifferentialGeometry.Geometry.Connection.CovApplyCovRSChartBasisExtension
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovDerivExpansion.SmoothExtensionComponent
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentSecondFormula
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.SmoothExtensionExpansion
+public import DifferentialGeometry.Geometry.Connection.CovApplyCovRSChartBasisExtension
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
+
+public section
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovDerivExpansion
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -23,31 +28,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Chart
-
-private def packageAsCc
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
-                fun b : M => TensorRSSpace r s I b⟯) :
-    SmoothCcTensor g r s where
-  toSection := S
-  hasCompactSupport := HasCompactSupport.of_compactSpace _
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma packageAsCc_toSection
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
-                fun b : M => TensorRSSpace r s I b⟯) :
-    (packageAsCc (I := I) (M := M) g r s S).toSection = S := rfl
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem exists_chartProjection_secondCovDeriv_eq_covDerivComponentEuclid
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
@@ -59,17 +44,17 @@ theorem exists_chartProjection_secondCovDeriv_eq_covDerivComponentEuclid
                        fun b : M => TensorRSSpace r s I b⟯,
     ∃ U : Set M, IsOpen U ∧ b₀ ∈ U ∧ U ⊆ chartLeviCivitaGoodSet (I := I) α ∧
       ∀ b ∈ U,
-        tensorChartComponentProjection (E := E) r s Idx Jdx
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx
             ((trivializationAt (TensorRSModel r s ℝ E)
                 (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-              ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g)).toFun
-                (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g))
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection) b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))) =
-        covDerivComponentEuclid (I := I) (M := M) g r s α
-          (packageAsCc (I := I) (M := M) g r s S_k_ext) l Idx Jdx
+              ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+                  (leviCivitaConnection (I := I) g)).toFun
+                (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+                  (leviCivitaConnection (I := I) g))
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) T₀.toSection) b
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b))) =
+        CovDeriv.covDerivComponentEuclid (I := I) (M := M) g r s α
+          (CovDeriv.packageAsCcExp (I := I) (M := M) g r s S_k_ext) l Idx Jdx
           ((toEuclidean (E := E)) ((extChartAt I α) b)) := by
   classical
   let _h_top : TopologicalSpace
@@ -87,26 +72,26 @@ theorem exists_chartProjection_secondCovDeriv_eq_covDerivComponentEuclid
   have hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α := hU_sub_good hb_U
   have hb_source : b ∈ (extChartAt I α).source :=
     chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb_good
-  set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
-    (LeviCivita (I := I) g) with hcov_def
+  set cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+    (leviCivitaConnection (I := I) g) with hcov_def
   set σ : Π y : M, TensorRSSpace r s I y :=
-    covApply cov (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection with hσ_def
+    covApply cov (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) T₀.toSection with hσ_def
   set σ' : Π y : M, TensorRSSpace r s I y :=
     fun y : M => (S_k_ext : Π y' : M, TensorRSSpace r s I y') y with hσ'_def
   set S_k_packed : SmoothCcTensor g r s :=
-    packageAsCc (I := I) (M := M) g r s S_k_ext with hS_k_packed_def
+    CovDeriv.packageAsCcExp (I := I) (M := M) g r s S_k_ext with hS_k_packed_def
   have hσ'_eq_packed :
       σ' = (fun y : M => S_k_packed.toSection y) := by
     funext y
-    simp [hσ'_def, hS_k_packed_def, packageAsCc_toSection]
+    simp [hσ'_def, hS_k_packed_def, CovDeriv.packageAsCcExp_toSection]
   have hagree_σ_σ' : ∀ᶠ y in 𝓝 b, σ y = σ' y := by
     have hU_nhds : U ∈ 𝓝 b := hU_open.mem_nhds hb_U
     refine Filter.eventually_of_mem hU_nhds (fun y hy_U => ?_)
     have hSk_y :
         (S_k_ext : Π y' : M, TensorRSSpace r s I y') y =
-          covApply cov (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection y :=
+          covApply cov (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) T₀.toSection y :=
       hU_eq y hy_U
-    change covApply cov (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection y =
+    change covApply cov (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) T₀.toSection y =
         (S_k_ext : Π y' : M, TensorRSSpace r s I y') y
     exact hSk_y.symm
   have hσ'_total_smooth :
@@ -141,37 +126,37 @@ theorem exists_chartProjection_secondCovDeriv_eq_covDerivComponentEuclid
       (I := I) (M := M) g r s
       (σ := σ) (σ' := σ') (x := b) hagree_σ_σ' hσ_total_mdiff hσ'_total_mdiff
   have hcov_local_at_v :
-      cov.toFun σ b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) =
-      cov.toFun σ' b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) := by
+      cov.toFun σ b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b) =
+      cov.toFun σ' b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b) := by
     rw [hcov_local]
   have hcov_σ'_eq_packed :
-      cov.toFun σ' b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) =
+      cov.toFun σ' b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b) =
       cov.toFun (fun y : M => S_k_packed.toSection y) b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b) := by
     rw [hσ'_eq_packed]
   have hcov_tensor :
       cov.toFun (fun y : M => S_k_packed.toSection y) b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b) =
       tensorCovDerivAt (I := I) (M := M) g r s S_k_packed b
         (tangentSpaceModelContinuousLinearEquiv (I := I) b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)) := by
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b)) := by
     rw [hcov_def, tensorCovDerivAt_def]
     simp only [ContinuousLinearEquiv.symm_apply_apply]
   have hcov_chart :
       tensorCovDerivAt (I := I) (M := M) g r s S_k_packed b
         (tangentSpaceModelContinuousLinearEquiv (I := I) b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b)) =
       chartTensorRSCovariantDerivative (I := I) r s g α S_k_packed.toSection
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l) b :=
-    tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l) b :=
+    CovDeriv.tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
       (I := I) (M := M) g r s S_k_packed α l (b := b) hb_good
   have hinner :
-      cov.toFun σ b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b) =
+      cov.toFun σ b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l b) =
       chartTensorRSCovariantDerivative (I := I) r s g α S_k_packed.toSection
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l) b := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l) b := by
     rw [hcov_local_at_v, hcov_σ'_eq_packed, hcov_tensor, hcov_chart]
   rw [hinner]
-  rw [covDerivComponentEuclid_def]
+  rw [CovDeriv.covDerivComponentEuclid_def]
   have hsymm_te :
       (toEuclidean (E := E)).symm
         ((toEuclidean (E := E)) ((extChartAt I α) b)) =
@@ -181,9 +166,9 @@ theorem exists_chartProjection_secondCovDeriv_eq_covDerivComponentEuclid
     (extChartAt I α).left_inv hb_source
   rw [hsymm_te, hleft_inv]
 
-end TensorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovDerivExpansion
 
 end

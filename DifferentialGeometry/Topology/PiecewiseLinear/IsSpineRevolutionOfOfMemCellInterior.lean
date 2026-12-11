@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration
+
+@[expose] public section
 
 open Set Topology Metric
 
@@ -52,7 +56,7 @@ private theorem continuous_rotatePoint :
   · simp only [Fin.reduceFinMk, Fin.isValue, Fin.reduceEq, ↓reduceIte]
     fun_prop
 
-private theorem circle_coord_sq_eq_one (c : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :
+theorem circle_coord_sq_sum_eq_one (c : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :
     (c : EuclideanSpace ℝ (Fin 2)) 0 ^ 2 + (c : EuclideanSpace ℝ (Fin 2)) 1 ^ 2 = 1 := by
   have hc : ‖(c : EuclideanSpace ℝ (Fin 2))‖ = 1 := by
     simpa only [mem_sphere, dist_zero_right] using c.property
@@ -67,7 +71,7 @@ private theorem rotatePoint_sq (q : EuclideanSpace ℝ (Fin 3))
     (c : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :
     rotatePoint q c 0 ^ 2 + rotatePoint q c 2 ^ 2 = q 0 ^ 2 := by
   rw [rotatePoint_apply_zero, rotatePoint_apply_two]
-  have hc := circle_coord_sq_eq_one c
+  have hc := circle_coord_sq_sum_eq_one c
   calc
     (q 0 * (c : EuclideanSpace ℝ (Fin 2)) 0) ^ 2 +
         (q 0 * (c : EuclideanSpace ℝ (Fin 2)) 1) ^ 2 =
@@ -129,9 +133,16 @@ private theorem rotationMap_injective {D : Set (EuclideanSpace ℝ (Fin 3))}
       _ = (q' : EuclideanSpace ℝ (Fin 3)) 0 ^ 2 := rotatePoint_sq q' c'
   have hq0pos : 0 < (q : EuclideanSpace ℝ (Fin 3)) 0 := (hhalf q q.property).2
   have hq'0pos : 0 < (q' : EuclideanSpace ℝ (Fin 3)) 0 := (hhalf q' q'.property).2
+  have hfac : ((q : EuclideanSpace ℝ (Fin 3)) 0 - (q' : EuclideanSpace ℝ (Fin 3)) 0) *
+      ((q : EuclideanSpace ℝ (Fin 3)) 0 + (q' : EuclideanSpace ℝ (Fin 3)) 0) = 0 := by
+    nlinarith only [hq0sq]
+  have hqsum : 0 < (q : EuclideanSpace ℝ (Fin 3)) 0 + (q' : EuclideanSpace ℝ (Fin 3)) 0 := by
+    linarith only [hq0pos, hq'0pos]
   have hqzero' : (q : EuclideanSpace ℝ (Fin 3)) 0 =
       (q' : EuclideanSpace ℝ (Fin 3)) 0 := by
-    nlinarith [hq0sq]
+    rcases mul_eq_zero.mp hfac with h | h
+    · linarith only [h]
+    · linarith only [h, hqsum]
   have hq : q = q' := by
     apply Subtype.ext
     apply PiLp.ext

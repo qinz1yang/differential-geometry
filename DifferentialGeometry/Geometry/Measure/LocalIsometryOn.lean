@@ -1,9 +1,15 @@
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
+module
+
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 namespace DifferentialGeometry.Geometry.Measure
 
@@ -18,7 +24,7 @@ variable {E F H H' M N : Type*}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace N := borel N
+local instance LocalIsometryOn.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 private local instance (U : TopologicalSpace.Opens M) : MeasurableSpace U := borel U
 private local instance (U : TopologicalSpace.Opens M) : BorelSpace U := ⟨rfl⟩
@@ -32,7 +38,7 @@ theorem riemannianVolumeMeasure_image_eq_of_injOn_local_isometry
     {S : Set M} (hS : MeasurableSet S) (hSU : S ⊆ U) :
     riemannianVolumeMeasure I M g S = riemannianVolumeMeasure J N h (f '' S) := by
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let fU : U → N := fun x => f x
   have hfU : IsLocalDiffeomorph I J ∞ fU := isLocalDiffeomorph_restrict_open U hf
   have hinjU : Function.Injective fU := fun x y hxy =>

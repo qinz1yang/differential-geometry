@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
-import Mathlib.Topology.Covering.Basic
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,16 +12,13 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal
+open scoped EuclideanSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 
 universe u
-
-private local instance :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
 
 structure RoundCovering (Z : Type u) [TopologicalSpace Z] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Z]
     [IsManifold (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) ∞ Z] (k : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) Z) where
@@ -85,13 +86,17 @@ noncomputable def standardRoundCovering : RoundCovering ((Metric.sphere (0 : Euc
       (Homeomorph.isLocalHomeomorph (Homeomorph.refl ((Metric.sphere (0 : EuclideanSpace ℝ (Fin (3 + 1))) 1))))
   isRound := by
     intro x
-    refine ⟨PartialDiffeomorph.refl (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) ((Metric.sphere (0 : EuclideanSpace ℝ (Fin (3 + 1))) 1)), Set.mem_univ x, ?_⟩
+    refine ⟨DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) ((Metric.sphere (0 : EuclideanSpace ℝ (Fin (3 + 1))) 1)), Set.mem_univ x, ?_⟩
     intro y _ V W
-    simp only [PartialDiffeomorph.refl, PartialEquiv.refl_coe, mfderiv_id]
+    simp only [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl, PartialEquiv.refl_coe, mfderiv_id]
     rfl
 
 theorem standardRoundCovering_degree : standardRoundCovering.degree = 1 := by
-  rw [RoundCovering.degree]
-  simp [standardRoundCovering]
+  rw [RoundCovering.degree, Set.ncard_eq_one]
+  refine ⟨sphereThreeBasePoint, ?_⟩
+  apply Set.eq_singleton_iff_unique_mem.mpr
+  refine ⟨rfl, ?_⟩
+  intro y hy
+  exact hy
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Metric

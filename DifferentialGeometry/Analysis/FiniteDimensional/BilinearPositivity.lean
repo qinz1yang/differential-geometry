@@ -1,7 +1,12 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Analysis.Normed.Operator.NormedSpace
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,54 +14,83 @@ open Set Metric NormedSpace
 namespace DifferentialGeometry.Analysis
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem isCoercive_of_pos_diagonal (B : E →L[ℝ] E →L[ℝ] ℝ)
-    (hB : ∀ v : E, v ≠ 0 → 0 < B v v) : IsCoercive B := by
+theorem exists_pos_forall_norm_sq_le_quadratic
+    [NeZero (Module.finrank ℝ E)]
+    (B : E →L[ℝ] E →L[ℝ] ℝ)
+    (hpos : ∀ x, x ≠ 0 → 0 < B x x) :
+    ∃ c : ℝ, 0 < c ∧ (∀ x, c * ‖x‖ ^ 2 ≤ B x x) ∧
+      ∀ d : ℝ, (∀ x, d * ‖x‖ ^ 2 ≤ B x x) → d ≤ c := by
   classical
-  cases subsingleton_or_nontrivial E with
-  | inl h =>
-      let := h
-      refine ⟨1, zero_lt_one, fun v => ?_⟩
-      have hv : v = 0 := Subsingleton.elim _ _
-      simp only [hv, norm_zero, mul_zero, map_zero, le_refl]
-  | inr h =>
-      let := h
-      have hcont : Continuous (fun v : E => B v v) := B.continuous.clm_apply continuous_id
-      obtain ⟨w, hw, hmin⟩ := (isCompact_sphere (0 : E) 1).exists_isMinOn
-        (NormedSpace.sphere_nonempty.mpr zero_le_one) hcont.continuousOn
-      have hw1 : ‖w‖ = 1 := mem_sphere_zero_iff_norm.mp hw
-      have hw0 : w ≠ 0 := norm_ne_zero_iff.mp (by rw [hw1]; exact one_ne_zero)
-      refine ⟨B w w, hB w hw0, fun v => ?_⟩
-      by_cases hv : v = 0
-      · simp only [hv, norm_zero, mul_zero, map_zero, le_refl]
-      have hnorm : ‖normalize v‖ = 1 := norm_normalize hv
-      have hbound : B w w ≤ B (normalize v) (normalize v) :=
-        hmin (mem_sphere_zero_iff_norm.mpr hnorm)
-      have hscale : B v v = ‖v‖ ^ 2 * B (normalize v) (normalize v) := by
-        calc
-          _ = B (‖v‖ • normalize v) (‖v‖ • normalize v) := by
-            rw [norm_smul_normalize]
-          _ = _ := by
-            simp only [map_smul, smul_apply, smul_eq_mul]
-            ring
+  let : Nontrivial E :=
+    Module.nontrivial_of_finrank_pos (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
+  set Q : E → ℝ := fun x => B x x with hQ
+  have hQcont : Continuous Q := B.continuous.clm_apply continuous_id
+  have hsphere : IsCompact (Metric.sphere (0 : E) 1) := isCompact_sphere 0 1
+  have hsphere_ne : (Metric.sphere (0 : E) 1).Nonempty :=
+    NormedSpace.sphere_nonempty.mpr zero_le_one
+  have hQpos : ∀ x ∈ Metric.sphere (0 : E) 1, (0 : ℝ) < Q x := by
+    intro x hx
+    have hxne : x ≠ 0 := by
+      intro h
+      rw [h] at hx
+      simp only [mem_sphere_zero_iff_norm, norm_zero] at hx
+      exact zero_ne_one hx
+    exact hpos x hxne
+  obtain ⟨u₀, hu₀_sphere, hu₀_min⟩ :=
+    hsphere.exists_isMinOn hsphere_ne hQcont.continuousOn
+  set c : ℝ := Q u₀ with hc_def
+  have hc_pos : 0 < c := by
+    rw [hc_def]
+    exact hQpos u₀ hu₀_sphere
+  refine ⟨c, hc_pos, ?_, ?_⟩
+  · intro x
+    rcases eq_or_ne x 0 with hx0 | hx0
+    · subst x
+      rw [ContinuousLinearMap.map_zero₂, norm_zero]
+      simp
+    · have hnx_pos : 0 < ‖x‖ := norm_pos_iff.mpr hx0
+      set u : E := ‖x‖⁻¹ • x with hu_def
+      have hu_sphere : u ∈ Metric.sphere (0 : E) 1 := by
+        rw [mem_sphere_zero_iff_norm, hu_def, norm_smul]
+        simp only [norm_inv, Real.norm_eq_abs, abs_of_pos hnx_pos]
+        exact inv_mul_cancel₀ (ne_of_gt hnx_pos)
+      have hcuQ : Q u₀ ≤ Q u := hu₀_min hu_sphere
+      have hcu : c ≤ B u u := by
+        simpa only [hc_def, hQ] using hcuQ
+      have hx_eq : x = ‖x‖ • u := by
+        rw [hu_def, smul_smul, mul_inv_cancel₀ (ne_of_gt hnx_pos), one_smul]
+      have hQscale : B x x = ‖x‖ ^ 2 * B u u := by
+        nth_rewrite 1 [hx_eq]
+        nth_rewrite 2 [hx_eq]
+        rw [ContinuousLinearMap.map_smul₂, ContinuousLinearMap.map_smul,
+          smul_eq_mul, smul_eq_mul]
+        ring
+      rw [hQscale]
       calc
-        B w w * ‖v‖ * ‖v‖ = ‖v‖ ^ 2 * B w w := by ring
-        _ ≤ ‖v‖ ^ 2 * B (normalize v) (normalize v) :=
-          mul_le_mul_of_nonneg_left hbound (sq_nonneg _)
-        _ = B v v := hscale.symm
+        c * ‖x‖ ^ 2 = ‖x‖ ^ 2 * c := by ring
+        _ ≤ ‖x‖ ^ 2 * B u u := mul_le_mul_of_nonneg_left hcu (sq_nonneg _)
+  · intro d hd
+    have hu₀_norm : ‖u₀‖ = 1 := by
+      simpa only [mem_sphere_zero_iff_norm] using hu₀_sphere
+    have hdu₀ : d ≤ B u₀ u₀ := by
+      have hdu := hd u₀
+      rw [hu₀_norm, one_pow, mul_one] at hdu
+      exact hdu
+    simpa only [hc_def, hQ] using hdu₀
 
 theorem exists_pos_radius_pos_diagonal (B : E →L[ℝ] E →L[ℝ] ℝ)
     (hB : ∀ v : E, v ≠ 0 → 0 < B v v) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ A : E →L[ℝ] E →L[ℝ] ℝ, ‖A - B‖ < δ →
       ∀ v : E, v ≠ 0 → 0 < A v v := by
-  obtain ⟨c, hc, hcoerc⟩ := isCoercive_of_pos_diagonal B hB
+  obtain ⟨c, hc, hcoerc⟩ := ContinuousLinearMap.isCoercive_of_posDef B hB
   refine ⟨c, hc, fun A hA v hv => ?_⟩
   have herr : |A v v - B v v| ≤ ‖A - B‖ * ‖v‖ * ‖v‖ := by
     simpa only [sub_apply, Real.norm_eq_abs] using
       (A - B).le_opNorm₂ v v
-  have hstrict : ‖A - B‖ * ‖v‖ * ‖v‖ < c * ‖v‖ * ‖v‖ :=
+  have : ‖A - B‖ * ‖v‖ * ‖v‖ < c * ‖v‖ * ‖v‖ :=
     mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right hA (norm_pos_iff.mpr hv))
       (norm_pos_iff.mpr hv)
-  have habs := (abs_le.mp herr).1
+  have := (abs_le.mp herr).1
   linarith [hcoerc v]
 
 theorem isOpen_pos_diagonal :

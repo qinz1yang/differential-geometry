@@ -1,25 +1,57 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application.Defs
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+public section
+
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
-    DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Sobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -28,80 +60,78 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 theorem app_hs_uniform
     (g : SmoothRiemannianMetric I M) (b c : ℕ) {α : Type*}
     (Φ : α → SmoothCcTensor g b c) (K : Set α) (B : ℕ → ℝ)
     (hB_nn : ∀ i, 0 ≤ B i)
     (hB : ∀ i t, t ∈ K → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
-        ((iteratedCovGrad (I := I) g b c i (Φ t)).toSection x) ≤ B i) :
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g b c i (Φ t)).toSection x) ≤ B i) :
     ∀ n : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ t, t ∈ K → ∀ W : SmoothCcTensor g 0 b,
-        ‖ccTensorToHs (I := I) (M := M) g c (n : ℝ)
-            (operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖ ≤
-          C * ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (n : ℝ)
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖ ≤
+          C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
   classical
   obtain ⟨D, hD_nn, hD⟩ :=
-    app_jet_of_bdd (I := I) (M := M) g b c Φ K B hB_nn hB
+    DifferentialGeometry.Analysis.Sobolev.exists_forall_iteratedCovGrad_operatorFieldApply_le_of_fiberNormSq_bounds (I := I) (M := M) g b c Φ K B hB_nn hB
   intro n
-  obtain ⟨Cout, hCout_nn, hCout⟩ := hs_le_jet (I := I) (M := M) g c n
-  obtain ⟨Cin, hCin_nn, hCin⟩ := hsJet_le (I := I) (M := M) g b n
+  obtain ⟨Cout, hCout_nn, hCout⟩ := TensorHilbert.CovariantJet.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c n
+  obtain ⟨Cin, hCin_nn, hCin⟩ := TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g b n
   let Dsum : ℝ := ∑ j ∈ Finset.range (n + 1), D j
   have hDsum_nn : 0 ≤ Dsum := by
     exact Finset.sum_nonneg fun j _ ↦ hD_nn j
   refine ⟨Cout * Dsum * Cin, by positivity, ?_⟩
   intro t ht W
   let Jin : ℝ := ∑ j ∈ Finset.range (n + 1),
-    ‖iteratedCovGrad (I := I) g 0 b j W‖
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 b j W‖
   have hterm (j : ℕ) (hj : j ∈ Finset.range (n + 1)) :
-      ‖iteratedCovGrad (I := I) g 0 c j
-          (operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖ ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 c j
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖ ≤
         D j * Jin := by
     have hjn : j + 1 ≤ n + 1 :=
       Nat.succ_le_succ (Nat.le_of_lt_succ (Finset.mem_range.mp hj))
     have hsmall :
         (∑ l ∈ Finset.range (j + 1),
-            ‖iteratedCovGrad (I := I) g 0 b l W‖) ≤ Jin := by
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 b l W‖) ≤ Jin := by
       change
         (∑ l ∈ Finset.range (j + 1),
-            ‖iteratedCovGrad (I := I) g 0 b l W‖) ≤
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 b l W‖) ≤
           ∑ l ∈ Finset.range (n + 1),
-            ‖iteratedCovGrad (I := I) g 0 b l W‖
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 b l W‖
       exact Finset.sum_le_sum_of_subset_of_nonneg
         (Finset.range_mono hjn) (fun l _ _ ↦ norm_nonneg _)
     exact (hD t ht W j).trans
       (mul_le_mul_of_nonneg_left hsmall (hD_nn j))
   have hsum :
       (∑ j ∈ Finset.range (n + 1),
-          ‖iteratedCovGrad (I := I) g 0 c j
-            (operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖) ≤
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 c j
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖) ≤
         Dsum * Jin := by
     calc
       (∑ j ∈ Finset.range (n + 1),
-          ‖iteratedCovGrad (I := I) g 0 c j
-            (operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖) ≤
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 c j
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖) ≤
           ∑ j ∈ Finset.range (n + 1), D j * Jin := by
             exact Finset.sum_le_sum fun j hj ↦ hterm j hj
       _ = Dsum * Jin := by simp only [Dsum, Finset.sum_mul]
-  have hJin : Jin ≤ Cin * ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
+  have hJin : Jin ≤ Cin * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
     simpa only [Jin] using hCin W
   calc
-    ‖ccTensorToHs (I := I) (M := M) g c (n : ℝ)
-        (operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖ ≤
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (n : ℝ)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖ ≤
         Cout * (∑ j ∈ Finset.range (n + 1),
-          ‖iteratedCovGrad (I := I) g 0 c j
-            (operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖) :=
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 c j
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖) :=
       hCout _
     _ ≤ Cout * (Dsum * Jin) :=
       mul_le_mul_of_nonneg_left hsum hCout_nn
     _ ≤ Cout *
-        (Dsum * (Cin * ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖)) :=
+        (Dsum * (Cin * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖)) :=
       mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_left hJin hDsum_nn) hCout_nn
     _ = (Cout * Dsum * Cin) *
-        ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by ring
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by ring
 
 theorem app_hs_const
     (g : SmoothRiemannianMetric I M) (b c n : ℕ) :
@@ -109,15 +139,15 @@ theorem app_hs_const
       (∀ i, i ≤ n → 0 ≤ B i) →
       (∀ i, i ≤ n → ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
-          ((iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ B i) →
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ B i) →
       ∀ W : SmoothCcTensor g 0 b,
-        ‖ccTensorToHs (I := I) (M := M) g c (n : ℝ)
-            (operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (n : ℝ)
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
           C * Real.sqrt (∑ i ∈ Finset.range (n + 1), B i) *
-            ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
+            ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
   classical
-  obtain ⟨Cout, hCout_nn, hCout⟩ := hs_le_jet (I := I) (M := M) g c n
-  obtain ⟨Cin, hCin_nn, hCin⟩ := hsJet_le (I := I) (M := M) g b n
+  obtain ⟨Cout, hCout_nn, hCout⟩ := TensorHilbert.CovariantJet.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c n
+  obtain ⟨Cin, hCin_nn, hCin⟩ := TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g b n
   let Gsum : ℝ := ∑ j ∈ Finset.range (n + 1),
     Real.sqrt (diagonalGridGrowthFactor (E := E) j)
   have hGsum_nn : 0 ≤ Gsum := by
@@ -129,12 +159,12 @@ theorem app_hs_const
     exact Finset.sum_nonneg fun i hi =>
       hB_nn i (Nat.le_of_lt_succ (Finset.mem_range.mp hi))
   let Jin : ℝ := ∑ l ∈ Finset.range (n + 1),
-    ‖iteratedCovGrad (I := I) g 0 b l W‖
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 b l W‖
   have hJin_nn : 0 ≤ Jin := by
     exact Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hterm (j : ℕ) (hj : j ∈ Finset.range (n + 1)) :
-      ‖iteratedCovGrad (I := I) g 0 c j
-          (operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 c j
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
         Real.sqrt (diagonalGridGrowthFactor (E := E) j) * Real.sqrt Bsum * Jin := by
     have hjn : j ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hj)
     have hsq := app_jet_sq_le (I := I) (M := M) g b c j Φ W B
@@ -148,10 +178,10 @@ theorem app_hs_const
           (Nat.le_of_lt_succ (Finset.mem_range.mp hi)))
     have hinner : ∀ i ∈ Finset.range (j + 1),
         (∑ l ∈ Finset.range (j + 1 - i),
-            ‖iteratedCovGrad (I := I) g 0 b l W‖ ^ 2) ≤ Jin ^ 2 := by
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 b l W‖ ^ 2) ≤ Jin ^ 2 := by
       intro i hi
       let Jsmall : ℝ := ∑ l ∈ Finset.range (j + 1 - i),
-        ‖iteratedCovGrad (I := I) g 0 b l W‖
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 b l W‖
       have hJsmall_nn : 0 ≤ Jsmall := by
         exact Finset.sum_nonneg fun _ _ => norm_nonneg _
       have hsubset : Finset.range (j + 1 - i) ⊆ Finset.range (n + 1) :=
@@ -162,15 +192,15 @@ theorem app_hs_const
           (fun l _ _ => norm_nonneg _)
       have hsquares :
           (∑ l ∈ Finset.range (j + 1 - i),
-              ‖iteratedCovGrad (I := I) g 0 b l W‖ ^ 2) ≤ Jsmall ^ 2 := by
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 b l W‖ ^ 2) ≤ Jsmall ^ 2 := by
         exact Finset.sum_sq_le_sq_sum_of_nonneg
           (fun l _ => norm_nonneg
-            (iteratedCovGrad (I := I) g 0 b l W))
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 b l W))
       exact hsquares.trans (by nlinarith)
     have hgrid :
         (∑ i ∈ Finset.range (j + 1), B i *
           ∑ l ∈ Finset.range (j + 1 - i),
-            ‖iteratedCovGrad (I := I) g 0 b l W‖ ^ 2) ≤
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 b l W‖ ^ 2) ≤
           Bsum * Jin ^ 2 := by
       calc
         _ ≤ ∑ i ∈ Finset.range (j + 1), B i * Jin ^ 2 := by
@@ -182,16 +212,16 @@ theorem app_hs_const
         _ ≤ Bsum * Jin ^ 2 :=
           mul_le_mul_of_nonneg_right hsmallB (sq_nonneg Jin)
     have hsquare :
-        ‖iteratedCovGrad (I := I) g 0 c j
-            (operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ^ 2 ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 c j
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ^ 2 ≤
           (diagonalGridGrowthFactor (E := E) j * Bsum) * Jin ^ 2 := by
       refine hsq.trans ?_
       simpa only [mul_assoc] using
         (mul_le_mul_of_nonneg_left hgrid
           (operatorFieldApplicationGdiag_nonneg (E := E) j))
     have htarget :
-        ‖iteratedCovGrad (I := I) g 0 c j
-            (operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ^ 2 ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 c j
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ^ 2 ≤
           (Real.sqrt (diagonalGridGrowthFactor (E := E) j * Bsum) * Jin) ^ 2 := by
       calc
         _ ≤ (diagonalGridGrowthFactor (E := E) j * Bsum) * Jin ^ 2 := hsquare
@@ -204,8 +234,8 @@ theorem app_hs_const
     exact hroot
   have hsum :
       (∑ j ∈ Finset.range (n + 1),
-        ‖iteratedCovGrad (I := I) g 0 c j
-          (operatorFieldApply (I := I) (M := M) g b c Φ W)‖) ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 c j
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ W)‖) ≤
         Gsum * (Real.sqrt Bsum * Jin) := by
     calc
       _ ≤ ∑ j ∈ Finset.range (n + 1),
@@ -215,24 +245,24 @@ theorem app_hs_const
         simp only [Gsum, Finset.sum_mul]
         exact Finset.sum_congr rfl (fun j _ => by ring)
   have hJin : Jin ≤ Cin *
-      ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
     simpa only [Jin] using hCin W
   calc
-    ‖ccTensorToHs (I := I) (M := M) g c (n : ℝ)
-        (operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (n : ℝ)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
         Cout * (∑ j ∈ Finset.range (n + 1),
-          ‖iteratedCovGrad (I := I) g 0 c j
-            (operatorFieldApply (I := I) (M := M) g b c Φ W)‖) := hCout _
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 c j
+            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ W)‖) := hCout _
     _ ≤ Cout * (Gsum * (Real.sqrt Bsum * Jin)) :=
       mul_le_mul_of_nonneg_left hsum hCout_nn
     _ ≤ Cout * (Gsum * (Real.sqrt Bsum *
-        (Cin * ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖))) := by
+        (Cin * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖))) := by
       exact mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_left hJin (Real.sqrt_nonneg Bsum)) hGsum_nn)
         hCout_nn
     _ = (Cout * Gsum * Cin) * Real.sqrt Bsum *
-        ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by ring
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by ring
 
 theorem app_hs_small
     (g : SmoothRiemannianMetric I M) (b c n : ℕ)
@@ -240,33 +270,14 @@ theorem app_hs_small
     (hB_nn : ∀ i, i ≤ n → 0 ≤ B i)
     (hB : ∀ i, i ≤ n → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
-        ((iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ B i) :
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ B i) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ W : SmoothCcTensor g 0 b,
-      ‖ccTensorToHs (I := I) (M := M) g c (n : ℝ)
-          (operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
+      ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (n : ℝ)
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
         C * Real.sqrt (∑ i ∈ Finset.range (n + 1), B i) *
-          ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
+          ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
   obtain ⟨C, hC, happ⟩ := app_hs_const (I := I) (M := M) g b c n
   exact ⟨C, hC, happ Φ B hB_nn hB⟩
-
-private noncomputable def operatorFieldApplicationLin
-    (g : SmoothRiemannianMetric I M) (b c : ℕ)
-    (Φ : SmoothCcTensor g b c) :
-    SmoothCcTensor g 0 b →ₗ[ℝ] SmoothCcTensor g 0 c where
-  toFun := operatorFieldApply (I := I) (M := M) g b c Φ
-  map_add' := operatorFieldApplication_add_right (I := I) (M := M) g b c Φ
-  map_smul' := fun m W => by
-    simpa only [RingHom.id_apply] using
-      operatorFieldApplication_smul_right (I := I) (M := M) g b c m Φ W
-
-noncomputable def appHs
-    (g : SmoothRiemannianMetric I M) (b c n : ℕ)
-    (Φ : SmoothCcTensor g b c) :
-    TensorHs (I := I) (M := M) g 0 b (n : ℝ) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 c (n : ℝ) :=
-  ((ccToHsLin (I := I) (M := M) g c (n : ℝ)).comp
-      (operatorFieldApplicationLin g b c Φ)).extendOfNorm
-    (ccToHsLin (I := I) (M := M) g b (n : ℝ))
 
 theorem appHs_uniform
     (g : SmoothRiemannianMetric I M) (b c n : ℕ) :
@@ -274,7 +285,7 @@ theorem appHs_uniform
       (∀ i, i ≤ n → 0 ≤ B i) →
       (∀ i, i ≤ n → ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
-          ((iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ B i) →
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ B i) →
       ‖appHs g b c n Φ‖ ≤
         C * Real.sqrt (∑ i ∈ Finset.range (n + 1), B i) := by
   obtain ⟨C, hC_nn, happ⟩ :=
@@ -289,10 +300,10 @@ theorem appHs_uniform
     (mul_nonneg hC_nn (Real.sqrt_nonneg _))
   intro W
   change
-    ‖ccTensorToHs (I := I) (M := M) g c (n : ℝ)
-        (operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (n : ℝ)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
       (C * Real.sqrt (∑ i ∈ Finset.range (n + 1), B i)) *
-        ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖
+        ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖
   exact happ Φ B hB_nn hB W
 
 theorem appHs_norm
@@ -301,7 +312,7 @@ theorem appHs_norm
     (hB_nn : ∀ i, i ≤ n → 0 ≤ B i)
     (hB : ∀ i, i ≤ n → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
-        ((iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ B i) :
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ B i) :
     ∃ C : ℝ, 0 ≤ C ∧
       ‖appHs g b c n Φ‖ ≤
         C * Real.sqrt (∑ i ∈ Finset.range (n + 1), B i) := by
@@ -312,24 +323,24 @@ theorem appHs_apply_ccTensorToHs
     (g : SmoothRiemannianMetric I M) (b c n : ℕ)
     (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g 0 b) :
     appHs g b c n Φ
-        (ccTensorToHs (I := I) (M := M) g b (n : ℝ) W) =
-      ccTensorToHs (I := I) (M := M) g c (n : ℝ)
-        (operatorFieldApply (I := I) (M := M) g b c Φ W) := by
+        (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g b (n : ℝ) W) =
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g c (n : ℝ)
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g b c Φ W) := by
   classical
   let B : ℕ → ℝ := fun i =>
-    (exists_bound_riemannianFiberNormSq_smoothCcTensor
+    (Calculus.Manifold.exists_bound_riemannianFiberNormSq_smoothCcTensor
       (I := I) (M := M) g b (c + i)
-      (iteratedCovGrad (I := I) g b c i Φ)).choose
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g b c i Φ)).choose
   have hB_nn (i : ℕ) : 0 ≤ B i :=
-    (exists_bound_riemannianFiberNormSq_smoothCcTensor
+    (Calculus.Manifold.exists_bound_riemannianFiberNormSq_smoothCcTensor
       (I := I) (M := M) g b (c + i)
-      (iteratedCovGrad (I := I) g b c i Φ)).choose_spec.1
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g b c i Φ)).choose_spec.1
   have hB (i : ℕ) (x : M) :
       riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
-        ((iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ B i :=
-    (exists_bound_riemannianFiberNormSq_smoothCcTensor
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ B i :=
+    (Calculus.Manifold.exists_bound_riemannianFiberNormSq_smoothCcTensor
       (I := I) (M := M) g b (c + i)
-      (iteratedCovGrad (I := I) g b c i Φ)).choose_spec.2 x
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g b c i Φ)).choose_spec.2 x
   obtain ⟨C, hC_nn, happ⟩ :=
     app_hs_small (I := I) (M := M) g b c n Φ B
       (fun i _ => hB_nn i) (fun i _ => hB i)
@@ -349,7 +360,7 @@ theorem appHs_apply_ccTensorToHs
 theorem appHs_add
     (g : SmoothRiemannianMetric I M) (b c n : ℕ)
     (Φ₁ Φ₂ : SmoothCcTensor g b c)
-    (U : TensorHs (I := I) (M := M) g 0 b (n : ℝ)) :
+    (U : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ)) :
     appHs g b c n (Φ₁ + Φ₂) U =
       appHs g b c n Φ₁ U + appHs g b c n Φ₂ U := by
   let ι := ccToHsLin (I := I) (M := M) g b (n : ℝ)
@@ -361,14 +372,14 @@ theorem appHs_add
     funext W
     simp only [Function.comp_apply, L, R, ι, add_apply,
       ccToHsLin_apply]
-    rw [appHs_apply_ccTensorToHs, appHs_apply_ccTensorToHs, appHs_apply_ccTensorToHs, operatorFieldApplication_add_left,
-      ccTensorToHs_add])
+    rw [appHs_apply_ccTensorToHs, appHs_apply_ccTensorToHs, appHs_apply_ccTensorToHs, DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.operatorFieldApplication_add_left,
+      TensorHilbert.CovariantJet.ccTensorToHs_add])
   exact congrFun hLR U
 
 theorem appHs_smul
     (g : SmoothRiemannianMetric I M) (b c n : ℕ) (a : ℝ)
     (Φ : SmoothCcTensor g b c)
-    (U : TensorHs (I := I) (M := M) g 0 b (n : ℝ)) :
+    (U : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ)) :
     appHs g b c n (a • Φ) U = a • appHs g b c n Φ U := by
   let ι := ccToHsLin (I := I) (M := M) g b (n : ℝ)
   let L := appHs g b c n (a • Φ)
@@ -379,13 +390,13 @@ theorem appHs_smul
     funext W
     simp only [Function.comp_apply, L, R, ι, smul_apply,
       ccToHsLin_apply]
-    rw [appHs_apply_ccTensorToHs, appHs_apply_ccTensorToHs, operatorFieldApplication_smul_left, ccTensorToHs_smul])
+    rw [appHs_apply_ccTensorToHs, appHs_apply_ccTensorToHs, DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral.operatorFieldApplication_smul_left, TensorHilbert.CovariantJet.ccTensorToHs_smul])
   exact congrFun hLR U
 
 theorem appHs_sub
     (g : SmoothRiemannianMetric I M) (b c n : ℕ)
     (Φ₁ Φ₂ : SmoothCcTensor g b c)
-    (U : TensorHs (I := I) (M := M) g 0 b (n : ℝ)) :
+    (U : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 b (n : ℝ)) :
     appHs g b c n (Φ₁ - Φ₂) U =
       appHs g b c n Φ₁ U - appHs g b c n Φ₂ U := by
   rw [sub_eq_add_neg, appHs_add]

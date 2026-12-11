@@ -1,23 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CloudGateApplications
-import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
+module
 
-/-!
-# CFS19: threshold gates, fixed-data support stability and the projection tube
+public import DifferentialGeometry.Geometry.Metric.CloudGateApplications
+public import DifferentialGeometry.Geometry.Metric.UniformCutoff
 
-Blueprint `master207B.tex`, CFS19 (`prop:fibration-cutoff-gate-stability`, lines 3053–3116).
-The first clause (a fixed-data tolerance `κ > 0`: `|f − F| ≤ κρ` keeps `f(M)` in `O` and
-`f(p) ∈ supp_O ψ ⇒ p ∈ A`) is X80's `exists_fixedData_gate_support_tolerance`, stated there for
-functions on the subtype `O`. This module states the row for `ψ, G : H → ℝ` with the RELATIVE
-closed support `closure (support ψ ∩ O) ∩ O`, and proves the second clause: if the original cloud
-over `A` satisfies CFS16 (full marker at every point of `A`, scale comparability at every
-preimage with a positive marker, a selected preimage of every centre) and `κ ≤ 3σ/10`, then
-`f(M) ∩ supp_O ψ ⊆ π⁻¹ N_r(S)` with `S = π F(A)`, `r = σ ρ(sel ·)`
-(`cfsProjectedTube`), and CFS18 supplies the smooth adjustment on an open neighbourhood of `f(M)`.
-
-* `mem_tsupport_comp_val_iff`: the relative closed support is the closed support of the
-  restriction to the subtype `O`.
-* `cfs19_row`: both clauses and the CFS18 neighbourhood.
--/
+public section
 
 set_option autoImplicit false
 
@@ -26,27 +12,20 @@ noncomputable section
 open Set Metric Function
 open scoped ContDiff
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
-/-- The relative closed support `closure (support ψ ∩ O)` at a point of `O` is the closed support of
-`ψ` restricted to the subtype `O`. -/
 theorem mem_tsupport_comp_val_iff {H : Type*} [TopologicalSpace H] {O : Set H} {ψ : H → ℝ}
     {z : H} (hz : z ∈ O) :
-    (⟨z, hz⟩ : O) ∈ tsupport (ψ ∘ Subtype.val) ↔ z ∈ closure (support ψ ∩ O) := by
+    (⟨z, hz⟩ : O) ∈ tsupport (ψ ∘ Subtype.val) ↔ z ∈ closure (_root_.Function.support ψ ∩ O) := by
   rw [tsupport, closure_subtype, support_comp_eq_preimage, Subtype.image_preimage_coe,
     inter_comm]
 
-/-- CFS19 (`prop:fibration-cutoff-gate-stability`): a fixed-data tolerance `κ ≤ 3σ/10` such that
-every `f` with `|f − F| ≤ κρ` maps into `O`, has its relative closed support of `ψ` only over the
-original core `A`, there in the CFS16 half-tube of the original centre, so
-`f(M) ∩ supp_O ψ ⊆ π⁻¹ N_r(S)`; and CFS18 gives the smooth adjustment by any field `k` smooth on
-`O ∩ π⁻¹ N_r(S)` on an open neighbourhood of `f(M)`. -/
-theorem cfs19_row {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
+theorem cutoff_gate_tube {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup Hq] [NormedSpace ℝ Hq]
     (O : Set H) (hO : IsOpen O) (F : M → H) (hFO : ∀ p, F p ∈ O) (hF : Continuous F)
     (ρ : M → ℝ) (hρ : Continuous ρ) (hρpos : ∀ p, 0 < ρ p) (A : Set M) (hA : IsOpen A)
     (G ψ : H → ℝ) (hG : ContinuousOn G O) (hψ : ContDiffOn ℝ ∞ ψ O)
-    (hgate : closure (support ψ ∩ O) ∩ O ⊆ {z | (1 / 2 : ℝ) ≤ G z})
+    (hgate : closure (_root_.Function.support ψ ∩ O) ∩ O ⊆ {z | (1 / 2 : ℝ) ≤ G z})
     (houtside : ∀ p ∉ A, G (F p) = 0)
     (π : H →L[ℝ] Hq) (hπ : ‖π‖ ≤ 1) (marker : I → Hq → ℝ) (R : I → ℝ) (hR : ∀ i, 0 < R i)
     (hsupport : ∀ i p, 0 < marker i (π (F p)) → 3 * R i / 4 ≤ ρ p ∧ ρ p ≤ 5 * R i / 4)
@@ -55,13 +34,13 @@ theorem cfs19_row {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
     [∀ z, Decidable (z ∈ cfsProjectedTube π F A (fun p => σ * ρ (sel p)))] :
     ∃ κ : ℝ, 0 < κ ∧ κ ≤ 3 * σ / 10 ∧ ∀ f : M → H, (∀ p, ‖f p - F p‖ ≤ κ * ρ p) →
       (∀ p, f p ∈ O) ∧
-      (∀ p, f p ∈ closure (support ψ ∩ O) → p ∈ A ∧
+      (∀ p, f p ∈ closure (_root_.Function.support ψ ∩ O) → p ∈ A ∧
         ‖π (f p) - π (F p)‖ ≤ σ * ρ (sel p) / 2 ∧
         ball (π (f p)) (σ * ρ (sel p) / 2) ⊆ ball (π (F p)) (σ * ρ (sel p))) ∧
-      range f ∩ (closure (support ψ ∩ O) ∩ O) ⊆ cfsProjectedTube π F A (fun p => σ * ρ (sel p)) ∧
+      range f ∩ (closure (_root_.Function.support ψ ∩ O) ∩ O) ⊆ cfsProjectedTube π F A (fun p => σ * ρ (sel p)) ∧
       ∀ k : H → H, ContDiffOn ℝ ∞ k (O ∩ cfsProjectedTube π F A (fun p => σ * ρ (sel p))) →
         ∃ V : Set H, IsOpen V ∧ range f ⊆ V ∧ V ⊆ O ∧
-          closure (support ψ ∩ V) ∩ V ⊆ cfsProjectedTube π F A (fun p => σ * ρ (sel p)) ∧
+          closure (_root_.Function.support ψ ∩ V) ∩ V ⊆ cfsProjectedTube π F A (fun p => σ * ρ (sel p)) ∧
           ContDiffOn ℝ ∞ ((cfsProjectedTube π F A (fun p => σ * ρ (sel p))).piecewise
             (fun z => z + ψ z • k z) id) V ∧
           (∀ z ∈ V, z ∉ cfsProjectedTube π F A (fun p => σ * ρ (sel p)) → ψ z = 0) := by
@@ -76,7 +55,7 @@ theorem cfs19_row {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
     (by positivity : (0 : ℝ) < 3 * σ / 10)
   refine ⟨κ, hκ, hκc, fun f hf => ?_⟩
   have hfO : ∀ p, f p ∈ O := fun p => (hprod f hf p).1
-  have hloc : ∀ p, f p ∈ closure (support ψ ∩ O) → p ∈ A ∧
+  have hloc : ∀ p, f p ∈ closure (_root_.Function.support ψ ∩ O) → p ∈ A ∧
       ‖π (f p) - π (F p)‖ ≤ σ * ρ (sel p) / 2 ∧
       ball (π (f p)) (σ * ρ (sel p) / 2) ⊆ ball (π (F p)) (σ * ρ (sel p)) := by
     intro p hp
@@ -86,7 +65,7 @@ theorem cfs19_row {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
     have hbuf := retained_marker_projected_half_buffer π hπ F f ρ marker R hR hsupport p (sel p)
       (hsel p).symm i hi σ κ hσ hκc (hf p)
     exact ⟨hpA, hbuf.2.2.2.1, hbuf.2.2.2.2.1⟩
-  have htube : range f ∩ (closure (support ψ ∩ O) ∩ O) ⊆
+  have htube : range f ∩ (closure (_root_.Function.support ψ ∩ O) ∩ O) ⊆
       cfsProjectedTube π F A (fun p => σ * ρ (sel p)) := by
     rintro _ ⟨⟨p, rfl⟩, hcl, -⟩
     obtain ⟨hpA, hd, -⟩ := hloc p hcl
@@ -103,4 +82,31 @@ theorem cfs19_row {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
       (isOpen_cfsProjectedTube π F A _) hKO hψ hk htube
   exact ⟨V, hV, hKV, hVO, hVsupp, hsmooth, hzero⟩
 
-end GC.MetricGeometry
+theorem row_univ {M H Hq I : Type*} [TopologicalSpace M] [CompactSpace M]
+    [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup Hq] [NormedSpace ℝ Hq]
+    (F : M → H) (hF : Continuous F) (ρ : M → ℝ) (hρ : Continuous ρ) (hρpos : ∀ p, 0 < ρ p)
+    (A : Set M) (hA : IsOpen A) (G ψ : H → ℝ) (hG : Continuous G) (hψ : ContDiff ℝ ∞ ψ)
+    (hgate : tsupport ψ ⊆ {z | (1 / 2 : ℝ) ≤ G z}) (houtside : ∀ p ∉ A, G (F p) = 0)
+    (π : H →L[ℝ] Hq) (hπ : ‖π‖ ≤ 1) (marker : I → Hq → ℝ) (R : I → ℝ) (hR : ∀ i, 0 < R i)
+    (hsupport : ∀ i p, 0 < marker i (π (F p)) → 3 * R i / 4 ≤ ρ p ∧ ρ p ≤ 5 * R i / 4)
+    (hfull : ∀ p ∈ A, ∃ i, marker i (π (F p)) = R i)
+    (sel : M → M) (hsel : ∀ p, π (F (sel p)) = π (F p)) {σ : ℝ} (hσ : 0 < σ) :
+    ∃ κ : ℝ, 0 < κ ∧ κ ≤ 3 * σ / 10 ∧ ∀ f : M → H, (∀ p, ‖f p - F p‖ ≤ κ * ρ p) →
+      ∀ p, f p ∈ tsupport ψ → p ∈ A ∧ π (f p) ∈ ball (π (F p)) (σ * ρ (sel p)) := by
+  let hdec_C14KA : ∀ z, Decidable (z ∈ cfsProjectedTube π F A (fun p => σ * ρ (sel p))) :=
+    fun _ => Classical.propDecidable _
+  have hgate' : closure (_root_.Function.support ψ ∩ univ) ∩ univ ⊆ {z | (1 / 2 : ℝ) ≤ G z} := by
+    rw [inter_univ, inter_univ]
+    exact hgate
+  obtain ⟨κ, hκ, hκc, hrow⟩ := cutoff_gate_tube univ isOpen_univ F (fun _ => mem_univ _) hF ρ hρ hρpos
+    A hA G ψ hG.continuousOn hψ.contDiffOn hgate' houtside π hπ marker R hR hsupport hfull sel
+    hsel hσ
+  refine ⟨κ, hκ, hκc, fun f hf p hp => ?_⟩
+  obtain ⟨-, hloc, -, -⟩ := hrow f hf
+  obtain ⟨hpA, hd, -⟩ := hloc p (by rw [inter_univ]; exact hp)
+  have hr : 0 < σ * ρ (sel p) := mul_pos hσ (hρpos (sel p))
+  refine ⟨hpA, ?_⟩
+  rw [mem_ball, dist_eq_norm]
+  linarith
+
+end DifferentialGeometry.Geometry.Metric

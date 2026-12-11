@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryContinuation
-import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Order.Interval.Finset.Nat
+module
+
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.Order.Interval.Finset.Nat
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MaximalSlab
+
+public section
 
 set_option autoImplicit false
 
@@ -9,11 +13,10 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- A bounded number of possible events forces continuation of the actual observation. -/
 theorem RetainedCoreHistory.exists_closedSlab_extension_of_eventCount_bounded
     (H : RetainedCoreHistory.{u}) (S : Set (RetainedCoreHistory.{u}))
     (hH : H ∈ S) {B : ℝ} {N : ℕ}
@@ -24,19 +27,19 @@ theorem RetainedCoreHistory.exists_closedSlab_extension_of_eventCount_bounded
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
         (K.time (Fin.last K.eventCount)) s),
       s ≤ B →
-      G.flow.base.metric (K.time (Fin.last K.eventCount)) =
+      G.flow.metric (K.time (Fin.last K.eventCount)) =
         K.initialMetric (Fin.last K.eventCount) → G.SingularEndpoint →
-      ∃ (Q : OrientedThreeStage.{u})
+      ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
         (E : RetainedCoreEvent (K.stage (Fin.last K.eventCount)) Q
           (K.time (Fin.last K.eventCount)) s)
-        (hinit : E.incoming.flow.base.metric (K.time (Fin.last K.eventCount)) =
+        (hinit : E.incoming.flow.metric (K.time (Fin.last K.eventCount)) =
           K.initialMetric (Fin.last K.eventCount)),
         E.incoming = G ∧ K.appendEvent E.incoming.lt E hinit ∈ S) :
     ∃ J ∈ S, J.horizon = B ∨
       ∃ (hB : J.horizon ≤ B)
         (G : (J.stage (Fin.last J.eventCount)).ClosedSlab
           (J.time (Fin.last J.eventCount)) B)
-        (hG : G.flow.base.metric (J.time (Fin.last J.eventCount)) =
+        (hG : G.flow.metric (J.time (Fin.last J.eventCount)) =
           J.initialMetric (Fin.last J.eventCount)),
         H.toHistory.IsPrefixOf (J.extendHorizon B hB G hG).toHistory := by
   classical
@@ -56,12 +59,12 @@ theorem RetainedCoreHistory.exists_closedSlab_extension_of_eventCount_bounded
       (K.initialMetric (Fin.last K.eventCount)) (K.time_le_horizon.trans_lt hlt)
   · refine ⟨K, hK, Or.inr ⟨hlt.le, G, hinit, ?_⟩⟩
     exact (hprefix K hK).trans
-      (GC.GeneralFlow.actual_closed_extension_preserves_prefix K hlt.le G hinit)
+      (DifferentialGeometry.RicciFlow.Surgery.closed_extension_preserves_prefix K hlt.le G hinit)
   · obtain ⟨Q, E, hE, -, hmem⟩ := hproduce K hK hlt s G hs hinit hsing
     have hbad := hmaxK (K.appendEvent E.incoming.lt E hE) hmem
     change K.eventCount + 1 ≤ K.eventCount at hbad
     omega
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

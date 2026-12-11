@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurve
-import Mathlib.Analysis.Calculus.Deriv.Prod
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurve
+
+@[expose] public section
 
 open Set
 open scoped ContDiff
@@ -94,6 +98,7 @@ theorem isOpen_saddleBandCurve_time_change_domain {A : Type*} [TopologicalSpace 
     IsOpen {p : A × (ℝ × ℝ) | (p.1, p.2.1) ∉ tsupport ψ ∨
       (1 - p.2.1 ^ 2 ≠ 0 ∧ p.2.2 ≠ 0 ∧
         0 < 1 + 2 * (1 - p.2.1 ^ 2)⁻¹ * ψ (p.1, p.2.1) / p.2.2 ^ 2)} := by
+  rw [ofPred_or]
   apply IsOpen.union
   · exact (isClosed_tsupport ψ).isOpen_compl.preimage
       (continuous_fst.prodMk continuous_snd.fst)

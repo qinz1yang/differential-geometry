@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Measure.OpenPos
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Measure.OpenPos
+
+@[expose] public section
 
 open Set intervalIntegral MeasureTheory
 open scoped RealInnerProductSpace
@@ -68,7 +72,7 @@ private theorem poincare_unit_interval_subcritical
   have hd : 0 < d := by
     exact div_pos (sub_pos.mpr haπ) (mul_pos (by norm_num) ha)
   have had : a * (1 + d) < Real.pi / 2 := by
-    have ha0 : a ≠ 0 := ha.ne'
+    have : a ≠ 0 := ha.ne'
     have had_eq : a * d = (Real.pi / 2 - a) / 2 := by
       dsimp only [d]
       field_simp
@@ -83,8 +87,8 @@ private theorem poincare_unit_interval_subcritical
     have htd : 0 < t + d := add_pos_of_nonneg_of_pos ht.1 hd
     have htd_le : t + d ≤ 1 + d := by
       simpa only [add_comm] using add_le_add_right ht.2 d
-    have hmul_pos : 0 < a * (t + d) := mul_pos ha htd
-    have hmul_lt : a * (t + d) < Real.pi / 2 :=
+    have : 0 < a * (t + d) := mul_pos ha htd
+    have : a * (t + d) < Real.pi / 2 :=
       (mul_le_mul_of_nonneg_left htd_le ha.le).trans_lt had
     constructor <;> linarith [Real.pi_pos]
   have hφderiv : ∀ t ∈ Set.Icc (0 : ℝ) 1,

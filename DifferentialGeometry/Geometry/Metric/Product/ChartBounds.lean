@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+
+public section
 
 open Bundle Set
 open scoped Manifold ContDiff

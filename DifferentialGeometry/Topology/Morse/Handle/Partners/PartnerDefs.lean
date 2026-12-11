@@ -1,23 +1,23 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.FirstCancellation
-import DifferentialGeometry.Topology.Morse.Rearrangement.SelfIndexing
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Isolate
-import DifferentialGeometry.Topology.Morse.Strip.Terminal
-import DifferentialGeometry.Topology.Morse.Rearrangement.EqualIndexPosition
-import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfIndexing
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Bridge
-import DifferentialGeometry.Topology.Morse.Strip.Substrip
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.GeneralPosition
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Dynamics.OmegaLimit
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open Set Filter Function
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Morse.Handle.Partners
 
-open scoped Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart)
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart)
 
-namespace IndexOnePartner
+
 
 noncomputable section
 
@@ -96,7 +96,7 @@ def leftLoop (D : GradientLikeStrip I f a b crit) (q : M) (hq : q ∈ crit)
 
 def rightFun (D : GradientLikeStrip I f a b crit) (p : M) (hp : p ∈ crit) (ε c : ℝ) (x : M) :
     EuclideanSpace ℝ (Fin (D.chart p hp).k) :=
-  ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow (c - (f p + ε)) x))
+  Strip.Foundations.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow (c - (f p + ε)) x))
 
 def rightDom (D : GradientLikeStrip I f a b crit) (p : M) (hp : p ∈ crit) (ε c : ℝ) : Set M :=
   {x | D.flow (c - (f p + ε)) x ∈ (D.chart p hp).χ '' {y | morseNorm n y < (D.chart p hp).R}}
@@ -134,6 +134,6 @@ end Strip
 
 end
 
-end IndexOnePartner
 
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.Morse.Handle.Partners

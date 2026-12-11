@@ -3,9 +3,15 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronPush
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFacetComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCorner
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
+public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphere
+
+public section
 
 open Set
 
@@ -148,21 +154,8 @@ theorem IsPLSphere.closure_sdiff_eq_sdiff_image_stdSimplexBoundary {S D : Set E}
 
 theorem IsPLSphere.closure_sdiff_closure_sdiff_eq {S D : Set E}
     (hS : IsPLSphere 2 S) (hD : IsPLBall 2 D) (hDS : D ⊆ S) :
-    closure (S \ closure (S \ D)) = D := by
-  obtain ⟨q, hq⟩ := hD
-  have hJ := hS.inter_closure_sdiff_eq_image_stdSimplexBoundary hq hDS
-  have heq : S \ closure (S \ D) = D \ q '' stdSimplexBoundary 2 := by
-    rw [← hJ]
-    ext x
-    constructor
-    · rintro ⟨hxS, hxA⟩
-      have hxD : x ∈ D := by
-        by_contra h
-        exact hxA (subset_closure ⟨hxS, h⟩)
-      exact ⟨hxD, fun h => hxA h.2⟩
-    · rintro ⟨hxD, hxJ⟩
-      exact ⟨hDS hxD, fun h => hxJ ⟨hxD, h⟩⟩
-  rw [heq, hq.closure_sdiff_image_stdSimplexBoundary]
+    closure (S \ closure (S \ D)) = D :=
+  IsPLSphere.closure_sdiff_closure_sdiff_eq_of_isPLBall (by omega) hS hD hDS
 
 theorem IsPLSphere.image_stdSimplexBoundary_complement {S D : Set E}
     (hS : IsPLSphere 2 S) (hD : IsPLBall 2 D) (hDS : D ⊆ S)

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Submanifold.Gauss
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
+public import DifferentialGeometry.Geometry.Submanifold.Gauss
+
+public section
 
 set_option autoImplicit false
 
@@ -20,8 +24,6 @@ variable {EN HN N E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- The ambient Ricci trace on a minimal tangent plane, with every curvature and
-second fundamental form computed from the given isometric immersion. -/
 theorem ricci_tangent_trace_eq_scalar_gauss_of_zero_mean_curvature
     {gN : SmoothRiemannianMetric IN N} {gM : SmoothRiemannianMetric I M} {f : N → M}
     (hf : ContMDiff IN I ∞ f)
@@ -53,8 +55,6 @@ theorem ricci_tangent_trace_eq_scalar_gauss_of_zero_mean_curvature
   simp only [metricRm04StandardAt_apply] at hgauss ⊢
   linarith
 
-/-- Dropping the nonnegative squared second fundamental form gives the pointwise
-curvature estimate used in the Ricci-flow area inequality. -/
 theorem scalar_gauss_le_ricci_tangent_trace_of_zero_mean_curvature
     {gN : SmoothRiemannianMetric IN N} {gM : SmoothRiemannianMetric I M} {f : N → M}
     (hf : ContMDiff IN I ∞ f)

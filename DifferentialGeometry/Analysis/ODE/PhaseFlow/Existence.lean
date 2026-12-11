@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.VariationalSolutionOperator
-import Mathlib.Analysis.Normed.Operator.NNNorm
+module
 
-noncomputable section
+public import Mathlib.Analysis.Normed.Operator.NNNorm
+public import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
+public import DifferentialGeometry.Analysis.ODE.Linear.SolutionOperator
+
+@[expose] public section
+
+section
 
 open Set Metric
 open scoped NNReal
@@ -12,15 +16,12 @@ namespace PhaseFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 
-
 def phaseBox (P V : NNReal) : Set (E × E) :=
   {z | ‖z.1‖ ≤ (P : Real) ∧ ‖z.2‖ ≤ (V : Real)}
 
-
-def phaseScale (P V : NNReal) : (E × E) →L[Real] (E × E) :=
+noncomputable def phaseScale (P V : NNReal) : (E × E) →L[Real] (E × E) :=
   (((P : Real)⁻¹) • ContinuousLinearMap.fst Real E E).prod
     (((V : Real)⁻¹) • ContinuousLinearMap.snd Real E E)
-
 
 def phaseUnscale (P V : NNReal) : (E × E) →L[Real] (E × E) :=
   ((P : Real) • ContinuousLinearMap.fst Real E E).prod
@@ -43,7 +44,6 @@ theorem unscale_scale {P V : NNReal} (hP : P ≠ 0) (hV : V ≠ 0)
 theorem scale_unscale {P V : NNReal} (hP : P ≠ 0) (hV : V ≠ 0)
     (z : E × E) : phaseScale P V (phaseUnscale P V z) = z := by
   ext <;> simp [phaseUnscale, phaseScale, hP, hV, smul_smul]
-
 
 theorem unscale_maps_box (P V : NNReal) :
     MapsTo (phaseUnscale P V) (closedBall (0 : E × E) 1) (phaseBox P V) := by
@@ -92,8 +92,7 @@ theorem scale_maps_ball {P V b q : NNReal} (hP : 0 < P) (hV : 0 < V)
       _ ≤ (b : Real) := (div_le_iff₀ hVr).2 (by
         simpa only [mul_comm] using hqVr)
 
-
-def scaledPhase (P V : NNReal) (a : E × E → E) (z : E × E) : E × E :=
+noncomputable def scaledPhase (P V : NNReal) (a : E × E → E) (z : E × E) : E × E :=
   phaseScale P V (phaseField a (phaseUnscale P V z))
 
 theorem scaledPhase_lip {P V κ : NNReal} {a : E × E → E}
@@ -284,7 +283,7 @@ theorem exists_fenced [CompleteSpace E]
   obtain ⟨hΦ0, hΦcont, hΦderiv, hΦmem⟩ := hΦ z hz
   refine ⟨hΦ0, hΦcont, ?_, hΦmem⟩
   intro t ht
-  exact Analysis.ODE.Flow.hasDerivWithinAt_Ici_of_Icc
+  exact DifferentialGeometry.Analysis.ODE.hasDerivWithinAt_Ici_of_Icc
     (hΦderiv t ⟨ht.1, ht.2.le⟩) ht
 
 theorem exists_fenced_on [CompleteSpace E]
@@ -330,15 +329,7 @@ theorem exists_fenced_sym [CompleteSpace E]
         (∀ t ∈ Ioo (-1) 1,
           HasDerivAt (Φ z) (phaseField a (Φ z t)) t) ∧
         ∀ t ∈ Icc (-1) 1, Φ z t ∈ phaseBox P V := by
-  obtain ⟨Φ, hΦ⟩ := exists_fenced_Icc (E := E) (tmin := -1) (tmax := 1)
-    (by norm_num) hP hV haLip haNorm hVP hAV (by simpa using hLb)
-  refine ⟨Φ, ?_⟩
-  intro z hz
-  obtain ⟨hΦ0, hΦcont, hΦderiv, hΦmem⟩ := hΦ z hz
-  refine ⟨hΦ0, hΦcont, hΦderiv, ?_, hΦmem⟩
-  intro t ht
-  exact (hΦderiv t (Ioo_subset_Icc_self ht)).hasDerivAt
-    (Icc_mem_nhds ht.1 ht.2)
+  exact exists_fenced_on (E := E) (T := 1) (by norm_num) hP hV haLip haNorm hVP hAV (by simpa using hLb)
 
 end PhaseFlow
 end DifferentialGeometry

@@ -1,12 +1,17 @@
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.NablaComponents
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle Set DifferentialGeometry.Geometry.TensorField
 open scoped BigOperators Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -130,9 +135,9 @@ theorem tensor0S_two_eval_coordFrame_sum
           simp [b, pair]
 
 omit [IsManifold I 2 M] in
-omit h_mfd in
+omit h_mfd [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] in
 theorem tensor0S_two_symm_of_coordFrame
-    {Idx : Type*} [Finite Idx]
+    {Idx : Type*}
     {x₀ : M}
     (basis : Module.Basis Idx 𝕜 (TangentSpace I x₀))
     (A : Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) 2 x₀)
@@ -143,54 +148,39 @@ theorem tensor0S_two_symm_of_coordFrame
       A (fun q : Fin 2 => if q = 0 then Y else Z) =
         A (fun q : Fin 2 => if q = 0 then Z else Y) := by
   classical
-  let : Fintype Idx := Fintype.ofFinite Idx
-  let swapped :
-      Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) 2 x₀ :=
-    A.domDomCongr (Equiv.swap (0 : Fin 2) 1)
-  have htensor : A = swapped := by
-    apply ext0S_basis (I := I) basis
-    intro slots
-    have h := hcoord (slots 0) (slots 1)
-    have hslots :
-        (fun a => basis (slots a)) =
-          fun q : Fin 2 => if q = 0 then basis (slots 0) else basis (slots 1) := by
-      funext q
-      fin_cases q <;> simp
-    have hswap :
-        (fun a : Fin 2 =>
-            (fun q : Fin 2 => if q = 0 then basis (slots 0) else basis (slots 1))
-              ((Equiv.swap (0 : Fin 2) 1) a)) =
-          (fun q : Fin 2 => if q = 0 then basis (slots 1) else basis (slots 0)) := by
-      funext q
-      fin_cases q <;> simp
-    change
-      A (fun a => basis (slots a)) =
-        A (fun a : Fin 2 =>
-          (fun b => basis (slots b)) ((Equiv.swap (0 : Fin 2) 1) a))
-    rw [hslots, hswap]
-    exact h
-  intro Y Z
-  have h_eval := congrArg
-    (fun B :
-      Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) 2 x₀ =>
-        B (fun q : Fin 2 => if q = 0 then Y else Z)) htensor
-  have hswapYZ :
-      (fun i : Fin 2 =>
-          if (Equiv.swap (0 : Fin 2) 1 i) = 0 then Y else Z) =
-        fun q : Fin 2 => if q = 0 then Z else Y := by
+  have hupd0 : ∀ (Y Z W : TangentSpace I x₀),
+      Function.update (fun q : Fin 2 => if q = 0 then Y else Z) 0 W =
+        (fun q : Fin 2 => if q = 0 then W else Z) := by
+    intro Y Z W
     funext q
     fin_cases q <;> simp
-  have hswapped_eval :
-      swapped (fun q : Fin 2 => if q = 0 then Y else Z) =
-        A (fun i : Fin 2 =>
-          (fun q : Fin 2 => if q = 0 then Y else Z)
-            ((Equiv.swap (0 : Fin 2) 1) i)) := by
-    unfold swapped
-    exact Tensor0SSpace.domDomCongr_apply (I := I)
-      (Equiv.swap (0 : Fin 2) 1) A
-      (fun q : Fin 2 => if q = 0 then Y else Z)
-  rw [hswapped_eval, hswapYZ] at h_eval
-  exact h_eval
+  have hupd1 : ∀ (Y Z W : TangentSpace I x₀),
+      Function.update (fun q : Fin 2 => if q = 0 then Y else Z) 1 W =
+        (fun q : Fin 2 => if q = 0 then Y else W) := by
+    intro Y Z W
+    funext q
+    fin_cases q <;> simp
+  let B : LinearMap.BilinForm 𝕜 (TangentSpace I x₀) :=
+    LinearMap.mk₂ 𝕜
+      (fun Y Z => A (fun q : Fin 2 => if q = 0 then Y else Z))
+      (by
+        intro Y W Z
+        rw [← hupd0 Y Z (Y + W), Tensor0SSpace.map_update_add,
+          hupd0 Y Z Y, hupd0 Y Z W])
+      (by
+        intro c Y Z
+        rw [← hupd0 Y Z (c • Y), Tensor0SSpace.map_update_smul, hupd0 Y Z Y])
+      (by
+        intro Y Z W
+        rw [← hupd1 Y Z (Z + W), Tensor0SSpace.map_update_add,
+          hupd1 Y Z Z, hupd1 Y Z W])
+      (by
+        intro c Y Z
+        rw [← hupd1 Y Z (c • Z), Tensor0SSpace.map_update_smul, hupd1 Y Z Z])
+  have hBsymm : B.IsSymm :=
+    (LinearMap.BilinForm.isSymm_iff_basis (B := B) basis).mpr (fun i j => hcoord i j)
+  intro Y Z
+  exact hBsymm.eq Y Z
 
 section TopRegularity
 
@@ -198,23 +188,23 @@ omit h_mfd in
 theorem nabla0S_two_model_coord [IsManifold I ∞ M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (x₀ : M) (j l : CoordinateIdx (𝕜 := 𝕜) E) :
     coordComponent0SAt (I := I)
-        (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+        (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
           2 cov X A x₀)
         (fun q : Fin 2 => if q = 0 then j else l) =
       modelDeriv0SAt (I := I) X x₀ (fun x => A x)
         (fun q : Fin 2 => if q = 0 then j else l) -
         ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-          christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+          Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             x₀ (X x₀) j k *
             coordComponent0SAt (I := I) (A x₀)
               (fun q : Fin 2 => if q = 0 then k else l) -
         ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-          christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+          Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             x₀ (X x₀) l k *
             coordComponent0SAt (I := I) (A x₀)
@@ -239,24 +229,24 @@ omit h_mfd in
 theorem nabla0S_two_coord [IsManifold I ∞ M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (x₀ : M) (hderiv : ModelDerivEqCoordDeriv0SAt (I := I) X x₀ (fun x => A x))
     (j l : CoordinateIdx (𝕜 := 𝕜) E) :
     coordComponent0SAt (I := I)
-        (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+        (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
           2 cov X A x₀)
         (fun q : Fin 2 => if q = 0 then j else l) =
       coordDeriv0SAt (I := I) (fun x => X x) x₀ (fun x => A x)
         (fun q : Fin 2 => if q = 0 then j else l) -
         ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-          christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+          Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             x₀ (X x₀) j k *
             coordComponent0SAt (I := I) (A x₀)
               (fun q : Fin 2 => if q = 0 then k else l) -
         ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-          christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+          Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             x₀ (X x₀) l k *
           coordComponent0SAt (I := I) (A x₀)
@@ -281,11 +271,11 @@ omit h_mfd in
 theorem nabla0SFun_two_eval_coordFrame [IsManifold I ∞ M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (x₀ : M) (hderiv : ModelDerivEqCoordDeriv0SAt (I := I) X x₀ (fun x => A x))
     (j l : CoordinateIdx (𝕜 := 𝕜) E) :
-    (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       2 cov X A x₀)
         (fun q : Fin 2 =>
           if q = 0 then coordinateFrameAt (I := I) x₀ j x₀
@@ -293,13 +283,13 @@ theorem nabla0SFun_two_eval_coordFrame [IsManifold I ∞ M]
       coordDeriv0SAt (I := I) (fun x => X x) x₀ (fun x => A x)
         (fun q : Fin 2 => if q = 0 then j else l) -
         ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-          christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+          Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             x₀ (X x₀) j k *
             coordComponent0SAt (I := I) (A x₀)
               (fun q : Fin 2 => if q = 0 then k else l) -
         ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-          christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+          Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
             (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
             x₀ (X x₀) l k *
             coordComponent0SAt (I := I) (A x₀)
@@ -311,26 +301,26 @@ theorem nabla0SFun_two_eval_coordFrame [IsManifold I ∞ M]
           else coordinateFrameAt (I := I) x₀ l x₀ := by
     funext q
     by_cases hq : q = 0 <;> simp [hq]
-  simpa [coordComponent0SAt, component0S, hslots] using
+  simpa [coordComponent0SAt, Coordinates.component0S, hslots] using
     nabla0S_two_coord (I := I) cov X A x₀ hderiv j l
 
 omit h_mfd in
 theorem nabla0SFun_two_eval_coordFrame_symm_of_symm [IsManifold I ∞ M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (x₀ : M) (hderiv : ModelDerivEqCoordDeriv0SAt (I := I) X x₀ (fun x => A x))
     (hsymm : ∀ y : M, ∀ U V : TangentSpace I y,
       A y (fun q : Fin 2 => if q = 0 then U else V) =
         A y (fun q : Fin 2 => if q = 0 then V else U))
     (j l : CoordinateIdx (𝕜 := 𝕜) E) :
-    (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       2 cov X A x₀)
         (fun q : Fin 2 =>
           if q = 0 then coordinateFrameAt (I := I) x₀ j x₀
           else coordinateFrameAt (I := I) x₀ l x₀) =
-      (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         2 cov X A x₀)
           (fun q : Fin 2 =>
             if q = 0 then coordinateFrameAt (I := I) x₀ l x₀
@@ -367,7 +357,7 @@ theorem nabla0SFun_two_eval_coordFrame_symm_of_symm [IsManifold I ∞ M]
           (fun q : Fin 2 => if q = 0 then a else b) =
         coordComponent0SAt (I := I) (A x₀)
           (fun q : Fin 2 => if q = 0 then b else a) := by
-    simp only [coordComponent0SAt, component0S]
+    simp only [coordComponent0SAt, Coordinates.component0S]
     have hslots :
         (fun q : Fin 2 => coordinateFrameAtToBasis (I := I) x₀ (if q = 0 then a else b)) =
           (fun q : Fin 2 =>
@@ -386,13 +376,13 @@ theorem nabla0SFun_two_eval_coordFrame_symm_of_symm [IsManifold I ∞ M]
     exact hsymm x₀ _ _
   have hsum_left :
       (∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) j k *
           coordComponent0SAt (I := I) (A x₀)
             (fun q : Fin 2 => if q = 0 then k else l)) =
       (∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) j k *
           coordComponent0SAt (I := I) (A x₀)
@@ -401,13 +391,13 @@ theorem nabla0SFun_two_eval_coordFrame_symm_of_symm [IsManifold I ∞ M]
     rw [hcomp k l]
   have hsum_right :
       (∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) l k *
           coordComponent0SAt (I := I) (A x₀)
             (fun q : Fin 2 => if q = 0 then j else k)) =
       (∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) l k *
           coordComponent0SAt (I := I) (A x₀)
@@ -422,16 +412,16 @@ omit h_mfd in
 theorem nabla0SFun_two_symm_of_symm [IsManifold I ∞ M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (x₀ : M)
     (hsymm : ∀ y : M, ∀ U V : TangentSpace I y,
       A y (fun q : Fin 2 => if q = 0 then U else V) =
         A y (fun q : Fin 2 => if q = 0 then V else U))
     (Y Z : TangentSpace I x₀) :
-    (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       2 cov X A x₀) (fun q : Fin 2 => if q = 0 then Y else Z) =
-      (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         2 cov X A x₀) (fun q : Fin 2 => if q = 0 then Z else Y) := by
   apply tensor0S_two_symm_of_coordFrame (I := I)
     (coordinateFrameAtToBasis (I := I) x₀)
@@ -444,11 +434,11 @@ omit h_mfd in
 theorem nabla0SFun_two_eval_coordFrame_expanded [IsManifold I ∞ M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (A : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (x₀ : M) (hderiv : ModelDerivEqCoordDeriv0SAt (I := I) X x₀ (fun x => A x))
     (Y Z : TangentSpace I x₀) :
-    (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       2 cov X A x₀) (fun q : Fin 2 => if q = 0 then Y else Z) =
       ∑ j : CoordinateIdx (𝕜 := 𝕜) E, ∑ l : CoordinateIdx (𝕜 := 𝕜) E,
         (coordinateFrameAtToBasis (I := I) x₀).coord j Y *
@@ -456,20 +446,20 @@ theorem nabla0SFun_two_eval_coordFrame_expanded [IsManifold I ∞ M]
           (coordDeriv0SAt (I := I) (fun x => X x) x₀ (fun x => A x)
               (fun q : Fin 2 => if q = 0 then j else l) -
             ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-              christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+              Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
                 (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
                 x₀ (X x₀) j k *
                 coordComponent0SAt (I := I) (A x₀)
                   (fun q : Fin 2 => if q = 0 then k else l) -
             ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-              christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+              Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
                 (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
                 x₀ (X x₀) l k *
                 coordComponent0SAt (I := I) (A x₀)
                   (fun q : Fin 2 => if q = 0 then j else k)) := by
   classical
   rw [tensor0S_two_eval_coordFrame_sum (I := I)
-    ((nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    ((Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       2 cov X A x₀)) Y Z]
   refine Finset.sum_congr rfl fun j _ => ?_
   refine Finset.sum_congr rfl fun l _ => ?_
@@ -477,4 +467,4 @@ theorem nabla0SFun_two_eval_coordFrame_expanded [IsManifold I ∞ M]
 
 end TopRegularity
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.NablaComponents

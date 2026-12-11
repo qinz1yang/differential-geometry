@@ -1,38 +1,21 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeVertex
+module
 
-/-!
-# The fibre of a block with two fillings is central
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeVertex
+public import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
+public import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
 
-Chapter 5 plan P4, the vertex condition of T2 for blocks with two fillings (and one free port).
-
-Deformations. `exists_collarShrinkHomotopy_ite` is the homotopy form of K10e's
-`exists_collarShrink_ite`: the collar shrink of one seam on a closed part, a given homotopy on the
-other. A deformation of an open set `U` into the image of a piece `i`, fixing that image, makes the
-induced retraction onto the piece a π₁-bijection (`exists_bijective_retraction_of_deformation`,
-the homotopy-equivalence half of `exists_regionRetraction` of `TwoSolidTori.lean`). For a block
-this gives π₁-bijective retractions of the left region of a filling seam onto its solid torus
-(`exists_bijective_leafRetraction`) and, for two fillings, of the middle region
-`R₀ ∩ R₁` onto the product piece (`exists_bijective_middleRetraction`).
-
-Centrality. `commute_of_cover`: if a space is covered by open path-connected `U`, `V` with
-path-connected intersection, `π₁ U` is commutative, a fibre loop pushed into `V` is central in
-`π₁ V` and runs in `U ∩ V`, then it is central in the whole space. For two fillings this is
-applied inside `R₁ = L₀ ∪ (R₀ ∩ R₁)` and then to `W = L₁ ∪ R₁`
-(`exists_fibreClass_commute_of_fillingCount_eq_two`). With the zero- and one-filling cases every
-good block with a free port has freely indecomposable, non-cyclic π₁
-(`SeifertBlock.indecomposableNoncyclic`).
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
-open Set CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open Set CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap unitInterval
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace TorusPresentation
 
@@ -125,7 +108,7 @@ theorem exists_bijective_retraction_of_deformation (i : Fin G.components.count)
   refine ⟨f, fun y => ?_, fun x hx => hfg x⟩
   have h : Function.Bijective (FundamentalGroup.mapOfEq f (rfl : f y = f y)) :=
     fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv E y (f y) rfl
-  rwa [mapOfEq_rfl'] at h
+  rwa [mapOfEq_rfl] at h
 
 end TorusPresentation
 
@@ -157,15 +140,17 @@ theorem commute_of_cover (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcov : U
   let c : FundamentalGroup ↑(U ∩ V) x := FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ)
   have hcW : FundamentalGroup.map (subsetToAmbient (U ∩ V)) x c =
       FundamentalGroup.map ((subsetToAmbient V).comp ιV) y (turnLoop H y) := by
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk (γ.map (subsetToAmbient (U ∩ V)).continuous) =
       Path.Homotopic.Quotient.mk ((H.evalAt y).map ((subsetToAmbient V).comp ιV).continuous)
     congr 1
   have hcR : FundamentalGroup.map (interToRight U V) x c =
       FundamentalGroup.map ιV y (turnLoop H y) := by
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk (γ.map (interToRight U V).continuous) =
       Path.Homotopic.Quotient.mk ((H.evalAt y).map ιV.continuous)
     congr 1
-  have key := commute_of_openCover U V hU hV hcov x c (fun a => hcomm _ a _)
+  have key := DifferentialGeometry.Topology.commute_of_openCover U V hU hV hcov x c (fun a => hcomm _ a _)
     (fun b => by
       rw [hcR]
       exact hcen b) g
@@ -176,7 +161,7 @@ end CoverFibre
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (B : SeifertBlock W d)
 
 theorem exists_bijective_leafRetraction (m : Fin d.fillingCount) :
     ∃ f : C(B.presentation.leftRegion (B.seam m),
@@ -309,7 +294,7 @@ theorem commute_leftRegion (m : Fin d.fillingCount) (u : B.presentation.leftRegi
     (a b : FundamentalGroup (B.presentation.leftRegion (B.seam m)) u) : a * b = b * a := by
   obtain ⟨f, hf⟩ := B.exists_bijective_leafRetraction m
   have := (B.solid m).isCyclic_fundamentalGroup (f u)
-  exact commute_of_injective_isCyclic (FundamentalGroup.map f u) (hf u).1 a b
+  exact DifferentialGeometry.Topology.Group.commute_of_injective_of_isCyclic (FundamentalGroup.map f u) (hf u).1 a b
 
 theorem exists_fibreClass_commute_of_fillingCount_eq_two (h2 : d.fillingCount = 2) :
     ∃ p, ∀ g : FundamentalGroup W.Carrier (B.productToCarrier p),
@@ -369,57 +354,68 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_two (h2 : d.fillingCount = 
       exact Or.inr ⟨B.seamCollar_subset_rightRegion hmm hc, w.2⟩
   have i1 : PathConnectedSpace (Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set (G.rightRegion (B.seam m₁))) :=
-    pathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₀R₁
+    pi1PathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₀R₁
   have i2 : PathConnectedSpace (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
       G.rightRegion (B.seam m₁)) : Set (G.rightRegion (B.seam m₁))) :=
-    pathConnectedSpace_preimage (B.isPathConnected_middle hmm hcov) hMR₁
+    pi1PathConnectedSpace_preimage (B.isPathConnected_middle hmm hcov) hMR₁
   have i3 : PathConnectedSpace ↑((Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set (G.rightRegion (B.seam m₁))) ∩ Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
-        G.rightRegion (B.seam m₁))) :=
-    pathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
+        G.rightRegion (B.seam m₁))) := by
+    rw [← preimage_inter]
+    exact pi1PathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
       (inter_subset_left.trans hL₀R₁)
   let ιV : C(G.components.piece (B.piece none), (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
       G.rightRegion (B.seam m₁)) : Set (G.rightRegion (B.seam m₁)))) :=
     ⟨fun q => ⟨⟨B.productToCarrier q, (hPM q).2⟩, hPM q⟩,
       (B.productToCarrier.continuous.subtype_mk _).subtype_mk _⟩
   obtain ⟨fM, hfMb, hfMx⟩ := B.exists_bijective_middleRetraction hmm hcov
-  let eM := preimageValHomeo _ _ hMR₁
+  let eM := preimageValHomeo (G.rightRegion (B.seam m₁))
+    (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁)) hMR₁
   let f' : C(↑(Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁)) :
       Set (G.rightRegion (B.seam m₁))), G.components.piece (B.piece none)) :=
     fM.comp ⟨eM, eM.continuous⟩
   have hcomp : f'.comp ιV = ContinuousMap.id _ := ContinuousMap.ext fun q => hfMx q _
   have hid : Function.Bijective (FundamentalGroup.map (f'.comp ιV) p₀) := by
     rw [hcomp]
-    exact bijective_map_homeomorph (Homeomorph.refl _) p₀
-  rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hid
+    exact bijective_fundamentalGroupMap_homeomorph (Homeomorph.refl _) p₀
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hid
   have hf' : Function.Bijective (FundamentalGroup.map f' (ιV p₀)) := by
     change Function.Bijective (FundamentalGroup.map (fM.comp ⟨eM, eM.continuous⟩) (ιV p₀))
-    rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-    exact (hfMb _).comp (bijective_map_homeomorph eM _)
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+    exact (hfMb _).comp (bijective_fundamentalGroupMap_homeomorph eM _)
   have hιV : Function.Bijective (FundamentalGroup.map ιV p₀) :=
     (Function.Bijective.of_comp_iff' hf' _).mp hid
-  have hinner := commute_of_cover _ _
-    ((G.isOpen_leftRegion _).preimage continuous_subtype_val)
-    (((G.isOpen_rightRegion _).inter (G.isOpen_rightRegion _)).preimage continuous_subtype_val)
+  have hinner := commute_of_cover (X := G.rightRegion (B.seam m₁))
+    (Y := G.components.piece (B.piece none))
+    (Subtype.val ⁻¹' G.leftRegion (B.seam m₀))
+    (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁)))
+    ((G.isOpen_leftRegion (B.seam m₀)).preimage continuous_subtype_val)
+    (((G.isOpen_rightRegion (B.seam m₀)).inter
+      (G.isOpen_rightRegion (B.seam m₁))).preimage continuous_subtype_val)
     hcovR₁ B.product.turn ιV p₀
     (fun u a b => by
-      let e := preimageValHomeo _ _ hL₀R₁
-      have hinj := (bijective_map_homeomorph e u).1
+      let e := preimageValHomeo (G.rightRegion (B.seam m₁))
+        (G.leftRegion (B.seam m₀)) hL₀R₁
+      have hinj := (bijective_fundamentalGroupMap_homeomorph e u).1
       have hc := B.commute_leftRegion m₀ (e u)
       apply hinj
       rw [map_mul, map_mul]
       exact hc _ _)
-    (fun g => commute_map_of_surjective ιV p₀ hιV.2 _ (commute_turnLoop _ p₀) g)
+    (fun g => DifferentialGeometry.Topology.commute_fundamentalGroup_map_of_surjective ιV p₀ hιV.2 _ (commute_turnLoop _ p₀) g)
     (fun θ => Or.inr (hloop m₀ _ θ))
   have := B.presentation.pathConnectedSpace_piece (B.piece none)
-  have hR₁cen := commute_iff_of_conj _ _ _ (turnLoop_naturality B.product.turn
+  have hR₁cen := DifferentialGeometry.Topology.commute_iff_of_path_conj _ _ _ (turnLoop_naturality B.product.turn
     ((subsetToAmbient _).comp ιV) (PathConnectedSpace.somePath p₀ p₁)) hinner
   have := isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_leftRegion (B.seam m₁))
   have := isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_rightRegion (B.seam m₁))
   have := G.pathConnectedSpace_inter (B.seam m₁) (B.isSeparating_seam m₁)
   intro g
-  exact commute_of_cover _ _ (G.isOpen_leftRegion _) (G.isOpen_rightRegion _)
-    (G.leftRegion_union_rightRegion _) B.product.turn ((subsetToAmbient _).comp ιV) p₁
+  exact commute_of_cover (X := W.Carrier) (Y := G.components.piece (B.piece none))
+    (G.leftRegion (B.seam m₁)) (G.rightRegion (B.seam m₁))
+    (G.isOpen_leftRegion (B.seam m₁)) (G.isOpen_rightRegion (B.seam m₁))
+    (G.leftRegion_union_rightRegion (B.seam m₁)) B.product.turn
+    ((subsetToAmbient (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
+      G.rightRegion (B.seam m₁)) : Set (G.rightRegion (B.seam m₁)))).comp ιV) p₁
     (B.commute_leftRegion m₁) hR₁cen (fun θ => Or.inr (hloop m₁ _ θ)) g
 
 theorem exists_fibreClass_commute (hp : d.ports ≠ 0) :
@@ -437,4 +433,4 @@ theorem indecomposableNoncyclic (hB : B.IsGoodBlock) (hp : d.ports ≠ 0) (x : W
 
 end SeifertBlock
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

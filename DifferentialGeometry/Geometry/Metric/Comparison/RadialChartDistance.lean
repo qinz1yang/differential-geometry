@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
-import DifferentialGeometry.Geometry.Metric.ConvexChartDistance
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
+public import DifferentialGeometry.Geometry.Metric.ConvexChartDistance
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -139,7 +143,7 @@ theorem edist_bounds_of_normalized_radial_chart
     have h2 := ENNReal.ofReal_le_ofReal hn'
     simp only [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2), ofReal_norm,
       ENNReal.ofReal_ofNat] at h2
-    rw [enorm_tangentSpace_vectorSpace, ENNReal.coe_ofNat]
+    rw [eNorm_tangentSpace_vectorSpace, ENNReal.coe_ofNat]
     exact h2
 end
 

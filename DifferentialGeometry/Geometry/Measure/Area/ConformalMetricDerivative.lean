@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.Riemannian
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
 
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Measure.Area.Riemannian
+public import DifferentialGeometry.Analysis.Calculus.SqrtGramDerivative
 
+public section
 
 noncomputable section
 
@@ -13,11 +16,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
-
-
-
 
 theorem hasDerivAt_tangentTwoJacobian_at_conformal
     {G : ℝ → SmoothRiemannianMetric I M} {t : ℝ} {x : M} {v w : TangentSpace I x}
@@ -50,21 +48,26 @@ theorem hasDerivAt_tangentTwoJacobian_at_conformal
     rw [he]
     exact hasDerivAt_const t (0 : ℝ)
   · have hp := (G t).pos x v hv
-    have hdet : (G t).inner x v v * (G t).inner x w w - (G t).inner x v w ^ 2 ≠ 0 := by
+    have hpos : 0 < (G t).inner x v v * (G t).inner x w w -
+        (G t).inner x v w ^ 2 := by
       rw [horth, ← heq]
       nlinarith
-    have h := ((hA.mul hB).sub (hC.pow 2)).sqrt hdet
-    simp only [Pi.sub_apply, Pi.mul_apply, Pi.pow_apply, Nat.reduceSub, pow_one] at h
-    have hsqrt : Real.sqrt ((G t).inner x v v * (G t).inner x w w - (G t).inner x v w ^ 2) =
-        (G t).inner x v v := tangentTwoJacobian_of_conformal (G t) horth heq
+    have h := DifferentialGeometry.Analysis.hasDerivAt_sqrt_det_gram
+      (A := fun r => (G r).inner x v v)
+      (B := fun r => (G r).inner x v w)
+      (C := fun r => (G r).inner x w w) hA hC hB hpos
     change HasDerivAt (fun r => tangentTwoJacobian (G r) v w)
-      ((A * (G t).inner x w w + (G t).inner x v v * B -
+      (((G t).inner x w w * A + (G t).inner x v v * B -
         2 * (G t).inner x v w * C) /
-        (2 * Real.sqrt ((G t).inner x v v * (G t).inner x w w - (G t).inner x v w ^ 2))) t at h
-    have he : (A * (G t).inner x w w + (G t).inner x v v * B -
+        (2 * Real.sqrt ((G t).inner x v v * (G t).inner x w w -
+          (G t).inner x v w ^ 2))) t at h
+    have hsqrt : Real.sqrt ((G t).inner x v v * (G t).inner x w w -
+        (G t).inner x v w ^ 2) = (G t).inner x v v :=
+      tangentTwoJacobian_of_conformal (G t) horth heq
+    have he : ((G t).inner x w w * A + (G t).inner x v v * B -
         2 * (G t).inner x v w * C) /
-        (2 * Real.sqrt ((G t).inner x v v * (G t).inner x w w - (G t).inner x v w ^ 2)) =
-        (A + B) / 2 := by
+        (2 * Real.sqrt ((G t).inner x v v * (G t).inner x w w -
+          (G t).inner x v w ^ 2)) = (A + B) / 2 := by
       rw [hsqrt, horth, ← heq]
       field_simp
       ring
@@ -87,11 +90,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
-
-
-
 
 theorem hasDerivWithinAt_tangentTwoJacobian_at_conformal
     {G : ℝ → SmoothRiemannianMetric I M} {t : ℝ} {x : M} {v w : TangentSpace I x}

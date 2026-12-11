@@ -1,4 +1,8 @@
-import Mathlib.Analysis.ODE.Gronwall
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+
+public section
 
 set_option autoImplicit false
 
@@ -71,7 +75,7 @@ lemma exists_gron_small
   have hfrac_le : A / (A + 1) ≤ 1 := by
     rw [div_le_iff₀ hA1_pos]
     linarith
-  have hbA_le : b * A ≤ B₀ / 2 := by
+  have : b * A ≤ B₀ / 2 := by
     have hhalf_nonneg : 0 ≤ B₀ / 2 := by positivity
     calc
       b * A = (B₀ / 2) * (A / (A + 1)) := by
@@ -100,7 +104,7 @@ lemma exists_gron_smallK
   have hA1_pos : 0 < A + 1 := by linarith
   have hden_pos : 0 < 2 * (A + 1) := by positivity
   refine ⟨K, B, lt_min zero_lt_one (div_pos hB₀ hden_pos), half_pos hB₀, ?_⟩
-  intro k hk_nonneg hk_le
+  intro k _ hk_le
   have hk_le_one : k ≤ 1 := hk_le.trans (min_le_left _ _)
   have hmax : max k 1 = 1 := max_eq_right hk_le_one
   have hgb :
@@ -122,7 +126,7 @@ lemma exists_gron_smallK
         field_simp [hA1_pos.ne']
       _ ≤ (B₀ / 2) * 1 := mul_le_mul_of_nonneg_left hfrac_le hhalf_nonneg
       _ = B₀ / 2 := by ring
-  have hkA_le : k * A ≤ B₀ / 2 := by
+  have : k * A ≤ B₀ / 2 := by
     calc
       k * A ≤ K * A := mul_le_mul_of_nonneg_right hk_le hA_nonneg
       _ ≤ (B₀ / (2 * (A + 1))) * A :=
@@ -163,7 +167,7 @@ theorem pair_le_gronwall2
         _ ≤ max K 1 * ‖Z t‖ + eps := le_add_of_nonneg_right heps
     · calc ‖Y'' t‖ ≤ K * ‖Y t‖ + eps := hbound t ht
         _ ≤ max K 1 * ‖Z t‖ + eps := by
-            have hmul : K * ‖Y t‖ ≤ max K 1 * ‖Z t‖ :=
+            have : K * ‖Y t‖ ≤ max K 1 * ‖Z t‖ :=
               mul_le_mul (le_max_left K 1) h2 (norm_nonneg _)
                 (hK.trans (le_max_left K 1))
             linarith
@@ -181,36 +185,9 @@ theorem norm_le_gronwall_secondOrder
     (hbound : ∀ t ∈ Ico 0 b, ‖Y'' t‖ ≤ K * ‖Y t‖ + eps)
     (h0 : ‖Y 0‖ ≤ δ) (h0' : ‖Y' 0‖ ≤ δ) :
     ∀ t ∈ Icc 0 b, ‖Y t‖ ≤ gronwallBound δ (max K 1) eps t := by
-  set Z : ℝ → E × E := fun t => (Y t, Y' t) with hZdef
-  have hcZ : ContinuousOn Z (Icc 0 b) := hcY.prodMk hcY'
-  have hdZ : ∀ t ∈ Ico 0 b,
-      HasDerivWithinAt Z (Y' t, Y'' t) (Ici t) t :=
-    fun t ht => (hdY t ht).prodMk (hdY' t ht)
-  have h0Z : ‖Z 0‖ ≤ δ := by
-    rw [Prod.norm_def]
-    exact max_le h0 h0'
-  have hboundZ : ∀ t ∈ Ico 0 b,
-      ‖(Y' t, Y'' t)‖ ≤ max K 1 * ‖Z t‖ + eps := by
-    intro t ht
-    rw [Prod.norm_def]
-    have h1 : ‖Y' t‖ ≤ ‖Z t‖ := norm_snd_le (Z t)
-    have h2 : ‖Y t‖ ≤ ‖Z t‖ := norm_fst_le (Z t)
-    have hZ0 : 0 ≤ ‖Z t‖ := norm_nonneg _
-    apply max_le
-    · calc ‖Y' t‖ ≤ ‖Z t‖ := h1
-        _ ≤ max K 1 * ‖Z t‖ := le_mul_of_one_le_left hZ0 (le_max_right K 1)
-        _ ≤ max K 1 * ‖Z t‖ + eps := le_add_of_nonneg_right heps
-    · calc ‖Y'' t‖ ≤ K * ‖Y t‖ + eps := hbound t ht
-        _ ≤ max K 1 * ‖Z t‖ + eps := by
-            have hmul : K * ‖Y t‖ ≤ max K 1 * ‖Z t‖ :=
-              mul_le_mul (le_max_left K 1) h2 (norm_nonneg _)
-                (hK.trans (le_max_left K 1))
-            linarith
-  have hmain := norm_le_gronwallBound_of_norm_deriv_right_le hcZ hdZ h0Z hboundZ
+  have h := pair_le_gronwall2 hK heps hcY hcY' hdY hdY' hbound h0 h0'
   intro t ht
-  calc ‖Y t‖ ≤ ‖Z t‖ := norm_fst_le (Z t)
-    _ ≤ gronwallBound δ (max K 1) eps (t - 0) := hmain t ht
-    _ = gronwallBound δ (max K 1) eps t := by rw [sub_zero]
+  simpa using (norm_fst_le (Y t, Y' t)).trans (h t ht)
 
 theorem gronwall_sub_linear
     {Y Y' Y'' : ℝ → E} {K b : ℝ} {w : E}

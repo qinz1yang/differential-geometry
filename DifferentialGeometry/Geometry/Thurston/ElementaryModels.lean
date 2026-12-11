@@ -1,20 +1,25 @@
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SphericalMetric
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.RoundMetricDescent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UnitCylinderMetric
+module
 
-namespace GC.Geometry
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Product.Completeness
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.RoundMetricDescent
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SphericalMetric
+public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
+
+@[expose] public section
+
+open scoped EuclideanSpace
+
+namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open scoped Manifold ContDiff
+open DifferentialGeometry.Geometry.Metric.Product
+open scoped _root_.Manifold ContDiff
 set_option autoImplicit false
 noncomputable section
 
 abbrev RoundThree := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 def sphericalModelMetric : SmoothRiemannianMetric (𝓡 3) RoundThree := roundMetric
 
@@ -73,4 +78,4 @@ theorem sphericalMetric_complete_model_atlas
   exact hq.pullback S.equiv
 
 end
-end GC.Geometry
+end DifferentialGeometry.Geometry

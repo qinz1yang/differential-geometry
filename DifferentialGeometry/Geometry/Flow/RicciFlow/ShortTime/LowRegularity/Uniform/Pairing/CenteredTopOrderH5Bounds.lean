@@ -1,28 +1,31 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.CenteredTopOrderCommutator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.MixedDerivativeH5Bounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.CurvatureCommutatorH5Bounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopKernelBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.CurvatureCommutatorH5Bounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.MixedDerivativeH5Bounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.FirstOrderPathBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceSecondDerivativePairingBounds
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
-open DifferentialGeometry.Analysis.Spectral
-  (operatorFieldApply ccTensorToHs deTurckMetricPrincipalDefectTotal metricPerturbationPathFromZero metricComparisonEndomorphism_pairing_balance oneMinusConnLapSmooth
-    metricPrincipalDefectCurvCoeff slotExtend)
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (iteratedCovGrad)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral (operatorFieldApply slotExtend)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs)
+open DifferentialGeometry.Analysis.Spectral (deTurckMetricPrincipalDefectTotal metricPerturbationPathFromZero metricComparisonEndomorphism_pairing_balance oneMinusConnLapSmooth metricPrincipalDefectCurvCoeff)
 open DifferentialGeometry.Geometry.Curvature (pointwiseTensorCurv)
 
 variable
@@ -33,41 +36,11 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private theorem abs_add_sub_sub_sub_sub_le
-    (a b c d e f : ℝ) :
-    |a + b - c - d - e - f| ≤ |a| + |b| + |c| + |d| + |e| + |f| := by
-  calc
-    |a + b - c - d - e - f| ≤ |a + b - c - d - e| + |f| := abs_sub _ _
-    _ ≤ (|a + b - c - d| + |e|) + |f| := by
-      gcongr
-      exact abs_sub _ _
-    _ ≤ ((|a + b - c| + |d|) + |e|) + |f| := by
-      gcongr
-      exact abs_sub _ _
-    _ ≤ (((|a + b| + |c|) + |d|) + |e|) + |f| := by
-      gcongr
-      exact abs_sub _ _
-    _ ≤ (((|a| + |b| + |c|) + |d|) + |e|) + |f| := by
-      gcongr
-      exact abs_add_le a b
-
-private theorem two_mul_le_eps {eta x y : ℝ} (heta : 0 < eta) :
-    2 * x * y ≤ eta * x ^ 2 + eta⁻¹ * y ^ 2 := by
-  have hinv : 0 ≤ eta⁻¹ := inv_nonneg.mpr heta.le
-  have hs := mul_nonneg hinv (sq_nonneg (eta * x - y))
-  have hexpand :
-      eta⁻¹ * (eta * x - y) ^ 2 =
-        eta * x ^ 2 - 2 * x * y + eta⁻¹ * y ^ 2 := by
-    field_simp [ne_of_gt heta]
-    ring
-  rw [hexpand] at hs
-  linarith
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] in
 private theorem center_sum_h5
     (g : SmoothRiemannianMetric I M)
-    (V J Cross Yc Yp Yd P20 P11L P11R : SmoothCcTensor g 0 2)
+    (V J Cross Yc Yp Yd P20 P11L P11R : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 2)
     (eta e Lc C4 Gmix Gd Gcorner G y q z : ℝ)
     (he : e = eta / 5)
     (hG : G = C4 + Gmix + Gcorner + Gd)
@@ -95,8 +68,8 @@ private theorem center_sum_h5
           tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P20.toFun -
           tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun -
           tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11R.toFun := by
-    rw [← SmoothCcTensor.inner_def (I := I) (M := M) V (J + Cross), hnf]
-    simp only [inner_add_right, inner_sub_right, SmoothCcTensor.inner_def]
+    rw [← Analysis.Integration.L2.SmoothSections.SmoothCcTensor.inner_def (I := I) (M := M) V (J + Cross), hnf]
+    simp only [inner_add_right, inner_sub_right, Analysis.Integration.L2.SmoothSections.SmoothCcTensor.inner_def]
   have habs :
       |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun (J + Cross).toFun| ≤
         |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun Yc.toFun| +
@@ -106,7 +79,7 @@ private theorem center_sum_h5
           |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun| +
           |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11R.toFun| := by
     rw [hinner]
-    exact abs_add_sub_sub_sub_sub_le _ _ _ _ _ _
+    exact RicciDeTurckPairing.abs_add_sub_sub_sub_sub_le _ _ _ _ _ _
   calc
     2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
         (J + Cross).toFun| ≤
@@ -126,15 +99,15 @@ private theorem center_sum_h5
     _ ≤ (e * z ^ 2 + Lc) +
         (C4 * q ^ 2 + 2 * e * z ^ 2 + Gmix * y ^ 2 * q ^ 2) +
         (e * z ^ 2 + Gd * y ^ 4) +
-        (e * z ^ 2 + Gcorner * y ^ 2 * q ^ 2) := by
-      gcongr
+        (e * z ^ 2 + Gcorner * y ^ 2 * q ^ 2) :=
+      add_le_add (add_le_add (add_le_add hc hp) hd) hk
     _ ≤ eta * z ^ 2 + Lc + G * (q ^ 2 + y ^ 2 * q ^ 2 + y ^ 4) := by
       have hlower :
           C4 * q ^ 2 + Gmix * y ^ 2 * q ^ 2 + Gd * y ^ 4 +
               Gcorner * y ^ 2 * q ^ 2 ≤
             (C4 + Gmix + Gcorner + Gd) *
               (q ^ 2 + y ^ 2 * q ^ 2 + y ^ 4) := by
-        nlinarith [mul_nonneg hC4 (mul_nonneg (sq_nonneg y) (sq_nonneg q)),
+        nlinarith only [mul_nonneg hC4 (mul_nonneg (sq_nonneg y) (sq_nonneg q)),
           mul_nonneg hC4 (sq_nonneg (y ^ 2)),
           mul_nonneg hGmix (sq_nonneg q),
           mul_nonneg hGmix (sq_nonneg (y ^ 2)),
@@ -162,30 +135,30 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
           (∀ a : ℕ, a ≤ 3 →
             MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Lambda) →
           ∃ G : ℝ, 0 ≤ G ∧
-            ∀ (T : SmoothCcTensor g 0 2)
+            ∀ (T : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 2)
               (_hTsymm : ∀ (x : M) (u v : TangentSpace I x),
                 ccTensorBilin (I := I) g T x u v =
                   ccTensorBilin (I := I) g T x v u)
               {delta : ℝ}, delta ≤ delta2 → 0 ≤ delta →
-              ∀ (hdelta : gFibreOpBound (I := I) (M := M) g
+              ∀ (hdelta : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                   (ccTensorBilinSymm (I := I) g T) delta)
-                (hdeltaZ : gFibreOpBound (I := I) (M := M) g
+                (hdeltaZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                   (ccTensorBilinSymm (I := I) g
-                    (0 : SmoothCcTensor g 0 2)) delta)
+                    (0 : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 2)) delta)
                 {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
               ∀ {R : ℝ}, 0 ≤ R → R ≤ R2 →
               ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
               ∀ {Lc : ℝ},
               let gs := metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s
-              let R0 := rhsDecomposition0 (I := I) (M := M) g gBase T
+              let R0 := Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.rhsDecomposition0 (I := I) (M := M) g gBase T
                 hdelta hdeltaZ s
               let K0 := metricPrincipalDefectCurvCoeff (I := I) g g
               let LT := oneMinusConnLapSmooth (I := I) g 0 2 T
               let HT := iteratedCovGrad (I := I) g 0 2 2 T
               let HLT := iteratedCovGrad (I := I) g 0 2 2 LT
-              let Q : SmoothCcTensor g 0 2 → SmoothCcTensor g 2 2 := fun U =>
-                ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-                  ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+              let Q : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 2 → Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 2 2 := fun U =>
+                Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
+                  Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.ricciDecompositionPermutations Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.ricciDecompositionPairedPermutations Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s
               let Z := operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T
               let Cross :=
                 operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T +
@@ -194,7 +167,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
                 oneMinusConnLapSmooth (I := I) g 0 2 Z -
                   operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T -
                   operatorFieldApply (I := I) (M := M) g 2 2 (Q T) LT + Z
-              let C : SmoothCcTensor g 4 2 :=
+              let C : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 4 2 :=
                 deTurckMetricPrincipalDefectTotal (I := I) (M := M) g gs -
                   deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g
               let J :=
@@ -204,7 +177,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
                   (oneMinusConnLapSmooth (I := I) g 0 2
                       (operatorFieldApply (I := I) (M := M) g 4 2 C HT) -
                     operatorFieldApply (I := I) (M := M) g 4 2 C HLT) - Z
-              let A := RicciDeTurckLowOrder.pathIntegrand
+              let A := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand
                   (I := I) (M := M) g gBase T hdelta hdeltaZ s + K0
               let V := oneMinusConnLapSmooth (I := I) g 0 2
                 (oneMinusConnLapSmooth (I := I) g 0 2 LT)
@@ -235,7 +208,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
   obtain ⟨rhoK, hrhoK, hcorner⟩ :=
     mixed_derivative_action_pairing_h5_uniform_bound (I := I) (M := M) hDim gBase hLambda
   let delta2 : ℝ := min (1 / 4 : ℝ) (e / (4 * (C5 + 1)))
-  have hC5p : 0 < C5 + 1 := by linarith
+  have hC5p : 0 < C5 + 1 := by linarith only [hC5]
   have hdelta2 : 0 < delta2 := lt_min (by norm_num)
     (div_pos he (mul_pos (by norm_num) hC5p))
   have hdelta2third : delta2 ≤ 1 / 3 :=
@@ -264,21 +237,21 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
     R hR hRle hT2 Lc
   dsimp only
   let gs := metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s
-  let R0 := rhsDecomposition0 (I := I) (M := M) g gBase T hdelta hdeltaZ s
+  let R0 := Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.rhsDecomposition0 (I := I) (M := M) g gBase T hdelta hdeltaZ s
   let K0 := metricPrincipalDefectCurvCoeff (I := I) g g
   let LT := oneMinusConnLapSmooth (I := I) g 0 2 T
   let HT := iteratedCovGrad (I := I) g 0 2 2 T
   let HLT := iteratedCovGrad (I := I) g 0 2 2 LT
-  let Q : SmoothCcTensor g 0 2 → SmoothCcTensor g 2 2 := fun U =>
-    ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-      ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+  let Q : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 0 2 → Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 2 2 := fun U =>
+    Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
+      Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.ricciDecompositionPermutations Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.ricciDecompositionPairedPermutations Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s
   let Z := operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T
   let Cross := operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T +
     operatorFieldApply (I := I) (M := M) g 2 2 (Q T) LT
   let PairComm := oneMinusConnLapSmooth (I := I) g 0 2 Z -
     operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T -
     operatorFieldApply (I := I) (M := M) g 2 2 (Q T) LT + Z
-  let C : SmoothCcTensor g 4 2 :=
+  let C : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 4 2 :=
     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g gs -
       deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g
   let J := oneMinusConnLapSmooth (I := I) g 0 2
@@ -287,11 +260,11 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
     (oneMinusConnLapSmooth (I := I) g 0 2
         (operatorFieldApply (I := I) (M := M) g 4 2 C HT) -
       operatorFieldApply (I := I) (M := M) g 4 2 C HLT) - Z
-  let A := RicciDeTurckLowOrder.pathIntegrand
+  let A := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand
       (I := I) (M := M) g gBase T hdelta hdeltaZ s + K0
-  let B : SmoothCcTensor g 4 2 :=
-    lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ s + C +
-      (-2 * s : ℝ) • RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient
+  let B : Analysis.Integration.L2.SmoothSections.SmoothCcTensor g 4 2 :=
+    Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ s + C +
+      (-2 * s : ℝ) • DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient
         (I := I) (M := M) g gs T
   let Gcurv := covGrad (I := I) (M := M) g 0 3
       (pointwiseTensorCurv (I := I) (M := M) g 2 T) +
@@ -299,7 +272,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
       (covGrad (I := I) (M := M) g 0 2 T)
   let V := oneMinusConnLapSmooth (I := I) g 0 2
     (oneMinusConnLapSmooth (I := I) g 0 2 LT)
-  let Tr := DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
+  let Tr := DifferentialGeometry.Geometry.Metric.Contraction.cometricDoubleTraceField
     (I := I) g 2
   let P20 := operatorFieldApply (I := I) (M := M) g 4 2 Tr
       (operatorFieldApply (I := I) (M := M) g 4 4
@@ -329,14 +302,14 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
   have hdelta_quarter : delta ≤ 1 / 4 :=
     hdelta_le.trans (min_le_left _ _)
   have hdelta_third : delta ≤ 1 / 3 := hdelta_le.trans hdelta2third
-  have hbase : 0 < 1 - delta := by linarith
+  have hbase : 0 < 1 - delta := by linarith only [hdelta_quarter]
   have hsquare : (1 / 2 : ℝ) ≤ (1 - delta) ^ 2 := by
-    nlinarith [sq_nonneg delta]
+    nlinarith only [hdelta_quarter, sq_nonneg delta]
   let rate : ℝ := delta / (1 - delta) ^ 2
   have hrate : rate ≤ 2 * delta := by
     dsimp only [rate]
     rw [div_le_iff₀ (sq_pos_of_pos hbase)]
-    nlinarith [mul_le_mul_of_nonneg_left hsquare hdelta0]
+    nlinarith only [mul_le_mul_of_nonneg_left hsquare hdelta0]
   have hdelta_frac : delta ≤ e / (4 * (C5 + 1)) :=
     hdelta_le.trans (min_le_right _ _)
   have hdelta_scaled : delta * (4 * (C5 + 1)) ≤ e :=
@@ -351,8 +324,8 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
       calc
         4 * C5 * delta ≤ 4 * (C5 + 1) * delta := by
           apply mul_le_mul_of_nonneg_right _ hdelta0
-          nlinarith
-        _ ≤ e := by nlinarith
+          linarith only []
+        _ ≤ e := by nlinarith only [hdelta_scaled]
     exact h1.trans h2
   have hRrhoP : R ≤ rhoP :=
     hRle.trans ((min_le_right _ _).trans (min_le_left _ _))
@@ -390,7 +363,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
         e * z ^ 2 + Gmix * y ^ 2 * q ^ 2 := by
       calc
         2 * Cmix * y * z * q = 2 * z * (Cmix * y * q) := by ring
-        _ ≤ e * z ^ 2 + e⁻¹ * (Cmix * y * q) ^ 2 := two_mul_le_eps he
+        _ ≤ e * z ^ 2 + e⁻¹ * (Cmix * y * q) ^ 2 := two_mul_le_add_mul_sq he
         _ = e * z ^ 2 + Gmix * y ^ 2 * q ^ 2 := by
           dsimp only [Gmix]
           ring
@@ -400,14 +373,14 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
         |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun Yp.toFun| ≤
           C4 * rate * q ^ 2 + Cmix * y * z * q + C5 * rate * z ^ 2 := by
       have hYp : Yp = operatorFieldApply (I := I) (M := M) g 4 2
-          (lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ s +
-            (-2 * s : ℝ) • RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient
+          (Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ s +
+            (-2 * s : ℝ) • DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient
               (I := I) (M := M) g gs T) HLT := by
         dsimp only [Yp, B]
         congr 1
         module
       rw [hYp]
-      simpa only [V, LT, HLT, gs, rate, y, q, z] using hp
+      exact hp
     calc
       2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun Yp.toFun| ≤
           2 * (C4 * rate * q ^ 2 + Cmix * y * z * q +
@@ -421,7 +394,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
   have hdefect' :
       2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun Yd.toFun| ≤
         e * z ^ 2 + Gd * y ^ 4 := by
-    simpa only [Yd, B, C, Gcurv, V, LT, gs, y, z] using hd
+    exact hd
   have hcorner' :
       2 * (|tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P20.toFun| +
           |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun| +
@@ -432,11 +405,11 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
             |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun| +
             |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11R.toFun|) ≤
           Gk * y * q * z := by
-      simpa only [P20, P11L, P11R, Tr, HT, B, gs, V, LT, y, q, z] using hk
+      exact hk
     calc
       _ ≤ Gk * y * q * z := hk'
       _ = 2 * z * ((Gk * y * q) / 2) := by ring
-      _ ≤ e * z ^ 2 + e⁻¹ * ((Gk * y * q) / 2) ^ 2 := two_mul_le_eps he
+      _ ≤ e * z ^ 2 + e⁻¹ * ((Gk * y * q) / 2) ^ 2 := two_mul_le_add_mul_sq he
       _ ≤ e * z ^ 2 + Gcorner * y ^ 2 * q ^ 2 := by
         refine add_le_add le_rfl ?_
         calc
@@ -447,7 +420,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
           _ ≤ 1 * (Gcorner * y ^ 2 * q ^ 2) :=
             mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
           _ = Gcorner * y ^ 2 * q ^ 2 := one_mul _
-  have hpeel := ricciDeTurck_remainder_centered_commutator_decomposition (I := I) (M := M) g gBase T hTsymm
+  have hpeel := LowRegularity.Action.ricciDeTurck_remainder_centered_commutator_decomposition (I := I) (M := M) g gBase T hTsymm
     (lt_of_le_of_lt hdelta_third (by norm_num)) hdelta hdeltaZ s hs
   have hgs : metricPerturbationPathFromZero (I := I) (M := M) g T hdelta s = gs :=
     metricComparisonEndomorphism_pairing_balance (I := I) (M := M) g T
@@ -459,11 +432,11 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
       Tr, PairComm, Z, Q, HLT, HT, LT, K0, R0, gs] using hpeel
   have hnf : J + Cross = Yc + Yp - Yd - P20 - P11L - P11R := by
     rw [hpeel']
-    module
+    exact sub_add_cancel _ _
   have hcarrier' :
       2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun Yc.toFun| ≤
         e * z ^ 2 + Lc := by
-    simpa only [Yc, V, A, LT, e, z] using hcarrier
+    exact hcarrier
   have hfinal := center_sum_h5 (I := I) (M := M) g V J Cross Yc Yp Yd
     P20 P11L P11R eta e Lc C4 Gmix Gd Gcorner G y q z rfl rfl
     hC4 hGmix hGd hGcorner hnf hcarrier' hprincipal' hdefect' hcorner'
@@ -475,6 +448,6 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
       at hfinal ⊢
   exact hfinal
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing
 
 end

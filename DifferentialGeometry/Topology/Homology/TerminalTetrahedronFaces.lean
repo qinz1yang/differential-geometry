@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Homology.TetrahedronConeHomotopy
-import DifferentialGeometry.Topology.Homology.ConeSphereHomotopy
-import DifferentialGeometry.Topology.Simplex.FaceCompatibility
+module
+
+public import DifferentialGeometry.Topology.Homology.ConeSphereHomotopy
+public import DifferentialGeometry.Topology.Homology.TetrahedronConeHomotopy
+
+public section
 
 noncomputable section
 namespace DifferentialGeometry.Topology

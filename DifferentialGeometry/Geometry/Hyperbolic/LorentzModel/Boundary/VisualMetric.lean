@@ -2,19 +2,24 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Homeomorphism
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann.Basic
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Homeomorphism
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann.Basic
+public import DifferentialGeometry.Analysis.Normed.SquaredTriangle
+
+@[expose] public section
 
 noncomputable section
 
 open Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.BoundaryVisual
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open BoundaryTopology HyperbolicGeometry HyperbolicTransitive
-open HyperbolicConvexity GromovBoundary AsymptoticRays BoundaryHomeomorph Busemann
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic AsymptoticRays Busemann
 
 variable {n : ℕ}
 
@@ -42,7 +47,7 @@ theorem bratioB_pos {a b : BoundaryH n} (hab : a ≠ b) : 0 < bratioB a b :=
   lt_of_le_of_ne (bratioB_nonneg a b) (fun h => hab (boundary_eq_of_bratioB_eq_zero h.symm))
 
 theorem continuous_bratioB_right (b : BoundaryH n) : Continuous (fun a => bratioB a b) :=
-  (continuous_lorB_pair.comp (isEmbedding_val.continuous.prodMk continuous_const)).neg
+  (ContinuousAction.continuous_lorB_pair.comp (isEmbedding_val.continuous.prodMk continuous_const)).neg
 
 def chordDist (a b : BoundaryH n) : ℝ := dist (spatial a) (spatial b)
 
@@ -167,9 +172,9 @@ theorem tendsto_interiorRatio (o : HUpper n) {x y : ℕ → HUpper n}
   have hoy : Tendsto (fun k => (o.val, radial (y k))) atTop (nhds (o.val, b.val)) := by
     rw [nhds_prod_eq]
     exact tendsto_const_nhds.prodMk hy
-  have hnum := ((continuous_lorB_pair.tendsto _).comp hxy).neg
-  have hdenx := ((continuous_lorB_pair.tendsto _).comp hox).neg
-  have hdeny := ((continuous_lorB_pair.tendsto _).comp hoy).neg
+  have hnum := ((ContinuousAction.continuous_lorB_pair.tendsto _).comp hxy).neg
+  have hdenx := ((ContinuousAction.continuous_lorB_pair.tendsto _).comp hox).neg
+  have hdeny := ((ContinuousAction.continuous_lorB_pair.tendsto _).comp hoy).neg
   have h := hnum.div (hdenx.mul hdeny) (mul_pos (height_pos o a) (height_pos o b)).ne'
   change Tendsto (fun k => -lorB (radial (x k)) (radial (y k)) /
     ((-lorB o.val (radial (x k))) * (-lorB o.val (radial (y k)))))
@@ -200,12 +205,12 @@ theorem ratio_le_two (hn : 1 ≤ n) (o : HUpper n) (a b : BoundaryH n) :
 
 theorem bratioB_triangle (a b c : BoundaryH n) :
     bratioB a c ≤ 2 * (bratioB a b + bratioB b c) := by
-  have h := sdot_self_nonneg ((a.val - b.val) + (c.val - b.val))
-  simp only [sdot_add_left, sdot_add_right, sdot_sub_left, sdot_sub_right,
-    sdot_self_of_boundary, sdot_comm b.val a.val, sdot_comm c.val a.val,
-    sdot_comm c.val b.val] at h
-  simp only [bratioB, lorB, a.tc_eq, b.tc_eq, c.tc_eq]
-  linarith
+  have h := DifferentialGeometry.Analysis.Normed.dist_sq_le_two_mul_add_dist_sq
+    (spatial a) (spatial b) (spatial c)
+  have h' : chordDist a c ^ 2 ≤ 2 * (chordDist a b ^ 2 + chordDist b c ^ 2) := by
+    simpa only [chordDist] using h
+  rw [chordDist_sq, chordDist_sq, chordDist_sq] at h'
+  nlinarith
 
 theorem ratio_triangle (hn : 1 ≤ n) (o : HUpper n) (a b c : BoundaryH n) :
     ratio o a c ≤ 2 * (ratio o a b + ratio o b c) := by
@@ -279,7 +284,10 @@ def tripleCenter (a b c : BoundaryH n)
       have hu := bratioB_pos hab
       have hv := bratioB_pos hac
       have hw := bratioB_pos hbc
-      simp only [tc_smul, tc_add, a.tc_eq, b.tc_eq, mul_one]
+      have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+        intro r v
+        simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+      simp only [hsmul, tc_add, a.tc_eq, b.tc_eq, mul_one]
       positivity }
 
 theorem tripleCenter_val (a b c : BoundaryH n)
@@ -331,4 +339,4 @@ theorem exists_triple_center (a b c : BoundaryH n)
     field_simp
     nlinarith [hD2]
 
-end DifferentialGeometry.BoundaryVisual
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

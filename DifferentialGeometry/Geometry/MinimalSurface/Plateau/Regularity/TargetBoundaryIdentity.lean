@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryIdentity
-import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
-import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
-import Mathlib.Topology.TietzeExtension
+module
+
+public import Mathlib.Topology.TietzeExtension
+public import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryIdentity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarComposition
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+public import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
+
+public section
 
 section
 
@@ -20,8 +24,8 @@ variable {E M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [MetricSpace X]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem diskTrace_eq_of_intrinsic_energy_bounded_ae_limit
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (ι : X → M) (hι : ∀ x y, edist x y = riemannianEDistOf g (ι x) (ι y))
@@ -71,7 +75,7 @@ theorem diskTrace_eq_of_intrinsic_energy_bounded_ae_limit
     rwa [heq] at h
   have hboundaryf (z : ℂ) (hz : ‖z‖ = 1) :
       Tendsto (fun n => f n z) atTop (𝓝 (ηbar z)) := by
-    obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one hz
+    obtain ⟨θ, hθ⟩ := Analysis.Calculus.exists_diskBoundary_eq_of_norm_eq_one hz
     have h := hP.continuous.continuousAt.tendsto.comp (hboundary θ)
     have heq : ηbar (diskBoundary θ) = P (ι (η θ)) := by
       have hh := congrFun hηbar θ
@@ -89,7 +93,7 @@ theorem diskTrace_eq_of_intrinsic_energy_bounded_ae_limit
   have hidentity := Analysis.disk_boundary_eq_of_lipschitz_sequence_energy_bound
     f qP ηbar L hf haef hboundaryf ηbar.continuous.continuousOn hEf
   have hp : (diskBoundary θ₀ : ℂ) ∈ sphere (0 : ℂ) 1 := by
-    simpa only [mem_sphere, dist_zero_right] using diskBoundary_norm_coe θ₀
+    simpa only [mem_sphere, dist_zero_right] using DifferentialGeometry.Analysis.Calculus.diskBoundary_norm_coe θ₀
   have hh := hidentity (diskBoundary θ₀) hp
   have hbval : ηbar (diskBoundary θ₀) = ηP θ₀ := congrFun hηbar θ₀
   have hz : min (dist (η θ₀) a) 1 = 0 := by

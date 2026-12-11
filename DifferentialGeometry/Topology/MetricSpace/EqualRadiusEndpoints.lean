@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+
+public section
 
 set_option autoImplicit false
 

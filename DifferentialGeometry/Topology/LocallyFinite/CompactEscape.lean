@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocallyFinite.Superlevel
-import Mathlib.Topology.Compactness.LocallyFinite
+module
+
+public import Mathlib.Topology.Compactness.LocallyFinite
+public import DifferentialGeometry.Topology.LocallyFinite.Superlevel
+
+public section
 
 set_option autoImplicit false
 open Set Filter

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
-import Mathlib.MeasureTheory.Function.L2Space
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+
+public section
 
 noncomputable section
 
@@ -19,6 +23,11 @@ theorem exists_continuousLinearMap_hasWeakPartialDeriv
       (∀ x, DeGiorgi.HasWeakPartialDeriv j (D x) (A x) Ω₀) ∧ ‖D‖ ≤ (C : ℝ) := by
   classical
   choose F hF hnorm using hderiv
+  let : IsLocallyFiniteMeasure (volume.restrict Ω₀) := inferInstance
+  let : AddCommMonoid (Lp ℝ 2 (volume.restrict Ω₀)) := inferInstance
+  let : SMul ℝ (Lp ℝ 2 (volume.restrict Ω₀)) := inferInstance
+  let : SMul ℝ (Lp ℝ 2 (volume.restrict Ω)) := inferInstance
+  let : SMul ℝ X := inferInstance
   have hA (x : X) : LocallyIntegrable (A x) (volume.restrict Ω₀) :=
     ((Lp.memLp (A x)).mono_measure (Measure.restrict_mono hsub le_rfl)).locallyIntegrable
       (by norm_num)

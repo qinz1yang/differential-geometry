@@ -1,16 +1,22 @@
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Metric.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Topology.Manifold.Background
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+
 
 open Bundle
+open DifferentialGeometry.Topology.Manifold.Background
 open scoped Manifold ContDiff Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -32,6 +38,14 @@ structure PointedRiemannianManifold
 namespace PointedRiemannianManifold
 
 variable {I : ModelWithCorners Real E H}
+
+attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
+  PointedRiemannianManifold.t2
+
+instance instRegularSpace
+    (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) : RegularSpace L.M := by
+  let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace L.M
+  infer_instance
 
 def repoint (X : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : X.M) :
     PointedRiemannianManifold.{u, uE, uH} (I := I) :=
@@ -146,5 +160,5 @@ theorem subseq
 
 end SeqMetricComplete
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

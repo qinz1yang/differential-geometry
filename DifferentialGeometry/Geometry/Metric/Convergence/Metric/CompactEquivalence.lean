@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
+public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
+
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E]
@@ -25,28 +28,28 @@ theorem exists_metric_uniform_equivalent_on_compact
     (G : ℝ → SmoothRiemannianMetric I M)
     (R : SmoothRiemannianMetric I M)
     {J : Set ℝ} (hJ : IsCompact J) {K : Set M} (hK : IsCompact K)
-    (hG : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (G t) x)) :
+    (hG : Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (G t) x)) :
     ∃ L : ℝ, 1 ≤ L ∧
-      ∀ t ∈ J, MetricUniformEquivalentOn (I := I) K R (G t) L := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let DRef := RealTimeInterval.univ 0
-  let GRef := (stationaryMetricFamily (I := I) (M := M) R).metric
-  have hGRef : MetricFamilySmoothOn (I := I) (M := M) DRef GRef := by
+      ∀ t ∈ J, Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K R (G t) L := by
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let DRef := Analysis.TimeInterval.RealTimeInterval.univ 0
+  let GRef := (Family.stationaryMetricFamily (I := I) (M := M) R).metric
+  have hGRef : Family.MetricFamilySmoothOn (I := I) (M := M) DRef GRef := by
     simpa only [GRef] using
-      metricFamilySmoothOn_stationary (I := I) (M := M) R DRef
-  have hR : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun _ x => Tensor0SBundle.metricTensorField (I := I) R x) := by
-    have h := metricTensor_cont_restrict_of_metricFamilySmoothOn
+      Family.metricFamilySmoothOn_stationary (I := I) (M := M) R DRef
+  have hR : Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
+      (fun _ x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) R x) := by
+    have h := Family.metricTensor_cont_restrict_of_metricFamilySmoothOn
       (I := I) (M := M) (K := J) GRef hGRef (fun _ _ => Set.mem_univ _)
-    simpa only [GRef, stationaryMetricFamily] using h
+    simpa only [GRef, Family.stationaryMetricFamily] using h
   obtain ⟨C₁, -, hupper⟩ :=
-    exists_tensor_quadratic_bound_on_compact (I := I) (M := M)
-      GRef (fun t x => Tensor0SBundle.metricTensorField (I := I) (G t) x)
+    Family.exists_tensor_quadratic_bound_on_compact (I := I) (M := M)
+      GRef (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (G t) x)
       hJ hK hR hG
   obtain ⟨C₂, -, hlower⟩ :=
-    exists_tensor_quadratic_bound_on_compact (I := I) (M := M)
-      G (fun _ x => Tensor0SBundle.metricTensorField (I := I) R x)
+    Family.exists_tensor_quadratic_bound_on_compact (I := I) (M := M)
+      G (fun _ x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) R x)
       hJ hK hG hR
   let L : ℝ := max 1 (max C₁ C₂)
   have hL : 1 ≤ L := le_max_left _ _
@@ -72,11 +75,11 @@ theorem exists_metric_uniform_equivalent_on_compact
   have hu0 := hupper t ht x hx v
   have hl0 := hlower t ht x hx v
   have huAbs : |(G t).inner x v v| ≤ C₁ * R.inner x v v := by
-    simpa only [quad02, Tensor0SBundle.metricTensorField_apply, GRef,
-      stationaryMetricFamily] using hu0
+    simpa only [tensorQuadraticForm, Connection.MetricCompatibility.Tensor.metricTensorField_apply, GRef,
+      Family.stationaryMetricFamily] using hu0
   have hlAbs : |R.inner x v v| ≤ C₂ * (G t).inner x v v := by
-    simpa only [quad02, Tensor0SBundle.metricTensorField_apply, GRef,
-      stationaryMetricFamily] using hl0
+    simpa only [tensorQuadraticForm, Connection.MetricCompatibility.Tensor.metricTensorField_apply, GRef,
+      Family.stationaryMetricFamily] using hl0
   have hu : (G t).inner x v v ≤ C₁ * R.inner x v v :=
     (le_abs_self _).trans huAbs
   have hl : R.inner x v v ≤ C₂ * (G t).inner x v v :=
@@ -94,18 +97,18 @@ theorem exists_metric_uniform_equivalent_on_compact
 
 theorem exists_metric_uniform_equivalent_on_compact_of_metricFamilySmoothOn
     [T2Space M]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (G : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G)
+    (hG : Family.MetricFamilySmoothOn (I := I) (M := M) D G)
     {J : Set ℝ} (hJ : IsCompact J) (hJD : J ⊆ D.carrier)
     {K : Set M} (hK : IsCompact K)
     (R : SmoothRiemannianMetric I M) :
     ∃ L : ℝ, 1 ≤ L ∧
-      ∀ t ∈ J, MetricUniformEquivalentOn (I := I) K R (G t) L :=
+      ∀ t ∈ J, Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K R (G t) L :=
   exists_metric_uniform_equivalent_on_compact (I := I) (M := M)
     G R hJ hK
-    (metricTensor_cont_restrict_of_metricFamilySmoothOn
+    (Family.metricTensor_cont_restrict_of_metricFamilySmoothOn
       (I := I) (M := M) G hG hJD)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence

@@ -1,6 +1,24 @@
-import DifferentialGeometry.Topology.VectorField.CollarPullback
-import DifferentialGeometry.Topology.VectorField.PullbackRestriction
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Compactness.Strip
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
+public import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
+public import DifferentialGeometry.Topology.VectorField.FiniteZeros
+public import DifferentialGeometry.Topology.VectorField.OpenRestriction
+public import DifferentialGeometry.Topology.VectorField.PullbackRestriction
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -34,12 +52,12 @@ theorem exists_nonvanishing_collar_restriction
   let W0 := _root_.VectorField.mpullback (J.prod (𝓡∂ 1)) I e (fun y : Y => V y.val)
   have hW0 : ContMDiff (J.prod (𝓡∂ 1)) (J.prod (𝓡∂ 1)).tangent ∞
       (fun q => (⟨q, W0 q⟩ : TangentBundle (J.prod (𝓡∂ 1)) S)) := by
-    have hVr := contMDiff_tangentSection_restrict_opens Y hV.contMDiffOn
+    have hVr := contMDiff_restrict Y hV.contMDiffOn
     intro q
     exact contMDiffAt_mpullback_partialDiffeomorph e.toPartialDiffeomorph (by simp)
       (by trivial) (hVr (e q))
   have hopen : IsOpen {q : S | W0 q ≠ 0} :=
-    (DifferentialGeometry.VectorBundle.isClosed_zeroSet ℝ hW0.continuous).isOpen_compl
+    (DifferentialGeometry.Topology.VectorField.VectorBundle.isClosed_zeroSet ℝ hW0.continuous).isOpen_compl
   obtain ⟨δ, hδ, hδε, hstrip⟩ := DifferentialGeometry.Topology.exists_shorter_strip_image_subset
     (Fact.out : (0 : ℝ) < ε) continuous_id (S.isOpen.isOpenMap_subtype_val _ hopen)
     (fun p => ⟨⟨_, hS p⟩, fun h => hn ⟨_, hS p⟩ rfl

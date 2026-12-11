@@ -1,20 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness
-import DifferentialGeometry.Geometry.Curvature.Line
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.Examples
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+module
+
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
+public import DifferentialGeometry.Geometry.Metric.Family.MetricFamilyContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.Window
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -30,26 +30,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M]
 variable [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-omit [IsManifold I 1 M] [CompleteSpace E] [SigmaCompactSpace M] in
-theorem ricciTensor_eq_zero_of_tendsto_ricciTensor
-    {hSeq : Nat -> SmoothRiemannianMetric I M} {hInf : SmoothRiemannianMetric I M}
-    (hric : forall (k : Nat) (x : M) (v w : TangentSpace I x),
-      ricciTensor (I := I) (hSeq k) x v w = 0)
-    (hconv : forall (x : M) (v w : TangentSpace I x),
-      Tendsto (fun k : Nat => ricciTensor (I := I) (hSeq k) x v w) atTop
-        (nhds (ricciTensor (I := I) hInf x v w))) :
-    forall (x : M) (v w : TangentSpace I x), ricciTensor (I := I) hInf x v w = 0 := by
-  intro x v w
-  have hzero : Tendsto (fun k : Nat => ricciTensor (I := I) (hSeq k) x v w) atTop
-      (nhds (0 : Real)) := by
-    have hconst : (fun k : Nat => ricciTensor (I := I) (hSeq k) x v w) =
-        fun _ : Nat => (0 : Real) := by
-      funext k
-      exact hric k x v w
-    rw [hconst]
-    exact tendsto_const_nhds
-  exact tendsto_nhds_unique (hconv x v w) hzero
-
 omit [SigmaCompactSpace M] in
 theorem nonempty_sameManifoldLimitEquationData_of_tendsto_ricciTensor
     {hSeq : Nat -> SmoothRiemannianMetric I M} {hInf : SmoothRiemannianMetric I M}
@@ -58,48 +38,12 @@ theorem nonempty_sameManifoldLimitEquationData_of_tendsto_ricciTensor
     (hconv : forall (x : M) (v w : TangentSpace I x),
       Tendsto (fun k : Nat => ricciTensor (I := I) (hSeq k) x v w) atTop
         (nhds (ricciTensor (I := I) hInf x v w)))
-    (D : RealTimeInterval) :
+    (D : Analysis.TimeInterval.RealTimeInterval) :
     Nonempty (SameManifoldLimitEquationData (I := I) (fun _ : Real => hInf) D) :=
   ⟨SameManifoldLimitEquationData.ofSolution (I := I) D
-    (PDE.RicciFlow.SolutionOn.const hInf D)
-    (PDE.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero hInf
-      (ricciTensor_eq_zero_of_tendsto_ricciTensor hric hconv) D)⟩
-
-omit [IsManifold I 1 M] [CompleteSpace E] [SigmaCompactSpace M] in
-theorem hasDerivWithinAt_ricciTensor_limit_of_locally_uniform_deriv
-    (D : RealTimeInterval)
-    (g : Nat -> Real -> SmoothRiemannianMetric I M) (gInf : Real -> SmoothRiemannianMetric I M)
-    {x : M} (X Y : TangentSpace I x) {t0 : Real} (ht0 : t0 ∈ D.regular)
-    {dInf : Real}
-    (hfun : forall s : Real, s ∈ D.regular -> Tendsto (fun k : Nat => (g k s).inner x X Y)
-      atTop (nhds ((gInf s).inner x X Y)))
-    (hdiff : forall k : Nat, DifferentiableOn Real
-      (fun s : Real => (g k s).inner x X Y) D.regular)
-    (hderiv : TendstoLocallyUniformlyOn
-      (fun k : Nat => deriv (fun s : Real => (g k s).inner x X Y)) (fun _ : Real => dInf)
-      atTop D.regular)
-    (hric : Tendsto (fun k : Nat => ricciTensor (I := I) (g k t0) x X Y) atTop
-      (nhds (ricciTensor (I := I) (gInf t0) x X Y)))
-    (heq : forall k : Nat, HasDerivWithinAt (fun s : Real => (g k s).inner x X Y)
-      ((-2 : Real) * ricciTensor (I := I) (g k t0) x X Y) D.carrier t0) :
-    HasDerivWithinAt (fun s : Real => (gInf s).inner x X Y)
-      ((-2 : Real) * ricciTensor (I := I) (gInf t0) x X Y) D.carrier t0 := by
-  have hlim : HasDerivAt (fun s : Real => (gInf s).inner x X Y) dInf t0 :=
-    hasDerivAt_of_tendsto_locally_uniformly_on' D.regular_isOpen hderiv
-      (Eventually.of_forall hdiff) hfun ht0
-  have hpt : Tendsto (fun k : Nat => deriv (fun s : Real => (g k s).inner x X Y) t0) atTop
-      (nhds dInf) := hderiv.tendsto_at ht0
-  have hpt' : Tendsto (fun k : Nat => (-2 : Real) * ricciTensor (I := I) (g k t0) x X Y)
-      atTop (nhds ((-2 : Real) * ricciTensor (I := I) (gInf t0) x X Y)) :=
-    hric.const_mul (-2)
-  have hderiv_eq : (fun k : Nat => deriv (fun s : Real => (g k s).inner x X Y) t0) =
-      fun k : Nat => (-2 : Real) * ricciTensor (I := I) (g k t0) x X Y := by
-    funext k
-    exact ((heq k).hasDerivAt (D.regular_mem_nhds ht0)).deriv
-  have hdInf : dInf = (-2 : Real) * ricciTensor (I := I) (gInf t0) x X Y :=
-    tendsto_nhds_unique (hderiv_eq ▸ hpt) hpt'
-  rw [hdInf] at hlim
-  exact hlim.hasDerivWithinAt
+    (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const hInf)
+    (DifferentialGeometry.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero hInf
+      (DifferentialGeometry.Geometry.Metric.ricciTensor_eq_zero_of_tendsto_ricciTensor hric hconv) D)⟩
 
 theorem nonempty_sameManifoldLimitEquationData_of_stationary_jet_convergence
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
@@ -111,50 +55,20 @@ theorem nonempty_sameManifoldLimitEquationData_of_stationary_jet_convergence
     (hlowInf : forall (x : M) (ξ : TangentSpace I x),
       lam * gRef.inner x ξ ξ <= hInf.inner x ξ ξ)
     (hbddSeq : forall (k : Nat) (x : M) (a : Nat), a <= 2 ->
-      metricCovDerivNorm (I := I) a (hSeq k) gRef x <= B)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (hSeq k) gRef x <= B)
     (hbddInf : forall (x : M) (a : Nat), a <= 2 ->
-      metricCovDerivNorm (I := I) a hInf gRef x <= B)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a hInf gRef x <= B)
     (hconv : forall (x : M) (ε : Real), 0 < ε -> exists k0 : Nat,
       forall k : Nat, k0 <= k -> forall a : Nat, a <= 2 ->
-        metricDerivNorm (I := I) a (hSeq k) hInf gRef x < ε)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a (hSeq k) hInf gRef x < ε)
     (hricFlat : forall (k : Nat) (x : M) (v w : TangentSpace I x),
       ricciTensor (I := I) (hSeq k) x v w = 0)
-    (D : RealTimeInterval) :
+    (D : Analysis.TimeInterval.RealTimeInterval) :
     Nonempty (SameManifoldLimitEquationData (I := I) (fun _ : Real => hInf) D) :=
   nonempty_sameManifoldLimitEquationData_of_tendsto_ricciTensor hricFlat
-    (fun x v w => tendsto_ricciTensor_of_jetConvergence (I := I) gRef x hSeq hInf lam B
+    (fun x v w => DifferentialGeometry.Geometry.Metric.Convergence.Curvature.tendsto_ricciTensor_of_jetConvergence (I := I) gRef x hSeq hInf lam B
       hlam hB (fun k => hlowSeq k x) (hlowInf x) (fun k a ha => hbddSeq k x a ha)
       (hbddInf x) (hconv x) v w) D
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [IsManifold I 1 M] in
-theorem hasDerivWithinAt_ricciTensor_limit_of_stationary_sequence
-    (D : RealTimeInterval) {t0 : Real} (ht0 : t0 ∈ D.regular)
-    (hSeq : Nat -> SmoothRiemannianMetric I M) (hInf : SmoothRiemannianMetric I M)
-    {x : M} (X Y : TangentSpace I x)
-    (hfun : Tendsto (fun k : Nat => (hSeq k).inner x X Y) atTop (nhds (hInf.inner x X Y)))
-    (hricFlat : forall (k : Nat) (x : M) (v w : TangentSpace I x),
-      ricciTensor (I := I) (hSeq k) x v w = 0)
-    (hric : Tendsto (fun k : Nat => ricciTensor (I := I) (hSeq k) x X Y) atTop
-      (nhds (ricciTensor (I := I) hInf x X Y))) :
-    HasDerivWithinAt (fun _ : Real => hInf.inner x X Y)
-      ((-2 : Real) * ricciTensor (I := I) hInf x X Y) D.carrier t0 := by
-  have hderiv : TendstoLocallyUniformlyOn (fun (_ : Nat) (_ : Real) => (0 : Real))
-      (fun (_ : Real) => (0 : Real)) atTop D.regular :=
-    have hconst : Tendsto (fun _ : Nat => (0 : Real)) atTop (nhds (0 : Real)) :=
-      tendsto_const_nhds
-    (hconst.tendstoUniformlyOn_const D.regular).tendstoLocallyUniformlyOn
-  refine hasDerivWithinAt_ricciTensor_limit_of_locally_uniform_deriv (I := I) D
-    (fun (_ : Nat) (_ : Real) => hSeq _) (fun (_ : Real) => hInf) X Y ht0 (dInf := 0)
-    (fun _ _ => hfun) (fun k => differentiableOn_const _) ?_ hric ?_
-  · have hzero : (fun k : Nat => deriv (fun _ : Real => (hSeq k).inner x X Y)) =
-        fun (_ : Nat) (_ : Real) => (0 : Real) := by
-      funext k s
-      exact (hasDerivAt_const s ((hSeq k).inner x X Y)).deriv
-    rw [hzero]
-    exact hderiv
-  · intro k
-    rw [hricFlat k x X Y, mul_zero]
-    exact (hasDerivAt_const t0 ((hSeq k).inner x X Y)).hasDerivWithinAt
 
 end General
 
@@ -217,15 +131,16 @@ theorem scaleLineMetric_not_solution (h : SmoothRiemannianMetric 𝓘(Real, Real
     change (1 : Real) ≠ 0
     exact one_ne_zero
   have hK : 0 < h.inner x X X := h.pos x X hX
-  have hagree : H.solution.family.metric (-1 / 2) = scaleLineMetric h (-1 / 2) :=
+  have hagree : H.solution.metric (-1 / 2) = scaleLineMetric h (-1 / 2) :=
     H.agrees (-1 / 2) ht0c
   have hric0 : H.solution.ricciAt (-1 / 2) x (vec2 X X) = 0 := by
     change (DifferentialGeometry.Geometry.Curvature.metricRicciAt
-      (H.solution.family.metric (-1 / 2)) x) (vec2 X X) = 0
+      (H.solution.metric (-1 / 2)) x) (vec2 X X) = 0
     rw [hagree]
     exact metricRicciAt_scaleLineMetric_eq_zero h (-1 / 2) x X X
   have heq := H.isSolution.equation ⟨-1 / 2, ht0⟩ x X X
-  rw [PDE.RicciFlow.RicciAtFamily.toTensorField_apply, hric0, mul_zero] at heq
+  rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField_apply, hric0, mul_zero,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] at heq
   have hcongr := heq.congr
     (fun y hy => by rw [H.agrees y hy])
     (by rw [hagree])
@@ -245,7 +160,7 @@ noncomputable def ancientMetricSubsequenceConst
   limit := fun _ : Real => h
   converges := by
     intro n K _ p ε hε
-    exact ⟨0, fun k _ t _ => by rw [metricDerivNormSupOn_self]; exact hε⟩
+    exact ⟨0, fun k _ t _ => by rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNormSupOn_self]; exact hε⟩
 
 noncomputable def ancientMetricSubsequenceScaleLineMetric
     (h : SmoothRiemannianMetric 𝓘(Real, Real) Real) :
@@ -256,15 +171,15 @@ noncomputable def ancientMetricSubsequenceScaleLineMetric
   limit := fun t : Real => scaleLineMetric h t
   converges := by
     intro n K _ p ε hε
-    exact ⟨0, fun k _ t _ => by rw [metricDerivNormSupOn_self]; exact hε⟩
+    exact ⟨0, fun k _ t _ => by rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNormSupOn_self]; exact hε⟩
 
 theorem nonempty_sameManifoldLimitEquationData_line
     (h : SmoothRiemannianMetric 𝓘(Real, Real) Real) :
     Nonempty (SameManifoldLimitEquationData (I := 𝓘(Real, Real)) (M := Real)
       (fun _ : Real => h) (arcInterval 1)) :=
   ⟨SameManifoldLimitEquationData.ofSolution (I := 𝓘(Real, Real)) (arcInterval 1)
-    (PDE.RicciFlow.SolutionOn.const h (arcInterval 1))
-    (PDE.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero h
+    (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const h)
+    (DifferentialGeometry.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero h
       (fun x v w => ricciTensor_line_eq_zero h x v w) (arcInterval 1))⟩
 
 theorem scaleLineMetric_zero_inner (h : SmoothRiemannianMetric 𝓘(Real, Real) Real)
@@ -298,4 +213,4 @@ theorem exists_ancientMetricSubsequence_limit_equation_holds_and_fails :
 
 end Line
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,5 +1,9 @@
-import Mathlib.Order.OrderIsoNat
-import Mathlib.Data.Set.Finite.Basic
+module
+
+public import Mathlib.Order.OrderIsoNat
+public import Mathlib.Data.Set.Finite.Basic
+
+public section
 
 set_option autoImplicit false
 
@@ -22,7 +26,6 @@ theorem exists_forall_ge_of_or_succ_lt {f : ℕ → α} (hf : Antitone f)
 end Antitone
 
 namespace DifferentialGeometry.Topology
-
 
 theorem exists_eventually_eq_of_antitone_surviving
     {ι : Type*} {alive active : ℕ → Set ι}
@@ -58,6 +61,5 @@ theorem exists_eventually_eq_of_antitone_surviving
     by_contra hxn
     exact (hi ▸ ⟨ha.symm ▸ hactive _ hx, hxn⟩ :
       x ∈ alive (max N₁ N₂) \ active (max N₁ N₂)).2 hx
-
 
 end DifferentialGeometry.Topology

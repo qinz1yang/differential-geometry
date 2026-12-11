@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.ChartNetBound
-import DifferentialGeometry.Analysis.Convex.HyperbolicSine
+module
+
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import DifferentialGeometry.Analysis.Convex.HyperbolicSine
+
+public section
 
 set_option autoImplicit false
 

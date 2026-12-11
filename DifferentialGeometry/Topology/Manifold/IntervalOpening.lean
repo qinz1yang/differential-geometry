@@ -1,8 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+
+@[expose] public section
 
 noncomputable section
 open Set Filter
@@ -42,18 +47,6 @@ private theorem deriv_intervalOpening_pos (b c : ℝ) {x : ℝ} (hx : x < c) :
   have hcx : 0 < c - x := sub_pos.mpr hx
   positivity
 
-private theorem strictMonoOn_intervalOpening (b c : ℝ) :
-    StrictMonoOn (intervalOpening b c) (Iio c) := by
-  apply strictMonoOn_of_deriv_pos (convex_Iio c) (contDiffOn_intervalOpening b c).continuousOn
-  intro x hx
-  exact deriv_intervalOpening_pos b c (by simpa only [interior_Iio, mem_Iio] using hx)
-
-private theorem tendsto_intervalOpening_atBot (b c : ℝ) :
-    Tendsto (intervalOpening b c) atBot atBot := by
-  apply tendsto_id.congr'
-  filter_upwards [eventually_le_atBot b] with x hx
-  exact (intervalOpening_eq_self hx).symm
-
 private theorem tendsto_intervalOpening_atTop {b c : ℝ} (hbc : b < c) :
     Tendsto (intervalOpening b c) (𝓝[<] c) atTop := by
   have hden : Tendsto (fun x : ℝ => c - x) (𝓝[<] c) (𝓝[>] 0) := by
@@ -80,7 +73,9 @@ private theorem surjOn_intervalOpening {b c : ℝ} (hbc : b < c) :
   exact isPreconnected_Iio.intermediate_value_Iii (l₁ := atBot) (l₂ := 𝓝[<] c)
     (le_principal_iff.mpr (eventually_lt_atBot c)) inf_le_right
     (contDiffOn_intervalOpening b c).continuousOn
-    (tendsto_intervalOpening_atBot b c) (tendsto_intervalOpening_atTop hbc) hy
+    (tendsto_id.congr' (by
+      filter_upwards [eventually_le_atBot b] with x hx
+      exact (intervalOpening_eq_self hx).symm)) (tendsto_intervalOpening_atTop hbc) hy
 
 theorem exists_diffeomorph_Iio_real_eq_self {b c : ℝ} (hbc : b < c) :
     let U : TopologicalSpace.Opens ℝ := ⟨Iio c, isOpen_Iio⟩
@@ -91,7 +86,10 @@ theorem exists_diffeomorph_Iio_real_eq_self {b c : ℝ} (hbc : b < c) :
   let : OrderTopology U := inferInstanceAs (OrderTopology (Iio c))
   let F : U → ℝ := fun x => intervalOpening b c x
   have hm : StrictMono F := fun x y hxy =>
-    strictMonoOn_intervalOpening b c x.property y.property hxy
+    (strictMonoOn_of_deriv_pos (convex_Iio c) (contDiffOn_intervalOpening b c).continuousOn
+      (fun z hz => deriv_intervalOpening_pos b c
+        (by simpa only [interior_Iio, mem_Iio] using hz)))
+      x.property y.property hxy
   have hs : Function.Surjective F := by
     intro y
     obtain ⟨x, hx, hxy⟩ := surjOn_intervalOpening hbc (mem_univ y)

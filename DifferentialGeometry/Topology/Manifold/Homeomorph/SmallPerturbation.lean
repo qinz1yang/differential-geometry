@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Homeomorph.SmallPerturbation
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.Manifold.ModelTransport
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.SmallPerturbation
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.ModelTransport
+
+public section
+
 open Set Topology
 
 namespace DifferentialGeometry.Topology.Manifold
@@ -35,7 +40,7 @@ theorem exists_continuousOn_pos_image_eq_of_isOpen
   have himage : IsOpen (h '' U) :=
     isOpen_image_of_continuousOn_injOn (E := H) hU hhcont hhinj
   obtain ⟨ε, hεcont, hεpos, hεle, hε⟩ :=
-    DifferentialGeometry.Topology.PiecewiseLinear.exists_continuousOn_pos_image_eq_of_dist_lt
+    DifferentialGeometry.Topology.Homeomorph.exists_continuousOn_pos_image_eq_of_dist_lt
       hh himage (CompactExhaustion.choice U) φ hφ hpos
   refine ⟨ε, hεcont, hεpos, hεle, ?_⟩
   intro f hf hfinj hclose

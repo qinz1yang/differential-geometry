@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.FreshDenseSelection
-import DifferentialGeometry.External.Schoenflies.StageTransition
+module
+
+public import DifferentialGeometry.External.Schoenflies.FreshDenseSelection
+public import DifferentialGeometry.External.Schoenflies.StageTransition
+
+@[expose] public section
 
 /-!
 # Quantitative successor stages

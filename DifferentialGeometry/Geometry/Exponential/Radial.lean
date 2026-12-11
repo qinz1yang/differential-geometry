@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Rescaling
-import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+public import DifferentialGeometry.Geometry.Geodesic.Maximal.Rescaling
+
+@[expose] public section
 
 open Filter Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
-open Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Maximal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -54,19 +58,18 @@ theorem exists_isGeodesicOnWithInitial_eqOn_expMap [T2Space (TangentBundle I M)]
 theorem hasGeodesicEquationAt_expMap_smul [T2Space (TangentBundle I M)]
     (g : SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p) {t : ℝ}
     (ht : t • v ∈ expDomain g p) :
-    HasGeodesicEquationAt g (fun s : ℝ => expMap g p (s • v)) t := by
+    Geodesic.Equation.HasGeodesicEquationAt g (fun s : ℝ => expMap g p (s • v)) t := by
   obtain ⟨γ, J, hJ, _, hsub, hγ, heq⟩ := exists_isGeodesicOnWithInitial_eqOn_expMap ht
   have hJt : J ∈ 𝓝 t := hJ.mem_nhds (hsub right_mem_uIcc)
   have hEq : (fun s => expMap g p (s • v)) =ᶠ[𝓝 t] γ :=
     eventuallyEq_of_mem hJt (fun s hs => (heq hs).symm)
-  exact HasGeodesicEquationAt.congr_of_eventuallyEq_at hEq.eq_of_nhds hEq
+  exact Geodesic.Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at hEq.eq_of_nhds hEq
     ((hγ.isGeodesicAt hJt).hasGeodesicEquationAt g)
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Exponential
 
-open Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -94,4 +97,4 @@ lemma radialCurve_zero [I.Boundaryless] [T2Space (TangentBundle I M)]
   rw [zero_smul]
   exact expMap_zero (I := I) g p
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Exponential

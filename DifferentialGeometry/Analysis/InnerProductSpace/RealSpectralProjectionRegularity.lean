@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionPerturbation
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionRankStability
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionPerturbation
+import all DifferentialGeometry.Analysis.InnerProductSpace.Complexification
+
+public section
 
 set_option autoImplicit false
 noncomputable section

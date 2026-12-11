@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.VectorField.RegularChartSplice
-import DifferentialGeometry.Topology.VectorField.ChartIndexHomotopy
-import Mathlib.Order.Interval.Set.Infinite
+module
+
+public import Mathlib.Order.Interval.Set.Infinite
+public import DifferentialGeometry.Topology.VectorField.ChartIndexHomotopy
+public import DifferentialGeometry.Topology.VectorField.RegularChartSplice
+
+public section
 
 set_option autoImplicit false
 noncomputable section

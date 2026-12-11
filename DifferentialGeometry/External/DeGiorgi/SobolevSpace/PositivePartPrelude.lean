@@ -1,5 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+
+@[expose] public section
 
 /-!
 # Chapter 02: Sobolev Positive-Part Prelude
@@ -31,7 +37,7 @@ theorem indicator_component_memLp
     MemLp (fun x => if 0 < σ x then g x else 0) 2 (volume.restrict Ω) := by
   let h : ℝ × ℝ → ℝ := fun yz => if 0 < yz.1 then yz.2 else 0
   have hh_meas : Measurable h := by
-    refine measurable_snd.piecewise ?_ measurable_const
+    refine Measurable.ite ?_ measurable_snd measurable_const
     exact measurableSet_lt measurable_const measurable_fst
   have hpair_aemeas :
       AEMeasurable (fun x => (σ x, g x)) (volume.restrict Ω) :=

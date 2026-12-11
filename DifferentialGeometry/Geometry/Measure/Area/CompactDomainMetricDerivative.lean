@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
-import Mathlib.Analysis.Calculus.Deriv.Slope
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
+
+public section
 
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry MeasureTheory Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -13,13 +16,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T2Space M]
 
-/-- Differentiate the actual area of a fixed map on a measurable subset of a
-compact parameter domain. Immersion is needed only almost everywhere; no
-regularity of the differential across a seam is required. The baseline area
-density is integrable, and all time domination is derived from the compact image. -/
 theorem hasDerivAt_riemannianArea_metric_of_ae_immersion
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {U : ℂ → M} (hU : Continuous U) {s K : Set ℂ}
     (hs : MeasurableSet s) (hK : IsCompact K) (hsK : s ⊆ K)
     (hJ₀ : IntegrableOn (riemannianAreaDensity (G t₀) U) s)

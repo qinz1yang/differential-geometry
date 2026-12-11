@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.Linarith
+
+public section
 
 set_option autoImplicit false
 
@@ -40,7 +44,7 @@ theorem inv_sub_inv_le_mul_sub_of_deriv_le_sq
       (hf.mono (Icc_subset_Icc (hc.1.1.trans ht.1.le) le_rfl))
       ⟨hft, hAB.le.trans hb⟩
     have hsK : s ∈ K := ⟨⟨(hc.1.1.trans ht.1.le).trans hs.1, hs.2⟩, hfs⟩
-    have hsc : s ≤ c := hmax hsK
+    have : s ≤ c := hmax hsK
     linarith [hs.1, ht.1]
   have hpos : ∀ t ∈ Icc c b, 0 < f t := by
     intro t ht
@@ -71,11 +75,11 @@ theorem inv_sub_inv_le_mul_sub_of_deriv_le_sq
   have hinv : (f b)⁻¹ ≤ B⁻¹ := by
     simpa only [one_div] using one_div_le_one_div_of_le (hA.trans hAB) hb
   rw [hfc] at hdrop
-  have hgap : B⁻¹ < A⁻¹ := by
+  have : B⁻¹ < A⁻¹ := by
     simpa only [one_div] using one_div_lt_one_div_of_lt hA hAB
   have hC : 0 ≤ C := by
     by_contra h
-    have hprod : C * (b - c) ≤ 0 :=
+    have : C * (b - c) ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge h) (sub_pos.mpr hcb).le
     nlinarith
   have htime : C * (b - c) ≤ C * (b - a) :=

@@ -1,8 +1,61 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStructure
-import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStructure
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Submodule
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology
 open Set Function Filter
+open scoped EuclideanSpace
 
 noncomputable section
 
@@ -54,7 +107,6 @@ theorem unitVecFun_rad (p : K) : unitVecFun (rad p) = p.1 := by
 
 section Collar
 
-
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace csModel M] [IsManifold (𝓡 3) ∞ M]
   [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace csModel N] [IsManifold (𝓡 3) ∞ N]
@@ -74,37 +126,6 @@ variable (aD : csSphere ≃ₘ⟮𝓡 2, 𝓡 2⟯ csSphere)
 variable [ChartedSpace csModel (ConnectedSumQuotient c d aD.toHomeomorph)]
 variable [IsManifold (𝓡 3) ∞ (ConnectedSumQuotient c d aD.toHomeomorph)]
 
-omit [T2Space M] in
-theorem contMDiffOn_chart_of_mem (f : OpenPartialHomeomorph M csModel)
-    (hf : f ∈ atlas csModel M) :
-    ContMDiffOn (𝓡 3) (𝓡 3) ∞ f f.source :=
-  contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hf)
-
-omit [T2Space M] in
-theorem contMDiffOn_chart_symm_of_mem (f : OpenPartialHomeomorph M csModel)
-    (hf : f ∈ atlas csModel M) :
-    ContMDiffOn (𝓡 3) (𝓡 3) ∞ f.symm f.target :=
-  contMDiffOn_symm_of_mem_maximalAtlas
-    (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hf)
-
-omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] [T2Space N] in
-theorem contMDiffOn_leftChart (f : OpenPartialHomeomorph M csModel)
-    (hmem : (leftChart c d aD.toHomeomorph hn3 f).symm ∈
-      atlas csModel (ConnectedSumQuotient c d aD.toHomeomorph)) :
-    ContMDiffOn (𝓡 3) (𝓡 3) ∞ (leftChart c d aD.toHomeomorph hn3 f)
-      (leftChart c d aD.toHomeomorph hn3 f).source :=
-  contMDiffOn_symm_of_mem_maximalAtlas
-    (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hmem)
-
-omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] [T2Space N] in
-theorem contMDiffOn_leftChart_symm (f : OpenPartialHomeomorph M csModel)
-    (hmem : (leftChart c d aD.toHomeomorph hn3 f).symm ∈
-      atlas csModel (ConnectedSumQuotient c d aD.toHomeomorph)) :
-    ContMDiffOn (𝓡 3) (𝓡 3) ∞ (leftChart c d aD.toHomeomorph hn3 f).symm
-      (leftChart c d aD.toHomeomorph hn3 f).target :=
-  contMDiffOn_of_mem_maximalAtlas
-    (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hmem)
-
 omit [IsManifold (𝓡 3) ∞ N] [T2Space N] in
 theorem interiorLeft_isLocalDiffeomorph
     (hL : ∀ (f : OpenPartialHomeomorph M csModel), f ∈ atlas csModel M →
@@ -119,13 +140,13 @@ theorem interiorLeft_isLocalDiffeomorph
   set L := leftChart c d aD.toHomeomorph hn3 f with hLdef
   have hLmem : L.symm ∈ atlas csModel (ConnectedSumQuotient c d aD.toHomeomorph) := hL f hfmem
   have hLsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L L.source :=
-    contMDiffOn_leftChart c d aD f hLmem
+    contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hLmem)
   have hLsymmsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L.symm L.target :=
-    contMDiffOn_leftChart_symm c d aD f hLmem
+    contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hLmem)
   have hfsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f f.source :=
-    contMDiffOn_chart_of_mem f hfmem
+    contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hfmem)
   have hfsymmsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f.symm f.target :=
-    contMDiffOn_chart_symm_of_mem f hfmem
+    contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hfmem)
   have hsrcmem : ∀ q : ConnectedSumQuotient c d aD.toHomeomorph, q ∈ L.target →
       L.symm q ∈ leftChartSource c f := by
     intro q hq
@@ -202,24 +223,6 @@ theorem interiorLeft_isLocalDiffeomorph
     rw [BallChart.interiorToPunctured_val, leftCoord_val_of_mem c hn3 f (f (u : M)) hmem,
       f.left_inv hu]
 
-omit [IsManifold (𝓡 3) ∞ M] [T2Space M] [IsManifold (𝓡 3) ∞ N] in
-theorem contMDiffOn_rightChart (g : OpenPartialHomeomorph N csModel)
-    (hmem : (rightChart c d aD.toHomeomorph hn3 g).symm ∈
-      atlas csModel (ConnectedSumQuotient c d aD.toHomeomorph)) :
-    ContMDiffOn (𝓡 3) (𝓡 3) ∞ (rightChart c d aD.toHomeomorph hn3 g)
-      (rightChart c d aD.toHomeomorph hn3 g).source :=
-  contMDiffOn_symm_of_mem_maximalAtlas
-    (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hmem)
-
-omit [IsManifold (𝓡 3) ∞ M] [T2Space M] [IsManifold (𝓡 3) ∞ N] in
-theorem contMDiffOn_rightChart_symm (g : OpenPartialHomeomorph N csModel)
-    (hmem : (rightChart c d aD.toHomeomorph hn3 g).symm ∈
-      atlas csModel (ConnectedSumQuotient c d aD.toHomeomorph)) :
-    ContMDiffOn (𝓡 3) (𝓡 3) ∞ (rightChart c d aD.toHomeomorph hn3 g).symm
-      (rightChart c d aD.toHomeomorph hn3 g).target :=
-  contMDiffOn_of_mem_maximalAtlas
-    (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hmem)
-
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] in
 theorem interiorRight_isLocalDiffeomorph
     (hL : ∀ (g : OpenPartialHomeomorph N csModel), g ∈ atlas csModel N →
@@ -234,13 +237,13 @@ theorem interiorRight_isLocalDiffeomorph
   set L := rightChart c d aD.toHomeomorph hn3 g with hLdef
   have hLmem : L.symm ∈ atlas csModel (ConnectedSumQuotient c d aD.toHomeomorph) := hL g hgmem
   have hLsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L L.source :=
-    contMDiffOn_rightChart c d aD g hLmem
+    contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hLmem)
   have hLsymmsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L.symm L.target :=
-    contMDiffOn_rightChart_symm c d aD g hLmem
+    contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hLmem)
   have hgsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞ g g.source :=
-    contMDiffOn_chart_of_mem g hgmem
+    contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hgmem)
   have hgsymmsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞ g.symm g.target :=
-    contMDiffOn_chart_symm_of_mem g hgmem
+    contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hgmem)
   have hsrcmem : ∀ q : ConnectedSumQuotient c d aD.toHomeomorph, q ∈ L.target →
       L.symm q ∈ rightChartSource d g := by
     intro q hq
@@ -469,22 +472,6 @@ theorem collarMap_mem_range (p : K) :
 variable (hseam : seamChartX c d aD.toHomeomorph ∈
   atlas csModel (ConnectedSumQuotient c d aD.toHomeomorph))
 
-omit [IsManifold (𝓡 3) ∞ M] [T2Space M] [IsManifold (𝓡 3) ∞ N] [T2Space N] in
-theorem contMDiffOn_seamChartX (hseam : seamChartX c d aD.toHomeomorph ∈
-    atlas csModel (ConnectedSumQuotient c d aD.toHomeomorph)) :
-    ContMDiffOn (𝓡 3) (𝓡 3) ∞ (seamChartX c d aD.toHomeomorph)
-      (seamChartX c d aD.toHomeomorph).source :=
-  contMDiffOn_of_mem_maximalAtlas
-    (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hseam)
-
-omit [IsManifold (𝓡 3) ∞ M] [T2Space M] [IsManifold (𝓡 3) ∞ N] [T2Space N] in
-theorem contMDiffOn_seamChartX_symm (hseam : seamChartX c d aD.toHomeomorph ∈
-    atlas csModel (ConnectedSumQuotient c d aD.toHomeomorph)) :
-    ContMDiffOn (𝓡 3) (𝓡 3) ∞ (seamChartX c d aD.toHomeomorph).symm
-      (seamChartX c d aD.toHomeomorph).target :=
-  contMDiffOn_symm_of_mem_maximalAtlas
-    (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hseam)
-
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] [IsManifold (𝓡 3) ∞ N] [T2Space N]
   [ChartedSpace csModel (ConnectedSumQuotient c d aD.toHomeomorph)]
   [IsManifold (𝓡 3) ∞ (ConnectedSumQuotient c d aD.toHomeomorph)] in
@@ -502,7 +489,7 @@ theorem contMDiffOn_collarMap (hseam : seamChartX c d aD.toHomeomorph ∈
     ContMDiffOn ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (collarMap c d aD) Set.univ := by
   have h1 : ContMDiffOn ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
       (fun p : K => (seamChartX c d aD.toHomeomorph).symm (rad p)) Set.univ := by
-    refine (contMDiffOn_seamChartX_symm c d aD hseam).comp contMDiff_rad.contMDiffOn ?_
+    refine (contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hseam)).comp contMDiff_rad.contMDiffOn ?_
     intro p _
     rw [seamChartX_target]
     exact rad_mem_SeamShell p
@@ -534,6 +521,23 @@ noncomputable def collarInv (q : ConnectedSumQuotient c d aD.toHomeomorph) : K :
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] [IsManifold (𝓡 3) ∞ N] [T2Space N]
   [ChartedSpace csModel (ConnectedSumQuotient c d aD.toHomeomorph)]
   [IsManifold (𝓡 3) ∞ (ConnectedSumQuotient c d aD.toHomeomorph)] in
+private theorem collarParam_val_of_mem (q : ConnectedSumQuotient c d aD.toHomeomorph)
+    (hq : q ∈ Set.range (seamMap c d aD.toHomeomorph)) :
+    (collarParam c d aD q : ℝ) = ‖seamChartX c d aD.toHomeomorph q‖ - 1 := by
+  simp only [collarParam, dite_eq_left hq, Subtype.coe_mk]
+
+omit [IsManifold (𝓡 3) ∞ M] [T2Space M] [IsManifold (𝓡 3) ∞ N] [T2Space N]
+  [ChartedSpace csModel (ConnectedSumQuotient c d aD.toHomeomorph)]
+  [IsManifold (𝓡 3) ∞ (ConnectedSumQuotient c d aD.toHomeomorph)] in
+private theorem collarInv_of_mem (q : ConnectedSumQuotient c d aD.toHomeomorph)
+    (hq : q ∈ Set.range (seamMap c d aD.toHomeomorph)) :
+    collarInv c d aD q =
+      (unitVecFun (seamChartX c d aD.toHomeomorph q), collarParam c d aD q) := by
+  simp only [collarInv, dite_eq_left hq]
+
+omit [IsManifold (𝓡 3) ∞ M] [T2Space M] [IsManifold (𝓡 3) ∞ N] [T2Space N]
+  [ChartedSpace csModel (ConnectedSumQuotient c d aD.toHomeomorph)]
+  [IsManifold (𝓡 3) ∞ (ConnectedSumQuotient c d aD.toHomeomorph)] in
 theorem seamChartX_ne_zero {q : ConnectedSumQuotient c d aD.toHomeomorph}
     (hq : q ∈ Set.range (seamMap c d aD.toHomeomorph)) :
     seamChartX c d aD.toHomeomorph q ≠ 0 := by
@@ -551,11 +555,11 @@ theorem collarInv_collarMap (p : K) : collarInv c d aD (collarMap c d aD p) = p 
     rw [collarMap_eq_seamChartX c d aD p]
     exact (seamChartX c d aD.toHomeomorph).right_inv (by
       rw [seamChartX_target]; exact rad_mem_SeamShell p)
-  simp only [collarInv, dite_eq_left hmem]
+  rw [collarInv_of_mem c d aD _ hmem]
   refine Prod.ext ?_ ?_
   · exact (congrArg unitVecFun hchart).trans (unitVecFun_rad p)
   · apply Subtype.ext
-    simp only [collarParam, dite_eq_left hmem, hchart, norm_rad, Subtype.coe_mk]
+    rw [collarParam_val_of_mem c d aD _ hmem, hchart, norm_rad]
     ring
 
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] [IsManifold (𝓡 3) ∞ N] [T2Space N]
@@ -568,12 +572,12 @@ theorem collarMap_collarInv (q : ConnectedSumQuotient c d aD.toHomeomorph)
   have hrad : rad (unitVecFun (seamChartX c d aD.toHomeomorph q), collarParam c d aD q)
       = seamChartX c d aD.toHomeomorph q := by
     rw [rad]
-    simp only [collarParam, dite_eq_left hq, Subtype.coe_mk]
+    rw [collarParam_val_of_mem c d aD q hq]
     rw [unitVecFun_of_ne hwne]
     have h1 : (1 : ℝ) + (‖seamChartX c d aD.toHomeomorph q‖ - 1) =
         ‖seamChartX c d aD.toHomeomorph q‖ := by ring
     rw [h1, smul_unitVec]
-  simp only [collarInv, dite_eq_left hq]
+  rw [collarInv_of_mem c d aD q hq]
   rw [collarMap_eq_seamChartX c d aD, hrad]
   exact (seamChartX c d aD.toHomeomorph).left_inv (by rw [seamChartX_source]; exact hq)
 
@@ -589,25 +593,24 @@ theorem contMDiffOn_collarInv (hseam : seamChartX c d aD.toHomeomorph ∈
   have hchart : ContMDiffWithinAt (𝓡 3) (𝓡 3) ∞ (seamChartX c d aD.toHomeomorph)
       (Set.range (seamMap c d aD.toHomeomorph)) q₀ := by
     rw [← seamChartX_source]
-    exact (contMDiffOn_seamChartX c d aD hseam) q₀ (by rw [seamChartX_source]; exact hq₀)
+    exact (contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hseam)) q₀ (by rw [seamChartX_source]; exact hq₀)
   have hfirst : ContMDiffWithinAt (𝓡 3) (𝓡 2) ∞
-      (fun q => unitVecFun (seamChartX c d aD.toHomeomorph q))
+      (fun q : ConnectedSumQuotient c d aD.toHomeomorph =>
+        unitVecFun (seamChartX c d aD.toHomeomorph q))
       (Set.range (seamMap c d aD.toHomeomorph)) q₀ :=
     ContMDiffWithinAt.comp (x := q₀) (unitVecFun_contMDiffWithinAt _ hw) hchart
-      (fun q hq => by
-        have hsrc : q ∈ (seamChartX c d aD.toHomeomorph).source := by
-          rwa [seamChartX_source]
-        have h := (seamChartX c d aD.toHomeomorph).map_source hsrc
-        rwa [seamChartX_target] at h)
+      (fun q hq => seamChartX_mem_SeamShell c d aD hq)
   have hnorm0 : ContMDiffWithinAt (𝓡 3) 𝓘(ℝ, ℝ) ∞
-      (fun q => ‖seamChartX c d aD.toHomeomorph q‖)
+      (fun q : ConnectedSumQuotient c d aD.toHomeomorph =>
+        ‖seamChartX c d aD.toHomeomorph q‖)
       (Set.range (seamMap c d aD.toHomeomorph)) q₀ := by
     have hamb : ContMDiffWithinAt (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun u : csModel => ‖u‖) Set.univ
         (seamChartX c d aD.toHomeomorph q₀) :=
       contMDiffWithinAt_iff_contDiffWithinAt.mpr ((contDiffAt_norm ℝ hwne).contDiffWithinAt)
     exact ContMDiffWithinAt.comp (x := q₀) hamb hchart (fun q _ => Set.mem_univ _)
   have hsub : ContMDiffWithinAt (𝓡 3) 𝓘(ℝ, ℝ) ∞
-      (fun q => ‖seamChartX c d aD.toHomeomorph q‖ - 1)
+      (fun q : ConnectedSumQuotient c d aD.toHomeomorph =>
+        ‖seamChartX c d aD.toHomeomorph q‖ - 1)
       (Set.range (seamMap c d aD.toHomeomorph)) q₀ :=
     hnorm0.sub contMDiffWithinAt_const
   have hparam : ContMDiffWithinAt (𝓡 3) 𝓘(ℝ, ℝ) ∞ (collarParam c d aD)
@@ -615,14 +618,15 @@ theorem contMDiffOn_collarInv (hseam : seamChartX c d aD.toHomeomorph ∈
     refine (ContMDiffWithinAt.subtypeVal_comp_iff (U := collarInterval)
       (f := collarParam c d aD) (Set.range (seamMap c d aD.toHomeomorph)) q₀).mp ?_
     refine hsub.congr (fun q hq => ?_) ?_
-    · simp only [Function.comp_apply, collarParam, dite_eq_left hq, Subtype.coe_mk]
-    · simp only [Function.comp_apply, collarParam, dite_eq_left hq₀, Subtype.coe_mk]
+    · exact collarParam_val_of_mem c d aD q hq
+    · exact collarParam_val_of_mem c d aD q₀ hq₀
   have hpair : ContMDiffWithinAt (𝓡 3) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞
-      (fun q => (unitVecFun (seamChartX c d aD.toHomeomorph q), collarParam c d aD q))
+      (fun q : ConnectedSumQuotient c d aD.toHomeomorph =>
+        (unitVecFun (seamChartX c d aD.toHomeomorph q), collarParam c d aD q))
       (Set.range (seamMap c d aD.toHomeomorph)) q₀ :=
     hfirst.prodMk hparam
-  exact hpair.congr (fun q hq => by simp only [collarInv, dite_eq_left hq]) (by
-    simp only [collarInv, dite_eq_left hq₀])
+  exact hpair.congr (fun q hq => collarInv_of_mem c d aD q hq)
+    (collarInv_of_mem c d aD q₀ hq₀)
 
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] [IsManifold (𝓡 3) ∞ N] [T2Space N] in
 theorem collarMap_isLocalDiffeomorph (hseam : seamChartX c d aD.toHomeomorph ∈
@@ -652,8 +656,6 @@ theorem collarMap_isLocalDiffeomorph (hseam : seamChartX c d aD.toHomeomorph ∈
     exact collarMap_collarInv c d aD q hq
   · rw [← seamChartX_source]
     exact (seamChartX c d aD.toHomeomorph).open_source
-
-
 
 end Collar
 

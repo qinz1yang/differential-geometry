@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.FDeriv.Extend
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+
+public section
 
 open Set Filter
 open scoped Topology
@@ -6,30 +10,6 @@ open scoped Topology
 namespace DifferentialGeometry.Analysis.Calculus.SmoothExtension
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-theorem hasDerivWithinAt_Ici_of_tendsto_nhdsGT
-    {f f' : ℝ → F} {L : F} {a b : ℝ} (hab : a < b)
-    (hcont : ContinuousOn f (Icc a b))
-    (hderiv : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x)
-    (hlim : Tendsto f' (𝓝[>] a) (𝓝 L)) :
-    HasDerivWithinAt f L (Ici a) a := by
-  refine hasDerivWithinAt_Ici_of_tendsto_deriv
-    (fun x hx => (hderiv x hx).differentiableAt.differentiableWithinAt)
-    ((hcont a ⟨le_rfl, hab.le⟩).mono Ioo_subset_Icc_self) (Ioo_mem_nhdsGT hab) ?_
-  exact hlim.congr' (Filter.eventuallyEq_of_mem (Ioo_mem_nhdsGT hab)
-    (fun x hx => (hderiv x hx).deriv.symm))
-
-theorem hasDerivWithinAt_Iic_of_tendsto_nhdsLT
-    {f f' : ℝ → F} {L : F} {a b : ℝ} (hab : a < b)
-    (hcont : ContinuousOn f (Icc a b))
-    (hderiv : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x)
-    (hlim : Tendsto f' (𝓝[<] b) (𝓝 L)) :
-    HasDerivWithinAt f L (Iic b) b := by
-  refine hasDerivWithinAt_Iic_of_tendsto_deriv
-    (fun x hx => (hderiv x hx).differentiableAt.differentiableWithinAt)
-    ((hcont b ⟨hab.le, le_rfl⟩).mono Ioo_subset_Icc_self) (Ioo_mem_nhdsLT hab) ?_
-  exact hlim.congr' (Filter.eventuallyEq_of_mem (Ioo_mem_nhdsLT hab)
-    (fun x hx => (hderiv x hx).deriv.symm))
 
 theorem hasDerivWithinAt_Icc_of_hasDerivAt_Ioo
     {f f' : ℝ → F} {a b t : ℝ}
@@ -42,20 +22,53 @@ theorem hasDerivWithinAt_Icc_of_hasDerivAt_Ioo
       have hlim : Tendsto f' (𝓝[>] a) (𝓝 (f' a)) := by
         rw [← nhdsWithin_Ioo_eq_nhdsGT hab]
         exact (hf' a ⟨le_rfl, hab.le⟩).mono Ioo_subset_Icc_self
-      exact (hasDerivWithinAt_Ici_of_tendsto_nhdsGT hab hf hderiv hlim).mono
-        Icc_subset_Ici_self
+      have hIci : HasDerivWithinAt f (f' a) (Ici a) a := by
+        refine hasDerivWithinAt_Ici_of_tendsto_deriv (s := Ioo a b)
+          (fun x hx => (hderiv x hx).differentiableAt.differentiableWithinAt)
+          ((hf a ⟨le_rfl, hab.le⟩).mono Ioo_subset_Icc_self) (Ioo_mem_nhdsGT hab) ?_
+        exact hlim.congr' (Filter.eventuallyEq_of_mem (Ioo_mem_nhdsGT hab)
+          (fun x hx => (hderiv x hx).deriv.symm))
+      exact hIci.mono Icc_subset_Ici_self
     by_cases htb : t = b
     · subst t
       have hlim : Tendsto f' (𝓝[<] b) (𝓝 (f' b)) := by
         rw [← nhdsWithin_Ioo_eq_nhdsLT hab]
         exact (hf' b ⟨hab.le, le_rfl⟩).mono Ioo_subset_Icc_self
-      exact (hasDerivWithinAt_Iic_of_tendsto_nhdsLT hab hf hderiv hlim).mono
-        Icc_subset_Iic_self
+      have hIic : HasDerivWithinAt f (f' b) (Iic b) b := by
+        refine hasDerivWithinAt_Iic_of_tendsto_deriv (s := Ioo a b)
+          (fun x hx => (hderiv x hx).differentiableAt.differentiableWithinAt)
+          ((hf b ⟨hab.le, le_rfl⟩).mono Ioo_subset_Icc_self) (Ioo_mem_nhdsLT hab) ?_
+        exact hlim.congr' (Filter.eventuallyEq_of_mem (Ioo_mem_nhdsLT hab)
+          (fun x hx => (hderiv x hx).deriv.symm))
+      exact hIic.mono Icc_subset_Iic_self
     exact (hderiv t ⟨lt_of_le_of_ne ht.1 (Ne.symm hta),
       lt_of_le_of_ne ht.2 htb⟩).hasDerivWithinAt
   · rw [Icc_self, hasDerivWithinAt_iff_hasFDerivWithinAt]
     exact HasFDerivWithinAt.singleton
   · exact (not_le_of_gt hab (ht.1.trans ht.2)).elim
+
+theorem hasDerivAt_of_hasDerivAt_on_Ioo_left_right_of_continuousAt
+    {f f' : ℝ → F} {c w d : ℝ} (hcw : c < w) (hwd : w < d)
+    (hleft : ∀ t ∈ Ioo c w, HasDerivAt f (f' t) t)
+    (hright : ∀ t ∈ Ioo w d, HasDerivAt f (f' t) t)
+    (hf : ContinuousAt f w) (hf' : ContinuousAt f' w) :
+    HasDerivAt f (f' w) w := by
+  have hL : HasDerivWithinAt f (f' w) (Iic w) w := by
+    refine hasDerivWithinAt_Iic_of_tendsto_deriv
+      (s := Ioo c w) (fun t ht => (hleft t ht).differentiableAt.differentiableWithinAt)
+      hf.continuousWithinAt (Ioo_mem_nhdsLT hcw) ?_
+    exact (hf'.tendsto.mono_left nhdsWithin_le_nhds).congr'
+      (Filter.eventuallyEq_of_mem (Ioo_mem_nhdsLT hcw)
+        (fun t ht => (hleft t ht).deriv.symm))
+  have hR : HasDerivWithinAt f (f' w) (Ici w) w := by
+    refine hasDerivWithinAt_Ici_of_tendsto_deriv
+      (s := Ioo w d) (fun t ht => (hright t ht).differentiableAt.differentiableWithinAt)
+      hf.continuousWithinAt (Ioo_mem_nhdsGT hwd) ?_
+    exact (hf'.tendsto.mono_left nhdsWithin_le_nhds).congr'
+      (Filter.eventuallyEq_of_mem (Ioo_mem_nhdsGT hwd)
+        (fun t ht => (hright t ht).deriv.symm))
+  have h := hL.union hR
+  rwa [Iic_union_Ici, hasDerivWithinAt_univ] at h
 
 theorem hasDerivAt_ite_of_one_sided_derivatives
     {fL fR : ℝ → F} {s : ℝ} {L : F}

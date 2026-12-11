@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Compactness.SublevelComponents
-import DifferentialGeometry.Topology.Morse.ExtremumChart
-import DifferentialGeometry.Topology.Morse.QuadraticComponent
-import DifferentialGeometry.Topology.Morse.RegularLevel.Components
+module
+
+public import DifferentialGeometry.Topology.Compactness.SublevelComponents
+public import DifferentialGeometry.Topology.Morse.ExtremumChart
+public import DifferentialGeometry.Topology.Morse.QuadraticComponent
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Components
+
+public section
 
 open Set Metric
 open scoped Manifold ContDiff

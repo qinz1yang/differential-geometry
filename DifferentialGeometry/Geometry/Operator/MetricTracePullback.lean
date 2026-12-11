@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricPullback
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricPullback
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+
+public section
 
 set_option autoImplicit false
 
@@ -7,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Curvature (vec2)
 open scoped Manifold ContDiff
 
@@ -38,7 +42,7 @@ theorem metricTracePair0SAt_tensor0SPullbackCLE
       metricTracePair0SAt gTarget A := by
   unfold metricTracePair0SAt
   rw [← tensor0SPullbackCLE_metricTensor0S gSource gTarget e hiso]
-  exact DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE gSource gTarget x y 2 e hiso _ A
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_tensor0SPullbackCLE gSource gTarget x y 2 e hiso _ A
 
 private theorem freezeFirstTwo0S_tensor0SPullbackCLE
     {s : Nat} {x y : M}

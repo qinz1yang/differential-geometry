@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BoundaryAttachmentIsotopy
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCollarExtension
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCollarExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,9 +24,8 @@ theorem smaleMunkresSphereIsotopy_of_forall_boundaryAttachmentIsotopic
       Diffeomorph.preservesOrientation_trans hf boundaryAttachment.2⟩
   have hdisc : boundaryAttachmentDiscrepancy boundaryAttachment a' = f := by
     refine Diffeomorph.ext fun x => ?_
-    rw [boundaryAttachmentDiscrepancy_apply]
-    change boundaryAttachment.1.symm ((f.trans boundaryAttachment.1) x) = f x
-    rw [Diffeomorph.coe_trans, Function.comp_apply, Diffeomorph.symm_apply_apply]
+    simp only [a', boundaryAttachmentDiscrepancy_apply, Diffeomorph.coe_trans, Function.comp_apply,
+      Diffeomorph.symm_apply_apply]
   rw [← hdisc]
   exact (boundaryAttachmentIsotopic_iff_sphereDiffeomorphIsotopicToIdentity_discrepancy
     boundaryAttachment a').mp (h boundaryAttachment a')

@@ -1,22 +1,28 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
+module
 
-/-!
-# LFR28 R5: the product chart `Θ = Ψ ∘ (id × φ) : ℝ × S → N` of the model
+public import DifferentialGeometry.Geometry.Metric.Splitting.ProductDistance
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Geometry.Metric.Splitting.SurfaceFactor
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
 
-Blueprint 207A, LFR28 (A:27223), proof step 1: "LFR14–LFR16 give a complete nonnegative product
-`N = ℝ × Z`, with `Z` an oriented `C^{K-1}` surface". On the exact splitting `e : N ≃ᵢ ℓ²(ℝ × W)` of
-the limit, the product map `Ψ = splittingProductDiffeomorph` (`C^{k+2}`, `ℝ × Z → N`) composed with
-the smooth carrier `φ : S ≃ Z` of lane LFR28-B12 (B2,
-`surfaceFactor_smoothCarrier(_oriented)_noncompact`) is the chart of the model cylinder:
-
-* `exists_edgeCylinderProductChart`: `Θ` is a `C^{k+2}` diffeomorphism
-  `ℝ × S → N` for the model `𝓘(ℝ, ℝ).prod (𝓡 2)`, `e (Θ (t, s)) = (t, (e (φ s)).snd)` (so `Θ`
-  carries the time `t` and the surface point to the splitting coordinates), and the pullback
-  identity `Θ^*G = dt² + κ` for the carrier metric `κ = φ^* h`. These are exactly the hypotheses
-  `he` (with `ψ s = (e (φ s)).snd`) and `hpull` of R1
-  (build-logs/scratch/F7-LFR28C/R12Targets.lean), and `Θ` is the `Θ` of B3
-  (`exists_edgeCylinder_source_partialDiffeomorph`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -27,21 +33,15 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.ExactSplitting DifferentialGeometry.Manifold
+open DifferentialGeometry.Geometry.Metric.Splitting
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "P" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
-local instance edgeCylinderProductChart_nezero_finrank :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
-
-/-- **LFR28 R5.** The product chart `Θ = Ψ ∘ (id × φ)`: a `C^{k+2}` diffeomorphism `ℝ × S → N` with
-`e ∘ Θ = (t, (e ∘ φ).snd)` and `Θ^*G = dt² + κ`. -/
 theorem exists_edgeCylinderProductChart {N W S : Type} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
     [IsRiemannianManifold 𝓘(ℝ, E3) N] [CompleteSpace N] [ConnectedSpace N] [MetricSpace W]
@@ -72,8 +72,9 @@ theorem exists_edgeCylinderProductChart {N W S : Type} [MetricSpace N] [ChartedS
   intro φ hφ hφs n κ hκ
   rcases surfaceFactor_of_exactSplitting_noncompact G hk hnorm hsec e with
     ⟨-, -, -, -, -, -, hΨ, hΨs, hpullΨ⟩
-  set Ψ := splittingProductDiffeomorph G hk hnorm e with hΨdef
-  have hn : (((k : ℕ∞) : ℕ∞ω) + 2) = ((k + 2 : ℕ) : ℕ∞ω) := withTop_natCast_add_two k
+  let Ψ := splittingProductDiffeomorph G hk hnorm e
+  have hn : (((k : ℕ∞) : ℕ∞ω) + 2) = ((k + 2 : ℕ) : ℕ∞ω) :=
+    DifferentialGeometry.Analysis.withTop_natCast_add_two k
   replace hΨ := hΨ.of_le hn.symm.le
   replace hΨs := hΨs.of_le hn.symm.le
   let Θ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (ℝ × S) N ((k + 2 : ℕ) : ℕ∞ω) :=
@@ -81,38 +82,34 @@ theorem exists_edgeCylinderProductChart {N W S : Type} [MetricSpace N] [ChartedS
       contMDiff_toFun := hΨ.comp (contMDiff_fst.prodMk (hφ.comp contMDiff_snd))
       contMDiff_invFun := (contMDiff_fst.comp hΨs).prodMk (hφs.comp (contMDiff_snd.comp hΨs)) }
   have hΘ : ∀ p : ℝ × S, Θ p = Ψ (p.1, φ p.2) := fun _ => rfl
+  have hΘfun : (Θ : ℝ × S → N) = fun q : ℝ × S => Ψ (q.1, φ q.2) := funext hΘ
   refine ⟨Θ, fun p => ?_, fun p v w => ?_⟩
-  · rw [hΘ, hΨdef, splittingProductDiffeomorph_apply, splittingFactorProductEquiv_apply,
+  · rw [hΘ, show Ψ = splittingProductDiffeomorph G hk hnorm e from rfl,
+      DifferentialGeometry.Geometry.Metric.Approximation.splittingProductDiffeomorph_apply, splittingFactorProductEquiv_apply,
       IsometryEquiv.apply_symm_apply]
     rfl
-  · -- the derivative of `Θ` through the product map
-    have hk1 : ((k + 2 : ℕ) : ℕ∞ω) ≠ 0 := by exact_mod_cast (show k + 2 ≠ 0 by omega)
-    have hφd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, P) φ p.2 := (hφ p.2).mdifferentiableAt hk1
-    have hΨd : MDifferentiableAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) Ψ (p.1, φ p.2) :=
-      (hΨ (p.1, φ p.2)).mdifferentiableAt hk1
+  · have hk1 : ((k + 2 : ℕ) : ℕ∞ω) ≠ 0 := by exact_mod_cast (show k + 2 ≠ 0 by omega)
+    let dφ := mfderiv (𝓡 2) 𝓘(ℝ, P) φ p.2
+    let L := (ContinuousLinearMap.fst ℝ ℝ E2).prod
+      (dφ.comp (ContinuousLinearMap.snd ℝ ℝ E2))
+    have hφd := (hφ p.2).mdifferentiableAt hk1
+    have hΨd := (hΨ (p.1, φ p.2)).mdifferentiableAt hk1
     have hpr : HasMFDerivAt (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P))
-        (fun q : ℝ × S => (q.1, φ q.2)) p
-        ((ContinuousLinearMap.fst ℝ ℝ E2).prod
-          ((mfderiv (𝓡 2) 𝓘(ℝ, P) φ p.2).comp (ContinuousLinearMap.snd ℝ ℝ E2))) :=
+        (fun q : ℝ × S => (q.1, φ q.2)) p L :=
       (hasMFDerivAt_fst p).prodMk (hφd.hasMFDerivAt.comp p (hasMFDerivAt_snd p))
-    have hcomp := hΨd.hasMFDerivAt.comp p hpr
     have hmf : mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (fun q : ℝ × S => Ψ (q.1, φ q.2)) p =
-        (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) Ψ (p.1, φ p.2)).comp
-          ((ContinuousLinearMap.fst ℝ ℝ E2).prod
-            ((mfderiv (𝓡 2) 𝓘(ℝ, P) φ p.2).comp (ContinuousLinearMap.snd ℝ ℝ E2))) :=
-      hcomp.mfderiv
+        (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) Ψ (p.1, φ p.2)).comp L :=
+      (hΨd.hasMFDerivAt.comp p hpr).mfderiv
     have hD : ∀ u : ℝ × E2, mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ p u =
         mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) Ψ (p.1, φ p.2)
-          ((u.1, mfderiv (𝓡 2) 𝓘(ℝ, P) φ p.2 u.2) : ℝ × P) := by
+          ((u.1, dφ u.2) : ℝ × P) := by
       intro u
-      change mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (fun q : ℝ × S => Ψ (q.1, φ q.2)) p u = _
-      rw [hmf]
+      rw [hΘfun, hmf]
       rfl
     rw [hD v, hD w, hΘ]
-    refine (hpullΨ (p.1, φ p.2) _ _).trans ?_
+    refine (hpullΨ (p.1, φ p.2) (v.1, dφ v.2) (w.1, dφ w.2)).trans ?_
     rw [← hκ p.2 v.2 w.2]
     dsimp only
-    rw [RCLike.inner_apply, conj_trivial]
-    ring
+    rw [RCLike.inner_apply, conj_trivial, mul_comm]
 
 end DifferentialGeometry.Geometry.Collapse

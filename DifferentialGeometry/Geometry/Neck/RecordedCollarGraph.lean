@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Neck.SignedCollarGraph
-import DifferentialGeometry.Geometry.Neck.ScaleComparison
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CollarScaleEstimate
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CollarScaleEstimate
+public import DifferentialGeometry.Geometry.Neck.ScaleComparison
+public import DifferentialGeometry.Geometry.Neck.SignedCollarGraph
+
+@[expose] public section
 
 noncomputable section
 open Set DifferentialGeometry

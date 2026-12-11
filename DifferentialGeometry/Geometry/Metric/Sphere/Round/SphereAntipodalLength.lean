@@ -1,0 +1,36 @@
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereAntipodal
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold Set
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Metric.Product
+open scoped Manifold ContDiff _root_.Topology ENNReal RealInnerProductSpace
+open scoped EuclideanSpace
+
+namespace DifferentialGeometry.Geometry.Metric
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+theorem sphere2_antipodal_riemannianEDist_lower (p : SpatialNeckSphere) :
+    ENNReal.ofReal Real.pi ≤ riemannianEDistOf (I := 𝓡 2)
+      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) p (-p) :=
+  DifferentialGeometry.Geometry.roundSphere_antipodal_distance_ge_pi p
+
+theorem sphere2_antipodal_length_lower {γ : ℝ → SpatialNeckSphere} {a b : ℝ}
+    (hab : a ≤ b) (hγ : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 2) 1 γ (Icc a b))
+    (hanti : γ b = -γ a) :
+    ENNReal.ofReal Real.pi ≤ metricPathELength (I := 𝓡 2)
+      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) γ a b :=
+  DifferentialGeometry.Geometry.roundSphere_antipodal_length_ge_pi hab hγ hanti
+
+end DifferentialGeometry.Geometry.Metric

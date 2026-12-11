@@ -1,6 +1,10 @@
-import DifferentialGeometry.Bundle.OrthonormalFrame
-import DifferentialGeometry.Bundle.Hom.Pointwise
-import Mathlib.Topology.VectorBundle.FiniteDimensional
+module
+
+public import Mathlib.Topology.VectorBundle.FiniteDimensional
+public import DifferentialGeometry.Geometry.Bundle.Hom.Pointwise
+public import DifferentialGeometry.Geometry.Bundle.OrthonormalFrame
+
+@[expose] public section
 
 noncomputable section
 
@@ -59,7 +63,6 @@ private theorem continuousOn_sum_sections
   simp only [map_sum]
   exact Finset.sum_congr rfl (fun i _ => (t.continuousLinearMapAt ℝ y).map_smul (c i) (e i y))
 
-
 end Sum
 
 variable {B F : Type*} [TopologicalSpace B]
@@ -90,7 +93,6 @@ private theorem exists_coframe_of_orthonormal_sections
   rw [← (OrthonormalBasis.mk (he x hx) (hsp x hx)).sum_repr_symm]
   simp only [OrthonormalBasis.coe_mk]
   rfl
-
 
 theorem exists_continuous_coframe (x₀ : B) (p₀ : V x₀ ≃ₗᵢ[ℝ] F)
     [IsContinuousRiemannianBundle F V] :

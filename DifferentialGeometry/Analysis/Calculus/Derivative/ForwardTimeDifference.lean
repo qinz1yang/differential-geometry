@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Set
 open scoped Topology
@@ -27,7 +31,7 @@ private theorem forward_slope_error_le
       HasDerivWithinAt F (f' r - f' a) (Ici r) r := by
     have hr0 : 0 ≤ r := ha.trans hr.1
     have hrτ : r < τ := hr.2.trans_le hah
-    have hfr := (hd r ⟨hr0, hrτ⟩).mono (fun z hz => hr0.trans hz)
+    have hfr := (hd r ⟨hr0, hrτ⟩).mono (Ici_subset_Ici.mpr hr0)
     have hlin : HasDerivWithinAt (fun z : ℝ => (z - a) * f' a) (f' a) (Ici r) r := by
       exact ((((hasDerivAt_id r).sub_const a).mul_const (f' a)).congr_deriv
         (by ring)).hasDerivWithinAt
@@ -104,10 +108,10 @@ theorem uniform_right_derivative_convergence_of_uniform_convergence
   let h : ℝ := min ((τ - θ) / 2) (ε / (8 * (M + 1)))
   have hden : 0 < 8 * (M + 1) := by positivity
   have hh : 0 < h := lt_min (by positivity) (div_pos hε hden)
-  have hmargin : h ≤ (τ - θ) / 2 := min_le_left _ _
+  have : h ≤ (τ - θ) / 2 := min_le_left _ _
   have hsmall : h ≤ ε / (8 * (M + 1)) := min_le_right _ _
-  have hMh : 2 * M * h ≤ ε / 4 := by
-    have hm := (le_div_iff₀ hden).mp hsmall
+  have : 2 * M * h ≤ ε / 4 := by
+    have := (le_div_iff₀ hden).mp hsmall
     nlinarith
   let η : ℝ := ε * h / 8
   have hη : 0 < η := by positivity

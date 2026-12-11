@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.ClosedBall.AnnulusHomeomorph
-import DifferentialGeometry.Topology.OpenEmbeddingFrontier
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.ClosedBall.AnnulusHomeomorph
+public import DifferentialGeometry.Topology.Embedding.OpenEmbeddingFrontier
+
+@[expose] public section
 
 open Set Metric
 

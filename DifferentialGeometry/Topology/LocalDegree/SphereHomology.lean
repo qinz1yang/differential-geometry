@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Reduced.MayerVietoris
-import DifferentialGeometry.Topology.LocalDegree.SphereCover
+module
+
+public import DifferentialGeometry.Topology.Homology.Reduced.MayerVietoris
+public import DifferentialGeometry.Topology.LocalDegree.SphereCover
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
@@ -12,7 +16,7 @@ variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
   {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (v : Metric.sphere (0 : E) 1)
 
-private theorem poleComplement_cover : ∀ x : Metric.sphere (0 : E) 1,
+theorem poleComplement_cover : ∀ x : Metric.sphere (0 : E) 1,
     x ∈ (poleComplement v : Set (Metric.sphere (0 : E) 1)) ∨ x ∈ (poleComplement (-v) : Set (Metric.sphere (0 : E) 1)) := by
   intro x
   have h : x ∈ (poleComplement v ⊔ poleComplement (-v)) := by
@@ -34,7 +38,6 @@ def sphereCoverToEquator :
     TopCat.of ↥((poleComplement v : Set (Metric.sphere (0 : E) 1)) ∩ (poleComplement (-v) : Set (Metric.sphere (0 : E) 1))) ⟶
       TopCat.of (EquatorialSphere v) :=
   TopCat.ofHom (poleIntersectionHomotopyEquiv v).toFun
-
 
 @[simp]
 theorem sphereCoverToEquator_apply (x : poleIntersection v) :

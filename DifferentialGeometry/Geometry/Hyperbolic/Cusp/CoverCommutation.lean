@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveMetric
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Rigidity
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthFrame
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveMetric
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
@@ -21,7 +25,7 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 variable {H : FiniteVolumeHyperbolicModel}
 
 theorem positiveMap_eq_cover_comp_of_first_jet (Tr : HyperbolicTruncation H)
-    (i : Fin Tr.count) {q : V₂ → Torus}
+    (i : Fin Tr.count) {q : V₂ → Topology.Torus}
     (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =
@@ -61,7 +65,7 @@ theorem positiveMap_eq_cover_comp_of_first_jet (Tr : HyperbolicTruncation H)
       (hPmetric (positiveModel r₀ x) _ _)
   have hb : positiveModel r₀ (basePoint r₀ hr₀) = Hyperboloid.origin :=
     Horospherical.shiftedModel_base r₀
-  apply Geometry.Riemannian.localIso_rigid positiveMetric
+  apply Geodesic.Naturality.LocalIsometry.localIso_rigid positiveMetric
     (scaleMetric (-(-(1 / 4 : ℝ)))
       (neg_pos.mpr (by norm_num : -(1 / 4 : ℝ) < 0)) H.metric)
     (positiveMap_isLocalDiffeomorph Tr i hq hqmetric) hcomp

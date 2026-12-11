@@ -1,23 +1,22 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
+
+@[expose] public section
 
 
 noncomputable section
 
-
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix
-
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.TensorMetricLowering
-open DifferentialGeometry.Tensor0SNabla
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [CompleteSpace E]
@@ -31,7 +30,7 @@ def liftedTensorSection
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯) :
     Π y : M, Tensor0SSpace (r + s) I y :=
   fun y => Tensor0SSpace.ofModel
-    (TensorMetric.lowerAllUpperIndices (I := I) (M := M) g r s y (TensorRSSpace.toModel (S y)))
+    (DifferentialGeometry.Geometry.Metric.PointwiseInner.lowerAllUpperIndices (I := I) (M := M) g r s y (TensorRSSpace.toModel (S y)))
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
@@ -42,7 +41,7 @@ lemma liftedTensorSection_apply
     (y : M) :
     liftedTensorSection (I := I) (M := M) g r s S y =
       Tensor0SSpace.ofModel
-        (TensorMetric.lowerAllUpperIndices (I := I) (M := M) g r s y
+        (DifferentialGeometry.Geometry.Metric.PointwiseInner.lowerAllUpperIndices (I := I) (M := M) g r s y
           (TensorRSSpace.toModel (S y))) := rfl
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
@@ -52,7 +51,7 @@ lemma toModel_liftedTensorSection
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
     (y : M) :
     Tensor0SSpace.toModel (liftedTensorSection (I := I) (M := M) g r s S y) =
-      TensorMetric.lowerAllUpperIndices (I := I) (M := M) g r s y
+      DifferentialGeometry.Geometry.Metric.PointwiseInner.lowerAllUpperIndices (I := I) (M := M) g r s y
         (TensorRSSpace.toModel (S y)) := by
   rw [liftedTensorSection_apply, Tensor0SSpace.toModel_ofModel]
 
@@ -84,9 +83,9 @@ lemma tensorInnerPointwise_eq_liftedTensorSection_inner
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
     (y : M) :
-    TensorMetric.tensorInnerPointwise (I := I) (M := M) g r s y
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s y
         (TensorRSSpace.toModel (W y)) (TensorRSSpace.toModel (S y)) =
-      TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) (r + s) g y
+      DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) (r + s) g y
         (Tensor0SSpace.toModel (liftedTensorSection (I := I) (M := M) g r s W y))
         (Tensor0SSpace.toModel
           (liftedTensorSection (I := I) (M := M) g r s S y)) := by
@@ -98,42 +97,43 @@ def loweredCovDerivAt
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
     (x : M) (v : TangentSpace I x) :
     Tensor0SSpace (r + s) I x :=
-  tensor0SCovariantDerivative I M (r + s) (LeviCivita (I := I) g)
+  tensor0SCovariantDerivative I M (r + s) (leviCivitaConnection (I := I) g)
     (liftedTensorSection (I := I) (M := M) g r s S) x v
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 @[simp]
 lemma loweredCovDerivAt_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
     (x : M) (v : TangentSpace I x) :
     loweredCovDerivAt (I := I) (M := M) g r s S x v =
-      tensor0SCovariantDerivative I M (r + s) (LeviCivita (I := I) g)
+      tensor0SCovariantDerivative I M (r + s) (leviCivitaConnection (I := I) g)
         (liftedTensorSection (I := I) (M := M) g r s S) x v := rfl
 
-open DifferentialGeometry.Tensor0SNabla in
-omit [CompleteSpace E] in
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S in
+omit [CompleteSpace E] [BoundarylessManifold I M] in
 theorem tensorInnerPointwise_hasMFDerivAt_metricCompatible
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
     (x : M) (v : TangentSpace I x) :
     mfderiv I 𝓘(ℝ, ℝ)
-        (fun y : M => TensorMetric.tensorInnerPointwise (I := I) (M := M) g r s y
+        (fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s y
           (TensorRSSpace.toModel (W y)) (TensorRSSpace.toModel (S y))) x v =
-      TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) (r + s) g x
+      DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) (r + s) g x
           (Tensor0SSpace.toModel
             (loweredCovDerivAt (I := I) (M := M) g r s W x v))
           (Tensor0SSpace.toModel
             (liftedTensorSection (I := I) (M := M) g r s S x))
-        + TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) (r + s) g x
+        + DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) (r + s) g x
           (Tensor0SSpace.toModel
             (liftedTensorSection (I := I) (M := M) g r s W x))
           (Tensor0SSpace.toModel
             (loweredCovDerivAt (I := I) (M := M) g r s S x v)) := by
-  have hfun : (fun y : M => TensorMetric.tensorInnerPointwise (I := I) (M := M) g r s y
+  have hfun : (fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s y
         (TensorRSSpace.toModel (W y)) (TensorRSSpace.toModel (S y))) =
-      fun y : M => TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) (r + s) g y
+      fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) (r + s) g y
         (Tensor0SSpace.toModel (liftedTensorSection (I := I) (M := M) g r s W y))
         (Tensor0SSpace.toModel
           (liftedTensorSection (I := I) (M := M) g r s S y)) := by
@@ -148,21 +148,21 @@ theorem tensorInnerPointwise_hasMFDerivAt_metricCompatible
     (liftedTensorSection_mdiffAt (I := I) (M := M) g r s W x)
     (liftedTensorSection_mdiffAt (I := I) (M := M) g r s S x) v
 
-open DifferentialGeometry.Tensor0SNabla in
-omit [CompleteSpace E] in
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S in
+omit [CompleteSpace E] [BoundarylessManifold I M] in
 theorem hasMFDerivAt_tensorInnerPointwise_metricCompatible
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
     (x : M) :
     HasMFDerivAt I 𝓘(ℝ, ℝ)
-      (fun y : M => TensorMetric.tensorInnerPointwise (I := I) (M := M) g r s y
+      (fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s y
         (TensorRSSpace.toModel (W y)) (TensorRSSpace.toModel (S y))) x
       (tensorMetricCompatDiff (I := I) (M := M) g (r + s)
         (liftedTensorSection (I := I) (M := M) g r s W)
         (liftedTensorSection (I := I) (M := M) g r s S) x) := by
-  have hfun : (fun y : M => TensorMetric.tensorInnerPointwise (I := I) (M := M) g r s y
+  have hfun : (fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r s y
         (TensorRSSpace.toModel (W y)) (TensorRSSpace.toModel (S y))) =
-      fun y : M => TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) (r + s) g y
+      fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) (r + s) g y
         (Tensor0SSpace.toModel (liftedTensorSection (I := I) (M := M) g r s W y))
         (Tensor0SSpace.toModel
           (liftedTensorSection (I := I) (M := M) g r s S y)) := by

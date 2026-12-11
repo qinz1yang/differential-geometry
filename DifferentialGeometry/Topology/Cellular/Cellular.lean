@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+public import Mathlib.Tactic.CategoryTheory.Map
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
@@ -17,7 +22,7 @@ variable {n : ℕ} {X : Type*} [TopologicalSpace X]
 
 def carrier (c : EmbeddedClosedCell n X) : Set X := range c.map
 
-def interiorSet (c : EmbeddedClosedCell n X) : Set X := c.map '' diskInterior n
+noncomputable def interiorSet (c : EmbeddedClosedCell n X) : Set X := c.map '' diskInterior n
 
 theorem isClosed_carrier (c : EmbeddedClosedCell n X) : IsClosed c.carrier :=
   c.isClosedEmbedding.isClosed_range

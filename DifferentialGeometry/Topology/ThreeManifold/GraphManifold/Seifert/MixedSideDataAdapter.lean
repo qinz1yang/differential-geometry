@@ -1,33 +1,24 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataGermData
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapter
+module
 
-/-!
-# From a collar germ to mixed side data
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataGermData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterDisc
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-Lane N2f, tier 2. The text of the elementary collar adapter
-(`Seifert/MoveSplitCappedCollarAdapter.lean`, lane X41) for a mixed stage: precomposing the germ
-side maps by the radius-three disc compression `exists_discCollarCompression` gives
-`MixedStage.SideData` for every collar height `0 < δ₂ ≤ bound` (`sideData_of_collarGerm`,
-`exists_sideData_of_collarGerm`); ports, holonomies and images are retained.
--/
-
-set_option autoImplicit false
+@[expose] public section
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open GC.Seifert.ElementaryPresentation (OnSolidBoundary)
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (OnSolidBoundary)
 
-private local instance : ChartedSpace (EuclideanHalfSpace 2)
+local instance instChartedSpaceMixedSideDataAdapter : ChartedSpace (EuclideanHalfSpace 2)
     (discPlanarBase.{u} 1).surface.Carrier :=
   inferInstanceAs (ChartedSpace (EuclideanHalfSpace 2) discSet.{u})
 
@@ -39,10 +30,10 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {T : SphericalTubeSystem Q.toClosedOrientedManifold} {N : ClosedOrientedManifold.{u} 3}
   {K : SphericalCapping Q.toClosedOrientedManifold N T} {a : T.Index}
 
-def sideData_of_collarGerm (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
+def sideDataOfCollarGerm (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
     (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.bound) : σ.SideData SD K a δ₂ := by
   let k := δ₂ / G.δ_star
-  have hk : 0 < k := G.ratio_pos hδ₂
+  have hk : 0 < k := div_pos hδ₂ G.δ_star_pos
   have hcompression := exists_discCollarCompression.{u} hk (G.ratio_le_one hbound)
   let R := Classical.choose hcompression
   have hcollar := (Classical.choose_spec hcompression).2
@@ -77,14 +68,15 @@ def sideData_of_collarGerm (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
       image := fun t q => G.image t (P q)
       boundary_of_eq := ?_ }
   · intro t q
-    have hbP : Function.Bijective (mfderiv I I P q) :=
-      (P.mfderivToContinuousLinearEquiv (by simp) q).bijective
+    have hbP : Function.Bijective (mfderiv I I P q) := by
+      rw [← P.mfderivToContinuousLinearEquiv_coe (by simp)]
+      exact (P.mfderivToContinuousLinearEquiv (by simp) q).bijective
     change Function.Bijective (mfderiv I (𝓡 3) (G.solid t ∘ P) q)
     rw [mfderiv_comp q ((G.smooth t).mdifferentiableAt (by simp))
       (P.contMDiff.mdifferentiableAt (by simp))]
     exact (G.mfderiv_bijective t (P q)).comp hbP
   · intro t p s hs hs1
-    change G.solid t (R ((discPlanarBase.{u} 1).collar 0 (p.1, halfPoint s hs)), p.2) = _
+    change G.solid t (R ((discPlanarBase.{u} 1).collar 0 (p.1, halfSpacePoint s hs)), p.2) = _
     rw [hcollar p.1 s hs hs1, G.collar t p (k * s) (mul_nonneg hk.le hs)
       (G.ratio_mul_lt hδ₂ hbound hs1 t)]
     have he : G.δ_star * (k * s) = δ₂ * s := by
@@ -103,16 +95,16 @@ def sideData_of_collarGerm (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
     obtain ⟨hq, hq'⟩ := G.boundary_of_eq (P q) (P q') heq
     exact ⟨hboundary q hq, hboundary q' hq'⟩
 
-theorem sideData_of_collarGerm_port (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
+theorem sideDataOfCollarGerm_port (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
     (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.bound) :
-    (sideData_of_collarGerm G hδ₂ hbound).port = G.port := rfl
+    (sideDataOfCollarGerm G hδ₂ hbound).port = G.port := rfl
 
-theorem sideData_of_collarGerm_holonomy (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
+theorem sideDataOfCollarGerm_holonomy (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
     (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.bound) :
-    (sideData_of_collarGerm G hδ₂ hbound).holonomy = G.holonomy := rfl
+    (sideDataOfCollarGerm G hδ₂ hbound).holonomy = G.holonomy := rfl
 
 theorem exists_sideData_of_collarGerm (G : σ.SideDataGerm SD K a) :
     ∃ δ₀ > (0 : ℝ), ∀ δ₂, 0 < δ₂ → δ₂ ≤ δ₀ → Nonempty (σ.SideData SD K a δ₂) :=
-  ⟨G.bound, G.bound_pos, fun δ₂ hδ₂ hbound => ⟨sideData_of_collarGerm G (δ₂ := δ₂) hδ₂ hbound⟩⟩
+  ⟨G.bound, mul_pos G.δ_star_pos (lt_min one_pos (lt_min (G.η_pos false) (G.η_pos true))), fun δ₂ hδ₂ hbound => ⟨sideDataOfCollarGerm G (δ₂ := δ₂) hδ₂ hbound⟩⟩
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

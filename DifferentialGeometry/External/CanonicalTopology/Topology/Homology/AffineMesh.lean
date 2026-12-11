@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.BarycenterBounds
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.BarycenterBounds
+
+@[expose] public section
 
 /-! # Actual affine chains with a specified geometric mesh -/
 

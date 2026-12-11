@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEigenBasis
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEigenBasis
+public import DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.IteratedDomain
+
+@[expose] public section
 
 noncomputable section
 
@@ -6,11 +11,11 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -18,39 +23,10 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
-    ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
-  modelWithCornersEuclideanHalfSpace n
-
-open DifferentialGeometry.Integral.Measure
-
-private theorem one_add_pow_mul_resolvent_pow_cancel
-    (r lambda x : ℝ) (k : ℕ) (h : r * (1 + lambda) = 1) :
-    (1 + lambda) ^ k * x * r ^ k = x := by
-  have hpow : (1 + lambda) ^ k * r ^ k = 1 := by
-    rw [← mul_pow, mul_comm, h, one_pow]
-  calc
-    (1 + lambda) ^ k * x * r ^ k =
-        ((1 + lambda) ^ k * r ^ k) * x := by ring
-    _ = x := by rw [hpow, one_mul]
-
-private theorem map_eq_of_hilbertBasis_diagonal
-    {ι X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
-    (b : HilbertBasis ι ℝ X) (T : X →L[ℝ] X) (d : ι → ℝ) (u v : X)
-    (hbasis : ∀ i, T (b i) = d i • b i)
-    (hcoeff : ∀ i, (b.repr v) i * d i = (b.repr u) i) :
-    T v = u := by
-  have hmap : HasSum (fun i => (b.repr v) i • T (b i)) (T v) := by
-    simpa only [map_smul] using (b.hasSum_repr v).mapL T
-  have hsummand : (fun i => (b.repr v) i • T (b i)) =
-      fun i => (b.repr u) i • b i := by
-    funext i
-    rw [hbasis i, smul_smul, hcoeff i]
-  rw [hsummand] at hmap
-  exact HasSum.unique hmap (b.hasSum_repr u)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem resolventDirichletL2_pow_apply_dirichletLaplacianHilbertBasis
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ)
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ)
     (i : DirichletLaplacianEigenIndex g) :
     ((resolventDirichletL2 g) ^ k) (dirichletLaplacianHilbertBasis g i) =
       (i.1.1 ^ k) • dirichletLaplacianHilbertBasis g i := by
@@ -63,8 +39,8 @@ theorem resolventDirichletL2_pow_apply_dirichletLaplacianHilbertBasis
       smul_smul, pow_succ]
 
 theorem inner_dirichletLaplacianHilbertBasis_resolventDirichletL2_pow
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g))
     (i : DirichletLaplacianEigenIndex g) :
     ⟪dirichletLaplacianHilbertBasis g i,
         ((resolventDirichletL2 g) ^ k) f⟫_ℝ =
@@ -78,13 +54,13 @@ theorem inner_dirichletLaplacianHilbertBasis_resolventDirichletL2_pow
     ring
 
 theorem exists_resolventDirichletL2_pow_preimage_of_weighted_coeff_summable
-    (g : SmoothRiemannianMetric (I_half n) M)
-    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g))
     (k : ℕ)
     (hsum : Summable (fun i : DirichletLaplacianEigenIndex g =>
       (1 + dirichletLaplacianEigenvalue i) ^ (2 * k) *
         ⟪dirichletLaplacianHilbertBasis g i, u⟫_ℝ ^ 2)) :
-    ∃ v : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g),
+    ∃ v : Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g),
       ((resolventDirichletL2 g) ^ k) v = u := by
   classical
   set b := dirichletLaplacianHilbertBasis g
@@ -111,27 +87,27 @@ theorem exists_resolventDirichletL2_pow_preimage_of_weighted_coeff_summable
       norm_num
     rw [heq]
     exact hc_sq
-  let v : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+  let v : Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) :=
     b.repr.symm ⟨c, hc_mem⟩
   have hv_coeff : ∀ i, (b.repr v) i = c i := by
     intro i
     have hv_repr : b.repr v = ⟨c, hc_mem⟩ :=
       LinearIsometryEquiv.apply_symm_apply _ _
     exact congrArg (fun w => w i) hv_repr
-  refine ⟨v, map_eq_of_hilbertBasis_diagonal b
+  refine ⟨v, Heat.Smoothing.Spectral.map_eq_of_hilbertBasis_diagonal b
     (((resolventDirichletL2 g) ^ k)) (fun i => i.1.1 ^ k) u v
     (resolventDirichletL2_pow_apply_dirichletLaplacianHilbertBasis g k) ?_⟩
   intro i
   calc
     (b.repr v) i * i.1.1 ^ k = c i * i.1.1 ^ k :=
       congrArg (fun z => z * i.1.1 ^ k) (hv_coeff i)
-    _ = (b.repr u) i := one_add_pow_mul_resolvent_pow_cancel i.1.1
+    _ = (b.repr u) i := Heat.Smoothing.Spectral.pow_mul_pow_mul_eq_of_mul_eq_one i.1.1
       (dirichletLaplacianEigenvalue i) ((b.repr u) i) k (by
         rw [one_add_dirichletLaplacianEigenvalue_eq_inv,
           mul_inv_cancel₀ (ne_of_gt (resolvent_eigenvalue_pos g i.1.property))])
 
 def dirichletLaplacianDomainPow
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ) :
     Submodule ℝ (H1ComplDirichlet g) :=
   Nat.recAux (motive := fun _ => Submodule ℝ (H1ComplDirichlet g))
     ⊤
@@ -140,12 +116,12 @@ def dirichletLaplacianDomainPow
         (((resolventDirichletL2 g) ^ k)).toLinearMap)) k
 
 @[simp] theorem dirichletLaplacianDomainPow_zero
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) :
     dirichletLaplacianDomainPow g 0 = ⊤ :=
   rfl
 
 theorem dirichletLaplacianDomainPow_succ
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ) :
     dirichletLaplacianDomainPow g (k + 1) =
       LinearMap.range
         ((resolventDirichlet g).toLinearMap.comp
@@ -153,17 +129,17 @@ theorem dirichletLaplacianDomainPow_succ
   rfl
 
 theorem dirichletLaplacianDomainPow_one
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) :
     dirichletLaplacianDomainPow g 1 = dirichletLaplacianDomain g := by
   rw [dirichletLaplacianDomainPow_succ,
     pow_zero]
   rfl
 
 theorem dirichletLaplacianDomainPow_succ_mem_iff
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ)
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ)
     {u : H1ComplDirichlet g} :
     u ∈ dirichletLaplacianDomainPow g (k + 1) ↔
-      ∃ f : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g),
+      ∃ f : Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g),
         u = resolventDirichlet g (((resolventDirichletL2 g) ^ k) f) := by
   rw [dirichletLaplacianDomainPow_succ, LinearMap.mem_range]
   constructor
@@ -173,7 +149,7 @@ theorem dirichletLaplacianDomainPow_succ_mem_iff
     exact ⟨f, hf.symm⟩
 
 theorem dirichletLaplacianDomainPow_succ_subset_dirichletLaplacianDomain
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ) :
     (dirichletLaplacianDomainPow g (k + 1) : Set (H1ComplDirichlet g)) ⊆
       (dirichletLaplacianDomain g : Set (H1ComplDirichlet g)) := by
   intro u hu
@@ -183,7 +159,7 @@ theorem dirichletLaplacianDomainPow_succ_subset_dirichletLaplacianDomain
   exact ⟨((resolventDirichletL2 g) ^ k) f, hf⟩
 
 theorem dirichletLaplacianDomainPow_succ_le
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ) :
     dirichletLaplacianDomainPow g (k + 1) ≤
       dirichletLaplacianDomainPow g k := by
   cases k with
@@ -203,7 +179,7 @@ theorem dirichletLaplacianDomainPow_succ_le
       exact hf.trans (congrArg (resolventDirichlet g) hiter)
 
 theorem dirichletLaplacianDomainPow_antitone
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) :
     Antitone (dirichletLaplacianDomainPow g) := by
   intro j k hjk
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hjk
@@ -215,13 +191,13 @@ theorem dirichletLaplacianDomainPow_antitone
       exact (dirichletLaplacianDomainPow_succ_le g (j + d)).trans ih
 
 theorem dirichletLaplacianDomainPow_le_of_le
-    (g : SmoothRiemannianMetric (I_half n) M) {j k : ℕ} (hjk : j ≤ k) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) {j k : ℕ} (hjk : j ≤ k) :
     dirichletLaplacianDomainPow g k ≤
       dirichletLaplacianDomainPow g j :=
   dirichletLaplacianDomainPow_antitone g hjk
 
 theorem dirichletLaplacianDomainPow_succ_preimage_mem_range
-    (g : SmoothRiemannianMetric (I_half n) M) (k : ℕ)
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ)
     {u : H1ComplDirichlet g}
     (hu : u ∈ dirichletLaplacianDomainPow g (k + 1)) :
     (dirichletResolventEquiv g).symm
@@ -237,8 +213,8 @@ theorem dirichletLaplacianDomainPow_succ_preimage_mem_range
   exact hf.symm
 
 theorem exists_dirichletLaplacianDomainPow_succ_lift_of_weighted_coeff_summable
-    (g : SmoothRiemannianMetric (I_half n) M)
-    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g))
     (k : ℕ)
     (hsum : Summable (fun i : DirichletLaplacianEigenIndex g =>
       (1 + dirichletLaplacianEigenvalue i) ^ (2 * (k + 1)) *
@@ -255,8 +231,8 @@ theorem exists_dirichletLaplacianDomainPow_succ_lift_of_weighted_coeff_summable
   · rw [← resolventDirichletL2_apply]
     simpa only [pow_succ', mul_apply_eq_comp] using hv
 
-end Dirichlet
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

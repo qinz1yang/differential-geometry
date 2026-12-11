@@ -1,42 +1,64 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.KoszulCovariantDerivative
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.InverseMetric
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Naturality
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.KoszulSecondCovariantDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.PrincipalEndomorphismTrace
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedReindexedCoefficient
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ReindexingTermDecomposition
-open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ReindexingTermDecomposition
+public import DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
+import all DifferentialGeometry.Geometry.TensorField.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Geometry.Manifold.VectorBundle.Hom
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
+
+
+open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
-
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Parabolic
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Analysis.Parabolic
     DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
 
 section NormedRiemannCoefficients
 
@@ -47,18 +69,16 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 def riemannKernelBilin (g₁ : SmoothRiemannianMetric I M) (x : M) (p q : TangentSpace I x) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   LinearMap.toContinuousLinearMap
-    { toFun := fun v0 => (g₁.inner x (riemannOp (LeviCivita (I := I) g₁) x v0 p q))
+    { toFun := fun v0 => (g₁.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x v0 p q))
       map_add' := fun v0 v0' => by
-        rw [(riemannOp (LeviCivita (I := I) g₁) x).map_add v0 v0',
+        rw [(riemannOp (leviCivitaConnection (I := I) g₁) x).map_add v0 v0',
           add_apply, add_apply, map_add]
       map_smul' := fun c v0 => by
-        rw [(riemannOp (LeviCivita (I := I) g₁) x).map_smul c v0,
+        rw [(riemannOp (leviCivitaConnection (I := I) g₁) x).map_smul c v0,
           smul_apply, smul_apply, map_smul,
           RingHom.id_apply] }
 
@@ -68,7 +88,7 @@ omit [SigmaCompactSpace M] in
 @[simp] theorem riemannKernelBilin_apply (g₁ : SmoothRiemannianMetric I M) (x : M)
     (p q v0 v1 : TangentSpace I x) :
     riemannKernelBilin (I := I) g₁ x p q v0 v1 =
-      g₁.inner x (riemannOp (LeviCivita (I := I) g₁) x v0 p q) v1 := by
+      g₁.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x v0 p q) v1 := by
   rw [riemannKernelBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
 
 def riemannSummandFib (g₁ : SmoothRiemannianMetric I M) (x : M) (p q : TangentSpace I x) :
@@ -80,7 +100,7 @@ def riemannSummandFib (g₁ : SmoothRiemannianMetric I M) (x : M) (p q : Tangent
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x p,
             tangentSpaceModelContinuousLinearEquiv (I := I) x q]) •
           Tensor0SSpace.ofModel (I := I) (x := x)
-            (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel E
+            (DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel E
               (tangentBilinearFormToModel (I := I) x
                 (riemannKernelBilin (I := I) g₁ x p q)))
       map_add' := fun D D' => by
@@ -98,12 +118,12 @@ omit [SigmaCompactSpace M] in
       (Tensor0SSpace.toModel D
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x p,
           tangentSpaceModelContinuousLinearEquiv (I := I) x q]) *
-        g₁.inner x (riemannOp (LeviCivita (I := I) g₁) x
+        g₁.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)) p q)
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) := by
   rw [riemannSummandFib, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
     Tensor0SSpace.toModel_smul, smul_apply, Tensor0SSpace.toModel_ofModel,
-    DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel_apply, tangentBilinearFormToModel_apply, smul_eq_mul,
+    DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel_apply, tangentBilinearFormToModel_apply, smul_eq_mul,
     riemannKernelBilin_apply]
 
 def riemannBiContrFibFixedFrame (g₁ : SmoothRiemannianMetric I M)
@@ -120,7 +140,7 @@ theorem riemannBiContrFibFixedFrame_toModel (g₁ : SmoothRiemannianMetric I M)
     (D : Tensor0SSpace 2 I x) (v : Fin 2 → E) :
     Tensor0SSpace.toModel (riemannBiContrFibFixedFrame (I := I) g₁ B x D) v =
       2 * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        g₁.inner x (riemannOp (LeviCivita (I := I) g₁) x
+        g₁.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
           (B a x) (B b x))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)) *
@@ -147,7 +167,7 @@ theorem riemannBiContrFibFixedFrame_eval (g₁ : SmoothRiemannianMetric I M)
     (D : Tensor0SSpace 2 I x) (v : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.eval (riemannBiContrFibFixedFrame (I := I) g₁ B x D) v =
       2 * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        g₁.inner x (riemannOp (LeviCivita (I := I) g₁) x (v 0) (B a x) (B b x)) (v 1) *
+        g₁.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x (v 0) (B a x) (B b x)) (v 1) *
           Tensor0SSpace.eval D ![B a x, B b x] := by
   let vE : Fin 2 → E :=
     fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)
@@ -169,7 +189,7 @@ theorem riemannBiContrFibFixedFrame_eval (g₁ : SmoothRiemannianMetric I M)
     refine Finset.sum_congr rfl (fun a _ => ?_)
     refine Finset.sum_congr rfl (fun b _ => ?_)
     apply congrArg (fun z : ℝ =>
-      g₁.inner x (riemannOp (LeviCivita (I := I) g₁) x (v 0) (B a x) (B b x)) (v 1) * z)
+      g₁.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x (v 0) (B a x) (B b x)) (v 1) * z)
     exact congrArg D (hv a b).symm
 
 def innerPairBilin (x : M) (K Dd : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
@@ -195,8 +215,8 @@ def outerPairBilin (g : SmoothRiemannianMetric I M) (x : M)
   LinearMap.toContinuousLinearMap
     { toFun := fun X => ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         (chartInvGramMatrix (I := I) g x x k l *
-            K X (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)) •
-          (ContinuousLinearMap.flip Dd (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l))
+            K X (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)) •
+          (ContinuousLinearMap.flip Dd (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l))
       map_add' := fun X X' => by
         ext Y'
         simp only [add_apply, FunLike.coe_sum,
@@ -206,12 +226,12 @@ def outerPairBilin (g : SmoothRiemannianMetric I M) (x : M)
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl (fun l _ => ?_)
         change chartInvGramMatrix (I := I) g x x k l *
-            (K X (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) +
-              K X' (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)) *
-              Dd Y' (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l) = _
+            (K X (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k) +
+              K X' (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)) *
+              Dd Y' (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l) = _
         have hflip :
-            (ContinuousLinearMap.flip Dd (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)) Y' =
-              Dd Y' (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l) := rfl
+            (ContinuousLinearMap.flip Dd (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l)) Y' =
+              Dd Y' (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l) := rfl
         rw [hflip]
         ring
       map_smul' := fun c X => by
@@ -224,11 +244,11 @@ def outerPairBilin (g : SmoothRiemannianMetric I M) (x : M)
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl (fun l _ => ?_)
         change chartInvGramMatrix (I := I) g x x k l *
-            (c * K X (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)) *
-              Dd Y' (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l) = _
+            (c * K X (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)) *
+              Dd Y' (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l) = _
         have hflip :
-            (ContinuousLinearMap.flip Dd (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)) Y' =
-              Dd Y' (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l) := rfl
+            (ContinuousLinearMap.flip Dd (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l)) Y' =
+              Dd Y' (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l) := rfl
         rw [hflip]
         ring }
 
@@ -239,15 +259,15 @@ theorem outerPairBilin_apply (g : SmoothRiemannianMetric I M) (x : M)
     outerPairBilin (I := I) g x K Dd X X' =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g x x k l *
-          (K X (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) *
-            Dd X' (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)) := by
+          (K X (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k) *
+            Dd X' (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l)) := by
   rw [outerPairBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
   simp only [sum_apply, smul_apply, smul_eq_mul]
   refine Finset.sum_congr rfl (fun k _ => ?_)
   refine Finset.sum_congr rfl (fun l _ => ?_)
   change chartInvGramMatrix (I := I) g x x k l *
-      K X (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) *
-        Dd X' (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l) = _
+      K X (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k) *
+        Dd X' (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l) = _
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -260,10 +280,10 @@ theorem double_frame_bilin_trace_eq_fixed
     ∑ a, ∑ b, K (B a) (B b) * Dd (B a) (B b) =
       ∑ m, ∑ n, chartInvGramMatrix (I := I) g x x m n *
         (∑ k, ∑ l, chartInvGramMatrix (I := I) g x x k l *
-          (K (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x m)
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) *
-            Dd (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x n)
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l))) := by
+          (K (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x m)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k) *
+            Dd (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x n)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x l))) := by
   classical
   have hinner : ∀ a, ∑ b, K (B a) (B b) * Dd (B a) (B b) =
       outerPairBilin (I := I) g x K Dd (B a) (B a) := by
@@ -283,38 +303,25 @@ theorem double_frame_bilin_trace_eq_fixed
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-theorem double_frame_bilin_trace_indep
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (K Dd : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-    (B C : Fin (Module.finrank ℝ E) → TangentSpace I x)
-    (hB : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0)
-    (hC : ∀ i j, g.inner x (C i) (C j) = if i = j then (1 : ℝ) else 0) :
-    ∑ a, ∑ b, K (B a) (B b) * Dd (B a) (B b) =
-      ∑ a, ∑ b, K (C a) (C b) * Dd (C a) (C b) := by
-  rw [double_frame_bilin_trace_eq_fixed (I := I) g x K Dd B hB,
-    double_frame_bilin_trace_eq_fixed (I := I) g x K Dd C hC]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 theorem contMDiff_bilinSection_of_chartScalar
     (Hb : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
     (hscalar : ∀ (x₀ : M) (σ : Fin 2 → Fin (Module.finrank ℝ E)),
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-        (fun x : M => Hb x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 0) x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 1) x))
+        (fun x : M => Hb x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (σ 0) x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (σ 1) x))
         (chartAt H x₀).source) :
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SSpace 2 I z) x
         (Tensor0SSpace.ofModel (I := I) (x := x)
-          (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x) (Hb x)))) := by
+          (DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel (TangentSpace I x) (Hb x)))) := by
   classical
   let d := Module.finrank ℝ E
-  let b : Module.Basis (Fin d) ℝ E := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  let b : Module.Basis (Fin d) ℝ E := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   refine (contMDiff_multilinearSection_iff_coord (TangentSpace I) ∞ b
     (fun x => Tensor0SSpace.ofModel (I := I) (x := x)
-      (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x) (Hb x)))).mpr fun σ x₀ => ?_
+      (DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel (TangentSpace I x) (Hb x)))).mpr fun σ x₀ => ?_
   have hcomp : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => Hb x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 0) x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 1) x))
+      (fun x : M => Hb x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (σ 0) x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (σ 1) x))
       (chartAt H x₀).source := hscalar x₀ σ
   have hx₀_source : x₀ ∈ (chartAt H x₀).source := mem_chart_source H x₀
   have hx₀_base : x₀ ∈ (trivializationAt E (TangentSpace I) x₀).baseSet :=
@@ -328,9 +335,9 @@ theorem contMDiff_bilinSection_of_chartScalar
   rw [continuousMultilinearMap_basis_repr]
   change Tensor0SSpace.eval
       ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).symm
-        (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x) (Hb x)))
+        (DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel (TangentSpace I x) (Hb x)))
       (fun j => (trivializationAt E (TangentSpace I) x₀).symmL ℝ x (b (σ j))) = _
-  rw [Tensor0SSpace.eval_fiber_equiv_symm, DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel_apply]
+  rw [Tensor0SSpace.eval_fiber_equiv_symm, DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel_apply]
   rfl
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -344,19 +351,19 @@ theorem kernelScalar_global (g₁ : SmoothRiemannianMetric I M)
     (hq : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% q)) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => g₁.inner x
-        (riemannOp (LeviCivita (I := I) g₁) x (Y x) (p x) (q x)) (W x)) := by
+        (riemannOp (leviCivitaConnection (I := I) g₁) x (Y x) (p x) (q x)) (W x)) := by
   classical
   have hRsec : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => riemannSec (LeviCivita (I := I) g₁) Y p q b)) :=
-    riemannSec_contMDiff (cov := LeviCivita (I := I) g₁) hY hp hq
+      (T% (fun b : M => riemannSec (leviCivitaConnection (I := I) g₁) Y p q b)) :=
+    riemannSec_contMDiff (cov := leviCivitaConnection (I := I) g₁) hY hp hq
   have hcongr : (fun x : M => g₁.inner x
-        (riemannOp (LeviCivita (I := I) g₁) x (Y x) (p x) (q x)) (W x)) =
-      (fun x : M => g₁.inner x (riemannSec (LeviCivita (I := I) g₁) Y p q x) (W x)) := by
+        (riemannOp (leviCivitaConnection (I := I) g₁) x (Y x) (p x) (q x)) (W x)) =
+      (fun x : M => g₁.inner x (riemannSec (leviCivitaConnection (I := I) g₁) Y p q x) (W x)) := by
     funext x
-    rw [riemannOp_apply_smooth (cov := LeviCivita (I := I) g₁) hY hp hq]
+    rw [riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g₁) hY hp hq]
   rw [hcongr]
   exact contMDiff_g_inner_of_smooth_sections (I := I) g₁
-    ⟨fun b => riemannSec (LeviCivita (I := I) g₁) Y p q b, hRsec⟩ ⟨fun b => W b, hW⟩
+    ⟨fun b => riemannSec (leviCivitaConnection (I := I) g₁) Y p q b, hRsec⟩ ⟨fun b => W b, hW⟩
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -380,7 +387,7 @@ theorem riemannKernelBilin_homSection_contMDiff (g₁ : SmoothRiemannianMetric I
   intro W
   have h_scalar := kernelScalar_global (I := I) g₁ Y.contMDiff W.contMDiff hp hq
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with y
   change riemannKernelBilin (I := I) g₁ y (p y) (q y) (Y y) (W y) =
@@ -399,17 +406,17 @@ theorem contMDiff_bilinSection_of_homSection
       (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SSpace 2 I z) x
         (Tensor0SSpace.ofModel (I := I) (x := x)
-          (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x) (Hb x)))) := by
+          (DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel (TangentSpace I x) (Hb x)))) := by
   classical
   refine contMDiff_bilinSection_of_chartScalar (I := I) Hb (fun x₀ σ => ?_)
   have hcf_0 : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 0) b))
+      (T% (fun b => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (σ 0) b))
       (trivializationAt E (TangentSpace I) x₀).baseSet := fun x hx =>
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) x₀ (σ 0) x hx
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) x₀ (σ 0) x hx
   have hcf_1 : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (σ 1) b))
+      (T% (fun b => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ (σ 1) b))
       (trivializationAt E (TangentSpace I) x₀).baseSet := fun x hx =>
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) x₀ (σ 1) x hx
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) x₀ (σ 1) x hx
   have happ1 := ContMDiffOn.clm_bundle_apply (F₁ := E) (F₂ := E →L[ℝ] ℝ)
     (E₁ := fun z : M => TangentSpace I z) (E₂ := fun z : M => TangentSpace I z →L[ℝ] ℝ)
     (b := id) hHb.contMDiffOn hcf_0
@@ -418,7 +425,7 @@ theorem contMDiff_bilinSection_of_homSection
     (b := id) happ1 hcf_1
   intro x hx
   have hpx := happ x hx
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpx
   exact hpx.2
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -440,7 +447,7 @@ theorem riemannBiContrFibFixedFrame_apply_section_contMDiff (g₁ : SmoothRieman
     intro a b
     have hscalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
         (fun x : M => Tensor0SSpace.toModel (Y x) ![(B a x : E), (B b x : E)]) := by
-      have h := TensorMultilinear.contMDiff_section_apply (n := 2)
+      have h := Multilinear.Bundle.contMDiff_section_apply (n := 2)
         (fun b => Y b) Y.contMDiff
         (![fun z => B a z, fun z => B b z])
         (by
@@ -459,7 +466,7 @@ theorem riemannBiContrFibFixedFrame_apply_section_contMDiff (g₁ : SmoothRieman
     have hsmul := ContMDiff.smul_section (f := fun x => Tensor0SSpace.toModel (Y x)
         ![(B a x : E), (B b x : E)])
       (s := fun x => Tensor0SSpace.ofModel (I := I) (x := x)
-        (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I x) (riemannKernelBilin (I := I) g₁ x (B a x) (B b x))))
+        (DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel (TangentSpace I x) (riemannKernelBilin (I := I) g₁ x (B a x) (B b x))))
       hscalar hbilin
     refine hsmul.congr ?_
     intro x
@@ -530,15 +537,15 @@ def frameRiemannKernel (g₁ : SmoothRiemannianMetric I M) (x : M) (v0 v1 : Tang
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   LinearMap.toContinuousLinearMap
     { toFun := fun p => (g₁.inner x).flip v1 |>.comp
-        ((riemannOp (LeviCivita (I := I) g₁) x v0 p))
+        ((riemannOp (leviCivitaConnection (I := I) g₁) x v0 p))
       map_add' := fun p p' => by
         ext q
         simp only [ContinuousLinearMap.comp_apply, add_apply,
-          (riemannOp (LeviCivita (I := I) g₁) x v0).map_add p p', map_add]
+          (riemannOp (leviCivitaConnection (I := I) g₁) x v0).map_add p p', map_add]
       map_smul' := fun c p => by
         ext q
         simp only [ContinuousLinearMap.comp_apply, smul_apply,
-          RingHom.id_apply, (riemannOp (LeviCivita (I := I) g₁) x v0).map_smul c p, map_smul] }
+          RingHom.id_apply, (riemannOp (leviCivitaConnection (I := I) g₁) x v0).map_smul c p, map_smul] }
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -546,7 +553,7 @@ omit [SigmaCompactSpace M] in
 theorem frameRiemannKernel_apply (g₁ : SmoothRiemannianMetric I M) (x : M)
     (v0 v1 p q : TangentSpace I x) :
     frameRiemannKernel (I := I) g₁ x v0 v1 p q =
-      g₁.inner x (riemannOp (LeviCivita (I := I) g₁) x v0 p q) v1 := by
+      g₁.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x v0 p q) v1 := by
   rw [frameRiemannKernel, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
 
@@ -575,11 +582,11 @@ private theorem riemannBiContrFibFixedFrame_eq_of_orthonormal
   rw [riemannBiContrFibFixedFrame_eval, riemannBiContrFibFixedFrame_eval]
   apply congrArg (fun z : ℝ => 2 * z)
   let Dd : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
-    (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel (TangentSpace I y)).symm
+    (DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel (TangentSpace I y)).symm
       (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 y D)
   have hrewrite : ∀ (Bf : Fin (Module.finrank ℝ E) → TangentSpace I y),
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        g₁.inner y (riemannOp (LeviCivita (I := I) g₁) y (v 0) (Bf a) (Bf b)) (v 1) *
+        g₁.inner y (riemannOp (leviCivitaConnection (I := I) g₁) y (v 0) (Bf a) (Bf b)) (v 1) *
           Tensor0SSpace.eval D ![Bf a, Bf b] =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         frameRiemannKernel (I := I) g₁ y (v 0) (v 1) (Bf a) (Bf b) *
@@ -589,10 +596,10 @@ private theorem riemannBiContrFibFixedFrame_eq_of_orthonormal
     refine Finset.sum_congr rfl (fun b _ => ?_)
     rw [frameRiemannKernel_apply (I := I) g₁ y (v 0) (v 1) (Bf a) (Bf b)]
     dsimp only [Dd]
-    rw [DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel_symm_apply]
+    rw [DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel_symm_apply]
     rfl
   rw [hrewrite (fun a => B a y), hrewrite (fun a => C a y)]
-  exact double_frame_bilin_trace_indep (I := I) g₁ y
+  exact metric_doubleOrthonormalContraction_independent (I := I) g₁ y
     (frameRiemannKernel (I := I) g₁ y (v 0) (v 1))
     Dd
     (fun a => B a y) (fun a => C a y) hB hC
@@ -647,54 +654,57 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
   rfl
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem exists_ricciOrderZeroRiemannCoeff (g₀ g₁ : SmoothRiemannianMetric I M) :
-    ∃ R_Rm : SmoothCcTensor g₀ 2 2,
-      ∀ (W : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → TangentSpace I x),
-        unitModel (I := I) (M := M) g₀ 2
-            (operatorFieldApply (I := I) (M := M) g₀ 2 2 R_Rm W) x v =
-          2 * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-            g₁.inner x
-                (riemannOp (LeviCivita (I := I) g₁) x (v 0)
-                  (smoothOrthoFrame (I := I) g₁ x a x)
-                  (smoothOrthoFrame (I := I) g₁ x b x)) (v 1) *
-              unitModel (I := I) (M := M) g₀ 2 W x
-                (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
-                  else smoothOrthoFrame (I := I) g₁ x b x) :=
-  by
-  classical
-  refine ⟨ricciOrderZeroRiemannCoeffField (I := I) (M := M) g₀ g₁, fun W x v => ?_⟩
-  rw [unitModel, operatorFieldApplication_toSection]
-  rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ricciOrderZeroRiemannCoeffField (I := I) (M := M) g₀ g₁).toSection x).comp
-        (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x))
-        (unitTensor (I := I) (M := M) x) =
-      (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ricciOrderZeroRiemannCoeffField (I := I) (M := M) g₀ g₁).toSection x)
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) from rfl]
-  rw [ricciOrderZeroRiemannCoeffField_toSection]
-  rw [show (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x)))
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) =
-      riemannBiContrFib (I := I) g₁ x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) from rfl]
-  rw [riemannBiContrFib]
+private theorem ricciOrderZeroRiemannCoeffField_operatorFieldApplication_eq (g₀ g₁ : SmoothRiemannianMetric I M)
+    (W : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → TangentSpace I x) :
+    UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
+          (ricciOrderZeroRiemannCoeffField (I := I) (M := M) g₀ g₁) W) x v =
+      2 * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+        g₁.inner x
+            (riemannOp (leviCivitaConnection (I := I) g₁) x (v 0)
+              (smoothOrthoFrame (I := I) g₁ x a x)
+              (smoothOrthoFrame (I := I) g₁ x b x)) (v 1) *
+          UnitModel.unitModel (I := I) (M := M) g₀ 2 W x
+            (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
+              else smoothOrthoFrame (I := I) g₁ x b x) := by
+  rw [UnitModel.unitModel, OperatorField.Defs.Spectral.operatorFieldApplication_toSection,
+    ricciOrderZeroRiemannCoeffField_toSection]
   change Tensor0SSpace.eval
       (riemannBiContrFibFixedFrame (I := I) g₁
         (smoothOrthoFrame (I := I) g₁ x) x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x))) v = _
+          (UnitModel.unitTensor (I := I) (M := M) x))) v = _
   rw [riemannBiContrFibFixedFrame_eval]
-  refine congrArg (fun t => (2 : ℝ) * t) ?_
+  refine congrArg (fun t : ℝ => (2 : ℝ) * t) ?_
   refine Finset.sum_congr rfl (fun a _ => ?_)
   refine Finset.sum_congr rfl (fun b _ => ?_)
-  congr 1
-  rw [unitModel]
-  congr 1
+  apply congrArg (fun t : ℝ =>
+    g₁.inner x (riemannOp (leviCivitaConnection (I := I) g₁) x (v 0)
+      (smoothOrthoFrame (I := I) g₁ x a x)
+      (smoothOrthoFrame (I := I) g₁ x b x)) (v 1) * t)
+  rw [UnitModel.unitModel]
+  apply congrArg (Tensor0SSpace.eval
+    ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
+      (UnitModel.unitTensor (I := I) (M := M) x)))
   funext j
-  fin_cases j <;> simp
+  fin_cases j <;> rfl
+
+omit [I.Boundaryless] [SigmaCompactSpace M] in
+theorem exists_ricciOrderZeroRiemannCoeff (g₀ g₁ : SmoothRiemannianMetric I M) :
+    ∃ R_Rm : SmoothCcTensor g₀ 2 2,
+      ∀ (W : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → TangentSpace I x),
+        UnitModel.unitModel (I := I) (M := M) g₀ 2
+            (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2 R_Rm W) x v =
+          2 * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+            g₁.inner x
+                (riemannOp (leviCivitaConnection (I := I) g₁) x (v 0)
+                  (smoothOrthoFrame (I := I) g₁ x a x)
+                  (smoothOrthoFrame (I := I) g₁ x b x)) (v 1) *
+              UnitModel.unitModel (I := I) (M := M) g₀ 2 W x
+                (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
+                  else smoothOrthoFrame (I := I) g₁ x b x) := by
+  refine ⟨ricciOrderZeroRiemannCoeffField (I := I) (M := M) g₀ g₁, ?_⟩
+  exact ricciOrderZeroRiemannCoeffField_operatorFieldApplication_eq (I := I) (M := M) g₀ g₁
 
 noncomputable def ricciOrderZeroRiemannCoeff (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 2 2 :=
@@ -706,53 +716,22 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
       (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x)) :=
   rfl
 
-
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem ricciOrderZeroRiemannCoeff_operatorFieldApplication_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → TangentSpace I x) :
-    unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 2 2
+    UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
           (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁) W) x v =
       2 * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         g₁.inner x
-            (riemannOp (LeviCivita (I := I) g₁) x (v 0)
+            (riemannOp (leviCivitaConnection (I := I) g₁) x (v 0)
               (smoothOrthoFrame (I := I) g₁ x a x)
               (smoothOrthoFrame (I := I) g₁ x b x)) (v 1) *
-          unitModel (I := I) (M := M) g₀ 2 W x
+          UnitModel.unitModel (I := I) (M := M) g₀ 2 W x
             (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
               else smoothOrthoFrame (I := I) g₁ x b x) := by
-  rw [unitModel, operatorFieldApplication_toSection]
-  rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁).toSection x).comp
-        (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x))
-        (unitTensor (I := I) (M := M) x) =
-      (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁).toSection x)
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) from rfl]
-  rw [ricciOrderZeroRiemannCoeff_toSection]
-  rw [show (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x)))
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) =
-      riemannBiContrFib (I := I) g₁ x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) from rfl]
-  rw [riemannBiContrFib]
-  change Tensor0SSpace.eval
-      (riemannBiContrFibFixedFrame (I := I) g₁
-        (smoothOrthoFrame (I := I) g₁ x) x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x))) v = _
-  rw [riemannBiContrFibFixedFrame_eval]
-  refine congrArg (fun t => (2 : ℝ) * t) ?_
-  refine Finset.sum_congr rfl (fun a _ => ?_)
-  refine Finset.sum_congr rfl (fun b _ => ?_)
-  congr 1
-  rw [unitModel]
-  congr 1
-  funext j
-  fin_cases j <;> simp
+  exact ricciOrderZeroRiemannCoeffField_operatorFieldApplication_eq
+    (I := I) (M := M) g₀ g₁ W x v
 
 end NormedRiemannCoefficients
 
@@ -765,7 +744,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 noncomputable def symmAbsorbedPrincipalCoeffPure (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 4 2 :=
@@ -774,18 +753,18 @@ noncomputable def symmAbsorbedPrincipalCoeffPure (g₀ g₁ : SmoothRiemannianMe
     (Classical.choose (exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
       (Equiv.swap (0 : Fin 2) 1) S 2))
 
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem symmAbsorbedPrincipalCoeffPure_operatorFieldApplication_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → TangentSpace I x) :
-    unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 4 2
+    UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
           (symmAbsorbedPrincipalCoeffPure (I := I) (M := M) g₀ g₁ S)
-          (iteratedCovGrad (I := I) g₀ 0 2 2 S)) x v =
-      unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 4 2
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 S)) x v =
+      UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
           (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)
-          (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ S))) x v := by
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ S))) x v := by
+  unfold symmAbsorbedPrincipalCoeffPure
   exact symmAbsorbedCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ 2 S
     (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)
     (Classical.choose (exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
@@ -800,18 +779,18 @@ noncomputable def symmAbsorbedOrder0CurvCoeff (g₀ g₁ : SmoothRiemannianMetri
     (Classical.choose (exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
       (Equiv.swap (0 : Fin 2) 1) S 0))
 
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem symmAbsorbedOrder0CurvCoeff_operatorFieldApplication_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → TangentSpace I x) :
-    unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 2 2
+    UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
           (symmAbsorbedOrder0CurvCoeff (I := I) (M := M) g₀ g₁ S)
-          (iteratedCovGrad (I := I) g₀ 0 2 0 S)) x v =
-      unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 2 2
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 S)) x v =
+      UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
           (ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₁)
-          (iteratedCovGrad (I := I) g₀ 0 2 0 (ccTensor02Symm (I := I) (M := M) g₀ S))) x v := by
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 (ccTensor02Symm (I := I) (M := M) g₀ S))) x v := by
+  unfold symmAbsorbedOrder0CurvCoeff
   exact symmAbsorbedCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ 0 S
     (ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₁)
     (Classical.choose (exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
@@ -826,18 +805,18 @@ noncomputable def symmAbsorbedOrder0RiemannCoeff (g₀ g₁ : SmoothRiemannianMe
     (Classical.choose (exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
       (Equiv.swap (0 : Fin 2) 1) S 0))
 
-
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem symmAbsorbedOrder0RiemannCoeff_operatorFieldApplication_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → TangentSpace I x) :
-    unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 2 2
+    UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
           (symmAbsorbedOrder0RiemannCoeff (I := I) (M := M) g₀ g₁ S)
-          (iteratedCovGrad (I := I) g₀ 0 2 0 S)) x v =
-      unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 2 2
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 S)) x v =
+      UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
           (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
-          (iteratedCovGrad (I := I) g₀ 0 2 0 (ccTensor02Symm (I := I) (M := M) g₀ S))) x v := by
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 (ccTensor02Symm (I := I) (M := M) g₀ S))) x v := by
+  unfold symmAbsorbedOrder0RiemannCoeff
   exact symmAbsorbedCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ 0 S
     (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
     (Classical.choose (exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
@@ -847,9 +826,9 @@ theorem symmAbsorbedOrder0RiemannCoeff_operatorFieldApplication_eq (g₀ g₁ : 
 
 end InnerProductSpaceSymmetrization
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
 
 end

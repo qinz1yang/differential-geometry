@@ -1,11 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.SpatialCommutator
-open DifferentialGeometry.PDE.RicciFlow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.SpatialCommutator
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def rmGammaCost (d k : ℕ) : Real :=
   (d : Real) ^ 2 * (12 + 3 * k)
@@ -37,4 +42,4 @@ theorem rmResidualCost_nonneg (d k : ℕ) :
       have hgamma := rmGammaCost_nonneg d k
       positivity
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

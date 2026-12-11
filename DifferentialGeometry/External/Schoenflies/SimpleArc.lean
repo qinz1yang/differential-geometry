@@ -6,8 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.OverlayGraph
-import DifferentialGeometry.External.Schoenflies.Graph.CycleJordan
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.OverlayGraph
+public import DifferentialGeometry.External.Schoenflies.Graph.CycleJordan
+
+@[expose] public section
 
 /-!
 # Simple polygonal arcs
@@ -271,10 +277,10 @@ theorem overlayGraph_reaches (hnd : ∀ P ∈ pieces, P.Nondeg)
       ¬ (overlayGraph pieces points).Reaches a P.1}, P.seg with hT
   have hSclosed : IsClosed S :=
     ((Set.Finite.subset (overlayPieces pieces points).finite_toSet
-      fun _ hP => hP.1).isCompact_biUnion fun P _ => isCompact_segment P.1 P.2).isClosed
+      fun _ hP => by exact hP.1).isCompact_biUnion fun P _ => isCompact_segment P.1 P.2).isClosed
   have hTclosed : IsClosed T :=
     ((Set.Finite.subset (overlayPieces pieces points).finite_toSet
-      fun _ hP => hP.1).isCompact_biUnion fun P _ => isCompact_segment P.1 P.2).isClosed
+      fun _ hP => by exact hP.1).isCompact_biUnion fun P _ => isCompact_segment P.1 P.2).isClosed
   -- The two classes carry the whole union between them.
   have hunion : ∀ z ∈ cover pieces, z ∈ S ∨ z ∈ T := by
     intro z hz
@@ -472,7 +478,7 @@ theorem exists_simple_poly_of_biUnion {L : List (List Plane)}
     obtain ⟨vs, hvs, hz⟩ := hzU
     refine mem_biUnion hvs ⟨hz, fun hmem => hzC ?_⟩
     rw [hflat]
-    exact mem_biUnion hvs hmem
+    exact mem_iUnion₂_of_mem hvs hmem
   have hclosed : IsClosed (cover (L.flatMap segsOf)) :=
     Set.Finite.isClosed_biUnion (L.flatMap segsOf).finite_toSet fun P _ =>
       (isCompact_segment P.1 P.2).isClosed

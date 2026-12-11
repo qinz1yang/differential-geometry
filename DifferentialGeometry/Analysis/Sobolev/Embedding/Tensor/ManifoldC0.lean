@@ -1,30 +1,77 @@
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.OffCentreFibreCore
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Local.BallL2
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Local.Sobolev
+public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.OffCentreFibreCore
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
+
+@[expose] public section
+
+section
+
+noncomputable section
+
+open MeasureTheory Set Filter Topology Metric Function
+open scoped ENNReal NNReal BigOperators
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace Sobolev
+namespace Embedding.Tensor
+
+variable {d : ℕ} [NeZero d]
+
+local notation "EuN" => EuclideanSpace ℝ (Fin d)
+
+theorem smooth_localBall_L2_pointwise_embedding
+    {K : ℕ} (hdK : (d : ℝ) < 2 * K)
+    {x₀ : EuN} {R : ℝ} (hR : 0 < R) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ {f : EuN → ℝ}, ContDiff ℝ (⊤ : ℕ∞) f →
+        ∀ x ∈ Metric.ball x₀ (R / 4),
+          ‖f x‖ ≤ C *
+            ∑ j ∈ Finset.range (2 * K + 1),
+              (eLpNorm (fun z => ‖iteratedFDeriv ℝ j f z‖) 2
+                (volume.restrict (Metric.ball x₀ R))).toReal := by
+  have hdK' : (d : ℝ) < 2 * ((2 * K : ℕ) : ℝ) := by push_cast; linarith
+  exact Sobolev.Euclidean.exists_local_pointwise_sup_bound_of_iterated_eLpNorm (F := ℝ) (m := 2 * K) hdK' hR
+
+theorem smooth_localBall_L2_pointwise_embedding_sharp
+    (a : ℕ) (hda : (d : ℝ) < 2 * (2 * a))
+    {x₀ : EuN} {R : ℝ} (hR : 0 < R) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ {f : EuN → ℝ}, ContDiff ℝ (⊤ : ℕ∞) f →
+        ∀ x ∈ Metric.ball x₀ (R / 4),
+          ‖f x‖ ≤ C *
+            ∑ j ∈ Finset.range (2 * a + 1),
+              (eLpNorm (fun z => ‖iteratedFDeriv ℝ j f z‖) 2
+                (volume.restrict (Metric.ball x₀ R))).toReal := by
+  have hda' : (d : ℝ) < 2 * ((2 * a : ℕ) : ℝ) := by push_cast; linarith
+  exact Sobolev.Euclidean.exists_local_pointwise_sup_bound_of_iterated_eLpNorm (F := ℝ) (m := 2 * a) hda' hR
+
+end Embedding.Tensor
+end Sobolev
+end Analysis
+end DifferentialGeometry
+end
+end
 
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -33,9 +80,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance tensorRSRiemannianNormedAddCommGroup_local
-    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
-    (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
+local instance Embedding.Tensor.ManifoldC0.tensorRSRiemannianNormedAddCommGroup
+    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b)]
+    (b : M) : NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
@@ -45,7 +92,7 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem hsNorm_sq_toReal_eq
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (k : ℕ)
     (T : SmoothCcTensor g r s) :
-    (‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) k T‖) ^ 2 =
+    (‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) k T‖) ^ 2 =
       ((tensorPouSobolevHsNorm (I := I) (M := M) g k T) ^ 2).toReal := by
   rw [tensorPouSobolevHilbert_norm_eq, ← ENNReal.toReal_pow]
 
@@ -127,14 +174,14 @@ theorem hsBlock_le_hsNorm_sq
         ∑ j ∈ Finset.range (2 * k + 1),
           ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E), F α₀ IJ j basisIdx) ≤ S := by
     rw [hS_def]
-    exact ENNReal.le_tsum (f := fun α : M => ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
+    exact le_tsum (f := fun α : M => ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E)),
       ∑ j ∈ Finset.range (2 * k + 1),
         ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E), F α IJ j basisIdx) α₀
   exact le_trans h_order (le_trans h_comp h_tsum)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma euclN_coord_le_norm (v : EuclN) (i : Fin (Module.finrank ℝ E)) :
+lemma euclN_coord_le_norm (v : EuclN) (i : Fin (Module.finrank ℝ E)) :
     |v i| ≤ ‖v‖ := by
   classical
   have h_sq : (v i) ^ 2 ≤ ‖v‖ ^ 2 := by
@@ -256,7 +303,7 @@ private theorem rawPull_contDiffOn
   have h_raw_smoothOn : ContMDiffOn I (𝓘(ℝ, ℝ)) ∞
       (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx)
       ((chartAt H α).source) :=
-    tensorChartComponentRaw_contMDiffOn_chart_source (I := I) (M := M) g r s T α Idx Jdx
+    DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_contMDiffOn_chart_source (I := I) (M := M) g r s T α Idx Jdx
   have h_raw_pull_contDiffOn :
       ContDiffOn ℝ ∞
         (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
@@ -281,7 +328,7 @@ private theorem rawPull_contDiffOn
       (chartTargetEuclid (I := I) (M := M) α)
       (extChartAt I α).target := by
     intro y hy
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_eq_preimage_symm
+    rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm
       (I := I) (M := M)] at hy
     exact hy
   exact h_raw_pull_contDiffOn.comp h_toEucl_symm_smooth.contDiffOn h_maps
@@ -367,7 +414,7 @@ private theorem hsIntegrandReal_continuousOn
     have hPOU_cont : Continuous fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
       (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff.continuous
     exact hPOU_cont.comp_continuousOn'
-      (DifferentialGeometry.Analysis.Sobolev.Chart.continuousOn_symm_toEuclideanSymm
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.continuousOn_symm_toEuclideanSymm
         (I := I) (M := M) α)
   have h_cdOn := rawPull_contDiffOn (I := I) (M := M) g r s T α IJ.1 IJ.2
   have h_iter_contOn : ContinuousOn
@@ -487,7 +534,7 @@ theorem eLpNorm_sq_iteratedFDeriv_le_hsBlock
     filter_upwards with z hz
     have hLHS : ‖(‖iteratedFDeriv ℝ j f z‖)‖ₑ ^ 2 =
         ENNReal.ofReal (‖iteratedFDeriv ℝ j f z‖ ^ 2) := by
-      rw [Real.enorm_eq_ofReal (norm_nonneg _), ← ENNReal.ofReal_pow (norm_nonneg _)]
+      rw [Real.eNorm_eq_ofReal (norm_nonneg _), ← ENNReal.ofReal_pow (norm_nonneg _)]
     rw [hLHS]
     have hρz : c ≤ (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) := hρ_lb z hz
@@ -620,22 +667,22 @@ private theorem rawPullCenter_le_hsNorm
       ∀ y₁ ∈ Metric.ball y₀ (R / 4),
       |tensorChartComponentRaw (I := I) (M := M) g r s T' α IJ.1 IJ.2
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y₁))|
-        ≤ Cα * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T'‖ := by
+        ≤ Cα * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T'‖ := by
   classical
   have hk' : (Module.finrank ℝ E : ℝ) < 2 * ((2 * k : ℕ) : ℝ) := by push_cast; linarith [hk]
   obtain ⟨Cloc, hCloc_nn, hCloc⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.smooth_localBall_L2_pointwise_embedding
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.smooth_localBall_L2_pointwise_embedding
       (d := Module.finrank ℝ E) (K := 2 * k) hk' (x₀ := y₀) (R := R) hR
   set A : ℝ := Real.sqrt (((Module.finrank ℝ E) ^ (2 * (2 * k)) : ℕ) * c⁻¹) with hA_def
   have hA_nn : 0 ≤ A := Real.sqrt_nonneg _
   refine ⟨Cloc * ((2 * (2 * k) + 1 : ℕ) * A), by positivity, ?_⟩
   intro T' y₁ hy₁
-  set hsn : ℝ := ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T'‖ with hhsn_def
+  set hsn : ℝ := ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T'‖ with hhsn_def
   have hhsn_nn : 0 ≤ hsn := norm_nonneg _
   obtain ⟨ftil, hftil_smooth, hftil_eq⟩ :=
     exists_global_smooth_eqOn_ball_of_rawPull (I := I) (M := M) g r s T' α IJ.1 IJ.2 hball
   have hy₁_cb : y₁ ∈ Metric.closedBall y₀ R :=
-    (Metric.ball_subset_ball (by linarith)).trans Metric.ball_subset_closedBall hy₁
+    (_root_.Metric.ball_subset_ball (by linarith)).trans Metric.ball_subset_closedBall hy₁
   have h_local := hCloc (f := ftil) hftil_smooth y₁ hy₁
   have hftil_y0 : ftil y₁ =
       tensorChartComponentRaw (I := I) (M := M) g r s T' α IJ.1 IJ.2
@@ -754,7 +801,7 @@ private theorem uniformRawPull_le_hsNorm
     ∃ D : ℝ, 0 ≤ D ∧ ∀ (T' : SmoothCcTensor g r s), ∀ y ∈ Kc,
       |tensorChartComponentRaw (I := I) (M := M) g r s T' α IJ.1 IJ.2
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))|
-        ≤ D * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T'‖ := by
+        ≤ D * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T'‖ := by
   classical
   rcases Set.eq_empty_or_nonempty Kc with hKc_empty | hKc_ne
   · exact ⟨0, le_refl 0, fun T' y hy => by rw [hKc_empty] at hy; exact absurd hy
@@ -771,7 +818,7 @@ private theorem uniformRawPull_le_hsNorm
       ∀ y₁ ∈ Metric.ball (y : EuclN) ((δ / 2) / 4),
       |tensorChartComponentRaw (I := I) (M := M) g r s T' α IJ.1 IJ.2
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y₁))|
-        ≤ Cy * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T'‖ := by
+        ≤ Cy * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T'‖ := by
     intro y
     have hhalf_lt : δ / 2 < δ := half_lt_self hδ_pos
     have hhalf_le : δ / 2 ≤ δ := le_of_lt hhalf_lt
@@ -784,7 +831,7 @@ private theorem uniformRawPull_le_hsNorm
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) := by
       intro z hz
       have hz' : z ∈ Metric.ball (y : EuclN) δ :=
-        Metric.ball_subset_ball hhalf_le hz
+        _root_.Metric.ball_subset_ball hhalf_le hz
       exact hρ_lb z (hδ_sub y y.2 hz')
     obtain ⟨Cy, hCy_nn, hCy⟩ :=
       rawPullCenter_le_hsNorm (I := I) (M := M) g r s k hk
@@ -806,7 +853,7 @@ private theorem uniformRawPull_le_hsNorm
   have hDmax_nn : 0 ≤ Dmax := le_sup_right
   refine ⟨Dmax, hDmax_nn, ?_⟩
   intro T' y hy
-  set hsn : ℝ := ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T'‖ with hhsn_def
+  set hsn : ℝ := ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T'‖ with hhsn_def
   have hhsn_nn : 0 ≤ hsn := norm_nonneg _
   obtain ⟨yi, hyi_t, hy_in⟩ := Set.mem_iUnion₂.mp (htcov hy)
   have h_bound := hCfun yi T' y hy_in
@@ -836,23 +883,23 @@ private theorem superlevel_compact_subset_source
     ne_of_gt hx_pos
   have hx_tsupp : x ∈ tsupport (fun y : M => (chartAtlasPOU I M α : M → ℝ) y) :=
     subset_tsupport _ hx_support
-  exact DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α hx_tsupp
+  exact DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α hx_tsupp
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 private theorem chartFiberNorm_le_hsNorm_on_superlevel
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (k : ℕ)
     (hk : (Module.finrank ℝ E : ℝ) < 2 * (2 * k))
     (α : M) {c : ℝ} (hc_pos : 0 < c) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     ∃ D : ℝ, 0 ≤ D ∧ ∀ (T : SmoothCcTensor g r s),
       ∀ x ∈ {x : M | c ≤ (chartAtlasPOU I M α : M → ℝ) x},
         ‖T.toSection x‖ ≤ D *
-          ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T‖ := by
+          ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T‖ := by
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   classical
   set Kset : Set M := {x : M | c ≤ (chartAtlasPOU I M α : M → ℝ) x} with hKset_def
   obtain ⟨hK_compact, hK_sub⟩ := superlevel_compact_subset_source (I := I) (M := M) α hc_pos
@@ -882,7 +929,7 @@ private theorem chartFiberNorm_le_hsNorm_on_superlevel
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
         (chartTargetEuclid (I := I) (M := M) α) :=
       hρ_cont.comp_continuousOn'
-        (DifferentialGeometry.Analysis.Sobolev.Chart.continuousOn_symm_toEuclideanSymm
+        (DifferentialGeometry.Analysis.Integration.Measure.Chart.continuousOn_symm_toEuclideanSymm
           (I := I) (M := M) α)
     exact hcontOn.isOpen_inter_preimage
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α)
@@ -911,8 +958,7 @@ private theorem chartFiberNorm_le_hsNorm_on_superlevel
     have hgoal : c / 2 < (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
       rw [hpull]
-      have hx_ge : c ≤ (chartAtlasPOU I M α : M → ℝ) x := hx_K
-      linarith [hc_pos, hx_ge]
+      exact (half_lt_self hc_pos).trans_le hx_K
     exact hgoal
   have hρ_on_O : ∀ y ∈ O,
       c / 2 ≤ (chartAtlasPOU I M α : M → ℝ)
@@ -920,13 +966,13 @@ private theorem chartFiberNorm_le_hsNorm_on_superlevel
     intro y hy
     rw [hO_def] at hy
     exact le_of_lt hy.2
-  have hc2_pos : 0 < c / 2 := by linarith
+  have hc2_pos : 0 < c / 2 := half_pos hc_pos
   have h_comp : ∀ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E)),
       ∃ Dij : ℝ, 0 ≤ Dij ∧ ∀ (T' : SmoothCcTensor g r s), ∀ y ∈ Kc,
         |tensorChartComponentRaw (I := I) (M := M) g r s T' α IJ.1 IJ.2
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))|
-          ≤ Dij * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T'‖ := by
+          ≤ Dij * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T'‖ := by
     intro IJ
     exact uniformRawPull_le_hsNorm (I := I) (M := M) g r s k hk α IJ hc2_pos
       hKc_compact hO_open hKcO hO_sub hρ_on_O
@@ -938,7 +984,7 @@ private theorem chartFiberNorm_le_hsNorm_on_superlevel
   have hnp_nn : 0 ≤ npairs := Nat.cast_nonneg _
   refine ⟨Real.sqrt (C₁ * npairs) * Dmax, by positivity, ?_⟩
   intro T x hx
-  set hsn : ℝ := ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T‖ with hhsn_def
+  set hsn : ℝ := ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T‖ with hhsn_def
   have hhsn_nn : 0 ≤ hsn := norm_nonneg _
   have hx_K : x ∈ Kset := hx
   set yx : EuclN := (toEuclidean (E := E)) ((extChartAt I α) x) with hyx_def
@@ -986,7 +1032,8 @@ private theorem chartFiberNorm_le_hsNorm_on_superlevel
       _ = (Real.sqrt (C₁ * npairs) * Dmax) ^ 2 * hsn ^ 2 := by
           have hsq : Real.sqrt (C₁ * npairs) ^ 2 = C₁ * npairs :=
             Real.sq_sqrt (by positivity)
-          nlinarith [hsq]
+          simp only [mul_pow, hsq]
+          ring
   have hsec_nn : 0 ≤ ‖T.toSection x‖ := norm_nonneg _
   have hconst_nn : 0 ≤ Real.sqrt (C₁ * npairs) * Dmax := by positivity
   have h_rhs_sq : (Real.sqrt (C₁ * npairs) * Dmax) ^ 2 * hsn ^ 2 =
@@ -997,20 +1044,20 @@ private theorem chartFiberNorm_le_hsNorm_on_superlevel
     _ = Real.sqrt (C₁ * npairs) * Dmax * hsn :=
         Real.sqrt_sq (by positivity)
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 theorem tensorPouSobolevHilbert_embedding_Ck_gNorm
     (g : SmoothRiemannianMetric I M) (r s k m : ℕ)
     (h_super : 2 * k > Module.finrank ℝ E + 2 * m) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     ∃ C : ℝ, 0 < C ∧
       ∀ (T : SmoothCcTensor g r s) (x : M),
         ‖T.toSection x‖ ≤
-          C * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T‖ := by
+          C * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T‖ := by
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   classical
   have hk : (Module.finrank ℝ E : ℝ) < 2 * (2 * k) := by
     have : Module.finrank ℝ E < 2 * (2 * k) := by omega
@@ -1018,9 +1065,9 @@ theorem tensorPouSobolevHilbert_embedding_Ck_gNorm
   rcases isEmpty_or_nonempty M with hMempty | hMne
   · exact ⟨1, one_pos, fun _T x => (hMempty.false x).elim⟩
   obtain ⟨x₀⟩ := hMne
-  set S : Finset M := chartAtlasPOUFinset (I := I) (M := M) with hS_def
+  set S : Finset M := Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) with hS_def
   have hS_ne : S.Nonempty := by
-    have hsum := chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x₀
+    have hsum := Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x₀
     rw [← hS_def] at hsum
     rcases Finset.eq_empty_or_nonempty S with hSe | hSne
     · exfalso; rw [hSe] at hsum; simp at hsum
@@ -1032,16 +1079,16 @@ theorem tensorPouSobolevHilbert_embedding_Ck_gNorm
   have h_perchart : ∀ α : M, ∃ Dα : ℝ, 0 ≤ Dα ∧ ∀ (T : SmoothCcTensor g r s),
       ∀ x ∈ {x : M | (1 / N : ℝ) ≤ (chartAtlasPOU I M α : M → ℝ) x},
         ‖T.toSection x‖ ≤ Dα *
-          ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T‖ := fun α =>
+          ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T‖ := fun α =>
     chartFiberNorm_le_hsNorm_on_superlevel (I := I) (M := M) g r s k hk α hcN_pos
   choose Dfun hDfun_nn hDfun using h_perchart
   set C : ℝ := S.sup' hS_ne Dfun + 1 with hC_def
   have hSsup_nn : 0 ≤ S.sup' hS_ne Dfun := by
     obtain ⟨β, hβ⟩ := hS_ne
     exact le_trans (hDfun_nn β) (Finset.le_sup' Dfun hβ)
-  have hC_pos : 0 < C := by rw [hC_def]; linarith
+  have hC_pos : 0 < C := add_pos_of_nonneg_of_pos hSsup_nn one_pos
   refine ⟨C, hC_pos, fun T x => ?_⟩
-  have hsum := chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
+  have hsum := Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
   rw [← hS_def] at hsum
   have h_exists_α : ∃ α ∈ S, (1 / N : ℝ) ≤ (chartAtlasPOU I M α : M → ℝ) x := by
     by_contra h_all
@@ -1056,7 +1103,7 @@ theorem tensorPouSobolevHilbert_embedding_Ck_gNorm
   refine h_bound.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
   rw [hC_def]
   have hDα_le : Dfun α ≤ S.sup' hS_ne Dfun := Finset.le_sup' Dfun hα_S
-  linarith
+  exact hDα_le.trans (le_add_of_nonneg_right zero_le_one)
 
 end DifferentialGeometry.Analysis.Sobolev
 

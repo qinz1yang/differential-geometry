@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
-import DifferentialGeometry.Geometry.Connection.ConnectionForm
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
 
 noncomputable section
 
@@ -43,7 +47,7 @@ private theorem mdifferentiableAt_radialVectorField (x : Hyperboloid E) :
 variable [FiniteDimensional ℝ E]
 
 private abbrev metricConnection :=
-  Geometry.Connection.leviCivitaConnectionOfMetric (riemannianMetric (E := E))
+  Geometry.Connection.leviCivitaConnection (riemannianMetric (E := E))
 
 private theorem cov_spaceVectorField (x : Hyperboloid E) (v w : E) :
     metricConnection (spaceVectorField w) x (spaceVectorField v x) =
@@ -114,7 +118,7 @@ private theorem cov_neg_metric_radial (x : Hyperboloid E) (u v w : E) :
             (metricConnection (spaceVectorField v) x (spaceVectorField u x)) (spaceVectorField w x) +
           riemannianMetric.inner x (spaceVectorField v x)
             (metricConnection (spaceVectorField w) x (spaceVectorField u x))) • radialVectorField x := by
-  have hm := (Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible riemannianMetric).mvfderiv_inner
+  have hm := (Geometry.Connection.leviCivitaConnection_isMetricCompatible riemannianMetric).mvfderiv_inner
     (spaceVectorField u x) (mdifferentiableAt_spaceVectorField x v)
       (mdifferentiableAt_spaceVectorField x w)
   have h := congrArg (fun L : TangentSpace 𝓘(ℝ, E) x →L[ℝ] TangentSpace 𝓘(ℝ, E) x =>
@@ -129,15 +133,6 @@ private theorem cov_neg_metric_radial (x : Hyperboloid E) (u v w : E) :
   rw [mvfderiv_neg, neg_apply, hm, cov_radialVectorField] at h
   simpa only [neg_smul, sub_eq_add_neg] using h
 
-private theorem bracket_spaceVectorField (x : Hyperboloid E) (v w : E) :
-    VectorField.mlieBracket 𝓘(ℝ, E) (spaceVectorField v) (spaceVectorField w) x = 0 := by
-  have h := Geometry.Connection.torsion_free_apply
-    (Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree riemannianMetric)
-    (mdifferentiableAt_spaceVectorField x v) (mdifferentiableAt_spaceVectorField x w)
-  rw [cov_spaceVectorField, cov_spaceVectorField,
-    riemannianMetric.symm x (spaceVectorField w x) (spaceVectorField v x), sub_self] at h
-  exact h.symm
-
 private theorem curvature_spaceVectorField (x : Hyperboloid E) (u v w : E) :
     Geometry.Curvature.connectionRiemannCurvatureField metricConnection
       (spaceVectorField u) (spaceVectorField v) (spaceVectorField w) x =
@@ -149,7 +144,7 @@ private theorem curvature_spaceVectorField (x : Hyperboloid E) (u v w : E) :
           -(riemannianMetric.inner y (spaceVectorField a y) (spaceVectorField b y)) • radialVectorField y :=
     funext fun y => cov_spaceVectorField y a b
   rw [Geometry.Curvature.connectionRiemannCurvatureField, hcov, hcov,
-    bracket_spaceVectorField, map_zero, sub_zero, cov_neg_metric_radial, cov_neg_metric_radial]
+    mlieBracket_spaceVectorField_eq_zero, map_zero, sub_zero, cov_neg_metric_radial, cov_neg_metric_radial]
   rw [cov_spaceVectorField, cov_spaceVectorField, cov_spaceVectorField, cov_spaceVectorField]
   simp only [map_smul, smul_apply, smul_eq_mul]
   rw [riemannianMetric.symm x (spaceVectorField v x) (spaceVectorField u x)]
@@ -168,13 +163,13 @@ theorem metricRm04StandardAt_riemannianMetric (x : Hyperboloid E)
     Geometry.Curvature.CovariantDerivative.riemannCurvature04At_apply_const]
   change riemannianMetric.inner x W
     (Geometry.Curvature.connectionRiemannCurvatureField metricConnection
-      (Geometry.Connection.tangentConstAt x X) (Geometry.Connection.tangentConstAt x Y)
-      (Geometry.Connection.tangentConstAt x Z) x) = _
+      (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x Y))
+      (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x Z)) x) = _
   let e := tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x
   have hvec (V : TangentSpace 𝓘(ℝ, E) x) : spaceVectorField (e V) x = V :=
     e.symm_apply_apply V
   have hconst (V : TangentSpace 𝓘(ℝ, E) x) :
-      Geometry.Connection.tangentConstAt x V = spaceVectorField (e V) := by
+      DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x V) = spaceVectorField (e V) := by
     have h := tangentConstAt_spaceVectorField x (e V)
     rw [hvec] at h
     exact h
@@ -185,15 +180,15 @@ theorem metricRm04StandardAt_riemannianMetric (x : Hyperboloid E)
 
 theorem sectionalCurvature_eq_neg_one (x : Hyperboloid E)
     (v w : TangentSpace 𝓘(ℝ, E) x) (hvw : LinearIndependent ℝ ![v, w]) :
-    Geometry.Riemannian.sectionalCurvature riemannianMetric x v w = -1 := by
+    DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.sectionalCurvature riemannianMetric x v w = -1 := by
   let _ : T2Space (Hyperboloid E) := (spaceHomeomorph (E := E)).symm.t2Space
   have hden : riemannianMetric.inner x v v * riemannianMetric.inner x w w -
       (riemannianMetric.inner x v w) ^ 2 ≠ 0 := by
     apply ne_of_gt
-    simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def] using
-      Geometry.Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent
+    simpa only [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def] using
+      DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent
         riemannianMetric x v w hvw
-  rw [Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,
+  rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div,
     metricRm04StandardAt_riemannianMetric, riemannianMetric.symm x w v]
   apply (div_eq_iff hden).2
   ring

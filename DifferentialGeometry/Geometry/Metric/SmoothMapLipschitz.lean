@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz
+
+public section
 
 noncomputable section
 
@@ -20,7 +24,7 @@ theorem ContMDiffWithinAt.exists_lipschitzOnWith {f : E → M} {s : Set E} {x : 
     (hf : ContMDiffWithinAt 𝓘(ℝ, E) I 1 f s x) (hs : Convex ℝ s) :
     ∃ K : ℝ≥0, ∃ t ∈ 𝓝[s] x, LipschitzOnWith K f t := by
   obtain ⟨C, _, R, hR, hchart⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.chart_symm_edist_le (I := I) (f x)
+    DifferentialGeometry.Geometry.Comparison.Distance.chart_symm_edist_le (I := I) (f x)
   let g := extChartAt I (f x) ∘ f
   have hg : ContDiffWithinAt ℝ 1 g s x := by
     apply ContMDiffWithinAt.contDiffWithinAt
@@ -56,8 +60,7 @@ theorem ContMDiffOn.locallyLipschitzOn {f : E → M} {s : Set E}
     (hf : ContMDiffOn 𝓘(ℝ, E) I 1 f s) (hs : Convex ℝ s) :
     LocallyLipschitzOn s f := fun x hx => (hf x hx).exists_lipschitzOnWith hs
 
-
-theorem DifferentialGeometry.Geometry.Riemannian.locallyLipschitzOn_extChartAt_symm (a : M) :
+theorem DifferentialGeometry.Geometry.Metric.locallyLipschitzOn_extChartAt_symm (a : M) :
     LocallyLipschitzOn (extChartAt I a).target (extChartAt I a).symm := by
   intro x hx
   obtain ⟨K, V, hV, hK⟩ :=
@@ -84,7 +87,7 @@ theorem ContMDiffAt.exists_lipschitzOnWith {f : M → N} {x : M}
     (hf : ContMDiffAt I J 1 f x) :
     ∃ K : ℝ≥0, ∃ s ∈ 𝓝 x, LipschitzOnWith K f s := by
   obtain ⟨K, s, hs, hKs⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_lipschitzOnWith_extChartAt (I := I) x
+    DifferentialGeometry.Geometry.Metric.exists_lipschitzOnWith_extChartAt (I := I) x
   have hcomp : ContMDiffWithinAt 𝓘(ℝ, E) J 1 (f ∘ (extChartAt I x).symm)
       (range I) (extChartAt I x x) :=
     hf.comp_contMDiffWithinAt_of_eq (contMDiffWithinAt_extChartAt_symm_range_self x)

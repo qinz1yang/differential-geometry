@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialSet.FiniteRealizationHomology
-import DifferentialGeometry.Topology.SimplicialSet.EulerCharacteristic
-import DifferentialGeometry.Topology.Homology.EulerCharacteristic
+module
+
+public import DifferentialGeometry.Topology.SimplicialSet.EulerCharacteristic
+public import DifferentialGeometry.Topology.SimplicialSet.FiniteRealizationHomology
+
+public section
 
 set_option autoImplicit false
 
@@ -10,7 +13,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicTopology
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 variable (k : Type u) [Field k] (X : _root_.SSet.{u}) [X.Finite]
 
@@ -50,4 +53,4 @@ theorem eulerChar_realization_eq_of_coefficients (K : Type u) [Field K] :
   rw [eulerChar_realization_eq_finsum_card_nonDegenerate,
     eulerChar_realization_eq_finsum_card_nonDegenerate]
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

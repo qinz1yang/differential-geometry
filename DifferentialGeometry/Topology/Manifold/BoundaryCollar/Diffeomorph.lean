@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowDiffeomorph
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformInwardFlow
-import DifferentialGeometry.Topology.Compactness.Strip
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
+module
+
+public import DifferentialGeometry.Topology.Compactness.Strip
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformInwardFlow
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
+
+public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
@@ -32,7 +36,7 @@ theorem exists_boundary_flow_collar_diffeomorph
         ⟨{q | (q.2 : ℝ) < δ},
           isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const⟩
       ∃ Y : Opens M, (𝓡∂ (n + 1)).boundary M ⊆ Y ∧ Y ≤ N ∧
-        ∃ d : Diffeomorph ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+        ∃ d : Diffeomorph ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
           (𝓡∂ (n + 1)) S Y ∞,
           ∀ q : S, (d q : M) = F ((q.val.1 : M), (q.val.2 : ℝ)) := by
   have hε : 0 < ε := Fact.out
@@ -41,8 +45,8 @@ theorem exists_boundary_flow_collar_diffeomorph
   let I := 𝓡∂ (n + 1)
   let B := BoundaryManifold I M
   let c : B × Icc (0 : ℝ) ε → M := fun q => F ((q.1 : M), (q.2 : ℝ))
-  have hc : ContMDiff ((HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)) I ∞ c :=
-    hF.comp_contMDiff ((boundaryInclusion_contMDiff (I := I) (M := M)).prodMap
+  have hc : ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)) I ∞ c :=
+    hF.comp_contMDiff ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := M)).prodMap
       (contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := ε)))
       (fun q => ⟨hKU q.1.2, q.2.2⟩)
   let : CompactSpace B := isCompact_iff_compactSpace.mp hK
@@ -85,7 +89,7 @@ theorem exists_boundary_collar_diffeomorph
           ⟨{q | (q.2 : ℝ) < δ},
             isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const⟩
         ∃ W : Opens M, (𝓡∂ (n + 1)).boundary M ⊆ W ∧
-          ∃ e : Diffeomorph ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+          ∃ e : Diffeomorph ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
             (𝓡∂ (n + 1)) S W ∞,
             (∀ p, (e ⟨(p, ⟨0, ⟨le_rfl, hε.le⟩⟩), hδ⟩ : M) =
               boundaryInclusion (𝓡∂ (n + 1)) M p) ∧

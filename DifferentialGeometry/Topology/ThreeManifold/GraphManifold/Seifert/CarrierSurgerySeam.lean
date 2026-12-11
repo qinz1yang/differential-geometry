@@ -1,41 +1,27 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCollars
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTopology
+module
 
-/-!
-Actual signed seam maps into abstract torus-pairing quotients. The two half-collar maps agree at
-the zero section through the given matching, and therefore define a continuous signed fold.
--/
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusPairing
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCollars
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 
 variable {C : CompactCarrier.{u}}
-
-private theorem surgeryHalfLift_continuous : Continuous halfSpaceOneLift := by
-  have he : halfSpaceOneLift = fun t : ℝ =>
-      halfSpaceOneHomeomorph.symm ⟨max 0 t, le_max_left 0 t⟩ :=
-    funext halfSpaceOneLift_eq
-  rw [he]
-  exact halfSpaceOneHomeomorph.symm.continuous.comp
-    ((continuous_const.max continuous_id).subtype_mk (fun t => le_max_left 0 t))
-
-private theorem surgeryHalfLift_zero : halfSpaceOneLift 0 = halfZero :=
-  (halfSpaceOneLift_coord halfZero).trans rfl
-
-theorem surgery_matched_sides_equal (P : TorusPairing C) (j : Fin P.count) (t : Torus) :
-    P.quotientMap (P.leftParam j t) = P.quotientMap (P.rightParam j (P.matching j t)) := by
-  rw [← P.matching_eq]
-  exact Quotient.sound' (P.gluing.rel_of_mem_left (P.leftParam j t).property)
 
 def surgerySignedDomain : TopologicalSpace.Opens (Torus × ℝ) :=
   ⟨signedCollarSource, isOpen_Ioo.preimage continuous_snd⟩
@@ -49,7 +35,7 @@ def surgerySeamMap (P : TorusPairing C) (j : Fin P.count)
 theorem surgerySeamMap_zero (P : TorusPairing C) (j : Fin P.count) (t : Torus) :
     P.surgerySeamMap j ⟨(t, 0), by constructor <;> norm_num⟩ =
       P.quotientMap (P.leftParam j t) := by
-  simp only [surgerySeamMap, le_refl, ↓reduceIte, neg_zero, surgeryHalfLift_zero, P.left_zero]
+  simp only [surgerySeamMap, le_refl, ↓reduceIte, neg_zero, Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero, P.left_zero]
 
 theorem surgerySeamMap_continuous (P : TorusPairing C) (j : Fin P.count) :
     Continuous (P.surgerySeamMap j) := by
@@ -61,7 +47,7 @@ theorem surgerySeamMap_continuous (P : TorusPairing C) (j : Fin P.count) :
       (P.leftCollar j (p.val.1, halfSpaceOneLift (-p.val.2)))) := by
     apply P.quotientMap.continuous.comp
     apply (P.leftCollar j).toOpenPartialHomeomorph.continuousOn.comp_continuous
-      (hfst.prodMk (surgeryHalfLift_continuous.comp hcoord.neg))
+      (hfst.prodMk (continuous_lift.comp hcoord.neg))
     intro p
     change (p.val.1, halfSpaceOneLift (-p.val.2)) ∈ (P.leftCollar j).source
     rw [P.left_source]
@@ -72,7 +58,7 @@ theorem surgerySeamMap_continuous (P : TorusPairing C) (j : Fin P.count) :
     apply P.quotientMap.continuous.comp
     apply (P.rightCollar j).toOpenPartialHomeomorph.continuousOn.comp_continuous
       (((P.matching j).contMDiff.continuous.comp hfst).prodMk
-        (surgeryHalfLift_continuous.comp hcoord))
+        (continuous_lift.comp hcoord))
     intro p
     change (P.matching j p.val.1, halfSpaceOneLift p.val.2) ∈ (P.rightCollar j).source
     rw [P.right_source]
@@ -83,8 +69,8 @@ theorem surgerySeamMap_continuous (P : TorusPairing C) (j : Fin P.count) :
   have hbound := hcoord.frontier_preimage_subset (Iic (0 : ℝ)) hp
   have hz : p.val.2 = 0 := by
     simpa only [mem_preimage, frontier_Iic, mem_singleton_iff, Function.comp_apply] using hbound
-  rw [hz, neg_zero, surgeryHalfLift_zero, P.left_zero, P.right_zero]
-  exact P.surgery_matched_sides_equal j p.val.1
+  rw [hz, neg_zero, Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero, P.left_zero, P.right_zero]
+  exact P.matched_sides_equal j p.val.1
 
 private theorem surgerySideCollar_zero_mem_target (P : TorusPairing C)
     (i : Fin P.count ⊕ Fin P.count) (t : Torus) :
@@ -110,25 +96,25 @@ theorem surgery_quotientMap_injOn_sideCollar (P : TorusPairing C)
     (i : Fin P.count ⊕ Fin P.count) :
     InjOn P.quotientMap (P.surgerySideCollar i).target := by
   intro x hx y hy hxy
-  rcases (P.surgery_quotientMap_eq_iff x y).mp hxy with h | ⟨j, hj, hjy⟩
+  rcases ((Quotient.eq' (s₁ := P.gluing.setoid)).mp hxy) with h | ⟨j, hj, hjy⟩
   · exact h
   · rcases hj with hj | hj
     · have hxl : x ∈ range fun t => P.surgerySideCollar (.inl j) (t, halfZero) := by
         change x ∈ range fun t => P.leftCollar j (t, halfZero)
-        rwa [P.leftCollar_zero_range]
+        rwa [P.range_leftCollar_halfZero]
       have hyr : y ∈ range fun t => P.surgerySideCollar (.inr j) (t, halfZero) := by
         change y ∈ range fun t => P.rightCollar j (t, halfZero)
-        rw [P.rightCollar_zero_range, hjy, P.gluing.flip_of_mem_left hj]
+        rw [P.range_rightCollar_halfZero, hjy, P.gluing.flip_of_mem_left hj]
         exact (P.gluing.attaching j ⟨x, hj⟩).property
       have hi := P.surgerySideCollar_core_index hd hx hxl
       have hi' := P.surgerySideCollar_core_index hd hy hyr
       exact (Sum.inl_ne_inr (hi.symm.trans hi')).elim
     · have hxr : x ∈ range fun t => P.surgerySideCollar (.inr j) (t, halfZero) := by
         change x ∈ range fun t => P.rightCollar j (t, halfZero)
-        rwa [P.rightCollar_zero_range]
+        rwa [P.range_rightCollar_halfZero]
       have hyl : y ∈ range fun t => P.surgerySideCollar (.inl j) (t, halfZero) := by
         change y ∈ range fun t => P.leftCollar j (t, halfZero)
-        rw [P.leftCollar_zero_range, hjy, P.gluing.flip_of_mem_right hj]
+        rw [P.range_leftCollar_halfZero, hjy, P.gluing.flip_of_mem_right hj]
         exact ((P.gluing.attaching j).symm ⟨x, hj⟩).property
       have hi := P.surgerySideCollar_core_index hd hx hxr
       have hi' := P.surgerySideCollar_core_index hd hy hyl
@@ -148,14 +134,14 @@ theorem surgery_quotientMap_cross_collar (P : TorusPairing C)
   have hqr : q ∈ (P.rightCollar j).source := (P.right_source j).symm ▸ hq
   have hxl := (P.leftCollar j).map_source' hpl
   have hyr := (P.rightCollar j).map_source' hqr
-  rcases (P.surgery_quotientMap_eq_iff _ _).mp hxy with he | ⟨k, hk, he⟩
+  rcases ((Quotient.eq' (s₁ := P.gluing.setoid)).mp hxy) with he | ⟨k, hk, he⟩
   · have hdj := hd (Sum.inl_ne_inr : Sum.inl j ≠ Sum.inr j)
     exact (hdj.le_bot ⟨hxl, he.symm ▸ hyr⟩).elim
   · rcases hk with hk | hk
     · have hcore : P.leftCollar j p ∈ range fun t =>
           P.surgerySideCollar (.inl k) (t, halfZero) := by
         change P.leftCollar j p ∈ range fun t => P.leftCollar k (t, halfZero)
-        rwa [P.leftCollar_zero_range]
+        rwa [P.range_leftCollar_halfZero]
       have hjk : j = k := Sum.inl.inj (P.surgerySideCollar_core_index hd (i := Sum.inl j) hxl hcore)
       subst k
       let t := (P.leftParam j).symm ⟨P.leftCollar j p, hk⟩
@@ -181,14 +167,9 @@ theorem surgery_quotientMap_cross_collar (P : TorusPairing C)
     · have hcore : P.leftCollar j p ∈ range fun t =>
           P.surgerySideCollar (.inr k) (t, halfZero) := by
         change P.leftCollar j p ∈ range fun t => P.rightCollar k (t, halfZero)
-        rwa [P.rightCollar_zero_range]
+        rwa [P.range_rightCollar_halfZero]
       have hi := P.surgerySideCollar_core_index hd (i := Sum.inl j) hxl hcore
       exact (Sum.inl_ne_inr hi).elim
-
-private theorem surgeryHalfLift_nonpos {s : ℝ} (hs : halfSpaceOneLift s = halfZero) : s ≤ 0 := by
-  have hcoord := congrArg (fun h : EuclideanHalfSpace 1 => h.1 0) hs
-  change max s 0 = 0 at hcoord
-  exact (le_max_left s 0).trans hcoord.le
 
 private theorem surgerySigned_left_source (P : TorusPairing C) (j : Fin P.count)
     (p : surgerySignedDomain) :
@@ -228,13 +209,13 @@ theorem surgerySeamMap_injective (P : TorusPairing C)
       have hcross := P.surgery_quotientMap_cross_collar hd j
         ((P.left_source j) ▸ P.surgerySigned_left_source j p)
         ((P.right_source j) ▸ P.surgerySigned_right_source j q) hpq
-      exact (hq (surgeryHalfLift_nonpos hcross.2.1)).elim
+      exact (hq (le_zero_of_halfSpaceOneLift_eq_zero (hcross.2.1.trans Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero.symm))).elim
   · by_cases hq : q.val.2 ≤ 0
     · simp only [surgerySeamMap, hp, hq, ↓reduceIte] at hpq
       have hcross := P.surgery_quotientMap_cross_collar hd j
         ((P.left_source j) ▸ P.surgerySigned_left_source j q)
         ((P.right_source j) ▸ P.surgerySigned_right_source j p) hpq.symm
-      exact (hp (surgeryHalfLift_nonpos hcross.2.1)).elim
+      exact (hp (le_zero_of_halfSpaceOneLift_eq_zero (hcross.2.1.trans Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero.symm))).elim
     · simp only [surgerySeamMap, hp, hq, ↓reduceIte] at hpq
       have he := P.surgery_quotientMap_injOn_sideCollar hd (.inr j)
         ((P.rightCollar j).map_source' (P.surgerySigned_right_source j p))
@@ -271,7 +252,7 @@ theorem surgerySeamMap_range (P : TorusPairing C) (j : Fin P.count) :
         constructor <;> linarith [v.2.property]⟩
       refine ⟨p, ?_⟩
       simp only [surgerySeamMap, p, neg_nonpos.mpr v.2.property, ↓reduceIte, neg_neg]
-      rw [halfSpaceOneLift_coord]
+      rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
       exact congrArg P.quotientMap ((P.leftCollar j).right_inv' hy)
     · let v := (P.rightCollar j).symm y
       have hv := (P.rightCollar j).map_target' hy
@@ -282,14 +263,14 @@ theorem surgerySeamMap_range (P : TorusPairing C) (j : Fin P.count) :
         refine ⟨p, ?_⟩
         simp only [surgerySeamMap, p, not_le.mpr hv0, ↓reduceIte,
           Diffeomorph.apply_symm_apply]
-        rw [halfSpaceOneLift_coord]
+        rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
         exact congrArg P.quotientMap ((P.rightCollar j).right_inv' hy)
       · have hzero : v.2.1 0 = 0 := le_antisymm (le_of_not_gt hv0) v.2.property
         have hve : v.2 = halfZero := by
-          rw [← halfSpaceOneLift_coord v.2, hzero]
-          exact surgeryHalfLift_zero
+          rw [← DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self v.2, hzero]
+          exact Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero
         refine ⟨⟨((P.matching j).symm v.1, 0), by constructor <;> norm_num⟩, ?_⟩
-        rw [P.surgerySeamMap_zero, P.surgery_matched_sides_equal,
+        rw [P.surgerySeamMap_zero, P.matched_sides_equal,
           Diffeomorph.apply_symm_apply]
         apply congrArg P.quotientMap
         rw [← P.right_zero]
@@ -316,36 +297,36 @@ private theorem surgerySeamUnion_rel (P : TorusPairing C)
     · rcases hk with hk | hk
       · have hcore : x ∈ range fun t => P.surgerySideCollar (.inl k) (t, halfZero) := by
           change x ∈ range fun t => P.leftCollar k (t, halfZero)
-          rwa [P.leftCollar_zero_range]
+          rwa [P.range_leftCollar_halfZero]
         have hjk : j = k := Sum.inl.inj
           (P.surgerySideCollar_core_index hd (i := Sum.inl j) hx hcore)
         subst k
         right
         apply P.surgerySideCollar_core_mem_target (.inr j)
         change y ∈ range fun t => P.rightCollar j (t, halfZero)
-        rw [P.rightCollar_zero_range, hy, P.gluing.flip_of_mem_left hk]
+        rw [P.range_rightCollar_halfZero, hy, P.gluing.flip_of_mem_left hk]
         exact (P.gluing.attaching j ⟨x, hk⟩).property
       · have hcore : x ∈ range fun t => P.surgerySideCollar (.inr k) (t, halfZero) := by
           change x ∈ range fun t => P.rightCollar k (t, halfZero)
-          rwa [P.rightCollar_zero_range]
+          rwa [P.range_rightCollar_halfZero]
         exact (Sum.inl_ne_inr
           (P.surgerySideCollar_core_index hd (i := Sum.inl j) hx hcore)).elim
     · rcases hk with hk | hk
       · have hcore : x ∈ range fun t => P.surgerySideCollar (.inl k) (t, halfZero) := by
           change x ∈ range fun t => P.leftCollar k (t, halfZero)
-          rwa [P.leftCollar_zero_range]
+          rwa [P.range_leftCollar_halfZero]
         exact (Sum.inr_ne_inl
           (P.surgerySideCollar_core_index hd (i := Sum.inr j) hx hcore)).elim
       · have hcore : x ∈ range fun t => P.surgerySideCollar (.inr k) (t, halfZero) := by
           change x ∈ range fun t => P.rightCollar k (t, halfZero)
-          rwa [P.rightCollar_zero_range]
+          rwa [P.range_rightCollar_halfZero]
         have hjk : j = k := Sum.inr.inj
           (P.surgerySideCollar_core_index hd (i := Sum.inr j) hx hcore)
         subst k
         left
         apply P.surgerySideCollar_core_mem_target (.inl j)
         change y ∈ range fun t => P.leftCollar j (t, halfZero)
-        rw [P.leftCollar_zero_range, hy, P.gluing.flip_of_mem_right hk]
+        rw [P.range_leftCollar_halfZero, hy, P.gluing.flip_of_mem_right hk]
         exact ((P.gluing.attaching j).symm ⟨x, hk⟩).property
 
 theorem surgerySeamMap_isOpen_range (P : TorusPairing C)
@@ -368,7 +349,7 @@ theorem surgerySeamMap_preimage_range (P : TorusPairing C)
   ext x
   constructor
   · rintro ⟨y, hy, hyx⟩
-    exact P.surgerySeamUnion_rel hd j hy ((P.surgery_quotientMap_eq_iff y x).mp hyx)
+    exact P.surgerySeamUnion_rel hd j hy (((Quotient.eq' (s₁ := P.gluing.setoid)).mp hyx))
   · intro hx
     exact ⟨x, hx, rfl⟩
 
@@ -435,7 +416,7 @@ theorem surgerySeamInverseCoordinates_fold (P : TorusPairing C) (j : Fin P.count
   by_cases hxl : x ∈ (P.leftCollar j).target
   · simp only [surgerySeamInverseCoordinates, hxl, ↓reduceIte, surgerySeamMap]
     rw [ite_eq_left (neg_nonpos.mpr ((P.leftCollar j).symm x).2.property), neg_neg,
-      halfSpaceOneLift_coord]
+      DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
     exact congrArg P.quotientMap ((P.leftCollar j).right_inv' hxl)
   · have hxr := hx.resolve_left hxl
     simp only [surgerySeamInverseCoordinates, hxl, ↓reduceIte, surgerySeamMap]
@@ -443,17 +424,17 @@ theorem surgerySeamInverseCoordinates_fold (P : TorusPairing C) (j : Fin P.count
     · rw [ite_eq_left hzero]
       have hezero : ((P.rightCollar j).symm x).2.1 0 = 0 :=
         le_antisymm hzero ((P.rightCollar j).symm x).2.property
-      rw [hezero, neg_zero, surgeryHalfLift_zero, P.left_zero,
-        P.surgery_matched_sides_equal, Diffeomorph.apply_symm_apply]
+      rw [hezero, neg_zero, Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero, P.left_zero,
+        P.matched_sides_equal, Diffeomorph.apply_symm_apply]
       apply congrArg P.quotientMap
       rw [← P.right_zero]
       have hv : ((P.rightCollar j).symm x).2 = halfZero := by
-        rw [← halfSpaceOneLift_coord ((P.rightCollar j).symm x).2, hezero]
-        exact surgeryHalfLift_zero
+        rw [← DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self ((P.rightCollar j).symm x).2, hezero]
+        exact Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero
       have he : (((P.rightCollar j).symm x).1, halfZero) = (P.rightCollar j).symm x :=
         Prod.ext rfl hv.symm
       exact (congrArg (P.rightCollar j) he).trans ((P.rightCollar j).right_inv' hxr)
-    · rw [ite_eq_right hzero, Diffeomorph.apply_symm_apply, halfSpaceOneLift_coord]
+    · rw [ite_eq_right hzero, Diffeomorph.apply_symm_apply, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
       exact congrArg P.quotientMap ((P.rightCollar j).right_inv' hxr)
 
 def surgerySeamHomeomorph (P : TorusPairing C)
@@ -495,7 +476,7 @@ def surgerySeamHomeomorph (P : TorusPairing C)
     rw [heq]
     exact hc
 
-private theorem surgerySignedDomain_nonempty : Nonempty surgerySignedDomain :=
+theorem surgerySignedDomain_nonempty : Nonempty surgerySignedDomain :=
   ⟨⟨((1, 1), 0), by constructor <;> norm_num⟩⟩
 
 def surgerySignedSeam (P : TorusPairing C)
@@ -553,7 +534,7 @@ theorem surgerySignedSeam_disjoint (P : TorusPairing C)
   rw [P.surgerySignedSeam_target hd i, P.surgerySignedSeam_target hd j,
     P.surgerySeamMap_range i, P.surgerySeamMap_range j, disjoint_left]
   rintro z ⟨x, hx, rfl⟩ ⟨y, hy, hyx⟩
-  have hxj := P.surgerySeamUnion_rel hd j hy ((P.surgery_quotientMap_eq_iff y x).mp hyx)
+  have hxj := P.surgerySeamUnion_rel hd j hy (((Quotient.eq' (s₁ := P.gluing.setoid)).mp hyx))
   rcases hx with hx | hx
   · rcases hxj with hxj | hxj
     · exact (hd (fun h => hij (Sum.inl.inj h))).le_bot ⟨hx, hxj⟩
@@ -561,10 +542,6 @@ theorem surgerySignedSeam_disjoint (P : TorusPairing C)
   · rcases hxj with hxj | hxj
     · exact (hd (Sum.inr_ne_inl : Sum.inr i ≠ Sum.inl j)).le_bot ⟨hx, hxj⟩
     · exact (hd (fun h => hij (Sum.inr.inj h))).le_bot ⟨hx, hxj⟩
-
-private theorem surgeryHalfLift_halfPoint (s : ℝ) (hs : 0 ≤ s) :
-    halfSpaceOneLift s = halfPoint s hs :=
-  (halfPoint_eq_self (halfSpaceOneLift s) hs (max_eq_left hs).symm).symm
 
 theorem surgerySignedSeam_zero (P : TorusPairing C)
     (hd : Pairwise fun i j => Disjoint (P.surgerySideCollar i).target
@@ -579,24 +556,24 @@ theorem surgerySignedSeam_negative (P : TorusPairing C)
       (P.surgerySideCollar j).target)
     (j : Fin P.count) (t : Torus) (s : ℝ) (hs : s ≤ 0) (hs1 : -1 < s) :
     P.surgerySignedSeam hd j (t, s) =
-      P.quotientMap (P.leftCollar j (t, halfPoint (-s) (neg_nonneg.mpr hs))) := by
+      P.quotientMap (P.leftCollar j (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))) := by
   rw [P.surgerySignedSeam_apply hd j (t, s) ⟨hs1, hs.trans_lt zero_lt_one⟩]
-  simp only [surgerySeamMap, hs, ↓reduceIte, surgeryHalfLift_halfPoint (-s) (neg_nonneg.mpr hs)]
+  simp only [surgerySeamMap, hs, ↓reduceIte, halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (-s) (neg_nonneg.mpr hs)]
 
 theorem surgerySignedSeam_positive (P : TorusPairing C)
     (hd : Pairwise fun i j => Disjoint (P.surgerySideCollar i).target
       (P.surgerySideCollar j).target)
     (j : Fin P.count) (t : Torus) (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
     P.surgerySignedSeam hd j (t, s) =
-      P.quotientMap (P.rightCollar j (P.matching j t, halfPoint s hs)) := by
+      P.quotientMap (P.rightCollar j (P.matching j t, halfSpacePoint s hs)) := by
   by_cases hzero : s ≤ 0
   · have he : s = 0 := le_antisymm hzero hs
     subst s
-    rw [P.surgerySignedSeam_zero hd j t, P.surgery_matched_sides_equal]
+    rw [P.surgerySignedSeam_zero hd j t, P.matched_sides_equal]
     change P.quotientMap (P.rightParam j (P.matching j t)) =
       P.quotientMap (P.rightCollar j (P.matching j t, halfZero))
     rw [P.right_zero]
   · rw [P.surgerySignedSeam_apply hd j (t, s) ⟨(by linarith), hs1⟩]
-    simp only [surgerySeamMap, hzero, ↓reduceIte, surgeryHalfLift_halfPoint s hs]
+    simp only [surgerySeamMap, hzero, ↓reduceIte, halfSpaceOneLift_eq_halfSpacePoint_of_nonneg s hs]
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing

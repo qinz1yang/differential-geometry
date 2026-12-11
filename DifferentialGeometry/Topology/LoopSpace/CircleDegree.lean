@@ -3,8 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopClassReparametrization
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.LoopSpace.CircleDegree.Defs
+public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
+
+public section
 
 noncomputable section
 
@@ -14,30 +23,9 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X]
 
-theorem loopCircle_intCast_eq_zero (n : ℤ) : (((n : ℝ)) : loopCircle) = 0 := by
-  refine (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).mpr ⟨n, ?_⟩
-  simp
-
-theorem loopCircle_coe_add_intCast (t : ℝ) (n : ℤ) :
-    ((t + (n : ℝ) : ℝ) : loopCircle) = ((t : ℝ) : loopCircle) := by
-  rw [AddCircle.coe_add, loopCircle_intCast_eq_zero, add_zero]
-
-def intShiftCircleMap (f : ℝ → ℝ) (hc : Continuous f) (n : ℤ)
-    (hp : ∀ t, f (t + 1) = f t + (n : ℝ)) : C(loopCircle, loopCircle) :=
-  periodicLoop (fun t => ((f t : ℝ) : loopCircle))
-    (by
-      intro t
-      change ((f (t + 1) : ℝ) : loopCircle) = ((f t : ℝ) : loopCircle)
-      rw [hp, loopCircle_coe_add_intCast])
-    ((AddCircle.continuous_mk' (1 : ℝ)).comp hc)
-
 @[simp] theorem intShiftCircleMap_coe (f : ℝ → ℝ) (hc : Continuous f) (n : ℤ)
     (hp : ∀ t, f (t + 1) = f t + (n : ℝ)) (t : ℝ) :
     intShiftCircleMap f hc n hp (t : loopCircle) = ((f t : ℝ) : loopCircle) := rfl
-
-def circlePow (n : ℤ) : C(loopCircle, loopCircle) :=
-  intShiftCircleMap (fun t => (n : ℝ) * t) (continuous_const.mul continuous_id) n
-    (by intro t; ring)
 
 @[simp] theorem circlePow_coe (n : ℤ) (t : ℝ) :
     circlePow n (t : loopCircle) = (((n : ℝ) * t : ℝ) : loopCircle) := rfl
@@ -101,39 +89,6 @@ theorem freeLoop_comp_homotopic_circlePow (γ : freeLoop X) (ρ : C(loopCircle, 
   rw [hρ]
   exact freeLoop_comp_intShiftCircleMap_homotopic γ f hc n hp
 
-def loopLift (γ : freeLoop X) : C(ℝ, X) :=
-  γ.comp ⟨fun t : ℝ => (t : loopCircle), AddCircle.continuous_mk' (1 : ℝ)⟩
-
-theorem loopLift_apply (γ : freeLoop X) (t : ℝ) :
-    loopLift γ t = γ ((t : ℝ) : loopCircle) := rfl
-
-theorem loopLift_zero (γ : freeLoop X) : loopLift γ 0 = γ 0 := rfl
-
-theorem loopLift_add_intCast (γ : freeLoop X) (t : ℝ) (n : ℤ) :
-    loopLift γ (t + (n : ℝ)) = loopLift γ t := by
-  rw [loopLift_apply, loopLift_apply, loopCircle_coe_add_intCast]
-
-theorem loopLift_intCast (γ : freeLoop X) (n : ℤ) : loopLift γ ((n : ℝ)) = γ 0 := by
-  have h := loopLift_add_intCast γ 0 n
-  rw [zero_add] at h
-  rw [h, loopLift_zero]
-
-def realRay (c : ℝ) : Path (0 : ℝ) c where
-  toFun t := c * (t : ℝ)
-  continuous_toFun := continuous_const.mul continuous_subtype_val
-  source' := by simp
-  target' := by simp
-
-def shiftedRay (k c : ℝ) : Path k (k + c) where
-  toFun t := c * (t : ℝ) + k
-  continuous_toFun := (continuous_const.mul continuous_subtype_val).add continuous_const
-  source' := by simp
-  target' := by simp [add_comm]
-
-def loopAlong (γ : freeLoop X) {a c : ℝ} (u : Path a c) {x y : X}
-    (hx : loopLift γ a = x) (hy : loopLift γ c = y) : Path x y :=
-  (u.map (loopLift γ).continuous).cast hx.symm hy.symm
-
 theorem loopAlong_apply (γ : freeLoop X) {a c : ℝ} (u : Path a c) {x y : X}
     (hx : loopLift γ a = x) (hy : loopLift γ c = y) (t : unitInterval) :
     loopAlong γ u hx hy t = loopLift γ (u t) := rfl
@@ -153,9 +108,6 @@ theorem loopAlong_trans (γ : freeLoop X) {a c d : ℝ} (u : Path a c) (v : Path
   change ((u.trans v).map (loopLift γ).continuous).cast hx.symm hz.symm = _
   rw [Path.map_trans]
   exact Path.cast_trans _ _ hx.symm hy.symm hz.symm
-
-def intLoop (γ : freeLoop X) (n : ℤ) : Path (γ 0) (γ 0) :=
-  loopAlong γ (realRay ((n : ℝ))) (loopLift_zero γ) (loopLift_intCast γ n)
 
 theorem loopAlong_realRay_intCast (γ : freeLoop X) (n : ℤ) (hx : loopLift γ 0 = γ 0)
     (hy : loopLift γ ((n : ℝ)) = γ 0) : loopAlong γ (realRay ((n : ℝ))) hx hy = intLoop γ n := rfl
@@ -183,11 +135,9 @@ theorem intLoop_eq_circleToPath_comp_circlePow (γ : freeLoop X) (n : ℤ) :
   ext t
   rfl
 
-def loopDegreeClass (γ : freeLoop X) (n : ℤ) : FundamentalGroup X (γ 0) :=
-  Path.Homotopic.Quotient.mk (intLoop γ n)
-
 theorem loopDegreeClass_zero (γ : freeLoop X) : loopDegreeClass γ 0 = 1 := by
-  have h : loopDegreeClass γ 0 = Path.Homotopic.Quotient.mk (Path.refl (γ 0)) := by
+  have h : loopDegreeClass γ 0 =
+      FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (Path.refl (γ 0))) := by
     unfold loopDegreeClass
     rw [intLoop_zero]
   rw [h, Path.Homotopic.Quotient.mk_refl]
@@ -217,6 +167,7 @@ theorem loopDegreeClass_add (γ : freeLoop X) (j k : ℤ) :
   rw [loopAlong_realRay_intCast γ (j + k) hzero hjk, htrans, hsecond,
     loopAlong_realRay_intCast γ j hzero hj] at hhom
   rw [FundamentalGroup.mul_def]
+  apply CategoryTheory.End.ext
   change Path.Homotopic.Quotient.mk (intLoop γ (j + k)) =
     Path.Homotopic.Quotient.trans (Path.Homotopic.Quotient.mk (intLoop γ j))
       (Path.Homotopic.Quotient.mk (intLoop γ k))
@@ -272,39 +223,39 @@ theorem isConj_zpow {G : Type*} [Group G] {a b : G} (h : IsConj a b) (n : ℤ) :
   obtain ⟨c, hc⟩ := isConj_iff.mp h
   exact isConj_iff.mpr ⟨c, by rw [← hc, conj_zpow]⟩
 
-theorem FreeLoop.conjugacyClass_comp_circlePow [PathConnectedSpace X] (γ : freeLoop X) (n : ℤ)
+theorem LoopSpace.conjugacyClass_comp_circlePow [PathConnectedSpace X] (γ : freeLoop X) (n : ℤ)
     (x : X) :
-    FreeLoop.conjugacyClass (γ.comp (circlePow n)) x =
-      ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative γ x ^ n) := by
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass (γ.comp (circlePow n)) x =
+      ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative γ x ^ n) := by
   classical
   have q : Path x (γ 0) := PathConnectedSpace.somePath x (γ 0)
-  have hA := FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong q
+  have hA := DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong q
     (⟨γ.comp (circlePow n), comp_circlePow_apply_zero γ n⟩ : basedCircleLoop (γ 0))
-  have hB : ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative γ x) =
+  have hB : ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative γ x) =
       ConjClasses.mk (loopRepresentativeAlong q (⟨γ, rfl⟩ : basedCircleLoop (γ 0))) :=
-    FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong q (⟨γ, rfl⟩ : basedCircleLoop (γ 0))
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong q (⟨γ, rfl⟩ : basedCircleLoop (γ 0))
   have hrep : loopRepresentativeAlong q
       (⟨γ.comp (circlePow n), comp_circlePow_apply_zero γ n⟩ : basedCircleLoop (γ 0)) =
       loopRepresentativeAlong q (⟨γ, rfl⟩ : basedCircleLoop (γ 0)) ^ n := by
     unfold loopRepresentativeAlong
     rw [basedCircleFundamentalGroupClass_comp_circlePow γ n, map_zpow]
-  calc FreeLoop.conjugacyClass (γ.comp (circlePow n)) x
+  calc DifferentialGeometry.Topology.LoopSpace.conjugacyClass (γ.comp (circlePow n)) x
       = ConjClasses.mk (loopRepresentativeAlong q
         (⟨γ.comp (circlePow n), comp_circlePow_apply_zero γ n⟩ : basedCircleLoop (γ 0))) := hA
     _ = ConjClasses.mk (loopRepresentativeAlong q (⟨γ, rfl⟩ : basedCircleLoop (γ 0)) ^ n) := by
           rw [hrep]
-    _ = ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative γ x ^ n) :=
+    _ = ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative γ x ^ n) :=
           ConjClasses.mk_eq_mk_iff_isConj.mpr
             (isConj_zpow (ConjClasses.mk_eq_mk_iff_isConj.mp hB).symm n)
 
-theorem FreeLoop.conjugacyClass_comp_of_lift_intShift [PathConnectedSpace X] (γ : freeLoop X)
+theorem LoopSpace.conjugacyClass_comp_of_lift_intShift [PathConnectedSpace X] (γ : freeLoop X)
     (ρ : C(loopCircle, loopCircle)) (f : ℝ → ℝ) (hc : Continuous f) (n : ℤ)
     (hlift : ∀ t : ℝ, ((f t : ℝ) : loopCircle) = ρ ((t : ℝ) : loopCircle))
     (hp : ∀ t : ℝ, f (t + 1) = f t + (n : ℝ)) (x : X) :
-    FreeLoop.conjugacyClass (γ.comp ρ) x =
-      ConjClasses.mk (FreeLoop.fundamentalGroupRepresentative γ x ^ n) := by
-  rw [FreeLoop.conjugacyClass_eq_of_homotopic
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass (γ.comp ρ) x =
+      ConjClasses.mk (DifferentialGeometry.Topology.LoopSpace.fundamentalGroupRepresentative γ x ^ n) := by
+  rw [DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_of_homotopic
     (freeLoop_comp_homotopic_circlePow γ ρ f hc n hlift hp) x]
-  exact FreeLoop.conjugacyClass_comp_circlePow γ n x
+  exact DifferentialGeometry.Topology.LoopSpace.conjugacyClass_comp_circlePow γ n x
 
 end DifferentialGeometry.Topology

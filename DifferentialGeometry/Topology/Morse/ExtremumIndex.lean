@@ -1,12 +1,59 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
-import DifferentialGeometry.Topology.Morse.ModelTransport
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+module
+
+public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+public import DifferentialGeometry.Topology.Morse.ModelTransport
+public import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.LinearAlgebra.QuadraticForm.Signature
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.Pseudo.Pi
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
 
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Morse
 
-open Set CellAttachment
+open Set DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 section
 
@@ -47,11 +94,11 @@ private theorem minimum_morse_index_eq_zero_model (hf : ContMDiff I 𝓘(ℝ, �
   have hsqrt : Real.sqrt (2 * (R ^ 2 / 2)) = R := by
     rw [show 2 * (R ^ 2 / 2) = R ^ 2 by ring, Real.sqrt_sq hR.le]
   have hbound : morseNorm n (cellMap R u) ≤ R := by
-    have h := norm_cellMap_le hk (R ^ 2 / 2) R (hsqrt.le) u hu.le
+    have h := Attachment.norm_cellMap_le hk (R ^ 2 / 2) R (hsqrt.le) u hu.le
     rw [hsqrt] at h
     exact h
   have heq := hnormal (cellMap R u) hbound
-  rw [morseNormalForm_cellMap, hu] at heq
+  rw [Attachment.morseNormalForm_cellMap, hu] at heq
   have hle := hsmall' (cellMap R u) hbound
   nlinarith [sq_pos_of_pos hR]
 
@@ -88,13 +135,13 @@ private theorem maximum_morse_index_eq_dimension_model (hf : ContMDiff I 𝓘(�
   let y := recombine hk 0 (R • u)
   have hRu : ‖R • u‖ = R := by rw [norm_smul, Real.norm_eq_abs, abs_of_pos hR, hu, mul_one]
   have hbound : morseNorm n y ≤ R := by
-    have hs := morseNorm_recombine_sq hk 0 (R • u)
+    have hs := Attachment.morseNorm_sq_recombine hk 0 (R • u)
     rw [norm_zero, zero_pow (by decide : 2 ≠ 0), zero_add, hRu] at hs
     change morseNorm n (recombine hk 0 (R • u)) ≤ R
     nlinarith
   have he := hnormal y hbound
   rw [morseNormalForm_split, show posPart hk y = R • u from posPart_recombine hk 0 (R • u),
-    show negPart hk y = 0 from negPart_recombine hk 0 (R • u), hRu, norm_zero,
+    show negPart hk y = 0 from DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine hk 0 (R • u), hRu, norm_zero,
     zero_pow (by decide : 2 ≠ 0), sub_zero] at he
   have hm := hsmall' y hbound
   nlinarith [sq_pos_of_pos hR]
@@ -157,7 +204,7 @@ private theorem isLocalMin_of_morse_index_eq_zero_model
     hn.eventually (isOpen_Iio.mem_nhds (by simpa [hsymm, morseNorm] using hR))
   filter_upwards [Φ.open_target.mem_nhds hp, hn'] with x hx hxR
   have heq := hnormal (Φ.symm x) hxR.le
-  rw [Φ.right_inv hx, morseNormalForm_split, negPart_bot, norm_zero,
+  rw [Φ.right_inv hx, morseNormalForm_split, Attachment.negPart_bot, norm_zero,
     zero_pow (by decide : 2 ≠ 0), sub_zero] at heq
   rw [heq]
   nlinarith [sq_nonneg (‖posPart (Nat.zero_le n) (Φ.symm x)‖)]
@@ -179,7 +226,7 @@ private theorem isLocalMax_of_morse_index_eq_dimension_model
     hn.eventually (isOpen_Iio.mem_nhds (by simpa [hsymm, morseNorm] using hR))
   filter_upwards [Φ.open_target.mem_nhds hp, hn'] with x hx hxR
   have heq := hnormal (Φ.symm x) hxR.le
-  rw [Φ.right_inv hx, morseNormalForm_split, posPart_top, norm_zero,
+  rw [Φ.right_inv hx, morseNormalForm_split, Attachment.posPart_top, norm_zero,
     zero_pow (by decide : 2 ≠ 0), zero_sub] at heq
   rw [heq]
   nlinarith [sq_nonneg (‖negPart (le_refl n) (Φ.symm x)‖)]

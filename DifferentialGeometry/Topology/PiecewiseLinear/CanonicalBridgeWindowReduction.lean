@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeWindow
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeComponentDeletion
+
+@[expose] public section
 
 open Set Topology
 
@@ -51,7 +55,7 @@ theorem IsCanonicalAnnularWindow.exists_window_bridge_reduction [d : DecidableEq
     {X : ℤ → Geometry.SimplicialComplex ℝ E3} {rows : Finset ℤ}
     (hX : IsCanonicalAnnularWindow X (fun j => φ '' S j) S'' T'' I P' a b rows)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (hI : IsOpen I)
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (hI : IsOpen I)
     (havoid : ∀ j : ℤ, Disjoint (φ '' S j) ({a, b} : Set E3))
     (hbridge : ∀ i ∈ rows, ∀ c : ConnectedComponents (X i).space,
       IsCanonicalBridgeComponent X T'' i c)
@@ -65,7 +69,7 @@ theorem IsCanonicalAnnularWindow.exists_window_bridge_reduction [d : DecidableEq
   classical
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
   induction hn : windowComponentRank X rows using Nat.strong_induction_on generalizing X with
-  | h n ih =>
+  | ind n ih =>
     by_cases hdone : ∀ i ∈ rows, Nat.card (ConnectedComponents (X i).space) = 1
     · exact ⟨X,
         { source := hX

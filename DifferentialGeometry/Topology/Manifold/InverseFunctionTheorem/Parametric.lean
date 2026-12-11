@@ -1,14 +1,40 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import DifferentialGeometry.Bundle.TangentSpace
+module
+
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Noetherian.Basic
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Coordinates
+namespace DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem
 
 open Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 universe u uE uH
 
@@ -102,7 +128,7 @@ theorem isLocalDiffeomorphAt_slice_of_mfderiv_injective
     (hfV.contMDiffAt (hVopen.mem_nhds hA0V)).mdifferentiableAt (by simp)
   have hfdinv := writtenInExtChartAt_fderiv_isInvertible (J := I) hfA0 hAinv
   obtain ⟨Psi, hA0Psi, hPsiV, hEqPsi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn
       (I := 𝓘(Real, E)) (J := I) (n := 1) le_rfl
       (by exact_mod_cast (WithTop.one_ne_top : (1 : ℕ∞) ≠ ⊤))
       hVopen hA0V (hfV.of_le (by exact_mod_cast le_top)) hfdinv
@@ -128,7 +154,7 @@ theorem isLocalDiffeomorphAt_slice_of_mfderiv_injective
         ContinuousLinearMap.isInvertible_equiv_comp] using hmfdinv
     exact writtenInExtChartAt_fderiv_isInvertible (J := I) hfA hmodel
   obtain ⟨Phi, hA0Phi, _hPhiPsi, hEqPhi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
       (I := 𝓘(Real, E)) (J := I) Psi.open_source hA0Psi hfPsi hinvPsi
   exact ⟨Phi, hA0Phi, hEqPhi⟩
 
@@ -260,7 +286,7 @@ theorem isLocalDiffeomorphAt_parameter_graph_of_slice_mfderiv_injective
   have hfdinv :=
     writtenInExtChartAt_fderiv_isInvertible (J := L) hFdiff hAinv
   obtain ⟨Psi, hzuPsi, hPsiU, hEqPsi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn
       (I := J) (J := L) (n := 1) le_rfl
       (by exact_mod_cast (WithTop.one_ne_top : (1 : ℕ∞) ≠ ⊤))
       hUopen hzu (hFU.of_le (by exact_mod_cast le_top)) hfdinv
@@ -280,7 +306,7 @@ theorem isLocalDiffeomorphAt_parameter_graph_of_slice_mfderiv_injective
         (by simp)
     exact writtenInExtChartAt_fderiv_isInvertible (J := L) hFp hmfdinv
   obtain ⟨Phi, hzuPhi, _hPhiPsi, hEqPhi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
       (I := J) (J := L) Psi.open_source hzuPsi hFPsi hinvPsi
   exact ⟨Phi, by simpa only [z] using hzuPhi,
     by simpa only [F, f, z] using hEqPhi⟩
@@ -355,4 +381,4 @@ theorem eventuallyEq_fst_localInverse_parameter_graph_slice
   rw [← hend]
   exact (hfixed.localInverse_left_inv hyTarget).symm
 
-end DifferentialGeometry.Coordinates
+end DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem

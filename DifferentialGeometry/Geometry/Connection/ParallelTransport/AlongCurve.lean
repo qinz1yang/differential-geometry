@@ -1,219 +1,178 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.ODE.Gronwall
-open DifferentialGeometry.Geometry.Operator
+module
+
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve.Defs
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+
+@[expose] public section
+
 
 noncomputable section
 
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace AlongCurve
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-@[ext] structure SectionAlongCurve (I : ModelWithCorners ℝ E H) (M : Type*)
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (_γ : ℝ → M) where
-  toFun : ℝ → E
-
-namespace SectionAlongCurve
+namespace AlongCurve.SectionAlongCurve
 
 variable {γ : ℝ → M}
 
-def zero : SectionAlongCurve I M γ := ⟨fun _ => 0⟩
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] [NormedSpace ℝ E] in
+@[simp] lemma zero_toFun (t : ℝ) : (zero : SectionAlongCurve E).toFun t = 0 := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma zero_toFun (t : ℝ) : (zero : SectionAlongCurve I M γ).toFun t = 0 := rfl
-
-def add (X Y : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
-  ⟨fun t => X.toFun t + Y.toFun t⟩
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma add_toFun (X Y : SectionAlongCurve I M γ) (t : ℝ) :
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] [NormedSpace ℝ E] in
+@[simp] lemma add_toFun (X Y : SectionAlongCurve E) (t : ℝ) :
     (add X Y).toFun t = X.toFun t + Y.toFun t := rfl
 
-def neg (X : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
-  ⟨fun t => - X.toFun t⟩
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma neg_toFun (X : SectionAlongCurve I M γ) (t : ℝ) :
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] [NormedSpace ℝ E] in
+@[simp] lemma neg_toFun (X : SectionAlongCurve E) (t : ℝ) :
     (neg X).toFun t = - X.toFun t := rfl
 
-def sub (X Y : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
-  ⟨fun t => X.toFun t - Y.toFun t⟩
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma sub_toFun (X Y : SectionAlongCurve I M γ) (t : ℝ) :
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] [NormedSpace ℝ E] in
+@[simp] lemma sub_toFun (X Y : SectionAlongCurve E) (t : ℝ) :
     (sub X Y).toFun t = X.toFun t - Y.toFun t := rfl
 
-def smul (a : ℝ) (X : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
-  ⟨fun t => a • X.toFun t⟩
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma smul_toFun (a : ℝ) (X : SectionAlongCurve I M γ) (t : ℝ) :
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
+@[simp] lemma smul_toFun (a : ℝ) (X : SectionAlongCurve E) (t : ℝ) :
     (smul a X).toFun t = a • X.toFun t := rfl
 
-omit [Module.Finite ℝ E] in
-def smulFun (f : ℝ → ℝ) (X : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
-  ⟨fun t => f t • X.toFun t⟩
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma smulFun_toFun (f : ℝ → ℝ) (X : SectionAlongCurve I M γ) (t : ℝ) :
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
+@[simp] lemma smulFun_toFun (f : ℝ → ℝ) (X : SectionAlongCurve E) (t : ℝ) :
     (smulFun f X).toFun t = f t • X.toFun t := rfl
 
-instance : CoeFun (SectionAlongCurve I M γ) (fun _ => ℝ → E) := ⟨toFun⟩
+instance : CoeFun (SectionAlongCurve E) (fun _ => ℝ → E) := ⟨toFun⟩
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma coe_zero : ((zero : SectionAlongCurve I M γ) : ℝ → E) = fun _ => 0 := rfl
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] [NormedSpace ℝ E] in
+@[simp] lemma coe_zero : ((zero : SectionAlongCurve E) : ℝ → E) = fun _ => 0 := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma coe_add (X Y : SectionAlongCurve I M γ) :
-    ((add X Y : SectionAlongCurve I M γ) : ℝ → E) = fun t => X.toFun t + Y.toFun t := rfl
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] [NormedSpace ℝ E] in
+@[simp] lemma coe_add (X Y : SectionAlongCurve E) :
+    ((add X Y : SectionAlongCurve E) : ℝ → E) = fun t => X.toFun t + Y.toFun t := rfl
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma coe_smul (a : ℝ) (X : SectionAlongCurve I M γ) :
-    ((smul a X : SectionAlongCurve I M γ) : ℝ → E) = fun t => a • X.toFun t := rfl
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
+@[simp] lemma coe_smul (a : ℝ) (X : SectionAlongCurve E) :
+    ((smul a X : SectionAlongCurve E) : ℝ → E) = fun t => a • X.toFun t := rfl
 
-def ContMDiffOnInChart (n : WithTop ℕ∞) (X : SectionAlongCurve I M γ) (s : Set ℝ) : Prop :=
-  ContDiffOn ℝ n X.toFun s
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
+@[simp] lemma contMDiffOnInChart_def (n : WithTop ℕ∞) (X : SectionAlongCurve E) (s : Set ℝ) :
+    ContMDiffOnInChart n X s = ContDiffOn ℝ n X.toFun s := rfl
 
-def ContMDiffAtInChart (n : WithTop ℕ∞) (X : SectionAlongCurve I M γ) (t : ℝ) : Prop :=
-  ContDiffAt ℝ n X.toFun t
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
+@[simp] lemma contMDiffAtInChart_def (n : WithTop ℕ∞) (X : SectionAlongCurve E) (t : ℝ) :
+    ContMDiffAtInChart n X t = ContDiffAt ℝ n X.toFun t := rfl
 
-def DifferentiableOnAlong (X : SectionAlongCurve I M γ) (s : Set ℝ) : Prop :=
-  DifferentiableOn ℝ X.toFun s
-
-def DifferentiableAtAlong (X : SectionAlongCurve I M γ) (t : ℝ) : Prop :=
-  DifferentiableAt ℝ X.toFun t
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma contMDiffOnInChart_def (n : WithTop ℕ∞) (X : SectionAlongCurve I M γ) (s : Set ℝ) :
-    ContMDiffOnInChart (I := I) (M := M) n X s = ContDiffOn ℝ n X.toFun s := rfl
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma contMDiffAtInChart_def (n : WithTop ℕ∞) (X : SectionAlongCurve I M γ) (t : ℝ) :
-    ContMDiffAtInChart (I := I) (M := M) n X t = ContDiffAt ℝ n X.toFun t := rfl
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
 lemma zero_contMDiffOnInChart (n : WithTop ℕ∞) (s : Set ℝ) :
-    ContMDiffOnInChart (I := I) (M := M) (γ := γ) n zero s := by
+    ContMDiffOnInChart n (zero (E := E)) s := by
   unfold ContMDiffOnInChart
   exact contDiffOn_const
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
 lemma zero_contMDiffAtInChart (n : WithTop ℕ∞) (t : ℝ) :
-    ContMDiffAtInChart (I := I) (M := M) (γ := γ) n zero t := by
+    ContMDiffAtInChart n (zero (E := E)) t := by
   unfold ContMDiffAtInChart
   exact contDiffAt_const
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma add_contMDiffOnInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve I M γ} {s : Set ℝ}
-    (hX : ContMDiffOnInChart (I := I) (M := M) n X s)
-    (hY : ContMDiffOnInChart (I := I) (M := M) n Y s) :
-    ContMDiffOnInChart (I := I) (M := M) n (add X Y) s := by
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
+lemma add_contMDiffOnInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve E} {s : Set ℝ}
+    (hX : ContMDiffOnInChart n X s)
+    (hY : ContMDiffOnInChart n Y s) :
+    ContMDiffOnInChart n (add X Y) s := by
   unfold ContMDiffOnInChart at *
   exact hX.add hY
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma add_contMDiffAtInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve I M γ} {t : ℝ}
-    (hX : ContMDiffAtInChart (I := I) (M := M) n X t)
-    (hY : ContMDiffAtInChart (I := I) (M := M) n Y t) :
-    ContMDiffAtInChart (I := I) (M := M) n (add X Y) t := by
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
+lemma add_contMDiffAtInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve E} {t : ℝ}
+    (hX : ContMDiffAtInChart n X t)
+    (hY : ContMDiffAtInChart n Y t) :
+    ContMDiffAtInChart n (add X Y) t := by
   unfold ContMDiffAtInChart at *
   exact hX.add hY
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma neg_contMDiffOnInChart {n : WithTop ℕ∞} {X : SectionAlongCurve I M γ} {s : Set ℝ}
-    (hX : ContMDiffOnInChart (I := I) (M := M) n X s) :
-    ContMDiffOnInChart (I := I) (M := M) n (neg X) s := by
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
+lemma neg_contMDiffOnInChart {n : WithTop ℕ∞} {X : SectionAlongCurve E} {s : Set ℝ}
+    (hX : ContMDiffOnInChart n X s) :
+    ContMDiffOnInChart n (neg X) s := by
   unfold ContMDiffOnInChart at *
   exact hX.neg
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma sub_contMDiffOnInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve I M γ} {s : Set ℝ}
-    (hX : ContMDiffOnInChart (I := I) (M := M) n X s)
-    (hY : ContMDiffOnInChart (I := I) (M := M) n Y s) :
-    ContMDiffOnInChart (I := I) (M := M) n (sub X Y) s := by
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
+lemma sub_contMDiffOnInChart {n : WithTop ℕ∞} {X Y : SectionAlongCurve E} {s : Set ℝ}
+    (hX : ContMDiffOnInChart n X s)
+    (hY : ContMDiffOnInChart n Y s) :
+    ContMDiffOnInChart n (sub X Y) s := by
   unfold ContMDiffOnInChart at *
   exact hX.sub hY
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma smul_contMDiffOnInChart {n : WithTop ℕ∞} {a : ℝ} {X : SectionAlongCurve I M γ} {s : Set ℝ}
-    (hX : ContMDiffOnInChart (I := I) (M := M) n X s) :
-    ContMDiffOnInChart (I := I) (M := M) n (smul a X) s := by
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
+lemma smul_contMDiffOnInChart {n : WithTop ℕ∞} {a : ℝ} {X : SectionAlongCurve E} {s : Set ℝ}
+    (hX : ContMDiffOnInChart n X s) :
+    ContMDiffOnInChart n (smul a X) s := by
   unfold ContMDiffOnInChart at *
   exact hX.const_smul a
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
 lemma smulFun_contMDiffOnInChart {n : WithTop ℕ∞} {f : ℝ → ℝ}
-    {X : SectionAlongCurve I M γ} {s : Set ℝ}
+    {X : SectionAlongCurve E} {s : Set ℝ}
     (hf : ContDiffOn ℝ n f s)
-    (hX : ContMDiffOnInChart (I := I) (M := M) n X s) :
-    ContMDiffOnInChart (I := I) (M := M) n (smulFun f X) s := by
+    (hX : ContMDiffOnInChart n X s) :
+    ContMDiffOnInChart n (smulFun f X) s := by
   unfold ContMDiffOnInChart at *
   exact hf.smul hX
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma add_differentiableOnAlong {X Y : SectionAlongCurve I M γ} {s : Set ℝ}
-    (hX : DifferentiableOnAlong (I := I) (M := M) X s)
-    (hY : DifferentiableOnAlong (I := I) (M := M) Y s) :
-    DifferentiableOnAlong (I := I) (M := M) (add X Y) s := by
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
+lemma add_differentiableOnAlong {X Y : SectionAlongCurve E} {s : Set ℝ}
+    (hX : DifferentiableOnAlong X s)
+    (hY : DifferentiableOnAlong Y s) :
+    DifferentiableOnAlong (add X Y) s := by
   unfold DifferentiableOnAlong at *
   exact hX.add hY
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma smul_differentiableOnAlong {a : ℝ} {X : SectionAlongCurve I M γ} {s : Set ℝ}
-    (hX : DifferentiableOnAlong (I := I) (M := M) X s) :
-    DifferentiableOnAlong (I := I) (M := M) (smul a X) s := by
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
+lemma smul_differentiableOnAlong {a : ℝ} {X : SectionAlongCurve E} {s : Set ℝ}
+    (hX : DifferentiableOnAlong X s) :
+    DifferentiableOnAlong (smul a X) s := by
   unfold DifferentiableOnAlong at *
   exact hX.const_smul a
 
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma smulFun_differentiableOnAlong {f : ℝ → ℝ} {X : SectionAlongCurve I M γ} {s : Set ℝ}
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [ChartedSpace H M] [TopologicalSpace M] in
+lemma smulFun_differentiableOnAlong {f : ℝ → ℝ} {X : SectionAlongCurve E} {s : Set ℝ}
     (hf : DifferentiableOn ℝ f s)
-    (hX : DifferentiableOnAlong (I := I) (M := M) X s) :
-    DifferentiableOnAlong (I := I) (M := M) (smulFun f X) s := by
+    (hX : DifferentiableOnAlong X s) :
+    DifferentiableOnAlong (smulFun f X) s := by
   unfold DifferentiableOnAlong at *
   exact hf.smul hX
 
-end SectionAlongCurve
-
-def chartCurve (α : M) (γ : ℝ → M) : ℝ → E :=
-  fun t => extChartAt I α (γ t)
+end AlongCurve.SectionAlongCurve
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma chartCurve_def (α : M) (γ : ℝ → M) (t : ℝ) :
-    chartCurve (I := I) α γ t = extChartAt I α (γ t) := rfl
-
-def chartCovDerivAlong (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
-    (X : ℝ → E) (t : ℝ) : E :=
-  deriv X t +
-    chartChristoffelContraction (I := I) g α
-      (deriv (chartCurve (I := I) α γ) t) (X t)
-      (chartCurve (I := I) α γ t)
+    AlongCurve.chartCurve (I := I) α γ t = extChartAt I α (γ t) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartCovDerivAlong_def
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
     (X : ℝ → E) (t : ℝ) :
-    chartCovDerivAlong (I := I) g α γ X t =
+    AlongCurve.chartCovDerivAlong (I := I) g α γ X t =
       deriv X t +
         chartChristoffelContraction (I := I) g α
-          (deriv (chartCurve (I := I) α γ) t) (X t)
-          (chartCurve (I := I) α γ t) := rfl
+          (deriv (AlongCurve.chartCurve (I := I) α γ) t) (X t)
+          (AlongCurve.chartCurve (I := I) α γ t) := rfl
 
-namespace ChartChristoffel
+section
 
 variable {g : SmoothRiemannianMetric I M} {α : M} {y : E}
 
@@ -275,14 +234,14 @@ lemma contraction_zero_right (v : E) :
     chartChristoffelContraction (I := I) g α v (0 : E) y = 0 := by
   rw [chartChristoffelContraction_symm, chartChristoffelContraction_zero_left]
 
-end ChartChristoffel
+end
 
 def chartChristoffelContractionRightCLM
     (g : SmoothRiemannianMetric I M) (α : M) (v : E) (y : E) : E →L[ℝ] E :=
   LinearMap.toContinuousLinearMap
     { toFun := fun w => chartChristoffelContraction (I := I) g α v w y
-      map_add' := fun w₁ w₂ => ChartChristoffel.contraction_add_right v w₁ w₂
-      map_smul' := fun a w => ChartChristoffel.contraction_smul_right a v w }
+      map_add' := fun w₁ w₂ => ParallelTransport.contraction_add_right v w₁ w₂
+      map_smul' := fun a w => ParallelTransport.contraction_smul_right a v w }
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartChristoffelContractionRightCLM_apply
@@ -294,21 +253,14 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma chartCovDerivAlong_eq_add_clm
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
     (X : ℝ → E) (t : ℝ) :
-    chartCovDerivAlong (I := I) g α γ X t =
+    AlongCurve.chartCovDerivAlong (I := I) g α γ X t =
       deriv X t +
         chartChristoffelContractionRightCLM (I := I) g α
-          (deriv (chartCurve (I := I) α γ) t)
-          (chartCurve (I := I) α γ t) (X t) := rfl
-
-def IsCovDerivAlongChart (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
-    (uPrime : ℝ → E) (Y W : ℝ → E) (s : Set ℝ) : Prop :=
-  (∀ t ∈ s, HasDerivAt (chartCurve (I := I) α γ) (uPrime t) t) ∧
-    ∀ t ∈ s, HasDerivAt Y
-      (W t - chartChristoffelContraction (I := I) g α (uPrime t) (Y t)
-          (chartCurve (I := I) α γ t)) t
+          (deriv (AlongCurve.chartCurve (I := I) α γ) t)
+          (AlongCurve.chartCurve (I := I) α γ t) (X t) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma IsCovDerivAlongChart.hasDerivAt_eq
+lemma AlongCurve.IsCovDerivAlongChart.hasDerivAt_eq
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime Y W : ℝ → E} {s : Set ℝ}
     (h : IsCovDerivAlongChart (I := I) g α γ uPrime Y W s) {t : ℝ} (ht : t ∈ s) :
     HasDerivAt Y
@@ -317,7 +269,7 @@ lemma IsCovDerivAlongChart.hasDerivAt_eq
   h.2 t ht
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem IsCovDerivAlongChart.add
+theorem AlongCurve.IsCovDerivAlongChart.add
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime : ℝ → E}
     {Y₁ Y₂ W₁ W₂ : ℝ → E} {s : Set ℝ}
     (h₁ : IsCovDerivAlongChart (I := I) g α γ uPrime Y₁ W₁ s)
@@ -336,13 +288,13 @@ theorem IsCovDerivAlongChart.add
               (chartCurve (I := I) α γ t)
           + chartChristoffelContraction (I := I) g α (uPrime t) (Y₂ t)
               (chartCurve (I := I) α γ t) :=
-    ChartChristoffel.contraction_add_right (uPrime t) (Y₁ t) (Y₂ t)
+    ParallelTransport.contraction_add_right (uPrime t) (Y₁ t) (Y₂ t)
   convert hadd using 1
   rw [hΓadd]
   module
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem IsCovDerivAlongChart.smul
+theorem AlongCurve.IsCovDerivAlongChart.smul
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime : ℝ → E}
     {Y W : ℝ → E} {s : Set ℝ}
     (h : IsCovDerivAlongChart (I := I) g α γ uPrime Y W s) (c : ℝ) :
@@ -357,12 +309,12 @@ theorem IsCovDerivAlongChart.smul
           (chartCurve (I := I) α γ t)
         = c • chartChristoffelContraction (I := I) g α (uPrime t) (Y t)
               (chartCurve (I := I) α γ t) :=
-    ChartChristoffel.contraction_smul_right c (uPrime t) (Y t)
+    ParallelTransport.contraction_smul_right c (uPrime t) (Y t)
   convert hcY using 1
   rw [hΓsmul, smul_sub]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem IsCovDerivAlongChart.neg
+theorem AlongCurve.IsCovDerivAlongChart.neg
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime : ℝ → E}
     {Y W : ℝ → E} {s : Set ℝ}
     (h : IsCovDerivAlongChart (I := I) g α γ uPrime Y W s) :
@@ -377,7 +329,7 @@ theorem IsCovDerivAlongChart.neg
   exact hsmul
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem IsCovDerivAlongChart.zero
+theorem AlongCurve.IsCovDerivAlongChart.zero
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) (uPrime : ℝ → E) (s : Set ℝ)
     (hu : ∀ t ∈ s, HasDerivAt (chartCurve (I := I) α γ) (uPrime t) t) :
     IsCovDerivAlongChart (I := I) g α γ uPrime (fun _ => (0 : E)) (fun _ => (0 : E)) s := by
@@ -385,11 +337,11 @@ theorem IsCovDerivAlongChart.zero
   intro t _
   have hΓ0 : chartChristoffelContraction (I := I) g α (uPrime t) (0 : E)
         (chartCurve (I := I) α γ t) = 0 :=
-    ChartChristoffel.contraction_zero_right (uPrime t)
+    ParallelTransport.contraction_zero_right (uPrime t)
   rw [hΓ0]; simpa using (hasDerivAt_const t (0 : E))
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem IsCovDerivAlongChart.smulFun
+theorem AlongCurve.IsCovDerivAlongChart.smulFun
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime : ℝ → E}
     {Y W : ℝ → E} {s : Set ℝ}
     (h : IsCovDerivAlongChart (I := I) g α γ uPrime Y W s)
@@ -408,17 +360,13 @@ theorem IsCovDerivAlongChart.smulFun
           (chartCurve (I := I) α γ t)
         = f t • chartChristoffelContraction (I := I) g α (uPrime t) (Y t)
               (chartCurve (I := I) α γ t) :=
-    ChartChristoffel.contraction_smul_right (f t) (uPrime t) (Y t)
+    ParallelTransport.contraction_smul_right (f t) (uPrime t) (Y t)
   convert hfY using 1
   rw [hΓsmul, smul_sub]
   module
 
-def IsParallelChart (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
-    (uPrime : ℝ → E) (Y : ℝ → E) (s : Set ℝ) : Prop :=
-  IsCovDerivAlongChart (I := I) g α γ uPrime Y (fun _ => (0 : E)) s
-
 omit [NeZero (Module.finrank ℝ E)] in
-lemma IsParallelChart.hasDerivAt
+lemma AlongCurve.IsParallelChart.hasDerivAt
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime Y : ℝ → E} {s : Set ℝ}
     (h : IsParallelChart (I := I) g α γ uPrime Y s) {t : ℝ} (ht : t ∈ s) :
     HasDerivAt Y
@@ -428,14 +376,14 @@ lemma IsParallelChart.hasDerivAt
   simpa using this
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma IsParallelChart.chartCurve_hasDerivAt
+lemma AlongCurve.IsParallelChart.chartCurve_hasDerivAt
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime Y : ℝ → E} {s : Set ℝ}
     (h : IsParallelChart (I := I) g α γ uPrime Y s) {t : ℝ} (ht : t ∈ s) :
     HasDerivAt (chartCurve (I := I) α γ) (uPrime t) t :=
   h.1 t ht
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem IsParallelChart.smul
+theorem AlongCurve.IsParallelChart.smul
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime Y : ℝ → E} {s : Set ℝ}
     (h : IsParallelChart (I := I) g α γ uPrime Y s) (c : ℝ) :
     IsParallelChart (I := I) g α γ uPrime (fun t => c • Y t) s := by
@@ -447,7 +395,7 @@ theorem IsParallelChart.smul
   exact hzero.symm
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem IsParallelChart.add
+theorem AlongCurve.IsParallelChart.add
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime Y₁ Y₂ : ℝ → E} {s : Set ℝ}
     (h₁ : IsParallelChart (I := I) g α γ uPrime Y₁ s)
     (h₂ : IsParallelChart (I := I) g α γ uPrime Y₂ s) :
@@ -463,10 +411,10 @@ def ParallelTransportLipschitzBound (g : SmoothRiemannianMetric I M) (α : M) (�
     (uPrime : ℝ → E) (K : NNReal) (s : Set ℝ) : Prop :=
   ∀ t ∈ s,
     ‖chartChristoffelContractionRightCLM (I := I) g α (uPrime t)
-        (chartCurve (I := I) α γ t)‖₊ ≤ K
+        (AlongCurve.chartCurve (I := I) α γ t)‖₊ ≤ K
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem IsParallelChart.unique_of_initial
+theorem AlongCurve.IsParallelChart.unique_of_initial
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime Y₁ Y₂ : ℝ → E}
     {a b t₀ : ℝ} {K : NNReal}
     (h₁ : IsParallelChart (I := I) g α γ uPrime Y₁ (Set.Ioo a b))
@@ -512,7 +460,7 @@ theorem IsParallelChart.unique_of_initial
   exact ODE_solution_unique_of_mem_Ioo hLip ht₀ hY₁ hY₂ hinit
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem IsParallelChart.unique_eventually
+theorem AlongCurve.IsParallelChart.unique_eventually
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime Y₁ Y₂ : ℝ → E}
     {t₀ : ℝ} {K : NNReal}
     (hLip : ∀ᶠ t in 𝓝 t₀, LipschitzOnWith K
@@ -542,12 +490,8 @@ theorem IsParallelChart.unique_eventually
     simpa using ht
   exact ODE_solution_unique_of_eventually hLip hYY₁ hYY₂ hinit
 
-def HasParallelTransportChart (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
-    (uPrime : ℝ → E) (t₀ : ℝ) (v₀ : E) (Y : ℝ → E) (s : Set ℝ) : Prop :=
-  IsParallelChart (I := I) g α γ uPrime Y s ∧ Y t₀ = v₀
-
 omit [NeZero (Module.finrank ℝ E)] in
-theorem HasParallelTransportChart.unique_of_lipschitz
+theorem AlongCurve.HasParallelTransportChart.unique_of_lipschitz
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime Y₁ Y₂ : ℝ → E}
     {a b t₀ : ℝ} {v₀ : E} {K : NNReal}
     (h₁ : HasParallelTransportChart (I := I) g α γ uPrime t₀ v₀ Y₁ (Set.Ioo a b))
@@ -559,7 +503,7 @@ theorem HasParallelTransportChart.unique_of_lipschitz
     (h₁.2.trans h₂.2.symm)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem HasParallelTransportChart.zero
+theorem AlongCurve.HasParallelTransportChart.zero
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) (uPrime : ℝ → E)
     (t₀ : ℝ) (s : Set ℝ)
     (hu : ∀ t ∈ s, HasDerivAt (chartCurve (I := I) α γ) (uPrime t) t) :
@@ -568,7 +512,7 @@ theorem HasParallelTransportChart.zero
   exact IsCovDerivAlongChart.zero g α γ uPrime s hu
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem HasParallelTransportChart.linear_combination
+theorem AlongCurve.HasParallelTransportChart.linear_combination
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime Y₁ Y₂ : ℝ → E}
     {t₀ : ℝ} {v₁ v₂ : E} (a c : ℝ) {s : Set ℝ}
     (h₁ : HasParallelTransportChart (I := I) g α γ uPrime t₀ v₁ Y₁ s)
@@ -583,29 +527,19 @@ theorem HasParallelTransportChart.linear_combination
 
 section MetricCompatibilityAlongCurve
 
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M}
 
-def chartSectionCoord (X : ℝ → E) (i : Fin (Module.finrank ℝ E)) : ℝ → ℝ :=
-  fun t => chartCoord (E := E) i (X t)
-
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartSectionCoord_def (X : ℝ → E) (i : Fin (Module.finrank ℝ E)) (t : ℝ) :
-    chartSectionCoord (E := E) X i t = chartCoord (E := E) i (X t) := rfl
-
-def chartGramAlongCurve (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
-    (V W : ℝ → E) (t : ℝ) : ℝ :=
-  ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-    chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
-      chartCoord (E := E) i (V t) * chartCoord (E := E) j (W t)
+    AlongCurve.chartSectionCoord (E := E) X i t = chartCoord (E := E) i (X t) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartGramAlongCurve_def
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) (V W : ℝ → E) (t : ℝ) :
-    chartGramAlongCurve (I := I) g α γ V W t =
+    AlongCurve.chartGramAlongCurve (I := I) g α γ V W t =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
           chartCoord (E := E) i (V t) * chartCoord (E := E) j (W t) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -614,11 +548,11 @@ lemma symmL_eq_sum_chartBasisVecFiber
     (v : E) :
     (trivializationAt E (TangentSpace I) α).symmL ℝ x v =
       ∑ i : Fin (Module.finrank ℝ E),
-        chartCoord (E := E) i v • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x := by
+        chartCoord (E := E) i v • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x := by
   classical
   have hv : v = ∑ i : Fin (Module.finrank ℝ E),
-      chartCoord (E := E) i v • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
-    conv_lhs => rw [← (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr v]
+      chartCoord (E := E) i v • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i := by
+    conv_lhs => rw [← (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr v]
     rfl
   conv_lhs => rw [hv]
   rw [map_sum]
@@ -634,13 +568,13 @@ theorem inner_eq_chartGramOnE_bilinear_on_baseSet
         ((trivializationAt E (TangentSpace I) α).symmL ℝ x V)
         ((trivializationAt E (TangentSpace I) α).symmL ℝ x W) =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x i j *
           chartCoord (E := E) i V * chartCoord (E := E) j W := by
   classical
   rw [symmL_eq_sum_chartBasisVecFiber (I := I) α V,
       symmL_eq_sum_chartBasisVecFiber (I := I) α W]
   set vfib : Fin (Module.finrank ℝ E) → TangentSpace I x :=
-    fun i => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x with hvfib
+    fun i => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x with hvfib
   have hL :
       g.inner x (∑ i, chartCoord (E := E) i V • vfib i)
         = ∑ i, chartCoord (E := E) i V • g.inner x (vfib i) := by
@@ -652,17 +586,17 @@ theorem inner_eq_chartGramOnE_bilinear_on_baseSet
   rw [smul_apply, smul_eq_mul]
   rw [map_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [map_smul, smul_eq_mul, hvfib, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [map_smul, smul_eq_mul, hvfib, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartSectionCoord_hasDerivAt
     {X : ℝ → E} {Xprime : ℝ → E} {t : ℝ} (i : Fin (Module.finrank ℝ E))
     (hX : HasDerivAt X (Xprime t) t) :
-    HasDerivAt (chartSectionCoord (E := E) X i)
+    HasDerivAt (AlongCurve.chartSectionCoord (E := E) X i)
       (chartCoord (E := E) i (Xprime t)) t := by
   set L : E →L[ℝ] ℝ :=
-    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i) with hL_def
+    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i) with hL_def
   have hLapply : ∀ v : E, L v = chartCoord (E := E) i v := by
     intro v
     rw [hL_def]
@@ -670,7 +604,7 @@ lemma chartSectionCoord_hasDerivAt
     rfl
   have hcomp : HasDerivAt (fun s : ℝ => L (X s)) (L (Xprime t)) t :=
     L.hasFDerivAt.comp_hasDerivAt t hX
-  have hfun : (fun s : ℝ => L (X s)) = chartSectionCoord (E := E) X i := by
+  have hfun : (fun s : ℝ => L (X s)) = AlongCurve.chartSectionCoord (E := E) X i := by
     funext s; rw [hLapply, chartSectionCoord_def]
   rw [hfun, hLapply] at hcomp
   exact hcomp
@@ -679,14 +613,14 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma fderiv_chartGramOnE_eq_sum_partialDeriv
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) (y v : E) :
-    fderiv ℝ (chartGramOnE (I := I) g α i j) y v =
+    fderiv ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) y v =
       ∑ k : Fin (Module.finrank ℝ E),
         chartCoord (E := E) k v *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) y := by
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) y := by
   classical
   have hv : v = ∑ k : Fin (Module.finrank ℝ E),
-      chartCoord (E := E) k v • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
-    conv_lhs => rw [← (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr v]
+      chartCoord (E := E) k v • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k := by
+    conv_lhs => rw [← (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr v]
     rfl
   conv_lhs => rw [hv]
   rw [map_sum]
@@ -698,26 +632,26 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma chartGramOnE_comp_chartCurve_hasDerivAt
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
     (i j : Fin (Module.finrank ℝ E)) {uPrime : ℝ → E} {t : ℝ}
-    (huPrime : HasDerivAt (chartCurve (I := I) α γ) (uPrime t) t)
-    (hmem : chartCurve (I := I) α γ t ∈ interior (extChartAt I α).target) :
-    HasDerivAt (fun s => chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s))
+    (huPrime : HasDerivAt (AlongCurve.chartCurve (I := I) α γ) (uPrime t) t)
+    (hmem : AlongCurve.chartCurve (I := I) α γ t ∈ interior (extChartAt I α).target) :
+    HasDerivAt (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s))
       (∑ k : Fin (Module.finrank ℝ E),
         chartCoord (E := E) k (uPrime t) *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j)
-            (chartCurve (I := I) α γ t)) t := by
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
+            (AlongCurve.chartCurve (I := I) α γ t)) t := by
   classical
-  have hG_cd : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α i j)
-      (extChartAt I α).target := chartGramOnE_contDiffOn (I := I) g α i j
-  have hG_diff : DifferentiableAt ℝ (chartGramOnE (I := I) g α i j)
-      (chartCurve (I := I) α γ t) := by
-    have hint : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α i j)
+  have hG_cd : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
+      (extChartAt I α).target := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) g α i j
+  have hG_diff : DifferentiableAt ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
+      (AlongCurve.chartCurve (I := I) α γ t) := by
+    have hint : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
         (interior (extChartAt I α).target) := hG_cd.mono interior_subset
     have hnhd : interior (extChartAt I α).target ∈
-        𝓝 (chartCurve (I := I) α γ t) := isOpen_interior.mem_nhds hmem
+        𝓝 (AlongCurve.chartCurve (I := I) α γ t) := isOpen_interior.mem_nhds hmem
     exact (hint.contDiffAt hnhd).differentiableAt (by simp)
   have hchain : HasDerivAt
-      (fun s => chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s))
-      (fderiv ℝ (chartGramOnE (I := I) g α i j) (chartCurve (I := I) α γ t)
+      (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s))
+      (fderiv ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) (AlongCurve.chartCurve (I := I) α γ t)
         (uPrime t)) t :=
     (hG_diff.hasFDerivAt.comp_hasDerivAt t huPrime)
   rw [fderiv_chartGramOnE_eq_sum_partialDeriv (I := I) g α i j] at hchain
@@ -727,34 +661,34 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem chartGramAlongCurve_hasDerivAt
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) (V W : ℝ → E)
     {uPrime Vprime Wprime : ℝ → E} {t : ℝ}
-    (huPrime : HasDerivAt (chartCurve (I := I) α γ) (uPrime t) t)
-    (hmem : chartCurve (I := I) α γ t ∈ interior (extChartAt I α).target)
+    (huPrime : HasDerivAt (AlongCurve.chartCurve (I := I) α γ) (uPrime t) t)
+    (hmem : AlongCurve.chartCurve (I := I) α γ t ∈ interior (extChartAt I α).target)
     (hV : HasDerivAt V (Vprime t) t) (hW : HasDerivAt W (Wprime t) t) :
-    HasDerivAt (fun s => chartGramAlongCurve (I := I) g α γ V W s)
+    HasDerivAt (fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ V W s)
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         ((∑ k : Fin (Module.finrank ℝ E),
               chartCoord (E := E) k (uPrime t) *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j)
-                  (chartCurve (I := I) α γ t)) *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
+                  (AlongCurve.chartCurve (I := I) α γ t)) *
             chartCoord (E := E) i (V t) * chartCoord (E := E) j (W t)
-          + chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
               chartCoord (E := E) i (Vprime t) * chartCoord (E := E) j (W t)
-          + chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
               chartCoord (E := E) i (V t) * chartCoord (E := E) j (Wprime t)))
       t := by
   classical
   have hterm : ∀ i j : Fin (Module.finrank ℝ E),
       HasDerivAt
-        (fun s => chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s) *
+        (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s) *
           chartCoord (E := E) i (V s) * chartCoord (E := E) j (W s))
         ((∑ k : Fin (Module.finrank ℝ E),
               chartCoord (E := E) k (uPrime t) *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j)
-                  (chartCurve (I := I) α γ t)) *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
+                  (AlongCurve.chartCurve (I := I) α γ t)) *
             chartCoord (E := E) i (V t) * chartCoord (E := E) j (W t)
-          + chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
               chartCoord (E := E) i (Vprime t) * chartCoord (E := E) j (W t)
-          + chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
               chartCoord (E := E) i (V t) * chartCoord (E := E) j (Wprime t))
         t := by
     intro i j
@@ -769,42 +703,42 @@ theorem chartGramAlongCurve_hasDerivAt
     have hGVW := hGV.mul hWj
     refine (hGVW.congr_of_eventuallyEq ?_).congr_deriv ?_
     · exact Filter.Eventually.of_forall fun s => by
-        change chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s) *
+        change DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s) *
             chartCoord (E := E) i (V s) * chartCoord (E := E) j (W s) =
-          chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s) *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s) *
             chartCoord (E := E) i (V s) * chartCoord (E := E) j (W s)
         rfl
     · change
         ((∑ k : Fin (Module.finrank ℝ E),
               chartCoord (E := E) k (uPrime t) *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j)
-                  (chartCurve (I := I) α γ t)) *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
+                  (AlongCurve.chartCurve (I := I) α γ t)) *
             chartCoord (E := E) i (V t) +
-          chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
             chartCoord (E := E) i (Vprime t)) * chartCoord (E := E) j (W t) +
-          chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
             chartCoord (E := E) i (V t) * chartCoord (E := E) j (Wprime t) = _
       ring
   have hsum : HasDerivAt
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        (fun s => chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s) *
+        (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s) *
           chartCoord (E := E) i (V s) * chartCoord (E := E) j (W s)))
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         ((∑ k : Fin (Module.finrank ℝ E),
               chartCoord (E := E) k (uPrime t) *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j)
-                  (chartCurve (I := I) α γ t)) *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
+                  (AlongCurve.chartCurve (I := I) α γ t)) *
             chartCoord (E := E) i (V t) * chartCoord (E := E) j (W t)
-          + chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
               chartCoord (E := E) i (Vprime t) * chartCoord (E := E) j (W t)
-          + chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
               chartCoord (E := E) i (V t) * chartCoord (E := E) j (Wprime t)))
       t :=
     HasDerivAt.sum (fun i _ => HasDerivAt.sum (fun j _ => hterm i j))
   have hfun : (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        (fun s => chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s) *
+        (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s) *
           chartCoord (E := E) i (V s) * chartCoord (E := E) j (W s)))
-      = (fun s => chartGramAlongCurve (I := I) g α γ V W s) := by
+      = (fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ V W s) := by
     funext s
     rw [chartGramAlongCurve_def]
     rw [Finset.sum_apply]
@@ -820,29 +754,29 @@ lemma chartCoord_chartChristoffelContraction
     chartCoord (E := E) l
         (chartChristoffelContraction (I := I) g α v w y) =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j l y *
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j l y *
           chartCoord (E := E) i v * chartCoord (E := E) j w := by
   classical
   rw [chartChristoffelContraction_def, chartCoord, map_sum, Finsupp.finsetSum_apply]
   have hbasis : ∀ k : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) l = if k = l then 1 else 0 := by
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) l = if k = l then 1 else 0 := by
     intro k
     classical
-    exact (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr_self_apply k l
+    exact (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr_self_apply k l
   calc
     ∑ k : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          ((∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+          ((∑ i, ∑ j, ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
             chartCoord (E := E) i v * chartCoord (E := E) j w) •
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) l
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)) l
       = ∑ k : Fin (Module.finrank ℝ E),
-          (∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
+          (∑ i, ∑ j, ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k y *
             chartCoord (E := E) i v * chartCoord (E := E) j w) *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k) l) := by
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k) l) := by
         refine Finset.sum_congr rfl (fun k _ => ?_)
         rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
     _ = ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j l y *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α i j l y *
             chartCoord (E := E) i v * chartCoord (E := E) j w := by
         rw [Finset.sum_eq_single l]
         · rw [hbasis l]; simp
@@ -886,41 +820,41 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem chartGramAlongCurve_hasDerivAt_covariant
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) (V W : ℝ → E)
     {uPrime Vprime Wprime : ℝ → E} {t : ℝ}
-    (huPrime : HasDerivAt (chartCurve (I := I) α γ) (uPrime t) t)
-    (hmem : chartCurve (I := I) α γ t ∈ interior (extChartAt I α).target)
+    (huPrime : HasDerivAt (AlongCurve.chartCurve (I := I) α γ) (uPrime t) t)
+    (hmem : AlongCurve.chartCurve (I := I) α γ t ∈ interior (extChartAt I α).target)
     (hV : HasDerivAt V (Vprime t) t) (hW : HasDerivAt W (Wprime t) t) :
-    HasDerivAt (fun s => chartGramAlongCurve (I := I) g α γ V W s)
+    HasDerivAt (fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ V W s)
       ((∑ l : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α l j (chartCurve (I := I) α γ t) *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j (AlongCurve.chartCurve (I := I) α γ t) *
             chartCoord (E := E) l
               (Vprime t + chartChristoffelContraction (I := I) g α
-                (uPrime t) (V t) (chartCurve (I := I) α γ t)) *
+                (uPrime t) (V t) (AlongCurve.chartCurve (I := I) α γ t)) *
             chartCoord (E := E) j (W t))
         + (∑ i : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α i l (chartCurve (I := I) α γ t) *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i l (AlongCurve.chartCurve (I := I) α γ t) *
             chartCoord (E := E) i (V t) *
             chartCoord (E := E) l
               (Wprime t + chartChristoffelContraction (I := I) g α
-                (uPrime t) (W t) (chartCurve (I := I) α γ t))))
+                (uPrime t) (W t) (AlongCurve.chartCurve (I := I) α γ t))))
       t := by
   classical
   have hbase := chartGramAlongCurve_hasDerivAt (I := I) g α γ V W
     huPrime hmem hV hW
-  set u := chartCurve (I := I) α γ t with hu_def
+  set u := AlongCurve.chartCurve (I := I) α γ t with hu_def
   set G : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun i j => chartGramOnE (I := I) g α i j u with hG_def
+    fun i j => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j u with hG_def
   set Γ : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Fin (Module.finrank ℝ E) → ℝ :=
-    fun i j l => chartChristoffel (I := I) g α i j l u with hΓ_def
+    fun i j l => ChartBridge.Christoffel.chartChristoffel (I := I) g α i j l u with hΓ_def
   set Vc : Fin (Module.finrank ℝ E) → ℝ := fun i => chartCoord (E := E) i (V t) with hVc
   set Wc : Fin (Module.finrank ℝ E) → ℝ := fun j => chartCoord (E := E) j (W t) with hWc
   set uc : Fin (Module.finrank ℝ E) → ℝ := fun k => chartCoord (E := E) k (uPrime t) with huc
   set Vpc : Fin (Module.finrank ℝ E) → ℝ := fun i => chartCoord (E := E) i (Vprime t) with hVpc
   set Wpc : Fin (Module.finrank ℝ E) → ℝ := fun j => chartCoord (E := E) j (Wprime t) with hWpc
   have hGsymm : ∀ a b : Fin (Module.finrank ℝ E), G a b = G b a := by
-    intro a b; simp only [hG_def]; exact chartGramOnE_symm (I := I) g α a b u
+    intro a b; simp only [hG_def]; exact DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm (I := I) g α a b u
   have hmc : ∀ i j k : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) u =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) u =
         (∑ l, Γ k i l * G l j) + (∑ l, Γ k j l * G l i) := by
     intro i j k
     exact DifferentialGeometry.Geometry.chartGramOnE_partialDeriv_eq_christoffel_sum_split
@@ -946,7 +880,7 @@ theorem chartGramAlongCurve_hasDerivAt_covariant
             chartCoord (E := E) l
               (Wprime t + chartChristoffelContraction (I := I) g α (uPrime t) (W t) u))
       = (∑ i, ∑ j,
-          ((∑ k, uc k * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) u) *
+          ((∑ k, uc k * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) u) *
               Vc i * Wc j
             + G i j * Vpc i * Wc j
             + G i j * Vc i * Wpc j)) := by
@@ -962,7 +896,7 @@ theorem chartGramAlongCurve_hasDerivAt_covariant
       Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun l _ => by rw [hcovW l]))]
     rw [show
         (∑ i, ∑ j,
-          ((∑ k, uc k * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) u) *
+          ((∑ k, uc k * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) u) *
               Vc i * Wc j + G i j * Vpc i * Wc j + G i j * Vc i * Wpc j))
           = ∑ i, ∑ j,
             ((∑ k, uc k * ((∑ l, Γ k i l * G l j) + (∑ l, Γ k j l * G l i))) *
@@ -1002,26 +936,25 @@ theorem chartGramAlongCurve_hasDerivAt_covariant
         Finset.sum_congr rfl (fun l _ => ?_)))
       rw [hGsymm i l]; ring
     rw [hCV, hCW]
-  rw [show (∑ l, ∑ j, chartGramOnE (I := I) g α l j u *
+  rw [show (∑ l, ∑ j, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j u *
         chartCoord (E := E) l
           (Vprime t + chartChristoffelContraction (I := I) g α (uPrime t) (V t) u) *
         chartCoord (E := E) j (W t))
-      + (∑ i, ∑ l, chartGramOnE (I := I) g α i l u *
+      + (∑ i, ∑ l, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i l u *
           chartCoord (E := E) i (V t) *
           chartCoord (E := E) l
             (Wprime t + chartChristoffelContraction (I := I) g α (uPrime t) (W t) u))
       = (∑ i, ∑ j,
           ((∑ k, chartCoord (E := E) k (uPrime t) *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) u) *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) u) *
               chartCoord (E := E) i (V t) * chartCoord (E := E) j (W t)
-            + chartGramOnE (I := I) g α i j u *
+            + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j u *
                 chartCoord (E := E) i (Vprime t) * chartCoord (E := E) j (W t)
-            + chartGramOnE (I := I) g α i j u *
+            + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j u *
                 chartCoord (E := E) i (V t) * chartCoord (E := E) j (Wprime t))) from hval]
   exact hbase
 
 end MetricCompatibilityAlongCurve
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1032,10 +965,10 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma chartSectionCoord_hasDerivWithinAt
     {X : ℝ → E} {Xprime : ℝ → E} {t : ℝ} (i : Fin (Module.finrank ℝ E))
     {J : Set ℝ} (hX : HasDerivWithinAt X (Xprime t) J t) :
-    HasDerivWithinAt (chartSectionCoord (E := E) X i)
+    HasDerivWithinAt (AlongCurve.chartSectionCoord (E := E) X i)
       (chartCoord (E := E) i (Xprime t)) J t := by
   set L : E →L[ℝ] ℝ :=
-    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i) with hL_def
+    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i) with hL_def
   have hLapply : ∀ v : E, L v = chartCoord (E := E) i v := by
     intro v
     rw [hL_def]
@@ -1043,7 +976,7 @@ lemma chartSectionCoord_hasDerivWithinAt
     rfl
   have hcomp : HasDerivWithinAt (fun s : ℝ => L (X s)) (L (Xprime t)) J t :=
     L.hasFDerivAt.comp_hasDerivWithinAt t hX
-  have hfun : (fun s : ℝ => L (X s)) = chartSectionCoord (E := E) X i := by
+  have hfun : (fun s : ℝ => L (X s)) = AlongCurve.chartSectionCoord (E := E) X i := by
     funext s; rw [hLapply, chartSectionCoord_def]
   rw [hfun, hLapply] at hcomp
   exact hcomp
@@ -1052,26 +985,26 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma chartGramOnE_comp_chartCurve_hasDerivWithinAt
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
     (i j : Fin (Module.finrank ℝ E)) {uPrime : ℝ → E} {t : ℝ} {J : Set ℝ}
-    (huPrime : HasDerivWithinAt (chartCurve (I := I) α γ) (uPrime t) J t)
-    (hmem : chartCurve (I := I) α γ t ∈ interior (extChartAt I α).target) :
-    HasDerivWithinAt (fun s => chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s))
+    (huPrime : HasDerivWithinAt (AlongCurve.chartCurve (I := I) α γ) (uPrime t) J t)
+    (hmem : AlongCurve.chartCurve (I := I) α γ t ∈ interior (extChartAt I α).target) :
+    HasDerivWithinAt (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s))
       (∑ k : Fin (Module.finrank ℝ E),
         chartCoord (E := E) k (uPrime t) *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j)
-            (chartCurve (I := I) α γ t)) J t := by
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
+            (AlongCurve.chartCurve (I := I) α γ t)) J t := by
   classical
-  have hG_cd : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α i j)
-      (extChartAt I α).target := chartGramOnE_contDiffOn (I := I) g α i j
-  have hG_diff : DifferentiableAt ℝ (chartGramOnE (I := I) g α i j)
-      (chartCurve (I := I) α γ t) := by
-    have hint : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α i j)
+  have hG_cd : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
+      (extChartAt I α).target := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) g α i j
+  have hG_diff : DifferentiableAt ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
+      (AlongCurve.chartCurve (I := I) α γ t) := by
+    have hint : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
         (interior (extChartAt I α).target) := hG_cd.mono interior_subset
     have hnhd : interior (extChartAt I α).target ∈
-        𝓝 (chartCurve (I := I) α γ t) := isOpen_interior.mem_nhds hmem
+        𝓝 (AlongCurve.chartCurve (I := I) α γ t) := isOpen_interior.mem_nhds hmem
     exact (hint.contDiffAt hnhd).differentiableAt (by simp)
   have hchain : HasDerivWithinAt
-      (fun s => chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s))
-      (fderiv ℝ (chartGramOnE (I := I) g α i j) (chartCurve (I := I) α γ t)
+      (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s))
+      (fderiv ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) (AlongCurve.chartCurve (I := I) α γ t)
         (uPrime t)) J t :=
     (hG_diff.hasFDerivAt.comp_hasDerivWithinAt t huPrime)
   rw [fderiv_chartGramOnE_eq_sum_partialDeriv (I := I) g α i j] at hchain
@@ -1081,34 +1014,34 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem chartGramAlongCurve_hasDerivWithinAt
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) (V W : ℝ → E)
     {uPrime Vprime Wprime : ℝ → E} {t : ℝ} {J : Set ℝ}
-    (huPrime : HasDerivWithinAt (chartCurve (I := I) α γ) (uPrime t) J t)
-    (hmem : chartCurve (I := I) α γ t ∈ interior (extChartAt I α).target)
+    (huPrime : HasDerivWithinAt (AlongCurve.chartCurve (I := I) α γ) (uPrime t) J t)
+    (hmem : AlongCurve.chartCurve (I := I) α γ t ∈ interior (extChartAt I α).target)
     (hV : HasDerivWithinAt V (Vprime t) J t) (hW : HasDerivWithinAt W (Wprime t) J t) :
-    HasDerivWithinAt (fun s => chartGramAlongCurve (I := I) g α γ V W s)
+    HasDerivWithinAt (fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ V W s)
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         ((∑ k : Fin (Module.finrank ℝ E),
               chartCoord (E := E) k (uPrime t) *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j)
-                  (chartCurve (I := I) α γ t)) *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
+                  (AlongCurve.chartCurve (I := I) α γ t)) *
             chartCoord (E := E) i (V t) * chartCoord (E := E) j (W t)
-          + chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
               chartCoord (E := E) i (Vprime t) * chartCoord (E := E) j (W t)
-          + chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
               chartCoord (E := E) i (V t) * chartCoord (E := E) j (Wprime t)))
       J t := by
   classical
   have hterm : ∀ i j : Fin (Module.finrank ℝ E),
       HasDerivWithinAt
-        (fun s => chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s) *
+        (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s) *
           chartCoord (E := E) i (V s) * chartCoord (E := E) j (W s))
         ((∑ k : Fin (Module.finrank ℝ E),
               chartCoord (E := E) k (uPrime t) *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j)
-                  (chartCurve (I := I) α γ t)) *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
+                  (AlongCurve.chartCurve (I := I) α γ t)) *
             chartCoord (E := E) i (V t) * chartCoord (E := E) j (W t)
-          + chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
               chartCoord (E := E) i (Vprime t) * chartCoord (E := E) j (W t)
-          + chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
               chartCoord (E := E) i (V t) * chartCoord (E := E) j (Wprime t))
         J t := by
     intro i j
@@ -1122,33 +1055,33 @@ theorem chartGramAlongCurve_hasDerivWithinAt
     have hGV := hG.mul hVi
     have hGVW := hGV.mul hWj
     refine (hGVW.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => by
-      change chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s) *
+      change DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s) *
           chartCoord (E := E) i (V s) * chartCoord (E := E) j (W s) =
-        chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s) *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s) *
           chartCoord (E := E) i (V s) * chartCoord (E := E) j (W s)
       rfl) rfl).congr_deriv ?_
     simp only [Pi.mul_apply]
     ring
   have hsum : HasDerivWithinAt
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        (fun s => chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s) *
+        (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s) *
           chartCoord (E := E) i (V s) * chartCoord (E := E) j (W s)))
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         ((∑ k : Fin (Module.finrank ℝ E),
               chartCoord (E := E) k (uPrime t) *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j)
-                  (chartCurve (I := I) α γ t)) *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j)
+                  (AlongCurve.chartCurve (I := I) α γ t)) *
             chartCoord (E := E) i (V t) * chartCoord (E := E) j (W t)
-          + chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
               chartCoord (E := E) i (Vprime t) * chartCoord (E := E) j (W t)
-          + chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
+          + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ t) *
               chartCoord (E := E) i (V t) * chartCoord (E := E) j (Wprime t)))
       J t :=
     HasDerivWithinAt.sum (fun i _ => HasDerivWithinAt.sum (fun j _ => hterm i j))
   have hfun : (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        (fun s => chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ s) *
+        (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j (AlongCurve.chartCurve (I := I) α γ s) *
           chartCoord (E := E) i (V s) * chartCoord (E := E) j (W s)))
-      = (fun s => chartGramAlongCurve (I := I) g α γ V W s) := by
+      = (fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ V W s) := by
     funext s
     rw [chartGramAlongCurve_def]
     rw [Finset.sum_apply]
@@ -1157,47 +1090,45 @@ theorem chartGramAlongCurve_hasDerivWithinAt
   rw [hfun] at hsum
   exact hsum
 
-
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartGramAlongCurve_hasDerivWithinAt_covariant
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) (V W : ℝ → E)
     {uPrime Vprime Wprime : ℝ → E} {t : ℝ} {J : Set ℝ}
-    (huPrime : HasDerivWithinAt (chartCurve (I := I) α γ) (uPrime t) J t)
-    (hmem : chartCurve (I := I) α γ t ∈ interior (extChartAt I α).target)
+    (huPrime : HasDerivWithinAt (AlongCurve.chartCurve (I := I) α γ) (uPrime t) J t)
+    (hmem : AlongCurve.chartCurve (I := I) α γ t ∈ interior (extChartAt I α).target)
     (hV : HasDerivWithinAt V (Vprime t) J t) (hW : HasDerivWithinAt W (Wprime t) J t) :
-    HasDerivWithinAt (fun s => chartGramAlongCurve (I := I) g α γ V W s)
+    HasDerivWithinAt (fun s => AlongCurve.chartGramAlongCurve (I := I) g α γ V W s)
       ((∑ l : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α l j (chartCurve (I := I) α γ t) *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j (AlongCurve.chartCurve (I := I) α γ t) *
             chartCoord (E := E) l
               (Vprime t + chartChristoffelContraction (I := I) g α
-                (uPrime t) (V t) (chartCurve (I := I) α γ t)) *
+                (uPrime t) (V t) (AlongCurve.chartCurve (I := I) α γ t)) *
             chartCoord (E := E) j (W t))
         + (∑ i : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α i l (chartCurve (I := I) α γ t) *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i l (AlongCurve.chartCurve (I := I) α γ t) *
             chartCoord (E := E) i (V t) *
             chartCoord (E := E) l
               (Wprime t + chartChristoffelContraction (I := I) g α
-                (uPrime t) (W t) (chartCurve (I := I) α γ t))))
+                (uPrime t) (W t) (AlongCurve.chartCurve (I := I) α γ t))))
       J t := by
   classical
   have hbase := chartGramAlongCurve_hasDerivWithinAt (I := I) g α γ V W
     huPrime hmem hV hW
-  set u := chartCurve (I := I) α γ t with hu_def
+  set u := AlongCurve.chartCurve (I := I) α γ t with hu_def
   set G : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun i j => chartGramOnE (I := I) g α i j u with hG_def
+    fun i j => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j u with hG_def
   set Γ : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Fin (Module.finrank ℝ E) → ℝ :=
-    fun i j l => chartChristoffel (I := I) g α i j l u with hΓ_def
+    fun i j l => ChartBridge.Christoffel.chartChristoffel (I := I) g α i j l u with hΓ_def
   set Vc : Fin (Module.finrank ℝ E) → ℝ := fun i => chartCoord (E := E) i (V t) with hVc
   set Wc : Fin (Module.finrank ℝ E) → ℝ := fun j => chartCoord (E := E) j (W t) with hWc
   set uc : Fin (Module.finrank ℝ E) → ℝ := fun k => chartCoord (E := E) k (uPrime t) with huc
   set Vpc : Fin (Module.finrank ℝ E) → ℝ := fun i => chartCoord (E := E) i (Vprime t) with hVpc
   set Wpc : Fin (Module.finrank ℝ E) → ℝ := fun j => chartCoord (E := E) j (Wprime t) with hWpc
   have hGsymm : ∀ a b : Fin (Module.finrank ℝ E), G a b = G b a := by
-    intro a b; simp only [hG_def]; exact chartGramOnE_symm (I := I) g α a b u
+    intro a b; simp only [hG_def]; exact DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm (I := I) g α a b u
   have hmc : ∀ i j k : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) u =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) u =
         (∑ l, Γ k i l * G l j) + (∑ l, Γ k j l * G l i) := by
     intro i j k
     exact DifferentialGeometry.Geometry.chartGramOnE_partialDeriv_eq_christoffel_sum_split
@@ -1223,7 +1154,7 @@ theorem chartGramAlongCurve_hasDerivWithinAt_covariant
             chartCoord (E := E) l
               (Wprime t + chartChristoffelContraction (I := I) g α (uPrime t) (W t) u))
       = (∑ i, ∑ j,
-          ((∑ k, uc k * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) u) *
+          ((∑ k, uc k * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) u) *
               Vc i * Wc j
             + G i j * Vpc i * Wc j
             + G i j * Vc i * Wpc j)) := by
@@ -1239,7 +1170,7 @@ theorem chartGramAlongCurve_hasDerivWithinAt_covariant
       Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun l _ => by rw [hcovW l]))]
     rw [show
         (∑ i, ∑ j,
-          ((∑ k, uc k * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) u) *
+          ((∑ k, uc k * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) u) *
               Vc i * Wc j + G i j * Vpc i * Wc j + G i j * Vc i * Wpc j))
           = ∑ i, ∑ j,
             ((∑ k, uc k * ((∑ l, Γ k i l * G l j) + (∑ l, Γ k j l * G l i))) *
@@ -1279,25 +1210,25 @@ theorem chartGramAlongCurve_hasDerivWithinAt_covariant
         Finset.sum_congr rfl (fun l _ => ?_)))
       rw [hGsymm i l]; ring
     rw [hCV, hCW]
-  rw [show (∑ l, ∑ j, chartGramOnE (I := I) g α l j u *
+  rw [show (∑ l, ∑ j, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j u *
         chartCoord (E := E) l
           (Vprime t + chartChristoffelContraction (I := I) g α (uPrime t) (V t) u) *
         chartCoord (E := E) j (W t))
-      + (∑ i, ∑ l, chartGramOnE (I := I) g α i l u *
+      + (∑ i, ∑ l, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i l u *
           chartCoord (E := E) i (V t) *
           chartCoord (E := E) l
             (Wprime t + chartChristoffelContraction (I := I) g α (uPrime t) (W t) u))
       = (∑ i, ∑ j,
           ((∑ k, chartCoord (E := E) k (uPrime t) *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) u) *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) u) *
               chartCoord (E := E) i (V t) * chartCoord (E := E) j (W t)
-            + chartGramOnE (I := I) g α i j u *
+            + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j u *
                 chartCoord (E := E) i (Vprime t) * chartCoord (E := E) j (W t)
-            + chartGramOnE (I := I) g α i j u *
+            + DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j u *
                 chartCoord (E := E) i (V t) * chartCoord (E := E) j (Wprime t))) from hval]
   exact hbase
 
-end AlongCurve
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Connection.ParallelTransport

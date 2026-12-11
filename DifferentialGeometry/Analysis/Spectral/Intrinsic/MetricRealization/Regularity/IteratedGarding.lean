@@ -1,26 +1,128 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.SmoothRepresentative
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Regularity.Chart
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Counting.Weyl
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Counting.Weyl
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
+
+section
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open scoped BigOperators RealInnerProductSpace InnerProductSpace
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace Spectral
+
+theorem tsum_abs_inner_mul_le_sqrt_mul_norm
+    {ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    (b : HilbertBasis ι ℝ H) {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i)
+    (hsum : Summable (fun i => (w i) ^ 2)) (x : H) :
+    (∑' i, (|(⟪b i, x⟫_ℝ)| * w i)) ≤ Real.sqrt (∑' i, (w i) ^ 2) * ‖x‖ := by
+  have hc_summ : Summable (fun i => (⟪b i, x⟫_ℝ) ^ 2) := by
+    have h := b.summable_inner_mul_inner x x
+    simpa [real_inner_comm, sq, real_inner_self_eq_norm_sq] using h
+  have hparse : ∑' i, (⟪b i, x⟫_ℝ) ^ 2 = ‖x‖ ^ 2 := by
+    have h := b.tsum_inner_mul_inner x x
+    simpa [real_inner_comm, sq, real_inner_self_eq_norm_sq] using h
+  refine Real.tsum_le_of_sum_le (fun i => ?_) (fun s => ?_)
+  · exact mul_nonneg (abs_nonneg _) (hw i)
+  · have hcs : (∑ i ∈ s, (|(⟪b i, x⟫_ℝ)| * w i)) ^ 2 ≤
+        (∑ i ∈ s, |(⟪b i, x⟫_ℝ)| ^ 2) * ∑ i ∈ s, (w i) ^ 2 :=
+      Finset.sum_mul_sq_le_sq_mul_sq s (fun i => |(⟪b i, x⟫_ℝ)|) w
+    have hcs' : (∑ i ∈ s, (|(⟪b i, x⟫_ℝ)| * w i)) ^ 2 ≤
+        (∑' i, (⟪b i, x⟫_ℝ) ^ 2) * ∑' i, (w i) ^ 2 := by
+      refine hcs.trans ?_
+      have h1 : ∑ i ∈ s, |(⟪b i, x⟫_ℝ)| ^ 2 ≤ ∑' i, (⟪b i, x⟫_ℝ) ^ 2 := by
+        have hle := hc_summ.sum_le_tsum s (fun i _ => sq_nonneg (⟪b i, x⟫_ℝ))
+        simpa only [sq_abs] using hle
+      have h2 : ∑ i ∈ s, (w i) ^ 2 ≤ ∑' i, (w i) ^ 2 :=
+        hsum.sum_le_tsum s (fun i _ => sq_nonneg (w i))
+      exact mul_le_mul h1 h2 (Finset.sum_nonneg (fun i _ => sq_nonneg (w i)))
+        (tsum_nonneg (fun i => sq_nonneg (⟪b i, x⟫_ℝ)))
+    have hnn : 0 ≤ ∑ i ∈ s, (|(⟪b i, x⟫_ℝ)| * w i) :=
+      Finset.sum_nonneg (fun i _ => mul_nonneg (abs_nonneg _) (hw i))
+    have hsqrt : ∑ i ∈ s, (|(⟪b i, x⟫_ℝ)| * w i) ≤
+        Real.sqrt ((∑' i, (⟪b i, x⟫_ℝ) ^ 2) * ∑' i, (w i) ^ 2) := by
+      calc
+        ∑ i ∈ s, (|(⟪b i, x⟫_ℝ)| * w i) =
+            Real.sqrt ((∑ i ∈ s, (|(⟪b i, x⟫_ℝ)| * w i)) ^ 2) :=
+          (Real.sqrt_sq hnn).symm
+        _ ≤ Real.sqrt ((∑' i, (⟪b i, x⟫_ℝ) ^ 2) * ∑' i, (w i) ^ 2) :=
+          Real.sqrt_le_sqrt hcs'
+    calc
+      ∑ i ∈ s, (|(⟪b i, x⟫_ℝ)| * w i)
+          ≤ Real.sqrt ((∑' i, (⟪b i, x⟫_ℝ) ^ 2) * ∑' i, (w i) ^ 2) := hsqrt
+      _ = Real.sqrt (∑' i, (w i) ^ 2) * ‖x‖ := by
+        rw [Real.sqrt_mul (tsum_nonneg (fun i => sq_nonneg (⟪b i, x⟫_ℝ))),
+          hparse, Real.sqrt_sq (norm_nonneg x)]
+        ring
+
+end Spectral
+end Analysis
+end DifferentialGeometry
+
+end
+end
+
+
+noncomputable section
+
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
-namespace MetricRealization
+namespace Intrinsic.MetricRealization.Regularity
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,11 +138,11 @@ private local instance : BorelSpace M := ⟨rfl⟩
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma resolvent_pow_eq_weight
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (k : ℕ)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     (i.fst.val)⁻¹ ^ (2 * k + 1) =
-      tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ) := by
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ) := by
   rw [resolvent_eigenvalue_inv_eq_one_add_lambda (I := I) (M := M) g r s i]
-  unfold tensorSobolevWeight
+  unfold Tensor.SobolevScale.tensorSobolevWeight
   rw [Real.rpow_natCast]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -48,112 +150,135 @@ private lemma garding_l1_sum_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (k : ℕ)
     {p : ℝ}
     (h_tail_summable :
-      Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
-        tensorSobolevWeight (I := I) (M := M) i (-p)))
+      Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s =>
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-p)))
     {σ : ℝ} (hσ_def : σ = 2 * (2 * k + 1 : ℕ) + p)
-    (T : TensorHs (I := I) (M := M) g r s σ)
+    (T : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ)
     (hT_fs : (Function.support T.coeff).Finite) :
     (∑ i ∈ hT_fs.toFinset,
         |T.coeff i| * (i.fst.val)⁻¹ ^ (2 * k + 1)) ≤
-      Real.sqrt (∑' i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
-        tensorSobolevWeight (I := I) (M := M) i (-p)) * ‖T‖ := by
+      Real.sqrt (∑' i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-p)) * ‖T‖ := by
   classical
-  set S := hT_fs.toFinset with hS_def
-  set f : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * |T.coeff i|
-    with hf_def
-  set d : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-p))
-    with hd_def
-  have hsummand : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
-      |T.coeff i| * (i.fst.val)⁻¹ ^ (2 * k + 1) = f i * d i := by
+  let b := Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (I := I) (M := M) (g := g) (r := r) (s := s) σ
+  let w : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
+    fun i => (i.fst.val)⁻¹ ^ (2 * k + 1) /
+      Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ)
+  have hw_nonneg : ∀ i, 0 ≤ w i := by
     intro i
-    rw [resolvent_pow_eq_weight (I := I) (M := M) g r s k i, hf_def, hd_def]
-    have hweight_eq :
-        tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ) =
-          Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-            Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-p)) := by
-      rw [← Real.sqrt_mul (tensorSobolevWeight_nonneg (I := I) (M := M) i σ),
-        ← TensorHs.tensorSobolevWeight_add (I := I) (M := M) i σ (-p)]
-      have hexp : σ + (-p) = ((2 * k + 1 : ℕ) : ℝ) + ((2 * k + 1 : ℕ) : ℝ) := by
-        rw [hσ_def]; push_cast; ring
-      rw [hexp, TensorHs.tensorSobolevWeight_add (I := I) (M := M) i
-        ((2 * k + 1 : ℕ) : ℝ) ((2 * k + 1 : ℕ) : ℝ),
-        Real.sqrt_mul_self (tensorSobolevWeight_nonneg (I := I) (M := M) i _)]
-    rw [hweight_eq]; ring
-  rw [Finset.sum_congr rfl (fun i _ => hsummand i)]
-  have hCS : (∑ i ∈ S, f i * d i) ^ 2 ≤
-      (∑ i ∈ S, (f i) ^ 2) * ∑ i ∈ S, (d i) ^ 2 :=
-    Finset.sum_mul_sq_le_sq_mul_sq S f d
-  have hfsq : ∑ i ∈ S, (f i) ^ 2 ≤ ‖T‖ ^ 2 := by
-    have heq : ∑ i ∈ S, (f i) ^ 2 =
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 := by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [hf_def, mul_pow,
-        Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i σ), sq_abs]
-    rw [heq, TensorHs.norm_sq_eq_tsum]
-    refine Summable.sum_le_tsum S (fun i _ => ?_) T.weighted_summable
-    exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i σ) (sq_nonneg _)
-  have hdsq : ∑ i ∈ S, (d i) ^ 2 ≤
-      ∑' i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
-        tensorSobolevWeight (I := I) (M := M) i (-p) := by
-    have heq : ∑ i ∈ S, (d i) ^ 2 =
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (-p) := by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [hd_def, Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i (-p))]
-    rw [heq]
-    refine Summable.sum_le_tsum S (fun i _ => ?_) h_tail_summable
-    exact tensorSobolevWeight_nonneg (I := I) (M := M) i (-p)
-  set Stail : ℝ :=
-    ∑' i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
-      tensorSobolevWeight (I := I) (M := M) i (-p) with hStail_def
-  have hStail_nonneg : 0 ≤ Stail := by
-    rw [hStail_def]
-    exact tsum_nonneg (fun i => tensorSobolevWeight_nonneg (I := I) (M := M) i (-p))
-  have hsum_nonneg : 0 ≤ ∑ i ∈ S, f i * d i := by
-    refine Finset.sum_nonneg (fun i _ => ?_)
-    rw [hf_def, hd_def]
-    have h1 : 0 ≤ Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) :=
-      Real.sqrt_nonneg _
-    have h2 : 0 ≤ Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-p)) :=
-      Real.sqrt_nonneg _
-    positivity
-  have hfsq_nn : 0 ≤ ∑ i ∈ S, (f i) ^ 2 :=
-    Finset.sum_nonneg (fun i _ => sq_nonneg _)
-  have hbound_sq : (∑ i ∈ S, f i * d i) ^ 2 ≤ ‖T‖ ^ 2 * Stail := by
-    calc (∑ i ∈ S, f i * d i) ^ 2
-        ≤ (∑ i ∈ S, (f i) ^ 2) * ∑ i ∈ S, (d i) ^ 2 := hCS
-      _ ≤ ‖T‖ ^ 2 * Stail := by
-          apply mul_le_mul hfsq hdsq (Finset.sum_nonneg (fun i _ => sq_nonneg _))
-          exact sq_nonneg _
-  have hrhs_eq : Real.sqrt (‖T‖ ^ 2 * Stail) = ‖T‖ * Real.sqrt Stail := by
-    rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (norm_nonneg T)]
-  calc ∑ i ∈ S, f i * d i
-      = Real.sqrt ((∑ i ∈ S, f i * d i) ^ 2) := (Real.sqrt_sq hsum_nonneg).symm
-    _ ≤ Real.sqrt (‖T‖ ^ 2 * Stail) := Real.sqrt_le_sqrt hbound_sq
-    _ = ‖T‖ * Real.sqrt Stail := hrhs_eq
-    _ = Real.sqrt Stail * ‖T‖ := by ring
+    exact div_nonneg (by
+      rw [resolvent_pow_eq_weight (I := I) (M := M) g r s k i]
+      exact Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i _) (Real.sqrt_nonneg _)
+  have hw_sq : ∀ i, w i ^ 2 = Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-p) := by
+    intro i
+    have hsqrt_pos : 0 < Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) :=
+      Real.sqrt_pos.mpr (Tensor.SobolevScale.tensorSobolevWeight_pos (I := I) (M := M) i σ)
+    have hsqrt_sq : Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) ^ 2 =
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ :=
+      Real.sq_sqrt (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i σ)
+    have hr : (i.fst.val)⁻¹ ^ (2 * k + 1) =
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i ((2 * k + 1 : ℕ) : ℝ) :=
+      resolvent_pow_eq_weight (I := I) (M := M) g r s k i
+    have hr_sq : ((i.fst.val)⁻¹ ^ (2 * k + 1)) ^ 2 =
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i
+          (2 * ((2 * k + 1 : ℕ) : ℝ)) := by
+      rw [hr, sq]
+      rw [show (2 * ((2 * k + 1 : ℕ) : ℝ)) =
+          ((2 * k + 1 : ℕ) : ℝ) + ((2 * k + 1 : ℕ) : ℝ) by ring]
+      exact (Tensor.SobolevScale.TensorHs.tensorSobolevWeight_add (I := I) (M := M) i
+        ((2 * k + 1 : ℕ) : ℝ) ((2 * k + 1 : ℕ) : ℝ)).symm
+    have hdiv : Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i
+          (2 * ((2 * k + 1 : ℕ) : ℝ)) /
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ =
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-p) := by
+      have hne : Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ ≠ 0 :=
+        ne_of_gt (Tensor.SobolevScale.tensorSobolevWeight_pos (I := I) (M := M) i σ)
+      rw [div_eq_iff hne]
+      rw [← Tensor.SobolevScale.TensorHs.tensorSobolevWeight_add (I := I) (M := M) i (-p) σ]
+      congr 1
+      rw [hσ_def]
+      ring
+    dsimp only [w]
+    rw [div_pow, hsqrt_sq, hr_sq, hdiv]
+  have hsum_w : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s =>
+      w i ^ 2) := by
+    have hcongr : (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s =>
+        w i ^ 2) =
+        (fun i => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-p)) := funext hw_sq
+    rwa [hcongr]
+  have hmain := tsum_abs_inner_mul_le_sqrt_mul_norm (b := b) hw_nonneg hsum_w T
+  have hprod_eq : ∀ i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
+      |⟪b i, T⟫_ℝ| * w i =
+        |T.coeff i| * (i.fst.val)⁻¹ ^ (2 * k + 1) := by
+    intro i
+    have hsqrt_pos : 0 < Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) :=
+      Real.sqrt_pos.mpr (Tensor.SobolevScale.tensorSobolevWeight_pos (I := I) (M := M) i σ)
+    have hinner : ⟪b i, T⟫_ℝ =
+        Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) * T.coeff i := by
+      rw [← HilbertBasis.repr_apply_apply b T i]
+      simpa only [b] using Tensor.SobolevScale.Embedding.tensorHsHilbertBasis_repr_apply_apply
+        (I := I) (M := M) (g := g) (r := r) (s := s) σ T i
+    rw [hinner, abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
+    dsimp only [w]
+    rw [← mul_div_assoc, mul_assoc, mul_div_cancel_left₀ _ (ne_of_gt hsqrt_pos)]
+  have hprod_summ : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s =>
+      |⟪b i, T⟫_ℝ| * w i) := by
+    have hc_summ : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s =>
+        (⟪b i, T⟫_ℝ) ^ 2) := by
+      have h := b.summable_inner_mul_inner T T
+      simpa [real_inner_comm, sq, real_inner_self_eq_norm_sq] using h
+    have hdom : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s =>
+        (1 / 2) * (⟪b i, T⟫_ℝ) ^ 2 + (1 / 2) * w i ^ 2) :=
+      (hc_summ.mul_left (1 / 2)).add (hsum_w.mul_left (1 / 2))
+    refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hdom
+    · exact mul_nonneg (abs_nonneg _) (hw_nonneg i)
+    · have h := two_mul_le_add_sq |⟪b i, T⟫_ℝ| (w i)
+      have hx2 : |⟪b i, T⟫_ℝ| ^ 2 = (⟪b i, T⟫_ℝ) ^ 2 := sq_abs _
+      have h' : 2 * (|⟪b i, T⟫_ℝ| * w i) ≤
+          (⟪b i, T⟫_ℝ) ^ 2 + (w i) ^ 2 := by
+        calc
+          2 * (|⟪b i, T⟫_ℝ| * w i) = 2 * |⟪b i, T⟫_ℝ| * w i := by ring
+          _ ≤ |⟪b i, T⟫_ℝ| ^ 2 + (w i) ^ 2 := h
+          _ = (⟪b i, T⟫_ℝ) ^ 2 + (w i) ^ 2 := by rw [hx2]
+      have h'' : |⟪b i, T⟫_ℝ| * w i ≤
+          (1 / 2) * (⟪b i, T⟫_ℝ) ^ 2 + (1 / 2) * (w i) ^ 2 := by
+        linarith [h']
+      exact h''
+  calc
+    (∑ i ∈ hT_fs.toFinset,
+        |T.coeff i| * (i.fst.val)⁻¹ ^ (2 * k + 1))
+        = ∑ i ∈ hT_fs.toFinset, |⟪b i, T⟫_ℝ| * w i := by
+          refine Finset.sum_congr rfl (fun i _ => ?_)
+          rw [hprod_eq i]
+    _ ≤ ∑' i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
+          |⟪b i, T⟫_ℝ| * w i :=
+        hprod_summ.sum_le_tsum _ (fun i _ => mul_nonneg (abs_nonneg _) (hw_nonneg i))
+    _ ≤ Real.sqrt (∑' i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
+          w i ^ 2) * ‖T‖ := hmain
+    _ = Real.sqrt (∑' i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-p)) * ‖T‖ := by
+        rw [tsum_congr hw_sq]
 
 theorem iteratedGardingExtensionBound_of_eigenvalueTailSummable
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (h_tail : EigenvalueTailSummable (I := I) (M := M) g r s) :
-    IteratedGardingExtensionBound (I := I) (M := M) g r s := by
+    (h_tail : Reconstruction.EigenvalueTailSummable (I := I) (M := M) g r s) :
+    Reconstruction.IteratedGardingExtensionBound (I := I) (M := M) g r s := by
   classical
   obtain ⟨p, hp_pos, h_tail_p⟩ := h_tail
   have h_tail_summable :
-      Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
-        tensorSobolevWeight (I := I) (M := M) i (-p)) := by
+      Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s =>
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-p)) := by
     have h_eq :
-        (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
-          (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-p)) =
-        (fun i => tensorSobolevWeight (I := I) (M := M) i (-p)) := by
+        (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s =>
+          (1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-p)) =
+        (fun i => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-p)) := by
       funext i; rfl
     rwa [h_eq] at h_tail_p
   set Stail : ℝ :=
-    ∑' i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
-      tensorSobolevWeight (I := I) (M := M) i (-p) with hStail_def
+    ∑' i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-p) with hStail_def
   have hStail_nonneg : 0 ≤ Stail :=
-    tsum_nonneg (fun i => tensorSobolevWeight_nonneg (I := I) (M := M) i (-p))
+    tsum_nonneg (fun i => Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (-p))
   intro k
   obtain ⟨C₀, hC₀_nn, hC₀_bound⟩ :=
     tensorHsSmoothRepr_wtwokTwoNorm_le_uniform
@@ -170,7 +295,7 @@ theorem iteratedGardingExtensionBound_of_eigenvalueTailSummable
     refine Finset.sum_nonneg (fun i _ => ?_)
     have h_pow_nn : 0 ≤ (i.fst.val)⁻¹ ^ (2 * k + 1) := by
       rw [resolvent_pow_eq_weight (I := I) (M := M) g r s k i]
-      exact tensorSobolevWeight_nonneg (I := I) (M := M) i _
+      exact Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i _
     exact mul_nonneg (abs_nonneg _) h_pow_nn
   have hrhs_ne_top :
       ENNReal.ofReal C₀ *
@@ -197,12 +322,12 @@ theorem iteratedGardingExtensionBound_of_eigenvalueTailSummable
 
 theorem iteratedGardingExtensionBound_of_countingBound
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (h : EigenvalueCountingBound (I := I) (M := M) g r s) :
-    IteratedGardingExtensionBound (I := I) (M := M) g r s :=
+    (h : Counting.EigenvalueCountingBound (I := I) (M := M) g r s) :
+    Reconstruction.IteratedGardingExtensionBound (I := I) (M := M) g r s :=
   iteratedGardingExtensionBound_of_eigenvalueTailSummable (I := I) (M := M) g r s
-    (eigenvalueTailSummable_of_countingBound (I := I) (M := M) g r s h)
+    (Counting.eigenvalueTailSummable_of_countingBound (I := I) (M := M) g r s h)
 
-end MetricRealization
+end Intrinsic.MetricRealization.Regularity
 end Spectral
 end Analysis
 end DifferentialGeometry

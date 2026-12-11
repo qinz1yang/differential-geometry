@@ -2,19 +2,25 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.MeasurableDescent
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.NormalizedDerivative
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Quasiconformal.NormalizedDerivative
+public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.MeasurableDescent
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartConformality
+
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
 namespace DifferentialGeometry.MovingFrameTensor
 
-open HyperbolicBoundary Horospherical EuclideanBoundary GeodesicFlow
-open BoundaryChartAction BoundaryChartConformal NormalizedDerivative
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary GeodesicFlow
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartConformality NormalizedDerivative
 
 variable {m : ℕ}
 
@@ -133,7 +139,7 @@ theorem fderiv_chartAction_mul (g h : IsometryGroup m) {x : Horizontal m}
 theorem mem_chartDomain_mul (g h : IsometryGroup m) {x : Horizontal m}
     (hx : x ∈ chartDomain h) (hy : chartAction h x ∈ chartDomain g) :
     x ∈ chartDomain (g * h) := by
-  change (g * h) • embed x ≠ MobiusBoundary.ptInfty
+  change (g * h) • embed x ≠ MobiusTransformations.ptInfty
   rw [mul_smul, ← embed_chartAction h hx]
   exact hy
 
@@ -141,13 +147,15 @@ variable [Nonempty (Fin m)]
 
 theorem ae_finiteFrames :
     ∀ᵐ g ∂(volume : Measure (IsometryGroup m)), g ∈ finiteFrames := by
-  have h := BoundaryMeasure.haar_orbit_infty_null (embed (0 : Horizontal m))
+  have h := DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Measure.haar_orbit_infty_null (embed (0 : Horizontal m))
   simpa only [ae_iff, finiteFrames, chartDomain, mem_ofPred_eq, not_not] using h
 
 theorem quasiMeasurePreserving_framePoint :
-    Measure.QuasiMeasurePreserving (fun g : IsometryGroup m => chartAction g 0) volume volume :=
-  measurePreserving_coords.quasiMeasurePreserving.comp
-    (BoundaryMeasure.quasiMeasurePreserving_orbit _)
+    Measurable (fun g : IsometryGroup m => chartAction g 0) ∧
+      MeasureTheory.QuasiMeasurePreserving (fun g : IsometryGroup m => chartAction g 0) volume volume :=
+  ⟨measurePreserving_coords.measurable.comp (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Measure.quasiMeasurePreserving_orbit _).1,
+    measurePreserving_coords.quasiMeasurePreserving.comp
+      (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Measure.quasiMeasurePreserving_orbit _).2⟩
 
 theorem ae_frameTensor_left (g h : IsometryGroup m)
     (ψ : BoundaryH (m + 1) → BoundaryH (m + 1)) (F : Horizontal m → Horizontal m)
@@ -155,7 +163,7 @@ theorem ae_frameTensor_left (g h : IsometryGroup m)
     (heq : ∀ v, ψ (g • v) = h • ψ v)
     (hdiff : ∀ᵐ x ∂(volume : Measure (Horizontal m)), DifferentiableAt ℝ F x) :
     (fun k : IsometryGroup m => frameTensor F (g * k)) =ᵐ[volume] frameTensor F := by
-  filter_upwards [ae_finiteFrames, quasiMeasurePreserving_framePoint.ae
+  filter_upwards [ae_finiteFrames, quasiMeasurePreserving_framePoint.2.ae
     (ae_fderiv_conjugacy g h ψ F hF heq hdiff)] with k hk hchain
   have hgk : g * k ∈ finiteFrames := mem_chartDomain_mul g k hk hchain.1
   rw [frameTensor_eq F hgk, frameTensor_eq F hk,
@@ -170,7 +178,7 @@ theorem frameTensor_right_linear (F : Horizontal m → Horizontal m)
     frameTensor F (g * r) =
       normalizedTensor (((fderiv ℝ F (chartAction g 0)).comp (frameDifferential g)).comp L) := by
   have hd : ∀ x, x ∈ chartDomain r := fun x => by
-    change r • embed x ≠ MobiusBoundary.ptInfty
+    change r • embed x ≠ MobiusTransformations.ptInfty
     rw [hr]
     exact embed_ne_infty _
   have he : chartAction r = L := funext fun x => by
@@ -179,8 +187,8 @@ theorem frameTensor_right_linear (F : Horizontal m → Horizontal m)
   have hz : chartAction r 0 = 0 := by rw [he, map_zero]
   have hf : fderiv ℝ (chartAction r) 0 = L := by rw [he]; exact L.fderiv
   have hfinite : g * r ∈ finiteFrames ↔ g ∈ finiteFrames := by
-    change (g * r) • embed (0 : Horizontal m) ≠ MobiusBoundary.ptInfty ↔
-      g • embed (0 : Horizontal m) ≠ MobiusBoundary.ptInfty
+    change (g * r) • embed (0 : Horizontal m) ≠ MobiusTransformations.ptInfty ↔
+      g • embed (0 : Horizontal m) ≠ MobiusTransformations.ptInfty
     rw [mul_smul, hr, map_zero]
   by_cases hg : g ∈ finiteFrames
   · have hc : chartAction r 0 ∈ chartDomain g := by rw [hz]; exact hg
@@ -195,7 +203,7 @@ theorem frameTensor_right_diagonal (F : Horizontal m → Horizontal m)
     frameTensor F (g * GeodesicFlow.diagonal t) = frameTensor F g := by
   have hr (x : Horizontal m) : GeodesicFlow.diagonal t • embed x =
       embed ((Real.exp t • ContinuousLinearMap.id ℝ (Horizontal m)) x) :=
-    LorentzGenerators.diagonal_horo t (fun i => x i)
+    DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.diagonal_horo t (fun i => x i)
   rw [frameTensor_right_linear F _ _ hr, ContinuousLinearMap.comp_smul,
     ContinuousLinearMap.comp_id, normalizedTensor_smul _ (Real.exp_ne_zero t)]
   rfl
@@ -213,7 +221,7 @@ theorem frameTensor_right_isometry (F : Horizontal m → Horizontal m)
 theorem ae_norm_frameTensor (F : Horizontal m → Horizontal m)
     (hF : ∀ᵐ x ∂(volume : Measure (Horizontal m)), fderiv ℝ F x ≠ 0) :
     ∀ᵐ g ∂(volume : Measure (IsometryGroup m)), ‖frameTensor F g‖ = 1 := by
-  filter_upwards [ae_finiteFrames, quasiMeasurePreserving_framePoint.ae hF] with g hg hnonzero
+  filter_upwards [ae_finiteFrames, quasiMeasurePreserving_framePoint.2.ae hF] with g hg hnonzero
   rw [frameTensor_eq F hg]
   apply norm_normalizedTensor
   have hC := isConformalMap_fderiv_chartAction g hg
@@ -226,11 +234,18 @@ theorem exists_quotient_tensor (Γ : Subgroup (IsometryGroup m)) [Countable Γ]
     (F : Horizontal m → Horizontal m)
     (hInv : ∀ γ : Γ, (fun g => frameTensor F ((γ : IsometryGroup m) * g))
       =ᵐ[volume] frameTensor F) :
-    ∃ Tq : DifferentialGeometry.HomogeneousSpaceMeasure.FrameQuotient Γ → (Horizontal m →L[ℝ] Horizontal m),
+    ∃ Tq : DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.FrameQuotient Γ → (Horizontal m →L[ℝ] Horizontal m),
       Measurable Tq ∧
-      (fun g => Tq (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ g)) =ᵐ[volume] frameTensor F :=
-  MeasurableOrbitDescent.exists_measurable_descent volume
-    (fun γ : Γ => (continuous_const_mul (γ : IsometryGroup m)).measurable)
-    (frameTensor F) (measurable_frameTensor F) hInv 0
+      (fun g => Tq (DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.projection Γ g)) =ᵐ[volume] frameTensor F := by
+  obtain ⟨F', hF', he, hI⟩ :=
+    Analysis.Integration.Measure.GroupQuotient.exists_invariant_representative volume
+      (fun γ : Γ => (continuous_const_mul (γ : IsometryGroup m)).measurable)
+      (frameTensor F) (measurable_frameTensor F) hInv 0
+  let Fq : DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.FrameQuotient Γ →
+      (Horizontal m →L[ℝ] Horizontal m) :=
+    Quotient.lift F' (fun x y h => by
+      obtain ⟨γ, rfl⟩ := h
+      exact hI γ y)
+  exact ⟨Fq, measurable_from_quotient.mpr hF', he⟩
 
 end DifferentialGeometry.MovingFrameTensor

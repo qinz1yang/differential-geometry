@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
-import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
+public import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
+
+public section
 
 noncomputable section
 open Set Filter Topology
@@ -9,7 +14,7 @@ open scoped ContDiff Manifold
 namespace DifferentialGeometry.Analysis
 
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E H F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I]
@@ -96,7 +101,7 @@ theorem exists_localInverse_of_hasFDerivWithinAt_equiv_of_ne_zero {f : E → F} 
   · have hxnotint : x ∉ interior (range I) := fun hc =>
       hnhds (mem_of_superset (inter_mem (hU.mem_nhds hx.1) (isOpen_interior.mem_nhds hc))
         (fun y hy => ⟨hy.1, interior_subset hy.2⟩))
-    have hxfront : x ∈ frontier (range I) := by
+    have : x ∈ frontier (range I) := by
       rw [I.isClosed_range.frontier_eq]
       exact ⟨hx.2, hxnotint⟩
     have hUD : UniqueDiffWithinAt ℝ (U ∩ range I) x :=
@@ -118,16 +123,5 @@ theorem exists_localInverse_of_hasFDerivWithinAt_equiv_of_ne_zero {f : E → F} 
         hΦ hV hxV (hA.symm ▸ hderivΦ)
     exact ⟨e, hxe, hsub.trans hVU, he, hei,
       fun y hy => (heq y).trans (hΦeq ⟨hsub hy.1, hy.2.2⟩)⟩
-
-example (p : hI.boundaryE) :
-    ∃ e : OpenPartialHomeomorph E E, modelBoundaryParam I p ∈ e.source ∧ e.source ⊆ univ ∧
-      ContDiffOn ℝ ∞ e e.source ∧ ContDiffOn ℝ ∞ e.symm e.target ∧
-      EqOn e id (e.source ∩ range I) := by
-  have hp : modelBoundaryParam I p ∈ range I :=
-    I.isClosed_range.closure_subset
-      (frontier_subset_closure (by rw [← range_modelBoundaryParam I]; exact mem_range_self p))
-  exact exists_localInverse_of_hasFDerivWithinAt_equiv_of_ne_zero (I := I) (U := univ)
-    (T := range I) (f := id) (x := modelBoundaryParam I p) (A := 1) isOpen_univ
-    (univ_inter (range I)).symm hp contDiff_id.contDiffOn (hasFDerivWithinAt_id _ _)
 
 end DifferentialGeometry.Analysis

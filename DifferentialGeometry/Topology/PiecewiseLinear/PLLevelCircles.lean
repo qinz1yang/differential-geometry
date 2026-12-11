@@ -3,13 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CofaceSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CofaceSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles
+
+public section
 
 open Set Topology Metric
 
@@ -46,7 +48,7 @@ theorem exists_eq_smul_of_linearMap_apply_eq_zero_of_finrank_eq_two {V : Type*}
 
 theorem affineMap_apply_eq_add_linear {V : Type*} [AddCommGroup V] [Module ℝ V]
     (A : V →ᵃ[ℝ] ℝ) (x y : V) : A x = A y + A.linear (x - y) := by
-  have h := A.linearMap_vsub x y
+  have h := A.linear_apply_vsub x y
   simp only [vsub_eq_sub] at h
   rw [h]
   ring
@@ -90,7 +92,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ E] in
 theorem exists_ball_subset_forall_mem_convexHull_of_mem_openSimplex
     (T : Geometry.SimplicialComplex ℝ E) [Finite T.faces] {σ : Finset E} (hσ : σ ∈ T.faces)
-    {p : E} (hpσ : p ∈ openSimplex σ) (hpT : p ∈ interior T.space) :
+    {p : E} (hpσ : p ∈ Analysis.Convex.openSimplex σ) (hpT : p ∈ interior T.space) :
     ∃ r > 0, ball p r ⊆ T.space ∧
       ∀ q ∈ ball p r, ∃ τ ∈ T.faces, σ ⊆ τ ∧ q ∈ convexHull ℝ (τ : Set E) := by
   obtain ⟨r₁, hr₁, hr₁T⟩ := Metric.isOpen_iff.mp isOpen_interior p hpT
@@ -529,7 +531,7 @@ theorem exists_arc_of_mem_level_of_edge (hE : Module.finrank ℝ E = 2)
     · exfalso
       have h1 : 0 ≤ (-ℓ) (p + u • vp) := hsidem h
       have h2 : 0 < ℓ (p + u • vp) := by rw [hℓq]; exact mul_pos hu0 hℓvp
-      simp only [AffineMap.coe_neg, Pi.neg_apply, neg_nonneg] at h1
+      simp only [FunLike.coe_neg, Pi.neg_apply, neg_nonneg] at h1
       linarith
   have hraym : ∀ u ∈ Icc (0 : ℝ) δ, p + u • vm ∈ T.space ∩ φ ⁻¹' {s} := by
     intro u hu
@@ -595,7 +597,7 @@ theorem exists_arc_of_mem_level_of_affineOn_faces (hE : Module.finrank ℝ E = 2
       γ '' Icc (-1) 1 ⊆ T.space ∩ φ ⁻¹' {s} ∧
       γ '' Icc (-1) 1 ∈ 𝓝[T.space ∩ φ ⁻¹' {s}] p := by
   obtain ⟨σ, hσ, hpσ⟩ := exists_face_mem_openSimplex T (interior_subset hpT)
-  have hpσh : p ∈ convexHull ℝ (σ : Set E) := openSimplex_subset_convexHull σ hpσ
+  have hpσh : p ∈ convexHull ℝ (σ : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hpσ
   have hvert : ∀ v ∈ σ, v ∈ T.vertices := fun v hv =>
     T.down_closed hσ (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)
   obtain ⟨r, hr, hrT, hN⟩ :=

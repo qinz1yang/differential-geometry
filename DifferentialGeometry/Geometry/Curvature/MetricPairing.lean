@@ -1,14 +1,14 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
+open _root_.Bundle
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -19,7 +19,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-private instance instContMDiffMetricCov (g : SmoothRiemannianMetric I M) :
+instance MetricPairing.instContMDiffMetricCov (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ :=
   CovariantDerivative.contMDiffCovariantDerivativeOn_univ_iff.mp
     (metricCov_smooth (I := I) g isOpen_univ)
@@ -42,5 +42,4 @@ theorem metricRm04At_inner (g : SmoothRiemannianMetric I M) (x : M)
         (I := I) g (metricCov (I := I) g) (metricCov_smooth (I := I) g) x from rfl, h]
   exact g.symm x W _
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Curvature

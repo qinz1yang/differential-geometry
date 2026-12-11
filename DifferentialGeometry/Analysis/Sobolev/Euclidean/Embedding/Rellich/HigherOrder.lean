@@ -1,11 +1,14 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace
-import DifferentialGeometry.Analysis.Sobolev.Tools.Translation
-import DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
-import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Analytic.IteratedFDeriv
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+public import Mathlib.Order.Monotone.Basic
+public import DifferentialGeometry.Topology.Order.DiagonalExtraction
+
+public section
 
 noncomputable section
 
@@ -344,6 +347,71 @@ lemma eLpNorm_iterWeakPartial_le_of_norm_le
   exact le_trans h1 (le_trans h2 hu)
 
 omit [NeZero d] in
+private lemma eventually_memLp_of_forall_subseq_tendsto
+    {Ω : Set E} {u : ℕ → E → ℝ}
+    (h : ∀ (ψ : ℕ → ℕ), StrictMono ψ →
+      ∃ (σ : ℕ → ℕ), StrictMono σ ∧ ∃ a : E → ℝ,
+        MemLp a 2 (volume.restrict Ω) ∧
+        Tendsto (fun n => eLpNorm (fun x => u (ψ (σ n)) x - a x) 2
+          (volume.restrict Ω)) atTop (𝓝 0)) :
+    ∀ᶠ n in atTop, MemLp (u n) 2 (volume.restrict Ω) := by
+  by_contra hnot
+  rw [Filter.eventually_atTop] at hnot
+  push Not at hnot
+  have hfreq : ∀ N, ∃ n > N, ¬ MemLp (u n) 2 (volume.restrict Ω) := by
+    intro N
+    obtain ⟨n, hn, hbad⟩ := hnot (N + 1)
+    exact ⟨n, by omega, hbad⟩
+  obtain ⟨ψ, hψ, hbad⟩ := Nat.exists_strictMono_subsequence hfreq
+  obtain ⟨σ, hσ, a, ha, halim⟩ := h ψ hψ
+  have hfin : ∀ᶠ n in atTop,
+      eLpNorm (fun x => u (ψ (σ n)) x - a x) 2
+        (volume.restrict Ω) < ∞ :=
+    halim.eventually (isOpen_Iio.mem_nhds ENNReal.zero_lt_top)
+  obtain ⟨N, hN⟩ := eventually_atTop.mp hfin
+  have hdiff : MemLp (fun x => u (ψ (σ N)) x - a x) 2
+      (volume.restrict Ω) :=
+    memLp_iff.mpr (hN N le_rfl)
+  have hsum : MemLp (fun x => (u (ψ (σ N)) x - a x) + a x) 2
+      (volume.restrict Ω) := hdiff.add ha
+  have hu : MemLp (u (ψ (σ N))) 2 (volume.restrict Ω) := by
+    convert hsum using 1
+    ext x
+    ring
+  exact hbad (σ N) hu
+
+omit [NeZero d] in
+lemma tendsto_toLp_iff_tendsto_eLpNorm_two
+    {Ω : Set E}
+    {u : ℕ → E → ℝ} {v : E → ℝ}
+    (hu : ∀ n, MemLp (u n) 2 (volume.restrict Ω))
+    (hv : MemLp v 2 (volume.restrict Ω)) :
+    Tendsto (fun n => (hu n).toLp (u n)) atTop
+        (𝓝 (hv.toLp v)) ↔
+      Tendsto (fun n => eLpNorm (fun x => u n x - v x) 2
+        (volume.restrict Ω)) atTop (𝓝 0) := by
+  have hnorm_eq : ∀ n,
+      ‖(hu n).toLp (u n) - hv.toLp v‖ =
+        (eLpNorm (fun x => u n x - v x) 2 (volume.restrict Ω)).toReal := by
+    intro n
+    rw [← dist_eq_norm, Lp.dist_edist, Lp.edist_toLp_toLp]
+    rfl
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  constructor
+  · intro h
+    have hreal : Tendsto
+        (fun n => (eLpNorm (fun x => u n x - v x) 2
+          (volume.restrict Ω)).toReal) atTop (𝓝 0) :=
+      Tendsto.congr' (Eventually.of_forall hnorm_eq) h
+    have hfin : ∀ n,
+        eLpNorm (fun x => u n x - v x) 2 (volume.restrict Ω) ≠ ∞ :=
+      fun n => ((hu n).sub hv).eLpNorm_lt_top.ne
+    exact (ENNReal.tendsto_toReal_zero_iff hfin).mp hreal
+  · intro h
+    have hreal := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h
+    exact Tendsto.congr' (Eventually.of_forall fun n => (hnorm_eq n).symm) hreal
+
+omit [NeZero d] in
 lemma exists_diagonal_extraction_lp
     {ι : Type*} [Finite ι] {Ω : Set E}
     {s : ι → ℕ → E → ℝ}
@@ -356,210 +424,79 @@ lemma exists_diagonal_extraction_lp
         Tendsto (fun n => eLpNorm (fun x => s t (ψ n) x - a x) 2
           (volume.restrict Ω)) atTop (𝓝 0) := by
   classical
-  let : Fintype ι := Fintype.ofFinite ι
-  have hmain : ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-      ∀ t ∈ (Finset.univ : Finset ι), ∃ a : E → ℝ, MemLp a 2 (volume.restrict Ω) ∧
-        Tendsto (fun n => eLpNorm (fun x => s t (ψ n) x - a x) 2
-          (volume.restrict Ω)) atTop (𝓝 0) := by
-    induction (Finset.univ : Finset ι) using Finset.induction_on with
-    | empty =>
-        refine ⟨id, strictMono_id, ?_⟩
-        intro t ht
-        exact absurd ht (Finset.notMem_empty t)
-    | insert t T' ht_notin ih =>
-        rcases ih with ⟨ψ₀, hψ₀_mono, hP₀⟩
-        rcases h t ψ₀ hψ₀_mono with ⟨σ, hσ_mono, a, ha_mem, ha⟩
-        refine ⟨ψ₀ ∘ σ, hψ₀_mono.comp hσ_mono, ?_⟩
-        intro t' ht'
-        rcases Finset.mem_insert.mp ht' with rfl | ht'_T'
-        · exact ⟨a, ha_mem, ha⟩
-        · rcases hP₀ t' ht'_T' with ⟨a_t', ha_t'_mem, ha_t'⟩
-          exact ⟨a_t', ha_t'_mem, ha_t'.comp (tendsto_atTop_atTop_of_monotone hσ_mono.monotone
-            (fun n => ⟨n, hσ_mono.id_le n⟩))⟩
-  rcases hmain with ⟨ψ, hψ_mono, hP⟩
-  exact ⟨ψ, hψ_mono, fun t => hP t (Finset.mem_univ t)⟩
-
-lemma eLpNorm_grad_eq_restrict
-    {Ω : Set E} (hΩ_meas : MeasurableSet Ω)
-    {φ : E → ℝ} (hφ_smooth : ContDiff ℝ (⊤ : ℕ∞) φ)
-    (hφ_sub : tsupport φ ⊆ Ω)
-    {p : ℝ≥0∞} (i : Fin d) :
-    eLpNorm (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i (1 : ℝ))) p volume =
-      eLpNorm (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i (1 : ℝ))) p
-        (volume.restrict Ω) := by
-  have hgrad_eq_indicator :
-      (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i (1 : ℝ))) =
-        Ω.indicator (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i (1 : ℝ))) := by
-    funext x
-    by_cases hx : x ∈ Ω
-    · simp [hx]
-    · have hzero :=
-        DeGiorgi.fderiv_apply_zero_outside_of_tsupport_subset
-          (Ω := Ω) (hf := hφ_smooth) (hsub := hφ_sub) hx i
-      simp [hx, hzero]
-  conv_lhs => rw [hgrad_eq_indicator]
-  exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-    (μ := volume) (s := Ω) (p := p)
-    (f := fun x => (fderiv ℝ φ x) (EuclideanSpace.single i (1 : ℝ))) hΩ_meas
-
-omit [NeZero d] in
-lemma eLpNorm_phi_sub_indicator_eq
-    {Ω : Set E} (hΩ_meas : MeasurableSet Ω)
-    {φ u : E → ℝ}
-    (hφ_sub : tsupport φ ⊆ Ω)
-    {p : ℝ≥0∞} :
-    eLpNorm (fun x => φ x - Ω.indicator u x) p volume =
-      eLpNorm (fun x => φ x - u x) p (volume.restrict Ω) := by
-  have hEq :
-      (fun x => φ x - Ω.indicator u x) =
-        Ω.indicator (fun x => φ x - u x) := by
-    funext x
-    by_cases hx : x ∈ Ω
-    · simp [hx]
-    · have hφx : φ x = 0 :=
-        DeGiorgi.zero_outside_of_tsupport_subset (Ω := Ω) hφ_sub hx
-      simp [hx, hφx]
-  conv_lhs => rw [hEq]
-  exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-    (μ := volume) (s := Ω) (p := p) (f := fun x => φ x - u x) hΩ_meas
-
-theorem rellich_kondrachov_W01p_seq_smooth
-    {Ω : Set E} (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
-    {u : ℕ → E → ℝ}
-    (hu_smooth : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (u n))
-    (hu_support : ∀ n, HasCompactSupport (u n))
-    (hu_support_sub : ∀ n, tsupport (u n) ⊆ Ω)
-    {R : ℝ}
-    (hu_bdd_fun : ∀ n, eLpNorm (u n) 2 (volume.restrict Ω) ≤ ENNReal.ofReal R)
-    (hu_bdd_grad : ∀ n,
-      ∑ i : Fin d,
-        eLpNorm (fun x => (fderiv ℝ (u n) x) (EuclideanSpace.single i (1 : ℝ))) 2
-          (volume.restrict Ω) ≤ ENNReal.ofReal R) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      ∃ u_lim : E → ℝ, MemLp u_lim 2 (volume.restrict Ω) ∧
-        Tendsto (fun k => eLpNorm (fun x => u (φ k) x - u_lim x) 2
-          (volume.restrict Ω)) atTop (𝓝 0) := by
-  classical
-  set K : Set E := closure Ω with hK_def
-  have hK_compact : IsCompact K := hΩ_bdd.isCompact_closure
-  have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
-  set u_ext : ℕ → E → ℝ := fun n => Ω.indicator (u n) with hu_ext_def
-  have hu_ext_support : ∀ n, ∀ x, x ∉ K → u_ext n x = 0 := by
-    intro n x hx
-    rw [hu_ext_def]
-    have hx0 : x ∉ Ω := by
-      intro hxΩ
-      exact hx (subset_closure hxΩ)
-    simp [Set.indicator_of_notMem hx0]
-  have hu_ext_memLp : ∀ n, MemLp (u_ext n) 2 volume := by
+  let T : ι → ℕ → Lp ℝ 2 (volume.restrict Ω) := fun t n =>
+    if h : MemLp (s t n) 2 (volume.restrict Ω) then h.toLp (s t n) else 0
+  have h_ev : ∀ t, ∀ᶠ n in atTop,
+      MemLp (s t n) 2 (volume.restrict Ω) :=
+    fun t => eventually_memLp_of_forall_subseq_tendsto (u := s t) (h t)
+  have hT : ∀ (t : ι) (ψ : ℕ → ℕ), StrictMono ψ →
+      ∃ (σ : ℕ → ℕ), StrictMono σ ∧
+        ∃ a : Lp ℝ 2 (volume.restrict Ω),
+          Tendsto (fun n => T t (ψ (σ n))) atTop (𝓝 a) := by
+    intro t ψ hψ
+    obtain ⟨σ, hσ, a, ha, halim⟩ := h t ψ hψ
+    have h_ev_comp : ∀ᶠ n in atTop,
+        MemLp (s t (ψ (σ n))) 2 (volume.restrict Ω) :=
+      (hψ.comp hσ).tendsto_atTop.eventually (h_ev t)
+    obtain ⟨N, hN⟩ := eventually_atTop.mp h_ev_comp
+    let τ : ℕ → ℕ := fun n => n + N
+    have hτ : StrictMono τ := fun a _ hab => Nat.add_lt_add_right hab N
+    have hmem : ∀ n, MemLp (s t (ψ (σ (τ n)))) 2 (volume.restrict Ω) := by
+      intro n
+      exact hN (τ n) (by dsimp [τ]; omega)
+    refine ⟨σ ∘ τ, hσ.comp hτ, ha.toLp a, ?_⟩
+    have hLp : Tendsto
+        (fun n => (hmem n).toLp (s t (ψ (σ (τ n))))) atTop
+          (𝓝 (ha.toLp a)) :=
+      (tendsto_toLp_iff_tendsto_eLpNorm_two
+        (u := fun n => s t (ψ (σ (τ n)))) (v := a) hmem ha).mpr
+          (halim.comp hτ.tendsto_atTop)
+    refine Tendsto.congr' (Eventually.of_forall fun n => ?_) hLp
+    simp [T, hmem n]
+  obtain ⟨ψ, hψ, hconv⟩ :=
+    DifferentialGeometry.exists_strictMono_subseq_forall_tendsto (s := T) hT
+  refine ⟨ψ, hψ, ?_⟩
+  intro t
+  obtain ⟨a, ha⟩ := hconv t
+  have hgood : ∀ᶠ n in atTop,
+      MemLp (s t (ψ n)) 2 (volume.restrict Ω) :=
+    hψ.tendsto_atTop.eventually (h_ev t)
+  have hnorm : Tendsto (fun n => ‖T t (ψ n) - a‖) atTop (𝓝 0) :=
+    tendsto_iff_norm_sub_tendsto_zero.mp ha
+  have hnorm_eq : ∀ᶠ n in atTop,
+      ‖T t (ψ n) - a‖ =
+        (eLpNorm (fun x => s t (ψ n) x - a x) 2
+          (volume.restrict Ω)).toReal := by
+    filter_upwards [hgood] with n hmem
+    dsimp [T]
+    rw [dite_eq_left hmem]
+    rw [← dist_eq_norm, Lp.dist_edist]
+    conv_lhs => rw [← Lp.toLp_coeFn a (Lp.memLp a)]
+    rw [Lp.edist_toLp_toLp]
+    rfl
+  have hreal : Tendsto
+      (fun n => (eLpNorm (fun x => s t (ψ n) x - a x) 2
+        (volume.restrict Ω)).toReal) atTop (𝓝 0) :=
+    Tendsto.congr' hnorm_eq hnorm
+  let F : ℕ → ℝ≥0∞ := fun n =>
+    if h : MemLp (s t (ψ n)) 2 (volume.restrict Ω) then
+      eLpNorm (fun x => s t (ψ n) x - a x) 2 (volume.restrict Ω)
+    else 0
+  have hF_eq : ∀ᶠ n in atTop, F n =
+      eLpNorm (fun x => s t (ψ n) x - a x) 2 (volume.restrict Ω) := by
+    filter_upwards [hgood] with n hmem
+    simp [F, hmem]
+  have hFfin : ∀ n, F n ≠ ∞ := by
     intro n
-    have hm : MemLp (u n) 2 (volume.restrict Ω) := by
-      have hinner : ContDiff ℝ (⊤ : ℕ∞) (u n) := hu_smooth n
-      exact (hinner.continuous.memLp_of_hasCompactSupport (hu_support n)).restrict Ω
-    exact (memLp_indicator_iff_restrict (μ := volume) (s := Ω) (f := u n) (p := 2) hΩ_meas).mpr hm
-  have hu_ext_eLp : ∀ n,
-      eLpNorm (u_ext n) 2 volume = eLpNorm (u n) 2 (volume.restrict Ω) := by
-    intro n
-    rw [hu_ext_def]
-    exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict (μ := volume) (s := Ω)
-      (f := u n) (p := 2) hΩ_meas
-  have hu_ext_bdd : ∀ n, eLpNorm (u_ext n) 2 volume ≤ ENNReal.ofReal R := by
-    intro n
-    rw [hu_ext_eLp n]
-    exact hu_bdd_fun n
-  have hu_ext_translation :
-      ∀ ε > 0, ∃ δ > 0, ∀ n, ∀ h : E, ‖h‖ < δ →
-        eLpNorm (fun x => u_ext n (x - h) - u_ext n x) 2 volume ≤
-          ENNReal.ofReal ε := by
-    intro ε hε
-    refine ⟨ε / (max R 0 + 1), ?_, ?_⟩
-    · exact div_pos hε (by have h := le_max_right R 0; linarith)
-    intro n h hh
-    have hpoint : (fun x => u_ext n (x - h) - u_ext n x) =
-        (fun x => u n (x - h) - u n x) := by
-      funext x
-      rw [hu_ext_def]
-      by_cases hx1 : x - h ∈ Ω
-      · by_cases hx2 : x ∈ Ω
-        · simp [hx1, hx2]
-        · have hu0 : u n x = 0 :=
-            DeGiorgi.zero_outside_of_tsupport_subset (hu_support_sub n) hx2
-          simp [hx1, hx2, hu0]
-      · by_cases hx2 : x ∈ Ω
-        · have hu0 : u n (x - h) = 0 :=
-            DeGiorgi.zero_outside_of_tsupport_subset (hu_support_sub n) hx1
-          simp [hx1, hx2, hu0]
-        · have hu0 : u n (x - h) = 0 :=
-            DeGiorgi.zero_outside_of_tsupport_subset (hu_support_sub n) hx1
-          have hu1 : u n x = 0 :=
-            DeGiorgi.zero_outside_of_tsupport_subset (hu_support_sub n) hx2
-          simp [hx1, hx2, hu0, hu1]
-    have htrans := eLpNorm_translate_sub_le_sum_components (d := d) (p := 2)
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ ∞) (hu_smooth n) h
-    have hgrad : (∑ i : Fin d,
-        eLpNorm (fun x => (fderiv ℝ (u n) x) (EuclideanSpace.single i (1 : ℝ))) 2 volume) ≤
-        ENNReal.ofReal R := by
-      have hper : ∀ i : Fin d,
-          eLpNorm (fun x => (fderiv ℝ (u n) x) (EuclideanSpace.single i (1 : ℝ))) 2 volume =
-            eLpNorm (fun x => (fderiv ℝ (u n) x) (EuclideanSpace.single i (1 : ℝ))) 2
-              (volume.restrict Ω) := fun i =>
-        eLpNorm_grad_eq_restrict hΩ_meas (hu_smooth n) (hu_support_sub n) i
-      calc
-        (∑ i : Fin d,
-          eLpNorm (fun x => (fderiv ℝ (u n) x) (EuclideanSpace.single i (1 : ℝ))) 2 volume)
-            = (∑ i : Fin d,
-              eLpNorm (fun x => (fderiv ℝ (u n) x) (EuclideanSpace.single i (1 : ℝ))) 2
-                (volume.restrict Ω)) := by
-              exact Finset.sum_congr rfl (fun i _ => hper i)
-        _ ≤ ENNReal.ofReal R := hu_bdd_grad n
-    have hPhB' : eLpNorm (fun x => u_ext n (x - h) - u_ext n x) 2 volume ≤
-        ENNReal.ofReal ‖h‖ * ENNReal.ofReal R := by
-      rw [hpoint]
-      exact htrans.trans (mul_le_mul_of_nonneg_left hgrad bot_le)
-    have hR_le_max : (R : ℝ) ≤ max R 0 := le_max_left R 0
-    have h2 : ENNReal.ofReal ‖h‖ * ENNReal.ofReal R ≤
-        ENNReal.ofReal ‖h‖ * ENNReal.ofReal (max R 0) :=
-      mul_le_mul' le_rfl (ENNReal.ofReal_le_ofReal hR_le_max)
-    have hmaxR_nn : 0 ≤ max R 0 := le_max_right R 0
-    have hdelta_pos : 0 < (max R 0 + 1) := by linarith
-    have hh_le : ‖h‖ ≤ ε / (max R 0 + 1) := hh.le
-    have hh_nn : 0 ≤ ‖h‖ := norm_nonneg _
-    have h3 : ‖h‖ * max R 0 ≤ ε := by
-      have h3a : ‖h‖ * max R 0 ≤ ‖h‖ * (max R 0 + 1) :=
-        mul_le_mul_of_nonneg_left (by linarith) hh_nn
-      have h3b : ‖h‖ * (max R 0 + 1) ≤ ε := by
-        rw [show (ε : ℝ) = ε / (max R 0 + 1) * (max R 0 + 1) from
-          (div_mul_cancel₀ ε hdelta_pos.ne').symm]
-        exact mul_le_mul_of_nonneg_right hh_le (by linarith)
-      linarith
-    have h4 : ENNReal.ofReal ‖h‖ * ENNReal.ofReal (max R 0) ≤ ENNReal.ofReal ε := by
-      rw [← ENNReal.ofReal_mul hh_nn]
-      exact ENNReal.ofReal_le_ofReal h3
-    exact hPhB'.trans (h2.trans h4)
-  rcases tendsto_subseq_of_uniform_translation_in_Lp (d := d)
-    (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
-    hK_compact hu_ext_memLp hu_ext_support hu_ext_bdd hu_ext_translation with
-    ⟨φ, hφ_mono, u_lim_v, hu_lim_v_memLp, h_tendsto_v⟩
-  refine ⟨φ, hφ_mono, u_lim_v, hu_lim_v_memLp.restrict Ω, ?_⟩
-  have hSqueeze : ∀ k,
-      eLpNorm (fun x => u (φ k) x - u_lim_v x) 2 (volume.restrict Ω) ≤
-        eLpNorm (fun x => u_ext (φ k) x - u_lim_v x) 2 volume := by
-    intro k
-    have h_cong : ∀ᵐ x ∂(volume.restrict Ω),
-        u (φ k) x - u_lim_v x = u_ext (φ k) x - u_lim_v x := by
-      filter_upwards [self_mem_ae_restrict hΩ_meas] with x hx
-      simp [hu_ext_def, Set.indicator_of_mem hx]
-    have h_eq : eLpNorm (fun x => u (φ k) x - u_lim_v x) 2 (volume.restrict Ω) =
-        eLpNorm (fun x => u_ext (φ k) x - u_lim_v x) 2 (volume.restrict Ω) :=
-      eLpNorm_congr_ae h_cong
-    rw [h_eq]
-    exact eLpNorm_mono_measure _ Measure.restrict_le_self
-  refine ENNReal.tendsto_atTop_zero.mpr ?_
-  intro ε hε
-  rcases (ENNReal.tendsto_atTop_zero.mp h_tendsto_v) ε hε with ⟨N, hN⟩
-  refine ⟨N, fun k hk => ?_⟩
-  exact (hSqueeze k).trans (hN k hk)
-
+    dsimp [F]
+    split_ifs with h
+    · exact (h.sub (Lp.memLp a)).eLpNorm_lt_top.ne
+    · simp
+  have hrealF : Tendsto (fun n => (F n).toReal) atTop (𝓝 0) :=
+    Tendsto.congr' (hF_eq.mono fun n hn => congrArg ENNReal.toReal hn.symm) hreal
+  have hF0 : Tendsto F atTop (𝓝 0) :=
+    (ENNReal.tendsto_toReal_zero_iff hFfin).mp hrealF
+  exact ⟨a, Lp.memLp a, (Filter.tendsto_congr' hF_eq).mp hF0⟩
 
 lemma smooth_extract_of_sequence
     {Ω : Set E} (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
@@ -576,8 +513,127 @@ lemma smooth_extract_of_sequence
     ∃ σ : ℕ → ℕ, StrictMono σ ∧
       ∃ w_lim : E → ℝ, MemLp w_lim 2 (volume.restrict Ω) ∧
         Tendsto (fun n => eLpNorm (fun x => v (σ n) x - w_lim x) 2
-          (volume.restrict Ω)) atTop (𝓝 0) :=
-  rellich_kondrachov_W01p_seq_smooth hΩ_open hΩ_bdd hv_smooth hv_support hv_sub hv_fun hv_grad
+          (volume.restrict Ω)) atTop (𝓝 0) := by
+  classical
+  set K : Set E := closure Ω with hK_def
+  have hK_compact : IsCompact K := hΩ_bdd.isCompact_closure
+  have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
+  set u_ext : ℕ → E → ℝ := fun n => Ω.indicator (v n) with hu_ext_def
+  have hu_ext_support : ∀ n, ∀ x, x ∉ K → u_ext n x = 0 := by
+    intro n x hx
+    rw [hu_ext_def]
+    have hx0 : x ∉ Ω := by
+      intro hxΩ
+      exact hx (subset_closure hxΩ)
+    simp [Set.indicator_of_notMem hx0]
+  have hu_ext_memLp : ∀ n, MemLp (u_ext n) 2 volume := by
+    intro n
+    have hm : MemLp (v n) 2 (volume.restrict Ω) := by
+      have hinner : ContDiff ℝ (⊤ : ℕ∞) (v n) := hv_smooth n
+      exact (hinner.continuous.memLp_of_hasCompactSupport (hv_support n)).restrict Ω
+    exact (memLp_indicator_iff_restrict (μ := volume) (s := Ω) (f := v n) (p := 2) hΩ_meas.nullMeasurableSet).mpr hm
+  have hu_ext_eLp : ∀ n,
+      eLpNorm (u_ext n) 2 volume = eLpNorm (v n) 2 (volume.restrict Ω) := by
+    intro n
+    rw [hu_ext_def]
+    exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict (μ := volume) (s := Ω)
+      (f := v n) (p := 2) hΩ_meas.nullMeasurableSet
+  have hu_ext_bdd : ∀ n, eLpNorm (u_ext n) 2 volume ≤ ENNReal.ofReal R := by
+    intro n
+    rw [hu_ext_eLp n]
+    exact hv_fun n
+  have hu_ext_translation :
+      ∀ ε > 0, ∃ δ > 0, ∀ n, ∀ h : E, ‖h‖ < δ →
+        eLpNorm (fun x => u_ext n (x - h) - u_ext n x) 2 volume ≤
+          ENNReal.ofReal ε := by
+    intro ε hε
+    refine ⟨ε / (max R 0 + 1), ?_, ?_⟩
+    · exact div_pos hε (by have h := le_max_right R 0; linarith)
+    intro n h hh
+    have hpoint : (fun x => u_ext n (x - h) - u_ext n x) =
+        (fun x => v n (x - h) - v n x) := by
+      funext x
+      rw [hu_ext_def]
+      by_cases hx1 : x - h ∈ Ω
+      · by_cases hx2 : x ∈ Ω
+        · simp [hx1, hx2]
+        · have hu0 : v n x = 0 :=
+            DeGiorgi.zero_outside_of_tsupport_subset (hv_sub n) hx2
+          simp [hx1, hx2, hu0]
+      · by_cases hx2 : x ∈ Ω
+        · have hu0 : v n (x - h) = 0 :=
+            DeGiorgi.zero_outside_of_tsupport_subset (hv_sub n) hx1
+          simp [hx1, hx2, hu0]
+        · have hu0 : v n (x - h) = 0 :=
+            DeGiorgi.zero_outside_of_tsupport_subset (hv_sub n) hx1
+          have hu1 : v n x = 0 :=
+            DeGiorgi.zero_outside_of_tsupport_subset (hv_sub n) hx2
+          simp [hx1, hx2, hu0, hu1]
+    have htrans := eLpNorm_translate_sub_le_sum_components (d := d) (p := 2)
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ ∞) (hv_smooth n) h
+    have hgrad : (∑ i : Fin d,
+        eLpNorm (fun x => (fderiv ℝ (v n) x) (EuclideanSpace.single i (1 : ℝ))) 2 volume) ≤
+        ENNReal.ofReal R := by
+      have hper : ∀ i : Fin d,
+          eLpNorm (fun x => (fderiv ℝ (v n) x) (EuclideanSpace.single i (1 : ℝ))) 2 volume =
+            eLpNorm (fun x => (fderiv ℝ (v n) x) (EuclideanSpace.single i (1 : ℝ))) 2
+              (volume.restrict Ω) := fun i =>
+        eLpNorm_fderiv_single_eq_restrict hΩ_meas (hv_smooth n) (hv_sub n) i
+      calc
+        (∑ i : Fin d,
+          eLpNorm (fun x => (fderiv ℝ (v n) x) (EuclideanSpace.single i (1 : ℝ))) 2 volume)
+            = (∑ i : Fin d,
+              eLpNorm (fun x => (fderiv ℝ (v n) x) (EuclideanSpace.single i (1 : ℝ))) 2
+                (volume.restrict Ω)) := by
+              exact Finset.sum_congr rfl (fun i _ => hper i)
+        _ ≤ ENNReal.ofReal R := hv_grad n
+    have hPhB' : eLpNorm (fun x => u_ext n (x - h) - u_ext n x) 2 volume ≤
+        ENNReal.ofReal ‖h‖ * ENNReal.ofReal R := by
+      rw [hpoint]
+      exact htrans.trans (mul_le_mul_of_nonneg_left hgrad bot_le)
+    have hR_le_max : (R : ℝ) ≤ max R 0 := le_max_left R 0
+    have h2 : ENNReal.ofReal ‖h‖ * ENNReal.ofReal R ≤
+        ENNReal.ofReal ‖h‖ * ENNReal.ofReal (max R 0) :=
+      mul_le_mul' le_rfl (ENNReal.ofReal_le_ofReal hR_le_max)
+    have : 0 ≤ max R 0 := le_max_right R 0
+    have hdelta_pos : 0 < (max R 0 + 1) := by linarith
+    have hh_le : ‖h‖ ≤ ε / (max R 0 + 1) := hh.le
+    have hh_nn : 0 ≤ ‖h‖ := norm_nonneg _
+    have h3 : ‖h‖ * max R 0 ≤ ε := by
+      have : ‖h‖ * max R 0 ≤ ‖h‖ * (max R 0 + 1) :=
+        mul_le_mul_of_nonneg_left (by linarith) hh_nn
+      have : ‖h‖ * (max R 0 + 1) ≤ ε := by
+        rw [show (ε : ℝ) = ε / (max R 0 + 1) * (max R 0 + 1) from
+          (div_mul_cancel₀ ε hdelta_pos.ne').symm]
+        exact mul_le_mul_of_nonneg_right hh_le (by linarith)
+      linarith
+    have h4 : ENNReal.ofReal ‖h‖ * ENNReal.ofReal (max R 0) ≤ ENNReal.ofReal ε := by
+      rw [← ENNReal.ofReal_mul hh_nn]
+      exact ENNReal.ofReal_le_ofReal h3
+    exact hPhB'.trans (h2.trans h4)
+  rcases tendsto_subseq_of_uniform_translation_in_Lp (d := d)
+    (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
+    hK_compact hu_ext_memLp hu_ext_support hu_ext_bdd hu_ext_translation with
+    ⟨φ, hφ_mono, u_lim_v, hu_lim_v_memLp, h_tendsto_v⟩
+  refine ⟨φ, hφ_mono, u_lim_v, hu_lim_v_memLp.restrict Ω, ?_⟩
+  have hSqueeze : ∀ k,
+      eLpNorm (fun x => v (φ k) x - u_lim_v x) 2 (volume.restrict Ω) ≤
+        eLpNorm (fun x => u_ext (φ k) x - u_lim_v x) 2 volume := by
+    intro k
+    have h_cong : ∀ᵐ x ∂(volume.restrict Ω),
+        v (φ k) x - u_lim_v x = u_ext (φ k) x - u_lim_v x := by
+      filter_upwards [self_mem_ae_restrict hΩ_meas] with x hx
+      simp [hu_ext_def, Set.indicator_of_mem hx]
+    have h_eq : eLpNorm (fun x => v (φ k) x - u_lim_v x) 2 (volume.restrict Ω) =
+        eLpNorm (fun x => u_ext (φ k) x - u_lim_v x) 2 (volume.restrict Ω) :=
+      eLpNorm_congr_ae h_cong
+    rw [h_eq]
+    exact eLpNorm_mono_measure _ Measure.restrict_le_self
+  refine ENNReal.tendsto_atTop_zero.mpr ?_
+  intro ε hε
+  rcases (ENNReal.tendsto_atTop_zero.mp h_tendsto_v) ε hε with ⟨N, hN⟩
+  refine ⟨N, fun k hk => ?_⟩
+  exact (hSqueeze k).trans (hN k hk)
 
 theorem rellich_kondrachov_Wkp_seq_smooth
     {Ω : Set E} (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
@@ -691,8 +747,8 @@ theorem rellich_kondrachov_Wkp_seq_smooth
         rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
         simp [ENNReal.ofReal_mul hR, mul_comm]
   let R1 : ℝ := R * (d : ℝ) + R
-  have hRd_nonneg : 0 ≤ R * (d : ℝ) := mul_nonneg hR (Nat.cast_nonneg d)
-  have hR1_nonneg : 0 ≤ R1 := by
+  have : 0 ≤ R * (d : ℝ) := mul_nonneg hR (Nat.cast_nonneg d)
+  have : 0 ≤ R1 := by
     dsimp [R1]
     linarith
   have h_fun_le_R1 : ∀ t n, eLpNorm (s t n) 2 (volume.restrict Ω) ≤ ENNReal.ofReal R1 := by

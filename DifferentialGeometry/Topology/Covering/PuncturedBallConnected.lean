@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.PuncturedConnected
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.Connected.PuncturedConnected
+
+public section
 
 noncomputable section
 
@@ -11,8 +15,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Topology.Covering
 
-/-- A covering near a unique central fiber has path connected total source.
-The source and target radii are the original fixed radii. -/
 theorem pathConnectedSpace_preimage_puncturedBall_of_isCoveringMap
     {F : ℂ → ℂ} {a : ℂ} {r δ : ℝ}
     (hr : 0 < r) (hδ : 0 < δ)

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.VertexFaces
-import DifferentialGeometry.Topology.SimplicialComplex.MaximalFace
+module
+
+public import DifferentialGeometry.Topology.Simplex.VertexFaces
+public import DifferentialGeometry.Topology.SimplicialComplex.MaximalFace
+
+public section
 
 set_option autoImplicit false
 noncomputable section

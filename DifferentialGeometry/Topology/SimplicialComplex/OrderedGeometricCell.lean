@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedCellAttachment
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationMap
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricFaceHomeomorphism
-import DifferentialGeometry.Topology.Simplex.Reindex
-import DifferentialGeometry.Topology.SimplicialSet.BoundaryRealization
-import DifferentialGeometry.Topology.Category.TopCat.ClosedCover
+module
+
+public import DifferentialGeometry.Topology.Category.TopCat.ClosedCover
+public import DifferentialGeometry.Topology.Simplex.Reindex
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricFaceHomeomorphism
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricRealizationMap
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedCellAttachment
+public import DifferentialGeometry.Topology.SimplicialSet.BoundaryRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -23,7 +27,6 @@ def orderedFaceRealizationHomeomorph :
     ((coordinateHomeomorph ℝ (Fin (n + 1))).trans
       ((DifferentialGeometry.Simplex.reindexHomeomorph (s.orderIsoOfFin hn).toEquiv).trans
         (geometricFaceHomeomorphism K hs)))
-
 
 @[simp]
 theorem orderedFaceRealizationHomeomorph_apply (x : SSet.toTop.obj (Δ[n] : SSet.{u})) :
@@ -62,7 +65,7 @@ theorem orderedFaceCellMap_geometricRealizationMap :
     SSet.toTop.map (orderedFaceCellMap K.toPreAbstractSimplicialComplex s hs hn) ≫
         geometricRealizationMap K =
       (TopCat.isoOfHomeo (orderedFaceRealizationHomeomorph K s hs hn)).hom ≫
-        DifferentialGeometry.TopCat.subspaceInclusion
+        DifferentialGeometry.Topology.Category.TopCat.subspaceInclusion
           (Geometry.SimplicialComplex.convexHull_subset_space hs) := by
   apply TopCat.ext
   intro x
@@ -91,7 +94,7 @@ theorem orderedFaceRealizationHomeomorph_mem_costar_iff_mem_boundary_range
     (orderedFaceRealizationHomeomorph K s hs hn x : E) ∈ (geometricFaceCostar K s).space ↔
       x ∈ Set.range (SSet.toTop.map (SSet.boundary n).ι) := by
   rw [orderedFaceRealizationHomeomorph_mem_costar_iff]
-  have hr := DifferentialGeometry.SSet.range_toTopHomeo_boundary.{u} n
+  have hr := DifferentialGeometry.Topology.SimplicialSet.SSet.range_toTopHomeo_boundary.{u} n
   constructor
   · intro hx
     have hx' : SimplexCategory.toTopHomeo ⦋n⦌ x ∈ Set.range

@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureOperator
+module
+
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureOperator
+import all DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+
+public section
 
 set_option autoImplicit false
 
@@ -14,24 +19,7 @@ variable {V E W : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-open private bundleMapCovDeriv_curvature from
-  DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
-
-@[simp]
-theorem pullbackConnectionForm_id
-    (C : E → E →L[ℝ] W →L[ℝ] W) :
-    pullbackConnectionForm C id = C := by
-  funext x
-  simp only [pullbackConnectionForm, id_eq, fderiv_id, ContinuousLinearMap.comp_id]
-
-theorem pullbackConnectionForm_comp
-    {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
-    (C : E → E →L[ℝ] W →L[ℝ] W) {F : V → E} {G : U → V} {x : U}
-    (hF : DifferentiableAt ℝ F (G x)) (hG : DifferentiableAt ℝ G x) :
-    pullbackConnectionForm C (F ∘ G) x =
-      pullbackConnectionForm (pullbackConnectionForm C F) G x := by
-  simp only [pullbackConnectionForm, fderiv_comp x hF hG, Function.comp_apply,
-    ContinuousLinearMap.comp_assoc]
+open DifferentialGeometry.Geometry.Connection (bundleMapCovDeriv_curvature)
 
 theorem pullbackConnectionForm_contDiffAt
     {n : ℕ∞ω} {C : E → E →L[ℝ] W →L[ℝ] W} {F : V → E} {x : V}

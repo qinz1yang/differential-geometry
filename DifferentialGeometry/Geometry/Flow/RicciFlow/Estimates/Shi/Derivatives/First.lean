@@ -1,23 +1,23 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.AffineBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.AffineBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Parabolic (scalar_subsolution_affine_bound)
 
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
-open scoped Manifold ContDiff
+open _root_.Bundle Set
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -26,19 +26,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [CompleteSpace E] [T2Space M]
 
-def NablaRm04NormHeatBoundOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (nablaRmNormSq nablaRmNormLap rmNormSq : Real -> M -> Real) (cReact : Real) : Prop :=
-  ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
-    ∃ d : Real,
-      HasDerivWithinAt
-        (fun s : Real => nablaRmNormSq s x)
-        d
-        D.carrier
-        (t : Real) ∧
-      d <= nablaRmNormLap (t : Real) x +
-        cReact * Real.sqrt (rmNormSq (t : Real) x) * nablaRmNormSq (t : Real) x
-
 def bernsteinConstant (cReact alpha : Real) : Real :=
   (1 + cReact * alpha) * (1 + 16 * alpha)
 
@@ -46,8 +33,8 @@ omit [CompleteSpace E] [T2Space M] in
 theorem bernstein_first_derivative_estimate
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 < T)
     (u v uLap vLap reaction : Real -> M -> Real)
     (cReact K alpha : Real)
@@ -63,10 +50,10 @@ theorem bernstein_first_derivative_estimate
     (hreaction : ∀ t : Real, t ∈ Set.Icc 0 T -> ∀ x : M,
       |reaction t x| <= 16 * (v t x) ^ ((3 : Real) / 2))
     (huLap : ∀ t : Real, t ∈ Set.Icc 0 T -> 0 < t -> ∀ x : M,
-      DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
+      DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift (I := I) G t
         (fun _y : M => (0 : TangentSpace I _y)) (u t) x = uLap t x)
     (hvLap : ∀ t : Real, t ∈ Set.Icc 0 T -> 0 < t -> ∀ x : M,
-      DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
+      DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift (I := I) G t
         (fun _y : M => (0 : TangentSpace I _y)) (v t) x = vLap t x)
     (hu_space : ∀ t : Real, t ∈ Set.Icc 0 T -> 0 < t -> ∀ y : M,
       MDifferentiableAt I 𝓘(Real, Real) (u t) y)
@@ -127,7 +114,7 @@ theorem bernstein_first_derivative_estimate
       DifferentialGeometry.Analysis.Parabolic.parabolicOperatorWithDrift (I := I) G T X F t x <=
         b := by
     intro t ht htpos x
-    let τ : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D :=
+    let τ : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D :=
       ⟨t, hregular t ht htpos⟩
     obtain ⟨du, hdu_deriv, hdu_le⟩ := hu_heat τ x
     have hdv_deriv :
@@ -168,31 +155,31 @@ theorem bernstein_first_derivative_estimate
           (u t x + t * du) + β * (vLap t x + (-2 * u t x + reaction t x)) :=
       hFtime.derivWithin huniq
     have hheatF :
-        DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
+        DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift (I := I) G t
             (fun _y : M => (0 : TangentSpace I _y)) (F t) x =
           t * uLap t x + β * vLap t x := by
       have hcombo :
-          DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
+          DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift (I := I) G t
               (fun _y : M => (0 : TangentSpace I _y))
               (fun z : M => t * u t z + β * v t z) x =
-            t * DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
+            t * DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift (I := I) G t
                 (fun _y : M => (0 : TangentSpace I _y)) (u t) x +
-              β * DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
+              β * DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift (I := I) G t
                 (fun _y : M => (0 : TangentSpace I _y)) (v t) x :=
         by
-          simp only [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt]
+          simp only [Family.heatOperatorWithDrift_zero_drift, Family.heatOperator_eq_laplacianAt]
           have htu := mdifferentiableAt_gradientFun_const_mul (G.metric t) t
             (Filter.Eventually.of_forall (hu_space t ht htpos)) (hu_grad t ht htpos x)
           have hβv := mdifferentiableAt_gradientFun_const_mul (G.metric t) β
             (Filter.Eventually.of_forall (hv_space t ht htpos)) (hv_grad t ht htpos x)
           calc
-            _ = laplacianAt G t (t • u t) x + laplacianAt G t (β • v t) x :=
-              laplacianAt_add G t
+            _ = Family.laplacianAt G t (t • u t) x + Family.laplacianAt G t (β • v t) x :=
+              Family.laplacianAt_add G t
                 (fun z => (hu_space t ht htpos z).const_smul t)
                 (fun z => (hv_space t ht htpos z).const_smul β) htu hβv
             _ = _ := by
-              rw [laplacianAt_smul G t t (hu_space t ht htpos) (hu_grad t ht htpos x),
-                laplacianAt_smul G t β (hv_space t ht htpos) (hv_grad t ht htpos x)]
+              rw [Family.laplacianAt_smul G t t (hu_space t ht htpos) (hu_grad t ht htpos x),
+                Family.laplacianAt_smul G t β (hv_space t ht htpos) (hv_grad t ht htpos x)]
       have hFt : F t = (fun z : M => t * u t z + β * v t z) := rfl
       rw [hFt, hcombo, huLap t ht htpos x, hvLap t ht htpos x]
     have hParab :
@@ -315,4 +302,4 @@ theorem bernstein_first_derivative_estimate
   calc u t x * t = t * u t x := by ring
     _ <= bernsteinConstant cReact alpha * K ^ 2 := htu_le'
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

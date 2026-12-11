@@ -1,25 +1,54 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusDistance
-import DifferentialGeometry.Geometry.Curvature.Surface.FlatQuotientShift
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationExclusion
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+module
 
-/-!
-# FT2: translations of a flat `C^m` torus and LFR23's torus exclusion
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+public import DifferentialGeometry.Geometry.Comparison.Distortion
+public import Mathlib.Algebra.Order.Star.Real
+public import DifferentialGeometry.Analysis.InnerProductSpace.OneAddInner
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorGeometry
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTopology
+public import DifferentialGeometry.Geometry.Curvature.Surface.FlatQuotientShift
+public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusDistance
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
+public import Mathlib.Analysis.InnerProductSpace.OfNorm
+public import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBinding
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Convex.Uniform
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
 
-For a surface `M` diffeomorphic to `ℝ²/ℤ²` (`Φ : AddCircle 1 × AddCircle 1 ≃ₘ M`) carrying a
-flat `C^n` (`n ≥ 2`) metric whose distance is the Riemannian distance:
-
-* `exists_periodic_cover_of_diffeomorph_addCircle_prod`: the cover `cov : E → M`,
-  `cov z = Φ (↑(T z).1, ↑(T z).2)` (`T : E ≃L ℝ × ℝ`), is an onto smooth local diffeomorphism
-  whose fibres are the orbits of `ℤ v₁ + ℤ v₂`;
-* `exists_isometryEquiv_shift_segment_of_flat_torus` (the producer, route (ii)): a metric
-  segment of length `2s` is shifted by `s` by an isometry of `M` (descent of a translation of the
-  developed plane, `FlatQuotientShift.lean` + `FlatTorusDistance.lean`);
-* `false_of_flat_torus_of_endpoint_interval`: LFR23's torus case — no endpoint interval model
-  with `δ < 5/3` along a unit-speed segment of length `5` (W4-F7c's `false_of_translation_of_lt`);
-  `false_of_nonneg_torus_of_endpoint_interval` takes `K ≥ 0` instead of `K = 0` (SF-B2's periodic
-  Gauss–Bonnet gives flatness).
--/
+public section
 
 set_option autoImplicit false
 
@@ -34,36 +63,9 @@ section Cover
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private theorem injective_mfderiv_addCircle_comp (L : E →L[ℝ] ℝ) (y : E) :
-    ∀ u u', mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y u =
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y u' → L u = L u' := by
-  have hc : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) (L y) :=
-    AddCircle.contMDiff_coe.mdifferentiable (by simp) (L y)
-  have hl : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => L z) y :=
-    (L.contDiff (n := 1)).contMDiff.mdifferentiable (by simp) y
-  have hcomp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y =
-      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) (L y)).comp
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => L z) y) :=
-    mfderiv_comp (f := fun z => L z) (g := fun t : ℝ => (t : AddCircle (1 : ℝ))) y hc hl
-  have hL : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => L z) y = L := by
-    rw [mfderiv_eq_fderiv]
-    exact L.fderiv
-  intro u u' h
-  rw [hcomp, hL] at h
-  exact (AddCircle.bijective_mfderiv_coe (L y)).1 h
-
-private theorem exists_int_of_coe_eq {a b : ℝ} (h : (a : AddCircle (1 : ℝ)) = b) :
-    ∃ m : ℤ, b = a + m := by
-  have e : ((b - a : ℝ) : AddCircle (1 : ℝ)) = 0 := by rw [AddCircle.coe_sub, h, sub_self]
-  obtain ⟨m, hm⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp e
-  exact ⟨m, by rw [zsmul_eq_mul, mul_one] at hm; linarith⟩
-
 variable [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **The periodic cover of a torus.** For `Φ : AddCircle 1 × AddCircle 1 ≃ₘ M` there is an onto
-smooth local diffeomorphism `cov : E → M` periodic along a basis `(v₁, v₂)` whose fibres are
-exactly the orbits of `ℤ v₁ + ℤ v₂`. -/
 theorem exists_periodic_cover_of_diffeomorph_addCircle_prod (hE : Module.finrank ℝ E = 2)
     (Φ : (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), I⟯ M) :
     ∃ (cov : E → M) (v₁ v₂ : E), IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ cov ∧ Surjective cov ∧
@@ -86,8 +88,8 @@ theorem exists_periodic_cover_of_diffeomorph_addCircle_prod (hE : Module.finrank
     intro y u u' h
     rw [mfderiv_prodMk (h₁.mdifferentiableAt (by decide)) (h₂.mdifferentiableAt (by decide))]
       at h
-    have e1 := injective_mfderiv_addCircle_comp L₁ y u u' (congrArg Prod.fst h)
-    have e2 := injective_mfderiv_addCircle_comp L₂ y u u' (congrArg Prod.snd h)
+    have e1 := DifferentialGeometry.Geometry.Exponential.Flat.eq_of_mfderiv_addCircle_coe_eq L₁ y u u' (congrArg Prod.fst h)
+    have e2 := DifferentialGeometry.Geometry.Exponential.Flat.eq_of_mfderiv_addCircle_coe_eq L₂ y u u' (congrArg Prod.snd h)
     exact T.injective (Prod.ext e1 e2)
   have hcov_inj : ∀ y, Injective (mfderiv 𝓘(ℝ, E) I cov y) := by
     intro y
@@ -130,8 +132,8 @@ theorem exists_periodic_cover_of_diffeomorph_addCircle_prod (hE : Module.finrank
   refine ⟨cov, T.symm (1, 0), T.symm (0, 1), hcov, hsurj, hli, hper₁, hper₂,
     fun y y' h => ?_⟩
   have hp : pair y = pair y' := Φ.injective h
-  obtain ⟨n₁, hn₁⟩ := exists_int_of_coe_eq (congrArg Prod.fst hp)
-  obtain ⟨n₂, hn₂⟩ := exists_int_of_coe_eq (congrArg Prod.snd hp)
+  obtain ⟨n₁, hn₁⟩ := DifferentialGeometry.Geometry.exists_int_of_coe_eq (congrArg Prod.fst hp)
+  obtain ⟨n₂, hn₂⟩ := DifferentialGeometry.Geometry.exists_int_of_coe_eq (congrArg Prod.snd hp)
   refine ⟨n₁, n₂, T.injective ?_⟩
   rw [map_add, map_add, map_zsmul, map_zsmul, hT₁, hT₂]
   refine Prod.ext ?_ ?_
@@ -146,12 +148,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ∞ω}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- **FT2: the τ-producer on a flat `C^m` torus** (route (ii) of LFR23's torus exclusion). -/
 theorem exists_isometryEquiv_shift_segment_of_flat_torus (hE : Module.finrank ℝ E = 2)
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ x (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (√(k.inner x w w)))
@@ -164,12 +165,10 @@ theorem exists_isometryEquiv_shift_segment_of_flat_torus (hE : Module.finrank �
     exists_periodic_cover_of_diffeomorph_addCircle_prod hE Φ
   obtain ⟨Ψ, Λ, hΨs, hinv, hfibΨ, hle, hreal⟩ :=
     exists_developing_cover_of_flat hE k hn hnorm hcov hsurj hli hper₁ hper₂ hfib hflat
-  exact DifferentialGeometry.Analysis.exists_isometryEquiv_shift_segment_of_quotient hΨs hinv
+  exact DifferentialGeometry.Geometry.Curvature.Surface.exists_isometryEquiv_shift_segment_of_quotient hΨs hinv
     hfibΨ hle hreal hs hγ
 
-/-- **LFR23, torus case (flat form).** A flat `C^m` torus carries no endpoint interval model with
-`δ < 5/3` along a unit-speed segment of length `5` from `z₀`. -/
-theorem false_of_flat_torus_of_endpoint_interval (hE : Module.finrank ℝ E = 2)
+theorem false_of_flat_torus_of_almost_isometry_on_ball (hE : Module.finrank ℝ E = 2)
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ x (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (√(k.inner x w w)))
     (Φ : (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), I⟯ M)
@@ -185,9 +184,7 @@ theorem false_of_flat_torus_of_endpoint_interval (hE : Module.finrank ℝ E = 2)
   exact DifferentialGeometry.Geometry.Collapse.false_of_translation_of_lt hq0 hqnn hdist hδ hγ0
     hγ τ hτ0 hτs
 
-/-- **LFR23, torus case (`K ≥ 0` form).** As `false_of_flat_torus_of_endpoint_interval`, with
-nonnegative sectional curvature (flatness from SF-B2's periodic Gauss–Bonnet). -/
-theorem false_of_nonneg_torus_of_endpoint_interval (hE : Module.finrank ℝ E = 2)
+theorem false_of_nonneg_sectionalCurvature_torus_of_almost_isometry_on_ball (hE : Module.finrank ℝ E = 2)
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ x (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (√(k.inner x w w)))
     (Φ : (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), I⟯ M)
@@ -196,10 +193,67 @@ theorem false_of_nonneg_torus_of_endpoint_interval (hE : Module.finrank ℝ E = 
     (hdist : ∀ y ∈ closedBall z₀ 10, ∀ y' ∈ closedBall z₀ 10, |dist (q y) (q y') - dist y y'| ≤ δ)
     (hδ : δ < 5 / 3) {γ : ℝ → M} (hγ0 : γ 0 = z₀)
     (hγ : ∀ t ∈ Icc 0 5, ∀ t' ∈ Icc 0 5, dist (γ t) (γ t') = |t - t'|) : False :=
-  false_of_flat_torus_of_endpoint_interval hE k hn hnorm Φ
+  false_of_flat_torus_of_almost_isometry_on_ball hE k hn hnorm Φ
     (sectionalCurvature_eq_zero_of_diffeomorph_addCircle_prod hE k hn Φ hK) hq0 hqnn hdist hδ
     hγ0 hγ
 
 end Producer
 
 end Bundle.ContMDiffRiemannianMetric
+
+namespace Bundle.ContMDiffRiemannianMetric
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ∞ω}
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
+variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
+
+theorem exists_isometryEquiv_shift_segment_of_periodic_cover (hE : Module.finrank ℝ E = 2)
+    (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
+    (hnorm : ∀ x (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (√(k.inner x w w)))
+    {cov : E → M} (hcov : IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ cov) (hsurj : Surjective cov)
+    {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂]) (hper₁ : ∀ y, cov (y + v₁) = cov y)
+    (hper₂ : ∀ y, cov (y + v₂) = cov y)
+    (hfib : ∀ y y', cov y = cov y' → ∃ n₁ n₂ : ℤ, y' = y + (n₁ • v₁ + n₂ • v₂))
+    (hflat : ∀ x v w, k.sectionalCurvature x v w = 0)
+    {γ : ℝ → M} {s : ℝ} (hs : 0 ≤ s)
+    (hγ : ∀ t ∈ Icc 0 (2 * s), ∀ t' ∈ Icc 0 (2 * s), dist (γ t) (γ t') = |t - t'|) :
+    ∃ τ : M ≃ᵢ M, τ (γ 0) = γ s ∧ τ (γ s) = γ (2 * s) := by
+  obtain ⟨Ψ, Λ, hΨs, hinv, hfibΨ, hle, hreal⟩ :=
+    exists_developing_cover_of_flat hE k hn hnorm hcov hsurj hli hper₁ hper₂ hfib hflat
+  exact DifferentialGeometry.Geometry.Curvature.Surface.exists_isometryEquiv_shift_segment_of_quotient hΨs hinv
+    hfibΨ hle hreal hs hγ
+
+theorem exists_isometryEquiv_apply_eq_of_flat_torus (hE : Module.finrank ℝ E = 2)
+    (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
+    (hnorm : ∀ x (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (√(k.inner x w w)))
+    (Φ : (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), I⟯ M)
+    (hflat : ∀ x v w, k.sectionalCurvature x v w = 0) (x x' : M) :
+    ∃ τ : M ≃ᵢ M, τ x = x' := by
+  obtain ⟨cov, v₁, v₂, hcov, hsurj, hli, hper₁, hper₂, hfib⟩ :=
+    exists_periodic_cover_of_diffeomorph_addCircle_prod hE Φ
+  obtain ⟨Ψ, Λ, hΨs, hinv, hfibΨ, hle, hreal⟩ :=
+    exists_developing_cover_of_flat hE k hn hnorm hcov hsurj hli hper₁ hper₂ hfib hflat
+  obtain ⟨w, rfl⟩ := hΨs x
+  obtain ⟨w', rfl⟩ := hΨs x'
+  obtain ⟨τ, hτ⟩ := DifferentialGeometry.Geometry.Curvature.Surface.exists_isometryEquiv_translate hΨs hinv hfibΨ
+    hle hreal (w' - w)
+  exact ⟨τ, by rw [hτ, add_sub_cancel]⟩
+
+end Bundle.ContMDiffRiemannianMetric
+
+namespace DifferentialGeometry.Geometry.Curvature.Surface
+
+theorem complex_exists_isometryEquiv_shift_segment {γ : ℝ → ℂ} {s : ℝ} (hs : 0 ≤ s)
+    (hγ : ∀ t ∈ Set.Icc 0 (2 * s), ∀ t' ∈ Set.Icc 0 (2 * s), dist (γ t) (γ t') = |t - t'|) :
+    ∃ τ : ℂ ≃ᵢ ℂ, τ (γ 0) = γ s ∧ τ (γ s) = γ (2 * s) :=
+  exists_isometryEquiv_shift_segment_of_quotient (Ψ := id) (Λ := ⊥) Function.surjective_id
+    (fun w l hl => by rw [(AddSubgroup.mem_bot).mp hl, add_zero])
+    (fun w w' h => by rw [show w' = w from h.symm, sub_self]; exact zero_mem _)
+    (fun _ _ => le_rfl) (fun _ w' => ⟨w', rfl, rfl⟩) hs hγ
+
+end DifferentialGeometry.Geometry.Curvature.Surface

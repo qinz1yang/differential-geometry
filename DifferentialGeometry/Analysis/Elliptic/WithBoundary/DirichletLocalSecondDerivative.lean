@@ -1,19 +1,22 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
-import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductWeakLimitLocal
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
+public import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductWeakLimitLocal
+
+@[expose] public section
 
 noncomputable section
 
 open Filter Manifold MeasureTheory Metric Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Parabolic.Dirichlet
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -27,9 +30,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
-
 private theorem exists_ae_weak_partial_local_partial_of_diffQuot_bound
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω Ω₀ : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -124,7 +124,7 @@ theorem exists_lp_second_weak_derivative_of_local_diffQuot_bound
     apply self_subset_cthickening
     exact subset_tsupport η (by change η z ≠ 0; rw [hηone z hz]; norm_num)
   apply memWkp_two_of_hasWeakPartialDeriv (by norm_num) hΩ₀
-    ((memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs (v t)).memLp.mono_measure
+    ((memWkp_chartInverse q α hΩ hΩc hΩs (v t)).memLp.mono_measure
       (Measure.restrict_mono hsub le_rfl)) (g := fun i z => g i z)
   · intro i
     exact ⟨(Lp.memLp (g i)).mono_measure (Measure.restrict_mono hsub le_rfl),
@@ -132,7 +132,6 @@ theorem exists_lp_second_weak_derivative_of_local_diffQuot_bound
   · intro i
     exact DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ hsub
       (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (v t))
-
 
 theorem exists_lp_second_weak_derivative_of_local_diffQuot_bound_restrict
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω Ω₀ : Set EuStd}
@@ -182,4 +181,4 @@ theorem exists_lp_second_weak_derivative_of_local_diffQuot_bound_restrict
   · filter_upwards [hW, hvSeq] with t ht hvt
     simpa only [hvt] using ht
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

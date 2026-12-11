@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
-import DifferentialGeometry.Topology.Morse.Strip.Defs
-import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Analysis.Convex.Contractible
+module
+
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
+public import DifferentialGeometry.Topology.Morse.Strip.Defs
+public import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
@@ -85,9 +89,6 @@ theorem image_halfDisk_subset_image_diskInterior {M : Type*} (e : Disk n → M) 
 theorem isClosed_halfDisk : IsClosed (halfDisk n) :=
   isClosed_le (continuous_norm.comp continuous_subtype_val) continuous_const
 
-instance compactSpace_disk : CompactSpace (Disk n) :=
-  isCompact_iff_compactSpace.1 (isCompact_closedBall _ _)
-
 theorem isCompact_halfDisk : IsCompact (halfDisk n) := isClosed_halfDisk.isCompact
 
 theorem contractibleSpace_disk : ContractibleSpace (Disk n) :=
@@ -109,11 +110,11 @@ noncomputable def annulusDeform (n : ℕ) (p : I × Disk n) : Disk n :=
           ‖(p.1 : ℝ) • radialProj (p.2 : EuclideanSpace ℝ (Fin n))‖ := norm_add_le _ _
       _ = (1 - (p.1 : ℝ)) * ‖(p.2 : EuclideanSpace ℝ (Fin n))‖ +
           (p.1 : ℝ) * ‖radialProj (p.2 : EuclideanSpace ℝ (Fin n))‖ := by
-        rw [norm_smul, norm_smul, Real.norm_of_nonneg (one_minus_nonneg _),
+        rw [norm_smul, norm_smul, Real.norm_of_nonneg (one_sub_nonneg _),
           Real.norm_of_nonneg (nonneg _)]
       _ ≤ (1 - (p.1 : ℝ)) * 1 + (p.1 : ℝ) * 1 := by
         gcongr
-        · exact one_minus_nonneg _
+        · exact one_sub_nonneg _
         · exact mem_closedBall_zero_iff.1 p.2.2
         · exact nonneg _
         · exact norm_radialProj_le_one _
@@ -137,7 +138,7 @@ theorem norm_annulusDeform (t : I) {v : Disk n} (hv : (v : EuclideanSpace ℝ (F
       (1 - (t : ℝ)) * ‖(v : EuclideanSpace ℝ (Fin n))‖ + t := by
   have hn : 0 < ‖(v : EuclideanSpace ℝ (Fin n))‖ := norm_pos_iff.2 hv
   have hnn : 0 ≤ (1 - (t : ℝ)) + (t : ℝ) * ‖(v : EuclideanSpace ℝ (Fin n))‖⁻¹ := by
-    have := one_minus_nonneg t
+    have := one_sub_nonneg t
     have := nonneg t
     positivity
   rw [coe_annulusDeform, radialProj, smul_smul, ← add_smul, norm_smul, Real.norm_of_nonneg hnn,
@@ -177,10 +178,6 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M]
 noncomputable def isChartDisk.rangeHomeomorph (he : isChartDisk e) : Disk n ≃ₜ range e :=
   he.isClosedEmbedding.isEmbedding.toHomeomorph
 
-@[simp] theorem isChartDisk.rangeHomeomorph_symm_apply (he : isChartDisk e) (v : Disk n) :
-    he.rangeHomeomorph.symm ⟨e v, mem_range_self v⟩ = v :=
-  _root_.Topology.IsEmbedding.toHomeomorph_symm_apply _ v
-
 noncomputable def isChartDisk.annulusHomotopy (he : isChartDisk e) (p : I × M) : M := by
   classical
   exact if hx : p.2 ∈ range e then
@@ -188,7 +185,7 @@ noncomputable def isChartDisk.annulusHomotopy (he : isChartDisk e) (p : I × M) 
 
 theorem isChartDisk.annulusHomotopy_apply (he : isChartDisk e) (t : I) (v : Disk n) :
     he.annulusHomotopy (t, e v) = e (annulusDeform n (t, v)) := by
-  simp [isChartDisk.annulusHomotopy, mem_range_self v]
+  simp [isChartDisk.annulusHomotopy, isChartDisk.rangeHomeomorph, mem_range_self v]
 
 theorem isChartDisk.annulusHomotopy_of_notMem (he : isChartDisk e) (t : I) {x : M}
     (hx : x ∉ range e) : he.annulusHomotopy (t, x) = x := by
@@ -232,7 +229,7 @@ theorem isChartDisk.continuousOn_annulusHomotopy (he : isChartDisk e) {S : Set (
     obtain ⟨v, hv, hq⟩ := q.2.2
     have : (⟨(q : I × M).2, hmem q⟩ : range e) = ⟨e v, mem_range_self v⟩ := Subtype.ext hq.symm
     change (he.rangeHomeomorph.symm ⟨(q : I × M).2, hmem q⟩ : EuclideanSpace ℝ (Fin n)) ≠ 0
-    rw [this, he.rangeHomeomorph_symm_apply]
+    rw [this, isChartDisk.rangeHomeomorph, _root_.Topology.IsEmbedding.toHomeomorph_symm_apply]
     exact hS v hv
 
 theorem isChartDisk.isHomotopyEquivInclusion_annulus (he : isChartDisk e) {ρ : ℝ} (hρ : 0 ≤ ρ)

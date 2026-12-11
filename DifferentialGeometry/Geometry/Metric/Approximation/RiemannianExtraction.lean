@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Comparison.RiemannianCovering
-import DifferentialGeometry.Geometry.Metric.Approximation.CeilComparisonExtraction
-import Mathlib.Order.Filter.AtTopBot.Tendsto
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Tendsto
+public import DifferentialGeometry.Geometry.Comparison.RiemannianCovering
+public import DifferentialGeometry.Geometry.Metric.Approximation.CeilComparisonExtraction
+
+public section
 
 set_option autoImplicit false
 open Set Metric Filter DifferentialGeometry
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Comparison
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -33,7 +36,7 @@ theorem eventual_internal_nets_of_growing_sectional_lower_bound
   filter_upwards [hκzero.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1)),
     hρ.eventually (eventually_gt_atTop (8 * R))] with i hki hri
   exact exists_closedBall_net_of_sectional_lower_bound (g i) (hmetric i) (p i)
-    hki.le hR hε (fun y hy => hsec i y (ball_subset_ball hri.le hy))
+    hki.le hR hε (fun y hy => hsec i y (_root_.Metric.ball_subset_ball hri.le hy))
 
 theorem exists_pointed_limit_of_growing_sectional_lower_bound
     (g : ∀ i, SmoothRiemannianMetric I (X i))
@@ -86,7 +89,7 @@ theorem exists_pointed_limit_of_growing_sectional_lower_bound
     filter_upwards [hρ.eventually (eventually_gt_atTop (8 * R))] with i hri
     exact fourPointComparison_of_sectional_lower_bound_on_eight_ball
       (g i) (hmetric i) (p i) (hκ i)
-      (fun y hy => hsec i y (ball_subset_ball hri.le hy))
+      (fun y hy => hsec i y (_root_.Metric.ball_subset_ball hri.le hy))
   obtain ⟨Y, m, q, φ, hφ, hcomplete, hproper, hconv, hdimY, hcomp, hsegments, hside, hnets⟩ :=
     exists_geodesic_pointedGHConverges_of_ceil_covering_and_comparison
       p (Module.finrank ℝ E) B hB hcover hcurves hκ hκzero hcompare
@@ -101,4 +104,4 @@ theorem exists_pointed_limit_of_growing_sectional_lower_bound
     ring
   rwa [heq] at hcard
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -3,16 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskShrink
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.Homeomorph.Alexander
-import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import DifferentialGeometry.Topology.Manifold.DiskIsotopy
+
+public section
 
 open Set Metric Topology Schoenflies
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-open DifferentialGeometry.Topology.PlanarJordan
 
 theorem exists_openPartialHomeomorph_ball_of_closedBall_embedding
     {S : Type*} [TopologicalSpace S] [ChartedSpace Plane S]
@@ -63,146 +64,124 @@ theorem exists_isotopy_closedBall_embedding_onto
           Continuous (fun p : ℝ × S => (G p.1).symm p.2) ∧ G 0 = Homeomorph.refl S ∧
           (∃ K : Set S, IsCompact K ∧ K ⊆ W ∧ ∀ t, EqOn (G t) id Kᶜ) ∧
           G 1 '' range e = range g := by
-  classical
-  obtain ⟨s, hs0, hs1, G₁, hG₁c, hG₁ci, hG₁0, ⟨K₁, hK₁c, hK₁W, hK₁fix⟩, hG₁img⟩ :=
-    exists_isotopy_shrink_closedBall_embedding e he hinj hW hDW
-  obtain ⟨κ, hκs, hκe⟩ := exists_openPartialHomeomorph_ball_of_closedBall_embedding e he hinj
-  have hκt : κ.target ⊆ range e := by
-    intro y hy
-    have hx := κ.map_target hy
-    rw [hκs] at hx
-    exact ⟨⟨κ.symm y, ball_subset_closedBall hx⟩,
-      (hκe ⟨κ.symm y, ball_subset_closedBall hx⟩ hx).symm.trans (κ.right_inv hy)⟩
-  have hsub : ball (0 : Plane) s ⊆ κ.source := by
-    rw [hκs]
-    exact ball_subset_ball hs1.le
-  refine ⟨κ '' ball 0 s, κ.isOpen_image_of_subset_source isOpen_ball hsub,
-    ⟨κ 0, 0, mem_ball_self hs0, rfl⟩, ?_, ?_⟩
-  · rintro _ ⟨x, hx, rfl⟩
-    exact hDW (hκt (κ.map_source (hsub hx)))
-  intro g hg hginj hgO
-  have hgt : ∀ v, g v ∈ κ.target := by
-    intro v
-    obtain ⟨x, hx, hxe⟩ := hgO ⟨v, rfl⟩
-    rw [← hxe]
-    exact κ.map_source (hsub hx)
-  let g' : closedBall (0 : Plane) 1 → Plane := fun v => κ.symm (g v)
-  have hg'c : Continuous g' := κ.continuousOn_symm.comp_continuous hg hgt
-  have hg'inj : Function.Injective g' := fun v w h => hginj (κ.symm.injOn (hgt v) (hgt w) h)
-  have hg'ball : ∀ v, g' v ∈ ball (0 : Plane) s := by
-    intro v
-    obtain ⟨x, hx, hxe⟩ := hgO ⟨v, rfl⟩
-    change κ.symm (g v) ∈ _
-    rw [← hxe, κ.left_inv (hsub hx)]
-    exact hx
-  obtain ⟨Φ, hΦ⟩ := exists_homeomorph_extending_closedBall_embedding g' hg'c hg'inj
-  have hΦB : Φ '' closedBall (0 : Plane) 1 = range g' := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨⟨x, hx⟩, (hΦ ⟨x, hx⟩).symm⟩
-    · rintro ⟨v, rfl⟩
-      exact ⟨v.val, v.2, hΦ v⟩
-  have hΨ : (Homeomorph.smulOfNeZero s hs0.ne' : Plane ≃ₜ Plane) '' closedBall (0 : Plane) 1 =
-      closedBall 0 s := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      rw [mem_closedBall_zero_iff] at hx ⊢
-      change ‖s • x‖ ≤ s
-      rw [norm_smul, Real.norm_of_nonneg hs0.le]
-      nlinarith [norm_nonneg x]
-    · intro hy
-      refine ⟨s⁻¹ • y, ?_, ?_⟩
-      · rw [mem_closedBall_zero_iff, norm_smul, norm_inv, Real.norm_of_nonneg hs0.le,
-          inv_mul_le_iff₀ hs0, mul_one]
-        exact mem_closedBall_zero_iff.mp hy
-      · change s • s⁻¹ • y = y
-        rw [smul_inv_smul₀ hs0.ne']
-  let φ₁ : closedBall (0 : Plane) s ≃ₜ closedBall (0 : Plane) 1 :=
-    (((Homeomorph.smulOfNeZero s hs0.ne' : Plane ≃ₜ Plane).image
-      (closedBall (0 : Plane) 1)).trans (Homeomorph.setCongr hΨ)).symm
-  let φ₂ : (Φ '' closedBall (0 : Plane) 1 : Set Plane) ≃ₜ closedBall (0 : Plane) 1 :=
-    (Φ.image (closedBall (0 : Plane) 1)).symm
-  have hC₁ := closure_inside_frontier_eq_of_homeomorphClosedBall φ₁
-  have hC₂ := closure_inside_frontier_eq_of_homeomorphClosedBall φ₂
-  set t₁ : ℝ := (1 + s) / 2 with ht₁
-  have hU₁ : closedBall (0 : Plane) s ⊆ ball 0 t₁ := closedBall_subset_ball (by linarith)
-  have hU₂ : Φ '' closedBall (0 : Plane) 1 ⊆ ball 0 t₁ := by
-    rw [hΦB]
-    rintro _ ⟨v, rfl⟩
-    exact ball_subset_ball (by linarith) (hg'ball v)
-  obtain ⟨m, hm, hmfix⟩ := Homeomorph.exists_image_closed_region_eqOn_compl
-    (isJordanCurve_frontier_of_homeomorphClosedBall φ₁)
-    (isJordanCurve_frontier_of_homeomorphClosedBall φ₂) isOpen_ball
-    (convex_ball (0 : Plane) t₁).isPreconnected (by rw [hC₁]; exact hU₁) (by rw [hC₂]; exact hU₂)
-  rw [hC₁, hC₂] at hm
-  obtain ⟨H, hHc, hHci, hH0, hH1, hHfix, -, -⟩ := m.alexander_trick (R := t₁) (by linarith) hmfix
-  have hHfix' : ∀ p, EqOn (H p) id (closedBall (0 : Plane) t₁)ᶜ ∧
-      EqOn (H p).symm id (closedBall (0 : Plane) t₁)ᶜ := fun p =>
-    ⟨(hHfix p).1.mono (compl_subset_compl.mpr ball_subset_closedBall),
-      (hHfix p).2.mono (compl_subset_compl.mpr ball_subset_closedBall)⟩
-  have hCs : closedBall (0 : Plane) t₁ ⊆ κ.source := by
-    rw [hκs]
-    exact closedBall_subset_ball (by linarith)
-  obtain ⟨J, hJc, hJci, hJeq, hJfix⟩ := κ.symm.exists_conjugate_homeomorph_family H hHc hHci
-    (isCompact_closedBall _ _) (by rw [OpenPartialHomeomorph.symm_target]; exact hCs) hHfix'
-  let G : ℝ → S ≃ₜ S := fun t => (G₁ t).trans (J t)
-  have hGc : Continuous (fun p : ℝ × S => G p.1 p.2) :=
-    hJc.comp (continuous_fst.prodMk hG₁c)
-  have hGci : Continuous (fun p : ℝ × S => (G p.1).symm p.2) :=
-    hG₁ci.comp (continuous_fst.prodMk hJci)
-  have hG0 : G 0 = Homeomorph.refl S := by
-    ext y
-    change J 0 (G₁ 0 y) = y
-    rw [hG₁0, (hJeq 0 _).1, hH0]
-    change κ.symm.conjugateMap (Homeomorph.refl Plane) y = y
-    by_cases hy : y ∈ κ.symm.source
-    · rw [κ.symm.conjugateMap_of_mem _ hy]
-      exact κ.symm.left_inv hy
-    · exact κ.symm.conjugateMap_of_notMem _ hy
-  have hKc : IsCompact (K₁ ∪ κ '' closedBall (0 : Plane) t₁) :=
-    hK₁c.union ((isCompact_closedBall _ _).image_of_continuousOn (κ.continuousOn.mono hCs))
-  have hKW : K₁ ∪ κ '' closedBall (0 : Plane) t₁ ⊆ W := union_subset hK₁W (by
-    rintro _ ⟨x, hx, rfl⟩
-    exact hDW (hκt (κ.map_source (hCs hx))))
-  have hKfix : ∀ t, EqOn (G t) id (K₁ ∪ κ '' closedBall (0 : Plane) t₁)ᶜ := by
-    intro t y hy
-    rw [mem_compl_iff, mem_union, not_or] at hy
-    have hyC : y ∉ κ.symm.symm '' closedBall (0 : Plane) t₁ := by
-      rw [OpenPartialHomeomorph.symm_symm]
-      exact hy.2
-    change J t (G₁ t y) = y
-    rw [hK₁fix t hy.1]
-    exact (hJfix t).1 hyC
-  refine ⟨G, hGc, hGci, hG0, ⟨_, hKc, hKW, hKfix⟩, ?_⟩
-  have himg : G 1 '' range e = J 1 '' (G₁ 1 '' range e) := by
-    rw [← image_comp]
-    rfl
-  have hD : e '' {v : closedBall (0 : Plane) 1 | ‖v.val‖ ≤ s} = κ '' closedBall 0 s := by
-    ext y
-    constructor
-    · rintro ⟨v, hv, rfl⟩
-      exact ⟨v.val, mem_closedBall_zero_iff.mpr hv,
-        hκe v (mem_ball_zero_iff.mpr (lt_of_le_of_lt hv hs1))⟩
-    · rintro ⟨x, hx, rfl⟩
-      have hx1 : x ∈ closedBall (0 : Plane) 1 := closedBall_subset_closedBall hs1.le hx
-      exact ⟨⟨x, hx1⟩, mem_closedBall_zero_iff.mp hx, (hκe ⟨x, hx1⟩
-        (mem_ball_zero_iff.mpr (lt_of_le_of_lt (mem_closedBall_zero_iff.mp hx) hs1))).symm⟩
-  have hJκ : ∀ x ∈ ball (0 : Plane) 1, J 1 (κ x) = κ (m x) := by
-    intro x hx
-    have hxs : x ∈ κ.source := by
-      rw [hκs]
-      exact hx
-    rw [(hJeq 1 _).1, κ.symm.conjugateMap_of_mem _ (κ.map_source hxs), κ.left_inv hxs, hH1]
-    rfl
-  rw [himg, hG₁img, hD]
-  calc J 1 '' (κ '' closedBall (0 : Plane) s) = κ '' (m '' closedBall (0 : Plane) s) := by
-        rw [← image_comp, ← image_comp]
-        exact image_congr fun x hx => hJκ x (closedBall_subset_ball (by linarith) hx)
-    _ = κ '' range g' := by rw [hm, hΦB]
-    _ = range g := by
-        rw [← range_comp]
-        exact congrArg range (funext fun v => κ.right_inv (hgt v))
+  obtain ⟨O, hO, hOne, -, hOW, hforall⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_ambient_isotopy_closedBall_embedding e he hinj hW hDW
+  exact ⟨O, hO, hOne, hOW, hforall⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear
+
+section
+
+open Set Metric Topology Schoenflies
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+theorem conjugateMap_localExtension_apply
+    {S : Type*} [TopologicalSpace S] {e : closedBall (0 : Plane) 1 → S}
+    {κ : OpenPartialHomeomorph Plane S}
+    (hκe : ∀ v : closedBall (0 : Plane) 1, v.val ∈ κ.source → κ v.val = e v)
+    (hκc : ∀ v : closedBall (0 : Plane) 1, e v ∈ κ.target → v.val ∈ κ.source)
+    (σ : Plane ≃ₜ Plane) {C : Set Plane} (hCs : C ⊆ κ.source) (hσ : EqOn σ id Cᶜ)
+    (v : closedBall (0 : Plane) 1) (hv : σ v.val ∈ closedBall (0 : Plane) 1) :
+    κ.symm.conjugateMap σ (e v) = e ⟨σ v.val, hv⟩ := by
+  by_cases h : e v ∈ κ.target
+  · have hvs := hκc v h
+    have hsymm : κ.symm (e v) = v.val := by
+      rw [← hκe v hvs, κ.left_inv hvs]
+    have hσs : σ v.val ∈ κ.source := by
+      by_contra hn
+      have hnC : σ v.val ∉ C := fun hc => hn (hCs hc)
+      have heq : σ (σ v.val) = σ v.val := hσ hnC
+      rw [σ.injective heq] at hn
+      exact hn hvs
+    rw [κ.symm.conjugateMap_of_mem _ (by rwa [κ.symm_source]), hsymm]
+    change κ (σ v.val) = _
+    exact hκe ⟨σ v.val, hv⟩ hσs
+  · have hvs : v.val ∉ κ.source := fun hs => h (by rw [← hκe v hs]; exact κ.map_source hs)
+    have hσv : σ v.val = v.val := hσ (fun hc => hvs (hCs hc))
+    rw [κ.symm.conjugateMap_of_notMem _ (by rwa [κ.symm_source])]
+    congr 1
+    exact Subtype.ext hσv.symm
+
+theorem exists_isotopy_shrink_closedBall_embedding
+    {S : Type*} [TopologicalSpace S] [T2Space S] [ChartedSpace Plane S]
+    (e : closedBall (0 : Plane) 1 → S) (he : Continuous e) (hinj : Function.Injective e)
+    {W : Set S} (hW : IsOpen W) (hDW : range e ⊆ W) :
+    ∃ s : ℝ, 0 < s ∧ s < 1 ∧ ∃ G : ℝ → S ≃ₜ S,
+      Continuous (fun p : ℝ × S => G p.1 p.2) ∧
+      Continuous (fun p : ℝ × S => (G p.1).symm p.2) ∧
+      G 0 = Homeomorph.refl S ∧
+      (∃ K : Set S, IsCompact K ∧ K ⊆ W ∧ ∀ t, EqOn (G t) id Kᶜ) ∧
+      G 1 '' range e = e '' {v | ‖v.val‖ ≤ s} := by
+  classical
+  obtain ⟨O, hO, -, hzeroO, hOW, hforall⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_ambient_isotopy_closedBall_embedding
+      e he hinj hW hDW
+  have hnhds : e ⁻¹' O ∈ 𝓝 (0 : closedBall (0 : Plane) 1) :=
+    (hO.preimage he).mem_nhds hzeroO
+  obtain ⟨δ, hδ, hδO⟩ := Metric.mem_nhds_iff.mp hnhds
+  set s : ℝ := min (δ / 2) (1 / 2) with hsdef
+  have hs0 : 0 < s := lt_min (by linarith) (by norm_num)
+  have hs1 : s < 1 := lt_of_le_of_lt (min_le_right _ _) (by norm_num)
+  have hsδ : s < δ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
+  let D : Set (closedBall (0 : Plane) 1) := {v | ‖v.val‖ ≤ s}
+  have hDsub : e '' D ⊆ O := by
+    rintro y ⟨v, hv, rfl⟩
+    apply hδO
+    change dist v (0 : closedBall (0 : Plane) 1) < δ
+    have hdist : dist v (0 : closedBall (0 : Plane) 1) = ‖v.val‖ := by
+      change dist (v : Plane) (0 : Plane) = ‖(v : Plane)‖
+      simp
+    rw [hdist]
+    exact lt_of_le_of_lt hv hsδ
+  have hmem : ∀ v : closedBall (0 : Plane) 1,
+      s • (v : Plane) ∈ closedBall (0 : Plane) 1 := by
+    intro v
+    rw [mem_closedBall_zero_iff, norm_smul, Real.norm_of_nonneg hs0.le]
+    calc s * ‖(v : Plane)‖ ≤ 1 * 1 :=
+          mul_le_mul hs1.le (mem_closedBall_zero_iff.mp v.2) (norm_nonneg _) (by norm_num : (0 : ℝ) ≤ 1)
+      _ = 1 := one_mul 1
+  let g : closedBall (0 : Plane) 1 → S := fun v => e ⟨s • (v : Plane), hmem v⟩
+  have hΦ : Continuous (fun v : closedBall (0 : Plane) 1 =>
+      (⟨s • (v : Plane), hmem v⟩ : closedBall (0 : Plane) 1)) :=
+    Continuous.subtype_mk (continuous_subtype_val.const_smul s) hmem
+  have hgc : Continuous g := he.comp hΦ
+  have hginj : Function.Injective g := by
+    intro v w hvw
+    have hv := congrArg Subtype.val (hinj hvw)
+    apply Subtype.ext
+    have hsne : s ≠ 0 := hs0.ne'
+    have hv' : s⁻¹ • (s • (v : Plane)) = s⁻¹ • (s • (w : Plane)) :=
+      congrArg (fun z : Plane => s⁻¹ • z) hv
+    simpa only [smul_smul, inv_mul_cancel₀ hsne, one_smul] using hv'
+  have hgrange : range g = e '' D := by
+    ext y
+    constructor
+    · rintro ⟨v, rfl⟩
+      let w : closedBall (0 : Plane) 1 := ⟨s • (v : Plane), hmem v⟩
+      refine ⟨w, ?_, rfl⟩
+      change ‖(s • (v : Plane))‖ ≤ s
+      rw [norm_smul, Real.norm_of_nonneg hs0.le]
+      calc s * ‖(v : Plane)‖ ≤ s * 1 :=
+            mul_le_mul_of_nonneg_left (mem_closedBall_zero_iff.mp v.2) hs0.le
+        _ = s := mul_one s
+    · rintro ⟨w, hw, rfl⟩
+      change ‖(w : Plane)‖ ≤ s at hw
+      let v : closedBall (0 : Plane) 1 := ⟨s⁻¹ • (w : Plane), by
+        rw [mem_closedBall_zero_iff, norm_smul, norm_inv, Real.norm_of_nonneg hs0.le]
+        rw [inv_mul_le_iff₀ hs0]
+        simpa [mul_one] using hw⟩
+      refine ⟨v, ?_⟩
+      apply congrArg e
+      apply Subtype.ext
+      change s • (s⁻¹ • (w : Plane)) = (w : Plane)
+      rw [smul_smul, mul_inv_cancel₀ hs0.ne', one_smul]
+  have hsubg : range g ⊆ O := by
+    rw [hgrange]
+    exact hDsub
+  obtain ⟨G, hGc, hGci, hG0, hK, hGimg⟩ := hforall g hgc hginj hsubg
+  refine ⟨s, hs0, hs1, G, hGc, hGci, hG0, hK, ?_⟩
+  rw [hGimg, hgrange]
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end

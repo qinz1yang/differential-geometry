@@ -2,15 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.GromovProduct
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
+public import Mathlib.Algebra.Order.Ring.Star
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
+public import Mathlib.Analysis.Complex.Trigonometric
+
+@[expose] public section
+
+open Filter
 
 namespace DifferentialGeometry.AsymptoticRays
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicAction DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary DifferentialGeometry.BoundaryTopology
-open DifferentialGeometry.HyperbolicConvexity DifferentialGeometry.GromovBoundary
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 
@@ -91,7 +98,11 @@ noncomputable def rayTo (o : HUpper n) (ξ : BoundaryH n) (t : ℝ) : HUpper n w
         · rw [hu0.symm, mul_zero]
           exact mul_pos hcosh hA
         · exact mul_lt_mul hsinc hB.le hupos hcosh.le
-    rw [tc_add, tc_smul, tc_smul]
+    have hcosh_tc : tc (Real.cosh t • o.val) = Real.cosh t * tc o.val := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.cosh t) o.val (Sum.inr 0)
+    have hsinh_tc : tc (Real.sinh t • dirTo o ξ) = Real.sinh t * tc (dirTo o ξ) := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.sinh t) (dirTo o ξ) (Sum.inr 0)
+    rw [tc_add, hcosh_tc, hsinh_tc]
     linarith [hstep1, hstep2, hA, hcosh]
 
 theorem rayTo_zero (o : HUpper n) (ξ : BoundaryH n) : rayTo o ξ 0 = o := by
@@ -139,7 +150,11 @@ theorem radial_rayTo (o : HUpper n) (ξ : BoundaryH n) (t : ℝ) :
   have htc : tc (rayTo o ξ t).val
       = Real.cosh t * tc o.val + Real.sinh t * tc (dirTo o ξ) := by
     change tc (Real.cosh t • o.val + Real.sinh t • dirTo o ξ) = _
-    rw [tc_add, tc_smul, tc_smul]
+    have hcosh_tc : tc (Real.cosh t • o.val) = Real.cosh t * tc o.val := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.cosh t) o.val (Sum.inr 0)
+    have hsinh_tc : tc (Real.sinh t • dirTo o ξ) = Real.sinh t * tc (dirTo o ξ) := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.sinh t) (dirTo o ξ) (Sum.inr 0)
+    rw [tc_add, hcosh_tc, hsinh_tc]
   have hc : (0:ℝ) < Real.cosh t := Real.cosh_pos t
   have h1 : Real.cosh t * tc o.val + Real.sinh t * tc (dirTo o ξ)
       = Real.cosh t * (tc o.val + (Real.sinh t / Real.cosh t) * tc (dirTo o ξ)) := by
@@ -206,7 +221,10 @@ theorem tendsto_rayTo (o : HUpper n) (ξ : BoundaryH n) :
         neg_add_cancel, add_zero]
     exact this
   have hid2 : tc o.val + tc (dirTo o ξ) = (- lorB o.val ξ.val)⁻¹ := by
-    rw [← tc_add, hid1, tc_smul, ξ.tc_eq, mul_one]
+    have hsmul : tc ((- lorB o.val ξ.val)⁻¹ • ξ.val) =
+        (- lorB o.val ξ.val)⁻¹ * tc ξ.val := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (- lorB o.val ξ.val)⁻¹ ξ.val (Sum.inr 0)
+    rw [← tc_add, hid1, hsmul, ξ.tc_eq, mul_one]
   have hlimid : (tc o.val + tc (dirTo o ξ))⁻¹ • (o.val + dirTo o ξ) = ξ.val := by
     rw [hid2, hid1, smul_smul, inv_mul_cancel₀ (inv_ne_zero (neg_ne_zero.mpr hL)),
       one_smul]
@@ -276,10 +294,6 @@ theorem lorB_dirTo_right (o₁ o₂ : HUpper n) (ξ : BoundaryH n) :
       = - lorB o₂.val ξ.val / lorB o₁.val ξ.val - lorB o₁.val o₂.val := by
   rw [lorB_comm (dirTo o₁ ξ) o₂.val, lorB_left_dirTo o₂ o₁ ξ, lorB_comm o₂.val o₁.val]
 
-theorem cosh_sub_sinh (t : ℝ) : Real.cosh t - Real.sinh t = Real.exp (-t) := by
-  rw [Real.cosh_eq, Real.sinh_eq]
-  ring
-
 theorem cosh_dist_rayTo_rayTo (o₁ o₂ : HUpper n) (ξ : BoundaryH n) (t : ℝ) :
     Real.cosh (dist (rayTo o₁ ξ t) (rayTo o₂ ξ t))
       = (lorB o₁.val ξ.val / lorB o₂.val ξ.val + lorB o₂.val ξ.val / lorB o₁.val ξ.val) / 2
@@ -313,7 +327,7 @@ theorem dist_rayTo_rayTo_le (o₁ o₂ : HUpper n) (ξ : BoundaryH n) {t : ℝ} 
   have hS2 : 2 ≤ S :=
     two_le_div_add_div (lorB_hUpper_boundary_neg o₁ ξ) (lorB_hUpper_boundary_neg o₂ ξ)
   have hE : (Real.cosh t - Real.sinh t) ^ 2 = Real.exp (-(2 * t)) := by
-    rw [cosh_sub_sinh, sq, ← Real.exp_add,
+    rw [Real.cosh_sub_sinh, sq, ← Real.exp_add,
       show (-t + -t : ℝ) = -(2 * t) from by ring]
   have hE0 : (0:ℝ) < Real.exp (-(2 * t)) := Real.exp_pos _
   have hE1 : Real.exp (-(2 * t)) ≤ 1 := by

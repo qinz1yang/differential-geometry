@@ -1,16 +1,20 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Matrix Filter
-  DifferentialGeometry.Tensor.Coordinates
+  DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped Manifold Topology ContDiff ENNReal Matrix BigOperators
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -133,7 +137,7 @@ theorem first_var_local
     [T2Space M] [CompactSpace M]
     {g_fam : Real → SmoothRiemannianMetric I M}
     {f : Real → M → Real} {U : Set Real} {t : Real}
-    (hg : MetricFamilyRegularAt (I := I) g_fam t)
+    (hg : MetricFamilyRegularAt (I := I) g_fam)
     (hU : IsOpen U) (ht : t ∈ U)
     (hf : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       (fun p : Real × M => f p.1 p.2) (U ×ˢ Set.univ)) :
@@ -156,7 +160,7 @@ theorem first_var_local
     exact hf.comp_contMDiff hinner (fun p => ⟨hρmem p.1, Set.mem_univ p.2⟩)
   let F' : C^∞⟮𝓘(Real, Real).prod I, Real × M; Real⟯ :=
     ⟨fun p : Real × M => f' p.1 p.2, hf'smooth⟩
-  have hf'reg : FunctionRegularAt f' t := by
+  have hf'reg : FunctionRegularAt f' := by
     refine
       { hasDerivAt_time := ?_
         continuous_joint := hf'smooth.continuous
@@ -170,7 +174,7 @@ theorem first_var_local
         exact hslice.differentiable (by simp) s
       exact hdiff.hasDerivAt
     · exact (DifferentialGeometry.contMDiff_partial_deriv_fst I F').continuous
-  have hvariation := first_variation_of_volume (I := I) (M := M) hg hf'reg
+  have hvariation := first_variation_of_volume (I := I) (M := M) (t₀ := t) hg hf'reg
   have hmass_eq :
       (fun s : Real =>
         ∫ x, f' s x ∂(riemannianMeasureFamily (I := I) (M := M) g_fam s)) =ᶠ[𝓝 t]
@@ -207,7 +211,7 @@ theorem exists_metricFamilyRegularAt_eventuallyEq
           chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
         (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ g' : Real → SmoothRiemannianMetric I M,
-      MetricFamilyRegularAt (I := I) g' t ∧ g' =ᶠ[𝓝 t] g_fam := by
+      MetricFamilyRegularAt (I := I) g' ∧ g' =ᶠ[𝓝 t] g_fam := by
   classical
   obtain ⟨ρ, hρsmooth, hρmem, hρeq⟩ := exists_time_retract hU ht
   let g' : Real → SmoothRiemannianMetric I M := fun s => g_fam (ρ s)
@@ -227,7 +231,7 @@ theorem exists_metricFamilyRegularAt_eventuallyEq
         (trivializationAt E (TangentSpace I) x₀).baseSet)
       exact ⟨hρmem p.1, hp.2⟩)
     exact hcomp.congr (by intro p hp; rfl)
-  have hg'reg : MetricFamilyRegularAt (I := I) g' t := by
+  have hg'reg : MetricFamilyRegularAt (I := I) g' := by
     refine
       { hasDerivAt_chartGramMatrix := ?_
         continuousOn_chartGramMatrix := ?_
@@ -362,4 +366,4 @@ theorem first_var_joint
     rw [htrace_eq x]
   exact (hvariation.congr_deriv hvalue).congr_of_eventuallyEq hmass_eq.symm
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Family

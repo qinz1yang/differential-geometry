@@ -1,20 +1,24 @@
-import DifferentialGeometry.Geometry.Neck.FiniteDisjointBarriers
-import DifferentialGeometry.Topology.Connected.CompactComponentUnion
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
-import Batteries.Tactic.OpenPrivate
+module
 
-open private SpatialNeck.signedLevelChart SpatialNeck.signedLevelChart_apply
-  SpatialNeck.signedLevelChart_source from DifferentialGeometry.Geometry.Neck.FiniteDisjointBarriers
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Neck.FiniteDisjointBarriers
+public import DifferentialGeometry.Topology.Connected.CompactComponentUnion
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
+import all DifferentialGeometry.Geometry.Neck.FiniteDisjointBarriers
+
+public section
+
+open DifferentialGeometry.Geometry.Neck.SpatialNeck (signedLevelChart signedLevelChart_apply signedLevelChart_source)
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u v
 
@@ -22,8 +26,8 @@ theorem exists_compact_region_of_finite_spatial_neck_barriers_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (ι : Type v) (p : ι → M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (ι : Type v) (p : ι → M)
           (nk : ∀ i, SpatialNeck g eps (p i)) (a : ι → ℝ) (s : Finset ι),
           (∀ i ∈ s, |a i| ≤ 3) →
           ∀ (A : ℝ) (P : Set M), IsCompact P →
@@ -139,4 +143,4 @@ theorem exists_compact_region_of_finite_spatial_neck_barriers_tolerance :
     · simpa only [heq] using hside
     · simpa only [heq] using hinside
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

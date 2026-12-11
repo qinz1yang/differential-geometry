@@ -1,0 +1,49 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
+
+public section
+
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Function
+open DifferentialGeometry
+open scoped Manifold NNReal Topology ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+theorem lateLinkedRecordsSupply_of_matched {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : Surgery.Topology.CutoffParameters}
+    (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
+    (hP5L : ∀ (D ε : ℝ) (m : ℕ), 0 < ε → ∃ T : ℝ, ∀ k, ∃ p : Surgery.Topology.CutoffParameters,
+      p.delta = q.delta ∧ p.neckRadius = q.neckRadius ∧ p.fixed = q.fixed ∧
+      p.recenterConstant = q.recenterConstant ∧ D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ε ∧
+      m ≤ p.modelOrder ∧ ∃ rs : ∀ i : Fin (F.tower.history k).eventCount,
+        T ≤ (F.tower.history k).time i.succ →
+        Surgery.Topology.GeometricCutoffRecord (F.tower.history k).toHistory i p,
+      (∀ i hi b, DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow ((rs i hi).static b)) ∧
+      ∀ i hi, (rs i hi).nominalRadius = (records k i).nominalRadius ∧
+        (rs i hi).delta = (records k i).delta ∧
+        (rs i hi).order = (records k i).order ∧
+        (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
+        (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
+          ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
+            ((records k i).static b).inclusion (((records k i).static b).witness.cap z)) :
+    DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q := by
+  intro D ζ m hζ
+  obtain ⟨T, hT⟩ := hP5L D ζ m hζ
+  refine ⟨T, fun k => ?_⟩
+  obtain ⟨p, hp⟩ := hT k
+  exact ⟨p, hp.1, hp.2.1, hp.2.2.1, hp.2.2.2.1, hp.2.2.2.2.1,
+    hp.2.2.2.2.2.1, hp.2.2.2.2.2.2.1,
+    hp.2.2.2.2.2.2.2.imp (fun _ hrs => hrs.1)⟩
+
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.HomModelNorm
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Metric.HomModelNorm
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle
-open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
+open DifferentialGeometry.Geometry.Metric (MetricFiberData)
 open scoped Manifold ContDiff
 
 namespace CovariantDerivative

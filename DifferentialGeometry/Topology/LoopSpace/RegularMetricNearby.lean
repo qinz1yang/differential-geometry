@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularNearby
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+module
 
+public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+public import DifferentialGeometry.Topology.LoopSpace.RegularNearby
 
+public section
 
 noncomputable section
 
@@ -16,8 +18,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M] [Nonempty M]
-
-
 
 theorem exists_regular_metric_nearby_homotopy_radius
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : M → F)

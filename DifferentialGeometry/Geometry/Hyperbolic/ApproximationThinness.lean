@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Measure.HyperbolicUniversalCover
-import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
-import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
-import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Measure.HyperbolicUniversalCover
+public import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
+public import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -46,7 +49,7 @@ private theorem normalized_ball_volume_le_source_closed_ball
   let _ : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace J N
   let _ : T3Space N := inferInstance
   have hcapture : riemannianBallOf h (Φ p) δ ⊆ Φ '' riemannianClosedBallOf g p (4 * δ) := by
-    apply DifferentialGeometry.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
+    apply DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
       g h Φ (C := 2) (r := δ) (by norm_num) hcompact hsub
     · intro y hy v
       have hb := hlower y hy v
@@ -64,7 +67,7 @@ private theorem normalized_ball_volume_le_source_closed_ball
   have hscale := riemannianBallOf_scaleMetric (1 / 4 : ℝ) (by norm_num) h (Φ p) δ
   have hradius : Real.sqrt (1 / 4 : ℝ) * δ = δ / 2 := by norm_num; ring
   rw [hradius] at hscale
-  rw [hscale, Integral.Measure.volume_scale_apply]
+  rw [hscale, Analysis.Integration.Measure.Riemannian.volume_scale_apply]
   have hmult := mul_le_mul_of_nonneg_left hmass
     (show 0 ≤ ENNReal.ofReal (Real.sqrt (1 / 4 : ℝ)) ^ Module.finrank ℝ E₃ from zero_le)
   have hcancel : ENNReal.ofReal (Real.sqrt (1 / 4 : ℝ)) ^ Module.finrank ℝ E₃ * (8 : ℝ≥0∞) = 1 := by
@@ -113,7 +116,7 @@ theorem exists_deck_displacement_lt_of_small_volume_metric_bounds
         (scaleMetric (1 / 4) (by norm_num) h)) x (γ • x) := by
     intro γ hγ
     exact le_of_not_gt (fun hd => hnot ⟨γ, hγ, hd⟩)
-  have hthick := riemannianVolumeMeasure_normalized_ball_eq_of_le_deck_displacement
+  have hthick := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_normalized_ball_eq_of_le_deck_displacement
     h hh (-1 / 4) (by norm_num) x₀ hcurv x (δ / 2)
   dsimp only at hthick
   simp only [neg_div, neg_neg] at hthick
@@ -135,7 +138,7 @@ theorem exists_deck_displacement_lt_of_small_volume_metric_approximation
     (p : M) {δ : ℝ} (hδ : 0 < δ) (Φ : PartialDiffeomorph I I M N ∞)
     (hcompact : IsCompact (riemannianClosedBallOf g p (4 * δ)))
     (k : ℕ) {ε : ℝ} (hε : ε ≤ 1 / 2)
-    (happrox : DifferentialGeometry.PartialDiffeomorph.isMetricApproximationOn Φ
+    (happrox : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ
       (riemannianClosedBallOf g p (4 * δ)) k ε g h)
     (hsmall : riemannianVolumeMeasure I M g (riemannianClosedBallOf g p (4 * δ)) <
       riemannianVolumeMeasure 𝓘(ℝ, E₃) (Hyperboloid E₃) Hyperboloid.riemannianMetric

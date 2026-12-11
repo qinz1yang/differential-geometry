@@ -1,18 +1,22 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+module
 
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Riemann
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor.Coordinates
-open Bundle Manifold Set
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
+open _root_.Bundle Manifold Set
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -24,10 +28,9 @@ private theorem connectionCoefficient_differentiableAt
     (g : SmoothRiemannianMetric I M) (p : M) (y : E)
     (hy : y ∈ interior (extChartAt I p).target)
     (i j k : Fin (Module.finrank ℝ E)) :
-    DifferentiableAt ℝ (chartChristoffel g p i j k) y :=
+    DifferentiableAt ℝ (ChartBridge.Christoffel.chartChristoffel g p i j k) y :=
   ((chartChristoffel_contDiffOn_interior g p i j k).contDiffAt
     (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
 
 theorem chartChristoffelContraction_fderiv_apply
     (g : SmoothRiemannianMetric I M) (p : M) (y : E)
@@ -35,14 +38,14 @@ theorem chartChristoffelContraction_fderiv_apply
     fderiv ℝ (chartChristoffelContraction g p v w) y u =
       ∑ k : Fin (Module.finrank ℝ E),
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          fderiv ℝ (chartChristoffel g p i j k) y u *
+          fderiv ℝ (ChartBridge.Christoffel.chartChristoffel g p i j k) y u *
             chartCoord i v * chartCoord j w) • chartModelBasis E k := by
   classical
   have hd (i j k : Fin (Module.finrank ℝ E)) :=
     connectionCoefficient_differentiableAt g p y hy i j k
   have hc (k : Fin (Module.finrank ℝ E)) :
       DifferentiableAt ℝ (fun z => ∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E), chartChristoffel g p i j k z *
+        ∑ j : Fin (Module.finrank ℝ E), ChartBridge.Christoffel.chartChristoffel g p i j k z *
           chartCoord i v * chartCoord j w) y :=
     DifferentiableAt.fun_sum fun i _ => DifferentiableAt.fun_sum fun j _ =>
       ((hd i j k).mul_const (chartCoord i v)).mul_const (chartCoord j w)
@@ -65,16 +68,14 @@ theorem chartChristoffelContraction_fderiv_apply
   simp only [smul_apply, smul_eq_mul]
   ring
 
-
 theorem chartCoord_chartChristoffelContraction
     (g : SmoothRiemannianMetric I M) (p : M) (y v w : E)
     (k : Fin (Module.finrank ℝ E)) :
     chartCoord k (chartChristoffelContraction g p v w y) =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartChristoffel g p i j k y * chartCoord i v * chartCoord j w := by
+        ChartBridge.Christoffel.chartChristoffel g p i j k y * chartCoord i v * chartCoord j w := by
   classical
   simp only [chartChristoffelContraction, chartCoord, Module.Basis.repr_sum_self]
-
 
 theorem chartCoord_fderiv_chartChristoffelContraction
     (g : SmoothRiemannianMetric I M) (p : M) (y : E)
@@ -83,7 +84,7 @@ theorem chartCoord_fderiv_chartChristoffelContraction
     chartCoord k (fderiv ℝ (chartChristoffelContraction g p v w) y u) =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
-          partialDeriv l (chartChristoffel g p i j k) y *
+          partialDeriv l (ChartBridge.Christoffel.chartChristoffel g p i j k) y *
             chartCoord l u * chartCoord i v * chartCoord j w := by
   classical
   rw [chartChristoffelContraction_fderiv_apply g p y hy]
@@ -92,15 +93,15 @@ theorem chartCoord_fderiv_chartChristoffelContraction
   intro i _hi
   apply Finset.sum_congr rfl
   intro j _hj
-  have hdir : fderiv ℝ (chartChristoffel g p i j k) y u =
+  have hdir : fderiv ℝ (ChartBridge.Christoffel.chartChristoffel g p i j k) y u =
       ∑ l : Fin (Module.finrank ℝ E),
-        partialDeriv l (chartChristoffel g p i j k) y * (chartModelBasis E).repr u l := by
+        partialDeriv l (ChartBridge.Christoffel.chartChristoffel g p i j k) y * (chartModelBasis E).repr u l := by
     conv_lhs => arg 2; rw [← (chartModelBasis E).sum_repr u]
     rw [map_sum]
     apply Finset.sum_congr rfl
     intro l _hl
     rw [map_smul]
-    change (chartModelBasis E).repr u l * fderiv ℝ (chartChristoffel g p i j k) y
+    change (chartModelBasis E).repr u l * fderiv ℝ (ChartBridge.Christoffel.chartChristoffel g p i j k) y
       (chartModelBasis E l) = _
     unfold partialDeriv
     ring
@@ -177,14 +178,13 @@ private theorem curvature_contraction_coordinates {A : Type*} [Fintype A]
   rw [h1, h2, h3, h4]
   ring
 
-
 theorem chartRiemannCLM_model_eq_contractions [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x : M) (v w u : E) :
-    centeredChartTangentEquiv (I := I) x
+    Coordinates.Frame.centeredChartTangentEquiv (I := I) x
         (chartRiemannCLM g x
-          ((centeredChartTangentEquiv (I := I) x).symm v)
-          ((centeredChartTangentEquiv (I := I) x).symm w)
-          ((centeredChartTangentEquiv (I := I) x).symm u)) =
+          ((Coordinates.Frame.centeredChartTangentEquiv (I := I) x).symm v)
+          ((Coordinates.Frame.centeredChartTangentEquiv (I := I) x).symm w)
+          ((Coordinates.Frame.centeredChartTangentEquiv (I := I) x).symm u)) =
       fderiv ℝ (chartChristoffelContraction g x u w) (extChartAt I x x) v -
       fderiv ℝ (chartChristoffelContraction g x u v) (extChartAt I x x) w +
       chartChristoffelContraction g x v
@@ -232,8 +232,8 @@ theorem chartRiemannCLM_model_eq_contractions [I.Boundaryless]
   simp only [hcoordAdd, hcoordSub,
     chartCoord_fderiv_chartChristoffelContraction g x (extChartAt I x x) hy,
     chartCoord_chartChristoffelContraction, chartRiemannTensor_def]
-  exact curvature_contraction_coordinates (chartChristoffel g x · · · y)
-    (fun a i j k => partialDeriv a (chartChristoffel g x i j k) y)
+  exact curvature_contraction_coordinates (ChartBridge.Christoffel.chartChristoffel g x · · · y)
+    (fun a i j k => partialDeriv a (ChartBridge.Christoffel.chartChristoffel g x i j k) y)
     (fun i => chartCoord i u) (fun j => chartCoord j v) (fun k => chartCoord k w) l
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature

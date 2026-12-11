@@ -1,42 +1,25 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeTwo
+module
 
-/-!
-# The fibre of a closed block is central
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeTwo
+public import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
+public import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
 
-Chapter 5 plan P5, closed-block fibre centrality. A Seifert block has at most three fillings
-(`fillingCount ≤ k ≤ 3`), and neither the zero/one-filling case
-(`exists_fibreClass_commute_of_fillingCount_le_one`) nor the two-filling case
-(`exists_fibreClass_commute_of_fillingCount_eq_two`) uses a free port. The new case is three
-fillings, one more level of the nested van Kampen argument of the two-filling case.
-
-Three fillings `m₀, m₁, m₂` with left regions `Lᵢ` (solid torus side) and right regions `Rᵢ`.
-The middle region `R₀ ∩ R₁ ∩ R₂` is the product piece with three seam collars
-(`isPathConnected_middle₃`), and three nested collar shrinks retract it π₁-bijectively onto the
-product piece (`exists_bijective_middleRetraction₃`). The fibre is then central in
-`R₁ ∩ R₂ = L₀ ∪ (R₀ ∩ R₁ ∩ R₂)`, in `R₂ = L₁ ∪ (R₁ ∩ R₂)` and in the block `L₂ ∪ R₂`
-(`commute_of_cover` three times, moving the base point along the product piece in between;
-`exists_fibreClass_commute_of_fillingCount_eq_three`). Hence every block over a closed carrier
-has a central fibre class (`exists_closedFibreClass_commute`).
-
-The data `(3, 1), (3, 1), (3, -2)` give a closed block with three cones and
-`orbChi = 0 = euler` (`exists_closedData_orbChi_eq_zero_euler_eq_zero`): the nonpositive branch
-of P5 cannot rely on a nonzero Euler number.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
-open Set CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open Set CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap unitInterval
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (B : SeifertBlock W d)
 
 theorem mem_pieceImage_cases₃ {m₀ m₁ m₂ : Fin d.fillingCount}
     (hcov : ∀ n, n = m₀ ∨ n = m₁ ∨ n = m₂) (w : W.Carrier) :
@@ -97,14 +80,14 @@ theorem isPathConnected_middle₃ {m₀ m₁ m₂ : Fin d.fillingCount} (h01 : m
   rw [heq]
   exact (((B.presentation.isPathConnected_pieceImage _).union
     (B.presentation.isPathConnected_seamCollar _)
-    ⟨_, B.seamSurface_subset_pieceImage_none m₀ ⟨torusBase, rfl⟩,
-      B.presentation.seamTorus_mem_seamCollar _ torusBase⟩).union
+    ⟨_, B.seamSurface_subset_pieceImage_none m₀ ⟨DehnFilling.torusBase, rfl⟩,
+      B.presentation.seamTorus_mem_seamCollar _ DehnFilling.torusBase⟩).union
     (B.presentation.isPathConnected_seamCollar _)
-    ⟨_, Or.inl (B.seamSurface_subset_pieceImage_none m₁ ⟨torusBase, rfl⟩),
-      B.presentation.seamTorus_mem_seamCollar _ torusBase⟩).union
+    ⟨_, Or.inl (B.seamSurface_subset_pieceImage_none m₁ ⟨DehnFilling.torusBase, rfl⟩),
+      B.presentation.seamTorus_mem_seamCollar _ DehnFilling.torusBase⟩).union
     (B.presentation.isPathConnected_seamCollar _)
-    ⟨_, Or.inl (Or.inl (B.seamSurface_subset_pieceImage_none m₂ ⟨torusBase, rfl⟩)),
-      B.presentation.seamTorus_mem_seamCollar _ torusBase⟩
+    ⟨_, Or.inl (Or.inl (B.seamSurface_subset_pieceImage_none m₂ ⟨DehnFilling.torusBase, rfl⟩)),
+      B.presentation.seamTorus_mem_seamCollar _ DehnFilling.torusBase⟩
 
 theorem exists_bijective_middleRetraction₃ {m₀ m₁ m₂ : Fin d.fillingCount} (h01 : m₀ ≠ m₁)
     (h02 : m₀ ≠ m₂) (h12 : m₁ ≠ m₂) (hcov : ∀ n, n = m₀ ∨ n = m₁ ∨ n = m₂) :
@@ -206,24 +189,12 @@ theorem exists_bijective_middleRetraction₃ {m₀ m₁ m₂ : Fin d.fillingCoun
       (h2B 1 u (G.pieceImage_subset_pieceComplImage (B.piece_some_ne_none m₁) hu))).trans
       (h1B 1 u (G.pieceImage_subset_pieceComplImage (B.piece_some_ne_none m₂) hu))
 
-theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount = 3) :
+private theorem exists_fibreClass_commute_of_three_fillings
+    {m₀ m₁ m₂ : Fin d.fillingCount} (h01 : m₀ ≠ m₁) (h02 : m₀ ≠ m₂)
+    (h12 : m₁ ≠ m₂) (hcov : ∀ n, n = m₀ ∨ n = m₁ ∨ n = m₂) :
     ∃ p, ∀ g : FundamentalGroup W.Carrier (B.productToCarrier p),
       g * B.fibreClass p = B.fibreClass p * g := by
   have hW := B.connectedSpace
-  let m₀ : Fin d.fillingCount := ⟨0, by omega⟩
-  let m₁ : Fin d.fillingCount := ⟨1, by omega⟩
-  let m₂ : Fin d.fillingCount := ⟨2, by omega⟩
-  have h01 : m₀ ≠ m₁ := Fin.ne_of_val_ne (show (0 : ℕ) ≠ 1 by norm_num)
-  have h02 : m₀ ≠ m₂ := Fin.ne_of_val_ne (show (0 : ℕ) ≠ 2 by norm_num)
-  have h12 : m₁ ≠ m₂ := Fin.ne_of_val_ne (show (1 : ℕ) ≠ 2 by norm_num)
-  have hcov : ∀ n : Fin d.fillingCount, n = m₀ ∨ n = m₁ ∨ n = m₂ := by
-    intro n
-    rcases n with ⟨n, hn⟩
-    have hn3 : n < 3 := h3 ▸ hn
-    rcases (by omega : n = 0 ∨ n = 1 ∨ n = 2) with rfl | rfl | rfl
-    · exact Or.inl rfl
-    · exact Or.inr (Or.inl rfl)
-    · exact Or.inr (Or.inr rfl)
   obtain ⟨hc₀M, -, -⟩ := B.seamCollar_subset_middle₃ h01 h02 h12
   have hpcM := B.isPathConnected_middle₃ h01 h02 h12 hcov
   set G := B.presentation with hG
@@ -290,8 +261,8 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount 
       Subset.antisymm (fun w hw => hNcases w hw) (union_subset hL₀N hMN)
     rw [heq]
     exact (G.isPathConnected_leftRegion _).union hpcM
-      ⟨_, Or.inr (G.seamTorus_mem_seamCollar _ torusBase),
-        hc₀M (G.seamTorus_mem_seamCollar _ torusBase)⟩
+      ⟨_, Or.inr (G.seamTorus_mem_seamCollar _ DehnFilling.torusBase),
+        hc₀M (G.seamTorus_mem_seamCollar _ DehnFilling.torusBase)⟩
   have hcov₀ : (Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) ∪
       Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁) ∩
@@ -299,16 +270,17 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount 
     eq_univ_of_forall fun w => hNcases w.1 w.2
   have i01 : PathConnectedSpace (Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₀N
+    pi1PathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₀N
   have i02 : PathConnectedSpace (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
       G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂)) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage hpcM hMN
+    pi1PathConnectedSpace_preimage hpcM hMN
   have i03 : PathConnectedSpace ↑((Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) ∩
       Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁) ∩
-        G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
+        G.rightRegion (B.seam m₂))) := by
+    rw [← preimage_inter]
+    exact pi1PathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
       (inter_subset_left.trans hL₀N)
   let ιV₀ : C(G.components.piece (B.piece none), (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
       G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂)) :
@@ -325,12 +297,12 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount 
   have hcomp : f'.comp ιV₀ = ContinuousMap.id _ := ContinuousMap.ext fun q => hfMx q _
   have hid : Function.Bijective (FundamentalGroup.map (f'.comp ιV₀) p₀) := by
     rw [hcomp]
-    exact bijective_map_homeomorph (Homeomorph.refl _) p₀
-  rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hid
+    exact bijective_fundamentalGroupMap_homeomorph (Homeomorph.refl _) p₀
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hid
   have hf' : Function.Bijective (FundamentalGroup.map f' (ιV₀ p₀)) := by
     change Function.Bijective (FundamentalGroup.map (fM.comp ⟨eM, eM.continuous⟩) (ιV₀ p₀))
-    rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-    exact (hfMb _).comp (bijective_map_homeomorph eM _)
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
+    exact (hfMb _).comp (bijective_fundamentalGroupMap_homeomorph eM _)
   have hιV₀ : Function.Bijective (FundamentalGroup.map ιV₀ p₀) :=
     (Function.Bijective.of_comp_iff' hf' _).mp hid
   have hinner₀ := commute_of_cover _ _
@@ -340,14 +312,14 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount 
     hcov₀ B.product.turn ιV₀ p₀
     (fun u a b => by
       let e := preimageValHomeo _ _ hL₀N
-      have hinj := (bijective_map_homeomorph e u).1
+      have hinj := (bijective_fundamentalGroupMap_homeomorph e u).1
       have hc := B.commute_leftRegion m₀ (e u)
       apply hinj
       rw [map_mul, map_mul]
       exact hc _ _)
-    (fun g => commute_map_of_surjective ιV₀ p₀ hιV₀.2 _ (commute_turnLoop _ p₀) g)
+    (fun g => DifferentialGeometry.Topology.commute_fundamentalGroup_map_of_surjective ιV₀ p₀ hιV₀.2 _ (commute_turnLoop _ p₀) g)
     (fun θ => Or.inr (hloop m₀ _ θ))
-  have hcen₀ := commute_iff_of_conj _ _ _ (turnLoop_naturality B.product.turn
+  have hcen₀ := DifferentialGeometry.Topology.commute_iff_of_path_conj _ _ _ (turnLoop_naturality B.product.turn
     ((subsetToAmbient _).comp ιV₀) (PathConnectedSpace.somePath p₀ p₁)) hinner₀
   have hL₁N : G.leftRegion (B.seam m₁) ∩ (G.rightRegion (B.seam m₁) ∩
       G.rightRegion (B.seam m₂)) = G.seamCollar (B.seam m₁) := by
@@ -369,14 +341,15 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount 
       exact Or.inr ⟨B.seamCollar_subset_rightRegion h12 hc, w.2⟩
   have i11 : PathConnectedSpace (Subtype.val ⁻¹' G.leftRegion (B.seam m₁) :
       Set (G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₁R₂
+    pi1PathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₁R₂
   have i12 : PathConnectedSpace (Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
       G.rightRegion (B.seam m₂)) : Set (G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage hpcN hNR₂
+    pi1PathConnectedSpace_preimage hpcN hNR₂
   have i13 : PathConnectedSpace ↑((Subtype.val ⁻¹' G.leftRegion (B.seam m₁) :
       Set (G.rightRegion (B.seam m₂))) ∩ Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
-        G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (hL₁N ▸ G.isPathConnected_seamCollar (B.seam m₁))
+        G.rightRegion (B.seam m₂))) := by
+    rw [← preimage_inter]
+    exact pi1PathConnectedSpace_preimage (hL₁N ▸ G.isPathConnected_seamCollar (B.seam m₁))
       (inter_subset_left.trans hL₁R₂)
   let e₁ := (preimageValHomeo _ _ hNR₂).symm
   let ιV₁ : C(G.components.piece (B.piece none), (Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
@@ -388,19 +361,19 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount 
     hcov₁ B.product.turn ιV₁ p₁
     (fun u a b => by
       let e := preimageValHomeo _ _ hL₁R₂
-      have hinj := (bijective_map_homeomorph e u).1
+      have hinj := (bijective_fundamentalGroupMap_homeomorph e u).1
       have hc := B.commute_leftRegion m₁ (e u)
       apply hinj
       rw [map_mul, map_mul]
       exact hc _ _)
     (fun g => by
-      have h := commute_map_of_surjective (e₁ : C(↥(G.rightRegion (B.seam m₁) ∩
+      have h := DifferentialGeometry.Topology.commute_fundamentalGroup_map_of_surjective (e₁ : C(↥(G.rightRegion (B.seam m₁) ∩
         G.rightRegion (B.seam m₂)), ↥(Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
           G.rightRegion (B.seam m₂)) : Set (G.rightRegion (B.seam m₂))))) _
-        (bijective_map_homeomorph e₁ _).2 _ hcen₀ g
-      rwa [← MonoidHom.comp_apply, ← GC.Topology.fundamentalGroup_map_comp] at h)
+        (bijective_fundamentalGroupMap_homeomorph e₁ _).2 _ hcen₀ g
+      rwa [← MonoidHom.comp_apply, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp] at h)
     (fun θ => Or.inr (hloop m₁ _ θ))
-  have hcen₁ := commute_iff_of_conj _ _ _ (turnLoop_naturality B.product.turn
+  have hcen₁ := DifferentialGeometry.Topology.commute_iff_of_path_conj _ _ _ (turnLoop_naturality B.product.turn
     ((subsetToAmbient _).comp ιV₁) (PathConnectedSpace.somePath p₁ p₂)) hinner₁
   have := isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_leftRegion (B.seam m₂))
   have := isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_rightRegion (B.seam m₂))
@@ -410,10 +383,29 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount 
     (G.leftRegion_union_rightRegion _) B.product.turn ((subsetToAmbient _).comp ιV₁) p₂
     (B.commute_leftRegion m₂) hcen₁ (fun θ => Or.inr (hloop m₂ _ θ)) g
 
+theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount = 3) :
+    ∃ p, ∀ g : FundamentalGroup W.Carrier (B.productToCarrier p),
+      g * B.fibreClass p = B.fibreClass p * g := by
+  let m₀ : Fin d.fillingCount := ⟨0, by omega⟩
+  let m₁ : Fin d.fillingCount := ⟨1, by omega⟩
+  let m₂ : Fin d.fillingCount := ⟨2, by omega⟩
+  have h01 : m₀ ≠ m₁ := Fin.ne_of_val_ne (show (0 : ℕ) ≠ 1 by norm_num)
+  have h02 : m₀ ≠ m₂ := Fin.ne_of_val_ne (show (0 : ℕ) ≠ 2 by norm_num)
+  have h12 : m₁ ≠ m₂ := Fin.ne_of_val_ne (show (1 : ℕ) ≠ 2 by norm_num)
+  have hcov : ∀ n : Fin d.fillingCount, n = m₀ ∨ n = m₁ ∨ n = m₂ := by
+    intro n
+    rcases n with ⟨n, hn⟩
+    have hn3 : n < 3 := h3 ▸ hn
+    rcases (by omega : n = 0 ∨ n = 1 ∨ n = 2) with rfl | rfl | rfl
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inr rfl)
+  exact B.exists_fibreClass_commute_of_three_fillings h01 h02 h12 hcov
+
 end SeifertBlock
 
 theorem exists_closedFibreClass_commute (Q : ConnectedClosedOrientedManifold.{u} 3)
-    (d : SeifertData) (B : SeifertBlock (NoCuts.carrier Q) d) (hclosed : d.ports = 0) :
+    (d : Seifert.Data.SeifertData) (B : SeifertBlock (Geometrization.carrier Q) d) (hclosed : d.ports = 0) :
     ∃ p : B.presentation.components.piece (B.piece none),
       ∀ g : FundamentalGroup Q.Carrier (B.productToCarrier p),
         g * B.fibreClass p = B.fibreClass p * g := by
@@ -427,7 +419,7 @@ theorem exists_closedFibreClass_commute (Q : ConnectedClosedOrientedManifold.{u}
   · exact B.exists_fibreClass_commute_of_fillingCount_eq_three h
 
 theorem exists_closedData_orbChi_eq_zero_euler_eq_zero :
-    ∃ d : SeifertData, d.ports = 0 ∧ d.cones = [(3, 1), (3, 1), (3, -2)] ∧ d.normals = [] ∧
+    ∃ d : Seifert.Data.SeifertData, d.ports = 0 ∧ d.cones = [(3, 1), (3, 1), (3, -2)] ∧ d.normals = [] ∧
       d.orbChi = 0 ∧ d.euler = 0 := by
   refine ⟨⟨3, 0, [(3, 1), (3, 1), (3, -2)], [], by norm_num, le_rfl, ?_, ?_, rfl⟩,
     rfl, rfl, rfl, ?_, ?_⟩
@@ -437,7 +429,7 @@ theorem exists_closedData_orbChi_eq_zero_euler_eq_zero :
   · intro c hc
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hc
     rcases hc with rfl | rfl | rfl <;> norm_num
-  · norm_num [SeifertData.orbChi]
-  · norm_num [SeifertData.euler]
+  · norm_num [Seifert.Data.SeifertData.orbChi]
+  · norm_num [Seifert.Data.SeifertData.euler]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -3,26 +3,76 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Calculus.Interpolation.ForwardPhaseAnnulus
-import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.ForwardPhaseAnnulus
+public import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+public import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlane
+public import DifferentialGeometry.Geometry.Manifold.PartialDiffeomorphBijective
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Torsion.Free
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.DedekindDomain.Basic
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology ContDiff Manifold ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
@@ -60,24 +110,6 @@ private theorem forward_bijective_neighborhood
   rw [← hB]
   exact B.bijective
 
-private theorem forward_halfdisk_uniqueMDiff :
-    UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 (1 / 4)) := by
-  apply UniqueDiffOn.uniqueMDiffOn
-  apply uniqueDiffOn_convex
-    ((convex_halfSpace_im_ge 0).inter (convex_closedBall (0 : ℂ) (1 / 4)))
-  have hinside : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆
-      interior (closedHalfDisk 0 (1 / 4)) := by
-    intro z hz
-    apply mem_interior_iff_mem_nhds.mpr
-    exact mem_of_superset ((openHalfDisk 0 (1 / 4)).isOpen.mem_nhds hz)
-      (fun q hq => ⟨(show 0 < q.im from hq.1).le, Metric.ball_subset_closedBall hq.2⟩)
-  refine ⟨(1 / 8 : ℂ) * Complex.I, hinside ?_⟩
-  constructor
-  · change 0 < ((1 / 8 : ℂ) * Complex.I).im
-    norm_num
-  · rw [Metric.mem_ball, dist_eq_norm, Complex.ofReal_zero, sub_zero]
-    norm_num [norm_mul, norm_div]
-
 section RankHelpers
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -85,9 +117,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-/-- A regular parametrized trace prevents the differential of the same conformal
-map from vanishing. The source curve can be the unit circle lift or its radial
-scaling; its derivative need not be computed explicitly. -/
 private theorem injective_mfderiv_of_regular_curve_trace
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Q : ℂ → M} {N : Set ℂ}
     (hN : IsOpen N) (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Q N)
@@ -141,9 +170,6 @@ private theorem injective_mfderiv_of_regular_curve_trace
   have hγnonzero : Dγ 1 ≠ 0 := hγ.immersed (φ t₀)
   exact (smul_ne_zero (ne_of_gt hspeed) hγnonzero) (hscale.symm.trans hDderiv)
 
-/-- Finite-dimensional rank persists on an open neighborhood within the actual
-smooth domain. This is the open-subtype argument from ReplacementSeamChart,
-with an arbitrary open domain in place of the original unit disk. -/
 private theorem exists_open_rank_neighborhood
     {Q : ℂ → M} {N : Set ℂ} (hN : IsOpen N)
     (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Q N)
@@ -162,28 +188,43 @@ private theorem exists_open_rank_neighborhood
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun z : S => Q z) aS : ℂ →L[ℝ] E)
     rw [DifferentialGeometry.mfderiv_restrict_open]
     exact hrank
-  have hImm := DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_mfderiv
-    (by simp : (∞ : ℕ∞ω) ≠ 0) hF aS hDF
-  let T : Set S := {z | IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z}
-  have hT : IsOpen T := IsOpen.isImmersionAt
-  have hVN : Subtype.val '' T ⊆ N := by
+  let T : Set S := {z | Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z)}
+  have hT : IsOpen T :=
+    DifferentialGeometry.Topology.Manifold.isOpen_setOf_injective_mfderiv hF
+  have hTN : Subtype.val '' T ⊆ N := by
     rintro _ ⟨z, _, rfl⟩
     exact z.property
-  refine ⟨Subtype.val '' T, hN.isOpenMap_subtype_val T hT,
-    ⟨aS, hImm, rfl⟩, hVN, hQ.mono hVN, ?_⟩
-  rintro _ ⟨z, hz, rfl⟩
-  have hd := hz.mfderiv_injective (by simp : (∞ : ℕ∞ω) ≠ 0)
-  change Function.Injective
-    (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun z : S => Q z) z : ℂ →L[ℝ] E) at hd
-  rw [DifferentialGeometry.mfderiv_restrict_open] at hd
-  exact hd
-
+  refine ⟨Subtype.val '' T, hN.isOpenMap_subtype_val T hT, ⟨aS, hDF, rfl⟩,
+    hTN, hQ.mono hTN, ?_⟩
+  intro z hz
+  obtain ⟨w, hw, heq⟩ := hz
+  have hwinj : Function.Injective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y : S => Q y) w : ℂ →L[ℝ] E) := hw
+  rw [DifferentialGeometry.mfderiv_restrict_open] at hwinj
+  rw [heq] at hwinj
+  exact hwinj
 
 end RankHelpers
 
-/-- The literal forward-phase splice has one common regular seam chart at a
-positive-speed point. Its outer sheet retains the supplied forward map. Rank
-of the alternate sheet is derived from its trace and same-metric conformality. -/
+private theorem forward_sheet_injective_mfderivWithin
+    {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace M] [ChartedSpace E M]
+    {Q : ℂ → M} {ψ : ℂ → ℂ} {z : ℂ}
+    (hz : z ∈ closedHalfDisk 0 (1 / 4))
+    (hdQ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q (ψ z))
+    (hdψ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψ z)
+    (hrank : Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q (ψ z)))
+    (hbij : Bijective (fderiv ℝ ψ z)) : Injective
+      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Q ∘ ψ) (closedHalfDisk 0 (1 / 4)) z) := by
+  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero_quarter z hz) (hdQ.comp z hdψ),
+    mfderiv_comp z hdQ hdψ]
+  apply hrank.comp
+  rw [mfderiv_eq_fderiv]
+  change Injective ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψ z)).symm ∘
+    (fderiv ℝ ψ z) ∘ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z))
+  exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψ z)).symm.injective.comp
+    (hbij.injective.comp (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).injective)
+
 theorem exists_regular_forward_phase_seam_chart
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -203,8 +244,8 @@ theorem exists_regular_forward_phase_seam_chart
     (hFinner : ∀ z : ℂ, ‖z‖ ≤ r →
       diskExtension F z = diskExtension aForward ((r⁻¹ : ℝ) • z))
     (hFmiddle : ∀ z : ℂ, r ≤ ‖z‖ → ‖z‖ ≤ b →
-      diskExtension F z = diskExtension q (ForwardPhaseAnnulus.map r b hφ hp z)) :
-    let H := ForwardPhaseAnnulus.map r b hφ hp
+      diskExtension F z = diskExtension q (Calculus.Interpolation.map r b hφ hp z)) :
+    let H := Calculus.Interpolation.map r b hφ hp
     ∃ (t₀ α : ℝ) (χ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞),
       t₀ ∈ Ioo (0 : ℝ) 1 ∧ 0 < deriv φ t₀ ∧ 0 < α ∧
       (∀ z : ℂ, χ z = r • Complex.diskBoundaryChart
@@ -242,7 +283,7 @@ theorem exists_regular_forward_phase_seam_chart
   have htpos : 0 < deriv φ t₀ := by
     have hperiod : φ 1 = φ 0 + 1 := by simpa only [zero_add] using hp 0
     rw [hperiod] at htderiv
-    linarith
+    linarith only [htderiv]
   let B : ℝ → ℂ := fun t => diskBoundary (t : loopCircle)
   let p : ℂ := B t₀
   have hBnorm (t : ℝ) : ‖B t‖ = 1 := Circle.norm_coe _
@@ -286,16 +327,16 @@ theorem exists_regular_forward_phase_seam_chart
     rw [norm_smul, Real.norm_of_nonneg hr.le, hpnorm, mul_one]
     exact hr
   have hHsmooth : ContDiffOn ℝ ∞ H {z : ℂ | z ≠ 0} :=
-    ForwardPhaseAnnulus.contDiffOn_map r b hφ hp
+    Calculus.Interpolation.contDiffOn_map r b hφ hp
   have hHbij : Bijective (fderiv ℝ H (r • p)) :=
-    ForwardPhaseAnnulus.bijective_fderiv_map_at_inner hr hrb hφ hp htpos
+    Calculus.Interpolation.bijective_fderiv_map_at_inner hr hrb hφ hp htpos
   obtain ⟨VH, hVH, hpVH, hVHne, hVHrank⟩ :=
     forward_bijective_neighborhood isOpen_ne_zero hHsmooth hrpne hHbij
   have hHpoint : H (r • p) = r • B (φ t₀) := by
-    change ForwardPhaseAnnulus.map r b hφ hp
+    change Calculus.Interpolation.map r b hφ hp
       (r • (AddCircle.toCircle (t₀ : loopCircle) : ℂ)) = _
-    rw [ForwardPhaseAnnulus.map_pos_smul_toCircle r b hφ hp hr]
-    simp only [ForwardPhaseAnnulus.phaseLift, ForwardPhaseAnnulus.cutoff_eq_one hrb le_rfl,
+    rw [Calculus.Interpolation.map_pos_smul_toCircle r b hφ hp hr]
+    simp only [Calculus.Interpolation.phaseLift, Calculus.Interpolation.cutoff_eq_one hrb le_rfl,
       sub_self, zero_mul, zero_add, one_mul]
     rfl
   let c := Complex.diskBoundaryChart p hpnorm
@@ -314,7 +355,7 @@ theorem exists_regular_forward_phase_seam_chart
     κ.contMDiffOn_toFun.continuousOn.continuousAt (κ.open_source.mem_nhds hκ0)
   have hκne : κ 0 ≠ 0 := by rw [hκpoint]; exact hrpne
   have hHκc : ContinuousAt (H ∘ κ) 0 :=
-    (ForwardPhaseAnnulus.contDiffAt_map r b hφ hp hκne).continuousAt.comp hκc
+    (Calculus.Interpolation.contDiffAt_map r b hφ hp hκne).continuousAt.comp hκc
   have hnear : ∀ᶠ z in 𝓝 (0 : ℂ), z ∈ κ.source ∧ c z ∈ VA ∧
       κ z ∈ VH ∧ H (κ z) ∈ VO ∧ r / 2 < ‖κ z‖ ∧ ‖κ z‖ < b := by
     have hcVA : c 0 ∈ VA := by rw [hcpoint]; exact hpVA
@@ -325,7 +366,7 @@ theorem exists_regular_forward_phase_seam_chart
       exact hpVO
     have hnormκ : ‖κ 0‖ = r := by
       rw [hκpoint, norm_smul, Real.norm_of_nonneg hr.le, hpnorm, mul_one]
-    have hlo : r / 2 < ‖κ 0‖ := by rw [hnormκ]; linarith
+    have hlo : r / 2 < ‖κ 0‖ := by rw [hnormκ]; linarith only [hr]
     have hhi : ‖κ 0‖ < b := by rw [hnormκ]; exact hrb
     filter_upwards [κ.open_source.mem_nhds hκ0, hcc (hVA.mem_nhds hcVA),
       hκc (hVH.mem_nhds hκVH), hHκc (hVO.mem_nhds hHκVO),
@@ -333,7 +374,7 @@ theorem exists_regular_forward_phase_seam_chart
     exact ⟨hz, hza, hzh, hzo, hzl, hzu⟩
   obtain ⟨ε, hε, hεsub⟩ := Metric.mem_nhds_iff.mp hnear
   let α : ℝ := ε / 4
-  have hα : 0 < α := by dsimp only [α]; positivity
+  have hα : 0 < α := div_pos hε (by norm_num)
   let A : ℂ ≃ₘ[ℝ] ℂ :=
     (LinearEquiv.smulOfNeZero ℝ ℂ α hα.ne').toContinuousLinearEquiv.toDiffeomorph
   let η := A.toPartialDiffeomorph.trans c
@@ -350,7 +391,7 @@ theorem exists_regular_forward_phase_seam_chart
     rw [Metric.mem_ball, dist_zero_right, norm_smul, Real.norm_of_nonneg hα.le]
     have hzNorm : ‖z‖ ≤ 2 := by simpa only [Metric.mem_closedBall, dist_zero_right] using hz
     dsimp only [α]
-    nlinarith
+    nlinarith only [hε, hzNorm]
   have hbar {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 2) :
       conj z ∈ Metric.closedBall (0 : ℂ) 2 := by
     simpa only [Metric.mem_closedBall, dist_zero_right, Complex.norm_conj] using hz
@@ -368,9 +409,9 @@ theorem exists_regular_forward_phase_seam_chart
   have hAltvalue (z : ℂ) : ψAlt z = c (α • z) := by rw [hAltEq]; rfl
   have hOuterEq : ψOuter = H ∘ χr := rfl
   have hunitTwo : Metric.ball (0 : ℂ) 1 ⊆ Metric.closedBall (0 : ℂ) 2 :=
-    Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by norm_num))
+    Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))
   have hclosedTwo : Metric.closedBall (0 : ℂ) 1 ⊆ Metric.closedBall (0 : ℂ) 2 :=
-    Metric.closedBall_subset_closedBall (by norm_num)
+    _root_.Metric.closedBall_subset_closedBall (by norm_num)
   have hHalfUnit : closedHalfDisk 0 (1 / 4) ⊆ Metric.ball (0 : ℂ) 1 := by
     intro z hz
     exact Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hz.2).trans_lt (by norm_num))
@@ -393,14 +434,7 @@ theorem exists_regular_forward_phase_seam_chart
   have hAltBij (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) 1) :
       Bijective (fderiv ℝ ψAlt z) := by
     rw [hAltEq]
-    have hbij : Bijective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) η z) :=
-      ((η.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞
-        (hηsource (hunitTwo hz))).mfderivToContinuousLinearEquiv (by simp)).bijective
-    rw [mfderiv_eq_fderiv] at hbij
-    change Bijective ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (η z)).symm ∘
-      (fderiv ℝ η z) ∘ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z)) at hbij
-    exact (Bijective.of_comp_iff _ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).bijective).mp
-      (((NormedSpace.fromTangentSpace (𝕜 := ℝ) (η z)).symm.bijective.of_comp_iff' _).mp hbij)
+    exact bijective_fderiv_partialDiffeomorph η (hηsource (hunitTwo hz))
   have hOuterBij (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) 1) :
       Bijective (fderiv ℝ ψOuter z) := by
     have hdH : DifferentiableAt ℝ H (χr z) :=
@@ -410,14 +444,7 @@ theorem exists_regular_forward_phase_seam_chart
       (hχrSmooth.contDiffAt (Metric.isOpen_ball.mem_nhds hz)).differentiableAt (by simp)
     rw [hOuterEq, fderiv_comp z hdH hdχr]
     apply (hVHrank _ (hχrVH z hz)).comp
-    have hbij : Bijective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) χr z) :=
-      ((χr.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞
-        (hχrsource (hunitTwo hz))).mfderivToContinuousLinearEquiv (by simp)).bijective
-    rw [mfderiv_eq_fderiv] at hbij
-    change Bijective ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (χr z)).symm ∘
-      (fderiv ℝ χr z) ∘ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z)) at hbij
-    exact (Bijective.of_comp_iff _ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).bijective).mp
-      (((NormedSpace.fromTangentSpace (𝕜 := ℝ) (χr z)).symm.bijective.of_comp_iff' _).mp hbij)
+    exact bijective_fderiv_partialDiffeomorph χr (hχrsource (hunitTwo hz))
   have hAltClosed : MapsTo ψAlt (closedHalfDisk 0 (1 / 4))
       (Metric.closedBall (0 : ℂ) 1) := by
     intro z hz
@@ -440,7 +467,8 @@ theorem exists_regular_forward_phase_seam_chart
       change 0 < (α • conj z).im at him
       simp only [Complex.smul_im, smul_eq_mul, Complex.conj_im] at him
       have hzpos : 0 ≤ z.im := hz.1
-      nlinarith
+      exact (not_lt_of_ge
+        (mul_nonpos_of_nonneg_of_nonpos hα.le (neg_nonpos.mpr hzpos))) him
     rw [hχvalue, norm_smul, Real.norm_of_nonneg hr.le]
     simpa only [mul_one] using mul_le_mul_of_nonneg_left hn hr.le
   have hχlowerStrict (z : ℂ) (hz : z ∈ (openHalfDisk 0 (1 / 4) : Set ℂ)) :
@@ -453,11 +481,11 @@ theorem exists_regular_forward_phase_seam_chart
       change 0 ≤ (α • conj z).im at him
       simp only [Complex.smul_im, smul_eq_mul, Complex.conj_im] at him
       have hzpos : 0 < z.im := hz.1
-      nlinarith
+      exact (not_le_of_gt (mul_neg_of_pos_of_neg hα (neg_lt_zero.mpr hzpos))) him
     rw [hχvalue, norm_smul, Real.norm_of_nonneg hr.le]
     simpa only [mul_one] using mul_lt_mul_of_pos_left hn hr
   have hOuterNorm (z : ℂ) : ‖ψOuter z‖ = ‖χ (conj z)‖ :=
-    ForwardPhaseAnnulus.norm_map r b hφ hp _
+    Calculus.Interpolation.norm_map r b hφ hp _
   have hOuterUpper (z : ℂ) (hz : z ∈ closedHalfDisk 0 (1 / 4)) :
       ‖ψOuter z‖ < b := by
     rw [hOuterNorm]
@@ -476,28 +504,16 @@ theorem exists_regular_forward_phase_seam_chart
     have hdQ := (hQVA.contMDiffAt (hVA.mem_nhds (hAltVA z hzu))).mdifferentiableAt (by simp)
     have hdψ := (hAltSmooth.contMDiffOn.contMDiffAt
       (Metric.isOpen_ball.mem_nhds hzu)).mdifferentiableAt (by simp)
-    rw [mfderivWithin_eq_mfderiv (forward_halfdisk_uniqueMDiff z hz) (hdQ.comp z hdψ),
-      mfderiv_comp z hdQ hdψ]
-    apply (hVArank _ (hAltVA z hzu)).comp
-    rw [mfderiv_eq_fderiv]
-    change Injective ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψAlt z)).symm ∘
-      (fderiv ℝ ψAlt z) ∘ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z))
-    exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψAlt z)).symm.injective.comp
-      ((hAltBij z hzu).injective.comp (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).injective)
+    exact forward_sheet_injective_mfderivWithin hz hdQ hdψ
+      (hVArank _ (hAltVA z hzu)) (hAltBij z hzu)
   have hiOuter (z : ℂ) (hz : z ∈ closedHalfDisk 0 (1 / 4)) : Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) UOuter (closedHalfDisk 0 (1 / 4)) z) := by
     have hzu := hHalfUnit hz
     have hdQ := (hQVO.contMDiffAt (hVO.mem_nhds (hOuterVO z hzu))).mdifferentiableAt (by simp)
     have hdψ := (hOuterSmooth.contMDiffOn.contMDiffAt
       (Metric.isOpen_ball.mem_nhds hzu)).mdifferentiableAt (by simp)
-    rw [mfderivWithin_eq_mfderiv (forward_halfdisk_uniqueMDiff z hz) (hdQ.comp z hdψ),
-      mfderiv_comp z hdQ hdψ]
-    apply (hVOrank _ (hOuterVO z hzu)).comp
-    rw [mfderiv_eq_fderiv]
-    change Injective ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψOuter z)).symm ∘
-      (fderiv ℝ ψOuter z) ∘ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z))
-    exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψOuter z)).symm.injective.comp
-      ((hOuterBij z hzu).injective.comp (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).injective)
+    exact forward_sheet_injective_mfderivWithin hz hdQ hdψ
+      (hVOrank _ (hOuterVO z hzu)) (hOuterBij z hzu)
   have heqAlt : EqOn (diskExtension F ∘ χ) UAlt (closedHalfDisk 0 (1 / 4)) := by
     intro z hz
     have hχsmall : ‖χ z‖ ≤ r := by

@@ -6,9 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Graph.PathGraph
-import DifferentialGeometry.External.Schoenflies.Graph.Drawing
-import DifferentialGeometry.External.Schoenflies.Graph.TwoConnected
+module
+
+public import DifferentialGeometry.External.Schoenflies.Graph.PathGraph
+public import DifferentialGeometry.External.Schoenflies.Graph.Drawing
+public import DifferentialGeometry.External.Schoenflies.Graph.TwoConnected
+import all Mathlib.Combinatorics.Graph.Delete
+
+@[expose] public section
 
 /-!
 # Relabelling the edges of a multigraph

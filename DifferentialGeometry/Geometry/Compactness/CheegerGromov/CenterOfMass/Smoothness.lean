@@ -1,21 +1,24 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Existence
+module
 
+public import Mathlib.Analysis.Calculus.Implicit
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Existence
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseCoordinates
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
 
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseCoordinates
-import Mathlib.Analysis.Calculus.Implicit
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
+
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
-namespace CheegerGromovCompactness
 
-open scoped Topology
+
+open scoped _root_.Topology
 
 theorem implicitFunction_firstComponent_hasStrictFDerivAt
     {𝕜 : Type*} [NontriviallyNormedField 𝕜]
@@ -33,9 +36,9 @@ theorem implicitFunction_firstComponent_hasStrictFDerivAt
 
 section ChartEquation
 
-open Set Bundle Manifold
-open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
+open Set _root_.Bundle _root_.Manifold
+open scoped _root_.Manifold ContDiff ENNReal
+open DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -90,84 +93,34 @@ theorem implicitSolution_hasStrictFDerivAt
           G zp.1 zp.2 = 0 → zp.1 = f zp.2) := by
   classical
   obtain ⟨L, hL⟩ := hinv
-  have hk : HasFDerivAt (fun z : E => (z, params₀))
-      (ContinuousLinearMap.inl ℝ E ((ι → ℝ) × (ι → E))) z₀ :=
-    (hasFDerivAt_id z₀).prodMk (hasFDerivAt_const params₀ z₀)
-  have hDL : D.comp (ContinuousLinearMap.inl ℝ E ((ι → ℝ) × (ι → E))) = (L : E →L[ℝ] E) := by
-    have h1 : HasFDerivAt
-        ((fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) ∘
-          (fun z : E => (z, params₀)))
-        (D.comp (ContinuousLinearMap.inl ℝ E ((ι → ℝ) × (ι → E)))) z₀ :=
-      hjoint.hasFDerivAt.comp z₀ hk
-    exact h1.unique hL
-  have hDv : ∀ v : E, D (v, (0 : (ι → ℝ) × (ι → E))) = L v := by
-    intro v
-    have h := DFunLike.congr_fun hDL v
-    simpa [ContinuousLinearMap.inl_apply] using h
-  have hDsurj : Function.Surjective ⇑D := fun w =>
-    ⟨(L.symm w, 0), by rw [hDv]; exact L.apply_symm_apply w⟩
-  let φ : ImplicitFunctionData ℝ (E × ((ι → ℝ) × (ι → E))) E ((ι → ℝ) × (ι → E)) :=
-    { leftFun := fun w => G w.1 w.2
-      leftDeriv := D
-      rightFun := Prod.snd
-      rightDeriv := ContinuousLinearMap.snd ℝ E ((ι → ℝ) × (ι → E))
-      pt := (z₀, params₀)
-      hasStrictFDerivAt_leftFun := hjoint
-      hasStrictFDerivAt_rightFun := hasStrictFDerivAt_snd
-      range_leftDeriv := LinearMap.range_eq_top.mpr hDsurj
-      range_rightDeriv := LinearMap.range_eq_top.mpr Prod.snd_surjective
-      isCompl_ker := by
-        constructor
-        · rw [disjoint_iff, Submodule.eq_bot_iff]
-          rintro ⟨z, q⟩ hmem
-          rw [Submodule.mem_inf, LinearMap.mem_ker, LinearMap.mem_ker] at hmem
-          obtain ⟨hzD, hzS⟩ := hmem
-          have hq : q = 0 := hzS
-          subst hq
-          have hLz : L z = 0 := by rw [← hDv]; exact hzD
-          have hz : z = 0 := by have := congrArg L.symm hLz; simpa using this
-          simp [hz]
-        · rw [codisjoint_iff, Submodule.eq_top_iff']
-          rintro ⟨z, q⟩
-          rw [Submodule.mem_sup]
-          refine ⟨(-(L.symm (D (0, q))), q), ?_, (z + L.symm (D (0, q)), 0), ?_, ?_⟩
-          · rw [LinearMap.mem_ker]
-            change D (-(L.symm (D ((0 : E), q))), q) = 0
-            have hsplit : D (-(L.symm (D ((0 : E), q))), q)
-                = D (-(L.symm (D ((0 : E), q))), (0 : (ι → ℝ) × (ι → E))) + D ((0 : E), q) := by
-              rw [← ContinuousLinearMap.map_add]; congr 1; simp
-            rw [hsplit, hDv]
-            simp [map_neg, ContinuousLinearEquiv.apply_symm_apply]
-          · rw [LinearMap.mem_ker]; rfl
-          · simp }
-  have hf0 : (φ.implicitFunction (φ.leftFun φ.pt) params₀).1 = z₀ := by
-    have hpt : φ.implicitFunction (φ.leftFun φ.pt) (φ.rightFun φ.pt) = φ.pt := by
-      rw [ImplicitFunctionData.implicitFunction_apply, ←
-        ImplicitFunctionData.toOpenPartialHomeomorph_apply]
-      exact φ.toOpenPartialHomeomorph.left_inv φ.pt_mem_toOpenPartialHomeomorph_source
-    have hr : φ.rightFun φ.pt = params₀ := rfl
-    rw [← hr, hpt]
-  refine ⟨fun params => (φ.implicitFunction (φ.leftFun φ.pt) params).1,
-    (ContinuousLinearMap.fst ℝ E ((ι → ℝ) × (ι → E))).comp
-      (fderiv ℝ (φ.implicitFunction (φ.leftFun φ.pt)) (φ.rightFun φ.pt)),
-    hf0, implicitFunction_firstComponent_hasStrictFDerivAt φ, ?_, ?_⟩
-  · have htend : Filter.Tendsto
-        (fun params : (ι → ℝ) × (ι → E) => (φ.leftFun φ.pt, params))
-        (nhds params₀) (nhds (φ.prodFun φ.pt)) :=
-      tendsto_const_nhds.prodMk_nhds Filter.tendsto_id
-    have hleft := htend.eventually φ.leftFun_implicitFunction
-    have hright := htend.eventually φ.rightFun_implicitFunction
-    filter_upwards [hleft, hright] with params hl hr
-    set x := φ.implicitFunction (φ.leftFun φ.pt) params with hx
-    have hr' : x.2 = params := hr
-    calc G x.1 params
-        = φ.leftFun (x.1, params) := rfl
-      _ = φ.leftFun x := by rw [← hr']
-      _ = φ.leftFun φ.pt := hl
-      _ = 0 := hz₀
-  · filter_upwards [φ.leftFun_eq_iff_implicitFunction] with zp hzp hGzp
-    have hle : φ.leftFun zp = φ.leftFun φ.pt := hGzp.trans hz₀.symm
-    exact congrArg Prod.fst (hzp.mp hle).symm
+  let S := ContinuousLinearEquiv.prodComm ℝ ((ι → ℝ) × (ι → E)) E
+  let F : ((ι → ℝ) × (ι → E)) × E → E := fun r => G r.2 r.1
+  have hF : HasStrictFDerivAt F (D.comp S.toContinuousLinearMap) (params₀, z₀) := by
+    simpa [F, S, Function.comp_def] using
+      (HasStrictFDerivAt.comp (x := (params₀, z₀)) hjoint S.hasStrictFDerivAt)
+  have hright : (D.comp S.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E) = (L : E →L[ℝ] E) := by
+    have h1 : HasFDerivAt (fun z : E => F (params₀, z))
+        (D.comp S.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E) z₀ :=
+      hF.hasFDerivAt.comp z₀
+        ((hasFDerivAt_const params₀ z₀).prodMk (hasFDerivAt_id z₀))
+    have h2 : HasFDerivAt (fun z : E => F (params₀, z)) (L : E →L[ℝ] E) z₀ := by
+      simpa [F] using hL
+    exact h1.unique h2
+  have hif : (D.comp S.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E).IsInvertible := by
+    rw [hright]
+    exact ⟨L, rfl⟩
+  let ψ := hF.implicitFunctionOfProdDomain hif
+  refine ⟨ψ, _, ?_, hF.hasStrictFDerivAt_implicitFunctionOfProdDomain hif, ?_, ?_⟩
+  · exact eq_of_tendsto_nhds (hF.tendsto_implicitFunctionOfProdDomain hif)
+  · filter_upwards [hF.eventually_apply_implicitFunctionOfProdDomain hif] with p hp
+    simpa [F, hz₀, ψ] using hp
+  · have hiff : ∀ᶠ zp in nhds (z₀, params₀),
+        G zp.1 zp.2 = 0 ↔ ψ zp.2 = zp.1 := by
+      have h := (continuous_swap.tendsto (z₀, params₀)).eventually
+        (hF.eventually_apply_eq_iff_implicitFunctionOfProdDomain hif)
+      simpa [F, hz₀, ψ] using h
+    filter_upwards [hiff] with zp hzp hG
+    exact (hzp.mp hG).symm
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem existsPinnedDeriv
@@ -186,77 +139,60 @@ theorem existsPinnedDeriv
           (E × ((ι → ℝ) × (ι → E)))) (z₀, params₀) := by
   classical
   obtain ⟨L, hL⟩ := hinv
-  have hjoint_strict : HasStrictFDerivAt
-      (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2)
-      (fderiv ℝ (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) (z₀, params₀))
-      (z₀, params₀) := hjoint.hasStrictFDerivAt hn
-  set D := fderiv ℝ (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2)
-    (z₀, params₀)
-  have hjoint_hd : HasFDerivAt
-      (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) D (z₀, params₀) :=
-    hjoint_strict.hasFDerivAt
-  have hk : HasFDerivAt (fun z : E => (z, params₀))
-      (ContinuousLinearMap.inl ℝ E ((ι → ℝ) × (ι → E))) z₀ :=
-    (hasFDerivAt_id z₀).prodMk (hasFDerivAt_const params₀ z₀)
-  have hDL : D.comp (ContinuousLinearMap.inl ℝ E ((ι → ℝ) × (ι → E))) =
-      (L : E →L[ℝ] E) := by
-    have h1 : HasFDerivAt
-        ((fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) ∘
-          (fun z : E => (z, params₀)))
-        (D.comp (ContinuousLinearMap.inl ℝ E ((ι → ℝ) × (ι → E)))) z₀ :=
-      hjoint_hd.comp z₀ hk
-    exact h1.unique hL
-  have hDv : ∀ v : E, D (v, (0 : (ι → ℝ) × (ι → E))) = L v := by
-    intro v
-    have h := DFunLike.congr_fun hDL v
-    simpa [ContinuousLinearMap.inl_apply] using h
-  have hDsplit : ∀ (v : E) (u : (ι → ℝ) × (ι → E)),
-      D (v, u) = L v + D ((0 : E), u) := by
-    intro v u
-    have hsum : ((v, u) : E × ((ι → ℝ) × (ι → E))) =
-        (v, (0 : (ι → ℝ) × (ι → E))) + ((0 : E), u) := by
-      ext <;> simp
-    rw [hsum, map_add, hDv]
-  let Deq : (E × ((ι → ℝ) × (ι → E))) ≃L[ℝ]
-      (E × ((ι → ℝ) × (ι → E))) :=
-    ContinuousLinearEquiv.equivOfInverse
-      (D.prod (ContinuousLinearMap.snd ℝ E ((ι → ℝ) × (ι → E))))
-      (((L.symm : E →L[ℝ] E).comp
-          (ContinuousLinearMap.fst ℝ E ((ι → ℝ) × (ι → E)) -
-            (D.comp (ContinuousLinearMap.inr ℝ E ((ι → ℝ) × (ι → E)))).comp
-              (ContinuousLinearMap.snd ℝ E ((ι → ℝ) × (ι → E))))).prod
-        (ContinuousLinearMap.snd ℝ E ((ι → ℝ) × (ι → E))))
-      (by
-        rintro ⟨v, u⟩
-        have hk2 : D (v, u) - D ((0 : E), u) = L v := by
-          rw [hDsplit v u]
-          abel
-        simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.comp_apply,
-          sub_apply, ContinuousLinearMap.coe_fst',
-          ContinuousLinearMap.coe_snd', ContinuousLinearMap.inr_apply,
-          ContinuousLinearEquiv.coe_coe, Prod.mk.injEq, and_true]
-        rw [hk2]
-        exact L.symm_apply_apply v)
-      (by
-        rintro ⟨a, b⟩
-        simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.comp_apply,
-          sub_apply, ContinuousLinearMap.coe_fst',
-          ContinuousLinearMap.coe_snd', ContinuousLinearMap.inr_apply,
-          ContinuousLinearEquiv.coe_coe, Prod.mk.injEq, and_true]
-        rw [hDsplit (L.symm (a - D ((0 : E), b))) b, L.apply_symm_apply]
-        abel)
-  have hΦ_hd : HasFDerivAt
-      (fun w : E × ((ι → ℝ) × (ι → E)) => (G w.1 w.2, w.2))
-      (Deq : (E × ((ι → ℝ) × (ι → E))) →L[ℝ]
-        (E × ((ι → ℝ) × (ι → E)))) (z₀, params₀) := by
-    change HasFDerivAt
-      (fun w : E × ((ι → ℝ) × (ι → E)) => (G w.1 w.2, w.2))
-      (D.prod (ContinuousLinearMap.snd ℝ E ((ι → ℝ) × (ι → E)))) (z₀, params₀)
-    exact hjoint_hd.prodMk hasFDerivAt_snd
-  have hΦcd : ContDiffAt ℝ n
-      (fun w : E × ((ι → ℝ) × (ι → E)) => (G w.1 w.2, w.2)) (z₀, params₀) :=
-    hjoint.prodMk contDiffAt_snd
-  exact ⟨Deq, hΦcd.hasStrictFDerivAt' hΦ_hd hn⟩
+  let S := ContinuousLinearEquiv.prodComm ℝ ((ι → ℝ) × (ι → E)) E
+  let D : E × ((ι → ℝ) × (ι → E)) →L[ℝ] E :=
+    fderiv ℝ (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) (z₀, params₀)
+  have hD : HasStrictFDerivAt (fun w : E × ((ι → ℝ) × (ι → E)) => G w.1 w.2) D (z₀, params₀) :=
+    hjoint.hasStrictFDerivAt_fderiv hn
+  let F : ((ι → ℝ) × (ι → E)) × E → E := fun r => G r.2 r.1
+  have hF : HasStrictFDerivAt F (D.comp S.toContinuousLinearMap) (params₀, z₀) := by
+    simpa [F, S, Function.comp_def] using
+      (HasStrictFDerivAt.comp (x := (params₀, z₀)) hD S.hasStrictFDerivAt)
+  have hright : (D.comp S.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E) = (L : E →L[ℝ] E) := by
+    have h1 : HasFDerivAt (fun z : E => F (params₀, z))
+        (D.comp S.toContinuousLinearMap ∘L ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E) z₀ :=
+      hF.hasFDerivAt.comp z₀
+        ((hasFDerivAt_const params₀ z₀).prodMk (hasFDerivAt_id z₀))
+    have h2 : HasFDerivAt (fun z : E => F (params₀, z)) (L : E →L[ℝ] E) z₀ := by
+      simpa [F] using hL
+    exact h1.unique h2
+  let T := (ContinuousLinearEquiv.refl ℝ ((ι → ℝ) × (ι → E))).skewProd L
+      ((D.comp S.toContinuousLinearMap).comp
+        (ContinuousLinearMap.inl ℝ ((ι → ℝ) × (ι → E)) E))
+  have hT : T.toContinuousLinearMap =
+      (ContinuousLinearMap.fst ℝ ((ι → ℝ) × (ι → E)) E).prod
+        (D.comp S.toContinuousLinearMap) := by
+    apply ContinuousLinearMap.ext
+    intro q
+    rcases q with ⟨⟨p, z⟩, e⟩
+    change ((p, z), L e + (D.comp S.toContinuousLinearMap) ((p, z), 0)) =
+      ((p, z), (D.comp S.toContinuousLinearMap) ((p, z), e))
+    have hsplit : (D.comp S.toContinuousLinearMap) ((p, z), e) =
+        (D.comp S.toContinuousLinearMap) ((p, z), 0) +
+          (D.comp S.toContinuousLinearMap) ((0 : (ι → ℝ) × (ι → E)), e) := by
+      conv_lhs => rw [show ((p, z), e) = ((p, z), 0) + ((0 : (ι → ℝ) × (ι → E)), e) by ext <;> simp]
+      rw [map_add]
+    have hz : (D.comp S.toContinuousLinearMap)
+        ((0 : (ι → ℝ) × (ι → E)), e) = L e := by
+      have := DFunLike.congr_fun hright e
+      simpa using this
+    rw [hsplit, hz]
+    simp [add_comm]
+  have hΦ : HasStrictFDerivAt (fun r : ((ι → ℝ) × (ι → E)) × E => (r.1, F r))
+      T.toContinuousLinearMap (params₀, z₀) := by
+    rw [hT]
+    exact hasStrictFDerivAt_fst.prodMk hF
+  let Deq := S.symm.trans (T.trans S)
+  have hcomp : HasStrictFDerivAt (fun w : E × ((ι → ℝ) × (ι → E)) => (G w.1 w.2, w.2))
+      Deq.toContinuousLinearMap (z₀, params₀) := by
+    have h1 : HasStrictFDerivAt ((fun r : ((ι → ℝ) × (ι → E)) × E => (r.1, F r)) ∘ S.symm)
+        (T.toContinuousLinearMap.comp S.symm.toContinuousLinearMap) (z₀, params₀) :=
+      HasStrictFDerivAt.comp (x := (z₀, params₀)) hΦ S.symm.hasStrictFDerivAt
+    have h2 : HasStrictFDerivAt (S ∘ ((fun r : ((ι → ℝ) × (ι → E)) × E => (r.1, F r)) ∘ S.symm))
+        (S.toContinuousLinearMap.comp (T.toContinuousLinearMap.comp S.symm.toContinuousLinearMap)) (z₀, params₀) :=
+      HasStrictFDerivAt.comp (x := (z₀, params₀)) S.hasStrictFDerivAt h1
+    convert h2 using 1 <;> ext w <;> simp [Deq, S, F, Function.comp_def]
+  exact ⟨Deq, hcomp⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem existsPinnedLocal
@@ -291,48 +227,42 @@ theorem implicitSolution_contDiffAt
         (∀ᶠ zp in nhds (z₀, params₀),
           G zp.1 zp.2 = 0 → zp.1 = f zp.2) := by
   classical
-  have hn0 : ((n : ℕ∞) : WithTop ℕ∞) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
-  obtain ⟨Deq, hΦstrict⟩ := existsPinnedDeriv G z₀ params₀ hn0 hjoint hinv
-  have hΦ_hd := hΦstrict.hasFDerivAt
-  have hΦcd : ContDiffAt ℝ (n : ℕ∞) (fun w : E × ((ι → ℝ) × (ι → E)) => (G w.1 w.2, w.2))
-      (z₀, params₀) := hjoint.prodMk contDiffAt_snd
-  set invF := hΦstrict.localInverse
-    (fun w : E × ((ι → ℝ) × (ι → E)) => (G w.1 w.2, w.2)) Deq (z₀, params₀) with hinvF
-  have hinvF_cd : ContDiffAt ℝ (n : ℕ∞) invF
-      ((G z₀ params₀, params₀) : E × ((ι → ℝ) × (ι → E))) :=
-    hΦcd.to_localInverse hΦ_hd hn0
-  rw [hz₀] at hinvF_cd
-  refine ⟨fun params => (invF ((0 : E), params)).1, ?_, ?_, ?_, ?_⟩
-  · change (invF ((0 : E), params₀)).1 = z₀
-    have him : invF ((G z₀ params₀, params₀) : E × ((ι → ℝ) × (ι → E))) = (z₀, params₀) :=
-      hΦstrict.localInverse_apply_image
-    rw [hz₀] at him
-    rw [him]
-  · have hg1 : ContDiffAt ℝ (n : ℕ∞)
-        (fun params : (ι → ℝ) × (ι → E) => ((0 : E), params)) params₀ :=
-      contDiffAt_const.prodMk contDiffAt_id
-    exact (hinvF_cd.comp params₀ hg1).fst
-  · have htend : Filter.Tendsto (fun params : (ι → ℝ) × (ι → E) => ((0 : E), params))
-        (nhds params₀) (nhds ((0 : E), params₀)) :=
-      tendsto_const_nhds.prodMk_nhds Filter.tendsto_id
-    have hri : ∀ᶠ y in nhds ((G z₀ params₀, params₀) : E × ((ι → ℝ) × (ι → E))),
-        (G (invF y).1 (invF y).2, (invF y).2) = y := hΦstrict.eventually_right_inverse
-    rw [hz₀] at hri
-    have hpb := htend.eventually hri
-    filter_upwards [hpb] with params hq
-    have hq2 : (invF ((0 : E), params)).2 = params := congrArg Prod.snd hq
-    have hq1 : G (invF ((0 : E), params)).1 (invF ((0 : E), params)).2 = 0 :=
-      congrArg Prod.fst hq
-    change G (invF ((0 : E), params)).1 params = 0
-    rw [hq2] at hq1; exact hq1
-  · have hli : ∀ᶠ x in nhds ((z₀, params₀) : E × ((ι → ℝ) × (ι → E))),
-        invF (G x.1 x.2, x.2) = x := hΦstrict.eventually_left_inverse
-    filter_upwards [hli] with zp hzp
-    intro hG
-    have hΦzp : ((G zp.1 zp.2, zp.2) : E × ((ι → ℝ) × (ι → E))) = ((0 : E), zp.2) := by rw [hG]
-    rw [hΦzp] at hzp
-    change zp.1 = (invF ((0 : E), zp.2)).1
-    rw [hzp]
+  have hn0 : ((n : ℕ∞) : WithTop ℕ∞) ≠ 0 := by
+    exact_mod_cast (show n ≠ 0 by omega)
+  obtain ⟨L, hL⟩ := hinv
+  let F : ((ι → ℝ) × (ι → E)) × E → E := fun r => G r.2 r.1
+  have hF : ContDiffAt ℝ (n : ℕ∞) F (params₀, z₀) := by
+    have hswap : ContDiffAt ℝ (n : ℕ∞)
+        (Prod.swap : ((ι → ℝ) × (ι → E)) × E → E × ((ι → ℝ) × (ι → E))) (params₀, z₀) := by
+      change ContDiffAt ℝ (n : ℕ∞) (fun r : ((ι → ℝ) × (ι → E)) × E => (r.2, r.1)) (params₀, z₀)
+      exact ((ContinuousLinearEquiv.prodComm ℝ ((ι → ℝ) × (ι → E)) E).toContinuousLinearMap.contDiff).contDiffAt
+    simpa [F, Function.comp_def, Prod.swap] using hjoint.comp (params₀, z₀) hswap
+  have hright : (fderiv ℝ F (params₀, z₀) ∘L
+      ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E) = (L : E →L[ℝ] E) := by
+    have h1 : HasFDerivAt (fun z : E => F (params₀, z))
+        (fderiv ℝ F (params₀, z₀) ∘L ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E) z₀ :=
+      (hF.differentiableAt hn0).hasFDerivAt.comp z₀
+        ((hasFDerivAt_const params₀ z₀).prodMk (hasFDerivAt_id z₀))
+    have h2 : HasFDerivAt (fun z : E => F (params₀, z)) (L : E →L[ℝ] E) z₀ := by
+      simpa [F] using hL
+    exact h1.unique h2
+  have hif : ((fderiv ℝ F (params₀, z₀)) ∘L
+      ContinuousLinearMap.inr ℝ ((ι → ℝ) × (ι → E)) E).IsInvertible := by
+    rw [hright]
+    exact ⟨L, rfl⟩
+  let ψ := hF.implicitFunction hn0 hif
+  refine ⟨ψ, ?_, ?_, ?_, ?_⟩
+  · exact hF.implicitFunction_apply_self hn0 hif
+  · exact hF.contDiffAt_implicitFunction hn0 hif
+  · filter_upwards [hF.eventually_apply_implicitFunction hn0 hif] with p hp
+    simpa [F, hz₀, ψ] using hp
+  · have hiff : ∀ᶠ zp in nhds (z₀, params₀),
+        G zp.1 zp.2 = 0 ↔ ψ zp.2 = zp.1 := by
+      have h := (continuous_swap.tendsto (z₀, params₀)).eventually
+        (hF.eventually_apply_eq_iff_implicitFunction hn0 hif)
+      simpa [F, hz₀, ψ] using h
+    filter_upwards [hiff] with zp hzp hG
+    exact (hzp.mp hG).symm
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
     [T3Space M] in
@@ -356,10 +286,10 @@ end ChartEquation
 
 section DiagExpIdentification
 
-open Set Bundle Manifold
-open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open Set _root_.Bundle _root_.Manifold
+open scoped _root_.Manifold ContDiff ENNReal
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.DiagonalExponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -371,14 +301,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem normalChart_eq_diagExpInv_snd
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p y q : M)
     (hsrc : (diagExpInv (I := I) g hEnorm p (y, q)).snd ∈
       (NormalCoordinates.expMapDiffeo (I := I) g y).source)
@@ -390,14 +320,14 @@ theorem normalChart_eq_diagExpInv_snd
   rw [hexp] at h
   exact h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem diagExpInv_eq_normal
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p y q : M)
     (hproj : (diagExpInv (I := I) g hEnorm p (y, q)).proj = y)
     (hsrc : (diagExpInv (I := I) g hEnorm p (y, q)).snd ∈
@@ -412,77 +342,77 @@ theorem diagExpInv_eq_normal
   exact heq_of_eq
     (normalChart_eq_diagExpInv_snd (I := I) g hEnorm p y q hsrc hexp).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem diagInv_eq_normal_lt
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p y q : M)
     (hproj : (diagExpInv (I := I) g hEnorm p (y, q)).proj = y)
-    (hintr : expMapIntrinsic (I := I) g hEnorm y
+    (hintr : Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm y
       (diagExpInv (I := I) g hEnorm p (y, q)).snd = q)
     (hsmall : Real.sqrt
       (g.inner y
         (diagExpInv (I := I) g hEnorm p (y, q)).snd
         (diagExpInv (I := I) g hEnorm p (y, q)).snd) <
-      expDiffeoRadius (I := I) g hEnorm y) :
+      Exponential.expDiffeoRadius (I := I) g hEnorm y) :
     diagExpInv (I := I) g hEnorm p (y, q) =
       (⟨y, (show TangentSpace I y from
         NormalCoordinates.normalChartAt (I := I) g y q)⟩ : TangentBundle I M) := by
-  have hsrc := expDiffeo_mem_of_lt (I := I) g hEnorm y hsmall
-  have hcompat := expDiffeo_eq_intr (I := I) g hEnorm y hsmall
+  have hsrc := Exponential.expDiffeo_mem_of_lt (I := I) g hEnorm y hsmall
+  have hcompat := Exponential.expDiffeo_eq_intr (I := I) g hEnorm y hsmall
   exact diagExpInv_eq_normal (I := I) g hEnorm p y q
     hproj hsrc (hcompat.trans hintr)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem trivialized_diagExpInv_contMDiffAt
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ContMDiffAt (I.prod I) 𝓘(ℝ, E) 1
       (fun yq : M × M =>
         (trivializationAt E (TangentSpace I) p (diagExpInv (I := I) g hEnorm p yq)).2) (p, p) := by
   have h := diagExpInv_contMDiffAt (I := I) g hEnorm p
-  rw [contMDiffAt_totalSpace] at h
+  rw [contMDiffAt_totalSpace_iff] at h
   have hproj : (diagExpInv (I := I) g hEnorm p (p, p)).proj = p := by
     rw [diagExpInv_center]
   rw [hproj] at h
   exact h.2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem trivialized_diagExpInv_contMDiffAt_order
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (n : ℕ) (hn : 1 ≤ n) :
     ContMDiffAt (I.prod I) 𝓘(ℝ, E) (n : ℕ∞)
       (fun yq : M × M =>
         (trivializationAt E (TangentSpace I) p (diagExpInv (I := I) g hEnorm p yq)).2) (p, p) := by
   have h := diagExpInv_contMDiffAt_order (I := I) g hEnorm p n hn
-  rw [contMDiffAt_totalSpace] at h
+  rw [contMDiffAt_totalSpace_iff] at h
   have hproj : (diagExpInv (I := I) g hEnorm p (p, p)).proj = p := by
     rw [diagExpInv_center]
   rw [hproj] at h
   exact h.2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem diagonalInverseCoordinates_of_md
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (yq : M × M) (n : ℕ)
     (hsm : ContMDiffAt (I.prod I) I.tangent (n : ℕ∞)
       (diagExpInv (I := I) g hEnorm p) yq)
@@ -495,14 +425,14 @@ theorem diagonalInverseCoordinates_of_md
   exact (((trivializationAt E (TangentSpace I) p).contMDiffAt_iff
     ((trivializationAt E (TangentSpace I) p).mem_source.2 hbase)).mp hsm).2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem exists_trivialized_diagExpInv_contMDiffAt_neighborhood
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (n : ℕ) (hn : 1 ≤ n) :
     ∃ U : Set (M × M), IsOpen U ∧ (p, p) ∈ U ∧
       ∀ y ∈ U,
@@ -510,9 +440,9 @@ theorem exists_trivialized_diagExpInv_contMDiffAt_neighborhood
           (fun w : M × M =>
             (trivializationAt E (TangentSpace I) p
               (diagExpInv (I := I) g hEnorm p w)).2) y ∧
-        diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y ∧
+        Exponential.Variation.Smoothness.diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y ∧
         (diagExpInv (I := I) g hEnorm p y).proj = y.1 ∧
-        expMapIntrinsic (I := I) g hEnorm y.1
+        Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm y.1
           (diagExpInv (I := I) g hEnorm p y).snd = y.2 := by
   obtain ⟨U, hUopen, hpU, hU⟩ := exists_diagInvDom (I := I) g hEnorm p n hn
   let e := trivializationAt E (TangentSpace I) p
@@ -529,14 +459,14 @@ theorem exists_trivialized_diagExpInv_contMDiffAt_neighborhood
   exact ⟨diagonalInverseCoordinates_of_md (I := I) g hEnorm p y n hbranch.1 hbase,
     hbranch.2⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem exists_trivialized_diagExpInv_contMDiffOn_neighborhood
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ U : Set (M × M), IsOpen U ∧ (p, p) ∈ U ∧
       ContMDiffOn (I.prod I) 𝓘(ℝ, E) ∞
@@ -544,9 +474,9 @@ theorem exists_trivialized_diagExpInv_contMDiffOn_neighborhood
           (trivializationAt E (TangentSpace I) p
             (diagExpInv (I := I) g hEnorm p y)).2) U ∧
       ∀ y ∈ U,
-        diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y ∧
+        Exponential.Variation.Smoothness.diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y ∧
         (diagExpInv (I := I) g hEnorm p y).proj = y.1 ∧
-        expMapIntrinsic (I := I) g hEnorm y.1
+        Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm y.1
           (diagExpInv (I := I) g hEnorm p y).snd = y.2 := by
   obtain ⟨U, hUopen, hpU, hUsmooth, hU⟩ :=
     exists_diagonalInverse_smooth_domain (I := I) g hEnorm p
@@ -577,13 +507,13 @@ theorem exists_trivialized_diagExpInv_contMDiffOn_neighborhood
   intro y hy
   exact hU y hy.1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 theorem exists_trivialized_diagExpInv_smooth_eball
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ δ : ℝ≥0∞, 0 < δ ∧ δ < ⊤ ∧
       ContMDiffOn (I.prod I) 𝓘(ℝ, E) ∞
@@ -594,9 +524,9 @@ theorem exists_trivialized_diagExpInv_smooth_eball
           max (riemannianEDist I y.1 p) (riemannianEDist I y.2 p) < δ} ∧
       ∀ y : M × M,
         max (riemannianEDist I y.1 p) (riemannianEDist I y.2 p) < δ →
-        diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y ∧
+        Exponential.Variation.Smoothness.diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y ∧
         (diagExpInv (I := I) g hEnorm p y).proj = y.1 ∧
-        expMapIntrinsic (I := I) g hEnorm y.1
+        Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm y.1
           (diagExpInv (I := I) g hEnorm p y).snd = y.2 := by
   obtain ⟨U, hUopen, hpU, hUsmooth, hU⟩ :=
     exists_trivialized_diagExpInv_contMDiffOn_neighborhood (I := I) g hEnorm p
@@ -624,8 +554,8 @@ theorem exists_trivialized_diagExpInv_smooth_eball
   intro y hy
   exact hU y (hball hy)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M] in
 theorem centerPairs_lt_of
@@ -655,7 +585,7 @@ theorem centerPairs_lt_of
   have hriem (x y : M) :
       riemannianEDist I x y = ENNReal.ofReal (dist x y) := by
     rw [HopfRinow.riemMetric_dist_eq (I := I) x y]
-    exact (ENNReal.ofReal_toReal (riemannianEDist_ne_top (I := I) x y)).symm
+    exact (ENNReal.ofReal_toReal (Exponential.riemannianEDist_ne_top (I := I) x y)).symm
   have hcm :
       dist (centerOfMass (I := I) g μ points join p r h) p ≤ 2 * r := by
     simpa [Metric.mem_closedBall, dist_comm] using
@@ -681,8 +611,8 @@ theorem centerPairs_lt_of
       _ ≤ 2 * r + dist p q := by linarith [h.r_pos]
       _ = dist p q + 2 * r := add_comm _ _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M] in
 theorem centerPairs_lt_le
@@ -708,8 +638,8 @@ theorem centerPairs_lt_le
   apply centerPairs_lt_of (I := I) g μ points join p r h q
   exact lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (add_le_add_left hpq _)) hδ
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M] in
 theorem centerPairs_lt
@@ -728,12 +658,12 @@ theorem centerPairs_lt
   simpa using
     (centerPairs_lt_of (I := I) g μ points join p r h p (by simpa using hδ))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def normalChartCenterOfMassEquationWithBranch
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {ι : Type} [Fintype ι] (z : E) (params : (ι → ℝ) × (ι → E)) : E :=
   ∑ i : ι, params.1 i •
@@ -741,12 +671,12 @@ noncomputable def normalChartCenterOfMassEquationWithBranch
       ((NormalCoordinates.normalChartAt (I := I) g p).symm z,
         (NormalCoordinates.normalChartAt (I := I) g p).symm (params.2 i))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def normalChartCenterOfMassEquationStandard
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {ι : Type} [Fintype ι] (z : E) (params : (ι → ℝ) × (ι → E)) : E :=
   ∑ i : ι, params.1 i •
     (trivializationAt E (TangentSpace I) p
@@ -754,28 +684,28 @@ noncomputable def normalChartCenterOfMassEquationStandard
         ((NormalCoordinates.normalChartAt (I := I) g p).symm z,
           (NormalCoordinates.normalChartAt (I := I) g p).symm (params.2 i)))).2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem normalChartCenterOfMassEquationWithBranch_standard
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {ι : Type} [Fintype ι] (z : E) (params : (ι → ℝ) × (ι → E)) :
     normalChartCenterOfMassEquationWithBranch (I := I) g hEnorm p (standardDiagonalInverseBranch (I := I) g hEnorm p) z params =
       normalChartCenterOfMassEquationStandard (I := I) g hEnorm p z params := by
   unfold normalChartCenterOfMassEquationWithBranch normalChartCenterOfMassEquationStandard DiagonalInverseBranch.diagonalInverseCoordinates
   rw [standardDiagonalInverseBranch_inv (I := I) g hEnorm p]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem normalChartCenterOfMassEquationWithBranch_cdAt
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {ι : Type} [Fintype ι] (z₀ : E) (params₀ : (ι → ℝ) × (ι → E))
     (n : ℕ∞)
@@ -828,14 +758,14 @@ theorem normalChartCenterOfMassEquationWithBranch_cdAt
         (z₀, params₀) (hsm i) hinner
     exact hcomp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem weighted_diagonalInverseCoordinates_sum_eq
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {ι : Type} [Fintype ι] (μ : ι → ℝ) (y : M) (qs : ι → M)
     (hy : y ∈ (trivializationAt E (TangentSpace I) p).baseSet)
@@ -861,14 +791,14 @@ theorem weighted_diagonalInverseCoordinates_sum_eq
   exact Finset.sum_congr rfl (fun i _ => by
     rw [map_smul, map_smul])
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem weighted_diagonalInverseCoordinates_sum_eq_zero_iff
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {ι : Type} [Fintype ι] (μ : ι → ℝ) (y : M) (qs : ι → M)
     (hy : y ∈ (trivializationAt E (TangentSpace I) p).baseSet)
@@ -881,14 +811,14 @@ theorem weighted_diagonalInverseCoordinates_sum_eq_zero_iff
   rw [(trivializationAt E (TangentSpace I) p).continuousLinearEquivAt ℝ y hy |>.map_eq_zero_iff]
   exact (tangentSpaceModelContinuousLinearEquiv (I := I) y).symm.map_eq_zero_iff
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem normalChartCenterOfMassEquationWithBranch_implicitFunction_hasStrictFDerivAt
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {ι : Type} [Fintype ι] (z₀ : E) (params₀ : (ι → ℝ) × (ι → E))
     (hchz : ContMDiffAt 𝓘(ℝ, E) I 1
@@ -916,20 +846,20 @@ theorem normalChartCenterOfMassEquationWithBranch_implicitFunction_hasStrictFDer
       (fderiv ℝ (fun w : E × ((ι → ℝ) × (ι → E)) =>
         normalChartCenterOfMassEquationWithBranch (I := I) g hEnorm p B w.1 w.2) (z₀, params₀))
       (z₀, params₀) :=
-    (normalChartCenterOfMassEquationWithBranch_cdAt (I := I) g hEnorm p B z₀ params₀ 1 hchz hchξ hsm).hasStrictFDerivAt
+    (normalChartCenterOfMassEquationWithBranch_cdAt (I := I) g hEnorm p B z₀ params₀ 1 hchz hchξ hsm).hasStrictFDerivAt_fderiv
       one_ne_zero
   exact implicitSolution_hasStrictFDerivAt
     (fun z params => normalChartCenterOfMassEquationWithBranch (I := I) g hEnorm p B z params)
     z₀ params₀ _ hjoint hinv hzero
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem normalChartCenterOfMassEquationWithBranch_implicitFunction_contDiffAt
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {ι : Type} [Fintype ι] (z₀ : E) (params₀ : (ι → ℝ) × (ι → E))
     (n : ℕ) (hn : 1 ≤ n)
@@ -959,14 +889,14 @@ theorem normalChartCenterOfMassEquationWithBranch_implicitFunction_contDiffAt
     (fun z params => normalChartCenterOfMassEquationWithBranch (I := I) g hEnorm p B z params)
     z₀ params₀ n hn hjoint hinv hzero
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem weighted_trivialized_diagExpInv_sum_eq
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {ι : Type} [Fintype ι] (μ : ι → ℝ) (y : M) (qs : ι → M)
     (hy : y ∈ (trivializationAt E (TangentSpace I) p).baseSet)
     (hpt : ∀ i, diagExpInv (I := I) g hEnorm p (y, qs i)
@@ -992,14 +922,14 @@ theorem weighted_trivialized_diagExpInv_sum_eq
   exact Finset.sum_congr rfl (fun i _ => by
     rw [map_smul, map_smul])
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem weighted_trivialized_diagExpInv_sum_eq_zero_iff
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {ι : Type} [Fintype ι] (μ : ι → ℝ) (y : M) (qs : ι → M)
     (hy : y ∈ (trivializationAt E (TangentSpace I) p).baseSet)
     (hpt : ∀ i, diagExpInv (I := I) g hEnorm p (y, qs i)
@@ -1012,14 +942,14 @@ theorem weighted_trivialized_diagExpInv_sum_eq_zero_iff
   rw [(trivializationAt E (TangentSpace I) p).continuousLinearEquivAt ℝ y hy |>.map_eq_zero_iff]
   exact (tangentSpaceModelContinuousLinearEquiv (I := I) y).symm.map_eq_zero_iff
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem normalChartCenterOfMassEquationStandard_contDiffAt
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {ι : Type} [Fintype ι] (z₀ : E) (params₀ : (ι → ℝ) × (ι → E))
     (hchz : ContMDiffAt 𝓘(ℝ, E) I 1
       (fun z : E => (NormalCoordinates.normalChartAt (I := I) g p).symm z) z₀)
@@ -1054,14 +984,14 @@ theorem normalChartCenterOfMassEquationStandard_contDiffAt
     have hcomp := (hsm i).comp (z₀, params₀) hinner
     exact hcomp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem normalChartCenterOfMassEquationStandard_contDiffAt_order
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {ι : Type} [Fintype ι] (z₀ : E) (params₀ : (ι → ℝ) × (ι → E)) (n : ℕ)
     (hchz : ContMDiffAt 𝓘(ℝ, E) I (n : ℕ∞)
       (fun z : E => (NormalCoordinates.normalChartAt (I := I) g p).symm z) z₀)
@@ -1096,14 +1026,14 @@ theorem normalChartCenterOfMassEquationStandard_contDiffAt_order
     have hcomp := (hsm i).comp (z₀, params₀) hinner
     exact hcomp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem normalChartCenterOfMassEquationStandard_implicitFunction_hasStrictFDerivAt
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {ι : Type} [Fintype ι] (z₀ : E) (params₀ : (ι → ℝ) × (ι → E))
     (hchz : ContMDiffAt 𝓘(ℝ, E) I 1
       (fun z : E => (NormalCoordinates.normalChartAt (I := I) g p).symm z) z₀)
@@ -1126,19 +1056,19 @@ theorem normalChartCenterOfMassEquationStandard_implicitFunction_hasStrictFDeriv
       (fun w : E × ((ι → ℝ) × (ι → E)) => normalChartCenterOfMassEquationStandard (I := I) g hEnorm p w.1 w.2)
       (fderiv ℝ (fun w : E × ((ι → ℝ) × (ι → E)) => normalChartCenterOfMassEquationStandard (I := I) g hEnorm p w.1 w.2)
         (z₀, params₀)) (z₀, params₀) :=
-    (normalChartCenterOfMassEquationStandard_contDiffAt (I := I) g hEnorm p z₀ params₀ hchz hchξ hsm).hasStrictFDerivAt
+    (normalChartCenterOfMassEquationStandard_contDiffAt (I := I) g hEnorm p z₀ params₀ hchz hchξ hsm).hasStrictFDerivAt_fderiv
       one_ne_zero
   exact implicitSolution_hasStrictFDerivAt
     (fun z params => normalChartCenterOfMassEquationStandard (I := I) g hEnorm p z params) z₀ params₀ _ hjoint' hinv' hz₀'
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem normalChartCenterOfMassEquationStandard_implicitFunction_contDiffAt
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {ι : Type} [Fintype ι] (z₀ : E) (params₀ : (ι → ℝ) × (ι → E)) (n : ℕ) (hn : 1 ≤ n)
     (hchz : ContMDiffAt 𝓘(ℝ, E) I (n : ℕ∞)
       (fun z : E => (NormalCoordinates.normalChartAt (I := I) g p).symm z) z₀)
@@ -1163,14 +1093,14 @@ theorem normalChartCenterOfMassEquationStandard_implicitFunction_contDiffAt
   exact implicitSolution_contDiffAt
     (fun z params => normalChartCenterOfMassEquationStandard (I := I) g hEnorm p z params) z₀ params₀ n hn hjoint_cd hinv' hz₀'
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem centerB_hasStrict
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {ι : Type} [Fintype ι] (z₀ : E) (params₀ : (ι → ℝ) × (ι → E))
     (hchz : ContMDiffAt 𝓘(ℝ, E) I 1
@@ -1206,14 +1136,14 @@ theorem centerB_hasStrict
     exact hu hs
   exact hfderiv.congr_of_eventuallyEq hid.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem centerB_contDiff
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (B : DiagonalInverseBranch (I := I) g hEnorm p)
     {ι : Type} [Fintype ι] (z₀ : E) (params₀ : (ι → ℝ) × (ι → E))
     (n : ℕ) (hn : 1 ≤ n)
@@ -1247,14 +1177,14 @@ theorem centerB_contDiff
     exact hu hs
   exact hfcd.congr_of_eventuallyEq hid
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem center_hasStrictFDerivAt
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {ι : Type} [Fintype ι] (z₀ : E) (params₀ : (ι → ℝ) × (ι → E))
     (hchz : ContMDiffAt 𝓘(ℝ, E) I 1
       (fun z : E => (NormalCoordinates.normalChartAt (I := I) g p).symm z) z₀)
@@ -1289,14 +1219,14 @@ theorem center_hasStrictFDerivAt
     exact hu hs
   exact hfderiv.congr_of_eventuallyEq hid.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T3Space M] in
 omit [ConnectedSpace M] in
 theorem center_contDiffAt
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {ι : Type} [Fintype ι] (z₀ : E) (params₀ : (ι → ℝ) × (ι → E)) (n : ℕ) (hn : 1 ≤ n)
     (hchz : ContMDiffAt 𝓘(ℝ, E) I (n : ℕ∞)
       (fun z : E => (NormalCoordinates.normalChartAt (I := I) g p).symm z) z₀)
@@ -1328,12 +1258,12 @@ theorem center_contDiffAt
     exact hu hs
   exact hfcd.congr_of_eventuallyEq hid
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem centerOfMass_hasStrictFDerivAt
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {ι : Type} [Fintype ι] (z₀ : E) (params₀ : (ι → ℝ) × (ι → E))
     (join : M → M → ℝ → M) (r : ℝ)
     (H : ∀ params : (ι → ℝ) × (ι → E),
@@ -1375,12 +1305,12 @@ theorem centerOfMass_hasStrictFDerivAt
         (H params))
     hc_solves hc_cont
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem centerOfMass_contDiffAt
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {ι : Type} [Fintype ι] (z₀ : E) (params₀ : (ι → ℝ) × (ι → E)) (n : ℕ) (hn : 1 ≤ n)
     (join : M → M → ℝ → M) (r : ℝ)
     (H : ∀ params : (ι → ℝ) × (ι → E),
@@ -1421,8 +1351,8 @@ theorem centerOfMass_contDiffAt
         (H params))
     hc_solves hc_cont
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] in
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] in
 theorem centerOfMassChart_cont
@@ -1454,11 +1384,11 @@ theorem centerOfMassChart_cont
       (centerOfMass (I := I) g params₀.1
         (fun i => (NormalCoordinates.normalChartAt (I := I) g p).symm (params₀.2 i)) join p r
         (H params₀)) :=
-    (NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).continuousOn.continuousAt
+    ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn.continuousAt
       ((NormalCoordinates.normalChartAt (I := I) g p).open_source.mem_nhds hsrc)
   exact hchart.tendsto.comp hcm
 
 end DiagExpIdentification
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass

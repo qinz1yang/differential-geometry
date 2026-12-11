@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Defs
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,21 +25,15 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev Plancherel.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 
-variable {g : SmoothRiemannianMetric (I_half n) M}
-
-private lemma ae_all_coeff_eq {ι : Type*} [Countable ι] {μ : Measure ℝ}
-    {gfam f : ι → ℝ → ℝ} (h : ∀ i, gfam i =ᵐ[μ] f i) :
-    ∀ᵐ t ∂μ, ∀ i, gfam i t = f i t :=
-  (MeasureTheory.ae_all_iff).2 h
+variable {g : SmoothRiemannianMetric (Plancherel.halfSpaceModel n) M}
 
 private lemma dirichletHsWeightMulCoeffSqLeNormSq {a : ℝ}
     (T : DirichletHs g a)
@@ -149,13 +146,6 @@ theorem norm_timeModeCoeff_le {a : ℝ} {T : ℝ}
       (dirichletHsCoeffL i))
     (dirichletHsCoeffL_opNorm_le i)
 
-theorem integrable_timeModeCoeff_sq {a : ℝ} {T : ℝ}
-    (f : timeL2 (DirichletHs g a) T)
-    (i : DirichletLaplacianEigenIndex g) :
-    Integrable (fun t => (timeModeCoeff f i t) ^ 2)
-      (timeMeasure T) :=
-  (Lp.memLp (timeModeCoeff f i)).integrable_sq
-
 theorem norm_timeModeCoeff_sq_eq_integral {a : ℝ} {T : ℝ}
     (f : timeL2 (DirichletHs g a) T)
     (i : DirichletLaplacianEigenIndex g) :
@@ -171,7 +161,7 @@ theorem integrable_weight_mul_coeff_sq {a : ℝ} {T : ℝ}
     (i : DirichletLaplacianEigenIndex g) :
     Integrable (fun t => dirichletSobolevWeight i a *
       ((f t).coeff i) ^ 2) (timeMeasure T) := by
-  refine ((integrable_timeModeCoeff_sq f i).const_mul
+  refine ((Lp.memLp (timeModeCoeff f i)).integrable_sq.const_mul
     (dirichletSobolevWeight i a)).congr ?_
   filter_upwards [timeModeCoeff_coeFn f i] with t ht
   rw [ht]

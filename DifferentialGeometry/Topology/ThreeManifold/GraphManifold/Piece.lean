@@ -1,30 +1,20 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
-/-!
-# Pieces of a raw graph presentation
-
-Every piece of a raw graph presentation `G` of a compact carrier is itself a raw graph
-presentation with one component, no torus pairing, and external boundary tori.
-
-The circle fibration of the piece is transported to the component carrier along the
-diffeomorphism from the top open set. The boundary sides of the cut carrier (the left and right
-half-collars of each pairing and the cut external collars) are collected in `G.Side`; each collar
-target is contained in the piece owning its side, because a half-collar source is connected and
-pieces are clopen. Collar targets of distinct sides are disjoint: for different seams or external
-tori this follows from the disjointness of their images in the reconstructed carrier, and for the
-two sides of one seam from the injectivity of the seam. Restricting the collars owned by a piece
-gives its boundary tori, which exhaust the boundary of the component carrier.
--/
-
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
 section OpenRestriction
@@ -35,38 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
-
-def opensComapDiffeomorph (e : M ≃ₘ⟮I, J⟯ N) (V : TopologicalSpace.Opens N) :
-    TopologicalSpace.Opens.comap ⟨e, e.continuous⟩ V ≃ₘ⟮I, J⟯ V where
-  toFun x := ⟨e x.val, x.property⟩
-  invFun y := ⟨e.symm y.val, by
-    change e (e.symm y.val) ∈ V
-    rw [e.apply_symm_apply]
-    exact y.property⟩
-  left_inv x := Subtype.ext (e.symm_apply_apply x.val)
-  right_inv y := Subtype.ext (e.apply_symm_apply y.val)
-  contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff _ _).mp
-    (e.contMDiff.comp contMDiff_subtype_val)
-  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp
-    (e.symm.contMDiff.comp contMDiff_subtype_val)
-
-@[simp]
-theorem opensComapDiffeomorph_apply (e : M ≃ₘ⟮I, J⟯ N) (V : TopologicalSpace.Opens N)
-    (x : TopologicalSpace.Opens.comap ⟨e, e.continuous⟩ V) :
-    (opensComapDiffeomorph e V x : N) = e x.val := rfl
-
-def topOpensDiffeomorph (M : Type*) [TopologicalSpace M] [ChartedSpace H M] :
-    (⊤ : TopologicalSpace.Opens M) ≃ₘ⟮I, I⟯ M where
-  toFun := Subtype.val
-  invFun x := ⟨x, trivial⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  contMDiff_toFun := contMDiff_subtype_val
-  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp contMDiff_id
-
-@[simp]
-theorem topOpensDiffeomorph_apply (x : (⊤ : TopologicalSpace.Opens M)) :
-    topOpensDiffeomorph (I := I) M x = x.val := rfl
 
 def codRestrictOpens (φ : PartialDiffeomorph I J M N ∞) (U : TopologicalSpace.Opens N)
     (hU : Nonempty U) : PartialDiffeomorph I J M U ∞ :=
@@ -95,32 +53,25 @@ theorem codRestrictOpens_apply (φ : PartialDiffeomorph I J M N ∞)
 
 end OpenRestriction
 
-def CircleFibration.ofDiffeomorph {C C' : CompactCarrier.{u}}
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration.ofDiffeomorph {C C' : CompactCarrier.{u}}
     {U : TopologicalSpace.Opens C.Carrier} {V : TopologicalSpace.Opens C'.Carrier}
-    (F : CircleFibration C U) (e : V ≃ₘ⟮C'.model, C.model⟯ U) : CircleFibration C' V where
+    (F : Geometrization.GraphPresentation.CircleFibration C U) (e : V ≃ₘ⟮C'.model, C.model⟯ U) : Geometrization.GraphPresentation.CircleFibration C' V where
   base := F.base
   projection := F.projection.comp ⟨e, e.continuous⟩
   surjective := F.surjective.comp e.surjective
   smooth := F.smooth.comp e.contMDiff
   neighborhood := F.neighborhood
   mem_neighborhood := F.mem_neighborhood
-  trivialization b := (opensComapDiffeomorph e
+  trivialization b := (DifferentialGeometry.Manifold.opensComapDiffeomorph e
     (TopologicalSpace.Opens.comap F.projection (F.neighborhood b))).trans (F.trivialization b)
   projection_trivialization b _ := F.projection_trivialization b _
 
-def CircleFibration.toComponent {C : CompactCarrier.{u}} (D : C.Components) (i : Fin D.count)
-    (F : CircleFibration C (D.piece i)) : CircleFibration (componentCarrier C D i) ⊤ :=
-  F.ofDiffeomorph (topOpensDiffeomorph (I := C.model) (D.piece i))
-
-theorem halfPoint_eq_self (h : EuclideanHalfSpace 1) {s : ℝ} (hs : 0 ≤ s) (e : s = h.val 0) :
-    halfPoint s hs = h := by
-  subst e
-  refine Subtype.ext (PiLp.ext fun j => ?_)
-  rw [Subsingleton.elim j 0]
-  rfl
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.CircleFibration.toComponent {C : CompactCarrier.{u}} (D : C.Components) (i : Fin D.count)
+    (F : Geometrization.GraphPresentation.CircleFibration C (D.piece i)) : Geometrization.GraphPresentation.CircleFibration (componentCarrier C D i) ⊤ :=
+  F.ofDiffeomorph (DifferentialGeometry.Manifold.topOpensDiffeomorph (I := C.model) (D.piece i))
 
 theorem isPreconnected_halfCollarSource : IsPreconnected halfCollarSource := by
-  let f : ℝ → EuclideanHalfSpace 1 := fun s => halfPoint (max s 0) (le_max_right s 0)
+  let f : ℝ → EuclideanHalfSpace 1 := fun s => halfSpacePoint (max s 0) (le_max_right s 0)
   have hf : Continuous f := Continuous.subtype_mk
     ((PiLp.continuous_toLp 2 _).comp
       (continuous_pi fun _ => continuous_id.max continuous_const)) _
@@ -131,7 +82,10 @@ theorem isPreconnected_halfCollarSource : IsPreconnected halfCollarSource := by
       change max s 0 < 1
       exact max_lt hs.2 one_pos
     · intro hh
-      refine ⟨h.val 0, ⟨h.property, hh⟩, halfPoint_eq_self h _ (max_eq_left h.property)⟩
+      refine ⟨h.val 0, ⟨h.property, hh⟩,
+        (halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _).symm.trans
+          (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq h
+            (max_eq_left h.property))⟩
   have hS : IsPreconnected {h : EuclideanHalfSpace 1 | h.val 0 < 1} :=
     himg ▸ isPreconnected_Ico.image f hf.continuousOn
   have : halfCollarSource =
@@ -165,39 +119,39 @@ theorem zero_mem_halfCollarSource (t : Torus) : (t, halfZero) ∈ halfCollarSour
 namespace RawGraphPresentation
 variable {W : CompactCarrier.{u}}
 
-abbrev Side (G : RawGraphPresentation W) :=
+abbrev _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.Side (G : Geometrization.GraphPresentation.RawGraphPresentation W) :=
   Fin G.pairing.count ⊕ Fin G.pairing.count ⊕ Fin G.externalCount
 
-def sidePiece (G : RawGraphPresentation W) : G.Side → Fin G.components.count
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.sidePiece (G : Geometrization.GraphPresentation.RawGraphPresentation W) : G.Side → Fin G.components.count
   | .inl k => G.leftPiece k
   | .inr (.inl k) => G.rightPiece k
   | .inr (.inr k) => G.externalPiece k
 
-def sideCollar (G : RawGraphPresentation W) : G.Side →
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.sideCollar (G : Geometrization.GraphPresentation.RawGraphPresentation W) : G.Side →
     PartialDiffeomorph halfCollarModel G.cutCarrier.model (Torus × EuclideanHalfSpace 1)
       G.cutCarrier.Carrier ∞
   | .inl k => G.pairing.leftCollar k
   | .inr (.inl k) => G.pairing.rightCollar k
   | .inr (.inr k) => G.cutExternal.collar k
 
-theorem sideCollar_source (G : RawGraphPresentation W) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.sideCollar_source (G : Geometrization.GraphPresentation.RawGraphPresentation W) :
     ∀ s, (G.sideCollar s).source = halfCollarSource
   | .inl k => G.pairing.left_source k
   | .inr (.inl k) => G.pairing.right_source k
   | .inr (.inr k) => G.cutExternal.source_eq k
 
-theorem zero_mem_sideCollar_source (G : RawGraphPresentation W) (s : G.Side) (t : Torus) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.zero_mem_sideCollar_source (G : Geometrization.GraphPresentation.RawGraphPresentation W) (s : G.Side) (t : Torus) :
     (t, halfZero) ∈ (G.sideCollar s).source := by
   rw [G.sideCollar_source]
   exact zero_mem_halfCollarSource t
 
-private theorem mem_boundary_of_mem_block (G : RawGraphPresentation W)
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.mem_boundary_of_mem_block (G : Geometrization.GraphPresentation.RawGraphPresentation W)
     {k : Fin G.pairing.count} {x : G.cutCarrier.Carrier} (hx : x ∈ G.pairing.gluing.block k) :
     x ∈ G.cutCarrier.model.boundary G.cutCarrier.Carrier := by
   rw [G.cut_boundary_exhausted]
   exact Or.inl (Set.mem_iUnion.mpr ⟨k, hx⟩)
 
-theorem sideCollar_zero_mem (G : RawGraphPresentation W) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.sideCollar_zero_mem (G : Geometrization.GraphPresentation.RawGraphPresentation W) :
     ∀ (s : G.Side) (t : Torus),
       G.sideCollar s (t, halfZero) ∈ G.cutCarrier.model.boundary G.cutCarrier.Carrier ∧
         G.sideCollar s (t, halfZero) ∈ G.components.piece (G.sidePiece s)
@@ -214,55 +168,57 @@ theorem sideCollar_zero_mem (G : RawGraphPresentation W) :
       G.right_owned k (G.pairing.rightParam k t).property⟩
   | .inr (.inr k), t => ⟨G.cutExternal.boundary_zero k t, G.external_owned k ⟨t, rfl⟩⟩
 
-theorem sideCollar_target_subset (G : RawGraphPresentation W) (s : G.Side) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.sideCollar_target_subset (G : Geometrization.GraphPresentation.RawGraphPresentation W) (s : G.Side) :
     (G.sideCollar s).target ⊆ G.components.piece (G.sidePiece s) :=
   target_subset_piece_of_source_eq _ _ (G.sideCollar_source s)
     (G.zero_mem_sideCollar_source s 1) (G.sideCollar_zero_mem s 1).2
 
-def cutMap (G : RawGraphPresentation W) : G.cutCarrier.Carrier → W.Carrier :=
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.cutMap (G : Geometrization.GraphPresentation.RawGraphPresentation W) : G.cutCarrier.Carrier → W.Carrier :=
   fun x => G.reconstruction (G.pairing.quotientMap x)
 
-theorem cutMap_leftCollar (G : RawGraphPresentation W) (k : Fin G.pairing.count)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.cutMap_leftCollar (G : Geometrization.GraphPresentation.RawGraphPresentation W) (k : Fin G.pairing.count)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
     G.cutMap (G.pairing.leftCollar k p) = G.seam k (p.1, -(p.2.val 0)) := by
   rw [G.seam_negative k p.1 _ (neg_nonpos.mpr p.2.property) (neg_lt_neg hp),
-    halfPoint_eq_self p.2 _ (neg_neg _)]
+    ← halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _,
+    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 (neg_neg _)]
   rfl
 
-theorem cutMap_rightCollar (G : RawGraphPresentation W) (k : Fin G.pairing.count)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.cutMap_rightCollar (G : Geometrization.GraphPresentation.RawGraphPresentation W) (k : Fin G.pairing.count)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
     G.cutMap (G.pairing.rightCollar k p) =
       G.seam k ((G.pairing.matching k).symm p.1, p.2.val 0) := by
   rw [G.seam_positive k _ _ p.2.property hp, Diffeomorph.apply_symm_apply,
-    halfPoint_eq_self p.2 _ rfl]
+    ← halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _,
+    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 rfl]
   rfl
 
-private theorem neg_mem_signedCollarSource {a : ℝ} (t : Torus) (h0 : 0 ≤ a) (h1 : a < 1) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.neg_mem_signedCollarSource {a : ℝ} (t : Torus) (h0 : 0 ≤ a) (h1 : a < 1) :
     (t, -a) ∈ signedCollarSource :=
   ⟨neg_lt_neg h1, lt_of_le_of_lt (neg_nonpos.mpr h0) one_pos⟩
 
-private theorem mem_signedCollarSource {a : ℝ} (t : Torus) (h0 : 0 ≤ a) (h1 : a < 1) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.mem_signedCollarSource {a : ℝ} (t : Torus) (h0 : 0 ≤ a) (h1 : a < 1) :
     (t, a) ∈ signedCollarSource :=
   ⟨lt_of_lt_of_le (neg_lt_zero.mpr one_pos) h0, h1⟩
 
-def sideIndex (G : RawGraphPresentation W) : G.Side → Fin G.pairing.count ⊕ Fin G.externalCount
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.sideIndex (G : Geometrization.GraphPresentation.RawGraphPresentation W) : G.Side → Fin G.pairing.count ⊕ Fin G.externalCount
   | .inl k => .inl k
   | .inr (.inl k) => .inl k
   | .inr (.inr k) => .inr k
 
-def sideRegion (G : RawGraphPresentation W) :
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.sideRegion (G : Geometrization.GraphPresentation.RawGraphPresentation W) :
     Fin G.pairing.count ⊕ Fin G.externalCount → Set W.Carrier
   | .inl k => (G.seam k).target
   | .inr k => (G.external.collar k).target
 
-theorem pairwise_disjoint_sideRegion (G : RawGraphPresentation W) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.pairwise_disjoint_sideRegion (G : Geometrization.GraphPresentation.RawGraphPresentation W) :
     Pairwise (fun a b => Disjoint (G.sideRegion a) (G.sideRegion b))
   | .inl _, .inl _, h => G.seam_disjoint fun e => h (congrArg _ e)
   | .inl k, .inr k', _ => (G.external_seam_disjoint k' k).symm
   | .inr k, .inl k', _ => G.external_seam_disjoint k k'
   | .inr _, .inr _, h => G.external.disjoint fun e => h (congrArg _ e)
 
-theorem cutMap_mem_sideRegion (G : RawGraphPresentation W) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.cutMap_mem_sideRegion (G : Geometrization.GraphPresentation.RawGraphPresentation W) :
     ∀ (s : G.Side) {x : G.cutCarrier.Carrier}, x ∈ (G.sideCollar s).target →
       G.cutMap x ∈ G.sideRegion (G.sideIndex s)
   | .inl k, x, hx => by
@@ -270,21 +226,21 @@ theorem cutMap_mem_sideRegion (G : RawGraphPresentation W) :
       exists_eq_of_mem_target_of_source_eq _ (G.pairing.left_source k) hx
     change G.cutMap (G.pairing.leftCollar k p) ∈ (G.seam k).target
     rw [G.cutMap_leftCollar k hp]
-    exact (G.seam k).map_source' (G.seam_source k ▸ neg_mem_signedCollarSource _ p.2.2 hp)
+    exact (G.seam k).map_source' (G.seam_source k ▸ Geometrization.GraphPresentation.RawGraphPresentation.neg_mem_signedCollarSource _ p.2.2 hp)
   | .inr (.inl k), x, hx => by
     obtain ⟨p, hp, rfl⟩ :=
       exists_eq_of_mem_target_of_source_eq _ (G.pairing.right_source k) hx
     change G.cutMap (G.pairing.rightCollar k p) ∈ (G.seam k).target
     rw [G.cutMap_rightCollar k hp]
-    exact (G.seam k).map_source' (G.seam_source k ▸ mem_signedCollarSource _ p.2.2 hp)
+    exact (G.seam k).map_source' (G.seam_source k ▸ Geometrization.GraphPresentation.RawGraphPresentation.mem_signedCollarSource _ p.2.2 hp)
   | .inr (.inr k), x, hx => by
     obtain ⟨p, hp, rfl⟩ :=
       exists_eq_of_mem_target_of_source_eq _ (G.cutExternal.source_eq k) hx
     change G.cutMap (G.cutExternal.collar k p) ∈ (G.external.collar k).target
-    rw [cutMap, G.marked_collar k p hp]
+    rw [Geometrization.GraphPresentation.RawGraphPresentation.cutMap, G.marked_collar k p hp]
     exact (G.external.collar k).map_source' ((G.external.source_eq k).symm ▸ hp)
 
-theorem disjoint_leftCollar_rightCollar (G : RawGraphPresentation W) (k : Fin G.pairing.count) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.disjoint_leftCollar_rightCollar (G : Geometrization.GraphPresentation.RawGraphPresentation W) (k : Fin G.pairing.count) :
     Disjoint (G.pairing.leftCollar k).target (G.pairing.rightCollar k).target := by
   rw [Set.disjoint_left]
   intro x hl hr
@@ -295,8 +251,8 @@ theorem disjoint_leftCollar_rightCollar (G : RawGraphPresentation W) (k : Fin G.
   have he : G.seam k (t, -(a.val 0)) = G.seam k ((G.pairing.matching k).symm t', a'.val 0) := by
     rw [← G.cutMap_leftCollar k hp, ← G.cutMap_rightCollar k hq, hpq]
   have h2 := congrArg Prod.snd ((G.seam k).toPartialEquiv.injOn
-    (G.seam_source k ▸ neg_mem_signedCollarSource t a.2 hp)
-    (G.seam_source k ▸ mem_signedCollarSource _ a'.2 hq) he)
+    (G.seam_source k ▸ Geometrization.GraphPresentation.RawGraphPresentation.neg_mem_signedCollarSource t a.2 hp)
+    (G.seam_source k ▸ Geometrization.GraphPresentation.RawGraphPresentation.mem_signedCollarSource _ a'.2 hq) he)
   have h0 : a.val 0 = 0 := by
     have := a.2
     have := a'.2
@@ -305,8 +261,12 @@ theorem disjoint_leftCollar_rightCollar (G : RawGraphPresentation W) (k : Fin G.
   have h0' : a'.val 0 = 0 := by
     simp only at h2
     linarith
-  have ha : a = halfZero := (halfPoint_eq_self a le_rfl h0.symm).symm
-  have ha' : a' = halfZero := (halfPoint_eq_self a' le_rfl h0'.symm).symm
+  have ha : a = halfZero :=
+    (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq a h0.symm).symm.trans
+      (halfSpaceOneLift_eq_halfSpacePoint_of_nonneg 0 le_rfl)
+  have ha' : a' = halfZero :=
+    (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq a' h0'.symm).symm.trans
+      (halfSpaceOneLift_eq_halfSpacePoint_of_nonneg 0 le_rfl)
   subst ha ha'
   rw [G.pairing.left_zero] at hpq
   rw [G.pairing.right_zero] at hpq
@@ -315,12 +275,12 @@ theorem disjoint_leftCollar_rightCollar (G : RawGraphPresentation W) (k : Fin G.
   rw [← hpq]
   exact (G.pairing.rightParam k t').property
 
-theorem sideCollar_disjoint (G : RawGraphPresentation W) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.sideCollar_disjoint (G : Geometrization.GraphPresentation.RawGraphPresentation W) :
     Pairwise (fun s s' : G.Side => Disjoint (G.sideCollar s).target (G.sideCollar s').target) := by
   intro s s' hss'
   by_cases hidx : G.sideIndex s = G.sideIndex s'
   · rcases s with k | k | k <;> rcases s' with k' | k' | k' <;>
-      simp only [sideIndex, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq] at hidx
+      simp only [Geometrization.GraphPresentation.RawGraphPresentation.sideIndex, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq] at hidx
     · exact (hss' (congrArg Sum.inl hidx)).elim
     · subst hidx
       exact G.disjoint_leftCollar_rightCollar k
@@ -333,37 +293,37 @@ theorem sideCollar_disjoint (G : RawGraphPresentation W) :
     exact (G.pairwise_disjoint_sideRegion hidx).le_bot
       ⟨G.cutMap_mem_sideRegion s hx, G.cutMap_mem_sideRegion s' hx'⟩
 
-abbrev OwnedSide (G : RawGraphPresentation W) (i : Fin G.components.count) :=
+abbrev _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.OwnedSide (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count) :=
   {s : G.Side // G.sidePiece s = i}
 
-def pieceCollar (G : RawGraphPresentation W) (i : Fin G.components.count) (s : G.OwnedSide i) :
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.pieceCollar (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count) (s : G.OwnedSide i) :
     PartialDiffeomorph halfCollarModel G.cutCarrier.model (Torus × EuclideanHalfSpace 1)
       (G.components.piece i) ∞ :=
   codRestrictOpens (G.sideCollar s.val) (G.components.piece i) (G.components.connected i).toNonempty
 
-theorem sideCollar_target_subset_of_owned (G : RawGraphPresentation W)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.sideCollar_target_subset_of_owned (G : Geometrization.GraphPresentation.RawGraphPresentation W)
     (i : Fin G.components.count) (s : G.OwnedSide i) :
     (G.sideCollar s.val).target ⊆ G.components.piece i :=
   by simpa only [s.property] using G.sideCollar_target_subset s.val
 
-theorem pieceCollar_source (G : RawGraphPresentation W) (i : Fin G.components.count)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.pieceCollar_source (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count)
     (s : G.OwnedSide i) : (G.pieceCollar i s).source = halfCollarSource :=
   (codRestrictOpens_source _ _ _ (G.sideCollar_target_subset_of_owned i s)).trans
     (G.sideCollar_source s.val)
 
-theorem pieceCollar_target (G : RawGraphPresentation W) (i : Fin G.components.count)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.pieceCollar_target (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count)
     (s : G.OwnedSide i) :
     (G.pieceCollar i s).target = Subtype.val ⁻¹' (G.sideCollar s.val).target :=
   codRestrictOpens_target _ _ _
 
-theorem pieceCollar_apply (G : RawGraphPresentation W) (i : Fin G.components.count)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.pieceCollar_apply (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count)
     (s : G.OwnedSide i) {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
     (G.pieceCollar i s p : G.cutCarrier.Carrier) = G.sideCollar s.val p :=
   codRestrictOpens_apply _ _ _ (G.sideCollar_target_subset_of_owned i s
     ((G.sideCollar s.val).map_source' ((G.sideCollar_source s.val).symm ▸ hp)))
 
-def pieceBoundaryTori (G : RawGraphPresentation W) (i : Fin G.components.count) :
-    BoundaryTori (componentCarrier G.cutCarrier G.components i)
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.pieceBoundaryTori (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count) :
+    Geometrization.GraphPresentation.BoundaryTori (componentCarrier G.cutCarrier G.components i)
       (Fintype.card (G.OwnedSide i)) where
   collar j := G.pieceCollar i ((Fintype.equivFin _).symm j)
   source_eq j := G.pieceCollar_source i _
@@ -379,13 +339,13 @@ def pieceBoundaryTori (G : RawGraphPresentation W) (i : Fin G.components.count) 
     exact (G.sideCollar_disjoint fun e =>
       h ((Fintype.equivFin _).symm.injective (Subtype.ext e))).preimage _
 
-theorem pieceBoundaryTori_torusMap (G : RawGraphPresentation W) (i : Fin G.components.count)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.pieceBoundaryTori_torusMap (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count)
     (j : Fin (Fintype.card (G.OwnedSide i))) (t : Torus) :
     ((G.pieceBoundaryTori i).torusMap j t).val =
       G.sideCollar ((Fintype.equivFin _).symm j).val (t, halfZero) :=
   G.pieceCollar_apply i _ (zero_mem_halfCollarSource t)
 
-theorem exists_sideCollar_zero_eq (G : RawGraphPresentation W) {x : G.cutCarrier.Carrier}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.exists_sideCollar_zero_eq (G : Geometrization.GraphPresentation.RawGraphPresentation W) {x : G.cutCarrier.Carrier}
     (hx : x ∈ G.cutCarrier.model.boundary G.cutCarrier.Carrier) :
     ∃ (s : G.Side) (t : Torus), G.sideCollar s (t, halfZero) = x := by
   rw [G.cut_boundary_exhausted] at hx
@@ -401,7 +361,7 @@ theorem exists_sideCollar_zero_eq (G : RawGraphPresentation W) {x : G.cutCarrier
   · obtain ⟨k, t, ht⟩ := Set.mem_iUnion.mp hx
     exact ⟨.inr (.inr k), t, ht⟩
 
-theorem pieceBoundaryTori_image (G : RawGraphPresentation W) (i : Fin G.components.count) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.pieceBoundaryTori_image (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count) :
     (componentCarrier G.cutCarrier G.components i).model.boundary
         (componentCarrier G.cutCarrier G.components i).Carrier =
       (G.pieceBoundaryTori i).image := by
@@ -417,7 +377,7 @@ theorem pieceBoundaryTori_image (G : RawGraphPresentation W) (i : Fin G.componen
       exact (G.components.disjoint hne).le_bot
         ⟨hst ▸ (G.sideCollar_zero_mem s t).2, x.property⟩
     refine Set.mem_iUnion.mpr ⟨Fintype.equivFin _ ⟨s, hsi⟩, t, Subtype.ext ?_⟩
-    rw [pieceBoundaryTori_torusMap, Equiv.symm_apply_apply]
+    rw [Geometrization.GraphPresentation.RawGraphPresentation.pieceBoundaryTori_torusMap, Equiv.symm_apply_apply]
     exact hst
   · intro hx
     obtain ⟨j, t, rfl⟩ := Set.mem_iUnion.mp hx
@@ -446,7 +406,7 @@ def singleComponents (C : CompactCarrier.{u}) [ConnectedSpace C.Carrier]
   count_pos := Nat.one_pos
   piece _ := ⊤
   closed _ := isClosed_univ
-  connected _ := (topOpensDiffeomorph (I := C.model) C.Carrier).toHomeomorph.connectedSpace_iff.mpr
+  connected _ := (DifferentialGeometry.Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).toHomeomorph.connectedSpace_iff.mpr
     inferInstance
   disjoint i j h := (h (Subsingleton.elim i j)).elim
   covers := Set.iUnion_const _
@@ -458,7 +418,7 @@ def componentComponents (C : CompactCarrier.{u}) (D : C.Components) (i : Fin D.c
   singleComponents _
     ((componentPieceInteriorHomeomorph C D i).connectedSpace_iff.mpr (D.interior_connected i))
 
-def emptyTorusPairing (C : CompactCarrier.{u}) : TorusPairing C where
+def emptyTorusPairing (C : CompactCarrier.{u}) : Geometrization.GraphPresentation.TorusPairing C where
   count := 0
   gluing := {
     left := fun k => k.elim0
@@ -497,11 +457,11 @@ theorem emptyTorusPairingHomeomorph_quotientMap (C : CompactCarrier.{u}) (x : C.
 namespace RawGraphPresentation
 variable {W : CompactCarrier.{u}}
 
-def ofPiece (G : RawGraphPresentation W) (i : Fin G.components.count) :
-    RawGraphPresentation (componentCarrier G.cutCarrier G.components i) where
+def _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.ofPiece (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count) :
+    Geometrization.GraphPresentation.RawGraphPresentation (componentCarrier G.cutCarrier G.components i) where
   cutCarrier := componentCarrier G.cutCarrier G.components i
   components := componentComponents G.cutCarrier G.components i
-  fibration _ := CircleFibration.toComponent G.components i (G.fibration i)
+  fibration _ := Geometrization.GraphPresentation.CircleFibration.toComponent G.components i (G.fibration i)
   pairing := emptyTorusPairing _
   externalCount := Fintype.card (G.OwnedSide i)
   external := G.pieceBoundaryTori i
@@ -546,19 +506,19 @@ def ofPiece (G : RawGraphPresentation W) (i : Fin G.components.count) :
   external_owned _ := Set.subset_univ _
 
 @[simp]
-theorem ofPiece_components_count (G : RawGraphPresentation W) (i : Fin G.components.count) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.ofPiece_components_count (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count) :
     (G.ofPiece i).components.count = 1 := rfl
 
 @[simp]
-theorem ofPiece_pairing_count (G : RawGraphPresentation W) (i : Fin G.components.count) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.ofPiece_pairing_count (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count) :
     (G.ofPiece i).pairing.count = 0 := rfl
 
 @[simp]
-theorem ofPiece_externalCount (G : RawGraphPresentation W) (i : Fin G.components.count) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.ofPiece_externalCount (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count) :
     (G.ofPiece i).externalCount = Fintype.card (G.OwnedSide i) := rfl
 
-theorem ofPiece_external (G : RawGraphPresentation W) (i : Fin G.components.count) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation.ofPiece_external (G : Geometrization.GraphPresentation.RawGraphPresentation W) (i : Fin G.components.count) :
     (G.ofPiece i).external = G.pieceBoundaryTori i := rfl
 
 end RawGraphPresentation
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

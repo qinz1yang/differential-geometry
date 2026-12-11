@@ -1,16 +1,19 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
-import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+
+public section
 
 open Set Topology
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.SimplicialComplex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 open Classical in
 theorem space_eq_iUnion_closedStar (K : Geometry.SimplicialComplex ℝ E) :
-    K.space = ⋃ v : K.vertices, closedStar K v := by
+    K.space = ⋃ v : K.vertices, PiecewiseLinear.closedStar K v := by
   apply Subset.antisymm
   · intro x hx
     obtain ⟨s, hs, hxs⟩ := K.mem_space_iff.mp hx
@@ -22,18 +25,18 @@ theorem space_eq_iUnion_closedStar (K : Geometry.SimplicialComplex ℝ E) :
     exact mem_biUnion ⟨hs, subset_convexHull ℝ (s : Set E) hvs⟩ hxs
   · apply iUnion_subset
     intro v
-    exact closedStar_subset_space K v
+    exact PiecewiseLinear.closedStar_subset_space K v
 
 theorem isConnected_closedStar (K : Geometry.SimplicialComplex ℝ E) {v : E}
-    (hv : {v} ∈ K.faces) : IsConnected (closedStar K v) :=
-  ((starConvex_closedStar K).isPathConnected (mem_closedStar_of_singleton_mem K hv)).isConnected
+    (hv : {v} ∈ K.faces) : IsConnected (PiecewiseLinear.closedStar K v) :=
+  ((PiecewiseLinear.starConvex_closedStar K).isPathConnected (PiecewiseLinear.mem_closedStar_of_singleton_mem K hv)).isConnected
 
 open Classical in
 theorem closedStar_inter_closedStar_nonempty_of_edgeGraph_adj
     (K : Geometry.SimplicialComplex ℝ E) {u v : K.vertices}
     (huv : (SimplicialComplex.edgeGraph K).Adj u v) :
-    (closedStar K u ∩ closedStar K v).Nonempty := by
-  refine ⟨u, mem_closedStar_of_singleton_mem K u.2, ?_⟩
+    (PiecewiseLinear.closedStar K u ∩ PiecewiseLinear.closedStar K v).Nonempty := by
+  refine ⟨u, PiecewiseLinear.mem_closedStar_of_singleton_mem K u.2, ?_⟩
   exact mem_biUnion
     ⟨huv.2, subset_convexHull ℝ (({(u : E), (v : E)} : Finset E) : Set E) (by simp)⟩
     (subset_convexHull ℝ (({(u : E), (v : E)} : Finset E) : Set E) (by simp))
@@ -53,4 +56,4 @@ theorem isConnected_space_of_edgeGraph_connected
     exact ((SimplicialComplex.edgeGraph K).reachable_iff_reflTransGen u v).mp
       (hK.preconnected u v)
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.SimplicialComplex

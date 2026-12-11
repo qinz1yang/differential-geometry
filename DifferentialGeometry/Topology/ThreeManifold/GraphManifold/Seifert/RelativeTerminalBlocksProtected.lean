@@ -1,31 +1,23 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSelected
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSolid
+module
 
-/-!
-# Protected seams and frozen pieces under an actual selected star
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSelected
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSolid
 
-The solid arms of an actual selected star cannot be protected: their seam maps factor through
-the cyclic fundamental group of the compact solid component. Consequently each protected seam
-has a retained index with the exact original signed collar and matching. A star whose center
-is not frozen contains no frozen vertex, since a frozen hyperbolic vertex has a noncyclic group
-at every point while an actual solid arm has a cyclic group.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
-  {d : SeifertData}
+  {d : Seifert.Data.SeifertData}
 
 theorem selectedStar_pairing_pos (G : SelectedStarGroup σ.toTorus d) :
     0 < σ.toTorus.pairing.count := by
@@ -36,7 +28,7 @@ theorem selectedStar_pairing_pos (G : SelectedStarGroup σ.toTorus d) :
   · exact (Fin.cast σ.toTorus.externalCount_eq_zero j).elim0
 
 def selectedStarContraction (G : SelectedStarGroup σ.toTorus d) :
-    TorusPresentation (NoCuts.carrier Q) :=
+    TorusPresentation (Geometrization.carrier Q) :=
   G.relativeSelectedContraction (TorusPresentation.externalPiece_not_mem_of_closed _ _)
     (σ.toTorus.cutCarrier_kind_of_pos (σ.selectedStar_pairing_pos G))
 
@@ -103,4 +95,4 @@ theorem selectedStar_set_not_frozen (G : SelectedStarGroup σ.toTorus d)
     exact (σ.frozen_indecomposableNoncyclic hInc (Fin.pos (G.arm l)) _ hf x).2
       ((G.solid l).isCyclic_fundamentalGroup x)
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

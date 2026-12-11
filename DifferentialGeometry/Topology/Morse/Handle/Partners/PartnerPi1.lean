@@ -1,15 +1,23 @@
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerCircle
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
+public import DifferentialGeometry.Topology.Morse.Level.Retraction
+public import DifferentialGeometry.Topology.Morse.StableManifold.Dimension
+public import Mathlib.Topology.Algebra.Order.Floor
+
+public section
 
 set_option autoImplicit false
 
 open Set Filter Function
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Morse.Handle.Partners
 
-open scoped Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart)
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart)
 
-namespace IndexOnePartner
+
 
 noncomputable section
 
@@ -163,9 +171,8 @@ theorem exists_strip_nullhomotopy (hf : MorseStrip I f a b) (D : GradientLikeStr
     rw [hF]
     exact hPid _ (hlev 0)
 
-theorem exists_level_nullhomotopy [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
+theorem exists_level_nullhomotopy (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x)
     (hW : SimplyConnectedSpace (f ⁻¹' Icc a b)) {c : ℝ} (hc : c ∈ Ioo a b)
     (hcU : ∀ x hx, ∀ y ∈ D.closedSmallBall x hx, f y ≠ c)
     (hdn : ∀ x hx, f x < c → (D.chart x hx).k ≤ 2) (hup : ∀ x hx, c < f x → 3 ≤ (D.chart x hx).k)
@@ -225,7 +232,7 @@ theorem exists_level_nullhomotopy [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mor
       rw [hF0 θ s (by linarith)]; exact hγlev θ
     · have : 7 / 8 ≤ s := hs
       rw [hF1 θ s (by linarith)]; exact hγlev 0
-  obtain ⟨⟨V, hVo, hVeq⟩, r, hrc, hrlev, hrid⟩ := exists_levelRetraction hf D hc hcU
+  obtain ⟨⟨V, hVo, hVeq⟩, r, hrc, hrlev, hrid⟩ := Morse.exists_level_retraction hf D hc hcU
   set T : Set M := {x | f x ∈ Icc a b ∧ ∀ t, f (D.flow t x) ≠ c} with hTdef
   have hTc : IsClosed T := by
     have hcl : IsClosed (f ⁻¹' Icc a b ∩ Vᶜ) :=
@@ -245,8 +252,8 @@ theorem exists_level_nullhomotopy [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mor
       have : x ∈ {x | f x ∈ Icc a b ∧ ∃ t, f (D.flow t x) = c} := ⟨hx, t, ht⟩
       rw [hVeq] at this
       exact this.1
-  have hT₁ := isThin_nonReaching_below hf D hcrit hc hcU (kdn := 2) hdn
-  have hT₂ := isThin_nonReaching_above hf D hcrit hc hcU (kup := 3) hup
+  have hT₁ := Morse.isThin_forall_flow_ne_level hf D hc hcU (kdn := 2) hdn
+  have hT₂ := Morse.isThin_forall_flow_ne_level_of_index_ge hf D hc hcU (kup := 3) hup
   have hT₁₂ := isThin_union_of_le (d := n - 3) (by omega) le_rfl hT₁ hT₂
   have hTthin : isThin I (n - 3) T := by
     obtain ⟨ι, hι, Us, g, hUs, hg, hcov⟩ := hT₁₂
@@ -294,7 +301,7 @@ theorem exists_level_nullhomotopy [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mor
     exact hrid _ (hγlev 0)
 
 omit [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] in
-theorem isLevelHomotopy.trans {c : ℝ} {H₁ H₂ : ℝ → ℝ → M} {γ β δ : ℝ → M}
+protected theorem isLevelHomotopy.trans {c : ℝ} {H₁ H₂ : ℝ → ℝ → M} {γ β δ : ℝ → M}
     (h₁ : isLevelHomotopy f c H₁ γ β) (h₂ : isLevelHomotopy f c H₂ β δ) :
     ∃ H : ℝ → ℝ → M, isLevelHomotopy f c H γ δ := by
   obtain ⟨hc₁, hper₁, hlev₁, h0₁, h1₁⟩ := h₁
@@ -324,7 +331,7 @@ theorem isLevelHomotopy.trans {c : ℝ} {H₁ H₂ : ℝ → ℝ → M} {γ β �
     norm_num [h1₂]
 
 omit [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] in
-theorem isLevelHomotopy.symm {c : ℝ} {H : ℝ → ℝ → M} {γ β : ℝ → M}
+protected theorem isLevelHomotopy.symm {c : ℝ} {H : ℝ → ℝ → M} {γ β : ℝ → M}
     (h : isLevelHomotopy f c H γ β) : isLevelHomotopy f c (fun θ s => H θ (1 - s)) β γ := by
   obtain ⟨hc, hper, hlev, h0, h1⟩ := h
   refine ⟨?_, fun θ s => hper θ (1 - s), fun θ s => hlev θ (1 - s), fun θ => ?_, fun θ => ?_⟩
@@ -336,6 +343,6 @@ end Pi1
 
 end
 
-end IndexOnePartner
 
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.Morse.Handle.Partners

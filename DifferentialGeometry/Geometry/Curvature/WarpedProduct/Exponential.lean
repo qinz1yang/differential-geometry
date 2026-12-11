@@ -1,13 +1,60 @@
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Vertical
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
-import DifferentialGeometry.Geometry.Connection.WarpedProduct
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Mixed
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Mixed
+public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Vertical
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Sectional
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.IsManifold.Basic
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
 
 set_option autoImplicit false
 noncomputable section
-open Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Connection
+open Bundle Manifold DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry hiding halfLineT2 halfLineMetric
 open scoped Manifold ContDiff
 
 private theorem halfLineT2 : T2Space (EuclideanHalfSpace 1) := by
@@ -34,13 +81,13 @@ private def halfLineUnit : Cₛ^∞⟮𝓡∂ 1; EuclideanSpace ℝ (Fin 1),
   toFun _ := WithLp.toLp 2 (fun _ => (1 : ℝ))
   contMDiff_toFun := by
     intro x
-    erw [contMDiffAt_section]
+    erw [contMDiffAt_section_iff]
     simp only [trivializationAt_model_space_apply]
     exact contMDiffAt_const
 
 private theorem halfLineUnit_parallel (p : EuclideanHalfSpace 1)
-    (v : TangentSpace (𝓡∂ 1) p) : (LeviCivita halfLineMetric) halfLineUnit p v = 0 := by
-  have h := (leviCivitaConnectionOfMetric_isMetricCompatible halfLineMetric).mvfderiv_inner v
+    (v : TangentSpace (𝓡∂ 1) p) : (leviCivitaConnection halfLineMetric) halfLineUnit p v = 0 := by
+  have h := (leviCivitaConnection_isMetricCompatible halfLineMetric).mvfderiv_inner v
     halfLineUnit.mdifferentiableAt halfLineUnit.mdifferentiableAt
   have he : (fun x => halfLineMetric.inner x (halfLineUnit x) (halfLineUnit x)) =
       fun _ => (1 : ℝ) := by
@@ -50,7 +97,7 @@ private theorem halfLineUnit_parallel (p : EuclideanHalfSpace 1)
     exact mul_one 1
   rw [he, mvfderiv_const] at h
   erw [halfLineMetric_inner, halfLineMetric_inner] at h
-  let a : EuclideanSpace ℝ (Fin 1) := (LeviCivita halfLineMetric) halfLineUnit p v
+  let a : EuclideanSpace ℝ (Fin 1) := (leviCivitaConnection halfLineMetric) halfLineUnit p v
   change (0 : ℝ) = a 0 * 1 + 1 * a 0 at h
   have hz : a 0 = 0 := by linarith
   change a = 0
@@ -111,7 +158,7 @@ private theorem halfLineExp_deriv (κ : ℝ) (p : EuclideanHalfSpace 1)
 private theorem halfLineExp_grad (κ : ℝ) (p : EuclideanHalfSpace 1) :
     gradFun halfLineMetric (halfLineExp κ) p =
       (-κ * halfLineExp κ p) • halfLineUnit p := by
-  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq
+  apply DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq
     halfLineMetric
   intro w
   rw [gradFun_metricDual_mvfderiv]
@@ -137,14 +184,14 @@ private theorem halfLineExp_coefficient_deriv (κ : ℝ) (p : EuclideanHalfSpace
 
 private theorem halfLineExp_cov_grad (κ : ℝ) (p : EuclideanHalfSpace 1)
     (v : EuclideanSpace ℝ (Fin 1)) :
-    (LeviCivita halfLineMetric) (gradFun halfLineMetric (halfLineExp κ)) p v =
+    (leviCivitaConnection halfLineMetric) (gradFun halfLineMetric (halfLineExp κ)) p v =
       (κ ^ 2 * Real.exp (-κ * p.val 0) * v 0) • halfLineUnit p := by
   let a : EuclideanHalfSpace 1 → ℝ := fun q => -κ * halfLineExp κ q
   let σ : (q : EuclideanHalfSpace 1) → TangentSpace (𝓡∂ 1) q :=
     fun q => halfLineUnit q
   let C : CovariantDerivative (𝓡∂ 1) (EuclideanSpace ℝ (Fin 1))
       (TangentSpace (𝓡∂ 1) : EuclideanHalfSpace 1 → Type _) :=
-    LeviCivita halfLineMetric
+    leviCivitaConnection halfLineMetric
   let v₀ : TangentSpace (𝓡∂ 1) p := v
   let b : ℝ := κ ^ 2 * halfLineExp κ p * v 0
   have hg : gradFun halfLineMetric (halfLineExp κ) = a • σ :=
@@ -221,11 +268,11 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_mixed
     metricRm04StandardAt (g.exponentialWarpedEnd κ) p
       (0, u) (v, 0) (w, 0) (0, z) =
       -κ ^ 2 * Real.exp (-2 * κ * p.2.val 0) * u 0 * z 0 * g.inner p.1 v w := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let h := halfLineMetric.warpedProduct g (halfLineExp κ) (halfLineExp_smooth κ)
     (fun q => Real.exp_pos (-κ * halfLineDepth q))
   let Φ := Diffeomorph.prodComm I (𝓡∂ 1) M (EuclideanHalfSpace 1) ∞
-  have heq : g.exponentialWarpedEnd κ = Diffeomorph.pullbackMetricCross h Φ := rfl
+  have heq : g.exponentialWarpedEnd κ = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ := rfl
   have hd : mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I)
       (Prod.swap : M × EuclideanHalfSpace 1 → EuclideanHalfSpace 1 × M) p =
       (ContinuousLinearMap.snd ℝ E (EuclideanSpace ℝ (Fin 1))).prod
@@ -233,7 +280,7 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_mixed
     exact (mfderiv_prodMk mdifferentiableAt_snd mdifferentiableAt_fst).trans
       (by rw [mfderiv_snd, mfderiv_fst]; rfl)
   have ht := metricRm04Standard_pullbackCross h Φ p (0, u) (v, 0) (w, 0) (0, z)
-  change metricRm04StandardAt (Diffeomorph.pullbackMetricCross h Φ) p
+  change metricRm04StandardAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ) p
       (0, u) (v, 0) (w, 0) (0, z) =
     metricRm04StandardAt h (p.2, p.1)
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p (0, u))
@@ -241,51 +288,13 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_mixed
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p (w, 0))
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p (0, z)) at ht
   erw [hd] at ht
-  change metricRm04StandardAt (Diffeomorph.pullbackMetricCross h Φ) p
+  change metricRm04StandardAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ) p
       (0, u) (v, 0) (w, 0) (0, z) =
     metricRm04StandardAt h (p.2, p.1) (u, 0) (0, v) (0, w) (z, 0) at ht
   rw [heq]
   exact ht.trans (halfLineExp_mixed_curvature g κ (p.2, p.1) u z v w)
 
-
-private theorem sectional_split {S : Type*} [AddCommGroup S] [Module ℝ S]
-    {R : S → S → S → S → ℝ} (hR : IsAlgCurvForm R)
-    (e U V : S) (a b : ℝ)
-    (hUVU : R U V U e = 0) (hUVV : R U V V e = 0) :
-    R (a • e + U) (b • e + V) (b • e + V) (a • e + U) =
-      a ^ 2 * R e V V e - 2 * a * b * R e U V e +
-        b ^ 2 * R e U U e + R U V V U := by
-  have hs₂ (c : ℝ) (x y z w : S) : R x (c • y) z w = c * R x y z w := by
-    rw [hR.anti_first, hR.smul_left, hR.anti_first y x]
-    ring
-  have hs₃ (c : ℝ) (x y z w : S) : R x y (c • z) w = c * R x y z w := by
-    rw [hR.pair_swap, hR.smul_left, hR.pair_swap z w]
-  have hs₄ (c : ℝ) (x y z w : S) : R x y z (c • w) = c * R x y z w := by
-    rw [hR.anti_last, hs₃, hR.anti_last x y w]
-    ring
-  have hfirst (x y z : S) : R x x y z = 0 := by
-    have hh := hR.anti_first x x y z
-    linarith
-  have hlast (x y z : S) : R x y z z = 0 := by
-    have hh := hR.anti_last x y z z
-    linarith
-  have hmix : R e V U e = R e U V e := by
-    have hh := hR.bianchi e V U e
-    have hh' := hR.anti_first U e V e
-    rw [hlast] at hh
-    linarith
-  have h₁ : R e V V U = 0 := by rw [hR.pair_swap, hR.anti_first, hR.anti_last, hUVV]; ring
-  have h₂ : R U e V U = 0 := by rw [hR.pair_swap, hR.anti_first, hUVU]; ring
-  have h₃ : R U V e U = 0 := by rw [hR.anti_last, hUVU]; ring
-  have h₄ : R e V e U = -R e U V e := by rw [hR.anti_last, hmix]
-  have h₅ : R U e V e = -R e U V e := hR.anti_first _ _ _ _
-  have h₆ : R U e e U = R e U U e := by rw [hR.anti_first, hR.anti_last e U]; ring
-  simp only [hR.add_left, hR.add_two, hR.add_three, hR.add_four,
-    hR.smul_left, hs₂, hs₃, hs₄, hfirst, hlast,
-    hUVV, h₁, h₂, h₃, h₄, h₅, h₆]
-  ring
-
-private theorem sectional_zero_four {S : Type*} [AddCommGroup S] [Module ℝ S]
+theorem IsAlgCurvForm.apply_eq_zero_of_last_eq_zero {S : Type*} [AddCommGroup S] [Module ℝ S]
     {R : S → S → S → S → ℝ} (hR : IsAlgCurvForm R) (a b c : S) :
     R a b c 0 = 0 := by
   have hz : R 0 c a b = 0 := by
@@ -308,12 +317,11 @@ private theorem halfLineExp_grad_norm (κ : ℝ) (p : EuclideanHalfSpace 1) :
   rw [← halfLineExp_square κ p]
   ring
 
-private theorem exponential_sectional_scalar (κ t a b A B C Q : ℝ) :
+theorem exponentialWarpedEnd_sectionalCurvatureNumerator_identity (κ t a b A B C Q : ℝ) :
     a ^ 2 * (-κ ^ 2 * t * B) - 2 * a * b * (-κ ^ 2 * t * C) +
       b ^ 2 * (-κ ^ 2 * t * A) + t * (Q - κ ^ 2 * t * (A * B - C ^ 2)) =
       t * Q - κ ^ 2 * ((a * a + t * A) * (b * b + t * B) -
         (a * b + t * C) ^ 2) := by ring
-
 
 variable {F K N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
@@ -327,7 +335,7 @@ private theorem halfLineWarped_triple (h : SmoothRiemannianMetric J N) (κ : ℝ
     (p : EuclideanHalfSpace 1 × N) (a b c : F) :
     metricRm04StandardAt (halfLineWarped h κ) p
       (0, a) (0, b) (0, c) (halfLineUnit p.1, 0) = 0 := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let Rf : F → F → F → F → ℝ := metricRm04StandardAt h p.2
   have hRf : IsAlgCurvForm Rf :=
     mem_algebraicCurvatureTensorSubmodule.mp
@@ -337,7 +345,7 @@ private theorem halfLineWarped_triple (h : SmoothRiemannianMetric J N) (κ : ℝ
     (fun q => Real.exp_pos (-κ * halfLineDepth q)) p a b c 0 (halfLineUnit p.1)
   have ha : h.inner p.2 0 a = 0 := by rw [map_zero]; rfl
   have hb : h.inner p.2 0 b = 0 := by rw [map_zero]; rfl
-  have hz : metricRm04StandardAt h p.2 a b c 0 = 0 := sectional_zero_four hRf a b c
+  have hz : metricRm04StandardAt h p.2 a b c 0 = 0 := IsAlgCurvForm.apply_eq_zero_of_last_eq_zero hRf a b c
   erw [hz, ha, hb] at hh
   erw [hh]
   ring
@@ -394,14 +402,14 @@ private theorem halfLineWarped_sectional_expansion
       Real.exp (-2 * κ * p.1.val 0) * (metricRm04StandardAt h p.2 v.2 w.2 w.2 v.2 -
         κ ^ 2 * Real.exp (-2 * κ * p.1.val 0) *
           (h.inner p.2 v.2 v.2 * h.inner p.2 w.2 w.2 - h.inner p.2 v.2 w.2 ^ 2)) := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let R : (EuclideanSpace ℝ (Fin 1) × F) → (EuclideanSpace ℝ (Fin 1) × F) →
       (EuclideanSpace ℝ (Fin 1) × F) → (EuclideanSpace ℝ (Fin 1) × F) → ℝ :=
     metricRm04StandardAt (halfLineWarped h κ) p
   have hR : IsAlgCurvForm R :=
     mem_algebraicCurvatureTensorSubmodule.mp
       (metricRm04At_mem_algebraicCurvatureTensorSubmodule (halfLineWarped h κ) p)
-  have hs := sectional_split hR (halfLineUnit p.1, (0 : F)) (0, v.2) (0, w.2)
+  have hs := IsAlgCurvForm.sectional_expansion hR (halfLineUnit p.1, (0 : F)) (0, v.2) (0, w.2)
     (v.1 0) (w.1 0) (halfLineWarped_triple h κ p v.2 w.2 v.2)
     (halfLineWarped_triple h κ p v.2 w.2 w.2)
   erw [halfLine_vector_split p.1 v, halfLine_vector_split p.1 w] at hs
@@ -430,10 +438,9 @@ private theorem halfLineExp_sectional
     κ ^ 2 * ((halfLineWarped h κ).inner p v v * (halfLineWarped h κ).inner p w w -
       (halfLineWarped h κ).inner p v w ^ 2)
   rw [halfLineWarped_pair, halfLineWarped_pair, halfLineWarped_pair]
-  exact exponential_sectional_scalar κ (Real.exp (-2 * κ * p.1.val 0))
+  exact exponentialWarpedEnd_sectionalCurvatureNumerator_identity κ (Real.exp (-2 * κ * p.1.val 0))
     (v.1 0) (w.1 0) (h.inner p.2 v.2 v.2) (h.inner p.2 w.2 w.2)
     (h.inner p.2 v.2 w.2) (metricRm04StandardAt h p.2 v.2 w.2 w.2 v.2)
-
 
 theorem metricRm04StandardAt_exponentialWarpedEnd_sectional
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -445,11 +452,11 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_sectional
       Real.exp (-2 * κ * p.2.val 0) * metricRm04StandardAt g p.1 v.1 w.1 w.1 v.1 -
       κ ^ 2 * ((g.exponentialWarpedEnd κ).inner p v v *
         (g.exponentialWarpedEnd κ).inner p w w - (g.exponentialWarpedEnd κ).inner p v w ^ 2) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let G := halfLineMetric.warpedProduct g (halfLineExp κ) (halfLineExp_smooth κ)
     (fun q => Real.exp_pos (-κ * halfLineDepth q))
   let Φ := Diffeomorph.prodComm I (𝓡∂ 1) M (EuclideanHalfSpace 1) ∞
-  have heq : g.exponentialWarpedEnd κ = Diffeomorph.pullbackMetricCross G Φ := rfl
+  have heq : g.exponentialWarpedEnd κ = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G Φ := rfl
   have hd : mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I)
       (Prod.swap : M × EuclideanHalfSpace 1 → EuclideanHalfSpace 1 × M) p =
       (ContinuousLinearMap.snd ℝ E (EuclideanSpace ℝ (Fin 1))).prod
@@ -457,20 +464,20 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_sectional
     exact (mfderiv_prodMk mdifferentiableAt_snd mdifferentiableAt_fst).trans
       (by rw [mfderiv_snd, mfderiv_fst]; rfl)
   have ht := metricRm04Standard_pullbackCross G Φ p v w w v
-  change metricRm04StandardAt (Diffeomorph.pullbackMetricCross G Φ) p v w w v =
+  change metricRm04StandardAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G Φ) p v w w v =
     metricRm04StandardAt G (p.2, p.1)
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p v)
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p w)
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p w)
       (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p v) at ht
   erw [hd] at ht
-  change metricRm04StandardAt (Diffeomorph.pullbackMetricCross G Φ) p v w w v =
+  change metricRm04StandardAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G Φ) p v w w v =
     metricRm04StandardAt G (p.2, p.1) (v.2, v.1) (w.2, w.1) (w.2, w.1) (v.2, v.1) at ht
   have hG (a b : TangentSpace (I.prod (𝓡∂ 1)) p) :
       G.inner (p.2, p.1) (a.2, a.1) (b.2, b.1) =
       (g.exponentialWarpedEnd κ).inner p a b := by
-    have hi := Diffeomorph.pullbackMetricCross_inner G Φ p a b
-    change (Diffeomorph.pullbackMetricCross G Φ).inner p a b =
+    have hi := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner G Φ p a b
+    change (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G Φ).inner p a b =
       G.inner (p.2, p.1)
         (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p a)
         (mfderiv (I.prod (𝓡∂ 1)) ((𝓡∂ 1).prod I) Prod.swap p b) at hi

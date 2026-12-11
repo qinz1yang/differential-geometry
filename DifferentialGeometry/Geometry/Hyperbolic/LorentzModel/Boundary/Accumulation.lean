@@ -2,19 +2,23 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.GromovProduct
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDomain
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.GromovProduct
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDomain
+
+public section
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.BoundaryAccumulation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open HyperbolicGeometry BoundaryTopology GromovBoundary
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
 
 variable {n : ℕ}
 
@@ -89,7 +93,7 @@ theorem boundary_fixed_of_bounded_displacement (hn : 1 ≤ n) (g : PO n 1)
   have hg := convergesToBoundary_smul hn g hx
   have hdiv := tendsto_atTop_dist_basepoint (tendsto_atTop_tc_of_convergesToBoundary hg)
   exact convergesToBoundary_unique hg
-    (GromovBoundary.ConvergesToBoundary.of_bounded_dist hx hB hdiv)
+    (LorentzModel.Boundary.of_bounded_dist hx hB hdiv)
 
 theorem exists_boundary_fixed_by_centralizer (hn : 1 ≤ n) (D : Subgroup (PO n 1))
     (hD : IsDiscrete (SetLike.coe D)) [Infinite D] :
@@ -108,4 +112,4 @@ theorem exists_boundary_fixed_by_centralizer (hn : 1 ≤ n) (D : Subgroup (PO n 
     _ = dist basepointH (a • basepointH) := po_dist_smul hn (d k) _ _
     _ ≤ _ := le_rfl
 
-end DifferentialGeometry.BoundaryAccumulation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

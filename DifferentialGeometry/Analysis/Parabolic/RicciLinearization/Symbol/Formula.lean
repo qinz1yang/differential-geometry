@@ -1,22 +1,20 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrderPart
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
-import DifferentialGeometry.Analysis.Parabolic.PrincipalSymbol.Defs
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
+module
 
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
-namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
-namespace RicciLinearization
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -41,7 +39,7 @@ lemma chartInvGramMatrix_self_symm (g : SmoothRiemannianMetric I M) (x : M)
       chartInvGramMatrix (I := I) g x x l j := by
   have hHerm : (chartInvGramMatrix (I := I) g x x).IsHermitian := by
     unfold chartInvGramMatrix
-    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g x x).inv
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_isHermitian (I := I) g x x).inv
   have hentry := hHerm.apply l j
   rwa [star_trivial] at hentry
 
@@ -52,8 +50,8 @@ section FibreForm
 def formComp (x : M)
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (c d : Fin (Module.finrank ℝ E)) : ℝ :=
-  t (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x c)
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x d)
+  t (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x c)
+    (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x d)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
@@ -61,8 +59,8 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (c d : Fin (Module.finrank ℝ E)) :
     formComp (I := I) x t c d =
-      t (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x c)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x d) := rfl
+      t (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x c)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x d) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
@@ -145,7 +143,7 @@ def raisedFormContraction (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (k : Fin (Module.finrank ℝ E)) : ℝ :=
   ∑ l : Fin (Module.finrank ℝ E),
-    raisedCovectorComp (I := I) g x ξ l * formComp (I := I) x t l k
+    Variation.raisedCovectorComp (I := I) g x ξ l * formComp (I := I) x t l k
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 @[simp] lemma raisedFormContraction_def (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
@@ -153,7 +151,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     (k : Fin (Module.finrank ℝ E)) :
     raisedFormContraction (I := I) g x ξ t k =
       ∑ l : Fin (Module.finrank ℝ E),
-        raisedCovectorComp (I := I) g x ξ l * formComp (I := I) x t l k := rfl
+        Variation.raisedCovectorComp (I := I) g x ξ l * formComp (I := I) x t l k := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 lemma raisedFormContraction_zero (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
@@ -191,7 +189,7 @@ def raisedFormContractionSnd (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (i : Fin (Module.finrank ℝ E)) : ℝ :=
   ∑ j : Fin (Module.finrank ℝ E),
-    raisedCovectorComp (I := I) g x ξ j * formComp (I := I) x t i j
+    Variation.raisedCovectorComp (I := I) g x ξ j * formComp (I := I) x t i j
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 @[simp] lemma raisedFormContractionSnd_def (g : SmoothRiemannianMetric I M) (x : M)
@@ -199,7 +197,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     (i : Fin (Module.finrank ℝ E)) :
     raisedFormContractionSnd (I := I) g x ξ t i =
       ∑ j : Fin (Module.finrank ℝ E),
-        raisedCovectorComp (I := I) g x ξ j * formComp (I := I) x t i j := rfl
+        Variation.raisedCovectorComp (I := I) g x ξ j * formComp (I := I) x t i j := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 lemma raisedFormContractionSnd_zero (g : SmoothRiemannianMetric I M) (x : M)
@@ -253,13 +251,13 @@ def ricciSymbolComp (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
   (1 / 2 : ℝ) * ∑ j : Fin (Module.finrank ℝ E),
     ∑ l : Fin (Module.finrank ℝ E),
       chartInvGramOnE (I := I) g x j l (extChartAt I x x) *
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
             formComp (I := I) x t l k +
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ l *
             formComp (I := I) x t i j -
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ l *
             formComp (I := I) x t i k -
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
             formComp (I := I) x t l j)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -270,13 +268,13 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
       (1 / 2 : ℝ) * ∑ j : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g x j l (extChartAt I x x) *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
                 formComp (I := I) x t l k +
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ l *
                 formComp (I := I) x t i j -
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ l *
                 formComp (I := I) x t i k -
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
                 formComp (I := I) x t l j) := rfl
 
 end SymbolComponent
@@ -290,30 +288,30 @@ private lemma sum_term_one (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
     ∑ j : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x j l *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
               formComp (I := I) x t l k) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
         raisedFormContraction (I := I) g x ξ t k := by
   calc
     ∑ j : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x j l *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
                 formComp (I := I) x t l k)
       = ∑ l : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x j l *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
                 formComp (I := I) x t l k) := Finset.sum_comm
     _ = ∑ l : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-            (raisedCovectorComp (I := I) g x ξ l * formComp (I := I) x t l k) := by
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
+            (Variation.raisedCovectorComp (I := I) g x ξ l * formComp (I := I) x t l k) := by
         refine Finset.sum_congr rfl (fun l _ => ?_)
-        rw [raisedCovectorComp_def, Finset.sum_mul, Finset.mul_sum]
+        rw [Variation.raisedCovectorComp_def, Finset.sum_mul, Finset.mul_sum]
         refine Finset.sum_congr rfl (fun j _ => ?_)
         rw [chartInvGramMatrix_self_symm (I := I) g x j l]
         ring
-    _ = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+    _ = (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
           raisedFormContraction (I := I) g x ξ t k := by
         rw [raisedFormContraction_def, Finset.mul_sum]
 
@@ -324,24 +322,24 @@ private lemma sum_term_two (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
     ∑ j : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x j l *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ l *
               formComp (I := I) x t i j) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k *
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k *
         raisedFormContractionSnd (I := I) g x ξ t i := by
   calc
     ∑ j : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x j l *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ l *
                 formComp (I := I) x t i j)
       = ∑ j : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k *
-            (raisedCovectorComp (I := I) g x ξ j * formComp (I := I) x t i j) := by
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k *
+            (Variation.raisedCovectorComp (I := I) g x ξ j * formComp (I := I) x t i j) := by
         refine Finset.sum_congr rfl (fun j _ => ?_)
-        rw [raisedCovectorComp_def, Finset.sum_mul, Finset.mul_sum]
+        rw [Variation.raisedCovectorComp_def, Finset.sum_mul, Finset.mul_sum]
         refine Finset.sum_congr rfl (fun l _ => ?_)
         ring
-    _ = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k *
+    _ = (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k *
           raisedFormContractionSnd (I := I) g x ξ t i := by
         rw [raisedFormContractionSnd_def, Finset.mul_sum]
 
@@ -352,10 +350,10 @@ private lemma sum_term_three (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
     ∑ j : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x j l *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ l *
               formComp (I := I) x t i k) =
-      metricCovectorNormSq (I := I) g x ξ * formComp (I := I) x t i k := by
-  rw [metricCovectorNormSq_def, Finset.sum_mul]
+      PrincipalSymbol.metricCovectorNormSq (I := I) g x ξ * formComp (I := I) x t i k := by
+  rw [PrincipalSymbol.metricCovectorNormSq_def, Finset.sum_mul]
   refine Finset.sum_congr rfl (fun j _ => ?_)
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl (fun l _ => ?_)
@@ -368,19 +366,19 @@ private lemma sum_term_four (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
     ∑ j : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x j l *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
               formComp (I := I) x t l j) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
         formMetricTrace (I := I) g x t := by
   calc
     ∑ j : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x j l *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
                 formComp (I := I) x t l j)
       = ∑ m : Fin (Module.finrank ℝ E),
           ∑ n : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
               (chartInvGramMatrix (I := I) g x x m n *
                 formComp (I := I) x t m n) := by
         rw [Finset.sum_comm]
@@ -388,7 +386,7 @@ private lemma sum_term_four (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
         refine Finset.sum_congr rfl (fun n _ => ?_)
         rw [chartInvGramMatrix_self_symm (I := I) g x n m]
         ring
-    _ = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+    _ = (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
           formMetricTrace (I := I) g x t := by
         rw [formMetricTrace_def, Finset.mul_sum]
         refine Finset.sum_congr rfl (fun m _ => ?_)
@@ -401,83 +399,66 @@ private lemma ricciSymbol_doubleSum_split (g : SmoothRiemannianMetric I M) (x : 
     ∑ j : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x j l *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
                 formComp (I := I) x t l k +
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ l *
                 formComp (I := I) x t i j -
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ l *
                 formComp (I := I) x t i k -
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
                 formComp (I := I) x t l j) =
       (∑ j : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x j l *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
                 formComp (I := I) x t l k)) +
       (∑ j : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x j l *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ l *
                 formComp (I := I) x t i j)) -
       (∑ j : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x j l *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ l *
                 formComp (I := I) x t i k)) -
       (∑ j : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x j l *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
                 formComp (I := I) x t l j)) := by
+  let G : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+    fun j l => chartInvGramMatrix (I := I) g x x j l
+  let u : Fin (Module.finrank ℝ E) → ℝ :=
+    fun j => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ j
+  let T : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+    fun a b => formComp (I := I) x t a b
+  change (∑ j : Fin (Module.finrank ℝ E),
+      ∑ l : Fin (Module.finrank ℝ E),
+        G j l * (u j * u i * T l k + u k * u l * T i j -
+          u j * u l * T i k - u k * u i * T l j)) =
+    (∑ j : Fin (Module.finrank ℝ E),
+        ∑ l : Fin (Module.finrank ℝ E), G j l * (u j * u i * T l k)) +
+      (∑ j : Fin (Module.finrank ℝ E),
+        ∑ l : Fin (Module.finrank ℝ E), G j l * (u k * u l * T i j)) -
+      (∑ j : Fin (Module.finrank ℝ E),
+        ∑ l : Fin (Module.finrank ℝ E), G j l * (u j * u l * T i k)) -
+      (∑ j : Fin (Module.finrank ℝ E),
+        ∑ l : Fin (Module.finrank ℝ E), G j l * (u k * u i * T l j))
   have hdist : ∀ j l : Fin (Module.finrank ℝ E),
-      chartInvGramMatrix (I := I) g x x j l *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-              formComp (I := I) x t l k +
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
-              formComp (I := I) x t i j -
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
-              formComp (I := I) x t i k -
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-              formComp (I := I) x t l j) =
-        chartInvGramMatrix (I := I) g x x j l *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-              formComp (I := I) x t l k) +
-          chartInvGramMatrix (I := I) g x x j l *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
-              formComp (I := I) x t i j) -
-          chartInvGramMatrix (I := I) g x x j l *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
-              formComp (I := I) x t i k) -
-          chartInvGramMatrix (I := I) g x x j l *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-              formComp (I := I) x t l j) := fun j l => by ring
+      G j l * (u j * u i * T l k + u k * u l * T i j -
+          u j * u l * T i k - u k * u i * T l j) =
+        G j l * (u j * u i * T l k) + G j l * (u k * u l * T i j) -
+          G j l * (u j * u l * T i k) - G j l * (u k * u i * T l j) :=
+    fun j l => by ring
   have hrow : ∀ j : Fin (Module.finrank ℝ E),
       (∑ l : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g x x j l *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-                formComp (I := I) x t l k +
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
-                formComp (I := I) x t i j -
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
-                formComp (I := I) x t i k -
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-                formComp (I := I) x t l j)) =
-        (∑ l : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g x x j l *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-                formComp (I := I) x t l k)) +
-          (∑ l : Fin (Module.finrank ℝ E),
-              chartInvGramMatrix (I := I) g x x j l *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
-                  formComp (I := I) x t i j)) -
-          (∑ l : Fin (Module.finrank ℝ E),
-              chartInvGramMatrix (I := I) g x x j l *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
-                  formComp (I := I) x t i k)) -
-          (∑ l : Fin (Module.finrank ℝ E),
-              chartInvGramMatrix (I := I) g x x j l *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-                  formComp (I := I) x t l j)) := by
+          G j l * (u j * u i * T l k + u k * u l * T i j -
+            u j * u l * T i k - u k * u i * T l j)) =
+        (∑ l : Fin (Module.finrank ℝ E), G j l * (u j * u i * T l k)) +
+          (∑ l : Fin (Module.finrank ℝ E), G j l * (u k * u l * T i j)) -
+          (∑ l : Fin (Module.finrank ℝ E), G j l * (u j * u l * T i k)) -
+          (∑ l : Fin (Module.finrank ℝ E), G j l * (u k * u i * T l j)) := by
     intro j
     rw [Finset.sum_congr rfl (fun l (_ : l ∈ Finset.univ) => hdist j l),
       Finset.sum_sub_distrib, Finset.sum_sub_distrib, Finset.sum_add_distrib]
@@ -489,44 +470,20 @@ theorem ricciSymbolComp_eq_closedForm (g : SmoothRiemannianMetric I M) (x : M) (
     (t : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
     (i k : Fin (Module.finrank ℝ E)) :
     ricciSymbolComp (I := I) g x ξ t i k =
-      (1 / 2 : ℝ) * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
+      (1 / 2 : ℝ) * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
           raisedFormContraction (I := I) g x ξ t k) +
-        (1 / 2 : ℝ) * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k *
+        (1 / 2 : ℝ) * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k *
           raisedFormContractionSnd (I := I) g x ξ t i) -
-        (1 / 2 : ℝ) * (metricCovectorNormSq (I := I) g x ξ *
+        (1 / 2 : ℝ) * (PrincipalSymbol.metricCovectorNormSq (I := I) g x ξ *
           formComp (I := I) x t i k) -
-        (1 / 2 : ℝ) * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * formMetricTrace (I := I) g x t) := by
+        (1 / 2 : ℝ) * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ i *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ξ k * formMetricTrace (I := I) g x t) := by
   rw [ricciSymbolComp_def]
   have hgram : ∀ j l : Fin (Module.finrank ℝ E),
       chartInvGramOnE (I := I) g x j l (extChartAt I x x) =
         chartInvGramMatrix (I := I) g x x j l :=
     fun j l => chartInvGramOnE_extChartAt_self (I := I) g x j l
-  rw [show (∑ j : Fin (Module.finrank ℝ E),
-        ∑ l : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) g x j l (extChartAt I x x) *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-                formComp (I := I) x t l k +
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
-                formComp (I := I) x t i j -
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
-                formComp (I := I) x t i k -
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-                formComp (I := I) x t l j)) =
-      (∑ j : Fin (Module.finrank ℝ E),
-        ∑ l : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g x x j l *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-                formComp (I := I) x t l k +
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
-                formComp (I := I) x t i j -
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ j * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ l *
-                formComp (I := I) x t i k -
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ k * (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ξ i *
-                formComp (I := I) x t l j)) from by
-    refine Finset.sum_congr rfl (fun j _ => ?_)
-    refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [hgram j l]]
+  simp only [hgram]
   rw [ricciSymbol_doubleSum_split (I := I) g x ξ t i k,
     sum_term_one (I := I) g x ξ t i k, sum_term_two (I := I) g x ξ t i k,
     sum_term_three (I := I) g x ξ t i k, sum_term_four (I := I) g x ξ t i k]
@@ -590,7 +547,6 @@ theorem ricciSymbolComp_symm (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
 
 end Symmetry
 
-end RicciLinearization
-end DeTurck
-end PDE
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol

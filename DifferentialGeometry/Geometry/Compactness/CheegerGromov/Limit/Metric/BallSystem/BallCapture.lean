@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Tail
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Tail
+
+public section
 
 noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem
 
-open scoped Bundle Manifold ContDiff
+open scoped _root_.Bundle _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -17,8 +21,8 @@ variable {M : ℕ → Type u} [∀ j, MetricSpace (M j)] [∀ j, ChartedSpace H 
 variable [∀ j, Bundle.RiemannianBundle (fun x : M j => TangentSpace I x)]
 variable [∀ j, IsRiemannianManifold I (M j)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem tail_ball_system_exists_compact_eventually_ball_subset_image
     [∀ j, ProperSpace (M j)]
     (b : ∀ j, M j)
@@ -28,9 +32,9 @@ theorem tail_ball_system_exists_compact_eventually_ball_subset_image
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     (j₀ : ℕ)
-    (D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+    (D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
       (g (j₀ + n)) (g ((j₀ + n) + k))) :
     ∀ (A : ℝ),
       let : ∀ m, Nonempty (tailBallOpen b j₀ m) := fun m => tail_ball_nonempty b j₀ m
@@ -39,7 +43,7 @@ theorem tail_ball_system_exists_compact_eventually_ball_subset_image
         ∀ᶠ m : ℕ in Filter.atTop,
           let Φ : PartialDiffeomorph I I S.toSeqSystem.Lim (M (j₀ + m))
               (∞ : WithTop ℕ∞) :=
-            PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo m) rfl
+            DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo m) rfl
           K ⊆ Φ.source ∧ Metric.ball (b (j₀ + m)) A ⊆ (Φ : _ → _) '' K := by
   intro A
   let : ∀ m, Nonempty (tailBallOpen b j₀ m) := fun m => tail_ball_nonempty b j₀ m
@@ -69,19 +73,19 @@ theorem tail_ball_system_exists_compact_eventually_ball_subset_image
         dsimp only [coreRadius]
         nlinarith
       let Dcore := (D₀ n k).mono
-        (Metric.closedBall_subset_closedBall hRle) (le_refl (1 / 2 : ℝ)) (by norm_num)
-      have hball := PartialDiffeomorphMetricApproximation.ball_subset_image_closedBall (I := I)
-        (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+        (_root_.Metric.closedBall_subset_closedBall hRle) (le_refl (1 / 2 : ℝ)) (by norm_num)
+      have hball := ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation.ball_subset_image_closedBall (I := I)
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
         (hnorm (j₀ + n)) (hnorm ((j₀ + n) + k)) (isCompact_closedBall _ _)
         (Metric.mem_ball_self (by norm_num : (0 : ℝ) < 1)) hmargin Dcore
       have hball' : Metric.ball (b ((j₀ + n) + k)) A ⊆
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k :
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k :
             M (j₀ + n) → M ((j₀ + n) + k)) ''
               Metric.closedBall (b (j₀ + n)) (coreRadius n) := by
         change Metric.ball
-            ((chainComp (I := I) (Mf := M) Ψ (j₀ + n) k) (b (j₀ + n))) A ⊆ _
+            ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k) (b (j₀ + n))) A ⊆ _
           at hball
-        rw [chainComp_base (I := I) (Mf := M) Ψ b hbase (j₀ + n) k] at hball
+        rw [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp_base (I := I) (Mf := M) Ψ b hbase (j₀ + n) k] at hball
         exact hball
       intro y hy
       let e : M (j₀ + (n + k)) = M ((j₀ + n) + k) :=
@@ -102,18 +106,18 @@ theorem tail_ball_system_exists_compact_eventually_ball_subset_image
       refine ⟨S.toSeqSystem.incl n x, ⟨x, hx, rfl⟩, ?_⟩
       have hmember := tail_ball_system_invIncl_incl (I := I) b Ψ hbase g hnorm j₀ D₀ n k x
       have hcast : cast e
-          ((PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl :
+          ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl :
             S.toSeqSystem.Lim → M (j₀ + (n + k))) (S.toSeqSystem.incl n x)) =
           cast e y := by
         calc
           cast e
-              ((PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl :
+              ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo (n + k)) rfl :
                 S.toSeqSystem.Lim → M (j₀ + (n + k))) (S.toSeqSystem.incl n x)) =
-              (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k :
+              (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k :
                 M (j₀ + n) → M ((j₀ + n) + k)) x := by
             exact hmember
           _ = y' := hzy
           _ = cast e y := rfl
       exact (Equiv.cast e).injective hcast
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem

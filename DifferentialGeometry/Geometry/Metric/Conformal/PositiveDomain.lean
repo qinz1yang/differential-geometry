@@ -1,45 +1,35 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
-import DifferentialGeometry.Geometry.Metric.Completeness.PositiveDomain
-import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomainCharts
+module
+
+public import DifferentialGeometry.Geometry.Metric.Completeness.PositiveDomain
+public import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
+public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomainCharts
+public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle Filter Manifold Set TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry
-open scoped Bundle Manifold ContDiff _root_.Topology
+open _root_.Bundle Filter _root_.Manifold Set TopologicalSpace DifferentialGeometry
+open DifferentialGeometry.Geometry DifferentialGeometry.Topology
+open scoped _root_.Bundle _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] in
-private theorem contMDiff_neg_log_on_positive_domain {δ : M → ℝ}
-    (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
-    (U : TopologicalSpace.Opens M) (hU : ∀ x : M, x ∈ U ↔ 0 < δ x) :
-    ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun x : U => -Real.log (δ (x : M))) := by
-  have hd : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun x : U => δ (x : M)) :=
-    hδ.comp contMDiff_subtype_val
-  have hlog : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun x : U => Real.log (δ (x : M))) := by
-    intro x
-    exact (Real.contDiffAt_log.mpr ((hU x).1 x.property).ne').contMDiffAt.comp x
-      hd.contMDiffAt
-  exact hlog.neg
-
-/-- The actual conformal metric on the positive domain of the original
-smooth defining function. No metric or metric-existence premise is used. -/
 def canonicalPositiveDomainMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {δ : M → ℝ} (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
     (U : TopologicalSpace.Opens M) (hU : ∀ x : M, x ∈ U ↔ 0 < δ x) :
     SmoothRiemannianMetric 𝓘(ℝ, E) U :=
   DifferentialGeometry.Geometry.Metric.conformalMetricOfContDiff (g.restrictOpen U)
     (fun x : U => -Real.log (δ (x : M)))
-    (contMDiff_neg_log_on_positive_domain hδ U hU)
+    (Metric.contMDiff_neg_log_on_positive_domain hδ U hU)
 
-/-- Its inner product is exactly the prescribed `δ⁻²` multiple of the
-restriction of the same original metric. -/
 theorem canonicalPositiveDomainMetric_inner
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}
     (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
@@ -51,9 +41,6 @@ theorem canonicalPositiveDomainMetric_inner
   simp only [two_mul, Real.exp_add, Real.exp_neg,
     Real.exp_log ((hU x).1 x.property), pow_two]
 
-/-- On an open region where the defining function equals one, the constructed
-metric and the restricted original metric have equal inner-product germs.
-The set where `δ = 1` is not assumed to be open. -/
 theorem canonicalPositiveDomainMetric_inner_eventuallyEq
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}
     (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
@@ -67,13 +54,84 @@ theorem canonicalPositiveDomainMetric_inner_eventuallyEq
   rw [canonicalPositiveDomainMetric_inner, hO y hy]
   norm_num
 
+theorem canonicalPositiveDomainMetric_inner_eq_of_le_half
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
+    {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
+    let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
+    let δ : M → ℝ := fun x => smoothCutoff a (ρ x)
+    let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ := (cutoff_smooth a).contMDiff.comp hρ
+    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
+    ∀ x : U, ρ (x : M) ≤ a / 2 →
+      (canonicalPositiveDomainMetric g hδ U hU).inner x =
+        (g.restrictOpen U).inner x := by
+  intro U δ hδ hU x hx
+  have h1 : δ (x : M) = 1 := cutoff_eq_one_of_le_half ha hx
+  ext v w
+  change Real.exp (2 * -Real.log (δ (x : M))) * (g.restrictOpen U).inner x v w = _
+  rw [h1, Real.log_one, neg_zero, mul_zero, Real.exp_zero, one_mul]
+
+theorem canonicalPositiveDomainMetric_inner_eq_of_nonpos
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
+    {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
+    let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
+    let δ : M → ℝ := fun x => smoothCutoff a (ρ x)
+    let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ := (cutoff_smooth a).contMDiff.comp hρ
+    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
+    ∀ x : U, ρ (x : M) ≤ 0 →
+      (canonicalPositiveDomainMetric g hδ U hU).inner x = (g.restrictOpen U).inner x := by
+  intro U δ hδ hU x hx
+  have h1 : δ (x : M) = 1 := by
+    have h : 2 * ρ (x : M) / a - 1 ≤ 0 := by
+      have : 2 * ρ (x : M) / a ≤ 0 :=
+        div_nonpos_of_nonpos_of_nonneg (by linarith) ha.le
+      linarith
+    simp only [δ, smoothCutoff, Real.smoothTransition.zero_of_nonpos h, sub_zero]
+  ext v w
+  change Real.exp (2 * -Real.log (δ (x : M))) * (g.restrictOpen U).inner x v w = _
+  rw [h1, Real.log_one, neg_zero, mul_zero, Real.exp_zero, one_mul]
+
+theorem canonicalPositiveDomainMetric_inner_eventuallyEq_of_nonpos
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
+    {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
+    let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
+    let δ : M → ℝ := fun x => smoothCutoff a (ρ x)
+    let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ := (cutoff_smooth a).contMDiff.comp hρ
+    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
+    ∀ x : U, ρ (x : M) ≤ 0 → ∀ᶠ y : U in 𝓝 x,
+      (canonicalPositiveDomainMetric g hδ U hU).inner y =
+        (g.restrictOpen U).inner y := by
+  intro U δ hδ hU x hx
+  have hopen : IsOpen {y : U | ρ (y : M) < a / 2} :=
+    isOpen_lt (hρ.continuous.comp continuous_subtype_val) continuous_const
+  have hmem : x ∈ {y : U | ρ (y : M) < a / 2} := by
+    change ρ (x : M) < a / 2
+    linarith
+  filter_upwards [hopen.mem_nhds hmem] with y hy
+  exact canonicalPositiveDomainMetric_inner_eq_of_le_half g ha hρ y (le_of_lt hy)
+
+theorem riemannianDiskArea_canonicalPositiveDomainMetric_eq_of_range_le_half
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
+    {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
+    let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
+    let δ : M → ℝ := fun x => smoothCutoff a (ρ x)
+    let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ := (cutoff_smooth a).contMDiff.comp hρ
+    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
+    ∀ u : closedDisk → U, (∀ z, ρ (u z : M) ≤ a / 2) →
+      riemannianDiskArea (canonicalPositiveDomainMetric g hδ U hU) u =
+        riemannianDiskArea g (Subtype.val ∘ u) := by
+  intro U δ hδ hU u hu
+  rw [← riemannianDiskArea_restrictOpen g U u]
+  apply MeasureTheory.integral_congr_ae
+  apply Filter.Eventually.of_forall
+  intro z
+  unfold riemannianAreaDensity tangentTwoJacobian
+  rw [canonicalPositiveDomainMetric_inner_eq_of_le_half g ha hρ (diskExtension u z)
+    (hu (diskRetraction z))]
+
 variable [SecondCountableTopology M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The explicitly constructed metric is simultaneously complete and
-homogeneously regular. Both conclusions concern the same `δ`, domain, and
-original metric; the positive domain may be empty or disconnected. -/
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem canonicalPositiveDomainMetric_complete_homogeneous
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}
     (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
@@ -87,12 +145,13 @@ theorem canonicalPositiveDomainMetric_complete_homogeneous
       HomogeneouslyRegularMetric (canonicalPositiveDomainMetric g hδ U hU) := by
   have : LocallyCompactSpace M :=
     Manifold.locallyCompact_of_finiteDimensional (M := M) 𝓘(ℝ, E)
+  let : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
   have : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace 𝓘(ℝ, E) M
   let G := canonicalPositiveDomainMetric g hδ U hU
   have hG := canonicalPositiveDomainMetric_inner g hδ U hU
-  exact ⟨DifferentialGeometry.Geometry.riemannianMetricComplete_positive_domain
-      g hδ U hU hK G hG,
-    DifferentialGeometry.Geometry.Metric.PositiveDomainCharts.homogeneouslyRegularMetric_positive_domain
+  exact ⟨(DifferentialGeometry.Geometry.riemannianMetricComplete_positive_domain
+      g hδ U hU hK G hG).complete,
+    DifferentialGeometry.Geometry.Metric.Conformal.homogeneouslyRegularMetric_positive_domain
       g hδ U hU hK G hG hdim⟩
 
 end DifferentialGeometry.Geometry.Metric

@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+
+public section
 
 noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 open DifferentialGeometry
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M C : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace C] [ChartedSpace H C] [IsManifold I ∞ C] [T2Space C]
-
 
 theorem localPullMetric_deck_isometry (g : SmoothRiemannianMetric I M)
     (proj : C → M) (hproj : IsLocalDiffeomorph I I ∞ proj) (τ : C ≃ₘ⟮I, I⟯ C)
@@ -29,4 +32,4 @@ theorem localPullMetric_deck_isometry (g : SmoothRiemannianMetric I M)
     exact hc.symm
   rw [localPullMetric_inner, localPullMetric_inner, hd v, hd w, hdeck]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.Binary
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.Binary
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection.MetricTrace
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -8,13 +13,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -23,13 +27,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-
-private theorem fin_bijective_of_leftInverse {m n : ℕ} (f : Fin m → Fin n) (g : Fin n → Fin m)
-    (h : Function.LeftInverse g f) (hcard : m = n) : Function.Bijective f := by
-  rw [Fintype.bijective_iff_injective_and_card]
-  exact ⟨h.injective, by simpa only [Fintype.card_fin] using hcard⟩
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 def tfPos (k : ℕ) (q : Fin (4 + (k + 1))) :
     Fin (((4 + (k + 1)) + (4 + 0)) + 2 * 0) → Fin ((4 + (k + 1)) + 2 * (2 + 0)) := fun a =>
@@ -53,37 +52,43 @@ def sigmaCurvPos (k : ℕ) (q : Fin (4 + (k + 1))) (hq : q.val ≠ 0) :
       else if a.val = 4 then ⟨k + 6, by omega⟩
       else if a.val = 4 + q.val then ⟨k + 7, by omega⟩
       else ⟨a.val - 4, by have := a.isLt; omega⟩
-    apply fin_bijective_of_leftInverse (tfPos k q) inv
-    · intro a
-      have hqlt := q.isLt
-      have hq1 : 4 + q.val ≠ 1 := by omega
-      have hq2 : 4 + q.val ≠ 2 := by omega
-      have hq3 : 4 + q.val ≠ 3 := by omega
-      have hq4 : 4 + q.val ≠ 4 := by omega
-      have hq5 : k + 5 ≠ q.val := by omega
-      have hq6 : k + 6 ≠ q.val := by omega
-      have hq7 : k + 7 ≠ q.val := by omega
-      apply Fin.ext
-      rcases eq_or_ne a.val 0 with h0 | h0
-      · simp [tfPos, inv, *]
-      rcases eq_or_ne a.val q.val with haq | haq
-      · simp [tfPos, inv, *]
-      by_cases hle : a.val ≤ k + 4
-      · have h40 : 4 + a.val ≠ 0 := by omega
-        have h41 : 4 + a.val ≠ 1 := by omega
-        have h42 : 4 + a.val ≠ 2 := by omega
-        have h43 : 4 + a.val ≠ 3 := by omega
-        have h44 : 4 + a.val ≠ 4 := by omega
-        have h4q : 4 + a.val ≠ 4 + q.val := by omega
-        simp [tfPos, inv, *]
-      rcases eq_or_ne a.val (k + 5) with h5 | h5
-      · simp [tfPos, inv, *]
-      rcases eq_or_ne a.val (k + 6) with h6 | h6
-      · simp [tfPos, inv, *]
-      rcases eq_or_ne a.val (k + 7) with h7 | h7
-      · simp [tfPos, inv, *]
-      · simp [tfPos, inv, *]; omega
-    · omega)
+    rw [Fintype.bijective_iff_injective_and_card]
+    constructor
+    · intro a b hab
+      have hleft : Function.LeftInverse inv (tfPos k q) := by
+        intro x
+        have hqlt := q.isLt
+        have hq1 : 4 + q.val ≠ 1 := by omega
+        have hq2 : 4 + q.val ≠ 2 := by omega
+        have hq3 : 4 + q.val ≠ 3 := by omega
+        have hq4 : 4 + q.val ≠ 4 := by omega
+        have hq5 : k + 5 ≠ q.val := by omega
+        have hq6 : k + 6 ≠ q.val := by omega
+        have hq7 : k + 7 ≠ q.val := by omega
+        apply Fin.ext
+        rcases eq_or_ne x.val 0 with h0 | h0
+        · simp [tfPos, inv, *]
+        rcases eq_or_ne x.val q.val with haq | haq
+        · simp [tfPos, inv, *]
+        by_cases hle : x.val ≤ k + 4
+        · have h40 : 4 + x.val ≠ 0 := by omega
+          have h41 : 4 + x.val ≠ 1 := by omega
+          have h42 : 4 + x.val ≠ 2 := by omega
+          have h43 : 4 + x.val ≠ 3 := by omega
+          have h44 : 4 + x.val ≠ 4 := by omega
+          have h4q : 4 + x.val ≠ 4 + q.val := by omega
+          simp [tfPos, inv, *]
+        rcases eq_or_ne x.val (k + 5) with h5 | h5
+        · simp [tfPos, inv, *]
+        rcases eq_or_ne x.val (k + 6) with h6 | h6
+        · simp [tfPos, inv, *]
+        rcases eq_or_ne x.val (k + 7) with h7 | h7
+        · simp [tfPos, inv, *]
+        · simp [tfPos, inv, *]; omega
+      exact hleft.injective hab
+    · have hA : Fintype.card (Fin (((4 + (k + 1)) + (4 + 0)) + 2 * 0)) = ((4 + (k + 1)) + (4 + 0)) + 2 * 0 := Fintype.card_fin _
+      have hB : Fintype.card (Fin ((4 + (k + 1)) + 2 * (2 + 0))) = (4 + (k + 1)) + 2 * (2 + 0) := Fintype.card_fin _
+      omega)
 
 theorem sigmaCurvPos_cast_val (k : ℕ) (q : Fin (4 + (k + 1))) (hq : q.val ≠ 0)
     (p : Fin (4 + (k + 1))) :
@@ -134,18 +139,18 @@ omit [SigmaCompactSpace M] in
 theorem curvactStarPos
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ)
     (q : Fin (4 + (k + 1))) (hq : q.val ≠ 0) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
-      (S.family.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) (k + 1) 0 0 (sigmaCurvPos k q hq) x (fun p => basis (m p))
       = ∑ j : Idx, ∑ i : Idx,
-          nablaKRm04Field (I := I) S t (k + 1) x
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x
               (Function.update (@Fin.cons (4 + k) (fun _ => TangentSpace I x) (basis i)
                 (fun l : Fin (4 + k) => basis (m l.succ))) q (basis j))
-            * nablaKRm04Field (I := I) S t 0 x
+            * DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 0 x
               (vec4 (I := I) (basis i) (basis (m 0))
                 (@Fin.cons (4 + k) (fun _ => TangentSpace I x) (basis i)
                   (fun l : Fin (4 + k) => basis (m l.succ)) q) (basis j)) := by
@@ -241,7 +246,7 @@ def sigmaCurv0 (k : ℕ) :
     refine ⟨fun a b hab => ?_, by simp only [Fintype.card_fin]⟩
     apply Fin.ext
     simp only [tf0] at hab
-    split_ifs at hab <;> (try simp only [Fin.mk.injEq] at hab) <;> omega)
+    split_ifs at hab <;> (simp only [Fin.mk.injEq] at hab) <;> omega)
 
 theorem sigmaCurv0_cast_val (k : ℕ) (p : Fin (4 + (k + 1))) :
     ((sigmaCurv0 k) (Fin.castAdd (4 + 0) p)).val
@@ -263,17 +268,17 @@ omit [SigmaCompactSpace M] in
 theorem curvactStar0
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) {x : M}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
-      (S.family.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+      (S.metric t).inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) (k + 1) 0 0 (sigmaCurv0 k) x (fun p => basis (m p))
       = ∑ j : Idx, ∑ i : Idx,
-          nablaKRm04Field (I := I) S t (k + 1) x
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x
               (Function.update (@Fin.cons (4 + k) (fun _ => TangentSpace I x) (basis i)
                 (fun l : Fin (4 + k) => basis (m l.succ))) 0 (basis j))
-            * nablaKRm04Field (I := I) S t 0 x
+            * DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 0 x
               (vec4 (I := I) (basis i) (basis (m 0)) (basis i) (basis j)) := by
   rw [starBaseProd_eq (I := I) S t (k + 1) (k + 1) 0 basis horth (sigmaCurv0 k) m]
   refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => ?_
@@ -367,28 +372,34 @@ def sigmaDiffA (k : ℕ) (q : Fin (4 + k)) :
       else if a.val = 4 then ⟨2, by omega⟩
       else if a.val = 5 + q.val then ⟨3, by omega⟩
       else ⟨a.val, by omega⟩
-    apply fin_bijective_of_leftInverse (tfDiffA k q) inv
-    · intro a
-      have hq0 : 5 + q.val ≠ 0 := by omega
-      have hq1 : 5 + q.val ≠ 1 := by omega
-      have hq2 : 5 + q.val ≠ 2 := by omega
-      have hq3 : 5 + q.val ≠ 3 := by omega
-      have hq4 : 5 + q.val ≠ 4 := by omega
-      apply Fin.ext
-      rcases eq_or_ne a.val 0 with h0 | h0
-      · simp [tfDiffA, inv, *]
-      rcases eq_or_ne a.val 1 with h1 | h1
-      · simp [tfDiffA, inv, *]
-      rcases eq_or_ne a.val 2 with h2 | h2
-      · simp [tfDiffA, inv, *]
-      rcases eq_or_ne a.val 3 with h3 | h3
-      · simp [tfDiffA, inv, *]
-      rcases eq_or_ne a.val 4 with h4 | h4
-      · simp [tfDiffA, inv, *]
-      rcases eq_or_ne a.val (5 + q.val) with hq | hq
-      · simp [tfDiffA, inv, *]
-      · simp [tfDiffA, inv, *]
-    · omega)
+    rw [Fintype.bijective_iff_injective_and_card]
+    constructor
+    · intro a b hab
+      have hleft : Function.LeftInverse inv (tfDiffA k q) := by
+        intro x
+        have hq0 : 5 + q.val ≠ 0 := by omega
+        have hq1 : 5 + q.val ≠ 1 := by omega
+        have hq2 : 5 + q.val ≠ 2 := by omega
+        have hq3 : 5 + q.val ≠ 3 := by omega
+        have hq4 : 5 + q.val ≠ 4 := by omega
+        apply Fin.ext
+        rcases eq_or_ne x.val 0 with h0 | h0
+        · simp [tfDiffA, inv, *]
+        rcases eq_or_ne x.val 1 with h1 | h1
+        · simp [tfDiffA, inv, *]
+        rcases eq_or_ne x.val 2 with h2 | h2
+        · simp [tfDiffA, inv, *]
+        rcases eq_or_ne x.val 3 with h3 | h3
+        · simp [tfDiffA, inv, *]
+        rcases eq_or_ne x.val 4 with h4 | h4
+        · simp [tfDiffA, inv, *]
+        rcases eq_or_ne x.val (5 + q.val) with hq | hq
+        · simp [tfDiffA, inv, *]
+        · simp [tfDiffA, inv, *]
+      exact hleft.injective hab
+    · have hA : Fintype.card (Fin (((4 + 1) + (4 + k)) + 2 * 0)) = ((4 + 1) + (4 + k)) + 2 * 0 := Fintype.card_fin _
+      have hB : Fintype.card (Fin ((4 + (k + 1)) + 2 * (2 + 0))) = (4 + (k + 1)) + 2 * (2 + 0) := Fintype.card_fin _
+      omega)
 
 theorem sigmaDiffA_cast_val (k : ℕ) (q : Fin (4 + k)) (p : Fin (4 + 1)) :
     ((sigmaDiffA k q) (Fin.castAdd (4 + k) p)).val =
@@ -416,17 +427,17 @@ omit [SigmaCompactSpace M] in
 theorem slotdiffStarA
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (horth : ∀ i j : Idx, (S.family.metric t).inner x (basis i) (basis j) =
+    (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaDiffA k q) x
         (fun p => basis (m p)) =
       ∑ e : Idx, ∑ i : Idx,
-        nablaKRm04Field (I := I) S t 1 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x
           (vec5 (I := I) (basis i) (basis i) (basis (m 0)) (basis (m q.succ)) (basis e)) *
-        nablaKRm04Field (I := I) S t k x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x
           (Function.update (fun p : Fin (4 + k) => basis (m p.succ)) q (basis e)) := by
   rw [starBaseProd_eq (I := I) S t (k + 1) 1 k basis horth (sigmaDiffA k q) m]
   refine Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun i _ => ?_
@@ -538,28 +549,34 @@ def sigmaDiffB (k : ℕ) (q : Fin (4 + k)) :
       else if a.val = 4 then ⟨1, by omega⟩
       else if a.val = 5 + q.val then ⟨2, by omega⟩
       else ⟨a.val, by omega⟩
-    apply fin_bijective_of_leftInverse (tfDiffB k q) inv
-    · intro a
-      have hq0 : 5 + q.val ≠ 0 := by omega
-      have hq1 : 5 + q.val ≠ 1 := by omega
-      have hq2 : 5 + q.val ≠ 2 := by omega
-      have hq3 : 5 + q.val ≠ 3 := by omega
-      have hq4 : 5 + q.val ≠ 4 := by omega
-      apply Fin.ext
-      rcases eq_or_ne a.val 0 with h0 | h0
-      · simp [tfDiffB, inv, *]
-      rcases eq_or_ne a.val 1 with h1 | h1
-      · simp [tfDiffB, inv, *]
-      rcases eq_or_ne a.val 2 with h2 | h2
-      · simp [tfDiffB, inv, *]
-      rcases eq_or_ne a.val 3 with h3 | h3
-      · simp [tfDiffB, inv, *]
-      rcases eq_or_ne a.val 4 with h4 | h4
-      · simp [tfDiffB, inv, *]
-      rcases eq_or_ne a.val (5 + q.val) with hq | hq
-      · simp [tfDiffB, inv, *]
-      · simp [tfDiffB, inv, *]
-    · omega)
+    rw [Fintype.bijective_iff_injective_and_card]
+    constructor
+    · intro a b hab
+      have hleft : Function.LeftInverse inv (tfDiffB k q) := by
+        intro x
+        have hq0 : 5 + q.val ≠ 0 := by omega
+        have hq1 : 5 + q.val ≠ 1 := by omega
+        have hq2 : 5 + q.val ≠ 2 := by omega
+        have hq3 : 5 + q.val ≠ 3 := by omega
+        have hq4 : 5 + q.val ≠ 4 := by omega
+        apply Fin.ext
+        rcases eq_or_ne x.val 0 with h0 | h0
+        · simp [tfDiffB, inv, *]
+        rcases eq_or_ne x.val 1 with h1 | h1
+        · simp [tfDiffB, inv, *]
+        rcases eq_or_ne x.val 2 with h2 | h2
+        · simp [tfDiffB, inv, *]
+        rcases eq_or_ne x.val 3 with h3 | h3
+        · simp [tfDiffB, inv, *]
+        rcases eq_or_ne x.val 4 with h4 | h4
+        · simp [tfDiffB, inv, *]
+        rcases eq_or_ne x.val (5 + q.val) with hq | hq
+        · simp [tfDiffB, inv, *]
+        · simp [tfDiffB, inv, *]
+      exact hleft.injective hab
+    · have hA : Fintype.card (Fin (((4 + 0) + (4 + (k + 1))) + 2 * 0)) = ((4 + 0) + (4 + (k + 1))) + 2 * 0 := Fintype.card_fin _
+      have hB : Fintype.card (Fin ((4 + (k + 1)) + 2 * (2 + 0))) = (4 + (k + 1)) + 2 * (2 + 0) := Fintype.card_fin _
+      omega)
 
 theorem sigmaDiffB_cast_val (k : ℕ) (q : Fin (4 + k)) (p : Fin (4 + 0)) :
     ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val =
@@ -582,118 +599,118 @@ theorem sigmaDiffB_nat_val (k : ℕ) (q : Fin (4 + k)) (p : Fin (4 + (k + 1))) :
   simp only [sigmaDiffB, Equiv.ofBijective_apply, tfDiffB, Fin.val_natAdd]
   split_ifs <;> first | rfl | omega
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
+    [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+private theorem slotdiffStarB_left_route {Idx : Type*} {x : M}
+    (basis : Module.Basis Idx Real (TangentSpace I x)) (k : ℕ) (q : Fin (4 + k))
+    (i e : Idx) (m : Fin (4 + (k + 1)) → Idx) :
+    (fun p : Fin (4 + 0) => metricTraceInput (I := I) (basis i) (basis i)
+      (metricTraceInput (I := I) (basis e) (basis e) (fun p => basis (m p)))
+      ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p))) =
+      vec4 (I := I) (basis i) (basis (m 0)) (basis (m q.succ)) (basis e) := by
+  funext p
+  rw [wRoute_val basis k i e m, vec4]
+  rcases eq_or_ne p.val 0 with h0 | h0
+  · have hcv : ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val = 0 := by
+      rw [sigmaDiffB_cast_val]; split_ifs ; omega
+    rw [ite_eq_left hcv, ite_eq_left (Fin.ext h0)]
+  · rcases eq_or_ne p.val 1 with h1 | h1
+    · have hcv : ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val = 4 := by
+        rw [sigmaDiffB_cast_val]; split_ifs <;> omega
+      rw [ite_eq_right (by rw [hcv]; omega), ite_eq_right (by rw [hcv]; omega),
+        ite_eq_right (by rw [hcv]; omega), ite_eq_right (by rw [hcv]; omega),
+        ite_eq_right (Fin.ne_of_val_ne h0), ite_eq_left (Fin.ext h1)]
+      congr 2
+      have hidx :
+          ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val - 4 =
+            (0 : Fin (4 + (k + 1))).val := by
+        rw [hcv]
+        norm_num
+      exact Fin.ext hidx
+    · rcases eq_or_ne p.val 2 with h2 | h2
+      · have hcv : ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val = 5 + q.val := by
+          rw [sigmaDiffB_cast_val]; split_ifs <;> omega
+        rw [ite_eq_right (by rw [hcv]; omega), ite_eq_right (by rw [hcv]; omega),
+          ite_eq_right (by rw [hcv]; omega), ite_eq_right (by rw [hcv]; omega),
+          ite_eq_right (Fin.ne_of_val_ne h0), ite_eq_right (Fin.ne_of_val_ne h1), ite_eq_left (Fin.ext h2)]
+        congr 2
+        have hidx :
+            ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val - 4 = q.succ.val := by
+          rw [hcv, Fin.val_succ]
+          omega
+        exact Fin.ext hidx
+      · have hcv : ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val = 2 := by
+          rw [sigmaDiffB_cast_val]; split_ifs <;> omega
+        rw [ite_eq_right (by rw [hcv]; omega), ite_eq_right (by rw [hcv]; omega), ite_eq_left hcv,
+          ite_eq_right (Fin.ne_of_val_ne h0), ite_eq_right (Fin.ne_of_val_ne h1),
+          ite_eq_right (Fin.ne_of_val_ne h2)]
+
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
+    [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+private theorem slotdiffStarB_right_route {Idx : Type*} {x : M}
+    (basis : Module.Basis Idx Real (TangentSpace I x)) (k : ℕ) (q : Fin (4 + k))
+    (i e : Idx) (m : Fin (4 + (k + 1)) → Idx) :
+    (fun p : Fin (4 + (k + 1)) => metricTraceInput (I := I) (basis i) (basis i)
+      (metricTraceInput (I := I) (basis e) (basis e) (fun p => basis (m p)))
+      ((sigmaDiffB k q) (Fin.natAdd (4 + 0) p))) =
+      Fin.cons (basis i)
+        (Function.update (fun p : Fin (4 + k) => basis (m p.succ)) q (basis e)) := by
+  funext p
+  refine Fin.cases ?_ (fun p => ?_) p
+  · have hs : (sigmaDiffB k q) (Fin.natAdd (4 + 0) 0) = ⟨1, by omega⟩ := by
+      apply Fin.ext
+      simpa using sigmaDiffB_nat_val k q 0
+    rw [hs]
+    simp [wRoute_val]
+  · by_cases hpq : p = q
+    · subst p
+      have hs : (sigmaDiffB k q) (Fin.natAdd (4 + 0) q.succ) = ⟨3, by omega⟩ := by
+        apply Fin.ext
+        simpa [Fin.val_succ] using sigmaDiffB_nat_val k q q.succ
+      rw [hs]
+      simp [wRoute_val]
+    · have hpv : p.val ≠ q.val := fun h => hpq (Fin.ext h)
+      have hplt : p.val < 4 + k := p.isLt
+      have hs : (sigmaDiffB k q) (Fin.natAdd (4 + 0) p.succ) =
+          ⟨5 + p.val, by omega⟩ := by
+        apply Fin.ext
+        simpa [Fin.val_succ, hpv, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+          using sigmaDiffB_nat_val k q p.succ
+      have h0 : 5 + p.val ≠ 0 := by omega
+      have h1 : 5 + p.val ≠ 1 := by omega
+      have h2 : 5 + p.val ≠ 2 := by omega
+      have h3 : 5 + p.val ≠ 3 := by omega
+      rw [hs]
+      simp only [Nat.add_zero, Nat.reduceMul, Nat.add_eq, wRoute_val, Nat.add_eq_zero_iff,
+        OfNat.ofNat_ne_zero, Fin.val_eq_zero_iff, false_and, ↓reduceIte, h1, h2, h3,
+        Fin.cons_succ, ne_eq, hpq, not_false_eq_true, Function.update_of_ne]
+      congr 2
+      apply Fin.ext
+      simp only [Fin.val_succ]
+      omega
+
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem slotdiffStarB
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (horth : ∀ i j : Idx, (S.family.metric t).inner x (basis i) (basis j) =
+    (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) 0 (k + 1) 0 (sigmaDiffB k q) x
         (fun p => basis (m p)) =
       ∑ e : Idx, ∑ i : Idx,
-        nablaKRm04Field (I := I) S t 0 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 0 x
           (vec4 (I := I) (basis i) (basis (m 0)) (basis (m q.succ)) (basis e)) *
-        nablaKRm04Field (I := I) S t (k + 1) x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x
           (Fin.cons (basis i)
             (Function.update (fun p : Fin (4 + k) => basis (m p.succ)) q (basis e))) := by
   rw [starBaseProd_eq (I := I) S t (k + 1) 0 (k + 1) basis horth (sigmaDiffB k q) m]
   refine Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun i _ => ?_
-  have hL :
-      (fun p => metricTraceInput (I := I) (basis i) (basis i)
-        (metricTraceInput (I := I) (basis e) (basis e) (fun p => basis (m p)))
-        ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)))
-        = vec4 (I := I) (basis i) (basis (m 0)) (basis (m q.succ)) (basis e) := by
-    funext p
-    rw [wRoute_val basis k i e m, vec4]
-    rcases eq_or_ne p.val 0 with h0 | h0
-    · have hcv : ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val = 0 := by
-        rw [sigmaDiffB_cast_val]; split_ifs ; omega
-      rw [ite_eq_left hcv, ite_eq_left (Fin.ext h0)]
-    · rcases eq_or_ne p.val 1 with h1 | h1
-      · have hcv : ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val = 4 := by
-          rw [sigmaDiffB_cast_val]; split_ifs <;> omega
-        rw [ite_eq_right (by rw [hcv]; omega), ite_eq_right (by rw [hcv]; omega),
-          ite_eq_right (by rw [hcv]; omega), ite_eq_right (by rw [hcv]; omega),
-          ite_eq_right (Fin.ne_of_val_ne h0), ite_eq_left (Fin.ext h1)]
-        congr 2
-        have hidx :
-            ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val - 4 =
-              (0 : Fin (4 + (k + 1))).val := by
-          rw [hcv]
-          norm_num
-        exact Fin.ext hidx
-      · rcases eq_or_ne p.val 2 with h2 | h2
-        · have hcv : ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val = 5 + q.val := by
-            rw [sigmaDiffB_cast_val]; split_ifs <;> omega
-          rw [ite_eq_right (by rw [hcv]; omega), ite_eq_right (by rw [hcv]; omega),
-            ite_eq_right (by rw [hcv]; omega), ite_eq_right (by rw [hcv]; omega),
-            ite_eq_right (Fin.ne_of_val_ne h0), ite_eq_right (Fin.ne_of_val_ne h1), ite_eq_left (Fin.ext h2)]
-          congr 2
-          have hidx :
-              ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val - 4 = q.succ.val := by
-            rw [hcv, Fin.val_succ]
-            omega
-          exact Fin.ext hidx
-        · have hcv : ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val = 2 := by
-            rw [sigmaDiffB_cast_val]; split_ifs <;> omega
-          rw [ite_eq_right (by rw [hcv]; omega), ite_eq_right (by rw [hcv]; omega), ite_eq_left hcv,
-            ite_eq_right (Fin.ne_of_val_ne h0), ite_eq_right (Fin.ne_of_val_ne h1),
-            ite_eq_right (Fin.ne_of_val_ne h2)]
-  have hR :
-      (fun p => metricTraceInput (I := I) (basis i) (basis i)
-        (metricTraceInput (I := I) (basis e) (basis e) (fun p => basis (m p)))
-        ((sigmaDiffB k q) (Fin.natAdd (4 + 0) p)))
-        = Fin.cons (basis i)
-            (Function.update (fun p : Fin (4 + k) => basis (m p.succ)) q (basis e)) := by
-    funext p
-    rw [wRoute_val basis k i e m]
-    rcases eq_or_ne p.val 0 with h0 | h0
-    · have hp0 : p = 0 := Fin.ext h0
-      have hcv : ((sigmaDiffB k q) (Fin.natAdd 4 p)).val = 1 := by
-        rw [sigmaDiffB_nat_val]; split_ifs ; omega
-      rw [ite_eq_right (by rw [hcv]; omega), ite_eq_left hcv, hp0]
-      simp
-    · rcases eq_or_ne p.val (q.val + 1) with hq | hq
-      · have hpq : p = q.succ := by
-          ext
-          simpa [Fin.val_succ] using hq
-        have hcv : ((sigmaDiffB k q) (Fin.natAdd 4 p)).val = 3 := by
-          rw [sigmaDiffB_nat_val]; split_ifs <;> omega
-        rw [ite_eq_right (by rw [hcv]; omega), ite_eq_right (by rw [hcv]; omega),
-          ite_eq_right (by rw [hcv]; omega), ite_eq_left hcv, hpq]
-        simp
-      · have hp0 : p ≠ 0 := by
-          intro hp
-          exact h0 (by simp [hp])
-        have hpred : p.pred hp0 ≠ q := by
-          intro h
-          apply hq
-          calc
-            p.val = (p.pred hp0).succ.val := by rw [Fin.succ_pred]
-            _ = q.val + 1 := by simp [h, Fin.val_succ]
-        have hcv : ((sigmaDiffB k q) (Fin.natAdd 4 p)).val = 4 + p.val := by
-          rw [sigmaDiffB_nat_val]; split_ifs <;> omega
-        have hrhs :
-            (@Fin.cons (4 + k) (fun _ => TangentSpace I x) (basis i)
-                (Function.update (fun p : Fin (4 + k) => basis (m p.succ)) q (basis e))) p =
-              basis (m p) := by
-          conv_lhs => rw [← Fin.succ_pred p hp0]
-          rw [Fin.cons_succ, Function.update_apply, ite_eq_right hpred, Fin.succ_pred]
-        rw [ite_eq_right (by rw [hcv]; omega), ite_eq_right (by rw [hcv]; omega),
-          ite_eq_right (by rw [hcv]; omega), ite_eq_right (by rw [hcv]; omega), hrhs]
-        congr 2
-        have hidx :
-            ((sigmaDiffB k q) (Fin.natAdd (4 + 0) p)).val - 4 = p.val := by
-          change ((sigmaDiffB k q) (Fin.natAdd 4 p)).val - 4 = p.val
-          rw [hcv]
-          omega
-        exact Fin.ext hidx
-  rw [hL, hR]
+  rw [slotdiffStarB_left_route basis k q i e m, slotdiffStarB_right_route basis k q i e m]
 
 def tfRic1 (k : ℕ) (q : Fin (4 + k)) :
     Fin (((4 + 1) + (4 + k)) + 2 * 0) →
@@ -720,28 +737,34 @@ def sigmaRic1 (k : ℕ) (q : Fin (4 + k)) :
       else if a.val = 4 then ⟨0, by omega⟩
       else if a.val = 5 + q.val then ⟨2, by omega⟩
       else ⟨a.val, by omega⟩
-    apply fin_bijective_of_leftInverse (tfRic1 k q) inv
-    · intro a
-      have hq0 : 5 + q.val ≠ 0 := by omega
-      have hq1 : 5 + q.val ≠ 1 := by omega
-      have hq2 : 5 + q.val ≠ 2 := by omega
-      have hq3 : 5 + q.val ≠ 3 := by omega
-      have hq4 : 5 + q.val ≠ 4 := by omega
-      apply Fin.ext
-      rcases eq_or_ne a.val 0 with h0 | h0
-      · simp [tfRic1, inv, *]
-      rcases eq_or_ne a.val 1 with h1 | h1
-      · simp [tfRic1, inv, *]
-      rcases eq_or_ne a.val 2 with h2 | h2
-      · simp [tfRic1, inv, *]
-      rcases eq_or_ne a.val 3 with h3 | h3
-      · simp [tfRic1, inv, *]
-      rcases eq_or_ne a.val 4 with h4 | h4
-      · simp [tfRic1, inv, *]
-      rcases eq_or_ne a.val (5 + q.val) with hq | hq
-      · simp [tfRic1, inv, *]
-      · simp [tfRic1, inv, *]
-    · omega)
+    rw [Fintype.bijective_iff_injective_and_card]
+    constructor
+    · intro a b hab
+      have hleft : Function.LeftInverse inv (tfRic1 k q) := by
+        intro x
+        have hq0 : 5 + q.val ≠ 0 := by omega
+        have hq1 : 5 + q.val ≠ 1 := by omega
+        have hq2 : 5 + q.val ≠ 2 := by omega
+        have hq3 : 5 + q.val ≠ 3 := by omega
+        have hq4 : 5 + q.val ≠ 4 := by omega
+        apply Fin.ext
+        rcases eq_or_ne x.val 0 with h0 | h0
+        · simp [tfRic1, inv, *]
+        rcases eq_or_ne x.val 1 with h1 | h1
+        · simp [tfRic1, inv, *]
+        rcases eq_or_ne x.val 2 with h2 | h2
+        · simp [tfRic1, inv, *]
+        rcases eq_or_ne x.val 3 with h3 | h3
+        · simp [tfRic1, inv, *]
+        rcases eq_or_ne x.val 4 with h4 | h4
+        · simp [tfRic1, inv, *]
+        rcases eq_or_ne x.val (5 + q.val) with hq | hq
+        · simp [tfRic1, inv, *]
+        · simp [tfRic1, inv, *]
+      exact hleft.injective hab
+    · have hA : Fintype.card (Fin (((4 + 1) + (4 + k)) + 2 * 0)) = ((4 + 1) + (4 + k)) + 2 * 0 := Fintype.card_fin _
+      have hB : Fintype.card (Fin ((4 + (k + 1)) + 2 * (2 + 0))) = (4 + (k + 1)) + 2 * (2 + 0) := Fintype.card_fin _
+      omega)
 
 theorem sigmaRic1_cast_val (k : ℕ) (q : Fin (4 + k)) (p : Fin (4 + 1)) :
     ((sigmaRic1 k q) (Fin.castAdd (4 + k) p)).val =
@@ -769,17 +792,17 @@ omit [SigmaCompactSpace M] in
 theorem slotRic1
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (horth : ∀ i j : Idx, (S.family.metric t).inner x (basis i) (basis j) =
+    (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaRic1 k q) x
         (fun p => basis (m p)) =
       ∑ e : Idx, ∑ i : Idx,
-        nablaKRm04Field (I := I) S t 1 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x
           (vec5 (I := I) (basis (m 0)) (basis i) (basis (m q.succ)) (basis e) (basis i)) *
-        nablaKRm04Field (I := I) S t k x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x
           (Function.update (fun p : Fin (4 + k) => basis (m p.succ)) q (basis e)) := by
   rw [starBaseProd_eq (I := I) S t (k + 1) 1 k basis horth (sigmaRic1 k q) m]
   refine Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun i _ => ?_
@@ -880,28 +903,34 @@ def sigmaRic2 (k : ℕ) (q : Fin (4 + k)) :
       else if a.val = 4 then ⟨2, by omega⟩
       else if a.val = 5 + q.val then ⟨0, by omega⟩
       else ⟨a.val, by omega⟩
-    apply fin_bijective_of_leftInverse (tfRic2 k q) inv
-    · intro a
-      have hq0 : 5 + q.val ≠ 0 := by omega
-      have hq1 : 5 + q.val ≠ 1 := by omega
-      have hq2 : 5 + q.val ≠ 2 := by omega
-      have hq3 : 5 + q.val ≠ 3 := by omega
-      have hq4 : 5 + q.val ≠ 4 := by omega
-      apply Fin.ext
-      rcases eq_or_ne a.val 0 with h0 | h0
-      · simp [tfRic2, inv, *]
-      rcases eq_or_ne a.val 1 with h1 | h1
-      · simp [tfRic2, inv, *]
-      rcases eq_or_ne a.val 2 with h2 | h2
-      · simp [tfRic2, inv, *]
-      rcases eq_or_ne a.val 3 with h3 | h3
-      · simp [tfRic2, inv, *]
-      rcases eq_or_ne a.val 4 with h4 | h4
-      · simp [tfRic2, inv, *]
-      rcases eq_or_ne a.val (5 + q.val) with hq | hq
-      · simp [tfRic2, inv, *]
-      · simp [tfRic2, inv, *]
-    · omega)
+    rw [Fintype.bijective_iff_injective_and_card]
+    constructor
+    · intro a b hab
+      have hleft : Function.LeftInverse inv (tfRic2 k q) := by
+        intro x
+        have hq0 : 5 + q.val ≠ 0 := by omega
+        have hq1 : 5 + q.val ≠ 1 := by omega
+        have hq2 : 5 + q.val ≠ 2 := by omega
+        have hq3 : 5 + q.val ≠ 3 := by omega
+        have hq4 : 5 + q.val ≠ 4 := by omega
+        apply Fin.ext
+        rcases eq_or_ne x.val 0 with h0 | h0
+        · simp [tfRic2, inv, *]
+        rcases eq_or_ne x.val 1 with h1 | h1
+        · simp [tfRic2, inv, *]
+        rcases eq_or_ne x.val 2 with h2 | h2
+        · simp [tfRic2, inv, *]
+        rcases eq_or_ne x.val 3 with h3 | h3
+        · simp [tfRic2, inv, *]
+        rcases eq_or_ne x.val 4 with h4 | h4
+        · simp [tfRic2, inv, *]
+        rcases eq_or_ne x.val (5 + q.val) with hq | hq
+        · simp [tfRic2, inv, *]
+        · simp [tfRic2, inv, *]
+      exact hleft.injective hab
+    · have hA : Fintype.card (Fin (((4 + 1) + (4 + k)) + 2 * 0)) = ((4 + 1) + (4 + k)) + 2 * 0 := Fintype.card_fin _
+      have hB : Fintype.card (Fin ((4 + (k + 1)) + 2 * (2 + 0))) = (4 + (k + 1)) + 2 * (2 + 0) := Fintype.card_fin _
+      omega)
 
 theorem sigmaRic2_cast_val (k : ℕ) (q : Fin (4 + k)) (p : Fin (4 + 1)) :
     ((sigmaRic2 k q) (Fin.castAdd (4 + k) p)).val =
@@ -929,17 +958,17 @@ omit [SigmaCompactSpace M] in
 theorem slotRic2
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (horth : ∀ i j : Idx, (S.family.metric t).inner x (basis i) (basis j) =
+    (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaRic2 k q) x
         (fun p => basis (m p)) =
       ∑ e : Idx, ∑ i : Idx,
-        nablaKRm04Field (I := I) S t 1 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x
           (vec5 (I := I) (basis (m q.succ)) (basis i) (basis (m 0)) (basis e) (basis i)) *
-        nablaKRm04Field (I := I) S t k x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x
           (Function.update (fun p : Fin (4 + k) => basis (m p.succ)) q (basis e)) := by
   rw [starBaseProd_eq (I := I) S t (k + 1) 1 k basis horth (sigmaRic2 k q) m]
   refine Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun i _ => ?_
@@ -1040,28 +1069,34 @@ def sigmaRic3 (k : ℕ) (q : Fin (4 + k)) :
       else if a.val = 4 then ⟨2, by omega⟩
       else if a.val = 5 + q.val then ⟨3, by omega⟩
       else ⟨a.val, by omega⟩
-    apply fin_bijective_of_leftInverse (tfRic3 k q) inv
-    · intro a
-      have hq0 : 5 + q.val ≠ 0 := by omega
-      have hq1 : 5 + q.val ≠ 1 := by omega
-      have hq2 : 5 + q.val ≠ 2 := by omega
-      have hq3 : 5 + q.val ≠ 3 := by omega
-      have hq4 : 5 + q.val ≠ 4 := by omega
-      apply Fin.ext
-      rcases eq_or_ne a.val 0 with h0 | h0
-      · simp [tfRic3, inv, *]
-      rcases eq_or_ne a.val 1 with h1 | h1
-      · simp [tfRic3, inv, *]
-      rcases eq_or_ne a.val 2 with h2 | h2
-      · simp [tfRic3, inv, *]
-      rcases eq_or_ne a.val 3 with h3 | h3
-      · simp [tfRic3, inv, *]
-      rcases eq_or_ne a.val 4 with h4 | h4
-      · simp [tfRic3, inv, *]
-      rcases eq_or_ne a.val (5 + q.val) with hq | hq
-      · simp [tfRic3, inv, *]
-      · simp [tfRic3, inv, *]
-    · omega)
+    rw [Fintype.bijective_iff_injective_and_card]
+    constructor
+    · intro a b hab
+      have hleft : Function.LeftInverse inv (tfRic3 k q) := by
+        intro x
+        have hq0 : 5 + q.val ≠ 0 := by omega
+        have hq1 : 5 + q.val ≠ 1 := by omega
+        have hq2 : 5 + q.val ≠ 2 := by omega
+        have hq3 : 5 + q.val ≠ 3 := by omega
+        have hq4 : 5 + q.val ≠ 4 := by omega
+        apply Fin.ext
+        rcases eq_or_ne x.val 0 with h0 | h0
+        · simp [tfRic3, inv, *]
+        rcases eq_or_ne x.val 1 with h1 | h1
+        · simp [tfRic3, inv, *]
+        rcases eq_or_ne x.val 2 with h2 | h2
+        · simp [tfRic3, inv, *]
+        rcases eq_or_ne x.val 3 with h3 | h3
+        · simp [tfRic3, inv, *]
+        rcases eq_or_ne x.val 4 with h4 | h4
+        · simp [tfRic3, inv, *]
+        rcases eq_or_ne x.val (5 + q.val) with hq | hq
+        · simp [tfRic3, inv, *]
+        · simp [tfRic3, inv, *]
+      exact hleft.injective hab
+    · have hA : Fintype.card (Fin (((4 + 1) + (4 + k)) + 2 * 0)) = ((4 + 1) + (4 + k)) + 2 * 0 := Fintype.card_fin _
+      have hB : Fintype.card (Fin ((4 + (k + 1)) + 2 * (2 + 0))) = (4 + (k + 1)) + 2 * (2 + 0) := Fintype.card_fin _
+      omega)
 
 theorem sigmaRic3_cast_val (k : ℕ) (q : Fin (4 + k)) (p : Fin (4 + 1)) :
     ((sigmaRic3 k q) (Fin.castAdd (4 + k) p)).val =
@@ -1089,17 +1124,17 @@ omit [SigmaCompactSpace M] in
 theorem slotRic3
     [Module.Finite ℝ E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) (q : Fin (4 + k))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) (q : Fin (4 + k))
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (horth : ∀ i j : Idx, (S.family.metric t).inner x (basis i) (basis j) =
+    (horth : ∀ i j : Idx, (S.metric t).inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0)
     (m : Fin (4 + (k + 1)) → Idx) :
     starBaseField (I := I) S t (k + 1) 1 k 0 (sigmaRic3 k q) x
         (fun p => basis (m p)) =
       ∑ e : Idx, ∑ i : Idx,
-        nablaKRm04Field (I := I) S t 1 x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x
           (vec5 (I := I) (basis e) (basis i) (basis (m 0)) (basis (m q.succ)) (basis i)) *
-        nablaKRm04Field (I := I) S t k x
+        DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x
           (Function.update (fun p : Fin (4 + k) => basis (m p.succ)) q (basis e)) := by
   rw [starBaseProd_eq (I := I) S t (k + 1) 1 k basis horth (sigmaRic3 k q) m]
   refine Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun i _ => ?_
@@ -1176,4 +1211,4 @@ theorem slotRic3
       exact Fin.ext hidx
   rw [hL, hR]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

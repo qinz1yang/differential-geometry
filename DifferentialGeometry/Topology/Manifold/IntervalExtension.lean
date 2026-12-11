@@ -1,13 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Quadrant
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Quadrant
+
+public section
 
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Manifold
 
 open Set Filter
 
@@ -23,7 +25,7 @@ private theorem exists_contDiff_extension_strip_local_of_lt
   have hW : IsOpen W := hU.inter (isOpen_lt continuous_fst continuous_const)
   have hread : ContDiffOn ℝ ∞ f ((Ici a ×ˢ (Ici c ×ˢ univ)) ∩ W) :=
     hf.mono (fun _ hq => ⟨⟨⟨hq.1.1, hq.2.2.le⟩, hq.1.2⟩, hq.2.1⟩)
-  obtain ⟨g, hg, -, hgeq⟩ := exists_contDiffOn_cutoff_extension hW hread
+  obtain ⟨g, hg, -, hgeq⟩ := Analysis.exists_contDiffOn_cutoff_extension hW hread
     (show x ∈ W from ⟨hx, hxb⟩)
   obtain ⟨G, hG, hGg⟩ := hg.exists_contDiff_extension_quadrant
   refine ⟨G, hG, ?_⟩
@@ -109,7 +111,7 @@ private theorem exists_contDiff_extension_Icc_halfspace_local
   filter_upwards [hGeq.comp_tendsto ht] with q hq
   simpa only [Function.comp_apply, hkj] using hq
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Manifold
 
 namespace Manifold
 
@@ -275,7 +277,7 @@ private theorem exists_contMDiff_extension_Icc_halfspace_of_lt
     rw [extChartAt_target]
     exact ⟨hq.2.2, hq.1.2⟩
   obtain ⟨G₀, hG₀, hG₀eq⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_extension_Icc_halfspace_local
+    DifferentialGeometry.Topology.Manifold.exists_contDiff_extension_Icc_halfspace_local
       hab (isOpen_univ.prod hA) hread
       (show (q₀.1, extChartAt I x x) ∈ univ ×ˢ A from ⟨mem_univ _, hxA⟩)
   let G : ℝ × M → F := fun q => G₀ (q.1, extChartAt I x q.2)

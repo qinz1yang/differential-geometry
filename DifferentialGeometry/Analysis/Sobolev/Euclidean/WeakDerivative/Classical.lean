@@ -1,10 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Local
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Analysis.InnerProductSpace.Dual
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+module
+
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Local
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+
+public section
 
 noncomputable section
 open MeasureTheory Set Filter Metric
@@ -62,7 +65,7 @@ private theorem hasFDerivAt_of_continuous_weak_partials_global
       rw [← (EuclideanSpace.basisFun (Fin d) ℝ).sum_repr z]
       simp only [map_sum, map_smul]
       apply Finset.sum_congr rfl
-      intro j hj
+      intro j _
       congr 1
       simp only [EuclideanSpace.basisFun_apply]
       change fderiv ℝ (mollifyEps (hε q.1) u) q.2 (EuclideanSpace.single j 1) =

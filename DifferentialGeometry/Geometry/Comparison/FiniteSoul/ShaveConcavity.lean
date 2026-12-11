@@ -1,32 +1,34 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveSteps
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
+module
 
-/-!
-# S-SHAVE: concavity of the boundary distance on a surface (finite CG 1.10)
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveSteps
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-Lane CMS-B. For a complete metric `g` of class `C^{r+1}` (`3 ≤ r`, `hnorm`) with `sec ≥ 0` on a
-surface (`finrank ℝ E = 2`) and a closed totally convex set `C`, the function
-`t ↦ d(γ_p t, ∂C)` is concave on every interval `[0, ℓ]` mapped into `C` by the geodesic
-`γ_p = π ∘ φ_·(p)` (`concaveOn_infDist_frontier_geodesicFlow`, the frozen S-SHAVE name of
-`build-logs/scratch/D-CMS/FiniteSoulInterfaces.lean`, with the review's correction D2: `hdim`
-added, `IsCompact C` weakened to `IsClosed C`, `hint` and `0 ≤ ℓ` dropped as unused).
-
-Route (finite form of the smooth `concaveOn_infDist_boundary`,
-Nonnegative/BoundaryConcavity.lean:832): `concaveOn_of_linear_upper_support` (imported, pure real
-analysis); at an interior parameter `s`, either the whole open arc lies on `∂C` (open core
-`proj_geodesicFlow_mem_interior`, `ShaveOpenCore.lean`), where the function vanishes, or `γ_p s`
-is an interior point and the two one-sided steps `infDist_frontier_step` (`ShaveSteps.lean`) along
-`± γ_p'(s)/|γ_p'(s)|` give the linear upper support with slope `-|p| g(u, γ_p'(s)/|p|)`.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter Metric
+open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -34,12 +36,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- **Linear upper support of `d(γ_p ·, ∂C)` at an interior point of `C`.** -/
 theorem exists_upper_support_infDist_frontier_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -75,7 +76,7 @@ theorem exists_upper_support_infDist_frontier_geodesicFlow
   have hvv : g.inner (g.geodesicFlow p s).proj v v = σ ^ 2 := by
     subst hvdef
     rw [g.inner_geodesicFlow_eq hr1 p s (by rw [hD]; exact mem_univ _), hσ,
-      Real.sq_sqrt (DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g _ _)]
+      Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g _ _)]
   have hσne : σ ≠ 0 := ne_of_gt hσpos
   obtain ⟨e, hedef⟩ : ∃ e : E, e = σ⁻¹ • v := ⟨_, rfl⟩
   have he : g.inner (g.geodesicFlow p s).proj e e = 1 := by
@@ -88,7 +89,6 @@ theorem exists_upper_support_infDist_frontier_geodesicFlow
   have hue' : g.inner (g.geodesicFlow p s).proj u e' = -g.inner (g.geodesicFlow p s).proj u e := by
     rw [he'def, shaveInner_smul_right]
     ring
-  -- the geodesic read from `s`
   have hflow : ∀ y : ℝ, (g.geodesicFlow p y).proj =
       g.expMap (⟨(g.geodesicFlow p s).proj, (y - s) • v⟩ : TangentBundle I M) := by
     intro y
@@ -153,9 +153,6 @@ theorem exists_upper_support_infDist_frontier_geodesicFlow
     refine hres.trans (le_of_eq ?_)
     ring
 
-/-- **B4.5 — concavity of the boundary distance along geodesics in `C` (finite CG 1.10,
-dimension two).** The frozen S-SHAVE statement with the review's correction D2 (`hdim`; `IsClosed`
-for `IsCompact`; the unused `hint`, `0 ≤ ℓ` dropped). -/
 theorem concaveOn_infDist_frontier_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -176,7 +173,7 @@ theorem concaveOn_infDist_frontier_geodesicFlow
     refine LipschitzWith.continuous (K := ⟨σ, hσ0⟩) (LipschitzWith.of_dist_le_mul fun a b => ?_)
     rw [Real.dist_eq, abs_sub_comm]
     exact hlip a b
-  refine DifferentialGeometry.Geometry.Topology.concaveOn_of_linear_upper_support (convex_Icc 0 ℓ)
+  refine DifferentialGeometry.Geometry.Comparison.Nonnegative.concaveOn_of_linear_upper_support (convex_Icc 0 ℓ)
     ((continuous_infDist_pt _).comp hγc).continuousOn ?_
   intro s hs
   rw [interior_Icc] at hs
@@ -191,6 +188,6 @@ theorem concaveOn_infDist_frontier_geodesicFlow
     rw [infDist_zero_of_mem (hall y hy), infDist_zero_of_mem (hall s hs)]
     simp
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end

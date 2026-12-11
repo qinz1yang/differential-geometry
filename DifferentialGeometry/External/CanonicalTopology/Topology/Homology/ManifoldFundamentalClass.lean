@@ -1,8 +1,14 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalOrientation
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldCompactHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeEmpty
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalOrientation
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldCompactHomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeEmpty
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
+
+@[expose] public section
 
 section
 
@@ -228,7 +234,7 @@ theorem exists_unique_absolute_generator_of_tangent_orientation_locality
     ∃ a : integralSingularHomology (Module.finrank ℝ E) M,
       (∀ (p x : M) (hx : x ∈ (chartAt E p).source),
         ((integralRelativeHomologyMap (Module.finrank ℝ E)
-          (toContinuousMap (Homeomorph.subRight (chartAt E p x)))
+          (ContinuousMap.ofClass (Homeomorph.subRight (chartAt E p x)))
           (show MapsTo (Homeomorph.subRight (chartAt E p x))
             ({chartAt E p x}ᶜ : Set E) ({0}ᶜ : Set E) from
               fun _ hz => sub_ne_zero.mpr hz)).comp
@@ -243,7 +249,7 @@ theorem exists_unique_absolute_generator_of_tangent_orientation_locality
       (∀ b : integralSingularHomology (Module.finrank ℝ E) M,
         (∀ (p x : M) (hx : x ∈ (chartAt E p).source),
           ((integralRelativeHomologyMap (Module.finrank ℝ E)
-          (toContinuousMap (Homeomorph.subRight (chartAt E p x)))
+          (ContinuousMap.ofClass (Homeomorph.subRight (chartAt E p x)))
           (show MapsTo (Homeomorph.subRight (chartAt E p x))
             ({chartAt E p x}ᶜ : Set E) ({0}ᶜ : Set E) from
               fun _ hz => sub_ne_zero.mpr hz)).comp
@@ -341,7 +347,7 @@ theorem exists_unique_absolute_generator_of_tangent_local_frames
     ∃ a : integralSingularHomology (Module.finrank ℝ E) M,
       (∀ (p x : M) (hx : x ∈ (chartAt E p).source),
         ((integralRelativeHomologyMap (Module.finrank ℝ E)
-          (toContinuousMap (Homeomorph.subRight (chartAt E p x)))
+          (ContinuousMap.ofClass (Homeomorph.subRight (chartAt E p x)))
           (show MapsTo (Homeomorph.subRight (chartAt E p x))
             ({chartAt E p x}ᶜ : Set E) ({0}ᶜ : Set E) from
               fun _ hz => sub_ne_zero.mpr hz)).comp
@@ -356,7 +362,7 @@ theorem exists_unique_absolute_generator_of_tangent_local_frames
       (∀ b : integralSingularHomology (Module.finrank ℝ E) M,
         (∀ (p x : M) (hx : x ∈ (chartAt E p).source),
           ((integralRelativeHomologyMap (Module.finrank ℝ E)
-          (toContinuousMap (Homeomorph.subRight (chartAt E p x)))
+          (ContinuousMap.ofClass (Homeomorph.subRight (chartAt E p x)))
           (show MapsTo (Homeomorph.subRight (chartAt E p x))
             ({chartAt E p x}ᶜ : Set E) ({0}ᶜ : Set E) from
               fun _ hz => sub_ne_zero.mpr hz)).comp

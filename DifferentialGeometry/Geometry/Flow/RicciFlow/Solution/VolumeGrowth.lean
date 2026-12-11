@@ -1,51 +1,52 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalVolumeVariation
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeVariation
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.NormalizedVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.RicciFlow.Evolution
   (compact_ricciFlow_volumeVariation_on_regular)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] {D : RealTimeInterval}
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+  [T2Space M] [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
-namespace SolutionOn
-
-theorem hasDerivAt_volume (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+namespace SolutionFamily
+theorem _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.hasDerivAt_volume (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t : ℝ} (ht : t ∈ D.regular) :
     HasDerivAt
-      (fun s : ℝ => (riemannianVolumeMeasure I M (S.family.metric s) univ).toReal)
-      (-(∫ x, S.scalar t x ∂riemannianVolumeMeasure I M (S.family.metric t))) t := by
+      (fun s : ℝ => (riemannianVolumeMeasure I M (S.metric s) univ).toReal)
+      (-(∫ x, S.scalar t x ∂riemannianVolumeMeasure I M (S.metric t))) t := by
   have h := compact_ricciFlow_volumeVariation_on_regular S hS
     (fun _ _ => (1 : ℝ)) contMDiffOn_const ht
   simpa only [deriv_const, mul_one, zero_sub, integral_neg, integral_const,
     smul_eq_mul, Measure.real_def] using h
 
-theorem hasDerivAt_exp_mul_volume (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (K : ℝ) {t : ℝ} (ht : t ∈ D.regular) :
+theorem _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.hasDerivAt_exp_mul_volume (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (K : ℝ) {t : ℝ} (ht : t ∈ D.regular) :
     HasDerivAt
       (fun s : ℝ => Real.exp (-K * s) *
-        (riemannianVolumeMeasure I M (S.family.metric s) univ).toReal)
+        (riemannianVolumeMeasure I M (S.metric s) univ).toReal)
       (∫ x, (Real.exp (-K * t) * (-K) - S.scalar t x * Real.exp (-K * t))
-        ∂riemannianVolumeMeasure I M (S.family.metric t)) t := by
+        ∂riemannianVolumeMeasure I M (S.metric t)) t := by
   have hweight : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 1
       (fun s : ℝ => Real.exp (-K * s)) := by
     rw [contMDiff_iff_contDiff]
@@ -60,26 +61,35 @@ theorem hasDerivAt_exp_mul_volume (S : SolutionOn (I := I) (M := M) D)
   funext s
   exact mul_comm _ _
 
-theorem antitoneOn_exp_mul_volume (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (K : ℝ) {J : Set ℝ} (hJ : Convex ℝ J)
+theorem _root_.DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.antitoneOn_exp_mul_volume (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (K : ℝ) {J : Set ℝ} (hJ : Convex ℝ J)
     (hregular : J ⊆ D.regular) (hscalar : ∀ t ∈ J, ∀ x : M, -K ≤ S.scalar t x) :
     AntitoneOn
       (fun t : ℝ => Real.exp (-K * t) *
-        (riemannianVolumeMeasure I M (S.family.metric t) univ).toReal) J := by
-  apply antitoneOn_of_hasDerivWithinAt_nonpos hJ
+        (riemannianVolumeMeasure I M (S.metric t) univ).toReal) J := by
+  apply DifferentialGeometry.Analysis.Integration.Measure.Family.antitoneOn_exp_mul_volume_of_scalar_lower_bound
+    (mu := fun t => riemannianVolumeMeasure I M (S.metric t))
+    (V := fun t =>
+      (riemannianVolumeMeasure I M (S.metric t) univ).toReal)
+    (s := fun t x => S.scalar t x) hJ
   · intro t ht
-    exact (S.hasDerivAt_exp_mul_volume hS K (hregular ht)).continuousAt.continuousWithinAt
+    exact (S.hasDerivAt_volume hS (hregular ht)).continuousAt.continuousWithinAt
   · intro t ht
-    exact (S.hasDerivAt_exp_mul_volume hS K
-      (hregular (interior_subset ht))).hasDerivWithinAt
+    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (S.metric t)
   · intro t ht
-    apply integral_nonpos
-    intro x
-    have hbound := hscalar t (interior_subset ht) x
-    have hmul := mul_le_mul_of_nonneg_left hbound (Real.exp_pos (-K * t)).le
-    change Real.exp (-K * t) * (-K) - S.scalar t x * Real.exp (-K * t) ≤ 0
-    nlinarith
+    simp only [integral_const, smul_eq_mul, mul_one, Measure.real_def]
+  · intro t ht
+    exact S.hasDerivAt_volume hS (hregular (interior_subset ht))
+  · intro t ht
+    exact hscalar t (interior_subset ht)
+  · intro t ht
+    let : IsFiniteMeasure
+        (riemannianVolumeMeasure I M (S.metric t)) :=
+      riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+        (S.metric t)
+    exact (metricScalar_smooth (S.metric t)).continuous.integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
 
-end SolutionOn
-
-end DifferentialGeometry.PDE.RicciFlow
+end SolutionFamily
+end DifferentialGeometry.RicciFlow

@@ -3,9 +3,20 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricConnectivity
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
+public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
+
+@[expose] public section
 
 open Set
 
@@ -175,7 +186,7 @@ theorem pairwise_disjoint_connectedComponentComplex_space (K : Geometry.Simplici
 theorem IsCombinatorialManifold.connectedComponentComplex {n : ℕ}
     {K : Geometry.SimplicialComplex ℝ E} (hK : IsCombinatorialManifold n K)
     (c : ConnectedComponents K.space) :
-    IsCombinatorialManifold n (connectedComponentComplex K c) := by
+    IsCombinatorialManifold n (PiecewiseLinear.connectedComponentComplex K c) := by
   obtain ⟨p, rfl⟩ := ConnectedComponents.surjective_coe c
   rw [PiecewiseLinear.connectedComponentComplex_mk]
   exact hK.restrict_connectedComponentIn p
@@ -183,7 +194,7 @@ theorem IsCombinatorialManifold.connectedComponentComplex {n : ℕ}
 theorem IsCombinatorialManifoldWithBoundary.connectedComponentComplex {n : ℕ}
     {K : Geometry.SimplicialComplex ℝ E} (hK : IsCombinatorialManifoldWithBoundary n K)
     (c : ConnectedComponents K.space) :
-    IsCombinatorialManifoldWithBoundary n (connectedComponentComplex K c) := by
+    IsCombinatorialManifoldWithBoundary n (PiecewiseLinear.connectedComponentComplex K c) := by
   obtain ⟨p, rfl⟩ := ConnectedComponents.surjective_coe c
   rw [PiecewiseLinear.connectedComponentComplex_mk]
   exact hK.restrict_connectedComponentIn p

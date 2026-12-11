@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
+public import DifferentialGeometry.Analysis.Matrix.Continuity
+
+public section
 
 section
 
@@ -7,18 +13,18 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 
-open DifferentialGeometry.Tensor.Coordinates Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem chartGramOp_continuousOn_carrier {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramOp_continuousOn_carrier {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (alpha : M) {K : Set E} (hK : K ⊆ (extChartAt I alpha).target) :
     ContinuousOn (chartGramOp (I := I) G alpha) (D.carrier ×ˢ K) := by
   apply continuousOn_chartGramOp G alpha
@@ -32,17 +38,25 @@ theorem chartGramOp_continuousOn_carrier {D : RealTimeInterval}
     ((fun p : ℝ × M => chartGramMatrix (G.metric p.1) alpha p.2 i j) ∘
       (fun p : ℝ × E => (p.1, (extChartAt I alpha).symm p.2))) (D.carrier ×ˢ K)
   exact (hG.chartGramMatrix_continuousOn_carrier alpha i j).comp hp
-    (fun _ h => ⟨h.1, extChartAt_symm_mem_trivializationAt_baseSet alpha (hK h.2)⟩)
+    (fun _ h => ⟨h.1, Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet alpha (hK h.2)⟩)
 
-theorem chartGramOp_continuousOn_of_carrier {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramOp_continuousOn_of_carrier {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJ : J ⊆ D.carrier) (alpha : M) {K : Set E}
     (hK : K ⊆ (extChartAt I alpha).target) :
     ContinuousOn (chartGramOp (I := I) G alpha) (J ×ˢ K) :=
   (chartGramOp_continuousOn_carrier hG alpha hK).mono (prod_mono_left hJ)
 
-end DifferentialGeometry.Geometry.Curvature
+theorem chartGramOp_continuousOn_of_carrier_interior {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {J : Set ℝ} (hJ : J ⊆ D.carrier) (alpha : M) {K : Set E}
+    (hK : K ⊆ interior (extChartAt I alpha).target) :
+    ContinuousOn (chartGramOp (I := I) G alpha) (J ×ˢ K) :=
+  chartGramOp_continuousOn_of_carrier hG hJ alpha (hK.trans interior_subset)
+
+end DifferentialGeometry.Geometry.Operator.Family.Gram
 
 end
 
@@ -53,15 +67,15 @@ section
 noncomputable section
 open Filter MeasureTheory Set
 open scoped Manifold Topology ContDiff Interval
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-theorem chartGramOp_uniform_of_carrier {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramOp_uniform_of_carrier {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJreg : J ⊆ D.carrier) (hJc : IsCompact J)
     (alpha : M) {K : Set E} (hKchart : K ⊆ (extChartAt I alpha).target)
     (hKc : IsCompact K) {P idx : Type*}
@@ -93,9 +107,9 @@ theorem chartGramOp_uniform_of_carrier {D : RealTimeInterval}
   · exact fun p => ⟨htau p, hlimK p⟩
   · exact hpair
 
-theorem chartGramOp_bound_of_carrier {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramOp_bound_of_carrier {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJreg : J ⊆ D.carrier) (hJc : IsCompact J)
     (alpha : M) {K : Set E} (hKchart : K ⊆ (extChartAt I alpha).target)
     (hKc : IsCompact K) :
@@ -107,7 +121,7 @@ theorem chartGramOp_bound_of_carrier {D : RealTimeInterval}
   change ‖chartGramOp (I := I) G alpha p‖ ≤ max C 0
   exact (hC ⟨p, hp, rfl⟩).trans (le_max_left C 0)
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Operator.Family.Gram
 
 end
 
@@ -118,15 +132,15 @@ section
 noncomputable section
 open Bundle Filter MeasureTheory Set
 open scoped Manifold Topology ContDiff Interval
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-theorem chartGramOp_lower_of_carrier {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramOp_lower_of_carrier {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJreg : J ⊆ D.carrier) (hJc : IsCompact J)
     (alpha : M) {K : Set E} (hKchart : K ⊆ (extChartAt I alpha).target)
     (hKc : IsCompact K) :
@@ -172,10 +186,10 @@ theorem chartGramOp_lower_of_carrier {D : RealTimeInterval}
         rw [extChartAt_source] at hsrc
         exact hsrc
       have hq₀triv :
-          Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
               (I := I) (M := M) alpha ((extChartAt I alpha).symm q₀.1.2) q₀.2 ≠ 0 := by
         intro hz
-        have hleft := Tensor.Tensor0SRiemannian.chartJ_chartJinv
+        have hleft := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.chartJ_chartJinv
           (I := I) (M := M) alpha hq₀base q₀.2
         rw [hz, map_zero] at hleft
         exact hq₀v hleft.symm
@@ -214,7 +228,7 @@ theorem chartGramOp_lower_of_carrier {D : RealTimeInterval}
     subst hv
     simp
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Operator.Family.Gram
 
 end
 

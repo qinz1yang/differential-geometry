@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ProductAlongCurve
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.AlongCurve
-import DifferentialGeometry.Bundle.VelocityLift
+module
+
+public import DifferentialGeometry.Geometry.Connection.ProductAlongCurve
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.AlongCurve
+
+public section
 
 noncomputable section
 
@@ -9,7 +12,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-open Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -51,7 +54,7 @@ theorem hasVanishingSecondFundamentalFormAlongCurves_prod_left
         covDerivAlong h (fun _ => q) (fun _ => (0 : TangentSpace J q)) t)) := hsplit
     _ = (show TangentSpace (I.prod J) (γ t, q) from
         (covariantAcceleration g γ t, (0 : TangentSpace J q))) := by
-      rw [covDerivAlong_zero]
+      rw [Connection.ParallelTransport.Derivative.covDerivAlong_zero]
       rfl
     _ = _ := by
       rw [mfderiv_prod_left]

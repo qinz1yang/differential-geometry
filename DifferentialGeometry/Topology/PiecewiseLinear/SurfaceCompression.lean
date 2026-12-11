@@ -3,13 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
-import DifferentialGeometry.Topology.Connected.PhragmenBrouwer
-import DifferentialGeometry.Topology.Connected.ClosedCover
-import DifferentialGeometry.Topology.PiecewiseLinear.NullhomotopyNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSimplyConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
-import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
+public import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.NullhomotopyNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSimplyConnected
+
+public section
 
 open Set Topology
 
@@ -34,8 +36,7 @@ theorem IsCombinatorialManifold.exists_connected_neighborhood_nontrivial_fundame
   let _ : PathConnectedSpace L.space := isPathConnected_iff_pathConnectedSpace.mp
     (SimplicialComplex.isPathConnected_geometricSpace L hconn)
   have hnot' : ¬ SimplyConnectedSpace L.space := by
-    intro h
-    let _ := h
+    intro _h
     exact hnot (hL.isPLSphere_two_of_simplyConnectedSpace L)
   obtain ⟨g, hg⟩ := exists_fundamentalGroup_ne_one_of_not_simplyConnectedSpace hnot' x
   obtain ⟨N, hNfin, hN, hNc, hLN, hNU, hmap⟩ :=
@@ -73,13 +74,14 @@ theorem IsCombinatorialManifold.exists_essential_singular_disk_in_neighborhood
     (hL : IsCombinatorialManifold 2 L) (hconn : IsConnected L.space)
     (hnot : ¬ IsPLSphere 2 L.space) {U : Set E} (hU : IsOpen U)
     (hLU : L.space ⊆ U) [SimplyConnectedSpace U] (x : L.space) :
-    ∃ p : Path x x, Path.Homotopic.Quotient.mk p ≠ (1 : FundamentalGroup L.space x) ∧
+    ∃ p : Path x x,
+      FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) ≠ (1 : FundamentalGroup L.space x) ∧
       ∃ N : Geometry.SimplicialComplex ℝ E, N.faces.Finite ∧
         IsCombinatorialManifoldWithBoundary (n + 1) N ∧
         L.space ⊆ interior N.space ∧ N.space ⊆ U ∧
         (∀ hLN : L.space ⊆ N.space,
           FundamentalGroup.map (⟨Set.inclusion hLN, continuous_inclusion hLN⟩ :
-            C(L.space, N.space)) x (Path.Homotopic.Quotient.mk p) = 1) ∧
+            C(L.space, N.space)) x (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) = 1) ∧
         ∃ (P : Set (EuclideanSpace ℝ (Fin 2))) (f : EuclideanSpace ℝ (Fin 2) → E),
           IsPLBall 2 P ∧ IsPiecewiseAffineOn f P ∧ MapsTo f P (interior N.space) ∧
           ∃ (b : C(frontier P, L.space)) (e : loopCircle ≃ₜ frontier P),
@@ -88,6 +90,7 @@ theorem IsCombinatorialManifold.exists_essential_singular_disk_in_neighborhood
             ¬ b.Nullhomotopic := by
   obtain ⟨g, hg, -⟩ := hL.exists_neighborhood_nontrivial_fundamentalGroup_kernel
     hdim L hconn hnot hU hLU x
+  obtain ⟨g⟩ := g
   obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective g
   let a : (ℝ × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
     (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).symm.trans (EuclideanSpace.equiv (Fin 2) ℝ).symm
@@ -103,7 +106,8 @@ theorem IsCombinatorialManifold.exists_essential_singular_disk_in_neighborhood
     intro hb
     have hnull := FreeLoop.nullhomotopic_of_homotopic hhom.symm (hb.comp_left
       (e : C(loopCircle, frontier (a '' C))))
-    exact hg (Path.Homotopic.Quotient.eq.mpr ((pathToCircle_nullhomotopic_iff p).mp hnull))
+    exact hg (CategoryTheory.End.ext
+      (Path.Homotopic.Quotient.eq.mpr ((pathToCircle_nullhomotopic_iff p).mp hnull)))
   refine ⟨p, hg, N, hNfin, hN, hLN, hNU, ?_, a '' C, f, hP, hf, hfN,
     b, e, htrace, hhom, hnon⟩
   intro hLN'
@@ -124,8 +128,8 @@ theorem IsCombinatorialManifold.exists_essential_singular_disk_in_neighborhood
     (by simpa only [ContinuousMap.comp_assoc] using
       (hb.comp_left (e : C(loopCircle, frontier (a '' C)))))
   rw [← pathToCircle_natural i x p] at hnull
-  exact Path.Homotopic.Quotient.eq.mpr
-    ((pathToCircle_nullhomotopic_iff (p.map i.continuous)).mp hnull)
+  exact CategoryTheory.End.ext (Path.Homotopic.Quotient.eq.mpr
+    ((pathToCircle_nullhomotopic_iff (p.map i.continuous)).mp hnull))
 
 open Classical in
 theorem IsCombinatorialManifold.exists_separating_component_bettiOne_lt_of_annulus_capping

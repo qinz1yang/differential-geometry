@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
 
-namespace DifferentialGeometry.Tensor0SBundle
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
+
+@[expose] public section
+
+namespace DifferentialGeometry.Geometry.Metric.MetricFiberData
 
 noncomputable section
 
 open scoped BigOperators
 
-namespace MetricFiberData
+
 
 variable {V W : Type*}
 
@@ -46,8 +50,8 @@ def real : MetricFiberData Real :=
       change 0 <= a * a
       nlinarith [sq_nonneg a])
 
-def pullback [AddCommGroup V] [Module Real V] [FiniteDimensional Real V]
-    [AddCommGroup W] [Module Real W] [FiniteDimensional Real W]
+def pullback [AddCommGroup V] [Module Real V]
+    [AddCommGroup W] [Module Real W]
     (e : V ≃ₗ[Real] W) (D : MetricFiberData W) : MetricFiberData V where
   flat := e.trans (D.flat.trans e.dualMap)
   symm := by
@@ -65,8 +69,8 @@ def ofFiniteDimensional (V : Type*) [AddCommGroup V] [Module ℝ V]
     (WithLp.linearEquiv 2 ℝ (Fin (Module.finrank ℝ V) → ℝ)).symm
   pullback e ofInnerProductSpace
 
-def homFlatLinear [AddCommGroup V] [Module Real V] [FiniteDimensional Real V]
-    [AddCommGroup W] [Module Real W] [FiniteDimensional Real W]
+def homFlatLinear [AddCommGroup V] [Module Real V]
+    [AddCommGroup W] [Module Real W]
     (DV : MetricFiberData V) (DW : MetricFiberData W) :
     (V →ₗ[Real] W) →ₗ[Real] Module.Dual Real (V →ₗ[Real] W) where
   toFun A :=
@@ -130,14 +134,6 @@ theorem trace_adjoint_comp_eq_sum_inner
   intro i _
   exact LinearMap.adjoint_inner_right A
     (stdOrthonormalBasis Real V i) (B (stdOrthonormalBasis Real V i))
-
-theorem trace_adjoint_comp_nonneg
-    {V W : Type*}
-    [NormedAddCommGroup V] [InnerProductSpace Real V] [FiniteDimensional Real V]
-    [NormedAddCommGroup W] [InnerProductSpace Real W] [FiniteDimensional Real W]
-    (A : V →ₗ[Real] W) :
-    0 <= LinearMap.trace Real V ((LinearMap.adjoint A).comp A) := by
-  exact (LinearMap.isPositive_adjoint_comp_self A).trace_nonneg
 
 theorem trace_adjoint_comp_eq_zero_iff
     {V W : Type*}
@@ -263,7 +259,7 @@ theorem homFlatLinear_nonneg [AddCommGroup V] [Module Real V]
   have hA := metric_adjoint_eq_adjoint DV DW A
   change 0 <= LinearMap.trace Real V ((MetricFiberData.adjoint DV DW A).comp A)
   rw [hA]
-  exact trace_adjoint_comp_nonneg A
+  exact (LinearMap.isPositive_adjoint_comp_self A).trace_nonneg
 
 theorem homFlatLinear_self_eq_zero_iff [AddCommGroup V] [Module Real V]
     [FiniteDimensional Real V] [AddCommGroup W] [Module Real W]
@@ -286,7 +282,7 @@ theorem homFlatLinear_self_eq_zero_iff [AddCommGroup V] [Module Real V]
   rw [hA]
   exact trace_adjoint_comp_eq_zero_iff A
 
-private theorem hom_nonneg [AddCommGroup V] [Module Real V] [FiniteDimensional Real V]
+theorem hom_nonneg [AddCommGroup V] [Module Real V] [FiniteDimensional Real V]
     [AddCommGroup W] [Module Real W] [FiniteDimensional Real W]
     (DV : MetricFiberData V) (DW : MetricFiberData W) :
     Function.Injective (homFlatLinear DV DW) ∧
@@ -331,6 +327,7 @@ section Isometries
 variable [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
 
+omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
 @[simp] theorem pullback_inner (e : V ≃ₗ[ℝ] W) (D : MetricFiberData W) (v w : V) :
     (pullback e D).inner v w = D.inner (e v) (e w) := rfl
 
@@ -342,6 +339,7 @@ variable {V' W' : Type*}
   [AddCommGroup V'] [Module ℝ V'] [FiniteDimensional ℝ V']
   [AddCommGroup W'] [Module ℝ W'] [FiniteDimensional ℝ W']
 
+omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] [FiniteDimensional ℝ V'] [FiniteDimensional ℝ W'] in
 theorem adjoint_congr
     (DV : MetricFiberData V) (DW : MetricFiberData W)
     (DV' : MetricFiberData V') (DW' : MetricFiberData W')
@@ -389,6 +387,34 @@ theorem hom_inner_congr
       LinearEquiv.conj_apply]
   rw [heq, LinearMap.trace_conj']
 
+
+theorem hom_inner_congr_of_inner_eq {V W : Type*}
+    [AddCommGroup V] [Module Real V]
+    [FiniteDimensional Real V]
+    [AddCommGroup W] [Module Real W]
+    [FiniteDimensional Real W]
+    (DV DV' : MetricFiberData V) (DW DW' : MetricFiberData W)
+    (hV : ∀ v w : V, DV.inner v w = DV'.inner v w)
+    (hW : ∀ v w : W, DW.inner v w = DW'.inner v w) (A B : V →ₗ[Real] W) :
+    (hom DV DW).inner A B = (hom DV' DW').inner A B := by
+  simpa using hom_inner_congr DV' DW' DV DW
+    (LinearEquiv.refl Real V) (LinearEquiv.refl Real W)
+    (fun v w => by simpa using hV v w) (fun v w => by simpa using hW v w) A B
+
+theorem homCLM_inner_congr_of_inner_eq {V W : Type*}
+    [AddCommGroup V] [Module Real V] [TopologicalSpace V] [IsTopologicalAddGroup V]
+    [ContinuousSMul Real V] [T2Space V] [FiniteDimensional Real V]
+    [AddCommGroup W] [Module Real W] [TopologicalSpace W] [IsTopologicalAddGroup W]
+    [ContinuousSMul Real W] [FiniteDimensional Real W]
+    (DV DV' : MetricFiberData V) (DW DW' : MetricFiberData W)
+    (hV : ∀ v w : V, DV.inner v w = DV'.inner v w)
+    (hW : ∀ v w : W, DW.inner v w = DW'.inner v w) (A B : V →L[Real] W) :
+    (homCLM DV DW).inner A B =
+      (homCLM DV' DW').inner A B := by
+  rw [homCLM, homCLM, pullback_inner, pullback_inner]
+  exact hom_inner_congr_of_inner_eq DV DV' DW DW' hV hW _ _
+
+
 end Isometries
 
 section InnerProductSpace
@@ -419,8 +445,8 @@ theorem hom_inner_eq_sum_orthonormalBasis {ι : Type*} [Fintype ι]
 
 end InnerProductSpace
 
-end MetricFiberData
+
 
 end
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.Metric.MetricFiberData

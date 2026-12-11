@@ -1,7 +1,12 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.MoserIteration.Sequences
-import Mathlib.Topology.MetricSpace.Thickening
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
 
+public import DifferentialGeometry.External.DeGiorgi.MoserIteration.Sequences
+public import Mathlib.Topology.MetricSpace.Thickening
+
+@[expose] public section
 
 /-!
 # Moser Cutoff Preparation Basics
@@ -70,6 +75,7 @@ theorem moser_fderiv_norm_zero_outside_tsupport
       (Ω := tsupport f) (hf := hf) (hsub := subset_rfl) hx i
   rw [← moser_norm_fderivVec_eq_norm_fderiv (η := f) (x := x), hvec_zero, norm_zero]
 
+omit [NeZero d] in
 theorem moser_aestronglyMeasurable_matMulE
     {Ω : Set E}
     (A : EllipticCoeff d Ω)
@@ -268,7 +274,7 @@ theorem sobolev_prepare_on_ball
   have hgrad_restrict :
       eLpNorm (fun x => ‖hwv_univ.weakGrad x‖) 2 volume =
         eLpNorm (fun x => ‖hwv_real.weakGrad x‖) 2 μ := by
-    rw [hgrad_ext, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas]
+    rw [hgrad_ext, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas.nullMeasurableSet]
   have hv_support_fun : Function.support v ⊆ Ω := by
     intro x hx
     exact hv_support (subset_tsupport _ hx)
@@ -603,7 +609,7 @@ theorem moser_comp_abs_le_linear
   obtain ⟨M, hM⟩ := hΦ'_bdd
   have hM_nonneg : 0 ≤ M := le_trans (abs_nonneg _) (hM 0)
   have hΦ_lip : LipschitzWith (⟨M, hM_nonneg⟩ : NNReal) Φ :=
-    lipschitzWith_of_nnnorm_deriv_le (hΦ.differentiable (by simp)) (fun t => by
+    lipschitzWith_of_nnNorm_deriv_le (hΦ.differentiable (by simp)) (fun t => by
       change ‖deriv Φ t‖ ≤ M
       simpa only [Real.norm_eq_abs] using hM t)
   refine ⟨M, hM_nonneg, ?_⟩
@@ -629,7 +635,7 @@ noncomputable def MemW1pWitness.compSmoothBounded
   have hM : ∀ t, |deriv Φ t| ≤ M := Classical.choose_spec hΦ'_bdd
   have hM_nonneg : 0 ≤ M := le_trans (abs_nonneg _) (hM 0)
   have hΦ_lip : LipschitzWith (⟨M, hM_nonneg⟩ : NNReal) Φ :=
-    lipschitzWith_of_nnnorm_deriv_le (hΦ.differentiable (by simp)) (fun t => by
+    lipschitzWith_of_nnNorm_deriv_le (hΦ.differentiable (by simp)) (fun t => by
       change ‖deriv Φ t‖ ≤ M
       simpa only [Real.norm_eq_abs] using hM t)
   have hΦ_abs_le : ∀ t, |Φ t| ≤ M * |t| := by

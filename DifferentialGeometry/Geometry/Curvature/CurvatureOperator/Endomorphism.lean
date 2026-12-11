@@ -1,15 +1,17 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Kernel
-import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Kernel
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+
+@[expose] public section
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -19,12 +21,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
-noncomputable local instance twoFormFiniteDimensional (x : M) :
-    FiniteDimensional Real
-      (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
-
 def twoFormTensorLinearAt {x : M} :
     (TangentSpace I x [⋀^Fin 2]→L[Real] Real) →ₗ[Real]
       Tensor0SSpace 2 I x where
@@ -32,7 +28,7 @@ def twoFormTensorLinearAt {x : M} :
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] in
+omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
 @[simp] theorem twoFormTensorLinearAt_apply {x : M}
     (a : TangentSpace I x [⋀^Fin 2]→L[Real] Real) :
     twoFormTensorLinearAt (I := I) a = twoFormTensorAt (I := I) a :=
@@ -42,7 +38,7 @@ def twoFormFlatLinearAt (g : SmoothRiemannianMetric I M) (x : M) :
     (TangentSpace I x [⋀^Fin 2]→L[Real] Real) →ₗ[Real]
       Module.Dual Real (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
   (twoFormTensorLinearAt (I := I) (x := x)).dualMap.comp
-    ((flat0S (I := I) g x 2).toLinearMap.comp
+    ((DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.flat0S (I := I) g x 2).toLinearMap.comp
       (twoFormTensorLinearAt (I := I) (x := x)))
 
 omit [CompleteSpace E] [T2Space M] in
@@ -50,7 +46,7 @@ omit [CompleteSpace E] [T2Space M] in
     (g : SmoothRiemannianMetric I M) (x : M)
     (a b : TangentSpace I x [⋀^Fin 2]→L[Real] Real) :
     twoFormFlatLinearAt (I := I) g x a b =
-      inner0S (I := I) g x 2
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2
         (twoFormTensorAt (I := I) a) (twoFormTensorAt (I := I) b) :=
   rfl
 
@@ -59,7 +55,7 @@ theorem twoFormFlatLinearAt_injective
     (g : SmoothRiemannianMetric I M) (x : M) :
     Function.Injective (twoFormFlatLinearAt (I := I) g x) := by
   intro a b hab
-  have hzero : inner0S (I := I) g x 2
+  have hzero : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2
       (twoFormTensorAt (I := I) (a - b))
       (twoFormTensorAt (I := I) (a - b)) = 0 := by
     have hflat : twoFormFlatLinearAt (I := I) g x (a - b) = 0 := by
@@ -69,7 +65,7 @@ theorem twoFormFlatLinearAt_injective
           (TangentSpace I x [⋀^Fin 2]→L[Real] Real) => f (a - b)) hflat
     simpa only [twoFormFlatLinearAt_apply, LinearMap.zero_apply] using happly
   have htensor : twoFormTensorAt (I := I) (a - b) = 0 :=
-    ((tensor0SMetricData (I := I) g x 2).inner_self_eq_zero_iff _).mp hzero
+    ((DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2).inner_self_eq_zero_iff _).mp hzero
   have hform : a - b = 0 := by
     apply ContinuousAlternatingMap.ext
     intro v
@@ -78,13 +74,13 @@ theorem twoFormFlatLinearAt_injective
   exact sub_eq_zero.mp hform
 
 def twoFormMetricData (g : SmoothRiemannianMetric I M) (x : M) :
-    MetricFiberData (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-  MetricFiberData.ofFlat
+    DifferentialGeometry.Geometry.Metric.MetricFiberData (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
+  DifferentialGeometry.Geometry.Metric.MetricFiberData.ofFlat
     (twoFormFlatLinearAt (I := I) g x)
     (twoFormFlatLinearAt_injective (I := I) g x)
-    (fun a b => inner0S_symm (I := I) g x
+    (fun a b => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_symm (I := I) g x
       (twoFormTensorAt (I := I) a) (twoFormTensorAt (I := I) b))
-    (fun a => (tensor0SMetricData (I := I) g x 2).inner_nonneg
+    (fun a => (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2).inner_nonneg
       (twoFormTensorAt (I := I) a))
 
 omit [CompleteSpace E] [T2Space M] in
@@ -92,7 +88,7 @@ omit [CompleteSpace E] [T2Space M] in
     (g : SmoothRiemannianMetric I M) (x : M)
     (a b : TangentSpace I x [⋀^Fin 2]→L[Real] Real) :
     (twoFormMetricData (I := I) g x).inner a b =
-      inner0S (I := I) g x 2
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2
         (twoFormTensorAt (I := I) a) (twoFormTensorAt (I := I) b) :=
   rfl
 
@@ -124,7 +120,7 @@ private def curvaturePairSwap : Fin 4 ≃ Fin 4 where
   left_inv i := by fin_cases i <;> simp
   right_inv i := by fin_cases i <;> simp
 
-omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] in
+omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
 private theorem algebraicCurvatureTensor_domDomCongr_curvaturePairSwap
     {x : M}
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -176,12 +172,12 @@ omit [CompleteSpace E] [T2Space M] in
 private theorem inner0S_domDomCongr_curvaturePairSwap
     (g : SmoothRiemannianMetric I M) (x : M)
     (A B : Tensor0SSpace 4 I x) :
-    inner0S (I := I) g x 4 (A.domDomCongr curvaturePairSwap)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 4 (A.domDomCongr curvaturePairSwap)
         (B.domDomCongr curvaturePairSwap) =
-      inner0S (I := I) g x 4 A B := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 4 A B := by
   let addV : AddCommGroup (TangentSpace I x) := inferInstance
   let modV : Module Real (TangentSpace I x) := inferInstance
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ addV modV D.toCore
@@ -196,9 +192,9 @@ private theorem inner0S_domDomCongr_curvaturePairSwap
     change D.inner (basis i) (basis j) = if i = j then (1 : Real) else 0
     rw [← D.toCore_inner]
     exact basis.inner_eq_ite i j
-  have hinv := metricInverseInBasis_identity_of_orthonormal
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal
     (I := I) g basis.toBasis horth
-  exact DifferentialGeometry.Tensor0SBundle.inner0S_domDomCongr
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_domDomCongr
     (I := I) g x basis.toBasis hinv curvaturePairSwap A B
 
 omit [CompleteSpace E] [T2Space M] in
@@ -276,7 +272,7 @@ theorem curvatureOperatorEndomorphismAt_ker
     have ha0 : curvatureOperatorEndomorphismAt (I := I) g x A a = 0 :=
       LinearMap.mem_ker.mp ha
     rw [ha0]
-    simp [MetricFiberData.inner]
+    simp [DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
   · intro ha
     apply LinearMap.mem_ker.mpr
     apply (twoFormMetricData (I := I) g x).flat.injective
@@ -285,7 +281,7 @@ theorem curvatureOperatorEndomorphismAt_ker
         (curvatureOperatorEndomorphismAt (I := I) g x A a) b =
       (twoFormMetricData (I := I) g x).inner 0 b
     rw [twoFormMetricData_inner_curvatureOperatorEndomorphismAt, ha b]
-    simp [MetricFiberData.inner]
+    simp [DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
 
 def curvatureOperatorImageAt
     (g : SmoothRiemannianMetric I M) (x : M)

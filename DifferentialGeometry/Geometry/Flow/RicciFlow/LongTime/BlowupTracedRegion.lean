@@ -1,0 +1,302 @@
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryDistanceBound
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
+public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistanceEstimate
+
+public section
+section x_descaf_design_110_02
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Manifold MeasureTheory DifferentialGeometry
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+  (metricRicciAt_le_of_sectionalBoundedBelowAt)
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+theorem trace_buffer
+    (hboot : ∀ (H : EventData.ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+      {p q : (H.stageAt t).Carrier}
+      (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
+      (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
+      {C ρ R0 : ℝ}, 0 < C → 0 < ρ →
+      riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q < ENNReal.ofReal ρ →
+      (riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q).toReal +
+        16 * Real.sqrt (C / 3) * Real.sqrt ((t : ℝ) - a) < ρ / 2 →
+      (riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q).toReal +
+        16 * Real.sqrt (C / 3) * Real.sqrt ((t : ℝ) - a) +
+          Real.sqrt (3 * ((t : ℝ) - a) / C) < R0 →
+      (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
+        ∀ z ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
+          (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) ρ,
+          Nonempty (BackwardPointTrace H (H.activeStage a) (H.activeStage v)
+            (H.activeStage_mono hav) z)) →
+      (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t), (a : ℝ) < v →
+        ∀ z : (H.stageAt v).Carrier,
+          riemannianEDistOf (H.stageMetric (H.activeStage v) v)
+            (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) z <
+            ENNReal.ofReal R0 →
+          ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
+            ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
+              C / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w) →
+      ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
+        traceEDist H (hat := hat) X A v hav hvt ≤
+          ENNReal.ofReal ((riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q).toReal +
+            16 * Real.sqrt (C / 3) * (Real.sqrt ((t : ℝ) - a) - Real.sqrt ((v : ℝ) - a))))
+    (H : EventData.ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    {p x q : (H.stageAt t).Carrier}
+    (X : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
+    (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
+    {r0 Λ C d δ ρ R0 : ℝ} (hΛ : 0 ≤ Λ) (hC : 0 < C) (hρ : 0 < ρ) (hd : 0 ≤ d)
+    (hΛC : (Λ / 2 + (r0 ^ 2)⁻¹) * ((t : ℝ) - a) ≤ C) (hR0ρ : R0 ≤ ρ)
+    (hpx : riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x ≤ ENNReal.ofReal d)
+    (hxq : riemannianEDistOf (H.stageMetric (H.activeStage t) t) x q < ENNReal.ofReal δ)
+    (hmargρ : d + δ + 16 * Real.sqrt (C / 3) *
+      Real.sqrt ((t : ℝ) - a) < ρ / 2)
+    (hmargR0 : d + δ + 16 * Real.sqrt (C / 3) *
+      Real.sqrt ((t : ℝ) - a) +
+        Real.sqrt (3 * ((t : ℝ) - a) / C) < R0)
+    (hSF : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
+      ∀ z ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
+        (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) ρ,
+        Nonempty (BackwardPointTrace H (H.activeStage a) (H.activeStage v)
+          (H.activeStage_mono hav) z))
+    (hsec : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
+      ∀ z ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
+        (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) ρ,
+        SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) z (-(r0 ^ 2)⁻¹))
+    (hscal : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t), (a : ℝ) < v →
+      ∀ z : (H.stageAt v).Carrier,
+        riemannianEDistOf (H.stageMetric (H.activeStage v) v)
+          (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) z <
+          ENNReal.ofReal R0 →
+        metricScalarAt (H.stageMetric (H.activeStage v) v) z ≤ Λ) :
+    ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
+      riemannianEDistOf (H.stageMetric (H.activeStage v) v)
+          (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
+          (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) ≤
+        ENNReal.ofReal (d + δ + 16 * Real.sqrt (C / 3) *
+          Real.sqrt ((t : ℝ) - a)) := by
+  intro v hav hvt
+  have hta : (a : ℝ) ≤ t := hat
+  have hδ : 0 < δ := by
+    have h0 := lt_of_le_of_lt zero_le hxq
+    exact ENNReal.ofReal_pos.mp h0
+  have hs0 : 0 ≤ 16 * Real.sqrt (C / 3) * Real.sqrt ((t : ℝ) - a) := by positivity
+  have hpq : riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q ≤
+      ENNReal.ofReal (d + δ) := by
+    calc riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q
+        ≤ riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x +
+            riemannianEDistOf (H.stageMetric (H.activeStage t) t) x q :=
+          riemannianEDistOf_triangle _ p x q
+      _ ≤ ENNReal.ofReal d + ENNReal.ofReal δ := add_le_add hpx hxq.le
+      _ = ENNReal.ofReal (d + δ) := (ENNReal.ofReal_add hd hδ.le).symm
+  have hpqR : (riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q).toReal ≤ d + δ :=
+    ENNReal.toReal_le_of_le_ofReal (by linarith) hpq
+  have hpqρ : riemannianEDistOf (H.stageMetric (H.activeStage t) t) p q <
+      ENNReal.ofReal ρ :=
+    lt_of_le_of_lt hpq ((ENNReal.ofReal_lt_ofReal_iff hρ).mpr (by linarith))
+  have hRic : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t), (a : ℝ) < v →
+      ∀ z : (H.stageAt v).Carrier,
+        riemannianEDistOf (H.stageMetric (H.activeStage v) v)
+          (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) z <
+          ENNReal.ofReal R0 →
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
+          ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
+            C / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w := by
+    intro v hav hvt hav' z hz w
+    have hs : 0 < (v : ℝ) - a := by linarith
+    have hvt' : (v : ℝ) ≤ t := hvt
+    have hzρ : z ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
+        (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) ρ :=
+      lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal hR0ρ)
+    have hRic := metricRicciAt_le_of_sectionalBoundedBelowAt finrank_euclideanSpace_fin
+      (hsec v hav hvt z hzρ) w
+    rw [metricRicciAt_apply_eq_ricciTensor] at hRic
+    have hgw : 0 ≤ (H.stageMetric (H.activeStage v) v).inner z w w :=
+      metric_inner_self_nonneg _ z w
+    have hR := hscal v hav hvt hav' z hz
+    have hk : 0 ≤ Λ / 2 + (r0 ^ 2)⁻¹ := by positivity
+    have hcoef : metricScalarAt (H.stageMetric (H.activeStage v) v) z / 2 + (r0 ^ 2)⁻¹ ≤
+        C / ((v : ℝ) - a) := by
+      rw [le_div_iff₀ hs]
+      have h1 : (Λ / 2 + (r0 ^ 2)⁻¹) * ((v : ℝ) - a) ≤ (Λ / 2 + (r0 ^ 2)⁻¹) * ((t : ℝ) - a) :=
+        mul_le_mul_of_nonneg_left (by linarith) hk
+      have h2 : (metricScalarAt (H.stageMetric (H.activeStage v) v) z / 2 + (r0 ^ 2)⁻¹) *
+          ((v : ℝ) - a) ≤ (Λ / 2 + (r0 ^ 2)⁻¹) * ((v : ℝ) - a) :=
+        mul_le_mul_of_nonneg_right (by linarith) hs.le
+      linarith
+    exact hRic.trans (mul_le_mul_of_nonneg_right hcoef hgw)
+  have hb := hboot H hat X A (C := C) (ρ := ρ) (R0 := R0) hC hρ hpqρ (by linarith)
+    (by linarith) hSF hRic v hav hvt
+  rw [traceEDist_at_stage H X A v hav hvt (H.activeStage v) rfl
+    (H.activeStage_mono hav) (H.activeStage_mono hvt)] at hb
+  refine hb.trans (ENNReal.ofReal_le_ofReal ?_)
+  have h1 : 0 ≤ Real.sqrt ((v : ℝ) - a) := Real.sqrt_nonneg _
+  have h2 : 0 ≤ Real.sqrt (C / 3) := Real.sqrt_nonneg _
+  nlinarith
+
+end DifferentialGeometry.RicciFlow.LongTime
+end
+end x_descaf_design_110_02
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Manifold MeasureTheory DifferentialGeometry
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+theorem boot_error {Q T : ℝ} (hQ : 0 < Q) (hT : 0 < T) :
+    16 * Real.sqrt (3 * T / 3) * Real.sqrt (T / Q) + Real.sqrt (3 * (T / Q) / (3 * T)) =
+      (16 * T + 1) / Real.sqrt Q := by
+  rw [show 3 * T / 3 = T by ring, show 3 * (T / Q) / (3 * T) = 1 / Q by field_simp,
+    Real.sqrt_div hT.le, Real.sqrt_div zero_le_one, Real.sqrt_one]
+  have hT' : Real.sqrt T * Real.sqrt T = T := Real.mul_self_sqrt hT.le
+  have h : 16 * Real.sqrt T * (Real.sqrt T / Real.sqrt Q) + 1 / Real.sqrt Q =
+      (16 * (Real.sqrt T * Real.sqrt T) + 1) / Real.sqrt Q := by ring
+  rw [h, hT']
+
+theorem blowup_traced (H : EventData.ObservedHistory.{u}) {top a : Icc (0 : ℝ) H.horizon}
+    (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
+    (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
+    {r0 K : ℝ} (hr0 : 0 < r0)
+    (hSF : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
+      ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
+          (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
+        ∃ A : BackwardPointTrace H (H.activeStage a) (H.activeStage v)
+            (H.activeStage_mono hav) q, A.isRmBoundedBy (hat := hav) K)
+    (hsec : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
+      ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
+          (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
+        SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹))
+    {as ts : Icc (0 : ℝ) H.horizon} (has : a ≤ as) (hast : as ≤ ts) (hts : ts ≤ top)
+    {Q T Aa ds R0 : ℝ} (hQ : 0 < Q) (hκQ : (r0 ^ 2)⁻¹ ≤ Q) (hT : 0 < T) (hAa : 0 < Aa)
+    (hds : 0 ≤ ds) (hwin : (ts : ℝ) - as = T / Q)
+    {y : (H.stageAt ts).Carrier}
+    (hy : riemannianEDistOf (H.stageMetric (H.activeStage ts) ts)
+      (X.point (H.activeStage ts) (H.activeStage_mono (has.trans hast))
+        (H.activeStage_mono hts)) y ≤ ENNReal.ofReal ds)
+    (hmarg : ds + (Aa + 16 * T + 1) / Real.sqrt Q < R0) (hR0 : R0 ≤ r0 / 2)
+    (hscal : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : as ≤ v) (hvt : v ≤ ts),
+      ∀ z : (H.stageAt v).Carrier,
+        riemannianEDistOf (H.stageMetric (H.activeStage v) v)
+          (X.point (H.activeStage v) (H.activeStage_mono (has.trans hav))
+            (H.activeStage_mono (hvt.trans hts))) z < ENNReal.ofReal R0 →
+        metricScalarAt (H.stageMetric (H.activeStage v) v) z ≤ 4 * Q) :
+    H.isTracedRegion ts y (Aa / Real.sqrt Q) (T / Q) (8 * Real.sqrt 3 * Q) ∧
+    ∀ (a'' : Icc (0 : ℝ) H.horizon) (ha'' : a'' ≤ ts), (a'' : ℝ) = ts - T / Q →
+      ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage ts) ts) y (Aa / Real.sqrt Q),
+      ∀ Y : BackwardPointTrace H (H.activeStage a'') (H.activeStage ts)
+          (H.activeStage_mono ha'') q,
+      ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a'' ≤ v) (hvt : v ≤ ts),
+        SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v)
+          (Y.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
+          (-(r0 ^ 2)⁻¹) := by
+  classical
+  have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
+  have hT3 : 0 < 3 * T := by positivity
+  have hδ : 0 < Aa / Real.sqrt Q := div_pos hAa hsQ
+  have herr := boot_error hQ hT
+  rw [← hwin] at herr
+  have hsq0 : 0 ≤ Real.sqrt (3 * ((ts : ℝ) - as) / (3 * T)) := Real.sqrt_nonneg _
+  have hsplit : (Aa + 16 * T + 1) / Real.sqrt Q = Aa / Real.sqrt Q + (16 * T + 1) / Real.sqrt Q := by
+    ring
+  have hlt : ds + Aa / Real.sqrt Q + 16 * Real.sqrt (3 * T / 3) * Real.sqrt ((ts : ℝ) - as) < R0 := by
+    linarith
+  have hR0r : R0 < r0 := by linarith
+  have hprod : 0 ≤ 16 * Real.sqrt (3 * T / 3) * Real.sqrt ((ts : ℝ) - as) := by positivity
+  have hR0pos : 0 < R0 := by linarith
+  let Xb := (traceRestrict X (H.activeStage_mono has)
+      (H.activeStage_mono (hast.trans hts))).restrictLast (H.activeStage_mono hast)
+      (H.activeStage_mono hts)
+  have hΛC : (4 * Q / 2 + (r0 ^ 2)⁻¹) * ((ts : ℝ) - as) ≤ 3 * T := by
+    rw [hwin]
+    have h1 : (4 * Q / 2 + (r0 ^ 2)⁻¹) * (T / Q) ≤ (4 * Q / 2 + Q) * (T / Q) :=
+      mul_le_mul_of_nonneg_right (by linarith) (div_nonneg hT.le hQ.le)
+    have h2 : (4 * Q / 2 + Q) * (T / Q) = 3 * T := by field_simp; ring
+    linarith
+  have hbuf : ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage ts) ts) y (Aa / Real.sqrt Q),
+      ∀ Y : BackwardPointTrace H (H.activeStage as) (H.activeStage ts)
+          (H.activeStage_mono hast) q,
+      ∀ (v : Icc (0 : ℝ) H.horizon) (hav : as ≤ v) (hvt : v ≤ ts),
+        riemannianEDistOf (H.stageMetric (H.activeStage v) v)
+          (X.point (H.activeStage v) (H.activeStage_mono (has.trans hav))
+            (H.activeStage_mono (hvt.trans hts)))
+          (Y.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) <
+          ENNReal.ofReal R0 := by
+    intro q hq Y v hav hvt
+    have h := trace_buffer.{u} dist_trace_boot.{u} H hast Xb Y
+      (r0 := r0) (Λ := 4 * Q) (C := 3 * T) (d := ds) (δ := Aa / Real.sqrt Q) (ρ := r0)
+      (R0 := R0) (by positivity) hT3 hr0 hds hΛC hR0r.le hy hq (by linarith) (by linarith)
+      (fun v' hav' hvt' z hz => by
+        obtain ⟨A, -⟩ := hSF v' (has.trans hav') (hvt'.trans hts) z hz
+        exact ⟨traceRestrict A (H.activeStage_mono has) (H.activeStage_mono hav')⟩)
+      (fun v' hav' hvt' z hz => hsec v' (has.trans hav') (hvt'.trans hts) z hz)
+      (fun v' hav' hvt' _ z hz => hscal v' hav' hvt' z hz) v hav hvt
+    exact lt_of_le_of_lt h ((ENNReal.ofReal_lt_ofReal_iff hR0pos).mpr hlt)
+  refine ⟨⟨hδ, div_pos hT hQ, as, hast, by linarith, fun q hq => ?_⟩, ?_⟩
+  · have hqr0 : q ∈ riemannianBallOf (H.stageMetric (H.activeStage ts) ts)
+        (X.point (H.activeStage ts) (H.activeStage_mono (has.trans hast))
+          (H.activeStage_mono hts)) r0 := by
+      have htri := riemannianEDistOf_triangle (H.stageMetric (H.activeStage ts) ts)
+        (X.point (H.activeStage ts) (H.activeStage_mono (has.trans hast))
+          (H.activeStage_mono hts)) y q
+      have hq' : riemannianEDistOf (H.stageMetric (H.activeStage ts) ts) y q <
+          ENNReal.ofReal (Aa / Real.sqrt Q) := hq
+      have hsum : riemannianEDistOf (H.stageMetric (H.activeStage ts) ts)
+          (X.point (H.activeStage ts) (H.activeStage_mono (has.trans hast))
+            (H.activeStage_mono hts)) y + riemannianEDistOf (H.stageMetric (H.activeStage ts) ts) y q
+          < ENNReal.ofReal ds + ENNReal.ofReal (Aa / Real.sqrt Q) :=
+        ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hy) hy hq'
+      rw [← ENNReal.ofReal_add hds hδ.le] at hsum
+      change riemannianEDistOf (H.stageMetric (H.activeStage ts) ts) _ q < ENNReal.ofReal r0
+      refine lt_of_le_of_lt htri (hsum.trans_le (ENNReal.ofReal_le_ofReal ?_))
+      linarith [Real.sqrt_nonneg (3 * T / 3), Real.sqrt_nonneg ((ts : ℝ) - as),
+        mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 16) (Real.sqrt_nonneg (3 * T / 3)))
+          (Real.sqrt_nonneg ((ts : ℝ) - as))]
+    obtain ⟨A, -⟩ := hSF ts (has.trans hast) hts q hqr0
+    refine ⟨traceRestrict A (H.activeStage_mono has) (H.activeStage_mono hast), ?_⟩
+    apply BackwardPointTrace.isRmBoundedBy_of_active_time
+    intro s has' hst'
+    have hd := hbuf q hq (traceRestrict A (H.activeStage_mono has)
+      (H.activeStage_mono hast)) s has' hst'
+    have hR := hscal s has' hst' _ hd
+    have hs := hsec s (has.trans has') (hst'.trans hts) _
+      (lt_of_lt_of_le hd (ENNReal.ofReal_le_ofReal hR0r.le))
+    refine (DimensionThree.normSq0S_metricRm04At_le_of_sectional_lower_scalar_upper _ _ (by positivity) (by positivity) hs hR).trans ?_
+    have h3 : 0 ≤ 2 * Real.sqrt 3 := by positivity
+    have hle : 2 * Real.sqrt 3 * (4 * Q / 2 + 2 * (r0 ^ 2)⁻¹) ≤ 8 * Real.sqrt 3 * Q := by
+      have := mul_le_mul_of_nonneg_left
+        (show 4 * Q / 2 + 2 * (r0 ^ 2)⁻¹ ≤ 4 * Q by linarith) h3
+      linarith
+    exact pow_le_pow_left₀ (mul_nonneg h3 (by positivity)) hle 2
+  · intro a'' ha'' heq q hq Y v hav hvt
+    have hEq : a'' = as := Subtype.ext (by rw [heq]; linarith)
+    subst hEq
+    have hd := hbuf q hq Y v hav hvt
+    exact hsec v (has.trans hav) (hvt.trans hts) _
+      (lt_of_lt_of_le hd (ENNReal.ofReal_le_ofReal hR0r.le))
+
+end DifferentialGeometry.RicciFlow.LongTime

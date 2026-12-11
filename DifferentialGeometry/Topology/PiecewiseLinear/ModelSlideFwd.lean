@@ -3,18 +3,23 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlideLong
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlideLong
+
+@[expose] public section
 
 open Set
+open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 noncomputable def slideMapFwd (d R : ℝ) (p : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
   (p.1 + slideAmountLong d R p, p.2.1, p.2.2)
 
-def slideEndpointHalfSpace : Set (ℝ × ℝ × ℝ) := {p | 0 ≤ p.1}
+def slideNonnegativeHalfSpace : Set (ℝ × ℝ × ℝ) := {p | 0 ≤ p.1}
 
-def slideEndpointPlane : Set (ℝ × ℝ × ℝ) := {p | p.1 = 0}
+def slideZeroPlane : Set (ℝ × ℝ × ℝ) := {p | p.1 = 0}
 
 theorem slideMapFwd_fst (d R : ℝ) (p : ℝ × ℝ × ℝ) :
     (slideMapFwd d R p).1 = p.1 + slideAmountLong d R p := rfl
@@ -62,22 +67,6 @@ theorem slideAmountLong_le_add' {d R : ℝ} {p q : ℝ × ℝ × ℝ} (hyz : p.2
   refine max_le (by linarith [slideAmountLong_nonneg d R q]) ?_
   linarith
 
-theorem injective_slideMapFwd {d R : ℝ} : Function.Injective (slideMapFwd d R) := by
-  intro p q hpq
-  have h2 : p.2 = q.2 := by
-    have h := congrArg Prod.snd hpq
-    exact h
-  have h1 : p.1 + slideAmountLong d R p = q.1 + slideAmountLong d R q := by
-    have h := congrArg Prod.fst hpq
-    exact h
-  have hx : p.1 = q.1 := by
-    rcases le_total p.1 q.1 with h | h
-    · have hle := slideAmountLong_le_add' (d := d) (R := R) h2 h
-      linarith
-    · have hle := slideAmountLong_le_add' (d := d) (R := R) h2.symm h
-      linarith
-  exact Prod.ext hx h2
-
 theorem isPiecewiseAffineOn_slideAmountLong {d R : ℝ} :
     IsPiecewiseAffineOn (slideAmountLong d R) univ := by
   have hid : IsPiecewiseAffineOn (id : ℝ × ℝ × ℝ → ℝ × ℝ × ℝ) univ :=
@@ -122,30 +111,56 @@ theorem continuous_slideMapFwd {d R : ℝ} : Continuous (slideMapFwd d R) := by
   rw [← continuousOn_univ]
   exact isPiecewiseAffineOn_slideMapFwd.continuousOn
 
-theorem surjective_slideMapFwd {d R : ℝ} (hR : 0 ≤ R) :
-    Function.Surjective (slideMapFwd d R) := by
-  intro w
-  have hcont : Continuous fun x : ℝ => (slideMapFwd d R (x, w.2.1, w.2.2)).1 :=
-    continuous_fst.comp (continuous_slideMapFwd.comp (by fun_prop))
-  rcases le_or_gt |w.1| R with hle | hgt
-  · have h3 : (slideMapFwd d R ((R : ℝ), w.2.1, w.2.2)).1 = R := by
-      rw [slideMapFwd_eq_self_of_taper (p := ((R : ℝ), w.2.1, w.2.2))
-        (by simp [abs_of_nonneg hR])]
-    have hm3 : (slideMapFwd d R ((-R : ℝ), w.2.1, w.2.2)).1 = -R := by
-      rw [slideMapFwd_eq_self_of_taper (p := ((-R : ℝ), w.2.1, w.2.2))
-        (by simp [abs_of_nonneg hR])]
-    have hmem : w.1 ∈ Icc ((slideMapFwd d R ((-R : ℝ), w.2.1, w.2.2)).1)
-        ((slideMapFwd d R ((R : ℝ), w.2.1, w.2.2)).1) := by
-      rw [h3, hm3]
-      exact abs_le.mp hle
-    obtain ⟨x, -, hgx⟩ :=
-      intermediate_value_Icc (by linarith : (-R : ℝ) ≤ R) hcont.continuousOn hmem
-    exact ⟨(x, w.2.1, w.2.2), Prod.ext hgx rfl⟩
-  · refine ⟨(w.1, w.2.1, w.2.2), ?_⟩
-    rw [slideMapFwd_eq_self_of_taper (p := (w.1, w.2.1, w.2.2)) (by simpa using hgt.le)]
+theorem injective_slideMapFwd {d R : ℝ} : Function.Injective (slideMapFwd d R) := by
+  have ha : Continuous (slideAmountLong d R) := by
+    have hcont : Continuous fun p : ℝ × ℝ × ℝ => (slideMapFwd d R p).1 - p.1 :=
+      (continuous_fst.comp continuous_slideMapFwd).sub continuous_fst
+    refine hcont.congr fun p => ?_
+    simp only [slideMapFwd]
+    ring
+  have hzero : ∀ x y, |R| ≤ |x| →
+      (fun p : ℝ × ℝ × ℝ => -slideAmountLong d R p) (x, y) = 0 := by
+    intro x y hx
+    have h := slideAmountLong_eq_zero_of_taper (d := d) (R := R) (p := (x, y))
+      (le_trans (le_abs_self R) hx)
+    simp [h]
+  have hslope : ∀ p q y, p ≤ q →
+      (fun p : ℝ × ℝ × ℝ => -slideAmountLong d R p) (q, y) ≤
+        (fun p : ℝ × ℝ × ℝ => -slideAmountLong d R p) (p, y) + (q - p) / 2 := by
+    intro p q y hpq
+    have hs := slideAmountLong_le_add' (d := d) (R := R) (p := (p, y)) (q := (q, y)) rfl hpq
+    linarith
+  have h := (bijective_shear_of_compactSupport_lipschitz (X := ℝ × ℝ)
+    (fun p : ℝ × ℝ × ℝ => -slideAmountLong d R p) |R| (abs_nonneg R) ha.neg hzero hslope).1
+  change Function.Injective (fun p : ℝ × ℝ × ℝ => (p.1 + slideAmountLong d R p, p.2))
+  simpa only [sub_neg_eq_add] using h
 
-theorem bijective_slideMapFwd {d R : ℝ} (hR : 0 ≤ R) : Function.Bijective (slideMapFwd d R) :=
-  ⟨injective_slideMapFwd, surjective_slideMapFwd hR⟩
+theorem bijective_slideMapFwd {d R : ℝ} (hR : 0 ≤ R) : Function.Bijective (slideMapFwd d R) := by
+  have ha : Continuous (slideAmountLong d R) := by
+    have hcont : Continuous fun p : ℝ × ℝ × ℝ => (slideMapFwd d R p).1 - p.1 :=
+      (continuous_fst.comp continuous_slideMapFwd).sub continuous_fst
+    refine hcont.congr fun p => ?_
+    simp only [slideMapFwd]
+    ring
+  have hzero : ∀ x y, R ≤ |x| →
+      (fun p : ℝ × ℝ × ℝ => -slideAmountLong d R p) (x, y) = 0 := by
+    intro x y hx
+    have h := slideAmountLong_eq_zero_of_taper (d := d) (R := R) (p := (x, y)) hx
+    simp [h]
+  have hslope : ∀ p q y, p ≤ q →
+      (fun p : ℝ × ℝ × ℝ => -slideAmountLong d R p) (q, y) ≤
+        (fun p : ℝ × ℝ × ℝ => -slideAmountLong d R p) (p, y) + (q - p) / 2 := by
+    intro p q y hpq
+    have hs := slideAmountLong_le_add' (d := d) (R := R) (p := (p, y)) (q := (q, y)) rfl hpq
+    linarith
+  have h := bijective_shear_of_compactSupport_lipschitz (X := ℝ × ℝ)
+    (fun p : ℝ × ℝ × ℝ => -slideAmountLong d R p) R hR ha.neg hzero hslope
+  change Function.Bijective (fun p : ℝ × ℝ × ℝ => (p.1 + slideAmountLong d R p, p.2))
+  simpa only [sub_neg_eq_add] using h
+
+theorem surjective_slideMapFwd {d R : ℝ} (hR : 0 ≤ R) :
+    Function.Surjective (slideMapFwd d R) :=
+  (bijective_slideMapFwd hR).2
 
 theorem mapsTo_slideMapFwd_prod {d R : ℝ} (T : Set (ℝ × ℝ)) :
     MapsTo (slideMapFwd d R) {p : ℝ × ℝ × ℝ | p.2 ∈ T} {p : ℝ × ℝ × ℝ | p.2 ∈ T} :=
@@ -196,8 +211,8 @@ theorem mapsTo_slideMapFwd_of_subset {d R : ℝ} (hd : 0 ≤ d) {T : Set (ℝ ×
   · rw [eqOn_slideMapFwd_id_compl hd hC]
     exact hp
 
-theorem mapsTo_slideMapFwd_slideEndpointHalfSpace {d R : ℝ} :
-    MapsTo (slideMapFwd d R) slideEndpointHalfSpace slideEndpointHalfSpace := by
+theorem mapsTo_slideMapFwd_slideNonnegativeHalfSpace {d R : ℝ} :
+    MapsTo (slideMapFwd d R) slideNonnegativeHalfSpace slideNonnegativeHalfSpace := by
   intro p hp
   have hx : (0 : ℝ) ≤ p.1 := hp
   have hnn := slideAmountLong_nonneg d R p
@@ -205,10 +220,10 @@ theorem mapsTo_slideMapFwd_slideEndpointHalfSpace {d R : ℝ} :
   rw [slideMapFwd_fst]
   linarith
 
-theorem slideMapFwd_mem_slideEndpointPlane_iff {d R : ℝ} {p : ℝ × ℝ × ℝ}
-    (hp : p ∈ slideEndpointHalfSpace) :
-    slideMapFwd d R p ∈ slideEndpointPlane ↔
-      p ∈ slideEndpointPlane ∧ slideMapFwd d R p = p := by
+theorem slideMapFwd_mem_slideZeroPlane_iff {d R : ℝ} {p : ℝ × ℝ × ℝ}
+    (hp : p ∈ slideNonnegativeHalfSpace) :
+    slideMapFwd d R p ∈ slideZeroPlane ↔
+      p ∈ slideZeroPlane ∧ slideMapFwd d R p = p := by
   have hx : (0 : ℝ) ≤ p.1 := hp
   have hnn := slideAmountLong_nonneg d R p
   constructor
@@ -247,14 +262,14 @@ theorem slideMapFwd_eq_self_iff_of_fst_eq_zero {d R : ℝ} {p : ℝ × ℝ × �
     (hR : 0 < R) (hp : p.1 = 0) : slideMapFwd d R p = p ↔ 1 ≤ |p.2.1| + |p.2.2| :=
   slideMapFwd_eq_self_iff.trans (slideAmountLong_eq_zero_iff_of_fst_eq_zero hd hR hp)
 
-theorem not_mapsTo_slideMapFwd_slideEndpointPlane {d R : ℝ} (hd : 0 < d) (hR : 0 < R) :
-    ¬MapsTo (slideMapFwd d R) slideEndpointPlane slideEndpointPlane := by
+theorem not_mapsTo_slideMapFwd_slideZeroPlane {d R : ℝ} (hd : 0 < d) (hR : 0 < R) :
+    ¬MapsTo (slideMapFwd d R) slideZeroPlane slideZeroPlane := by
   intro hmaps
-  have hplane : ((0 : ℝ), (0 : ℝ), (0 : ℝ)) ∈ slideEndpointPlane := rfl
-  have hhalf : ((0 : ℝ), (0 : ℝ), (0 : ℝ)) ∈ slideEndpointHalfSpace := by
+  have hplane : ((0 : ℝ), (0 : ℝ), (0 : ℝ)) ∈ slideZeroPlane := rfl
+  have hhalf : ((0 : ℝ), (0 : ℝ), (0 : ℝ)) ∈ slideNonnegativeHalfSpace := by
     change (0 : ℝ) ≤ (0 : ℝ)
     exact le_rfl
-  have hfix := (slideMapFwd_mem_slideEndpointPlane_iff (d := d) (R := R) hhalf).mp (hmaps hplane)
+  have hfix := (slideMapFwd_mem_slideZeroPlane_iff (d := d) (R := R) hhalf).mp (hmaps hplane)
   have hw := (slideMapFwd_eq_self_iff_of_fst_eq_zero hd hR
     (p := ((0 : ℝ), (0 : ℝ), (0 : ℝ))) rfl).mp hfix.2
   norm_num at hw
@@ -284,11 +299,11 @@ theorem le_slideMapFwd_fst_of_mem_axis {d R : ℝ} {p : ℝ × ℝ × ℝ} (hd :
       have hRle := min_le_right d (R / 2)
       linarith
 
-theorem not_surjOn_slideMapFwd_slideEndpointHalfSpace {d R : ℝ} (hd : 0 < d) (hR : 0 < R) :
-    ¬SurjOn (slideMapFwd d R) slideEndpointHalfSpace slideEndpointHalfSpace := by
+theorem not_surjOn_slideMapFwd_slideNonnegativeHalfSpace {d R : ℝ} (hd : 0 < d) (hR : 0 < R) :
+    ¬SurjOn (slideMapFwd d R) slideNonnegativeHalfSpace slideNonnegativeHalfSpace := by
   intro hsurj
   have htpos : 0 < min d (R / 2) := lt_min hd (by linarith)
-  have hw : (min d (R / 2) / 2, (0 : ℝ), (0 : ℝ)) ∈ slideEndpointHalfSpace := by
+  have hw : (min d (R / 2) / 2, (0 : ℝ), (0 : ℝ)) ∈ slideNonnegativeHalfSpace := by
     change (0 : ℝ) ≤ min d (R / 2) / 2
     linarith
   obtain ⟨p, hp, hpe⟩ := hsurj hw

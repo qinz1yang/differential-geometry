@@ -1,12 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
-import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
+public import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
+public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
-
 
 noncomputable section
 
@@ -16,19 +18,18 @@ open scoped ContDiff Manifold RealInnerProductSpace Topology
 namespace DifferentialGeometry
 namespace Geometry
 
-open Riemannian.Topology
+open DifferentialGeometry.Topology.Covering
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
 
-noncomputable def roundQuotientUC
+noncomputable def roundSphereQuotientOfUniversalCover
     {Q : Type*} [TopologicalSpace Q]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) Q]
     [IsManifold (𝓡 n) ∞ Q] [T2Space Q] [SigmaCompactSpace Q]
-    [BoundarylessManifold (𝓡 n) Q]
     [ConnectedSpace Q] [LocallyPathConnectedSpace Q]
-    [Riemannian.Topology.SemilocallySimplyConnectedSpace Q] [Inhabited Q]
+    [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace Q] [Inhabited Q]
     (g : SmoothRiemannianMetric (𝓡 n) Q)
     (d : sphere (0 : E) 1 ≃ₘ⟮𝓡 n, 𝓡 n⟯ UniversalCover Q)
     (hd : ∀ x (v w : TangentSpace (𝓡 n) x),
@@ -123,7 +124,7 @@ noncomputable def roundQuotientUC
     Classical.choose
       (orth_rep_of_iso (E := E) (n := n) φ
         (Nat.pos_of_ne_zero (NeZero.ne n)) hone hmul hiso)
-  have hρ : ∀ a, sphereDiffeo (n := n) (ρ a) = φ a :=
+  have hρ : ∀ a, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (ρ a) = φ a :=
     Classical.choose_spec
       (orth_rep_of_iso (E := E) (n := n) φ
         (Nat.pos_of_ne_zero (NeZero.ne n)) hone hmul hiso)
@@ -165,7 +166,7 @@ noncomputable def roundQuotientUC
     change a • d x = d x at h
     exact h
   · intro a x
-    change UniversalCover.proj (d (sphereDiffeo (ρ a) x)) =
+    change UniversalCover.proj (d (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (ρ a) x)) =
       UniversalCover.proj (d x)
     rw [hρ a]
     have hφbase : d (φ a x) = a • d x := by

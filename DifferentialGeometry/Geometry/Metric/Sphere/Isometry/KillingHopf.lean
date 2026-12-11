@@ -1,11 +1,40 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Rigidity
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.PuncturedCartan
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.PuncturedOverlap
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Topology.Covering.SimplyConnected
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Rigidity
+public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.PuncturedCartan
+public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.PuncturedOverlap
+public import DifferentialGeometry.Topology.Covering.SimplyConnected
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.Ball.Action
+import all Mathlib.Analysis.Normed.Module.Connected
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+public section
+
 
 set_option autoImplicit false
 
@@ -21,13 +50,8 @@ variable {A : Type*} [NormedAddCommGroup A] [InnerProductSpace ℝ A]
   [FiniteDimensional ℝ A]
 variable {n : ℕ} [Fact (Module.finrank ℝ A = n + 1)] [NeZero n]
 
-private instance sphereModel_neZero :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
-  rw [finrank_euclideanSpace_fin]
-  infer_instance
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable
   [RiemannianBundle
@@ -111,13 +135,13 @@ theorem punctCartan_match
       ‖w‖ₑ = ENNReal.ofReal
         (Real.sqrt ((roundMetric (E := A) (n := n)).inner x w w)))
     (g : SmoothRiemannianMetric J N)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := J) (M := N) g)
     (hR : ∀ (x : N) (X Y Z : TangentSpace J x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := J) g) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) x)
         X Y Z =
           g.inner x Y Z • X - g.inner x X Z • Y)
-    (p q : sphere (0 : A) 1) (hpq : p ≠ q) (hqneg : q ≠ -p)
+    (p q : sphere (0 : A) 1) (hqneg : q ≠ -p)
     (p' : N)
     (i : EuclideanSpace ℝ (Fin n) ≃L[ℝ]
       EuclideanSpace ℝ (Fin n))
@@ -172,12 +196,12 @@ theorem punctCartan_match
       exact isOpen_compl_singleton.inter isOpen_compl_singleton⟩
   have hUconn : IsPreconnected (U : Set (sphere (0 : A) 1)) := by
     change IsPreconnected {x : sphere (0 : A) 1 | x ≠ -p ∧ x ≠ -q}
-    exact sphere_compl_two_points_isPreconnected hn (-p) (-q) (neg_injective.ne hpq)
+    exact sphere_compl_two_points_isPreconnected hn (-p) (-q)
   let : PreconnectedSpace U :=
     Subtype.preconnectedSpace hUconn
   let : SigmaCompactSpace U :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen (𝓡 n) U.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 n) U.isOpen)
   have hFpU :
       IsLocalDiffeomorphOn (𝓡 n) J ∞ Fp U := by
     intro x
@@ -264,7 +288,7 @@ theorem punctCartan_match
     exact hFpRest.trans ((h1'.trans h2').trans hFqRest.symm)
   have heq :
       (fun x : U => Fp x) = (fun x : U => Fq x) :=
-    Riemannian.localIso_rigid
+    Geodesic.Naturality.LocalIsometry.localIso_rigid
       ((roundMetric (E := A) (n := n)).restrictOpen
         (I := 𝓡 n) U)
       g
@@ -284,10 +308,10 @@ theorem sphere_diffeo_one
       ‖w‖ₑ = ENNReal.ofReal
         (Real.sqrt ((roundMetric (E := A) (n := n)).inner x w w)))
     (g : SmoothRiemannianMetric J N)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := J) (M := N) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := J) (M := N) g)
     (hR : ∀ (x : N) (X Y Z : TangentSpace J x),
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := J) g) x)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := J) g) x)
         X Y Z =
           g.inner x Y Z • X - g.inner x X Z • Y)
     (p q : sphere (0 : A) 1) (hpq : p ≠ q) (hqneg : q ≠ -p)
@@ -304,10 +328,10 @@ theorem sphere_diffeo_one
   classical
   let gS : SmoothRiemannianMetric (𝓡 n) (sphere (0 : A) 1) :=
     roundMetric (E := A) (n := n)
-  let DS := Tensor0SBundle.tangentMetricData (I := 𝓡 n) gS p
-  let DT := Tensor0SBundle.tangentMetricData (I := J) g p'
+  let DS := DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := 𝓡 n) gS p
+  let DT := DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := J) g p'
   obtain ⟨i, hiData⟩ :=
-    Tensor0SBundle.MetricFiberData.exists_metric_cle
+    DifferentialGeometry.Geometry.Metric.MetricFiberData.exists_metric_cle
       DS.metric DT.metric (by rfl)
   have hi (a b : EuclideanSpace ℝ (Fin n)) :
       g.inner p' (i a) (i b) =
@@ -316,7 +340,7 @@ theorem sphere_diffeo_one
     exact hiData a b
   obtain ⟨j, hj, hmatch⟩ :=
     punctCartan_match hn hRound g hEnorm hR
-      p q hpq hqneg p' i hi
+      p q hqneg p' i hi
   let Fp : sphere (0 : A) 1 → N :=
     punctCartan g hEnorm p' i p
   let q' : N := Fp q
@@ -406,7 +430,7 @@ theorem sphere_diffeo_one
         (Module.one_lt_rank_of_one_lt_finrank hfr) (0 : A) 1)
   let : Nonempty (sphere (0 : A) 1) := ⟨p⟩
   have hcov : IsCoveringMap F :=
-    hFlocal.isLocalHomeomorph.covering_compact
+    isLocalHomeomorph_iff_isCoveringMap.mp hFlocal.isLocalHomeomorph
   let d : Diffeomorph (𝓡 n) J (sphere (0 : A) 1) N ∞ :=
     hcov.diffeomorphSc hFlocal
   refine ⟨d, ?_⟩

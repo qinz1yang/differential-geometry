@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedGeometricCell
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricInclusion
-import DifferentialGeometry.Topology.SimplicialComplex.FiniteFaceInduction
-import DifferentialGeometry.Topology.SimplicialComplex.EmptyRealization
-import DifferentialGeometry.Topology.SimplicialSet.Compactness
-import DifferentialGeometry.Topology.Category.TopCat.PushoutInjectivity
+module
+
+public import DifferentialGeometry.Topology.Category.TopCat.PushoutInjectivity
+public import DifferentialGeometry.Topology.SimplicialComplex.EmptyRealization
+public import DifferentialGeometry.Topology.SimplicialComplex.FiniteFaceInduction
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricInclusion
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedGeometricCell
+public import DifferentialGeometry.Topology.SimplicialSet.Compactness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -29,7 +33,7 @@ theorem geometricRealizationMap_injective (K : Geometry.SimplicialComplex ℝ E)
       exact (hs.2 t.prop ht).symm.le
     have hP := (orderedFaceAttachment_isPushout L.toPreAbstractSimplicialComplex s hs.1 hn hmax).map
       SSet.toTop
-    apply DifferentialGeometry.TopCat.Pushout.injective_of_cell_overlap hP (geometricRealizationMap L)
+    apply DifferentialGeometry.TopCat.injective_of_cell_overlap hP (geometricRealizationMap L)
     · intro x y hxy
       apply (orderedFaceRealizationHomeomorph L s hs.1 hn).injective
       apply Subtype.ext
@@ -58,7 +62,6 @@ def geometricRealizationHomeomorphism (K : Geometry.SimplicialComplex ℝ E) [Fi
     (f := Equiv.ofBijective (geometricRealizationMap K)
       ⟨geometricRealizationMap_injective K, geometricRealizationMap_surjective K⟩)
     (geometricRealizationMap K).hom.continuous
-
 
 @[simp]
 theorem geometricRealizationHomeomorphism_apply (K : Geometry.SimplicialComplex ℝ E)

@@ -1,12 +1,14 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Rhs.Pairings
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci.DualNorm
-import Mathlib.Analysis.Normed.Operator.Extend
+module
 
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Rhs.Pairings
+public import DifferentialGeometry.Geometry.Curvature.RicciDualNorm
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -14,23 +16,19 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace RicciPairingCLM
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainSmoothMul
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.GradInnerLpIdentity
-open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianRhs
+open DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Rhs
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -174,29 +172,6 @@ omit [NeZero (Module.finrank ℝ E)] in
     ricciPairingCLMOnSmoothOfBound (I := I) (M := M) g φ C hC_bound v =
       ricciPairingSmooth (I := I) (M := M) g φ v := rfl
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma denseRange_toComplL_smoothScalar
-    (g : SmoothRiemannianMetric I M) :
-    DenseRange (UniformSpace.Completion.toComplL :
-      SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma isUniformInducing_toComplL_smoothScalar
-    (g : SmoothRiemannianMetric I M) :
-    IsUniformInducing
-      (UniformSpace.Completion.toComplL :
-        SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.isUniformInducing_coe (SmoothScalar g)
-
 noncomputable def ricciPairingCLMOfBound
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
     (C : ℝ)
@@ -222,8 +197,8 @@ theorem ricciPairingCLMOfBound_smoothToH1Compl
   exact ContinuousLinearMap.extend_eq
     (ricciPairingCLMOnSmoothOfBound (I := I) (M := M) g φ C hC_bound)
     (e := UniformSpace.Completion.toComplL)
-    (denseRange_toComplL_smoothScalar (I := I) (M := M) g)
-    (isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
+    (DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.denseRange_toComplL_smoothScalar (I := I) (M := M) g)
+    (DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma ricciPairingSmooth_norm_nonneg
@@ -240,7 +215,7 @@ lemma smoothRicciPairing_continuous
       (gradFun (I := I) g φ b) (gradFun (I := I) g v.toFun b)) :=
   (smoothRicciPairing_contMDiff (I := I) (M := M) g φ v).continuous
 
-open DifferentialGeometry.Analysis.Laplacian.RicciDualNorm
+open DifferentialGeometry.Geometry.Curvature.RicciDualNorm
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma ricciPairingSmooth_norm_sq
@@ -328,7 +303,7 @@ lemma ricciPairingSmooth_norm_sq_le
       (HasCompactSupport.of_compactSpace _)
   have hgrad_cont : Continuous (fun b : M =>
       g.inner b (gradFun (I := I) g v.toFun b) (gradFun (I := I) g v.toFun b)) := by
-    exact gradInnerSmooth_continuous (I := I) (M := M) g
+    exact GradInner.CLM.gradInnerSmooth_continuous (I := I) (M := M) g
       ⟨v.toFun, v.smooth⟩ v
   have hgrad_int : Integrable (fun b : M =>
       g.inner b (gradFun (I := I) g v.toFun b) (gradFun (I := I) g v.toFun b))
@@ -342,7 +317,7 @@ lemma ricciPairingSmooth_norm_sq_le
   have h_int_le := integral_mono_ae hLHS_int hRHS_int
     (Filter.Eventually.of_forall h_pt)
   rw [integral_const_mul] at h_int_le
-  have h_grad_int_le := integral_inner_grad_self_le_h1_norm_sq (g := g) v
+  have h_grad_int_le := GradInner.CLM.integral_inner_grad_self_le_h1_norm_sq (g := g) v
   exact le_trans h_int_le (mul_le_mul_of_nonneg_left h_grad_int_le hC_nn)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -408,9 +383,9 @@ theorem ricciPairingCLM_smoothToH1Compl
   unfold ricciPairingCLM
   exact ricciPairingCLMOfBound_smoothToH1Compl (I := I) (M := M) g φ _ _ v
 
-end RicciPairingCLM
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci
 
 end

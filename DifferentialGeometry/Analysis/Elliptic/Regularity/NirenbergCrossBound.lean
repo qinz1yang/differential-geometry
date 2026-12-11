@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.ZeroBoundaryH1
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.TranslatedCutoffDiffQuot
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
+module
 
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.TranslatedCutoffDiffQuot
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.CutoffDiffQuot
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,25 +14,16 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace NirenbergCrossBound
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -59,7 +54,7 @@ theorem eLpNorm_diffQuot_restrict_le_of_cthickening
       eLpNorm w_ext 2 (volume : Measure EuclN) =
         eLpNorm w 2 ((volume : Measure EuclN).restrict K) := by
     rw [hw_ext_def]
-    rw [eLpNorm_indicator_eq_eLpNorm_restrict hK_meas]
+    rw [eLpNorm_indicator_eq_eLpNorm_restrict hK_meas.nullMeasurableSet]
   have h_dq_eq_on_Ω'' : ∀ x ∈ Ω'',
       DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k h w_ext x =
@@ -149,7 +144,7 @@ theorem eLpNorm_diffQuot_restrict_le_of_cthickening
           (d := Module.finrank ℝ E) k h w_ext - w_ext) := by
       funext x; rw [Pi.smul_apply, smul_eq_mul]
     rw [h_eq, eLpNorm_const_smul]
-    simp [Real.enorm_eq_ofReal_abs]
+    simp [Real.eNorm_eq_ofReal_abs]
   rw [h_const_pull]
   have h_minkowski :
       eLpNorm (DifferentialGeometry.Analysis.Sobolev.translate
@@ -195,7 +190,7 @@ theorem eLpNorm_diffQuot_restrict_le_of_cthickening
         congr 1
         rw [ENNReal.div_eq_inv_mul]
 
-end NirenbergCrossBound
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity

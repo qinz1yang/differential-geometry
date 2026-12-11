@@ -1,8 +1,14 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartSobolev
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientClosed
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartSobolev
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientClosed
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientLimit
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientUnique
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,9 +17,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
@@ -32,8 +38,8 @@ private lemma chart_norm_sub_le_errors {u : M → ℝ} {f : ℕ → M → ℝ}
       Chart.wkpNormChart (I := I) 1 2 (fun x => u x - f n x) +
       Chart.wkpNormChart (I := I) 1 2 (fun x => u x - f m x) := by
   have hp : (1 : ℝ≥0∞) ≤ 2 := by norm_num
-  have hfn := Equivalence.MemWkpChart_of_contMDiff hp (hf n)
-  have hfm := Equivalence.MemWkpChart_of_contMDiff hp (hf m)
+  have hfn := Equivalence.MemWkpChart_of_contMDiff (p := 2) (hf n)
+  have hfm := Equivalence.MemWkpChart_of_contMDiff (p := 2) (hf m)
   have hen := Chart.MemWkpChart_sub hp hu hfn
   have hem := Chart.MemWkpChart_sub hp hu hfm
   have hdecomp : (fun x => f n x - f m x) =
@@ -41,11 +47,10 @@ private lemma chart_norm_sub_le_errors {u : M → ℝ} {f : ℕ → M → ℝ}
   rw [hdecomp]
   refine (Chart.wkpNormChart_add_le hp (Chart.MemWkpChart_neg hp hen) hem).trans ?_
   have hneg := Chart.wkpNormChart_const_smul hp (-1) hen
-  simpa only [neg_one_mul, enorm_neg, enorm_one, one_mul] using
+  simpa only [neg_one_mul, eNorm_neg, eNorm_one, one_mul] using
     (congrArg (fun a => a + Chart.wkpNormChart (I := I) 1 2 (fun x => u x - f m x)) hneg).le
 
-
-theorem HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
+theorem Lp.HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
     [NeZero (Module.finrank ℝ E)] {g : SmoothRiemannianMetric I M}
     {u : M → ℝ} {G : ∀ x : M, TangentSpace I x}
     (hG : HasWeakRiemannianGradLp g u G)
@@ -79,7 +84,7 @@ theorem HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
     pow_le_pow_of_le_one (by positivity) (by norm_num) h
   have hex (n : ℕ) : ∃ v : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ v ∧
       Chart.wkpNormChart (I := I) 1 2 (fun x => u₀ x - v x) ≤ δ n := by
-    obtain ⟨v, hv, hbound⟩ := Chart.contMDiff_dense_in_WkpChart hp hp_top hu₀chart
+    obtain ⟨v, hv, hbound⟩ := Approximation.Density.contMDiff_dense_in_WkpChart hp hp_top hu₀chart
       (show 0 < (2 : ℝ)⁻¹ ^ n by positivity)
     refine ⟨v, hv, ?_⟩
     simpa only [δ, ENNReal.ofReal_pow (by positivity : (0 : ℝ) ≤ 2⁻¹),
@@ -132,7 +137,7 @@ theorem HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
       _ ≤ ENNReal.ofReal C * (δ n + δ n) := by gcongr; exact hδmono (Nat.le_succ n)
       _ = r n := by dsimp only [r]; rw [← two_mul, mul_assoc]
   have hsum : (∑' n, d (n + 1) n) ≠ ⊤ := by
-    apply ne_top_of_le_ne_top _ (ENNReal.tsum_le_tsum hstep)
+    apply ne_top_of_le_ne_top _ (tsum_le_tsum hstep)
     dsimp only [r, δ]
     rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric_two]
     exact ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (by norm_num)) (by norm_num)
@@ -148,7 +153,15 @@ theorem HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
     simpa only [hV] using Equivalence.hasWeakRiemannianGradLp_gradFun g (hf n)
   have hG' : HasWeakRiemannianGradLp g u₀ G' :=
     HasWeakRiemannianGradLp.of_metricL2_limit V hfn hu₀ hweak hpoint hscalar hmetric
-  have hG'n := memLp_metric_norm_of_smooth_limit g V hmetric
+  have hG'n : MemLp (fun x => Real.sqrt (g.inner x (G' x) (G' x))) 2 μ :=
+    Lp.memLp_of_cauchy_tendsto (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+      (fun n => (Real.continuous_sqrt.comp
+        (TangentBundle.continuous_g_inner_of_smooth_sections g (V n) (V n))).memLp_of_hasCompactSupport
+          (isClosed_tsupport _).isCompact)
+      (fun x => Real.sqrt (g.inner x (G' x) (G' x)))
+      (tendsto_eLpNorm_metric_norm_sub_of_metricL2_tendsto g
+        (fun n => (Real.continuous_sqrt.comp
+          (TangentBundle.continuous_g_inner_of_smooth_sections g (V n) (V n))).aestronglyMeasurable) hmetric)
   have heq : G' =ᵐ[μ] G := hG'.ae_eq hG₀
     (hG'n.mono_exponent hp) (hGn.mono_exponent hp)
   refine ⟨f, hf, ?_, ?_, ?_⟩
@@ -165,4 +178,4 @@ theorem HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
     filter_upwards [heq] with x hx
     rw [hV, hx]
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic

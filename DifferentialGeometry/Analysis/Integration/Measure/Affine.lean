@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.Topology.Algebra.ContinuousAffineEquiv
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.Topology.Algebra.ContinuousAffineEquiv
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+
+@[expose] public section
 
 section
 
@@ -22,26 +26,21 @@ namespace Measure
 
 variable (ν : Measure E) [IsAddHaarMeasure ν]
 
-theorem map_add_smul_addHaar (b : E) {r : ℝ} (hr : r ≠ 0) :
-    ν.map (fun x => b + r • x) =
-      ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| • ν := by
-  change ν.map ((b + ·) ∘ (r • ·)) = _
-  rw [← Measure.map_map (measurable_const_add b) (measurable_const_smul r),
-    map_addHaar_smul ν hr, Measure.map_smul _ (measurable_const_add b).aemeasurable,
-    map_add_left_eq_self ν b]
-
 theorem map_add_smul_restrict_addHaar (b : E) {r : ℝ} (hr : r ≠ 0) (Ω : Set E) :
     (ν.restrict ((fun x => b + r • x) ⁻¹' Ω)).map (fun x => b + r • x) =
       ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| • ν.restrict Ω := by
   let e : E ≃ᵐ E :=
     (MeasurableEquiv.smul₀ r hr).trans (MeasurableEquiv.addLeft b)
+  have hmap : ν.map e = ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| • ν := by
+    change ν.map ((b + ·) ∘ (r • ·)) = _
+    rw [← Measure.map_map (measurable_const_add b) (measurable_const_smul r),
+      map_addHaar_smul ν hr, Measure.map_smul _ (measurable_const_add b).aemeasurable,
+      map_add_left_eq_self ν b]
   change (ν.restrict (e ⁻¹' Ω)).map e = _
-  rw [← e.restrict_map, show ν.map e = _ from map_add_smul_addHaar ν b hr,
-    Measure.restrict_smul]
-  rfl
+  rw [← e.restrict_map, hmap, Measure.restrict_smul]
 
 theorem map_prod_add_smul_restrict_addHaar
-    {T : Type*} [MeasurableSpace T] (μ : Measure T) [SFinite μ]
+    {T : Type*} [MeasurableSpace T] (μ : Measure T)
     (b : E) {r : ℝ} (hr : r ≠ 0) (Ω : Set E) :
     (μ.prod (ν.restrict ((fun x => b + r • x) ⁻¹' Ω))).map
         (fun p => (p.1, b + r • p.2)) =
@@ -56,7 +55,7 @@ theorem map_prod_add_smul_restrict_addHaar
 end Measure
 
 variable {T F : Type*} [MeasurableSpace T] [NormedAddCommGroup F]
-  (μ : Measure T) [SFinite μ] (ν : Measure E) [Measure.IsAddHaarMeasure ν]
+  (μ : Measure T) (ν : Measure E) [Measure.IsAddHaarMeasure ν]
 
 theorem MemLp.comp_prod_add_smul
     {p : ℝ≥0∞} {f : T × E → F} {Ω : Set E}
@@ -84,14 +83,16 @@ theorem exists_lp_comp_prod_add_smul
 
 theorem quasiMeasurePreserving_prod_add_smul_restrict
     (b : E) {r : ℝ} (hr : r ≠ 0) (Ω : Set E) :
-    Measure.QuasiMeasurePreserving (fun x : T × E => (x.1, b + r • x.2))
-      (μ.prod (ν.restrict ((fun x => b + r • x) ⁻¹' Ω)))
-      (μ.prod (ν.restrict Ω)) := by
-  refine ⟨measurable_fst.prodMk ((measurable_const_add b).comp
-    ((measurable_const_smul r).comp measurable_snd)), ?_⟩
+    Measurable (fun x : T × E => (x.1, b + r • x.2)) ∧
+      MeasureTheory.QuasiMeasurePreserving (fun x : T × E => (x.1, b + r • x.2))
+        (μ.prod (ν.restrict ((fun x => b + r • x) ⁻¹' Ω)))
+        (μ.prod (ν.restrict Ω)) := by
+  have hm : Measurable (fun x : T × E => (x.1, b + r • x.2)) :=
+    measurable_fst.prodMk ((measurable_const_add b).comp
+      ((measurable_const_smul r).comp measurable_snd))
+  refine ⟨hm, hm.aemeasurable, ?_⟩
   rw [Measure.map_prod_add_smul_restrict_addHaar ν μ b hr Ω]
   exact Measure.smul_absolutelyContinuous
-
 
 theorem integral_prod_comp_add_smul [NormedSpace ℝ F]
     (f : T × E → F) (b : E) {r : ℝ} (hr : r ≠ 0) (Ω : Set E) :
@@ -148,9 +149,12 @@ theorem MemLp.comp_add_smul
 theorem quasiMeasurePreserving_add_smul_restrict
     (ν : Measure E) [Measure.IsAddHaarMeasure ν]
     (b : E) {r : ℝ} (hr : r ≠ 0) (Ω : Set E) :
-    Measure.QuasiMeasurePreserving (fun x : E => b + r • x)
-      (ν.restrict ((fun x => b + r • x) ⁻¹' Ω)) (ν.restrict Ω) := by
-  refine ⟨(measurable_const_add b).comp (measurable_const_smul r), ?_⟩
+    Measurable (fun x : E => b + r • x) ∧
+      MeasureTheory.QuasiMeasurePreserving (fun x : E => b + r • x)
+        (ν.restrict ((fun x => b + r • x) ⁻¹' Ω)) (ν.restrict Ω) := by
+  have hm : Measurable (fun x : E => b + r • x) :=
+    (measurable_const_add b).comp (measurable_const_smul r)
+  refine ⟨hm, hm.aemeasurable, ?_⟩
   rw [Measure.map_add_smul_restrict_addHaar ν b hr Ω]
   exact Measure.smul_absolutelyContinuous
 
@@ -223,7 +227,6 @@ theorem LocallyIntegrableOn.comp_affineEquiv
       (fun y (hy : y ∈ e ⁻¹' Ω) => hy)) hW
   · exact memLp_one_iff_integrable.mp
       ((memLp_one_iff_integrable.mpr hfW).comp_affineEquiv e)
-
 
 end MeasureTheory
 

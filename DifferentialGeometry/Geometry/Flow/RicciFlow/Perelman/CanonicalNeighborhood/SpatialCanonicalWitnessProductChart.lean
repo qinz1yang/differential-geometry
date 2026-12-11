@@ -1,31 +1,37 @@
-import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.Defs
+public import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
+public import DifferentialGeometry.Topology.Compactness.ProdReal
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric I3 M} {epsc eps C1 C2 : ℝ} {y : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {epsc eps C1 C2 : ℝ} {y : M}
   {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H} [J.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] [FiniteDimensional ℝ F]
-  [J.Boundaryless] [IsManifold J ∞ N] [SigmaCompactSpace N] in
-private theorem false_of_isOpen_isCompact_subset_product_chart
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [FiniteDimensional ℝ F]
+  [J.Boundaryless] [T2Space N] [ConnectedSpace N] [IsManifold J ∞ N] [SigmaCompactSpace N] in
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.false_of_isOpen_isCompact_subset_product_chart
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), I3⟯ V) {C : Set M} (hCo : IsOpen C) (hCc : IsCompact C)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ V) {C : Set M} (hCo : IsOpen C) (hCc : IsCompact C)
     (hCV : C ⊆ V) (hne : C.Nonempty) : False := by
   let ψ : O → M := fun o => (Φ o).val
   have hψ : Continuous ψ := continuous_subtype_val.comp Φ.continuous
@@ -56,27 +62,23 @@ private theorem false_of_isOpen_isCompact_subset_product_chart
     change (Φ (Φ.symm ⟨c, hCV hc⟩)).val ∈ C
     rw [Φ.apply_symm_apply]
     exact hc
-  have hQuniv : Q = univ := (IsClopen.eq_univ ⟨hQc.isClosed, hQo⟩ hQne)
-  have hR : IsCompact (univ : Set ℝ) := by
-    have himage := (hQuniv ▸ hQc).image (continuous_snd : Continuous (Prod.snd : N × ℝ → ℝ))
-    rwa [image_univ_of_surjective (Prod.snd_surjective)] at himage
-  exact noncompact_univ ℝ hR
+  exact hQne.ne_empty (_root_.Topology.eq_empty_of_isOpen_isCompact hQo hQc)
 
-theorem SpatialCanonicalWitness.exists_localNeck_of_product_chart
-    (W : SpatialCanonicalWitness g epsc C1 C2 y) (hchart : W.capTubeHasNeckChart eps)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.exists_localNeck_of_product_chart
+    (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g epsc C1 C2 y) (hchart : W.capTubeHasNeckChart eps)
     (heps : eps ≤ 1 / 1000) (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), I3⟯ V) (hcapture : W.domain.carrier ⊆ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ V) (hcapture : W.domain.carrier ⊆ V)
     {eta : ℝ} (heta : eta ≤ 1 / 4) (hsmall : 720 * eta < C2⁻¹ * metricScalarAt g y / 16)
     (hclose : ∀ z : V, z.val ∈ W.domain.carrier → ∀ m : ℕ, m ≤ 2 →
-      metricDerivNorm m (Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
+      metricDerivNorm m (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm z) ≤ eta) :
-    ∃ neck : SpatialLocalNeck g epsc y W.domain.carrier,
-      W.alternative = SpatialCanonicalAlternative.neck neck := by
+    ∃ neck : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalNeck g epsc y W.domain.carrier,
+      W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck neck := by
   have hdomOpen (hwhole : W.domain.carrier = connectedComponent y) : False := by
     let _ : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M
-    exact false_of_isOpen_isCompact_subset_product_chart O V Φ
+    exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.false_of_isOpen_isCompact_subset_product_chart O V Φ
       (hwhole ▸ isOpen_connectedComponent) W.domain.compact hcapture
       ⟨y, interior_subset W.center_inside⟩
   cases halt : W.alternative with
@@ -110,31 +112,31 @@ theorem SpatialCanonicalWitness.exists_localNeck_of_product_chart
       ⟨neg_lt_zero.mpr (inv_pos.mpr bnk.eps_pos), inv_pos.mpr bnk.eps_pos⟩
     have hsmallv : 720 * eta < metricScalarAt g v / 16 :=
       hsmall.trans_le (div_le_div_of_nonneg_right (W.scalar_bounds v hvdom).1 (by norm_num))
-    have hempty := bnk.interior_eq_empty_of_frontier_in_product_chart heps hs h hdim O V Φ
+    have hempty := DifferentialGeometry.Geometry.Neck.SpatialNeck.interior_eq_empty_of_frontier_in_product_chart bnk heps hs h hdim O V Φ
       cap.core.compact (hcoreDom.trans hcapture) hfront heta hsmallv
       (fun z hz m hm => hclose z (hfrontDom hz) m hm)
     have hy := cap.center_inside
     rw [hempty] at hy
     exact hy
 
-theorem SpatialCanonicalWitness.exists_localNeck_of_ball_product_chart
-    (W : SpatialCanonicalWitness g epsc C1 C2 y) (hchart : W.capTubeHasNeckChart eps)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.exists_localNeck_of_ball_product_chart
+    (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g epsc C1 C2 y) (hchart : W.capTubeHasNeckChart eps)
     (heps : eps ≤ 1 / 1000) (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
-    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), I3⟯ V)
+    (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ V)
     (hcapture : riemannianBallOf g y (2 * (C1 / Real.sqrt (metricScalarAt g y))) ⊆ V)
     {eta : ℝ} (heta : eta ≤ 1 / 4) (hsmall : 720 * eta < C2⁻¹ * metricScalarAt g y / 16)
     (hclose : ∀ z : V, z.val ∈ riemannianBallOf g y (2 * (C1 / Real.sqrt (metricScalarAt g y))) →
       ∀ m : ℕ, m ≤ 2 →
-      metricDerivNorm m (Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
+      metricDerivNorm m (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm z) ≤ eta) :
-    ∃ neck : SpatialLocalNeck g epsc y W.domain.carrier,
-      W.alternative = SpatialCanonicalAlternative.neck neck := by
+    ∃ neck : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialLocalNeck g epsc y W.domain.carrier,
+      W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck neck := by
   have hsub : W.domain.carrier ⊆
       riemannianBallOf g y (2 * (C1 / Real.sqrt (metricScalarAt g y))) := fun z hz =>
     (W.inside_ball hz).trans_le (ENNReal.ofReal_le_ofReal (by linarith [W.radius_upper]))
-  exact W.exists_localNeck_of_product_chart hchart heps h hdim O V Φ (hsub.trans hcapture)
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.exists_localNeck_of_product_chart W hchart heps h hdim O V Φ (hsub.trans hcapture)
     heta hsmall (fun z hz m hm => hclose z (hsub hz) m hm)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

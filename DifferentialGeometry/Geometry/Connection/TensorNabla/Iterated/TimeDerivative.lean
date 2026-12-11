@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 
-open Bundle Set IsManifold ContinuousLinearMap DifferentialGeometry.TensorLieDeriv
+
+open _root_.Bundle Set IsManifold ContinuousLinearMap
     DifferentialGeometry
-open scoped Manifold Topology Bundle ContDiff
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -26,7 +30,7 @@ theorem nabla0SFun_hasDerivWithinAt_pt {s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (V : Fin s → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
-    (α β : Real → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (α β : Real → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (timeSet : Set Real) (x₀ : M) (t : Real)
     (hswap :
@@ -52,7 +56,7 @@ theorem nabla0SFun_hasDerivWithinAt_pt {s : ℕ}
       ((nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov X (β t) x₀) (fun a : Fin s => V a x₀))
       timeSet t := by
-  simp only [nabla0SFun_eval_smooth_slots]
+  simp only [Regularity.nabla0SFun_eval_smooth_slots]
   refine HasDerivWithinAt.sub ?_ ?_
   · exact hswap
   · have key :
@@ -73,7 +77,7 @@ theorem nabla0SFun_hasDerivWithinAt {s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (V : Fin s → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
-    (α β : Real → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (α β : Real → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (timeSet : Set Real) (x₀ : M) (t : Real)
     (hswap :
@@ -105,7 +109,7 @@ theorem totalNabla0SFun_hasDerivWithinAt_pt {s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (V : Fin s → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
-    (α β : Real → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (α β : Real → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (timeSet : Set Real) (x₀ : M) (t : Real)
     (hswap :
@@ -140,7 +144,7 @@ theorem totalNabla0SFun_hasDerivWithinAt {s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (V : Fin s → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
-    (α β : Real → Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (α β : Real → TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (timeSet : Set Real) (x₀ : M) (t : Real)
     (hswap :
@@ -166,5 +170,5 @@ theorem totalNabla0SFun_hasDerivWithinAt {s : ℕ}
   totalNabla0SFun_hasDerivWithinAt_pt cov X V α β timeSet x₀ t
     (hswap t x₀ (Set.mem_singleton x₀) (X x₀)) hpt
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated

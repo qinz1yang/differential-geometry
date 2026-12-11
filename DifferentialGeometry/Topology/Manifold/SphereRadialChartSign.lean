@@ -1,8 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.SphereRadialChart
-import DifferentialGeometry.Topology.Manifold.SphereRadialDiffeomorph
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianCoordinates
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.Module
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.Module
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+public import DifferentialGeometry.Topology.Manifold.SphereRadialChart
+public import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
+
+public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold Module

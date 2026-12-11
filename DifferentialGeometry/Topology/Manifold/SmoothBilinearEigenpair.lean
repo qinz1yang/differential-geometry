@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.SmoothBilinearEigenpair
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairExistence
+
+public section
 
 noncomputable section
 open Set

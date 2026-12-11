@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.PointPickingSequence
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Topology.Manifold.LocalCompactness
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.PointPickingSequence
+public import DifferentialGeometry.Topology.Manifold.LocalCompactness
+
+public section
 
 noncomputable section
 open Set Filter

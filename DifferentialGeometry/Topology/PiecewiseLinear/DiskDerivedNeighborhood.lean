@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.FreeTriangleNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskSubdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FreeTriangleNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexDerivedNeighborhood
+
+public section
 
 open Set
 
@@ -35,7 +38,7 @@ private theorem isPLBall_derivedNeighborhood_of_isGlueIso_planar_aux
   let _ : DecidableEq (EuclideanSpace ℝ (Fin 2)) := Classical.decEq _
   generalize hn : {u ∈ A.faces | u.card = 3}.ncard = n
   induction n using Nat.strong_induction_on generalizing A L with
-  | h n ih =>
+  | ind n ih =>
     have hA := hL.of_isPLHomeomorphOn hIso.symm.isPLHomeomorphOn
     by_cases heq : A.space = convexHull ℝ (t₀ : Set E)
     · have hAsimplex : A = simplexComplex t₀ (A.indep ht₀) := by
@@ -46,7 +49,7 @@ private theorem isPLBall_derivedNeighborhood_of_isGlueIso_planar_aux
         · intro hs
           have hx := centroid_mem_openSimplex_of_mem_faces A s hs
           have hxt : s.centroid ℝ id ∈ convexHull ℝ (t₀ : Set E) :=
-            heq ▸ A.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
+            heq ▸ A.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
           exact ⟨A.nonempty_of_mem_faces hs,
             face_subset_of_mem_openSimplex_of_mem_convexHull A hs ht₀ hx hxt⟩
         · rintro ⟨hsne, hst⟩
@@ -110,7 +113,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_isPLBall_containing_boundary_
     intro s hs
     have hx := centroid_mem_openSimplex_of_mem_faces A s hs
     have hxD : s.centroid ℝ id ∈ D :=
-      hAD ▸ A.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
+      hAD ▸ A.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
     have hxB : s.centroid ℝ id ∈ (boundaryComplex 3 R).space := by
       rw [boundaryComplex_space_of_isSubdivision K R hK hR]
       exact hDK hxD

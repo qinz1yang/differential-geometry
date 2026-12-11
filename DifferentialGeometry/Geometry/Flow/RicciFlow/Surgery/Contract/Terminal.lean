@@ -1,15 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
-import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EmptyHistory
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,16 +16,17 @@ noncomputable section
 
 open Bundle Manifold Set Function Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 structure OneStepIncoming where
-  stage : OrientedThreeStage.{u}
+  stage : ThreeManifold.EventData.OrientedThreeStage.{u}
   startTime : ℝ
   endTime : ℝ
   startTime_nonneg : 0 ≤ startTime
@@ -34,12 +34,13 @@ structure OneStepIncoming where
   slab : stage.IncomingSlab startTime endTime
   terminal : slab.TerminalLimitMetric
   singular : slab.SingularEndpoint
-  parameters : CutoffParameters
+  parameters : Surgery.Topology.CutoffParameters
 
 namespace OneStepIncoming
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-def ofRecord {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
-    (R : GeometricCutoffRecord H i p) : OneStepIncoming.{u} where
+def ofRecord {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : Surgery.Topology.CutoffParameters}
+    (R : Surgery.Topology.GeometricCutoffRecord H i p) : OneStepIncoming.{u} where
   stage := H.stage i.castSucc
   startTime := H.time i.castSucc
   endTime := H.time i.succ
@@ -53,7 +54,7 @@ def ofRecord {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParamet
 
 end OneStepIncoming
 
-abbrev HalfNeckCylinder := {p : NeckCylinder // 0 ≤ p.2}
+abbrev HalfNeckCylinder := {p : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder // 0 ≤ p.2}
 
 structure TerminalCorePresentation (D : OneStepIncoming.{u}) (ε Λ : ℝ) where
   epsilon_pos : 0 < ε
@@ -75,7 +76,7 @@ structure TerminalCorePresentation (D : OneStepIncoming.{u}) (ε Λ : ℝ) where
     IsManifold (𝓡∂ 3) ∞ (core c)
   core_induced : ∀ c (hc : c ∈ component),
     letI := coreCharts c hc
-    IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
+    IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (Subtype.val : core c → ↥D.slab.terminalRegularOpen)
   core_interior_eq : ∀ c (hc : c ∈ component),
     letI := coreCharts c hc
@@ -95,13 +96,13 @@ structure TerminalCorePresentation (D : OneStepIncoming.{u}) (ε Λ : ℝ) where
   hornIndex : ConnectedComponents ↥D.slab.terminalRegularOpen → Type u
   hornIndex_finite : ∀ c, Finite (hornIndex c)
   hornIndex_empty : ∀ c, c ∉ component → IsEmpty (hornIndex c)
-  horn : ∀ c, hornIndex c → NeckCylinder → ↥D.slab.terminalRegularOpen
-  horn_smooth : ∀ c e, ContMDiffOn NeckCylinderModel ThreeModel ∞ (horn c e)
+  horn : ∀ c, hornIndex c → DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder → ↥D.slab.terminalRegularOpen
+  horn_smooth : ∀ c e, ContMDiffOn DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (horn c e)
     (Set.univ ×ˢ Set.Ici (0 : ℝ))
   horn_interior_embedding : ∀ c e,
-    let U : TopologicalSpace.Opens NeckCylinder :=
+    let U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder :=
       ⟨Set.univ ×ˢ Set.Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-    IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ (fun p : U => horn c e p)
+    IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun p : U => horn c e p)
   horn_injOn : ∀ c e, Set.InjOn (horn c e) (Set.univ ×ˢ Set.Ici (0 : ℝ))
   horn_proper : ∀ c e, IsProperMap fun p : HalfNeckCylinder => horn c e p.1
   horn_range_disjoint : ∀ c e e', e ≠ e' →
@@ -109,14 +110,14 @@ structure TerminalCorePresentation (D : OneStepIncoming.{u}) (ε Λ : ℝ) where
       (Set.range fun p : HalfNeckCylinder => horn c e' p.1)
   horn_meets_core : ∀ c e,
     (Set.range fun p : HalfNeckCylinder => horn c e p.1) ∩ core c =
-      Set.range fun y : Sphere 2 => horn c e (y, 0)
+      Set.range fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => horn c e (y, 0)
   horn_base_covers_boundary : ∀ c ∈ component,
-    frontier (core c) = ⋃ e : hornIndex c, Set.range fun y : Sphere 2 => horn c e (y, 0)
+    frontier (core c) = ⋃ e : hornIndex c, Set.range fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => horn c e (y, 0)
   hornCollar : ∀ c (e : hornIndex c),
-    SmoothTwoSidedCollar (𝓡 2) ThreeModel (fun y : Sphere 2 => horn c e (y, 0))
-  horn_collar_core_side : ∀ c e (p : Sphere 2 × symmetricOpenInterval (hornCollar c e).radius),
+    SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => horn c e (y, 0))
+  horn_collar_core_side : ∀ c e (p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval (hornCollar c e).radius),
     (hornCollar c e).toFun p ∈ core c ↔ (p.2 : ℝ) ≤ 0
-  horn_collar_eq : ∀ c e (p : Sphere 2 × symmetricOpenInterval (hornCollar c e).radius),
+  horn_collar_eq : ∀ c e (p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval (hornCollar c e).radius),
     0 ≤ (p.2 : ℝ) → (hornCollar c e).toFun p = horn c e (p.1, p.2)
   horn_covers_component : ∀ c ∈ component,
     {x : ↥D.slab.terminalRegularOpen | ConnectedComponents.mk x = c} =
@@ -131,10 +132,11 @@ structure TerminalCorePresentation (D : OneStepIncoming.{u}) (ε Λ : ℝ) where
   horn_spatial_neck : ∀ (c : ConnectedComponents ↥D.slab.terminalRegularOpen)
     (e : hornIndex c) (x : ↥D.slab.terminalRegularOpen),
     x ∈ interior (Set.range fun p : HalfNeckCylinder => horn c e p.1) →
-    ∃ (δ : ℝ) (k : ℕ) (neck : NormalizedNeck D.terminal.metric δ k),
+    ∃ (δ : ℝ) (k : ℕ) (neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k),
       neck.center = x ∧ δ ≤ ε ∧ ⌊ε⁻¹⌋₊ + 1 ≤ k
 
 namespace TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
 
@@ -148,7 +150,7 @@ theorem core_subset_component (c : ConnectedComponents ↥D.slab.terminalRegular
   exact h
 
 theorem horn_base_mem_core (c : ConnectedComponents ↥D.slab.terminalRegularOpen)
-    (e : P.hornIndex c) (y : Sphere 2) : P.horn c e (y, 0) ∈ P.core c := by
+    (e : P.hornIndex c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) : P.horn c e (y, 0) ∈ P.core c := by
   have h : P.horn c e (y, 0) ∈
       (Set.range fun p : HalfNeckCylinder => P.horn c e p.1) ∩ P.core c := by
     rw [P.horn_meets_core]
@@ -156,7 +158,7 @@ theorem horn_base_mem_core (c : ConnectedComponents ↥D.slab.terminalRegularOpe
   exact h.2
 
 theorem horn_pos_notMem_core (c : ConnectedComponents ↥D.slab.terminalRegularOpen)
-    (e : P.hornIndex c) (y : Sphere 2) {t : ℝ} (ht : 0 < t) :
+    (e : P.hornIndex c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {t : ℝ} (ht : 0 < t) :
     P.horn c e (y, t) ∉ P.core c := by
   intro hx
   have h : P.horn c e (y, t) ∈
@@ -200,33 +202,33 @@ structure TerminalCorePresentationInput (τ ε : ℝ) where
     Nonempty (TerminalCorePresentation D ε lambda)
 
 structure AdaptedHistoricalNeck (D : OneStepIncoming.{u})
-    (horn : NeckCylinder → ↥D.slab.terminalRegularOpen) (d h : ℝ) (k : ℕ) where
+    (horn : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder → ↥D.slab.terminalRegularOpen) (d h : ℝ) (k : ℕ) where
   d_pos : 0 < d
   d_lt_quarter : d < 1 / 4
   h_pos : 0 < h
   order_lower : 2 * ⌊d⁻¹⌋₊ + 4 ≤ k
   depth_ge : D.startTime ≤ D.endTime - 2 * h ^ 2
-  chart : NeckCylinder → ↥D.slab.terminalRegularOpen
-  chart_agrees_horn : ∃ W : Set NeckCylinder,
-    IsOpen W ∧ Set.range (fun y : Sphere 2 => (y, (0 : ℝ))) ⊆ W ∧ Set.EqOn chart horn W
+  chart : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder → ↥D.slab.terminalRegularOpen
+  chart_agrees_horn : ∃ W : Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder,
+    IsOpen W ∧ Set.range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => (y, (0 : ℝ))) ⊆ W ∧ Set.EqOn chart horn W
   shift : ℝ
   shift_lower : d⁻¹ + 1 < shift
-  neck : NormalizedNeck D.terminal.metric d k
-  chart_eq_neck : ∀ p : neckBuffer d, chart (p.1.1, shift - p.1.2) = neck.chart p
+  neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric d k
+  chart_eq_neck : ∀ p : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer d, chart (p.1.1, shift - p.1.2) = neck.chart p
   scale_eq : neck.scale = (h ^ 2)⁻¹
-  pastMetric : ℝ → SmoothRiemannianMetric NeckCylinderModel (neckBuffer d)
+  pastMetric : ℝ → SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer d)
   pastMetric_inner : ∀ t ∈ Set.Icc (D.endTime - 2 * h ^ 2) D.endTime,
-    ∀ (x : neckBuffer d) (V W : TangentSpace NeckCylinderModel x),
+    ∀ (x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer d) (V W : TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel x),
       (pastMetric t).inner x V W = neck.scale *
-        (D.slab.flow.base.metric t).inner (neck.chart x).1
-          (mfderiv NeckCylinderModel ThreeModel
-            (fun y : neckBuffer d => (neck.chart y).1) x V)
-          (mfderiv NeckCylinderModel ThreeModel
-            (fun y : neckBuffer d => (neck.chart y).1) x W)
+        (D.slab.flow.metric t).inner (neck.chart x).1
+          (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+            (fun y : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer d => (neck.chart y).1) x V)
+          (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+            (fun y : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer d => (neck.chart y).1) x W)
   past_closeness : ∀ t ∈ Set.Icc (D.endTime - 2 * h ^ 2) D.endTime, ∀ m : ℕ, m ≤ k →
-    metricDerivNormSupOn (neckClosedTest d) m (pastMetric t)
-      (roundCylinderMetric.restrictOpen (neckBuffer d))
-      (roundCylinderMetric.restrictOpen (neckBuffer d)) < d
+    metricDerivNormSupOn (DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest d) m (pastMetric t)
+      (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer d))
+      (DifferentialGeometry.Geometry.Neck.StaticCap.roundCylinderMetric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer d)) < d
 
 def historicalNeckRecognition (τ ε d : ℝ) (k : ℕ) (Λ : ℝ) : Prop :=
   0 < d ∧ d < 1 / 4 ∧ 2 * ⌊d⁻¹⌋₊ + 4 ≤ k ∧
@@ -237,21 +239,21 @@ def historicalNeckRecognition (τ ε d : ℝ) (k : ℕ) (Λ : ℝ) : Prop :=
         0 < h → h ≤ H → 2 * h ^ 2 < τ → Λ * (P.coreRadius ^ 2)⁻¹ < (h ^ 2)⁻¹ →
           Nonempty (AdaptedHistoricalNeck D (P.horn c e) d h k)
 
-def cylinderSlab (N : ℝ) : TopologicalSpace.Opens NeckCylinder :=
-  ⟨{x : NeckCylinder | x.2 ∈ Set.Ioo (-N) N},
+def cylinderSlab (N : ℝ) : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder :=
+  ⟨{x : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder | x.2 ∈ Set.Ioo (-N) N},
     isOpen_Ioo.preimage continuous_snd⟩
 
 def backwardCylinderMetric (N : ℝ) (v : Set.Icc (-1 : ℝ) 0) :
-    SmoothRiemannianMetric NeckCylinderModel (↥(cylinderSlab N)) :=
-  (shrinkingCylinderMetric ⟨(v : ℝ), Set.mem_Iio.mpr (by
+    SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel (↥(cylinderSlab N)) :=
+  (DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric ⟨(v : ℝ), Set.mem_Iio.mpr (by
       have hv : (v : ℝ) ≤ 0 := v.2.2
       linarith)⟩).restrictOpen
     (cylinderSlab N)
 
 def normalizedFlowMetricAt (D : OneStepIncoming.{u}) (Q v : ℝ) :
-    SmoothRiemannianMetric ThreeModel ↥D.slab.terminalRegularOpen :=
+    SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel ↥D.slab.terminalRegularOpen :=
   if v = 0 then D.terminal.metric
-  else (D.slab.flow.base.metric (D.endTime + v / Q)).restrictOpen
+  else (D.slab.flow.metric (D.endTime + v / Q)).restrictOpen
     D.slab.terminalRegularOpen
 
 def hornCylinderLimit (ε Λ : ℝ) : Prop :=
@@ -265,14 +267,14 @@ def hornCylinderLimit (ε Λ : ℝ) : Prop :=
         ∀ᶠ n in atTop,
           ∃ (chart : C(↥(cylinderSlab N), ↥D.slab.terminalRegularOpen))
             (scaled : Set.Icc (-1 : ℝ) 0 →
-              SmoothRiemannianMetric NeckCylinderModel (↥(cylinderSlab N))),
+              SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel (↥(cylinderSlab N))),
             (∀ (v : Set.Icc (-1 : ℝ) 0) (z : ↥(cylinderSlab N))
-                (V W : TangentSpace NeckCylinderModel z),
+                (V W : TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel z),
               (scaled v).inner z V W = metricScalarAt D.terminal.metric (x (block n)) *
                 (normalizedFlowMetricAt D (metricScalarAt D.terminal.metric (x (block n)))
                   (z.1.2)).inner (chart z)
-                  (mfderiv NeckCylinderModel ThreeModel chart z V)
-                  (mfderiv NeckCylinderModel ThreeModel chart z W)) ∧
+                  (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel chart z V)
+                  (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel chart z W)) ∧
             (∀ v : Set.Icc (-1 : ℝ) 0,
               metricDerivNormSupOn (Set.univ : Set ↥(cylinderSlab N)) order (scaled v)
                 (backwardCylinderMetric N v) (backwardCylinderMetric N v) < η)
@@ -299,11 +301,11 @@ structure ProtectedIncomingWitness (D : OneStepIncoming.{u})
   neckCount : ℕ
   neckPrecision : Fin neckCount → ℝ
   neckOrder : Fin neckCount → ℕ
-  neckChart : (i : Fin neckCount) → C(neckBuffer (neckPrecision i),
+  neckChart : (i : Fin neckCount) → C(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (neckPrecision i),
     ↥D.slab.terminalRegularOpen)
-  neckChart_smooth : ∀ i, IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ (neckChart i)
+  neckChart_smooth : ∀ i, IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (neckChart i)
   neck_range_subset : ∀ i, Set.range (neckChart i) ⊆ buffer
-  neck_backward : ∀ i, ∃ (θ : NeckCylinder → ↥D.slab.terminalRegularOpen) (h : ℝ),
+  neck_backward : ∀ i, ∃ (θ : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder → ↥D.slab.terminalRegularOpen) (h : ℝ),
     0 < h ∧ Set.range θ ⊆ buffer ∧
       Nonempty (AdaptedHistoricalNeck D θ (neckPrecision i) h (neckOrder i))
 
@@ -328,27 +330,27 @@ def protectionInput (τ ε Λ : ℝ) : Prop :=
       ((c : ConnectedComponents ↥D.slab.terminalRegularOpen) × P.hornIndex c)
       (fun ie => collar ie.1 ie.2)
 
-structure OneStepPrecision (p : CutoffParameters) (B dCap glob : ℝ) where
+structure OneStepPrecision (p : Surgery.Topology.CutoffParameters) (B dCap glob : ℝ) where
   precision : ℝ
   order : ℕ
   precision_pos : 0 < precision
   precision_shorter : precision < min (1 / 4) (min (p.delta B) (min dCap glob))
   order_lower : max (p.modelOrder + 6) (2 * ⌊precision⁻¹⌋₊ + 4) ≤ order
 
-structure GlobalStepInputs (p : CutoffParameters) (τ ε d : ℝ) (k : ℕ)
+structure GlobalStepInputs (p : Surgery.Topology.CutoffParameters) (τ ε d : ℝ) (k : ℕ)
     (DiscardedCutOpen : Type u → Prop) where
   endInput : TerminalCorePresentationInput.{u} τ ε
   neckInput : historicalNeckRecognition.{u} τ ε d k endInput.lambda
-  pieceInput : ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount),
-    GeometricCutoffRecord H i p → DiscardedCutOpen (H.event i).discarded.Carrier →
+  pieceInput : ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount),
+    Surgery.Topology.GeometricCutoffRecord H i p → DiscardedCutOpen (H.event i).discarded.Carrier →
     (H.event i).discarded.toClosedOrientedManifold.componentwiseConnectedSumStandardFactor
   cylinderInput : hornCylinderLimit.{u} ε endInput.lambda
   protectInput : protectionInput.{u} τ ε endInput.lambda
 
 theorem GlobalStepInputs.component_isPoincareStandard
-    {p : CutoffParameters} {τ ε d : ℝ} {k : ℕ} {DiscardedCutOpen : Type u → Prop}
+    {p : Surgery.Topology.CutoffParameters} {τ ε d : ℝ} {k : ℕ} {DiscardedCutOpen : Type u → Prop}
     (G : GlobalStepInputs.{u} p τ ε d k DiscardedCutOpen)
-    (H : ObservedHistory.{u}) (i : Fin H.eventCount) (R : GeometricCutoffRecord H i p)
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount) (R : Surgery.Topology.GeometricCutoffRecord H i p)
     (hD : DiscardedCutOpen (H.event i).discarded.Carrier)
     (C : ConnectedComponents (H.event i).discarded.Carrier) :
     componentIsPoincareStandard (H.event i).discarded.toClosedOrientedManifold C :=
@@ -356,11 +358,11 @@ theorem GlobalStepInputs.component_isPoincareStandard
     (H.event i).discarded.toClosedOrientedManifold (G.pieceInput H i R hD) C
 
 theorem nonempty_globalStepInputs_of_endInput
-    (p : CutoffParameters) (τ ε d : ℝ) (k : ℕ) (DiscardedCutOpen : Type u → Prop)
+    (p : Surgery.Topology.CutoffParameters) (τ ε d : ℝ) (k : ℕ) (DiscardedCutOpen : Type u → Prop)
     (endInput : TerminalCorePresentationInput.{u} τ ε)
     (neckInput : historicalNeckRecognition.{u} τ ε d k endInput.lambda)
-    (pieceInput : ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount),
-      GeometricCutoffRecord H i p → DiscardedCutOpen (H.event i).discarded.Carrier →
+    (pieceInput : ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount),
+      Surgery.Topology.GeometricCutoffRecord H i p → DiscardedCutOpen (H.event i).discarded.Carrier →
       (H.event i).discarded.toClosedOrientedManifold.componentwiseConnectedSumStandardFactor)
     (cylinderInput : hornCylinderLimit.{u} ε endInput.lambda)
     (protectInput : protectionInput.{u} τ ε endInput.lambda) :
@@ -372,7 +374,7 @@ theorem nonempty_globalStepInputs_of_endInput
      protectInput := protectInput }⟩
 
 theorem not_nonempty_globalStepInputs_of_not_endInput
-    (p : CutoffParameters) (τ ε : ℝ)
+    (p : Surgery.Topology.CutoffParameters) (τ ε : ℝ)
     (h : ¬ Nonempty (TerminalCorePresentationInput.{u} τ ε)) :
     ∀ (d : ℝ) (k : ℕ) (DiscardedCutOpen : Type u → Prop),
       ¬ Nonempty (GlobalStepInputs.{u} p τ ε d k DiscardedCutOpen) := by
@@ -380,16 +382,15 @@ theorem not_nonempty_globalStepInputs_of_not_endInput
   obtain ⟨G⟩ := hF
   exact h ⟨G.endInput⟩
 
-
-def GlobalStepConclusion (p : CutoffParameters) (τ ε d : ℝ) (k : ℕ) (a₀ : ℝ)
+def GlobalStepConclusion (p : Surgery.Topology.CutoffParameters) (τ ε d : ℝ) (k : ℕ) (a₀ : ℝ)
     (DiscardedCutOpen : Type u → Prop)
     (inputs : GlobalStepInputs.{u} p τ ε d k DiscardedCutOpen) : Prop :=
   ∃ hstar : ℝ, 0 < hstar ∧ 2 * hstar ^ 2 < τ ∧
-    ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount),
+    ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount),
       τ ≤ H.time i.succ →
-      Nonempty (GeometricCutoffRecord H i p) →
-      ∃ (K : ObservedHistory.{u}) (j : Fin K.eventCount) (R : GeometricCutoffRecord K j p),
-        j.val = H.eventCount ∧ ObservedHistory.IsPrefixOf H K ∧
+      Nonempty (Surgery.Topology.GeometricCutoffRecord H i p) →
+      ∃ (K : EventData.ObservedHistory.{u}) (j : Fin K.eventCount) (R : Surgery.Topology.GeometricCutoffRecord K j p),
+        j.val = H.eventCount ∧ EventData.ObservedHistory.IsPrefixOf H K ∧
         K.eventCount = H.eventCount + 1 ∧
         τ ≤ K.time (Fin.succ j) ∧
         Nonempty (TerminalCorePresentation (OneStepIncoming.ofRecord R) ε
@@ -403,7 +404,7 @@ def GlobalStepConclusion (p : CutoffParameters) (τ ε d : ℝ) (k : ℕ) (a₀ 
           -3 / (a₀ + 2 * K.time (Fin.succ j)) ≤ metricScalarAt (K.event j).outputMetric x)
 
 theorem GlobalStepConclusion.scale_positive
-    (p : CutoffParameters) (τ ε d : ℝ) (k : ℕ) (a₀ : ℝ)
+    (p : Surgery.Topology.CutoffParameters) (τ ε d : ℝ) (k : ℕ) (a₀ : ℝ)
     (DiscardedCutOpen : Type u → Prop)
     (inputs : GlobalStepInputs.{u} p τ ε d k DiscardedCutOpen)
     (h : GlobalStepConclusion p τ ε d k a₀ DiscardedCutOpen inputs) :
@@ -411,8 +412,7 @@ theorem GlobalStepConclusion.scale_positive
   obtain ⟨hstar, hpos, hlt, _⟩ := h
   exact ⟨hstar, hpos, hlt⟩
 
-
-theorem nonempty_globalStepInputs_falseDiscard_iff (p : CutoffParameters) (τ ε d : ℝ)
+theorem nonempty_globalStepInputs_falseDiscard_iff (p : Surgery.Topology.CutoffParameters) (τ ε d : ℝ)
     (k : ℕ) :
     Nonempty (GlobalStepInputs.{u} p τ ε d k fun _ => False) ↔
       ∃ endInput : TerminalCorePresentationInput.{u} τ ε,
@@ -429,4 +429,76 @@ theorem nonempty_globalStepInputs_falseDiscard_iff (p : CutoffParameters) (τ ε
              cylinderInput := hcylinder
              protectInput := hprotect }⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold Set
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+theorem not_globalStepConclusion_of_empty
+    (p : Surgery.Topology.CutoffParameters) (τ ε d : ℝ) (k : ℕ) (a₀ : ℝ)
+    (DiscardedCutOpen : Type u → Prop)
+    (inputs : GlobalStepInputs.{u} p τ ε d k DiscardedCutOpen)
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
+    (htime : τ ≤ H.time i.succ)
+    [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]
+    (hrecord : Nonempty (Surgery.Topology.GeometricCutoffRecord H i p)) :
+    ¬ GlobalStepConclusion p τ ε d k a₀ DiscardedCutOpen inputs := by
+  intro h
+  obtain ⟨hstar, hstar_pos, hstar_time, hstep⟩ := h
+  obtain ⟨K, j, R, hj, hprefix, hcount, hτ, hpres, hradius, hdiscard, hpoincare,
+      hscalar⟩ := hstep H i htime hrecord
+  have hcount_empty := hprefix.eventCount_eq_of_empty
+  omega
+
+end DifferentialGeometry.RicciFlow.Surgery.Contract
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+theorem not_globalStepConclusion_of_false_discard
+    (p : Surgery.Topology.CutoffParameters) (τ ε d : ℝ) (k : ℕ) (a₀ : ℝ)
+    (inputs : GlobalStepInputs.{u} p τ ε d k (fun _ => False))
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
+    (htime : τ ≤ H.time i.succ)
+    (hrecord : Nonempty (Surgery.Topology.GeometricCutoffRecord H i p)) :
+    ¬ GlobalStepConclusion p τ ε d k a₀ (fun _ => False) inputs := by
+  intro h
+  obtain ⟨hstar, hstar_pos, hstar_time, hstep⟩ := h
+  obtain ⟨K, j, R, hj, hprefix, hcount, hτ, hpres, hradius, hdiscard, hpoincare,
+      hscalar⟩ := hstep H i htime hrecord
+  exact hdiscard
+
+end DifferentialGeometry.RicciFlow.Surgery.Contract
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+theorem nonempty_stage_of_globalStepConclusion
+    (p : Surgery.Topology.CutoffParameters) (τ ε d : ℝ) (k : ℕ) (a₀ : ℝ)
+    (DiscardedCutOpen : Type u → Prop)
+    (inputs : GlobalStepInputs.{u} p τ ε d k DiscardedCutOpen)
+    (h : GlobalStepConclusion p τ ε d k a₀ DiscardedCutOpen inputs)
+    (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
+    (htime : τ ≤ H.time i.succ)
+    (hrecord : Nonempty (Surgery.Topology.GeometricCutoffRecord H i p)) :
+    Nonempty (H.stage (Fin.last H.eventCount)).Carrier := by
+  apply not_isEmpty_iff.mp
+  intro hempty
+  exact @not_globalStepConclusion_of_empty p τ ε d k a₀ DiscardedCutOpen inputs H i
+    htime hempty hrecord h
+
+end DifferentialGeometry.RicciFlow.Surgery.Contract
+end

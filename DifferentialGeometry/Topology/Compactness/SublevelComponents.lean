@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Connected.ComponentIn
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Connected.LocallyPathConnected
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+
+public section
 
 open Set
 
@@ -30,7 +34,7 @@ theorem Continuous.exists_isLocalMin_mem_connectedComponentIn_lt
     (subset_closure hxC) hboundary
   exact ⟨p, hp, hmin, hmin.isLocalMin (Filter.mem_of_superset (hC.mem_nhds hp) subset_closure)⟩
 
-theorem Continuous.isPreconnected_lt_of_subsingleton_localMin
+private theorem Continuous.isPreconnected_lt_of_subsingleton_localMin
     {f : X → α} (hf : Continuous f) {a : α} (ha : IsCompact {x | f x ≤ a})
     (hmin : {p | f p < a ∧ IsLocalMin f p}.Subsingleton) :
     IsPreconnected {x | f x < a} := by

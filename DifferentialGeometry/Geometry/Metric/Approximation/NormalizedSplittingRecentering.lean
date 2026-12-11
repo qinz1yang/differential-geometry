@@ -1,11 +1,15 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRecentering
-import DifferentialGeometry.Geometry.Metric.L2Product
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRecentering
+
+@[expose] public section
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X A : Type*} [MetricSpace X] [MetricSpace A]
 variable {p : X} {a₀ : A} {k : ℕ} {ε δ C : ℝ}
@@ -46,4 +50,4 @@ theorem recenterEuclidean_apply
     (φ.recenterEuclidean c hδ hδone hC hε hc).toFun x = WithLp.toLp 2
       ((φ.toFun x).fst - (φ.toFun c).fst, (φ.toFun x).snd) := rfl
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

@@ -2,19 +2,24 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Stabilizer
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Stabilizer
+public import Mathlib.Analysis.Complex.Trigonometric
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
 namespace DifferentialGeometry.ParabolicRegions
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open BoundaryFixedPoints BoundaryStabilizer BusemannCocycle
-open ElementaryGroups AsymptoticRays
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann
+open AsymptoticRays
 
 variable {n : ℕ}
 
@@ -130,7 +135,7 @@ theorem region_mono (hn : 1 ≤ n) (Γ : Subgroup (PO n 1)) {r ε : ℝ}
 
 theorem region_subset_compl_thickPart (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (ε : ℝ) (ξ : BoundaryH n) :
-    region hn Γ ε ξ ⊆ (LatticeCompactness.thickPart hn Γ ε)ᶜ := by
+    region hn Γ ε ξ ⊆ (Lattices.thickPart hn Γ ε)ᶜ := by
   rintro x ⟨g, hg, hx⟩ hthick
   have hne : g ≠ 1 := fun h => hg.ne_one (congrArg Subtype.val h)
   have hle := hthick g hne
@@ -145,7 +150,7 @@ theorem isOpen_region (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     simp only [region, mem_ofPred_eq, mem_iUnion, dist_comm x, exists_prop]
   rw [he]
   exact isOpen_iUnion fun g => isOpen_iUnion fun _ =>
-    isOpen_lt (LatticeCompactness.continuous_displacement hn g) continuous_const
+    isOpen_lt (Lattices.continuous_displacement hn g) continuous_const
 
 theorem center_eq_of_mem_regions (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (hΓ : IsDiscrete (SetLike.coe Γ)) (ε : ℝ)
@@ -252,7 +257,7 @@ theorem isClosed_closedRegion (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
   apply ((locallyFinite_displacement_sublevels hn Γ hΓ r).comp_injective
     (Subtype.val_injective (p := fun g : Γ => IsParabolicAt hn (g : PO n 1) ξ))).isClosed_iUnion
   intro g
-  have hc := LatticeCompactness.continuous_displacement hn ((g : Γ) : PO n 1)
+  have hc := Lattices.continuous_displacement hn ((g : Γ) : PO n 1)
   have hc' : Continuous (fun x : HUpper n =>
       dist ((poMulAction hn).smul ((g : Γ) : PO n 1) x) x) := by
     simpa only [dist_comm] using hc
@@ -325,7 +330,7 @@ theorem cosh_displacement_rayTo_sub_one (hn : 1 ≤ n) (g : PO n 1) (ξ : Bounda
     rw [Real.exp_log (Busemann.neg_lorB_upper_boundary_pos p' ξ),
       Real.exp_log (Busemann.neg_lorB_upper_boundary_pos p ξ)] at h
     exact neg_injective h
-  have he := BoundaryExtension.po_smul_rayTo hn g p ξ t
+  have he := DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.po_smul_rayTo hn g p ξ t
   change (poMulAction hn).smul g (rayTo p ξ t) =
     rayTo ((poMulAction hn).smul g p) ((poBoundaryMulAction hn).smul g ξ) t at he
   rw [hfix] at he
@@ -333,10 +338,10 @@ theorem cosh_displacement_rayTo_sub_one (hn : 1 ≤ n) (g : PO n 1) (ξ : Bounda
   rw [he, cosh_dist_rayTo_rayTo, hpair,
     div_self (lorB_hUpper_boundary_neg p ξ).ne]
   have hE : (Real.cosh t - Real.sinh t) ^ 2 = Real.exp (-(2 * t)) := by
-    rw [cosh_sub_sinh, pow_two, ← Real.exp_add]
+    rw [Real.cosh_sub_sinh, pow_two, ← Real.exp_add]
     congr 1
     ring
-  rw [hE, HyperbolicConvexity.cosh_dist]
+  rw [hE, Geodesic.cosh_dist]
   ring
 
 theorem displacement_rayTo_le (hn : 1 ≤ n) (g : PO n 1) (ξ : BoundaryH n)

@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormTensor
-import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormTensor
+public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
+
+public section
+
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -16,8 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem curvatureDerivativeNorm_scaleMetric (g : SmoothRiemannianMetric I M)
     (c : ℝ) (hc : 0 < c) (k : ℕ) (x : M) :
@@ -29,11 +31,11 @@ theorem curvatureDerivativeNorm_scaleMetric (g : SmoothRiemannianMetric I M)
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     simp only [scaleMetric_inner, Real.sq_sqrt hc.le]
-  have hscale := Geometry.Tensor.sqrt_normSq0S_iterCov_metricRm04_scaleMetric_sq
+  have hscale := DifferentialGeometry.Geometry.Metric.Tensor.sqrt_normSq0S_iterCov_metricRm04_scaleMetric_sq
     g (Real.sqrt c) (Real.sqrt_pos.mpr hc) k x
   rw [hmetric] at hscale
   simpa only [curvatureDerivativeNorm, tensor0SFiberNorm,
-    iteratedMetricCovariantDerivative_rm04_eq, iteratedCurvatureTensor_eq_iterCov,
+    iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor, iteratedCurvatureTensor_eq_iterCov,
     Nat.add_comm 2 k] using hscale
 
 theorem curvatureDerivativeNorm_scaleMetric_inv (g : SmoothRiemannianMetric I M)

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
+
+public section
 
 noncomputable section
 

@@ -1,23 +1,27 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
-import Mathlib.Analysis.Calculus.MeanValue
-open DifferentialGeometry.PDE.RicciFlow
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+public import DifferentialGeometry.Geometry.Curvature.Sections.Trace
+public import DifferentialGeometry.Geometry.Metric.Family.Defs
+public import DifferentialGeometry.Geometry.Metric.Volume.ChartTraceFrame
+public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.Conservation
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow.Evolution.Volume
+
 open scoped Manifold ContDiff
 
 universe u uE uH
@@ -30,10 +34,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
 def reverseFamily
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (T : Real) :
-    DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real where
   metric := fun s => G.metric (T - s)
   connection := fun s => G.connection (T - s)
@@ -41,15 +45,15 @@ def reverseFamily
 
 omit [FiniteDimensional ℝ E] in
 @[simp] theorem reverse_metric
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (T s : Real) :
     (reverseFamily G T).metric s = G.metric (T - s) := by
   rfl
 
 theorem heat_pot_add
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (V u : Real → M → Real) (T a : Real)
     (h : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn D
@@ -101,23 +105,16 @@ theorem heat_pot_add
     have htime : T - (r - a) = T + a - r := by ring
     have hcomp' :
         HasDerivAt (fun s : Real => u (s - a) x)
-          (DifferentialGeometry.Geometry.Curvature.laplacianAt
+          (DifferentialGeometry.Geometry.Operator.Family.laplacianAt
               (I := I) (reverseFamily G T) (r - a) (u (r - a)) x +
             V (r - a) x * u (r - a) x) r := by
       simpa only [Function.comp_def, mul_one] using hcomp
     convert hcomp' using 1
-    all_goals
-      simp only [reverseFamily,
-        DifferentialGeometry.Geometry.Curvature.laplacianAt, htime]
+    simp only [reverseFamily,
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt, htime]
 
 def reverseHeat (T : Real) (u : Real → M → Real) : Real → M → Real :=
   fun s x => u (T - s) x
-
-omit [TopologicalSpace M] in
-@[simp] theorem reverse_heat_apply
-    (T : Real) (u : Real → M → Real) (s : Real) (x : M) :
-    reverseHeat T u s x = u (T - s) x := by
-  rfl
 
 omit [TopologicalSpace M] in
 theorem reverse_deriv
@@ -138,47 +135,47 @@ theorem reverse_deriv
   · ring
 
 theorem conj_heat_forward
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (scalar u : Real → M → Real) (T s : Real) (x : M)
     (hu : DifferentiableAt Real (fun t : Real => u t x) (T - s))
     (hconj : deriv (fun t : Real => u t x) (T - s) =
-      -DifferentialGeometry.Geometry.Curvature.laplacianAt
+      -DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G (T - s) (u (T - s)) x +
         scalar (T - s) x * u (T - s) x) :
     deriv (fun r : Real => reverseHeat T u r x) s =
-      DifferentialGeometry.Geometry.Curvature.laplacianAt
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) (reverseFamily G T) s (reverseHeat T u s) x -
         scalar (T - s) x * reverseHeat T u s x := by
   rw [reverse_deriv T u s x hu, hconj]
   change
-    -(-DifferentialGeometry.Geometry.Curvature.laplacianAt
+    -(-DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G (T - s) (u (T - s)) x +
         scalar (T - s) x * u (T - s) x) =
-      DifferentialGeometry.Geometry.Curvature.laplacianAt
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G (T - s) (u (T - s)) x -
         scalar (T - s) x * u (T - s) x
   ring
 
 theorem conj_heat_backward
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (scalar v : Real → M → Real) (T t : Real) (x : M)
     (hv : DifferentiableAt Real (fun s : Real => v s x) (T - t))
     (hforward : deriv (fun s : Real => v s x) (T - t) =
-      DifferentialGeometry.Geometry.Curvature.laplacianAt
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) (reverseFamily G T) (T - t) (v (T - t)) x -
         scalar t x * v (T - t) x) :
     deriv (fun s : Real => reverseHeat T v s x) t =
-      -DifferentialGeometry.Geometry.Curvature.laplacianAt
+      -DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G t (reverseHeat T v t) x +
         scalar t x * reverseHeat T v t x := by
   rw [reverse_deriv T v t x hv, hforward]
   change
-    -(DifferentialGeometry.Geometry.Curvature.laplacianAt
+    -(DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G (T - (T - t)) (v (T - t)) x -
         scalar t x * v (T - t) x) =
-      -DifferentialGeometry.Geometry.Curvature.laplacianAt
+      -DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G t (v (T - t)) x + scalar t x * v (T - t) x
   rw [show T - (T - t) = t by ring]
   ring
@@ -192,16 +189,16 @@ omit [TopologicalSpace M] in
   rw [show T - (T - s) = s by ring]
 
 def IsConjHeatOn
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (scalar u : Real → M → Real) (T : Real) : Prop :=
   DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn D (reverseFamily G T)
     (fun s x => -scalar (T - s) x) (reverseHeat T u)
 
 theorem conj_heat_of_pot
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (scalar v : Real → M → Real) (T : Real)
     (h : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn D
@@ -210,15 +207,15 @@ theorem conj_heat_of_pot
   simpa only [IsConjHeatOn, reverse_heat_reverse] using h
 
 theorem heat_pot_to_conj
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     (scalar v : Real → M → Real) (T t : Real)
     (h : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn D
       (reverseFamily G T) (fun s x => -scalar (T - s) x) v)
     (ht : T - t ∈ D.regular) (x : M) :
     HasDerivAt (fun s : Real => reverseHeat T v s x)
-      (-DifferentialGeometry.Geometry.Curvature.laplacianAt
+      (-DifferentialGeometry.Geometry.Operator.Family.laplacianAt
           (I := I) G t (reverseHeat T v t) x +
         scalar t x * reverseHeat T v t x) t := by
   have hsub : HasDerivAt (fun s : Real => T - s) (-1) t := by
@@ -228,140 +225,14 @@ theorem heat_pot_to_conj
   have hcomp := (h.equation (T - t) ht x).comp t hsub
   convert hcomp using 1 <;> try rfl
   change
-      -DifferentialGeometry.Geometry.Curvature.laplacianAt
+      -DifferentialGeometry.Geometry.Operator.Family.laplacianAt
             (I := I) G t (v (T - t)) x + scalar t x * v (T - t) x =
-        (DifferentialGeometry.Geometry.Curvature.laplacianAt
+        (DifferentialGeometry.Geometry.Operator.Family.laplacianAt
             (I := I) G (T - (T - t)) (v (T - t)) x +
           -scalar (T - (T - t)) x * v (T - t) x) * -1
   rw [show T - (T - t) = t by ring]
   ring
 
-theorem conj_heat_mass_deriv
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
-      (I := I) (M := M) Real)
-    (scalar u : Real → M → Real) {t : Real}
-    (hg : MetricFamilyRegularAt (I := I)
-      (metricFamilyForMeasure (I := I) (M := M) G) t)
-    (huRegularity : FunctionRegularAt u t)
-    (huSmooth : ContMDiff I 𝓘(Real, Real) ∞ (u t))
-    (htrace : ∀ x : M, traceTimeDerivMetricAt (I := I) G t x =
-      (-2 : Real) * scalar t x)
-    (hconj : ∀ x : M,
-      deriv (fun s : Real => u s x) t =
-        -ΔG (I := I) (G.metric t) ⟨_, huSmooth⟩ x + scalar t x * u t x) :
-    HasDerivAt
-      (fun s : Real =>
-        ∫ x, u s x ∂(volumeMeasureFamily (I := I) (M := M) G s))
-      0 t := by
-  have hvariation :=
-    volume_variation_ricciFlow_at (I := I) (M := M) G scalar hg huRegularity htrace
-  have hgreen :=
-    integral_smul_laplacian_sub_eq_zero_family
-      (I := I) (M := M) (fun s : Real => G.metric s)
-      (f := fun _ : M => (1 : Real)) (h := u t)
-      contMDiff_const huSmooth t
-  have hlap :
-      ∫ x, ΔG (I := I) (G.metric t) ⟨_, huSmooth⟩ x
-        ∂(volumeMeasureFamily (I := I) (M := M) G t) = 0 := by
-    have hconst (x : M) :
-        ΔG (I := I) (G.metric t) ⟨fun _ : M => (1 : Real), contMDiff_const⟩ x = 0 := by
-      convert Δ_g_const (I := I) (G.metric t) 1 x
-      rfl
-    simp only [one_mul, hconst, mul_zero, sub_zero] at hgreen
-    change
-      (∫ (x : M), ΔG (I := I) (G.metric t) ⟨u t, huSmooth⟩ x
-        ∂(riemannianMeasureFamily (I := I) (M := M) (fun s => G.metric s) t)) = 0
-    exact hgreen
-  have hmass :
-      (∫ x, (deriv (fun s : Real => u s x) t - scalar t x * u t x)
-        ∂(volumeMeasureFamily (I := I) (M := M) G t)) = 0 := by
-    calc
-      (∫ x, (deriv (fun s : Real => u s x) t - scalar t x * u t x)
-          ∂(volumeMeasureFamily (I := I) (M := M) G t)) =
-          ∫ x, -ΔG (I := I) (G.metric t) ⟨_, huSmooth⟩ x
-            ∂(volumeMeasureFamily (I := I) (M := M) G t) := by
-        apply integral_congr_ae
-        filter_upwards with x
-        rw [hconj x]
-        ring
-      _ = 0 := by rw [integral_neg, hlap, neg_zero]
-  exact hvariation.congr_deriv hmass
-
-theorem conj_heat_mass_eq
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
-      (I := I) (M := M) Real)
-    (scalar u : Real → M → Real) {a b : Real} (hab : a ≤ b)
-    (hg : MetricFamilyRegularAt (I := I)
-      (metricFamilyForMeasure (I := I) (M := M) G) a)
-    (huRegularity : FunctionRegularAt u a)
-    (huSmooth : ∀ t ∈ Set.Icc a b,
-      ContMDiff I 𝓘(Real, Real) ∞ (u t))
-    (htrace : ∀ t ∈ Set.Icc a b, ∀ x : M,
-      traceTimeDerivMetricAt (I := I) G t x = (-2 : Real) * scalar t x)
-    (hconj : ∀ (t : Real) (ht : t ∈ Set.Icc a b) (x : M),
-      deriv (fun s : Real => u s x) t =
-        -ΔG (I := I) (G.metric t) ⟨u t, huSmooth t ht⟩ x +
-          scalar t x * u t x) :
-    (∫ x, u b x ∂(volumeMeasureFamily (I := I) (M := M) G b)) =
-      ∫ x, u a x ∂(volumeMeasureFamily (I := I) (M := M) G a) := by
-  let mass : Real → Real := fun t =>
-    ∫ x, u t x ∂(volumeMeasureFamily (I := I) (M := M) G t)
-  have huRegularityAt : ∀ t : Real, FunctionRegularAt u t := fun _ =>
-    { hasDerivAt_time := huRegularity.hasDerivAt_time
-      continuous_joint := huRegularity.continuous_joint
-      continuous_deriv_joint := huRegularity.continuous_deriv_joint }
-  have hderiv : ∀ t ∈ Set.Icc a b, HasDerivAt mass 0 t := by
-    intro t ht
-    simpa only [mass] using
-      conj_heat_mass_deriv (I := I) (M := M) G scalar u (t := t)
-        (hg.at_any t) (huRegularityAt t) (huSmooth t ht) (htrace t ht)
-        (hconj t ht)
-  have hdiff : DifferentiableOn Real mass (Set.Icc a b) := by
-    intro t ht
-    exact (hderiv t ht).differentiableAt.differentiableWithinAt
-  have hconst : ∀ t ∈ Set.Icc a b, mass t = mass a :=
-    constant_of_has_deriv_right_zero hdiff.continuousOn (fun t ht =>
-      (hderiv t ⟨ht.1, le_of_lt ht.2⟩).hasDerivWithinAt)
-  simpa only [mass] using hconst b (Set.right_mem_Icc.mpr hab)
-
-theorem conj_heat_mass_one
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
-      (I := I) (M := M) Real)
-    (scalar u : Real → M → Real) {a b : Real}
-    (hg : MetricFamilyRegularAt (I := I)
-      (metricFamilyForMeasure (I := I) (M := M) G) a)
-    (huRegularity : FunctionRegularAt u a)
-    (huSmooth : ∀ t ∈ Set.Icc a b,
-      ContMDiff I 𝓘(Real, Real) ∞ (u t))
-    (htrace : ∀ t ∈ Set.Icc a b, ∀ x : M,
-      traceTimeDerivMetricAt (I := I) G t x = (-2 : Real) * scalar t x)
-    (hconj : ∀ (t : Real) (ht : t ∈ Set.Icc a b) (x : M),
-      deriv (fun s : Real => u s x) t =
-        -ΔG (I := I) (G.metric t) ⟨u t, huSmooth t ht⟩ x +
-          scalar t x * u t x)
-    (hmass : (∫ x, u b x ∂(volumeMeasureFamily (I := I) (M := M) G b)) = 1) :
-    ∀ t ∈ Set.Icc a b,
-      (∫ x, u t x ∂(volumeMeasureFamily (I := I) (M := M) G t)) = 1 := by
-  intro t ht
-  have huRegularityAt : FunctionRegularAt u t :=
-    { hasDerivAt_time := huRegularity.hasDerivAt_time
-      continuous_joint := huRegularity.continuous_joint
-      continuous_deriv_joint := huRegularity.continuous_deriv_joint }
-  have hmass_eq :=
-    conj_heat_mass_eq (I := I) (M := M) G scalar u ht.2
-      (hg.at_any t) huRegularityAt
-      (fun s hs => huSmooth s ⟨ht.1.trans hs.1, hs.2⟩)
-      (fun s hs x => htrace s ⟨ht.1.trans hs.1, hs.2⟩ x)
-      (fun s hs x => by
-        simpa using hconj s ⟨ht.1.trans hs.1, hs.2⟩ x)
-  calc
-    (∫ x, u t x ∂(volumeMeasureFamily (I := I) (M := M) G t)) =
-        ∫ x, u b x ∂(volumeMeasureFamily (I := I) (M := M) G b) := hmass_eq.symm
-    _ = 1 := hmass
-
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.VertexMap
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+module
+
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+public import DifferentialGeometry.Topology.Simplex.VertexMap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +13,6 @@ open Convexity.StdSimplex
 namespace DifferentialGeometry.Simplex
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
-
 
 def reindexHomeomorph (e : ι ≃ κ) : coordinateSet ℝ ι ≃ₜ coordinateSet ℝ κ where
   toFun x := ⟨fun j ↦ x.val (e.symm j), ⟨fun j ↦ x.prop.1 (e.symm j),
@@ -32,16 +34,13 @@ def reindexHomeomorph (e : ι ≃ κ) : coordinateSet ℝ ι ≃ₜ coordinateSe
     apply Continuous.subtype_mk
     exact continuous_pi (fun i ↦ (continuous_apply (e i)).comp continuous_subtype_val)
 
-
 @[simp]
 theorem reindexHomeomorph_apply (e : ι ≃ κ) (x : coordinateSet ℝ ι) (j : κ) :
     (reindexHomeomorph e x).val j = x.val (e.symm j) := rfl
 
-
 @[simp]
 theorem reindexHomeomorph_symm_apply (e : ι ≃ κ) (y : coordinateSet ℝ κ) (i : ι) :
     ((reindexHomeomorph e).symm y).val i = y.val (e i) := rfl
-
 
 theorem reindexHomeomorph_mem_boundary (e : ι ≃ κ) (x : coordinateSet ℝ ι) :
     reindexHomeomorph e x ∈ boundary κ ↔ x ∈ boundary ι := by
@@ -50,7 +49,6 @@ theorem reindexHomeomorph_mem_boundary (e : ι ≃ κ) (x : coordinateSet ℝ ι
     exact ⟨e.symm j, hj⟩
   · rintro ⟨i, hi⟩
     exact ⟨e i, by simpa only [reindexHomeomorph_apply, e.symm_apply_apply] using hi⟩
-
 
 theorem vertexMap_reindex {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (e : ι ≃ κ) (v : κ → E) (x : coordinateSet ℝ ι) :

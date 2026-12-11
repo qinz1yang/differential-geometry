@@ -1,5 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldHomologyGenerator
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldLocalCapDuality
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldHomologyGenerator
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldLocalCapDuality
+
+@[expose] public section
+
 noncomputable section
 
 open CategoryTheory Module Set

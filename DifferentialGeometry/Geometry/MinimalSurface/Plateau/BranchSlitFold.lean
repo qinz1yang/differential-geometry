@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitArea
-import DifferentialGeometry.Topology.Planar.BranchSlitChart
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitRegularBuffer
-import DifferentialGeometry.Topology.Planar.SlitSeamCharts
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseConormal
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitArea
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitRegularBuffer
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
+public import DifferentialGeometry.Topology.Planar.BranchSlitChart
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+public import Mathlib.Order.CompletePartialOrder
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,8 +17,8 @@ open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Planar.SlitRegluing
 open DifferentialGeometry.Topology.Planar.SlitSeamCharts
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
@@ -25,9 +28,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
 omit [T3Space M] in
-/-- Algebraic identification of the actual pasted disk on its original source
-patch. The filling and replacement identities are exactly the conclusions of
-`exists_actual_branch_slit_filling`; no continuity of the raw slit map is used. -/
 private theorem slit_pasted_value
     (u d v : C(closedDisk, M)) (e S : OpenPartialHomeomorph ℂ ℂ)
     {R : ℝ} (hR : 0 < R)
@@ -79,9 +79,6 @@ private theorem slit_pasted_value
       rw [hscale, (hSnorm w hw).2.2.1]
 
 omit [T3Space M] in
-/-- Transport the finite-map closed-cell equations to the actual disk cut out
-of the globally pasted replacement. The affine equations will be supplied by
-the single literal `SlitSeamCharts` construction. -/
 private theorem slit_pasted_halfdisk_identities
     (u v : C(closedDisk, M)) (e S : OpenPartialHomeomorph ℂ ℂ)
     {R : ℝ} (T Bplus Bminus : ℂ → ℂ)
@@ -106,7 +103,7 @@ private theorem slit_pasted_halfdisk_identities
   let d := diskThroughSourceChart v χ hχsrc
   have hball {w : ℂ} (hw : w ∈ closedHalfDisk 0 (1 / 4)) :
       w ∈ Metric.closedBall (0 : ℂ) 1 :=
-    Metric.closedBall_subset_closedBall (by norm_num) hw.2
+    _root_.Metric.closedBall_subset_closedBall (by norm_num) hw.2
   have hbar {w : ℂ} (hw : w ∈ Metric.closedBall (0 : ℂ) 1) :
       conj w ∈ Metric.closedBall (0 : ℂ) 1 := by
     simpa only [Metric.mem_closedBall, dist_zero_right, Complex.norm_conj] using hw
@@ -124,39 +121,8 @@ private theorem slit_pasted_halfdisk_identities
     rw [hd (conj w) (hbar (hball hw)), hV (T (conj w)) (hT (hbar (hball hw)))]
     exact hminus w (hball hw) hw.1
 
-private theorem slit_fold_uniqueMDiff {r : ℝ} (hr : 0 < r) :
-    UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 r) := by
-  apply UniqueDiffOn.uniqueMDiffOn
-  apply uniqueDiffOn_convex
-    ((convex_halfSpace_im_ge 0).inter (convex_closedBall (0 : ℂ) r))
-  have hinside : (openHalfDisk 0 r : Set ℂ) ⊆ interior (closedHalfDisk 0 r) := by
-    intro z hz
-    apply mem_interior_iff_mem_nhds.mpr
-    exact mem_of_superset ((openHalfDisk 0 r).isOpen.mem_nhds hz)
-      (fun q hq => ⟨(show 0 < q.im from hq.1).le, Metric.ball_subset_closedBall hq.2⟩)
-  refine ⟨(r / 2 : ℂ) * Complex.I, hinside ?_⟩
-  constructor
-  · change 0 < ((r / 2 : ℂ) * Complex.I).im
-    simp only [Complex.mul_I_im, Complex.div_ofNat_re, Complex.ofReal_re]
-    positivity
-  · rw [Metric.mem_ball, dist_eq_norm, Complex.ofReal_zero, sub_zero]
-    simp only [norm_mul, Complex.norm_I, mul_one, norm_div,
-      Complex.norm_real, Real.norm_eq_abs, Complex.norm_ofNat]
-    rw [abs_of_pos hr]
-    linarith
-
-omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M] in
-private theorem slit_fold_mfderivWithin_congr {F G : ℂ → M} {H : Set ℂ}
-    (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H) :
-    (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H z) =
-      (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) G H z) := by
-  have hd := mfderivWithin_congr_of_mem (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, E)) heq hz
-  ext w
-  simpa only [ContinuousLinearMap.comp_apply] using!
-    congrArg (fun D : ℂ →L[ℝ] E => D w) hd
-
 omit [FiniteDimensional ℝ E] [T3Space M] in
-private theorem slit_fold_conormal_congr
+theorem inwardConormalWithin_congr
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F G : ℂ → M} {H : Set ℂ}
     (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H) :
     (inwardConormalWithin g F H z : E) = (inwardConormalWithin g G H z : E) := by
@@ -164,7 +130,7 @@ private theorem slit_fold_conormal_congr
     (Real.sqrt (g.inner q (D 1) (D 1)) *
       tangentTwoJacobian g (x := q) (D 1) (D Complex.I))⁻¹ •
       (g.inner q (D 1) (D 1) • D Complex.I - g.inner q (D 1) (D Complex.I) • D 1)
-  have h := congrArg₂ Q (heq hz) (slit_fold_mfderivWithin_congr heq hz)
+  have h := congrArg₂ Q (heq hz) (seam_mfderivWithin_congr heq hz)
   simpa only [Q, inwardConormalWithin, gramWithin, densityWithin, partialWithin] using! h
 
 private theorem slit_fold_chart_fderiv_bijective
@@ -196,16 +162,12 @@ private theorem slit_fold_sheet_regular
   have hdU := (hU.contMDiffAt
     (Metric.isOpen_ball.mem_nhds (htarget (ψ.map_source' (hsource hz))))).mdifferentiableAt
       (by simp)
-  rw [mfderivWithin_eq_mfderiv (slit_fold_uniqueMDiff hr z hz) (hdU.comp z hdψ),
+  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero hr z hz) (hdU.comp z hdψ),
     mfderiv_comp z hdU hdψ]
   exact (hiU (ψ z) (ψ.map_source' (hsource hz))).comp
     ((ψ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hsource hz)).mfderivToContinuousLinearEquiv (by simp)).injective
 
-
 omit [T3Space M] in
-/-- Construct the three actual source charts from the one supplied punctured
-chart and the one regular-buffer parameter. Their total functions stay literal
-after the two sheet charts are restricted to a unit parameter ball. -/
 private theorem slit_regular_charts
     {u : C(closedDisk, M)}
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension u) (Metric.ball 0 1))
@@ -249,7 +211,7 @@ private theorem slit_regular_charts
   have hψsrc : Metric.closedBall (0 : ℂ) (2 * (1 / 4 : ℝ)) ⊆ ψ₁.source ∩ ψ₂.source := by
     intro w hw
     have hw1 : w ∈ Metric.closedBall (0 : ℂ) 1 :=
-      Metric.closedBall_subset_closedBall (by norm_num) hw
+      _root_.Metric.closedBall_subset_closedBall (by norm_num) hw
     have hwopen : w ∈ Metric.ball (0 : ℂ) 1 :=
       Metric.closedBall_subset_ball (by norm_num) hw
     exact ⟨⟨⟨mem_univ _, (hbuffer w hw1).1⟩, hwopen⟩,
@@ -278,10 +240,6 @@ private theorem slit_regular_charts
     simpa only [Complex.ofReal_div, Complex.ofReal_ofNat, Complex.ofReal_neg, neg_div] using
       congrArg κ (DifferentialGeometry.Topology.Planar.SlitSeamCharts.centers ell η).2.2
 
-/-- The existing local fold variation applied to the exact replacement. This
-private receiving step is called only after the literal filling and its area
-identity have been constructed. `univ` is the same Morrey target, not a change
-of metric or an assertion of ambient original-metric minimality. -/
 private theorem slit_fold_contradiction
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
@@ -313,6 +271,11 @@ private theorem slit_fold_contradiction
   change EqOn (diskExtension d) (diskExtension u ∘ ψ₁) (closedHalfDisk 0 (1 / 4)) →
     EqOn (diskExtension d ∘ conj) (diskExtension u ∘ ψ₂) (closedHalfDisk 0 (1 / 4)) → False
   intro hF₁ hF₂
+  have hinj_of_eq : ∀ {D₁ D₂ : ℂ →L[ℝ] E}, D₁ = D₂ →
+      Function.Injective D₂ → Function.Injective D₁ := by
+    intro D₁ D₂ hD hi
+    cases hD
+    exact hi
   have hquarter : (0 : ℝ) < 1 / 4 := by norm_num
   have hzbuffer : (0 : ℂ) ∈ Metric.closedBall (0 : ℂ) (2 * (1 / 4 : ℝ)) := by
     simp only [Metric.mem_closedBall, dist_self]
@@ -332,32 +295,26 @@ private theorem slit_fold_contradiction
       (fun _ hz => slit_fold_chart_fderiv_bijective ψ₂ hz) hseam
   have hHsrc : closedHalfDisk 0 (1 / 4) ⊆ ψ₁.source ∩ ψ₂.source := by
     intro z hz
-    exact hbuffer (Metric.closedBall_subset_closedBall (by norm_num) hz.2)
+    exact hbuffer (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz.2)
   obtain ⟨hreg₁, hi₁⟩ := slit_fold_sheet_regular hu.smoothInterior ψ₁ hrank₁ hquarter
     (fun _ hz => (hHsrc hz).1) htarget₁
   obtain ⟨hreg₂, hi₂⟩ := slit_fold_sheet_regular hu.smoothInterior ψ₂ hrank₂ hquarter
     (fun _ hz => (hHsrc hz).2) htarget₂
-  have hd₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension d)
+  have hd₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (↑(⊤ : ℕ∞) : ℕ∞ω) (diskExtension d)
       (closedHalfDisk 0 (1 / 4)) := hreg₁.congr hF₁
-  have hd₂ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension d ∘ conj)
+  have hd₂ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (↑(⊤ : ℕ∞) : ℕ∞ω) (diskExtension d ∘ conj)
       (closedHalfDisk 0 (1 / 4)) := hreg₂.congr hF₂
   have hdi₁ : ∀ z ∈ closedHalfDisk 0 (1 / 4), Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) (closedHalfDisk 0 (1 / 4)) z) := by
     intro z hz
-    have hD := slit_fold_mfderivWithin_congr (E := E) hF₁ hz
-    intro x y hxy
-    apply hi₁ z hz
-    exact (congrArg (fun L : ℂ →L[ℝ] E => L x) hD).symm.trans
-      (hxy.trans (congrArg (fun L : ℂ →L[ℝ] E => L y) hD))
+    have hD := seam_mfderivWithin_congr (E := E) hF₁ hz
+    exact hinj_of_eq hD (hi₁ z hz)
   have hdi₂ : ∀ z ∈ closedHalfDisk 0 (1 / 4), Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d ∘ conj)
         (closedHalfDisk 0 (1 / 4)) z) := by
     intro z hz
-    have hD := slit_fold_mfderivWithin_congr (E := E) hF₂ hz
-    intro x y hxy
-    apply hi₂ z hz
-    exact (congrArg (fun L : ℂ →L[ℝ] E => L x) hD).symm.trans
-      (hxy.trans (congrArg (fun L : ℂ →L[ℝ] E => L y) hD))
+    have hD := seam_mfderivWithin_congr (E := E) hF₂ hz
+    exact hinj_of_eq hD (hi₂ z hz)
   have hzero : (0 : ℂ) ∈ closedHalfDisk 0 (1 / 4) := by
     refine ⟨(show 0 ≤ (0 : ℂ).im from le_rfl), ?_⟩
     simpa only [Metric.mem_closedBall, Complex.ofReal_zero, dist_self] using hquarter.le
@@ -367,9 +324,13 @@ private theorem slit_fold_contradiction
     change (fun x y : E => x + y)
       (inwardConormalWithin g (diskExtension d) (closedHalfDisk 0 (1 / 4)) 0)
       (inwardConormalWithin g (diskExtension d ∘ conj) (closedHalfDisk 0 (1 / 4)) 0) ≠ 0
-    rw [slit_fold_conormal_congr g hF₁ hzero, slit_fold_conormal_congr g hF₂ hzero]
-    exact hnonzero
-  have hdcenter : diskExtension d 0 ∈ interior (Set.univ : Set M) := by simp
+    intro hzeroFold
+    apply hnonzero
+    exact (congrArg₂ (fun x y : E => x + y)
+      (inwardConormalWithin_congr g hF₁ hzero)
+      (inwardConormalWithin_congr g hF₂ hzero)).symm.trans hzeroFold
+  have hdcenter : diskExtension d 0 ∈ interior (Set.univ : Set M) := by
+    simp only [interior_univ, mem_univ]
   have hopenClosed : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ closedHalfDisk 0 (1 / 4) :=
     fun z hz => ⟨(show 0 < z.im from hz.1).le, Metric.ball_subset_closedBall hz.2⟩
   have hψsrc : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ ψ₁.source ∩ ψ₂.source :=
@@ -382,9 +343,9 @@ private theorem slit_fold_contradiction
       (ψ₂.contMDiffOn_toFun.mono (fun _ hz => (hψsrc hz).2))
       (fun _ hz => htarget₁ (ψ₁.map_source' (hψsrc hz).1))
       (fun _ hz => htarget₂ (ψ₂.map_source' (hψsrc hz).2))
-      (fun _ hz => ((ψ₁.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hψsrc hz).1).mfderivToContinuousLinearEquiv
+      (fun _ hz => ((ψ₁.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (↑(⊤ : ℕ∞) : ℕ∞ω) (hψsrc hz).1).mfderivToContinuousLinearEquiv
         (by simp)).bijective)
-      (fun _ hz => ((ψ₂.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hψsrc hz).2).mfderivToContinuousLinearEquiv
+      (fun _ hz => ((ψ₂.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (↑(⊤ : ℕ∞) : ℕ∞ω) (hψsrc hz).2).mfderivToContinuousLinearEquiv
         (by simp)).bijective)
       (hF₁.mono hopenClosed) (hF₂.mono hopenClosed) hdcenter hfold
   have hopen : Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im} ⊆
@@ -406,7 +367,9 @@ private theorem slit_fold_contradiction
   obtain ⟨w, K, hwLip, hwtrace, _, hwarea⟩ :=
     exists_disk_area_lt_of_chart_fold_divergence_neg g v hvLip χ (by simp) hχsrc hχinside
       (Set.subset_univ _) Φ hΦ hΦzero Y hY hvelocity 0 r
-      (by simp only [Complex.ofReal_zero, norm_zero, zero_add]; linarith)
+      (by
+        simp only [Complex.ofReal_zero, norm_zero, zero_add]
+        exact hrsmall.trans_lt (by norm_num))
       hfix hΦW (hd₁.mono (hopen.trans hopenClosed)) (hd₂.mono (hopen.trans hopenClosed))
       hrankd₁ hrankd₂ hnegative
   have hwJordan : DiskWeakJordanTrace γ w := by
@@ -415,11 +378,7 @@ private theorem slit_fold_contradiction
   have hmin := hu.minimizesLipschitz w hwJordan ⟨K, hwLip⟩
   exact (not_lt_of_ge hmin) (hwarea.trans_eq hvArea)
 
-/-- A finite slit replacement of the same disk rules out a transverse regular
-pair on its retained nodal arc. The replacement and its area equality are
-constructed in the original metric. The straightening is required to be smooth
-only away from the center; its total maps stay those of the supplied witness. -/
-theorem IsMorreyDisk.not_transverse_of_actual_slit_straightening
+theorem IsMorreyDisk.not_transverse_of_slit_straightening
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     (hdim : Module.finrank ℝ E = 3)
@@ -460,7 +419,7 @@ theorem IsMorreyDisk.not_transverse_of_actual_slit_straightening
   obtain ⟨χ₀, d₀, v, _C, A, hχ₀, hχ₀inv, _hχ₀src, _hχ₀inside,
     _hphysical, hd₀, _hd₀Lip, _hd₀boundary, _hd₀range, hvLip, hvTrace, _hvRange,
     hvPatch, _hvOutside, _hvSubtraction, _hd₀Area, hvArea⟩ :=
-    exists_actual_branch_slit_filling_same_area g u huLip e S hR he hei heSource heBall
+    exists_branch_slit_filling_same_area g u huLip e S hR he hei heSource heBall
       hSnorm hSLip hSiLip hpair
   have hvValue := slit_pasted_value u d₀ v e S hR heSource heBall hSnorm
     χ₀ hχ₀ hχ₀inv hd₀ hvPatch

@@ -1,13 +1,17 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
-import DifferentialGeometry.Analysis.Integration.Measure.LocallyInjective
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Analysis.Integration.Measure.LocallyInjective
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
+
+@[expose] public section
 
 noncomputable section
 
 open Set Function Filter MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -16,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite �
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance AreaInequality.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -43,7 +47,7 @@ private theorem exists_isOpen_injOn_of_paramDensity_ne_zero
     intro h0
     apply hJ
     have hy : f x ∈ (trivializationAt E (TangentSpace I) y₀).baseSet := by
-      rw [trivializationAt_baseSet_eq_chartAt_source (I := I)]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I)]
       exact mem_chart_source H (f x)
     rw [paramDensity_eq_abs_det_mul_chartDensity_of_mdifferentiableAt (I := I) g f hmd y₀ hy]
     change |(fderiv ℝ φ x).det| * _ = 0
@@ -63,7 +67,7 @@ private theorem exists_isOpen_injOn_of_paramDensity_ne_zero
 private theorem riemannianVolumeMeasure_image_paramDensity_zero
     (g : SmoothRiemannianMetric I M) {f : E → M} {U : Set E} (hU : IsOpen U)
     (hf : ContMDiffOn 𝓘(ℝ, E) I 1 f U) :
-    riemannianVolumeMeasure (I := I) (M := M) g
+    Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
       (f '' {x | x ∈ U ∧ paramDensity (I := I) g f x = 0}) = 0 := by
   let V : Set E := U ∩ paramDensity (I := I) g f ⁻¹' {0}ᶜ
   have hVopen : IsOpen V :=
@@ -99,15 +103,15 @@ private theorem lintegral_image_le_of_injOn
     (g : SmoothRiemannianMetric I M) {f : E → M} {U P : Set E}
     (hU : IsOpen U) (hP : MeasurableSet P) (hPU : P ⊆ U)
     (hf : ContMDiffOn 𝓘(ℝ, E) I 1 f U) (hinj : InjOn f P) (φ : M → ℝ≥0∞) :
-    ∫⁻ y in f '' P, φ y ∂riemannianVolumeMeasure (I := I) (M := M) g ≤
+    ∫⁻ y in f '' P, φ y ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g ≤
       ∫⁻ x in P, ENNReal.ofReal (paramDensity (I := I) g f x) * φ (f x)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
   have hJ : AEMeasurable (fun x => ENNReal.ofReal (paramDensity (I := I) g f x))
-      ((modelHaar (E := E)).restrict P) :=
+      ((Chart.modelHaar (E := E)).restrict P) :=
     (((continuousOn_paramDensity (I := I) g hU hf).mono hPU).aemeasurable hP).ennreal_ofReal
-  rw [← map_withDensity_paramDensity (I := I) g hU hP hPU hf hinj,
+  rw [← Analysis.Measure.Parametric.map_withDensity_paramDensity (I := I) g hU hP hPU hf hinj,
     withDensity_congr_ae hJ.ae_eq_mk]
-  have hfm := (hf.continuousOn.mono hPU).aemeasurable (μ := modelHaar (E := E)) hP
+  have hfm := (hf.continuousOn.mono hPU).aemeasurable (μ := Chart.modelHaar (E := E)) hP
   refine (lintegral_map_le _
     (hfm.mono_ac (withDensity_absolutelyContinuous _ _))).trans ?_
   refine (lintegral_withDensity_le_lintegral_mul _ hJ.measurable_mk _).trans (le_of_eq ?_)
@@ -119,9 +123,9 @@ theorem lintegral_image_le_lintegral_paramDensity_mul
     (g : SmoothRiemannianMetric I M) {f : E → M} {U K : Set E}
     (hU : IsOpen U) (hK : MeasurableSet K) (hKU : K ⊆ U)
     (hf : ContMDiffOn 𝓘(ℝ, E) I 1 f U) (φ : M → ℝ≥0∞) :
-    ∫⁻ y in f '' K, φ y ∂riemannianVolumeMeasure (I := I) (M := M) g ≤
+    ∫⁻ y in f '' K, φ y ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g ≤
       ∫⁻ x in K, ENNReal.ofReal (paramDensity (I := I) g f x) * φ (f x)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
   let V : Set E := U ∩ paramDensity (I := I) g f ⁻¹' {0}ᶜ
   have hVopen : IsOpen V :=
     (continuousOn_paramDensity (I := I) g hU hf).isOpen_inter_preimage hU isOpen_compl_singleton
@@ -135,7 +139,7 @@ theorem lintegral_image_le_lintegral_paramDensity_mul
   obtain ⟨P, hPmeas, hPdisj, hPcover, hPinj⟩ := hR.exists_partition_injOn hloc
   have hPK : ∀ n, P n ⊆ K := fun n =>
     (subset_iUnion P n).trans (hPcover.symm ▸ inter_subset_left)
-  have hnull : riemannianVolumeMeasure (I := I) (M := M) g (f '' (K \ V)) = 0 := by
+  have hnull : Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (f '' (K \ V)) = 0 := by
     have hsub : K \ V ⊆ {x | x ∈ U ∧ paramDensity (I := I) g f x = 0} := by
       intro x hx
       refine ⟨hKU hx.1, ?_⟩
@@ -144,38 +148,27 @@ theorem lintegral_image_le_lintegral_paramDensity_mul
     exact measure_mono_null (image_mono hsub)
       (riemannianVolumeMeasure_image_paramDensity_zero (I := I) g hU hf)
   calc
-    ∫⁻ y in f '' K, φ y ∂riemannianVolumeMeasure (I := I) (M := M) g =
+    ∫⁻ y in f '' K, φ y ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g =
         ∫⁻ y in f '' (K \ V) ∪ ⋃ n, f '' P n, φ y
-          ∂riemannianVolumeMeasure (I := I) (M := M) g := by
+          ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := by
       rw [← image_iUnion, hPcover, ← image_union, sdiff_union_inter]
-    _ ≤ ∫⁻ y in f '' (K \ V), φ y ∂riemannianVolumeMeasure (I := I) (M := M) g +
-        ∫⁻ y in ⋃ n, f '' P n, φ y ∂riemannianVolumeMeasure (I := I) (M := M) g :=
+    _ ≤ ∫⁻ y in f '' (K \ V), φ y ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g +
+        ∫⁻ y in ⋃ n, f '' P n, φ y ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g :=
       lintegral_union_le _ _ _
-    _ = ∫⁻ y in ⋃ n, f '' P n, φ y ∂riemannianVolumeMeasure (I := I) (M := M) g := by
+    _ = ∫⁻ y in ⋃ n, f '' P n, φ y ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := by
       rw [setLIntegral_measure_zero _ _ hnull, zero_add]
-    _ ≤ ∑' n, ∫⁻ y in f '' P n, φ y ∂riemannianVolumeMeasure (I := I) (M := M) g :=
+    _ ≤ ∑' n, ∫⁻ y in f '' P n, φ y ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g :=
       lintegral_iUnion_le _ _
     _ ≤ ∑' n, ∫⁻ x in P n, ENNReal.ofReal (paramDensity (I := I) g f x) * φ (f x)
-        ∂(modelHaar (E := E)) :=
-      ENNReal.tsum_le_tsum fun n =>
+        ∂(Chart.modelHaar (E := E)) :=
+      tsum_le_tsum fun n =>
         lintegral_image_le_of_injOn (I := I) g hU (hPmeas n) ((hPK n).trans hKU) hf
           (hPinj n) φ
     _ = ∫⁻ x in ⋃ n, P n, ENNReal.ofReal (paramDensity (I := I) g f x) * φ (f x)
-        ∂(modelHaar (E := E)) :=
+        ∂(Chart.modelHaar (E := E)) :=
       (lintegral_iUnion hPmeas hPdisj _).symm
     _ ≤ ∫⁻ x in K, ENNReal.ofReal (paramDensity (I := I) g f x) * φ (f x)
-        ∂(modelHaar (E := E)) :=
+        ∂(Chart.modelHaar (E := E)) :=
       lintegral_mono_set (iUnion_subset hPK)
 
-theorem lintegral_image_le_lintegral_paramDensity_mul_of_le
-    (g : SmoothRiemannianMetric I M) {f : E → M} {U K : Set E}
-    (hU : IsOpen U) (hK : MeasurableSet K) (hKU : K ⊆ U)
-    (hf : ContMDiffOn 𝓘(ℝ, E) I 1 f U) (h : E → ℝ≥0∞) (φ : M → ℝ≥0∞)
-    (hφ : ∀ x ∈ K, φ (f x) ≤ h x) :
-    ∫⁻ y in f '' K, φ y ∂riemannianVolumeMeasure (I := I) (M := M) g ≤
-      ∫⁻ x in K, ENNReal.ofReal (paramDensity (I := I) g f x) * h x
-        ∂(modelHaar (E := E)) :=
-  (lintegral_image_le_lintegral_paramDensity_mul (I := I) g hU hK hKU hf φ).trans
-    (setLIntegral_mono' hK fun x hx => by gcongr; exact hφ x hx)
-
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Parametric

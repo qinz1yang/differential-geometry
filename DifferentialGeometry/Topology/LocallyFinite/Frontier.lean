@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Connected.Frontier
-import Mathlib.Topology.Compactness.LocallyFinite
-import Mathlib.Order.Filter.Cofinite
+module
+
+public import Mathlib.Topology.Compactness.LocallyFinite
+public import Mathlib.Order.Filter.Cofinite
+public import DifferentialGeometry.Topology.Connected.Frontier
+
+public section
 
 open Set Filter
 
@@ -94,7 +98,6 @@ theorem frontier_iUnion_nat_add_subset
   · exact False.elim (hx.2 (hglued n hn))
 
 end LocallyFinite
-
 
 theorem IsClosed.closure_interior_iUnion {X ι : Type*} [TopologicalSpace X]
     {s : ι → Set X} (hclosed : IsClosed (⋃ i, s i))

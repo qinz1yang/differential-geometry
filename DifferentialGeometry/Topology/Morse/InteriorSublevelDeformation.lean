@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Morse.SublevelDeformation
-import DifferentialGeometry.Topology.Morse.ModelTransport
-import DifferentialGeometry.Topology.Morse.SublevelRestriction
+module
+
+public import DifferentialGeometry.Topology.Morse.CriticalPoint
+public import DifferentialGeometry.Topology.Morse.InteriorRestriction
+public import DifferentialGeometry.Topology.Morse.SublevelDeformation
+public import DifferentialGeometry.Topology.Morse.SublevelRestriction
+
+public section
 
 set_option autoImplicit false
 noncomputable section

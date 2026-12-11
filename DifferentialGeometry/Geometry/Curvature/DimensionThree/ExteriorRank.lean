@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
+
+public section
 
 noncomputable section
 
@@ -57,7 +60,6 @@ theorem metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank
   exact Matrix.rank_smul_of_mem_nonZeroDivisors _
     (mem_nonZeroDivisors_of_ne_zero (by norm_num : (2 : ℝ) ≠ 0))
 
-
 omit [T2Space M] in
 theorem traceNormalizedCurvatureEndomorphism_pullback_finrank_range
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -100,11 +102,11 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_finrank_range
     rw [traceNormalizedCurvatureEndomorphism_toMatrix]
     ext i j
     change 2 * (C : Tensor04At (I := I) (M := M) x)
-        (fun k => ι (![b (bivectorIndex3 i).1, b (bivectorIndex3 i).2,
-          b (bivectorIndex3 j).2, b (bivectorIndex3 j).1] k)) =
+        (fun k => ι (![b (Analysis.LinearAlgebra.bivectorIndex3 i).1, b (Analysis.LinearAlgebra.bivectorIndex3 i).2,
+          b (Analysis.LinearAlgebra.bivectorIndex3 j).2, b (Analysis.LinearAlgebra.bivectorIndex3 j).1] k)) =
       2 * (C : Tensor04At (I := I) (M := M) x)
-        (vec4 (ι (b (bivectorIndex3 i).1)) (ι (b (bivectorIndex3 i).2))
-          (ι (b (bivectorIndex3 j).2)) (ι (b (bivectorIndex3 j).1)))
+        (vec4 (ι (b (Analysis.LinearAlgebra.bivectorIndex3 i).1)) (ι (b (Analysis.LinearAlgebra.bivectorIndex3 i).2))
+          (ι (b (Analysis.LinearAlgebra.bivectorIndex3 j).2)) (ι (b (Analysis.LinearAlgebra.bivectorIndex3 j).1)))
     congr 2
     ext k
     fin_cases k <;> rfl

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homeomorph.Graph
-import DifferentialGeometry.Topology.Embedding.CylinderCapRounding
+module
+
+public import DifferentialGeometry.Topology.Embedding.CylinderCapRounding
+public import DifferentialGeometry.Topology.Homeomorph.Graph
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -56,7 +60,7 @@ private theorem cylinder_cap_coordinates_mem_cylinder
   change ‖(Real.sqrt M)⁻¹ • x‖ < R
   nlinarith [norm_nonneg ((Real.sqrt M)⁻¹ • x)]
 
-theorem exists_cylinderCap_flattening_of_pos [ProperSpace E]
+private theorem exists_cylinderCap_flattening_of_pos [ProperSpace E]
     {a b R : ℝ} (ha : 0 < a) (hab : a < b) (hR : 1 < R) :
     ∃ H : (E × ℝ) ≃ₜ (E × ℝ),
       (∀ x ∈ closedBall (0 : E) 1, H (EuclideanGeometry.cylinderCap a x) = (x, 0)) ∧

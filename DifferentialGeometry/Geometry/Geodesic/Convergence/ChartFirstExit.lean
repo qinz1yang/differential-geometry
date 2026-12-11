@@ -1,13 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
-import DifferentialGeometry.Topology.FirstExit
-import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+module
 
-/-!
-# Native chart confinement from conditional coordinate equations
+public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
 
-A compact inverse chart tube and the Lipschitz limit field prevent the original native curves
-from leaving the chart. No confinement of the approximating curves is assumed.
--/
+public section
 
 set_option autoImplicit false
 
@@ -16,11 +13,11 @@ noncomputable section
 open Set Filter Metric
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
 open DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-theorem eventually_mapsTo_chart_of_coordinate_ODE
+theorem eventually_mapsTo_chart_of_coordinate_integralCurve
     {X E : Type*} [TopologicalSpace X] [T2Space X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (e : OpenPartialHomeomorph X E) {a b : ℝ} (hab : a ≤ b)
@@ -65,7 +62,7 @@ theorem eventually_mapsTo_chart_of_coordinate_ODE
       by simpa using hr⟩
   obtain ⟨L, hL⟩ := hfield.exists_lipschitzOnWith_of_isCompact e.open_target hS hrTarget
   obtain ⟨theta, htheta, hsmall, hbound⟩ :=
-    exists_pos_gronwallBound_lt_of_pos (L : ℝ) (b - a) r hr
+    Analysis.ODE.exists_pos_gronwallBound_lt (L : ℝ) (b - a) r hr
   have hcoordInit : Tendsto (fun i => e (gamma i a)) atTop (𝓝 (zInf a)) :=
     (e.continuousAt (hsourceInf (left_mem_Icc.mpr hab))).tendsto.comp hinit
   filter_upwards [hinit.eventually (hO.mem_nhds hstart),
@@ -123,8 +120,7 @@ theorem eventually_mapsTo_chart_of_coordinate_ODE
     exact hfront.2 (hOInt hinside)
   exact fun t ht => hKsource (hstay ht)
 
-
-theorem tendstoUniformlyOn_chart_of_coordinate_ODE
+theorem tendstoUniformlyOn_chart_of_coordinate_integralCurve
     {X E : Type*} [TopologicalSpace X] [T2Space X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (e : OpenPartialHomeomorph X E) {a b : ℝ} (hab : a ≤ b)
@@ -142,7 +138,7 @@ theorem tendstoUniformlyOn_chart_of_coordinate_ODE
     (hinit : Tendsto (fun i => gamma i a) atTop (𝓝 (gammaInf a))) :
     TendstoUniformlyOn (fun i => e ∘ gamma i) (e ∘ gammaInf) atTop (Icc a b) := by
   classical
-  have hstay := eventually_mapsTo_chart_of_coordinate_ODE e hab gamma gammaInf v vInf
+  have hstay := eventually_mapsTo_chart_of_coordinate_integralCurve e hab gamma gammaInf v vInf
     hcontinuous hsourceInf hderiv hderivInf hfield hconv hinit
   let good (i : ℕ) := MapsTo (gamma i) (Icc a b) e.source
   let z (i : ℕ) := if good i then e ∘ gamma i else e ∘ gammaInf
@@ -190,7 +186,7 @@ theorem real_constant_chart_trajectories_converge {a b : ℝ} (hab : a ≤ b) :
   let e := OpenPartialHomeomorph.refl ℝ
   change TendstoUniformlyOn (fun i : ℕ => e ∘ (fun _time => 1 / (i + 1 : ℝ)))
     (e ∘ (fun _time => 0)) atTop (Icc a b)
-  apply tendstoUniformlyOn_chart_of_coordinate_ODE e hab
+  apply tendstoUniformlyOn_chart_of_coordinate_integralCurve e hab
     (fun i : ℕ => fun _time => 1 / (i + 1 : ℝ)) (fun _time => 0)
     (fun _i : ℕ => fun _x : ℝ => 0) (fun _x : ℝ => 0)
   · exact fun _i => continuousOn_const
@@ -206,4 +202,4 @@ theorem real_constant_chart_trajectories_converge {a b : ℝ} (hab : a ≤ b) :
     exact Eventually.of_forall (fun _i _x _hx => by simpa using hepsilon)
   · exact tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

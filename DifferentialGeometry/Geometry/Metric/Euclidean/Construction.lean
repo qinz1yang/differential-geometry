@@ -1,16 +1,21 @@
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+module
+
+public import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+import all DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Euclidean
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem exists_metric_of_bilinearField [FiniteDimensional ℝ E]
+theorem exists_metric_of_bilinearField [FiniteDimensional ℝ E]
     (B : E → E →L[ℝ] E →L[ℝ] ℝ)
     (hsymm : ∀ x v w, B x v w = B x w v)
     (hpos : ∀ x v, v ≠ 0 → 0 < B x v v)
@@ -44,7 +49,7 @@ theorem contDiff_metric_inner (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) :
   apply ContMDiff.contDiff
   intro x
   have hs := g.contMDiff x
-  rw [contMDiffAt_section] at hs
+  rw [contMDiffAt_section_iff] at hs
   have heq : (fun y : E =>
       ((trivializationAt (E →L[ℝ] E →L[ℝ] ℝ)
         (fun y => TangentSpace 𝓘(ℝ, E) y →L[ℝ]
@@ -58,4 +63,4 @@ theorem contDiff_metric_inner (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) :
     · exact Set.mem_univ y
   rwa [heq] at hs
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Euclidean

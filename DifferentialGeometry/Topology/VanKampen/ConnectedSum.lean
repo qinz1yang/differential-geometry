@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckFundamentalGroup
-import DifferentialGeometry.Topology.VanKampen.EmbeddedCellCollar
+module
+
+public import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckFundamentalGroup
+public import DifferentialGeometry.Topology.VanKampen.EmbeddedCellCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,35 +19,27 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.VanKampen
 
-
 structure SmoothEmbeddedClosedThreeCellWithCollar
     (M : Type u) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] where
-
   toFun : ClosedCell 3 → M
-
   injective_toFun : Function.Injective toFun
-
   continuous_toFun : Continuous toFun
-
   isSmoothEmbedding_interior : Manifold.IsSmoothEmbedding
     𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
     (embeddedCellInteriorMap toFun)
-
   twoSidedCollar : TwoSidedCellCollar toFun
-
 
 abbrev SmoothEmbeddedClosedThreeCellWithCollar.complement
     {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (B : SmoothEmbeddedClosedThreeCellWithCollar M) :=
   embeddedCellComplement B.toFun
-
 
 def SmoothEmbeddedClosedThreeCellWithCollar.boundaryMap
     {M : Type u} [TopologicalSpace M]
@@ -59,14 +55,12 @@ theorem SmoothEmbeddedClosedThreeCellWithCollar.continuous_boundaryMap
     Continuous B.boundaryMap :=
   continuous_embeddedCellBoundaryMap B.toFun B.injective_toFun B.continuous_toFun
 
-
 abbrev connectedSumLeftGluingPoint
     {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (BM : SmoothEmbeddedClosedThreeCellWithCollar M) (b : CellBoundary 3) :
     BM.complement :=
   BM.boundaryMap b
-
 
 abbrev connectedSumRightGluingPoint
     {N : Type u} [TopologicalSpace N]
@@ -76,7 +70,6 @@ abbrev connectedSumRightGluingPoint
     BN.complement :=
   BN.boundaryMap (glue b)
 
-
 abbrev EmbeddedCellConnectedSum
     {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -85,7 +78,6 @@ abbrev EmbeddedCellConnectedSum
     (BN : SmoothEmbeddedClosedThreeCellWithCollar N)
     (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :=
   ConnectedSumNeck BM.boundaryMap BN.boundaryMap glue
-
 
 noncomputable def SmoothEmbeddedClosedThreeCellWithCollar.fundamentalGroupComplementEquiv
     {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
@@ -253,7 +245,7 @@ theorem connectedSumLeftFactorHom_eq_inverseBallDeletion_then_inclusion
     pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
       BN.toFun BN.injective_toFun BN.continuous_toFun BN.isSmoothEmbedding_interior
         BN.twoSidedCollar
-  ext g
+  ext1 g
   change (fundamentalGroupEquivConnectedSumNeck
       BM.boundaryMap BM.continuous_boundaryMap
       BN.boundaryMap BN.continuous_boundaryMap glue b)
@@ -297,7 +289,7 @@ theorem connectedSumRightFactorHom_eq_inverseBallDeletion_then_inclusion
     pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
       BN.toFun BN.injective_toFun BN.continuous_toFun BN.isSmoothEmbedding_interior
         BN.twoSidedCollar
-  ext g
+  ext1 g
   change (fundamentalGroupEquivConnectedSumNeck
       BM.boundaryMap BM.continuous_boundaryMap
       BN.boundaryMap BN.continuous_boundaryMap glue b)
@@ -333,7 +325,7 @@ theorem fundamentalGroupEquiv_connectedSum_comp_left
     pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
       BN.toFun BN.injective_toFun BN.continuous_toFun BN.isSmoothEmbedding_interior
         BN.twoSidedCollar
-  ext g
+  ext1 g
   change (fundamentalGroupEquivConnectedSumNeck
       BM.boundaryMap BM.continuous_boundaryMap
       BN.boundaryMap BN.continuous_boundaryMap glue b)
@@ -372,7 +364,7 @@ theorem fundamentalGroupEquiv_connectedSum_comp_right
     pathConnectedSpace_embeddedCellComplement_of_smoothEmbedding_of_twoSidedCellCollar
       BN.toFun BN.injective_toFun BN.continuous_toFun BN.isSmoothEmbedding_interior
         BN.twoSidedCollar
-  ext g
+  ext1 g
   change (fundamentalGroupEquivConnectedSumNeck
       BM.boundaryMap BM.continuous_boundaryMap
       BN.boundaryMap BN.continuous_boundaryMap glue b)
@@ -389,8 +381,6 @@ theorem fundamentalGroupEquiv_connectedSum_comp_right
           (connectedSumRightGluingPoint BN glue b)).symm g))
   congr 1
 
-
-
 noncomputable def connectedSumLeftTransportedFactorHom
     {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
     [T2Space M] [T2Space N] [ConnectedSpace M] [ConnectedSpace N]
@@ -406,7 +396,6 @@ noncomputable def connectedSumLeftTransportedFactorHom
   DifferentialGeometry.Topology.transportedFundamentalGroupHom
     (connectedSumLeftFactorHom BM BN glue b) β
 
-
 theorem connectedSumLeftTransportedFactorHom_apply
     {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
     [T2Space M] [T2Space N] [ConnectedSpace M] [ConnectedSpace N]
@@ -419,8 +408,8 @@ theorem connectedSumLeftTransportedFactorHom_apply
     (g : FundamentalGroup M m) :
     connectedSumLeftTransportedFactorHom BM BN glue b β g =
       connectedSumLeftFactorHom BM BN glue b
-        ((Path.Homotopic.Quotient.trans ⟦β⟧ g).trans
-          (Path.Homotopic.Quotient.symm ⟦β⟧)) := by
+        (FundamentalGroup.fromPath ((Path.Homotopic.Quotient.trans ⟦β⟧ g.toPath).trans
+          (Path.Homotopic.Quotient.symm ⟦β⟧))) := by
   rfl
 
 theorem connectedSumLeftTransportedFactorHom_connector
@@ -455,7 +444,6 @@ noncomputable def connectedSumRightTransportedFactorHom
   DifferentialGeometry.Topology.transportedFundamentalGroupHom
     (connectedSumRightFactorHom BM BN glue b) β
 
-
 theorem connectedSumRightTransportedFactorHom_apply
     {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
     [T2Space M] [T2Space N] [ConnectedSpace M] [ConnectedSpace N]
@@ -468,8 +456,8 @@ theorem connectedSumRightTransportedFactorHom_apply
     (g : FundamentalGroup N n) :
     connectedSumRightTransportedFactorHom BM BN glue b β g =
       connectedSumRightFactorHom BM BN glue b
-        ((Path.Homotopic.Quotient.trans ⟦β⟧ g).trans
-          (Path.Homotopic.Quotient.symm ⟦β⟧)) := by
+        (FundamentalGroup.fromPath ((Path.Homotopic.Quotient.trans ⟦β⟧ g.toPath).trans
+          (Path.Homotopic.Quotient.symm ⟦β⟧))) := by
   rfl
 
 theorem connectedSumRightTransportedFactorHom_connector
@@ -489,4 +477,4 @@ theorem connectedSumRightTransportedFactorHom_connector
   DifferentialGeometry.Topology.transportedFundamentalGroupHom_connector
     (connectedSumRightFactorHom BM BN glue b) β β'
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

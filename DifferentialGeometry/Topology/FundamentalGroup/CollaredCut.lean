@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.RelativeClosedCover
-import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
+module
+
+public import DifferentialGeometry.Topology.Connected.RelativeClosedCover
+public import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
+
+public section
 
 open Set
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 theorem simplyConnectedSpace_or_preimage_of_isMulCommutative
     {X : Type*} [TopologicalSpace X] {D S Y : Set X}
@@ -69,4 +73,4 @@ theorem simplyConnectedSpace_or_preimage_of_isMulCommutative
   exact k.simplyConnectedSpace_or_of_closed_cover_of_isMulCommutative
     hcover hmeet hPcl hQcl s hcomm
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

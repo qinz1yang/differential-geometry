@@ -1,16 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
-import DifferentialGeometry.Topology.Manifold.SmoothBicollar
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
+module
 
-/-!
-# Tubes around smoothly embedded spheres
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
+public import DifferentialGeometry.Topology.Manifold.SmoothBicollar
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
 
-Every smoothly embedded `2`-sphere `e` in a closed oriented `3`-manifold has a smooth two-sided
-collar (`exists_smoothTwoSidedCollar_of_smoothSphereEmbedding`). Rescaling the collar parameter
-gives a buffered cylinder chart, whose restriction to `S² × [-2, 2]` is a one-tube spherical tube
-system with middle sphere `e`. This proves `SphereTubeExtension`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,13 +14,11 @@ open DifferentialGeometry DifferentialGeometry.Topology Set Metric
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-
-private theorem mem_bufferedCylinder_half (q : bufferedCylinder (1 / 2)) :
+theorem bufferedCylinder_half_coord_bounds (q : bufferedCylinder (1 / 2)) :
     -3 < q.1.2 ∧ q.1.2 < 3 := by
   have h : -(1 / 2 : ℝ)⁻¹ - 1 < q.1.2 ∧ q.1.2 < (1 / 2 : ℝ)⁻¹ + 1 := q.2
   norm_num at h
@@ -36,7 +28,7 @@ private def bufferedCollarScale (r : ℝ) (hr : 0 < r) :
     bufferedCylinder (1 / 2) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), (𝓡 2).prod 𝓘(ℝ)⟯
       (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × symmetricOpenInterval r) where
   toFun q := (q.1.1, ⟨r / 3 * q.1.2, by
-    obtain ⟨h₁, h₂⟩ := mem_bufferedCylinder_half q
+    obtain ⟨h₁, h₂⟩ := bufferedCylinder_half_coord_bounds q
     constructor <;> nlinarith⟩)
   invFun p := ⟨(p.1, 3 / r * p.2.1), by
     have h : -r < p.2.1 ∧ p.2.1 < r := p.2.2
@@ -112,4 +104,4 @@ theorem sphereTubeExtension : SphereTubeExtension.{u} := by
   exact ⟨collarTubeSystem (M := M.toClosedOrientedManifold) h,
     inferInstanceAs (Subsingleton Unit), (), funext fun z => collarBufferedChart_zero h z⟩
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

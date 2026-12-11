@@ -2,20 +2,28 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Ergodic.HomogeneousSpace
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.MovingFrameTensor
-import DifferentialGeometry.Analysis.Ergodic.InvariantFields
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Analysis.Ergodic.InvariantFields
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.MovingFrameTensor
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.HorosphericalGenerators
+
+public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
 namespace DifferentialGeometry.FrameTensorDynamics
 
-open DifferentialGeometry.HomogeneousSpaceMeasure DifferentialGeometry.HomogeneousSpaceDynamics
-open GeodesicFlow LorentzGenerators MovingFrameTensor
+open DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient DifferentialGeometry.Analysis.Ergodic
+open GeodesicFlow DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 section Contraction
 
@@ -34,7 +42,7 @@ theorem ae_field_right_of_tendsto_conjugate (hn : 1 ≤ n)
   apply EventuallyEq.of_forall_separating_preimage MeasurableSet
   intro U hU
   apply ae_right_of_tendsto_conjugate hn Γ disc ν hr (hF hU) _ hc
-  exact ha.mono (fun i hi => hi.mono (fun q hq => congrArg (fun y => y ∈ U) hq))
+  exact ha.mono (fun i hi => hi.mono (fun q hq => Iff.of_eq (congrArg (fun y => y ∈ U) hq)))
 
 variable {m : ℕ}
 

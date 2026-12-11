@@ -1,17 +1,19 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.FundamentalGroup.Product
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSumSummandCountUnique
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountTopologicalAssembly
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
-import Mathlib.GroupTheory.Abelianization.Finite
-import Mathlib.GroupTheory.CoprodI
-import Mathlib.RingTheory.TensorProduct.Finite
+module
 
-set_option autoImplicit false
+public import Mathlib.Algebra.AffineMonoid.Basic
+public import Mathlib.GroupTheory.Abelianization.Finite
+public import Mathlib.GroupTheory.CoprodI
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSumSummandCountUnique
+public import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSpanning
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,51 +23,16 @@ namespace DifferentialGeometry.Topology
 
 universe u v
 
-theorem groupFG_of_subsingleton {G : Type u} [Group G] [Subsingleton G] : Group.FG G := by
-  rw [Group.fg_def]
-  have h : (⊤ : Subgroup G) = ⊥ := by
-    rw [Subgroup.eq_bot_iff_forall]
-    intro x _
-    exact Subsingleton.elim x 1
-  rw [h]
-  exact Subgroup.FG.bot
-
 theorem groupFG_of_mulEquiv {G : Type u} {H : Type v} [Group G] [Group H] (e : G ≃* H)
     (h : Group.FG H) : Group.FG G := by
   have := h
   exact Group.fg_of_surjective (f := (e.symm : H →* G)) e.symm.surjective
 
-theorem groupFG_multiplicative_int : Group.FG (Multiplicative ℤ) :=
-  AddGroup.fg_iff_mul_fg.mp (Module.Finite.iff_addGroup_fg.mp (Module.Finite.self ℤ))
-
 theorem groupFG_abelianization {G : Type u} [Group G] (h : Group.FG G) :
-    Group.FG (Abelianization G) := by
+    Group.FG (Group.Abelianization G) := by
   have := h
-  exact Group.fg_of_surjective (f := (Abelianization.of : G →* Abelianization G))
+  exact Group.fg_of_surjective (f := (Group.Abelianization.of : G →* Group.Abelianization G))
     (fun b => QuotientGroup.induction_on b (fun a => ⟨a, rfl⟩))
-
-theorem groupFG_prod {G H : Type u} [Group G] [Group H] (hG : Group.FG G) (hH : Group.FG H) :
-    Group.FG (G × H) := by
-  have h1 : ((MonoidHom.inl G H : G →* G × H).range).FG := by
-    have := hG
-    exact (Group.fg_iff_subgroup_fg _).mp
-      (Group.fg_of_surjective (f := (MonoidHom.inl G H).rangeRestrict)
-        (MonoidHom.inl G H).rangeRestrict_surjective)
-  have h2 : ((MonoidHom.inr G H : H →* G × H).range).FG := by
-    have := hH
-    exact (Group.fg_iff_subgroup_fg _).mp
-      (Group.fg_of_surjective (f := (MonoidHom.inr G H).rangeRestrict)
-        (MonoidHom.inr G H).rangeRestrict_surjective)
-  rw [Group.fg_def]
-  have htop : (MonoidHom.inl G H : G →* G × H).range ⊔
-      (MonoidHom.inr G H : H →* G × H).range = ⊤ := by
-    rw [eq_top_iff]
-    rintro ⟨g, h⟩ -
-    have hg : (g, (1 : H)) ∈ (MonoidHom.inl G H : G →* G × H).range := ⟨g, rfl⟩
-    have hh : ((1 : G), h) ∈ (MonoidHom.inr G H : H →* G × H).range := ⟨h, rfl⟩
-    simpa using Subgroup.mul_mem_sup hg hh
-  rw [← htop]
-  exact h1.sup h2
 
 theorem groupFG_coprodI {ι : Type v} [Finite ι] (G : ι → Type u) [∀ i, Group (G i)]
     (h : ∀ i, Group.FG (G i)) : Group.FG (Monoid.CoprodI G) := by
@@ -96,14 +63,14 @@ theorem groupFG_of_groupFG_coprodI {ι : Type v} (G : ι → Type u)
   have := h
   exact Group.fg_of_surjective (f := Monoid.CoprodI.lift φ) hsurj
 
-theorem moduleFinite_int_additive_abelianization_of_groupFG {G : Type u} [Group G]
-    (h : Group.FG G) : Module.Finite ℤ (Additive (Abelianization G)) :=
+theorem moduleFinite_int_additive_abelianization_of_fg {G : Type u} [Group G]
+    (h : Group.FG G) : Module.Finite ℤ (Additive (Group.Abelianization G)) :=
   Module.Finite.iff_addGroup_fg.mpr (GroupFG.iff_add_fg.mp (groupFG_abelianization h))
 
 theorem moduleFinite_rat_tensor_additive_abelianization_of_groupFG {G : Type u} [Group G]
-    (h : Group.FG G) : Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Abelianization G)) :=
-  Module.Finite.base_change (R := ℤ) (A := ℚ) (M := Additive (Abelianization G))
-    (h := moduleFinite_int_additive_abelianization_of_groupFG h)
+    (h : Group.FG G) : Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Group.Abelianization G)) :=
+  Module.Finite.base_change (R := ℤ) (A := ℚ) (M := Additive (Group.Abelianization G))
+    (h := moduleFinite_int_additive_abelianization_of_fg h)
 
 theorem groupFG_fundamentalGroup_finiteConnectedSum
     (L : List (ConnectedClosedOrientedManifold.{u} 3))
@@ -122,38 +89,24 @@ theorem groupFG_fundamentalGroup_finiteConnectedSum_chosenPoint
     Group.FG (FundamentalGroup (finiteConnectedSum L).Carrier y) :=
   groupFG_fundamentalGroup_finiteConnectedSum L (fun i => chosenPoint (L.get i)) h y
 
-theorem groupFG_fundamentalGroup_sphereTwo (x : SphereTwo) :
-    Group.FG (FundamentalGroup SphereTwo x) :=
-  groupFG_of_subsingleton
-
-theorem groupFG_fundamentalGroup_sphereThree (x : SphereThree) :
-    Group.FG (FundamentalGroup SphereThree x) :=
-  groupFG_of_subsingleton
-
 theorem groupFG_fundamentalGroup_circle (x : Circle) :
     Group.FG (FundamentalGroup Circle x) :=
   groupFG_of_mulEquiv
     ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected (1 : Circle) x).symm.trans
       fundamentalGroupCircleEquivInt)
-    groupFG_multiplicative_int
+    IsAffineMonoid.toIsMulFG
 
 theorem groupFG_fundamentalGroup_circleTimesCircle (x : Circle × Circle) :
     Group.FG (FundamentalGroup (Circle × Circle) x) :=
-  groupFG_of_mulEquiv (fundamentalGroupProdEquiv x.1 x.2)
-    (groupFG_prod (groupFG_fundamentalGroup_circle x.1)
-      (groupFG_fundamentalGroup_circle x.2))
+  groupFG_of_mulEquiv (fundamentalGroupProdEquiv x.1 x.2) (by
+    have := groupFG_fundamentalGroup_circle x.1
+    have := groupFG_fundamentalGroup_circle x.2
+    exact Monoid.instIsMulFGProd)
 
 theorem groupFG_fundamentalGroup_sphereTwoTimesCircle (x : SphereTwoTimesCircle) :
     Group.FG (FundamentalGroup SphereTwoTimesCircle x) :=
   groupFG_of_mulEquiv (exists_fundamentalGroupMulEquivInt_sphereTwoTimesCircle x).some
-    groupFG_multiplicative_int
-
-theorem groupFG_fundamentalGroup_standardThreeSphereLift
-    (x : ULift.{u} SphereThree) :
-    Group.FG (FundamentalGroup (ULift.{u} SphereThree) x) := by
-  have hsc : SimplyConnectedSpace (ULift.{u} SphereThree) :=
-    Homeomorph.ulift.toHomotopyEquiv.simplyConnectedSpace
-  exact groupFG_of_subsingleton
+    IsAffineMonoid.toIsMulFG
 
 theorem groupFG_fundamentalGroup_sphereTwoTimesCircleLift
     (x : sphereTwoTimesCircleLift.Carrier) :
@@ -161,7 +114,7 @@ theorem groupFG_fundamentalGroup_sphereTwoTimesCircleLift
   groupFG_of_mulEquiv
     ((fundamentalGroupMulEquivOfHomotopyEquiv Homeomorph.ulift.toHomotopyEquiv x x.down rfl).trans
       (exists_fundamentalGroupMulEquivInt_sphereTwoTimesCircle x.down).some)
-    groupFG_multiplicative_int
+    IsAffineMonoid.toIsMulFG
 
 theorem groupFG_fundamentalGroup_sphericalSpaceFormQuotient (G : SphericalSpaceFormGroup)
     (p : G.manifold.Carrier) :
@@ -177,7 +130,7 @@ def FinitelyGeneratedFundamentalGroupClosedThreeManifold : Prop :=
 theorem abelianizationModuleFinite_of_finitelyGeneratedFundamentalGroup
     (M : ConnectedClosedOrientedManifold.{u} 3) (h : FinitelyGeneratedFundamentalGroup M) :
     connectedClosedOrientedManifoldAbelianizationModuleFinite M :=
-  moduleFinite_int_additive_abelianization_of_groupFG (h (chosenPoint M))
+  moduleFinite_int_additive_abelianization_of_fg (h (chosenPoint M))
 
 theorem abelianizationRationalFinite_of_finitelyGeneratedFundamentalGroup
     (M : ConnectedClosedOrientedManifold.{u} 3) (h : FinitelyGeneratedFundamentalGroup M) :
@@ -188,7 +141,7 @@ theorem abelianizationRationalFinite_of_finitelyGeneratedFundamentalGroup
 theorem finitelyGeneratedAbelianizationFundamentalGroupClosedThreeManifold_of_finitelyGenerated
     (h : FinitelyGeneratedFundamentalGroupClosedThreeManifold.{u}) :
     FinitelyGeneratedAbelianizationFundamentalGroupClosedThreeManifold.{u} :=
-  fun M p => moduleFinite_int_additive_abelianization_of_groupFG (h M p)
+  fun M p => moduleFinite_int_additive_abelianization_of_fg (h M p)
 
 theorem finiteConnectedSumSummandCountUnique_of_finitelyGeneratedFundamentalGroup
     (h : FinitelyGeneratedFundamentalGroupClosedThreeManifold.{u})
@@ -199,7 +152,10 @@ theorem finiteConnectedSumSummandCountUnique_of_finitelyGeneratedFundamentalGrou
 
 theorem finitelyGeneratedFundamentalGroup_standardThreeSphereLift :
     FinitelyGeneratedFundamentalGroup standardThreeSphereLift.{u} :=
-  fun x => groupFG_fundamentalGroup_standardThreeSphereLift x
+  fun x => by
+    have hsc : SimplyConnectedSpace standardThreeSphereLift.{u}.Carrier :=
+      (Homeomorph.ulift (X := SphereThree)).toHomotopyEquiv.simplyConnectedSpace
+    exact instIsMulFGOfFinite
 
 theorem finitelyGeneratedFundamentalGroup_sphereTwoTimesCircleLift :
     FinitelyGeneratedFundamentalGroup sphereTwoTimesCircleLift :=

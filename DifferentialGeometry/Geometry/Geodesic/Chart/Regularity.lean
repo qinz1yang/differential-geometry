@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.Regularity.SecondOrderBootstrap
-import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
-import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.ODE.Regularity.SecondOrderBootstrap
+public import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
+public import DifferentialGeometry.Topology.Compactness.UniformPositivity
+
+public section
+
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -9,12 +13,12 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Chart
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,7 +30,7 @@ theorem chartCurve_contDiffOn [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (q : M) {γ : ℝ → M} {O : Set ℝ}
     (hO : IsOpen O) (hγ_cont : ContinuousOn γ O)
     (hsrc : ∀ s ∈ O, γ s ∈ (chartAt H q).source)
-    (hgeo : ∀ s ∈ O, HasGeodesicEquationAt (I := I) g γ s) :
+    (hgeo : ∀ s ∈ O, Equation.HasGeodesicEquationAt (I := I) g γ s) :
     ContDiffOn ℝ ∞ (chartCurve (I := I) q γ) O ∧
       ContDiffOn ℝ ∞ (deriv (chartCurve (I := I) q γ)) O := by
   classical
@@ -34,13 +38,13 @@ theorem chartCurve_contDiffOn [I.Boundaryless]
   have hcontAt : ∀ s ∈ O, ContinuousAt γ s := fun s hs =>
     (hγ_cont s hs).continuousAt (hO.mem_nhds hs)
   have hy₁ : ∀ s ∈ O, HasDerivAt u (deriv u s) s := fun s hs =>
-    (hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt (I := I) g q
+    (Local.hasGeodesicEquationAt_fixedChart_eventually_hasDerivAt_uniq (I := I) g q
       (hcontAt s hs) (hsrc s hs) (hgeo s hs)).self_of_nhds
   have hy₂ : ∀ s ∈ O, HasDerivAt (deriv u)
       ((fun z : E × E =>
-          - chartChristoffelContraction (I := I) g q z.2 z.2 z.1)
+          - Equation.chartChristoffelContraction (I := I) g q z.2 z.2 z.1)
         (u s, deriv u s)) s := fun s hs =>
-    hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity (I := I) g q
+    Local.hasGeodesicEquationAt_fixedChart_hasDerivAt_velocity_uniq (I := I) g q
       (hcontAt s hs) (hsrc s hs) (hgeo s hs)
   have hmem : ∀ s ∈ O, (u s, deriv u s) ∈
       (interior (extChartAt I q).target) ×ˢ (Set.univ : Set E) := by
@@ -50,20 +54,20 @@ theorem chartCurve_contDiffOn [I.Boundaryless]
       rw [extChartAt_source]; exact hsrc s hs
     have htgt : extChartAt I q (γ s) ∈ (extChartAt I q).target :=
       (extChartAt I q).map_source hsrc'
-    have hus : u s = extChartAt I q (γ s) := by rw [hu, chartCurve_def]
+    have hus : u s = extChartAt I q (γ s) := by rw [hu, ParallelTransport.chartCurve_def]
     rw [hus, (isOpen_extChartAt_target (I := I) q).interior_eq]
     exact htgt
   have hF : ContDiffOn ℝ ∞
-      (fun z : E × E => - chartChristoffelContraction (I := I) g q z.2 z.2 z.1)
+      (fun z : E × E => - Equation.chartChristoffelContraction (I := I) g q z.2 z.2 z.1)
       ((interior (extChartAt I q).target) ×ˢ (Set.univ : Set E)) :=
-    (chartChristoffelContraction_contDiffOn (I := I) g q).neg
+    (Local.contDiffOn_chartChristoffelContraction (I := I) g q).neg
   exact contDiffOn_infty_of_secondOrderODE hO hF hmem hy₁ hy₂
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem isGeodesicOn_contMDiffAt_infty [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {s : Set ℝ} {t : ℝ}
     (hs : IsOpen s) (ht : t ∈ s)
-    (hγ : IsGeodesicOn (I := I) g γ s) (hcont : ContinuousOn γ s) :
+    (hγ : Equation.IsGeodesicOn (I := I) g γ s) (hcont : ContinuousOn γ s) :
     ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t := by
   classical
   set α : M := γ t with hα_def
@@ -83,7 +87,7 @@ theorem isGeodesicOn_contMDiffAt_infty [I.Boundaryless]
   have hα_ext_source : α ∈ (extChartAt I α).source := by
     rw [extChartAt_source]; exact hα_source
   have hut_eq : u t = extChartAt I α α := by
-    rw [hu_def, chartCurve_def, hα_def]
+    rw [hu_def, ParallelTransport.chartCurve_def, hα_def]
   have hut_target : u t ∈ (extChartAt I α).target := by
     rw [hut_eq]; exact (extChartAt I α).map_source hα_ext_source
   have htarget_nhds : (extChartAt I α).target ∈ 𝓝 (u t) :=
@@ -101,7 +105,7 @@ theorem isGeodesicOn_contMDiffAt_infty [I.Boundaryless]
     have hr_ext : γ r ∈ (extChartAt I α).source := by
       rw [extChartAt_source]; exact hr
     change (extChartAt I α).symm (u r) = γ r
-    rw [hu_def, chartCurve_def]
+    rw [hu_def, ParallelTransport.chartCurve_def]
     exact (extChartAt I α).left_inv hr_ext
   exact hcomp.congr_of_eventuallyEq heq.symm
 
@@ -109,11 +113,11 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem isGeodesicOn_contMDiffOn_infty [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {s : Set ℝ}
     (hs : IsOpen s)
-    (hγ : IsGeodesicOn (I := I) g γ s) (hcont : ContinuousOn γ s) :
+    (hγ : Equation.IsGeodesicOn (I := I) g γ s) (hcont : ContinuousOn γ s) :
     ContMDiffOn 𝓘(ℝ, ℝ) I ∞ γ s := fun _t ht =>
   (isGeodesicOn_contMDiffAt_infty (I := I) g hs ht hγ hcont).contMDiffWithinAt
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Chart

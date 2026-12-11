@@ -1,13 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -48,22 +53,12 @@ lemma metricFlatLinear_injective (g : SmoothRiemannianMetric I M) (x : M) :
   have hpos : 0 < g.inner x (v - w) (v - w) := g.pos x (v - w) hvw_ne
   exact (lt_irrefl 0) (hzero (v - w) ▸ hpos)
 
-private instance tangentSpace_finiteDimensional (x : M) :
-    FiniteDimensional ℝ (TangentSpace I x) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
-
-omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-private lemma metricFlatLinear_finrank_eq (x : M) :
-    Module.finrank ℝ (TangentSpace I x) =
-      Module.finrank ℝ (TangentSpace I x →ₗ[ℝ] ℝ) :=
-  Subspace.dual_finrank_eq.symm
-
 def metricFlatMap (g : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x ≃ₗ[ℝ] (TangentSpace I x →ₗ[ℝ] ℝ) :=
   LinearMap.linearEquivOfInjective
     (metricFlatLinear (I := I) g x)
     (metricFlatLinear_injective (I := I) g x)
-    (metricFlatLinear_finrank_eq (I := I) (M := M) x)
+    (Subspace.dual_finrank_eq.symm)
 
 @[simp] lemma metricFlatMap_apply (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
@@ -97,6 +92,6 @@ lemma inner_metricSharp_right (g : SmoothRiemannianMetric I M) (x : M)
   rw [g.symm x w (metricSharp (I := I) g x α)]
   exact inner_metricSharp (I := I) g x α w
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Geometry.Metric
 
 end

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
+
+public section
 
 set_option autoImplicit false
 

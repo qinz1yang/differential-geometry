@@ -2,13 +2,16 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Distortion
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Distortion
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.BoundaryQuasiconformal
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open HyperbolicBoundary BoundaryTopology BoundaryHomeomorph BoundaryVisual BoundaryDistortion
 
 variable {n : ℕ}
 
@@ -111,4 +114,4 @@ theorem hasLocalMetricDistortion_of_crossRatioControl (φ : BoundaryH n ≃ₜ B
   exact (sq_le_sq₀ (chordDist_nonneg _ _) (mul_nonneg (Real.sqrt_nonneg L)
     (chordDist_nonneg _ _))).mp hsquare
 
-end DifferentialGeometry.BoundaryQuasiconformal
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

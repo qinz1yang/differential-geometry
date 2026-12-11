@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
-import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
-import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
+module
+
+public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.RadialSurjectivity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,9 +12,9 @@ noncomputable section
 open Bundle Function Manifold Set Filter
 open scoped ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.MinimizingDomain
 
-open VolumeComparison (radialCurve)
+open DifferentialGeometry.Geometry.Exponential (radialCurve)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -21,25 +24,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space (TangentBundle I M)]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-private local instance tangentSpaceNormedAddCommGroup
+local instance Injectivity.tangentSpaceNormedAddCommGroup
     (x : M) : NormedAddCommGroup (TangentSpace I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => TangentSpace I y) x
 
-private local instance tangentSpaceInnerProductSpace
+local instance Injectivity.tangentSpaceInnerProductSpace
     (x : M) : InnerProductSpace ℝ (TangentSpace I x) :=
   Bundle.instInnerProductSpaceReal (E := fun y : M => TangentSpace I y) x
 
 private local instance tangentSpaceNormedSpace
     (x : M) : NormedSpace ℝ (TangentSpace I x) := inferInstance
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [I.Boundaryless]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
   [T2Space (TangentBundle I M)]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] in
-private theorem mfderiv_comp_add_const_apply_one
+theorem mfderiv_comp_add_const_apply_one
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) γ) (T a : ℝ) :
     (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => γ (s + T)) a (1 : ℝ) : E) =
       (mfderiv 𝓘(ℝ, ℝ) I γ (a + T) (1 : ℝ) : E) := by
@@ -60,49 +63,18 @@ private theorem mfderiv_comp_add_const_apply_one
       (mfderiv 𝓘(ℝ, ℝ) I γ (a + T)) (1 : ℝ)
   simp
 
-omit [T2Space (TangentBundle I M)]
-  [RiemannianBundle (fun x : M ↦ TangentSpace I x)] in
-private theorem mfderiv_zero_eq_initial_velocity
-    (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {J : Set ℝ}
-    {p : M} {v : TangentSpace I p} (hJ : IsOpen J) (h0J : (0 : ℝ) ∈ J)
-    (hγ : Geodesic.IsGeodesicOnWithInitial (I := I) g γ J p v) :
-    (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) : E) = (v : E) := by
-  obtain ⟨f, hproj, hf0, hf⟩ := hγ
-  have hfat : IsMIntegralCurveAt f (Geodesic.geodesicVectorField (I := I) g) 0 :=
-    hf.isMIntegralCurveAt (hJ.mem_nhds h0J)
-  have hprojcont : ContinuousAt (fun t => (f t).proj) 0 :=
-    (FiberBundle.continuous_proj E (TangentSpace I)).continuousAt.comp hfat.continuousAt
-  have hsrc0 : (f 0).proj ∈ (chartAt H p).source := by
-    rw [hf0]
-    exact mem_chart_source H p
-  have hsrc : (fun t => (f t).proj) ⁻¹' (chartAt H p).source ∈ 𝓝 (0 : ℝ) :=
-    hprojcont.preimage_mem_nhds ((chartAt H p).open_source.mem_nhds hsrc0)
-  have hfchart : IsMIntegralCurveAt f
-      (Geodesic.geodesicVectorFieldChart (I := I) g p) 0 := by
-    rw [isMIntegralCurveAt_iff]
-    refine ⟨J ∩ (fun t => (f t).proj) ⁻¹' (chartAt H p).source,
-      Filter.inter_mem (hJ.mem_nhds h0J) hsrc, ?_⟩
-    apply (Geodesic.isMIntegralCurveOn_geodesicVectorFieldChart_iff
-      (I := I) g p (fun _ ht => ht.2)).mpr
-    exact hf.mono inter_subset_left
-  have hvel := Geodesic.IsMIntegralCurveAt.mfderiv_proj_one (I := I) hfchart hsrc0
-  have hfun : (fun t => (f t).proj) = γ := funext hproj
-  rw [hfun, hf0] at hvel
-  exact hvel
-
 theorem injOn_expMap_extendibleMinimizingDomain
-    [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     Set.InjOn (fun v : E => expMap (I := I) g p
       (show TangentSpace I p from v)) (extendibleMinimizingDomain (I := I) g p) := by
   intro v hv w hw heq
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hvmin : v ∈ minimizingDomain (I := I) g p :=
-    extendibleMinimizingDomain_subset_minimizingDomain (I := I) g hEnorm p hv
+    Basic.extendibleMinimizingDomain_subset_minimizingDomain (I := I) g hEnorm p hv
   have hwmin : w ∈ minimizingDomain (I := I) g p :=
-    extendibleMinimizingDomain_subset_minimizingDomain (I := I) g hEnorm p hw
-  have hlen := sqrt_inner_self_eq_of_mem_minimizingDomain_of_expMap_eq
+    Basic.extendibleMinimizingDomain_subset_minimizingDomain (I := I) g hEnorm p hw
+  have hlen := Basic.sqrt_inner_self_eq_of_mem_minimizingDomain_of_expMap_eq
     (I := I) g p hvmin hwmin heq
   by_cases hv0 : v = 0
   · subst v
@@ -123,11 +95,11 @@ theorem injOn_expMap_extendibleMinimizingDomain
   have hLne : L ≠ 0 := hLpos.ne'
   have hvinner : g.inner p (show TangentSpace I p from v)
       (show TangentSpace I p from v) = L ^ 2 := by
-    have hsq := Real.sq_sqrt (gInner_self_nonneg (I := I) g p v)
+    have hsq := Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g p v)
     simpa only [L] using hsq.symm
   have hwinner : g.inner p (show TangentSpace I p from w)
       (show TangentSpace I p from w) = L ^ 2 := by
-    have hsq := Real.sq_sqrt (gInner_self_nonneg (I := I) g p w)
+    have hsq := Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g p w)
     rw [← hlen] at hsq
     exact hsq.symm
   let u : E := L⁻¹ • v
@@ -137,14 +109,14 @@ theorem injOn_expMap_extendibleMinimizingDomain
     dsimp only [u]
     change g.inner p (L⁻¹ • (show TangentSpace I p from v))
       (L⁻¹ • (show TangentSpace I p from v)) = 1
-    rw [gInner_smul_self (I := I) g p L⁻¹ (show TangentSpace I p from v), hvinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L⁻¹ (show TangentSpace I p from v), hvinner]
     field_simp [hLne]
   have hzunit : g.inner p (show TangentSpace I p from z)
       (show TangentSpace I p from z) = 1 := by
     dsimp only [z]
     change g.inner p (L⁻¹ • (show TangentSpace I p from w))
       (L⁻¹ • (show TangentSpace I p from w)) = 1
-    rw [gInner_smul_self (I := I) g p L⁻¹ (show TangentSpace I p from w), hwinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L⁻¹ (show TangentSpace I p from w), hwinner]
     field_simp [hLne]
   have hLu : L • u = v := by
     dsimp only [u]
@@ -166,9 +138,9 @@ theorem injOn_expMap_extendibleMinimizingDomain
     dsimp only [C, ell]
     ring
   have hcvdom : (show TangentSpace I p from c • v) ∈ expDomain (I := I) g p :=
-    minimizingDomain_subset_expDomain (I := I) g p hcv
+    Basic.minimizingDomain_subset_expDomain (I := I) g p hcv
   have hdwdom : (show TangentSpace I p from d • w) ∈ expDomain (I := I) g p :=
-    minimizingDomain_subset_expDomain (I := I) g p hdw
+    Basic.minimizingDomain_subset_expDomain (I := I) g p hdw
   have hCu : C • u = c • v := by
     dsimp only [C, u]
     rw [smul_smul, show c * L * L⁻¹ = c by field_simp [hLne]]
@@ -220,21 +192,21 @@ theorem injOn_expMap_extendibleMinimizingDomain
     simpa only [uIcc_of_le hDpos.le] using hsegmentw
   have hγwexp := hJwexp.mono hIw
   obtain ⟨γvg, hγvgsmooth, hγvgexp⟩ :=
-    exists_contMDiff_extension_expMap_smul (I := I) g p u (hdomu C ⟨hCpos.le, le_rfl⟩)
+    Smoothness.exists_contMDiff_extension_expMap_smul (I := I) g p u (hdomu C ⟨hCpos.le, le_rfl⟩)
   rw [uIcc_of_le hCpos.le] at hγvgexp
   obtain ⟨γwg, hγwgsmooth, hγwgexp⟩ :=
-    exists_contMDiff_extension_expMap_smul (I := I) g p z (hdomz D ⟨hDpos.le, le_rfl⟩)
+    Smoothness.exists_contMDiff_extension_expMap_smul (I := I) g p z (hdomz D ⟨hDpos.le, le_rfl⟩)
   rw [uIcc_of_le hDpos.le] at hγwgexp
-  have hγvggeo : Geodesic.IsGeodesicOn (I := I) g γvg (Icc (0 : ℝ) C) := by
+  have hγvggeo : Geodesic.Equation.IsGeodesicOn (I := I) g γvg (Icc (0 : ℝ) C) := by
     intro t ht
     have hexp := hγvgexp t ht
-    exact Geodesic.HasGeodesicEquationAt.congr_of_eventuallyEq_at (I := I) (g := g)
+    exact Geodesic.Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at (I := I) (g := g)
       hexp.eq_of_nhds hexp
       (hasGeodesicEquationAt_expMap_smul (I := I) g p (show TangentSpace I p from u) (hdomu t ht))
-  have hγwggeo : Geodesic.IsGeodesicOn (I := I) g γwg (Icc (0 : ℝ) D) := by
+  have hγwggeo : Geodesic.Equation.IsGeodesicOn (I := I) g γwg (Icc (0 : ℝ) D) := by
     intro t ht
     have hexp := hγwgexp t ht
-    exact Geodesic.HasGeodesicEquationAt.congr_of_eventuallyEq_at (I := I) (g := g)
+    exact Geodesic.Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at (I := I) (g := g)
       hexp.eq_of_nhds hexp
       (hasGeodesicEquationAt_expMap_smul (I := I) g p (show TangentSpace I p from z) (hdomz t ht))
   have hγvgunit : ∀ t ∈ Icc (0 : ℝ) C,
@@ -244,14 +216,14 @@ theorem injOn_expMap_extendibleMinimizingDomain
     have hexp := hγvgexp t ht
     rw [hexp.eq_of_nhds, hexp.mfderiv_eq]
     change g.inner (radialCurve (I := I) g p u t)
-      (Variation.curveVelocity (I := I) (radialCurve (I := I) g p u) t)
-      (Variation.curveVelocity (I := I) (radialCurve (I := I) g p u) t) = 1
+      (Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p u) t)
+      (Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p u) t) = 1
     have hspeed : g.inner (radialCurve (I := I) g p u t)
-        (Variation.curveVelocity (I := I) (radialCurve (I := I) g p u) t)
-        (Variation.curveVelocity (I := I) (radialCurve (I := I) g p u) t) =
+        (Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p u) t)
+        (Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p u) t) =
         g.inner p u u := by
       simpa only [radialCurve] using!
-        inner_curveVelocity_expMap_smul (I := I) g p u (hdomu t ht)
+        GaussLemma.inner_curveVelocity_expMap_smul (I := I) g p u (hdomu t ht)
     rw [hspeed]
     exact huunit
   have hγwgunit : ∀ t ∈ Icc (0 : ℝ) D,
@@ -261,14 +233,14 @@ theorem injOn_expMap_extendibleMinimizingDomain
     have hexp := hγwgexp t ht
     rw [hexp.eq_of_nhds, hexp.mfderiv_eq]
     change g.inner (radialCurve (I := I) g p z t)
-      (Variation.curveVelocity (I := I) (radialCurve (I := I) g p z) t)
-      (Variation.curveVelocity (I := I) (radialCurve (I := I) g p z) t) = 1
+      (Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p z) t)
+      (Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p z) t) = 1
     have hspeed : g.inner (radialCurve (I := I) g p z t)
-        (Variation.curveVelocity (I := I) (radialCurve (I := I) g p z) t)
-        (Variation.curveVelocity (I := I) (radialCurve (I := I) g p z) t) =
+        (Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p z) t)
+        (Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p z) t) =
         g.inner p z z := by
       simpa only [radialCurve] using!
-        inner_curveVelocity_expMap_smul (I := I) g p z (hdomz t ht)
+        GaussLemma.inner_curveVelocity_expMap_smul (I := I) g p z (hdomz t ht)
     rw [hspeed]
     exact hzunit
   have hLC : L < C := by
@@ -295,7 +267,7 @@ theorem injOn_expMap_extendibleMinimizingDomain
   have hσsmooth : ContMDiff 𝓘(ℝ, ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) σ := by
     dsimp only [σ]
     exact hγvgsmooth.comp (contMDiff_id.add contMDiff_const)
-  have hσgeo : Geodesic.IsGeodesicOn (I := I) g σ (Icc (0 : ℝ) ell) := by
+  have hσgeo : Geodesic.Equation.IsGeodesicOn (I := I) g σ (Icc (0 : ℝ) ell) := by
     have hsub : Icc (0 : ℝ) ell ⊆ {t : ℝ | 1 * t + L ∈ Icc (0 : ℝ) C} := by
       intro t ht
       constructor
@@ -308,7 +280,7 @@ theorem injOn_expMap_extendibleMinimizingDomain
           _ = L + ell := add_comm _ _
           _ = C := hCeq
     simpa only [σ, one_mul] using
-      (Geodesic.isGeodesicOn_comp_affine (I := I) (c := 1) (d := L)
+      (Geodesic.Equation.isGeodesicOn_comp_affine (I := I) (c := 1) (d := L)
         hγvggeo).mono hsub
   have hσunit : ∀ t ∈ Icc (0 : ℝ) ell,
       g.inner (σ t) (mfderiv 𝓘(ℝ, ℝ) I σ t (1 : ℝ))
@@ -407,14 +379,14 @@ theorem injOn_expMap_extendibleMinimizingDomain
     exact hmatchg
   obtain ⟨fv, hfvproj, hfv0, hfv⟩ := hγv
   obtain ⟨fw, hfwproj, hfw0, hfw⟩ := hγw
-  have hγvinit : Geodesic.IsGeodesicOnWithInitial (I := I) g γv Jv p
+  have hγvinit : Geodesic.Maximal.IsGeodesicOnWithInitial (I := I) g γv Jv p
       (show TangentSpace I p from u) := ⟨fv, hfvproj, hfv0, hfv⟩
-  have hγwinit : Geodesic.IsGeodesicOnWithInitial (I := I) g γw Jw p
+  have hγwinit : Geodesic.Maximal.IsGeodesicOnWithInitial (I := I) g γw Jw p
       (show TangentSpace I p from z) := ⟨fw, hfwproj, hfw0, hfw⟩
-  have hγvgeo : Geodesic.IsGeodesicOn (I := I) g γv Jv := by
+  have hγvgeo : Geodesic.Equation.IsGeodesicOn (I := I) g γv Jv := by
     intro t ht
     exact (hγvinit.isGeodesicAt (hJvopen.mem_nhds ht)).hasGeodesicEquationAt g
-  have hγwgeo : Geodesic.IsGeodesicOn (I := I) g γw Jw := by
+  have hγwgeo : Geodesic.Equation.IsGeodesicOn (I := I) g γw Jw := by
     intro t ht
     exact (hγwinit.isGeodesicAt (hJwopen.mem_nhds ht)).hasGeodesicEquationAt g
   have hγvcont : ContinuousOn γv Jv :=
@@ -432,8 +404,8 @@ theorem injOn_expMap_extendibleMinimizingDomain
         rw [hLz, hLu]
         exact heq.symm
       _ = γv L := (hγvexp hLmemC).symm
-  have hγvlift := Geodesic.isMIntegralCurveOn_velocityLift (I := I) g hJvopen hγvgeo hγvcont
-  have hγwlift := Geodesic.isMIntegralCurveOn_velocityLift (I := I) g hJwopen hγwgeo hγwcont
+  have hγvlift := Geodesic.Flow.isMIntegralCurveOn_velocityLift (I := I) g hJvopen hγvgeo hγvcont
+  have hγwlift := Geodesic.Flow.isMIntegralCurveOn_velocityLift (I := I) g hJwopen hγwgeo hγwcont
   let Jvshift : Set ℝ := {s : ℝ | s + L ∈ Jv}
   let Jwshift : Set ℝ := {s : ℝ | s + L ∈ Jw}
   let K : Set ℝ := Jwshift ∩ Jvshift
@@ -470,7 +442,7 @@ theorem injOn_expMap_extendibleMinimizingDomain
     · exact hfoot
     · apply heq_of_eq
       exact hmatch
-  have hlifteq := Geodesic.integralCurve_eqOn (I := I) g hKopen hKconn h0K
+  have hlifteq := Geodesic.Flow.integralCurve_eqOn (I := I) g hKopen hKconn h0K
     ((hγwlift.comp_add L).mono inter_subset_left)
     ((hγvlift.comp_add L).mono inter_subset_right) hlift0
   have hvel0 : (mfderiv 𝓘(ℝ, ℝ) I γw 0 (1 : ℝ) : E) =
@@ -479,8 +451,8 @@ theorem injOn_expMap_extendibleMinimizingDomain
     simp only [Function.comp_apply, neg_add_cancel] at hneg
     have hsnd := congrArg (fun q : TangentBundle I M => (q.snd : E)) hneg
     simpa only [DifferentialGeometry.velocityLift_snd] using! hsnd
-  have hinitw := mfderiv_zero_eq_initial_velocity (I := I) g hJwopen h0Jw hγwinit
-  have hinitv := mfderiv_zero_eq_initial_velocity (I := I) g hJvopen h0Jv hγvinit
+  have hinitw := Comparison.HopfRinow.mfderiv_geodesic_zero_eq_initial_velocity (I := I) g hJwopen h0Jw hγwinit
+  have hinitv := Comparison.HopfRinow.mfderiv_geodesic_zero_eq_initial_velocity (I := I) g hJvopen h0Jv hγvinit
   have hzu : (z : E) = (u : E) := by
     rw [hinitw, hinitv] at hvel0
     exact hvel0
@@ -489,4 +461,4 @@ theorem injOn_expMap_extendibleMinimizingDomain
     _ = L • z := congrArg (fun y : E => L • y) hzu.symm
     _ = w := hLz
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.MinimizingDomain

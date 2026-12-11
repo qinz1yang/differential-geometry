@@ -1,28 +1,30 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.BasicModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.ClosedQuotient
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.TorusMonodromy
+module
 
-/-!
-Actual oriented raw presentations of smooth torus mapping tori, with one piece and one self-seam.
--/
+public import Mathlib.Topology.Connected.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BasicModels
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgery
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NeckQuotient
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def torusBundleRawComponents : annulusCircleCarrier.{u}.Components :=
   annulusRawPresentation.components
 
 def torusBundleRawFibration (i : Fin torusBundleRawComponents.{u}.count) :
-    CircleFibration annulusCircleCarrier (torusBundleRawComponents.piece i) :=
+    Geometrization.GraphPresentation.CircleFibration annulusCircleCarrier (torusBundleRawComponents.piece i) :=
   annulusRawPresentation.fibration i
 
 private theorem components_count_transport (C C' : CompactCarrier.{u})
@@ -31,12 +33,12 @@ private theorem components_count_transport (C C' : CompactCarrier.{u})
   rfl
 
 private theorem pairing_count_transport (C C' : CompactCarrier.{u})
-    (h : C' = C) (P : TorusPairing C') : (h ▸ P).count = P.count := by
+    (h : C' = C) (P : Geometrization.GraphPresentation.TorusPairing C') : (h ▸ P).count = P.count := by
   cases h
   rfl
 
 private theorem pairing_matching_transport (C C' : CompactCarrier.{u})
-    (h : C' = C) (P : TorusPairing C')
+    (h : C' = C) (P : Geometrization.GraphPresentation.TorusPairing C')
     (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     (hm : ∀ j, (h ▸ P).matching j = f) : ∀ j, P.matching j = f := by
   cases h
@@ -47,7 +49,7 @@ theorem exists_torusBundleRawPresentation
     (hf : f.preservesOrientation productTorusOrientation productTorusOrientation) :
     ∃ (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
       (Q : ConnectedClosedOrientedManifold.{u} 3)
-      (G : RawGraphPresentation (NoCuts.carrier Q))
+      (G : Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier Q))
       (hC : G.cutCarrier = annulusCircleCarrier),
       (hC ▸ G.components) = torusBundleRawComponents ∧
       (hC ▸ G.pairing) = (torusMonodromyPairing f hf).shrink hδ hδ1 ∧
@@ -63,7 +65,9 @@ theorem exists_torusBundleRawPresentation
             G.reconstruction (G.pairing.quotientMap
               (hC.symm ▸ torusMonodromyPolar.symm p)) := by
   let P := torusMonodromyPairing.{u} f hf
-  let : ConnectedSpace P.QuotientSpace := torusMonodromyPairing_connected f hf
+  let : ConnectedSpace (productSet.{u} 2) := connectedSpace_productSet (Or.inl rfl)
+  let : ConnectedSpace P.QuotientSpace :=
+    Quotient.instConnectedSpace (s := (torusMonodromyGluing.{u} f).setoid)
   have hb : annulusCircleCarrier.{u}.model.boundary annulusCircleCarrier.Carrier =
       ⋃ j, P.gluing.block j := torusMonodromyGluing_boundary f
   let left : Fin P.count → Fin torusBundleRawComponents.{u}.count :=
@@ -81,7 +85,7 @@ theorem exists_torusBundleRawPresentation
     rw [components_count_transport] at h
     exact h
   have hp : G.pairing.count = 1 := by
-    have h := congrArg (fun R : TorusPairing annulusCircleCarrier.{u} => R.count) hP
+    have h := congrArg (fun R : Geometrization.GraphPresentation.TorusPairing annulusCircleCarrier.{u} => R.count) hP
     rw [pairing_count_transport] at h
     exact h
   have hmatch : ∀ j, G.pairing.matching j = f := by
@@ -113,4 +117,4 @@ theorem exists_torusBundleRawPresentation
   rw [Homeomorph.apply_symm_apply] at h
   exact h
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

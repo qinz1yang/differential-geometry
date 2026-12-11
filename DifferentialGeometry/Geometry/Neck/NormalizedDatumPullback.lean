@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
+module
+
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
+public import DifferentialGeometry.Geometry.Metric.PullbackScaling
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold
@@ -7,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 
-private abbrev Model := (𝓡 2).prod 𝓘(ℝ)
+abbrev Model := (𝓡 2).prod 𝓘(ℝ)
 variable {E F H H' M V : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H]
@@ -24,21 +29,18 @@ theorem pullback_normalized_metric
     (Phi : bufferedCylinder δ → V) (hPhi : IsLocalDiffeomorph Model J ∞ Phi)
     (hmap : f ∘ Phi = d.map) :
     localPullMetric (scaleMetric (metricScalarAt g x₀) d.scalar_pos (localPullMetric g f hf)) Phi hPhi = d.normalizedMetric := by
+  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = Module.finrank ℝ E := by
+    rw [show Module.finrank ℝ E = 3 from Fact.out]
+    simp
+  have hd : IsLocalDiffeomorph Model I ∞ d.map :=
+    DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
+      d.map d.smooth d.immersion hdim
+  have hd' : IsLocalDiffeomorph Model I ∞ (f ∘ Phi) := by
+    rw [hmap]
+    exact hd
+  rw [localPullMetric_scaleMetric, localPullMetric_comp g f Phi hf hPhi hd']
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [localPullMetric_inner,scaleMetric_inner,localPullMetric_inner,normalizedDatum.normalizedMetric_inner]
-  have hd := mfderiv_comp x ((hf (Phi x)).mdifferentiableAt (by simp))
-    ((hPhi x).mdifferentiableAt (by simp))
-  have hx : f (Phi x) = d.map x := congrFun hmap x
-  have hdv : mfderiv J I f (Phi x) (mfderiv Model J Phi x v) =
-      mfderiv Model I d.map x v := by
-    rw [← ContinuousLinearMap.comp_apply,← hd,hmap]
-    rfl
-  have hdw : mfderiv J I f (Phi x) (mfderiv Model J Phi x w) =
-      mfderiv Model I d.map x w := by
-    rw [← ContinuousLinearMap.comp_apply,← hd,hmap]
-    rfl
-  congr 1
-  exact congrArg₂ (fun V W => g.inner (f (Phi x)) V W) hdv hdw |>.trans (by rw [hx])
+  rw [scaleMetric_inner, localPullMetric_inner, normalizedDatum.normalizedMetric_inner, hmap]
 
 end DifferentialGeometry.Geometry.Neck.normalizedDatum

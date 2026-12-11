@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.TimeRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+module
 
-open DifferentialGeometry.PDE.RicciFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.TimeRegularity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -11,12 +17,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution
 
-open scoped Manifold ContDiff Topology
-open Bundle DifferentialGeometry.Tensor0SBundle
 
+open scoped _root_.Manifold ContDiff _root_.Topology
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -28,26 +33,23 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 variable [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
 noncomputable def solutionMetricField
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (r : Real) :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (r : Real) :
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
-  Tensor0SBundle.metricTensorField (I := I) (S.family.metric r)
+  MetricCompatibility.Tensor.metricTensorField (I := I) (S.metric r)
 
 noncomputable def solutionRicField
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
   CovariantDerivative.ricciSection (I := I) (M := M)
-    (leviCivitaConnectionOfMetric (I := I) (S.family.metric t))
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
-      (I := I) (M := M) (S.family.metric t))
+    (leviCivitaConnection (I := I) (S.metric t))
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally
+      (I := I) (M := M) (S.metric t))
 
 noncomputable def solutionEvolutionField
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) :
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
   (-2 : Real) • solutionRicField (I := I) S t
 
@@ -55,22 +57,21 @@ omit [I.Boundaryless] [IsManifold I 2 M] [VectorBundle ℝ E (TangentSpace I : M
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 omit [SigmaCompactSpace M] in
 theorem solutionRicField_eq_ricciAt
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (x : M) :
     (solutionRicField (I := I) S t) x = S.ricciAt t x := by
   have h := CovariantDerivative.ricciSection_apply (I := I) (M := M)
-    (leviCivitaConnectionOfMetric (I := I) (S.family.metric t))
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
-      (I := I) (M := M) (S.family.metric t)) x
+    (leviCivitaConnection (I := I) (S.metric t))
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally
+      (I := I) (M := M) (S.metric t)) x
   exact h
 
 omit [I.Boundaryless] [IsManifold I 2 M] [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 omit [SigmaCompactSpace M] in
 theorem solutionMetricDeriv
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) :
     ∀ t ∈ D.regular, ∀ x : M, ∀ v : Fin 2 → TangentSpace I x,
       HasDerivWithinAt
         (fun r : Real => (solutionMetricField (I := I) S r) x v)
@@ -83,9 +84,9 @@ theorem solutionMetricDeriv
     fin_cases i <;> simp [vec2]
   rw [hvec] at heq
   have hfun : (fun r : Real => (solutionMetricField (I := I) S r) x v)
-      = fun s : Real => (S.family.metric s).inner x (v 0) (v 1) := by
+      = fun s : Real => (S.metric s).inner x (v 0) (v 1) := by
     funext r
-    exact Tensor0SBundle.metricTensorField_apply (I := I) (S.family.metric r) x v
+    exact MetricCompatibility.Tensor.metricTensorField_apply (I := I) (S.metric r) x v
   have hval : (solutionEvolutionField (I := I) S t) x v
       = (-2 : Real) * S.ricciAt t x v := by
     simp only [solutionEvolutionField]
@@ -98,28 +99,28 @@ theorem solutionMetricDeriv
 omit [I.Boundaryless] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 omit [SigmaCompactSpace M] in
 theorem solutionTower_hasDerivAt
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (gRef : SmoothRiemannianMetric I M)
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (N : ℕ)
     (hswap : ∀ p : ℕ, p < N →
       ∀ V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M → Type _), ∀ x₀ : M,
       FixedBaseExtDerivTimeDerivativeOnRegular (I := I) D.carrier D.regular
         ({x₀} : Set M)
-        (fun r p' => (covDerivOfField (I := I) gRef (solutionMetricField (I := I) S r) p) p'
+        (fun r p' => (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionMetricField (I := I) S r) p) p'
           (fun a : Fin (p + 2) => V a p'))
-        (fun r p' => (covDerivOfField (I := I) gRef (solutionEvolutionField (I := I) S r) p) p'
+        (fun r p' => (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionEvolutionField (I := I) S r) p) p'
           (fun a : Fin (p + 2) => V a p'))) :
     ∀ p : ℕ, p ≤ N → ∀ t ∈ D.regular, ∀ x : M,
       ∀ v : Fin (p + 2) → TangentSpace I x,
         HasDerivAt
           (fun r : Real =>
-            (covDerivOfField (I := I) gRef (solutionMetricField (I := I) S r) p) x v)
-          ((covDerivOfField (I := I) gRef (solutionEvolutionField (I := I) S t) p) x v) t := by
+            (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionMetricField (I := I) S r) p) x v)
+          ((DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionEvolutionField (I := I) S t) p) x v) t := by
   intro p hp t ht x v
-  have h := covDerivOfField_eval_hasDerivWithinAt (I := I) gRef
+  have h := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_eval_hasDerivWithinAt (I := I) gRef
     (fun r => solutionMetricField (I := I) S r)
     (fun t' => solutionEvolutionField (I := I) S t')
     D.carrier D.regular N
@@ -129,42 +130,42 @@ theorem solutionTower_hasDerivAt
 omit [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 omit [SigmaCompactSpace M] in
 theorem solutionTowerSwap_of_smooth
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (gRef : SmoothRiemannianMetric I M)
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (N : ℕ)
     (hSmooth : ∀ p : ℕ, p < N →
       ∀ V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M → Type _), ∀ t ∈ D.regular, ∀ x : M,
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) 2
         (fun q : Real × M =>
-          (covDerivOfField (I := I) gRef (solutionMetricField (I := I) S q.1) p) q.2
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionMetricField (I := I) S q.1) p) q.2
             (fun a : Fin (p + 2) => V a q.2)) (t, x))
     (hFdiff : ∀ p : ℕ, p < N →
       ∀ V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M → Type _), ∀ s ∈ D.carrier, ∀ x : M,
       MDifferentiableAt I 𝓘(Real, Real)
         (fun y : M =>
-          (covDerivOfField (I := I) gRef (solutionMetricField (I := I) S s) p) y
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionMetricField (I := I) S s) p) y
             (fun a : Fin (p + 2) => V a y)) x)
     (hFtdiff : ∀ p : ℕ, p < N →
       ∀ V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M → Type _), ∀ t ∈ D.regular, ∀ x : M,
       MDifferentiableAt I 𝓘(Real, Real)
         (fun y : M =>
-          (covDerivOfField (I := I) gRef (solutionEvolutionField (I := I) S t) p) y
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionEvolutionField (I := I) S t) p) y
             (fun a : Fin (p + 2) => V a y)) x) :
     ∀ p : ℕ, p < N →
       ∀ V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M → Type _), ∀ x₀ : M,
       FixedBaseExtDerivTimeDerivativeOnRegular (I := I) D.carrier D.regular
         ({x₀} : Set M)
-        (fun r p' => (covDerivOfField (I := I) gRef (solutionMetricField (I := I) S r) p) p'
+        (fun r p' => (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionMetricField (I := I) S r) p) p'
           (fun a : Fin (p + 2) => V a p'))
-        (fun r p' => (covDerivOfField (I := I) gRef (solutionEvolutionField (I := I) S r) p) p'
+        (fun r p' => (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionEvolutionField (I := I) S r) p) p'
           (fun a : Fin (p + 2) => V a p')) :=
-  covDerivOfField_swapRegularity (I := I) gRef
+  DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_swapRegularity (I := I) gRef
     (fun r => solutionMetricField (I := I) S r)
     (fun t => solutionEvolutionField (I := I) S t)
     D.carrier D.regular D.regular_subset
@@ -174,9 +175,9 @@ theorem solutionTowerSwap_of_smooth
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem solutionMetricJointAt
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {t : Real} {x : M}
     (hDreg : D.regular ∈ 𝓝 t)
     (V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -197,7 +198,7 @@ theorem solutionMetricJointAt
   have hcompAt : ∀ i j, ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real)
       (∞ : WithTop ℕ∞)
       (fun q : Real × M =>
-        (S.family.metric q.1).inner q.2 (e.localFrame b i q.2) (e.localFrame b j q.2))
+        (S.metric q.1).inner q.2 (e.localFrame b i q.2) (e.localFrame b j q.2))
       (t, x) := fun i j =>
     (hcompOn i j).contMDiffAt hmemProd
   have hcoeff : ∀ (a : Fin 2) i, ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
@@ -209,7 +210,7 @@ theorem solutionMetricJointAt
         ∑ i, ∑ j,
           (e.localFrameCoeff I b i q.2 ((V 0) q.2)) *
             (e.localFrameCoeff I b j q.2 ((V 1) q.2)) *
-            (S.family.metric q.1).inner q.2 (e.localFrame b i q.2)
+            (S.metric q.1).inner q.2 (e.localFrame b i q.2)
               (e.localFrame b j q.2)) (t, x) := by
     refine ContMDiffAt.sum fun i _ => ContMDiffAt.sum fun j _ => ?_
     exact (((hcoeff 0 i).comp (t, x) contMDiffAt_snd).mul
@@ -227,10 +228,10 @@ theorem solutionMetricJointAt
   have h0 := hq.1
   have h1 := hq.2
   have happ : (solutionMetricField (I := I) S q.1) q.2 (fun a : Fin 2 => V a q.2)
-      = (S.family.metric q.1).inner q.2 ((V 0) q.2) ((V 1) q.2) :=
-    Tensor0SBundle.metricTensorField_apply (I := I) (S.family.metric q.1) q.2 _
-  have hexp : (S.family.metric q.1).inner q.2 ((V 0) q.2) ((V 1) q.2)
-      = (S.family.metric q.1).inner q.2
+      = (S.metric q.1).inner q.2 ((V 0) q.2) ((V 1) q.2) :=
+    MetricCompatibility.Tensor.metricTensorField_apply (I := I) (S.metric q.1) q.2 _
+  have hexp : (S.metric q.1).inner q.2 ((V 0) q.2) ((V 1) q.2)
+      = (S.metric q.1).inner q.2
           (∑ i, (Trivialization.localFrameCoeff I e b i q.2) ((V 0) q.2)
             • e.localFrame b i q.2)
           (∑ j, (Trivialization.localFrameCoeff I e b j q.2) ((V 1) q.2)
@@ -245,39 +246,39 @@ theorem solutionMetricJointAt
 omit [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 omit [SigmaCompactSpace M] in
 theorem solutionTowerSwap_of_joint
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (gRef : SmoothRiemannianMetric I M)
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (N : ℕ)
     (hSmooth : ∀ p : ℕ, p < N →
       ∀ V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M → Type _), ∀ t ∈ D.regular, ∀ x : M,
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) 2
         (fun q : Real × M =>
-          (covDerivOfField (I := I) gRef (solutionMetricField (I := I) S q.1) p) q.2
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionMetricField (I := I) S q.1) p) q.2
             (fun a : Fin (p + 2) => V a q.2)) (t, x)) :
     ∀ p : ℕ, p < N →
       ∀ V : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M → Type _), ∀ x₀ : M,
       FixedBaseExtDerivTimeDerivativeOnRegular (I := I) D.carrier D.regular
         ({x₀} : Set M)
-        (fun r p' => (covDerivOfField (I := I) gRef (solutionMetricField (I := I) S r) p) p'
+        (fun r p' => (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionMetricField (I := I) S r) p) p'
           (fun a : Fin (p + 2) => V a p'))
-        (fun r p' => (covDerivOfField (I := I) gRef (solutionEvolutionField (I := I) S r) p) p'
+        (fun r p' => (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionEvolutionField (I := I) S r) p) p'
           (fun a : Fin (p + 2) => V a p')) :=
   solutionTowerSwap_of_smooth (I := I) gRef S hS N hSmooth
     (fun p _ V s _ x =>
-      covDerivOfField_eval_mdiffAt (I := I) gRef (solutionMetricField (I := I) S s) p V x)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_eval_mdiffAt (I := I) gRef (solutionMetricField (I := I) S s) p V x)
     (fun p _ V t _ x =>
-      covDerivOfField_eval_mdiffAt (I := I) gRef (solutionEvolutionField (I := I) S t) p V x)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_eval_mdiffAt (I := I) gRef (solutionEvolutionField (I := I) S t) p V x)
 
 omit [SigmaCompactSpace M] in
 theorem solutionTowerSwap_regularity
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (gRef : SmoothRiemannianMetric I M)
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (N : ℕ)
     (hDreg : ∀ {t : Real}, t ∈ D.regular → D.regular ∈ 𝓝 t) :
     ∀ p : ℕ, p < N →
@@ -285,16 +286,16 @@ theorem solutionTowerSwap_regularity
         (TangentSpace I : M → Type _), ∀ x₀ : M,
       FixedBaseExtDerivTimeDerivativeOnRegular (I := I) D.carrier D.regular
         ({x₀} : Set M)
-        (fun r p' => (covDerivOfField (I := I) gRef (solutionMetricField (I := I) S r) p) p'
+        (fun r p' => (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionMetricField (I := I) S r) p) p'
           (fun a : Fin (p + 2) => V a p'))
-        (fun r p' => (covDerivOfField (I := I) gRef (solutionEvolutionField (I := I) S r) p) p'
+        (fun r p' => (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (solutionEvolutionField (I := I) S r) p) p'
           (fun a : Fin (p + 2) => V a p')) :=
   solutionTowerSwap_of_joint (I := I) gRef S hS N
     (fun p _ V _t ht _x =>
-      (covDerivOfField_eval_contMDiffAt (I := I) gRef
+      (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_eval_contMDiffAt (I := I) gRef
         (fun r => solutionMetricField (I := I) S r)
         (fun W => solutionMetricJointAt (I := I) S hS (hDreg ht) W)
         p V).of_le (WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞))))
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution

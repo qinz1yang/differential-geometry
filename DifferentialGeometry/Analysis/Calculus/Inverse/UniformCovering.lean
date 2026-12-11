@@ -1,17 +1,11 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Topology.Covering.SimplyConnected
+module
 
-/-!
-# Global inverse function theorem with uniform constants (Hadamard–Lévy type)
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.Covering.SimplyConnected
 
-Let `φ : E → F` have an invertible derivative `φ' z` at every point, with a uniform bound
-`‖(φ' z)⁻¹‖ ≤ K` and `z ↦ φ' z` uniformly continuous. Then every point has a ball on which
-`φ` is injective and whose image contains a ball of uniform radius. From this we build an even
-covering of every point (`IsOpen.trivializationDiscrete`), so `φ` is a covering map; if `F` is
-simply connected and `E` connected, `φ` is a homeomorphism (`IsCoveringMap.bijective_sc`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,8 +23,6 @@ section UniformInverse
 
 variable {φ : E → F} {φ' : E → E ≃L[ℝ] F} {K δ : ℝ}
 
-/-- On a ball where the derivative stays `c`-close to its value at the center, `φ`
-approximates that value with constant `c`. -/
 theorem approximatesLinearOn_ball_of_fderiv_near
     (hφ : ∀ z, HasFDerivAt φ (φ' z : E →L[ℝ] F) z) {c : ℝ≥0}
     (hδ : ∀ z z', dist z z' < δ → ‖(φ' z : E →L[ℝ] F) - φ' z'‖ ≤ c) (z₀ : E) :
@@ -39,11 +31,10 @@ theorem approximatesLinearOn_ball_of_fderiv_near
   exact (convex_ball z₀ δ).norm_image_sub_le_of_norm_hasFDerivWithin_le'
     (fun w _ => (hφ w).hasFDerivWithinAt) (fun w hw => hδ w z₀ hw) hy hx
 
-/-- The nonlinear right inverse `(φ' z)⁻¹` with the uniform bound `K`. -/
 def uniformRightInverse (hK : ∀ z, ‖((φ' z).symm : F →L[ℝ] E)‖ ≤ K) (z : E) :
     (φ' z : E →L[ℝ] F).NonlinearRightInverse where
   toFun := (φ' z).symm
-  nnnorm := K.toNNReal
+  nnNorm := K.toNNReal
   bound' y := by
     refine (((φ' z).symm : F →L[ℝ] E).le_opNorm y).trans ?_
     exact mul_le_mul_of_nonneg_right ((hK z).trans (Real.le_coe_toNNReal K)) (norm_nonneg y)
@@ -55,8 +46,6 @@ theorem norm_le_of_uniform_inverse (hK : ∀ z, ‖((φ' z).symm : F →L[ℝ] E
   rw [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.symm_apply_apply] at h
   exact h.trans (mul_le_mul_of_nonneg_right (hK z) (norm_nonneg _))
 
-/-- Uniform injectivity estimate: on every ball of radius `δ`,
-`‖x - y‖ ≤ 2K ‖φ x - φ y‖`. -/
 theorem norm_sub_le_of_uniform_fderiv (hφ : ∀ z, HasFDerivAt φ (φ' z : E →L[ℝ] F) z)
     (hK : ∀ z, ‖((φ' z).symm : F →L[ℝ] E)‖ ≤ K) (hKpos : 0 < K)
     (hδ : ∀ z z', dist z z' < δ → ‖(φ' z : E →L[ℝ] F) - φ' z'‖ ≤ (2 * K)⁻¹) (z₀ : E)
@@ -70,7 +59,7 @@ theorem norm_sub_le_of_uniform_fderiv (hφ : ∀ z, HasFDerivAt φ (φ' z : E �
     have := norm_sub_norm_le ((φ' z₀ : E →L[ℝ] F) (x - y)) (φ x - φ y)
     rw [norm_sub_rev ((φ' z₀ : E →L[ℝ] F) (x - y))] at this
     linarith
-  have h3 : K * ((2 * K)⁻¹ * ‖x - y‖) = ‖x - y‖ / 2 := by field_simp
+  have : K * ((2 * K)⁻¹ * ‖x - y‖) = ‖x - y‖ / 2 := by field_simp
   nlinarith
 
 theorem injOn_ball_of_uniform_fderiv (hφ : ∀ z, HasFDerivAt φ (φ' z : E →L[ℝ] F) z)
@@ -82,8 +71,6 @@ theorem injOn_ball_of_uniform_fderiv (hφ : ∀ z, HasFDerivAt φ (φ' z : E →
   rw [hxy, sub_self, norm_zero, mul_zero] at h
   exact sub_eq_zero.mp (norm_le_zero_iff.mp h)
 
-/-- Uniform local surjectivity: the image of `closedBall z₀ ε` (with `ε < δ`) contains the
-closed ball of radius `ε / (2K)` around `φ z₀`. -/
 theorem surjOn_closedBall_of_uniform_fderiv [CompleteSpace E]
     (hφ : ∀ z, HasFDerivAt φ (φ' z : E →L[ℝ] F) z)
     (hK : ∀ z, ‖((φ' z).symm : F →L[ℝ] E)‖ ≤ K) (hKpos : 0 < K)
@@ -94,7 +81,7 @@ theorem surjOn_closedBall_of_uniform_fderiv [CompleteSpace E]
     (fun z z' h => (hδ z z' h).trans (Real.le_coe_toNNReal _)) z₀
   have hs := happ.surjOn_closedBall_of_nonlinearRightInverse (uniformRightInverse hK z₀) hε0
     (closedBall_subset_ball hεδ)
-  have hrad : (((uniformRightInverse hK z₀).nnnorm : ℝ)⁻¹ - (((2 * K)⁻¹).toNNReal : ℝ)) * ε =
+  have hrad : (((uniformRightInverse hK z₀).nnNorm : ℝ)⁻¹ - (((2 * K)⁻¹).toNNReal : ℝ)) * ε =
       ε / (2 * K) := by
     change ((K.toNNReal : ℝ)⁻¹ - (((2 * K)⁻¹).toNNReal : ℝ)) * ε = ε / (2 * K)
     rw [Real.coe_toNNReal _ hKpos.le, Real.coe_toNNReal _ (by positivity)]
@@ -102,7 +89,6 @@ theorem surjOn_closedBall_of_uniform_fderiv [CompleteSpace E]
     ring
   rwa [hrad] at hs
 
-/-- **Uniform inverse function theorem ⇒ covering map.** -/
 theorem isCoveringMap_of_uniform_fderiv [CompleteSpace E]
     (hφ : ∀ z, HasFDerivAt φ (φ' z : E →L[ℝ] F) z)
     (hK : ∀ z, ‖((φ' z).symm : F →L[ℝ] E)‖ ≤ K) (hKpos : 0 < K)
@@ -120,7 +106,6 @@ theorem isCoveringMap_of_uniform_fderiv [CompleteSpace E]
   have hsurj : ∀ z₀ {ε : ℝ}, 0 ≤ ε → ε < δ →
       SurjOn φ (closedBall z₀ ε) (closedBall (φ z₀) (ε / (2 * K))) :=
     fun z₀ _ h0 h1 => surjOn_closedBall_of_uniform_fderiv hφ hK hKpos hδ z₀ h0 h1
-  -- `φ` is open
   have hopen : IsOpenMap φ := by
     intro W hW
     rw [isOpen_iff_mem_nhds]
@@ -136,7 +121,6 @@ theorem isCoveringMap_of_uniform_fderiv [CompleteSpace E]
     refine ⟨y, hεW ?_, rfl⟩
     have : ε' ≤ ε / 2 := min_le_left _ _
     exact closedBall_subset_ball (by linarith) hy
-  -- the range is closed
   have hclosed : IsClosed (range φ) := by
     refine isClosed_iff_clusterPt.mpr fun x hx => ?_
     obtain ⟨_, hw, ⟨w, rfl⟩⟩ := (clusterPt_principal_iff.mp hx) (ball x ρ) (ball_mem_nhds x hρpos)
@@ -144,8 +128,7 @@ theorem isCoveringMap_of_uniform_fderiv [CompleteSpace E]
       (show x ∈ closedBall (φ w) ρ from by
         rw [mem_closedBall, dist_comm]; exact (mem_ball.mp hw).le)
     exact ⟨y, hy⟩
-  -- discreteness of fibres
-  have hdisc : ∀ x : F, DiscreteTopology (φ ⁻¹' {x}) := by
+  have : ∀ x : F, DiscreteTopology (φ ⁻¹' {x}) := by
     intro x
     refine discreteTopology_iff_isOpen_singleton.mpr fun y => ?_
     refine isOpen_induced_iff.mpr ⟨ball y.1 δ, isOpen_ball, ?_⟩
@@ -162,8 +145,8 @@ theorem isCoveringMap_of_uniform_fderiv [CompleteSpace E]
   refine IsCoveringMap.mk' φ (fun x => ↥(φ ⁻¹' {x})) (fun x hx => ?_) hclosed
   let y₀ : E := hx.choose
   have hy₀ : φ y₀ = x := hx.choose_spec
-  have hne : Nonempty (φ ⁻¹' {x}) := ⟨⟨y₀, hy₀⟩⟩
-  have hne' : Nonempty (F → E) := ⟨fun _ => y₀⟩
+  have : Nonempty (φ ⁻¹' {x}) := ⟨⟨y₀, hy₀⟩⟩
+  have : Nonempty (F → E) := ⟨fun _ => y₀⟩
   let U : φ ⁻¹' {x} → Set E := fun y => ball y.1 (2 * r) ∩ φ ⁻¹' ball x ρ
   have hUopen : ∀ y, IsOpen (U y) := fun y => isOpen_ball.inter (isOpen_ball.preimage hcont)
   have hUsurj : ∀ y, SurjOn φ (U y) (ball x ρ) := by
@@ -203,9 +186,6 @@ theorem isCoveringMap_of_uniform_fderiv [CompleteSpace E]
     exact lt_of_le_of_lt (mem_closedBall.mp hz) (by linarith)
   · exact mem_ball_self hρpos
 
-/-- **Hadamard–Lévy, uniform form.** A map with invertible derivative, uniformly bounded inverse
-derivative and uniformly continuous derivative, into a simply connected space, is a
-homeomorphism. -/
 theorem bijective_of_uniform_fderiv [CompleteSpace E]
     [SimplyConnectedSpace F] [LocallyPathConnectedSpace F]
     (hφ : ∀ z, HasFDerivAt φ (φ' z : E →L[ℝ] F) z)

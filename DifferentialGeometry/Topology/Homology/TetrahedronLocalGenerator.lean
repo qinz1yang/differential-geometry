@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.Homology.EuclideanSimplexGenerator
-import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
-import DifferentialGeometry.Topology.Homology.SimplexLocalHomology
+module
+
+public import DifferentialGeometry.Topology.Homology.EuclideanSimplexGenerator
+public import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
+public import DifferentialGeometry.Topology.Homology.SimplexLocalHomology
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Topology.SimplexDegree
+namespace DifferentialGeometry.Topology.Homology
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 open Convexity.StdSimplex (coordinateSet coordinateBarycenter coordinateBarycenter_apply
   coordinateHomeomorph)
 
@@ -171,4 +175,4 @@ theorem simplexIdentityLocalClass_generator :
     obtain ⟨z, hz⟩ := hgen.2 (f y)
     exact ⟨z, hf.1 hz⟩⟩
 
-end DifferentialGeometry.Topology.SimplexDegree
+end DifferentialGeometry.Topology.Homology

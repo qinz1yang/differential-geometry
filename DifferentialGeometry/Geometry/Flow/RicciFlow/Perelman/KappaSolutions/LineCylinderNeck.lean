@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SeparatedRayCylinderBranch
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkingCylinderNecks
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SeparatedRayCylinderBranch
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkingCylinderNecks
+
+public section
 
 set_option autoImplicit false
 
@@ -7,12 +11,12 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Topology.Manifold.Background
+open CanonicalNeighborhood CanonicalNeighborhood
 
 universe u
 
@@ -20,10 +24,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem exists_trivial_shrinkingCylinderCover_of_line
-    (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval) {kappa : ℝ}
     (hP : IsAncientKappaSolution kappa P) (hbase : PointedFlowScalarAtBase P 1)
     (o : TangentOrientationSection P.M) (γ : ℝ → P.M)
-    (hγ : ∀ a b, metricDistance (P.S.base.metric 0) (γ a) (γ b) = |a - b|)
+    (hγ : ∀ a b, DifferentialGeometry.Geometry.Neck.metricDistance (P.S.metric 0) (γ a) (γ b) = |a - b|)
     (hγ0 : γ 0 = P.basepoint) :
     ∃ C : ShrinkingCylinderCover P, C.TrivialModel := by
   refine exists_trivial_shrinkingCylinderCover_of_rays_comparisonAngle_lower P hP hbase o
@@ -38,16 +42,16 @@ theorem exists_trivial_shrinkingCylinderCover_of_line
     rw [hγ, sub_neg_eq_add, abs_of_pos (add_pos hr' hr'), comparisonAngle_add hr' hr']
 
 theorem exists_strongNeck_of_line
-    (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+    (P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval) {kappa : ℝ}
     (hP : IsAncientKappaSolution kappa P) (hbase : PointedFlowScalarAtBase P 1)
     (o : TangentOrientationSection P.M) (γ : ℝ → P.M)
-    (hγ : ∀ a b, metricDistance (P.S.base.metric 0) (γ a) (γ b) = |a - b|)
+    (hγ : ∀ a b, DifferentialGeometry.Geometry.Neck.metricDistance (P.S.metric 0) (γ a) (γ b) = |a - b|)
     (hγ0 : γ 0 = P.basepoint) {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :
-    Nonempty (StrongNeck P.S eps P.basepoint 0) := by
+    Nonempty (StrongNeck P.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval eps P.basepoint 0) := by
   obtain ⟨C, hC⟩ := exists_trivial_shrinkingCylinderCover_of_line P hP hbase o γ hγ hγ0
   obtain ⟨_p, _e, _, _, hnecks⟩ :=
     exists_strongNeck_of_shrinkingCylinderCover_trivialModel P C hC hbase
   obtain ⟨N, _⟩ := hnecks eps heps hsmall
   exact ⟨N⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

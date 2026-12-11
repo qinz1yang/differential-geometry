@@ -1,14 +1,18 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.Sets.Opens
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Sets.Opens
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+
+public section
 
 section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
-open Filter Topology
+open Filter _root_.Topology
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -46,7 +50,7 @@ theorem MapCInfConvergenceOnCompacts.of_nhds {U : Set E}
       inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds hT),
       hconv (K ∩ T) (hK.inter_right hclosed) (Set.inter_subset_right.trans hTV) p⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end
 
@@ -56,7 +60,7 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -80,7 +84,7 @@ theorem MapCInfConvergenceOnCompacts.of_locally_eventually_eqOn_compact
   · exact (hagree (closure S) hScompact hSUW).mono fun k hk z hz => hk (subset_closure hz)
   · exact Set.eqOn_refl _ _
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end
 
@@ -92,7 +96,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E F Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -139,7 +143,7 @@ theorem MapCInfConvergenceOnCompacts.of_compact_agreement_in_open_coordinates
   · rw [hk ⟨⟨z, hzU⟩, hz, rfl⟩, hinj.extend_apply]
   · exact (hzU (hKU hz)).elim
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end
 

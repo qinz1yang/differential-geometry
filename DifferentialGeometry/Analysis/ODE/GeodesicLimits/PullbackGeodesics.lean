@@ -1,37 +1,23 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
-import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricSpray
+module
 
-/-!
-# LC50 binding kernel: chart geodesics of actual pullback metrics converge in `C¹`
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
+public import DifferentialGeometry.Analysis.ODE.SprayNaturality
 
-Blueprint LC50 (A:22511), chart step: the lifts `j_i⁻¹ ∘ σ_i` of source geodesics `σ_i` are geodesics of
-the ACTUAL pullbacks `h_i = j_i^* g_i`; in a chart of `N` their coefficient fields `b i` converge in `C¹`
-to those of `g`, so the lifts converge in `C¹` to the `g`-geodesic with the limit initial data.
-
-Chart data, for each `i`: a chart of `M_i` with coefficient field `c i` of `g_i` on `V i`, and the
-transition `ψ i : V i → U` (`= chart_N ∘ j_i⁻¹ ∘ chart_{M_i}⁻¹`). The ACTUAL-pullback relation is
-`c i = (ψ i)^* (b i)` (`hpull`), which is the chain rule for `mfderiv` applied to
-`j_i ∘ chart_N⁻¹ ∘ ψ i = chart_{M_i}⁻¹`; no inverse function theorem is needed.
-
-* `hasDerivWithinAt_pushforward_geodesic`: the image under `ψ` of a `c`-geodesic (in phase form) is a
-  `b`-geodesic, where `c = ψ^* b` (from the tree's `isIntegralCurveOn_tangent_lift_geodesic` and
-  `fderiv_fderiv_eq_raisedKoszulOp_of_pullback`).
-* `tendstoUniformlyOn_of_pullback_geodesics`: CM4.c for these pushed-forward source geodesics.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Filter Set Topology Metric
-open DifferentialGeometry.MetricKoszul DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [ContinuousDualEquiv F]
 
-/-- The `ψ`-image of a geodesic of `c = ψ^* b` is a geodesic of `b` (phase form, within `s`). -/
 theorem hasDerivWithinAt_pushforward_geodesic {U V : Set F} (hU : IsOpen U) (hV : IsOpen V)
     {b c : F → F →L[ℝ] F →L[ℝ] ℝ} {ψ : F → F}
     (hb : ContDiffOn ℝ 1 b U) (hbsymm : ∀ y ∈ U, ∀ u v : F, b y u v = b y v u)
@@ -49,12 +35,12 @@ theorem hasDerivWithinAt_pushforward_geodesic {U V : Set F} (hU : IsOpen U) (hV 
   have hcurve : IsIntegralCurveOn (fun t => (x t, x' t))
       (fun _ z => (z.2, -raisedKoszulOp (c z.1) (fderiv ℝ c z.1) z.2 z.2)) s :=
     fun t ht => HasDerivWithinAt.prodMk (hx t ht) (hx' t ht)
-  have hpush := DifferentialGeometry.Geometry.Connection.isIntegralCurveOn_tangent_lift_geodesic
+  have hpush := DifferentialGeometry.Analysis.ODE.isIntegralCurveOn_tangentLift_of_second_order
     (A := fun y => raisedKoszulOp (c y) (fderiv ℝ c y))
     (C := fun y => raisedKoszulOp (b y) (fderiv ℝ b y)) hcurve
     (fun t ht => hψ.contDiffAt (hV.mem_nhds (hxV t ht)))
     (fun t ht v => by
-      rw [fderiv_fderiv_eq_raisedKoszulOp_of_pullback hV hU hb hbsymm hbco hψ hψVU hψinv hpull
+      rw [DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.fderiv_fderiv_eq_raisedKoszulOp_of_pullback hV hU hb hbsymm hbco hψ hψVU hψinv hpull
         (hxV t ht) v v]
       exact sub_add_cancel _ _)
   intro t ht
@@ -65,13 +51,6 @@ theorem hasDerivWithinAt_pushforward_geodesic {U V : Set F} (hU : IsOpen U) (hV 
     (p := (ψ (x t), fderiv ℝ ψ (x t) (x' t)))).comp_hasDerivWithinAt t h
   exact ⟨h1, h2⟩
 
-/-- **LC50 binding kernel (chart form).** Let `b i` (the chart coefficients of the actual pullbacks
-`j_i^* g_i`) be `C¹`, symmetric and coercive on an open `U`, converging in `C¹` on compact subsets of
-`U` to a `C²` coercive field `bInf` (the chart coefficients of `g`). For each `i` let `c i = (ψ i)^* (b i)`
-on `V i` (the chart coefficients of `g_i`) and let `(x i, x' i)` be a `c i`-geodesic on `[t₀, t₁]`
-(a source geodesic in a chart of `M_i`). If the pushed-forward initial data converge to those of a
-`bInf`-geodesic `(cInf, cInf')` in `U`, then the pushed-forward curves and their velocities converge
-uniformly on `[t₀, t₁]` to `cInf` and `cInf'` (the whole sequence). -/
 theorem tendstoUniformlyOn_of_pullback_geodesics {U : Set F} (hU : IsOpen U)
     (b : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ) (bInf : F → F →L[ℝ] F →L[ℝ] ℝ)
     (hb : ∀ i, ContDiffOn ℝ 1 (b i) U) (hbsymm : ∀ i, ∀ y ∈ U, ∀ u v : F, b i y u v = b i y v u)
@@ -100,5 +79,49 @@ theorem tendstoUniformlyOn_of_pullback_geodesics {U : Set F} (hU : IsOpen U)
   exact tendstoUniformlyOn_of_metric_tendsto hU b bInf hb hbInf hco hconv cInf cInf' hcU hc hc'
     (fun i t => ψ i (x i t)) (fun i t => fderiv ℝ (ψ i) (x i t) (x' i t))
     (fun i t ht => (hpush i t ht).1) (fun i t ht => (hpush i t ht).2) h0 h0'
+
+end DifferentialGeometry.Analysis.ODE.GeodesicLimits
+
+namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
+
+variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+
+theorem tendstoUniformlyOn_translated_lines (a p v : ℕ → F) (pInf vInf : F)
+    (ha : Tendsto a atTop (𝓝 0)) (hp : Tendsto p atTop (𝓝 pInf))
+    (hv : Tendsto v atTop (𝓝 vInf)) (T : ℝ) :
+    TendstoUniformlyOn (fun i t => (p i + t • v i) + a i) (fun t => pInf + t • vInf) atTop
+        (Icc 0 T) ∧
+      TendstoUniformlyOn (fun i t => fderiv ℝ (fun y => y + a i) (p i + t • v i) (v i))
+        (fun _ => vInf) atTop (Icc 0 T) := by
+  have hsymm : ∀ (y u w : F), (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ) u w =
+      (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ) w u := fun _ u w => by
+    simp only [innerSL_apply_apply]; exact real_inner_comm w u
+  have hconv : ∀ C : Set F, IsCompact C → C ⊆ univ →
+      MapCPConvergenceOn C 1 (fun (_ : ℕ) (_ : F) => (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ))
+        (fun _ => innerSL ℝ) := fun C _ _ ε hε =>
+    ⟨0, fun k _ r _ x _ => by simp [mapDerivNorm, hε.le]⟩
+  have hline : ∀ (q w : F) (t : ℝ), HasDerivWithinAt (fun t : ℝ => q + t • w) w (Icc 0 T) t :=
+    fun q w t => by simpa using ((hasDerivWithinAt_id t (Icc 0 T)).smul_const w).const_add q
+  have hconst : ∀ (q w : F) (t : ℝ), HasDerivWithinAt (fun _ : ℝ => w)
+      (-(raisedKoszulOp ((fun _ : F => (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)) q)
+        (fderiv ℝ (fun _ : F => (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)) q) w w)) (Icc 0 T) t :=
+    fun q w t => by
+      rw [raisedKoszulOp_innerSL_fderiv_const]
+      simpa using hasDerivWithinAt_const t (Icc (0 : ℝ) T) w
+  have hD : ∀ (i : ℕ) (y : F), fderiv ℝ (fun y => y + a i) y = ContinuousLinearMap.id ℝ F :=
+    fun i y => by rw [fderiv_add_const, fderiv_fun_id]
+  refine tendstoUniformlyOn_of_pullback_geodesics isOpen_univ (fun _ _ => innerSL ℝ)
+    (fun _ => innerSL ℝ) (fun _ => contDiffOn_const) (fun _ y _ => hsymm y)
+    (fun _ _ _ => isCoercive_innerSL) contDiffOn_const (fun _ _ => isCoercive_innerSL) hconv
+    (fun _ => univ) (fun _ => isOpen_univ) (fun _ _ => innerSL ℝ) (fun i y => y + a i)
+    (fun i => (contDiff_id.add contDiff_const).contDiffOn) (fun _ _ _ => mem_univ _)
+    (fun i y _ => ⟨ContinuousLinearEquiv.refl ℝ F, by rw [hD]; rfl⟩)
+    (fun i y _ u w => by rw [hD]; rfl)
+    (fun i t => p i + t • v i) (fun i _ => v i) (fun _ _ _ => mem_univ _)
+    (fun i t _ => hline (p i) (v i) t) (fun i t _ => hconst _ (v i) t)
+    (fun t => pInf + t • vInf) (fun _ => vInf) (fun _ _ => mem_univ _)
+    (fun t _ => hline pInf vInf t) (fun t _ => hconst _ vInf t) ?_ ?_
+  · simpa using hp.add ha
+  · simpa [hD] using hv
 
 end DifferentialGeometry.Analysis.ODE.GeodesicLimits

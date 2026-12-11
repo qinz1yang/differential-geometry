@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Algebra.Module.Determinant
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.Module.Determinant
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 

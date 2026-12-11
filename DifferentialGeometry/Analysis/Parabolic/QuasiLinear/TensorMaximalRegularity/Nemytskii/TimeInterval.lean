@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.TimeDependent
-import Mathlib.Topology.Order.ProjIcc
+module
+
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.TimeDependent
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
+
+public section
 
 open MeasureTheory Set Filter
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.C1Regularity
-import Mathlib.Analysis.Calculus.Deriv.Shift
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+
+public section
 
 set_option autoImplicit false
 

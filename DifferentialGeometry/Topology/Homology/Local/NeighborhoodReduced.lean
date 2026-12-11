@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Relative.ReducedMap
-import DifferentialGeometry.Topology.Homology.Local.Neighborhood
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Neighborhood
+public import DifferentialGeometry.Topology.Homology.Relative.ReducedMap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,7 +20,6 @@ def reducedPuncturedNeighborhoodHomologyIso (n : ℕ) :
   (relativeReducedConnectingIso (TopCat.of U) ({(⟨x,hx⟩ : U)}ᶜ : Set U) R n).symm ≪≫
     puncturedNeighborhoodHomologyIso X U x hx R hU (n + 1) ≪≫
       relativeReducedConnectingIso X ({x}ᶜ : Set X) R n
-
 
 @[simp]
 theorem reducedPuncturedNeighborhoodHomologyIso_hom (n : ℕ) :

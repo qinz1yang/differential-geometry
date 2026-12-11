@@ -1,33 +1,25 @@
-import DifferentialGeometry.Geometry.Metric.RadialField
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Add
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import DifferentialGeometry.Geometry.Metric.RadialField
+public import DifferentialGeometry.Analysis.Calculus.NormDerivative
+
+public section
 
 noncomputable section
 
 open scoped InnerProductSpace ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-private theorem hasFDerivAt_norm_of_ne {x : E} (hx : x ≠ 0) :
-    HasFDerivAt (fun y : E => ‖y‖) (‖x‖⁻¹ • innerSL ℝ x) x := by
-  have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
-  have h := (hasStrictFDerivAt_norm_sq x).hasFDerivAt.sqrt (pow_ne_zero 2 hn)
-  convert h using 1
-  · funext y
-    simp only [Real.sqrt_sq (norm_nonneg y)]
-  · ext u
-    simp only [smul_apply, smul_eq_mul,
-      Real.sqrt_sq (norm_nonneg x)]
-    field_simp
-    simp [mul_comm]
 
 theorem differentiableAt_radialBilinearField {a : ℝ → ℝ} {x : E}
     (ha : DifferentiableAt ℝ a ‖x‖) (hx : x ≠ 0) :
     DifferentiableAt ℝ (radialBilinearField a) x := by
-  have hn := (hasFDerivAt_norm_of_ne hx).differentiableAt
+  have hn := (Analysis.hasFDerivAt_norm hx).differentiableAt
   have he : DifferentiableAt ℝ (NormedSpace.normalize : E → E) x :=
     (hn.inv (norm_ne_zero_iff.mpr hx)).smul differentiableAt_id
   have hc : DifferentiableAt ℝ (fun y : E => (a ‖y‖ / ‖y‖) ^ 2) x := by
@@ -60,7 +52,7 @@ theorem fderiv_radialBilinearField_apply {a : ℝ → ℝ} {a' : ℝ} {x : E}
     have h := hsub.div
       ((hasDerivAt_id ‖x‖).pow 2) (pow_ne_zero 2 hn)
     convert h using 1 <;> first | rfl | (dsimp [dd]; field_simp)
-  have hnorm := hasFDerivAt_norm_of_ne hx
+  have hnorm := Analysis.hasFDerivAt_norm hx
   have hcNorm := hc.comp_hasFDerivAt x hnorm
   have hdNorm := hd.comp_hasFDerivAt x hnorm
   have hv : HasFDerivAt (fun y : E => ⟪y, v⟫_ℝ) (innerSL ℝ v) x := by
@@ -95,4 +87,4 @@ theorem fderiv_radialBilinearField_apply {a : ℝ → ℝ} {a' : ℝ} {x : E}
   rw [real_inner_comm v u, real_inner_comm w u]
   ring
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

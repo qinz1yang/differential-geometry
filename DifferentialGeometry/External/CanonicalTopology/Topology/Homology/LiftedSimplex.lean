@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineNaturality
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineNaturality
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+
+@[expose] public section
 
 /-! # The actual standard simplex in the singular chain universe -/
 

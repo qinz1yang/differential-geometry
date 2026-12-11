@@ -1,19 +1,22 @@
-import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
-import DifferentialGeometry.Geometry.Metric.ConeChart.Curvature
-import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.LocalExtension
-import DifferentialGeometry.Geometry.Connection.LeviCivita.ConcurrentField
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.ConcurrentField
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.ConeChart.Curvature
+public import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.LocalExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.ConeChart
+namespace DifferentialGeometry.Geometry.Metric.ConeChart
 
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
 
 section AuxiliaryCharts
 
@@ -150,9 +153,9 @@ theorem radial_curvature_zero (C : ConeChart.{u, uE, uH, v} n g U)
   let Φ := coordinates C z.2
   have hy0 : y0 ∈ Φ.source := coordinates_mem_source C hz
   have ha0 : y0.2 ∈ (angularModelChart z.2).symm.source := hy0.1.2
-  obtain ⟨ga, Va, hva, _hva, hga⟩ := exists_model_metric_eq_pullback_on_nhds
+  obtain ⟨ga, Va, hva, _hva, hga⟩ := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.exists_model_metric_eq_pullback_on_nhds
     C.metric (angularModelChart z.2).symm ha0
-  obtain ⟨gp, Vp, hvp, hVp, hgp⟩ := exists_model_metric_eq_pullback_on_nhds g Φ hy0
+  obtain ⟨gp, Vp, hvp, hVp, hgp⟩ := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.exists_model_metric_eq_pullback_on_nhds g Φ hy0
   let h : A → A →L[ℝ] A →L[ℝ] ℝ :=
     fun a => (show A →L[ℝ] A →L[ℝ] ℝ from by exact ga.inner a)
   have hnear : (fun y => tangentBilinearFormToModel y (gp.inner y)) =ᶠ[𝓝 y0]
@@ -166,7 +169,7 @@ theorem radial_curvature_zero (C : ConeChart.{u, uE, uH, v} n g U)
     change gp.inner y a b = a.1 * b.1 + y.1 ^ 2 * ga.inner y.2 a.2 b.2
     rw [hgp y hyp a b, coordinates_metric C z.2 (hVp hyp), hga y.2 hya a.2 b.2]
   have hh : ∀ᶠ y : P in 𝓝 y0, DifferentiableAt ℝ h y.2 :=
-    Filter.Eventually.of_forall fun _ => (contDiff_metric_inner ga).differentiable
+    Filter.Eventually.of_forall fun _ => (DifferentialGeometry.Geometry.Metric.Euclidean.contDiff_metric_inner ga).differentiable
       (by simp) _
   have hr : y0.1 ≠ 0 := ne_of_gt (C.positive_radius z hz)
   let eD := (Φ.isLocalDiffeomorphAt 𝓘(ℝ, P) I ∞ hy0).mfderivToContinuousLinearEquiv
@@ -207,9 +210,9 @@ theorem exists_concurrent_field (C : ConeChart.{u, uE, uH, v} n g U) {p : M} (hp
   let y0 : P := (z.1, chartAt A z.2 z.2)
   let Φ := coordinates C z.2
   have hy0 : y0 ∈ Φ.source := coordinates_mem_source C hz
-  obtain ⟨ga, Va, hva, _hVa, hga⟩ := exists_model_metric_eq_pullback_on_nhds
+  obtain ⟨ga, Va, hva, _hVa, hga⟩ := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.exists_model_metric_eq_pullback_on_nhds
     C.metric (angularModelChart z.2).symm hy0.1.2
-  obtain ⟨gp, Vp, hvp, hVp, hgp⟩ := exists_model_metric_eq_pullback_on_nhds g Φ hy0
+  obtain ⟨gp, Vp, hvp, hVp, hgp⟩ := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.exists_model_metric_eq_pullback_on_nhds g Φ hy0
   let h : A → A →L[ℝ] A →L[ℝ] ℝ :=
     fun a => (show A →L[ℝ] A →L[ℝ] ℝ from by exact ga.inner a)
   have hnear : (fun y => tangentBilinearFormToModel y (gp.inner y)) =ᶠ[𝓝 y0]
@@ -231,7 +234,7 @@ theorem exists_concurrent_field (C : ConeChart.{u, uE, uH, v} n g U) {p : M} (hp
     filter_upwards [eventually_eventually_nhds.mpr hnear, hrnear] with y hy hry
     intro v
     exact leviCivita_coneEuler_of_coneForm gp hy
-      ((contDiff_metric_inner ga).differentiable (by simp) y.2) hry v
+      ((DifferentialGeometry.Geometry.Metric.Euclidean.contDiff_metric_inner ga).differentiable (by simp) y.2) hry v
   obtain ⟨K, hKsub, hKopen, hy0K⟩ := mem_nhds_iff.mp
     (Filter.inter_mem (Vp.isOpen.mem_nhds hvp) hconcurrent)
   let V : Opens P := ⟨K, hKopen⟩
@@ -248,4 +251,4 @@ theorem exists_concurrent_field (C : ConeChart.{u, uE, uH, v} n g U) {p : M} (hp
     rw [← C.target_eq]
     exact C.map.map_source' (hV ha).2
 
-end DifferentialGeometry.Geometry.Riemannian.ConeChart
+end DifferentialGeometry.Geometry.Metric.ConeChart

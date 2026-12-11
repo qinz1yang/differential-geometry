@@ -3,9 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemBlocks
-import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
-import DifferentialGeometry.Topology.PiecewiseLinear.Derived
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemBlocks
+
+@[expose] public section
 
 open Set Topology
 
@@ -26,7 +28,7 @@ def wallSystemStar (Q : Geometry.SimplicialComplex ℝ Ea) (ρ : M → Ea) (s : 
 omit [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] in
 theorem wallSystemCellInt_subset_wallSystemCell (ρ : M → Ea) (s : Finset Ea) :
     wallSystemCellInt ρ s ⊆ wallSystemCell ρ s :=
-  fun _ hx => openSimplex_subset_convexHull s hx
+  fun _ hx => DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx
 
 omit [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] in
 theorem isClosed_wallSystemCell {ρ : M → Ea} (hcont : Continuous ρ) (s : Finset Ea) :
@@ -64,7 +66,7 @@ theorem wallSystemCellInt_nonempty {Q : Geometry.SimplicialComplex ℝ Ea} {ρ :
     (wallSystemCellInt ρ c).Nonempty := by
   have hne : c.Nonempty := Finset.card_pos.mp (by rw [hc.2]; norm_num)
   have hmem : c.centroid ℝ id ∈ Q.space :=
-    Q.convexHull_subset_space hc.1 (openSimplex_subset_convexHull c
+    Q.convexHull_subset_space hc.1 (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull c
       (centroid_mem_openSimplex hne))
   rw [← hrange] at hmem
   obtain ⟨x, hx⟩ := hmem
@@ -109,7 +111,7 @@ theorem wallSystemCell_sdiff_subset_iUnion_wall {Q : Geometry.SimplicialComplex 
     wallSystemCell ρ c \ wallSystemCellInt ρ c ⊆
       ⋃ w ∈ wallSystemWalls Q, wallSystemCell ρ w := by
   rintro x ⟨hx, hxi⟩
-  obtain ⟨t, htc, htne, hxt⟩ := exists_openSimplex_of_mem_convexHull hx
+  obtain ⟨t, htc, htne, hxt⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hx
   have hc4 : c.card = 4 := hc.2
   have hle : t.card ≤ c.card := Finset.card_le_card htc
   have hcard : t.card ≤ 3 := by
@@ -119,14 +121,14 @@ theorem wallSystemCell_sdiff_subset_iUnion_wall {Q : Geometry.SimplicialComplex 
   obtain ⟨w, htw, hwc, hwcard⟩ := Finset.exists_subsuperset_card_eq htc hcard (by omega)
   refine mem_iUnion₂.2 ⟨w, ⟨Q.down_closed hc.1 hwc (Finset.card_pos.mp (by omega)),
     hwcard⟩, ?_⟩
-  exact convexHull_mono (Finset.coe_subset.2 htw) (openSimplex_subset_convexHull t hxt)
+  exact convexHull_mono (Finset.coe_subset.2 htw) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hxt)
 
 omit [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] in
 theorem wallSystemCell_sdiff_subset_wallSystemSkeleton {Q : Geometry.SimplicialComplex ℝ Ea}
     {ρ : M → Ea} {w : Finset Ea} (hw : w ∈ wallSystemWalls Q) :
     wallSystemCell ρ w \ wallSystemCellInt ρ w ⊆ wallSystemSkeleton Q ρ := by
   rintro x ⟨hx, hxi⟩
-  obtain ⟨t, htw, htne, hxt⟩ := exists_openSimplex_of_mem_convexHull hx
+  obtain ⟨t, htw, htne, hxt⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hx
   have hw3 : w.card = 3 := hw.2
   have hle : t.card ≤ w.card := Finset.card_le_card htw
   have hcard : t.card ≤ 2 := by
@@ -134,7 +136,7 @@ theorem wallSystemCell_sdiff_subset_wallSystemSkeleton {Q : Geometry.SimplicialC
     have heq : t = w := Finset.eq_of_subset_of_card_le htw (by omega)
     exact hxi (by rw [wallSystemCellInt, mem_preimage, ← heq]; exact hxt)
   exact mem_iUnion₂.2 ⟨t, ⟨Q.down_closed hw.1 htw htne, hcard⟩,
-    openSimplex_subset_convexHull t hxt⟩
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hxt⟩
 
 omit [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] in
 theorem wallSystemCell_inter_subset_wallSystemSkeleton {Q : Geometry.SimplicialComplex ℝ Ea}
@@ -188,7 +190,7 @@ theorem exists_face_of_mem_wallSystemStar {Q : Geometry.SimplicialComplex ℝ Ea
   obtain ⟨t, ht, hxt⟩ := exists_face_mem_openSimplex Q hxQ
   refine ⟨t, ht, ?_, hxt⟩
   by_contra hst
-  exact hx (mem_iUnion₂.2 ⟨t, ⟨ht, hst⟩, openSimplex_subset_convexHull t hxt⟩)
+  exact hx (mem_iUnion₂.2 ⟨t, ⟨ht, hst⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hxt⟩)
 
 omit [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] in
 theorem wallSystemCellInt_eq_wallSystemStar {Q : Geometry.SimplicialComplex ℝ Ea}
@@ -234,7 +236,7 @@ theorem wallSystemStar_subset_union_wallSystemCell {Q : Geometry.SimplicialCompl
   obtain ⟨t, ht, hwt, hxt⟩ := exists_face_of_mem_wallSystemStar hrange hx
   obtain ⟨c, hc, htc⟩ := hmem t ht
   have hxc : x ∈ wallSystemCell ρ c :=
-    convexHull_mono (Finset.coe_subset.2 htc) (openSimplex_subset_convexHull t hxt)
+    convexHull_mono (Finset.coe_subset.2 htc) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hxt)
   rcases hsides c hc (hwt.trans htc) with rfl | rfl
   · exact Or.inl hxc
   · exact Or.inr hxc

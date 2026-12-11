@@ -1,8 +1,69 @@
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Sign
-import DifferentialGeometry.Analysis.Calculus.LevelPreservation
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Analysis.Calculus.Deriv.Prod
+module
+
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Analysis.Calculus.LevelPreservation
+public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Solution
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.TimeLift
+
+open DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
+
+public section
+
+section
+
+namespace DifferentialGeometry.Analysis.ODE
+
+theorem zero_eq_iff_of_hasDerivAt_mul_Ioo
+    {a b : ℝ} {u κ : ℝ → ℝ} (hκ : ContinuousOn κ (Set.Ioo a b))
+    (hu : ∀ t ∈ Set.Ioo a b, HasDerivAt u (κ t * u t) t)
+    {s t : ℝ} (hs : s ∈ Set.Ioo a b) (ht : t ∈ Set.Ioo a b) :
+    u s = 0 ↔ u t = 0 := by
+  let A : ℝ → (ℝ →L[ℝ] ℝ) := fun t => κ t • ContinuousLinearMap.id ℝ ℝ
+  have hA : ContinuousOn A (Set.Ioo a b) := hκ.smul continuousOn_const
+  have huA : ∀ t ∈ Set.Ioo a b, HasDerivAt u (A t (u t)) t := by
+    intro t ht
+    simpa only [A, smul_apply, ContinuousLinearMap.id_apply,
+      smul_eq_mul] using hu t ht
+  have hzA : ∀ t ∈ Set.Ioo a b, HasDerivAt (fun _ : ℝ => (0 : ℝ))
+      (A t 0) t := by
+    intro t _
+    simpa only [map_zero] using hasDerivAt_const t (0 : ℝ)
+  constructor
+  · intro hz
+    exact Flow.linearODE_unique_on_Ioo hs hA huA hzA hz ht
+  · intro hz
+    exact Flow.linearODE_unique_on_Ioo ht hA huA hzA hz hs
+
+theorem neg_iff_neg_of_hasDerivAt_mul_Ioo
+    {a b : ℝ} {u κ : ℝ → ℝ} (hκ : ContinuousOn κ (Set.Ioo a b))
+    (hu : ∀ t ∈ Set.Ioo a b, HasDerivAt u (κ t * u t) t)
+    {s t : ℝ} (hs : s ∈ Set.Ioo a b) (ht : t ∈ Set.Ioo a b) :
+    u s < 0 ↔ u t < 0 := by
+  have hc : ContinuousOn u (Set.Ioo a b) :=
+    fun t ht => (hu t ht).continuousAt.continuousWithinAt
+  have hneg : ∀ s ∈ Set.Ioo a b, ∀ t ∈ Set.Ioo a b, u s < 0 → u t < 0 := by
+    intro s hs t ht hsu
+    by_contra htu
+    obtain ⟨z, hz, huz⟩ := isPreconnected_Ioo.intermediate_value hs ht hc
+      ⟨hsu.le, le_of_not_gt htu⟩
+    exact hsu.ne ((zero_eq_iff_of_hasDerivAt_mul_Ioo hκ hu hz hs).mp huz)
+  exact ⟨hneg s hs t ht, hneg t ht s hs⟩
+
+theorem nonpos_iff_nonpos_of_hasDerivAt_mul_Ioo
+    {a b : ℝ} {u κ : ℝ → ℝ} (hκ : ContinuousOn κ (Set.Ioo a b))
+    (hu : ∀ t ∈ Set.Ioo a b, HasDerivAt u (κ t * u t) t)
+    {s t : ℝ} (hs : s ∈ Set.Ioo a b) (ht : t ∈ Set.Ioo a b) :
+    u s ≤ 0 ↔ u t ≤ 0 := by
+  rw [le_iff_eq_or_lt, le_iff_eq_or_lt]
+  exact or_congr (zero_eq_iff_of_hasDerivAt_mul_Ioo hκ hu hs ht)
+    (neg_iff_neg_of_hasDerivAt_mul_Ioo hκ hu hs ht)
+
+end DifferentialGeometry.Analysis.ODE
+
+end
 
 namespace IsIntegralCurve
 
@@ -99,7 +160,6 @@ theorem sublevel_le_iff_of_transport (hγ : IsIntegralCurve γ v) (hF : Differen
 
 end IsIntegralCurve
 
-
 namespace IsIntegralCurveOn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -173,3 +233,106 @@ theorem sublevel_le_iff_of_proportional_transport_Ioo
   (level_and_sublevels_iff_of_proportional_transport_Ioo hγ hD hstay hF hκ htransport hs ht).2.2
 
 end IsIntegralCurveOn
+
+section AllLevelsTimeLift
+
+open Set Function Filter Bundle
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Analysis
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+open DifferentialGeometry.Analysis.ODE
+
+theorem exists_allLevels_timeLift [T2Space M] [SigmaCompactSpace M]
+    {Ψ : ℝ × M → ℝ} (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ Ψ)
+    {S : Set M} (hS : IsCompact S) {N : Set M} (hN : IsOpen N) (hSN : S ⊆ N)
+    (htrans : ∀ q : ℝ × M, q.2 ∈ S →
+      Surjective (mfderiv I 𝓘(ℝ, ℝ) (fun y => Ψ (q.1, y)) q.2))
+    (hfree : ∀ q : ℝ × M, q.2 ∉ S →
+      mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) Ψ q ((1 : ℝ), (0 : E)) = 0) :
+    ∃ (V : ℝ → (x : M) → TangentSpace I x) (K : Set M),
+      ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
+        (fun q : ℝ × M => (⟨q.2, V q.1 q.2⟩ : TangentBundle I M)) ∧
+      IsCompact K ∧ K ⊆ N ∧ (∀ t x, x ∉ K → V t x = 0) ∧
+      ∀ q : ℝ × M, mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) Ψ q ((1 : ℝ), V q.1 q.2) = 0 := by
+  classical
+  have : LocallyCompactSpace H := I.locallyCompactSpace
+  have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
+  set T : (q : ℝ × M) → Set (TangentSpace (𝓘(ℝ, ℝ).prod I) q) := fun q =>
+    {w | w.1 = 1 ∧ mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) Ψ q w = 0} with hT
+  have hTconv : ∀ q, Convex ℝ (T q) := by
+    intro q w₁ hw₁ w₂ hw₂ a b ha hb hab
+    refine ⟨?_, ?_⟩
+    · change a * w₁.1 + b * w₂.1 = 1
+      rw [hw₁.1, hw₂.1, mul_one, mul_one, hab]
+    · rw [map_add, map_smul, map_smul, hw₁.2, hw₂.2, smul_zero, smul_zero, add_zero]
+  have hzero : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent (⊤ : ℕ∞)
+      (fun q : ℝ × M => (⟨q.2, (0 : TangentSpace I q.2)⟩ : TangentBundle I M)) :=
+    (contMDiff_zeroSection ℝ (TangentSpace I : M → Type _)).comp contMDiff_snd
+  have hloc : ∀ q₀ : ℝ × M, ∃ U ∈ 𝓝 q₀,
+      ∃ Y : (p : ℝ × M) → TangentSpace (𝓘(ℝ, ℝ).prod I) p,
+        ContMDiffOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent (⊤ : ℕ∞)
+          (fun p ↦ (⟨p, Y p⟩ : TangentBundle (𝓘(ℝ, ℝ).prod I) (ℝ × M))) U ∧
+        ∀ p ∈ U, Y p ∈ T p := by
+    intro q₀
+    by_cases h : q₀.2 ∈ S
+    · obtain ⟨U, hU, Y, hY, hYU⟩ := exists_local_timeLift_Cn (n := ⊤) (by simp) hΨ
+        (htrans q₀ h)
+      exact ⟨U, hU, Y, hY, fun p hp => hYU p hp⟩
+    · refine ⟨Prod.snd ⁻¹' Sᶜ, (hS.isClosed.isOpen_compl.preimage continuous_snd).mem_nhds h,
+        autonomizedFlowVF (fun (_ : ℝ) (x : M) => (0 : TangentSpace I x)),
+        (contMDiff_autonomizedFlowVF_section _ hzero).contMDiffOn, fun p hp => ⟨rfl, ?_⟩⟩
+      exact hfree p hp
+  obtain ⟨Y, hYT⟩ := exists_contMDiffSection_forall_mem_convex_of_local
+    (I := 𝓘(ℝ, ℝ).prod I) (n := ⊤) (TangentSpace (𝓘(ℝ, ℝ).prod I)) T hTconv hloc
+  obtain ⟨K, hK, hSK, hKN⟩ := exists_compact_between hS hN hSN
+  obtain ⟨χ, hχ1, hχ0, -⟩ := exists_contMDiffMap_one_nhds_of_subset_interior I (n := ⊤)
+    hS.isClosed hSK
+  obtain ⟨U₁, hU₁o, hSU₁, hU₁χ⟩ := mem_nhdsSet_iff_exists.1 hχ1
+  set V : ℝ → (x : M) → TangentSpace I x := fun t x => χ x • (Y (t, x)).2 with hVdef
+  have hYs : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent (⊤ : ℕ∞)
+      (fun q ↦ (⟨q, Y q⟩ : TangentBundle (𝓘(ℝ, ℝ).prod I) (ℝ × M))) := Y.contMDiff
+  have hχP : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (⊤ : ℕ∞) (fun q : ℝ × M => χ q.2) :=
+    χ.contMDiff.comp contMDiff_snd
+  have hZs : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent (⊤ : ℕ∞)
+      (fun q ↦ (⟨q, χ q.2 • Y q⟩ : TangentBundle (𝓘(ℝ, ℝ).prod I) (ℝ × M))) :=
+    hχP.smul_section hYs
+  have hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent (⊤ : ℕ∞)
+      (fun q : ℝ × M => (⟨q.2, V q.1 q.2⟩ : TangentBundle I M)) :=
+    contMDiff_snd.comp ((contMDiff_equivTangentBundleProd (I := 𝓘(ℝ, ℝ)) (M := ℝ) (I' := I)
+      (M' := M)).comp hZs)
+  refine ⟨V, K, hV, hK, hKN, ?_, ?_⟩
+  · intro t x hx
+    change χ x • (Y (t, x)).2 = 0
+    rw [hχ0 x hx, zero_smul]
+  · intro q
+    by_cases hq : q.2 ∈ U₁
+    · have h1 : χ q.2 = 1 := hU₁χ hq
+      have hVY : ((((1 : ℝ), V q.1 q.2) : ℝ × E) : TangentSpace (𝓘(ℝ, ℝ).prod I) q) = Y q := by
+        refine Prod.ext (hYT q).1.symm ?_
+        change χ q.2 • (Y q).2 = (Y q).2
+        rw [h1, one_smul]
+      rw [hVY]
+      exact (hYT q).2
+    · have hqS : q.2 ∉ S := fun h => hq (hSU₁ h)
+      have key : mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) Ψ q
+          ((1 - χ q.2) • (show TangentSpace (𝓘(ℝ, ℝ).prod I) q from ((1 : ℝ), (0 : E))) +
+            χ q.2 • Y q) = 0 := by
+        rw [map_add, map_smul, map_smul, hfree q hqS, (hYT q).2, smul_zero, smul_zero,
+          add_zero]
+      convert key using 1
+      congr 1
+      refine Prod.ext ?_ ?_
+      · change (1 : ℝ) = (1 - χ q.2) * 1 + χ q.2 * (Y q).1
+        rw [(hYT q).1]
+        ring
+      · change χ q.2 • (Y q).2 = (1 - χ q.2) • (0 : E) + χ q.2 • (Y q).2
+        rw [smul_zero, zero_add]
+
+end DifferentialGeometry.Analysis
+
+end AllLevelsTimeLift

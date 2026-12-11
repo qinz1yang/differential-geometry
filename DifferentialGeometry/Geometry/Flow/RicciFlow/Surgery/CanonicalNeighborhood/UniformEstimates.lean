@@ -1,36 +1,43 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCanonicalContinuation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapCollar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordEventExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHorizonExtinction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricEvent
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.CanonicalClass
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionExistenceReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReconstructionExtinction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCanonicalContinuation
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.CanonicalNeighborhood
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-def CanonicalNeighborhoodsThroughSurgeryStrongAt (P₀ : OrientedThreeStage.{u})
+def CanonicalNeighborhoodsThroughSurgeryStrongAt (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     (g₀ : P₀.Metric) (B ε Λ : ℝ) : Prop :=
   ∃ (C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap : ℝ) (mcap : ℕ) (Ctime Cgrad : ℝ≥0)
     (κ a₀ : ℝ),
     1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < qcan ∧ 0 < τmin ∧ 0 < δmax ∧ 0 < ρmax ∧
     0 < εcap ∧ 0 < Dcap ∧ 0 < κ ∧ 0 < a₀ ∧
-    ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+    ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
       p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
       δbound ≤ δmax → ρbound ≤ ρmax → p₀.recenterConstant ≤ Λ →
-    ∀ (H : RetainedCoreHistory.{u}), InitialIdentification P₀ g₀ H.toHistory →
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}), Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory →
       ∀ hend : H.time (Fin.last H.eventCount) = H.horizon, H.horizon < B →
       H.hasCanonicalCutoffRecords p₀ δbound ρbound →
       (∀ (j : Fin H.eventCount) (y : (H.stage j.castSucc).Carrier) (t : ℝ),
@@ -45,12 +52,12 @@ def CanonicalNeighborhoodsThroughSurgeryStrongAt (P₀ : OrientedThreeStage.{u})
       (∀ j : Fin H.eventCount,
         (H.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1s C2s qcan
           (H.time j.succ)) ∧
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) ∧
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) ∧
       H.NoncollapsedBefore κ ε (H.time (Fin.last H.eventCount)) ∧
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
         s ≤ B →
-        ∀ hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        ∀ hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount),
         G.SingularEndpoint →
         (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
@@ -61,26 +68,26 @@ def CanonicalNeighborhoodsThroughSurgeryStrongAt (P₀ : OrientedThreeStage.{u})
         (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε) ∧
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) ∧
         G.SpatiallyCanonicalBefore ε C1s C2s qcan s ∧
         ∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hend G hG κ ε t₀
 
-def CanonicalNeighborhoodsThroughSurgeryStrong (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+def CanonicalNeighborhoodsThroughSurgeryStrong (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     Prop :=
   ∃ εbar : ℝ, 0 < εbar ∧
   ∀ (B ε Λ : ℝ), 0 < B → 0 < ε → ε < 1 / 11 → ε ≤ εbar → 0 < Λ →
     CanonicalNeighborhoodsThroughSurgeryStrongAt P₀ g₀ B ε Λ
 
-def CanonicalNeighborhoodsThroughSurgeryOfRecenter (P₀ : OrientedThreeStage.{u})
+def CanonicalNeighborhoodsThroughSurgeryOfRecenter (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     (g₀ : P₀.Metric) (Λ εbar : ℝ) : Prop :=
   ∀ (B ε : ℝ), 0 < B → 0 < ε → ε < 1 / 11 → ε ≤ εbar →
   ∃ (C1 C2 qcan τmin δmax ρmax εcap Dcap : ℝ) (mcap : ℕ) (Ctime : ℝ≥0),
     1 ≤ C1 ∧ 1 ≤ C2 ∧ 0 < qcan ∧ 0 < τmin ∧ 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
-    ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+    ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
       p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
       δbound ≤ δmax → ρbound ≤ ρmax → p₀.recenterConstant ≤ Λ →
-    ∀ (H : RetainedCoreHistory.{u}), InitialIdentification P₀ g₀ H.toHistory →
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}), Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory →
       H.time (Fin.last H.eventCount) = H.horizon → H.horizon < B →
       H.hasCanonicalCutoffRecords p₀ δbound ρbound →
       (∀ (j : Fin H.eventCount) (y : (H.stage j.castSucc).Carrier) (t : ℝ),
@@ -91,7 +98,7 @@ def CanonicalNeighborhoodsThroughSurgeryOfRecenter (P₀ : OrientedThreeStage.{u
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
         s ≤ B →
-        G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount) →
         G.SingularEndpoint →
         (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
@@ -101,10 +108,10 @@ def CanonicalNeighborhoodsThroughSurgeryOfRecenter (P₀ : OrientedThreeStage.{u
         ∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε
 
 theorem canonicalNeighborhoodsThroughSurgeryOfRecenter_of_strong
-    {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
+    {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     (hcn : CanonicalNeighborhoodsThroughSurgeryStrong P₀ g₀) {Λ : ℝ} (hΛ : 0 < Λ) :
     ∃ εbar : ℝ, 0 < εbar ∧ CanonicalNeighborhoodsThroughSurgeryOfRecenter P₀ g₀ Λ εbar := by
   obtain ⟨εbar, hεbar, hcn⟩ := hcn
@@ -121,7 +128,7 @@ theorem canonicalNeighborhoodsThroughSurgeryOfRecenter_of_strong
   obtain ⟨hderG, -, hcanG, -⟩ := hslab s G hs hinitG hsing
   exact ⟨hderG, hcanG⟩
 
-def UniformDebitSurgeryStepStrong (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+def UniformDebitSurgeryStepStrong (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∀ (B εbar : ℝ), 0 < B → 0 < εbar →
   ∃ Λ : ℝ, 0 < Λ ∧
   ∀ Ctime : ℝ≥0,
@@ -129,11 +136,11 @@ def UniformDebitSurgeryStepStrong (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.M
   ∀ (C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap : ℝ) (mcap : ℕ) (Cgrad : ℝ≥0) (κ a₀ : ℝ),
     1 ≤ C1 → 1 ≤ C2 → 1 ≤ C1s → 1 ≤ C2s → 0 < qcan → 0 < τmin → 0 < δmax → 0 < ρmax →
     0 < εcap → 0 < Dcap → 0 < κ → 0 < a₀ →
-  ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
+  ∃ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound v : ℝ),
     p₀.modelAccuracy ≤ εcap ∧ Dcap ≤ p₀.modelRadius ∧ mcap ≤ p₀.modelOrder ∧
     0 < δbound ∧ δbound ≤ δmax ∧ 0 < ρbound ∧ ρbound ≤ ρmax ∧ p₀.recenterConstant ≤ Λ ∧
     0 < v ∧
-    ∀ (H : RetainedCoreHistory.{u}), InitialIdentification P₀ g₀ H.toHistory →
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}), Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory →
       ∀ hend : H.time (Fin.last H.eventCount) = H.horizon, H.horizon < B →
       H.hasCanonicalCutoffRecords p₀ δbound ρbound →
       (∀ (j : Fin H.eventCount) (y : (H.stage j.castSucc).Carrier) (t : ℝ),
@@ -148,12 +155,12 @@ def UniformDebitSurgeryStepStrong (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.M
       (∀ j : Fin H.eventCount,
         (H.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1s C2s qcan
           (H.time j.succ)) →
-      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
       H.NoncollapsedBefore κ ε (H.time (Fin.last H.eventCount)) →
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
         s ≤ B →
-        ∀ hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        ∀ hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount),
         G.SingularEndpoint →
         (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
@@ -164,37 +171,37 @@ def UniformDebitSurgeryStepStrong (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.M
         (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
           t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
           τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
-          ∃ W : CanonicalWitness G.flow ε C1 C2 x t, W.capTubeHasNeckChart ε) →
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) →
         G.SpatiallyCanonicalBefore ε C1s C2s qcan s →
         (∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
           H.TerminalNoncollapsedBefore hend G hG κ ε t₀) →
-        ∃ (Q : OrientedThreeStage.{u})
-          (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
+        ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
+          (E : Surgery.Topology.RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
             (H.time (Fin.last H.eventCount)) s)
-          (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+          (hinit : E.toMetricCutCapEvent.incoming.flow.metric
             (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
-          (q : CutoffParameters),
+          (q : Surgery.Topology.CutoffParameters),
           E.incoming = G ∧
           (H.appendEvent E.incoming.lt E hinit).hasCanonicalCutoffRecords p₀ δbound ρbound ∧
           q.fixed = p₀.fixed ∧ q.modelRadius = p₀.modelRadius ∧
           q.modelOrder = p₀.modelOrder ∧ q.modelAccuracy = p₀.modelAccuracy ∧
           q.recenterConstant = p₀.recenterConstant ∧
-          Nonempty (GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
+          Nonempty (Surgery.Topology.GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
             (Fin.last H.eventCount) q) ∧
           E.transition.boundaryFrameReversing ∧
           E.toMetricCutCapEvent.poincareStandardDiscarded ∧
           ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
-            riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric univ +
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F
 
 theorem exists_poincare_controlled_extinction_of_uniformDebitSurgeryStepStrong
-    (P₀ : OrientedThreeStage.{u}) [SimplyConnectedSpace P₀.Carrier] (g₀ : P₀.Metric)
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [SimplyConnectedSpace P₀.Carrier] (g₀ : P₀.Metric)
     (hstep : UniformDebitSurgeryStepStrong P₀ g₀)
     (hcn : CanonicalNeighborhoodsThroughSurgeryStrong P₀ g₀) :
     Nonempty (PoincareControlledExtinction P₀.toClosedOrientedManifold g₀) := by
-  apply exists_poincare_controlled_extinction_of_singular_events_of_horizon_invariants P₀ g₀
+  apply Surgery.Topology.exists_poincare_controlled_extinction_of_singular_events_of_horizon_invariants P₀ g₀
   obtain ⟨εbar, hεbar, hcn⟩ := hcn
   intro B hB
   obtain ⟨Λ, hΛ, hstepB⟩ := hstep B εbar hB hεbar
@@ -209,7 +216,7 @@ theorem exists_poincare_controlled_extinction_of_uniformDebitSurgeryStepStrong
       (max m₀ m₁) Cgrad κ a₀ hC1 hC2 hC1s hC2s (lt_max_of_lt_left hq₀) hτ (lt_min hδ₀ hδ₁)
       (lt_min hρ₀ hρ₁) (lt_min hε₀ hε₁) (lt_max_of_lt_left hD₀) hκ ha₀
   refine ⟨p₀, v, fun H => H.hasCanonicalCutoffRecords p₀ δbound ρbound, hv,
-    RetainedCoreHistory.hasCanonicalCutoffRecords_atZero P₀ g₀ p₀ δbound ρbound, ?_⟩
+    Surgery.Topology.RetainedCoreHistory.hasCanonicalCutoffRecords_atZero P₀ g₀ p₀ δbound ρbound, ?_⟩
   intro H initial hInv p htime hhor hpf hpD hpm hpε hpc _ _ _ _ s G hs hinit hsing
   rw [le_min_iff] at hacc hδle hρle
   rw [max_le_iff] at hD hm
@@ -236,7 +243,7 @@ theorem exists_poincare_controlled_extinction_of_uniformDebitSurgeryStepStrong
   exact ⟨Q, E, hinitE, q, hEG, hInvK, hqf.trans hpf.symm, hqD.trans hpD.symm,
     hqm.trans hpm.symm, hqε.trans hpε.symm, hqc.trans hpc.symm, hrec, hbfr, hctrl, hdebit⟩
 
-theorem CutoffParameters.recenterConstant_mul_le_half {p₀ : CutoffParameters} {Λ δ : ℝ}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.CutoffParameters.recenterConstant_mul_le_half {p₀ : Surgery.Topology.CutoffParameters} {Λ δ : ℝ}
     (hΛ : 0 < Λ) (hp : p₀.recenterConstant ≤ Λ) (hδ : δ ≤ (2 * Λ)⁻¹) :
     p₀.recenterConstant * δ ≤ 1 / 2 := by
   have h4 : (4 : ℝ) ≤ p₀.recenterConstant := p₀.recenterConstant_ge_four
@@ -246,12 +253,54 @@ theorem CutoffParameters.recenterConstant_mul_le_half {p₀ : CutoffParameters} 
       _ ≤ Λ * (2 * Λ)⁻¹ := mul_le_mul_of_nonneg_left hδ hΛ.le
       _ = 1 / 2 := by field_simp
 
-theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
-    (hpinch : PinchingThroughSurgery P₀ g₀) (hnon : NoncollapsingThroughSurgery P₀ g₀)
-    (hcont : CanonicalNeighborhoodContinuation P₀ g₀)
-    (hspat : SpatialCanonicalContinuation P₀ g₀) :
-    CanonicalNeighborhoodsThroughSurgeryStrong P₀ g₀ := by
+theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves_regular
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+    (hpinch : Surgery.Topology.PinchingThroughSurgery P₀ g₀) (hnon : Surgery.Topology.NoncollapsingThroughSurgery P₀ g₀)
+    (hcont : Surgery.Topology.CanonicalNeighborhoodContinuation P₀ g₀)
+    (hspat : Surgery.Topology.SpatialCanonicalContinuation P₀ g₀) :
+  ∃ εbar : ℝ, 0 < εbar ∧
+  ∀ (B ε Λ : ℝ), 0 < B → 0 < ε → ε < 1 / 11 → ε ≤ εbar → 0 < Λ →
+  ∃ (C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap : ℝ) (mcap : ℕ) (Ctime Cgrad : ℝ≥0)
+    (κ a₀ : ℝ),
+    1 ≤ C1 ∧ 1 ≤ C2 ∧ 1 ≤ C1s ∧ 1 ≤ C2s ∧ 0 < qcan ∧ 0 < τmin ∧ 0 < δmax ∧ 0 < ρmax ∧
+    0 < εcap ∧ 0 < Dcap ∧ 0 < κ ∧ 0 < a₀ ∧
+    ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
+      p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
+      δbound ≤ δmax → ρbound ≤ ρmax → p₀.recenterConstant ≤ Λ →
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}), Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory →
+      ∀ hend : H.time (Fin.last H.eventCount) = H.horizon, H.horizon < B →
+      H.hasCanonicalCutoffRecords p₀ δbound ρbound →
+      (∀ (j : Fin H.eventCount) (y : (H.stage j.castSucc).Carrier) (t : ℝ),
+        t ∈ Ioo (H.time j.castSucc) (H.time j.succ) →
+        qcan < (H.toHistory.event j).incoming.flow.scalar t y →
+        |derivWithin (fun v => (H.toHistory.event j).incoming.flow.scalar v y) (Iic t) t| ≤
+          Ctime * (H.toHistory.event j).incoming.flow.scalar t y ^ 2) ∧
+      (∀ j : Fin H.eventCount,
+        (H.toHistory.event j).incoming.GradientBoundBefore Cgrad qcan (H.time j.succ)) ∧
+      (∀ j : Fin H.eventCount,
+        (H.toHistory.event j).incoming.CanonicalBefore ε C1 C2 qcan τmin (H.time j.succ)) ∧
+      (∀ j : Fin H.eventCount,
+        (H.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1s C2s qcan
+          (H.time j.succ)) ∧
+      (∀ y, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) ∧
+      H.NoncollapsedBefore κ ε (H.time (Fin.last H.eventCount)) ∧
+      ∀ (s : ℝ)
+        (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
+        s ≤ B →
+        ∀ hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
+          H.initialMetric (Fin.last H.eventCount),
+        (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
+          t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t y →
+          |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤
+            Ctime * G.flow.scalar t y ^ 2) ∧
+        G.GradientBoundBefore Cgrad qcan s ∧
+        (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
+          t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
+          τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) ∧
+        G.SpatiallyCanonicalBefore ε C1s C2s qcan s ∧
+        ∀ t₀ ∈ Ioo (H.time (Fin.last H.eventCount)) s,
+          H.TerminalNoncollapsedBefore hend G hG κ ε t₀ := by
   obtain ⟨εbar, hεbar, hcont⟩ := hcont
   obtain ⟨εs, hεs, hspat⟩ := hspat
   refine ⟨min εbar εs, lt_min hεbar hεs, ?_⟩
@@ -268,7 +317,7 @@ theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves
     hF C1s C2s Cs hC1s hC2s hCs κ phi hκ hphi q₄
   obtain ⟨qs, δS, ρS, εS, DS, mS, hqs, hqsC, hδS, hρS, hεS, -, hsp⟩ := hS₄ qcan hq₄c
   obtain ⟨δN, ρN, εN, DN, mN, hδN, hρN, hεN, -, hball⟩ := hN qcan qs hqcan hqs
-  obtain ⟨a₀, ha₀, hfix⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
+  obtain ⟨a₀, ha₀, hfix⟩ := Surgery.Topology.exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
   have hΛinv : 0 < (2 * Λ)⁻¹ := inv_pos.mpr (by positivity)
   refine ⟨C1, C2, C1s, C2s, qs, τmin, min δP (min δF (min δS (min δN (2 * Λ)⁻¹))),
     min ρP (min ρF (min ρS ρN)), min εP (min εF (min εS εN)), max DF (max DS DN),
@@ -279,7 +328,7 @@ theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves
   intro p₀ δbound ρbound hacc hD hm hδ hρ hΛp H hinit htime hhor hclass
   simp only [le_min_iff, max_le_iff] at hacc hD hm hδ hρ
   have hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound := ⟨⟨hinit⟩, htime, hhor, hclass,
-    CutoffParameters.recenterConstant_mul_le_half hΛ hΛp hδ.2.2.2.2⟩
+    Surgery.Topology.CutoffParameters.recenterConstant_mul_le_half hΛ hΛp hδ.2.2.2.2⟩
   have hP' := hP p₀ δbound ρbound hacc.1 hδ.1 hρ.1 H hH
   have hpinched : H.EventSlabsPinched phi :=
     fun j => hP' j.castSucc (H.time j.succ) (H.toHistory.event j).incoming
@@ -335,7 +384,7 @@ theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves
     fun j => (H.toHistory.event j).incoming.canonicalBefore_of_threshold_le hqs
       (hcanL j (Fin.castSucc_lt_last j)),
     fun j => hspatL j (Fin.castSucc_lt_last j), (hfix H.toHistory hinit).1, hncL, ?_⟩
-  intro s G hs hinitG _
+  intro s G hs hinitG
   have hG : H.IsContinuationSlab B (Fin.last H.eventCount) G := ⟨hs, hinitG⟩
   have hpinchG := hP' (Fin.last H.eventCount) s G hG
   have hcl := G.canonicalBefore_end_of_continuation_spatial
@@ -356,6 +405,151 @@ theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves
     (G.gradientBoundBefore_mono ht₀.2.le hcl.2.2.1)
     (G.spatiallyCanonicalBefore_mono ht₀.2.le hcl.2.2.2)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+theorem canonicalNeighborhoodsThroughSurgeryStrong_of_leaves
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric)
+    (hpinch : Surgery.Topology.PinchingThroughSurgery P₀ g₀) (hnon : Surgery.Topology.NoncollapsingThroughSurgery P₀ g₀)
+    (hcont : Surgery.Topology.CanonicalNeighborhoodContinuation P₀ g₀)
+    (hspat : Surgery.Topology.SpatialCanonicalContinuation P₀ g₀) :
+    CanonicalNeighborhoodsThroughSurgeryStrong P₀ g₀ := by
+  obtain ⟨εbar, hεbar, hreg⟩ :=
+    canonicalNeighborhoodsThroughSurgeryStrong_of_leaves_regular P₀ g₀ hpinch hnon hcont hspat
+  refine ⟨εbar, hεbar, ?_⟩
+  intro B ε Λ hB hε hε' hεbar' hΛ
+  obtain ⟨C1, C2, C1s, C2s, qcan, τmin, δmax, ρmax, εcap, Dcap, mcap, Ctime, Cgrad,
+    κ, a₀, hC1, hC2, hC1s, hC2s, hqcan, hτ, hδ, hρ, hεcap, hDcap, hκ, ha₀, hrest⟩ :=
+    hreg B ε Λ hB hε hε' hεbar' hΛ
+  refine ⟨C1, C2, C1s, C2s, qcan, τmin, δmax, ρmax, εcap, Dcap, mcap, Ctime, Cgrad,
+    κ, a₀, hC1, hC2, hC1s, hC2s, hqcan, hτ, hδ, hρ, hεcap, hDcap, hκ, ha₀, ?_⟩
+  intro p₀ δbound ρbound hacc hD hm hδb hρb hΛp H hinit hend hhor hclass
+  obtain ⟨hder, hgrad, hcan, hspat, hfix, hnc, hslab⟩ :=
+    hrest p₀ δbound ρbound hacc hD hm hδb hρb hΛp H hinit hend hhor hclass
+  refine ⟨hder, hgrad, hcan, hspat, hfix, hnc, ?_⟩
+  intro s G hs hinitG hsing
+  exact hslab s G hs hinitG
+
+end DifferentialGeometry.RicciFlow.Surgery.CanonicalNeighborhood
+
+end
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Manifold
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open scoped Manifold ContDiff NNReal
+
+namespace DifferentialGeometry.RicciFlow.Surgery.CanonicalNeighborhood
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+def CanonicalNeighborhoodsThroughSurgery (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+  ∀ (B ε : ℝ), 0 < B → 0 < ε → ε < 1 / 11 →
+  ∃ (C1 C2 qcan τmin δmax ρmax εcap Dcap : ℝ) (mcap : ℕ) (Ctime : ℝ≥0),
+    1 ≤ C1 ∧ 1 ≤ C2 ∧ 0 < qcan ∧ 0 < τmin ∧ 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
+    ∀ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ),
+      p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
+      δbound ≤ δmax → ρbound ≤ ρmax →
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}), Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory →
+      H.time (Fin.last H.eventCount) = H.horizon → H.horizon < B →
+      H.hasCanonicalCutoffRecords p₀ δbound ρbound →
+      (∀ (j : Fin H.eventCount) (y : (H.stage j.castSucc).Carrier) (t : ℝ),
+        t ∈ Ioo (H.time j.castSucc) (H.time j.succ) →
+        qcan < (H.toHistory.event j).incoming.flow.scalar t y →
+        |derivWithin (fun v => (H.toHistory.event j).incoming.flow.scalar v y) (Iic t) t| ≤
+          Ctime * (H.toHistory.event j).incoming.flow.scalar t y ^ 2) ∧
+      ∀ (s : ℝ)
+        (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
+        s ≤ B →
+        G.flow.metric (H.time (Fin.last H.eventCount)) =
+          H.initialMetric (Fin.last H.eventCount) →
+        G.SingularEndpoint →
+        (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
+          t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t y →
+          |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤
+            Ctime * G.flow.scalar t y ^ 2) ∧
+        ∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
+          t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
+          τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε
+
+def UniformDebitSurgeryStep (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+  ∀ (B : ℝ), 0 < B →
+  ∃ ε : ℝ, 0 < ε ∧ ε < 1 / 11 ∧
+  ∀ (C1 C2 qcan τmin δmax ρmax εcap Dcap : ℝ) (mcap : ℕ) (Ctime : ℝ≥0),
+    1 ≤ C1 → 1 ≤ C2 → 0 < qcan → 0 < τmin → 0 < δmax → 0 < ρmax → 0 < εcap → 0 < Dcap →
+  ∃ (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound v : ℝ),
+    p₀.modelAccuracy ≤ εcap ∧ Dcap ≤ p₀.modelRadius ∧ mcap ≤ p₀.modelOrder ∧
+    0 < δbound ∧ δbound ≤ δmax ∧ 0 < ρbound ∧ ρbound ≤ ρmax ∧ 0 < v ∧
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u}), Surgery.Topology.InitialIdentification P₀ g₀ H.toHistory →
+      H.time (Fin.last H.eventCount) = H.horizon → H.horizon < B →
+      H.hasCanonicalCutoffRecords p₀ δbound ρbound →
+      (∀ (j : Fin H.eventCount) (y : (H.stage j.castSucc).Carrier) (t : ℝ),
+        t ∈ Ioo (H.time j.castSucc) (H.time j.succ) →
+        qcan < (H.toHistory.event j).incoming.flow.scalar t y →
+        |derivWithin (fun v => (H.toHistory.event j).incoming.flow.scalar v y) (Iic t) t| ≤
+          Ctime * (H.toHistory.event j).incoming.flow.scalar t y ^ 2) →
+      ∀ (s : ℝ)
+        (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s),
+        s ≤ B →
+        G.flow.metric (H.time (Fin.last H.eventCount)) =
+          H.initialMetric (Fin.last H.eventCount) →
+        G.SingularEndpoint →
+        (∀ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
+          t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t y →
+          |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤
+            Ctime * G.flow.scalar t y ^ 2) →
+        (∀ (x : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
+          t ∈ Ioo (H.time (Fin.last H.eventCount)) s → qcan < G.flow.scalar t x →
+          τmin ≤ G.flow.scalar t x * (t - H.time (Fin.last H.eventCount)) →
+          ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 x t, W.capTubeHasNeckChart ε) →
+        ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
+          (E : Surgery.Topology.RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
+            (H.time (Fin.last H.eventCount)) s)
+          (hinit : E.toMetricCutCapEvent.incoming.flow.metric
+            (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
+          (q : Surgery.Topology.CutoffParameters),
+          E.incoming = G ∧
+          (H.appendEvent E.incoming.lt E hinit).hasCanonicalCutoffRecords p₀ δbound ρbound ∧
+          q.fixed = p₀.fixed ∧ q.modelRadius = p₀.modelRadius ∧
+          q.modelOrder = p₀.modelOrder ∧ q.modelAccuracy = p₀.modelAccuracy ∧
+          q.recenterConstant = p₀.recenterConstant ∧
+          Nonempty (Surgery.Topology.GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
+            (Fin.last H.eventCount) q) ∧
+          E.transition.boundaryFrameReversing ∧
+          E.toMetricCutCapEvent.poincareStandardDiscarded ∧
+          ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric univ +
+                ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen
+                E.terminal.metric F
+
+theorem exists_poincare_controlled_extinction_of_uniformDebitSurgeryStep_of_canonicalNeighborhoods
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [SimplyConnectedSpace P₀.Carrier] (g₀ : P₀.Metric)
+    (hstep : UniformDebitSurgeryStep P₀ g₀) (hcn : CanonicalNeighborhoodsThroughSurgery P₀ g₀) :
+    Nonempty (PoincareControlledExtinction P₀.toClosedOrientedManifold g₀) := by
+  apply Surgery.Topology.exists_poincare_controlled_extinction_of_singular_events_of_horizon_invariants P₀ g₀
+  intro B hB
+  obtain ⟨ε, hε, hε', hstepB⟩ := hstep B hB
+  obtain ⟨C1, C2, qcan, τmin, δmax, ρmax, εcap, Dcap, mcap, Ctime, hC1, hC2, hqcan, hτ, hδmax,
+    hρmax, hεcap, hDcap, hclass⟩ := hcn B ε hB hε hε'
+  obtain ⟨p₀, δbound, ρbound, v, hacc, hD, hm, -, hδle, -, hρle, hv, hnext⟩ :=
+    hstepB C1 C2 qcan τmin δmax ρmax εcap Dcap mcap Ctime hC1 hC2 hqcan hτ hδmax hρmax hεcap hDcap
+  refine ⟨p₀, v, fun H => H.hasCanonicalCutoffRecords p₀ δbound ρbound, hv,
+    Surgery.Topology.RetainedCoreHistory.hasCanonicalCutoffRecords_atZero P₀ g₀ p₀ δbound ρbound, ?_⟩
+  intro H initial hInv p htime hhor hpf hpD hpm hpε hpc _ _ _ _ s G hs hinit hsing
+  obtain ⟨hderiv, hslab⟩ :=
+    hclass p₀ δbound ρbound hacc hD hm hδle hρle H initial htime hhor hInv
+  obtain ⟨hderivG, hcnG⟩ := hslab s G hs hinit hsing
+  obtain ⟨Q, E, hinitE, q, hEG, hInvK, hqf, hqD, hqm, hqε, hqc, hrec, hbfr, hctrl, hdebit⟩ :=
+    hnext H initial htime hhor hInv hderiv s G hs hinit hsing hderivG hcnG
+  exact ⟨Q, E, hinitE, q, hEG, hInvK, hqf.trans hpf.symm, hqD.trans hpD.symm,
+    hqm.trans hpm.symm, hqε.trans hpε.symm, hqc.trans hpc.symm, hrec, hbfr, hctrl, hdebit⟩
+
+end DifferentialGeometry.RicciFlow.Surgery.CanonicalNeighborhood
 
 end

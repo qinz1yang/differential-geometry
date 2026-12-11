@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +11,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Morse
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
   {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
-
 
 theorem exists_regular_coordinates [FiniteDimensional ℝ B]
     {g : A → B} {a : A} (hg : ContDiffAt ℝ 1 g a)
@@ -47,7 +50,6 @@ theorem exists_regular_coordinates_finrank [FiniteDimensional ℝ A] [FiniteDime
 
 section FiberChart
 variable {S : Set A} {C : Type*} [NormedAddCommGroup C] [NormedSpace ℝ C]
-
 
 def zeroFiberChart (g : A → B)
     (Φ : PartialDiffeomorph 𝓘(ℝ, A) 𝓘(ℝ, B × C) A (B × C) 1)

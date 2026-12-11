@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionIterationHomotopy
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionIterationHomotopy
+
+@[expose] public section
 
 /-! # Actual images of fine original affine chains are small -/
 

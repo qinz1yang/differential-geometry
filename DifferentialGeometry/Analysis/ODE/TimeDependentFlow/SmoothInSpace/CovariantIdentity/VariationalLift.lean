@@ -1,17 +1,21 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.EuclideanVariationalODE
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.VariationalFlow
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-open DifferentialGeometry.Geometry.Connection
+module
 
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+
+public section
+
+open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
-open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -54,13 +58,17 @@ theorem chartLeviCivita_flat_add_christoffel
     (X : Π x : M, TangentSpace I x) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
     (hX : MDiffAt (T% X) x) (v : TangentSpace I x) :
-    (LeviCivita (I := I) g).toFun X x v
+    (leviCivitaConnection (I := I) g).toFun X x v
       = trivFromE (I := I) α x
           (fderiv ℝ (chartESectionRepr (I := I) α X ∘ (extChartAt I α).symm)
               (extChartAt I α x) (trivToE (I := I) α x v)
             + christoffelCorrection (I := I) g α x
                 (chartESectionRepr (I := I) α X x) v) := by
-  rw [LeviCivita_chart_apply (I := I) g α hx hX v]
+  have hchart :
+      (leviCivitaConnection (I := I) g).toFun X x v =
+        chartLeviCivita (I := I) g α X x v :=
+    leviCivitaConnection_chart_apply (I := I) g α hx hX v
+  rw [hchart]
   rw [chartLeviCivita_apply (I := I) g α X hx v]
 
 omit [BoundarylessManifold I M] in
@@ -74,7 +82,7 @@ theorem chartLeviCivita_flat_eq_sub_christoffel
     trivFromE (I := I) α x
         (fderiv ℝ (chartESectionRepr (I := I) α X ∘ (extChartAt I α).symm)
           (extChartAt I α x) (trivToE (I := I) α x v))
-      = (LeviCivita (I := I) g).toFun X x v
+      = (leviCivitaConnection (I := I) g).toFun X x v
           - trivFromE (I := I) α x
               (christoffelCorrection (I := I) g α x
                 (chartESectionRepr (I := I) α X x) v) := by

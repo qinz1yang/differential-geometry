@@ -1,39 +1,36 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
-import DifferentialGeometry.Geometry.Thurston.FoldDescent
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+module
 
-/-!
-# Folds through the product chart of a charted Seifert block
+public import DifferentialGeometry.Geometry.Thurston.FoldDescent
+public import DifferentialGeometry.Geometry.Metric.FoldDescent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
 
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3,
-with the errata after review 21). For charts `C` of a Seifert block, `C.chartProductMap` is the
-product chart `planarOpen d.k × S¹ → W.pieceInterior ⊤`, read in the interior atlas of the block
-(model `𝓡 3`): a local diffeomorphism, injective, with range the product region. A map
-`G : X → ℂ × S¹` whose first coordinate stays in `planarOpen d.k` is pushed into the block as
-`C.throughProduct G hG`; it is a local diffeomorphism as soon as `G` is one
-(`isLocalDiffeomorph_throughProduct`), and two points have the same image iff they have the same
-`G`-value. On an open `N` of a model manifold `X` this gives the fold `C.foldThroughProduct N G hG`,
-and a same-image normal form for `G` (an ambient isometry `γ` carrying `y` to `y'` and preserving
-`G` near `y`) gives the fibre compatibility required by `GeometricStructure.ofFold`
-(`metricFiberCompatible_foldThroughProduct`, through `metricFiberCompatible_of_foldPairs`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts.SeifertBlockCharts
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
-namespace SeifertBlockCharts
+
 
 variable (C : SeifertBlockCharts W d)
 
@@ -160,7 +157,7 @@ theorem metricFiberCompatible_foldThroughProduct [ChartedSpace (EuclideanSpace �
     (hF : letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (C.foldThroughProduct N G hG))
     (hpair : ∀ y y' : N, G y = G y' → ∃ γ : X ≃ₘ⟮𝓡 3, 𝓡 3⟯ X,
-      Diffeomorph.pullbackMetric g γ = g ∧ γ (y : X) = (y' : X) ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g γ = g ∧ γ (y : X) = (y' : X) ∧
         ∃ U : TopologicalSpace.Opens X, (y : X) ∈ U ∧ (U : Set X) ⊆ N ∧
           Set.MapsTo γ (U : Set X) N ∧ ∀ z ∈ U, G (γ z) = G z) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
@@ -176,6 +173,6 @@ theorem metricFiberCompatible_foldThroughProduct [ChartedSpace (EuclideanSpace �
 
 end Fold
 
-end SeifertBlockCharts
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts.SeifertBlockCharts

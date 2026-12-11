@@ -1,13 +1,16 @@
-import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 private theorem map_add_int_of_integer_shift {F : ℝ → ℝ} {n : ℤ}
     (hshift : ∀ t : ℝ, F (t + 1) = F t + (n : ℝ)) (k : ℤ) (t : ℝ) :
@@ -31,7 +34,7 @@ private theorem integer_shift_eq_one_or_neg_one_of_weaklyMonotoneOnce
     (hshift : ∀ t : ℝ, F (t + 1) = F t + (n : ℝ)) : n = 1 ∨ n = -1 := by
   obtain ⟨ψ, hψc, hψlift, hψdir⟩ := hσ
   have heq : (F : ℝ → ℝ) = fun t => ψ t + (F 0 - ψ 0) :=
-    circleQuotientCovering.isCoveringMap.eq_of_comp_eq F.continuous
+    (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).isCoveringMap.eq_of_comp_eq F.continuous
       (hψc.add continuous_const) (by
         funext t
         change (F t : loopCircle) = ((ψ t + (F 0 - ψ 0) : ℝ) : loopCircle)
@@ -50,12 +53,12 @@ private theorem integer_shift_eq_one_or_neg_one_of_weaklyMonotoneOnce
     right
     exact_mod_cast (show (n : ℝ) = -1 by linarith)
 
-theorem IsWeaklyMonotoneOnce.integer_shift_eq_one_or_neg_one_of_comp
+theorem _root_.DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce.integer_shift_eq_one_or_neg_one_of_comp
     {τ ρ : C(loopCircle, loopCircle)} (h : IsWeaklyMonotoneOnce (τ.comp ρ))
     (F : C(ℝ, ℝ)) (n : ℤ)
     (hlift : ∀ t : ℝ, (F t : loopCircle) = ρ (t : loopCircle))
     (hshift : ∀ t : ℝ, F (t + 1) = F t + (n : ℝ)) : n = 1 ∨ n = -1 := by
-  obtain ⟨G, m, hGlift, hGshift⟩ := exists_real_lift_with_integer_shift τ
+  obtain ⟨G, m, hGlift, hGshift⟩ := DifferentialGeometry.Topology.exists_real_lift_with_integer_shift τ
   have hcompLift : ∀ t : ℝ, ((G.comp F) t : loopCircle) = (τ.comp ρ) (t : loopCircle) := by
     intro t
     change (G (F t) : loopCircle) = τ (ρ (t : loopCircle))
@@ -74,4 +77,4 @@ theorem IsWeaklyMonotoneOnce.integer_shift_eq_one_or_neg_one_of_comp
     · exact Or.inl hn
     · exact Or.inr hn
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone

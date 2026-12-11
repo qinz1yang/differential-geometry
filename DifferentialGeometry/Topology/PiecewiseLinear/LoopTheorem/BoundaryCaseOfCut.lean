@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCandidatesOfCut
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromSource
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolvedCell
-import Mathlib.Topology.Subpath
+module
+
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCandidatesOfCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromSource
+
+public section
 
 open Set Topology
 
@@ -143,12 +146,13 @@ end Cover
 private theorem connected_image_in_left {Y : Type*} [TopologicalSpace Y]
     {S U V : Set Y} (hS : IsPreconnected S) (hU : IsClosed U) (hV : IsClosed V)
     (hcover : S ⊆ U ∪ V) (hd : Disjoint U V) (hSU : (S ∩ U).Nonempty) : S ⊆ U := by
-  intro y hy
-  by_contra hyU
-  have hyV : y ∈ V := (hcover hy).resolve_left hyU
-  obtain ⟨z, hzS, hzU, hzV⟩ := isPreconnected_closed_iff.mp hS U V hU hV hcover
-    hSU ⟨y, hy, hyV⟩
-  exact Set.disjoint_left.mp hd hzU hzV
+  have hempty : S ∩ (U ∩ V) = ∅ := by
+    rw [hd.inter_eq]
+    exact inter_empty S
+  rcases isPreconnected_iff_subset_of_disjoint_closed.mp hS U V hU hV hcover hempty with h | h
+  · exact h
+  · obtain ⟨z, hzS, hzU⟩ := hSU
+    exact absurd (h hzS) (Set.disjoint_left.mp hd hzU)
 
 private theorem homotopic_three_subpaths {Y : Type*} [TopologicalSpace Y]
     {a b c d : Y} (γ : Path a b) (t₁ t₂ : unitInterval)
@@ -262,12 +266,7 @@ theorem exists_boundary_case_data_of_cut [T2Space M]
     x, y, σ, ω, e, hσrange, hωrange, hboundaryParam,
     a', b', ρG, κG, hρGinj, hκGinj, hρGrange, hκGrange, heparam⟩ :=
     exists_cross_reglued_source_segments_of_cut_with_source_data hD hcutCopy
-  obtain ⟨Gd, pullback, ⟨hA, hC, hAC, hcover, hU, hV, hUV, hg, hpA, hqA, hrC, hsC,
-    hcompat, horientation, hmaps, hinj, hfactor, hmissC, hGdimage, hrange,
-    himageBoundary, hrangeB, hinterB, hlocal, hfiber, hdouble, hremove,
-    htriangulated, hnormal, xd', yd', αd', ωd', ed', hαd', hωd', hparamd',
-    R₀, T₀, a₀, b₀, ρ₀, κ₀, hfrontGd, hGdR, hGdT, hρ₀inj, hκ₀inj, hρ₀range, hκ₀range,
-    he₀, hclosed₁, hclosed₂, hclosed₃, hdomains, hinter₁₂, hinter₂₃, hkept, hband⟩,
+  obtain ⟨Gd, -, -,
     xd, yd, αd, ωd, ed, hαd, hωd, hparamd, hendd⟩ :=
     hD.exists_boundary_surgery_cell_of_cut hcutCopy
   have houter : ∀ z ∈ D₂.domain ∩ frontier D.domain, z ∈ A₂ ∪ A₄ := by
@@ -285,11 +284,11 @@ theorem exists_boundary_case_data_of_cut [T2Space M]
       · exact Or.inr (by
           rw [← hrφ]
           refine ⟨1, ?_⟩
-          simp [hp', φ₀.target])
+          exact (congrArg Subtype.val φ₀.target).trans hp')
       · exact Or.inl (by
           rw [← hrτ]
           refine ⟨0, ?_⟩
-          simp [hq', τ₀.source])
+          exact (congrArg Subtype.val τ₀.source).trans hq')
     · exact Or.inr hzA₄
   exact ⟨
     ⟨A₂, A₄, u, v, p', q', u', v', σ₀, τ₀, υ₀, φ₀, ev,
@@ -356,15 +355,15 @@ theorem exists_boundaryWordWitness_direct_of_cut [T2Space M]
   have huu : u₁ = u' := Subtype.ext (hu₁.trans hu'.symm)
   have hvv : v₁ = v' := Subtype.ext (hv₁.trans hv'.symm)
   subst p₁ q₁ u₁ v₁
-  have ha : a = f p' := by simpa using hσ 0
-  have hb : b = f q' := by simpa using hσ 1
-  have hu : b = f u' := by simpa using hυ 0
-  have hv : a = f v' := by simpa using hυ 1
+  have ha : a = f p' := by simpa only [Path.source] using hσ 0
+  have hb : b = f q' := by simpa only [Path.target] using hσ 1
+  have hu : b = f u' := by simpa only [Path.source] using hυ 0
+  have hv : a = f v' := by simpa only [Path.target] using hυ 1
   have hx : x = ρ a := by
-    have hx' : x = D p' := by simpa using hα 0
+    have hx' : x = D p' := by simpa only [Path.source] using hα 0
     exact hx'.trans ((hfρ p').symm.trans (congrArg ρ ha.symm))
   have hy : y = ρ b := by
-    have hy' : y = D q' := by simpa using hα 1
+    have hy' : y = D q' := by simpa only [Path.target] using hα 1
     exact hy'.trans ((hfρ q').symm.trans (congrArg ρ hb.symm))
   subst x y
   have hσ₁ : Set.range σ₁ ⊆ Set.range σ₀ := by
@@ -448,6 +447,33 @@ private theorem range_ambient_symm {S : Set (EuclideanSpace ℝ (Fin 2))}
       Set.range (fun t => (P t : EuclideanSpace ℝ (Fin 2))) := by
   change Set.range (Subtype.val ∘ ⇑P.symm) = Set.range (Subtype.val ∘ ⇑P)
   rw [Set.range_comp, Path.symm_range, Set.range_comp]
+
+private theorem homotopic_four_arc_rotation {Y : Type*} [TopologicalSpace Y]
+    {a b : Y} (σ : Path a b) (τ : Path b b) (υ : Path b a) (φ : Path a a) :
+    (pathToCircle ((φ.symm.trans (σ.trans τ.symm)).trans υ)).Homotopic
+      (pathToCircle (σ.trans (τ.symm.trans (υ.trans φ.symm)))) := by
+  have h₂ := pathToCircle_homotopic
+    (Path.Homotopic.trans_assoc φ.symm (σ.trans τ.symm) υ)
+  have h₃ := pathToCircle_trans_homotopic_comm φ.symm ((σ.trans τ.symm).trans υ)
+  have h₄ := pathToCircle_homotopic
+    (Path.Homotopic.trans_assoc (σ.trans τ.symm) υ φ.symm)
+  have h₅ := pathToCircle_homotopic
+    (Path.Homotopic.trans_assoc σ τ.symm (υ.trans φ.symm))
+  exact ((h₂.trans h₃).trans h₄).trans h₅
+
+private theorem homotopic_four_arc_reversed_rotation {Y : Type*} [TopologicalSpace Y]
+    {a b : Y} (σ : Path a b) (τ : Path b a) (υ : Path a b) (φ : Path b a) :
+    (pathToCircle ((φ.symm.trans (σ.symm.trans τ.symm)).trans υ.symm).symm).Homotopic
+      (pathToCircle (σ.trans (φ.trans (υ.trans τ)))) := by
+  simp only [Path.trans_symm, Path.symm_symm]
+  have h₁ := pathToCircle_trans_homotopic_comm υ ((τ.trans σ).trans φ)
+  have h₂ := pathToCircle_homotopic (Path.Homotopic.trans_assoc (τ.trans σ) φ υ)
+  have h₃ := pathToCircle_homotopic (Path.Homotopic.trans_assoc τ σ (φ.trans υ))
+  have h₄ := pathToCircle_trans_homotopic_comm τ (σ.trans (φ.trans υ))
+  have h₅ := pathToCircle_homotopic (Path.Homotopic.trans_assoc σ (φ.trans υ) τ)
+  have h₆ := pathToCircle_homotopic
+    ((Path.Homotopic.refl σ).hcomp (Path.Homotopic.trans_assoc φ υ τ))
+  exact ((((h₁.trans h₂).trans h₃).trans h₄).trans h₅).trans h₆
 
 theorem exists_boundaryWordWitnesses_of_cut [T2Space M]
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
@@ -541,9 +567,13 @@ theorem exists_boundaryWordWitnesses_of_cut [T2Space M]
     rw [← hηimage]
     exact ⟨t, ht, rfl⟩
   have hη0 : η 0 = Function.invFunOn f₂ Q p := by
-    simpa [η, haG] using hha
+    change h (πG.extend (0 : unitInterval)) = _
+    rw [Path.extend_extends', Path.source, haG]
+    exact hha
   have hη1 : η 1 = Function.invFunOn f₂ Q q := by
-    simpa [η, hbG] using hhb
+    change h (πG.extend (1 : unitInterval)) = _
+    rw [Path.extend_extends', Path.target, hbG]
+    exact hhb
   obtain ⟨t₁, t₂, hηt₁, hηt₂, ht₁, ht₂, hne, hparts⟩ :=
     exists_three_segment_parameters_of_injective_param η hηc.continuousOn hηi hηimage
       hcutP.snd hR₀SH hSHsplit hcutQ.snd.left_mem hcutQ.snd.right_mem
@@ -758,17 +788,13 @@ theorem exists_boundaryWordWitnesses_of_cut [T2Space M]
       (by rw [hrυ]; exact hκrange') (P' := υ) (Q := κ) (fun _ => rfl) hκ
     have hlong := (homotopic_three_subpaths β ⟨t₁, ht₁⟩ ⟨t₂, ht₂⟩ hβt₁ hβt₂).trans
       (hL.hcomp (hM.hcomp hR'))
-    have Wwalk := Wback.ofHomotopicWord (pathToCircle_homotopic (hlong.hcomp hK).symm₂)
-    have Wfront := Wwalk.ofReversedWord
-    rw [pathToCircle_symm, BoundaryWordWitness.comp_neg_comp_neg] at Wfront
-    have hrot₂ := pathToCircle_homotopic
-      (Path.Homotopic.trans_assoc φ.symm (σ.trans τ.symm) υ)
-    have hrot₃ := pathToCircle_trans_homotopic_comm φ.symm ((σ.trans τ.symm).trans υ)
-    have hrot₄ := pathToCircle_homotopic
-      (Path.Homotopic.trans_assoc (σ.trans τ.symm) υ φ.symm)
-    have hrot₅ := pathToCircle_homotopic
-      (Path.Homotopic.trans_assoc σ τ.symm (υ.trans φ.symm))
-    have Wcross := Wfront.ofHomotopicWord (((hrot₂.trans hrot₃).trans hrot₄).trans hrot₅)
+    have Wcross : BoundaryWordWitness G ρ
+        (pathToCircle (σ.trans (τ.symm.trans (υ.trans φ.symm)))) := {
+      param := e
+      loop := pathToCircle (β.trans κ)
+      realizes := hreal
+      homotopic := (pathToCircle_homotopic (hlong.hcomp hK)).trans
+        (homotopic_four_arc_rotation σ τ υ φ) }
     obtain ⟨Gd, hGd, Wdirect⟩ := hD.exists_boundaryWordWitness_direct_of_cut hcut f hf hfρ
       σ₀ υ₀ hp' hq' (hu'.trans hgqu.symm) (hv'.trans hgpv.symm)
       hσinj hυinj hrσ hrυ (σ := σ) (υ := υ) (fun _ => rfl) (fun _ => rfl)
@@ -827,17 +853,9 @@ theorem exists_boundaryWordWitnesses_of_cut [T2Space M]
       (P' := υ.symm) (Q := κ) (fun _ => rfl) hκ
     have hlong := (homotopic_three_subpaths β ⟨t₂, ht₂⟩ ⟨t₁, ht₁⟩ hβt₂ hβt₁).trans
       (hL.hcomp (hM.hcomp hR'))
-    have Wwalk := Wback.ofHomotopicWord (pathToCircle_homotopic (hlong.hcomp hK).symm₂)
-    simp only [Path.trans_symm, Path.symm_symm] at Wwalk
-    have hrot₁ := pathToCircle_trans_homotopic_comm υ ((τ.trans σ).trans φ)
-    have hrot₂ := pathToCircle_homotopic (Path.Homotopic.trans_assoc (τ.trans σ) φ υ)
-    have hrot₃ := pathToCircle_homotopic (Path.Homotopic.trans_assoc τ σ (φ.trans υ))
-    have hrot₄ := pathToCircle_trans_homotopic_comm τ (σ.trans (φ.trans υ))
-    have hrot₅ := pathToCircle_homotopic (Path.Homotopic.trans_assoc σ (φ.trans υ) τ)
-    have hrot₆ := pathToCircle_homotopic
-      ((Path.Homotopic.refl σ).hcomp (Path.Homotopic.trans_assoc φ υ τ))
-    have Wcross := Wwalk.ofHomotopicWord
-      (((((hrot₁.trans hrot₂).trans hrot₃).trans hrot₄).trans hrot₅).trans hrot₆)
+    have Wcross := Wback.ofHomotopicWord
+      ((pathToCircle_homotopic (hlong.hcomp hK).symm₂).trans
+        (homotopic_four_arc_reversed_rotation σ τ υ φ))
     obtain ⟨Gd, hGd, Wdirect⟩ := hD.exists_boundaryWordWitness_direct_of_cut hcut f hf hfρ
       σ₀ υ₀.symm hp' hq' (hv'.trans hgqv.symm) (hu'.trans hgpu.symm)
       hσinj (hυinj.comp unitInterval.symm_bijective.injective) hrσ

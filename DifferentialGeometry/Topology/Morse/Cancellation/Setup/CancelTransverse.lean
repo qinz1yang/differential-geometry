@@ -1,14 +1,21 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelSetup
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelSetup
+public import DifferentialGeometry.Analysis.InnerProductSpace.Transport
+public import DifferentialGeometry.Analysis.ODE.Linear.Invariant
+public import Mathlib.Analysis.InnerProductSpace.Dual
+
+@[expose] public section
 
 open Set Filter
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
-open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
-  recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose
-  morseNorm_recombine_sq)
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose)
+open DifferentialGeometry.Topology.Morse.Attachment (morseNorm_sq_recombine)
 
 noncomputable section
 
@@ -63,143 +70,42 @@ theorem contMDiffAt_velocity {G : ℝ × M → M} {U : Set (ℝ × M)} (hU : IsO
     (hZ : ∀ x ∈ S, Z x = mfderiv 𝓘(ℝ, ℝ) I (fun r => G (r, x)) 0 (unitTangent 0))
     {x₀ : M} (hx₀ : x₀ ∈ S) :
     ContMDiffAt I (I.prod 𝓘(ℝ, Fin n → ℝ)) ∞ (fun x => (⟨x, Z x⟩ : TangentBundle I M)) x₀ := by
-  rw [Bundle.contMDiffAt_section]
-  set e := extChartAt I x₀ with he
-  set Ĝ : ℝ × (Fin n → ℝ) → Fin n → ℝ := fun q => e (G (q.1, e.symm q.2)) with hĜdef
-  set Û : Set (ℝ × (Fin n → ℝ)) :=
-    {q | q.2 ∈ e.target ∧ (q.1, e.symm q.2) ∈ U ∧ G (q.1, e.symm q.2) ∈ e.source} with hÛdef
-  set σ : ℝ × (Fin n → ℝ) → ℝ × M := fun q => (q.1, e.symm q.2) with hσdef
-  have hT : IsOpen e.target := isOpen_extChartAt_target x₀
-  have hσc : ContinuousOn σ {q | q.2 ∈ e.target} := by
-    refine continuousOn_fst.prodMk ?_
-    exact (continuousOn_extChartAt_symm x₀).comp continuousOn_snd fun q hq => hq
-  have hU1 : IsOpen {q : ℝ × (Fin n → ℝ) | q.2 ∈ e.target ∧ σ q ∈ U} :=
-    hσc.isOpen_inter_preimage (hT.preimage continuous_snd) hU
-  have hÛo : IsOpen Û := by
-    have hGc : ContinuousOn (fun q => G (σ q)) {q | q.2 ∈ e.target ∧ σ q ∈ U} :=
-      hG.continuousOn.comp (hσc.mono fun q hq => hq.1) fun q hq => hq.2
-    have := hGc.isOpen_inter_preimage hU1 (isOpen_extChartAt_source (I := I) x₀)
-    convert this using 1
-    ext q
-    simp only [hÛdef, mem_ofPred_eq, mem_inter_iff, mem_preimage, hσdef]
-    tauto
-  have hσs : ContMDiffOn 𝓘(ℝ, ℝ × (Fin n → ℝ)) (𝓘(ℝ, ℝ).prod I) ∞ σ {q | q.2 ∈ e.target} := by
-    refine ContMDiffOn.prodMk ?_ ?_
-    · exact (ContinuousLinearMap.fst ℝ ℝ (Fin n → ℝ)).contMDiffOn
-    · exact (contMDiffOn_extChartAt_symm x₀).comp
-        (ContinuousLinearMap.snd ℝ ℝ (Fin n → ℝ)).contMDiffOn fun q hq => hq
-  have hĜ : ContDiffOn ℝ ∞ Ĝ Û := by
-    refine ContMDiffOn.contDiffOn ?_
-    have h1 : ContMDiffOn 𝓘(ℝ, ℝ × (Fin n → ℝ)) I ∞ (fun q => G (σ q)) Û :=
-      hG.comp (hσs.mono fun q hq => hq.1) fun q hq => hq.2.1
-    have h2 : ContMDiffOn I 𝓘(ℝ, Fin n → ℝ) ∞ e e.source := by
-      rw [he, extChartAt_source]
-      exact contMDiffOn_extChartAt
-    exact h2.comp h1 fun q hq => hq.2.2
-  have hfd : ContDiffOn ℝ ∞ (fderiv ℝ Ĝ) Û :=
-    ((contDiffOn_infty_iff_fderiv_of_isOpen hÛo).1 hĜ).2
-  have hx₀Û : (0, e x₀) ∈ Û := by
-    refine ⟨mem_extChartAt_target x₀, ?_, ?_⟩
-    · change (0, e.symm (e x₀)) ∈ U
-      rw [he, extChartAt_to_inv]
-      exact hSU x₀ hx₀
-    · change G (0, e.symm (e x₀)) ∈ e.source
-      rw [he, extChartAt_to_inv, hG0 x₀ hx₀]
-      exact mem_extChartAt_source x₀
-  have hcand : ContMDiffAt I 𝓘(ℝ, Fin n → ℝ) ∞ (fun x => fderiv ℝ Ĝ (0, e x) (1, 0)) x₀ := by
-    have h1 : ContDiffAt ℝ ∞ (fun q => fderiv ℝ Ĝ q (1, 0)) (0, e x₀) :=
-      (hfd.clm_apply contDiffOn_const).contDiffAt (hÛo.mem_nhds hx₀Û)
-    have h2 : ContMDiffAt I 𝓘(ℝ, ℝ × (Fin n → ℝ)) ∞ (fun x => ((0 : ℝ), e x)) x₀ := by
-      have : (fun x => ((0 : ℝ), e x)) = (ContinuousLinearMap.inr ℝ ℝ (Fin n → ℝ)) ∘ e := by
-        funext x; rfl
-      rw [this]
-      exact (ContinuousLinearMap.inr ℝ ℝ (Fin n → ℝ)).contMDiffAt.comp x₀ contMDiffAt_extChartAt
-    exact h1.contMDiffAt.comp x₀ h2
-  refine hcand.congr_of_eventuallyEq ?_
-  have hnhds : e.source ∩ S ∈ 𝓝 x₀ :=
-    inter_mem (extChartAt_source_mem_nhds x₀) (hS.mem_nhds hx₀)
-  filter_upwards [hnhds] with x hx
-  have hxs : x ∈ (chartAt H x₀).source := by rw [← extChartAt_source I]; exact hx.1
-  rw [DifferentialGeometry.Topology.Morse.tangentTrivializationAt_apply I x₀ x hx.1 _,
-    tangentSpaceModelContinuousLinearEquiv_apply]
-  have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun r => G (r, x)) 0 := by
-    have h1 : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞ G (0, x) :=
-      hG.contMDiffAt (hU.mem_nhds (hSU x hx.2))
-    have h2 : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) ∞ (fun r : ℝ => (r, x)) 0 :=
-      contMDiffAt_id.prodMk contMDiffAt_const
-    exact (h1.comp 0 h2).mdifferentiableAt (by simp)
-  have hext : MDifferentiableAt I 𝓘(ℝ, Fin n → ℝ) e (G (0, x)) := by
-    rw [hG0 x hx.2]; exact mdifferentiableAt_extChartAt hxs
-  have hcomp := mfderiv_comp_of_eq hext hγ rfl
-  have hfder : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin n → ℝ) (e ∘ fun r => G (r, x)) 0 =
-      fderiv ℝ (fun r => e (G (r, x))) 0 := mfderiv_eq_fderiv
-  have hkey : (mfderiv I 𝓘(ℝ, Fin n → ℝ) e (G (0, x)))
-      (mfderiv 𝓘(ℝ, ℝ) I (fun r => G (r, x)) 0 (unitTangent 0)) =
-        fderiv ℝ (fun r => e (G (r, x))) 0 1 :=
-    DFunLike.congr_fun (hcomp.symm.trans hfder) (unitTangent 0)
-  have hcurve : (fun r => e (G (r, x))) = fun r => Ĝ (r, e x) := by
-    funext r
-    simp only [hĜdef]
-    rw [e.left_inv hx.1]
-  have hxÛ : (0, e x) ∈ Û := by
-    refine ⟨(extChartAt I x₀).map_source hx.1, ?_, ?_⟩
-    · change (0, e.symm (e x)) ∈ U
-      rw [e.left_inv hx.1]
-      exact hSU x hx.2
-    · change G (0, e.symm (e x)) ∈ e.source
-      rw [e.left_inv hx.1, hG0 x hx.2]
-      exact hx.1
-  have hĜd : DifferentiableAt ℝ Ĝ (0, e x) :=
-    (hĜ.differentiableOn (by simp)).differentiableAt (hÛo.mem_nhds hxÛ)
-  have hchain : HasFDerivAt (Ĝ ∘ fun r : ℝ => (r, e x))
-      ((fderiv ℝ Ĝ (0, e x)).comp (ContinuousLinearMap.inl ℝ ℝ (Fin n → ℝ))) 0 :=
-    hĜd.hasFDerivAt.comp (0 : ℝ) (hasFDerivAt_prodMk_left (𝕜 := ℝ) (0 : ℝ) (e x))
-  have hfin : fderiv ℝ (fun r => e (G (r, x))) 0 1 = fderiv ℝ Ĝ (0, e x) (1, 0) := by
-    rw [hcurve]
-    change fderiv ℝ (Ĝ ∘ fun r : ℝ => (r, e x)) 0 1 = _
-    rw [hchain.fderiv]
-    rfl
-  have hcong : ∀ z, z = G (0, x) → (mfderiv I 𝓘(ℝ, Fin n → ℝ) e z)
-      (mfderiv 𝓘(ℝ, ℝ) I (fun r => G (r, x)) 0 (unitTangent 0)) = fderiv ℝ Ĝ (0, e x) (1, 0) := by
-    rintro z rfl
-    exact hkey.trans hfin
-  exact (congrArg (mfderiv I 𝓘(ℝ, Fin n → ℝ) e x) (hZ x hx.2)).trans (hcong x (hG0 x hx.2).symm)
+  exact (DifferentialGeometry.Analysis.ODE.contMDiffOn_velocity hU hG hS hSU hG0 hZ).contMDiffAt
+    (hS.mem_nhds hx₀)
 
 end Velocity
 
-namespace ModelField
+namespace Morse.Cancellation.Setup
 
 variable {k : ℕ} (hk : k ≤ n) {r₀ : ℝ} {γ : ℝ → Fin n → ℝ} {t₀ t₁ : ℝ}
 
 theorem hasDerivAt_negPart_coord
-    (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (modelField k r₀ (γ t)) t) {t : ℝ} (ht : t ∈ Icc t₀ t₁)
+    (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (Strip.Foundations.modelField k r₀ (γ t)) t) {t : ℝ} (ht : t ∈ Icc t₀ t₁)
     (i : Fin k) :
-    HasDerivAt (fun s => negPart hk (γ s) i) (theta r₀ (γ t) * negPart hk (γ t) i) t := by
+    HasDerivAt (fun s => negPart hk (γ s) i) (Strip.Foundations.theta r₀ (γ t) * negPart hk (γ t) i) t := by
   have := (EuclideanSpace.proj i).hasFDerivAt.comp_hasDerivAt t
-    (hasDerivAt_negPart_curve hk hγ ht)
+    (Strip.Foundations.hasDerivAt_negPart_curve hk hγ ht)
   refine this.congr_deriv ?_
   simp
 
 theorem hasDerivAt_posPart_coord
-    (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (modelField k r₀ (γ t)) t) {t : ℝ} (ht : t ∈ Icc t₀ t₁)
+    (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (Strip.Foundations.modelField k r₀ (γ t)) t) {t : ℝ} (ht : t ∈ Icc t₀ t₁)
     (j : Fin (n - k)) :
-    HasDerivAt (fun s => posPart hk (γ s) j) (-(theta r₀ (γ t) * posPart hk (γ t) j)) t := by
+    HasDerivAt (fun s => posPart hk (γ s) j) (-(Strip.Foundations.theta r₀ (γ t) * posPart hk (γ t) j)) t := by
   have := (EuclideanSpace.proj j).hasFDerivAt.comp_hasDerivAt t
-    (hasDerivAt_posPart_curve hk hγ ht)
+    (Strip.Foundations.hasDerivAt_posPart_curve hk hγ ht)
   refine this.congr_deriv ?_
   simp
 
 theorem negPart_mul_posPart_const
-    (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (modelField k r₀ (γ t)) t) (i : Fin k) (j : Fin (n - k)) :
+    (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (Strip.Foundations.modelField k r₀ (γ t)) t) (i : Fin k) (j : Fin (n - k)) :
     ∀ t ∈ Icc t₀ t₁, negPart hk (γ t) i * posPart hk (γ t) j =
       negPart hk (γ t₀) i * posPart hk (γ t₀) j := by
-  have hd : ∀ t ∈ Icc t₀ t₁,
-      HasDerivAt (fun s => negPart hk (γ s) i * posPart hk (γ s) j) 0 t := by
-    intro t ht
-    have := (hasDerivAt_negPart_coord hk hγ ht i).mul (hasDerivAt_posPart_coord hk hγ ht j)
-    convert this using 1; ring
-  refine constant_of_has_deriv_right_zero (HasDerivAt.continuousOn hd) fun t ht => ?_
-  exact (hd t (Ico_subset_Icc_self ht)).hasDerivWithinAt
+  exact DifferentialGeometry.Analysis.mul_eq_mul_of_hasDerivAt_mul
+    (u := fun i t => negPart hk (γ t) i) (v := fun j t => posPart hk (γ t) j)
+    (a := fun t => Strip.Foundations.theta r₀ (γ t))
+    (fun i t ht => hasDerivAt_negPart_coord hk hγ ht i)
+    (fun j t ht => (hasDerivAt_posPart_coord hk hγ ht j).congr_deriv (by ring)) i j
 
 theorem morseNorm_sq_eq_sum (y : Fin n → ℝ) : morseNorm n y ^ 2 = ∑ i, y i ^ 2 := by
   change ‖(WithLp.toLp 2 y : EuclideanSpace ℝ (Fin n))‖ ^ 2 = _
@@ -229,56 +135,57 @@ theorem solve_transport {k m : ℕ} {u u' : EuclideanSpace ℝ (Fin k)}
     (hlev : inner ℝ v v' = inner ℝ u u') (hv0 : v = 0 → u' = 0 ∧ v' = 0) :
     u' = (-κ * (‖v‖ ^ 2 / (‖u‖ ^ 2 + ‖v‖ ^ 2))) • u ∧
       v' = (-κ * (‖u‖ ^ 2 / (‖u‖ ^ 2 + ‖v‖ ^ 2))) • v := by
-  by_cases hv : v = 0
-  · obtain ⟨h1, h2⟩ := hv0 hv
-    subst hv
-    simp [h1, h2]
-  obtain ⟨i₀, hi₀⟩ : ∃ i, u i ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hu (by ext i; simp [h i])
-  obtain ⟨j₀, hj₀⟩ : ∃ j, v j ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hv (by ext j; simp [h j])
-  set α : ℝ := -κ - v' j₀ / v j₀ with hα
-  set β : ℝ := -κ - u' i₀ / u i₀ with hβ
-  have hu' : u' = α • u := by
-    ext i
-    have h := hprod i j₀
-    simp only [PiLp.smul_apply, smul_eq_mul, hα]
-    field_simp
-    linarith
-  have hv' : v' = β • v := by
-    ext j
-    have h := hprod i₀ j
-    simp only [PiLp.smul_apply, smul_eq_mul, hβ]
-    field_simp
-    linarith
-  have hsum : α + β = -κ := by
-    have h := hprod i₀ j₀
-    rw [hu', hv'] at h
-    simp only [PiLp.smul_apply, smul_eq_mul] at h
-    have h' : (α + β + κ) * (u i₀ * v j₀) = 0 := by linarith
-    rcases mul_eq_zero.1 h' with h'' | h''
-    · linarith
-    · exact absurd h'' (mul_ne_zero hi₀ hj₀)
-  have hlev' : β * ‖v‖ ^ 2 = α * ‖u‖ ^ 2 := by
-    rw [hu', hv', inner_smul_right, inner_smul_right, real_inner_self_eq_norm_sq,
-      real_inner_self_eq_norm_sq] at hlev
-    exact hlev
-  have hpos : 0 < ‖u‖ ^ 2 + ‖v‖ ^ 2 := by
-    have : 0 < ‖u‖ := norm_pos_iff.2 hu
-    positivity
-  have hαv : α = -κ * (‖v‖ ^ 2 / (‖u‖ ^ 2 + ‖v‖ ^ 2)) := by
-    field_simp
-    nlinarith [hsum, hlev']
-  have hβv : β = -κ * (‖u‖ ^ 2 / (‖u‖ ^ 2 + ‖v‖ ^ 2)) := by
-    field_simp
-    nlinarith [hsum, hlev']
-  exact ⟨by rw [hu', hαv], by rw [hv', hβv]⟩
+  have hinner : ∀ (a : EuclideanSpace ℝ (Fin k)) (b : EuclideanSpace ℝ (Fin m)),
+      inner ℝ a u' * inner ℝ b v + inner ℝ a u * inner ℝ b v' =
+        -κ * inner ℝ a u * inner ℝ b v := by
+    intro a b
+    simp only [PiLp.inner_apply, Real.inner_apply]
+    calc
+      (∑ i, a i * u' i) * (∑ j, b j * v j) +
+          (∑ i, a i * u i) * (∑ j, b j * v' j)
+          = ∑ i, ∑ j, (a i * b j) * (u' i * v j + u i * v' j) := by
+            rw [Fintype.sum_mul_sum, Fintype.sum_mul_sum]
+            rw [← Finset.sum_add_distrib]
+            apply Finset.sum_congr rfl
+            intro i _
+            rw [← Finset.sum_add_distrib]
+            apply Finset.sum_congr rfl
+            intro j _
+            ring
+      _ = ∑ i, ∑ j, (a i * b j) * (-κ * (u i * v j)) := by
+            apply Finset.sum_congr rfl
+            intro i _
+            apply Finset.sum_congr rfl
+            intro j _
+            rw [hprod i j]
+      _ = (-κ * (∑ i, a i * u i)) * (∑ j, b j * v j) := by
+            rw [show (-κ * (∑ i, a i * u i)) * (∑ j, b j * v j)
+                = -κ * ((∑ i, a i * u i) * (∑ j, b j * v j)) by ring,
+              Fintype.sum_mul_sum]
+            simp_rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro i _
+            apply Finset.sum_congr rfl
+            intro j _
+            ring
+  have hprod' : ∀ (φ : EuclideanSpace ℝ (Fin k) →L[ℝ] ℝ)
+      (ψ : EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ),
+      φ u' * ψ v + φ u * ψ v' = -κ * φ u * ψ v := by
+    intro φ ψ
+    let a := (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin k))).symm φ
+    let b := (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin m))).symm ψ
+    have hφ : φ = innerSL ℝ a := by
+      ext x
+      simp [a, InnerProductSpace.toDual_symm_apply]
+    have hψ : ψ = innerSL ℝ b := by
+      ext y
+      simp [b, InnerProductSpace.toDual_symm_apply]
+    rw [hφ, hψ]
+    simpa only [innerSL_apply_apply] using hinner a b
+  exact DifferentialGeometry.Analysis.InnerProductSpace.eq_smul_of_transport_relation hu hprod'
+    hlev hv0
 
-end ModelField
+end Morse.Cancellation.Setup
 
 variable {f : M → ℝ} {a b : ℝ} {crit : Finset M}
 
@@ -384,7 +291,7 @@ theorem contMDiffOn_w : ContMDiffOn I 𝓘(ℝ, Fin n → ℝ) ∞ c.w c.openCha
 
 theorem contMDiffOn_ζ :
     ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin (n - c.d.k))) ∞ c.ζ c.openChartTube :=
-  (ModelField.posPartL c.d.hk).contMDiff.comp_contMDiffOn c.contMDiffOn_w
+  (Morse.Strip.Foundations.posPartL c.d.hk).contMDiff.comp_contMDiffOn c.contMDiffOn_w
 
 theorem mdifferentiableAt_ζ {x : M} (hx : x ∈ c.openChartTube) :
     MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin (n - c.d.k))) c.ζ x :=
@@ -424,7 +331,7 @@ theorem flow_z₀_mem_openChartTube {s : ℝ} (hs : s ∈ Icc 0 c.transitTime) :
     have hmem := flow_mem_of_posPart_eq_zero (D := c.D) c.hq (c.morseNorm_armPt_lt c.i)
       (c.d.armPt_mem_leftModelSphere c.hkq c.hε.le c.i).1 (t := c.ε₂ - c.ε)
       (by linarith [c.ε₂_lt_ε])
-    exact image_mono (fun z hz => hz.1.trans_lt (c.morseNorm_armPt_lt c.i)) hmem
+    exact image_mono (fun z hz => by exact hz.1.trans_lt (c.morseNorm_armPt_lt c.i)) hmem
 
 theorem ζ_flow_z₀ {s : ℝ} (hs : s ∈ Icc 0 c.transitTime) : c.ζ (c.D.flow s c.z₀) = 0 := by
   unfold ζ w
@@ -448,11 +355,11 @@ theorem negPart_lev (r : ℝ) (y : Fin n → ℝ) :
     negPart c.d.hk (c.lev r y) =
       (Real.sqrt (Real.exp (-2 * r) * ‖posPart c.d.hk y‖ ^ 2 + 2 * c.ε₂) /
         Real.sqrt (‖posPart c.d.hk y‖ ^ 2 + 2 * c.ε₂)) • negPart c.d.hk y :=
-  ModelField.negPart_recombine _ _ _
+  Morse.Attachment.ModelCell.negPart_recombine _ _ _
 
 theorem posPart_lev (r : ℝ) (y : Fin n → ℝ) :
     posPart c.d.hk (c.lev r y) = Real.exp (-r) • posPart c.d.hk y :=
-  ModelField.posPart_recombine _ _ _
+  Morse.Attachment.ModelCell.posPart_recombine _ _ _
 
 theorem lev_zero (y : Fin n → ℝ) : c.lev 0 y = y := by
   unfold lev
@@ -495,9 +402,9 @@ theorem nf_lev {y : Fin n → ℝ}
 theorem contDiff_lev : ContDiff ℝ ∞ (fun z : ℝ × (Fin n → ℝ) => c.lev z.1 z.2) := by
   have hε := c.ε₂_pos
   have hv : ContDiff ℝ ∞ (fun z : ℝ × (Fin n → ℝ) => posPart c.d.hk z.2) :=
-    (ModelField.posPartL c.d.hk).contDiff.comp contDiff_snd
+    (Morse.Strip.Foundations.posPartL c.d.hk).contDiff.comp contDiff_snd
   have hu : ContDiff ℝ ∞ (fun z : ℝ × (Fin n → ℝ) => negPart c.d.hk z.2) :=
-    (ModelField.negPartL c.d.hk).contDiff.comp contDiff_snd
+    (Morse.Strip.Foundations.negPartL c.d.hk).contDiff.comp contDiff_snd
   have hnsq : ContDiff ℝ ∞ (fun z : ℝ × (Fin n → ℝ) => ‖posPart c.d.hk z.2‖ ^ 2) :=
     (contDiff_norm_sq ℝ).comp hv
   have hexp : ContDiff ℝ ∞ (fun z : ℝ × (Fin n → ℝ) => Real.exp (-2 * z.1)) :=
@@ -515,15 +422,15 @@ theorem contDiff_lev : ContDiff ℝ ∞ (fun z : ℝ × (Fin n → ℝ) => c.lev
         Real.sqrt (‖posPart c.d.hk z.2‖ ^ 2 + 2 * c.ε₂)) :=
     hnum.div hden fun z => Real.sqrt_ne_zero'.2 (by positivity)
   have : (fun z : ℝ × (Fin n → ℝ) => c.lev z.1 z.2) = fun z =>
-      ModelField.recombineL c.d.hk
+      Morse.Strip.Foundations.recombineL c.d.hk
         ((Real.sqrt (Real.exp (-2 * z.1) * ‖posPart c.d.hk z.2‖ ^ 2 + 2 * c.ε₂) /
           Real.sqrt (‖posPart c.d.hk z.2‖ ^ 2 + 2 * c.ε₂)) • negPart c.d.hk z.2,
           Real.exp (-z.1) • posPart c.d.hk z.2) := by
     funext z
-    rw [ModelField.recombineL_apply]
+    rw [Morse.Strip.Foundations.recombineL_apply]
     rfl
   rw [this]
-  exact (ModelField.recombineL c.d.hk).contDiff.comp ((hq.smul hu).prodMk (hexp'.smul hv))
+  exact (Morse.Strip.Foundations.recombineL c.d.hk).contDiff.comp ((hq.smul hu).prodMk (hexp'.smul hv))
 
 theorem continuous_lev : Continuous (fun z : ℝ × (Fin n → ℝ) => c.lev z.1 z.2) :=
   c.contDiff_lev.continuous
@@ -577,7 +484,9 @@ theorem contMDiffOn_levelDeformation : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
     contMDiffOn_fst.prodMk_space (c.contMDiffOn_w.comp contMDiffOn_snd fun z hz => hz.1)
   have hlev : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, Fin n → ℝ) ∞
       (fun z : ℝ × M => c.lev z.1 (c.w z.2)) c.levelDeformationDomain :=
-    c.contDiff_lev.contMDiff.comp_contMDiffOn hw
+    c.contDiff_lev.contMDiff.comp_contMDiffOn
+      (f := fun z : ℝ × M => (z.1, c.w z.2))
+      (s := c.levelDeformationDomain) hw
   have hχ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun z : ℝ × M => c.d.χ (c.lev z.1 (c.w z.2))) c.levelDeformationDomain :=
     c.d.hχ.comp hlev fun z hz => mem_ball_of_morseNorm_lt (hz.2.trans (c.D.rm_lt_R' q c.hq))
   have hpair : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
@@ -866,7 +775,7 @@ theorem prod_invariant_levelDeformation {x : M} {r : ℝ}
       negPart c.d.hk (c.lev r (c.w x)) i * posPart c.d.hk (c.lev r (c.w x)) j := by
   have hγ := hasDerivAt_symm_flow_Icc (D := c.D) c.hq (x := c.d.χ (c.lev r (c.w x)))
     (t₀ := min 0 (c.c₂ - f x)) (t₁ := max 0 (c.c₂ - f x)) hseg
-  have hconst := ModelField.negPart_mul_posPart_const c.d.hk hγ i j
+  have hconst := Morse.Cancellation.Setup.negPart_mul_posPart_const c.d.hk hγ i j
   have h0 := hconst 0 left_mem_uIcc
   have hT := hconst (c.c₂ - f x) right_mem_uIcc
   rw [c.D.flow_zero, c.d.χ.left_inv (c.d.hsrc _ (hr.le.trans (c.D.hrm q c.hq).2))] at h0
@@ -968,8 +877,8 @@ theorem exists_ζ_eq_smul_posPart {y : Fin n → ℝ} (hy : morseNorm n y < c.D.
     (t₀ := min 0 T) (t₁ := max 0 T) hstayπ
   set h : ℝ → ℝ := fun s => negPart c.d.hk (c.d.χ.symm (c.D.flow s (c.D.π c.c₂ x))) i₀ with hh
   have hcont : ContinuousOn h (uIcc 0 T) :=
-    HasDerivAt.continuousOn fun s hs => ModelField.hasDerivAt_negPart_coord c.d.hk hγ hs i₀
-  have hconst := ModelField.negPart_mul_posPart_const c.d.hk hγ i₀ j₀
+    HasDerivAt.continuousOn fun s hs => Morse.Cancellation.Setup.hasDerivAt_negPart_coord c.d.hk hγ hs i₀
+  have hconst := Morse.Cancellation.Setup.negPart_mul_posPart_const c.d.hk hγ i₀ j₀
   have hflowT : c.D.flow T (c.D.π c.c₂ x) = x := by
     unfold GradientLikeStrip.π
     rw [flow_flow, hT, show f x - c.c₂ + (c.c₂ - f x) = 0 by ring, c.D.flow_zero]
@@ -1041,10 +950,10 @@ theorem transverseField_chart_q {y : Fin n → ℝ} (hy : morseNorm n y < c.D.rm
   have hev := c.eventually_segment_mem hx hstayπ
   have hneg : HasDerivAt (fun r => negPart c.d.hk (c.d.χ.symm (c.levelDeformation r x)))
       (negPart c.d.hk Zr) 0 :=
-    (ModelField.negPartL c.d.hk).hasFDerivAt.comp_hasDerivAt 0 hρ
+    (Morse.Strip.Foundations.negPartL c.d.hk).hasFDerivAt.comp_hasDerivAt 0 hρ
   have hpos : HasDerivAt (fun r => posPart c.d.hk (c.d.χ.symm (c.levelDeformation r x)))
       (posPart c.d.hk Zr) 0 :=
-    (ModelField.posPartL c.d.hk).hasFDerivAt.comp_hasDerivAt 0 hρ
+    (Morse.Strip.Foundations.posPartL c.d.hk).hasFDerivAt.comp_hasDerivAt 0 hρ
   have hprod : ∀ i j, negPart c.d.hk Zr i * posPart c.d.hk y j +
       negPart c.d.hk y i * posPart c.d.hk Zr j =
         -c.κ x * (negPart c.d.hk y i * posPart c.d.hk y j) := by
@@ -1093,9 +1002,9 @@ theorem transverseField_chart_q {y : Fin n → ℝ} (hy : morseNorm n y < c.D.rm
     have hZ : c.transverseField x = 0 := (c.transverseField_eq_zero_iff hx).2 hζ
     have : Zr = 0 := by rw [hZr, hZ, map_zero, map_zero]
     rw [this]
-    exact ⟨(ModelField.negPartL c.d.hk).map_zero, (ModelField.posPartL c.d.hk).map_zero⟩
+    exact ⟨(Morse.Strip.Foundations.negPartL c.d.hk).map_zero, (Morse.Strip.Foundations.posPartL c.d.hk).map_zero⟩
   have hu : negPart c.d.hk y ≠ 0 := c.negPart_ne_zero_of_mem hyR hx
-  obtain ⟨hu', hv'⟩ := ModelField.solve_transport hu hprod hlev hv0
+  obtain ⟨hu', hv'⟩ := Morse.Cancellation.Setup.solve_transport hu hprod hlev hv0
   have hfinal : Zr = recombine c.d.hk
       ((-c.κ x * (‖posPart c.d.hk y‖ ^ 2 / (‖negPart c.d.hk y‖ ^ 2 + ‖posPart c.d.hk y‖ ^ 2))) •
         negPart c.d.hk y)
@@ -1111,7 +1020,7 @@ theorem posPart_transverseField_chart_q {y : Fin n → ℝ} (hy : morseNorm n y 
       (-c.κ (c.d.χ y) *
         (‖negPart c.d.hk y‖ ^ 2 / (‖negPart c.d.hk y‖ ^ 2 + ‖posPart c.d.hk y‖ ^ 2))) •
           posPart c.d.hk y := by
-  rw [c.transverseField_chart_q hy hx hstay, ModelField.posPart_recombine]
+  rw [c.transverseField_chart_q hy hx hstay, Morse.Attachment.ModelCell.posPart_recombine]
 
 theorem negPart_transverseField_chart_q {y : Fin n → ℝ} (hy : morseNorm n y < c.D.rm q c.hq)
     (hx : c.d.χ y ∈ c.openChartTube)
@@ -1120,7 +1029,7 @@ theorem negPart_transverseField_chart_q {y : Fin n → ℝ} (hy : morseNorm n y 
       (-c.κ (c.d.χ y) *
         (‖posPart c.d.hk y‖ ^ 2 / (‖negPart c.d.hk y‖ ^ 2 + ‖posPart c.d.hk y‖ ^ 2))) •
           negPart c.d.hk y := by
-  rw [c.transverseField_chart_q hy hx hstay, ModelField.negPart_recombine]
+  rw [c.transverseField_chart_q hy hx hstay, Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem posPart_transverseField_chart_q_coeff_neg {y : Fin n → ℝ} (hyR : morseNorm n y ≤ c.d.R)
     (hx : c.d.χ y ∈ c.openChartTube) :
@@ -1166,7 +1075,7 @@ theorem transverseField_chart_p_orth {y : Fin n → ℝ} (hy : morseNorm n y < c
   set x := c.e.χ y with hxdef
   have hρ := c.hasDerivAt_symm_levelDeformation_p hy hx
   have hxp : x ∈ c.pBall := ⟨y, hy, rfl⟩
-  have h1 := ModelField.hasDerivAt_morseNorm_sq_half hρ
+  have h1 := Morse.Cancellation.Setup.hasDerivAt_morseNorm_sq_half hρ
   have h1' := h1.const_add (f p)
   have h2 : HasDerivAt (fun r => f p + morseNorm n (c.e.χ.symm (c.levelDeformation r x)) ^ 2 / 2) 0 0 := by
     refine (hasDerivAt_const (0 : ℝ) (f x)).congr_of_eventuallyEq ?_
@@ -1187,43 +1096,83 @@ theorem transverseField_chart_p_smul {y : Fin n → ℝ} (hy : morseNorm n y < c
   set xt := c.e.χ (t • y) with hxtdef
   have hR : c.D.rm p c.hp ≤ c.e.R := (c.D.hrm p c.hp).2
   have hyR : morseNorm n y ≤ c.e.R := hy.le.trans hR
-  have hny : 0 ≤ morseNorm n y := ModelField.morseNorm_nonneg y
+  have hny : 0 ≤ morseNorm n y := Morse.Strip.Foundations.morseNorm_nonneg y
   have hty : morseNorm n (t • y) = t * morseNorm n y := by
-    rw [ModelField.morseNorm_smul, abs_of_pos ht0]
+    rw [Morse.Cancellation.Setup.morseNorm_smul, abs_of_pos ht0]
   have htyR : morseNorm n (t • y) < c.D.rm p c.hp := by
-    rw [hty]; nlinarith
-  have hy0 : y ≠ 0 := by
-    rintro rfl
-    have h := hx.1.1
-    rw [c.f_chart_p (by rw [morseNorm_zero]; exact c.e.R_pos.le), morseNorm_zero] at h
-    have := c.f_p_add_lt_c₁_sub_η
-    nlinarith [sq_nonneg c.e.r₀]
-  have hnypos : 0 < morseNorm n y :=
-    lt_of_le_of_ne hny fun h => hy0 ((ModelField.morseNorm_eq_zero_iff y).1 h.symm)
+    rw [hty]
+    calc
+      t * morseNorm n y ≤ 1 * morseNorm n y :=
+        mul_le_mul_of_nonneg_right ht1 hny
+      _ = morseNorm n y := one_mul _
+      _ < c.D.rm p c.hp := hy
   have hfx : f x = f p + morseNorm n y ^ 2 / 2 := c.f_chart_p hyR
   have hfxt : f xt = f p + t ^ 2 * morseNorm n y ^ 2 / 2 := by
-    rw [hxtdef, c.f_chart_p (htyR.le.trans hR), hty]; ring
+    rw [hxtdef, c.f_chart_p (htyR.le.trans hR), hty]
+    ring
   set s := f x - f xt with hs
   have ht2 : t ^ 2 ≤ 1 := by nlinarith
   have hs0 : 0 ≤ s := by
     rw [hs, hfx, hfxt]
     nlinarith [mul_nonneg (sq_nonneg (morseNorm n y)) (sub_nonneg.2 ht2)]
-  have hxt_flow : c.D.flow s x = xt := by
-    obtain ⟨l, hl0, hl1, hl⟩ := flow_ray_of_index_zero (D := c.D) c.hkp hy hs0
-    have hf1 : f (c.D.flow s x) = f x - s :=
-      c.f_flow_eq_sub_tube (Ioo_subset_Icc_self hx.1) (T := s)
-        (by rw [hs, sub_sub_cancel]; exact Ioo_subset_Icc_self hxt.1) s right_mem_uIcc
-    have hf2 : f (c.e.χ (l • y)) = f p + l ^ 2 * morseNorm n y ^ 2 / 2 := by
-      rw [c.f_chart_p (by rw [ModelField.morseNorm_smul, abs_of_pos hl0]; nlinarith),
-        ModelField.morseNorm_smul, abs_of_pos hl0]; ring
-    rw [hl, hf2, hs, hfxt] at hf1
-    have hny2 : 0 < morseNorm n y ^ 2 := by positivity
-    have hl2' : (l ^ 2 - t ^ 2) * morseNorm n y ^ 2 = 0 := by linarith
-    have hl2 : l ^ 2 = t ^ 2 := by
-      have := (mul_eq_zero.1 hl2').resolve_right hny2.ne'
-      linarith
-    have hlt : l = t := (sq_eq_sq₀ hl0.le ht0.le).1 hl2
-    rw [hl, hlt]
+  have hflow_scale : ∀ z : Fin n → ℝ, morseNorm n z = morseNorm n y →
+      f (c.e.χ z) = f x →
+      c.D.flow s (c.e.χ z) = c.e.χ (t • z) := by
+    intro z hzn hzf
+    by_cases hz0 : morseNorm n z = 0
+    · have hz_zero : z = 0 := (Morse.Strip.Foundations.morseNorm_eq_zero_iff z).1 hz0
+      rw [hz_zero, c.e.hχ0, c.D.flow_crit c.hp]
+      simp [c.e.hχ0]
+    · have hzpos : 0 < morseNorm n z :=
+        lt_of_le_of_ne (Morse.Strip.Foundations.morseNorm_nonneg z) (Ne.symm hz0)
+      have hzrm : morseNorm n z < c.D.rm p c.hp := by
+        rw [hzn]
+        exact hy
+      have hzR : morseNorm n z ≤ c.e.R := hzrm.le.trans hR
+      have hmz : 0 ≤ morseNorm n z := hzpos.le
+      obtain ⟨l, hl0, hl1, hl⟩ := flow_ray_of_index_zero (D := c.D) c.hkp hzrm hs0
+      have htz_le : morseNorm n (t • z) ≤ c.e.R := by
+        rw [Morse.Cancellation.Setup.morseNorm_smul, abs_of_pos ht0]
+        calc
+          t * morseNorm n z ≤ 1 * morseNorm n z :=
+            mul_le_mul_of_nonneg_right ht1 hmz
+          _ = morseNorm n z := one_mul _
+          _ ≤ c.e.R := hzR
+      have hlz_le : morseNorm n (l • z) ≤ c.e.R := by
+        rw [Morse.Cancellation.Setup.morseNorm_smul, abs_of_pos hl0]
+        calc
+          l * morseNorm n z ≤ 1 * morseNorm n z :=
+            mul_le_mul_of_nonneg_right hl1 hmz
+          _ = morseNorm n z := one_mul _
+          _ ≤ c.e.R := hzR
+      have hftz_chart : f (c.e.χ (t • z)) =
+          f p + t ^ 2 * morseNorm n z ^ 2 / 2 := by
+        rw [c.f_chart_p htz_le, Morse.Cancellation.Setup.morseNorm_smul, abs_of_pos ht0]
+        ring
+      have hflz_chart : f (c.e.χ (l • z)) =
+          f p + l ^ 2 * morseNorm n z ^ 2 / 2 := by
+        rw [c.f_chart_p hlz_le, Morse.Cancellation.Setup.morseNorm_smul, abs_of_pos hl0]
+        ring
+      have hsub : f (c.e.χ z) - s = f xt := by
+        rw [hzf, hs]
+        ring
+      have hflow_f : f (c.D.flow s (c.e.χ z)) = f (c.e.χ z) - s :=
+        c.f_flow_eq_sub_tube (Ioo_subset_Icc_self (by rw [hzf]; exact hx.1)) (T := s)
+          (by rw [hsub]; exact Ioo_subset_Icc_self hxt.1) s right_mem_uIcc
+      have hf_eq : f (c.e.χ (l • z)) = f (c.e.χ (t • z)) := by
+        rw [hl] at hflow_f
+        rw [hflow_f, hsub, hfxt, hftz_chart, hzn]
+      have hmz2 : morseNorm n z ^ 2 ≠ 0 := pow_ne_zero 2 hzpos.ne'
+      have hsq : l ^ 2 * morseNorm n z ^ 2 = t ^ 2 * morseNorm n z ^ 2 := by
+        have h2 : f p + l ^ 2 * morseNorm n z ^ 2 / 2 =
+            f p + t ^ 2 * morseNorm n z ^ 2 / 2 := by
+          rw [← hflz_chart, ← hftz_chart]
+          exact hf_eq
+        linarith
+      have hl2 : l ^ 2 = t ^ 2 := mul_right_cancel₀ hmz2 hsq
+      have hlt : l = t := (sq_eq_sq₀ hl0.le ht0.le).1 hl2
+      rw [hl, hlt]
+  have hxt_flow : c.D.flow s x = xt := hflow_scale y rfl rfl
   have hw : c.w xt = c.w x := by
     unfold w
     rw [← hxt_flow, c.π_flow_eq (c.openChartTube_subset_regularFlowDomain hx)
@@ -1233,33 +1182,31 @@ theorem transverseField_chart_p_smul {y : Fin n → ℝ} (hy : morseNorm n y < c
     unfold levelDeformation
     rw [hw, flow_flow]
     congr 1
-    rw [hs]; ring
-  have hev : ∀ᶠ r in 𝓝 (0 : ℝ), c.e.χ.symm (c.levelDeformation r xt) = t • c.e.χ.symm (c.levelDeformation r x) := by
-    filter_upwards [c.eventually_f_levelDeformation hx, c.eventually_levelDeformation_mem_pBall hx ⟨y, hy, rfl⟩] with r hr hr'
+    rw [hs]
+    ring
+  have hev : ∀ᶠ r in 𝓝 (0 : ℝ),
+      c.e.χ.symm (c.levelDeformation r xt) = t • c.e.χ.symm (c.levelDeformation r x) := by
+    filter_upwards [c.eventually_f_levelDeformation hx,
+      c.eventually_levelDeformation_mem_pBall hx ⟨y, hy, rfl⟩] with r hr hr'
     obtain ⟨z, hz, hzG⟩ := hr'
-    have hz' : c.e.χ.symm (c.levelDeformation r x) = z := by rw [← hzG, c.chart_p_symm_eq hz]
-    have hfz : f (c.e.χ z) = f x := by rw [hzG, hr]
-    have hnz : morseNorm n z = morseNorm n y := by
-      rw [c.f_chart_p (hz.le.trans hR), hfx] at hfz
-      have h1 := ModelField.morseNorm_nonneg z
-      nlinarith
-    obtain ⟨l, hl0, hl1, hl⟩ := flow_ray_of_index_zero (D := c.D) c.hkp hz hs0
-    have hf1 : f (c.D.flow s (c.levelDeformation r x)) = f (c.levelDeformation r x) - s :=
-      c.f_flow_eq_sub_tube (by rw [hr]; exact Ioo_subset_Icc_self hx.1) (T := s)
-        (by rw [hr, hs, sub_sub_cancel]; exact Ioo_subset_Icc_self hxt.1) s right_mem_uIcc
-    have hf2 : f (c.e.χ (l • z)) = f p + l ^ 2 * morseNorm n y ^ 2 / 2 := by
-      rw [c.f_chart_p (by rw [ModelField.morseNorm_smul, abs_of_pos hl0, hnz]; nlinarith),
-        ModelField.morseNorm_smul, abs_of_pos hl0, hnz]; ring
-    rw [← hzG, hl, hf2, hfz, hs, hfxt, hfx] at hf1
-    have hny2 : 0 < morseNorm n y ^ 2 := by positivity
-    have hl2' : (l ^ 2 - t ^ 2) * morseNorm n y ^ 2 = 0 := by linarith
-    have hl2 : l ^ 2 = t ^ 2 := by
-      have := (mul_eq_zero.1 hl2').resolve_right hny2.ne'
-      linarith
-    have hlt : l = t := (sq_eq_sq₀ hl0.le ht0.le).1 hl2
+    have hz' : c.e.χ.symm (c.levelDeformation r x) = z := by
+      rw [← hzG, c.chart_p_symm_eq hz]
+    have hz_norm : morseNorm n z = morseNorm n y := by
+      have hfz : f (c.e.χ z) = f x := by rw [hzG, hr]
+      have hsq : morseNorm n z ^ 2 = morseNorm n y ^ 2 := by
+        rw [c.f_chart_p (hz.le.trans hR), hfx] at hfz
+        linarith
+      exact (sq_eq_sq₀ (Morse.Strip.Foundations.morseNorm_nonneg z) hny).1 hsq
+    have hflow := hflow_scale z hz_norm (by rw [hzG, hr])
+    have hld : c.levelDeformation r xt = c.e.χ (t • z) := by
+      rw [hG r, ← hzG]
+      exact hflow
     have htz : morseNorm n (t • z) < c.D.rm p c.hp := by
-      rw [ModelField.morseNorm_smul, abs_of_pos ht0, hnz]; nlinarith
-    rw [hG r, ← hzG, hl, hlt, c.chart_p_symm_eq htz, c.chart_p_symm_eq hz]
+      have := htyR
+      rw [hty] at this
+      rw [Morse.Cancellation.Setup.morseNorm_smul, abs_of_pos ht0, hz_norm]
+      exact this
+    rw [hld, hz', c.chart_p_symm_eq htz]
   have h1 := c.hasDerivAt_symm_levelDeformation_p htyR hxt
   have h2 := (c.hasDerivAt_symm_levelDeformation_p hy hx).const_smul t
   have h3 := h2.congr_of_eventuallyEq hev

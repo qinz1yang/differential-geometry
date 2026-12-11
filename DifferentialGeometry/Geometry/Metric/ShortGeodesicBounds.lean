@@ -1,18 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.ShortGeodesic
-import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+module
 
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
+public import DifferentialGeometry.Geometry.Metric.ShortGeodesic
 
-
-
-
-
-
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -22,14 +19,12 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M] [T2Space (TangentBundle 𝓘(ℝ, E) M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (TangentSpace 𝓘(ℝ, E) : M → Type _)]
   [PseudoEMetricSpace M] [IsRiemannianManifold 𝓘(ℝ, E) M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : M → Type _)]
-
-
 
 def ambientShortGeodesic (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hg : IsMetricNorm (I := 𝓘(ℝ, E)) (M := M) g) (r : V → M)
@@ -41,9 +36,6 @@ theorem ambientShortGeodesic_embed (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hleft : ∀ x, r (e x) = x) (t : ℝ) (x y : M) :
     ambientShortGeodesic g hg r (t, (e x, e y)) = shortGeodesic g hg x y t := by
   simp only [ambientShortGeodesic, hleft]
-
-
-
 
 theorem exists_ambientShortGeodesic_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hg : IsMetricNorm (I := 𝓘(ℝ, E)) (M := M) g)

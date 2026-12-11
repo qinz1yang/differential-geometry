@@ -1,12 +1,13 @@
-import DifferentialGeometry.Topology.Algebra.Module.InfiniteCyclicCriterion
-import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
-import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
+module
+
+public import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
+
+@[expose] public section
 
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set Metric Module
 open scoped Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.Topology
 
@@ -43,7 +44,7 @@ theorem isSphereHomologyGenerator_cubeSphereFundamentalClass_iff_isUnit_apply_tr
     IsSphereHomologyGenerator.{u} 2 cubeSphereFundamentalClass.{u} ↔
       IsUnit (g (f (hurewiczCubeClass cubeSphereUnliftedLoop.{u}))) := by
   rw [isSphereHomologyGenerator_cubeSphereFundamentalClass_iff_unliftedCoordinate_isUnit]
-  exact (isUnit_apply_iff_isUnit_apply_of_linearEquiv_trans f g
+  exact (Algebra.Module.isUnit_apply_iff_isUnit_apply_of_linearEquiv_trans f g
     (integralSphereTopHomologyEquiv 2 (liftedSphereSpace.{u} 2) (liftedSphereSpace_finrank 2))
     (hurewiczCubeClass cubeSphereUnliftedLoop.{u})).symm
 
@@ -76,14 +77,14 @@ theorem isSphereHomologyGenerator_cubeSphereFundamentalClass_iff_squareSphereFun
         τ.symm squareSphereFundamentalClass.{u} := by
       rw [← h, LinearEquiv.symm_apply_apply]
     rw [himg]
-    exact isUnit_apply_iff_isUnit_apply_of_linearEquiv_trans τ.symm g
+    exact Algebra.Module.isUnit_apply_iff_isUnit_apply_of_linearEquiv_trans τ.symm g
       (integralLiftedSphereTopEquiv.{u} 1) squareSphereFundamentalClass.{u}
   · have himg : f (hurewiczCubeClass cubeSphereUnliftedLoop.{u}) =
         -(τ.symm squareSphereFundamentalClass.{u}) := by
       rw [← map_neg τ.symm squareSphereFundamentalClass.{u}, ← h,
         LinearEquiv.symm_apply_apply]
     rw [himg, map_neg, IsUnit.neg_iff]
-    exact isUnit_apply_iff_isUnit_apply_of_linearEquiv_trans τ.symm g
+    exact Algebra.Module.isUnit_apply_iff_isUnit_apply_of_linearEquiv_trans τ.symm g
       (integralLiftedSphereTopEquiv.{u} 1) squareSphereFundamentalClass.{u}
 
 theorem isSphereHomologyGenerator_cubeSphereFundamentalClass_of_squareSphereFundamentalClass

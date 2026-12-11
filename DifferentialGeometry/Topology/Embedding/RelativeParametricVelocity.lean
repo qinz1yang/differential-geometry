@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Embedding.ParametricVelocity
-import DifferentialGeometry.Topology.Embedding.RelativeExtension
+module
+
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+public import DifferentialGeometry.Topology.Embedding.RelativeExtension
+public import DifferentialGeometry.Topology.Embedding.SmoothParametricGraph
+
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology
@@ -14,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {e : ℝ × M → V}
 
-theorem exists_contDiff_compact_velocity_extension_eq_nhds
+private theorem exists_contDiff_compact_velocity_extension_eq_nhds
     (he : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, V) ∞ e)
     (hf : ∀ t, IsSmoothEmbedding I 𝓘(ℝ, V) ∞ (fun x => e (t, x)))
     {K : Set (ℝ × M)} (hK : IsCompact K)
@@ -62,7 +67,7 @@ variable {d : ℕ} {M : Type*} [TopologicalSpace M]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {e : ℝ × M → V}
 
-theorem exists_contDiff_compact_velocity_extension_halfspace_eq_nhds
+private theorem exists_contDiff_compact_velocity_extension_halfspace_eq_nhds
     (he : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ (d + 1))) 𝓘(ℝ, V) ∞ e)
     (hf : ∀ t, IsSmoothEmbedding (𝓡∂ (d + 1)) 𝓘(ℝ, V) ∞ (fun x => e (t, x)))
     {K : Set (ℝ × M)} (hK : IsCompact K)

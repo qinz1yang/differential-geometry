@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Group.AddCircle
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.ContinuousMap.Basic
+module
+
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.ContinuousMap.Basic
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+
+public section
 
 noncomputable section
 
@@ -99,7 +103,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 open DifferentialGeometry.Topology
 
@@ -129,6 +133,6 @@ theorem exists_pos_dist_comp_lt_of_three_fixed_points
   change dist (γ (ψ s : loopCircle)) (γ (ψ t : loopCircle)) < ε at h
   simpa only [hl] using h
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 end

@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Normed.Group.InfiniteSum
-import Mathlib.Topology.Algebra.Monoid
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Topology.Algebra.Monoid
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set Function Filter
 open scoped Topology ContDiff
 

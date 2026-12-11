@@ -1,9 +1,16 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.Analysis.Normed.Module.HahnBanach
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set Filter MeasureTheory
 open scoped Topology NNReal
 namespace DifferentialGeometry.Analysis
@@ -120,7 +127,6 @@ theorem norm_sub_quadratic_le_of_ae_norm_fderiv_sub_le
     (by simpa only [add_sub_cancel] using hb)
   rw [add_sub_cancel, hattain] at h
   simpa only [norm_algebraMap', norm_norm] using h
-
 
 theorem lipschitzOnWith_of_ae_norm_fderiv_le
     {s : Set E} (hs : IsOpen s) (hconv : Convex ℝ s) (hf : LipschitzOnWith L f s)

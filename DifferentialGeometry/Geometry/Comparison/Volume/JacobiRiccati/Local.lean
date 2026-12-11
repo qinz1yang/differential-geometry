@@ -1,20 +1,23 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati.Basic
+
+public section
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Matrix Set
+open Matrix
 open scoped Matrix Manifold ContDiff Topology Matrix.Norms.Operator
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Volume
+namespace DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati
 
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+
+
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -31,7 +34,7 @@ theorem mean_riccati_on
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (V : ι → ∀ t, TangentSpace I (γ t)) (t q a : ℝ)
     (u : TangentSpace I (γ t))
-    (huvel : curveVelocity (I := I) γ t = u)
+    (huvel : Connection.ParallelTransport.curveVelocity (I := I) γ t = u)
     (hcard : Fintype.card ι = Module.finrank ℝ E - 1)
     (hd : 0 < Module.finrank ℝ E - 1)
     (ha : 0 < a)
@@ -57,10 +60,10 @@ theorem mean_riccati_on
           g.inner (γ t) u u ≤
         ricciTensor (I := I) g (γ t) u u) :
     HasDerivAt (curveMean (I := I) g γ V)
-        (-trace ((curveGram (I := I) g γ V t)⁻¹ *
+        (-trace ((Gram.curveGram (I := I) g γ V t)⁻¹ *
             curveCurvGram (I := I) g γ V t) -
           trace ((curveShape (I := I) g γ V t) ^ 2)) t ∧
-      -trace ((curveGram (I := I) g γ V t)⁻¹ *
+      -trace ((Gram.curveGram (I := I) g γ V t)⁻¹ *
           curveCurvGram (I := I) g γ V t) -
         trace ((curveShape (I := I) g γ V t) ^ 2) ≤
       ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (q * a) ^ 2 -
@@ -89,7 +92,7 @@ theorem mean_riccati_on
   rw [hcurv]
   nlinarith
 
-end Volume
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati

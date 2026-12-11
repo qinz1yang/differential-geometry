@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.Real
-import Mathlib.LinearAlgebra.Projectivization.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import Mathlib.LinearAlgebra.Projectivization.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import DifferentialGeometry.Topology.ProjectiveSpace.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

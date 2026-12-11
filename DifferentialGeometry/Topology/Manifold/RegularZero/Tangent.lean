@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.RegularZero.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Topology.Manifold.RegularZero.Atlas
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,6 @@ namespace DifferentialGeometry.Manifold.RegularZero
 variable {A B C : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   [NormedAddCommGroup B] [NormedSpace ℝ B] [NormedAddCommGroup C] [NormedSpace ℝ C]
   {S : Set A} {n : ℕ∞ω}
-
 
 theorem injective_fderiv_fiberChart_symm (hn : n ≠ 0) (g : A → B)
     (Φ : PartialDiffeomorph 𝓘(ℝ, A) 𝓘(ℝ, B × C) A (B × C) n)
@@ -42,7 +45,6 @@ theorem injective_fderiv_fiberChart_symm (hn : n ≠ 0) (g : A → B)
 section FiniteDimension
 variable [FiniteDimensional ℝ A] [FiniteDimensional ℝ B] {g : A → B}
 
-
 theorem mfderiv_inclusion (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :
     let _ := chartedSpace hn hs hg hr
@@ -54,7 +56,7 @@ theorem mfderiv_inclusion (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n 
   let _ := chartedSpace hn hs hg hr
   let c := chart hn hs hg hr x
   have hh := (contDiffOn_chart_symm hn hs hg hr x).contDiffAt
-    (c.open_target.mem_nhds (c.map_source (mem_chart_source hn hs hg hr x)))
+    (c.open_target.mem_nhds (c.map_source (RegularZero.mem_chart_source hn hs hg hr x)))
   have hd : HasMFDerivAt 𝓘(ℝ, Fin (Module.finrank ℝ A - Module.finrank ℝ B) → ℝ) 𝓘(ℝ, A)
       (Subtype.val : {y : A // y ∈ S ∧ g y = 0} → A) x
       (fderiv ℝ (fun u => (c.symm u).val) (c x)) := by
@@ -62,7 +64,6 @@ theorem mfderiv_inclusion (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n 
     simp only [mfld_simps]
     exact hh.differentiableAt hn |>.hasFDerivAt.hasFDerivWithinAt
   exact hd.mfderiv
-
 
 theorem injective_mfderiv_inclusion (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :
@@ -79,8 +80,7 @@ theorem injective_mfderiv_inclusion (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDif
   rw [he]
   unfold chart
   apply injective_fderiv_fiberChart_symm hn
-  exact (chart hn hs hg hr x).map_source (mem_chart_source hn hs hg hr x)
-
+  exact (chart hn hs hg hr x).map_source (RegularZero.mem_chart_source hn hs hg hr x)
 
 theorem range_mfderiv_inclusion (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :
@@ -95,7 +95,7 @@ theorem range_mfderiv_inclusion (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn 
     (Subtype.val : {y : A // y ∈ S ∧ g y = 0} → A) x
   let c := chart hn hs hg hr x
   let h : P → A := fun u => (c.symm u).val
-  have hx : x ∈ c.source := mem_chart_source hn hs hg hr x
+  have hx : x ∈ c.source := RegularZero.mem_chart_source hn hs hg hr x
   have hhx : h (c x) = x.val := congrArg Subtype.val (c.left_inv hx)
   have hh : DifferentiableAt ℝ h (c x) :=
     ((contDiffOn_chart_symm hn hs hg hr x).contDiffAt

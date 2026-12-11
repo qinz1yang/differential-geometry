@@ -3,6 +3,8 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
 module
 
 public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
@@ -117,7 +119,7 @@ theorem map_of_mfderiv_eq {f : M → M'} {V : (x : M) → TangentSpace I x}
   obtain ⟨sf, hsf, hf⟩ := hf
   obtain ⟨sVW, hsVW, hVW⟩ := hVW
   refine ⟨s ∩ sf ∩ sVW, Filter.inter_mem (Filter.inter_mem hs hsf) hsVW, ?_⟩
-  exact (hγs.mono fun _ ht ↦ ht.1.1).map_of_mfderiv_eq
+  exact (hγs.mono fun _ ht ↦ by exact ht.1.1).map_of_mfderiv_eq
     (fun t ht ↦ hf t ht.1.2) (fun t ht ↦ hVW t ht.2)
 
 end IsMIntegralCurveAt

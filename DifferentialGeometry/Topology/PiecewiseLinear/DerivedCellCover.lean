@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCells
-import DifferentialGeometry.Topology.PiecewiseLinear.StarSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.StarSubdivision
+
+public section
 
 open Set
 
@@ -70,7 +73,7 @@ theorem exists_isSubdivision_derivedCells_subset_cover
       hsR.2 (s.centroid_mem_convexHull (R.nonempty_of_mem_faces hsR.1))
     have hcentroidCell : s.centroid ℝ id ∈ (derivedNeighborhoodCell R s).space := by
       rw [derivedNeighborhoodCell_space_eq_closedStar R hsR.1]
-      exact mem_closedStar_self _ hc
+      exact mem_closedStar_of_singleton_mem _ hc
     exact (hj (hcell hcentroidCell) hcentroid).elim
   | some i => exact ⟨i, hj, hcell.trans hj⟩
 

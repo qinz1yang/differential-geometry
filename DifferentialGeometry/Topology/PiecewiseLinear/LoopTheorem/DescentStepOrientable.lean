@@ -3,38 +3,32 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAdaptation
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopClassReparametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromReading
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromTube
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchNestedDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ComplexityInduction
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwoOrientable
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossQuarterTurn
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryNeighborhoodRealization
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchDisjointDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCellReading
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryTubeProducerDouble
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCleanCap
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOne
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryNeighborhoodRealization
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCap
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.LocalAtTarget
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolvedCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalModels
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromTube
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseOfCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryTubeOfDouble
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOne
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchDisjointDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCellReading
+
+@[expose] public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u v w
-
-theorem not_branchPreimage_eq_of_isOrientable
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    (L : Geometry.SimplicialComplex ℝ F) [Finite L.faces]
-    (hL : IsCombinatorialManifold 3 L) (hor : IsOrientable 3 L) :
-    letI := combinatorialChartedSpace L hL
-    ∀ {D : SingularTwoCell L.space} {BdM B : Set L.space}
-      (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch},
-      ¬hD.singularSet.IsBoundaryBranch c →
-      ∀ {J : Set (EuclideanSpace ℝ (Fin 2))}, IsPLSphere 1 J →
-        hD.branchPreimage c = J → False := by
-  exact NormalSingularCellData.not_branchPreimage_eq_of_isOrientable L hL hor
 
 namespace NormalSingularCellData
 
@@ -68,11 +62,10 @@ theorem exists_descendingSurgery_of_disjoint_innermost_cleanDisk [T2Space M]
     (Set.image_mono hQopen).trans
       (hside.image_sdiff_frontier_subset_interior_sdiff hD.preimage_boundary_eq_frontier)
   obtain ⟨E', Δ, hE', hEE', hE'int, hQE', hE'clean, hΔdom, hΔinj, hΔside, hΔbd, hΔmeet⟩ :=
-    hD.exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk hc hJ hT hJT hpre hQ hQsub
+    hD.exists_adaptedCap_of_disjoint_innermost_cleanDisk hc hJ hT hJT hpre hQ hQsub
       hfrontQ hclean hinj hE hfrontE hk hkT hkcompat hdisjoint isOpen_interior hQV
-      (Set.disjoint_left.mpr fun _ hz hzBd => (interior_subset hz).2 hzBd)
-  exact hD.exists_descendingSurgery_of_adaptedCleanCap hc hJ hT hJT hpre hQ hQsub hfrontQ
-    hclean hinj hE hfrontE hk hkT hkcompat hdisjoint hside hbuffer Δ hE' hEE' hE'int hQE'
+  exact hD.exists_descendingSurgery_of_adaptedCap hpre hQ hfrontQ
+    hinj hE hfrontE hside hbuffer Δ hE' hEE' hE'int
     hE'clean hΔdom hΔinj hΔside hΔbd hΔmeet e hloop
 
 end NormalSingularCellData
@@ -227,7 +220,7 @@ theorem descentStepOrientableStatement : DescentStepOrientableStatement := by
     rcases hsplit with hsingle | ⟨T, Ed, k, hT, hJT, hpre, hinj, hE, hfrontE, hk, hkT,
       hkcompat, hdich⟩
     · exact absurd hsingle (fun h =>
-        not_branchPreimage_eq_of_isOrientable (double 3 K)
+        NormalSingularCellData.not_branchPreimage_eq_of_isOrientable (double 3 K)
           (isCombinatorialManifold_double_succ_succ K S.isManifold)
           (S.isOrientable_double_manifoldComplex hor) hD₀ hc hJ h)
     · rcases hdich with hnested | hdisjoint
@@ -244,7 +237,7 @@ theorem descentStepOrientableStatement : DescentStepOrientableStatement := by
     obtain ⟨c⟩ := hD₀.singularSet.nonempty_branch_of_complexity_ne_zero hcomplexity
     have hc : hD₀.singularSet.IsBoundaryBranch c := hallBoundary c
     obtain ⟨_, Tt, ⟨Ct⟩, htubeC, htubeBd, hendBuffer⟩ :=
-      isPLBoundaryTubeProducer_double K S.isManifold D₀ Bd B C hD₀ c hc hsideC hbuffer
+      isPLBoundaryTube_double K S.isManifold D₀ Bd B C hD₀ c hc hsideC hbuffer
     have hendSub : Tt.chart '' spliceEndDisks ⊆ Bd := by
       rw [← htubeBd]
       exact fun z hz => hz.2

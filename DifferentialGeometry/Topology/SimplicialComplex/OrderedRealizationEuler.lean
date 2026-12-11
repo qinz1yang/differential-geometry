@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
-import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
-import DifferentialGeometry.Topology.SimplicialSet.RealizationEulerCharacteristic
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+public import DifferentialGeometry.Topology.SimplicialSet.RealizationEulerCharacteristic
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,6 @@ open CategoryTheory
 namespace DifferentialGeometry.Topology.SimplicialComplex
 universe u
 variable {ι : Type u} [LinearOrder ι] (K : PreAbstractSimplicialComplex ι) [Finite K.faces]
-
 
 theorem card_orderedSimplicialSet_nonDegenerate (n : ℕ) :
     Nat.card ((orderedSimplicialSet K).nonDegenerate n) = (facesOfCard K (n + 1)).card := by
@@ -25,7 +28,7 @@ theorem eulerChar_orderedRealization_eq_faceEulerChar (k : Type u) [Field k] :
     intro s hs
     exact Finset.le_sup (f := Finset.card) ((Set.toFinite K.faces).mem_toFinset.mpr hs)
   have : (orderedSimplicialSet K).HasDimensionLT d := orderedSimplicialSet_hasDimensionLT K d hd
-  rw [DifferentialGeometry.SSet.eulerChar_realization_eq_sum_card_nonDegenerate k _ d,
+  rw [DifferentialGeometry.Topology.SimplicialSet.SSet.eulerChar_realization_eq_sum_card_nonDegenerate k _ d,
     faceEulerChar_eq_sum K d hd, Finset.sum_range_succ']
   simp only [pow_zero, facesOfCard_zero, Finset.card_empty, Nat.cast_zero, mul_zero, add_zero]
   apply Finset.sum_congr rfl
@@ -35,6 +38,6 @@ theorem eulerChar_orderedRealization_eq_faceEulerChar (k : Type u) [Field k] :
 
 theorem finiteHomologyType_orderedRealization (k : Type u) [Field k] :
     DifferentialGeometry.Homology.finiteHomologyType k (SSet.toTop.obj (orderedSimplicialSet K)) :=
-  DifferentialGeometry.SSet.finiteHomologyType_realization k (orderedSimplicialSet K)
+  DifferentialGeometry.Topology.SimplicialSet.SSet.finiteHomologyType_realization k (orderedSimplicialSet K)
 
 end DifferentialGeometry.Topology.SimplicialComplex

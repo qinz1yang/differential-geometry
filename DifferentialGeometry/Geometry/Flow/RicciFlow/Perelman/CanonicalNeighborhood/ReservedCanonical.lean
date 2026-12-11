@@ -1,30 +1,35 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComponentVolumeBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessProjection
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComponentVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+
+@[expose] public section
+
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
-namespace GC.GeneralFlow
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-structure ReservedCanonicalWitness (g : SmoothRiemannianMetric I3 M)
+structure ReservedCanonicalWitness (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     (ε C1 C2 ν : ℝ) (x : M) where
-  witness : SpatialCanonicalWitness g ε C1 C2 x
+  witness : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 x
   cap_neck : witness.capTubeHasNeckChart ε
   reserve : ¬ witness.alternative.requiresVolume →
     ENNReal.ofReal (ν / (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
-      riemannianVolumeMeasure I3 M g (connectedComponent x)
+      riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M g (connectedComponent x)
 
 namespace ReservedCanonicalWitness
-variable {g : SmoothRiemannianMetric I3 M} {ε C1 C2 ν : ℝ} {x : M}
+variable {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {ε C1 C2 ν : ℝ} {x : M}
 
-def ofVolumeRequired (W : SpatialCanonicalWitness g ε C1 C2 x)
+def ofVolumeRequired (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 x)
     (hc : W.capTubeHasNeckChart ε) (hv : W.alternative.requiresVolume) :
     ReservedCanonicalWitness g ε C1 C2 ν x :=
   ⟨W,hc,fun h => (h hv).elim⟩
@@ -41,7 +46,7 @@ def enlarge (W : ReservedCanonicalWitness g ε C1 C2 ν x)
     apply hn
     change (W.witness.alternative.monoConstant
       (zero_lt_one.trans_le W.witness.one_le_comparison_constant) h2 W.witness.Q_pos.le).requiresVolume
-    simpa only [SpatialCanonicalAlternative.monoConstant_requiresVolume] using hv
+    simpa only [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.monoConstant_requiresVolume] using hv
 
 def weakenReserve (W : ReservedCanonicalWitness g ε C1 C2 ν x)
     {ν' : ℝ} (h : ν' ≤ ν) : ReservedCanonicalWitness g ε C1 C2 ν' x where
@@ -52,11 +57,11 @@ def weakenReserve (W : ReservedCanonicalWitness g ε C1 C2 ν x)
 
 end ReservedCanonicalWitness
 
-theorem reservedCanonicalBallConsumer (ε C1 C2 ν : ℝ) (hν : 0 < ν) :
-    ∃ k : ℝ, 0 < k ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
+theorem exists_ball_volume_of_reservedCanonicalWitness (ε C1 C2 ν : ℝ) (hν : 0 < ν) :
+    ∃ k : ℝ, 0 < k ∧ ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
       (_V : ReservedCanonicalWitness g ε C1 C2 ν x) (r : ℝ), 0 < r →
       r^4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
-      ENNReal.ofReal (k*r^3) ≤ riemannianVolumeMeasure I3 P.Carrier g
+      ENNReal.ofReal (k*r^3) ≤ riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier g
         (riemannianBallOf g x r) := by
   obtain ⟨k₀,hk₀,h₀⟩ := exists_ball_volume_of_spatialCanonicalWitness.{u} ε C1 C2
   obtain ⟨kr,hkr,hrnd⟩ := exists_ball_volume_of_normalizedComponentVolume.{u} C1 C2 ν hν
@@ -76,4 +81,4 @@ theorem reservedCanonicalBallConsumer (ε C1 C2 ν : ℝ) (hν : 0 < ν) :
     exact (hm (min_le_right _ _)).trans (hrnd V.witness hwhole
       (by rw [hwhole]; exact V.reserve hv) r hr hcurv)
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

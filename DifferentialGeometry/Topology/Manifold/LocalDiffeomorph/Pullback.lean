@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+
+public section
 
 set_option autoImplicit false
 noncomputable section

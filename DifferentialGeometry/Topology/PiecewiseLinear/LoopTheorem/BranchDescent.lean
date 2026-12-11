@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCell
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCell
+
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -25,11 +29,10 @@ theorem natCard_subtype_notMem_add_card {α : Type*} [Finite α] (s : Finset α)
 theorem natCard_lt_of_injective_of_notMem {α β : Type*} [Finite β] (f : α → β)
     (hf : Function.Injective f) {b : β} (hb : b ∉ Set.range f) :
     Nat.card α < Nat.card β := by
-  have _hα : Finite α := Finite.of_injective f hf
-  have _iα := Fintype.ofFinite α
-  have _iβ := Fintype.ofFinite β
-  simpa only [Nat.card_eq_fintype_card] using
-    Fintype.card_lt_of_injective_of_notMem f hf hb
+  simpa only [Set.ncard_range_of_injective hf] using
+    Set.ncard_lt_card (s := Set.range f) (by
+      rintro h
+      exact hb (h ▸ Set.mem_univ b))
 
 namespace NormalSingularSetTriangulation
 

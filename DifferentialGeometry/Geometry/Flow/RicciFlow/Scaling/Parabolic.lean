@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
-import DifferentialGeometry.Geometry.Operator.Scaling
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
-open DifferentialGeometry.PDE.RicciFlow
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -13,10 +16,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -52,13 +55,9 @@ theorem parabolicBackward_time {τ R s : Real} (hR : R ≠ 0) :
   field_simp [hR]
   ring
 
-private theorem mul_parabolicTime_eq {τ R s : Real} (hR : R ≠ 0) :
-    R * parabolicTime τ R s = R * τ + s := by
-  unfold parabolicTime
-  field_simp [hR]
 
 def parabolicInterval
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (τ R : Real) (hτ : τ ∈ D.carrier) : DifferentialGeometry.Geometry.Curvature.RealTimeInterval where
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (τ R : Real) (hτ : τ ∈ D.carrier) : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval where
   carrier := {s : Real | parabolicTime τ R s ∈ D.carrier}
   regular := {s : Real | parabolicTime τ R s ∈ D.regular}
   initial := 0
@@ -80,243 +79,226 @@ def parabolicInterval
     simpa [Set.preimage] using hcont.preimage_mem_nhds (D.regular_mem_nhds hs)
 
 @[simp] theorem parabolicInterval_carrier
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (τ R : Real)
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (τ R : Real)
     (hτ : τ ∈ D.carrier) :
     (parabolicInterval D τ R hτ).carrier =
       {s : Real | parabolicTime τ R s ∈ D.carrier} := by
   rfl
 
 @[simp] theorem parabolicInterval_regular
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (τ R : Real)
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (τ R : Real)
     (hτ : τ ∈ D.carrier) :
     (parabolicInterval D τ R hτ).regular =
       {s : Real | parabolicTime τ R s ∈ D.regular} := by
   rfl
 
-theorem parabolicInterval_closedOpen_carrier
-    {T τ R : Real} (hT : 0 < T) (hR : 0 < R)
-    (hτ : τ ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T
-      hT).carrier) :
-    (parabolicInterval (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT)
-        τ R hτ).carrier =
-      Set.Ico (-(R * τ)) (R * (T - τ)) := by
+theorem parabolicInterval_carrier_eq_mapAffine
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (τ R : Real)
+    (hR : 0 < R) (hτ : τ ∈ D.carrier) :
+    (parabolicInterval D τ R hτ).carrier =
+      (D.mapAffine (-(R * τ)) R⁻¹ (inv_pos.mpr hR)).carrier := by
+  rw [parabolicInterval_carrier]
   ext s
+  rw [DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.mapAffine_carrier]
   constructor
   · intro hs
-    rcases hs with ⟨hlo, hhi⟩
-    dsimp [parabolicTime] at hlo hhi
-    have heq : R * parabolicTime τ R s = R * τ + s :=
-      mul_parabolicTime_eq (τ := τ) (R := R) (s := s) (ne_of_gt hR)
-    have hlo' : 0 <= R * parabolicTime τ R s := by
-      exact mul_nonneg (le_of_lt hR) hlo
-    have hhi' : R * parabolicTime τ R s < R * T := by
-      exact mul_lt_mul_of_pos_left hhi hR
-    constructor <;> nlinarith
+    refine ⟨τ + s / R, hs, ?_⟩
+    field_simp [ne_of_gt hR]
+    ring
+  · rintro ⟨u, hu, rfl⟩
+    change τ + (-(R * τ) + u / R⁻¹) / R ∈ D.carrier
+    have harg : -(R * τ) + u / R⁻¹ = R * (u - τ) := by
+      field_simp [ne_of_gt hR]
+      ring
+    rw [harg]
+    convert hu using 1
+    field_simp [ne_of_gt hR]
+    ring
+
+theorem parabolicInterval_regular_eq_mapAffine
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (τ R : Real)
+    (hR : 0 < R) (hτ : τ ∈ D.carrier) :
+    (parabolicInterval D τ R hτ).regular =
+      (D.mapAffine (-(R * τ)) R⁻¹ (inv_pos.mpr hR)).regular := by
+  rw [parabolicInterval_regular]
+  ext s
+  rw [DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.mapAffine_regular]
+  constructor
   · intro hs
-    rcases hs with ⟨hlo, hhi⟩
-    have heq : R * parabolicTime τ R s = R * τ + s :=
-      mul_parabolicTime_eq (τ := τ) (R := R) (s := s) (ne_of_gt hR)
-    have hlo' : 0 <= R * parabolicTime τ R s := by
-      rw [heq]
-      nlinarith
-    have hhi' : R * parabolicTime τ R s < R * T := by
-      rw [heq]
-      nlinarith
-    constructor
-    · have hdiv : 0 <= (R * parabolicTime τ R s) / R := div_nonneg hlo' (le_of_lt hR)
-      rwa [mul_div_cancel_left₀ (parabolicTime τ R s) (ne_of_gt hR)] at hdiv
-    · have hdiv : (R * parabolicTime τ R s) / R < (R * T) / R :=
-        div_lt_div_of_pos_right hhi' hR
-      rwa [mul_div_cancel_left₀ (parabolicTime τ R s) (ne_of_gt hR),
-        mul_div_cancel_left₀ T (ne_of_gt hR)] at hdiv
+    refine ⟨τ + s / R, hs, ?_⟩
+    field_simp [ne_of_gt hR]
+    ring
+  · rintro ⟨u, hu, rfl⟩
+    change τ + (-(R * τ) + u / R⁻¹) / R ∈ D.regular
+    have harg : -(R * τ) + u / R⁻¹ = R * (u - τ) := by
+      field_simp [ne_of_gt hR]
+      ring
+    rw [harg]
+    convert hu using 1
+    field_simp [ne_of_gt hR]
+    ring
+
+theorem parabolicInterval_closedOpen_carrier
+    {T τ R : Real} (hT : 0 < T) (hR : 0 < R)
+    (hτ : τ ∈ (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T
+      hT).carrier) :
+    (parabolicInterval (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)
+        τ R hτ).carrier =
+      Set.Ico (-(R * τ)) (R * (T - τ)) := by
+  rw [parabolicInterval_carrier_eq_mapAffine (hR := hR)]
+  have h := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.mapAffine_closedOpen
+    (a := -(R * τ)) (b := R⁻¹) (c := 0) (d := T) hT (inv_pos.mpr hR)
+  change ((DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).mapAffine
+    (-(R * τ)) R⁻¹ (inv_pos.mpr hR)).carrier = _
+  rw [h]
+  simp only [DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen]
+  congr 1
+  · field_simp [ne_of_gt hR]
+    ring
+  · field_simp [ne_of_gt hR]
+    ring
 
 theorem parabolicInterval_closedOpen_regular
     {T τ R : Real} (hT : 0 < T) (hR : 0 < R)
-    (hτ : τ ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T
+    (hτ : τ ∈ (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T
       hT).carrier) :
-    (parabolicInterval (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT)
+    (parabolicInterval (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)
         τ R hτ).regular =
       Set.Ioo (-(R * τ)) (R * (T - τ)) := by
-  ext s
-  constructor
-  · intro hs
-    rcases hs with ⟨hlo, hhi⟩
-    dsimp [parabolicTime] at hlo hhi
-    have heq : R * parabolicTime τ R s = R * τ + s :=
-      mul_parabolicTime_eq (τ := τ) (R := R) (s := s) (ne_of_gt hR)
-    have hlo' : 0 < R * parabolicTime τ R s := by
-      exact mul_pos hR hlo
-    have hhi' : R * parabolicTime τ R s < R * T := by
-      exact mul_lt_mul_of_pos_left hhi hR
-    constructor <;> nlinarith
-  · intro hs
-    rcases hs with ⟨hlo, hhi⟩
-    have heq : R * parabolicTime τ R s = R * τ + s :=
-      mul_parabolicTime_eq (τ := τ) (R := R) (s := s) (ne_of_gt hR)
-    have hlo' : 0 < R * parabolicTime τ R s := by
-      rw [heq]
-      nlinarith
-    have hhi' : R * parabolicTime τ R s < R * T := by
-      rw [heq]
-      nlinarith
-    constructor
-    · have hdiv : 0 < (R * parabolicTime τ R s) / R := div_pos hlo' hR
-      rwa [mul_div_cancel_left₀ (parabolicTime τ R s) (ne_of_gt hR)] at hdiv
-    · have hdiv : (R * parabolicTime τ R s) / R < (R * T) / R :=
-        div_lt_div_of_pos_right hhi' hR
-      rwa [mul_div_cancel_left₀ (parabolicTime τ R s) (ne_of_gt hR),
-        mul_div_cancel_left₀ T (ne_of_gt hR)] at hdiv
-
-def parabolicFamily
-    (G : SolutionFamily (I := I) (M := M)) (τ R : Real) (hR : 0 < R) :
-    SolutionFamily (I := I) (M := M) where
-  metric s := scaleMetric (I := I) R hR (G.metric (parabolicTime τ R s))
-
-def parabolicBackwardFamily
-    (G : SolutionFamily (I := I) (M := M)) (τ R : Real) (hR : 0 < R) :
-    SolutionFamily (I := I) (M := M) where
-  metric t := scaleMetric (I := I) R⁻¹ (inv_pos.mpr hR)
-    (G.metric (parabolicBackward τ R t))
+  rw [parabolicInterval_regular_eq_mapAffine (hR := hR)]
+  have h := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.mapAffine_closedOpen
+    (a := -(R * τ)) (b := R⁻¹) (c := 0) (d := T) hT (inv_pos.mpr hR)
+  change ((DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).mapAffine
+    (-(R * τ)) R⁻¹ (inv_pos.mpr hR)).regular = _
+  rw [h]
+  simp only [DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen]
+  congr 1
+  · field_simp [ne_of_gt hR]
+    ring
+  · field_simp [ne_of_gt hR]
+    ring
 
 def parabolicSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier) :
-    SolutionOn (I := I) (M := M) (parabolicInterval D τ R hτ) where
-  base := parabolicFamily (I := I) S.base τ R hR
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (τ R : Real) (hR : 0 < R) :
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) where
+  metric s := scaleMetric (I := I) R hR (S.metric (parabolicTime τ R s))
+
+def parabolicBackwardFamily
+    (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (τ R : Real) (hR : 0 < R) :
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) where
+  metric t := scaleMetric (I := I) R⁻¹ (inv_pos.mpr hR)
+    (G.metric (parabolicBackward τ R t))
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [SigmaCompactSpace M]
     [T2Space M] in
 @[simp] theorem parabolicSolution_metric
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier) :
-    (parabolicSolution (I := I) S τ R hR hτ).base.metric =
-      fun s => scaleMetric (I := I) R hR (S.base.metric (parabolicTime τ R s)) := by
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (τ R : Real) (hR : 0 < R) :
+    (parabolicSolution (I := I) S τ R hR).metric =
+      fun s => scaleMetric (I := I) R hR (S.metric (parabolicTime τ R s)) := by
   rfl
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 @[simp] theorem parabolicSolution_connection
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier) :
-    (parabolicSolution (I := I) S τ R hR hτ).base.connection =
-      fun s => S.base.connection (parabolicTime τ R s) := by
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (τ R : Real) (hR : 0 < R) :
+    (parabolicSolution (I := I) S τ R hR).connection =
+      fun s => S.connection (parabolicTime τ R s) := by
   funext s
-  simp [parabolicSolution, parabolicFamily, SolutionFamily.connection,
+  simp [parabolicSolution, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
     DifferentialGeometry.Geometry.Connection.lcConn_scaleMetric]
 
 omit [SigmaCompactSpace M] in
 @[simp] theorem parabolicSolution_ricci
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier) :
-    (parabolicSolution (I := I) S τ R hR hτ).base.ricci =
-      fun s => S.base.ricci (parabolicTime τ R s) := by
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (τ R : Real) (hR : 0 < R) :
+    (parabolicSolution (I := I) S τ R hR).ricci =
+      fun s => S.ricci (parabolicTime τ R s) := by
   funext s
-  simp [parabolicSolution, parabolicFamily, SolutionFamily.ricci, metricRicci,
+  simp [parabolicSolution, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, metricRicci,
     DifferentialGeometry.Geometry.Curvature.metricRicci,
       DifferentialGeometry.Geometry.Curvature.metricCov,
       DifferentialGeometry.Geometry.Connection.lcConn_scaleMetric]
 
 omit [SigmaCompactSpace M] in
-private theorem metricRm04_scaleMetric
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M) :
-    DifferentialGeometry.Geometry.Curvature.metricRm04 (I := I) (M := M)
-      (scaleMetric (I := I) c hc g) x =
-      c • DifferentialGeometry.Geometry.Curvature.metricRm04 (I := I) (M := M) g x := by
-  ext v
-  have hv :
-      v = DifferentialGeometry.Geometry.Curvature.vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
-    funext i
-    fin_cases i <;> simp [DifferentialGeometry.Geometry.Curvature.vec4]
-  rw [hv]
-  simp [DifferentialGeometry.Geometry.Curvature.metricRm04,
-    DifferentialGeometry.Geometry.Curvature.metricCov, scaleMetric_inner,
-    DifferentialGeometry.Geometry.Connection.lcConn_scaleMetric, smul_eq_mul]
-
-omit [SigmaCompactSpace M] in
 @[simp] theorem parabolicSolution_rm04
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (τ R : Real) (hR : 0 < R)
     (s : Real) (x : M) :
-    (parabolicSolution (I := I) S τ R hR hτ).base.rm04 s x =
-      R • S.base.rm04 (parabolicTime τ R s) x := by
-  simpa [parabolicSolution, parabolicFamily, SolutionFamily.rm04] using
-    metricRm04_scaleMetric (I := I) R hR (S.base.metric (parabolicTime τ R s)) x
+    (parabolicSolution (I := I) S τ R hR).rm04 s x =
+      R • S.rm04 (parabolicTime τ R s) x := by
+  simpa [parabolicSolution, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04] using
+    metricRm_scale (I := I) R hR (S.metric (parabolicTime τ R s)) x
 
 omit [SigmaCompactSpace M] in
 theorem parabolicRmNormSq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (τ R : Real) (hR : 0 < R)
     (s : Real) (x : M) :
-    Tensor0SBundle.normSq0S (I := I)
-        ((parabolicSolution (I := I) S τ R hR hτ).base.metric s) x 4
-        ((parabolicSolution (I := I) S τ R hR hτ).base.rm04 s x) =
-      (R⁻¹) ^ 2 * Tensor0SBundle.normSq0S (I := I)
-        (S.base.metric (parabolicTime τ R s)) x 4
-        (S.base.rm04 (parabolicTime τ R s) x) := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
+        ((parabolicSolution (I := I) S τ R hR).metric s) x 4
+        ((parabolicSolution (I := I) S τ R hR).rm04 s x) =
+      (R⁻¹) ^ 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
+        (S.metric (parabolicTime τ R s)) x 4
+        (S.rm04 (parabolicTime τ R s) x) := by
   rw [parabolicSolution_rm04, show
-    (parabolicSolution (I := I) S τ R hR hτ).base.metric s =
-      scaleMetric (I := I) R hR (S.base.metric (parabolicTime τ R s)) by rfl,
-    Tensor0SBundle.normSq0S_scale, Tensor0SBundle.normSq0S_smul]
+    (parabolicSolution (I := I) S τ R hR).metric s =
+      scaleMetric (I := I) R hR (S.metric (parabolicTime τ R s)) by rfl,
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_scale, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul]
   field_simp [ne_of_gt hR]
 
 omit [SigmaCompactSpace M] in
 private theorem parabolicNablaRic_eq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (τ R : Real) (hR : 0 < R)
     (s : Real) (x : M) :
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 ((parabolicSolution (I := I) S τ R hR hτ).family.connection s)
-        ((parabolicSolution (I := I) S τ R hR hτ).ricci s) x =
+        2 ((parabolicSolution (I := I) S τ R hR).connection s)
+        ((parabolicSolution (I := I) S τ R hR).ricci s) x =
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 (S.family.connection (parabolicTime τ R s))
+        2 (S.connection (parabolicTime τ R s))
         (S.ricci (parabolicTime τ R s)) x := by
   refine totalNabla0SFun_congr (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := M) 2 ?_ ?_ x
-  · have h := congrFun (parabolicSolution_connection (I := I) S τ R hR hτ) s
-    simp [SolutionOn.family] at h ⊢
-  · have h := congrFun (parabolicSolution_ricci (I := I) S τ R hR hτ) s
-    simp [SolutionOn.ricci] at h ⊢
+  · have h := congrFun (parabolicSolution_connection (I := I) S τ R hR) s
+    simp at h ⊢
+  · have h := congrFun (parabolicSolution_ricci (I := I) S τ R hR) s
+    simp at h ⊢
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem metricTensorField_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M) :
-    metricTensorField (I := I) (scaleMetric (I := I) c hc g) x =
-      c • metricTensorField (I := I) g x := by
+    MetricCompatibility.Tensor.metricTensorField (I := I) (scaleMetric (I := I) c hc g) x =
+      c • MetricCompatibility.Tensor.metricTensorField (I := I) g x := by
   ext v
-  simp [metricTensorField_apply, scaleMetric_inner, smul_eq_mul]
+  simp [MetricCompatibility.Tensor.metricTensorField_apply, scaleMetric_inner, smul_eq_mul]
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [IsManifold I 1 M] in
 private theorem metricTracePair0SAt_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
-    {x : M} (B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+    {x : M} (B : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 x) :
     DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I)
       (scaleMetric (I := I) c hc g) B =
       c⁻¹ * DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) g B := by
   classical
-  let basis : Module.Basis (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)
+  let basis : Module.Basis (DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E)
     Real
-      (TangentSpace I x) := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis
+      (TangentSpace I x) := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis
         (I := I) x
-  let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
+  let gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
     fun k l =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent (I := I) g x k
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x k
         l
         (extChartAt I x x)
-  have hinv : MetricInverseInBasis (I := I) g x basis gInv :=
-    Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv :=
+    DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
       (I := I) g x
   have hinvScale :
-      MetricInverseInBasis (I := I) (scaleMetric (I := I) c hc g) x basis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (scaleMetric (I := I) c hc g) x basis
         (fun i j => c⁻¹ * gInv i j) :=
-    metricInvBasis_scale (I := I) c hc g basis gInv hinv
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.metricInvBasis_scale (I := I) c hc g basis gInv hinv
   rw [DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis (I := I)
       (scaleMetric (I := I) c hc g) basis (fun i j => c⁻¹ * gInv i j) hinvScale,
     DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis (I := I) g basis gInv
@@ -330,110 +312,108 @@ private theorem metricTracePair0SAt_scaleMetric
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem parabolicSolution_scalar
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier) :
-    (parabolicSolution (I := I) S τ R hR hτ).scalar =
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (τ R : Real) (hR : 0 < R) :
+    (parabolicSolution (I := I) S τ R hR).scalar =
       fun s x => R⁻¹ * S.scalar (parabolicTime τ R s) x := by
   funext s x
-  simp [SolutionOn.scalar, SolutionFamily.scalar_apply, parabolicSolution, parabolicFamily,
-    SolutionFamily.ricciAt, metricRicciAt, DifferentialGeometry.Geometry.Curvature.metricRicciAt,
+  simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply, parabolicSolution,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt, DifferentialGeometry.Geometry.Curvature.metricRicciAt,
     DifferentialGeometry.Geometry.Curvature.metricCov,
       DifferentialGeometry.Geometry.Connection.lcConn_scaleMetric,
     metricTracePair0SAt_scaleMetric]
 
 omit [SigmaCompactSpace M] in
 @[simp] theorem parabolicSolution_ricciNorm
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier) :
-    ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR hτ) =
-      fun s x => R⁻¹ * R⁻¹ * ricciNorm (I := I) S (parabolicTime τ R s) x := by
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (τ R : Real) (hR : 0 < R) :
+    DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR) =
+      fun s x => R⁻¹ * R⁻¹ * DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R s) x := by
   funext s x
   have hRic :
-      (parabolicSolution (I := I) S τ R hR hτ).ricci s x =
+      (parabolicSolution (I := I) S τ R hR).ricci s x =
         S.ricci (parabolicTime τ R s) x := by
-    have h := parabolicSolution_ricci (I := I) S τ R hR hτ
-    change ((parabolicSolution (I := I) S τ R hR hτ).base.ricci s) x =
-      (S.base.ricci (parabolicTime τ R s)) x
+    have h := parabolicSolution_ricci (I := I) S τ R hR
+    change ((parabolicSolution (I := I) S τ R hR).ricci s) x =
+      (S.ricci (parabolicTime τ R s)) x
     exact congrArg (fun A => A x) (congrFun h s)
-  rw [ricciNorm, hRic]
-  simpa [SolutionOn.family, parabolicSolution, parabolicFamily, ricciNorm, mul_assoc] using
-    (normSq0S_two_scale (I := I) R hR (S.family.metric (parabolicTime τ R s))
+  rw [DifferentialGeometry.Geometry.Metric.Family.ricciNorm, hRic]
+  simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, parabolicSolution, DifferentialGeometry.Geometry.Metric.Family.ricciNorm, mul_assoc] using
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_two_scale (I := I) R hR (S.metric (parabolicTime τ R s))
       (x := x) (A := S.ricci (parabolicTime τ R s) x))
 
 omit [SigmaCompactSpace M] in
 private theorem parabolicRicciNormGrad_eq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier)
     {s : Real} (hs : s ∈ (parabolicInterval D τ R hτ).carrier) (x : M) :
     DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
-        ((parabolicSolution (I := I) S τ R hR hτ).family.metric s)
-        (ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR hτ) s) x =
+        ((parabolicSolution (I := I) S τ R hR).metric s)
+        (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR) s) x =
       (R⁻¹ * R⁻¹ * R⁻¹) •
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
-          (S.family.metric (parabolicTime τ R s))
-          (ricciNorm (I := I) S (parabolicTime τ R s)) x := by
+          (S.metric (parabolicTime τ R s))
+          (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R s)) x := by
   have hdiff :
       MDifferentiableAt I 𝓘(Real, Real)
-        (ricciNorm (I := I) S (parabolicTime τ R s)) x :=
+        (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R s)) x :=
     hS.ricciNormSpace (parabolicTime τ R s) hs x
   calc
     DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
-        ((parabolicSolution (I := I) S τ R hR hτ).family.metric s)
-        (ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR hτ) s) x =
+        ((parabolicSolution (I := I) S τ R hR).metric s)
+        (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR) s) x =
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
-          (scaleMetric (I := I) R hR (S.family.metric (parabolicTime τ R s)))
-          ((R⁻¹ * R⁻¹) • ricciNorm (I := I) S (parabolicTime τ R s)) x := by
+          (scaleMetric (I := I) R hR (S.metric (parabolicTime τ R s)))
+          ((R⁻¹ * R⁻¹) • DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R s)) x := by
           have hfun :
-              ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR hτ) s =
-                (R⁻¹ * R⁻¹) • ricciNorm (I := I) S (parabolicTime τ R s) := by
+              DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR) s =
+                (R⁻¹ * R⁻¹) • DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R s) := by
             funext y
             have h := congrFun
-              (congrFun (parabolicSolution_ricciNorm (I := I) S τ R hR hτ) s) y
+              (congrFun (parabolicSolution_ricciNorm (I := I) S τ R hR) s) y
             rw [h]
             simp [Pi.smul_apply, smul_eq_mul, mul_assoc]
           rw [hfun]
-          simp [SolutionOn.family, parabolicSolution, parabolicFamily]
+          simp [parabolicSolution]
     _ =
         R⁻¹ • DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
-          (S.family.metric (parabolicTime τ R s))
-          ((R⁻¹ * R⁻¹) • ricciNorm (I := I) S (parabolicTime τ R s)) x := by
+          (S.metric (parabolicTime τ R s))
+          ((R⁻¹ * R⁻¹) • DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R s)) x := by
           rw [DifferentialGeometry.Geometry.Operator.gradientFun_scale]
     _ =
         R⁻¹ • ((R⁻¹ * R⁻¹) •
           DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
-            (S.family.metric (parabolicTime τ R s))
-            (ricciNorm (I := I) S (parabolicTime τ R s)) x) := by
+            (S.metric (parabolicTime τ R s))
+            (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R s)) x) := by
           rw [DifferentialGeometry.Geometry.Operator.gradientFun_const_smul (I := I)
-            (S.family.metric (parabolicTime τ R s)) (a := R⁻¹ * R⁻¹) hdiff]
+            (S.metric (parabolicTime τ R s)) (a := R⁻¹ * R⁻¹) hdiff]
     _ =
         (R⁻¹ * R⁻¹ * R⁻¹) •
           DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
-            (S.family.metric (parabolicTime τ R s))
-            (ricciNorm (I := I) S (parabolicTime τ R s)) x := by
+            (S.metric (parabolicTime τ R s))
+            (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R s)) x := by
           simp [smul_smul, mul_comm]
 
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem lcConnectionSmooth
     (g : SmoothRiemannianMetric I M) :
     CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) ∞ := by
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) ∞ := by
   exact
-    ⟨DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    ⟨DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) g (u := Set.univ) isOpen_univ⟩
 
 omit [SigmaCompactSpace M] in
 theorem metricFamilySmooth_parabolic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier) :
-    DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn (I := I) (M := M)
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M)
       (parabolicInterval D τ R hτ)
-      (parabolicSolution (I := I) S τ R hR hτ).family.metric := by
+      (parabolicSolution (I := I) S τ R hR).metric := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro x X Y
     have hOld := hS.smoothMetric.coeff x X Y
@@ -447,11 +427,11 @@ theorem metricFamilySmooth_parabolic
       exact hs
     have hcomp :
         ContDiffOn Real ∞
-          (fun s : Real => (S.base.metric (parabolicTime τ R s)).inner x X Y)
+          (fun s : Real => (S.metric (parabolicTime τ R s)).inner x X Y)
           (parabolicInterval D τ R hτ).regular := by
       simpa [Function.comp_def] using
         hOld.comp haff_global.contDiffOn hmaps
-    simpa [SolutionOn.family, parabolicSolution, parabolicFamily, scaleMetric_inner, smul_eq_mul]
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, parabolicSolution, scaleMetric_inner, smul_eq_mul]
       using ContDiffOn.const_smul R hcomp
   · intro x X Y
     have hOld := hS.smoothMetric.coeff_cont x X Y
@@ -465,16 +445,16 @@ theorem metricFamilySmooth_parabolic
       exact hs
     have hcomp :
         ContinuousOn
-          (fun s : Real => (S.base.metric (parabolicTime τ R s)).inner x X Y)
+          (fun s : Real => (S.metric (parabolicTime τ R s)).inner x X Y)
           (parabolicInterval D τ R hτ).carrier := by
       simpa [Function.comp_def] using
         hOld.comp htime.continuousOn hmaps
     change ContinuousOn
-      (fun t : Real => R * (S.base.metric (parabolicTime τ R t)).inner x X Y)
+      (fun t : Real => R * (S.metric (parabolicTime τ R t)).inner x X Y)
       (parabolicInterval D τ R hτ).carrier
     rw [show (fun t : Real =>
-        R * (S.base.metric (parabolicTime τ R t)).inner x X Y) =
-        R • fun t : Real => (S.base.metric (parabolicTime τ R t)).inner x X Y by
+        R * (S.metric (parabolicTime τ R t)).inner x X Y) =
+        R • fun t : Real => (S.metric (parabolicTime τ R t)).inner x X Y by
       funext t
       rfl]
     exact hcomp.const_smul R
@@ -487,20 +467,20 @@ theorem metricFamilySmooth_parabolic
       unfold parabolicTime
       exact continuous_const.add (continuous_id.div_const R)
     have hcomp :=
-      DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.comp_time (I := I)
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.comp_time (I := I)
         (M := M)
         hS.smoothMetric.metricTensor_cont htime hmaps
     have hscale :=
-      DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.const_smul (I := I)
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.const_smul (I := I)
         (M := M)
         R hcomp
-    simpa [SolutionOn.family, parabolicSolution, parabolicFamily, metricTensorField_scaleMetric]
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, parabolicSolution, metricTensorField_scaleMetric]
       using hscale
   · intro Idx _ frame u hframe i j
     have hOld :
         ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
           (fun p : Real × M =>
-            (S.family.metric p.1).inner p.2 (frame i p.2) (frame j p.2))
+            (S.metric p.1).inner p.2 (frame i p.2) (frame j p.2))
           (D.regular ×ˢ u) :=
       hS.smoothMetric.frameCompSmooth frame hframe i j
     have htime :
@@ -520,60 +500,60 @@ theorem metricFamilySmooth_parabolic
     have hcomp :
         ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
           (fun p : Real × M =>
-            (S.base.metric (parabolicTime τ R p.1)).inner p.2
+            (S.metric (parabolicTime τ R p.1)).inner p.2
               (frame i p.2) (frame j p.2))
           ((parabolicInterval D τ R hτ).regular ×ˢ u) := by
-      simpa [SolutionOn.family, Function.comp_def] using
+      simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, Function.comp_def] using
         hOld.comp hmapSmooth.contMDiffOn hmaps
     have hscale :
         ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
           (fun p : Real × M =>
-            R * (S.base.metric (parabolicTime τ R p.1)).inner p.2
+            R * (S.metric (parabolicTime τ R p.1)).inner p.2
               (frame i p.2) (frame j p.2))
           ((parabolicInterval D τ R hτ).regular ×ˢ u) :=
       (contMDiffOn_const (c := R)).mul hcomp
-    simpa [SolutionOn.family, parabolicSolution, parabolicFamily, scaleMetric_inner,
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, parabolicSolution, scaleMetric_inner,
       smul_eq_mul] using hscale
 
 omit [SigmaCompactSpace M] in
 omit [T2Space M] in
 theorem connectionFamilySmooth_parabolic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier) :
     DifferentialGeometry.Geometry.Connection.ConnectionFamilySmoothOn (I := I) (M := M)
-      (parabolicSolution (I := I) S τ R hR hτ).family := by
+      ((parabolicSolution (I := I) S τ R hR).family (DifferentialGeometry.RicciFlow.parabolicInterval D τ R hτ)) := by
   intro t
-  simpa [SolutionOn.family, parabolicSolution, parabolicFamily, SolutionFamily.connection,
-    DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.connectionAt]
+  simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, parabolicSolution, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
+    DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.connectionAt]
     using lcConnectionSmooth (I := I)
-      ((parabolicSolution (I := I) S τ R hR hτ).base.metric (t : Real))
+      ((parabolicSolution (I := I) S τ R hR).metric (t : Real))
 
 omit [SigmaCompactSpace M] in
 omit [T2Space M] in
 theorem leviCivita_parabolic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier) :
     DifferentialGeometry.Geometry.Connection.IsLeviCivitaFamilyOn (I := I)
-      (parabolicSolution (I := I) S τ R hR hτ).family := by
+      ((parabolicSolution (I := I) S τ R hR).family (DifferentialGeometry.RicciFlow.parabolicInterval D τ R hτ)) := by
   intro t
-  refine ⟨(parabolicSolution (I := I) S τ R hR hτ).metricCompatible t, ?_⟩
-  simpa [SolutionOn.family, parabolicSolution, parabolicFamily, SolutionFamily.connection,
-    DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.connectionAt]
-    using DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree
-      (I := I) ((parabolicSolution (I := I) S τ R hR hτ).base.metric (t : Real))
+  refine ⟨(parabolicSolution (I := I) S τ R hR).metricCompatible t, ?_⟩
+  simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, parabolicSolution, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
+    DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.connectionAt]
+    using DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
+      (I := I) ((parabolicSolution (I := I) S τ R hR).metric (t : Real))
 
 omit [SigmaCompactSpace M] in
 theorem metricVariation_parabolic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier) :
     MetricVariationEquationOn (I := I)
-      (parabolicSolution (I := I) S τ R hR hτ) := by
+      (parabolicSolution (I := I) S τ R hR) (DifferentialGeometry.RicciFlow.parabolicInterval D τ R hτ) := by
   intro t x X Y
-  let tOld : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D :=
+  let tOld : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D :=
     ⟨parabolicTime τ R (t : Real), t.2⟩
   have hOld := hS.equation tOld x X Y
   have htime :
@@ -590,26 +570,26 @@ theorem metricVariation_parabolic
   have hcomp := hOld.comp (x := (t : Real)) htime hmaps
   have hscaled := hcomp.const_mul R
   simpa [MetricVariationEquationOn,
-    DifferentialGeometry.PDE.RicciFlow.MetricVariationEquationOn,
-    SolutionOn.family, parabolicSolution, parabolicFamily, RicciAtFamily.toTensorField,
-    SolutionFamily.ricciAt, metricRicciAt, DifferentialGeometry.Geometry.Curvature.metricRicciAt,
+    DifferentialGeometry.RicciFlow.MetricVariationEquationOn,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, parabolicSolution, DifferentialGeometry.Geometry.Metric.SolutionBasic.RicciAtFamily.toTensorField,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt, DifferentialGeometry.Geometry.Curvature.metricRicciAt,
     DifferentialGeometry.Geometry.Curvature.metricCov, scaleMetric_inner,
       DifferentialGeometry.Geometry.Connection.lcConn_scaleMetric,
     tOld]
     using
       (hscaled.congr_deriv (by
-        simp [tOld, SolutionFamily.ricciAt, metricRicciAt,
+        simp [tOld, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt, metricRicciAt,
           DifferentialGeometry.Geometry.Curvature.metricRicciAt,
           DifferentialGeometry.Geometry.Curvature.metricCov]
         field_simp [ne_of_gt hR]))
 
 omit [SigmaCompactSpace M] in
 theorem parabolicSolution_isSolutionOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (τ R : Real) (hR : 0 < R) (hτ : τ ∈ D.carrier) :
-    IsSolutionOn (I := I) (parabolicSolution (I := I) S τ R hR hτ) where
+    IsSolutionOn (I := I) (parabolicSolution (I := I) S τ R hR) (DifferentialGeometry.RicciFlow.parabolicInterval D τ R hτ) where
   smoothMetric := metricFamilySmooth_parabolic (I := I) S hS τ R hR hτ
   smoothConnection := connectionFamilySmooth_parabolic (I := I) S τ R hR hτ
   equation := metricVariation_parabolic (I := I) S hS τ R hR hτ
@@ -640,10 +620,10 @@ theorem parabolicSolution_isSolutionOn
       continuousOn_const.mul hcomp
     have hscalar_fun :
         (fun q : Real × M =>
-          (parabolicSolution (I := I) S τ R hR hτ).scalar q.1 q.2) =
+          (parabolicSolution (I := I) S τ R hR).scalar q.1 q.2) =
             fun q : Real × M => R⁻¹ * S.scalar (parabolicTime τ R q.1) q.2 := by
       funext q
-      rw [parabolicSolution_scalar (I := I) S τ R hR hτ]
+      rw [parabolicSolution_scalar (I := I) S τ R hR]
     rw [hscalar_fun]
     exact hscale
   scalarTime := by
@@ -664,10 +644,10 @@ theorem parabolicSolution_isSolutionOn
     have hcomp := hOld.comp t hshift hmaps
     have hscaled := hcomp.const_mul R⁻¹
     have hscalar :
-        (fun s : Real => (parabolicSolution (I := I) S τ R hR hτ).scalar s x) =
+        (fun s : Real => (parabolicSolution (I := I) S τ R hR).scalar s x) =
           fun s : Real => R⁻¹ * S.scalar (parabolicTime τ R s) x := by
       funext s
-      exact congrFun (congrFun (parabolicSolution_scalar (I := I) S τ R hR hτ) s) x
+      exact congrFun (congrFun (parabolicSolution_scalar (I := I) S τ R hR) s) x
     rw [hscalar]
     simpa [shift, Function.comp_def] using hscaled
   ricciCont := by
@@ -680,10 +660,10 @@ theorem parabolicSolution_isSolutionOn
       unfold parabolicTime
       exact continuous_const.add (continuous_id.div_const R)
     have hcont :=
-      DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.comp_time (I := I)
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.comp_time (I := I)
         (M := M)
         hS.ricciCont htime hmaps
-    simpa [SolutionOn.ricci, parabolicSolution_ricci (I := I) S τ R hR hτ] using hcont
+    simpa [parabolicSolution_ricci (I := I) S τ R hR] using hcont
   rm04Cont := by
     have hmaps :
         Set.MapsTo (fun s : Real => parabolicTime τ R s)
@@ -694,27 +674,27 @@ theorem parabolicSolution_isSolutionOn
       unfold parabolicTime
       exact continuous_const.add (continuous_id.div_const R)
     have hcomp :=
-      DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.comp_time (I := I)
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.comp_time (I := I)
         (M := M)
         hS.rm04Cont htime hmaps
     have hscale :=
-      DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.const_smul (I := I)
+      DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.const_smul (I := I)
         (M := M)
         R hcomp
-    simpa [parabolicSolution_rm04 (I := I) S τ R hR hτ] using hscale
+    simpa [parabolicSolution_rm04 (I := I) S τ R hR] using hscale
   ricciNormSpace := by
     intro t ht x
     have hOld :
         MDifferentiableAt I 𝓘(Real, Real)
-          (ricciNorm (I := I) S (parabolicTime τ R t)) x :=
+          (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R t)) x :=
       hS.ricciNormSpace (parabolicTime τ R t) ht x
     have hscaled := hOld.const_smul (R⁻¹ * R⁻¹)
     have hfun :
-        ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR hτ) t =
-          (R⁻¹ * R⁻¹) • ricciNorm (I := I) S (parabolicTime τ R t) := by
+        DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR) t =
+          (R⁻¹ * R⁻¹) • DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R t) := by
       funext y
       have h := congrFun
-        (congrFun (parabolicSolution_ricciNorm (I := I) S τ R hR hτ) t) y
+        (congrFun (parabolicSolution_ricciNorm (I := I) S τ R hR) t) y
       rw [h]
       simp [Pi.smul_apply, smul_eq_mul, mul_assoc]
     simpa [hfun] using hscaled
@@ -723,37 +703,37 @@ theorem parabolicSolution_isSolutionOn
     have hOld :
         MDiffAt (T% fun y : M =>
           DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
-            (S.family.metric (parabolicTime τ R t))
-            (ricciNorm (I := I) S (parabolicTime τ R t)) y) x :=
+            (S.metric (parabolicTime τ R t))
+            (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R t)) y) x :=
       hS.ricciNormGrad (parabolicTime τ R t) ht x
     have hscaled :
         MDiffAt (T% fun y : M =>
           (R⁻¹ * R⁻¹ * R⁻¹) •
             DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
-              (S.family.metric (parabolicTime τ R t))
-              (ricciNorm (I := I) S (parabolicTime τ R t)) y) x := by
+              (S.metric (parabolicTime τ R t))
+              (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R t)) y) x := by
       simpa [Pi.smul_apply] using
         (mdifferentiableAt_const (I := I) (c := R⁻¹ * R⁻¹ * R⁻¹)).smul_section hOld
     have hpt : ∀ y : M,
         DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
-          ((parabolicSolution (I := I) S τ R hR hτ).family.metric t)
-          (ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR hτ) t) y =
+          ((parabolicSolution (I := I) S τ R hR).metric t)
+          (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR) t) y =
           (R⁻¹ * R⁻¹ * R⁻¹) •
             DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
-              (S.family.metric (parabolicTime τ R t))
-              (ricciNorm (I := I) S (parabolicTime τ R t)) y := by
+              (S.metric (parabolicTime τ R t))
+              (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R t)) y := by
       intro y
       exact parabolicRicciNormGrad_eq (I := I) S hS τ R hR hτ ht y
     have htotal :
         (T% fun y : M =>
           DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
-            ((parabolicSolution (I := I) S τ R hR hτ).family.metric t)
-            (ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR hτ) t) y) =
+            ((parabolicSolution (I := I) S τ R hR).metric t)
+            (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) (parabolicSolution (I := I) S τ R hR) t) y) =
           (T% fun y : M =>
             (R⁻¹ * R⁻¹ * R⁻¹) •
               DifferentialGeometry.Geometry.Operator.gradientFun (I := I)
-                (S.family.metric (parabolicTime τ R t))
-              (ricciNorm (I := I) S (parabolicTime τ R t)) y) := by
+                (S.metric (parabolicTime τ R t))
+              (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S (parabolicTime τ R t)) y) := by
       funext y
       rw [hpt y]
     rw [htotal]
@@ -762,34 +742,34 @@ theorem parabolicSolution_isSolutionOn
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [SigmaCompactSpace M]
     [T2Space M] in
 theorem parabolicBackward_parabolic_metric
-    (G : SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (τ R : Real) (hR : 0 < R) (t : Real) :
-    ((parabolicBackwardFamily (I := I) (parabolicFamily (I := I) G τ R hR)
+    ((parabolicBackwardFamily (I := I) (parabolicSolution (I := I) G τ R hR)
       τ R hR).metric t).inner = (G.metric t).inner := by
   funext x
   ext v w
-  simp only [parabolicBackwardFamily, parabolicFamily, scaleMetric_inner]
+  simp only [parabolicBackwardFamily, parabolicSolution, scaleMetric_inner]
   rw [parabolicTime_back (τ := τ) (R := R) (t := t) (ne_of_gt hR)]
   rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hR), one_mul]
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem parabolicBackward_parabolic_connection
-    (G : SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (τ R : Real) (hR : 0 < R) (t : Real) :
-    (parabolicBackwardFamily (I := I) (parabolicFamily (I := I) G τ R hR)
+    (parabolicBackwardFamily (I := I) (parabolicSolution (I := I) G τ R hR)
       τ R hR).connection t = G.connection t := by
-  simp [parabolicBackwardFamily, parabolicFamily, SolutionFamily.connection,
+  simp [parabolicBackwardFamily, parabolicSolution, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
     DifferentialGeometry.Geometry.Connection.lcConn_scaleMetric, parabolicTime_back (τ := τ) (R := R)
       (t := t)
       (ne_of_gt hR)]
 
 omit [SigmaCompactSpace M] in
 theorem parabolicBackward_parabolic_ricci
-    (G : SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (τ R : Real) (hR : 0 < R) (t : Real) :
-    (parabolicBackwardFamily (I := I) (parabolicFamily (I := I) G τ R hR)
+    (parabolicBackwardFamily (I := I) (parabolicSolution (I := I) G τ R hR)
       τ R hR).ricci t = G.ricci t := by
-  simp [parabolicBackwardFamily, parabolicFamily, SolutionFamily.ricci, metricRicci,
+  simp [parabolicBackwardFamily, parabolicSolution, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, metricRicci,
     DifferentialGeometry.Geometry.Curvature.metricRicci,
       DifferentialGeometry.Geometry.Curvature.metricCov,
       DifferentialGeometry.Geometry.Connection.lcConn_scaleMetric,
@@ -798,34 +778,34 @@ theorem parabolicBackward_parabolic_ricci
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [SigmaCompactSpace M]
     [T2Space M] in
 theorem parabolic_parabolicBackward_metric
-    (G : SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (τ R : Real) (hR : 0 < R) (s : Real) :
-    ((parabolicFamily (I := I) (parabolicBackwardFamily (I := I) G τ R hR)
+    ((parabolicSolution (I := I) (parabolicBackwardFamily (I := I) G τ R hR)
       τ R hR).metric s).inner = (G.metric s).inner := by
   funext x
   ext v w
-  simp only [parabolicFamily, parabolicBackwardFamily, scaleMetric_inner]
+  simp only [parabolicSolution, parabolicBackwardFamily, scaleMetric_inner]
   rw [parabolicBackward_time (τ := τ) (R := R) (s := s) (ne_of_gt hR)]
   rw [← mul_assoc, mul_inv_cancel₀ (ne_of_gt hR), one_mul]
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem parabolic_parabolicBackward_connection
-    (G : SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (τ R : Real) (hR : 0 < R) (s : Real) :
-    (parabolicFamily (I := I) (parabolicBackwardFamily (I := I) G τ R hR)
+    (parabolicSolution (I := I) (parabolicBackwardFamily (I := I) G τ R hR)
       τ R hR).connection s = G.connection s := by
-  simp [parabolicFamily, parabolicBackwardFamily, SolutionFamily.connection,
+  simp [parabolicSolution, parabolicBackwardFamily, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
     DifferentialGeometry.Geometry.Connection.lcConn_scaleMetric, parabolicBackward_time (τ := τ) (R := R)
       (s := s)
       (ne_of_gt hR)]
 
 omit [SigmaCompactSpace M] in
 theorem parabolic_parabolicBackward_ricci
-    (G : SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (τ R : Real) (hR : 0 < R) (s : Real) :
-    (parabolicFamily (I := I) (parabolicBackwardFamily (I := I) G τ R hR)
+    (parabolicSolution (I := I) (parabolicBackwardFamily (I := I) G τ R hR)
       τ R hR).ricci s = G.ricci s := by
-  simp [parabolicFamily, parabolicBackwardFamily, SolutionFamily.ricci, metricRicci,
+  simp [parabolicSolution, parabolicBackwardFamily, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci, metricRicci,
     DifferentialGeometry.Geometry.Curvature.metricRicci,
       DifferentialGeometry.Geometry.Curvature.metricCov,
       DifferentialGeometry.Geometry.Connection.lcConn_scaleMetric,
@@ -851,4 +831,24 @@ theorem parabolic_tracefree_ratio_invariant
   rw [hq s x, hscalar s x]
   field_simp [ne_of_gt hR]
 
-end DifferentialGeometry.PDE.RicciFlow
+section ParabolicLocalPullback
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+variable {G : Type*} [TopologicalSpace G]
+variable {J : ModelWithCorners ℝ F G}
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
+variable [T2Space N] [SigmaCompactSpace N] [I.Boundaryless] [J.Boundaryless]
+
+omit [SigmaCompactSpace N] in
+theorem IsSolutionOn.parabolic_localPullback
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D) (τ R : ℝ) (hR : 0 < R) (hτ : τ ∈ D.carrier)
+    (Φ : N → M) (hΦ : IsLocalDiffeomorph J I ∞ Φ) :
+    IsSolutionOn (I := J)
+      ((parabolicSolution (I := I) S τ R hR).localPullback Φ hΦ) (parabolicInterval D τ R hτ) :=
+  (parabolicSolution_isSolutionOn (I := I) S hS τ R hR hτ).localPullback Φ hΦ
+
+end ParabolicLocalPullback
+
+end DifferentialGeometry.RicciFlow

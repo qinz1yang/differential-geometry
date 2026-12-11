@@ -1,11 +1,17 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
-import DifferentialGeometry.Geometry.Operator.Scaling
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+public import DifferentialGeometry.Geometry.Operator.Scaling
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
+
+public section
+
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -15,7 +21,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -89,6 +96,7 @@ theorem algebraicCurvatureIdentityQuadraticEval_scaleMetric
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M]
     [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem algebraicCurvatureOperatorQuadraticEval_smul
     (a : Real) {x : M} {n : Nat}
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -102,7 +110,7 @@ theorem algebraicCurvatureOperatorQuadraticEval_smul
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
-  simp only [Submodule.coe_smul_of_tower, tensor04StandardAt, Tensor0SSpace.smul_apply,
+  simp only [Submodule.coe_smul_of_tower, tensor04StandardAt, TensorField.Tensor0SSpace.smul_apply,
     smul_eq_mul]
   ring
 
@@ -129,7 +137,7 @@ end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -142,7 +150,7 @@ theorem metricRicciAt_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M) :
     metricRicciAt (I := I) (M := M) (scaleMetric (I := I) c hc g) x =
       metricRicciAt (I := I) (M := M) g x := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   ext slots
   simp [metricRicciAt, metricCov, lcConn_scaleMetric]
 
@@ -160,10 +168,10 @@ variable [T2Space M] [BoundarylessManifold I M]
 
 theorem riemannOp_scaleMetric
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M) :
-    riemannOp (LeviCivita (I := I) (scaleMetric c hc g)) x =
-      riemannOp (LeviCivita (I := I) g) x := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have he : LeviCivita (I := I) (scaleMetric c hc g) = LeviCivita (I := I) g :=
+    riemannOp (leviCivitaConnection (I := I) (scaleMetric c hc g)) x =
+      riemannOp (leviCivitaConnection (I := I) g) x := by
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  have he : leviCivitaConnection (I := I) (scaleMetric c hc g) = leviCivitaConnection (I := I) g :=
     lcConn_scaleMetric c hc g
   simp only [he]
 
@@ -172,21 +180,8 @@ theorem ricciTensor_scaleMetric
     (x : M) (v w : TangentSpace I x) :
     ricciTensor (I := I) (scaleMetric (I := I) c hc g) x v w =
       ricciTensor (I := I) g x v w := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  simp [ricciTensor_apply, ricciEndo, LeviCivita, lcConn_scaleMetric]
-
-theorem ricciSharp_scaleMetric
-    (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M) :
-    ricciSharp (I := I) (scaleMetric c hc g) x = c⁻¹ • ricciSharp (I := I) g x := by
-  ext v
-  apply DifferentialGeometry.Geometry.Operator.metricFlatLinear_injective (I := I) (scaleMetric c hc g) x
-  ext w
-  change (scaleMetric c hc g).inner x (ricciSharp (scaleMetric c hc g) x v) w =
-    (scaleMetric c hc g).inner x (c⁻¹ • ricciSharp g x v) w
-  rw [inner_ricciSharp, ricciTensor_scaleMetric, scaleMetric_inner, map_smul,
-    smul_apply, smul_eq_mul, inner_ricciSharp]
-  field_simp
-
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
+  simp [ricciTensor_apply, ricciEndo, lcConn_scaleMetric]
 
 omit [BoundarylessManifold I M] in
 theorem metricRm04At_scaleMetric_inv_sqrt_smul
@@ -194,7 +189,7 @@ theorem metricRm04At_scaleMetric_inv_sqrt_smul
     (v : Fin 4 → TangentSpace I x) :
     metricRm04At (scaleMetric c hc g) x (fun i => (Real.sqrt c)⁻¹ • v i) =
       c⁻¹ * metricRm04At g x v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have heq : metricRm04At (scaleMetric c hc g) x = c • metricRm04At g x :=
     metricRm_scale c hc g x
   rw [heq, smul_apply]
@@ -208,7 +203,132 @@ theorem metricRm04At_scaleMetric_inv_sqrt_smul
     field_simp
   rw [← mul_assoc, hw]
 
-
 end
+
+
+section Moved
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+theorem scaled_inner_eq_and_symm_and_nonneg {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) (q : X) (c : ℝ) :
+    (∀ v w : TangentSpace 𝓘(ℝ, E3) q, (c ^ 2 • g.inner q) v w = c ^ 2 * g.inner q v w) ∧
+    (∀ v w : TangentSpace 𝓘(ℝ, E3) q, (c ^ 2 • g.inner q) v w = (c ^ 2 • g.inner q) w v) ∧
+    ∀ v : TangentSpace 𝓘(ℝ, E3) q, 0 ≤ (c ^ 2 • g.inner q) v v := by
+  have happ : ∀ v w : TangentSpace 𝓘(ℝ, E3) q,
+      (c ^ 2 • g.inner q) v w = c ^ 2 * g.inner q v w := by
+    intro v w
+    rw [smul_apply, smul_apply, smul_eq_mul]
+  refine ⟨happ, fun v w => by rw [happ, happ, g.symm q v w], fun v => ?_⟩
+  rw [happ]
+  refine mul_nonneg (sq_nonneg c) ?_
+  by_cases hv : v = 0
+  · rw [hv, map_zero]
+  · exact (g.pos q v hv).le
+
+universe u
+
+open DifferentialGeometry.Topology.Manifold.Background
+
+theorem weighted_normSq0S_rm04_scaleMetric
+    {X : Type u} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold ThreeModel ∞ X] [T2Space X]
+    (g : SmoothRiemannianMetric ThreeModel X) (c : ℝ) (hc : 0 < c) (r : ℝ) (x : X) :
+    (r / Real.sqrt c) ^ 4 * normSq0S (scaleMetric c⁻¹ (inv_pos.mpr hc) g) x 4
+        (metricRm04At (scaleMetric c⁻¹ (inv_pos.mpr hc) g) x) =
+      r ^ 4 * normSq0S g x 4 (metricRm04At g x) := by
+  let : IsManifold ThreeModel 1 X := IsManifold.of_le (n := ∞) (by decide)
+  have hnorm : normSq0S (scaleMetric c⁻¹ (inv_pos.mpr hc) g) x 4
+      (metricRm04At (scaleMetric c⁻¹ (inv_pos.mpr hc) g) x) =
+      c ^ 2 * normSq0S g x 4 (metricRm04At g x) := by
+    simp only [← metricRm04_apply]
+    rw [metricRm_scale, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_smul, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_scale, inv_inv]
+    have hcancel : (c⁻¹) ^ 2 * c ^ 4 = c ^ 2 := by
+      calc
+        _ = (c⁻¹ * c) ^ 2 * c ^ 2 := by ring
+        _ = _ := by rw [inv_mul_cancel₀ hc.ne', one_pow, one_mul]
+    rw [← mul_assoc, hcancel]
+  have hsqrt : (Real.sqrt c) ^ 4 = c ^ 2 := by
+    calc
+      _ = ((Real.sqrt c) ^ 2) ^ 2 := by ring
+      _ = _ := by rw [Real.sq_sqrt hc.le]
+  rw [hnorm, div_pow, hsqrt, ← mul_assoc, div_mul_cancel₀ _ (pow_ne_zero 2 hc.ne')]
+
+theorem metricRicciAt_scaleMetric_euclideanMetric (c : ℝ) (hc : 0 < c) :
+    ∀ (y : ℝ) (w : Fin 2 → TangentSpace 𝓘(ℝ, ℝ) y),
+      metricRicciAt (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) c hc
+        (DifferentialGeometry.euclideanMetric (E := ℝ))) y w = 0 := by
+  intro y w
+  have hw : w = (vec2 (I := 𝓘(ℝ, ℝ)) (x := y) (w 0) (w 1) :
+      Fin 2 → TangentSpace 𝓘(ℝ, ℝ) y) := by
+    funext i
+    fin_cases i <;> rfl
+  conv_lhs => rw [hw]
+  rw [DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor
+      (g := DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) c hc
+        (DifferentialGeometry.euclideanMetric (E := ℝ))) y (w 0) (w 1),
+    DifferentialGeometry.Geometry.Curvature.ricciTensor_apply_basisSum]
+  refine Finset.sum_eq_zero (fun i _ => ?_)
+  have : CovariantDerivative.ContMDiffCovariantDerivative
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℝ)) (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) c hc (DifferentialGeometry.euclideanMetric (E := ℝ)))) ∞ := by
+    exact
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓘(ℝ, ℝ)) (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) c hc (DifferentialGeometry.euclideanMetric (E := ℝ))))
+  rw [DifferentialGeometry.Geometry.Curvature.riemannOp_eq_zero_of_finrank_le_one
+    (I := 𝓘(ℝ, ℝ)) (M := ℝ)
+    (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℝ))
+      (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) c hc
+        (DifferentialGeometry.euclideanMetric (E := ℝ))))
+    (by simp) y _ _ _]
+  simp
+
+theorem metricRm04At_scaleMetric_euclideanMetric (c : ℝ) (hc : 0 < c) :
+    ∀ (y : ℝ) (w : Fin 4 → TangentSpace 𝓘(ℝ, ℝ) y),
+      metricRm04At (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) c hc
+        (DifferentialGeometry.euclideanMetric (E := ℝ))) y w = 0 := by
+  intro y w
+  rw [← metricRm04_apply (I := 𝓘(ℝ, ℝ)) (M := ℝ)
+    (g := DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) c hc
+      (DifferentialGeometry.euclideanMetric (E := ℝ))) (x := y),
+    DifferentialGeometry.Geometry.Curvature.metricRm_scale (I := 𝓘(ℝ, ℝ)) (M := ℝ)
+      (c := c) (hc := hc) (g := DifferentialGeometry.euclideanMetric (E := ℝ)) y,
+    metricRm04_apply (I := 𝓘(ℝ, ℝ)) (M := ℝ)
+      (g := DifferentialGeometry.euclideanMetric (E := ℝ)) (x := y),
+    metricRm04At_eq_zero_of_finrank_le_one (I := 𝓘(ℝ, ℝ)) (M := ℝ)
+      (g := DifferentialGeometry.euclideanMetric (E := ℝ)) (hE := by simp) y]
+  simp
+
+end Moved
+
+end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+section ThreeSpaceScaling
+
+open DifferentialGeometry.Topology.Manifold.Background
+open scoped Manifold ContDiff
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {x : M}
+variable (c : ℝ) (hc : 0 < c)
+
+omit [T2Space M] [SigmaCompactSpace M] in
+theorem _root_.DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric_pos (hQ : 0 < metricScalarAt g x) :
+    0 < metricScalarAt (DifferentialGeometry.scaleMetric c hc g) x := by
+  rw [metricScalarAt_scaleMetric]
+  exact mul_pos (inv_pos.mpr hc) hQ
+
+omit [T2Space M] [SigmaCompactSpace M] in
+theorem scaleMetric_normalized_eq (hQ : 0 < metricScalarAt g x) :
+    DifferentialGeometry.scaleMetric (metricScalarAt (DifferentialGeometry.scaleMetric c hc g) x)
+        (metricScalarAt_scaleMetric_pos c hc hQ) (DifferentialGeometry.scaleMetric c hc g) =
+      DifferentialGeometry.scaleMetric (metricScalarAt g x) hQ g := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro y v w
+  rw [scaleMetric_inner, scaleMetric_inner, scaleMetric_inner, metricScalarAt_scaleMetric]
+  field_simp
+
+end ThreeSpaceScaling
 
 end DifferentialGeometry.Geometry.Curvature

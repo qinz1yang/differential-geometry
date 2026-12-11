@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseSeamFlux
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvatureReparametrization
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseSeamFlux
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
@@ -45,7 +48,7 @@ private theorem real_mem_fold_halfdisk {p r s : ℝ} (hs : s ∈ Icc (p - r) (p 
   rw [Metric.mem_closedBall, Complex.isometry_ofReal.dist_eq, Real.dist_eq]
   exact abs_le.mpr ⟨by linarith [hs.1], by linarith [hs.2]⟩
 
-private theorem uniqueDiffOn_fold_halfdisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
+theorem uniqueDiffOn_closedHalfDisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
     UniqueDiffOn ℝ (closedHalfDisk p r) := by
   apply uniqueDiffOn_convex
     ((convex_halfSpace_im_ge 0).inter (convex_closedBall (p : ℂ) r))
@@ -103,44 +106,6 @@ private theorem common_within_tangent_of_eqOn_seam
         ((1 : ℝ) • v)) at heval
   simpa only [one_smul] using! heval
 
-
-omit [FiniteDimensional ℝ E] [T3Space M] in
-private theorem inner_cast_seam
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M} (h : x = y)
-    (v w : TangentSpace 𝓘(ℝ, E) y) :
-    g.inner x (tangentSpaceCast 𝓘(ℝ, E) y x v)
-      (tangentSpaceCast 𝓘(ℝ, E) y x w) = g.inner y v w := by
-  subst y
-  rfl
-
-omit [FiniteDimensional ℝ E] [T3Space M] in
-private theorem inner_section_cast_seam
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M} (h : x = y)
-    (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) (w : TangentSpace 𝓘(ℝ, E) y) :
-    g.inner x (Y x) (tangentSpaceCast 𝓘(ℝ, E) y x w) = g.inner y (Y y) w := by
-  subst y
-  rfl
-
-omit [FiniteDimensional ℝ E] [T3Space M] in
-private theorem continuousOn_seam_gram
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F : ℂ → M} {H : Set ℂ}
-    (hH : UniqueDiffOn ℝ H) (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 F H) :
-    ContinuousOn (fun z => gramWithin g F H z 1 1) H := by
-  have hT := contMDiffOn_source_partialWithin hH hF (m := 0) (by simp) (1 : ℂ)
-  have hc : ContDiffOn ℝ 0 (fun z => gramWithin g F H z 1 1) H := by
-    intro z hz
-    have h : ContMDiffWithinAt 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) 0
-        (fun q => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) (F q)
-          (gramWithin g F H q 1 1)) H z := by
-      apply ContMDiffWithinAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E)
-      · exact (g.contMDiff.contMDiffAt.of_le (by simp)).comp_contMDiffWithinAt z
-          ((hF.of_le (by simp)) z hz)
-      · exact hT z hz
-      · exact hT z hz
-    exact (contMDiffWithinAt_totalSpace.mp h).2.contDiffWithinAt
-  exact hc.continuousOn
-
-
 omit [FiniteDimensional ℝ E] [T3Space M] in
 private theorem fold_seam_tangent_speed
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F₁ F₂ : ℂ → M} {p r : ℝ}
@@ -180,11 +145,8 @@ private theorem fold_seam_tangent_speed
     g.inner (F₂ (s : ℂ)) (partialWithin F₂ (closedHalfDisk p r) (s : ℂ) 1)
       (partialWithin F₂ (closedHalfDisk p r) (s : ℂ) 1)
   rw [ht']
-  exact inner_cast_seam g (hseam s hs) _ _
+  exact inner_tangentSpaceCast g (hseam s hs) _ _
 
-
-/-- The two one-sided restrictions of a fold admit one actual supported velocity.
-The support excludes the circular patch edge and lies in the original exterior. -/
 private theorem exists_supported_field_negative_fold_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F₁ F₂ : ℂ → M} {W : Set M}
     {p r : ℝ} (hr : 0 < r)
@@ -223,11 +185,10 @@ private theorem exists_supported_field_negative_fold_flux
   let J : Set ℝ := Icc (p - r) (p + r)
   have hreal : MapsTo (fun s : ℝ => (s : ℂ)) J H :=
     fun _ hs => real_mem_fold_halfdisk hs
-  have hpJ : p ∈ J := ⟨by linarith, by linarith⟩
+  have hpJ : p ∈ J := ⟨sub_le_self p hr.le, le_add_of_nonneg_right hr.le⟩
   have hpH : (p : ℂ) ∈ H := hreal hpJ
-  have huniq : UniqueDiffOn ℝ H := uniqueDiffOn_fold_halfdisk p hr
+  have huniq : UniqueDiffOn ℝ H := uniqueDiffOn_closedHalfDisk p hr
   have hall := fold_seam_tangent_speed g hr hFH₁ hFH₂ hseam
-  -- The uncut field is chosen before the smaller scalar positivity interval.
   obtain ⟨Y₀, hY₀center⟩ :=
     ContMDiffSection.exists_eq_at (I := 𝓘(ℝ, E)) (F := E)
       (V := TangentSpace 𝓘(ℝ, E)) (n := (⊤ : ℕ∞)) (F₁ (p : ℂ))
@@ -254,9 +215,9 @@ private theorem exists_supported_field_negative_fold_flux
       g.inner (F₂ (s : ℂ)) (Y₀ (F₂ (s : ℂ))) (inwardConormalWithin g F₂ H (s : ℂ))
     rw [show νMinus s = tangentSpaceCast 𝓘(ℝ, E) (F₂ (s : ℂ)) (F₁ (s : ℂ))
       (inwardConormalWithin g F₂ H (s : ℂ)) from ite_eq_left hs]
-    exact inner_section_cast_seam g (hall s hs).1 (fun x => Y₀ x) _
+    exact inner_section_tangentSpaceCast g (hall s hs).1 (fun x => Y₀ x) _
   have hspeed : ContinuousOn (fun s => g.inner (γ₀ s) (T s) (T s)) J :=
-    (continuousOn_seam_gram g huniq hFH₁).comp Complex.continuous_ofReal.continuousOn hreal
+    (continuousOn_gramWithin g huniq hFH₁).comp Complex.continuous_ofReal.continuousOn hreal
   have hcenter : Y₀ (γ₀ p) = νPlus p + νMinus p := by
     simpa only [γ₀, νPlus, νMinus, ite_eq_left hpJ, Complex.ofReal_zero] using hY₀center
   have hfold₀ : νPlus p + νMinus p ≠ 0 := by
@@ -275,8 +236,8 @@ private theorem exists_supported_field_negative_fold_flux
   have hρδ : ρ ≤ δ := half_le_self hδ.le
   have hρr : ρ ≤ r := hρδ.trans hδr
   let K : Set ℝ := Icc (p - ρ) (p + ρ)
-  have hKJ : K ⊆ J := Icc_subset_Icc (by linarith) (by linarith)
-  -- Both curved edges and every remaining real-seam point are excluded.
+  have hKJ : K ⊆ J :=
+    Icc_subset_Icc (sub_le_sub_left hρr p) (add_le_add le_rfl hρr)
   let A : Set ℂ := (upperClosed ∩ Metric.sphere (p : ℂ) r) ∪
     (fun s : ℝ => (s : ℂ)) '' (Icc (p - r) (p - ρ) ∪ Icc (p + ρ) (p + r))
   have hAc : IsCompact A :=
@@ -289,16 +250,18 @@ private theorem exists_supported_field_negative_fold_flux
     · exact ⟨hz.1, (show dist z (p : ℂ) = r from hz.2).le⟩
     · apply real_mem_fold_halfdisk
       rcases hs with hs | hs
-      · exact ⟨hs.1, hs.2.trans (by linarith)⟩
-      · exact ⟨(by linarith : p - r ≤ p + ρ).trans hs.1, hs.2⟩
+      · exact ⟨hs.1, hs.2.trans ((sub_le_self p hρ.le).trans (le_add_of_nonneg_right hr.le))⟩
+      · exact ⟨((sub_le_self p hr.le).trans (le_add_of_nonneg_right hρ.le)).trans hs.1, hs.2⟩
   have hpA : (p : ℂ) ∉ A := by
     intro hz
     rcases hz with hz | ⟨s, hs, hs0⟩
     · have he : (0 : ℝ) = r := by simpa only [Metric.mem_sphere, dist_self] using hz.2
-      linarith
+      exact (ne_of_gt hr) he.symm
     · have hs0r : s = p := Complex.ofReal_injective hs0
       subst s
-      rcases hs with hs | hs <;> linarith [hs.1, hs.2]
+      rcases hs with hs | hs
+      · linarith only [hρ, hs.2]
+      · linarith only [hρ, hs.1]
   let B : Set M := F₁ '' A ∪ F₂ '' A
   have hBc : IsCompact B :=
     (hAc.image_of_continuousOn (hFH₁.continuousOn.mono hAH)).union
@@ -352,8 +315,8 @@ private theorem exists_supported_field_negative_fold_flux
   have hβK : ContinuousOn (fun s => β (γ₀ s)) K :=
     hβ.continuous.comp_continuousOn (hγc.mono hKJ)
   have hβleft : β (γ₀ (p - ρ)) = 0 :=
-    houter₁ _ (Or.inl ⟨by linarith, le_rfl⟩)
-  have hβright : β (γ₀ (p + ρ)) = 0 := houter₁ _ (Or.inr ⟨le_rfl, by linarith⟩)
+    houter₁ _ (Or.inl ⟨sub_le_sub_left hρr p, le_rfl⟩)
+  have hβright : β (γ₀ (p + ρ)) = 0 := houter₁ _ (Or.inr ⟨le_rfl, add_le_add le_rfl hρr⟩)
   have hnegative := hsmall ρ hρ hρδ β
     (by simpa only [zero_sub, zero_add] using hβK)
     (fun s _ => (hβrange (γ₀ s)).1)
@@ -405,7 +368,7 @@ private theorem exists_supported_field_negative_fold_flux
         change g.inner (F₁ (s : ℂ)) (Y (F₁ (s : ℂ))) (νMinus s) = _
         rw [show νMinus s = tangentSpaceCast 𝓘(ℝ, E) (F₂ (s : ℂ)) (F₁ (s : ℂ))
           (inwardConormalWithin g F₂ H (s : ℂ)) from ite_eq_left hsJ]
-        exact inner_section_cast_seam g (hall s hsJ).1 Y _
+        exact inner_section_tangentSpaceCast g (hall s hsJ).1 Y _
       change Real.sqrt (gramWithin g F₂ H (s : ℂ) 1 1) *
         g.inner (F₂ (s : ℂ)) (Y (F₂ (s : ℂ)))
           (-inwardConormalWithin g F₂ H (s : ℂ)) = -PMinus s
@@ -467,7 +430,7 @@ private theorem fold_partialWithin_shrink
   have hsub : closedHalfDisk p r ⊆ closedHalfDisk p R :=
     fun q hq => ⟨hq.1, (Metric.mem_closedBall.mp hq.2).trans hrR⟩
   exact mfderivWithin_subset hsub
-    ((uniqueDiffOn_fold_halfdisk p hr).uniqueMDiffOn z hz)
+    ((uniqueDiffOn_closedHalfDisk p hr).uniqueMDiffOn z hz)
     ((hF z (hsub hz)).mdifferentiableWithinAt one_ne_zero)
 
 omit [T3Space M] in
@@ -480,7 +443,7 @@ private theorem fold_meanTrace_of_harmonic_conformal
     (hconf : ∀ z ∈ (N : Set ℂ), DiskMapConformalAt g F z)
     (htension : ∀ z ∈ (N : Set ℂ), diskMapTension g F z = 0)
     (z : N) :
-    ImmersedDiskDivergence.inducedMeanTrace N g F hFinterior hiFinterior z = 0 := by
+    MinimalSurface.Variation.inducedMeanTrace N g F hFinterior hiFinterior z = 0 := by
   let gN := g.pullback (fun q : N => F q) hFinterior hiFinterior
   have hmetric : ∀ (q : N) (v w : ℂ),
       g.inner (F q) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F q v)
@@ -494,10 +457,10 @@ private theorem fold_meanTrace_of_harmonic_conformal
   have htrace := secondFundamentalForm_disk_coordinate_trace_eq_zero_of_tension_eq_zero
     (N) gN g F hFinterior hmetric z (htension z z.property)
   dsimp only [gN] at htrace
-  have hb : ImmersedDiskDivergence.gramB g F z = 0 := (hconf z z.property).1
-  have hac : ImmersedDiskDivergence.gramA g F z =
-      ImmersedDiskDivergence.gramC g F z := (hconf z z.property).2
-  unfold ImmersedDiskDivergence.inducedMeanTrace
+  have hb : MinimalSurface.Variation.gramB g F z = 0 := (hconf z z.property).1
+  have hac : Geometry.diskMapConformalCoefficient g F z =
+      MinimalSurface.Variation.gramC g F z := (hconf z z.property).2
+  unfold MinimalSurface.Variation.inducedMeanTrace
   simp only [hb, ← hac, mul_zero, zero_smul, sub_zero, ← smul_add, htrace, smul_zero]
 
 private theorem fold_sheet_flux_of_mean_zero
@@ -511,7 +474,7 @@ private theorem fold_sheet_flux_of_mean_zero
       (hFinterior : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : openHalfDisk p r => F q))
       (hiFinterior : ∀ z : openHalfDisk p r, Function.Injective
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun q : openHalfDisk p r => F q) z)),
-      ∀ z : openHalfDisk p r, ImmersedDiskDivergence.inducedMeanTrace
+      ∀ z : openHalfDisk p r, MinimalSurface.Variation.inducedMeanTrace
         (openHalfDisk p r) g F hFinterior hiFinterior z = 0)
     (Y : ∀ x : M, TangentSpace 𝓘(ℝ, E) x)
     (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
@@ -534,7 +497,7 @@ private theorem fold_sheet_flux_of_mean_zero
         (fun q hq => ⟨(show 0 < q.im from hq.1).le, Metric.ball_subset_closedBall hq.2⟩)
     rw [← mfderivWithin_of_mem_nhds hS]
     exact hi z (mem_of_mem_nhds hS)
-  exact integral_actual_halfdisk_ambient_divergence_eq_outward_conormal_flux g F p hr
+  exact integral_halfdisk_ambient_divergence_eq_outward_conormal_flux g F p hr
     hF hi hFinterior (hminimal hFinterior hiFinterior) Y hY havoid
 
 private theorem exists_flow_of_supported_fold_field
@@ -549,39 +512,35 @@ private theorem exists_flow_of_supported_fold_field
       (∀ t y, y ∉ tsupport Y → Φ t y = y) ∧
       (∀ t, MapsTo (Φ t) W W) ∧
       ∀ y, (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t => Φ t y) 0 (1 : ℝ) : E) = Y y := by
-  classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let hc := Analysis.ODE.exists_globalIntegralCurve_of_compactSupport Y hY hYc.isCompact
-  choose Φ hΦ hΦinv using Analysis.ODE.globalFlow_diffeomorph_of_complete Y hY hc
-  have hsm : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
-      (fun q : ℝ × M => Φ q.1 q.2) :=
-    (Analysis.ODE.contMDiff_globalFlow_joint_of_complete Y hY hc).congr
-      (fun q => hΦ q.1 q.2)
-  have hzero (y : M) : Φ 0 y = y :=
-    (hΦ 0 y).trans (Analysis.ODE.curveAt_zero Y hc y)
-  have hfix (t : ℝ) (y : M) (hy : y ∉ tsupport Y) : Φ t y = y := by
-    rw [hΦ t y]
-    exact Analysis.ODE.curveAt_eq_self_of_not_mem_tsupport Y hY hc hy t
-  have hmaps (t : ℝ) : MapsTo (Φ t) W W := by
-    intro y hy
+  let Φ : ℝ → Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) M M ∞ :=
+    fun t => Diffeomorph.compactSupportFlow Y hY hYc t
+  refine ⟨Φ, ?_, ?_, ?_, ?_, ?_⟩
+  · simpa only [Φ] using Diffeomorph.contMDiff_compactSupportFlow Y hY hYc
+  · intro y
+    change (Diffeomorph.compactSupportFlow Y hY hYc 0) y = y
+    rw [Diffeomorph.compactSupportFlow_zero Y hY hYc]
+    rfl
+  · intro t y hy
+    exact (Diffeomorph.compactSupportFlow_eqOn_compl_tsupport Y hY hYc t).1 (by simpa using hy)
+  · intro t y hy
     by_contra hnot
     have hout : Φ t y ∉ tsupport Y := fun hp => hnot (hYW hp)
-    have heq : Φ t y = y := (Φ t).injective (hfix t (Φ t y) hout)
-    exact hnot (heq.symm ▸ hy)
-  refine ⟨Φ, hsm, hzero, hfix, hmaps, ?_⟩
-  intro y
-  have heq : (fun t => Φ t y) = Analysis.ODE.curveAt Y hc y :=
-    funext (fun t => hΦ t y)
-  have hd : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-      (Analysis.ODE.curveAt Y hc y) 0 (1 : ℝ) : E) =
-      Y (Analysis.ODE.curveAt Y hc y 0) := by
-    refine (congrArg (fun A : ℝ →L[ℝ] E => A (1 : ℝ))
-      (Analysis.ODE.curveAt_integralCurve Y hc y 0).mfderiv).trans ?_
-    change (1 : ℝ) • (Y (Analysis.ODE.curveAt Y hc y 0) : E) =
-      Y (Analysis.ODE.curveAt Y hc y 0)
-    exact one_smul ℝ _
-  rw [heq]
-  exact hd.trans (congrArg (fun z => (Y z : E)) (Analysis.ODE.curveAt_zero Y hc y))
+    have heq : Φ t (Φ t y) = Φ t y :=
+      (Diffeomorph.compactSupportFlow_eqOn_compl_tsupport Y hY hYc t).1 (by simpa using hout)
+    have hfix : Φ t y = y := (Φ t).injective heq
+    exact hnot (by rw [hfix]; exact hy)
+  · intro y
+    have hcurve := Diffeomorph.isMIntegralCurve_compactSupportFlow Y hY hYc y
+    have hd := (hcurve 0).mfderiv
+    have h := congrArg (fun L : ℝ →L[ℝ] E => L (1 : ℝ)) hd
+    have h0 : (fun t : ℝ => (Diffeomorph.compactSupportFlow Y hY hYc t) y) 0 = y := by
+      change (Diffeomorph.compactSupportFlow Y hY hYc 0) y = y
+      rw [Diffeomorph.compactSupportFlow_zero Y hY hYc]
+      rfl
+    rw [h0] at h
+    have h1 : (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (Y y)) (1 : ℝ) = Y y := by
+      rw [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul]
+    exact h.trans h1
 
 private theorem exists_supported_flow_of_fold_mean_zero
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
@@ -598,13 +557,13 @@ private theorem exists_supported_flow_of_fold_mean_zero
       (hF : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : openHalfDisk p r => (diskExtension u) q))
       (hiF : ∀ z : openHalfDisk p r, Function.Injective
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun q : openHalfDisk p r => (diskExtension u) q) z)),
-      ∀ z : openHalfDisk p r, ImmersedDiskDivergence.inducedMeanTrace
+      ∀ z : openHalfDisk p r, MinimalSurface.Variation.inducedMeanTrace
         (openHalfDisk p r) g (diskExtension u) hF hiF z = 0)
     (hminimalr : ∀ r : ℝ, 0 < r → r ≤ R → ∀
       (hF : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : openHalfDisk p r => (diskExtension u ∘ conj) q))
       (hiF : ∀ z : openHalfDisk p r, Function.Injective
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun q : openHalfDisk p r => (diskExtension u ∘ conj) q) z)),
-      ∀ z : openHalfDisk p r, ImmersedDiskDivergence.inducedMeanTrace
+      ∀ z : openHalfDisk p r, MinimalSurface.Variation.inducedMeanTrace
         (openHalfDisk p r) g (diskExtension u ∘ conj) hF hiF z = 0)
     (hpW : diskExtension u (p : ℂ) ∈ interior W)
     (hfold : inwardConormalWithin g (diskExtension u) (closedHalfDisk p R) (p : ℂ) +
@@ -690,8 +649,6 @@ private theorem exists_supported_flow_of_fold_mean_zero
     rw [hS, hflux₁, hflux₂]
     exact hnegative
 
-
-/-- Conformal-parameter specialization; copying charts need not satisfy these coordinate hypotheses. -/
 theorem exists_supported_flow_of_nonzero_fold
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {W : Set M} {p R : ℝ} (hR : 0 < R)
@@ -738,10 +695,6 @@ theorem exists_supported_flow_of_nonzero_fold
       (fun q hq => hconfr q ⟨hq.1, (Metric.mem_ball.mp hq.2).trans_le hrR⟩)
       (fun q hq => htensionr q ⟨hq.1, (Metric.mem_ball.mp hq.2).trans_le hrR⟩) z
 
-/-- The literal folded disk may use arbitrary smooth source coordinates.
-Geometric minimality of both actual open half-sheets is derived from their
-identities with reparameterizations of the original harmonic conformal map.
-No conformality or flat-source harmonicity of the copied coordinates is assumed. -/
 theorem exists_supported_flow_of_reparametrized_nonzero_fold
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     (U₀ : ℂ → M) (ψ₁ ψ₂ : ℂ → ℂ)
@@ -818,10 +771,6 @@ theorem exists_supported_flow_of_reparametrized_nonzero_fold
       (fun q hq => hmaps₂ (hopen hq)) hbij hF hiF
       (fun q hq => heq₂ (hopen hq)) hconf₀ htension₀ z
 
-/-- The two actual halves of one literal folded disk may be reparameterized
-from different harmonic conformal maps in the same original metric. This is the
-replacement-filling variant: geometric minimality is proved independently for
-each half before applying the same supported fold variation. -/
 theorem exists_supported_flow_of_nonzero_fold_of_two_reparametrizations
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     (U₁ U₂ : ℂ → M) (ψ₁ ψ₂ : ℂ → ℂ)

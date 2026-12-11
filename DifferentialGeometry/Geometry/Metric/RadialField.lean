@@ -1,12 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.Radial
-import Mathlib.Analysis.Normed.Module.Normalize
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import DifferentialGeometry.Geometry.Metric.Radial
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 noncomputable section
 
 open Set NormedSpace
 open scoped InnerProductSpace ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n : ℕ∞ω}
@@ -102,8 +107,12 @@ theorem radialBilinearField_upper_bound (a : ℝ → ℝ) {x : E} (hx : x ≠ 0)
   radialBilinearForm_upper_bound (norm_normalize hx) _ v
 
 theorem inner_sq_le_radialBilinearField (a : ℝ → ℝ) {x : E} (hx : x ≠ 0) (v : E) :
-    ⟪NormedSpace.normalize x, v⟫_ℝ ^ 2 ≤ radialBilinearField a x v v :=
-  inner_sq_le_radialBilinearForm (norm_normalize hx) (sq_nonneg _) v
+    ⟪NormedSpace.normalize x, v⟫_ℝ ^ 2 ≤ radialBilinearField a x v v := by
+  rw [radialBilinearField, radialBilinearForm_apply, real_inner_self_eq_norm_sq]
+  have hinner : ⟪NormedSpace.normalize x, v⟫_ℝ ^ 2 ≤ ‖v‖ ^ 2 := by
+    simpa [real_inner_self_eq_norm_sq, norm_normalize hx, pow_two] using
+      real_inner_mul_inner_self_le (NormedSpace.normalize x) v
+  nlinarith [mul_nonneg (sq_nonneg (a ‖x‖ / ‖x‖)) (sub_nonneg.mpr hinner)]
 
 theorem radialBilinearField_linearIsometry
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -122,4 +131,42 @@ theorem radialBilinearField_polar (a : ℝ → ℝ) {e : E} (he : ‖e‖ = 1)
     normalize_eq_self_of_norm_eq_one he]
   exact radialBilinearForm_polar he hv hw hr.ne' (a r) s t
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric
+
+namespace DifferentialGeometry.Geometry.Metric
+
+theorem norm_sq_le_radial_metric {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (g : E → E →L[ℝ] E →L[ℝ] ℝ) (a : ℝ → ℝ) {K : ℝ}
+    (hK : Real.pi / 2 ≤ K) (h0 : ∀ v w : E, g 0 v w = ⟪v, w⟫_ℝ)
+    (hne : ∀ x, x ≠ 0 → ∀ v w : E,
+      g x v w = DifferentialGeometry.Geometry.Metric.radialBilinearField a x v w)
+    (ha : ∀ r, 0 < r → r ≤ K → r / K ≤ a r) {x v : E} (hx : ‖x‖ ≤ K) :
+    ‖v‖ ^ 2 ≤ K ^ 2 * g x v v := by
+  have hKpos : 0 < K := lt_of_lt_of_le (by positivity : (0 : ℝ) < Real.pi / 2) hK
+  have hK1 : 1 ≤ K := by
+    have hpi := Real.pi_gt_three
+    linarith
+  by_cases hx0 : x = 0
+  · subst x
+    rw [h0 v v, real_inner_self_eq_norm_sq]
+    have h1 : 1 ≤ K ^ 2 := by nlinarith
+    nlinarith [sq_nonneg ‖v‖]
+  · have hr : 0 < ‖x‖ := norm_pos_iff.mpr hx0
+    have hlow := DifferentialGeometry.Geometry.Metric.radialBilinearField_lower_bound a hx0 v
+    have hw := ha ‖x‖ hr hx
+    have hq0 : 1 / K ≤ a ‖x‖ / ‖x‖ := by
+      rw [le_div_iff₀ hr, one_div_mul_eq_div]
+      exact hw
+    have hq : (1 / K) ^ 2 ≤ (a ‖x‖ / ‖x‖) ^ 2 :=
+      pow_le_pow_left₀ (by positivity) hq0 2
+    have hK1' : (1 / K) ^ 2 ≤ 1 := by
+      rw [div_pow, one_pow]
+      exact div_le_one_of_le₀ (by nlinarith) (by positivity)
+    have hmin : (1 / K) ^ 2 ≤ min ((a ‖x‖ / ‖x‖) ^ 2) 1 := le_min hq hK1'
+    have h1 : (1 / K) ^ 2 * ‖v‖ ^ 2 ≤ g x v v := by
+      rw [hne x hx0 v v]
+      exact (mul_le_mul_of_nonneg_right hmin (sq_nonneg _)).trans hlow
+    calc ‖v‖ ^ 2 = K ^ 2 * ((1 / K) ^ 2 * ‖v‖ ^ 2) := by field_simp
+      _ ≤ K ^ 2 * g x v v := mul_le_mul_of_nonneg_left h1 (sq_nonneg K)
+
+end DifferentialGeometry.Geometry.Metric

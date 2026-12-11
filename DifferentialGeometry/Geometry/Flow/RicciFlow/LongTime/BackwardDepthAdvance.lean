@@ -1,0 +1,78 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
+
+public section
+
+open DifferentialGeometry.Geometry.Comparison
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.Geometry.Comparison.Volume.Model
+open DifferentialGeometry.RicciFlow
+open scoped NNReal Manifold ContDiff
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+theorem child_select {w ε : ℝ} (hw : 0 < w) (hε : 0 < ε) :
+    ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 / 4 ∧
+      ∀ (H : EventData.ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon) (p : (H.stageAt v).Carrier)
+        (r : ℝ), 0 < r →
+        (∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v) p r,
+          SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r ^ 2)⁻¹)) →
+        ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤
+          DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) p (r / 4) →
+        ∃ y : (H.stageAt v).Carrier,
+          y ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v) p (r / 4) ∧
+          ∀ r' : ℝ, 0 < r' → r' ≤ θ * r →
+            (∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v) y r',
+              SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r' ^ 2)⁻¹)) ∧
+            (∀ z ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v) y r',
+              ∀ ρ : ℝ, 0 < ρ → ρ ≤ r' →
+                ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
+                  DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage v) v) z ρ) := by
+  obtain ⟨θ₀, hθ₀, hG1⟩ := almost_euclidean_subball.{u} (w / 10) (by positivity) ε hε
+  refine ⟨min (1 / 4) (θ₀ / 4), lt_min (by norm_num) (by positivity), min_le_left _ _, ?_⟩
+  intro H v p r hr hsec hvol
+  set g := H.stageMetric (H.activeStage v) v
+  have hr4 : 0 < r / 4 := by positivity
+  have hsec4 : ∀ q ∈ riemannianBallOf g p (r / 4),
+      SectionalBoundedBelowAt g q (-((r / 4) ^ 2)⁻¹) := by
+    intro q hq
+    refine (hsec q (riemannianBallOf_mono g p (by linarith) hq)).mono ?_
+    have h1 : (r ^ 2)⁻¹ ≤ ((r / 4) ^ 2)⁻¹ :=
+      inv_anti₀ (by positivity) (by nlinarith)
+    linarith
+  have hvol' : ENNReal.ofReal (w / 10 * (r / 4) ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p (r / 4) := by
+    have he : w / 10 * (r / 4) ^ 3 = w * (r / 4) ^ 3 / 10 := by ring
+    rw [he]; exact hvol
+  obtain ⟨y, hysub, hyvol⟩ := hG1 _ g p (r / 4) hr4 hsec4 hvol'
+  have hθr : ∀ r' : ℝ, r' ≤ min (1 / 4) (θ₀ / 4) * r → r' ≤ θ₀ * (r / 4) := by
+    intro r' h
+    have := mul_le_mul_of_nonneg_right (min_le_right (1 / 4 : ℝ) (θ₀ / 4)) hr.le
+    linarith
+  have hr'r : ∀ r' : ℝ, r' ≤ min (1 / 4) (θ₀ / 4) * r → r' ≤ r := by
+    intro r' h
+    have := mul_le_mul_of_nonneg_right (min_le_left (1 / 4 : ℝ) (θ₀ / 4)) hr.le
+    linarith
+  refine ⟨y, hysub (mem_riemannianBallOf_self g y (by positivity)), fun r' hr' hr'θ => ⟨?_, ?_⟩⟩
+  · intro q hq
+    have hq1 : q ∈ riemannianBallOf g y (θ₀ * (r / 4)) :=
+      riemannianBallOf_mono g y (hθr r' hr'θ) hq
+    have hq2 : q ∈ riemannianBallOf g p r :=
+      riemannianBallOf_mono g p (by linarith) (hysub hq1)
+    refine (hsec q hq2).mono ?_
+    have h1 : (r ^ 2)⁻¹ ≤ (r' ^ 2)⁻¹ :=
+      inv_anti₀ (by positivity) (pow_le_pow_left₀ hr'.le (hr'r r' hr'θ) 2)
+    linarith
+  · intro z hz ρ hρ hρr'
+    exact hyvol z (riemannianBallOf_mono g y (hθr r' hr'θ) hz) ρ hρ
+      (hρr'.trans (hθr r' hr'θ))
+
+end DifferentialGeometry.RicciFlow.LongTime

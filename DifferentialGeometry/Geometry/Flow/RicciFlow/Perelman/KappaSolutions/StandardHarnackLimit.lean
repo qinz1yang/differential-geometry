@@ -1,16 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceScalarPositive
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalHarnack
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceScalarPositive
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalHarnack
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -19,7 +21,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance standardHarnackTopology : TopologicalSpace F.M := F.topology
 local instance standardHarnackCharted : ChartedSpace H F.M := F.charted
@@ -35,23 +37,23 @@ private theorem ancientKappa_toKLim_of_rmNormSqBound
     (hbound : PointedFlowRmNormSqBounded (I := I) F B) : KLim kappa F := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have hcomplete : ∀ t ∈ D.carrier,
-      RiemannianMetricComplete (I := I) (F.S.base.metric t) := by
+      RiemannianMetricComplete (I := I) (F.S.metric t) := by
     intro t ht
     exact ⟨hF.complete t ht⟩
   have hcurv : ∀ a b : ℝ, Set.Icc a b ⊆ D.carrier →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : F.M,
-        Tensor0SBundle.normSq0S (I := I) (F.S.base.metric t) x 4 (F.S.base.rm04 t x) ≤ C := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (F.S.metric t) x 4 (F.S.rm04 t x) ≤ C := by
     intro a b hslab
     exact ⟨B, fun t ht x => hbound t (hslab ht) x⟩
   have hR : ∀ t ∈ D.carrier, ∀ x : F.M,
-      metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     intro t ht x
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
     have h := hF.nonnegativeCurvatureOperator t ht x n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval,
-      metricAlgebraicCurvatureTensorAt, tensor04StandardAt, SolutionFamily.rm04,
+      metricAlgebraicCurvatureTensorAt, tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply] using h
   refine
     { dimension_ge_two := hdim
@@ -93,6 +95,6 @@ theorem ancientKappaThree_toKLim {kappa : ℝ}
   obtain ⟨C, _, hbound⟩ := ancientKappa_rmNormSqBounded F hdim hF
   exact ancientKappa_toKLim_of_rmNormSqBound F hF (by omega) hbound
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

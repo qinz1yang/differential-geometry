@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Real.GeometricEndpointAverage
-import DifferentialGeometry.Geometry.Metric.CurveEnergy
+module
+
+public import DifferentialGeometry.Analysis.Real.DiscreteEnergyAverage
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 open Set MeasureTheory
 open scoped _root_.Manifold ContDiff BigOperators
@@ -101,4 +105,4 @@ theorem exists_riemannianEDistOf_sq_div_le_curveEnergy
   rw [hsum n] at havg
   simpa only [d, t, div_pow, Real.sq_sqrt hL.le, div_div] using havg
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Comparison

@@ -1,32 +1,47 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedPieces
+module
 
-/-!
-# Closed cut systems with arbitrary compact pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedPieces
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.IntermediateValue
 
-Lane MS, tier MS4 (design `handoffs/20261004-design-ms-mixed-split.md` §3.3–3.4), the generic part.
-`MixedClosedSystem N kind` generalises lane N2c's `ClosedPieceSystem`
-(`Seifert/MoveSplitCappedPieces`) from product pieces `Pₖ × S¹` to arbitrary compact connected
-pieces modelled on `kind.model` with their own half collars exhausting their boundaries, as in
-`EmbeddedCutSystem`; pieces and seams are indexed by finite types. This is the form of the capped
-manifold after a mixed split: the passive old pieces (frozen or product) are not products in the
-same model, the two capped solid tori are.
-
-On a closed, possibly disconnected `N` every piece and every seam lies in one component
-(`mk_map`, `mk_seam`); `restrict` is the system of one component `K`, and `toCutSystem` reindexes
-a system of a connected closed manifold through `Fintype.equivFin` into an `EmbeddedCutSystem` of
-its carrier. The seam counts of two components exhausting all seams add up
-(`card_seam_restrict_add`). The proofs are those of `ClosedPieceSystem` with the product chart
-replaced by the piece itself.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 universe u
 
@@ -62,9 +77,9 @@ structure MixedClosedSystem (M : Type u) [TopologicalSpace M]
   seam : Seam → PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) M ∞
   seam_source : ∀ c, (seam c).source = signedCollarSource
   seam_neg : ∀ c (t : Torus) s (hs : s ≤ 0), -1 < s → seam c (t, s) =
-    map (side c true).1 (collar _ (side c true).2 (t, halfPoint (-s) (neg_nonneg.2 hs)))
+    map (side c true).1 (collar _ (side c true).2 (t, halfSpacePoint (-s) (neg_nonneg.2 hs)))
   seam_pos : ∀ c (t : Torus) s (hs : 0 ≤ s), s < 1 → seam c (t, s) =
-    map (side c false).1 (collar _ (side c false).2 (matching c t, halfPoint s hs))
+    map (side c false).1 (collar _ (side c false).2 (matching c t, halfSpacePoint s hs))
   overlap : ∀ i i' q q', map i q = map i' q' →
     (⟨i, q⟩ : Σ i, Part i) = ⟨i', q'⟩ ∨ ∃ c t, map i q = seam c (t, 0)
 
@@ -104,7 +119,7 @@ theorem collarPoint_portEquiv_symm (p : Torus × EuclideanHalfSpace 1)
   rw [← h]
   rfl
 
-def toCutSystem : EmbeddedCutSystem (NoCuts.carrier A) kind where
+def toCutSystem : EmbeddedCutSystem (Geometrization.carrier A) kind where
   count := Fintype.card P.Piece
   count_pos := Fintype.card_pos_iff.mpr P.nonempty
   Piece j := P.Part (P.pieceEquiv j)
@@ -145,7 +160,7 @@ def toCutSystem : EmbeddedCutSystem (NoCuts.carrier A) kind where
     (P.collarPoint_portEquiv_symm _ _).symm
   seam_pos c t s hs h1 := (P.seam_pos _ t s hs h1).trans
     (P.collarPoint_portEquiv_symm _ _).symm
-  seam_interior c x _ := ClosedPieceSystem.interior_mem x
+  seam_interior c x _ := BoundarylessManifold.isInteriorPoint
   external_local i := i.elim0
   overlap j j' q q' hq := by
     rcases P.overlap _ _ q q' hq with he | he
@@ -184,7 +199,7 @@ theorem pieceComp_side (c : P.Seam) : ∀ b, P.pieceComp (P.side c b).1 = P.seam
   | false => by
     have h1 := P.seam_neg c 1 0 le_rfl (by norm_num)
     have h2 := P.seam_pos c 1 0 le_rfl one_pos
-    rw [← P.mk_map _ (P.collar _ (P.side c false).2 (P.matching c 1, halfPoint 0 le_rfl)), ← h2,
+    rw [← P.mk_map _ (P.collar _ (P.side c false).2 (P.matching c 1, halfSpacePoint 0 le_rfl)), ← h2,
       h1, P.mk_map]
     rfl
 
@@ -228,7 +243,7 @@ theorem seam_target_subset (K : ConnectedComponents N.Carrier)
     (c : {c : P.Seam // P.seamComp c = K}) :
     (P.seam c.1).target ⊆ (N.componentOpen K : Set N.Carrier) := by
   intro y hy
-  exact ClosedPieceSystem.mem_componentOpen ((P.mk_seam_target c.1 hy).trans c.2)
+  exact (ClosedOrientedManifold.mem_componentSet N K y).mpr ((P.mk_seam_target c.1 hy).trans c.2)
 
 theorem seam_mem (K : ConnectedComponents N.Carrier) (c : {c : P.Seam // P.seamComp c = K})
     {p : Torus × ℝ} (hp : p ∈ (P.seam c.1).source) : P.seam c.1 p ∈ N.componentOpen K :=
@@ -322,10 +337,20 @@ def restrict (K : ConnectedComponents N.Carrier) (hK : ∃ i, P.pieceComp i = K)
       refine ⟨⟨c, hcK⟩, t, Subtype.ext ?_⟩
       exact hc.trans (codRestrictOpens_apply _ _ _ (P.seam_mem K ⟨c, hcK⟩ h0)).symm
 
-open Classical in
-theorem card_seam_restrict (K : ConnectedComponents N.Carrier) (hK : ∃ i, P.pieceComp i = K) :
-    Fintype.card (P.restrict K hK).Seam = Fintype.card {c : P.Seam // P.seamComp c = K} :=
-  Fintype.card_congr (Equiv.refl _)
+end Component
+
+end MixedClosedSystem
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+
+universe u
+
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedClosedSystem
+
+variable {kind : CarrierModel}
+variable {N : ClosedOrientedManifold.{u} 3} (P : MixedClosedSystem.{u} N.Carrier kind)
 
 open Classical in
 theorem card_seam_restrict_add (K₁ K₂ : ConnectedComponents N.Carrier) (hne : K₁ ≠ K₂)
@@ -334,7 +359,12 @@ theorem card_seam_restrict_add (K₁ K₂ : ConnectedComponents N.Carrier) (hne 
     Fintype.card (P.restrict K₁ h₁).Seam + Fintype.card (P.restrict K₂ h₂).Seam =
       Fintype.card P.Seam := by
   classical
-  rw [card_seam_restrict, card_seam_restrict]
+  rw [show Fintype.card (P.restrict K₁ h₁).Seam =
+        Fintype.card {c : P.Seam // P.seamComp c = K₁} from
+      Fintype.card_congr (Equiv.refl _),
+    show Fintype.card (P.restrict K₂ h₂).Seam =
+        Fintype.card {c : P.Seam // P.seamComp c = K₂} from
+      Fintype.card_congr (Equiv.refl _)]
   have e : {c : P.Seam // P.seamComp c = K₂} ≃ {c : P.Seam // ¬ P.seamComp c = K₁} :=
     Equiv.subtypeEquivRight fun c => by
       constructor
@@ -345,8 +375,4 @@ theorem card_seam_restrict_add (K₁ K₂ : ConnectedComponents N.Carrier) (hne 
   rw [Fintype.card_congr e, Fintype.card_subtype_compl, Nat.add_sub_cancel' (by
     exact Fintype.card_subtype_le _)]
 
-end Component
-
-end MixedClosedSystem
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

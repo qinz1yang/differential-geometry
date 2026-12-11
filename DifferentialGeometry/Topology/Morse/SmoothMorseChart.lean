@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.Morse.SmoothNormalForm
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+module
+
+public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+public import DifferentialGeometry.Topology.Morse.SmoothNormalForm
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment
-open DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+open DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Morse
@@ -34,7 +38,7 @@ theorem exists_interior_morse_chart (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, 
   have hclosed (y : MorseModel n) (hy : morseNorm n y ≤ R) : y ∈ χ.source := by
     apply hball
     rw [Metric.mem_ball, dist_zero_right]
-    exact (supNorm_le_morseNorm y).trans hy |>.trans_lt hRr
+    exact (morseNorm_piNorm_le y).trans hy |>.trans_lt hRr
   have hsmall : Metric.ball (0 : MorseModel n) R ⊆ χ.source :=
     (Metric.ball_subset_ball hRr.le).trans hball
   let ε := R ^ 2 / 4

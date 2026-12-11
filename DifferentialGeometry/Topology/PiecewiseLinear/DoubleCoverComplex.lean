@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Covering.BoolCocycle
-import DifferentialGeometry.Topology.Covering.DoubleCoverComponents
-import DifferentialGeometry.Topology.Covering.SectionSplit
-import DifferentialGeometry.Topology.FiberBundle.FiniteClosed
-import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
-import Mathlib.Analysis.Convex.PathConnected
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import DifferentialGeometry.Topology.Covering.BoolCocycle
+public import DifferentialGeometry.Topology.Covering.DoubleCoverComponents
+public import DifferentialGeometry.Topology.Covering.SectionSplit
+public import DifferentialGeometry.Topology.FiberBundle.FiniteClosed
+public import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
+
+@[expose] public section
 
 noncomputable section
 
@@ -44,7 +48,7 @@ theorem face_of_mem_openStar {s : Finset E} (hs : s.Nonempty) {x : E}
   · intro w hw
     by_contra hwt
     exact (hx w hw).2 (mem_iUnion₂.mpr
-      ⟨t, ⟨ht, hwt⟩, openSimplex_subset_convexHull t hxt⟩)
+      ⟨t, ⟨ht, hwt⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hxt⟩)
   · exact ⟨v, hv⟩
 
 open Classical in
@@ -103,10 +107,6 @@ noncomputable def toBoolCocycle [Finite K.faces] (ε : SimplicialBoolCocycle K) 
     · exact hx.1.2
     · exact hx.2
 
-theorem isCoveringMap [Finite K.faces] (ε : SimplicialBoolCocycle K) :
-    IsCoveringMap ε.toBoolCocycle.toFiberBundleCore.proj :=
-  ε.toBoolCocycle.isCoveringMap_proj
-
 theorem card_fiber [Finite K.faces] (ε : SimplicialBoolCocycle K) (x : K.space) :
     Nat.card (ε.toBoolCocycle.toFiberBundleCore.proj ⁻¹' {x}) = 2 := by
   rw [Nat.card_congr
@@ -114,7 +114,7 @@ theorem card_fiber [Finite K.faces] (ε : SimplicialBoolCocycle K) (x : K.space)
       (ε.toBoolCocycle.toFiberBundleCore.mem_localTrivAt_baseSet x)).toEquiv]
   simp
 
-def deck [Finite K.faces] (ε : SimplicialBoolCocycle K)
+protected def deck [Finite K.faces] (ε : SimplicialBoolCocycle K)
     (z : ε.toBoolCocycle.toFiberBundleCore.TotalSpace) :
     ε.toBoolCocycle.toFiberBundleCore.TotalSpace :=
   ⟨z.1, !z.2⟩
@@ -131,7 +131,7 @@ theorem deck_ne_self [Finite K.faces] (ε : SimplicialBoolCocycle K)
   have hs := congrArg
     (fun w : ε.toBoolCocycle.toFiberBundleCore.TotalSpace => w.2) h
   rcases z with ⟨z, side⟩
-  cases side <;> simp [deck] at hs
+  cases side <;> simp [SimplicialBoolCocycle.deck] at hs
 
 theorem fiber_cases [Finite K.faces] (ε : SimplicialBoolCocycle K)
     (x y : ε.toBoolCocycle.toFiberBundleCore.TotalSpace)
@@ -142,7 +142,7 @@ theorem fiber_cases [Finite K.faces] (ε : SimplicialBoolCocycle K)
   rcases y with ⟨y, t⟩
   change y = x at h
   subst y
-  cases s <;> cases t <;> simp [deck]
+  cases s <;> cases t <;> simp [SimplicialBoolCocycle.deck]
 
 theorem deck_chart [Finite K.faces] (ε : SimplicialBoolCocycle K)
     (i : {v // {v} ∈ K.faces})
@@ -157,7 +157,8 @@ theorem deck_continuous [Finite K.faces] (ε : SimplicialBoolCocycle K) :
   rw [continuous_iff_continuousAt]
   intro z
   rw [FiberBundle.continuousAt_totalSpace Bool]
-  refine ⟨ε.isCoveringMap.continuous.continuousAt, ?_⟩
+  refine ⟨(FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)).continuous.continuousAt, ?_⟩
   let T := ε.toBoolCocycle.toFiberBundleCore.localTrivAt z.1
   have hT : ContinuousAt
       (fun w : ε.toBoolCocycle.toFiberBundleCore.TotalSpace => (T w).2) z :=
@@ -172,8 +173,8 @@ def openStarVertex (v : {v // {v} ∈ K.faces}) :
   ⟨⟨v, openStar_subset_space K v (mem_openStar_self v.2)⟩, mem_openStar_self v.2⟩
 
 theorem mem_openStar_of_mem_openSimplex {t : Finset E} (ht : t ∈ K.faces) {x v : E}
-    (hx : x ∈ openSimplex t) (hv : v ∈ t) : x ∈ openStar K v :=
-  ⟨K.convexHull_subset_space ht (openSimplex_subset_convexHull t hx),
+    (hx : x ∈ Analysis.Convex.openSimplex t) (hv : v ∈ t) : x ∈ openStar K v :=
+  ⟨K.convexHull_subset_space ht (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hx),
     notMem_avoidingUnion_of_mem_openSimplex K ht hx hv⟩
 
 open Classical in
@@ -226,11 +227,11 @@ theorem isCoboundary_of_section [Finite K.faces] (ε : SimplicialBoolCocycle K)
     K.down_closed hab (by simp) (Finset.singleton_nonempty b)
   let i : {v // {v} ∈ K.faces} := ⟨a, ha⟩
   let j : {v // {v} ∈ K.faces} := ⟨b, hb⟩
-  have hopen : ({a, b} : Finset E).centroid ℝ id ∈ openSimplex {a, b} :=
+  have hopen : ({a, b} : Finset E).centroid ℝ id ∈ Analysis.Convex.openSimplex {a, b} :=
     centroid_mem_openSimplex (K.nonempty_of_mem_faces hab)
   let x : K.space :=
     ⟨({a, b} : Finset E).centroid ℝ id,
-      K.convexHull_subset_space hab (openSimplex_subset_convexHull _ hopen)⟩
+      K.convexHull_subset_space hab (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hopen)⟩
   have hxi : x ∈ C.baseSet i := by
     exact mem_openStar_of_mem_openSimplex hab hopen (by simp [i])
   have hxj : x ∈ C.baseSet j := by
@@ -262,7 +263,8 @@ theorem not_connectedSpace_of_isCoboundary [Finite K.faces] [Nonempty K.space]
     ¬ ConnectedSpace ε.toBoolCocycle.toFiberBundleCore.TotalSpace := by
   obtain ⟨s, hs⟩ := ε.exists_section_of_isCoboundary hε
   exact DifferentialGeometry.Topology.Covering.not_connected_of_double_cover_section
-    ε.isCoveringMap ε.deck ε.deck_continuous ε.deck_projects ε.deck_ne_self ε.fiber_cases s hs
+    (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) ε.deck ε.deck_continuous ε.deck_projects ε.deck_ne_self ε.fiber_cases s hs
 
 open Classical in
 theorem isCoboundary_of_not_connectedSpace [Finite K.faces] [ConnectedSpace K.space]
@@ -273,14 +275,15 @@ theorem isCoboundary_of_not_connectedSpace [Finite K.faces] [ConnectedSpace K.sp
     ⟨⟨Classical.choice inferInstance, false⟩⟩
   obtain ⟨s, hs⟩ :=
     DifferentialGeometry.Topology.Covering.exists_section_of_not_connected_double_cover
-      ε.isCoveringMap
+      (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber))
       (DifferentialGeometry.Topology.FiberBundle.isClosedMap_projection_of_finite
         ε.toBoolCocycle.toFiberBundleCore)
       ε.deck ε.fiber_cases hnot
   exact ε.isCoboundary_of_section s hs
 
 open Classical in
-theorem connectedSpace_iff [Finite K.faces] [ConnectedSpace K.space]
+protected theorem connectedSpace_iff [Finite K.faces] [ConnectedSpace K.space]
     (ε : SimplicialBoolCocycle K) :
     ConnectedSpace ε.toBoolCocycle.toFiberBundleCore.TotalSpace ↔ ¬ ε.IsCoboundary := by
   constructor

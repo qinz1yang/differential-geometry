@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+
+public section
 
 open Filter Function Set intervalIntegral
 open scoped ENNReal Topology InnerProductSpace
@@ -35,7 +40,7 @@ private theorem intervalIntegral_absolutelyContinuousOnInterval
   filter_upwards [hdisj] with (n, I) hnI
   obtain ⟨hnI1, hnI2⟩ := mem_ofPred_eq ▸ hnI
   simp only
-  rw [← integral_norm_eq_lintegral_enorm (h.aestronglyMeasurable_restrict_uIoc.restrict),
+  rw [← integral_norm_eq_lintegral_eNorm (h.aestronglyMeasurable_restrict_uIoc.restrict),
     integral_biUnion_finset _ (by simp +contextual [uIoc]) hnI2]
   · refine Finset.sum_le_sum (fun i hi ↦ ?_)
     rw [dist_eq_norm,
@@ -166,7 +171,7 @@ theorem norm_sq_sub_norm_sq_eq_two_inner (u : timeH1 X T) (hT : 0 ≤ T) :
   have hTmem : T ∈ Icc (0 : ℝ) T := ⟨hT, le_rfl⟩
   rw [u.norm_sq_sub_norm_sq_eq_two_intervalIntegral h0 hTmem,
     intervalIntegral.integral_of_le hT, ← integral_Icc_eq_integral_Ioc,
-    MeasureTheory.integral_const_mul, TimeSobolev.inner_def]
+    MeasureTheory.integral_const_mul, MeasureTheory.L2.inner_def]
   congr 1
   apply MeasureTheory.integral_congr_ae
   have hae := TimeSobolev.coeFn_ofContinuousOn u.continuousOn_toFun

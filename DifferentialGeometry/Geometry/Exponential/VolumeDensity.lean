@@ -1,22 +1,27 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
-import DifferentialGeometry.Geometry.Exponential.Variation.Radial
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Frame
-import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
-import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+public import DifferentialGeometry.Geometry.Exponential.Variation.Radial
+public import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
+public import DifferentialGeometry.Analysis.InnerProductSpace.GramDeterminant
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
+
+@[expose] public section
 
 noncomputable section
 
 open Set Manifold MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Exponential
 
-open Exponential NormalCoordinates Variation
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Exponential.Smoothness DifferentialGeometry.Geometry.Exponential.NormalCoordinates DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 
 section Normed
 
@@ -32,14 +37,14 @@ theorem paramDensity_expMap_eq_curveDensity
     paramDensity (I := I) g
         (fun b : E => expMap (I := I) g p (show TangentSpace I p from b)) v =
       curveDensity (I := I) g (radialCurve (I := I) g p v)
-        (fun i => radialJacobiField (I := I) g p v (chartModelBasis E i)) 1 := by
+        (fun i => Variation.radialJacobiField (I := I) g p v (chartModelBasis E i)) 1 := by
   unfold paramDensity curveDensity
   apply congrArg Real.sqrt
   apply congrArg Matrix.det
   ext i j
   simp only [paramGramMatrix_apply, curveGram, Matrix.of_apply]
-  rw [radialJacobiField_one (I := I) g p v _ hv,
-    radialJacobiField_one (I := I) g p v _ hv]
+  rw [Variation.radialJacobiField_one (I := I) g p v _ hv,
+    Variation.radialJacobiField_one (I := I) g p v _ hv]
   exact congrArg (fun y : M => g.inner y
     (show TangentSpace I y from
       (mfderiv 𝓘(ℝ, E) I
@@ -56,10 +61,10 @@ theorem curveDensity_radialJacobiField_basis
     (hv : (show TangentSpace I p from v) ∈ expDomain (I := I) g p)
     (B B' : Module.Basis ι ℝ E) :
     curveDensity (I := I) g (radialCurve (I := I) g p v)
-        (fun i => radialJacobiField (I := I) g p v (B' i)) 1 =
+        (fun i => Variation.radialJacobiField (I := I) g p v (B' i)) 1 =
       |B.det B'| *
         curveDensity (I := I) g (radialCurve (I := I) g p v)
-          (fun i => radialJacobiField (I := I) g p v (B i)) 1 := by
+          (fun i => Variation.radialJacobiField (I := I) g p v (B i)) 1 := by
   classical
   let F : E → M := fun w =>
     expMap (I := I) g p (show TangentSpace I p from w)
@@ -68,39 +73,64 @@ theorem curveDensity_radialJacobiField_basis
   let C : Matrix ι ι ℝ := B.toMatrix B'
   have hcoord (i : ι) : B' i = ∑ k, C k i • B k := by
     simpa only [C, Module.Basis.toMatrix_apply] using (B.sum_repr (B' i)).symm
-  have hcol (w : E) : radialJacobiField (I := I) g p v w 1 = L w := by
-    exact radialJacobiField_one (I := I) g p v w hv
-  have hjac : ∀ i, radialJacobiField (I := I) g p v (B' i) 1 =
-      ∑ k, C k i • radialJacobiField (I := I) g p v (B k) 1 := by
+  have hcol (w : E) : Variation.radialJacobiField (I := I) g p v w 1 = L w := by
+    exact Variation.radialJacobiField_one (I := I) g p v w hv
+  have hjac : ∀ i, Variation.radialJacobiField (I := I) g p v (B' i) 1 =
+      ∑ k, C k i • Variation.radialJacobiField (I := I) g p v (B k) 1 := by
     intro i
     rw [hcol, hcoord i, map_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [hcol]
     exact L.map_smul (C k i) (B k)
   simpa only [C, Module.Basis.det_apply] using
-    curveDensity_recomb (I := I) g (radialCurve (I := I) g p v)
-      (fun i => radialJacobiField (I := I) g p v (B i))
-      (fun i => radialJacobiField (I := I) g p v (B' i)) 1 C hjac
+    Comparison.Variation.Jacobi.curveDensity_recomb (I := I) g (radialCurve (I := I) g p v)
+      (fun i => Variation.radialJacobiField (I := I) g p v (B i))
+      (fun i => Variation.radialJacobiField (I := I) g p v (B' i)) 1 C hjac
 
 private theorem inner_radialJacobiField_self
     (g : SmoothRiemannianMetric I M) (p : M) (x w : E) {t : ℝ}
     (ht : (show TangentSpace I p from t • x) ∈ expDomain (I := I) g p) :
     g.inner (radialCurve (I := I) g p x t)
-      (radialJacobiField (I := I) g p x x t)
-      (radialJacobiField (I := I) g p x w t) = t ^ 2 * g.inner p x w := by
+      (Variation.radialJacobiField (I := I) g p x x t)
+      (Variation.radialJacobiField (I := I) g p x w t) = t ^ 2 * g.inner p x w := by
   let G : E →L[ℝ] E →L[ℝ] ℝ := g.inner (radialCurve (I := I) g p x t)
-  have hJ := radialJacobiField_self (I := I) g p x ht
+  have hJ := Variation.radialJacobiField_self (I := I) g p x ht
   have hpair : G
-      (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
-      (radialJacobiField (I := I) g p x w t) = t * g.inner p x w :=
-    inner_curveVelocity_radialJacobiField (I := I) g p x w ht
-  let v : E := curveVelocity (I := I) (radialCurve (I := I) g p x) t
-  let z : E := radialJacobiField (I := I) g p x w t
-  have hJ' : (radialJacobiField (I := I) g p x x t : E) = t • v := hJ
-  change G (radialJacobiField (I := I) g p x x t) z = _
+      (Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p x) t)
+      (Variation.radialJacobiField (I := I) g p x w t) = t * g.inner p x w :=
+    Variation.inner_curveVelocity_radialJacobiField (I := I) g p x w ht
+  let v : E := Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p x) t
+  let z : E := Variation.radialJacobiField (I := I) g p x w t
+  have hJ' : (Variation.radialJacobiField (I := I) g p x x t : E) = t • v := hJ
+  change G (Variation.radialJacobiField (I := I) g p x x t) z = _
   rw [hJ', G.map_smul, _root_.smul_apply, smul_eq_mul]
   rw [show G v z = t * g.inner p x w from hpair]
   ring
+
+omit [I.Boundaryless] [T2Space (TangentBundle I M)] in
+private theorem curveGram_eq_gram
+    {ι : Type*}
+    (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
+    (V : ι → ∀ t, TangentSpace I (γ t)) (t : ℝ) :
+    letI : InnerProductSpace.Core ℝ (TangentSpace I (γ t)) :=
+      (tangentMetricData (I := I) g (γ t)).metric.toCore
+    letI : NormedAddCommGroup (TangentSpace I (γ t)) :=
+      @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I (γ t)) _ _ _
+        (tangentMetricData (I := I) g (γ t)).metric.toCore
+    letI : InnerProductSpace ℝ (TangentSpace I (γ t)) :=
+      @InnerProductSpace.ofCore ℝ (TangentSpace I (γ t)) _ _ _
+        (tangentMetricData (I := I) g (γ t)).metric.toCore.toCore
+    curveGram (I := I) g γ V t = Matrix.gram ℝ (fun i => V i t) := by
+  let D := (tangentMetricData (I := I) g (γ t)).metric
+  let _ : InnerProductSpace.Core ℝ (TangentSpace I (γ t)) := D.toCore
+  let _ : NormedAddCommGroup (TangentSpace I (γ t)) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I (γ t)) _ _ _ D.toCore
+  let _ : InnerProductSpace ℝ (TangentSpace I (γ t)) :=
+    @InnerProductSpace.ofCore ℝ (TangentSpace I (γ t)) _ _ _ D.toCore.toCore
+  ext i j
+  change (g.inner (γ t)) (V i t) (V j t) = inner ℝ (V i t) (V j t)
+  rw [← MetricData.TangentMetricData.realizes_inner (tangentMetricData (I := I) g (γ t))]
+  exact (DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (V i t) (V j t)).symm
 
 theorem curveGram_det_radialJacobiField_option
     {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -108,16 +138,67 @@ theorem curveGram_det_radialJacobiField_option
     (ht : (show TangentSpace I p from t • x) ∈ expDomain (I := I) g p)
     (hperp : ∀ i, g.inner p x (w i) = 0) :
     (curveGram (I := I) g (radialCurve (I := I) g p x)
-      (fun o => radialJacobiField (I := I) g p x (Option.elim o x w)) t).det =
+      (fun o => Variation.radialJacobiField (I := I) g p x (Option.elim o x w)) t).det =
       t ^ 2 * g.inner p x x *
         (curveGram (I := I) g (radialCurve (I := I) g p x)
-          (fun i => radialJacobiField (I := I) g p x (w i)) t).det := by
-  have h := curveGram_det_option (I := I) g (radialCurve (I := I) g p x)
-    (fun o => radialJacobiField (I := I) g p x (Option.elim o x w)) t (fun i => by
-      simpa only [Option.elim_none, Option.elim_some, hperp i, mul_zero] using!
-        inner_radialJacobiField_self (I := I) g p x (w i) ht)
-  simpa only [Option.elim_none, Option.elim_some,
-    inner_radialJacobiField_self (I := I) g p x x ht] using! h
+          (fun i => Variation.radialJacobiField (I := I) g p x (w i)) t).det := by
+  classical
+  let Vfun : Option ι → ∀ s, TangentSpace I (radialCurve (I := I) g p x s) :=
+    fun o => Variation.radialJacobiField (I := I) g p x (Option.elim o x w)
+  let Wfun : ι → ∀ s, TangentSpace I (radialCurve (I := I) g p x s) :=
+    fun i => Variation.radialJacobiField (I := I) g p x (w i)
+  let v : TangentSpace I (radialCurve (I := I) g p x t) := Vfun none t
+  let W : ι → TangentSpace I (radialCurve (I := I) g p x t) := fun i => Wfun i t
+  let D := (tangentMetricData (I := I) g (radialCurve (I := I) g p x t)).metric
+  let _ : InnerProductSpace.Core ℝ (TangentSpace I (radialCurve (I := I) g p x t)) := D.toCore
+  let _ : NormedAddCommGroup (TangentSpace I (radialCurve (I := I) g p x t)) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ
+      (TangentSpace I (radialCurve (I := I) g p x t)) _ _ _ D.toCore
+  let _ : InnerProductSpace ℝ (TangentSpace I (radialCurve (I := I) g p x t)) :=
+    @InnerProductSpace.ofCore ℝ (TangentSpace I (radialCurve (I := I) g p x t)) _ _ _
+      D.toCore.toCore
+  have hVt : (fun o : Option ι => Vfun o t) =
+      (fun o : Option ι => Option.elim o v W) := by
+    funext o
+    cases o <;> rfl
+  have hgramV :
+      curveGram (I := I) g (radialCurve (I := I) g p x) Vfun t =
+        Matrix.gram ℝ (fun o : Option ι => Option.elim o v W) := by
+    rw [← hVt]
+    exact curveGram_eq_gram (I := I) g (radialCurve (I := I) g p x) Vfun t
+  have hgramW :
+      curveGram (I := I) g (radialCurve (I := I) g p x) Wfun t =
+        Matrix.gram ℝ W := by
+    change curveGram (I := I) g (radialCurve (I := I) g p x) Wfun t =
+      Matrix.gram ℝ (fun i => Wfun i t)
+    exact curveGram_eq_gram (I := I) g (radialCurve (I := I) g p x) Wfun t
+  have horth : ∀ i, inner ℝ v (W i) = 0 := by
+    intro i
+    have h := inner_radialJacobiField_self (I := I) g p x (w i) ht
+    have hinner : inner ℝ v (W i) = D.inner v (W i) :=
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D v (W i)
+    rw [hinner]
+    have hD : D.inner v (W i) =
+        g.inner (radialCurve (I := I) g p x t) v (W i) :=
+      MetricData.TangentMetricData.realizes_inner (tangentMetricData (I := I) g (radialCurve (I := I) g p x t))
+        v (W i)
+    rw [hD]
+    simpa [v, W, Vfun, Wfun, hperp i] using h
+  have hnorm : ‖v‖ ^ 2 = t ^ 2 * g.inner p x x := by
+    rw [← real_inner_self_eq_norm_sq v]
+    have hinner : inner ℝ v v = D.inner v v :=
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D v v
+    rw [hinner]
+    have hD : D.inner v v =
+        g.inner (radialCurve (I := I) g p x t) v v :=
+      MetricData.TangentMetricData.realizes_inner (tangentMetricData (I := I) g (radialCurve (I := I) g p x t)) v v
+    rw [hD]
+    simpa [v, Vfun] using inner_radialJacobiField_self (I := I) g p x x ht
+  have hmain := Matrix.det_gram_option_of_orthogonal (v := v) (w := W) horth
+  change (curveGram (I := I) g (radialCurve (I := I) g p x) Vfun t).det =
+    t ^ 2 * g.inner p x x *
+      (curveGram (I := I) g (radialCurve (I := I) g p x) Wfun t).det
+  rw [hgramV, hgramW, hmain, hnorm]
 
 theorem curveDensity_radialJacobiField_option
     {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -125,10 +206,10 @@ theorem curveDensity_radialJacobiField_option
     (ht : (show TangentSpace I p from t • x) ∈ expDomain (I := I) g p)
     (hperp : ∀ i, g.inner p x (w i) = 0) :
     curveDensity (I := I) g (radialCurve (I := I) g p x)
-      (fun o => radialJacobiField (I := I) g p x (Option.elim o x w)) t =
+      (fun o => Variation.radialJacobiField (I := I) g p x (Option.elim o x w)) t =
       |t| * Real.sqrt (g.inner p x x) *
         curveDensity (I := I) g (radialCurve (I := I) g p x)
-          (fun i => radialJacobiField (I := I) g p x (w i)) t := by
+          (fun i => Variation.radialJacobiField (I := I) g p x (w i)) t := by
   unfold curveDensity
   rw [curveGram_det_radialJacobiField_option (I := I) g p x w ht hperp,
     Real.sqrt_mul (mul_nonneg (sq_nonneg t) (metric_inner_self_nonneg (I := I) g p x)),
@@ -139,26 +220,26 @@ theorem curveDensity_radialJacobiField_smul
     (g : SmoothRiemannianMetric I M) (p : M) (x : E) (w : ι → E) (t : ℝ)
     (ht : (show TangentSpace I p from t • x) ∈ expDomain (I := I) g p) :
     curveDensity (I := I) g (radialCurve (I := I) g p x)
-      (fun i => radialJacobiField (I := I) g p x (w i)) t =
+      (fun i => Variation.radialJacobiField (I := I) g p x (w i)) t =
       |t| ^ Fintype.card ι *
         curveDensity (I := I) g (radialCurve (I := I) g p (t • x))
-          (fun i => radialJacobiField (I := I) g p (t • x) (w i)) 1 := by
+          (fun i => Variation.radialJacobiField (I := I) g p (t • x) (w i)) 1 := by
   let γ := radialCurve (I := I) g p (t • x)
   let V : ι → ∀ s, TangentSpace I (γ s) :=
-    fun i => radialJacobiField (I := I) g p (t • x) (w i)
+    fun i => Variation.radialJacobiField (I := I) g p (t • x) (w i)
   let A : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I
     (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) (t • x)
-  have hcol (i : ι) : (radialJacobiField (I := I) g p x (w i) t : E) =
+  have hcol (i : ι) : (Variation.radialJacobiField (I := I) g p x (w i) t : E) =
       t • (V i 1 : E) := by
-    have hJ : (radialJacobiField (I := I) g p x (w i) t : E) = A (t • w i) :=
-      radialJacobiField_eq_mfderiv_expMap (I := I) g p x (w i) t ht
+    have hJ : (Variation.radialJacobiField (I := I) g p x (w i) t : E) = A (t • w i) :=
+      Variation.radialJacobiField_eq_mfderiv_expMap (I := I) g p x (w i) t ht
     have hV : (V i 1 : E) = A (w i) :=
-      radialJacobiField_one (I := I) g p (t • x) (w i) ht
+      Variation.radialJacobiField_one (I := I) g p (t • x) (w i) ht
     exact hJ.trans ((A.map_smul t (w i)).trans
       (congrArg (fun v : E => t • v) hV.symm))
   have hbridge :
       curveDensity (I := I) g (radialCurve (I := I) g p x)
-        (fun i => radialJacobiField (I := I) g p x (w i)) t =
+        (fun i => Variation.radialJacobiField (I := I) g p x (w i)) t =
       curveDensity (I := I) g γ (fun i => t • V i) 1 := by
     unfold curveDensity curveGram
     apply congrArg Real.sqrt
@@ -169,26 +250,26 @@ theorem curveDensity_radialJacobiField_smul
       simp only [γ, radialCurve, one_smul]
     rw [hbase]
     change g.inner (radialCurve (I := I) g p x t)
-      (radialJacobiField (I := I) g p x (w i) t)
-      (radialJacobiField (I := I) g p x (w j) t) =
+      (Variation.radialJacobiField (I := I) g p x (w i) t)
+      (Variation.radialJacobiField (I := I) g p x (w j) t) =
       g.inner (radialCurve (I := I) g p x t) (t • (V i 1 : E)) (t • (V j 1 : E))
     rw [hcol, hcol]
-  rw [hbridge, curveDensity_smul]
+  rw [hbridge, Comparison.Variation.Jacobi.curveDensity_smul]
 
 private theorem curveDensity_radialJacobiField_zero_launch
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (g : SmoothRiemannianMetric I M) (p : M) (v : ι → E) :
     curveDensity (I := I) g (radialCurve (I := I) g p 0)
-        (fun i => radialJacobiField (I := I) g p 0 (v i)) 1 =
+        (fun i => Variation.radialJacobiField (I := I) g p 0 (v i)) 1 =
       curveDensity (I := I) g (fun _ : ℝ => p)
         (fun i (_ : ℝ) => show TangentSpace I p from v i) 0 := by
-  have hcol (i : ι) : (radialJacobiField (I := I) g p 0 (v i) 1 : E) = v i := by
-    have hJ := radialJacobiField_one (I := I) g p 0 (v i)
+  have hcol (i : ι) : (Variation.radialJacobiField (I := I) g p 0 (v i) 1 : E) = v i := by
+    have hJ := Variation.radialJacobiField_one (I := I) g p 0 (v i)
       (zero_mem_expDomain (I := I) g p)
     have hD : (mfderiv 𝓘(ℝ, E) I
         (fun z : E => expMap (I := I) g p (show TangentSpace I p from z))
         (0 : E) : E →L[ℝ] E) = ContinuousLinearMap.id ℝ E :=
-      mfderiv_expMap_at_zero (I := I) g p
+      AtZero.mfderiv_expMap_at_zero (I := I) g p
     exact hJ.trans (congrArg (fun A : E →L[ℝ] E => A (v i)) hD)
   unfold curveDensity curveGram
   apply congrArg Real.sqrt
@@ -233,11 +314,11 @@ theorem curveDensity_radialJacobiField_eq_mul_of_orthonormal
     (hON : ∀ i j, g.inner p (w i) (w j) = if i = j then 1 else 0)
     (hperp : ∀ i, g.inner p x (w i) = 0) :
     curveDensity (I := I) g (radialCurve (I := I) g p x)
-        (fun i => radialJacobiField (I := I) g p x (B i)) 1 =
+        (fun i => Variation.radialJacobiField (I := I) g p x (B i)) 1 =
       curveDensity (I := I) g (fun _ : ℝ => p)
           (fun i (_ : ℝ) => show TangentSpace I p from B i) 0 *
         curveDensity (I := I) g (radialCurve (I := I) g p x)
-          (fun i => radialJacobiField (I := I) g p x (w i)) 1 := by
+          (fun i => Variation.radialJacobiField (I := I) g p x (w i)) 1 := by
   classical
   by_cases hx0 : x = 0
   · subst x
@@ -258,7 +339,7 @@ theorem curveDensity_radialJacobiField_eq_mul_of_orthonormal
       rw [hON, ite_eq_left rfl]
       exact one_ne_zero
   obtain ⟨A, hA0, hAw⟩ :=
-    exists_perp_basis (I := I) g p x w hLI hperp (g.pos p x hx0)
+    DifferentialGeometry.Geometry.Metric.exists_perp_basis (I := I) g p x w hLI hperp (g.pos p x hx0)
   let e : Option (Fin (Module.finrank ℝ E - 1)) ≃ κ :=
     Fintype.equivOfCardEq
       ((Module.finrank_eq_card_basis A).symm.trans (Module.finrank_eq_card_basis B))
@@ -271,19 +352,19 @@ theorem curveDensity_radialJacobiField_eq_mul_of_orthonormal
     | some i => exact hAw i
   have hJreindex :
       curveDensity (I := I) g (radialCurve (I := I) g p x)
-        (fun i => radialJacobiField (I := I) g p x (C i)) 1 =
+        (fun i => Variation.radialJacobiField (I := I) g p x (C i)) 1 =
       curveDensity (I := I) g (radialCurve (I := I) g p x)
-        (fun i => radialJacobiField (I := I) g p x (B i)) 1 := by
+        (fun i => Variation.radialJacobiField (I := I) g p x (B i)) 1 := by
     simpa only [hC] using!
-      curveDensity_reindex (I := I) g (radialCurve (I := I) g p x)
-        (fun i => radialJacobiField (I := I) g p x (B i)) 1 e
+      Comparison.Variation.Jacobi.curveDensity_reindex (I := I) g (radialCurve (I := I) g p x)
+        (fun i => Variation.radialJacobiField (I := I) g p x (B i)) 1 e
   have h0reindex :
       curveDensity (I := I) g (fun _ : ℝ => p)
         (fun i (_ : ℝ) => show TangentSpace I p from C i) 0 =
       curveDensity (I := I) g (fun _ : ℝ => p)
         (fun i (_ : ℝ) => show TangentSpace I p from B i) 0 := by
     simpa only [hC] using!
-      curveDensity_reindex (I := I) g (fun _ : ℝ => p)
+      Comparison.Variation.Jacobi.curveDensity_reindex (I := I) g (fun _ : ℝ => p)
         (fun i (_ : ℝ) => show TangentSpace I p from B i) 0 e
   have hJchange := curveDensity_radialJacobiField_basis (I := I) g p x hx C A
   rw [hJreindex] at hJchange
@@ -293,10 +374,10 @@ theorem curveDensity_radialJacobiField_eq_mul_of_orthonormal
     curveDensity_radialJacobiField_zero_launch, h0reindex] at h0change
   have hJsplit :
       curveDensity (I := I) g (radialCurve (I := I) g p x)
-          (fun i => radialJacobiField (I := I) g p x (A i)) 1 =
+          (fun i => Variation.radialJacobiField (I := I) g p x (A i)) 1 =
         Real.sqrt (g.inner p x x) *
           curveDensity (I := I) g (radialCurve (I := I) g p x)
-            (fun i => radialJacobiField (I := I) g p x (w i)) 1 := by
+            (fun i => Variation.radialJacobiField (I := I) g p x (w i)) 1 := by
     simp_rw [hA]
     simpa only [abs_one, one_mul] using!
       curveDensity_radialJacobiField_option (I := I) g p x w
@@ -305,7 +386,7 @@ theorem curveDensity_radialJacobiField_eq_mul_of_orthonormal
       curveDensity (I := I) g (fun _ : ℝ => p)
           (fun i (_ : ℝ) => show TangentSpace I p from A i) 0 =
         Real.sqrt (g.inner p x x) := by
-    rw [curveDensity_option (I := I) g (fun _ : ℝ => p)
+    rw [Comparison.Variation.Jacobi.curveDensity_option (I := I) g (fun _ : ℝ => p)
       (fun i (_ : ℝ) => show TangentSpace I p from A i) 0
       (fun i => by simpa only [hA0, hAw] using! hperp i)]
     simp_rw [hA0, hAw]
@@ -324,7 +405,7 @@ theorem paramDensity_expMap_eq_mul_curveDensity_of_orthonormal
       paramDensity (I := I) g
           (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) 0 *
         curveDensity (I := I) g (radialCurve (I := I) g p x)
-          (fun i => radialJacobiField (I := I) g p x (w i)) 1 := by
+          (fun i => Variation.radialJacobiField (I := I) g p x (w i)) 1 := by
   rw [paramDensity_expMap_eq_curveDensity (I := I) g p x hx,
     paramDensity_expMap_zero]
   exact curveDensity_radialJacobiField_eq_mul_of_orthonormal
@@ -342,7 +423,7 @@ theorem paramDensity_expMap_smul_mul_pow_of_orthonormal
       paramDensity (I := I) g
           (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) 0 *
         curveDensity (I := I) g (radialCurve (I := I) g p x)
-          (fun i => radialJacobiField (I := I) g p x (w i)) t := by
+          (fun i => Variation.radialJacobiField (I := I) g p x (w i)) t := by
   have hperpt (i) : g.inner p (t • x) (w i) = 0 := by
     let G : E →L[ℝ] E →L[ℝ] ℝ := g.inner p
     change G (t • x) (w i) = 0
@@ -359,7 +440,7 @@ theorem continuousOn_curveDensity_radialJacobiField_basis
     (g : SmoothRiemannianMetric I M) (p : M) (b : Module.Basis ι ℝ E) :
     ContinuousOn (fun v : E =>
       curveDensity (I := I) g (radialCurve (I := I) g p v)
-        (fun i => radialJacobiField (I := I) g p v (b i)) 1) (expDomain (I := I) g p) := by
+        (fun i => Variation.radialJacobiField (I := I) g p v (b i)) 1) (expDomain (I := I) g p) := by
   let e : Fin (Module.finrank ℝ E) ≃ ι :=
     Fintype.equivOfCardEq ((Fintype.card_fin _).trans (Module.finrank_eq_card_basis b))
   let B := b.reindex e.symm
@@ -369,18 +450,18 @@ theorem continuousOn_curveDensity_radialJacobiField_basis
       ((contMDiffOn_expMap (I := I) g p).of_le (by norm_num))
   have heq (v : E) (hv : v ∈ expDomain (I := I) g p) :
       curveDensity (I := I) g (radialCurve (I := I) g p v)
-        (fun i => radialJacobiField (I := I) g p v (B i)) 1 =
+        (fun i => Variation.radialJacobiField (I := I) g p v (B i)) 1 =
       |(chartModelBasis E).det B| * paramDensity (I := I) g F v := by
     rw [curveDensity_radialJacobiField_basis (I := I) g p v hv (chartModelBasis E) B,
       paramDensity_expMap_eq_curveDensity (I := I) g p v hv]
   have hcont : ContinuousOn (fun v : E =>
       curveDensity (I := I) g (radialCurve (I := I) g p v)
-        (fun i => radialJacobiField (I := I) g p v (B i)) 1) (expDomain (I := I) g p) :=
+        (fun i => Variation.radialJacobiField (I := I) g p v (B i)) 1) (expDomain (I := I) g p) :=
     (continuousOn_const.mul hparam).congr heq
   exact hcont.congr (fun v _ => by
     simpa only [B, Module.Basis.reindex_apply, Equiv.symm_symm] using
-      (curveDensity_reindex (I := I) g (radialCurve (I := I) g p v)
-        (fun i => radialJacobiField (I := I) g p v (b i)) 1 e).symm)
+      (Comparison.Variation.Jacobi.curveDensity_reindex (I := I) g (radialCurve (I := I) g p v)
+        (fun i => Variation.radialJacobiField (I := I) g p v (b i)) 1 e).symm)
 
 theorem lintegral_paramDensity_expMap_eq_lintegral_curveDensity_addHaar
     [MeasurableSpace E] [BorelSpace E]
@@ -390,26 +471,26 @@ theorem lintegral_paramDensity_expMap_eq_lintegral_curveDensity_addHaar
     (hK : MeasurableSet K) (hKdom : K ⊆ expDomain (I := I) g p) :
     (∫⁻ v in K, ENNReal.ofReal (paramDensity (I := I) g
       (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) v)
-      ∂(modelHaar (E := E))) =
+      ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E))) =
     ∫⁻ v in K, ENNReal.ofReal (curveDensity (I := I) g (radialCurve (I := I) g p v)
-      (fun i => radialJacobiField (I := I) g p v (b i)) 1) ∂b.addHaar := by
+      (fun i => Variation.radialJacobiField (I := I) g p v (b i)) 1) ∂b.addHaar := by
   borelize E
   let e : Fin (Module.finrank ℝ E) ≃ ι :=
     Fintype.equivOfCardEq ((Fintype.card_fin _).trans (Module.finrank_eq_card_basis b))
   let b₀ := (chartModelBasis E).reindex e
   let F : E → M := fun v => expMap (I := I) g p (show TangentSpace I p from v)
   let Dn : E → ℝ := fun v => curveDensity (I := I) g (radialCurve (I := I) g p v)
-    (fun i => radialJacobiField (I := I) g p v (b i)) 1
+    (fun i => Variation.radialJacobiField (I := I) g p v (b i)) 1
   have hD (v : E) (hv : v ∈ K) :
       ENNReal.ofReal |b₀.det b| * ENNReal.ofReal (paramDensity (I := I) g F v) =
         ENNReal.ofReal (Dn v) := by
     have hdensity : paramDensity (I := I) g F v =
         curveDensity (I := I) g (radialCurve (I := I) g p v)
-          (fun i => radialJacobiField (I := I) g p v (b₀ i)) 1 := by
+          (fun i => Variation.radialJacobiField (I := I) g p v (b₀ i)) 1 := by
       refine (paramDensity_expMap_eq_curveDensity (I := I) g p v (hKdom hv)).trans ?_
       simpa only [b₀, Module.Basis.reindex_apply] using
-        (curveDensity_reindex (I := I) g (radialCurve (I := I) g p v)
-          (fun i => radialJacobiField (I := I) g p v (chartModelBasis E i)) 1 e.symm).symm
+        (Comparison.Variation.Jacobi.curveDensity_reindex (I := I) g (radialCurve (I := I) g p v)
+          (fun i => Variation.radialJacobiField (I := I) g p v (chartModelBasis E i)) 1 e.symm).symm
     rw [← ENNReal.ofReal_mul (abs_nonneg (b₀.det b))]
     congr 1
     rw [hdensity]
@@ -434,8 +515,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+attribute [local instance] Analysis.Integration.Measure.Riemannian.borelMeasurableSpace
+local instance instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
 
 theorem lintegral_paramDensity_expMap_eq_lintegral_curveDensity
     (g : SmoothRiemannianMetric I M) (p : M) {K : Set E}
@@ -446,13 +527,13 @@ theorem lintegral_paramDensity_expMap_eq_lintegral_curveDensity
           (paramDensity (I := I) g
             (fun b : E => expMap (I := I) g p
               (show TangentSpace I p from b)) v)
-        ∂(modelHaar (E := E))) =
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E))) =
       ∫⁻ w in (normalFrame (I := I) (E := E) g p) ⁻¹' K,
         ENNReal.ofReal
           (curveDensity (I := I) g
             (radialCurve (I := I) g p
               (normalFrame (I := I) (E := E) g p w))
-            (fun i => radialJacobiField (I := I) g p
+            (fun i => Variation.radialJacobiField (I := I) g p
               (normalFrame (I := I) (E := E) g p w)
               (normalBasis (I := I) g p i)) 1)
         ∂(volume : Measure E) := by
@@ -461,7 +542,7 @@ theorem lintegral_paramDensity_expMap_eq_lintegral_curveDensity
   let L : E ≃L[ℝ] E := normalFrame (I := I) (E := E) g p
   let Dn : E → ℝ := fun v =>
     curveDensity (I := I) g (radialCurve (I := I) g p v)
-      (fun i => radialJacobiField (I := I) g p v (b' i)) 1
+      (fun i => Variation.radialJacobiField (I := I) g p v (b' i)) 1
   have hbmap :
       (stdOrthonormalBasis ℝ E).toBasis.map L.toLinearEquiv = b' := by
     ext i
@@ -486,4 +567,4 @@ theorem lintegral_paramDensity_expMap_eq_lintegral_curveDensity
 
 end InnerProduct
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Exponential

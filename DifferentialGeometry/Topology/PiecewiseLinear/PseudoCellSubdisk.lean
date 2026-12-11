@@ -3,9 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeOuterTrace
-import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeOuterTrace
+
+public section
 
 open Set Topology
 
@@ -229,7 +231,7 @@ theorem IsPseudoCell.subset_and_image_eq_inside {Ec Eint Ebd : Set E3} {P : E3}
     have h1 := hcont.mem_closure_image hpcl
     have himg : Φ '' Z = DJint ∩ Eint := by
       rw [hZdef, image_image]
-      exact image_congr (fun y hy => hΦΨ y hy.2) |>.trans (image_id _)
+      exact image_congr (fun y hy => by exact hΦΨ y hy.2) |>.trans (image_id _)
     rw [himg] at h1
     have hDJcl : closure (DJint ∩ Eint) ⊆ DJ :=
       closure_minimal (inter_subset_left.trans hintD) hDJc.isClosed

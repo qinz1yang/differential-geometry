@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrder
+module
+
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrder
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Filter Metric
 open scoped ContDiff Topology

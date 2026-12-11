@@ -67,5 +67,66 @@
       "after_sha256": "8009b8e8ced005a2fa8d1933d113f87f3a73c384c83eb8277bcea938dcf450e1",
       "patch": "migration/Extension_native.patch"
     }
-  ]
+  ],
+  "integral_curve_port": {
+    "source_repository": "https://github.com/TauCetiProject/TauCeti",
+    "source_commit": "680bd1855971",
+    "ported_in": "41fb0afc97",
+    "provenance_check": "supervisor 2026-11-11: all eight files are Tau Ceti code at the same paths under TauCeti/; upstream file hashes are not archived here",
+    "decision": "owner OWNER-20261109 section 12 (2026-11-11 14:33 UTC)",
+    "files": [
+      {
+        "source": "TauCeti/Geometry/Manifold/IntegralCurve/Basic.lean",
+        "local": "DifferentialGeometry/External/TauCeti/Geometry/Manifold/IntegralCurve/Basic.lean",
+        "local_sha256": "ca0bb5cb0a7bb58fc48bf57b1fd57e2843760616be4e5db91efd91d4b68be1ed",
+        "status": "vendored unchanged (identical to upstream after the module prefix)"
+      },
+      {
+        "source": "TauCeti/Geometry/Manifold/IntegralCurve/Extension.lean",
+        "local": "DifferentialGeometry/External/TauCeti/Geometry/Manifold/IntegralCurve/Extension.lean",
+        "local_sha256": "6d168409ca00b0da59afcfe83b11e9f808fdf5b334efc79b4023cc1252a78064",
+        "status": "vendored unchanged (identical to upstream after the module prefix)"
+      },
+      {
+        "source": "TauCeti/Geometry/Manifold/IntegralCurve/Maximal.lean",
+        "local": "DifferentialGeometry/External/TauCeti/Geometry/Manifold/IntegralCurve/Maximal.lean",
+        "local_sha256": "df11924ac7e2cd257ac725d3a743cf6042e6d7cb3b63a9016b9e7220ccc08c14",
+        "status": "vendored unchanged (identical to upstream after the module prefix)"
+      },
+      {
+        "source": "TauCeti/Geometry/Manifold/MFDeriv/Curve.lean",
+        "local": "DifferentialGeometry/External/TauCeti/Geometry/Manifold/MFDeriv/Curve.lean",
+        "local_sha256": "d2e0c3f2a9603932950526ff242a2192fad4b4be4d9bc058f0cca0c6cbf9cef1",
+        "status": "vendored unchanged (identical to upstream after the module prefix)"
+      },
+      {
+        "source": "TauCeti/Analysis/ODE/Regularity.lean",
+        "local": "DifferentialGeometry/External/TauCeti/Analysis/ODE/Regularity.lean",
+        "local_sha256": "314931fcf12fbf7a3fd6f022416d49c4abb0d35693c354f122bc513b831238e7",
+        "status": "vendored unchanged (identical to upstream after the module prefix)"
+      },
+      {
+        "source": "TauCeti/Analysis/ODE/UniformTime.lean",
+        "local": "DifferentialGeometry/External/TauCeti/Analysis/ODE/UniformTime.lean",
+        "local_sha256": "34d2f995232c35130d83bbe9117407fe59322c5634920618d5998abd752c9ec3",
+        "status": "vendored unchanged (identical to upstream after the module prefix)"
+      },
+      {
+        "source": "TauCeti/Geometry/Manifold/IntegralCurve/Flow.lean",
+        "local": "DifferentialGeometry/Geometry/Manifold/IntegralCurve/Flow.lean",
+        "local_sha256": "645690336e329feb8fac3b437ada50f2953308030336b3d019f83c7014223365",
+        "previous_local": "DifferentialGeometry/External/TauCeti/Geometry/Manifold/IntegralCurve/Flow.lean",
+        "previous_local_sha256": "139c098d5c22c3c191f6016031625fc4c69276e9254300c83aceb0cd77ce68d9",
+        "status": "moved out of External: module-system import and section syntax and module paths adapted; mathematics unchanged"
+      },
+      {
+        "source": "TauCeti/Geometry/Manifold/IntegralCurve/SmoothDependence.lean",
+        "local": "DifferentialGeometry/Geometry/Manifold/IntegralCurve/SmoothDependence.lean",
+        "local_sha256": "89f35b95de467bd30d88adeb46671bcd60449a336e2a73d97d4f1394cfa05fc8",
+        "previous_local": "DifferentialGeometry/External/TauCeti/Geometry/Manifold/IntegralCurve/SmoothDependence.lean",
+        "previous_local_sha256": "7bd844a1fa67737ff3ff62a6c384de599a87cd7b3c8b5c52b07305f096b322a9",
+        "status": "moved out of External: local flow from DG DifferentialGeometry.Analysis.ODE.exists_contDiffAt_integralCurve_family instead of Tau Ceti ODE.exists_contDiffAt_localFlow (TauCeti.Analysis.ODE.InitialCondition, not vendored); module paths and imports adapted"
+      }
+    ]
+  }
 }

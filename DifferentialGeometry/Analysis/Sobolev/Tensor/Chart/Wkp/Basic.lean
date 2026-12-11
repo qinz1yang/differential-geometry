@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Locality
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+
+@[expose] public section
+
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -12,10 +16,10 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,14 +41,14 @@ noncomputable def secCompRaw (r s : ℕ) (S : RSTensorSection I M r s)
     (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) (x : M) : ℝ :=
-  tensorChartComponentProjection (E := E) r s Idx Jdx
+  Components.tensorChartComponentProjection (E := E) r s Idx Jdx
     (secTriv (I := I) (M := M) r s S α x)
 
 noncomputable def secCompPou (r s : ℕ) (S : RSTensorSection I M r s)
     (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) (x : M) : ℝ :=
-  (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x *
+  (Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x *
     secCompRaw (I := I) (M := M) r s S α Idx Jdx x
 
 noncomputable def secChartComp (r s : ℕ) (S : RSTensorSection I M r s)
@@ -52,7 +56,7 @@ noncomputable def secChartComp (r s : ℕ) (S : RSTensorSection I M r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-  chartPushedRaw (I := I) (M := M) α
+  Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
     (secCompPou (I := I) (M := M) r s S α Idx Jdx)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
@@ -66,7 +70,7 @@ theorem secComp_apply_mem (r s : ℕ) (S : RSTensorSection I M r s)
       secCompPou (I := I) (M := M) r s S α Idx Jdx
         ((extChartAt I α).symm (toEuclidean.symm y)) := by
   unfold secChartComp
-  exact chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy
+  exact Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem secComp_apply_off (r s : ℕ) (S : RSTensorSection I M r s)
@@ -77,7 +81,7 @@ theorem secComp_apply_off (r s : ℕ) (S : RSTensorSection I M r s)
     (hy : y ∉ chartTargetEuclid (I := I) (M := M) α) :
     secChartComp (I := I) (M := M) r s S α Idx Jdx y = 0 := by
   unfold secChartComp
-  exact chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy
+  exact Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -190,47 +194,13 @@ private lemma secCompPou_smul (r s : ℕ) (c : ℝ)
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private lemma chartRaw_zero (α : M) :
-    chartPushedRaw (I := I) (M := M) α (0 : M → ℝ) = 0 := by
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α (0 : M → ℝ) = 0 := by
   funext y
   by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
     rfl
-  · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
+  · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
     rfl
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma chartRaw_add (α : M) (u v : M → ℝ) :
-    chartPushedRaw (I := I) (M := M) α (u + v) =
-      chartPushedRaw (I := I) (M := M) α u +
-        chartPushedRaw (I := I) (M := M) α v := by
-  funext y
-  rw [Pi.add_apply]
-  by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
-      chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
-      chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
-    rfl
-  · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy,
-      chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy,
-      chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
-    ring
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma chartRaw_smul (α : M) (c : ℝ) (u : M → ℝ) :
-    chartPushedRaw (I := I) (M := M) α (c • u) =
-      c • chartPushedRaw (I := I) (M := M) α u := by
-  funext y
-  rw [Pi.smul_apply]
-  by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
-      chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
-    rfl
-  · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy,
-      chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
-    change (0 : ℝ) = c * 0
-    ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem secChartComp_zero (r s : ℕ) (α : M)
@@ -250,7 +220,7 @@ theorem secChartComp_add (r s : ℕ) (S T : RSTensorSection I M r s)
       secChartComp (I := I) (M := M) r s S α Idx Jdx +
         secChartComp (I := I) (M := M) r s T α Idx Jdx := by
   unfold secChartComp
-  rw [secCompPou_add (I := I) (M := M), chartRaw_add (I := I) (M := M)]
+  rw [secCompPou_add (I := I) (M := M), chartPushedRaw_add (I := I) (M := M)]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem secChartComp_smul (r s : ℕ) (c : ℝ)
@@ -260,7 +230,7 @@ theorem secChartComp_smul (r s : ℕ) (c : ℝ)
     secChartComp (I := I) (M := M) r s (c • S) α Idx Jdx =
       c • secChartComp (I := I) (M := M) r s S α Idx Jdx := by
   unfold secChartComp
-  rw [secCompPou_smul (I := I) (M := M), chartRaw_smul (I := I) (M := M)]
+  rw [secCompPou_smul (I := I) (M := M), chartPushedRaw_smul (I := I) (M := M)]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem secChartComp_neg (r s : ℕ) (S : RSTensorSection I M r s)
@@ -431,9 +401,8 @@ theorem wkpTensorNorm_add_le
       wkpTensorNorm (I := I) (M := M) k p S +
         wkpTensorNorm (I := I) (M := M) k p T := by
   unfold wkpTensorNorm
-  rw [← ENNReal.tsum_add]
-  refine ENNReal.tsum_le_tsum ?_
-  intro α
+  rw [← tsum_add]
+  refine tsum_le_tsum fun α => ?_
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_le_sum ?_
   intro Idx _
@@ -479,18 +448,40 @@ theorem secComp_zero_off
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     secChartComp (I := I) (M := M) r s S α Idx Jdx = 0 := by
-  have hρ : ∀ x : M, (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x = 0 :=
+  have hρ : ∀ x : M, (Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x = 0 :=
     fun x => chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα x
   funext y
   change _ = (0 : ℝ)
   by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
   · unfold secChartComp
-    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
     unfold secCompPou
     rw [hρ]
     ring
   · unfold secChartComp
-    rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
+
+private lemma tsum_sum_sum_lt_top_of_finite_support
+    {A B C : Type*} [Fintype B] [Fintype C]
+    (t : Finset A) (f : A → B → C → ℝ≥0∞)
+    (hzero : ∀ a ∉ t, ∀ b c, f a b c = 0)
+    (hfinite : ∀ a b c, f a b c < ⊤) :
+    (∑' a, ∑ b, ∑ c, f a b c) < ⊤ := by
+  classical
+  refine lt_of_eq_of_lt (tsum_eq_sum (s := t) ?_) ?_
+  · intro a ha
+    refine Finset.sum_eq_zero ?_
+    intro b _
+    refine Finset.sum_eq_zero ?_
+    intro c _
+    exact hzero a ha b c
+  · refine ENNReal.sum_lt_top.mpr ?_
+    intro a _
+    refine ENNReal.sum_lt_top.mpr ?_
+    intro b _
+    refine ENNReal.sum_lt_top.mpr ?_
+    intro c _
+    exact hfinite a b c
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem wkpTensorNorm_lt_top
@@ -500,36 +491,25 @@ theorem wkpTensorNorm_lt_top
     wkpTensorNorm (I := I) (M := M) k p S < ⊤ := by
   classical
   unfold wkpTensorNorm
-  have hcollapse :
-      (∑' α : M,
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-              (secChartComp (I := I) (M := M) r s S α Idx Jdx)
-              (chartTargetEuclid (I := I) (M := M) α)) =
-        ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-                (secChartComp (I := I) (M := M) r s S α Idx Jdx)
-                (chartTargetEuclid (I := I) (M := M) α) := by
-    rw [tsum_eq_sum (s := chartAtlasPOUFinset (I := I) (M := M))]
-    intro α hα
-    refine Finset.sum_eq_zero ?_
-    intro Idx _
-    refine Finset.sum_eq_zero ?_
-    intro Jdx _
-    rw [secComp_zero_off (I := I) (M := M) r s S hα Idx Jdx]
-    exact wkpNorm_zero_fun_zero (d := Module.finrank ℝ E) hp
-      (chartTargetEuclid_isOpen (I := I) (M := M) α)
-  rw [hcollapse]
-  refine ENNReal.sum_lt_top.mpr ?_
-  intro α _
-  refine ENNReal.sum_lt_top.mpr ?_
-  intro Idx _
-  refine ENNReal.sum_lt_top.mpr ?_
-  intro Jdx _
-  exact wkpNorm_lt_top_of_memWkp (d := Module.finrank ℝ E) (hS α Idx Jdx)
+  refine tsum_sum_sum_lt_top_of_finite_support
+    (A := M)
+    (B := Fin r → Fin (Module.finrank ℝ E))
+    (C := Fin s → Fin (Module.finrank ℝ E))
+    (chartAtlasPOUFinset (I := I) (M := M))
+    (fun α Idx Jdx =>
+      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
+        (secChartComp (I := I) (M := M) r s S α Idx Jdx)
+        (chartTargetEuclid (I := I) (M := M) α)) ?_ ?_
+  · intro α hα Idx Jdx
+    exact (congrArg
+      (fun u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ =>
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p u
+          (chartTargetEuclid (I := I) (M := M) α))
+      (secComp_zero_off (I := I) (M := M) r s S hα Idx Jdx)).trans
+      (wkpNorm_zero_fun_zero (d := Module.finrank ℝ E) hp
+        (chartTargetEuclid_isOpen (I := I) (M := M) α))
+  · intro α Idx Jdx
+    exact wkpNorm_lt_top_of_memWkp (d := Module.finrank ℝ E) (hS α Idx Jdx)
 
 def TensorAEEq
     {r s : ℕ} (S T : RSTensorSection I M r s) : Prop :=
@@ -541,7 +521,7 @@ def TensorAEEq
     secChartComp (I := I) (M := M) r s T α Idx Jdx
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem TensorAEEq.rfl
+protected theorem TensorAEEq.rfl
     {r s : ℕ}
     (S : RSTensorSection I M r s) :
     TensorAEEq (I := I) (M := M) S S := by
@@ -549,7 +529,7 @@ theorem TensorAEEq.rfl
   exact Filter.EventuallyEq.rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem TensorAEEq.symm
+protected theorem TensorAEEq.symm
     {r s : ℕ}
     {S T : RSTensorSection I M r s}
     (h : TensorAEEq (I := I) (M := M) S T) :
@@ -558,7 +538,7 @@ theorem TensorAEEq.symm
   exact (h α Idx Jdx).symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem TensorAEEq.trans
+protected theorem TensorAEEq.trans
     {r s : ℕ}
     {S T U : RSTensorSection I M r s}
     (hST : TensorAEEq (I := I) (M := M) S T)

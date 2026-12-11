@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
+module
+
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

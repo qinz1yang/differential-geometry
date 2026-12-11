@@ -1,6 +1,19 @@
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
-import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,29 +31,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I ∞ M'] in
-theorem extChartAt_sum_inl_eq (p z : M) :
-    extChartAt I (Sum.inl p : M ⊕ M') (Sum.inl z) = extChartAt I p z := by
-  simp only [extChartAt, OpenPartialHomeomorph.extend_coe, Function.comp_apply,
-    ChartedSpace.sum_chartAt_inl,
-    OpenPartialHomeomorph.lift_openEmbedding_apply (chartAt H p) IsOpenEmbedding.inl (x := z)]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I ∞ M'] in
-theorem extChartAt_sum_inr_eq (p z : M') :
-    extChartAt I (Sum.inr p : M ⊕ M') (Sum.inr z) = extChartAt I p z := by
-  simp only [extChartAt, OpenPartialHomeomorph.extend_coe, Function.comp_apply,
-    ChartedSpace.sum_chartAt_inr,
-    OpenPartialHomeomorph.lift_openEmbedding_apply (chartAt H p) IsOpenEmbedding.inr (x := z)]
-
 omit [FiniteDimensional ℝ E] in
 set_option backward.isDefEq.respectTransparency false in
 theorem mfderiv_extChartAt_sum_inl (p z : M)
     (hzc : Sum.inl z ∈ (chartAt H (Sum.inl p : M ⊕ M')).source) :
     (mfderiv I 𝓘(ℝ,E) (extChartAt I (Sum.inl p : M ⊕ M')) (Sum.inl z) : E →L[ℝ] E) =
       (mfderiv I 𝓘(ℝ,E) (extChartAt I p) z : E →L[ℝ] E) := by
+  have hH : Nonempty H := ‹Nonempty H›
   have hev : (↑(extChartAt I (Sum.inl p : M ⊕ M')) ∘ (@Sum.inl M M')) =ᶠ[𝓝 z]
       (↑(extChartAt I p) : M → E) :=
-    Filter.Eventually.of_forall (fun w => extChartAt_sum_inl_eq p w)
+    Filter.Eventually.of_forall (fun w => extChartAt_inl_apply)
   have h1 : (mfderiv I 𝓘(ℝ,E)
       (↑(extChartAt I (Sum.inl p : M ⊕ M')) ∘ (@Sum.inl M M')) z : E →L[ℝ] E) =
       (mfderiv I 𝓘(ℝ,E) (extChartAt I p) z : E →L[ℝ] E) :=
@@ -64,9 +64,10 @@ theorem mfderiv_extChartAt_sum_inr (p z : M')
     (hzc : Sum.inr z ∈ (chartAt H (Sum.inr p : M ⊕ M')).source) :
     (mfderiv I 𝓘(ℝ,E) (extChartAt I (Sum.inr p : M ⊕ M')) (Sum.inr z) : E →L[ℝ] E) =
       (mfderiv I 𝓘(ℝ,E) (extChartAt I p) z : E →L[ℝ] E) := by
+  have hH : Nonempty H := ‹Nonempty H›
   have hev : (↑(extChartAt I (Sum.inr p : M ⊕ M')) ∘ (@Sum.inr M M')) =ᶠ[𝓝 z]
       (↑(extChartAt I p) : M' → E) :=
-    Filter.Eventually.of_forall (fun w => extChartAt_sum_inr_eq p w)
+    Filter.Eventually.of_forall (fun w => extChartAt_inr_apply)
   have h1 : (mfderiv I 𝓘(ℝ,E)
       (↑(extChartAt I (Sum.inr p : M ⊕ M')) ∘ (@Sum.inr M M')) z : E →L[ℝ] E) =
       (mfderiv I 𝓘(ℝ,E) (extChartAt I p) z : E →L[ℝ] E) :=
@@ -200,10 +201,12 @@ def sum (oM : ManifoldOrientation I M n) (oN : ManifoldOrientation I M' n) :
             tangentChartEquiv_sum_inr p₀' x₀' hx hx']
           exact hlc w hw
 
+omit [FiniteDimensional ℝ E] in
 @[simp] theorem sum_orientation_inl (oM : ManifoldOrientation I M n)
     (oN : ManifoldOrientation I M' n) (x : M) :
     (sum oM oN).orientation (Sum.inl x) = oM.orientation x := rfl
 
+omit [FiniteDimensional ℝ E] in
 @[simp] theorem sum_orientation_inr (oM : ManifoldOrientation I M n)
     (oN : ManifoldOrientation I M' n) (y : M') :
     (sum oM oN).orientation (Sum.inr y) = oN.orientation y := rfl
@@ -228,14 +231,14 @@ def sum (X Y : ClosedOrientedManifold.{u} n) : ClosedOrientedManifold.{u} n wher
 
 variable {X Y : ClosedOrientedManifold.{u} n}
 
-private noncomputable def sumInlRetract (x : X.Carrier) :
+noncomputable def sumInlRetract (x : X.Carrier) :
     X.Carrier ⊕ Y.Carrier → X.Carrier := Sum.elim id fun _ => x
 
 private theorem continuous_sumInlRetract (x : X.Carrier) :
     Continuous (sumInlRetract (X := X) (Y := Y) x) :=
   continuous_sum_dom.2 ⟨continuous_id, continuous_const⟩
 
-private theorem componentSet_sum_subset_range_inl (x : X.Carrier) :
+theorem componentSet_sum_subset_range_inl (x : X.Carrier) :
     componentSet (sum X Y) (ConnectedComponents.mk (Sum.inl x)) ⊆
       Set.range (@Sum.inl X.Carrier Y.Carrier) := by
   intro z hz
@@ -249,13 +252,13 @@ private theorem componentSet_sum_subset_range_inl (x : X.Carrier) :
     (isClopen_range_inl (X := X.Carrier) (Y := Y.Carrier))
     ⟨Sum.inl x, mem_connectedComponent, ⟨x, rfl⟩⟩ hz1
 
-private theorem sumInlRetract_inl (x : X.Carrier) (z : X.Carrier ⊕ Y.Carrier)
+theorem sumInlRetract_inl (x : X.Carrier) (z : X.Carrier ⊕ Y.Carrier)
     (hz : z ∈ Set.range (@Sum.inl X.Carrier Y.Carrier)) :
     Sum.inl (sumInlRetract (X := X) (Y := Y) x z) = z := by
   obtain ⟨y, rfl⟩ := hz
   rfl
 
-private theorem sumInlRetract_mem (x : X.Carrier)
+theorem sumInlRetract_mem (x : X.Carrier)
     (p : ↥((sum X Y).componentOpen (ConnectedComponents.mk (Sum.inl x)))) :
     sumInlRetract (X := X) (Y := Y) x p.1 ∈ componentSet X (ConnectedComponents.mk x) := by
   have hp : ConnectedComponents.mk p.1 =
@@ -268,7 +271,7 @@ private theorem sumInlRetract_mem (x : X.Carrier)
   have hx0 : sumInlRetract (X := X) (Y := Y) x (Sum.inl x) = x := rfl
   rwa [hx0] at h'
 
-private theorem sumInlRetract_sum_inl_mem (x : X.Carrier)
+theorem sumInlRetract_sum_inl_mem (x : X.Carrier)
     (q : ↥(X.componentOpen (ConnectedComponents.mk x))) :
     (Sum.inl (q : X.Carrier) : X.Carrier ⊕ Y.Carrier) ∈
       componentSet (sum X Y) (ConnectedComponents.mk (Sum.inl x)) := by
@@ -368,7 +371,6 @@ theorem sumComponentInl_mfderiv (x : X.Carrier)
   rw [mfderiv_sumInl (p := (Sum.inl (F p) : X.Carrier ⊕ Y.Carrier))] at hcomp1
   exact hcomp1.symm
 
-
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency false in
 theorem sumComponentInl_preservesOrientation (x : X.Carrier) :
@@ -405,14 +407,14 @@ noncomputable def sumComponentInlOrientedDiffeomorph (x : X.Carrier) :
       (X.component (ConnectedComponents.mk x)).toClosedOrientedManifold :=
   ⟨sumComponentInl x, sumComponentInl_preservesOrientation x⟩
 
-private noncomputable def sumInrRetract (y : Y.Carrier) :
+noncomputable def sumInrRetract (y : Y.Carrier) :
     X.Carrier ⊕ Y.Carrier → Y.Carrier := Sum.elim (fun _ => y) id
 
 private theorem continuous_sumInrRetract (y : Y.Carrier) :
     Continuous (sumInrRetract (X := X) (Y := Y) y) :=
   continuous_sum_dom.2 ⟨continuous_const, continuous_id⟩
 
-private theorem componentSet_sum_subset_range_inr (y : Y.Carrier) :
+theorem componentSet_sum_subset_range_inr (y : Y.Carrier) :
     componentSet (sum X Y) (ConnectedComponents.mk (Sum.inr y)) ⊆
       Set.range (@Sum.inr X.Carrier Y.Carrier) := by
   intro z hz
@@ -426,13 +428,13 @@ private theorem componentSet_sum_subset_range_inr (y : Y.Carrier) :
     (isClopen_range_inr (X := X.Carrier) (Y := Y.Carrier))
     ⟨Sum.inr y, mem_connectedComponent, ⟨y, rfl⟩⟩ hz1
 
-private theorem sumInrRetract_inr (y : Y.Carrier) (z : X.Carrier ⊕ Y.Carrier)
+theorem sumInrRetract_inr (y : Y.Carrier) (z : X.Carrier ⊕ Y.Carrier)
     (hz : z ∈ Set.range (@Sum.inr X.Carrier Y.Carrier)) :
     Sum.inr (sumInrRetract (X := X) (Y := Y) y z) = z := by
   obtain ⟨w, rfl⟩ := hz
   rfl
 
-private theorem sumInrRetract_mem (y : Y.Carrier)
+theorem sumInrRetract_mem (y : Y.Carrier)
     (p : ↥((sum X Y).componentOpen (ConnectedComponents.mk (Sum.inr y)))) :
     sumInrRetract (X := X) (Y := Y) y p.1 ∈ componentSet Y (ConnectedComponents.mk y) := by
   have hp : ConnectedComponents.mk p.1 =
@@ -445,7 +447,7 @@ private theorem sumInrRetract_mem (y : Y.Carrier)
   have hy0 : sumInrRetract (X := X) (Y := Y) y (Sum.inr y) = y := rfl
   rwa [hy0] at h'
 
-private theorem sumInrRetract_sum_inr_mem (y : Y.Carrier)
+theorem sumInrRetract_sum_inr_mem (y : Y.Carrier)
     (q : ↥(Y.componentOpen (ConnectedComponents.mk y))) :
     (Sum.inr (q : Y.Carrier) : X.Carrier ⊕ Y.Carrier) ∈
       componentSet (sum X Y) (ConnectedComponents.mk (Sum.inr y)) := by
@@ -648,3 +650,290 @@ end SphericalCutCapTransition
 end Topology
 
 end DifferentialGeometry
+
+end
+
+noncomputable section
+
+open Bundle Manifold Set Topology TopologicalSpace
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology
+
+universe u
+
+variable {n : ℕ}
+variable {M M' : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
+  [TopologicalSpace M']
+  [ChartedSpace (EuclideanSpace ℝ (Fin n)) M']
+  [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M']
+
+def manifoldOrientationSum (o : ManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M n)
+    (o' : ManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M' n) :
+    ManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (M ⊕ M') n :=
+  ManifoldOrientation.sum o o'
+
+@[simp]
+theorem manifoldOrientationSum_orientation_inl
+    (o : ManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M n)
+    (o' : ManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M' n) (q : M) :
+    (manifoldOrientationSum o o').orientation (Sum.inl q) = o.orientation q := rfl
+
+@[simp]
+theorem manifoldOrientationSum_orientation_inr
+    (o : ManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M n)
+    (o' : ManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M' n) (d : M') :
+    (manifoldOrientationSum o o').orientation (Sum.inr d) = o'.orientation d := rfl
+
+abbrev closedOrientedSum (M : ClosedOrientedManifold.{u} n) (N : ClosedOrientedManifold.{u} n) :
+    ClosedOrientedManifold.{u} n where
+  Carrier := M.Carrier ⊕ N.Carrier
+  orientation := manifoldOrientationSum M.orientation N.orientation
+
+@[simp]
+theorem closedOrientedSum_carrier (M N : ClosedOrientedManifold.{u} n) :
+    (closedOrientedSum M N).Carrier = (M.Carrier ⊕ N.Carrier) := rfl
+
+@[simp]
+theorem closedOrientedSum_orientation_inl (M N : ClosedOrientedManifold.{u} n) (q : M.Carrier) :
+    (closedOrientedSum M N).orientation.orientation (Sum.inl q) = M.orientation.orientation q :=
+  rfl
+
+@[simp]
+theorem closedOrientedSum_orientation_inr (M N : ClosedOrientedManifold.{u} n) (d : N.Carrier) :
+    (closedOrientedSum M N).orientation.orientation (Sum.inr d) = N.orientation.orientation d :=
+  rfl
+
+theorem closedOrientedSum_orientation_apply (M N : ClosedOrientedManifold.{u} n)
+    (x : M.Carrier ⊕ N.Carrier) :
+    (closedOrientedSum M N).orientation.orientation x =
+      match x with
+      | Sum.inl q => M.orientation.orientation q
+      | Sum.inr d => N.orientation.orientation d := by
+  cases x <;> rfl
+
+theorem componentSet_closedOrientedSum_inl (M N : ClosedOrientedManifold.{u} n) (q : M.Carrier) :
+    ClosedOrientedManifold.componentSet (closedOrientedSum M N)
+        (ConnectedComponents.mk (Sum.inl q)) =
+      Sum.inl '' ClosedOrientedManifold.componentSet M (ConnectedComponents.mk q) := by
+  rw [ClosedOrientedManifold.componentSet_mk]
+  have hclop : IsClopen (Sum.inl ''
+      ClosedOrientedManifold.componentSet M (ConnectedComponents.mk q)) :=
+    ⟨Topology.IsClosedEmbedding.inl (X := M.Carrier) (Y := N.Carrier) |>.isClosedMap
+        (ClosedOrientedManifold.componentSet M (ConnectedComponents.mk q))
+        (ClosedOrientedManifold.isClosed_componentSet M (ConnectedComponents.mk q)),
+      isOpenMap_inl (X := M.Carrier) (Y := N.Carrier)
+        (ClosedOrientedManifold.componentSet M (ConnectedComponents.mk q))
+        (ClosedOrientedManifold.isOpen_componentSet M (ConnectedComponents.mk q))⟩
+  refine Set.Subset.antisymm
+    (isPreconnected_connectedComponent.subset_isClopen hclop
+      ⟨Sum.inl q, mem_connectedComponent, ⟨q, rfl, rfl⟩⟩) ?_
+  rintro _ ⟨y, hy, rfl⟩
+  exact ((ClosedOrientedManifold.isConnected_componentSet M
+    (ConnectedComponents.mk q)).isPreconnected.image
+      (Sum.inl : M.Carrier → M.Carrier ⊕ N.Carrier)
+    (continuous_inl (X := M.Carrier) (Y := N.Carrier)).continuousOn).subset_connectedComponent
+      ⟨q, rfl, rfl⟩ ⟨y, hy, rfl⟩
+
+theorem isLocalDiffeomorph_sumInl (M N : ClosedOrientedManifold.{u} n) :
+    IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
+      𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (Sum.inl : M.Carrier → M.Carrier ⊕ N.Carrier) :=
+  DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
+    (Sum.inl : M.Carrier → M.Carrier ⊕ N.Carrier)
+    (ContMDiff.inl (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) (M := M.Carrier) (M' := N.Carrier))
+    (fun x => by
+      have h : mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
+          (Sum.inl : M.Carrier → M.Carrier ⊕ N.Carrier) x =
+          ContinuousLinearMap.id ℝ (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) :=
+        mfderiv_sumInl (p := Sum.inl x)
+      rw [h]
+      exact fun a b hab => hab)
+    (by simp)
+
+namespace SphericalCutCapTransition
+
+variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
+
+def presentationOrientedDiffeomorph :
+    ClosedOrientedManifold.OrientedDiffeomorph E.capped (closedOrientedSum Q E.discarded) := by
+  refine ⟨E.presentation, fun x => ?_⟩
+  cases hx : E.presentation x with
+  | inl q =>
+    have h := E.presentation_positive x
+    rw [hx] at h
+    simpa using h
+  | inr d =>
+    have h := E.presentation_positive x
+    rw [hx] at h
+    simpa using h
+
+def cutCapSummandCountDeterminedOnCut : Prop :=
+  ∀ (C : ConnectedComponents M.Carrier) (L K : List (ConnectedClosedOrientedManifold.{u} 3)),
+    E.cutIndices C ≠ ∅ → E.CompleteEnumeration C L →
+      (∀ F ∈ K, isSphereTwoTimesCircleFactor F) →
+      Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+        (M.component C).toClosedOrientedManifold
+        (finiteConnectedSum (L ++ K)).toClosedOrientedManifold) →
+      K.length = (E.cutIndices C).card + 1 - L.length
+
+def cutCapSummandCountDeterminedOnUncut : Prop :=
+  ∀ (C : ConnectedComponents M.Carrier) (L K : List (ConnectedClosedOrientedManifold.{u} 3)),
+    E.cutIndices C = ∅ → E.CompleteEnumeration C L →
+      (∀ F ∈ K, isSphereTwoTimesCircleFactor F) →
+      Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+        (M.component C).toClosedOrientedManifold
+        (finiteConnectedSum (L ++ K)).toClosedOrientedManifold) →
+      K.length = (E.cutIndices C).card + 1 - L.length
+
+theorem cutCapSummandCountDetermined_iff_onCut_and_onUncut :
+    E.cutCapSummandCountDetermined ↔
+      E.cutCapSummandCountDeterminedOnCut ∧ E.cutCapSummandCountDeterminedOnUncut := by
+  constructor
+  · intro h
+    exact ⟨fun C L K _ => h C L K, fun C L K _ => h C L K⟩
+  · rintro ⟨h1, h2⟩ C L K
+    by_cases hC : E.cutIndices C = ∅
+    · exact h2 C L K hC
+    · exact h1 C L K hC
+
+theorem cutComponentRealization_of_cutComponentGluing_of_onCut
+    (hglue : E.cutComponentGluing) (hcount : E.cutCapSummandCountDeterminedOnCut) :
+    E.cutComponentRealization := by
+  intro C hC L hL
+  obtain ⟨K, hKfac, hdiff⟩ := hglue C hC L hL
+  exact ⟨K, hcount C L K hC hL hKfac hdiff, hKfac, hdiff⟩
+
+theorem componentConnectedSumDecomposition_of_noTubeRealization_of_cutComponentGluing_of_onCut
+    (hr : E.NoTubeRealization) (hglue : E.cutComponentGluing)
+    (hcount : E.cutCapSummandCountDeterminedOnCut) :
+    E.componentConnectedSumDecomposition :=
+  E.componentConnectedSumDecomposition_iff_noTubeRealization_and_cutComponentRealization.mpr
+    ⟨hr, E.cutComponentRealization_of_cutComponentGluing_of_onCut hglue hcount⟩
+
+theorem cutCapSummandCountDeterminedOnUncut_of_summandCountUnique
+    (huncut : ∀ C : ConnectedComponents M.Carrier, E.cutIndices C = ∅ →
+      Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+        (M.component C).toClosedOrientedManifold
+        (finiteConnectedSum (E.canonicalEnumeration C)).toClosedOrientedManifold))
+    (huniq : ∀ L : List (ConnectedClosedOrientedManifold.{u} 3),
+      finiteConnectedSumSummandCountUnique L) :
+    E.cutCapSummandCountDeterminedOnUncut := by
+  intro C L K hC hL hKfac hdiff
+  have hperm : (E.canonicalEnumeration C).Perm L :=
+    (E.completeEnumeration_perm hL (E.completeEnumeration_canonicalEnumeration C)).symm
+  obtain ⟨σ⟩ := finiteConnectedSum_perm (hperm.append_right K)
+  have h1 : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+      (M.component C).toClosedOrientedManifold
+      (finiteConnectedSum (E.canonicalEnumeration C ++ K)).toClosedOrientedManifold) :=
+    hdiff.map fun ρ => ρ.trans σ.symm
+  obtain ⟨ρ₁⟩ := h1
+  obtain ⟨ρ₂⟩ := huncut C hC
+  have h2 : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+      (finiteConnectedSum (E.canonicalEnumeration C ++ K)).toClosedOrientedManifold
+      (finiteConnectedSum (E.canonicalEnumeration C ++
+        ([] : List (ConnectedClosedOrientedManifold.{u} 3)))).toClosedOrientedManifold) := by
+    simpa using (show Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+      (finiteConnectedSum (E.canonicalEnumeration C ++ K)).toClosedOrientedManifold
+      (finiteConnectedSum (E.canonicalEnumeration C)).toClosedOrientedManifold)
+        from ⟨ρ₁.symm.trans ρ₂⟩)
+  have hlen := huniq (E.canonicalEnumeration C) K [] hKfac (by simp) h2
+  rw [List.length_nil] at hlen
+  obtain ⟨N, hN⟩ := E.eq_singleton_of_completeEnumeration_of_cutIndices_eq_empty hL hC
+  rw [hlen, hC, hN]
+  simp
+
+theorem cutCapSummandCountDeterminedOnUncut_iff_cancellation :
+    E.cutCapSummandCountDeterminedOnUncut ↔
+      (∀ (C : ConnectedComponents M.Carrier) (K : List (ConnectedClosedOrientedManifold.{u} 3)),
+        E.cutIndices C = ∅ → (∀ F ∈ K, isSphereTwoTimesCircleFactor F) →
+        Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+          (M.component C).toClosedOrientedManifold
+          (finiteConnectedSum (E.canonicalEnumeration C ++ K)).toClosedOrientedManifold) →
+        K = []) := by
+  constructor
+  · intro h C K hC hKfac hdiff
+    have hlen := h C (E.canonicalEnumeration C) K hC
+      (E.completeEnumeration_canonicalEnumeration C) hKfac hdiff
+    obtain ⟨N, hN⟩ := E.eq_singleton_of_completeEnumeration_of_cutIndices_eq_empty
+      (E.completeEnumeration_canonicalEnumeration C) hC
+    rw [hC, hN] at hlen
+    simp only [Finset.card_empty, List.length_singleton, Nat.zero_add] at hlen
+    exact List.eq_nil_of_length_eq_zero hlen
+  · intro h C L K hC hL hKfac hdiff
+    have hperm : (E.canonicalEnumeration C).Perm L :=
+      (E.completeEnumeration_perm hL (E.completeEnumeration_canonicalEnumeration C)).symm
+    obtain ⟨σ⟩ := finiteConnectedSum_perm (hperm.append_right K)
+    have hdiff' : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+        (M.component C).toClosedOrientedManifold
+        (finiteConnectedSum (E.canonicalEnumeration C ++ K)).toClosedOrientedManifold) :=
+      hdiff.map fun ρ => ρ.trans σ.symm
+    have hK : K = [] := h C K hC hKfac hdiff'
+    obtain ⟨N, hN⟩ := E.eq_singleton_of_completeEnumeration_of_cutIndices_eq_empty hL hC
+    rw [hK, hN, hC]
+    simp
+
+theorem exists_cutCapSummandCountDeterminedOnUncut_hypotheses
+    (huncut : ∀ C : ConnectedComponents M.Carrier, E.cutIndices C = ∅ →
+      Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+        (M.component C).toClosedOrientedManifold
+        (finiteConnectedSum (E.canonicalEnumeration C)).toClosedOrientedManifold))
+    (C : ConnectedComponents M.Carrier) (hC : E.cutIndices C = ∅) :
+    ∃ (L K : List (ConnectedClosedOrientedManifold.{u} 3)),
+      E.CompleteEnumeration C L ∧ (∀ F ∈ K, isSphereTwoTimesCircleFactor F) ∧
+        Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+          (M.component C).toClosedOrientedManifold
+          (finiteConnectedSum (L ++ K)).toClosedOrientedManifold) ∧
+        K.length = (E.cutIndices C).card + 1 - L.length := by
+  refine ⟨E.canonicalEnumeration C, [], E.completeEnumeration_canonicalEnumeration C,
+    by simp, ?_, ?_⟩
+  · simpa using huncut C hC
+  · rw [hC]
+    obtain ⟨N, hN⟩ := E.eq_singleton_of_completeEnumeration_of_cutIndices_eq_empty
+      (E.completeEnumeration_canonicalEnumeration C) hC
+    rw [hN]
+    simp
+
+theorem cutComponentGluing_statement_iff_of_perm
+    {C : ConnectedComponents M.Carrier} {L L' : List (ConnectedClosedOrientedManifold.{u} 3)}
+    (hL : E.CompleteEnumeration C L) (hL' : E.CompleteEnumeration C L') :
+    (∃ K : List (ConnectedClosedOrientedManifold.{u} 3),
+        (∀ F ∈ K, isSphereTwoTimesCircleFactor F) ∧
+          Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+            (M.component C).toClosedOrientedManifold
+            (finiteConnectedSum (L ++ K)).toClosedOrientedManifold)) ↔
+      (∃ K : List (ConnectedClosedOrientedManifold.{u} 3),
+        (∀ F ∈ K, isSphereTwoTimesCircleFactor F) ∧
+          Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+            (M.component C).toClosedOrientedManifold
+            (finiteConnectedSum (L' ++ K)).toClosedOrientedManifold)) := by
+  constructor
+  · rintro ⟨K, hKfac, hdiff⟩
+    obtain ⟨σ⟩ := finiteConnectedSum_perm ((E.completeEnumeration_perm hL hL').append_right K)
+    exact ⟨K, hKfac, hdiff.map fun ρ => ρ.trans σ⟩
+  · rintro ⟨K, hKfac, hdiff⟩
+    obtain ⟨σ⟩ := finiteConnectedSum_perm ((E.completeEnumeration_perm hL' hL).append_right K)
+    exact ⟨K, hKfac, hdiff.map fun ρ => ρ.trans σ⟩
+
+end SphericalCutCapTransition
+
+namespace FiniteCutCapTrace
+
+variable (T : FiniteCutCapTrace.{u})
+
+theorem componentConnectedSumDecomposition_of_noTubeRealization_of_cutComponentGluing_of_onCut
+    (hr : ∀ i : Fin T.eventCount, (T.transition i).NoTubeRealization)
+    (hglue : ∀ i : Fin T.eventCount, (T.transition i).cutComponentGluing)
+    (hcount : ∀ i : Fin T.eventCount, (T.transition i).cutCapSummandCountDeterminedOnCut) :
+    ∀ i : Fin T.eventCount, (T.transition i).componentConnectedSumDecomposition := by
+  intro i
+  let E := T.transition i
+  exact E.componentConnectedSumDecomposition_of_noTubeRealization_of_cutComponentGluing_of_onCut
+    (hr i) (hglue i) (hcount i)
+
+end FiniteCutCapTrace
+
+end DifferentialGeometry.Topology
+
+end

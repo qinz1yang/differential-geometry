@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.TwoSphereAnnulus
-import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Boundary.TwoSphereAnnulus
+public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+
+public section
 
 noncomputable section
 open Set Metric Topology Manifold
@@ -7,7 +11,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.SphereSeparation
 
 theorem exists_diffeomorph_sphere_prod_interval_of_range_subset_chart
@@ -43,7 +47,7 @@ theorem exists_diffeomorph_sphere_prod_interval_of_range_subset_chart
     have hab := φ.injOn (h₀ (mem_range_self a)) (h₁ (mem_range_self b)) (ha.trans hb.symm)
     exact hd.le_bot ⟨mem_range_self a, ⟨b, hab.symm⟩⟩
   exact exists_diffeomorph_sphere_prod_interval_of_two_spherical_boundaries hSch (φ ∘ ι)
-    (contMDiff_comp_partialDiffeomorph φ hι hsub)
+    (contMDiffOn_univ.mp (φ.contMDiffOn_toFun.comp hι.contMDiffOn (fun x _ ↦ hsub (mem_range_self x))))
     (isEmbedding_comp_partialDiffeomorph φ hemb hsub)
     (injective_mfderiv_comp_partialDiffeomorph φ hι hinj hsub) hdim
     (φ ∘ e₀) (φ ∘ e₁) (isSmoothEmbedding_comp_partialDiffeomorph φ he₀ h₀)

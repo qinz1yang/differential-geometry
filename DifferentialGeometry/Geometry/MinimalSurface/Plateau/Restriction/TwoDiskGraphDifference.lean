@@ -1,23 +1,23 @@
-import DifferentialGeometry.Geometry.HarmonicMap.TwoMapMinimalGraphDifference
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.TwoMapMinimalGraphDifference
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+public import Mathlib.Order.CompletePartialOrder
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold Bundle DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The original and alternative Morrey disks supply the full one-sided
-elliptic equation for their literal common graph heights. The receiving
-sections are the fixed original/alternative source parameters composed with
-the fixed graph inverses. All chart and source memberships are retained;
-no scalar PDE or conformality of these sections is an input. -/
-theorem IMS03Embeddedness.actual_two_morrey_graph_height_difference_on
+theorem DifferentialGeometry.Geometry.exists_two_morrey_disk_graph_height_difference_linearization
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ γAlt : freeLoop M}
     {u qAlt : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     (hqAlt : IsMorreyDisk g γAlt qAlt)
@@ -29,7 +29,7 @@ theorem IMS03Embeddedness.actual_two_morrey_graph_height_difference_on
     (hunit : chartGramBilin g p (QOriginal aOriginal) N N = 1)
     (hprojN : chartLeadingPlaneProjection g p (QOriginal aOriginal) b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
         (fun i => (2 : ℝ) *
           (chartLeadingPlaneProjection g p (QOriginal aOriginal) b v * b i).re) +
         (chartGramBilin g p (QOriginal aOriginal) N v) • N)
@@ -48,7 +48,7 @@ theorem IMS03Embeddedness.actual_two_morrey_graph_height_difference_on
     let xa := extChartAt 𝓘(ℝ, E) p (QOriginal aOriginal)
     let proj := chartLeadingPlaneProjection g p (QOriginal aOriginal) b
     let eta := chartGramBilin g p (QOriginal aOriginal) N
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     let hOuter : ℂ → ℝ := fun y => eta (extChartAt 𝓘(ℝ, E) p (QOriginal (rOuter y)) - xa)
     let hInner : ℂ → ℝ := fun y => eta (extChartAt 𝓘(ℝ, E) p (QAlt (rInner y)) - xa)

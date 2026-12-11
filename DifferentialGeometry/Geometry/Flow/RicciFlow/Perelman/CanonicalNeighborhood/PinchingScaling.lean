@@ -1,0 +1,59 @@
+module
+
+public import DifferentialGeometry.Geometry.Curvature.OperatorScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+public import DifferentialGeometry.Analysis.Pinching.Admissible
+
+public section
+
+set_option autoImplicit false
+noncomputable section
+
+open Set
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
+
+theorem parabolicRescale {S S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} {Phi : ℝ → ℝ}
+    {Q θ a s : ℝ} (hQ : 0 < Q)
+    (hpinch : DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative S (Icc a s) Phi)
+    (hleft : a ≤ s - θ / Q)
+    (hmetric : ∀ t ∈ Icc (-θ) 0,
+      S'.metric t = scaleMetric Q hQ (S.metric (s + t / Q))) :
+    DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative S' (Icc (-θ) 0)
+      (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) := by
+  intro t ht x
+  have ht' : s + t / Q ∈ Icc a s := by
+    constructor
+    · have hlow : s - θ / Q ≤ s + t / Q := by
+        have hdiv : -θ / Q ≤ t / Q := div_le_div_of_nonneg_right ht.1 hQ.le
+        simpa only [sub_eq_add_neg, neg_div, add_comm, add_left_comm, add_assoc] using add_le_add_left hdiv s
+      exact hleft.trans hlow
+    · have hdiv : t / Q ≤ 0 := div_nonpos_of_nonpos_of_nonneg ht.2 hQ.le
+      simpa only [add_comm, add_left_comm, add_assoc, add_zero] using add_le_add_left hdiv s
+  let g := S.metric (s + t / Q)
+  have hp : curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x)
+      (Phi (metricScalarAt g x)) := hpinch (s + t / Q) ht' x
+  change curvatureOperatorLowerBoundAt (S'.metric t) x
+    (metricAlgebraicCurvatureTensorAt (S'.metric t) x)
+    (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi (metricScalarAt (S'.metric t) x))
+  rw [hmetric t ht, metricScalarAt_scaleMetric]
+  have hcoef : DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi
+      (Q⁻¹ * metricScalarAt g x) = Q⁻¹ * Phi (metricScalarAt g x) := by
+    unfold DifferentialGeometry.Analysis.rescalePinchingFunction
+    rw [← mul_assoc, mul_inv_cancel₀ hQ.ne', one_mul]
+  rw [hcoef]
+  exact (curvatureOperatorLowerBoundAt_scaleMetric_iff g Q hQ x
+    (Q⁻¹ * Phi (metricScalarAt g x))).mpr (by
+      convert hp using 2
+      rw [← mul_assoc, mul_inv_cancel₀ hQ.ne', one_mul])
+
+end DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative

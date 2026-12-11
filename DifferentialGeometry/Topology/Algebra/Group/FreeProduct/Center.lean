@@ -1,12 +1,9 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Commutative
+module
 
-/-!
-# Central elements of free products
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
+public import Mathlib.Algebra.Notation
 
-A free product with two distinct nontrivial factors has trivial centre. The proof compares the
-first letters of the reduced words of `g * z` and `z * g` for a suitable letter `g`. Consequently
-a group with a nontrivial central element is freely indecomposable.
--/
+public section
 
 set_option autoImplicit false
 
@@ -14,11 +11,11 @@ noncomputable section
 
 universe u v
 
-namespace GC.Group
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
 open Monoid.CoprodI
 
-private theorem neWord_fstIdx_toWord {ι : Type u} {M : ι → Type v} [∀ i, Monoid (M i)]
+theorem neWord_toWord_fstIdx {ι : Type u} {M : ι → Type v} [∀ i, Monoid (M i)]
     {i j : ι} (w : NeWord M i j) : w.toWord.fstIdx = some i := by
   change w.toList.head?.map Sigma.fst = some i
   simp
@@ -28,7 +25,7 @@ private theorem neWord_index_eq_of_prod_eq {ι : Type u} {M : ι → Type v} [�
   classical
   have hw : w₁.toWord = w₂.toWord := (Word.equiv (M := M)).symm.injective h
   have hf := congrArg Word.fstIdx hw
-  rw [neWord_fstIdx_toWord, neWord_fstIdx_toWord] at hf
+  rw [neWord_toWord_fstIdx, neWord_toWord_fstIdx] at hf
   exact Option.some.inj hf
 
 theorem coprodI_eq_one_of_forall_commute {ι : Type u} (M : ι → Type v) [∀ i, Group (M i)]
@@ -70,7 +67,7 @@ theorem coprodI_eq_one_of_forall_commute {ι : Type u} (M : ι → Type v) [∀ 
         apply (Word.equiv (M := M)).symm.injective
         change p.tail.prod = w.prod
         rw [ht, hp, inv_one, map_one, one_mul, hzw]
-      rw [he, neWord_fstIdx_toWord] at hf
+      rw [he, neWord_toWord_fstIdx] at hf
       exact hf rfl
     · have hq : p.head⁻¹ ≠ 1 := inv_ne_one.mpr hp
       have he : p.tail = (NeWord.append w (Ne.symm hab) (NeWord.singleton _ hq)).toWord := by
@@ -78,7 +75,7 @@ theorem coprodI_eq_one_of_forall_commute {ι : Type u} (M : ι → Type v) [∀ 
         change p.tail.prod = (NeWord.append w (Ne.symm hab) (NeWord.singleton _ hq)).prod
         rw [ht, NeWord.append_prod, NeWord.prod_singleton, hzw]
         exact hz _
-      rw [he, neWord_fstIdx_toWord] at hf
+      rw [he, neWord_toWord_fstIdx] at hf
       exact hf rfl
 
 theorem subsingleton_factor_of_center_nontrivial (G : Type u) (H : Type v) [Group G] [Group H]
@@ -116,4 +113,4 @@ theorem freelyIndecomposable_of_center_nontrivial (G : Type u) [Group G] (z : G)
     apply e.symm.injective
     simpa only [map_mul, MulEquiv.symm_apply_apply] using hc (e.symm x)
 
-end GC.Group
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

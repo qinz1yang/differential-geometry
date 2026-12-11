@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicBall
-import DifferentialGeometry.Topology.MetricSpace.LocalMetricTopology
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBall
+public import DifferentialGeometry.Topology.MetricSpace.LocalMetricTopology
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +21,6 @@ noncomputable def intrinsicBallMetricSpace
     (o : X) {L : ℝ} (hL : 0 < L) : MetricSpace (ball o L) :=
   intrinsicMetricSpace (ball o L) (fun a b =>
     (intrinsicEDist_lt_top_on_ball_of_arbitrarily_short_curves hcurves o hL a b).ne)
-
 
 theorem dist_le_intrinsicMetricSpace_dist {X : Type*} [MetricSpace X]
     (hfinite : ∀ x y : X, intrinsicEDist x y ≠ ⊤) (x y : X) :

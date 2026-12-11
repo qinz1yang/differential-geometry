@@ -1,13 +1,19 @@
-import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CoverConnectors
-import Mathlib.Geometry.Manifold.Metrizable
+module
+
+public import Mathlib.Geometry.Manifold.Metrizable
+public import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CoverConnectors
+public import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.FiniteLocalCover
+
+public section
+
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry.Topology
+open Set
 open scoped Manifold
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v
 
-theorem compact_metric_fundamentalGroup_fg (X : Type u) [MetricSpace X]
+private theorem compact_metric_fundamentalGroup_fg (X : Type u) [MetricSpace X]
     [CompactSpace X] [StronglyLocallyContractibleSpace X] [PathConnectedSpace X] (x : X) :
     Group.FG (FundamentalGroup X x) := by
   obtain ⟨ι, hι, V, hV, hcover, hpair⟩ := exists_finite_pairwise_simplyConnected_cover X
@@ -26,4 +32,4 @@ theorem compact_normed_charts_fundamentalGroup_fg
   let : MetricSpace X := TopologicalSpace.metrizableSpaceMetric X
   exact compact_metric_fundamentalGroup_fg X x
 
-end GC.Topology
+end DifferentialGeometry.Topology

@@ -1,20 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Connection.Product
-import DifferentialGeometry.Geometry.VectorField.Product
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Product
+
+public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.VectorField
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -42,98 +39,7 @@ theorem iterCov_prod_flat_apply [I.Boundaryless] [J.Boundaryless]
     ∀ (m : ℕ) (x : M × N) (v : Fin (4 + m) → TangentSpace (I.prod J) x),
       iterCov (g.prod h) 4 (metricRm04 (g.prod h)) m x v =
         iterCov g 4 (metricRm04 g) m x.1 (fun i => (v i).1) := by
-  intro m
-  induction m with
-  | zero =>
-      intro x v
-      have h0L : iterCov (g.prod h) 4 (metricRm04 (g.prod h)) 0 = metricRm04 (g.prod h) := rfl
-      have h0R : iterCov g 4 (metricRm04 g) 0 = metricRm04 g := rfl
-      rw [h0L, h0R, metricRm04_apply, metricRm04_apply, metricRm04At_productMetric_apply,
-        hflat x.2 (fun k => (v k).2), add_zero]
-  | succ m ih =>
-      intro x v
-      obtain ⟨Xs, hXs⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
-        (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x.1 (v 0).1
-      obtain ⟨Zs, hZs⟩ := ContMDiffSection.exists_eq_at (I := J) (F := F)
-        (V := (TangentSpace J : N → Type _)) (n := (⊤ : ℕ∞)) x.2 (v 0).2
-      choose Ws hWs using fun q : Fin (4 + m) =>
-        ContMDiffSection.exists_eq_at (I := I) (F := E)
-          (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x.1 (v q.succ).1
-      choose Ts hTs using fun q : Fin (4 + m) =>
-        ContMDiffSection.exists_eq_at (I := J) (F := F)
-          (V := (TangentSpace J : N → Type _)) (n := (⊤ : ℕ∞)) x.2 (v q.succ).2
-      set X : ContMDiffSection (I.prod J) (E × F) ∞
-          (TangentSpace (I.prod J) : M × N → Type _) := productVectorField Xs Zs with hXdef
-      set V : Fin (4 + m) → ContMDiffSection (I.prod J) (E × F) ∞
-          (TangentSpace (I.prod J) : M × N → Type _) :=
-        fun q => productVectorField (Ws q) (Ts q) with hVdef
-      have hX_eq : X x = v 0 := by
-        rw [hXdef, productVectorField_apply]
-        exact Prod.ext hXs hZs
-      have hV_eq : ∀ q : Fin (4 + m), V q x = v q.succ := by
-        intro q
-        rw [hVdef, productVectorField_apply]
-        exact Prod.ext (hWs q) (hTs q)
-      have hv : v = Fin.cons (X x) (fun q : Fin (4 + m) => V q x) := by
-        funext i
-        refine Fin.cases ?_ ?_ i
-        · exact hX_eq.symm
-        · intro j
-          exact (hV_eq j).symm
-      have hcompR : (fun i : Fin (4 + (m + 1)) => (v i).1)
-          = (Fin.cons (Xs x.1) (fun q : Fin (4 + m) => Ws q x.1) :
-              Fin (4 + (m + 1)) → TangentSpace I x.1) := by
-        funext i
-        refine Fin.cases ?_ ?_ i
-        · exact hXs.symm
-        · intro j
-          exact (hWs j).symm
-      have hA : iterCov (g.prod h) 4 (metricRm04 (g.prod h)) (m + 1)
-          = covStep (g.prod h) (4 + m)
-              (iterCov (g.prod h) 4 (metricRm04 (g.prod h)) m) := rfl
-      have hB : iterCov g 4 (metricRm04 g) (m + 1)
-          = covStep g (4 + m) (iterCov g 4 (metricRm04 g) m) := rfl
-      conv_lhs => rw [hv]
-      rw [hA, hB, hcompR,
-        covStep_eval_smooth_slots (I := I.prod J) (g₂ := g.prod h) (r := 4 + m)
-          (A := iterCov (g.prod h) 4 (metricRm04 (g.prod h)) m) (X := X) (V := V) x,
-        covStep_eval_smooth_slots (I := I) (g₂ := g) (r := 4 + m)
-          (A := iterCov g 4 (metricRm04 g) m) (X := Xs) (V := Ws) x.1]
-      congr 1
-      · have hfun : (fun y : M × N =>
-            iterCov (g.prod h) 4 (metricRm04 (g.prod h)) m y (fun q : Fin (4 + m) => V q y))
-            = fun y : M × N => iterCov g 4 (metricRm04 g) m y.1
-                (fun q : Fin (4 + m) => Ws q y.1) := by
-          funext y
-          exact ih y (fun q => V q y)
-        rw [hfun]
-        have hdiff : MDifferentiableAt I 𝓘(ℝ, ℝ)
-            (fun y₁ : M => iterCov g 4 (metricRm04 g) m y₁ (fun q : Fin (4 + m) => Ws q y₁))
-            x.1 :=
-          (TensorMultilinear.contMDiff_tensor0SField_apply (I := I) (M := M) (𝕜 := ℝ)
-            (n := 4 + m) (T := iterCov g 4 (metricRm04 g) m) Ws).mdifferentiableAt (by simp)
-        have hXval : X x = (Xs x.1, Zs x.2) := by rw [hXdef, productVectorField_apply]
-        rw [hXval]
-        exact mvfderiv_comp_fst (I := I) (J := J) (N := N)
-          (fun y₁ : M => iterCov g 4 (metricRm04 g) m y₁ (fun q : Fin (4 + m) => Ws q y₁))
-          x (Xs x.1, Zs x.2) hdiff
-      · refine Finset.sum_congr rfl (fun q _ => ?_)
-        rw [ih x (Function.update (fun b : Fin (4 + m) => V b x) q
-          (((leviCivitaConnectionOfMetric (g.prod h)) (fun y => V q y) x) (X x)))]
-        congr 1
-        funext i
-        by_cases hi : i = q
-        · rw [hi]
-          rw [Function.update_self, Function.update_self]
-          have hwval : ((leviCivitaConnectionOfMetric (g.prod h)) (fun y => V q y) x) (X x)
-              = leviCivitaConnectionOfMetric (g.prod h) (productVectorField (Ws q) (Ts q)) x
-                  (productVectorField Xs Zs x) := by rw [hVdef, hXdef]
-          rw [hwval]
-          rw [leviCivita_productVectorField_apply]
-          simp only [productVectorField_apply]
-          rfl
-        · rw [Function.update_of_ne hi, Function.update_of_ne hi]
-          rw [hVdef, productVectorField_apply]
+  exact iterCov_metricRm04_prod_of_flat g h hflat
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem iterCov_ricci_prod_flat_apply
@@ -143,106 +49,15 @@ theorem iterCov_ricci_prod_flat_apply
     ∀ (m : ℕ) (x : M × N) (v : Fin (2 + m) → TangentSpace (I.prod J) x),
       iterCov (g.prod h) 2 (metricRicci (g.prod h)) m x v =
         iterCov g 2 (metricRicci g) m x.1 (fun i => (v i).1) := by
-  intro m
-  induction m with
-  | zero =>
-      intro x v
-      have h0L : iterCov (g.prod h) 2 (metricRicci (g.prod h)) 0 = metricRicci (g.prod h) := rfl
-      have h0R : iterCov g 2 (metricRicci g) 0 = metricRicci g := rfl
-      rw [h0L, h0R, metricRicci_apply, metricRicci_apply, metricRicciAt_productMetric_apply,
-        hflat x.2 (fun k => (v k).2), add_zero]
-  | succ m ih =>
-      intro x v
-      obtain ⟨Xs, hXs⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
-        (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x.1 (v 0).1
-      obtain ⟨Zs, hZs⟩ := ContMDiffSection.exists_eq_at (I := J) (F := F)
-        (V := (TangentSpace J : N → Type _)) (n := (⊤ : ℕ∞)) x.2 (v 0).2
-      choose Ws hWs using fun q : Fin (2 + m) =>
-        ContMDiffSection.exists_eq_at (I := I) (F := E)
-          (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x.1 (v q.succ).1
-      choose Ts hTs using fun q : Fin (2 + m) =>
-        ContMDiffSection.exists_eq_at (I := J) (F := F)
-          (V := (TangentSpace J : N → Type _)) (n := (⊤ : ℕ∞)) x.2 (v q.succ).2
-      set X : ContMDiffSection (I.prod J) (E × F) ∞
-          (TangentSpace (I.prod J) : M × N → Type _) := productVectorField Xs Zs with hXdef
-      set V : Fin (2 + m) → ContMDiffSection (I.prod J) (E × F) ∞
-          (TangentSpace (I.prod J) : M × N → Type _) :=
-        fun q => productVectorField (Ws q) (Ts q) with hVdef
-      have hX_eq : X x = v 0 := by
-        rw [hXdef, productVectorField_apply]
-        exact Prod.ext hXs hZs
-      have hV_eq : ∀ q : Fin (2 + m), V q x = v q.succ := by
-        intro q
-        rw [hVdef, productVectorField_apply]
-        exact Prod.ext (hWs q) (hTs q)
-      have hv : v = Fin.cons (X x) (fun q : Fin (2 + m) => V q x) := by
-        funext i
-        refine Fin.cases ?_ ?_ i
-        · exact hX_eq.symm
-        · intro j
-          exact (hV_eq j).symm
-      have hcompR : (fun i : Fin (2 + (m + 1)) => (v i).1)
-          = (Fin.cons (Xs x.1) (fun q : Fin (2 + m) => Ws q x.1) :
-              Fin (2 + (m + 1)) → TangentSpace I x.1) := by
-        funext i
-        refine Fin.cases ?_ ?_ i
-        · exact hXs.symm
-        · intro j
-          exact (hWs j).symm
-      have hA : iterCov (g.prod h) 2 (metricRicci (g.prod h)) (m + 1)
-          = covStep (g.prod h) (2 + m)
-              (iterCov (g.prod h) 2 (metricRicci (g.prod h)) m) := rfl
-      have hB : iterCov g 2 (metricRicci g) (m + 1)
-          = covStep g (2 + m) (iterCov g 2 (metricRicci g) m) := rfl
-      conv_lhs => rw [hv]
-      rw [hA, hB, hcompR,
-        covStep_eval_smooth_slots (I := I.prod J) (g₂ := g.prod h) (r := 2 + m)
-          (A := iterCov (g.prod h) 2 (metricRicci (g.prod h)) m) (X := X) (V := V) x,
-        covStep_eval_smooth_slots (I := I) (g₂ := g) (r := 2 + m)
-          (A := iterCov g 2 (metricRicci g) m) (X := Xs) (V := Ws) x.1]
-      congr 1
-      · have hfun : (fun y : M × N =>
-            iterCov (g.prod h) 2 (metricRicci (g.prod h)) m y (fun q : Fin (2 + m) => V q y))
-            = fun y : M × N => iterCov g 2 (metricRicci g) m y.1
-                (fun q : Fin (2 + m) => Ws q y.1) := by
-          funext y
-          exact ih y (fun q => V q y)
-        rw [hfun]
-        have hdiff : MDifferentiableAt I 𝓘(ℝ, ℝ)
-            (fun y₁ : M => iterCov g 2 (metricRicci g) m y₁ (fun q : Fin (2 + m) => Ws q y₁))
-            x.1 :=
-          (TensorMultilinear.contMDiff_tensor0SField_apply (I := I) (M := M) (𝕜 := ℝ)
-            (n := 2 + m) (T := iterCov g 2 (metricRicci g) m) Ws).mdifferentiableAt (by simp)
-        have hXval : X x = (Xs x.1, Zs x.2) := by rw [hXdef, productVectorField_apply]
-        rw [hXval]
-        exact mvfderiv_comp_fst (I := I) (J := J) (N := N)
-          (fun y₁ : M => iterCov g 2 (metricRicci g) m y₁ (fun q : Fin (2 + m) => Ws q y₁))
-          x (Xs x.1, Zs x.2) hdiff
-      · refine Finset.sum_congr rfl (fun q _ => ?_)
-        rw [ih x (Function.update (fun b : Fin (2 + m) => V b x) q
-          (((leviCivitaConnectionOfMetric (g.prod h)) (fun y => V q y) x) (X x)))]
-        congr 1
-        funext i
-        by_cases hi : i = q
-        · rw [hi]
-          rw [Function.update_self, Function.update_self]
-          have hwval : ((leviCivitaConnectionOfMetric (g.prod h)) (fun y => V q y) x) (X x)
-              = leviCivitaConnectionOfMetric (g.prod h) (productVectorField (Ws q) (Ts q)) x
-                  (productVectorField Xs Zs x) := by rw [hVdef, hXdef]
-          rw [hwval]
-          rw [leviCivita_productVectorField_apply]
-          simp only [productVectorField_apply]
-          rfl
-        · rw [Function.update_of_ne hi, Function.update_of_ne hi]
-          rw [hVdef, productVectorField_apply]
+  exact iterCov_metricRicci_prod_of_flat g h hflat
 
 set_option backward.isDefEq.respectTransparency false in
 omit [CompleteSpace E] [CompleteSpace F] [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem normSq0S_prod_of_forall_fst
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
-    (x : M × N) (s : ℕ) (T : Tensor0SSpace s (I.prod J) x) (T' : Tensor0SSpace s I x.1)
+    (x : M × N) (s : ℕ) (T : TensorField.Tensor0SSpace s (I.prod J) x) (T' : TensorField.Tensor0SSpace s I x.1)
     (hT : ∀ slots : Fin s → TangentSpace (I.prod J) x, T slots = T' (fun i => (slots i).1)) :
-    normSq0S (g.prod h) x s T = normSq0S g x.1 s T' := by
+    TensorInner.FiberMetric.normSq0S (g.prod h) x s T = TensorInner.FiberMetric.normSq0S g x.1 s T' := by
   classical
   obtain ⟨b₁, hb₁⟩ := exists_orthonormal_basis g x.1
   obtain ⟨b₂, hb₂⟩ := exists_orthonormal_basis h x.2
@@ -283,7 +98,7 @@ theorem normSq0S_prod_of_forall_fst
       (metricInverseInBasis_identity_of_orthonormal (g.prod h) b hb),
     normSq0S_identity_eq_sum_sq g x.1 s b₁
       (metricInverseInBasis_identity_of_orthonormal g b₁ hb₁)]
-  simp only [component0S_apply]
+  simp only [TensorField.Coordinates.component0S_apply]
   let e : (Fin s → Fin (Module.finrank ℝ (TangentSpace I x.1))) →
       (Fin s → Fin (Module.finrank ℝ (TangentSpace I x.1)) ⊕
         Fin (Module.finrank ℝ (TangentSpace J x.2))) :=
@@ -319,4 +134,4 @@ theorem normSq0S_prod_of_forall_fst
       exact congrArg Prod.fst (b_inl (t k))
     rw [h1]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
+
+public section
 
 noncomputable section
 open Set Filter Topology

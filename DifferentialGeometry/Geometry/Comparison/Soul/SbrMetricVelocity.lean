@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientVelocity
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
-import Mathlib.Analysis.Calculus.Deriv.Slope
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
+public import DifferentialGeometry.Analysis.Convex.SupportGradient
+
+public section
 
 set_option autoImplicit false
 
@@ -9,10 +12,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 section InnerProduct
 
@@ -25,52 +28,13 @@ private theorem tendsto_normalized_gradient_of_eventual_support
     (hG : G ≠ 0) (hvalue : ∀ᶠ i in l, 1 ≤ D (W i))
     (hspeed : ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ‖W i‖ ≤ ‖G‖⁻¹ + ε) :
     Tendsto W l (𝓝 ((‖G‖ ^ 2)⁻¹ • G)) := by
-  let U : V := (‖G‖ ^ 2)⁻¹ • G
-  have hpos : 0 < ‖G‖ := norm_pos_iff.mpr hG
-  have hUnorm : ‖U‖ = ‖G‖⁻¹ :=
-    (superadditive_normalized_gradient_spec hsmul hcal hG).2
-  have hinner : ∀ᶠ i in l, 1 ≤ inner ℝ G (W i) := by
-    filter_upwards [hvalue] with i hi
-    exact hi.trans (hsupport (W i))
-  have hlower : ∀ᶠ i in l, ‖G‖⁻¹ ≤ ‖W i‖ := by
-    filter_upwards [hinner] with i hi
-    rw [← one_div]
-    apply (div_le_iff₀ hpos).mpr
-    simpa only [mul_comm] using hi.trans (real_inner_le_norm G (W i))
-  have hnorm : Tendsto (fun i => ‖W i‖) l (𝓝 ‖G‖⁻¹) := by
-    apply tendsto_order.mpr
-    constructor
-    · intro a ha
-      filter_upwards [hlower] with i hi
-      exact ha.trans_le hi
-    · intro b hb
-      have hε : 0 < (b - ‖G‖⁻¹) / 2 := by linarith
-      filter_upwards [hspeed _ hε] with i hi
-      linarith
-  have hsqbound : ∀ᶠ i in l, ‖W i - U‖ ^ 2 ≤ ‖W i‖ ^ 2 - (‖G‖⁻¹) ^ 2 := by
-    filter_upwards [hinner] with i hi
-    have hcoeff : (‖G‖ ^ 2)⁻¹ = (‖G‖⁻¹) ^ 2 := (inv_pow _ _).symm
-    have hcross : (‖G‖ ^ 2)⁻¹ ≤ (‖G‖ ^ 2)⁻¹ * inner ℝ G (W i) := by
-      simpa only [mul_one] using
-        mul_le_mul_of_nonneg_left hi (inv_nonneg.mpr (sq_nonneg ‖G‖))
-    have hWU : inner ℝ (W i) U = (‖G‖ ^ 2)⁻¹ * inner ℝ G (W i) := by
-      dsimp only [U]
-      rw [real_inner_smul_right, real_inner_comm (W i) G]
-    rw [norm_sub_sq_real, hUnorm, hWU]
-    nlinarith [hcoeff, hcross]
-  have hupper : Tendsto (fun i => ‖W i‖ ^ 2 - (‖G‖⁻¹) ^ 2) l (𝓝 0) := by
-    convert! (hnorm.pow 2).sub_const ((‖G‖⁻¹) ^ 2) using 1
-    simp only [sub_self]
-  have hsquared : Tendsto (fun i => ‖W i - U‖ ^ 2) l (𝓝 0) :=
-    squeeze_zero' (Eventually.of_forall fun i => sq_nonneg ‖W i - U‖) hsqbound hupper
-  apply tendsto_iff_norm_sub_tendsto_zero.mpr
-  have hroot := Real.continuous_sqrt.continuousAt.tendsto.comp hsquared
-  simpa only [Function.comp_def, Real.sqrt_sq_eq_abs, abs_norm, Real.sqrt_zero] using hroot
+  exact DifferentialGeometry.Analysis.Convex.tendsto_normalized_supportGradient_of_eventual_support
+    hsmul hsupport hcal hG hvalue hspeed
 
 end InnerProduct
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
@@ -110,7 +74,7 @@ theorem exists_minimizing_exp_velocity_of_metric_speed
       expMapIntrinsic g hEnorm p v = η h ∧
       Real.sqrt (g.inner p v v) = dist p (η h) := by
     intro h
-    obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm p (η h) (by
+    obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top g hEnorm p (η h) (by
       rw [← IsRiemannianManifold.out (I := I)]
       exact edist_ne_top p (η h))
     rw [← IsRiemannianManifold.out (I := I), edist_dist,
@@ -141,7 +105,7 @@ theorem exists_minimizing_exp_velocity_of_metric_speed
     calc
       Real.sqrt (g.inner p (W h) (W h)) = h⁻¹ * dist p (η h) := by
         dsimp only [W]
-        rw [sqrt_gInner_smul_self g p (inv_nonneg.mpr hh.le), hξlen h]
+        rw [Exponential.sqrt_gInner_smul_self g p (inv_nonneg.mpr hh.le), hξlen h]
       _ = dist p (η h) / h := by rw [div_eq_mul_inv, mul_comm]
       _ ≤ (Real.sqrt (g.inner p G G))⁻¹ + ε := hs
   have hsmul : ∀ (a : ℝ), 0 ≤ a → ∀ v : TangentSpace I p, D (a • v) = a * D v := by
@@ -197,8 +161,8 @@ theorem hasMFDerivWithinAt_of_calibration_and_metric_speed
     (show TangentSpace I (η 0) from v)
   have he : HasMFDerivAt 𝓘(ℝ, E) I e (0 : E) (ContinuousLinearMap.id ℝ E) := by
     have hd : HasMFDerivAt 𝓘(ℝ, E) I e (0 : E) (mfderiv 𝓘(ℝ, E) I e (0 : E)) :=
-      ((intrinsicFiber_smooth g hEnorm (η 0)).mdifferentiableAt (by simp)).hasMFDerivAt
-    rwa [mfderiv_expMapIntrinsic_at_zero g hEnorm (η 0)] at hd
+      ((Exponential.Intrinsic.intrinsicFiber_smooth g hEnorm (η 0)).mdifferentiableAt (by simp)).hasMFDerivAt
+    rwa [Exponential.Smoothness.AtZero.mfderiv_expMapIntrinsic_at_zero g hEnorm (η 0)] at hd
   have he' : HasMFDerivAt 𝓘(ℝ, E) I e (ξ 0 : E) (ContinuousLinearMap.id ℝ E) := by
     rw [hξ0]
     exact he
@@ -232,4 +196,4 @@ theorem hasMFDerivWithinAt_normalized_intrinsicGeneralizedGradient
   exact hasMFDerivWithinAt_of_calibration_and_metric_speed g hEnorm F hconc η _
     hspec.1 hspec.2 hG hlevel hspeed
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

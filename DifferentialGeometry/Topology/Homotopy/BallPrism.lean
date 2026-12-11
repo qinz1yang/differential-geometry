@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.UnitInterval
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 noncomputable section
 open Set Function Metric

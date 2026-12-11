@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.Algebra.PushoutHomologyDifference
+module
+
+public import DifferentialGeometry.Topology.Homology.Algebra.PushoutHomologyDifference
+
+public section
 
 open CategoryTheory CategoryTheory.Limits
 
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 
 variable {k : Type*} [Ring k] {ι : Type*} {c : ComplexShape ι}
   {W X Y Z : HomologicalComplex (ModuleCat k) c}
@@ -19,8 +23,8 @@ theorem bijective_homologyMap_pair_of_pushout (sq : IsPushout f g r s) [Mono f]
     Function.Bijective (fun a : W.homology j =>
       (_root_.HomologicalComplex.homologyMap f j a,
         _root_.HomologicalComplex.homologyMap g j a)) := by
-  let S := DifferentialGeometry.ShortComplex.pushoutShortComplex sq
-  have hS := DifferentialGeometry.ShortComplex.pushoutShortExact sq
+  let S := DifferentialGeometry.Topology.Homology.Algebra.pushoutShortComplex sq
+  have hS := DifferentialGeometry.Topology.Homology.Algebra.pushoutShortExact sq
   have hδ : hS.δ i j hij = 0 := by
     let _ := hi
     exact (ModuleCat.isZero_of_subsingleton (Z.homology i)).eq_of_src _ _
@@ -50,4 +54,4 @@ theorem bijective_homologyMap_pair_of_pushout (sq : IsPushout f g r s) [Mono f]
     obtain ⟨a, ha, hb⟩ := exists_homology_preimage_of_pushout_eq sq j x y (hj.elim _ _)
     exact ⟨a, Prod.ext ha hb⟩
 
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex

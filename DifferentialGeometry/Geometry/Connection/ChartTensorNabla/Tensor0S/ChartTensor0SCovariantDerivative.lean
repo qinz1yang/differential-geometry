@@ -1,13 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SChartChristoffel
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
+module
 
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SChartChristoffel
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -19,8 +21,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 def chartParallelExtend (α b : M) (v : TangentSpace I b) (b' : M) :
     TangentSpace I b' :=
@@ -42,7 +42,7 @@ lemma chartE_section_repr_chartParallelExtend
   unfold chartParallelExtend
   change trivToE (I := I) α b' (trivFromE (I := I) α b' (trivToE (I := I) α b v))
       = trivToE (I := I) α b v
-  exact trivToE_trivFromE (I := I) α hb' _
+  exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb' _
 
 def chartLeviCivitaParallelCLM
     (g : SmoothRiemannianMetric I M) (α b : M)
@@ -64,27 +64,10 @@ lemma chartLeviCivitaParallelCLM_apply
   unfold chartLeviCivitaParallelCLM
   rfl
 
-private def slotCLM (s : ℕ) {b : M}
+def slotCLM (s : ℕ) {b : M}
     (k : Fin s) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b)
     (i : Fin s) : TangentSpace I b →L[ℝ] TangentSpace I b :=
   if i = k then Φ else ContinuousLinearMap.id ℝ (TangentSpace I b)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
-private lemma slotCLM_self (s : ℕ) {b : M}
-    (k : Fin s) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) :
-    slotCLM (I := I) s k Φ k = Φ := by
-  unfold slotCLM
-  simp
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
-private lemma slotCLM_other (s : ℕ) {b : M}
-    (k : Fin s) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b)
-    {i : Fin s} (h : i ≠ k) :
-    slotCLM (I := I) s k Φ i = ContinuousLinearMap.id ℝ (TangentSpace I b) := by
-  unfold slotCLM
-  simp [h]
 
 def chartTensor0SSlotCorrection (s : ℕ) (g : SmoothRiemannianMetric I M)
     (α : M) (T : Π b' : M, Tensor0SSpace s I b')

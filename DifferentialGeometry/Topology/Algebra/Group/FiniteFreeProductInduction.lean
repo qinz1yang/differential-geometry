@@ -3,7 +3,11 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct
+module
+
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,10 +15,8 @@ universe u
 
 namespace DifferentialGeometry.Algebra.Group
 
-
 abbrev finFreeProductFamily (G : ℕ → Type u) (n : ℕ) : Fin n → Type u :=
   fun i => G i.val
-
 
 def finFreeProductToCoprod (G : ℕ → Type u) [∀ n, Group (G n)] (n : ℕ) :
     Monoid.CoprodI (finFreeProductFamily G (Nat.succ n)) →*
@@ -22,7 +24,6 @@ def finFreeProductToCoprod (G : ℕ → Type u) [∀ n, Group (G n)] (n : ℕ) :
   Monoid.CoprodI.lift (Fin.lastCases Monoid.Coprod.inr fun i =>
     Monoid.Coprod.inl.comp
       (Monoid.CoprodI.of (M := finFreeProductFamily G n) (i := i)))
-
 
 def coprodToFinFreeProduct (G : ℕ → Type u) [∀ n, Group (G n)] (n : ℕ) :
     Monoid.Coprod (Monoid.CoprodI (finFreeProductFamily G n)) (G n) →*
@@ -33,7 +34,6 @@ def coprodToFinFreeProduct (G : ℕ → Type u) [∀ n, Group (G n)] (n : ℕ) :
         (i := Fin.castSucc i))
     (Monoid.CoprodI.of (M := finFreeProductFamily G (Nat.succ n))
       (i := Fin.last n))
-
 
 theorem finFreeProductMaps_forward_inverse
     (G : ℕ → Type u) [∀ n, Group (G n)] (n : ℕ) :
@@ -47,7 +47,6 @@ theorem finFreeProductMaps_forward_inverse
     simp [finFreeProductToCoprod, coprodToFinFreeProduct]
   · ext g
     simp [finFreeProductToCoprod, coprodToFinFreeProduct]
-
 
 theorem finFreeProductMaps_inverse_forward
     (G : ℕ → Type u) [∀ n, Group (G n)] (n : ℕ) :
@@ -71,7 +70,6 @@ def finFreeProductEquivCoprod
     (finFreeProductMaps_inverse_forward G n)
     (finFreeProductMaps_forward_inverse G n)
 
-
 theorem finFreeProductEquivCoprod_comp_castSucc
     (G : ℕ → Type u) [∀ n, Group (G n)] (n : ℕ) (i : Fin n) :
     (finFreeProductEquivCoprod G n).toMonoidHom.comp
@@ -81,7 +79,6 @@ theorem finFreeProductEquivCoprod_comp_castSucc
         (Monoid.CoprodI.of (M := finFreeProductFamily G n) (i := i)) := by
   ext g
   simp [finFreeProductEquivCoprod, finFreeProductToCoprod]
-
 
 theorem finFreeProductEquivCoprod_comp_last
     (G : ℕ → Type u) [∀ n, Group (G n)] (n : ℕ) :

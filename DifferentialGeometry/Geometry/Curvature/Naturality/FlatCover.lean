@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+
+public section
 
 noncomputable section
 
@@ -54,7 +58,7 @@ theorem metricRm04StandardAt_eq_zero_of_euclidean_cover
       c * inner ℝ v w)
     (y : N) (v w z u : TangentSpace J y) :
     metricRm04StandardAt g y v w z u = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have heq : localPullMetric g f hf = scaleMetric c hc euclideanMetric := by
     apply SmoothRiemannianMetric.ext_inner
     intro x V W
@@ -68,7 +72,7 @@ theorem metricRm04StandardAt_eq_zero_of_euclidean_cover
         ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x) W)
   apply metricRm04StandardAt_eq_zero_of_surjective_localDiffeomorph g f hf hsurj
     (fun x V W Z U => ?_) y v w z u
-  rw [heq, metricRmStandard_scale]
+  rw [heq, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
   simp only [metricRm04StandardAt_apply, Geometry.euclideanMetric_metricRm04At_eq_zero,
     zero_apply, mul_zero]
 

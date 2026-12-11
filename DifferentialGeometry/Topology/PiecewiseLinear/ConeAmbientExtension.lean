@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
+
+public section
 
 open Set
 
@@ -62,7 +66,7 @@ theorem exists_isPLHomeomorphOn_extension_coneComplex_union_radial
   have hsurj : SurjOn gP ((coneComplex hp).space ∩ (coneComplex hq).space)
       ((coneComplex hp).space ∩ (coneComplex hq).space) := by
     rw [hinter]
-    intro y hy
+    intro _ hy
     obtain ⟨x, hx, hxy⟩ := hf.bijOn.surjOn hy
     exact ⟨x, hx, (hgPf hx).trans hxy⟩
   obtain ⟨g, hg, hgP', hgQ'⟩ :=

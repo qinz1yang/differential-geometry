@@ -1,7 +1,22 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
+module
+
+public import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 noncomputable section
 
@@ -122,9 +137,6 @@ theorem boundarySphere_notMem_componentSet (C : ConnectedComponents M.Carrier)
 def coreComponentSet (C : ConnectedComponents M.Carrier) : Set E.tubes.core :=
   {x | (x : M.Carrier) ∈ ClosedOrientedManifold.componentSet M C}
 
-theorem mem_coreComponentSet_iff (C : ConnectedComponents M.Carrier) (x : E.tubes.core) :
-    x ∈ E.coreComponentSet C ↔ (x : M.Carrier) ∈ ClosedOrientedManifold.componentSet M C :=
-  Iff.rfl
 
 theorem isInteriorPoint_of_mem_coreComponentSet (C : ConnectedComponents M.Carrier)
     (hC : E.cutIndices C = ∅) {x : E.tubes.core} (hx : x ∈ E.coreComponentSet C) :
@@ -262,10 +274,6 @@ theorem noTubeRealization_of_uncutCappingRealization_of_cappedPresentationRealiz
   obtain ⟨ρ₂⟩ := h₂ x
   rw [hfac] at ρ₂
   exact ⟨ρ₁.trans ρ₂⟩
-
-theorem exists_cutIndices_eq_empty_of_isEmpty_index [IsEmpty E.tubes.Index]
-    (C : ConnectedComponents M.Carrier) : E.cutIndices C = ∅ :=
-  Finset.not_nonempty_iff_eq_empty.mp fun h => h.elim fun a _ => isEmptyElim a
 
 theorem noTubeRealization_of_uncutCappingRealization_of_retained_of_discarded
     (h₀ : E.UncutCappingRealization) (h₁ : E.CappedRetainedPresentationRealization)

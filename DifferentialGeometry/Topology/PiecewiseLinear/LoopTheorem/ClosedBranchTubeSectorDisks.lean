@@ -3,7 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeEdges
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSectors
+
+@[expose] public section
 
 open Set
 
@@ -71,7 +80,7 @@ theorem exists_tubeSector_param (k : Fin 4) :
       mem_tubeCellSphere_iff.mpr (Or.inr ⟨fourSpokeModelLeaf_mem_spliceSquareBoundary _,
         by norm_num, by norm_num⟩), notMem_tubeSector_of_add_two k _⟩
 
-def tubeUpperArc (k : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
+noncomputable def tubeUpperArc (k : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
   tubeMeridianParam (fourSpokeModelLeaf k) '' Icc (1 / 4) 1
 
 noncomputable def tubeUpperArcParam (k : Fin 4) (t : ℝ) : (ℝ × ℝ) × ℝ :=

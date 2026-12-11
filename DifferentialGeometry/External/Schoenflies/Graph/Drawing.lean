@@ -6,10 +6,16 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Curve
-import DifferentialGeometry.External.Schoenflies.Topology
-import DifferentialGeometry.External.Schoenflies.Bounded
-import DifferentialGeometry.External.Schoenflies.Graph.Degree
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.Curve
+public import DifferentialGeometry.External.Schoenflies.Topology
+public import DifferentialGeometry.External.Schoenflies.Bounded
+public import DifferentialGeometry.External.Schoenflies.Graph.Degree
+
+@[expose] public section
 
 /-!
 # Plane graphs
@@ -155,7 +161,7 @@ theorem IsDrawing.isOpen_exterior [G.Finite] (h : IsDrawing G drawing) :
 
 /-- A face of a plane graph, named by a point of the exterior rather than indexed: no face has
 to be produced before it can be spoken about. -/
-def face (G : Graph Plane β) (drawing : β → ℝ → Plane) (base : Plane) : Set Plane :=
+noncomputable def face (G : Graph Plane β) (drawing : β → ℝ → Plane) (base : Plane) : Set Plane :=
   connectedComponentIn (exterior G drawing) base
 
 theorem face_subset_exterior (G : Graph Plane β) (drawing : β → ℝ → Plane) (base : Plane) :

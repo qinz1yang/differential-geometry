@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineSubdivision
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineSubdivision
+
+@[expose] public section
 
 /-! # Subdivision commutes with the original affine-chain boundary -/
 

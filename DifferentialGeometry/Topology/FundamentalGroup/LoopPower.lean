@@ -1,4 +1,8 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+
+public section
 
 namespace DifferentialGeometry.Topology
 
@@ -6,11 +10,11 @@ open Path
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x : X}
 
-noncomputable def loopPow (p : Path x x) : ℕ → Path x x
+@[expose] noncomputable def loopPow (p : Path x x) : ℕ → Path x x
   | 0 => Path.refl x
   | k + 1 => p.trans (loopPow p k)
 
-noncomputable def loopZPow (p : Path x x) : ℤ → Path x x
+@[expose] noncomputable def loopZPow (p : Path x x) : ℤ → Path x x
   | Int.ofNat k => loopPow p k
   | Int.negSucc k => loopPow p.symm (k + 1)
 
@@ -19,17 +23,13 @@ theorem loopPow_zero (p : Path x x) : loopPow p 0 = Path.refl x := rfl
 theorem loopPow_succ (p : Path x x) (k : ℕ) :
     loopPow p (k + 1) = p.trans (loopPow p k) := rfl
 
-theorem loopZPow_natCast (p : Path x x) (k : ℕ) : loopZPow p (k : ℤ) = loopPow p k := rfl
+private theorem loopZPow_natCast (p : Path x x) (k : ℕ) : loopZPow p (k : ℤ) = loopPow p k := rfl
 
 theorem loopZPow_negSucc (p : Path x x) (k : ℕ) :
     loopZPow p (Int.negSucc k) = loopPow p.symm (k + 1) := rfl
 
 theorem refl_map {f : X → Y} (hf : Continuous f) (a : X) :
     (Path.refl a).map hf = Path.refl (f a) := rfl
-
-theorem symm_map (p : Path x x) {f : X → Y} (hf : Continuous f) :
-    p.symm.map hf = (p.map hf).symm :=
-  (Path.map_symm p hf).symm
 
 theorem loopPow_map (p : Path x x) {f : X → Y} (hf : Continuous f) (k : ℕ) :
     (loopPow p k).map hf = loopPow (p.map hf) k := by
@@ -41,7 +41,7 @@ theorem loopZPow_map (p : Path x x) {f : X → Y} (hf : Continuous f) (k : ℤ) 
     (loopZPow p k).map hf = loopZPow (p.map hf) k := by
   cases k with
   | ofNat k => exact loopPow_map p hf k
-  | negSucc k => rw [loopZPow_negSucc, loopPow_map, symm_map, loopZPow_negSucc]
+  | negSucc k => rw [loopZPow_negSucc, loopPow_map, (Path.map_symm p hf).symm, loopZPow_negSucc]
 
 theorem loopPow_homotopic {p q : Path x x} (h : p.Homotopic q) (k : ℕ) :
     (loopPow p k).Homotopic (loopPow q k) := by
@@ -54,8 +54,6 @@ theorem loopZPow_homotopic {p q : Path x x} (h : p.Homotopic q) (k : ℤ) :
   cases k with
   | ofNat k => exact loopPow_homotopic h k
   | negSucc k => exact loopPow_homotopic h.symm₂ (k + 1)
-
-theorem cast_rfl (p : Path x x) : p.cast rfl rfl = p := Path.cast_rfl_rfl p
 
 theorem loopPow_cast {y : X} (p : Path x x) (hx : y = x) (k : ℕ) :
     (loopPow p k).cast hx hx = loopPow (p.cast hx hx) k := by
@@ -74,10 +72,11 @@ theorem fromPath_loopPow (p : Path x x) (k : ℕ) :
   induction k with
   | zero => exact (FundamentalGroup.one_def (x := x)).symm
   | succ k ih =>
-      change (Path.Homotopic.Quotient.mk (p.trans (loopPow p k)) : FundamentalGroup X x) = _
+      change (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (p.trans (loopPow p k))) :
+        FundamentalGroup X x) = _
       rw [Path.Homotopic.Quotient.mk_trans, pow_succ, ← ih, FundamentalGroup.mul_def]
 
-theorem fromPath_symm (p : Path x x) :
+private theorem fromPath_symm (p : Path x x) :
     (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p.symm) : FundamentalGroup X x) =
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))⁻¹ :=
   (FundamentalGroup.inv_def (p := FundamentalGroup.fromPath
@@ -119,6 +118,6 @@ theorem exists_homotopic_loopZPow_of_forall_exists_zpow
   obtain ⟨k, hk⟩ := h (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk m))
   refine ⟨k, Path.Homotopic.Quotient.eq.mp ?_⟩
   rw [← fromPath_loopZPow] at hk
-  exact hk
+  exact congrArg CategoryTheory.End.asHom hk
 
 end DifferentialGeometry.Topology

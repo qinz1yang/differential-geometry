@@ -1,0 +1,78 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactMeridianReturn
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceLongitude
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianReturn
+
+public section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+
+theorem exists_admissible_bigon_of_excess_meridian_crossings
+    (hinv : CompactFaceBallInvariants K K' h H
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
+      fbl fblBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hnc : ∀ t, ¬ CompactCompression K K'
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd t)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w))
+    (hmore : ∃ e : CompactEdgeIndex K K', Incident e.1 s.1 ∧
+      (J ∩ compactSplitDiskImage srcBd f₁ e).Nontrivial) :
+    ∃ t : CompactSimplexIndex K 3,
+      CompactBigonSlide K K' (compactVertexBallImage src f₁)
+        (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+        (compactSplitDiskImage srcBd f₁) fblBd t := by
+  have := finite_compactGraphIndex hcut.2.2.1 (compactGraphSkeleton K) 2
+  obtain ⟨M, Q, f, hf, p, hJΘ, eJ, eQ, -, hQ, -, hmarked, honto, -⟩ :=
+    hinv.exists_primitive_marked_meridian_coordinates_of_no_operation
+      hcut hgraph hnc hnb s hJ hJT
+  let φ := (Homeomorph.Set.prod M Q).symm.trans hf.homeomorph
+  have hfiber (i : {e : CompactEdgeIndex K K' // Incident e.1 s.1}) :
+      range (fun m : M => (φ (m, p i) : E3)) =
+        compactSplitDiskImage srcBd f₁ i.1 := by
+    rw [hmarked i]
+    ext x
+    constructor
+    · rintro ⟨m, rfl⟩
+      exact ⟨((m : E3), (p i : E3)), ⟨m.property, rfl⟩, rfl⟩
+    · rintro ⟨⟨m, q⟩, ⟨hm, hq⟩, rfl⟩
+      have hq' : q = (p i : E3) := mem_singleton_iff.mp hq
+      subst q
+      exact ⟨⟨m, hm⟩, rfl⟩
+  have hcross : ∀ i, ∀ x ∈ J ∩ range (fun m : M => (φ (m, p i) : E3)),
+      HasPLCurveCrossingOnAt
+        (frontier (compactFaceTorus (compactVertexBallImage src f₁) s))
+        J (range (fun m : M => (φ (m, p i) : E3))) x := by
+    intro i x hx
+    rw [hfiber i] at hx ⊢
+    exact hinv.curve_crossing_on_face_torus hcut hgraph.2.1 s hJ hJT i.1 hx
+  have hmore' : ∃ i, (J ∩ range (fun m : M => (φ (m, p i) : E3))).Nontrivial := by
+    obtain ⟨e, he, h⟩ := hmore
+    exact ⟨⟨e, he⟩, by rwa [hfiber]⟩
+  obtain ⟨i, B, η, hη, hBJ, hends, hmeet⟩ :=
+    exists_returning_arc_of_primitive_longitude hJ hQ φ hJΘ p hcross honto hmore'
+  rw [hfiber i] at hends
+  simp_rw [hfiber] at hmeet
+  exact exists_admissible_bigon_of_returning_meridian_arc hinv hcut hgraph hnc s i hη
+    (hBJ.trans hJT) hends hmeet
+
+end DifferentialGeometry.Topology.PiecewiseLinear

@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.StripConstants
-import DifferentialGeometry.External.Schoenflies.StripConnected
+module
+
+public import DifferentialGeometry.External.Schoenflies.StripConstants
+public import DifferentialGeometry.External.Schoenflies.StripConnected
+
+@[expose] public section
 
 /-!
 # The local two-sidedness assertion of Lemma 1.8

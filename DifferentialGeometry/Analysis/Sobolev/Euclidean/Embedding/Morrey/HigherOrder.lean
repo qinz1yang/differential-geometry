@@ -1,44 +1,28 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
+module
 
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
+public import DifferentialGeometry.Analysis.Calculus.UniformLimit
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+
+@[expose] public section
 
 noncomputable section
 
 open MeasureTheory Set Filter Topology Metric Function
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey
+
+
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-namespace EuclideanMorrey
+
 
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-omit [NeZero d] in
-private lemma euclideanSpace_coord_abs_le_norm (v : E) (i : Fin d) :
-    |v i| ≤ ‖v‖ := by
-  classical
-  have h_sq : (v i) ^ 2 ≤ ∑ j : Fin d, (v j) ^ 2 := by
-    have h_nn : ∀ j : Fin d, 0 ≤ (v j) ^ 2 := fun j => sq_nonneg _
-    have h_single : (v i) ^ 2 = ∑ j ∈ ({i} : Finset (Fin d)), (v j) ^ 2 := by simp
-    rw [h_single]
-    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
-      (fun j _ _ => h_nn j)
-  have h_sqrt_le : Real.sqrt ((v i) ^ 2) ≤ Real.sqrt (∑ j : Fin d, (v j) ^ 2) :=
-    Real.sqrt_le_sqrt h_sq
-  have h_sqrt_sq : Real.sqrt ((v i) ^ 2) = |v i| := Real.sqrt_sq_eq_abs _
-  have h_norm_eq : ‖v‖ = Real.sqrt (∑ j : Fin d, (v j) ^ 2) := by
-    rw [EuclideanSpace.norm_eq v]
-    congr 1
-    refine Finset.sum_congr rfl (fun j _ => ?_)
-    rw [Real.norm_eq_abs, sq_abs]
-  rw [h_norm_eq, ← h_sqrt_sq]
-  exact h_sqrt_le
 
 private def basisTuple {m : ℕ} (α : Fin m → Fin d) : Fin m → E :=
   fun i => EuclideanSpace.single (α i) 1
@@ -141,7 +125,7 @@ private theorem opNorm_le_sum_basis
             (Finset.prod_nonneg (fun j hj => abs_nonneg _)) (norm_nonneg _)
     apply hprod
     intro i _
-    exact euclideanSpace_coord_abs_le_norm (v i) (α i)
+    exact euclidean_coord_le_norm (v i) (α i)
   refine le_trans (Finset.sum_le_sum (fun α _ => h_each α)) ?_
   rw [← Finset.sum_mul]
 
@@ -255,7 +239,7 @@ private lemma eLpNorm_fderiv_apply_basisTuple_le_eLpNorm_iteratedFDeriv_succ
 
 omit [NeZero d] in
 private lemma smooth_iteratedFDeriv_norm_memLp_on_ball
-    {p : ℝ} (_hp_pos : 0 < p) {x₀ : E} {R : ℝ} (_hR : 0 < R) (j : ℕ)
+    {p : ℝ} {x₀ : E} {R : ℝ} (j : ℕ)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) :
     MemLp (fun y : E => ‖iteratedFDeriv ℝ j u y‖) (ENNReal.ofReal p)
       (volume.restrict (Metric.ball x₀ R)) := by
@@ -281,11 +265,11 @@ private lemma smooth_iteratedFDeriv_norm_memLp_on_ball
 
 omit [NeZero d] in
 private lemma smooth_iteratedFDeriv_norm_eLpNorm_ne_top
-    {p : ℝ} (hp_pos : 0 < p) {x₀ : E} {R : ℝ} (hR : 0 < R) (j : ℕ)
+    {p : ℝ} {x₀ : E} {R : ℝ} (j : ℕ)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) :
     eLpNorm (fun y : E => ‖iteratedFDeriv ℝ j u y‖) (ENNReal.ofReal p)
       (volume.restrict (Metric.ball x₀ R)) ≠ ⊤ :=
-  (smooth_iteratedFDeriv_norm_memLp_on_ball hp_pos hR j hu).eLpNorm_ne_top
+  (smooth_iteratedFDeriv_norm_memLp_on_ball j hu).eLpNorm_ne_top
 
 theorem smooth_morrey_iteratedFDeriv_bound_uniform
     {p : ℝ} (hp : (d : ℝ) < p)
@@ -299,8 +283,6 @@ theorem smooth_morrey_iteratedFDeriv_bound_uniform
               (eLpNorm (fun z => ‖iteratedFDeriv ℝ j u z‖) (ENNReal.ofReal p)
                 (volume.restrict (Metric.ball x₀ R))).toReal) := by
   classical
-  have hd_pos : (0 : ℝ) < d := Nat.cast_pos.mpr (NeZero.pos d)
-  have hp_pos : 0 < p := lt_trans hd_pos hp
   obtain ⟨C₀, hC₀_nn, hC₀_bound⟩ :=
     smooth_morrey_sup_bound_uniform (d := d) hp (x₀ := x₀) (R := R) hR
   set N : ℕ := Fintype.card (Fin m → Fin d) with hN_def
@@ -325,10 +307,10 @@ theorem smooth_morrey_iteratedFDeriv_bound_uniform
   have hNm1_nn : 0 ≤ Nm1 := ENNReal.toReal_nonneg
   have hNm_finite : eLpNorm (fun z => ‖iteratedFDeriv ℝ m u z‖) (ENNReal.ofReal p)
       (volume.restrict (Metric.ball x₀ R)) ≠ ⊤ :=
-    smooth_iteratedFDeriv_norm_eLpNorm_ne_top hp_pos hR m hu
+    smooth_iteratedFDeriv_norm_eLpNorm_ne_top m hu
   have hNm1_finite : eLpNorm (fun z => ‖iteratedFDeriv ℝ (m + 1) u z‖) (ENNReal.ofReal p)
       (volume.restrict (Metric.ball x₀ R)) ≠ ⊤ :=
-    smooth_iteratedFDeriv_norm_eLpNorm_ne_top hp_pos hR (m + 1) hu
+    smooth_iteratedFDeriv_norm_eLpNorm_ne_top (m + 1) hu
   have h_each_α_simplified : ∀ α : Fin m → Fin d, ‖g α x‖ ≤ C₀ * (Nm + Nm1) := by
     intro α
     refine (h_per_α α).trans ?_
@@ -414,131 +396,6 @@ theorem smooth_morrey_iteratedFDeriv_bound_uniform
     exact mul_le_mul_of_nonneg_left h_Nm_plus_Nm1_le_total hN_C₀_nn
   exact le_trans h_step1 h_step2
 
-omit [NeZero d] in
-private theorem exists_smooth_cutoff_outer
-    {x₀ : E} {R : ℝ} (hR : 0 < R) :
-    ∃ η : E → ℝ,
-      ContDiff ℝ (⊤ : ℕ∞) η ∧
-      HasCompactSupport η ∧
-      Set.range η ⊆ Set.Icc (0 : ℝ) 1 ∧
-      (∀ x ∈ Metric.closedBall x₀ (3 * R / 4), η x = 1) ∧
-      tsupport η ⊆ Metric.closedBall x₀ (7 * R / 8) := by
-  classical
-  have hδ_pos : (0 : ℝ) < R / 16 := by linarith
-  have hclosed_R34 : IsClosed (Metric.closedBall x₀ (3 * R / 4)) :=
-    Metric.isClosed_closedBall
-  have hopen_R78 : IsOpen (Metric.thickening (R / 16) (Metric.closedBall x₀ (3 * R / 4))) :=
-    isOpen_thickening
-  have hRsub : Metric.closedBall x₀ (3 * R / 4) ⊆
-      Metric.thickening (R / 16) (Metric.closedBall x₀ (3 * R / 4)) :=
-    Metric.self_subset_thickening hδ_pos _
-  rcases exists_contMDiff_support_eq_eq_one_iff
-      (I := modelWithCornersSelf ℝ E)
-      (s := Metric.thickening (R / 16) (Metric.closedBall x₀ (3 * R / 4)))
-      (t := Metric.closedBall x₀ (3 * R / 4))
-      hopen_R78 hclosed_R34 hRsub with
-    ⟨η, hη_smooth, hη_range, hη_support, hη_one_iff⟩
-  have h_support_in_closedBall :
-      tsupport η ⊆ Metric.closedBall x₀ (7 * R / 8) := by
-    have hRR_le : 3 * R / 4 + R / 16 ≤ 7 * R / 8 := by linarith
-    have h_closed : IsClosed (Metric.closedBall x₀ (7 * R / 8)) :=
-      Metric.isClosed_closedBall
-    rw [tsupport, hη_support]
-    refine closure_minimal ?_ h_closed
-    intro y hy
-    rw [Metric.mem_thickening_iff] at hy
-    rcases hy with ⟨z, hz_mem, hyz⟩
-    rw [Metric.mem_closedBall] at hz_mem ⊢
-    calc dist y x₀ ≤ dist y z + dist z x₀ := dist_triangle _ _ _
-      _ ≤ R / 16 + 3 * R / 4 := by
-          have hyz_le : dist y z ≤ R / 16 := le_of_lt hyz
-          linarith
-      _ ≤ 7 * R / 8 := by linarith
-  refine ⟨η, contMDiff_iff_contDiff.mp hη_smooth, ?_, hη_range, ?_, h_support_in_closedBall⟩
-  · refine HasCompactSupport.of_support_subset_isCompact
-      (isCompact_closedBall (x := x₀) (7 * R / 8)) ?_
-    exact (subset_tsupport _).trans h_support_in_closedBall
-  · intro x hx
-    exact (hη_one_iff x).1 hx
-
-omit [NeZero d] in
-private theorem exists_smooth_cutoff_smaller
-    {x₀ : E} {R : ℝ} (hR : 0 < R) :
-    ∃ ψ : E → ℝ,
-      ContDiff ℝ (⊤ : ℕ∞) ψ ∧
-      HasCompactSupport ψ ∧
-      Set.range ψ ⊆ Set.Icc (0 : ℝ) 1 ∧
-      (∀ x ∈ Metric.closedBall x₀ (R / 4), ψ x = 1) ∧
-      tsupport ψ ⊆ Metric.closedBall x₀ (R / 3) := by
-  classical
-  have hδ_pos : (0 : ℝ) < R / 24 := by linarith
-  have hclosed : IsClosed (Metric.closedBall x₀ (R / 4)) := Metric.isClosed_closedBall
-  have hopen_thick : IsOpen (Metric.thickening (R / 24) (Metric.closedBall x₀ (R / 4))) :=
-    isOpen_thickening
-  have hsub : Metric.closedBall x₀ (R / 4) ⊆
-      Metric.thickening (R / 24) (Metric.closedBall x₀ (R / 4)) :=
-    Metric.self_subset_thickening hδ_pos _
-  rcases exists_contMDiff_support_eq_eq_one_iff
-      (I := modelWithCornersSelf ℝ E)
-      (s := Metric.thickening (R / 24) (Metric.closedBall x₀ (R / 4)))
-      (t := Metric.closedBall x₀ (R / 4))
-      hopen_thick hclosed hsub with
-    ⟨ψ, hψ_smooth, hψ_range, hψ_support, hψ_one_iff⟩
-  have h_support_in_closedBall :
-      tsupport ψ ⊆ Metric.closedBall x₀ (R / 3) := by
-    have h_closed_R3 : IsClosed (Metric.closedBall x₀ (R / 3)) := Metric.isClosed_closedBall
-    rw [tsupport, hψ_support]
-    refine closure_minimal ?_ h_closed_R3
-    intro y hy
-    rw [Metric.mem_thickening_iff] at hy
-    rcases hy with ⟨z, hz_mem, hyz⟩
-    rw [Metric.mem_closedBall] at hz_mem ⊢
-    calc dist y x₀ ≤ dist y z + dist z x₀ := dist_triangle _ _ _
-      _ ≤ R / 24 + R / 4 := by
-          have hyz_le : dist y z ≤ R / 24 := le_of_lt hyz
-          linarith
-      _ ≤ R / 3 := by linarith
-  refine ⟨ψ, contMDiff_iff_contDiff.mp hψ_smooth, ?_, hψ_range, ?_, h_support_in_closedBall⟩
-  · refine HasCompactSupport.of_support_subset_isCompact
-      (isCompact_closedBall (x := x₀) (R / 3)) ?_
-    exact (subset_tsupport _).trans h_support_in_closedBall
-  · intro x hx
-    exact (hψ_one_iff x).1 hx
-
-omit [NeZero d] in
-private lemma exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
-    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_compact : HasCompactSupport η)
-    (m : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : E, ∀ j ≤ m, ‖iteratedFDeriv ℝ j η x‖ ≤ C := by
-  classical
-  have h_per_j : ∀ j, ∃ Cj : ℝ, 0 ≤ Cj ∧
-      ∀ x : E, ‖iteratedFDeriv ℝ j η x‖ ≤ Cj := by
-    intro j
-    have h_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun x => iteratedFDeriv ℝ j η x) := by
-      have h := hη.iteratedFDeriv_right' (m := (⊤ : ℕ∞)) (i := j)
-      simpa using h
-    have h_support : HasCompactSupport (fun x => iteratedFDeriv ℝ j η x) :=
-      hη_compact.iteratedFDeriv (𝕜 := ℝ) j
-    obtain ⟨M, hM⟩ := h_support.exists_bound_of_continuous h_smooth.continuous
-    refine ⟨max 0 M, le_max_left _ _, ?_⟩
-    intro x
-    exact (hM x).trans (le_max_right _ _)
-  let Cj : ℕ → ℝ := fun j => Classical.choose (h_per_j j)
-  have hCj_nn : ∀ j, 0 ≤ Cj j := fun j => (Classical.choose_spec (h_per_j j)).1
-  have hCj_bound : ∀ j, ∀ x : E, ‖iteratedFDeriv ℝ j η x‖ ≤ Cj j := fun j =>
-    (Classical.choose_spec (h_per_j j)).2
-  have h_nonempty : (Finset.range (m + 1)).Nonempty :=
-    ⟨0, Finset.mem_range.mpr (Nat.zero_lt_succ _)⟩
-  let C : ℝ := (Finset.range (m + 1)).sup' h_nonempty Cj
-  have hC_ge : ∀ j ∈ Finset.range (m + 1), Cj j ≤ C := fun j hj =>
-    Finset.le_sup' Cj hj
-  have hC_nn : 0 ≤ C :=
-    le_trans (hCj_nn 0) (hC_ge 0 (Finset.mem_range.mpr (Nat.zero_lt_succ _)))
-  refine ⟨C, hC_nn, ?_⟩
-  intro x j hj
-  have hj_mem : j ∈ Finset.range (m + 1) := Finset.mem_range.mpr (Nat.lt_succ_of_le hj)
-  exact le_trans (hCj_bound j x) (hC_ge j hj_mem)
-
 private theorem smooth_compactSupport_pair_iteratedFDeriv_bound
     {p : ℝ} (hp : (d : ℝ) < p)
     {x₀ : E} {R : ℝ} (hR : 0 < R) (m : ℕ) :
@@ -553,8 +410,6 @@ private theorem smooth_compactSupport_pair_iteratedFDeriv_bound
             (iteratedWeakSobolevNorm (d := d) (m + 1) (ENNReal.ofReal p) (fun y => f y - g y)
               (Metric.ball x₀ R)).toReal := by
   classical
-  have hd_pos : (0 : ℝ) < d := Nat.cast_pos.mpr (NeZero.pos d)
-  have hp_pos : 0 < p := lt_trans hd_pos hp
   have hp_one : 1 ≤ p := by
     have hd_one_le : (1 : ℝ) ≤ d :=
       by exact_mod_cast (Nat.one_le_iff_ne_zero.mpr (NeZero.ne d))
@@ -637,7 +492,7 @@ private theorem smooth_compactSupport_pair_iteratedFDeriv_bound
   have h_eLp_finite : ∀ i ∈ Finset.range (m + 2),
       eLpNorm (fun z => ‖iteratedFDeriv ℝ i h z‖) (ENNReal.ofReal p)
         (volume.restrict (Metric.ball x₀ R)) ≠ ⊤ := fun i _ =>
-    smooth_iteratedFDeriv_norm_eLpNorm_ne_top hp_pos hR i hh_smooth
+    smooth_iteratedFDeriv_norm_eLpNorm_ne_top i hh_smooth
   have h_sum_toReal_eq :
       ((Finset.range (m + 2)).sum fun i =>
         (eLpNorm (fun z => ‖iteratedFDeriv ℝ i h z‖) (ENNReal.ofReal p)
@@ -698,7 +553,7 @@ private theorem exists_smooth_approx_seq_of_memWkp
   have hp_top : ENNReal.ofReal p ≠ ⊤ := ENNReal.ofReal_ne_top
   have hΩ_open : IsOpen (Metric.ball x₀ R) := Metric.isOpen_ball
   obtain ⟨χ, hχ_smooth, hχ_compact, hχ_range, hχ_one, hχ_support⟩ :=
-    exists_smooth_cutoff_outer (x₀ := x₀) hR
+    exists_smooth_cutoff_ball (x₀ := x₀) hR
   obtain ⟨Cχ, hCχ_nn, hCχ_bound⟩ :=
     exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport hχ_smooth hχ_compact (m + 1)
   have hv_W : MemWkp (d := d) (m + 1) (ENNReal.ofReal p) (fun x => χ x * u x)
@@ -913,61 +768,6 @@ private noncomputable def cauchyIteratedLimit
     E → ContinuousMultilinearMap ℝ (fun _ : Fin j => E) ℝ :=
   fun x => Classical.choose (cauchySeq_tendsto_of_complete (h_cauchy x))
 
-omit [NeZero d] in
-private lemma cauchyIteratedLimit_tendsto
-    {j : ℕ} {g : ℕ → E → ℝ}
-    (h_cauchy : ∀ x : E, CauchySeq (fun n => iteratedFDeriv ℝ j (g n) x))
-    (x : E) :
-    Filter.Tendsto (fun n => iteratedFDeriv ℝ j (g n) x) Filter.atTop
-      (𝓝 (cauchyIteratedLimit j g h_cauchy x)) :=
-  Classical.choose_spec (cauchySeq_tendsto_of_complete (h_cauchy x))
-
-omit [NeZero d] in
-private lemma cauchy_at_of_uniformCauchy
-    {j : ℕ} {g : ℕ → E → ℝ}
-    (h_uniform_cauchy : ∀ ε > 0, ∃ N : ℕ, ∀ n n', N ≤ n → N ≤ n' → ∀ x : E,
-      ‖iteratedFDeriv ℝ j (g n) x - iteratedFDeriv ℝ j (g n') x‖ ≤ ε)
-    (x : E) :
-    CauchySeq (fun n => iteratedFDeriv ℝ j (g n) x) := by
-  rw [Metric.cauchySeq_iff]
-  intro ε hε
-  obtain ⟨N, hN⟩ := h_uniform_cauchy (ε / 2) (half_pos hε)
-  refine ⟨N, fun n hn n' hn' => ?_⟩
-  rw [dist_eq_norm]
-  exact lt_of_le_of_lt (hN n n' hn hn' x) (by linarith)
-
-omit [NeZero d] in
-private lemma cauchyIteratedLimit_tendstoUniformly
-    {j : ℕ} {g : ℕ → E → ℝ}
-    (h_uniform_cauchy : ∀ ε > 0, ∃ N : ℕ, ∀ n n', N ≤ n → N ≤ n' → ∀ x : E,
-      ‖iteratedFDeriv ℝ j (g n) x - iteratedFDeriv ℝ j (g n') x‖ ≤ ε) :
-    TendstoUniformly (fun n x => iteratedFDeriv ℝ j (g n) x)
-      (cauchyIteratedLimit j g (cauchy_at_of_uniformCauchy h_uniform_cauchy)) Filter.atTop := by
-  rw [Metric.tendstoUniformly_iff]
-  intro ε hε
-  obtain ⟨N, hN⟩ := h_uniform_cauchy (ε / 2) (half_pos hε)
-  refine Filter.eventually_atTop.mpr ⟨N, fun n hn x => ?_⟩
-  set Lx := cauchyIteratedLimit j g (cauchy_at_of_uniformCauchy h_uniform_cauchy) x with hLx_def
-  have h_limit_norm :
-      Filter.Tendsto
-        (fun n' => ‖iteratedFDeriv ℝ j (g n) x - iteratedFDeriv ℝ j (g n') x‖)
-        Filter.atTop
-        (𝓝 ‖iteratedFDeriv ℝ j (g n) x - Lx‖) :=
-    (continuous_norm.tendsto _).comp
-      (tendsto_const_nhds.sub
-        (cauchyIteratedLimit_tendsto (cauchy_at_of_uniformCauchy h_uniform_cauchy) x))
-  have h_eventually : ∀ᶠ n' in Filter.atTop,
-      ‖iteratedFDeriv ℝ j (g n) x - iteratedFDeriv ℝ j (g n') x‖ ≤ ε / 2 :=
-    Filter.eventually_atTop.mpr ⟨N, fun n' hn' => hN n n' hn hn' x⟩
-  have h_norm_le : ‖iteratedFDeriv ℝ j (g n) x - Lx‖ ≤ ε / 2 :=
-    le_of_tendsto h_limit_norm h_eventually
-  rw [dist_eq_norm]
-  have h_norm_neg : ‖Lx - iteratedFDeriv ℝ j (g n) x‖ =
-      ‖iteratedFDeriv ℝ j (g n) x - Lx‖ := by
-    rw [norm_sub_rev]
-  rw [h_norm_neg]
-  linarith
-
 noncomputable def cauchyLimitFun
     (g : ℕ → E → ℝ)
     (h_uniform_cauchy : ∀ ε > 0, ∃ N : ℕ, ∀ n n', N ≤ n → N ≤ n' → ∀ x : E,
@@ -1035,127 +835,17 @@ theorem iteratedFDeriv_cauchyLimitFun_eq
     ∀ j, j ≤ m → ∀ x : E,
       Filter.Tendsto (fun n => iteratedFDeriv ℝ j (g n) x) Filter.atTop
         (𝓝 (iteratedFDeriv ℝ j (cauchyLimitFun g h_uniform_cauchy_C0) x)) := by
-  classical
-  set u_smooth := cauchyLimitFun g h_uniform_cauchy_C0 with hu_smooth_def
-  have hu_tendsto : ∀ x, Filter.Tendsto (fun n => g n x) Filter.atTop (𝓝 (u_smooth x)) :=
-    cauchyLimitFun_tendsto h_uniform_cauchy_C0
-  have h_cauchy_at : ∀ j ≤ m, ∀ x : E,
-      CauchySeq (fun n => iteratedFDeriv ℝ j (g n) x) := fun j hj =>
-    cauchy_at_of_uniformCauchy (h_uniform_cauchy j hj)
-  let D : ∀ (j : ℕ), j ≤ m → E → ContinuousMultilinearMap ℝ (fun _ : Fin j => E) ℝ :=
-    fun j hj => cauchyIteratedLimit j g (h_cauchy_at j hj)
-  have hD_tendsto : ∀ j (hj : j ≤ m), ∀ x : E,
-      Filter.Tendsto (fun n => iteratedFDeriv ℝ j (g n) x) Filter.atTop (𝓝 (D j hj x)) :=
-    fun j hj x => cauchyIteratedLimit_tendsto (h_cauchy_at j hj) x
-  have h_uniform_D : ∀ j (hj : j ≤ m),
-      TendstoUniformly (fun n x => iteratedFDeriv ℝ j (g n) x) (D j hj) Filter.atTop :=
-    fun j hj => cauchyIteratedLimit_tendstoUniformly (h_uniform_cauchy j hj)
-  have hD_continuous : ∀ j (hj : j ≤ m), Continuous (D j hj) := by
-    intro j hj
-    have h_each_cont : ∀ n, Continuous (fun x => iteratedFDeriv ℝ j (g n) x) := fun n => by
-      have h_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun x => iteratedFDeriv ℝ j (g n) x) := by
-        have h := (hg_smooth n).iteratedFDeriv_right' (m := (⊤ : ℕ∞)) (i := j)
-        simpa using h
-      exact h_smooth.continuous
-    exact (h_uniform_D j hj).continuous
-      ((Filter.Eventually.of_forall h_each_cont).frequently)
-  have h_diff_D_at : ∀ j (hj_succ : j + 1 ≤ m), ∀ x : E,
-      HasFDerivAt (D j (le_of_lt hj_succ))
-        ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j + 1) => E) ℝ)
-          (D (j + 1) hj_succ x)) x := by
-    intro j hj_succ x
-    set LC := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j + 1) => E) ℝ with hLC_def
-    have hg_diff_at : ∀ n y, DifferentiableAt ℝ
-        (fun z => iteratedFDeriv ℝ j (g n) z) y := fun n y => by
-      have h_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun z => iteratedFDeriv ℝ j (g n) z) := by
-        have h := (hg_smooth n).iteratedFDeriv_right' (m := (⊤ : ℕ∞)) (i := j)
-        simpa using h
-      exact h_smooth.differentiable (by simp) |>.differentiableAt
-    have h_fderiv_eq : ∀ n y, fderiv ℝ (iteratedFDeriv ℝ j (g n)) y =
-        LC (iteratedFDeriv ℝ (j + 1) (g n) y) := fun n y => rfl
-    have h_tendsto_LC :
-        TendstoUniformly (fun n y => LC (iteratedFDeriv ℝ (j + 1) (g n) y))
-          (fun y => LC (D (j + 1) hj_succ y)) Filter.atTop := by
-      have h_isom : Isometry LC := LC.isometry
-      have h_uniform := h_uniform_D (j + 1) hj_succ
-      have h_comp := h_isom.uniformContinuous.comp_tendstoUniformly h_uniform
-      change @TendstoUniformly E (E →L[ℝ] E [×j]→L[ℝ] ℝ) ℕ
-        ContinuousLinearMap.uniformSpace
-        (fun n y => LC (iteratedFDeriv ℝ (j + 1) (g n) y))
-        (fun y => LC (D (j + 1) hj_succ y)) Filter.atTop
-      simpa only [Function.comp_def] using h_comp
-    have h_tendsto_fderiv :
-        TendstoUniformly (fun n y => fderiv ℝ (iteratedFDeriv ℝ j (g n)) y)
-          (fun y => LC (D (j + 1) hj_succ y)) Filter.atTop := by
-      have hEq : (fun n y => fderiv ℝ (iteratedFDeriv ℝ j (g n)) y) =ᶠ[Filter.atTop]
-          (fun n y => LC (iteratedFDeriv ℝ (j + 1) (g n) y)) :=
-        Filter.Eventually.of_forall (fun n => funext (fun y => h_fderiv_eq n y))
-      change @TendstoUniformly E (E →L[ℝ] E [×j]→L[ℝ] ℝ) ℕ
-        ContinuousLinearMap.uniformSpace
-        (fun n y => fderiv ℝ (iteratedFDeriv ℝ j (g n)) y)
-        (fun y => LC (D (j + 1) hj_succ y)) Filter.atTop
-      exact (tendstoUniformly_congr hEq).mpr h_tendsto_LC
-    refine hasFDerivAt_of_tendstoUniformly (f := fun n y => iteratedFDeriv ℝ j (g n) y)
-      h_tendsto_fderiv ?_ ?_ x
-    · intro n y'
-      exact (hg_diff_at n y').hasFDerivAt
-    · intro y'
-      exact hD_tendsto j (le_of_lt hj_succ) y'
-  have h_iter_eq_D : ∀ j (hj : j ≤ m), ∀ x : E,
-      iteratedFDeriv ℝ j u_smooth x = D j hj x := by
-    intro j hj
-    induction j with
-    | zero =>
-        intro x
-        apply ContinuousMultilinearMap.ext
-        intro m_tup
-        rw [iteratedFDeriv_zero_apply]
-        have h_tendsto_eval : Filter.Tendsto
-            (fun n => iteratedFDeriv ℝ 0 (g n) x m_tup) Filter.atTop (𝓝 (D 0 hj x m_tup)) := by
-          let eval0 : ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ →L[ℝ] ℝ :=
-            ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ m_tup
-          exact (eval0.continuous.tendsto _).comp (hD_tendsto 0 hj x)
-        have h_eq_g : ∀ n, iteratedFDeriv ℝ 0 (g n) x m_tup = g n x := fun n =>
-          iteratedFDeriv_zero_apply m_tup
-        simp_rw [h_eq_g] at h_tendsto_eval
-        exact tendsto_nhds_unique (hu_tendsto x) h_tendsto_eval
-    | succ k ih =>
-        intro x
-        have hk_lt : k + 1 ≤ m := hj
-        have hk_le : k ≤ m := le_of_lt (Nat.lt_of_succ_le hk_lt)
-        have ih' : ∀ y, iteratedFDeriv ℝ k u_smooth y = D k hk_le y := ih hk_le
-        set LC := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 1) => E) ℝ
-        have h_D_diff := h_diff_D_at k hk_lt x
-        have h_fn_eq : (fun y => iteratedFDeriv ℝ k u_smooth y) = D k hk_le :=
-          funext ih'
-        have h_iter_diff : HasFDerivAt (fun y => iteratedFDeriv ℝ k u_smooth y)
-            (LC (D (k + 1) hk_lt x)) x := by
-          rw [h_fn_eq]; exact h_D_diff
-        have h_fderiv : fderiv ℝ (fun y => iteratedFDeriv ℝ k u_smooth y) x =
-            LC (D (k + 1) hk_lt x) := h_iter_diff.fderiv
-        have h_fderiv_iter :
-            fderiv ℝ (fun y => iteratedFDeriv ℝ k u_smooth y) x =
-              LC (iteratedFDeriv ℝ (k + 1) u_smooth x) := rfl
-        have h_LC_eq : LC (iteratedFDeriv ℝ (k + 1) u_smooth x) = LC (D (k + 1) hk_lt x) := by
-          rw [← h_fderiv_iter]; exact h_fderiv
-        exact LC.injective h_LC_eq
-  refine ⟨?_, ?_⟩
-  · rw [contDiff_nat_iff_continuous_differentiable]
-    refine ⟨?_, ?_⟩
-    · intro j hj
-      have h_fn_eq : (fun x => iteratedFDeriv ℝ j u_smooth x) = D j hj :=
-        funext (h_iter_eq_D j hj)
-      rw [h_fn_eq]
-      exact hD_continuous j hj
-    · intro j hj_lt y
-      have hj_succ : j + 1 ≤ m := hj_lt
-      have h_fn_eq : (fun z => iteratedFDeriv ℝ j u_smooth z) = D j (le_of_lt hj_lt) :=
-        funext (h_iter_eq_D j (le_of_lt hj_lt))
-      rw [h_fn_eq]
-      exact (h_diff_D_at j hj_succ y).differentiableAt
-  · intro j hj x
-    rw [h_iter_eq_D j hj]
-    exact hD_tendsto j hj x
+  obtain ⟨u, hu_uniform, hu_contDiff, hu_iter⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_contDiff_of_uniform_cauchy_iteratedFDeriv
+      m (fun n => (hg_smooth n).of_le (by exact_mod_cast le_top)) h_uniform_cauchy_C0 h_uniform_cauchy
+  have hu_eq : u = cauchyLimitFun g h_uniform_cauchy_C0 := by
+    funext x
+    exact tendsto_nhds_unique (hu_uniform.tendsto_at x)
+      (cauchyLimitFun_tendsto h_uniform_cauchy_C0 x)
+  refine ⟨hu_eq ▸ hu_contDiff, ?_⟩
+  intro j hj x
+  have h := (hu_iter j hj).tendsto_at x
+  rwa [hu_eq] at h
 
 theorem morrey_iteratedFDeriv_representative
     {p : ℝ} (hp : (d : ℝ) < p)
@@ -1181,7 +871,7 @@ theorem morrey_iteratedFDeriv_representative
     hφ_smooth, hφ_compact, hφ_support, hφ_close⟩ :=
     exists_smooth_approx_seq_of_memWkp (d := d) hp hR m hu
   obtain ⟨ψ, hψ_smooth, hψ_compact, _hψ_range, hψ_one, hψ_support⟩ :=
-    exists_smooth_cutoff_smaller (x₀ := x₀) hR
+    exists_smooth_cutoff_inner (x₀ := x₀) hR
   have hψ_support_ball : tsupport ψ ⊆ Metric.ball x₀ (R / 2) := by
     refine hψ_support.trans ?_
     intro z hz; rw [Metric.mem_closedBall] at hz; rw [Metric.mem_ball]; linarith
@@ -1445,7 +1135,7 @@ theorem morrey_iteratedFDeriv_representative
   rw [h_chi_y] at h_φ_ns_tendsto
   exact tendsto_nhds_unique h_φ_ns_tendsto h_g_ns_tendsto
 
-end EuclideanMorrey
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey

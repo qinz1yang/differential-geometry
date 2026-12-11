@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+
+public section
 
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
-open DifferentialGeometry.Geometry.Riemannian
 open scoped ENNReal Manifold ContDiff Topology Bundle
 
 namespace DifferentialGeometry
@@ -13,26 +17,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_le_arcLength
     (g : SmoothRiemannianMetric I M) {x : Real → M} {a b : Real}
     (hab : a ≤ b)
     (hx : ContMDiffOn 𝓘(Real, Real) I 1 x (Icc a b)) :
     riemannianEDistOf (I := I) g (x a) (x b) ≤
-      ENNReal.ofReal (Variation.arcLength (I := I) g x a b) := by
+      ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g x a b) := by
   let : RiemannianBundle (fun y : M ↦ TangentSpace I y) :=
     ⟨g.toRiemannianMetric⟩
   change riemannianEDist I (x a) (x b) ≤ _
-  apply Geometry.Riemannian.Geodesic.riemannianEDist_le_arcLength
+  apply DifferentialGeometry.Geometry.Comparison.Variation.Curve.riemannianEDist_le_arcLength
     (I := I) g hab hx
   intro t _ht
   rw [← ofReal_norm, norm_eq_sqrt_real_inner]
   congr 2
 
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_riemannianEDistOf_le_mul_abs_sub
     (g : SmoothRiemannianMetric I M) {x : Real → M} {a b : Real}
     (hx : ContMDiffOn 𝓘(Real, Real) I 1 x (Icc a b)) :
@@ -133,9 +136,9 @@ theorem exists_riemannianEDistOf_le_mul_abs_sub
               (f := x) (s := Icc a b)
               (Icc_mem_nhds huab.1 huab.2))
         simpa only [speedW, speed, hv] using hboundW u huIcc
-      have hlen : Variation.arcLength (I := I) g x s t ≤
+      have hlen : DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g x s t ≤
           (C : Real) * (t - s) := by
-        unfold Variation.arcLength
+        unfold DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
         have hmono := intervalIntegral.integral_mono_on_of_le_Ioo hst
           hspeedInt intervalIntegrable_const hpoint
         simpa only [intervalIntegral.integral_const, smul_eq_mul, mul_comm]
@@ -144,7 +147,7 @@ theorem exists_riemannianEDistOf_le_mul_abs_sub
         hx.mono hsub
       calc
         riemannianEDistOf (I := I) g (x s) (x t)
-            ≤ ENNReal.ofReal (Variation.arcLength (I := I) g x s t) :=
+            ≤ ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g x s t) :=
           riemannianEDistOf_le_arcLength (I := I) g hst hcurve
         _ ≤ ENNReal.ofReal ((C : Real) * (t - s)) := ENNReal.ofReal_le_ofReal hlen
         _ = ENNReal.ofReal ((C : Real) * |t - s|) := by

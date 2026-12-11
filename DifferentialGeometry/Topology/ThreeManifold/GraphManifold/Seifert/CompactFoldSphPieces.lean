@@ -1,27 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphGerms
+module
 
-/-!
-# The piecewise spherical fold before the core replacement
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPieces.Defs
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCornerThree
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCornerTwo
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphGerms
 
-Lane CF-S, tier 3, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5). All layout parameters are multiples of the scale
-`sphScale = τ₁ τ₂ τ₃ sin θ₁ sin θ₂ sin θ₃ / 16` (the `τⱼ = sphTau` are the half-tangents of the
-canonical radii) or of the canonical half-tangents themselves:
-* lens half-width `sphLensWidth = s/16` and switch top `sphSwitchTop = s/8` in the side coordinate
-  `Im rotTwo` of wall 2;
-* corner shrink `sphCornerShrink = s/256` in tangent units, so that the corner discs are
-  `‖rotⱼ‖ < sphCornerRad j = τⱼ ⊖ shrink` (inside the canonical discs);
-* inner apex germ radius `m/8`, radial bend `[3m/8, m/2]`, `m = min τ₁ τ₂` (in `‖rotⱼ‖`);
-* outer germ radius `τ₃/20`, outer bend `[τ₃/10, τ₃/5]` (in `‖z‖`), outer weight `ν` with
-  `w = 1`, `δ = sphCornerShrink`;
-* the core disc, in the coordinate `ζ = rotTwo z`, has centre `τ₂ + i s/2` and radius
-  `s/2 - sphLensWidth/2`, with margin `sphLensWidth/8`.
-
-The map `sphPreFold` takes, in this order, the apex model at `v₁`, at `v₂`, the outer germ at
-`v₃ = 0`, the corner at `v₁` on its corner disc, the corner at `v₂` on its corner disc, the bridge
-of wall 2 on the lens `|Im rotTwo| < sphLensWidth`, and the outer corner elsewhere. The parameter
-inequalities are collected in `sphParams`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -30,67 +14,11 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
-
-def sphScale (σ : CompactShape) : ℝ :=
-  σ.sphTau 0 * σ.sphTau 1 * σ.sphTau 2 *
-    (Real.sin σ.θ₁ * Real.sin σ.θ₂ * Real.sin σ.θ₃) / 16
-
-def sphLensWidth (σ : CompactShape) : ℝ := σ.sphScale / 16
-
-def sphSwitchTop (σ : CompactShape) : ℝ := σ.sphScale / 8
-
-def sphCornerShrink (σ : CompactShape) : ℝ := σ.sphScale / 256
-
-def sphCornerRad (σ : CompactShape) (j : Fin 3) : ℝ :=
-  (σ.sphTau j - σ.sphCornerShrink) / (1 + σ.sphTau j * σ.sphCornerShrink)
-
-def sphInnerScale (σ : CompactShape) : ℝ := min (σ.sphTau 0) (σ.sphTau 1)
-
-def sphGermRadius (σ : CompactShape) : ℝ := σ.sphInnerScale / 8
-
-def sphBlendStart (σ : CompactShape) : ℝ := 3 * σ.sphInnerScale / 8
-
-def sphBlendEnd (σ : CompactShape) : ℝ := σ.sphInnerScale / 2
-
-def sphOuterGermRadius (σ : CompactShape) : ℝ := σ.sphTau 2 / 20
-
-def sphOuterBlendStart (σ : CompactShape) : ℝ := σ.sphTau 2 / 10
-
-def sphOuterBlendEnd (σ : CompactShape) : ℝ := σ.sphTau 2 / 5
-
-def sphCoreCenter (σ : CompactShape) : ℂ := (σ.sphTau 1 : ℂ) + ((σ.sphScale / 2 : ℝ) : ℂ) * I
-
-def sphCoreRadius (σ : CompactShape) : ℝ := σ.sphScale / 2 - σ.sphLensWidth / 2
-
-def sphCoreMargin (σ : CompactShape) : ℝ := σ.sphLensWidth / 8
-
-def sphFoldCornerOne (σ : CompactShape) : ℂ → ℂ :=
-  σ.sphCornerOne σ.sphBlendStart σ.sphBlendEnd σ.sphLensWidth σ.sphSwitchTop
-
-def sphFoldCornerTwo (σ : CompactShape) : ℂ → ℂ :=
-  σ.sphCornerTwo σ.sphBlendStart σ.sphBlendEnd σ.sphLensWidth σ.sphSwitchTop
-
-def sphFoldCornerThree (σ : CompactShape) : ℂ → ℂ :=
-  σ.sphCornerThree σ.sphOuterBlendStart σ.sphOuterBlendEnd 1 σ.sphCornerShrink
-
-def sphFoldBlend (σ : CompactShape) : ℂ → ℝ := σ.sphBlendThree 1 σ.sphCornerShrink
-
-def sphPreFold (σ : CompactShape) (z : ℂ) : ℂ :=
-  if ‖σ.rotOne z‖ < σ.sphGermRadius then σ.sphApexOne z
-  else if ‖σ.rotTwo z‖ < σ.sphGermRadius then σ.sphApexTwo z
-  else if ‖z‖ < σ.sphOuterGermRadius then compactOuterGerm σ.p₃ z
-  else if ‖σ.rotOne z‖ < σ.sphCornerRad 0 then σ.sphFoldCornerOne z
-  else if ‖σ.rotTwo z‖ < σ.sphCornerRad 1 then σ.sphFoldCornerTwo z
-  else if |σ.sphSideTwo z| < σ.sphLensWidth then σ.sphBridgeTwo z
-  else σ.sphFoldCornerThree z
-
-def sphInCore (σ : CompactShape) (z : ℂ) : Prop :=
-  ‖σ.rotTwo z - σ.sphCoreCenter‖ < σ.sphCoreRadius - σ.sphCoreMargin
 
 section Spherical
 
@@ -101,9 +29,9 @@ theorem sphScale_pos : 0 < σ.sphScale := by
   have := sphTau_pos hs 0
   have := sphTau_pos hs 1
   have := sphTau_pos hs 2
-  have := σ.sin_θ₁_pos_sph
-  have := σ.sin_θ₂_pos_sph
-  have := σ.sin_θ₃_pos_sph
+  have := σ.sin_θ₁_pos
+  have := σ.sin_θ₂_pos
+  have := σ.sin_θ₃_pos
   unfold sphScale
   positivity
 
@@ -114,13 +42,13 @@ theorem sphScale_le_tau (j : Fin 3) : σ.sphScale ≤ σ.sphTau j / 16 := by
   have u0 := sphTau_lt_one hs 0
   have u1 := sphTau_lt_one hs 1
   have u2 := sphTau_lt_one hs 2
-  have s1 := σ.sin_θ₁_pos_sph
-  have s2 := σ.sin_θ₂_pos_sph
-  have s3 := σ.sin_θ₃_pos_sph
+  have s1 := σ.sin_θ₁_pos
+  have s2 := σ.sin_θ₂_pos
+  have s3 := σ.sin_θ₃_pos
   have hk : Real.sin σ.θ₁ * Real.sin σ.θ₂ * Real.sin σ.θ₃ ≤ 1 := by
-    have := Real.sin_le_one σ.θ₁
-    have := Real.sin_le_one σ.θ₂
-    have := Real.sin_le_one σ.θ₃
+    have := _root_.Real.sin_le_one σ.θ₁
+    have := _root_.Real.sin_le_one σ.θ₂
+    have := _root_.Real.sin_le_one σ.θ₃
     have h12 : Real.sin σ.θ₁ * Real.sin σ.θ₂ ≤ 1 := by nlinarith
     nlinarith
   have hk0 : 0 ≤ Real.sin σ.θ₁ * Real.sin σ.θ₂ * Real.sin σ.θ₃ := by positivity
@@ -162,7 +90,6 @@ theorem sphParams :
   refine ⟨by positivity, by positivity, by linarith, by positivity, by linarith, by linarith,
     by linarith, by positivity, by linarith, by linarith, by linarith⟩
 
-
 theorem sphCornerRad_bounds (j : Fin 3) :
     σ.sphTau j / 2 < σ.sphCornerRad j ∧ σ.sphCornerRad j < σ.sphTau j := by
   have hs0 := sphScale_pos hs
@@ -192,12 +119,12 @@ theorem sphSwitchTop_lt :
   have u0 := sphTau_lt_one hs 0
   have u1 := sphTau_lt_one hs 1
   have u2 := sphTau_lt_one hs 2
-  have s1 := σ.sin_θ₁_pos_sph
-  have s2 := σ.sin_θ₂_pos_sph
-  have s3 := σ.sin_θ₃_pos_sph
-  have l1 := Real.sin_le_one σ.θ₁
-  have l2 := Real.sin_le_one σ.θ₂
-  have l3 := Real.sin_le_one σ.θ₃
+  have s1 := σ.sin_θ₁_pos
+  have s2 := σ.sin_θ₂_pos
+  have s3 := σ.sin_θ₃_pos
+  have l1 := _root_.Real.sin_le_one σ.θ₁
+  have l2 := _root_.Real.sin_le_one σ.θ₂
+  have l3 := _root_.Real.sin_le_one σ.θ₃
   have hm : σ.sphInnerScale = min (σ.sphTau 0) (σ.sphTau 1) := rfl
   have hprod : σ.sphTau 0 * σ.sphTau 1 * σ.sphTau 2 ≤ min (σ.sphTau 0) (σ.sphTau 1) := by
     rcases le_total (σ.sphTau 0) (σ.sphTau 1) with h | h
@@ -241,6 +168,6 @@ theorem sphLayout_ineqs :
 
 end Spherical
 
-end CompactShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

@@ -1,18 +1,22 @@
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Topology.Connected.CoverBySides
+module
+
+public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+
+public section
 
 noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
-  {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 theorem SpatialNeck.closed_unit_band_subset_interior_of_frontier_level_two
     (nk : SpatialNeck g eps p) {K : Set M} {b : ℝ} (hb : b = -2 ∨ b = 2)
@@ -39,4 +43,4 @@ theorem SpatialNeck.closed_unit_band_subset_interior_of_frontier_level_two
   have hh : b = z.2 := congrArg Prod.snd he
   rcases hb with rfl | rfl <;> linarith [hz.2.1, hz.2.2]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

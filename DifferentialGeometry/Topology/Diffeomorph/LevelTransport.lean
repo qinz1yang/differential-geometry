@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
-import DifferentialGeometry.Analysis.Calculus.ProportionalTransport
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.LevelTransport
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ProportionalTransport
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.LevelTransport
+public import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
+
+public section
 
 open scoped ContDiff Manifold Topology
 

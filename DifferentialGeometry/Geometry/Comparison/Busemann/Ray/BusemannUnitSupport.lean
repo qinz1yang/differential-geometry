@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUpperSupport
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedRay
+public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+
+public section
 
 set_option autoImplicit false
 
@@ -8,10 +13,10 @@ open Bundle Set Filter Manifold Function
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Inverse
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -19,10 +24,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem smooth_calabi_unit_upper_support_of_complete_metric
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (hRic : ∀ y : M, ∀ v : TangentSpace I y, 0 ≤ ricciTensor g y v v)
@@ -31,7 +35,7 @@ private theorem smooth_calabi_unit_upper_support_of_complete_metric
       IsOpen U ∧ x ∈ U ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ rho U ∧
       rho x = (riemannianEDistOf g O x).toReal ∧
       (∀ᶠ y in 𝓝 x, (riemannianEDistOf g O y).toReal ≤ rho y) ∧
-      laplacian (LeviCivita g) g rho x ≤
+      laplacian (leviCivitaConnection g) g rho x ≤
         2 * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) / (riemannianEDistOf g O x).toReal ∧
       g.inner x (gradientFun g rho x) (gradientFun g rho x) = 1 := by
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞)
@@ -70,8 +74,8 @@ private theorem smooth_calabi_unit_upper_support_of_complete_metric
   · simpa only [rho, hed, mul_zero, add_zero] using hlap
   · simpa only [rho] using hunit
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem busemannFunction_exists_smooth_unit_upper_support
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
@@ -84,7 +88,7 @@ theorem busemannFunction_exists_smooth_unit_upper_support
     ∃ (phi : M → ℝ) (U : Set M),
       IsOpen U ∧ x ∈ U ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ phi U ∧ phi x = b x ∧
       (∀ y ∈ U, b y ≤ phi y) ∧
-      laplacian (LeviCivita g) g phi x ≤ epsilon ∧
+      laplacian (leviCivitaConnection g) g phi x ≤ epsilon ∧
       g.inner x (gradientFun g phi x) (gradientFun g phi x) = 1 := by
   let b : M → ℝ := fun y ↦ ⨅ t : ℝ, (riemannianEDistOf g y (gamma t)).toReal - t
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞)
@@ -120,7 +124,7 @@ theorem busemannFunction_exists_smooth_unit_upper_support
     have h' := (abs_le.mp h).2
     linarith
   obtain ⟨sigma, _hsmooth, _hgeo, hzero, hmin, hcalib⟩ :=
-    exists_calibrated_ray_of_complete_metric g hcomplete gamma hgamma x
+    CalibratedRay.exists_calibrated_ray_of_complete_metric g hcomplete gamma hgamma x
   let N : ℝ := ((Module.finrank ℝ E - 1 : ℕ) : ℝ)
   let R : ℝ := 2 * N / epsilon + 1
   have hN : 0 ≤ N := Nat.cast_nonneg _
@@ -171,12 +175,12 @@ theorem busemannFunction_exists_smooth_unit_upper_support
   · intro y hy
     exact hVsub hy.2
   · have hgrad := gradientFun_mdiffOn g hUopen hrho hxU
-    change laplacian (LeviCivita g) g (fun y ↦ (b x - R) + rho y) x ≤ epsilon
-    rw [laplacian_add_const (LeviCivita g) g (b x - R) hdiff hgrad]
+    change laplacian (leviCivitaConnection g) g (fun y ↦ (b x - R) + rho y) x ≤ epsilon
+    rw [laplacian_add_const (leviCivitaConnection g) g (b x - R) hdiff hgrad]
     exact hlap.trans herror
   · rw [hphiGrad]
     exact hunit
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison.Busemann.Ray
 
 end

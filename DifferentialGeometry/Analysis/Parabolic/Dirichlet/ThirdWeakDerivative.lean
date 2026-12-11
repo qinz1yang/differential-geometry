@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientScalarSource
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientScalarSource
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
+
+public section
 
 noncomputable section
 
@@ -9,12 +12,10 @@ open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -27,9 +28,9 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 theorem IsWeakEvolutionSolution.exists_local_third_weak_derivative
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -45,7 +46,7 @@ theorem IsWeakEvolutionSolution.exists_local_third_weak_derivative
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -81,10 +82,19 @@ theorem IsWeakEvolutionSolution.exists_local_third_weak_derivative
     hηone z (Metric.self_subset_cthickening (closure Ω₀) (subset_closure hz))
   let s₀ := t₀ / 2
   let s₁ := (t₁ + T) / 2
-  have hs₀ : 0 < s₀ := by dsimp [s₀]; linarith
-  have hs₁ : s₁ < T := by dsimp [s₁]; linarith
-  have hs₀t₀ : s₀ < t₀ := by dsimp [s₀]; linarith
-  have ht₁s₁ : t₁ < s₁ := by dsimp [s₁]; linarith
+  have hs₀ : 0 < s₀ := div_pos ht₀ zero_lt_two
+  have hs₁ : s₁ < T := by
+    change (t₁ + T) / 2 < T
+    rw [div_lt_iff₀ (show (0 : ℝ) < 2 from zero_lt_two)]
+    simpa only [mul_two] using add_lt_add_left ht₁ T
+  have hs₀t₀ : s₀ < t₀ := by
+    change t₀ / 2 < t₀
+    rw [div_lt_iff₀ (show (0 : ℝ) < 2 from zero_lt_two)]
+    simpa only [mul_two, zero_add] using add_lt_add_left ht₀ t₀
+  have ht₁s₁ : t₁ < s₁ := by
+    change t₁ < (t₁ + T) / 2
+    rw [lt_div_iff₀ (show (0 : ℝ) < 2 from zero_lt_two)]
+    simpa only [mul_two] using add_lt_add_right ht₁ t₁
   have hs₀₁ : s₀ < s₁ := lt_of_lt_of_le hs₀t₀ (ht₀₁.trans ht₁s₁.le)
   have hI : Icc s₀ s₁ ⊆ Icc (0 : ℝ) T :=
     Icc_subset_Icc hs₀.le hs₁.le
@@ -113,9 +123,8 @@ theorem IsWeakEvolutionSolution.exists_local_third_weak_derivative
       hG hs₀₁.le (hI.trans hreg) q α hΩ₁ hΩ₁c hΩ₁s hs₀t₀ ht₁s₁ hμ
       (v i) (f i) (ℓ i) (β i) (w i) (hwmass i) (hwderiv i) (hpair i)
       (hsource i) hΩ₀ hΩ₀₁
-    rw [hμrestrict] at hex
     obtain ⟨K, hK, _⟩ := hex
-    exact ⟨K, hK⟩
+    exact hμrestrict ▸ ⟨K, hK⟩
   choose K hK using hKexist
   have hsub₀₁ : Ω₀ ⊆ Ω₁ := subset_closure.trans hΩ₀₁
   have hsub₁ : Ω₁ ⊆ Ω := subset_closure.trans hΩ₁Ω
@@ -132,13 +141,13 @@ theorem IsWeakEvolutionSolution.exists_local_third_weak_derivative
       (((Lp.memLp (H₀ i j)).prodMk_left (by norm_num)).mono
         (fun _ ht => ht.locallyIntegrable (by norm_num)))
     filter_upwards [hH₀ i j] with t ht
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ j
+    exact hasWeakPartialDeriv_congr_ae j
       ((dirichletLocalWeakPartialLp_restrict_ae q α hΩ hΩc hΩs
         hΩ₁ hΩ₁c hΩ₁s hsub₁ i (u t)).filter_mono
           (ae_mono (Measure.restrict_mono hsub₀₁ le_rfl))) ht
   refine ⟨K, ?_⟩
   intro i j k
   filter_upwards [hK i j k, halign i j] with t ht he
-  exact hasWeakPartialDeriv_congr_ae hΩ₀ k he ht
+  exact hasWeakPartialDeriv_congr_ae k he ht
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

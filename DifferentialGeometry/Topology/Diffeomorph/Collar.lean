@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+
+public section
 
 open scoped ContDiff Topology Manifold
 
@@ -112,7 +116,7 @@ theorem exists_isotopy_eq_collar
       ∃ K : Set E, IsCompact K ∧ K ⊆ Φ.target ∧
         (∀ t, Set.EqOn (H t) id Kᶜ ∧ Set.EqOn (H t).symm id Kᶜ) ∧
         ∀ p ∈ A, ∀ t ∈ Set.Ioo (-ε) ε, H t (Φ (p, 0)) = Φ (p, t) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨V, hV, hVs, hVt, W, hW, htrace, hWt, hfield⟩ :=
     Φ.exists_contDiff_vector_field_eq_collar_velocity hΦ hi hA hw
   have hVeq (p : N) (hp : p ∈ A) (t : ℝ) (ht : t ∈ Set.Icc (-ε) ε) :

@@ -1,19 +1,30 @@
-import DifferentialGeometry.Geometry.Metric.Tensor.IsometryNorm
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Metric.Tensor.IsometryNorm
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle DifferentialGeometry
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PartialDiffeomorph
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 open Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Tensor
+namespace DifferentialGeometry.Geometry.Curvature.Naturality.Pullback
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -73,7 +84,7 @@ theorem iter_cov_localPullMetric
       funext i
       exact congrArg (fun L : E →L[ℝ] F => L (v i)) (hderiv y)
     rw [hAB (y : M) v, hpoint y, hv]
-  have hmain := iter_cov_of_metric_isometry_on_opens
+  have hmain := DifferentialGeometry.Geometry.Metric.Tensor.iter_cov_of_metric_isometry_on_opens
     (DifferentialGeometry.localPullMetric (I := I) (J := J) g f hf) g U V Psi hmetric A B hAB'
     k (⟨x, hx⟩ : U) v
   have hpt : (↑(Psi (⟨x, hx⟩ : U)) : N) = f x := hpoint ⟨x, hx⟩
@@ -83,9 +94,6 @@ theorem iter_cov_localPullMetric
     exact congrArg (fun L : E →L[ℝ] F => L (v i)) (hderiv ⟨x, hx⟩)
   rw [hgoal, hpt] at hmain
   exact hmain
-
-
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -101,9 +109,9 @@ theorem normSq0S_iterCov_localPullMetric
     (hAB : ∀ (y : M) (v : Fin r → TangentSpace I y),
       A y v = B (f y) (fun i => mfderiv I I f y (v i)))
     (k : ℕ) (x : M) :
-    normSq0S (DifferentialGeometry.localPullMetric (I := I) (J := I) g f hf) x (r + k)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (DifferentialGeometry.localPullMetric (I := I) (J := I) g f hf) x (r + k)
         (iterCov (DifferentialGeometry.localPullMetric (I := I) (J := I) g f hf) r A k x) =
-      normSq0S g (f x) (r + k) (iterCov g r B k (f x)) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g (f x) (r + k) (iterCov g r B k (f x)) := by
   obtain ⟨Phi, hx, hagrees⟩ := hf x
   let U : TopologicalSpace.Opens M := ⟨Phi.source, Phi.open_source⟩
   have hU : (U : Set M) ⊆ Phi.source := Set.Subset.rfl
@@ -143,15 +151,12 @@ theorem normSq0S_iterCov_localPullMetric
       funext i
       exact congrArg (fun L : E →L[ℝ] E => L (v i)) (hderiv y)
     rw [hAB (y : M) v, hpoint y, hv]
-  have hmain := normSq0S_iterCov_of_metric_isometry_on_opens
+  have hmain := DifferentialGeometry.Geometry.Metric.Tensor.normSq0S_iterCov_of_metric_isometry_on_opens
     (DifferentialGeometry.localPullMetric (I := I) (J := I) g f hf) g U V Psi hmetric A B hAB'
     k (⟨x, hx⟩ : U)
   have hpt : (↑(Psi (⟨x, hx⟩ : U)) : N) = f x := hpoint ⟨x, hx⟩
   rw [hpt] at hmain
   exact hmain
-
-
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -197,5 +202,4 @@ theorem metricRicciAt_localPullMetric [I.Boundaryless] [J.Boundaryless]
   rw [metricRicciAt_apply_eq_ricciTensor, metricRicciAt_apply_eq_ricciTensor]
   exact ricciTensor_localPull g f hf x (v 0) (v 1)
 
-
-end DifferentialGeometry.Geometry.Tensor
+end DifferentialGeometry.Geometry.Curvature.Naturality.Pullback

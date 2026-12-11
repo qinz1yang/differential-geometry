@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.LocalEnergyDerivatives
-import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.LocalEnergyDerivatives
+public import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
+
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Topology Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -35,8 +39,8 @@ theorem firstVariation_curveEnergy_geodesic_of_smooth_near_slice
   have hpath (t : ℝ) (ht : t ∈ Icc (0 : ℝ) L) :
       (fun u => d (0, u)) =ᶠ[𝓝 t] (fun u => f (0, u)) :=
     (hjoint t ht).comp_tendsto (continuous_const.prodMk continuous_id).continuousAt
-  have hd8 : IsSmoothVariation (I := I) (Function.curry d) := by
-    unfold IsSmoothVariation
+  have hd8 : Coordinates.IsSmoothVariation (I := I) (Function.curry d) := by
+    unfold Coordinates.IsSmoothVariation
     have hh : ContMDiff 𝓘(ℝ, ℝ × ℝ) I (8 : ℕ) d := hd.of_le (by decide)
     rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod] at hh
     exact hh
@@ -48,7 +52,7 @@ theorem firstVariation_curveEnergy_geodesic_of_smooth_near_slice
   have hacc (t : ℝ) (ht : t ∈ Icc (0 : ℝ) L) :
       covDerivAlong (I := I) g (fun u => d (0, u))
         (fun u => mfderiv 𝓘(ℝ, ℝ) I (fun r => d (0, r)) u 1) t = 0 := by
-    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g _ t
+    apply Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g _ t
       (hdpath.contMDiffAt.of_le (by decide))
     exact HasGeodesicEquationAt.congr_of_eventuallyEq_at
       (hpath t ht).eq_of_nhds (hpath t ht) (hg t ht)
@@ -89,4 +93,4 @@ theorem firstVariation_curveEnergy_geodesic_of_smooth_near_slice
   dsimp only [Function.curry]
   erw [hint, sub_zero, hpair L ⟨hL.le, le_rfl⟩, hpair 0 ⟨le_rfl, hL.le⟩]
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation

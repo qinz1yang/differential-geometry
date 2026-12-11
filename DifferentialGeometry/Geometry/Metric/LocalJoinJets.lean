@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.JoinJets
-import DifferentialGeometry.Bundle.Section
+module
+
+public import DifferentialGeometry.Geometry.Metric.JoinJets
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Metric
@@ -33,7 +37,7 @@ private theorem metricCovDeriv_succ_global_slots
       (fun i => W i (y : M))) x (X (x : M)) -
       ∑ i : Fin (m + 2), metricCovDeriv h (gRef.restrictOpen U) m x
         (Function.update (fun j => W j (x : M)) i
-          (leviCivitaConnectionOfMetric gRef (fun y => W i y) (x : M) (X (x : M)))) := by
+          (leviCivitaConnection gRef (fun y => W i y) (x : M) (X (x : M)))) := by
   have hs := metricCovDeriv_succ_eval_smooth_slots h (gRef.restrictOpen U) m
     (restrictOpenTangentSection U X) (fun i => restrictOpenTangentSection U (W i)) x
   simp only [restrictOpenTangentSection_apply] at hs
@@ -91,7 +95,7 @@ theorem metricCovDeriv_restrictSubset_ref_apply
             (fun i => W i (y : M))) ?_ x (X (x : M))
         intro y
         simpa only [restrictOpenTangentSection_apply] using
-          (Tensor0SBundle.tensor0SField_eval_smooth_slots_contMDiffAt
+          (TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
             (metricCovDeriv h (gRef.restrictOpen U) m)
             (fun i => restrictOpenTangentSection U (W i)) y).mdifferentiableAt (by simp)
       · apply Finset.sum_congr rfl

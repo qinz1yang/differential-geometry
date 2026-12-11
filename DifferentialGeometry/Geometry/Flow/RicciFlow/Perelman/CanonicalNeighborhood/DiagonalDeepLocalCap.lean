@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DiagonalLocalCap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DiagonalCapMetric
-open private exists_diagonal_slab_ball_sandwich_and_depth_with_margin from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DiagonalCapMetric
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DiagonalCapMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DiagonalLocalCap
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DiagonalCapMetric
+
+public section
+
+
+open DifferentialGeometry.Geometry.Metric (exists_diagonal_quotient_ball_slab_sandwich)
 
 set_option autoImplicit false
 
@@ -9,45 +16,43 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open Surgery.Topology
-open KappaSolutions
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_localCap_diagonal_shrinking_model
-    (S : SolutionOn (I := I3) (M := M) ancientTimeInterval)
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (d : DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮Neck.CylinderModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
-      localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
-        cylinderDiagonalQuotientMap_isLocalDiffeomorph =
-          scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
-    {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (p : Cylinder) (H : ℝ) :
+      localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (S.metric t) d) DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap
+        DifferentialGeometry.Topology.ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph =
+          Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
+    {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (p : Neck.Cylinder) (H : ℝ) :
     ∃ L r : ℝ, eps⁻¹ < L ∧ |p.2| < L ∧ 1 ≤ r ∧
-      let U := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))
-      ∃ cap : LocalCap S eps (d (cylinderDiagonalQuotientMap p)) 0 U,
-        cap.core.carrier = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
-        cap.tube = d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))) ∧
-        (∀ z : Cylinder, cap.tubeMap z = d (cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
+      let U := d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))
+      ∃ cap : LocalCap S Neck.ancientTimeInterval eps (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)) 0 U,
+        cap.core.carrier = d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
+        cap.tube = d '' (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))) ∧
+        (∀ z : Neck.Cylinder, cap.tubeMap z = d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (z.1, L + z.2))) ∧
         cap.chain.count = 1 ∧
-        (∀ i, cap.chain.centers i = d (cylinderDiagonalQuotientMap (p.1, L)) ∧
-          (∀ z : Cylinder, (cap.chain.necks i).map z =
-            d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
+        (∀ i, cap.chain.centers i = d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (p.1, L)) ∧
+          (∀ z : Neck.Cylinder, (cap.chain.necks i).map z =
+            d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
           cap.chain.lo i = 0 ∧ cap.chain.hi i = 1) ∧
-        S.scalar 0 (d (cylinderDiagonalQuotientMap p)) = 1 ∧
-        riemannianBallOf (S.base.metric 0) (d (cylinderDiagonalQuotientMap p)) r ⊆ U ∧
-        U ⊆ riemannianBallOf (S.base.metric 0) (d (cylinderDiagonalQuotientMap p)) (2 * r) ∧
-        ∀ y ∈ cap.tube, max 10000 H < metricDistance (S.base.metric 0)
-          (d (cylinderDiagonalQuotientMap p)) y := by
+        S.scalar 0 (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)) = 1 ∧
+        riemannianBallOf (S.metric 0) (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)) r ⊆ U ∧
+        U ⊆ riemannianBallOf (S.metric 0) (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)) (2 * r) ∧
+        ∀ y ∈ cap.tube, max 10000 H < Neck.metricDistance (S.metric 0)
+          (d (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap p)) y := by
   have hstatic := pullbackMetric_diagonal_at_zero S d hmetric
   obtain ⟨L, hpL, hmargin, hsandwich⟩ :=
-    exists_diagonal_slab_ball_sandwich_and_depth_with_margin (S.base.metric 0) d hstatic p
+    exists_diagonal_quotient_ball_slab_sandwich (S.metric 0) d hstatic p
       (max H eps⁻¹)
   have hLeps : eps⁻¹ < L := by
     have hbig : eps⁻¹ ≤ max 10000 (max H eps⁻¹) := (le_max_right _ _).trans (le_max_right _ _)
@@ -62,6 +67,6 @@ theorem exists_localCap_diagonal_shrinking_model
   apply lt_of_le_of_lt (max_le_max le_rfl (le_max_left H eps⁻¹))
   exact hdepth y (htube ▸ hy)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
-import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+
+public section
+
+section
 
 open MeasureTheory Set
 

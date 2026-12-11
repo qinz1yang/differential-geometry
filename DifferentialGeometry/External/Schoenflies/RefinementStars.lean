@@ -6,7 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.GeneratedStructure
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.GeneratedStructure
+
+@[expose] public section
 
 /-!
 # Carriers, refinement compatibility, and the star lemmas
@@ -466,7 +472,7 @@ def cellNbhd (R : S.Realization) (x : Plane) : Set Plane :=
   (⋃ τ ∈ {τ | τ ∈ S.cells ∧ x ∉ closure (R.cell τ)}, closure (R.cell τ))ᶜ
 
 theorem isOpen_cellNbhd (R : S.Realization) (x : Plane) : IsOpen (R.cellNbhd x) :=
-  ((S.finite_cells.subset fun _ hτ => hτ.1).isClosed_biUnion
+  ((S.finite_cells.subset fun _ hτ => by exact hτ.1).isClosed_biUnion
     fun _ _ => isClosed_closure).isOpen_compl
 
 theorem mem_cellNbhd_self (R : S.Realization) (x : Plane) : x ∈ R.cellNbhd x := by

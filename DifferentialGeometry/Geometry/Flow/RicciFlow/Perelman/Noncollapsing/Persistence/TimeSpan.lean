@@ -1,22 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.PDE.RicciFlow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
-
-open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
-open Bundle MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open _root_.Bundle MeasureTheory Set
+open scoped _root_.Manifold ContDiff ENNReal
+open DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Entropy
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.RicciFlow.Entropy
 
 universe u uE uH
 
@@ -30,20 +31,19 @@ variable [IsManifold I 1 M]
 variable [T3Space M] [SigmaCompactSpace M] [ConnectedSpace M] [CompactSpace M]
 variable [I.Boundaryless] [BoundarylessManifold I M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem noncollapse_span
     [T2Space (TangentBundle I M)]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (hDim : Module.finrank Real E = 3)
     {a₀ a b rho : Real} (ha₀a : a₀ < a) (hab : a ≤ b)
     (hreg : Set.Icc a₀ b ⊆ D.regular) (hrho : 0 < rho) :
     ∃ kappa : Real, 0 < kappa ∧
-      ∀ (t : RealTimeInterval.FlowTime D), (t : Real) ∈ Set.Icc a b →
-        ∀ B : FlowMetricBall S t, B.radius ≤ rho → B.IsRmControlled →
+      ∀ (t : Analysis.TimeInterval.RealTimeInterval.FlowTime D), (t : Real) ∈ Set.Icc a b →
+        ∀ B : Noncollapsing.FlowMetricBall S t, B.radius ≤ rho → B.IsRmControlled →
           B.IsKappaNoncollapsed kappa := by
   classical
   let tauMax : Real := rho ^ 2 + (b - a) + 1
@@ -76,8 +76,8 @@ theorem noncollapse_span
   have hwsq_mass :
       (∫ x, w x * w x
         ∂(riemannianVolumeMeasure (I := I) (M := M)
-          (S.family.metric (t : Real)))) = 1 := by
-    simpa only [pow_two, SolutionOn.family_metric] using hwmass
+          (S.metric (t : Real)))) = 1 := by
+    simpa only [pow_two, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using hwmass
   have hwlower :
       L ≤ flowW (I := I) (M := M) S (t : Real) (B'.radius ^ 2)
         (fun x => w x * w x) :=
@@ -88,21 +88,21 @@ theorem noncollapse_span
         collapseWConst (Module.finrank Real E) +
           Real.log (B.volume.toReal /
             B.radius ^ Module.finrank Real E) + 1 := by
-    have hscalar : S.base.scalar (t : Real) =
-        fun x => metricScalarAt (I := I) (M := M) (S.base.metric (t : Real)) x := by
+    have hscalar : S.scalar (t : Real) =
+        fun x => metricScalarAt (I := I) (M := M) (S.metric (t : Real)) x := by
       funext x
       rfl
-    rw [flowW, SolutionOn.family_metric, SolutionOn.scalar, hscalar]
-    exact hwupper
+    unfold flowW
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric, hscalar] using hwupper
   have hlog :
       L - collapseWConst (Module.finrank Real E) - 1 ≤
         Real.log (B.volume.toReal / B.radius ^ Module.finrank Real E) := by
     linarith [hwlower.trans hwupper']
   have hBvol : 0 < B.volume.toReal := by
-    simpa only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-      volumeMeasureOn_eq_metric, SolutionOn.family_metric] using
+    simpa only [Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
+      Analysis.Integration.Measure.Family.volumeMeasureOn_eq_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
         edist_vol_pos (I := I) (M := M)
-          (S.base.metric t) B.center B.radius_pos
+          (S.metric t) B.center B.radius_pos
   have hratio :
       0 < B.volume.toReal / B.radius ^ Module.finrank Real E :=
     div_pos hBvol (pow_pos B.radius_pos _)
@@ -127,4 +127,4 @@ theorem noncollapse_span
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

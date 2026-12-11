@@ -1,9 +1,13 @@
-import DifferentialGeometry.Tensor.LinearAlgebra.PositivePlanarLinearMap
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Topology.Order.IntermediateValue
+module
 
-noncomputable section
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
+
+public section
+
+section
 open Set
 open scoped ContDiff Manifold
 
@@ -28,7 +32,7 @@ theorem det_fderiv_pos_of_planar_isotopy
         (fderiv ℝ h (t, z) (0, 1)).re * (fderiv ℝ h (t, z) (0, Complex.I)).im -
         (fderiv ℝ h (t, z) (0, Complex.I)).re * (fderiv ℝ h (t, z) (0, 1)).im := by
       dsimp only [d]
-      rw [det_complex_real_linearMap]
+      rw [Analysis.LinearAlgebra.complex_linearMap_det]
       change (fderiv ℝ (D t) z 1).re * (fderiv ℝ (D t) z Complex.I).im -
         (fderiv ℝ (D t) z Complex.I).re * (fderiv ℝ (D t) z 1).im = _
       rw [hcol, hcol]

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.GeodesicRealization
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.GeodesicRealization
+
+public section
+
 
 set_option autoImplicit false
 
@@ -10,13 +12,12 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase
 
-open Set Metric
-open scoped Manifold ContDiff NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+
+open Set _root_.Metric
+open scoped _root_.Manifold ContDiff NNReal
+open DifferentialGeometry.Geometry.Exponential.NormalBall
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable {H : Type uH} [TopologicalSpace H]
@@ -29,8 +30,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_normal_biflow
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) {r : Real}
     (hrMetric : Metric.ball (0 : E) r ⊆
       Metric.ball (0 : E) (h.radius k x))
@@ -41,7 +42,7 @@ theorem exists_normal_biflow
       letI : T2Space (TangentBundle I (X.obj k).M) :=
         (X.obj k).t2TangentBundle
       Metric.ball (0 : E) r ⊆ Metric.ball (0 : E)
-        (Geometry.Riemannian.expMapC2Radius (I := I) (X.obj k).metric x / 4))
+        (Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x / 4))
     (q : NNReal) (hq : 0 < q)
     (hqPos : 6 * (q : Real) < r)
     (hqAcc : 3 * h.metricC 1 * (2 * (q : Real)) ^ 2 ≤
@@ -428,5 +429,5 @@ theorem exists_chartBiflow
 
 end ControlledPhaseSym
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase

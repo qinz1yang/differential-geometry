@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.CubeInterior
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+public import DifferentialGeometry.Topology.Homotopy.CubeInterior
+
+@[expose] public section
 
 noncomputable section
 
@@ -67,7 +71,6 @@ theorem integralRelativeHomologyMap_cubeCoordinateInclusion_bijective
     rw [h]
     exact Jy.toLinearEquiv.bijective.comp L.toLinearEquiv.bijective
   exact (Function.Bijective.of_comp_iff _ Jx.toLinearEquiv.bijective).mp hcomp
-
 
 def liftedCubeCoordinateInclusion (N : Type u) :
     C(ULift.{v} (N → unitInterval), ULift.{v} (N → ℝ)) :=
@@ -145,6 +148,5 @@ theorem integralRelativeHomologyMap_liftedCubeCoordinateInclusion_bijective
     rw [h]
     exact Jy.toLinearEquiv.bijective.comp L.toLinearEquiv.bijective
   exact (Function.Bijective.of_comp_iff _ Jx.toLinearEquiv.bijective).mp hcomp
-
 
 end DifferentialGeometry.Topology

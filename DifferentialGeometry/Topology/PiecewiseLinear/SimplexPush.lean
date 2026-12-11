@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeIsotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
-import DifferentialGeometry.Topology.PiecewiseLinear.PushProperty
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeIsotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.PushProperty
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
+
+public section
 
 open Set Topology
 
@@ -17,19 +21,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 open Classical in
 theorem coneComplex_simplexBoundary_space {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : 2 ≤ T.card) {p : E}
-    (hp : p ∈ openSimplex T) :
+    (hp : p ∈ Analysis.Convex.openSimplex T) :
     (coneComplex (isConeBase_simplexBoundary hT hcard hp)).space = convexHull ℝ (T : Set E) := by
   ext x
   rw [mem_coneComplex_space_iff]
   constructor
   · rintro (hxp | ⟨z, hz, s, hs, hs', rfl⟩)
     · rw [hxp]
-      exact openSimplex_subset_convexHull _ hp
+      exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp
     · have hzT : z ∈ convexHull ℝ (T : Set E) :=
         simplexComplex_space_subset T hT
           (space_mono_of_faces_subset (simplexBoundary_faces_subset_simplexComplex T hT) hz)
       rw [add_smul_sub_eq_combo]
-      exact (convex_convexHull ℝ _) (openSimplex_subset_convexHull _ hp) hzT
+      exact (convex_convexHull ℝ _) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp) hzT
         (by linarith) hs.le (by ring)
   · intro hx
     obtain ⟨v, hv, hxv⟩ := exists_mem_convexHull_insert_erase hT hp hx
@@ -52,14 +56,14 @@ theorem exists_isPLHomeomorphOn_push_simplex [FiniteDimensional ℝ E] [dE : Dec
         ⋃ v ∈ T, convexHull ℝ ((insert a (T.erase v) : Finset E) : Set E) := by
   cases Subsingleton.elim dE (Classical.decEq E)
   let p := T.centroid ℝ id
-  have hp : p ∈ openSimplex T := centroid_mem_openSimplex (Finset.card_pos.mp (by omega))
+  have hp : p ∈ Analysis.Convex.openSimplex T := centroid_mem_openSimplex (Finset.card_pos.mp (by omega))
   let L := simplexBoundary T hT
   have : Finite L.faces := (simplexBoundary_faces_finite T hT).to_subtype
   let γ : unitInterval → E := fun t => p + (t : ℝ) • (a - p)
   have hγ0 : γ 0 = p := by simp [γ]
   have hγ1 : γ 1 = a := by simp [γ]
   have hγcont : Continuous γ := continuous_const.add (continuous_subtype_val.smul continuous_const)
-  have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull _ hp
+  have hpT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp
   have hpSpan : p ∈ affineSpan ℝ (T : Set E) := convexHull_subset_affineSpan _ hpT
   have haSpan : a ∉ affineSpan ℝ (T : Set E) := notMem_affineSpan_of_affineIndependent_insert ha hTa
   have hbase : ∀ t, IsConeBase (γ t) L := by
@@ -181,8 +185,8 @@ theorem closure_frontier_convexHull_sdiff_face [DecidableEq E] (T : Finset E) {a
     intro y hy
     refine ⟨?_, fun hyT => ?_⟩
     · rw [hfront]
-      exact Or.inr (mem_iUnion₂.mpr ⟨v, hv, openSimplex_subset_convexHull _ hy⟩)
-    · have hsub := subset_of_mem_openSimplex_of_mem_convexHull hTa
+      exact Or.inr (mem_iUnion₂.mpr ⟨v, hv, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hy⟩)
+    · have hsub := DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull hTa
         (Finset.insert_subset_insert a (Finset.erase_subset v T))
         (Finset.subset_insert a T) hy hyT
       exact ha (hsub (Finset.mem_insert_self a _))

@@ -1,16 +1,11 @@
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import Mathlib.Geometry.Manifold.Riemannian.Basic
+module
 
-/-!
-# Speed bound for the geodesic flow of a finite-regularity metric
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+public import DifferentialGeometry.Geometry.Metric.Path.ConstantSpeed
 
-For `g : ContMDiffRiemannianMetric I (r + 1)`, `1 ≤ r`, on a manifold whose distance is the
-Riemannian distance of a bundle metric with the norm of `g` (`hnorm`): an arc of the geodesic flow
-has length speed × time (`pathELength_proj_geodesicFlow`, using CM1.b speed conservation), hence
-`dist_proj_geodesicFlow_le` and the Lipschitz bound `dist_expMap_smul_le` for `t ↦ exp_x (t v)`
-(finite-order form of the smooth `maximalGeodesic_edist_le_speed_mul_time`). Lane CM-H, 2026-10-04.
--/
+public section
 
 set_option autoImplicit false
 
@@ -25,13 +20,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- The projected geodesic flow is `C¹` on every compact time interval of its domain. -/
 theorem contMDiffOn_proj_geodesicFlow (hr : 1 ≤ r) {p : TangentBundle I M} {s t : ℝ}
     (hsub : ∀ τ ∈ Icc s t, (p, τ) ∈ g.geodesicFlowDomain) :
     ContMDiffOn 𝓘(ℝ, ℝ) I 1 (fun τ => (g.geodesicFlow p τ).proj) (Icc s t) := by
@@ -46,28 +40,22 @@ theorem contMDiffOn_proj_geodesicFlow (hr : 1 ≤ r) {p : TangentBundle I M} {s 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
 omit [IsRiemannianManifold I M] in
-/-- The length of a geodesic arc is speed times time. -/
 theorem pathELength_proj_geodesicFlow (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {p : TangentBundle I M} {s t : ℝ}
     (hsub : ∀ τ ∈ Icc s t, (p, τ) ∈ g.geodesicFlowDomain) :
     pathELength I (fun τ => (g.geodesicFlow p τ).proj) s t =
       ENNReal.ofReal (Real.sqrt (g.inner p.proj p.snd p.snd) * (t - s)) := by
-  rw [pathELength_eq_lintegral_mfderiv_Icc]
-  have hconst : ∀ τ ∈ Icc s t,
-      ‖mfderiv 𝓘(ℝ, ℝ) I (fun σ => (g.geodesicFlow p σ).proj) τ 1‖ₑ =
-        ENNReal.ofReal (Real.sqrt (g.inner p.proj p.snd p.snd)) := by
-    intro τ hτ
-    have h1 : (mfderiv 𝓘(ℝ, ℝ) I (fun σ => (g.geodesicFlow p σ).proj) τ 1 :
+  apply DifferentialGeometry.Geometry.Metric.pathELength_eq_of_const_speed
+    (γ := fun τ => (g.geodesicFlow p τ).proj) (s := s) (t := t)
+    (c := Real.sqrt (g.inner p.proj p.snd p.snd)) (Real.sqrt_nonneg _)
+  · intro τ hτ
+    have h1 : (mfderiv 𝓘(ℝ, ℝ) I (fun σ => (g.geodesicFlow p σ).proj) τ (1 : ℝ) :
         TangentSpace I (g.geodesicFlow p τ).proj) = (g.geodesicFlow p τ).snd := by
       rw [(g.hasMFDerivAt_geodesicFlow_proj hr (hsub τ hτ)).mfderiv]
       exact one_smul ℝ _
     rw [h1, hnorm, g.inner_geodesicFlow_eq hr p τ (hsub τ hτ)]
-  rw [setLIntegral_congr_fun measurableSet_Icc hconst, setLIntegral_const, Real.volume_Icc,
-    ← ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
 
-/-- **Speed bound.** Along the geodesic flow, the Riemannian distance between two positions is at
-most the (constant) speed times the elapsed time. -/
 theorem dist_proj_geodesicFlow_le (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {p : TangentBundle I M} {s t : ℝ}
@@ -87,8 +75,6 @@ theorem dist_proj_geodesicFlow_le (hr : 1 ≤ r)
   exact (ENNReal.ofReal_le_ofReal_iff
     (mul_nonneg (Real.sqrt_nonneg _) (sub_nonneg.mpr hst))).mp hle
 
-/-- **Lipschitz bound for the radial geodesic** `t ↦ exp_x (t v)` on any time interval of the flow
-domain. -/
 theorem dist_expMap_smul_le (hr : 1 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {x : M} (v : TangentSpace I x) {s t : ℝ}

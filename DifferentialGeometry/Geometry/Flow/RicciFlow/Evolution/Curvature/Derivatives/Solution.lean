@@ -1,12 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.MultiNormHeat
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Heat.MultiNormHeat
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.Basic
+
+public section
+
+open DifferentialGeometry.Analysis.Heat
+
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 
@@ -19,12 +26,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [TopologicalSpace M] in
 theorem nablaRm04NormHeatBoundSharp_scalar
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (u uLap nabla2 reaction v : Real -> M -> Real) (cReact : Real)
     (h_heat : NablaRm04NormHeatEquationOn (D := D) u uLap nabla2 reaction)
-    (hreact_bound : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hreact_bound : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M), reaction (t : Real) x ≤ cReact * Real.sqrt (v (t : Real) x) * u (t : Real) x) :
-    ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+    ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
       ∃ d : Real,
         HasDerivWithinAt (fun s : Real => u s x) d D.carrier (t : Real) ∧
         d ≤ uLap (t : Real) x +
@@ -37,13 +44,13 @@ theorem nablaRm04NormHeatBoundSharp_scalar
 
 omit [TopologicalSpace M] in
 theorem nablaRm04NormHeatBoundOn_scalar
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (u uLap nabla2 reaction v : Real -> M -> Real) (cReact : Real)
     (h_heat : NablaRm04NormHeatEquationOn (D := D) u uLap nabla2 reaction)
-    (hnabla2_nonneg : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hnabla2_nonneg : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D)
       (x : M), 0 ≤ nabla2 (t : Real) x)
-    (hreact_bound : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hreact_bound : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M), reaction (t : Real) x ≤ cReact * Real.sqrt (v (t : Real) x) * u (t : Real) x) :
     NablaRm04NormHeatBoundOn (D := D) u uLap v cReact := by
   intro t x
@@ -59,8 +66,8 @@ end ScalarProducer
 
 section BochnerBridge
 
-open Bundle
-open scoped Manifold ContDiff
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -72,7 +79,7 @@ variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem nablaRm04NormHeatEquationOn_of_multiBochner
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (level levelDt levelLap : Real -> M -> (Fin 5 → Idx) → Real)
     (nextLevel : Real -> M -> (Fin (5 + 1) → Idx) → Real)
     (normSq normLap nextNormSq : Real -> M -> Real)
@@ -88,7 +95,7 @@ theorem nablaRm04NormHeatEquationOn_of_multiBochner
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem nablaRm04NormHeatBoundOn_of_multiBochner_residual
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (level levelDt levelLap : Real -> M -> (Fin 5 → Idx) → Real)
     (nextLevel : Real -> M -> (Fin (5 + 1) → Idx) → Real)
     (star : Real -> M -> (Fin 5 → Idx) → Real)
@@ -97,12 +104,12 @@ theorem nablaRm04NormHeatBoundOn_of_multiBochner_residual
     (h_normSq : MultiNormSqDef (M := M) level normSq)
     (h_lap : MultiNormLaplacianSplit (M := M) level levelLap nextLevel
       normLap nextNormSq)
-    (hres : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+    (hres : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
       (m : Fin 5 → Idx),
       levelDt (t : Real) x m - levelLap (t : Real) x m = star (t : Real) x m)
-    (hnext_nonneg : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hnext_nonneg : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M), 0 ≤ nextNormSq (t : Real) x)
-    (hstar_bound : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hstar_bound : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       2 * compPairMulti (star (t : Real) x) (level (t : Real) x) ≤
         cReact * Real.sqrt (v (t : Real) x) * normSq (t : Real) x) :
@@ -121,4 +128,4 @@ theorem nablaRm04NormHeatBoundOn_of_multiBochner_residual
 
 end BochnerBridge
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homotopy.Affine
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Tactic.Module
-import DifferentialGeometry.Topology.Compactness.Nonvanishing
+module
+
+public import Mathlib.Topology.Homotopy.Affine
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Topology.Compactness.Nonvanishing
+
+public section
 
 set_option autoImplicit false
 noncomputable section

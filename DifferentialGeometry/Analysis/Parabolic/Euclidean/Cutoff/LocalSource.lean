@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.ClassicalSchauder
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.ClassicalSchauder
+
+public section
 
 noncomputable section
 
@@ -9,8 +13,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-private abbrev Euc (n : Type*) := EuclideanSpace Real n
-
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F]
 
@@ -18,33 +20,33 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_local_cutoff_source_
     {alpha Kchi Ksource Kcomm Mchi Bsource Bcomm X : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     {S T : Real} (hT : 0 ≤ T) (hTS : T < S)
-    {U : Set (ParabolicPoint (Euc n))}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n))
+    {U : Set (ParabolicPoint (EuclideanSpace Real n))}
+    (a : n → n → ParabolicPoint (EuclideanSpace Real n) → Real)
+    (p0 : ParabolicPoint (EuclideanSpace Real n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (chi dtimeChi : Real → BoundedContinuousFunction (Euc n) Real)
+    (chi dtimeChi : Real → BoundedContinuousFunction (EuclideanSpace Real n) Real)
     (dchi : Real →
-      BoundedContinuousFunction (Euc n) (Euc n →L[Real] Real))
-    (d2chi : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] Real))
-    (u dtimeU : Real → BoundedContinuousFunction (Euc n) F)
+      BoundedContinuousFunction (EuclideanSpace Real n) (EuclideanSpace Real n →L[Real] Real))
+    (d2chi : Real → BoundedContinuousFunction (EuclideanSpace Real n)
+      (EuclideanSpace Real n →L[Real] EuclideanSpace Real n →L[Real] Real))
+    (u dtimeU : Real → BoundedContinuousFunction (EuclideanSpace Real n) F)
     (du : Real →
-      BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
+      BoundedContinuousFunction (EuclideanSpace Real n) (EuclideanSpace Real n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (EuclideanSpace Real n)
+      (EuclideanSpace Real n →L[Real] EuclideanSpace Real n →L[Real] F))
     (hchiTime : ∀ s ∈ Icc (0 : Real) S,
       HasDerivAt chi (dtimeChi s) s)
     (huTime : ∀ s ∈ Icc (0 : Real) S,
       HasDerivAt u (dtimeU s) s)
     (hchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (chi s : Euc n → Real) (dchi s x) x)
+      HasFDerivAt (chi s : EuclideanSpace Real n → Real) (dchi s x) x)
     (hdchi : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (dchi s : Euc n → Euc n →L[Real] Real)
+      HasFDerivAt (dchi s : EuclideanSpace Real n → EuclideanSpace Real n →L[Real] Real)
         (d2chi s x) x)
     (hu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : EuclideanSpace Real n → F) (du s x) x)
     (hdu : ∀ s ∈ Icc (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : Euc n → Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : EuclideanSpace Real n → EuclideanSpace Real n →L[Real] F) (d2u s x) x)
     (hchiCont : Continuous chi) (huCont : Continuous u)
     (hchi0 : chi 0 = 0)
     (hchiHolder : HolderWith Kchi alpha
@@ -94,7 +96,7 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_local_cutoff_source_
             X * parabolicMatrixFreezeHolderConst Ka omega)
         (parabolicCutoffSourceSupConst Mchi Bsource Bcomm +
           X * parabolicMatrixFreezeSupConst omega) T := by
-  let Q : Set (ParabolicPoint (Euc n)) :=
+  let Q : Set (ParabolicPoint (EuclideanSpace Real n)) :=
     parabolicCylinder (Icc (0 : Real) S) Set.univ
   let source := parabolicVariableMatrixOperator a (fun t x ↦ u t x)
   let comm := parabolicCutoffOperatorCommutator a

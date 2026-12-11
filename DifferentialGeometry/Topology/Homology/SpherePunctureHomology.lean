@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Homology.SpherePuncture
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
-import DifferentialGeometry.Topology.Homology.LiftedSphere
+module
+
+public import DifferentialGeometry.Topology.Homology.LiftedSphere
+
+public section
 
 noncomputable section
 

@@ -1,11 +1,13 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.SphereSeparation.ComponentCount
-import DifferentialGeometry.Topology.SphereSeparation.EuclideanComponents
-import DifferentialGeometry.Topology.SphereSeparation.Incidence
-import DifferentialGeometry.Topology.SphereSeparation.LocalTwoSided
-import DifferentialGeometry.Topology.SphereSeparation.ReducedH0
-import DifferentialGeometry.Topology.SphereSeparation.Sides
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.SphereSeparation.EuclideanComponents
+public import DifferentialGeometry.Topology.SphereSeparation.LocalTwoSided
+public import DifferentialGeometry.Topology.SphereSeparation.ReducedH0
+public import DifferentialGeometry.Topology.SphereSeparation.Sides
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -52,22 +54,8 @@ theorem hasTwoComplementComponents_of_alexanderDualityH0Certificate
       (𝓘(ℝ, EuclideanSpace ℝ (Fin 2))) (𝓘(ℝ, EuclideanThree)) ∞ e)
     (hAD : HasAlexanderDualityH0Certificate e) :
     HasTwoComplementComponents e := by
-  have hcompact : IsCompact (Set.range e) :=
-    isCompact_range he.contMDiff.continuous
-  have hne : Set.range e ≠ (Set.univ : Set EuclideanThree) := by
-    intro hrange
-    have huniv : IsCompact (Set.univ : Set EuclideanThree) := by
-      rw [← hrange]
-      exact hcompact
-    exact (not_compactSpace_iff.mpr (inferInstance : NoncompactSpace EuclideanThree))
-      (isCompact_univ_iff.mp huniv)
-  let X := ({x : EuclideanThree | x ∉ Set.range e} : Set EuclideanThree)
-  let _ : Nonempty X :=
-    Set.Nonempty.to_subtype (Set.nonempty_compl.mpr hne)
-  let _ : LocallyPathConnectedSpace X :=
-    hcompact.isClosed.isOpen_compl.locallyPathConnectedSpace
-  exact connectedComponents_equiv_fin_two_of_reducedSingularH0_iso_int
-    (TopCat.of X) hAD
+  exact hasTwoComplementComponents_of_isCompact_of_alexanderDualityH0Certificate e
+    (isCompact_range he.contMDiff.continuous) hAD
 
 noncomputable def BothComponentsApproachSphere
     (e : SphereTwo → EuclideanThree)
@@ -105,7 +93,7 @@ noncomputable def topologicalSphereSidesOfComponentCountOfLocallyTwoSided
     complementPairOfComponentCount hcompact.isClosed.isOpen_compl hcount
   have hconnected : IsConnected (Set.range e) :=
     by simpa only [image_univ] using
-      isConnected_sphereTwo.image e he.contMDiff.continuous.continuousOn
+      isConnected_univ.image e he.contMDiff.continuous.continuousOn
   have happroach :
       Set.range e ⊆ closure p.left ∧ Set.range e ⊆ closure p.right :=
     p.both_components_approach_of_locallyTwoSided hconnected hlocal

@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
+
+public section
 
 set_option autoImplicit false
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PartialDiffeomorph
-
+namespace DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 
 theorem ball_subset_image_closedBall_of_enorm_mfderiv_lower
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -54,4 +57,4 @@ theorem ball_subset_image_closedBall_of_enorm_mfderiv_lower
   rw [hnorm] at hb
   exact hb
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Sphere.SphereSuspension
+module
+
+public import DifferentialGeometry.Topology.Sphere.SphereSuspension
+
+public section
 
 namespace DifferentialGeometry.Topology
 

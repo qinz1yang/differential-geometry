@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.ArcSquareChain
-import DifferentialGeometry.External.Schoenflies.FaceCyclesLand
+module
+
+public import DifferentialGeometry.External.Schoenflies.ArcSquareChain
+
+public section
 
 open Set Topology
 

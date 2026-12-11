@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
-import DifferentialGeometry.Topology.Homology.IntegralReducedCoefficientBridge
-import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LowDegreeHurewiczCubeBridge
+module
+
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewicz
+public import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
+public import DifferentialGeometry.Topology.Homology.IntegralHomologyCoefficients
+
+@[expose] public section
 
 noncomputable section
 
@@ -271,16 +274,5 @@ theorem isSphereHomologyGenerator_squareSphereFundamentalClass_iff_isUnit :
     rcases Int.isUnit_iff.mp h with h | h
     · exact Or.inl h
     · exact Or.inr h
-
-theorem hurewiczTwoMultiplicative_of_forall_exists_zsmul {Y : Type u} [TopologicalSpace Y]
-    (hx : ∀ z : integralRelativeHomology 2 (liftedSquareBoundary.{u} : Set (liftedSquare.{u})),
-      ∃ k : ℤ, z = k • liftedSquareRelativeFundamentalClass.{u})
-    (hgen : IsSphereHomologyGenerator.{u} 1 squareSphereFundamentalClass.{u})
-    (hrel : ∃ φ : integralRelativeHomology 2 (liftedSquareBoundary.{u} :
-      Set (liftedSquare.{u})) →ₗ[ℤ] ℤ,
-      φ liftedSquareRelativeFundamentalClass.{u} = 1) :
-    HurewiczTwoMultiplicative Y :=
-  hurewiczTwoMultiplicative_of_liftedSquareCollapse_bijective
-    (bijective_liftedSquareCollapse_of_forall_exists_zsmul hx hgen) hrel
 
 end DifferentialGeometry.Topology

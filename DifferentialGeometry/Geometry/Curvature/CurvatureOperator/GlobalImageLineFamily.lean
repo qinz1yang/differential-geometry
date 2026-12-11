@@ -1,13 +1,18 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
-import DifferentialGeometry.Geometry.Connection.GlobalParallelLine
+module
+
+public import DifferentialGeometry.Geometry.Connection.GlobalParallelLine
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
+
+public section
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Connection
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -33,7 +38,7 @@ theorem exists_common_global_parallel_unit_section_of_curvatureOperatorImageAnni
       (∀ a y, s y ∈ curvatureOperatorImageAnnihilatorAt (g a) y
         ⟨metricRm04At (g a) y, metricRm04At_mem_algebraicCurvatureTensorSubmodule (g a) y⟩) ∧
       (∀ a y, (g a).inner y (s y) (s y) = 1) ∧
-      (∀ a y, ∀ v : TangentSpace I y, (LeviCivita (g a)) s y v = 0) ∧
+      (∀ a y, ∀ v : TangentSpace I y, (leviCivitaConnection (g a)) s y v = 0) ∧
       ∀ a y, ∀ v : TangentSpace I y,
         (g a).inner y (s y) v = (g a₀).inner y (s y) v := by
   have hex a := exists_smooth_parallel_curvatureOperatorImageLine hdim (g a) (metricRm04 (g a))

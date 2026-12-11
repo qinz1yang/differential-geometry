@@ -3,9 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CapDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldFaces
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerived
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CapDeletion
+
+public section
 
 open Set
 
@@ -30,12 +32,12 @@ theorem IsCombinatorialManifoldWithBoundary.space_subset_closure_sdiff_space
     intro h
     have := hcard t h
     omega
-  have hopen : openSimplex t ⊆ K.space \ L.space := fun y hy =>
-    ⟨K.convexHull_subset_space ht (openSimplex_subset_convexHull t hy),
+  have hopen : Analysis.Convex.openSimplex t ⊆ K.space \ L.space := fun y hy =>
+    ⟨K.convexHull_subset_space ht (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hy),
       notMem_space_of_notMem_faces hLK ht htL hy⟩
   refine closure_mono hopen (convexHull_subset_closure_openSimplex
     (K.nonempty_of_mem_faces ht) ?_)
-  exact convexHull_mono (Finset.coe_subset.mpr hst) (openSimplex_subset_convexHull s hxs)
+  exact convexHull_mono (Finset.coe_subset.mpr hst) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
 
 theorem IsCombinatorialManifoldWithBoundary.space_subset_closure_sdiff_boundaryComplex_space
     [DecidableEq E] [FiniteDimensional ℝ E] {n : ℕ} {K : Geometry.SimplicialComplex ℝ E}

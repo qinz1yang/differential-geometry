@@ -1,6 +1,35 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornReparametrization
-import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRescaling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
+public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRescaling
+import all DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRescaling
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,23 +38,24 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {D : OneStepIncoming.{u}} {eps Lambda : ℝ}
 
 private def axialScaling (lambda : ℝ) (h : 0 < lambda) :
-    NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder :=
+    DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel, DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel⟯ DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder :=
   Diffeomorph.fiberwiseAffine (fun _ => 0) (fun _ => lambda⁻¹)
     contMDiff_const contMDiff_const (fun _ => inv_ne_zero h.ne')
 
-private theorem axialScaling_apply (lambda : ℝ) (h : 0 < lambda) (q : NeckCylinder) :
+private theorem axialScaling_apply (lambda : ℝ) (h : 0 < lambda) (q : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) :
     axialScaling lambda h q = (q.1, q.2 / lambda) := by
   change (q.1, 0 + lambda⁻¹ * q.2) = _
   rw [zero_add, div_eq_inv_mul]
 
 private def positiveAxialScaling (lambda : ℝ) (h : 0 < lambda) :
-    positiveHornDomain ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ positiveHornDomain where
+    positiveHornDomain ≃ₘ⟮DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel, DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel⟯ positiveHornDomain where
   toEquiv := ((axialScaling lambda h).toHomeomorph.subtype (fun q => by
     change (True ∧ 0 < q.2) ↔ (True ∧ 0 < (axialScaling lambda h q).2)
     rw [axialScaling_apply]
@@ -99,16 +129,16 @@ def rescaleHornParameters (P : TerminalCorePresentation D eps Lambda)
       funext q
       change P.horn c e (q.val.1, q.val.2 / lambda) = P.horn c e (axialScaling lambda hlambda q.val)
       rw [axialScaling_apply]
-    change IsSmoothEmbedding NeckCylinderModel ThreeModel ∞
+    change IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
       (fun q : positiveHornDomain => P.horn c e (q.val.1, q.val.2 / lambda))
     rw [hfun]
     exact he
   horn_injOn := by
     intro c e x hx y hy hxy
-    have he := P.horn_injOn c e ⟨mem_univ _, div_nonneg hx.2 hlambda.le⟩
-      ⟨mem_univ _, div_nonneg hy.2 hlambda.le⟩ hxy
+    have he := P.horn_injOn c e ⟨mem_univ _, mem_Ici.mpr (div_nonneg hx.2 hlambda.le)⟩
+      ⟨mem_univ _, mem_Ici.mpr (div_nonneg hy.2 hlambda.le)⟩ hxy
     have hh := Prod.mk.inj he
-    exact Prod.ext hh.1 ((div_left_inj' hlambda.ne').mp hh.2)
+    exact Prod.ext hh.1 ((div_left_inj₀ hlambda.ne').mp hh.2)
   horn_proper := by
     intro c e
     have h := (P.horn_proper c e).comp (halfAxialScaling lambda hlambda).isProperMap
@@ -171,24 +201,11 @@ def rescaleHornParameters (P : TerminalCorePresentation D eps Lambda)
     rw [rescaled_half_range P lambda hlambda] at hx
     exact P.horn_spatial_neck c e x hx
 
-@[simp] theorem rescaleHornParameters_horn (P : TerminalCorePresentation D eps Lambda)
-    (lambda : ℝ) (hlambda : 0 < lambda) (c) (e : P.hornIndex c) (q : NeckCylinder) :
-    (P.rescaleHornParameters lambda hlambda).horn c e q = P.horn c e (q.1, q.2 / lambda) := rfl
-
 theorem rescaleHornParameters_range (P : TerminalCorePresentation D eps Lambda)
     (lambda : ℝ) (hlambda : 0 < lambda) (c) (e : P.hornIndex c) :
     range (fun q : HalfNeckCylinder => (P.rescaleHornParameters lambda hlambda).horn c e q.val) =
       range (fun q : HalfNeckCylinder => P.horn c e q.val) :=
   rescaled_half_range P lambda hlambda c e
-
-@[simp] theorem rescaleHornParameters_core (P : TerminalCorePresentation D eps Lambda)
-    (lambda : ℝ) (hlambda : 0 < lambda) :
-    (P.rescaleHornParameters lambda hlambda).core = P.core := rfl
-
-@[simp] theorem rescaleHornParameters_collar_radius (P : TerminalCorePresentation D eps Lambda)
-    (lambda : ℝ) (hlambda : 0 < lambda) (c) (e : P.hornIndex c) :
-    ((P.rescaleHornParameters lambda hlambda).hornCollar c e).radius =
-      lambda * (P.hornCollar c e).radius := rfl
 
 def restrictHornCollars (P : TerminalCorePresentation D eps Lambda)
     (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
@@ -202,19 +219,4 @@ def restrictHornCollars (P : TerminalCorePresentation D eps Lambda)
       intro c e q hq
       exact P.horn_collar_eq c e _ hq }
 
-@[simp] theorem restrictHornCollars_horn (P : TerminalCorePresentation D eps Lambda)
-    (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
-    (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius) :
-    (P.restrictHornCollars r hr hle).horn = P.horn := rfl
-
-@[simp] theorem restrictHornCollars_core (P : TerminalCorePresentation D eps Lambda)
-    (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
-    (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius) :
-    (P.restrictHornCollars r hr hle).core = P.core := rfl
-
-@[simp] theorem restrictHornCollars_radius (P : TerminalCorePresentation D eps Lambda)
-    (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
-    (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius) (c) (e : P.hornIndex c) :
-    ((P.restrictHornCollars r hr hle).hornCollar c e).radius = r c e := rfl
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

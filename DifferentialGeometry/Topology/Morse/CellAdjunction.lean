@@ -1,13 +1,16 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+module
+
+public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment
-open DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
-open DifferentialGeometry.Topology.Handle
+open DifferentialGeometry.Topology.Morse.Attachment
+open DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 
 namespace DifferentialGeometry.Morse
 
@@ -15,19 +18,18 @@ variable {n k : ℕ} {H M : Type} [TopologicalSpace H] [TopologicalSpace M]
   [ChartedSpace H M] {I : ModelWithCorners ℝ (MorseModel n) H}
   {f : M → ℝ} {c : ℝ} {hk : k ≤ n} (data : MorseChart n k hk c I f)
 
-
 theorem cellEmbedding_value (z : ClosedCell k) :
     f (cellEmbedding hk c data z) = c - data.ε * ‖(z : EuclideanSpace ℝ (Fin k))‖ ^ 2 := by
   rw [cellEmbedding, data.normalForm_on _ (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius _ z.2),
     morseNormalForm_cellMap, Real.sq_sqrt (mul_nonneg (by norm_num) data.epsilon_pos.le)]
   ring
 
-private theorem cellEmbedding_continuous : Continuous (cellEmbedding hk c data) := by
+theorem cellEmbedding_continuous : Continuous (cellEmbedding hk c data) := by
   apply continuousOn_univ.mp
   exact data.χ.continuousOn_toFun.comp (continuous_cellMap _).continuousOn
     (fun z _ ↦ data.closedBall_subset_source _ (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius _ z.2))
 
-private theorem cellEmbedding_injective : Function.Injective (cellEmbedding hk c data) := by
+theorem cellEmbedding_injective : Function.Injective (cellEmbedding hk c data) := by
   intro x y hxy
   apply cellMap_injective hk data.ε data.epsilon_pos
   exact data.χ.injOn
@@ -55,7 +57,6 @@ def cellAdjunctionHomeomorphLowerUnion (hf : Continuous f) :
     linarith
   · exact isClosed_Iic.preimage hf
 
-
 @[simp]
 theorem cellAdjunctionHomeomorphLowerUnion_lower (hf : Continuous f)
     (x : SublevelSpace f (c - data.ε)) :
@@ -63,7 +64,6 @@ theorem cellAdjunctionHomeomorphLowerUnion_lower (hf : Continuous f)
       (adjunctionLower (i := cellBoundaryInclusion k) (cellAttachingMap hk c data) x) =
       ⟨x.1, Or.inl x.2⟩ := by
   rfl
-
 
 @[simp]
 theorem cellAdjunctionHomeomorphLowerUnion_cell (hf : Continuous f) (x : ClosedCell k) :

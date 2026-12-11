@@ -1,12 +1,16 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.BilinearForm
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.DerivativeBounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.DerivativeBounds
+
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness
 
-open Filter Topology
+
+open Filter _root_.Topology
 
 section MapArzelaAscoli
 
@@ -21,8 +25,8 @@ theorem exists_cInf_subseq_on_of_eventually_bdd
       ∃ M : ℝ, ∀ᶠ k in atTop, ∀ x ∈ K, ‖iteratedFDeriv ℝ r (Φ k) x‖ ≤ M) :
     ∃ (φ : ℕ → ℕ) (Φinf : E → F),
       StrictMono φ ∧ ContDiffOn ℝ (⊤ : ℕ∞) Φinf U ∧
-        MapCInfConvergenceOnCompacts U (fun k => Φ (φ k)) Φinf :=
-  exists_cInf_subseq_on hU Φ hΦ (exists_iteratedFDeriv_bound_of_eventually_bounded hU hΦ hbdd)
+        MapConvergence.MapCInfConvergenceOnCompacts U (fun k => Φ (φ k)) Φinf :=
+  exists_cInf_subseq_on hU Φ hΦ (MapConvergence.exists_iteratedFDeriv_bound_of_eventually_bounded hU hΦ hbdd)
 
 end MapArzelaAscoli
 
@@ -42,13 +46,13 @@ theorem exists_smooth_bilinear_form_limit_subsequence_on_of_eventually_bdd
       a * ‖v‖ ^ 2 ≤ g k z v v ∧ g k z v v ≤ b * ‖v‖ ^ 2) :
     ∃ (φ : ℕ → ℕ) (gInf : E → (E →L[ℝ] E →L[ℝ] ℝ)),
       StrictMono φ ∧ ContDiffOn ℝ (⊤ : ℕ∞) gInf U ∧
-        MapCInfConvergenceOnCompacts U (fun k => g (φ k)) gInf ∧
+        MapConvergence.MapCInfConvergenceOnCompacts U (fun k => g (φ k)) gInf ∧
         ∀ z ∈ U, ∀ v : E,
           a * ‖v‖ ^ 2 ≤ gInf z v v ∧ gInf z v v ≤ b * ‖v‖ ^ 2 :=
   exists_smooth_bilinear_form_limit_subsequence_on hU g hg
-    (exists_iteratedFDeriv_bound_of_eventually_bounded hU hg hbdd) a b hab
+    (MapConvergence.exists_iteratedFDeriv_bound_of_eventually_bounded hU hg hbdd) a b hab
 
 end BilinearFormArzelaAscoli
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.Compactness

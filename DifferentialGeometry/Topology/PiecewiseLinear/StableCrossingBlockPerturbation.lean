@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PlaneBoxGraphPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.SheetBlockAssembly
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlaneBoxGraphPerturbation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SheetBlock
+
+public section
 
 open Set Topology Metric
 
@@ -22,7 +26,7 @@ theorem IsPiecewiseAffineOn.exists_lipschitzOnWith_of_isPolyhedron {E F : Type*}
   rw [← hgf hx, ← hgf hy]
   exact hk.dist_le_mul x y
 
-theorem AffineEquiv.apply_add_eq_add_linear (A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ)
+theorem apply_add_eq_add_linear (A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ)
     (z v : EuclideanSpace ℝ (Fin 3)) : A (z + v) = A z + A.linear v := by
   have h := A.map_vadd z v
   rw [vadd_eq_add, vadd_eq_add] at h
@@ -271,7 +275,7 @@ theorem exists_perturbed_blockSheetA {f g : EuclideanSpace ℝ (Fin 2) → M}
     obtain ⟨hgs, hgeq⟩ := hG x hx
     refine ⟨hgs, ?_⟩
     have h1 : A (ec (g x)) = A (ec (f x)) + A.linear (δ x) := by
-      rw [hgeq, AffineEquiv.apply_add_eq_add_linear]
+      rw [hgeq, PiecewiseLinear.apply_add_eq_add_linear]
     have h2 : A (ec (f x)) = (a (pA x), pA x) := Prod.ext (hgraph x hx) rfl
     have h3 : A.linear (δ x) = e (pA x) := by
       simp only [he, hσpA x hx]
@@ -318,7 +322,8 @@ theorem mem_blockBox_add_of_norm_sub_le {w w' : ℝ × ℝ × ℝ} {ρ t d : ℝ
   have e2 := abs_sub_abs_le_abs_sub w'.2.1 w.2.1
   rw [abs_sub_comm] at e1 e2
   obtain ⟨e3, e4⟩ := abs_le.mp d3
-  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+  exact ⟨by linarith only [h1, d1, e1], by linarith only [h2, d2, e2],
+    by linarith only [h3, e4], by linarith only [h4, e3]⟩
 
 theorem blockBox_mono {ρ ρ' t t' : ℝ} (hρ : ρ ≤ ρ') (ht : t' ≤ t) :
     blockBox ρ t ⊆ blockBox ρ' t' := by
@@ -332,19 +337,19 @@ theorem perturbed_margin_le {La Lb η cA cB μ₀ μA μB : ℝ} (hLa : 0 ≤ La
     (La + 2 * cA * μA) * (Lb + 2 * cB * μB) ≤ 1 - η / 2 := by
   have hμ₀0 : 0 ≤ μ₀ := hμA0.trans hμA
   have e1 : La + 2 * cA * μA ≤ La + 2 * cA * μ₀ := by
-    have := mul_le_mul_of_nonneg_left hμA (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hcA)
-    linarith
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hμA
+      (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hcA))
   have e2 : Lb + 2 * cB * μB ≤ Lb + 2 * cB * μ₀ := by
-    have := mul_le_mul_of_nonneg_left hμB (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hcB)
-    linarith
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hμB
+      (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hcB))
   have hprod : (La + 2 * cA * μA) * (Lb + 2 * cB * μB) ≤
       (La + 2 * cA * μ₀) * (Lb + 2 * cB * μ₀) :=
     mul_le_mul e1 e2 (add_nonneg hLb (mul_nonneg (mul_nonneg (by norm_num) hcB) hμB0))
       (add_nonneg hLa (mul_nonneg (mul_nonneg (by norm_num) hcA) hμ₀0))
   have hsq : 4 * cA * cB * μ₀ ^ 2 ≤ 2 * cA * cB * μ₀ := by
     have h1 : 0 ≤ cA * cB * μ₀ := mul_nonneg (mul_nonneg hcA hcB) hμ₀0
-    nlinarith
-  nlinarith [hprod, hsq, hμ₀2, hmar, hμ₀0]
+    linarith only [mul_le_mul_of_nonneg_left hμ₀1 h1]
+  linarith only [hprod, hsq, hμ₀2, hmar, hμ₀0]
 
 theorem IsStableCrossingBlock.exists_pos_squares_subset_sheetProj
     {f : EuclideanSpace ℝ (Fin 2) → M} {S SA SB : Set (EuclideanSpace ℝ (Fin 2))}
@@ -538,7 +543,7 @@ theorem exists_perturbed_blockSheet_of_block {f g : EuclideanSpace ℝ (Fin 2) �
       have hg0 : (A₁ (ec (g x))).2.2 = 0 := by
         rw [hA₁t, hAℓ]
         exact (hG4 ht x hx).2.1 hxfr
-      have e := AffineEquiv.apply_add_eq_add_linear A₁ (ec (f x)) (δ x)
+      have e := PiecewiseLinear.apply_add_eq_add_linear A₁ (ec (f x)) (δ x)
       rw [← (hG x hx).2] at e
       have e2 := congrArg (fun w : ℝ × ℝ × ℝ => w.2.2) e
       simp only [Prod.snd_add] at e2
@@ -820,7 +825,7 @@ theorem IsStableCrossingBlock.exists_perturbation {f : EuclideanSpace ℝ (Fin 2
     obtain ⟨hfs, hd⟩ := hG1 x hx hxN
     refine ⟨hfs, ?_⟩
     have e : A (ec (g x)) - A (ec (f x)) = A.linear (ec (g x) - ec (f x)) := by
-      have h1 := AffineEquiv.apply_add_eq_add_linear A (ec (f x)) (ec (g x) - ec (f x))
+      have h1 := PiecewiseLinear.apply_add_eq_add_linear A (ec (f x)) (ec (g x) - ec (f x))
       rw [add_sub_cancel] at h1
       rw [h1, add_sub_cancel_left]
     rw [e]

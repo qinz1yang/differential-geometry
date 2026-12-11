@@ -1,42 +1,15 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCover
+module
 
-/-!
-# Wall neighbourhoods and wall identities of the spherical compact fold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCover
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphApex
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 
-Lane CF-S3w, tier 3, curvature `+1` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §4–§7, review 23 §6.1: reflection-stable wall
-neighbourhoods). Template: `CompactFoldEuclidWalls`. Every declaration carries `sph`.
-
-**Germs.** The apex models `3/2 + rotOne^{p₁}/2`, `-3/2 + rotTwo^{p₂}/2` and the outer germ
-`compactOuterGerm p₃` are equivariant under the two reflections through their vertex
-(`sphApexOne_refl_one`, …, `outerGerm_refl_one_sph`), because `e^{2iθⱼ pⱼ} = 1`.
-
-**Selectors.** The pseudo-distances `ϖ₁ = ‖rotOne‖`, `ϖ₂ = ‖rotTwo‖`, `ϖ₃ = ‖z‖` are invariant
-under the reflections in the walls through their vertex, and the lens coordinate `Im rotTwo` is
-odd under `refl 2` (`norm_rotOne_refl_one_sph`, …, `abs_sphSideTwo_refl_two`).
-
-**On the walls.** The canonical coordinates `Tⱼ = sphCanon` of the two vertices of a wall add up
-to zero there and every pair sum is `≥ 0` on `T` (`sphCanon_add_*_nonneg`), so on wall `i` the
-opposite one dominates: `T₁ ≥ |T₂|` on wall 0, `T₂ ≥ |T₁|` on wall 1, `T₃ ≥ |T₁|` on wall 2, i.e.
-a wall stays outside the canonical disc of the opposite vertex; strictly `T₂ < T₁` on wall 0 and
-`T₁ < T₂` on wall 1 away from `v₃`, which saturates the outer weight (`sphBlendThree < -w`,
-resp. `> w`). The lens coordinate is `sin θ₂ · ϖ₂` on wall 0, at least `sin θ₁ · ϖ₁ / 2` on
-wall 1 and `0` on wall 2; the disc angles take their wall values.
-
-**Neighbourhoods.** `sphReflNbhd i W = W ∩ (refl i)⁻¹ W` is open, `refl i`-stable and contains
-the wall points of `W` whenever `W` is open and inside `reflChart i`.
-
-**The chain.** `sphFoldChain P` is the piecewise map of `CompactFoldSphPieces` for an arbitrary
-parameter record `P : SphFoldParams` (apex germs, outer germ, corners at `v₁`, `v₂`, lens bridge,
-outer corner, in this order); `sphPreFold = sphFoldChain sphPreFoldParams` by definition
-(`sphPreFold_eq_chain`). For an open `G` (the good set outside the core, chosen by the assembly)
-the wall sets `sphWallSet G P i ⊆ G` are cut out by strict inequalities fixing the active branch
-and the saturated weights, and `sphWallNbhd G P i = sphReflNbhd i (sphWallSet G P i)` are open,
-`refl i`-stable, inside `reflChart i` and `G`, and contain `wall i ∩ T ∩ G` minus `v₃`
-(`wall_mem_sphPreFoldNbhd`); on them `sphFoldChain_refl_{zero,one,two}` and `sphPreFold_refl`
-give `preFold ∘ refl i = conj ∘ preFold`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -44,56 +17,24 @@ noncomputable section
 
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_switch_cases timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-theorem canon_of_oplus_sph {t τ τ' : ℝ} (ht : 0 ≤ t) (hτ : 0 ≤ τ)
-    (h : τ + τ' = t * (1 - τ * τ')) : (t - τ) / (1 + t * τ) = τ' := by
-  rw [div_eq_iff (by positivity)]
-  linear_combination (-1 : ℝ) * h
 
-theorem pos_norm_add_re_sph {w : ℂ} (hw : w ≠ 0) (hre : 0 ≤ w.re) : 0 < ‖w‖ + w.re := by
-  have := norm_pos_iff.2 hw
-  linarith
-
-theorem im_exp_mul_conj_eq_neg_sph (θ : ℝ) (w : ℂ) :
-    (exp ((θ : ℂ) * I) * conj w).im = -(exp (-((θ : ℂ) * I)) * w).im := by
-  rw [← CompactShape.conj_exp_neg_sph θ, ← map_mul, Complex.conj_im]
-
-theorem one_le_normSq_one_add_sph {a : ℂ} (h : 0 ≤ a.re) : 1 ≤ Complex.normSq (1 + a) := by
-  rw [Complex.normSq_apply, add_re, add_im, one_re, one_im, zero_add]
-  nlinarith [sq_nonneg a.im]
-
-namespace CompactShape
 
 variable {σ : CompactShape}
-
-theorem outerGerm_refl_zero_sph (z : ℂ) :
-    compactOuterGerm σ.p₃ (σ.refl 0 z) = conj (compactOuterGerm σ.p₃ z) :=
-  compactOuterGerm_conj σ.p₃ z
-
-theorem outerGerm_refl_one_sph (z : ℂ) :
-    compactOuterGerm σ.p₃ (σ.refl 1 z) = conj (compactOuterGerm σ.p₃ z) := by
-  have e1 : exp (2 * (σ.θ₃ : ℂ) * I) ^ σ.p₃ = 1 := EuclidShape.exp_pow_eq_one σ.θ₃_mul_sph
-  have e2 : conj (exp (2 * (σ.θ₃ : ℂ) * I)) ^ σ.p₃ = 1 := by
-    rw [← map_pow, e1, map_one]
-  rw [← compactOuterGerm_conj, compactOuterGerm, compactOuterGerm, norm_refl_one_sph,
-    Complex.norm_conj, refl_one_apply_sph, map_mul, Complex.conj_conj, mul_div_assoc, mul_pow,
-    e2, one_mul]
 
 section Spherical
 
 variable (hs : σ.curv = .spherical)
 include hs
 
-theorem sphApexOne_refl_one (z : ℂ) : σ.sphApexOne (σ.refl 1 z) = conj (σ.sphApexOne z) := by
-  simp only [sphApexOne, rotOne_refl_one_sph hs, map_add, map_div₀, map_pow, map_ofNat]
-
 theorem sphApexOne_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2)
     (hv1 : 1 + conj σ.vertexOne * z ≠ 0) :
     σ.sphApexOne (σ.refl 2 z) = conj (σ.sphApexOne z) := by
   simp only [sphApexOne, rotOne_refl_two_sph hs hz hv1, mul_pow,
-    EuclidShape.exp_pow_eq_one σ.θ₁_mul_sph, one_mul, map_add, map_div₀, map_pow, map_ofNat]
+    Geometry.Euclidean.EuclidShape.exp_pow_eq_one σ.θ₁_mul_sph, one_mul, map_add, map_div₀, map_pow, map_ofNat]
 
 theorem sphApexTwo_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) :
     σ.sphApexTwo (σ.refl 2 z) = conj (σ.sphApexTwo z) := by
@@ -102,7 +43,7 @@ theorem sphApexTwo_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) :
 
 theorem sphApexTwo_refl_zero (z : ℂ) : σ.sphApexTwo (σ.refl 0 z) = conj (σ.sphApexTwo z) := by
   simp only [sphApexTwo, rotTwo_refl_zero_sph hs, mul_pow,
-    EuclidShape.exp_pow_eq_one σ.θ₂_mul_sph, one_mul, map_add, map_div₀, map_pow, map_ofNat,
+    Geometry.Euclidean.EuclidShape.exp_pow_eq_one σ.θ₂_mul_sph, one_mul, map_add, map_div₀, map_pow, map_ofNat,
     map_neg]
 
 theorem norm_rotOne_refl_one_sph (z : ℂ) : ‖σ.rotOne (σ.refl 1 z)‖ = ‖σ.rotOne z‖ := by
@@ -110,12 +51,12 @@ theorem norm_rotOne_refl_one_sph (z : ℂ) : ‖σ.rotOne (σ.refl 1 z)‖ = ‖
 
 theorem norm_rotOne_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2)
     (hv1 : 1 + conj σ.vertexOne * z ≠ 0) : ‖σ.rotOne (σ.refl 2 z)‖ = ‖σ.rotOne z‖ := by
-  rw [rotOne_refl_two_sph hs hz hv1, norm_mul, Complex.norm_conj, exp_two_mul_eq_sph, norm_mul,
-    norm_exp_mul_I_sph', one_mul, one_mul]
+  rw [rotOne_refl_two_sph hs hz hv1, norm_mul, Complex.norm_conj, Complex.exp_two_mul_ofReal_mul_I, norm_mul,
+    _root_.Complex.norm_exp_ofReal_mul_I, one_mul, one_mul]
 
 theorem norm_rotTwo_refl_zero_sph (z : ℂ) : ‖σ.rotTwo (σ.refl 0 z)‖ = ‖σ.rotTwo z‖ := by
-  rw [rotTwo_refl_zero_sph hs, norm_mul, Complex.norm_conj, exp_two_mul_eq_sph, norm_mul,
-    norm_exp_mul_I_sph', one_mul, one_mul]
+  rw [rotTwo_refl_zero_sph hs, norm_mul, Complex.norm_conj, Complex.exp_two_mul_ofReal_mul_I, norm_mul,
+    _root_.Complex.norm_exp_ofReal_mul_I, one_mul, one_mul]
 
 theorem norm_rotTwo_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2) :
     ‖σ.rotTwo (σ.refl 2 z)‖ = ‖σ.rotTwo z‖ := by
@@ -124,7 +65,6 @@ theorem norm_rotTwo_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2) :
 theorem abs_sphSideTwo_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) :
     |σ.sphSideTwo (σ.refl 2 z)| = |σ.sphSideTwo z| := by
   rw [sphSideTwo_refl_two hs hz, abs_neg]
-
 
 theorem continuousAt_reflTwoAux_sph {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
     ContinuousAt σ.reflTwoAux z := by
@@ -184,35 +124,28 @@ theorem refl_eq_self_sph (i : Fin 3) {z : ℂ} (hz : z ∈ σ.reflChart i)
   · exact refl_one_eq_self_sph hw
   · exact refl_two_eq_self_sph hs hw ((mem_reflChart_two_iff_sph hs).1 hz).1
 
-omit hs in
-variable (σ) in
-def sphReflNbhd (i : Fin 3) (W : Set ℂ) : Set ℂ := W ∩ σ.refl i ⁻¹' W
-
-omit hs in
-theorem sphReflNbhd_subset (i : Fin 3) (W : Set ℂ) : σ.sphReflNbhd i W ⊆ W := inter_subset_left
-
 theorem isOpen_sphReflNbhd (i : Fin 3) {W : Set ℂ} (hW : IsOpen W) (hWc : W ⊆ σ.reflChart i) :
-    IsOpen (σ.sphReflNbhd i W) :=
-  ContinuousOn.isOpen_inter_preimage ((continuousOn_refl_sph hs i).mono hWc) hW hW
+    IsOpen (CompactFoldHypWalls.reflNbhd σ i W) := by
+  simpa [CompactFoldHypWalls.reflNbhd] using
+    (DifferentialGeometry.Topology.isOpen_inter_preimage_of_involutive
+      (continuousOn_refl_sph hs i)
+      (fun z hz => refl_refl_sph hs i hz) hW hWc).1
 
 theorem refl_mapsTo_sphReflNbhd (i : Fin 3) {W : Set ℂ} (hWc : W ⊆ σ.reflChart i) :
-    MapsTo (σ.refl i) (σ.sphReflNbhd i W) (σ.sphReflNbhd i W) := by
-  intro z hz
-  refine ⟨hz.2, ?_⟩
-  change σ.refl i (σ.refl i z) ∈ W
-  rw [refl_refl_sph hs i (hWc hz.1)]
-  exact hz.1
+    MapsTo (σ.refl i) (CompactFoldHypWalls.reflNbhd σ i W) (CompactFoldHypWalls.reflNbhd σ i W) := by
+  simpa [CompactFoldHypWalls.reflNbhd] using
+    (DifferentialGeometry.Topology.mapsTo_inter_preimage_of_involutive
+      (fun z hz => refl_refl_sph hs i hz) hWc)
 
 theorem mem_sphReflNbhd_of_wall (i : Fin 3) {W : Set ℂ} (hWc : W ⊆ σ.reflChart i) {z : ℂ}
-    (hzW : z ∈ W) (hw : σ.wallSide i z = 0) : z ∈ σ.sphReflNbhd i W := by
-  refine ⟨hzW, ?_⟩
-  change σ.refl i z ∈ W
-  rw [refl_eq_self_sph hs i (hWc hzW) hw]
-  exact hzW
+    (hzW : z ∈ W) (hw : σ.wallSide i z = 0) : z ∈ CompactFoldHypWalls.reflNbhd σ i W := by
+  simpa [CompactFoldHypWalls.reflNbhd] using
+    (DifferentialGeometry.Topology.mem_inter_preimage_of_fixed hzW
+      (refl_eq_self_sph hs i (hWc hzW) hw))
 
 omit hs in
 theorem sphReflNbhd_subset_reflChart (i : Fin 3) {W : Set ℂ} (hWc : W ⊆ σ.reflChart i) :
-    σ.sphReflNbhd i W ⊆ σ.reflChart i := fun _ hz => hWc hz.1
+    CompactFoldHypWalls.reflNbhd σ i W ⊆ σ.reflChart i := fun _ hz => hWc hz.1
 
 omit hs in
 theorem sphCanon_eq_neg_tau {j : Fin 3} {z : ℂ} (h : σ.sphDist j z = 0) :
@@ -223,21 +156,22 @@ theorem sphCanon_eq_neg_tau {j : Fin 3} {z : ℂ} (h : σ.sphDist j z = 0) :
 theorem sphCanon_eq_of_oplus {j : Fin 3} {z : ℂ} {t τ' : ℝ} (h : σ.sphDist j z = t)
     (ho : σ.sphTau j + τ' = t * (1 - σ.sphTau j * τ')) : σ.sphCanon j z = τ' := by
   rw [sphCanon, h]
-  exact canon_of_oplus_sph (h ▸ σ.sphDist_nonneg j z) (sphTau_pos hs j).le ho
+  exact Geometry.Hyperbolic.sub_div_one_add_mul_eq_of_add_eq_mul_one_sub_mul
+    (h ▸ σ.sphDist_nonneg j z) (sphTau_pos hs j).le ho
 
 theorem norm_rotOne_vertexTwo_sph : ‖σ.rotOne σ.vertexTwo‖ = σ.sphTOneTwo := by
-  rw [rotOne_vertexTwo_sph hs, norm_mul, norm_exp_mul_I_sph', mul_one, Complex.norm_real,
+  rw [rotOne_vertexTwo_sph hs, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_pos (tOneTwo_pos_sph hs)]
 
 theorem norm_rotTwo_vertexOne_sph : ‖σ.rotTwo σ.vertexOne‖ = σ.sphTOneTwo := by
   rw [rotTwo_vertexOne_sph hs, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos (tOneTwo_pos_sph hs)]
 
-theorem norm_rotOne_zero_sph : ‖σ.rotOne 0‖ = σ.sphTOneThree := by
+theorem norm_rotOne_zero_sph : ‖σ.rotOne 0‖ = σ.sideTanOne := by
   rw [rotOne_zero_sph hs, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (tOneThree_pos_sph hs)]
 
-theorem norm_rotTwo_zero_sph : ‖σ.rotTwo 0‖ = σ.sphTTwoThree := by
-  rw [rotTwo_zero_sph hs, norm_mul, norm_exp_mul_I_sph', mul_one, Complex.norm_real,
+theorem norm_rotTwo_zero_sph : ‖σ.rotTwo 0‖ = σ.sideTanTwo := by
+  rw [rotTwo_zero_sph hs, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_pos (tTwoThree_pos_sph hs)]
 
 theorem sphCanon_zero_vertexOne : σ.sphCanon 0 σ.vertexOne = -σ.sphTau 0 :=
@@ -355,8 +289,8 @@ theorem wallSide_one_pos_of_wallZero_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 
   have him : z.im = 0 := hw
   have hre := re_nonneg_of_mem_sph hs hz
   have hre' : z.re ≠ 0 := fun h => h0 (Complex.ext h him)
-  rw [wallSide_one_apply_sph, him, mul_zero, sub_zero]
-  exact mul_pos σ.sin_θ₃_pos_sph (lt_of_le_of_ne hre (Ne.symm hre'))
+  rw [σ.wallSide_one_eq, him, mul_zero, sub_zero]
+  exact mul_pos σ.sin_θ₃_pos (lt_of_le_of_ne hre (Ne.symm hre'))
 
 theorem wallSide_zero_pos_of_wallOne_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hw : σ.wallSide 1 z = 0) : 0 < σ.wallSide 0 z := by
@@ -364,8 +298,8 @@ theorem wallSide_zero_pos_of_wallOne_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 
   rcases lt_or_eq_of_le him with h | h
   · exact h
   · exfalso
-    rw [wallSide_one_apply_sph, ← h, mul_zero, sub_zero] at hw
-    have hre : z.re = 0 := (mul_eq_zero.1 hw).resolve_left σ.sin_θ₃_pos_sph.ne'
+    rw [σ.wallSide_one_eq, ← h, mul_zero, sub_zero] at hw
+    have hre : z.re = 0 := (mul_eq_zero.1 hw).resolve_left σ.sin_θ₃_pos.ne'
     exact h0 (Complex.ext hre h.symm)
 
 theorem sphCanon_one_lt_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
@@ -394,25 +328,22 @@ theorem sphCanon_zero_lt_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z �
     (sphCofZero_pos hs hd)
   linarith [sphCanon_add_one_wall hs hz hw]
 
-omit hs in
-theorem discAngle_of_wallZero_sph {z : ℂ} (hw : σ.wallSide 0 z = 0) : discAngle z = 0 := by
-  change halfArg ‖z‖ z.re z.im = 0
-  change z.im = 0 at hw
-  rw [hw, halfArg_zero]
-
 theorem discAngle_of_wallOne_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hw : σ.wallSide 1 z = 0) : discAngle z = σ.θ₃ := by
-  have hpos := pos_norm_add_re_sph h0 (re_nonneg_of_mem_sph hs hz)
+  have hpos := Complex.pos_norm_add_re_of_re_nonneg h0 (re_nonneg_of_mem_sph hs hz)
   have h2 : 0 ≤ -(exp (-((σ.θ₃ : ℂ) * I)) * z).im := by
-    rw [← wallSide_one_eq_neg_im_sph]
+    rw [← CompactFoldHypShape.wallSide_one_eq_neg_im]
     exact ((mem_triangle_iff_sph hs).1 hz).2.1
-  exact (discAngle_sector σ.θ₃_pos_sph σ.θ₃_le_sph hpos (im_nonneg_of_mem_sph hs hz) h2).2.2.2.2.2
-    (by rw [← wallSide_one_eq_neg_im_sph]; exact hw)
+  exact (discAngle_sector σ.θ₃_pos σ.θ₃_le hpos (im_nonneg_of_mem_sph hs hz) h2).2.2.2.2.2
+    (by rw [← CompactFoldHypShape.wallSide_one_eq_neg_im]; exact hw)
 
 theorem im_rot_rotTwo_of_wallZero_sph {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0) :
     (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im = 0 := by
   have e := wallSide_zero_eq_rotTwo_sph hs z
-  rw [hw, zero_mul, im_exp_mul_conj_eq_neg_sph] at e
+  have hneg : (exp ((σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z)).im =
+      -(exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im := by
+    simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-σ.θ₂) (conj (σ.rotTwo z))
+  rw [hw, zero_mul, hneg] at e
   have hN := Complex.normSq_pos.2 (one_add_vertexTwo_ne_sph hs hz)
   have := (mul_eq_zero.1 e.symm).resolve_right hN.ne'
   linarith
@@ -420,10 +351,13 @@ theorem im_rot_rotTwo_of_wallZero_sph {z : ℂ} (hz : z ∈ σ.triangle) (hw : �
 theorem sphPsiTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo)
     (hw : σ.wallSide 0 z = 0) : σ.sphPsiTwo z = σ.θ₂ := by
   have hne := rotTwo_ne_zero_sph hs (one_add_vertexTwo_ne_sph hs hz) h2
-  have hpos := pos_norm_add_re_sph hne (re_rotTwo_nonneg_sph hs hz)
+  have hpos := Complex.pos_norm_add_re_of_re_nonneg hne (re_rotTwo_nonneg_sph hs hz)
   obtain ⟨s1, s2⟩ := sector_two_sph hs hz
-  rw [im_exp_mul_conj_eq_neg_sph] at s2
-  exact (discAngle_sector σ.θ₂_pos_sph σ.θ₂_le_sph hpos s1 s2).2.2.2.2.2
+  have hneg : (exp ((σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z)).im =
+      -(exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im := by
+    simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-σ.θ₂) (conj (σ.rotTwo z))
+  rw [hneg] at s2
+  exact (discAngle_sector σ.θ₂_pos σ.θ₂_le hpos s1 s2).2.2.2.2.2
     (by rw [im_rot_rotTwo_of_wallZero_sph hs hz hw, neg_zero])
 
 theorem sphSideTwo_of_wallTwo {z : ℂ} (h1 : 1 + σ.vertexTwo * z ≠ 0)
@@ -438,7 +372,7 @@ theorem rotOne_ne_zero_sph {z : ℂ} (hv1 : 1 + conj σ.vertexOne * z ≠ 0)
 
 theorem one_le_normSq_rotTwo_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     1 ≤ Complex.normSq (1 + σ.sphTOneTwo * σ.rotTwo z) := by
-  refine one_le_normSq_one_add_sph ?_
+  refine DifferentialGeometry.Analysis.Complex.one_le_normSq_one_add_of_re_nonneg ?_
   rw [mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero]
   exact mul_nonneg (tOneTwo_pos_sph hs).le (re_rotTwo_nonneg_sph hs hz)
 
@@ -446,21 +380,24 @@ theorem sphPsiOne_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.v
     (hw : σ.wallSide 2 z = 0) : σ.sphPsiOne z = σ.θ₁ := by
   have hv1 := one_add_conj_vertexOne_ne_sph hs hz
   have hv2 := one_add_vertexTwo_ne_sph hs hz
-  have hpos := pos_norm_add_re_sph (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz)
+  have hpos := Complex.pos_norm_add_re_of_re_nonneg (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz)
   obtain ⟨s1, s2⟩ := sector_one_sph hs hz
   have e := wallSide_two_eq_rotOne_sph hs hv1 (by rwa [conj_vertexTwo_sph])
   have hY : (σ.rotTwo z).im = 0 := sphSideTwo_of_wallTwo hs hv2 hw
   rw [hY, mul_zero] at e
   have hN := lt_of_lt_of_le one_pos (one_le_normSq_rotTwo_sph hs hz)
   have hX := (mul_eq_zero.1 e).resolve_right hN.ne'
-  rw [im_exp_mul_conj_eq_neg_sph] at s2 hX
-  exact (discAngle_sector σ.θ₁_pos_sph σ.θ₁_le_sph hpos s1 s2).2.2.2.2.2 hX
+  have hneg : (exp ((σ.θ₁ : ℂ) * I) * conj (σ.rotOne z)).im =
+      -(exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im := by
+    simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-σ.θ₁) (conj (σ.rotOne z))
+  rw [hneg] at s2 hX
+  exact (discAngle_sector σ.θ₁_pos σ.θ₁_le hpos s1 s2).2.2.2.2.2 hX
 
 theorem sphBlendThree_lt_of_wallZero {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : ℂ}
     (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (hw0 : σ.wallSide 0 z = 0) :
     σ.sphBlendThree w δ z < -w := by
   have hc := sphCanon_one_lt_of_wallZero hs hz h0 hw0
-  rw [sphBlendThree, discAngle_of_wallZero_sph hw0, mul_zero, zero_div, zero_sub]
+  rw [sphBlendThree, CompactFoldHypWalls.discAngle_of_wallZero hw0, mul_zero, zero_div, zero_sub]
   have := mul_pos (div_pos hw hδ) (sub_pos.2 hc)
   linarith
 
@@ -469,7 +406,7 @@ theorem sphBlendThree_gt_of_wallOne {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z 
     w < σ.sphBlendThree w δ z := by
   have hc := sphCanon_zero_lt_of_wallOne hs hz h0 hw1
   rw [sphBlendThree, discAngle_of_wallOne_sph hs hz h0 hw1, mul_div_assoc,
-    div_self σ.θ₃_pos_sph.ne']
+    div_self σ.θ₃_pos.ne']
   have := mul_pos (div_pos hw hδ) (sub_pos.2 hc)
   linarith
 
@@ -478,17 +415,17 @@ theorem sphSideTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallS
   set u := exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z with hu
   have him : u.im = 0 := im_rot_rotTwo_of_wallZero_sph hs hz hw
   have hW : σ.rotTwo z = exp ((σ.θ₂ : ℂ) * I) * u := by
-    rw [hu, ← mul_assoc, exp_mul_exp_neg_sph, one_mul]
+    rw [hu, ← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   have hY : σ.sphSideTwo z = Real.sin σ.θ₂ * u.re := by
     rw [sphSideTwo, hW, mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, him,
       mul_zero, zero_add]
   have hre : 0 ≤ u.re := by
     have s1 := (sector_two_sph hs hz).1
     have : 0 ≤ Real.sin σ.θ₂ * u.re := by rw [← hY]; exact s1
-    exact (mul_nonneg_iff_of_pos_left σ.sin_θ₂_pos_sph).1 this
+    exact (mul_nonneg_iff_of_pos_left σ.sin_θ₂_pos).1 this
   have hn : ‖σ.rotTwo z‖ = u.re := by
-    rw [hW, norm_mul, norm_exp_mul_I_sph', one_mul]
-    conv_lhs => rw [eq_ofReal_re_of_im_sph him]
+    rw [hW, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
+    conv_lhs => rw [Complex.eq_ofReal_re_of_im_eq_zero him]
     rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hre]
   rw [hY, hn]
 
@@ -501,33 +438,23 @@ theorem sphSideTwo_ge_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wal
     exact (mul_eq_zero.1 e.symm).resolve_right (Complex.normSq_pos.2 hv1).ne'
   have hre := re_rotOne_nonneg_sph hs hz
   have hn : ‖σ.rotOne z‖ = (σ.rotOne z).re := by
-    conv_lhs => rw [eq_ofReal_re_of_im_sph him]
+    conv_lhs => rw [Complex.eq_ofReal_re_of_im_eq_zero him]
     rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hre]
   have hv2 : 1 + conj σ.vertexTwo * z ≠ 0 := by
     rw [conj_vertexTwo_sph]
     exact one_add_vertexTwo_ne_sph hs hz
   have e := wallSide_two_eq_rotOne_sph hs hv1 hv2
-  rw [im_exp_mul_conj_sph, him, mul_zero, sub_zero] at e
+  rw [Complex.im_exp_ofReal_mul_I_mul_conj, him, mul_zero, sub_zero] at e
   have hN := one_le_normSq_rotTwo_sph hs hz
   have ht := tOneTwo_le_one_sph hs
   have ht0 := tOneTwo_pos_sph hs
   have hY := (sector_two_sph hs hz).1
-  have hx : 0 ≤ Real.sin σ.θ₁ * (σ.rotOne z).re := mul_nonneg σ.sin_θ₁_pos_sph.le hre
+  have hx : 0 ≤ Real.sin σ.θ₁ * (σ.rotOne z).re := mul_nonneg σ.sin_θ₁_pos.le hre
   have h1 := mul_le_mul_of_nonneg_left hN hx
   have h2 : 0 ≤ (1 - σ.sphTOneTwo ^ 2) * (σ.rotTwo z).im := mul_nonneg (by nlinarith) hY
   rw [hn]
   change _ ≤ 2 * (σ.rotTwo z).im
   nlinarith
-
-omit hs in
-theorem sph_switch_cases {a b β β' d s s' : ℝ} (hab : a < b) (hβ : β < β')
-    (h : d < a ∨ β' < s) (h' : d < a ∨ β' < s') :
-    coneStep a b d = 0 ∨ (coneStep β β' s = 1 ∧ coneStep β β' s' = 1) := by
-  rcases h with h | h
-  · exact Or.inl (coneStep_eq_zero hab h.le)
-  rcases h' with h' | h'
-  · exact Or.inl (coneStep_eq_zero hab h'.le)
-  exact Or.inr ⟨coneStep_eq_one hβ h.le, coneStep_eq_one hβ h'.le⟩
 
 omit hs in
 theorem sph_not_lens {d c a s β' L : ℝ} (hac : a ≤ c) (hL : L ≤ β') (hd : ¬ d < c)
@@ -560,7 +487,7 @@ theorem continuousAt_sphBlendThree_sph (w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖
   have c1 : ContinuousAt (σ.sphCanon 1) z :=
     continuousAt_sphCanon_sph hs (continuousAt_normRotTwo_sph hs hv2)
   have ca : ContinuousAt (fun u : ℂ => discAngle u) z :=
-    (EuclidShape.contDiffAt_psiThree hψ).continuousAt
+    (Geometry.Euclidean.EuclidShape.contDiffAt_psiThree hψ).continuousAt
   change ContinuousAt (fun u => w * (2 * discAngle u / σ.θ₃ - 1) +
     w / δ * (σ.sphCanon 1 u - σ.sphCanon 0 u)) z
   exact (continuousAt_const.mul (((continuousAt_const.mul ca).div_const _).sub
@@ -590,7 +517,7 @@ variable (σ) in
 def sphFoldChain (P : SphFoldParams) (z : ℂ) : ℂ :=
   if ‖σ.rotOne z‖ < P.germOne then σ.sphApexOne z
   else if ‖σ.rotTwo z‖ < P.germTwo then σ.sphApexTwo z
-  else if ‖z‖ < P.germOuter then compactOuterGerm σ.p₃ z
+  else if ‖z‖ < P.germOuter then DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z
   else if ‖σ.rotOne z‖ < P.cornerOne then
     σ.sphCornerOne P.blendOneStart P.blendOneEnd P.switchStart P.switchEnd z
   else if ‖σ.rotTwo z‖ < P.cornerTwo then
@@ -630,7 +557,7 @@ def sphWallSet (G : Set ℂ) (P : SphFoldParams) : Fin 3 → Set ℂ
 
 variable (σ) in
 def sphWallNbhd (G : Set ℂ) (P : SphFoldParams) (i : Fin 3) : Set ℂ :=
-  σ.sphReflNbhd i (σ.sphWallSet G P i)
+  CompactFoldHypWalls.reflNbhd σ i (σ.sphWallSet G P i)
 
 section Spherical
 
@@ -702,7 +629,7 @@ theorem isOpen_sphWallSetOne {G : Set ℂ} (hG : IsOpen G) (P : SphFoldParams) :
   have c4 : ContinuousAt (fun u : ℂ => ‖u‖ + u.re) z :=
     (continuous_norm.add Complex.continuous_re).continuousAt
   have cA : ContinuousAt (fun u : ℂ => 2 * σ.θ₃ - discAngle u) z :=
-    continuousAt_const.sub (EuclidShape.contDiffAt_psiThree a4).continuousAt
+    continuousAt_const.sub (Geometry.Euclidean.EuclidShape.contDiffAt_psiThree a4).continuousAt
   filter_upwards [hG.mem_nhds a1, c1.eventually_ne a2, c2.eventually_ne a3,
     c4.eventually (lt_mem_nhds a4),
     (continuousAt_normRotTwo_sph hs a3).eventually (lt_mem_nhds a5),
@@ -775,14 +702,14 @@ theorem wall_mem_sphWallSetZero {G : Set ℂ} {P : SphFoldParams}
     (hδ : 0 < P.nuScale) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hw0 : σ.wallSide 0 z = 0) (hG : z ∈ G) : z ∈ σ.sphWallSetZero G P := by
   refine ⟨hG, one_add_conj_vertexOne_ne_sph hs hz, one_add_vertexTwo_ne_sph hs hz,
-    pos_norm_add_re_sph h0 (re_nonneg_of_mem_sph hs hz),
+    Complex.pos_norm_add_re_of_re_nonneg h0 (re_nonneg_of_mem_sph hs hz),
     hc1.trans_le (tauZero_le_of_wallZero_sph hs hz hw0), ?_,
     sphBlendThree_lt_of_wallZero hs hw hδ hz h0 hw0, ?_⟩
   · rcases lt_or_ge ‖σ.rotTwo z‖ P.blendTwoStart with h | h
     · exact Or.inl h
     · right
       rw [sphSideTwo_of_wallZero hs hz hw0]
-      exact hsw.trans_le (mul_le_mul_of_nonneg_left h σ.sin_θ₂_pos_sph.le)
+      exact hsw.trans_le (mul_le_mul_of_nonneg_left h σ.sin_θ₂_pos.le)
   · by_cases h2 : z = σ.vertexTwo
     · left
       rw [h2, rotTwo_vertexTwo_sph hs, norm_zero]
@@ -790,8 +717,8 @@ theorem wall_mem_sphWallSetZero {G : Set ℂ} {P : SphFoldParams}
     · right
       have hne := rotTwo_ne_zero_sph hs (one_add_vertexTwo_ne_sph hs hz) h2
       have e := sphPsiTwo_of_wallZero hs hz h2 hw0
-      refine ⟨pos_norm_add_re_sph hne (re_rotTwo_nonneg_sph hs hz), ?_, ?_⟩ <;> rw [e] <;>
-        linarith [σ.θ₂_pos_sph, σ.θ₂_le_sph, Real.pi_pos]
+      refine ⟨Complex.pos_norm_add_re_of_re_nonneg hne (re_rotTwo_nonneg_sph hs hz), ?_, ?_⟩ <;> rw [e] <;>
+        linarith [σ.θ₂_pos, σ.θ₂_le, Real.pi_pos]
 
 theorem wall_mem_sphWallSetOne {G : Set ℂ} {P : SphFoldParams}
     (hc2 : P.cornerTwo < σ.sphTau 1)
@@ -800,19 +727,19 @@ theorem wall_mem_sphWallSetOne {G : Set ℂ} {P : SphFoldParams}
     (hw1 : σ.wallSide 1 z = 0) (hG : z ∈ G) : z ∈ σ.sphWallSetOne G P := by
   have ht := discAngle_of_wallOne_sph hs hz h0 hw1
   refine ⟨hG, one_add_conj_vertexOne_ne_sph hs hz, one_add_vertexTwo_ne_sph hs hz,
-    pos_norm_add_re_sph h0 (re_nonneg_of_mem_sph hs hz),
+    Complex.pos_norm_add_re_of_re_nonneg h0 (re_nonneg_of_mem_sph hs hz),
     hc2.trans_le (tauOne_le_of_wallOne_sph hs hz hw1), ?_,
     sphBlendThree_gt_of_wallOne hs hw hδ hz h0 hw1, ?_, ?_⟩
   · rcases lt_or_ge ‖σ.rotOne z‖ P.blendOneStart with h | h
     · exact Or.inl h
     · right
       have h1 := sphSideTwo_ge_of_wallOne hs hz hw1
-      have h2 := mul_le_mul_of_nonneg_left h σ.sin_θ₁_pos_sph.le
+      have h2 := mul_le_mul_of_nonneg_left h σ.sin_θ₁_pos.le
       linarith
   · rw [ht]
-    linarith [σ.θ₃_pos_sph, Real.pi_pos]
+    linarith [σ.θ₃_pos, Real.pi_pos]
   · rw [ht]
-    linarith [σ.θ₃_le_sph, Real.pi_pos]
+    linarith [σ.θ₃_le, Real.pi_pos]
 
 theorem wall_mem_sphWallSetTwo {G : Set ℂ} {P : SphFoldParams} (hg1 : 0 < P.germOne)
     (hL : 0 < P.lens) (hg3 : P.germOuter < σ.sphTau 2) {z : ℂ} (hz : z ∈ σ.triangle)
@@ -828,8 +755,8 @@ theorem wall_mem_sphWallSetTwo {G : Set ℂ} {P : SphFoldParams} (hg1 : 0 < P.ge
     exact hg1
   · right
     have e := sphPsiOne_of_wallTwo hs hz h1 hw2
-    refine ⟨pos_norm_add_re_sph (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz), ?_,
-      ?_⟩ <;> rw [e] <;> linarith [σ.θ₁_pos_sph, σ.θ₁_le_sph, Real.pi_pos]
+    refine ⟨Complex.pos_norm_add_re_of_re_nonneg (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz), ?_,
+      ?_⟩ <;> rw [e] <;> linarith [σ.θ₁_pos, σ.θ₁_le, Real.pi_pos]
 
 theorem sphFoldChain_refl_zero {P : SphFoldParams} (hg1 : P.germOne ≤ P.cornerOne)
     (ha2 : P.blendTwoStart ≤ P.cornerTwo) (hab2 : P.blendTwoStart < P.blendTwoEnd)
@@ -851,16 +778,16 @@ theorem sphFoldChain_refl_zero {P : SphFoldParams} (hg1 : P.germOne ≤ P.corner
   simp only [c2, ite_false]
   by_cases c3 : ‖z‖ < P.germOuter
   · simp only [c3, ite_true]
-    exact outerGerm_refl_zero_sph z
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls.hypOuterGerm_refl_zero z
   simp only [c3, ite_false]
   by_cases c5 : ‖σ.rotTwo z‖ < P.cornerTwo
   · simp only [c5, ite_true]
     obtain ⟨hψ, h1, h2⟩ := a8.resolve_left c2
-    exact sphCornerTwo_refl_zero hs _ _ _ _ hψ h1 h2 (sph_switch_cases hab2 hβ a6 b6)
+    exact sphCornerTwo_refl_zero hs _ _ _ _ hψ h1 h2 (timeCutoff_switch_cases hab2 hβ a6 b6)
   have hL' : P.lens ≤ P.switchEnd := hL.trans hβ.le
   simp only [c5, ite_false, sph_not_lens ha2 hL' c5 a6, sph_not_lens ha2 hL' c5 b6]
-  exact sphCornerThree_refl_zero hs _ _ _ _ (Or.inr ⟨coneStep_eq_zero (by linarith) a7.le,
-    coneStep_eq_zero (by linarith) b7.le⟩)
+  exact sphCornerThree_refl_zero hs _ _ _ _ (Or.inr ⟨timeCutoff_eq_zero_of_le (by linarith) a7.le,
+    timeCutoff_eq_zero_of_le (by linarith) b7.le⟩)
 
 theorem sphFoldChain_refl_one {P : SphFoldParams} (hg2 : P.germTwo ≤ P.cornerTwo)
     (ha1 : P.blendOneStart ≤ P.cornerOne) (hab1 : P.blendOneStart < P.blendOneEnd)
@@ -869,7 +796,7 @@ theorem sphFoldChain_refl_one {P : SphFoldParams} (hg2 : P.germTwo ≤ P.cornerT
     σ.sphFoldChain P (σ.refl 1 z) = conj (σ.sphFoldChain P z) := by
   obtain ⟨⟨-, -, -, a4, a5, a6, a7, a8, a9⟩, ⟨-, -, -, -, b5, b6, b7, -, -⟩⟩ := hz
   have n1 : ‖σ.rotOne (σ.refl 1 z)‖ = ‖σ.rotOne z‖ := norm_rotOne_refl_one_sph hs z
-  have n0 : ‖σ.refl 1 z‖ = ‖z‖ := norm_refl_one_sph z
+  have n0 : ‖σ.refl 1 z‖ = ‖z‖ := _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape.norm_refl_one_sph z
   rw [n1] at b6
   have f2 : ¬ ‖σ.rotTwo z‖ < P.cornerTwo := not_lt.2 a5.le
   have f2' : ¬ ‖σ.rotTwo (σ.refl 1 z)‖ < P.cornerTwo := not_lt.2 b5.le
@@ -882,15 +809,15 @@ theorem sphFoldChain_refl_one {P : SphFoldParams} (hg2 : P.germTwo ≤ P.cornerT
   simp only [c1, ite_false]
   by_cases c3 : ‖z‖ < P.germOuter
   · simp only [c3, ite_true]
-    exact outerGerm_refl_one_sph z
+    exact CompactFoldHypWalls.hypOuterGerm_refl_one z
   simp only [c3, ite_false]
   by_cases c4 : ‖σ.rotOne z‖ < P.cornerOne
   · simp only [c4, ite_true]
-    exact sphCornerOne_refl_one hs _ _ _ _ (sph_switch_cases hab1 hβ a6 b6)
+    exact sphCornerOne_refl_one hs _ _ _ _ (timeCutoff_switch_cases hab1 hβ a6 b6)
   have hL' : P.lens ≤ P.switchEnd := hL.trans hβ.le
   simp only [c4, ite_false, sph_not_lens ha1 hL' c4 a6, sph_not_lens ha1 hL' c4 b6]
-  exact sphCornerThree_refl_one hs _ _ _ _ a4 a8 a9 (Or.inr ⟨coneStep_eq_one (by linarith) a7.le,
-    coneStep_eq_one (by linarith) b7.le⟩)
+  exact sphCornerThree_refl_one hs _ _ _ _ a4 a8 a9 (Or.inr ⟨timeCutoff_eq_one_of_le (by linarith) a7.le,
+    timeCutoff_eq_one_of_le (by linarith) b7.le⟩)
 
 theorem sphFoldChain_refl_two {P : SphFoldParams} (hβ : P.switchStart < P.switchEnd)
     (hL : P.lens ≤ P.switchStart) {G : Set ℂ} {z : ℂ} (hz : z ∈ σ.sphWallNbhd G P 2) :
@@ -901,9 +828,9 @@ theorem sphFoldChain_refl_two {P : SphFoldParams} (hβ : P.switchStart < P.switc
   have f3 : ¬ ‖z‖ < P.germOuter := not_lt.2 a5.le
   have f3' : ¬ ‖σ.refl 2 z‖ < P.germOuter := not_lt.2 b5.le
   have s0 : σ.sphLensSwitch P.switchStart P.switchEnd z = 0 :=
-    coneStep_eq_zero hβ (by linarith [le_abs_self (σ.sphSideTwo z)])
+    timeCutoff_eq_zero_of_le hβ (by linarith [le_abs_self (σ.sphSideTwo z)])
   have s0' : σ.sphLensSwitch P.switchStart P.switchEnd (σ.refl 2 z) = 0 :=
-    coneStep_eq_zero hβ (by linarith [le_abs_self (σ.sphSideTwo (σ.refl 2 z))])
+    timeCutoff_eq_zero_of_le hβ (by linarith [le_abs_self (σ.sphSideTwo (σ.refl 2 z))])
   simp only [sphFoldChain, f3, f3', n1, n2, a4, b4, ite_false, ite_true]
   by_cases c1 : ‖σ.rotOne z‖ < P.germOne
   · simp only [c1, ite_true]
@@ -995,6 +922,6 @@ theorem ne_zero_of_mem_sphPreFoldNbhd {G : Set ℂ} {i : Fin 3} {z : ℂ}
 
 end Spherical
 
-end CompactShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

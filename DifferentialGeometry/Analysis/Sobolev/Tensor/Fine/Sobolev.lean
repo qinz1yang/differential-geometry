@@ -1,13 +1,49 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Quotient
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevQuot
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevQuot
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Quotient
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.UniformSpace.Pi
+
+@[expose] public section
+
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -15,9 +51,9 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -29,7 +65,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem qone_smul
@@ -117,24 +152,22 @@ theorem qzero_smul
       qzero (I := I) (M := M) r s k p hp := by
   refine Quotient.inductionOn u ?_
   intro S
-  change Quotient.mk
-      (tensorChartSetoid (I := I) (M := M) r s k p hp) (0 • S) =
-    Quotient.mk (tensorChartSetoid (I := I) (M := M) r s k p hp) 0
-  rw [zero_smul]
+  simp only [qsmul_mk, qzero, zero_smul]
+  rfl
 
-@[reducible] private noncomputable instance tensorQZero
+@[reducible] noncomputable instance tensorQZero
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     Zero (WkpTensorQuot (I := I) (M := M) r s k p hp) :=
   ⟨qzero (I := I) (M := M) r s k p hp⟩
 
-@[reducible] private noncomputable instance tensorQAdd
+@[reducible] noncomputable instance tensorQAdd
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     Add (WkpTensorQuot (I := I) (M := M) r s k p hp) :=
   ⟨qadd (I := I) (M := M) r s k p hp⟩
 
-@[reducible] private noncomputable instance tensorQNeg
+@[reducible] noncomputable instance tensorQNeg
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     Neg (WkpTensorQuot (I := I) (M := M) r s k p hp) :=
@@ -163,13 +196,13 @@ theorem qzero_smul
   nsmul := nsmulRec
   zsmul := zsmulRec
 
-@[reducible] private noncomputable instance tensorQAddGroupInst
+@[reducible] noncomputable instance tensorQAddGroupInst
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     AddCommGroup (WkpTensorQuot (I := I) (M := M) r s k p hp) :=
   tensorQAddGroup (I := I) (M := M) r s k p hp
 
-@[reducible] private noncomputable def tensorQModule
+@[reducible] noncomputable def tensorQModule
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     @Module ℝ
@@ -189,7 +222,7 @@ theorem qzero_smul
     Module ℝ (WkpTensorQuot (I := I) (M := M) r s k p hp) :=
   tensorQModule (I := I) (M := M) r s k p hp
 
-@[reducible] private noncomputable def tensorQNorm
+@[reducible] noncomputable def tensorQNorm
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     Norm (WkpTensorQuot (I := I) (M := M) r s k p hp) where
@@ -203,7 +236,7 @@ theorem qzero_smul
   tensorQNorm (I := I) (M := M) r s k p hp
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem tensorQCore
+theorem tensorQCore
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p) :
     @NormedSpace.Core ℝ
@@ -366,7 +399,7 @@ theorem fineWkpComplete
 local notation "EuclN" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private local instance : Fact (IsOpen (Set.univ : Set EuclN)) :=
+instance instFactIsOpenUnivSobolevFine : Fact (IsOpen (Set.univ : Set EuclN)) :=
   ⟨isOpen_univ⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -384,7 +417,7 @@ private theorem chartMul_mem
       (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   obtain ⟨b, hb_smooth, _, hb_one, hb_support⟩ :=
-    Chart.exists_chart_cutoff_M (I := I) (M := M) α
+    Sobolev.Manifold.Algebra.exists_chart_cutoff (I := I) (M := M) α
   have hbφ_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => b x * (φ : M → ℝ) x) :=
     hb_smooth.mul φ.contMDiff
@@ -398,17 +431,17 @@ private theorem chartMul_mem
     exact (tsupport_smul_subset_left (f := b)
       (g := (φ : M → ℝ))).trans hb_support
   obtain ⟨C, _hC, hC⟩ :=
-    Chart.smoothExtensionScalar_iteratedFDeriv_bound
+    Sobolev.Manifold.Algebra.smoothExtension_iteratedFDeriv_bound
       (I := I) (M := M) α hbφ_smooth hbφ_support k
   let Ω : Set EuclN :=
     Chart.chartTargetEuclid (I := I) (M := M) α
   let Λ : EuclN → ℝ :=
-    Chart.smoothExtensionScalar (I := I) (M := M) α
+    Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
       (fun x : M => b x * (φ : M → ℝ) x)
   have hΩ : IsOpen Ω :=
     Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hΛ : ContDiff ℝ (⊤ : ℕ∞) Λ := by
-    exact Chart.contDiff_smoothExtensionScalar
+    exact Sobolev.Manifold.Algebra.contDiff_smoothExtension
       (I := I) (M := M) α hbφ_smooth hbφ_support
   have hfactor :
       Chart.chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
@@ -417,7 +450,7 @@ private theorem chartMul_mem
           Chart.chartPushed (I := I) (M := M)
             (chartAtlasPOU I M) α u y) := by
     refine (MeasureTheory.ae_restrict_iff'
-      (Chart.chartTargetEuclid_measurableSet
+      (Integration.Measure.Chart.chartTargetEuclid_measurableSet
         (I := I) (M := M) α)).mpr ?_
     refine Filter.Eventually.of_forall (fun y hy => ?_)
     exact Chart.chartPushed_mul_eq_smoothExtension_mul_chartPushed
@@ -439,7 +472,7 @@ noncomputable def fineLocalComp
     (r s : ℕ) (φ : C^∞⟮I, M; ℝ⟯)
     (S : RSTensorSection I M r s) (α : M)
     (P : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
-  Chart.chartPushedRaw (I := I) (M := M) α
+  Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
     (fun x =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
         ((φ : M → ℝ) x *
@@ -456,7 +489,7 @@ theorem fineLocal_apply
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
         secChartComp (I := I) (M := M) r s S α P.1 P.2 y := by
   rw [fineLocalComp,
-    Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
+    Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
     secComp_apply_mem (I := I) (M := M) r s S α P.1 P.2 hy]
   unfold secCompPou
   ring
@@ -469,7 +502,7 @@ theorem fineLocal_apply_off
     (hy : y ∉ Chart.chartTargetEuclid (I := I) (M := M) α) :
     fineLocalComp (I := I) (M := M) r s φ S α P y = 0 := by
   unfold fineLocalComp
-  exact Chart.chartPushedRaw_apply_of_notMem
+  exact Integration.Measure.Chart.chartPushedRaw_apply_of_notMem
     (I := I) (M := M) α _ hy
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
@@ -527,7 +560,7 @@ theorem fineLocal_support
     tsupport (fineLocalComp (I := I) (M := M) r s φ S α P) ⊆
       Chart.chartTargetEuclid (I := I) (M := M) α := by
   unfold fineLocalComp
-  exact Chart.ChartTower.tsupport_chartPushedRaw_pou_mul_subset_target
+  exact Sobolev.Manifold.Embedding.tsupport_chartPushedRaw_mul_chartAtlasPOU_subset_chartTargetEuclid
     (I := I) (M := M) α
       (fun x => (φ : M → ℝ) x *
         secCompRaw (I := I) (M := M) r s S α P.1 P.2 x)
@@ -540,7 +573,7 @@ theorem fineLocal_compact
     HasCompactSupport
       (fineLocalComp (I := I) (M := M) r s φ S α P) := by
   unfold fineLocalComp
-  exact Chart.ChartTower.hasCompactSupport_chartPushedRaw_pou_mul
+  exact Sobolev.Manifold.Embedding.hasCompactSupport_chartPushedRaw_mul_chartAtlasPOU
     (I := I) (M := M) α
       (fun x => (φ : M → ℝ) x *
         secCompRaw (I := I) (M := M) r s S α P.1 P.2 x)
@@ -582,7 +615,7 @@ private theorem secComp_target_ae
 
 theorem fineLocal_joint
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     (P : TensorCompIdx (E := E) r s) :
     ∃ K : ℝ, 0 < K ∧
@@ -597,7 +630,7 @@ theorem fineLocal_joint
               wkpTensorNorm (I := I) (M := M) k p S.1 := by
   obtain ⟨K, hK, hKbound⟩ :=
     Chart.MemWkpChart_smooth_mul_per_chart_quant
-      (I := I) (M := M) k hp hp_top φ α
+      (I := I) (M := M) k hp φ α
   refine ⟨K, hK, ?_⟩
   intro S
   let Ω : Set EuclN :=
@@ -651,7 +684,7 @@ theorem fineLocal_joint
 
 theorem fineLocal_mem_univ
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     (P : TensorCompIdx (E := E) r s)
     (S : WkpTensor (I := I) (M := M) r s k p hp) :
@@ -660,14 +693,14 @@ theorem fineLocal_mem_univ
   apply MemWkp.extend_zero (d := Module.finrank ℝ E) hp
     (Chart.chartTargetEuclid_isOpen (I := I) (M := M) α)
     isOpen_univ (subset_univ _)
-  · exact ((fineLocal_joint (I := I) (M := M) r s k hp hp_top
+  · exact ((fineLocal_joint (I := I) (M := M) r s k hp
       φ α P).choose_spec.2 S).1
   · exact fineLocal_support (I := I) (M := M) r s φ S.1 α P
   · exact fineLocal_compact (I := I) (M := M) r s φ S.1 α P
 
 theorem fineLocal_norm_univ
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     (P : TensorCompIdx (E := E) r s)
     (S : WkpTensor (I := I) (M := M) r s k p hp) :
@@ -679,20 +712,20 @@ theorem fineLocal_norm_univ
   exact wkpNorm_extend_zero (d := Module.finrank ℝ E) hp
     (Chart.chartTargetEuclid_isOpen (I := I) (M := M) α)
     isOpen_univ (subset_univ _)
-    ((fineLocal_joint (I := I) (M := M) r s k hp hp_top
+    ((fineLocal_joint (I := I) (M := M) r s k hp
       φ α P).choose_spec.2 S).1
     (fineLocal_support (I := I) (M := M) r s φ S.1 α P)
     (fineLocal_compact (I := I) (M := M) r s φ S.1 α P)
 
 noncomputable def fineLocalWkp
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     (P : TensorCompIdx (E := E) r s)
     (S : WkpTensor (I := I) (M := M) r s k p hp) :
     @EuclidWkp (Module.finrank ℝ E) k p hp Set.univ ⟨isOpen_univ⟩ :=
   ⟨fineLocalComp (I := I) (M := M) r s φ S.1 α P,
-    fineLocal_mem_univ (I := I) (M := M) r s k hp hp_top φ α P S⟩
+    fineLocal_mem_univ (I := I) (M := M) r s k hp φ α P S⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem fineLocal_ae
@@ -708,13 +741,13 @@ theorem fineLocal_ae
   apply MeasureTheory.ae_of_ae_restrict_of_ae_restrict_compl Ω
   · have hmem : ∀ᵐ y ∂(volume : Measure EuclN).restrict Ω, y ∈ Ω :=
       ae_restrict_mem
-        (Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α)
+        (Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) α)
     filter_upwards [hST α P.1 P.2, hmem] with y hSy hy
     rw [fineLocal_apply (I := I) (M := M) r s φ S α P hy,
       fineLocal_apply (I := I) (M := M) r s φ T α P hy, hSy]
   · have hmem : ∀ᵐ y ∂(volume : Measure EuclN).restrict Ωᶜ, y ∈ Ωᶜ :=
       ae_restrict_mem
-        (Chart.chartTargetEuclid_measurableSet
+        (Integration.Measure.Chart.chartTargetEuclid_measurableSet
           (I := I) (M := M) α).compl
     filter_upwards [hmem] with y hy
     rw [fineLocal_apply_off (I := I) (M := M) r s φ S α P hy,
@@ -722,7 +755,7 @@ theorem fineLocal_ae
 
 noncomputable def fineLocalMap
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     (P : TensorCompIdx (E := E) r s) :
     WkpTensorQuot (I := I) (M := M) r s k p hp →
@@ -731,7 +764,7 @@ noncomputable def fineLocalMap
     (fun S => Quotient.mk
       (@euclidWkpSetoid (Module.finrank ℝ E) k p hp Set.univ
         ⟨isOpen_univ⟩)
-      (fineLocalWkp (I := I) (M := M) r s k hp hp_top φ α P S))
+      (fineLocalWkp (I := I) (M := M) r s k hp φ α P S))
     (fun S T hST => Quotient.sound (by
       change fineLocalComp (I := I) (M := M) r s φ S.1 α P =ᵐ[
         volume.restrict Set.univ]
@@ -741,15 +774,15 @@ noncomputable def fineLocalMap
 
 theorem fineLocalMap_add
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     (P : TensorCompIdx (E := E) r s)
     (a b : WkpTensorQuot (I := I) (M := M) r s k p hp) :
-    fineLocalMap (I := I) (M := M) r s k hp hp_top φ α P
+    fineLocalMap (I := I) (M := M) r s k hp φ α P
         (qadd (I := I) (M := M) r s k p hp a b) =
       eadd k p hp Set.univ
-        (fineLocalMap (I := I) (M := M) r s k hp hp_top φ α P a)
-        (fineLocalMap (I := I) (M := M) r s k hp hp_top φ α P b) := by
+        (fineLocalMap (I := I) (M := M) r s k hp φ α P a)
+        (fineLocalMap (I := I) (M := M) r s k hp φ α P b) := by
   refine Quotient.inductionOn₂ a b ?_
   intro S T
   apply Quotient.sound
@@ -762,14 +795,14 @@ theorem fineLocalMap_add
 
 theorem fineLocalMap_smul
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     (P : TensorCompIdx (E := E) r s) (c : ℝ)
     (a : WkpTensorQuot (I := I) (M := M) r s k p hp) :
-    fineLocalMap (I := I) (M := M) r s k hp hp_top φ α P
+    fineLocalMap (I := I) (M := M) r s k hp φ α P
         (qsmul (I := I) (M := M) r s k p hp c a) =
       esmul k p hp Set.univ c
-        (fineLocalMap (I := I) (M := M) r s k hp hp_top φ α P a) := by
+        (fineLocalMap (I := I) (M := M) r s k hp φ α P a) := by
   refine Quotient.inductionOn a ?_
   intro S
   apply Quotient.sound
@@ -781,17 +814,17 @@ theorem fineLocalMap_smul
 
 theorem fineLocalMap_bound
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     (P : TensorCompIdx (E := E) r s) :
     ∃ K : ℝ, 0 < K ∧
       ∀ a : WkpTensorQuot (I := I) (M := M) r s k p hp,
         ewkpNorm (d := Module.finrank ℝ E) k p hp Set.univ
-            (fineLocalMap (I := I) (M := M) r s k hp hp_top φ α P a) ≤
+            (fineLocalMap (I := I) (M := M) r s k hp φ α P a) ≤
           ENNReal.ofReal K *
             wkpTensorQNorm (I := I) (M := M) r s k p hp a := by
   obtain ⟨K, hK, hjoint⟩ :=
-    fineLocal_joint (I := I) (M := M) r s k hp hp_top φ α P
+    fineLocal_joint (I := I) (M := M) r s k hp φ α P
   refine ⟨K, hK, ?_⟩
   intro a
   refine Quotient.inductionOn a ?_
@@ -800,43 +833,43 @@ theorem fineLocalMap_bound
       (fineLocalComp (I := I) (M := M) r s φ S.1 α P) Set.univ ≤
     ENNReal.ofReal K *
       wkpTensorNorm (I := I) (M := M) k p S.1
-  rw [fineLocal_norm_univ (I := I) (M := M) r s k hp hp_top φ α P S]
+  rw [fineLocal_norm_univ (I := I) (M := M) r s k hp φ α P S]
   exact (hjoint S).2
 
 noncomputable def fineExtractMap
     {ι : Type*} (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (φ : ι → C^∞⟮I, M; ℝ⟯) (α : ι → M) :
     WkpTensorQuot (I := I) (M := M) r s k p hp →
       FineWkpArray (E := E) ι r s k p hp :=
   fun a z P =>
-    fineLocalMap (I := I) (M := M) r s k hp hp_top (φ z) (α z) P a
+    fineLocalMap (I := I) (M := M) r s k hp (φ z) (α z) P a
 
 theorem fineExtract_add
     {ι : Type*} (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (φ : ι → C^∞⟮I, M; ℝ⟯) (α : ι → M)
     (a b : WkpTensorQuot (I := I) (M := M) r s k p hp) :
-    fineExtractMap (I := I) (M := M) r s k hp hp_top φ α
+    fineExtractMap (I := I) (M := M) r s k hp φ α
         (qadd (I := I) (M := M) r s k p hp a b) =
       fun z P => eadd k p hp Set.univ
-        (fineExtractMap (I := I) (M := M) r s k hp hp_top φ α a z P)
-        (fineExtractMap (I := I) (M := M) r s k hp hp_top φ α b z P) := by
+        (fineExtractMap (I := I) (M := M) r s k hp φ α a z P)
+        (fineExtractMap (I := I) (M := M) r s k hp φ α b z P) := by
   funext z P
-  exact fineLocalMap_add (I := I) (M := M) r s k hp hp_top
+  exact fineLocalMap_add (I := I) (M := M) r s k hp
     (φ z) (α z) P a b
 
 theorem fineExtract_smul
     {ι : Type*} (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (φ : ι → C^∞⟮I, M; ℝ⟯) (α : ι → M) (c : ℝ)
     (a : WkpTensorQuot (I := I) (M := M) r s k p hp) :
-    fineExtractMap (I := I) (M := M) r s k hp hp_top φ α
+    fineExtractMap (I := I) (M := M) r s k hp φ α
         (qsmul (I := I) (M := M) r s k p hp c a) =
       fun z P => esmul k p hp Set.univ c
-        (fineExtractMap (I := I) (M := M) r s k hp hp_top φ α a z P) := by
+        (fineExtractMap (I := I) (M := M) r s k hp φ α a z P) := by
   funext z P
-  exact fineLocalMap_smul (I := I) (M := M) r s k hp hp_top
+  exact fineLocalMap_smul (I := I) (M := M) r s k hp
     (φ z) (α z) P c a
 
 end Tensor

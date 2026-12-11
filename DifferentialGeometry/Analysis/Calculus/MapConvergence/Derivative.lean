@@ -1,12 +1,16 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
-open Filter Topology
+
+open Filter _root_.Topology
 open scoped ContDiff
 
 variable {E F : Type*}
@@ -109,7 +113,6 @@ theorem contDiff_clm_flip :
 noncomputable def pullbackForm
     (q : (F →L[ℝ] F →L[ℝ] ℝ) × (E →L[ℝ] F)) : E →L[ℝ] E →L[ℝ] ℝ :=
   q.1.bilinearComp q.2 q.2
-
 
 @[simp]
 theorem pullbackForm_apply (B : F →L[ℝ] F →L[ℝ] ℝ) (D : E →L[ℝ] F) (u v : E) :
@@ -314,7 +317,7 @@ theorem MapCInfConvergenceOnCompacts.sum {ι : Type*} {U : Set E} (s : Finset ι
     exact MapCInfConvergenceOnCompacts.add (h a) ih (fun k => hc a k) (hic a)
       (fun k => ContDiff.sum (fun i _ => hc i k)) (ContDiff.sum (fun i _ => hic i))
 
-theorem MapCPConvergenceOn.congr {U K : Set E} {p : ℕ}
+protected theorem MapCPConvergenceOn.congr {U K : Set E} {p : ℕ}
     {Φ Φ' : ℕ → E → F} {Φinf Φ'inf : E → F}
     (h : MapCPConvergenceOn K p Φ Φinf) (hU : IsOpen U) (hKU : K ⊆ U)
     (hΦ : ∀ k, Set.EqOn (Φ' k) (Φ k) U) (hΦinf : Set.EqOn Φ'inf Φinf U) :
@@ -332,7 +335,7 @@ theorem MapCPConvergenceOn.congr {U K : Set E} {p : ℕ}
   rw [hval]
   exact hk0 k hk r hr x hx
 
-theorem MapCInfConvergenceOnCompacts.congr {U : Set E} {Φ Φ' : ℕ → E → F} {Φinf Φ'inf : E → F}
+protected theorem MapCInfConvergenceOnCompacts.congr {U : Set E} {Φ Φ' : ℕ → E → F} {Φinf Φ'inf : E → F}
     (h : MapCInfConvergenceOnCompacts U Φ Φinf) (hU : IsOpen U)
     (hΦ : ∀ k, Set.EqOn (Φ' k) (Φ k) U) (hΦinf : Set.EqOn Φ'inf Φinf U) :
     MapCInfConvergenceOnCompacts U Φ' Φ'inf := by
@@ -362,5 +365,5 @@ theorem MapCInfConvergenceOnCompacts.congr_eventually
   rw [hval]
   exact hk0 k hk0k r hr x hx
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+public section
 
 noncomputable section
 open Filter MeasureTheory Set
@@ -24,8 +28,8 @@ theorem TendstoUniformlyOn.intervalIntegral
   have hden : 0 < 2 * (|b - a| + 1) := by positivity
   have hδ : 0 < ε / (2 * (|b - a| + 1)) := div_pos hε hden
   filter_upwards [hf, hfg (ε / (2 * (|b - a| + 1))) hδ] with i hi hclose t ht
-  rw [dist_eq_norm, norm_sub_rev, ← intervalIntegral.integral_sub (hi t ht) (hg t ht)]
-  refine (intervalIntegral.norm_integral_le_of_norm_le_const
+  rw [dist_eq_norm, norm_sub_rev, ← _root_.intervalIntegral.integral_sub (hi t ht) (hg t ht)]
+  refine (_root_.intervalIntegral.norm_integral_le_of_norm_le_const
     (C := ε / (2 * (|b - a| + 1))) (fun x hx => ?_)).trans_lt ?_
   · exact (by simpa only [dist_eq_norm, norm_sub_rev] using
       (hclose (x, t) ⟨uIoc_subset_uIcc hx, ht⟩).le)
@@ -53,12 +57,13 @@ theorem tendsto_integral_mul_of_tendstoUniformlyOn_Icc
   have hC : 0 < C := by dsimp [C]; positivity
   have hprod : TendstoUniformlyOn (fun n x => f n x * g x) (fun x => v x * g x)
       atTop (Icc a b) := by
-    apply Metric.tendstoUniformlyOn_iff.mpr
+    rw [Metric.tendstoUniformlyOn_iff]
     intro ε hε
-    filter_upwards [Metric.tendstoUniformlyOn_iff.mp hlim (ε / C) (div_pos hε hC)] with n hn
-    intro x hx
+    filter_upwards [Metric.tendstoUniformlyOn_iff.mp hlim (ε / C)
+      (div_pos hε hC)] with n hn x hx
     rw [Real.dist_eq, ← sub_mul, abs_mul]
-    have hfg : |v x - f n x| < ε / C := by simpa only [Real.dist_eq] using hn x hx
+    have hfg : |v x - f n x| < ε / C := by
+      simpa only [Real.dist_eq] using hn x hx
     have hgc : |g x| ≤ C := by
       have h := hD x hx
       rw [Real.norm_eq_abs] at h
@@ -67,16 +72,31 @@ theorem tendsto_integral_mul_of_tendstoUniformlyOn_Icc
       |v x - f n x| * |g x| ≤ |v x - f n x| * C :=
         mul_le_mul_of_nonneg_left hgc (abs_nonneg _)
       _ < ε := (lt_div_iff₀ hC).mp hfg
-  have hprod' : TendstoUniformlyOn (fun n x => f n x * g x) (fun x => v x * g x)
-      atTop (uIcc a b) := by simpa only [uIcc_of_le hab] using hprod
-  have hFG : ∀ n, ContinuousOn (fun x => f n x * g x) (uIcc a b) := by
-    intro n x hx
-    rw [uIcc_of_le hab] at hx ⊢
-    exact (hf n x hx).mul (hg x hx)
-  have hh := TendstoUniformlyOn.tendsto_intervalIntegral_of_continuousOn
-    (μ := volume) (a := a) (b := b)
-    (Eventually.of_forall hFG) hprod'
-  simpa only [intervalIntegral.integral_of_le hab, integral_Ioc_eq_integral_Ioo] using hh
+  have hprod' : TendstoUniformlyOn (fun (n : ℕ) (p : ℝ × Unit) => f n p.1 * g p.1)
+      (fun p : ℝ × Unit => v p.1 * g p.1) atTop
+      (uIcc a b ×ˢ (Set.univ : Set Unit)) := by
+    intro u hu
+    filter_upwards [show ∀ᶠ n in atTop, ∀ x ∈ Icc a b, ((fun x => v x * g x) x,
+      (fun x => f n x * g x) x) ∈ u from hprod u hu] with n hn p hp
+    exact hn p.1 (by simpa only [uIcc_of_le hab] using hp.1)
+  have hfg : ∀ n, ContinuousOn (fun x => f n x * g x) (uIcc a b) := by
+    intro n
+    rw [uIcc_of_le hab]
+    exact (hf n).mul hg
+  have hv : ContinuousOn (fun x => v x * g x) (uIcc a b) := by
+    rw [uIcc_of_le hab]
+    exact (hlim.continuousOn (Eventually.of_forall hf).frequently).mul hg
+  have hfi : ∀ᶠ n in atTop, ∀ t ∈ (Set.univ : Set Unit),
+      IntervalIntegrable (fun x => f n x * g x) volume a b :=
+    Eventually.of_forall fun n _ _ => (hfg n).intervalIntegrable
+  have hgi : ∀ t ∈ (Set.univ : Set Unit),
+      IntervalIntegrable (fun x => v x * g x) volume a b :=
+    fun _ _ => hv.intervalIntegrable
+  have h := TendstoUniformlyOn.intervalIntegral (P := Unit) (a := a) (b := b)
+    (J := Set.univ) (f := fun (n : ℕ) (p : ℝ × Unit) => f n p.1 * g p.1)
+    (g := fun p : ℝ × Unit => v p.1 * g p.1) hprod' hfi hgi
+  have hpoint := h.tendsto_at (Set.mem_univ ())
+  simpa only [intervalIntegral.integral_of_le hab, integral_Ioc_eq_integral_Ioo] using hpoint
 
 end DifferentialGeometry.Analysis
 

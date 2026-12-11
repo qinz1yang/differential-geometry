@@ -3,11 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTubeRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProductTube
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedBranch
-import
-  DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedBranch
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTubeRestriction
+
+@[expose] public section
 
 open Set Topology
 
@@ -23,7 +24,14 @@ theorem crossSeamTubeCore_twistedScaledTubeChart {r : ℝ} (hr : 0 < r) (hr1 : r
       (doublePointSet (⇑twistedStripCell) twistedStripCell.domain)
       (doublePointSet (⇑twistedStripCell) twistedStripCell.domain)
       (halfTurnSlabChart 0).source :=
-  crossSeamTubeCore_twistedStripCell.precomp
+  crossSeamTubeCore_precomp
+    crossSeamTubeCore_twistedStripCell.isOpen_tube
+    crossSeamTubeCore_twistedStripCell.continuousOn_chart
+    crossSeamTubeCore_twistedStripCell.injOn_chart
+    crossSeamTubeCore_twistedStripCell.image_subset_tube
+    crossSeamTubeCore_twistedStripCell.image_spliceCore
+    crossSeamTubeCore_twistedStripCell.image_crossingFigure
+    crossSeamTubeCore_twistedStripCell.double_inter_tube
     (crossingProductTubeScale r hr.ne').continuous.continuousOn
     (crossingProductTubeScale r hr.ne').injective.injOn
     (crossingProductTubeScale_mapsTo_cylinder hr hr1)
@@ -90,15 +98,6 @@ private theorem exists_model_radius_end_buffer {B : Set halfTurnQuotient}
   obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hpre
   exact ⟨δ, hδ, fun p hp hpBd => hUB ⟨hball hp, hpBd⟩⟩
 
-private theorem scale_dist_core_le {r : ℝ} (hr : 0 ≤ r) {p : ℝ × ℝ}
-    (hp : p ∈ spliceSquare) (t : ℝ) :
-    dist ((r * p.1, r * p.2), t) ((0, 0), t) ≤ r := by
-  have hx : |p.1| ≤ 1 := abs_le.mpr (mem_spliceSquare.mp hp).1
-  have hy : |p.2| ≤ 1 := abs_le.mpr (mem_spliceSquare.mp hp).2
-  simp only [Prod.dist_eq, Real.dist_eq, sub_zero, sub_self, abs_zero,
-    abs_mul, abs_of_nonneg hr, max_le_iff]
-  exact ⟨⟨by nlinarith, by nlinarith⟩, hr⟩
-
 theorem twistedStripCell_exists_tube_end_buffer_lt {B : Set halfTurnQuotient}
     (hB : ∀ z ∈ Set.range twistedStripCell.boundary,
       B ∈ 𝓝[frontier twistedStripSide] z) {ε : ℝ} (hε : 0 < ε) :
@@ -123,11 +122,11 @@ theorem twistedStripCell_exists_tube_end_buffer_lt {B : Set halfTurnQuotient}
   · apply hbuf₀ _ ?_ hBd
     change dist ((r * p.1.1, r * p.1.2), p.2) ((0, 0), 0) < δ₀
     rw [ht]
-    exact (scale_dist_core_le hr.le hp.1 0).trans_lt hr₀
+    exact (dist_crossingProductTubeScale_core_le hr.le hp.1 0).trans_lt hr₀
   · apply hbuf₁ _ ?_ hBd
     change dist ((r * p.1.1, r * p.1.2), p.2) ((0, 0), 1) < δ₁
     rw [show p.2 = 1 from ht]
-    exact (scale_dist_core_le hr.le hp.1 1).trans_lt hr₁
+    exact (dist_crossingProductTubeScale_core_le hr.le hp.1 1).trans_lt hr₁
 
 theorem twistedStripCell_exists_tube_end_buffer {B : Set halfTurnQuotient}
     (hB : ∀ z ∈ Set.range twistedStripCell.boundary,

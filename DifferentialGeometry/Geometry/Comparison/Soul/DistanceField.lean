@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.UniformCollarDirections
+
+public section
 
 set_option autoImplicit false
 
@@ -7,11 +10,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -19,8 +21,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -30,29 +32,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [CompleteSpace M] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [RiemannianBundle (fun x : M => TangentSpace I x)] in
-private theorem continuous_scaled_vector
-    {P : Type*} [TopologicalSpace P] {b : P → M}
-    {v : (x : P) → TangentSpace I (b x)} {f : P → ℝ}
-    (hv : Continuous (fun x => (⟨b x, v x⟩ : TangentBundle I M)))
-    (hf : Continuous f) :
-    Continuous (fun x => (⟨b x, f x • v x⟩ : TangentBundle I M)) := by
-  rw [continuous_iff_continuousAt]
-  intro x
-  have hvc := (FiberBundle.continuousAt_totalSpace E _).mp (hv.continuousAt (x := x))
-  rw [FiberBundle.continuousAt_totalSpace]
-  refine ⟨hvc.1, ?_⟩
-  let e := trivializationAt E (TangentSpace I) (b x)
-  have he : ∀ᶠ y in 𝓝 x, b y ∈ e.baseSet :=
-    hvc.1.preimage_mem_nhds (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt E _ _))
-  apply (hf.continuousAt.smul hvc.2).congr_of_eventuallyEq
-  filter_upwards [he] with y hy
-  exact (e.linear ℝ hy).map_smul (f y) (v y)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [CompleteSpace M] [IsRiemannianManifold I M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] in
-private theorem continuous_metric_inner
+theorem continuous_metric_inner
     (g : SmoothRiemannianMetric I M)
     {P : Type*} [TopologicalSpace P] {b : P → M}
     {v w : (x : P) → TangentSpace I (b x)}
@@ -80,11 +60,11 @@ theorem eventually_infDist_minimizing_inner_lt
   have hb : Continuous b :=
     (FiberBundle.continuous_proj E (TangentSpace I)).comp continuous_subtype_val
   have hv : Continuous (fun z => (⟨b z, v z⟩ : TangentBundle I M)) := continuous_subtype_val
-  have hscale := continuous_scaled_vector (I := I)
+  have hscale := Soul.continuous_tangent_smul (I := I)
     (f := fun z => Metric.infDist (b z) S) hv ((Metric.continuous_infDist_pt S).comp hb)
   have hend : Continuous (fun z => expMapIntrinsic g hEnorm (b z)
       (Metric.infDist (b z) S • v z)) :=
-    (intrinsicExp_smooth g hEnorm).continuous.comp hscale
+    (Exponential.Intrinsic.intrinsicExp_smooth g hEnorm).continuous.comp hscale
   have hinner : Continuous (fun z => g.inner (b z) (W (b z)) (v z)) :=
     continuous_metric_inner g (hW.comp hb) hv
   let bad : Set (MetricUnitTangent (I := I) g) :=
@@ -139,7 +119,7 @@ theorem exists_smooth_outward_field_infDist
       simp only [map_add, map_smul, add_apply, _root_.smul_apply, smul_eq_mul,
         map_sub, sub_apply, g.symm q y x]
       ring
-    have hpos := mul_nonneg (mul_nonneg hα hβ) (gInner_self_nonneg g q (x - y))
+    have hpos := mul_nonneg (mul_nonneg hα hβ) (metric_inner_self_nonneg g q (x - y))
     have hbound : α * g.inner q x x + β * g.inner q y y < 4 := by
       by_cases hα0 : α = 0
       · have hβ1 : β = 1 := by linarith
@@ -195,4 +175,4 @@ theorem exists_smooth_outward_field_infDist
     (TangentSpace I) t ht hloc
   exact ⟨X, fun q => (hX q).1, fun q => (hX q).2.1, fun q => (hX q).2.2⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

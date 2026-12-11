@@ -1,5 +1,187 @@
-import DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
+module
 
+public import DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
+
+@[expose] public section
+
+section DiscreteSpectrumBody
+
+noncomputable section
+
+open Set Filter
+open scoped Topology
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace Spectral
+
+noncomputable def sInfAscending (S : Set ℝ) : ℕ → ℝ
+  | 0 =>
+      open Classical in
+      if S.Nonempty then sInf S else 0
+  | n + 1 =>
+      let prev := sInfAscending S n
+      open Classical in
+      if (S ∩ Set.Ioi prev).Nonempty then sInf (S ∩ Set.Ioi prev) else 0
+
+@[simp] lemma sInfAscending_zero (S : Set ℝ) :
+    sInfAscending S 0 =
+      (open Classical in if S.Nonempty then sInf S else 0) := rfl
+
+@[simp] lemma sInfAscending_succ (S : Set ℝ) (n : ℕ) :
+    sInfAscending S (n + 1) =
+      (open Classical in
+       if (S ∩ Set.Ioi (sInfAscending S n)).Nonempty then
+         sInf (S ∩ Set.Ioi (sInfAscending S n))
+       else 0) := rfl
+
+private lemma csInf_mem_of_finite_slice
+    {T : Set ℝ} (hT_bddBelow : BddBelow T) (a : ℝ) (ha : a ∈ T)
+    (hT_slice_fin : Set.Finite (T ∩ Set.Iic a)) :
+    sInf T ∈ T := by
+  set Tslice : Set ℝ := T ∩ Set.Iic a
+  have hTslice_nonempty : Tslice.Nonempty := ⟨a, ha, le_refl a⟩
+  have h_csInf_in_slice : sInf Tslice ∈ Tslice :=
+    hTslice_nonempty.csInf_mem hT_slice_fin
+  have h_lb : ∀ x ∈ T, sInf Tslice ≤ x := by
+    intro x hx
+    by_cases hxa : x ≤ a
+    · exact csInf_le hT_slice_fin.bddBelow ⟨hx, hxa⟩
+    · push Not at hxa
+      have h_le_a : sInf Tslice ≤ a :=
+        csInf_le hT_slice_fin.bddBelow ⟨ha, le_refl a⟩
+      linarith
+  have h_eq : sInf T = sInf Tslice := by
+    apply le_antisymm
+    · exact csInf_le hT_bddBelow h_csInf_in_slice.1
+    · exact le_csInf ⟨a, ha⟩ h_lb
+  rw [h_eq]
+  exact h_csInf_in_slice.1
+
+private lemma inter_Ioi_infinite
+    (S : Set ℝ) (h_inf : S.Infinite)
+    (hfin : ∀ a : ℝ, (S ∩ Set.Iic a).Finite) (t : ℝ) :
+    (S ∩ Set.Ioi t).Infinite := by
+  intro h_fin
+  apply h_inf
+  have h_below_fin : Set.Finite {x : ℝ | x ∈ S ∧ x ≤ t} := hfin t
+  have h_S_eq :
+      S = {x : ℝ | x ∈ S ∧ x ≤ t} ∪ (S ∩ Set.Ioi t) := by
+    ext x
+    constructor
+    · intro hx
+      by_cases hle : x ≤ t
+      · left; exact ⟨hx, hle⟩
+      · right; exact ⟨hx, lt_of_not_ge hle⟩
+    · rintro (⟨hx, _⟩ | ⟨hx, _⟩)
+      · exact hx
+      · exact hx
+  rw [h_S_eq]
+  exact h_below_fin.union h_fin
+
+private lemma sInf_inter_Ioi_mem
+    (S : Set ℝ) (hfin : ∀ a : ℝ, (S ∩ Set.Iic a).Finite) (t : ℝ)
+    (h_nonempty : (S ∩ Set.Ioi t).Nonempty) :
+    sInf (S ∩ Set.Ioi t) ∈ S ∩ Set.Ioi t := by
+  obtain ⟨a, ha_S, ha_gt⟩ := h_nonempty
+  set T : Set ℝ := S ∩ Set.Ioi t
+  have ha_T : a ∈ T := ⟨ha_S, ha_gt⟩
+  have hT_bddBelow : BddBelow T := by
+    refine ⟨t, ?_⟩
+    intro x hx
+    exact (Set.mem_Ioi.mp hx.2).le
+  have hT_slice_fin : Set.Finite (T ∩ Set.Iic a) := by
+    apply (hfin a).subset
+    rintro x ⟨⟨hx_S, _⟩, hx_a⟩
+    exact ⟨hx_S, hx_a⟩
+  exact csInf_mem_of_finite_slice hT_bddBelow a ha_T hT_slice_fin
+
+lemma sInfAscending_mem_of_finite_Iic
+    (S : Set ℝ) (h_inf : S.Infinite)
+    (hfin : ∀ a : ℝ, (S ∩ Set.Iic a).Finite) (hS_bdd : BddBelow S)
+    (n : ℕ) :
+    sInfAscending S n ∈ S := by
+  induction n with
+  | zero =>
+      rw [sInfAscending_zero, ite_eq_left h_inf.nonempty]
+      obtain ⟨a, ha_S⟩ := h_inf.nonempty
+      exact csInf_mem_of_finite_slice hS_bdd a ha_S (hfin a)
+  | succ n ih =>
+      rw [sInfAscending_succ]
+      have h_inter_inf : (S ∩ Set.Ioi (sInfAscending S n)).Infinite :=
+        inter_Ioi_infinite S h_inf hfin (sInfAscending S n)
+      rw [ite_eq_left h_inter_inf.nonempty]
+      exact (sInf_inter_Ioi_mem S hfin (sInfAscending S n) h_inter_inf.nonempty).1
+
+lemma sInfAscending_strictMono_of_finite_Iic
+    (S : Set ℝ) (h_inf : S.Infinite)
+    (hfin : ∀ a : ℝ, (S ∩ Set.Iic a).Finite) :
+    StrictMono (sInfAscending S) := by
+  apply strictMono_nat_of_lt_succ
+  intro n
+  rw [sInfAscending_succ]
+  have h_inter_inf : (S ∩ Set.Ioi (sInfAscending S n)).Infinite :=
+    inter_Ioi_infinite S h_inf hfin (sInfAscending S n)
+  rw [ite_eq_left h_inter_inf.nonempty]
+  exact (sInf_inter_Ioi_mem S hfin (sInfAscending S n) h_inter_inf.nonempty).2
+
+lemma sInfAscending_tendsto_atTop_of_finite_Iic
+    (S : Set ℝ) (h_inf : S.Infinite)
+    (hfin : ∀ a : ℝ, (S ∩ Set.Iic a).Finite) (hS_bdd : BddBelow S) :
+    Tendsto (sInfAscending S) atTop atTop := by
+  rw [tendsto_atTop_atTop]
+  intro N
+  have h_strictMono := sInfAscending_strictMono_of_finite_Iic S h_inf hfin
+  have h_mem := sInfAscending_mem_of_finite_Iic S h_inf hfin hS_bdd
+  set Sbelow : Set ℝ := {lam | lam ∈ S ∧ lam ≤ N}
+  have hSbelow_fin : Set.Finite Sbelow := hfin N
+  refine ⟨hSbelow_fin.toFinset.card, ?_⟩
+  intro n hn
+  by_contra h_not
+  push Not at h_not
+  have h_le_N : ∀ k ≤ n, sInfAscending S k ≤ N := by
+    intro k hk
+    have h_mono : sInfAscending S k ≤ sInfAscending S n :=
+      h_strictMono.monotone hk
+    linarith
+  have h_in_Sbelow : ∀ k ≤ n, sInfAscending S k ∈ Sbelow := by
+    intro k hk
+    exact ⟨h_mem k, h_le_N k hk⟩
+  classical
+  have h_card_le_fin : n + 1 ≤ hSbelow_fin.toFinset.card := by
+    have h_inj_to_finset : ∀ k : Fin (n + 1),
+        sInfAscending S k.val ∈ hSbelow_fin.toFinset := by
+      intro k
+      rw [Set.Finite.mem_toFinset]
+      exact h_in_Sbelow k.val (Nat.lt_succ_iff.mp k.isLt)
+    let g' : Fin (n + 1) → hSbelow_fin.toFinset := fun k =>
+      ⟨sInfAscending S k.val, h_inj_to_finset k⟩
+    have hg'_inj : Function.Injective g' := by
+      intro a b hab
+      have heq : sInfAscending S a.val = sInfAscending S b.val :=
+        Subtype.mk_eq_mk.mp hab
+      exact Fin.ext (h_strictMono.injective heq)
+    have h_card := Fintype.card_le_of_injective g' hg'_inj
+    simp only [Fintype.card_fin, Fintype.card_coe] at h_card
+    exact h_card
+  omega
+
+theorem exists_strictMono_enumeration_of_finite_Iic
+    (S : Set ℝ) (h_inf : S.Infinite)
+    (hfin : ∀ a : ℝ, (S ∩ Set.Iic a).Finite) (hS_bdd : BddBelow S) :
+    ∃ e : ℕ → ℝ, (∀ n, e n ∈ S) ∧ StrictMono e ∧ Tendsto e atTop atTop :=
+  ⟨sInfAscending S,
+    sInfAscending_mem_of_finite_Iic S h_inf hfin hS_bdd,
+    sInfAscending_strictMono_of_finite_Iic S h_inf hfin,
+    sInfAscending_tendsto_atTop_of_finite_Iic S h_inf hfin hS_bdd⟩
+
+end Spectral
+end Analysis
+end DifferentialGeometry
+
+end
+
+end DiscreteSpectrumBody
 
 noncomputable section
 
@@ -9,15 +191,14 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace Laplacian
+namespace Spectral.Scalar
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Spectral
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -28,7 +209,7 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 def nonzeroLaplacianEigenvalueSet (g : SmoothRiemannianMetric I M) : Set ℝ :=
   { lam : ℝ | ∃ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
-      μ.val < 1 ∧ laplacianEigenvalueOf μ.val = lam }
+      μ.val < 1 ∧ Spectrum.laplacianEigenvalueOf μ.val = lam }
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nonzeroLaplacianEigenvalueSet_pos
@@ -37,7 +218,7 @@ theorem nonzeroLaplacianEigenvalueSet_pos
     0 < lam := by
   rcases h with ⟨μ, hμ_lt, hlam⟩
   rw [← hlam]
-  unfold laplacianEigenvalueOf
+  unfold Spectrum.laplacianEigenvalueOf
   have h_pos : 0 < μ.val := nonzeroResolventEigenvalue_pos μ
   have h_num_pos : 0 < 1 - μ.val := by linarith
   exact div_pos h_num_pos h_pos
@@ -88,16 +269,16 @@ theorem nonzeroLaplacianEigenvalueSet_finite_below
       have hμ_le_one : μ.val ≤ 1 := nonzeroResolventEigenvalue_le_one μ
       have ellipticity_pos : 0 < lam := by
         rw [← hlam_eq]
-        unfold laplacianEigenvalueOf
+        unfold Spectrum.laplacianEigenvalueOf
         have h_num_pos : 0 < 1 - μ.val := by linarith
         exact div_pos h_num_pos hμ_pos
       have h_mu_eq : μ.val = 1 / (lam + 1) := by
-        unfold laplacianEigenvalueOf at hlam_eq
+        unfold Spectrum.laplacianEigenvalueOf at hlam_eq
         exact resolvent_val_eq_of_laplacianEigenvalueOf hμ_pos hμ_lt lam hlam_eq
       have h_y_eq : y = μ.val := by
         rw [← hflam, hfmap_def, h_mu_eq]
       have hlam_eq_unfold : (1 - μ.val) / μ.val = lam := by
-        unfold laplacianEigenvalueOf at hlam_eq; exact hlam_eq
+        unfold Spectrum.laplacianEigenvalueOf at hlam_eq; exact hlam_eq
       refine ⟨?_, ?_⟩
       · rw [h_y_eq]; exact μ.hasEigenvalue
       · rw [h_y_eq, abs_of_pos hμ_pos]
@@ -145,20 +326,8 @@ theorem nonzeroLaplacianEigenvalueSet_inter_Iic_finite
   exact ⟨hlam.1, hlam.2⟩
 
 noncomputable def laplacianEigenvalueAscending
-    (g : SmoothRiemannianMetric I M) : ℕ → ℝ
-  | 0 =>
-      open Classical in
-      if (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g).Nonempty then
-        sInf (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g)
-      else 0
-  | n + 1 =>
-      let prev := laplacianEigenvalueAscending g n
-      open Classical in
-      if ((nonzeroLaplacianEigenvalueSet (I := I) (M := M) g) ∩
-              Set.Ioi prev).Nonempty then
-        sInf ((nonzeroLaplacianEigenvalueSet (I := I) (M := M) g) ∩
-              Set.Ioi prev)
-      else 0
+    (g : SmoothRiemannianMetric I M) : ℕ → ℝ :=
+  sInfAscending (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g)
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma laplacianEigenvalueAscending_zero
@@ -189,178 +358,48 @@ theorem laplacianEigenvalueAscending_zero_eq_sInf
   rw [laplacianEigenvalueAscending_zero, ite_eq_left h_nonempty]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem laplacianEigenvalueAscending_zero_of_empty
-    (g : SmoothRiemannianMetric I M)
-    (h_empty : ¬ (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g).Nonempty) :
-    laplacianEigenvalueAscending (I := I) (M := M) g 0 = 0 := by
-  rw [laplacianEigenvalueAscending_zero, ite_eq_right h_empty]
-
-private lemma csInf_mem_of_finite_slice
-    {T : Set ℝ} (hT_bddBelow : BddBelow T) (a : ℝ) (ha : a ∈ T)
-    (hT_slice_fin : Set.Finite (T ∩ Set.Iic a)) :
-    sInf T ∈ T := by
-  set Tslice : Set ℝ := T ∩ Set.Iic a
-  have hTslice_nonempty : Tslice.Nonempty := ⟨a, ha, le_refl a⟩
-  have h_csInf_in_slice : sInf Tslice ∈ Tslice :=
-    hTslice_nonempty.csInf_mem hT_slice_fin
-  have h_lb : ∀ x ∈ T, sInf Tslice ≤ x := by
-    intro x hx
-    by_cases hxa : x ≤ a
-    · exact csInf_le hT_slice_fin.bddBelow ⟨hx, hxa⟩
-    · push Not at hxa
-      have h_le_a : sInf Tslice ≤ a :=
-        csInf_le hT_slice_fin.bddBelow ⟨ha, le_refl a⟩
-      linarith
-  have h_eq : sInf T = sInf Tslice := by
-    apply le_antisymm
-    · exact csInf_le hT_bddBelow h_csInf_in_slice.1
-    · exact le_csInf ⟨a, ha⟩ h_lb
-  rw [h_eq]
-  exact h_csInf_in_slice.1
-
-private lemma nonzeroLaplacianEigenvalueSet_inter_Ioi_infinite
-    (g : SmoothRiemannianMetric I M)
-    (h_inf : (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g).Infinite)
-    (t : ℝ) :
-    ((nonzeroLaplacianEigenvalueSet (I := I) (M := M) g) ∩ Set.Ioi t).Infinite := by
-  intro h_fin
-  apply h_inf
-  have h_below_fin : Set.Finite { lam |
-      lam ∈ nonzeroLaplacianEigenvalueSet (I := I) (M := M) g ∧ lam ≤ t } :=
-    nonzeroLaplacianEigenvalueSet_finite_below (I := I) (M := M) g t
-  have h_S_eq :
-      nonzeroLaplacianEigenvalueSet (I := I) (M := M) g =
-        { lam | lam ∈ nonzeroLaplacianEigenvalueSet (I := I) (M := M) g ∧ lam ≤ t } ∪
-        ((nonzeroLaplacianEigenvalueSet (I := I) (M := M) g) ∩ Set.Ioi t) := by
-    ext lam
-    constructor
-    · intro hlam
-      by_cases hle : lam ≤ t
-      · left; exact ⟨hlam, hle⟩
-      · right
-        push Not at hle
-        exact ⟨hlam, hle⟩
-    · rintro (⟨hS, _⟩ | ⟨hS, _⟩)
-      · exact hS
-      · exact hS
-  rw [h_S_eq]
-  exact h_below_fin.union h_fin
-
-private lemma sInf_inter_Ioi_mem
-    (g : SmoothRiemannianMetric I M) (t : ℝ)
-    (h_nonempty : ((nonzeroLaplacianEigenvalueSet (I := I) (M := M) g) ∩
-                   Set.Ioi t).Nonempty) :
-    sInf ((nonzeroLaplacianEigenvalueSet (I := I) (M := M) g) ∩ Set.Ioi t) ∈
-      (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g) ∩ Set.Ioi t := by
-  obtain ⟨a, ha_S, ha_gt⟩ := h_nonempty
-  set T : Set ℝ := (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g) ∩ Set.Ioi t
-  have ha_T : a ∈ T := ⟨ha_S, ha_gt⟩
-  have hT_bddBelow : BddBelow T := by
-    refine ⟨t, ?_⟩
-    intro x hx; exact (Set.mem_Ioi.mp hx.2).le
-  have hT_slice_fin : Set.Finite (T ∩ Set.Iic a) := by
-    apply (nonzeroLaplacianEigenvalueSet_finite_below
-      (I := I) (M := M) g a).subset
-    rintro lam ⟨⟨hlam_S, _⟩, hlam_a⟩
-    exact ⟨hlam_S, hlam_a⟩
-  exact csInf_mem_of_finite_slice hT_bddBelow a ha_T hT_slice_fin
+private lemma nonzeroLaplacianEigenvalueSet_bddBelow
+    (g : SmoothRiemannianMetric I M) :
+    BddBelow (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g) :=
+  ⟨0, fun _ hlam => (nonzeroLaplacianEigenvalueSet_pos (I := I) (M := M) g hlam).le⟩
 
 theorem laplacianEigenvalueAscending_mem_of_infinite
     (g : SmoothRiemannianMetric I M)
     (h_inf : (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g).Infinite)
     (n : ℕ) :
     laplacianEigenvalueAscending (I := I) (M := M) g n ∈
-      nonzeroLaplacianEigenvalueSet (I := I) (M := M) g := by
-  induction n with
-  | zero =>
-      rw [laplacianEigenvalueAscending_zero, ite_eq_left h_inf.nonempty]
-      set S : Set ℝ := nonzeroLaplacianEigenvalueSet (I := I) (M := M) g
-      obtain ⟨a, ha_S⟩ := h_inf.nonempty
-      have h_S_bddBelow : BddBelow S := by
-        refine ⟨0, ?_⟩
-        intro x hx
-        exact (nonzeroLaplacianEigenvalueSet_pos (I := I) (M := M) g hx).le
-      have h_slice_fin : Set.Finite (S ∩ Set.Iic a) :=
-        nonzeroLaplacianEigenvalueSet_inter_Iic_finite (I := I) (M := M) g a
-      exact csInf_mem_of_finite_slice h_S_bddBelow a ha_S h_slice_fin
-  | succ n ih =>
-      rw [laplacianEigenvalueAscending_succ]
-      set prev := laplacianEigenvalueAscending (I := I) (M := M) g n
-      have h_inter_inf : ((nonzeroLaplacianEigenvalueSet (I := I) (M := M) g) ∩
-                          Set.Ioi prev).Infinite :=
-        nonzeroLaplacianEigenvalueSet_inter_Ioi_infinite
-          (I := I) (M := M) g h_inf prev
-      have h_inter_nonempty : ((nonzeroLaplacianEigenvalueSet (I := I) (M := M) g) ∩
-                                Set.Ioi prev).Nonempty := h_inter_inf.nonempty
-      rw [ite_eq_left h_inter_nonempty]
-      exact (sInf_inter_Ioi_mem (I := I) (M := M) g prev h_inter_nonempty).1
+      nonzeroLaplacianEigenvalueSet (I := I) (M := M) g :=
+  sInfAscending_mem_of_finite_Iic (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g) h_inf
+    (nonzeroLaplacianEigenvalueSet_inter_Iic_finite (I := I) (M := M) g)
+    (nonzeroLaplacianEigenvalueSet_bddBelow (I := I) (M := M) g) n
 
-theorem laplacianEigenvalueAscending_strictMono_of_infinite
-    (g : SmoothRiemannianMetric I M)
-    (h_inf : (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g).Infinite) :
-    StrictMono (laplacianEigenvalueAscending (I := I) (M := M) g) := by
-  apply strictMono_nat_of_lt_succ
-  intro n
-  rw [laplacianEigenvalueAscending_succ]
-  set prev := laplacianEigenvalueAscending (I := I) (M := M) g n
-  have h_inter_inf : ((nonzeroLaplacianEigenvalueSet (I := I) (M := M) g) ∩
-                      Set.Ioi prev).Infinite :=
-    nonzeroLaplacianEigenvalueSet_inter_Ioi_infinite
-      (I := I) (M := M) g h_inf prev
-  have h_inter_nonempty := h_inter_inf.nonempty
-  rw [ite_eq_left h_inter_nonempty]
-  exact (sInf_inter_Ioi_mem (I := I) (M := M) g prev h_inter_nonempty).2
+theorem exists_pos_le_nonzeroLaplacianEigenvalueSet
+    (g : SmoothRiemannianMetric I M) :
+    ∃ c : ℝ, 0 < c ∧
+      ∀ lam ∈ nonzeroLaplacianEigenvalueSet (I := I) (M := M) g, c ≤ lam := by
+  by_cases hne : (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g).Nonempty
+  · by_cases hinf : (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g).Infinite
+    · refine ⟨laplacianEigenvalueAscending (I := I) (M := M) g 0, ?_, ?_⟩
+      · exact nonzeroLaplacianEigenvalueSet_pos (I := I) (M := M) g
+          (laplacianEigenvalueAscending_mem_of_infinite (I := I) (M := M) g hinf 0)
+      · intro lam hlam
+        rw [laplacianEigenvalueAscending_zero_eq_sInf (I := I) (M := M) g hne]
+        exact csInf_le (nonzeroLaplacianEigenvalueSet_bddBelow (I := I) (M := M) g) hlam
+    · have hfin : (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g).Finite := by
+        simpa using hinf
+      have hfinne : hfin.toFinset.Nonempty := by
+        rwa [Set.Finite.toFinset_nonempty]
+      refine ⟨hfin.toFinset.min' hfinne, ?_, ?_⟩
+      · have hmem : hfin.toFinset.min' hfinne ∈
+            nonzeroLaplacianEigenvalueSet (I := I) (M := M) g := by
+          rw [← Set.Finite.mem_toFinset]
+          exact Finset.min'_mem _ _
+        exact nonzeroLaplacianEigenvalueSet_pos (I := I) (M := M) g hmem
+      · intro lam hlam
+        exact Finset.min'_le _ _ (by rwa [Set.Finite.mem_toFinset])
+  · exact ⟨1, one_pos, fun lam hlam => absurd ⟨lam, hlam⟩ hne⟩
 
-theorem laplacianEigenvalueAscending_tendsto_atTop_of_infinite
-    (g : SmoothRiemannianMetric I M)
-    (h_inf : (nonzeroLaplacianEigenvalueSet (I := I) (M := M) g).Infinite) :
-    Filter.Tendsto (laplacianEigenvalueAscending (I := I) (M := M) g)
-      Filter.atTop Filter.atTop := by
-  rw [Filter.tendsto_atTop_atTop]
-  intro N
-  have h_strictMono := laplacianEigenvalueAscending_strictMono_of_infinite
-    (I := I) (M := M) g h_inf
-  have h_mem := laplacianEigenvalueAscending_mem_of_infinite
-    (I := I) (M := M) g h_inf
-  set S := nonzeroLaplacianEigenvalueSet (I := I) (M := M) g
-  set Sbelow := {lam | lam ∈ S ∧ lam ≤ N}
-  have hSbelow_fin : Set.Finite Sbelow :=
-    nonzeroLaplacianEigenvalueSet_finite_below (I := I) (M := M) g N
-  refine ⟨hSbelow_fin.toFinset.card, ?_⟩
-  intro n hn
-  by_contra h_not
-  push Not at h_not
-  have h_le_N : ∀ k ≤ n, laplacianEigenvalueAscending (I := I) (M := M) g k ≤ N := by
-    intro k hk
-    have h_mono : laplacianEigenvalueAscending (I := I) (M := M) g k ≤
-        laplacianEigenvalueAscending (I := I) (M := M) g n :=
-      h_strictMono.monotone hk
-    linarith
-  have h_in_Sbelow : ∀ k ≤ n,
-      laplacianEigenvalueAscending (I := I) (M := M) g k ∈ Sbelow := by
-    intro k hk
-    exact ⟨h_mem k, h_le_N k hk⟩
-  classical
-  have h_card_le_fin : n + 1 ≤ hSbelow_fin.toFinset.card := by
-    have h_inj_to_finset : ∀ k : Fin (n + 1),
-        laplacianEigenvalueAscending (I := I) (M := M) g k.val ∈ hSbelow_fin.toFinset := by
-      intro k
-      rw [Set.Finite.mem_toFinset]
-      exact h_in_Sbelow k.val (Nat.lt_succ_iff.mp k.isLt)
-    let g' : Fin (n + 1) → hSbelow_fin.toFinset := fun k =>
-      ⟨laplacianEigenvalueAscending (I := I) (M := M) g k.val, h_inj_to_finset k⟩
-    have hg'_inj : Function.Injective g' := by
-      intro a b hab
-      have heq : laplacianEigenvalueAscending (I := I) (M := M) g a.val =
-          laplacianEigenvalueAscending (I := I) (M := M) g b.val :=
-        Subtype.mk_eq_mk.mp hab
-      exact Fin.ext (h_strictMono.injective heq)
-    have h_card := Fintype.card_le_of_injective g' hg'_inj
-    simp only [Fintype.card_fin, Fintype.card_coe] at h_card
-    exact h_card
-  omega
-
-end Laplacian
+end Spectral.Scalar
 end Analysis
 end DifferentialGeometry
 

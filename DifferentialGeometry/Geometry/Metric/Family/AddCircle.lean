@@ -1,15 +1,16 @@
-import DifferentialGeometry.Bundle.Section
-import DifferentialGeometry.Geometry.Metric.AddCircle
-import DifferentialGeometry.Geometry.Metric.Conformal.Basic
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import DifferentialGeometry.Geometry.Metric.AddCircle
+public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+public import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
+
+public section
 
 noncomputable section
 
 open Bundle Filter Set
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold Topology
 
 namespace AddCircle
@@ -20,7 +21,7 @@ theorem exists_metricFamilySmoothOn_extension_of_positive_periodic
     (hper : ∀ t ∈ Icc a b, Function.Periodic (fun x => q (x, t)) 1)
     (hpos : ∀ x : ℝ, ∀ t ∈ Icc a b, 0 < q (x, t)) :
     ∃ g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)),
-      (∀ D : RealTimeInterval, MetricFamilySmoothOn D g) ∧
+      (∀ D : Analysis.TimeInterval.RealTimeInterval, DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) ∧
         ∀ t ∈ Icc a b, ∀ x : ℝ,
           (g t).inner (x : AddCircle (1 : ℝ))
             (parameterTangent (x : AddCircle (1 : ℝ)))
@@ -46,7 +47,7 @@ theorem exists_metricFamilySmoothOn_extension_of_positive_periodic
     Real.contDiff_exp.contMDiff.comp (contMDiff_const.mul (hγ.div_const 2))
   refine ⟨g, ?_, ?_⟩
   · intro D
-    apply metricFamilySmoothOn_of_contMDiffOn
+    apply DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_of_contMDiffOn
     exact (hscale.smul_bundle (flatMetric.contMDiff.comp contMDiff_snd)).contMDiffOn
   · intro t ht x
     change Real.exp (2 * (γ (t, (x : AddCircle (1 : ℝ))) / 2)) *
@@ -63,7 +64,7 @@ theorem exists_metricFamilySmoothOn_extension_of_periodic_sq
     (hper : ∀ t ∈ Icc a b, Function.Periodic (fun x => v (x, t)) 1)
     (hne : ∀ x : ℝ, ∀ t ∈ Icc a b, v (x, t) ≠ 0) :
     ∃ g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)),
-      (∀ D : RealTimeInterval, MetricFamilySmoothOn D g) ∧
+      (∀ D : Analysis.TimeInterval.RealTimeInterval, DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) ∧
         ∀ t ∈ Icc a b, ∀ x : ℝ,
           (g t).inner (x : AddCircle (1 : ℝ))
             (parameterTangent (x : AddCircle (1 : ℝ)))

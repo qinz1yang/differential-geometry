@@ -1,19 +1,24 @@
-import DifferentialGeometry.Topology.Connected.ComplementSides
-import DifferentialGeometry.Geometry.Neck.SpatialCollar
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialCollar
+public import DifferentialGeometry.Topology.Connected.ComplementSides
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck.SpatialNeck
+open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
-theorem SpatialNeck.return_path_or_two_complement_components
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.return_path_or_two_complement_components
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
     [T2Space M] [ConnectedSpace M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1) (q : Sphere 2) :
     let S := range (fun u : Sphere 2 => nk.map (u, t))
     let a := nk.map (q, (-1 + t) / 2)
@@ -45,7 +50,7 @@ theorem SpatialNeck.return_path_or_two_complement_components
   have hSne : S.Nonempty := ⟨nk.map (q, t), q, rfl⟩
   have hO : IsOpen O := nk.map.toOpenPartialHomeomorph.isOpen_image_of_subset_source
     (isOpen_univ.prod isOpen_Ioo) hsource
-  obtain ⟨_, _, hL, hU, _, hlocal⟩ := nk.unit_slab_local_sides ht
+  obtain ⟨_, _, hL, hU, _, hlocal⟩ := DifferentialGeometry.Geometry.Neck.SpatialNeck.unit_slab_local_sides nk ht
   have ha : a ∈ L := ⟨(q, (-1 + t) / 2), ⟨mem_univ _, by constructor <;> linarith [ht.1]⟩, rfl⟩
   have hb : b ∈ U := ⟨(q, (t + 1) / 2), ⟨mem_univ _, by constructor <;> linarith [ht.2]⟩, rfl⟩
   have haS : a ∈ Sᶜ := (hlocal.symm ▸ Or.inl ha : a ∈ O \ S).2
@@ -57,9 +62,9 @@ theorem SpatialNeck.return_path_or_two_complement_components
       isConnected_connectedComponentIn_iff.mpr hbS,
       hS.isOpen_compl.connectedComponentIn, hS.isOpen_compl.connectedComponentIn⟩
 
-private theorem SpatialNeck.exists_loop_crossing_center_once_of_return_path
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_loop_crossing_center_once_of_return_path
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (q : Sphere 2)
     (γ : Path (nk.map (q, (-1 : ℝ) / 2)) (nk.map (q, (1 : ℝ) / 2)))
     (hγ : ∀ s, γ s ∉ range (fun u : Sphere 2 => nk.map (u, 0))) :
@@ -109,10 +114,10 @@ private theorem SpatialNeck.exists_loop_crossing_center_once_of_return_path
     rw [Path.trans_apply, dite_eq_left hs]
     rfl
 
-theorem SpatialNeck.loop_crossing_center_once_or_two_complement_components
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.loop_crossing_center_once_or_two_complement_components
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
     [T2Space M] [ConnectedSpace M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (q : Sphere 2) :
     let S := range (fun u : Sphere 2 => nk.map (u, 0))
     let a := nk.map (q, (-1 : ℝ) / 2)
@@ -125,11 +130,11 @@ theorem SpatialNeck.loop_crossing_center_once_or_two_complement_components
         IsConnected (connectedComponentIn Sᶜ a) ∧
         IsConnected (connectedComponentIn Sᶜ b) ∧
         IsOpen (connectedComponentIn Sᶜ a) ∧ IsOpen (connectedComponentIn Sᶜ b)) := by
-  have h := nk.return_path_or_two_complement_components (t := 0) (by norm_num) q
+  have h := DifferentialGeometry.Geometry.Neck.SpatialNeck.return_path_or_two_complement_components nk (t := 0) (by norm_num) q
   dsimp only at h ⊢
   simp only [add_zero, zero_add] at h
   rcases h with ⟨hconn, γ, hγ⟩ | hsep
-  · exact Or.inl ⟨hconn, nk.exists_loop_crossing_center_once_of_return_path q γ hγ⟩
+  · exact Or.inl ⟨hconn, DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_loop_crossing_center_once_of_return_path nk q γ hγ⟩
   · exact Or.inr hsep
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck.SpatialNeck

@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
+
+public section
 
 noncomputable section
 
 open Bundle Manifold Set Filter MeasureTheory intervalIntegral
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -46,8 +50,8 @@ lemma continuousOn_velocityWithin_totalSpace_of_contMDiffOn
   intro t _ht
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private lemma continuousOn_g_speedSq_velocityWithin
     (g : SmoothRiemannianMetric I M) {η : ℝ → M} {a b : ℝ}
     (hVW : ContinuousOn
@@ -76,7 +80,7 @@ private lemma continuousOn_g_speedSq_velocityWithin
   intro t _ht
   rfl
 
-lemma speedSqrt_integrableOn_Icc_of_C1
+lemma integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
     (g : SmoothRiemannianMetric I M) {η : ℝ → M} {a b : ℝ} (hab : a ≤ b)
     (hη : ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Set.Icc a b)) :
     MeasureTheory.IntegrableOn
@@ -149,9 +153,9 @@ theorem pathELength_eq_arcLength_of_enorm_eq
     (hEnorm : ∀ t ∈ Ioo a b, ‖mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)‖ₑ =
       ENNReal.ofReal (Real.sqrt (g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))))) :
-    pathELength I γ a b = ENNReal.ofReal (Variation.arcLength (I := I) g γ a b) := by
+    pathELength I γ a b = ENNReal.ofReal (Curve.arcLength (I := I) g γ a b) := by
   rw [Manifold.pathELength_eq_lintegral_mfderiv_Ioo]
-  unfold Variation.arcLength
+  unfold Curve.arcLength
   rw [intervalIntegral.integral_of_le hab, integral_Ioc_eq_integral_Ioo,
     ofReal_integral_eq_lintegral_ofReal hγint
       (ae_of_all _ (fun _ => Real.sqrt_nonneg _))]
@@ -164,10 +168,10 @@ theorem riemannianEDist_le_arcLength_of_enorm_eq
     (hEnorm : ∀ t ∈ Ioo a b, ‖mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)‖ₑ =
       ENNReal.ofReal (Real.sqrt (g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))))) :
-    riemannianEDist I (γ a) (γ b) ≤ ENNReal.ofReal (Variation.arcLength (I := I) g γ a b) := by
+    riemannianEDist I (γ a) (γ b) ≤ ENNReal.ofReal (Curve.arcLength (I := I) g γ a b) := by
   exact (riemannianEDist_le_pathELength hγ rfl rfl hab).trans_eq
     (pathELength_eq_arcLength_of_enorm_eq (I := I) g hab
-      ((speedSqrt_integrableOn_Icc_of_C1 (I := I) g hab hγ).mono_set Ioo_subset_Icc_self)
+      ((integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) g hab hγ).mono_set Ioo_subset_Icc_self)
       hEnorm)
 
 end ENorm
@@ -188,7 +192,7 @@ theorem pathELength_eq_arcLength
                 (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))))) :
     pathELength I γ a b
       = ENNReal.ofReal
-        (DifferentialGeometry.Geometry.Riemannian.Variation.arcLength (I := I) g γ a b) := by
+        (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g γ a b) := by
   exact pathELength_eq_arcLength_of_enorm_eq (I := I) g hab
     (hγ_int.mono_set Ioo_subset_Icc_self) (fun t ht => hEnorm t (Ioo_subset_Icc_self ht))
 
@@ -196,8 +200,8 @@ section RiemannianBundle
 
 variable [Bundle.RiemannianBundle (fun x : M => TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem pathELength_eq_arcLength_riemannianBundle
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b : ℝ}
     (hab : a ≤ b)
@@ -214,12 +218,12 @@ theorem pathELength_eq_arcLength_riemannianBundle
                 (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))))) :
     pathELength I γ a b
       = ENNReal.ofReal
-        (DifferentialGeometry.Geometry.Riemannian.Variation.arcLength (I := I) g γ a b) := by
+        (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g γ a b) := by
   exact pathELength_eq_arcLength_of_enorm_eq (I := I) g hab
     (hγ_int.mono_set Ioo_subset_Icc_self) (fun t ht => hEnorm t (Ioo_subset_Icc_self ht))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDist_le_arcLength
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Set.Icc a b))
@@ -231,10 +235,10 @@ theorem riemannianEDist_le_arcLength
                 (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))))) :
     riemannianEDist I (γ a) (γ b)
       ≤ ENNReal.ofReal
-        (DifferentialGeometry.Geometry.Riemannian.Variation.arcLength (I := I) g γ a b) := by
+        (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g γ a b) := by
   exact riemannianEDist_le_arcLength_of_enorm_eq (I := I) g hab hγ
     (fun t ht => hEnorm t (Ioo_subset_Icc_self ht))
 
 end RiemannianBundle
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Comparison.Variation.Curve

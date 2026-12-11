@@ -3,12 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
-import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarCone
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRayEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRayEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
+
+public section
 
 open Set Topology
 
@@ -322,18 +324,6 @@ theorem IsCombinatorialManifoldWithBoundary.space_subset_interior_iUnion_graphDu
     hUsub)
 
 open Classical in
-theorem graphDualCell_space_inter_of_mem (K L : Geometry.SimplicialComplex ℝ E)
-    (hL : L.faces ⊆ K.faces) (hcard : ∀ s ∈ L.faces, s.card ≤ 2) {e : Finset E}
-    (he : e ∈ L.faces) {v w : E} (hv : v ∈ e) (hw : w ∈ e) (hvw : v ≠ w) :
-    (graphDualCell K L v).space ∩ (graphDualCell K L w).space =
-      (splittingDisk K e (hL he)).space := by
-  have hpair : ({v, w} : Finset E) = e := Finset.eq_of_subset_of_card_le
-    (Finset.insert_subset_iff.mpr ⟨hv, Finset.singleton_subset_iff.mpr hw⟩)
-    (by rw [Finset.card_pair hvw]; exact hcard e he)
-  subst hpair
-  exact graphDualCell_space_inter K L hL hcard hvw he
-
-open Classical in
 theorem IsCombinatorialManifoldWithBoundary.exists_isPLHomeomorphOn_splittingDisk_inter_frontier
     [FiniteDimensional ℝ E] {n k : ℕ} (hn : Module.finrank ℝ E = n + 1)
     {A L : Geometry.SimplicialComplex ℝ E} [Finite A.faces]
@@ -383,8 +373,8 @@ theorem IsCombinatorialManifoldWithBoundary.exists_isPLHomeomorphOn_splittingDis
     exact (PiecewiseLinear.derivedNeighborhood A L).convexHull_subset_space
       ((mem_derivedNeighborhood_faces_iff_of_flag hΔ hne).mpr fun σ hσ => ⟨e, he, hc σ hσ⟩) hxu
   have hflag : ∀ {Δ : Finset (Finset E)}, IsFlag (PiecewiseLinear.barycentricSubdivision A) Δ →
-      Δ.Nonempty → ∀ {x : E}, x ∈ openSimplex (Δ.image fun s => s.centroid ℝ id) →
-      ∃ T ∈ Δ, (∀ σ ∈ Δ, σ ⊆ T) ∧ x ∈ openSimplex T ∧ x ∈ convexHull ℝ (T : Set E) ∧
+      Δ.Nonempty → ∀ {x : E}, x ∈ Analysis.Convex.openSimplex (Δ.image fun s => s.centroid ℝ id) →
+      ∃ T ∈ Δ, (∀ σ ∈ Δ, σ ⊆ T) ∧ x ∈ Analysis.Convex.openSimplex T ∧ x ∈ convexHull ℝ (T : Set E) ∧
         x ∈ (PiecewiseLinear.barycentricSubdivision A).space ∧ (∀ v, barycentricCoordinate
           (PiecewiseLinear.barycentricSubdivision A) v x = if v ∈ T then weights T x v else 0) ∧
         ∃ μ : Finset E → ℝ, (∀ σ ∈ Δ, 0 < μ σ) ∧ ∑ σ ∈ Δ, μ σ = 1 ∧
@@ -392,10 +382,10 @@ theorem IsCombinatorialManifoldWithBoundary.exists_isPLHomeomorphOn_splittingDis
     intro Δ hΔ hne x hx
     obtain ⟨T, hT, htop⟩ := hΔ.exists_top hne
     have hTA := hΔ.mem_faces hT
-    have hxTo : x ∈ openSimplex T := mem_openSimplex_top (PiecewiseLinear.barycentricSubdivision A)
+    have hxTo : x ∈ Analysis.Convex.openSimplex T := mem_openSimplex_top (PiecewiseLinear.barycentricSubdivision A)
       (centroid_mem_openSimplex_of_mem_faces (PiecewiseLinear.barycentricSubdivision A)) hΔ hT
       htop hx
-    have hxT : x ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hxTo
+    have hxT : x ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hxTo
     obtain ⟨μ, hμ0, hμ1, hμx⟩ := (mem_openSimplex_image_iff
       (hΔ.injOn (PiecewiseLinear.barycentricSubdivision A)
         (centroid_mem_openSimplex_of_mem_faces (PiecewiseLinear.barycentricSubdivision A)))).mp hx
@@ -446,12 +436,12 @@ theorem IsCombinatorialManifoldWithBoundary.exists_isPLHomeomorphOn_splittingDis
       exact hxfr.2 (mem_interior_derivedNeighborhood_of_barycentricCoordinate_lt (hNint (hDN hxD))
         hcL fun w hw => hlt w fun h => hw (by rw [h]; exact hcL))
     · exact (boundaryComplex _ _).convexHull_subset_space ((hbd u).mpr ⟨hu, hcu⟩)
-        (openSimplex_subset_convexHull u hxu)
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hxu)
   · intro x hx
     obtain ⟨u, hu, hxu⟩ := exists_face_mem_openSimplex _ hx
     obtain ⟨huD, hcu⟩ := (hbd u).mp hu
     have hxD : x ∈ (splittingDisk A e (hLA he)).space :=
-      (splittingDisk A e (hLA he)).convexHull_subset_space huD (openSimplex_subset_convexHull u hxu)
+      (splittingDisk A e (hLA he)).convexHull_subset_space huD (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hxu)
     refine ⟨hxD, subset_closure (hDN hxD), ?_⟩
     obtain ⟨Δ, hΔ, hne, rfl⟩ := splittingDisk_faces_subset A (hLA he) huD
     obtain ⟨hΔdual, hΔc⟩ := (mem_splittingDisk_faces_iff_of_flag (hLA he) hΔ hne).mp huD

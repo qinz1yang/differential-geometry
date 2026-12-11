@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+module
 
-/-!
-A real three-dimensional plane-circle product with a small circle has a normalized circle chart.
--/
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -52,7 +54,7 @@ theorem circleModel_rank (x : CircleModel) :
   rw [mfderiv_fst]
   exact fun v => ⟨(v, 0), rfl⟩
 
-private theorem circleModel_fst_smooth :
+theorem circleModel_fst_smooth :
     ContMDiff circleModelCorners 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞
       (Prod.fst : CircleModel → EuclideanSpace ℝ (Fin 2)) := contMDiff_fst
 
@@ -61,14 +63,14 @@ abbrev circleModelDomain : TopologicalSpace.Opens CircleModel :=
     (Prod.fst : CircleModel → EuclideanSpace ℝ (Fin 2))
       circleModel_fst_smooth.continuous.continuousOn 100
 
-def circleModelProjection : circleModelDomain → planeBallOpens 100 :=
+def circleModelProjection : circleModelDomain → DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := EuclideanSpace ℝ (Fin 2)) 100 :=
   diskPreimageMap (ball (0, (1 : Circle)) 200) isOpen_ball Prod.fst
     circleModel_fst_smooth.continuous.continuousOn 100
 
-def circleModelProductHomeomorph : circleModelDomain ≃ₜ (planeBallOpens 100 × Circle) where
+def circleModelProductHomeomorph : circleModelDomain ≃ₜ (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := EuclideanSpace ℝ (Fin 2)) 100 × Circle) where
   toFun x := (circleModelProjection x, x.val.2)
   invFun p := ⟨(p.1.val, p.2),
-    ⟨circleModel_mem_ball p.1.val p.2 (mem_planeBallOpens_iff.mp p.1.property),
+    ⟨circleModel_mem_ball p.1.val p.2 (DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mp p.1.property),
       p.1.property⟩⟩
   left_inv _x := rfl
   right_inv _p := rfl
@@ -84,7 +86,7 @@ theorem circleModelProjection_surjective : Surjective circleModelProjection := b
   intro z
   exact ⟨circleModelProductHomeomorph.symm (z, 1), rfl⟩
 
-theorem circleModelProjection_fibres (z : planeBallOpens 100) :
+theorem circleModelProjection_fibres (z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := EuclideanSpace ℝ (Fin 2)) 100) :
     IsCompact (circleModelProjection ⁻¹' {z}) ∧
       IsConnected (circleModelProjection ⁻¹' {z}) := by
   refine ⟨circleModelProjection_proper.isCompact_preimage isCompact_singleton, ?_⟩
@@ -137,20 +139,16 @@ def standardCircleChart : CircleChart circleModelCorners CircleModel where
     intro R hR hRr
     let instLocal : LocallyCompactSpace circleModelDomain :=
       circleModelDomain.isOpen.locallyCompactSpace
-    exact exists_trivialization_over_planeBall_of_proper circleModelProjection
+    exact DifferentialGeometry.Topology.FiberBundle.exists_trivialization_over_normedBallInner_of_proper circleModelProjection
       (contMDiff_diskPreimageMap isOpen_ball circleModel_fst_smooth.contMDiffOn 100)
       circleModelProjection_proper
       (fun x => surjective_mfderiv_diskPreimageMap isOpen_ball
         circleModel_fst_smooth.contMDiffOn (fun y hy => circleModel_rank y) 100 x) hR hRr
 
-theorem standardCircleChart_dimension :
-    Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) = 3 := by
-  simp
-
 theorem standardCircleChart_fibre :
     let f := diskPreimageMap (ball standardCircleChart.center 200) isOpen_ball
       standardCircleChart.coord standardCircleChart.contMDiffOn_coord.continuousOn 100
-    let z : planeBallOpens 100 := ⟨0, by simp [planeBallOpens]⟩
+    let z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := EuclideanSpace ℝ (Fin 2)) 100 := ⟨0, by simp [DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens]⟩
     let instFibre := DifferentialGeometry.Topology.Manifold.regularFiberChartedSpace f z
       standardCircleChart.contMDiff_restrict
       (fun x _hx => standardCircleChart.surjective_mfderiv_restrict x)
@@ -158,6 +156,7 @@ theorem standardCircleChart_fibre :
       𝓘(ℝ, Fin (Module.finrank ℝ
         (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) -
           Module.finrank ℝ (EuclideanSpace ℝ (Fin 2))) → ℝ)⟯ {x // f x = z}) :=
-  standardCircleChart.nonempty_circle_diffeomorph standardCircleChart_dimension _
+  standardCircleChart.nonempty_circle_diffeomorph
+    DifferentialGeometry.Analysis.finrank_euclideanTwo_prod_euclideanOne _
 
 end DifferentialGeometry.Geometry.Collapse

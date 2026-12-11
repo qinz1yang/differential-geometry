@@ -1,9 +1,14 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-open DifferentialGeometry.Geometry.Operator
+module
 
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -20,8 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma chartLeviCivitaGoodSet_image_isOpen (α : M) :
@@ -57,17 +60,17 @@ lemma chartLeviCivitaGoodSet_image_isOpen (α : M) :
   exact hsymm_cont.isOpen_inter_preimage hint_open hS_open
 
 def christoffelBlockCLM (i k : Fin (Module.finrank ℝ E)) : E →L[ℝ] E :=
-  (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).smulRight
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+  (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).smulRight
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
 
 def christoffelCorrectionCLM (g : SmoothRiemannianMetric I M)
     (α : M) (σ : Π x : M, TangentSpace I x) (x : M) : E →L[ℝ] E :=
   ∑ i : Fin (Module.finrank ℝ E),
     ∑ j : Fin (Module.finrank ℝ E),
       ∑ k : Fin (Module.finrank ℝ E),
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (chartESectionRepr (I := I) α σ x) j *
-            chartChristoffel (I := I) g α i j k (extChartAt I α x)) •
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x)) •
           christoffelBlockCLM (E := E) i k)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -78,11 +81,11 @@ lemma christoffelCorrectionCLM_apply
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           ∑ k : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) i *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr w) i *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                     (chartESectionRepr (I := I) α σ x)) j *
-                chartChristoffel (I := I) g α i j k (extChartAt I α x)) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
+                ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x)) •
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k := by
   classical
   unfold christoffelCorrectionCLM
   rw [sum_apply]
@@ -92,15 +95,15 @@ lemma christoffelCorrectionCLM_apply
   rw [sum_apply]
   refine Finset.sum_congr rfl (fun k _ => ?_)
   rw [smul_apply]
-  change ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (chartESectionRepr (I := I) α σ x) j *
-        chartChristoffel (I := I) g α i j k (extChartAt I α x)) •
+  change ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (chartESectionRepr (I := I) α σ x) j *
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x)) •
       christoffelBlockCLM (E := E) i k w =
     _
   unfold christoffelBlockCLM
   rw [ContinuousLinearMap.smulRight_apply]
-  change ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (chartESectionRepr (I := I) α σ x) j *
-        chartChristoffel (I := I) g α i j k (extChartAt I α x)) •
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) = _
+  change ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (chartESectionRepr (I := I) α σ x) j *
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x)) •
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr w) i • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) = _
   rw [smul_smul]
   congr 1
   ring
@@ -122,7 +125,7 @@ lemma christoffelCorrection_eq_christoffelCorrectionCLM
   refine Finset.sum_congr rfl (fun k _ => ?_)
   have hround :
       trivToE (I := I) α x (trivFromE (I := I) α x w) = w :=
-    trivToE_trivFromE (I := I) α hx w
+    (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx w
   rw [hround]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
@@ -179,16 +182,21 @@ lemma chartE_section_repr_contMDiffOn_goodSet
       (fun x : M => chartESectionRepr (I := I) α σ x)
       (chartLeviCivitaGoodSet (I := I) α) := by
   classical
-  set hgood_open : IsOpen (chartLeviCivitaGoodSet (I := I) α) :=
+  have hU : IsOpen (chartLeviCivitaGoodSet (I := I) α) :=
     chartLeviCivitaGoodSet_isOpen (I := I) α
-  intro x hx
-  have hx_base :
-      x ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
-  have hσ_at : ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞ (T% σ) x :=
-    hσ.contMDiffAt (hgood_open.mem_nhds hx)
-  have h := (contMDiffAt_section_iff_chartE I α σ (k := (⊤ : ℕ∞)) hx_base).mp hσ_at
-  exact h.contMDiffWithinAt
+  have hsub : chartLeviCivitaGoodSet (I := I) α ⊆
+      (trivializationAt E (TangentSpace I) α).baseSet :=
+    fun _ hx => chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
+  have h := (Bundle.Trivialization.contMDiffOn_section_iff
+    (e := trivializationAt E (TangentSpace I) α) hU hsub).mp hσ
+  change ContMDiffOn I 𝓘(ℝ, E) ∞
+    (fun x : M =>
+      (Bundle.Trivialization.continuousLinearMapAt ℝ
+        (trivializationAt E (TangentSpace I) α) x) (σ x))
+    (chartLeviCivitaGoodSet (I := I) α)
+  refine h.congr fun x hx => ?_
+  exact Bundle.Trivialization.continuousLinearMapAt_apply_of_mem
+    (R := ℝ) (e := trivializationAt E (TangentSpace I) α) (hsub hx) (σ x)
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartE_section_repr_basis_component_contMDiffOn
@@ -198,7 +206,7 @@ lemma chartE_section_repr_basis_component_contMDiffOn
     (j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun x : M =>
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (chartESectionRepr (I := I) α σ x)) j)
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (chartESectionRepr (I := I) α σ x)) j)
       (chartLeviCivitaGoodSet (I := I) α) := by
   classical
   have hbase :
@@ -207,8 +215,8 @@ lemma chartE_section_repr_basis_component_contMDiffOn
         (chartLeviCivitaGoodSet (I := I) α) :=
     chartE_section_repr_contMDiffOn_goodSet (I := I) α hσ
   have hcoord_clm : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
-    (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).contMDiff
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
+    (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).contMDiff
   intro x hx
   exact (hcoord_clm.contMDiffAt).comp_contMDiffWithinAt x (hbase x hx)
 
@@ -217,7 +225,7 @@ lemma chartChristoffel_contMDiffOn_goodSet
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j k : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
-      (fun x : M => chartChristoffel (I := I) g α i j k (extChartAt I α x))
+      (fun x : M => ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x))
       (chartLeviCivitaGoodSet (I := I) α) := by
   classical
   intro x hx
@@ -225,9 +233,9 @@ lemma chartChristoffel_contMDiffOn_goodSet
     chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hx
   have hφ_at : ContMDiffAt I 𝓘(ℝ, E) ∞ (extChartAt I α) x :=
     contMDiffAt_extChartAt' (I := I) (n := ∞) hx_source
-  have hΓ_chart : ContDiffAt ℝ ∞ (chartChristoffel (I := I) g α i j k)
+  have hΓ_chart : ContDiffAt ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k)
       (extChartAt I α x) := by
-    have hΓ_on : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α i j k)
+    have hΓ_on : ContDiffOn ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k)
         (interior (extChartAt I α).target) :=
       chartChristoffel_contDiffOn_interior (I := I) g α i j k
     have hxint :
@@ -256,8 +264,8 @@ lemma christoffelCorrectionCLM_contMDiffOn
     chartChristoffel_contMDiffOn_goodSet (I := I) g α i j k
   have hscalar : ContMDiffOn I 𝓘(ℝ) ∞
       (fun x : M =>
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (chartESectionRepr (I := I) α σ x)) j *
-        chartChristoffel (I := I) g α i j k (extChartAt I α x))
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (chartESectionRepr (I := I) α σ x)) j *
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α x))
       (chartLeviCivitaGoodSet (I := I) α) :=
     hrepr_smooth.mul hΓ_smooth
   have hblock_const : ContMDiffOn I 𝓘(ℝ, E →L[ℝ] E) ∞
@@ -328,8 +336,8 @@ lemma inCoordinates_chartLeviCivita_eq
         ((chartLeviCivita (I := I) g α σ x) (trivFromE (I := I) α x w)) := rfl
   rw [hLHS_unfold]
   rw [chartLeviCivita_apply (I := I) g α σ hx (trivFromE (I := I) α x w)]
-  rw [trivToE_trivFromE (I := I) α hx_base]
-  rw [trivToE_trivFromE (I := I) α hx_base]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base]
   rw [show christoffelCorrection (I := I) g α x
         (chartESectionRepr (I := I) α σ x) (trivFromE (I := I) α x w) =
       christoffelCorrectionCLM (I := I) g α σ x w from
@@ -372,7 +380,7 @@ theorem chartLeviCivita_contMDiffCovariantDerivativeOn
         (trivializationAt E (TangentSpace I) α).baseSet
       exact ⟨hx_base, hx_base⟩
     rw [(trivializationAt (E →L[ℝ] E)
-          (fun b : M => TangentSpace I b →L[ℝ] TangentSpace I b) α).contMDiffWithinAt_section
+          (fun b : M => TangentSpace I b →L[ℝ] TangentSpace I b) α).contMDiffWithinAt_section_iff
       (chartLeviCivitaGoodSet (I := I) α) hx_hom_base]
     refine ((h_sum x hx).congr_of_eventuallyEq ?_ ?_)
     · filter_upwards

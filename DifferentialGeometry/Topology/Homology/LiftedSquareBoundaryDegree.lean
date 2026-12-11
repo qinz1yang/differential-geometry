@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Relative.Basic
-import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
-import DifferentialGeometry.Topology.Homotopy.CubeCompactification
+module
+
+public import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set Module
 open scoped Simplicial Topology
@@ -101,7 +103,6 @@ theorem liftedSquareBoundaryLoopChain_boundary :
   exact (map_zero (ConcreteCategory.hom
     ((integralSingularChainMap (singularSubspaceInclusion liftedSquareBoundary)).f 0))).symm
 
-
 def liftedSquareFundamentalRelativeChain :
     integralSingularCoefficients ⟶
       (integralRelativeChains (liftedSquareBoundary.{u} : Set (liftedSquare.{u}))).X 2 :=
@@ -191,7 +192,6 @@ theorem exists_linearMap_liftedSquareBoundaryLoopClass_iff_exists_linearMap_lift
       exact LinearEquiv.symm_apply_apply _ _
     exact (congrArg ψ hsymm).trans hψ
 
-
 abbrev liftedSphereBasepoint : Set (liftedHomotopySphere.{u} 1) :=
   {ULift.up (cubeSphereBasepoint 1)}
 
@@ -263,7 +263,8 @@ theorem squareAffineSimplex_eq_iff (n : ℕ) (v v' : Fin (n + 1) → Square) :
   constructor
   · intro h
     have h' : squareAffineMap n v = squareAffineMap n v' := by
-      rw [← squareAffineSimplex_val, ← squareAffineSimplex_val, h]
+      simpa only [squareAffineSimplex, integralSingularSimplexEquiv, Equiv.apply_symm_apply]
+        using congrArg (integralSingularSimplexEquiv n Square) h
     funext j
     rw [← squareAffineMap_vertex n v j, ← squareAffineMap_vertex n v' j, h']
   · intro h
@@ -294,8 +295,6 @@ theorem squareFundamentalChain_ne_zero : squareFundamentalChain ≠ 0 := by
   simp only [Finsupp.sub_apply, Finsupp.single_eq_same, Finsupp.single_eq_of_ne hne,
     Finsupp.zero_apply, sub_zero] at hval
   exact one_ne_zero hval
-
-
 
 theorem liftedSquareFundamentalChain_ne_zero : liftedSquareFundamentalChain.{u} ≠ 0 := by
   intro hzero

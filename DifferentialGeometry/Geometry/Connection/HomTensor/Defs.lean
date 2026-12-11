@@ -1,0 +1,227 @@
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+
+@[expose] public section
+
+
+noncomputable section
+
+open Bundle Manifold Set IsManifold DifferentialGeometry.Geometry.TensorField
+open scoped Manifold Topology ContDiff BigOperators
+
+namespace DifferentialGeometry.Geometry.Connection
+
+section ModelFiber
+
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+
+def HomTensorRSModel (r a c : ℕ) (𝕜 : Type*) (E : Type*) [NontriviallyNormedField 𝕜]
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E] :=
+  TensorRSModel r a 𝕜 E →L[𝕜] TensorRSModel r c 𝕜 E
+
+instance homTensorRSModelNormedAddCommGroup (r a c : ℕ) :
+    NormedAddCommGroup (HomTensorRSModel r a c 𝕜 E) := by
+  unfold HomTensorRSModel
+  letI nsU : NormedSpace 𝕜 (TensorRSModel r a 𝕜 E) := tensorRSModelNormedSpace r a
+  letI nsV : NormedSpace 𝕜 (TensorRSModel r c 𝕜 E) := tensorRSModelNormedSpace r c
+  exact @ContinuousLinearMap.toNormedAddCommGroup 𝕜 𝕜
+    (TensorRSModel r a 𝕜 E) (TensorRSModel r c 𝕜 E) _ _ _ _ nsU nsV _ _
+
+instance homTensorRSModelNormedSpace (r a c : ℕ) :
+    NormedSpace 𝕜 (HomTensorRSModel r a c 𝕜 E) := by
+  unfold HomTensorRSModel
+  letI nsU : NormedSpace 𝕜 (TensorRSModel r a 𝕜 E) := tensorRSModelNormedSpace r a
+  letI nsV : NormedSpace 𝕜 (TensorRSModel r c 𝕜 E) := tensorRSModelNormedSpace r c
+  letI scc : SMulCommClass 𝕜 𝕜 (TensorRSModel r c 𝕜 E) := ContinuousLinearMap.smulCommClass
+  exact @ContinuousLinearMap.toNormedSpace 𝕜 𝕜
+    (TensorRSModel r a 𝕜 E) (TensorRSModel r c 𝕜 E) _ _ _ _ _ _ _ _ 𝕜 _ nsV scc
+
+noncomputable instance homTensorRSModel_finiteDimensional (r a c : ℕ) :
+    @FiniteDimensional 𝕜 (HomTensorRSModel r a c 𝕜 E) _
+      (homTensorRSModelNormedAddCommGroup r a c).toAddCommGroup
+      (homTensorRSModelNormedSpace r a c).toModule := by
+  let nsU : NormedSpace 𝕜 (TensorRSModel r a 𝕜 E) := tensorRSModelNormedSpace r a
+  let nsV : NormedSpace 𝕜 (TensorRSModel r c 𝕜 E) := tensorRSModelNormedSpace r c
+  have iUf : FiniteDimensional 𝕜 (TensorRSModel r a 𝕜 E) := tensorRSModel_finiteDimensional r a
+  have iVf : FiniteDimensional 𝕜 (TensorRSModel r c 𝕜 E) := tensorRSModel_finiteDimensional r c
+  unfold HomTensorRSModel
+  exact ContinuousLinearMap.finiteDimensional
+
+end ModelFiber
+
+section SpaceFiber
+
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
+
+abbrev HomTensorRSSpace (r a c : ℕ) (I : ModelWithCorners 𝕜 E H) [IsManifold I 1 M] (x : M) : Type
+    _ :=
+  TensorRSSpace r a I x →L[𝕜] TensorRSSpace r c I x
+
+noncomputable instance homTensorRSBundleTopology (r a c : ℕ) :
+    TopologicalSpace (TotalSpace (HomTensorRSModel r a c 𝕜 E)
+      (fun x : M => HomTensorRSSpace r a c I x)) :=
+  Bundle.ContinuousLinearMap.topologicalSpaceTotalSpace (RingHom.id 𝕜)
+    (TensorRSModel r a 𝕜 E) (fun x : M => TensorRSSpace r a I x)
+    (TensorRSModel r c 𝕜 E) (fun x : M => TensorRSSpace r c I x)
+
+noncomputable instance homTensorRSBundleFiber (r a c : ℕ) :
+    @FiberBundle M (HomTensorRSModel r a c 𝕜 E) _ (by infer_instance : TopologicalSpace _)
+      (fun x : M => HomTensorRSSpace r a c I x)
+      (homTensorRSBundleTopology r a c) _ :=
+  Bundle.ContinuousLinearMap.fiberBundle (RingHom.id 𝕜)
+    (TensorRSModel r a 𝕜 E) (fun x : M => TensorRSSpace r a I x)
+    (TensorRSModel r c 𝕜 E) (fun x : M => TensorRSSpace r c I x)
+
+noncomputable instance homTensorRSBundle_vector (r a c : ℕ) :
+    @VectorBundle 𝕜 M (HomTensorRSModel r a c 𝕜 E) (fun x : M => HomTensorRSSpace r a c I x) _
+      (fun x => by infer_instance) (fun x => by infer_instance)
+      (homTensorRSModelNormedAddCommGroup r a c) (homTensorRSModelNormedSpace r a c) _
+      (homTensorRSBundleTopology r a c) _
+      (homTensorRSBundleFiber r a c) :=
+  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id 𝕜)
+    (TensorRSModel r a 𝕜 E) (fun x : M => TensorRSSpace r a I x)
+    (TensorRSModel r c 𝕜 E) (fun x : M => TensorRSSpace r c I x)
+
+noncomputable instance homTensorRSBundle_smooth (n : WithTop ℕ∞)
+    [IsManifold I (n + 1) M] (r a c : ℕ) :
+    @ContMDiffVectorBundle n 𝕜 M (HomTensorRSModel r a c 𝕜 E)
+      (fun x : M => HomTensorRSSpace r a c I x)
+      _ E _ _ H _ I _ _ _ _ _ _
+      (homTensorRSBundleTopology r a c) _
+      (homTensorRSBundleFiber r a c)
+      (homTensorRSBundle_vector r a c) :=
+  ContMDiffVectorBundle.continuousLinearMap
+
+end SpaceFiber
+
+section CovDeriv
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [CompleteSpace E]
+variable {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+variable (M : Type*) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M]
+
+open CovariantDerivative
+
+noncomputable def homTensorRSCovariantDerivative (r a c : ℕ)
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
+    [ContMDiffCovariantDerivative cov ∞] :
+    CovariantDerivative I (HomTensorRSModel r a c ℝ E)
+      (fun x : M => HomTensorRSSpace r a c I x) :=
+  HomBundle.Basic.homBundleCovariantDerivative I M
+    (TensorRSModel r a ℝ E) (fun x : M => TensorRSSpace r a I x)
+    (TensorRSModel r c ℝ E) (fun x : M => TensorRSSpace r c I x)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r a cov)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r c cov)
+
+noncomputable instance homTensorRSCovariantDerivative_contMDiff (r a c : ℕ)
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
+    [ContMDiffCovariantDerivative cov ∞] :
+    ContMDiffCovariantDerivative (homTensorRSCovariantDerivative I M r a c cov) ∞ :=
+  HomBundle.Basic.homBundleCovariantDerivative_contMDiff I M
+    (TensorRSModel r a ℝ E) (fun x : M => TensorRSSpace r a I x)
+    (TensorRSModel r c ℝ E) (fun x : M => TensorRSSpace r c I x)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r a cov)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r c cov)
+
+omit [CompleteSpace E] in
+theorem homTensorRSCovariantDerivative_section_contMDiffOn (r a c : ℕ)
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
+    [ContMDiffCovariantDerivative cov ∞]
+    (Ψ : Π x : M, HomTensorRSSpace r a c I x)
+    (hΨ : ContMDiff I (I.prod 𝓘(ℝ, HomTensorRSModel r a c ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (HomTensorRSModel r a c ℝ E)
+        (E := fun z : M => HomTensorRSSpace r a c I z) x (Ψ x))) :
+    ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] HomTensorRSModel r a c ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (E →L[ℝ] HomTensorRSModel r a c ℝ E)
+        (E := fun z : M => TangentSpace I z →L[ℝ] HomTensorRSSpace r a c I z) x
+        ((homTensorRSCovariantDerivative I M r a c cov).toFun Ψ x)) Set.univ := by
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  have h_le : ((∞ : WithTop ℕ∞) + 1) ≤ (∞ : WithTop ℕ∞) := by rw [ENat.coe_top_add_one]
+  exact ((homTensorRSCovariantDerivative_contMDiff I M r a c cov).contMDiff).contMDiff
+    (σ := Ψ) ((hΨ.of_le h_le).contMDiffOn)
+
+omit [CompleteSpace E] in
+theorem homTensorRSCovariantDerivative_apply (r a c : ℕ)
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
+    [ContMDiffCovariantDerivative cov ∞]
+    (Ψ : Cₛ^∞⟮I; HomTensorRSModel r a c ℝ E, (fun x : M => HomTensorRSSpace r a c I x)⟯)
+    (W : Cₛ^∞⟮I; TensorRSModel r a ℝ E, (fun x : M => TensorRSSpace r a I x)⟯)
+    (x : M) (v : TangentSpace I x) :
+    (show TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x from
+        homTensorRSCovariantDerivative I M r a c cov Ψ x v) (W x) =
+      TensorNabla.TensorRS.tensorRSCovariantDerivative I M r c cov
+        (fun y =>
+          (show TensorRSSpace r a I y →L[ℝ] TensorRSSpace r c I y from Ψ y) (W y)) x v -
+      (show TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x from Ψ x)
+        (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r a cov W x v) :=
+  HomBundle.Basic.homBundleCovariantDerivative_apply I M
+    (TensorRSModel r a ℝ E) (fun x : M => TensorRSSpace r a I x)
+    (TensorRSModel r c ℝ E) (fun x : M => TensorRSSpace r c I x)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r a cov)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r c cov)
+    Ψ W x v
+
+omit [CompleteSpace E] in
+theorem homTensorRSCovariantDerivative_apply_of_mdifferentiableAt (r a c : ℕ)
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
+    [ContMDiffCovariantDerivative cov ∞]
+    (Ψ : Π x : M, TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x)
+    (W : Π x : M, TensorRSSpace r a I x)
+    (V_field : Π x : M, TangentSpace I x)
+    {x : M}
+    (hΨ : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r a ℝ E →L[ℝ] TensorRSModel r c ℝ E))
+      (fun y : M => TotalSpace.mk' (TensorRSModel r a ℝ E →L[ℝ] TensorRSModel r c ℝ E)
+        (E := fun z : M => TensorRSSpace r a I z →L[ℝ] TensorRSSpace r c I z) y (Ψ y)) x)
+    (hW : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r a ℝ E))
+      (fun y : M => TotalSpace.mk' (TensorRSModel r a ℝ E)
+        (E := fun z : M => TensorRSSpace r a I z) y (W y)) x)
+    (hV : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
+      (fun y : M => TotalSpace.mk' E
+        (E := fun z : M => TangentSpace I z) y (V_field y)) x) :
+    (show TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x from
+        homTensorRSCovariantDerivative I M r a c cov Ψ x (V_field x)) (W x) =
+      TensorNabla.TensorRS.tensorRSCovariantDerivative I M r c cov
+        (fun y =>
+          (show TensorRSSpace r a I y →L[ℝ] TensorRSSpace r c I y from Ψ y) (W y))
+          x (V_field x) -
+      (show TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x from Ψ x)
+        (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r a cov W x (V_field x)) :=
+  HomBundle.Basic.homBundleCovariantDerivative_apply_of_mdifferentiableAt I M
+    (TensorRSModel r a ℝ E) (fun y : M => TensorRSSpace r a I y)
+    (TensorRSModel r c ℝ E) (fun y : M => TensorRSSpace r c I y)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r a cov)
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r c cov)
+    Ψ hΨ hV hW
+
+end CovDeriv
+
+end DifferentialGeometry.Geometry.Connection
+
+end

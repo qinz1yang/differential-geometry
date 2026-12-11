@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-import DifferentialGeometry.Tensor.RSTensor.Reindexing.CovariantSlot
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+public import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Estimates
 
-open Bundle Manifold
+open _root_.Bundle Manifold
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -15,30 +19,30 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem normSq0S_covGradBundleEquiv_smulRight
     (g : SmoothRiemannianMetric I M) (x : M) {r s : ℕ}
     (α : TangentSpace I x →L[ℝ] ℝ)
-    (T : TensorRSSpace r s I x) (D : Tensor0SSpace r I x) :
-    normSq0S (I := I) g x (s + 1)
-      ((covGradBundleEquiv (I := I) r s x
+    (T : TensorField.TensorRSSpace r s I x) (D : TensorField.Tensor0SSpace r I x) :
+    FiberMetric.normSq0S (I := I) g x (s + 1)
+      ((TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) r s x
         (α.smulRight T))
         D) =
-      normSq0S (I := I) g x 1 (dualToCotangent (I := I) α.toLinearMap) *
-        normSq0S (I := I) g x s (T D) := by
+      FiberMetric.normSq0S (I := I) g x 1 (TensorInner.Cotangent.dualToCotangent (I := I) α.toLinearMap) *
+        FiberMetric.normSq0S (I := I) g x s (T D) := by
   classical
-  let A := dualToCotangent (I := I) α.toLinearMap
+  let A := TensorInner.Cotangent.dualToCotangent (I := I) α.toLinearMap
   let e : Fin (1 + s) ≃ Fin (s + 1) := finCongr (Nat.add_comm 1 s)
   have heq :
-      (covGradBundleEquiv (I := I) r s x
+      (TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) r s x
         (α.smulRight T)) D =
-      (Tensor0SSpace.product A (T D)).domDomCongr e := by
-    apply tensor0SSpace_ext
+      (TensorField.Tensor0SSpace.product A (T D)).domDomCongr e := by
+    apply TensorField.tensor0SSpace_ext
     intro v
-    change Tensor0SSpace.eval
-      ((covGradBundleEquiv (I := I) r s x
+    change TensorField.Tensor0SSpace.eval
+      ((TensorField.Reindexing.CovariantSlot.covGradBundleEquiv (I := I) r s x
         (α.smulRight T))
         D) v = _
-    rw [covGradBundleEquiv_apply_eval, ContinuousLinearMap.smulRight_apply,
-      TensorRSSpace.smul_apply]
+    rw [TensorField.Reindexing.covGradBundleEquiv_apply_eval, ContinuousLinearMap.smulRight_apply,
+      _root_.smul_apply]
     change α (v 0) * (T D) (Matrix.vecTail v) = _
-    rw [Tensor0SSpace.domDomCongr_apply, Tensor0SSpace.product_apply]
+    rw [TensorField.Tensor0SSpace.domDomCongr_apply, TensorField.Tensor0SSpace.product_apply]
     have hhead : (fun i : Fin 1 => v (e (Fin.castAdd s i))) = fun _ => v 0 := by
       funext i
       fin_cases i
@@ -53,9 +57,9 @@ theorem normSq0S_covGradBundleEquiv_smulRight
       A (fun i => v (e (Fin.castAdd s i))) * (T D) (fun i => v (e (Fin.natAdd 1 i)))
     rw [hhead, htail]
     simp [A]
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
-  have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  obtain ⟨basis, hON⟩ := Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv := Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   rw [heq, normSq0S_domDomCongr (I := I) g x basis hinv e,
     normSq0S_prod (I := I) g x basis hinv]
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.Metric.TensorInner.Estimates

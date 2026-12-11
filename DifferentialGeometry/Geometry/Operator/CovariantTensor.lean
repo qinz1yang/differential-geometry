@@ -1,17 +1,17 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Operator
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -40,9 +40,9 @@ def metricNabla0S (g : SmoothRiemannianMetric I M)
       (n := (∞ : WithTop ℕ∞)) s) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1) :=
-  totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
+  Connection.TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
     (metricCov (I := I) g) T
-    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) s
+    (Connection.TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) s
       (metricCov (I := I) g) (metricCov_smooth (I := I) g) T)
 
 omit [SigmaCompactSpace M] in
@@ -50,7 +50,7 @@ omit [SigmaCompactSpace M] in
     (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) :
     metricNabla0S (I := I) g T x =
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
+      Connection.TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
         (metricCov (I := I) g) T x := rfl
 
 omit [SigmaCompactSpace M] in
@@ -64,7 +64,7 @@ theorem metricNabla0S_add (g : SmoothRiemannianMetric I M)
       (metricNabla0S (I := I) g T + metricNabla0S (I := I) g U) x
         = metricNabla0S (I := I) g T x + metricNabla0S (I := I) g U x := rfl
   rw [hsplit]
-  exact totalNabla0SFun_add (I := I) (M := M) (metricCov (I := I) g) T U x
+  exact Connection.TensorNabla.Iterated.totalNabla0SFun_add (I := I) (M := M) (metricCov (I := I) g) T U x
 
 omit [SigmaCompactSpace M] in
 theorem metricNabla0S_smul (g : SmoothRiemannianMetric I M) (c : Real)
@@ -75,7 +75,7 @@ theorem metricNabla0S_smul (g : SmoothRiemannianMetric I M) (c : Real)
   have hsplit :
       (c • metricNabla0S (I := I) g T) x = c • (metricNabla0S (I := I) g T x) := rfl
   rw [hsplit]
-  exact totalNabla0SFun_smul (I := I) (M := M) (metricCov (I := I) g) c T x
+  exact Connection.TensorNabla.Iterated.totalNabla0SFun_smul (I := I) (M := M) (metricCov (I := I) g) c T x
 
 omit [SigmaCompactSpace M] in
 theorem metricNabla0S_sub (g : SmoothRiemannianMetric I M)
@@ -137,4 +137,27 @@ theorem covDiv0SField_sub (g : SmoothRiemannianMetric I M)
 
 end Operators
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Operator
+
+namespace DifferentialGeometry.Geometry.Operator
+
+open scoped ContDiff
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+variable [FiniteDimensional Real E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable [T2Space M]
+variable {s : ℕ}
+
+theorem roughLap0SField_sub (g : SmoothRiemannianMetric I M)
+    (T U : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s) :
+    roughLap0SField (I := I) g (T - U) =
+      roughLap0SField (I := I) g T - roughLap0SField (I := I) g U := by
+  rw [roughLap0SField, roughLap0SField, roughLap0SField, metricNabla0S_sub,
+    covDiv0SField_sub]
+
+end DifferentialGeometry.Geometry.Operator

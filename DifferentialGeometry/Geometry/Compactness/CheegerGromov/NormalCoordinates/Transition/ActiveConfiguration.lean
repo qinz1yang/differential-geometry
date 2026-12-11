@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Construction.Fill
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Construction.Fill
+
+public section
 
 section
 
@@ -7,7 +10,7 @@ noncomputable section
 open Filter Set
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [HasContDiffBump E]
@@ -17,14 +20,14 @@ theorem stageFill_fixed_convergence
     {J Jbar : E → E} {R : ℕ → E → E}
     (hJ : ContDiffOn ℝ ∞ J U)
     (hJbar : ContDiffOn ℝ ∞ Jbar (Metric.ball 0 (8 * lam)))
-    (hR : MapCInfConvergenceOnCompacts (Metric.ball 0 (8 * lam)) R Jbar)
+    (hR : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 (8 * lam)) R Jbar)
     (hRC : ∀ᶠ k in atTop, ContDiffOn ℝ ∞ (R k) (Metric.ball 0 (8 * lam)))
     (hinv : ∀ z ∈ U, J z ∈ Metric.ball 0 (8 * lam) → Jbar (J z) = z) :
-    MapCInfConvergenceOnCompacts U (fun k => stageFill lam hlam J (R k)) id ∧
-      ∀ᶠ k in atTop, ContDiffOn ℝ ∞ (stageFill lam hlam J (R k)) U := by
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U (fun k => Gluing.CenterMap.Construction.stageFill lam hlam J (R k)) id ∧
+      ∀ᶠ k in atTop, ContDiffOn ℝ ∞ (Gluing.CenterMap.Construction.stageFill lam hlam J (R k)) U := by
   obtain ⟨N, hN⟩ := eventually_atTop.mp hRC
   let R' : ℕ → E → E := fun k => if N ≤ k then R k else Jbar
-  have hR' : MapCInfConvergenceOnCompacts (Metric.ball 0 (8 * lam)) R' Jbar := by
+  have hR' : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 (8 * lam)) R' Jbar := by
     apply hR.congr_eventually Metric.isOpen_ball
     · filter_upwards [eventually_ge_atTop N] with k hk z hz
       simp only [R', ite_eq_left hk]
@@ -34,8 +37,8 @@ theorem stageFill_fixed_convergence
     by_cases hk : N ≤ k
     · simpa only [R', ite_eq_left hk] using hN k hk
     · simpa only [R', ite_eq_right hk] using hJbar
-  have hfill := stageFill_convergence lam hlam hU
-    (mapCInfConvergence_const J) hR' (fun _ => hJ) hJ hR'C hJbar hinv
+  have hfill := Gluing.CenterMap.Construction.stageFill_convergence lam hlam hU
+    (Analysis.Calculus.MapConvergence.mapCInfConvergence_const J) hR' (fun _ => hJ) hJ hR'C hJbar hinv
     id id tendsto_id tendsto_id
   constructor
   · apply hfill.congr_eventually hU
@@ -43,11 +46,11 @@ theorem stageFill_fixed_convergence
       simp only [R', ite_eq_left hk, id_eq]
     · exact eqOn_refl _ _
   · filter_upwards [hRC] with k hk
-    exact safeFill_smooth (activityBump lam hlam).contDiff
-      (safetyBump lam hlam).radial_contDiff hJ hk
-      (fun z _ => stageClamp_mapsTo lam hlam (mem_univ (J z)))
+    exact Gluing.CenterMap.Construction.safeFill_smooth (Gluing.CenterMap.Construction.activityBump lam hlam).contDiff
+      (Gluing.CenterMap.Construction.safetyBump lam hlam).radial_contDiff hJ hk
+      (fun z _ => Gluing.CenterMap.Construction.stageClamp_mapsTo lam hlam (mem_univ (J z)))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition
 
 end
 
@@ -59,7 +62,7 @@ noncomputable section
 open Filter Set
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [HasContDiffBump E]
@@ -70,41 +73,41 @@ theorem exists_smooth_active_coordinate_fill
     (mu : E → ι → ℝ) (J Jbar : ι → E → E) (R : ι → ℕ → E → E)
     (hJ : ∀ i, ContDiffOn ℝ ∞ (J i) U)
     (hJbar : ∀ i, ContDiffOn ℝ ∞ (Jbar i) (Metric.ball 0 (8 * lam)))
-    (hR : ∀ i, MapCInfConvergenceOnCompacts (Metric.ball 0 (8 * lam)) (R i) (Jbar i))
+    (hR : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 (8 * lam)) (R i) (Jbar i))
     (hRC : ∀ i, ∀ᶠ k in atTop, ContDiffOn ℝ ∞ (R i k) (Metric.ball 0 (8 * lam)))
     (hinv : ∀ i z, z ∈ U → J i z ∈ Metric.ball 0 (8 * lam) → Jbar i (J i z) = z)
     (hactive : ∀ z ∈ U, ∀ i, mu z i ≠ 0 → J i z ∈ Metric.closedBall 0 (6 * lam)) :
     ∃ xi : ℕ → E → ι → E,
       (∀ k, ContDiffOn ℝ ∞ (xi k) U) ∧
-      MapCInfConvergenceOnCompacts U xi (fun z _ => z) ∧
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U xi (fun z _ => z) ∧
       ∀ᶠ k in atTop, ∀ z ∈ U, ∀ i, mu z i ≠ 0 → xi k z i = R i k (J i z) := by
-  have hfill : ∀ i, MapCInfConvergenceOnCompacts U
-      (fun k => stageFill lam hlam (J i) (R i k)) id ∧
-      ∀ᶠ k in atTop, ContDiffOn ℝ ∞ (stageFill lam hlam (J i) (R i k)) U :=
+  have hfill : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
+      (fun k => Gluing.CenterMap.Construction.stageFill lam hlam (J i) (R i k)) id ∧
+      ∀ᶠ k in atTop, ContDiffOn ℝ ∞ (Gluing.CenterMap.Construction.stageFill lam hlam (J i) (R i k)) U :=
     fun i => stageFill_fixed_convergence lam hlam hU (hJ i) (hJbar i) (hR i) (hRC i) (hinv i)
   have htail : ∀ᶠ k in atTop, ∀ i,
-      ContDiffOn ℝ ∞ (stageFill lam hlam (J i) (R i k)) U :=
+      ContDiffOn ℝ ∞ (Gluing.CenterMap.Construction.stageFill lam hlam (J i) (R i k)) U :=
     Filter.eventually_all.mpr (fun i => (hfill i).2)
   obtain ⟨N, hN⟩ := eventually_atTop.mp htail
   let xi : ℕ → E → ι → E := fun k z i =>
-    if N ≤ k then stageFill lam hlam (J i) (R i k) z else z
+    if N ≤ k then Gluing.CenterMap.Construction.stageFill lam hlam (J i) (R i k) z else z
   have hxic : ∀ i k, ContDiffOn ℝ ∞ (fun z => xi k z i) U := by
     intro i k
     by_cases hk : N ≤ k
     · simpa only [xi, ite_eq_left hk] using hN k hk i
     · simp only [xi, ite_eq_right hk]
       exact contDiffOn_id
-  have hxiconv : ∀ i, MapCInfConvergenceOnCompacts U (fun k z => xi k z i) id := by
+  have hxiconv : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U (fun k z => xi k z i) id := by
     intro i
     apply (hfill i).1.congr_eventually hU
     · filter_upwards [eventually_ge_atTop N] with k hk z hz
       simp only [xi, ite_eq_left hk]
     · exact eqOn_refl _ _
   refine ⟨xi, (fun k => contDiffOn_pi.mpr (fun i => hxic i k)),
-    mapCInfConvergence_pi hU hxiconv hxic (fun _ => contDiffOn_id), ?_⟩
+    Analysis.Calculus.MapConvergence.mapCInfConvergence_pi hU hxiconv hxic (fun _ => contDiffOn_id), ?_⟩
   filter_upwards [eventually_ge_atTop N] with k hk z hz i hi
   simp only [xi, ite_eq_left hk]
-  exact stageFill_eq_of_image_mem_closedBall lam hlam (J i) (R i k) (hactive z hz i hi)
+  exact Gluing.CenterMap.Construction.stageFill_eq_of_image_mem_closedBall lam hlam (J i) (R i k) (hactive z hz i hi)
 
 theorem exists_smooth_active_configuration
     (lam : ℝ) (hlam : 0 < lam) {U : Set E} (hU : IsOpen U)
@@ -112,22 +115,22 @@ theorem exists_smooth_active_configuration
     (J Jbar : ι → E → E) (R : ι → ℕ → E → E)
     (hJ : ∀ i, ContDiffOn ℝ ∞ (J i) U)
     (hJbar : ∀ i, ContDiffOn ℝ ∞ (Jbar i) (Metric.ball 0 (8 * lam)))
-    (hR : ∀ i, MapCInfConvergenceOnCompacts (Metric.ball 0 (8 * lam)) (R i) (Jbar i))
+    (hR : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 (8 * lam)) (R i) (Jbar i))
     (hRC : ∀ i, ∀ᶠ k in atTop, ContDiffOn ℝ ∞ (R i k) (Metric.ball 0 (8 * lam)))
     (hinv : ∀ i z, z ∈ U → J i z ∈ Metric.ball 0 (8 * lam) → Jbar i (J i z) = z)
     (hactive : ∀ z ∈ U, ∀ i, mu z i ≠ 0 → J i z ∈ Metric.closedBall 0 (6 * lam)) :
     ∃ xi : ℕ → E → ι → E,
       (∀ k, ContDiffOn ℝ ∞ (fun z => (mu z, xi k z)) U) ∧
-      MapCInfConvergenceOnCompacts U (fun k z => (mu z, xi k z))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U (fun k z => (mu z, xi k z))
         (fun z => (mu z, fun _ => z)) ∧
       ∀ᶠ k in atTop, ∀ z ∈ U, ∀ i, mu z i ≠ 0 → xi k z i = R i k (J i z) := by
   obtain ⟨xi, hxiC, hxi, hactive⟩ := exists_smooth_active_coordinate_fill
     lam hlam hU mu J Jbar R hJ hJbar hR hRC hinv hactive
   refine ⟨xi, (fun k => hmu.prodMk (hxiC k)), ?_, hactive⟩
-  exact mapCInfConvergence_prodMk hU (mapCInfConvergence_const mu) hxi
+  exact Analysis.Calculus.MapConvergence.mapCInfConvergence_prodMk hU (Analysis.Calculus.MapConvergence.mapCInfConvergence_const mu) hxi
     (fun _ => hmu) hmu hxiC (contDiffOn_pi.mpr fun _ => contDiffOn_id)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition
 
 end
 
@@ -139,9 +142,9 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -168,10 +171,10 @@ theorem exists_smooth_active_configuration
         (fun z => (mu z, fun _ => z)) ∧
       ∀ᶠ k in atTop, ∀ z ∈ U, ∀ i, mu z i ≠ 0 →
         xi k z i = (c k).hom.symm ((d i k).hom (J i z)) := by
-  exact CheegerGromovCompactness.exists_smooth_active_configuration lam hlam hU mu hmu
+  exact Compactness.CheegerGromov.NormalCoordinates.Transition.exists_smooth_active_configuration lam hlam hU mu hmu
     J Jbar (fun i k => (d i k).transition (c k)) hJ hJbar hR hRC hinv hactive
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
@@ -183,7 +186,7 @@ noncomputable section
 open Filter Set
 open scoped ContDiff Topology Manifold
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -195,13 +198,13 @@ theorem exists_smooth_active_configuration_sub_const
     (J Jbar : ι → E → E) (R : ι → ℕ → E → E)
     (hJ : ∀ i, ContDiffOn ℝ ∞ (J i) U)
     (hJbar : ∀ i, ContDiffOn ℝ ∞ (Jbar i) (Metric.ball 0 (8 * lam)))
-    (hR : ∀ i, MapCInfConvergenceOnCompacts (Metric.ball 0 (8 * lam)) (R i) (Jbar i))
+    (hR : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 (8 * lam)) (R i) (Jbar i))
     (hRC : ∀ i, ∀ᶠ k in atTop, ContDiffOn ℝ ∞ (R i k) (Metric.ball 0 (8 * lam)))
     (hinv : ∀ i z, z ∈ U → J i z ∈ Metric.ball 0 (8 * lam) → Jbar i (J i z) = z)
     (hactive : ∀ z ∈ U, ∀ i, mu z i ≠ 0 → J i z ∈ Metric.closedBall 0 (6 * lam)) :
     ∃ xi : ℕ → E → ι → E,
       (∀ k, ContDiffOn ℝ ∞ (fun z => (mu z, xi k z)) U) ∧
-      MapCInfConvergenceOnCompacts U (fun k z => (mu z, xi k z))
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U (fun k z => (mu z, xi k z))
         (fun z => (mu z, fun _ => z - a)) ∧
       ∀ᶠ k in atTop, ∀ z ∈ U, ∀ i, mu z i ≠ 0 →
         xi k z i = -a + R i k (J i z) := by
@@ -216,7 +219,7 @@ theorem exists_smooth_active_configuration_sub_const
   · intro k
     exact hA.comp_contDiffOn (hxiC k)
   · have hconv := hxi.comp_of_finiteDimensional hU isOpen_univ
-      (mapCInfConvergence_const A) hxiC hInf
+      (Analysis.Calculus.MapConvergence.mapCInfConvergence_const A) hxiC hInf
       (fun _ => hA.contDiffOn) hA.contDiffOn
       (fun _ _ => mem_univ _) (fun _ _ _ => mem_univ _)
     apply hconv.congr hU
@@ -233,11 +236,11 @@ theorem exists_smooth_active_configuration_sub_const
   · filter_upwards [hxiActive] with k hk z hz i hi
     exact congrArg (fun y => -a + y) (hk z hz i hi)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -264,11 +267,11 @@ theorem exists_smooth_active_configuration_sub_const
         (fun z => (mu z, fun _ => z - a)) ∧
       ∀ᶠ k in atTop, ∀ z ∈ U, ∀ i, mu z i ≠ 0 →
         xi k z i = -a + (c k).inv ((d i k).hom (J i z)) := by
-  exact CheegerGromovCompactness.exists_smooth_active_configuration_sub_const
+  exact Compactness.CheegerGromov.NormalCoordinates.Transition.exists_smooth_active_configuration_sub_const
     a lam hlam hU mu hmu J Jbar (fun i k => (d i k).transition (c k))
     hJ hJbar hR hRC hinv hactive
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
@@ -279,7 +282,7 @@ section
 noncomputable section
 open Filter Set
 open scoped ContDiff Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {ι : Type*} [Fintype ι]
 theorem exists_translated_active_configuration_of_near
     (a : E) (j : ι) (rho : ℝ) (hrho : 0 < rho) (near : ι → ι → Bool)
@@ -287,19 +290,19 @@ theorem exists_translated_active_configuration_of_near
     (mu : E → ι → ℝ) (hmu : ContDiffOn ℝ ∞ mu (Metric.ball 0 (rho / 8)))
     (hJraw : ∀ i h, ContDiffOn ℝ ∞ (Jraw i h) (Metric.ball 0 (rho / 2)))
     (hJbarRaw : ∀ i h, ContDiffOn ℝ ∞ (JbarRaw i h) (Metric.ball 0 (rho / 2)))
-    (hRraw : ∀ i h, MapCInfConvergenceOnCompacts (Metric.ball 0 (rho / 2)) (Rraw i h) (JbarRaw i h))
+    (hRraw : ∀ i h, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 (rho / 2)) (Rraw i h) (JbarRaw i h))
     (hRrawC : ∀ i h, ∀ᶠ k in atTop, ContDiffOn ℝ ∞ (Rraw i h k) (Metric.ball 0 (rho / 2)))
     (hinverse : ∀ i h z, z ∈ Metric.ball 0 (rho / 8) → JbarRaw i h (Jraw i h z) = z)
     (hactive : ∀ z ∈ Metric.ball 0 (rho / 8), ∀ i, mu z i ≠ 0 → ∃ h : near j i = true, Jraw i h z ∈ Metric.ball 0 (rho / 8)) :
     ∃ xi : ℕ → E → ι → E,
       (∀ k, ContDiffOn ℝ ∞ (fun z => (mu z, xi k z)) (Metric.ball 0 (rho / 8))) ∧
-      MapCInfConvergenceOnCompacts (Metric.ball 0 (rho / 8)) (fun k z => (mu z, xi k z)) (fun z => (mu z, fun _ => z - a)) ∧
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 (rho / 8)) (fun k z => (mu z, xi k z)) (fun z => (mu z, fun _ => z - a)) ∧
       ∀ᶠ k in atTop, ∀ z ∈ Metric.ball 0 (rho / 8), ∀ i (h : near j i = true), mu z i ≠ 0 → xi k z i = -a + Rraw i h k (Jraw i h z) := by
   let lam : ℝ := rho / 16
   have hlam : 0 < lam := div_pos hrho (by norm_num)
   have hlam8 : 8 * lam = rho / 2 := by dsimp only [lam]; ring
   have hlam6 : 6 * lam = 3 * rho / 8 := by dsimp only [lam]; ring
-  have hball : Metric.ball (0 : E) (rho / 8) ⊆ Metric.ball 0 (rho / 2) := Metric.ball_subset_ball (by linarith)
+  have hball : Metric.ball (0 : E) (rho / 8) ⊆ Metric.ball 0 (rho / 2) := _root_.Metric.ball_subset_ball (by linarith)
   let U : Set E := Metric.ball 0 (rho / 8)
   let J : ι → E → E := fun i => if h : near j i = true then Jraw i h else id
   let Jbar : ι → E → E := fun i => if h : near j i = true then JbarRaw i h else id
@@ -312,10 +315,10 @@ theorem exists_translated_active_configuration_of_near
     intro i; by_cases hi : near j i = true
     · simpa only [Jbar, dite_eq_left hi, hlam8] using hJbarRaw i hi
     · simpa only [Jbar, dite_eq_right hi] using (contDiffOn_id : ContDiffOn ℝ ∞ (id : E → E) (Metric.ball 0 (8 * lam)))
-  have hR : ∀ i, MapCInfConvergenceOnCompacts (Metric.ball 0 (8 * lam)) (R i) (Jbar i) := by
+  have hR : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 (8 * lam)) (R i) (Jbar i) := by
     intro i; by_cases hi : near j i = true
     · simpa only [R, Jbar, dite_eq_left hi, hlam8] using hRraw i hi
-    · simpa only [R, Jbar, dite_eq_right hi] using (mapCInfConvergence_const (U := Metric.ball 0 (8 * lam)) (id : E → E))
+    · simpa only [R, Jbar, dite_eq_right hi] using (Analysis.Calculus.MapConvergence.mapCInfConvergence_const (U := Metric.ball 0 (8 * lam)) (id : E → E))
   have hRC : ∀ i, ∀ᶠ k in atTop, ContDiffOn ℝ ∞ (R i k) (Metric.ball 0 (8 * lam)) := by
     intro i; by_cases hi : near j i = true
     · simpa only [R, dite_eq_left hi, hlam8] using hRrawC i hi
@@ -327,12 +330,12 @@ theorem exists_translated_active_configuration_of_near
   have hact : ∀ z ∈ U, ∀ i, mu z i ≠ 0 → J i z ∈ Metric.closedBall 0 (6 * lam) := by
     intro z hz i hmi; obtain ⟨hi, hJi⟩ := hactive z hz i hmi
     simp only [J, dite_eq_left hi, hlam6]
-    exact Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith)) hJi
+    exact Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by linarith)) hJi
   obtain ⟨xi, hxiC, hxiconv, hxiActive⟩ := exists_smooth_active_configuration_sub_const a lam hlam (show IsOpen U from Metric.isOpen_ball) mu hmu J Jbar R hJ hJbar hR hRC hinv hact
   refine ⟨xi, hxiC, hxiconv, ?_⟩
   filter_upwards [hxiActive] with k hk z hz i hi hmi
   simpa only [R, J, dite_eq_left hi] using hk z hz i hmi
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition
 
 end
 

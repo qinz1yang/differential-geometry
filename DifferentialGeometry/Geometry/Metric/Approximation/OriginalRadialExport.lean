@@ -1,20 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumSmallCoreCover
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
+module
 
-/-!
-# The original radial splitting on selected closed shells
+public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
+public import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumSmallCoreCover
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
-This is the splitting clause of LC80 item 3, with the original selected center and scale.
-The output uses ρ(q)⁻¹ times the original distance, with its exact centered radial coordinate.
--/
+public section
 
 set_option autoImplicit false
 
 open Set Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
@@ -29,18 +25,18 @@ theorem original_radial_selected_shell_export {n : ℕ} (hn : 1 ≤ n)
       ∀ (C : X → Type v) [∀ i, MetricSpace (C i)] (o : ∀ i, C i)
         (r ρ : X → ℝ) (hr : ∀ i, 0 < r i) (hρ : ∀ q, 0 < ρ q) (J : Set X),
       (∀ i ∈ J, Nonempty (RadialConeData (o i))) →
-      (∀ i ∈ J, fourPointComparison ((1 / 60) ^ 2 * (r i)⁻¹ ^ 2)
+      (∀ i ∈ J, Comparison.fourPointComparison ((1 / 60) ^ 2 * (r i)⁻¹ ^ 2)
         (ball i (21 * r i))) →
-      (∀ i ∈ J, ∃ δ : ℝ, δ < δstar ∧ Nonempty (@KleinerLottApprox X (C i)
+      (∀ i ∈ J, ∃ δ : ℝ, δ < δstar ∧ Nonempty (@KleinerLottApproximation.KleinerLottApprox X (C i)
         (m.rescale (r i)⁻¹ (inv_pos.mpr (hr i))) inferInstance i (o i) δ)) →
       (∀ i ∈ J, ∀ q : X, dist i q ≤ 10 * r i → Λstar ≤ r i / ρ q) →
       ∀ i ∈ J, ∀ q : X, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
       ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
-        ∃ (z : Z) (F : @KleinerLottApprox X
+        ∃ (z : Z) (F : @KleinerLottApproximation.KleinerLottApprox X
           (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z))
           (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) inferInstance
           q (WithLp.toLp 2 (0, z)) β),
-          ∀ x : X, (@KleinerLottApprox.toFun X
+          ∀ x : X, (@KleinerLottApproximation.KleinerLottApprox.toFun X
             (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z))
             (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) inferInstance
             q (WithLp.toLp 2 (0, z)) β F x).fst = WithLp.toLp 2
@@ -58,7 +54,7 @@ theorem original_radial_selected_shell_export {n : ℕ} (hn : 1 ≤ n)
     (MetricSpace.rescale_completeSpace_iff m (r i)⁻¹ hri).mpr hcomplete
   have hdim' : @dimH X (m.rescale (r i)⁻¹ hri).toEMetricSpace univ ≤ n := by
     rw [MetricSpace.rescale_dimH]; exact hdim
-  have hcomp : @fourPointComparison X (m.rescale (r i)⁻¹ hri) ((1 / 60) ^ 2)
+  have hcomp : @Comparison.fourPointComparison X (m.rescale (r i)⁻¹ hri) ((1 / 60) ^ 2)
       (@ball X (m.rescale (r i)⁻¹ hri).toPseudoMetricSpace i 21) := by
     have hb := MetricSpace.rescale_ball m (r i)⁻¹ hri i (21 * r i)
     have hc : (r i)⁻¹ * (21 * r i) = 21 := by field_simp [(hr i).ne']
@@ -89,4 +85,4 @@ theorem original_radial_selected_shell_export {n : ℕ} (hn : 1 ≤ n)
   rw [heq] at hpack
   exact hpack
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

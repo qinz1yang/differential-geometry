@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Radial
-import DifferentialGeometry.Geometry.Exponential.VolumeDensity
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.MinimizingGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.MeanCurvature
+public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.MinimizingGeodesic
+public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+
+public section
 
 noncomputable section
 
 open Filter Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
-open Exponential Variation CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Exponential DifferentialGeometry.Geometry.Connection.ParallelTransport DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -38,15 +42,15 @@ theorem paramDensity_expMap_le_mul_hyperbolicDensity
         (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) x ≤
       paramDensity (I := I) g
           (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) 0 *
-        hyperbolicDensity (q * Real.sqrt (g.inner p x x)) (Module.finrank ℝ E - 1) 1 := by
+        HyperbolicModel.hyperbolicDensity (q * Real.sqrt (g.inner p x x)) (Module.finrank ℝ E - 1) 1 := by
   classical
   by_cases hx0 : x = 0
   · subst x
     have hmetric : g.inner p (0 : E) (0 : E) = 0 := by
       let A : E →L[ℝ] ℝ := g.inner p (0 : E)
       exact A.map_zero
-    simp [hmetric, hyperbolicDensity, hyperbolicSn]
-  obtain ⟨w₀, hON₀, hperp₀⟩ := exists_perp_pos (I := I) g p x (g.pos p x hx0)
+    simp [hmetric, HyperbolicModel.hyperbolicDensity, HyperbolicModel.hyperbolicSn]
+  obtain ⟨w₀, hON₀, hperp₀⟩ := Variation.PerpendicularFrame.exists_perp_pos (I := I) g p x (g.pos p x hx0)
   let w : Fin (Module.finrank ℝ E - 1) → E := fun i => w₀ i
   have hON i j : g.inner p (w i) (w j) = if i = j then 1 else 0 := hON₀ i j
   have hperp i : g.inner p x (w i) = 0 := (g.symm p x (w i)).trans (hperp₀ i)
@@ -67,14 +71,14 @@ theorem paramDensity_expMap_le_mul_hyperbolicDensity
       (show TangentSpace I p from t • x) ∈ expDomain (I := I) g p :=
     smul_mem_expDomain hx ⟨ht.1.le, ht.2.le⟩
   let γ := radialCurve (I := I) g p x
-  let V := fun i => radialJacobiField (I := I) g p x (w i)
-  have hG0 : curveGram (I := I) g (fun _ : ℝ => p)
+  let V := fun i => Variation.radialJacobiField (I := I) g p x (w i)
+  have hG0 : Variation.Jacobi.Gram.curveGram (I := I) g (fun _ : ℝ => p)
       (fun i (_ : ℝ) => show TangentSpace I p from w i) 0 = 1 := by
     ext i j
     exact hON i j
-  have hD0 : curveDensity (I := I) g (fun _ : ℝ => p)
+  have hD0 : Variation.Jacobi.Gram.curveDensity (I := I) g (fun _ : ℝ => p)
       (fun i (_ : ℝ) => show TangentSpace I p from w i) 0 = 1 := by
-    unfold curveDensity
+    unfold Variation.Jacobi.Gram.curveDensity
     rw [hG0, Matrix.det_one, Real.sqrt_one]
   have hbound := curveDensity_radialJacobiField_le_mul_hyperbolicDensity
     (I := I) g p x hx0 (fun i => (w i : E)) hLI hperp (Fintype.card_fin _)
@@ -83,17 +87,17 @@ theorem paramDensity_expMap_le_mul_hyperbolicDensity
   have hx1 : (show TangentSpace I p from (1 : ℝ) • x) ∈ expDomain (I := I) g p := by
     simpa only [one_smul] using! hx
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 1 γ 1 :=
-    ((contMDiffAt_expMap (I := I) g p hx1).comp 1
+    ((Smoothness.contMDiffAt_expMap (I := I) g p hx1).comp 1
       (contMDiff_id.smul (contMDiff_const : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞
         (fun _ : ℝ => x))).contMDiffAt).of_le (WithTop.coe_le_coe.mpr le_top)
   have hVdiff i : DifferentiableAt ℝ (chartRepAt (I := I) γ (V i) 1) 1 :=
-    differentiableAt_chartRep_radialJacobiField (I := I) g p x (w i)
+    Variation.differentiableAt_chartRep_radialJacobiField (I := I) g p x (w i)
       hx1
-  have hDcont := curveDensity_cont (I := I) (n := 1) le_rfl g γ V 1 hγ hVdiff
+  have hDcont := Variation.Jacobi.curveDensity_cont (I := I) (n := 1) le_rfl g γ V 1 hγ hVdiff
   have hmodel := (hyperbolicDen_continuous
     (q * Real.sqrt (g.inner p x x)) (Module.finrank ℝ E - 1)).continuousAt (x := 1)
-  have hendpoint : curveDensity (I := I) g γ V 1 ≤
-      hyperbolicDensity (q * Real.sqrt (g.inner p x x)) (Module.finrank ℝ E - 1) 1 := by
+  have hendpoint : Variation.Jacobi.Gram.curveDensity (I := I) g γ V 1 ≤
+      HyperbolicModel.hyperbolicDensity (q * Real.sqrt (g.inner p x x)) (Module.finrank ℝ E - 1) 1 := by
     apply le_of_tendsto_of_tendsto
       (hDcont.tendsto.mono_left (show 𝓝[<] (1 : ℝ) ≤ 𝓝 1 from inf_le_left))
       (hmodel.tendsto.mono_left (show 𝓝[<] (1 : ℝ) ≤ 𝓝 1 from inf_le_left))
@@ -119,7 +123,7 @@ theorem paramDensity_expMap_le_of_ricci_nonneg
         (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) 0 := by
   have h := paramDensity_expMap_le_mul_hyperbolicDensity
     (I := I) g p x hx 0 le_rfl hinj (fun t ht => by simpa using! hRic t ht)
-  simpa [hyperbolicDensity, hyperbolicSn] using! h
+  simpa [HyperbolicModel.hyperbolicDensity, HyperbolicModel.hyperbolicSn] using! h
 
 section ENorm
 
@@ -146,9 +150,9 @@ theorem paramDensity_expMap_le_mul_hyperbolicDensity_of_le_riemannianEDist
         (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) x ≤
       paramDensity (I := I) g
           (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) 0 *
-        hyperbolicDensity (q * Real.sqrt (g.inner p x x)) (Module.finrank ℝ E - 1) 1 := by
+        HyperbolicModel.hyperbolicDensity (q * Real.sqrt (g.inner p x x)) (Module.finrank ℝ E - 1) 1 := by
   exact paramDensity_expMap_le_mul_hyperbolicDensity (I := I) g p x hx q hq
-    (fun _ ht => injective_mfderiv_expMap_of_le_riemannianEDist
+    (fun _ ht => ConjugatePoint.injective_mfderiv_expMap_of_le_riemannianEDist
       (I := I) g hEnorm p x hx hmin ⟨ht.1.le, ht.2⟩) hRic
 
 theorem paramDensity_expMap_le_of_ricci_nonneg_of_le_riemannianEDist
@@ -169,8 +173,8 @@ theorem paramDensity_expMap_le_of_ricci_nonneg_of_le_riemannianEDist
         (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) 0 := by
   have h := paramDensity_expMap_le_mul_hyperbolicDensity_of_le_riemannianEDist
     (I := I) g hEnorm p x hx hmin 0 le_rfl (fun t ht => by simpa using! hRic t ht)
-  simpa [hyperbolicDensity, hyperbolicSn] using! h
+  simpa [HyperbolicModel.hyperbolicDensity, HyperbolicModel.hyperbolicSn] using! h
 
 end ENorm
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop

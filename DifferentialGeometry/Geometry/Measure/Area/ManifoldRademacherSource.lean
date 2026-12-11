@@ -1,17 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import Mathlib.Geometry.Manifold.BumpFunction
+module
 
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 
-
-
-
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -65,8 +58,6 @@ theorem exists_open_ae_mdifferentiableAt_of_metric_lipschitz
   apply hh.congr_of_eventuallyEq
   filter_upwards [hUopen.mem_nhds hwU] with y hy
   exact ((chartAt E (u z)).left_inv (hUsub hy).2).symm
-
-
 
 theorem ae_mdifferentiableAt_of_metric_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : V → M} {C : ℝ≥0}

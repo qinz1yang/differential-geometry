@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,13 +21,6 @@ variable {T : ℝ}
 def hilbertBasisTimeCoeff (b : HilbertBasis ι ℝ X) (f : timeL2 X T)
     (i : ι) : timeL2 ℝ T :=
   (innerSL ℝ (b i)).compLpL 2 (timeMeasure T) f
-
-omit [CompleteSpace X] [Countable ι] in
-theorem hilbertBasisTimeCoeff_coeFn (b : HilbertBasis ι ℝ X)
-    (f : timeL2 X T) (i : ι) :
-    hilbertBasisTimeCoeff b f i =ᵐ[timeMeasure T]
-      fun t => inner ℝ (b i) (f t) :=
-  (innerSL ℝ (b i)).coeFn_compLpL f
 
 omit [CompleteSpace X] [Countable ι] in
 private theorem summable_inner_sq (b : HilbertBasis ι ℝ X) (x : X) :
@@ -59,7 +56,7 @@ private theorem aemeasurable_hilbertBasisTimeIntegrand
       (timeMeasure T) := by
     refine AEMeasurable.congr
       (Lp.aestronglyMeasurable (hilbertBasisTimeCoeff b f i)).aemeasurable ?_
-    exact hilbertBasisTimeCoeff_coeFn b f i
+    exact (innerSL ℝ (b i)).coeFn_compLpL f
   exact (hmeas.pow_const 2).ennreal_ofReal
 
 omit [CompleteSpace X] [Countable ι] in
@@ -70,8 +67,8 @@ private theorem lintegral_hilbertBasisTimeIntegrand
   have hint : Integrable
       (fun t => (inner ℝ (b i) (f t)) ^ 2) (timeMeasure T) := by
     refine (Lp.memLp (hilbertBasisTimeCoeff b f i)).integrable_sq.congr ?_
-    filter_upwards [hilbertBasisTimeCoeff_coeFn b f i] with t ht
-    rw [ht]
+    filter_upwards [(innerSL ℝ (b i)).coeFn_compLpL f] with t ht
+    rw [show hilbertBasisTimeCoeff b f i t = inner ℝ (b i) (f t) from ht]
   have hnn : 0 ≤ᵐ[timeMeasure T]
       fun t => (inner ℝ (b i) (f t)) ^ 2 :=
     Eventually.of_forall fun t => sq_nonneg _
@@ -83,8 +80,9 @@ private theorem lintegral_hilbertBasisTimeIntegrand
   change (∫ t, (inner ℝ (b i) (f t)) ^ 2 ∂(timeMeasure T)) =
     ∫ t, ‖hilbertBasisTimeCoeff b f i t‖ ^ 2 ∂(timeMeasure T)
   refine integral_congr_ae ?_
-  filter_upwards [hilbertBasisTimeCoeff_coeFn b f i] with t ht
-  rw [ht, Real.norm_eq_abs, sq_abs]
+  filter_upwards [(innerSL ℝ (b i)).coeFn_compLpL f] with t ht
+  rw [show hilbertBasisTimeCoeff b f i t = inner ℝ (b i) (f t) from ht,
+    Real.norm_eq_abs, sq_abs]
 
 omit [CompleteSpace X] in
 private theorem ennreal_tsum_norm_hilbertBasisTimeCoeff_sq_ne_top

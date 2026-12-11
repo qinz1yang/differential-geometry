@@ -1,14 +1,18 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.DominatedIntegral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.CutoffContinuity
-import DifferentialGeometry.Analysis.Integration.CompactExhaustionCutoff
+module
+
+public import DifferentialGeometry.Analysis.Integration.CompactExhaustionCutoff
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.DominatedIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.CutoffContinuity
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Analysis DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff Topology
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Integration.Measure.Family
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 set_option autoImplicit false
 
@@ -17,7 +21,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
 
-private local instance : MeasurableSpace M := borel M
+local instance Uniqueness.Forward.Energy.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem intervalIntegrable_weighted_forwardUniqueDensity_on_Ioo
@@ -81,4 +85,4 @@ theorem intervalIntegrable_weighted_forwardUniqueDensity_on_Ioo
     simp only [smul_eq_mul]
     ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

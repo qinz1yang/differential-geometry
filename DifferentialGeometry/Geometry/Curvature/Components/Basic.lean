@@ -1,12 +1,20 @@
-import DifferentialGeometry.Geometry.Curvature.Sections.Connection
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Formula
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.FieldComponents
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 
 set_option autoImplicit false
@@ -15,7 +23,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -29,66 +37,63 @@ variable {x : M}
 def slots2 (i j : Idx) : Fin 2 -> Idx :=
   fun a => if a = 0 then i else j
 
-
 def slots4 (i j k l : Idx) : Fin 4 -> Idx :=
   fun a => if a = 0 then i else if a = 1 then j else if a = 2 then k else l
-
 
 def ricciCompAt
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Ric : Tensor02At (I := I) (M := M) x) (i j : Idx) : Real :=
-  component0S (I := I) basis Ric (slots2 i j)
-
+  Coordinates.component0S (I := I) basis Ric (slots2 i j)
 
 def rm04CompAt
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x) (i j k l : Idx) : Real :=
-  component0S (I := I) basis Rm04 (slots4 i j k l)
+  Coordinates.component0S (I := I) basis Rm04 (slots4 i j k l)
 
-omit [FiniteDimensional ℝ E] [Fintype Idx] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [Fintype Idx] [DecidableEq Idx] [IsManifold I ∞ M] in
 @[simp]
 theorem ricciCompAt_apply
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Ric : Tensor02At (I := I) (M := M) x) (i j : Idx) :
     ricciCompAt (I := I) basis Ric i j =
       Ric (vec2 (basis i) (basis j)) := by
-  unfold ricciCompAt component0S slots2 vec2
+  unfold ricciCompAt Coordinates.component0S slots2 vec2
   congr 1
   funext a
   fin_cases a <;> simp
 
-omit [FiniteDimensional ℝ E] [Fintype Idx] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [Fintype Idx] [DecidableEq Idx] [IsManifold I ∞ M] in
 @[simp]
 theorem rm04CompAt_apply
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x) (i j k l : Idx) :
     rm04CompAt (I := I) basis Rm04 i j k l =
       Rm04 (vec4 (basis i) (basis j) (basis k) (basis l)) := by
-  unfold rm04CompAt component0S slots4 vec4
+  unfold rm04CompAt Coordinates.component0S slots4 vec4
   congr 1
   funext a
   fin_cases a <;> simp
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem tensor0SSpace_sum_apply {ι : Type*} [Fintype ι] {s : ℕ}
     (T : ι -> Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (v : Fin s -> TangentSpace I x) :
     ((∑ i : ι, T i) v) = ∑ i : ι, (T i) v := by
   classical
-  exact Tensor0SSpace.sum_apply (I := I) Finset.univ s x T v
+  exact sum_apply Finset.univ T v
 
-omit [DecidableEq Idx] in
+omit [DecidableEq Idx] [IsManifold I ∞ M] in
 private theorem basisTensor0S_empty_eq_scalarOne
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (slots : Fin 0 -> Idx) :
-    basisTensor0S (I := I) basis slots = scalarOne0S (I := I) x := by
+    Coordinates.basisTensor0S (I := I) basis slots = scalarOne0S (I := I) x := by
   classical
   ext v
   have hv : v = Fin.elim0 := Subsingleton.elim _ _
   rw [hv]
-  have hcomp := basisTensor0S_component (I := I) basis slots slots
+  have hcomp := Coordinates.basisTensor0S_component (I := I) basis slots slots
   have harg : (fun a : Fin 0 => basis (slots a)) = Fin.elim0 := Subsingleton.elim _ _
-  change (basisTensor0S (I := I) basis slots) (fun a : Fin 0 => basis (slots a)) = 1
+  change (Coordinates.basisTensor0S (I := I) basis slots) (fun a : Fin 0 => basis (slots a)) = 1
     at hcomp
   rw [harg] at hcomp
   rw [show (scalarOne0S (I := I) x) Fin.elim0 = 1 by
@@ -101,21 +106,21 @@ theorem ricciCompAt_eq_contractTrace
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm13 : Tensor13At (I := I) (M := M) x) (i j : Idx) :
     ricciCompAt (I := I) basis (ricciFromRm13At (I := I) (M := M) Rm13) i j =
-      componentRSField (I := I) basis
-        (contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x Rm13)
+      Coordinates.componentRSField (I := I) basis
+        (TensorField.Algebra.contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x Rm13)
         Fin.elim0 (slots2 i j) := by
-  unfold ricciCompAt componentRSField ricciFromRm13At
-    component0S
+  unfold ricciCompAt Coordinates.componentRSField ricciFromRm13At
+    Coordinates.component0S
   rw [basisTensor0S_empty_eq_scalarOne (I := I) basis Fin.elim0]
 
 omit [DecidableEq Idx] in
 theorem contract_trace13_component_basis
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm13 : Tensor13At (I := I) (M := M) x) (i j : Idx) :
-    ((contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x Rm13)
+    ((TensorField.Algebra.contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x Rm13)
         (scalarOne0S (I := I) x)) (vec2 (basis i) (basis j)) =
       ∑ a : Idx,
-        Rm13 (dualToCotangent (I := I) (basis.coord a))
+        Rm13 (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I) (basis.coord a))
           (vec3 (basis a) (basis i) (basis j)) := by
   have : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by simp)
   let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0
@@ -126,12 +131,12 @@ theorem contract_trace13_component_basis
   let := tensorRSBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 3
   let tangentModel := tangentSpaceModelContinuousLinearEquiv (I := I) x
   let basisModel : Module.Basis Idx Real E := basis.map tangentModel.toLinearEquiv
-  unfold contractTrace
-  change ((modelContractTrace (𝕜 := Real) (E := E) 0 2
+  unfold TensorField.Algebra.contractTrace
+  change ((TensorField.Algebra.modelContractTrace (𝕜 := Real) (E := E) 0 2
       (TensorRSSpace.toModel (I := I) Rm13))
       (Tensor0SSpace.toModel (I := I) (scalarOne0S (I := I) x)))
       (fun k => tangentModel (vec2 (basis i) (basis j) k)) = _
-  rw [model_contract_trace_apply_basis (𝕜 := Real) (E := E) basisModel 0 2]
+  rw [TensorField.Algebra.model_contract_trace_apply_basis (𝕜 := Real) (E := E) basisModel 0 2]
   refine Finset.sum_congr rfl fun a _ => ?_
   let covM : Tensor0SModel 1 Real E :=
     (continuousMultilinearCurryFin1 Real E Real).symm
@@ -144,14 +149,14 @@ theorem contract_trace13_component_basis
     rw [Bundle.continuousMultilinearMap.modelProduct_apply]
     change (basisModel.coord a) (v 0) * 1 = (basisModel.coord a) (v 0)
     ring
-  simp only [modelInteriorProduct, modelTensorWithCovectorFirst, modelCovectorOfCLM,
+  simp only [TensorField.Algebra.modelInteriorProduct, TensorField.Algebra.modelTensorWithCovectorFirst, TensorField.Algebra.modelCovectorOfCLM,
     scalarOne0S, TensorRSSpace.toModel, Tensor0SSpace.toModel,
     tensorRSSpaceContinuousLinearEquiv]
   change (Rm13
       (Bundle.continuousMultilinearMap.modelProduct 1 0 covM
         (ContinuousMultilinearMap.constOfIsEmpty Real (fun _ : Fin 0 => E) 1)))
       (Fin.cons (basis a) (vec2 (basis i) (basis j))) =
-    Rm13 (dualToCotangent (I := I) (basis.coord a)) (vec3 (basis a) (basis i) (basis j))
+    Rm13 (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I) (basis.coord a)) (vec3 (basis a) (basis i) (basis j))
   have hleft :
       (Rm13
         (Bundle.continuousMultilinearMap.modelProduct 1 0 covM
@@ -161,9 +166,9 @@ theorem contract_trace13_component_basis
     exact congrArg
       (fun U => (Rm13 U) (Fin.cons (basis a) (vec2 (basis i) (basis j)))) hinput
   rw [hleft]
-  change (Rm13 (dualToCotangent (I := I) (basis.coord a)))
+  change (Rm13 (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I) (basis.coord a)))
       (Fin.cons (basis a) (vec2 (basis i) (basis j))) =
-    Rm13 (dualToCotangent (I := I) (basis.coord a)) (vec3 (basis a) (basis i) (basis j))
+    Rm13 (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I) (basis.coord a)) (vec3 (basis a) (basis i) (basis j))
   congr 1
   funext q
   fin_cases q
@@ -179,7 +184,7 @@ theorem ricciFromRm13At_apply_basis_trace
     (Y Z : TangentSpace I x) :
     ricciFromRm13At (I := I) (M := M) Rm13 (vec2 Y Z) =
       ∑ a : Idx,
-        Rm13 (dualToCotangent (I := I) (basis.coord a))
+        Rm13 (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I) (basis.coord a))
           (vec3 (basis a) Y Z) := by
   have : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by simp)
   let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0
@@ -190,14 +195,14 @@ theorem ricciFromRm13At_apply_basis_trace
   let := tensorRSBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 3
   let tangentModel := tangentSpaceModelContinuousLinearEquiv (I := I) x
   let basisModel : Module.Basis Idx Real E := basis.map tangentModel.toLinearEquiv
-  change ((contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x Rm13)
+  change ((TensorField.Algebra.contractTrace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 0 2 x Rm13)
       (scalarOne0S (I := I) x)) (vec2 Y Z) = _
-  unfold contractTrace
-  change ((modelContractTrace (𝕜 := Real) (E := E) 0 2
+  unfold TensorField.Algebra.contractTrace
+  change ((TensorField.Algebra.modelContractTrace (𝕜 := Real) (E := E) 0 2
       (TensorRSSpace.toModel (I := I) Rm13))
       (Tensor0SSpace.toModel (I := I) (scalarOne0S (I := I) x)))
       (fun k => tangentModel (vec2 Y Z k)) = _
-  rw [model_contract_trace_apply_basis (𝕜 := Real) (E := E) basisModel 0 2]
+  rw [TensorField.Algebra.model_contract_trace_apply_basis (𝕜 := Real) (E := E) basisModel 0 2]
   refine Finset.sum_congr rfl fun a _ => ?_
   let covM : Tensor0SModel 1 Real E :=
     (continuousMultilinearCurryFin1 Real E Real).symm
@@ -210,14 +215,14 @@ theorem ricciFromRm13At_apply_basis_trace
     rw [Bundle.continuousMultilinearMap.modelProduct_apply]
     change (basisModel.coord a) (v 0) * 1 = (basisModel.coord a) (v 0)
     ring
-  simp only [modelInteriorProduct, modelTensorWithCovectorFirst, modelCovectorOfCLM,
+  simp only [TensorField.Algebra.modelInteriorProduct, TensorField.Algebra.modelTensorWithCovectorFirst, TensorField.Algebra.modelCovectorOfCLM,
     scalarOne0S, TensorRSSpace.toModel, Tensor0SSpace.toModel,
     tensorRSSpaceContinuousLinearEquiv]
   change (Rm13
       (Bundle.continuousMultilinearMap.modelProduct 1 0 covM
         (ContinuousMultilinearMap.constOfIsEmpty Real (fun _ : Fin 0 => E) 1)))
       (Fin.cons (basis a) (vec2 Y Z)) =
-    Rm13 (dualToCotangent (I := I) (basis.coord a)) (vec3 (basis a) Y Z)
+    Rm13 (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I) (basis.coord a)) (vec3 (basis a) Y Z)
   have hleft :
       (Rm13
         (Bundle.continuousMultilinearMap.modelProduct 1 0 covM
@@ -227,9 +232,9 @@ theorem ricciFromRm13At_apply_basis_trace
     exact congrArg
       (fun U => (Rm13 U) (Fin.cons (basis a) (vec2 Y Z))) hinput
   rw [hleft]
-  change (Rm13 (dualToCotangent (I := I) (basis.coord a)))
+  change (Rm13 (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I) (basis.coord a)))
       (Fin.cons (basis a) (vec2 Y Z)) =
-    Rm13 (dualToCotangent (I := I) (basis.coord a)) (vec3 (basis a) Y Z)
+    Rm13 (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I) (basis.coord a)) (vec3 (basis a) Y Z)
   congr 1
   funext q
   fin_cases q

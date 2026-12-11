@@ -3,7 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellFlatChart
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceInteriorFrontierOpen
+
+public section
 
 open Set Topology
 
@@ -52,7 +57,7 @@ theorem IsPseudoCell.exists_isPLBall_neighborhood_pair {Ec Eint Ebd : Set E3} {P
   have hKball : IsPLBall 3 K.space := hKspace.symm ▸
     isPLBall_convexHull_of_affineIndependent T hT hTcard
   have hK := hKball.isCombinatorialManifoldWithBoundary
-  have hint : interior K.space = openSimplex T := by
+  have hint : interior K.space = Analysis.Convex.openSimplex T := by
     rw [hKspace, interior_convexHull_eq_openSimplex hT (by omega)]
   have hLint : L.space ⊆ interior K.space := hLT.trans hint.symm.subset
   have hxKB : x ∉ (boundaryComplex 3 K).space := by

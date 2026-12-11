@@ -1,76 +1,170 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeometricObservationStep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FiniteObservationContinuation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryEventVolumeBound
+module
 
-/-!
-# S-CH11-FIX8 patched-at-path astra `GeometricObservationExtension`
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FiniteObservationContinuation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MarkedContinuation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralCanonicalProduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordSplicingPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordGeometry
 
-来源：donor `GeometricObservationExtension.lean`（Jui-Hui `chapter11-astra` @ `a73e4bdbfd`）。
-donor 文本在本树 heartbeat 超限（`observation_initial_budget_eq` 末尾 `exact congrArg f (Sigma.ext hs hm)`
-的 `isDefEq`）。本 port 只有 elaboration 层面修补（no statement / definition / proof idea altered；
-不加 `set_option`）：
-* `observation_initial_budget_eq` 的证明：不再对 `Sigma` 对用 `congrArg f`（要让 elaborator 展开 `f` 去
-  匹配带 instance 的目标），改为对一般的 `P Q : OrientedThreeStage`、`g : P.Metric`、`g' : Q.Metric`
-  先证同一等式（`subst` + `cases` 后 `rfl`），再 `exact key _ _ _ _ hs hm`。
-
-本文件在原路径（patched-at-path）：下游 `NoncollapsedGeometricObservation` / `CommonScaffoldObservation`
-有 `open private observation_initial_budget_eq from …GeometricObservationExtension`，所以不用 shim。
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace GC.GeneralFlow
+set_option autoImplicit false
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open Set MeasureTheory
-open scoped Manifold ContDiff ENNReal NNReal
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Surgery
+
+open DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set _root_.Manifold
+open scoped _root_.Manifold ContDiff ENNReal NNReal
 
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem observation_initial_budget_eq {H K : ObservedHistory.{u}}
-    (hp : H.IsPrefixOf K) (v C B : ℝ) :
-    (Nat.card (ConnectedComponents (K.stage 0).Carrier) : ℝ) +
-        2 * (Real.exp (C * B) *
-          (riemannianVolumeMeasure ThreeModel (K.stage 0).Carrier
-            (K.initialMetric 0) univ).toReal / v) =
-      Nat.card (ConnectedComponents (H.stage 0).Carrier) +
-        2 * (Real.exp (C * B) *
-          (riemannianVolumeMeasure ThreeModel (H.stage 0).Carrier
-            (H.initialMetric 0) univ).toReal / v) := by
-  have hs : K.stage 0 = H.stage 0 := by
-    simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero]
-      using hp.presentation.stage_eq 0
-  have hm : HEq (K.initialMetric 0) (H.initialMetric 0) := by
-    simpa only [Fin.cast_zero, ObservedHistory.restrict_initialMetric_zero,
-      ObservedHistory.restrict_stage_zero] using hp.presentation.initialMetric_heq 0
-  have key : ∀ (P Q : OrientedThreeStage.{u}) (g : P.Metric) (g' : Q.Metric),
-      P = Q → HEq g g' →
-      (Nat.card (ConnectedComponents P.Carrier) : ℝ) +
-        2 * (Real.exp (C * B) *
-          (riemannianVolumeMeasure ThreeModel P.Carrier g univ).toReal / v) =
-      (Nat.card (ConnectedComponents Q.Carrier) : ℝ) +
-        2 * (Real.exp (C * B) *
-          (riemannianVolumeMeasure ThreeModel Q.Carrier g' univ).toReal / v) := by
-    intro P Q g g' hPQ hgg'
-    subst hPQ
-    cases eq_of_heq hgg'
-    rfl
-  exact key _ _ _ _ hs hm
+theorem exists_geometric_observation_step
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
+    ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
+      0 < δbound ∧ 0 < ρbound ∧ 0 < v ∧
+      ∀ (H : RetainedCoreHistory.{u})
+        (A : InitialIdentification P g H.toHistory) (p : CutoffParameters)
+        (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p),
+        H.horizon < B → H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound old →
+        ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
+          (H.time (Fin.last H.eventCount)) s), s ≤ B →
+          G.flow.metric (H.time (Fin.last H.eventCount)) =
+            H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
+          ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
+            (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
+              (H.time (Fin.last H.eventCount)) s)
+            (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
+              H.initialMetric (Fin.last H.eventCount))
+            (A' : InitialIdentification P g (H.appendEvent E.incoming.lt E hinit).toHistory)
+            (q : CutoffParameters)
+            (new : GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
+              (Fin.last H.eventCount) q)
+            (records : ∀ i : Fin (H.appendEvent E.incoming.lt E hinit).eventCount,
+              GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory i
+                (p.spliceAfter q H.horizon)),
+            E.incoming = G ∧ H.horizon < s ∧ A.IsPrefixOf A' ∧
+            (q.fixed = p₀.fixed ∧ q.modelRadius = p₀.modelRadius ∧
+              q.modelOrder = p₀.modelOrder ∧ q.modelAccuracy = p₀.modelAccuracy ∧
+              q.recenterConstant = p₀.recenterConstant) ∧
+            q.delta s ≤ δbound ∧ q.neckRadius s ≤ ρbound ∧
+            (∀ b, (new.static b).hasCanonicalWindow) ∧
+            (H.appendEvent E.incoming.lt E hinit).IsCanonicalCutoffRecordFamily
+              p₀ δbound ρbound records ∧
+            (∀ i : Fin H.eventCount,
+              HEq (records i.castSucc).nominalRadius (old i).nominalRadius ∧
+              HEq (records i.castSucc).delta (old i).delta ∧
+              HEq (records i.castSucc).order (old i).order ∧
+              HEq (records i.castSucc).neck (old i).neck ∧
+              HEq (records i.castSucc).static (old i).static) ∧
+            HEq (records (Fin.last H.eventCount)).nominalRadius new.nominalRadius ∧
+            HEq (records (Fin.last H.eventCount)).delta new.delta ∧
+            HEq (records (Fin.last H.eventCount)).order new.order ∧
+            HEq (records (Fin.last H.eventCount)).neck new.neck ∧
+            HEq (records (Fin.last H.eventCount)).static new.static ∧
+            E.transition.boundaryFrameReversing ∧
+            E.toMetricCutCapEvent.poincareStandardDiscarded ∧
+            ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel Q.Carrier E.outputMetric univ +
+                ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen
+                E.terminal.metric F := by
+  obtain ⟨εbar, hεbar, hcn⟩ := general_strong_canonical P g
+  obtain ⟨Λ, hΛ, hstepB⟩ := Contract.uniform_debit_surgery_step P g B εbar hB hεbar
+  obtain ⟨_, _, _, _, q₀, _, δ₀, ρ₀, ε₀, D₀, m₀, Ctime, _, _, _, -, -, -, -, hq₀, -, hδ₀, hρ₀,
+    hε₀, hD₀, -, -, hcl₀⟩ := hcn B (min (1 / 22) εbar) Λ hB (lt_min (by norm_num) hεbar)
+      ((min_le_left _ _).trans_lt (by norm_num)) (min_le_right _ _) hΛ
+  obtain ⟨ε, hε, hε', hεbarε, hstepε⟩ := hstepB Ctime
+  obtain ⟨C1, C2, C1s, C2s, q₁, τmin, δ₁, ρ₁, ε₁, D₁, m₁, _, Cgrad, κ, a₀, hC1, hC2, hC1s, hC2s,
+    -, hτ, hδ₁, hρ₁, hε₁, -, hκ, ha₀, hcl₁⟩ := hcn B ε Λ hB hε hε' hεbarε hΛ
+  obtain ⟨p₀, δbound, ρbound, v, hacc, hD, hm, hδbound, hδle, hρbound, hρle, hΛle, hv, hnext⟩ :=
+    hstepε C1 C2 C1s C2s (max q₀ q₁) τmin (min δ₀ δ₁) (min ρ₀ ρ₁) (min ε₀ ε₁) (max D₀ D₁)
+      (max m₀ m₁) Cgrad κ a₀ hC1 hC2 hC1s hC2s (lt_max_of_lt_left hq₀) hτ (lt_min hδ₀ hδ₁)
+      (lt_min hρ₀ hρ₁) (lt_min hε₀ hε₁) (lt_max_of_lt_left hD₀) hκ ha₀
+  rw [le_min_iff] at hacc hδle hρle
+  rw [max_le_iff] at hD hm
+  refine ⟨p₀, δbound, ρbound, v, hδbound, hρbound, hv, ?_⟩
+  intro H A p old hhor hold s G hs hinit hsing
+  let J := H.prefixAt (Fin.last H.eventCount)
+  let initial : InitialIdentification P g J.toHistory := A.ofStageZero rfl HEq.rfl
+  have hJhor : J.horizon < B := H.time_le_horizon.trans_lt hhor
+  have hInv : J.hasCanonicalCutoffRecords p₀ δbound ρbound :=
+    (J.hasCanonicalCutoffRecords_iff_exists_isCanonicalCutoffRecordFamily p₀ δbound ρbound).mpr
+      ⟨p, H.prefixRecords (Fin.last H.eventCount) old,
+        H.isCanonicalCutoffRecordFamily_prefixAt (Fin.last H.eventCount) hold⟩
+  obtain ⟨hderiv, -, -, -, -, -, hslab₀⟩ :=
+    hcl₀ p₀ δbound ρbound hacc.1 hD.1 hm.1 hδle.1 hρle.1 hΛle J initial rfl hJhor hInv
+  obtain ⟨-, hgrad, hcan, hspat, hpinch, hnc, hslab₁⟩ :=
+    hcl₁ p₀ δbound ρbound hacc.2 hD.2 hm.2 hδle.2 hρle.2 hΛle J initial rfl hJhor hInv
+  obtain ⟨hderivG, -⟩ := hslab₀ s G hs hinit hsing
+  obtain ⟨-, hgradG, hcanG, hspatG, hncG⟩ := hslab₁ s G hs hinit hsing
+  obtain ⟨Q, E, hinitE, _, hEG, hInvK, -, -, -, -, -, -, hbfr, hctrl, hdebit⟩ :=
+    hnext J initial rfl hJhor hInv
+      (fun j y t ht hR => hderiv j y t ht ((le_max_left _ _).trans_lt hR))
+      (fun j => (J.toHistory.event j).incoming.gradientBoundBefore_of_threshold_le
+        (le_max_right _ _) (hgrad j))
+      (fun j => (J.toHistory.event j).incoming.canonicalBefore_of_threshold_le
+        (le_max_right _ _) (hcan j))
+      (fun j => (J.toHistory.event j).incoming.spatiallyCanonicalBefore_of_threshold_le
+        (le_max_right _ _) (hspat j))
+      hpinch hnc s G hs hinit hsing
+      (fun y t ht hR => hderivG y t ht ((le_max_left _ _).trans_lt hR))
+      (G.gradientBoundBefore_of_threshold_le (le_max_right _ _) hgradG)
+      (fun y t ht hR hτ => hcanG y t ht ((le_max_right _ _).trans_lt hR) hτ)
+      (G.spatiallyCanonicalBefore_of_threshold_le (le_max_right _ _) hspatG) hncG
+  change (H.appendEvent E.incoming.lt E hinitE).hasCanonicalCutoffRecords
+    p₀ δbound ρbound at hInvK
+  obtain ⟨q, hqf, hqD, hqm, hqε, hqc, fine, hwin, hδ, hρ⟩ := hInvK
+  let new : GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinitE).toHistory
+      (Fin.last H.eventCount) q := fine (Fin.last H.eventCount)
+  have hwinNew : ∀ b, (new.static b).hasCanonicalWindow := hwin (Fin.last H.eventCount)
+  have htime : (H.appendEvent E.incoming.lt E hinitE).time
+      (Fin.last H.eventCount).succ = s := H.appendEvent_time_last E.incoming.lt E hinitE
+  have hδnew : q.delta s ≤ δbound := by
+    rw [← htime]
+    exact hδ (Fin.last H.eventCount)
+  have hρnew : q.neckRadius s ≤ ρbound := by
+    rw [← htime]
+    exact hρ (Fin.last H.eventCount)
+  have hsingE : E.incoming.SingularEndpoint := hEG.symm ▸ hsing
+  have hfuture : H.horizon < s := singular_event_after_horizon H E hinitE hsingE
+  obtain ⟨A', hA⟩ := marked_singular_event_extension H A E hinitE hsingE
+  obtain ⟨records, hfamily, hOld, hNewNominal, hNewDelta, hNewOrder, hNewNeck, hNewStatic⟩ :=
+    H.exists_isCanonicalCutoffRecordFamily_appendEvent_spliceAfter E.incoming.lt E hinitE
+      hfuture old hold new ⟨hqf, hqD, hqm, hqε, hqc⟩ hwinNew hδnew hρnew
+  exact ⟨Q, E, hinitE, A', q, new, records, hEG, hfuture, hA, ⟨hqf, hqD, hqm, hqε, hqc⟩,
+    hδnew, hρnew, hwinNew, hfamily, hOld, hNewNominal, hNewDelta, hNewOrder, hNewNeck,
+    hNewStatic, hbfr, hctrl, hdebit⟩
 
-/-- Extend the selected records and preserve surgery control on the same finite observation. -/
+end DifferentialGeometry.RicciFlow.Surgery
+
+end
+
+namespace DifferentialGeometry.RicciFlow.Surgery
+
+open DifferentialGeometry
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set _root_.MeasureTheory
+open scoped _root_.Manifold ContDiff ENNReal NNReal
+
+universe u
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
 theorem exists_geometric_observation_extension_preserving_control
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
       0 < δbound ∧ 0 < ρbound ∧ 0 < v ∧
       ∀ (H : RetainedCoreHistory.{u})
@@ -80,10 +174,10 @@ theorem exists_geometric_observation_extension_preserving_control
         ∀ w : ℝ, 0 < w →
           (∀ i : Fin H.eventCount,
             ∃ F : Set (H.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier
                   (H.coreEvent i).outputMetric univ +
                 ENNReal.ofReal ((Nat.card (H.coreEvent i).transition.trace.tubes.Index : ℝ) * w) ≤
-              riemannianVolumeMeasure ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
                 (H.coreEvent i).terminal.metric F) →
           ∃ (K : RetainedCoreHistory.{u})
             (A' : InitialIdentification P g K.toHistory) (q : CutoffParameters)
@@ -102,11 +196,11 @@ theorem exists_geometric_observation_extension_preserving_control
               HEq (records (Fin.castLE hc i)).static (old i).static) ∧
             ∀ i : Fin K.eventCount,
               ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-                riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+                riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
                     (K.coreEvent i).outputMetric univ +
                   ENNReal.ofReal
                     ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * min w v) ≤
-                riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+                riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
                   (K.coreEvent i).terminal.metric F := by
   classical
   obtain ⟨p₀, δbound, ρbound, v, hδ, hρ, hv, step⟩ :=
@@ -134,10 +228,10 @@ theorem exists_geometric_observation_extension_preserving_control
         HEq (records (Fin.castLE hc i)).static (old i).static) ∧
       ∀ i : Fin K.eventCount,
         ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-          riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
               (K.coreEvent i).outputMetric univ +
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * d) ≤
-          riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
             (K.coreEvent i).terminal.metric F}
   have hH : H ∈ S := by
     refine ⟨hHB, A, InitialIdentification.IsPrefixOf.refl A, fun h => h,
@@ -152,7 +246,7 @@ theorem exists_geometric_observation_extension_preserving_control
     exact hA'.1
   let budget : ℝ := Nat.card (ConnectedComponents (H.stage 0).Carrier) +
     2 * (Real.exp ((3 / a) * B) *
-      (riemannianVolumeMeasure ThreeModel (H.stage 0).Carrier
+      (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage 0).Carrier
         (H.initialMetric 0) univ).toReal / d)
   have hcount : ∀ K ∈ S, K.eventCount ≤ ⌈budget⌉₊ := by
     intro K hK
@@ -160,17 +254,17 @@ theorem exists_geometric_observation_extension_preserving_control
     obtain ⟨hfixedK, hlowerK⟩ := A'.fixedHamiltonIveyRegion_and_scalar_lower_bound hfixed hlower
     have hb := K.toHistory.eventCount_le_card_initial_add_volume_bound_of_fixedHamiltonIveyRegion
       records ha hfixedK hlowerK hd hKB hdebit
-    rw [observation_initial_budget_eq hA'.1 d (3 / a) B] at hb
+    rw [initial_card_add_volume_eq_of_isPrefixOf hA'.1 d (3 / a) B] at hb
     exact_mod_cast hb.trans (Nat.le_ceil budget)
   have hproduce : ∀ K ∈ S, K.horizon < B →
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
         (K.time (Fin.last K.eventCount)) s), s ≤ B →
-        G.flow.base.metric (K.time (Fin.last K.eventCount)) =
+        G.flow.metric (K.time (Fin.last K.eventCount)) =
           K.initialMetric (Fin.last K.eventCount) → G.SingularEndpoint →
-        ∃ (Q : OrientedThreeStage.{u})
+        ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
           (E : RetainedCoreEvent (K.stage (Fin.last K.eventCount)) Q
             (K.time (Fin.last K.eventCount)) s)
-          (hi : E.incoming.flow.base.metric (K.time (Fin.last K.eventCount)) =
+          (hi : E.incoming.flow.metric (K.time (Fin.last K.eventCount)) =
             K.initialMetric (Fin.last K.eventCount)),
           E.incoming = G ∧ K.appendEvent E.incoming.lt E hi ∈ S := by
     intro K hK hKB s G hs hG hsing
@@ -213,9 +307,8 @@ theorem exists_geometric_observation_extension_preserving_control
     obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := hclass
     exact ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩
 
-/-- Extend the actual observation within one finite-horizon canonical class, retaining its records. -/
 theorem exists_geometric_observation_extension
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (B : ℝ) (hB : 0 < B) :
     ∃ (p₀ : CutoffParameters) (δbound ρbound v : ℝ),
       0 < δbound ∧ 0 < ρbound ∧ 0 < v ∧
       ∀ (H : RetainedCoreHistory.{u})
@@ -225,10 +318,10 @@ theorem exists_geometric_observation_extension
         ∀ w : ℝ, 0 < w →
           (∀ i : Fin H.eventCount,
             ∃ F : Set (H.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage i.succ).Carrier
                   (H.coreEvent i).outputMetric univ +
                 ENNReal.ofReal ((Nat.card (H.coreEvent i).transition.trace.tubes.Index : ℝ) * w) ≤
-              riemannianVolumeMeasure ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
                 (H.coreEvent i).terminal.metric F) →
           ∃ (K : RetainedCoreHistory.{u})
             (A' : InitialIdentification P g K.toHistory) (q : CutoffParameters)
@@ -244,11 +337,11 @@ theorem exists_geometric_observation_extension
               HEq (records (Fin.castLE hc i)).static (old i).static) ∧
             ∀ i : Fin K.eventCount,
               ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-                riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+                riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
                     (K.coreEvent i).outputMetric univ +
                   ENNReal.ofReal
                     ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * min w v) ≤
-                riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+                riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
                   (K.coreEvent i).terminal.metric F := by
   obtain ⟨p₀, δbound, ρbound, v, hδ, hρ, hv, extend⟩ :=
     exists_geometric_observation_extension_preserving_control P g B hB
@@ -258,6 +351,6 @@ theorem exists_geometric_observation_extension
     extend H A p old hHB hold w hw hdebitOld
   exact ⟨K, A', q, records, hc, hKB, hA, hclass, hOld, hdebit⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery
 
 end

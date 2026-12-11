@@ -1,21 +1,14 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeVertexTwo
+module
 
-/-!
-# The corner at the cusp `∞` of the two-cone fold
+public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5, two-cone
-shapes). The corner `cornerInfC ν` at `∞` is `R∞(y) e^{iA}` with `A = (1 - ν) α + ν Θ₁`, where
-`Θ₁ = angleOneInf` is the angle of the wall-1 bridge and `α = angleZeroInfC` the angle of the
-two-cone wall-0 bridge `bridgeZeroC`. By the swap, `α(z) = π - Θ₁'(W - z̄)` with `Θ₁'` the wall-1
-angle of the swapped shape (`angleZeroInfC_eq`), so `α ∈ (-π/2, π/2)` and `α` strictly increases
-along horizontal lines (`exists_hasDerivAt_angleZeroInfC`). Hence, as for the one-cone corner,
-`cornerInfC ν` is smooth with nonzero Jacobian for any blend weight `ν` with values in `[0, 1]`
-non-decreasing along horizontal lines (`det_fderiv_cornerInfC_ne_zero`), equals `bridgeZeroC`
-where `ν = 0` and `bridgeOne` where `ν = 1` below `Y₁`, and is equivariant for the reflections in
-walls 0 and 1 where `ν` is constant `0`, resp. `1` (`cornerInfC_refl_zero`, `cornerInfC_refl_one`).
-The blend weight of `SF/ConeFoldCornerBlend` is smooth off both vertices
-(`contDiffAt_blendWeightC`).
--/
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeVertexTwo
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,19 +17,14 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-theorem halfArg_neg_re (S R J : ℝ) : halfArg S (-R) J = Real.pi - negHalfArg S R J := by
-  unfold halfArg negHalfArg
-  rw [← sub_eq_add_neg]
-  ring
 
-namespace ConeShape
 
 variable (σ : ConeShape)
 
 def angleZeroInfC (z : ℂ) : ℝ :=
-  halfArg (3 / 2 + coneProfile σ.constK z.im) (σ.bridgeZeroC z).re (σ.bridgeZeroC z).im
+  DifferentialGeometry.Geometry.Euclidean.halfArg (3 / 2 + coneProfile σ.constK z.im) (σ.bridgeZeroC z).re (σ.bridgeZeroC z).im
 
 def angleInfC (ν : ℂ → ℝ) (z : ℂ) : ℝ :=
   (1 - ν z) * σ.angleZeroInfC z + ν z * σ.angleOneInf z
@@ -61,17 +49,17 @@ theorem bridgeZeroC_eq (z : ℂ) : σ.bridgeZeroC z = -conj ((σ.swap hθ).bridg
 theorem angleZeroInfC_eq (z : ℂ) :
     σ.angleZeroInfC z = Real.pi - (σ.swap hθ).angleOneInf (σ.swapPt z) := by
   rw [angleZeroInfC, angleOneInf, σ.bridgeZeroC_eq hθ, σ.swap_constK hθ, swapPt_im, neg_re,
-    conj_re, neg_im, conj_im, neg_neg, halfArg_neg_re]
+    conj_re, neg_im, conj_im, neg_neg, Analysis.Complex.halfArg_neg_re]
 
 theorem bridgeZeroC_sq {z : ℂ} (hz : z ∈ σ.domZeroC) :
     (σ.bridgeZeroC z).re ^ 2 + (σ.bridgeZeroC z).im ^ 2 =
       (3 / 2 + coneProfile σ.constK z.im) ^ 2 :=
-  sq_add_sq_eq_of_norm (σ.norm_bridgeZeroC hθ hz)
+  Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeZeroC hθ hz)
 
 theorem bridgeZeroC_polar {z : ℂ} (hz : z ∈ σ.domZeroC) :
     σ.bridgeZeroC z = ((3 / 2 + coneProfile σ.constK z.im : ℝ) : ℂ) *
       exp ((σ.angleZeroInfC z : ℂ) * I) := by
-  have h := halfArg_polar (σ.outerModulus_pos z)
+  have h := DifferentialGeometry.Geometry.Euclidean.halfArg_polar (σ.outerModulus_pos z)
     (by linarith [σ.outerModulus_pos z, σ.bridgeZeroC_re_pos hz.1]) (σ.bridgeZeroC_sq hθ hz)
   rw [angleZeroInfC, ← h]
 
@@ -112,8 +100,8 @@ theorem exists_hasDerivAt_angleZeroInfC {z : ℂ} (hz : z ∈ σ.domZeroC) :
 theorem wallZeroC_nonneg {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) : 0 ≤ σ.wallZeroC z := by
   have hv2 := σ.vertexTwo_im_pos hθ
   have h1 := σ.im_coneDisc_vertexTwo_mul z
-  have hN := normSq_sub_conj_pos hv2 hz
-  have : 0 ≤ -(coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) := by
+  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv2 hz
+  have : 0 ≤ -(Geometry.Hyperbolic.coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) := by
     rw [neg_mul, h1, neg_neg]
     simp only [wallSide]
     positivity
@@ -126,9 +114,9 @@ theorem angleZeroInfC_nonneg {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) :
     linarith [σ.outerModulus_pos z]
   have hw := σ.wallZeroC_nonneg hθ hz hx
   have hI : 0 ≤ (σ.bridgeZeroC z).im := by
-    rw [bridgeZeroC, outerBridge]
-    exact twoCircle_im_nonneg hw
-  unfold angleZeroInfC halfArg
+    rw [bridgeZeroC, outerBridge, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
+    positivity
+  unfold angleZeroInfC DifferentialGeometry.Geometry.Euclidean.halfArg
   have := Real.arctan_nonneg.2 (div_nonneg hI hS.le)
   linarith
 
@@ -148,7 +136,7 @@ theorem exists_hasDerivAt_angleInfC {ν : ℂ → ℝ} {ν' : ℝ} {z : ℂ} (hz
   have hm1 := σ.angleZeroInfC_mem hθ hz0
   have hm2 := σ.angleOneInf_mem hz
   simp only [Pi.sub_apply, ofReal_zero, add_zero]
-  have hc := convex_comb_pos h0 h1 ha hb
+  have hc := Analysis.Real.convex_comb_pos h0 h1 ha hb
   have hd : 0 ≤ ν' * (σ.angleOneInf z - σ.angleZeroInfC z) :=
     mul_nonneg hν' (by linarith [hm1.2, hm2.1])
   nlinarith
@@ -193,7 +181,7 @@ theorem det_fderiv_cornerInfC_ne_zero {ν : ℂ → ℝ} {ν' Y₁ Y₂ : ℝ} (
     have hF' : HasFDerivAt (σ.angleInfC ν) (fderiv ℝ (σ.angleInfC ν) z)
         (z + ((0 : ℝ) : ℂ) * I) := by simpa using hΘd.hasFDerivAt
     exact hF'.comp_hasDerivAt 0 hl
-  have hdet := det_fderiv_polar (c := 0) (S := outerProfile σ.constK Y₁ Y₂)
+  have hdet := Analysis.det_fderiv_polar (c := 0) (S := outerProfile σ.constK Y₁ Y₂)
     (ρ := fun u : ℂ => u.im) (Θ := σ.angleInfC ν) (V := 1) (N := I) hSd hρd hΘd hγ
     (by simp) hργ had hρN hΘN'
   have hfun : (fun u => (0 : ℂ) + ((outerProfile σ.constK Y₁ Y₂ u.im : ℝ) : ℂ) *
@@ -203,6 +191,7 @@ theorem det_fderiv_cornerInfC_ne_zero {ν : ℂ → ℝ} {ν' Y₁ Y₂ : ℝ} (
   rw [hfun] at hdet
   simp only [I_re, one_im, one_re, I_im, mul_zero, mul_one, zero_sub] at hdet
   intro h0'
+  simp only [ContinuousLinearMap.det] at h0' hdet
   rw [h0', zero_mul] at hdet
   have := two_lt_outerProfile σ.constK_pos hK (by linarith) hY₂ (Y₁ := Y₁) hz.1
   have : 0 < outerProfile σ.constK Y₁ Y₂ z.im * S' * a * 1 := by positivity
@@ -243,9 +232,8 @@ end Inf
 
 theorem angleZeroInfC_refl_zero (z : ℂ) :
     σ.angleZeroInfC (σ.refl 0 z) = -σ.angleZeroInfC z := by
-  have e2 : (σ.refl 0 z).im = z.im := by simp [refl]
-  rw [angleZeroInfC, angleZeroInfC, σ.bridgeZeroC_refl_zero, e2, conj_re, conj_im, halfArg_neg]
-
+  have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
+  rw [angleZeroInfC, angleZeroInfC, σ.bridgeZeroC_refl_zero, e2, conj_re, conj_im, Analysis.Complex.halfArg_neg]
 
 theorem cornerInfC_eq_bridgeOne {ν : ℂ → ℝ} {Y₁ Y₂ : ℝ} (hY : Y₁ < Y₂) {z : ℂ}
     (hz : z ∈ σ.domOne) (hν : ν z = 1) (hy : z.im ≤ Y₁) :
@@ -253,11 +241,10 @@ theorem cornerInfC_eq_bridgeOne {ν : ℂ → ℝ} {Y₁ Y₂ : ℝ} (hY : Y₁ 
   rw [cornerInfC, angleInfC, hν, outerProfile_of_le hY hy, σ.bridgeOne_polar hz]
   simp
 
-
 theorem cornerInfC_refl_zero {ν : ℂ → ℝ} (Y₁ Y₂ : ℝ) {z : ℂ} (hν : ν z = 0)
     (hν' : ν (σ.refl 0 z) = 0) :
     σ.cornerInfC ν Y₁ Y₂ (σ.refl 0 z) = conj (σ.cornerInfC ν Y₁ Y₂ z) := by
-  have e2 : (σ.refl 0 z).im = z.im := by simp [refl]
+  have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
   rw [cornerInfC, cornerInfC, angleInfC, angleInfC, e2, hν, hν', angleZeroInfC_refl_zero]
   simp only [sub_zero, one_mul, zero_mul, add_zero, map_mul, Complex.conj_ofReal]
   rw [← Complex.exp_conj]
@@ -269,7 +256,7 @@ theorem cornerInfC_refl_one {ν : ℂ → ℝ} (Y₁ Y₂ : ℝ) {z : ℂ} (hν 
     σ.cornerInfC ν Y₁ Y₂ (σ.refl 1 z) = conj (σ.cornerInfC ν Y₁ Y₂ z) := by
   rw [cornerInfC, cornerInfC, angleInfC, angleInfC, σ.refl_one_im, hν, hν', angleOneInf_refl_one]
   simp only [sub_self, zero_mul, zero_add, one_mul, map_mul, Complex.conj_ofReal]
-  rw [exp_two_pi_sub_mul_I]
+  rw [Complex.exp_two_pi_sub_mul_I]
 
 theorem etaTwo_eq_of_cone (hθ : 0 < σ.θ₂) : σ.etaTwo = σ.etaTwoC :=
   funext fun z => by simp [etaTwo, hθ.ne', etaTwoC]
@@ -277,7 +264,7 @@ theorem etaTwo_eq_of_cone (hθ : 0 < σ.θ₂) : σ.etaTwo = σ.etaTwoC :=
 theorem contDiffAt_blendFnC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) (hzv : z ≠ σ.vertexOne)
     (hzv2 : z ≠ σ.vertexTwo) : ContDiffAt ℝ ∞ σ.blendFn z := by
   have h0 := σ.contDiffAt_etaTwoC hθ hz hzv2
-  have h1 : ContDiffAt ℝ ∞ σ.etaOne z := contDiffAt_coneHeight σ.vertexOne_im_pos hz hzv
+  have h1 : ContDiffAt ℝ ∞ σ.etaOne z := DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight σ.vertexOne_im_pos hz hzv
   have hne : σ.etaTwoC z + σ.etaOne z ≠ 0 :=
     (add_pos (σ.etaTwoC_pos hθ hz) (σ.etaOne_pos hz)).ne'
   have e : σ.blendFn = fun u => 2 * u.re / σ.width - 1 +
@@ -293,11 +280,11 @@ theorem continuousAt_blendFnC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
     ContinuousAt σ.blendFn z := by
   have hv2 := σ.vertexTwo_im_pos hθ
   have h0 : ContinuousAt σ.etaTwoC z := by
-    have hd : ContinuousAt (coneDisc σ.vertexTwo) z := (contDiffAt_coneDisc hv2 hz).continuousAt
-    have hn : ContinuousAt (fun u => ‖coneDisc σ.vertexTwo u‖) z := hd.norm
-    have h1 : 1 - ‖coneDisc σ.vertexTwo z‖ ≠ 0 := (sub_pos.2 (norm_coneDisc_lt_one hv2 hz)).ne'
-    change ContinuousAt (fun u => σ.vertexTwo.im * (1 + ‖coneDisc σ.vertexTwo u‖) /
-      (1 - ‖coneDisc σ.vertexTwo u‖)) z
+    have hd : ContinuousAt (Geometry.Hyperbolic.coneDisc σ.vertexTwo) z := (Geometry.Hyperbolic.contDiffAt_coneDisc hv2 hz).continuousAt
+    have hn : ContinuousAt (fun u => ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖) z := hd.norm
+    have h1 : 1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo z‖ ≠ 0 := (sub_pos.2 (Geometry.Hyperbolic.norm_coneDisc_lt_one hv2 hz)).ne'
+    change ContinuousAt (fun u => σ.vertexTwo.im * (1 + ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖) /
+      (1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖)) z
     exact (continuousAt_const.mul (continuousAt_const.add hn)).div (continuousAt_const.sub hn) h1
   have h1 := σ.continuousAt_etaOne hz
   have hne : σ.etaTwoC z + σ.etaOne z ≠ 0 :=
@@ -313,18 +300,18 @@ theorem continuousAt_blendFnC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
 
 theorem contDiffAt_blendWeightC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im)
     (hzv : z ≠ σ.vertexOne) (hzv2 : z ≠ σ.vertexTwo) : ContDiffAt ℝ ∞ σ.blendWeight z :=
-  (contDiff_coneStep _ _).contDiffAt.comp z (σ.contDiffAt_blendFnC hθ hz hzv hzv2)
+  (Analysis.Parabolic.Energy.contDiff_timeCutoff _ _).contDiffAt.comp z (σ.contDiffAt_blendFnC hθ hz hzv hzv2)
 
 theorem continuousAt_etaTwoC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
     ContinuousAt σ.etaTwoC z := by
   have hv2 := σ.vertexTwo_im_pos hθ
-  have hd : ContinuousAt (coneDisc σ.vertexTwo) z := (contDiffAt_coneDisc hv2 hz).continuousAt
-  have hn : ContinuousAt (fun u => ‖coneDisc σ.vertexTwo u‖) z := hd.norm
-  have h1 : 1 - ‖coneDisc σ.vertexTwo z‖ ≠ 0 := (sub_pos.2 (norm_coneDisc_lt_one hv2 hz)).ne'
-  change ContinuousAt (fun u => σ.vertexTwo.im * (1 + ‖coneDisc σ.vertexTwo u‖) /
-    (1 - ‖coneDisc σ.vertexTwo u‖)) z
+  have hd : ContinuousAt (Geometry.Hyperbolic.coneDisc σ.vertexTwo) z := (Geometry.Hyperbolic.contDiffAt_coneDisc hv2 hz).continuousAt
+  have hn : ContinuousAt (fun u => ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖) z := hd.norm
+  have h1 : 1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo z‖ ≠ 0 := (sub_pos.2 (Geometry.Hyperbolic.norm_coneDisc_lt_one hv2 hz)).ne'
+  change ContinuousAt (fun u => σ.vertexTwo.im * (1 + ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖) /
+    (1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖)) z
   exact (continuousAt_const.mul (continuousAt_const.add hn)).div (continuousAt_const.sub hn) h1
 
-end ConeShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

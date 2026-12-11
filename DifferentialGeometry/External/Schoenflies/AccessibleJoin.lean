@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.SimpleArc
-import DifferentialGeometry.External.Schoenflies.Accessible
-import DifferentialGeometry.External.Schoenflies.LocallyPolygonal
+module
+
+public import DifferentialGeometry.External.Schoenflies.SimpleArc
+public import DifferentialGeometry.External.Schoenflies.Accessible
+public import DifferentialGeometry.External.Schoenflies.LocallyPolygonal
+
+@[expose] public section
 
 /-!
 # Joining accessible boundary points

@@ -2,21 +2,24 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Conformal.Euclidean.DifferentialIdentities
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.CoordinateFactorization
+module
+
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
+public import DifferentialGeometry.Geometry.Conformal.Euclidean.DifferentialIdentities
+
+public section
 
 open RealInnerProductSpace InnerProductSpace Filter
 open scoped Topology
 
-namespace DifferentialGeometry.LiouvilleIntegration
+namespace DifferentialGeometry.Geometry.Conformal.Euclidean
 
 noncomputable section
 
 variable {m : ℕ}
 
-open DifferentialGeometry.LiouvilleRigidity in
-theorem differentiableOn_recipPartial (hm : 3 ≤ m) (F : ES m → ES m)
-    (hF : ContDiff ℝ 3 F) {U : Set (ES m)}
+theorem differentiableOn_recipPartial (hm : 3 ≤ m) (F : EuclideanModelSpace m → EuclideanModelSpace m)
+    (hF : ContDiff ℝ 3 F) {U : Set (EuclideanModelSpace m)}
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) (k : Fin m) :
     DifferentiableOn ℝ (fun y => fderiv ℝ (recipConfFactor hm F) y (stdBasis m k)) U := by
   have hE : DifferentiableOn ℝ
@@ -32,13 +35,12 @@ theorem differentiableOn_recipPartial (hm : 3 ≤ m) (F : ES m → ES m)
     exact (h2.mul h3).differentiableWithinAt
   exact hE.congr (fun y hy => dRecip_eq hm F hF hconf hy k)
 
-open DifferentialGeometry.LiouvilleRigidity in
-theorem recipPartial_factors (hm : 3 ≤ m) (F : ES m → ES m)
-    (hF : ContDiff ℝ 3 F) {U : Set (ES m)}
+theorem recipPartial_factors (hm : 3 ≤ m) (F : EuclideanModelSpace m → EuclideanModelSpace m)
+    (hF : ContDiff ℝ 3 F) {U : Set (EuclideanModelSpace m)}
     (hconf : ∀ x ∈ U, IsConformalMap (fderiv ℝ F x)) (hU : IsOpen U)
-    {c : ES m} (hc : c ∈ U) (k : Fin m) :
+    {c : EuclideanModelSpace m} (hc : c ∈ U) (k : Fin m) :
     ∃ r : ℝ, 0 < r ∧ Metric.ball c r ⊆ U ∧
-      ∀ x y : ES m, x ∈ Metric.ball c r → y ∈ Metric.ball c r → x k = y k →
+      ∀ x y : EuclideanModelSpace m, x ∈ Metric.ball c r → y ∈ Metric.ball c r → x k = y k →
         fderiv ℝ (recipConfFactor hm F) x (stdBasis m k)
           = fderiv ℝ (recipConfFactor hm F) y (stdBasis m k) := by
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hU c hc
@@ -52,9 +54,9 @@ theorem recipPartial_factors (hm : 3 ≤ m) (F : ES m → ES m)
     intro z hz j hjk
     have hzU : z ∈ U := hball hz
     exact recipConfFactor_offdiag hm F hF hconf hU hzU hjk
-  exact apply_eq_of_off_partial_eq_zero Metric.isOpen_ball (convex_ball c r)
+  exact eq_of_forall_fderiv_basis_ne_eq_zero Metric.isOpen_ball (convex_ball c r)
     hdiff hzero hx hy hxy
 
 end
 
-end DifferentialGeometry.LiouvilleIntegration
+end DifferentialGeometry.Geometry.Conformal.Euclidean

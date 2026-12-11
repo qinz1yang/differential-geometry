@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+module
+
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+
+@[expose] public section
 
 open Set
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 section
 
@@ -44,7 +48,7 @@ theorem codRestrict_toFun_zero_val (s : S) :
     ((c.codRestrict U hU).toFun (s, 0)).val = e s := c.zero_eq s
 
 theorem codRestrict_complement :
-    (c.codRestrict U hU).complement = Subtype.val ⁻¹' c.complement := by
+    ((Set.range (U.codRestrict e (fun s => hU ⟨(s, 0), c.zero_eq s⟩)))ᶜ : Set U) = Subtype.val ⁻¹' ((Set.range e)ᶜ : Set X) := by
   ext x
   change (¬ ∃ s : S, (⟨e s, hU ⟨(s, 0), c.zero_eq s⟩⟩ : U) = x) ↔
     ¬ ∃ s : S, e s = x.val
@@ -81,4 +85,4 @@ theorem range_subset_connectedComponentIn_complement
 
 end
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

@@ -1,27 +1,30 @@
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
-private abbrev E2 := EuclideanSpace ℝ (Fin 2)
-private abbrev E1 := EuclideanSpace ℝ (Fin 1)
-private abbrev ER := E2 × E1
-private abbrev IH := ModelProd E2 (EuclideanHalfSpace 1)
-private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
-private def zH : EuclideanHalfSpace 1 := ⟨0, by simp⟩
-private def inward : ER := (0, WithLp.toLp 2 (fun _ : Fin 1 => (1 : ℝ)))
+abbrev ProductHalfSpaceBoundary.EuclideanSpace1 := EuclideanSpace ℝ (Fin 1)
+abbrev ProductHalfSpaceBoundary.ProductEuclideanSpace := (EuclideanSpace ℝ (Fin 2)) × ProductHalfSpaceBoundary.EuclideanSpace1
+abbrev ProductHalfSpaceBoundary.HalfSpaceProduct := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
+abbrev ProductHalfSpaceBoundary.SphereHalfSpaceModel := (𝓡 2).prod (𝓡∂ 1)
+def zH : EuclideanHalfSpace 1 := ⟨0, by simp⟩
+def inward : ProductHalfSpaceBoundary.ProductEuclideanSpace := (0, WithLp.toLp 2 (fun _ : Fin 1 => (1 : ℝ)))
 
-def productHalfSpaceBoundaryInclusion (x : E2) : IH := (x, zH)
+def productHalfSpaceBoundaryInclusion (x : (EuclideanSpace ℝ (Fin 2))) : ProductHalfSpaceBoundary.HalfSpaceProduct := (x, zH)
 
-theorem productHalfSpaceBoundaryInclusion_apply (x : E2) :
-    IR (productHalfSpaceBoundaryInclusion x) = (x, (0 : E1)) := rfl
+theorem productHalfSpaceBoundaryInclusion_apply (x : (EuclideanSpace ℝ (Fin 2))) :
+    ProductHalfSpaceBoundary.SphereHalfSpaceModel (productHalfSpaceBoundaryInclusion x) = (x, (0 : ProductHalfSpaceBoundary.EuclideanSpace1)) := rfl
 
-private theorem frontier_product : frontier (range IR) = {x : ER | x.2 = 0} := by
+theorem frontier_product : frontier (range ProductHalfSpaceBoundary.SphereHalfSpaceModel) = {x : ProductHalfSpaceBoundary.ProductEuclideanSpace | x.2 = 0} := by
   rw [ModelWithCorners.range_prod, ModelWithCorners.Boundaryless.range_eq_univ,
-    frontier_univ_prod_eq, EuclideanHalfSpaceInstance.frontier_range_modelWithCornersEuclideanHalfSpace_eq]
+    frontier_univ_prod_eq, DifferentialGeometry.Geometry.Boundary.Model.frontier_range_modelWithCornersEuclideanHalfSpace_eq]
   ext x
   simp only [mem_prod, mem_univ, true_and, mem_ofPred_eq]
   constructor
@@ -33,7 +36,7 @@ private theorem frontier_product : frontier (range IR) = {x : ER | x.2 = 0} := b
   · intro h
     rw [h]
     rfl
-private theorem range_inclusion : range (IR ∘ productHalfSpaceBoundaryInclusion) = {x : ER | x.2 = 0} := by
+theorem range_inclusion : range (ProductHalfSpaceBoundary.SphereHalfSpaceModel ∘ productHalfSpaceBoundaryInclusion) = {x : ProductHalfSpaceBoundary.ProductEuclideanSpace | x.2 = 0} := by
   ext x
   constructor
   · rintro ⟨y, rfl⟩
@@ -43,8 +46,8 @@ private theorem range_inclusion : range (IR ∘ productHalfSpaceBoundaryInclusio
     apply Prod.ext
     · rfl
     · exact h.symm
-private theorem inward_enters (y : ER) (hy : y ∈ frontier (range IR)) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ t ∈ Ioc (0 : ℝ) ε, y + t • inward ∈ interior (range IR) := by
+theorem inward_enters (y : ProductHalfSpaceBoundary.ProductEuclideanSpace) (hy : y ∈ frontier (range ProductHalfSpaceBoundary.SphereHalfSpaceModel)) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ t ∈ Ioc (0 : ℝ) ε, y + t • inward ∈ interior (range ProductHalfSpaceBoundary.SphereHalfSpaceModel) := by
   rw [frontier_product] at hy
   refine ⟨1, one_pos, ?_⟩
   intro t ht
@@ -55,45 +58,45 @@ private theorem inward_enters (y : ER) (hy : y ∈ frontier (range IR)) :
   have hz : y.2 = 0 := hy
   rw [hz]
   simpa using ht.1
-private theorem inclusion_derivative (y : E2) :
-    fderiv ℝ (IR ∘ productHalfSpaceBoundaryInclusion ∘ (𝓡 2).symm) y =
-      ContinuousLinearMap.inl ℝ E2 E1 := by
-  change fderiv ℝ (ContinuousLinearMap.inl ℝ E2 E1 : E2 → ER) y = _
-  exact (ContinuousLinearMap.inl ℝ E2 E1).fderiv
-private theorem inward_transverse (y : E2) :
-    inward ∉ range (fderiv ℝ (IR ∘ productHalfSpaceBoundaryInclusion ∘ (𝓡 2).symm) y) := by
+private theorem inclusion_derivative (y : (EuclideanSpace ℝ (Fin 2))) :
+    fderiv ℝ (ProductHalfSpaceBoundary.SphereHalfSpaceModel ∘ productHalfSpaceBoundaryInclusion ∘ (𝓡 2).symm) y =
+      ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin 2)) ProductHalfSpaceBoundary.EuclideanSpace1 := by
+  change fderiv ℝ (ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin 2)) ProductHalfSpaceBoundary.EuclideanSpace1 : (EuclideanSpace ℝ (Fin 2)) → ProductHalfSpaceBoundary.ProductEuclideanSpace) y = _
+  exact (ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin 2)) ProductHalfSpaceBoundary.EuclideanSpace1).fderiv
+theorem inward_transverse (y : (EuclideanSpace ℝ (Fin 2))) :
+    inward ∉ range (fderiv ℝ (ProductHalfSpaceBoundary.SphereHalfSpaceModel ∘ productHalfSpaceBoundaryInclusion ∘ (𝓡 2).symm) y) := by
   rw [inclusion_derivative]
   rintro ⟨x, hx⟩
-  have h := congrArg (fun z : ER => z.2 0) hx
+  have h := congrArg (fun z : ProductHalfSpaceBoundary.ProductEuclideanSpace => z.2 0) hx
   change (0 : ℝ) = 1 at h
   exact zero_ne_one h
-private theorem frontier_haar_zero :
-    letI : MeasurableSpace ER := borel ER
-    haveI : BorelSpace ER := ⟨rfl⟩
-    ((Module.finBasis ℝ ER).addHaar : MeasureTheory.Measure ER) (frontier (range IR)) = 0 := by
-  let : MeasurableSpace ER := borel ER
-  let : BorelSpace ER := ⟨rfl⟩
-  let K : Submodule ℝ ER := (ContinuousLinearMap.snd ℝ E2 E1).toLinearMap.ker
-  have hK : {x : ER | x.2 = 0} = (K : Set ER) := by
+theorem frontier_haar_zero :
+    letI : MeasurableSpace ProductHalfSpaceBoundary.ProductEuclideanSpace := borel ProductHalfSpaceBoundary.ProductEuclideanSpace
+    haveI : BorelSpace ProductHalfSpaceBoundary.ProductEuclideanSpace := ⟨rfl⟩
+    ((Module.finBasis ℝ ProductHalfSpaceBoundary.ProductEuclideanSpace).addHaar : MeasureTheory.Measure ProductHalfSpaceBoundary.ProductEuclideanSpace) (frontier (range ProductHalfSpaceBoundary.SphereHalfSpaceModel)) = 0 := by
+  let : MeasurableSpace ProductHalfSpaceBoundary.ProductEuclideanSpace := borel ProductHalfSpaceBoundary.ProductEuclideanSpace
+  let : BorelSpace ProductHalfSpaceBoundary.ProductEuclideanSpace := ⟨rfl⟩
+  let K : Submodule ℝ ProductHalfSpaceBoundary.ProductEuclideanSpace := (ContinuousLinearMap.snd ℝ (EuclideanSpace ℝ (Fin 2)) ProductHalfSpaceBoundary.EuclideanSpace1).toLinearMap.ker
+  have hK : {x : ProductHalfSpaceBoundary.ProductEuclideanSpace | x.2 = 0} = (K : Set ProductHalfSpaceBoundary.ProductEuclideanSpace) := by
     ext x
     rfl
   have hne : K ≠ ⊤ := by
     intro h
     have hm : inward ∈ K := h ▸ Submodule.mem_top
     have hz : inward.2 = 0 := hm
-    have he := congrArg (fun z : E1 => z 0) hz
+    have he := congrArg (fun z : ProductHalfSpaceBoundary.EuclideanSpace1 => z 0) hz
     change (1 : ℝ) = 0 at he
     exact one_ne_zero he
   rw [frontier_product, hK]
-  exact MeasureTheory.Measure.addHaar_submodule (Module.finBasis ℝ ER).addHaar K hne
+  exact MeasureTheory.Measure.addHaar_submodule (Module.finBasis ℝ ProductHalfSpaceBoundary.ProductEuclideanSpace).addHaar K hne
 
-abbrev productHalfSpaceBoundaryModel : HasSmoothBoundary ER IH IR where
-  boundaryE := E2
+abbrev productHalfSpaceBoundaryModel : HasSmoothBoundary ProductHalfSpaceBoundary.ProductEuclideanSpace ProductHalfSpaceBoundary.HalfSpaceProduct ProductHalfSpaceBoundary.SphereHalfSpaceModel where
+  boundaryE := (EuclideanSpace ℝ (Fin 2))
   boundaryENormedGroup := inferInstance
   boundaryENormedSpace := inferInstance
   boundaryEInnerProductSpace := inferInstance
   boundaryEFiniteDimensional := inferInstance
-  boundaryH := E2
+  boundaryH := (EuclideanSpace ℝ (Fin 2))
   boundaryHTopologicalSpace := inferInstance
   boundaryI := 𝓡 2
   boundaryIBoundaryless := inferInstance
@@ -108,7 +111,7 @@ abbrev productHalfSpaceBoundaryModel : HasSmoothBoundary ER IH IR where
   projE_continuous := continuous_fst
   projE_contDiff := contDiff_fst
   I_inclH_boundaryI_symm_contDiff := by
-    change ContDiff ℝ ∞ (fun x : E2 => (x, (0 : E1)))
+    change ContDiff ℝ ∞ (fun x : (EuclideanSpace ℝ (Fin 2)) => (x, (0 : ProductHalfSpaceBoundary.EuclideanSpace1)))
     exact contDiff_id.prodMk contDiff_const
   range_I_inclH := range_inclusion.trans frontier_product.symm
   proj_inclH_compat := fun _ => rfl
@@ -120,5 +123,5 @@ abbrev productHalfSpaceBoundaryModel : HasSmoothBoundary ER IH IR where
     exact frontier_haar_zero
   finrank_boundaryE_succ := by
     intro _
-    simp [ER, E2, E1]
+    simp [ProductHalfSpaceBoundary.ProductEuclideanSpace, ProductHalfSpaceBoundary.EuclideanSpace1]
 end DifferentialGeometry.Topology.Manifold

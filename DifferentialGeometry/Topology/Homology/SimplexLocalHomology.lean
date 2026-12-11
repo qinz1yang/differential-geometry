@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Simplex.BallCoordinates
-import DifferentialGeometry.Topology.Simplex.RelativeHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+public import DifferentialGeometry.Topology.Simplex.BallCoordinates
+public import DifferentialGeometry.Topology.Simplex.RelativeHomology
+
+@[expose] public section
 
 noncomputable section
 

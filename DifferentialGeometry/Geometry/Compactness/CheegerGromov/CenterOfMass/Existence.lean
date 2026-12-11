@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.StrictDistance.Defs
+public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
 
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.StrictDistance.Defs
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
@@ -11,16 +13,15 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
-
-open Set Bundle Manifold
-open scoped Topology Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass
 
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open Set _root_.Bundle _root_.Manifold
+open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
+open DifferentialGeometry.Geometry.Comparison
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -32,7 +33,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
   [ConnectedSpace M] [T3Space M]
 
 structure CenterOfMassConditions (g : SmoothRiemannianMetric I M)
-    {ι : Type} [Fintype ι] (μ : ι → ℝ) (points : ι → M)
+    {ι : Type} (μ : ι → ℝ) (points : ι → M)
     (join : M → M → ℝ → M) (p : M) (r : ℝ) : Prop where
   complete :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
@@ -56,7 +57,7 @@ structure CenterOfMassConditions (g : SmoothRiemannianMetric I M)
     ∀ i : ι, dist p (points i) < r
   μ_nonneg : ∀ i : ι, 0 ≤ μ i
   μ_pos : ∃ i : ι, 0 < μ i
-  strict_distance : StrictDistanceConvexity (I := I) g points join p r
+  strict_distance : StrictDistance.StrictDistanceConvexity (I := I) g points join p r
 
 namespace CenterOfMassConditions
 
@@ -378,23 +379,31 @@ theorem expInv_equation_local
   let : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
+    ⟨g.inner,
+      ContMDiff.continuous (I := I) (I' := I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ))
+        g.contMDiff, fun _ _ _ => rfl⟩
   let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M
   have : CompleteSpace M := h.complete
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-  set q := centerOfMass (I := I) g μ points join p r h
-  obtain ⟨ρ, hρ, hgradρ⟩ := grad_halfSqDist (I := I) g h.enorm q
+  let q : M := centerOfMass (I := I) g μ points join p r h
+  obtain ⟨ρ, hρ, hgradρ⟩ := HalfSquaredDistance.grad_halfSqDist (I := I) g h.enorm q
   refine ⟨ρ, hρ, ?_⟩
   intro hsmall
   refine expInv_equation h (centerEnergy_diff (I := I) (g := g) hdiffSummands)
     hdiffSummands ?_
   intro i
   by_cases hself : points i = q
-  · rw [hself]
-    have hdiffSelf :
-        MDifferentiableAt I 𝓘(ℝ, ℝ) (CenterOfMass.halfSqDist q) q := by
-      simpa [hself] using hdiffSummands i
-    exact grad_half_self (I := I) (g := g) q hdiffSelf
+  · have hdiffSelf :
+        MDifferentiableAt I 𝓘(ℝ, ℝ) (CenterOfMass.halfSqDist q) q :=
+      Eq.ndrec
+        (motive := fun pt : M =>
+          MDifferentiableAt I 𝓘(ℝ, ℝ) (CenterOfMass.halfSqDist pt) q)
+        (hdiffSummands i) hself
+    exact Eq.ndrec
+      (motive := fun pt : M =>
+        gradientFun (I := I) g (CenterOfMass.halfSqDist pt) q =
+          -(show TangentSpace I q from NormalCoordinates.normalChartAt (I := I) g q pt))
+      (grad_half_self (I := I) (g := g) q hdiffSelf) hself.symm
   · exact hgradρ (hsrc i) hself (hsmall i hself) (hdiffSummands i)
 
 noncomputable def equationRadius : ℝ :=
@@ -405,7 +414,7 @@ noncomputable def equationRadius : ℝ :=
   letI : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M
   letI : CompleteSpace M := h.complete
   letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-  Classical.choose (grad_halfSqDist (I := I) g h.enorm
+  Classical.choose (HalfSquaredDistance.grad_halfSqDist (I := I) g h.enorm
     (centerOfMass (I := I) g μ points join p r h))
 
 theorem equationRadius_pos : 0 < equationRadius (I := I) h := by
@@ -416,7 +425,7 @@ theorem equationRadius_pos : 0 < equationRadius (I := I) h := by
   let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M
   have : CompleteSpace M := h.complete
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-  exact (Classical.choose_spec (grad_halfSqDist (I := I) g h.enorm
+  exact (Classical.choose_spec (HalfSquaredDistance.grad_halfSqDist (I := I) g h.enorm
     (centerOfMass (I := I) g μ points join p r h))).1
 
 theorem grad_eq_of_lt {pt : M}
@@ -455,7 +464,7 @@ theorem grad_eq_of_lt {pt : M}
   let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M
   have : CompleteSpace M := h.complete
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-  exact (Classical.choose_spec (grad_halfSqDist (I := I) g h.enorm
+  exact (Classical.choose_spec (HalfSquaredDistance.grad_halfSqDist (I := I) g h.enorm
     (centerOfMass (I := I) g μ points join p r h))).2 hsrc hne hsmall hdiff
 
 theorem expInv_equation_of_lt
@@ -512,7 +521,7 @@ theorem expInv_equation_of_lt
         MDifferentiableAt I 𝓘(ℝ, ℝ)
           (CenterOfMass.halfSqDist (centerOfMass (I := I) g μ points join p r h))
           (centerOfMass (I := I) g μ points join p r h) := by
-      simpa [hself] using hdiffSummands i
+      simpa only [hself] using hdiffSummands i
     exact grad_half_self (I := I) (g := g) _ hdiffSelf
   · exact grad_eq_of_lt h (hsrc i) hself (hsmall i hself) (hdiffSummands i)
 
@@ -547,5 +556,5 @@ theorem centerOfMass_cont {P : Type*} [TopologicalSpace P] [FirstCountableTopolo
     simp only [CenterOfMass.centerEnergy_eq_dist (I := I) g (μ p₀) (points p₀)]
     exact hy z
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass

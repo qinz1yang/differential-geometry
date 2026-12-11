@@ -1,5 +1,20 @@
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,8 +28,6 @@ variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
 
-/-- Ambient diffeomorphisms transport the actual exterior disk class, including
-its prescribed boundary parameterization and immersion through the boundary. -/
 theorem isExteriorSpanningDisk.comp_diffeomorph
     {W : Set M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : isExteriorSpanningDisk W γ u) (Φ : Diffeomorph (𝓡 3) (𝓡 3) M N ∞) :
@@ -47,8 +60,6 @@ theorem isExteriorSpanningDisk.comp_diffeomorph
     · obtain ⟨_, V, hV, hDV, hUs⟩ := hU
       exact (hUs.contMDiffAt (hV.mem_nhds (hDV hz))).mdifferentiableAt (by simp)
 
-/-- A diffeomorphism preserving the exterior and fixing the boundary curve
-pointwise gives an admissible fixed-boundary competitor. -/
 theorem isExteriorSpanningDisk.comp_diffeomorph_of_fixed_boundary
     {W : Set M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : isExteriorSpanningDisk W γ u) (Φ : Diffeomorph (𝓡 3) (𝓡 3) M M ∞)
@@ -59,8 +70,6 @@ theorem isExteriorSpanningDisk.comp_diffeomorph_of_fixed_boundary
     exact hγ θ
   simpa only [hW, htrace] using hu.comp_diffeomorph Φ
 
-/-- Ambient diffeomorphisms supported inside the exterior interior preserve the
-fixed-boundary competitor class. No separate region or boundary law is needed. -/
 theorem isExteriorSpanningDisk.comp_diffeomorph_of_eqOn_compl_interior
     {W : Set M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : isExteriorSpanningDisk W γ u) (Φ : Diffeomorph (𝓡 3) (𝓡 3) M M ∞)

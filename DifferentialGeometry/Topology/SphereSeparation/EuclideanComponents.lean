@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
-import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+public import DifferentialGeometry.Topology.Connected.BallComplement
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,42 +15,12 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 open Set
 open Metric
 
-private theorem outside_closedBall_connected (R : ℝ) (hR : 0 < R) :
+private theorem outside_closedBall_connected (R : ℝ) :
     IsConnected ((closedBall (0 : EuclideanThree) R)ᶜ) := by
-  let f : EuclideanThree × ℝ → EuclideanThree := fun p => p.2 • p.1
-  have hSphere : IsConnected (sphere (0 : EuclideanThree) 1) := by
-    apply isConnected_sphere
-    · rw [← Module.finrank_eq_rank']
-      norm_num [EuclideanThree, Module.finrank_fin_fun]
-    · positivity
-  have hSource :
-      IsConnected (sphere (0 : EuclideanThree) 1 ×ˢ Ioi R) :=
-    hSphere.prod isConnected_Ioi
-  have hImage :
-      f '' (sphere (0 : EuclideanThree) 1 ×ˢ Ioi R) =
-        (closedBall (0 : EuclideanThree) R)ᶜ := by
-    ext x
-    constructor
-    · rintro ⟨⟨u, r⟩, ⟨hu, hr⟩, rfl⟩
-      rw [mem_compl_iff, mem_closedBall_zero_iff, not_le]
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (lt_trans hR hr)]
-      rw [mem_sphere_zero_iff_norm] at hu
-      change R < r at hr
-      simpa only [hu, mul_one] using hr
-    · intro hx
-      have hxNorm : R < ‖x‖ := by
-        simpa only [mem_compl_iff, mem_closedBall_zero_iff, not_le] using hx
-      have hxne : ‖x‖ ≠ 0 := ne_of_gt (lt_trans hR hxNorm)
-      refine ⟨(‖x‖⁻¹ • x, ‖x‖), ?_, ?_⟩
-      · constructor
-        · rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs,
-            abs_of_nonneg (inv_nonneg.mpr (norm_nonneg x))]
-          exact inv_mul_cancel₀ hxne
-        · exact hxNorm
-      · dsimp [f]
-        rw [smul_smul, mul_inv_cancel₀ hxne, one_smul]
-  rw [← hImage]
-  exact hSource.image f (by fun_prop)
+  have hrank : 1 < Module.rank ℝ EuclideanThree := by
+    rw [← Module.finrank_eq_rank]
+    norm_num [EuclideanThree, Module.finrank_fin_fun]
+  exact (DifferentialGeometry.Topology.isPathConnected_compl_closedBall hrank 0 R).isConnected
 
 private theorem closure_compact_of_subset_closedBall {C : Set EuclideanThree} {R : ℝ}
     (hC : C ⊆ closedBall 0 R) : IsCompact (closure C) := by
@@ -84,7 +58,7 @@ private theorem subset_closedBall_of_outside_subset_other
   by_contra hxBall
   exact Set.disjoint_left.1 hDisjoint (hOutside hxBall) hxRight
 
-private theorem sphereSidesOfComplementPair_nonempty {S : Set EuclideanThree}
+theorem sphereSidesOfComplementPair_nonempty {S : Set EuclideanThree}
     (hSCompact : IsCompact S) (p : ComplementPair S)
     (hSleft : S ⊆ closure p.left) (hSright : S ⊆ closure p.right) :
     Nonempty (SphereSides S) := by
@@ -103,7 +77,7 @@ private theorem sphereSidesOfComplementPair_nonempty {S : Set EuclideanThree}
     intro x hxOutside hxS
     exact hxOutside (hSBall hxS)
   rcases p.subset_left_or_subset_right
-      (outside_closedBall_connected R hR).isPreconnected hOutsideS with
+      (outside_closedBall_connected R).isPreconnected hOutsideS with
     hOutsideLeft | hOutsideRight
   · have hRightBall : p.right ⊆ closedBall (0 : EuclideanThree) R :=
       subset_closedBall_of_outside_subset_other p.disjoint hOutsideLeft

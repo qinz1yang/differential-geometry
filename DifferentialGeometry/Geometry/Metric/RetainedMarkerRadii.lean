@@ -1,15 +1,13 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Tactic.Linarith
+
+public section
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
-
-private theorem abs_sub_le_of_common_scale {a b R : ℝ}
-    (ha : 3 * R / 4 ≤ a ∧ a ≤ 5 * R / 4)
-    (hb : 3 * R / 4 ≤ b ∧ b ≤ 5 * R / 4) : |b - a| ≤ 2 * a / 3 := by
-  rw [abs_le]
-  constructor <;> linarith [ha.1, ha.2, hb.1, hb.2]
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem scale_comparison_of_retained_marker {P X I : Type*}
     (f : P → X) (ρ : P → ℝ) (marker : I → X → ℝ) (R : I → ℝ)
@@ -64,7 +62,9 @@ theorem radius_control_of_retained_markers {P X I : Type*} [PseudoMetricSpace X]
         have hpj := hsupport j p hpos
         exact ⟨j, hpj.1, hpj.2, hq.1, hq.2⟩
     obtain ⟨k, hkp, hpk, hkq, hqk⟩ := hcommon
-    have ha := abs_sub_le_of_common_scale ⟨hkp, hpk⟩ ⟨hkq, hqk⟩
+    have ha : |ρ q - ρ p| ≤ 2 * ρ p / 3 := by
+      rw [abs_le]
+      constructor <;> linarith [hkp, hpk, hkq, hqk]
     have hh := mul_le_mul_of_nonneg_left ha hσ
     nlinarith
 
@@ -81,4 +81,4 @@ theorem scale_bounds_on_closedBall {P : Type*} [PseudoMetricSpace P]
   have hb : |ρ q - ρ p| ≤ ρ p / 4 := by nlinarith
   exact ⟨by linarith [(abs_le.mp hb).1], by linarith [(abs_le.mp hb).2]⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

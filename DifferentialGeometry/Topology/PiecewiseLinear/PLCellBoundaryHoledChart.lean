@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
+
+public section
 
 open Set
 
@@ -37,11 +40,10 @@ theorem IsPLCellOn.exists_planar_chart_boundary_complement
           (χ '' (Function.invFunOn u P '' D i)) ∧
         χ '' (Function.invFunOn u P '' J i) =
           frontier (χ '' (Function.invFunOn u P '' D i)) := by
-  classical
   obtain ⟨P, r, u, hr, hu, hSdef, hBdef⟩ := hS
   have hP : IsPLBall 3 P := ⟨r, hr⟩
   have hB : B = u '' frontier P := by
-    rw [hBdef, hr.image_stdSimplexBoundary_eq_frontier]
+    rw [hBdef, hr.image_stdSimplexBoundary]
   have hfrontP : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
   have hDQ (i : ι) : D i ⊆ u '' P :=
     (hDB i).trans (hB ▸ image_mono hfrontP)

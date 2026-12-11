@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulIsometricEmbedding
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulGeodesicPreservation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceEmbedding
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulGeodesicPreservation
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulIsometricEmbedding
+
+public section
 
 set_option autoImplicit false
 
@@ -9,12 +16,12 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -30,7 +37,7 @@ theorem exists_soul_diffeomorphism
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M)) (p : M) :
-    ∃ (S : Set M) (hconv : IsTotallyConvex g S) (hB : relBoundary I S = ∅),
+    ∃ (S : Set M) (hconv : SoulConvexCore.IsTotallyConvex g S) (hB : relBoundary I S = ∅),
       S.Nonempty ∧ IsCompact S ∧ PathConnectedSpace S ∧
       maxSliceDim I S < Module.finrank ℝ E ∧
       let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
@@ -62,6 +69,6 @@ theorem exists_soul_diffeomorphism
     embeddedSlice_inclusion_preservesGeodesics g hEnorm hconv hcompact.isClosed hB,
     hbundle⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

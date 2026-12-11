@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
-import Mathlib.MeasureTheory.Function.Jacobian
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+
+@[expose] public section
 
 noncomputable section
 
@@ -34,13 +37,6 @@ namespace SmoothDiffeoBounded
 variable {d : ℕ} {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
     (Φ : SmoothDiffeoBounded d Ω Ω')
 
-lemma image_toFun : Φ.toFun '' Ω = Ω' := Φ.bijOn.image_eq
-
-lemma injOn_toFun : Set.InjOn Φ.toFun Ω := Φ.bijOn.injOn
-
-lemma mapsTo_toFun {x : EuclideanSpace ℝ (Fin d)} (hx : x ∈ Ω) :
-    Φ.toFun x ∈ Ω' := Φ.bijOn.mapsTo hx
-
 lemma mapsTo_invFun {y : EuclideanSpace ℝ (Fin d)} (hy : y ∈ Ω') :
     Φ.invFun y ∈ Ω := Φ.invFun_bijOn.mapsTo hy
 
@@ -66,14 +62,14 @@ lemma fderiv_invFun_bound (x : EuclideanSpace ℝ (Fin d)) :
 
 lemma toFun_lipschitz :
     LipschitzWith ⟨Φ.derivBound, le_of_lt Φ.deriv_bound_pos⟩ Φ.toFun := by
-  apply lipschitzWith_of_nnnorm_fderiv_le Φ.differentiable_toFun
+  apply lipschitzWith_of_nnNorm_fderiv_le Φ.differentiable_toFun
   intro x
   change ‖fderiv ℝ Φ.toFun x‖ ≤ Φ.derivBound
   exact Φ.fderiv_toFun_bound x
 
 lemma invFun_lipschitz :
     LipschitzWith ⟨Φ.derivBound, le_of_lt Φ.deriv_bound_pos⟩ Φ.invFun := by
-  apply lipschitzWith_of_nnnorm_fderiv_le Φ.differentiable_invFun
+  apply lipschitzWith_of_nnNorm_fderiv_le Φ.differentiable_invFun
   intro x
   change ‖fderiv ℝ Φ.invFun x‖ ≤ Φ.derivBound
   exact Φ.fderiv_invFun_bound x
@@ -85,7 +81,7 @@ lemma toFun_preimage_inter_eq_invFun_image
   simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_image]
   constructor
   · rintro ⟨hxs, hxΩ⟩
-    refine ⟨Φ.toFun x, ⟨hxs, Φ.mapsTo_toFun hxΩ⟩, Φ.left_inv hxΩ⟩
+    refine ⟨Φ.toFun x, ⟨hxs, Φ.bijOn.mapsTo hxΩ⟩, Φ.left_inv hxΩ⟩
   · rintro ⟨y, ⟨hys, hyΩ'⟩, hxy⟩
     refine ⟨?_, ?_⟩
     · rw [← hxy, Φ.right_inv hyΩ']; exact hys
@@ -99,9 +95,9 @@ lemma toFun_preimage_null
     (volume) Φ.differentiable_invFun.differentiableOn hs
 
 lemma toFun_quasiMeasurePreserving :
-    MeasureTheory.Measure.QuasiMeasurePreserving Φ.toFun
+    Measurable Φ.toFun ∧ MeasureTheory.QuasiMeasurePreserving Φ.toFun
       (volume.restrict Ω) (volume.restrict Ω') := by
-  refine ⟨Φ.continuous_toFun.measurable, ?_⟩
+  refine ⟨Φ.continuous_toFun.measurable, Φ.continuous_toFun.measurable.aemeasurable, ?_⟩
   refine MeasureTheory.Measure.AbsolutelyContinuous.mk ?_
   intro s hs_meas hs_zero
   rw [MeasureTheory.Measure.restrict_apply hs_meas] at hs_zero
@@ -135,7 +131,7 @@ lemma SmoothDiffeoBounded.lintegral_image_eq
   rw [hΦ_image] at h_chg
   exact h_chg
 
-theorem MemLp.comp_smoothDiffeoBounded
+theorem ChainRule.comp_smoothDiffeoBounded
     {d : ℕ} {p : ℝ≥0∞} (hp_top : p ≠ ∞)
     {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω) (hΩ' : IsOpen Ω')
     (Φ : SmoothDiffeoBounded d Ω Ω')
@@ -148,11 +144,11 @@ theorem MemLp.comp_smoothDiffeoBounded
   have h_aestrong : AEStronglyMeasurable
       (fun x => u (Φ.toFun x)) (volume.restrict Ω) := by
     have hqmp := Φ.toFun_quasiMeasurePreserving
-    exact hu.aestronglyMeasurable.comp_quasiMeasurePreserving hqmp
+    exact hu.aestronglyMeasurable.comp_quasiMeasurePreserving hqmp.2
   rw [memLp_iff]
   by_cases hp_zero : p = 0
   · simp [hp_zero, h_aestrong]
-  rw [eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top hp_zero hp_top h_aestrong]
+  rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp_zero hp_top h_aestrong]
   set q := p.toReal with hq_def
   set jLB := Φ.jacobianLowerBound with hjLB_def
   have hjLB_pos : 0 < jLB := Φ.jacobian_lower_bound_pos
@@ -186,7 +182,7 @@ theorem MemLp.comp_smoothDiffeoBounded
             ∂(volume.restrict Ω)
           = ∫⁻ y, ‖u y‖ₑ ^ q ∂(volume.restrict Ω') := hchg.symm
     rw [h_RHS_eq]
-    exact lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top hp_zero hp_top hu.eLpNorm_lt_top
+    exact lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp_zero hp_top hu.eLpNorm_lt_top
   have h_LHS_lt :
       ENNReal.ofReal jLB * ∫⁻ x, ‖u (Φ.toFun x)‖ₑ ^ q ∂(volume.restrict Ω) < ⊤ :=
     lt_of_le_of_lt hint_le h_RHS_lt
@@ -205,7 +201,7 @@ theorem MemWkp.comp_smoothDiffeoBounded_zero
     (hu : MemWkp (d := d) 0 p u Ω') :
     MemWkp (d := d) 0 p (fun x => u (Φ.toFun x)) Ω := by
   rw [MemWkp_zero] at hu ⊢
-  exact MemLp.comp_smoothDiffeoBounded hp_top hΩ hΩ' Φ hu
+  exact ChainRule.comp_smoothDiffeoBounded hp_top hΩ hΩ' Φ hu
 
 end Euclidean
 end Sobolev

@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.PolygonalJordan
-import DifferentialGeometry.External.Schoenflies.OverlayGraph
+module
+
+public import DifferentialGeometry.External.Schoenflies.PolygonalJordan
+public import DifferentialGeometry.External.Schoenflies.OverlayGraph
+
+@[expose] public section
 
 /-!
 # Parity splitting: a crosscut adds the two crossing counts

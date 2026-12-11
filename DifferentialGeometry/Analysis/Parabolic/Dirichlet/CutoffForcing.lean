@@ -1,5 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalForm
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
+public import DifferentialGeometry.Analysis.Integration.Lp.BilinearForm
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
+
+public section
 
 noncomputable section
 
@@ -79,10 +85,7 @@ end
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -94,19 +97,11 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance h1ComplDirichletBilinearSeminormed
-    {q : SmoothRiemannianMetric I_hs M} :
-    SeminormedAddCommGroup (H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ) :=
-  @ContinuousLinearMap.toSeminormedAddCommGroup ℝ ℝ
-    (H1ComplDirichlet q) (H1ComplDirichlet q →L[ℝ] ℝ)
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-    (RingHom.id ℝ) inferInstance
-
 omit [T2Space M] [CompactSpace M] in
 private theorem memLp_cutoff_gradient_flux_error
     (q : SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -114,18 +109,18 @@ private theorem memLp_cutoff_gradient_flux_error
     {V : ℝ × EuStd → ℝ} (hV : MemLp V 2 (μ.prod (volume.restrict Ω)))
     {η : EuStd → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) :
     ∀ j, MemLp (fun p : ℝ × EuStd => ∑ i,
-      (MetricExtension.densityOnEuclid q α p.2 * MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) *
+      (Elliptic.densityOnEuclid q α p.2 * Elliptic.invGramOnEuclid (G.metric p.1) α i j p.2) *
         fderiv ℝ η p.2 (EuclideanSpace.single i 1) * V p) 2 (μ.prod (volume.restrict Ω)) := by
-  have htarget : closure Ω ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
+  have htarget : closure Ω ⊆ Elliptic.chartTargetEuclid (I := I_hs) α :=
     hΩs.trans (image_mono interior_subset)
   have hcjoint (i j) : ContinuousOn (fun p : ℝ × EuStd =>
-      MetricExtension.densityOnEuclid q α p.2 * MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2)
+      Elliptic.densityOnEuclid q α p.2 * Elliptic.invGramOnEuclid (G.metric p.1) α i j p.2)
         (J ×ˢ closure Ω) :=
-    (((MetricExtension.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
-      (fun p hp => htarget hp.2)).mul
-        (MetricExtension.invGramOnEuclid_family_contDiffOn hG hJ α hΩs i j)).continuousOn
+    (((Elliptic.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
+      (fun p hp => by exact htarget hp.2)).mul
+        (Dirichlet.invGramOnEuclid_family_contDiffOn hG hJ α hΩs i j)).continuousOn
   have hcoeff (i j) : MemLp (fun p : ℝ × EuStd =>
-      (MetricExtension.densityOnEuclid q α p.2 * MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) *
+      (Elliptic.densityOnEuclid q α p.2 * Elliptic.invGramOnEuclid (G.metric p.1) α i j p.2) *
         fderiv ℝ η p.2 (EuclideanSpace.single i 1)) ∞ (μ.prod (volume.restrict Ω)) := by
     have hdiff : Continuous (fun p : ℝ × EuStd => fderiv ℝ η p.2 (EuclideanSpace.single i 1)) :=
       ((hη.continuous_fderiv (by simp)).clm_apply continuous_const).comp continuous_snd
@@ -140,22 +135,22 @@ private theorem memLp_cutoff_gradient_flux_error
 
 private theorem exists_local_dirichlet_main_flux_dual
     (q : SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     (F : ℝ → H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ)
     (hF : ∀ t u v, F t u v = ∑ i, ∑ j, ∫ x,
       dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u x *
-        (MetricExtension.densityOnEuclid q α x * MetricExtension.invGramOnEuclid (G.metric t) α i j x) *
+        (Elliptic.densityOnEuclid q α x * Elliptic.invGramOnEuclid (G.metric t) α i j x) *
           dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j v x ∂volume.restrict Ω)
     {μ : Measure ℝ} [SFinite μ] (hμ : μ ≤ volume.restrict J)
     (v : Lp (H1ComplDirichlet q) 2 μ) :
     ∃ P : Fin (Module.finrank ℝ EuN) → Lp ℝ 2 (μ.prod (volume.restrict Ω)),
       ∃ ℓ : Lp (H1ComplDirichlet q →L[ℝ] ℝ) 2 μ,
       (∀ j, ∀ᵐ t ∂μ, (fun x => P j (t, x)) =ᵐ[volume.restrict Ω]
-        fun x => ∑ i, (MetricExtension.densityOnEuclid q α x * MetricExtension.invGramOnEuclid (G.metric t) α i j x) *
+        fun x => ∑ i, (Elliptic.densityOnEuclid q α x * Elliptic.invGramOnEuclid (G.metric t) α i j x) *
           dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (v t) x) ∧
       (∀ (τ : Lp ℝ 2 μ) (z : H1ComplDirichlet q),
         (∫ t, τ t * ℓ t z ∂μ) =
@@ -164,13 +159,13 @@ private theorem exists_local_dirichlet_main_flux_dual
       ∀ z : Lp (H1ComplDirichlet q) 2 μ,
         Integrable (fun t => F t (v t) (z t)) μ ∧
         (∫ t, ℓ t (z t) ∂μ) = ∫ t, F t (v t) (z t) ∂μ := by
-  let c := fun i j (p : ℝ × EuStd) => MetricExtension.densityOnEuclid q α p.2 *
-    MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2
+  let c := fun i j (p : ℝ × EuStd) => Elliptic.densityOnEuclid q α p.2 *
+    Elliptic.invGramOnEuclid (G.metric p.1) α i j p.2
   have hc (i j) : MemLp (c i j) ∞ (μ.prod (volume.restrict Ω)) := by
     have hcont : ContinuousOn (c i j) (J ×ˢ closure Ω) :=
-      (((MetricExtension.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
-        (fun p hp => (hΩs.trans (image_mono interior_subset)) hp.2)).mul
-        (MetricExtension.invGramOnEuclid_family_contDiffOn hG hJ α hΩs i j)).continuousOn
+      (((Elliptic.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
+        (fun p hp => by exact (hΩs.trans (image_mono interior_subset)) hp.2)).mul
+        (Dirichlet.invGramOnEuclid_family_contDiffOn hG hJ α hΩs i j)).continuousOn
     have h := hcont.memLp_top_of_subset_isCompact (hJc.prod hΩc)
       (hJc.measurableSet.prod hΩ.measurableSet) (prod_mono Subset.rfl subset_closure)
       (μ := (volume : Measure ℝ).prod volume)
@@ -183,8 +178,8 @@ private theorem exists_local_dirichlet_main_flux_dual
 
 theorem exists_cutoff_forcing_dual
     (q : SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -196,7 +191,7 @@ theorem exists_cutoff_forcing_dual
     (F : ℝ → H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ)
     (hF : ∀ t u z, F t u z = ∑ i, ∑ j, ∫ x in Ω,
       dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u x *
-        (MetricExtension.densityOnEuclid q α x * MetricExtension.invGramOnEuclid (G.metric t) α i j x) *
+        (Elliptic.densityOnEuclid q α x * Elliptic.invGramOnEuclid (G.metric t) α i j x) *
           dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j z x)
     (Q : Fin (Module.finrank ℝ EuN) → ℝ × EuStd → ℝ) (B : ℝ × EuStd → ℝ)
     (hQ : ∀ j, MemLp (Q j) 2 (μ.prod (volume.restrict Ω)))
@@ -206,8 +201,8 @@ theorem exists_cutoff_forcing_dual
           ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2)) ∂μ.prod (volume.restrict Ω)) -
           ∑ j, ∫ p, τ p.1 * Q j p * dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j z p.2
             ∂μ.prod (volume.restrict Ω)) :
-    let c := fun i j (p : ℝ × EuStd) => MetricExtension.densityOnEuclid q α p.2 *
-      MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2
+    let c := fun i j (p : ℝ × EuStd) => Elliptic.densityOnEuclid q α p.2 *
+      Elliptic.invGramOnEuclid (G.metric p.1) α i j p.2
     let E := fun j (p : ℝ × EuStd) => ∑ i, c i j p * fderiv ℝ η p.2 (EuclideanSpace.single i 1) * V p
     (∀ j, ∀ᵐ t ∂μ, ∀ᵐ x ∂volume.restrict Ω,
       Q j (t, x) = (∑ i, c i j (t, x) * dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (v t) x) - E j (t, x)) →

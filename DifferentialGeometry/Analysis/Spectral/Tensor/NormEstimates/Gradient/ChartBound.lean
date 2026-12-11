@@ -1,27 +1,25 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevPointwise
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevPointwise
+public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChristoffelCorrectionL2.IntrinsicCovAtomL2Fiber
+
+public section
+
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Gradient
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -33,19 +31,6 @@ section CompactBound
 
 variable [CompactSpace M]
 
-private lemma tsupport_chartAtlasPOU_isCompact (α : M) :
-    IsCompact (tsupport (fun x : M =>
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-  isClosed_tsupport _ |>.isCompact
-
-omit [CompactSpace M] in
-private lemma tsupport_chartAtlasPOU_subset_chartSource (α : M) :
-    tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
-      (chartAt H α).source := by
-  intro x hx
-  exact (chartAtlasPOU_isSubordinate I M) α hx
-
 theorem exists_chartInvGramMatrix_l1Sum_sup_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (α : M) :
     ∃ M_Ginv : ℝ, 0 ≤ M_Ginv ∧
@@ -56,9 +41,9 @@ theorem exists_chartInvGramMatrix_l1Sum_sup_on_pouTsupport
   set K : Set M := tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hK
   have hK_compact : IsCompact K :=
-    tsupport_chartAtlasPOU_isCompact (I := I) (M := M) α
+    (isClosed_tsupport _).isCompact
   have hK_subset : K ⊆ (chartAt H α).source :=
-    tsupport_chartAtlasPOU_subset_chartSource (I := I) (M := M) α
+    Sobolev.HebeyBlock.tsupport_chartAtlasPOU_subset_chartAt_source (I := I) (M := M) α
   have h_cont : ContinuousOn
       (chartInvGramMatrixL1Sum (I := I) (M := M) g α) K :=
     (chartInvGramMatrix_l1Sum_continuousOn (I := I) (M := M) g α).mono hK_subset
@@ -89,7 +74,7 @@ private lemma tensorChartComponentScalar_eventuallyEq_zero_of_notMem_pouTsupport
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {b : M} (hb : b ∉ tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :
-    tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx =ᶠ[𝓝 b]
+    Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx =ᶠ[𝓝 b]
       (fun _ : M => (0 : ℝ)) := by
   classical
   set K : Set M := tsupport (fun x : M =>
@@ -108,8 +93,8 @@ private lemma tensorChartComponentScalar_eventuallyEq_zero_of_notMem_pouTsupport
   have h_rho_zero : ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y = 0 := by
     by_contra h_ne
     exact hy_notin_support h_ne
-  change tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx y = 0
-  unfold tensorChartComponentScalar tensorChartComponentPou
+  change Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx y = 0
+  unfold Estimates.ChartComponent.tensorChartComponentScalar DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou
   rw [h_rho_zero, zero_mul]
 
 omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
@@ -121,7 +106,7 @@ private lemma gradFun_tensorChartComponentScalar_eq_zero_of_notMem_pouTsupport
     {b : M} (hb : b ∉ tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :
     gradFun (I := I) g
-        (tensorChartComponentScalar (I := I) (M := M)
+        (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
           g r s S α Idx Jdx) b = (0 : TangentSpace I b) :=
   gradFun_eq_zero_of_eventuallyEq_zero (I := I) g
     (tensorChartComponentScalar_eventuallyEq_zero_of_notMem_pouTsupport
@@ -138,14 +123,14 @@ theorem sqrt_g_inner_gradFun_tensorChartComponentScalar_eq_zero_outside_pouTsupp
     Real.sqrt
         (g.inner b
           (gradFun (I := I) g
-            (tensorChartComponentScalar (I := I) (M := M)
+            (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S α Idx Jdx) b)
           (gradFun (I := I) g
-            (tensorChartComponentScalar (I := I) (M := M)
+            (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S α Idx Jdx) b)) = 0 := by
   have h_grad_zero :
       gradFun (I := I) g
-          (tensorChartComponentScalar (I := I) (M := M)
+          (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s S α Idx Jdx) b = (0 : TangentSpace I b) :=
     gradFun_tensorChartComponentScalar_eq_zero_of_notMem_pouTsupport
       (I := I) (M := M) g r s S α Idx Jdx hb
@@ -160,7 +145,6 @@ end VanishOutsidePou
 section LeibnizChartPartial
 
 variable [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
-
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
@@ -180,20 +164,20 @@ private lemma scalarOnE_tensorChartComponentRaw_contDiffOn
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
       (scalarOnE (I := I) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))
       (extChartAt I α).target := by
   classical
   have hraw_on :
       ContMDiffOn I (𝓘(ℝ, ℝ)) ∞
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
         ((chartAt H α).source) :=
-    tensorChartComponentRaw_contMDiffOn_chart_source
+    DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_contMDiffOn_chart_source
       (I := I) (M := M) g r s S α Idx Jdx
   have hsrc_eq : (chartAt H α).source = (extChartAt I α).source := by
     rw [extChartAt_source_eq_chartAt_source (I := I)]
   have hraw_on' :
       ContMDiffOn I (𝓘(ℝ, ℝ)) ∞
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
         ((extChartAt I α).source) := by
     rw [← hsrc_eq]; exact hraw_on
   have hsymm :
@@ -205,7 +189,7 @@ private lemma scalarOnE_tensorChartComponentRaw_contDiffOn
     (extChartAt I α).map_target hy
   have hcomp :
       ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, ℝ)) ∞
-        ((tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) ∘
+        ((DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) ∘
           (extChartAt I α).symm)
         (extChartAt I α).target :=
     hraw_on'.comp hsymm hsymm_maps
@@ -220,7 +204,7 @@ private lemma differentiableAt_scalarOnE_tensorChartComponentRaw
     {z : E} (hz : z ∈ (extChartAt I α).target) :
     DifferentiableAt ℝ
       (scalarOnE (I := I) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)) z := by
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)) z := by
   classical
   have h_smooth :=
     scalarOnE_tensorChartComponentRaw_contDiffOn
@@ -230,12 +214,12 @@ private lemma differentiableAt_scalarOnE_tensorChartComponentRaw
   have h_within :
       ContDiffWithinAt ℝ ∞
         (scalarOnE (I := I) α
-          (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))
         (extChartAt I α).target z := h_smooth z hz
   have h_at :
       ContDiffAt ℝ ∞
         (scalarOnE (I := I) α
-          (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)) z :=
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)) z :=
     h_within.contDiffAt (h_open.mem_nhds hz)
   exact h_at.differentiableAt (by simp)
 
@@ -277,45 +261,45 @@ theorem partialDeriv_scalarOnE_tensorChartComponentScalar_leibniz
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {b : M} (hb : b ∈ (chartAt H α).source)
     (k : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
       (scalarOnE (I := I) α
-        (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx))
+        (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx))
       (extChartAt I α b) =
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
         (scalarOnE (I := I) α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))
         (extChartAt I α b) *
       scalarOnE (I := I) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
         (extChartAt I α b) +
     scalarOnE (I := I) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
         (extChartAt I α b) *
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
         (scalarOnE (I := I) α
-          (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))
         (extChartAt I α b) := by
   classical
   set ρ : M → ℝ :=
     fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x with hρ_def
   set raw : M → ℝ :=
-    tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx with hraw_def
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx with hraw_def
   set z : E := extChartAt I α b with hz_def
   have hb_source : b ∈ (extChartAt I α).source := by
     rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hb
   have hz_target : z ∈ (extChartAt I α).target :=
     (extChartAt I α).map_source hb_source
   have h_scalar_eq :
-      tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx =
+      Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx =
         (fun x : M => ρ x * raw x) := by
     funext x
-    show tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx x =
+    show Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx x =
         ρ x * raw x
-    unfold tensorChartComponentScalar tensorChartComponentPou
+    unfold Estimates.ChartComponent.tensorChartComponentScalar DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou
     rfl
   have h_scalarOnE_prod :
       scalarOnE (I := I) α
-          (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) =
+          (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) =
         (fun y : E => scalarOnE (I := I) α ρ y * scalarOnE (I := I) α raw y) := by
     rw [h_scalar_eq]
     exact scalarOnE_mul_pointwise (I := I) α ρ raw
@@ -324,7 +308,7 @@ theorem partialDeriv_scalarOnE_tensorChartComponentScalar_leibniz
   have hraw_diff : DifferentiableAt ℝ (scalarOnE (I := I) α raw) z :=
     differentiableAt_scalarOnE_tensorChartComponentRaw
       (I := I) (M := M) g r s S α Idx Jdx hz_target
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+  unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
   rw [h_scalarOnE_prod]
   have h_fderiv_mul :
       fderiv ℝ
@@ -344,8 +328,7 @@ section PointwiseGradientBound
 
 variable [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
 
-
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private lemma scalarOnE_chartAtlasPOU_abs_le_one (α : M) (y : E) :
@@ -369,7 +352,7 @@ private lemma sum_sq_partialDeriv_scalarOnE_chartAtlasPOU_continuousOn
     (α : M) :
     ContinuousOn (fun y : E =>
         ∑ k : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
             (scalarOnE (I := I) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y) ^ 2)
       (extChartAt I α).target := by
@@ -389,9 +372,9 @@ private lemma sum_sq_partialDeriv_scalarOnE_chartAtlasPOU_continuousOn
       (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤))
   refine continuousOn_finsetSum _ ?_
   intro k _
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+  unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
   have h_eval_cont :
-      Continuous (fun L : E →L[ℝ] ℝ => L ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) :=
+      Continuous (fun L : E →L[ℝ] ℝ => L ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)) :=
     continuous_id.clm_apply continuous_const
   exact (h_eval_cont.comp_continuousOn h_fderiv_cont).pow 2
 
@@ -402,7 +385,7 @@ theorem exists_sum_sq_partialDeriv_scalarOnE_chartAtlasPOU_sup
       ∀ b : M, b ∈ tsupport (fun x : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ∑ k : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
             (scalarOnE (I := I) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))
             (extChartAt I α b)) ^ 2 ≤ M_dρ := by
@@ -410,9 +393,9 @@ theorem exists_sum_sq_partialDeriv_scalarOnE_chartAtlasPOU_sup
   set K : Set M := tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hK_def
   have hK_compact : IsCompact K :=
-    tsupport_chartAtlasPOU_isCompact (I := I) (M := M) α
+    (isClosed_tsupport _).isCompact
   have hK_subset_chartSource : K ⊆ (chartAt H α).source :=
-    tsupport_chartAtlasPOU_subset_chartSource (I := I) (M := M) α
+    Sobolev.HebeyBlock.tsupport_chartAtlasPOU_subset_chartAt_source (I := I) (M := M) α
   have hK_subset_extSource : K ⊆ (extChartAt I α).source := by
     intro x hx
     rw [extChartAt_source_eq_chartAt_source (I := I)]
@@ -428,7 +411,7 @@ theorem exists_sum_sq_partialDeriv_scalarOnE_chartAtlasPOU_sup
     exact (extChartAt I α).map_source (hK_subset_extSource hx_in_K)
   have h_cont_on_K' : ContinuousOn (fun y : E =>
         ∑ k : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
             (scalarOnE (I := I) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y) ^ 2) K' :=
     (sum_sq_partialDeriv_scalarOnE_chartAtlasPOU_continuousOn
@@ -437,7 +420,7 @@ theorem exists_sum_sq_partialDeriv_scalarOnE_chartAtlasPOU_sup
   · obtain ⟨y_max, _hy_max_mem, hy_max_isMax⟩ :=
       hK'_compact.exists_isMaxOn hK'_ne h_cont_on_K'
     refine ⟨max (∑ k : Fin (Module.finrank ℝ E),
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
                 (scalarOnE (I := I) α
                   ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y_max) ^ 2)
             0, le_max_right _ _, ?_⟩
@@ -454,10 +437,10 @@ omit [T2Space M] [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless]
     [NeZero (Module.finrank ℝ E)] in
 private lemma chartBasisVecFiber_eq_trivFromE_chartModelBasis
     (α : M) (k : Fin (Module.finrank ℝ E)) (b : M) :
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b =
-      trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) := rfl
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b =
+      trivFromE (I := I) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) := rfl
 
-private lemma sq_add_le_two_mul_sq_add_sq_local (a b : ℝ) :
+lemma sq_add_le_two_mul_sq_add_sq (a b : ℝ) :
     (a + b) ^ 2 ≤ 2 * a ^ 2 + 2 * b ^ 2 := by
   have h : (a + b) ^ 2 + (a - b) ^ 2 = 2 * a ^ 2 + 2 * b ^ 2 := by ring
   have hsq : 0 ≤ (a - b) ^ 2 := sq_nonneg _
@@ -474,10 +457,10 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         g.inner b
           (gradFun (I := I) g
-            (tensorChartComponentScalar (I := I) (M := M)
+            (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S α Idx Jdx) b)
           (gradFun (I := I) g
-            (tensorChartComponentScalar (I := I) (M := M)
+            (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S α Idx Jdx) b) ≤
           C * ((∑ k : Fin (Module.finrank ℝ E),
                 ‖(trivializationAt (TensorRSModel r s ℝ E)
@@ -485,7 +468,7 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
                       ℝ b
                   (chartTensorRSCovariantDerivative (I := I) r s g α
                     (fun b' => S.toSection b')
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2)
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b)‖ ^ 2)
               + (∑ k : Fin (Module.finrank ℝ E),
                 ‖(trivializationAt (TensorRSModel r s ℝ E)
                     (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt
@@ -493,23 +476,23 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
                   (- (∑ i : Fin r,
                       chartTensorRSInputSlotCorrection (I := I) r s g α
                         (fun b' => S.toSection b')
-                        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i)
+                        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b i)
                     + (∑ l : Fin s,
                         chartTensorRSOutputSlotCorrection (I := I) r s g α
                           (fun b' => S.toSection b')
-                          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2)
+                          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2)
               + (scalarOnE (I := I) α
-                  (tensorChartComponentRaw (I := I) (M := M)
+                  (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M)
                     g r s S α Idx Jdx) (extChartAt I α b)) ^ 2) := by
   classical
   obtain ⟨M_Ginv, hM_Ginv_nn, hM_Ginv_le⟩ :=
     exists_chartInvGramMatrix_l1Sum_sup_on_pouTsupport (I := I) (M := M) g α
   obtain ⟨M_dρ, hM_dρ_nn, hM_dρ_le⟩ :=
     exists_sum_sq_partialDeriv_scalarOnE_chartAtlasPOU_sup (I := I) (M := M) α
-  set C_proj : ℝ := chartComponentProjectionUniformBound (E := E) r s
+  set C_proj : ℝ := Estimates.ChartComponent.chartComponentProjectionUniformBound (E := E) r s
     with hC_proj_def
   have hC_proj_nn : 0 ≤ C_proj :=
-    chartComponentProjectionUniformBound_nonneg (E := E) r s
+    Estimates.ChartComponent.chartComponentProjectionUniformBound_nonneg (E := E) r s
   set C : ℝ := max (max (2 * M_Ginv * M_dρ) (4 * M_Ginv * C_proj ^ 2)) 0
     with hC_def
   have hC_nn : 0 ≤ C := le_max_right _ _
@@ -521,21 +504,21 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
   intro S Idx Jdx b hb
   set z : E := extChartAt I α b with hz_def
   have hb_chart_source : b ∈ (chartAt H α).source :=
-    tsupport_chartAtlasPOU_subset_chartSource (I := I) (M := M) α hb
+    Sobolev.HebeyBlock.tsupport_chartAtlasPOU_subset_chartAt_source (I := I) (M := M) α hb
   have hb_goodSet : b ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α,
         extChartAt_source_eq_chartAt_source (I := I)]
     exact hb_chart_source
   have hu_mdiff_at : MDifferentiableAt I 𝓘(ℝ, ℝ)
-      (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) b :=
-    ((tensorChartComponentScalar_contMDiff (I := I) (M := M)
+      (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) b :=
+    ((Estimates.ChartComponent.tensorChartComponentScalar_contMDiff (I := I) (M := M)
         g r s S α Idx Jdx).contMDiffAt).mdifferentiableAt (by simp)
   set Tcov : Fin (Module.finrank ℝ E) → ℝ := fun k =>
     ‖(trivializationAt (TensorRSModel r s ℝ E)
         (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
       (chartTensorRSCovariantDerivative (I := I) r s g α
         (fun b' => S.toSection b')
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b)‖ ^ 2
     with hTcov_def
   set Tchr : Fin (Module.finrank ℝ E) → ℝ := fun k =>
     ‖(trivializationAt (TensorRSModel r s ℝ E)
@@ -543,11 +526,11 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
       (- (∑ i : Fin r,
           chartTensorRSInputSlotCorrection (I := I) r s g α
             (fun b' => S.toSection b')
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b i)
         + (∑ l : Fin s,
             chartTensorRSOutputSlotCorrection (I := I) r s g α
               (fun b' => S.toSection b')
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2
     with hTchr_def
   set Tcov_sum : ℝ := ∑ k : Fin (Module.finrank ℝ E), Tcov k with hTcov_sum_def
   set Tchr_sum : ℝ := ∑ k : Fin (Module.finrank ℝ E), Tchr k with hTchr_sum_def
@@ -558,7 +541,7 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
   have hTchr_sum_nn : 0 ≤ Tchr_sum :=
     Finset.sum_nonneg (fun k _ => hTchr_nn k)
   set raw_z : ℝ := scalarOnE (I := I) α
-      (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) z
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) z
     with hraw_z_def
   have hraw_sq_nn : 0 ≤ raw_z ^ 2 := sq_nonneg _
   set ρ_z : ℝ := scalarOnE (I := I) α
@@ -571,35 +554,37 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
     rw [show ρ_z ^ 2 = |ρ_z| ^ 2 from by rw [sq_abs]]
     have h1 : |ρ_z| * |ρ_z| ≤ 1 * 1 :=
       mul_le_mul hρ_z_abs_le_one hρ_z_abs_le_one (abs_nonneg _) zero_le_one
-    nlinarith [h1]
+    simpa only [pow_two, mul_one] using h1
+  set gradEnergy : ℝ := g.inner b
+    (gradFun (I := I) g
+      (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) b)
+    (gradFun (I := I) g
+      (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) b)
+  set partialsSqSum : ℝ := ∑ k : Fin (Module.finrank ℝ E),
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+      (scalarOnE (I := I) α
+        (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx)) z) ^ 2
+  change gradEnergy ≤ C * (Tcov_sum + Tchr_sum + raw_z ^ 2)
   have h_step_grad3 :
-      g.inner b
-        (gradFun (I := I) g
-          (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) b)
-        (gradFun (I := I) g
-          (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) b) ≤
+      gradEnergy ≤
       chartInvGramMatrixL1Sum (I := I) (M := M) g α b *
-        ∑ k : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-            (tensorChartComponentScalar (I := I) (M := M)
-              g r s S α Idx Jdx)) z) ^ 2 := by
+        partialsSqSum := by
     have := g_inner_gradFun_le_chartInvGramMatrix_l1Sum_mul_sum_sq_partials
       (I := I) (M := M) g α
-      (f := tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx)
+      (f := Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx)
       (x := b) hu_mdiff_at hb_chart_source
-    rw [hz_def]
-    exact this
+    simpa only [gradEnergy, partialsSqSum, hz_def] using this
   have h_l1Sum_le : chartInvGramMatrixL1Sum (I := I) (M := M) g α b ≤ M_Ginv :=
     hM_Ginv_le b hb
   have h_leibniz : ∀ k : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-          (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx)) z =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+          (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx)) z =
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
             (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) z *
           raw_z +
         ρ_z *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-            (tensorChartComponentRaw (I := I) (M := M)
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M)
               g r s S α Idx Jdx)) z := by
     intro k
     have h := partialDeriv_scalarOnE_tensorChartComponentScalar_leibniz
@@ -607,72 +592,54 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
     rw [hraw_z_def, hρ_z_def, hz_def]
     exact h
   have h_sq_le : ∀ k : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-          (tensorChartComponentScalar (I := I) (M := M)
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+          (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s S α Idx Jdx)) z) ^ 2 ≤
-        2 * ((DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+        2 * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
               (fun x : M =>
                 ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) z) ^ 2 *
             raw_z ^ 2) +
         2 * (ρ_z ^ 2 *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-              (tensorChartComponentRaw (I := I) (M := M)
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+              (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M)
                 g r s S α Idx Jdx)) z) ^ 2) := by
     intro k
     rw [h_leibniz k]
-    have h_tri := sq_add_le_two_mul_sq_add_sq_local
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+    have h_tri := sq_add_le_two_mul_sq_add_sq
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) z *
           raw_z)
       (ρ_z *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-          (tensorChartComponentRaw (I := I) (M := M)
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M)
             g r s S α Idx Jdx)) z)
-    have h_eq1 : (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-        (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) z *
-          raw_z) ^ 2 =
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-          (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) z) ^ 2
-        * raw_z ^ 2 := by ring
-    have h_eq2 : (ρ_z *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-          (tensorChartComponentRaw (I := I) (M := M)
-            g r s S α Idx Jdx)) z) ^ 2 =
-        ρ_z ^ 2 *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-          (tensorChartComponentRaw (I := I) (M := M)
-            g r s S α Idx Jdx)) z) ^ 2 := by ring
-    linarith [h_tri, h_eq1.le, h_eq1.symm.le, h_eq2.le, h_eq2.symm.le]
+    simpa only [mul_pow] using h_tri
   set Sρ : ℝ := ∑ k : Fin (Module.finrank ℝ E),
-    (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
       (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) z) ^ 2
     with hSρ_def
   set Sraw : ℝ := ∑ k : Fin (Module.finrank ℝ E),
-    (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-      (tensorChartComponentRaw (I := I) (M := M)
+    (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M)
         g r s S α Idx Jdx)) z) ^ 2
     with hSraw_def
-  have hSρ_nn : 0 ≤ Sρ := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hSraw_nn : 0 ≤ Sraw := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hSρ_le_M_dρ : Sρ ≤ M_dρ := by
     rw [hSρ_def, hz_def]
     exact hM_dρ_le b hb
   have h_sum_sq_le :
-      ∑ k : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-          (tensorChartComponentScalar (I := I) (M := M)
-            g r s S α Idx Jdx)) z) ^ 2 ≤
+      partialsSqSum ≤
       2 * raw_z ^ 2 * Sρ + 2 * ρ_z ^ 2 * Sraw := by
     have hRHS_eq :
         2 * raw_z ^ 2 * Sρ + 2 * ρ_z ^ 2 * Sraw =
         ∑ k : Fin (Module.finrank ℝ E),
-          (2 * ((DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+          (2 * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
                 (fun x : M =>
                   ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) z) ^ 2 *
               raw_z ^ 2) +
           2 * (ρ_z ^ 2 *
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-                (tensorChartComponentRaw (I := I) (M := M)
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+                (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M)
                   g r s S α Idx Jdx)) z) ^ 2)) := by
       rw [hSρ_def, hSraw_def]
       rw [Finset.mul_sum, Finset.mul_sum]
@@ -683,53 +650,48 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
     rw [hRHS_eq]
     exact Finset.sum_le_sum (fun k _ => h_sq_le k)
   have h_sum_sq_le' :
-      ∑ k : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-          (tensorChartComponentScalar (I := I) (M := M)
-            g r s S α Idx Jdx)) z) ^ 2 ≤
+      partialsSqSum ≤
       2 * raw_z ^ 2 * M_dρ + 2 * Sraw := by
     have h1 : 2 * raw_z ^ 2 * Sρ ≤ 2 * raw_z ^ 2 * M_dρ := by
-      have hcoef_nn : 0 ≤ 2 * raw_z ^ 2 := by positivity
+      have hcoef_nn : 0 ≤ 2 * raw_z ^ 2 :=
+        mul_nonneg (by norm_num) hraw_sq_nn
       exact mul_le_mul_of_nonneg_left hSρ_le_M_dρ hcoef_nn
     have h2 : 2 * ρ_z ^ 2 * Sraw ≤ 2 * Sraw := by
       have h_2ρ_le : 2 * ρ_z ^ 2 ≤ 2 * 1 :=
         mul_le_mul_of_nonneg_left hρ_z_sq_le_one (by norm_num)
-      have h_arith : 2 * 1 * Sraw = 2 * Sraw := by ring
-      have h_step : 2 * ρ_z ^ 2 * Sraw ≤ 2 * 1 * Sraw :=
+      simpa only [mul_one] using
         mul_le_mul_of_nonneg_right h_2ρ_le hSraw_nn
-      linarith [h_step, h_arith.le, h_arith.symm.le]
-    linarith
+    exact h_sum_sq_le.trans (add_le_add h1 h2)
   have h_twoTerm_per_k : ∀ k : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-          (tensorChartComponentRaw (I := I) (M := M)
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M)
             g r s S α Idx Jdx)) z) ^ 2 ≤
-        2 * ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ ^ 2 *
+        2 * ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx‖ ^ 2 *
           Tcov k +
-        2 * ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ ^ 2 *
+        2 * ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx‖ ^ 2 *
           Tchr k := by
     intro k
     have h_lhs_eq :
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-          (tensorChartComponentRaw (I := I) (M := M)
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M)
             g r s S α Idx Jdx)) z =
         fderiv ℝ
-          (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
             (extChartAt I α).symm) z
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) := rfl
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) := rfl
     rw [h_lhs_eq]
-    have hXb : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b =
-        trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) := rfl
+    have hXb : DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b =
+        trivFromE (I := I) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) := rfl
     have h_split :=
-      fderiv_tensorChartComponentRaw_pullback_norm_sq_two_term_split
+      Estimates.ChartComponent.fderiv_tensorChartComponentRaw_pullback_norm_sq_two_term_split
         (I := I) (M := M) g r s α S Idx Jdx
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) hb_goodSet
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) hXb
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) hb_goodSet
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) hXb
     rw [hz_def]
     rw [hTcov_def, hTchr_def]
     exact h_split
-  set Pnorm_sq : ℝ := ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ ^ 2
+  set Pnorm_sq : ℝ := ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx‖ ^ 2
     with hPnorm_sq_def
-  have hPnorm_sq_nn : 0 ≤ Pnorm_sq := sq_nonneg _
   have h_Sraw_le :
       Sraw ≤ 2 * Pnorm_sq * Tcov_sum + 2 * Pnorm_sq * Tchr_sum := by
     rw [hSraw_def, hTcov_sum_def, hTchr_sum_def]
@@ -740,19 +702,12 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
     exact h_twoTerm_per_k k
   have h_Pnorm_le_C_proj : Pnorm_sq ≤ C_proj ^ 2 := by
     rw [hPnorm_sq_def, hC_proj_def]
-    have hP_nn : 0 ≤ ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ :=
+    have hP_nn : 0 ≤ ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx‖ :=
       norm_nonneg _
-    have hP_le : ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ ≤
-        chartComponentProjectionUniformBound (E := E) r s :=
-      tensorChartComponentProjection_norm_le_uniform (E := E) r s Idx Jdx
-    have h := mul_self_le_mul_self hP_nn hP_le
-    have h_lhs : ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ *
-        ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ =
-        ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ ^ 2 := by rw [sq]
-    have h_rhs : chartComponentProjectionUniformBound (E := E) r s *
-        chartComponentProjectionUniformBound (E := E) r s =
-        chartComponentProjectionUniformBound (E := E) r s ^ 2 := by rw [sq]
-    linarith
+    have hP_le : ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx‖ ≤
+        Estimates.ChartComponent.chartComponentProjectionUniformBound (E := E) r s :=
+      Estimates.ChartComponent.tensorChartComponentProjection_norm_le_uniform (E := E) r s Idx Jdx
+    simpa only [pow_two] using mul_self_le_mul_self hP_nn hP_le
   have h_Sraw_le' :
       Sraw ≤ 2 * C_proj ^ 2 * Tcov_sum + 2 * C_proj ^ 2 * Tchr_sum := by
     refine h_Sraw_le.trans ?_
@@ -762,68 +717,42 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
       mul_le_mul_of_nonneg_right h_2P_le hTcov_sum_nn
     have h2 : 2 * Pnorm_sq * Tchr_sum ≤ 2 * C_proj ^ 2 * Tchr_sum :=
       mul_le_mul_of_nonneg_right h_2P_le hTchr_sum_nn
-    linarith
+    exact add_le_add h1 h2
   have h_sum_sq_final :
-      ∑ k : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-          (tensorChartComponentScalar (I := I) (M := M)
-            g r s S α Idx Jdx)) z) ^ 2 ≤
+      partialsSqSum ≤
       2 * raw_z ^ 2 * M_dρ +
         (4 * C_proj ^ 2 * Tcov_sum + 4 * C_proj ^ 2 * Tchr_sum) := by
     refine h_sum_sq_le'.trans ?_
     have h_2Sraw_le : 2 * Sraw ≤
         4 * C_proj ^ 2 * Tcov_sum + 4 * C_proj ^ 2 * Tchr_sum := by
       have := mul_le_mul_of_nonneg_left h_Sraw_le' (by norm_num : (0 : ℝ) ≤ 2)
-      linarith
-    linarith
-  have h_l1Sum_nn : 0 ≤ chartInvGramMatrixL1Sum (I := I) (M := M) g α b := by
-    unfold chartInvGramMatrixL1Sum
-    exact Finset.sum_nonneg (fun _ _ => abs_nonneg _)
-  have h_sum_sq_nn : 0 ≤ ∑ k : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-          (tensorChartComponentScalar (I := I) (M := M)
-            g r s S α Idx Jdx)) z) ^ 2 :=
+      linarith only [this]
+    exact add_le_add (le_refl _) h_2Sraw_le
+  have h_sum_sq_nn : 0 ≤ partialsSqSum :=
     Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have h_step_combined :
-      g.inner b
-        (gradFun (I := I) g
-          (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) b)
-        (gradFun (I := I) g
-          (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) b) ≤
+      gradEnergy ≤
       M_Ginv * (2 * raw_z ^ 2 * M_dρ +
         (4 * C_proj ^ 2 * Tcov_sum + 4 * C_proj ^ 2 * Tchr_sum)) := by
     refine h_step_grad3.trans ?_
     have h1 : chartInvGramMatrixL1Sum (I := I) (M := M) g α b *
-        ∑ k : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-            (tensorChartComponentScalar (I := I) (M := M)
-              g r s S α Idx Jdx)) z) ^ 2 ≤
+        partialsSqSum ≤
         M_Ginv *
-        ∑ k : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-            (tensorChartComponentScalar (I := I) (M := M)
-              g r s S α Idx Jdx)) z) ^ 2 :=
+        partialsSqSum :=
       mul_le_mul_of_nonneg_right h_l1Sum_le h_sum_sq_nn
     have h2 : M_Ginv *
-        ∑ k : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
-            (tensorChartComponentScalar (I := I) (M := M)
-              g r s S α Idx Jdx)) z) ^ 2 ≤
+        partialsSqSum ≤
         M_Ginv * (2 * raw_z ^ 2 * M_dρ +
           (4 * C_proj ^ 2 * Tcov_sum + 4 * C_proj ^ 2 * Tchr_sum)) :=
       mul_le_mul_of_nonneg_left h_sum_sq_final hM_Ginv_nn
-    linarith
+    exact h1.trans h2
   have h_rhs_arith : M_Ginv * (2 * raw_z ^ 2 * M_dρ +
         (4 * C_proj ^ 2 * Tcov_sum + 4 * C_proj ^ 2 * Tchr_sum)) =
       (2 * M_Ginv * M_dρ) * raw_z ^ 2 +
         (4 * M_Ginv * C_proj ^ 2) * Tcov_sum +
         (4 * M_Ginv * C_proj ^ 2) * Tchr_sum := by ring
   have h_step_rearranged :
-      g.inner b
-        (gradFun (I := I) g
-          (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) b)
-        (gradFun (I := I) g
-          (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) b) ≤
+      gradEnergy ≤
       (2 * M_Ginv * M_dρ) * raw_z ^ 2 +
         (4 * M_Ginv * C_proj ^ 2) * Tcov_sum +
         (4 * M_Ginv * C_proj ^ 2) * Tchr_sum := by
@@ -837,23 +766,19 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
   have h_target_arith :
       C * (Tcov_sum + Tchr_sum + raw_z ^ 2) =
         C * Tcov_sum + C * Tchr_sum + C * raw_z ^ 2 := by ring
-  calc g.inner b
-        (gradFun (I := I) g
-          (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) b)
-        (gradFun (I := I) g
-          (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) b)
+  calc gradEnergy
       ≤ (2 * M_Ginv * M_dρ) * raw_z ^ 2 +
           (4 * M_Ginv * C_proj ^ 2) * Tcov_sum +
           (4 * M_Ginv * C_proj ^ 2) * Tchr_sum := h_step_rearranged
     _ ≤ C * raw_z ^ 2 + C * Tcov_sum + C * Tchr_sum := by
-        linarith [h_coef1_term, h_coef2_term, h_coef3_term]
+        exact add_le_add (add_le_add h_coef1_term h_coef2_term) h_coef3_term
     _ = C * (Tcov_sum + Tchr_sum + raw_z ^ 2) := by rw [h_target_arith]; ring
 
 end PointwiseGradientBound
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Gradient
 
 end

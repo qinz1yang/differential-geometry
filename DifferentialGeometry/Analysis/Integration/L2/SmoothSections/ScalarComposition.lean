@@ -1,15 +1,19 @@
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
-import DifferentialGeometry.Tensor.RSTensor.RankZero
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+module
 
-noncomputable section
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+public import DifferentialGeometry.Geometry.TensorField.RankZero
+
+@[expose] public section
+
+section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Integral.L2.SmoothCcTensor
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -18,14 +22,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {g : SmoothRiemannianMetric I M}
 variable {ι : Type*} [Fintype ι]
 
-private theorem contMDiff_scalar_compOn
+theorem contMDiff_scalar_compOn
     (u : ι → SmoothCcTensor g 0 0) (F : (ι → ℝ) → ℝ)
     {U : Set (ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U)
     (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ U) :
     ContMDiff I 𝓘(ℝ) ∞
       (fun x => F (fun i => TensorRSField.scalar0 (u i).toSection x)) := by
   exact hF.contMDiffOn.comp_contMDiff
-    (contMDiff_pi_space.mpr (fun i => TensorRSField.scalar0_smooth (u i).toSection)) hu
+    (contMDiff_pi_module_iff.mpr (fun i => TensorRSField.scalar0_smooth (u i).toSection)) hu
 
 noncomputable def scalarCompOn [CompactSpace M]
     (u : ι → SmoothCcTensor g 0 0) (F : (ι → ℝ) → ℝ)
@@ -45,7 +49,7 @@ noncomputable def scalarCompOn [CompactSpace M]
     TensorRSField.scalar0 (scalarCompOn u F hF hu).toSection =
       fun x => F (fun i => TensorRSField.scalar0 (u i).toSection x) := by
   unfold scalarCompOn TensorRSField.scalar0
-  rw [TensorRSField.rs0_toRS0]
+  rw [TensorRSField.toTensor0SField_toTensorRSField]
   exact Tensor0SField.toScalarField_fromScalarField _ _ _
 
 noncomputable def scalarComp [CompactSpace M]
@@ -109,7 +113,7 @@ theorem scalarComp_sub [CompactSpace M]
 
 @[simp] theorem scalarComp_apply [CompactSpace M]
     (u : ι → SmoothCcTensor g 0 0) (i : ι) :
-    scalarComp u (fun v => v i) (contDiff_apply ℝ ℝ i) = u i := by
+    scalarComp u (fun v => v i) (contDiff_apply ℝ (fun _ => ℝ) i) = u i := by
   apply ext_scalar0
   rw [scalar0_scalarComp]
 
@@ -132,7 +136,7 @@ theorem scalarCompOn_congr [CompactSpace M]
   rw [scalar0_scalarCompOn, scalar0_scalarCompOn]
   exact funext hFG
 
-private theorem contMDiff_scalar_compParamOn
+theorem contMDiff_scalar_compParamOn
     (u : ι → SmoothCcTensor g 0 0) (F : M × (ι → ℝ) → ℝ)
     {U : Set (M × (ι → ℝ))}
     (hF : ContMDiffOn (I.prod 𝓘(ℝ, ι → ℝ)) 𝓘(ℝ) ∞ F U)
@@ -141,7 +145,7 @@ private theorem contMDiff_scalar_compParamOn
       (fun x => F (x, fun i => TensorRSField.scalar0 (u i).toSection x)) := by
   exact hF.comp_contMDiff
     (contMDiff_id.prodMk
-      (contMDiff_pi_space.mpr (fun i => TensorRSField.scalar0_smooth (u i).toSection))) hu
+      (contMDiff_pi_module_iff.mpr (fun i => TensorRSField.scalar0_smooth (u i).toSection))) hu
 
 noncomputable def scalarCompParamOn [CompactSpace M]
     (u : ι → SmoothCcTensor g 0 0) (F : M × (ι → ℝ) → ℝ)
@@ -163,7 +167,7 @@ noncomputable def scalarCompParamOn [CompactSpace M]
     TensorRSField.scalar0 (scalarCompParamOn u F hF hu).toSection =
       fun x => F (x, fun i => TensorRSField.scalar0 (u i).toSection x) := by
   unfold scalarCompParamOn TensorRSField.scalar0
-  rw [TensorRSField.rs0_toRS0]
+  rw [TensorRSField.toTensor0SField_toTensorRSField]
   exact Tensor0SField.toScalarField_fromScalarField _ _ _
 
 noncomputable def scalarCompParam [CompactSpace M]
@@ -215,4 +219,4 @@ theorem scalarCompParamOn_add [CompactSpace M]
   rw [scalar0_scalarCompParamOn, scalar0_scalarCompOn]
   rfl
 
-end DifferentialGeometry.Integral.L2.SmoothCcTensor
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor

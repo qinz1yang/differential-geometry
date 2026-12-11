@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VanKampen.CylindricalChain
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
+module
+
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
+public import DifferentialGeometry.Topology.VanKampen.CylindricalChain
+
+public section
 
 noncomputable section
 
@@ -12,7 +16,7 @@ theorem simplyConnectedSpace_of_cylindrical_chain_of_boundary_collar
     [TopologicalSpace B] [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M]
     {K : Set M} [PathConnectedSpace K] (hK : IsClosed K) (x₀ : K)
     [Finite (FundamentalGroup M x₀.val)]
-    {boundary : B → M} (c : ThreeManifold.TwoSidedCollar boundary)
+    {boundary : B → M} (c : TwoSidedCollarSeparation.TwoSidedCollar boundary)
     (hfront : frontier K ⊆ range boundary)
     (hside : ∀ p : B × ℝ, c.toFun p ∈ K ↔ p.2 ≤ 0)
     (hB : ∀ x y : B, Subsingleton (Path.Homotopic.Quotient x y))
@@ -39,8 +43,10 @@ theorem simplyConnectedSpace_of_cylindrical_chain_of_boundary_collar
   apply simplyConnectedSpace_of_injective_comp_through_torsion_free f g x₀
   intro p q hpq
   apply hinj
-  change (Path.Homotopic.Quotient.map p f).map g =
-    (Path.Homotopic.Quotient.map q f).map g at hpq
+  apply CategoryTheory.End.ext
+  have hpq := congrArg CategoryTheory.End.asHom hpq
+  change (Path.Homotopic.Quotient.map p.toPath f).map g =
+    (Path.Homotopic.Quotient.map q.toPath f).map g at hpq
   rw [← Path.Homotopic.Quotient.map_comp, ← Path.Homotopic.Quotient.map_comp] at hpq
   exact hpq
 

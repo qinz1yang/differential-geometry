@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.UniformBounds
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity.PositiveDefinitePerturbation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.UniformBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertRealizationBounds
+
+public section
+
 
 set_option autoImplicit false
 
@@ -8,7 +13,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds
 
 open _root_.DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -17,17 +22,12 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Perturbation
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -56,7 +56,7 @@ private theorem exists_lowRealize_at
   · refine ⟨hdelta.le, hdeltathird,
       hdeltathird.trans_lt (by norm_num), hradius, ?_⟩
     intro g hEq hjet T hT
-    obtain ⟨C, hC, hlin, hCP⟩ := realize_h2_bound (I := I) (M := M) g
+    obtain ⟨C, hC, hlin, hCP⟩ := Intrinsic.MetricRealization.Reconstruction.exists_gFibreOpBound_const_of_ball_realization (I := I) (M := M) g
       hD0.radius_pos (hD0.threshold_le_third.trans (by norm_num))
       (hD0.realize g hEq hjet)
     have hCP2 : C * D0.radius ≤ 2 := by
@@ -85,15 +85,15 @@ theorem exists_lowBounds_at
     (hΛ : 1 ≤ Λ) (hdelta : 0 < delta) (hdeltathird : delta ≤ 1 / 3)
     (hRcap : 0 < Rcap) :
     ∃ K : LowRegularityBoundParameters,
-      HasUniformLowRegularityBounds (I := I) (M := M) gBase Λ K ∧
+      LowRegularity.Solution.HasUniformLowRegularityBounds (I := I) (M := M) gBase Λ K ∧
         K.threshold = delta ∧
         lowRegularityStateRadius K.top K.slope K.outer K.realize ≤ Rcap := by
   obtain ⟨RD, hRD, hRDdelta, hRDradius⟩ :=
     exists_lowRealize_at (I := I) (M := M) hDim gBase hΛ
       hdelta hdeltathird hRcap
-  obtain ⟨ZD, hZD⟩ := exists_uniform_zero_order_nonlinearity_parameters (I := I) (M := M) gBase hΛ
+  obtain ⟨ZD, hZD⟩ := Remainder.exists_uniform_zero_order_nonlinearity_parameters (I := I) (M := M) gBase hΛ
   obtain ⟨rho, Ctop, B0, B1, hrho, hCtop, hB0, hB1, houter⟩ :=
-    deTurckRemainderOnLowerState_outer_uniform_bound (I := I) (M := M) hDim gBase hΛ
+    Remainder.deTurckRemainderOnLowerState_outer_uniform_bound (I := I) (M := M) hDim gBase hΛ
       hRD.threshold_nonneg hRD.threshold_lt
   let Q : ℝ := lowRegularityOuterRadius Ctop rho RD.radius
   have hQpos : 0 < Q := by
@@ -102,18 +102,24 @@ theorem exists_lowBounds_at
   have hSpos : 0 < lowRegularityStateRadius Ctop (B1 Q) rho RD.radius :=
     lowRegularityStateRadius_pos hCtop hB1Q hrho hRD.radius_pos
   have hQrho : Q ≤ rho := by
-    have hhalf := lowRegularityOuterRadius_le_rho
-      (Ctop := Ctop) (ρ := rho) (P := RD.radius)
+    have hhalf : lowRegularityOuterRadius Ctop rho RD.radius ≤ rho / 2 := by
+      simpa only [lowRegularityOuterRadius] using
+        min_le_left (rho / 2) (min (RD.radius / 2) (1 / (32 * (Ctop + 1))))
     dsimp only [Q]
     linarith
   have hQP : Q ≤ RD.radius := by
-    have hhalf := lowRegularityOuterRadius_le_P
-      (Ctop := Ctop) (ρ := rho) (P := RD.radius)
+    have hhalf : lowRegularityOuterRadius Ctop rho RD.radius ≤ RD.radius / 2 := by
+      simpa only [lowRegularityOuterRadius] using
+        (min_le_right (rho / 2) (min (RD.radius / 2) (1 / (32 * (Ctop + 1))))).trans
+          (min_le_left (RD.radius / 2) (1 / (32 * (Ctop + 1))))
     dsimp only [Q]
     linarith
   have hSQ : lowRegularityStateRadius Ctop (B1 Q) rho RD.radius ≤ Q := by
-    have hhalf := lowRegularityStateRadius_le_Q
-      (Ctop := Ctop) (B1 := B1 Q) (ρ := rho) (P := RD.radius)
+    have hhalf : lowRegularityStateRadius Ctop (B1 Q) rho RD.radius ≤
+        lowRegularityOuterRadius Ctop rho RD.radius / 2 := by
+      simpa only [lowRegularityStateRadius] using
+        min_le_left (lowRegularityOuterRadius Ctop rho RD.radius / 2)
+          (1 / (32 * (B1 Q + 1)))
     linarith
   let K : LowRegularityBoundParameters := {
     threshold := RD.threshold
@@ -141,8 +147,8 @@ theorem exists_lowBounds_at
         ‖smoothCcToTensorHs (I := I) (M := M) g
             (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
           gFibreOpBound (I := I) (M := M) g
-            (ccTensorBilinSymm (I := I) g T) RD.threshold :=
-      realizeOfLE (I := I) (M := M) g hQP hreal
+            (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) RD.threshold :=
+      Intrinsic.MetricRealization.Reconstruction.metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g hQP hreal
     obtain ⟨hcont0, hcore0, htame0⟩ :=
       houter g hEq hjet hQpos.le hQrho hSpos hSQ hrealQ
     have hcore' : Continuous
@@ -151,13 +157,13 @@ theorem exists_lowBounds_at
             (Ctop := Ctop) (B1 := B1 Q) (ρ := rho)
             hRD.radius_pos.le hreal)) := by
       simpa only using hcore0
-    have hzero0 := zero_order_nonlinearity_bound_of_uniform_parameters (I := I) (M := M) hZD g hEq hjet
+    have hzero0 := Remainder.zero_order_nonlinearity_bound_of_uniform_parameters (I := I) (M := M) hZD g hEq hjet
       hRD.threshold_lt hCtop hB1Q hrho hRD.radius_pos hreal hcore'
     have hrealK : ∀ T : SmoothCcTensor g 0 2,
         ‖smoothCcToTensorHs (I := I) (M := M) g
             (((1 : ℕ) : ℝ) + 1) T‖ ≤ K.realize →
           gFibreOpBound (I := I) (M := M) g
-            (ccTensorBilinSymm (I := I) g T) K.threshold := by
+            (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) K.threshold := by
       simpa only [K] using hreal
     refine {
       threshold_nonneg := by simpa only [K] using hRD.threshold_nonneg
@@ -173,6 +179,6 @@ theorem exists_lowBounds_at
     · simpa only [K, Q] using hcore'
   · simpa only [K] using hRDdelta
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds
 
 end

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
+
+public section
 
 set_option autoImplicit false
 
@@ -11,7 +13,7 @@ open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Comparison
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -21,7 +23,7 @@ theorem sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le
     (g : SmoothRiemannianMetric I M) (x : M) {C : ℝ}
     (hC : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ C) :
     SectionalBoundedBelowAt g x (-C) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)
@@ -45,7 +47,7 @@ theorem sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le
     calc
       _ = Real.sqrt (g.inner x v v) ^ 2 * Real.sqrt (g.inner x w w) ^ 2 := by ring
       _ = _ := by rw [Real.sq_sqrt hvv, Real.sq_sqrt hww]
-  have hCS := abs_apply_le_norm0S g x 4 (metricRm04At g x) (vec4 v w w v)
+  have hCS := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq_mul_prod g x 4 (metricRm04At g x) (vec4 v w w v)
   rw [hprod] at hCS
   have hbound : |metricRm04StandardAt g x v w w v| ≤
       C * (g.inner x v v * g.inner x w w) :=

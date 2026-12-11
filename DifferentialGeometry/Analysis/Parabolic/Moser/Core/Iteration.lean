@@ -1,9 +1,11 @@
-import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.Recurrence
-import DifferentialGeometry.Analysis.HoleFilling
-import DifferentialGeometry.Analysis.Integration.LpLimit
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecificLimits.Normed
+module
 
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import DifferentialGeometry.Analysis.Integration.LpLimit
+public import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.Recurrence
+
+@[expose] public section
 
 noncomputable section
 
@@ -341,29 +343,6 @@ theorem additive_iteration_le_initial_add_tsum
   refine (hfinite k).trans ?_
   gcongr
   exact hcost.sum_le_tsum (Finset.range k) (fun j _ => hcost_nonneg j)
-
-omit [NeZero n] in
-theorem geometric_hole_filling
-    {X : ℕ → ℝ} {theta A B : ℝ}
-    (hX_bdd : BddAbove (Set.range X))
-    (htheta : 0 ≤ theta) (hB : 1 ≤ B) (hA : 0 ≤ A)
-    (hthetaB : theta * B < 1)
-    (hstep : ∀ k, X k ≤ theta * X (k + 1) + A * B ^ k) :
-    X 0 ≤ A / (1 - theta * B) := by
-  exact DifferentialGeometry.Analysis.geometric_hole_filling
-    hX_bdd htheta hB hA hthetaB hstep
-
-omit [NeZero n] in
-theorem summable_hole_filling
-    {X cost : ℕ → ℝ} {theta : ℝ}
-    (hX_bdd : BddAbove (Set.range X))
-    (htheta : 0 ≤ theta) (htheta_one : theta < 1)
-    (hcost_nonneg : ∀ k, 0 ≤ cost k)
-    (hcost : Summable (fun k : ℕ => theta ^ k * cost k))
-    (hstep : ∀ k, X k ≤ theta * X (k + 1) + cost k) :
-    X 0 ≤ ∑' k : ℕ, theta ^ k * cost k := by
-  exact DifferentialGeometry.Analysis.summable_hole_filling
-    hX_bdd htheta htheta_one hcost_nonneg hcost hstep
 
 omit [NeZero n] in
 theorem multiplicative_iteration_bound

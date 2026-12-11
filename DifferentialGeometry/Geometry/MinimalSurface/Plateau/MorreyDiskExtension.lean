@@ -1,13 +1,16 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionCovariant
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionCovariant
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
+
+public section
 
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Set ContinuousMap Filter MeasureTheory
-open DifferentialGeometry.Topology DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology
 open scoped Bundle Manifold ContDiff Topology ComplexConjugate NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry

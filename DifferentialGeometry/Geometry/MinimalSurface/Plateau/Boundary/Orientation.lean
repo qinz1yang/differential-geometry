@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+
+public section
 
 noncomputable section
 

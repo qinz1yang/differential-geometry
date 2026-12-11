@@ -6,10 +6,16 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Strip
-import DifferentialGeometry.External.Schoenflies.SimpleArc
-import DifferentialGeometry.External.Schoenflies.UniformBound
-import DifferentialGeometry.External.Schoenflies.Graph.Drawing
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.Strip
+public import DifferentialGeometry.External.Schoenflies.SimpleArc
+public import DifferentialGeometry.External.Schoenflies.UniformBound
+public import DifferentialGeometry.External.Schoenflies.Graph.Drawing
+
+@[expose] public section
 
 /-!
 # Local structure of a polygonal skeleton
@@ -258,7 +264,7 @@ theorem radial_subset_cover (hgood : ∀ P ∈ ps, GoodRadius x P r) (hr : 0 < r
       rw [← segment_inter_closedBall hcx hr hrc]
       exact inter_subset_left
     have h2 : segment ℝ x c ⊆ P.seg := (convex_segment P.1 P.2).segment_subset hxP hc
-    exact h1.trans (h2.trans (Set.subset_biUnion_of_mem (u := fun P : Piece => P.seg) hP))
+    exact h1.trans (h2.trans fun z hz => Set.mem_iUnion₂_of_mem hP hz)
   rcases hcase with ⟨h1, rfl⟩ | ⟨h2, rfl⟩
   · exact key P.1 (left_mem_segment ℝ _ _) h1 ((hgood P hP).2.1 h1)
   · exact key P.2 (right_mem_segment ℝ _ _) h2 ((hgood P hP).2.2 h2)

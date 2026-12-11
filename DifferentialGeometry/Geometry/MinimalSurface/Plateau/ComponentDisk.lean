@@ -1,16 +1,13 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
-import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetExtension
+public import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
 
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -50,8 +47,6 @@ theorem isSmoothEmbeddedLoop_open_inclusion_iff (N : TopologicalSpace.Opens M)
     rw [hd t]
     exact h.immersed t
 
-
-
 theorem SmoothDiskExtension.exists_open_corestriction_differential
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (N : TopologicalSpace.Opens M) [T2Space N]
     {u : C(closedDisk, N)} {U : ℂ → M}
@@ -75,9 +70,6 @@ theorem SmoothDiskExtension.exists_open_corestriction_differential
       (diskMapTension_congr_of_eventuallyEq g (heq z hz))
 
 variable [T2Space M]
-
-
-
 
 theorem IsConformalMinimizingDisk.corestrict_component
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
@@ -105,9 +97,6 @@ theorem IsConformalMinimizingDisk.corestrict_component
     have hmin := h.minimizesSmooth (ι.comp v) hvM htM
     rw [riemannianDiskArea_restrictOpen, riemannianDiskArea_restrictOpen]
     exact hmin
-
-
-
 
 theorem IsConformalMinimizingDisk.component_inclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M)

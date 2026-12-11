@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorLaplacianScaling
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorScaling
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorLaplacianScaling
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+public import DifferentialGeometry.Geometry.Metric.Variation.ParabolicScaling
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +14,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M]
@@ -26,19 +28,20 @@ theorem ricci_ode_parabolic_scaling
       (ricciSharp (scaleMetric c hc (g (parabolicTime τ c s))) x
         ((Real.sqrt c)⁻¹ • Z (parabolicTime τ c s)))
       {r | parabolicTime τ c r ∈ J} s := by
-  let _ : NormedAddCommGroup (TangentSpace I x) := Tensor0SBundle.tangentSpaceNormedAddCommGroup x
-  let _ : NormedSpace ℝ (TangentSpace I x) := Tensor0SBundle.tangentSpaceNormedSpace x
+  let _ : NormedAddCommGroup (TangentSpace I x) := DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup x
+  let _ : NormedSpace ℝ (TangentSpace I x) := DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace x
   have ha : HasDerivAt (fun r => parabolicTime τ c r) c⁻¹ s := by
     simpa only [parabolicTime, one_div, id_eq] using ((hasDerivAt_id s).div_const c).const_add τ
-  have hd := (hZ.scomp s ha.hasDerivWithinAt (fun _ hr => hr)).const_smul (Real.sqrt c)⁻¹
+  have hd := (hZ.scomp s (ha.hasDerivWithinAt (s := {r | parabolicTime τ c r ∈ J}))
+    (fun _ hr => hr)).const_smul (Real.sqrt c)⁻¹
   exact hd.congr_deriv (by
-    simp only [ricciSharp_scaleMetric, smul_apply, map_smul, smul_smul, mul_comm])
+    simp only [DifferentialGeometry.Geometry.Metric.Variation.ricciSharp_scaleMetric, smul_apply, map_smul, smul_smul, mul_comm])
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 open scoped Bundle RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -88,7 +91,7 @@ theorem exists_uhlenbeck_parabolic_scaling
           (E := fun x => V x →L[ℝ] TangentSpace I x) (κ p.1 p.2).toContinuousLinearMap)
       ({s | parabolicTime τ c s ∈ J} ×ˢ (Set.univ : Set M)) := by
     exact (contMDiffOn_const.smul_bundle hcomp).congr (fun p hp => rfl)
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hκinv : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun p : ℝ × M => TotalSpace.mk' (E →L[ℝ] F) p.2
           (E := fun x => TangentSpace I x →L[ℝ] V x) (κ p.1 p.2).symm.toContinuousLinearMap)
@@ -101,24 +104,14 @@ theorem exists_uhlenbeck_parabolic_scaling
   · intro s hs x v w
     rw [heq, heq, scaleMetric_inner_inv_sqrt_smul, hmetric _ hs]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-
-private local instance exteriorGroup : NormedAddCommGroup (⋀[ℝ]^2 F) := inferInstance
-
-private local instance exteriorInner : InnerProductSpace ℝ (⋀[ℝ]^2 F) := inferInstance
-
-private local instance exteriorComplete : CompleteSpace (⋀[ℝ]^2 F) := inferInstance
-
-private local instance endoGroup : NormedAddCommGroup ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) := inferInstance
-
-private local instance endoSpace : NormedSpace ℝ ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) := inferInstance
 
 theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_parabolic_scaling
     (g : ℝ → SmoothRiemannianMetric I M) (τ c : ℝ) (hc : 0 < c)
@@ -140,17 +133,19 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_parabolic_
   intro hR
   have htime : HasDerivAt (fun r => parabolicTime τ c r) c⁻¹ s := by
     simpa only [parabolicTime, one_div, id_eq] using ((hasDerivAt_id s).div_const c).const_add τ
-  have h := (hR.scomp s htime.hasDerivWithinAt (fun _ hr => hr)).const_smul c⁻¹
+  have hQ := fun r =>
+    traceNormalizedCurvatureSelfAdjoint_scaleMetric_pullback c hc (g (parabolicTime τ c r)) x
+      (e (parabolicTime τ c r))
+  have h := (hR.scomp s (htime.hasDerivWithinAt (s := {r | parabolicTime τ c r ∈ J}))
+    (fun _ hr => hr)).const_smul c⁻¹
   apply (h.congr_deriv (smul_smul _ _ _)).congr
   · intro r _
-    exact traceNormalizedCurvatureSelfAdjoint_scaleMetric_pullback c hc (g (parabolicTime τ c r)) x
-      (e (parabolicTime τ c r))
-  · exact traceNormalizedCurvatureSelfAdjoint_scaleMetric_pullback c hc (g (parabolicTime τ c s)) x
-      (e (parabolicTime τ c s))
+    exact hQ r
+  · exact hQ s
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -162,7 +157,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
-
 variable [∀ y, FiniteDimensional ℝ (V y)]
 
 private local instance exteriorTopology :
@@ -173,7 +167,7 @@ private local instance exteriorFiberBundle : FiberBundle (⋀[ℝ]^2 F) (fun y =
   Bundle.ExteriorPower.fiberBundle F V 2
 
 private local instance exteriorVectorBundle : VectorBundle ℝ (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) :=
-  Bundle.ExteriorPower.vector_bundle F V 2
+  (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
 
 private local instance exteriorSmooth :
     ContMDiffVectorBundle ∞ (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) I :=
@@ -196,12 +190,6 @@ private local instance selfAdjointFiberBundle :
       (fun y => (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber y) :=
   (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiberBundle
 
-
-
-private local instance exteriorFiberGroup (y : M) : NormedAddCommGroup (⋀[ℝ]^2 (V y)) := inferInstance
-
-private local instance exteriorFiberInner (y : M) : InnerProductSpace ℝ (⋀[ℝ]^2 (V y)) := inferInstance
-
 private local instance selfAdjointFiberGroup (y : M) :
     NormedAddCommGroup ((exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber y) := inferInstance
 
@@ -223,7 +211,7 @@ private def metricLap (g : SmoothRiemannianMetric I M)
       (fun y => TotalSpace.mk' (F →L[ℝ] E) y (ι y).toContinuousLinearMap))
     (hmetric : ∀ y v w, g.inner y (ι y v) (ι y w) = ⟪v, w⟫) (x : M) :
     (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber x :=
-  let D := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
+  let D := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map (leviCivitaConnection g)
   let hD := isMetricCompatible_pullback_leviCivita g ι hι hmetric
   rawBundleConnLap
     (F := Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V)).rank → ℝ)
@@ -259,6 +247,7 @@ private theorem metricReaction_scale (c : ℝ) (hc : 0 < c) (g : SmoothRiemannia
   exact (DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureOperatorReactionSelfAdjoint3_smul
     c⁻¹ (metricOp (F := F) g ι x)).trans (by rw [pow_two]; rfl)
 
+omit [BoundarylessManifold I M] in
 private theorem metricLap_scale (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (ι κ : ∀ y, V y ≃L[ℝ] TangentSpace I y)
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
@@ -274,6 +263,7 @@ private theorem metricLap_scale (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetr
         (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)) hmetric x := by
   exact traceNormalizedCurvatureSelfAdjoint_pullback_laplacian_scaleMetric c hc g ι κ hι hscale hmetric x
 
+omit [BoundarylessManifold I M] in
 private theorem metric_evolution_scale (g : ℝ → SmoothRiemannianMetric I M) (τ c : ℝ) (hc : 0 < c)
     (ι κ : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (J : Set ℝ) (s : ℝ)
@@ -302,7 +292,8 @@ private theorem metric_evolution_scale (g : ℝ → SmoothRiemannianMetric I M) 
   intro h
   have htime : HasDerivAt (fun r => parabolicTime τ c r) c⁻¹ s := by
     simpa only [parabolicTime, one_div, id_eq] using ((hasDerivAt_id s).div_const c).const_add τ
-  have hd := (h.scomp s htime.hasDerivWithinAt (fun _ hr => hr)).const_smul c⁻¹
+  have hd := (h.scomp s (htime.hasDerivWithinAt (s := {r | parabolicTime τ c r ∈ J}))
+    (fun _ hr => hr)).const_smul c⁻¹
   have heq : c⁻¹ • c⁻¹ •
       (metricLap (F := F) (g (parabolicTime τ c s)) (ι (parabolicTime τ c s))
         (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)) hmetric x +
@@ -325,7 +316,7 @@ private theorem metric_evolution_scale (g : ℝ → SmoothRiemannianMetric I M) 
     exact metricOp_scale c hc (g (parabolicTime τ c r)) (ι (parabolicTime τ c r)) (κ r) (hscale r) x
   · exact metricOp_scale c hc (g (parabolicTime τ c s)) (ι (parabolicTime τ c s)) (κ s) (hscale s) x
 
-omit [∀ y, FiniteDimensional ℝ (V y)] in
+omit [∀ y, FiniteDimensional ℝ (V y)] [BoundarylessManifold I M] in
 theorem traceNormalizedCurvatureSelfAdjoint_pullback_evolution_parabolic_scaling
     (g : ℝ → SmoothRiemannianMetric I M) (τ c : ℝ) (hc : 0 < c)
     (ι κ : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x) (J : Set ℝ) (s : ℝ)
@@ -336,7 +327,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_evolution_parabolic_scaling
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     let P := selfAdjointSubbundle (I := I) (F := ⋀[ℝ]^2 F)
@@ -352,9 +343,9 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_evolution_parabolic_scaling
           ext v
           exact hscale s y v)
     let D := pullbackFiberwiseLinearEquiv (fun y => (ι (parabolicTime τ c s) y).toLinearEquiv)
-      hι₁.clm_bundle_map (LeviCivita (g (parabolicTime τ c s)))
+      hι₁.clm_bundle_map (leviCivitaConnection (g (parabolicTime τ c s)))
     let C := pullbackFiberwiseLinearEquiv (fun y => (κ s y).toLinearEquiv)
-      hκ₁.clm_bundle_map (LeviCivita (scaleMetric c hc (g (parabolicTime τ c s))))
+      hκ₁.clm_bundle_map (leviCivitaConnection (scaleMetric c hc (g (parabolicTime τ c s))))
     let hD := isMetricCompatible_pullback_leviCivita (g (parabolicTime τ c s)) (ι (parabolicTime τ c s)) hι₁ hmetric
     let hC := isMetricCompatible_pullback_leviCivita (scaleMetric c hc (g (parabolicTime τ c s))) (κ s) hκ₁
       (fun x v w => by rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric])
@@ -379,18 +370,9 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_evolution_parabolic_scaling
       (rawBundleConnLap (F := Fin P.rank → ℝ) (V := fun y => P.fiber y)
         (scaleMetric c hc (g (parabolicTime τ c s))) ((C.exteriorPower 2).selfAdjoint (hC.exteriorPower 2))
         (Q s) x + O) {r | parabolicTime τ c r ∈ J} s := by
+  intro P hι₁ hκ₁ D C hD hC R Q N O
   let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
-  have hκ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) 1
-      (fun y => TotalSpace.mk' (F →L[ℝ] E) y (κ s y).toContinuousLinearMap) :=
-    ((hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).const_smul_section
-      (a := (Real.sqrt c)⁻¹)).congr (fun y => by
-        congr 1
-        ext v
-        exact hscale s y v)
-  have hκmetric : ∀ y v w, (scaleMetric c hc (g (parabolicTime τ c s))).inner y
-      (κ s y v) (κ s y w) = ⟪v, w⟫ := by
-    intro y v w
-    rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric]
-  exact metric_evolution_scale g τ c hc ι κ J s hι hκ hscale hmetric hκmetric x
+  exact metric_evolution_scale g τ c hc ι κ J s hι hκ₁ hscale hmetric
+    (fun y v w => by rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric]) x
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -3,36 +3,23 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.BicollarComplement
-import DifferentialGeometry.Topology.FundamentalGroup.Torus
-import DifferentialGeometry.Topology.Homology.FundamentalGroupRank
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
-import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskCompression
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceEulerParity
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.Torus
+public import DifferentialGeometry.Topology.Homology.FundamentalGroupRank
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceEulerParity
+
+public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-theorem IsPreconnected.subset_interior_of_disjoint_frontier {X : Type*} [TopologicalSpace X]
-    {s t : Set X} (hs : IsPreconnected s) (hst : Disjoint s (frontier t))
-    (hmeet : (s ∩ interior t).Nonempty) : s ⊆ interior t := by
-  refine hs.subset_left_of_subset_union isOpen_interior isClosed_closure.isOpen_compl
-    (disjoint_compl_right.mono_left (interior_subset.trans subset_closure)) ?_ hmeet
-  intro y hy
-  by_cases hyt : y ∈ closure t
-  · by_contra hyi
-    exact disjoint_left.mp hst hy ⟨hyt, fun h => hyi (Or.inl h)⟩
-  · exact Or.inr hyt
 
 section General
 
@@ -267,7 +254,7 @@ theorem IsPLBall.exists_isPLBall_subset_interior_of_isOpen {B U : Set E3}
       huniq _ hΔc hΔc.isClosed.frontier_subset
         (by rw [self_sdiff_frontier]; exact isOpen_interior)
         (by rw [self_sdiff_frontier]; exact hΔ.interior_nonempty)]
-  set c := T.centroid ℝ id with hcdef
+  set c := T.centroid ℝ id
   have hc : c ∈ interior Δ := by
     rw [hΔdef, interior_convexHull_eq_openSimplex hT hTcard']
     exact centroid_mem_openSimplex (Finset.card_pos.mp (by omega))
@@ -367,7 +354,7 @@ theorem exists_isPLBall_superset_of_exterior_compression
   have hSig := hK.isPLSphere_closure_sdiff_union_of_bettiOne_le_two K hKc (by simp) hβ
     hr.isPLSphere_image_stdSimplexBoundary hJK hρ hρzero hnon hN hwall hr₀ hr₁ hdis hfront
     hmeet₀ hmeet₁ hbd₀ hbd₁
-  set P := closure (K.space \ W) ∪ D₀ ∪ D₁ with hPdef
+  set P := closure (K.space \ W) ∪ D₀ ∪ D₁
   have hRclosed : IsClosed R.space := (isPolyhedron_space R).isClosed
   have hNclosed : IsClosed N := hN.isPolyhedron.isClosed
   have hKclosed : IsClosed K.space := (isPolyhedron_space K).isClosed
@@ -453,19 +440,19 @@ theorem exists_isPLBall_superset_of_exterior_compression
     have hbN : b ∉ interior N := fun h => disjoint_left.mp hNintR (interior_subset h) hbR
     have hcover : A ∪ B ⊆ interior N ∪ interior R.space := by
       rcases hab with haA | haB <;> rcases hbb with hbA | hbB
-      · exact (hbN (IsPreconnected.subset_interior_of_disjoint_frontier hA.isPreconnected
+      · exact (hbN (subset_interior_of_isPreconnected_of_disjoint_frontier hA.isPreconnected
           (hpieceN A hAsub) ⟨a, haA, haN⟩ hbA)).elim
       · exact union_subset
-          ((IsPreconnected.subset_interior_of_disjoint_frontier hA.isPreconnected
+          ((subset_interior_of_isPreconnected_of_disjoint_frontier hA.isPreconnected
             (hpieceN A hAsub) ⟨a, haA, haN⟩).trans subset_union_left)
-          ((IsPreconnected.subset_interior_of_disjoint_frontier hB.isPreconnected
+          ((subset_interior_of_isPreconnected_of_disjoint_frontier hB.isPreconnected
             (hpieceR B hBsub) ⟨b, hbB, hbR⟩).trans subset_union_right)
       · exact union_subset
-          ((IsPreconnected.subset_interior_of_disjoint_frontier hA.isPreconnected
+          ((subset_interior_of_isPreconnected_of_disjoint_frontier hA.isPreconnected
             (hpieceR A hAsub) ⟨b, hbA, hbR⟩).trans subset_union_right)
-          ((IsPreconnected.subset_interior_of_disjoint_frontier hB.isPreconnected
+          ((subset_interior_of_isPreconnected_of_disjoint_frontier hB.isPreconnected
             (hpieceN B hBsub) ⟨a, haB, haN⟩).trans subset_union_left)
-      · exact (hbN (IsPreconnected.subset_interior_of_disjoint_frontier hB.isPreconnected
+      · exact (hbN (subset_interior_of_isPreconnected_of_disjoint_frontier hB.isPreconnected
           (hpieceN B hBsub) ⟨a, haB, haN⟩ hbB)).elim
     apply Filter.mem_of_superset hC
     intro z hz

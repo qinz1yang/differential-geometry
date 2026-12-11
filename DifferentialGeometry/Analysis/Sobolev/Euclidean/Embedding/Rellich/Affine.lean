@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
+module
+
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
+
+public section
 
 noncomputable section
 
@@ -11,7 +15,7 @@ namespace DifferentialGeometry.Analysis.Sobolev
 
 variable {d : ℕ} [NeZero d]
 
-theorem rellich_kondrachov_W01p_sub_seq_euclidean_closed_image
+theorem rellich_kondrachov_subsequence_of_sub_memW01p
     {ι : Type*} [Fintype ι]
     {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
@@ -56,6 +60,7 @@ theorem rellich_kondrachov_W01p_sub_seq_euclidean_closed_image
   filter_upwards [hae, ae_all_iff.mpr huK] with x hx hKx
   exact hK.mem_of_tendsto hx (Eventually.of_forall fun n => hKx (φ (ψ n)))
 
+
 end DifferentialGeometry.Analysis.Sobolev
 
 end
@@ -69,7 +74,7 @@ namespace DifferentialGeometry.Analysis.Sobolev
 
 variable {d : ℕ} [NeZero d]
 
-theorem rellich_kondrachov_H01_sub_seq_euclidean_closed_image
+theorem rellich_kondrachov_of_sub_memW01p
     {ι : Type*} [Fintype ι]
     {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
@@ -93,10 +98,10 @@ theorem rellich_kondrachov_H01_sub_seq_euclidean_closed_image
       (∀ᵐ x ∂volume.restrict Ω, Tendsto (fun n => u (φ n) x) atTop (𝓝 (v x))) ∧
       ∀ᵐ x ∂volume.restrict Ω, v x ∈ K := by
   obtain ⟨φ, v, hφ, hv, hlim, hae, hvK⟩ :=
-    rellich_kondrachov_W01p_sub_seq_euclidean_closed_image hΩ_open hΩ_bdd
+    rellich_kondrachov_subsequence_of_sub_memW01p hΩ_open hΩ_bdd
       (by norm_num) (by norm_num) u b hb hu_mem R hu_bdd_fun hu_bdd_grad hK huK
   refine ⟨φ, v, hφ, hv, ?_, hlim, hae, hvK⟩
-  exact Euclidean.memW01p_sub_of_tendsto_L2 hΩ_open hb hv
+  exact Euclidean.memW01p_sub_of_tendsto_eLpNorm hΩ_open hb hv
     (fun i n => hu_mem i (φ n)) (fun i => ENNReal.ofReal (R i))
     (fun _ => ENNReal.ofReal_ne_top) (fun i n => hu_bdd_grad i (φ n)) hlim
 

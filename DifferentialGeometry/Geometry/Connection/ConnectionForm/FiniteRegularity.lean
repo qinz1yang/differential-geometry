@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+
+public section
 
 set_option autoImplicit false
 

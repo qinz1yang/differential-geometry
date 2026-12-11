@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
-import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Algebra.Order.Chebyshev
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
+public import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
+
+public section
 
 open Set WithLp
 open scoped NNReal
@@ -43,12 +47,12 @@ theorem forward_ode2_of_bound
       rw [prod_norm_sq_eq_of_L2, hsub_fst, hsub_snd, mul_pow,
         prod_norm_sq_eq_of_L2, hzw_fst, hzw_snd, mul_add]
       have h1 : ‖z.snd - w.snd‖ ^ 2 ≤ (K : ℝ) ^ 2 * ‖z.snd - w.snd‖ ^ 2 := by
-        have hK1 : (1 : ℝ) ≤ (K : ℝ) := le_max_left 1 M
+        have : (1 : ℝ) ≤ (K : ℝ) := le_max_left 1 M
         have hK2 : (1 : ℝ) ≤ (K : ℝ) ^ 2 := by nlinarith
         exact le_mul_of_one_le_left (sq_nonneg _) hK2
       have h2 : ‖A t (z.fst - w.fst)‖ ^ 2 ≤ (K : ℝ) ^ 2 * ‖z.fst - w.fst‖ ^ 2 := by
         have := (A t).le_opNorm (z.fst - w.fst)
-        have hAt : ‖A t (z.fst - w.fst)‖ ≤ (K : ℝ) * ‖z.fst - w.fst‖ :=
+        have : ‖A t (z.fst - w.fst)‖ ≤ (K : ℝ) * ‖z.fst - w.fst‖ :=
           le_trans this (mul_le_mul_of_nonneg_right (hAbd' t ht) (norm_nonneg _))
         nlinarith [norm_nonneg (A t (z.fst - w.fst)),
           mul_nonneg (K.coe_nonneg) (norm_nonneg (z.fst - w.fst))]
@@ -74,7 +78,7 @@ theorem forward_ode2_of_bound
     rw [dist_eq_norm, dist_eq_norm, h0, sub_zero, sub_zero] at this
     linarith
   obtain ⟨γ, hγ0, hγcont, hγderiv⟩ :=
-    forward_solution_of_lipschitzWith_affineBound (f := f) hT (le_refl 0)
+    forward_solution_of_lipschitzWith_affine_bound (f := f) hT (le_refl 0)
       hlip hcont haff (toLp 2 (y₀, v₀))
   refine ⟨fun t => (γ t).fst, fun t => (γ t).snd, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · change (γ 0).fst = y₀

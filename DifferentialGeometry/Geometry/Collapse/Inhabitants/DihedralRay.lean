@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
-import DifferentialGeometry.Geometry.Metric.Approximation.RayZeroRank
+module
 
-/-!
-Both real tips of the thin projective-sum metric have actual endpoint half-ray approximations.
-The sphere scale and long axis are selected internally from the common distortion bound.
-The original finite rank tolerances then give two genuine rank-zero points in the same metric;
-this does not assert a selected zero-model family or its smooth model-chart obligations.
--/
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
+public import DifferentialGeometry.Geometry.Metric.Approximation.RayZeroRank
+
+public section
 
 set_option autoImplicit false
 
@@ -14,7 +11,7 @@ noncomputable section
 
 open Metric Set Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
-open GC.Endpoint GC.Geometry.SphericalProduct GC.MetricGeometry
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -54,7 +51,7 @@ theorem exists_dihedralTips_rayApprox_scale (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ
         (add_nonneg (abs_nonneg _) (mul_nonneg hε.le hD))).mp hi⟩
   have pointAxis (t : ℝ) (ht : 0 ≤ t) (htL : t ≤ L) :
       dihedralAxis.{u} L (dihedralProjection
-        (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, t / (2 * L)))) =
+        (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, t / (2 * L)))) =
       t := by
     rw [dihedralAxis_projection, sphereCylinderRechartDiffeomorph.symm_apply_apply]
     have hL2 : 0 < 2 * L := mul_pos (by norm_num) hL
@@ -116,7 +113,7 @@ theorem exists_dihedralTips_rayApprox_scale (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ
           · change L - y.val ≤ L
             linarith
         let q := dihedralProjection (sphereCylinderRechartDiffeomorph
-          (GC.GraphManifold.Assembly.northPole, t / (2 * L)))
+          (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, t / (2 * L)))
         have hqaxis : dihedralAxis L q = t := pointAxis t ht0 htL
         have hfq : f b q = y.val := by
           cases b
@@ -138,30 +135,13 @@ theorem exists_dihedralTips_rayApprox_scale (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ
           (by simpa only [dist_self] using hδ.le) }
   exact ⟨⟨build false⟩, ⟨build true⟩⟩
 
-theorem exists_dihedralTips_rayApprox (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1) :
-  ∃ (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L),
-    Nonempty (@KleinerLottApprox
-      (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
-      (Ici (0 : ℝ)) (inducedMetricSpace (dihedralMetric ε L hε hL)) inferInstance
-      dihedralLeftTip (⟨0, by simp⟩ : Ici (0 : ℝ)) δ) ∧
-    Nonempty (@KleinerLottApprox
-      (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
-      (Ici (0 : ℝ)) (inducedMetricSpace (dihedralMetric ε L hε hL)) inferInstance
-      dihedralRightTip (⟨0, by simp⟩ : Ici (0 : ℝ)) δ) := by
-  obtain ⟨ε, hε, hmaps⟩ := exists_dihedralTips_rayApprox_scale.{u} δ hδ hδ1
-  let L := δ⁻¹ + 1
-  have hL : 0 < L := by dsimp only [L]; positivity
-  have hLbig : δ⁻¹ < L := by dsimp only [L]; linarith
-  obtain ⟨left, right⟩ := hmaps L hL hLbig
-  exact ⟨ε, L, hε, hL, left, right⟩
-
 theorem exists_dihedral_zeroRankTips_scale (β : ℕ → ℝ)
     (hβ : ∀ k, 0 < k → k ≤ 3 → β k < 1 / 100) :
     ∃ (ε : ℝ) (hε : 0 < ε), ∀ (L : ℝ) (hL : 0 < L), 200 < L →
-      @splittingRank.{u, v}
+      @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.splittingRank.{u, v}
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
         (inducedMetricSpace (dihedralMetric ε L hε hL)) dihedralLeftTip β 3 = 0 ∧
-      @splittingRank.{u, v}
+      @DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.splittingRank.{u, v}
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
         (inducedMetricSpace (dihedralMetric ε L hε hL)) dihedralRightTip β 3 = 0 ∧
       L ≤ @dist (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
@@ -173,26 +153,11 @@ theorem exists_dihedral_zeroRankTips_scale (β : ℕ → ℝ)
   intro L hL hsize
   obtain ⟨⟨left⟩, ⟨right⟩⟩ := hmaps L hL (by norm_num; exact hsize)
   let sourceMetric := inducedMetricSpace (dihedralMetric.{u} ε L hε hL)
-  have leftZero := splittingRank_zero_of_endpoint_ray.{u, v} left (by norm_num) hβ
-  have rightZero := splittingRank_zero_of_endpoint_ray.{u, v} right (by norm_num) hβ
+  have leftZero := DifferentialGeometry.Geometry.Metric.Approximation.splittingRank_zero_of_endpoint_ray.{u, v} left (by norm_num) hβ
+  have rightZero := DifferentialGeometry.Geometry.Metric.Approximation.splittingRank_zero_of_endpoint_ray.{u, v} right (by norm_num) hβ
   have hdistance := dihedralTips_distance_ge ε L hε hL
   rw [inducedMetricSpace_hmetric (dihedralMetric ε L hε hL)] at hdistance
   have hreal := (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp hdistance
   exact ⟨leftZero, rightZero, hreal⟩
-
-theorem exists_dihedral_zeroRankTips (β : ℕ → ℝ)
-    (hβ : ∀ k, 0 < k → k ≤ 3 → β k < 1 / 100) :
-    ∃ (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L),
-      @splittingRank.{u, v}
-        (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
-        (inducedMetricSpace (dihedralMetric ε L hε hL)) dihedralLeftTip β 3 = 0 ∧
-      @splittingRank.{u, v}
-        (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
-        (inducedMetricSpace (dihedralMetric ε L hε hL)) dihedralRightTip β 3 = 0 ∧
-      L ≤ @dist (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
-        (inducedMetricSpace (dihedralMetric ε L hε hL)).toDist
-        dihedralLeftTip dihedralRightTip := by
-  obtain ⟨ε, hε, hranks⟩ := exists_dihedral_zeroRankTips_scale.{u, v} β hβ
-  exact ⟨ε, 201, hε, by norm_num, hranks 201 (by norm_num) (by norm_num)⟩
 
 end DifferentialGeometry.Geometry.Collapse

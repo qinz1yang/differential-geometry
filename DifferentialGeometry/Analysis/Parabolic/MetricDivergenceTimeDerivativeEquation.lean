@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
+
+public section
 
 noncomputable section
 
@@ -8,11 +11,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -25,8 +27,8 @@ local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -76,6 +78,13 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
               (∑ i, ∑ j, ∫ p, A i j p * DR i p *
                 fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν₀) -∫ p, C p * φ p ∂ν₀ := by
   intro μ ν ρ A U K F hK hF hweak μ₀ ν₀ Ft hFt
+  have hSΩ₀ : SFinite (volume.restrict Ω₀) := inferInstance
+  have aeProd {p : ℝ × EuStd → Prop} (hs : MeasurableSet {x | p x}) :
+      ((∀ᵐ x ∂ν₀, p x) ↔ ∀ᵐ a ∂μ₀, ∀ᵐ b ∂(volume.restrict Ω₀), p (a, b)) :=
+    @Measure.ae_prod_iff_ae_ae ℝ EuStd _ _ μ₀ (volume.restrict Ω₀) hSΩ₀ p hs
+  have aeAE {p : ℝ × EuStd → Prop} (h : ∀ᵐ x ∂ν₀, p x) :
+      ∀ᵐ a ∂μ₀, ∀ᵐ b ∂(volume.restrict Ω₀), p (a, b) :=
+    @Measure.ae_ae_of_ae_prod ℝ EuStd _ _ μ₀ (volume.restrict Ω₀) hSΩ₀ p h
   obtain ⟨P, Q, hP, hPweak, hQweak, hQtime⟩ :=
     exists_local_weak_partial_trees_of_metric_divergence_equation
       hG hab hreg α hΩ hΩc hΩs hΩ₀ hΩ₀Ω hac hdb hcd 1 U K F hK hF hweak
@@ -88,40 +97,40 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
   have hmeasure : ν₀ ≤ ν :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
   have hV (i) : V i =ᵐ[ν₀] K i := by
-    apply (Measure.ae_prod_iff_ae_ae
+    apply (aeProd
       (measurableSet_eq_fun (Lp.stronglyMeasurable (V i)).measurable
         (Lp.stronglyMeasurable (K i)).measurable)).mpr
-    filter_upwards [hPweak 0 (by omega) e i, Measure.ae_ae_of_ae_prod hP,
+    filter_upwards [hPweak 0 (by omega) e i, aeAE hP,
       ae_restrict_of_ae (s := Icc c d) (hK i),
       (Lp.memLp (V i)).prodMk_left (by norm_num),
       ((Lp.memLp (K i)).mono_measure hmeasure).prodMk_left (by norm_num)] with t ht hu hk hm hkLp
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀
-      (hasWeakPartialDeriv_congr_ae hΩ₀ i hu ht) (hk.restrict hΩ₀ hsub)
+      (hasWeakPartialDeriv_congr_ae i hu ht) (hk.restrict hΩ₀ hsub)
       (hm.locallyIntegrable (by norm_num)) (hkLp.locallyIntegrable (by norm_num))
   have hHV (i j) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv j
       (fun z => H i j (t, z)) (fun z => V i (t, z)) Ω₀ :=
     hPweak 1 (by omega) (Fin.cons i e) j
-  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   let W := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hW : IsOpen W := (toEuclidean (E := EuN)).isOpenMap _ isOpen_interior
   have hΩW : closure Ω ⊆ W := hΩs
   have hbounded (C : ℝ × EuStd → ℝ) (hC : ContinuousOn C (D.regular ×ˢ W)) :
       MemLp C ∞ ν₀ := by
-    have hm := (hC.mono (prod_mono hreg hΩW)).memLp_top_of_subset_isCompact
+    have hm := (hC.mono (_root_.Set.prod_mono hreg hΩW)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩc) (measurableSet_Icc.prod hΩ.measurableSet)
-      (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
+      (_root_.Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at hm
     exact hm.mono_measure hmeasure
   have hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ W) :=
-    (densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
-      (prod_mono Subset.rfl (image_mono interior_subset))
+    (Dirichlet.densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
+      (_root_.Set.prod_mono Subset.rfl (image_mono interior_subset))
   have hA (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ W) :=
-    weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j
+    Dirichlet.weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j
   have hregion : Ioo c d ×ˢ Ω₀ ⊆ D.regular ×ˢ W :=
-    prod_mono (fun t ht => hreg ⟨(hac.trans ht.1).le, (ht.2.trans hdb).le⟩)
+    _root_.Set.prod_mono (fun t ht => hreg ⟨(hac.trans ht.1).le, (ht.2.trans hdb).le⟩)
       (hsub.trans (subset_closure.trans hΩW))
   have hweak₀ (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c d ×ˢ Ω₀) :
@@ -129,9 +138,9 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
         (∑ i, ∑ j, ∫ p, A i j p * V i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν₀) -
           ∫ p, S p * φ p ∂ν₀ := by
     have hbase := hweak φ hφ hφc
-      (hφs.trans (prod_mono (fun t ht => ⟨hac.trans ht.1, ht.2.trans hdb⟩) hsub))
+      (hφs.trans (_root_.Set.prod_mono (fun t ht => ⟨hac.trans ht.1, ht.2.trans hdb⟩) hsub))
     have hφsupport : tsupport φ ⊆ Icc c d ×ˢ Ω₀ :=
-      hφs.trans (prod_mono Ioo_subset_Icc_self Subset.rfl)
+      hφs.trans (_root_.Set.prod_mono Ioo_subset_Icc_self Subset.rfl)
     have hres (v : ℝ × EuStd) (C : ℝ × EuStd → ℝ) :
         (∫ p, C p * fderiv ℝ φ p v ∂ν) = ∫ p, C p * fderiv ℝ φ p v ∂ν₀ := by
       apply integral_eq_integral_restrict_prod_of_support_subset hΩ₀.measurableSet hsub
@@ -176,43 +185,78 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
     integral_fderiv_prod_eq_neg_of_hasWeakPartialDeriv
       ((Lp.memLp (V i)).locallyIntegrable (by norm_num))
       ((Lp.memLp (H i j)).locallyIntegrable (by norm_num)) j (hHV i j) φ hφ hφc
-      (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
-  have hbase (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
+      (hφs.trans (_root_.Set.prod_mono (subset_univ _) Subset.rfl))
+  have hweakNested (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c d ×ˢ Ω₀) :
       (∫ p, ρ p * U p * fderiv ℝ φ p (1, 0) ∂ν₀) =
-        (∑ ij : Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN),
-          ∫ p, A ij.1 ij.2 p * V ij.1 p * fderiv ℝ φ p (0, EuclideanSpace.single ij.2 1) ∂ν₀) -
+        (∑ i, ∑ j, ∫ p, A i j p * V i p *
+          fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν₀) -
           ∫ p, S p * φ p ∂ν₀ := by
     simpa only [Fintype.sum_prod_type] using hweak₀ φ hφ hφc hφs
-  obtain ⟨C, hC, hCweak⟩ := Sobolev.exists_lp_weak_deriv_weighted_divergence
-    (μ := ν₀) (p := 2)
-    (Finset.univ : Finset (Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN)))
-    (isOpen_Ioo.prod hΩ₀) (by norm_num) (1, 0) (1, 0)
-    (fun ij => (0, EuclideanSpace.single ij.2 1))
-    ((Lp.memLp U).mono_measure hmeasure) ((Lp.memLp R).locallyIntegrable (by norm_num))
-    (Lp.memLp R) (Lp.memLp Ft) (fun ij _ => Lp.memLp (V ij.1))
-    (fun ij _ => (Lp.memLp (DR ij.1)).locallyIntegrable (by norm_num))
-    (fun ij _ => Lp.memLp (H ij.1 ij.2)) (hρ.mono hregion)
-    (fun ij _ => (hA ij.1 ij.2).mono hregion)
-    (fun ij _ => hbounded _ (hdiff (hA ij.1 ij.2) _).continuousOn)
-    (fun ij _ => hbounded _ (hdiff (hdiff (hA ij.1 ij.2) _) _).continuousOn)
-    (hbounded _ (hdiff hρ _).continuousOn) (hbounded _ (hdiff (hdiff hρ _) _).continuousOn)
-    hQtime hQtime (fun ij _ => htime 1 le_rfl (Fin.cons ij.1 e))
-    (fun ij _ => hdiv ij.1 ij.2) hFt hbase
+  obtain ⟨C, hC, hCweak⟩ :=
+    exists_weak_time_derivative_equation_of_weighted_divergence
+      (μ := μ₀) (Ω := Ω₀) hΩ₀ (a := c) (b := d)
+      A ρ (hρ.mono hregion) (fun i j => (hA i j).mono hregion)
+      (fun i j => hbounded _ (hdiff (hA i j) (1, 0)).continuousOn)
+      (fun i j => hbounded _ (hdiff (hdiff (hA i j) (1, 0))
+        (0, EuclideanSpace.single j 1)).continuousOn)
+      (hbounded _ (hdiff hρ (1, 0)).continuousOn)
+      (hbounded _ (hdiff (hdiff hρ (1, 0)) (1, 0)).continuousOn)
+      (U := fun p => U p) (S := fun p => S p) (K := fun i p => V i p)
+      (H := fun i j p => H i j p) (R := fun p => R p)
+      (DR := fun i p => DR i p) (Ft := fun p => Ft p)
+      ((Lp.memLp U).mono_measure hmeasure)
+      (fun i => Lp.memLp (V i)) (fun i j => Lp.memLp (H i j))
+      (Lp.memLp R) (fun i => Lp.memLp (DR i)) (Lp.memLp Ft)
+      hQtime (fun i => htime 1 le_rfl (Fin.cons i e))
+      (fun i j => hdiv i j) hFt hweakNested
   refine ⟨R, DR, H, C, hQtime, ?_, ?_, ?_, ?_⟩
   · intro i
     exact hQweak 0 (by omega) e i
   · intro i j
-    filter_upwards [hHV i j, Measure.ae_ae_of_ae_prod (hV i)] with t ht he
-    exact hasWeakPartialDeriv_congr_ae hΩ₀ j he ht
+    filter_upwards [hHV i j, aeAE (hV i)] with t ht he
+    exact hasWeakPartialDeriv_congr_ae j he ht
   · filter_upwards [hC, ae_all_iff.mpr hV] with p hp hv
-    simpa only [Fintype.sum_prod_type, hv] using hp
+    simpa only [hv] using hp
   · intro φ hφ hφc hφs
-    simpa only [Fintype.sum_prod_type] using hCweak φ hφ hφc hφs
+    exact hCweak φ hφ hφc hφs
+
+private theorem snoc_empty_eq_cons {ι : Type*} (e : Fin 0 → ι) (i : ι) :
+    (Fin.snoc e i : Fin 1 → ι) = Fin.cons i e := by
+  ext j
+  fin_cases j
+  rfl
+
+private theorem snoc_cons_empty_eq_cons {ι : Type*} (e : Fin 0 → ι) (i j : ι) :
+    (Fin.snoc (Fin.cons j e) i : Fin 2 → ι) = Fin.cons j (Fin.cons i e) := by
+  ext l
+  fin_cases l <;> rfl
+
+private theorem time_derivative_finite_sum_formula {ι X : Type*} [Fintype ι]
+    (Ft P Q : ∀ m : ℕ, (Fin m → ι) → X → ℝ)
+    (r₁ r₂ : X → ℝ) (a₁ a₂ : ι → ι → X → ℝ) (e : Fin 0 → ι) (p : X) :
+    Ft 0 e p +
+        (∑ i, ∑ j, (a₁ i j p * P 2 (Fin.cons j (Fin.cons i e)) p +
+          a₂ i j p * P 1 (Fin.cons i e) p)) -
+        (r₁ p * Q 0 e p + r₂ p * P 0 e p) =
+      ∑ k : Unit ⊕ (Bool ⊕ ((ι × ι) ⊕ (ι × ι))),
+        (Sum.elim (fun _ _ => 1)
+          (Sum.elim (fun b p => if b then -r₁ p else -r₂ p)
+            (Sum.elim (fun ij p => a₁ ij.1 ij.2 p) (fun ij p => a₂ ij.1 ij.2 p))) k p) *
+        (Sum.elim (fun _ m β p => Ft m β p)
+          (Sum.elim (fun b m β p => if b then Q m β p else P m β p)
+            (Sum.elim (fun ij m β p => P (m + 2) (Fin.snoc (Fin.snoc β ij.2) ij.1) p)
+              (fun ij m β p => P (m + 1) (Fin.snoc β ij.1) p))) k 0 e p) := by
+  simp only [Fintype.sum_sum_type, Fintype.sum_unique, Sum.elim_inl,
+    Sum.elim_inr, Fintype.sum_bool, Bool.false_eq_true, ↓reduceIte,
+    Fintype.sum_prod_type, snoc_empty_eq_cons, snoc_cons_empty_eq_cons, one_mul]
+  simp_rw [Finset.sum_add_distrib]
+  simp only [sub_eq_add_neg, neg_add_rev, neg_mul]
+  ac_rfl
 
 theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_divergence_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -268,6 +312,21 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
                 fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν₀) -
                   ∫ p, C 0 (fun i => Fin.elim0 i) p * φ p ∂ν₀ := by
   intro μ ν ρ A U K F hK hF hweak μ₀ ν₀ Ft hFtweak hFt
+  have hSΩ₀ : SFinite (volume.restrict Ω₀) := inferInstance
+  have hSIoo : SFinite (volume.restrict (Ioo c d)) := inferInstance
+  have aeProd {p : ℝ × EuStd → Prop} (hs : MeasurableSet {x | p x}) :
+      ((∀ᵐ x ∂ν₀, p x) ↔ ∀ᵐ a ∂μ₀, ∀ᵐ b ∂(volume.restrict Ω₀), p (a, b)) :=
+    @Measure.ae_prod_iff_ae_ae ℝ EuStd _ _ μ₀ (volume.restrict Ω₀) hSΩ₀ p hs
+  have aeProdIoo {p : ℝ × EuStd → Prop} (hs : MeasurableSet {x | p x}) :
+      ((∀ᵐ x ∂(volume.restrict (Ioo c d)).prod (volume.restrict Ω₀), p x) ↔
+        ∀ᵐ a ∂(volume.restrict (Ioo c d)), ∀ᵐ b ∂(volume.restrict Ω₀), p (a, b)) :=
+    @Measure.ae_prod_iff_ae_ae ℝ EuStd _ _ (volume.restrict (Ioo c d)) (volume.restrict Ω₀) hSΩ₀ p hs
+  have aeAE {p : ℝ × EuStd → Prop} (h : ∀ᵐ x ∂ν₀, p x) :
+      ∀ᵐ a ∂μ₀, ∀ᵐ b ∂(volume.restrict Ω₀), p (a, b) :=
+    @Measure.ae_ae_of_ae_prod ℝ EuStd _ _ μ₀ (volume.restrict Ω₀) hSΩ₀ p h
+  have extCurry {f g : Lp ℝ 2 ν₀}
+      (h : ∀ᵐ a ∂μ₀, (fun b => f (a, b)) =ᵐ[volume.restrict Ω₀] fun b => g (a, b)) : f = g :=
+    @Lp.ext_curry ℝ EuStd _ _ μ₀ (volume.restrict Ω₀) hSΩ₀ 2 ℝ _ f g h
   obtain ⟨P, Q, hP, hPweak, hQweak, hQtime⟩ :=
     exists_local_weak_partial_trees_of_all_orders_of_metric_divergence_equation
       hG hab hreg α hΩ hΩc hΩs hΩ₀ hΩ₀Ω hac hdb hcd U K F hK hF hweak
@@ -280,24 +339,24 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
   have hmeasure : ν₀ ≤ ν :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
   have hKalign (i) : P 1 (Fin.cons i e) =ᵐ[ν₀] K i := by
-    apply (Measure.ae_prod_iff_ae_ae
+    apply (aeProd
       (measurableSet_eq_fun (Lp.stronglyMeasurable (P 1 (Fin.cons i e))).measurable
         (Lp.stronglyMeasurable (K i)).measurable)).mpr
-    filter_upwards [hPweak 0 e i, Measure.ae_ae_of_ae_prod hP,
+    filter_upwards [hPweak 0 e i, aeAE hP,
       ae_restrict_of_ae (s := Icc c d) (hK i),
       (Lp.memLp (P 1 (Fin.cons i e))).prodMk_left (by norm_num),
       ((Lp.memLp (K i)).mono_measure hmeasure).prodMk_left (by norm_num)] with t ht hu hk hm hkLp
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀
-      (hasWeakPartialDeriv_congr_ae hΩ₀ i hu ht) (hk.restrict hΩ₀ hsub)
+      (hasWeakPartialDeriv_congr_ae i hu ht) (hk.restrict hΩ₀ hsub)
       (hm.locallyIntegrable (by norm_num)) (hkLp.locallyIntegrable (by norm_num))
   have hHalign (i j) : P 2 (Fin.cons j (Fin.cons i e)) = H i j := by
-    apply Lp.ext_curry
+    apply extCurry
     filter_upwards [hPweak 1 (Fin.cons i e) j,
-      Measure.ae_ae_of_ae_prod (hKalign i), hH i j,
+      aeAE (hKalign i), hH i j,
       (Lp.memLp (P 2 (Fin.cons j (Fin.cons i e)))).prodMk_left (by norm_num),
       (Lp.memLp (H i j)).prodMk_left (by norm_num)] with t ht hk hh hm hhm
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀
-      (hasWeakPartialDeriv_congr_ae hΩ₀ j hk ht) hh
+      (hasWeakPartialDeriv_congr_ae j hk ht) hh
       (hm.locallyIntegrable (by norm_num)) (hhm.locallyIntegrable (by norm_num))
   have hmem : ∀ᵐ p ∂ν₀, p ∈ Ioo c d ×ˢ Ω₀ := by
     have htime : μ₀ = volume.restrict (Ioo c d) := by
@@ -307,13 +366,13 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
       exact Measure.restrict_congr_set Ioo_ae_eq_Icc.symm
     change ∀ᵐ p ∂μ₀.prod (volume.restrict Ω₀), p ∈ Ioo c d ×ˢ Ω₀
     rw [htime]
-    apply (Measure.ae_prod_iff_ae_ae (measurableSet_Ioo.prod hΩ₀.measurableSet)).mpr
+    apply (aeProdIoo (measurableSet_Ioo.prod hΩ₀.measurableSet)).mpr
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
     exact (ae_restrict_mem hΩ₀.measurableSet).mono fun z hz => ⟨ht, hz⟩
   have hQalign : Q 0 e = R := Sobolev.lp_eq_of_weak_deriv_integral
     (isOpen_Ioo.prod hΩ₀) hmem (by norm_num) (1, 0) hQtime hR
   have hDRalign (i) : Q 1 (Fin.cons i e) = DR i := by
-    apply Lp.ext_curry
+    apply extCurry
     filter_upwards [hQweak 0 e i, hDR i,
       (Lp.memLp (Q 1 (Fin.cons i e))).prodMk_left (by norm_num),
       (Lp.memLp (DR i)).prodMk_left (by norm_num)] with t ht hd hm hdm
@@ -322,15 +381,15 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
       (hm.locallyIntegrable (by norm_num)) (hdm.locallyIntegrable (by norm_num))
   let W := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hW : IsOpen W := (toEuclidean (E := EuN)).isOpenMap _ isOpen_interior
-  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ W) :=
-    (densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
-      (prod_mono Subset.rfl (image_mono interior_subset))
+    (Dirichlet.densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
+      (_root_.Set.prod_mono Subset.rfl (image_mono interior_subset))
   have hA (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ W) :=
-    weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j
+    Dirichlet.weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j
   have hdiff {B : ℝ × EuStd → ℝ} (hB : ContDiffOn ℝ (⊤ : ℕ∞) B (D.regular ×ˢ W))
       (v : ℝ × EuStd) :
       ContDiffOn ℝ (⊤ : ℕ∞) (fun p => fderiv ℝ B p v) (D.regular ×ˢ W) :=
@@ -354,10 +413,10 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
     rcases j with u | (b | (ij | ij))
     · exact contDiffOn_const
     · cases b
-      · exact ((hdiff (hdiff hρ _) _).neg).mono (prod_mono hIc Subset.rfl)
-      · exact ((hdiff hρ _).neg).mono (prod_mono hIc Subset.rfl)
-    · exact (hdiff (hA ij.1 ij.2) _).mono (prod_mono hIc Subset.rfl)
-    · exact (hdiff (hdiff (hA ij.1 ij.2) _) _).mono (prod_mono hIc Subset.rfl)
+      · exact ((hdiff (hdiff hρ _) _).neg).mono (_root_.Set.prod_mono hIc Subset.rfl)
+      · exact ((hdiff hρ _).neg).mono (_root_.Set.prod_mono hIc Subset.rfl)
+    · exact (hdiff (hA ij.1 ij.2) _).mono (_root_.Set.prod_mono hIc Subset.rfl)
+    · exact (hdiff (hdiff (hA ij.1 ij.2) _) _).mono (_root_.Set.prod_mono hIc Subset.rfl)
   have hY (j : Idx) (m β) : MemLp (Y j m β) 2 ν₀ := by
     rcases j with u | (b | (ij | ij))
     · exact Lp.memLp (Ft m β)
@@ -385,23 +444,16 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
         fderiv ℝ (fun y => fderiv ℝ ρ y (1, 0)) p (1, 0) * P 0 e p) := by
     filter_upwards [hC, hP, ae_all_iff.mpr hKalign] with p hc hu hk
     change P 0 e p = U p at hu
-    rw [hc]
-    simp only [hHalign, hQalign, hk, hu]
-    rfl
+    simpa only [← hHalign, ← hQalign, ← hk, ← hu] using hc
   have hsum : C =ᵐ[ν₀] fun p => ∑ j : Idx, B j p * Y j 0 e p := by
     filter_upwards [hformula] with p hp
-    have hsnoc (i : Fin (Module.finrank ℝ EuN)) :
-        (Fin.snoc e i : Fin 1 → Fin (Module.finrank ℝ EuN)) = Fin.cons i e := by
-      ext j; fin_cases j; rfl
-    have hsnoc₂ (i j : Fin (Module.finrank ℝ EuN)) :
-        (Fin.snoc (Fin.cons j e) i : Fin 2 → Fin (Module.finrank ℝ EuN)) =
-          Fin.cons j (Fin.cons i e) := by ext l; fin_cases l <;> rfl
-    rw [hp]
-    simp only [Idx, B, Y, Fintype.sum_sum_type, Fintype.sum_unique, Sum.elim_inl,
-      Sum.elim_inr, Fintype.sum_bool, Bool.false_eq_true, ↓reduceIte, Fintype.sum_prod_type,
-      hsnoc, hsnoc₂, one_mul]
-    simp_rw [Finset.sum_add_distrib]
-    ring
+    exact hp.trans (time_derivative_finite_sum_formula
+      (fun m β p => Ft m β p) (fun m β p => P m β p) (fun m β p => Q m β p)
+      (fun p => fderiv ℝ ρ p (1, 0))
+      (fun p => fderiv ℝ (fun y => fderiv ℝ ρ y (1, 0)) p (1, 0))
+      (fun i j p => fderiv ℝ (A i j) p (1, 0))
+      (fun i j p => fderiv ℝ (fun y => fderiv ℝ (A i j) y (1, 0)) p
+        (0, EuclideanSpace.single j 1)) e p)
   have hfinite (N : ℕ) := exists_lp_weak_partial_tree_of_finite_sum_of_contDiffOn
     (μ := μ) isCompact_Icc hW hΩ₀
     (hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure))
@@ -410,7 +462,8 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
   obtain ⟨CF, hCF, hCFw⟩ := exists_lp_weak_partial_tree_of_finite_orders (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ₀ C (by
     intro N
     obtain ⟨T, hT, hTw⟩ := hfinite N
-    exact ⟨T, by rw [hT], hTw⟩)
+    exact ⟨T, Filter.Eventually.of_forall
+      (fun p => congrArg (fun f : Lp ℝ 2 ν₀ => f p) hT), hTw⟩)
   refine ⟨P, Q, CF, hP, hPweak, hQweak, hCFw, hQtime, hCF.trans hformula, ?_⟩
   intro φ hφ hφc hφs
   have hEq := hCweak φ hφ hφc hφs

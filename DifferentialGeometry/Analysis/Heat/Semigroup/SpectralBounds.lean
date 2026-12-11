@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,18 +15,17 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Semigroup
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Scalar
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -31,7 +34,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-private noncomputable def heatPowerCoeffBound (k : ℕ) (t : ℝ) : ℝ :=
+noncomputable def heatPowerCoeffBound (k : ℕ) (t : ℝ) : ℝ :=
   (k / t : ℝ) ^ k * Real.exp (-(k : ℝ))
 
 private lemma heatPowerCoeffBound_nonneg (k : ℕ) {t : ℝ} (ht : 0 < t) :
@@ -281,7 +284,7 @@ private lemma norm_sq_heatPowerTerm_sum_le
   refine le_trans h_dom ?_
   rw [parseval_norm_sq (I := I) (M := M) g u]
 
-private lemma norm_heatPowerTerm_sum_le
+lemma norm_heatPowerTerm_sum_le
     (g : SmoothRiemannianMetric I M) (k : ℕ) {t : ℝ} (ht : 0 < t)
     (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     ‖∑' i : EigenIdx (I := I) (M := M) g,
@@ -299,7 +302,7 @@ private lemma norm_heatPowerTerm_sum_le
   have h_rhs_nn : 0 ≤ heatPowerCoeffBound k t * ‖u‖ := mul_nonneg hC_nn h_u_nn
   exact (abs_le_of_sq_le_sq' h_sq h_rhs_nn).2
 
-private noncomputable def heatPowerFun
+noncomputable def heatPowerFun
     (g : SmoothRiemannianMetric I M) (k : ℕ) (t : ℝ)
     (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
@@ -309,7 +312,7 @@ private noncomputable def heatPowerFun
       ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i, u⟫_ℝ •
       resolventHilbertEigenbasisSigma (I := I) (M := M) g i
 
-private lemma heatPowerFun_add
+lemma heatPowerFun_add
     (g : SmoothRiemannianMetric I M) (k : ℕ) {t : ℝ} (ht : 0 < t)
     (u v : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     heatPowerFun (I := I) (M := M) g k t (u + v) =
@@ -346,7 +349,7 @@ private lemma heatPowerFun_add
   rw [Summable.tsum_add (summable_heatPowerTerm (I := I) (M := M) g k ht u)
     (summable_heatPowerTerm (I := I) (M := M) g k ht v)]
 
-private lemma heatPowerFun_smul
+lemma heatPowerFun_smul
     (g : SmoothRiemannianMetric I M) (k : ℕ) {t : ℝ} (ht : 0 < t) (c : ℝ)
     (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     heatPowerFun (I := I) (M := M) g k t (c • u) =
@@ -1216,8 +1219,8 @@ theorem contDiffOn_heatSemigroup_Ioi
   rw [h_eq] at h
   exact h
 
-end HeatEquation
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Heat.Semigroup
 
 end

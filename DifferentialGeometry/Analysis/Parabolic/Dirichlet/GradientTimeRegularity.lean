@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedTimeSpatialRegularity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientTimeRegularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedTimeSpatialRegularity
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientTimeRegularity
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,12 +12,9 @@ open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -30,9 +31,9 @@ private local instance : MeasurableSpace EuStd :=
 
 theorem IsWeakEvolutionSolution.exists_timeH1_localWeakPartial
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -48,7 +49,7 @@ theorem IsWeakEvolutionSolution.exists_timeH1_localWeakPartial
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (α : M) {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -75,8 +76,8 @@ theorem IsWeakEvolutionSolution.exists_timeH1_localWeakPartial
   rw [hμ] at hsource
   obtain ⟨R, hR, DR, hDR, _, _⟩ := hsource
   intro i
-  obtain ⟨w, hw⟩ := exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv
-    q u α hΩ hΩc hΩs ht₀₁ hI hΩ₀ (subset_closure.trans hΩ₀Ω) R DR hR hDR i
-  exact ⟨w, hw.mono (fun _ hs => hs.1)⟩
+  exact (exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv
+    q u α hΩ hΩc hΩs ht₀₁ hI hΩ₀ (subset_closure.trans hΩ₀Ω) R DR hR hDR i).imp
+    (fun _ hw => hw.mono (fun _ hs => hs.1))
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

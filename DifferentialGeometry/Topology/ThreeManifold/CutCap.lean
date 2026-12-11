@@ -1,8 +1,13 @@
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Handle.Manifold
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Topology.Connected.TotallyDisconnected
+module
+
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.Manifold.ClosedOriented
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +21,6 @@ universe u
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "Tube" => S² × Icc (-2 : ℝ) 2
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 local instance : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
 local instance : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
@@ -54,6 +58,15 @@ def boundaryLevel (side : Bool) : Icc (-2 : ℝ) 2 :=
 def boundarySphere (b : T.Boundary) : C(S², M.Carrier) :=
   (T.tube b.1).comp
     ⟨fun z => (z, boundaryLevel b.2), continuous_id.prodMk continuous_const⟩
+
+theorem mem_core_of_forall_tube_ne {Q : ConnectedClosedOrientedManifold.{u} 3}
+    {T : SphericalTubeSystem Q.toClosedOrientedManifold} {x : Q.Carrier}
+    (hx : ∀ a q, T.tube a q ≠ x) : x ∈ T.core ∧ ∀ b' z, T.boundarySphere b' z ≠ x := by
+  refine ⟨?_, fun b' z => hx b'.1 (z, SphericalTubeSystem.boundaryLevel b'.2)⟩
+  intro hmem
+  simp only [mem_iUnion, removedBand, mem_image] at hmem
+  obtain ⟨a, q, -, hq⟩ := hmem
+  exact hx a q hq
 
 theorem boundarySphere_mem_core (b : T.Boundary) (z : S²) :
     T.boundarySphere b z ∈ T.core := by
@@ -135,6 +148,36 @@ structure SphericalCapping (M N : ClosedOrientedManifold.{u} 3)
         (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det
           (Fin.cons z.1 (Fin.cons (e v) (Fin.cons (e w) ![]))) < 0
 
+namespace SphericalCapping
+
+theorem coreInclusion_ne_cap_of_forall_ne {M N : ClosedOrientedManifold.{u} 3}
+    {T : SphericalTubeSystem M} (K : SphericalCapping M N T) (x : T.core)
+    (hx : ∀ b z, T.boundarySphere b z ≠ x.val) (b : T.Boundary) (w : ClosedCell 3) :
+    K.coreInclusion x ≠ K.cap b w := by
+  intro h
+  let _ := K.coreCharts
+  let _ := K.coreSmooth
+  have hmem : K.coreInclusion x ∈ range K.coreInclusion ∩ range (K.cap b) :=
+    ⟨⟨x, rfl⟩, ⟨w, h.symm⟩⟩
+  rw [K.core_cap_intersection b] at hmem
+  obtain ⟨z, hz⟩ := hmem
+  have := congrArg Subtype.val (K.core_embedding.isEmbedding.injective hz)
+  exact hx b z this
+
+theorem isInteriorPoint_core_of_forall_ne {M N : ClosedOrientedManifold.{u} 3}
+    {T : SphericalTubeSystem M} (K : SphericalCapping M N T) (x : T.core)
+    (hx : ∀ b z, T.boundarySphere b z ≠ x.val) :
+    letI := K.coreCharts; (𝓡∂ 3).IsInteriorPoint x := by
+  let _ := K.coreCharts
+  rcases (𝓡∂ 3).isInteriorPoint_or_isBoundaryPoint x with h | h
+  · exact h
+  · have hb : x ∈ (𝓡∂ 3).boundary T.core := h
+    rw [K.core_boundary] at hb
+    obtain ⟨b, z, hz⟩ := mem_iUnion.mp hb
+    exact absurd (congrArg Subtype.val hz) (hx b z)
+
+end SphericalCapping
+
 structure SphericalCutCapTransition (M Q : ClosedOrientedManifold.{u} 3) where
   source_nonempty : Nonempty M.Carrier
   tubes : SphericalTubeSystem M
@@ -166,10 +209,6 @@ def retainedCore : Set E.tubes.core :=
   {x | ∃ q : Q.Carrier, E.presentation (E.capping.coreInclusion x) = Sum.inl q}
 
 def retainedOutput (x : E.retainedCore) : Q.Carrier := Classical.choose x.2
-
-theorem retainedOutput_eq (x : E.retainedCore) :
-    E.presentation (E.capping.coreInclusion x.1) = Sum.inl (E.retainedOutput x) :=
-  Classical.choose_spec x.2
 
 theorem retainedCore_isEmpty_iff : IsEmpty E.retainedCore ↔ IsEmpty Q.Carrier := by
   constructor

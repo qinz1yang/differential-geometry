@@ -1,6 +1,21 @@
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Orientation
+public import DifferentialGeometry.Topology.Manifold.Orientation
+public import DifferentialGeometry.Analysis.LinearAlgebra.OrientationReindex
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,20 +27,6 @@ namespace DifferentialGeometry.Topology.Manifold
 variable {E F : Type*}
 variable [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
 variable {ι ι' ι'' : Type*}
-
-private theorem orientation_reindex_trans (e : ι ≃ ι') (e' : ι' ≃ ι'')
-    (o : Orientation ℝ E ι) :
-    Orientation.reindex ℝ E e' (Orientation.reindex ℝ E e o) =
-      Orientation.reindex ℝ E (e.trans e') o := by
-  induction o using Module.Ray.ind with
-  | h v hv => rfl
-
-private theorem orientation_map_reindex (e : ι ≃ ι') (L : E ≃ₗ[ℝ] F)
-    (o : Orientation ℝ E ι) :
-    Orientation.reindex ℝ F e (Orientation.map ι L o) =
-      Orientation.map ι' L (Orientation.reindex ℝ E e o) := by
-  induction o using Module.Ray.ind with
-  | h v hv => rfl
 
 variable {n : ℕ}
 
@@ -43,8 +44,8 @@ theorem tangentOrientationEquiv_reindex_eq_iff (L : E ≃ₗ[ℝ] F)
   have hmain : tangentOrientationEquiv L (Orientation.reindex ℝ E (finCongr hE.symm) oE) =
       Orientation.reindex ℝ F (finCongr hF.symm) (Orientation.map (Fin n) L oE) := by
     rw [tangentOrientationEquiv, Equiv.trans_apply]
-    rw [(orientation_map_reindex (finCongr hE.symm) L oE).symm]
-    rw [orientation_reindex_trans, hkey]
+    rw [(Orientation.map_reindex (finCongr hE.symm) L oE).symm]
+    rw [← Orientation.reindex_trans, hkey]
   rw [hmain]
   exact (Orientation.reindex ℝ F (finCongr hF.symm)).injective.eq_iff
 
@@ -74,7 +75,7 @@ theorem tangentOrientationEquiv_symm_reindex_map (L : E ≃ₗ[ℝ] F)
           (Orientation.reindex ℝ F (finCongr hF.symm) oF))) =
       tangentOrientationEquiv L.symm
         (Orientation.reindex ℝ F (finCongr hF.symm) oF) := by
-    rw [orientation_reindex_trans, hcomp, Orientation.reindex_refl]
+    rw [← Orientation.reindex_trans, hcomp, Orientation.reindex_refl]
     rfl
   refine (tangentOrientationEquiv_reindex_eq_iff L hE hF
     (Orientation.reindex ℝ E (finCongr hE)
@@ -106,8 +107,36 @@ theorem Diffeomorph.tangentOrientationEquiv_differentialEquivOfBijective_symm
     tangentOrientationEquiv
         (differentialEquivOfBijective I J (f : M → N) hbij x).symm.toLinearEquiv Y =
       tangentOrientationEquiv
-        (f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv.symm Y := rfl
+        (f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv.symm Y := by
+  have hAB : ∀ v : E, differentialEquivOfBijective I J (f : M → N) hbij x v =
+      mfderiv I J (f : M → N) x v :=
+    differentialEquivOfBijective_apply I J (f : M → N) hbij x
+  have hABt : ∀ v : TangentSpace I x,
+      differentialEquivOfBijective I J (f : M → N) hbij x
+        (tangentSpaceCastModel (I := I) x v) = mfderiv I J (f : M → N) x v :=
+    fun v => hAB (tangentSpaceCastModel (I := I) x v)
+  have h : (differentialEquivOfBijective I J (f : M → N) hbij x).symm.toLinearEquiv =
+      (f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv.symm := by
+    apply LinearEquiv.ext
+    intro z
+    change (differentialEquivOfBijective I J (f : M → N) hbij x).symm z =
+      tangentSpaceCastModel (I := I) x
+        ((f.mfderivToContinuousLinearEquiv (by simp) x).symm
+          ((tangentSpaceCastModel (I := J) (f x)).symm z))
+    apply (tangentSpaceCastModel (I := I) x).symm.injective
+    apply (f.mfderivToContinuousLinearEquiv (by simp) x).injective
+    rw [ContinuousLinearEquiv.symm_apply_apply, ContinuousLinearEquiv.apply_symm_apply]
+    change mfderiv I J (f : M → N) x
+        ((tangentSpaceCastModel (I := I) x).symm
+          ((differentialEquivOfBijective I J (f : M → N) hbij x).symm z)) =
+      (tangentSpaceCastModel (I := J) (f x)).symm z
+    rw [← hABt]
+    rw [ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.apply_symm_apply]
+    change z = z
+    rfl
+  convert congrArg (fun e : F ≃ₗ[ℝ] E => tangentOrientationEquiv e Y) h using 1
 
+omit [FiniteDimensional ℝ F] in
 theorem Diffeomorph.preservesOrientation_of_orientation_eq_tangentOrientationEquiv
     (f : M ≃ₘ⟮I, J⟯ N)
     (hbij : ∀ x : M, Function.Bijective (mfderiv I J (f : M → N) x))
@@ -152,8 +181,13 @@ theorem orientation_map_reindex_of_tangentOrientationEquiv
     (h : tangentOrientationEquiv L oE = oF) :
     Orientation.map (Fin n) L (Orientation.reindex ℝ E (finCongr hE) oE) =
       Orientation.reindex ℝ F (finCongr hF) oF := by
-  rw [← h]
-  induction oE using Module.Ray.ind with
-  | h vol hvol => rfl
+  rw [← h, ← Orientation.map_reindex (finCongr hE) L oE]
+  change Orientation.reindex ℝ F (finCongr hE)
+      (Orientation.map (Fin (Module.finrank ℝ E)) L oE) =
+    Orientation.reindex ℝ F (finCongr hF)
+      (Orientation.reindex ℝ F (finCongr L.finrank_eq)
+        (Orientation.map (Fin (Module.finrank ℝ E)) L oE))
+  rw [← Orientation.reindex_trans]
+  congr 1
 
 end DifferentialGeometry.Topology.Manifold

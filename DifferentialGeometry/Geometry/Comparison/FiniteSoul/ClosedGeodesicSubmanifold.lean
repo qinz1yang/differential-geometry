@@ -1,23 +1,26 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
-import Mathlib.Topology.Instances.ZMultiples
+module
 
-/-!
-# The closed geodesic as a totally geodesic `C^r` circle (S-SOUL2 adapters SA3–SA5)
+public import Mathlib.Topology.Instances.ZMultiples
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwo
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-Review of the finite soul design, §5: the circle output of S-SHAPE2 / S-SOUL2 ("a periodic curve")
-must be shown to be an actual embedded, boundaryless, connected, totally geodesic `C^r` curve. For a
-complete metric of class `C^{r+1}`, `r ≥ 2`, and `γ t = π Φ_t p`, `V t = (Φ_t p).snd`:
-* SA3 `contMDiff_proj_geodesicFlow_of_complete` (`γ` is `C^r`),
-  `hasMFDerivAt_proj_geodesicFlow_of_complete` (`γ' = V`), `inner_snd_geodesicFlow_eq_one`
-  (unit speed, so `γ` is an immersion), and, for a closed geodesic of least period `ℓ`,
-  `injOn_proj_geodesicFlow_Ico_add` (injective on every interval of length `ℓ`);
-* SA4 `proj_geodesicFlow_smul_snd` (totally geodesic: the geodesic with initial velocity
-  `c • γ'(t₀)` is `s ↦ γ (t₀ + c s)`) and `proj_geodesicFlow_smul_snd_mem_range`;
-* SA5 `isConnected_range_proj_geodesicFlow` and the local arc charts
-  `isOpenEmbedding_restrict_proj_geodesicFlow` (`γ` restricted to any open interval of length `ℓ`
-  is an open embedding into its trace: no boundary). Compactness is CMS-T's
-  `isCompact_range_geodesicFlow`, the global circle is SA1.
--/
+public section
 
 set_option autoImplicit false
 
@@ -26,7 +29,7 @@ noncomputable section
 open Bundle Manifold Set Metric Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -34,13 +37,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- **SA3 (regularity).** On a complete manifold every geodesic `t ↦ π Φ_t p` of a `C^{r+1}`
-metric is `C^r`. -/
 theorem contMDiff_proj_geodesicFlow_of_complete
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -56,7 +57,6 @@ theorem contMDiff_proj_geodesicFlow_of_complete
     (contMDiffOn_univ.1 h).comp (contMDiff_const.prodMk contMDiff_id)
   exact (Bundle.contMDiff_proj (TangentSpace I)).comp h2
 
-/-- **SA3 (velocity).** On a complete manifold, `γ' (t) = (Φ_t p).snd` at every time. -/
 theorem hasMFDerivAt_proj_geodesicFlow_of_complete
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -68,8 +68,6 @@ theorem hasMFDerivAt_proj_geodesicFlow_of_complete
     Bundle.ContMDiffRiemannianMetric.geodesicFlowDomain_eq_univ g hr hnorm
   exact g.hasMFDerivAt_geodesicFlow_proj (one_le_two.trans hr) (by rw [hD]; exact mem_univ _)
 
-/-- **SA3 (unit speed).** A unit geodesic of a complete metric has unit speed at every time; in
-particular it is an immersion. -/
 theorem inner_snd_geodesicFlow_eq_one
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -80,8 +78,6 @@ theorem inner_snd_geodesicFlow_eq_one
     Bundle.ContMDiffRiemannianMetric.geodesicFlowDomain_eq_univ g hr hnorm
   rw [g.inner_geodesicFlow_eq (one_le_two.trans hr) p t (by rw [hD]; exact mem_univ _), hunit]
 
-/-- **SA3 (injectivity).** A closed geodesic of least period `ℓ` (injective on `[0, ℓ)`) is
-injective on every interval `[a, a + ℓ)`. -/
 theorem injOn_proj_geodesicFlow_Ico_add
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -102,8 +98,6 @@ theorem injOn_proj_geodesicFlow_Ico_add
   rw [hk0, Int.cast_zero, zero_mul] at hk
   linarith
 
-/-- **SA4 (totally geodesic).** The geodesic with initial velocity `c • γ'(t₀)` at `γ t₀` is
-`s ↦ γ (t₀ + c s)`. -/
 theorem proj_geodesicFlow_smul_snd
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -119,7 +113,6 @@ theorem proj_geodesicFlow_smul_snd
   rw [g.geodesicFlow_smul_eq hr1 (g.geodesicFlow p t₀) c s (hmem _ _),
     ← g.geodesicFlow_add hr1 (hmem p t₀) (hmem p (t₀ + c * s))]
 
-/-- **SA4 (trace form).** Geodesics tangent to `γ` stay on its trace. -/
 theorem proj_geodesicFlow_smul_snd_mem_range
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -130,7 +123,6 @@ theorem proj_geodesicFlow_smul_snd_mem_range
   rw [proj_geodesicFlow_smul_snd g hr hnorm p t₀ c s]
   exact mem_range_self _
 
-/-- **SA5 (connected).** The trace of a geodesic of a complete metric is connected. -/
 theorem isConnected_range_proj_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -139,8 +131,6 @@ theorem isConnected_range_proj_geodesicFlow
     IsConnected (range (fun t => (g.geodesicFlow p t).proj)) :=
   isConnected_range (contMDiff_proj_geodesicFlow_of_complete g hr hnorm p).continuous
 
-/-- **SA5 (no boundary: local arc charts).** For a closed unit geodesic of least period `ℓ`,
-`γ` restricted to any open interval of length `ℓ` is an open embedding into its trace. -/
 theorem isOpenEmbedding_restrict_proj_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -165,4 +155,89 @@ theorem isOpenEmbedding_restrict_proj_geodesicFlow
   rw [heq]
   exact e.isOpenEmbedding.comp hc
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+section
+
+noncomputable section
+
+open Bundle Manifold Set Metric
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
+variable {r : ℕ∞}
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem range_eq_image_Icc_of_geodesicFlow_eq
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    {p : TangentBundle I M} {ℓ : ℝ} (hℓ : 0 < ℓ) (hper : g.geodesicFlow p ℓ = p) :
+    range (fun t => (g.geodesicFlow p t).proj) =
+      (fun t => (g.geodesicFlow p t).proj) '' Icc 0 ℓ := by
+  have hr1 : 1 ≤ r := one_le_two.trans hr
+  have hD : g.geodesicFlowDomain = univ :=
+    Bundle.ContMDiffRiemannianMetric.geodesicFlowDomain_eq_univ g hr hnorm
+  have hmem : ∀ (Q : TangentBundle I M) (τ : ℝ), (Q, τ) ∈ g.geodesicFlowDomain := fun Q τ => by
+    rw [hD]; exact mem_univ _
+  have hadd : ∀ (Q : TangentBundle I M) (s t : ℝ),
+      g.geodesicFlow (g.geodesicFlow Q s) t = g.geodesicFlow Q (s + t) := fun Q s t =>
+    (g.geodesicFlow_add hr1 (hmem Q s) (hmem Q (s + t))).symm
+  have hstep : ∀ t, g.geodesicFlow p (t + ℓ) = g.geodesicFlow p t := fun t => by
+    rw [add_comm t ℓ, ← hadd, hper]
+  have hperZ : ∀ k : ℤ, ∀ t, g.geodesicFlow p (t + k * ℓ) = g.geodesicFlow p t := by
+    intro k
+    refine Int.induction_on k ?_ ?_ ?_
+    · intro t; simp
+    · intro i ih t
+      have h3 : t + (((i : ℤ) + 1 : ℤ) : ℝ) * ℓ = (t + ((i : ℤ) : ℝ) * ℓ) + ℓ := by
+        push_cast; ring
+      rw [h3, hstep, ih]
+    · intro i ih t
+      have h3 : t + ((-(i : ℤ) - 1 : ℤ) : ℝ) * ℓ + ℓ = t + ((-(i : ℤ) : ℤ) : ℝ) * ℓ := by
+        push_cast; ring
+      rw [← hstep (t + ((-(i : ℤ) - 1 : ℤ) : ℝ) * ℓ), h3, ih]
+  refine Subset.antisymm ?_ (image_subset_range _ _)
+  rintro _ ⟨s, rfl⟩
+  set k : ℤ := ⌊s / ℓ⌋ with hkdef
+  have h1 : (k : ℝ) ≤ s / ℓ := Int.floor_le _
+  have h2 : s / ℓ < k + 1 := Int.lt_floor_add_one _
+  rw [le_div_iff₀ hℓ] at h1
+  rw [div_lt_iff₀ hℓ] at h2
+  refine ⟨s - k * ℓ, ⟨sub_nonneg.mpr h1, sub_le_iff_le_add.mpr (le_of_lt (h2.trans_eq (by ring)))⟩, ?_⟩
+  change (g.geodesicFlow p (s - k * ℓ)).proj = (g.geodesicFlow p s).proj
+  rw [← hperZ k (s - k * ℓ), sub_add_cancel]
+
+theorem exists_eq_image_geodesicFlow_Icc_dim_two
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hdim : Module.finrank ℝ E = 2) {C : Set M} (hCc : IsCompact C) (hCne : C.Nonempty)
+    (hconv : IsTotallyConvexFinite g C) (hint : interior C = ∅) :
+    ∃ (p : TangentBundle I M) (ℓ : ℝ), 0 ≤ ℓ ∧
+      C = (fun t => (g.geodesicFlow p t).proj) '' Icc 0 ℓ := by
+  have hr1 : 1 ≤ r := one_le_two.trans hr
+  rcases totallyConvex_point_or_arc_or_closedGeodesic_dim_two g hr hnorm hdim hCc hCne hconv
+      hint with ⟨x, rfl⟩ | ⟨p, ℓ, hℓ, -, -, hC⟩ | ⟨p, ℓ, hℓ, -, hper, -, hC⟩
+  · refine ⟨⟨x, 0⟩, 0, le_rfl, ?_⟩
+    rw [Icc_self, image_singleton]
+    rw [g.geodesicFlow_zeroSection hr1]
+  · exact ⟨p, ℓ, hℓ.le, hC⟩
+  · exact ⟨p, ℓ, hℓ.le, hC.trans (range_eq_image_Icc_of_geodesicFlow_eq g hr hnorm hℓ hper)⟩
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+end
+
+end

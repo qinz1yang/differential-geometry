@@ -1,17 +1,20 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricComplexSubdivision
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricMesh
-import Mathlib.Order.Interval.Finset.Nat
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Order.Interval.Finset.Nat
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricMesh
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricComplexSubdivision
 
-set_option linter.unusedSectionVars false
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision
+
 
 open Set Metric _root_.Topology
 
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem isFaceChain.card_le_parent {ι : Type*}
-    {C : Finset (Finset ι)} (hC : isFaceChain C) {T : Finset ι}
+theorem _root_.DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain.card_le_parent {ι : Type*}
+    {C : Finset (Finset ι)} (hC : Coordinates.isFaceChain C) {T : Finset ι}
     (hT : ∀ s ∈ C, s ⊆ T) : C.card ≤ T.card := by
   classical
   have hmap : Set.MapsTo Finset.card (C : Set (Finset ι))
@@ -43,12 +46,12 @@ def simplicialRefines (L K : Geometry.SimplicialComplex ℝ E) : Prop :=
     convexHull ℝ (s : Set E) ⊆ convexHull ℝ (t : Set E)
 
 omit [DecidableEq E] in
-theorem simplicialRefines.refl (K : Geometry.SimplicialComplex ℝ E) : simplicialRefines K K := by
+protected theorem simplicialRefines.refl (K : Geometry.SimplicialComplex ℝ E) : simplicialRefines K K := by
   classical
   exact fun s hs => ⟨s, hs, subset_rfl⟩
 
 omit [DecidableEq E] in
-theorem simplicialRefines.trans {L K J : Geometry.SimplicialComplex ℝ E}
+protected theorem simplicialRefines.trans {L K J : Geometry.SimplicialComplex ℝ E}
     (hLK : simplicialRefines L K) (hKJ : simplicialRefines K J) : simplicialRefines L J := by
   classical
   intro s hs
@@ -76,7 +79,7 @@ theorem exists_mesh_bound (K : Geometry.SimplicialComplex ℝ E) (hK : K.faces.F
 theorem hasMeshLE.barycentricSubdivision_of_face_card_le
     {K : Geometry.SimplicialComplex ℝ E} {D : ℝ} (hK : hasMeshLE K D) (hD : 0 ≤ D)
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
-    hasMeshLE (barycentricSubdivision K) ((d : ℝ) / (d + 1) * D) := by
+    hasMeshLE (Subdivision.barycentricSubdivision K) ((d : ℝ) / (d + 1) * D) := by
   classical
   rintro s ⟨C, hCne, hC, hCK, rfl⟩
   obtain ⟨V, hVC, hCV⟩ := hC.exists_largest hCne
@@ -90,7 +93,7 @@ theorem hasMeshLE.barycentricSubdivision_of_face_card_le
 
 theorem hasMeshLE.barycentricSubdivision [FiniteDimensional ℝ E]
     {K : Geometry.SimplicialComplex ℝ E} {D : ℝ} (hK : hasMeshLE K D) (hD : 0 ≤ D) :
-    hasMeshLE (barycentricSubdivision K)
+    hasMeshLE (Subdivision.barycentricSubdivision K)
       ((Module.finrank ℝ E : ℝ) / (Module.finrank ℝ E + 1) * D) := by
   classical
   rintro s ⟨C, hCne, hC, hCK, rfl⟩
@@ -143,7 +146,7 @@ theorem barycentricSubdivisionIter_face_card_le (K : Geometry.SimplicialComplex 
 theorem hasMeshLE.barycentricSubdivisionIter_of_face_card_le
     {K : Geometry.SimplicialComplex ℝ E} {D : ℝ} (hK : hasMeshLE K D) (hD : 0 ≤ D)
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) (n : ℕ) :
-    hasMeshLE (barycentricSubdivisionIter K n) (((d : ℝ) / (d + 1)) ^ n * D) := by
+    hasMeshLE (Subdivision.barycentricSubdivisionIter K n) (((d : ℝ) / (d + 1)) ^ n * D) := by
   induction n with
   | zero => simpa using hK
   | succ n ih =>
@@ -165,7 +168,7 @@ theorem exists_fine_subdivision_of_face_card_le
       ∀ s ∈ L.faces, s.card ≤ d + 1 := by
   classical
   obtain ⟨D, hD, hmesh⟩ := exists_mesh_bound K hK
-  obtain ⟨N, hN⟩ := exists_barycentric_mesh_bound_lt d D hε
+  obtain ⟨N, hN⟩ := Coordinates.exists_barycentric_mesh_bound_lt d D hε
   refine ⟨barycentricSubdivisionIter K N, barycentricSubdivisionIter_finite_faces K hK N,
     barycentricSubdivisionIter_space K N, barycentricSubdivisionIter_refines K N, ?_,
     barycentricSubdivisionIter_face_card_le K hd N⟩
@@ -174,7 +177,7 @@ theorem exists_fine_subdivision_of_face_card_le
 
 theorem hasMeshLE.barycentricSubdivisionIter [FiniteDimensional ℝ E]
     {K : Geometry.SimplicialComplex ℝ E} {D : ℝ} (hK : hasMeshLE K D) (hD : 0 ≤ D) (n : ℕ) :
-    hasMeshLE (barycentricSubdivisionIter K n)
+    hasMeshLE (Subdivision.barycentricSubdivisionIter K n)
       (((Module.finrank ℝ E : ℝ) / (Module.finrank ℝ E + 1)) ^ n * D) := by
   induction n with
   | zero => simpa using hK
@@ -194,7 +197,7 @@ theorem exists_fine_subdivision [FiniteDimensional ℝ E]
       ∀ s ∈ L.faces, s.card ≤ Module.finrank ℝ E + 1 := by
   classical
   obtain ⟨D, hD, hmesh⟩ := exists_mesh_bound K hK
-  obtain ⟨N, hN⟩ := exists_barycentric_mesh_bound_lt (Module.finrank ℝ E) D hε
+  obtain ⟨N, hN⟩ := Coordinates.exists_barycentric_mesh_bound_lt (Module.finrank ℝ E) D hε
   refine ⟨barycentricSubdivisionIter K N, barycentricSubdivisionIter_finite_faces K hK N,
     barycentricSubdivisionIter_space K N, barycentricSubdivisionIter_refines K N, ?_, ?_⟩
   · intro s hs
@@ -204,4 +207,4 @@ theorem exists_fine_subdivision [FiniteDimensional ℝ E]
       ((barycentricSubdivisionIter K N).indep hs).card_le_finrank_succ.trans
         (Nat.add_le_add_right (Submodule.finrank_le _) 1)
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision

@@ -1,12 +1,10 @@
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Analysis.Calculus.Deriv.Inverse
+module
 
-/-! ZSP03 (master207B, B:6481): zero faces are saturated and descend to the bases.
-Point-set kernels: a face that is a full preimage is saturated; with connected fibres, the
-complement of an interior is saturated; a proper map sends a closed saturated set to a closed set
-whose full preimage is that set; and a connected face meeting the bundle region over an isolated
-base level is one whole fibre (no invariance of domain is used). -/
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+
+public section
 
 set_option autoImplicit false
 open Set Filter Topology
@@ -33,8 +31,6 @@ theorem isPreconnected_subset_interior_or_subset_compl_closure {X : Type*} [Topo
       intro hcl
       exact Set.disjoint_left.mp h hx ⟨hcl, hint⟩
 
-/-- Saturation of `M₁ ∩ X = X \ int Z` when fibres in `X` are connected and the face `∂Z` is
-saturated. -/
 theorem not_mem_interior_of_same_fiber {M B : Type*} [TopologicalSpace M] (f : M → B)
     (X Z : Set M) (hconn : ∀ p ∈ X, IsPreconnected {q | q ∈ X ∧ f q = f p})
     (hsat : ∀ p ∈ X, ∀ q ∈ X, f p = f q → p ∈ frontier Z → q ∈ frontier Z)
@@ -50,7 +46,6 @@ theorem not_mem_interior_of_same_fiber {M B : Type*} [TopologicalSpace M] (f : M
     · exact absurd (h ⟨hp, rfl⟩) hpZ
     · exact fun hint => h ⟨hq, hpq.symm⟩ (interior_subset_closure hint)
 
-/-- A proper map sends a closed saturated set to a closed set whose full preimage is the set. -/
 theorem isClosed_image_and_preimage_image_eq {X B : Type*} [TopologicalSpace X]
     [TopologicalSpace B] (f : X → B) (hf : IsProperMap f) (A : Set X) (hA : IsClosed A)
     (hsat : ∀ p q, f p = f q → p ∈ A → q ∈ A) :
@@ -63,9 +58,6 @@ theorem isClosed_image_and_preimage_image_eq {X B : Type*} [TopologicalSpace X]
   · intro hq
     exact ⟨q, hq, rfl⟩
 
-/-- `j = 3`: a preconnected face `S` whose part over the open bundle region `X` is the full
-preimage of a base set `D`, meets the compact fibre over an isolated point `w` of `D`; then `S`
-is that entire fibre. -/
 theorem eq_fiber_of_isPreconnected_of_isolated {M B : Type*} [TopologicalSpace M] [T2Space M]
     [TopologicalSpace B] (f : M → B) (X S : Set M) (D : Set B) (hX : IsOpen X)
     (hf : ContinuousOn f X) (hS : IsPreconnected S) (hSX : S ∩ X = X ∩ f ⁻¹' D) {w : B}
@@ -110,7 +102,6 @@ theorem eq_fiber_of_isPreconnected_of_isolated {M B : Type*} [TopologicalSpace M
   rw [hOD] at hzOD
   exact ⟨hzu.1, hzOD⟩
 
-/-- A level point of a real function with nonzero derivative is isolated in that level. -/
 theorem exists_isOpen_inter_preimage_eq_singleton_of_hasDerivAt {g : ℝ → ℝ} {a g' : ℝ}
     (hg : HasDerivAt g g' a) (hg' : g' ≠ 0) :
     ∃ O : Set ℝ, IsOpen O ∧ O ∩ g ⁻¹' {g a} = {a} := by
@@ -126,5 +117,77 @@ theorem exists_isOpen_inter_preimage_eq_singleton_of_hasDerivAt {g : ℝ → ℝ
     exact hO z hzO hne hz
   · rintro rfl
     exact ⟨haO, rfl⟩
+
+theorem mem_interior_of_forall_pos_of_frontier_exists_eq_zero {X : Type*} [TopologicalSpace X]
+    {ι : Type*} {M C : Set X} {f : ι → X → ℝ}
+    (hsub : M ∩ C = {x | x ∈ C ∧ ∀ i, 0 ≤ f i x})
+    (hfront : ∀ x ∈ frontier M ∩ C, ∃ i, f i x = 0)
+    {x : X} (hx : x ∈ C) (hpos : ∀ i, 0 < f i x) : x ∈ interior M := by
+  have hxM : x ∈ M := by
+    have hmem : x ∈ M ∩ C := by
+      rw [hsub]
+      exact ⟨hx, fun i => (hpos i).le⟩
+    exact hmem.1
+  by_contra hxint
+  obtain ⟨i, hi⟩ := hfront x ⟨⟨subset_closure hxM, hxint⟩, hx⟩
+  exact (hpos i).ne' hi
+
+theorem subset_of_isClosed_of_locally_saturated_fibre
+    {X B : Type*} [TopologicalSpace X] {p : X → B} {F : Set X} (hF : IsClosed F)
+    (hloc : ∀ x ∈ F, ∃ O : Set X, IsOpen O ∧ x ∈ O ∧ O ∩ p ⁻¹' {p x} ⊆ F)
+    {c : B} (hne : (p ⁻¹' {c} ∩ F).Nonempty) (hconn : IsPreconnected (p ⁻¹' {c})) :
+    p ⁻¹' {c} ⊆ F := by
+  let s : Set X := p ⁻¹' {c}
+  let A : Set s := Subtype.val ⁻¹' F
+  have hAcl : IsClosed A := hF.preimage continuous_subtype_val
+  have hAop : IsOpen A := by
+    rw [isOpen_iff_forall_mem_open]
+    intro x hx
+    obtain ⟨O, hO, hxO, hOF⟩ := hloc x.1 hx
+    refine ⟨Subtype.val ⁻¹' O, ?_, hO.preimage continuous_subtype_val, hxO⟩
+    intro y hy
+    have hyp : p y = p x := by
+      rw [y.2, x.2]
+    exact hOF ⟨hy, hyp⟩
+  have hne' : A.Nonempty := by
+    obtain ⟨x, hxs, hxF⟩ := hne
+    exact ⟨⟨x, hxs⟩, hxF⟩
+  have hpre : PreconnectedSpace s := isPreconnected_iff_preconnectedSpace.mp hconn
+  rcases @isClopen_iff s _ hpre A |>.mp ⟨hAcl, hAop⟩ with h | h
+  · rw [h] at hne'
+    obtain ⟨x, hx⟩ := hne'
+    simp only [mem_empty_iff_false] at hx
+  · intro x hx
+    have hxA : (⟨x, hx⟩ : s) ∈ A := by
+      rw [h]
+      exact mem_univ _
+    exact hxA
+
+theorem preimage_singleton_subset_of_frontier {X B : Type*} [TopologicalSpace X] (f : X → B)
+    {S : Set X} (hconn : ∀ x : X, IsPreconnected (f ⁻¹' {f x}))
+    (hfront : ∀ x ∈ frontier S, f ⁻¹' {f x} ⊆ S) :
+    ∀ x ∈ S, f ⁻¹' {f x} ⊆ S := by
+  intro x hx y hy
+  by_cases hmeet : (f ⁻¹' {f x} ∩ frontier S).Nonempty
+  · obtain ⟨z, hzD, hzF⟩ := hmeet
+    have h := hfront z hzF
+    rw [show f z = f x from hzD] at h
+    exact h hy
+  · have hdisj : Disjoint (f ⁻¹' {f x}) (frontier S) :=
+      disjoint_left.mpr fun z hz hzF => hmeet ⟨z, hz, hzF⟩
+    rcases isPreconnected_subset_interior_or_subset_compl_closure
+      (hconn x) hdisj with h | h
+    · exact interior_subset (h hy)
+    · exact absurd (subset_closure hx) (h (mem_preimage.mpr rfl))
+
+theorem saturated_closed_image_of_frontier {X B : Type*} [TopologicalSpace X] [TopologicalSpace B]
+    {f : X → B} (hf : IsProperMap f) {S : Set X} (hS : IsClosed S)
+    (hconn : ∀ x : X, IsPreconnected (f ⁻¹' {f x}))
+    (hfront : ∀ x ∈ frontier S, f ⁻¹' {f x} ⊆ S) :
+    f ⁻¹' (f '' S) = S ∧ IsClosed (f '' S) := by
+  obtain ⟨hcl, hpre⟩ := isClosed_image_and_preimage_image_eq f hf S hS
+    fun x y hxy hx => preimage_singleton_subset_of_frontier f hconn hfront x hx
+      (mem_preimage.mpr hxy.symm)
+  exact ⟨hpre, hcl⟩
 
 end DifferentialGeometry.Topology

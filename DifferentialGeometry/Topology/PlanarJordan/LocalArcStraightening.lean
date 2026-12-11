@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.VertexFan
-import DifferentialGeometry.Topology.Homeomorph.UniformGluing
-import DifferentialGeometry.Topology.DiscreteNeighborhoods
-import DifferentialGeometry.Topology.Embedding.RealParameter
-import DifferentialGeometry.Topology.Order.DiscreteRange
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Topology.MetricSpace.DiscreteNeighborhoods
+public import DifferentialGeometry.Topology.Embedding.RealParameter
+public import DifferentialGeometry.Topology.Homeomorph.UniformGluing
+public import DifferentialGeometry.Topology.Order.DiscreteRange
+public import DifferentialGeometry.Topology.PlanarJordan.VertexFan
+
+public section
 
 open Set Topology
 
@@ -16,7 +20,7 @@ namespace DifferentialGeometry.Topology.PlanarJordan
 
 open Schoenflies
 
-theorem exists_homeomorph_polygonal_subarcs_at_interior
+theorem exists_homeomorph_polygonal_subarcs_at_interior_aux
     {f : ℝ → Plane} (hf : ContinuousOn f unitInterval) (hi : InjOn f unitInterval)
     {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) {N : Set Plane} (hN : N ∈ 𝓝 (f t)) :
     ∃ (r a b : ℝ) (e : Plane ≃ₜ Plane), 0 < r ∧ Plane.closedSquare (f t) r ⊆ N ∧
@@ -101,7 +105,7 @@ theorem exists_homeomorph_polygonal_subarcs_at_interior
     by_cases hxq : x = q
     · exact hxq ▸ (Plane.isClosed_closedSquare _ _).frontier_subset hqC
     · exact Plane.openSquare_subset_closedSquare _ _ (hBI ⟨hx, hxq⟩)
-  refine ⟨r, a, b, e, hr, hsub.trans inter_subset_left, ha0, hat, htb, hb1, ?_, ?_, ?_, het, hefix,
+  refine ⟨r, a, b, e, hr, hsub.trans sdiff_subset, ha0, hat, htb, hb1, ?_, ?_, ?_, het, hefix,
       hedist⟩
   · rw [← Icc_union_Icc_eq_Icc hat.le htb.le, image_union, ← hAeq, ← hBeq]
     exact union_subset hAC hBC
@@ -134,7 +138,7 @@ theorem exists_homeomorph_polygonal_subarcs_of_isDiscrete
   obtain ⟨R, hR, hRdis⟩ := Metric.exists_pairwise_disjoint_closedBall_of_isDiscrete hp hdiscrete hN
       hδ
   choose r a b g hr hsub ha hat htb hb hAB hpolyA hpolyB hcenter hfix hdist using fun i =>
-    exists_homeomorph_polygonal_subarcs_at_interior hf hi (ht i)
+    exists_homeomorph_polygonal_subarcs_at_interior_aux hf hi (ht i)
       (Metric.ball_mem_nhds (f (t i)) (hR i).1)
   let C (i : ι) := Plane.closedSquare (f (t i)) (r i)
   have hCB (i : ι) : C i ⊆ Metric.closedBall (f (t i)) (R i) :=

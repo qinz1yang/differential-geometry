@@ -3,12 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Complex.OpenMapping
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Calculus.Conformal.NormedSpace
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import Mathlib.Analysis.Calculus.FDeriv.Const
-import Mathlib.Analysis.Normed.Module.RCLike.Real
+module
+
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Calculus.Conformal.NormedSpace
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalHarmonic
+
+public section
 
 noncomputable section
 
@@ -73,3 +78,30 @@ theorem norm_lt_of_analyticOnNhd_or_conj_of_conformalAt_of_norm_le
     simpa only [Complex.conjCLE_apply, Complex.norm_conj] using hstrict z hz
 
 end DifferentialGeometry.Analysis
+
+end
+
+section
+
+noncomputable section
+
+open Set Filter
+
+namespace DifferentialGeometry.Analysis
+
+theorem norm_lt_of_contDiffOn_of_dense_conformalAt {f : ℂ → ℂ} {D Ω : Set ℂ} {x : ℂ} {r : ℝ}
+    (hD : IsOpen D) (hconn : IsPreconnected D) (hΩ : IsOpen Ω) (hΩD : Ω ⊆ D)
+    (hdense : D ⊆ closure Ω) (hf : ContDiffOn ℝ 2 f D)
+    (hconf : ∀ z ∈ Ω, ConformalAt f z) (hx : x ∈ Ω)
+    (hbound : ∀ z ∈ D, ‖f z‖ ≤ r) : ∀ z ∈ D, ‖f z‖ < r :=
+  norm_lt_of_analyticOnNhd_or_conj_of_conformalAt_of_norm_le hD hconn
+    (analyticOnNhd_or_conj_of_harmonicOnNhd_of_eventually_conformalAt hD hconn
+      (harmonicOnNhd_of_contDiffOn_of_dense_conformalAt hD hΩ hΩD hdense hf hconf) (hΩD hx)
+      (Filter.mem_of_superset (hΩ.mem_nhds hx) hconf))
+    (hΩD hx) (hconf x hx) hbound
+
+end DifferentialGeometry.Analysis
+
+end
+
+end

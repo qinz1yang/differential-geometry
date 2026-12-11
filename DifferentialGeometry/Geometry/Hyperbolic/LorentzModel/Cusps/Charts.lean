@@ -2,18 +2,24 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
+
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+
+public section
 
 noncomputable section
 
 open Set MeasureTheory Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.CuspCharts
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary MobiusBoundary Horospherical
-open Busemann BusemannCocycle BoundaryStabilizer ElementaryEnds
-open OrbifoldThinRegions CuspCrossSections
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
+open DifferentialGeometry.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary ElementaryEnds
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
 
 variable {m n : ℕ}
 
@@ -127,7 +133,7 @@ theorem exists_cobounded_chart (hm : 1 ≤ m)
       ∃ hfix : ∀ g : P.map (MulAut.conj a).toMonoidHom,
         (poBoundaryMulAction (by omega)).smul (g : PO (m + 1) 1) ptInfty = ptInfty ∧
           poConfFactor (by omega) (g : PO (m + 1) 1) ptInfty = 1,
-        DifferentialGeometry.CrystallographicActions.CoboundedOrbit (HorosphereGroups.affineAction _ hfix) := by
+        DifferentialGeometry.Geometry.Affine.Crystallographic.CoboundedOrbit (HorosphericalGroups.affineAction _ hfix) := by
   let P := endStabilizer (by omega : 1 ≤ m + 1) Γ {ξ}
   obtain ⟨a, ha⟩ := exists_normalizing_element ξ
   let hfix := conjugate_horospherical P ξ
@@ -161,8 +167,8 @@ theorem exists_full_translation_chart (hm : 1 ≤ m)
           (P.map (MulAut.conj a).toMonoidHom)).FiniteIndex := by
   obtain ⟨a, ha, hfix, hco⟩ := @exists_cobounded_chart m hm Γ hΓ hfd hcov r ε hr hre hgeom ξ hξ
   obtain ⟨D, hD, hfull, hle, hindex⟩ :=
-    HorosphereGroups.exists_full_translation_lattice_of_cobounded _ hfix
-      (DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.isDiscrete_map_conj a (hΓ.mono inf_le_left)) hco
+    HorosphericalGroups.exists_full_translation_lattice_of_cobounded _ hfix
+      (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.isDiscrete_map_conj a (hΓ.mono inf_le_left)) hco
   exact ⟨a, D, hD, ha, hfull, hle, hindex⟩
 
 theorem exists_virtual_translation_lattice (hn : 1 ≤ n) (hdim : 2 ≤ n)
@@ -190,4 +196,4 @@ theorem exists_virtual_translation_lattice (hn : 1 ≤ n) (hdim : 2 ≤ n)
     exact ⟨D, hD, hfull, H, hH, ⟨((TranslationLattices.latticeEquiv D).trans
       (Subgroup.subgroupOfEquivOfLe hle).symm).trans (e.symm.subgroupMap T)⟩⟩
 
-end DifferentialGeometry.CuspCharts
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps

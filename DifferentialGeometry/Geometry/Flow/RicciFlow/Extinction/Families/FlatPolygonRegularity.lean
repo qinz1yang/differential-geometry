@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.IteratedDeriv
+module
+
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.IteratedDeriv
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothness
+public import DifferentialGeometry.Geometry.Manifold.Embedding.Smoothness
+
+public section
 
 section
 
@@ -11,19 +17,6 @@ open scoped Manifold ContDiff Topology
 namespace Function.Periodic
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-private theorem contDiff_of_contDiffAt_Ico {f : ℝ → F} {T : ℝ} {n : ℕ∞ω}
-    (hper : Function.Periodic f T) (hT : 0 < T)
-    (hlocal : ∀ x ∈ Ico (0 : ℝ) T, ContDiffAt ℝ n f x) :
-    ContDiff ℝ n f := by
-  apply contDiff_iff_contDiffAt.mpr
-  intro x
-  have hmem : x - (⌊x / T⌋ : ℝ) * T ∈ Ico (0 : ℝ) T :=
-    ⟨Int.sub_floor_div_mul_nonneg x hT, Int.sub_floor_div_mul_lt x hT⟩
-  have hc : ContDiffAt ℝ n (fun y : ℝ => f (y - (⌊x / T⌋ : ℝ) * T)) x :=
-    (hlocal _ hmem).comp x ((contDiff_id.sub contDiff_const).contDiffAt)
-  apply hc.congr_of_eventuallyEq
-  exact Filter.Eventually.of_forall fun y => (hper.sub_int_mul_eq ⌊x / T⌋).symm
 
 private lemma interval_grid_cover {N : ℕ} (hN : 0 < N) {x : ℝ} (hx : x ∈ Ico (0 : ℝ) 1) :
     ∃ i : ℤ, 0 ≤ i ∧ i < (N : ℤ) ∧ (x = (i : ℝ) / N ∨ x ∈ Ioo ((i : ℝ) / N) (((i : ℝ) + 1) / N)) := by
@@ -73,9 +66,9 @@ private theorem contDiff_of_contDiffAt_grid {f : ℝ → F} {n : ℕ∞ω} {N : 
 
 end Function.Periodic
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -87,24 +80,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [CompleteSpace E] hT2 hCompact hConnected hBoundary in
 theorem contDiffAt_map_flatPolygon_at_vertex (g : SmoothRiemannianMetric I Q)
     (P : FlatteningProfile) {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d) {N : ℕ}
-    (hN : 0 < N) (γ : Surgery.Topology.Circle → Q)
+    (hN : 0 < N) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (hseg : ∀ i : ℤ, 0 ≤ i → i < N → IsShortSegment g (polygonVertex γ N i)
       (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))))
     {i : ℤ} (hi : 0 ≤ i) (hiN : i < N) :
-    ContDiffAt ℝ ∞ (fun x : ℝ => e.map (flatPolygon g P N γ (x : Surgery.Topology.Circle)))
+    ContDiffAt ℝ ∞ (fun x : ℝ => e.map (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)))
       ((i : ℝ) / N) :=
   (contDiffAt_map_flatPolygon_and_iteratedDeriv_eq_zero g P e hN γ hseg hi hiN).1
 
 omit [CompleteSpace E] hT2 hCompact hConnected hBoundary in
 theorem contMDiffAt_flatPolygon_interior (g : SmoothRiemannianMetric I Q)
-    (P : FlatteningProfile) {N : ℕ} (hN : 0 < N) (γ : Surgery.Topology.Circle → Q)
+    (P : FlatteningProfile) {N : ℕ} (hN : 0 < N) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     {i : ℤ} (hi : 0 ≤ i) (hiN : i < N)
     (hseg : IsShortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))))
     {x : ℝ} (hx : x ∈ Ioo ((i : ℝ) / N) (((i : ℝ) + 1) / N)) :
     ContMDiffAt 𝓘(ℝ, ℝ) I ∞
-      (fun t : ℝ => flatPolygon g P N γ (t : Surgery.Topology.Circle)) x := by
+      (fun t : ℝ => flatPolygon g P N γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) x := by
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   have hpiece : ContMDiffOn 𝓘(ℝ, ℝ) I ∞
       (fun t : ℝ => shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
@@ -120,33 +113,20 @@ theorem contMDiffAt_flatPolygon_interior (g : SmoothRiemannianMetric I Q)
   exact flatPolygon_apply_of_mem_Ico g P N γ hN hi hiN ⟨ht.1.le, ht.2⟩
 
 omit [CompleteSpace E] hT2 hCompact hConnected in
-private theorem contMDiffAt_of_contDiffAt_comp_embedding {d : ℕ}
-    (e : SmoothLoopEmbedding (I := I) (Q := Q) d) {f : ℝ → Q} {x : ℝ}
-    (hf : ContDiffAt ℝ ∞ (e.map ∘ f) x) : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ f x := by
-  obtain ⟨r, U, hU, hxU, hr, hleft⟩ :=
-    DifferentialGeometry.Geometry.exists_local_retraction_of_embedding
-      e.smooth e.isClosedEmbedding.isEmbedding (f x) (e.injective_mfderiv (f x))
-  have hcomp : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (r ∘ e.map ∘ f) x :=
-    (hr.contMDiffAt (hU.mem_nhds hxU)).comp x hf.contMDiffAt
-  apply hcomp.congr_of_eventuallyEq
-  filter_upwards [hf.continuousAt (hU.mem_nhds hxU)] with y hy
-  exact (hleft (f y) hy).symm
-
-omit [CompleteSpace E] hT2 hCompact hConnected in
 theorem contMDiff_flatPolygon (g : SmoothRiemannianMetric I Q)
     (P : FlatteningProfile) {d : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) d) {N : ℕ}
-    (hN : 0 < N) (γ : Surgery.Topology.Circle → Q)
+    (hN : 0 < N) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (hseg : ∀ i : ℤ, 0 ≤ i → i < N → IsShortSegment g (polygonVertex γ N i)
       (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1)))) :
     ContMDiff 𝓘(ℝ, ℝ) I ∞
-      (fun x : ℝ => flatPolygon g P N γ (x : Surgery.Topology.Circle)) := by
+      (fun x : ℝ => flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
   have hper : Function.Periodic
-      (fun x : ℝ => e.map (flatPolygon g P N γ (x : Surgery.Topology.Circle))) 1 := by
+      (fun x : ℝ => e.map (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) 1 := by
     intro x
     exact congrArg e.map (flatPolygon_add_one g P N γ x)
   have hglobal : ContDiff ℝ ∞
-      (fun x : ℝ => e.map (flatPolygon g P N γ (x : Surgery.Topology.Circle))) := by
+      (fun x : ℝ => e.map (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) := by
     apply Function.Periodic.contDiff_of_contDiffAt_grid hper hN
     · intro i hi hiN
       exact contDiffAt_map_flatPolygon_at_vertex g P e hN γ hseg hi hiN
@@ -154,9 +134,11 @@ theorem contMDiff_flatPolygon (g : SmoothRiemannianMetric I Q)
       exact (e.smooth.contMDiffAt.comp x
         (contMDiffAt_flatPolygon_interior g P hN γ hi hiN (hseg i hi hiN) hx)).contDiffAt
   intro x
-  exact contMDiffAt_of_contDiffAt_comp_embedding e hglobal.contDiffAt
+  exact DifferentialGeometry.Geometry.Manifold.contMDiffAt_of_contDiffAt_comp_embedding
+    (f := fun t : ℝ => flatPolygon g P N γ (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) (x := x)
+    e.map e.smooth e.isClosedEmbedding.isEmbedding (e.injective_mfderiv _) hglobal.contDiffAt
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 
@@ -169,32 +151,24 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open DifferentialGeometry.Analysis
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-omit [TopologicalSpace Q] in
-private theorem polygonVertex_period (γ : Surgery.Topology.Circle → Q) {N : ℕ}
-    (hN : 0 < N) : polygonVertex γ N (N : ℤ) = polygonVertex γ N 0 := by
-  have hNne : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
-  simp only [polygonVertex, Int.cast_natCast, div_self hNne, Int.cast_zero, zero_div]
-  exact congrArg γ (AddCircle.coe_period (p := (1 : ℝ)))
-
 theorem flatPolygon_apply_of_mem_Icc (g : SmoothRiemannianMetric I Q)
-    (P : FlatteningProfile) {N : ℕ} (hN : 0 < N) (γ : Surgery.Topology.Circle → Q)
+    (P : FlatteningProfile) {N : ℕ} (hN : 0 < N) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (hseg : ∀ i : ℤ, 0 ≤ i → i < N → IsShortSegment g (polygonVertex γ N i)
       (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))))
     {i : ℤ} (hi : 0 ≤ i) (hiN : i < N) {x : ℝ}
     (hx : x ∈ Icc ((i : ℝ) / N) (((i : ℝ) + 1) / N)) :
-    flatPolygon g P N γ (x : Surgery.Topology.Circle) =
+    flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) =
       shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
         (P.beta ((N : ℝ) * x - i)) := by
   rcases eq_or_lt_of_le hx.2 with hx' | hx'
@@ -226,10 +200,14 @@ theorem flatPolygon_apply_of_mem_Icc (g : SmoothRiemannianMetric I Q)
           polygonVertex γ N 0 := by
         simpa only [zero_add] using (hseg 0 (by omega) (by exact_mod_cast hN)).2.2.1
       rw [hzero, hiEq]
-      exact (polygonVertex_period γ hN).symm
+      have hper : polygonVertex γ N (N : ℤ) = polygonVertex γ N 0 := by
+        have hNne : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
+        simp only [polygonVertex, Int.cast_natCast, div_self hNne, Int.cast_zero, zero_div]
+        exact congrArg γ (AddCircle.coe_period (p := (1 : ℝ)))
+      exact hper.symm
   · exact flatPolygon_apply_of_mem_Ico g P N γ hN hi hiN ⟨hx.1, hx'⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 
@@ -242,9 +220,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -278,11 +256,11 @@ theorem continuousOn_shortSegment_flat_piece_jets
   change P.beta ((N : ℝ) * t - i) ∈ Ioo (-1 : ℝ) 2
   constructor <;> linarith [hbeta.1, hbeta.2]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -308,7 +286,7 @@ private theorem contMDiffAt_shortSegment_flat_piece
 private theorem continuousOn_flatPolygon_jets_piece [I.Boundaryless]
     (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) {N : ℕ} (hN : 0 < N)
-    {K : Type*} [TopologicalSpace K] (v : K → Surgery.Topology.Circle → Q)
+    {K : Type*} [TopologicalSpace K] (v : K → DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (hv : ∀ i : ℤ, Continuous (fun k => polygonVertex (v k) N i))
     (hseg : ∀ k (i : ℤ), 0 ≤ i → i < N →
       IsShortSegment g (polygonVertex (v k) N i) (polygonVertex (v k) N (i + 1))
@@ -321,7 +299,7 @@ private theorem continuousOn_flatPolygon_jets_piece [I.Boundaryless]
       (polygonVertex (v k) N i, polygonVertex (v k) N (i + 1)) ∈ U)
     {i : ℤ} (hi : 0 ≤ i) (hiN : i < N) (j : ℕ) :
     ContinuousOn (fun q : K × ℝ => iteratedDeriv j
-      (fun t : ℝ => e.map (flatPolygon g P N (v q.1) (t : Surgery.Topology.Circle))) q.2)
+      (fun t : ℝ => e.map (flatPolygon g P N (v q.1) (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) q.2)
       (univ ×ˢ Icc ((i : ℝ) / N) (((i : ℝ) + 1) / N)) := by
   have hc := continuousOn_shortSegment_flat_piece_jets g P e hN (hv i) (hv (i + 1))
     hU hshort (fun k => hvU k i hi hiN) i j
@@ -330,7 +308,7 @@ private theorem continuousOn_flatPolygon_jets_piece [I.Boundaryless]
   have hab : (i : ℝ) / N < ((i : ℝ) + 1) / N := by
     exact (div_lt_div_iff_of_pos_right (by exact_mod_cast hN)).mpr (by linarith)
   have hflat : ContDiffAt ℝ j
-      (fun t : ℝ => e.map (flatPolygon g P N (v q.1) (t : Surgery.Topology.Circle))) q.2 :=
+      (fun t : ℝ => e.map (flatPolygon g P N (v q.1) (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) q.2 :=
     ((e.smooth.comp (contMDiff_flatPolygon g P e hN (v q.1) (hseg q.1))).contDiff.of_le
       (show (j : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)).contDiffAt
   have hpiece : ContDiffAt ℝ j
@@ -377,7 +355,6 @@ private theorem continuousOn_unit_strip_of_subdivision
       simpa only [Nat.cast_add, Nat.cast_one] using hc
   simpa only [div_self hNpos.ne'] using hchain N le_rfl
 
-
 private theorem continuousOn_flatPolygon_jets_of_grid
     {K F : Type*} [TopologicalSpace K] [TopologicalSpace F]
     {N : ℕ} (hN : 0 < N)
@@ -393,7 +370,7 @@ private theorem continuousOn_flatPolygon_jets_of_grid
 theorem continuous_flatPolygon_jets_of_shortSegment [I.Boundaryless]
     (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) {N : ℕ} (hN : 0 < N)
-    {K : Type*} [TopologicalSpace K] (v : K → Surgery.Topology.Circle → Q)
+    {K : Type*} [TopologicalSpace K] (v : K → DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (hv : ∀ i : ℤ, Continuous (fun k => polygonVertex (v k) N i))
     (hseg : ∀ k (i : ℤ), 0 ≤ i → i < N →
       IsShortSegment g (polygonVertex (v k) N i) (polygonVertex (v k) N (i + 1))
@@ -405,7 +382,7 @@ theorem continuous_flatPolygon_jets_of_shortSegment [I.Boundaryless]
     (hvU : ∀ k (i : ℤ), 0 ≤ i → i < N →
       (polygonVertex (v k) N i, polygonVertex (v k) N (i + 1)) ∈ U) (j : ℕ) :
     Continuous (fun q : K × ℝ => iteratedDeriv j
-      (fun t : ℝ => e.map (flatPolygon g P N (v q.1) (t : Surgery.Topology.Circle))) q.2) := by
+      (fun t : ℝ => e.map (flatPolygon g P N (v q.1) (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) q.2) := by
   apply continuousOn_flatPolygon_jets_of_grid hN
   · intro i
     simpa only [Int.cast_natCast] using
@@ -413,12 +390,12 @@ theorem continuous_flatPolygon_jets_of_shortSegment [I.Boundaryless]
         (i := (i.val : ℤ)) (by omega) (by exact_mod_cast i.isLt) j
   · intro k t
     have hp : Function.Periodic
-        (fun t : ℝ => e.map (flatPolygon g P N (v k) (t : Surgery.Topology.Circle))) 1 := by
+        (fun t : ℝ => e.map (flatPolygon g P N (v k) (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) 1 := by
       intro t
       exact congrArg e.map (flatPolygon_add_one g P N (v k) t)
     exact DifferentialGeometry.Topology.periodic_iteratedDeriv hp j t
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 
@@ -429,14 +406,14 @@ section
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
-open Surgery.Topology Width CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
+open DifferentialGeometry.Topology.LoopSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
  [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
  {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
 omit [TopologicalSpace Q] in
-private theorem polygonVertex_emod (γ : Surgery.Topology.Circle → Q) {N : ℕ} (hN : 0 < N)
+private theorem polygonVertex_emod (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) {N : ℕ} (hN : 0 < N)
     (i : ℤ) : polygonVertex γ N i = polygonVertex γ N (i % N) := by
   have hNne : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
   have hdecomp : (i : ℝ) / N = ((i % N : ℤ) : ℝ) / N + ((i / N : ℤ) : ℝ) := by
@@ -447,13 +424,13 @@ private theorem polygonVertex_emod (γ : Surgery.Topology.Circle → Q) {N : ℕ
     field_simp
     nlinarith
   simp only [polygonVertex, hdecomp]
-  have hcoe : ((((i / N : ℤ) : ℝ)) : Surgery.Topology.Circle) = 0 := by
+  have hcoe : ((((i / N : ℤ) : ℝ)) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = 0 := by
     have hz : (((i / N : ℤ) : ℝ)) = (i / N) • (1 : ℝ) := by simp
     rw [hz, AddCircle.coe_zsmul, AddCircle.coe_period, zsmul_zero]
   rw [AddCircle.coe_add, hcoe, add_zero]
 
 theorem continuous_polygonVertex_of_fin {N : ℕ} (hN : 0 < N)
-    {K : Type*} [TopologicalSpace K] (v : K → Surgery.Topology.Circle → Q)
+    {K : Type*} [TopologicalSpace K] (v : K → DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (hv : ∀ i : Fin N, Continuous (fun k => polygonVertex (v k) N i.val))
     (i : ℤ) : Continuous (fun k => polygonVertex (v k) N i) := by
   have hr0 : 0 ≤ i % N := Int.emod_nonneg i (by omega)
@@ -467,8 +444,8 @@ theorem continuous_polygonVertex_of_fin {N : ℕ} (hN : 0 < N)
   exact (hv r).congr (fun k => (heq k).symm)
 
 omit [FiniteDimensional ℝ E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem isOpen_shortSegment_pairs [RegularSpace Q]
     (g : SmoothRiemannianMetric I Q) (radius : ℝ) :
     IsOpen {pq : Q × Q | riemannianEDistOf g pq.1 pq.2 < ENNReal.ofReal radius} := by
@@ -489,12 +466,12 @@ theorem continuous_flatPolygon_jets_of_radius [I.Boundaryless] [RegularSpace Q]
       ({pq : Q × Q | riemannianEDistOf g pq.1 pq.2 < ENNReal.ofReal radius} ×ˢ
         Ioo (-1 : ℝ) 2))
     {N : ℕ} (hN : 0 < N)
-    {K : Type*} [TopologicalSpace K] (v : K → Surgery.Topology.Circle → Q)
+    {K : Type*} [TopologicalSpace K] (v : K → DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q)
     (hv : ∀ i : Fin N, Continuous (fun k => polygonVertex (v k) N i.val))
     (hedges : ∀ k (i : Fin N), riemannianEDistOf g (polygonVertex (v k) N i.val)
       (polygonVertex (v k) N (i.val + 1)) < ENNReal.ofReal radius) (j : ℕ) :
     Continuous (fun q : K × ℝ => iteratedDeriv j
-      (fun t : ℝ => e.map (flatPolygon g P N (v q.1) (t : Surgery.Topology.Circle))) q.2) := by
+      (fun t : ℝ => e.map (flatPolygon g P N (v q.1) (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) q.2) := by
   have hcanonical : ∀ k (i : ℤ), 0 ≤ i → i < N →
       riemannianEDistOf g (polygonVertex (v k) N i)
         (polygonVertex (v k) N (i + 1)) < ENNReal.ofReal radius := by
@@ -507,7 +484,7 @@ theorem continuous_flatPolygon_jets_of_radius [I.Boundaryless] [RegularSpace Q]
     (fun k i hi hiN => hsegment _ _ (hcanonical k i hi hiN))
     (isOpen_shortSegment_pairs g radius) hshort hcanonical j
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 

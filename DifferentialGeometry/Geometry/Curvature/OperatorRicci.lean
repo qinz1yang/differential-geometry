@@ -1,18 +1,19 @@
-import DifferentialGeometry.Geometry.Curvature.ConformalOperator
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ConformalOperator
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff InnerProductSpace BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [I.Boundaryless] [BoundarylessManifold I M]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem ricci_eq_sum_rm (g : SmoothRiemannianMetric I M) (x : M)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (hB : OrthonormalBasisAt g x B)
@@ -32,7 +33,7 @@ private theorem ricci_eq_sum_rm (g : SmoothRiemannianMetric I M) (x : M)
     _ = ∑ i, metricRm04StandardAt g x (B (e i)) v w (B (e i)) := by
       apply Finset.sum_congr rfl
       intro i _
-      exact (g.symm x _ _).trans (rm04_eq_inner_riem g x (B (e i)) v w (B (e i))).symm
+      exact (g.symm x _ _).trans (eq_inner_riem g x (B (e i)) v w (B (e i))).symm
     _ = _ := e.sum_comp (fun i => metricRm04StandardAt g x (B i) v w (B i))
 
 theorem inner_traceNormalizedCurvatureOperatorAt_eq_scalar_sub_two_ricci
@@ -68,7 +69,7 @@ theorem inner_traceNormalizedCurvatureOperatorAt_eq_scalar_sub_two_ricci
     smul_apply, smul_eq_mul]
   simp_rw [ricci_eq_sum_rm g x B hB]
   simp only [Matrix.trace, Matrix.diag, traceNormalizedCurvatureOperatorMatrixAt_apply,
-    Fin.sum_univ_three, bivectorIndex3, Fin.isValue, Fin.reduceEq, ↓reduceIte]
+    Fin.sum_univ_three, Analysis.LinearAlgebra.bivectorIndex3, Fin.isValue, Fin.reduceEq, ↓reduceIte]
   have hEval (i j k l : Fin 3) : metricRm04StandardAt g x (B i) (B j) (B k) (B l) = R i j k l := rfl
   simp only [hEval, hzeroF, hzeroL]
   rw [hpair 1 0 0 1, hpair 2 0 0 2, hpair 2 1 1 2,

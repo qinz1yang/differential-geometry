@@ -1,50 +1,52 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
+public section
 
 noncomputable section
 open Set Filter MeasureTheory Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology BigOperators Interval
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem stage_scalar_continuousOn
-    (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) (x : (H.stage j).Carrier) :
+    (H : EventData.ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) (x : (H.stage j).Carrier) :
     ContinuousOn (fun s => metricScalarAt (H.stageMetric j s) x) (H.stageDomain j) := by
   cases j using Fin.lastCases with
   | cast i =>
     have hh := (H.event i).incoming.equation.scalarCont.comp
       (continuousOn_id.prodMk continuousOn_const) (fun s hs => ⟨hs, mem_univ x⟩)
     change ContinuousOn (fun s => (H.event i).incoming.flow.scalar s x)
-      (RealTimeInterval.closedOpen (H.time i.castSucc) (H.time i.succ) (H.event i).incoming.lt).carrier at hh
-    simpa only [ObservedHistory.stageMetric_castSucc_apply, ObservedHistory.stageDomain,
-      Fin.lastCases_castSucc, SolutionOn.scalar, SolutionFamily.scalar, RealTimeInterval.closedOpen] using hh
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time i.castSucc) (H.time i.succ) (H.event i).incoming.lt).carrier at hh
+    simpa only [EventData.ObservedHistory.stageMetric_castSucc_apply, EventData.ObservedHistory.stageDomain,
+      Fin.lastCases_castSucc, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, Analysis.TimeInterval.RealTimeInterval.closedOpen] using hh
   | last =>
     by_cases h : H.time (Fin.last H.eventCount) < H.horizon
     · have hh := (H.finalSlab h).equation.scalarCont.comp
         (continuousOn_id.prodMk continuousOn_const) (fun s hs => ⟨hs, mem_univ x⟩)
       change ContinuousOn (fun s => (H.finalSlab h).flow.scalar s x)
-        (RealTimeInterval.closed (H.time (Fin.last H.eventCount)) H.horizon h.le).carrier at hh
-      simpa only [ObservedHistory.stageMetric_last_of_lt (h := h), ObservedHistory.stageDomain,
-        Fin.lastCases_last, SolutionOn.scalar, SolutionFamily.scalar, RealTimeInterval.closed] using hh
-    · simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_right h]
+        (Analysis.TimeInterval.RealTimeInterval.closed (H.time (Fin.last H.eventCount)) H.horizon h.le).carrier at hh
+      simpa only [EventData.ObservedHistory.stageMetric_last_of_lt (h := h), EventData.ObservedHistory.stageDomain,
+        Fin.lastCases_last, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, Analysis.TimeInterval.RealTimeInterval.closed] using hh
+    · simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_right h]
       exact continuousOn_const
 
 private theorem stage_const_lagrangian_eq
-    (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) (T : ℝ) (x : (H.stage j).Carrier) (s : ℝ) :
+    (H : EventData.ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) (T : ℝ) (x : (H.stage j).Carrier) (s : ℝ) :
     H.stageRegularizedLagrangian j T (fun _ => x) s = 2 * s ^ 2 * metricScalarAt (H.stageMetric j (T-s^2)) x := by
-  have hv : lVelocity (I := ThreeModel) (fun _ : ℝ => x) s = 0 := by
-    simp only [lVelocity, mfderiv_const]
+  have hv : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (fun _ : ℝ => x) s = 0 := by
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
-  simp only [ObservedHistory.stageRegularizedLagrangian, hv, map_zero, mul_zero, zero_add]
+  simp only [EventData.ObservedHistory.stageRegularizedLagrangian, hv, map_zero, mul_zero, zero_add]
 
-private theorem trace_norm_transport {H : ObservedHistory.{u}}
+private theorem trace_norm_transport {H : EventData.ObservedHistory.{u}}
     {first last j k : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {p : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle p)
     (hjk : j = k) (hj : first ≤ j) (hjl : j ≤ last)
@@ -57,7 +59,7 @@ private theorem trace_norm_transport {H : ObservedHistory.{u}}
   rfl
 
 private theorem trace_scalar_abs_le
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
     {p : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     {r : ℝ} (hr : 0 < r) (hA : A.isRmControlled (hat := hat) r)
@@ -83,13 +85,28 @@ private theorem trace_scalar_abs_le
     show (3 : ℝ)^2=9 by norm_num] using
     scalar_abs_le_div_sq_of_rm_bound (H.stageMetric j.val s) (A.point j.val j.property.1 j.property.2) hr.ne' hb
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
+private theorem trace_constant_action_integral_bound_core
+    {f : ℝ → ℝ} {l b r : ℝ} (hlb : l ≤ b)
+    (hcont : ContinuousOn f (Ioo l b))
+    (hbound : ∀ s ∈ Ioo l b, ‖f s‖ ≤ (18 / r ^ 2) * s ^ 2) :
+    IntervalIntegrable f volume l b ∧
+      (∫ s in l..b, f s) ≤ (6 / r ^ 2) * (b ^ 3 - l ^ 3) := by
+  have hbound' : ∀ s ∈ Ioo l b, |f s| ≤ (18 / r ^ 2) * s ^ 2 := by
+    intro s hs
+    simpa only [Real.norm_eq_abs] using hbound s hs
+  have h := _root_.DifferentialGeometry.Analysis.intervalIntegrable_and_integral_le_of_abs_le_mul_sq
+    (f := f) (l := l) (b := b) (C := 18 / r ^ 2) hlb hcont hbound'
+  refine ⟨h.1, h.2.trans_eq ?_⟩
+  congr 1
+  ring
+
 private theorem trace_constant_action_integrable_bound
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
     {p : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     {r v : ℝ} (hr : 0 < r) (hv : 0 ≤ v) (hclock : (t : ℝ) - v ^ 2 = a)
@@ -121,7 +138,11 @@ private theorem trace_constant_action_integrable_bound
     have hsv : s ≤ v := hs.2.le.trans hbv
     have hs2 : s^2 ≤ v^2 := (sq_le_sq₀ hs0 hv).mpr hsv
     exact trace_scalar_abs_le A hr hA j ((t : ℝ)-s^2)
-      (H.mapsTo_regularizedStage_Ioo t 0 v j.val hs) (by linarith [hclock])
+      (H.mapsTo_regularizedStage_Ioo t 0 v j.val hs)
+      (by
+        calc
+          (a : ℝ) = (t : ℝ) - v ^ 2 := hclock.symm
+          _ ≤ (t : ℝ) - s ^ 2 := sub_le_sub_left hs2 _)
       (sub_le_self _ (sq_nonneg s))
   have hcont : ContinuousOn f (Ioo l b) := by
     have hc := (stage_scalar_continuousOn H j.val z).comp
@@ -129,8 +150,6 @@ private theorem trace_constant_action_integrable_bound
       (H.mapsTo_regularizedStage_Ioo t 0 v j.val)
     have hp := ((continuousOn_const (c := (2 : ℝ))).mul (continuousOn_id.pow 2)).mul hc
     exact hp.congr (fun s _ => stage_const_lagrangian_eq H j.val t z s)
-  have hpoly : IntervalIntegrable (fun s : ℝ => (18/r^2)*s^2) volume l b :=
-    (by fun_prop : Continuous (fun s : ℝ => (18/r^2)*s^2)).intervalIntegrable _ _
   have hbound : ∀ s ∈ Ioo l b, ‖f s‖ ≤ (18/r^2)*s^2 := by
     intro s hs
     rw [Real.norm_eq_abs,show f s = _ from stage_const_lagrangian_eq H j.val t z s,abs_mul,
@@ -138,24 +157,12 @@ private theorem trace_constant_action_integrable_bound
     calc
       _ ≤ 2*s^2*(9/r^2) := mul_le_mul_of_nonneg_left (hscalar s hs) (by positivity)
       _ = _ := by ring
-  have hfint : IntervalIntegrable f volume l b := by
-    rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hlb]
-    exact ((intervalIntegrable_iff_integrableOn_Ioo_of_le hlb).mp hpoly).mono'
-      (hcont.aestronglyMeasurable measurableSet_Ioo)
-      (by filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs; exact hbound s hs)
-  refine ⟨hfint,?_⟩
-  have hle := intervalIntegral.integral_mono_on_of_le_Ioo hlb hfint hpoly
-    (fun s hs => (le_abs_self (f s)).trans (by simpa only [Real.norm_eq_abs] using hbound s hs))
-  have hpolyval : (∫ s in l..b, (18/r^2)*s^2) = (6/r^2)*(b^3-l^3) := by
-    rw [intervalIntegral.integral_const_mul,integral_pow]
-    norm_num
-    ring
-  change (∫ s in l..b, f s) ≤ (6/r^2)*(b^3-l^3)
-  rwa [hpolyval] at hle
-
+  change IntervalIntegrable f volume l b ∧
+    (∫ s in l..b, f s) ≤ (6 / r ^ 2) * (b ^ 3 - l ^ 3)
+  exact trace_constant_action_integral_bound_core hlb hcont hbound
 
 theorem BackwardPointTrace.exists_regularizedC1ActionValues_le_of_isRmControlled
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
     {p : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     {r v : ℝ} (hr : 0 < r) (hv : 0 ≤ v) (hclock : (t : ℝ) - v ^ 2 = a)
@@ -188,8 +195,8 @@ theorem BackwardPointTrace.exists_regularizedC1ActionValues_le_of_isRmControlled
     rw [← Finset.mul_sum, hsum, zero_pow (by norm_num : (3 : ℕ) ≠ 0),sub_zero] at hh
     exact hh.trans_eq (by ring)
 
-theorem ObservedHistory.exists_short_low_action_seed_of_parabolicallyRmControlledBall
-    (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_short_low_action_seed_of_parabolicallyRmControlledBall
+    (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) {r : ℝ} (h : H.isParabolicallyRmControlledBall t p r) :
     ∀ v : ℝ, 0 < v → v ≤ r / 2 →
       ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t), (a : ℝ) = (t : ℝ) - v ^ 2 ∧
@@ -230,9 +237,8 @@ theorem ObservedHistory.exists_short_low_action_seed_of_parabolicallyRmControlle
     linarith
   · nlinarith [sq_pos_of_pos hv]
 
-
-theorem ObservedHistory.exists_short_regularizedCost_upper_bound_of_parabolicallyRmControlledBall
-    (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_short_regularizedCost_upper_bound_of_parabolicallyRmControlledBall
+    (H : EventData.ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) {r : ℝ} (h : H.isParabolicallyRmControlledBall t p r)
     (B : ℝ)
     (hfloor : ∀ (j : Fin (H.eventCount + 1)), ∀ s ∈ H.stageDomain j,
@@ -259,7 +265,7 @@ theorem ObservedHistory.exists_short_regularizedCost_upper_bound_of_parabolicall
     H.regularizedCost_le_of_competitor (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat)
       t B 0 v p _ hmemAC,hbound,hred,hneg⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -268,7 +274,8 @@ noncomputable section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -338,9 +345,9 @@ theorem regularizedSpatialCost_ne_top_and_scaled_sub_sq_neg_of_parabolicallyRmCo
   nlinarith [sq_pos_of_pos hv]
 
 theorem regularizedSpatialCost_ne_top_and_scaled_sub_sq_neg_of_cutoff_records
-    (parameters : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H i parameters)
+    (parameters : Surgery.Topology.CutoffParameters) (records : ∀ i, Surgery.Topology.GeometricCutoffRecord H i parameters)
     {a₀ : ℝ} (ha₀ : 0 < a₀)
-    (hfixed : ∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x)
+    (hfixed : ∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x)
     (hscalar : ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x)
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) {r : ℝ}
     (hball : H.isParabolicallyRmControlledBall t p r)
@@ -358,6 +365,6 @@ theorem regularizedSpatialCost_ne_top_and_scaled_sub_sq_neg_of_cutoff_records
     simpa only [neg_div] using neg_le_neg hratio
   exact hneg.trans (hpreserve.1 j s hs x).2
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

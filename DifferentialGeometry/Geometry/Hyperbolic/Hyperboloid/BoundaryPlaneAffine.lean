@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneMetric
-import Mathlib.Analysis.Normed.Affine.MazurUlam
-import Mathlib.Topology.Algebra.ConstMulAction
+module
+
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneMetric
+
+public section
 
 noncomputable section
 

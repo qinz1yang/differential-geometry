@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Tensor.LinearAlgebra.Orientation
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+
+public section
 
 section
 
@@ -24,7 +28,7 @@ theorem basisDet_comp_orientation (L : V ≃ₗ[ℝ] W) (b : Basis (Fin 3) ℝ V
     AlternatingMap.eq_smul_basis_det b _
   have hv : ((o.someBasis h).det.compLinearMap (L : V →ₗ[ℝ] W)) v =
       (((o.someBasis h).det.compLinearMap (L : V →ₗ[ℝ] W)) ⇑b) * b.det v := by
-    simpa only [AlternatingMap.smul_apply, smul_eq_mul] using congrArg (fun φ => φ v) hφ
+    simpa only [smul_apply, smul_eq_mul] using congrArg (fun φ => φ v) hφ
   exact hv
 
 theorem basisDet_pos_iff_orientation_map_eq (L : V ≃ₗ[ℝ] W) (b : Basis (Fin 3) ℝ V)
@@ -120,16 +124,6 @@ open Module
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private theorem orientation_map_units_smul
-    {E F ι : Type*} [AddCommGroup E] [Module ℝ E]
-    [AddCommGroup F] [Module ℝ F] (L : E ≃ₗ[ℝ] F)
-    (σ : ℝˣ) (o : Orientation ℝ E ι) :
-    Orientation.map ι L (σ • o) = σ • Orientation.map ι L o := by
-  rcases lt_or_gt_of_ne σ.ne_zero with hσ | hσ
-  · rw [Module.Ray.units_smul_of_neg σ hσ, Orientation.map_neg,
-      Module.Ray.units_smul_of_neg σ hσ]
-  · rw [Module.Ray.units_smul_of_pos σ hσ, Module.Ray.units_smul_of_pos σ hσ]
-
 theorem orientation_map_eq_of_matched_pullbacks
     {C E F ι : Type*} [AddCommGroup C] [Module ℝ C]
     [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
@@ -150,8 +144,12 @@ theorem orientation_map_units_smul_of_matched_pullbacks
     (hmatch : Orientation.map ι R.symm oE = Orientation.map ι K.symm oF)
     (hA : Orientation.map ι A oV = σ • oE) :
     Orientation.map ι (A.trans (R.symm.trans K)) oV = σ • oF := by
-  rw [DifferentialGeometry.orientation_map_trans, hA, orientation_map_units_smul,
-    orientation_map_eq_of_matched_pullbacks R K oE oF hmatch]
+  rw [DifferentialGeometry.orientation_map_trans, hA]
+  rcases lt_or_gt_of_ne σ.ne_zero with hσ | hσ
+  · simp only [Module.Ray.units_smul_of_neg σ hσ, Orientation.map_neg,
+      orientation_map_eq_of_matched_pullbacks R K oE oF hmatch]
+  · simp only [Module.Ray.units_smul_of_pos σ hσ,
+      orientation_map_eq_of_matched_pullbacks R K oE oF hmatch]
 
 theorem basisDet_pos_iff_of_orientation_map_eq_units_smul
     {V W : Type*} [AddCommGroup V] [Module ℝ V]

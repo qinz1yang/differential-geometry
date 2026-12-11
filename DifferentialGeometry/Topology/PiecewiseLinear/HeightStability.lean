@@ -3,11 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CarrierInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightProjection
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEmbeddingTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightProjection
+public import DifferentialGeometry.Topology.PiecewiseLinear.CoveredHeightSubdivision
+
+public section
 
 open Set Topology
 
@@ -33,7 +38,7 @@ theorem eventually_exists_isPLHomeomorphOn_preserving_sphere_move_vertices_of_un
   obtain ⟨h, hh, hclose, hfix, hfixK, hfixLevel, hlevel, hcarrier, hfaces⟩ := hf
   have hcarL : ∀ v ∈ L.vertices, h v ∈ convexHull ℝ (carrierFace K v : Set E) := by
     intro v hv
-    exact openSimplex_subset_convexHull _ (hcarrier v
+    exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (hcarrier v
       ⟨hLR hv, hLK.space_eq.subset (L.vertices_subset_space hv)⟩)
   have himage : h '' K.space = K.space := image_space_eq_of_mem_carrierFace K L hK hLK
     (hh.isPiecewiseAffineOn.continuousOn.mono (subset_univ _))

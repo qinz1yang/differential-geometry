@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.LocalFlow
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.LocalFlow
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
+
+public section
 
 open Set Function Topology Filter Manifold
 open scoped ContDiff
@@ -44,7 +48,7 @@ theorem exists_inward_manifold_localFlow
     change A (e p) ∈ W
     rw [normalSplit_extChartAt_boundary hp]
     exact h0W
-  have hCpos (y : M) : 0 ≤ (C y).1 := chartHeight_nonneg (n := n + 1) p y
+  have hCpos (y : M) : 0 ≤ (C y).1 := (chartAt (EuclideanHalfSpace (n + 1)) p y).property
   let G : M × ℝ → EuclideanSpace ℝ (Fin (n + 1)) :=
     fun q => A.symm (F (C q.1, q.2))
   let Φ : M × ℝ → M := fun q => e.symm (G q)

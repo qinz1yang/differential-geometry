@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.Metrizable
+module
+
+public import Mathlib.Geometry.Manifold.Metrizable
+
+public section
 
 noncomputable section
 
@@ -29,6 +33,5 @@ theorem sigmaCompactSpace_of_chartedSpace
   infer_instance
 
 end ChartedSpaceInstances
-
 
 end DifferentialGeometry.Topology.Manifold

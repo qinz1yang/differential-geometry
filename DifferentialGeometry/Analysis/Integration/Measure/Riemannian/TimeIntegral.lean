@@ -1,13 +1,17 @@
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 open Set MeasureTheory
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -17,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {T : Type*} [MeasurableSpace T]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-private local instance : MeasurableSpace M := borel M
+attribute [local instance] borel
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem aestronglyMeasurable_integral_riemannianVolumeMeasure
@@ -35,14 +39,13 @@ theorem aestronglyMeasurable_integral_riemannianVolumeMeasure
       (fun x => f (t, x))
   exact hf.integral_prod_right'.congr (Filter.Eventually.of_forall fun t => (heq t).symm)
 
-
 theorem aestronglyMeasurable_integral_riemannianVolumeMeasure_of_continuous_chartGram
     [TopologicalSpace T] [OpensMeasurableSpace T]
     (q : SmoothRiemannianMetric I M) (g : T → SmoothRiemannianMetric I M)
     (μ : Measure T) {f : T × M → V}
     (hgram : ∀ (alpha : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn (fun z : T × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g z.1) alpha z.2 i j)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g z.1) alpha z.2 i j)
         (univ ×ˢ (trivializationAt E (TangentSpace I) alpha).baseSet))
     (hf : AEStronglyMeasurable f
       (μ.prod (riemannianVolumeMeasure (I := I) (M := M) q))) :
@@ -78,20 +81,4 @@ theorem integrable_integral_riemannianVolumeMeasure_of_integral_norm_le
   exact ⟨hB.mono' (aestronglyMeasurable_integral_riemannianVolumeMeasure q g μ hf) hnorm,
     norm_integral_le_of_norm_le hB hnorm⟩
 
-theorem integrable_integral_riemannianVolumeMeasure_of_uniform_integral_norm_bound
-    (q : SmoothRiemannianMetric I M) (g : T → SmoothRiemannianMetric I M)
-    (μ : Measure T) [IsFiniteMeasure μ] {f : T × M → V}
-    (hf : AEStronglyMeasurable
-      (fun z : T × M => riemannianVolumeDensity q (g z.1) z.2 • f z)
-      (μ.prod (riemannianVolumeMeasure (I := I) (M := M) q)))
-    {C : ℝ} (hbound : ∀ᵐ t ∂μ,
-      (∫ x, ‖f (t, x)‖ ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) ≤ C) :
-    Integrable
-      (fun t => ∫ x, f (t, x) ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) μ ∧
-      ‖∫ t, ∫ x, f (t, x) ∂riemannianVolumeMeasure (I := I) (M := M) (g t) ∂μ‖ ≤
-        C * μ.real univ := by
-  obtain ⟨hi, hb⟩ := integrable_integral_riemannianVolumeMeasure_of_integral_norm_le
-    q g μ hf (integrable_const C) hbound
-  exact ⟨hi, by simpa only [integral_const, smul_eq_mul, mul_comm] using hb⟩
-
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

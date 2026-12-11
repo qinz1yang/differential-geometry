@@ -1,12 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import Mathlib.LinearAlgebra.Trace
+module
 
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+@[expose] public section
+
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+
 
 noncomputable section
-
 
 open scoped Manifold ContDiff
 
@@ -18,8 +20,8 @@ variable {Time : Type*}
 
 def adjointRS
     {g : SmoothRiemannianMetric I M} {x : M}
-    (r s : Nat) (A : TensorRSSpace r s I x) :
-    Tensor0SSpace s I x →ₗ[Real] Tensor0SSpace r I x :=
+    (r s : Nat) (A : TensorField.TensorRSSpace r s I x) :
+    TensorField.Tensor0SSpace s I x →ₗ[Real] TensorField.Tensor0SSpace r I x :=
   MetricFiberData.adjoint
     (tensor0SMetricData (I := I) g x r)
     (tensor0SMetricData (I := I) g x s)
@@ -27,8 +29,8 @@ def adjointRS
 
 theorem adjointRS_inner
     {g : SmoothRiemannianMetric I M} {x : M}
-    (r s : Nat) (A : TensorRSSpace r s I x)
-    (Y : Tensor0SSpace s I x) (X : Tensor0SSpace r I x) :
+    (r s : Nat) (A : TensorField.TensorRSSpace r s I x)
+    (Y : TensorField.Tensor0SSpace s I x) (X : TensorField.Tensor0SSpace r I x) :
     inner0S (I := I) g x r (adjointRS (I := I) (g := g) (x := x) r s A Y) X =
       inner0S (I := I) g x s Y (A X) := by
   change (tensor0SMetricData (I := I) g x r).flat
@@ -42,26 +44,26 @@ theorem adjointRS_inner
 
 def innerRS
     {g : SmoothRiemannianMetric I M} {x : M}
-    (r s : Nat) (A B : TensorRSSpace r s I x) : Real :=
-  LinearMap.trace Real (Tensor0SSpace r I x)
+    (r s : Nat) (A B : TensorField.TensorRSSpace r s I x) : Real :=
+  LinearMap.trace Real (TensorField.Tensor0SSpace r I x)
     ((adjointRS (I := I) (g := g) (x := x) r s A).comp B.toLinearMap)
 
 @[simp] theorem innerRS_eq_trace
     {g : SmoothRiemannianMetric I M} {x : M}
-    (r s : Nat) (A B : TensorRSSpace r s I x) :
+    (r s : Nat) (A B : TensorField.TensorRSSpace r s I x) :
     innerRS (I := I) (g := g) (x := x) r s A B =
-      LinearMap.trace Real (Tensor0SSpace r I x)
+      LinearMap.trace Real (TensorField.Tensor0SSpace r I x)
         ((adjointRS (I := I) (g := g) (x := x) r s A).comp B.toLinearMap) := by
   rfl
 
 def normSqRS
     {g : SmoothRiemannianMetric I M} {x : M}
-    (r s : Nat) (A : TensorRSSpace r s I x) : Real :=
+    (r s : Nat) (A : TensorField.TensorRSSpace r s I x) : Real :=
   innerRS (I := I) (g := g) (x := x) r s A A
 
 @[simp] theorem normSqRS_eq_inner
     {g : SmoothRiemannianMetric I M} {x : M}
-    (r s : Nat) (A : TensorRSSpace r s I x) :
+    (r s : Nat) (A : TensorField.TensorRSSpace r s I x) :
     normSqRS (I := I) (g := g) (x := x) r s A =
       innerRS (I := I) (g := g) (x := x) r s A A := by
   rfl
@@ -69,7 +71,7 @@ def normSqRS
 abbrev TensorRSTimeField
     (I : ModelWithCorners Real E H) (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] (Time : Type*) (r s : Nat) :=
-  Time -> (x : M) -> TensorRSSpace r s I x
+  Time -> (x : M) -> TensorField.TensorRSSpace r s I x
 
 def tensorNormSqRS
     (g : Time -> SmoothRiemannianMetric I M)
@@ -80,5 +82,5 @@ def tensorNormSqRS
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric

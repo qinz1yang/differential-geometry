@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
-import DifferentialGeometry.Geometry.Exponential.RadialPath
-import DifferentialGeometry.Topology.Manifold.Path.Segment
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
+module
+
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
+public import DifferentialGeometry.Geometry.Exponential.RadialPath
+public import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
+public import DifferentialGeometry.Topology.Manifold.Path.Segment
+
+public section
 
 set_option autoImplicit false
 
@@ -12,12 +14,11 @@ noncomputable section
 open Bundle Manifold Set TopologicalSpace
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
-open Exponential
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -53,7 +54,11 @@ theorem riemannianEDistOf_pullback_zero
       intro t
       apply hStar.segment_subset z.property
       have hm : modelPath.extend t ∈ range modelPath.extend := mem_range_self t
-      rwa [Path.extend_range, Path.range_withSittingInstants, Path.range_segment] at hm
+      have hRange : range modelPath = range (Path.segment (0 : E) (z : E)) := by
+        dsimp only [modelPath]
+        unfold Path.withSittingInstants
+        exact Path.range_reparam _ _ _ _
+      rwa [Path.extend_range, hRange, Path.range_segment] at hm
     let ρ : ℝ → U := fun t => ⟨modelPath.extend t, hModelMem t⟩
     have hModelSmooth : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ modelPath.extend :=
       ((Path.segment (0 : E) (z : E)).isContMDiffWithSittingInstants_withSittingInstants
@@ -109,7 +114,7 @@ theorem riemannianEDistOf_pullback_zero
         (n := (1 : ℕ∞ω))).comp_contMDiffOn hγC1
     have hη0 : η 0 = 0 := by simp only [η, hγ0, origin]
     have hη1 : η 1 = (z : E) := by simp only [η, hγ1]
-    have hlift := norm_le_pathELength_framedExpMap g hEnorm p zero_le_one hη0 hη
+    have hlift := GaussLemma.norm_le_pathELength_framedExpMap g hEnorm p zero_le_one hη0 hη
       (fun t _ => hdom (γ t).property)
     have hlen : Manifold.pathELength I (framedExpMap g p ∘ η) 0 1 =
         Manifold.pathELength 𝓘(ℝ, E) γ 0 1 :=
@@ -120,4 +125,4 @@ theorem riemannianEDistOf_pullback_zero
       exact hlift
     exact (not_lt_of_ge hnorm_le) hγlen
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.NormalCoordinates

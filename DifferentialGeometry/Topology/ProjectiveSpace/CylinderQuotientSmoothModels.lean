@@ -1,24 +1,56 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
-import DifferentialGeometry.Topology.Manifold.Involution.QuotientProjection
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import DifferentialGeometry.Topology.Manifold.Involution.QuotientProjection
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
+public import DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open scoped EuclideanSpace
 
-open Set Manifold
+namespace DifferentialGeometry.Topology.ProjectiveSpace
+
+open Set _root_.Manifold
 open scoped ContDiff
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "SphereI" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
 local notation "Cylinder" => SphereTwo × ℝ
 local notation "CylinderI" => ModelWithCorners.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, ℝ)
-
-private local instance cylinderQuotientSmoothDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def sphereAntipodalDiffeomorph : SphereTwo ≃ₘ⟮SphereI, SphereI⟯ SphereTwo where
   toEquiv := {
@@ -44,11 +76,11 @@ theorem sphereAntipodalDiffeomorph_ne_self (x : SphereTwo) :
   norm_num at hnorm
 
 abbrev cylinderDiagonalDiffeomorph : Cylinder ≃ₘ⟮CylinderI, CylinderI⟯ Cylinder :=
-  Geometry.cylinderDiagonalDiffeomorph
+  CylinderQuotient.cylinderDiagonalDiffeomorph
 
 theorem cylinderDiagonalDiffeomorph_ne_self (p : Cylinder) :
     cylinderDiagonalDiffeomorph p ≠ p :=
-  Geometry.cylinderDiagonalDiffeomorph_fixed_point_free p
+  CylinderQuotient.cylinderDiagonalDiffeomorph_fixed_point_free p
 
 private theorem twoPointQuotient_t2Space
     {X Q : Type*} [TopologicalSpace X] [T2Space X] [TopologicalSpace Q]
@@ -68,7 +100,7 @@ private theorem twoPointQuotient_t2Space
 namespace SphereAntipodalQuotient
 
 theorem isLocalHomeomorph_proj : IsLocalHomeomorph proj :=
-  isLocalHomeomorph_of_free_two_point_fibres sphereAntipodalDiffeomorph
+  Topology.Manifold.isLocalHomeomorph_of_free_two_point_fibres sphereAntipodalDiffeomorph
     sphereAntipodalDiffeomorph.continuous sphereAntipodalDiffeomorph_ne_self
     proj continuous_proj isOpenMap_proj proj_eq_iff
 
@@ -76,7 +108,7 @@ instance instChartedSpace : ChartedSpace (EuclideanSpace ℝ (Fin 2)) SphereAnti
   isLocalHomeomorph_proj.chartedSpace surjective_proj
 
 instance instIsManifold : IsManifold SphereI ∞ SphereAntipodalQuotient :=
-  involutionQuotient_isManifold sphereAntipodalDiffeomorph
+  Topology.Manifold.involutionQuotient_isManifold sphereAntipodalDiffeomorph
     sphereAntipodalDiffeomorph_ne_self proj proj_eq_iff isLocalHomeomorph_proj surjective_proj
 
 instance instT2Space : T2Space SphereAntipodalQuotient :=
@@ -84,7 +116,7 @@ instance instT2Space : T2Space SphereAntipodalQuotient :=
     proj isLocalHomeomorph_proj surjective_proj proj_eq_iff
 
 theorem isLocalDiffeomorph_proj : IsLocalDiffeomorph SphereI SphereI ∞ proj :=
-  involutionQuotient_projection_isLocalDiffeomorph sphereAntipodalDiffeomorph
+  Topology.Manifold.involutionQuotient_projection_isLocalDiffeomorph sphereAntipodalDiffeomorph
     sphereAntipodalDiffeomorph_ne_self proj proj_eq_iff isLocalHomeomorph_proj surjective_proj
 
 end SphereAntipodalQuotient
@@ -92,13 +124,14 @@ end SphereAntipodalQuotient
 namespace CylinderDiagonalQuotient
 
 theorem isLocalHomeomorph_proj : IsLocalHomeomorph proj :=
-  Geometry.cylinderDiagonalQuotientMap_isLocalDiffeomorph.isLocalHomeomorph
+  ProjectiveSpace.cylinderDiagonalQuotientMap_isLocalDiffeomorph.isLocalHomeomorph
 
 theorem isLocalDiffeomorph_proj : IsLocalDiffeomorph CylinderI CylinderI ∞ proj :=
-  Geometry.cylinderDiagonalQuotientMap_isLocalDiffeomorph
+  Topology.Manifold.involutionQuotient_projection_isLocalDiffeomorph cylinderDiagonalDiffeomorph
+    cylinderDiagonalDiffeomorph_ne_self proj proj_eq_iff isLocalHomeomorph_proj surjective_proj
 
 end CylinderDiagonalQuotient
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.ProjectiveSpace
 
 end

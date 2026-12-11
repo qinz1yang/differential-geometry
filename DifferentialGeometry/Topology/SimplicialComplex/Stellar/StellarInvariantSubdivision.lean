@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.StellarCollapse
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.StellarCollapse
+
+public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Stellar
 
 open Set _root_.Geometry
 
@@ -12,13 +16,13 @@ theorem exists_subdivision_respects_affineHyperplane_preserving
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) (hP : P K)
     (f : E →ᵃ[ℝ] ℝ) {n : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ respectsAffineHyperplane L f ∧
+      Barycentric.Subdivision.simplicialRefines L K ∧ respectsAffineHyperplane L f ∧
       (∀ s ∈ L.faces, s.card ≤ n + 1) ∧ P L := by
   generalize hcount : (crossingEdges K f).ncard = N
   induction N using Nat.strong_induction_on generalizing K with
-  | h N ih =>
+  | ind N ih =>
     by_cases hempty : crossingEdges K f = ∅
-    · exact ⟨K, hK, rfl, simplicialRefines.refl K,
+    · exact ⟨K, hK, rfl, Barycentric.Subdivision.simplicialRefines.refl K,
         respectsAffineHyperplane_of_crossingEdges_empty K f hempty, hd, hP⟩
     · obtain ⟨s, hs⟩ := Set.nonempty_iff_ne_empty.mpr hempty
       obtain ⟨d, hedge, hp⟩ := exists_edgeSubdivisionPoint_on_hyperplane f hs
@@ -38,11 +42,11 @@ theorem exists_subdivision_respects_affineHyperplanes_preserving {ι : Type*}
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) (hP : P K) (I : Finset ι)
     (f : ι → E →ᵃ[ℝ] ℝ) {n : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ i ∈ I, respectsAffineHyperplane L (f i)) ∧
+      Barycentric.Subdivision.simplicialRefines L K ∧ (∀ i ∈ I, respectsAffineHyperplane L (f i)) ∧
       (∀ s ∈ L.faces, s.card ≤ n + 1) ∧ P L := by
   classical
   induction I using Finset.induction_on with
-  | empty => exact ⟨K, hK, rfl, simplicialRefines.refl K, by simp, hd, hP⟩
+  | empty => exact ⟨K, hK, rfl, Barycentric.Subdivision.simplicialRefines.refl K, by simp, hd, hP⟩
   | @insert i I hi ih =>
     obtain ⟨J, hJ, hJK, hJref, hJI, hJdim, hPJ⟩ := ih
     obtain ⟨L, hL, hLJ, hLref, hLi, hLdim, hPL⟩ :=
@@ -59,27 +63,27 @@ variable {F : Type*} [DecidableEq F] [NormedAddCommGroup F] [InnerProductSpace �
 
 theorem exists_subdivision_respects_affineHyperplanes_with_expansion {ι : Type*}
     (K : SimplicialComplex ℝ F) (hK : K.faces.Finite) {A C : Set F}
-    (hAC : FiniteSimplexExpansionIn K A C) (I : Finset ι)
+    (hAC : Expansion.FiniteSimplexExpansionIn K A C) (I : Finset ι)
     (f : ι → F →ᵃ[ℝ] ℝ) {n : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) :
     ∃ L : SimplicialComplex ℝ F, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ i ∈ I, respectsAffineHyperplane L (f i)) ∧
-      (∀ s ∈ L.faces, s.card ≤ n + 1) ∧ FiniteSimplexExpansionIn L A C := by
+      Barycentric.Subdivision.simplicialRefines L K ∧ (∀ i ∈ I, respectsAffineHyperplane L (f i)) ∧
+      (∀ s ∈ L.faces, s.card ≤ n + 1) ∧ Expansion.FiniteSimplexExpansionIn L A C := by
   exact exists_subdivision_respects_affineHyperplanes_preserving
-    (fun L => FiniteSimplexExpansionIn L A C)
+    (fun L => Expansion.FiniteSimplexExpansionIn L A C)
     (fun _ d h => d.preserves_finite_expansion h) K hK hAC I f hd
 
 theorem exists_subdivision_respects_affineHyperplanes_preserving_expansions {ι : Type*}
     (K : SimplicialComplex ℝ F) (hK : K.faces.Finite) (I : Finset ι)
     (f : ι → F →ᵃ[ℝ] ℝ) {n : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) :
     ∃ L : SimplicialComplex ℝ F, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ i ∈ I, respectsAffineHyperplane L (f i)) ∧
+      Barycentric.Subdivision.simplicialRefines L K ∧ (∀ i ∈ I, respectsAffineHyperplane L (f i)) ∧
       (∀ s ∈ L.faces, s.card ≤ n + 1) ∧
-      ∀ A C, FiniteSimplexExpansionIn K A C → FiniteSimplexExpansionIn L A C := by
+      ∀ A C, Expansion.FiniteSimplexExpansionIn K A C → Expansion.FiniteSimplexExpansionIn L A C := by
   exact exists_subdivision_respects_affineHyperplanes_preserving
-    (fun L => ∀ A C, FiniteSimplexExpansionIn K A C → FiniteSimplexExpansionIn L A C)
+    (fun L => ∀ A C, Expansion.FiniteSimplexExpansionIn K A C → Expansion.FiniteSimplexExpansionIn L A C)
     (fun _ d h A C hAC => d.preserves_finite_expansion (h A C hAC))
     K hK (fun _ _ h => h) I f hd
 
 end InnerProduct
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Stellar

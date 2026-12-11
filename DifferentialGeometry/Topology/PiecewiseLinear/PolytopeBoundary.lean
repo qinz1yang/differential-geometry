@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialZero
-import Mathlib.Analysis.Normed.Operator.Banach
+module
+
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialZero
+
+public section
 
 open Set Topology
 
@@ -14,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem IsHPolytope.isPolyhedron_frontier {P : Set E} (hP : IsHPolytope P) :
     IsPolyhedron (frontier P) := by
-  classical
   obtain ⟨ι, hι, l, c, hrepr⟩ := hP.2
   let _ : Finite ι := hι
   have heq : frontier P = ⋃ i : {i // l i ≠ 0}, P ∩ (l i) ⁻¹' {c i} := by

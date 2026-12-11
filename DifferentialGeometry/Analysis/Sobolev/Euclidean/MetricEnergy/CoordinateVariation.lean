@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
 
-noncomputable section
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
+
+public section
+
+section
 
 open Set Filter MeasureTheory
 open scoped Topology ContDiff ENNReal
@@ -20,7 +23,6 @@ private theorem restrict_ball_eq_restrict_closedBall (x₀ : P) (a : ℝ) :
   have hz : ∀ᵐ x : P ∂volume, x ∉ Metric.sphere x₀ a :=
     measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume x₀ a)
   filter_upwards [hz] with x hx
-  apply propext
   change dist x x₀ < a ↔ dist x x₀ ≤ a
   exact ⟨le_of_lt, fun h => lt_of_le_of_ne h hx⟩
 
@@ -70,7 +72,7 @@ theorem integral_metric_energy_variation_eq_zero_of_coordinate_replacement
   let Cφ := max P₀ 0
   have hCφ : 0 ≤ Cφ := le_max_right _ _
   have hφbound (x : P) : ‖φ x‖ ≤ Cφ := (hP₀ x).trans (le_max_left _ _)
-  obtain ⟨δ₂, hδ₂, C, _, hbound⟩ := exists_compact_metric_range_bounds hU hB hK hKU Cφ hCφ
+  obtain ⟨δ₂, hδ₂, C, _, hbound⟩ := Calculus.Variation.exists_compact_metric_range_bounds hU hB hK hKU Cφ hCφ
   have hδ : 0 < min δ₁ δ₂ := lt_min hδ₁ hδ₂
   have haffmin : ∀ᶠ t in 𝓝 (0 : ℝ), metricDirichletEnergy B hza ≤
       metricDirichletEnergy B

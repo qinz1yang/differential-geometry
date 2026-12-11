@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartFilling
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
+
+public section
 
 section
 
@@ -16,8 +21,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_uniform_local_replacement_energy_comparison
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hregular : HomogeneouslyRegularMetric g) :
     ∃ ε C : ℝ, 0 < ε ∧ 0 < C ∧
@@ -167,12 +172,12 @@ theorem exists_local_energy_bound_by_annulus_add_minimizing_defect
     have hd := mem_closedBall.mp hz
     exact mem_closedBall.mpr (by rw [dist_zero_right]; linarith)
   have hi := (weaklyMonotoneDiskCompetitor_integrable_energy g hu).mono_set
-    ((closedBall_subset_closedBall hρ.2).trans hball)
+    ((_root_.Metric.closedBall_subset_closedBall hρ.2).trans hball)
   have hnonneg (z : ℂ) : 0 ≤ diskMapEnergyDensity g (diskExtension u) z :=
     div_nonneg (add_nonneg (metric_inner_self_nonneg g _ _) (metric_inner_self_nonneg g _ _))
       (by norm_num)
   have hle := setIntegral_mono_set hi (Eventually.of_forall hnonneg)
-    (Eventually.of_forall (closedBall_subset_closedBall hρ.1))
+    (Eventually.of_forall (_root_.Metric.closedBall_subset_closedBall hρ.1))
   apply hle.trans (hlocalρ.trans ?_)
   simpa only [mul_assoc] using add_le_add_left (mul_le_mul_of_nonneg_left hD hC.le)
     (riemannianDiskEnergy g u - sInf ((fun w : C(closedDisk, M) => riemannianDiskEnergy g w)
@@ -205,7 +210,6 @@ private theorem integral_annular_energy_eq_sub
     filter_upwards [(measure_eq_zero_iff_ae_notMem).mp (Measure.addHaar_sphere volume b r)]
       with z hz
     have hne : dist z b ≠ r := by simpa only [mem_sphere] using hz
-    apply propext
     change (r ≤ dist z b ∧ dist z b ≤ R) ↔ (dist z b ≤ R ∧ ¬ dist z b ≤ r)
     constructor
     · rintro ⟨hr, hR⟩
@@ -213,7 +217,7 @@ private theorem integral_annular_energy_eq_sub
     · rintro ⟨hR, hr⟩
       exact ⟨(lt_of_not_ge hr).le, hR⟩
   rw [setIntegral_congr_set heq]
-  exact setIntegral_sdiff measurableSet_closedBall hf (closedBall_subset_closedBall hrR)
+  exact setIntegral_sdiff measurableSet_closedBall hf (_root_.Metric.closedBall_subset_closedBall hrR)
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

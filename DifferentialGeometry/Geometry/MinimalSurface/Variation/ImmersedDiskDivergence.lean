@@ -1,22 +1,30 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Topology.Piecewise
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskDivergence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationGerm
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpace
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpaceContinuousBoundary
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Topology.Piecewise
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpaceContinuousBoundary
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
+public import DifferentialGeometry.Geometry.Measure.Area.Positivity
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.ZeroExtension
+public import DifferentialGeometry.Analysis.InnerProductSpace.Conormal
+public import DifferentialGeometry.Geometry.Connection.SourceSectionNaturality
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,20 +32,16 @@ noncomputable section
 
 open Set Filter Bundle _root_.Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation
 open scoped Topology ContDiff _root_.Manifold
 
-namespace DifferentialGeometry.Geometry.ImmersedDiskDivergence
+namespace DifferentialGeometry.Geometry.MinimalSurface.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
-
-def gramA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) : ℝ :=
-  g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1)
 
 def gramB (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) : ℝ :=
   g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z Complex.I)
@@ -45,12 +49,11 @@ def gramB (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) 
 def gramC (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) : ℝ :=
   g.inner (U z) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I)
 
-/-- The area-weighted trace in the original, possibly nonconformal, frame. -/
 def immersedSectionDivergence (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (W : ∀ z, TangentSpace 𝓘(ℝ, E) (U z)) (z : ℂ) : ℝ :=
   (gramC g U z * g.inner (U z)
       (sourceSectionCovariantDerivative g U W z 1) (diskMapPartial U z 1) +
-    gramA g U z * g.inner (U z)
+    diskMapConformalCoefficient g U z * g.inner (U z)
       (sourceSectionCovariantDerivative g U W z Complex.I) (diskMapPartial U z Complex.I) -
     gramB g U z * (g.inner (U z)
       (sourceSectionCovariantDerivative g U W z 1) (diskMapPartial U z Complex.I) +
@@ -66,7 +69,7 @@ def fluxOne (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
 
 def fluxI (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (W : ∀ z, TangentSpace 𝓘(ℝ, E) (U z)) (z : ℂ) : ℝ :=
-  gramA g U z / riemannianAreaDensity g U z *
+  diskMapConformalCoefficient g U z / riemannianAreaDensity g U z *
       g.inner (U z) (W z) (diskMapPartial U z Complex.I) -
     gramB g U z / riemannianAreaDensity g U z *
       g.inner (U z) (W z) (diskMapPartial U z 1)
@@ -75,7 +78,7 @@ omit [FiniteDimensional ℝ E] in
 private theorem smooth_gram (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) :
-    ContDiffOn ℝ ∞ (gramA g U) s ∧ ContDiffOn ℝ ∞ (gramB g U) s ∧
+    ContDiffOn ℝ ∞ (diskMapConformalCoefficient g U) s ∧ ContDiffOn ℝ ∞ (gramB g U) s ∧
       ContDiffOn ℝ ∞ (gramC g U) s := by
   have hp := contMDiffOn_source_partial hs hU (m := ∞) (by simp)
   exact ⟨contDiffOn_sourceSectionPairing g hU (hp 1) (hp 1),
@@ -113,7 +116,7 @@ private theorem covariantPartial_add_right
     funext t
     exact map_add (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (z + t • v)) a b
   rw [heq]
-  exact covDerivAlong_add g (U ∘ line) _ _ 0 (hd a) (hd b)
+  exact Connection.ParallelTransport.Derivative.covDerivAlong_add g (U ∘ line) _ _ 0 (hd a) (hd b)
 
 private theorem inner_secondFundamentalForm_eq_covariantPartial
     (N : TopologicalSpace.Opens ℂ) (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
@@ -172,13 +175,13 @@ def correctionOne (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z
     fderiv ℝ (fun q => gramB g U q / riemannianAreaDensity g U q) z Complex.I
 
 def correctionI (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) : ℝ :=
-  fderiv ℝ (fun q => gramA g U q / riemannianAreaDensity g U q) z Complex.I -
+  fderiv ℝ (fun q => diskMapConformalCoefficient g U q / riemannianAreaDensity g U q) z Complex.I -
     fderiv ℝ (fun q => gramB g U q / riemannianAreaDensity g U q) z 1
 
 def meanDensity (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) :
     TangentSpace 𝓘(ℝ, E) (U z) :=
   (gramC g U z / riemannianAreaDensity g U z) • diskMapCovariantPartial g U z 1 1 +
-    (gramA g U z / riemannianAreaDensity g U z) •
+    (diskMapConformalCoefficient g U z / riemannianAreaDensity g U z) •
       diskMapCovariantPartial g U z Complex.I Complex.I -
     (2 * gramB g U z / riemannianAreaDensity g U z) •
       diskMapCovariantPartial g U z 1 Complex.I +
@@ -210,8 +213,8 @@ private theorem directional_density (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {z : ℂ} (hz : z ∈ s)
     (hi : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) (v : ℂ) :
     fderiv ℝ (riemannianAreaDensity g U) z v =
-      (gramC g U z * fderiv ℝ (gramA g U) z v +
-        gramA g U z * fderiv ℝ (gramC g U) z v -
+      (gramC g U z * fderiv ℝ (diskMapConformalCoefficient g U) z v +
+        diskMapConformalCoefficient g U z * fderiv ℝ (gramC g U) z v -
         2 * gramB g U z * fderiv ℝ (gramB g U) z v) /
           (2 * riemannianAreaDensity g U z) := by
   obtain ⟨hA, hB, hC⟩ := smooth_gram g hs hU
@@ -226,10 +229,52 @@ private theorem directional_density (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   simp only [_root_.smul_apply, _root_.add_apply,
     _root_.sub_apply, smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat, Nat.reduceSub, pow_one]
   change (1 / (2 * riemannianAreaDensity g U z)) *
-    (gramA g U z * fderiv ℝ (gramC g U) z v +
-      gramC g U z * fderiv ℝ (gramA g U) z v -
+    (diskMapConformalCoefficient g U z * fderiv ℝ (gramC g U) z v +
+      gramC g U z * fderiv ℝ (diskMapConformalCoefficient g U) z v -
       (2 * gramB g U z) * fderiv ℝ (gramB g U) z v) = _
   ring
+
+private theorem scalar_density_derivative
+    (A B C J X Y Z T : ℝ) :
+    (C * (2 * X) + A * (2 * T) - 2 * B * (Y + Z)) / (2 * J) =
+      (C * X + A * T - B * (Y + Z)) / J := by
+  ring
+
+private theorem scalar_correction_difference
+    (B C J T V Jx Jy : ℝ) :
+    ((2 * T) * J - C * Jx) / J ^ 2 - ((T + V) * J - B * Jy) / J ^ 2 =
+      ((T - V) * J - C * Jx + B * Jy) / J ^ 2 := by
+  ring
+
+private theorem scalar_mean_pairing
+    (A B C J X V Z L R S T : ℝ) :
+    C / J * X + A / J * V - (2 * B / J) * Z + L * S + R * T =
+      (C * X + A * V - 2 * B * Z) / J + S * L + T * R := by
+  ring
+
+private theorem scalar_trace_pairing
+    (A B C J X Y Z : ℝ) :
+    C / J * X + A / J * Y - (2 * B / J) * Z =
+      (C * X + A * Y - 2 * B * Z) / J := by
+  ring
+
+private theorem linear_trace_pairing
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (L : F →L[ℝ] ℝ) (u v w p q : F) (A B C J l r : ℝ)
+    (hp : L p = 0) (hq : L q = 0) :
+    L ((C / J) • u + (A / J) • v - (2 * B / J) • w + l • p + r • q) =
+      (C * L u + A * L v - 2 * B * L w) / J := by
+  simp only [map_add, map_sub, map_smul, smul_eq_mul, hp, hq, mul_zero, add_zero]
+  exact scalar_trace_pairing A B C J (L u) (L v) (L w)
+
+private theorem bilinear_mean_pairing
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (G : F →L[ℝ] F →L[ℝ] ℝ)
+    (u v w p q t : F) (a b c l r : ℝ) :
+    G (a • u + b • v - c • w + l • p + r • q) t =
+      a * G u t + b * G v t - c * G w t + l * G p t + r * G q t := by
+  simp only [map_add, map_sub, map_smul, _root_.add_apply,
+    _root_.sub_apply, _root_.smul_apply, smul_eq_mul]
 
 private theorem meanDensity_normal
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -237,7 +282,7 @@ private theorem meanDensity_normal
     (hi : ∀ z ∈ s, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z))
     {z : ℂ} (hz : z ∈ s) :
     ∀ v : ℂ, g.inner (U z) (meanDensity g U z) (diskMapPartial U z v) = 0 := by
-  let A := gramA g U z
+  let A := diskMapConformalCoefficient g U z
   let B := gramB g U z
   let C := gramC g U z
   let J := riemannianAreaDensity g U z
@@ -258,19 +303,19 @@ private theorem meanDensity_normal
   have dC := ((hC z hz).contDiffAt (hs.mem_nhds hz)).differentiableAt (by simp)
   have dJ := ((hJsmooth z hz).contDiffAt (hs.mem_nhds hz)).differentiableAt (by simp)
   have hsym := diskMapCovariantPartial_symm g hs hU hz Complex.I 1
-  have hAx : fderiv ℝ (gramA g U) z 1 = 2 * X := by
+  have hAx : fderiv ℝ (diskMapConformalCoefficient g U) z 1 = 2 * X := by
     change fderiv ℝ (fun q => g.inner (U q)
       (diskMapPartial U q 1) (diskMapPartial U q 1)) z _ = _
     rw [fderiv_diskMapMetricPairing g hs hU hz, g.symm (U z) (P 1)]
     change X + X = 2 * X
-    ring
-  have hAy : fderiv ℝ (gramA g U) z Complex.I = 2 * Z := by
+    exact (two_mul X).symm
+  have hAy : fderiv ℝ (diskMapConformalCoefficient g U) z Complex.I = 2 * Z := by
     change fderiv ℝ (fun q => g.inner (U q)
       (diskMapPartial U q 1) (diskMapPartial U q 1)) z _ = _
     rw [fderiv_diskMapMetricPairing g hs hU hz, hsym,
       g.symm (U z) (P 1)]
     change Z + Z = 2 * Z
-    ring
+    exact (two_mul Z).symm
   have hBx : fderiv ℝ (gramB g U) z 1 = Y + Z := by
     change fderiv ℝ (fun q => g.inner (U q)
       (diskMapPartial U q 1) (diskMapPartial U q Complex.I)) z _ = _
@@ -285,39 +330,48 @@ private theorem meanDensity_normal
       (diskMapPartial U q Complex.I) (diskMapPartial U q Complex.I)) z _ = _
     rw [fderiv_diskMapMetricPairing g hs hU hz, g.symm (U z) (P Complex.I)]
     change T + T = 2 * T
-    ring
+    exact (two_mul T).symm
   have hCy : fderiv ℝ (gramC g U) z Complex.I = 2 * Q := by
     change fderiv ℝ (fun q => g.inner (U q)
       (diskMapPartial U q Complex.I) (diskMapPartial U q Complex.I)) z _ = _
     rw [fderiv_diskMapMetricPairing g hs hU hz, g.symm (U z) (P Complex.I)]
     change Q + Q = 2 * Q
-    ring
+    exact (two_mul Q).symm
   have hJx : fderiv ℝ (riemannianAreaDensity g U) z 1 =
       (C * X + A * T - B * (Y + Z)) / J := by
     rw [directional_density g hs hU hz (hi z hz), hAx, hBx, hCx]
     change (C * (2 * X) + A * (2 * T) - 2 * B * (Y + Z)) / (2 * J) = _
-    ring
+    exact scalar_density_derivative A B C J X Y Z T
   have hJy : fderiv ℝ (riemannianAreaDensity g U) z Complex.I =
       (C * Z + A * Q - B * (T + V)) / J := by
     rw [directional_density g hs hU hz (hi z hz), hAy, hBy, hCy]
     change (C * (2 * Z) + A * (2 * Q) - 2 * B * (T + V)) / (2 * J) = _
-    ring
+    exact scalar_density_derivative A B C J Z T V Q
   let Jx := (C * X + A * T - B * (Y + Z)) / J
   let Jy := (C * Z + A * Q - B * (T + V)) / J
   have hL : correctionOne g U z = ((T - V) * J - C * Jx + B * Jy) / J ^ 2 := by
     rw [correctionOne, directional_div dC dJ hJ, directional_div dB dJ hJ,
       hCx, hBy, hJx, hJy]
     change ((2 * T) * J - C * Jx) / J ^ 2 - ((T + V) * J - B * Jy) / J ^ 2 = _
-    ring
+    exact scalar_correction_difference B C J T V Jx Jy
   have hR : correctionI g U z = ((Z - Y) * J - A * Jy + B * Jx) / J ^ 2 := by
     rw [correctionI, directional_div dA dJ hJ, directional_div dB dJ hJ,
       hAy, hBx, hJx, hJy]
     change ((2 * Z) * J - A * Jy) / J ^ 2 - ((Y + Z) * J - B * Jx) / J ^ 2 = _
-    ring
+    rw [add_comm Y Z]
+    exact scalar_correction_difference B A J Z Y Jy Jx
   have hcancel := scalar_normal_cancellation A B C J X Y Z T V Q hJ hJsq
+  have hpair (t : TangentSpace 𝓘(ℝ, E) (U z)) : g.inner (U z) (meanDensity g U z) t =
+      C / J * g.inner (U z) (H 1 1) t +
+      A / J * g.inner (U z) (H Complex.I Complex.I) t -
+      (2 * B / J) * g.inner (U z) (H 1 Complex.I) t +
+      correctionOne g U z * g.inner (U z) (P 1) t +
+      correctionI g U z * g.inner (U z) (P Complex.I) t :=
+    bilinear_mean_pairing (g.inner (U z)) (H 1 1) (H Complex.I Complex.I)
+      (H 1 Complex.I) (P 1) (P Complex.I) t (C / J) (A / J) (2 * B / J)
+      (correctionOne g U z) (correctionI g U z)
   have h1 : g.inner (U z) (meanDensity g U z) (P 1) = 0 := by
-    simp only [meanDensity, map_add, map_sub, map_smul, _root_.add_apply,
-      _root_.sub_apply, _root_.smul_apply, smul_eq_mul]
+    refine (hpair (P 1)).trans ?_
     rw [g.symm (U z) (P Complex.I) (P 1), hL, hR]
     change C / J * X + A / J * V - (2 * B / J) * Z +
       (((T - V) * J - C * Jx + B * Jy) / J ^ 2) * A +
@@ -325,11 +379,11 @@ private theorem meanDensity_normal
     calc
       _ = (C * X + A * V - 2 * B * Z) / J +
           A * (((T - V) * J - C * Jx + B * Jy) / J ^ 2) +
-          B * (((Z - Y) * J - A * Jy + B * Jx) / J ^ 2) := by ring
+          B * (((Z - Y) * J - A * Jy + B * Jx) / J ^ 2) :=
+        scalar_mean_pairing A B C J X V Z _ _ A B
       _ = 0 := hcancel.1
   have hI : g.inner (U z) (meanDensity g U z) (P Complex.I) = 0 := by
-    simp only [meanDensity, map_add, map_sub, map_smul, _root_.add_apply,
-      _root_.sub_apply, _root_.smul_apply, smul_eq_mul]
+    refine (hpair (P Complex.I)).trans ?_
     rw [hL, hR]
     change C / J * Y + A / J * Q - (2 * B / J) * T +
       (((T - V) * J - C * Jx + B * Jy) / J ^ 2) * B +
@@ -337,7 +391,8 @@ private theorem meanDensity_normal
     calc
       _ = (C * Y + A * Q - 2 * B * T) / J +
           B * (((T - V) * J - C * Jx + B * Jy) / J ^ 2) +
-          C * (((Z - Y) * J - A * Jy + B * Jx) / J ^ 2) := by ring
+          C * (((Z - Y) * J - A * Jy + B * Jx) / J ^ 2) :=
+        scalar_mean_pairing A B C J Y Q T _ _ B C
       _ = 0 := hcancel.2
   intro v
   have hv : v = v.re • (1 : ℂ) + v.im • Complex.I := by
@@ -358,8 +413,8 @@ def inducedMeanTrace (N : TopologicalSpace.Opens ℂ)
     TangentSpace 𝓘(ℝ, E) (U z) :=
   let gN := g.pullback (fun q : N => U q) hU hi
   let II := secondFundamentalFormAmbientAt gN g (fun q : N => U q) z
-  (gramA g U z * gramC g U z - gramB g U z ^ 2)⁻¹ •
-    (gramC g U z • II (1 : ℂ) (1 : ℂ) + gramA g U z • II Complex.I Complex.I -
+  (diskMapConformalCoefficient g U z * gramC g U z - gramB g U z ^ 2)⁻¹ •
+    (gramC g U z • II (1 : ℂ) (1 : ℂ) + diskMapConformalCoefficient g U z • II Complex.I Complex.I -
       (2 * gramB g U z) • II (1 : ℂ) Complex.I)
 
 private theorem meanDensity_eq_zero_of_inducedMeanTrace_eq_zero
@@ -383,9 +438,9 @@ private theorem meanDensity_eq_zero_of_inducedMeanTrace_eq_zero
     exact (congrArg (fun L : ℂ →L[ℝ] E => Function.Injective L) hdf).mp (hi ⟨q, hq⟩)
   have hJ : 0 < riemannianAreaDensity g U z :=
     riemannianAreaDensity_pos_of_injective_mfderiv g (hion z z.property)
-  have hdet : gramA g U z * gramC g U z - gramB g U z ^ 2 ≠ 0 :=
+  have hdet : diskMapConformalCoefficient g U z * gramC g U z - gramB g U z ^ 2 ≠ 0 :=
     ne_of_gt (Real.sqrt_pos.mp hJ)
-  have hS : gramC g U z • II (1 : ℂ) (1 : ℂ) + gramA g U z • II Complex.I Complex.I -
+  have hS : gramC g U z • II (1 : ℂ) (1 : ℂ) + diskMapConformalCoefficient g U z • II Complex.I Complex.I -
       (2 * gramB g U z) • II (1 : ℂ) Complex.I = 0 := by
     exact (smul_eq_zero.mp hmean).resolve_left (inv_ne_zero hdet)
   have hnormal := meanDensity_normal g N.isOpen hUon hion z.property
@@ -394,28 +449,20 @@ private theorem meanDensity_eq_zero_of_inducedMeanTrace_eq_zero
   have hSinner := congrArg (g.inner (U z) (meanDensity g U z)) hS
   simp only [map_add, map_sub, map_smul, map_zero, smul_eq_mul] at hSinner
   have hzero : g.inner (U z) (meanDensity g U z) (meanDensity g U z) = 0 := by
-    change g.inner (U z) (meanDensity g U z)
-      ((gramC g U z / riemannianAreaDensity g U z) • diskMapCovariantPartial g U z 1 1 +
-        (gramA g U z / riemannianAreaDensity g U z) •
-          diskMapCovariantPartial g U z Complex.I Complex.I -
-        (2 * gramB g U z / riemannianAreaDensity g U z) •
-          diskMapCovariantPartial g U z 1 Complex.I +
-        correctionOne g U z • diskMapPartial U z 1 +
-        correctionI g U z • diskMapPartial U z Complex.I) = 0
-    simp only [map_add, map_sub, map_smul, smul_eq_mul, hnormal, mul_zero, add_zero]
-    rw [← hpair 1 1, ← hpair Complex.I Complex.I, ← hpair 1 Complex.I]
-    change gramC g U z / riemannianAreaDensity g U z *
-        g.inner (U z) (meanDensity g U z) (II (1 : ℂ) (1 : ℂ)) +
-      gramA g U z / riemannianAreaDensity g U z *
-        g.inner (U z) (meanDensity g U z) (II Complex.I Complex.I) -
-      (2 * gramB g U z / riemannianAreaDensity g U z) *
-        g.inner (U z) (meanDensity g U z) (II (1 : ℂ) Complex.I) = 0
-    calc
-      _ = (gramC g U z * g.inner (U z) (meanDensity g U z) (II (1 : ℂ) (1 : ℂ)) +
-          gramA g U z * g.inner (U z) (meanDensity g U z) (II Complex.I Complex.I) -
-          2 * gramB g U z * g.inner (U z) (meanDensity g U z) (II (1 : ℂ) Complex.I)) /
-            riemannianAreaDensity g U z := by ring
-      _ = 0 := by rw [hSinner]; simp
+    have htrace := linear_trace_pairing (g.inner (U z) (meanDensity g U z))
+      (diskMapCovariantPartial g U z 1 1)
+      (diskMapCovariantPartial g U z Complex.I Complex.I)
+      (diskMapCovariantPartial g U z 1 Complex.I)
+      (diskMapPartial U z 1) (diskMapPartial U z Complex.I)
+      (diskMapConformalCoefficient g U z) (gramB g U z) (gramC g U z) (riemannianAreaDensity g U z)
+      (correctionOne g U z) (correctionI g U z) (hnormal 1) (hnormal Complex.I)
+    change g.inner (U z) (meanDensity g U z) (meanDensity g U z) = _ at htrace
+    rw [htrace, ← hpair 1 1, ← hpair Complex.I Complex.I, ← hpair 1 Complex.I]
+    change (gramC g U z * g.inner (U z) (meanDensity g U z) (II (1 : ℂ) (1 : ℂ)) +
+      diskMapConformalCoefficient g U z * g.inner (U z) (meanDensity g U z) (II Complex.I Complex.I) -
+      2 * gramB g U z * g.inner (U z) (meanDensity g U z) (II (1 : ℂ) Complex.I)) /
+        riemannianAreaDensity g U z = 0
+    rw [hSinner, zero_div]
   by_contra hn
   exact (ne_of_gt (g.pos (U z) (meanDensity g U z) hn)) hzero
 
@@ -487,9 +534,6 @@ private theorem complexDivergence_flux
   simp only [div_eq_mul_inv]
   ring
 
-/-- On the actual minimal immersion, the divergence of its inverse-Gram flux
-equals the area-weighted ambient derivative trace. This identity is local and
-does not impose boundary regularity or zero boundary flux. -/
 theorem complexDivergence_flux_eq_immersedSectionDivergence_of_mean_zero
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
@@ -560,9 +604,6 @@ private theorem integral_immersedSectionDivergence_of_meanDensity_zero
         mul_zero, sub_zero, zero_mul, add_zero]
     rw [hzero, intervalIntegral.integral_zero]
 
-/-- Fixed boundary sections have zero integrated area-weighted divergence on a
-minimal immersed disk, in its original parametrization.  The mean vector uses
-the canonical pullback metric and the actual inverse Gram matrix. -/
 theorem integral_immersedSectionDivergence_eq_zero
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
@@ -584,9 +625,6 @@ theorem integral_immersedSectionDivergence_eq_zero
 
 abbrev diskInterior : TopologicalSpace.Opens ℂ := ⟨Metric.ball 0 1, Metric.isOpen_ball⟩
 
-/-- The mean vector may be supplied on the canonical open disk itself.  The
-larger neighborhood is used only to control the actual flux through the outer
-boundary; no second-fundamental-form restriction identity is assumed. -/
 theorem integral_immersedSectionDivergence_eq_zero_of_interior_mean
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
@@ -609,16 +647,13 @@ theorem integral_immersedSectionDivergence_eq_zero_of_interior_mean
   exact meanDensity_eq_zero_of_inducedMeanTrace_eq_zero diskInterior g U hUD hiD
     ⟨z, hz⟩ (hmean ⟨z, hz⟩)
 
-/-- Actual covariant acceleration of the time tracks of the same variation. -/
 def actualTimeAcceleration
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (F : ℝ × ℂ → M) (z : ℂ) :
     TangentSpace 𝓘(ℝ, E) (F (0, z)) :=
   covDerivAlong g (fun t => F (t, z))
     (fun t => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => F (r, z)) t (1 : ℝ)) 0
 
-/-- Fixed time tracks at the boundary remove the actual acceleration term in
-the second area variation, without conformality of the original disk. -/
-theorem integral_actual_acceleration_eq_zero
+theorem integral_acceleration_eq_zero
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (F : ℝ × ℂ → M)
     (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => F (0, q)))
@@ -640,9 +675,7 @@ theorem integral_actual_acceleration_eq_zero
   exact centralVariationAcceleration_eq_zero_of_eventually_constant g
     (fun t (_ : ℝ) => F (t, z)) 0 (F (0, z)) (hfix z hz)
 
-/-- The original-parametrization acceleration cancellation consumes the mean
-vector on the same canonical disk interior as the actual stationarity producer. -/
-theorem integral_actual_acceleration_eq_zero_of_interior_mean
+theorem integral_acceleration_eq_zero_of_interior_mean
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (F : ℝ × ℂ → M)
     (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => F (0, q)))
@@ -668,13 +701,13 @@ theorem integral_actual_acceleration_eq_zero_of_interior_mean
   exact centralVariationAcceleration_eq_zero_of_eventually_constant g
     (fun t (_ : ℝ) => F (t, z)) 0 (F (0, z)) (hfix z hz)
 
-end DifferentialGeometry.Geometry.ImmersedDiskDivergence
+end DifferentialGeometry.Geometry.MinimalSurface.Variation
 
-namespace DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
+namespace DifferentialGeometry.Geometry.MinimalSurface.Variation
 
-open Set Filter Bundle _root_.Manifold DifferentialGeometry
+open Set Filter _root_.Bundle _root_.Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped _root_.Topology ContDiff _root_.Manifold
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -695,10 +728,8 @@ def densityWithin (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
 def ambientPartialWithin (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (S : Set ℂ) (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p)
     (z v : ℂ) : TangentSpace 𝓘(ℝ, E) (U z) :=
-  (leviCivitaConnectionOfMetric g) Y (U z) (partialWithin (E := E) U S z v)
+  (leviCivitaConnection g) Y (U z) (partialWithin (E := E) U S z v)
 
-/-- The extension uses first derivatives of the sheet and the actual ambient
-Levi-Civita derivative of the supplied field, not boundary second derivatives. -/
 def ambientDivergenceWithin (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (S : Set ℂ) (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) (z : ℂ) : ℝ :=
   (gramWithin g U S z Complex.I Complex.I * g.inner (U z)
@@ -732,7 +763,7 @@ private theorem partialWithin_contMDiff_zero {U : ℂ → M} {S : Set ℂ}
   have hv : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 0
       (fun z => (TotalSpace.mk' ℂ z v : TangentBundle 𝓘(ℝ, ℂ) ℂ)) := by
     intro z
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     simpa only [trivializationAt_model_space_apply] using
       (contMDiffAt_const : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) 0 (fun _ : ℂ => v) z)
@@ -756,11 +787,11 @@ private theorem pairing_contDiff_zero
     · exact (g.contMDiff.contMDiffAt.of_le (by simp)).comp_contMDiffWithinAt z (hU z hz)
     · exact hW z hz
     · exact hZ z hz
-  exact (contMDiffWithinAt_totalSpace.mp h).2.contDiffWithinAt
+  exact (contMDiffWithinAt_totalSpace_iff.mp h).2.contDiffWithinAt
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem densityWithin_pos
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {S : Set ℂ} {z : ℂ}
     (hi : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U S z)) :
@@ -777,9 +808,6 @@ private theorem densityWithin_pos
   exact Real.sqrt_pos.mpr (Matrix.posDef_gram_of_linearIndependent hli).det_pos
 
 omit [T2Space M] in
-/-- Actual stress and actual first-order ambient divergence are continuous
-on a one-sided C¹ immersed source. `UniqueMDiffOn` holds for the closed half-plane.
-No extension of second derivatives or of the second fundamental form is used. -/
 theorem continuousOn_stress_and_ambientDivergenceWithin
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) {S : Set ℂ}
     (hS : UniqueMDiffOn 𝓘(ℝ, ℂ) S)
@@ -790,15 +818,15 @@ theorem continuousOn_stress_and_ambientDivergenceWithin
       (fun p => TotalSpace.mk' E p (Y p))) :
     ContinuousOn (stressWithin g U S Y) S ∧
       ContinuousOn (ambientDivergenceWithin g U S Y) S := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hU0 := hU.of_le (by simp : (0 : WithTop ℕ∞) ≤ 1)
   have hT := partialWithin_contMDiff_zero hS hU
   have hDY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E →L[ℝ] E)) ∞
-      (fun p => (⟨p, (leviCivitaConnectionOfMetric g) Y p⟩ :
+      (fun p => (⟨p, (leviCivitaConnection g) Y p⟩ :
         TotalSpace (E →L[ℝ] E)
           (fun p => TangentSpace 𝓘(ℝ, E) p →L[ℝ] TangentSpace 𝓘(ℝ, E) p))) := by
     rw [← contMDiffOn_univ]
-    exact (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally g
+    exact (leviCivitaConnection_contMDiffCovariantDerivativeLocally g
       isOpen_univ).contMDiff (by simpa using hY.contMDiffOn)
   have hN (v : ℂ) : ContMDiffOn 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) 0
       (fun z => TotalSpace.mk' E (U z) (ambientPartialWithin g U S Y z v)) S :=
@@ -827,46 +855,7 @@ theorem continuousOn_stress_and_ambientDivergenceWithin
       ((hG 1 1).mul (hQ Complex.I Complex.I))).sub
         ((hG 1 Complex.I).mul ((hQ 1 Complex.I).add (hQ Complex.I 1)))).div hJ hJ0
 
-private theorem sourceSectionCovariantDerivative_ambient
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {z : ℂ}
-    (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U z)
-    (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p)
-    (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
-      (fun p => TotalSpace.mk' E p (Y p))) (v : ℂ) :
-    sourceSectionCovariantDerivative g U (fun q => Y (U q)) z v =
-      (leviCivitaConnectionOfMetric g) Y (U z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) := by
-  let line : ℝ → ℂ := fun t => z + t • v
-  have hl : ContDiff ℝ ∞ line := contDiff_const.add (contDiff_id.smul contDiff_const)
-  have hγ : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 (fun t => U (line t)) 0 :=
-    (show ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U (line 0) by simpa [line] using hU).comp 0
-      (hl.contMDiff.contMDiffAt.of_le (by simp))
-  have hX : MDifferentiableAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E))
-      (fun p => TotalSpace.mk' E p (Y p)) (U (line 0)) :=
-    hY.mdifferentiable (by simp) (U (line 0))
-  have hvel : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t => U (line t)) 0 (1 : ℝ) : E) =
-      mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v :=
-    source_mfderiv_line (I := 𝓘(ℝ, E)) (r := U)
-      (hU.mdifferentiableAt (by simp)) v
-  have hchain :
-      (covDerivAlong (I := 𝓘(ℝ, E)) g (fun t => U (line t))
-        (fun t => Y (U (line t))) 0 : E) =
-      (leviCivitaConnectionOfMetric g) Y (U (line 0))
-        (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t => U (line t)) 0 (1 : ℝ)) :=
-    covDerivAlong_eq_leviCivita_of_eventuallyEq (I := 𝓘(ℝ, E))
-      (X := Y) (V := fun t => Y (U (line t)))
-      g (fun t => U (line t)) 0 hγ hX (Eventually.of_forall (fun _ => rfl))
-  change (covDerivAlong (I := 𝓘(ℝ, E)) g (fun t => U (line t))
-    (fun t => Y (U (line t))) 0 : E) = _
-  rw [hchain, hvel]
-  let A : M → E →L[ℝ] E := fun p => (leviCivitaConnectionOfMetric g) Y p
-  change A (U (line 0)) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) =
-    A (U z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v)
-  have hline0 : line 0 = z := by simp only [line, zero_smul, add_zero]
-  rw [hline0]
-
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The same within-defined stress is smooth on every actual smooth immersed
-interior patch. This supplies the interior C¹ input to the seam-limit theorem. -/
 theorem contDiffOn_stressWithin_of_smooth_interior
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) {S : Set ℂ} (hNS : (N : Set ℂ) ⊆ interior S)
@@ -886,7 +875,7 @@ theorem contDiffOn_stressWithin_of_smooth_interior
         ℂ →L[ℝ] E) = mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q :=
       DifferentialGeometry.mfderiv_restrict_open U N ⟨q, hq⟩
     exact (congrArg (fun L : ℂ →L[ℝ] E => Function.Injective L) hdf).mp (hi ⟨q, hq⟩)
-  have hflux := DifferentialGeometry.Geometry.ImmersedDiskDivergence.smooth_flux g N.isOpen hUon hion
+  have hflux := DifferentialGeometry.Geometry.MinimalSurface.Variation.smooth_flux g N.isOpen hUon hion
     (hY.comp_contMDiffOn hUon)
   refine (hflux.1.prodMk hflux.2).congr ?_
   intro q hq
@@ -895,12 +884,10 @@ theorem contDiffOn_stressWithin_of_smooth_interior
       (mfderivWithin_of_mem_nhds (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, E)) (f := U)
         (mem_interior_iff_mem_nhds.mp (hNS hq)))
   simp only [stressWithin, gramWithin, densityWithin, hw,
-    DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxOne, DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxI,
-    DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramA, DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramB,
-    DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramC, riemannianAreaDensity, diskMapPartial]
+    DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxOne, DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxI,
+    DifferentialGeometry.Geometry.diskMapConformalCoefficient, DifferentialGeometry.Geometry.MinimalSurface.Variation.gramB,
+    DifferentialGeometry.Geometry.MinimalSurface.Variation.gramC, riemannianAreaDensity, diskMapPartial]
 
-/-- The genuine continuous first-order expression equals the actual interior
-stress divergence when the same induced immersion has zero mean trace. -/
 theorem complexDivergence_eq_ambientDivergenceWithin_of_mean_zero
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) {S : Set ℂ} (hNS : (N : Set ℂ) ⊆ interior S)
@@ -910,7 +897,7 @@ theorem complexDivergence_eq_ambientDivergenceWithin_of_mean_zero
     (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p)
     (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun p => TotalSpace.mk' E p (Y p)))
-    (z : N) (hmean : DifferentialGeometry.Geometry.ImmersedDiskDivergence.inducedMeanTrace N g U hU hi z = 0) :
+    (z : N) (hmean : DifferentialGeometry.Geometry.MinimalSurface.Variation.inducedMeanTrace N g U hU hi z = 0) :
     DifferentialGeometry.Analysis.complexDivergence
       (fun q => (stressWithin g U S Y q).1) (fun q => (stressWithin g U S Y q).2) z =
       ambientDivergenceWithin g U S Y z := by
@@ -925,30 +912,30 @@ theorem complexDivergence_eq_ambientDivergenceWithin_of_mean_zero
         (mem_interior_iff_mem_nhds.mp (hNS hq)))
   have hnear (k : ℝ × ℝ → ℝ) :
       (fun q => k (stressWithin g U S Y q)) =ᶠ[𝓝 (z : ℂ)]
-      (fun q => k (DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxOne g U (fun p => Y (U p)) q,
-        DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxI g U (fun p => Y (U p)) q)) := by
+      (fun q => k (DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxOne g U (fun p => Y (U p)) q,
+        DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxI g U (fun p => Y (U p)) q)) := by
     filter_upwards [N.isOpen.mem_nhds z.property] with q hq
     simp only [stressWithin, gramWithin, densityWithin, hw q hq,
-      DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxOne, DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxI,
-      DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramA, DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramB,
-      DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramC, riemannianAreaDensity, diskMapPartial]
-  have hdiv := DifferentialGeometry.Geometry.ImmersedDiskDivergence.complexDivergence_flux_eq_immersedSectionDivergence_of_mean_zero
+      DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxOne, DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxI,
+      DifferentialGeometry.Geometry.diskMapConformalCoefficient, DifferentialGeometry.Geometry.MinimalSurface.Variation.gramB,
+      DifferentialGeometry.Geometry.MinimalSurface.Variation.gramC, riemannianAreaDensity, diskMapPartial]
+  have hdiv := DifferentialGeometry.Geometry.MinimalSurface.Variation.complexDivergence_flux_eq_immersedSectionDivergence_of_mean_zero
     N g U hU hi hW z hmean
   unfold DifferentialGeometry.Analysis.complexDivergence
   rw [(hnear Prod.fst).fderiv_eq, (hnear Prod.snd).fderiv_eq]
   change DifferentialGeometry.Analysis.complexDivergence
-    (DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxOne g U (fun p => Y (U p)))
-    (DifferentialGeometry.Geometry.ImmersedDiskDivergence.fluxI g U (fun p => Y (U p))) z = _
+    (DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxOne g U (fun p => Y (U p)))
+    (DifferentialGeometry.Geometry.MinimalSurface.Variation.fluxI g U (fun p => Y (U p))) z = _
   rw [hdiv]
   have hzU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U z :=
     (hUon.contMDiffAt (N.isOpen.mem_nhds z.property)).of_le (by simp)
-  simp only [DifferentialGeometry.Geometry.ImmersedDiskDivergence.immersedSectionDivergence,
+  simp only [DifferentialGeometry.Geometry.MinimalSurface.Variation.immersedSectionDivergence,
     ambientDivergenceWithin, gramWithin, densityWithin, ambientPartialWithin, hw z z.property,
     sourceSectionCovariantDerivative_ambient g hzU Y hY,
-    DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramA, DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramB,
-    DifferentialGeometry.Geometry.ImmersedDiskDivergence.gramC, riemannianAreaDensity, diskMapPartial]
+    DifferentialGeometry.Geometry.diskMapConformalCoefficient, DifferentialGeometry.Geometry.MinimalSurface.Variation.gramB,
+    DifferentialGeometry.Geometry.MinimalSurface.Variation.gramC, riemannianAreaDensity, diskMapPartial]
 
-end DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
+end DifferentialGeometry.Geometry.MinimalSurface.Variation
 
 set_option autoImplicit false
 
@@ -957,11 +944,10 @@ noncomputable section
 open MeasureTheory Set Filter
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+namespace DifferentialGeometry.Geometry.MinimalSurface.Variation
 
-open Set Filter Bundle _root_.Manifold MeasureTheory DifferentialGeometry
+open Set Filter _root_.Bundle _root_.Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
 open scoped _root_.Topology ContDiff _root_.Manifold
 
 abbrev upperClosed : Set ℂ := {z | 0 ≤ z.im}
@@ -979,7 +965,6 @@ private theorem trace_pair_eq_diagonal (L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ))
   rw [hL, map_add, LinearMap.trace_smulRight, LinearMap.trace_smulRight]
   rfl
 
-/-- Exact trace transport for the literal coordinate map `(s,n) ↦ s+nI`. -/
 theorem trace_fderiv_comp_equivRealProd
     {β : ℂ → ℝ × ℝ} {p : ℝ × ℝ}
     (hβ : DifferentiableAt ℝ β (Complex.equivRealProdCLM.symm p)) :
@@ -1003,8 +988,6 @@ theorem trace_fderiv_comp_equivRealProd
     simp [Complex.equivRealProdCLM_symm_apply]
   rw [h1, hI]
 
-/-- Lebesgue measure transport is exactly the complex volume-preserving real-pair
-coordinate equivalence, with no extra factor. -/
 theorem integral_upper_eq_real_pair (D : ℂ → ℝ) :
     (∫ z in upperOpen, D z) =
       ∫ p in (univ : Set ℝ) ×ˢ Ioi (0 : ℝ), D (Complex.equivRealProdCLM.symm p) := by
@@ -1023,8 +1006,6 @@ theorem integral_upper_eq_real_pair (D : ℂ → ℝ) :
   rw [hs, hmap] at hi
   exact hi.symm
 
-/-- Complex-coordinate form of the genuine C¹ seam-limit identity. The actual
-trace and measure transports are proved, not assumed as inputs. -/
 theorem integral_complex_divergence_extension_eq_boundary
     (β : ℂ → ℝ × ℝ) (D : ℂ → ℝ)
     (hβ : ContinuousOn β upperClosed)
@@ -1053,8 +1034,6 @@ theorem integral_complex_divergence_extension_eq_boundary
   simpa only [Function.comp_apply, e, Complex.equivRealProdCLM_symm_apply,
     Complex.ofReal_zero, zero_mul, add_zero] using h
 
-/-- Source localization, rather than compact target support, supplies compact
-support of the stress. No continuity is needed for this support statement. -/
 theorem hasCompactSupport_ball_indicator {F : Type*} [Zero F]
     (f : ℂ → F) (p : ℂ) (r : ℝ) : HasCompactSupport ((Metric.ball p r).indicator f) := by
   classical
@@ -1099,14 +1078,27 @@ private theorem contDiffOn_ball_indicator_of_collar
       f =ᶠ[𝓝[S ∩ Metric.closedBall p r] q] (fun _ => 0)) :
     ContDiffOn ℝ 1 ((Metric.ball p r).indicator f) S := by
   classical
+  have hzero : ∀ z ∈ (S ∩ Metric.ball p r) ∩ frontier (Metric.ball p r),
+      f z = 0 ∧ fderiv ℝ f z = 0 := by
+    intro z hz
+    by_cases hr : 0 < r
+    · have hzs : dist z p = r := by
+        simpa only [Metric.mem_sphere, frontier_ball p hr.ne'] using hz.2
+      exact absurd hz.1.2 (by
+        rw [Metric.mem_ball]
+        linarith)
+    · have hball : Metric.ball p r = ∅ := Metric.ball_eq_empty.mpr (le_of_not_gt hr)
+      rw [hball] at hz
+      exact (by simpa using hz.1.2 : False).elim
+  have hinside : ContDiffOn ℝ 1 ((Metric.ball p r).indicator f)
+      (S ∩ Metric.ball p r) :=
+    (DifferentialGeometry.Analysis.contDiffOn_indicator_of_frontier_firstJet_zero
+      (hS.inter Metric.isOpen_ball) Metric.isOpen_ball hf hzero).1
   intro q hq
   apply ContDiffAt.contDiffWithinAt
   by_cases hqb : q ∈ Metric.ball p r
-  · have heq : (Metric.ball p r).indicator f =ᶠ[𝓝 q] f := by
-      filter_upwards [Metric.isOpen_ball.mem_nhds hqb] with z hz
-      exact indicator_of_mem hz f
-    exact ((hf q ⟨hq, hqb⟩).contDiffAt
-      ((hS.inter Metric.isOpen_ball).mem_nhds ⟨hq, hqb⟩)).congr_of_eventuallyEq heq
+  · exact (hinside q ⟨hq, hqb⟩).contDiffAt
+      ((hS.inter Metric.isOpen_ball).mem_nhds ⟨hq, hqb⟩)
   · have heq : (Metric.ball p r).indicator f =ᶠ[𝓝 q] (fun _ => 0) := by
       by_cases hqc : q ∈ Metric.closedBall p r
       · have hqs : q ∈ Metric.sphere p r := by
@@ -1130,9 +1122,6 @@ private theorem complexDivergence_congr_eventually
   have hsnd : (fun q => (β q).2) =ᶠ[𝓝 z] (fun q => (γ q).2) := h.fun_comp Prod.snd
   rw [hfst.fderiv_eq, hsnd.fderiv_eq]
 
-/-- A local half-disk suffices. The stress is extended by zero across its
-artificial circular boundary using the actual zero collar; it need not be
-defined by an immersion on the rest of the half-plane. -/
 theorem integral_local_complex_divergence_extension_eq_boundary
     (p : ℂ) {r : ℝ} (hr : 0 < r) (β : ℂ → ℝ × ℝ) (D : ℂ → ℝ)
     (hβ : ContinuousOn β (upperClosed ∩ Metric.closedBall p r))
@@ -1200,19 +1189,16 @@ private theorem ambientDerivative_eq_zero_off_tsupport
     (Y : ∀ x : M, TangentSpace 𝓘(ℝ, E) x)
     (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun x => TotalSpace.mk' E x (Y x)))
-    {x : M} (hx : x ∉ tsupport Y) : (leviCivitaConnectionOfMetric g) Y x = 0 := by
-  have h := (leviCivitaConnectionOfMetric g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+    {x : M} (hx : x ∉ tsupport Y) : (leviCivitaConnection g) Y x = 0 := by
+  have h := (leviCivitaConnection g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     (hY.mdifferentiable (by simp) x) (mdifferentiableAt_zeroSection ..) univ_mem
     (notMem_tsupport_iff_eventuallyEq.mp hx)
-  change (leviCivitaConnectionOfMetric g) Y x =
-    (leviCivitaConnectionOfMetric g) (0 : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) x at h
-  rw [(leviCivitaConnectionOfMetric g).zero] at h
+  change (leviCivitaConnection g) Y x =
+    (leviCivitaConnection g) (0 : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) x at h
+  rw [(leviCivitaConnection g).zero] at h
   exact h
 
 omit [T2Space M] in
-/-- The actual target support avoidance supplied by the cutoff construction
-forces both stress and the first-order divergence expression to vanish on a
-source collar. It does not assume any second boundary derivative. -/
 theorem stress_and_divergence_zero_on_source_collar
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (S : Set ℂ)
     (Y : ∀ x : M, TangentSpace 𝓘(ℝ, E) x)
@@ -1238,8 +1224,6 @@ theorem stress_and_divergence_zero_on_source_collar
       _root_.zero_apply, map_zero, mul_zero, add_zero, sub_self, zero_div]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- Gram stress equals actual conormal flux per seam arclength, and reversing
-the inward conormal produces exactly the outward sign in the half-plane formula. -/
 theorem gram_stress_eq_inward_and_outward_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
     (T N V : TangentSpace 𝓘(ℝ, E) x) (hT : T ≠ 0)
@@ -1251,24 +1235,13 @@ theorem gram_stress_eq_inward_and_outward_flux
     (a * g.inner x V N - b * g.inner x V T) / J = Real.sqrt a * g.inner x V ν ∧
       -((a * g.inner x V N - b * g.inner x V T) / J) =
         Real.sqrt a * g.inner x V (-ν) := by
-  dsimp only
-  have ha : Real.sqrt (g.inner x T T) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (g.pos x T hT))
-  have hJ : Real.sqrt (g.inner x T T * g.inner x N N - g.inner x T N ^ 2) ≠ 0 :=
-    ne_of_gt (Real.sqrt_pos.mpr hdet)
-  have hin : (g.inner x T T * g.inner x V N - g.inner x T N * g.inner x V T) /
-      Real.sqrt (g.inner x T T * g.inner x N N - g.inner x T N ^ 2) =
-      Real.sqrt (g.inner x T T) * g.inner x V
-        ((Real.sqrt (g.inner x T T) *
-          Real.sqrt (g.inner x T T * g.inner x N N - g.inner x T N ^ 2))⁻¹ •
-            (g.inner x T T • N - g.inner x T N • T)) := by
-    simp only [map_smul, map_sub, smul_eq_mul]
-    field_simp [ha, hJ]
-  refine ⟨hin, ?_⟩
-  rw [hin, map_neg, mul_neg]
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.gramStress_eq_sqrt_gram_mul_inner_conormal_of_bilinear_form
+    (F := TangentSpace 𝓘(ℝ, E) x) (B := g.inner x)
+    (fun v w => g.symm x v w) T N V (g.pos x T hT) hdet
+  refine ⟨h.2.2.2, ?_⟩
+  rw [h.2.2.2, map_neg, mul_neg]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The Gram formula is a genuine unit conormal: it is perpendicular to the
-seam tangent and has positive pairing with the inward coordinate derivative. -/
 theorem gram_inward_conormal_geometry
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
     (T N : TangentSpace 𝓘(ℝ, E) x) (hT : T ≠ 0)
@@ -1278,47 +1251,11 @@ theorem gram_inward_conormal_geometry
     let J := Real.sqrt (a * g.inner x N N - b ^ 2)
     let ν := (Real.sqrt a * J)⁻¹ • (a • N - b • T)
     g.inner x ν ν = 1 ∧ g.inner x ν T = 0 ∧ 0 < g.inner x ν N := by
-  let a := g.inner x T T
-  let b := g.inner x T N
-  let Δ := a * g.inner x N N - b ^ 2
-  let d := Real.sqrt a * Real.sqrt Δ
-  let Q := a • N - b • T
-  have ha : 0 < a := g.pos x T hT
-  have hΔ : 0 < Δ := hdet
-  have hd : 0 < d := mul_pos (Real.sqrt_pos.mpr ha) (Real.sqrt_pos.mpr hΔ)
-  have hd2 : d ^ 2 = a * Δ := by
-    dsimp only [d]
-    rw [mul_pow, Real.sq_sqrt ha.le, Real.sq_sqrt hΔ.le]
-  have hNT : g.inner x N T = b := g.symm x N T
-  have hQT : g.inner x Q T = 0 := by
-    simp only [Q, map_sub, map_smul, _root_.sub_apply,
-      _root_.smul_apply, smul_eq_mul, hNT]
-    change a * b - b * a = 0
-    ring
-  have hQN : g.inner x Q N = Δ := by
-    simp only [Q, map_sub, map_smul, _root_.sub_apply,
-      _root_.smul_apply, smul_eq_mul]
-    change a * g.inner x N N - b * b = Δ
-    dsimp [Δ]
-    ring
-  have hQQ : g.inner x Q Q = a * Δ := by
-    change g.inner x Q (a • N - b • T) = a * Δ
-    rw [map_sub, map_smul, map_smul, hQN, hQT]
-    simp only [smul_eq_mul, mul_zero, sub_zero]
-  change g.inner x (d⁻¹ • Q) (d⁻¹ • Q) = 1 ∧
-    g.inner x (d⁻¹ • Q) T = 0 ∧ 0 < g.inner x (d⁻¹ • Q) N
-  have hscale (v : TangentSpace 𝓘(ℝ, E) x) :
-      g.inner x (d⁻¹ • Q) v = d⁻¹ * g.inner x Q v := by
-    simp only [map_smul, _root_.smul_apply, smul_eq_mul]
-  refine ⟨?_, ?_, ?_⟩
-  · rw [hscale, map_smul, smul_eq_mul, hQQ, ← hd2]
-    field_simp [hd.ne']
-  · rw [hscale, hQT, mul_zero]
-  · rw [hscale, hQN]
-    exact mul_pos (inv_pos.mpr hd) hΔ
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.gramStress_eq_sqrt_gram_mul_inner_conormal_of_bilinear_form
+    (F := TangentSpace 𝓘(ℝ, E) x) (B := g.inner x)
+    (fun v w => g.symm x v w) T N 0 (g.pos x T hT) hdet
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
 
-/-- The inward conormal determined by the actual one-sided disk differential.
-The positive imaginary coordinate is the inward coordinate. -/
 def inwardConormalWithin (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (S : Set ℂ) (z : ℂ) : TangentSpace 𝓘(ℝ, E) (U z) :=
   (Real.sqrt (gramWithin g U S z 1 1) * densityWithin g U S z)⁻¹ •
@@ -1338,27 +1275,24 @@ private theorem partialWithin_one_ne_zero {U : ℂ → M} {S : Set ℂ} {z : ℂ
   exact h
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- Unit length, tangential orthogonality and inward orientation are derived
-from the actual rank-two differential, without an assumed conormal law. -/
 theorem inwardConormalWithin_geometry
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {S : Set ℂ} {z : ℂ}
     (hi : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U S z)) :
     g.inner (U z) (inwardConormalWithin g U S z) (inwardConormalWithin g U S z) = 1 ∧
       g.inner (U z) (inwardConormalWithin g U S z) (partialWithin U S z 1) = 0 ∧
       0 < g.inner (U z) (inwardConormalWithin g U S z) (partialWithin U S z Complex.I) := by
-  have hdet := Real.sqrt_pos.mp (DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within.densityWithin_pos g hi)
+  have hdet := Real.sqrt_pos.mp (DifferentialGeometry.Geometry.MinimalSurface.Variation.densityWithin_pos g hi)
   exact gram_inward_conormal_geometry g (U z) (partialWithin U S z 1)
     (partialWithin U S z Complex.I) (partialWithin_one_ne_zero hi) hdet
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The actual second stress component has the precise seam-arclength factor. -/
 theorem stressWithin_snd_eq_seamSpeed_inner_inwardConormal
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {S : Set ℂ} {z : ℂ}
     (hi : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U S z))
     (Y : ∀ x : M, TangentSpace 𝓘(ℝ, E) x) :
     (stressWithin g U S Y z).2 = Real.sqrt (gramWithin g U S z 1 1) *
       g.inner (U z) (Y (U z)) (inwardConormalWithin g U S z) := by
-  have hdet := Real.sqrt_pos.mp (DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within.densityWithin_pos g hi)
+  have hdet := Real.sqrt_pos.mp (DifferentialGeometry.Geometry.MinimalSurface.Variation.densityWithin_pos g hi)
   have h := (gram_stress_eq_inward_and_outward_flux g (U z)
     (partialWithin U S z 1) (partialWithin U S z Complex.I) (Y (U z))
       (partialWithin_one_ne_zero hi) hdet).1
@@ -1374,9 +1308,6 @@ theorem stressWithin_snd_eq_seamSpeed_inner_inwardConormal
   ring
 
 omit [T2Space M] in
-/-- Only continuity of the actual conormal pairing is needed by the strict
-seam-flux argument. It follows from one-sided C¹ sheet data and a smooth
-ambient field; the conormal itself is not presumed to extend smoothly. -/
 theorem continuousOn_inner_inwardConormalWithin
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) {S : Set ℂ}
     (hS : UniqueMDiffOn 𝓘(ℝ, ℂ) S)
@@ -1386,9 +1317,9 @@ theorem continuousOn_inner_inwardConormalWithin
     (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun x => TotalSpace.mk' E x (Y x))) :
     ContinuousOn (fun z => g.inner (U z) (Y (U z)) (inwardConormalWithin g U S z)) S := by
-  have hT := DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within.partialWithin_contMDiff_zero hS hU (1 : ℂ)
+  have hT := DifferentialGeometry.Geometry.MinimalSurface.Variation.partialWithin_contMDiff_zero hS hU (1 : ℂ)
   have ha : ContinuousOn (fun z => gramWithin g U S z 1 1) S :=
-    (DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within.pairing_contDiff_zero g
+    (DifferentialGeometry.Geometry.MinimalSurface.Variation.pairing_contDiff_zero g
       (hU.of_le (by simp)) hT hT).continuousOn
   have hρ : ∀ z ∈ S, Real.sqrt (gramWithin g U S z 1 1) ≠ 0 := by
     intro z hz
@@ -1416,7 +1347,7 @@ private theorem openHalfDisk_subset_interior (p r : ℝ) :
   exact mem_of_superset ((openHalfDisk p r).isOpen.mem_nhds hz)
     (fun q hq => ⟨(show 0 < q.im from hq.1).le, Metric.ball_subset_closedBall hq.2⟩)
 
-private theorem uniqueMDiffOn_closedHalfDisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
+theorem uniqueMDiffOn_closedHalfDisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
     UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk p r) := by
   apply UniqueDiffOn.uniqueMDiffOn
   apply uniqueDiffOn_convex ((convex_halfSpace_im_ge 0).inter (convex_closedBall (p : ℂ) r))
@@ -1433,7 +1364,7 @@ private theorem uniqueMDiffOn_closedHalfDisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
     linarith
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] in
-private theorem injective_restrict_of_closedHalfDisk
+theorem injective_restrict_of_closedHalfDisk
     {U : ℂ → M} {p r : ℝ}
     (hi : ∀ z ∈ closedHalfDisk p r,
       Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (closedHalfDisk p r) z))
@@ -1447,9 +1378,6 @@ private theorem injective_restrict_of_closedHalfDisk
   exact hi z (mem_of_mem_nhds hS)
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The circle cutoff converts the actual localized boundary stress to the
-closed seam interval used by the strict flux lemma. Its endpoints contribute
-zero pointwise, and the outward conormal is the negative inward conormal. -/
 theorem boundary_stress_integral_eq_outward_conormal_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (p r : ℝ)
     (hi : ∀ z ∈ closedHalfDisk p r,
@@ -1495,11 +1423,7 @@ theorem boundary_stress_integral_eq_outward_conormal_flux
   rw [← integral_neg]
   exact integral_congr_ae (Eventually.of_forall hpoint)
 
-/-- The local immersed half-sheet supplies the actual divergence integral.
-Only first derivatives are required up to the seam; smoothness and zero mean
-trace are required on the open half-disk. The source zero collar is derived
-from the actual ambient support avoidance on the circular boundary. -/
-theorem integral_actual_halfdisk_ambient_divergence_eq_outward_conormal_flux
+theorem integral_halfdisk_ambient_divergence_eq_outward_conormal_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (p : ℝ) {r : ℝ} (hr : 0 < r)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U (closedHalfDisk p r))
@@ -1508,7 +1432,7 @@ theorem integral_actual_halfdisk_ambient_divergence_eq_outward_conormal_flux
     (hUinterior : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞
       (fun z : openHalfDisk p r => U z))
     (hmean : ∀ z : openHalfDisk p r,
-      DifferentialGeometry.Geometry.ImmersedDiskDivergence.inducedMeanTrace (openHalfDisk p r) g U
+      DifferentialGeometry.Geometry.MinimalSurface.Variation.inducedMeanTrace (openHalfDisk p r) g U
         hUinterior (injective_restrict_of_closedHalfDisk hi) z = 0)
     (Y : ∀ x : M, TangentSpace 𝓘(ℝ, E) x)
     (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
@@ -1548,4 +1472,4 @@ theorem integral_actual_halfdisk_ambient_divergence_eq_outward_conormal_flux
       (openHalfDisk p r) g U (openHalfDisk_subset_interior p r) hUinterior
         (injective_restrict_of_closedHalfDisk hi) Y hY ⟨z, hz⟩ (hmean ⟨z, hz⟩)).symm
 
-end DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+end DifferentialGeometry.Geometry.MinimalSurface.Variation

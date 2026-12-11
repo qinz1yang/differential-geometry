@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrderGrowth
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientUniqueContinuation
+module
+
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrderGrowth
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientUniqueContinuation
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -104,6 +108,6 @@ theorem IsMorreyDisk.exists_finite_order_complex_gradient_gauge
     G, hG, hGzero, hPG, hPGzero, horderFactor,
     c, C, min R r, hc, hC, lt_min hR hr, min_le_left R r, ?_⟩
   intro z hz
-  exact hgrowth z ((ball_subset_ball (min_le_right R r)) hz)
+  exact hgrowth z ((_root_.Metric.ball_subset_ball (min_le_right R r)) hz)
 
 end DifferentialGeometry.Geometry

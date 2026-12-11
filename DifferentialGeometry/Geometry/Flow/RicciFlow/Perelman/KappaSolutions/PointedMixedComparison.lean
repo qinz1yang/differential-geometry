@@ -1,16 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedIntrinsicTimeJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedZeroComparison
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedIntrinsicTimeJets
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.TimeTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedExtensionTimeJets
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open _root_.Bundle Filter Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open CanonicalNeighborhood CanonicalNeighborhood
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -18,39 +23,34 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
-
-private local instance mixedComparisonC1 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 1 F.M :=
-  IsManifold.of_le (I := I3) (M := F.M) (n := ∞) (by decide)
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 private theorem tensor02_covariant_norm_zero
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric I3 M) (a : ℕ) (x : M) :
-    tensor02CovDerivNormWith (I := I3) a 0 g g x = 0 := by
-  rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_zero_tensor]
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (a : ℕ) (x : M) :
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) a 0 g g x = 0 := by
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_zero_tensor]
   simp only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
-    MetricFiberData.inner, map_zero, Real.sqrt_zero]
-
+    DifferentialGeometry.Geometry.Metric.MetricFiberData.inner, map_zero, Real.sqrt_zero]
 
 theorem eventually_pointed_mixed_comparison
-    {X : PointedFlowSeq.{u, 0, 0} (I := I3)}
-    {L : PointedFlowData.{u, 0, 0} (I := I3) X.D} {phi : ℕ → ℕ}
-    (Phi : PointedCGHMaps (I := I3) X (L.atTime (I := I3) 0) phi)
-    {κ : ℝ} (hsource : ∀ i, KLim (I := I3) κ (X.term i))
+    {X : PointedFlowSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)}
+    {L : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) X.D} {phi : ℕ → ℕ}
+    (Phi : PointedCGHMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) X (L.atTime (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0) phi)
+    {κ : ℝ} (hsource : ∀ i, KLim (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) κ (X.term i))
     (hnormalized : ∀ i, (X.term i).S.scalar 0 (X.term i).basepoint = 1)
-    (hlimit : KLim (I := I3) κ L)
+    (hlimit : KLim (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) κ L)
     (hconv : ∀ t : ℝ, t ≤ 0 →
-      ∃ C : MetricConvergenceData (I := I3) (Phi.atTime (L := L) t),
-        ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
-          (I := I3) (Phi.atTime (L := L) t) k)
+      ∃ C : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (Phi.atTime (L := L) t),
+        ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
+          (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (Phi.atTime (L := L) t) k)
     {a b : ℝ} (hab : a ≤ b) (hb : b ≤ 0) (K : Set L.M) (hK : IsCompact K)
     (order : ℕ) (ε : ℝ) (hε : 0 < ε) :
-    ∀ᶠ i in atTop, Nonempty (MetricComparisonOn
-      (fun s => L.S.base.metric s) (fun s => (X.term (phi i)).S.base.metric s)
+    ∀ᶠ i in atTop, Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn
+      (fun s => L.S.metric s) (fun s => (X.term (phi i)).S.metric s)
       (Phi.map i) K (Icc a b) order ε) := by
   classical
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -61,8 +61,8 @@ theorem eventually_pointed_mixed_comparison
   have htimes : Icc a b ⊆ Icc c 0 := fun _ ht =>
     ⟨(min_le_left _ _).trans ht.1, ht.2.trans hb⟩
   have hclose : ∀ᶠ i in atTop, ∀ p q : Fin (order + 1), ∀ t ∈ Icc c 0, ∀ x ∈ K,
-      tensor02CovDerivNormWith (I := I3) (p : ℕ) (J i (q : ℕ) t)
-        (L.S.base.metric t) (L.S.base.metric t) x ≤ ε := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (p : ℕ) (J i (q : ℕ) t)
+        (L.S.metric t) (L.S.metric t) x ≤ ε := by
     rw [Filter.eventually_all]
     intro p
     rw [Filter.eventually_all]
@@ -72,18 +72,18 @@ theorem eventually_pointed_mixed_comparison
     (hab.trans hb) K hK (fun t ht => hconv t ht.2) ε hε, hG K hK] with i hi hmetric hGi
   obtain ⟨U, _hU, hKU, _hUsource, hpair⟩ := hGi
   have hquadratic (t : ℝ) (ht : t ∈ Icc a b) (x : L.M) (hx : x ∈ K)
-      (v : TangentSpace I3 x) :
-      |(G i t).inner x v v - (L.S.base.metric t).inner x v v| ≤
-        ε * (L.S.base.metric t).inner x v v := by
+      (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :
+      |(G i t).inner x v v - (L.S.metric t).inner x v v| ≤
+        ε * (L.S.metric t).inner x v v := by
     rw [hpair t x (hKU hx) v v]
     exact (hmetric.2 t ⟨ht.1, ht.2.trans hb⟩ x hx v).trans
       (mul_le_mul_of_nonneg_left (hlimit.metric_inner_le (ht.2.trans hb) le_rfl x v) hε.le)
-  let jet : ℕ → ℝ → Tensor0SField (I := I3) (M := L.M) (n := ∞) 2 :=
+  let jet : ℕ → ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := L.M) (n := ∞) 2 :=
     fun q t => if a = b ∧ q ≠ 0 then 0 else J i q t
   have hjzero (t : ℝ) : jet 0 t = J i 0 t := by
     simp only [jet, ne_eq, not_true_eq_false, and_false, ↓reduceIte]
   refine ⟨{
-    pullback := fun t => metricTensorField (G i t)
+    pullback := fun t => DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (G i t)
     pullback_eq := ?_
     jet := jet
     jet_zero := ?_
@@ -91,7 +91,7 @@ theorem eventually_pointed_mixed_comparison
     equivalence := ?_
     close := ?_ }⟩
   · intro t x hx v
-    exact (metricTensorField_apply (G i t) x v).trans
+    exact (DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply (G i t) x v).trans
       (hpair t x (hKU hx) (v 0) (v 1))
   · intro t x v
     rw [hjzero t, hJzero i t]
@@ -113,17 +113,23 @@ theorem eventually_pointed_mixed_comparison
       have hjet (r : ℕ) (s : ℝ) : jet r s = J i r s := by
         simp only [jet, heq, false_and, ↓reduceIte]
       simp only [hjet]
-      exact tensor_time_tower_derivWithin_Icc (J i) (hJderiv i) hab' hb q t ht x v
+      exact DifferentialGeometry.Analysis.Calculus.tensor_time_tower_derivWithin_Icc (J i) (hJderiv i) hab' hb q t ht x v
   · intro t ht x hx v
     have h := abs_le.mp (hquadratic t ht x hx v)
-    change (1 - ε) * (L.S.base.metric t).inner x v v ≤ (G i t).inner x v v ∧
-      (G i t).inner x v v ≤ (1 + ε) * (L.S.base.metric t).inner x v v
-    constructor <;> nlinarith
+    change (1 - ε) * (L.S.metric t).inner x v v ≤ (G i t).inner x v v ∧
+      (G i t).inner x v v ≤ (1 + ε) * (L.S.metric t).inner x v v
+    constructor <;> linarith only [h.1, h.2]
   · intro p q hpq t ht x hx
     by_cases htest : a = b ∧ q ≠ 0
     · simp only [jet, ite_eq_left htest, tensor02_covariant_norm_zero]
       exact hε.le
     · simp only [jet, ite_eq_right htest]
-      exact hi ⟨p, by omega⟩ ⟨q, by omega⟩ t (htimes ht) x hx
+      have hq : q ≤ 2 * q := by
+        simpa only [two_mul] using Nat.le_add_right q q
+      exact hi
+        ⟨p, Nat.lt_succ_of_le ((Nat.le_add_right p (2 * q)).trans hpq)⟩
+        ⟨q, Nat.lt_succ_of_le
+          (hq.trans ((Nat.le_add_left (2 * q) p).trans hpq))⟩
+        t (htimes ht) x hx
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

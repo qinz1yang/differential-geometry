@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Complex.BranchedCoordinate
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientBranchExpansion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+module
+
+public import DifferentialGeometry.Analysis.Complex.BranchedCoordinate
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientBranchExpansion
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+
+public section
 
 set_option autoImplicit false
 
@@ -10,10 +14,7 @@ open Set Metric Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold
 
-/-- The supplied literal coordinate of the original Morrey leading projection has
-bounded second derivative off the center. The original disk, gradient order,
-coefficient and coordinate are inputs throughout; no new coordinate is chosen. -/
-theorem DiskRegularity.ConsumerAudit.morrey_root_coordinate_second_derivative_bound
+theorem DiskRegularity.morrey_root_coordinate_second_derivative_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

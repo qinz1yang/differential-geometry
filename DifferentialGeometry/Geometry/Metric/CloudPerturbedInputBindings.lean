@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerBindings
-import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
-import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
+public import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem nearest_displacement_at_perturbed_input
     {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
@@ -110,4 +113,4 @@ theorem projected_original_ball_adjustment_lt_of_threshold {F : Type*}
     hc hc1 hμ hb hL hd hE hH hdsmall hσsmall hνsmall hdα hEα hHα
   exact ⟨hactual.1.trans_lt (mul_lt_mul_of_pos_right hv hρ), hactual.2.trans_lt hder⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

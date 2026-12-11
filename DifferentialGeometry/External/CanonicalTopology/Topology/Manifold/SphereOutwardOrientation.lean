@@ -1,11 +1,18 @@
-import Mathlib.Analysis.InnerProductSpace.Orientation
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.LinearAlgebra.Alternating.Curry
-import Mathlib.Analysis.Normed.Module.Alternating.Basic
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Topology.ContinuousOn
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Orientation
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.LinearAlgebra.Alternating.Curry
+public import Mathlib.Analysis.Normed.Module.Alternating.Basic
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Topology.LocallyConstant.Basic
+public import Mathlib.Topology.ContinuousOn
+
+@[expose] public section
+
 noncomputable section
 
 open Metric Module
@@ -65,7 +72,7 @@ theorem sphereOutwardOrientation_neg
   congr 1
   ext v
   simp only [AlternatingMap.compLinearMap_apply, AlternatingMap.curryLeft_apply_apply,
-    Orientation.volumeForm_neg_orientation, AlternatingMap.neg_apply]
+    Orientation.volumeForm_neg_orientation, neg_apply]
 
 end DifferentialGeometry.Topology
 

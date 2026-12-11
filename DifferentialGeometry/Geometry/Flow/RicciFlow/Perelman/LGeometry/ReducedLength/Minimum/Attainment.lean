@@ -1,20 +1,25 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CompleteManifoldExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Basic
-import DifferentialGeometry.Geometry.Metric.Path.Length
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CompleteManifoldExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
+public import DifferentialGeometry.Geometry.Metric.Path.Length
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Function Manifold MeasureTheory Set
-open scoped ContDiff ENNReal Manifold Topology
+open _root_.Bundle Filter Function _root_.Manifold MeasureTheory Set
+open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 universe u uE uH
 
@@ -25,25 +30,25 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private def rmFactor (K : Real) : Real :=
   (Module.finrank Real E : Real) ^ 2 * Real.sqrt K
 
 private theorem lRmFree_subseq
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (a b A : Real) (ha : 0 <= a) (hab : a <= b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) <= K)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) <= K)
     (alpha : Nat -> Real -> M)
     (halpha : ∀ n, ContMDiffOn (modelWithCornersSelf Real Real) I 1
       (alpha n) (Icc a b))
     (hE : ∀ n, IntegrableOn (fun s =>
-      (S.base.metric T).inner (alpha n s)
-        (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s)) (Icc a b))
+      (S.metric T).inner (alpha n s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s)) (Icc a b))
     (hkin : ∀ n, IntervalIntegrable (lRegularizedSpeedSq S T (alpha n)) volume a b)
     (hLag : ∀ n, IntervalIntegrable (lRegularizedLagrangian S T (alpha n)) volume a b)
     (hact : ∀ n, lRegularizedAction S T (alpha n) a b <= A)
@@ -60,12 +65,12 @@ private theorem lRmFree_subseq
   let B : Real := Q * (2 * (A - C * (b - a)))
   let R : Real := Real.sqrt (b - a) * Real.sqrt B
   let Cpt : Set M :=
-    {z : M | riemannianEDistOf (I := I) (S.base.metric T) x z <= ENNReal.ofReal R}
+    {z : M | riemannianEDistOf (I := I) (S.metric T) x z <= ENNReal.ofReal R}
   have hb : 0 <= b := ha.trans hab
   have hQ : 0 <= Q := (Real.exp_pos _).le
   have henergy (n : Nat) :
-      curveEnergy (I := I) (S.base.metric T) (alpha n) a b <= B := by
-    apply lRegularizedEnergy_le (I := I) S (S.base.metric T) T (alpha n) a b A C Q
+      curveEnergy (I := I) (S.metric T) (alpha n) a b <= B := by
+    apply lRegularizedEnergy_le (I := I) S (S.metric T) T (alpha n) a b A C Q
       hab hQ
     · intro s hs v
       exact lRegularizedMetric_le_rm (I := I) S hS K T b hb hreg hRm s
@@ -79,13 +84,13 @@ private theorem lRmFree_subseq
     · exact hact n
   have hriedist (n : Nat) {s t : Real}
       (has : a <= s) (hst : s <= t) (htb : t <= b) :
-      riemannianEDistOf (I := I) (S.base.metric T) (alpha n s) (alpha n t) <=
+      riemannianEDistOf (I := I) (S.metric T) (alpha n s) (alpha n t) <=
         ENNReal.ofReal (Real.sqrt (t - s) * Real.sqrt B) := by
     have hsub : Icc s t ⊆ Icc a b := Icc_subset_Icc has htb
-    have hsubE : curveEnergy (I := I) (S.base.metric T) (alpha n) s t <=
-        curveEnergy (I := I) (S.base.metric T) (alpha n) a b :=
-      curveEnergy_mono (I := I) (S.base.metric T) has hst htb (hE n)
-    exact edistOf_le_budget (I := I) (S.base.metric T) hst
+    have hsubE : curveEnergy (I := I) (S.metric T) (alpha n) s t <=
+        curveEnergy (I := I) (S.metric T) (alpha n) a b :=
+      curveEnergy_mono (I := I) (S.metric T) has hst htb (hE n)
+    exact edistOf_le_budget (I := I) (S.metric T) hst
       ((halpha n).mono hsub) ((hE n).mono_set hsub)
       (hsubE.trans (henergy n))
   have hCpt : IsCompact Cpt :=
@@ -110,7 +115,7 @@ private theorem lRmFree_subseq
       rw [Metric.uniformEquicontinuous_iff]
       intro epsilon hepsilon
       obtain ⟨rho, hrho, htoDist⟩ :=
-        dist_lt_riedist_compact (I := I) (S.base.metric T) Cpt hCpt hepsilon
+        DifferentialGeometry.Geometry.Comparison.Distance.dist_lt_riedist_compact (I := I) (S.metric T) Cpt hCpt hepsilon
       obtain ⟨delta, hdelta, hmoddelta⟩ :=
         Metric.tendsto_nhds_nhds.1 hmod rho hrho
       refine ⟨delta, hdelta, ?_⟩
@@ -154,19 +159,19 @@ private theorem lRmFree_subseq
     exact tendsto_nhds_unique hlim' tendsto_const_nhds
 
 private theorem lRmFree_lsc
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (a b A : Real) (ha : 0 ≤ a) (hab : a ≤ b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (alpha : Nat → Real → M)
     (halpha : ∀ n, ContMDiffOn (modelWithCornersSelf Real Real) I 1
       (alpha n) (Icc a b))
     (hE : ∀ n, IntegrableOn (fun s ↦
-      (S.base.metric T).inner (alpha n s)
-        (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s)) (Icc a b))
+      (S.metric T).inner (alpha n s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s)) (Icc a b))
     (hkin : ∀ n, IntervalIntegrable (lRegularizedSpeedSq S T (alpha n)) volume a b)
     (hLag : ∀ n, IntervalIntegrable (lRegularizedLagrangian S T (alpha n)) volume a b)
     (hact : ∀ n, lRegularizedAction S T (alpha n) a b ≤ A)
@@ -186,15 +191,15 @@ private theorem lRmFree_lsc
         (Icc (0 : Real) (partitionIntervalLength t i))) ∧
       (∑ i : Fin m, (
         (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-          (chartGramOp (I := I) S.family (p i)
+          (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
             (T - (t i.castSucc + r) ^ 2, (uLim i).toFun r)
             ((uLim i).deriv r)) ((uLim i).deriv r)) +
         (∫ s in t i.castSucc..t i.succ,
           2 * s ^ 2 * S.scalar (T - s ^ 2) (gamma s)))) ≤
         liminf (fun n ↦ lRegularizedAction S T (alpha (chi n)) a b) atTop := by
-  have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
+  have hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
     hS.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hregBack : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular := by
     intro s hs
     apply hreg
@@ -222,7 +227,7 @@ private theorem lRmFree_lsc
   let : LocallyCompactSpace M :=
     Manifold.locallyCompact_of_finiteDimensional (M := M) I
   obtain ⟨q, hq0, hqmono, ⟨m, hqm⟩, hpieces⟩ :=
-    DifferentialGeometry.Geometry.exists_compact_chart_subdivision (H := H) hab
+    DifferentialGeometry.Topology.Manifold.CurveChart.exists_compact_chart_subdivision (H := H) hab
       hgamma.continuousOn
   let t : Fin (m + 1) → Real := fun i ↦ (q i).1
   have htmono : Monotone t := fun i j hij ↦ hqmono hij
@@ -317,16 +322,16 @@ private theorem lRmFree_lsc
   exact ⟨m, t, p, chi, gamma, uLim, hchi, hgamma, hga', hconv,
     htmono, ht0, htlast, hgammaSource, hlimRep, hlsc⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_redMin_rm [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (tau : Real) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - tau) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x : M) :
     ∃ y : M, ∀ z : M,
       redLength S T x y tau ≤ redLength S T x z tau := by
@@ -337,7 +342,7 @@ theorem exists_redMin_rm [ConnectedSpace M]
   have hregSq : Icc (T - b ^ 2) T ⊆ D.regular := by
     simpa only [hbSq] using hreg
   have hRmSq : ∀ q ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K := by
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
     simpa only [hbSq] using hRm
   let costs : Set Real := {r : Real | ∃ alpha : Real → M,
     ContMDiff (modelWithCornersSelf Real Real) I 1 alpha ∧
@@ -345,9 +350,9 @@ theorem exists_redMin_rm [ConnectedSpace M]
   have hcosts : costs.Nonempty := by
     refine ⟨lRegularizedAction S T (fun _ : Real ↦ x) 0 b, fun _ ↦ x,
       contMDiff_const, rfl, rfl⟩
-  have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
+  have hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
     hS.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hregBack : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular := by
     intro s hs
     apply hregSq
@@ -378,10 +383,12 @@ theorem exists_redMin_rm [ConnectedSpace M]
     exists_seq_tendsto_sInf hcosts hcosts_bdd
   choose alpha halpha hstart hval using fun n ↦ hv n
   have hE (n : Nat) : IntegrableOn (fun s ↦
-      (S.base.metric T).inner (alpha n s)
-        (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s))
+      (S.metric T).inner (alpha n s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s))
       (Icc (0 : Real) b) :=
-    integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one (I := I) (S.base.metric T) (alpha n) (halpha n) 0 b
+    DifferentialGeometry.Geometry.Metric.Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn
+      (I := I) (g := S.metric T) (gamma := alpha n) (a := 0) (b := b)
+      (hgamma := (halpha n).contMDiffOn)
   have hkin (n : Nat) : IntervalIntegrable
       (lRegularizedSpeedSq S T (alpha n)) volume 0 b :=
     intervalIntegrable_lRegularizedSpeedSq_of_contMDiffOn_one (I := I) S hMet hSc T 0 b hb.le (alpha n)
@@ -435,7 +442,7 @@ theorem exists_redMin_rm [ConnectedSpace M]
     exact ⟨beta n, hbeta n, (hbetaa n).trans hga,
       by simpa only [y] using hbetab n, rfl⟩
   have hfixed (z : M) : (fixed z).Nonempty := by
-    let g := S.base.metric T
+    let g := S.metric T
     let : RiemannianBundle (TangentSpace I : M → Type _) :=
       ⟨g.toRiemannianMetric⟩
     let : IsContinuousRiemannianBundle E
@@ -443,7 +450,7 @@ theorem exists_redMin_rm [ConnectedSpace M]
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
     have hxz : Manifold.riemannianEDist I x z < (⊤ : ENNReal) :=
       lt_of_le_of_ne le_top
-        (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+        (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
           (I := I) x z)
     obtain ⟨path, hpath, _hlen⟩ :=
       Manifold.exists_path_isContMDiffWithSittingInstants_of_riemannianEDist_lt
@@ -470,4 +477,4 @@ theorem exists_redMin_rm [ConnectedSpace M]
     hyL.trans (hL.trans (hfree_le z))
   exact (div_le_div_iff_of_pos_right (by positivity)).2 hcost
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

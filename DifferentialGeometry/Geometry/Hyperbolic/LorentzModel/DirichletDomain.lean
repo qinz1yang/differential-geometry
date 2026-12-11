@@ -2,16 +2,23 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
+public import DifferentialGeometry.Geometry.Metric.Isometry.DirichletDomain
+public import Mathlib.Topology.Algebra.ProperAction.CompactlyGenerated
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 namespace DifferentialGeometry.DirichletDomain
 
 open DifferentialGeometry.Hyperbolic
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.StabilizerCompact
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 open DifferentialGeometry.ContinuousAction
 open Matrix
 
@@ -164,7 +171,7 @@ theorem isCompact_preimage_cube (c : ℝ) :
     (MatrixSum.isClosed_unitary (Fin n) (Fin 1) ℝ).isClosedEmbedding_subtypeVal
   exact hce.isCompact_preimage hK
 
-theorem isCompact_orbit_preimage (hn : 1 ≤ n) (R : ℝ) :
+theorem isCompact_orbit_preimage_aux (hn : 1 ≤ n) (R : ℝ) :
     letI := poMulAction hn
     IsCompact {g : PO n 1 | dist (g • (basepointH : HUpper n)) basepointH ≤ R} := by
   let := poMulAction hn
@@ -215,27 +222,54 @@ theorem isCompact_orbit_preimage (hn : 1 ≤ n) (R : ℝ) :
         exact hA
       exact hge
   rw [hSeq]
-  exact hTcompact.image continuous_mk'_to_PO
+  exact hTcompact.image continuous_quotientGroupMk'_to_projectiveOrthogonalGroup
+
+private theorem properSMul_po (hn : 1 ≤ n) :
+    letI := poMulAction hn
+    ProperSMul (PO n 1) (HUpper n) := by
+  let := poMulAction hn
+  let : ContinuousSMul (PO n 1) (HUpper n) := ⟨continuous_po_smul hn⟩
+  rw [MulAction.properSMul_iff_isCompact_setOfPred_inter_nonempty]
+  intro U V hU hV
+  obtain ⟨R, hUR⟩ := hU.isBounded.subset_closedBall (basepointH : HUpper n)
+  obtain ⟨S, hVS⟩ := hV.isBounded.subset_closedBall (basepointH : HUpper n)
+  let C : Set (PO n 1) :=
+    {g | dist (g • (basepointH : HUpper n)) basepointH ≤ R + S}
+  have hC : IsCompact C := isCompact_orbit_preimage_aux hn (R + S)
+  let W : Set (PO n 1 × HUpper n) :=
+    (C ×ˢ U) ∩ (fun p : PO n 1 × HUpper n => p.1 • p.2) ⁻¹' V
+  have hcont : Continuous fun p : PO n 1 × HUpper n => p.1 • p.2 :=
+    continuous_po_smul hn
+  have hW : IsCompact W := (hC.prod hU).inter_right (hV.isClosed.preimage hcont)
+  convert hW.image continuous_fst using 1
+  ext g
+  constructor
+  · rintro ⟨y, ⟨u, huU, rfl⟩, hguV⟩
+    refine ⟨(g, u), ⟨⟨?_, huU⟩, hguV⟩, rfl⟩
+    calc dist (g • (basepointH : HUpper n)) basepointH
+        ≤ dist (g • (basepointH : HUpper n)) (g • u) + dist (g • u) basepointH :=
+          dist_triangle _ _ _
+      _ = dist (basepointH : HUpper n) u + dist (g • u) basepointH := by
+          rw [po_dist_smul hn g basepointH u]
+      _ ≤ R + S := add_le_add (by simpa [dist_comm] using hUR huU) (hVS hguV)
+  · rintro ⟨⟨g, u⟩, ⟨⟨hgC, huU⟩, hguV⟩, rfl⟩
+    exact ⟨g • u, ⟨u, huU, rfl⟩, hguV⟩
 
 theorem finite_setOf_coe_le (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) (R : ℝ) :
     letI := poMulAction hn
     Set.Finite {γ : Γ | dist ((γ : PO n 1) • (basepointH : HUpper n)) basepointH ≤ R} := by
   let := poMulAction hn
-  have hW : IsCompact {g : PO n 1 | dist (g • (basepointH : HUpper n)) basepointH ≤ R} :=
-    isCompact_orbit_preimage hn R
-  have himage : (fun γ : ↥Γ => (γ : PO n 1)) ''
-      {γ : ↥Γ | dist ((γ : PO n 1) • (basepointH : HUpper n)) basepointH ≤ R}
-      ⊆ {g : PO n 1 | dist (g • (basepointH : HUpper n)) basepointH ≤ R} ∩ SetLike.coe Γ := by
-    rintro g ⟨⟨γ, hγΓ⟩, hγ, rfl⟩
-    exact ⟨hγ, hγΓ⟩
-  have hcomp : IsCompact ({g : PO n 1 | dist (g • (basepointH : HUpper n)) basepointH ≤ R}
-      ∩ SetLike.coe Γ) :=
-    hW.inter_right (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.isClosed_of_discrete hn Γ disc)
-  have hfin : ((fun γ : ↥Γ => (γ : PO n 1)) ''
-      {γ : ↥Γ | dist ((γ : PO n 1) • (basepointH : HUpper n)) basepointH ≤ R}).Finite :=
-    (hcomp.finite (disc.mono Set.inter_subset_right)).subset himage
-  exact Set.Finite.of_finite_image hfin Subtype.coe_injective.injOn
+  let : ProperSMul (PO n 1) (HUpper n) := properSMul_po hn
+  let : DiscreteTopology Γ := SetLike.isDiscrete_iff_discreteTopology.mp disc
+  let : IsClosed (Γ : Set (PO n 1)) :=
+    DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.isClosed_of_discrete hn Γ disc
+  let : ProperSMul Γ (HUpper n) := inferInstance
+  let : ProperlyDiscontinuousSMul Γ (HUpper n) :=
+    properlyDiscontinuousSMul_iff_properSMul.mpr inferInstance
+  simpa only [Subgroup.smul_def] using
+    DifferentialGeometry.Geometry.Metric.finite_setOf_dist_smul_le
+      (G := Γ) (X := HUpper n) basepointH R
 
 theorem finite_exists_smul_inter (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) {K : Set (HUpper n)} (hK : IsCompact K) :
@@ -309,21 +343,17 @@ theorem exists_inv_smul_mem_dirichletDomain (hn : 1 ≤ n) (Γ : Subgroup (PO n 
     letI := poMulAction hn
     ∃ γ₀ : Γ, ((γ₀ : PO n 1)⁻¹) • x ∈ dirichletDomain hn Γ := by
   let := poMulAction hn
-  obtain ⟨γ₀, hγ₀⟩ := exists_min_dist hn Γ disc x
-  refine ⟨γ₀, fun γ => ?_⟩
-  change dist (((γ₀ : PO n 1)⁻¹) • x) basepointH
-    ≤ dist (((γ₀ : PO n 1)⁻¹) • x) ((γ : PO n 1) • basepointH)
-  have e1 : dist (((γ₀ : PO n 1)⁻¹) • x) basepointH
-      = dist x ((γ₀ : PO n 1) • basepointH) := by
-    have h2 := po_dist_smul hn (γ₀ : PO n 1) (((γ₀ : PO n 1)⁻¹) • x) basepointH
-    rw [smul_smul, mul_inv_cancel, one_smul] at h2
-    exact h2.symm
-  have e2 : dist (((γ₀ : PO n 1)⁻¹) • x) ((γ : PO n 1) • basepointH)
-      = dist x (((γ₀ * γ : Γ) : PO n 1) • basepointH) := by
-    have h2 := po_dist_smul hn (γ₀ : PO n 1) (((γ₀ : PO n 1)⁻¹) • x) ((γ : PO n 1) • basepointH)
-    rw [smul_smul, mul_inv_cancel, one_smul] at h2
-    rw [← h2, smul_smul, ← Subgroup.coe_mul]
-  rw [e1, e2]
-  exact hγ₀ (γ₀ * γ)
+  let : IsIsometricSMul Γ (HUpper n) :=
+    ⟨fun γ => Isometry.of_dist_eq fun y z =>
+      po_dist_smul hn (γ : PO n 1) y z⟩
+  let : ProperlyDiscontinuousSMul Γ (HUpper n) := by
+    refine ⟨fun {K L} hK hL => ?_⟩
+    have hfin := finite_exists_smul_inter hn Γ disc (K := K ∪ L) (hK.union hL)
+    refine hfin.subset ?_
+    rintro γ ⟨y, ⟨x, hxK, rfl⟩, hyL⟩
+    exact ⟨x, Or.inl hxK, Or.inr (by simpa only [Subgroup.smul_def] using hyL)⟩
+  simpa only [dirichletDomain, Subgroup.smul_def, Subgroup.coe_inv] using
+    (DifferentialGeometry.Geometry.Metric.exists_inv_smul_mem_dirichletDomain
+      (G := Γ) (X := HUpper n) basepointH x)
 
 end DifferentialGeometry.DirichletDomain

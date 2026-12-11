@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.SecondOrderComposition
-import DifferentialGeometry.Analysis.Schauder.Holder.Compactness
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Analysis.Schauder.Holder.Compactness
+public import DifferentialGeometry.Analysis.Schauder.Holder.Composition
+
+public section
 
 noncomputable section
 
@@ -100,7 +104,6 @@ theorem exists_holderOnWith_firstJet_comp_of_contDiffOn_isCompact
     (holderOnWith_prodMk (HolderWith.restrict_iff.mp hA)
       (holderOnWith_prodMk (HolderWith.restrict_iff.mp hB) hD)) hα huU hf
 
-
 theorem isCompact_parabolicCylinder_Icc
     {X : Type*} [TopologicalSpace X]
     (a b : Real) {K : Set X} (hK : IsCompact K) :
@@ -135,7 +138,7 @@ theorem exists_holderWith_restrict_parabolicCylinder_Icc_of_contDiffOn
       D ^ ((1 : Real) - (alpha : Real)), ?_⟩
   apply HolderOnWith.holderWith
   apply hcomp.holderOnWith.of_le (D := D) _ halpha
-  intro p hp q hq
+  intro p hp _ hq
   rw [ENNReal.coe_toNNReal hQ.isBounded.ediam_ne_top]
   exact edist_le_ediam_of_mem hp hq
 

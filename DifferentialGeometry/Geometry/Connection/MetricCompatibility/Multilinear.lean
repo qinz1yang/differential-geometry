@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.BundleMultilinear
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Hom
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Trivial
-import DifferentialGeometry.Geometry.Connection.PullbackMetric
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Hom
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Trivial
+public import DifferentialGeometry.Geometry.Connection.PullbackMetric
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
+public import DifferentialGeometry.Geometry.Metric.BundleMultilinear
+
+public section
 
 noncomputable section
 
@@ -48,7 +52,6 @@ theorem IsMetricCompatible.multilinear {cov : CovariantDerivative I F V}
       fun x => (sourceNorm x).toSeminormedAddCommGroup
     let _ : ∀ x, InnerProductSpace ℝ (Bundle.continuousMultilinearMap ℝ 0 F V x) :=
       fun x => Bundle.instInnerProductSpaceReal (E := Bundle.continuousMultilinearMap ℝ 0 F V) x
-    dsimp only
     have he : ContMDiff (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 0 => F) ℝ))
         (I.prod 𝓘(ℝ, ℝ)) 1
         (fun p : TotalSpace (ContinuousMultilinearMap ℝ (fun _ : Fin 0 => F) ℝ)
@@ -88,7 +91,7 @@ theorem IsMetricCompatible.multilinear {cov : CovariantDerivative I F V}
     let _ : ∀ x, InnerProductSpace ℝ (V x →L[ℝ] Bundle.continuousMultilinearMap ℝ k F V x) :=
       fun x => Bundle.instInnerProductSpaceReal
         (E := fun x => V x →L[ℝ] Bundle.continuousMultilinearMap ℝ k F V x) x
-    have hH := DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_isMetricCompatible
+    have hH := DifferentialGeometry.Geometry.Connection.MetricCompatibility.homBundleCovariantDerivativeGen_isMetricCompatible
       cov hcov (CovariantDerivative.multilinear cov k) hk
     have he : ContMDiff (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin (k + 1) => F) ℝ))
         (I.prod 𝓘(ℝ, F →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ)) 1
@@ -107,7 +110,6 @@ theorem IsMetricCompatible.multilinear {cov : CovariantDerivative I F V}
       fun x => (sourceNorm x).toSeminormedAddCommGroup
     let _ : ∀ x, InnerProductSpace ℝ (Bundle.continuousMultilinearMap ℝ (k + 1) F V x) :=
       fun x => Bundle.instInnerProductSpaceReal (E := Bundle.continuousMultilinearMap ℝ (k + 1) F V) x
-    dsimp only at hH ⊢
     apply hH.pullbackFiberwiseLinearEquiv
       (F₁ := ContinuousMultilinearMap ℝ (fun _ : Fin (k + 1) => F) ℝ)
       (V₁ := Bundle.continuousMultilinearMap ℝ (k + 1) F V)

@@ -1,43 +1,18 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
+module
 
-/-!
-# Flattening Seifert blocks
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
 
-Chapter 6, packet K21 (review item 5.2). A torus presentation does not determine a circle
-fibration of its pieces, so the raw certificate of a Seifert block is rebuilt from the block
-itself. `SeifertBlock.pieceFibration` fibres every piece: the product piece by the fibration of
-its `ProductFibredPiece`, and each solid torus by the disc bundle `P₁ × S¹` of its own product
-identification, the fibration that `GM/SolidTorus.lean` and `GM/Sphere.lean` use for the Clifford
-solid tori (`CircleFibration.ofProductDiffeomorph`). `SeifertBlock.toRaw` is
-`presentation.withFibration pieceFibration`; its torus presentation is `presentation` by `rfl`, so
-orientations, ownership, sides and external collars are those of the block, stated field by field.
-On the product piece and on each solid torus the fibration is that of the block
-(`toRaw_fibration_product`, `toRaw_fibration_solid`), whose projection sends every port collar
-to the base collar (`ProductFibredPiece.fibration_projection_pieceCollar`).
-
-The ports of K03 lift to blocks. A diffeomorphism or the opposite orientation keeps the cut
-carrier, the pieces and the sides, so `SeifertBlock.transport` and `SeifertBlock.opposite` keep
-all block data; only the owned sides are re-indexed (`ownedSideTransport`, `ownedSideOpposite`),
-since the side maps are definitions by `match`. Then `toRaw` commutes with both
-(`toRaw_transport` by `rfl`, `toRaw_opposite` piece by piece). A block is of the shape produced
-by `ofPiece` (one piece, no seams) exactly when it has no fillings, `d.ports = d.k`
-(`components_count_eq_one_iff`); for every block, `toRaw_ofPiece` identifies the raw restriction
-to a piece with the restricted torus presentation fibred by that piece's fibration.
-
-A torus presentation all of whose pieces are product fibred, as is a flattened union of Seifert
-blocks, is raw by `toRawOfProductPieces`. Flattening a presentation whose pieces are themselves
-filled blocks needs a substitution of presentations into pieces, which is not built here.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace TorusPresentation
 
@@ -102,7 +77,7 @@ theorem pieceCollar_opposite (T : TorusPresentation.{u} W) (i : Fin T.components
   rfl
 
 def toRawOfProductPieces (T : TorusPresentation.{u} W) (k : Fin T.components.count → ℕ)
-    (P : (i : Fin T.components.count) → ProductFibredPiece T i (k i)) : RawGraphPresentation W :=
+    (P : (i : Fin T.components.count) → ProductFibredPiece T i (k i)) : Geometrization.GraphPresentation.RawGraphPresentation W :=
   T.withFibration fun i => (P i).fibration
 
 @[simp]
@@ -154,15 +129,15 @@ end ProductFibredPiece
 
 namespace SeifertBlock
 
-variable {W W' : CompactCarrier.{u}} {d : SeifertData}
+variable {W W' : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 def blockFibration (B : SeifertBlock W d) : (o : Option (Fin d.fillingCount)) →
-    CircleFibration B.presentation.cutCarrier (B.presentation.components.piece (B.piece o))
+    Geometrization.GraphPresentation.CircleFibration B.presentation.cutCarrier (B.presentation.components.piece (B.piece o))
   | none => B.product.fibration
   | some m => (B.solid m).fibration
 
 def pieceFibration (B : SeifertBlock W d) : B.presentation.Fibration :=
-  Equiv.piCongrLeft (fun i => CircleFibration B.presentation.cutCarrier
+  Equiv.piCongrLeft (fun i => Geometrization.GraphPresentation.CircleFibration B.presentation.cutCarrier
     (B.presentation.components.piece i)) B.piece B.blockFibration
 
 theorem pieceFibration_piece (B : SeifertBlock W d) (o : Option (Fin d.fillingCount)) :
@@ -179,7 +154,7 @@ theorem pieceFibration_solid (B : SeifertBlock W d) (m : Fin d.fillingCount) :
     B.pieceFibration (B.piece (some m)) = (B.solid m).fibration :=
   B.pieceFibration_piece (some m)
 
-def toRaw (B : SeifertBlock W d) : RawGraphPresentation W :=
+def toRaw (B : SeifertBlock W d) : Geometrization.GraphPresentation.RawGraphPresentation W :=
   B.presentation.withFibration B.pieceFibration
 
 @[simp]
@@ -219,11 +194,11 @@ theorem toRaw_externalPiece (B : SeifertBlock W d) :
     B.toRaw.externalPiece = B.presentation.externalPiece := rfl
 
 theorem toRaw_sidePiece (B : SeifertBlock W d) : B.toRaw.sidePiece = B.presentation.sidePiece :=
-  (RawGraphPresentation.toTorusPresentation_sidePiece B.toRaw).symm
+  (Geometrization.GraphPresentation.RawGraphPresentation.toTorusPresentation_sidePiece B.toRaw).symm
 
 theorem toRaw_ownedSide (B : SeifertBlock W d) (i : Fin B.presentation.components.count) :
     B.toRaw.OwnedSide i = B.presentation.OwnedSide i :=
-  (RawGraphPresentation.toTorusPresentation_ownedSide B.toRaw i).symm
+  (Geometrization.GraphPresentation.RawGraphPresentation.toTorusPresentation_ownedSide B.toRaw i).symm
 
 @[simp]
 theorem toRaw_externalCount (B : SeifertBlock W d) :
@@ -241,7 +216,7 @@ theorem toRaw_seam (B : SeifertBlock W d) : B.toRaw.seam = B.presentation.seam :
 
 theorem toRaw_sideCollar (B : SeifertBlock W d) :
     B.toRaw.sideCollar = B.presentation.sideCollar :=
-  (RawGraphPresentation.toTorusPresentation_sideCollar B.toRaw).symm
+  (Geometrization.GraphPresentation.RawGraphPresentation.toTorusPresentation_sideCollar B.toRaw).symm
 
 @[simp]
 theorem toRaw_fibration_product (B : SeifertBlock W d) :
@@ -334,10 +309,10 @@ theorem pairing_count_eq_zero_iff (B : SeifertBlock W d) :
 
 theorem toRaw_ofPiece (B : SeifertBlock W d) (i : Fin B.presentation.components.count) :
     B.toRaw.ofPiece i = (B.presentation.ofPiece i).withFibration
-      (fun _ => CircleFibration.toComponent B.presentation.components i (B.pieceFibration i)) :=
-  RawGraphPresentation.toTorusPresentation_injective_on_fibration
-    (Sigma.ext (RawGraphPresentation.toTorusPresentation_ofPiece B.toRaw i) HEq.rfl)
+      (fun _ => Geometrization.GraphPresentation.CircleFibration.toComponent B.presentation.components i (B.pieceFibration i)) :=
+  Geometrization.GraphPresentation.RawGraphPresentation.toTorusPresentation_injective_on_fibration
+    (Sigma.ext (Geometrization.GraphPresentation.RawGraphPresentation.toTorusPresentation_ofPiece B.toRaw i) HEq.rfl)
 
 end SeifertBlock
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

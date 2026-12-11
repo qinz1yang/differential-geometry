@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.OpenChartComplement
+module
+
+public import DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling
+public import DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff
+
+public section
 
 namespace DifferentialGeometry.Topology
 

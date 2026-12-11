@@ -1,24 +1,28 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
+module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
+public import DifferentialGeometry.Geometry.Metric.SourceTangent
+public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
+@[expose] public section
 
 noncomputable section
+
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Covariant
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
 
 def diskMapCovariantThirdPartial (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z v w x : ℂ) : TangentSpace 𝓘(ℝ, E) (U z) :=
@@ -42,8 +46,6 @@ private theorem diskPartial_plane_smooth {U : ℂ → M} {s : Set ℂ}
   have hcomp := h.comp_of_eq (hp.contMDiffAt (x := (0, 0))) hp0
   exact hcomp.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
 
-
-
 theorem contMDiffAt_diskMapCovariantPartial_line
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
@@ -64,15 +66,12 @@ theorem contMDiffAt_diskMapCovariantPartial_line
   congr 1
   simp
 
-
-
-
 theorem diskMapCovariantThirdPartial_commute [T2Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
     {z : ℂ} (hz : z ∈ s) (v w x : ℂ) :
     diskMapCovariantThirdPartial g U z v w x - diskMapCovariantThirdPartial g U z w v x =
-      riemannOp (LeviCivita g) (U z)
+      riemannOp (leviCivitaConnection g) (U z)
         (diskMapPartial U z v) (diskMapPartial U z w) (diskMapPartial U z x) := by
   let plane : ℝ × ℝ → ℂ := fun q => (z + q.1 • v) + q.2 • w
   have hV := diskPartial_plane_smooth hs hU hz v w x
@@ -108,7 +107,7 @@ theorem diskMapCovariantThirdPartial_commute [T2Space M]
   rw [hright] at hc
   have hd := ((hU z hz).contMDiffAt (hs.mem_nhds hz)).mdifferentiableAt (by simp)
   refine hc.trans ?_
-  let R : M → E → E → E → E := fun p A B C => riemannOp (LeviCivita g) p A B C
+  let R : M → E → E → E → E := fun p A B C => riemannOp (leviCivitaConnection g) p A B C
   change R (U (z + (0 : ℝ) • v + (0 : ℝ) • w)) _ _ _ = R (U z) _ _ _
   congr 1
   · simp

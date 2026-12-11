@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereCohomologyVanishing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalStarConvex
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereCohomologyVanishing
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalStarConvex
+
+@[expose] public section
 
 noncomputable section
 

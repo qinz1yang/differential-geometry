@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+
+public section
 
 set_option autoImplicit false
 
@@ -8,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
@@ -39,7 +43,7 @@ theorem canonicalFlowMap_gaussian (s : Real) (x : E) :
     unfold canonicalFlowMap
     exact curveAt_integralCurve _ _ x
   have hregular :=
-    (DifferentialGeometry.Geometry.Connection.gradFun_contMDiff_total_section
+    (DifferentialGeometry.Geometry.Operator.gradFun_contMDiff_total
       (euclideanMetric (E := E))
       (gaussianPotential (E := E)).contMDiff).of_le (by simp : (1 : WithTop ℕ∞) ≤ ∞)
   have hinitial : canonicalFlowMap (euclideanMetric (E := E)) gaussianPotential 1
@@ -167,4 +171,4 @@ theorem canonicalPotential_gaussian
     _ = ‖x‖ ^ 2 / (4 * (1 - t)) := by
       rw [gaussianPotential_apply, div_div]
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

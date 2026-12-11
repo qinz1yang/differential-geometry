@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerDuality
+module
+
+public import DifferentialGeometry.Geometry.Metric.ExteriorPowerDuality
+public import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
+
+public section
 
 noncomputable section
 
@@ -17,7 +22,7 @@ omit [FiniteDimensional ℝ F] in
 private theorem alternating_symmL_apply (k : ℕ) (x y : B)
     (hy : y ∈ (trivializationAt F V x).baseSet) (a : F [⋀^Fin k]→L[ℝ] ℝ) :
     (trivializationAt (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) x).symmL ℝ y a =
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) x).symmL ℝ y a =
       a.compContinuousLinearMap ((trivializationAt F V x).continuousLinearMapAt ℝ y) := by
   rw [Trivialization.symmL_apply _ (by simpa using hy)]
   change (Pretrivialization.continuousAlternatingMap ℝ (Fin k)
@@ -31,7 +36,7 @@ private theorem alternatingDualEquiv_inCoordinates (k : ℕ) (x y : B)
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     (trivializationAt ((F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ)
       (fun x => (V x [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) x
         ⟨y, exteriorPower.alternatingDualEquiv k u⟩).2 =
@@ -40,7 +45,7 @@ private theorem alternatingDualEquiv_inCoordinates (k : ℕ) (x y : B)
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   rw [hom_trivializationAt_apply, trivializationAt_eq F V k x,
     trivialization_apply F V k (trivializationAt F V x) y u]
   apply ContinuousLinearMap.ext
@@ -61,16 +66,18 @@ theorem mdifferentiableAt_ιMulti (k : ℕ) (Y : Fin k → ∀ x, V x) {x : B}
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     MDifferentiableAt IB (IB.prod 𝓘(ℝ, ⋀[ℝ]^k F))
       (fun y => (⟨y, exteriorPower.ιMulti ℝ k (fun i => Y i y)⟩ :
         TotalSpace (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)))) x := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   rw [mdifferentiableAt_section]
-  have hYc := fun i => (mdifferentiableAt_section _ _).mp (hY i)
+  have hYc : ∀ i, MDifferentiableAt IB 𝓘(ℝ, F)
+      (fun y => (trivializationAt F V x ⟨y, Y i y⟩).2) x :=
+    fun i => (mdifferentiableAt_section _ _).mp (hY i)
   have hpi : MDifferentiableAt IB 𝓘(ℝ, Fin k → F)
       (fun y i => (trivializationAt F V x ⟨y, Y i y⟩).2) x := by
     simpa only [← mdifferentiableWithinAt_univ, mdifferentiableWithinAt_iff,
@@ -94,7 +101,7 @@ theorem contMDiff_alternatingDualEquiv_map (k : ℕ) (n : ℕ∞ω) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     ContMDiff (IB.prod 𝓘(ℝ, ⋀[ℝ]^k F)) (IB.prod 𝓘(ℝ, (F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ)) n
       (fun p : TotalSpace (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) =>
         (⟨p.1, exteriorPower.alternatingDualEquiv k p.2⟩ :
@@ -103,12 +110,12 @@ theorem contMDiff_alternatingDualEquiv_map (k : ℕ) (n : ℕ∞ω) :
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   intro p
   have hd := (contMDiffAt_id :
     ContMDiffAt (IB.prod 𝓘(ℝ, ⋀[ℝ]^k F)) (IB.prod 𝓘(ℝ, ⋀[ℝ]^k F)) n
       (fun q : TotalSpace (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) => q) p)
-  rw [contMDiffAt_totalSpace] at hd ⊢
+  rw [contMDiffAt_totalSpace_iff] at hd ⊢
   refine ⟨hd.1, ?_⟩
   have hL : ContMDiff 𝓘(ℝ, ⋀[ℝ]^k F) 𝓘(ℝ, (F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) n
       (exteriorPower.alternatingDualEquiv (E := F) k) :=
@@ -125,7 +132,7 @@ theorem contMDiff_alternatingDualEquiv (k : ℕ) (n : ℕ∞ω) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     ContMDiff IB (IB.prod 𝓘(ℝ, (⋀[ℝ]^k F) →L[ℝ] (F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ)) n
       (fun x => (⟨x, (exteriorPower.alternatingDualEquiv (E := V x) k).toContinuousLinearMap⟩ :
         TotalSpace ((⋀[ℝ]^k F) →L[ℝ] (F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ)
@@ -133,14 +140,14 @@ theorem contMDiff_alternatingDualEquiv (k : ℕ) (n : ℕ∞ω) :
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   exact ContMDiff.clm_bundle_of_map (contMDiff_alternatingDualEquiv_map F V k n)
 
 theorem contMDiff_alternatingDualEquiv_symm (k : ℕ) (n : ℕ∞ω) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     ContMDiff IB (IB.prod 𝓘(ℝ, ((F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) →L[ℝ] ⋀[ℝ]^k F)) n
       (fun x => (⟨x, (exteriorPower.alternatingDualEquiv (E := V x) k).symm.toContinuousLinearMap⟩ :
         TotalSpace (((F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) →L[ℝ] ⋀[ℝ]^k F)
@@ -148,8 +155,8 @@ theorem contMDiff_alternatingDualEquiv_symm (k : ℕ) (n : ℕ∞ω) :
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
-  let : CompleteSpace (⋀[ℝ]^k F) := FiniteDimensional.complete ℝ _
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
+  let : CompleteSpace (⋀[ℝ]^k F) := FiniteDimensional.completeSpace ℝ _
   have h := (contMDiff_alternatingDualEquiv (IB := IB) F V k n).clm_bundle_inverse
     (fun _ => ContinuousLinearMap.isInvertible_equiv)
   simpa only [ContinuousLinearMap.inverse_equiv] using h
@@ -158,7 +165,7 @@ theorem contMDiff_alternatingDualEquiv_symm_map (k : ℕ) (n : ℕ∞ω) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     ContMDiff (IB.prod 𝓘(ℝ, (F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ)) (IB.prod 𝓘(ℝ, ⋀[ℝ]^k F)) n
       (fun p : TotalSpace ((F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ)
         (fun x => (V x [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ℝ) =>
@@ -167,7 +174,7 @@ theorem contMDiff_alternatingDualEquiv_symm_map (k : ℕ) (n : ℕ∞ω) :
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   exact (contMDiff_alternatingDualEquiv_symm F V k n).clm_bundle_map
 
 end Bundle.ExteriorPower

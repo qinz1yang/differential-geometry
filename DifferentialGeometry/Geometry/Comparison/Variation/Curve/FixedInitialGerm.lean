@@ -1,23 +1,26 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 open Set Filter Function
-open scoped Topology Manifold ContDiff
+open scoped _root_.Topology Manifold ContDiff
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
 theorem exists_smooth_variation_fixed_initial_germ
-    (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f)
+    (f : ℝ → ℝ → M) (hf : Coordinates.IsSmoothVariation (I := I) f)
     {c b : ℝ} (hcb : c < b) :
     ∃ F : ℝ → ℝ → M,
-      IsSmoothVariation (I := I) F ∧
+      Coordinates.IsSmoothVariation (I := I) F ∧
       F 0 = f 0 ∧
       (∀ u, F u =ᶠ[𝓝 c] f 0) ∧
       (∀ u, F u b = f u b) := by
@@ -49,4 +52,4 @@ theorem exists_smooth_variation_fixed_initial_germ
   · intro u
     simp only [F, hchib, one_mul]
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Curve

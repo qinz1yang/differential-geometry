@@ -1,12 +1,17 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.LocallyConvex.Bounded
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.MetricSpace.ProperSpace
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.LocallyConvex.Bounded
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.GramBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -65,17 +70,11 @@ theorem posDef_isVonNBounded
   calc ‖v‖ = Real.sqrt (‖v‖ ^ 2) := (Real.sqrt_sq (norm_nonneg _)).symm
     _ ≤ Real.sqrt (1 / c) := Real.sqrt_le_sqrt h3.le
 
-def euclForm (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] :
-    E →L[ℝ] E →L[ℝ] ℝ := innerSL ℝ
-
-omit [FiniteDimensional ℝ E] in
-@[simp] lemma euclForm_apply (v w : E) : euclForm E v w = inner ℝ v w := rfl
-
-private def tangentTrivializationContinuousLinearMapAt (x₀ x : M) : E →L[ℝ] E :=
+def tangentTrivializationContinuousLinearMapAt (x₀ x : M) : E →L[ℝ] E :=
   ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt ℝ x : E →L[ℝ] E)
 
 def localFiber (x₀ x : M) : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
-  (((euclForm E).bilinearComp (tangentTrivializationContinuousLinearMapAt (I := I) x₀ x)
+  (((realInnerCLM (F := E)).bilinearComp (tangentTrivializationContinuousLinearMapAt (I := I) x₀ x)
     (tangentTrivializationContinuousLinearMapAt (I := I) x₀ x)) :
     E →L[ℝ] E →L[ℝ] ℝ)
 
@@ -132,7 +131,7 @@ omit [FiniteDimensional ℝ E] in
 lemma inCoordinates_localFiber (x₀ : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     inCoordinates E (TangentSpace I) (E →L[ℝ] ℝ) (fun y => TangentSpace I y →L[ℝ] ℝ)
-        x₀ x x₀ x (localFiber (I := I) x₀ x) = euclForm E := by
+        x₀ x x₀ x (localFiber (I := I) x₀ x) = realInnerCLM (F := E) := by
   set e₁ := trivializationAt E (TangentSpace I) x₀ with he₁
   ext v w
   rw [ContinuousLinearMap.inCoordinates]
@@ -151,7 +150,7 @@ private lemma coord_localFiber (x₀ : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     (trivializationAt (E →L[ℝ] E →L[ℝ] ℝ)
         (fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) x₀
-        ⟨x, localFiber (I := I) x₀ x⟩).2 = euclForm E := by
+        ⟨x, localFiber (I := I) x₀ x⟩).2 = realInnerCLM (F := E) := by
   have h := hom_trivializationAt_apply (RingHom.id ℝ) (F₁ := E) (E₁ := TangentSpace I)
     (F₂ := E →L[ℝ] ℝ) (E₂ := fun y => TangentSpace I y →L[ℝ] ℝ) x₀
     ⟨x, localFiber (I := I) x₀ x⟩
@@ -175,11 +174,11 @@ lemma localFiber_contMDiffOn (x₀ : M) :
       (trivializationAt (E →L[ℝ] E →L[ℝ] ℝ)
         (fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) x₀)
       (trivializationAt E (TangentSpace I) x₀).open_baseSet hbsub]
-  refine ContMDiffOn.congr (contMDiffOn_const (c := euclForm E)) ?_
+  refine ContMDiffOn.congr (contMDiffOn_const (c := realInnerCLM (F := E))) ?_
   intro x hx
   exact coord_localFiber x₀ hx
 
-private def posDefForms (x : M) : Set (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
+def posDefForms (x : M) : Set (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
   {φ | (∀ v w, φ v w = φ w v) ∧ (∀ v, v ≠ 0 → 0 < φ v v)}
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
@@ -224,11 +223,6 @@ theorem nonempty_contMDiffRiemannianMetric_of_sigmaCompact
     contMDiff := s.contMDiff }⟩
   exact posDef_isVonNBounded (E := E) ((s x : E →L[ℝ] E →L[ℝ] ℝ))
     (fun v hv => (hs x).2 v hv)
-
-theorem nonempty_smoothRiemannianMetric
-    [SigmaCompactSpace M] [T2Space M] :
-    Nonempty (Bundle.ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)) :=
-  nonempty_contMDiffRiemannianMetric_of_sigmaCompact
 
 end Geometry
 end DifferentialGeometry

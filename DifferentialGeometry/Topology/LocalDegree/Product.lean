@@ -1,15 +1,17 @@
-import DifferentialGeometry.Topology.LocalDegree.Product.Geometry
-import DifferentialGeometry.Topology.LocalDegree.SphereSuspension
-import DifferentialGeometry.Topology.LocalDegree.AffineCoordinate
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.AffineCoordinate
+public import DifferentialGeometry.Topology.LocalDegree.Product.Geometry
+public import DifferentialGeometry.Topology.LocalDegree.SphereSuspension
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set
 noncomputable section
 namespace DifferentialGeometry.LocalDegree
 
-
 abbrev EuclideanProductEquator (d : ℕ) := (ℝ ∙ (euclideanNorth (d + 1)).val)ᗮ
-
 
 def euclideanProductCoordinates (d : ℕ) :
     EuclideanProductEquator d ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (d + 1)) := by
@@ -17,36 +19,30 @@ def euclideanProductCoordinates (d : ℕ) :
   exact (OrthonormalBasis.fromOrthogonalSpanSingleton (d + 1)
     (ne_zero_of_mem_unit_sphere (euclideanNorth (d + 1)))).repr
 
-
 @[simp]
 theorem euclideanProductCoordinates_sphere (d : ℕ)
     (v : sphere (0 : EuclideanProductEquator d) 1) :
     (euclideanSuspensionEquatorHomeomorph d v).val = euclideanProductCoordinates d v.val := rfl
-
 
 @[simp]
 theorem euclideanProductCoordinates_symm_sphere (d : ℕ) (v : EuclideanSphere d) :
     ((euclideanSuspensionEquatorHomeomorph d).symm v).val =
       (euclideanProductCoordinates d).symm v.val := rfl
 
-
 def euclideanEquatorialField {d : ℕ}
     (F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1)))
     (x : EuclideanProductEquator d) : EuclideanProductEquator d :=
   (euclideanProductCoordinates d).symm (F (euclideanProductCoordinates d x))
-
 
 def euclideanProductField {d : ℕ}
     (F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))) :
     EuclideanSpace ℝ (Fin ((d + 1) + 1)) → EuclideanSpace ℝ (Fin ((d + 1) + 1)) :=
   orthogonalProductField (EuclideanProductEquator d) (euclideanEquatorialField F)
 
-
 def euclideanProductPoint (d : ℕ) (v : EuclideanSpace ℝ (Fin (d + 1))) (t : ℝ) :
     EuclideanSpace ℝ (Fin ((d + 1) + 1)) :=
   ((euclideanProductCoordinates d).symm v : EuclideanSpace ℝ (Fin ((d + 1) + 1))) +
     t • (euclideanNorth (d + 1)).val
-
 
 @[simp]
 theorem euclideanProductPoint_projection (d : ℕ) (v : EuclideanSpace ℝ (Fin (d + 1))) (t : ℝ) :
@@ -54,7 +50,6 @@ theorem euclideanProductPoint_projection (d : ℕ) (v : EuclideanSpace ℝ (Fin 
       (euclideanProductCoordinates d).symm v := by
   simp [euclideanProductPoint, map_add, map_smul,
     Submodule.orthogonalProjectionOnto_orthogonalComplement_singleton_eq_zero]
-
 
 theorem euclideanProductPoint_orthogonalProjection (d : ℕ)
     (v : EuclideanSpace ℝ (Fin (d + 1))) (t : ℝ) :
@@ -66,7 +61,6 @@ theorem euclideanProductPoint_orthogonalProjection (d : ℕ)
       EuclideanSpace ℝ (Fin ((d + 1) + 1))) = _
   rw [euclideanProductPoint_projection]
   exact add_sub_cancel_left _ _
-
 
 @[simp]
 theorem euclideanProductField_point {d : ℕ}
@@ -82,7 +76,6 @@ theorem euclideanProductField_point {d : ℕ}
     euclideanProductPoint_orthogonalProjection]
   rfl
 
-
 @[simp]
 theorem euclideanProductPoint_height (d : ℕ) (v : EuclideanSpace ℝ (Fin (d + 1))) (t : ℝ) :
     inner ℝ (euclideanNorth (d + 1)).val (euclideanProductPoint d v t) = t := by
@@ -94,7 +87,6 @@ theorem euclideanProductPoint_height (d : ℕ) (v : EuclideanSpace ℝ (Fin (d +
   rw [inner_add_right, hi, inner_smul_right]
   simp [norm_eq_of_mem_sphere]
 
-
 theorem euclideanProduct_orthogonalProjection (d : ℕ)
     (y : EuclideanSpace ℝ (Fin ((d + 1) + 1))) :
     (EuclideanProductEquator d)ᗮ.starProjection y =
@@ -102,7 +94,6 @@ theorem euclideanProduct_orthogonalProjection (d : ℕ)
   change (ℝ ∙ (euclideanNorth (d + 1)).val)ᗮᗮ.starProjection y = _
   simp only [Submodule.orthogonal_orthogonal,
     Submodule.starProjection_unit_singleton ℝ (norm_eq_of_mem_sphere (euclideanNorth (d + 1)))]
-
 
 theorem euclideanProductPoint_reconstruct (d : ℕ)
     (y : EuclideanSpace ℝ (Fin ((d + 1) + 1))) :
@@ -112,7 +103,6 @@ theorem euclideanProductPoint_reconstruct (d : ℕ)
   unfold euclideanProductPoint
   rw [LinearIsometryEquiv.symm_apply_apply, ← euclideanProduct_orthogonalProjection]
   exact (EuclideanProductEquator d).starProjection_add_starProjection_orthogonal y
-
 
 def euclideanProductChart (d : ℕ) :
     EuclideanSpace ℝ (Fin ((d + 1) + 1)) ≃L[ℝ] (EuclideanSpace ℝ (Fin (d + 1)) × ℝ) :=
@@ -126,11 +116,9 @@ def euclideanProductChart (d : ℕ) :
     map_add' := by intro x y; ext <;> simp [map_add, inner_add_right]
     map_smul' := by intro c x; ext <;> simp [map_smul, inner_smul_right] }
 
-
 @[simp]
 theorem euclideanProductChart_symm_apply (d : ℕ) (p : EuclideanSpace ℝ (Fin (d + 1)) × ℝ) :
     (euclideanProductChart d).symm p = euclideanProductPoint d p.1 p.2 := rfl
-
 
 theorem euclideanProductChart_field {d : ℕ}
     (F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1)))
@@ -139,7 +127,6 @@ theorem euclideanProductChart_field {d : ℕ}
       (F p.1, p.2) := by
   rw [euclideanProductChart_symm_apply, euclideanProductField_point]
   exact (euclideanProductChart d).apply_symm_apply (F p.1, p.2)
-
 
 theorem IsolatingRadius.euclideanEquator {d : ℕ}
     {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
@@ -158,19 +145,16 @@ theorem IsolatingRadius.euclideanEquator {d : ℕ}
     rw [(euclideanProductCoordinates d).symm.map_eq_zero_iff, h.zero_iff _ (hm hx),
       (euclideanProductCoordinates d).map_eq_zero_iff]
 
-
 theorem IsolatingRadius.euclideanProduct {d : ℕ}
     {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
     {R : ℝ} (h : IsolatingRadius F 0 R) :
     IsolatingRadius (euclideanProductField F) 0 R :=
   h.euclideanEquator.orthogonalProduct (EuclideanProductEquator d)
 
-
 theorem isolatedZero_euclideanProduct {d : ℕ}
     {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
     (h : isolatedZero F 0) : isolatedZero (euclideanProductField F) 0 :=
   ⟨h.choose, h.choose_spec.euclideanProduct⟩
-
 
 theorem sphereMap_euclideanEquatorialField {d : ℕ}
     {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
@@ -191,7 +175,6 @@ theorem sphereMap_euclideanEquatorialField {d : ℕ}
   rw [sphereMap_apply, zero_add, zero_add, map_smul,
     LinearIsometryEquiv.norm_map, euclideanProductCoordinates_sphere, map_smul]
 
-
 def euclideanProductSphereHomotopy {d : ℕ}
     {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
     {R : ℝ} (h : IsolatingRadius F 0 R) (r : Ioc (0 : ℝ) R) :
@@ -201,8 +184,7 @@ def euclideanProductSphereHomotopy {d : ℕ}
   (orthogonalProductSphereHomotopy (EuclideanProductEquator d) h.euclideanEquator r).cast
     rfl (by rw [sphereMap_euclideanEquatorialField h r]; rfl)
 
-
-theorem euclideanLocalDegree_product_zero {d : ℕ}
+theorem euclideanLocalDegree_product_zero_aux {d : ℕ}
     {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
     (h : isolatedZero F 0) :
     euclideanLocalDegree (euclideanProductField F) 0 (isolatedZero_euclideanProduct h) =
@@ -213,7 +195,6 @@ theorem euclideanLocalDegree_product_zero {d : ℕ}
     euclideanLocalDegree_eq_sphereDegree h hR r,
     euclideanSphereDegree_eq_of_homotopy (euclideanProductSphereHomotopy hR r),
     euclideanSphereDegree_suspension]
-
 
 theorem euclideanProductField_translate {d : ℕ}
     (F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1)))
@@ -241,7 +222,6 @@ private theorem localDegree_translate {d : ℕ}
   simpa using euclideanLocalDegree_affineCoordinate
     (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin (d + 1)))) 0 x h
 
-
 theorem isolatedZero_euclideanProduct_at {d : ℕ}
     {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
     {x : EuclideanSpace ℝ (Fin (d + 1))} (h : isolatedZero F x) :
@@ -255,7 +235,6 @@ theorem isolatedZero_euclideanProduct_at {d : ℕ}
     funext y
     rw [← euclideanProductField_translate, add_sub_cancel]
   simpa only [ContinuousLinearEquiv.refl_apply, ContinuousLinearEquiv.refl_symm, zero_add, heq] using hh
-
 
 theorem euclideanLocalDegree_product {d : ℕ}
     {F : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
@@ -271,6 +250,6 @@ theorem euclideanLocalDegree_product {d : ℕ}
     euclideanLocalDegree (euclideanProductField F) (euclideanProductPoint d x 0)
       (isolatedZero_euclideanProduct_at h) := by
     simpa only [heq] using hp
-  rw [← hp', euclideanLocalDegree_product_zero (isolatedZero_translate h), localDegree_translate h]
+  rw [← hp', euclideanLocalDegree_product_zero_aux (isolatedZero_translate h), localDegree_translate h]
 
 end DifferentialGeometry.LocalDegree

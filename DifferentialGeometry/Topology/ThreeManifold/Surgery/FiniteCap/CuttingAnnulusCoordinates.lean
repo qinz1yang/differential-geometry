@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapChartOverlap
-import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollar
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,17 +12,14 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev FiniteCap.CuttingAnnulusCoordinates.CollarModel := (𝓡 2).prod 𝓘(ℝ)
 
-def cuttingAnnulus (L δ : ℝ) : Opens E3 :=
+def cuttingAnnulus (L δ : ℝ) : Opens (EuclideanSpace ℝ (Fin 3)) :=
   ⟨{x | L < ‖x‖ ∧ ‖x‖ < L + cuttingCollarWidth δ},
     (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)⟩
 
 def cuttingAnnulusCollar {L δ : ℝ} (hL : 0 < L) (x : cuttingAnnulus L δ) :
-    S2 × Ico (0 : ℝ) (cuttingCollarWidth δ) :=
+    (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth δ) :=
   (retainedCylinderHomeomorphShell hL).symm ⟨⟨x.val, x.property.2⟩, x.property.1.le⟩
 
 theorem cuttingAnnulusCollar_radius {L δ : ℝ} (hL : 0 < L) (x : cuttingAnnulus L δ) :
@@ -25,11 +27,11 @@ theorem cuttingAnnulusCollar_radius {L δ : ℝ} (hL : 0 < L) (x : cuttingAnnulu
 
 theorem cuttingAnnulusCollar_direction {L δ : ℝ} (hL : 0 < L) (x : cuttingAnnulus L δ) :
     (cuttingAnnulusCollar hL x).1.val = ‖x.val‖⁻¹ • x.val := by
-  exact homeomorphUnitSphereProd_apply_fst_coe E3 _
+  exact homeomorphUnitSphereProd_apply_fst_coe (EuclideanSpace ℝ (Fin 3)) _
 
 theorem cuttingAnnulusCollar_radial {L δ : ℝ} (hL : 0 < L) (x : cuttingAnnulus L δ) :
     (L + (cuttingAnnulusCollar hL x).2.val) • (cuttingAnnulusCollar hL x).1.val = x.val :=
-  congrArg (fun z : {y : {v : E3 // ‖v‖ < L + cuttingCollarWidth δ} // L ≤ ‖y.val‖} => z.val.val)
+  congrArg (fun z : {y : {v : (EuclideanSpace ℝ (Fin 3)) // ‖v‖ < L + cuttingCollarWidth δ} // L ≤ ‖y.val‖} => z.val.val)
     ((retainedCylinderHomeomorphShell hL).apply_symm_apply ⟨⟨x.val, x.property.2⟩, x.property.1.le⟩)
 
 def cuttingAnnulusCylinderMap {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ) (b : Bool) :
@@ -39,10 +41,10 @@ def cuttingAnnulusCylinderMap {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ) (b : Bool
 theorem cuttingAnnulusCylinderMap_val {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ)
     (b : Bool) (x : cuttingAnnulus L δ) :
     (cuttingAnnulusCylinderMap hL hδ b x).val =
-      ((cuttingAnnulusCollar hL x).1, cuttingSign b + cuttingSign b * (‖x.val‖ - L)) := rfl
+      ((cuttingAnnulusCollar hL x).1, Topology.boolSign b + Topology.boolSign b * (‖x.val‖ - L)) := rfl
 
 theorem contMDiff_cuttingAnnulusCylinderMap {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ) (b : Bool) :
-    ContMDiff (𝓡 3) IC ∞ (cuttingAnnulusCylinderMap hL hδ b) := by
+    ContMDiff (𝓡 3) FiniteCap.CuttingAnnulusCoordinates.CollarModel ∞ (cuttingAnnulusCylinderMap hL hδ b) := by
   have hn : ContMDiff (𝓡 3) 𝓘(ℝ) ∞ (fun x : cuttingAnnulus L δ => ‖x.val‖) := by
     intro x
     apply (contMDiffAt_subtype_iff (U := cuttingAnnulus L δ)).mpr
@@ -57,25 +59,25 @@ theorem contMDiff_cuttingAnnulusCylinderMap {L δ : ℝ} (hL : 0 < L) (hδ : 0 <
   apply (ContMDiff.subtypeVal_comp_iff (bufferedCylinder δ) (cuttingAnnulusCylinderMap hL hδ b)).mp
   exact hang.prodMk (contMDiff_const.add (contMDiff_const.mul (hn.sub contMDiff_const)))
 
-def cuttingCylinderRadialMap (L δ : ℝ) (b : Bool) (q : bufferedCylinder δ) : E3 :=
-  (L + cuttingSign b * q.val.2 - 1) • q.val.1.val
+def cuttingCylinderRadialMap (L δ : ℝ) (b : Bool) (q : bufferedCylinder δ) : (EuclideanSpace ℝ (Fin 3)) :=
+  (L + Topology.boolSign b * q.val.2 - 1) • q.val.1.val
 
 theorem contMDiff_cuttingCylinderRadialMap (L δ : ℝ) (b : Bool) :
-    ContMDiff IC (𝓡 3) ∞ (cuttingCylinderRadialMap L δ b) := by
-  have hv := contMDiff_subtype_val (n := ∞) (I := IC) (U := bufferedCylinder δ)
+    ContMDiff FiniteCap.CuttingAnnulusCoordinates.CollarModel (𝓡 3) ∞ (cuttingCylinderRadialMap L δ b) := by
+  have hv := contMDiff_subtype_val (n := ∞) (I := FiniteCap.CuttingAnnulusCoordinates.CollarModel) (U := bufferedCylinder δ)
   exact ((contMDiff_const.add (contMDiff_const.mul (contMDiff_snd.comp hv))).sub contMDiff_const).smul
     ((contMDiff_coe_sphere (n := 2)).comp (contMDiff_fst.comp hv))
 
 theorem cuttingCylinderRadialMap_annulus {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ)
     (b : Bool) (x : cuttingAnnulus L δ) :
     cuttingCylinderRadialMap L δ b (cuttingAnnulusCylinderMap hL hδ b x) = x.val := by
-  change (L + cuttingSign b * (cuttingSign b + cuttingSign b * (‖x.val‖ - L)) - 1) •
+  change (L + Topology.boolSign b * (Topology.boolSign b + Topology.boolSign b * (‖x.val‖ - L)) - 1) •
     (cuttingAnnulusCollar hL x).1.val = x.val
-  have he : L + cuttingSign b * (cuttingSign b + cuttingSign b * (‖x.val‖ - L)) - 1 =
+  have he : L + Topology.boolSign b * (Topology.boolSign b + Topology.boolSign b * (‖x.val‖ - L)) - 1 =
       L + (cuttingAnnulusCollar hL x).2.val := by
     rw [cuttingAnnulusCollar_radius]
     calc
-      _ = L + cuttingSign b ^ 2 + cuttingSign b ^ 2 * (‖x.val‖ - L) - 1 := by ring
+      _ = L + Topology.boolSign b ^ 2 + Topology.boolSign b ^ 2 * (‖x.val‖ - L) - 1 := by ring
       _ = _ := by rw [cuttingSign_sq]; ring
   rw [he]
   exact cuttingAnnulusCollar_radial hL x
@@ -88,25 +90,25 @@ theorem cuttingAnnulusCylinderMap_injective {L δ : ℝ} (hL : 0 < L) (hδ : 0 <
 
 theorem cuttingAnnulusCylinderMap_mfderiv_injective {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ)
     (b : Bool) (x : cuttingAnnulus L δ) :
-    Injective (mfderiv (𝓡 3) IC (cuttingAnnulusCylinderMap hL hδ b) x) := by
+    Injective (mfderiv (𝓡 3) FiniteCap.CuttingAnnulusCoordinates.CollarModel (cuttingAnnulusCylinderMap hL hδ b) x) := by
   let F := cuttingAnnulusCylinderMap hL hδ b
   let G := cuttingCylinderRadialMap L δ b
-  have he : G ∘ F = (Subtype.val : cuttingAnnulus L δ → E3) :=
+  have he : G ∘ F = (Subtype.val : cuttingAnnulus L δ → (EuclideanSpace ℝ (Fin 3))) :=
     funext (cuttingCylinderRadialMap_annulus hL hδ b)
-  have hd := mfderiv_comp (I := 𝓡 3) (I' := IC) (I'' := 𝓡 3) x
+  have hd := mfderiv_comp (I := 𝓡 3) (I' := FiniteCap.CuttingAnnulusCoordinates.CollarModel) (I'' := 𝓡 3) x
     ((contMDiff_cuttingCylinderRadialMap L δ b).mdifferentiable (by decide) (F x))
     ((contMDiff_cuttingAnnulusCylinderMap hL hδ b).mdifferentiable (by decide) x)
   change mfderiv (𝓡 3) (𝓡 3) (G ∘ F) x =
-    (mfderiv IC (𝓡 3) G (F x)).comp (mfderiv (𝓡 3) IC F x) at hd
+    (mfderiv FiniteCap.CuttingAnnulusCoordinates.CollarModel (𝓡 3) G (F x)).comp (mfderiv (𝓡 3) FiniteCap.CuttingAnnulusCoordinates.CollarModel F x) at hd
   rw [he, DifferentialGeometry.mfderiv_subtype_val] at hd
   intro v w hvw
-  have h := congrArg (mfderiv IC (𝓡 3) G (F x)) hvw
+  have h := congrArg (mfderiv FiniteCap.CuttingAnnulusCoordinates.CollarModel (𝓡 3) G (F x)) hvw
   have hv := congrArg (fun D => D v) hd
   have hw := congrArg (fun D => D w) hd
   exact hv.trans (h.trans hw.symm)
 
 theorem cuttingAnnulusCylinderMap_isLocalDiffeomorph {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ) (b : Bool) :
-    IsLocalDiffeomorph (𝓡 3) IC ∞ (cuttingAnnulusCylinderMap hL hδ b) :=
+    IsLocalDiffeomorph (𝓡 3) FiniteCap.CuttingAnnulusCoordinates.CollarModel ∞ (cuttingAnnulusCylinderMap hL hδ b) :=
   DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
     (contMDiff_cuttingAnnulusCylinderMap hL hδ b)
     (cuttingAnnulusCylinderMap_mfderiv_injective hL hδ b) (by simp)

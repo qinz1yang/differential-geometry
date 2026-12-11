@@ -1,26 +1,28 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicScalarBallProducer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallNesting
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NonnegativeCurvatureScalarNorm
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallBounds
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNotDeterminedByScalarAndRmNormBounds
+public import DifferentialGeometry.Analysis.Asymptotics.Basic
+
+@[expose] public section
+
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 def UniformRmNormSqBound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop :=
@@ -59,7 +61,7 @@ theorem uniformRmNormSqBound_of_eventually {eps kappa sigma : ℝ} {Phi : ℝ �
 theorem pointedFlowRmNormSqBounded_mono
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [CompleteSpace E] {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) {C C' : ℝ} (h : C ≤ C') :
     PointedFlowRmNormSqBounded (I := I) F C → PointedFlowRmNormSqBounded (I := I) F C' :=
   fun hb t ht x => le_trans (hb t ht x) h
@@ -75,22 +77,22 @@ theorem uniformRmNormSqBound_of_uniformScalarBound {eps kappa sigma : ℝ} {Phi 
 theorem pointedFlowRmNormLeScalar_of_nonnegativeCurvatureOperator
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [CompleteSpace E] {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D)
     (h : ∀ t ∈ D.carrier, PointedFlowNonnegativeCurvatureOperator (I := I) F t) :
     PointedFlowRmNormLeScalar (I := I) F ((Module.finrank ℝ E : ℝ) ^ 2) := by
   intro t ht x
-  have hoperator : metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
+  have hoperator : metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
     have hquad := h t ht x n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using hquad
-  have hbound := KappaSolutions.sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I)
-    (F.S.base.metric t) x hoperator
-  simpa only [PointedFlowData.rmNormSq, SolutionOn.family, SolutionFamily.rm04,
-    metricRm04_apply, SolutionOn.scalar, SolutionFamily.scalar] using hbound
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using hquad
+  have hbound := DifferentialGeometry.Geometry.Curvature.sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I)
+    (F.S.metric t) x hoperator
+  simpa only [PointedFlowData.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
+    metricRm04_apply, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using hbound
 
 theorem uniformRmNormSqBound_of_uniformScalarBound_and_curvatureOperatorNonnegative
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -144,15 +146,15 @@ theorem terminalDerivativeBounds_of_uniformRmNormSqBound_and_ballNesting
   terminalDerivativeBounds_of_parabolicCurvatureBounds X
     (parabolicCurvatureBoundsAtBase_of_uniformRmNormSqBound_and_ballNesting X heps h hnest)
 
-abbrev UniformRmNormSqBoundProducer.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
+abbrev UniformRmNormSqBoundShell.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{v} eps kappa sigma Phi, UniformRmNormSqBound X
 
-theorem terminalDerivativeBoundProducer_of_uniformRmNormSqBoundProducer_and_ricciTensorBoundProducer
+theorem terminalDerivativeBoundShell_of_uniformRmNormSqBoundShell_and_uniformRicciTensorBound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hrm : UniformRmNormSqBoundProducer.{u} kappa sigma Phi)
-    (hric : RicciTensorBoundProducer.{u} kappa sigma Phi) :
-    TerminalDerivativeBoundProducer.{u} kappa sigma Phi := by
+    (hrm : UniformRmNormSqBoundShell.{u} kappa sigma Phi)
+    (hric : UniformRicciTensorBound.{u} kappa sigma Phi) :
+    TerminalDerivativeBoundShell.{u} kappa sigma Phi := by
   obtain ⟨K, hK, e₂, he₂, hric₂⟩ := hric
   obtain ⟨e₁, he₁, hrm₁⟩ := hrm
   refine ⟨min e₁ e₂, lt_min he₁ he₂, fun eps hp hle X => ?_⟩
@@ -161,41 +163,15 @@ theorem terminalDerivativeBoundProducer_of_uniformRmNormSqBoundProducer_and_ricc
   exact terminalDerivativeBounds_of_uniformRmNormSqBound_and_ballNesting X hp
     (hrm₁ eps hp (hle.trans (min_le_left e₁ e₂)) X) hnest
 
-theorem bounded_curvature_at_distance_of_uniformRmNormSqBoundProducer_and_ricciTensorBoundProducer
+theorem bounded_curvature_at_distance_of_uniformRmNormSqBoundShell_and_uniformRicciTensorBound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hrm : UniformRmNormSqBoundProducer.{u} kappa sigma Phi)
-    (hric : RicciTensorBoundProducer.{u} kappa sigma Phi) :
+    (hrm : UniformRmNormSqBoundShell.{u} kappa sigma Phi)
+    (hric : UniformRicciTensorBound.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X ∧ TerminalDerivativeBounds X :=
-  bounded_curvature_at_distance_of_terminalDerivativeBoundProducer
-    (terminalDerivativeBoundProducer_of_uniformRmNormSqBoundProducer_and_ricciTensorBoundProducer
+  bounded_curvature_at_distance_of_terminalDerivativeBoundShell
+    (terminalDerivativeBoundShell_of_uniformRmNormSqBoundShell_and_uniformRicciTensorBound
       hrm hric)
 
-theorem exists_pointwise_bound_not_uniform :
-    ∃ P : ℕ → ℝ → Prop, (∀ i C C', C ≤ C' → P i C → P i C') ∧
-      (∀ i : ℕ, ∃ C : ℝ, P i C) ∧ ¬ ∃ K : ℝ, ∀ i : ℕ, P i K := by
-  refine ⟨fun i C => (i : ℝ) ≤ C, fun i C C' hle hC => le_trans hC hle,
-    fun i => ⟨(i : ℝ), le_rfl⟩, ?_⟩
-  rintro ⟨K, hK⟩
-  obtain ⟨n, hn⟩ := exists_nat_gt K
-  exact not_le.mpr hn (hK n)
-
-theorem standardRmNormSq3_roundSphere_unit :
-    standardRmNormSq3 (standardRmDiag3 2 2 2) = 12 := by
-  rw [standardRmNormSq3_diag]
-  norm_num [rmSecNormSq3, sec12Ric3, sec13Ric3, sec23Ric3]
-
-theorem standardRmNormSq3_roundSphere_le_twelve (l : ℝ)
-    (h0 : 0 ≤ l) (h2 : l ≤ 2) :
-    standardRmNormSq3 (standardRmDiag3 l l l) ≤ 12 := by
-  rw [standardRmNormSq3_diag]
-  simp only [rmSecNormSq3, sec12Ric3, sec13Ric3, sec23Ric3]
-  nlinarith [mul_nonneg h0 (sub_nonneg.mpr h2)]
-
-theorem standardRmNormSq3_roundSphere_scalar_one_le_twelve :
-    standardRmNormSq3 (standardRmDiag3 (1 / 3) (1 / 3) (1 / 3)) ≤ 12 := by
-  rw [standardRmNormSq3_roundSphere_scalar_one]
-  norm_num
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

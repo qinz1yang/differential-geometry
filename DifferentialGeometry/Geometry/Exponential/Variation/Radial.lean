@@ -1,17 +1,22 @@
-import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Variation
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
+module
+
+public import Mathlib.LinearAlgebra.LinearIndependent.Basic
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Variation
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Exponential.Variation
 
-open AlongCurve CovariantDerivativeAlong Variation Geodesic Exponential
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong DifferentialGeometry.Geometry.Connection.ParallelTransport DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Geometry.Exponential.Smoothness
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -89,7 +94,7 @@ private theorem exists_dom_clamps
 theorem isJacobiAt_radialJacobiField
     (g : SmoothRiemannianMetric I M) (p : M) (x w : E) {t : ℝ}
     (ht : (show TangentSpace I p from t • x) ∈ expDomain (I := I) g p) :
-    IsJacobiAt (I := I) g
+    Comparison.Variation.Jacobi.IsJacobiAt (I := I) g
       (fun u : ℝ => expMap (I := I) g p (show TangentSpace I p from u • x))
       (radialJacobiField (I := I) g p x w) t := by
   let γ : ℝ → M := fun r => expMap (I := I) g p (show TangentSpace I p from r • x)
@@ -106,7 +111,7 @@ theorem isJacobiAt_radialJacobiField
         expDomain (I := I) g p := by
     intro s r
     simpa only [U] using! hlaunchU s r
-  have hFsmooth : IsSmoothVariation (I := I) F := by
+  have hFsmooth : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) F := by
     have hψMD : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ ψ := by
       rw [contMDiff_iff_contDiff]
       exact hψ
@@ -189,9 +194,9 @@ theorem isJacobiAt_radialJacobiField
         (fun r : ℝ => (s, r)) := contMDiff_const.prodMk contMDiff_id
     have hsliceC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun r : ℝ => F s r) t :=
       ((hFsmooth : ContMDiff _ _ _ _).comp hincl).contMDiffAt.of_le (by norm_num)
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) g _ t hsliceC2 hgeo_F
-  have hjac_clamped := isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
+  have hjac_clamped := Comparison.Variation.Jacobi.isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
     (I := I) g F hFsmooth t hzero
   exact hjac_clamped.congr_of_eventuallyEq (by
     filter_upwards [hcentral_ev, hJ_ev] with r hcurve hfield
@@ -229,7 +234,7 @@ theorem contMDiffAt_radialJacobiField
       rfl
     · exact heq_of_eq (radialJacobiField_eq (I := I) g p x w r)
   rw [heq]
-  exact varField_smoothAt (I := I) f hf
+  exact Comparison.Variation.Field.varField_smoothAt (I := I) f hf
 
 omit [T2Space M] in
 theorem differentiableAt_chartRep_radialJacobiField
@@ -257,7 +262,7 @@ theorem differentiableAt_chartRep_covDerivAlong_radialJacobiField
 omit [T2Space (TangentBundle I M)] in
 theorem isJacobiAt_radialJacobiField_zero
     (g : SmoothRiemannianMetric I M) (p : M) (x w : E) :
-    IsJacobiAt (I := I) g
+    Comparison.Variation.Jacobi.IsJacobiAt (I := I) g
       (fun u : ℝ => expMap (I := I) g p (show TangentSpace I p from u • x))
       (radialJacobiField (I := I) g p x w) 0 :=
   isJacobiAt_radialJacobiField (I := I) g p x w
@@ -269,7 +274,7 @@ theorem covDerivAlong_radialJacobiField_zero
     (covDerivAlong (I := I) g
       (fun u : ℝ => expMap (I := I) g p (show TangentSpace I p from u • x))
       (radialJacobiField (I := I) g p x w) 0 : E) = w := by
-  let _ := FiniteDimensional.complete ℝ E
+  let _ := FiniteDimensional.completeSpace ℝ E
   let U : Set E := {v | (show TangentSpace I p from v) ∈ expDomain (I := I) g p}
   have hU : IsOpen U := by
     exact isOpen_expDomain (I := I) g p
@@ -285,7 +290,7 @@ theorem covDerivAlong_radialJacobiField_zero
         expDomain (I := I) g p := by
     intro s t
     simpa only [U] using! hlaunchU s t
-  have hFsmooth : IsSmoothVariation (I := I) F := by
+  have hFsmooth : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) F := by
     have hψMD : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ ψ := by
       rw [contMDiff_iff_contDiff]
       exact hψ
@@ -366,7 +371,7 @@ theorem covDerivAlong_radialJacobiField_zero
       rw [ht]
       simp only [id_eq]
     rw [hgerm.mfderiv_eq]
-    exact radialCurve_launch_velocity (I := I) g p (x + σ s • w)
+    exact GaussLemma.radialCurve_launch_velocity (I := I) g p (x + σ s • w)
   have hlaunch_ev : ∀ᶠ s in 𝓝 (0 : ℝ),
       (mfderiv (𝓘(ℝ, ℝ)) I (fun t : ℝ => F s t) 0 (1 : ℝ) : E)
         = ((show TangentSpace I p from x + σ s • w : E)) :=
@@ -498,7 +503,7 @@ theorem inner_curveVelocity_radialJacobiField
     g.inner (expMap (I := I) g p (show TangentSpace I p from t • x))
   have hv := mfderiv_expMap_smul (I := I) g p x t ht
   have hJ := radialJacobiField_eq_mfderiv_expMap (I := I) g p x w t ht
-  have hg : G (A x) (A w) = g.inner p x w := gauss_lemma_smul (I := I) g p x w ht
+  have hg : G (A x) (A w) = g.inner p x w := GaussLemma.gauss_lemma_smul (I := I) g p x w ht
   have hscaled : G (A x) (A (t • w)) = t * g.inner p x w := by
     rw [A.map_smul, map_smul, smul_eq_mul, hg]
   exact (congrArg₂ (fun v w : E => G v w) hv hJ).trans hscaled
@@ -520,7 +525,7 @@ theorem inner_curveVelocity_covDerivAlong_radialJacobiField
   have hd := inner_deriv_at (I := I) (n := 2) (by norm_num) g γ
     (curveVelocity (I := I) γ) J t hγ (differentiableAt_chartRepAt_curveVelocity hγ)
     (differentiableAt_chartRep_radialJacobiField (I := I) g p x w ht)
-  have hpar := covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t hγ
+  have hpar := covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t hγ
     (hasGeodesicEquationAt_expMap_smul (I := I) g p x ht)
   change covDerivAlong (I := I) g γ (curveVelocity (I := I) γ) t = 0 at hpar
   rw [hpar, map_zero, zero_apply, zero_add] at hd
@@ -538,10 +543,10 @@ omit [T2Space M] in
 theorem jacobiWronskian_radialJacobiField_eq_zero
     (g : SmoothRiemannianMetric I M) (p : M) (x w z : E) {t : ℝ}
     (ht : (show TangentSpace I p from t • x) ∈ expDomain (I := I) g p) :
-    jacobiWronskian (I := I) g
+    Comparison.Variation.Jacobi.jacobiWronskian (I := I) g
       (fun r => expMap (I := I) g p (show TangentSpace I p from r • x))
       (radialJacobiField (I := I) g p x w) (radialJacobiField (I := I) g p x z) t = 0 := by
-  have : T2Space M := gauss_t2Space_base (I := I)
+  have : T2Space M := GaussLemma.gauss_t2Space_base (I := I)
   obtain ⟨η, S, hS, hconn, h0S, htS, hη⟩ := smul_mem_expDomain_iff.mp ht
   have hdom r (hr : r ∈ uIcc (0 : ℝ) t) :
       (show TangentSpace I p from r • x) ∈ expDomain (I := I) g p :=
@@ -564,7 +569,7 @@ theorem jacobiWronskian_radialJacobiField_eq_zero
             TangentBundle I M)) r :=
     (contMDiffAt_covDerivAlong (I := I) g (m := ⊤) (n := ⊤) (by simp)
       (contMDiffAt_radialJacobiField (I := I) g p x v (hdom r hr))).mdifferentiableAt (by simp)
-  exact jacobiWronskian_eq_zero_of_isJacobiAt (I := I) g γ
+  exact Comparison.Variation.Jacobi.jacobiWronskian_eq_zero_of_isJacobiAt (I := I) g γ
     (radialJacobiField (I := I) g p x w) (radialJacobiField (I := I) g p x z)
     (convex_Icc _ _) hγ (hJ w) (hJ z) (hDJ w) (hDJ z)
     (fun r hr => isJacobiAt_radialJacobiField (I := I) g p x w (hdom r (interior_subset hr)))
@@ -572,4 +577,4 @@ theorem jacobiWronskian_radialJacobiField_eq_zero
     left_mem_uIcc right_mem_uIcc (radialJacobiField_zero (I := I) g p x w)
       (radialJacobiField_zero (I := I) g p x z)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Exponential.Variation

@@ -1,5 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.CutoffAdmissibility
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+unused instance arguments removed; the statements so generalized are listed in this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.CutoffAdmissibility
+
+@[expose] public section
 
 /-!
 # De Giorgi Iteration: Energy and Pre-Iteration
@@ -65,7 +71,7 @@ lemma deGiorgi_norm_fderivVec_eq_norm_fderiv
   dsimp [deGiorgiFderivVec]
   exact ((InnerProductSpace.toDual ℝ E).symm.norm_map (fderiv ℝ η x))
 
-private noncomputable def MemW1pWitness.sub
+noncomputable def MemW1pWitness.sub
     {Ω : Set E} {u v : E → ℝ}
     (hu : MemW1pWitness 2 u Ω)
     (hv : MemW1pWitness 2 v Ω) :
@@ -138,6 +144,7 @@ omit [NeZero d] in
     (x : E) :
     (hu.sub hv).weakGrad x = hu.weakGrad x - hv.weakGrad x := rfl
 
+omit [NeZero d] in
 private theorem aestronglyMeasurable_matMulE
     {Ω : Set E}
     (A : EllipticCoeff d Ω)

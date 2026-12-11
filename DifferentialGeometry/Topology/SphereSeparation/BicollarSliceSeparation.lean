@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarLocalTwoSided
-import DifferentialGeometry.Topology.SphereSeparation.JordanBrouwer
-import DifferentialGeometry.Topology.SphereSeparation.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.SphereSeparation.Transport
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarLocalTwoSided
+public import DifferentialGeometry.Topology.SphereSeparation.JordanBrouwer
+public import DifferentialGeometry.Topology.SphereSeparation.SmoothEmbeddingComposition
+public import DifferentialGeometry.Topology.SphereSeparation.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,7 +13,6 @@ open Function Set Topology
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SphereSeparation
-
 
 def bicollarSliceMap {N : Type*} {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (c : AxialInterval a) :
@@ -45,7 +48,7 @@ noncomputable def bicollarSliceSidesOfAlexanderDualityCertificate
     isCompact_range hcont
   have hconnected : IsConnected (Set.range (bicollarSliceMap Φ c)) := by
     simpa only [image_univ] using
-      isConnected_sphereTwo.image (bicollarSliceMap Φ c)
+      isConnected_univ.image (bicollarSliceMap Φ c)
         hcont.continuousOn
   rw [← range_bicollarSliceMap Φ c]
   exact topologicalSphereSidesOfAlexanderDualityData

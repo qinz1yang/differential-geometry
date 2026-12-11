@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
-import Mathlib.Topology.Homeomorph.Defs
+module
+
+public import Mathlib.Topology.Homeomorph.Defs
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
+
+public section
 
 open Set Filter
 open scoped ContDiff Topology
@@ -81,7 +85,14 @@ theorem exists_contDiffOn_saddle_band_cutoff_graph
   have hab : t₀ / 4 < t₀ / 2 := by linarith
   have hbc : t₀ / 2 ≤ t₀ := by linarith
   have hA : ContDiff ℝ ∞ A := by
-    simpa only [hwidth] using Real.smoothTransition.contDiff_one_sub_mul_sub (t₀ / 4) (t₀ / 2) t₀
+    simpa only [hwidth] using
+      (show ContDiff ℝ ∞
+          (fun t => (1 - Real.smoothTransition ((t - t₀ / 4) / (t₀ / 2 - t₀ / 4))) *
+            (t₀ - t)) from
+        (contDiff_const.sub
+          (Real.smoothTransition.contDiff.comp
+            ((contDiff_id.sub contDiff_const).div_const (t₀ / 2 - t₀ / 4)))).mul
+          (contDiff_const.sub contDiff_id))
   have hAb : A (t₀ / 2) = 0 := by
     simpa only [A, hwidth] using Real.smoothTransition.one_sub_mul_sub_eq_zero (c := t₀) hab le_rfl
   have hAanti : StrictAntiOn A (Iio (t₀ / 2)) := by

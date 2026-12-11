@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.LowerKyFan
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Analysis.InnerProductSpace.LowerKyFan
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastArea
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.LeastArea
+public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+public import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
 
+@[expose] public section
 
 noncomputable section
 
@@ -16,8 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M]
 
-
-
 def precomposeLipschitzContractibleLoop (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) (ψ : C(loopCircle, loopCircle)) {K : ℝ≥0}
     (hψ : LipschitzWith K ψ) : lipschitzContractibleLoop g := by
@@ -30,8 +30,8 @@ def precomposeLipschitzContractibleLoop (g : SmoothRiemannianMetric 𝓘(ℝ, E)
       mul_le_mul' le_rfl (hψ s t)
     _ = _ := by rw [ENNReal.coe_mul, mul_assoc]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompactSpace M] in
 theorem exists_competitor_precompose_circle (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) (ψ : loopCircle ≃ₜ loopCircle) {K L : ℝ≥0}
@@ -56,8 +56,6 @@ theorem exists_competitor_precompose_circle (g : SmoothRiemannianMetric 𝓘(ℝ
   refine ⟨v, ⟨hvtrace, Cu * Kφ, hv⟩, ?_⟩
   exact riemannianDiskArea_reparametrize g hCu φ hφ hφ'
 
-
-
 theorem leastSpanningArea_precompose_le [Nonempty M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : lipschitzContractibleLoop g)
     (ψ : loopCircle ≃ₜ loopCircle) {K L : ℝ≥0}
@@ -70,8 +68,6 @@ theorem leastSpanningArea_precompose_le [Nonempty M] [PreconnectedSpace M]
   obtain ⟨v, hv, hvarea⟩ := exists_competitor_precompose_circle g γ ψ hψ hψ' hu
   have hle := leastSpanningArea_le_competitor g _ hv
   linarith
-
-
 
 theorem leastSpanningArea_precompose [Nonempty M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : lipschitzContractibleLoop g)

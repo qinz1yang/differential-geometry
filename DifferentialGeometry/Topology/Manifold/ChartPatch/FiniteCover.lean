@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.ChartPatch.CoordinateConvergence
-import DifferentialGeometry.Topology.UniformConvergence.Chart
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Topology.Manifold.ChartPatch.CoordinateConvergence
+public import DifferentialGeometry.Topology.UniformConvergence.Chart
+
+public section
 
 set_option autoImplicit false
 
@@ -9,24 +13,7 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.CheegerGromovCompactness
-
-private theorem exists_open_neighborhoods_of_compact_union
-    {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X] [RegularSpace X]
-    {C D V T₀ : Set X} (hC : IsCompact C) (hD : IsCompact D)
-    (hV : IsOpen V) (hT₀ : IsOpen T₀) (hCV : C ⊆ V) (hDT₀ : D ⊆ T₀) :
-    ∃ A T W : Set X, IsOpen A ∧ IsOpen T ∧ IsOpen W ∧
-      IsCompact (closure A) ∧ IsCompact (closure T) ∧ IsCompact (closure W) ∧
-      C ⊆ A ∧ D ⊆ T ∧ C ∪ D ⊆ W ∧
-      closure A ⊆ V ∧ closure T ⊆ T₀ ∧ closure W ⊆ A ∪ T := by
-  obtain ⟨A, hA, hCA, hAV, hAc⟩ :=
-    exists_open_between_and_isCompact_closure hC hV hCV
-  obtain ⟨T, hT, hDT, hTT₀, hTc⟩ :=
-    exists_open_between_and_isCompact_closure hD hT₀ hDT₀
-  obtain ⟨W, hW, hCDW, hWAT, hWc⟩ :=
-    exists_open_between_and_isCompact_closure (hC.union hD) (hA.union hT)
-      (union_subset_union hCA hDT)
-  exact ⟨A, T, W, hA, hT, hW, hAc, hTc, hWc, hCA, hDT, hCDW, hAV, hTT₀, hWAT⟩
+namespace DifferentialGeometry.Topology.Manifold.ChartPatch
 
 private theorem chart_map_coordinate_convergence
     {E X α : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
@@ -39,14 +26,14 @@ private theorem chart_map_coordinate_convergence
     (hsource : ∀ i, (σ a₀).source ⊆ (d a₀ i).source)
     (htrans : ∀ a (L : Set E), IsCompact L →
       L ⊆ ((σ a₀).trans (σ a).symm).source →
-      MapCPConvergenceOn L p (fun i x => (d a i).symm (d a₀ i x))
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L p (fun i x => (d a i).symm (d a₀ i x))
         ((σ a₀).trans (σ a).symm) ∧
       ∀ᶠ i in atTop, L ⊆ ((d a₀ i).trans (d a i).symm).source) :
     (∀ i, ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) p (d a₀ i ∘ (σ a₀).symm) V) ∧
       ∀ a (L : Set E), IsCompact L → L ⊆ (σ a).source ∩ σ a ⁻¹' V →
         (∀ᶠ i in atTop,
           MapsTo (fun x => d a₀ i ((σ a₀).symm (σ a x))) L (d a i).target) ∧
-        MapCPConvergenceOn L p
+        Analysis.Calculus.MapConvergence.MapCPConvergenceOn L p
           (fun i x => (d a i).symm (d a₀ i ((σ a₀).symm (σ a x)))) id := by
   have hFc : ∀ i,
       ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) p (d a₀ i ∘ (σ a₀).symm) V := by
@@ -66,7 +53,7 @@ private theorem chart_map_coordinate_convergence
     intro x hx
     exact (d a₀ i).toPartialEquiv.left_inv
       (hsource i ((σ a₀).toPartialEquiv.map_target hx.2.2))
-  apply mapCPConvergenceOn_chart_inverse_comp_of_partialDiffeomorph_transitions
+  apply Analysis.Calculus.MapConvergence.mapCPConvergenceOn_chart_inverse_comp_of_partialDiffeomorph_transitions
     (E := E) (X := X) (Y := Y) (p := p) (W := V) (K := L)
     hV hL (σ a) (σ a₀) hLU (d a₀) (d a)
     (fun i => d a₀ i ∘ (σ a₀).symm) hFc
@@ -76,18 +63,18 @@ private theorem chart_map_coordinate_convergence
     exact (d a₀ i).toPartialEquiv.map_source
       (hsource i ((σ a₀).toPartialEquiv.map_target (hSU hx).2.2))
   · intro S hS hSU
-    exact (mapCInfConvergence_const ((σ a).trans (σ a₀).symm) S hS hSU p).congr_eventually
+    exact (Analysis.Calculus.MapConvergence.mapCInfConvergence_const ((σ a).trans (σ a₀).symm) S hS hSU p).congr_eventually
       hU hSU (Eventually.of_forall hcoord) (Set.eqOn_refl _ _)
   · intro S hS hSU
     exact (htrans a S hS hSU).1
   · intro S hS hSU
     exact (htrans a S hS hSU).2
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Topology.Manifold.ChartPatch
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 private theorem eventually_mapsTo_inverse_coordinates_of_compact_chart_convergence
     {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -147,7 +134,7 @@ theorem exists_contMDiffOn_with_chart_convergence_on_finite_union
       obtain ⟨W, hW, hxW, hWσ, hWc⟩ :=
         exists_open_between_and_isCompact_closure isCompact_singleton (σ a₀).open_target
           (singleton_subset_iff.mpr hx₀)
-      have hinit := chart_map_coordinate_convergence hW σ d a₀
+      have hinit := ChartPatch.chart_map_coordinate_convergence hW σ d a₀
         (subset_closure.trans hWσ) (fun i ↦ (hσD a₀).trans (hDd a₀ i))
         (htrans a₀)
       refine ⟨W, (fun i ↦ d a₀ i ∘ (σ a₀).symm), hW, hWc, ?_, ?_, hinit.1,
@@ -163,9 +150,22 @@ theorem exists_contMDiffOn_with_chart_convergence_on_finite_union
       have hK : IsCompact K :=
         (S.isCompact_biUnion fun b hb ↦ hC b (Finset.mem_insert_of_mem hb)).union
           isCompact_singleton
-      obtain ⟨A, T, W, hA, hT, hW, hAc, hTc, hWc, hKA, hCT, hKW, hAV, hTσ, hWAT⟩ :=
-        exists_open_neighborhoods_of_compact_union hK (hC a (Finset.mem_insert_self a S))
-          hV (σ a).open_target hCV (hCσ a (Finset.mem_insert_self a S))
+      have hmain : ∃ A T W : Set X, IsOpen A ∧ IsOpen T ∧ IsOpen W ∧
+          IsCompact (closure A) ∧ IsCompact (closure T) ∧ IsCompact (closure W) ∧
+          K ⊆ A ∧ C a ⊆ T ∧
+          K ∪ C a ⊆ W ∧
+          closure A ⊆ V ∧ closure T ⊆ (σ a).target ∧ closure W ⊆ A ∪ T := by
+        obtain ⟨A, hA, hCA, hAV, hAc⟩ :=
+          exists_open_between_and_isCompact_closure hK hV hCV
+        obtain ⟨T, hT, hDT, hTT₀, hTc⟩ :=
+          exists_open_between_and_isCompact_closure (hC a (Finset.mem_insert_self a S))
+            (σ a).open_target (hCσ a (Finset.mem_insert_self a S))
+        obtain ⟨W, hW, hCDW, hWAT, hWc⟩ :=
+          exists_open_between_and_isCompact_closure
+            (hK.union (hC a (Finset.mem_insert_self a S))) (hA.union hT)
+            (union_subset_union hCA hDT)
+        exact ⟨A, T, W, hA, hT, hW, hAc, hTc, hWc, hCA, hDT, hCDW, hAV, hTT₀, hWAT⟩
+      obtain ⟨A, T, W, hA, hT, hW, hAc, hTc, hWc, hKA, hCT, hKW, hAV, hTσ, hWAT⟩ := hmain
       have hAV' : A ⊆ V := subset_closure.trans hAV
       have hTσ' : T ⊆ (σ a).target := subset_closure.trans hTσ
       have hpointK : x₀ ∈ K := Or.inr rfl

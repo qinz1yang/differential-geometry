@@ -1,18 +1,21 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -33,9 +36,9 @@ theorem velocity_rep_diffAt
     (fun u : ℝ =>
       ((trivializationAt E (TangentSpace I) (gamma t)).continuousLinearMapAt
         ℝ (gamma u)) (mfderiv 𝓘(ℝ, ℝ) I gamma u (1 : ℝ))) t
-  exact MFDerivAlongCurve.velocity_coord_diff (I := I) gamma t hgamma2
+  exact Connection.ParallelTransport.Derivative.velocity_coord_diff (I := I) gamma t hgamma2
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Curve

@@ -1,14 +1,17 @@
-import DifferentialGeometry.Topology.Manifold.TransversePerturbation
-import DifferentialGeometry.Topology.Manifold.Coincidences
-import DifferentialGeometry.Topology.Compactness.Perturbation
-import DifferentialGeometry.Topology.LoopSpace.FamilyDerivatives
-import DifferentialGeometry.Topology.Manifold.AddCircle
+module
+
+public import DifferentialGeometry.Topology.Compactness.Perturbation
+public import DifferentialGeometry.Topology.LoopSpace.FamilyDerivatives
+public import DifferentialGeometry.Topology.Manifold.TransversePerturbation
+public import DifferentialGeometry.Topology.Combinatorics.FiniteLocalPerturbation
+
+public section
 
 noncomputable section
 
 open Set Filter Metric MeasureTheory
 open scoped Topology ContDiff Manifold
-namespace DifferentialGeometry.Manifold
+namespace DifferentialGeometry.Topology.LoopSpace
 
 variable {E F H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -58,14 +61,14 @@ theorem exists_local_loop_family_perturbation_transverse
   have hr : ContMDiff (𝓘(ℝ).prod (𝓘(ℝ).prod 𝓘(ℝ))) (𝓘(ℝ).prod 𝓘(ℝ)) ∞ r :=
     contMDiff_fst.prodMk contMDiff_snd.snd
   obtain ⟨ρ, U, δ, hρ, hcompact, hbound, hsupp, hU, hqU, hpairs, hδ, hjoint, hperturb⟩ :=
-    exists_local_chart_perturbation_transverse e hγ hS hl hr (t₀, z₀, w₀) hzS hwS
+    DifferentialGeometry.Manifold.exists_local_chart_perturbation_transverse e hγ hS hl hr (t₀, z₀, w₀) hzS hwS
       (fun h => hzw (congrArg Prod.snd h)) hzchart hwchart
   refine ⟨ρ, U, δ, hρ, hcompact, hbound, hsupp, hU, hqU, hpairs, hδ, hjoint, ?_⟩
   intro ε hε
   obtain ⟨v, β, hv, hβdef, hβ, hfixed, hcoords, htrans⟩ := hperturb ε hε
   exact ⟨v, β, hv, hβdef, contMDiffOn_fst.prodMk hβ, hfixed, hcoords, htrans⟩
 
-end DifferentialGeometry.Manifold
+end DifferentialGeometry.Topology.LoopSpace
 
 end
 
@@ -74,7 +77,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Manifold
+namespace DifferentialGeometry.Topology.LoopSpace
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -133,10 +136,10 @@ theorem exists_finite_loop_family_coincidence_cover
     rw [heq', dist_self] at hbound
     exact hδ.not_ge hbound
   obtain ⟨t, e, c, ρ, U, A, B, hlocal, hcover⟩ :=
-    exists_finite_compact_coincidence_cover hγ hl hr hK hneq
+    DifferentialGeometry.Manifold.exists_finite_compact_coincidence_cover hγ hl hr hK hneq
   exact ⟨t, e, c, ρ, U, A, B, hK, hlocal, hcover⟩
 
-end DifferentialGeometry.Manifold
+end DifferentialGeometry.Topology.LoopSpace
 
 end
 
@@ -145,57 +148,7 @@ noncomputable section
 open Set Filter Metric Manifold
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Manifold
-
-private theorem exists_finite_approximation_of_local_perturbations
-    {A ι : Type*} (C : A → A → ℝ → Prop) (P : A → Prop) (T : ι → A → Prop)
-    (c : A) (hc : P c) {R : ℝ} (hR : 0 < R)
-    (hrefl : ∀ ε, 0 < ε → C c c ε)
-    (htriangle : ∀ {f g h ε δ}, C g f ε → C f h δ → C g h (ε + δ))
-    (hmono : ∀ {f g ε δ}, ε ≤ δ → C f g ε → C f g δ)
-    (hstep : ∀ f, P f → C f c R → ∀ t : Finset ι, (∀ i ∈ t, T i f) →
-      ∀ i, ∀ δ, 0 < δ → ∃ g, P g ∧ C g f δ ∧ T i g ∧ ∀ j ∈ t, T j g)
-    (s : Finset ι) {ε : ℝ} (hε : 0 < ε) :
-    ∃ g, P g ∧ C g c ε ∧ ∀ i ∈ s, T i g := by
-  classical
-  have hbounded : ∀ s : Finset ι, ∀ ε, 0 < ε → ε ≤ R →
-      ∃ g, P g ∧ C g c ε ∧ ∀ i ∈ s, T i g := by
-    intro s
-    induction s using Finset.induction_on with
-    | empty =>
-      intro ε hε _
-      exact ⟨c, hc, hrefl ε hε, by simp⟩
-    | @insert i s _ ih =>
-      intro ε hε hεR
-      have hhalf : 0 < ε / 2 := by positivity
-      have hhalfR : ε / 2 ≤ R := by linarith
-      obtain ⟨f, hf, hfC, hfT⟩ := ih (ε / 2) hhalf hhalfR
-      obtain ⟨g, hg, hgC, hgi, hgT⟩ := hstep f hf (hmono hhalfR hfC) s hfT i
-        (ε / 2) hhalf
-      exact ⟨g, hg, by simpa using htriangle hgC hfC, by
-        intro j hj
-        simp only [Finset.mem_insert] at hj
-        rcases hj with rfl | hj
-        · exact hgi
-        · exact hgT j hj⟩
-  obtain ⟨g, hg, hgC, hgT⟩ := hbounded s (min ε R) (lt_min hε hR) (min_le_right _ _)
-  exact ⟨g, hg, hmono (min_le_left _ _) hgC, hgT⟩
-
-private theorem exists_approximation_of_local_perturbations
-    {A ι : Type*} [Finite ι] (C : A → A → ℝ → Prop) (P : A → Prop) (T : ι → A → Prop)
-    (c : A) (hc : P c) {R : ℝ} (hR : 0 < R)
-    (hrefl : ∀ ε, 0 < ε → C c c ε)
-    (htriangle : ∀ {f g h ε δ}, C g f ε → C f h δ → C g h (ε + δ))
-    (hmono : ∀ {f g ε δ}, ε ≤ δ → C f g ε → C f g δ)
-    (hstep : ∀ f, P f → C f c R → ∀ t : Finset ι, (∀ i ∈ t, T i f) →
-      ∀ i, ∀ δ, 0 < δ → ∃ g, P g ∧ C g f δ ∧ T i g ∧ ∀ j ∈ t, T j g)
-    {ε : ℝ} (hε : 0 < ε) : ∃ g, P g ∧ C g c ε ∧ ∀ i, T i g := by
-  classical
-  let _ := Fintype.ofFinite ι
-  obtain ⟨g, hg, hgC, hgT⟩ := exists_finite_approximation_of_local_perturbations
-    C P T c hc hR hrefl htriangle hmono hstep Finset.univ hε
-  exact ⟨g, hg, hgC, fun i => hgT i (Finset.mem_univ i)⟩
-
+namespace DifferentialGeometry.Topology.LoopSpace
 
 local notation "Circle" => AddCircle (1 : ℝ)
 local notation "Loop" => ℝ × Circle
@@ -352,7 +305,7 @@ theorem exists_small_loop_family_chart_perturbation_preserving_transverse
   have hl : ContMDiff IQ IL ∞ l := contMDiff_fst.prodMk contMDiff_snd.fst
   have hr : ContMDiff IQ IL ∞ r := contMDiff_fst.prodMk contMDiff_snd.snd
   obtain ⟨v, β, hv, hβdef, hβ, hfixed, _, hnew⟩ :=
-    exists_small_chart_perturbation_transverse_on_pair_region e a hc.contMDiffOn
+    DifferentialGeometry.Manifold.exists_small_chart_perturbation_transverse_on_pair_region e a hc.contMDiffOn
       hρ.contMDiffOn (by simpa only [univ_inter] using hcompact.isCompact) hsupp hbound hU
       hl.contMDiffOn hr.contMDiffOn
       (fun q hq => ⟨mem_univ _, (hpairs q hq).1⟩)
@@ -473,10 +426,10 @@ theorem exists_loop_family_perturbation_transverse_on_finite_union
       exact htrans' q (Or.inr (hAU i hq)) heq
     · intro k hk q hq heq
       exact htrans' q (Or.inl (mem_iUnion₂.mpr ⟨k, hk, hq⟩)) heq
-  obtain ⟨β, hβ, hβC, hβT⟩ := exists_approximation_of_local_perturbations
+  obtain ⟨β, hβ, hβC, hβT⟩ := Combinatorics.exists_finite_local_perturbation
     C P T c ⟨hc, fun _ _ => rfl⟩ hR hrefl htriangle hmono hstep hε
   exact ⟨β, hβ.1, hβ.2, fun p hp => hβC.1 p (Or.inl hp), hβC.2, hβT⟩
 
-end DifferentialGeometry.Manifold
+end DifferentialGeometry.Topology.LoopSpace
 
 end

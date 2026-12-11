@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalPullback
-import DifferentialGeometry.Geometry.Connection.Laplacian.CovariantTensor
-import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackTensor
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.CovariantTensor
+public import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackTensor
+
+public section
 
 set_option autoImplicit false
 
@@ -9,8 +11,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
@@ -40,7 +42,6 @@ theorem multilinear_pullback_metricRicci_eq_metricNablaRic
     (metricRicci g) x X tail
 
 theorem rawBundleConnLap_pullback_metricRicci_eq_roughLap0STensor
-    [BoundarylessManifold I M]
     (g : SmoothRiemannianMetric I M)
     (φ : ∀ x : M, TangentSpace I x ≃L[Real] TangentSpace I x)
     (hφ : ContMDiff I (I.prod 𝓘(Real, E →L[Real] E)) 1
@@ -55,11 +56,11 @@ theorem rawBundleConnLap_pullback_metricRicci_eq_roughLap0STensor
       tensor0SPullbackCLE 2 (φ x).toLinearEquiv
         (roughLap0STensor g (metricNabla2Ric g x)) := by
   have h := rawBundleConnLap_multilinear_pullbackFiberwiseLinearEquiv
-    φ hφ g (LeviCivita g) 2 ((metricRicci g).contMDiff x |>.of_le
+    φ hφ g (leviCivitaConnection g) 2 ((metricRicci g).contMDiff x |>.of_le
       (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top))
   have hbase := rawBundleConnLap_multilinear_eq_roughLap0STensor
     g (metricRicci g)
-    (totalNabla0S_regularity 2 (metricCov g) (metricCov_smooth g) (metricRicci g)) x
+    (Regularity.totalNabla0S_regularity 2 (metricCov g) (metricCov_smooth g) (metricRicci g)) x
   rw [hbase] at h
   exact h
 

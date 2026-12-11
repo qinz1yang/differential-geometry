@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionFlow
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+
+public section
 
 set_option autoImplicit false
 
@@ -11,14 +17,14 @@ open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -74,7 +80,7 @@ theorem affineFunction_comp_intrinsicGeodesic
   have hgeo : IsGeodesic (I := I) g c := intrinsicGeodesic_isGeodesic (I := I) g hEnorm p v
   have hbc : ContDiff ℝ ∞ (b ∘ c) := contMDiff_iff_contDiff.mp (hb.comp hc)
   have hsecond (s : ℝ) : deriv (deriv (b ∘ c)) s = 0 := by
-    have h := deriv2_comp_geo_on (I := I) g isOpen_univ hb.contMDiffOn hc hgeo
+    have h := Hessian.deriv2_comp_geo_on (I := I) g isOpen_univ hb.contMDiffOn hc hgeo
       (t := s) (mem_univ (c s))
     change deriv (deriv (b ∘ c)) s = hessFun (I := I) g b (c s)
       (mfderiv 𝓘(ℝ, ℝ) I c s 1) (mfderiv 𝓘(ℝ, ℝ) I c s 1) at h
@@ -120,13 +126,13 @@ theorem affineFunction_normalCoordinate_formula
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {b : M → ℝ} (hb : ContMDiff I 𝓘(ℝ, ℝ) ∞ b)
     (hH : ∀ p, hessFun (I := I) g b p = 0) (p q : M)
-    (hq : q ∈ (standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.target) :
-    b q = b p + mvfderiv (I := I) b p ((standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.symm q) := by
+    (hq : q ∈ (Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.target) :
+    b q = b p + mvfderiv (I := I) b p ((Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.symm q) := by
   have h := affineFunction_expMapIntrinsic (I := I) g hEnorm hb hH p
-    ((standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.symm q)
+    ((Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.symm q)
   have hexp : expMapIntrinsic (I := I) g hEnorm p
-      ((standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.symm q) = q :=
-    (standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.right_inv hq
+      ((Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.symm q) = q :=
+    (Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.right_inv hq
   rw [hexp] at h
   exact h
 
@@ -134,12 +140,12 @@ theorem affineFunction_normalCoordinate_level_iff
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {b : M → ℝ} (hb : ContMDiff I 𝓘(ℝ, ℝ) ∞ b)
     (hH : ∀ p, hessFun (I := I) g b p = 0) (p q : M)
-    (hq : q ∈ (standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.target) :
-    b q = b p ↔ (standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.symm q ∈
+    (hq : q ∈ (Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.target) :
+    b q = b p ↔ (Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm p).fixedBasePartialDiffeomorph.symm q ∈
       (mvfderiv (I := I) b p).ker := by
   rw [affineFunction_normalCoordinate_formula (I := I) g hEnorm hb hH p q hq]
   exact add_eq_left
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting
 
 end

@@ -1,5 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import Mathlib.Analysis.Calculus.FDeriv.Prod
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
+
+public section
 
 open scoped ContDiff Manifold
 
@@ -12,7 +18,7 @@ theorem isLocalDiffeomorphAt_prod_of_injective_fderiv
     (hU : IsOpen U) (hF : ContDiffOn ℝ ∞ F U) {z : P × E} (hz : z ∈ U)
     (hinj : Function.Injective (fderiv ℝ (fun y => F (z.1, y)) z.2)) :
     IsLocalDiffeomorphAt 𝓘(ℝ, P × E) 𝓘(ℝ, P × E) ∞ (fun q => (q.1, F q)) z := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hFd : HasFDerivAt F (fderiv ℝ F z) z :=
     ((hF.contDiffAt (hU.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
   let A := (ContinuousLinearMap.fst ℝ P E).prod (fderiv ℝ F z)
@@ -49,5 +55,28 @@ theorem isLocalDiffeomorphAt_prod_of_injective_fderiv
   exact isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv
     (fun q => (q.1, F q)) (contDiff_fst.contDiffOn.prodMk hF).contMDiffOn hU z hz L
       hA.hasMFDerivAt
+
+theorem mfderiv_prodMk_fst {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    {h : M × Circle → Circle} {p : M × Circle}
+    (hh : MDifferentiableAt (I.prod (𝓡 1)) (𝓡 1) h p) (v : E × EuclideanSpace ℝ (Fin 1)) :
+    (mfderiv (I.prod (𝓡 1)) (I.prod (𝓡 1)) (fun q => (q.1, h q)) p v).1 = v.1 := by
+  rw [mfderiv_prodMk mdifferentiableAt_fst hh, mfderiv_fst]
+  rfl
+
+theorem mfderiv_prodMk_vert {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    {h : M × Circle → Circle} {p : M × Circle}
+    (hh : MDifferentiableAt (I.prod (𝓡 1)) (𝓡 1) h p) (w : EuclideanSpace ℝ (Fin 1)) :
+    mfderiv (I.prod (𝓡 1)) (I.prod (𝓡 1)) (fun q => (q.1, h q)) p ((0 : E), w) =
+      ((0 : E), mfderiv (𝓡 1) (𝓡 1) (fun z => h (p.1, z)) p.2 w) := by
+  rw [mfderiv_prodMk mdifferentiableAt_fst hh, mfderiv_fst]
+  refine Prod.ext rfl ?_
+  have hsum := mfderiv_prod_eq_add_apply (I := I) (I' := 𝓡 1) (I'' := 𝓡 1) (f := h) (p := p)
+    (v := ((0 : E), w)) hh
+  refine hsum.trans ?_
+  have h0 : mfderiv I (𝓡 1) (fun z => h (z, p.2)) p.1
+      (((0 : E), w) : E × EuclideanSpace ℝ (Fin 1)).1 = 0 := map_zero _
+  rw [h0, zero_add]
 
 end DifferentialGeometry.Topology.Manifold

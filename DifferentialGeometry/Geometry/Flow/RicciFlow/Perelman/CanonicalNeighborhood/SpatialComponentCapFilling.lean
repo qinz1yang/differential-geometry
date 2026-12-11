@@ -1,37 +1,43 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCapFrontierFilling
-import DifferentialGeometry.Topology.Connected.ComponentFilling
-import DifferentialGeometry.Geometry.Neck.SpatialCapFilling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalStrictBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
+public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapReset
+public import DifferentialGeometry.Geometry.Neck.SpatialCapFilling
+
+public section
 
 noncomputable section
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
 
 variable [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps epsc C1 C2 t : ℝ} {y : M}
 
 open scoped Classical in
 theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_mul_scalar_lt
     {ι : Type*} (alive : Finset ι) (point : ι → M)
-    (neck : ∀ i, SpatialNeck (S.base.metric t) eps (point i)) (level : ι → ℝ)
+    (neck : ∀ i, Geometry.Neck.SpatialNeck (S.metric t) eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
     (hpair : (alive : Set ι).Pairwise (fun i j =>
       Disjoint (range (fun q : Sphere 2 => (neck i).map (q, level i)))
         (range (fun q : Sphere 2 => (neck j).map (q, level j)))))
     (heps : eps ≤ 1 / 8646) (i : ι) (hi : i ∈ alive) (q : Sphere 2)
     (hy : (neck i).map (q, level i) = y)
-    (witness : CanonicalWitness S epsc C1 C2 y t)
-    (cap : LocalCap S epsc y t witness.domain.carrier)
+    (witness : CanonicalWitness S D epsc C1 C2 y t)
+    (cap : LocalCap S D epsc y t witness.domain.carrier)
     (hdepth : ∀ z ∈ cap.tube,
-      10000 / Real.sqrt (S.scalar t y) ≤ metricDistance (S.base.metric t) y z)
+      10000 / Real.sqrt (S.scalar t y) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) y z)
     {W : Set M} (hWcompact : IsCompact W) (hW : closure (interior W) = W)
     (hfront : frontier W = ⋃ j ∈ alive, range (fun z : Sphere 2 => (neck j).map (z, level j)))
     (hanchor : ∀ x ∈ interior W, ∃ a ∈ connectedComponentIn (interior W) x,
@@ -46,7 +52,7 @@ theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_mul_
       (∀ z ∈ K, C2⁻¹ * S.scalar t y ≤ S.scalar t z ∧ S.scalar t z ≤ C2 * S.scalar t y) ∧
       ∀ z ∈ K, connectedComponentIn (interior W)ᶜ z = K := by
   obtain ⟨K, hK, hKr, hKin, hKf, hinter, hWK, hregular, hnewfront, hfill, hcomponent, _, _⟩ :=
-    exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_avoidance
+    Geometry.Neck.exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_avoidance
       alive point neck level hlevel hpair i hi cap.coreModel
       (by
         rintro z ⟨v, rfl⟩
@@ -66,4 +72,4 @@ theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_mul_
   intro z hz
   exact witness.scalar_bounds z (interior_subset (cap.core_inside (interior_subset (hKin hz))))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

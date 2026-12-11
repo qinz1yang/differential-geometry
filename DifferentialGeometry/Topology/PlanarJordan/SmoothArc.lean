@@ -1,10 +1,13 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.PlanarJordan.CutPair
-import DifferentialGeometry.External.Schoenflies.FaceCyclesLand
+module
+
+public import DifferentialGeometry.External.Schoenflies.FaceCyclesLand
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
+public import DifferentialGeometry.Topology.PlanarJordan.CutPair
+
+public section
 
 open Set
 open scoped Manifold ContDiff
@@ -231,7 +234,6 @@ theorem exists_smooth_parameter_of_arc_subset_circle
   obtain ⟨_, _, _, _, _, _, _, hcut⟩ :=
     exists_smooth_complementary_arc_parameter hγ hC hsub
   exact exists_smooth_parameter_of_circle_cut_pair hγ hcut.symm
-
 
 theorem exists_isSmoothEmbedding_complementary_arc
     {γ : AddCircle (1 : ℝ) → Schoenflies.Plane}

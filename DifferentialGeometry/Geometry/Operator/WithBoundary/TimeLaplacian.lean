@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Operator.TimeLaplacian
-import DifferentialGeometry.Geometry.Operator.WithBoundary.VossWeyl
+module
+
+public import DifferentialGeometry.Geometry.Operator.TimeLaplacian
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.VossWeyl
+
+public section
 
 noncomputable section
 
@@ -8,9 +12,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Operator.WithBoundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -69,7 +71,7 @@ theorem continuousOn_Δ_g_with_boundary_prod
   · have hxi := extChartAt_mem_interior_target_of_isInteriorPoint (I := I) p.2
       (mem_chart_source H p.2) (hKi hx)
     have h := (scalarOnE_chartVossWeylLaplacian_contDiffOn_prod g f hS hf p.2).continuousOn
-    have hc := h.continuousAt (x := (p.1, extChartAt I p.2 p.2)) ((hS.prod isOpen_interior).mem_nhds ⟨hp.1, hxi⟩)
+    have hc := h.continuousAt (x := (p.1, extChartAt I p.2 p.2)) ((hS.prod _root_.isOpen_interior).mem_nhds ⟨hp.1, hxi⟩)
     have hchart : ContinuousAt (fun r : P × M => (r.1, extChartAt I p.2 r.2)) p :=
       continuousAt_fst.prodMk ((continuousAt_extChartAt (I := I) p.2).comp continuousAt_snd)
     apply (hc.comp (f := fun r : P × M => (r.1, extChartAt I p.2 r.2))
@@ -80,7 +82,7 @@ theorem continuousOn_Δ_g_with_boundary_prod
     simp only [Function.comp_apply]
     rw [scalarOnE_extChartAt p.2 _ hr]
     exact voss_weyl_laplacian_with_boundary_formula g p.2 (hfs r.1) (hfint r.1)
-      (by rwa [extChartAt_source_eq_chartAt_source (I := I)] at hr) hi
+      (by rw [← extChartAt_source_eq_chartAt_source (I := I)]; exact hr) hi
   · apply (continuousAt_const (y := (0 : ℝ))).congr_of_eventuallyEq
     filter_upwards [continuousAt_fst.eventually (hS.mem_nhds hp.1),
       continuousAt_snd.eventually (hK.isOpen_compl.mem_nhds hx)] with r hs hk

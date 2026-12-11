@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.Deriv.Slope
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+
+public section
 
 open MeasureTheory Filter Metric Set
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Integration.Integral
 
 variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -61,25 +65,4 @@ theorem hasDerivWithinAt_integral_of_dominated_loc_of_lip
   · exact bound_integrable.norm
   · exact h_diff.mono (fun a ha => hasDerivWithinAt_iff_tendsto_slope.mp ha)
 
-theorem hasDerivWithinAt_integral_Icc_of_dominated_loc_of_lip
-    {μ : Measure α} {F : ℝ → α → E} {F' : α → E} {x₀ a b : ℝ} {s : Set ℝ}
-    {bound : α → ℝ} (hx : x₀ ∈ Ico a b) (hs : s ∈ 𝓝 x₀)
-    (hF_meas : ∀ᶠ x in 𝓝[Icc a b] x₀, AEStronglyMeasurable (F x) μ)
-    (hF_int : Integrable (F x₀) μ) (hF'_meas : AEStronglyMeasurable F' μ)
-    (h_lip : ∀ᵐ u ∂μ, LipschitzOnWith (Real.nnabs (bound u)) (F · u) (Icc a b ∩ s))
-    (bound_integrable : Integrable bound μ)
-    (h_diff : ∀ᵐ u ∂μ, HasDerivWithinAt (F · u) (F' u) (Icc a b) x₀) :
-    Integrable F' μ ∧
-      HasDerivWithinAt (fun x => ∫ u, F x u ∂μ) (∫ u, F' u ∂μ) (Icc a b) x₀ := by
-  have hacc : AccPt x₀ (𝓟 (Icc a b)) := by
-    apply accPt_principal_iff_nhdsWithin.mpr
-    apply (left_nhdsWithin_Ioc_neBot hx.2).mono
-    apply nhdsWithin_mono
-    intro y hy
-    exact ⟨⟨hx.1.trans hy.1.le, hy.2⟩, by simpa using hy.1.ne'⟩
-  exact hasDerivWithinAt_integral_of_dominated_loc_of_lip hacc
-    (inter_mem self_mem_nhdsWithin (nhdsWithin_le_nhds hs))
-    ⟨⟨hx.1, hx.2.le⟩, mem_of_mem_nhds hs⟩
-    hF_meas hF_int hF'_meas h_lip bound_integrable h_diff
-
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Integration.Integral

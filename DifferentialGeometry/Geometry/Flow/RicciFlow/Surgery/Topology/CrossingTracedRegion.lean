@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionOrCapWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAt
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingPersistenceInputs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingPersistenceInputs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAt
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionOrCapWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+
+public section
 
 set_option autoImplicit false
 
@@ -10,7 +15,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -26,7 +31,7 @@ private theorem capWindowPoint_of_stage_eq
   cases hy
   exact h
 
-private theorem derivativeBoundBefore_double {P : OrientedThreeStage.{u}} {a s : ℝ}
+theorem derivativeBoundBefore_double {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} {Ctime : ℝ≥0} {q t₀ : ℝ} (hq : 0 ≤ q)
     (h : G.DerivativeBoundBefore Ctime q t₀) :
     G.DerivativeBoundBefore (2 * Ctime) (2 * q) t₀ := by
@@ -38,7 +43,7 @@ private theorem derivativeBoundBefore_double {P : OrientedThreeStage.{u}} {a s :
 theorem derivativeBound_inputs_extendAt (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
     (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s) {Ctime : ℝ≥0} {q : ℝ}
     (hq : 0 ≤ q) (hslab : H.EventSlabsDerivative Ctime q (Fin.last H.eventCount))
@@ -68,8 +73,8 @@ theorem derivativeBound_inputs_extendAt (H : RetainedCoreHistory.{u})
   exact fun j hj => derivativeBoundBefore_double hq (hslab j hj)
 
 theorem exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces
-    {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     {D θcap qcan s t : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n i, GeometricCutoffRecord (H n).toHistory i (p n)}
@@ -78,7 +83,7 @@ theorem exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces
     {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
     (hinit : ∀ n, Nonempty (InitialIdentification P₀ g₀ (H n).toHistory))
     (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon)
-    (hGi : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
+    (hGi : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
     (hrec : ∀ n, (H n).IsCanonicalCutoffRecordFamily (p₀ n) (δb n) (ρb n) (records n))
     (hqcan : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan n)
@@ -140,18 +145,18 @@ theorem exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces
   have hφ1 := hphi.pos 1
   have hTQ : 0 < 8 * T * Q := by positivity
   set θ₁ : ℝ := max (1 / 4) (1 - c / (8 * T * Q)) with hθ₁def
-  have hθ₁ : θ₁ < 1 := max_lt (by norm_num) (by have := div_pos hc hTQ; linarith)
+  have hθ₁ : θ₁ < 1 := max_lt (by norm_num) (sub_lt_self _ (div_pos hc hTQ))
   have hΘ0 : 0 < (θ₁ + 1) / 2 := by
-    have := le_max_left (1 / 4 : ℝ) (1 - c / (8 * T * Q))
-    linarith
-  obtain ⟨Cbirth, hCb, hB5⟩ := hB5 ((θ₁ + 1) / 2) hΘ0 (by linarith) (2 * Ctime)
-  set Dcap : ℝ := 2 * StandardCap.transitionEnd + Real.sqrt (8 * Q) *
+    have hquarter : (1 / 4 : ℝ) ≤ θ₁ := le_max_left _ _
+    linarith only [hquarter]
+  obtain ⟨Cbirth, hCb, hB5⟩ := hB5 ((θ₁ + 1) / 2) hΘ0 (by linarith only [hθ₁]) (2 * Ctime)
+  set Dcap : ℝ := 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * Q) *
     Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A + 1 with hDcap
-  have hDs : StandardCap.transitionEnd < Dcap := by
-    have := StandardCap.transitionEnd_pos
-    have : 0 ≤ Real.sqrt (8 * Q) *
+  have hDs : DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap := by
+    have hcap := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
+    have hterm : 0 ≤ Real.sqrt (8 * Q) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A := by positivity
-    linarith
+    linarith only [hcap, hterm]
   obtain ⟨Rrad, -, m₀, -, ζ₀, δ₀, hζ₀, -, hδ₀, hB5⟩ := hB5 Dcap hDs
   obtain ⟨a₀, -, hHI, hev⟩ := exists_capWindow_persistence_inputs_eventually
     (t₀ := fun n => (H n).time (Fin.last (H n).eventCount)) hinit hrec hGi hslab
@@ -161,17 +166,17 @@ theorem exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces
     obtain ⟨N, hN⟩ := exists_nat_ge Dcap
     filter_upwards [eventually_ge_atTop N] with n hn
     have : (N : ℝ) ≤ n := by exact_mod_cast hn
-    linarith [(hpar n).2.1]
+    linarith only [hN, this, (hpar n).2.1]
   have hθev : ∀ᶠ n : ℕ in atTop, θ₁ ≤ θcap n := by
     obtain ⟨N, hN⟩ := exists_nat_gt (1 / (1 - θ₁))
     filter_upwards [eventually_ge_atTop N] with n hn
     have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn
-    have h1 : 0 < 1 - θ₁ := by linarith
+    have h1 : 0 < 1 - θ₁ := sub_pos.mpr hθ₁
     have h2 : 1 / ((n : ℝ) + 2) ≤ 1 - θ₁ := by
       rw [div_le_iff₀ (by positivity)]
       rw [div_lt_iff₀ h1] at hN
-      nlinarith
-    linarith [hθcap n]
+      nlinarith only [hN, hn', h1]
+    linarith only [h2, hθcap n]
   refine ⟨8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * Q, by positivity, ?_⟩
   filter_upwards [hev Rrad ζ₀ δ₀ (Cbirth / 2) m₀ hζ₀ hδ₀ (half_pos hCb), hDev, hθev]
     with n hn hDn hθn
@@ -180,7 +185,7 @@ theorem exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces
   obtain ⟨records', hfam', hsc', hiff⟩ := (H n).capWindowPoint_extendHorizon_iff (records n)
     ((hend n) ▸ (hat n).le) ((G n).closedPrefix (t n) (hat n) (hts n)) (hGi n)
   have hR0 : 0 < (G n).flow.scalar (t n) (y n) := hq0.trans (hqR n)
-  have hq1 : 1 ≤ qcan n := le_trans (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]) (hqcan n)
+  have hq1 : 1 ≤ qcan n := le_trans (le_add_of_nonneg_left (Nat.cast_nonneg n)) (hqcan n)
   have hlast : ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory.activeStage
       ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)) =
         Fin.last (H n).eventCount :=
@@ -190,13 +195,13 @@ theorem exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces
   have hut : uu ≤ (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n) := by
     change (uu : ℝ) ≤ t n
     rw [huu]
-    linarith [div_pos hT hR0]
+    exact sub_le_self _ (div_pos hT hR0).le
   have hdin := (H n).derivativeBound_inputs_extendAt (hend n) (G n) (hGi n) (hat n) (hts n)
-    (by linarith) (hslab n) (hderG n)
+    hq0.le (hslab n) (hderG n)
   rcases hB5 ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)) (p₀ n) (δb n) (ρb n)
-      records' (hfam' _ _ _ (hrec n)) hδn hRn hmn hζn (2 * qcan n) a₀ (by linarith)
+      records' (hfam' _ _ _ (hrec n)) hδn hRn hmn hζn (2 * qcan n) a₀ (mul_pos (by norm_num) hq0)
       (fun x => (hHI n x).1) (fun x => (hHI n x).2)
-      (fun i b => le_of_le_of_eq (by linarith [(hbirth i b).1])
+      (fun i b => le_of_le_of_eq (by linarith only [(hbirth i b).1])
         (congrArg (Cbirth * ·) (hsc' i b).symm))
       (fun i b => le_of_le_of_eq (hbirth i b).2 (congrArg (a₀ * ·) (hsc' i b).symm)) phi hphi
       (hpinch n).1 uu
@@ -205,16 +210,16 @@ theorem exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces
         (hHT := (hend n) ▸ (hat n).le) (hpinch n).2)
       hdin.1 hdin.2.1 hdin.2.2 ŷ
       ((G n).flow.scalar (t n) (y n)) A T Q Dcap θ₁ hR0 hA hT
-      (by nlinarith [hqR n]) huu
-      (le_max_left _ _) (le_max_right _ _) (by linarith) le_rfl hscal
-      (by rw [hDcap]; linarith) with htr | hcw
+      (hq1.trans ((hqR n).le.trans (le_mul_of_one_le_left hR0.le hQ))) huu
+      (le_max_left _ _) (le_max_right _ _) (by linarith only [hθ₁]) le_rfl hscal
+      (by rw [hDcap]; linarith only) with htr | hcw
   · rw [mul_assoc]
     exact htr
   · obtain ⟨j, hl, B, b, x, hx, hxn, hage⟩ :=
       (hiff (y n) (t n) Dcap θ₁).mp (capWindowPoint_of_stage_eq hlast hŷ hcw)
-    exact absurd ⟨j, hl, B, b, x, hx, by linarith, hage.trans (mul_le_mul_of_nonneg_right hθn
+    exact absurd ⟨j, hl, B, b, x, hx, by linarith only [hxn, hDn], hage.trans (mul_le_mul_of_nonneg_right hθn
       (inv_nonneg.mpr ((records n j).static b).neck.scale_pos.le))⟩ (hnot n)
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,10 +1,15 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
-import DifferentialGeometry.Topology.Manifold.CircleComponents
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
-import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
-import DifferentialGeometry.Analysis.Calculus.LocalExtrema
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+public import DifferentialGeometry.Topology.Manifold.CircleComponents
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
+public import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+
+public section
 
 open Set Filter Manifold Schoenflies
 open scoped ContDiff Topology
@@ -71,7 +76,7 @@ private theorem exists_circle_embedding_regular_level_fin_two
     · exact hdf.clm_apply contDiffOn_const
   have hVO : ContMDiff 𝓘(ℝ, Fin 2 → ℝ) (𝓘(ℝ, Fin 2 → ℝ)).tangent ∞
       (fun x : O => (⟨x, V x.val⟩ : TangentBundle 𝓘(ℝ, Fin 2 → ℝ) O)) :=
-    DifferentialGeometry.VectorField.contMDiff_tangentSection_restrict_opens O
+    DifferentialGeometry.VectorField.contMDiff_restrict O
       (contMDiffOn_vectorSpace_iff_contDiffOn.mpr hV)
   let _ := DifferentialGeometry.Manifold.RegularLevel.levelChartedSpace
     𝓘(ℝ, Fin 2 → ℝ) hg hgr
@@ -99,7 +104,7 @@ private theorem exists_circle_embedding_regular_level_fin_two
     · rintro ⟨hx, hf⟩
       exact ⟨⟨⟨x, hx⟩, hf⟩, mem_univ _, rfl⟩
   have hind : Topology.IsInducing (fun x : L => x.val.val) :=
-    Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal
+    Topology.IsInducing.subtypeVal.comp Topology.IsEmbedding.subtypeVal.isInducing
   let : CompactSpace L := isCompact_univ_iff.mp (hind.isCompact_iff.mpr (himage ▸ hc))
   let : PreconnectedSpace L :=
     preconnectedSpace_iff_univ.mpr (hind.isPreconnected_image.mp (himage ▸ hconn.isPreconnected))
@@ -155,7 +160,6 @@ theorem exists_circle_embedding_of_isCompact_isConnected_regular_level
   · rintro ⟨hxU, hxf⟩
     refine ⟨e.symm x, ?_, e.apply_symm_apply x⟩
     simpa using And.intro hxU hxf
-
 
 private theorem exists_neighborhood_inside_iff_pos_or_neg_of_regular_defining_function
     {C U : Set Plane} {a : Plane} {f : Plane → ℝ}
@@ -274,7 +278,6 @@ theorem exists_signed_regular_defining_function
     · intro x hx
       simpa only [Pi.neg_apply, neg_pos] using hn x hx
 
-
 theorem exists_neighborhood_inside_iff_pos_of_regular_defining_function
     {C U : Set Plane} {a : Plane} {f : Plane → ℝ}
     (hC : IsSeparating C) (hU : IsOpen U) (haC : a ∈ C) (haU : a ∈ U)
@@ -300,7 +303,6 @@ theorem exists_neighborhood_inside_iff_pos_of_regular_defining_function
     hzero x (hsub hx)]
   exact ⟨fun h => h.elim le_of_lt (fun h => h.ge), fun h => h.eq_or_lt.elim
     (fun h => Or.inr h.symm) Or.inl⟩
-
 
 private theorem exists_regular_defining_function_of_signed_finite_cover
     {ι : Type*} [Finite ι] {C : Set Plane} (hC : IsClosed C)
@@ -409,7 +411,6 @@ private theorem exists_regular_defining_function_of_signed_finite_cover
     intro hz
     simp only [hz, zero_apply, lt_self_iff_false] at hpos
 
-
 theorem exists_circle_embedding_of_local_regular_defining_functions
     {C : Set Plane} (hC : IsJordanCurve C)
     (hreg : ∀ a ∈ C, ∃ U : Set Plane, ∃ f : Plane → ℝ,
@@ -448,6 +449,5 @@ theorem exists_circle_embedding_of_local_regular_defining_functions
     (by simp [Plane]) hW hG.contDiffOn (hlevel.symm ▸ hC.isCompact)
       (hlevel.symm ▸ hC.isConnected) (fun x hx hxG => hGreg x ((hzeroW x hx).mpr hxG))
   exact ⟨γ, hγ, hγrange.trans hlevel⟩
-
 
 end DifferentialGeometry.Topology.PlanarJordan

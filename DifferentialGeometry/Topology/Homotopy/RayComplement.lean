@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Convex.Contractible
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+
+public section
 
 noncomputable section
 open Set

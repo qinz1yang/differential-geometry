@@ -1,10 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.SmoothApproximation
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-open DifferentialGeometry.Geometry.Operator
+module
 
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.LeibnizSource
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.SmoothApproximation
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.Leibniz
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -12,22 +14,19 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace LaplacianDomainVariationalLimitGeneral
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainVariationalLimit
-open DifferentialGeometry.Analysis.Sobolev.Chart
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -50,7 +49,7 @@ theorem gradFun_smul_smooth_eq_pointwise
   classical
   have hρ_md := hφ.mdifferentiable (by simp) x
   have hu_md := hv.mdifferentiable (by simp) x
-  apply DifferentialGeometry.Geometry.Operator.metricFlatLinear_injective
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective
     (I := I) g x
   ext w
   change g.inner x
@@ -113,10 +112,10 @@ private lemma grad_g_smul_smooth_section_eq
     (gradG (I := I) g
         (⟨φ * v, hφ.mul hv⟩ : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯) :
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) =
-      smoothSmul (I := I) φ hφ
+      Geometry.Connection.sectionSmul (I := I) φ hφ
           (gradG (I := I) g (⟨v, hv⟩ : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯) :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) +
-        smoothSmul (I := I) v hv
+        Geometry.Connection.sectionSmul (I := I) v hv
           (gradG (I := I) g (⟨φ, hφ⟩ : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯) :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) := by
   let φvMap : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯ := ⟨φ * v, hφ.mul hv⟩
@@ -124,23 +123,23 @@ private lemma grad_g_smul_smooth_section_eq
   let φMap : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯ := ⟨φ, hφ⟩
   change (gradG (I := I) g φvMap :
       Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) =
-    smoothSmul (I := I) φ hφ
+    Geometry.Connection.sectionSmul (I := I) φ hφ
         (gradG (I := I) g vMap :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) +
-      smoothSmul (I := I) v hv
+      Geometry.Connection.sectionSmul (I := I) v hv
         (gradG (I := I) g φMap :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
   ext x
   rw [ContMDiffSection.coe_add]
   rw [grad_g_apply]
   change gradFun (I := I) g (fun y : M => φ y * v y) x =
-    (smoothSmul (I := I) φ hφ
+    (Geometry.Connection.sectionSmul (I := I) φ hφ
         (gradG (I := I) g vMap :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)) x +
-      (smoothSmul (I := I) v hv
+      (Geometry.Connection.sectionSmul (I := I) v hv
         (gradG (I := I) g φMap :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)) x
-  rw [smoothSmul_apply, smoothSmul_apply]
+  rw [Geometry.Connection.sectionSmul_apply, Geometry.Connection.sectionSmul_apply]
   simp only [grad_g_apply]
   exact gradFun_smul_smooth_eq_pointwise (I := I) (M := M) g hφ hv x
 
@@ -148,7 +147,6 @@ omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
 private lemma tangentSectionAction_grad_g_eq_inner_grad
     (g : SmoothRiemannianMetric I M)
     {φ v : M → ℝ}
-    (_hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ)
     (hv : ContMDiff I 𝓘(ℝ, ℝ) ∞ v) (x : M) :
     tangentSectionAction (I := I)
         (gradG (I := I) g (⟨v, hv⟩ : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯) :
@@ -189,16 +187,16 @@ theorem Δ_g_smul_eq
       v x * ΔG (I := I) g φMap x
   rw [Δ_g_def]
   rw [grad_g_smul_smooth_section_eq (I := I) (M := M) g hφ hv]
-  rw [divergence_g_add (I := I) g]
-  rw [divergence_g_smoothSmul (I := I) g φ hφ _ x]
-  rw [divergence_g_smoothSmul (I := I) g v hv _ x]
-  rw [tangentSectionAction_grad_g_eq_inner_grad (I := I) (M := M) g hφ hv x]
-  rw [tangentSectionAction_grad_g_eq_inner_grad (I := I) (M := M) g hv hφ x]
-  rw [show divergenceG (I := I) g
+  rw [Integration.DivergenceTheorem.Global.divergence_g_add (I := I) g]
+  rw [Integration.DivergenceTheorem.Global.divergence_g_smoothSmul (I := I) g φ hφ _ x]
+  rw [Integration.DivergenceTheorem.Global.divergence_g_smoothSmul (I := I) g v hv _ x]
+  rw [tangentSectionAction_grad_g_eq_inner_grad (I := I) (M := M) g hv x]
+  rw [tangentSectionAction_grad_g_eq_inner_grad (I := I) (M := M) g hφ x]
+  rw [show Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g
           (gradG (I := I) g vMap) x =
         ΔG (I := I) g vMap x from
       (Δ_g_def (I := I) g vMap x).symm,
-      show divergenceG (I := I) g
+      show Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g
           (gradG (I := I) g φMap) x =
         ΔG (I := I) g φMap x from
       (Δ_g_def (I := I) g φMap x).symm]
@@ -258,9 +256,9 @@ theorem pouScalar_oneSubLapClassical_pointwise_leibniz
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma fHLeibniz_smoothCase_coeFn_aeEq
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
-    ((leibnizCompensatedSource (I := I) (M := M) g α
+    ((Multiplication.leibnizCompensatedSource (I := I) (M := M) g α
           (smoothToH1Compl (I := I) (M := M) g v)
-          (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v)
+          (Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v)
           : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
         : M → ℝ) =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
       (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
@@ -271,28 +269,28 @@ private lemma fHLeibniz_smoothCase_coeFn_aeEq
         v.toFun x *
           ΔG (I := I) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x) := by
   classical
-  rw [fHLeibniz_smoothToH1Compl (I := I) (M := M) g α v]
+  rw [Multiplication.fHLeibniz_smoothToH1Compl (I := I) (M := M) g α v]
   set ρα : C^∞⟮I, M; ℝ⟯ := chartAtlasPOU I M α with hρα_def
   set ρα_fun : M → ℝ := (ρα : M → ℝ) with hρα_fun_def
-  set Δρα : C^∞⟮I, M; ℝ⟯ := laplacianOfChartPOU (I := I) (M := M) g α
+  set Δρα : C^∞⟮I, M; ℝ⟯ := Multiplication.laplacianOfChartPOU (I := I) (M := M) g α
     with hΔρα_def
   have h_sub1 := MeasureTheory.Lp.coeFn_sub
-      ((smoothMulLp (I := I) (M := M) g ρα
+      ((SmoothScalar.smoothMulLp (I := I) (M := M) g ρα
           (smoothToLp (I := I) (M := M) g v.oneSubLapClassical)
-        - (2 : ℝ) • gradInnerSmooth (I := I) (M := M) g ρα v))
-      (smoothMulLp (I := I) (M := M) g Δρα
+        - (2 : ℝ) • GradInner.CLM.gradInnerSmooth (I := I) (M := M) g ρα v))
+      (SmoothScalar.smoothMulLp (I := I) (M := M) g Δρα
           (smoothToLp (I := I) (M := M) g v))
   have h_sub2 := MeasureTheory.Lp.coeFn_sub
-      (smoothMulLp (I := I) (M := M) g ρα
+      (SmoothScalar.smoothMulLp (I := I) (M := M) g ρα
         (smoothToLp (I := I) (M := M) g v.oneSubLapClassical))
-      ((2 : ℝ) • gradInnerSmooth (I := I) (M := M) g ρα v)
-  have h_mul1 := smoothMulLp_apply_coeFn (I := I) (M := M) g ρα
+      ((2 : ℝ) • GradInner.CLM.gradInnerSmooth (I := I) (M := M) g ρα v)
+  have h_mul1 := SmoothScalar.smoothMulLp_apply_coeFn (I := I) (M := M) g ρα
     (smoothToLp (I := I) (M := M) g v.oneSubLapClassical)
-  have h_mul2 := smoothMulLp_apply_coeFn (I := I) (M := M) g Δρα
+  have h_mul2 := SmoothScalar.smoothMulLp_apply_coeFn (I := I) (M := M) g Δρα
     (smoothToLp (I := I) (M := M) g v)
   have h_smul := MeasureTheory.Lp.coeFn_smul (2 : ℝ)
-    (gradInnerSmooth (I := I) (M := M) g ρα v)
-  have h_grad := gradInnerSmooth_coeFn (I := I) (M := M) g ρα v
+    (GradInner.CLM.gradInnerSmooth (I := I) (M := M) g ρα v)
+  have h_grad := GradInner.CLM.gradInnerSmooth_coeFn (I := I) (M := M) g ρα v
   have h_smoothToLp1 :
       ((smoothToLp (I := I) (M := M) g v.oneSubLapClassical
          : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) =ᵐ[
@@ -306,11 +304,11 @@ private lemma fHLeibniz_smoothCase_coeFn_aeEq
   filter_upwards [h_sub1, h_sub2, h_mul1, h_mul2, h_smul, h_grad, h_smoothToLp1,
     h_smoothToLp2] with x hx1 hx2 hx_mul1 hx_mul2 hx_smul hx_grad hx_lp1 hx_lp2
   rw [hx1]
-  change ((smoothMulLp (I := I) (M := M) g ρα
+  change ((SmoothScalar.smoothMulLp (I := I) (M := M) g ρα
             (smoothToLp (I := I) (M := M) g v.oneSubLapClassical) -
-          (2 : ℝ) • gradInnerSmooth (I := I) (M := M) g ρα v
+          (2 : ℝ) • GradInner.CLM.gradInnerSmooth (I := I) (M := M) g ρα v
          : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x -
-        ((smoothMulLp (I := I) (M := M) g Δρα
+        ((SmoothScalar.smoothMulLp (I := I) (M := M) g Δρα
             (smoothToLp (I := I) (M := M) g v)
          : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x =
       ρα_fun x * v.oneSubLapClassical.toFun x -
@@ -318,12 +316,12 @@ private lemma fHLeibniz_smoothCase_coeFn_aeEq
         v.toFun x *
           ΔG (I := I) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x
   rw [hx2]
-  change ((smoothMulLp (I := I) (M := M) g ρα
+  change ((SmoothScalar.smoothMulLp (I := I) (M := M) g ρα
             (smoothToLp (I := I) (M := M) g v.oneSubLapClassical)
          : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x -
-        (((2 : ℝ) • gradInnerSmooth (I := I) (M := M) g ρα v
+        (((2 : ℝ) • GradInner.CLM.gradInnerSmooth (I := I) (M := M) g ρα v
          : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x -
-        ((smoothMulLp (I := I) (M := M) g Δρα
+        ((SmoothScalar.smoothMulLp (I := I) (M := M) g Δρα
             (smoothToLp (I := I) (M := M) g v)
          : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x =
       ρα_fun x * v.oneSubLapClassical.toFun x -
@@ -333,7 +331,7 @@ private lemma fHLeibniz_smoothCase_coeFn_aeEq
   rw [hx_mul1, hx_mul2, hx_smul]
   change ρα_fun x * ((smoothToLp (I := I) (M := M) g v.oneSubLapClassical
             : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x -
-        ((2 : ℝ) • ((gradInnerSmooth (I := I) (M := M) g ρα v
+        ((2 : ℝ) • ((GradInner.CLM.gradInnerSmooth (I := I) (M := M) g ρα v
             : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ)) x -
         (Δρα : M → ℝ) x *
           ((smoothToLp (I := I) (M := M) g v
@@ -342,9 +340,9 @@ private lemma fHLeibniz_smoothCase_coeFn_aeEq
         2 * g.inner x (gradFun (I := I) g ρα x) (gradFun (I := I) g v.toFun x) -
         v.toFun x *
           ΔG (I := I) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x
-  rw [show ((2 : ℝ) • ((gradInnerSmooth (I := I) (M := M) g ρα v
+  rw [show ((2 : ℝ) • ((GradInner.CLM.gradInnerSmooth (I := I) (M := M) g ρα v
             : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ)) x =
-      (2 : ℝ) • ((gradInnerSmooth (I := I) (M := M) g ρα v
+      (2 : ℝ) • ((GradInner.CLM.gradInnerSmooth (I := I) (M := M) g ρα v
             : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x from rfl]
   rw [hx_grad, hx_lp1, hx_lp2]
   change ρα_fun x * v.oneSubLapClassical.toFun x -
@@ -363,9 +361,9 @@ theorem pouScalar_oneSubLap_aeEq_fHLeibniz_smooth
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
     (pouScalar (I := I) (M := M) α v).oneSubLapClassical.toFun =ᵐ[
         riemannianVolumeMeasure (I := I) (M := M) g]
-      ((leibnizCompensatedSource (I := I) (M := M) g α
+      ((Multiplication.leibnizCompensatedSource (I := I) (M := M) g α
           (smoothToH1Compl (I := I) (M := M) g v)
-          (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v)
+          (Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v)
           : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
         : M → ℝ) := by
   classical
@@ -383,9 +381,9 @@ theorem pouScalar_oneSubLap_aeEq_fHLeibniz_smooth
   refine Filter.EventuallyEq.trans (Filter.Eventually.of_forall h_pointwise) ?_
   exact h.symm
 
-end LaplacianDomainVariationalLimitGeneral
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational
 
 end

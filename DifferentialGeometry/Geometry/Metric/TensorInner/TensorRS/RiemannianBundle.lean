@@ -1,44 +1,38 @@
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.Riemannian
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerSectionContinuity
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
-import Mathlib.Analysis.LocallyConvex.Bounded
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Topology.VectorBundle.Hom
-import Mathlib.Topology.VectorBundle.Riemannian
+module
 
+public import Mathlib.Analysis.LocallyConvex.Bounded
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Topology.VectorBundle.Hom
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
+
+@[expose] public section
 
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap Bornology
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace TensorRSRiemannianBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
 
-open DifferentialGeometry.TensorMetric
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private def innerModelBilinRS
+def innerModelBilinRS
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
     TensorRSModel r s ℝ E →ₗ[ℝ] TensorRSModel r s ℝ E →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ
@@ -58,7 +52,7 @@ private def innerModelBilinRS
     innerModelBilinRS (I := I) (M := M) g r s b T S =
       tensorInnerPointwise (I := I) (M := M) g r s b T S := rfl
 
-private def innerModelLinearOuterRS
+def innerModelLinearOuterRS
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
     TensorRSModel r s ℝ E →ₗ[ℝ] (TensorRSModel r s ℝ E →L[ℝ] ℝ) where
   toFun := fun T =>
@@ -79,31 +73,31 @@ private def innerModelLinearOuterRS
     rw [tensorInnerPointwise_smul_left]
     rfl
 
-def innerModelCLMRS
+def tensorInnerModelContinuousLinearMap
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
     TensorRSModel r s ℝ E →L[ℝ] TensorRSModel r s ℝ E →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap
     (innerModelLinearOuterRS (I := I) (M := M) g r s b)
 
-@[simp] lemma innerModelCLMRS_apply
+@[simp] lemma tensorInnerModelContinuousLinearMap_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
     (T S : TensorRSModel r s ℝ E) :
-    innerModelCLMRS (I := I) (M := M) g r s b T S =
+    tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T S =
       tensorInnerPointwise (I := I) (M := M) g r s b T S := rfl
 
-lemma innerModelCLMRS_symm
+lemma tensorInnerModelContinuousLinearMap_symm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
     (T S : TensorRSModel r s ℝ E) :
-    innerModelCLMRS (I := I) (M := M) g r s b T S =
-      innerModelCLMRS (I := I) (M := M) g r s b S T := by
-  rw [innerModelCLMRS_apply, innerModelCLMRS_apply]
+    tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T S =
+      tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b S T := by
+  rw [tensorInnerModelContinuousLinearMap_apply, tensorInnerModelContinuousLinearMap_apply]
   exact tensorInnerPointwise_symm (I := I) (M := M) g r s b _ _
 
-lemma innerModelCLMRS_pos
+lemma tensorInnerModelContinuousLinearMap_pos
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
     (T : TensorRSModel r s ℝ E) (hT : T ≠ 0) :
-    0 < innerModelCLMRS (I := I) (M := M) g r s b T T := by
-  rw [innerModelCLMRS_apply]
+    0 < tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T T := by
+  rw [tensorInnerModelContinuousLinearMap_apply]
   have hnn : 0 ≤ tensorInnerPointwise (I := I) (M := M) g r s b T T :=
     tensorInnerPointwise_nonneg (I := I) (M := M) g r s b T
   rcases lt_or_eq_of_le hnn with hlt | heq
@@ -113,66 +107,66 @@ lemma innerModelCLMRS_pos
     exact (tensorInnerPointwise_eq_zero_iff
       (I := I) (M := M) g r s b T).mp heq.symm
 
-lemma innerModelCLMRS_nonneg
+lemma tensorInnerModelContinuousLinearMap_nonneg
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
     (T : TensorRSModel r s ℝ E) :
-    0 ≤ innerModelCLMRS (I := I) (M := M) g r s b T T := by
-  rw [innerModelCLMRS_apply]
+    0 ≤ tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T T := by
+  rw [tensorInnerModelContinuousLinearMap_apply]
   exact tensorInnerPointwise_nonneg (I := I) (M := M) g r s b T
 
-lemma innerModelCLMRS_add_left
+lemma tensorInnerModelContinuousLinearMap_add_left
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
     (T₁ T₂ S : TensorRSModel r s ℝ E) :
-    innerModelCLMRS (I := I) (M := M) g r s b (T₁ + T₂) S =
-      innerModelCLMRS (I := I) (M := M) g r s b T₁ S +
-        innerModelCLMRS (I := I) (M := M) g r s b T₂ S := by
-  rw [innerModelCLMRS_apply, innerModelCLMRS_apply, innerModelCLMRS_apply]
+    tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b (T₁ + T₂) S =
+      tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T₁ S +
+        tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T₂ S := by
+  rw [tensorInnerModelContinuousLinearMap_apply, tensorInnerModelContinuousLinearMap_apply, tensorInnerModelContinuousLinearMap_apply]
   exact tensorInnerPointwise_add_left (I := I) (M := M) g r s b _ _ _
 
-lemma innerModelCLMRS_add_right
+lemma tensorInnerModelContinuousLinearMap_add_right
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
     (T S₁ S₂ : TensorRSModel r s ℝ E) :
-    innerModelCLMRS (I := I) (M := M) g r s b T (S₁ + S₂) =
-      innerModelCLMRS (I := I) (M := M) g r s b T S₁ +
-        innerModelCLMRS (I := I) (M := M) g r s b T S₂ := by
-  rw [innerModelCLMRS_apply, innerModelCLMRS_apply, innerModelCLMRS_apply]
+    tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T (S₁ + S₂) =
+      tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T S₁ +
+        tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T S₂ := by
+  rw [tensorInnerModelContinuousLinearMap_apply, tensorInnerModelContinuousLinearMap_apply, tensorInnerModelContinuousLinearMap_apply]
   exact tensorInnerPointwise_add_right (I := I) (M := M) g r s b _ _ _
 
-lemma innerModelCLMRS_smul_left
+lemma tensorInnerModelContinuousLinearMap_smul_left
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
     (c : ℝ) (T S : TensorRSModel r s ℝ E) :
-    innerModelCLMRS (I := I) (M := M) g r s b (c • T) S =
-      c * innerModelCLMRS (I := I) (M := M) g r s b T S := by
-  rw [innerModelCLMRS_apply, innerModelCLMRS_apply]
+    tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b (c • T) S =
+      c * tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T S := by
+  rw [tensorInnerModelContinuousLinearMap_apply, tensorInnerModelContinuousLinearMap_apply]
   exact tensorInnerPointwise_smul_left (I := I) (M := M) g r s b c _ _
 
-lemma innerModelCLMRS_smul_right
+lemma tensorInnerModelContinuousLinearMap_smul_right
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
     (c : ℝ) (T S : TensorRSModel r s ℝ E) :
-    innerModelCLMRS (I := I) (M := M) g r s b T (c • S) =
-      c * innerModelCLMRS (I := I) (M := M) g r s b T S := by
-  rw [innerModelCLMRS_apply, innerModelCLMRS_apply]
+    tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T (c • S) =
+      c * tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T S := by
+  rw [tensorInnerModelContinuousLinearMap_apply, tensorInnerModelContinuousLinearMap_apply]
   exact tensorInnerPointwise_smul_right (I := I) (M := M) g r s b c _ _
 
-private def bundleCLERS (r s : ℕ) (b : M) :
+def bundleTensorRSSpaceContinuousLinearEquiv (r s : ℕ) (b : M) :
     TensorRSSpace r s I b ≃L[ℝ] TensorRSModel r s ℝ E :=
-  Tensor0SBundle.tensorRSSpaceContinuousLinearEquiv
+  TensorField.tensorRSSpaceContinuousLinearEquiv
     (𝕜 := ℝ) (E := E) (I := I) (M := M) r s b
 
-private def bundleToModelCLMRS (r s : ℕ) (b : M) :
+def bundleTensorRSSpaceToModelCLM (r s : ℕ) (b : M) :
     TensorRSSpace r s I b →L[ℝ] TensorRSModel r s ℝ E :=
-  (bundleCLERS (I := I) (M := M) (E := E) r s b).toContinuousLinearMap
+  (bundleTensorRSSpaceContinuousLinearEquiv (I := I) (M := M) (E := E) r s b).toContinuousLinearMap
 
-private def precompBundleCLMRS (r s : ℕ) (b : M) :
+def precompBundleTensorRSSpaceCLM (r s : ℕ) (b : M) :
     (TensorRSModel r s ℝ E →L[ℝ] ℝ) →L[ℝ]
       (TensorRSSpace r s I b →L[ℝ] ℝ) :=
-  ((bundleCLERS (I := I) (M := M) (E := E) r s b).symm.arrowCongr
+  ((bundleTensorRSSpaceContinuousLinearEquiv (I := I) (M := M) (E := E) r s b).symm.arrowCongr
     (ContinuousLinearEquiv.refl ℝ ℝ)).toContinuousLinearMap
 
 @[simp] private lemma precompBundleCLMRS_apply (r s : ℕ) (b : M)
     (f : TensorRSModel r s ℝ E →L[ℝ] ℝ) (T : TensorRSSpace r s I b) :
-    precompBundleCLMRS (I := I) (M := M) (E := E) r s b f T =
-      f (Tensor0SBundle.TensorRSSpace.toModel
+    precompBundleTensorRSSpaceCLM (I := I) (M := M) (E := E) r s b f T =
+      f (TensorField.TensorRSSpace.toModel
         (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b) T) :=
   rfl
 
@@ -180,18 +174,18 @@ def tensorRSRiemannianInnerCLM
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
     TensorRSSpace r s I b →L[ℝ] TensorRSSpace r s I b →L[ℝ] ℝ :=
   let modelPairing : TensorRSModel r s ℝ E →L[ℝ] (TensorRSSpace r s I b →L[ℝ] ℝ) :=
-    (precompBundleCLMRS (I := I) (M := M) (E := E) r s b).comp
-      (innerModelCLMRS (I := I) (M := M) g r s b)
-  modelPairing.comp (bundleToModelCLMRS (I := I) (M := M) (E := E) r s b)
+    (precompBundleTensorRSSpaceCLM (I := I) (M := M) (E := E) r s b).comp
+      (tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b)
+  modelPairing.comp (bundleTensorRSSpaceToModelCLM (I := I) (M := M) (E := E) r s b)
 
 @[simp] lemma tensorRSRiemannianInnerCLM_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
     (T S : TensorRSSpace r s I b) :
     tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b T S =
       tensorInnerPointwise (I := I) (M := M) g r s b
-        (Tensor0SBundle.TensorRSSpace.toModel
+        (TensorField.TensorRSSpace.toModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b) T)
-        (Tensor0SBundle.TensorRSSpace.toModel
+        (TensorField.TensorRSSpace.toModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b) S) := by
   rfl
 
@@ -209,24 +203,24 @@ theorem tensorRSRiemannianInnerCLM_pos
     0 < tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b T T := by
   rw [tensorRSRiemannianInnerCLM_apply]
   have hTm :
-      Tensor0SBundle.TensorRSSpace.toModel
+      TensorField.TensorRSSpace.toModel
         (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b) T ≠ 0 := by
     intro h
     apply hT
     have hinj :=
-      Tensor0SBundle.TensorRSSpace.toModel_injective
-        (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b)
+      (tensorRSSpaceContinuousLinearEquiv (𝕜 := ℝ) (E := E) (I := I) (M := M)
+        r s b).injective
     have hzero :
-        Tensor0SBundle.TensorRSSpace.toModel
+        TensorField.TensorRSSpace.toModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b)
           (0 : TensorRSSpace r s I b) = 0 :=
-      Tensor0SBundle.TensorRSSpace.toModel_zero
+      TensorField.TensorRSSpace.toModel_zero
         (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b)
     exact hinj (h.trans hzero.symm)
   have hnn : 0 ≤ tensorInnerPointwise (I := I) (M := M) g r s b
-        (Tensor0SBundle.TensorRSSpace.toModel
+        (TensorField.TensorRSSpace.toModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b) T)
-        (Tensor0SBundle.TensorRSSpace.toModel
+        (TensorField.TensorRSSpace.toModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b) T) :=
     tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _
   rcases lt_or_eq_of_le hnn with hlt | heq
@@ -235,28 +229,6 @@ theorem tensorRSRiemannianInnerCLM_pos
     apply hTm
     exact (tensorInnerPointwise_eq_zero_iff
       (I := I) (M := M) g r s b _).mp heq.symm
-
-theorem tensorRSRiemannianInnerCLM_smul_left
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
-    (c : ℝ) (T S : TensorRSSpace r s I b) :
-    tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b (c • T) S =
-      c * tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b T S := by
-  have h := ContinuousLinearMap.map_smul
-    (tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b) c T
-  change tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b (c • T) S = _
-  rw [h]
-  rfl
-
-theorem tensorRSRiemannianInnerCLM_smul_right
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
-    (c : ℝ) (T S : TensorRSSpace r s I b) :
-    tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b T (c • S) =
-      c * tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b T S := by
-  have h := ContinuousLinearMap.map_smul
-    ((tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b) T) c S
-  change (tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b T) (c • S) = _
-  rw [h]
-  rfl
 
 private lemma innerModelRS_quadratic_continuous
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
@@ -373,37 +345,31 @@ lemma tensorRSRiemannianInnerCLM_diagonal_continuous
       tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b v v) =
       (fun v : TensorRSSpace r s I b =>
         tensorInnerPointwise (I := I) (M := M) g r s b
-          (Tensor0SBundle.TensorRSSpace.toModel
+          (TensorField.TensorRSSpace.toModel
             (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b) v)
-          (Tensor0SBundle.TensorRSSpace.toModel
+          (TensorField.TensorRSSpace.toModel
             (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b) v)) := by
     funext v; rw [tensorRSRiemannianInnerCLM_apply]
   rw [heq]
   exact (innerModelRS_quadratic_continuous (I := I) (M := M) g r s b).comp
-    (Tensor0SBundle.TensorRSSpace.toModel_continuous
+    (TensorField.TensorRSSpace.toModel_continuous
       (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b))
-
-theorem tensorRSRiemannianInnerCLM_diagonal_continuousAt_zero
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
-    ContinuousAt (fun v : TensorRSSpace r s I b =>
-      tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b v v) 0 :=
-  (tensorRSRiemannianInnerCLM_diagonal_continuous (I := I) (M := M) g r s b).continuousAt
 
 private lemma innerModelRS_diagonal_sublevel_isVonNBounded
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
     IsVonNBounded ℝ
       {T : TensorRSModel r s ℝ E |
-        innerModelCLMRS (I := I) (M := M) g r s b T T < 1} := by
+        tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T T < 1} := by
   have hPD : ∀ v : TensorRSModel r s ℝ E,
-      v ≠ 0 → 0 < innerModelCLMRS (I := I) (M := M) g r s b v v := by
+      v ≠ 0 → 0 < tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b v v := by
     intro v hv
     change 0 < tensorInnerPointwise (I := I) (M := M) g r s b v v
     have hQpos := (tensorInnerPointwise_eq_zero_iff
       (I := I) (M := M) g r s b v).not.mpr hv
     have hnn := tensorInnerPointwise_nonneg (I := I) (M := M) g r s b v
     exact lt_of_le_of_ne hnn (Ne.symm hQpos)
-  let B := (innerModelCLMRS (I := I) (M := M) g r s b).toBilinForm
-  have hsymm : B.IsSymm := ⟨innerModelCLMRS_symm (I := I) (M := M) g r s b⟩
+  let B := (tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b).toBilinForm
+  have hsymm : B.IsSymm := ⟨tensorInnerModelContinuousLinearMap_symm (I := I) (M := M) g r s b⟩
   have hpos : B.toQuadraticMap.PosDef := hPD
   exact (MetricFiberData.ofBilinForm B hsymm hpos).isVonNBounded_inner_self_lt 1
 
@@ -412,9 +378,9 @@ private lemma tensorRSRiemannianInner_diagonal_clm_apply
     (T : TensorRSSpace r s I b) :
     tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b T T =
       tensorInnerPointwise (I := I) (M := M) g r s b
-        (Tensor0SBundle.TensorRSSpace.toModel
+        (TensorField.TensorRSSpace.toModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b) T)
-        (Tensor0SBundle.TensorRSSpace.toModel
+        (TensorField.TensorRSSpace.toModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b) T) := by
   rw [tensorRSRiemannianInnerCLM_apply]
 
@@ -424,7 +390,7 @@ theorem tensorRSRiemannianInnerCLM_isVonNBounded
       {v : TensorRSSpace r s I b |
         tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b v v < 1} := by
   set e : TensorRSSpace r s I b ≃L[ℝ] TensorRSModel r s ℝ E :=
-    Tensor0SBundle.tensorRSSpaceContinuousLinearEquiv
+    TensorField.tensorRSSpaceContinuousLinearEquiv
       (𝕜 := ℝ) (E := E) (I := I) (M := M) r s b with he_def
   have hModel := innerModelRS_diagonal_sublevel_isVonNBounded
     (I := I) (M := M) g r s b
@@ -433,7 +399,7 @@ theorem tensorRSRiemannianInnerCLM_isVonNBounded
   have hSetEq :
       e.symm.toContinuousLinearMap ''
         {T : TensorRSModel r s ℝ E |
-          innerModelCLMRS (I := I) (M := M) g r s b T T < 1} =
+          tensorInnerModelContinuousLinearMap (I := I) (M := M) g r s b T T < 1} =
       {v : TensorRSSpace r s I b |
           tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b v v < 1} := by
     ext v
@@ -443,19 +409,19 @@ theorem tensorRSRiemannianInnerCLM_isVonNBounded
       rw [Set.mem_ofPred_eq, tensorRSRiemannianInner_diagonal_clm_apply]
       have hRound : (e (e.symm T) : _) = T := e.apply_symm_apply T
       have hToModel :
-          Tensor0SBundle.TensorRSSpace.toModel
+          TensorField.TensorRSSpace.toModel
             (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b)
             ((e.symm.toContinuousLinearMap :
               TensorRSModel r s ℝ E →L[ℝ] TensorRSSpace r s I b) T) = T := hRound
       rw [hToModel]
       change tensorInnerPointwise (I := I) (M := M) g r s b T T < 1
-      rw [innerModelCLMRS_apply] at hT
+      rw [tensorInnerModelContinuousLinearMap_apply] at hT
       exact hT
     · intro hv
       refine ⟨e v, ?_, ?_⟩
       · rw [Set.mem_ofPred_eq]
         rw [Set.mem_ofPred_eq, tensorRSRiemannianInner_diagonal_clm_apply] at hv
-        rw [innerModelCLMRS_apply]
+        rw [tensorInnerModelContinuousLinearMap_apply]
         exact hv
       · exact e.symm_apply_apply v
   rw [← hSetEq]
@@ -463,8 +429,8 @@ theorem tensorRSRiemannianInnerCLM_isVonNBounded
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  TensorField.tensorRSSpaceNormedAddCommGroup
+  TensorField.tensorRSSpaceNormedSpace in
 noncomputable def tensorRSRiemannianMetric
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     Bundle.RiemannianMetric (E := fun b : M => TensorRSSpace r s I b) where
@@ -474,19 +440,17 @@ noncomputable def tensorRSRiemannianMetric
   pos := fun b T hT =>
     tensorRSRiemannianInnerCLM_pos (I := I) (M := M) g r s b T hT
   continuousAt := fun b =>
-    tensorRSRiemannianInnerCLM_diagonal_continuousAt_zero
-      (I := I) (M := M) g r s b
+    (tensorRSRiemannianInnerCLM_diagonal_continuous (I := I) (M := M) g r s b).continuousAt
   isVonNBounded := fun b =>
     tensorRSRiemannianInnerCLM_isVonNBounded (I := I) (M := M) g r s b
 
-end TensorRSRiemannianBundle
-end Tensor
-end DifferentialGeometry
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
 
-open DifferentialGeometry.Tensor.TensorRSRiemannianBundle
+end DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
+
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -496,8 +460,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 @[reducible]
 noncomputable def tensorRSRiemannianBundle
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
+    Bundle.RiemannianBundle (fun b : M => TensorField.TensorRSSpace r s I b) :=
   ⟨tensorRSRiemannianMetric (I := I) (M := M) g r s⟩
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS

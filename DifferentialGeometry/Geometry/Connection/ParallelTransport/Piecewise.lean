@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.InvariantSet
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.VectorBundle
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.InvariantSet
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.VectorBundle
+
+@[expose] public section
 
 open Bundle Set
 open scoped Manifold ContDiff

@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedCrossing
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDescent
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedSingularSet
+
+public section
 
 open Set Topology
 
@@ -28,7 +31,6 @@ theorem twistedStripCell_exists_branch_equiv
     ∃ e : Unit ≃ T.Branch,
       T.branchCarrier (e ()) = doublePointSet (⇑twistedStripCell) twistedStripCell.domain ∧
         T.IsBoundaryBranch (e ()) := by
-  classical
   let _ : Finite T.Branch := T.finite_branch
   let f : Unit → Set halfTurnQuotient := fun _ =>
     doublePointSet (⇑twistedStripCell) twistedStripCell.domain

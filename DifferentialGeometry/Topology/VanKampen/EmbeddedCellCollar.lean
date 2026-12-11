@@ -3,11 +3,15 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Handle.Manifold
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Topology.LocalAtTarget
-import DifferentialGeometry.Topology.LocallyPathConnected
-import DifferentialGeometry.Topology.VanKampen.EmbeddedCell
+module
+
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.Connected.LocallyPathConnectedOpenCover
+public import DifferentialGeometry.Topology.VanKampen.EmbeddedCell
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,20 +22,16 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Handle
 
 structure TwoSidedCellCollar {M : Type u} [TopologicalSpace M]
     (c : ClosedCell 3 → M) where
-
   toFun : CellBoundary 3 × ℝ → M
-
   isOpenEmbedding_toFun : IsOpenEmbedding toFun
-
   zero_eq : ∀ b, toFun (b, 0) = c (cellBoundaryInclusion 3 b)
-
   mem_complement_iff : ∀ p,
     toFun p ∈ embeddedCellComplement c ↔ 0 ≤ p.2
 
@@ -39,16 +39,13 @@ namespace TwoSidedCellCollar
 
 variable {M : Type u} [TopologicalSpace M] {c : ClosedCell 3 → M}
 
-
 def complementMap (h : TwoSidedCellCollar c) :
     h.toFun ⁻¹' embeddedCellComplement c → embeddedCellComplement c :=
   (embeddedCellComplement c).restrictPreimage h.toFun
 
-
 theorem isOpenEmbedding_complementMap (h : TwoSidedCellCollar c) :
     IsOpenEmbedding h.complementMap :=
   h.isOpenEmbedding_toFun.restrictPreimage (embeddedCellComplement c)
-
 
 theorem preimage_complement (h : TwoSidedCellCollar c) :
     h.toFun ⁻¹' embeddedCellComplement c =
@@ -56,7 +53,6 @@ theorem preimage_complement (h : TwoSidedCellCollar c) :
   ext p
   simp only [mem_preimage, mem_prod, mem_univ, true_and, mem_Ici]
   exact h.mem_complement_iff p
-
 
 theorem locallyPathConnectedSpace_complementPreimage (h : TwoSidedCellCollar c) :
     LocallyPathConnectedSpace (h.toFun ⁻¹' embeddedCellComplement c) := by
@@ -74,7 +70,6 @@ theorem locallyPathConnectedSpace_complementPreimage (h : TwoSidedCellCollar c) 
           (Homeomorph.refl (Set.Ici (0 : ℝ)))))
   exact e.isOpenEmbedding.locallyPathConnectedSpace
 
-
 theorem locallyPathConnectedSpace_range_complementMap (h : TwoSidedCellCollar c) :
     LocallyPathConnectedSpace (Set.range h.complementMap) := by
   let _ : LocallyPathConnectedSpace (h.toFun ⁻¹' embeddedCellComplement c) :=
@@ -86,7 +81,6 @@ theorem locallyPathConnectedSpace_range_complementMap (h : TwoSidedCellCollar c)
   exact e.symm.isOpenEmbedding.locallyPathConnectedSpace
 
 end TwoSidedCellCollar
-
 
 def embeddedCellExterior {M : Type u} (c : ClosedCell 3 → M) :
     Set (embeddedCellComplement c) :=
@@ -106,13 +100,11 @@ def embeddedCellExteriorHomeomorph {M : Type u} [TopologicalSpace M]
   continuous_invFun :=
     (continuous_subtype_val.subtype_mk _).subtype_mk _
 
-
 theorem isOpen_embeddedCellExterior {M : Type u} [TopologicalSpace M] [T2Space M]
     (c : ClosedCell 3 → M) (hcont : Continuous c) :
     IsOpen (embeddedCellExterior c) := by
   apply continuous_subtype_val.isOpen_preimage
   exact (isCompact_range hcont).isClosed.isOpen_compl
-
 
 theorem locallyPathConnectedSpace_embeddedCellExterior
     {M : Type u} [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M]
@@ -121,7 +113,6 @@ theorem locallyPathConnectedSpace_embeddedCellExterior
   let _ : LocallyPathConnectedSpace ((Set.range c)ᶜ : Set M) :=
     (isCompact_range hcont).isClosed.isOpen_compl.locallyPathConnectedSpace
   exact (embeddedCellExteriorHomeomorph c).isOpenEmbedding.locallyPathConnectedSpace
-
 
 theorem locallyPathConnectedSpace_embeddedCellComplement_of_twoSidedCellCollar
     {M : Type u} [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M]
@@ -190,7 +181,6 @@ noncomputable def fundamentalGroupEmbeddedCellComplementEquivOfSmoothEmbeddingOf
       c hcont hcollar
   exact fundamentalGroupEmbeddedCellComplementEquivOfSmoothEmbedding c hc hcont hsmooth x
 
-
 theorem fundamentalGroupEmbeddedCellComplementEquivOfSmoothEmbeddingOfCollar_toMonoidHom
     {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -205,4 +195,4 @@ theorem fundamentalGroupEmbeddedCellComplementEquivOfSmoothEmbeddingOfCollar_toM
       FundamentalGroup.map (embeddedCellComplementInclusion c) x := by
   rfl
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

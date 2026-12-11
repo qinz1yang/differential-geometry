@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.CompatibleEndpointModels
-import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeDensity
-import DifferentialGeometry.Geometry.Metric.Approximation.WeakEdgeDensity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.CompatibleFactorModels
+public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeDensity
+public import DifferentialGeometry.Geometry.Metric.Approximation.WeakEdgeDensity
+
+public section
 
 set_option autoImplicit false
 open Set Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w w'
 
@@ -20,17 +23,17 @@ theorem exists_normalized_strong_edge_density_parameters
         (∀ a b : C, ∀ ε : ℝ, 0 < ε →
           ∃ f : unitInterval → C, Continuous f ∧ f 0 = a ∧ f 1 = b ∧
             eVariationOn f univ < ENNReal.ofReal (dist a b + ε)) →
-        dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) →
+        dimH (univ : Set C) ≤ 2 → Comparison.fourPointComparison 0 (univ : Set C) →
         ∀ (Z : Type w) [MetricSpace Z] (z : Z) (σ β : ℝ), σ ≤ a₀ → β < b₀ →
-          KleinerLottApprox p c σ →
-          KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β →
+          KleinerLottApproximation.KleinerLottApprox p c σ →
+          KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), z)) β →
           (∀ a b : X, ∃ γ : Icc (0 : ℝ) 1 → X,
             γ ⟨0, by norm_num⟩ = a ∧ γ ⟨1, by norm_num⟩ = b ∧
             ∀ t₁ t₂, dist (γ t₁) (γ t₂) = dist a b * dist t₁ t₂) →
-          (¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β₂)) →
+          (¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β₂)) →
           (∀ (A : Type w) [MetricSpace A] (a : A),
             Bornology.IsBounded (univ : Set A) → diam (univ : Set A) < 1000 * Δ →
-              ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) β)) →
+              ¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), a)) β)) →
           ∀ (Λ : NNReal) (ρ : X → ℝ) (hρpos : ∀ x, 0 < ρ x),
           LipschitzWith Λ ρ → ρ p = 1 → (Λ : ℝ) < 1 / (1000000 * Δ) →
           (∃ a : X, (@isEdgePoint.{u, w} X
@@ -97,4 +100,4 @@ theorem exists_normalized_strong_edge_density_parameters
         hβE hβsmall hβdomain hs hssmall hηs hηscale hes heΔ hθs hscale ho.le hcompat
         heprec hb' hs' hq hrad
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.ConnectionForm
-import DifferentialGeometry.Tensor.Multilinear.BundleComp
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Hom
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
+
+public section
 
 noncomputable section
 

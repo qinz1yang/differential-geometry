@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.RelativeSupport
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.RelativeSupport
+
+public section
 
 noncomputable section
 

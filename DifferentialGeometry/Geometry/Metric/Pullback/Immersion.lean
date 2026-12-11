@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Analysis.Normed.Operator.Bilinear
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
+
+@[expose] public section
 
 namespace DifferentialGeometry
 
@@ -38,44 +40,20 @@ theorem SmoothRiemannianMetric.pullbackInner_pos (g : SmoothRiemannianMetric J N
   apply g.pos
   exact fun hz => hv (himm (by simpa using hz))
 
-theorem SmoothRiemannianMetric.pullbackInner_contMDiff [FiniteDimensional ℝ E] [T2Space M]
+theorem SmoothRiemannianMetric.pullbackInner_contMDiff
     (g : SmoothRiemannianMetric J N) (f : M → N) (hf : ContMDiff I J ∞ f) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun x => (⟨x, g.pullbackInner (I := I) f x⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ))) := by
-  apply DifferentialGeometry.Geometry.Connection.Realization.contMDiff_clm_section_of_pointwise
-    (I := I) (M := M)
-    (V₂ := fun x => TangentSpace I x →L[ℝ] ℝ)
-  intro Y
-  apply DifferentialGeometry.Geometry.Connection.Realization.contMDiff_clm_section_of_pointwise
-    (I := I) (M := M) (V₂ := fun _ => ℝ)
-  intro W
-  have ht : ContMDiff I.tangent J.tangent ∞ (tangentMap I J f) :=
-    hf.contMDiff_tangentMap le_rfl
-  have hv := ht.comp Y.contMDiff
-  have hw := ht.comp W.contMDiff
-  have hg := g.contMDiff.comp hf
-  have he := ContMDiff.clm_bundle_apply₂
-    (E₁ := fun b : N => TangentSpace J b)
-    (E₂ := fun b : N => TangentSpace J b)
-    (E₃ := fun _ : N => ℝ)
-    (b := f) (ψ := fun x => g.inner (f x))
-    (v := fun x => mfderiv I J f x (Y x))
-    (w := fun x => mfderiv I J f x (W x)) hg hv hw
-  have hs : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x => g.inner (f x) (mfderiv I J f x (Y x)) (mfderiv I J f x (W x))) := by
-    intro x
-    have h := he x
-    rw [contMDiffAt_totalSpace] at h
-    exact h.2
   intro x
-  rw [contMDiffAt_section]
-  apply (hs x).congr_of_eventuallyEq
-  filter_upwards with y
-  rfl
+  simpa [SmoothRiemannianMetric.pullbackInner,
+    Bundle.ContMDiffRiemannianMetric.pullbackInner] using
+    (DifferentialGeometry.Geometry.contMDiffAt_pullbackMetricCoefficients
+      (I := I) (J := J) (M := M) (N := N) (n := ∞) (s := ∞) (m := ∞)
+      g le_rfl (by rw [ENat.coe_top_add_one]) (hf x))
 
-def SmoothRiemannianMetric.pullback [FiniteDimensional ℝ E] [T2Space M]
+def SmoothRiemannianMetric.pullback [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric J N) (f : M → N) (hf : ContMDiff I J ∞ f)
     (himm : ∀ x, Function.Injective (mfderiv I J f x)) : SmoothRiemannianMetric I M where
   inner := g.pullbackInner f
@@ -91,11 +69,22 @@ def SmoothRiemannianMetric.pullback [FiniteDimensional ℝ E] [T2Space M]
   contMDiff := g.pullbackInner_contMDiff f hf
 
 @[simp]
-theorem SmoothRiemannianMetric.pullback_inner [FiniteDimensional ℝ E] [T2Space M]
+theorem SmoothRiemannianMetric.pullback_inner [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric J N) (f : M → N) (hf : ContMDiff I J ∞ f)
     (himm : ∀ x, Function.Injective (mfderiv I J f x)) (x : M) (v w : TangentSpace I x) :
     (g.pullback f hf himm).inner x v w =
       g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) := rfl
+
+theorem SmoothRiemannianMetric.pullback_eq_pullback [FiniteDimensional ℝ E]
+    (g : SmoothRiemannianMetric J N) (f : M → N) (hf : ContMDiff I J ∞ f)
+    (himm : ∀ x, Function.Injective (mfderiv I J f x)) :
+    g.pullback f hf himm =
+      Bundle.ContMDiffRiemannianMetric.pullback g f hf himm le_rfl
+        (by rw [ENat.coe_top_add_one]) := by
+  apply _root_.DifferentialGeometry.SmoothRiemannianMetric.ext_inner
+  intro x v w
+  simp only [SmoothRiemannianMetric.pullback_inner,
+    Bundle.ContMDiffRiemannianMetric.pullback_inner]
 
 end
 

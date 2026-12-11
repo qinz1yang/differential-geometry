@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeckClassSupply
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeckClassSupply
+
+public section
 
 set_option autoImplicit false
 
@@ -6,10 +10,9 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-  (SpatialCanonicalWitness SpatialCanonicalAlternative)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness SpatialCanonicalAlternative)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -26,7 +29,7 @@ theorem hasStrongNeckAt_of_forall_neckAlternative {ε ε₁ C1 C2 qcan : ℝ}
           (H.time (H.toHistory.activeStage v)) s),
         (v : ℝ) < s ∧
         (∀ τ ∈ Icc (H.time (H.toHistory.activeStage v)) (v : ℝ),
-          G.flow.base.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
+          G.flow.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
         H.StronglyCanonicalBefore (H.toHistory.activeStage v) G ε ε₁ C1 C2 qcan s)
     (hq : qcan < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v) p)
     (hneck : ∀ W : SpatialCanonicalWitness
@@ -34,10 +37,10 @@ theorem hasStrongNeckAt_of_forall_neckAlternative {ε ε₁ C1 C2 qcan : ℝ}
       W.capTubeHasNeckChart ε → ∃ nk, W.alternative = SpatialCanonicalAlternative.neck nk) :
     H.toHistory.HasStrongNeckAt ε₁ v p := by
   obtain ⟨s, G, hvs, hG, hbefore⟩ := H.exists_currentSlab_stronglyCanonicalBefore hclass v hterm
-  have hGv : G.flow.base.metric v = H.toHistory.stageMetric (H.toHistory.activeStage v) v :=
+  have hGv : G.flow.metric v = H.toHistory.stageMetric (H.toHistory.activeStage v) v :=
     hG v ⟨H.toHistory.activeStage_time_le v, le_rfl⟩
   have hq' : qcan < G.flow.scalar v p := by
-    change qcan < metricScalarAt (G.flow.base.metric v) p
+    change qcan < metricScalarAt (G.flow.metric v) p
     rw [hGv]
     exact hq
   obtain ⟨W, hW, himp⟩ := hbefore p v ⟨hev, hvs⟩ hq'
@@ -49,7 +52,7 @@ theorem hasStrongNeckAt_of_forall_neckAlternative {ε ε₁ C1 C2 qcan : ℝ}
   exact ⟨s, G, hvs, hG, himp (key _ hGv W hW)⟩
 
 theorem isTracedRegion_of_forall_neckAlternative {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {ε ε₁ C1 C2 qcan : ℝ} (hε₁ : ε₁ ≤ 1 / 30000)
     (hclass : H.EventSlabsStronglyCanonical ε ε₁ C1 C2 qcan (Fin.last H.eventCount))
     {t : Icc (0 : ℝ) H.toHistory.horizon}
@@ -72,7 +75,7 @@ theorem isTracedRegion_of_forall_neckAlternative {phi : ℝ → ℝ}
             (H.time (H.toHistory.activeStage v)) s),
           (v : ℝ) < s ∧
           (∀ τ ∈ Icc (H.time (H.toHistory.activeStage v)) (v : ℝ),
-            G.flow.base.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
+            G.flow.metric τ = H.toHistory.stageMetric (H.toHistory.activeStage v) τ) ∧
           H.StronglyCanonicalBefore (H.toHistory.activeStage v) G ε ε₁ C1 C2 qcan s)
     (hneck : ∀ x ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p ρ,
       ∀ v : Icc (0 : ℝ) H.toHistory.horizon, (t : ℝ) - T ≤ v → ∀ hvt : v ≤ t,
@@ -99,7 +102,7 @@ theorem exists_isTracedRegion_of_forall_neckAlternative_of_depth_induction
     (t : ∀ n, Icc (0 : ℝ) (H n).toHistory.horizon)
     (y : ∀ n, ((H n).toHistory.stageAt (t n)).Carrier) (R : ℕ → ℝ)
     (hRlim : Tendsto R atTop atTop) (hRt : Tendsto (fun n => R n * t n) atTop atTop)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
     (hpinch : ∀ n, (H n).EventSlabsPinched phi)
     (hlast : ∀ n, (H n).toHistory.activeStage (t n) = Fin.last (H n).eventCount →
       ∃ h : (H n).time (Fin.last (H n).eventCount) < (H n).horizon,
@@ -117,7 +120,7 @@ theorem exists_isTracedRegion_of_forall_neckAlternative_of_depth_induction
             ((H n).time ((H n).toHistory.activeStage v)) s),
           (v : ℝ) < s ∧
           (∀ τ ∈ Icc ((H n).time ((H n).toHistory.activeStage v)) (v : ℝ),
-            G.flow.base.metric τ =
+            G.flow.metric τ =
               (H n).toHistory.stageMetric ((H n).toHistory.activeStage v) τ) ∧
           (H n).StronglyCanonicalBefore ((H n).toHistory.activeStage v) G ε ε₁ C1 C2 (qcan n) s)
     {Qup : ℝ}
@@ -232,4 +235,4 @@ theorem exists_isTracedRegion_of_forall_neckAlternative_of_depth_induction
   filter_upwards [claim ⌈T * (10 * Qup)⌉₊ A hA, hRpos] with n hn hRn
   exact hn.mono_depth (by positivity) (div_le_div_of_nonneg_right hm hRn.le)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

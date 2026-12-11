@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Topology.Connected.Clopen
+
+public section
 
 open Set Topology Metric
 
@@ -39,7 +43,7 @@ theorem IsCompact.subset_of_frontier_subset_convex_open {C W : Set E}
     have hcalc : f (y + (δ / 2) • (x - z)) = f y + (δ / 2) * (f x - f z) := by
       simp only [map_add, map_smul, map_sub, smul_eq_mul]
     rw [hcalc] at hle
-    have hmul := mul_pos (half_pos hδ) hpos
+    have := mul_pos (half_pos hδ) hpos
     linarith
   exact (not_lt_of_ge (hmax hx)) (hf y (hCW hybd))
 

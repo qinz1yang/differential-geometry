@@ -1,11 +1,58 @@
-import DifferentialGeometry.Geometry.Neck.ScalarControl
-import DifferentialGeometry.Geometry.Neck.RecenteringMetric
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+module
+
+public import DifferentialGeometry.Geometry.Neck.RecenteringMetric
+public import DifferentialGeometry.Geometry.Neck.PointwiseRecentering
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+
+@[expose] public section
+
 
 set_option autoImplicit false
 noncomputable section
-open Set Function DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.Manifold
+open Set Function DifferentialGeometry
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open scoped ENNReal Manifold ContDiff
 universe u v w
@@ -13,7 +60,7 @@ namespace DifferentialGeometry.Geometry.Neck
 
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 
-private theorem recentering_precision_bounds {δ : ℝ} (hδ : 0 < δ)
+theorem recentering_precision_bounds {δ : ℝ} (hδ : 0 < δ)
     (hsmall : δ ≤ 1 / 40000) :
     0 < 20000 * δ ∧ 20000 * δ < 1 ∧
       (20000 * δ)⁻¹ + 1 ≤ δ⁻¹ ∧ δ ≤ 1 / 2 ∧ 4323 * δ < 1 := by
@@ -23,20 +70,6 @@ private theorem recentering_precision_bounds {δ : ℝ} (hδ : 0 < δ)
   apply (mul_le_mul_iff_right₀ hδ).mp
   field_simp
   linarith
-
-private theorem recentering_scaled_error_bound {δ c : ℝ} (hδ : 0 < δ)
-    (hsmall : δ ≤ 1 / 40000) (he : |c - 1| ≤ 4323 * δ) :
-    0 < c ∧ c * δ + |c - 1| * Real.sqrt 3 < 20000 * δ := by
-  have hc := abs_le.mp he
-  have hroot : Real.sqrt 3 ≤ 2 := by
-    rw [Real.sqrt_le_iff]
-    norm_num
-  have hcorr := mul_le_mul_of_nonneg_left hroot (abs_nonneg (c - 1))
-  constructor
-  · linarith
-  · have hcδ : c * δ ≤ 2 * δ :=
-      mul_le_mul_of_nonneg_right (by linarith : c ≤ 2) hδ.le
-    nlinarith
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -49,7 +82,7 @@ variable {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 def offsetPoint (d : normalizedDatum g x₀ δ k) {σ : ℝ} (hσ : σ ^ 2 = 1) : M :=
   d.map ⟨(spherePoint, σ), offset_mem_bufferedCylinder d.precision_pos hσ spherePoint⟩
 
-private theorem offset_mem_controlled (d : normalizedDatum g x₀ δ k) {σ : ℝ}
+theorem offset_mem_controlled (d : normalizedDatum g x₀ δ k) {σ : ℝ}
     (hσ : σ ^ 2 = 1) :
     (⟨(spherePoint, σ), offset_mem_bufferedCylinder d.precision_pos hσ spherePoint⟩ :
       bufferedCylinder δ) ∈ controlledCylinder δ := by
@@ -70,7 +103,7 @@ def recentered (d : normalizedDatum g x₀ δ k) (hk : 2 ≤ k)
     d.scalar_pos_of_controlled hk herr _ (d.offset_mem_controlled hσ)
   have hratio : |metricScalarAt g (d.offsetPoint hσ) / metricScalarAt g x₀ - 1| ≤
       4323 * δ := d.abs_scalar_ratio_sub_one_le hk hδhalf _ (d.offset_mem_controlled hσ)
-  have hbound := recentering_scaled_error_bound d.precision_pos hsmall hratio
+  have hbound := scaled_error_lt_of_abs_sub_one_le d.precision_pos hsmall hratio
   have he := metricDerivENormSupOn_scaleMetric_left_lt (controlledCylinder (20000 * δ)) k
     (metricScalarAt g (d.offsetPoint hσ) / metricScalarAt g x₀)
     (div_pos hq d.scalar_pos) (recenteringMetric hσ hfit d.normalizedMetric)

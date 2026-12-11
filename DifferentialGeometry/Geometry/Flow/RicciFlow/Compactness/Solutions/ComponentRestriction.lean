@@ -1,9 +1,27 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+module
 
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
 
-open DifferentialGeometry.PDE.RicciFlow
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -12,12 +30,9 @@ noncomputable section
 
 open Bundle Manifold Set TopologicalSpace
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.CheegerGromovCompactness
 
-open DifferentialGeometry.Integral.Measure
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -32,17 +47,6 @@ noncomputable def compRestrict
     ℝ → SmoothRiemannianMetric I (connectedComponentOpen (I := I) p) := by
   letI : CompactSpace (connectedComponentOpen (I := I) p) := connectedComponentOpen_compactSpace (I := I) p
   exact fun t => (g t).restrictOpen (I := I) (connectedComponentOpen (I := I) p)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem compBase_mem
-    (p : M) (x₀ y : connectedComponentOpen (I := I) p)
-    (hy : y ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
-    (y : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet := by
-  rw [trivializationAt_baseSet_eq_chartAt_source] at hy ⊢
-  rw [TopologicalSpace.Opens.chartAt_eq,
-    OpenPartialHomeomorph.subtypeRestr_source] at hy
-  exact hy
 
 omit [NeZero (Module.finrank ℝ E)]
   [BoundarylessManifold I M]
@@ -64,12 +68,12 @@ theorem compRestrict_smooth
     (g : ℝ → SmoothRiemannianMetric I M) (p : M) {a b : ℝ}
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1) x₀ q.2 i j)
+        (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g q.1) x₀ q.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∀ (x₀ : connectedComponentOpen (I := I) p) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun q : ℝ × connectedComponentOpen (I := I) p =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (compRestrict (I := I) g p q.1) x₀ q.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (compRestrict (I := I) g p q.1) x₀ q.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   let _ := compactSpace
   let : CompactSpace (connectedComponentOpen (I := I) p) := connectedComponentOpen_compactSpace (I := I) p
@@ -83,15 +87,26 @@ theorem compRestrict_smooth
       (Set.Ioo a b ×ˢ
         (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet) := by
     intro q hq
-    exact ⟨hq.1, compBase_mem (I := I) p x₀ q.2 hq.2⟩
+    rcases hq with ⟨hq1, hq2⟩
+    have hbase : (q.2 : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet := by
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source] at hq2 ⊢
+      rw [TopologicalSpace.Opens.chartAt_eq,
+        OpenPartialHomeomorph.subtypeRestr_source] at hq2
+      exact hq2
+    exact ⟨hq1, hbase⟩
   have hcomp := (hsmooth (x₀ : M) i j).comp hρ.contMDiffOn hmaps
   refine hcomp.congr (fun q hq => ?_)
+  rcases hq with ⟨hq1, hq2⟩
+  have hbase : (q.2 : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet := by
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source] at hq2 ⊢
+    rw [TopologicalSpace.Opens.chartAt_eq,
+      OpenPartialHomeomorph.subtypeRestr_source] at hq2
+    exact hq2
   have hsource : (q.2 : M) ∈ (chartAt H (x₀ : M)).source := by
-    simpa only [trivializationAt_baseSet_eq_chartAt_source] using
-      compBase_mem (I := I) p x₀ q.2 hq.2
+    simpa only [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source] using hbase
   simpa only [Function.comp_apply, ρ, compRestrict] using
-    (chartGram_open (I := I) (g q.1) (connectedComponentOpen (I := I) p) x₀ q.2
-      hsource i j)
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_restrictOpen (I := I) (g q.1)
+      (connectedComponentOpen (I := I) p) x₀ q.2 hsource i j)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -100,12 +115,12 @@ theorem compRestrict_cont
     (g : ℝ → SmoothRiemannianMetric I M) (p : M) {a b : ℝ}
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
-        (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1) x₀ q.2 i j)
+        (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g q.1) x₀ q.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∀ (x₀ : connectedComponentOpen (I := I) p) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun q : ℝ × connectedComponentOpen (I := I) p =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (compRestrict (I := I) g p q.1) x₀ q.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (compRestrict (I := I) g p q.1) x₀ q.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   let _ := compactSpace
   let : CompactSpace (connectedComponentOpen (I := I) p) := connectedComponentOpen_compactSpace (I := I) p
@@ -118,15 +133,26 @@ theorem compRestrict_cont
       (Set.Ico a b ×ˢ
         (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet) := by
     intro q hq
-    exact ⟨hq.1, compBase_mem (I := I) p x₀ q.2 hq.2⟩
+    rcases hq with ⟨hq1, hq2⟩
+    have hbase : (q.2 : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet := by
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source] at hq2 ⊢
+      rw [TopologicalSpace.Opens.chartAt_eq,
+        OpenPartialHomeomorph.subtypeRestr_source] at hq2
+      exact hq2
+    exact ⟨hq1, hbase⟩
   have hcomp := (hcont (x₀ : M) i j).comp hρ.continuousOn hmaps
   refine hcomp.congr (fun q hq => ?_)
+  rcases hq with ⟨hq1, hq2⟩
+  have hbase : (q.2 : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet := by
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source] at hq2 ⊢
+    rw [TopologicalSpace.Opens.chartAt_eq,
+      OpenPartialHomeomorph.subtypeRestr_source] at hq2
+    exact hq2
   have hsource : (q.2 : M) ∈ (chartAt H (x₀ : M)).source := by
-    simpa only [trivializationAt_baseSet_eq_chartAt_source] using
-      compBase_mem (I := I) p x₀ q.2 hq.2
+    simpa only [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source] using hbase
   simpa only [Function.comp_apply, ρ, compRestrict] using
-    (chartGram_open (I := I) (g q.1) (connectedComponentOpen (I := I) p) x₀ q.2
-      hsource i j)
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_restrictOpen (I := I) (g q.1)
+      (connectedComponentOpen (I := I) p) x₀ q.2 hsource i j)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -156,22 +182,7 @@ theorem compRestrict_pde
       (I := I) (g s) (connectedComponentOpen (I := I) p) x v w
     simpa only [vM, wM, mfderiv_subtype_val_apply] using hopen
   · exact congrArg (fun z : ℝ => (-2 : ℝ) * z)
-      (DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen (I := I) (g t) (connectedComponentOpen (I := I) p) x v w)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem metric_ext
-    (g h : SmoothRiemannianMetric I M)
-    (hinner : ∀ (x : M) (v w : TangentSpace I x),
-      g.inner x v w = h.inner x v w) :
-    g = h := by
-  obtain ⟨i₁, s₁, p₁, b₁, c₁⟩ := g
-  obtain ⟨i₂, s₂, p₂, b₂, c₂⟩ := h
-  have hi : i₁ = i₂ :=
-    funext fun x => ContinuousLinearMap.ext fun v =>
-      ContinuousLinearMap.ext fun w => hinner x v w
-  subst hi
-  rfl
+      (DifferentialGeometry.Geometry.Curvature.RicciRestriction.ricciTensor_restrictOpen (I := I) (g t) (connectedComponentOpen (I := I) p) x v w)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [CompactSpace M] in
@@ -180,7 +191,7 @@ theorem eq_of_compRestrict
     (hcomp : ∀ p : M,
       compRestrict (I := I) g₁ p t = compRestrict (I := I) g₂ p t) :
     g₁ t = g₂ t := by
-  apply metric_ext (I := I)
+  apply DifferentialGeometry.SmoothRiemannianMetric.ext_inner (I := I)
   intro x v w
   have hx := congrArg
     (fun k : SmoothRiemannianMetric I (connectedComponentOpen (I := I) x) =>
@@ -195,19 +206,19 @@ theorem forward_of_comp
     (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {a b : ℝ} (hab : a < b)
     (h1smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ q.1) x₀ q.2 i j)
+        (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ q.1) x₀ q.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h1cont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
-        (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ q.1) x₀ q.2 i j)
+        (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ q.1) x₀ q.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h2smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ q.1) x₀ q.2 i j)
+        (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ q.1) x₀ q.2 i j)
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h2cont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
-        (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ q.1) x₀ q.2 i j)
+        (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ q.1) x₀ q.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h1pde : ∀ t ∈ Set.Ico a b, ∀ (x : M) (v w : TangentSpace I x),
       HasDerivWithinAt (fun s : ℝ => (g₁ s).inner x v w)
@@ -222,28 +233,28 @@ theorem forward_of_comp
           (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
           (fun q : ℝ × connectedComponentOpen (I := I) p =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
               (compRestrict (I := I) g₁ p q.1) x₀ q.2 i j)
           (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       (∀ (x₀ : connectedComponentOpen (I := I) p)
           (i j : Fin (Module.finrank ℝ E)),
         ContinuousOn
           (fun q : ℝ × connectedComponentOpen (I := I) p =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
               (compRestrict (I := I) g₁ p q.1) x₀ q.2 i j)
           (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       (∀ (x₀ : connectedComponentOpen (I := I) p)
           (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
           (fun q : ℝ × connectedComponentOpen (I := I) p =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
               (compRestrict (I := I) g₂ p q.1) x₀ q.2 i j)
           (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       (∀ (x₀ : connectedComponentOpen (I := I) p)
           (i j : Fin (Module.finrank ℝ E)),
         ContinuousOn
           (fun q : ℝ × connectedComponentOpen (I := I) p =>
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
               (compRestrict (I := I) g₂ p q.1) x₀ q.2 i j)
           (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
       (∀ t ∈ Set.Ico a b,
@@ -276,4 +287,4 @@ theorem forward_of_comp
     (compRestrict_pde (I := I) g₂ p h2pde)
     (compRestrict_initial (I := I) g₁ g₂ p a h₀) t ht
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

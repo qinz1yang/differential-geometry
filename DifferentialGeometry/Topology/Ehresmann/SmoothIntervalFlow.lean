@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
-import Mathlib.Analysis.Calculus.BumpFunction.Basic
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Basic
+public import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
+public import DifferentialGeometry.Topology.Ehresmann.OpenIntervalTransport
+
+public section
 
 noncomputable section
 open Set Topology Manifold
@@ -26,33 +31,6 @@ private theorem exists_scalar_interval_field {a b : ℝ} (hab : a ≤ b) :
   change -((b - a) / 2 + 1) ≤ y - (a + b) / 2 ∧ y - (a + b) / 2 ≤ (b - a) / 2 + 1
   constructor <;> linarith [hy.1, hy.2]
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem scalar_flow_eq_add
-    (Z : (y : ℝ) → TangentSpace 𝓘(ℝ) y)
-    (hZ : ContMDiff 𝓘(ℝ) (𝓘(ℝ)).tangent ∞
-      (fun y ↦ (⟨y, Z y⟩ : TangentBundle 𝓘(ℝ) ℝ)))
-    (hc : IsCompact (tsupport Z)) {A B s t : ℝ}
-    (hone : ∀ y ∈ Ioo A B, Z y = (1 : ℝ))
-    (hs : s ∈ Ioo A B) (ht : t ∈ Ioo A B) :
-    compactSupportFlowDiffeomorph Z hZ hc (t - s) s = t := by
-  let γ : ℝ → ℝ := fun r ↦ s + r
-  have hγ : IsMIntegralCurveOn γ Z (Ioo (A - s) (B - s)) := by
-    intro r hr
-    have hyr : s + r ∈ Ioo A B := ⟨by linarith [hr.1], by linarith [hr.2]⟩
-    change HasMFDerivWithinAt 𝓘(ℝ) 𝓘(ℝ) γ (Ioo (A - s) (B - s)) r
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (Z (s + r)))
-    rw [hone _ hyr]
-    exact ((hasDerivAt_id r).const_add s).hasDerivWithinAt.hasFDerivWithinAt.hasMFDerivWithinAt
-  let hcomplete := exists_globalIntegralCurve_of_compactSupport Z hZ hc
-  have hzero : (0 : ℝ) ∈ Ioo (A - s) (B - s) := ⟨by linarith [hs.1], by linarith [hs.2]⟩
-  have heq := isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless hzero
-    (hZ.of_le (by norm_num)) ((curveAt_integralCurve Z hcomplete s).isMIntegralCurveOn _) hγ
-    (by simpa only [γ, add_zero] using curveAt_zero Z hcomplete s)
-  have hh := heq (show t - s ∈ Ioo (A - s) (B - s) from
-    ⟨sub_lt_sub_right ht.1 s, sub_lt_sub_right ht.2 s⟩)
-  change curveAt Z hcomplete s (t - s) = t
-  simpa only [γ, add_sub_cancel] using hh
-
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ M]
@@ -69,7 +47,7 @@ theorem exists_interval_transport_of_proper
       (∀ s, (D s).symm = D (-s)) ∧
       ∀ x, f x ∈ Icc a b → ∀ t ∈ Icc a b, f (D (t - f x) x) = t := by
   have hsurj (x : M) : Function.Surjective (mfderiv I 𝓘(ℝ) f x) := by
-    apply surjective_of_nonzero_of_finrank_eq_one (K := ℝ)
+    apply surjective_of_ne_zero_of_finrank_eq_one (K := ℝ)
       (f := (mfderiv I 𝓘(ℝ) f x).toLinearMap)
     · exact Module.finrank_self ℝ
     · intro h

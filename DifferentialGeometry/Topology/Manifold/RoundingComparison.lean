@@ -1,5 +1,15 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 open Set
 open scoped ContDiff Manifold Topology
@@ -28,7 +38,7 @@ theorem isLocalDiffeomorph_unrounding
     rw [← hcomm x hx, R₁.symm_apply_apply]
   intro x
   by_cases hx : x ∈ K
-  · apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+  · apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
       (hg := c.isLocalDiffeomorphAt I J n (hUc (hKU hx)))
     filter_upwards [hU.mem_nhds (hKU hx)] with z hz
     exact hFc hz

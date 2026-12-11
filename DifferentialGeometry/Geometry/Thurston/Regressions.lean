@@ -1,46 +1,64 @@
-import DifferentialGeometry.Geometry.Thurston.Descent
-import DifferentialGeometry.Geometry.Thurston.Transport
-import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+module
 
-/-!
-# M1d regression tests for the common geometry layer
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+public import DifferentialGeometry.Geometry.Thurston.Descent
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Geometry.Thurston.Homogeneous
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
+public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismRawRecognition
+public import DifferentialGeometry.Geometry.Thurston.Transport
+public import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
+public import DifferentialGeometry.Geometry.Metric.Completeness.OpenSubset
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+public import DifferentialGeometry.Analysis.Integration.Measure.AddHaar.HalfSpace
+public import DifferentialGeometry.Analysis.InnerProductSpace.Elementary
+public import DifferentialGeometry.Topology.Manifold.AffineAction
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Topology.Bases
+public import DifferentialGeometry.Geometry.Thurston.QuaternionHopf
+public import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivialization
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationLiftAlong
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceForm.QuaternionCircleBundle
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
 
-API tests of blueprint chapter 7 (M1d acceptance tests and the unsigned-chart audit), not
-applications of geometrization.
-
-* `torusThreeGeometry`: the flat torus `T³ = E³ / ℤ³` (`TorusLattice` acting by integer
-  translations, `TorusThree` compact) carries a `.euclidean` `GeometricStructure`, obtained by
-  `GeometricStructure.quotientOfCompact`.
-* Incomplete metrics are rejected for every tag. `HasThurstonAtlas.restrictOpen` keeps the model
-  atlas on an open subset, `not_complete_restrictOpen_of_ray` shows that a ray of finite length
-  leaving through a missing point makes the restriction incomplete, and
-  `not_exists_geometricStructure_of_not_complete` turns this into the absence of a
-  `GeometricStructure`. Each model minus one point keeps its atlas but is not complete:
-  `euclideanModel_puncture_rejected` and `coordinateModel_puncture_rejected` (the five
-  coordinate models) on `E³ \ {0}`, `sphericalProduct_puncture_rejected` on `S² × ℝ` and
-  `sphericalModel_puncture_rejected` on `S³`.
-* `coordinateHyperbolic_volume_eq_top`: the coordinate model of `H³` has infinite volume (it
-  dominates the Euclidean volume on the half-space `z ≤ 0`), so it is not a `.hyperbolic`
-  `GeometricStructure` (`no_geometricStructure_coordinateHyperbolic`).
-* `nilReflectedGeometry`: the Nil model metric pulled back by the orientation-reversing linear
-  diffeomorphism `nilReflection : (x, y, z) ↦ (x, y, -z)` (`det_fderiv_nilReflection`) is again a
-  complete `.nil` structure, although the pullback is the other normal form
-  `dx² + dy² + (dz + x dy)²` and differs from the model metric (`nilReflection_pullback_ne`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry Bundle
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -87,7 +105,7 @@ theorem smul_def (γ : TorusLattice) (x : E3) :
     γ • x = LinearIsometryEquiv.refl ℝ E3 x + γ.translationPart :=
   rfl
 
-theorem smul_apply (γ : TorusLattice) (x : E3) (i : Fin 3) :
+protected theorem smul_apply (γ : TorusLattice) (x : E3) (i : Fin 3) :
     (γ • x) i = x i + γ.shift i :=
   rfl
 
@@ -95,7 +113,7 @@ theorem eq_one_of_smul_eq (γ : TorusLattice) (x : E3) (h : γ • x = x) : γ =
   ext1
   funext i
   have hi := congrArg (fun y : E3 => y i) h
-  simp only [smul_apply, add_eq_left, Int.cast_eq_zero] at hi
+  simp only [TorusLattice.smul_apply, add_eq_left, Int.cast_eq_zero] at hi
   exact hi
 
 theorem finite_norm_translationPart_le (R : ℝ) :
@@ -121,20 +139,20 @@ theorem finite_norm_translationPart_le (R : ℝ) :
 end TorusLattice
 
 instance : ProperlyDiscontinuousSMul TorusLattice E3 :=
-  properlyDiscontinuousSMul_of_affine (fun _ => LinearIsometryEquiv.refl ℝ E3)
+  DifferentialGeometry.Topology.Manifold.properlyDiscontinuousSMul_of_affine (fun _ => LinearIsometryEquiv.refl ℝ E3)
     TorusLattice.translationPart TorusLattice.smul_def
     TorusLattice.finite_norm_translationPart_le
 
 instance : ContinuousConstSMul TorusLattice E3 :=
-  continuousConstSMul_of_affine (fun _ => LinearIsometryEquiv.refl ℝ E3)
+  DifferentialGeometry.Topology.Manifold.continuousConstSMul_of_affine (fun _ => LinearIsometryEquiv.refl ℝ E3)
     TorusLattice.translationPart TorusLattice.smul_def
 
 instance : ContMDiffConstSMul (𝓡 3) ∞ TorusLattice E3 :=
-  contMDiffConstSMul_of_affine (fun _ => LinearIsometryEquiv.refl ℝ E3)
+  DifferentialGeometry.Topology.Manifold.contMDiffConstSMul_of_affine (fun _ => LinearIsometryEquiv.refl ℝ E3)
     TorusLattice.translationPart TorusLattice.smul_def
 
 instance : IsCancelSMul TorusLattice E3 :=
-  isCancelSMul_of_free TorusLattice.eq_one_of_smul_eq
+  isCancelSMul_iff_eq_one_of_smul_eq.mpr TorusLattice.eq_one_of_smul_eq
 
 abbrev TorusThree := MulAction.orbitRel.Quotient TorusLattice E3
 
@@ -178,7 +196,7 @@ theorem torusThreeGeometry_metric :
         TorusLattice.translationPart TorusLattice.smul_def) :=
   rfl
 
-private abbrev axisProj (i : Fin 3) : E3 →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
+abbrev axisProj (i : Fin 3) : E3 →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
 
 def fibreFlipLinear : E3 →L[ℝ] E3 :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm.toContinuousLinearMap.comp
@@ -216,16 +234,17 @@ theorem det_fderiv_nilReflection (p : E3) :
   simp [LinearMap.toMatrix_apply, fibreFlip, fibreFlipLinear_apply]
 
 theorem nilReflection_pullback_inner (p v w : E3) :
-    (Diffeomorph.pullbackMetricCross (coordinateModelMetric .nil) nilReflection).inner p v w =
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (coordinateModelMetric .nil) nilReflection).inner p v w =
       v 0 * w 0 + v 1 * w 1 + (v 2 + p 0 * v 1) * (w 2 + p 0 * w 1) := by
-  refine (Diffeomorph.pullbackMetricCross_inner _ _ p v w).trans ?_
+  refine (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner _ _ p v w).trans ?_
   rw [mfderiv_nilReflection]
+  refine (coordinateModelMetric_inner .nil _ _ _).trans ?_
   change coordinateInner .nil (fibreFlipLinear p) (fibreFlipLinear v) (fibreFlipLinear w) = _
   simp [coordinateInner, coordinateCoframe, fibreFlipLinear_apply, Fin.sum_univ_three]
   ring
 
 theorem nilReflection_pullback_ne :
-    Diffeomorph.pullbackMetricCross (coordinateModelMetric .nil) nilReflection ≠
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (coordinateModelMetric .nil) nilReflection ≠
       coordinateModelMetric .nil := by
   intro h
   have h1 := congrArg (fun g : SmoothRiemannianMetric (𝓡 3) E3 =>
@@ -236,7 +255,7 @@ theorem nilReflection_pullback_ne :
   norm_num at h1
 
 theorem nilReflection_hasThurstonAtlas :
-    HasThurstonAtlas (Diffeomorph.pullbackMetricCross (coordinateModelMetric .nil) nilReflection)
+    HasThurstonAtlas (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (coordinateModelMetric .nil) nilReflection)
       .nil :=
   (coordinateModelMetric_hasThurstonAtlas CoordinateModel.nil).pullback nilReflection
 
@@ -248,7 +267,7 @@ theorem nilReflectedGeometry_model : nilReflectedGeometry.model = .nil :=
 
 theorem nilReflectedGeometry_metric :
     nilReflectedGeometry.metric =
-      Diffeomorph.pullbackMetricCross (coordinateModelMetric .nil) nilReflection :=
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (coordinateModelMetric .nil) nilReflection :=
   rfl
 
 section Restriction
@@ -276,60 +295,6 @@ theorem HasThurstonAtlas.restrictOpen {g : SmoothRiemannianMetric I M} {k : Thur
     | exact ModelAtlas.restrictOpen hg U
     | exact (coordinateModelAtlas_iff_actualModelAtlas _ _).mpr
         (ModelAtlas.restrictOpen ((coordinateModelAtlas_iff_actualModelAtlas _ _).mp hg) U)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem not_complete_restrictOpen_of_ray [SigmaCompactSpace M] (g : SmoothRiemannianMetric I M)
-    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] (c : ℝ → U)
-    (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 c) {p : M} (hp : p ∉ U)
-    (hlim : Filter.Tendsto (fun t => (c t : M)) Filter.atBot (𝓝 p))
-    (hspeed : ∀ t, (g.restrictOpen U).inner (c t) (mfderiv 𝓘(ℝ, ℝ) I c t 1)
-      (mfderiv 𝓘(ℝ, ℝ) I c t 1) ≤ Real.exp t ^ 2) :
-    ¬ RiemannianMetricComplete (g.restrictOpen U) := by
-  intro hcomp
-  let : IsManifold I 1 U := IsManifold.of_le (I := I) (M := U) (n := ∞)
-    (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let : TopologicalSpace.MetrizableSpace U := Manifold.metrizableSpace I U
-  let : T3Space U := inferInstance
-  let : RiemannianBundle (fun x : U => TangentSpace I x) :=
-    ⟨(g.restrictOpen U).toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (fun x : U => TangentSpace I x) :=
-    ⟨⟨(g.restrictOpen U).inner, (g.restrictOpen U).contMDiff.continuous,
-      by intro x v w; rfl⟩⟩
-  let : EMetricSpace U := EMetricSpace.ofRiemannianMetric I U
-  let : CompleteSpace U := hcomp.complete
-  let s : ℕ → U := fun n => c (-(n : ℝ))
-  have hstep (n : ℕ) : edist (s n) (s (n + 1)) ≤ 1 * ENNReal.ofReal (Real.exp (-1)) ^ n := by
-    have hab : -((n : ℝ) + 1) ≤ -(n : ℝ) := by linarith
-    have hbound := DifferentialGeometry.Geometry.riemannianEDistOf_le_of_curve_speed_bound
-      (g.restrictOpen U) (C := Real.exp (-(n : ℝ))) hab hc.contMDiffOn (by
-        intro t ht
-        calc Real.sqrt _ ≤ Real.sqrt (Real.exp t ^ 2) := Real.sqrt_le_sqrt (hspeed t)
-          _ = Real.exp t := Real.sqrt_sq (Real.exp_pos t).le
-          _ ≤ Real.exp (-(n : ℝ)) := Real.exp_le_exp.mpr ht.2.le)
-    have hs : s (n + 1) = c (-((n : ℝ) + 1)) := by
-      simp only [s, Nat.cast_add, Nat.cast_one]
-    calc edist (s n) (s (n + 1)) =
-          riemannianEDistOf (g.restrictOpen U) (c (-((n : ℝ) + 1))) (c (-(n : ℝ))) := by
-          rw [hs, edist_comm]
-          rfl
-      _ ≤ ENNReal.ofReal (Real.exp (-(n : ℝ))) *
-          ENNReal.ofReal (-(n : ℝ) - -((n : ℝ) + 1)) := hbound
-      _ = 1 * ENNReal.ofReal (Real.exp (-1)) ^ n := by
-          rw [show -(n : ℝ) - -((n : ℝ) + 1) = 1 by ring, ENNReal.ofReal_one, mul_one,
-            one_mul, ← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_nat_mul]
-          congr 2
-          ring
-  have hcauchy : CauchySeq s :=
-    cauchySeq_of_edist_le_geometric _ 1 (by
-      rw [ENNReal.ofReal_lt_one]
-      exact Real.exp_lt_one_iff.mpr (by norm_num)) ENNReal.one_ne_top hstep
-  obtain ⟨q, hq⟩ := cauchySeq_tendsto_of_complete hcauchy
-  have hval : Filter.Tendsto (fun n : ℕ => (s n : M)) Filter.atTop (𝓝 (q : M)) :=
-    (continuous_subtype_val.tendsto q).comp hq
-  have hlimit : Filter.Tendsto (fun n : ℕ => (s n : M)) Filter.atTop (𝓝 p) :=
-    hlim.comp (Filter.tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop)
-  exact hp (tendsto_nhds_unique hlimit hval ▸ q.2)
 
 theorem not_exists_geometricStructure_of_not_complete [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric I M} (hg : ¬ RiemannianMetricComplete g) :
@@ -375,13 +340,13 @@ theorem mfderiv_puncturedRay (t : ℝ) :
   change (1 : ℝ) • (Real.exp t • modelZAxis) = Real.exp t • modelZAxis
   exact one_smul ℝ _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem not_complete_restrictOpen_puncturedModel (g : SmoothRiemannianMetric (𝓡 3) E3)
     (hg : ∀ p, g.inner p modelZAxis modelZAxis ≤ 1) :
     ¬ RiemannianMetricComplete (g.restrictOpen puncturedModel) := by
-  refine not_complete_restrictOpen_of_ray g puncturedModel puncturedRay contMDiff_puncturedRay
-    (fun h => h rfl) ?_ fun t => ?_
+  refine not_riemannianMetricComplete_restrictOpen_of_escaping_ray g puncturedModel
+    puncturedRay contMDiff_puncturedRay (fun h => h rfl) ?_ fun t => ?_
   · have h := Real.tendsto_exp_atBot.smul_const modelZAxis
     rw [zero_smul] at h
     exact h
@@ -422,9 +387,7 @@ theorem no_geometricStructure_puncturedModel (g : SmoothRiemannianMetric (𝓡 3
 
 section SphericalProduct
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-
-local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open DifferentialGeometry.Geometry.Metric.Product
 
 def neckPole : SpatialNeckSphere := ⟨EuclideanSpace.single 0 1, by simp⟩
 
@@ -470,8 +433,8 @@ theorem sphericalProduct_puncture_rejected :
         .sphericalProduct ∧
       ¬ RiemannianMetricComplete (sphericalProductModelMetric.restrictOpen puncturedCylinder) := by
   refine ⟨ModelAtlas.restrictOpen (ModelAtlas.refl _) puncturedCylinder,
-    not_complete_restrictOpen_of_ray _ puncturedCylinder cylinderRay contMDiff_cylinderRay
-      (fun h => h rfl) ?_ fun t => ?_⟩
+    not_riemannianMetricComplete_restrictOpen_of_escaping_ray _ puncturedCylinder
+      cylinderRay contMDiff_cylinderRay (fun h => h rfl) ?_ fun t => ?_⟩
   · exact tendsto_const_nhds.prodMk_nhds (Real.tendsto_exp_atBot)
   · rw [SmoothRiemannianMetric.restrictOpen_inner]
     have key (q : SpatialNeckCylinder) (v : TangentSpace SpatialNeckCylinderModel q)
@@ -498,7 +461,7 @@ section Spherical
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 
-local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 def sphereAngle (t : ℝ) : ℝ := Real.arctan (Real.exp t)
 
@@ -518,14 +481,8 @@ def sphereCurve (t : ℝ) : E4 :=
   Real.cos (sphereAngle t) • EuclideanSpace.single 0 1 +
     Real.sin (sphereAngle t) • EuclideanSpace.single 1 1
 
-theorem norm_cos_smul_add_sin_smul (a b : ℝ) :
-    ‖a • (EuclideanSpace.single 0 1 : E4) + b • EuclideanSpace.single 1 1‖ ^ 2 =
-      a ^ 2 + b ^ 2 := by
-  rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_four]
-  simp
-
 theorem sphereCurve_mem (t : ℝ) : sphereCurve t ∈ Metric.sphere (0 : E4) 1 := by
-  have h := norm_cos_smul_add_sin_smul (Real.cos (sphereAngle t)) (Real.sin (sphereAngle t))
+  have h := DifferentialGeometry.Analysis.norm_cos_smul_add_sin_smul (Real.cos (sphereAngle t)) (Real.sin (sphereAngle t))
   rw [Real.cos_sq_add_sin_sq] at h
   rw [mem_sphere_zero_iff_norm, ← sq_eq_sq₀ (norm_nonneg _) zero_le_one, one_pow]
   exact h
@@ -598,8 +555,8 @@ theorem sphericalModel_puncture_rejected :
     HasThurstonAtlas (sphericalModelMetric.restrictOpen puncturedSphere) .spherical ∧
       ¬ RiemannianMetricComplete (sphericalModelMetric.restrictOpen puncturedSphere) := by
   refine ⟨ModelAtlas.restrictOpen (ModelAtlas.refl _) puncturedSphere,
-    not_complete_restrictOpen_of_ray _ puncturedSphere sphereRay contMDiff_sphereRay
-      (fun h => h rfl) ?_ fun t => ?_⟩
+    not_riemannianMetricComplete_restrictOpen_of_escaping_ray _ puncturedSphere
+      sphereRay contMDiff_sphereRay (fun h => h rfl) ?_ fun t => ?_⟩
   · have hθ : Filter.Tendsto sphereAngle Filter.atBot (𝓝 0) := by
       have h := (Real.continuous_arctan.tendsto 0).comp Real.tendsto_exp_atBot
       rwa [Real.arctan_zero] at h
@@ -613,7 +570,7 @@ theorem sphericalModel_puncture_rejected :
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) sphereRay t 1))
       (Geometry.dIncl (n := 3) (sphereRay t : RoundThree)
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) sphereRay t 1)) ≤ _
-    rw [dIncl_mfderiv_sphereRay, real_inner_self_eq_norm_sq, norm_cos_smul_add_sin_smul]
+    rw [dIncl_mfderiv_sphereRay, real_inner_self_eq_norm_sq, DifferentialGeometry.Analysis.norm_cos_smul_add_sin_smul]
     set d := 1 / (1 + Real.exp t ^ 2) * Real.exp t
     have hd : 0 ≤ d := by positivity
     have hle : d ≤ Real.exp t := by
@@ -637,53 +594,37 @@ theorem inner_self_le_coordinateInner_hyperbolic (p v : E3) (hp : p 2 ≤ 0) :
   simp [coordinateInner, coordinateCoframe, Fin.sum_univ_three]
   nlinarith [mul_self_nonneg (v 0), mul_self_nonneg (v 1)]
 
-theorem addHaar_lowerHalfSpace_eq_top [MeasurableSpace E3] [BorelSpace E3]
-    (μ : MeasureTheory.Measure E3) [μ.IsAddHaarMeasure] : μ {p : E3 | p 2 ≤ 0} = ⊤ := by
-  have hball (n : ℕ) : Metric.closedBall (-(n : ℝ) • modelZAxis) n ⊆ {p : E3 | p 2 ≤ 0} := by
-    intro p hp
-    have h1 := PiLp.norm_apply_le (p - (-(n : ℝ) • modelZAxis)) 2
-    have h2 : ‖p - (-(n : ℝ) • modelZAxis)‖ ≤ n := mem_closedBall_iff_norm.mp hp
-    have h3 : (p - (-(n : ℝ) • modelZAxis)) 2 = p 2 + n := by simp [modelZAxis]
-    rw [h3, Real.norm_eq_abs] at h1
-    change p 2 ≤ 0
-    linarith [(abs_le.mp (h1.trans h2)).2]
-  have hpos : μ (Metric.ball 0 1) ≠ 0 := (Metric.measure_ball_pos μ 0 one_pos).ne'
-  have hlim : Filter.Tendsto (fun n : ℕ => μ (Metric.closedBall (-(n : ℝ) • modelZAxis) n))
-      Filter.atTop (𝓝 ⊤) := by
-    have hpow : Filter.Tendsto (fun n : ℕ => ENNReal.ofReal ((n : ℝ) ^ Module.finrank ℝ E3))
-        Filter.atTop (𝓝 ⊤) :=
-      ENNReal.tendsto_ofReal_atTop.comp ((Filter.tendsto_pow_atTop (by simp)).comp
-        tendsto_natCast_atTop_atTop)
-    have h := ENNReal.Tendsto.mul_const (b := μ (Metric.ball 0 1)) hpow
-      (Or.inl ENNReal.top_ne_zero)
-    rw [ENNReal.top_mul hpos] at h
-    refine h.congr fun n => ?_
-    rw [MeasureTheory.Measure.addHaar_closedBall μ _ (Nat.cast_nonneg n)]
-  exact top_unique (le_of_tendsto' hlim fun n => MeasureTheory.measure_mono (hball n))
+private theorem euclideanSpace_proj_two_ne_zero :
+    (EuclideanSpace.proj (2 : Fin 3) : E3 →L[ℝ] ℝ) ≠ 0 := by
+  intro h
+  have hz := congrArg (fun f : E3 →L[ℝ] ℝ => f modelZAxis) h
+  simp [modelZAxis, EuclideanSpace.proj] at hz
 
 theorem coordinateHyperbolic_volume_eq_top :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) E3 (coordinateModelMetric .hyperbolic)
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) E3 (coordinateModelMetric .hyperbolic)
       Set.univ = ⊤ := by
   let s : Set E3 := {p | p 2 ≤ 0}
   have hs : @MeasurableSet E3 (borel E3) s := by
     let : MeasurableSpace E3 := borel E3
     have : BorelSpace E3 := ⟨rfl⟩
     exact (isClosed_le (PiLp.continuous_apply 2 _ 2) continuous_const).measurableSet
-  have hle := Integral.Measure.volumeMeasure_restrict_le (coordinateModelMetric .hyperbolic)
+  have hle := Analysis.Integration.Measure.Riemannian.volumeMeasure_restrict_le (coordinateModelMetric .hyperbolic)
     euclideanModelMetric one_pos hs (fun x hx v => by
       have h := inner_self_le_coordinateInner_hyperbolic x v hx
       rw [one_mul]
       exact h.trans_eq (coordinateModelMetric_inner .hyperbolic x v v).symm)
-  have heuc : Integral.Measure.riemannianVolumeMeasure (𝓡 3) E3 euclideanModelMetric s = ⊤ := by
+  have heuc : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) E3 euclideanModelMetric s = ⊤ := by
     let : MeasurableSpace E3 := borel E3
     have : BorelSpace E3 := ⟨rfl⟩
-    have hv : Integral.Measure.riemannianVolumeMeasure (𝓡 3) E3 euclideanModelMetric =
+    have hv : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) E3 euclideanModelMetric =
         (MeasureTheory.volume : MeasureTheory.Measure E3) :=
-      Integral.Measure.riemannianVolumeMeasure_euclideanMetric
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_euclideanMetric
     rw [hv]
-    exact addHaar_lowerHalfSpace_eq_top _
+    simpa using
+      Measure.addHaar_halfSpace_eq_top MeasureTheory.volume (EuclideanSpace.proj (2 : Fin 3))
+        euclideanSpace_proj_two_ne_zero 0
   have h1 := MeasureTheory.Measure.le_iff'.mp hle Set.univ
-  rw [MeasureTheory.Measure.restrict_apply_univ, MeasureTheory.Measure.smul_apply,
+  rw [MeasureTheory.Measure.restrict_apply_univ, smul_apply,
     MeasureTheory.Measure.restrict_apply_univ, one_pow, Real.sqrt_one, ENNReal.ofReal_one,
     one_smul, heuc] at h1
   exact top_unique (h1.trans (MeasureTheory.measure_mono (Set.subset_univ s)))
@@ -696,4 +637,574 @@ theorem no_geometricStructure_coordinateHyperbolic :
   rw [hmetric, coordinateHyperbolic_volume_eq_top] at h
   exact lt_irrefl _ h
 
-end GC.Geometry
+
+namespace Thurston
+
+open DifferentialGeometry.Geometry.Thurston
+open DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+universe u
+
+theorem order_eight_raw :
+    Nat.card (spaceForm 2).group = 8 ∧
+      (∃ a b : (spaceForm 2).group, a * b ≠ b * a) ∧
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier
+        ((spaceForm 2).manifold.ulift.{0, u}))) :=
+  noncyclic_prismRaw 2 le_rfl
+
+theorem order_twelve_raw :
+    Nat.card (spaceForm 3).group = 12 ∧
+      (∃ a b : (spaceForm 3).group, a * b ≠ b * a) ∧
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier
+        ((spaceForm 3).manifold.ulift.{0, u}))) :=
+  noncyclic_prismRaw 3 (by decide)
+
+end Thurston
+
+end DifferentialGeometry.Geometry
+
+section QuaternionOrderEightHopfCircleBundle
+
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Geometry.Thurston
+open DifferentialGeometry.Geometry.Thurston
+open DifferentialGeometry.Geometry.Thurston
+open DifferentialGeometry.Geometry.Thurston
+open DifferentialGeometry.Geometry.Thurston
+open DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceForm
+
+local notation "E4" => EuclideanSpace ℝ (Fin 4)
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [local instance] uliftChartedSpace isManifold_ulift finrank_real_complex_fact'
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
+
+private theorem rootComplex_two : rootComplex 2 = Complex.I := by
+  rw [rootComplex]
+  have harg : (Real.pi * Complex.I : ℂ) / ((2 : ℕ) : ℝ) = ((Real.pi / 2 : ℝ) : ℂ) * Complex.I := by
+    push_cast
+    ring
+  rw [harg, Complex.exp_mul_I]
+  simp [Complex.cos_pi_div_two, Complex.sin_pi_div_two]
+
+private theorem characterQ_two_val (k : ℕ) :
+    (characterQ 2 (k : ZMod (2 * 2)) : Quaternion ℝ) =
+      (⟨0, 1, 0, 0⟩ : Quaternion ℝ) ^ k := by
+  have h := congrArg Subtype.val (characterQ_natCast 2 k)
+  rw [h]
+  simp only [SubmonoidClass.coe_pow]
+  have hI : (rootComplex 2 : Quaternion ℝ) = ⟨0, 1, 0, 0⟩ := by
+    rw [rootComplex_two]
+    apply Quaternion.ext <;> simp
+  rw [hI]
+
+theorem quaternionEightHom_eq_prismHom_two (q : QuaternionGroup 2) :
+    quaternionEightHom q = hom 2 q := by
+  apply Subtype.ext
+  rcases q with i | i
+  · change quaternionEightValue (.a i) = (value 2 (.a i) : Quaternion ℝ)
+    fin_cases i
+    · change (1 : Quaternion ℝ) = (characterQ 2 (0 : ℕ) : Quaternion ℝ)
+      rw [characterQ_two_val]
+      apply Quaternion.ext <;> simp
+    · change (⟨0, 1, 0, 0⟩ : Quaternion ℝ) = (characterQ 2 (1 : ℕ) : Quaternion ℝ)
+      rw [characterQ_two_val]
+      apply Quaternion.ext <;> simp
+    · change (-1 : Quaternion ℝ) = (characterQ 2 (2 : ℕ) : Quaternion ℝ)
+      rw [characterQ_two_val, pow_two]
+      apply Quaternion.ext <;> norm_num
+    · change (⟨0, -1, 0, 0⟩ : Quaternion ℝ) = (characterQ 2 (3 : ℕ) : Quaternion ℝ)
+      rw [characterQ_two_val, pow_succ, pow_two]
+      apply Quaternion.ext <;> norm_num
+  · change quaternionEightValue (.xa i) = (value 2 (.xa i) : Quaternion ℝ)
+    change _ = jQuaternion * (characterQ 2 i : Quaternion ℝ)
+    fin_cases i
+    · change (⟨0, 0, 1, 0⟩ : Quaternion ℝ) = jQuaternion * (characterQ 2 (0 : ℕ) : Quaternion ℝ)
+      rw [characterQ_two_val]
+      apply Quaternion.ext <;> norm_num [jQuaternion]
+    · change (⟨0, 0, 0, -1⟩ : Quaternion ℝ) = jQuaternion * (characterQ 2 (1 : ℕ) : Quaternion ℝ)
+      rw [characterQ_two_val]
+      apply Quaternion.ext <;> norm_num [jQuaternion]
+    · change (⟨0, 0, -1, 0⟩ : Quaternion ℝ) = jQuaternion * (characterQ 2 (2 : ℕ) : Quaternion ℝ)
+      rw [characterQ_two_val, pow_two]
+      apply Quaternion.ext <;> norm_num [jQuaternion]
+    · change (⟨0, 0, 0, 1⟩ : Quaternion ℝ) = jQuaternion * (characterQ 2 (3 : ℕ) : Quaternion ℝ)
+      rw [characterQ_two_val, pow_succ, pow_two]
+      apply Quaternion.ext <;> norm_num [jQuaternion]
+
+theorem quaternionEightHom_range_eq : quaternionEightHom.range = (hom 2).range := by
+  ext x
+  simp [MonoidHom.mem_range, quaternionEightHom_eq_prismHom_two]
+
+theorem quaternionEightSpaceForm_group_eq :
+    quaternionEightSpaceForm.group = (spaceForm 2).group := by
+  change quaternionEightHom.range.map quaternionLeftHom = (hom 2).range.map quaternionLeftHom
+  rw [quaternionEightHom_range_eq]
+
+private theorem quaternionEightHom_val (q : QuaternionGroup 2) :
+    (quaternionEightHom q : Quaternion ℝ) = quaternionEightValue q := rfl
+
+private theorem star_rotateUnit_mul_hom_two (q : QuaternionGroup 2) :
+    ∃ q' : QuaternionGroup 2,
+      star (rotateUnit : Quaternion ℝ) * (hom 2 q : Quaternion ℝ) * (rotateUnit : Quaternion ℝ) =
+        (hom 2 q' : Quaternion ℝ) := by
+  have hr : (rotateUnit : Quaternion ℝ) = ⟨halfRoot, 0, -halfRoot, 0⟩ := rfl
+  have hrs : star (rotateUnit : Quaternion ℝ) = ⟨halfRoot, 0, halfRoot, 0⟩ := by
+    rw [hr]
+    apply Quaternion.ext <;> simp
+  rcases q with i | i
+  · fin_cases i
+    · refine ⟨.a 0, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+    · refine ⟨.xa 1, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+    · refine ⟨.a 2, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+    · refine ⟨.xa 3, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+  · fin_cases i
+    · refine ⟨.xa 0, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+    · refine ⟨.a 3, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+    · refine ⟨.xa 2, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+    · refine ⟨.a 1, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+
+private theorem rotateUnit_mul_hom_two_star (q : QuaternionGroup 2) :
+    ∃ q' : QuaternionGroup 2,
+      (rotateUnit : Quaternion ℝ) * (hom 2 q : Quaternion ℝ) * star (rotateUnit : Quaternion ℝ) =
+        (hom 2 q' : Quaternion ℝ) := by
+  have hr : (rotateUnit : Quaternion ℝ) = ⟨halfRoot, 0, -halfRoot, 0⟩ := rfl
+  have hrs : star (rotateUnit : Quaternion ℝ) = ⟨halfRoot, 0, halfRoot, 0⟩ := by
+    rw [hr]
+    apply Quaternion.ext <;> simp
+  rcases q with i | i
+  · fin_cases i
+    · refine ⟨.a 0, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+    · refine ⟨.xa 3, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+    · refine ⟨.a 2, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+    · refine ⟨.xa 1, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+  · fin_cases i
+    · refine ⟨.xa 0, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+    · refine ⟨.a 1, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+    · refine ⟨.xa 2, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+    · refine ⟨.a 3, ?_⟩
+      rw [← quaternionEightHom_eq_prismHom_two, ← quaternionEightHom_eq_prismHom_two,
+        quaternionEightHom_val, quaternionEightHom_val, hrs, hr]
+      (apply Quaternion.ext <;> simp [quaternionEightValue]); nlinarith [halfRoot_sq]
+
+private theorem rotateAmbient_symm_conj_mem_spaceForm (γ : quaternionEightSpaceForm.group) :
+    MulAut.conj rotateAmbient.symm γ.val ∈ (spaceForm 2).group := by
+  have hmem : γ.val ∈ (spaceForm 2).group := quaternionEightSpaceForm_group_eq ▸ γ.property
+  obtain ⟨u, hu, hγ⟩ := Subgroup.mem_map.mp hmem
+  obtain ⟨q, hq⟩ := hu
+  obtain ⟨q', hq'⟩ := star_rotateUnit_mul_hom_two q
+  refine Subgroup.mem_map.mpr ⟨hom 2 q', ⟨q', rfl⟩, ?_⟩
+  apply LinearIsometryEquiv.ext
+  intro x
+  apply s3Quat.injective
+  rw [quaternionLeftHom_apply, ← hq', MulAut.conj_apply]
+  have h1 : ∀ y : E4, s3Quat (rotateAmbient y) = (rotateUnit : Quaternion ℝ) * s3Quat y :=
+    quaternionLeftHom_apply rotateUnit
+  have h2 : ∀ y : E4, s3Quat (rotateAmbient.symm y) =
+      star (rotateUnit : Quaternion ℝ) * s3Quat y := by
+    intro y
+    have hmul := h1 (rotateAmbient.symm y)
+    rw [LinearIsometryEquiv.apply_symm_apply] at hmul
+    have hu1 : star (rotateUnit : Quaternion ℝ) * (rotateUnit : Quaternion ℝ) = 1 :=
+      Unitary.coe_star_mul_self rotateUnit
+    calc
+      s3Quat (rotateAmbient.symm y) =
+          (star (rotateUnit : Quaternion ℝ) * (rotateUnit : Quaternion ℝ)) *
+            s3Quat (rotateAmbient.symm y) := by rw [hu1, one_mul]
+      _ = star (rotateUnit : Quaternion ℝ) *
+            ((rotateUnit : Quaternion ℝ) * s3Quat (rotateAmbient.symm y)) := mul_assoc _ _ _
+      _ = star (rotateUnit : Quaternion ℝ) * s3Quat y := by rw [← hmul]
+  change _ = s3Quat (rotateAmbient.symm (γ.val (rotateAmbient x)))
+  rw [← hγ, ← hq, h2, quaternionLeftHom_apply, h1]
+  simp only [mul_assoc]
+
+private theorem rotateAmbient_conj_mem_quaternionEightSpaceForm (η : (spaceForm 2).group) :
+    MulAut.conj rotateAmbient η.val ∈ quaternionEightSpaceForm.group := by
+  rw [quaternionEightSpaceForm_group_eq]
+  obtain ⟨u, hu, hη⟩ := Subgroup.mem_map.mp η.property
+  obtain ⟨q, hq⟩ := hu
+  obtain ⟨q', hq'⟩ := rotateUnit_mul_hom_two_star q
+  refine Subgroup.mem_map.mpr ⟨hom 2 q', ⟨q', rfl⟩, ?_⟩
+  apply LinearIsometryEquiv.ext
+  intro x
+  apply s3Quat.injective
+  rw [quaternionLeftHom_apply, ← hq', MulAut.conj_apply]
+  have h1 : ∀ y : E4, s3Quat (rotateAmbient y) = (rotateUnit : Quaternion ℝ) * s3Quat y :=
+    quaternionLeftHom_apply rotateUnit
+  have h2 : ∀ y : E4, s3Quat (rotateAmbient.symm y) =
+      star (rotateUnit : Quaternion ℝ) * s3Quat y := by
+    intro y
+    have hmul := h1 (rotateAmbient.symm y)
+    rw [LinearIsometryEquiv.apply_symm_apply] at hmul
+    have hu1 : star (rotateUnit : Quaternion ℝ) * (rotateUnit : Quaternion ℝ) = 1 :=
+      Unitary.coe_star_mul_self rotateUnit
+    calc
+      s3Quat (rotateAmbient.symm y) =
+          (star (rotateUnit : Quaternion ℝ) * (rotateUnit : Quaternion ℝ)) *
+            s3Quat (rotateAmbient.symm y) := by rw [hu1, one_mul]
+      _ = star (rotateUnit : Quaternion ℝ) *
+            ((rotateUnit : Quaternion ℝ) * s3Quat (rotateAmbient.symm y)) := mul_assoc _ _ _
+      _ = star (rotateUnit : Quaternion ℝ) * s3Quat y := by rw [← hmul]
+  change _ = s3Quat (rotateAmbient (η.val (rotateAmbient.symm x)))
+  rw [← hη, ← hq, h1, quaternionLeftHom_apply, h2]
+  simp only [mul_assoc]
+
+private theorem sphereDiffeo_conj_apply_local (φ γ : E4 ≃ₗᵢ[ℝ] E4) (x : Metric.sphere (0 : E4) 1) :
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) (MulAut.conj φ γ)
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) φ x) =
+      DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) φ
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) γ x) := by
+  apply Subtype.ext
+  simp only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe, MulAut.conj_apply]
+  rw [show (φ * γ * φ⁻¹) (φ x) = φ (γ (φ⁻¹ (φ x))) by simp]
+  simp
+
+theorem quaternionEight_orbitSetoid_iff_prism (a b : Metric.sphere (0 : E4) 1) :
+    quaternionEightSpaceForm.orbitSetoid a b ↔
+      (spaceForm 2).orbitSetoid
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm a)
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm b) := by
+  have hq1 : quaternionEightSpaceForm.orbitSetoid a b ↔
+      quaternionEightSpaceForm.projection a = quaternionEightSpaceForm.projection b :=
+    Quotient.eq.symm
+  have hq2 : (spaceForm 2).orbitSetoid
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm a)
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm b) ↔
+      (spaceForm 2).projection
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm a) =
+      (spaceForm 2).projection
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm b) :=
+    Quotient.eq.symm
+  rw [hq1, hq2, SphericalSpaceFormGroup.projection_eq_iff,
+    SphericalSpaceFormGroup.projection_eq_iff]
+  constructor
+  · rintro ⟨γ, hγ⟩
+    refine ⟨⟨MulAut.conj rotateAmbient.symm γ.val,
+      rotateAmbient_symm_conj_mem_spaceForm γ⟩, ?_⟩
+    change DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) (MulAut.conj rotateAmbient.symm γ.val)
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm a) =
+      DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm b
+    rw [sphereDiffeo_conj_apply_local, hγ]
+  · rintro ⟨η, hη⟩
+    refine ⟨⟨MulAut.conj rotateAmbient η.val,
+      rotateAmbient_conj_mem_quaternionEightSpaceForm η⟩, ?_⟩
+    have hη' : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3)
+          (MulAut.conj rotateAmbient η.val)
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient
+            (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm a)) =
+        DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm b) := by
+      rw [sphereDiffeo_conj_apply_local]
+      exact congrArg (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient) hη
+    have hid : ∀ z : Metric.sphere (0 : E4) 1,
+        DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm z) = z := fun z => by
+      apply Subtype.ext
+      simp [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
+    rw [hid a, hid b] at hη'
+    exact hη'
+
+noncomputable def quaternionEightToPrismOrbitEquiv :
+    quaternionEightSpaceForm.Orbit ≃ (spaceForm 2).Orbit :=
+  Quotient.congr
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm).toEquiv
+    quaternionEight_orbitSetoid_iff_prism
+
+theorem quaternionEightToPrismOrbitEquiv_projection (x : Metric.sphere (0 : E4) 1) :
+    quaternionEightToPrismOrbitEquiv (quaternionEightSpaceForm.projection x) =
+      (spaceForm 2).projection
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm x) :=
+  Quotient.congr_mk _ quaternionEight_orbitSetoid_iff_prism x
+
+theorem quaternionEightToPrismOrbitEquiv_symm_projection (x : Metric.sphere (0 : E4) 1) :
+    quaternionEightToPrismOrbitEquiv.symm ((spaceForm 2).projection x) =
+      quaternionEightSpaceForm.projection
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient x) := by
+  have h := quaternionEightToPrismOrbitEquiv_projection
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient x)
+  have hid : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient x) = x := by
+    apply Subtype.ext
+    simp [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
+  rw [hid] at h
+  rw [← h, Equiv.symm_apply_apply]
+
+noncomputable def quaternionEightToPrismOrbitDiffeomorph :
+    quaternionEightSpaceForm.Orbit ≃ₘ⟮𝓡 3, 𝓡 3⟯ (spaceForm 2).Orbit where
+  toEquiv := quaternionEightToPrismOrbitEquiv
+  contMDiff_toFun := by
+    refine IsLocalDiffeomorph.contMDiff_of_comp_of_surjective
+      quaternionEightSpaceForm.projection_isLocalDiffeomorph
+      quaternionEightSpaceForm.projection_surjective ?_
+    have hcomp :
+        ⇑quaternionEightToPrismOrbitEquiv ∘ quaternionEightSpaceForm.projection =
+        (spaceForm 2).projection ∘
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm) :=
+      funext quaternionEightToPrismOrbitEquiv_projection
+    rw [hcomp]
+    exact (spaceForm 2).projection_isLocalDiffeomorph.contMDiff.comp
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm).contMDiff
+  contMDiff_invFun := by
+    refine IsLocalDiffeomorph.contMDiff_of_comp_of_surjective
+      (spaceForm 2).projection_isLocalDiffeomorph
+      (spaceForm 2).projection_surjective ?_
+    have hcomp :
+        ⇑quaternionEightToPrismOrbitEquiv.symm ∘ (spaceForm 2).projection =
+        quaternionEightSpaceForm.projection ∘
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient) :=
+      funext quaternionEightToPrismOrbitEquiv_symm_projection
+    rw [hcomp]
+    exact quaternionEightSpaceForm.projection_isLocalDiffeomorph.contMDiff.comp
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient).contMDiff
+
+theorem quaternionEightToPrismOrbitDiffeomorph_projection (x : Metric.sphere (0 : E4) 1) :
+    quaternionEightToPrismOrbitDiffeomorph (quaternionEightSpaceForm.projection x) =
+      (spaceForm 2).projection
+        (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm x) :=
+  quaternionEightToPrismOrbitEquiv_projection x
+
+theorem prismProjectedHopf_comp_quaternionEightToPrismOrbitDiffeomorph
+    (x : quaternionEightSpaceForm.Orbit) :
+    prismProjectedHopf 2 (quaternionEightToPrismOrbitDiffeomorph x) =
+      quaternionEightProjectedHopf x := by
+  obtain ⟨z, rfl⟩ := quaternionEightSpaceForm.projection_surjective x
+  rw [quaternionEightToPrismOrbitDiffeomorph_projection, prismProjectedHopf_projection,
+    quaternionEightProjectedHopf_projection]
+  change projectedHopf (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm z)) = projectedHopf z
+  have hid : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) rotateAmbient.symm z) = z := by
+    apply Subtype.ext
+    simp [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
+  rw [hid]
+
+theorem quaternionEightProjectedHopf_isProper :
+    IsProperMap quaternionEightProjectedHopf := by
+  have hcomp : quaternionEightProjectedHopf =
+      prismProjectedHopf 2 ∘ quaternionEightToPrismOrbitDiffeomorph := by
+    funext x
+    exact (prismProjectedHopf_comp_quaternionEightToPrismOrbitDiffeomorph x).symm
+  rw [hcomp]
+  exact (dicyclicHopfCircleFibration 2).1.comp
+    quaternionEightToPrismOrbitDiffeomorph.toHomeomorph.isProperMap
+
+theorem quaternionEightProjectedHopf_mfderiv_surjective
+    (x : quaternionEightSpaceForm.Orbit) :
+    Function.Surjective (mfderiv (𝓡 3) (𝓡 2)
+      quaternionEightProjectedHopf x) := by
+  have hcomp : quaternionEightProjectedHopf =
+      prismProjectedHopf 2 ∘ quaternionEightToPrismOrbitDiffeomorph := by
+    funext z
+    exact (prismProjectedHopf_comp_quaternionEightToPrismOrbitDiffeomorph z).symm
+  rw [hcomp]
+  have hchain := mfderiv_comp x
+    ((prismProjectedHopf_smooth 2).mdifferentiableAt (by simp))
+    (quaternionEightToPrismOrbitDiffeomorph.contMDiff.mdifferentiableAt (by simp))
+  intro y
+  obtain ⟨w, hw⟩ := (dicyclicHopfCircleFibration 2).2.1
+    (quaternionEightToPrismOrbitDiffeomorph x) y
+  obtain ⟨v, hv⟩ :=
+    (quaternionEightToPrismOrbitDiffeomorph.mfderivToContinuousLinearEquiv (by simp) x).surjective w
+  refine ⟨v, ?_⟩
+  have hc := congrArg (fun L => L v) hchain
+  have hv' : mfderiv (𝓡 3) (𝓡 3) quaternionEightToPrismOrbitDiffeomorph x v = w := by
+    rw [← quaternionEightToPrismOrbitDiffeomorph.mfderivToContinuousLinearEquiv_coe (by simp)]
+    exact hv
+  exact (hc.trans (congrArg (mfderiv (𝓡 3) (𝓡 2) (prismProjectedHopf 2)
+    (quaternionEightToPrismOrbitDiffeomorph x)) hv')).trans hw
+
+theorem quaternionEightProjectedHopf_mfderiv_surjective_at_projection
+    (x : Metric.sphere (0 : E4) 1) :
+    Function.Surjective (mfderiv (𝓡 3) (𝓡 2)
+      quaternionEightProjectedHopf (quaternionEightSpaceForm.projection x)) :=
+  quaternionEightProjectedHopf_mfderiv_surjective _
+
+theorem quaternionEightProjectedHopf_fiber_connected
+    (y : quaternionEightSpaceForm.Orbit) :
+    IsConnected {z | quaternionEightProjectedHopf z =
+      quaternionEightProjectedHopf y} := by
+  have himg : quaternionEightToPrismOrbitDiffeomorph.symm ''
+      {w | prismProjectedHopf 2 w = prismProjectedHopf 2 (quaternionEightToPrismOrbitDiffeomorph y)} =
+      {z | quaternionEightProjectedHopf z = quaternionEightProjectedHopf y} := by
+    ext z
+    constructor
+    · rintro ⟨w, hw, rfl⟩
+      have hw' : prismProjectedHopf 2 w =
+          prismProjectedHopf 2 (quaternionEightToPrismOrbitDiffeomorph y) := hw
+      change quaternionEightProjectedHopf (quaternionEightToPrismOrbitDiffeomorph.symm w) =
+        quaternionEightProjectedHopf y
+      rw [← prismProjectedHopf_comp_quaternionEightToPrismOrbitDiffeomorph,
+        Diffeomorph.apply_symm_apply, hw',
+        prismProjectedHopf_comp_quaternionEightToPrismOrbitDiffeomorph]
+    · intro hz
+      refine ⟨quaternionEightToPrismOrbitDiffeomorph z, ?_,
+        quaternionEightToPrismOrbitDiffeomorph.symm_apply_apply z⟩
+      have hz' : quaternionEightProjectedHopf z = quaternionEightProjectedHopf y := hz
+      change prismProjectedHopf 2 (quaternionEightToPrismOrbitDiffeomorph z) =
+        prismProjectedHopf 2 (quaternionEightToPrismOrbitDiffeomorph y)
+      rw [prismProjectedHopf_comp_quaternionEightToPrismOrbitDiffeomorph,
+        prismProjectedHopf_comp_quaternionEightToPrismOrbitDiffeomorph]
+      exact hz'
+  rw [← himg]
+  exact ((dicyclicHopfCircleFibration 2).2.2.1
+    (quaternionEightToPrismOrbitDiffeomorph y)).image _
+    quaternionEightToPrismOrbitDiffeomorph.symm.continuous.continuousOn
+
+def quaternionEightProjectedHopfTopMap :
+    C((⊤ : TopologicalSpace.Opens quaternionEightSpaceForm.Orbit),
+      RealProjectivePlane) :=
+  ⟨fun x => quaternionEightProjectedHopf x.val,
+    quaternionEightProjectedHopf_smooth.continuous.comp
+      continuous_subtype_val⟩
+
+abbrev quaternionEightProjectedHopfFullPreimage
+    (Q : TopologicalSpace.Opens RealProjectivePlane) :
+    TopologicalSpace.Opens quaternionEightSpaceForm.Orbit :=
+  ⟨quaternionEightProjectedHopf ⁻¹' Q,
+    Q.isOpen.preimage quaternionEightProjectedHopf_smooth.continuous⟩
+
+def quaternionEightProjectedHopfOpenTransport
+    (Q : TopologicalSpace.Opens RealProjectivePlane) :
+    TopologicalSpace.Opens.comap quaternionEightProjectedHopfTopMap Q ≃ₘ⟮
+      𝓡 3, 𝓡 3⟯ quaternionEightProjectedHopfFullPreimage Q where
+  toEquiv :=
+    { toFun := fun x => ⟨x.val.val, x.property⟩
+      invFun := fun x => ⟨⟨x.val, by simp⟩, x.property⟩
+      left_inv := fun x => by ext; rfl
+      right_inv := fun x => by ext; rfl }
+  contMDiff_toFun := by
+    apply (ContMDiff.subtypeVal_comp_iff
+      (quaternionEightProjectedHopfFullPreimage Q) _).mp
+    change ContMDiff (𝓡 3) (𝓡 3) ∞
+      ((Subtype.val : (⊤ : TopologicalSpace.Opens
+        quaternionEightSpaceForm.Orbit) → quaternionEightSpaceForm.Orbit) ∘
+        (Subtype.val : TopologicalSpace.Opens.comap
+          quaternionEightProjectedHopfTopMap Q →
+          (⊤ : TopologicalSpace.Opens quaternionEightSpaceForm.Orbit)))
+    exact contMDiff_subtype_val.comp contMDiff_subtype_val
+  contMDiff_invFun := by
+    apply (ContMDiff.subtypeVal_comp_iff
+      (TopologicalSpace.Opens.comap quaternionEightProjectedHopfTopMap Q) _).mp
+    apply (ContMDiff.subtypeVal_comp_iff
+      (⊤ : TopologicalSpace.Opens quaternionEightSpaceForm.Orbit) _).mp
+    exact contMDiff_subtype_val
+
+def quaternionEightToPrismComapDiffeomorph
+    (Q : TopologicalSpace.Opens RealProjectivePlane) :
+    TopologicalSpace.Opens.comap quaternionEightProjectedHopfTopMap Q ≃ₘ⟮𝓡 3, 𝓡 3⟯
+      TopologicalSpace.Opens.comap (prismProjectedHopfTopMap 2) Q where
+  toEquiv :=
+    { toFun := fun x =>
+        ⟨⟨quaternionEightToPrismOrbitDiffeomorph x.val.val, by simp⟩, by
+          change prismProjectedHopf 2 (quaternionEightToPrismOrbitDiffeomorph x.val.val) ∈ Q
+          rw [prismProjectedHopf_comp_quaternionEightToPrismOrbitDiffeomorph]
+          exact x.property⟩
+      invFun := fun y =>
+        ⟨⟨quaternionEightToPrismOrbitDiffeomorph.symm y.val.val, by simp⟩, by
+          have hy : prismProjectedHopf 2 y.val.val ∈ Q := y.property
+          change quaternionEightProjectedHopf (quaternionEightToPrismOrbitDiffeomorph.symm y.val.val) ∈ Q
+          rwa [← prismProjectedHopf_comp_quaternionEightToPrismOrbitDiffeomorph,
+            Diffeomorph.apply_symm_apply]⟩
+      left_inv := fun x => by
+        apply Subtype.ext
+        apply Subtype.ext
+        exact quaternionEightToPrismOrbitDiffeomorph.symm_apply_apply x.val.val
+      right_inv := fun y => by
+        apply Subtype.ext
+        apply Subtype.ext
+        exact quaternionEightToPrismOrbitDiffeomorph.apply_symm_apply y.val.val }
+  contMDiff_toFun := by
+    apply (ContMDiff.subtypeVal_comp_iff _ _).mp
+    apply (ContMDiff.subtypeVal_comp_iff _ _).mp
+    exact quaternionEightToPrismOrbitDiffeomorph.contMDiff.comp
+      (contMDiff_subtype_val.comp contMDiff_subtype_val)
+  contMDiff_invFun := by
+    apply (ContMDiff.subtypeVal_comp_iff _ _).mp
+    apply (ContMDiff.subtypeVal_comp_iff _ _).mp
+    exact quaternionEightToPrismOrbitDiffeomorph.symm.contMDiff.comp
+      (contMDiff_subtype_val.comp contMDiff_subtype_val)
+
+noncomputable def quaternionEightHopfCircleFibration :
+    Geometrization.GraphPresentation.CircleFibration (Geometrization.carrier quaternionEightSpaceForm.manifold) ⊤ :=
+  let F := prismHopfCircleFibration 2
+  { base := F.base
+    projection := quaternionEightProjectedHopfTopMap
+    surjective := by
+      intro y
+      obtain ⟨x, hx⟩ := quaternionEightProjectedHopf_surjective y
+      exact ⟨⟨x, Set.mem_univ x⟩, hx⟩
+    smooth := quaternionEightProjectedHopf_smooth.comp contMDiff_subtype_val
+    neighborhood := F.neighborhood
+    mem_neighborhood := F.mem_neighborhood
+    trivialization := fun y =>
+      (quaternionEightToPrismComapDiffeomorph (F.neighborhood y)).trans (F.trivialization y)
+    projection_trivialization := fun y x => by
+      have h := F.projection_trivialization y
+        (quaternionEightToPrismComapDiffeomorph (F.neighborhood y) x)
+      exact h.trans (prismProjectedHopf_comp_quaternionEightToPrismOrbitDiffeomorph x.val.val) }
+
+noncomputable def quaternionEightHopfRawPresentation :
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier quaternionEightSpaceForm.manifold) :=
+  Geometrization.GraphPresentation.RawGraphPresentation.ofClosedCircleFibration quaternionEightSpaceForm.manifold
+    quaternionEightHopfCircleFibration
+
+universe u
+
+theorem quaternionEightHopfRawPresentation_ulift :
+    Nonempty (Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier
+      quaternionEightSpaceForm.manifold.ulift.{0, u})) :=
+  nonempty_rawGraphPresentation_transport_universe
+    (ClosedOrientedManifold.uliftDiffeomorph.{0, u}
+      quaternionEightSpaceForm.manifold.toClosedOrientedManifold)
+    (ClosedOrientedManifold.uliftDiffeomorph_preservesOrientation.{0, u}
+      quaternionEightSpaceForm.manifold.toClosedOrientedManifold)
+    ⟨quaternionEightHopfRawPresentation⟩
+
+
+end QuaternionOrderEightHopfCircleBundle

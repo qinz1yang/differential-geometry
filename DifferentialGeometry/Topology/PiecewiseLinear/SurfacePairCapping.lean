@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSurfaceCapPartition
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCappingInvariants
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSurfaceCapPartition
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCappingInvariants
+
+public section
 
 open Set
 

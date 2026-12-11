@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.FamilyGluing
-import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
+public import DifferentialGeometry.Geometry.Metric.FamilyGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -52,25 +56,23 @@ theorem mfderiv_glueMetricFamilyOn_inner (V : Opens M) (hU : ∀ i, U i ≤ V)
 
 private def tm {x : ℝ} (v : TangentSpace 𝓘(ℝ) x) : ℝ := v
 
-private def lineFormL : ℝ →L[ℝ] (ℝ →L[ℝ] ℝ →L[ℝ] ℝ) :=
+private def lineForm (c : ℝ) : ℝ →L[ℝ] ℝ →L[ℝ] ℝ :=
   smulRight (1 : ℝ →L[ℝ] ℝ)
-    (smulRight (smulRight (1 : ℝ →L[ℝ] ℝ) (1 : ℝ)) (1 : ℝ →L[ℝ] ℝ))
-
-private def lineForm (c : ℝ) : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := lineFormL c
+    (smulRight (smulRight (1 : ℝ →L[ℝ] ℝ) (1 : ℝ)) (1 : ℝ →L[ℝ] ℝ)) c
 
 private theorem lineForm_apply (c v w : ℝ) : lineForm c v w = c * (v * w) := by
-  simp only [lineForm, lineFormL, smulRight_apply, one_apply_eq_self, smul_apply, smul_eq_mul]
+  simp only [lineForm, smulRight_apply, one_apply_eq_self, smul_apply, smul_eq_mul]
   ring
 
 private abbrev standardLineMetric : SmoothRiemannianMetric 𝓘(ℝ) ℝ :=
-  DifferentialGeometry.Geometry.Riemannian.smoothMetricOfBilinearField (fun _ : ℝ => lineForm 1)
+  DifferentialGeometry.Geometry.Metric.Euclidean.smoothMetricOfBilinearField (fun _ : ℝ => lineForm 1)
     (fun _ v w => by rw [lineForm_apply, lineForm_apply]; ring)
     (fun _ v hv => by rw [lineForm_apply]; exact mul_pos zero_lt_one (mul_self_pos.mpr hv))
     contDiff_const
 
 private theorem standardLineMetric_inner (x v w : ℝ) :
     standardLineMetric.inner x v w = v * w := by
-  rw [DifferentialGeometry.Geometry.Riemannian.smoothMetricOfBilinearField_inner, lineForm_apply,
+  rw [DifferentialGeometry.Geometry.Metric.Euclidean.smoothMetricOfBilinearField_inner, lineForm_apply,
     one_mul]
 
 private theorem standardLineMetric_inner_tm (x : ℝ) (v w : TangentSpace 𝓘(ℝ) x) :

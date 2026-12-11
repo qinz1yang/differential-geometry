@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialComplex.FaceLinkLocalEuler
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Manifold
+public import DifferentialGeometry.Topology.SimplicialComplex.FaceLinkLocalEuler
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +13,6 @@ namespace DifferentialGeometry.Topology.SimplicialComplex
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [d : DecidableEq E]
   (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (s : Finset E) (hs : s ∈ K.faces)
   {M : Type} [TopologicalSpace M] [T1Space M] (e : K.space ≃ₜ M)
-
 
 theorem faceEulerChar_faceLink_of_interior {n : ℕ} {H : Type} [TopologicalSpace H]
     [ChartedSpace H M] (I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H)
@@ -29,7 +33,6 @@ theorem faceEulerChar_faceLink_of_interior {n : ℕ} {H : Type} [TopologicalSpac
   exact (congrArg (fun d' : DecidableEq E =>
     faceEulerChar (@link E d' K.toPreAbstractSimplicialComplex s)) hd).symm.trans hlink
 
-
 theorem faceEulerChar_faceLink_of_boundary {n : ℕ} [NeZero n]
     [ChartedSpace (EuclideanHalfSpace n) M]
     (hx : (𝓡∂ n).IsBoundaryPoint (e (geometricFaceBarycenter K s hs))) :
@@ -49,7 +52,6 @@ theorem faceEulerChar_faceLink_of_boundary {n : ℕ} [NeZero n]
   exact (congrArg (fun d' : DecidableEq E =>
     faceEulerChar (@link E d' K.toPreAbstractSimplicialComplex s)) hd).symm.trans hlink
 
-
 theorem faceEulerChar_edgeLink_three_interior
     [ChartedSpace (EuclideanHalfSpace 3) M] (hcard : s.card = 2)
     (hx : (𝓡∂ 3).IsInteriorPoint (e (geometricFaceBarycenter K s hs))) :
@@ -57,7 +59,6 @@ theorem faceEulerChar_edgeLink_three_interior
   have h := faceEulerChar_faceLink_of_interior K s hs e (𝓡∂ 3) hx
   norm_num [hcard] at h ⊢
   exact h
-
 
 theorem faceEulerChar_triangleLink_three_interior
     [ChartedSpace (EuclideanHalfSpace 3) M] (hcard : s.card = 3)

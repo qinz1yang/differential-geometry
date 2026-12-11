@@ -1,19 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialCompactness
+module
 
-/-!
-# A uniform splitting parameter with the original radial coordinate
+public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialCompactness
 
-Compactness of growing local geometries turns calibrated opposite prefixes into a uniform
-parameter. The prescribed first coordinate is the original centered distance at every point.
--/
+public section
 
 set_option autoImplicit false
 
 open Set Filter Metric
 open scoped Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u
 
@@ -26,15 +22,15 @@ theorem exists_original_radial_strainer_parameter {n : ℕ} (hn : 1 ≤ n)
           eVariationOn c univ < ENNReal.ofReal (dist a b + η)) →
       dimH (ball o σ⁻¹) ≤ n →
       (∀ z ∈ ball o σ⁻¹, ∃ Ω : Set X,
-        IsOpen Ω ∧ fourPointComparison σ Ω ∧ z ∈ Ω) →
+        IsOpen Ω ∧ Comparison.fourPointComparison σ Ω ∧ z ∈ Ω) →
       dist o aPlus = σ⁻¹ → dist o aMinus = σ⁻¹ →
-      (Real.pi - σ ≤ comparisonAngleNegCurvature σ
+      (Real.pi - σ ≤ Comparison.comparisonAngleNegCurvature σ
         (dist o aPlus) (dist o aMinus) (dist aPlus aMinus)) →
       (∀ w, dist o w + dist w aPlus = dist o aPlus →
         dist o w - σ * dist o w ≤ dist p w - dist p o) →
       dist o aMinus + dist aMinus p = dist o p →
       ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
-        ∃ (z : Z) (F : KleinerLottApprox o
+        ∃ (z : Z) (F : KleinerLottApproximation.KleinerLottApprox o
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), z)) β),
           ∀ x : X, (F.toFun x).fst =
             WithLp.toLp 2 (Function.const (Fin 1) (dist p x - dist p o)) := by
@@ -48,15 +44,15 @@ theorem exists_original_radial_strainer_parameter {n : ℕ} (hn : 1 ≤ n)
           eVariationOn c univ < ENNReal.ofReal (dist a b + η)) ∧
       dimH (ball o σ⁻¹) ≤ n ∧
       (∀ z ∈ ball o σ⁻¹, ∃ Ω : Set X,
-        IsOpen Ω ∧ fourPointComparison σ Ω ∧ z ∈ Ω) ∧
+        IsOpen Ω ∧ Comparison.fourPointComparison σ Ω ∧ z ∈ Ω) ∧
       dist o aPlus = σ⁻¹ ∧ dist o aMinus = σ⁻¹ ∧
-      (Real.pi - σ ≤ comparisonAngleNegCurvature σ
+      (Real.pi - σ ≤ Comparison.comparisonAngleNegCurvature σ
         (dist o aPlus) (dist o aMinus) (dist aPlus aMinus)) ∧
       (∀ w, dist o w + dist w aPlus = dist o aPlus →
         dist o w - σ * dist o w ≤ dist p w - dist p o) ∧
       dist o aMinus + dist aMinus p = dist o p ∧
       ¬ (∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
-        ∃ (z : Z) (F : KleinerLottApprox o
+        ∃ (z : Z) (F : KleinerLottApproximation.KleinerLottApprox o
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), z)) β),
           ∀ x : X, (F.toFun x).fst =
             WithLp.toLp 2 (Function.const (Fin 1) (dist p x - dist p o)))
@@ -88,4 +84,4 @@ theorem exists_original_radial_strainer_parameter {n : ℕ} (hn : 1 ≤ n)
   obtain ⟨i, hi⟩ := (happrox β hβ hβone).exists
   exact hfail (χ i) ⟨Z, mZ, z, hi⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

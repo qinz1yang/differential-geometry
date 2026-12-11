@@ -1,17 +1,15 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
-import Mathlib.GroupTheory.Subgroup.Center
+module
 
-/-!
-The unique displacement vector of a central nonidentity free affine deck motion is nonzero
-and fixed by the whole actual linear group. Conjugation constructs the transformed axis and
-uniqueness identifies its vector, without a supplied invariant direction or holonomy type.
--/
+public import Mathlib.GroupTheory.Subgroup.Center
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -35,4 +33,4 @@ theorem exists_centralDeck_fixedVector (G : Subgroup (V ≃ᵃⁱ[ℝ] V))
     rw [he] at hp' hq'
     exact (affine_axis_vector_unique g.val hp hq hp' hq').symm
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

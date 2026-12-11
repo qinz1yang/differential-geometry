@@ -1,11 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalCubic
+module
 
-/-!
-A real orthogonal three-matrix of maximum trace is the identity, by its unit columns.
-At trace minus one its oriented cubic makes the square-minus-identity nilpotent; zero
-nilpotent trace and orthogonality then force the square to be the identity. No finite
-order or diagonalization premise is supplied.
--/
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalCubic
+
+public section
 
 set_option autoImplicit false
 
@@ -13,7 +10,7 @@ noncomputable section
 
 open Polynomial
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem orthogonal_trace_three_eq_one (A : Matrix (Fin 3) (Fin 3) ℝ)
     (ho : A.transpose * A = 1) (ht : A.trace = 3) : A = 1 := by
@@ -75,4 +72,4 @@ theorem orthogonal_trace_neg_one_sq (A : Matrix (Fin 3) (Fin 3) ℝ)
       _ = 1 := by rw [ho, mul_one, ho]
   exact orthogonal_trace_three_eq_one (A ^ 2) ho2 ht2
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

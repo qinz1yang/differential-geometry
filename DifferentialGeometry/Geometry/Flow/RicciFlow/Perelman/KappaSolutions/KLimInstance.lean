@@ -1,189 +1,274 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimHarnackCollapseBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimHarnackCollapseBoundReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimTerminalDerivativeBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopModel
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BoundedAtDistanceFromRmBallBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeLocalCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimHarnackCollapseBoundReduction
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanUnitBall
+public import DifferentialGeometry.Geometry.Metric.Distance.EuclideanBall
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+
+@[expose] public section
+
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Filter _root_.DifferentialGeometry.Manifold Set
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter _root_.DifferentialGeometry.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open CanonicalNeighborhood CanonicalNeighborhood
+open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology ENNReal
+
+universe u uE uH
+
+section General
+
+variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+
+local instance klimBoundTopology {D : Analysis.TimeInterval.RealTimeInterval}
+    (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
+local instance klimBoundCharted {D : Analysis.TimeInterval.RealTimeInterval}
+    (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
+local instance klimBoundSmooth {D : Analysis.TimeInterval.RealTimeInterval}
+    (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
+local instance klimBoundC1 {D : Analysis.TimeInterval.RealTimeInterval}
+    (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
+  IsManifold.of_le (n := ∞) (by decide)
+private local instance klimBoundC2 {D : Analysis.TimeInterval.RealTimeInterval}
+    (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 2 F.M :=
+  IsManifold.of_le (n := ∞) (by decide)
+local instance klimBoundT2 {D : Analysis.TimeInterval.RealTimeInterval}
+    (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
+private local instance klimBoundSigma {D : Analysis.TimeInterval.RealTimeInterval}
+    (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
+
+def KLimTerminalDerivativeBound (kappa : ℝ) : Prop :=
+  ∃ K : ℝ → ℝ, (∀ A, 0 < K A) ∧
+    ∀ (D : Analysis.TimeInterval.RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
+      KLim (I := I) kappa F → F.S.scalar 0 F.basepoint = 1 →
+        ∀ A : ℝ, 0 ≤ A → ∀ m : ℕ, ∀ y : F.M,
+          riemannianEDistOf (I := I) (F.S.metric 0) F.basepoint y ≤
+            ENNReal.ofReal A →
+          CurvatureOperator.Derivatives.curvDerivNorm (I := I) m (F.S.metric 0) y ≤
+            shiLocalUniformBound (Module.finrank ℝ E) m (K A) (Real.sqrt (K A)) * K A
+
+omit [I.Boundaryless] in
+theorem kLim_terminal_curvDerivNorm_zero_le_sqrt_three_mul_scalar
+    (hdim : Module.finrank ℝ E = 3)
+    {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+    {kappa : ℝ} (hK : KLim (I := I) kappa F)
+    {t : ℝ} (ht : t ∈ D.carrier) (y : F.M) :
+    CurvatureOperator.Derivatives.curvDerivNorm (I := I) 0 (F.S.metric t) y ≤
+      Real.sqrt 3 * F.S.scalar t y := by
+  have h := pointedFlow_rmNormLeScalar_of_nonnegativeOperator (I := I) F hdim
+    hK.nonnegativeCurvatureOperator t ht y
+  change Real.sqrt (CurvatureOperator.Derivatives.curvDerivNormSq (I := I) 0 (F.S.metric t) y) ≤
+    Real.sqrt 3 * F.S.scalar t y at h
+  simpa only [CurvatureOperator.Derivatives.curvDerivNorm] using h
+
+theorem kLimTerminalDerivativeBound_of_localCurvatureBound
+    (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
+    (h : KLimLocalCurvatureBound.{u, uE, uH} (I := I) kappa) :
+    KLimTerminalDerivativeBound.{u, uE, uH} (I := I) kappa := by
+  obtain ⟨K, hK, hbound⟩ :=
+    exists_normalized_klim_spatial_jet_constants_of_localCurvatureBound
+      (I := I) hdim kappa h
+  refine ⟨K, hK, fun D F hKL hbase A hA m y hy => ?_⟩
+  have hb := hbound D F hKL hbase A hA 0 (le_refl (0 : ℝ)) m y hy
+  simpa only [hdim] using hb
+
+theorem kLimTerminalDerivativeBound_of_harnackCollapseBound
+    (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
+    (h : KLimHarnackCollapseBound.{u, uE, uH} (I := I) kappa) :
+    KLimTerminalDerivativeBound.{u, uE, uH} (I := I) kappa :=
+  kLimTerminalDerivativeBound_of_localCurvatureBound (I := I) hdim
+    (kLimLocalCurvatureBound_of_harnackCollapseBound (I := I) hdim h)
+
+end General
+
+section ThreeSpace
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+  PointedFlowData.t2TangentBundle
+
+def KLimBlowupLimitBridge (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
+  ∀ K : ℝ → ℝ, (∀ A, 0 < K A) →
+    (∀ (D : Analysis.TimeInterval.RealTimeInterval) (F : PointedFlowData.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) D),
+        KLim (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa F → F.S.scalar 0 F.basepoint = 1 →
+          ∀ A : ℝ, 0 ≤ A → ∀ m : ℕ, ∀ y : F.M,
+            riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (F.S.metric 0) F.basepoint y ≤
+              ENNReal.ofReal A →
+            CurvatureOperator.Derivatives.curvDerivNorm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) m (F.S.metric 0) y ≤
+              shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m (K A)
+                (Real.sqrt (K A)) * K A) →
+      ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
+        ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, TerminalDerivativeBounds X
+
+theorem exists_terminalDerivativeBounds_of_kLimTerminalDerivativeBound_and_blowupBridge
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ}
+    (hK : KLimTerminalDerivativeBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa)
+    (hb : KLimBlowupLimitBridge.{u} kappa sigma Phi) :
+    TerminalDerivativeBoundShell.{u} kappa sigma Phi := by
+  obtain ⟨K, hKpos, hKbound⟩ := hK
+  exact hb K hKpos fun D F hKL hbase A hA m y hy =>
+    hKbound D F hKL hbase A hA m y hy
+
+theorem exists_terminalDerivativeBounds_of_harnackCollapseBound_and_blowupBridge
+    {kappa sigma : ℝ} {Phi : ℝ → ℝ}
+    (h : KLimHarnackCollapseBound.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa)
+    (hb : KLimBlowupLimitBridge.{u} kappa sigma Phi) :
+    TerminalDerivativeBoundShell.{u} kappa sigma Phi :=
+  exists_terminalDerivativeBounds_of_kLimTerminalDerivativeBound_and_blowupBridge
+    (kLimTerminalDerivativeBound_of_harnackCollapseBound (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
+      (by simp [ThreeSpace]) h) hb
+
+end ThreeSpace
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end
+
+noncomputable section
+set_option autoImplicit false
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open _root_.Bundle Filter _root_.DifferentialGeometry.Manifold Set
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open CanonicalNeighborhood CanonicalNeighborhood
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
 
-private local instance flatThreeSpaceMeasurable : MeasurableSpace ThreeSpace := borel ThreeSpace
-private local instance flatThreeSpaceBorel : BorelSpace ThreeSpace := ⟨rfl⟩
+local instance flatThreeSpaceMeasurable : MeasurableSpace ThreeSpace := borel ThreeSpace
+local instance flatThreeSpaceBorel : BorelSpace ThreeSpace := ⟨rfl⟩
 
-abbrev euclideanFlatFlow : PointedFlowData.{0, 0, 0} (I := I3) ancientTimeInterval where
+abbrev euclideanFlatFlow : PointedFlowData.{0, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.ancientTimeInterval where
   M := ThreeSpace
   basepoint := 0
-  S := SolutionOn.const (euclideanMetric (E := ThreeSpace)) ancientTimeInterval
+  S := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const (euclideanMetric (E := ThreeSpace))
   isSolution := isSolutionOn_const_of_ricciTensor_eq_zero (euclideanMetric (E := ThreeSpace))
     (fun x v w => DifferentialGeometry.Geometry.euclideanMetric_ricciTensor x v w)
-    ancientTimeInterval
+    DifferentialGeometry.Geometry.Neck.ancientTimeInterval
 
 theorem euclideanFlatFlow_rm04 (t : ℝ) (x : ThreeSpace) :
-    euclideanFlatFlow.S.base.rm04 t x =
-      metricRm04At (I := I3) (euclideanMetric (E := ThreeSpace)) x := by
-  simp only [SolutionFamily.rm04, SolutionOn.const_metric, metricRm04_apply]
+    euclideanFlatFlow.S.rm04 t x =
+      metricRm04At (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (euclideanMetric (E := ThreeSpace)) x := by
+  simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const_metric, metricRm04_apply]
 
 theorem euclideanFlatFlow_metric (t : ℝ) :
-    euclideanFlatFlow.S.base.metric t = euclideanMetric (E := ThreeSpace) :=
-  SolutionOn.const_metric (euclideanMetric (E := ThreeSpace)) ancientTimeInterval t
+    euclideanFlatFlow.S.metric t = euclideanMetric (E := ThreeSpace) :=
+  DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const_metric (euclideanMetric (E := ThreeSpace)) t
 
 theorem euclideanFlatFlow_rmNormSq (t : ℝ) (x : ThreeSpace) :
-    euclideanFlatFlow.rmNormSq (I := I3) t x = 0 := by
-  have h : euclideanFlatFlow.rmNormSq (I := I3) t x =
-      Tensor0SBundle.normSq0S (I := I3) (euclideanMetric (E := ThreeSpace)) x 4
-        (0 : Tensor0SSpace 4 I3 x) := by
-    rw [PointedFlowData.rmNormSq, SolutionOn.family_metric, euclideanFlatFlow_metric,
+    euclideanFlatFlow.rmNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) t x = 0 := by
+  have h : euclideanFlatFlow.rmNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) t x =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (euclideanMetric (E := ThreeSpace)) x 4
+        (0 : Tensor0SSpace 4 DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) := by
+    rw [PointedFlowData.rmNormSq, euclideanFlatFlow_metric,
       euclideanFlatFlow_rm04,
       DifferentialGeometry.Geometry.euclideanMetric_metricRm04At_eq_zero]
   rw [h]
-  simp only [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S]
-  exact (MetricFiberData.inner_self_eq_zero_iff _ (0 : Tensor0SSpace 4 I3 x)).2 rfl
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S]
+  exact (DifferentialGeometry.Geometry.Metric.MetricFiberData.inner_self_eq_zero_iff _ (0 : Tensor0SSpace 4 DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x)).2 rfl
 
 theorem euclideanFlatFlow_not_notFlat :
-    ¬ PointedFlowNotFlat (I := I3) euclideanFlatFlow := by
+    ¬ PointedFlowNotFlat (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) euclideanFlatFlow := by
   rintro ⟨t, _ht, x, hx⟩
   exact hx (euclideanFlatFlow_rmNormSq t x)
 
 theorem euclideanFlatFlow_nonnegativeCurvatureOperator (t : ℝ) :
-    PointedFlowNonnegativeCurvatureOperator (I := I3) euclideanFlatFlow t := by
+    PointedFlowNonnegativeCurvatureOperator (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) euclideanFlatFlow t := by
   intro x n c v w
   rw [euclideanFlatFlow_rm04,
     DifferentialGeometry.Geometry.euclideanMetric_metricRm04At_eq_zero]
   simp only [Tensor0SSpace.zero_apply, mul_zero, Finset.sum_const_zero, le_refl]
 
-theorem riemannianEDistOf_euclideanMetric (x y : ThreeSpace) :
-    riemannianEDistOf (I := I3) (euclideanMetric (E := ThreeSpace)) x y = edist x y := by
-  have hmetric : euclideanMetric (E := ThreeSpace) =
-      DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace := rfl
-  rw [hmetric]
-  exact DifferentialGeometry.Geometry.riemannianEDistOf_standardEuclideanMetric x y
-
-theorem riemannianBallOf_euclideanMetric (c : ThreeSpace) {r : ℝ} (hr : 0 < r) :
-    riemannianBallOf (I := I3) (euclideanMetric (E := ThreeSpace)) c r = Metric.ball c r := by
-  ext x
-  simp only [riemannianBallOf, Set.mem_ofPred_eq, Metric.mem_ball]
-  rw [riemannianEDistOf_euclideanMetric, edist_dist]
-  rw [ENNReal.ofReal_lt_ofReal_iff hr, dist_comm]
-
-theorem euclideanUnitBallVolume_three :
-    euclideanUnitBallVolume 3 = ENNReal.ofReal (4 * Real.pi / 3) := by
-  simp only [euclideanUnitBallVolume, EuclideanSpace.volume_ball_fin_three,
-    ENNReal.ofReal_one, one_pow, one_mul, mul_comm Real.pi 4]
-
-theorem euclideanUnitBallVolume_three_ge_one_half :
-    ENNReal.ofReal (1 / 2) ≤ euclideanUnitBallVolume 3 := by
-  rw [euclideanUnitBallVolume_three]
-  exact ENNReal.ofReal_le_ofReal (by nlinarith [Real.pi_gt_three])
-
-theorem flatUnitBallVolume_three :
-    (MeasureTheory.volume : MeasureTheory.Measure ThreeSpace) (Metric.ball (0 : ThreeSpace) 1)
-      = euclideanUnitBallVolume 3 := by
-  rw [euclideanUnitBallVolume_three]
-  have h := InnerProductSpace.volume_ball_of_dim_odd (E := ThreeSpace) (k := 1)
-    (by simp) (0 : ThreeSpace) 1
-  rw [h]
-  norm_num [Nat.doubleFactorial]
-  ring_nf
-
-theorem euclideanMetric_ball_volume (c : ThreeSpace) {r : ℝ} (hr : 0 < r) :
-    riemannianVolumeMeasure (I := I3) (M := ThreeSpace) (euclideanMetric (E := ThreeSpace))
-        (riemannianBallOf (I := I3) (euclideanMetric (E := ThreeSpace)) c r)
-      = euclideanUnitBallVolume 3 * ENNReal.ofReal (r ^ 3) := by
-  rw [riemannianBallOf_euclideanMetric c hr, riemannianVolumeMeasure_euclideanMetric]
-  have hball := MeasureTheory.Measure.addHaar_ball_of_pos (E := ThreeSpace)
-    (μ := MeasureTheory.volume) c hr
-  rw [hball]
-  rw [flatUnitBallVolume_three, finrank_euclideanSpace, Fintype.card_fin]
-  rw [mul_comm]
-
 theorem euclideanFlatFlow_noncollapsed {kappa : ℝ} (hkappa : 0 < kappa)
-    (hvol : ENNReal.ofReal kappa ≤ euclideanUnitBallVolume 3) :
-    PointedFlowNoncollapsedAllScales (I := I3) euclideanFlatFlow kappa := by
+    (hvol : ENNReal.ofReal kappa ≤ DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3) :
+    PointedFlowNoncollapsedAllScales (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) euclideanFlatFlow kappa := by
   intro time B _hcontrolled
   refine ⟨hkappa, ?_⟩
-  have hvolume : B.volume = euclideanUnitBallVolume 3 *
+  have hvolume : B.volume = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 *
       ENNReal.ofReal (B.radius ^ 3) := by
-    simp only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
-      volumeMeasureOn_eq_metric, SolutionOn.family_metric, SolutionOn.const_metric]
-    exact euclideanMetric_ball_volume B.center B.radius_pos
+    simp only [Noncollapsing.FlowMetricBall.volume, Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
+      volumeMeasureOn_eq_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const_metric]
+    exact DifferentialGeometry.Geometry.Comparison.Volume.euclideanMetric_ball_volume B.center B.radius_pos
   rw [hvolume]
   simp only [finrank_euclideanSpace, Fintype.card_fin]
   rw [← ENNReal.ofReal_pow B.radius_pos.le]
   exact mul_le_mul' hvol le_rfl
 
-theorem euclideanFlatFlow_traceHarnack (t : ℝ) (ht : t ∈ ancientTimeInterval.carrier)
-    (x : ThreeSpace) (V : TangentSpace I3 x) :
+theorem euclideanFlatFlow_traceHarnack (t : ℝ) (ht : t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier)
+    (x : ThreeSpace) (V : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :
     0 ≤ derivWithin (fun s : ℝ => euclideanFlatFlow.S.scalar s x)
-          ancientTimeInterval.carrier t +
-      2 * (euclideanFlatFlow.S.base.metric t).inner x
-        (gradientAt (I := I3) (flowG (I := I3) euclideanFlatFlow.S) t
+          DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier t +
+      2 * (euclideanFlatFlow.S.metric t).inner x
+        (DifferentialGeometry.Geometry.Operator.Family.gradientAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) euclideanFlatFlow.S) t
           (euclideanFlatFlow.S.scalar t) x) V +
-      2 * metricRicci (I := I3) (M := ThreeSpace)
-        (euclideanFlatFlow.S.base.metric t) x (vec2 V V) := by
-  have hcomplete : ∀ s ∈ ancientTimeInterval.carrier,
-      RiemannianMetricComplete (I := I3) (euclideanFlatFlow.S.base.metric s) :=
+      2 * metricRicci (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := ThreeSpace)
+        (euclideanFlatFlow.S.metric t) x (vec2 V V) := by
+  have hcomplete : ∀ s ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier,
+      RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (euclideanFlatFlow.S.metric s) :=
     fun _ _ => euclideanMetric_complete (E := ThreeSpace)
-  have hcurv : ∀ a b : ℝ, Set.Icc a b ⊆ ancientTimeInterval.carrier →
+  have hcurv : ∀ a b : ℝ, Set.Icc a b ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier →
       ∃ C : ℝ, ∀ s ∈ Set.Icc a b, ∀ y : ThreeSpace,
-        Tensor0SBundle.normSq0S (I := I3) (euclideanFlatFlow.S.base.metric s) y 4
-          (euclideanFlatFlow.S.base.rm04 s y) ≤ C :=
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (euclideanFlatFlow.S.metric s) y 4
+          (euclideanFlatFlow.S.rm04 s y) ≤ C :=
     fun _ _ _ => ⟨0, fun s _ y => by
       rw [euclideanFlatFlow_rm04,
         DifferentialGeometry.Geometry.euclideanMetric_metricRm04At_eq_zero]
-      simp only [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S]
-      exact le_of_eq ((MetricFiberData.inner_self_eq_zero_iff _
-        (0 : Tensor0SSpace 4 I3 y)).2 rfl)⟩
-  have hR : ∀ s ∈ ancientTimeInterval.carrier, ∀ y : ThreeSpace,
-      metricAlgebraicCurvatureTensorAt (I := I3) (M := ThreeSpace)
-        (euclideanFlatFlow.S.base.metric s) y ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := I3) (M := ThreeSpace) := by
+      simp only [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S]
+      exact le_of_eq ((DifferentialGeometry.Geometry.Metric.MetricFiberData.inner_self_eq_zero_iff _
+        (0 : Tensor0SSpace 4 DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y)).2 rfl)⟩
+  have hR : ∀ s ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier, ∀ y : ThreeSpace,
+      metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := ThreeSpace)
+        (euclideanFlatFlow.S.metric s) y ∈
+        algebraicCurvatureOperatorNonnegativeCone (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := ThreeSpace) := by
     intro s _ y
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, SolutionOn.const_metric, metricRm04_apply] using
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const_metric, metricRm04_apply] using
       euclideanFlatFlow_nonnegativeCurvatureOperator s y n c v w
   by_cases ht0 : t = 0
   · subst t
     exact hamilton_ancient_trace_harnack_at_terminal euclideanFlatFlow.S
-      euclideanFlatFlow.isSolution ancientTimeInterval_carrier ancientTimeInterval_regular
+      euclideanFlatFlow.isSolution DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular
       hcomplete hcurv hR x V
   · have htneg : t < 0 := lt_of_le_of_ne
-      (by simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using ht) ht0
-    have htreg : t ∈ ancientTimeInterval.regular := by
-      simpa only [ancientTimeInterval_regular, Set.mem_Iio] using htneg
-    rw [derivWithin_of_mem_nhds (ancientTimeInterval.regular_mem_nhds htreg)]
+      (by simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, Set.mem_Iic] using ht) ht0
+    have htreg : t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, Set.mem_Iio] using htneg
+    rw [derivWithin_of_mem_nhds (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_mem_nhds htreg)]
     apply hamilton_ancient_trace_harnack euclideanFlatFlow.S euclideanFlatFlow.isSolution
-      (fun s hs => hcomplete s (ancientTimeInterval.regular_subset hs))
-      (fun a b hab => hcurv a b (hab.trans ancientTimeInterval.regular_subset))
-      (fun s hs y => hR s (ancientTimeInterval.regular_subset hs) y) _ x V
+      (fun s hs => hcomplete s (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_subset hs))
+      (fun a b hab => hcurv a b (hab.trans DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_subset))
+      (fun s hs y => hR s (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_subset hs) y) _ x V
     intro s hs
-    simpa only [ancientTimeInterval_regular, Set.mem_Iio] using hs.trans_lt htneg
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, Set.mem_Iio] using hs.trans_lt htneg
 
 theorem not_kLim_euclideanFlatFlow (kappa : ℝ) :
-    ¬ KLim (I := I3) kappa euclideanFlatFlow :=
+    ¬ KLim (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa euclideanFlatFlow :=
   fun hK => euclideanFlatFlow_not_notFlat hK.notFlat
 
 theorem euclideanFlatFlow_kLim_iff_notFlat {kappa : ℝ} (hkappa : 0 < kappa)
-    (hvol : ENNReal.ofReal kappa ≤ euclideanUnitBallVolume 3) :
-    KLim (I := I3) kappa euclideanFlatFlow ↔
-      PointedFlowNotFlat (I := I3) euclideanFlatFlow := by
+    (hvol : ENNReal.ofReal kappa ≤ DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3) :
+    KLim (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa euclideanFlatFlow ↔
+      PointedFlowNotFlat (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) euclideanFlatFlow := by
   refine ⟨fun hK => hK.notFlat, fun hflat => ?_⟩
   exact
     { dimension_ge_two := by norm_num [finrank_euclideanSpace, Fintype.card_fin]
@@ -207,30 +292,30 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private local instance kappaMonotoneMeasurable {D : RealTimeInterval}
+private local instance kappaMonotoneMeasurable {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : MeasurableSpace F.M := borel F.M
-private local instance kappaMonotoneBorel {D : RealTimeInterval}
+private local instance kappaMonotoneBorel {D : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : BorelSpace F.M := ⟨rfl⟩
 
 omit [CompleteSpace E] in
 theorem flowMetricBall_isKappaNoncollapsed_of_kappa_le
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
-    {t : RealTimeInterval.FlowTime D} {B : FlowMetricBall (I := I) S t}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {t : Analysis.TimeInterval.RealTimeInterval.FlowTime D} {B : Noncollapsing.FlowMetricBall (I := I) S t}
     {kappa kappa' : ℝ} (hkappa : 0 < kappa) (hle : kappa ≤ kappa')
     (hB : B.IsKappaNoncollapsed kappa') : B.IsKappaNoncollapsed kappa := by
   obtain ⟨_, hvol⟩ := hB
   exact ⟨hkappa, (mul_le_mul' (ENNReal.ofReal_le_ofReal hle) le_rfl).trans hvol⟩
 
-theorem pointedFlowNoncollapsedAllScales_of_kappa_le {D : RealTimeInterval}
+theorem pointedFlowNoncollapsedAllScales_of_kappa_le {D : Analysis.TimeInterval.RealTimeInterval}
     {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa kappa' : ℝ} (hkappa : 0 < kappa)
     (hle : kappa ≤ kappa') (h : PointedFlowNoncollapsedAllScales (I := I) F kappa') :
     PointedFlowNoncollapsedAllScales (I := I) F kappa :=
   fun time B hcontrolled =>
     flowMetricBall_isKappaNoncollapsed_of_kappa_le hkappa hle (h time B hcontrolled)
 
-theorem kLim_of_kappa_le {D : RealTimeInterval}
+theorem kLim_of_kappa_le {D : Analysis.TimeInterval.RealTimeInterval}
     {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa kappa' : ℝ}
     (hK : KLim (I := I) kappa' F) (hkappa : 0 < kappa) (hle : kappa ≤ kappa') :
     KLim (I := I) kappa F :=
@@ -319,4 +404,6 @@ theorem kLimTerminalDerivativeBound_of_kappa_le {kappa kappa' : ℝ}
 
 end KappaMonotone
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end

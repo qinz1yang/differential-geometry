@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.AEEqOfIntegral
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+
+public section
 
 open MeasureTheory Filter Set
 open scoped ENNReal
@@ -78,6 +82,5 @@ theorem Lp.eq_of_integral_mul_dual_eq
     ContinuousLinearMap.integral_apply (hint L₂ s hs hμs)]
   simpa only [integral_indicatorConstLp_mul hs hμs.ne] using
     h (indicatorConstLp 2 hs hμs.ne (1 : ℝ)) x
-
 
 end MeasureTheory

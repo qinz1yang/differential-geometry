@@ -1,17 +1,16 @@
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic
+module
 
-/-!
-A nontrivial cubic automorphism of an actual four-element group cycles its three nonidentity
-members. The cycle exhausts the group by a faithful four-label enumeration and cardinality.
--/
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Tactic
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem four_group_automorphism_cycle {K : Type*} [instG : Group K] [instF : Fintype K]
     (hc : Fintype.card K = 4) (T : MulAut K) (hT : T ^ 3 = 1)
@@ -42,9 +41,7 @@ theorem four_group_automorphism_cycle {K : Type*} [instG : Group K] [instF : Fin
       | exact ha he.symm
       | exact ha1 he
       | exact ha1 he.symm
-      | exact ht1 he
       | exact ht1 he.symm
-      | exact htt1 he
       | exact htt1 he.symm
       | exact htta he
       | exact htta he.symm
@@ -65,4 +62,4 @@ theorem four_group_automorphism_cycle {K : Type*} [instG : Group K] [instF : Fin
     · exact ht1
     · exact htt1
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

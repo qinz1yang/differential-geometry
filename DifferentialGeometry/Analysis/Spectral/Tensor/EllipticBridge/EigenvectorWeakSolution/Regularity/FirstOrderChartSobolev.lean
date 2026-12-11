@@ -1,7 +1,42 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.TensorNonSmoothDiffQuot
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.WeakPartialDerivativeBound
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.TensorNonSmoothDiffQuot
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.MeasureTheory.Measure.CompleteLattice
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,23 +44,19 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartH2NonSmooth
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain
 open DifferentialGeometry.Analysis.Sobolev.Chart hiding chartTargetEuclid
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -36,26 +67,11 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-private lemma thickening_mono_of_lt
-    {β : Type*} [PseudoEMetricSpace β]
-    {r r' : ℝ} (hr_lt : r < r') (K : Set β) :
-    Metric.thickening r K ⊆ Metric.thickening r' K := by
-  intro y hy
-  refine Metric.mem_thickening_iff_infEDist_lt.mpr ?_
-  have h := Metric.mem_thickening_iff_infEDist_lt.mp hy
-  exact lt_of_lt_of_le h (ENNReal.ofReal_le_ofReal hr_lt.le)
-
-private lemma self_subset_thickening_of_pos
-    {β : Type*} [PseudoEMetricSpace β]
-    {r : ℝ} (hr_pos : 0 < r) (K : Set β) :
-    K ⊆ Metric.thickening r K :=
-  Metric.self_subset_thickening hr_pos K
-
 omit [CompleteSpace E] in
 private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     {Ω'' : Set EuclN} (hΩ''_open : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
     {R₀ : ℝ} (hR₀_pos : 0 < R₀)
@@ -68,13 +84,13 @@ private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
           eLpNorm
             (DifferentialGeometry.Analysis.Sobolev.diffQuot
               (d := Module.finrank ℝ E) k h
-              ((eigenvectorTensorChartBilinearData (I := I) (M := M)
+              ((VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M)
                 g r s i α P₀).weakPartial j)) 2
             ((volume : Measure EuclN).restrict Ω'')
           ≤ ENNReal.ofReal (MBound j k)) := by
   classical
-  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀ :=
-    eigenvectorTensorChartBilinearData (I := I) (M := M) g r s i α P₀
+  set D : VariationalIdentity.TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
+    VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M) g r s i α P₀
     with hD_def
   set K_α : Set EuclN := closure Ω'' with hK_α_def
   have hK_α_compact : IsCompact K_α := hΩ''_compact_closure
@@ -106,7 +122,7 @@ private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
     DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood
       (d := Module.finrank ℝ E) hK_η_compact hΩ_η_open hK_η_in_Ω_η
   obtain ⟨N, hN_pos, h_fderiv_eta⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.exists_grad_bound_of_compactSupport_smooth
+    DifferentialGeometry.Analysis.Sobolev.Approximation.Density.exists_grad_bound_of_compactSupport_smooth
       hη_smooth hη_support
   have hN_nn : 0 ≤ N := hN_pos.le
   have hη_one_on_K_η : ∀ x ∈ K_η, η x = 1 := fun x hx =>
@@ -120,7 +136,7 @@ private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
   have hη_in_Ω' : tsupport η ⊆ Ω' := by
     refine hη_tsupp_in_Ω_η.trans ?_
     rw [hΩ_η_def, hΩ'_def]
-    exact thickening_mono_of_lt (by linarith) K_α
+    exact Regularity.LaplacianDomain.Chart.thickening_mono_of_lt (by linarith) K_α
   have hh_support_in_Ω' : ∀ {h : ℝ}, |h| ≤ ε →
       Metric.cthickening |h| (tsupport η) ⊆ Ω' := by
     intro h hh
@@ -160,12 +176,11 @@ private lemma eigenvectorTensorChartBilinear_uniform_diffQuot_bound
   refine ⟨MBound, hM_nn, fun j k h hh_pos hh_le => ?_⟩
   exact h_bd j k h hh_pos (by rw [hε_def] at *; linarith)
 
-
 omit [CompleteSpace E] in
 theorem eigenvector_chartComponent_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     {Ω'' : Set EuclN} (hΩ''_open : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
     {R₀ : ℝ} (hR₀_pos : 0 < R₀)
@@ -173,14 +188,14 @@ theorem eigenvector_chartComponent_memWkp
       chartTargetEuclid (I := I) (M := M) α) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) 2 2
-      (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-        (tensorResolventEigenbasisVec (I := I) (M := M)
+      (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+        (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
           (DifferentialGeometry.Analysis.Spectral.tensorResolventL2_isCompactOperator
             (I := I) (M := M) g r s) i) α P₀ :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω'' := by
   classical
-  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀ :=
-    eigenvectorTensorChartBilinearData (I := I) (M := M) g r s i α P₀
+  set D : VariationalIdentity.TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
+    VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M) g r s i α P₀
     with hD_def
   have h_closureΩ''_in_chart :
       closure Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α := by
@@ -200,7 +215,7 @@ theorem eigenvector_chartComponent_memWkp
       hΩ''_open hΩ''_compact_closure hR₀_pos h_room
   have h_h2 :=
     tensor_h2_chart_local_of_uniform_bound (I := I) (M := M)
-      (g := g) (r := r) (s := s) (α := α) (P₀ := P₀) D
+      (g := g) (α := α) D
       hΩ''_open hΩ''_compact_closure hR_dq_pos h_room_dq hM_nn h_diffQuot_bd
   have h_uChart_memLp_vol_Ω'' :
       MemLp D.uChart 2 ((volume : Measure EuclN).restrict Ω'') :=
@@ -258,12 +273,12 @@ theorem eigenvector_chartComponent_memWkp
         (h_dwp_weak_uChart_Ω'' j) h_chosen_local h_dwp_local
     rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p]
     exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-      hΩ''_open h_ae.symm).mp (h_wp_j_memW1p_Ω'' j)
+      h_ae.symm).mp (h_wp_j_memW1p_Ω'' j)
   exact h_uChart_memWkp_two_Ω''
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity
 
 end

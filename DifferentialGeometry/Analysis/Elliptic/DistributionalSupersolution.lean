@@ -1,11 +1,13 @@
-import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
-import DifferentialGeometry.Analysis.Elliptic.MetricEllipticCoeff
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSource
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionHeadline
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.PositiveTestDensity
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSource
+public import DifferentialGeometry.Geometry.Coordinates.EuclidPartial
+public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian.Defs
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.PositiveTestDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,19 +18,17 @@ noncomputable section
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace DistributionalSupersolution
+namespace DifferentialGeometry.Analysis.Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.DifferentiatedCrossTermIBP
-open DifferentialGeometry.Tensor.Coordinates
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2
+open DifferentialGeometry.Analysis.Elliptic.Operator
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
   (chartModelBasis chartModelBasis_apply partialDeriv)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -129,13 +129,13 @@ theorem laplacian_chart_divergence
     densityOnEuclid (I := I) g α y *
         ΔG (I := I) g
           ⟨chartTestPullback (I := I) (M := M) α ψ,
-            chartTestPullback_contMDiff (I := I) (M := M) α hψ hψ_cs hψ_supp⟩
+            TensorRegularity.WeakSolution.chartTestPullback_contMDiff (I := I) (M := M) α hψ hψ_cs hψ_supp⟩
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
       ∑ i : Fin (Module.finrank ℝ E),
         euclidPartial (E := E) i (laplacianChartTestFlux (I := I) g α ψ i) y := by
   let f : M → ℝ := chartTestPullback (I := I) (M := M) α ψ
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f :=
-    chartTestPullback_contMDiff (I := I) (M := M) α hψ hψ_cs hψ_supp
+    TensorRegularity.WeakSolution.chartTestPullback_contMDiff (I := I) (M := M) α hψ hψ_cs hψ_supp
   let x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
   have hy_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target :=
     toEuclidean_symm_mem_target (I := I) hy
@@ -146,9 +146,9 @@ theorem laplacian_chart_divergence
   have h_voss :
       ΔG (I := I) g ⟨f, hf⟩ x =
         chartVossWeylLaplacian (I := I) g α f x :=
-    laplacian_eq_chartVossWeyl_of_sigmaCompact (I := I) g α hf hx_src
+    voss_weyl_laplacian_formula_of_closed (I := I) g α hf hx_src
   have h_density :
-      chartDensity (I := I) g α x = densityOnEuclid (I := I) g α y := by
+      Integration.Measure.Chart.chartDensity (I := I) g α x = densityOnEuclid (I := I) g α y := by
     rfl
   have h_density_ne : densityOnEuclid (I := I) g α y ≠ 0 :=
     ne_of_gt (densityOnEuclid_pos (I := I) g α hy)
@@ -211,7 +211,7 @@ private theorem chart_divergence_test_le
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M)
     {u : M → ℝ} {U : Set M}
-    (h : IsLaplacianLEDistributionalOn (I := I) g u (fun _ => 0) U)
+    (h : WeakLaplacian.IsLaplacianLEDistributionalOn (I := I) g u (fun _ => 0) U)
     (hu : Continuous u)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_cs : HasCompactSupport ψ)
@@ -219,18 +219,18 @@ private theorem chart_divergence_test_le
     (hψ_U : tsupport (chartTestPullback (I := I) (M := M) α ψ) ⊆ U)
     (hψ0 : ∀ y, 0 ≤ ψ y) :
     (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α u y *
+      DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α u y *
         (∑ i : Fin (Module.finrank ℝ E),
           euclidPartial (E := E) i (laplacianChartTestFlux (I := I) g α ψ i) y)
       ∂(volume : Measure EuclN)) ≤ 0 := by
   let f : M → ℝ := chartTestPullback (I := I) (M := M) α ψ
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f :=
-    chartTestPullback_contMDiff (I := I) (M := M) α hψ hψ_cs hψ_supp
+    TensorRegularity.WeakSolution.chartTestPullback_contMDiff (I := I) (M := M) α hψ hψ_cs hψ_supp
   let φ : C^∞⟮I, M; ℝ⟯ := ⟨f, hf⟩
   have hφ_cs : HasCompactSupport f :=
     HasCompactSupport.of_support_subset_isCompact
-      (euclTestLift_isCompact (I := I) (M := M) α hψ_cs hψ_supp)
-      (chartTestPullback_support_subset (I := I) (M := M) α ψ)
+      (TensorRegularity.WeakSolution.euclTestLift_isCompact (I := I) (M := M) α hψ_cs hψ_supp)
+      (TensorRegularity.WeakSolution.chartTestPullback_support_subset (I := I) (M := M) α ψ)
   have hφ_mem : φ ∈ compactlySupportedSmoothFunctions I M := hφ_cs
   have hφ0 : ∀ x, 0 ≤ φ x := by
     intro x
@@ -256,17 +256,17 @@ private theorem chart_divergence_test_le
     change tsupport (fun x => u x * ΔG (I := I) g φ x) ⊆ _
     refine tsupport_mul_subset_right.trans ?_
     exact (lap_tsupport_subset (I := I) g φ).trans
-      (chartTestPullback_tsupport_subset_source
+      (TensorRegularity.WeakSolution.chartTestPullback_tsupport_subset_source
         (I := I) (M := M) α hψ_cs hψ_supp)
   have h_change :=
-    ChartMeasureEquiv.integral_riemannianVolumeMeasure_eq_euclidean_chartTarget_of_hasCompactSupport
+    Operator.integral_riemannianVolumeMeasure_eq_euclidean_chartTarget_of_hasCompactSupport
     (I := I) (M := M) g α hF_cont hF_cs hF_supp
-  rw [DifferentialGeometry.Integral.Measure.map_toEuclidean_modelHaar_eq_volume
+  rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.map_toEuclidean_modelHaar_eq_volume
     (E := E)] at h_change
   have h_coord :
       (∫ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
         ∫ y in chartTargetEuclid (I := I) (M := M) α,
-          DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α u y *
+          DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α u y *
             (∑ i : Fin (Module.finrank ℝ E),
               euclidPartial (E := E) i (laplacianChartTestFlux (I := I) g α ψ i) y)
           ∂(volume : Measure EuclN) := by
@@ -274,7 +274,7 @@ private theorem chart_divergence_test_le
     refine integral_congr_ae ?_
     filter_upwards [ae_restrict_mem
       (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet] with y hy
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+    rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
       (I := I) (M := M) α u hy]
     have hdiv := laplacian_chart_divergence
       (I := I) (M := M) g α hψ hψ_cs hψ_supp hy
@@ -294,6 +294,34 @@ private theorem chart_divergence_test_le
   change (∫ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤ 0 at h_distrib
   rwa [h_coord] at h_distrib
 
+private theorem sum_mul_sum_symm
+    {ι : Type*} [Fintype ι] (s : ℝ) (w : ι → ι → ℝ) (u v : ι → ℝ)
+    (hw : ∀ i j, w i j = w j i) :
+    (∑ i, (∑ j, s * w i j * u j) * v i) =
+      s * ∑ j, u j * (∑ i, w j i * v i) := by
+  classical
+  calc
+    (∑ i, (∑ j, s * w i j * u j) * v i) =
+        s * ∑ i, ∑ j, w i j * u j * v i := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl ?_
+      intro i _
+      rw [Finset.sum_mul, Finset.mul_sum]
+      refine Finset.sum_congr rfl ?_
+      intro j _
+      simp only [mul_assoc]
+    _ = s * ∑ j, ∑ i, w i j * u j * v i := by
+      rw [Finset.sum_comm]
+    _ = s * ∑ j, u j * (∑ i, w j i * v i) := by
+      congr 1
+      refine Finset.sum_congr rfl ?_
+      intro j _
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl ?_
+      intro i _
+      rw [hw i j]
+      exact (mul_assoc _ _ _).trans (mul_left_comm _ _ _)
+
 theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [NeZero (Module.finrank ℝ E)]
@@ -302,10 +330,10 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
     (hball : closure (Metric.ball c r) ⊆
       chartTargetEuclid (I := I) (M := M) alpha)
     {u : M → ℝ}
-    (h : IsLaplacianLEDistributionalOn (I := I) g u (fun _ => 0) Set.univ)
+    (h : WeakLaplacian.IsLaplacianLEDistributionalOn (I := I) g u (fun _ => 0) Set.univ)
     (hu : Continuous u)
     (huW : DeGiorgi.MemW1p 2
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I alpha u)
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I alpha u)
       (Metric.ball c r))
     (A : DeGiorgi.EllipticCoeff
       (Module.finrank ℝ E) (Metric.ball c r))
@@ -314,7 +342,7 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
       A.a y i j =
         s * weightedInvGramOnEuclid (I := I) g alpha i j y) :
     DeGiorgi.IsSupersolution A
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I alpha u) := by
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I alpha u) := by
   classical
   let Omega : Set EuclN := Metric.ball c r
   have hOmega : IsOpen Omega := Metric.isOpen_ball
@@ -323,7 +351,7 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
   apply DeGiorgi.IsSupersolution.of_nonnegative_smooth_tests hOmega A huW
   intro hwv psi hpsi hpsi_nonneg
   let v : EuclN → ℝ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I alpha u
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I alpha u
   let K : Set EuclN := tsupport psi
   have hK_compact : IsCompact K := hpsi.2.1
   have hK_chart : K ⊆ chartTargetEuclid (I := I) (M := M) alpha :=
@@ -348,12 +376,12 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
       tsupport (q i) ⊆ K := by
     change tsupport (fun y => ∑ j : Fin (Module.finrank ℝ E),
       b i j y * euclidPartial (E := E) j psi y) ⊆ K
-    simpa using
+    exact
       tsupport_sum_subset (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
         (fun j y => b i j y * euclidPartial (E := E) j psi y)
         (isClosed_tsupport psi) (fun j _ =>
           (tsupport_mul_subset_right.trans
-            (euclidPartial_tsupport_subset (E := E) j)))
+            (TensorRegularity.Bootstrap.euclidPartial_tsupport_subset (E := E) j)))
   have hq_compact (i : Fin (Module.finrank ℝ E)) :
       HasCompactSupport (q i) :=
     HasCompactSupport.of_support_subset_isCompact hK_compact
@@ -372,38 +400,14 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
           euclidPartial (E := E) j psi y = 0 := by
         intro j
         exact image_eq_zero_of_notMem_tsupport fun hj =>
-          hy (euclidPartial_tsupport_subset (E := E) j hj)
-      simp only [q, laplacianChartTestFlux, hpartial, mul_zero, Finset.sum_const_zero]
-  have hq_eventuallyEq (i : Fin (Module.finrank ℝ E)) (y : EuclN) :
-      q i =ᶠ[𝓝 y] laplacianChartTestFlux (I := I) g alpha psi i := by
-    by_cases hy : y ∈ K
-    · have hall : ∀ᶠ z in 𝓝 y, ∀ j ∈ (Finset.univ :
-          Finset (Fin (Module.finrank ℝ E))),
-          b i j z = weightedInvGramOnEuclid (I := I) g alpha i j z := by
-        refine (Filter.eventually_all_finset Finset.univ).mpr ?_
-        intro j _
-        filter_upwards
-          [Metric.isOpen_thickening.mem_nhds
-            (Metric.self_subset_thickening (hdelta i j) K hy)] with z hz
-        exact hb_eq i j z
-          (Metric.thickening_subset_cthickening (delta i j) K hz)
-      filter_upwards [hall] with z hz
-      unfold q laplacianChartTestFlux
-      exact Finset.sum_congr rfl fun j hj => by rw [hz j hj]
-    · filter_upwards
-        [(isClosed_tsupport psi).isOpen_compl.mem_nhds hy] with z hz
-      have hpartial : ∀ j : Fin (Module.finrank ℝ E),
-          euclidPartial (E := E) j psi z = 0 := by
-        intro j
-        exact image_eq_zero_of_notMem_tsupport fun hj =>
-          hz (euclidPartial_tsupport_subset (E := E) j hj)
+          hy (TensorRegularity.Bootstrap.euclidPartial_tsupport_subset (E := E) j hj)
       simp only [q, laplacianChartTestFlux, hpartial, mul_zero, Finset.sum_const_zero]
   have hdiv_eq (i : Fin (Module.finrank ℝ E)) (y : EuclN) :
       euclidPartial (E := E) i (q i) y =
         euclidPartial (E := E) i
-          (laplacianChartTestFlux (I := I) g alpha psi i) y := by
-    rw [euclidPartial_def, euclidPartial_def,
-      (hq_eventuallyEq i y).fderiv_eq]
+          (laplacianChartTestFlux (I := I) g alpha psi i) y :=
+    congrArg (fun f : EuclN → ℝ => euclidPartial (E := E) i f y)
+      (funext (hq_eq i))
   have hdistrib := chart_divergence_test_le
     (I := I) (M := M) g alpha h hu hpsi.1 hpsi.2.1 hK_chart
       (subset_univ _) hpsi_nonneg
@@ -431,7 +435,7 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
               euclidPartial (E := E) i (q i) y = 0 := by
             intro i
             exact image_eq_zero_of_notMem_tsupport fun hi =>
-              hyK ((euclidPartial_tsupport_subset (E := E) i).trans
+              hyK ((TensorRegularity.Bootstrap.euclidPartial_tsupport_subset (E := E) i).trans
                 (hq_tsupport i) hi)
           simp only [hzero, Finset.sum_const_zero, mul_zero])
     rwa [hrestrict] at hchart_le
@@ -439,8 +443,6 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
       Integrable
         (fun y => v y * euclidPartial (E := E) i (q i) y)
         ((volume : Measure EuclN).restrict Omega) := by
-    have hv_loc : LocallyIntegrable v ((volume : Measure EuclN).restrict Omega) :=
-      hwv.memLp.locallyIntegrable (by norm_num)
     have hpartial_cont : Continuous (euclidPartial (E := E) i (q i)) :=
       (euclidPartial_contDiff (E := E) (hq_smooth i) i).continuous
     have hpartial_compact :
@@ -449,17 +451,18 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
         (fun y => (fderiv ℝ (q i) y) (EuclideanSpace.single i (1 : ℝ)))
       exact HasCompactSupport.fderiv_apply ℝ (hq_compact i)
         (EuclideanSpace.single i (1 : ℝ))
-    simpa [smul_eq_mul] using
-      hv_loc.integrable_smul_right_of_hasCompactSupport
-        hpartial_cont hpartial_compact
+    have hf_loc : LocallyIntegrable v ((volume : Measure EuclN).restrict Omega) :=
+      hwv.memLp.locallyIntegrable (by norm_num)
+    simpa only [smul_eq_mul] using
+      hf_loc.integrable_smul_right_of_hasCompactSupport hpartial_cont hpartial_compact
   have hright_int (i : Fin (Module.finrank ℝ E)) :
       Integrable (fun y => hwv.weakGrad y i * q i y)
         ((volume : Measure EuclN).restrict Omega) := by
-    have hw_loc : LocallyIntegrable (fun y => hwv.weakGrad y i)
+    have hf_loc : LocallyIntegrable (fun y => hwv.weakGrad y i)
         ((volume : Measure EuclN).restrict Omega) :=
       (hwv.weakGrad_component_memLp i).locallyIntegrable (by norm_num)
-    simpa [smul_eq_mul] using
-      hw_loc.integrable_smul_right_of_hasCompactSupport
+    simpa only [smul_eq_mul] using
+      hf_loc.integrable_smul_right_of_hasCompactSupport
         (hq_smooth i).continuous (hq_compact i)
   have hibp (i : Fin (Module.finrank ℝ E)) :
       (∫ y in Omega, v y * euclidPartial (E := E) i (q i) y
@@ -476,44 +479,25 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
         -∫ y in Omega,
           ∑ i : Fin (Module.finrank ℝ E), hwv.weakGrad y i * q i y
           ∂(volume : Measure EuclN) := by
-    calc
-      (∫ y in Omega, v y *
-          (∑ i : Fin (Module.finrank ℝ E),
-            euclidPartial (E := E) i (q i) y)
-          ∂(volume : Measure EuclN)) =
-          ∑ i : Fin (Module.finrank ℝ E),
-            ∫ y in Omega, v y * euclidPartial (E := E) i (q i) y
-              ∂(volume : Measure EuclN) := by
-                rw [show (fun y => v y *
-                    (∑ i : Fin (Module.finrank ℝ E),
-                      euclidPartial (E := E) i (q i) y)) =
-                    fun y => ∑ i : Fin (Module.finrank ℝ E),
-                      v y * euclidPartial (E := E) i (q i) y by
-                  funext y
-                  rw [Finset.mul_sum]]
-                exact integral_finsetSum
-                  (μ := (volume : Measure EuclN).restrict Omega)
-                  Finset.univ fun i _ => hleft_int i
-      _ = ∑ i : Fin (Module.finrank ℝ E),
-          -∫ y in Omega, hwv.weakGrad y i * q i y
-            ∂(volume : Measure EuclN) :=
-        Finset.sum_congr rfl fun i _ => hibp i
-      _ = -(∑ i : Fin (Module.finrank ℝ E),
-          ∫ y in Omega, hwv.weakGrad y i * q i y
-            ∂(volume : Measure EuclN)) := by
-        rw [Finset.sum_neg_distrib]
-      _ = -∫ y in Omega,
-          ∑ i : Fin (Module.finrank ℝ E), hwv.weakGrad y i * q i y
-          ∂(volume : Measure EuclN) := by
-        rw [integral_finsetSum
-          (μ := (volume : Measure EuclN).restrict Omega)
-          Finset.univ fun i _ => hright_int i]
+    rw [show (fun y => v y *
+        (∑ i : Fin (Module.finrank ℝ E),
+          euclidPartial (E := E) i (q i) y)) =
+        (fun y => ∑ i : Fin (Module.finrank ℝ E),
+          v y * euclidPartial (E := E) i (q i) y) from
+      funext fun y => Finset.mul_sum _ _ _]
+    rw [integral_finsetSum
+      (μ := (volume : Measure EuclN).restrict Omega)
+      Finset.univ fun i _ => hleft_int i]
+    simp_rw [hibp]
+    rw [Finset.sum_neg_distrib, integral_finsetSum
+      (μ := (volume : Measure EuclN).restrict Omega)
+      Finset.univ fun i _ => hright_int i]
   have henergy :
       0 ≤ ∫ y in Omega,
         ∑ i : Fin (Module.finrank ℝ E), hwv.weakGrad y i * q i y
         ∂(volume : Measure EuclN) := by
     rw [hibp_sum] at hdiv_le
-    linarith
+    exact neg_nonpos.mp hdiv_le
   let hpsi_w : DeGiorgi.MemW1pWitness 2 psi Omega :=
     DeGiorgi.smoothTestWitness hOmega hpsi
   have hbilin_eq :
@@ -530,56 +514,44 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
       intro a b
       simpa using (RCLike.inner_apply' a b)
     simp only [DeGiorgi.bilinFormIntegrandOfCoeff, PiLp.inner_apply,
-      DeGiorgi.matMulE_apply, Matrix.mulVec, dotProduct, hscalar,
-      hpsi_w, DeGiorgi.smoothTestWitness, DeGiorgi.smoothGradField]
-    simp_rw [hA y hy_ball]
-    simp_rw [hq_eq]
-    unfold laplacianChartTestFlux
+      DeGiorgi.matMulE_apply, Matrix.mulVec, dotProduct, hscalar]
+    change (∑ i : Fin (Module.finrank ℝ E),
+      (∑ j : Fin (Module.finrank ℝ E), A.a y i j * hwv.weakGrad y j) *
+        euclidPartial (E := E) i psi y) =
+      s * ∑ i : Fin (Module.finrank ℝ E), hwv.weakGrad y i * q i y
     calc
       (∑ i : Fin (Module.finrank ℝ E),
-          (∑ j : Fin (Module.finrank ℝ E),
-            s * weightedInvGramOnEuclid (I := I) g alpha i j y *
-              hwv.weakGrad y j) * euclidPartial (E := E) i psi y) =
-          s * ∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g alpha i j y *
-                hwv.weakGrad y j * euclidPartial (E := E) i psi y := by
-            simp_rw [Finset.sum_mul, Finset.mul_sum]
-            ring_nf
-      _ = s * ∑ j : Fin (Module.finrank ℝ E),
-            ∑ i : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g alpha i j y *
-                hwv.weakGrad y j * euclidPartial (E := E) i psi y := by
-            rw [Finset.sum_comm]
-      _ = s * ∑ j : Fin (Module.finrank ℝ E),
-            ∑ i : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g alpha j i y *
-                hwv.weakGrad y j * euclidPartial (E := E) i psi y := by
-            congr 1
-            refine Finset.sum_congr rfl ?_
-            intro j _
-            refine Finset.sum_congr rfl ?_
-            intro i _
-            rw [weightedInvGramOnEuclid_symm_of_mem (I := I) g alpha i j
-              (hOmega_chart hy)]
-      _ = s * ∑ j : Fin (Module.finrank ℝ E),
-            hwv.weakGrad y j *
-              (∑ i : Fin (Module.finrank ℝ E),
-                weightedInvGramOnEuclid (I := I) g alpha j i y *
-                  euclidPartial (E := E) i psi y) := by
-            congr 1
-            refine Finset.sum_congr rfl ?_
-            intro j _
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl ?_
-            intro i _
-            ring
+          (∑ j : Fin (Module.finrank ℝ E), A.a y i j * hwv.weakGrad y j) *
+            euclidPartial (E := E) i psi y) =
+          ∑ i : Fin (Module.finrank ℝ E),
+            (∑ j : Fin (Module.finrank ℝ E),
+              s * weightedInvGramOnEuclid (I := I) g alpha i j y *
+                hwv.weakGrad y j) * euclidPartial (E := E) i psi y := by
+        refine Finset.sum_congr rfl ?_
+        intro i _
+        apply congrArg (fun t : ℝ => t * euclidPartial (E := E) i psi y)
+        exact Finset.sum_congr rfl fun j _ =>
+          congrArg (fun t : ℝ => t * hwv.weakGrad y j) (hA y hy_ball i j)
+      _ = s * ∑ j : Fin (Module.finrank ℝ E), hwv.weakGrad y j *
+          (∑ i : Fin (Module.finrank ℝ E),
+            weightedInvGramOnEuclid (I := I) g alpha j i y *
+              euclidPartial (E := E) i psi y) :=
+        sum_mul_sum_symm s
+          (fun i j => weightedInvGramOnEuclid (I := I) g alpha i j y)
+          (fun j => hwv.weakGrad y j) (fun i => euclidPartial (E := E) i psi y)
+          (fun i j => weightedInvGramOnEuclid_symm_of_mem (I := I) g alpha i j
+            (hOmega_chart hy))
+      _ = s * ∑ j : Fin (Module.finrank ℝ E), hwv.weakGrad y j * q j y := by
+        apply congrArg (fun t : ℝ => s * t)
+        refine Finset.sum_congr rfl ?_
+        intro j _
+        exact congrArg (fun t : ℝ => hwv.weakGrad y j * t) (hq_eq j y).symm
   have hnonneg : 0 ≤ DeGiorgi.bilinFormOfCoeff A hwv hpsi_w := by
     rw [hbilin_eq]
     exact mul_nonneg hs.le henergy
   simpa only [hpsi_w] using hnonneg
 
-end DistributionalSupersolution
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic

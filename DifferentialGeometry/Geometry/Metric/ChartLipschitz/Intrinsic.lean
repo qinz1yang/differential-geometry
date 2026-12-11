@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import Mathlib.Topology.EMetricSpace.Lipschitz
+module
 
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ChartLipschitz
 
 open Bundle Manifold
 open scoped ContDiff ENNReal NNReal
@@ -24,7 +27,7 @@ theorem locallyLipschitzOn_comp_extChartAt_symm_of_edist_le
   let _ : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
   intro y hy
-  obtain ⟨C, s, hs, hC⟩ := chart_inv_edist_le (I := I) α hy
+  obtain ⟨C, s, hs, hC⟩ := Comparison.Distance.chart_inv_edist_le (I := I) α hy
   refine ⟨L * C, s, hs, ?_⟩
   intro z hz w hw
   have hCzw : riemannianEDistOf g ((extChartAt I α).symm z)
@@ -38,6 +41,6 @@ theorem locallyLipschitzOn_comp_extChartAt_symm_of_edist_le
     _ = ((L * C : ℝ≥0) : ℝ≥0∞) * edist z w := by
       rw [ENNReal.coe_mul, mul_assoc]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ChartLipschitz
 
 end

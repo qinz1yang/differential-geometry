@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+
+public section
 
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
-open DifferentialGeometry.Geometry.Riemannian
 open scoped ENNReal Manifold ContDiff Topology Bundle
 
 namespace DifferentialGeometry
@@ -13,8 +15,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem eventually_riemannianEDistOf_le_mul_abs_sub
     (g : ℝ → SmoothRiemannianMetric I M) {K : Set ℝ} {τ : ℝ}
     (hK : K ∈ 𝓝 τ) (hG : Continuous (metricTimeBundleQuad (I := I) g K))
@@ -122,8 +124,8 @@ theorem eventually_riemannianEDistOf_le_mul_abs_sub
         (mfderiv 𝓘(ℝ, ℝ) I x u 1) (mfderiv 𝓘(ℝ, ℝ) I x u 1))) volume c d := by
       apply IntegrableOn.intervalIntegrable
       rw [uIcc_of_le hcd]
-      exact Geodesic.speedSqrt_integrableOn_Icc_of_C1 (g s) hcd hcurve
-    have hlen : Variation.arcLength (I := I) (g s) x c d ≤ C * (d - c) := by
+      exact DifferentialGeometry.Geometry.Comparison.Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (g s) hcd hcurve
+    have hlen : DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) (g s) x c d ≤ C * (d - c) := by
       have hmono := intervalIntegral.integral_mono_on hcd hspeedInt
         intervalIntegrable_const (fun u hu ↦ hpoint u (hsub hu))
       rw [intervalIntegral.integral_const, smul_eq_mul] at hmono

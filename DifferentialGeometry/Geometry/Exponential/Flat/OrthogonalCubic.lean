@@ -1,15 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.ComputeDegree
-import Mathlib.Tactic.Ring
+module
 
-/-!
-The characteristic polynomial of a real oriented orthogonal three-matrix is determined by
-its trace. Its inverse is its transpose, so characteristic-polynomial reversal fixes the
-middle coefficients. Cayley–Hamilton gives actual third, fourth and sixth powers in the
-three interior integral trace cases, without a finite-order or classification premise.
--/
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.ComputeDegree
+public import Mathlib.Tactic.Ring
+
+public section
 
 set_option autoImplicit false
 
@@ -17,7 +14,7 @@ noncomputable section
 
 open Polynomial
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem orthogonal_charpoly_cubic (A : Matrix (Fin 3) (Fin 3) ℝ)
     (ho : A.transpose * A = 1) (hd : A.det = 1) :
@@ -79,4 +76,4 @@ theorem orthogonal_trace_two_pow (A : Matrix (Fin 3) (Fin 3) ℝ)
   rw [hp] at ha
   exact sub_eq_zero.mp (by simpa using ha)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

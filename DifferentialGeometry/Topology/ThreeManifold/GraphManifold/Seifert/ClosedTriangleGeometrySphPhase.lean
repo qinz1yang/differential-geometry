@@ -1,40 +1,24 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphMoebius
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphData
+module
 
-/-!
-# The fibre phase of a closed triangle block on a spherical base
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Bounds
 
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §4, with
-review 32 §5). The spherical gauge at a vertex `v` is the real function
-`psi v z = -arg (1 + v̄ z)`, the fibre shift of the recentring isometry of the round sphere
-(`recentreInvS3`); it is smooth where `1 + v̄ z` lies in the slit plane. The phase of a
-`SphPhaseData` (twists `kⱼ`, signed fibre step `ℓ`, inner vertices `v₁`, `v₂`) is the flat phase
-of B3 with connection curvature `0` (`flatPart`, the cut-offs and `φ` terms) plus the gauge term
-`(2π/ℓ)(χ₁ ψ₁ + χ₂ ψ₂)`. The wall rules are exact identities: walls `1`, `0` from the reflection
-rules of the gauge (`theta_wallOne`, `theta_wallZero`), wall `2` from the real closing identity
-`ψ₁ z + ψ₁ z' - ψ₂ z - ψ₂ z' = ℓ e` taken as a hypothesis (`theta_wallTwo`); the vertex formulas
-`theta_vertexOne`, `theta_vertexTwo`, `theta_outer` carry the gauge of their vertex only.
-
-For a spherical shape the excess formula `1 + v₂ v₁ = (sin θ₃ / cos (S - θ₃)) e^{i(S - π/2)}`,
-`S = (θ₁ + θ₂ + θ₃)/2`, gives `2 arg (1 + v₂ v₁) = θ₁ + θ₂ + θ₃ - π`
-(`two_mul_arg_one_add_vertexTwo_mul_vertexOne`): the value of the closing identity.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-namespace Sph
+
+
 
 def psiS (v z : ℂ) : ℝ := -arg (1 + conj v * z)
 
@@ -53,7 +37,7 @@ theorem psiS_refl_one {v z : ℂ} {r θ : ℝ} (hv : v = r * exp (θ * I))
   unfold psiS
   set E := exp ((θ : ℂ) * I) with hEdef
   have hE : conj E * E = 1 := by
-    rw [mul_comm, mul_conj, normSq_eq_norm_sq, hEdef, norm_exp_ofReal_mul_I]
+    rw [mul_comm, mul_conj, normSq_eq_norm_sq, hEdef, _root_.Complex.norm_exp_ofReal_mul_I]
     norm_num
   have h2 : exp (2 * (θ : ℂ) * I) = E * E := by
     rw [hEdef, ← exp_add]
@@ -70,7 +54,7 @@ theorem contDiffAt_psiS (v : ℂ) {z : ℂ} (hz : 1 + conj v * z ∈ slitPlane) 
     ContDiffAt ℝ ∞ (psiS v) z := by
   have h1 : ContDiff ℝ ∞ (fun z : ℂ => 1 + conj v * z) :=
     contDiff_const.add (contDiff_const.mul contDiff_id)
-  exact ((GC.Geometry.contDiffAt_arg hz).comp z h1.contDiffAt).neg
+  exact ((DifferentialGeometry.Topology.contDiffAt_arg_of_mem_slitPlane hz).comp z h1.contDiffAt).neg
 
 structure SphPhaseData where
   k₁ : ℝ
@@ -88,7 +72,7 @@ def e : ℝ := -(P.k₁ + P.k₂ + P.k₃)
 
 def flatPart : PhaseData := ⟨P.k₁, P.k₂, P.k₃, 0, P.ℓ, P.v₁, P.v₂⟩
 
-def gauge (z u : ℂ) : ℝ :=
+protected def gauge (z u : ℂ) : ℝ :=
   2 * Real.pi / P.ℓ * (PhaseData.chiOne u * psiS P.v₁ z + PhaseData.chiTwo u * psiS P.v₂ z)
 
 def theta (z u : ℂ) : ℝ := P.flatPart.theta z u + P.gauge z u
@@ -104,7 +88,7 @@ theorem theta_wallOne {z z' u : ℂ} (h : 3 / 2 < u.re) (hψ : psiS P.v₁ z' = 
     neg_zero])
   have hs : PhaseData.step u = 1 := PhaseData.step_eq_one (by linarith)
   have h2 : PhaseData.chiTwo u = 0 := by simp [PhaseData.chiTwo, hs]
-  unfold theta gauge
+  unfold theta SphPhaseData.gauge
   rw [PhaseData.chiOne_conj, PhaseData.chiTwo_conj, h2, hψ]
   rw [flatPart_e] at hf
   linear_combination hf
@@ -115,7 +99,7 @@ theorem theta_wallZero {z z' u : ℂ} (h : u.re < -(3 / 2)) (hψ : psiS P.v₂ z
     neg_zero])
   have hs : PhaseData.step u = 0 := PhaseData.step_eq_zero (by linarith)
   have h1 : PhaseData.chiOne u = 0 := by simp [PhaseData.chiOne, hs]
-  unfold theta gauge
+  unfold theta SphPhaseData.gauge
   rw [PhaseData.chiOne_conj, PhaseData.chiTwo_conj, h1, hψ]
   have hf' : P.flatPart.theta z u + P.flatPart.theta z' (conj u) =
       2 * Real.pi * (P.k₁ + P.k₂) := hf
@@ -139,7 +123,7 @@ theorem theta_wallTwo {z z' u : ℂ} (h1 : -(3 / 2) < u.re) (h2 : u.re < 3 / 2)
   have hc1 : PhaseData.chiOne u = PhaseData.step u := by simp [PhaseData.chiOne, he]
   have hc2 : PhaseData.chiTwo u = 1 - PhaseData.step u := by simp [PhaseData.chiTwo, he]
   have hl : PhaseData.lam u = -Real.pi * PhaseData.step u := by simp [PhaseData.lam, hc]
-  unfold theta gauge
+  unfold theta SphPhaseData.gauge
   rw [flat_theta, flat_theta, PhaseData.chi_conj, PhaseData.chiOne_conj, PhaseData.chiTwo_conj,
     PhaseData.lam_conj, hc, hl, hc1, hc2,
     phaseArg_conj_of_gt (show u.re < ((3 / 2 : ℝ) : ℝ) by linarith),
@@ -172,7 +156,7 @@ theorem theta_vertexOne {z u w : ℂ} {p : ℕ} (hu : u = 3 / 2 + w ^ p / 2) (hw
     nlinarith [norm_nonneg u]
   have hs : PhaseData.step u = 1 := PhaseData.step_eq_one hre
   have he : PhaseData.eta u = 1 := PhaseData.eta_eq_one hns
-  unfold theta gauge
+  unfold theta SphPhaseData.gauge
   rw [hf, flatPart_psi, flatPart_e]
   simp only [PhaseData.chiOne, PhaseData.chiTwo, hs, he]
   change P.k₁ * (p * arg w) + 2 * Real.pi / P.ℓ * 0 + P.k₂ * phaseArg (-(3 / 2)) u -
@@ -201,7 +185,7 @@ theorem theta_vertexTwo {z u w : ℂ} {p : ℕ} (hu : u = -(3 / 2) + w ^ p / 2) 
     nlinarith [norm_nonneg u]
   have hs : PhaseData.step u = 0 := PhaseData.step_eq_zero hre
   have he : PhaseData.eta u = 1 := PhaseData.eta_eq_one hns
-  unfold theta gauge
+  unfold theta SphPhaseData.gauge
   rw [hf, flatPart_psi]
   simp only [PhaseData.chiOne, PhaseData.chiTwo, hs, he]
   change P.k₂ * (p * arg w) + 2 * Real.pi / P.ℓ * 0 + P.k₁ * phaseArg (3 / 2) u + _ = _
@@ -211,7 +195,7 @@ theorem theta_outer {z u : ℂ} (h : 9 ≤ normSq u) :
     P.theta z u = -(P.k₃ * phaseArg 0 u) - Real.pi * P.e := by
   have hf := P.flatPart.theta_outer (z := z) h
   have he : PhaseData.eta u = 0 := PhaseData.eta_eq_zero (by linarith)
-  unfold theta gauge
+  unfold theta SphPhaseData.gauge
   rw [hf, flatPart_e]
   simp only [PhaseData.chiOne, PhaseData.chiTwo, he]
   change -(P.k₃ * phaseArg 0 u) - Real.pi * P.e + _ = _
@@ -229,35 +213,16 @@ theorem contDiffAt_theta {z₀ u₀ : ℂ} (h1 : u₀ ∈ phaseDomain (3 / 2))
   have he' : ContDiffAt ℝ ∞ (fun x : ℂ × ℂ => PhaseData.eta x.2) (z₀, u₀) := he
   have hs' : ContDiffAt ℝ ∞ (fun x : ℂ × ℂ => PhaseData.step x.2) (z₀, u₀) := hs
   have hg : ContDiffAt ℝ ∞ (fun x : ℂ × ℂ => P.gauge x.1 x.2) (z₀, u₀) := by
-    unfold gauge PhaseData.chiOne PhaseData.chiTwo
+    unfold SphPhaseData.gauge PhaseData.chiOne PhaseData.chiTwo
     exact contDiffAt_const.mul (((he'.mul hs').mul hψ1).add
       ((he'.mul (contDiffAt_const.sub hs')).mul hψ2))
   exact hf.add hg
 
 end SphPhaseData
 
-theorem θ_pos_le (p : ℕ) (hp : 2 ≤ p) : 0 < Real.pi / p ∧ Real.pi / p ≤ Real.pi / 2 := by
-  have hp' : (2 : ℝ) ≤ p := by exact_mod_cast hp
-  refine ⟨div_pos Real.pi_pos (by linarith), ?_⟩
-  exact div_le_div_of_nonneg_left Real.pi_pos.le (by norm_num) hp'
-
 section Excess
 
 variable (σ : CompactShape)
-
-theorem sum_θ_gt_of_sph (hσ : σ.curv = .spherical) : Real.pi < σ.θ₁ + σ.θ₂ + σ.θ₃ := by
-  have hs : 1 < (1 / σ.p₁ + 1 / σ.p₂ + 1 / σ.p₃ : ℝ) := by
-    rcases σ.angle_cond with ⟨h', -⟩ | ⟨h', -⟩ | ⟨-, hs⟩
-    · rw [hσ] at h'
-      exact absurd h' (by decide)
-    · rw [hσ] at h'
-      exact absurd h' (by decide)
-    · exact hs
-  have e : σ.θ₁ + σ.θ₂ + σ.θ₃ = Real.pi * (1 / σ.p₁ + 1 / σ.p₂ + 1 / σ.p₃) := by
-    simp only [CompactShape.θ₁, CompactShape.θ₂, CompactShape.θ₃]
-    ring
-  rw [e]
-  nlinarith [Real.pi_pos]
 
 theorem sideTan_sq_sph (hσ : σ.curv = .spherical) (a b c : ℝ) (ha : 0 < a)
     (ha' : a ≤ Real.pi / 2) (hb : 0 < b) (hb' : b ≤ Real.pi / 2) (hc : 0 < c)
@@ -309,16 +274,16 @@ theorem sideTan_sq_sph (hσ : σ.curv = .spherical) (a b c : ℝ) (ha : 0 < a)
 
 theorem two_mul_arg_one_add_vertexTwo_mul_vertexOne (hσ : σ.curv = .spherical) :
     2 * arg (1 + σ.vertexTwo * σ.vertexOne) = σ.θ₁ + σ.θ₂ + σ.θ₃ - Real.pi := by
-  obtain ⟨h1, h1'⟩ := θ_pos_le σ.p₁ σ.two_le_p₁
-  obtain ⟨h2, h2'⟩ := θ_pos_le σ.p₂ σ.two_le_p₂
-  obtain ⟨h3, h3'⟩ := θ_pos_le σ.p₃ σ.two_le_p₃
+  obtain ⟨h1, h1'⟩ := DifferentialGeometry.Analysis.pi_div_pos_le_half σ.p₁ σ.two_le_p₁
+  obtain ⟨h2, h2'⟩ := DifferentialGeometry.Analysis.pi_div_pos_le_half σ.p₂ σ.two_le_p₂
+  obtain ⟨h3, h3'⟩ := DifferentialGeometry.Analysis.pi_div_pos_le_half σ.p₃ σ.two_le_p₃
   change 0 < σ.θ₁ at h1
   change σ.θ₁ ≤ Real.pi / 2 at h1'
   change 0 < σ.θ₂ at h2
   change σ.θ₂ ≤ Real.pi / 2 at h2'
   change 0 < σ.θ₃ at h3
   change σ.θ₃ ≤ Real.pi / 2 at h3'
-  have hsum := sum_θ_gt_of_sph σ hσ
+  have hsum := CompactShape.θ_sum_of_sph σ hσ
   set S := (σ.θ₁ + σ.θ₂ + σ.θ₃) / 2 with hS
   have hcS : Real.cos S < 0 :=
     Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith) (by linarith [Real.pi_pos])
@@ -368,8 +333,8 @@ theorem two_mul_arg_one_add_vertexTwo_mul_vertexOne (hσ : σ.curv = .spherical)
 
 end Excess
 
-end Sph
 
-end ClosedTriangle
 
-end GC.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

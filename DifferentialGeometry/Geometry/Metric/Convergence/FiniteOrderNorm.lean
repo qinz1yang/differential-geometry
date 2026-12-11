@@ -1,19 +1,21 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import Mathlib.Basic.ENNReal.BigOperators
-import Mathlib.Data.Nat.Factorial.Basic
+module
+
+public import Mathlib.Basic.ENNReal.BigOperators
+public import Mathlib.Data.Nat.Factorial.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open scoped Manifold ContDiff ENNReal BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
-
-local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -35,7 +37,7 @@ def metricCkENormOn (K : Set M) (p : ℕ)
     metricCkENormOn (I := I) K p g g gRef = 0 := by
   have hzero (a : ℕ) (x : M) : metricDerivNorm (I := I) a g g gRef x = 0 := by
     unfold metricDerivNorm metricDiffCovDerivAt
-    rw [sub_self, (Tensor0SBundle.normSq0S_eq_zero_iff gRef x (a + 2) 0).mpr rfl,
+    rw [sub_self, (TensorInner.FiberMetric.normSq0S_eq_zero_iff gRef x (a + 2) 0).mpr rfl,
       Real.sqrt_zero]
   simp [metricCkENormOn, hzero]
 
@@ -47,15 +49,6 @@ theorem metricCkENormOn_mono_set {K L : Set M} (hKL : K ⊆ L) (p : ℕ)
   intro a _
   apply mul_le_mul_right
   exact iSup_le fun x => iSup_le fun hx => le_iSup_of_le x (le_iSup_of_le (hKL hx) le_rfl)
-
-theorem metricCkENormOn_mono_order (K : Set M) {p q : ℕ} (hpq : p ≤ q)
-    (g₁ g₂ gRef : SmoothRiemannianMetric I M) :
-    metricCkENormOn (I := I) K p g₁ g₂ gRef ≤
-      metricCkENormOn (I := I) K q g₁ g₂ gRef := by
-  apply Finset.sum_le_sum_of_subset_of_nonneg
-  · exact Finset.range_mono (Nat.add_le_add_right hpq 1)
-  · intro _ _ _
-    exact zero_le
 
 theorem weighted_metricDerivNorm_le_metricCkENormOn
     (K : Set M) (p : ℕ) (g₁ g₂ gRef : SmoothRiemannianMetric I M)
@@ -92,4 +85,4 @@ theorem metricDerivNorm_zero_lt_of_metricCkENormOn_lt
   exact (ENNReal.ofReal_lt_ofReal_iff hε).mp
     ((metricDerivNorm_zero_le_metricCkENormOn K p g₁ g₂ gRef hx).trans_lt hsmall)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

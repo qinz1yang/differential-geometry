@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+
+public section
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
 namespace DifferentialGeometry.Geometry.Curvature
 

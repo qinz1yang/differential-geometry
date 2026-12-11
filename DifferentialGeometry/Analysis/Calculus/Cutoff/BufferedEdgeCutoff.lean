@@ -1,31 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
-import Mathlib.Analysis.Calculus.MeanValue
+module
 
-/-!
-# CFS23: a uniform buffered edge cutoff
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
 
-Blueprint `master207B.tex`, CFS23 (`prop:fibration-uniform-edge-cutoff`, lines 3353–3476), in the
-explicit finite-index form of external review 39, §5.3. It reuses the CFS22 kernel
-(`UniformAxisCutoff.lean`): the ramps `χ_{a,b} = cfsRamp χ a b` and the axis gates
-`a_i = cfsAxisGate χ Δ R_i u_i v_i`.
-
-New objects (all on an arbitrary real normed space `H`):
-* `cfsTrunc`: the truncation `T(s) = s · χ_{1/16,1/8}(s)`;
-* `cfsAxisRatioFactor`: the ratio factor `q(‖u‖/(ℓ v)) = 1 − χ_{6.2,6.8}(‖u‖/(ℓ v))`;
-* `cfsEdgeGate`: `B_E = χ_{1/8,1/4}(x'' / x_ρ) · q(‖x'‖/(Δ x''))`;
-* `cfsTruncAggregate`: `Z = χ_{1/2,1}(Σ_i T(v_i / R_i))`;
-* `cfsEdgeDefect`: `d_i = (v_i / R_i) Z − x'' / x_ρ`;
-* `cfsBufferedEdgeCutoff`: `ψ_e = χ_{1/4,1/2}(Σ_i a_i (B_E + χ_{1/8,1/4}(d_i)))`.
-
-Main theorem `cfs23_row`: under the CFS22 data minus its one-axis plateau hypothesis, plus the
-scale functional `x_ρ` with `x_ρ(F p) = ρ(p)`, the variable edge block `(x', x'')` with
-`(‖x'(F p)‖, x''(F p)) = (ρ t z₀, ρ z₀)` on `D = ⋃ U_i`, `z₀ = h(t/Δ) χ_{1/2,1}(Σ ζ_i)`, and the
-joint edge identity `ζ_i = 1 − χ_{8,9}(t/Δ)` where `|η_i| < 8Δ` on `U_i`, the cutoff `ψ_e` is
-smooth on `O = {x_ρ > 0}` with values in `[0, 1]`, equals one at `f(p)` on the joint inner region
-`{|η_i| < 6Δ, t < 6Δ}`, vanishes near `f(p)` off the joint outer region `{|η_i| < 7Δ, t < 7Δ}`
-(closed support), and has `‖Dψ_e‖ ≤ C₀/ρ(p)` at every point of the segment from `F(p)` to `f(p)`,
-which lies in `O`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -34,18 +12,11 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff BigOperators
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Analysis.Calculus.Cutoff
 
 section RealProfiles
 
 variable {χ : ℝ → ℝ}
-
-/-- Mean value bound for a real function with a bounded derivative. -/
-theorem cfs_abs_sub_le_of_abs_deriv_le {g : ℝ → ℝ} (hg : Differentiable ℝ g) {C : ℝ}
-    (hC : ∀ s, |deriv g s| ≤ C) (a b : ℝ) : |g a - g b| ≤ C * |a - b| := by
-  have h := Convex.norm_image_sub_le_of_norm_deriv_le (s := univ) (fun x _ => hg x)
-    (fun x _ => by rw [Real.norm_eq_abs]; exact hC x) convex_univ (mem_univ b) (mem_univ a)
-  simpa [Real.norm_eq_abs] using h
 
 theorem cfsRamp_mem_Icc (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (a b t : ℝ) :
     cfsRamp χ a b t ∈ Icc (0 : ℝ) 1 :=
@@ -57,9 +28,12 @@ theorem cfsRamp_monotone (hχmono : Monotone χ) {a b : ℝ} (hab : a < b) :
 
 theorem abs_cfsRamp_sub_le (hχ : ContDiff ℝ ∞ χ) {P : ℝ} (hP : ∀ t, |deriv χ t| ≤ P) {a b : ℝ}
     (hab : a < b) (s t : ℝ) :
-    |cfsRamp χ a b s - cfsRamp χ a b t| ≤ P / (b - a) * |s - t| :=
-  cfs_abs_sub_le_of_abs_deriv_le (fun x => (hasDerivAt_cfsRamp hχ a b x).differentiableAt)
-    (abs_deriv_cfsRamp_le hχ hP hab) s t
+    |cfsRamp χ a b s - cfsRamp χ a b t| ≤ P / (b - a) * |s - t| := by
+  have h := Convex.norm_image_sub_le_of_norm_deriv_le (s := univ)
+    (fun x _ => (hasDerivAt_cfsRamp hχ a b x).differentiableAt)
+    (fun x _ => by rw [Real.norm_eq_abs]; exact abs_deriv_cfsRamp_le hχ hP hab x)
+    convex_univ (mem_univ t) (mem_univ s)
+  simpa [Real.norm_eq_abs] using h
 
 theorem cfsRamp_comp_eventually_zero {H : Type*} [TopologicalSpace H] (hχ0 : ∀ t ≤ 0, χ t = 0)
     {a b : ℝ} (hab : a < b) {g : H → ℝ} {z : H} (hg : ContinuousAt g z) (h : g z < a) :
@@ -67,7 +41,6 @@ theorem cfsRamp_comp_eventually_zero {H : Type*} [TopologicalSpace H] (hχ0 : �
   filter_upwards [hg.eventually (gt_mem_nhds h)] with w hw
   exact cfsRamp_eq_zero hχ0 hab hw.le
 
-/-- The truncation `T(s) = s · χ_{1/16,1/8}(s)`. -/
 def cfsTrunc (χ : ℝ → ℝ) (s : ℝ) : ℝ := s * cfsRamp χ (1 / 16) (1 / 8) s
 
 theorem contDiff_cfsTrunc (hχ : ContDiff ℝ ∞ χ) : ContDiff ℝ ∞ (cfsTrunc χ) :=
@@ -137,9 +110,12 @@ theorem abs_deriv_cfsTrunc_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, �
 theorem abs_cfsTrunc_sub_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ}
     (hP : ∀ t, |deriv χ t| ≤ P) (a b : ℝ) :
-    |cfsTrunc χ a - cfsTrunc χ b| ≤ (1 + 2 * P) * |a - b| :=
-  cfs_abs_sub_le_of_abs_deriv_le ((contDiff_cfsTrunc hχ).differentiable (by simp))
-    (abs_deriv_cfsTrunc_le hχ hχ0 hχ1 hχI hP) a b
+    |cfsTrunc χ a - cfsTrunc χ b| ≤ (1 + 2 * P) * |a - b| := by
+  have h := Convex.norm_image_sub_le_of_norm_deriv_le (s := univ)
+    (fun x _ => (contDiff_cfsTrunc hχ).differentiable (by simp) x)
+    (fun x _ => by rw [Real.norm_eq_abs]; exact abs_deriv_cfsTrunc_le hχ hχ0 hχ1 hχI hP x)
+    convex_univ (mem_univ b) (mem_univ a)
+  simpa [Real.norm_eq_abs] using h
 
 end RealProfiles
 
@@ -147,7 +123,6 @@ section Product
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- Product rule bound for real functions. -/
 theorem cfs_norm_fderiv_mul_le {c d : H → ℝ} {z : H} (hc : DifferentiableAt ℝ c z)
     (hd : DifferentiableAt ℝ d z) {A B A' B' : ℝ} (hcA : |c z| ≤ A) (hdB : |d z| ≤ B)
     (hc' : ‖fderiv ℝ c z‖ ≤ A') (hd' : ‖fderiv ℝ d z‖ ≤ B') :
@@ -160,7 +135,6 @@ theorem cfs_norm_fderiv_mul_le {c d : H → ℝ} {z : H} (hc : DifferentiableAt 
         exact add_le_add (mul_le_mul hcA hd' (norm_nonneg _) ((abs_nonneg _).trans hcA))
           (mul_le_mul hdB hc' (norm_nonneg _) ((abs_nonneg _).trans hdB))
 
-/-- Chain rule bound for a ramp after a real function. -/
 theorem cfs_norm_fderiv_ramp_comp_le {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) {P : ℝ}
     (hP : ∀ t, |deriv χ t| ≤ P) {a b : ℝ} (hab : a < b) {g : H → ℝ} {z : H}
     (hg : DifferentiableAt ℝ g z) {B : ℝ} (hB : ‖fderiv ℝ g z‖ ≤ B) :
@@ -177,7 +151,6 @@ theorem cfs_differentiableAt_div {c d : H → ℝ} {z : H} (hc : DifferentiableA
   have h := hc.fun_mul (hd.fun_inv hx)
   simpa only [div_eq_mul_inv] using h
 
-/-- Quotient rule bound for a real function over a positive continuous linear functional. -/
 theorem cfs_norm_fderiv_div_clm_le {c : H → ℝ} {z : H} (hc : DifferentiableAt ℝ c z)
     (L : H →L[ℝ] ℝ) (hLz : 0 < L z) {A A' K : ℝ} (hcA : |c z| ≤ A)
     (hc' : ‖fderiv ℝ c z‖ ≤ A') (hL : ‖L‖ ≤ K) :
@@ -203,7 +176,6 @@ section RatioFactor
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- The ratio factor `q(‖u‖/(ℓ v)) = 1 − χ_{6.2,6.8}(‖u‖/(ℓ v))` of the CFS22/CFS23 gates. -/
 def cfsAxisRatioFactor (χ : ℝ → ℝ) (ℓ : ℝ) (u : H →L[ℝ] E) (v : H →L[ℝ] ℝ) (z : H) : ℝ :=
   1 - cfsRamp χ (31 / 5) (34 / 5) (‖u z‖ / (ℓ * v z))
 
@@ -251,7 +223,6 @@ theorem cfsAxisRatioFactor_contDiffAt (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t 
       (contDiffAt_const.mul v.contDiff.contDiffAt) (mul_ne_zero hℓ hv)
   exact contDiffAt_const.sub ((contDiff_cfsRamp hχ _ _).contDiffAt.comp z hs)
 
-/-- `‖D q‖ ≤ 13 P / v` at points with `v > 0`. -/
 theorem norm_fderiv_cfsAxisRatioFactor_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) {P : ℝ} (hP : ∀ t, |deriv χ t| ≤ P) (hu : ‖u‖ ≤ 1)
     (hv : ‖v‖ ≤ 1) (hℓ : 1 ≤ ℓ) {z : H} (hvz : 0 < v z) :
@@ -331,7 +302,6 @@ section EdgeGate
 variable {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- The edge gate `B_E = χ_{1/8,1/4}(x''/x_ρ) · q(‖x'‖/(Δ x''))`. -/
 def cfsEdgeGate (χ : ℝ → ℝ) (Δ : ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ)
     (z : H) : ℝ :=
   cfsRamp χ (1 / 8) (1 / 4) (x2 z / xρ z) * cfsAxisRatioFactor χ Δ x1 x2 z
@@ -378,7 +348,6 @@ theorem cfsEdgeGate_contDiffAt (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, 
     (x2.contDiff.contDiffAt.div xρ.contDiff.contDiffAt hz.ne')).mul
     (cfsAxisRatioFactor_contDiffAt x1 x2 hχ hχ0 hΔ hx2.ne')
 
-/-- `‖D (x''/x_ρ)‖ ≤ 10 / r` where `x_ρ ≥ r/2` and `|x''| ≤ 2r`. -/
 theorem norm_fderiv_cfsEdgeRatio_le (hxρ : ‖xρ‖ ≤ 1) (hx2 : ‖x2‖ ≤ 1) {r : ℝ} (hr : 0 < r)
     {z : H} (hzr : r ≤ 2 * xρ z) (hx2z : |x2 z| ≤ 2 * r) :
     ‖fderiv ℝ (fun w => x2 w / xρ w) z‖ ≤ 10 / r := by
@@ -399,7 +368,6 @@ theorem norm_fderiv_cfsEdgeRatio_le (hxρ : ‖xρ‖ ≤ 1) (hx2 : ‖x2‖ ≤
         · exact mul_le_mul_of_nonneg_right hinv zero_le_one
     _ = 10 / r := by field_simp; ring
 
-/-- `‖D B_E‖ ≤ 300 P / r` where `x_ρ ≥ r/2` and `|x''| ≤ 2r`. -/
 theorem norm_fderiv_cfsEdgeGate_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ}
     (hP : ∀ t, |deriv χ t| ≤ P) (hxρ : ‖xρ‖ ≤ 1) (hx1 : ‖x1‖ ≤ 1) (hx2 : ‖x2‖ ≤ 1)
@@ -480,7 +448,6 @@ theorem cfs_norm_segment_sub_le {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (a b : H)
   calc s * ‖b - a‖ ≤ 1 * ‖b - a‖ := mul_le_mul_of_nonneg_right hs.2 (norm_nonneg _)
     _ = ‖b - a‖ := one_mul _
 
-/-- The axis gate equals one near a full marker inside the `6ℓ` core (CFS22 plateau step). -/
 theorem cfsAxisGate_eq_one_of_near (hχ0 : ∀ t ≤ 0, χ t = 0) (hχ1 : ∀ t, 1 ≤ t → χ t = 1)
     {ℓ R κ a : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ) (hκ0 : 0 ≤ κ) (hκ : κ ≤ 1 / 1000) {w : H}
     (hvw : R * (1 - κ) ≤ v w) (huw : ‖u w‖ ≤ R * a + κ * R) (ha : a < 6 * ℓ) :
@@ -504,7 +471,6 @@ theorem cfsAxisGate_eq_one_of_near (hχ0 : ∀ t ≤ 0, χ t = 0) (hχ1 : ∀ t,
     linarith
   rw [cfsAxisGate_eq_mul_ratioFactor, cfsAxisRatioFactor, hA, hB, sub_zero, mul_one]
 
-/-- The axis gate vanishes near a point whose marker block is far out (CFS22 support step). -/
 theorem cfsAxisGate_eventually_zero_of_far (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) {ℓ R κ ζ a : ℝ} (hR : 0 < R) (hℓ : 1 ≤ ℓ) (hκ0 : 0 ≤ κ)
     (hκ : κ ≤ 1 / 1000) (hζ : 0 ≤ ζ) {w : H} (hvw : |v w - R * ζ| ≤ κ * R)
@@ -537,11 +503,9 @@ section Aggregate
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   {I : Type*} [Fintype I]
 
-/-- The truncated aggregate `Z = χ_{1/2,1}(Σ_i T(v_i / R_i))`. -/
 def cfsTruncAggregate (χ : ℝ → ℝ) (R : I → ℝ) (v : I → H →L[ℝ] ℝ) (z : H) : ℝ :=
   cfsRamp χ (1 / 2) 1 (∑ i, cfsTrunc χ (v i z / R i))
 
-/-- The edge defect `d_i = (v_i / R_i) Z − x''/x_ρ`. -/
 def cfsEdgeDefect (χ : ℝ → ℝ) (R : I → ℝ) (v : I → H →L[ℝ] ℝ) (xρ x2 : H →L[ℝ] ℝ) (i : I)
     (z : H) : ℝ :=
   v i z / R i * cfsTruncAggregate χ R v z - x2 z / xρ z
@@ -580,7 +544,6 @@ theorem norm_fderiv_div_const_clm_le (L : H →L[ℝ] ℝ) (hL : ‖L‖ ≤ 1) 
   rw [cfs_div_const_clm_eq, ContinuousLinearMap.fderiv]
   exact cfs_norm_inv_smul_clm_le L hL hc
 
-/-- `‖D T(v/R)‖ ≤ (1 + 2P)/R`. -/
 theorem norm_fderiv_cfsTrunc_comp_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ}
     (hP : ∀ t, |deriv χ t| ≤ P) (L : H →L[ℝ] ℝ) (hL : ‖L‖ ≤ 1) {c : ℝ} (hc : 0 < c) (z : H) :
@@ -593,8 +556,6 @@ theorem norm_fderiv_cfsTrunc_comp_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t �
   exact h.trans (mul_le_mul_of_nonneg_left (norm_fderiv_div_const_clm_le L hL hc z)
     (by positivity))
 
-/-- `‖DZ‖ ≤ 8 N P² / r` when only the indices of `S` (`|S| ≤ N`, `R_i ≥ 4r/5`) have markers
-`≥ 1/16` at `z`. -/
 theorem norm_fderiv_cfsTruncAggregate_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ} (hP1 : 1 ≤ P)
     (hP : ∀ t, |deriv χ t| ≤ P) (hv : ∀ i, ‖v i‖ ≤ 1) (hR : ∀ i, 0 < R i) {N : ℕ}
@@ -644,7 +605,6 @@ theorem norm_fderiv_cfsTruncAggregate_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀
   have : P * (1 + 2 * P) ≤ 3 * P ^ 2 := by nlinarith
   nlinarith
 
-/-- `|Z w − Z w'| ≤ 2P Σ_i |T(v_i w / R_i) − T(v_i w' / R_i)|`. -/
 theorem abs_cfsTruncAggregate_sub_le (hχ : ContDiff ℝ ∞ χ) {P : ℝ}
     (hP : ∀ t, |deriv χ t| ≤ P) (w w' : H) :
     |cfsTruncAggregate χ R v w - cfsTruncAggregate χ R v w'| ≤
@@ -665,7 +625,6 @@ theorem cfsEdgeDefect_contDiffAt (hχ : ContDiff ℝ ∞ χ) (xρ x2 : H →L[�
   ((((v i).contDiff.div_const (R i)).mul (contDiff_cfsTruncAggregate R v hχ)).contDiffAt).sub
     (x2.contDiff.contDiffAt.div xρ.contDiff.contDiffAt hz)
 
-/-- `‖D d_i‖ ≤ 2 B_Z + 1/R_i + 10/r`. -/
 theorem norm_fderiv_cfsEdgeDefect_le (hχ : ContDiff ℝ ∞ χ) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1)
     (hv : ∀ i, ‖v i‖ ≤ 1) (hR : ∀ i, 0 < R i) (xρ x2 : H →L[ℝ] ℝ) (hxρ : ‖xρ‖ ≤ 1)
     (hx2 : ‖x2‖ ≤ 1) (i : I) {r BZ : ℝ} (hr : 0 < r) {z : H} (hzr : r ≤ 2 * xρ z)
@@ -705,14 +664,12 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   [∀ i, InnerProductSpace ℝ (E i)]
   {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
 
-/-- The summand `a_i (B_E + χ_{1/8,1/4}(d_i))` of CFS23. -/
 def cfsEdgeSummand (χ : ℝ → ℝ) (Δ : ℝ) (R : I → ℝ) (u : ∀ i, H →L[ℝ] E i)
     (v : I → H →L[ℝ] ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ) (i : I)
     (z : H) : ℝ :=
   cfsAxisGate χ Δ (R i) (u i) (v i) z *
     (cfsEdgeGate χ Δ xρ x1 x2 z + cfsRamp χ (1 / 8) (1 / 4) (cfsEdgeDefect χ R v xρ x2 i z))
 
-/-- The buffered edge cutoff `ψ_e = χ_{1/4,1/2}(Σ_i a_i (B_E + χ_{1/8,1/4}(d_i)))` of CFS23. -/
 def cfsBufferedEdgeCutoff (χ : ℝ → ℝ) (Δ : ℝ) (R : I → ℝ) (u : ∀ i, H →L[ℝ] E i)
     (v : I → H →L[ℝ] ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ) (z : H) : ℝ :=
   cfsRamp χ (1 / 4) (1 / 2) (∑ i, cfsEdgeSummand χ Δ R u v xρ x1 x2 i z)
@@ -746,7 +703,6 @@ theorem cfsBufferedEdgeCutoff_contDiffAt (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀
   (contDiff_cfsRamp hχ _ _).contDiffAt.comp z
     (ContDiffAt.sum fun i _ => cfsEdgeSummand_contDiffAt R u v xρ x1 x2 hχ hχ0 hχ1 hR hΔ i hz)
 
-/-- CFS23 smoothness: `ψ_e` is smooth on `O = {x_ρ > 0}`. -/
 theorem cfsBufferedEdgeCutoff_contDiffOn (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hR : ∀ i, 0 < R i) (hΔ : 0 < Δ) :
     ContDiffOn ℝ ∞ (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) {z | 0 < xρ z} := fun _ hz =>
@@ -765,8 +721,7 @@ theorem cfs_kappa_facts {P : ℝ} (hP1 : 1 ≤ P) (N : ℕ) :
     nlinarith
   · field_simp
 
-/-- CFS23 exact plateau: `ψ_e(f p) = 1` on the joint inner region `{|η_i| < 6Δ, t < 6Δ}`. -/
-theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (hu : ∀ i, ‖u i‖ ≤ 1)
     (hv : ∀ i, ‖v i‖ ≤ 1) (hxρ : ‖xρ‖ ≤ 1) (hx1 : ‖x1‖ ≤ 1) (hx2 : ‖x2‖ ≤ 1)
@@ -786,20 +741,19 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   set κ : ℝ := 1 / (1000 * ((N : ℝ) + 1) * P ^ 2) with hκdef
   have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
   have hPκ : P * κ ≤ 1 / 1000 := by
-    have hPP : 1 * P ≤ P * P := mul_le_mul_of_nonneg_right hP1 (by linarith)
+    have hPP : 1 * P ≤ P * P := mul_le_mul_of_nonneg_right hP1 (by linarith only [hP1])
     have h1 : P * κ ≤ ((N : ℝ) + 1) * P ^ 2 * κ := by
       apply mul_le_mul_of_nonneg_right _ hκpos.le
       have hNP2 : 0 ≤ (N : ℝ) * P ^ 2 := by positivity
-      linarith
-    linarith
-  have hΔ0 : 0 < Δ := by linarith
+      linarith only [hPP, hNP2]
+    linarith only [h1, hκNP]
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hρp := hρ p
   have hRi := hR i
-  -- the full marker of the witness
   have hζ1 : ζ i p = 1 := by
-    rw [hedge i p hpU (by linarith), cfsRamp_eq_zero hχ0 (by norm_num) ?_, sub_zero]
+    rw [hedge i p hpU (by linarith only [hη6, hΔ0]), cfsRamp_eq_zero hχ0 (by norm_num) ?_, sub_zero]
     rw [div_le_iff₀ hΔ0]
-    linarith
+    linarith only [ht6, hΔ0]
   obtain ⟨hu1, hv1⟩ := hblock i p
   rw [hζ1, mul_one] at hu1 hv1
   have hc := (hcomp i p (by rw [hζ1]; norm_num)).2.1
@@ -813,29 +767,27 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   have heρ : e ≤ ρ p / 1000 := by
     have : 4 * κ / 5 * ρ p ≤ 1 / 1000 * ρ p := by
       apply mul_le_mul_of_nonneg_right _ hρp.le
-      linarith
-    linarith
-  -- the axis gate of the witness equals one
+      linarith only [hκsmall]
+    linarith only [he, this]
   have hvdiff := cfs_abs_clm_sub_le (v i) (hv i) (f p) (F p)
   rw [hv1] at hvdiff
   have hvf_lo : R i * (1 - κ) ≤ v i (f p) := by
     have := (abs_le.mp hvdiff).1
-    linarith
+    linarith only [(abs_le.mp hvdiff).1, heR]
   have hudiff := cfs_norm_clm_sub_le (u i) (hu i) (f p) (F p)
   have huf : ‖u i (f p)‖ ≤ R i * ‖η i p‖ + κ * R i := by
     have h1 := norm_le_insert' (u i (f p)) (u i (F p))
     rw [hu1, norm_smul, Real.norm_eq_abs, abs_of_pos hRi] at h1
     rw [hu1] at hudiff
-    linarith
+    linarith only [h1, hudiff, heR]
   have hgate : cfsAxisGate χ Δ (R i) (u i) (v i) (f p) = 1 :=
     cfsAxisGate_eq_one_of_near (u i) (v i) hχ0 hχ1 hRi hΔ hκpos.le hκsmall hvf_lo huf hη6
-  -- the edge data
   obtain ⟨hx1F, hx2F⟩ := hedgeblock p ⟨i, hpU⟩
   have hz0I : 0 ≤ h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ j, ζ j p) ∧
       h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ j, ζ j p) ≤ 1 := by
     obtain ⟨h1a, h1b⟩ := hhI (t p / Δ)
     obtain ⟨h2a, h2b⟩ := cfsRamp_mem_Icc hχI (1 / 2) 1 (∑ j, ζ j p)
-    constructor <;> nlinarith
+    constructor <;> nlinarith only [h1a, h1b, h2a, h2b]
   set z₀ := h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ j, ζ j p) with hz₀def
   have hxρdiff := cfs_abs_clm_sub_le xρ hxρ (f p) (F p)
   rw [hxρF] at hxρdiff
@@ -845,28 +797,26 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   have hx1f : ‖x1 (f p)‖ ≤ ρ p * t p * z₀ + e := by
     have h1 := norm_le_insert' (x1 (f p)) (x1 (F p))
     rw [hx1F] at h1
-    linarith
-  have hxρlo : ρ p - e ≤ xρ (f p) := by linarith [(abs_le.mp hxρdiff).1]
-  have hxρhi : xρ (f p) ≤ ρ p + e := by linarith [(abs_le.mp hxρdiff).2]
-  have hx2lo : ρ p * z₀ - e ≤ x2 (f p) := by linarith [(abs_le.mp hx2diff).1]
-  have hx2hi : x2 (f p) ≤ ρ p * z₀ + e := by linarith [(abs_le.mp hx2diff).2]
-  have hxρpos : 0 < xρ (f p) := by linarith
+    linarith only [h1, hx1diff]
+  have hxρlo : ρ p - e ≤ xρ (f p) := by linarith only [(abs_le.mp hxρdiff).1]
+  have hxρhi : xρ (f p) ≤ ρ p + e := by linarith only [(abs_le.mp hxρdiff).2]
+  have hx2lo : ρ p * z₀ - e ≤ x2 (f p) := by linarith only [(abs_le.mp hx2diff).1]
+  have hx2hi : x2 (f p) ≤ ρ p * z₀ + e := by linarith only [(abs_le.mp hx2diff).2]
+  have hxρpos : 0 < xρ (f p) := by linarith only [hxρlo, heρ, hρp]
   have hρz0 : 0 ≤ ρ p * z₀ := mul_nonneg hρp.le hz0I.1
-  -- the witness summand is at least one
   have hBb : 1 ≤ cfsEdgeGate χ Δ xρ x1 x2 (f p) +
       cfsRamp χ (1 / 8) (1 / 4) (cfsEdgeDefect χ R v xρ x2 i (f p)) := by
     have hBI := cfsEdgeGate_mem_Icc (Δ := Δ) xρ x1 x2 hχI (f p)
     have hbI := cfsRamp_mem_Icc hχI (1 / 8) (1 / 4) (cfsEdgeDefect χ R v xρ x2 i (f p))
     by_cases hz : 3 / 8 ≤ z₀
-    · -- the edge gate is saturated
-      have hρz : 3 / 8 * ρ p ≤ ρ p * z₀ := by
+    · have hρz : 3 / 8 * ρ p ≤ ρ p * z₀ := by
         have := mul_le_mul_of_nonneg_left hz hρp.le
-        linarith
-      have hx2pos : 0 < x2 (f p) := by linarith
+        linarith only [this]
+      have hx2pos : 0 < x2 (f p) := by linarith only [hx2lo, hρz, heρ, hρp]
       have hB1 : cfsEdgeGate χ Δ xρ x1 x2 (f p) = 1 := by
         refine cfsEdgeGate_eq_one xρ x1 x2 hχ0 hχ1 ?_ ?_
         · rw [le_div_iff₀ hxρpos]
-          linarith
+          linarith only [hxρhi, hx2lo, hρz, heρ, hρp]
         · rw [div_le_iff₀ (by positivity)]
           have k1 : t p * (ρ p * z₀) ≤ 6 * Δ * (ρ p * z₀) :=
             mul_le_mul_of_nonneg_right ht6.le hρz0
@@ -876,17 +826,16 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
           have k4 : Δ * (3 / 8 * ρ p) ≤ Δ * (ρ p * z₀) := mul_le_mul_of_nonneg_left hρz hΔ0.le
           have k5 : 1 * e ≤ Δ * e := mul_le_mul_of_nonneg_right hΔ he0
           have k6 : ρ p * t p * z₀ = t p * (ρ p * z₀) := by ring
-          linarith
-      linarith [hbI.1]
-    · -- the defect gate is saturated
-      rw [not_le] at hz
+          linarith only [hx1f, k1, k2, k3, k4, k5, k6, he0]
+      linarith only [hB1, hbI.1]
+    · rw [not_le] at hz
       have hρz : ρ p * z₀ ≤ 3 / 8 * ρ p := by
         have := mul_le_mul_of_nonneg_left hz.le hρp.le
-        linarith
+        linarith only [this]
       have hm : 1 - κ ≤ v i (f p) / R i := by
         rw [le_div_iff₀ hRi]
-        linarith
-      have hm8 : 1 / 8 ≤ v i (f p) / R i := by linarith
+        linarith only [hvf_lo]
+      have hm8 : 1 / 8 ≤ v i (f p) / R i := by linarith only [hm, hκsmall]
       have hsumT : 1 - κ ≤ ∑ j, cfsTrunc χ (v j (f p) / R j) := by
         calc 1 - κ ≤ v i (f p) / R i := hm
           _ = cfsTrunc χ (v i (f p) / R i) := (cfsTrunc_eq_self hχ1 hm8).symm
@@ -904,27 +853,27 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
         rw [hZdef]
         have h2P : P / (1 - 1 / 2) * κ = 2 * P * κ := by ring
         calc 1 - 2 * P * κ = 1 - P / (1 - 1 / 2) * κ := by rw [h2P]
-          _ ≤ cfsRamp χ (1 / 2) 1 (1 - κ) := by linarith [hlip']
+          _ ≤ cfsRamp χ (1 / 2) 1 (1 - κ) := by linarith only [hlip']
           _ ≤ _ := hmono
       have hvE : x2 (f p) / xρ (f p) ≤ 1 / 2 := by
         rw [div_le_iff₀ hxρpos]
-        linarith
+        linarith only [hx2hi, hρz, hxρlo, heρ, hρp]
       have hd : 1 / 4 ≤ cfsEdgeDefect χ R v xρ x2 i (f p) := by
-        have hZ0 : 0 ≤ 1 - 2 * P * κ := by linarith
-        have hm0 : 0 ≤ 1 - κ := by linarith
+        have hZ0 : 0 ≤ 1 - 2 * P * κ := by linarith only [hPκ]
+        have hm0 : 0 ≤ 1 - κ := by linarith only [hκsmall]
         have hprod : (1 - κ) * (1 - 2 * P * κ) ≤
             v i (f p) / R i * cfsTruncAggregate χ R v (f p) :=
-          mul_le_mul hm hZlo hZ0 (by linarith)
+          mul_le_mul hm hZlo hZ0 (by linarith only [hm, hm0])
         have hexp : 1 - κ - 2 * P * κ ≤ (1 - κ) * (1 - 2 * P * κ) := by
           have : 0 ≤ 2 * P * κ * κ := by positivity
-          linarith
+          linarith only [this]
         have hdef : cfsEdgeDefect χ R v xρ x2 i (f p) =
             v i (f p) / R i * cfsTruncAggregate χ R v (f p) - x2 (f p) / xρ (f p) := rfl
         rw [hdef]
-        linarith
+        linarith only [hprod, hexp, hvE, hκsmall, hPκ]
       have hb1 : cfsRamp χ (1 / 8) (1 / 4) (cfsEdgeDefect χ R v xρ x2 i (f p)) = 1 :=
         cfsRamp_eq_one hχ1 (by norm_num) hd
-      linarith [hBI.1]
+      linarith only [hb1, hBI.1]
   have hsum : 1 ≤ ∑ j, cfsEdgeSummand χ Δ R u v xρ x1 x2 j (f p) := by
     calc (1 : ℝ) ≤ cfsEdgeSummand χ Δ R u v xρ x1 x2 i (f p) := by
           rw [cfsEdgeSummand, hgate, one_mul]
@@ -933,11 +882,9 @@ theorem cfs23_plateau (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
           Finset.single_le_sum
             (fun j _ => (cfsEdgeSummand_mem_Icc R u v xρ x1 x2 hχI j (f p)).1)
             (Finset.mem_univ i)
-  exact cfsRamp_eq_one hχ1 (by norm_num) (by linarith)
+  exact cfsRamp_eq_one hχ1 (by norm_num) (by linarith only [hsum])
 
-/-- CFS23 closed-support localization: `ψ_e` vanishes on a neighbourhood of `f(p)` unless `p`
-lies in the joint outer region `{|η_i| < 7Δ, t < 7Δ}`. -/
-theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (hu : ∀ i, ‖u i‖ ≤ 1)
     (hv : ∀ i, ‖v i‖ ≤ 1) (hxρ : ‖xρ‖ ≤ 1) (hx1 : ‖x1‖ ≤ 1) (hx2 : ‖x2‖ ≤ 1)
@@ -960,11 +907,11 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   obtain ⟨hκpos, hκsmall, hκNP⟩ := cfs_kappa_facts hP1 N
   set κ : ℝ := 1 / (1000 * ((N : ℝ) + 1) * P ^ 2) with hκdef
   have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
-  have hP0 : 0 ≤ P := by linarith
+  have hP0 : 0 ≤ P := by linarith only [hP1]
   have hNκ : (N : ℝ) * P ^ 2 * κ ≤ 1 / 1000 := by
     have hP2κ : 0 ≤ P ^ 2 * κ := by positivity
-    linarith
-  have hΔ0 : 0 < Δ := by linarith
+    linarith only [hκNP, hP2κ]
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hρp := hρ p
   set e := ‖f p - F p‖ with he_def
   have he0 : 0 ≤ e := norm_nonneg _
@@ -972,8 +919,8 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   have heρ : e ≤ ρ p / 1000 := by
     have : 4 * κ / 5 * ρ p ≤ 1 / 1000 * ρ p := by
       apply mul_le_mul_of_nonneg_right _ hρp.le
-      linarith
-    linarith
+      linarith only [hκsmall]
+    linarith only [he, this]
   have heR : ∀ j, 0 < ζ j p → e ≤ κ * R j := by
     intro j hj
     have hc := (hcomp j p hj).2.1
@@ -982,10 +929,9 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
       _ = κ * R j := by ring
   have hxρdiff := cfs_abs_clm_sub_le xρ hxρ (f p) (F p)
   rw [hxρF] at hxρdiff
-  have hxρlo : ρ p - e ≤ xρ (f p) := by linarith [(abs_le.mp hxρdiff).1]
-  have hxρhi : xρ (f p) ≤ ρ p + e := by linarith [(abs_le.mp hxρdiff).2]
-  have hxρpos : 0 < xρ (f p) := by linarith
-  -- the truncated aggregate at `F p` and its perturbation
+  have hxρlo : ρ p - e ≤ xρ (f p) := by linarith only [(abs_le.mp hxρdiff).1]
+  have hxρhi : xρ (f p) ≤ ρ p + e := by linarith only [(abs_le.mp hxρdiff).2]
+  have hxρpos : 0 < xρ (f p) := by linarith only [hxρlo, heρ, hρp]
   let S : Finset I := Finset.univ.filter fun j => 0 < ζ j p
   have hmF : ∀ j, v j (F p) / R j = ζ j p := fun j => by
     rw [(hblock j p).2, mul_div_cancel_left₀ _ (hR j).ne']
@@ -1007,7 +953,7 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
         exact hj (Finset.mem_filter.mpr ⟨Finset.mem_univ j, lt_of_le_of_ne hle (Ne.symm hne)⟩)
       have hm1 : v j (f p) / R j ≤ 1 / 16 := by
         rw [div_le_iff₀ (hR j)]
-        linarith [(abs_le.mp (hZM j p hζ0)).2, hR j]
+        linarith only [(abs_le.mp (hZM j p hζ0)).2, hR j]
       rw [hmF j, hζ0, cfsTrunc_eq_zero hχ0 hm1, cfsTrunc_eq_zero hχ0 (by norm_num), sub_zero,
         abs_zero]
     have hterm1 : ∀ j ∈ S,
@@ -1015,7 +961,7 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
       intro j hj
       have hζpos : 0 < ζ j p := (Finset.mem_filter.mp hj).2
       refine (abs_cfsTrunc_sub_le hχ hχ0 hχ1 hχI hP _ _).trans ?_
-      apply mul_le_mul_of_nonneg_left _ (by linarith)
+      apply mul_le_mul_of_nonneg_left _ (by linarith only [hP1])
       rw [← sub_div, abs_div, abs_of_pos (hR j), div_le_iff₀ (hR j)]
       exact (cfs_abs_clm_sub_le (v j) (hv j) (f p) (F p)).trans (heR j hζpos)
     have hsum : ∑ j, |cfsTrunc χ (v j (f p) / R j) - cfsTrunc χ (v j (F p) / R j)| ≤
@@ -1034,11 +980,10 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
       _ ≤ 6 * N * P ^ 2 * κ := by
           have hk : 0 ≤ (N : ℝ) * κ := by positivity
           have hPP : 1 * P ≤ P * P := mul_le_mul_of_nonneg_right hP1 hP0
-          have h6 : 2 * P * (1 + 2 * P) ≤ 6 * P ^ 2 := by linarith
+          have h6 : 2 * P * (1 + 2 * P) ≤ 6 * P ^ 2 := by linarith only [hPP]
           calc 2 * P * (N * ((1 + 2 * P) * κ)) = (2 * P * (1 + 2 * P)) * (N * κ) := by ring
             _ ≤ (6 * P ^ 2) * (N * κ) := mul_le_mul_of_nonneg_right h6 hk
             _ = 6 * N * P ^ 2 * κ := by ring
-  -- every summand vanishes near `f p`
   have hsummand : ∀ i,
       cfsEdgeSummand χ Δ R u v xρ x1 x2 i =ᶠ[𝓝 (f p)] fun _ => 0 := by
     intro i
@@ -1046,7 +991,7 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     by_cases hζ0 : ζ i p = 0
     · have hlt : v i (f p) / R i < 1 / 2 := by
         rw [div_lt_iff₀ hRi]
-        linarith [(abs_le.mp (hZM i p hζ0)).2]
+        linarith only [(abs_le.mp (hZM i p hζ0)).2, hRi]
       filter_upwards [cfsAxisGate_eventually_zero_of_lt (ℓ := Δ) hχ0 (u i) (v i) hlt] with z hz
       simp only [cfsEdgeSummand, hz, zero_mul]
     have hζpos : 0 < ζ i p := lt_of_le_of_ne (hζI i p).1 (Ne.symm hζ0)
@@ -1064,7 +1009,7 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
         rw [sub_sub_cancel, norm_sub_rev] at h1
         rw [hu1] at h1 h2
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (mul_nonneg hRi.le hζpos.le)] at h1
-        linarith
+        linarith only [h1, h2]
       filter_upwards [cfsAxisGate_eventually_zero_of_far (u i) (v i) hχ0 hχ1 hRi hΔ hκpos.le
         hκsmall (hζI i p).1 hvw huw hη7] with z hz
       simp only [cfsEdgeSummand, hz, zero_mul]
@@ -1072,10 +1017,10 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     have ht7 : 7 * Δ ≤ t p := by
       by_contra ht
       exact hp ⟨i, hpU, hη7, not_le.mp ht⟩
-    have hζg : ζ i p = 1 - cfsRamp χ 8 9 (t p / Δ) := hedge i p hpU (by linarith)
+    have hζg : ζ i p = 1 - cfsRamp χ 8 9 (t p / Δ) := hedge i p hpU (by linarith only [hη7, hΔ0])
     have ht310 : 3 / 10 ≤ t p / Δ := by
       rw [le_div_iff₀ hΔ0]
-      linarith
+      linarith only [ht7, hΔ0]
     have hhζ : h (t p / Δ) = ζ i p := by rw [hhg _ ht310, ← hζg]
     obtain ⟨hx1F, hx2F⟩ := hedgeblock p ⟨i, hpU⟩
     rw [hhζ] at hx1F hx2F
@@ -1088,9 +1033,8 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
         _ = 1 := one_mul 1
     have hx2diff := cfs_abs_clm_sub_le x2 hx2 (f p) (F p)
     rw [hx2F] at hx2diff
-    have hx2lo : ρ p * (ζ i p * Z₀) - e ≤ x2 (f p) := by linarith [(abs_le.mp hx2diff).1]
-    have hx2hi : x2 (f p) ≤ ρ p * (ζ i p * Z₀) + e := by linarith [(abs_le.mp hx2diff).2]
-    -- the defect gate vanishes near `f p`
+    have hx2lo : ρ p * (ζ i p * Z₀) - e ≤ x2 (f p) := by linarith only [(abs_le.mp hx2diff).1]
+    have hx2hi : x2 (f p) ≤ ρ p * (ζ i p * Z₀) + e := by linarith only [(abs_le.mp hx2diff).2]
     have hb : (fun z => cfsRamp χ (1 / 8) (1 / 4) (cfsEdgeDefect χ R v xρ x2 i z)) =ᶠ[𝓝 (f p)]
         fun _ => 0 := by
       refine cfsRamp_comp_eventually_zero hχ0 (by norm_num)
@@ -1099,9 +1043,9 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
       have hZfI := cfsTruncAggregate_mem_Icc R v hχI (f p)
       have hm : v i (f p) / R i ≤ ζ i p + κ := by
         rw [div_le_iff₀ hRi]
-        linarith [(abs_le.mp hvw).2]
+        linarith only [(abs_le.mp hvw).2]
       have hZup : Zf ≤ Z₀ + 6 * N * P ^ 2 * κ := by
-        linarith [(abs_le.mp hZdiff).2]
+        linarith only [hZF, (abs_le.mp hZdiff).2]
       have hvE : ζ i p * Z₀ - 2 * κ ≤ x2 (f p) / xρ (f p) := by
         rw [le_div_iff₀ hxρpos]
         have k1 : ζ i p * Z₀ * xρ (f p) ≤ ζ i p * Z₀ * (ρ p + e) :=
@@ -1110,7 +1054,7 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
         have k3 : κ * (ρ p - e) ≤ κ * xρ (f p) := mul_le_mul_of_nonneg_left hxρlo hκpos.le
         have k4 : κ * e ≤ 1 / 1000 * e := mul_le_mul_of_nonneg_right hκsmall he0
         have k5 : ρ p * (ζ i p * Z₀) = ζ i p * Z₀ * ρ p := by ring
-        linarith
+        linarith only [k1, k2, k3, k4, k5, hx2lo, he, he0]
       have k1 : v i (f p) / R i * Zf ≤ (ζ i p + κ) * Zf := mul_le_mul_of_nonneg_right hm hZfI.1
       have k2 : κ * Zf ≤ κ * 1 := mul_le_mul_of_nonneg_left hZfI.2 hκpos.le
       have k3 : ζ i p * Zf ≤ ζ i p * (Z₀ + 6 * N * P ^ 2 * κ) :=
@@ -1120,13 +1064,12 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
       have hdef : cfsEdgeDefect χ R v xρ x2 i (f p) =
           v i (f p) / R i * Zf - x2 (f p) / xρ (f p) := rfl
       rw [hdef]
-      linarith
-    -- the edge gate vanishes near `f p`
+      linarith only [k1, k2, k3, k4, hvE, hNκ, hκsmall]
     have hB : cfsEdgeGate χ Δ xρ x1 x2 =ᶠ[𝓝 (f p)] fun _ => 0 := by
       by_cases hvE : x2 (f p) / xρ (f p) < 1 / 8
       · exact cfsEdgeGate_eventually_zero_of_lt xρ x1 x2 hχ0 hxρpos.ne' hvE
       rw [not_lt, le_div_iff₀ hxρpos] at hvE
-      have hx2pos : 0 < x2 (f p) := by linarith
+      have hx2pos : 0 < x2 (f p) := by linarith only [hvE, hxρpos]
       refine cfsEdgeGate_eventually_zero_of_gt xρ x1 x2 hχ1 hΔ0.ne' hx2pos.ne' ?_
       rw [lt_div_iff₀ (by positivity)]
       have hx1f : ρ p * t p * (ζ i p * Z₀) - e ≤ ‖x1 (f p)‖ := by
@@ -1134,20 +1077,20 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
         have h2 := cfs_norm_clm_sub_le x1 hx1 (f p) (F p)
         rw [sub_sub_cancel, norm_sub_rev] at h1
         rw [hx1F] at h1
-        linarith
+        linarith only [h1, h2]
       have hρz0 : 0 ≤ ρ p * (ζ i p * Z₀) := mul_nonneg hρp.le hz0
       have k1 : 7 * Δ * (ρ p * (ζ i p * Z₀)) ≤ t p * (ρ p * (ζ i p * Z₀)) :=
         mul_le_mul_of_nonneg_right ht7 hρz0
       have k2 : Δ * x2 (f p) ≤ Δ * (ρ p * (ζ i p * Z₀) + e) :=
         mul_le_mul_of_nonneg_left hx2hi hΔ0.le
-      have hρzlo : (ρ p - e) / 8 - e ≤ ρ p * (ζ i p * Z₀) := by linarith
+      have hρzlo : (ρ p - e) / 8 - e ≤ ρ p * (ζ i p * Z₀) := by linarith only [hvE, hxρlo, hx2hi]
       have k3 : Δ * ((ρ p - e) / 8 - e) ≤ Δ * (ρ p * (ζ i p * Z₀)) :=
         mul_le_mul_of_nonneg_left hρzlo hΔ0.le
       have k4 : Δ * e ≤ Δ * (ρ p / 1000) := mul_le_mul_of_nonneg_left heρ hΔ0.le
       have k5 : 1 * e ≤ Δ * e := mul_le_mul_of_nonneg_right hΔ he0
       have k6 : 0 < Δ * ρ p := mul_pos hΔ0 hρp
       have k7 : ρ p * t p * (ζ i p * Z₀) = t p * (ρ p * (ζ i p * Z₀)) := by ring
-      linarith
+      linarith only [hx1f, k1, k2, k3, k4, k5, k6, k7]
     filter_upwards [hb, hB] with z hz1 hz2
     simp only [cfsEdgeSummand]
     rw [hz2, hz1, add_zero, mul_zero]
@@ -1157,9 +1100,7 @@ theorem cfs23_support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   simp only [cfsBufferedEdgeCutoff, hz, Finset.sum_const_zero]
   exact cfsRamp_eq_zero hχ0 (by norm_num) (by norm_num)
 
-/-- CFS23 derivative bound: every point of the segment from `F p` to `f p` lies in
-`O = {x_ρ > 0}` and `‖Dψ_e‖ ≤ C₀ / ρ(p)` there, `C₀ = 10⁴ (N+1)² P⁴`. -/
-theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem bufferedEdgeCutoff_fderiv_le_on_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ} (hP1 : 1 ≤ P)
     (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ i, ‖v i‖ ≤ 1)
     (hxρ : ‖xρ‖ ≤ 1) (hx1 : ‖x1‖ ≤ 1) (hx2 : ‖x2‖ ≤ 1) {X : Type*} (hΔ : 1 ≤ Δ)
@@ -1177,8 +1118,8 @@ theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   obtain ⟨hκpos, hκsmall, hκNP⟩ := cfs_kappa_facts hP1 N
   set κ : ℝ := 1 / (1000 * ((N : ℝ) + 1) * P ^ 2) with hκdef
   have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
-  have hP0 : 0 ≤ P := by linarith
-  have hΔ0 : 0 < Δ := by linarith
+  have hP0 : 0 ≤ P := by linarith only [hP1]
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hρp := hρ p
   set z := (1 - s) • F p + s • f p with hzdef
   set e := ‖f p - F p‖ with he_def
@@ -1186,13 +1127,13 @@ theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   have heρ : e ≤ ρ p / 1000 := by
     have : 4 * κ / 5 * ρ p ≤ 1 / 1000 * ρ p := by
       apply mul_le_mul_of_nonneg_right _ hρp.le
-      linarith
-    linarith
+      linarith only [hκsmall]
+    linarith only [he, this]
   have hzF : ‖z - F p‖ ≤ e := cfs_norm_segment_sub_le hs (F p) (f p)
   have hxρz := cfs_abs_clm_sub_le xρ hxρ z (F p)
   rw [hxρF] at hxρz
-  have hzr : ρ p ≤ 2 * xρ z := by linarith [(abs_le.mp hxρz).1]
-  have hxpos : 0 < xρ z := by linarith
+  have hzr : ρ p ≤ 2 * xρ z := by linarith only [(abs_le.mp hxρz).1, hzF, heρ, hρp]
+  have hxpos : 0 < xρ z := by linarith only [hzr, hρp]
   refine ⟨hxpos, ?_⟩
   let S : Finset I := Finset.univ.filter fun i => 0 < ζ i p
   have hζ0 : ∀ i ∉ S, ζ i p = 0 := by
@@ -1209,16 +1150,16 @@ theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     have h := hZM i p (hζ0 i hi)
     have h1 : s * v i (f p) ≤ s * |v i (f p)| := mul_le_mul_of_nonneg_left (le_abs_self _) hs.1
     have h2 : s * |v i (f p)| ≤ 1 * (R i / 32) := mul_le_mul hs.2 h (abs_nonneg _) zero_le_one
-    linarith [hR i]
+    linarith only [h1, h2, hR i]
   have hin : ∀ i ∈ S, 4 / 5 * ρ p ≤ R i := by
     intro i hi
     have := hscale i p (Finset.mem_filter.mp hi).2
-    linarith
+    linarith only [this]
   have hZd : ‖fderiv ℝ (cfsTruncAggregate χ R v) z‖ ≤ 8 * N * P ^ 2 / ρ p :=
     norm_fderiv_cfsTruncAggregate_le R v hχ hχ0 hχ1 hχI hP1 hP hv hR S (hcount p) hρp hmout hin
   have hD0 : ∀ i ∉ S, fderiv ℝ (cfsEdgeSummand χ Δ R u v xρ x1 x2 i) z = 0 := by
     intro i hi
-    have hlt : v i z / R i < 1 / 2 := by linarith [hmout i hi]
+    have hlt : v i z / R i < 1 / 2 := by linarith only [hmout i hi]
     have hev : cfsEdgeSummand χ Δ R u v xρ x1 x2 i =ᶠ[𝓝 z] fun _ => 0 := by
       filter_upwards [cfsAxisGate_eventually_zero_of_lt (ℓ := Δ) hχ0 (u i) (v i) hlt] with w hw
       simp only [cfsEdgeSummand, hw, zero_mul]
@@ -1237,7 +1178,7 @@ theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
       have h1 := (cfs_abs_clm_sub_le x2 hx2 z (F p)).trans hzF
       have h2 := hx2F i p hζpos
       have h3 := abs_sub_abs_le_abs_sub (x2 z) (x2 (F p))
-      linarith
+      linarith only [h1, h2, h3, heρ, hρp]
     have hm : |v i z / R i| ≤ 2 := by
       have h1 := (cfs_abs_clm_sub_le (v i) (hv i) z (F p)).trans (hzF.trans heR)
       rw [hvblock] at h1
@@ -1247,30 +1188,29 @@ theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
       rw [abs_div, abs_of_pos hRi, div_le_iff₀ hRi]
       have : R i * ζ i p ≤ R i * 1 := mul_le_mul_of_nonneg_left hζ1 hRi.le
       have : κ * R i ≤ 1 / 1000 * R i := mul_le_mul_of_nonneg_right hκsmall hRi.le
-      linarith
-    -- the derivative of each factor
+      linarith only [h1, h2, this, mul_le_mul_of_nonneg_left hζ1 hRi.le, hRi]
     have hgd : ‖fderiv ℝ (cfsAxisGate χ Δ (R i) (u i) (v i)) z‖ ≤ 75 / 2 * P / ρ p := by
       refine (norm_fderiv_cfsAxisGate_le hχ hχ0 hχ1 hχI (u i) (v i) hP1 hP (hu i) (hv i) hRi hΔ
         z).trans ?_
       rw [div_le_div_iff₀ hRi hρp]
       have := mul_le_mul_of_nonneg_left hc (by positivity : (0 : ℝ) ≤ 30 * P)
-      linarith
+      linarith only [this]
     have hBd := norm_fderiv_cfsEdgeGate_le xρ x1 x2 hχ hχ0 hχ1 hχI hP hxρ hx1 hx2 hΔ hρp hzr hx2z
     have hdd := norm_fderiv_cfsEdgeDefect_le R v hχ hχI hv hR xρ x2 hxρ hx2 i hρp hzr hx2z hm hZd
     have hdd' : ‖fderiv ℝ (cfsEdgeDefect χ R v xρ x2 i) z‖ ≤ 30 * ((N : ℝ) + 1) * P ^ 2 / ρ p := by
       have h1R : 1 / R i ≤ 5 / 4 / ρ p := by
         rw [div_le_div_iff₀ hRi hρp]
-        linarith
+        linarith only [hc]
       have hP2 : 1 ≤ P ^ 2 := by
         have : 1 * 1 ≤ P * P := mul_le_mul hP1 hP1 zero_le_one hP0
-        linarith
+        linarith only [this]
       have hNP2 : 0 ≤ (N : ℝ) * P ^ 2 := by positivity
       calc _ ≤ 2 * (8 * N * P ^ 2 / ρ p) + 1 / R i + 10 / ρ p := hdd
-        _ ≤ 2 * (8 * N * P ^ 2 / ρ p) + 5 / 4 / ρ p + 10 / ρ p := by linarith
+        _ ≤ 2 * (8 * N * P ^ 2 / ρ p) + 5 / 4 / ρ p + 10 / ρ p := by linarith only [h1R]
         _ = (16 * N * P ^ 2 + 45 / 4) / ρ p := by ring
         _ ≤ 30 * ((N : ℝ) + 1) * P ^ 2 / ρ p := by
             apply div_le_div_of_nonneg_right _ hρp.le
-            linarith
+            linarith only [hP2, hNP2]
     have hddiff : DifferentiableAt ℝ (cfsEdgeDefect χ R v xρ x2 i) z :=
       (cfsEdgeDefect_contDiffAt R v hχ xρ x2 i hxpos.ne').differentiableAt (by simp)
     have hbd : ‖fderiv ℝ (fun w => cfsRamp χ (1 / 8) (1 / 4) (cfsEdgeDefect χ R v xρ x2 i w)) z‖ ≤
@@ -1293,13 +1233,13 @@ theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     have hgI := cfsAxisGate_mem_Icc (ℓ := Δ) (R := R i) hχI (u i) (v i) z
     have hgabs : |cfsAxisGate χ Δ (R i) (u i) (v i) z| ≤ 1 := by
       rw [abs_le]
-      constructor <;> linarith [hgI.1, hgI.2]
+      constructor <;> linarith only [hgI.1, hgI.2]
     have hBI := cfsEdgeGate_mem_Icc (Δ := Δ) xρ x1 x2 hχI z
     have hbI := cfsRamp_mem_Icc hχI (1 / 8) (1 / 4) (cfsEdgeDefect χ R v xρ x2 i z)
     have hBbabs : |cfsEdgeGate χ Δ xρ x1 x2 z +
         cfsRamp χ (1 / 8) (1 / 4) (cfsEdgeDefect χ R v xρ x2 i z)| ≤ 2 := by
       rw [abs_le]
-      constructor <;> linarith [hBI.1, hBI.2, hbI.1, hbI.2]
+      constructor <;> linarith only [hBI.1, hBI.2, hbI.1, hbI.2]
     have hprod := cfs_norm_fderiv_mul_le hgdiff hBbdiff hgabs hBbabs hgd hBbnorm
     have hsfun : cfsEdgeSummand χ Δ R u v xρ x1 x2 i = fun w =>
         cfsAxisGate χ Δ (R i) (u i) (v i) w * (cfsEdgeGate χ Δ xρ x1 x2 w +
@@ -1308,20 +1248,19 @@ theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     refine hprod.trans ?_
     have hP3 : P ≤ P ^ 3 := by
       have h1 : 1 * 1 ≤ P * P := mul_le_mul hP1 hP1 zero_le_one hP0
-      have h1' : (1 : ℝ) ≤ P * P := by linarith
+      have h1' : (1 : ℝ) ≤ P * P := by linarith only [h1]
       have h2 : P * 1 ≤ P * (P * P) := mul_le_mul_of_nonneg_left h1' hP0
       have h3 : P * (P * P) = P ^ 3 := by ring
-      linarith
+      linarith only [h2, h3]
     have hNP3 : P ^ 3 ≤ ((N : ℝ) + 1) * P ^ 3 := by
       have : 0 ≤ (N : ℝ) * P ^ 3 := by positivity
-      linarith
+      linarith only [this]
     calc 1 * (300 * P / ρ p + P / (1 / 4 - 1 / 8) * (30 * ((N : ℝ) + 1) * P ^ 2 / ρ p)) +
           2 * (75 / 2 * P / ρ p)
         = (375 * P + 240 * ((N : ℝ) + 1) * P ^ 3) / ρ p := by ring
       _ ≤ 700 * ((N : ℝ) + 1) * P ^ 3 / ρ p := by
           apply div_le_div_of_nonneg_right _ hρp.le
-          linarith
-  -- the sum and the outer ramp
+          linarith only [hP3, hNP3, hP1]
   have hsdiff : ∀ i ∈ (Finset.univ : Finset I),
       DifferentiableAt ℝ (cfsEdgeSummand χ Δ R u v xρ x1 x2 i) z := fun i _ =>
     (cfsEdgeSummand_contDiffAt R u v xρ x1 x2 hχ hχ0 hχ1 hR hΔ0 i hxpos).differentiableAt
@@ -1350,22 +1289,14 @@ theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     _ ≤ 10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p := by
         apply div_le_div_of_nonneg_right _ hρp.le
         have hk : 0 ≤ ((N : ℝ) + 1) * P ^ 4 := by positivity
-        have h1 : 2800 * (N : ℝ) ≤ 10 ^ 4 * ((N : ℝ) + 1) := by linarith
+        have h1 : 2800 * (N : ℝ) ≤ 10 ^ 4 * ((N : ℝ) + 1) := by linarith only [hN0]
         calc 2800 * (N : ℝ) * ((N : ℝ) + 1) * P ^ 4 = (2800 * (N : ℝ)) * (((N : ℝ) + 1) * P ^ 4) := by
               ring
           _ ≤ (10 ^ 4 * ((N : ℝ) + 1)) * (((N : ℝ) + 1) * P ^ 4) :=
               mul_le_mul_of_nonneg_right h1 hk
           _ = 10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 := by ring
 
-/-- CFS23 (`prop:fibration-uniform-edge-cutoff`, B:3353) in the explicit finite-index form of
-external review 39, §5.3: the CFS22 data without the one-axis plateau hypothesis, a monotone
-profile, the scale functional `x_ρ` with `x_ρ(F p) = ρ(p)`, the variable edge block
-`(‖x'(F p)‖, x''(F p)) = (ρ t z₀, ρ z₀)` on `D = ⋃ U_i` with `z₀ = h(t/Δ) χ_{1/2,1}(Σ ζ_i)`, and
-the joint edge identity `ζ_i = 1 − χ_{8,9}(t/Δ)` where `|η_i| < 8Δ` on `U_i`. Conclusions: `ψ_e`
-is smooth on `O = {x_ρ > 0}` with values in `[0, 1]`; `ψ_e(f p) = 1` on the joint inner region;
-`f p ∈ tsupport ψ_e` only from the joint outer region (closed support, in fact in all of `H`);
-every segment point lies in `O` with `‖Dψ_e‖ ≤ 10⁴ (N+1)² P⁴ / ρ(p)`. -/
-theorem cfs23_row (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem bufferedEdgeCutoff_row (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (hu : ∀ i, ‖u i‖ ≤ 1)
     (hv : ∀ i, ‖v i‖ ≤ 1) (hxρ : ‖xρ‖ ≤ 1) (hx1 : ‖x1‖ ≤ 1) (hx2 : ‖x2‖ ≤ 1)
@@ -1392,15 +1323,15 @@ theorem cfs23_row (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
       (∀ p, ∀ s ∈ Icc (0 : ℝ) 1, 0 < xρ ((1 - s) • F p + s • f p) ∧
         ‖fderiv ℝ (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) ((1 - s) • F p + s • f p)‖ ≤
           10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p) := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   refine ⟨cfsBufferedEdgeCutoff_contDiffOn R u v xρ x1 x2 hχ hχ0 hχ1 hR hΔ0,
     cfsBufferedEdgeCutoff_mem_Icc R u v xρ x1 x2 hχI, ?_, ?_, ?_⟩
   · rintro p ⟨i, hpU, hη6, ht6⟩
-    exact cfs23_plateau R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ
+    exact plateau R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ
       hρ U η ζ F f hblock hcomp hpert t h hhI hxρF hedgeblock hedge p i hpU hη6 ht6
   · intro p hsupp
     by_contra hnot
-    exact (notMem_tsupport_iff_eventuallyEq.mpr (cfs23_support R u v xρ x1 x2 hχ hχ0 hχ1 hχI
+    exact (notMem_tsupport_iff_eventuallyEq.mpr (support R u v xρ x1 x2 hχ hχ0 hχ1 hχI
       hχmono hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp hpert
       hZM t h hhg hxρF hedgeblock hedge p hnot)) hsupp
   · intro p s hs
@@ -1421,10 +1352,116 @@ theorem cfs23_row (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
       calc ρ p * (h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ j, ζ j p)) ≤ ρ p * 1 :=
             mul_le_mul_of_nonneg_left hz1 (hρ p).le
         _ = ρ p := mul_one _
-    exact cfs23_segment R u v xρ x1 x2 hχ hχ0 hχ1 hχI hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ ζ hζI
+    exact bufferedEdgeCutoff_fderiv_le_on_segment R u v xρ x1 x2 hχ hχ0 hχ1 hχI hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ ζ hζI
       F f (fun i p => (hblock i p).2) hcount (fun i p hζ => (hcomp i p hζ).2.1) hpert hZM hxρF
       hx2F p hs
 
 end Row
 
-end GC.MetricGeometry
+section Bounds
+
+theorem smoothTransition_contDiff_zero_one_monotone :
+    ContDiff ℝ ∞ Real.smoothTransition ∧ (∀ t ≤ 0, Real.smoothTransition t = 0) ∧
+      (∀ t, 1 ≤ t → Real.smoothTransition t = 1) ∧
+      (∀ t, Real.smoothTransition t ∈ Icc (0 : ℝ) 1) ∧ Monotone Real.smoothTransition :=
+  ⟨smoothTransition_cfs_profile.1, smoothTransition_cfs_profile.2.1,
+    smoothTransition_cfs_profile.2.2.1, smoothTransition_cfs_profile.2.2.2,
+    Real.smoothTransition.monotone⟩
+
+variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+  {I : Type*} [Fintype I] {E : I → Type*} [∀ i, NormedAddCommGroup (E i)]
+  [∀ i, InnerProductSpace ℝ (E i)]
+
+theorem row_scalar {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+    (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
+    {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i)
+    (v : I → H →L[ℝ] ℝ) (xρ x1 x2 : H →L[ℝ] ℝ) (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ i, ‖v i‖ ≤ 1)
+    (hxρ : ‖xρ‖ ≤ 1) (hx1 : ‖x1‖ ≤ 1) (hx2 : ‖x2‖ ≤ 1) {X : Type*} {Δ : ℝ} (hΔ : 1 ≤ Δ)
+    (R : I → ℝ) (hR : ∀ i, 0 < R i) (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (U : I → Set X)
+    (η : ∀ i, X → E i) (ζ : I → X → ℝ) (hζI : ∀ i p, ζ i p ∈ Icc (0 : ℝ) 1) (F f : X → H)
+    (hζU : ∀ i p, p ∉ U i → ζ i p = 0)
+    (hblock : ∀ i p, u i (F p) = (R i * ζ i p) • η i p ∧ v i (F p) = R i * ζ i p)
+    (hcount : ∀ p, (Finset.univ.filter fun i => 0 < ζ i p).card ≤ N)
+    (hcomp : ∀ i p, 0 < ζ i p → 3 / 4 * R i ≤ ρ p ∧ ρ p ≤ 5 / 4 * R i ∧ ‖η i p‖ ≤ 9 * Δ)
+    (hpert : ∀ p, ‖f p - F p‖ ≤ 4 * (1 / (1000 * ((N : ℝ) + 1) * P ^ 2)) / 5 * ρ p)
+    (hZM : ∀ i p, ζ i p = 0 → |v i (f p)| ≤ R i / 32)
+    (t : X → ℝ) (ht0 : ∀ p, (∃ i, p ∈ U i) → 0 ≤ t p) (h : ℝ → ℝ)
+    (hhI : ∀ s, h s ∈ Icc (0 : ℝ) 1) (hhg : ∀ s, 3 / 10 ≤ s → h s = 1 - cfsRamp χ 8 9 s)
+    (hxρF : ∀ p, xρ (F p) = ρ p)
+    (hedgeblock : ∀ p, (∃ i, p ∈ U i) →
+      x1 (F p) = ρ p * t p * (h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)) ∧
+      x2 (F p) = ρ p * (h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)))
+    (hedge : ∀ i p, p ∈ U i → ‖η i p‖ < 8 * Δ → ζ i p = 1 - cfsRamp χ 8 9 (t p / Δ)) :
+    ContDiffOn ℝ ∞ (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) {z | 0 < xρ z} ∧
+      (∀ z, cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 z ∈ Icc (0 : ℝ) 1) ∧
+      (∀ p, (∃ i, p ∈ U i ∧ ‖η i p‖ < 6 * Δ ∧ t p < 6 * Δ) →
+        cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 (f p) = 1) ∧
+      (∀ p, f p ∈ tsupport (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) →
+        ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ) ∧
+      (∀ p, ∀ s ∈ Icc (0 : ℝ) 1, 0 < xρ ((1 - s) • F p + s • f p) ∧
+        ‖fderiv ℝ (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) ((1 - s) • F p + s • f p)‖ ≤
+          10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p) := by
+  refine bufferedEdgeCutoff_row R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ U
+    η ζ hζI F f hζU hblock hcount hcomp hpert hZM t h hhI hhg hxρF ?_ hedge
+  intro p hD
+  refine ⟨?_, (hedgeblock p hD).2⟩
+  rw [(hedgeblock p hD).1, Real.norm_eq_abs]
+  obtain ⟨h1a, -⟩ := hhI (t p / Δ)
+  obtain ⟨h2a, -⟩ := cfsRamp_mem_Icc hχI (1 / 2) 1 (∑ j, ζ j p)
+  exact abs_of_nonneg (mul_nonneg (mul_nonneg (hρ p).le (ht0 p hD)) (mul_nonneg h1a h2a))
+
+variable {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
+
+theorem relative_support {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+    (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
+    {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i)
+    (v : I → H →L[ℝ] ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ)
+    (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ i, ‖v i‖ ≤ 1) (hxρ : ‖xρ‖ ≤ 1) (hx1 : ‖x1‖ ≤ 1)
+    (hx2 : ‖x2‖ ≤ 1) {X : Type*} {Δ : ℝ} (hΔ : 1 ≤ Δ) (R : I → ℝ) (hR : ∀ i, 0 < R i)
+    (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (U : I → Set X) (η : ∀ i, X → E i) (ζ : I → X → ℝ)
+    (hζI : ∀ i p, ζ i p ∈ Icc (0 : ℝ) 1) (F f : X → H) (hζU : ∀ i p, p ∉ U i → ζ i p = 0)
+    (hblock : ∀ i p, u i (F p) = (R i * ζ i p) • η i p ∧ v i (F p) = R i * ζ i p)
+    (hcount : ∀ p, (Finset.univ.filter fun i => 0 < ζ i p).card ≤ N)
+    (hcomp : ∀ i p, 0 < ζ i p → 3 / 4 * R i ≤ ρ p ∧ ρ p ≤ 5 / 4 * R i ∧ ‖η i p‖ ≤ 9 * Δ)
+    (hpert : ∀ p, ‖f p - F p‖ ≤ 4 * (1 / (1000 * ((N : ℝ) + 1) * P ^ 2)) / 5 * ρ p)
+    (hZM : ∀ i p, ζ i p = 0 → |v i (f p)| ≤ R i / 32)
+    (t : X → ℝ) (h : ℝ → ℝ) (hhg : ∀ s, 3 / 10 ≤ s → h s = 1 - cfsRamp χ 8 9 s)
+    (hxρF : ∀ p, xρ (F p) = ρ p)
+    (hedgeblock : ∀ p, (∃ i, p ∈ U i) →
+      ‖x1 (F p)‖ = ρ p * t p * (h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)) ∧
+      x2 (F p) = ρ p * (h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ i, ζ i p)))
+    (hedge : ∀ i p, p ∈ U i → ‖η i p‖ < 8 * Δ → ζ i p = 1 - cfsRamp χ 8 9 (t p / Δ)) (p : X) :
+    (f p ∈ closure (Function.support (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) ∩
+        {z | 0 < xρ z}) → ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ) ∧
+      ((¬∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ) →
+        cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 (f p) = 0) := by
+  have hloc := support R u v xρ x1 x2 hχ hχ0 hχ1 hχI hχmono hP1 hP N hu hv hxρ hx1 hx2
+    hΔ hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp hpert hZM t h hhg hxρF hedgeblock hedge p
+  refine ⟨fun hcl => ?_, fun hnot => (hloc hnot).self_of_nhds⟩
+  by_contra hnot
+  have hns : f p ∉ tsupport (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) :=
+    notMem_tsupport_iff_eventuallyEq.mpr (hloc hnot)
+  exact hns (closure_mono inter_subset_left hcl)
+
+theorem norm_fderiv_bufferedEdgeCutoff_le {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
+    (hχ0 : ∀ t ≤ 0, χ t = 0) (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1)
+    {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i)
+    (v : I → H →L[ℝ] ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ)
+    (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ i, ‖v i‖ ≤ 1) (hxρ : ‖xρ‖ ≤ 1) (hx1 : ‖x1‖ ≤ 1)
+    (hx2 : ‖x2‖ ≤ 1) {X : Type*} {Δ : ℝ} (hΔ : 1 ≤ Δ) (R : I → ℝ) (hR : ∀ i, 0 < R i)
+    (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (ζ : I → X → ℝ) (hζI : ∀ i p, ζ i p ∈ Icc (0 : ℝ) 1)
+    (F f : X → H) (hvblock : ∀ i p, v i (F p) = R i * ζ i p)
+    (hcount : ∀ p, (Finset.univ.filter fun i => 0 < ζ i p).card ≤ N)
+    (hscale : ∀ i p, 0 < ζ i p → ρ p ≤ 5 / 4 * R i)
+    (hpert : ∀ p, ‖f p - F p‖ ≤ 4 * (1 / (1000 * ((N : ℝ) + 1) * P ^ 2)) / 5 * ρ p)
+    (hZM : ∀ i p, ζ i p = 0 → |v i (f p)| ≤ R i / 32) (hxρF : ∀ p, xρ (F p) = ρ p)
+    (hx2F : ∀ i p, 0 < ζ i p → |x2 (F p)| ≤ ρ p) (p : X) :
+    0 < xρ (f p) ∧ ‖fderiv ℝ (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) (f p)‖ ≤
+      10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p := by
+  have h := bufferedEdgeCutoff_fderiv_le_on_segment R u v xρ x1 x2 hχ hχ0 hχ1 hχI hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ ζ
+    hζI F f hvblock hcount hscale hpert hZM hxρF hx2F p (s := 1) ⟨zero_le_one, le_rfl⟩
+  simpa using h
+
+end Bounds
+
+end DifferentialGeometry.Analysis.Calculus.Cutoff

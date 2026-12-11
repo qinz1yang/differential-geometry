@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerSeams
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerSeams
+
+@[expose] public section
 
 open Set Topology
 
@@ -18,11 +22,6 @@ def IsSeparatorIn (I M H K : Set E3) : Prop :=
   IsClosed (((↑) : I → E3) ⁻¹' M) ∧
     Separates (((↑) : I → E3) ⁻¹' M) (((↑) : I → E3) ⁻¹' H)
       (((↑) : I → E3) ⁻¹' K)
-
-def IsInnermostSplitStep (I H K C C' L L' T F Ω : Set E3) : Prop :=
-  IsSeparatorIn I C' H K ∧ IsProtectedReplacement C C' F Ω ∧
-    C' = T ∪ L' ∧ T ⊆ C' ∧ (traceCircles L T).Finite ∧ (traceCircles L' T).Finite ∧
-      nullTraceCount L' T < nullTraceCount L T
 
 theorem pairwiseDisjoint_traceCircles (L T : Set E3) :
     (traceCircles L T).PairwiseDisjoint id := by
@@ -65,7 +64,7 @@ theorem nullTraceCount_lt_of_erase {L L' T G : Set E3}
   unfold nullTraceCount
   rw [heq]
   apply Set.ncard_lt_ncard (ssubset_of_subset_not_subset ?_ ?_)
-    (hfin.subset fun _ h => h.1)
+    (hfin.subset fun _ h => by exact h.1)
   · intro H hH
     exact ⟨hH.1.1, hH.2⟩
   · intro hsub
@@ -86,7 +85,7 @@ private theorem annulus_ends {A G J : Set E3} (hA : IsPLAnnulusWithEnds A G J) :
   have : (1 : ℝ) = 0 := hb.2.symm.trans ((congrArg Prod.snd hab).trans ha.2)
   exact one_ne_zero this
 
-theorem exists_disk_split_reducing_seams_with_annulus (h303 : Moise303)
+theorem exists_disk_split_reducing_seams_with_annulus (h303 : SeparationPreservingAnnularSplit)
     (I H K R T L Δ D₁ D₂ Ω F : Set E3) (r r₁ r₂ : (Fin 3 → ℝ) → E3)
     (hI : IsOpen I) (hIc : IsConnected I) (hHI : H ⊆ I) (hKI : K ⊆ I)
     (hHK : Disjoint H K) (hH : IsClosed (((↑) : I → E3) ⁻¹' H))
@@ -189,7 +188,7 @@ theorem exists_disk_split_reducing_seams_with_annulus (h303 : Moise303)
   rw [hC']
   exact subset_union_left.trans subset_union_right
 
-theorem exists_disk_split_reducing_seams (h303 : Moise303)
+theorem exists_disk_split_reducing_seams (h303 : SeparationPreservingAnnularSplit)
     (I H K R T L Δ D₁ D₂ Ω F : Set E3) (r r₁ r₂ : (Fin 3 → ℝ) → E3)
     (hI : IsOpen I) (hIc : IsConnected I) (hHI : H ⊆ I) (hKI : K ⊆ I)
     (hHK : Disjoint H K) (hH : IsClosed (((↑) : I → E3) ⁻¹' H))

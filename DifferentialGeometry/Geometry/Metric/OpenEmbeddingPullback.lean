@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Construction.Immersion
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Scaling
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Metric.Construction.Immersion
+public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+
+@[expose] public section
 
 noncomputable section
 open Set Function DifferentialGeometry
@@ -24,7 +26,7 @@ def pullbackMetricOfInjectiveLocalDiffeomorph
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Injective f) :
     SmoothRiemannianMetric I M :=
-  Diffeomorph.pullbackMetricCross (g.restrictOpen hf.image)
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen hf.image)
     (diffeomorphOntoImage f hf hinj)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M]
@@ -46,7 +48,7 @@ theorem pullbackMetricOfInjectiveLocalDiffeomorph_inner
     (pullbackMetricOfInjectiveLocalDiffeomorph g f hf hinj).inner x v w =
       g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) := by
   unfold pullbackMetricOfInjectiveLocalDiffeomorph
-  rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
     mfderiv_chart_eq_of_ambient_eq hf.image (diffeomorphOntoImage f hf hinj) f
       (diffeomorphOntoImage_apply f hf hinj) x]
   rfl
@@ -57,11 +59,11 @@ theorem pullbackMetricOfInjectiveLocalDiffeomorph_eq_chart
     (V : TopologicalSpace.Opens N) (Φ : M ≃ₘ⟮I, J⟯ V)
     (he : ∀ x, (Φ x : N) = f x) :
     pullbackMetricOfInjectiveLocalDiffeomorph g f hf hinj =
-      Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [pullbackMetricOfInjectiveLocalDiffeomorph_inner,
-    Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
     mfderiv_chart_eq_of_ambient_eq V Φ f he x, he x]
   rfl
 
@@ -72,11 +74,11 @@ theorem pullbackMetricOfInjectiveLocalDiffeomorph_scale_eq_chart
     (V : TopologicalSpace.Opens N) (Φ : M ≃ₘ⟮I, J⟯ V)
     (he : ∀ x, (Φ x : N) = f x) :
     pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric c hc g) f hf hinj =
-      Diffeomorph.pullbackMetricCross (scaleMetric c hc (g.restrictOpen V)) Φ := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (scaleMetric c hc (g.restrictOpen V)) Φ := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [pullbackMetricOfInjectiveLocalDiffeomorph_inner,
-    Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner, scaleMetric_inner,
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner, scaleMetric_inner,
     SmoothRiemannianMetric.restrictOpen_inner,
     mfderiv_chart_eq_of_ambient_eq V Φ f he x, he x]
   rfl
@@ -88,7 +90,6 @@ open Manifold
 namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -102,21 +103,21 @@ theorem pullbackMetricCross_eq_immersionInducedMetric_of_coe_eq
     (g : SmoothRiemannianMetric J N) {f : M → N} (hf : IsImmersion I J ∞ f)
     (V : TopologicalSpace.Opens N) (Φ : M ≃ₘ⟮I, J⟯ V)
     (he : ∀ x, (Φ x : N) = f x) :
-    Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ = immersionInducedMetric g hf := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ = immersionInducedMetric g hf := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hcomp : (fun y => (Φ y : N)) = f := funext he
   have hd : mfderiv I J Φ x = mfderiv I J f x := by
     rw [← hcomp]
     exact (DifferentialGeometry.mfderiv_subtypeVal_comp Φ x).symm
-  rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
     immersionInducedMetric_inner, hd, he x]
   rfl
 
 theorem pullbackMetricCross_diffeomorphOntoImage_eq_immersionInducedMetric
     (g : SmoothRiemannianMetric J N) {f : M → N} (hf : IsImmersion I J ∞ f)
     (hlocal : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f) :
-    Diffeomorph.pullbackMetricCross (g.restrictOpen hlocal.image)
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen hlocal.image)
       (diffeomorphOntoImage f hlocal hinj) = immersionInducedMetric g hf :=
   pullbackMetricCross_eq_immersionInducedMetric_of_coe_eq g hf hlocal.image
     (diffeomorphOntoImage f hlocal hinj) (diffeomorphOntoImage_apply f hlocal hinj)
@@ -128,7 +129,7 @@ theorem exists_diffeomorph_onto_range_pullback_eq_immersionInducedMetric
     ∃ (V : TopologicalSpace.Opens N) (Φ : M ≃ₘ⟮I, J⟯ V),
       (V : Set N) = Set.range f ∧ (∀ x, (Φ x : N) = f x) ∧
         (∀ y : V, f (Φ.symm y) = (y : N)) ∧
-        Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ =
           immersionInducedMetric g hf := by
   obtain ⟨V, Φ, hV, he, hi⟩ := exists_diffeomorph_onto_range_of_injective_immersion f
     hf.contMDiff hinj

@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.NormedProductBlowdown
-import DifferentialGeometry.Geometry.Metric.Approximation.ConvergenceIsometry
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedIsometry
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleIsometry
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ConvergenceIsometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.NormedProductBlowdown
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedIsometry
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleIsometry
+
+public section
 
 set_option autoImplicit false
 
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X E F C : Type*} [mX : MetricSpace X]
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [MetricSpace F] [MetricSpace C]
@@ -42,4 +46,4 @@ theorem PointedGHConverges.exists_isometryEquiv_of_rescaled_normed_product
     (fun _ : ℕ => X) (fun n => mX.rescale (c n) (hc n)) (fun _ => p)
     h (pointedGHConverges_rescaled_of_normed_product e p hF hc hlim)
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

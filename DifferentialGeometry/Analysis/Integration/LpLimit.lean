@@ -1,8 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.OpenPos
+module
 
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.OpenPos
+
+public section
 
 noncomputable section
 
@@ -104,20 +107,6 @@ theorem le_on_open_of_ae_le
       (fun x hx => (hf x hx).max continuousWithinAt_const) continuousOn_const
   intro x hx
   exact (le_max_left (f x) C).trans_eq (hmax hx)
-
-theorem le_of_integral_rpow_le
-    [IsFiniteMeasure μ] [μ.IsOpenPosMeasure]
-    {f : X → ℝ} {p : ℕ → ℝ} {C : ℝ}
-    (hC : 0 ≤ C)
-    (hp_pos : ∀ k, 0 < p k)
-    (hp : Tendsto p atTop atTop)
-    (hf : Continuous f)
-    (hf_nonneg : ∀ x, 0 ≤ f x)
-    (hf_integrable : ∀ k, Integrable (fun x => f x ^ p k) μ)
-    (hbound : ∀ k, (∫ x, f x ^ p k ∂μ) ≤ C ^ p k) :
-    ∀ x, f x ≤ C := by
-  exact le_of_ae_le_of_continuous hf
-    (ae_le_of_integral_rpow_le hC hp_pos hp hf_nonneg hf_integrable hbound)
 
 theorem le_on_open_of_integral_rpow_le
     {U : Set X} [IsFiniteMeasure (μ.restrict U)] [μ.IsOpenPosMeasure]

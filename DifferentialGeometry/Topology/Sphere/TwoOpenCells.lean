@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Schoenflies.OpenEmbeddingCollapse
-import DifferentialGeometry.Topology.Cellular.CellNeighborhood
-import DifferentialGeometry.Topology.Cellular.CellularFiber
-import DifferentialGeometry.Topology.Cellular.CellularCollapse
-import Mathlib.Topology.Compactification.OnePoint.Sphere
+module
+
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import DifferentialGeometry.Topology.Cellular.CellNeighborhood
+public import DifferentialGeometry.Topology.Cellular.CellularCollapse
+public import DifferentialGeometry.Topology.Cellular.CellularFiber
+public import DifferentialGeometry.Topology.Schoenflies.OpenEmbeddingCollapse
+
+public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,13 +1,14 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryPower
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.TruncatedCampanato
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.EmbeddedSequence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryApproach
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryConvergence
-import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
-import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Topology.ContinuousMap.Compact
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Topology.ContinuousMap.Compact
+public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.TruncatedCampanato
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryApproach
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryConvergence
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryPower
+
+public section
 
 noncomputable section
 
@@ -150,7 +151,7 @@ theorem exists_closed_disk_extension_of_uniformContinuousOn_embedded_limit
       Tendsto (fun n => Φ (diskExtension (u n) z)) atTop (𝓝 (η z)) := by
     let c : Circle := ⟨z, mem_sphere_zero_iff_norm.mpr hz⟩
     have hc : radialDirection z = c := radialDirection_unit c
-    have hh := tendstoUniformly_diskExtension_boundary_of_tendsto_diskTrace htr
+    have hh := Analysis.Sobolev.Euclidean.Trace.tendstoUniformly_diskExtension_boundary_of_tendsto_diskTrace htr
       (fun _ : Unit => c)
     have hpoint := hh.tendsto_at ()
     change Tendsto (fun n => Φ (u n (diskRetraction z))) atTop

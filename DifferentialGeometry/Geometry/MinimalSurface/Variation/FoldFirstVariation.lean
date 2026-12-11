@@ -1,16 +1,18 @@
-import DifferentialGeometry.Geometry.Measure.Area.DiskPatchFirstVariation
-import DifferentialGeometry.Geometry.Measure.Area.IsotopyFirstVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.DiskPatchFirstVariation
+public import DifferentialGeometry.Geometry.Measure.Area.IsotopyFirstVariation
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter MeasureTheory Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
@@ -18,43 +20,6 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
-
-private theorem sourceSectionCovariantDerivative_ambient
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {z : ℂ}
-    (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U z)
-    (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p)
-    (hY : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
-      (fun p => TotalSpace.mk' E p (Y p))) (v : ℂ) :
-    sourceSectionCovariantDerivative g U (fun q => Y (U q)) z v =
-      (leviCivitaConnectionOfMetric g) Y (U z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) := by
-  let line : ℝ → ℂ := fun t => z + t • v
-  have hl : ContDiff ℝ ∞ line := contDiff_const.add (contDiff_id.smul contDiff_const)
-  have hγ : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 (fun t => U (line t)) 0 :=
-    (show ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U (line 0) by simpa [line] using hU).comp 0
-      (hl.contMDiff.contMDiffAt.of_le (by simp))
-  have hX : MDifferentiableAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E))
-      (fun p => TotalSpace.mk' E p (Y p)) (U (line 0)) :=
-    hY.mdifferentiable (by simp) (U (line 0))
-  have hvel : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t => U (line t)) 0 (1 : ℝ) : E) =
-      mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v :=
-    source_mfderiv_line (I := 𝓘(ℝ, E)) (r := U)
-      (hU.mdifferentiableAt (by simp)) v
-  have hchain :
-      (covDerivAlong (I := 𝓘(ℝ, E)) g (fun t => U (line t))
-        (fun t => Y (U (line t))) 0 : E) =
-      (leviCivitaConnectionOfMetric g) Y (U (line 0))
-        (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t => U (line t)) 0 (1 : ℝ)) :=
-    covDerivAlong_eq_leviCivita_of_eventuallyEq (I := 𝓘(ℝ, E))
-      (X := Y) (V := fun t => Y (U (line t)))
-      g (fun t => U (line t)) 0 hγ hX (Eventually.of_forall (fun _ => rfl))
-  change (covDerivAlong (I := 𝓘(ℝ, E)) g (fun t => U (line t))
-    (fun t => Y (U (line t))) 0 : E) = _
-  rw [hchain, hvel]
-  let A : M → E →L[ℝ] E := fun p => (leviCivitaConnectionOfMetric g) Y p
-  change A (U (line 0)) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v) =
-    A (U z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v)
-  have hline0 : line 0 = z := by simp only [line, zero_smul, add_zero]
-  rw [hline0]
 
 private theorem fold_gram_density_eq_ambient_divergence
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -71,7 +36,7 @@ private theorem fold_gram_density_eq_ambient_divergence
     {z : ℂ} (hz : z ∈ S) (hH : H ∈ 𝓝 z)
     (hi : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) :
     diskMapGramMetricVariationDensity
-        (fun t => Diffeomorph.pullbackMetric g (Φ t)) 0 U z =
+        (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)) 0 U z =
       ambientDivergenceWithin g U H Y z := by
   have hΦ₀ : Φ 0 = Diffeomorph.refl 𝓘(ℝ, E) M ∞ := by
     ext x
@@ -87,10 +52,6 @@ private theorem fold_gram_density_eq_ambient_divergence
     ambientPartialWithin, hw, sourceSectionCovariantDerivative_ambient g hzU Y hY,
     riemannianAreaDensity, diskMapPartial]
 
-/-- The actual area derivative of a folded disk patch is the sum of its two
-ambient divergence integrals. The lower sheet is the literal reflected
-restriction of the same disk. Smoothness is required only on the open halves,
-so no differentiability across the fold is assumed. -/
 theorem hasDerivAt_riemannianArea_isotopy_of_fold
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤
@@ -132,7 +93,7 @@ theorem hasDerivAt_riemannianArea_isotopy_of_fold
       (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F S)
       (hiF : ∀ z ∈ S, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z)) :
       EqOn (diskMapGramMetricVariationDensity
-        (fun t => Diffeomorph.pullbackMetric g (Φ t)) 0 F)
+        (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)) 0 F)
         (ambientDivergenceWithin g F H Y) S := by
     intro z hz
     exact fold_gram_density_eq_ambient_divergence g Φ hΦ hΦzero Y hY hvelocity

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
-import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
+public import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
+
+@[expose] public section
 
 open Set
 
@@ -47,14 +52,6 @@ def graphComponentVertex (K : Geometry.SimplicialComplex ℝ E)
   subst x
   exact ⟨v.1, v.2, rfl⟩
 
-theorem graphComponentVertex_injective (K : Geometry.SimplicialComplex ℝ E)
-    (c : (SimplicialComplex.edgeGraph K).ConnectedComponent) :
-    Function.Injective (graphComponentVertex K c) := by
-  intro u v huv
-  apply Subtype.ext
-  apply Subtype.ext
-  exact congrArg (fun z : (graphComponentComplex K c).vertices => (z : E)) huv
-
 theorem graphComponentVertex_surjective (K : Geometry.SimplicialComplex ℝ E)
     (c : (SimplicialComplex.edgeGraph K).ConnectedComponent) :
     Function.Surjective (graphComponentVertex K c) := by
@@ -69,7 +66,8 @@ noncomputable def graphComponentVertexEquiv (K : Geometry.SimplicialComplex ℝ 
     (c : (SimplicialComplex.edgeGraph K).ConnectedComponent) :
     c.supp ≃ (graphComponentComplex K c).vertices :=
   Equiv.ofBijective (graphComponentVertex K c)
-    ⟨graphComponentVertex_injective K c, graphComponentVertex_surjective K c⟩
+    ⟨Isometry.injective (show Isometry (graphComponentVertex K c) from fun _ _ => rfl),
+      graphComponentVertex_surjective K c⟩
 
 noncomputable def graphComponentNeighborEquiv (K : Geometry.SimplicialComplex ℝ E)
     (c : (SimplicialComplex.edgeGraph K).ConnectedComponent) (v : c.supp) :
@@ -250,7 +248,7 @@ theorem pairwise_disjoint_graphComponentComplex_space
 theorem graphComponentComplex_space_isConnected (K : Geometry.SimplicialComplex ℝ E)
     (c : (SimplicialComplex.edgeGraph K).ConnectedComponent) :
     IsConnected (graphComponentComplex K c).space :=
-  isConnected_space_of_edgeGraph_connected (graphComponentComplex K c)
+  DifferentialGeometry.Topology.SimplicialComplex.isConnected_space_of_edgeGraph_connected (graphComponentComplex K c)
     (edgeGraph_graphComponentComplex_connected K c)
 
 open Classical in

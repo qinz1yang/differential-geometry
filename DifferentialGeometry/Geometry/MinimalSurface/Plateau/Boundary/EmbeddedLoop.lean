@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.LoopEmbedding
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
+public import DifferentialGeometry.Geometry.Metric.LoopEmbedding
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+
+public section
 
 noncomputable section
 
@@ -58,7 +60,7 @@ theorem exists_lipschitz_antilipschitz_embedded_loop
     change Function.Injective ((mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ (t : loopCircle)) ∘
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : loopCircle)) t)) at hlift
     exact Function.Injective.of_comp_right hlift (AddCircle.bijective_mfderiv_coe t).2
-  obtain ⟨J, hJ⟩ := exists_antilipschitzWith_of_smooth_loop_embedding
+  obtain ⟨J, hJ⟩ := DifferentialGeometry.Geometry.Metric.exists_antilipschitzWith_of_smooth_loop_embedding
     hΓ (hΦemb.comp hγ.embedding) hΓimm
   have hΓreal : ContDiff ℝ ∞ (fun t : ℝ => Φ (γ (t : loopCircle))) :=
     (hΦ.comp hγ.smooth).contDiff
@@ -68,7 +70,7 @@ theorem exists_lipschitz_antilipschitz_embedded_loop
   obtain ⟨B, hB, hb⟩ := Analysis.exists_bound_of_continuous_unit_periodic
     (hΓreal.continuous_fderiv (by simp)) hp.fderiv
   refine ⟨⟨B, hB.le⟩, J, ?_, hJ⟩
-  apply lipschitzWith_of_nnnorm_fderiv_le (hΓreal.differentiable (by simp))
+  apply lipschitzWith_of_nnNorm_fderiv_le (hΓreal.differentiable (by simp))
   intro t
   exact_mod_cast hb t
 

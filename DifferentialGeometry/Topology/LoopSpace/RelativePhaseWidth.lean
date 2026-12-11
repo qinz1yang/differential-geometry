@@ -1,13 +1,17 @@
-import DifferentialGeometry.Topology.LoopSpace.CircleMetric
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
+public import DifferentialGeometry.Topology.LoopSpace.CircleMetric
+public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+
+public section
 
 noncomputable section
 
 open Set Metric
-open DifferentialGeometry.Topology
 open scoped NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.LoopSpace
 
 private theorem displacement_eq_zero_of_dist_lt
     {ρ : ℝ → ℝ} {δ : loopCircle → ℝ}
@@ -22,8 +26,6 @@ private theorem displacement_eq_zero_of_dist_lt
     simpa only [add_sub_cancel_left, hn, ← dist_eq_norm] using hθ
   rw [← hsd, hδ, hlocal (s + d) habs, sub_self]
 
-/-- A Lipschitz radial width suffices: no differentiability at the origin is
-used by the bi-Lipschitz area change of variables. -/
 theorem exists_relative_phase_radius
     {ρ : ℝ → ℝ} {δ : loopCircle → ℝ}
     (hδ : ∀ t : ℝ, δ (t : loopCircle) = ρ t - t)
@@ -94,12 +96,10 @@ theorem exists_relative_phase_radius
       exact max_eq_left ((min_le_left _ _).trans hfneg)
     simp [R, hcθ]
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.LoopSpace
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.LoopSpace
 
-/-- Pasting across a continuous scalar level preserves a common Lipschitz
-constant on a convex source. The level set need not be a round circle. -/
 theorem lipschitzOnWith_of_scalar_pieces
     {V Q : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [PseudoEMetricSpace Q]
     {f : V → Q} {S : Set V} {a : V → ℝ} {r : ℝ} {K : ℝ≥0}
@@ -123,7 +123,7 @@ theorem lipschitzOnWith_of_scalar_pieces
       _ ≤ edist (f x) (f z) + edist (f z) (f y) := edist_triangle _ _ _
       _ ≤ (K : ℝ≥0∞) * edist x z + (K : ℝ≥0∞) * edist z y := add_le_add
         (hin ⟨hxS, hx⟩ ⟨hzS, hzr.le⟩) (hout ⟨hzS, hzr.ge⟩ ⟨hyS, hy⟩)
-      _ = _ := by rw [← mul_add, edist_add_edist_of_mem_segment hz]
+      _ = _ := by rw [← mul_add, edist_dist, edist_dist, edist_dist, ← ENNReal.ofReal_add (dist_nonneg) (dist_nonneg), dist_add_dist_of_mem_segment hz]
   intro x hx y hy
   by_cases hxr : a x ≤ r
   · by_cases hyr : a y ≤ r
@@ -133,4 +133,4 @@ theorem lipschitzOnWith_of_scalar_pieces
     · simpa only [edist_comm] using hcross y hy hyr x hx (le_of_not_ge hxr)
     · exact hout ⟨hx, le_of_not_ge hxr⟩ ⟨hy, le_of_not_ge hyr⟩
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.LoopSpace

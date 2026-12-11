@@ -1,16 +1,18 @@
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphAreaRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Puncture
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Puncture
+public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphAreaRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open scoped Topology ContDiff Manifold Matrix
 
 namespace DifferentialGeometry.Geometry
@@ -19,8 +21,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The finite nonempty fibers supplied by the retained tuple cover the full
-closed half-radius target, including the original center. -/
 private theorem closedHalfTarget_subset_range
     (F : ℂ → ℂ) (a : ℂ) (r δ : ℝ) (hr : 0 ≤ r) (hδ : 0 < δ) (m : ℕ)
     (hcard : ∀ y ∈ ball (F a) δ \ {F a},
@@ -37,8 +37,6 @@ private theorem closedHalfTarget_subset_range
     exact Set.encard_pos.mp hpos
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- Chart reconstruction for the retained closed factor uses its exact source
-fibers. It holds at the center as well as on the punctured graph. -/
 private theorem closedFactor_chart_graph
     (U : ℂ → M) (p : M) (a : ℂ) (r R : ℝ)
     (proj : E →L[ℝ] ℂ) (L : ℂ →L[ℝ] E) (Q : E →L[ℝ] E →L[ℝ] ℝ) (N : E)
@@ -92,9 +90,6 @@ private theorem closedFactor_chart_graph
   · rw [← hgraph]
     exact (extChartAt 𝓘(ℝ, E) p).left_inv hsrc'
 
-/-- The retained closed factor and retained height satisfy the original metric's
-weak graph-area equation. Every inverse is one of the supplied germs of the same
-leading projection; no new disk, factor, or height is selected. -/
 theorem IsMorreyDisk.closed_factor_graph_weak_stationarity
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {γ : freeLoop M} {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
@@ -105,7 +100,7 @@ theorem IsMorreyDisk.closed_factor_graph_weak_stationarity
     let proj := chartLeadingPlaneProjection g p p (B a)
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
     let F : ℂ → ℂ := fun z => proj (X z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * B a i).re)
     ∀ r δ : ℝ, 0 < r → 0 < δ →
       closedBall a r ⊆ ball (0 : ℂ) 1 →
@@ -152,16 +147,7 @@ theorem IsMorreyDisk.closed_factor_graph_weak_stationarity
           (P ∘ Complex.orthonormalBasisOneI.repr.symm)
           (Complex.orthonormalBasisOneI.repr '' ball (F a) (δ / 2)) := by
   classical
-  dsimp only
-  intro r δ hr hδ hsub hchart hcard N hunit hprojN hsplit V hV H hH hHoff hHone hgerms
-  let U := diskExtension u
-  let p := U a
-  let Q := chartGramBilin g p p
-  let proj := chartLeadingPlaneProjection g p p (B a)
-  let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
-  let F : ℂ → ℂ := fun z => proj (X z)
-  let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
-    (fun i => (2 : ℝ) * (w * B a i).re)
+  intro U p Q proj X F lift r δ hr hδ hsub hchart hcard N hunit hprojN hsplit V hV H hH hHoff hHone hgerms
   let Ω := ball (F a) (δ / 2)
   let s := ball a r \ {a}
   have hs : IsOpen s := isOpen_ball.sdiff isClosed_singleton
@@ -253,7 +239,8 @@ theorem IsMorreyDisk.closed_factor_graph_weak_stationarity
         hu.smoothInterior hu.conformal hu.harmonic hsChart N hunit hprojN hsplit
         e heSource he heSmooth y heTarget
     have hLeq : L' = L := ContinuousLinearMap.ext (fun w => (hL' w).trans (hL w).symm)
-    subst L'
+    have heq := heDiv y heTarget
+    rw [hLeq] at heq
     let h : ℂ → ℝ := fun y' => Q N (X (e.symm y') - X a)
     have hjet : fderiv ℝ H =ᶠ[𝓝 y] fderiv ℝ h := hHnear.fderiv
     have hfluxNear : flux =ᶠ[𝓝 y] (fun q =>
@@ -273,7 +260,6 @@ theorem IsMorreyDisk.closed_factor_graph_weak_stationarity
     change fderiv ℝ (fun q => (flux q).1) y 1 +
       fderiv ℝ (fun q => (flux q).2) y Complex.I = source y
     rw [hfirst.fderiv_eq, hsecond.fderiv_eq]
-    have heq := heDiv y heTarget
     dsimp only [Analysis.complexDivergence] at heq
     exact heq.trans (by
       simp only [source, hHnear.eq_of_nhds, hjet.eq_of_nhds, h]

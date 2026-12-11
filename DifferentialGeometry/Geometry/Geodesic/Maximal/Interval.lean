@@ -1,26 +1,35 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Geodesic.Local.Existence
-import DifferentialGeometry.Geometry.Geodesic.Flow.Uniqueness
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Geodesic.Flow.Uniqueness
+public import DifferentialGeometry.Geometry.Geodesic.Local.Existence
+public import DifferentialGeometry.Topology.Compactness.UniformPositivity
+
+@[expose] public section
+
 
 noncomputable section
 
 open Bundle Manifold Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Maximal
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 def IsGeodesicOnWithInitial
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (s : Set ℝ)
@@ -28,7 +37,7 @@ def IsGeodesicOnWithInitial
   ∃ f : ℝ → TangentBundle I M,
     (∀ t, (f t).proj = γ t) ∧
     f 0 = (⟨p, v⟩ : TangentBundle I M) ∧
-    IsMIntegralCurveOn f (geodesicVectorField (I := I) g) s
+    IsMIntegralCurveOn f (Equation.geodesicVectorField (I := I) g) s
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma IsGeodesicOnWithInitial.isGeodesicAt
@@ -36,13 +45,13 @@ lemma IsGeodesicOnWithInitial.isGeodesicAt
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M} {s : Set ℝ}
     {p : M} {v : TangentSpace I p} {t : ℝ}
     (hγ : IsGeodesicOnWithInitial (I := I) g γ s p v) (ht : s ∈ 𝓝 t) :
-    IsGeodesicAt (I := I) g γ t := by
+    Equation.IsGeodesicAt (I := I) g γ t := by
   obtain ⟨f, hproj, _, hf⟩ := hγ
   have hsrc : (f t).proj ∈ (chartAt H (γ t)).source := by
     rw [hproj t]
     exact mem_chart_source H (γ t)
   exact ⟨γ t, f, hproj, hsrc,
-    (isMIntegralCurveAt_geodesicVectorFieldChart_iff g (γ t) hsrc).mpr
+    (Geodesic.Flow.isMIntegralCurveAt_geodesicVectorFieldChart_iff g (γ t) hsrc).mpr
       (hf.isMIntegralCurveAt ht)⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -104,16 +113,16 @@ omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 lemma hasGeodesicAt_zero
     (g : SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p) :
     HasGeodesicAt (I := I) g p v 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨f, hf0, hf⟩ :=
     exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless
       (I := I.tangent) (M := TangentBundle I M)
-      (v := geodesicVectorField (I := I) g)
+      (v := Equation.geodesicVectorField (I := I) g)
       (t₀ := (0 : ℝ)) (x₀ := (⟨p, v⟩ : TangentBundle I M))
-      ((contMDiff_geodesicVectorField g).contMDiffAt.of_le (by norm_num))
+      ((Geodesic.Flow.contMDiff_geodesicVectorField g).contMDiffAt.of_le (by norm_num))
   rw [isMIntegralCurveAt_iff'] at hf
   obtain ⟨ε, hε, hf_on⟩ := hf
-  refine ⟨projectCurve (I := I) f, Metric.ball (0 : ℝ) ε,
+  refine ⟨Local.projectCurve (I := I) f, Metric.ball (0 : ℝ) ε,
     Metric.isOpen_ball, ?_, Metric.mem_ball_self hε, Metric.mem_ball_self hε, ?_⟩
   · exact (convex_ball (0 : ℝ) ε).isPreconnected
   exact ⟨f, fun _ => rfl, hf0, hf_on⟩
@@ -209,7 +218,7 @@ theorem exists_isGeodesicAt_of_mem_maximalGeodesicInterval
     {t : ℝ} (h : t ∈ maximalGeodesicInterval (I := I) g p v) :
     ∃ (γ : ℝ → M) (J : Set ℝ), IsOpen J ∧ (0 : ℝ) ∈ J ∧ t ∈ J ∧
       IsGeodesicOnWithInitial (I := I) g γ J p v ∧
-      IsGeodesicAt (I := I) g γ t := by
+      Equation.IsGeodesicAt (I := I) g γ t := by
   obtain ⟨γ, J, hJ, _hJ_conn, h0, ht, hγ⟩ := h
   refine ⟨γ, J, hJ, h0, ht, hγ, ?_⟩
   exact hγ.isGeodesicAt (hJ.mem_nhds ht)
@@ -218,8 +227,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 theorem exists_isGeodesicAt_zero_of_mem_maximalGeodesicInterval
     {g : SmoothRiemannianMetric I M} {p : M} {v : TangentSpace I p}
     {t : ℝ} (h : t ∈ maximalGeodesicInterval (I := I) g p v) :
-    ∃ γ : ℝ → M, γ 0 = p ∧ IsGeodesicAt (I := I) g γ 0 ∧
-      IsGeodesicAt (I := I) g γ t := by
+    ∃ γ : ℝ → M, γ 0 = p ∧ Equation.IsGeodesicAt (I := I) g γ 0 ∧
+      Equation.IsGeodesicAt (I := I) g γ t := by
   obtain ⟨γ, J, hJ, h0, ht, hγ_initial, hγ_at⟩ :=
     exists_isGeodesicAt_of_mem_maximalGeodesicInterval (I := I) h
   refine ⟨γ, hγ_initial.start_eq, ?_, hγ_at⟩
@@ -239,7 +248,7 @@ theorem maximalGeodesic_properties
     IsOpen I_max ∧ (0 : ℝ) ∈ I_max ∧ γ_max 0 = p ∧
       (∀ t ∉ I_max, γ_max t = p) ∧
       (∀ t ∈ I_max, ∃ γ : ℝ → M, γ 0 = p ∧
-        IsGeodesicAt (I := I) g γ 0 ∧ IsGeodesicAt (I := I) g γ t) := by
+        Equation.IsGeodesicAt (I := I) g γ 0 ∧ Equation.IsGeodesicAt (I := I) g γ t) := by
   refine ⟨maximalGeodesicInterval_isOpen (I := I) g p v,
     zero_mem_maximalGeodesicInterval (I := I) g p v,
     maximalGeodesic_zero (I := I) g p v, ?_, ?_⟩
@@ -258,7 +267,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [CompleteSpace E] in
 lemma isGeodesic_iff_isGeodesicOn_univ
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M} :
-    IsGeodesic (I := I) g γ ↔ IsGeodesicOn (I := I) g γ (Set.univ : Set ℝ) := by
+    Equation.IsGeodesic (I := I) g γ ↔ Equation.IsGeodesicOn (I := I) g γ (Set.univ : Set ℝ) := by
   constructor
   · intro hγ
     exact hγ.isGeodesicOn _
@@ -268,9 +277,8 @@ lemma isGeodesic_iff_isGeodesicOn_univ
 end BridgeLemmas
 
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Geodesic.Maximal
 
 end

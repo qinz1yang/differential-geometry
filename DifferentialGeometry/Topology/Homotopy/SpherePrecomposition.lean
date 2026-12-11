@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.SphereNaturality
-import DifferentialGeometry.Topology.Homotopy.CubePrecomposition
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubePrecomposition
+public import DifferentialGeometry.Topology.Homotopy.SphereClasses
+
+@[expose] public section
 
 noncomputable section
 
@@ -153,7 +157,6 @@ theorem homotopyGroupSpherePrecompose_mul_of_homotopic_cube
       homotopyGroupSpherePrecompose n x f a * homotopyGroupSpherePrecompose n x f b := by
   rw [homotopyGroupSpherePrecompose_eq_of_homotopic n x hf]
   exact (homotopyGroupCubeSpherePrecomposeHom n i r hr hu x).map_mul a b
-
 
 theorem homotopyGroupSpherePrecompose_mul_of_homotopic_suspension
     [SimplyConnectedSpace X] (n : ℕ) (i : Fin (n + 1))

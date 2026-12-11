@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ScalarPositivity
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+
+public section
 
 noncomputable section
 
@@ -12,8 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem trace_traceNormalizedCurvatureEndomorphism_metricRm04At
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (hdim : Module.finrank ℝ (TangentSpace I x) = 3) :
+    (g : SmoothRiemannianMetric I M) (x : M) :
     let T : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => TangentSpace I x) ℝ := metricRm04At g x
     let hT : IsAlgCurvForm (fun a b c d => T ![a, b, c, d]) := by
       exact mem_algebraicCurvatureTensorSubmodule.mp
@@ -36,12 +40,21 @@ theorem trace_traceNormalizedCurvatureEndomorphism_metricRm04At
     fun y => (targetNorm y).toSeminormedAddCommGroup
   let _ : ∀ y : M, InnerProductSpace ℝ (TangentSpace I y) :=
     fun y => Bundle.instInnerProductSpaceReal y
-  let b := (stdOrthonormalBasis ℝ (TangentSpace I x)).reindex (finCongr hdim)
-  have horth : OrthonormalBasisAt g x b.toBasis := by
+  let b := stdOrthonormalBasis ℝ (TangentSpace I x)
+  have horth : ∀ i j, g.inner x (b i) (b j) = if i = j then 1 else 0 := by
     intro i j
     exact b.inner_eq_ite i j
-  rw [LinearMap.trace_eq_matrix_trace ℝ (curvatureBivectorBasis b).toBasis,
-    traceNormalizedCurvatureEndomorphism_toMatrix]
-  exact traceNormalizedMetricCurvatureOperatorMatrixAt_trace_eq_metricScalarAt g x b.toBasis horth
+  have htrace := trace_curvature_operator_eq_half_scalar (V := TangentSpace I x)
+    (T := metricRm04At g x) hT b
+  rw [htrace, DifferentialGeometry.Geometry.Curvature.metricScalarAt_eq_sum_metricRm04_orthonormal g x b.toBasis horth]
+  simp only [metricRm04_apply]
+  conv_rhs => rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  congr 1
+  funext k
+  fin_cases k <;> simp [vec4]
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

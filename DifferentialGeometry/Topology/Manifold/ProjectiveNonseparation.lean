@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.SeparatingCollarBoundary
-import DifferentialGeometry.Topology.Manifold.Boundary.MorseProjectiveObstruction
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.NormalTriviality
-import DifferentialGeometry.Topology.ProjectiveSpace.Connected
+module
+
+public import DifferentialGeometry.Topology.Manifold.Boundary.MorseProjectiveObstruction
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.NormalTriviality
+public import DifferentialGeometry.Topology.Manifold.SeparatingCollarBoundary
+public import DifferentialGeometry.Topology.ProjectiveSpace.Connected
+
+public section
 
 set_option autoImplicit false
 noncomputable section

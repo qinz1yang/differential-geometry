@@ -1,30 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
-import DifferentialGeometry.Geometry.Collapse.CirclePacketTwoStratum
+module
 
-/-!
-# LC87 items 2–3, circle kind: the circle family as data
+public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleTwoStratum
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 
-Blueprint row LC87 (`def:collapse-local-export-certificate`, master207A) lists, among the finite
-families of a local-collapse export, the LC83 circle charts with their buffered domains, proper
-restrictions and fibre types (item 2), and the LC86 covers, overlap bound, cutoffs with supports
-strictly inside their smooth domains and the stratum exhaustion (item 3). For the circle kind
-these are produced by LPA03/LPA06 on the two-stratum (`eventually_circle_packets_two_stratum`,
-F8-NEW2). This module records them as one data object built on the shared `CircleChart`
-(`LocalExport/CircleChart.lean`, normalized scale: the chart at `j` lives on the metric
-`ρ(j)⁻¹ d`).
-
-* `CircleFamily I X ρ hρ β`: a finite set of two-stratum centres with disjoint `ρ/3`-balls whose
-  balls `B(j, 2ρ(j))` absorb every `B(p, ρ(p))` of the two-stratum; at each centre a circle chart
-  centred there and a smooth cutoff with values in `[0, 1]`, equal to one where `‖η_j‖ ≤ 8` and on
-  the physical ball `B(j, 2ρ(j))`, nonzero only where `‖η_j‖ < 9`, with closed support inside the
-  chart's bundle domain and inside `B(j, 200ρ(j))`; the support multiplicity is at most the
-  numerical constant `V₋(6·10⁶ + 2/3)/V₋(1/3)` (curvature `-(1/(2·10⁶))²`).
-* `eventually_nonempty_circleFamily`: the producer on one late tail of the closed standing
-  sequence, with one LC02 scale `ρ`.
-
-The zero, edge and slim families of LC87 (LC80, LC84, LC85) and the chart-overlap comparisons of
-item 4 are not produced in the tree; this is the circle part only.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -33,8 +12,8 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -48,8 +27,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   {H : Type uH} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
   (X : Type u) [mX : MetricSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
 
-/-- **LC87 items 2–3, circle kind.** A finite family of LC83 circle charts on the two-stratum of a
-positive scale `ρ`, with cutoffs, cover and support multiplicity. DATA with proofs of its fields. -/
 structure CircleFamily (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → ℝ) where
   centres : Set X
   finite_centres : centres.Finite
@@ -57,14 +34,12 @@ structure CircleFamily (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (β : ℕ → �
   disjoint_centres : centres.PairwiseDisjoint (fun p => ball p (ρ p / 3))
   covers : ∀ p ∈ scaledSplittingStratum.{u, 0} ρ hρ β 2, ∃ j ∈ centres,
     ball p (ρ p) ⊆ ball j (2 * ρ j)
-  /-- The circle chart at a centre, at normalized scale. -/
   chart : (j : X) → j ∈ centres →
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     CircleChart I X
   chart_center : ∀ j (hj : j ∈ centres),
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     (chart j hj).center = j
-  /-- The cutoff at a centre (`Φ_{8,9}` of the chart's coordinate). -/
   cutoff : X → X → ℝ
   contMDiff_cutoff : ∀ j ∈ centres, ContMDiff I 𝓘(ℝ, ℝ) ∞ (cutoff j)
   cutoff_mem_Icc : ∀ j ∈ centres, ∀ x, cutoff j x ∈ Icc (0 : ℝ) 1
@@ -88,16 +63,13 @@ end Data
 
 section Producer
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Producer of the circle family.** With the constants of `eventually_circle_packets_two_stratum`
-fixed in its order, on one late tail of the closed standing sequence there is one LC02 scale `ρ` and
-a circle family on its two-stratum. -/
 theorem eventually_nonempty_circleFamily (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β : ℕ → ℝ, 0 < β 2 → β 2 ≤ β₀ → ∀ σ : ℝ, 0 < σ → σ < 1 → σ ≤ a₂ →
@@ -108,15 +80,15 @@ theorem eventually_nonempty_circleFamily (hdim : Module.finrank ℝ E = 3) :
         (g : ∀ i, SmoothRiemannianMetric I (X i)),
         (∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) →
         ∀ (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          Curvature.CurvatureRadius.curvatureRadius (g i) p) →
       ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ ∧ LipschitzWith (Real.toNNReal Λ) ρ ∧
-        (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
-          ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+        (∀ p, Comparison.Volume.firstVolumeScale (g i) p w / 2 < ρ p ∧
+          ρ p < 2 * Comparison.Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
         Nonempty (CircleFamily I (X i) ρ hρpos β) := by
   classical
-  obtain ⟨a₂, ha₂, h⟩ := eventually_circle_packets_two_stratum.{uE, uH, u} (E := E) (H := H)
+  obtain ⟨a₂, ha₂, h⟩ := eventually_circleFiberBundle_twoStratum.{uE, uH, u} (E := E) (H := H)
     (I := I) hdim
   refine ⟨a₂, ha₂, fun γ hγ hγone => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγone
@@ -175,7 +147,7 @@ theorem eventually_nonempty_circleFamily (hdim : Module.finrank ℝ E = 3) :
       J ∩ {j | x ∈ ball j (2000000 * ρ j)} := by
     rintro j ⟨hj, hx⟩
     rw [mem_ofPred_eq, dite_eq_left hj] at hx
-    refine ⟨hj, ball_subset_ball ?_ ((hc j hj).2.2.2.2 hx)⟩
+    refine ⟨hj, _root_.Metric.ball_subset_ball ?_ ((hc j hj).2.2.2.2 hx)⟩
     linarith [hρpos j]
   exact_mod_cast Set.ncard_le_ncard hsub (hfin.subset inter_subset_left)
 

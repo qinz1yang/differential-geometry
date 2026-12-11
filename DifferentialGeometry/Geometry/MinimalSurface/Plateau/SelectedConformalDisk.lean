@@ -1,12 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PositiveTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
+module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PositiveTrace
 
-
-
-
-
+public section
 
 noncomputable section
 
@@ -18,9 +16,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
-
-
-
 
 theorem selectedMorreyDisk_conformal_output (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hd : Module.finrank ℝ E = 3) (hcomplete : RiemannianMetricComplete g)
@@ -35,10 +30,8 @@ theorem selectedMorreyDisk_conformal_output (g : SmoothRiemannianMetric 𝓘(ℝ
         riemannianDiskArea g (selectedMorreyDisk g hcomplete hregular γ hγ hfinite) ∧
       IsConformalMinimizingDisk g γ v σ U := by
   have hu := selectedMorreyDisk_isMorrey g hcomplete hregular γ hγ hfinite
-  exact hu.exists_conformal_minimizing_disk g hd hγ
+  exact hu.exists_conformal_minimizing_disk g hγ
     (hu.exists_smooth_extension g hd hγ)
-
-
 
 theorem selectedMorreyDisk_area_eq_leastSpanningArea [CompactSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.LocalContraction
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.InvariantSet
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.VectorBundle
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.InvariantSet
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.VectorBundle
+public import DifferentialGeometry.Topology.Manifold.LocalContraction
+
+@[expose] public section
 
 noncomputable section
 
@@ -50,20 +54,10 @@ private theorem contMDiffOn_fixed_fiber {EP : Type*} [NormedAddCommGroup EP]
   have he : x ∈ e.baseSet := mem_baseSet_trivializationAt F V x
   have hc : ContMDiffOn IP 𝓘(ℝ, F) ∞ (fun p => e.continuousLinearMapAt ℝ x (f p)) s := by
     intro p hp
-    have h := (contMDiffWithinAt_totalSpace.mp (hf p hp)).2
+    have h := (contMDiffWithinAt_totalSpace_iff.mp (hf p hp)).2
     simpa only [e.continuousLinearMapAt_apply_of_mem ℝ he] using h
   have h := (e.symmL ℝ x).contMDiff.comp_contMDiffOn hc
   simpa only [Function.comp_def, e.symmL_continuousLinearMapAt he] using h
-
-omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [IsManifold I ∞ M] [T2Space M]
-  [FiniteDimensional ℝ F]
-  [ContMDiffVectorBundle ∞ F V I] in
-private theorem symmL_eq_fiberIsometry
-    (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M))
-    [MemTrivializationAtlas e] {x y : M} (h : x = y) (hy : y ∈ e.baseSet) (v : V y) :
-    e.symmL ℝ x (e.continuousLinearMapAt ℝ y v) = (fiberIsometry h).symm v := by
-  subst y
-  exact e.symmL_continuousLinearMapAt hy v
 
 omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [IsManifold I ∞ M] [T2Space M]
   [FiniteDimensional ℝ F]
@@ -118,12 +112,17 @@ private theorem local_trivialization_of_parallel_transport
       (fiberIsometry (hΓ₁ x)).toContinuousLinearEquiv
   let e₀ := trivializationAt F V x₀
   have he₀ : x₀ ∈ e₀.baseSet := mem_baseSet_trivializationAt F V x₀
+  have hsymm (x : U) (v : V x₀) :
+      e₀.symmL ℝ (Γ 0 x) (e₀.continuousLinearMapAt ℝ x₀ v) =
+        (fiberIsometry (hΓ₀ x)).symm v := by
+    cases hΓ₀ x
+    exact e₀.symmL_continuousLinearMapAt he₀ v
   have hQf (x : U) (v : V x₀) :
       (⟨(x : M), Q x v⟩ : TotalSpace F V) =
         ⟨Γ 1 x, T 1 x (e₀.symmL ℝ (Γ 0 x) (e₀.continuousLinearMapAt ℝ x₀ v))⟩ := by
     change (⟨(x : M), fiberIsometry (hΓ₁ x)
       (T 1 x ((fiberIsometry (hΓ₀ x)).symm v))⟩ : TotalSpace F V) = _
-    rw [mk_fiberIsometry, symmL_eq_fiberIsometry e₀ (hΓ₀ x) he₀ v]
+    rw [mk_fiberIsometry, hsymm x v]
   have hforward : ContMDiff (I.prod 𝓘(ℝ, V x₀)) (I.prod 𝓘(ℝ, F)) ∞
       (fun q : U × V x₀ => (⟨(q.1 : M), Q q.1 q.2⟩ : TotalSpace F V)) := by
     have harg : ContMDiff (I.prod 𝓘(ℝ, V x₀))
@@ -141,7 +140,7 @@ private theorem local_trivialization_of_parallel_transport
         ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, F)) ∞
         (fun q : U × F => (((1 : ℝ), q.1), q.2)) :=
       (contMDiff_const.prodMk contMDiff_fst).prodMk contMDiff_snd
-    have h := (hTi e).comp harg.contMDiffOn
+    have h := (hTi e).comp (harg.contMDiffOn (s := {q : U × F | (q.1 : M) ∈ e.baseSet}))
       (fun q hq => ⟨hone, by rw [hΓ₁]; exact hq⟩)
     apply contMDiffOn_fixed_fiber (F := F) (I := I)
     apply h.congr
@@ -168,7 +167,7 @@ private theorem local_trivialization_of_parallel_transport
       let v₀ := e₀.symmL ℝ (Γ 0 x) (e₀.continuousLinearMapAt ℝ x₀ v)
       have hstart : (⟨Γ 0 x, v₀⟩ : TotalSpace F V) = ⟨x₀, v⟩ := by
         dsimp only [v₀]
-        rw [symmL_eq_fiberIsometry e₀ (hΓ₀ x) he₀ v]
+        rw [hsymm x v]
         have h := mk_fiberIsometry (F := F) (hΓ₀ x) ((fiberIsometry (hΓ₀ x)).symm v)
         simpa only [LinearIsometryEquiv.apply_symm_apply] using h.symm
       rw [hQf]

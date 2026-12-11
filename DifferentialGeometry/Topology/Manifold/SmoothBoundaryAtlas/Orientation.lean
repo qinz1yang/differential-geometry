@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
+module
+
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Tangent
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,6 +30,7 @@ theorem inclusionDifferentialEquiv_apply (x : K) (v : EuclideanSpace ℝ (Fin n)
     let _ := C.toChartedSpace
     C.inclusionDifferentialEquiv x v = mfderiv (𝓡∂ n) I (Subtype.val : K → M) x v := rfl
 
+omit [FiniteDimensional ℝ E] in
 private theorem orientation_cast_apply {a b : ℕ} (h : a = b)
     (O : ManifoldOrientation I M a) (x : M) :
     (cast (congrArg (fun k => ManifoldOrientation I M k) h) O).orientation x =
@@ -36,7 +40,7 @@ private theorem orientation_cast_apply {a b : ℕ} (h : a = b)
   rw [Orientation.reindex_refl]
   rfl
 
-private theorem exists_orientation_pullback
+theorem exists_orientation_pullback
     (O : ManifoldOrientation I M n) :
     let _ := C.toChartedSpace
     let _ := C.isManifold

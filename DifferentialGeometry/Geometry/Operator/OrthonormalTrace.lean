@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Operator
 
@@ -49,7 +52,7 @@ theorem laplacian_eq_sum_hessFun
     (g : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     (x : M) {n : ℕ} (B : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (hB : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0) :
-    laplacian (LeviCivita g) g F x = ∑ i, hessFun g F x (B i) (B i) := by
+    laplacian (leviCivitaConnection g) g F x = ∑ i, hessFun g F x (B i) (B i) := by
   classical
   have hinv := metricInverseInBasis_of_orthonormal g B hB
   rw [lap_eq_hess_on g isOpen_univ hF.contMDiffOn (mem_univ x),

@@ -1,37 +1,99 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallFlatCircle
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EuclideanProductCoordinates
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
-import DifferentialGeometry.Geometry.Comparison.LineSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionNormalForm
+module
 
-/-!
-The intrinsic product of the Euclidean plane and a small flat circle carries physical
-plane coordinates and a nonempty positive halfspace collar.
--/
+public import DifferentialGeometry.Geometry.Operator.Product
+public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
+public import DifferentialGeometry.Geometry.Metric.AddCircle
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
+public import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinity
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ProperSpace
+public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionNormalForm
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+public import Mathlib.Topology.Algebra.ProperAction.Basic
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Geometry.Metric.Product.Completeness
+import all DifferentialGeometry.Geometry.Comparison.LineSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
-open GC.MetricGeometry Set Metric DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric.Approximation Set Metric DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "M" => EuclideanSpace ℝ (Fin 2) × AddCircle (1 : ℝ)
 local notation "IP" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
+
+def smallFlatCircleBound : ℝ := Classical.choose AddCircle.exists_flatMetric_edist_le
+
+private theorem smallFlatCircleBound_nonneg : 0 ≤ smallFlatCircleBound :=
+  (Classical.choose_spec AddCircle.exists_flatMetric_edist_le).1
+
+noncomputable def smallFlatCircleScale : ℝ :=
+  1 / (10000 * (smallFlatCircleBound + 1))
+
+theorem smallFlatCircleScale_pos : 0 < smallFlatCircleScale := by
+  have hD := smallFlatCircleBound_nonneg
+  unfold smallFlatCircleScale
+  positivity
+
+def smallFlatCircleMetric :
+    SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) :=
+  scaleMetric (smallFlatCircleScale ^ 2)
+    (sq_pos_of_pos smallFlatCircleScale_pos) AddCircle.flatMetric
+
+theorem smallFlatCircle_distance (x y : AddCircle (1 : ℝ)) :
+    riemannianEDistOf smallFlatCircleMetric x y ≤ ENNReal.ofReal (1 / 10000 : ℝ) := by
+  rw [smallFlatCircleMetric, edistOf_scale, Real.sqrt_sq smallFlatCircleScale_pos.le]
+  have hb := (Classical.choose_spec AddCircle.exists_flatMetric_edist_le).2 x y
+  have hmul := mul_le_mul' (le_refl (ENNReal.ofReal smallFlatCircleScale)) hb
+  refine hmul.trans ?_
+  rw [← ENNReal.ofReal_mul smallFlatCircleScale_pos.le]
+  apply ENNReal.ofReal_le_ofReal
+  change smallFlatCircleScale * smallFlatCircleBound ≤ (1 / 10000 : ℝ)
+  have hD := smallFlatCircleBound_nonneg
+  unfold smallFlatCircleScale
+  rw [div_mul_eq_mul_div, one_mul]
+  apply (div_le_iff₀ (by positivity : (0 : ℝ) < 10000 * (smallFlatCircleBound + 1))).2
+  nlinarith
+
+theorem smallFlatCircle_flat (x : AddCircle (1 : ℝ))
+    (v w : TangentSpace 𝓘(ℝ, ℝ) x) :
+    metricRm04StandardAt smallFlatCircleMetric x v w w v = 0 := by
+  change metricRm04At smallFlatCircleMetric x (vec4 v w w v) = 0
+  rw [metricRm04At_eq_zero_of_finrank_le_one smallFlatCircleMetric (by simp) x]
+  rfl
 
 def edgePlaneCircleMetric : SmoothRiemannianMetric IP M :=
   (euclideanMetric (E := EuclideanSpace ℝ (Fin 2))).prod smallFlatCircleMetric
@@ -50,13 +112,10 @@ local instance edgePlaneCircleIntrinsicRiemannian : IsRiemannianManifold IP M :=
   inducedMetricSpace_isRiemannianManifold edgePlaneCircleMetric
 local instance edgePlaneCircleIntrinsicContinuous :
     IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2) × ℝ) (fun p : M => TangentSpace IP p) :=
-  isContinuousRiemannianBundle_of_smoothRiemannianMetric edgePlaneCircleMetric
+  Bundle.instIsContinuousRiemannianBundle (edgePlaneCircleMetric.toContinuousRiemannianMetric)
 local instance edgePlaneCircleIntrinsicComplete : CompleteSpace M :=
   ((euclideanMetric_complete (E := EuclideanSpace ℝ (Fin 2))).prod
     (RiemannianMetricComplete.of_compact smallFlatCircleMetric)).complete
-local instance edgePlaneCircleNativeDimension :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) :=
-  ⟨by simp⟩
 
 theorem edgePlaneCircleMetricNorm : IsMetricNorm edgePlaneCircleMetric :=
   isMetricNorm_of_smoothRiemannianMetric edgePlaneCircleMetric
@@ -64,7 +123,6 @@ theorem edgePlaneCircleMetricNorm : IsMetricNorm edgePlaneCircleMetric :=
 def edgePlaneCircleHalfspace : Set M := {p | p.1 1 ≤ 0}
 def edgePlaneCircleRho : M → ℝ := fun _p => 1
 def edgePlaneCircleHeight : M → ℝ := fun p => max (p.1 1) 0
-
 
 private theorem edgePlaneCircle_euclideanDistance (x y : EuclideanSpace ℝ (Fin 2)) :
     riemannianEDistOf (euclideanMetric (E := EuclideanSpace ℝ (Fin 2))) x y =
@@ -81,7 +139,7 @@ private theorem edgePlaneCircle_plane_le (x y : M) : dist x.1 y.1 ≤ dist x y :
   rw [inducedMetricSpace_hmetric edgePlaneCircleMetric] at hd
   exact (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp hd
 
-private theorem edgePlaneCircle_sameCircle (x y : EuclideanSpace ℝ (Fin 2))
+theorem edgePlaneCircle_sameCircle (x y : EuclideanSpace ℝ (Fin 2))
     (t : AddCircle (1 : ℝ)) : dist (x, t) (y, t) = dist x y := by
   change (riemannianEDistOf edgePlaneCircleMetric (x, t) (y, t)).toReal = dist x y
   rw [edgePlaneCircleMetric, riemannianEDistOf_prod_left,
@@ -108,8 +166,8 @@ private theorem edgePlaneCircle_coordinate_le (x y : M) (j : Fin 2) :
   change |x.1 j - y.1 j| ≤ ‖x.1 - y.1‖ at h
   exact h.trans (by simpa only [dist_eq_norm] using edgePlaneCircle_plane_le x y)
 
-private theorem edgePlaneCircle_sectional (x : M) :
-    SectionalBoundedBelowAt edgePlaneCircleMetric x 0 := by
+theorem edgePlaneCircle_sectional (x : M) :
+    Comparison.SectionalBoundedBelowAt edgePlaneCircleMetric x 0 := by
   intro v w
   rw [zero_mul]
   have hprod : metricRm04StandardAt edgePlaneCircleMetric x v w w v =
@@ -127,25 +185,25 @@ private theorem edgePlaneCircle_sectional (x : M) :
     (congrArg₂ (fun a b : ℝ => a + b) he (smallFlatCircle_flat x.2 v.2 w.2))
   exact hflat.symm ▸ (by norm_num : (0 : ℝ) ≤ 0 + 0)
 
-private def edgePlaneCircleLine (s : ℝ) : M := (PiLp.single 2 0 s, 0)
+def edgePlaneCircleLine (s : ℝ) : M := (PiLp.single 2 0 s, 0)
 
-private theorem edgePlaneCircleLine_isometry : Isometry edgePlaneCircleLine := by
+theorem edgePlaneCircleLine_isometry : Isometry edgePlaneCircleLine := by
   apply Isometry.of_dist_eq
   intro s t
   rw [edgePlaneCircleLine, edgePlaneCircleLine, edgePlaneCircle_sameCircle,
     dist_eq_norm, ← PiLp.single_sub, PiLp.norm_single, Real.dist_eq, Real.norm_eq_abs]
 
-private theorem edgePlaneCircle_lineCoordinate (x : M) :
-    Comparison.Toponogov.lineCoordinate edgePlaneCircleLine x = x.1 0 := by
-  obtain ⟨_hproper, hcomp, _hsegments⟩ := model_lcp04_clauses_of_sectional_nonneg
+theorem edgePlaneCircle_lineCoordinate (x : M) :
+    DifferentialGeometry.Geometry.Comparison.lineCoordinate edgePlaneCircleLine x = x.1 0 := by
+  obtain ⟨_hproper, hcomp, _hsegments⟩ := model_clauses_of_sectional_nonneg
     edgePlaneCircleMetric edgePlaneCircleMetricNorm edgePlaneCircle_sectional
   let a := x.1 0
-  let b := Comparison.Toponogov.lineCoordinate edgePlaneCircleLine x
+  let b := DifferentialGeometry.Geometry.Comparison.lineCoordinate edgePlaneCircleLine x
   let c := dist x (edgePlaneCircleLine 0) ^ 2
   have hh (t : ℝ) : 2 * (b - a) * t ≤ c - a ^ 2 := by
     have hl := edgePlaneCircle_coordinate_le x (edgePlaneCircleLine t) 0
     change |x.1 0 - t| ≤ dist x (edgePlaneCircleLine t) at hl
-    have hs := Comparison.Toponogov.sq_dist_isometry_line
+    have hs := DifferentialGeometry.Geometry.Comparison.sq_dist_isometry_line
       hcomp edgePlaneCircleLine_isometry x t
     have hsq := sq_le_sq₀ (abs_nonneg (x.1 0 - t)) dist_nonneg |>.2 hl
     rw [sq_abs] at hsq
@@ -188,39 +246,39 @@ theorem edgePlaneCircleHeight_infDist (x : M) :
           abs_of_pos hy]
       exact (infDist_le_dist_of_mem hmem).trans_eq hd
 
-private instance edgePlaneCircleProper : ProperSpace M :=
-  (model_lcp04_clauses_of_sectional_nonneg edgePlaneCircleMetric
+instance edgePlaneCircleProper : ProperSpace M :=
+  (model_clauses_of_sectional_nonneg edgePlaneCircleMetric
     edgePlaneCircleMetricNorm edgePlaneCircle_sectional).1
 
-private def edgePlaneCircleSplitting :
+def edgePlaneCircleSplitting :
     M ≃ᵢ WithLp 2 (ℝ × {x : M //
-      Comparison.Toponogov.lineCoordinate edgePlaneCircleLine x = 0}) :=
-  Comparison.Toponogov.lineSplitting
-    (model_lcp04_clauses_of_sectional_nonneg edgePlaneCircleMetric
+      DifferentialGeometry.Geometry.Comparison.lineCoordinate edgePlaneCircleLine x = 0}) :=
+  DifferentialGeometry.Geometry.Comparison.lineSplitting
+    (model_clauses_of_sectional_nonneg edgePlaneCircleMetric
       edgePlaneCircleMetricNorm edgePlaneCircle_sectional).2.1
     edgePlaneCircleLine_isometry
-    (model_lcp04_clauses_of_sectional_nonneg edgePlaneCircleMetric
+    (model_clauses_of_sectional_nonneg edgePlaneCircleMetric
       edgePlaneCircleMetricNorm edgePlaneCircle_sectional).2.2
 
-private theorem edgePlaneCircleSplitting_fst (x : M) :
+theorem edgePlaneCircleSplitting_fst (x : M) :
     (edgePlaneCircleSplitting x).fst = x.1 0 := edgePlaneCircle_lineCoordinate x
 
-private def edgePlaneCircleQ (x : M) : WithLp 2 (ℝ × ℝ) :=
+def edgePlaneCircleQ (x : M) : WithLp 2 (ℝ × ℝ) :=
   planeReferenceIsometry.symm x.1
 
-private theorem edgePlaneCircleQ_fst (x : M) : (edgePlaneCircleQ x).fst = x.1 0 := by
+theorem edgePlaneCircleQ_fst (x : M) : (edgePlaneCircleQ x).fst = x.1 0 := by
   have h := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0)
     (planeReferenceIsometry.apply_symm_apply x.1)
   simpa only [edgePlaneCircleQ, planeReferenceIsometry_apply_zero] using h
 
-private theorem edgePlaneCircle_coordinate_lipschitz (j : Fin 2) :
+theorem edgePlaneCircle_coordinate_lipschitz (j : Fin 2) :
     LipschitzWith 1 (fun x : M => x.1 j) := by
   apply LipschitzWith.of_dist_le_mul
   intro x y
   simpa only [Real.dist_eq, NNReal.coe_one, one_mul] using
     edgePlaneCircle_coordinate_le x y j
 
-private theorem edgePlaneCircle_coordinate_smooth (j : Fin 2) :
+theorem edgePlaneCircle_coordinate_smooth (j : Fin 2) :
     ContMDiff IP 𝓘(ℝ, ℝ) ∞ (fun x : M => x.1 j) := by
   let ℓ : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ := EuclideanSpace.proj j
   have hℓ : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ ℓ := ℓ.contDiff.contMDiff
@@ -228,7 +286,7 @@ private theorem edgePlaneCircle_coordinate_smooth (j : Fin 2) :
     (Prod.fst : M → EuclideanSpace ℝ (Fin 2)) from contMDiff_fst)
 
 private def edgePlaneCircleJ : M → EuclideanSpace ℝ (Fin 2) :=
-  edgeReferenceCoordinates ![fun x => x.1 0,
+  Comparison.Toponogov.edgeReferenceCoordinates ![fun x => x.1 0,
     fun x => edgePlaneCircleHeight x / edgePlaneCircleRho x]
 
 private theorem edgePlaneCircleJ_eq {x : M} (hx : 0 < x.1 1) :
@@ -236,7 +294,7 @@ private theorem edgePlaneCircleJ_eq {x : M} (hx : 0 < x.1 1) :
   apply PiLp.ext
   intro j
   fin_cases j <;>
-    simp [edgePlaneCircleJ, edgeReferenceCoordinates, edgePlaneCircleHeight,
+    simp [edgePlaneCircleJ, Comparison.Toponogov.edgeReferenceCoordinates, edgePlaneCircleHeight,
       edgePlaneCircleRho, max_eq_left hx.le]
 
 private theorem edgePlaneCircle_positive_buffer {x y : M}
@@ -281,7 +339,7 @@ private theorem edgePlaneCircle_indicator_buffer {x y : M}
   change dist y 0 < 20000000000
   linarith
 
-private theorem edgePlaneCircle_planeComparison {x y : M}
+theorem edgePlaneCircle_planeComparison {x y : M}
     (hx : x ∈ ball (0 : M) 10000000000) (hy : dist y x < 10000) :
     planeComparisonMap edgePlaneCircleQ 0 x 100000000 1 y =
       planeReferenceIsometry.symm (y.1 - x.1) := by
@@ -292,11 +350,11 @@ private theorem edgePlaneCircle_planeComparison {x y : M}
     one_smul]
   exact (planeReferenceIsometry.symm.map_sub y.1 x.1).symm
 
-private def edgePlaneCirclePlaneKL (x : M) (hx : x ∈ ball (0 : M) 10000000000) :
-    @KleinerLottApprox M (WithLp 2 (ℝ × ℝ))
+def edgePlaneCircleKleinerLottApprox (x : M) (hx : x ∈ ball (0 : M) 10000000000) :
+    @KleinerLottApproximation.KleinerLottApprox M (WithLp 2 (ℝ × ℝ))
       ((edgePlaneCircleIntrinsicMetric.rescale (1 : ℝ)⁻¹ (by norm_num))) inferInstance
       x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 100) := by
-  refine @KleinerLottApprox.mk M (WithLp 2 (ℝ × ℝ))
+  refine @KleinerLottApproximation.KleinerLottApprox.mk M (WithLp 2 (ℝ × ℝ))
     ((edgePlaneCircleIntrinsicMetric.rescale (1 : ℝ)⁻¹ (by norm_num))) inferInstance
     x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 100)
     (by norm_num) (by norm_num)
@@ -360,19 +418,19 @@ private theorem edgePlaneCircle_coordinate_derivative (j : Fin 2) (x : M)
 
 private theorem edgePlaneCircle_coordinate_geodesic (j : Fin 2) (x : M)
     (v : TangentSpace IP x) (t : ℝ) :
-    (Exponential.intrinsicGeodesic edgePlaneCircleMetric edgePlaneCircleMetricNorm
+    (Exponential.Intrinsic.Geodesic.intrinsicGeodesic edgePlaneCircleMetric edgePlaneCircleMetricNorm
       x v t).1 j = x.1 j + t * v.1 j := by
   have hH (p : M) : Operator.hessFun edgePlaneCircleMetric
       (fun y : M => y.1 j) p = 0 :=
-    hessFun_euclideanProduct_coordinate smallFlatCircleMetric (EuclideanSpace.proj j) p
-  have h := DifferentialGeometry.Geometry.Topology.affineFunction_comp_intrinsicGeodesic
+    Operator.hessFun_euclideanProduct_coordinate smallFlatCircleMetric (EuclideanSpace.proj j) p
+  have h := DifferentialGeometry.Geometry.Comparison.Splitting.affineFunction_comp_intrinsicGeodesic
     edgePlaneCircleMetric edgePlaneCircleMetricNorm (edgePlaneCircle_coordinate_smooth j)
     hH x v t
   rw [edgePlaneCircle_coordinate_derivative] at h
   exact h
 
 private theorem edgePlaneCircle_plane_geodesic (x : M) (v : TangentSpace IP x) (t : ℝ) :
-    (Exponential.intrinsicGeodesic edgePlaneCircleMetric edgePlaneCircleMetricNorm
+    (Exponential.Intrinsic.Geodesic.intrinsicGeodesic edgePlaneCircleMetric edgePlaneCircleMetricNorm
       x v t).1 = x.1 + t • v.1 := by
   apply PiLp.ext
   intro j
@@ -441,7 +499,7 @@ private theorem edgePlaneCircle_collar (x : M)
         ‖edgePlaneCircleJ y - v‖ < 1) ∧
       ∀ y ∈ ball x 100, ∀ z ∈ ball x 10000, 1 < dist y z →
         ∀ v : TangentSpace IP y, edgePlaneCircleMetric.inner y v v = 1 →
-        Exponential.intrinsicGeodesic edgePlaneCircleMetric edgePlaneCircleMetricNorm
+        Exponential.Intrinsic.Geodesic.intrinsicGeodesic edgePlaneCircleMetric edgePlaneCircleMetricNorm
           y v (dist y z) = z →
         ‖mvfderiv (I := IP) edgePlaneCircleJ y v - (dist y z)⁻¹ •
           (planeReferenceIsometry (planeComparisonMap edgePlaneCircleQ 0 x 100000000 1 z) -
@@ -493,18 +551,18 @@ private theorem edgePlaneCircle_collar (x : M)
     rw [hp, add_sub_cancel_left, inv_smul_smul₀ (by linarith : dist y z ≠ 0)]
     norm_num
 
-private def edgePlaneCircleLineOrigin :
-    {x : M // Comparison.Toponogov.lineCoordinate edgePlaneCircleLine x = 0} :=
+def edgePlaneCircleLineOrigin :
+    {x : M // DifferentialGeometry.Geometry.Comparison.lineCoordinate edgePlaneCircleLine x = 0} :=
   ⟨0, edgePlaneCircle_lineCoordinate 0⟩
 
-private theorem edgePlaneCircleSplitting_origin :
+theorem edgePlaneCircleSplitting_origin :
     edgePlaneCircleSplitting (0 : M) =
       WithLp.toLp 2 ((0 : ℝ), edgePlaneCircleLineOrigin) := by
-  have h := Comparison.Toponogov.lineSplitting_apply_line
-    (model_lcp04_clauses_of_sectional_nonneg edgePlaneCircleMetric
+  have h := DifferentialGeometry.Geometry.Comparison.lineSplitting_apply_line
+    (model_clauses_of_sectional_nonneg edgePlaneCircleMetric
       edgePlaneCircleMetricNorm edgePlaneCircle_sectional).2.1
     edgePlaneCircleLine_isometry
-    (model_lcp04_clauses_of_sectional_nonneg edgePlaneCircleMetric
+    (model_clauses_of_sectional_nonneg edgePlaneCircleMetric
       edgePlaneCircleMetricNorm edgePlaneCircle_sectional).2.2 0
   have hzero : edgePlaneCircleLine 0 = (0 : M) := by
     apply Prod.ext
@@ -512,7 +570,11 @@ private theorem edgePlaneCircleSplitting_origin :
       intro j
       simp [edgePlaneCircleLine, PiLp.single_apply]
     · rfl
-  simpa only [hzero, edgePlaneCircleSplitting, edgePlaneCircleLineOrigin] using h
+  change edgePlaneCircleSplitting (edgePlaneCircleLine 0) = _ at h
+  refine (congrArg edgePlaneCircleSplitting hzero.symm).trans (h.trans ?_)
+  apply congrArg (WithLp.toLp 2)
+  apply congrArg (Prod.mk (0 : ℝ))
+  exact Subtype.ext hzero
 
 noncomputable def edgePlaneCircleChart :
     EdgeChart edgePlaneCircleMetric edgePlaneCircleMetricNorm 100000000
@@ -521,7 +583,7 @@ noncomputable def edgePlaneCircleChart :
   center := 0
   rho_center := rfl
   center_mem := by simp [edgePlaneCircleHalfspace]
-  Y := {x : M // Comparison.Toponogov.lineCoordinate edgePlaneCircleLine x = 0}
+  Y := {x : M // DifferentialGeometry.Geometry.Comparison.lineCoordinate edgePlaneCircleLine x = 0}
   instY := inferInstance
   q := edgePlaneCircleLineOrigin
   split := edgePlaneCircleSplitting.toKleinerLottApprox edgePlaneCircleSplitting_origin
@@ -565,7 +627,7 @@ noncomputable def edgePlaneCircleChart :
       norm_num at hl
       exact hl
     refine ⟨by norm_num [edgePlaneCircleRho], ?_, ?_⟩
-    · exact ⟨edgePlaneCirclePlaneKL x hx', fun _y => rfl⟩
+    · exact ⟨edgePlaneCircleKleinerLottApprox x hx', fun _y => rfl⟩
     · have h := edgePlaneCircle_collar x hx' hl'
       simpa only [edgePlaneCircleJ, edgePlaneCircleRho, mul_one, div_one, one_smul,
         show (100 : ℝ) * (1 / 100) = 1 by norm_num,

@@ -1,12 +1,17 @@
-import DifferentialGeometry.Topology.Morse.Defs
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.Topology.DiscreteSubset
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.Topology.DiscreteSubset
+public import DifferentialGeometry.Topology.Morse.Defs
+public import DifferentialGeometry.Topology.Morse.CriticalPoints
+
+public section
 
 open scoped Topology Manifold ContDiff
 
@@ -22,7 +27,7 @@ private theorem exists_nhds_fderiv_injOn [FiniteDimensional ℝ E]
     ∃ s ∈ nhds a, Set.InjOn (fderiv ℝ g) s := by
   have hsymm : ∀ u v, chartHessianBilinAt g a u v = chartHessianBilinAt g a v u := by
     intro u v
-    exact (hg.isSymmSndFDerivAt (by norm_num [minSmoothness])).eq u v
+    exact (hg.isSymmSndFDerivAt (by norm_num)).eq u v
   have hB : QuadraticMap.associated (R := ℝ) (chartHessianAt g a) =
       chartHessianBilinAt g a :=
     QuadraticMap.associated_left_inverse ℝ hsymm
@@ -43,7 +48,7 @@ private theorem exists_nhds_fderiv_injOn [FiniteDimensional ℝ E]
   let L : E ≃L[ℝ] (E →L[ℝ] ℝ) :=
     ((fderiv ℝ (fderiv ℝ g) a).toLinearMap.linearEquivOfInjective hinj hdim).toContinuousLinearEquiv
   have hstrict : HasStrictFDerivAt (fderiv ℝ g) (L : E →L[ℝ] (E →L[ℝ] ℝ)) a := by
-    exact (hg.fderiv_right (m := 1) (by norm_num)).hasStrictFDerivAt (by norm_num)
+    exact (hg.fderiv_right (m := 1) (by norm_num)).hasStrictFDerivAt_fderiv (by norm_num)
   let e := hstrict.toOpenPartialHomeomorph (fderiv ℝ g)
   exact ⟨e.source, e.open_source.mem_nhds hstrict.mem_toOpenPartialHomeomorph_source, e.injOn⟩
 
@@ -112,8 +117,8 @@ private theorem eventually_not_isCriticalPointAt [IsManifold I 1 M]
 theorem isClosed_setOf_isCriticalPointAt [IsManifold I 1 M]
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 1 f) :
     IsClosed {p | IsCriticalPointAt I f p} := by
-  rw [← isOpen_compl_iff]
-  exact isOpen_iff_mem_nhds.mpr fun p hp => eventually_not_isCriticalPointAt I (hf p) hp
+  change IsClosed (DifferentialGeometry.Topology.Morse.criticalPoints I f)
+  exact DifferentialGeometry.Topology.Morse.isClosed_criticalPoints_of_contMDiff_one f hf
 
 theorem isOpen_setOf_regular_values [IsManifold I 1 M] {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) 1 f) (hclosed : IsClosedMap f) :
@@ -126,7 +131,6 @@ theorem isOpen_setOf_regular_values [IsManifold I 1 M] {f : M → ℝ}
     exact ha x hfx hx
   · intro ha x hfx hx
     exact ha ⟨x, hx, hfx⟩
-
 
 theorem IsNondegenerateCriticalPointAt.isolated [FiniteDimensional ℝ E] [IsManifold I 2 M]
     {f : M → ℝ} {p : M} (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f p)

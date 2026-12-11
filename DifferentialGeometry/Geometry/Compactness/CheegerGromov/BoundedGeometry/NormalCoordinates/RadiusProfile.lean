@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.ExponentialBallCovering
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.ExponentialBallCovering
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -9,11 +13,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates
+
 
 open Filter
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -23,9 +27,9 @@ variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 
 structure NormalRadiusProfile
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hd : InjectivityRadiusDecay (I := I) X)
-    (hb : NormalCoordMetricBounds (I := I) X) where
+    (hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) where
   ratio : Real
   ratio_pos : 0 < ratio
   le_radius : ∀ k x,
@@ -36,14 +40,14 @@ structure NormalRadiusProfile
     letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
     letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
     ratio * hd.mu (hd.dist k x (X.obj k).basepoint) ≤
-      Geometry.Riemannian.expMapC2Radius (I := I) (X.obj k).metric x
+      Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x
 
 namespace NormalRadiusProfile
 
 def subseq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) (f : Nat → Nat) :
     NormalRadiusProfile (hd.subseq f) (hb.subseq f) where
   ratio := h.ratio
@@ -61,28 +65,28 @@ def subseq
     let : T2Space (TangentBundle I (X.obj (f k)).M) :=
       (X.obj (f k)).t2TangentBundle
     change h.ratio * hd.mu (hd.dist (f k) x (X.obj (f k)).basepoint) ≤
-      Geometry.Riemannian.expMapC2Radius (I := I) (X.obj (f k)).metric x
+      Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj (f k)).metric x
     exact h.le_exp_radius (f k) x
 
 def metricCoerciveRatio
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) : Real :=
   Real.sqrt (1 / 2 : Real) * h.ratio
 
 theorem metricCoerciveRatio_pos
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) : 0 < h.metricCoerciveRatio := by
   rw [metricCoerciveRatio]
   exact mul_pos (Real.sqrt_pos.mpr (by norm_num)) h.ratio_pos
 
 theorem metricCoerciveRatio_le_ratio
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) : h.metricCoerciveRatio ≤ h.ratio := by
   rw [metricCoerciveRatio]
   have hsqrt : Real.sqrt (1 / 2 : Real) ≤ 1 :=
@@ -91,17 +95,17 @@ theorem metricCoerciveRatio_le_ratio
     mul_le_mul_of_nonneg_right hsqrt h.ratio_pos.le
 
 theorem floor_pos
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) (R : Real) :
     0 < h.ratio * hd.mu R :=
   mul_pos h.ratio_pos (hd.mu_pos R)
 
 theorem floor_le_radius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) {k : Nat} {x : (X.obj k).M} {R : Real}
     (hx : hd.dist k x (X.obj k).basepoint ≤ R) :
     h.ratio * hd.mu R ≤ hb.radius k x := by
@@ -112,9 +116,9 @@ theorem floor_le_radius
     _ ≤ hb.radius k x := h.le_radius k x
 
 theorem floor_le_exp
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) {k : Nat} {x : (X.obj k).M} {R : Real}
     (hx : hd.dist k x (X.obj k).basepoint ≤ R) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -122,7 +126,7 @@ theorem floor_le_exp
     letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
     letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
     h.ratio * hd.mu R ≤
-      Geometry.Riemannian.expMapC2Radius (I := I) (X.obj k).metric x := by
+      Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -131,13 +135,13 @@ theorem floor_le_exp
     h.ratio * hd.mu R ≤
         h.ratio * hd.mu (hd.dist k x (X.obj k).basepoint) :=
       mul_le_mul_of_nonneg_left (hd.mu_antitone hx) h.ratio_pos.le
-    _ ≤ Geometry.Riemannian.expMapC2Radius (I := I) (X.obj k).metric x :=
+    _ ≤ Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x :=
       h.le_exp_radius k x
 
 theorem floor_le_metricCoerciveExpRadius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) {k : Nat} {x : (X.obj k).M} {R : Real}
     (hx : hd.dist k x (X.obj k).basepoint ≤ R) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -145,28 +149,28 @@ theorem floor_le_metricCoerciveExpRadius
     letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
     letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
     h.metricCoerciveRatio * hd.mu R ≤
-      Geometry.Riemannian.metricCoerciveExpRadius (I := I) (X.obj k).metric x := by
+      Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj k).metric x := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
   let : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
-  rw [metricCoerciveRatio, Geometry.Riemannian.metricCoerciveExpRadius]
+  rw [metricCoerciveRatio, Exponential.GaussLemma.metricCoerciveExpRadius]
   calc
     Real.sqrt (1 / 2 : Real) * h.ratio * hd.mu R =
         Real.sqrt (1 / 2 : Real) * (h.ratio * hd.mu R) := by ring
-    _ ≤ Real.sqrt (Geometry.Riemannian.metricCoerciveConst
+    _ ≤ Real.sqrt (Exponential.GaussLemma.metricCoerciveConst
           (I := I) (X.obj k).metric x) * (h.ratio * hd.mu R) :=
       mul_le_mul_of_nonneg_right
         (Real.sqrt_le_sqrt (hb.half_le_metricCoerciveConst k x)) (h.floor_pos R).le
-    _ ≤ Real.sqrt (Geometry.Riemannian.metricCoerciveConst
+    _ ≤ Real.sqrt (Exponential.GaussLemma.metricCoerciveConst
           (I := I) (X.obj k).metric x) *
-          Geometry.Riemannian.expMapC2Radius (I := I) (X.obj k).metric x :=
+          Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x :=
       mul_le_mul_of_nonneg_left (h.floor_le_exp hx) (Real.sqrt_nonneg _)
 
 theorem mul_lambda_lt_floor
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) {D c R : Real}
     (hD : 0 < D) (hc : c < h.ratio * D) :
     c * hd.lambda D R < h.ratio * hd.mu R := by
@@ -177,9 +181,9 @@ theorem mul_lambda_lt_floor
       mul_lt_mul_of_pos_right ((div_lt_iff₀ hD).2 hc) (hd.mu_pos R)
 
 theorem mul_lambda_lt_radius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) {D c R : Real}
     (hD : 0 < D) (hc : c < h.ratio * D)
     {k : Nat} {x : (X.obj k).M}
@@ -188,9 +192,9 @@ theorem mul_lambda_lt_radius
   (h.mul_lambda_lt_floor hD hc).trans_le (h.floor_le_radius hx)
 
 theorem mul_lambda_lt_exp
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) {D c R : Real}
     (hD : 0 < D) (hc : c < h.ratio * D)
     {k : Nat} {x : (X.obj k).M}
@@ -200,7 +204,7 @@ theorem mul_lambda_lt_exp
     letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
     letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
     c * hd.lambda D R <
-      Geometry.Riemannian.expMapC2Radius (I := I) (X.obj k).metric x := by
+      Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -208,9 +212,9 @@ theorem mul_lambda_lt_exp
   exact (h.mul_lambda_lt_floor hD hc).trans_le (h.floor_le_exp hx)
 
 theorem mul_lambda_lt_metricCoerciveExpRadius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) {D c R : Real}
     (hD : 0 < D) (hc : c < h.metricCoerciveRatio * D)
     {k : Nat} {x : (X.obj k).M}
@@ -220,7 +224,7 @@ theorem mul_lambda_lt_metricCoerciveExpRadius
     letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
     letI : T2Space (TangentBundle I (X.obj k).M) := (X.obj k).t2TangentBundle
     c * hd.lambda D R <
-      Geometry.Riemannian.metricCoerciveExpRadius (I := I) (X.obj k).metric x := by
+      Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj k).metric x := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -234,31 +238,31 @@ theorem mul_lambda_lt_metricCoerciveExpRadius
   exact hfloor.trans_le (h.floor_le_metricCoerciveExpRadius hx)
 
 theorem metricCoerciveRatio_scale_tail
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) {D : Real} (hD : 0 < D)
     (h8 : (8 : Real) < h.metricCoerciveRatio * D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (hre : hd.RealizesDistance) (L : NetLimitData (I := I) hd D P)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData (I := I) hd D P)
     (pb : hd.PackingBound D) (r : Real) :
-    ExponentialRadiusScaleTail (I := I) hd D P L pb r := by
+    Covering.ExponentialRadiusScaleTail (I := I) hd D P L pb r := by
   have hwin : ∀ᶠ n in atTop, ∀ γ ∈ Finset.range (pb.A r),
-      L.lamInf γ / 2 ≤ hd.lambda D (seqRadius hd D P (L.φ n) γ) :=
+      L.lamInf γ / 2 ≤ hd.lambda D (Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) γ) :=
     (Filter.eventually_all_finset _).mpr fun γ _ =>
       (L.lambda_window hd hD P γ).mono fun _ hγ => by
-        simpa only [NetLimitData.lamInf] using hγ.1
+        simpa only [Covering.GoodCovering.Sequence.NetLimitData.lamInf] using hγ.1
   filter_upwards [hwin] with n hn
   intro γ c hc
   let : MetricSpace (X.obj (L.φ n)).M := (P (L.φ n)).ms
   have : ProperSpace (X.obj (L.φ n)).M := (P (L.φ n)).proper
-  have hr : seqRadius hd D P (L.φ n) (γ : Nat) =
+  have hr : Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat) =
       dist c (X.obj (L.φ n)).basepoint := by
-    unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
+    unfold Covering.GoodCovering.Sequence.seqRadius
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
   have hx : hd.dist (L.φ n) c (X.obj (L.φ n)).basepoint ≤
-      seqRadius hd D P (L.φ n) (γ : Nat) := by
-    rw [← ProperMetricOn.dist_eq hd hre P (L.φ n), ← hr]
+      Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat) := by
+    rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq hd hre P (L.φ n), ← hr]
   let : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
   let : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
   let : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -267,25 +271,25 @@ theorem metricCoerciveRatio_scale_tail
     (X.obj (L.φ n)).t2TangentBundle
   calc
     4 * L.lamInf (γ : Nat) = 8 * (L.lamInf (γ : Nat) / 2) := by ring
-    _ ≤ 8 * hd.lambda D (seqRadius hd D P (L.φ n) (γ : Nat)) :=
+    _ ≤ 8 * hd.lambda D (Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat)) :=
       mul_le_mul_of_nonneg_left
         (hn (γ : Nat) (Finset.mem_range.mpr γ.isLt)) (by norm_num)
-    _ < Geometry.Riemannian.metricCoerciveExpRadius
+    _ < Exponential.GaussLemma.metricCoerciveExpRadius
           (I := I) (X.obj (L.φ n)).metric c :=
       h.mul_lambda_lt_metricCoerciveExpRadius (D := D) (c := 8)
-        (R := seqRadius hd D P (L.φ n) (γ : Nat)) hD h8 hx
+        (R := Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat)) hD h8 hx
 
 theorem half_metricCoerciveRatio_scale_tail
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) {D a : Real} (hD : 0 < D)
     (ha : 0 < a) (haRatio : 2 * a < h.ratio * D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (hre : hd.RealizesDistance) (L : NetLimitData (I := I) hd D P)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData (I := I) hd D P)
     (pb : hd.PackingBound D) (r : Real) :
     ∀ᶠ n in atTop, ∀ γ : Fin (pb.A r), ∀ c : (X.obj (L.φ n)).M,
-      seqCenter hd D P (L.φ n) (γ : Nat) = some c →
+      Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ n) (γ : Nat) = some c →
         letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
         letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
         letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -293,7 +297,7 @@ theorem half_metricCoerciveRatio_scale_tail
         letI : T2Space (TangentBundle I (X.obj (L.φ n)).M) :=
           (X.obj (L.φ n)).t2TangentBundle
         (a / 2) * L.lamInf (γ : Nat) <
-          Geometry.Riemannian.metricCoerciveExpRadius
+          Exponential.GaussLemma.metricCoerciveExpRadius
             (I := I) (X.obj (L.φ n)).metric c := by
   have hsqrt : (1 / 2 : Real) < Real.sqrt (1 / 2 : Real) := by
     have hsqrtSq := Real.sq_sqrt (by norm_num : (0 : Real) ≤ 1 / 2)
@@ -307,21 +311,21 @@ theorem half_metricCoerciveRatio_scale_tail
         mul_lt_mul_of_pos_right hsqrt hratioD
       _ = h.metricCoerciveRatio * D := by rw [metricCoerciveRatio]; ring
   have hwin : ∀ᶠ n in atTop, ∀ γ ∈ Finset.range (pb.A r),
-      L.lamInf γ / 2 ≤ hd.lambda D (seqRadius hd D P (L.φ n) γ) :=
+      L.lamInf γ / 2 ≤ hd.lambda D (Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) γ) :=
     (Filter.eventually_all_finset _).mpr fun γ _ =>
       (L.lambda_window hd hD P γ).mono fun _ hγ => by
-        simpa only [NetLimitData.lamInf] using hγ.1
+        simpa only [Covering.GoodCovering.Sequence.NetLimitData.lamInf] using hγ.1
   filter_upwards [hwin] with n hn
   intro γ c hc
   let : MetricSpace (X.obj (L.φ n)).M := (P (L.φ n)).ms
   have : ProperSpace (X.obj (L.φ n)).M := (P (L.φ n)).proper
-  have hr : seqRadius hd D P (L.φ n) (γ : Nat) =
+  have hr : Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat) =
       dist c (X.obj (L.φ n)).basepoint := by
-    unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
+    unfold Covering.GoodCovering.Sequence.seqRadius
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
   have hx : hd.dist (L.φ n) c (X.obj (L.φ n)).basepoint ≤
-      seqRadius hd D P (L.φ n) (γ : Nat) := by
-    rw [← ProperMetricOn.dist_eq hd hre P (L.φ n), ← hr]
+      Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat) := by
+    rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq hd hre P (L.φ n), ← hr]
   let : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
   let : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
   let : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -331,51 +335,51 @@ theorem half_metricCoerciveRatio_scale_tail
   calc
     (a / 2) * L.lamInf (γ : Nat) =
         a * (L.lamInf (γ : Nat) / 2) := by ring
-    _ ≤ a * hd.lambda D (seqRadius hd D P (L.φ n) (γ : Nat)) :=
+    _ ≤ a * hd.lambda D (Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat)) :=
       mul_le_mul_of_nonneg_left
         (hn (γ : Nat) (Finset.mem_range.mpr γ.isLt)) ha.le
-    _ < Geometry.Riemannian.metricCoerciveExpRadius
+    _ < Exponential.GaussLemma.metricCoerciveExpRadius
           (I := I) (X.obj (L.φ n)).metric c :=
       h.mul_lambda_lt_metricCoerciveExpRadius (D := D) (c := a)
-        (R := seqRadius hd D P (L.φ n) (γ : Nat)) hD haGp hx
+        (R := Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat)) hD haGp hx
 
 theorem metric_scale_tail
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) {D a : Real} (hD : 0 < D)
     (ha : 0 < a) (haRatio : 2 * a < h.ratio * D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (hre : hd.RealizesDistance) (L : NetLimitData (I := I) hd D P)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData (I := I) hd D P)
     (pb : hd.PackingBound D) (r : Real) :
     ∀ᶠ n in atTop, ∀ γ : Fin (pb.A r), ∀ c : (X.obj (L.φ n)).M,
-      seqCenter hd D P (L.φ n) (γ : Nat) = some c →
+      Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ n) (γ : Nat) = some c →
         a * L.lamInf (γ : Nat) ≤ hb.radius (L.φ n) c := by
   have hwin : ∀ᶠ n in atTop, ∀ γ ∈ Finset.range (pb.A r),
-      L.lamInf γ / 2 ≤ hd.lambda D (seqRadius hd D P (L.φ n) γ) :=
+      L.lamInf γ / 2 ≤ hd.lambda D (Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) γ) :=
     (Filter.eventually_all_finset _).mpr fun γ _ =>
       (L.lambda_window hd hD P γ).mono fun _ hγ => by
-        simpa only [NetLimitData.lamInf] using hγ.1
+        simpa only [Covering.GoodCovering.Sequence.NetLimitData.lamInf] using hγ.1
   filter_upwards [hwin] with n hn
   intro γ c hc
   let : MetricSpace (X.obj (L.φ n)).M := (P (L.φ n)).ms
   have : ProperSpace (X.obj (L.φ n)).M := (P (L.φ n)).proper
-  have hr : seqRadius hd D P (L.φ n) (γ : Nat) =
+  have hr : Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat) =
       dist c (X.obj (L.φ n)).basepoint := by
-    unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
+    unfold Covering.GoodCovering.Sequence.seqRadius
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
   have hx : hd.dist (L.φ n) c (X.obj (L.φ n)).basepoint ≤
-      seqRadius hd D P (L.φ n) (γ : Nat) := by
-    rw [← ProperMetricOn.dist_eq hd hre P (L.φ n), ← hr]
+      Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat) := by
+    rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq hd hre P (L.φ n), ← hr]
   calc
     a * L.lamInf (γ : Nat) =
         (2 * a) * (L.lamInf (γ : Nat) / 2) := by ring
     _ ≤ (2 * a) * hd.lambda D
-        (seqRadius hd D P (L.φ n) (γ : Nat)) :=
+        (Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat)) :=
       mul_le_mul_of_nonneg_left
         (hn (γ : Nat) (Finset.mem_range.mpr γ.isLt)) (by positivity)
     _ ≤ h.ratio * hd.mu
-        (seqRadius hd D P (L.φ n) (γ : Nat)) :=
+        (Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat)) :=
       (h.mul_lambda_lt_floor hD haRatio).le
     _ ≤ h.ratio * hd.mu
         (hd.dist (L.φ n) c (X.obj (L.φ n)).basepoint) :=
@@ -383,31 +387,31 @@ theorem metric_scale_tail
     _ ≤ hb.radius (L.φ n) c := h.le_radius (L.φ n) c
 
 theorem radius_scale_tail
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
     (h : NormalRadiusProfile hd hb) {D a : Real} (hD : 0 < D) (ha : 0 < a)
     (haRatio : 2 * a < h.ratio * D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (hre : hd.RealizesDistance) (L : NetLimitData (I := I) hd D P)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData (I := I) hd D P)
     (pb : hd.PackingBound D) (r : Real) :
-    ExponentialBallRadiusTail (I := I) hd D P L pb r a := by
+    Covering.ExponentialBallRadiusTail (I := I) hd D P L pb r a := by
   have hwin : ∀ᶠ n in atTop, ∀ γ ∈ Finset.range (pb.A r),
-      L.lamInf γ / 2 ≤ hd.lambda D (seqRadius hd D P (L.φ n) γ) :=
+      L.lamInf γ / 2 ≤ hd.lambda D (Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) γ) :=
     (Filter.eventually_all_finset _).mpr fun γ _ =>
       (L.lambda_window hd hD P γ).mono fun _ hγ => by
-        simpa only [NetLimitData.lamInf] using hγ.1
+        simpa only [Covering.GoodCovering.Sequence.NetLimitData.lamInf] using hγ.1
   filter_upwards [hwin] with n hn
   intro γ c hc
   let : MetricSpace (X.obj (L.φ n)).M := (P (L.φ n)).ms
   have : ProperSpace (X.obj (L.φ n)).M := (P (L.φ n)).proper
-  have hr : seqRadius hd D P (L.φ n) (γ : Nat) =
+  have hr : Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat) =
       dist c (X.obj (L.φ n)).basepoint := by
-    unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
+    unfold Covering.GoodCovering.Sequence.seqRadius
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
   have hx : hd.dist (L.φ n) c (X.obj (L.φ n)).basepoint ≤
-      seqRadius hd D P (L.φ n) (γ : Nat) := by
-    rw [← ProperMetricOn.dist_eq hd hre P (L.φ n), ← hr]
+      Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat) := by
+    rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq hd hre P (L.φ n), ← hr]
   let : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
   let : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
   let : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -418,19 +422,19 @@ theorem radius_scale_tail
   have hrad_pos : 0 < a * L.lamInf (γ : Nat) :=
     mul_pos ha (hd.lambda_pos hD (L.rInf (γ : Nat)))
   have hrad_lambda : a * L.lamInf (γ : Nat) ≤
-      (2 * a) * hd.lambda D (seqRadius hd D P (L.φ n) (γ : Nat)) := by
+      (2 * a) * hd.lambda D (Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat)) := by
     calc
       a * L.lamInf (γ : Nat) =
           (2 * a) * (L.lamInf (γ : Nat) / 2) := by ring
       _ ≤ (2 * a) * hd.lambda D
-          (seqRadius hd D P (L.φ n) (γ : Nat)) :=
+          (Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat)) :=
         mul_le_mul_of_nonneg_left
           (hn (γ : Nat) (Finset.mem_range.mpr γ.isLt)) (by positivity)
   have hexp := h.mul_lambda_lt_exp (D := D) (c := 2 * a)
-    (R := seqRadius hd D P (L.φ n) (γ : Nat)) hD haRatio hx
+    (R := Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ n) (γ : Nat)) hD haRatio hx
   exact ⟨hrad_pos, hrad_lambda.trans hexp.le⟩
 
 end NormalRadiusProfile
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates

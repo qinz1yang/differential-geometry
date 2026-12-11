@@ -1,42 +1,36 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Topology.Manifold.ProductOrientation
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
+module
 
-/-!
-# Closed torus presentations as torus decompositions
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
 
-Chapter 6, K04. A torus presentation `T` of a closed manifold `P` (of `NoCuts.carrier P`) has no
-external tori (`externalCount_eq_zero`, from `external_exhausted` and the empty boundary of `P`),
-so its pairing glues all of the boundary of the cut carrier: `toTorusGluing` is the `TorusGluing`
-with one gluing torus per pairing torus, the same blocks, parameters, matchings and collars, and
-`boundary_exhausted` read off `cut_boundary_exhausted`. The one field a pairing does not carry,
-`torusOrientation`, is the product orientation of the circle orientation transported from the
-unit sphere of `ℝ²` (`productTorusOrientation`); it is the same for every torus and no consumer
-reads it.
-
-The assembled space is the quotient of the pairing, charted by pulling back the charts of `P`
-along `T.reconstruction` (`quotientManifold`), so `T.reconstruction` becomes an oriented
-diffeomorphism (`reconstructionDiffeomorph`), as in the zero-torus template
-`NoCuts.assembly`. Smoothness, orientation, the interior diffeomorphism and the seams of the
-`SmoothAssembly` are those of `T` composed with its inverse; the boundary reversal is the
-pairing's. `toTorusDecomposition` keeps the cut carrier, the pieces and their ownership;
-its pieces are `T`'s pieces, its tori `T`'s pairing tori, and its tori and seams in `P` are
-`T`'s seams (`toTorusDecomposition_torusInPrime`, `toTorusDecomposition_primeSeam`).
-`RawGraphPresentation.toTorusDecomposition` goes through the forgetful map.
--/
-
-set_option autoImplicit false
+@[expose] public section
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def circleOrientation : ManifoldOrientation (𝓡 1) Circle 1 :=
   (Manifold.exists_manifoldOrientation_diffeomorph_map sphereOneDiffeomorphCircle
@@ -45,35 +39,10 @@ def circleOrientation : ManifoldOrientation (𝓡 1) Circle 1 :=
 def productTorusOrientation : ManifoldOrientation torusModel Torus 2 :=
   productOrientation (𝓡 1) (𝓡 1) le_rfl le_rfl circleOrientation circleOrientation
 
-private def imageOpensDiffeomorph {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [TopologicalSpace N]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    (e : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N) (U : TopologicalSpace.Opens M) :
-    U ≃ₘ⟮𝓡 3, 𝓡 3⟯
-      (⟨e '' U, e.toHomeomorph.isOpenMap _ U.isOpen⟩ : TopologicalSpace.Opens N) where
-  toFun x := ⟨e x, Set.mem_image_of_mem e x.property⟩
-  invFun y := ⟨e.symm y, by
-    obtain ⟨x, hx, he⟩ := y.property
-    rw [← he, e.symm_apply_apply]
-    exact hx⟩
-  left_inv x := Subtype.ext (e.symm_apply_apply x)
-  right_inv y := Subtype.ext (e.apply_symm_apply y)
-  contMDiff_toFun :=
-    (ContMDiff.subtypeVal_comp_iff _ _).mp (e.contMDiff.comp contMDiff_subtype_val)
-  contMDiff_invFun :=
-    (ContMDiff.subtypeVal_comp_iff _ _).mp (e.symm.contMDiff.comp contMDiff_subtype_val)
-
 namespace TorusPresentation
 
 section Gluing
 variable {W : CompactCarrier.{u}}
-
-theorem cutExternal_image_eq_empty (T : TorusPresentation W) (hT : T.externalCount = 0) :
-    T.cutExternal.image = ∅ := by
-  have : IsEmpty (Fin T.externalCount) := by
-    rw [hT]
-    infer_instance
-  exact Set.iUnion_of_empty _
 
 def toTorusGluing (T : TorusPresentation W) (hT : T.externalCount = 0) :
     TorusGluing T.cutCarrier where
@@ -91,7 +60,11 @@ def toTorusGluing (T : TorusPresentation W) (hT : T.externalCount = 0) :
   left_zero := T.pairing.left_zero
   right_zero := T.pairing.right_zero
   boundary_exhausted := by
-    rw [T.cut_boundary_exhausted, T.cutExternal_image_eq_empty hT, Set.union_empty]
+    rw [T.cut_boundary_exhausted, show T.cutExternal.image = ∅ from by
+      have : IsEmpty (Fin T.externalCount) := by
+        rw [hT]
+        infer_instance
+      exact Set.iUnion_of_empty _, Set.union_empty]
 
 variable (T : TorusPresentation W) (hT : T.externalCount = 0)
 
@@ -106,7 +79,7 @@ theorem toTorusGluing_torusMap (i : Fin T.pairing.count) (t : Torus) :
 end Gluing
 
 section Closed
-variable {P : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (NoCuts.carrier P))
+variable {P : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (Geometrization.carrier P))
 
 theorem externalCount_eq_zero : T.externalCount = 0 := by
   by_contra h
@@ -128,12 +101,18 @@ def reconstructionDiffeomorph : ClosedOrientedManifold.OrientedDiffeomorph
     T.quotientManifold.toClosedOrientedManifold P.toClosedOrientedManifold :=
   P.pullbackOrientedDiffeomorph T.assembledHomeomorph
 
-def assembly : SmoothAssembly T.gluing := by
+def smoothGluing : Smooth T.gluing := by
   let Q := T.quotientManifold
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) T.gluing.Assembled := Q.charts
   let : IsManifold (𝓡 3) ∞ T.gluing.Assembled := Q.smooth
   let d := T.reconstructionDiffeomorph
   let e : P.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ T.gluing.Assembled := d.val.symm
+  let ep : PartialDiffeomorph (𝓡 3) (𝓡 3) P.Carrier T.gluing.Assembled ∞ :=
+    { toPartialEquiv := e.toHomeomorph.toPartialEquiv
+      open_source := isOpen_univ
+      open_target := isOpen_univ
+      contMDiffOn_toFun := e.contMDiff.contMDiffOn
+      contMDiffOn_invFun := e.symm.contMDiff.contMDiffOn }
   have he : ∀ y, e y = T.reconstruction.symm y := fun _ => rfl
   have hq : (T.gluing.quotientMap : T.cutCarrier.Carrier → T.gluing.Assembled) =
       e ∘ (T.reconstruction ∘ T.pairing.quotientMap) :=
@@ -146,9 +125,9 @@ def assembly : SmoothAssembly T.gluing := by
     quotient_oriented := ?_
     boundary_reversing := T.pairing.reversing
     interiorImage := ⟨e '' T.interiorImage, e.toHomeomorph.isOpenMap _ T.interiorImage.isOpen⟩
-    interiorDiffeomorph := T.interiorDiffeomorph.trans (imageOpensDiffeomorph e T.interiorImage)
+    interiorDiffeomorph := T.interiorDiffeomorph.trans (e.restrOpen T.interiorImage ⟨e '' T.interiorImage, e.toHomeomorph.isOpenMap _ T.interiorImage.isOpen⟩ rfl)
     interior_map := ?_
-    seam := fun i => (T.seam i).trans e.toPartialDiffeomorph
+    seam := fun i => (T.seam i).trans ep
     seam_source := ?_
     seam_zero := ?_
     seam_positive := ?_
@@ -166,6 +145,7 @@ def assembly : SmoothAssembly T.gluing := by
         (e ∘ (T.reconstruction ∘ T.pairing.quotientMap)) x v
       rw [mfderiv_comp (I' := 𝓡 3) x (e.mdifferentiable (by simp) _)
         (T.quotient_smooth.mdifferentiable (by simp) x), hL]
+      rw [← e.mfderivToContinuousLinearEquiv_coe (by simp)]
       rfl
     · have hmap : Orientation.map (Fin 3) (L.trans R) (T.cutCarrier.orientation.orientation x) =
           Orientation.map (Fin 3) R
@@ -180,28 +160,39 @@ def assembly : SmoothAssembly T.gluing := by
     rw [T.interior_map x, he]
     exact T.reconstruction.symm_apply_apply _
   · intro i
-    change (T.seam i).source ∩ (T.seam i) ⁻¹' Set.univ = signedCollarSource
+    rw [PartialDiffeomorph.trans_toPartialEquiv (Φ := T.seam i) (Ψ := ep)]
+    rw [OpenPartialHomeomorph.trans_source]
+    rw [show ep.toOpenPartialHomeomorph.source = Set.univ from rfl]
     simpa using T.seam_source i
   · intro i t
+    rw [PartialDiffeomorph.trans_toPartialEquiv (Φ := T.seam i) (Ψ := ep)]
+    rw [OpenPartialHomeomorph.trans_toPartialEquiv]
+    rw [PartialEquiv.trans_apply]
     change e (T.seam i (t, 0)) = _
     rw [T.seam_zero i t, he]
     exact T.reconstruction.symm_apply_apply _
   · intro i t s hs h
+    rw [PartialDiffeomorph.trans_toPartialEquiv (Φ := T.seam i) (Ψ := ep)]
+    rw [OpenPartialHomeomorph.trans_toPartialEquiv]
+    rw [PartialEquiv.trans_apply]
     change e (T.seam i (t, s)) = _
     rw [T.seam_positive i t s hs h, he]
     exact T.reconstruction.symm_apply_apply _
   · intro i t s hs h
+    rw [PartialDiffeomorph.trans_toPartialEquiv (Φ := T.seam i) (Ψ := ep)]
+    rw [OpenPartialHomeomorph.trans_toPartialEquiv]
+    rw [PartialEquiv.trans_apply]
     change e (T.seam i (t, s)) = _
     rw [T.seam_negative i t s hs h, he]
     exact T.reconstruction.symm_apply_apply _
 
-def assemblyReconstruction : T.assembly.Reconstruction P := T.reconstructionDiffeomorph
+def assemblyReconstruction : T.smoothGluing.Reconstruction P := T.reconstructionDiffeomorph
 
 def toTorusDecomposition : TorusDecomposition P where
   carrier := T.cutCarrier
   components := T.components
   boundary := T.gluing
-  reconstructionAtlas := T.assembly
+  reconstructionAtlas := T.smoothGluing
   reconstruction := T.assemblyReconstruction
   leftPiece := T.leftPiece
   rightPiece := T.rightPiece
@@ -246,16 +237,15 @@ end Closed
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.GraphManifold.RawGraphPresentation
-open GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 variable {P : ConnectedClosedOrientedManifold.{u} 3}
 
-def toTorusDecomposition (G : RawGraphPresentation (NoCuts.carrier P)) : TorusDecomposition P :=
+def toTorusDecomposition (G : RawGraphPresentation (Geometrization.carrier P)) : TorusDecomposition P :=
   G.toTorusPresentation.toTorusDecomposition
 
-variable (G : RawGraphPresentation (NoCuts.carrier P))
+variable (G : RawGraphPresentation (Geometrization.carrier P))
 
 @[simp] theorem toTorusDecomposition_components_count :
     G.toTorusDecomposition.components.count = G.components.count := rfl
@@ -269,4 +259,4 @@ theorem toTorusDecomposition_torusInPrime (i : Fin G.toTorusDecomposition.bounda
       G.toTorusDecomposition.reconstruction i t = G.seam i (t, 0) :=
   G.toTorusPresentation.toTorusDecomposition_torusInPrime i t
 
-end GC.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation

@@ -1,19 +1,39 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCoreGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingModelCoverage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalCapture
-import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.CappingCover
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Components
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapChildGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareStandardGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingModelCoverage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalCapture
+public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
+public import DifferentialGeometry.Analysis.Pinching.Admissible
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -22,7 +42,7 @@ theorem TerminalLimitMetric.eventually_scalar_gt_on_closed_set
     (g : G.TerminalLimitMetric) {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hbound : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C*G.flow.scalar t x^2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     {F : Set P.Carrier} (hF : IsClosed F) {Q L : ℝ} (hQL : Q < L)
     (hlower : ∀ x : G.terminalRegularOpen, x.val ∈ F → L < metricScalarAt g.metric x) :
@@ -46,13 +66,11 @@ theorem TerminalLimitMetric.eventually_scalar_gt_on_closed_set
   change -(L-Q) < G.flow.scalar t x - metricScalarAt g.metric y at hh
   linarith
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-
 theorem TerminalLimitMetric.eventually_canonical_on_discarded_core
     (g : G.TerminalLimitMetric) {eps C1 C2 Q : ℝ} (hQ : 0 < Q) (hC2 : 0 ≤ C2)
     (hcanonical : ∀ x : P.Carrier, ∀ t ∈ Ico a s, Q ≤ G.flow.scalar t x →
-      Nonempty (CanonicalWitness G.flow eps C1 C2 x t))
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+      Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x t))
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     {ι : Type*} [Finite ι] {δ : ι → ℝ} (hδ : ∀ i, 0 < δ i)
     (f : ∀ i, bufferedCylinder (δ i) → P.Carrier)
@@ -61,9 +79,9 @@ theorem TerminalLimitMetric.eventually_canonical_on_discarded_core
     (L : ℝ) (hQL : Q < L) :
     ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
       ∀ z : cutCore f, z ∈ discardedCore f (scalarSublevelComponents G.terminalRegularOpen g.metric f L) →
-        Q < G.flow.scalar t z.val ∧ Nonempty (CanonicalWitness G.flow eps C1 C2 z.val t) := by
+        Q < G.flow.scalar t z.val ∧ Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 z.val t) := by
   let : LocallyPathConnectedSpace P.Carrier :=
-    DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners ThreeModel
+    DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners DifferentialGeometry.Topology.Manifold.Background.ThreeModel
   let R := scalarSublevelComponents G.terminalRegularOpen g.metric f L
   let F := (Subtype.val : cutCore f → P.Carrier) '' discardedCore f R
   have hc : IsCompact F := ((isCompact_retained_discardedCore hδ f hf hdisj R).2).image continuous_subtype_val
@@ -88,7 +106,7 @@ theorem TerminalLimitMetric.eventually_canonical_on_discarded_core
 
 theorem TerminalLimitMetric.exists_canonical_threshold_discarded_core
     (g : G.TerminalLimitMetric)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi) :
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
       ∃ C1 C2 Q : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ 0 < Q ∧
@@ -99,7 +117,7 @@ theorem TerminalLimitMetric.exists_canonical_threshold_discarded_core
           (L : ℝ), Q < L →
           ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
             ∀ z : cutCore f, z ∈ discardedCore f (scalarSublevelComponents G.terminalRegularOpen g.metric f L) →
-              Q < G.flow.scalar t z.val ∧ Nonempty (CanonicalWitness G.flow eps C1 C2 z.val t) := by
+              Q < G.flow.scalar t z.val ∧ Nonempty (CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 z.val t) := by
   obtain ⟨epsCan,hepsCan,hall⟩ := G.exists_all_point_canonical_neighborhoods
   refine ⟨epsCan,hepsCan,?_⟩
   intro eps heps hsmall
@@ -109,13 +127,13 @@ theorem TerminalLimitMetric.exists_canonical_threshold_discarded_core
   exact g.eventually_canonical_on_discarded_core hQ (zero_le_one.trans hC2) hcanonical
     hPhi hpinch hδ f hf hdisj L hQL
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
 include G in
@@ -125,7 +143,7 @@ private theorem exists_late_scalar_gt_on_discarded_core_of_pinching
       ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), q0 < (H.event i).incoming.flow.scalar t x →
         |derivWithin (fun v => (H.event i).incoming.flow.scalar v x) (Iic t) t| ≤
           Ctime * (H.event i).incoming.flow.scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative (H.event i).incoming.flow
       (Ico (H.time i.castSucc) (H.time i.succ)) Phi)
     (hprotected : Q < ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹) :
@@ -168,23 +186,22 @@ theorem exists_late_scalar_gt_on_discarded_core
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
       (H.event i).incoming.lt (H.event i).incoming.flow (H.event i).incoming.equation
-      (by simp [ThreeSpace])
+      (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   exact G.exists_late_scalar_gt_on_discarded_core_of_pinching hq0 hbound hPhi hpinch hprotected
-
 
 include G in
 theorem exists_late_canonical_on_discarded_core_with_cap_neck_charts_of_canonical_neighborhoods
     {eps C1 C2 Q : ℝ} {Ctime : ℝ≥0} (hQ : 0 < Q)
     (hcanonical : ∀ x : (H.stage i.castSucc).Carrier,
       ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ), Q < (H.event i).incoming.flow.scalar t x →
-        ∃ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2 x t,
+        ∃ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 x t,
           W.capTubeHasNeckChart eps)
     (hbound : ∀ x : (H.stage i.castSucc).Carrier,
       ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
         Q < (H.event i).incoming.flow.scalar t x →
           |derivWithin (fun v => (H.event i).incoming.flow.scalar v x) (Iic t) t| ≤
             Ctime * (H.event i).incoming.flow.scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative (H.event i).incoming.flow
       (Ico (H.time i.castSucc) (H.time i.succ)) Phi)
     (hprotected : Q < ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹) :
@@ -193,7 +210,7 @@ theorem exists_late_canonical_on_discarded_core_with_cap_neck_charts_of_canonica
         ∀ z : (H.event i).transition.trace.tubes.core,
           z ∉ (H.event i).transition.trace.retainedCore →
             Q < (H.event i).incoming.flow.scalar t z.val ∧
-              ∃ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2 z.val t,
+              ∃ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 z.val t,
                 W.capTubeHasNeckChart eps := by
   obtain ⟨d, hd, hhigh⟩ :=
     G.exists_late_scalar_gt_on_discarded_core_of_pinching hQ hbound hPhi hpinch hprotected
@@ -207,14 +224,14 @@ theorem exists_late_canonical_on_discarded_core_with_cap_neck_charts
     {eps C1 C2 Q : ℝ} {Ctime : ℝ≥0} (hQ : 0 < Q)
     (hcanonical : ∀ x : (H.stage i.castSucc).Carrier,
       ∀ t ∈ Ico (H.time i.castSucc) (H.time i.succ), Q ≤ (H.event i).incoming.flow.scalar t x →
-        ∃ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2 x t,
+        ∃ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 x t,
           W.capTubeHasNeckChart eps)
     (hbound : ∀ x : (H.stage i.castSucc).Carrier,
       ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
         Q < (H.event i).incoming.flow.scalar t x →
           |derivWithin (fun v => (H.event i).incoming.flow.scalar v x) (Iic t) t| ≤
             Ctime * (H.event i).incoming.flow.scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative (H.event i).incoming.flow
       (Ico (H.time i.castSucc) (H.time i.succ)) Phi)
     (hprotected : Q < ((parameters.protectedRadius (H.time i.succ)) ^ 2)⁻¹) :
@@ -223,10 +240,10 @@ theorem exists_late_canonical_on_discarded_core_with_cap_neck_charts
         ∀ z : (H.event i).transition.trace.tubes.core,
           z ∉ (H.event i).transition.trace.retainedCore →
             Q < (H.event i).incoming.flow.scalar t z.val ∧
-              ∃ W : CanonicalWitness (H.event i).incoming.flow eps C1 C2 z.val t,
+              ∃ W : CanonicalWitness (H.event i).incoming.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ (H.event i).incoming.lt) eps C1 C2 z.val t,
                 W.capTubeHasNeckChart eps := by
   exact exists_late_canonical_on_discarded_core_with_cap_neck_charts_of_canonical_neighborhoods G
     hQ (fun x t ht hscalar => hcanonical x t ⟨ht.1.le, ht.2⟩ hscalar.le) hbound
       hPhi hpinch hprotected
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord

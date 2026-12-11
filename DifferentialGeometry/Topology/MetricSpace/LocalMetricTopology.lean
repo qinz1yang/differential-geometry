@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Tactic.Linarith
+
+public section
 
 set_option autoImplicit false
 
@@ -30,4 +34,3 @@ theorem toTopology_eq_of_locally_dist_eq {X : Type*} (m m' : PseudoMetricSpace X
     exact hy'.trans_le (min_le_left _ _)
 
 end PseudoMetricSpace
-

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionTensor
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionTensor
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+
+public section
 
 set_option autoImplicit false
 
@@ -8,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -21,26 +25,26 @@ variable {x : M}
 
 theorem ricciFromSectional3_secRic3
     (l1 l2 l3 : Real) (i j : Fin 3) :
-    DifferentialGeometry.Dim3Reaction.ricciFromSectional3
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3
         (sec12Ric3 l1 l2 l3) (sec13Ric3 l1 l2 l3)
         (sec23Ric3 l1 l2 l3) i j =
       ricciDiag3 l1 l2 l3 i j := by
   fin_cases i <;> fin_cases j <;>
-    simp [DifferentialGeometry.Dim3Reaction.ricciFromSectional3,
+    simp [DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3,
       sec12Ric3, sec13Ric3, sec23Ric3, ricciDiag3] <;> ring
 
 theorem standardRmDiag3_neg_eq_rm_ricciFromSectional3
     (l1 l2 l3 : Real) (i j k l : Fin 3) :
     standardRmDiag3 (-l1) (-l2) (-l3) i j k l =
-      DifferentialGeometry.Dim3Reaction.rm
-        (DifferentialGeometry.Dim3Reaction.ricciFromSectional3
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm
+        (DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3
           (sec12Ric3 l1 l2 l3) (sec13Ric3 l1 l2 l3)
           (sec23Ric3 l1 l2 l3)) i j k l := by
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
     simp [standardRmDiag3, ricciDiag3, ricciEigenScalar3, delta3,
-      DifferentialGeometry.Dim3Reaction.rm,
-      DifferentialGeometry.Dim3Reaction.ricciFromSectional3,
-      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Dim3Reaction.kd,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.sc, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.kd,
       sec12Ric3, sec13Ric3, sec23Ric3] <;> ring
 
 theorem algebraicCurvatureOperatorNonnegative_normalForm3
@@ -61,13 +65,13 @@ theorem algebraicCurvatureOperatorNonnegative_normalForm3
         0 ≤ K12 ∧ 0 ≤ K13 ∧ 0 ≤ K23 ∧
         (∀ i j,
           ricciCompAt (I := I) basis Ric i j =
-            DifferentialGeometry.Dim3Reaction.ricciFromSectional3 K12 K13 K23 i j) ∧
+            DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3 K12 K13 K23 i j) ∧
         ∀ a b c d,
           tensor04StandardAt (I := I) (M := M)
             (A : Tensor04At (I := I) (M := M) x)
             (basis a) (basis b) (basis c) (basis d) =
-              DifferentialGeometry.Dim3Reaction.rm
-                (DifferentialGeometry.Dim3Reaction.ricciFromSectional3 K12 K13 K23)
+              DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm
+                (DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3 K12 K13 K23)
                 a b c d := by
   obtain ⟨basis, l1, l2, l3, horth, hdiag⟩ :=
     ricciEigen3 (I := I) g Ric hdim hsymm
@@ -125,8 +129,8 @@ theorem algebraicCurvatureOperatorNonnegative_normalForm3
       tensor04StandardAt (I := I) (M := M)
         (A : Tensor04At (I := I) (M := M) x)
         (basis a) (basis b) (basis c) (basis d) =
-          DifferentialGeometry.Dim3Reaction.rm
-            (DifferentialGeometry.Dim3Reaction.ricciFromSectional3 K12 K13 K23)
+          DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm
+            (DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3 K12 K13 K23)
             a b c d := by
     intro a b c d
     unfold tensor04StandardAt
@@ -151,19 +155,19 @@ theorem algebraicCurvatureOperatorNonnegative_normalForm3
   rw [hcomp 0 2 2 0] at h13
   rw [hcomp 1 2 2 1] at h23
   have hK12 : 0 ≤ K12 := by
-    simp [DifferentialGeometry.Dim3Reaction.rm,
-      DifferentialGeometry.Dim3Reaction.ricciFromSectional3,
-      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Dim3Reaction.kd] at h12
+    simp [DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.sc, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.kd] at h12
     linarith
   have hK13 : 0 ≤ K13 := by
-    simp [DifferentialGeometry.Dim3Reaction.rm,
-      DifferentialGeometry.Dim3Reaction.ricciFromSectional3,
-      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Dim3Reaction.kd] at h13
+    simp [DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.sc, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.kd] at h13
     linarith
   have hK23 : 0 ≤ K23 := by
-    simp [DifferentialGeometry.Dim3Reaction.rm,
-      DifferentialGeometry.Dim3Reaction.ricciFromSectional3,
-      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Dim3Reaction.kd] at h23
+    simp [DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.sc, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.kd] at h23
     linarith
   refine ⟨basis, K12, K13, K23, horth, hK12, hK13, hK23, ?_, hcomp⟩
   intro i j
@@ -187,7 +191,7 @@ theorem algebraicCurvatureOperatorReaction_nonnegative3
         tensor04StandardAt (I := I) (M := M)
           (Q : Tensor04At (I := I) (M := M) x)
           (basis a) (basis b) (basis c) (basis d) =
-            -2 * DifferentialGeometry.Dim3Reaction.Bsharp
+            -2 * DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Bsharp
               (fun i j ↦ ricciCompAt (I := I) basis Ric i j) a b c d) :
     Q ∈ algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
   obtain ⟨basis, K12, K13, K23, horth, h12, h13, h23, hRic, _⟩ :=
@@ -197,12 +201,12 @@ theorem algebraicCurvatureOperatorReaction_nonnegative3
     basis Q K12 K13 K23 h12 h13 h23
   intro a b c d
   rw [hreaction basis horth a b c d]
-  unfold DifferentialGeometry.Dim3Reaction.curvatureTensorReaction3
+  unfold DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.curvatureTensorReaction3
   congr 2
   funext i j
   exact hRic i j
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 lemma ricci_quad_sum_repr
     (Ric : Tensor02At (I := I) (M := M) x)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -280,7 +284,7 @@ theorem algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3
     obtain ⟨basis, K12, K13, K23, horth, hK12, hK13, hK23, hRic, hcomp⟩ :=
       algebraicCurvatureOperatorNonnegative_normalForm3 (I := I) g Ric scalar A hdim hsymm htrace hA
     let lam : Fin 3 → Real := fun i =>
-      DifferentialGeometry.Dim3Reaction.ricciFromSectional3 K12 K13 K23 i i
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3 K12 K13 K23 i i
     have hscalar : scalar = lam 0 + lam 1 + lam 2 := by
       have htr := htrace basis horth
       have hs := htr.scalar_trace
@@ -302,22 +306,22 @@ theorem algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3
       simpa [ricciEigenScalar3] using this
     have hsc : scalar = 2 * (K12 + K13 + K23) := by
       rw [hscalar]
-      simp [lam, DifferentialGeometry.Dim3Reaction.ricciFromSectional3]
+      simp [lam, DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3]
       ring
     have hlam_le : ∀ i : Fin 3, lam i ≤ scalar / 2 := by
       intro i
       fin_cases i
       · dsimp [lam]
         rw [hsc]
-        simp [DifferentialGeometry.Dim3Reaction.ricciFromSectional3]
+        simp [DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3]
         nlinarith [hK23]
       · dsimp [lam]
         rw [hsc]
-        simp [DifferentialGeometry.Dim3Reaction.ricciFromSectional3]
+        simp [DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3]
         nlinarith [hK13]
       · dsimp [lam]
         rw [hsc]
-        simp [DifferentialGeometry.Dim3Reaction.ricciFromSectional3]
+        simp [DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3]
         nlinarith [hK12]
     intro v
     let c : Fin 3 → ℝ := fun i => basis.repr v i
@@ -325,7 +329,7 @@ theorem algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3
       intro i j
       rw [← ricciCompAt_apply]
       rw [hRic i j]
-      simp [lam, DifferentialGeometry.Dim3Reaction.ricciFromSectional3]
+      simp [lam, DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3]
     have hExp := ricci_quad_sum_repr (I := I) (M := M) Ric basis v
     have hcollapse : (∑ i : Fin 3, ∑ j : Fin 3,
         c i * c j * Ric (vec2 (basis i) (basis j))) = ∑ i : Fin 3, (c i)^2 * lam i := by
@@ -336,7 +340,7 @@ theorem algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3
       have hon : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
         intro i j
         exact horth i j
-      exact DifferentialGeometry.Geometry.Riemannian.inner_sum_orthonormal g x basis hon c
+      exact DifferentialGeometry.Geometry.Metric.Coordinates.inner_sum_orthonormal g x basis hon c
     have hmain : Ric (vec2 v v) ≤ (scalar / 2) * g.inner x v v := by
       rw [hExp, hcollapse, hg]
       calc
@@ -406,49 +410,35 @@ theorem algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3
       dsimp [K23, sec23Ric3]
       have hsc2 : (l1 + l2 + l3) / 2 = scalar / 2 := by rw [hscalar']
       nlinarith [hl1, hsc2]
-    let R : Fin 3 → Fin 3 → ℝ := fun i j =>
-      DifferentialGeometry.Dim3Reaction.ricciFromSectional3 K12 K13 K23 i j
-    have hstdR : ∀ i j, standardRicci3 (standardRmCompAt (I := I) basis
-          (A : Tensor04At (I := I) (M := M) x)) i j = -R i j := by
-      intro i j
-      rw [← htr.ricci_trace i j]
-      rw [show ricciCompAt (I := I) basis (-Ric) i j =
-          -ricciCompAt (I := I) basis Ric i j by simp [ricciCompAt]]
-      rw [hdiag.2 i j]
-      fin_cases i <;> fin_cases j <;>
-        simp [R, ricciDiag3, K12, K13, K23, sec12Ric3, sec13Ric3, sec23Ric3,
-          DifferentialGeometry.Dim3Reaction.ricciFromSectional3] <;> ring
-    have hstdS : standardScalar3 (standardRmCompAt (I := I) basis
-          (A : Tensor04At (I := I) (M := M) x)) = -scalar := htr.scalar_trace.symm
-    have hscR : scalar = DifferentialGeometry.Dim3Reaction.sc R := by
-      dsimp [DifferentialGeometry.Dim3Reaction.sc, R]
-      rw [hscalar']
-      simp [K12, K13, K23, sec12Ric3, sec13Ric3, sec23Ric3,
-        DifferentialGeometry.Dim3Reaction.ricciFromSectional3]
-      ring
+    have hdiagNeg :
+        RicciDiagAt (I := I) (-Ric) (-scalar) (-l1) (-l2) (-l3) basis := by
+      constructor
+      · unfold ricciEigenScalar3
+        linarith only [hscalar']
+      · intro i j
+        have hij := hdiag.2 i j
+        rw [ricciCompAt_apply] at hij ⊢
+        change -(Ric (vec2 (I := I) (basis i) (basis j))) =
+          ricciDiag3 (-l1) (-l2) (-l3) i j
+        rw [hij]
+        fin_cases i <;> fin_cases j <;> simp [ricciDiag3]
+    have hcompStandard := standardRmComp_eq_diag (I := I) htr hdiagNeg
     have hcomp : ∀ a b c d,
         tensor04StandardAt (I := I) (M := M)
           (A : Tensor04At (I := I) (M := M) x)
           (basis a) (basis b) (basis c) (basis d) =
-            DifferentialGeometry.Dim3Reaction.rm R a b c d := by
+            DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm
+              (DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ricciFromSectional3 K12 K13 K23)
+              a b c d := by
       intro a b c d
-      have hformula := rm04Comp_displayedRiemannFromRicci3D_at_of_curvature_symmetries
-        (Rm04 := (A : Tensor04At (I := I) (M := M) x)) htr.curvature_symmetries a b d c
-      rw [show tensor04StandardAt (I := I) (M := M)
-            (A : Tensor04At (I := I) (M := M) x)
-            (basis a) (basis b) (basis c) (basis d) =
-            (A : Tensor04At (I := I) (M := M) x)
-              (vec4 (basis a) (basis b) (basis c) (basis d)) by rfl,
-        ← rm04CompAt_apply]
-      rw [hformula]
-      simp only [hstdR, hstdS, hscR]
-      dsimp [R]
-      fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
-        simp [DifferentialGeometry.Dim3Reaction.rm,
-          DifferentialGeometry.Dim3Reaction.sc,
-          DifferentialGeometry.Dim3Reaction.kd, delta3] <;> ring
+      unfold tensor04StandardAt
+      rw [← rm04CompAt_apply]
+      change standardRmCompAt (I := I) basis
+        (A : Tensor04At (I := I) (M := M) x) a b c d = _
+      rw [hcompStandard a b c d]
+      exact standardRmDiag3_neg_eq_rm_ricciFromSectional3 l1 l2 l3 a b c d
     exact algebraicCurvatureOperatorNonnegative_of_components_eq_rm basis A K12 K13 K23
-      hK12' hK13' hK23' (by intro a b c d; simpa [R] using hcomp a b c d)
+      hK12' hK13' hK23' hcomp
 
 theorem curvatureOperatorUpperBoundReaction_null_nonneg3
     (l1 l2 l3 : ℝ)

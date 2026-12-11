@@ -1,23 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureRankModels
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.RankOneModelCover
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCurvatureRank
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverGaussian
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeSphere
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderClassification
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureRankModels
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.RankOneModelCover
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCurvatureRank
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderClassification
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeSphere
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianModelCover
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry
 open Curvature Curvature.DimensionThree
-
-private instance euclideanThreeFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
-private instance euclideanFourFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H]
@@ -39,7 +38,49 @@ theorem normalizedGradientRicciSoliton_solitonModelCovering_trichotomy
   let x : M := Classical.choice (inferInstance : Nonempty M)
   rcases gradientRicciSoliton_metricCurvatureOperatorRankAt_trichotomy g f
     (show (0 : ℝ) ≤ 1 by norm_num) h.1 h.2.1 hdim x with hzero | hone | hthree
-  · exact Or.inl (exists_gaussian_solitonModelCovering_of_rank_zero h hdim hzero)
+  · have hgauss : ∃ cover : EuclideanSpace ℝ (Fin 3) → M,
+        solitonModelCovering (euclideanMetric (E := EuclideanSpace ℝ (Fin 3)))
+          (gaussianPotential (E := EuclideanSpace ℝ (Fin 3))) g f cover := by
+      let L : E ≃L[ℝ] EuclideanSpace ℝ (Fin 3) := (toEuclidean (E := E)).trans
+        (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr hdim)).toContinuousLinearEquiv
+      let J := I.transContinuousLinearEquiv L
+      let Phi : M ≃ₘ⟮I, J⟯ M := ContinuousLinearEquiv.toTransContinuousLinearEquiv I M L
+      let k : SmoothRiemannianMetric J M := g.transContinuousLinearEquiv L
+      let u : C^∞⟮J, M; ℝ⟯ := f.comp Phi.symm.toContMDiffMap
+      have hu : normalizedGradientRicciSoliton k u := by
+        let Phi' := (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M L).symm
+        refine ⟨RiemannianMetricComplete.pullbackCross g Phi' h.1,
+          gradientRicciSoliton_pullbackCross h.2.1 Phi', ?_⟩
+        intro y
+        change metricScalarAt (g.transContinuousLinearEquiv L) y +
+          Operator.normGradSqFun (g.transContinuousLinearEquiv L) f y = f y
+        rw [metricScalarAt_transContinuousLinearEquiv,
+          Operator.normGradSqFun_transContinuousLinearEquiv g L f y (f.contMDiff.mdifferentiableAt (by simp))]
+        exact h.2.2 y
+      have hz : metricScalarAt k x = 0 :=
+        (metricScalarAt_transContinuousLinearEquiv g L x).trans
+          (metricScalarAt_eq_zero_of_metricRm04At_eq_zero g x
+            ((metricCurvatureOperatorRankAt_eq_zero_iff g x hdim).mp hzero))
+      obtain ⟨cover, hcover⟩ :=
+        exists_solitonModelCovering_of_normalizedGradientRicciSoliton_of_scalar_eq_zero hu hz
+      refine ⟨cover, hcover.1, h, ?_, hcover.2.2.2.1, hcover.2.2.2.2.1, ?_, ?_⟩
+      · change IsLocalDiffeomorph (𝓡 3) I ∞ ((Phi.symm : M → M) ∘ cover)
+        exact isLocalDiffeomorph_comp Phi.symm.isLocalDiffeomorph hcover.2.2.1
+      · intro y v w
+        have hm := solitonModelCovering_metric hcover y v w
+        rw [show k = g.transContinuousLinearEquiv L from rfl,
+          SmoothRiemannianMetric.transContinuousLinearEquiv_inner] at hm
+        have hchain := mfderiv_comp y
+          (Phi.symm.contMDiff.mdifferentiableAt (by simp))
+          ((solitonModelCovering_contMDiff hcover).mdifferentiableAt (by simp))
+        change mfderiv (𝓡 3) I cover y =
+          (mfderiv J I id (cover y)).comp (mfderiv (𝓡 3) J cover y) at hchain
+        rw [DifferentialGeometry.Manifold.mfderiv_id_transContinuousLinearEquiv] at hchain
+        rw [hchain]
+        exact hm
+      · intro y
+        exact solitonModelCovering_potential hcover y
+    exact Or.inl hgauss
   · exact Or.inr (Or.inr (exists_roundThreeCylinder_solitonModelCovering_of_rank_one h hdim hone))
   · exact Or.inr (Or.inl (exists_roundThreeSphere_solitonModelCovering_of_rank_three h hdim hthree))
 
@@ -77,18 +118,18 @@ theorem normalizedGradientRicciSoliton_isometry_classification
     (h : normalizedGradientRicciSoliton (I := I) g f)
     (hdim : Module.finrank ℝ E = 3) :
     let gaussian := ∃ e : M ≃ₘ⟮I, 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ EuclideanSpace ℝ (Fin 3),
-      Diffeomorph.pullbackMetricCross (euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) e = g ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) e = g ∧
       f = gaussianPotential.comp e.toContMDiffMap
     let sphere := ∃ G : Subgroup (Equiv.Perm (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)),
       ∃ (_ : Finite G)
         (_ : IsCancelSMul G (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
         (_ : ContinuousConstSMul G (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
         (_ : ContMDiffConstSMul (𝓡 3) ∞ G (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)),
-      ∃ hmetric : ∀ gamma : G, Diffeomorph.pullbackMetric roundThreeSphereShrinkerMetric
+      ∃ hmetric : ∀ gamma : G, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeSphereShrinkerMetric
           (MulAction.smulDiffeomorph (n := ∞) (𝓡 3) gamma) = roundThreeSphereShrinkerMetric,
       ∃ e : MulAction.orbitRel.Quotient G
           (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ≃ₘ⟮𝓡 3, I⟯ M,
-        Diffeomorph.pullbackMetricCross g e =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e =
           solitonModelQuotientMetric roundThreeSphereShrinkerMetric hmetric ∧
         (∀ x : M, f x = (3 / 2 : ℝ))
     let cylinder := ∃ cover : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) → M,
@@ -97,21 +138,21 @@ theorem normalizedGradientRicciSoliton_isometry_classification
       ∃ e : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) ≃ₘ⟮
           (𝓡 2).prod 𝓘(Real, Real), I⟯ M,
         (∀ x, e x = cover x) ∧
-        Diffeomorph.pullbackMetricCross g e = roundThreeCylinderShrinkerMetric ∧
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e = roundThreeCylinderShrinkerMetric ∧
         ∀ x, f (e x) = 1 + x.2 ^ 2 / 4) ∨
-    (coveringDeckGroup cover = cylinderAntipodalGroup ∧
+    (coveringDeckGroup cover = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup ∧
       ∃ e : (RealProjectivePlane × Real) ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), I⟯ M,
         (∀ x, e (realProjectivePlaneQuotientMap x.1, x.2) = cover x) ∧
-        Diffeomorph.pullbackMetricCross g e =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e =
           (scaleMetric 2 (by norm_num)
             (roundProjectiveMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))).prod
               (euclideanMetric (E := Real)) ∧
         ∀ x, f (e x) = 1 + x.2 ^ 2 / 4) ∨
-    (coveringDeckGroup cover = cylinderDiagonalGroup ∧
+    (coveringDeckGroup cover = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup ∧
       ∃ e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮𝓡 3, I⟯ M,
         (∀ x, e (cylinderDiagonalQuotientDiffeomorph
-          (cylinderDiagonalQuotientMap x)) = cover x) ∧
-        Diffeomorph.pullbackMetricCross g
+          (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x)) = cover x) ∧
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g
           (cylinderDiagonalQuotientDiffeomorph.trans e) = cylinderDiagonalQuotientMetric ∧
         ∀ x, f (e (cylinderDiagonalQuotientDiffeomorph x)) =
           cylinderDiagonalQuotientPotential x))
@@ -156,18 +197,18 @@ theorem gradientRicciSoliton_isometry_classification
         (I' := modelWithCornersSelf ℝ ℝ) (M := M) (n := ∞) (C / sigma)
       normalizedGradientRicciSoliton (I := I) gnorm fnorm ∧
     let gaussian := ∃ e : M ≃ₘ⟮I, 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ EuclideanSpace ℝ (Fin 3),
-      Diffeomorph.pullbackMetricCross (euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) e = gnorm ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) e = gnorm ∧
       fnorm = gaussianPotential.comp e.toContMDiffMap
     let sphere := ∃ G : Subgroup (Equiv.Perm (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)),
       ∃ (_ : Finite G)
         (_ : IsCancelSMul G (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
         (_ : ContinuousConstSMul G (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
         (_ : ContMDiffConstSMul (𝓡 3) ∞ G (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)),
-      ∃ hmetric : ∀ gamma : G, Diffeomorph.pullbackMetric roundThreeSphereShrinkerMetric
+      ∃ hmetric : ∀ gamma : G, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeSphereShrinkerMetric
           (MulAction.smulDiffeomorph (n := ∞) (𝓡 3) gamma) = roundThreeSphereShrinkerMetric,
       ∃ e : MulAction.orbitRel.Quotient G
           (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ≃ₘ⟮𝓡 3, I⟯ M,
-        Diffeomorph.pullbackMetricCross gnorm e =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gnorm e =
           solitonModelQuotientMetric roundThreeSphereShrinkerMetric hmetric ∧
         (∀ x : M, fnorm x = (3 / 2 : ℝ))
     let cylinder := ∃ cover : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) → M,
@@ -176,21 +217,21 @@ theorem gradientRicciSoliton_isometry_classification
       ∃ e : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) ≃ₘ⟮
           (𝓡 2).prod 𝓘(Real, Real), I⟯ M,
         (∀ x, e x = cover x) ∧
-        Diffeomorph.pullbackMetricCross gnorm e = roundThreeCylinderShrinkerMetric ∧
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gnorm e = roundThreeCylinderShrinkerMetric ∧
         ∀ x, fnorm (e x) = 1 + x.2 ^ 2 / 4) ∨
-    (coveringDeckGroup cover = cylinderAntipodalGroup ∧
+    (coveringDeckGroup cover = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderAntipodalGroup ∧
       ∃ e : (RealProjectivePlane × Real) ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), I⟯ M,
         (∀ x, e (realProjectivePlaneQuotientMap x.1, x.2) = cover x) ∧
-        Diffeomorph.pullbackMetricCross gnorm e =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gnorm e =
           (scaleMetric 2 (by norm_num)
             (roundProjectiveMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))).prod
               (euclideanMetric (E := Real)) ∧
         ∀ x, fnorm (e x) = 1 + x.2 ^ 2 / 4) ∨
-    (coveringDeckGroup cover = cylinderDiagonalGroup ∧
+    (coveringDeckGroup cover = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup ∧
       ∃ e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮𝓡 3, I⟯ M,
         (∀ x, e (cylinderDiagonalQuotientDiffeomorph
-          (cylinderDiagonalQuotientMap x)) = cover x) ∧
-        Diffeomorph.pullbackMetricCross gnorm
+          (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x)) = cover x) ∧
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gnorm
           (cylinderDiagonalQuotientDiffeomorph.trans e) = cylinderDiagonalQuotientMetric ∧
         ∀ x, fnorm (e (cylinderDiagonalQuotientDiffeomorph x)) =
           cylinderDiagonalQuotientPotential x))
@@ -210,18 +251,18 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_exists_nonvani
     (hdim : Module.finrank ℝ E = 3)
     (hΩ : ∃ Ω : DifferentialForm I M 3, ∀ x, Ω x ≠ 0) :
     let gaussian := ∃ e : M ≃ₘ⟮I, 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ EuclideanSpace ℝ (Fin 3),
-      Diffeomorph.pullbackMetricCross (euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) e = g ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) e = g ∧
       f = gaussianPotential.comp e.toContMDiffMap
     let sphere := ∃ G : Subgroup (Equiv.Perm (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)),
       ∃ (_ : Finite G)
         (_ : IsCancelSMul G (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
         (_ : ContinuousConstSMul G (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
         (_ : ContMDiffConstSMul (𝓡 3) ∞ G (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)),
-      ∃ hmetric : ∀ gamma : G, Diffeomorph.pullbackMetric roundThreeSphereShrinkerMetric
+      ∃ hmetric : ∀ gamma : G, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeSphereShrinkerMetric
           (MulAction.smulDiffeomorph (n := ∞) (𝓡 3) gamma) = roundThreeSphereShrinkerMetric,
       ∃ e : MulAction.orbitRel.Quotient G
           (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ≃ₘ⟮𝓡 3, I⟯ M,
-        Diffeomorph.pullbackMetricCross g e =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e =
           solitonModelQuotientMetric roundThreeSphereShrinkerMetric hmetric ∧
         (∀ x : M, f x = (3 / 2 : ℝ))
     let cylinder := ∃ cover : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) → M,
@@ -230,13 +271,13 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_exists_nonvani
       ∃ e : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) ≃ₘ⟮
           (𝓡 2).prod 𝓘(Real, Real), I⟯ M,
         (∀ x, e x = cover x) ∧
-        Diffeomorph.pullbackMetricCross g e = roundThreeCylinderShrinkerMetric ∧
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e = roundThreeCylinderShrinkerMetric ∧
         ∀ x, f (e x) = 1 + x.2 ^ 2 / 4) ∨
-    (coveringDeckGroup cover = cylinderDiagonalGroup ∧
+    (coveringDeckGroup cover = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup ∧
       ∃ e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮𝓡 3, I⟯ M,
         (∀ x, e (cylinderDiagonalQuotientDiffeomorph
-          (cylinderDiagonalQuotientMap x)) = cover x) ∧
-        Diffeomorph.pullbackMetricCross g
+          (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x)) = cover x) ∧
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g
           (cylinderDiagonalQuotientDiffeomorph.trans e) = cylinderDiagonalQuotientMetric ∧
         ∀ x, f (e (cylinderDiagonalQuotientDiffeomorph x)) =
           cylinderDiagonalQuotientPotential x))
@@ -283,18 +324,18 @@ theorem gradientRicciSoliton_isometry_classification_of_exists_nonvanishing_top_
         (I' := modelWithCornersSelf ℝ ℝ) (M := M) (n := ∞) (C / sigma)
       normalizedGradientRicciSoliton (I := I) gnorm fnorm ∧
     let gaussian := ∃ e : M ≃ₘ⟮I, 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ EuclideanSpace ℝ (Fin 3),
-      Diffeomorph.pullbackMetricCross (euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) e = gnorm ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) e = gnorm ∧
       fnorm = gaussianPotential.comp e.toContMDiffMap
     let sphere := ∃ G : Subgroup (Equiv.Perm (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)),
       ∃ (_ : Finite G)
         (_ : IsCancelSMul G (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
         (_ : ContinuousConstSMul G (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
         (_ : ContMDiffConstSMul (𝓡 3) ∞ G (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)),
-      ∃ hmetric : ∀ gamma : G, Diffeomorph.pullbackMetric roundThreeSphereShrinkerMetric
+      ∃ hmetric : ∀ gamma : G, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeSphereShrinkerMetric
           (MulAction.smulDiffeomorph (n := ∞) (𝓡 3) gamma) = roundThreeSphereShrinkerMetric,
       ∃ e : MulAction.orbitRel.Quotient G
           (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ≃ₘ⟮𝓡 3, I⟯ M,
-        Diffeomorph.pullbackMetricCross gnorm e =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gnorm e =
           solitonModelQuotientMetric roundThreeSphereShrinkerMetric hmetric ∧
         (∀ x : M, fnorm x = (3 / 2 : ℝ))
     let cylinder := ∃ cover : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) → M,
@@ -303,13 +344,13 @@ theorem gradientRicciSoliton_isometry_classification_of_exists_nonvanishing_top_
       ∃ e : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) ≃ₘ⟮
           (𝓡 2).prod 𝓘(Real, Real), I⟯ M,
         (∀ x, e x = cover x) ∧
-        Diffeomorph.pullbackMetricCross gnorm e = roundThreeCylinderShrinkerMetric ∧
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gnorm e = roundThreeCylinderShrinkerMetric ∧
         ∀ x, fnorm (e x) = 1 + x.2 ^ 2 / 4) ∨
-    (coveringDeckGroup cover = cylinderDiagonalGroup ∧
+    (coveringDeckGroup cover = DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalGroup ∧
       ∃ e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮𝓡 3, I⟯ M,
         (∀ x, e (cylinderDiagonalQuotientDiffeomorph
-          (cylinderDiagonalQuotientMap x)) = cover x) ∧
-        Diffeomorph.pullbackMetricCross gnorm
+          (DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient.cylinderDiagonalQuotientMap x)) = cover x) ∧
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross gnorm
           (cylinderDiagonalQuotientDiffeomorph.trans e) = cylinderDiagonalQuotientMetric ∧
         ∀ x, fnorm (e (cylinderDiagonalQuotientDiffeomorph x)) =
           cylinderDiagonalQuotientPotential x))

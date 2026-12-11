@@ -3,15 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import
-  DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceRectangleBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedReading
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceRectangleBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedReglued
+
+@[expose] public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private def horizontal (t : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
+private noncomputable def horizontal (t : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   seamWitnessPlane '' (Icc (0 : ℝ) 1 ×ˢ {t})
 
 private theorem reflection_mapsTo_horizontal (t : ℝ) :

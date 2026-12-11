@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homeomorph.PlanarExtension
-import DifferentialGeometry.Topology.PlanarJordan.Transport
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Homeomorph.PlanarExtension
+public import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -39,7 +43,7 @@ theorem image_closedBall_eq_closure_inside_of_boundary_eq (F : Plane ≃ₜ Plan
     F '' closedBall (0 : Plane) 1 =
         F '' closure (Schoenflies.inside (sphere (0 : Plane) 1)) := by rw [hclosed]
     _ = closure (Schoenflies.inside (F '' sphere (0 : Plane) 1)) := by
-      rw [F.image_closure, image_inside]
+      rw [F.image_closure, Schoenflies.image_inside_homeomorph]
     _ = closure (Schoenflies.inside (range e)) := by rw [hboundary]
 
 theorem exists_homeomorph_closedBall_closure_inside_of_partialDiffeomorph

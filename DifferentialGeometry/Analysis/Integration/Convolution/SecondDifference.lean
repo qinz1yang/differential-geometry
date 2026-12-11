@@ -1,7 +1,48 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDifference
-import DifferentialGeometry.Analysis.Integration.Convolution.Derivative
-import Mathlib.Analysis.Calculus.Deriv.Support
-import Mathlib.MeasureTheory.Measure.Haar.Unique
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import DifferentialGeometry.Analysis.Calculus.SecondDifference
+
+public section
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Filter MeasureTheory Set
+open scoped Convolution Pointwise Topology
+
+section NormedSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+  [MeasurableSpace E] [BorelSpace E] {mu : Measure E}
+  [SFinite mu] [mu.IsAddLeftInvariant] [mu.IsNegInvariant]
+
+theorem HasCompactSupport.fderiv_convolution_left_apply
+    {phi f : E → Real} (hsupp : HasCompactSupport phi)
+    (hphi : ContDiff Real 1 phi) (hf : LocallyIntegrable f mu) (x v : E) :
+    fderiv Real (phi ⋆[ContinuousLinearMap.mul Real Real, mu] f) x v =
+      ((fun y ↦ fderiv Real phi y v) ⋆[ContinuousLinearMap.mul Real Real, mu] f) x := by
+  have hd := (hsupp.hasFDerivAt_convolution_left
+    (ContinuousLinearMap.mul Real Real) hphi hf x).fderiv
+  rw [hd]
+  have hI := (hsupp.fderiv Real).convolutionExists_left
+    ((ContinuousLinearMap.mul Real Real).precompL E)
+    (hphi.continuous_fderiv one_ne_zero) hf x
+  simp only [MeasureTheory.convolution_def]
+  rw [ContinuousLinearMap.integral_apply hI]
+  rfl
+
+end NormedSpace
+
+end
+
+end
 
 set_option autoImplicit false
 
@@ -11,79 +52,6 @@ open Filter MeasureTheory Set
 open scoped Convolution Pointwise Topology
 
 namespace MeasureTheory
-
-theorem Integrable.tendsto_integral_mul_centered_second_difference
-    {f phi : Real → Real} (hf : Integrable f)
-    (hphi : ContDiff Real 2 phi) (hsupp : HasCompactSupport phi)
-    (h : Nat → Real) (hh : Tendsto h atTop (𝓝 0)) (hne : ∀ n, h n ≠ 0) :
-    Tendsto (fun n ↦ ∫ x,
-      (f (x + h n) - 2 * f x + f (x - h n)) / (h n) ^ 2 * phi x)
-      atTop (𝓝 (∫ x, f x * deriv (deriv phi) x)) := by
-  let g : Real → Real := fun x ↦ f (-x)
-  have hgint : Integrable g := hf.comp_neg
-  let F : Real → Real := phi ⋆[ContinuousLinearMap.mul Real Real] g
-  have hF : ContDiff Real 2 F :=
-    hsupp.contDiff_convolution_left (ContinuousLinearMap.mul Real Real)
-      hphi hgint.locallyIntegrable
-  have hphi_one : ContDiff Real 1 phi := hphi.of_le (by norm_num)
-  have hphi_deriv_one : ContDiff Real 1 (deriv phi) := hphi.deriv'
-  have hFderiv : deriv F =
-      deriv phi ⋆[ContinuousLinearMap.mul Real Real] g := by
-    funext x
-    exact (hsupp.hasDerivAt_convolution_left (ContinuousLinearMap.mul Real Real)
-      hphi_one hgint.locallyIntegrable x).deriv
-  have hFsecond : deriv (deriv F) 0 = ∫ x, f x * deriv (deriv phi) x := by
-    rw [hFderiv]
-    have hraw := (hsupp.deriv.hasDerivAt_convolution_left
-      (μ := volume) (ContinuousLinearMap.mul Real Real) hphi_deriv_one
-      hgint.locallyIntegrable 0).deriv
-    simpa only [MeasureTheory.convolution_def, ContinuousLinearMap.mul_apply',
-      g, zero_sub, neg_neg, mul_comm] using hraw
-  have hFvalue : ∀ a, F a = ∫ x, f (x - a) * phi x := by
-    intro a
-    simp only [F, MeasureTheory.convolution_def, ContinuousLinearMap.mul_apply', g]
-    apply integral_congr_ae
-    exact Eventually.of_forall fun x ↦ by simp only [neg_sub, mul_comm]
-  let D : Nat → Real → Real := fun n x ↦
-    (f (x + h n) - 2 * f x + f (x - h n)) / (h n) ^ 2 * phi x
-  have hpair : ∀ n, (∫ x, D n x) =
-      (F (h n) - 2 * F 0 + F (-h n)) / (h n) ^ 2 := by
-    intro n
-    have hp : Integrable (fun x ↦ f (x + h n) * phi x) := by
-      have hi := (hf.comp_add_right (h n)).locallyIntegrable
-      simpa only [smul_eq_mul] using
-        hi.integrable_smul_right_of_hasCompactSupport hphi.continuous hsupp
-    have hm : Integrable (fun x ↦ f (x - h n) * phi x) := by
-      have hi := (hf.comp_sub_right (h n)).locallyIntegrable
-      simpa only [smul_eq_mul] using
-        hi.integrable_smul_right_of_hasCompactSupport hphi.continuous hsupp
-    have hz : Integrable (fun x ↦ f x * phi x) := by
-      simpa only [smul_eq_mul] using
-        hf.locallyIntegrable.integrable_smul_right_of_hasCompactSupport hphi.continuous hsupp
-    calc
-      (∫ x, D n x) =
-          ∫ x, ((f (x + h n) * phi x - 2 * (f x * phi x)) +
-            f (x - h n) * phi x) / (h n) ^ 2 := by
-        apply integral_congr_ae
-        exact Eventually.of_forall fun x ↦ by dsimp only [D]; ring
-      _ = ((∫ x, f (x + h n) * phi x) - 2 * (∫ x, f x * phi x) +
-          (∫ x, f (x - h n) * phi x)) / (h n) ^ 2 := by
-        have hadd := integral_add (hp.sub (hz.const_mul 2)) hm
-        have hsub := integral_sub hp (hz.const_mul 2)
-        simp only [Pi.sub_apply] at hadd hsub
-        rw [integral_div, hadd, hsub, integral_const_mul]
-      _ = _ := by
-        rw [hFvalue, hFvalue, hFvalue]
-        simp only [sub_zero, sub_neg_eq_add]
-        ring
-  have hhne : Tendsto h atTop (𝓝[≠] (0 : Real)) :=
-    tendsto_nhdsWithin_iff.mpr ⟨hh, Eventually.of_forall hne⟩
-  have hpairlim : Tendsto (fun n ↦ ∫ x, D n x) atTop
-      (𝓝 (∫ x, f x * deriv (deriv phi) x)) := by
-    have hraw := (hF.tendsto_centered_second_difference 0).comp hhne
-    simp only [Function.comp_def, zero_add, zero_sub, hFsecond] at hraw
-    exact hraw.congr (fun n ↦ (hpair n).symm)
-  exact hpairlim
 
 end MeasureTheory
 
@@ -180,6 +148,21 @@ theorem MeasureTheory.Integrable.tendsto_integral_mul_directional_second_differe
   simp only [Function.comp_def, zero_add, zero_sub, hAsecond] at hraw
   exact hraw.congr (fun n ↦ (hpair n).symm)
 
+namespace MeasureTheory
+
+theorem Integrable.tendsto_integral_mul_centered_second_difference
+    {f phi : Real → Real} (hf : Integrable f)
+    (hphi : ContDiff Real 2 phi) (hsupp : HasCompactSupport phi)
+    (h : Nat → Real) (hh : Tendsto h atTop (𝓝 0)) (hne : ∀ n, h n ≠ 0) :
+    Tendsto (fun n ↦ ∫ x,
+      (f (x + h n) - 2 * f x + f (x - h n)) / (h n) ^ 2 * phi x)
+      atTop (𝓝 (∫ x, f x * deriv (deriv phi) x)) := by
+  simpa only [smul_eq_mul, mul_one, fderiv_apply_one_eq_deriv] using
+    (MeasureTheory.Integrable.tendsto_integral_mul_directional_second_difference
+      (E := Real) (mu := volume) (f := f) (phi := phi) hf hphi hsupp
+      (1 : Real) h hh hne)
+
+end MeasureTheory
 end NormedSpace
 
 end

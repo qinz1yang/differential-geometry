@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
-import DifferentialGeometry.Geometry.Metric.LocalChartDistance
+module
+
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
+public import DifferentialGeometry.Geometry.Metric.LocalChartDistance
+
+public section
 
 set_option autoImplicit false
 
@@ -19,8 +23,8 @@ variable {E F H H' M N A : Type*}
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [TopologicalSpace A]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem local_riemannianEDistOf_le_of_riemannianCurveVariation_le
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (φ : A → M) (hφ : _root_.Topology.IsOpenEmbedding φ) (f : A → N)

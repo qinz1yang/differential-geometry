@@ -1,25 +1,67 @@
-import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralProfile
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
-import DifferentialGeometry.Topology.Manifold.BallChartOrientation
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
-import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+module
 
-/-!
-# Stereographic ball charts on an antipodal quotient of `S³`
+public import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralProfile
+public import DifferentialGeometry.Topology.Manifold.BallChartOrientation
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
+public import DifferentialGeometry.Analysis.Normed.Smul
+public import DifferentialGeometry.Analysis.Calculus.LocalDiffeomorphReal
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Torsion.Free
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.NatCast
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Submodule
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
 
-Chapter 7, packet P8c. Let `p : S³ → Z` present `Z` as the antipodal quotient of `S³` and let
-`σ⁻¹` be the inverse stereographic projection from a fixed pole, so that `-σ⁻¹ w = σ⁻¹ (-4 w/‖w‖²)`.
-The map `w ↦ p (σ⁻¹ (κ w))` is a ball chart of `Z` (`AntipodalSpherePresentation.exists_ballChart`)
-and, up to a linear isometry, an oriented one (`exists_orientedBallChart`). The core map
-`(y, t) ↦ p (σ⁻¹ (μ t • R y))` built from the profile `μ` is a local diffeomorphism on
-`S² × (-5/12, 5/12)`, is invariant under `(y, t) ↦ (-y, -t)`, is injective modulo that involution,
-and fills the complement of the unit ball of the chart for `|t| ≤ 1/4`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,19 +70,14 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
-namespace GC.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "S3" => Metric.sphere (0 : E4) 1
-
-private local instance dihedralChartFinrankThree : Fact (Module.finrank ℝ E3 = 2 + 1) :=
-  ⟨by simp⟩
-
-private local instance dihedralChartFinrankFour : Fact (Module.finrank ℝ E4 = 3 + 1) :=
-  ⟨by simp⟩
 
 universe u
 
@@ -74,13 +111,6 @@ theorem dihedralStereoInv_antipodal (w : E3) (hw : w ≠ 0) :
     dihedralStereoInv ((-4 / ‖w‖ ^ 2) • w) = -dihedralStereoInv w :=
   DifferentialGeometry.Topology.Manifold.stereographicInverse_antipodal dihedralPole w hw
 
-theorem norm_antipodal_smul (b : E3) (hb : b ≠ 0) :
-    ‖(-4 / ‖b‖ ^ 2) • b‖ = 4 / ‖b‖ := by
-  have hb' : 0 < ‖b‖ := norm_pos_iff.mpr hb
-  rw [norm_smul, Real.norm_eq_abs, abs_div, abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 4),
-    abs_of_pos (pow_pos hb' 2)]
-  field_simp
-
 theorem exists_dihedralStereoInv (y : S3) :
     ∃ w, dihedralStereoInv w = y ∨ dihedralStereoInv w = -y := by
   by_cases hy : y = dihedralPole
@@ -110,24 +140,10 @@ theorem isLocalDiffeomorph_dihedralStereoInv :
     simpa only [he] using h
   exact h'
 
-theorem isLocalDiffeomorphAt_real {f : ℝ → ℝ} {U : Set ℝ} (hU : IsOpen U)
-    (hf : ContDiffOn ℝ ∞ f U) {x d : ℝ} (hx : x ∈ U) (hd : d ≠ 0) (hD : HasDerivAt f d x) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ f x := by
-  let L : ℝ ≃L[ℝ] ℝ := (LinearEquiv.smulOfNeZero ℝ ℝ d hd).toContinuousLinearEquiv
-  have hL : (L : ℝ →L[ℝ] ℝ) = ContinuousLinearMap.toSpanSingleton ℝ d := by
-    apply ContinuousLinearMap.ext
-    intro v
-    change d * v = v * d
-    ring
-  apply Manifold.isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv
-    f hf.contMDiffOn hU x hx L
-  rw [hL]
-  exact hD.hasFDerivAt.hasMFDerivAt
-
 theorem isLocalDiffeomorphAt_dihedralProfile {t : ℝ} (ht : t ∈ dihedralDomain) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ dihedralProfile t := by
   obtain ⟨d, hd, hD⟩ := exists_hasDerivAt_dihedralProfile ht
-  exact isLocalDiffeomorphAt_real isOpen_dihedralDomain contDiffOn_dihedralProfile ht hd.ne hD
+  exact DifferentialGeometry.Analysis.isLocalDiffeomorphAt_real isOpen_dihedralDomain contDiffOn_dihedralProfile ht hd.ne hD
 
 structure AntipodalSpherePresentation (Z : Type*) [TopologicalSpace Z] [ChartedSpace E3 Z] where
   proj : S3 → Z
@@ -165,7 +181,8 @@ theorem norm_eq_of_proj_stereo_eq {a b : E3}
   · exact Or.inl rfl
   · right
     have hb' : 0 < ‖b‖ := norm_pos_iff.mpr hb
-    rw [norm_antipodal_smul b hb]
+    rw [show (-4 / ‖b‖ ^ 2) = -(4 / ‖b‖ ^ 2) by rw [neg_div],
+      DifferentialGeometry.Analysis.norm_neg_div_norm_sq_smul hb]
     field_simp
 
 theorem proj_stereo_antipodal (w : E3) (hw : w ≠ 0) :
@@ -196,7 +213,8 @@ theorem injOn_ballMap : InjOn P.ballMap (Metric.ball 0 (2 / dihedralNeck)) := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos hk]
     have e2 : ‖dihedralNeck • w'‖ = dihedralNeck * ‖w'‖ := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos hk]
-    rw [norm_antipodal_smul _ hb, e1, e2] at hn
+    rw [show (-4 / ‖dihedralNeck • w'‖ ^ 2) = -(4 / ‖dihedralNeck • w'‖ ^ 2) by rw [neg_div],
+      DifferentialGeometry.Analysis.norm_neg_div_norm_sq_smul hb, e1, e2] at hn
     rw [e2] at hb'
     have h1 : dihedralNeck * ‖w‖ < 2 := by
       rw [lt_div_iff₀ hk] at hw
@@ -211,7 +229,7 @@ theorem injOn_ballMap : InjOn P.ballMap (Metric.ball 0 (2 / dihedralNeck)) := by
 theorem exists_ballChart : ∃ b : BallChart 3 (𝓡 3) Z, ∀ w, b.chart w = P.ballMap w := by
   have hk := dihedralNeck_pos
   obtain ⟨Φ, hs, -, hf⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (fun x => P.isLocalDiffeomorph_ballMap x) Metric.isOpen_ball
       ⟨0, Metric.mem_ball_self (div_pos two_pos hk)⟩ P.injOn_ballMap
   refine ⟨⟨Φ, ?_⟩, fun w => congrFun hf w⟩
@@ -436,15 +454,15 @@ theorem isLocalDiffeomorphAt_core {y : S2} {t : ℝ} (ht : t ∈ dihedralDomain)
     IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (fun p : S2 × ℝ => D.core p.1 p.2)
       (y, t) := by
   have h1 : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞
-      (Prod.map (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) D.rot) dihedralProfile)
+      (Prod.map (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) D.rot) dihedralProfile)
       (y, t) :=
-    ((DifferentialGeometry.Geometry.sphereDiffeo (n := 2) D.rot).isLocalDiffeomorph y).prodMap
+    ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) D.rot).isLocalDiffeomorph y).prodMap
       (isLocalDiffeomorphAt_dihedralProfile ht)
   have h2 : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-      DifferentialGeometry.Geometry.Riemannian.euclideanPolarMap
-      (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) D.rot y, dihedralProfile t) :=
+      DifferentialGeometry.Geometry.Metric.euclideanPolarMap
+      (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) D.rot y, dihedralProfile t) :=
     PartialDiffeomorph.isLocalDiffeomorphAt _ _ _
-      (DifferentialGeometry.Geometry.Riemannian.euclideanPolarDiffeomorph (E := E3) (n := 2))
+      (DifferentialGeometry.Geometry.Metric.euclideanPolarDiffeomorph (E := E3) (n := 2))
       (show 0 < dihedralProfile t from dihedralProfile_pos ht)
   have h3 := (h1.comp (𝓡 3) E3 h2).comp (𝓡 3) S3
     (isLocalDiffeomorph_dihedralStereoInv _)
@@ -453,4 +471,4 @@ theorem isLocalDiffeomorphAt_core {y : S2} {t : ℝ} (ht : t ∈ dihedralDomain)
 
 end DihedralChart
 
-end GC.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston

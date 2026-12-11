@@ -1,13 +1,16 @@
-import DifferentialGeometry.Topology.Cobordism.HCobordism
-import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
-import DifferentialGeometry.Topology.Cobordism.HomotopySphere
-import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
-import DifferentialGeometry.Topology.HighDimensional.PoincareHighDim
+module
+
+public import DifferentialGeometry.Topology.Cobordism.HCobordism
+public import DifferentialGeometry.Topology.Cobordism.HomotopySphere
+public import DifferentialGeometry.Topology.HighDimensional.PoincareHighDim
+public import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
+
+public section
 
 namespace DifferentialGeometry.Topology
 
 open scoped _root_.Manifold ContDiff ContinuousMap
-open Metric Set _root_.Topology
+open _root_.Metric Set _root_.Topology
 
 theorem poincare_smooth_ge6 {n : ℕ} (h6 : 6 ≤ n) {M : Type*} [TopologicalSpace M] [T2Space M]
     [CompactSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M]
@@ -38,7 +41,7 @@ theorem poincare_smooth_ge6 {n : ℕ} (h6 : 6 ≤ n) {M : Type*} [TopologicalSpa
     (isClosed_Icc.preimage hf.continuous).isCompact
   have hreg' : ∀ x, f x = -1/2 ∨ f x = 1/2 → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt (morseModelI (m + 1)) f x := by
     intro x hx
-    rw [isCriticalPointAt_morseModelI_iff hf]
+    rw [isCriticalPointAt_morseModelI_iff]
     exact hreg x hx
   obtain ⟨Φ, hΦ₁, hΦ₂⟩ := hcobordism_strip (morseModelI (m + 1)) (by omega : 6 ≤ m + 1)
     f hf' (by norm_num : (-1/2 : ℝ) < 1/2) hcompact hreg' hW hS₀ hS₁ hH
@@ -64,11 +67,5 @@ theorem poincare_smooth_ge6 {n : ℕ} (h6 : 6 ≤ n) {M : Type*} [TopologicalSpa
   have hbdry : e₀' '' diskSphere (m + 1) = e₁ '' diskSphere (m + 1) := by
     rw [hsph₀, hp]
   exact twisted_sphere_homeomorph h₀' h₁.isClosedEmbedding hcover hinter hbdry
-
-theorem poincare_smooth {n : ℕ} (h5 : 5 ≤ n) {M : Type*} [TopologicalSpace M] [T2Space M]
-    [CompactSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M]
-    (e : M ≃ₕ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
-    Nonempty (M ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) := by
-  exact poincare_high_dim_topological h5 e
 
 end DifferentialGeometry.Topology

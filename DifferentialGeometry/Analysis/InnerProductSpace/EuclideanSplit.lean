@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 namespace EuclideanSpace
 
@@ -15,7 +19,7 @@ noncomputable def equivProdLast (n : ℕ) :
       ext i
       cases i using Fin.lastCases <;> simp
     right_inv := by
-      intro p
+      intro
       apply Prod.ext
       · ext i
         simp

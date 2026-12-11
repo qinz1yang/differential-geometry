@@ -1,21 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseRadialFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseBirthDensity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthGramDensity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngularContinuation
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthTangentMap
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.VariationPairing
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
 
-/-!
-The same original common pole family has an actual native phase frame with full birth data.
-Physical density limits coexist with all native time speed, perpendicularity and Jacobi data.
--/
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseBirthDensity
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrame
+
+public section
 
 set_option autoImplicit false
 
@@ -23,14 +11,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Boundary.Model
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -39,15 +26,12 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-
-private theorem commonBirthPhase_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem exists_boundary_common_birth_phase_frame (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      commonBirthPhase_infty_ne_zero (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+    letI := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∃ G : SmoothRiemannianMetric 𝓘(ℝ, E) E, RiemannianMetricComplete G ∧
       ∃ O : Opens E, extChartAt I p p ∈ O ∧
@@ -84,7 +68,7 @@ theorem exists_boundary_common_birth_phase_frame (g : SmoothRiemannianMetric I M
                     boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ v t w) ∧
                 (∀ e : Fin 2 → E,
                   (∀ i j, G.inner (extChartAt I p p) (e i) (e j) = if i = j then 1 else 0) →
-                  Tendsto (fun t : ℝ => curveDensity k
+                  Tendsto (fun t : ℝ => Variation.Jacobi.Gram.curveDensity k
                     (fun r => boundaryPhasePoint k σ v (r - a))
                     (fun i r => boundaryPhaseJacobiLinear k σ v (r - a) (e i)) t / t ^ 2)
                     (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ))) ∧
@@ -101,18 +85,18 @@ theorem exists_boundary_common_birth_phase_frame (g : SmoothRiemannianMetric I M
                           (fun r => boundaryPhaseJacobiLinear k σ u r w) t)
                         (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t)
                         = 0) ∧
-                  (∀ w z : E, jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
+                  (∀ w z : E, Variation.Jacobi.jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
                     (fun r => boundaryPhaseJacobiLinear k σ u r w)
                     (fun r => boundaryPhaseJacobiLinear k σ u r z) t = 0) ∧
-                  ∀ w : E, IsJacobiAt k (fun r => boundaryPhasePoint k σ u r)
+                  ∀ w : E, Variation.Jacobi.IsJacobiAt k (fun r => boundaryPhasePoint k σ u r)
                       (fun r => boundaryPhaseJacobiLinear k σ u r w) t ∧
                     ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
                       (fun r => (⟨boundaryPhasePoint k σ u r, boundaryPhaseJacobiLinear k σ u r w⟩ :
                         TangentBundle 𝓘(ℝ, E) U)) t := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    commonBirthPhase_infty_ne_zero (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   obtain ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, _hJac, hWr, hbirth⟩ :=
@@ -202,13 +186,12 @@ theorem exists_boundary_common_birth_phase_frame (g : SmoothRiemannianMetric I M
       (hjet u hu w).1 (hjet u hu z).2
     have hlp := congrArg (fun x : U => k.inner x (covDerivAlong k γ₀ (P w) a) (P z a)) hpoint
     have hrp := congrArg (fun x : U => k.inner x (P w a) (covDerivAlong k γ₀ (P z) a)) hpoint
-    have hinit : jacobiWronskian k γ (J w) (J z) 0 =
-        jacobiWronskian k γ₀ (P w) (P z) a :=
+    have hinit : Variation.Jacobi.jacobiWronskian k γ (J w) (J z) 0 =
+        Variation.Jacobi.jacobiWronskian k γ₀ (P w) (P z) a :=
       congrArg₂ (fun x z : ℝ => x - z) (hl.trans hlp) (hr.trans hrp)
     exact (boundaryPhaseJacobiLinear_wronskian_constant k W σ hσ u hu w z t ht).trans
       (hinit.trans (hWr (u, a) (hseed u hu).1 w z))
   · intro w
     exact boundaryPhaseJacobiLinear_jacobi k W σ hσ u hu w t ht
 
-
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

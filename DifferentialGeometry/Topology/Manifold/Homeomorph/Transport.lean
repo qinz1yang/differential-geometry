@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+
+@[expose] public section
 
 open Set Function Manifold Topology
 open scoped ContDiff
@@ -15,20 +19,9 @@ variable {H M X : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace
   mem_chart_source x := by simp
   chart_mem_atlas x := ⟨chartAt H (h x), chart_mem_atlas H (h x), rfl⟩
 
-
 @[simp] theorem chartAt_pullback (h : X ≃ₜ M) (x : X) :
     let _ := pullbackChartedSpace (H := H) h
     chartAt H x = h.toOpenPartialHomeomorph.trans (chartAt H (h x)) := rfl
-
-omit [ChartedSpace H M] in
-private theorem trans_cancel (h : X ≃ₜ M) (e e' : OpenPartialHomeomorph M H) :
-    (h.toOpenPartialHomeomorph.trans e).symm.trans
-      (h.toOpenPartialHomeomorph.trans e') = e.symm.trans e' := by
-  rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
-    OpenPartialHomeomorph.trans_assoc, ← OpenPartialHomeomorph.trans_assoc h.toOpenPartialHomeomorph.symm,
-    ← Homeomorph.symm_toOpenPartialHomeomorph, ← Homeomorph.trans_toOpenPartialHomeomorph,
-    Homeomorph.symm_trans_self]
-  simp
 
 instance instHasGroupoidPullback (h : X ≃ₜ M) (G : StructureGroupoid H) [HasGroupoid M G] :
     let _ := pullbackChartedSpace (H := H) h
@@ -37,19 +30,25 @@ instance instHasGroupoidPullback (h : X ≃ₜ M) (G : StructureGroupoid H) [Has
   change HasGroupoid X G
   constructor
   rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
-  rw [trans_cancel]
+  have hcancel :
+      (h.toOpenPartialHomeomorph.trans e).symm.trans
+        (h.toOpenPartialHomeomorph.trans e') = e.symm.trans e' := by
+    rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
+      OpenPartialHomeomorph.trans_assoc, ← OpenPartialHomeomorph.trans_assoc h.toOpenPartialHomeomorph.symm,
+      ← Homeomorph.symm_toOpenPartialHomeomorph, ← Homeomorph.trans_toOpenPartialHomeomorph,
+      Homeomorph.symm_trans_self]
+    simp
+  rw [hcancel]
   exact G.compatible he he'
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} [IsManifold I n M]
-
 
 instance instIsManifoldPullback (h : X ≃ₜ M) :
     let _ := pullbackChartedSpace (H := H) h
     IsManifold I n X := by
   let _ := pullbackChartedSpace (H := H) h
   exact IsManifold.mk' I n X
-
 
 theorem contMDiff_pullback (h : X ≃ₜ M) :
     let _ := pullbackChartedSpace (H := H) h
@@ -64,7 +63,6 @@ theorem contMDiff_pullback (h : X ≃ₜ M) :
     simp [extChartAt, OpenPartialHomeomorph.extend, Function.comp_def]
   · ext z
     simp [extChartAt, OpenPartialHomeomorph.extend, Function.comp_def]
-
 
 theorem contMDiff_symm_pullback (h : X ≃ₜ M) :
     let _ := pullbackChartedSpace (H := H) h

@@ -3,31 +3,20 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Morse.ConnectingOrbit
-import DifferentialGeometry.Topology.Manifold.CompactCutoff
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+public import DifferentialGeometry.Topology.Manifold.CompactCutoff
+public import DifferentialGeometry.Topology.Compactness.TimeInterval
+
+public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Morse
-
-private theorem exists_interval_thickening {a b : ℝ} (hab : a ≤ b)
-    {U : Set ℝ} (hU : IsOpen U) (hsub : Icc a b ⊆ U) :
-    ∃ l u : ℝ, l < a ∧ b < u ∧ Ioo l u ⊆ U := by
-  obtain ⟨l, a', ⟨hla, haa'⟩, hl⟩ :=
-    mem_nhds_iff_exists_Ioo_subset.mp (hU.mem_nhds (hsub ⟨le_rfl, hab⟩))
-  obtain ⟨b', u, ⟨hb'b, hbu⟩, hu⟩ :=
-    mem_nhds_iff_exists_Ioo_subset.mp (hU.mem_nhds (hsub ⟨hab, le_rfl⟩))
-  refine ⟨l, u, hla, hbu, ?_⟩
-  intro t ht
-  by_cases hta : t < a
-  · exact hl ⟨ht.1, hta.trans haa'⟩
-  by_cases hbt : b < t
-  · exact hu ⟨hb'b.trans hbt, ht.2⟩
-  exact hsub ⟨le_of_not_gt hta, le_of_not_gt hbt⟩
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -77,7 +66,7 @@ theorem exists_descending_flow_tube {f : M → ℝ}
     Diffeomorph.contMDiff_compactSupportFlow w hw hwc
   have hz (x : M) : Φ 0 x = x :=
     DFunLike.congr_fun (Diffeomorph.compactSupportFlow_zero w hw hwc) x
-  obtain ⟨α, upper, hα, hupper, hstay⟩ := exists_interval_thickening hab.le
+  obtain ⟨α, upper, hα, hupper, hstay⟩ := Topology.Compactness.exists_larger_interval_subset_of_isOpen hab.le
     (hU.preimage hγ.continuous) (fun t ht => hKU ⟨t, ht, rfl⟩)
   have hcurve : IsMIntegralCurveOn (fun t => γ (t + a)) w (Ioo (α - a) (upper - a)) := by
     intro t ht
@@ -100,7 +89,7 @@ theorem exists_descending_flow_tube {f : M → ℝ}
         change Φ t (γ a) ∈ U
         rw [hcentral t ht]
         exact hKU ⟨t + a, ⟨by linarith [ht.1], by linarith [ht.2]⟩, rfl⟩)
-  obtain ⟨l, u, hl, hu, hlu⟩ := exists_interval_thickening (by linarith : 0 ≤ b - a) hW hIW
+  obtain ⟨l, u, hl, hu, hlu⟩ := Topology.Compactness.exists_larger_interval_subset_of_isOpen (by linarith : 0 ≤ b - a) hW hIW
   exact ⟨w, hw, hwc, hs.trans hβO, U, V, l, u, hU, hV, hKU,
     fun _ hx => hx.1.2, haV (mem_singleton _), hl, hu,
     fun x hx => ⟨hsame x hx, hx.2⟩, hcentral,
@@ -277,8 +266,8 @@ theorem exists_descending_arc_transport {f : M → ℝ}
   let F : ℝ × ℝ → M := fun z => Φ (z.2 * τ z.1) (A z.1)
   have hF : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞ F (J ×ˢ Icc 0 1) := by
     exact hΦ.comp_contMDiffOn
-      ((contMDiffOn_snd.mul (hτ.contMDiffOn.comp contMDiffOn_fst (fun _ hz => hz.1))).prodMk
-        (hA.comp contMDiffOn_fst (fun z hz => (hJ z.1 hz.1).1)))
+      ((contMDiffOn_snd.mul (hτ.contMDiffOn.comp contMDiffOn_fst Set.mapsTo_fst_prod)).prodMk
+        (hA.comp contMDiffOn_fst (fun z hz => by exact (hJ z.1 hz.1).1)))
   have hinj : InjOn F (J ×ˢ Icc 0 1) := flow_strip_injOn Φ hz hadd
     (hAinj.mono (fun s hs => (hJ s hs).1)) (fun s hs => hlevel s (hJ s hs).1)
     (fun s hs => (hJ s hs).2.2.2.1.1) hanti

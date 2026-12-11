@@ -1,26 +1,31 @@
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Analysis.InnerProductSpace.Basic
+module
 
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+
+@[expose] public section
 
 noncomputable section
 
 open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem tensor0SBundle_enorm_eq_riemannianBundle_enorm
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
@@ -45,8 +50,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 def IsMetricNorm (g : SmoothRiemannianMetric I M)
     [RiemannianBundle (fun (x : M) => TangentSpace I x)] : Prop :=
   ∀ (x : M) (w : TangentSpace I x),
@@ -75,10 +80,22 @@ theorem IsMetricNorm.inner_eq
         ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] using ht
     rw [real_inner_self_eq_norm_sq, hn,
       Real.sq_sqrt (metric_inner_self_nonneg (I := I) g x z)]
-  have h := hdiag (v + w)
-  simp only [inner_add_left, inner_add_right, map_add, add_apply] at h
-  rw [hdiag v, hdiag w, g.symm x w v] at h
-  linarith [real_inner_comm v w]
+  let G : LinearMap.BilinForm ℝ (TangentSpace I x) := (innerSL ℝ).toBilinForm
+  let H : LinearMap.BilinForm ℝ (TangentSpace I x) := (g.inner x).toBilinForm
+  have hG : G.IsSymm := ⟨fun v w => by
+    change inner ℝ v w = inner ℝ w v
+    exact (real_inner_comm v w).symm⟩
+  have hH : H.IsSymm := ⟨fun v w => by
+    change ((g.inner x) v) w = ((g.inner x) w) v
+    exact g.symm x v w⟩
+  have hdiag' : ∀ z, G z z = H z z := by
+    intro z
+    change inner ℝ z z = ((g.inner x) z) z
+    exact hdiag z
+  have hGH : G = H := LinearMap.BilinForm.ext_of_isSymm hG hH hdiag'
+  have hvw : G v w = H v w := by rw [hGH]
+  change inner ℝ v w = ((g.inner x) v) w at hvw
+  exact hvw
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem IsMetricNorm.isContinuousRiemannianBundle
@@ -89,6 +106,6 @@ theorem IsMetricNorm.isContinuousRiemannianBundle
 
 end MetricNorm
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 end

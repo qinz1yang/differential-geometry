@@ -1,0 +1,56 @@
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedImageContainment
+public import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
+public import DifferentialGeometry.Topology.LocalHomeomorph
+
+public section
+
+set_option autoImplicit false
+
+open Set Filter Metric
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Geometry.Metric
+
+variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {X : ℕ → Type*} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace H (X i)]
+  [∀ i, IsManifold I ∞ (X i)] [∀ i, T2Space (TangentBundle I (X i))]
+  [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem eventually_riemannian_ball_subset_image_of_distortion
+    (g : ∀ i, SmoothRiemannianMetric I (X i))
+    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
+    {N : Type*} [MetricSpace N] [ProperSpace N] (f : ∀ i, N → X i) (p : N) (q : ∀ i, X i)
+    (hp : ∀ i, f i p = q i) {R : ℝ}
+    (hloc : ∀ᶠ i in atTop, IsLocalHomeomorphOn (f i) (ball p R))
+    (hdist : ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball p R, ∀ y ∈ ball p R,
+      |dist (f i x) (f i y) - dist x y| < ε)
+    {r : ℝ} (hr : r < R) : ∀ᶠ i in atTop, ball (q i) r ⊆ f i '' ball p R :=
+  DifferentialGeometry.Geometry.Metric.Approximation.eventually_ball_subset_image_of_distortion f p q hp
+    (hloc.mono fun _ h => h.continuousOn)
+    (hloc.mono fun _ h => Topology.IsLocalHomeomorphOn.isOpen_image h isOpen_ball) hdist
+    (fun i a b _ hη => exists_arbitrarily_short_riemannian_curve (g i) (hmetric i) a b hη) hr
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem eventually_riemannian_ball_subset_image_of_localDiffeomorph
+    (g : ∀ i, SmoothRiemannianMetric I (X i))
+    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
+    {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
+    {I' : ModelWithCorners ℝ E' H'} {n : WithTop ℕ∞}
+    {N : Type*} [MetricSpace N] [ProperSpace N] [ChartedSpace H' N]
+    (f : ∀ i, N → X i) (p : N) (q : ∀ i, X i) (hp : ∀ i, f i p = q i) {R : ℝ}
+    (hloc : ∀ᶠ i in atTop, IsLocalDiffeomorphOn I' I n (f i) (ball p R))
+    (hdist : ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball p R, ∀ y ∈ ball p R,
+      |dist (f i x) (f i y) - dist x y| < ε)
+    {r : ℝ} (hr : r < R) : ∀ᶠ i in atTop, ball (q i) r ⊆ f i '' ball p R :=
+  eventually_riemannian_ball_subset_image_of_distortion g hmetric f p q hp
+    (hloc.mono fun _ h => h.isLocalHomeomorphOn) hdist hr
+
+end DifferentialGeometry.Geometry.Metric

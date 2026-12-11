@@ -1,42 +1,38 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerSectionContinuity
-import DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.Tensor0SBundleLocalityIdentities
-import DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.TensorRSBundleTransition
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.VectorBundle.Hom
-import Mathlib.Topology.VectorBundle.Riemannian
+module
 
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.VectorBundle.Hom
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.ChartTensorInner
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerSectionContinuity
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
+public import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.Tensor0SBundleLocalityIdentities
+
+@[expose] public section
 
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap Bornology
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
 namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace Analysis.Spectral.Tensor.ChartTensor.Inner
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
-open DifferentialGeometry.Tensor.Tensor0SRiemannianBundle
-open DifferentialGeometry.Tensor.Tensor0SInnerSectionContinuity
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.Tensor.TensorRSRiemannianBundle
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Geometry.TensorField.BundleTrivialization
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private def chartInnerRSBilin
+def chartInnerRSBilin
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M) :
     TensorRSModel r s ℝ E →ₗ[ℝ] TensorRSModel r s ℝ E →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ
@@ -64,7 +60,7 @@ private def chartInnerRSBilin
       chartTensorInnerPointwiseRsModel
         (I := I) (M := M) g r s α b T S := rfl
 
-private def chartInnerRSLinearOuter
+def chartInnerRSLinearOuter
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M) :
     TensorRSModel r s ℝ E →ₗ[ℝ] (TensorRSModel r s ℝ E →L[ℝ] ℝ) where
   toFun := fun T =>
@@ -91,39 +87,38 @@ private def chartInnerRSLinearOuter
     rw [chartTensorInnerPointwise_rs_model_smul_left]
     rfl
 
-def chartTensorInnerRSCLM
+def chartTensorInnerRSBilinearForm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M) :
     TensorRSModel r s ℝ E →L[ℝ] TensorRSModel r s ℝ E →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap
     (chartInnerRSLinearOuter (I := I) (M := M) g r s α b)
 
-@[simp] lemma chartTensorInnerRSCLM_apply
+@[simp] lemma chartTensorInnerRSBilinearForm_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
     (T S : TensorRSModel r s ℝ E) :
-    chartTensorInnerRSCLM (I := I) (M := M) g r s α b T S =
+    chartTensorInnerRSBilinearForm (I := I) (M := M) g r s α b T S =
       chartTensorInnerPointwiseRsModel
         (I := I) (M := M) g r s α b T S := rfl
 
-
-lemma chartTensorInnerRSCLM_continuousAt_of_baseSet
+lemma chartTensorInnerRSBilinearForm_continuousAt_of_baseSet
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {b₀ : M} (hb₀ : b₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     ContinuousAt
-      (fun b : M => chartTensorInnerRSCLM (I := I) (M := M) g r s α b) b₀ := by
+      (fun b : M => chartTensorInnerRSBilinearForm (I := I) (M := M) g r s α b) b₀ := by
   classical
   set basis := Module.finBasis ℝ (TensorRSModel r s ℝ E) with hbasis_def
   refine continuousAt_bilin_of_basis_continuousAt
     (F := TensorRSModel r s ℝ E) (N := M) (v := basis)
-    (u := fun b => chartTensorInnerRSCLM (I := I) (M := M) g r s α b)
+    (u := fun b => chartTensorInnerRSBilinearForm (I := I) (M := M) g r s α b)
     (x₀ := b₀) ?_
   intro i j
   have heq : (fun b : M =>
-      chartTensorInnerRSCLM (I := I) (M := M) g r s α b (basis i) (basis j))
+      chartTensorInnerRSBilinearForm (I := I) (M := M) g r s α b (basis i) (basis j))
       = (fun b : M =>
         chartTensorInnerPointwiseRsModel
           (I := I) (M := M) g r s α b (basis i) (basis j)) := by
     funext b
-    rw [chartTensorInnerRSCLM_apply]
+    rw [chartTensorInnerRSBilinearForm_apply]
   rw [heq]
   have hSmooth := chartTensorInnerPointwise_rs_model_contMDiffOn
     (I := I) (M := M) g r s α (basis i) (basis j)
@@ -136,12 +131,11 @@ lemma chartTensorInnerRSCLM_continuousAt_of_baseSet
     (trivializationAt E (TangentSpace I) α).open_baseSet
   exact hCont.continuousAt (hOpen.mem_nhds hb₀)
 
-
 private lemma toModel_trivAt_symm_eq_chartRSTwist
     (r s : ℕ) (α : M) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (v : TensorRSModel r s ℝ E) :
-    Tensor0SBundle.TensorRSSpace.toModel
+    DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel
         (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b)
         ((trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).symm b v)
@@ -166,54 +160,54 @@ private lemma toModel_trivAt_symm_eq_chartRSTwist
       (e₁ := er) (e₂ := es) (b := b) hb_RS v
   refine ContinuousLinearMap.ext ?_
   intro α'
-  change (Tensor0SBundle.TensorRSSpace.toModel
+  change (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel
       (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b)
       (eRS.symm b v)) α' = chartRSTwist (I := I) (M := M) α b r s v α'
   have htoModel_apply :
-      (Tensor0SBundle.TensorRSSpace.toModel
+      (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel
         (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b)
         (eRS.symm b v)) α' =
-      Tensor0SBundle.Tensor0SSpace.toModel
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
         (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := s) (x := b)
         ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from eRS.symm b v)
-          (Tensor0SBundle.Tensor0SSpace.ofModel
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel
             (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := r) (x := b) α')) := by
     rfl
   rw [htoModel_apply]
   have happ :
       ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from eRS.symm b v)
-        (Tensor0SBundle.Tensor0SSpace.ofModel
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := r) (x := b) α') :
             Tensor0SSpace s I b)
         = ((es.symmL ℝ b).comp (v.comp (er.continuousLinearMapAt ℝ b)))
-          (Tensor0SBundle.Tensor0SSpace.ofModel
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel
             (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := r) (x := b) α') := by
     rw [h_sym]
   rw [happ]
   simp only [ContinuousLinearMap.comp_apply]
   have h_er :
       ((er.continuousLinearMapAt ℝ b)
-        (Tensor0SBundle.Tensor0SSpace.ofModel
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := r) (x := b) α') :
             Tensor0SModel r ℝ E) =
       α'.compContinuousLinearMap
         (fun _ : Fin r => chartTrivializationLinearMapSymm (I := I) (M := M) α b) := by
     have h := triv_continuousLinearMapAt_eq_compContinuousLinearMap
       (I := I) (M := M) (s := r) (b₀ := α) (b := b) hb_r
-      (T := Tensor0SBundle.Tensor0SSpace.ofModel
+      (T := DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel
         (I := I) (x := b) α')
     change
       ((trivializationAt (Tensor0SModel r ℝ E)
           (Bundle.continuousMultilinearMap ℝ r E (TangentSpace I)) α).continuousLinearMapAt
-            ℝ b (Tensor0SBundle.Tensor0SSpace.ofModel (I := I) (x := b) α')) =
-        (Tensor0SBundle.Tensor0SSpace.toModel
-          (Tensor0SBundle.Tensor0SSpace.ofModel (I := I) (x := b) α')).compContinuousLinearMap
+            ℝ b (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel (I := I) (x := b) α')) =
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel (I := I) (x := b) α')).compContinuousLinearMap
             (fun _ : Fin r =>
               (trivializationAt E (TangentSpace I) α).symmL ℝ b) at h
     change
       ((trivializationAt (Tensor0SModel r ℝ E)
           (Bundle.continuousMultilinearMap ℝ r E (TangentSpace I)) α).continuousLinearMapAt
-            ℝ b (Tensor0SBundle.Tensor0SSpace.ofModel (I := I) (x := b) α')) =
+            ℝ b (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel (I := I) (x := b) α')) =
         _
     have hlinear : chartTrivializationLinearMapSymm (I := I) (M := M) α b =
         (trivializationAt E (TangentSpace I) α).symmL ℝ b := by
@@ -223,13 +217,13 @@ private lemma toModel_trivAt_symm_eq_chartRSTwist
         (I := I) (M := M) α b) =
         (fun _ : Fin r ↦ (trivializationAt E (TangentSpace I) α).symmL ℝ b) from
       funext (fun _ ↦ hlinear)]
-    simpa only [Tensor0SBundle.Tensor0SSpace.toModel_ofModel] using h
+    simpa only [DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_ofModel] using h
   rw [h_er]
   set Tβ : Tensor0SModel s ℝ E :=
     v (α'.compContinuousLinearMap
         (fun _ : Fin r => chartTrivializationLinearMapSymm (I := I) (M := M) α b)) with hTβ_def
   have h_es :
-      (Tensor0SBundle.Tensor0SSpace.toModel
+      (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
         (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := s) (x := b)
         ((es.symmL ℝ b) (show Tensor0SSpace s I b from Tβ)) :
             Tensor0SModel s ℝ E) =
@@ -240,13 +234,13 @@ private lemma toModel_trivAt_symm_eq_chartRSTwist
         (𝕜 := ℝ) (B := M) (F := E) (E := (TangentSpace I : M → Type _))
         (s := s) (x₀ := α) (x := b) hb_s Tβ
     change
-      Tensor0SBundle.Tensor0SSpace.toModel
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
           ((trivializationAt (Tensor0SModel s ℝ E)
             (Bundle.continuousMultilinearMap ℝ s E (TangentSpace I)) α).symmL
               ℝ b Tβ) =
         _ at h
     change
-      Tensor0SBundle.Tensor0SSpace.toModel
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
           ((trivializationAt (Tensor0SModel s ℝ E)
             (Bundle.continuousMultilinearMap ℝ s E (TangentSpace I)) α).symmL
               ℝ b Tβ) =
@@ -254,16 +248,15 @@ private lemma toModel_trivAt_symm_eq_chartRSTwist
           (fun _ : Fin s => (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b)
     exact h
   have h_lhs_simplify :
-      Tensor0SBundle.Tensor0SSpace.toModel
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
         (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := s) (x := b)
         ((es.symmL ℝ b) (show Tensor0SSpace s I b from Tβ)) =
         Tβ.compContinuousLinearMap
           (fun _ : Fin s => chartTrivializationLinearMap (I := I) (M := M) α b) := h_es
-  change Tensor0SBundle.Tensor0SSpace.toModel
+  change DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
       (𝕜 := ℝ) (E := E) (I := I) (M := M) (s := s) (x := b)
       ((es.symmL ℝ b) Tβ) = chartRSTwist (I := I) (M := M) α b r s v α'
   rw [h_lhs_simplify, chartRSTwist_apply]
-
 
 private lemma tensorRSRiemannianInnerCLM_at_trivAt_symm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) {b : M}
@@ -282,7 +275,6 @@ private lemma tensorRSRiemannianInnerCLM_at_trivAt_symm
   exact (chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
     (I := I) (M := M) g r s α hb v w).symm
 
-
 lemma tensorRSRiemannianInnerCLM_inCoordinates_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {b : M} (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
@@ -293,7 +285,7 @@ lemma tensorRSRiemannianInnerCLM_inCoordinates_apply
         (fun b' : M => TensorRSSpace r s I b' →L[ℝ] ℝ)
         α b α b
         (tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b) v w =
-      chartTensorInnerRSCLM (I := I) (M := M) g r s α b v w := by
+      chartTensorInnerRSBilinearForm (I := I) (M := M) g r s α b v w := by
   have hb' : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun b' : M => TensorRSSpace r s I b') α).baseSet := by
     rw [hom_trivializationAt_baseSet]
@@ -326,7 +318,6 @@ lemma tensorRSRiemannianInnerCLM_inCoordinates_apply
     (I := I) (M := M) g r s α hb v w]
   rfl
 
-
 theorem tensorRSRiemannianInnerCLM_continuousOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ContinuousOn (fun b : M =>
@@ -348,7 +339,7 @@ theorem tensorRSRiemannianInnerCLM_continuousOn
       (E := (TangentSpace I : M → Type _)) b₀
   have hOpen_b₀ : IsOpen (trivializationAt E (TangentSpace I) b₀).baseSet :=
     (trivializationAt E (TangentSpace I) b₀).open_baseSet
-  have hCont_clm := chartTensorInnerRSCLM_continuousAt_of_baseSet
+  have hCont_clm := chartTensorInnerRSBilinearForm_continuousAt_of_baseSet
     (I := I) (M := M) g r s b₀ hb₀_self
   refine ContinuousAt.congr hCont_clm ?_
   have h_nhds : (trivializationAt E (TangentSpace I) b₀).baseSet ∈ 𝓝 b₀ :=
@@ -360,7 +351,6 @@ theorem tensorRSRiemannianInnerCLM_continuousOn
   intro w
   exact (tensorRSRiemannianInnerCLM_inCoordinates_apply
     (I := I) (M := M) g r s b₀ hx v w).symm
-
 
 theorem tensorRSRiemannianInnerCLM_continuous
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
@@ -374,23 +364,18 @@ theorem tensorRSRiemannianInnerCLM_continuous
   exact (tensorRSRiemannianInnerCLM_continuousOn (I := I) (M := M) g r s b).continuousAt
     (hOpen.mem_nhds hb_source)
 
-end TensorSpectral
-end Parabolic
-end Analysis
+
+
+end Analysis.Spectral.Tensor.ChartTensor.Inner
 end DifferentialGeometry
 
-namespace DifferentialGeometry.Tensor.TensorRSRiemannianBundleContinuous
+namespace DifferentialGeometry.Tensor.ChartTensor.Inner
 
-
-
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
-open DifferentialGeometry.Tensor.Tensor0SRiemannianBundle
-open DifferentialGeometry.Tensor.Tensor0SInnerSectionContinuity
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.Tensor.TensorRSRiemannianBundle
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
+open DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -399,26 +384,23 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 @[reducible] def tensorRSSpaceTotalSpaceTopologicalSpace (r s : ℕ) :
     TopologicalSpace (Bundle.TotalSpace (TensorRSModel r s ℝ E)
       (TensorRSSpace r s I (M := M))) :=
-  Tensor0SBundle.tensorRSBundleTopology r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSBundleTopology r s
 @[reducible] def tensorRSSpaceFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (TensorRSSpace r s I (M := M)) :=
-  Tensor0SBundle.tensorRSBundleFiber r s
-lemma tensorRSSpace_vectorBundle (r s : ℕ) :
-    VectorBundle ℝ (TensorRSModel r s ℝ E) (TensorRSSpace r s I (M := M)) :=
-  Tensor0SBundle.tensorRSBundle_vector r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSBundleFiber r s
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 instance tensorRS_isContinuousRiemannianBundle
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     IsContinuousRiemannianBundle (TensorRSModel r s ℝ E)
       (fun b : M => TensorRSSpace r s I b) := by
   let hRiemannian : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   let _ : (b : M) → NormedAddCommGroup (TensorRSSpace r s I b) := fun b =>
     (hRiemannian.g.toCore b).toNormedAddCommGroupOfTopology
       (hRiemannian.g.continuousAt b) (hRiemannian.g.isVonNBounded b)
@@ -428,4 +410,4 @@ instance tensorRS_isContinuousRiemannianBundle
   · intros b v w
     rfl
 
-end DifferentialGeometry.Tensor.TensorRSRiemannianBundleContinuous
+end DifferentialGeometry.Tensor.ChartTensor.Inner

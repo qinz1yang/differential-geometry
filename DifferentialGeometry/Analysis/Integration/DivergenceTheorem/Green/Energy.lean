@@ -1,17 +1,21 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+
+@[expose] public section
 
 noncomputable section
 
 open MeasureTheory
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Integral.DivergenceTheorem
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -28,7 +32,7 @@ theorem integral_normGradSqFun_eq_integral_neg_laplacian_mul
     (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) (hsupport : HasCompactSupport u) :
     (∫ x, normGradSqFun (I := I) g u x
       ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      ∫ x, (-laplacian (I := I) (LeviCivita (I := I) g) g u x) * u x
+      ∫ x, (-laplacian (I := I) (leviCivitaConnection (I := I) g) g u x) * u x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   have hgreen := green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
     (I := I) g hu hu hsupport
@@ -39,7 +43,7 @@ theorem integral_normGradSqFun_eq_integral_neg_laplacian_mul
   calc
     _ = -∫ x, u x * ΔG (I := I) g ⟨u, hu⟩ x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := hgreen
-    _ = -∫ x, u x * laplacian (I := I) (LeviCivita (I := I) g) g u x
+    _ = -∫ x, u x * laplacian (I := I) (leviCivitaConnection (I := I) g) g u x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
       congr 1
       apply integral_congr_ae
@@ -50,4 +54,4 @@ theorem integral_normGradSqFun_eq_integral_neg_laplacian_mul
       apply integral_congr_ae
       exact Filter.Eventually.of_forall fun x => by ring
 
-end DifferentialGeometry.Integral.DivergenceTheorem
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green

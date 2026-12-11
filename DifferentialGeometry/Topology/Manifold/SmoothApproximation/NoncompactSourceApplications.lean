@@ -1,12 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSource
+module
 
-/-!
-# Consumer of the noncompact-source approximation (LFR48 T1)
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.NoncompactSource
 
-`exists_pointed_smooth_approx_near_Icc`: a `C²` function on the NONCOMPACT line is approximated near
-`[0, 1]` by functions smooth on a fixed open neighbourhood, all taking the value `f 0` at `0`, uniformly
-on that neighbourhood and in `C²` on every compact subset of it (identity charts).
--/
+public section
 
 set_option autoImplicit false
 
@@ -17,9 +13,8 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
-/-- Pointed smooth approximation of a `C²` function on `ℝ` near `[0, 1]`. -/
 theorem exists_pointed_smooth_approx_near_Icc {f : ℝ → ℝ}
     (hf : ContDiff ℝ ((2 : ℕ) : ℕ∞) f) :
     ∃ W : Set ℝ, IsOpen W ∧ Icc (0 : ℝ) 1 ⊆ W ∧ ∃ fs : ℕ → ℝ → ℝ,

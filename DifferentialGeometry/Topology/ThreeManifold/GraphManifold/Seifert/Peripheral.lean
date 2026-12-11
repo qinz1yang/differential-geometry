@@ -1,44 +1,134 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
-import DifferentialGeometry.Topology.FundamentalGroup.Product
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+module
 
-/-!
-# Peripheral subgroups of product-fibred pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
 
-Chapter 6, packet K10, first tier. `PlanarBase.boundaryCircle B j` is the inclusion of boundary
-circle `j` of a planar base. For `2 ≤ k` it has a continuous left inverse `boundaryRetraction`
-read off the model in `ℂ`: about a hole `j ≠ 0` it normalises `conj (z - c_j)`; on the outer
-circle it normalises `(3 - c) z - c (3 - ‖z‖)`, `c = planarHoleCenter k` the centre of hole `1`,
-which vanishes only at `c`, outside the model. Hence `planarBase_boundary_injective` at every
-basepoint. For `k = 1` (the disc under a solid torus) the circle bounds, so `2 ≤ k` is needed.
-
-For a product-fibred piece `P` with `Φ : Pₖ × S¹ ≃ piece`, `fundamentalGroupEquiv` is
-`π₁(piece, Φ (b, u)) ≃* π₁(Pₖ, b) × π₁(S¹, u)`, the inverse of `Φ₊` followed by
-`fundamentalGroupProdEquiv`. Port `j` is `portMap j = Φ ∘ (boundaryCircle j × id)`; it is the
-boundary-torus map of the piece's own boundary tori (`pieceBoundaryTori_boundaryMap`), and
-`fundamentalGroupEquiv_map_portMap` is the naturality square: on `π₁` the port is the
-boundary-circle inclusion times the identity. For `2 ≤ k` every port has the continuous left
-inverse `portRetraction`, so `pieceBoundaryTori_incompressible` holds in the form of
-`BoundaryTori.incompressible` (every port, every basepoint), as `(T.ofPiece i).external` too.
-
-For a Seifert block, `external_boundaryMap_free` writes free port `r` as the product port pushed
-into `W` by the reconstruction. Without fillings that map is a homeomorphism from the product
-piece onto `W`, so the block is good (`isGoodBlock_of_fillingCount_eq_zero`, hence
-`t2Interval_isGoodBlock`). Filled blocks are only stated: `FilledBlockGoodness` (a block with a
-free port that is not a solid torus is good) is a named proposition, not proved here; it needs
-the amalgam over the filling tori and the orbifold fundamental group of the base.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def planarHoleCenter (k : ℕ) : ℝ := if k = 2 then 0 else 3 / 2
 
@@ -179,15 +269,12 @@ def trivializationInv (P : ProductFibredPiece T i k) :
     C(T.components.piece i, P.base.surface.Carrier × Circle) :=
   P.trivialization.toHomeomorph.symm
 
-theorem trivializationInv_leftInverse (P : ProductFibredPiece T i k) :
-    Function.LeftInverse P.trivializationInv P.trivializationMap :=
-  P.trivialization.symm_apply_apply
 
 theorem bijective_map_trivializationMap (P : ProductFibredPiece T i k)
     (y : P.base.surface.Carrier × Circle) :
     Function.Bijective (FundamentalGroup.map P.trivializationMap y) :=
   bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse
-    P.trivialization.toHomeomorph.symm.toHomotopyEquiv _ P.trivializationInv_leftInverse y
+    P.trivialization.toHomeomorph.symm.toHomotopyEquiv _ (show Function.LeftInverse P.trivializationInv P.trivializationMap from P.trivialization.symm_apply_apply) y
 
 def fundamentalGroupEquiv (P : ProductFibredPiece T i k) (b : P.base.surface.Carrier)
     (u : Circle) :
@@ -214,6 +301,8 @@ theorem fundamentalGroupEquiv_map_portMap (P : ProductFibredPiece T i k) (j : Fi
         (P.bijective_map_trivializationMap (P.base.boundaryCircle j x.1, x.2))
         (FundamentalGroup.map ((P.base.boundaryCircle j).prodMap (ContinuousMap.id Circle)) x
           g) := by
+    obtain ⟨g⟩ := g
+    change Path.Homotopic.Quotient x x at g
     induction g using Path.Homotopic.Quotient.ind with
     | mk p => rfl
   have h' : (MulEquiv.ofBijective _
@@ -223,6 +312,8 @@ theorem fundamentalGroupEquiv_map_portMap (P : ProductFibredPiece T i k) (j : Fi
     rw [h]
     exact MulEquiv.symm_apply_apply _ _
   refine (congrArg (fundamentalGroupProdEquiv _ _) h').trans ?_
+  obtain ⟨g⟩ := g
+  change Path.Homotopic.Quotient x x at g
   induction g using Path.Homotopic.Quotient.ind with
   | mk p => rfl
 
@@ -265,7 +356,7 @@ end ProductFibredPiece
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 theorem product_incompressible (B : SeifertBlock W d) (hk : 2 ≤ d.k) :
     (B.presentation.pieceBoundaryTori (B.piece none)).incompressible :=
@@ -335,7 +426,7 @@ theorem t2Interval_isGoodBlock {W : CompactCarrier.{u}} (B : T2Interval W) : B.I
   B.isGoodBlock_of_fillingCount_eq_zero le_rfl rfl
 
 def FilledBlockGoodness : Prop :=
-  ∀ (W : CompactCarrier.{u}) (d : SeifertData) (B : SeifertBlock W d), 0 < d.ports →
+  ∀ (W : CompactCarrier.{u}) (d : Seifert.Data.SeifertData) (B : SeifertBlock W d), 0 < d.ports →
     ¬ d.IsSolidTorus → B.IsGoodBlock
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

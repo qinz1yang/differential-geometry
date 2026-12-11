@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
-import Mathlib.Analysis.Normed.Operator.Bilinear
+module
+
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,8 +31,8 @@ private def chartDirectionalEnergyDensity (g : SmoothRiemannianMetric 𝓘(ℝ, 
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm ξ w)
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm ξ w)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem continuousOn_chartDirectionalEnergyDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M) :
     ContinuousOn (fun q : E × E => chartDirectionalEnergyDensity g p q.1 q.2)
@@ -51,7 +55,7 @@ private theorem continuousOn_chartDirectionalEnergyDensity
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm q.1 (q.2 1)))
       (Prod.fst ⁻¹' (chartAt E p).target) := ht.inner_bundle ht
   have h := hpair.comp hH.continuousOn
-    (fun q hq => hq)
+    (fun q (hq : q ∈ Prod.fst ⁻¹' (chartAt E p).target) => hq)
   change ContinuousOn (fun q : E × E =>
     g.inner ((chartAt E p).symm q.1)
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm q.1 (R q.2 1))

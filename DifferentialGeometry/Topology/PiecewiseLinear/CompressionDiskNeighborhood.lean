@@ -3,10 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeTraces
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeTraces
+
+public section
 
 open Set Topology Metric
 
@@ -97,7 +99,7 @@ theorem exists_isOpen_inter_inter_subset_of_hasPLCrossingAt {P S D : Set E3}
             simpa using hb.2
           · have := mul_pos hs0 ha.2
             nlinarith [mul_nonneg ht hb.2.le]
-      set G : Set E3 := {y | ∀ᶠ y' in 𝓝 y, y' ∈ S → y' ∈ D} with hGdef
+      set G : Set E3 := {y | ∀ᶠ y' in 𝓝 y, y' ∈ S → y' ∈ D}
       have hGo : IsOpen G := isOpen_setOfPred_eventually_nhds
       have huo : IsOpen (φ '' (V ∩ G)) :=
         hφ.isOpen_image_of_isOpen isOpen_ball (hV.inter hGo) inter_subset_left

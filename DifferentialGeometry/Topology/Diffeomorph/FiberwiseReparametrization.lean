@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 
@@ -357,6 +361,5 @@ theorem exists_diffeomorph_straightening_family_eqOn
     apply T.injective
     change T (T.symm q) = T q
     exact (T.apply_symm_apply q).trans (hcore hq).symm
-
 
 end Diffeomorph

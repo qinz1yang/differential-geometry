@@ -1,24 +1,27 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveConcavityConsumers
+module
 
-/-!
-# S-SHAVE: the shaving step (maximal set of the boundary distance, finite metric)
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveConcavity
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-Lane CMS-B. Review correction D2(2): the dimension drop is stated with `(frontier C).Nonempty`
-(for `frontier C = ∅`, e.g. `C = M` compact, `d(·, ∂C) ≡ 0` and nothing is shaved).
-
-* B5.1 `isTotallyConvexFinite_superlevel_infDist_frontier` (surface, `sec ≥ 0`): the superlevel
-  sets `{x ∈ C | a ≤ d(x, ∂C)}` of a closed totally convex `C` are totally convex (concavity
-  `concaveOn_infDist_frontier_geodesicFlow` + the minimum principle);
-* B5.3 `interior_argmax_infDist_frontier_eq_empty` (no dimension, no curvature): the set where
-  `d(·, ∂C)` attains its maximum over `C` has empty interior — along the segment to a nearest
-  boundary point `d(·, ∂C)` drops with slope `1` (`dist_infDist_expMap_smul_of_foot`);
-* B5.4 `isCompact_isTotallyConvexFinite_argmax_infDist_frontier` (surface, `sec ≥ 0`): for `C`
-  compact, nonempty, totally convex with `(frontier C).Nonempty`, the maximal set is compact,
-  nonempty, totally convex, contained in `C`, with empty interior (the output for S-SOUL2).
-
-B5.5 (`[PreconnectedSpace M]`, `C` nonempty, `C ≠ univ` ⇒ `(frontier C).Nonempty`) EXISTS in
-Mathlib: `nonempty_frontier_iff` (Topology/Connected/Clopen.lean); it is used in the consumers.
--/
+public section
 
 set_option autoImplicit false
 
@@ -27,7 +30,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -35,12 +38,42 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- **B5.1: superlevel sets of the boundary distance are totally convex** (surface, `sec ≥ 0`). -/
+theorem min_le_infDist_frontier_geodesicFlow
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 3 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (hdim : Module.finrank ℝ E = 2) {C : Set M} (hCcl : IsClosed C)
+    (hconv : IsTotallyConvexFinite g C) (p : TangentBundle I M) {ℓ : ℝ} (hℓ : 0 ≤ ℓ)
+    (hmaps : ∀ t ∈ Icc 0 ℓ, (g.geodesicFlow p t).proj ∈ C) {t : ℝ} (ht : t ∈ Icc 0 ℓ) :
+    min (infDist (g.geodesicFlow p 0).proj (frontier C))
+        (infDist (g.geodesicFlow p ℓ).proj (frontier C)) ≤
+      infDist (g.geodesicFlow p t).proj (frontier C) :=
+  (concaveOn_infDist_frontier_geodesicFlow g hr hnorm hsec hdim hCcl hconv p ℓ hmaps).min_le_of_mem_Icc
+    (left_mem_Icc.2 hℓ) (right_mem_Icc.2 hℓ) ht
+
+theorem infDist_frontier_expMap_eq_of_foot
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 3 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (hdim : Module.finrank ℝ E = 2) {C : Set M} (hC : IsTotallyConvexFinite g C)
+    (hCcl : IsClosed C) {x : M} (hx : x ∈ interior C) {u : E} (hu : g.inner x u u = 1)
+    (hfoot : g.expMap (⟨x, infDist x (frontier C) • u⟩ : TangentBundle I M) ∈ frontier C) :
+    (∀ h ∈ Icc 0 (infDist x (frontier C)),
+      infDist (g.expMap (⟨x, h • u⟩ : TangentBundle I M)) (frontier C) =
+        infDist x (frontier C) - h) ∧
+    ∀ᶠ h in 𝓝[>] (0 : ℝ), infDist (g.expMap (⟨x, h • u⟩ : TangentBundle I M)) (frontier C) ≤
+      infDist x (frontier C) - h * g.inner x u u :=
+  ⟨fun h hh => ((dist_infDist_expMap_smul_of_foot g (le_trans (by norm_num) hr) hnorm hu hfoot).2
+      h hh).2,
+    infDist_frontier_step g hr hnorm hsec hdim hC hCcl hx hu hfoot hu⟩
+
 theorem isTotallyConvexFinite_superlevel_infDist_frontier
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -57,8 +90,6 @@ theorem isTotallyConvexFinite_superlevel_infDist_frontier
   rw [g.geodesicFlow_zero hr1 p] at hmin
   exact le_trans (le_min hp.2 hpℓ.2) hmin
 
-/-- **B5.3 (kernel): the maximal set of `d(·, ∂C)` on `C` has empty interior**, as soon as
-`∂C ≠ ∅` (no dimension, no curvature, no convexity). -/
 theorem interior_argmax_infDist_frontier_eq_empty [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -69,7 +100,7 @@ theorem interior_argmax_infDist_frontier_eq_empty [NeZero (Module.finrank ℝ E)
   intro x hx
   have hxA : x ∈ {x ∈ C | ∀ y ∈ C, infDist y (frontier C) ≤ infDist x (frontier C)} :=
     interior_subset hx
-  have hxC : x ∈ interior C := interior_mono (fun y hy => hy.1) hx
+  have hxC : x ∈ interior C := interior_mono (fun y hy => by exact hy.1) hx
   have hl : 0 < infDist x (frontier C) :=
     (isClosed_frontier.notMem_iff_infDist_pos hB).1 (fun hf => hf.2 hxC)
   obtain ⟨u, hu, hfoot⟩ := exists_unit_foot_frontier g hr hnorm hB x
@@ -85,9 +116,6 @@ theorem interior_argmax_infDist_frontier_eq_empty [NeZero (Module.finrank ℝ E)
   rw [hf] at hle
   linarith
 
-/-- **B5.4: the shaving step** (surface, `sec ≥ 0`). For `C` compact, nonempty, totally convex with
-nonempty frontier, the maximal set of `d(·, ∂C)` on `C` is compact, nonempty, totally convex,
-contained in `C`, and has empty interior. -/
 theorem isCompact_isTotallyConvexFinite_argmax_infDist_frontier
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -120,6 +148,6 @@ theorem isCompact_isTotallyConvexFinite_argmax_infDist_frontier
   · rw [hset]
     exact isTotallyConvexFinite_superlevel_infDist_frontier g hr hnorm hsec hdim hCc.isClosed hconv _
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end

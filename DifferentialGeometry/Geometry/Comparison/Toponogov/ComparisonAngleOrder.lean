@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
+
+public section
 
 set_option autoImplicit false
 
@@ -25,7 +29,7 @@ theorem sq_le_cos_of_comparisonAngle_le {a b c θ : ℝ}
     c ^ 2 ≤ a ^ 2 + b ^ 2 - 2 * a * b * Real.cos θ := by
   have hcos : Real.cos θ ≤ Real.cos (comparisonAngle a b c) :=
     Real.cos_le_cos_of_nonneg_of_le_pi
-      (comparisonAngle_mem_Icc a b c).1 hθπ hangle
+      (Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc a b c).1 hθπ hangle
   rw [cos_comparisonAngle ha hb hca hac] at hcos
   unfold comparisonCosine at hcos
   have hab : 0 < 2 * a * b := by positivity
@@ -73,6 +77,5 @@ theorem comparisonAngle_le_of_side_le_sin_mul_min {a b c theta : ℝ}
     ring_nf
   rw [hcos]
   nlinarith [sq_nonneg (a - b)]
-
 
 end DifferentialGeometry.Toponogov

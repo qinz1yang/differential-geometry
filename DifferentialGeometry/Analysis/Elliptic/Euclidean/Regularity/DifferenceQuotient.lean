@@ -1,15 +1,89 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.WeakSolution
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.IntegralBound
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.LocalWeakLimit
-import DifferentialGeometry.Analysis.Integration.LpNorm
+module
+
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.WeakSolution
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.CutoffDiffQuot
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Energy
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
+
+public section
+
+section
+
+noncomputable section
+
+open MeasureTheory Filter
+open DifferentialGeometry.Analysis.Sobolev
+
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity
+
+variable {d : ℕ} [NeZero d]
+
+local notation "E" => EuclideanSpace ℝ (Fin d)
+
+omit [NeZero d] in
+theorem integral_sq_nirenbergTestFunction_le
+    {u g : E → ℝ}
+    (hu_l2 : MemLp u 2 (volume : Measure E))
+    (hg_l2 : MemLp g 2 (volume : Measure E))
+    (k : Fin d)
+    (hwp : DeGiorgi.HasWeakPartialDeriv (d := d) k g u Set.univ)
+    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (hη_supp : HasCompactSupport η)
+    (hη_bound : ∀ x, |η x| ≤ 1)
+    {N : ℝ} (h_fderiv_η : ∀ x : E,
+      |(fderiv ℝ η x) (EuclideanSpace.single k 1)| ≤ N)
+    (h : ℝ) :
+    ∫ x, (Nirenberg.TestFunction.nirenbergTestFunction k h η u x)^2 ∂(volume : Measure E) ≤
+      8 * N^2 *
+        ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) +
+      2 * ∫ x, (η x)^2 * (diffQuot k h g x)^2
+        ∂(volume : Measure E) := by
+  have hN : 0 ≤ N :=
+    (abs_nonneg ((fderiv ℝ η 0) (EuclideanSpace.single k 1))).trans (h_fderiv_η 0)
+  have hda : ∀ x : E,
+      |(fderiv ℝ (fun y : E => (η y)^2) x) (EuclideanSpace.single k 1)| ≤ 2 * N := by
+    intro x
+    rw [Nirenberg.TestFunction.fderiv_cutoff_sq_apply hη, abs_mul, abs_mul,
+      abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+    have hcutoff : 2 * |η x| ≤ 2 := by linarith [hη_bound x]
+    exact mul_le_mul hcutoff (h_fderiv_η x) (abs_nonneg _) (by norm_num)
+  change (∫ x, (diffQuot k (-h) (fun y : E => (η y)^2 * diffQuot k h u y) x)^2
+      ∂(volume : Measure E)) ≤
+    (8 * N^2 *
+        ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E)) +
+      2 * ∫ x, (η x)^2 * (diffQuot k h g x)^2 ∂(volume : Measure E)
+  have hts : tsupport (fun y : E => (η y)^2) = tsupport η := by
+    rw [tsupport, tsupport]
+    congr 1
+    ext x
+    simp only [Function.mem_support, ne_eq, sq_eq_zero_iff]
+  rw [← hts]
+  exact DifferentialGeometry.Analysis.Sobolev.integral_sq_diffQuot_mul_diffQuot_le
+    (a := fun y : E => (η y)^2) (k := k) (h := h) hu_l2 hg_l2 hwp (hη.pow 2)
+    (by
+      have hfun : (fun y : E => η y ^ 2) = (η : E → ℝ) * η := by
+        funext y
+        simp only [Pi.mul_apply, pow_two]
+      rw [hfun]
+      exact hη_supp.mul_right)
+    (fun x => sq_nonneg (η x))
+    (fun x => (sq_le_one_iff_abs_le_one (η x)).mpr (hη_bound x)) hN hda
+
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity
+
+end
+
+end
 
 noncomputable section
 
 open MeasureTheory Set
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 open scoped ENNReal BigOperators
 
 namespace DeGiorgi
@@ -122,7 +196,7 @@ theorem exists_eLpNorm_diffQuot_weakGrad_le
   let fGlobal : E → ℝ := Omega.indicator (fun x => rho⁻¹ * f x)
   have hfGlobal : MemLp fGlobal 2 (volume : Measure E) := by
     change MemLp (Omega.indicator (fun x => rho⁻¹ * f x)) 2 (volume : Measure E)
-    rw [MeasureTheory.memLp_indicator_iff_restrict hOmega.measurableSet]
+    rw [MeasureTheory.memLp_indicator_iff_restrict hOmega.measurableSet.nullMeasurableSet]
     simpa only [smul_eq_mul] using hf.const_mul (rho⁻¹)
   have hfGlobal_loc : ∀ {W : Set E}, IsCompact (closure W) →
       MemLp fGlobal 2 ((volume : Measure E).restrict W) := by
@@ -154,8 +228,8 @@ theorem exists_eLpNorm_diffQuot_weakGrad_le
     have hsingle :=
       integral_sq_diffQuot_le_integral_sq_weakPartial_meas
         (d := d) hU_l2 (hg_l2 k) k (hU.isWeakGrad k)
-        hOmega'_open.measurableSet (isClosed_tsupport eta).measurableSet
-        htsupp_compact hR₀ hthick hh hh_le
+        (isClosed_tsupport eta).measurableSet
+        htsupp_compact hthick hh hh_le
     have hk_int : Integrable (fun x => (g k x) ^ 2)
         ((volume : Measure E).restrict Omega') :=
       ((hg_l2 k).mono_measure Measure.restrict_le_self).integrable_sq
@@ -173,7 +247,7 @@ theorem exists_eLpNorm_diffQuot_weakGrad_le
         2 * ∫ x, eta x ^ 2 * (diffQuot k h (g k) x) ^ 2
           ∂(volume : Measure E) := by
     intro h _ _
-    refine integral_sq_nirenbergTestFunction_le hU_l2 (hg_l2 k) k (hU.isWeakGrad k)
+    refine DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.integral_sq_nirenbergTestFunction_le hU_l2 (hg_l2 k) k (hU.isWeakGrad k)
       heta heta_cpt (fun x => ?_) (fun x => ?_) h
     · have hx := heta_range (Set.mem_range_self x)
       exact abs_le.mpr ⟨by linarith [hx.1], hx.2⟩

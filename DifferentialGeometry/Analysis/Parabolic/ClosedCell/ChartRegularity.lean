@@ -1,26 +1,68 @@
-import DifferentialGeometry.Analysis.Parabolic.ClosedCell.PullbackRegularity
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Analysis.Calculus.FDeriv.Const
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.PullbackRegularity
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 
 open Filter Manifold MeasureTheory Set
 open scoped ContDiff Manifold Matrix
 
-private def euclideanDimensionCast {n k : ℕ} (h : n = k) :
-    EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k) :=
-  LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr h)
-
 private theorem euclideanDimensionCast_eq_cast {n k : ℕ} (h : n = k)
     (x : EuclideanSpace ℝ (Fin n)) :
-    euclideanDimensionCast h x =
+    (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr h)) x =
       cast (congrArg (fun r => EuclideanSpace ℝ (Fin r)) h) x := by
   subst k
   ext i
@@ -38,7 +80,8 @@ local notation "Z" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 omit [FiniteDimensional ℝ E] in
 private def closedCellEuclideanCast (hdim : Module.finrank ℝ E = m + 1) :
     W ≃ₗᵢ[ℝ] Z :=
-  euclideanDimensionCast (by simpa only [finrank_euclideanSpace_fin] using hdim.symm)
+  (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ
+    (finCongr (by simpa only [finrank_euclideanSpace_fin] using hdim.symm)))
 
 private def closedCellCoordinateToModel (hdim : Module.finrank ℝ E = m + 1) :
     W ≃L[ℝ] E :=
@@ -80,7 +123,7 @@ private theorem pullback_metric_weak_equation_dimension_cast
           fderiv ℝ (fun y => u (q.1, y)) q.2 (EuclideanSpace.single i 1)) *
           fderiv ℝ φ q (0, EuclideanSpace.single j 1)
             ∂(volume.restrict (Set.Icc a b)).prod (volume.restrict Ω)) →
-    let e := euclideanDimensionCast h
+    let e := (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr h))
     let Ψ' : EuclideanSpace ℝ (Fin n) → M := fun y => Ψ (e y)
     let Q' : ℝ × EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ :=
       fun q => Matrix.of (fun i j => Geometry.pullbackMetricCoefficients (g q.1) Ψ' q.2
@@ -96,7 +139,8 @@ private theorem pullback_metric_weak_equation_dimension_cast
             ∂(volume.restrict (Set.Icc a b)).prod (volume.restrict (e ⁻¹' Ω)) := by
   intro Q hweak e Ψ' Q'
   subst k
-  have he : ⇑(euclideanDimensionCast (rfl : n = n)) = id := by
+  have he :
+      ⇑(LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr (rfl : n = n))) = id := by
     funext x
     exact euclideanDimensionCast_eq_cast rfl x
   simpa only [Q, e, Ψ', Q', he, id_eq, Prod.mk.eta, Set.preimage_id_eq] using hweak
@@ -117,7 +161,7 @@ private local instance : T2Space V := inferInstance
 private def inverseChartOnEuclidean (L : W ≃L[ℝ] E) (α : M) :
     PartialDiffeomorph 𝓘(ℝ, V) I V M ∞ :=
   ((toEuclidean (E := V)).trans L).toDiffeomorph.toPartialDiffeomorph.trans
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ α).symm
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ α).symm
 
 private theorem inverseChartOnEuclidean_apply (L : W ≃L[ℝ] E) (α : M) (z : V) :
     inverseChartOnEuclidean (m := m) (I := I) L α z =
@@ -235,7 +279,7 @@ private theorem weighted_weak_equation_mono_spatial_domain
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry
 
 variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -252,18 +296,82 @@ private theorem locallyLipschitzOn_prod_dimension_cast
     {n k : ℕ} (h : n = k) (Ω : Set (EuclideanSpace ℝ (Fin k)))
     (u : ℝ × EuclideanSpace ℝ (Fin k) → ℝ) (a b : ℝ)
     (hu : LocallyLipschitzOn (Icc a b ×ˢ Ω) u) :
-    LocallyLipschitzOn (Icc a b ×ˢ ((euclideanDimensionCast h) ⁻¹' Ω))
-      (fun q => u (q.1, euclideanDimensionCast h q.2)) := by
+    LocallyLipschitzOn
+      (Icc a b ×ˢ ((LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr h)) ⁻¹' Ω))
+      (fun q => u (q.1,
+        (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr h)) q.2)) := by
   subst k
-  have he : ⇑(euclideanDimensionCast (rfl : n = n)) = id := by
+  have he :
+      ⇑(LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr (rfl : n = n))) = id := by
     funext x
     exact euclideanDimensionCast_eq_cast rfl x
   simpa only [he, id_eq, Prod.mk.eta, preimage_id_eq] using hu
 
+omit [I.Boundaryless] in
+private theorem contDiffAt_of_locallyLipschitzOn_pullback_metric_weak_equation_of_mem_ball
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
+    (Φ : PartialDiffeomorph 𝓘(ℝ, V) I V M ∞) (c : V) {r : ℝ} (hr : 0 < r)
+    (hsource' : Metric.closedBall c r ⊆ Φ.source)
+    (ΩW : Set W) (hΩW : IsOpen ΩW) {a b : ℝ} (hreg : Icc a b ⊆ D.regular) :
+    let ΨW : W → M := fun z => Φ ((toEuclidean (E := V)).symm z)
+    let QW : ℝ × W → Matrix (Fin (Module.finrank ℝ V)) (Fin (Module.finrank ℝ V)) ℝ :=
+      fun q => Matrix.of (fun i j => pullbackMetricCoefficients (g q.1) ΨW q.2
+        (EuclideanSpace.single i 1) (EuclideanSpace.single j 1))
+    ∀ (uW : ℝ × W → ℝ), LocallyLipschitzOn (Icc a b ×ˢ ΩW) uW →
+      (∀ φ : ℝ × W → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+        tsupport φ ⊆ Ioo a b ×ˢ ΩW →
+        (∫ q, Real.sqrt (QW q).det * uW q * fderiv ℝ φ q (1, 0)
+          ∂(volume.restrict (Icc a b)).prod (volume.restrict ΩW)) =
+          ∑ j, ∫ q, (∑ i, (Real.sqrt (QW q).det * (QW q)⁻¹ i j) *
+            fderiv ℝ (fun y => uW (q.1, y)) q.2 (EuclideanSpace.single i 1)) *
+            fderiv ℝ φ q (0, EuclideanSpace.single j 1)
+              ∂(volume.restrict (Icc a b)).prod (volume.restrict ΩW)) →
+      ∀ {t : ℝ}, t ∈ Ioo a b → ∀ {w : W}, w ∈ ΩW →
+        w ∈ (toEuclidean (E := V)) '' Metric.ball c r →
+        ContDiffAt ℝ (⊤ : ℕ∞) uW (t, w) := by
+  intro ΨW QW uW huW hweakW t ht w hwΩ hwball
+  have hballOpen : IsOpen ((toEuclidean (E := V)) '' Metric.ball c r) :=
+    (toEuclidean (E := V)).toHomeomorph.isOpenMap _ Metric.isOpen_ball
+  obtain ⟨δ, hδ, hδball⟩ :=
+    Metric.isOpen_iff.mp (hΩW.inter hballOpen) w ⟨hwΩ, hwball⟩
+  let B : Set W := Metric.ball w (δ / 2)
+  have hBsmall : closure B ⊆ Metric.ball w δ :=
+    Metric.closure_ball_subset_closedBall.trans (Metric.closedBall_subset_ball (half_lt_self hδ))
+  have hBΩ : closure B ⊆ ΩW := fun _ hz => (hδball (hBsmall hz)).1
+  have hBball : closure B ⊆ (toEuclidean (E := V)) '' Metric.ball c r :=
+    fun _ hz => (hδball (hBsmall hz)).2
+  have hBc : IsCompact (closure B) :=
+    (isCompact_closedBall w (δ / 2)).of_isClosed_subset isClosed_closure
+      Metric.closure_ball_subset_closedBall
+  have huB : LocallyLipschitzOn (Icc a b ×ˢ closure B) uW :=
+    huW.mono (fun _ hq => ⟨hq.1, hBΩ hq.2⟩)
+  have hweakB := weighted_weak_equation_mono_spatial_domain
+    (fun z hz => hBΩ (subset_closure hz)) QW uW a b hweakW
+  let a' := (a + t) / 2
+  let b' := (t + b) / 2
+  have haa : a < a' := by dsimp [a']; linarith [ht.1]
+  have hbb : b' < b := by dsimp [b']; linarith [ht.2]
+  let B₀ : Set W := Metric.ball w (δ / 4)
+  have hB₀B : closure B₀ ⊆ B := by
+    apply Metric.closure_ball_subset_closedBall.trans
+    exact Metric.closedBall_subset_ball (by linarith)
+  have hs : ContDiffOn ℝ (⊤ : ℕ∞) uW (Ioo a' b' ×ˢ B₀) := by
+    as_aux_lemma =>
+      exact contDiffOn_of_locallyLipschitzOn_pullback_metric_weak_equation
+        D g hg Φ c hr hsource' (ht.1.trans ht.2) hreg B Metric.isOpen_ball hBc hBball
+        uW huB hweakB haa hbb Metric.isOpen_ball hB₀B
+  have ht' : t ∈ Ioo a' b' := by
+    constructor
+    · dsimp [a']; linarith [ht.1]
+    · dsimp [b']; linarith [ht.2]
+  have hw₀ : w ∈ B₀ := Metric.mem_ball_self (by positivity)
+  exact hs.contDiffAt ((isOpen_Ioo.prod Metric.isOpen_ball).mem_nhds ⟨ht', hw₀⟩)
+
 theorem contDiffAt_of_locallyLipschitzOn_inverse_chart_metric_weak_equation
     (hdim : Module.finrank ℝ E = m + 1)
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g) (α : M)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (α : M)
     (Ω : Set Z) (hΩ : IsOpen Ω) {a b : ℝ} (hreg : Icc a b ⊆ D.regular) :
     let Ψ : Z → M := fun y => (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
     let Q : ℝ × Z → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
@@ -306,51 +414,20 @@ theorem contDiffAt_of_locallyLipschitzOn_inverse_chart_metric_weak_equation
   obtain ⟨r, hr, hsource⟩ :=
     exists_closedBall_subset_inverseChartOnEuclidean_source (m := m) (I := I) L α htarget
   have hsource' : Metric.closedBall c r ⊆ Φ.source := hsource
-  have hballOpen : IsOpen ((toEuclidean (E := V)) '' Metric.ball c r) :=
-    (toEuclidean (E := V)).toHomeomorph.isOpenMap _ Metric.isOpen_ball
   have hwball : w ∈ (toEuclidean (E := V)) '' Metric.ball c r := by
     refine ⟨c, Metric.mem_ball_self hr, ?_⟩
     exact ContinuousLinearEquiv.apply_symm_apply _ w
-  obtain ⟨δ, hδ, hδball⟩ :=
-    Metric.isOpen_iff.mp (hΩW.inter hballOpen) w ⟨hwΩ, hwball⟩
-  let B : Set W := Metric.ball w (δ / 2)
-  have hBsmall : closure B ⊆ Metric.ball w δ :=
-    Metric.closure_ball_subset_closedBall.trans (Metric.closedBall_subset_ball (half_lt_self hδ))
-  have hBΩ : closure B ⊆ ΩW := fun _ hz => (hδball (hBsmall hz)).1
-  have hBball : closure B ⊆ (toEuclidean (E := V)) '' Metric.ball c r :=
-    fun _ hz => (hδball (hBsmall hz)).2
-  have hBc : IsCompact (closure B) :=
-    (isCompact_closedBall w (δ / 2)).of_isClosed_subset isClosed_closure
-      Metric.closure_ball_subset_closedBall
   have huW : LocallyLipschitzOn (Icc a b ×ˢ ΩW) uW :=
     locallyLipschitzOn_prod_dimension_cast hcast Ω u a b hu
-  have huB : LocallyLipschitzOn (Icc a b ×ˢ closure B) uW :=
-    huW.mono (fun _ hq => ⟨hq.1, hBΩ hq.2⟩)
   have hweakW := pullback_metric_weak_equation_dimension_cast hcast g Ψ Ω u a b hweak
-  have hweakB := weighted_weak_equation_mono_spatial_domain
-    (fun z hz => hBΩ (subset_closure hz)) QW uW a b hweakW
   have hΨW : (fun z : W => Φ ((toEuclidean (E := V)).symm z)) = ΨW := by
     funext z
     rw [inverseChartOnEuclidean_comp_toEuclidean_symm]
     rfl
-  let a' := (a + t) / 2
-  let b' := (t + b) / 2
-  have haa : a < a' := by dsimp [a']; linarith [ht.1]
-  have hbb : b' < b := by dsimp [b']; linarith [ht.2]
-  let B₀ : Set W := Metric.ball w (δ / 4)
-  have hB₀B : closure B₀ ⊆ B := by
-    apply Metric.closure_ball_subset_closedBall.trans
-    exact Metric.closedBall_subset_ball (by linarith)
-  have hs := contDiffOn_of_locallyLipschitzOn_pullback_metric_weak_equation
-    D g hg Φ c hr hsource' (ht.1.trans ht.2) hreg B Metric.isOpen_ball hBc hBball
-    uW huB (by simpa only [hΨW] using hweakB) haa hbb Metric.isOpen_ball hB₀B
-  have ht' : t ∈ Ioo a' b' := by
-    constructor
-    · dsimp [a']; linarith [ht.1]
-    · dsimp [b']; linarith [ht.2]
-  have hw₀ : w ∈ B₀ := Metric.mem_ball_self (by positivity)
   have hsAt : ContDiffAt ℝ (⊤ : ℕ∞) uW (t, w) :=
-    hs.contDiffAt ((isOpen_Ioo.prod Metric.isOpen_ball).mem_nhds ⟨ht', hw₀⟩)
+    contDiffAt_of_locallyLipschitzOn_pullback_metric_weak_equation_of_mem_ball
+      D g hg Φ c hr hsource' ΩW hΩW hreg uW huW
+      (by rw [hΨW]; exact hweakW) ht hwΩ hwball
   have hback : ContDiffAt ℝ (⊤ : ℕ∞)
       (fun q : ℝ × Z => (q.1, e.symm q.2)) (t, y) :=
     contDiffAt_fst.prodMk
@@ -361,8 +438,8 @@ theorem contDiffAt_of_locallyLipschitzOn_inverse_chart_metric_weak_equation
 
 theorem contDiffOn_of_locallyLipschitzOn_inverse_chart_metric_weak_equation
     (hdim : Module.finrank ℝ E = m + 1)
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g) (α : M)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (α : M)
     (Ω : Set Z) (hΩ : IsOpen Ω)
     (hΩtarget : ∀ y ∈ Ω, (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target)
     {a b : ℝ} (hreg : Icc a b ⊆ D.regular) :

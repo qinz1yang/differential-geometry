@@ -1,20 +1,21 @@
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.MFDeriv.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.FieldComponents
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
+module
 
-set_option autoImplicit false
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
+
+@[expose] public section
 
 noncomputable section
 
+namespace DifferentialGeometry.Geometry.Coordinates
 
-namespace DifferentialGeometry.Tensor.Coordinates
-
-open Set Bundle DifferentialGeometry.Tensor0SBundle Filter
+open Set _root_.Bundle DifferentialGeometry.Geometry.TensorField Filter
 open scoped Topology Manifold ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -24,10 +25,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
-abbrev CoordinateIdx (E : Type*) [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-    [hfinite : FiniteDimensional 𝕜 E] :=
-  let _ := hfinite
+abbrev CoordinateIdx (E : Type*) [NormedAddCommGroup E] [NormedSpace 𝕜 E] :=
   Fin (Module.finrank 𝕜 E)
 
 structure LocalChartAt (x₀ : M) where
@@ -39,7 +37,6 @@ structure LocalChartAt (x₀ : M) where
   triv_baseSet_eq : triv.baseSet = chart.source
 
 namespace LocalChartAt
-
 
 def source {x₀ : M} (C : LocalChartAt (I := I) x₀) : Set M :=
   C.chart.source
@@ -54,7 +51,6 @@ theorem triv_baseSet {x₀ : M} (C : LocalChartAt (I := I) x₀) :
     C.triv.baseSet = C.source :=
   C.triv_baseSet_eq
 
-
 def default (x₀ : M) : LocalChartAt (I := I) x₀ where
   chart := chartAt H x₀
   mem_source := mem_chart_source H x₀
@@ -68,7 +64,6 @@ omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 theorem default_mem (x₀ : M) :
     x₀ ∈ (LocalChartAt.default (I := I) x₀).source :=
   (LocalChartAt.default (I := I) x₀).mem_source
-
 
 def ext {x₀ : M} (C : LocalChartAt (I := I) x₀) : PartialEquiv M E :=
   C.chart.extend I
@@ -89,7 +84,6 @@ theorem default_ext (x₀ : M) :
     (LocalChartAt.default (I := I) x₀).ext = extChartAt I x₀ := by
   rfl
 
-
 def overlap {x₀ x₁ : M} (C : LocalChartAt (I := I) x₀)
     (D : LocalChartAt (I := I) x₁) : Set M :=
   C.source ∩ D.source
@@ -106,17 +100,9 @@ theorem mem_overlap {x₀ x₁ x : M} (C : LocalChartAt (I := I) x₀)
     x ∈ C.overlap D ↔ x ∈ C.source ∧ x ∈ D.source := by
   rfl
 
-
 def change {x₀ x₁ : M} (C : LocalChartAt (I := I) x₀)
     (D : LocalChartAt (I := I) x₁) : PartialEquiv E E :=
   ModelWithCorners.extendCoordChange (I := I) C.chart D.chart
-
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
-theorem change_symm {x₀ x₁ : M} (C : LocalChartAt (I := I) x₀)
-    (D : LocalChartAt (I := I) x₁) :
-    (C.change D).symm = D.change C := by
-  simpa [change] using
-    (ModelWithCorners.extendCoordChange_symm (I := I) (e := C.chart) (e' := D.chart))
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 theorem change_smooth {x₀ x₁ : M} (C : LocalChartAt (I := I) x₀)
@@ -149,14 +135,12 @@ def vec {x₀ : M} (C : LocalChartAt (I := I) x₀) {x : M}
 
 end LocalChartAt
 
-
 abbrev coordinateTrivializationAt
     (x₀ : M) :
     Trivialization E (π E (TangentSpace I : M -> Type _)) :=
   trivializationAt E (TangentSpace I : M -> Type _) x₀
 
 namespace LocalChartAt
-
 
 abbrev defaultTriv (x₀ : M) :
     Trivialization E (π E (TangentSpace I : M -> Type _)) :=
@@ -174,7 +158,6 @@ end LocalChartAt
 def coordinateFrameAt (x₀ : M) :
     CoordinateIdx (𝕜 := 𝕜) E -> (x : M) -> TangentSpace I x :=
   (coordinateTrivializationAt (I := I) x₀).localFrame (Module.finBasis 𝕜 E)
-
 
 def coordinateFrameSet (x₀ : M) : Set M :=
   (coordinateTrivializationAt (I := I) x₀).baseSet
@@ -208,20 +191,18 @@ structure Frame {x₀ : M} (C : LocalChartAt (I := I) x₀) where
 
 namespace Frame
 
-
-omit [CompleteSpace 𝕜] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 theorem mem_source {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     {x : M} (hx : x ∈ F.domain) :
     x ∈ C.source :=
   F.domain_subset_source hx
-
 
 def basisAt {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame) {x : M}
     (hx : x ∈ F.domain) :
     Module.Basis (CoordinateIdx (𝕜 := 𝕜) E) 𝕜 (TangentSpace I x) :=
   F.isLocalFrame.toBasisAt hx
 
-omit [CompleteSpace 𝕜] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 theorem basisAt_apply {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     {x : M} (hx : x ∈ F.domain) (i : CoordinateIdx (𝕜 := 𝕜) E) :
     F.basisAt hx i = F.frame i x := by
@@ -245,7 +226,6 @@ def toFrame {x₀ : M} (C : LocalChartAt (I := I) x₀) : C.Frame where
     intro x hx
     rw [C.triv_baseSet] at hx
     exact hx
-
 
 def defaultFrame (x₀ : M) : (LocalChartAt.default (I := I) x₀).Frame where
   domain := coordinateFrameSet (I := I) x₀
@@ -275,7 +255,6 @@ theorem defaultFrame_frame (x₀ : M) :
 
 end LocalChartAt
 
-
 omit [CompleteSpace 𝕜] in
 lemma coordinateFrameAt_isLocalFrame_one (x₀ : M) :
     IsLocalFrameOn I E (1 : WithTop ℕ∞)
@@ -283,14 +262,12 @@ lemma coordinateFrameAt_isLocalFrame_one (x₀ : M) :
   (coordinateTrivializationAt (I := I) x₀).isLocalFrameOn_localFrame_baseSet
     I (1 : WithTop ℕ∞) (Module.finBasis 𝕜 E)
 
-
 omit [CompleteSpace 𝕜] in
 theorem coordinateFrameAt_mdifferentiableAt (x₀ : M) (i : CoordinateIdx (𝕜 := 𝕜) E) :
     MDiffAt (T% (coordinateFrameAt (I := I) x₀ i)) x₀ := by
   exact ((coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffAt
     (coordinateFrameSet_open (I := I) x₀)
     (coordinateFrameAt_mem (I := I) x₀) i).mdifferentiableAt (by simp)
-
 
 def coordinateFrameAtBasis (x₀ : M) {x : M}
     (hx : x ∈ coordinateFrameSet (I := I) x₀) :
@@ -304,7 +281,6 @@ theorem coordinateFrameAt_basis_apply (x₀ : M) {x : M}
     coordinateFrameAtBasis (I := I) x₀ hx i =
       coordinateFrameAt (I := I) x₀ i x := by
   simp [coordinateFrameAtBasis]
-
 
 def coordinateFrameAtToBasis (x₀ : M) :
     Module.Basis (CoordinateIdx (𝕜 := 𝕜) E) 𝕜 (TangentSpace I x₀) :=
@@ -425,7 +401,6 @@ theorem basisRepr_eq_triv
   ext i
   exact (congrFun (e.repr_sum_self (fun i => b.repr v i)) i).symm
 
-
 omit [CompleteSpace 𝕜] in
 theorem coordinateFrameAt_toBasis_eq_finBasis (x₀ : M) :
     coordinateFrameAtToBasis (I := I) x₀ = Module.finBasis 𝕜 E := by
@@ -437,7 +412,6 @@ theorem coordinateFrameAt_toBasis_eq_finBasis (x₀ : M) :
 
 def normalCoordLinearEquiv (x : M) : TangentSpace I x ≃L[𝕜] E :=
   ContinuousLinearEquiv.refl 𝕜 E
-
 
 def normalCoord (x : M) (v : TangentSpace I x) : E :=
   normalCoordLinearEquiv (I := I) x v
@@ -636,7 +610,7 @@ theorem coordinateFrameAt_bracket_zero_of_mem [IsRCLikeNormedField 𝕜] {x₀ x
       rw [minSmoothness_of_isRCLikeNormedField]
       exact IsManifold.of_le (I := I) (M := M) (n := ∞) (by
         exact WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
-  have : CompleteSpace E := FiniteDimensional.complete 𝕜 E
+  have : CompleteSpace E := FiniteDimensional.completeSpace 𝕜 E
   let V : (x : M) → TangentSpace I x := coordinateFrameAt (I := I) x₀ i
   let W : (x : M) → TangentSpace I x := coordinateFrameAt (I := I) x₀ j
   let z : E := extChartAt I x₀ x
@@ -711,7 +685,6 @@ theorem coordinateFrameAt_bracket_zero_of_mem [IsRCLikeNormedField 𝕜] {x₀ x
   rw [← hfz]
   simpa [ContinuousLinearMap.IsInvertible.self_apply_inverse hInv] using hzero
 
-
 structure CoordinateFrameAt (x₀ : M) where
   domain : Set M
   frame : CoordinateIdx (𝕜 := 𝕜) E -> (x : M) -> TangentSpace I x
@@ -720,7 +693,6 @@ structure CoordinateFrameAt (x₀ : M) where
   mem_base : x₀ ∈ domain
   bracket_zero : ∀ i j : CoordinateIdx (𝕜 := 𝕜) E,
     VectorField.mlieBracket I (frame i) (frame j) x₀ = 0
-
 
 def canonicalCoordinateFrameAt (x₀ : M) : CoordinateFrameAt (I := I) x₀ where
   domain := coordinateFrameSet (I := I) x₀
@@ -733,14 +705,13 @@ def canonicalCoordinateFrameAt (x₀ : M) : CoordinateFrameAt (I := I) x₀ wher
 namespace LocalChartAt
 namespace Frame
 
-
 def comp0S {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     {s : ℕ} {x : M} (hx : x ∈ F.domain)
     (A : Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s x)
     (slots : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) : 𝕜 :=
-  component0S (I := I) (F.basisAt hx) A slots
+  Coordinates.component0S (I := I) (F.basisAt hx) A slots
 
-omit [CompleteSpace 𝕜] in
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 theorem comp0S_apply {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     {s : ℕ} {x : M} (hx : x ∈ F.domain)
     (A : Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s x)
@@ -749,13 +720,12 @@ theorem comp0S_apply {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
       A (fun a => F.basisAt hx (slots a)) :=
   rfl
 
-
 def compRS {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     {r s : ℕ} {x : M} (hx : x ∈ F.domain)
     (T : TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s x)
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E)
     (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) : 𝕜 :=
-  componentRSField (I := I) (F.basisAt hx) T upper lower
+  Coordinates.componentRSField (I := I) (F.basisAt hx) T upper lower
 
 theorem compRS_apply {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     {r s : ℕ} {x : M} (hx : x ∈ F.domain)
@@ -763,17 +733,16 @@ theorem compRS_apply {x₀ : M} {C : LocalChartAt (I := I) x₀} (F : C.Frame)
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E)
     (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
     F.compRS hx T upper lower =
-      componentRSField (I := I) (F.basisAt hx) T upper lower :=
+      Coordinates.componentRSField (I := I) (F.basisAt hx) T upper lower :=
   rfl
 
 end Frame
 end LocalChartAt
 
-
 def coordComponent0SAt {s : ℕ} {x₀ : M}
     (A : Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s x₀)
     (slots : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) : 𝕜 :=
-  component0S (I := I) (coordinateFrameAtToBasis (I := I) x₀) A slots
+  Coordinates.component0S (I := I) (coordinateFrameAtToBasis (I := I) x₀) A slots
 
 omit [CompleteSpace 𝕜] in
 @[simp]
@@ -784,18 +753,17 @@ theorem coordComponent0SAt_apply {s : ℕ} {x₀ : M}
       A (fun a => coordinateFrameAtToBasis (I := I) x₀ (slots a)) :=
   rfl
 
-
 def coordComponentRSAt {r s : ℕ} {x₀ : M}
     (T : TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s x₀)
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E) (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) : 𝕜 :=
-  componentRSField (I := I) (coordinateFrameAtToBasis (I := I) x₀) T upper lower
+  Coordinates.componentRSField (I := I) (coordinateFrameAtToBasis (I := I) x₀) T upper lower
 
 @[simp]
 theorem coordComponentRSAt_apply {r s : ℕ} {x₀ : M}
     (T : TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s x₀)
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E) (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
     coordComponentRSAt (I := I) T upper lower =
-      componentRSField (I := I) (coordinateFrameAtToBasis (I := I) x₀) T upper lower :=
+      Coordinates.componentRSField (I := I) (coordinateFrameAtToBasis (I := I) x₀) T upper lower :=
   rfl
 
 omit [CompleteSpace 𝕜] in
@@ -820,7 +788,7 @@ theorem coordExt0SAt {s : ℕ} {x₀ : M}
     (h : ∀ slots : Fin s -> CoordinateIdx (𝕜 := 𝕜) E,
       coordComponent0SAt (I := I) A slots = coordComponent0SAt (I := I) B slots) :
     A = B :=
-  ext0S_basis (I := I) (coordinateFrameAtToBasis (I := I) x₀) h
+  Coordinates.ext0S_basis (I := I) (coordinateFrameAtToBasis (I := I) x₀) h
 
 theorem coordExtRSAt {r s : ℕ} {x₀ : M}
     {A B : TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s x₀}
@@ -829,13 +797,13 @@ theorem coordExtRSAt {r s : ℕ} {x₀ : M}
       coordComponentRSAt (I := I) A upper lower =
         coordComponentRSAt (I := I) B upper lower) :
     A = B :=
-  extRS_basis_field (I := I) (coordinateFrameAtToBasis (I := I) x₀) h
+  Coordinates.extRS_basis_field (I := I) (coordinateFrameAtToBasis (I := I) x₀) h
 
 namespace LocalChartAt
 namespace Frame
 
 omit [CompleteSpace 𝕜] in
-theorem default_comp0S {s : ℕ} {x₀ : M}
+theorem defaultFrame_comp0S_eq_coordComponent {s : ℕ} {x₀ : M}
     (A : Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s x₀)
     (slots : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
     (LocalChartAt.defaultFrame (I := I) x₀).comp0S
@@ -845,7 +813,7 @@ theorem default_comp0S {s : ℕ} {x₀ : M}
     LocalChartAt.defaultFrame, coordComponent0SAt, coordinateFrameAtToBasis,
     coordinateFrameAtBasis]
 
-theorem default_compRS {r s : ℕ} {x₀ : M}
+theorem defaultFrame_compRS_eq_coordComponent {r s : ℕ} {x₀ : M}
     (T : TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s x₀)
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E)
     (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
@@ -859,4 +827,4 @@ theorem default_compRS {r s : ℕ} {x₀ : M}
 end Frame
 end LocalChartAt
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates

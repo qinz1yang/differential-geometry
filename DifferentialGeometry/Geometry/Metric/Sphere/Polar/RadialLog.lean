@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
+module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
+
 
 noncomputable section
 
@@ -15,7 +18,7 @@ open scoped Bundle Manifold Topology ContDiff InnerProductSpace
 namespace DifferentialGeometry
 namespace Geometry
 
-open Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -55,13 +58,8 @@ theorem polar_right_inv
 variable [FiniteDimensional ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-
-private instance sphereModel_neZero :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
-  rw [finrank_euclideanSpace_fin]
-  infer_instance
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def roundLog
     (p x : sphere (0 : E) 1) : EuclideanSpace ℝ (Fin n) :=
@@ -222,7 +220,7 @@ variable
     (fun p : sphere (0 : E) 1 => TangentSpace (𝓡 n) p)]
 
 theorem round_exp_log
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := 𝓡 n) (M := sphere
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := 𝓡 n) (M := sphere
       (0 : E) 1) (roundMetric (E := E) (n := n)))
     (p x : sphere (0 : E) 1) (hxp : x ≠ p) (hxnp : x ≠ -p) :
     expMapIntrinsic (I := 𝓡 n) (roundMetric (E := E) (n := n))
@@ -256,7 +254,7 @@ theorem round_exp_log
   simpa only [greatCircle_val, hdv, spherePolar, r, w] using hpolar
 
 theorem round_exp_log_ne
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := 𝓡 n) (M := sphere
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := 𝓡 n) (M := sphere
       (0 : E) 1) (roundMetric (E := E) (n := n)))
     (p x : sphere (0 : E) 1) (hxnp : x ≠ -p) :
     expMapIntrinsic (I := 𝓡 n) (roundMetric (E := E) (n := n))
@@ -267,18 +265,18 @@ theorem round_exp_log_ne
     change
       expMapIntrinsic (I := 𝓡 n) (roundMetric (E := E) (n := n))
         hEnorm p (0 : TangentSpace (𝓡 n) p) = p
-    exact expMapIntrinsic_zero (roundMetric (E := E) (n := n)) hEnorm p
+    exact Exponential.expMapIntrinsic_zero (roundMetric (E := E) (n := n)) hEnorm p
   · exact round_exp_log hEnorm p x hxp hxnp
 
 private theorem log_eq_branch
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := 𝓡 n) (M := sphere
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := 𝓡 n) (M := sphere
       (0 : E) 1) (roundMetric (E := E) (n := n)))
     (p : sphere (0 : E) 1) :
     roundLog (n := n) p =ᶠ[𝓝 p]
-      (standardDiagonalInverseBranch (I := 𝓡 n) (roundMetric (E := E) (n := n))
+      (Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := 𝓡 n) (roundMetric (E := E) (n := n))
         hEnorm p).fixedBasePartialDiffeomorph.symm := by
   let B :=
-    standardDiagonalInverseBranch (I := 𝓡 n) (roundMetric (E := E) (n := n)) hEnorm p
+    Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := 𝓡 n) (roundMetric (E := E) (n := n)) hEnorm p
   have hpneg : p ≠ -p := ne_neg_of_mem_unit_sphere ℝ p
   have hnotneg : ∀ᶠ x in 𝓝 p, x ≠ -p := by
     have hopen : IsOpen {x : sphere (0 : E) 1 | x ≠ -p} := by
@@ -315,13 +313,13 @@ private theorem log_eq_branch
     exact hleft.symm
 
 theorem roundLog_smooth
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := 𝓡 n) (M := sphere
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := 𝓡 n) (M := sphere
       (0 : E) 1) (roundMetric (E := E) (n := n)))
     (p : sphere (0 : E) 1) :
     ContMDiffOn (𝓡 n) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞
       (roundLog (n := n) p) {x | x ≠ -p} := by
   let B :=
-    standardDiagonalInverseBranch (I := 𝓡 n) (roundMetric (E := E) (n := n)) hEnorm p
+    Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := 𝓡 n) (roundMetric (E := E) (n := n)) hEnorm p
   intro x hx
   by_cases hxp : x = p
   · subst x
@@ -345,7 +343,7 @@ theorem roundLog_smooth
     exact (hoff.contMDiffAt (hopen.mem_nhds ⟨hxp, hx⟩)).contMDiffWithinAt
 
 theorem roundLog_mfd_self
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := 𝓡 n) (M := sphere
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := 𝓡 n) (M := sphere
       (0 : E) 1) (roundMetric (E := E) (n := n)))
     (p : sphere (0 : E) 1) :
     mfderiv (𝓡 n) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
@@ -367,7 +365,7 @@ theorem roundLog_mfd_self
   have hexp :
       MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡 n)
         expf (logf p) := by
-    exact (intrinsicFiber_smooth (I := 𝓡 n)
+    exact (Exponential.Intrinsic.intrinsicFiber_smooth (I := 𝓡 n)
       (roundMetric (E := E) (n := n)) hEnorm p).contMDiffAt.mdifferentiableAt
         (by simp)
   have hident : (expf ∘ logf) =ᶠ[𝓝 p] id := by
@@ -387,7 +385,7 @@ theorem roundLog_mfd_self
       mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡 n) expf 0 =
         ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n)) := by
     simpa only [expf] using
-      mfderiv_expMapIntrinsic_at_zero (I := 𝓡 n)
+      Exponential.Smoothness.AtZero.mfderiv_expMapIntrinsic_at_zero (I := 𝓡 n)
         (roundMetric (E := E) (n := n)) hEnorm p
   apply ContinuousLinearMap.ext
   intro v

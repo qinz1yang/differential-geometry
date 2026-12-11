@@ -2,16 +2,19 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Homeomorphism
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Coordinates
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Homeomorphism
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Coordinates
+
+@[expose] public section
 
 noncomputable section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 
-namespace DifferentialGeometry.HoroballMaps
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary MobiusBoundary Busemann Horospherical
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations DifferentialGeometry.Busemann
 
 variable {m : ℕ}
 
@@ -236,7 +239,7 @@ theorem affine_translation_equivariant (L : Horizontal m ≃L[ℝ] Horizontal m)
 
 def affineBoundaryHomeomorph (L : Horizontal m ≃L[ℝ] Horizontal m) (b : Horizontal m) :
     BoundaryH (m + 1) ≃ₜ BoundaryH (m + 1) :=
-  BoundaryHomeomorph.bExtHomeomorph (affine_isPseudoIsometry L b)
+  LorentzModel.Boundary.bExtHomeomorph (affine_isPseudoIsometry L b)
     (affine_isPseudoIsometry L.symm (-L.symm b))
     (E := 0) (E' := 0)
     (fun X => by rw [affine_symm_affine]; simp only [dist_self, le_refl])
@@ -249,13 +252,13 @@ def affineBoundaryHomeomorph (L : Horizontal m ≃L[ℝ] Horizontal m) (b : Hori
 
 theorem affineBoundaryHomeomorph_converges
     (L : Horizontal m ≃L[ℝ] Horizontal m) (b : Horizontal m) (ξ : BoundaryH (m + 1)) :
-    BoundaryTopology.ConvergesToBoundary
-      (fun k : ℕ => affine L b (BoundaryTopology.geodesicRay ξ (k : ℝ)))
+    LorentzModel.Boundary.Topology.ConvergesToBoundary
+      (fun k : ℕ => affine L b (LorentzModel.Boundary.Topology.geodesicRay ξ (k : ℝ)))
       (affineBoundaryHomeomorph L b ξ) := by
   unfold affineBoundaryHomeomorph
-  rw [BoundaryHomeomorph.bExtHomeomorph_apply]
+  rw [LorentzModel.Boundary.bExtHomeomorph_apply]
   simpa only [MorseStability.rayTo_basepointH_eq_geodesicRay] using
-    BoundaryExtension.bExt_spec
-      (BoundaryHomeomorph.gromovCauchy_image_ray (affine_isPseudoIsometry L b) (by omega)) ξ
+    LorentzModel.Boundary.bExt_spec
+      (LorentzModel.Boundary.gromovCauchy_image_ray (affine_isPseudoIsometry L b) (by omega)) ξ
 
-end DifferentialGeometry.HoroballMaps
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere

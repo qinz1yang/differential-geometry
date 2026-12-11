@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Homeomorphism
+module
+
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Homeomorphism
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+public section
 
 noncomputable section
 open scoped ContDiff Manifold
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
@@ -14,14 +19,14 @@ theorem mfderiv_injective {p : M} (c : NormalBallChart (I := I) p)
   have hd := PartialDiffeomorph.isLocalDiffeomorphAt 𝓘(ℝ, E) I ∞ c.restrictBall hs
   exact (hd.mfderivToContinuousLinearEquiv (by simp)).injective
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 end
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set TopologicalSpace
 open scoped ContDiff Manifold Topology
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H}
@@ -59,14 +64,14 @@ theorem norm_mfderiv_inv_le_of_metric_lower_bound {p : M} (g : SmoothRiemannianM
   apply le_of_sq_le_sq _ (mul_nonneg (by norm_num) (Real.sqrt_nonneg _))
   nlinarith [Real.sq_sqrt hnonneg]
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 end
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -107,5 +112,5 @@ theorem tangentHome_trans_pairHome_symm_apply
       mfderiv (modelWithCornersSelf ℝ E) I c.hom (e.symm (a, b)).1
         (e.symm (a, b)).2⟩ : TangentBundle I M) = _
   rw [hfst]
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 end

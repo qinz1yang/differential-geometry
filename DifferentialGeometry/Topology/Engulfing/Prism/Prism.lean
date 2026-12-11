@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.Insertion
-import DifferentialGeometry.Topology.Engulfing.Prism.Stretch
-import DifferentialGeometry.Topology.Homeomorph.ExtensionByIdentity
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Analysis.Convex.Segment
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.Analysis.Convex.Segment
+public import DifferentialGeometry.Topology.Engulfing.Prism.Stretch
+public import DifferentialGeometry.Topology.Homeomorph.ExtensionByIdentity
+public import DifferentialGeometry.Topology.Semicontinuity.SemicontinuousInsertion.Insertion
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -60,10 +64,10 @@ theorem exists_prism_engulfing {X : Type*} [MetricSpace X] {f g : X → ℝ}
       (∀ p, (H p).1 = p.1) ∧ (∀ p ∉ W, H p = p) ∧
       (∀ x, f x = g x → ∀ t, H (x, t) = (x, t)) ∧
       ∀ x t, t ∈ Icc (f x) (g x) → (x, t) ∈ H '' U := by
-  obtain ⟨u, huc, hu, huU⟩ := exists_continuous_graph_width hf hU hgraph
-  obtain ⟨v, hvc, hv, hvW⟩ := exists_continuous_graph_width hf hW
+  obtain ⟨u, huc, hu, huU⟩ := Semicontinuity.SemicontinuousInsertion.exists_continuous_graph_width hf hU hgraph
+  obtain ⟨v, hvc, hv, hvW⟩ := Semicontinuity.SemicontinuousInsertion.exists_continuous_graph_width hf hW
     (fun x => hprism x (f x) ⟨le_rfl, hfg x⟩)
-  obtain ⟨w, hwc, hw, hwW⟩ := exists_continuous_graph_width hg hW
+  obtain ⟨w, hwc, hw, hwW⟩ := Semicontinuity.SemicontinuousInsertion.exists_continuous_graph_width hg hW
     (fun x => hprism x (g x) ⟨hfg x, le_rfl⟩)
   let ε : X → ℝ := fun x => min (u x) (v x) / 2
   let β : X → ℝ := fun x => min (u x) (g x - f x) / 2
@@ -184,7 +188,7 @@ theorem exists_prism_engulfing_near_closed_set {X : Type*} [MetricSpace X]
       (∀ p, p.1 ∉ O → H p = p) ∧
       (∀ x, f x = g x → ∀ t, H (x, t) = (x, t)) ∧
       ∀ x ∈ A, ∀ t, t ∈ Icc (f x) (g x) → (x, t) ∈ H '' U := by
-  obtain ⟨χ, hχO, hχA, hχb⟩ := exists_closed_support_cutoff hA hO hAO
+  obtain ⟨χ, hχO, hχA, hχb⟩ := Semicontinuity.SemicontinuousInsertion.exists_closed_support_cutoff hA hO hAO
   let C := tsupport χ
   let g' : X → ℝ := fun x => f x + χ x * (g x - f x)
   have hg' : Continuous g' := hf.add (χ.continuous.mul (hg.sub hf))

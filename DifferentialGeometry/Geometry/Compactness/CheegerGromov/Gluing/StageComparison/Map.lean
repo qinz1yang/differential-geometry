@@ -1,7 +1,16 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.Assumptions
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights.Convergence
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Indexing
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.Assumptions
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -9,31 +18,30 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison
 
-open Set Bundle Manifold
-open scoped ContDiff Manifold Topology
 
-open DifferentialGeometry.Geometry.Riemannian
+open Set _root_.Bundle _root_.Manifold
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
 noncomputable def stageTarget
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (k l : Nat)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (k l : Nat)
     (x : (X.obj (L.φ k)).M) (gamma : Fin (inp.pack.A s))
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X) :
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X :=
+      NormalCoordinates.c2RadiusNormalChartFamily (I := I) X) :
     (X.obj (L.φ l)).M :=
   let Yk := X.obj (L.φ k)
   let Yl := X.obj (L.φ l)
@@ -47,16 +55,16 @@ noncomputable def stageTarget
   letI : IsManifold I ∞ Yl.M := Yl.smooth
   letI : T2Space Yl.M := Yl.t2
   letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
-  (chart (L.φ l) (seqCenterD inp.decay P L l (gamma : Nat))).hom
-    ((chart (L.φ k) (seqCenterD inp.decay P L k (gamma : Nat))).inv x)
+  (chart (L.φ l) (CenterMap.seqCenterD inp.decay P L l (gamma : Nat))).hom
+    ((chart (L.φ k) (CenterMap.seqCenterD inp.decay P L k (gamma : Nat))).inv x)
 
 @[simp] theorem stageTarget_chart
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (k l : Nat)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (k l : Nat)
     (alpha gamma : Fin (inp.pack.A s)) (z : E)
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X) :
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X :=
+      NormalCoordinates.c2RadiusNormalChartFamily (I := I) X) :
     let Yk := X.obj (L.φ k)
     let Yl := X.obj (L.φ l)
     letI : TopologicalSpace Yk.M := Yk.topology
@@ -70,27 +78,27 @@ noncomputable def stageTarget
     letI : T2Space Yl.M := Yl.t2
     letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
     (chart (L.φ l)
-        (seqCenterD inp.decay P L l (alpha : Nat))).inv
+        (CenterMap.seqCenterD inp.decay P L l (alpha : Nat))).inv
         (stageTarget inp P L s k l
           ((chart (L.φ k)
-            (seqCenterD inp.decay P L k (alpha : Nat))).hom z) gamma
+            (CenterMap.seqCenterD inp.decay P L k (alpha : Nat))).hom z) gamma
           (chart := chart)) =
       (chart (L.φ l)
-          (seqCenterD inp.decay P L l (gamma : Nat))).transition
+          (CenterMap.seqCenterD inp.decay P L l (gamma : Nat))).transition
         (chart (L.φ l)
-          (seqCenterD inp.decay P L l (alpha : Nat)))
+          (CenterMap.seqCenterD inp.decay P L l (alpha : Nat)))
         ((chart (L.φ k)
-            (seqCenterD inp.decay P L k (alpha : Nat))).transition
+            (CenterMap.seqCenterD inp.decay P L k (alpha : Nat))).transition
           (chart (L.φ k)
-            (seqCenterD inp.decay P L k (gamma : Nat))) z) := by
+            (CenterMap.seqCenterD inp.decay P L k (gamma : Nat))) z) := by
   rfl
 
 theorem stageTarget_local
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (k l : Nat)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (k l : Nat)
     (alpha gamma : Fin (inp.pack.A s)) (z : E)
-    {chart : NormalChartFamily (I := I) X}
+    {chart : NormalCoordinates.NormalChartFamily (I := I) X}
     (hsrc :
       let Yk := X.obj (L.φ k)
       let Yl := X.obj (L.φ l)
@@ -106,10 +114,10 @@ theorem stageTarget_local
       letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
       stageTarget inp P L s k l
           ((chart (L.φ k)
-            (seqCenterD inp.decay P L k (alpha : Nat))).hom z) gamma
+            (CenterMap.seqCenterD inp.decay P L k (alpha : Nat))).hom z) gamma
           (chart := chart) ∈
         (chart (L.φ l)
-          (seqCenterD inp.decay P L l (alpha : Nat))).hom.target) :
+          (CenterMap.seqCenterD inp.decay P L l (alpha : Nat))).hom.target) :
     let Yk := X.obj (L.φ k)
     let Yl := X.obj (L.φ l)
     letI : TopologicalSpace Yk.M := Yk.topology
@@ -123,18 +131,18 @@ theorem stageTarget_local
     letI : T2Space Yl.M := Yl.t2
     letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
     (chart (L.φ l)
-        (seqCenterD inp.decay P L l (alpha : Nat))).hom
+        (CenterMap.seqCenterD inp.decay P L l (alpha : Nat))).hom
       ((chart (L.φ l)
-          (seqCenterD inp.decay P L l (gamma : Nat))).transition
+          (CenterMap.seqCenterD inp.decay P L l (gamma : Nat))).transition
         (chart (L.φ l)
-          (seqCenterD inp.decay P L l (alpha : Nat)))
+          (CenterMap.seqCenterD inp.decay P L l (alpha : Nat)))
         ((chart (L.φ k)
-            (seqCenterD inp.decay P L k (alpha : Nat))).transition
+            (CenterMap.seqCenterD inp.decay P L k (alpha : Nat))).transition
           (chart (L.φ k)
-            (seqCenterD inp.decay P L k (gamma : Nat))) z)) =
+            (CenterMap.seqCenterD inp.decay P L k (gamma : Nat))) z)) =
       stageTarget inp P L s k l
         ((chart (L.φ k)
-          (seqCenterD inp.decay P L k (alpha : Nat))).hom z) gamma
+          (CenterMap.seqCenterD inp.decay P L k (alpha : Nat))).hom z) gamma
         (chart := chart) := by
   let : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
   let : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -152,21 +160,21 @@ theorem stageTarget_local
   rw [← stageTarget_chart (I := I) inp P L s k l alpha gamma z
     (chart := chart)]
   exact (chart (L.φ l)
-    (seqCenterD inp.decay P L l (alpha : Nat))).hom.right_inv hsrc
+    (CenterMap.seqCenterD inp.decay P L l (alpha : Nat))).hom.right_inv hsrc
 
 theorem stageTarget_subseq
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData inp.decay inp.D P) (s : Real)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real)
     {ψ : Nat → Nat} (hψ : StrictMono ψ) (k l : Nat)
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X) :
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X :=
+      NormalCoordinates.c2RadiusNormalChartFamily (I := I) X) :
     stageTarget inp P (L.subseq hψ) s k l (chart := chart) =
       stageTarget inp P L s (ψ k) (ψ l) (chart := chart) := by
   rfl
 
 noncomputable def stageCenterEnergy
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     {ι : Type*} [Fintype ι] (mu : ι → Real) (points : ι → Y.M)
     (y : Y.M) : Real :=
   letI : TopologicalSpace Y.M := Y.topology
@@ -178,7 +186,7 @@ noncomputable def stageCenterEnergy
   CenterOfMass.centerEnergy (I := I) Y.metric mu points y
 
 def IsStageCenter
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     {ι : Type*} [Fintype ι] (mu : ι → Real) (points : ι → Y.M)
     (y : Y.M) : Prop :=
   ∀ z : Y.M,
@@ -188,7 +196,7 @@ def IsStageCenter
 omit [FiniteDimensional Real E] [CompleteSpace E] [NeZero (Module.finrank Real E)]
     [I.Boundaryless] in
 private theorem stageCenterChoice_heq
-    {Y Y' : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {Y Y' : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {ι : Type*} [Fintype ι]
     {mu mu' : ι → Real} {points : ι → Y.M} {points' : ι → Y'.M}
     (hY : Y = Y') (hmu : mu = mu') (hpts : HEq points points')
@@ -204,51 +212,51 @@ private theorem stageCenterChoice_heq
       (Classical.choose_spec h'.exists))
 
 def HasUniqueStageCenter
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
     (k l : Nat) (x : (X.obj (L.φ k)).M)
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X) : Prop :=
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X :=
+      NormalCoordinates.c2RadiusNormalChartFamily (I := I) X) : Prop :=
   let Y := X.obj (L.φ l)
-  let i0 := baseIndex inp.decay inp.realizes inp.pack hs
+  let i0 := AtomWeights.baseIndex inp.decay inp.realizes inp.pack hs
   ∃! y : Y.M,
     IsStageCenter (I := I) Y
-      (fun gamma => rawWeights
-        (cutRaw
-          (seqAtom inp.decay inp.divisor_pos P L inp.pack s k i0)
-          (seqAtom inp.decay inp.divisor_pos P L inp.pack s k) i0)
+      (fun gamma => CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw
+          (AtomWeights.seqAtom inp.decay inp.divisor_pos P L inp.pack s k i0)
+          (AtomWeights.seqAtom inp.decay inp.divisor_pos P L inp.pack s k) i0)
         x gamma)
       (stageTarget inp P L s k l x (chart := chart)) y
 
 theorem uniqueCenter_subseq
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
     {ψ : Nat → Nat} (hψ : StrictMono ψ) (k l : Nat)
     (x : (X.obj ((L.subseq hψ).φ k)).M)
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X) :
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X :=
+      NormalCoordinates.c2RadiusNormalChartFamily (I := I) X) :
     HasUniqueStageCenter inp P (L.subseq hψ) s hs k l x
         (chart := chart) ↔
       HasUniqueStageCenter inp P L s hs (ψ k) (ψ l) x
         (chart := chart) := by
   have hseq :
-      seqAtom inp.decay inp.divisor_pos P (L.subseq hψ) inp.pack s k =
-        seqAtom inp.decay inp.divisor_pos P L inp.pack s (ψ k) := by
+      AtomWeights.seqAtom inp.decay inp.divisor_pos P (L.subseq hψ) inp.pack s k =
+        AtomWeights.seqAtom inp.decay inp.divisor_pos P L inp.pack s (ψ k) := by
     funext gamma
-    exact seqAtom_subseq inp.decay inp.divisor_pos P L inp.pack s hψ k gamma
+    exact AtomWeights.seqAtom_subseq inp.decay inp.divisor_pos P L inp.pack s hψ k gamma
   simp only [HasUniqueStageCenter, hseq,
-    NetLimitData.subseq_phi, Function.comp_apply]
+    Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply]
   rfl
 
 noncomputable def stageComparisonMap
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
     (k l : Nat) (x : (X.obj (L.φ k)).M)
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X) : (X.obj (L.φ l)).M := by
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X :=
+      NormalCoordinates.c2RadiusNormalChartFamily (I := I) X) : (X.obj (L.φ l)).M := by
   classical
   exact
     if hx : x ∈ L.hatSourceBall inp.decay P s k then
@@ -261,11 +269,11 @@ noncomputable def stageComparisonMap
       (X.obj (L.φ l)).basepoint
 
 theorem stageCompare_choose
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
     (k l : Nat) (x : (X.obj (L.φ k)).M)
-    {chart : NormalChartFamily (I := I) X}
+    {chart : NormalCoordinates.NormalChartFamily (I := I) X}
     (hx : x ∈ L.hatSourceBall inp.decay P s k)
     (huniq : HasUniqueStageCenter inp P L s hs k l x
       (chart := chart)) :
@@ -274,11 +282,11 @@ theorem stageCompare_choose
   simp only [stageComparisonMap, hx, huniq, dite_true]
 
 theorem stageCompare_default
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
     (k l : Nat) (x : (X.obj (L.φ k)).M)
-    {chart : NormalChartFamily (I := I) X}
+    {chart : NormalCoordinates.NormalChartFamily (I := I) X}
     (hdefault : x ∉ L.hatSourceBall inp.decay P s k ∨
       ¬ HasUniqueStageCenter inp P L s hs k l x
         (chart := chart)) :
@@ -291,12 +299,12 @@ theorem stageCompare_default
     · simp only [stageComparisonMap, hx, dite_false]
 
 theorem stageCompare_subseq
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
     {ψ : Nat → Nat} (hψ : StrictMono ψ) (k l : Nat)
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X) :
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X :=
+      NormalCoordinates.c2RadiusNormalChartFamily (I := I) X) :
     stageComparisonMap inp P (L.subseq hψ) s hs k l
         (chart := chart) =
       stageComparisonMap inp P L s hs (ψ k) (ψ l)
@@ -306,10 +314,10 @@ theorem stageCompare_subseq
   have hcenter := uniqueCenter_subseq (I := I) inp P L s hs hψ k l x
     (chart := chart)
   have hseq :
-      seqAtom inp.decay inp.divisor_pos P (L.subseq hψ) inp.pack s k =
-        seqAtom inp.decay inp.divisor_pos P L inp.pack s (ψ k) := by
+      AtomWeights.seqAtom inp.decay inp.divisor_pos P (L.subseq hψ) inp.pack s k =
+        AtomWeights.seqAtom inp.decay inp.divisor_pos P L inp.pack s (ψ k) := by
     funext gamma
-    exact seqAtom_subseq inp.decay inp.divisor_pos P L inp.pack s hψ k gamma
+    exact AtomWeights.seqAtom_subseq inp.decay inp.divisor_pos P L inp.pack s hψ k gamma
   by_cases hx : x ∈ L.hatSourceBall inp.decay P s (ψ k)
   · have hx' : x ∈ (L.subseq hψ).hatSourceBall inp.decay P s k := by
       change x ∈ (L.subseq hψ).hatSourceBall inp.decay P s k at hx
@@ -320,18 +328,18 @@ theorem stageCompare_subseq
           (chart := chart) := hcenter.mpr hu
       rw [stageCompare_choose (I := I) inp P (L.subseq hψ) s hs k l x hx' hu',
         stageCompare_choose (I := I) inp P L s hs (ψ k) (ψ l) x hx hu]
-      let mu : Fin (inp.pack.A s) → Real := fun gamma => rawWeights
-        (cutRaw
-          (seqAtom inp.decay inp.divisor_pos P (L.subseq hψ) inp.pack s k
-            (baseIndex inp.decay inp.realizes inp.pack hs))
-          (seqAtom inp.decay inp.divisor_pos P (L.subseq hψ) inp.pack s k)
-          (baseIndex inp.decay inp.realizes inp.pack hs)) x gamma
-      let mu' : Fin (inp.pack.A s) → Real := fun gamma => rawWeights
-        (cutRaw
-          (seqAtom inp.decay inp.divisor_pos P L inp.pack s (ψ k)
-            (baseIndex inp.decay inp.realizes inp.pack hs))
-          (seqAtom inp.decay inp.divisor_pos P L inp.pack s (ψ k))
-          (baseIndex inp.decay inp.realizes inp.pack hs)) x gamma
+      let mu : Fin (inp.pack.A s) → Real := fun gamma => CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw
+          (AtomWeights.seqAtom inp.decay inp.divisor_pos P (L.subseq hψ) inp.pack s k
+            (AtomWeights.baseIndex inp.decay inp.realizes inp.pack hs))
+          (AtomWeights.seqAtom inp.decay inp.divisor_pos P (L.subseq hψ) inp.pack s k)
+          (AtomWeights.baseIndex inp.decay inp.realizes inp.pack hs)) x gamma
+      let mu' : Fin (inp.pack.A s) → Real := fun gamma => CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw
+          (AtomWeights.seqAtom inp.decay inp.divisor_pos P L inp.pack s (ψ k)
+            (AtomWeights.baseIndex inp.decay inp.realizes inp.pack hs))
+          (AtomWeights.seqAtom inp.decay inp.divisor_pos P L inp.pack s (ψ k))
+          (AtomWeights.baseIndex inp.decay inp.realizes inp.pack hs)) x gamma
       have hmu : mu = mu' := by
         simp only [mu, mu', hseq]
         rfl
@@ -348,7 +356,7 @@ theorem stageCompare_subseq
           (Or.inr hu'),
         stageCompare_default (I := I) inp P L s hs (ψ k) (ψ l) x
           (Or.inr hu)]
-      simp only [NetLimitData.subseq_phi, Function.comp_apply]
+      simp only [Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply]
   · have hx' : x ∉ (L.subseq hψ).hatSourceBall inp.decay P s k := by
       change x ∉ (L.subseq hψ).hatSourceBall inp.decay P s k at hx
       exact hx
@@ -356,15 +364,15 @@ theorem stageCompare_subseq
         (Or.inl hx'),
       stageCompare_default (I := I) inp P L s hs (ψ k) (ψ l) x
         (Or.inl hx)]
-    simp only [NetLimitData.subseq_phi, Function.comp_apply]
+    simp only [Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply]
 
 theorem stageCompare_base
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
     (k l : Nat)
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X) :
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X :=
+      NormalCoordinates.c2RadiusNormalChartFamily (I := I) X) :
     stageComparisonMap inp P L s hs k l
         (X.obj (L.φ k)).basepoint (chart := chart) =
       (X.obj (L.φ l)).basepoint := by
@@ -395,32 +403,32 @@ theorem stageCompare_base
       (X.obj (L.φ k)).basepoint (chart := chart)
   · rw [stageCompare_choose (I := I) inp P L s hs k l
       Yk.basepoint hx huniq]
-    let i0 := baseIndex inp.decay inp.realizes inp.pack hs
+    let i0 := AtomWeights.baseIndex inp.decay inp.realizes inp.pack hs
     let mu := fun gamma : Fin (inp.pack.A s) =>
-      rawWeights
-        (cutRaw
-          (seqAtom inp.decay inp.divisor_pos P L inp.pack s k i0)
-          (seqAtom inp.decay inp.divisor_pos P L inp.pack s k) i0)
+      CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw
+          (AtomWeights.seqAtom inp.decay inp.divisor_pos P L inp.pack s k i0)
+          (AtomWeights.seqAtom inp.decay inp.divisor_pos P L inp.pack s k) i0)
         Yk.basepoint gamma
     have hdelta : mu i0 = 1 ∧ ∀ j, j ≠ i0 → mu j = 0 := by
       simpa only [mu, i0] using
-        seqWeights_base inp.decay inp.divisor_pos P L inp.realizes inp.pack hs k
+        AtomWeights.seqWeights_base inp.decay inp.divisor_pos P L inp.realizes inp.pack hs k
     have hcenterK :
-        seqCenterD inp.decay P L k (i0 : Nat) = Yk.basepoint := by
-      simp only [i0, baseIndex_val, seqCenterD, seqCenter_zero,
+        CenterMap.seqCenterD inp.decay P L k (i0 : Nat) = Yk.basepoint := by
+      simp only [i0, AtomWeights.baseIndex_val, CenterMap.seqCenterD, Covering.GoodCovering.seqCenter_zero,
         Option.getD_some, Yk]
     have hcenterL :
-        seqCenterD inp.decay P L l (i0 : Nat) = Yl.basepoint := by
-      simp only [i0, baseIndex_val, seqCenterD, seqCenter_zero,
+        CenterMap.seqCenterD inp.decay P L l (i0 : Nat) = Yl.basepoint := by
+      simp only [i0, AtomWeights.baseIndex_val, CenterMap.seqCenterD, Covering.GoodCovering.seqCenter_zero,
         Option.getD_some, Yl]
     have htarget :
         stageTarget inp P L s k l Yk.basepoint i0 (chart := chart) =
           Yl.basepoint := by
       change
         (chart (L.φ l)
-            (seqCenterD inp.decay P L l (i0 : Nat))).hom
+            (CenterMap.seqCenterD inp.decay P L l (i0 : Nat))).hom
           ((chart (L.φ k)
-            (seqCenterD inp.decay P L k (i0 : Nat))).inv Yk.basepoint) =
+            (CenterMap.seqCenterD inp.decay P L k (i0 : Nat))).inv Yk.basepoint) =
           Yl.basepoint
       rw [hcenterK, hcenterL]
       let cK := chart (L.φ k) Yk.basepoint
@@ -468,5 +476,5 @@ theorem stageCompare_base
     · exact hmin
   · simp only [stageComparisonMap, hx, huniq, dite_true, dite_false]
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison

@@ -1,17 +1,22 @@
-import Mathlib.MeasureTheory.Integral.CompactlySupported
-import Mathlib.MeasureTheory.Measure.FiniteMeasure
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.MeasureTheory.Measure.Map
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.Topology.Order.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.MeasureTheory.Measure.Map
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+public section
 
 noncomputable section
 
 open Filter MeasureTheory Set
 open scoped CompactlySupported Topology
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 theorem tendsto_mass_of_integral_tendsto_of_tight
     {X ι : Type*} [MeasurableSpace X] [TopologicalSpace X]
@@ -77,13 +82,13 @@ theorem tendsto_mass_of_integral_tendsto_of_tight
   · have hlocal_upper := (abs_lt.1 hlocal_i).2
     linarith [hmass_le (mus i), hhigh mu, htail_i]
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 open MeasureTheory Set
 open scoped ENNReal
@@ -134,13 +139,13 @@ theorem lintegral_le_lintegral_mul_add_compl
         ∫⁻ y in Bᶜ, density y ∂mu := (lintegral_add_compl density hB).symm
     _ ≤ _ := add_le_add hBint le_rfl
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
@@ -167,6 +172,66 @@ theorem tendsto_measure_univ_of_map_restrict_and_compl
   · filter_upwards [hf, hBT] with i hi hBi
     exact measure_univ_le_map_restrict_univ_add_compl (mu i) hi hBi
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure
+
+end
+
+noncomputable section
+
+namespace DifferentialGeometry.Analysis.Integration.Measure
+
+open Filter MeasureTheory Set
+open scoped ENNReal Topology
+
+theorem exists_isCompact_map_restrict_compl_le_of_ball_tails
+    {X Y : Type*} [MetricSpace X] [ProperSpace X] [MeasurableSpace X]
+    [OpensMeasurableSpace X] [MeasurableSpace Y] (mu : ℕ → Measure Y) (e : ℕ → Y → X) (z : X)
+    (he : ∀ᶠ k in atTop, AEMeasurable (e k) (mu k))
+    (hball : ∀ ε : ℝ, 0 < ε → ∃ r : ℝ, 0 ≤ r ∧ ∀ᶠ k in atTop,
+      mu k {y | r < dist (e k y) z} ≤ ENNReal.ofReal ε) :
+    ∀ ε : ℝ, 0 < ε → ∃ K : Set X, IsCompact K ∧
+      ∀ᶠ k in atTop, Measure.map (e k) (mu k) Kᶜ ≤ ENNReal.ofReal ε := by
+  intro ε hε
+  obtain ⟨r, hr, htail⟩ := hball ε hε
+  refine ⟨Metric.closedBall z r, isCompact_closedBall z r, ?_⟩
+  filter_upwards [he, htail] with k hk hktail
+  rw [Measure.map_apply_of_aemeasurable hk
+    (isCompact_closedBall z r).isClosed.measurableSet.compl]
+  apply le_trans (measure_mono ?_) hktail
+  intro y hy
+  have hy' : e k y ∉ Metric.closedBall z r := hy
+  have hle : ¬ dist (e k y) z ≤ r := by
+    intro h
+    exact hy' (Metric.mem_closedBall.mpr h)
+  exact lt_of_not_ge hle
+
+end DifferentialGeometry.Analysis.Integration.Measure
+
+end
+
+noncomputable section
+
+namespace DifferentialGeometry.Analysis.Integration.Measure
+
+open Filter MeasureTheory Set
+open scoped ENNReal Topology
+
+theorem exists_isCompact_map_restrict_compl_le_of_tails
+    {X : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X]
+    [OpensMeasurableSpace X] {Y : ℕ → Type*} [∀ k, MeasurableSpace (Y k)]
+    (mu : ∀ k, Measure (Y k)) (e : ∀ k, Y k → X) (T : ∀ k, Set (Y k))
+    (he : ∀ᶠ k in atTop, AEMeasurable (e k) ((mu k).restrict (T k)))
+    (hcap : ∀ ε : ℝ≥0∞, 0 < ε → ∃ K : Set X, IsCompact K ∧ ∀ᶠ k in atTop,
+      ∃ B : Set (Y k), MapsTo (e k) (B ∩ T k) K ∧ mu k Bᶜ ≤ ε) :
+    ∀ ε : ℝ≥0∞, 0 < ε → ∃ K : Set X, IsCompact K ∧ ∀ᶠ k in atTop,
+      Measure.map (e k) ((mu k).restrict (T k)) Kᶜ ≤ ε := by
+  intro ε hε
+  obtain ⟨K, hK, hKtail⟩ := hcap ε hε
+  refine ⟨K, hK, ?_⟩
+  filter_upwards [hKtail, he] with k hk hkmeas
+  obtain ⟨B, hBK, hB⟩ := hk
+  exact (map_restrict_compl_le_of_mapsTo (mu k) hK.measurableSet hkmeas hBK).trans hB
+
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end

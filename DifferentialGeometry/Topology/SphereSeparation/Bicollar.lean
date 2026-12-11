@@ -1,9 +1,14 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.SphereSeparation.LocalSides
-import DifferentialGeometry.Topology.SphereSeparation.SameDimension
-import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.SphereSeparation.LocalSides
+public import DifferentialGeometry.Topology.Manifold.ImmersionRange
+public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+public import DifferentialGeometry.Topology.SphereSeparation.Bicollar.Defs
+
+public section
 
 set_option autoImplicit false
 
@@ -11,43 +16,6 @@ open Function Set
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SphereSeparation
-
-def AxialInterval (a : ℝ) : TopologicalSpace.Opens ℝ :=
-  ⟨Ioo (-a) a, isOpen_Ioo⟩
-
-
-def axialZero {a : ℝ} (ha : 0 < a) : AxialInterval a :=
-  ⟨0, neg_lt_zero.mpr ha, ha⟩
-
-
-def negativeHalfDomain {a : ℝ} (ha : 0 < a) :
-    Set (SphereTwo × AxialInterval a) :=
-  Set.univ ×ˢ Iio (axialZero ha)
-
-
-def zeroSliceDomain {a : ℝ} (ha : 0 < a) :
-    Set (SphereTwo × AxialInterval a) :=
-  Set.univ ×ˢ {axialZero ha}
-
-
-def positiveHalfDomain {a : ℝ} (ha : 0 < a) :
-    Set (SphereTwo × AxialInterval a) :=
-  Set.univ ×ˢ Ioi (axialZero ha)
-
-
-def negativeHalfImage {N : Type*} {a : ℝ}
-    (Φ : SphereTwo × AxialInterval a → N) (ha : 0 < a) : Set N :=
-  Φ '' negativeHalfDomain ha
-
-
-def zeroSliceImage {N : Type*} {a : ℝ}
-    (Φ : SphereTwo × AxialInterval a → N) (ha : 0 < a) : Set N :=
-  Φ '' zeroSliceDomain ha
-
-
-def positiveHalfImage {N : Type*} {a : ℝ}
-    (Φ : SphereTwo × AxialInterval a → N) (ha : 0 < a) : Set N :=
-  Φ '' positiveHalfDomain ha
 
 theorem isOpen_negativeHalfImage_of_isOpenEmbedding
     {N : Type*} [TopologicalSpace N] {a : ℝ}
@@ -101,14 +69,14 @@ theorem isConnected_negativeHalfImage
     {N : Type*} [TopologicalSpace N] {a : ℝ} (ha : 0 < a)
     (Φ : SphereTwo × AxialInterval a → N) (hΦ : Continuous Φ) :
     IsConnected (negativeHalfImage Φ ha) := by
-  exact (isConnected_sphereTwo.prod (negativeAxis_connected ha)).image Φ
+  exact (isConnected_univ.prod (negativeAxis_connected ha)).image Φ
     hΦ.continuousOn
 
 theorem isConnected_positiveHalfImage
     {N : Type*} [TopologicalSpace N] {a : ℝ} (ha : 0 < a)
     (Φ : SphereTwo × AxialInterval a → N) (hΦ : Continuous Φ) :
     IsConnected (positiveHalfImage Φ ha) := by
-  exact (isConnected_sphereTwo.prod (positiveAxis_connected ha)).image Φ
+  exact (isConnected_univ.prod (positiveAxis_connected ha)).image Φ
     hΦ.continuousOn
 
 theorem bicollar_halves_opposite
@@ -151,11 +119,11 @@ theorem bicollar_halves_opposite
         Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
           Module.finrank ℝ EuclideanThree := by
       norm_num [Module.finrank_prod, Module.finrank_fin_fun, EuclideanThree]
-    exact Manifold.isOpen_range_of_isSmoothEmbedding
+    exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
       (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
       (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ
   have hzeroNonempty : (zeroSliceImage Φ ha).Nonempty := by
-    obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty
+    obtain ⟨p, hp⟩ := (isConnected_univ : IsConnected (Set.univ : Set SphereTwo)).nonempty
     exact ⟨Φ (p, axialZero ha), ⟨(p, axialZero ha), ⟨hp, rfl⟩, rfl⟩⟩
   have hzeroRange : zeroSliceImage Φ ha ⊆ Set.range Φ := by
     rintro y ⟨p, -, rfl⟩

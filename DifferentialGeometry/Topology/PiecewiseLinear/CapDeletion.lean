@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CapComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CapComplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
+
+public section
 
 open Set
 
@@ -94,11 +97,16 @@ theorem isPLBall_space_of_isPLSphere_capComplex [FiniteDimensional ℝ E]
   have hDS : (coneComplex h).space ⊆ (capComplex A L h hA hLA).space := by
     rw [capComplex_space]
     exact subset_union_right
-  have hball := hS.isPLBall_closure_sdiff hD hDS
-  rw [capComplex_space_sdiff_coneComplex_space A L h hA hLA] at hball
-  have hclosed : IsClosed A.space := (isPolyhedron_space A).isClosed
-  have heq : closure (A.space \ L.space) = A.space :=
-    Subset.antisymm (closure_minimal sdiff_subset hclosed) hdense
-  rwa [heq] at hball
+  have hdiff : (capComplex A L h hA hLA).space \ (coneComplex h).space =
+      A.space \ L.space := capComplex_space_sdiff_coneComplex_space A L h hA hLA
+  have hAclosed : IsClosed A.space := (isPolyhedron_space A).isClosed
+  have hAeq : closure (A.space \ L.space) = A.space :=
+    Subset.antisymm (closure_minimal sdiff_subset hAclosed) hdense
+  have hAD : A.space ∩ (coneComplex h).space =
+      (coneComplex h).space ∩ closure ((capComplex A L h hA hLA).space \
+        (coneComplex h).space) := by
+    rw [hdiff, hAeq, inter_comm]
+  exact IsPLBall.of_isPLSphere_union_isPLBall hD hS hDS hAclosed
+    (capComplex_space A L h hA hLA) hAD
 
 end DifferentialGeometry.Topology.PiecewiseLinear

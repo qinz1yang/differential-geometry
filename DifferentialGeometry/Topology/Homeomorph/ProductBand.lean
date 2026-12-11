@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homeomorph.Defs
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Homeomorph.Defs
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.Linarith
+
+public section
 
 noncomputable section
 
@@ -32,7 +36,7 @@ private theorem snd_pos_of_zero_fixed (F : X × ℝ ≃ₜ X × ℝ)
   have ht0 : t = 0 := congrArg Prod.snd (F.injective hz)
   linarith [ht.1]
 
-theorem snd_pos_iff_of_zero_fixed (F : X × ℝ ≃ₜ X × ℝ)
+private theorem snd_pos_iff_of_zero_fixed (F : X × ℝ ≃ₜ X × ℝ)
     (hzero : ∀ x, F (x, 0) = (x, 0)) (u : ℝ)
     (hfix : ∀ q : X × ℝ, u ≤ q.2 → F q = q) (q : X × ℝ) :
     0 < (F q).2 ↔ 0 < q.2 := by
@@ -45,7 +49,7 @@ theorem snd_pos_iff_of_zero_fixed (F : X × ℝ ≃ₜ X × ℝ)
     simpa only [F.symm_apply_apply] using snd_pos_of_zero_fixed F.symm hizero u hifix (F q) h
   · exact snd_pos_of_zero_fixed F hzero u hfix q
 
-theorem snd_eq_zero_iff_of_zero_fixed (F : X × ℝ ≃ₜ X × ℝ)
+private theorem snd_eq_zero_iff_of_zero_fixed (F : X × ℝ ≃ₜ X × ℝ)
     (hzero : ∀ x, F (x, 0) = (x, 0)) (q : X × ℝ) : (F q).2 = 0 ↔ q.2 = 0 := by
   constructor
   · intro h
@@ -57,7 +61,7 @@ theorem snd_eq_zero_iff_of_zero_fixed (F : X × ℝ ≃ₜ X × ℝ)
     have hq : q = (q.1,0) := Prod.ext rfl h
     rw [hq,hzero]
 
-theorem mapsTo_closed_band_of_zero_fixed (F : X × ℝ ≃ₜ X × ℝ)
+private theorem mapsTo_closed_band_of_zero_fixed (F : X × ℝ ≃ₜ X × ℝ)
     (hzero : ∀ x, F (x, 0) = (x, 0)) {u b : ℝ} (hub : u ≤ b)
     (hfix : ∀ q : X × ℝ, u ≤ q.2 → F q = q) :
     MapsTo F (univ ×ˢ Icc 0 b) (univ ×ˢ Icc 0 b) := by

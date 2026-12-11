@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LocallyLipschitz
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.ParabolicInteriorSmoothing
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LocallyLipschitz
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.ParabolicInteriorSmoothing
+
+@[expose] public section
+
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -21,9 +24,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -37,34 +38,34 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 variable {a : ℝ} {T : ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem homModeCoeff_zero (hT : 0 ≤ T)
+private theorem homModeCoeff_zero' (hT : 0 ≤ T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     homModeCoeff (I := I) (M := M) (a := a) (T := T)
-      (0 : TensorHs (I := I) (M := M) g r s (a + 2)) i = 0 := by
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) i = 0 := by
   have hsq := norm_homModeCoeff_sq_le (I := I) (M := M) (a := a) (T := T) hT
-    (0 : TensorHs (I := I) (M := M) g r s (a + 2)) i
-  rw [TensorHs.zero_coeff] at hsq
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) i
+  rw [Tensor.SobolevScale.TensorHs.zero_coeff] at hsq
   have hnorm : ‖homModeCoeff (I := I) (M := M) (a := a) (T := T)
-      (0 : TensorHs (I := I) (M := M) g r s (a + 2)) i‖ = 0 := by
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) i‖ = 0 := by
     nlinarith [norm_nonneg (homModeCoeff (I := I) (M := M) (a := a) (T := T)
-      (0 : TensorHs (I := I) (M := M) g r s (a + 2)) i), hsq]
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) i), hsq]
   exact norm_eq_zero.mp hnorm
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem homDerivModeCoeff_zero (hT : 0 ≤ T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     homDerivModeCoeff (I := I) (M := M) (a := a) (T := T)
-      (0 : TensorHs (I := I) (M := M) g r s (a + 2)) i = 0 := by
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) i = 0 := by
   rw [homDerivModeCoeff_eq_smul (I := I) (M := M) (a := a) (T := T),
-    homModeCoeff_zero (I := I) (M := M) (a := a) (T := T) hT i, smul_zero]
+    homModeCoeff_zero' (I := I) (M := M) (a := a) (T := T) hT i, smul_zero]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem maximalRegularityDuhamelMap_zero_eq_recentredCarrier (hT : 0 < T)
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     maximalRegularityDuhamelMap (I := I) (M := M) a hT
-        (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce =
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce =
       recentredCarrier (I := I) (M := M) hT
-        (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce := by
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce := by
   refine TimeSobolev.timeH1.ext ?_ ?_
   · rw [maximalRegularityDuhamelMap_initial (I := I) (M := M) (a := a) (T := T) hT, map_zero,
       recentredCarrier, TimeSobolev.timeH1.initial_mk]
@@ -72,11 +73,11 @@ private theorem maximalRegularityDuhamelMap_zero_eq_recentredCarrier (hT : 0 < T
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem carrier_coeff_ae_perModeConvolution (hT : 0 < T)
-    (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (h_compact : IsCompactOperator (Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g r s))
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     (fun t => ((maximalRegularityDuhamelMap (I := I) (M := M) a hT
-          (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t).coeff i)
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t).coeff i)
         =ᵐ[timeMeasure T]
       fun t => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
         (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t := by
@@ -92,10 +93,10 @@ private theorem carrier_coeff_ae_perModeConvolution (hT : 0 < T)
         (timeModeCoeff (I := I) (M := M) gforce i) := rfl
   have hderiv := maximalRegularityDuhamelMap_deriv_coeff_ae (I := I) (M := M)
     (h_compact := h_compact) (a := a) hT
-    (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce i
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce i
   have hhd0 := homDerivModeCoeff_zero (I := I) (M := M) (a := a) (T := T) hT.le i
   have hhd0coe : ⇑(homDerivModeCoeff (I := I) (M := M) (a := a) (T := T)
-        (0 : TensorHs (I := I) (M := M) g r s (a + 2)) i) =ᵐ[timeMeasure T]
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) i) =ᵐ[timeMeasure T]
       fun _ => (0 : ℝ) := by
     rw [hhd0]
     filter_upwards [Lp.coeFn_zero (E := ℝ) (p := 2) (μ := timeMeasure T)] with τ hτ
@@ -105,16 +106,16 @@ private theorem carrier_coeff_ae_perModeConvolution (hT : 0 < T)
   have htmem' : t ∈ Set.Icc (0 : ℝ) T := htmem
   have h0mem : (0 : ℝ) ∈ Set.Icc (0 : ℝ) T := ⟨le_rfl, le_trans htmem.1 htmem.2⟩
   have hLHS : ((maximalRegularityDuhamelMap (I := I) (M := M) a hT
-        (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t).coeff i =
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t).coeff i =
       ∫ τ in (0 : ℝ)..t,
         ((maximalRegularityDuhamelMap (I := I) (M := M) a hT
-          (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce).deriv τ).coeff i := by
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce).deriv τ).coeff i := by
     rw [hcarr]
     exact recentredCarrier_toFun_coeff (I := I) (M := M) hT
-      (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce i htmem'
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce i htmem'
   have hint_eq : (∫ τ in (0 : ℝ)..t,
         ((maximalRegularityDuhamelMap (I := I) (M := M) a hT
-          (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce).deriv τ).coeff i) =
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce).deriv τ).coeff i) =
       ∫ τ in (0 : ℝ)..t, (derivModeCoeff (I := I) (M := M) (a := a) hT.le gforce i) τ := by
     refine intervalIntegral.integral_congr_ae ?_
     have hsub : Set.uIoc (0 : ℝ) t ⊆ Set.Icc (0 : ℝ) T :=
@@ -128,20 +129,20 @@ private theorem carrier_coeff_ae_perModeConvolution (hT : 0 < T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem carrier_toFun_coeff_eq_perModeConvolution_IccExtend (hT : 0 < T)
-    (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
-    {F : ℝ → TensorHs (I := I) (M := M) g r s a}
+    (h_compact : IsCompactOperator (Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g r s))
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
+    {F : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     (hcoord : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       ContinuousOn (fun t => (F t).coeff i) (Set.Icc (0 : ℝ) T))
     (hF_rep : ⇑gforce =ᵐ[timeMeasure T] F)
     (i : TensorEigenIdx (I := I) (M := M) g r s) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     ((maximalRegularityDuhamelMap (I := I) (M := M) a hT
-          (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t).coeff i =
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t).coeff i =
       perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
         (Set.IccExtend hT.le (fun p : ↑(Set.Icc (0 : ℝ) T) => (F p.1).coeff i)) t := by
   set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
   set u := maximalRegularityDuhamelMap (I := I) (M := M) a hT
-    (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce with hu_def
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce with hu_def
   set φi : ℝ → ℝ :=
     Set.IccExtend hT.le (fun p : ↑(Set.Icc (0 : ℝ) T) => (F p.1).coeff i) with hφi_def
   have hφi_cont : Continuous φi := by
@@ -197,20 +198,20 @@ private theorem carrier_toFun_coeff_eq_perModeConvolution_IccExtend (hT : 0 < T)
 omit [NeZero (Module.finrank ℝ E)] in
 theorem carrier_toFun_coeff_eq_perModeConvolution_IccExtend_restrict (hT : 0 < T)
     {d₂ : ℝ} (hd₂_pos : 0 < d₂) (hd₂_le : d₂ ≤ T)
-    (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
-    {F : ℝ → TensorHs (I := I) (M := M) g r s a}
+    (h_compact : IsCompactOperator (Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g r s))
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
+    {F : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     (hcoord : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       ContinuousOn (fun t => (F t).coeff i) (Set.Icc (0 : ℝ) d₂))
     (hF_rep : ⇑gforce =ᵐ[volume.restrict (Set.Icc (0 : ℝ) d₂)] F)
     (i : TensorEigenIdx (I := I) (M := M) g r s) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) d₂) :
     ((maximalRegularityDuhamelMap (I := I) (M := M) a hT
-          (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t).coeff i =
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t).coeff i =
       perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
         (Set.IccExtend hd₂_pos.le (fun p : ↑(Set.Icc (0 : ℝ) d₂) => (F p.1).coeff i)) t := by
   set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
   set u := maximalRegularityDuhamelMap (I := I) (M := M) a hT
-    (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce with hu_def
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce with hu_def
   set φi : ℝ → ℝ :=
     Set.IccExtend hd₂_pos.le (fun p : ↑(Set.Icc (0 : ℝ) d₂) => (F p.1).coeff i) with hφi_def
   have hφi_cont : Continuous φi := by
@@ -270,19 +271,19 @@ theorem carrier_toFun_coeff_eq_perModeConvolution_IccExtend_restrict (hT : 0 < T
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityDuhamel_toFun_tensorL2Coeff_eq_perModeConvolution_id_restrict (hT : 0 < T)
     (ha : 0 ≤ a) {d₂ : ℝ} (hd₂_pos : 0 < d₂) (hd₂_le : d₂ ≤ T)
-    (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
-    {F : ℝ → TensorHs (I := I) (M := M) g r s a}
+    (h_compact : IsCompactOperator (Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g r s))
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
+    {F : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     (hcoord : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       ContinuousOn (fun t => (F t).coeff i) (Set.Icc (0 : ℝ) d₂))
     (hF_rep : ⇑gforce =ᵐ[volume.restrict (Set.Icc (0 : ℝ) d₂)] F) :
     ∃ φ : TensorEigenIdx (I := I) (M := M) g r s → ℝ → ℝ,
       (∀ i, Continuous (φ i)) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) d₂, ∀ i,
-        tensorL2Coeff (I := I) (M := M) h_compact
-            ((tensorHsToL2 (I := I) (M := M) h_compact ha)
+        Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) h_compact
+            ((Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M) h_compact ha)
               ((maximalRegularityDuhamelMap (I := I) (M := M) a hT
-                (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t)) i =
+                (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t)) i =
           perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (φ i) t) := by
   refine ⟨fun i => Set.IccExtend hd₂_pos.le
       (fun p : ↑(Set.Icc (0 : ℝ) d₂) => (F p.1).coeff i), ?_, ?_⟩
@@ -290,23 +291,23 @@ theorem maximalRegularityDuhamel_toFun_tensorL2Coeff_eq_perModeConvolution_id_re
     refine Continuous.Icc_extend' ?_
     exact (hcoord i).domRestrict
   · intro t ht i
-    rw [tensorHsToL2_tensorL2Coeff ha]
+    rw [Tensor.SobolevScale.tensorHsToL2_tensorL2Coeff ha]
     exact carrier_toFun_coeff_eq_perModeConvolution_IccExtend_restrict (I := I) (M := M)
       (h_compact := h_compact) (a := a) hT hd₂_pos hd₂_le gforce hcoord hF_rep i ht
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem timeModeCoeff_eq_perModeConvolution_forcing (hT : 0 < T)
-    (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (h_compact : IsCompactOperator (Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g r s))
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     (fun t => (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT
-          (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce t).coeff i)
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce t).coeff i)
         =ᵐ[timeMeasure T]
       fun t => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
         (fun s => (timeModeCoeff (I := I) (M := M) gforce i) s) t := by
   have hfield := maximalRegularityDuhamelSolutionField_coeff_ae (I := I) (M := M)
     (h_compact := h_compact) (a := a) hT
-    (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce i
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce i
   have hcarr := carrier_coeff_ae_perModeConvolution (I := I) (M := M)
     (h_compact := h_compact) (a := a) hT gforce i
   have hrec := maximalRegularityDuhamelMap_zero_eq_recentredCarrier (I := I) (M := M)
@@ -315,23 +316,23 @@ theorem timeModeCoeff_eq_perModeConvolution_forcing (hT : 0 < T)
     with t htfield htcarr htmem
   have htmem' : t ∈ Set.Icc (0 : ℝ) T := htmem
   have hcarr_int : ((maximalRegularityDuhamelMap (I := I) (M := M) a hT
-        (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t).coeff i =
+        (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t).coeff i =
       ∫ τ in (0 : ℝ)..t,
         ((maximalRegularityDuhamelMap (I := I) (M := M) a hT
-          (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce).deriv τ).coeff i := by
+          (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce).deriv τ).coeff i := by
     rw [hrec]
     exact recentredCarrier_toFun_coeff (I := I) (M := M) hT
-      (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce i htmem'
-  have hzero : (0 : TensorHs (I := I) (M := M) g r s (a + 2)).coeff i = 0 := by
-    rw [TensorHs.zero_coeff]
+      (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce i htmem'
+  have hzero : (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)).coeff i = 0 := by
+    rw [Tensor.SobolevScale.TensorHs.zero_coeff]
   rw [htfield, hzero, zero_add, ← hcarr_int, htcarr]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityDuhamel_toFun_tensorL2Coeff_eq_perModeConvolution (hT : 0 < T)
     (ha : 0 ≤ a)
-    (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
-    {F : ℝ → TensorHs (I := I) (M := M) g r s a}
+    (h_compact : IsCompactOperator (Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g r s))
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
+    {F : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     (hcoord : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       ContinuousOn (fun t => (F t).coeff i) (Set.Icc (0 : ℝ) T))
     (hF_rep : ⇑gforce =ᵐ[timeMeasure T] F)
@@ -339,13 +340,13 @@ theorem maximalRegularityDuhamel_toFun_tensorL2Coeff_eq_perModeConvolution (hT :
     ∃ φ : TensorEigenIdx (I := I) (M := M) g r s → ℝ → ℝ,
       (∀ i, Continuous (φ i)) ∧
       (∀ c : ℝ, 0 ≤ c → ∀ t ∈ Set.Icc (0 : ℝ) T,
-        Summable (fun i => tensorSobolevWeight (I := I) (M := M) i c *
+        Summable (fun i => Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i c *
           ∫ s in (0 : ℝ)..t, (φ i s) ^ 2)) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) T, ∀ i,
-        tensorL2Coeff (I := I) (M := M) h_compact
-            ((tensorHsToL2 (I := I) (M := M) h_compact ha)
+        Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) h_compact
+            ((Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M) h_compact ha)
               ((maximalRegularityDuhamelMap (I := I) (M := M) a hT
-                (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t)) i =
+                (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t)) i =
           perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
             (Set.IccExtend hT.le (fun p : ↑(Set.Icc (0 : ℝ) T) => (F p.1).coeff i)) t) := by
   refine ⟨fun i => Set.IccExtend hT.le (fun p : ↑(Set.Icc (0 : ℝ) T) => (F p.1).coeff i),
@@ -355,7 +356,7 @@ theorem maximalRegularityDuhamel_toFun_tensorL2Coeff_eq_perModeConvolution (hT :
     exact (hcoord i).domRestrict
   · intro c hc t ht
     refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) (hsum c hc)
-    · refine mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i c) ?_
+    · refine mul_nonneg (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i c) ?_
       refine intervalIntegral.integral_nonneg ht.1 ?_
       intro x _; positivity
     · set φi : ℝ → ℝ :=
@@ -364,7 +365,7 @@ theorem maximalRegularityDuhamel_toFun_tensorL2Coeff_eq_perModeConvolution (hT :
         refine Continuous.Icc_extend' ?_
         exact (hcoord i).domRestrict
       have hforcing : forcingMass (I := I) (M := M) gforce c i =
-          tensorSobolevWeight (I := I) (M := M) i c *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i c *
             ∫ τ in Set.Icc (0 : ℝ) T,
               ((timeModeCoeff (I := I) (M := M) gforce i) τ) ^ 2 := by
         rw [forcingMass, TimeSobolev.norm_sq_eq_integral]
@@ -393,30 +394,30 @@ theorem maximalRegularityDuhamel_toFun_tensorL2Coeff_eq_perModeConvolution (hT :
           ← MeasureTheory.integral_Icc_eq_integral_Ioc]
         refine MeasureTheory.setIntegral_mono_set (hφi_cont.pow 2).integrableOn_Icc ?_ ?_
         · filter_upwards with x; positivity
-        · exact LE.le.eventuallyLE (Set.Icc_subset_Icc le_rfl ht.2)
+        · exact LE.le.eventuallySubset (Set.Icc_subset_Icc le_rfl ht.2)
       rw [hforcing, hIcc_eq]
-      exact mul_le_mul_of_nonneg_left htint (tensorSobolevWeight_nonneg (I := I) (M := M) i c)
+      exact mul_le_mul_of_nonneg_left htint (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i c)
   · intro t ht i
-    rw [tensorHsToL2_tensorL2Coeff ha]
+    rw [Tensor.SobolevScale.tensorHsToL2_tensorL2Coeff ha]
     exact carrier_toFun_coeff_eq_perModeConvolution_IccExtend (I := I) (M := M)
       (h_compact := h_compact) (a := a) hT gforce hcoord hF_rep i ht
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityDuhamel_toFun_tensorL2Coeff_eq_perModeConvolution_id (hT : 0 < T)
     (ha : 0 ≤ a)
-    (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
-    {F : ℝ → TensorHs (I := I) (M := M) g r s a}
+    (h_compact : IsCompactOperator (Tensor.Spectrum.tensorResolventL2 (I := I) (M := M) g r s))
+    (gforce : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T)
+    {F : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     (hcoord : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       ContinuousOn (fun t => (F t).coeff i) (Set.Icc (0 : ℝ) T))
     (hF_rep : ⇑gforce =ᵐ[timeMeasure T] F) :
     ∃ φ : TensorEigenIdx (I := I) (M := M) g r s → ℝ → ℝ,
       (∀ i, Continuous (φ i)) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) T, ∀ i,
-        tensorL2Coeff (I := I) (M := M) h_compact
-            ((tensorHsToL2 (I := I) (M := M) h_compact ha)
+        Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) h_compact
+            ((Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M) h_compact ha)
               ((maximalRegularityDuhamelMap (I := I) (M := M) a hT
-                (0 : TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t)) i =
+                (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) gforce).toFun t)) i =
           perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (φ i) t) := by
   refine ⟨fun i => Set.IccExtend hT.le (fun p : ↑(Set.Icc (0 : ℝ) T) => (F p.1).coeff i),
     ?_, ?_⟩
@@ -424,7 +425,7 @@ theorem maximalRegularityDuhamel_toFun_tensorL2Coeff_eq_perModeConvolution_id (h
     refine Continuous.Icc_extend' ?_
     exact (hcoord i).domRestrict
   · intro t ht i
-    rw [tensorHsToL2_tensorL2Coeff ha]
+    rw [Tensor.SobolevScale.tensorHsToL2_tensorL2Coeff ha]
     exact carrier_toFun_coeff_eq_perModeConvolution_IccExtend (I := I) (M := M)
       (h_compact := h_compact) (a := a) hT gforce hcoord hF_rep i ht
 

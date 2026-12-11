@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Normed.Module.RCLike.Real
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

@@ -1,17 +1,20 @@
-import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYau
-import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYauHarnack
+module
 
+public import DifferentialGeometry.Analysis.Calculus.Bilinear
+public import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYau
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public section
 
 noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Operator.Hessian.Trace
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Harnack
@@ -21,16 +24,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private abbrev laplacianOfSmooth
-    (g : SmoothRiemannianMetric I M) {f : M → ℝ}
-    (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ f) : M → ℝ :=
-  ΔG (I := I) g ⟨f, hf⟩
-
 omit [SigmaCompactSpace M] in
 private theorem laplacianOfSmooth_contMDiff
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ f) :
-    ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ (laplacianOfSmooth (I := I) g hf) :=
+    ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ (LiYau.laplacianOfSmooth (I := I) g hf) :=
   Δ_g_contMDiff (I := I) g ⟨f, hf⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -39,47 +37,11 @@ theorem hasDerivAt_inner_self_of_hasDerivAt
     {G : ℝ → TangentSpace I x} {G' : TangentSpace I x} {t : ℝ}
     (hG : HasDerivAt G G' t) :
     HasDerivAt (fun s => g.inner x (G s) (G s)) (2 * g.inner x G' (G t)) t := by
-  have hB := ContinuousLinearMap.hasFDerivAt_of_bilinear
-    (B := g.inner x) (f := G) (g := G) (x := t)
-    hG.hasFDerivAt hG.hasFDerivAt
-  let Gf : ℝ →L[ℝ] TangentSpace I x := ContinuousLinearMap.toSpanSingleton ℝ G'
-  have hGf1 : Gf (1 : ℝ) = G' := by
-    simp [Gf, ContinuousLinearMap.toSpanSingleton]
-  have hder : HasDerivAt (fun s => g.inner x (G s) (G s))
-      (((g.inner x).precompR ℝ (G t) Gf +
-          (g.inner x).precompL ℝ Gf (G t)) (1 : ℝ)) t := by
-    rw [hasDerivAt_iff_hasFDerivAt]
-    have hB' : HasFDerivAt (fun s => g.inner x (G s) (G s))
-        ((g.inner x).precompR ℝ (G t) Gf +
-          (g.inner x).precompL ℝ Gf (G t)) t := by
-      simpa [Gf] using hB
-    have hL : ContinuousLinearMap.toSpanSingleton ℝ
-          (((g.inner x).precompR ℝ (G t) Gf +
-            (g.inner x).precompL ℝ Gf (G t)) (1 : ℝ)) =
-        ((g.inner x).precompR ℝ (G t) Gf +
-          (g.inner x).precompL ℝ Gf (G t)) :=
-      ContinuousLinearMap.toSpanSingleton_apply_map_one (R₁ := ℝ)
-        (c := ((g.inner x).precompR ℝ (G t) Gf +
-          (g.inner x).precompL ℝ Gf (G t)))
-    rwa [← hL] at hB'
-  have hval : (((g.inner x).precompR ℝ (G t) Gf +
-          (g.inner x).precompL ℝ Gf (G t)) (1 : ℝ)) =
-      2 * g.inner x G' (G t) := by
-    rw [add_apply]
-    have hr : ((g.inner x).precompR ℝ (G t) Gf) (1 : ℝ) =
-        g.inner x (G t) (Gf (1 : ℝ)) := by
-      rfl
-    have hl : ((g.inner x).precompL ℝ Gf (G t)) (1 : ℝ) =
-        g.inner x (Gf (1 : ℝ)) (G t) := by
-      rfl
-    rw [hr, hl, hGf1]
-    rw [g.symm x (G t) G']
-    ring
-  rwa [hval] at hder
+  exact hasDerivAt_bilin_self (B := g.inner x) (fun u v => g.symm x u v) hG
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem normGradSq_timeDeriv_of_log_heat
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -125,7 +87,7 @@ theorem gradientFun_add
 omit [SigmaCompactSpace M] in
 theorem normGradSq_log_heat_evolution_identity
     [NeZero (Module.finrank ℝ E)]
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -136,7 +98,7 @@ theorem normGradSq_log_heat_evolution_identity
     (hpos : ∀ t : ℝ, t ∈ D.carrier → ∀ x : M, 0 < u t x)
     (hpde : ∀ t : ℝ, (ht : t ∈ D.regular) → ∀ x : M,
       HasDerivAt (fun s => u s x)
-        (laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t)
+        (LiYau.laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t)
     {t : ℝ} (ht : t ∈ D.regular) (x : M)
     (hNslice : ∀ t : ℝ, t ∈ D.regular → ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun y : M => g.inner y
@@ -145,7 +107,7 @@ theorem normGradSq_log_heat_evolution_identity
     deriv (fun s : ℝ =>
         g.inner x (gradientFun (I := I) g (fun y => Real.log (u s y)) x)
           (gradientFun (I := I) g (fun y => Real.log (u s y)) x)) t -
-      laplacianOfSmooth (I := I) g (hNslice t ht) x =
+      LiYau.laplacianOfSmooth (I := I) g (hNslice t ht) x =
       2 * g.inner x (gradientFun (I := I) g (fun y => Real.log (u t y)) x)
           (gradientFun (I := I) g (fun y => g.inner y
             (gradientFun (I := I) g (fun z => Real.log (u t z)) y)
@@ -178,7 +140,7 @@ theorem normGradSq_log_heat_evolution_identity
     simpa [N] using hNt.deriv
   have hlog_ev : ∀ s (hs : s ∈ D.regular) y,
       deriv (fun σ : ℝ => Real.log (u σ y)) s =
-        laplacianOfSmooth (I := I) g (hlogslice s (D.regular_subset hs)) y + N s y := by
+        LiYau.laplacianOfSmooth (I := I) g (hlogslice s (D.regular_subset hs)) y + N s y := by
     intro s hs y
     have h := DifferentialGeometry.Analysis.Parabolic.Harnack.heatSolution_log_evolution
       (D := D) g u hslice hlogslice hpos hs (hpde s hs y)
@@ -186,20 +148,20 @@ theorem normGradSq_log_heat_evolution_identity
   have hNslice_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) (N t) x :=
     (hNslice t ht).mdifferentiableAt (x := x) (by norm_num)
   have hdel_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun y : M => laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) := by
+      (fun y : M => LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) := by
     change ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)))
+      (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)))
     exact laplacianOfSmooth_contMDiff (I := I) g (hlogslice t (D.regular_subset ht))
   have hDel_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ)
-      (fun y : M => laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) x :=
+      (fun y : M => LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) x :=
     hdel_cd.mdifferentiableAt (x := x) (by norm_num)
   have hgrad_ft : gradientFun (I := I) g
         (fun y => deriv (fun σ : ℝ => Real.log (u σ y)) t) x =
       gradientFun (I := I) g
-          (fun y : M => laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) x +
+          (fun y : M => LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) x +
         gradientFun (I := I) g (N t) x := by
     have hfun : (fun y : M => deriv (fun σ : ℝ => Real.log (u σ y)) t) =
-        (fun y : M => laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y +
+        (fun y : M => LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y +
           N t y) := by
       funext y
       exact hlog_ev t ht y
@@ -208,14 +170,14 @@ theorem normGradSq_log_heat_evolution_identity
   have hbochner :=
     DifferentialGeometry.Geometry.Curvature.bochner_pointwise_grad_normSq_of_boundaryless
     (I := I) g hslice_ft x
-  have hbochner' : laplacianOfSmooth (I := I) g (hNslice t ht) x =
+  have hbochner' : LiYau.laplacianOfSmooth (I := I) g (hNslice t ht) x =
       2 * frobeniusSqGradVector (I := I) g (fun b => gradFun (I := I) g (fun y => f t y) b) x +
         2 * ricciTensor (I := I) g x (gradFun (I := I) g (fun y => f t y) x) (gradFun (I := I) g
           (fun y => f t y) x) +
-        2 * g.inner x (gradFun (I := I) g (fun y => f t y) x) (gradFun (I := I) g (laplacianOfSmooth
+        2 * g.inner x (gradFun (I := I) g (fun y => f t y) x) (gradFun (I := I) g (LiYau.laplacianOfSmooth
           (I := I) g hslice_ft) x) := by
-    have hcongr : laplacianOfSmooth (I := I) g (hNslice t ht) x =
-        laplacianOfSmooth (I := I) g (normGradSqFun_contMDiff (I := I) g hslice_ft) x := by
+    have hcongr : LiYau.laplacianOfSmooth (I := I) g (hNslice t ht) x =
+        LiYau.laplacianOfSmooth (I := I) g (normGradSqFun_contMDiff (I := I) g hslice_ft) x := by
       refine Δ_g_congr_of_eventuallyEq (I := I) g (hNslice t ht)
         (normGradSqFun_contMDiff (I := I) g hslice_ft) ?_
       rw [Filter.eventuallyEq_iff_exists_mem]
@@ -231,7 +193,7 @@ theorem normGradSq_log_heat_evolution_identity
       rw [hbridge]
     exact hcongr.trans hbochner
   have hmain : deriv (fun s : ℝ => N s x) t -
-        laplacianOfSmooth (I := I) g (hNslice t ht) x =
+        LiYau.laplacianOfSmooth (I := I) g (hNslice t ht) x =
       2 * g.inner x (gradientFun (I := I) g (fun y => Real.log (u t y)) x)
           (gradientFun (I := I) g (N t) x) -
         2 * frobeniusSqGradVector (I := I) g (fun b => gradFun (I := I) g (fun y => f t y) b) x -
@@ -242,9 +204,9 @@ theorem normGradSq_log_heat_evolution_identity
     rw [hbochner']
     rw [map_add]
     have hΔf_eq : g.inner x (gradientFun (I := I) g (fun y => Real.log (u t y)) x)
-          (gradientFun (I := I) g (fun y => laplacianOfSmooth (I := I) g (hlogslice t
+          (gradientFun (I := I) g (fun y => LiYau.laplacianOfSmooth (I := I) g (hlogslice t
             (D.regular_subset ht)) y) x) =
-        g.inner x (gradFun (I := I) g (fun y => f t y) x) (gradFun (I := I) g (laplacianOfSmooth
+        g.inner x (gradFun (I := I) g (fun y => f t y) x) (gradFun (I := I) g (LiYau.laplacianOfSmooth
           (I := I) g hslice_ft) x) := by
       rfl
     rw [hΔf_eq]
@@ -261,7 +223,7 @@ theorem normGradSq_log_heat_evolution_identity
 omit [SigmaCompactSpace M] in
 theorem liYauQuantity_sq_div_n_le_chartHessFrobeniusSq
     [NeZero (Module.finrank ℝ E)]
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hslice : ∀ t : ℝ, t ∈ D.carrier → ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
@@ -270,7 +232,7 @@ theorem liYauQuantity_sq_div_n_le_chartHessFrobeniusSq
     (hpos : ∀ t : ℝ, t ∈ D.carrier → ∀ x : M, 0 < u t x)
     {t : ℝ} (ht : t ∈ D.regular) {x : M}
     (hpde : HasDerivAt (fun s => u s x)
-      (laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t) :
+      (LiYau.laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t) :
     (liYauQuantity g (fun τ y => Real.log (u τ y)) t x)^2 /
         (Module.finrank ℝ E : ℝ) ≤
       chartHessFrobeniusSq (I := I) g (fun y => Real.log (u t y)) x := by
@@ -279,19 +241,19 @@ theorem liYauQuantity_sq_div_n_le_chartHessFrobeniusSq
     exact_mod_cast (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
   have htrace0 := laplacian_sq_le_dim_mul_hessianFrobeniusSq_of_boundaryless (I := I) g
     (hlogslice t (D.regular_subset ht)) x
-  have hle0 : (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 ≤
+  have hle0 : (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 ≤
       chartHessFrobeniusSq (I := I) g (fun y : M => Real.log (u t y)) x *
         (Module.finrank ℝ E : ℝ) := by
     rw [mul_comm] at htrace0
     exact htrace0
-  have hdiv : (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 /
+  have hdiv : (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 /
         (Module.finrank ℝ E : ℝ) ≤ chartHessFrobeniusSq (I := I) g (fun y => Real.log
           (u t y)) x := by
     exact (div_le_iff₀ hn).2 hle0
   have hqid := liYauQuantity_eq_neg_laplacian (I := I) (M := M)
     (D := D) g u hslice hlogslice hpos ht hpde
   have hqsq : (liYauQuantity g (fun τ y => Real.log (u τ y)) t x)^2 =
-      (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 := by
+      (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 := by
     rw [hqid]
     ring
   rwa [hqsq]
@@ -357,7 +319,7 @@ theorem hamiltonF_ricci_dissipation_of_ricci_lower_bound
 omit [SigmaCompactSpace M] in
 theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
     [NeZero (Module.finrank ℝ E)]
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M) {K : ℝ}
     (hRic : ∀ x v, -K * g.inner x v v ≤ ricciTensor (I := I) g x v v)
     (u : ℝ → M → ℝ)
@@ -369,7 +331,7 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
     (hpos : ∀ t : ℝ, t ∈ D.carrier → ∀ x : M, 0 < u t x)
     (hpde : ∀ t : ℝ, (ht : t ∈ D.regular) → ∀ x : M,
       HasDerivAt (fun s => u s x)
-        (laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t)
+        (LiYau.laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t)
     (hqOn : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => liYauQuantity g (fun τ y => Real.log (u τ y)) p.1 p.2)
       (D.regular ×ˢ univ))
@@ -402,7 +364,7 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
           g.inner x (gradientFun (I := I) g (fun z => Real.log (u τ z)) x)
             (gradientFun (I := I) g (fun z => Real.log (u τ z)) x) -
         deriv (fun σ : ℝ => Real.log (u σ x)) τ) s -
-      laplacianOfSmooth (I := I) g (hFslice s hs) x ≤
+      LiYau.laplacianOfSmooth (I := I) g (hFslice s hs) x ≤
       -(2 / (Module.finrank ℝ E : ℝ)) * Real.exp ((-(2 * K)) * s) *
         (liYauQuantity g (fun τ y => Real.log (u τ y)) s x)^2 := by
   classical
@@ -414,12 +376,12 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
   let F : ℝ → M → ℝ := fun τ y => Real.exp ((-(2 * K)) * τ) * N τ y -
         deriv (fun σ : ℝ => f σ y) τ
   let q : ℝ → M → ℝ := fun τ y => liYauQuantity g f τ y
-  let Gfam : MetricConnectionFamily (I := I) (M := M) ℝ :=
+  let Gfam : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := fun _ => g
-      connection := fun _ => LeviCivita (I := I) g
+      connection := fun _ => leviCivitaConnection (I := I) g
       metricCompatible := fun _ =>
-        leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g }
-  have hconn : Gfam.connection s = LeviCivita (Gfam.metric s) := by
+        leviCivitaConnection_isMetricCompatible (I := I) g }
+  have hconn : Gfam.connection s = leviCivitaConnection (Gfam.metric s) := by
     simp [Gfam]
   have hq_slice_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (q s) := by
     exact hqslice s hs
@@ -456,14 +418,14 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
   have hNid_raw := normGradSq_log_heat_evolution_identity (I := I) (M := M)
     (D := D) g u hu hslice hlogslice hpos hpde
     hs x hNslice
-  have hqid' : deriv (fun τ' : ℝ => liYauQuantity g f τ' x) s - laplacianOfSmooth
+  have hqid' : deriv (fun τ' : ℝ => liYauQuantity g f τ' x) s - LiYau.laplacianOfSmooth
     (I := I) g hq_slice_cd x =
       2 * g.inner x (gradientFun (I := I) g (f s) x) (gradientFun (I := I) g (q s) x) -
         2 * chartHessFrobeniusSq (I := I) g (f s) x -
         2 * ricciTensor (I := I) g x (gradFun (I := I) g (f s) x)
           (gradFun (I := I) g (f s) x) := by
     exact hqid_raw
-  have hNid' : deriv (fun τ' : ℝ => N τ' x) s - laplacianOfSmooth (I := I) g hN_slice_cd x =
+  have hNid' : deriv (fun τ' : ℝ => N τ' x) s - LiYau.laplacianOfSmooth (I := I) g hN_slice_cd x =
       2 * g.inner x (gradientFun (I := I) g (f s) x) (gradientFun (I := I) g (N s) x) -
         2 * chartHessFrobeniusSq (I := I) g (f s) x -
         2 * ricciTensor (I := I) g x (gradFun (I := I) g (f s) x)
@@ -526,7 +488,7 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
           (-(Real.exp (c2 * s) * c2)) s := by
         convert ((hasDerivAt_const s (1 : ℝ)).sub hdexp).congr_of_eventuallyEq
           (Filter.Eventually.of_forall fun _ ↦ rfl) using 1
-        all_goals first | rfl | ring
+        ring
       have hval : (-(c2 * Real.exp (c2 * s))) * N s x +
             (1 - Real.exp (c2 * s)) * deriv (fun τ' : ℝ => N τ' x) s =
           (-(Real.exp (c2 * s) * c2)) * N s x +
@@ -548,13 +510,13 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
       rw [hfun_eq]
       exact hq_d.sub hprod
     convert hF_deriv.deriv using 1; ring
-  have hlapq : laplacianAt (I := I) Gfam s (q s) x = laplacianOfSmooth (I := I) g hq_slice_cd x := by
+  have hlapq : Family.laplacianAt (I := I) Gfam s (q s) x = LiYau.laplacianOfSmooth (I := I) g hq_slice_cd x := by
     rw [laplacianAt_eq_delta (I := I) Gfam s hq_slice_cd hconn]
-  have hlapN : laplacianAt (I := I) Gfam s (N s) x = laplacianOfSmooth (I := I) g hN_slice_cd x := by
+  have hlapN : Family.laplacianAt (I := I) Gfam s (N s) x = LiYau.laplacianOfSmooth (I := I) g hN_slice_cd x := by
     rw [laplacianAt_eq_delta (I := I) Gfam s hN_slice_cd hconn]
-  have hlapF : laplacianAt (I := I) Gfam s (F s) x =
-      laplacianAt (I := I) Gfam s (fun y : M => liYauQuantity g f s y) x -
-        (1 - Real.exp (c2 * s)) * laplacianAt (I := I) Gfam s (N s) x := by
+  have hlapF : Family.laplacianAt (I := I) Gfam s (F s) x =
+      Family.laplacianAt (I := I) Gfam s (fun y : M => liYauQuantity g f s y) x -
+        (1 - Real.exp (c2 * s)) * Family.laplacianAt (I := I) Gfam s (N s) x := by
     have hqF : (F s) = fun y : M => liYauQuantity g f s y - (1 - Real.exp (c2 * s)) * N s y := by
       funext y
       simp [F, N, liYauQuantity, c2]
@@ -563,18 +525,18 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
     have hN_s_mdiff : ∀ y : M, MDifferentiableAt I 𝓘(ℝ, ℝ) (N s) y := by
       intro y
       exact hN_slice_cd.mdifferentiableAt (x := y) (by norm_num)
-    have hsmulNlap : laplacianAt (I := I) Gfam s
+    have hsmulNlap : Family.laplacianAt (I := I) Gfam s
           (fun y : M => (1 - Real.exp (c2 * s)) * N s y) x =
-        (1 - Real.exp (c2 * s)) * laplacianAt (I := I) Gfam s (N s) x := by
+        (1 - Real.exp (c2 * s)) * Family.laplacianAt (I := I) Gfam s (N s) x := by
       have hfun : (fun y : M => (1 - Real.exp (c2 * s)) * N s y) =
           (fun y : M => (1 - Real.exp (c2 * s)) • N s y) := by
         funext y
         simp [smul_eq_mul]
       rw [hfun]
-      have hsmul := laplacianAt_smul (I := I) Gfam s (1 - Real.exp (c2 * s)) hN_s_mdiff
+      have hsmul := Family.laplacianAt_smul (I := I) Gfam s (1 - Real.exp (c2 * s)) hN_s_mdiff
         (gradientFun_mdiffAt (I := I) (Gfam.metric s) hN_slice_cd x)
       exact hsmul
-    have hsub := laplacianAt_sub (I := I) Gfam s
+    have hsub := Family.laplacianAt_sub (I := I) Gfam s
       (f := fun y : M => liYauQuantity g f s y)
       (h := fun y : M => (1 - Real.exp (c2 * s)) * N s y) (x := x)
       (fun y : M => hq_slice_cd.mdifferentiableAt (x := y) (by norm_num))
@@ -583,10 +545,10 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
       (gradientFun_mdiffAt (I := I) (Gfam.metric s) (contMDiff_const.mul hN_slice_cd) x)
     rw [hsub]
     rw [hsmulNlap]
-  have hFsplit : deriv (fun τ' : ℝ => F τ' x) s - laplacianAt (I := I) Gfam s (F s) x =
-      (deriv (fun τ' : ℝ => liYauQuantity g f τ' x) s - laplacianOfSmooth (I := I) g hq_slice_cd x) -
+  have hFsplit : deriv (fun τ' : ℝ => F τ' x) s - Family.laplacianAt (I := I) Gfam s (F s) x =
+      (deriv (fun τ' : ℝ => liYauQuantity g f τ' x) s - LiYau.laplacianOfSmooth (I := I) g hq_slice_cd x) -
         (1 - Real.exp (c2 * s)) *
-          (deriv (fun τ' : ℝ => N τ' x) s - laplacianOfSmooth (I := I) g hN_slice_cd x) +
+          (deriv (fun τ' : ℝ => N τ' x) s - LiYau.laplacianOfSmooth (I := I) g hN_slice_cd x) +
         c2 * Real.exp (c2 * s) * N s x := by
     rw [hFtime, hlapF, hlapq, hlapN]
     ring
@@ -601,13 +563,13 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
       simp [smul_eq_mul]
     rw [hinner]
     ring
-  let A : ℝ := deriv (fun τ' : ℝ => liYauQuantity g f τ' x) s - laplacianOfSmooth (I := I) g hq_slice_cd x
-  let B : ℝ := deriv (fun τ' : ℝ => N τ' x) s - laplacianOfSmooth (I := I) g hN_slice_cd x
+  let A : ℝ := deriv (fun τ' : ℝ => liYauQuantity g f τ' x) s - LiYau.laplacianOfSmooth (I := I) g hq_slice_cd x
+  let B : ℝ := deriv (fun τ' : ℝ => N τ' x) s - LiYau.laplacianOfSmooth (I := I) g hN_slice_cd x
   have hsubst : A - (1 - Real.exp (c2 * s)) * B + c2 * Real.exp (c2 * s) * N s x ≤
       -(2 / n) * Real.exp (c2 * s) * (q s x)^2 := by
-    change (deriv (fun τ' : ℝ => liYauQuantity g f τ' x) s - laplacianOfSmooth (I := I) g hq_slice_cd x) -
+    change (deriv (fun τ' : ℝ => liYauQuantity g f τ' x) s - LiYau.laplacianOfSmooth (I := I) g hq_slice_cd x) -
         (1 - Real.exp (c2 * s)) *
-          (deriv (fun τ' : ℝ => N τ' x) s - laplacianOfSmooth (I := I) g hN_slice_cd x) +
+          (deriv (fun τ' : ℝ => N τ' x) s - LiYau.laplacianOfSmooth (I := I) g hN_slice_cd x) +
         c2 * Real.exp (c2 * s) * N s x ≤
       -(2 / n) * Real.exp (c2 * s) * (q s x)^2
     rw [hqid', hNid']
@@ -633,12 +595,12 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
         (t := s) x
       exact h
     nlinarith only [hdrift, hHess'', hRic2]
-  have hFle_at : deriv (fun τ' : ℝ => F τ' x) s - laplacianAt (I := I) Gfam s (F s) x ≤
+  have hFle_at : deriv (fun τ' : ℝ => F τ' x) s - Family.laplacianAt (I := I) Gfam s (F s) x ≤
       -(2 / n) * Real.exp (c2 * s) * (q s x)^2 := by
     rw [hFsplit]
     exact hsubst
-  have hF_delta : laplacianAt (I := I) Gfam s (F s) x =
-      laplacianOfSmooth (I := I) g (hFslice s hs) x := by
+  have hF_delta : Family.laplacianAt (I := I) Gfam s (F s) x =
+      LiYau.laplacianOfSmooth (I := I) g (hFslice s hs) x := by
     rw [laplacianAt_eq_delta (I := I) Gfam s hF_slice_cd hconn]
   rw [hF_delta] at hFle_at
   exact hFle_at
@@ -699,7 +661,7 @@ theorem hamilton_strict_neg_of_slab_positivity
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem hamiltonQuantity_mul_time_continuousOn
-    {D : RealTimeInterval} {K : ℝ}
+    {D : TimeInterval.RealTimeInterval} {K : ℝ}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -759,7 +721,7 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
     [CompactSpace M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M) {K : ℝ} (hK : 0 ≤ K)
     (hRic : ∀ x v, -K * g.inner x v v ≤ ricciTensor (I := I) g x v v)
     (u : ℝ → M → ℝ)
@@ -771,7 +733,7 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
     (hpos : ∀ t : ℝ, t ∈ D.carrier → ∀ x : M, 0 < u t x)
     (hpde : ∀ t : ℝ, (ht : t ∈ D.regular) → ∀ x : M,
       HasDerivAt (fun s => u s x)
-        (laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t)
+        (LiYau.laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t)
     (hqOn : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => liYauQuantity g (fun τ y => Real.log (u τ y)) p.1 p.2)
       (D.regular ×ˢ univ))
@@ -825,33 +787,11 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
     exact_mod_cast (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
   let F : ℝ → M → ℝ := fun s y => Real.exp ((-(2 * K)) * s) * N s y - deriv (fun σ : ℝ => f σ y) s
   let G : ℝ → ℝ → M → ℝ := fun eps s y => s * F s y - Real.exp (2 * K * s) * (n / 2) - eps * s
-  let Gfam : MetricConnectionFamily (I := I) (M := M) ℝ :=
+  let Gfam : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := fun _ => g
-      connection := fun _ => LeviCivita (I := I) g
+      connection := fun _ => leviCivitaConnection (I := I) g
       metricCompatible := fun _ =>
-        leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g }
-  have hqTimeDiff : ∀ (s : ℝ) (hs : s ∈ D.regular) (x₀ : M),
-      DifferentiableAt ℝ (fun τ' : ℝ => q τ' x₀) s := by
-    intro s hs x₀
-    have hnh : D.regular ×ˢ univ ∈ 𝓝 (s, x₀) :=
-      (IsOpen.prod D.regular_isOpen isOpen_univ).mem_nhds ⟨hs, trivial⟩
-    have hqat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => q p.1 p.2) (s, x₀) := hqOn.contMDiffAt hnh
-    have hsliceAt : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun τ' : ℝ => q τ' x₀) s :=
-      hqat.comp (x := s) (contMDiffAt_id.prodMk contMDiffAt_const)
-    exact MDifferentiableAt.differentiableAt
-      (ContMDiffAt.mdifferentiableAt (n := ∞) hsliceAt (by norm_num))
-  have hNTimeDiff : ∀ (s : ℝ) (hs : s ∈ D.regular) (x₀ : M),
-      DifferentiableAt ℝ (fun τ' : ℝ => N τ' x₀) s := by
-    intro s hs x₀
-    have hnh : D.regular ×ˢ univ ∈ 𝓝 (s, x₀) :=
-      (IsOpen.prod D.regular_isOpen isOpen_univ).mem_nhds ⟨hs, trivial⟩
-    have hNat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => N p.1 p.2) (s, x₀) := hNOn.contMDiffAt hnh
-    have hsliceAt : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun τ' : ℝ => N τ' x₀) s :=
-      hNat.comp (x := s) (contMDiffAt_id.prodMk contMDiffAt_const)
-    exact MDifferentiableAt.differentiableAt
-      (ContMDiffAt.mdifferentiableAt (n := ∞) hsliceAt (by norm_num))
+        leviCivitaConnection_isMetricCompatible (I := I) g }
   have hFTimeDiff : ∀ (s : ℝ) (hs : s ∈ D.regular) (x₀ : M),
       DifferentiableAt ℝ (fun τ' : ℝ => F τ' x₀) s := by
     intro s hs x₀
@@ -891,7 +831,7 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
       have hsub : ContinuousOn (fun p : ℝ × M =>
           p.1 * F p.1 p.2 - Real.exp (2 * K * p.1) * (n / 2) - eps * p.1)
           (Set.Icc 0 τ ×ˢ (Set.univ : Set M)) := hsub1.sub hterm3
-      exact hsub.congr (by intro p hp; simp [G])
+      exact hsub
     have hnonempty : (Set.Icc 0 τ ×ˢ (Set.univ : Set M)).Nonempty :=
       ⟨(τ, y), ⟨⟨le_of_lt hτ, le_rfl⟩, trivial⟩⟩
     obtain ⟨sx, hsx, hmax⟩ := hslab.exists_isMaxOn hnonempty hcont
@@ -905,11 +845,10 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
       have hs_ne0 : s ≠ 0 := by
         intro hs0
         have h0 : G eps 0 x₀ ≤ 0 := by
-          simp [G]
-          have hn0 : 0 ≤ n / 2 := by positivity
-          linarith
+          simpa only [G, mul_zero, zero_mul, Real.exp_zero, one_mul, zero_sub, sub_zero] using
+            (neg_nonpos.mpr (div_nonneg hn_pos.le (by norm_num : (0 : ℝ) ≤ 2)))
         have : G eps s x₀ ≤ 0 := by
-          simpa [hs0] using h0
+          simpa only [hs0] using h0
         exact (not_lt_of_ge this) hmpos
       exact lt_of_le_of_ne hsx0 (Ne.symm hs_ne0)
     have hsreg : s ∈ D.regular := by
@@ -921,324 +860,97 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
       intro τ' hτ'
       exact hmax' (τ', x₀) ⟨⟨hτ'.1, hτ'.2.trans hsx.1.2⟩, trivial⟩
     have hFsmooth : DifferentiableAt ℝ (fun τ' : ℝ => F τ' x₀) s := hFTimeDiff s hsreg x₀
+    have hGder : HasDerivAt (fun τ' : ℝ => G eps τ' x₀)
+        (F s x₀ + s * deriv (fun τ' : ℝ => F τ' x₀) s -
+          2 * K * Real.exp (2 * K * s) * (n / 2) - eps) s := by
+      have hlin : HasDerivAt (fun τ' : ℝ => τ' * F τ' x₀)
+          (F s x₀ + s * deriv (fun τ' : ℝ => F τ' x₀) s) s := by
+        convert ((hasDerivAt_id s).mul hFsmooth.hasDerivAt).congr_of_eventuallyEq
+          (Filter.Eventually.of_forall fun _ ↦ rfl) using 1
+        all_goals first | rfl | (simp only [id_eq]; ring)
+      have hexp : HasDerivAt (fun τ' : ℝ => Real.exp (2 * K * τ') * (n / 2))
+          (2 * K * Real.exp (2 * K * s) * (n / 2)) s := by
+        simpa only [id_eq, mul_one, mul_comm (Real.exp (2 * K * s)) (2 * K)] using
+          (((hasDerivAt_id s).const_mul (2 * K)).exp.mul_const (n / 2))
+      have hconst : HasDerivAt (fun τ' : ℝ => eps * τ') eps s := by
+        simpa using (hasDerivAt_id s).const_mul eps
+      have hmain : HasDerivAt (fun τ' : ℝ => τ' * F τ' x₀ - Real.exp (2 * K * τ') *
+        (n / 2) - eps * τ')
+          (F s x₀ + s * deriv (fun τ' : ℝ => F τ' x₀) s -
+            2 * K * Real.exp (2 * K * s) * (n / 2) - eps) s :=
+        (hlin.sub hexp).sub hconst
+      exact hmain
     have hval : deriv (fun τ' : ℝ => G eps τ' x₀) s =
         F s x₀ + s * deriv (fun τ' : ℝ => F τ' x₀) s -
-          2 * K * Real.exp (2 * K * s) * (n / 2) - eps := by
-      have hlin : HasDerivAt (fun τ' : ℝ => τ' * F τ' x₀)
-          (F s x₀ + s * deriv (fun τ' : ℝ => F τ' x₀) s) s := by
-        convert ((hasDerivAt_id s).mul hFsmooth.hasDerivAt).congr_of_eventuallyEq
-          (Filter.Eventually.of_forall fun _ ↦ rfl) using 1
-        all_goals first | rfl | (simp only [id_eq]; ring)
-      have hexp : HasDerivAt (fun τ' : ℝ => Real.exp (2 * K * τ') * (n / 2))
-          (2 * K * Real.exp (2 * K * s) * (n / 2)) s := by
-        have hdexp : HasDerivAt (fun τ' : ℝ => Real.exp (2 * K * τ')) (Real.exp (2 * K * s) *
-          (2 * K)) s := by
-          have hinner : HasDerivAt (fun τ' : ℝ => 2 * K * τ') (2 * K) s := by
-            convert ((hasDerivAt_const s (2 * K)).mul (hasDerivAt_id s)).congr_of_eventuallyEq
-              (Filter.Eventually.of_forall fun _ ↦ rfl) using 1
-            all_goals first | rfl | ring
-          exact ((Real.hasDerivAt_exp (2 * K * s)).comp s hinner).congr_of_eventuallyEq
-            (Filter.Eventually.of_forall fun _ ↦ rfl)
-        convert hdexp.mul (hasDerivAt_const s (n / 2)) using 1
-        all_goals first | rfl | ring
-      have hconst : HasDerivAt (fun τ' : ℝ => eps * τ') eps s := by
-        simpa using (hasDerivAt_id s).const_mul eps
-      have hmain : HasDerivAt (fun τ' : ℝ => τ' * F τ' x₀ - Real.exp (2 * K * τ') *
-        (n / 2) - eps * τ')
-          (F s x₀ + s * deriv (fun τ' : ℝ => F τ' x₀) s -
-            2 * K * Real.exp (2 * K * s) * (n / 2) - eps) s := by
-        convert ((hlin.sub hexp).sub hconst).congr_of_eventuallyEq
-          (Filter.Eventually.of_forall fun _ ↦ rfl) using 1
-      simpa [G] using hmain.deriv
+          2 * K * Real.exp (2 * K * s) * (n / 2) - eps := hGder.deriv
     have hder : HasDerivAt (fun τ' : ℝ => G eps τ' x₀)
-        (deriv (fun τ' : ℝ => G eps τ' x₀) s) s := by
-      have hlin : HasDerivAt (fun τ' : ℝ => τ' * F τ' x₀)
-          (F s x₀ + s * deriv (fun τ' : ℝ => F τ' x₀) s) s := by
-        convert ((hasDerivAt_id s).mul hFsmooth.hasDerivAt).congr_of_eventuallyEq
-          (Filter.Eventually.of_forall fun _ ↦ rfl) using 1
-        all_goals first | rfl | (simp only [id_eq]; ring)
-      have hexp : HasDerivAt (fun τ' : ℝ => Real.exp (2 * K * τ') * (n / 2))
-          (2 * K * Real.exp (2 * K * s) * (n / 2)) s := by
-        have hdexp : HasDerivAt (fun τ' : ℝ => Real.exp (2 * K * τ')) (Real.exp (2 * K * s) *
-          (2 * K)) s := by
-          have hinner : HasDerivAt (fun τ' : ℝ => 2 * K * τ') (2 * K) s := by
-            convert ((hasDerivAt_const s (2 * K)).mul (hasDerivAt_id s)).congr_of_eventuallyEq
-              (Filter.Eventually.of_forall fun _ ↦ rfl) using 1
-            all_goals first | rfl | ring
-          exact ((Real.hasDerivAt_exp (2 * K * s)).comp s hinner).congr_of_eventuallyEq
-            (Filter.Eventually.of_forall fun _ ↦ rfl)
-        convert hdexp.mul (hasDerivAt_const s (n / 2)) using 1
-        all_goals first | rfl | ring
-      have hconst : HasDerivAt (fun τ' : ℝ => eps * τ') eps s := by
-        simpa using (hasDerivAt_id s).const_mul eps
-      have hmain : HasDerivAt (fun τ' : ℝ => τ' * F τ' x₀ - Real.exp (2 * K * τ') *
-        (n / 2) - eps * τ')
-          (F s x₀ + s * deriv (fun τ' : ℝ => F τ' x₀) s -
-            2 * K * Real.exp (2 * K * s) * (n / 2) - eps) s := by
-        convert ((hlin.sub hexp).sub hconst).congr_of_eventuallyEq
-          (Filter.Eventually.of_forall fun _ ↦ rfl) using 1
-      simpa [G, hval] using hmain
+        (deriv (fun τ' : ℝ => G eps τ' x₀) s) s :=
+      hGder.differentiableAt.hasDerivAt
     have htime : 0 ≤ deriv (fun τ' : ℝ => G eps τ' x₀) s :=
       deriv_nonneg_at_right_endpoint_of_isMaxOn_Icc hspos hzmax hder
-    have hxmax : IsLocalMax (G eps s) x₀ := by
-      exact Filter.Eventually.of_forall (fun y => hmax' (s, y) ⟨⟨hsx.1.1, hsx.1.2⟩, trivial⟩)
-    have hF_s : ContMDiff I 𝓘(ℝ, ℝ) ∞ (F s) := hFslice s hsreg
-    have hslice_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (G eps s) := by
-      have hmain : ContMDiff I 𝓘(ℝ, ℝ) ∞
-          (fun y : M => s * F s y - Real.exp (2 * K * s) * (n / 2) - eps * s) := by
-        exact ((contMDiff_const.mul hF_s).sub contMDiff_const).sub
-          (contMDiff_const.mul contMDiff_const)
-      simpa [G] using hmain
-    have hlap : laplacianAt (I := I) Gfam s (G eps s) x₀ ≤ 0 := by
-      exact laplacianAt_nonpos_at_spatial_max (I := I) Gfam s hxmax hslice_smooth
-    have hgrad : gradientFun (I := I) g (G eps s) x₀ = 0 :=
-      gradientFun_eq_zero_of_isLocalMax (I := I) g hxmax
-        (hslice_smooth.mdifferentiableAt (x := x₀) (by simp))
-    have hgradF : gradientFun (I := I) g (F s) x₀ = 0 := by
-      have hFslice_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (F s) := hF_s
-      have hFslice_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) (F s) x₀ :=
-        hFslice_cd.mdifferentiableAt (x := x₀) (by norm_num)
-      have hsmul : gradientFun (I := I) g (fun y : M => s * F s y) x₀ =
-          s • gradientFun (I := I) g (F s) x₀ := by
-        exact gradientFun_const_smul (I := I) g s hFslice_mdiff
-      have hsmul_cd : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y : M => s * F s y) x₀ :=
-        (contMDiff_const.mul hFslice_cd).mdifferentiableAt (x := x₀) (by norm_num)
-      have hconst_cd : MDifferentiableAt I 𝓘(ℝ, ℝ)
-          (fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s) x₀ :=
-        (contMDiff_const (n := ∞) : ContMDiff I 𝓘(ℝ, ℝ) ∞
-          (fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s)).mdifferentiableAt
-          (x := x₀) (by norm_num)
-      have hGfun : (G eps s) = fun y : M => s * F s y - (Real.exp (2 * K * s) *
-        (n / 2) + eps * s) := by
-        funext y
-        simp [G]
-        ring
-      have hgrad' : gradientFun (I := I) g (G eps s) x₀ = 0 := hgrad
-      rw [hGfun] at hgrad'
-      have hsub := gradientFun_sub (I := I) g hsmul_cd hconst_cd
-      have hcst : gradientFun (I := I) g (fun _ : M => Real.exp (2 * K * s) *
-        (n / 2) + eps * s) x₀ = 0 :=
-        gradientFun_const (I := I) g (Real.exp (2 * K * s) * (n / 2) + eps * s) x₀
-      rw [hsub, hcst, hsmul] at hgrad'
-      have hsmul0 : s • gradientFun (I := I) g (F s) x₀ = 0 := by
-        exact sub_eq_zero.mp hgrad'
-      exact (smul_eq_zero.mp hsmul0).resolve_left (ne_of_gt hspos)
-    have hF_slice_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (F s) := hF_s
-    have hN_slice_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (N s) := hNslice s hsreg
-    have hq_slice_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => liYauQuantity g f s y) := hqslice s hsreg
-    have hgradq : gradientFun (I := I) g (fun y : M => liYauQuantity g f s y) x₀ =
-        (1 - Real.exp (-(2 * K) * s)) • gradientFun (I := I) g (N s) x₀ := by
-      have hqN : (fun y : M => liYauQuantity g f s y) =
-          (fun y : M => F s y + (1 - Real.exp (-(2 * K) * s)) * N s y) := by
-        funext y
-        simp [F, N, liYauQuantity]
-        ring
-      have hqN' : (fun y : M => liYauQuantity g f s y) =
-          (fun y : M => F s y + (1 - Real.exp (-(2 * K) * s)) * N s y) := hqN
-      rw [hqN']
-      have hsmulN : gradientFun (I := I) g
-            ((fun _ : M => (1 - Real.exp (-(2 * K) * s))) * N s) x₀ =
-          (1 - Real.exp (-(2 * K) * s)) • gradientFun (I := I) g (N s) x₀ := by
-        have hfun : ((fun _ : M => (1 - Real.exp (-(2 * K) * s))) * N s) =
-            (fun y : M => (1 - Real.exp (-(2 * K) * s)) • N s y) := by
-          funext y
-          simp [smul_eq_mul]
-        rw [hfun]
-        exact gradientFun_const_smul (I := I) g (1 - Real.exp (-(2 * K) * s))
-          (hN_slice_cd.mdifferentiableAt (x := x₀) (by norm_num))
-      have hfun_eq : (fun y : M => F s y + (1 - Real.exp (-(2 * K) * s)) * N s y) =
-          (fun y : M => F s y + ((fun _ : M => (1 - Real.exp (-(2 * K) * s))) * N s) y) := by
-        funext y
-        rfl
-      rw [hfun_eq]
-      rw [DifferentialGeometry.Geometry.Operator.gradientFun_add (I := I) g
-        (hF_slice_cd.mdifferentiableAt (x := x₀) (by norm_num))
-        ((contMDiff_const.mul hN_slice_cd).mdifferentiableAt (x := x₀) (by norm_num)), hgradF,
-          hsmulN]
-      simp
+    have hxmaxF : IsLocalMax (F s) x₀ := by
+      refine Filter.Eventually.of_forall fun z => ?_
+      have hmaxF := hmax' (s, z) ⟨⟨hsx.1.1, hsx.1.2⟩, trivial⟩
+      change s * F s z - Real.exp (2 * K * s) * (n / 2) - eps * s ≤
+        s * F s x₀ - Real.exp (2 * K * s) * (n / 2) - eps * s at hmaxF
+      exact (mul_le_mul_iff_right₀ hspos).mp ((sub_le_sub_iff_right _).mp
+        ((sub_le_sub_iff_right _).mp hmaxF))
+    have hF_s_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (F s) := hFslice s hsreg
+    have hlap : Family.laplacianAt (I := I) Gfam s (F s) x₀ ≤ 0 :=
+      Family.laplacianAt_nonpos_at_spatial_max (I := I) Gfam s hxmaxF hF_s_cd
+    have hgradF : gradientFun (I := I) g (F s) x₀ = 0 :=
+      gradientFun_eq_zero_of_isLocalMax (I := I) g hxmaxF
+        (hF_s_cd.mdifferentiableAt (x := x₀) (by simp))
     let c2 : ℝ := -(2 * K)
-    have hFqN : ∀ τ' : ℝ, F τ' x₀ =
-        liYauQuantity g f τ' x₀ - (1 - Real.exp (c2 * τ')) * N τ' x₀ := by
-      intro τ'
-      simp [F, N, liYauQuantity, c2]
-      ring
-    have hFtime : deriv (fun τ' : ℝ => F τ' x₀) s =
-        deriv (fun τ' : ℝ => liYauQuantity g f τ' x₀) s -
-          (1 - Real.exp (c2 * s)) * deriv (fun τ' : ℝ => N τ' x₀) s +
-          c2 * Real.exp (c2 * s) * N s x₀ := by
-      have hq_t : DifferentiableAt ℝ (fun τ' : ℝ => liYauQuantity g f τ' x₀) s :=
-        hqTimeDiff s hsreg x₀
-      have hN_t : DifferentiableAt ℝ (fun τ' : ℝ => N τ' x₀) s :=
-        hNTimeDiff s hsreg x₀
-      have hprod : HasDerivAt (fun τ' : ℝ => (1 - Real.exp (c2 * τ')) * N τ' x₀)
-          ((-(c2 * Real.exp (c2 * s))) * N s x₀ +
-            (1 - Real.exp (c2 * s)) * deriv (fun τ' : ℝ => N τ' x₀) s) s := by
-        have hlin : HasDerivAt (fun τ' : ℝ => c2 * τ') c2 s := by
-          convert ((hasDerivAt_const s c2).mul (hasDerivAt_id s)).congr_of_eventuallyEq
-            (Filter.Eventually.of_forall fun _ ↦ rfl) using 1
-          all_goals first | rfl | ring
-        have hdexp : HasDerivAt (fun τ' : ℝ => Real.exp (c2 * τ'))
-            (Real.exp (c2 * s) * c2) s := by
-          exact ((Real.hasDerivAt_exp (c2 * s)).comp s hlin).congr_of_eventuallyEq
-            (Filter.Eventually.of_forall fun _ ↦ rfl)
-        have hcoefd : HasDerivAt (fun τ' : ℝ => 1 - Real.exp (c2 * τ'))
-            (-(Real.exp (c2 * s) * c2)) s := by
-          convert ((hasDerivAt_const s (1 : ℝ)).sub hdexp).congr_of_eventuallyEq
-            (Filter.Eventually.of_forall fun _ ↦ rfl) using 1
-          all_goals first | rfl | ring
-        have hval : (-(c2 * Real.exp (c2 * s))) * N s x₀ +
-              (1 - Real.exp (c2 * s)) * deriv (fun τ' : ℝ => N τ' x₀) s =
-            (-(Real.exp (c2 * s) * c2)) * N s x₀ +
-              (1 - Real.exp (c2 * s)) * deriv (fun τ' : ℝ => N τ' x₀) s := by
-          ring_nf
-        rw [hval]
-        exact hcoefd.mul hN_t.hasDerivAt
-      have hF_deriv : HasDerivAt (fun τ' : ℝ => F τ' x₀)
-          (deriv (fun τ' : ℝ => liYauQuantity g f τ' x₀) s -
-            ((-(c2 * Real.exp (c2 * s))) * N s x₀ +
-              (1 - Real.exp (c2 * s)) * deriv (fun τ' : ℝ => N τ' x₀) s)) s := by
-        have hq_d : HasDerivAt (fun τ' : ℝ => liYauQuantity g f τ' x₀)
-            (deriv (fun τ' : ℝ => liYauQuantity g f τ' x₀) s) s := hq_t.hasDerivAt
-        have hfun_eq : (fun τ' : ℝ => F τ' x₀) =
-            (fun τ' : ℝ => liYauQuantity g f τ' x₀ - (1 - Real.exp (c2 * τ')) * N τ' x₀) := by
-          funext τ'
-          exact hFqN τ'
-        rw [hfun_eq]
-        exact hq_d.sub hprod
-      convert hF_deriv.deriv using 1; ring
-    have hF_s_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (F s) := hF_slice_cd
-    have hlapF : laplacianAt (I := I) Gfam s (F s) x₀ =
-        laplacianAt (I := I) Gfam s (fun y : M => liYauQuantity g f s y) x₀ -
-          (1 - Real.exp (c2 * s)) * laplacianAt (I := I) Gfam s (N s) x₀ := by
-      have hqF : (F s) = fun y : M => liYauQuantity g f s y - (1 - Real.exp (c2 * s)) * N s y := by
-        funext y
-        simp [F, N, liYauQuantity, c2]
-        ring
-      rw [hqF]
-      have hconst_smooth : ContMDiff I 𝓘(ℝ,
-        ℝ) ∞ (fun _ : M => 1 - Real.exp (c2 * s)) := contMDiff_const
-      have hconst_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun _ : M => 1 - Real.exp (c2 * s)) x₀ :=
-        hconst_smooth.mdifferentiableAt (x := x₀) (by norm_num)
-      have hN_s_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) (N s) x₀ :=
-        hN_slice_cd.mdifferentiableAt (x := x₀) (by norm_num)
-      have hsmulNlap : laplacianAt (I := I) Gfam s (fun y : M => (1 - Real.exp
-        (c2 * s)) * N s y) x₀ =
-          (1 - Real.exp (c2 * s)) * laplacianAt (I := I) Gfam s (N s) x₀ := by
-        have hfun : (fun y : M => (1 - Real.exp (c2 * s)) * N s y) =
-            (fun y : M => (1 - Real.exp (c2 * s)) • N s y) := by
-          funext y
-          simp [smul_eq_mul]
-        rw [hfun]
-        have hsmul := laplacianAt_smul (I := I) Gfam s (1 - Real.exp (c2 * s))
-          (fun y : M => hN_slice_cd.mdifferentiableAt (x := y) (by norm_num))
-          (gradientFun_mdiffAt (I := I) (Gfam.metric s) hN_slice_cd x₀)
-        exact hsmul
-      have hsub := laplacianAt_sub (I := I) Gfam s
-        (f := fun y : M => liYauQuantity g f s y)
-        (h := fun y : M => (1 - Real.exp (c2 * s)) * N s y)
-        (x := x₀)
-        (fun y : M => hq_slice_cd.mdifferentiableAt (x := y) (by norm_num))
-        (fun y : M => (contMDiff_const.mul hN_slice_cd).mdifferentiableAt (x := y) (by norm_num))
-        (gradientFun_mdiffAt (I := I) (Gfam.metric s) hq_slice_cd x₀)
-        (gradientFun_mdiffAt (I := I) (Gfam.metric s) (contMDiff_const.mul hN_slice_cd) x₀)
-      rw [hsub, hsmulNlap]
-    have hFle : deriv (fun τ' : ℝ => F τ' x₀) s - laplacianAt (I := I) Gfam s (F s) x₀ ≤
+    have hFle : deriv (fun τ' : ℝ => F τ' x₀) s - Family.laplacianAt (I := I) Gfam s (F s) x₀ ≤
         -(2 / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2 := by
-      have hconn : Gfam.connection s = LeviCivita (Gfam.metric s) := by
-        simp [Gfam]
-      have hlapF_slice : laplacianAt (I := I) Gfam s (F s) x₀ =
-          laplacianOfSmooth (I := I) g (hF_s_cd) x₀ := by
+      have hconn : Gfam.connection s = leviCivitaConnection (Gfam.metric s) := rfl
+      have hlapF_slice : Family.laplacianAt (I := I) Gfam s (F s) x₀ =
+          LiYau.laplacianOfSmooth (I := I) g (hF_s_cd) x₀ := by
         rw [laplacianAt_eq_delta (I := I) Gfam s hF_s_cd hconn]
       have h := hamiltonF_evolution_inequality_of_ricci_lower_bound (I := I) (M := M) (D := D) g
         hRic u hu hslice hlogslice hpos hpde hqOn hqslice hNOn hNslice hFslice
           (s := s) hsreg x₀ hgradF
       rw [hlapF_slice]
       exact h
-    have hlapG : laplacianAt (I := I) Gfam s (G eps s) x₀ =
-        s * laplacianAt (I := I) Gfam s (F s) x₀ := by
-      have hGdef : (G eps s) = fun y : M => s • F s y - (Real.exp (2 * K * s) *
-        (n / 2) + eps * s) := by
-        funext y
-        simp [G]
-        ring
-      have hconn : Gfam.connection s = LeviCivita (Gfam.metric s) := by
-        simp [Gfam]
-      have hcq : laplacianAt (I := I) Gfam s
-          (fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s) x₀ = 0 := by
-        rw [laplacianAt_eq_delta (I := I) Gfam s contMDiff_const hconn]
-        exact Δ_g_const (I := I) g (Real.exp (2 * K * s) * (n / 2) + eps * s) x₀
-      have hscd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => s • F s y) := by
-        rw [show (fun y : M ↦ s • F s y) = (fun _ : M ↦ s) * F s by
-          funext y
-          simp only [smul_eq_mul, Pi.mul_apply]]
-        exact contMDiff_const.mul hF_s_cd
-      have hsub_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞
-          (fun y : M => s • F s y - (Real.exp (2 * K * s) * (n / 2) + eps * s)) :=
-        hscd.sub contMDiff_const
-      have hdiff : laplacianAt (I := I) Gfam s
-          (fun y : M => s • F s y - (Real.exp (2 * K * s) * (n / 2) + eps * s)) x₀ =
-          laplacianAt (I := I) Gfam s (s • F s) x₀ - laplacianAt (I := I) Gfam s
-            (fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s) x₀ := by
-        exact laplacianAt_sub (I := I) Gfam s
-          (f := fun y : M => s • F s y)
-          (h := fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s)
-          (x := x₀)
-          (fun y : M => hscd.mdifferentiableAt (x := y) (by norm_num))
-          (fun y : M => (contMDiff_const : ContMDiff I 𝓘(ℝ, ℝ) ∞
-            (fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s)).mdifferentiableAt (x := y)
-              (by norm_num))
-          (gradientFun_mdiffAt (I := I) (Gfam.metric s) hscd x₀)
-          (gradientFun_mdiffAt (I := I) (Gfam.metric s) (contMDiff_const : ContMDiff I 𝓘(ℝ, ℝ) ∞
-            (fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s)) x₀)
-      have hlapS : laplacianAt (I := I) Gfam s (s • F s) x₀ =
-          s * laplacianAt (I := I) Gfam s (F s) x₀ := by
-        exact laplacianAt_smul (I := I) Gfam s s
-          (fun y => hF_s_cd.mdifferentiableAt (x := y) (by simp))
-          (gradientFun_mdiffAt (I := I) (Gfam.metric s) hF_s_cd x₀)
-      rw [hGdef, hdiff, hcq, hlapS]
-      ring
-    have hineq : deriv (fun τ' : ℝ => G eps τ' x₀) s - laplacianAt (I := I) Gfam s (G eps s) x₀ ≤
+    have hineq : deriv (fun τ' : ℝ => G eps τ' x₀) s -
+        s * Family.laplacianAt (I := I) Gfam s (F s) x₀ ≤
         F s x₀ - (2 * s / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2 -
           2 * K * Real.exp (2 * K * s) * (n / 2) - eps := by
-      rw [hval, hlapG]
-      have hlin2 : s * (deriv (fun τ' : ℝ => F τ' x₀) s - laplacianAt (I := I) Gfam s (F s) x₀) ≤
+      rw [hval]
+      have hlin2 : s * (deriv (fun τ' : ℝ => F τ' x₀) s - Family.laplacianAt (I := I) Gfam s (F s) x₀) ≤
           s * (-(2 / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2) :=
         mul_le_mul_of_nonneg_left hFle hspos.le
       have hrewrite : s * (-(2 / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2) =
           -((2 * s / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2) := by ring
       rw [hrewrite] at hlin2
-      linarith
+      linarith only [hlin2]
     have hnonneg : 0 ≤ deriv (fun τ' : ℝ => G eps τ' x₀) s -
-        laplacianAt (I := I) Gfam s (G eps s) x₀ := by
-      linarith [htime, hlap]
+        s * Family.laplacianAt (I := I) Gfam s (F s) x₀ :=
+      sub_nonneg.mpr ((mul_nonpos_of_nonneg_of_nonpos hspos.le hlap).trans htime)
     have hneg : F s x₀ - (2 * s / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2 -
         2 * K * Real.exp (2 * K * s) * (n / 2) - eps < 0 := by
-      have hGpos' : 0 < s * F s x₀ - Real.exp (2 * K * s) * (n / 2) - eps * s := by
-        simpa [G] using hmpos
-      have hNge : 0 ≤ N s x₀ := metric_inner_nonneg g x₀ (gradientFun (I := I) g (f s) x₀)
-      have hcoef : 0 ≤ 1 - Real.exp (c2 * s) := by
-        have hc2le : c2 * s ≤ 0 := by
-          dsimp [c2]
-          exact mul_nonpos_of_nonpos_of_nonneg (by linarith) hspos.le
-        exact sub_nonneg.mpr (Real.exp_le_one_iff.mpr hc2le)
-      have hqeq : liYauQuantity g f s x₀ = F s x₀ + (1 - Real.exp (c2 * s)) * N s x₀ := by
-        have h := hFqN s
-        linarith
+      have hGpos' : 0 < s * F s x₀ - Real.exp (2 * K * s) * (n / 2) - eps * s := hmpos
+      have hNge : 0 ≤ N s x₀ := metric_inner_self_nonneg g x₀ (gradientFun (I := I) g (f s) x₀)
+      have hc2le : c2 * s ≤ 0 := by
+        dsimp [c2]
+        exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (mul_nonneg (by norm_num) hK))
+          hspos.le
       have hFq : F s x₀ ≤ liYauQuantity g f s x₀ := by
-        rw [hqeq]
-        have hprod : 0 ≤ (1 - Real.exp (c2 * s)) * N s x₀ := mul_nonneg hcoef hNge
-        linarith
+        change Real.exp (c2 * s) * N s x₀ - deriv (fun σ : ℝ => f σ x₀) s ≤
+          N s x₀ - deriv (fun σ : ℝ => f σ x₀) s
+        exact sub_le_sub_right (mul_le_of_le_one_left hNge (Real.exp_le_one_iff.mpr hc2le)) _
       exact hamilton_strict_neg_of_slab_positivity heps hspos hn_pos hK (by rfl) hGpos' hFq
     exact (lt_irrefl (0 : ℝ))
       (lt_of_le_of_lt (le_trans hnonneg hineq) hneg)
-  simpa [G, F, N, f, n] using hG_nonpos eps heps
+  exact hG_nonpos eps heps
 
 omit [SigmaCompactSpace M] in
 theorem heat_solution_hamilton_differential_harnack_of_ricci_lower_bound_on
     [CompactSpace M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M) {K : ℝ} (hK : 0 ≤ K)
     (hRic : ∀ x v, -K * g.inner x v v ≤ ricciTensor (I := I) g x v v)
     (u : ℝ → M → ℝ)
@@ -1254,13 +966,13 @@ theorem heat_solution_hamilton_differential_harnack_of_ricci_lower_bound_on
       Real.exp (2 * K * t) * (deriv (fun s => u s x) t / u t x) ≤
         Real.exp (4 * K * t) * (Module.finrank ℝ E : ℝ) / (2 * t) := by
   classical
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
-    stationaryMetricFamily (I := I) (M := M) g
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
+    DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g
   have hGmetric : ∀ t : ℝ, G.metric t = g := by
     intro t
     dsimp [G]
     rfl
-  have hGconn : ∀ t : ℝ, G.connection t = LeviCivita (G.metric t) := by
+  have hGconn : ∀ t : ℝ, G.connection t = leviCivitaConnection (G.metric t) := by
     intro t
     dsimp [G]
     rfl
@@ -1290,15 +1002,15 @@ theorem heat_solution_hamilton_differential_harnack_of_ricci_lower_bound_on
     exact (hqat.comp (x := x) (contMDiffAt_const.prodMk contMDiffAt_id))
   have hpd_all : ∀ (τ : ℝ) (hτ : τ ∈ D.regular) (x : M),
       HasDerivAt (fun s => u s x)
-        (laplacianOfSmooth (I := I) g (hu.sliceSmooth τ (D.regular_subset hτ)) x) τ := by
+        (LiYau.laplacianOfSmooth (I := I) g (hu.sliceSmooth τ (D.regular_subset hτ)) x) τ := by
     intro τ hτ x
     have heq := hu.equation τ hτ x
-    have hbridge : laplacianAt (I := I) G τ (u τ) x =
-        laplacianOfSmooth (I := I) g (hu.sliceSmooth τ (D.regular_subset hτ)) x := by
+    have hbridge : Family.laplacianAt (I := I) G τ (u τ) x =
+        LiYau.laplacianOfSmooth (I := I) g (hu.sliceSmooth τ (D.regular_subset hτ)) x := by
       rw [laplacianAt_eq_delta (I := I) G τ (hu.sliceSmooth τ (D.regular_subset hτ))
         (hGconn τ) x]
       rw [hGmetric τ]
-    have heq0 : HasDerivAt (fun s => u s x) (laplacianAt (I := I) G τ (u τ) x) τ := by
+    have heq0 : HasDerivAt (fun s => u s x) (Family.laplacianAt (I := I) G τ (u τ) x) τ := by
       simpa using heq
     exact heq0.congr_deriv hbridge
   let N : ℝ → M → ℝ := fun s y => g.inner y (gradientFun (I := I) g (f s) y)
@@ -1494,14 +1206,14 @@ theorem heat_solution_hamilton_differential_harnack_of_ricci_lower_bound
       Real.exp (2 * K * t) * (deriv (fun s => u s x) t / u t x) ≤
         Real.exp (4 * K * t) * (Module.finrank ℝ E : ℝ) / (2 * t) := by
   classical
-  let D : RealTimeInterval := RealTimeInterval.univ 0
-  let Gfam : MetricConnectionFamily (I := I) (M := M) ℝ :=
-    stationaryMetricFamily (I := I) (M := M) g
+  let D : TimeInterval.RealTimeInterval := TimeInterval.RealTimeInterval.univ 0
+  let Gfam : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
+    DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g
   have hGmetric : ∀ τ : ℝ, τ ∈ D.carrier → Gfam.metric τ = g := by
     intro τ hτ
     dsimp [Gfam]
     rfl
-  have hGconn : ∀ τ : ℝ, τ ∈ D.carrier → Gfam.connection τ = LeviCivita (Gfam.metric τ) := by
+  have hGconn : ∀ τ : ℝ, τ ∈ D.carrier → Gfam.connection τ = leviCivitaConnection (Gfam.metric τ) := by
     intro τ hτ
     dsimp [Gfam]
     rfl
@@ -1516,16 +1228,16 @@ theorem heat_solution_hamilton_differential_harnack_of_ricci_lower_bound
         contMDiff_iff_contDiff.mp (hu.comp (contMDiff_id.prodMk contMDiff_const))
       have hder : HasDerivAt (fun s => u s x) (deriv (fun s => u s x) τ) τ :=
         (ContDiff.differentiable hslice_cd (by norm_num) τ).hasDerivAt
-      have hlap : laplacianAt (I := I) Gfam τ (u τ) x =
+      have hlap : Family.laplacianAt (I := I) Gfam τ (u τ) x =
           ΔG (I := I) g (smoothScalarSlice (I := I) g u hu τ).toContMDiffMap x := by
-        change laplacianAt (I := I) Gfam τ (smoothScalarSlice (I := I) g u hu τ).toFun x =
+        change Family.laplacianAt (I := I) Gfam τ (smoothScalarSlice (I := I) g u hu τ).toFun x =
           ΔG (I := I) g
             ⟨(smoothScalarSlice (I := I) g u hu τ).toFun,
               (smoothScalarSlice (I := I) g u hu τ).smooth⟩ x
         rw [laplacianAt_eq_delta (I := I) Gfam τ (smoothScalarSlice (I := I) g u hu τ).smooth
           (hGconn τ hτ) x]
         rw [hGmetric τ hτ]
-      have hderiv : deriv (fun s => u s x) τ = laplacianAt (I := I) Gfam τ (u τ) x := by
+      have hderiv : deriv (fun s => u s x) τ = Family.laplacianAt (I := I) Gfam τ (u τ) x := by
         rw [hpde τ x, ← hlap]
       apply hder.congr_deriv
       rw [hderiv, zero_mul, add_zero]
@@ -1538,7 +1250,7 @@ theorem heat_solution_hamilton_differential_harnack_of_ricci_lower_bound
     have hqOn : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M => liYauQuantity g f p.1 p.2) univ := by
       simpa [f, D,
-        RealTimeInterval.univ] using liYauQuantity_contMDiff (I := I) (M := M)
+        TimeInterval.RealTimeInterval.univ] using liYauQuantity_contMDiff (I := I) (M := M)
         (D := D) g u hu.contMDiffOn
         (fun τ hτ => hu.comp (contMDiff_const.prodMk contMDiff_id)) (fun τ hτ x => hpos τ x)
     simpa [f] using contMDiffOn_univ.mp hqOn

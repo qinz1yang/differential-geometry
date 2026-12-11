@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubdivision
-import Mathlib.Algebra.BigOperators.Field
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Algebra.BigOperators.Field
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubdivision
+
+public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision
 
 open Set
 open scoped BigOperators
@@ -11,7 +15,7 @@ variable {ι E : Type*} [DecidableEq ι] [AddCommGroup E] [Module ℝ E]
 omit [DecidableEq ι] in
 theorem exists_faceChain_of_weights (v : ι → E) (s : Finset ι) (a : ι → ℝ)
     (ha : ∀ i ∈ s, 0 ≤ a i) (hasum : ∑ i ∈ s, a i = 1) :
-    ∃ C : Finset (Finset ι), C.Nonempty ∧ isFaceChain C ∧
+    ∃ C : Finset (Finset ι), C.Nonempty ∧ Coordinates.isFaceChain C ∧
       (∀ t ∈ C, t ⊆ s) ∧ (∑ i ∈ s, a i • v i) ∈ convexHull ℝ (chainCentroids v C : Set E) := by
   classical
   induction s using Finset.strongInductionOn generalizing a with
@@ -32,7 +36,7 @@ theorem exists_faceChain_of_weights (v : ι → E) (s : Finset ι) (a : ι → �
         _ = 1 := hasum
     have hcard : (s.card : ℝ) ≠ 0 := by exact_mod_cast (Finset.card_pos.mpr hs).ne'
     have hcent : η • s.centroid ℝ v = ∑ j ∈ s, c • v j := by
-      rw [centroid_eq_card_inv_smul_sum s hs v, smul_smul, ← Finset.smul_sum]
+      rw [Coordinates.centroid_eq_card_inv_smul_sum s hs v, smul_smul, ← Finset.smul_sum]
       congr 1
       dsimp [η]
       field_simp
@@ -72,7 +76,7 @@ theorem exists_faceChain_of_weights (v : ι → E) (s : Finset ι) (a : ι → �
         simp only [c, sub_self, sub_zero]
         exact div_self hpos.ne'
       obtain ⟨C, hCne, hC, hCs, hCx⟩ := ih (s.erase i) (Finset.erase_ssubset hi) b hb hbsum
-      have hchain : isFaceChain (insert s C) := by
+      have hchain : Coordinates.isFaceChain (insert s C) := by
         constructor
         · intro t ht
           rcases Finset.mem_insert.mp ht with hts | ht
@@ -135,4 +139,4 @@ theorem barycentricSimplex_space_eq (V : Finset E)
   change (barycentricComplex (Subtype.val : V → E) hV).space = _
   rw [barycentricComplex_space_eq, hr]
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision

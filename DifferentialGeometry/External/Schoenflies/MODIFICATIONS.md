@@ -255,3 +255,98 @@ the vendor predicate and its methods were renamed from `Graph.IsBridge` to
 `Graph.IsCycleBridge`; the cycle proofs, all other graph declarations, and
 their statements are unchanged. The compatibility rename preserves the
 original copyright and author headers and introduces no linter suppression.
+
+### 2026-12-06 — Lean 4.36.0 / Mathlib v4.36.0 migration
+
+**Files** (each carries a change notice at its top):
+- `ArcCollars.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `ArcComplement.lean`: writes sets in set-builder notation (`Set` is a structure in Mathlib v4.36.0); adjusts proof steps to the changed lemma forms
+- `ArcComplementPrep.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `BoundaryContinuity.lean`: elaborates some arguments with `by exact` against their expected type; adjusts proof steps to the changed lemma forms
+- `CommonSubdivision.lean`: adjusts proof steps to the changed lemma forms
+- `Concatenate.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `FiniteTransfer.lean`: writes sets in set-builder notation (`Set` is a structure in Mathlib v4.36.0); annotates membership binders of subset / maps-to arguments
+- `Graph/Drawing.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `GridAttach.lean`: follows Mathlib v4.36.0 renamings / API replacements `mem_biUnion` → `mem_iUnion₂_of_mem`
+- `InitialPair.lean`: imports `Mathlib.Basic.FunLike.Basic`, `Mathlib.Basic.FunLike.Equiv` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses); adjusts proof steps to the changed lemma forms
+- `LimitMap.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `Line.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `Parity.lean`: follows Mathlib v4.36.0 renamings / API replacements `Set.mem_biUnion` → `Set.mem_iUnion₂_of_mem`
+- `PolygonalCrosscut.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `RefinementStars.lean`: elaborates some arguments with `by exact` against their expected type; adjusts proof steps to the changed lemma forms
+- `SimpleArc.lean`: follows Mathlib v4.36.0 renamings / API replacements `mem_biUnion` → `mem_iUnion₂_of_mem`; elaborates some arguments with `by exact` against their expected type; adjusts proof steps to the changed lemma forms
+- `SkeletonAccess.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `SkeletonLocal.lean`: adjusts proof steps to the changed lemma forms
+- `Strip.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `StripConnected.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `StripConstants.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+
+**Change**: adapted to Lean 4.36.0 and Mathlib v4.36.0 (the project's move from Lean 4.35.0 and the Mathlib release it pinned). Proofs were repaired for the changed Mathlib API; no theorem, definition or mathematical argument was changed in meaning.
+Declaration headers re-expressed for the new API, with the same statement (a renamed Mathlib constant, `noncomputable`, or the new `End` / `RingHom.id` forms):
+- `ArcCollars.lean`, `trimmed(+noncomputable)`
+- `ArcCollars.lean`, `blockL(+noncomputable)`
+- `ArcCollars.lean`, `blockR(+noncomputable)`
+- `ArcCollars.lean`, `tube(+noncomputable)`
+- `ArcCollars.lean`, `sectorL(+noncomputable)`
+- `ArcCollars.lean`, `sectorR(+noncomputable)`
+- `ArcCollars.lean`, `chainL(+noncomputable)`
+- `ArcCollars.lean`, `chainR(+noncomputable)`
+- `ArcCollars.lean`, `sideL(+noncomputable)`
+- `ArcCollars.lean`, `sideR(+noncomputable)`
+- `ArcCollars.lean`, `nbhd(+noncomputable)`
+- `ArcCollars.lean`, `collar(+noncomputable)`
+- `ArcComplementPrep.lean`, `subarcCell(+noncomputable)`
+- `Concatenate.lean`, `lowerHalf(+noncomputable)`
+- `Concatenate.lean`, `upperHalf(+noncomputable)`
+- `Graph/Drawing.lean`, `face(+noncomputable)`
+- `LimitMap.lean`, `tgtStar(+noncomputable)`
+- `LimitMap.lean`, `srcStar(+noncomputable)`
+- `LimitMap.lean`, `preStar(+noncomputable)`
+- `Line.lean`, `line(+noncomputable)`
+- `PolygonalCrosscut.lean`, `farRegion(+noncomputable)`
+- `SkeletonAccess.lean`, `localSectors(+noncomputable)`
+- `Strip.lean`, `cone(+noncomputable)`
+- `Strip.lean`, `blockL(+noncomputable)`
+- `Strip.lean`, `blockR(+noncomputable)`
+- `Strip.lean`, `sectorL(+noncomputable)`
+- `Strip.lean`, `sectorR(+noncomputable)`
+- `Strip.lean`, `sideL(+noncomputable)`
+- `Strip.lean`, `sideR(+noncomputable)`
+- `Strip.lean`, `nbhd(+noncomputable)`
+- `StripConnected.lean`, `pieceL(+noncomputable)`
+- `StripConnected.lean`, `pieceR(+noncomputable)`
+- `StripConnected.lean`, `tube(+noncomputable)`
+- `StripConstants.lean`, `trimmed(+noncomputable)`
+Statements whose meaning changes: none. Original copyright, license headers, NOTICE and attribution are unchanged.
+
+### 2026-12-08 — structure parameters that no field uses (rc7)
+
+Unused structure parameters are removed (owner decision 2026-12-08); call sites drop the argument. No statement changes meaning.
+- `CrosscutEncloses.lean`, `CrosscutEnclosesOff`: the argument `v` of `IsCycleCrosscut` dropped
+- `CrosscutExists.lean`, `exists_isCycleCrosscut`: the argument `v` of `IsCycleCrosscut` dropped
+- `OuterChain.lean`, `IsCycleCrosscut`: parameter `v` removed
+- `OuterChain.lean`, `CrosscutExists`: the argument `v` of `IsCycleCrosscut` dropped
+- `OuterChain.lean`, `exists_spliced_cycles`: the argument `v` of `IsCycleCrosscut` dropped
+
+### 2026-12 — `JoinedCrosscutOverlayRelabeling` without the index `w` (owner decision "该删的都删")
+
+`SourceJoining.lean`: the structure `JoinedCrosscutOverlayRelabeling` no longer takes the auxiliary relabelling
+`w : Q.CrosscutOverlayRelabeling J p s epsilon extra` as a parameter. No field read it, so its parameters are now those of the joined
+overlay its fields describe: `Q.JoinedCrosscutOverlayRelabeling J p s epsilon extra joins`. This mirrors
+`Q.CrosscutOverlayRelabeling J p s epsilon extra`. Statements whose conclusion or proof compares the joined graph with the old
+relabelled overlay take `w` as an explicit argument, so `∀ {w} (u : JoinedCrosscutOverlayRelabeling w joins), P u w` becomes
+`∀ (w) (u : Q.JoinedCrosscutOverlayRelabeling J p s epsilon extra joins), P u w`. The meaning is unchanged, since every `u` came with
+its `w` before and every pair `(w, u)` is quantified now. Conclusions are unchanged.
+- `JoinedCrosscutOverlayRelabeling`: parameter `w` removed; parameters `Q J p s epsilon extra joins`.
+- `CrosscutOverlayRelabeling.exists_joinedRelabeling` takes `(Q) (J p s epsilon extra joins)` instead of `(w) (joins)`.
+  Its proof never used `w`.
+- `w` is an explicit argument of these theorems. Their statements read `w` (the 7 listed in the 12-08 notice):
+  `graph_pointSet`, `oldVertices_subset_graph`, `old_edge_subset`, `oldGraph_isPlaneSubdivisionExtension`,
+  `oldTrace_isTwoConnected`, `graph_isTwoConnected_of_join`, `isSourceExtension`.
+- These theorems also take `w` explicitly, since their proofs go through the old overlay (`include w`): `graph_isDrawing`,
+  `source_isPlaneSubdivisionExtension`, `graph_pointSet_subset`, `graph_isConnected_diff_of_join`, `joins_subset_graph`,
+  `joinTrace_pointSet`, `exists_join_trace`, `graph_edge_subset`.
+- `JoinedLocalGridSourceExtensionData.joinedRelabeling` has type
+  `oldOverlay.cover.JoinedCrosscutOverlayRelabeling r.crosscutData.crosscut p s epsilon [] joins`; its uses pass
+  `oldOverlay.relabeling` as `w`.
+Original copyright, license headers, NOTICE and attribution are unchanged.

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
-import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJets
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJets
+
+public section
+
+section
 
 open Set
 open scoped ContDiff Topology

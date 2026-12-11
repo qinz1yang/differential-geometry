@@ -1,13 +1,18 @@
-import DifferentialGeometry.Geometry.Comparison.LineSplitting
-import DifferentialGeometry.Topology.MetricSpace.GeodesicLine
-import DifferentialGeometry.Topology.MetricSpace.LpProductEnds
-import Mathlib.Topology.Connected.PathConnected
+module
+
+public import Mathlib.Topology.Connected.PathConnected
+public import DifferentialGeometry.Geometry.Comparison.LineSplitting
+import all DifferentialGeometry.Geometry.Comparison.LineSplitting
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicLine
+public import DifferentialGeometry.Topology.MetricSpace.LpProductEnds
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric MeasureTheory
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -45,4 +50,4 @@ theorem exists_isometryEquiv_real_prod_compact_of_unbounded_components
   rw [← he 0, e.symm_apply_apply]
   exact hγK
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

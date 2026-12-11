@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMetric
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMetric
+
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

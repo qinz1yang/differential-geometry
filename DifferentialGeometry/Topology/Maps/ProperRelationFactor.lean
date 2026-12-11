@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Maps.ProperCollisionProjection
+module
+
+public import DifferentialGeometry.Topology.Maps.ProperCollisionProjection
+
+public section
 
 noncomputable section
 
@@ -11,8 +15,6 @@ open Set
 
 namespace DifferentialGeometry.Topology
 
-/-- A closed same-value relation with a unique partner over every source point
-defines a unique continuous map when its second-coordinate map is proper. -/
 theorem exists_continuousMap_of_unique_closed_proper_relation
     {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
     (f : X → Z) (g : Y → Z) (hf : Continuous f) (hg : IsProperMap g)

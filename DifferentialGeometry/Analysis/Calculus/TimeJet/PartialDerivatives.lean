@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
+
+public section
 
 open scoped ContDiff
 
@@ -27,7 +31,6 @@ theorem contDiffWithinAt_derivWithin_snd {Φ : E × ℝ → F} {U : Set E} {J : 
   exact hcomp.fderivWithin_apply (f := fun (p : E × ℝ) (τ : ℝ) => Φ (p.1, τ))
     (g := fun p : E × ℝ => p.2) (k := fun _ => (1 : ℝ))
     contDiffWithinAt_snd contDiffWithinAt_const hJ hmn hz (fun _ hp => hp.2)
-
 
 theorem deriv_deriv_time_comm_on_open {G : ℝ → ℝ → F} {U V : Set ℝ}
     (hU : IsOpen U) (hV : IsOpen V)

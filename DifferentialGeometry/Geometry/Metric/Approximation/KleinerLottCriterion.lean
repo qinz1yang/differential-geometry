@@ -1,16 +1,22 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+
+public section
 
 set_option autoImplicit false
 
 open Filter
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 theorem of_eventually_kleinerLott_approx
     {X : ℕ → Type*} {Y : Type*} [∀ n, MetricSpace (X n)] [MetricSpace Y]
     [CompleteSpace Y] {p : ∀ n, X n} {q : Y}
     (h : ∀ δ : ℝ, 0 < δ → δ < 1 →
-      ∀ᶠ n in atTop, Nonempty (KleinerLottApprox (p n) q δ)) :
+      ∀ᶠ n in atTop, Nonempty (KleinerLottApproximation.KleinerLottApprox (p n) q δ)) :
     PointedGHConverges p q := by
   refine ⟨inferInstance, fun R ε hε hεR => ?_⟩
   have hR : 0 < R := hε.trans hεR
@@ -28,4 +34,4 @@ theorem of_eventually_kleinerLott_approx
   obtain ⟨f⟩ := hn
   exact ⟨(f.toClosedBall (by linarith) hRinv).enlargeError (by linarith) hεR⟩
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

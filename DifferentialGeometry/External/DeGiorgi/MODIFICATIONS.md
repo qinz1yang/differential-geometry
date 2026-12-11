@@ -939,3 +939,145 @@ source documentation and attribution remain intact.
 arguments to the updated `Measure.map_smul` API in the affine ball restriction proof.
 The Harnack estimates and public conclusions are unchanged; source documentation and
 attribution remain intact.
+
+### 2026-11-07 — compiled linter repairs (worker packets, round c1)
+
+**Files**:
+- `BallExtension.lean` (packet x-ext-000): statements changed only as the declaration linters require (unused arguments removed; a simp lemma's left-hand side in simp normal form), each recorded in the project's statement gate; no object or declaration name changed; proof edits for the remaining compiler warnings
+
+**Change**: the remaining compiler warnings and declaration-linter findings of these files removed after native compilation and linting of each file; no conclusion, object, declaration name or module changed. Statement-level changes (removed unused arguments) are recorded as `generalized`/`argdrop` rows of the project's statement gate. Original authors, copyright and license terms are unchanged.
+
+### 2026-12-06 — Lean 4.36.0 / Mathlib v4.36.0 migration
+
+**Files** (each carries a change notice at its top):
+- `BallExtension/RoughInput.lean`: follows Mathlib v4.36.0 renamings / API replacements `MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal` → `MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal`; gives sets explicitly as named arguments where the new `Set` structure no longer infers them; passes null-measurable sets where the Mathlib lemma now asks for them
+- `BallExtension/SmoothApproximation.lean`: gives sets explicitly as named arguments where the new `Set` structure no longer infers them; passes null-measurable sets where the Mathlib lemma now asks for them
+- `BallExtensionEstimates.lean`: adjusts proof steps to the changed lemma forms
+- `Crossover/LogGradient.lean`: imports `Mathlib.Basic.FunLike.Basic`, `Mathlib.Algebra.Group.IsApply` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses); adjusts proof steps to the changed lemma forms
+- `DeGiorgiIteration/Linfty.lean`: imports `Mathlib.Basic.FunLike.Basic` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses)
+- `DeGiorgiIteration/PreIteration.lean`: passes null-measurable sets where the Mathlib lemma now asks for them
+- `MoserIteration/CutoffPrep/Basics.lean`: follows Mathlib v4.36.0 renamings / API replacements `lipschitzWith_of_nnnorm_deriv_le` → `lipschitzWith_of_nnNorm_deriv_le`; passes null-measurable sets where the Mathlib lemma now asks for them
+- `MoserIteration/CutoffPrep/ExactRegularization.lean`: adjusts proof steps to the changed lemma forms
+- `MoserIteration/CutoffPrep/Profiles.lean`: adjusts proof steps to the changed lemma forms
+- `MoserIteration/CutoffPrep/RegularizedEnergy.lean`: adjusts proof steps to the changed lemma forms
+- `Oscillation/LocalJohnNirenberg.lean`: follows Mathlib v4.36.0 renamings / API replacements `ENNReal.tsum_le_tsum` → `tsum_le_tsum`; writes sets in set-builder notation (`Set` is a structure in Mathlib v4.36.0); gives sets explicitly as named arguments where the new `Set` structure no longer infers them; adjusts proof steps to the changed lemma forms
+- `Poincare.lean`: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses); follows Mathlib v4.36.0 renamings / API replacements `hBsub.eventuallyLE` → `hBsub.eventuallySubset`, `hsubset_s.eventuallyLE` → `hsubset_s.eventuallySubset`, `Real.enorm_eq_ofReal_abs` → `Real.eNorm_eq_ofReal_abs`
+- `PositivePart.lean`: follows Mathlib v4.36.0 renamings / API replacements `enorm_le_iff_norm_le` → `eNorm_le_iff_norm_le`; passes null-measurable sets where the Mathlib lemma now asks for them
+- `ScaledBallEstimates.lean`: follows Mathlib v4.36.0 renamings / API replacements `Measure.smul_apply` → `smul_apply`
+- `SobolevChainRule.lean`: follows Mathlib v4.36.0 renamings / API replacements `enorm_mul` → `eNorm_mul`, `enorm_le_iff_norm_le` → `eNorm_le_iff_norm_le`, `enorm_ne_top` → `eNorm_ne_top`, `eLpNorm_one_eq_lintegral_enorm` → `eLpNorm_one_eq_lintegral_eNorm`, `integral_norm_eq_lintegral_enorm` → `integral_norm_eq_lintegral_eNorm`; adjusts proof steps to the changed lemma forms
+- `SobolevPoincare.lean`: follows Mathlib v4.36.0 renamings / API replacements `integral_norm_eq_lintegral_enorm` → `integral_norm_eq_lintegral_eNorm`, `eLpNorm_one_eq_lintegral_enorm` → `eLpNorm_one_eq_lintegral_eNorm`, `Real.enorm_eq_ofReal_abs` → `Real.eNorm_eq_ofReal_abs`
+- `SobolevSpace/Approximation.lean`: gives sets explicitly as named arguments where the new `Set` structure no longer infers them; passes null-measurable sets where the Mathlib lemma now asks for them
+- `SobolevSpace/PositivePartPrelude.lean`: adjusts proof steps to the changed lemma forms
+- `SobolevSpace/PositiveTestDensity.lean`: follows Mathlib v4.36.0 renamings / API replacements `enorm_le_iff_norm_le` → `eNorm_le_iff_norm_le`; passes null-measurable sets where the Mathlib lemma now asks for them; adjusts proof steps to the changed lemma forms
+- `StampacchiaTruncation.lean`: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses); adjusts proof steps to the changed lemma forms
+- `Supersolutions/ForwardIteration/Energy.lean`: follows Mathlib v4.36.0 renamings / API replacements `SeminormedAddGroup.toContinuousENorm` → `SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm`
+- `Supersolutions/InverseEnergy.lean`: follows Mathlib v4.36.0 renamings / API replacements `SeminormedAddGroup.toContinuousENorm` → `SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm`
+- `Support/MeasureBounds.lean`: follows Mathlib v4.36.0 renamings / API replacements `Measure.smul_apply` → `smul_apply`
+- `UnitBallApproximationCore/Approximation.lean`: follows Mathlib v4.36.0 renamings / API replacements `Real.enorm_eq_ofReal` → `Real.eNorm_eq_ofReal`, `MeasureTheory.Measure.QuasiMeasurePreserving` → `MeasureTheory.QuasiMeasurePreserving`, `Real.enorm_eq_ofReal_abs` → `Real.eNorm_eq_ofReal_abs`; gives sets explicitly as named arguments where the new `Set` structure no longer infers them; passes null-measurable sets where the Mathlib lemma now asks for them
+- `UnitBallApproximationCore/Profiles.lean`: follows Mathlib v4.36.0 renamings / API replacements `lipschitzWith_of_nnnorm_deriv_le` → `lipschitzWith_of_nnNorm_deriv_le`
+- `WeakFormulation/CoefficientOperator.lean`: imports `Mathlib.Basic.FunLike.Basic` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses)
+
+**Change**: adapted to Lean 4.36.0 and Mathlib v4.36.0 (the project's move from Lean 4.35.0 and the Mathlib release it pinned). Proofs were repaired for the changed Mathlib API; no theorem, definition or mathematical argument was changed in meaning.
+Declaration headers re-expressed for the new API, with the same statement (a renamed Mathlib constant, `noncomputable`, or the new `End` / `RingHom.id` forms):
+- `Supersolutions/ForwardIteration/Energy.lean`, `real_continuousENorm_eq(reviewed: Mathlib v4.36.0 removed the instance SeminormedAddGroup.toContinuousENorm`
+- `Supersolutions/InverseEnergy.lean`, `real_continuousENorm_eq(reviewed: Mathlib v4.36.0 removed the instance SeminormedAddGroup.toContinuousENorm`
+Statements whose meaning changes: none. Original copyright, license headers, NOTICE and attribution are unchanged.
+
+
+### 2026-12-07 — structure parameters that no field uses removed (Lean 4.36.0 line)
+
+The structures of this package carry no parameter that no field uses (owner decision of 2026-12-07); the instance hypotheses that
+thereby became unused were removed from the declarations that only needed them for those structures. Every change below removes an
+assumption: each statement is the same or more general, and no conclusion changes. Each file carries a change notice at its top.
+
+- `BallScaling.lean`:
+  - `bilinForm_rescaleToUnitBall`: no longer assumes [NeZero d]
+- `EllipticCoefficients.lean`:
+  - `EllipticCoeff`: parameter / hypothesis [NeZero d] removed
+  - `NormalizedEllipticCoeff`: parameter / hypothesis [NeZero d] removed
+  - `ae_coercive_inv_nonneg`: no longer assumes [NeZero d]
+  - `ae_coercive_nonneg`: no longer assumes [NeZero d]
+  - `det_ne_zero_of_coercive`: no longer assumes [NeZero d]
+  - `ellipticityRatio_def`: no longer assumes [NeZero d]
+  - `ellipticityRatio_eq_Λ`: no longer assumes [NeZero d]
+  - `ellipticityRatio_nonneg`: no longer assumes [NeZero d]
+  - `ellipticityRatio_pos`: no longer assumes [NeZero d]
+  - `ellipticityRatio`: parameter / hypothesis [NeZero d] removed
+  - `inv_matMulE_matMulE`: no longer assumes [NeZero d]
+  - `lam_eq_one`: no longer assumes [NeZero d]
+  - `lam_nonneg`: no longer assumes [NeZero d]
+  - `measurable_apply`: no longer assumes [NeZero d]
+  - `mixed_bound`: no longer assumes [NeZero d]
+  - `mulVec_sq_le`: no longer assumes [NeZero d]
+  - `one_le_ellipticityRatio`: no longer assumes [NeZero d]
+  - `quadratic_upper`: no longer assumes [NeZero d]
+  - `Λ_nonneg`: no longer assumes [NeZero d]
+  - `Λ_pos`: no longer assumes [NeZero d]
+- `Harnack.lean`:
+  - `aemeasurable_on_ball_of_isSolution`: no longer assumes [NeZero d]
+- `Localization.lean`:
+  - `IsSolution.congr_ae`: no longer assumes [NeZero d]
+  - `IsSolution.neg_ball`: no longer assumes [NeZero d]
+  - `IsSolution.sub_const_ball`: no longer assumes [NeZero d]
+  - `IsSubsolution.congr_ae`: no longer assumes [NeZero d]
+  - `IsSubsolution.neg_ball`: no longer assumes [NeZero d]
+  - `IsSubsolution.sub_const_ball`: no longer assumes [NeZero d]
+  - `IsSupersolution.congr_ae`: no longer assumes [NeZero d]
+  - `IsSupersolution.neg_ball`: no longer assumes [NeZero d]
+  - `IsSupersolution.sub_const_ball`: no longer assumes [NeZero d]
+  - `restrict_a`: no longer assumes [NeZero d]
+  - `restrict_lam`: no longer assumes [NeZero d]
+  - `restrict_Λ`: no longer assumes [NeZero d]
+- `WeakHarnack.lean`:
+  - `isSupersolution_add_const_unitBall`: no longer assumes [NeZero d]
+  - `one_le_Λ_of_normalized`: no longer assumes [NeZero d]
+  - `rescaledCoeff_Λ_eq`: no longer assumes [NeZero d]
+- `MoserIteration/CutoffPrep/Basics.lean`:
+  - `moser_aestronglyMeasurable_matMulE`: no longer assumes [NeZero d]
+- `Crossover/ExponentialIntegrability.lean`:
+  - `add_const_isSupersolution_unitBall`: no longer assumes [NeZero d]
+- `Supersolutions/TestFunctions.lean`:
+  - `super_aestronglyMeasurable_matMulE`: no longer assumes [NeZero d]
+- `Supersolutions/ForwardIteration/Basics.lean`:
+  - `supersolution_integrableOn_ball_one_rpow`: no longer assumes [NeZero d]
+- `DeGiorgiIteration/Energy.lean`:
+  - `aestronglyMeasurable_matMulE`: no longer assumes [NeZero d]
+- `WeakFormulation/BilinearForm.lean`:
+  - `aestronglyMeasurable_bilinFormIntegrandOfCoeff`: no longer assumes [NeZero d]
+  - `bilinFormIntegrandOfCoeff_add_left`: no longer assumes [NeZero d]
+  - `bilinFormIntegrandOfCoeff_add_right`: no longer assumes [NeZero d]
+  - `bilinFormIntegrandOfCoeff_smul_left`: no longer assumes [NeZero d]
+  - `bilinFormIntegrandOfCoeff_smul_right`: no longer assumes [NeZero d]
+  - `bilinFormOfCoeff_add_left`: no longer assumes [NeZero d]
+  - `bilinFormOfCoeff_add_right`: no longer assumes [NeZero d]
+  - `bilinFormOfCoeff_smul_left`: no longer assumes [NeZero d]
+  - `bilinFormOfCoeff_smul_right`: no longer assumes [NeZero d]
+  - `bilinForm_bound`: no longer assumes [NeZero d]
+  - `bilinForm_coercive`: no longer assumes [NeZero d]
+  - `integrable_bilinFormIntegrandOfCoeff`: no longer assumes [NeZero d]
+- `WeakFormulation/CoefficientOperator.lean`:
+  - `ae_matMulE_norm_le`: no longer assumes [NeZero d]
+  - `coeffAction_component_memLp`: no longer assumes [NeZero d]
+  - `coeffAction_memLp`: no longer assumes [NeZero d]
+  - `coeffApplyLp_ae_eq`: no longer assumes [NeZero d]
+  - `coeffBilinSubmodule_coercive`: no longer assumes [NeZero d]
+  - `coeffMulLpL_inner_gradLpOfWitness_eq_bilinFormOfCoeff`: no longer assumes [NeZero d]
+  - `matMulE_norm_le_of_mixed_bound`: no longer assumes [NeZero d]
+  - `norm_coeffMulLpL_le`: no longer assumes [NeZero d]
+- `WeakFormulation/SolutionInterfaces.lean`:
+  - `isHomogeneousWeakSolution_isSolution`: no longer assumes [NeZero d]
+  - `isHomogeneousWeakSolution_isSubsolution`: no longer assumes [NeZero d]
+  - `isHomogeneousWeakSolution_isSupersolution`: no longer assumes [NeZero d]
+  - `isSubsolution_memW1p`: no longer assumes [NeZero d]
+  - `isSupersolution_memW1p`: no longer assumes [NeZero d]
+- `WeakFormulation/WeightedEstimates.lean`:
+  - `aestronglyMeasurable_norm_matMulE_weakGrad`: no longer assumes [NeZero d]
+  - `bilinFormIntegrand_mul_smooth_eq`: no longer assumes [NeZero d]
+  - `bilinForm_weighted_cauchySchwarz`: no longer assumes [NeZero d]
+  - `integrable_bounded_mul_bilinFormIntegrand`: no longer assumes [NeZero d]
+  - `memLp_abs_mul_norm_matMulE`: no longer assumes [NeZero d]
+- `Holder/LocalBounds.lean`:
+  - `moserHolderNorm_nonneg`: no longer assumes [NeZero d]
+  - `solution_aestronglyMeasurable_on`: no longer assumes [NeZero d]
+- `Holder/Representative.lean`:
+  - `solution_integrableOn_unitBall`: no longer assumes [NeZero d]

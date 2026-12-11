@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.Eigenpair
-import DifferentialGeometry.Geometry.Curvature.RicciSharpSmooth
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciSharpSmooth
+public import DifferentialGeometry.Geometry.Metric.Eigenpair
+
+public section
 
 noncomputable section
 open Set Bundle
 open scoped ContDiff Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Curvature
 

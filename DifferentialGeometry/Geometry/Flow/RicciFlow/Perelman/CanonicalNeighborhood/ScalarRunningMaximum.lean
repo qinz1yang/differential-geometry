@@ -1,25 +1,28 @@
-import DifferentialGeometry.Topology.Compactness.RunningMaximum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FiniteArcAncientLimit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FiniteArcAncientLimit
+public import DifferentialGeometry.Topology.Compactness.RunningMaximum
+
+public section
 
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions (windowInterval)
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (windowInterval)
 open scoped _root_.Manifold ContDiff
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem exists_scalar_running_maximum_sequence [CompactSpace M]
     {T theta : ℝ} (hT : 0 < T) (hθ : 0 < theta) (hθT : theta < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hunbdd : ∀ A : ℝ, ∃ t : ℝ, ∃ x : M,
       t ∈ Set.Ico 0 T ∧ A < S.scalar t x) :
     ∃ (x : ℕ → M) (t : ℕ → ℝ),
@@ -34,8 +37,8 @@ theorem exists_scalar_running_maximum_sequence [CompactSpace M]
 omit [SigmaCompactSpace M] in
 theorem exists_scalar_running_maximum_sequence_with_time_exhaustion [CompactSpace M]
     {T theta : ℝ} (hT : 0 < T) (hθ : 0 < theta) (hθT : theta < T)
-    (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
     (hunbdd : ∀ A : ℝ, ∃ t : ℝ, ∃ x : M,
       t ∈ Set.Ico 0 T ∧ A < S.scalar t x) :
     ∃ (x : ℕ → M) (t : ℕ → ℝ) (htpos : ∀ i, 0 < t i)
@@ -46,12 +49,12 @@ theorem exists_scalar_running_maximum_sequence_with_time_exhaustion [CompactSpac
       Filter.Tendsto (fun i => S.scalar (t i) (x i)) Filter.atTop Filter.atTop ∧
       ∀ n : ℕ, ∀ᶠ i in Filter.atTop,
         (windowInterval n).carrier ⊆
-          (highCurvatureInterval hT S x t htpos hpos i).carrier := by
+          (highCurvatureInterval S x t htpos hpos i).carrier := by
   obtain ⟨x, t, ht, hpos, hmax, hscalar⟩ :=
     exists_scalar_running_maximum_sequence hT hθ hθT S hS hunbdd
   have htpos : ∀ i, 0 < t i := fun i => hθ.trans (ht i).1
   exact ⟨x, t, htpos, hpos, ht, hmax, hscalar,
-    eventually_windowInterval_carrier_subset_highCurvatureInterval
-      hT hθ S x t htpos hpos (fun i => (ht i).1.le) hscalar⟩
+    KappaSolutions.eventually_windowInterval_carrier_subset_highCurvatureInterval
+      hθ S x t htpos hpos (fun i => (ht i).1.le) hscalar⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionNeighborhoods
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionQuotient
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionNeighborhoods
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionQuotient
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
+import all DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
+
+public section
 
 noncomputable section
 
@@ -9,13 +14,13 @@ open scoped Manifold ContDiff Bundle ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
-open OrbifoldThinRegions (thinRegion)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds (thinRegion)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
-local notation "B₃" => HyperbolicBoundary.BoundaryH 3
+local notation "B₃" => LorentzModel.Boundary.BoundaryH 3
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -26,8 +31,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
     Curvature.metricRm04StandardAt g x X Y Y X =
       κ * (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem projective_displacement_eq_deck_displacement :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -52,10 +57,10 @@ private theorem projective_displacement_eq_deck_displacement :
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
       let e := normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i
       ∀ (γ : FundamentalGroup M (default : M)) (y : H₃),
-        ENNReal.ofReal (dist ((HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y) y) =
+        ENNReal.ofReal (dist ((LorentzModel.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y) y) =
           riemannianEDistOf ĝ (e (Hyperboloid.hUpperIsometryEquiv 3 y))
             (γ • e (Hyperboloid.hUpperIsometryEquiv 3 y)) := by
   let _ : Inhabited M := ⟨x₀⟩
@@ -84,21 +89,21 @@ private theorem projective_displacement_eq_deck_displacement :
   let J := Hyperboloid.hUpperIsometryEquiv 3
   let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
   let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
   have hconj := Hyperboloid.projectiveOrthogonalGroupEquiv_smul 2 (ρ γ) y
-  change J ((HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y) = ρ γ (J y) at hconj
+  change J ((LorentzModel.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y) = ρ γ (J y) at hconj
   have haction := (congrArg e hconj).trans
     (normalizedUniversalCoverIsometryEquiv_deckRepresentation g hg κ hκ x₀ hsec i γ (J y))
   calc
-    _ = edist ((HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y) y := (edist_dist _ _).symm
-    _ = edist (J ((HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y)) (J y) := (J.edist_eq _ _).symm
-    _ = edist (e (J ((HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y))) (e (J y)) := (e.edist_eq _ _).symm
+    _ = edist ((LorentzModel.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y) y := (edist_dist _ _).symm
+    _ = edist (J ((LorentzModel.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y)) (J y) := (J.edist_eq _ _).symm
+    _ = edist (e (J ((LorentzModel.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y))) (e (J y)) := (e.edist_eq _ _).symm
     _ = edist (UniversalCover.deckDiffeo (I := I) γ (e (J y))) (e (J y)) := congrArg (fun z => edist z (e (J y))) haction
     _ = edist (e (J y)) (UniversalCover.deckDiffeo (I := I) γ (e (J y))) := edist_comm _ _
     _ = _ := rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_mem_image_interior_thinRegion_of_short_deck_displacement :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -123,10 +128,10 @@ theorem exists_mem_image_interior_thinRegion_of_short_deck_displacement :
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
       let pH := normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i
       ∀ (r ε : ℝ), r < ε →
-        (∀ y : H₃, BoundaryStabilizer.ElementaryGeometry (by decide : 1 ≤ 3)
+        (∀ y : H₃, LorentzModel.Boundary.ElementaryGeometry (by decide : 1 ≤ 3)
           (Margulis.smallSubgroup (by decide : 1 ≤ 3) σ.range ε y)) →
         ∀ (x : UniversalCover M) (γ : FundamentalGroup M (default : M)), γ ≠ 1 →
           riemannianEDistOf ĝ x (γ • x) < ENNReal.ofReal r →
@@ -157,17 +162,17 @@ theorem exists_mem_image_interior_thinRegion_of_short_deck_displacement :
   let J := Hyperboloid.hUpperIsometryEquiv 3
   let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
   let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
   let pH := normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i
   let y := J.symm (e.symm x)
   have hexy : e (J y) = x := by simp only [y, IsometryEquiv.apply_symm_apply]
   have hproj : pH y = UniversalCover.proj x := congrArg UniversalCover.proj hexy
-  have hdist : ENNReal.ofReal (dist ((HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y) y) =
+  have hdist : ENNReal.ofReal (dist ((LorentzModel.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y) y) =
       riemannianEDistOf ĝ x (UniversalCover.deckDiffeo (I := I) γ x) :=
     (projective_displacement_eq_deck_displacement g hg κ hκ x₀ hsec i γ y).trans
       (congrArg (fun z : UniversalCover M => riemannianEDistOf ĝ z (UniversalCover.deckDiffeo (I := I) γ z)) hexy)
   have hr : 0 < r := ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hshort)
-  have hdshort : dist ((HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y) y < r :=
+  have hdshort : dist ((LorentzModel.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) y) y < r :=
     (ENNReal.ofReal_lt_ofReal_iff hr).mp (hdist.trans_lt hshort)
   have hσinj : Function.Injective σ :=
     (Hyperboloid.projectiveOrthogonalGroupEquiv 2).injective.comp
@@ -189,20 +194,20 @@ theorem exists_mem_image_interior_thinRegion_of_short_deck_displacement :
   have hΓ : IsDiscrete (SetLike.coe σ.range) := by
     have hd : IsDiscrete (SetLike.coe ρ.range) := SetLike.isDiscrete_iff_discreteTopology.mpr inferInstance
     rw [show σ = (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-      (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ from rfl,
+      (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ from rfl,
       MonoidHom.range_comp]
     exact hd.image (Hyperboloid.projectiveOrthogonalGroupEquiv 2).toHomeomorph.isInducing
   obtain ⟨δ, hdδ, hδr⟩ := exists_between hdshort
-  have hgeomδ := OrbifoldStrata.closedSmallSubgroup_geometry (by decide : 1 ≤ 3) σ.range
+  have hgeomδ := LorentzModel.Orbifolds.closedSmallSubgroup_geometry (by decide : 1 ≤ 3) σ.range
     (hδr.trans hrε) y (hgeom y)
-  obtain ⟨S, hyS⟩ := OrbifoldThinRegions.exists_thinRegion_of_short_infinite_order
+  obtain ⟨S, hyS⟩ := LorentzModel.Orbifolds.exists_thinRegion_of_short_infinite_order
     (by decide : 1 ≤ 3) σ.range y hgeomδ (σ γ) ⟨γ, rfl⟩ hinfinite hdδ.le
-  have hyint := OrbifoldThinRegions.thinRegion_subset_interior (by decide : 1 ≤ 3) σ.range hΓ hδr
-    (fun z => OrbifoldStrata.closedSmallSubgroup_geometry (by decide : 1 ≤ 3) σ.range hrε z (hgeom z)) S hyS
+  have hyint := LorentzModel.Orbifolds.thinRegion_subset_interior (by decide : 1 ≤ 3) σ.range hΓ hδr
+    (fun z => LorentzModel.Orbifolds.closedSmallSubgroup_geometry (by decide : 1 ≤ 3) σ.range hrε z (hgeom z)) S hyS
   exact ⟨S, y, hyint, hproj⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_subset_image_interior_thinRegion_of_isConnected_of_short_deck_displacement :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -227,10 +232,10 @@ theorem exists_subset_image_interior_thinRegion_of_isConnected_of_short_deck_dis
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
       let pH := normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i
       ∀ (r ε : ℝ), r < ε →
-        (∀ y : H₃, BoundaryStabilizer.ElementaryGeometry (by decide : 1 ≤ 3)
+        (∀ y : H₃, LorentzModel.Boundary.ElementaryGeometry (by decide : 1 ≤ 3)
           (Margulis.smallSubgroup (by decide : 1 ≤ 3) σ.range ε y)) →
         ∀ C : Set M, IsConnected C →
           (∀ x : UniversalCover M, UniversalCover.proj x ∈ C →
@@ -261,9 +266,9 @@ theorem exists_subset_image_interior_thinRegion_of_isConnected_of_short_deck_dis
   intro i r ε hrε hgeom C hC hshort
   let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
   let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
   let pH := normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i
-  let _ := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
+  let _ := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) σ.range
   let piQ : H₃ → MulAction.orbitRel.Quotient σ.range H₃ := Quotient.mk _
   let F := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg κ hκ x₀ hsec i
   have hF (y : H₃) : F (piQ y) = pH y :=
@@ -289,18 +294,18 @@ theorem exists_subset_image_interior_thinRegion_of_isConnected_of_short_deck_dis
   have hΓ : IsDiscrete (SetLike.coe σ.range) := by
     have hd : IsDiscrete (SetLike.coe ρ.range) := SetLike.isDiscrete_iff_discreteTopology.mpr inferInstance
     rw [show σ = (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-      (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ from rfl,
+      (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ from rfl,
       MonoidHom.range_comp]
     exact hd.image (Hyperboloid.projectiveOrthogonalGroupEquiv 2).toHomeomorph.isInducing
-  obtain ⟨S, hS⟩ := OrbifoldThinRegions.exists_quotient_interior_thinRegion_of_isConnected
+  obtain ⟨S, hS⟩ := LorentzModel.Orbifolds.exists_quotient_interior_thinRegion_of_isConnected
     (by decide : 1 ≤ 3) σ.range hΓ r hC' hthin
   refine ⟨S, ?_⟩
   intro p hp
   obtain ⟨z, hz, hzp⟩ := hS ⟨p, hp, rfl⟩
   exact ⟨z, hz, (hF z).symm.trans ((congrArg F hzp).trans (F.apply_symm_apply p))⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem not_mem_image_thinRegion_of_forall_deck_displacement_gt :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -325,7 +330,7 @@ theorem not_mem_image_thinRegion_of_forall_deck_displacement_gt :
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
       let pH := normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i
       ∀ (y : M) (δ r : ℝ), r ≤ δ →
         (∀ x : UniversalCover M, UniversalCover.proj x = y →
@@ -359,8 +364,8 @@ theorem not_mem_image_thinRegion_of_forall_deck_displacement_gt :
   let J := Hyperboloid.hUpperIsometryEquiv 3
   let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
   let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
-  obtain ⟨a, ha, hshort⟩ := OrbifoldThinRegions.exists_short_ne_one_of_mem_thinRegion
+    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
+  obtain ⟨a, ha, hshort⟩ := LorentzModel.Orbifolds.exists_short_ne_one_of_mem_thinRegion
     (by decide : 1 ≤ 3) σ.range hz
   obtain ⟨γ, hγ⟩ := a.property
   have hγne : γ ≠ 1 := by
@@ -370,9 +375,9 @@ theorem not_mem_image_thinRegion_of_forall_deck_displacement_gt :
     exact hγ.symm.trans (he ▸ map_one σ)
   have hlong := hthick (e (J z)) hzy γ hγne
   have hd := projective_displacement_eq_deck_displacement g hg κ hκ x₀ hsec i γ z
-  have hshort' : dist ((HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) z) z ≤ r := by
-    exact (congrArg (fun a : ProjectiveOrthogonalGroup.PO 3 1 =>
-      dist ((HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul a z) z) hγ).trans_le hshort
+  have hshort' : dist ((LorentzModel.poMulAction (by decide : 1 ≤ 3)).smul (σ γ) z) z ≤ r := by
+    exact (congrArg (fun a : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1 =>
+      dist ((LorentzModel.poMulAction (by decide : 1 ≤ 3)).smul a z) z) hγ).trans_le hshort
   have hle := (ENNReal.ofReal_le_ofReal (hshort'.trans hrδ))
   exact (not_lt_of_ge (hd.symm.trans_le hle)) hlong
 

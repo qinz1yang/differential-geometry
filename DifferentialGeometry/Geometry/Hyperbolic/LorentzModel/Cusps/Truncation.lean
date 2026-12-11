@@ -2,20 +2,24 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Horoballs
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialThinCompactness
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Horoballs
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialThinCompactness
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology Pointwise
 
-namespace DifferentialGeometry.CuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary HyperbolicFaithful
-open Busemann BoundaryStabilizer OrbifoldStrata ElementaryEnds
-open OrbifoldThinRegions CuspCrossSections CuspHoroballs HorosphereProjection
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds ElementaryEnds
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
 variable {n : ℕ}
 
@@ -258,10 +262,10 @@ theorem FiniteCuspTruncation.core_nonempty {hn : 1 ≤ n} (hdim : 2 ≤ n)
 
 theorem FiniteCuspTruncation.isCompact_quotient {hn : 1 ≤ n}
     {Γ : Subgroup (PO n 1)} {r : ℝ} (D : FiniteCuspTruncation hn Γ r) :
-    letI := EquivariantMap.subAction hn Γ
+    letI := EquivariantMaps.subAction hn Γ
     IsCompact ((Quotient.mk (MulAction.orbitRel Γ (HUpper n))) ''
       truncatedSet hn Γ D.centers D.level) := by
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   let q := Quotient.mk (MulAction.orbitRel Γ (HUpper n))
   have he : q '' D.core = q '' truncatedSet hn Γ D.centers D.level := by
     apply Subset.antisymm (image_mono D.core_subset)
@@ -271,4 +275,4 @@ theorem FiniteCuspTruncation.isCompact_quotient {hn : 1 ≤ n}
   rw [← he]
   exact D.compact_core.image continuous_quotient_mk'
 
-end DifferentialGeometry.CuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
 
-noncomputable section
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
+
+public section
+
+section
 
 open Filter MeasureTheory Set
 open scoped NNReal ENNReal Topology

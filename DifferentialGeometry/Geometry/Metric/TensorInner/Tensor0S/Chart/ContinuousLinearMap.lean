@@ -1,34 +1,31 @@
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Analysis.LocallyConvex.Bounded
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+module
 
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Analysis.LocallyConvex.Bounded
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap Bornology
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace Tensor0SRiemannian
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart
 
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -52,7 +49,7 @@ def chartTensorInnerPointwise0sBilin
     (fun c S T =>
       chartTensorInnerPointwise_0s_smul_right (I := I) (M := M) g α b s c S T)
 
-@[simp] lemma chartTensorInnerPointwise_0sBilin_apply
+@[simp] lemma chartTensorInnerPointwise_bilinear_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (α b : M)
     (S T : Tensor0SModel s ℝ E) :
     chartTensorInnerPointwise0sBilin (I := I) (M := M) g s α b S T =
@@ -81,7 +78,7 @@ noncomputable def chartTensorInnerPointwise0sCLM
         rw [chartTensorInnerPointwise_0s_smul_left]
         rfl }
 
-@[simp] lemma chartTensorInnerPointwise_0sCLM_apply
+@[simp] lemma chartTensorInnerPointwise_continuousLinearMap_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (α b : M)
     (S T : Tensor0SModel s ℝ E) :
     chartTensorInnerPointwise0sCLM (I := I) (M := M) g s α b S T =
@@ -123,8 +120,8 @@ private noncomputable def composeCurryAtIJ (s : ℕ)
       Tensor0SModel s ℝ E →L[ℝ] ℝ) :
     Tensor0SModel (s + 1) ℝ E →L[ℝ] Tensor0SModel (s + 1) ℝ E →L[ℝ] ℝ := by
   dsimp only [Tensor0SModel] at B ⊢
-  let CLi := curryLeftAtCLM (E := E) s ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-  let CLj := curryLeftAtCLM (E := E) s ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
+  let CLi := curryLeftAtCLM (E := E) s ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+  let CLj := curryLeftAtCLM (E := E) s ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
   let postCompCLj :
       (ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ →L[ℝ] ℝ) →L[ℝ]
         (ContinuousMultilinearMap ℝ (fun _ : Fin (s + 1) => E) ℝ →L[ℝ] ℝ) :=
@@ -139,10 +136,10 @@ private noncomputable def composeCurryAtIJ (s : ℕ)
       Tensor0SModel s ℝ E →L[ℝ] ℝ)
     (S T : ContinuousMultilinearMap ℝ (fun _ : Fin (s + 1) => E) ℝ) :
     composeCurryAtIJ (E := E) s i j B S T =
-      B (S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-        (T.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) := by
-  change B (S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-      (curryLeftAtCLM (E := E) s ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) T) = _
+      B (S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+        (T.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) := by
+  change B (S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+      (curryLeftAtCLM (E := E) s ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) T) = _
   rw [curryLeftAtCLM_apply]
 
 private lemma chartTensorInnerPointwise_0sCLM_succ_eq
@@ -150,7 +147,7 @@ private lemma chartTensorInnerPointwise_0sCLM_succ_eq
     chartTensorInnerPointwise0sCLM (I := I) (M := M) g (s + 1) α b
       = ∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b)⁻¹ i j •
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α b)⁻¹ i j •
               composeCurryAtIJ (E := E) s i j
                 (chartTensorInnerPointwise0sCLM (I := I) (M := M) g s α b) := by
   dsimp only [Tensor0SModel]
@@ -158,7 +155,7 @@ private lemma chartTensorInnerPointwise_0sCLM_succ_eq
   intro S
   refine ContinuousLinearMap.ext ?_
   intro T
-  rw [chartTensorInnerPointwise_0sCLM_apply, chartTensorInnerPointwise_0s_succ]
+  rw [chartTensorInnerPointwise_continuousLinearMap_apply, chartTensorInnerPointwise_0s_succ]
   rw [sum_apply, sum_apply]
   refine Finset.sum_congr rfl ?_
   intro i _
@@ -167,10 +164,10 @@ private lemma chartTensorInnerPointwise_0sCLM_succ_eq
   intro j _
   rw [smul_apply, smul_apply,
     composeCurryAtIJ_apply, smul_eq_mul,
-    chartTensorInnerPointwise_0sCLM_apply]
+    chartTensorInnerPointwise_continuousLinearMap_apply]
 
-end Tensor0SRiemannian
-end Tensor
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart
 
 end

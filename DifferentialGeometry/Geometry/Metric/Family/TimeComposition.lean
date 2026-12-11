@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Family.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+
+public section
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem MetricFamilySmoothOn.comp_time
-    {D D' : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+theorem comp_time
+    {D D' : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) {f : ℝ → ℝ}
     (hf : ContDiffOn ℝ ∞ f D'.regular) (hc : ContinuousOn f D'.carrier)
     (hreg : MapsTo f D'.regular D.regular) (hcar : MapsTo f D'.carrier D.carrier) :
@@ -31,4 +35,4 @@ theorem MetricFamilySmoothOn.comp_time
       ht.prodMk contMDiffOn_snd
     exact (hg.frameCompSmooth frame hframe i j).comp hmap (fun p hp => ⟨hreg hp.1, hp.2⟩)
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn

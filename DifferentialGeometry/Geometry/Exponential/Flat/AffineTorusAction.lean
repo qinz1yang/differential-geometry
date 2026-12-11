@@ -1,23 +1,26 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
-import DifferentialGeometry.Geometry.Thurston.FlatTorusCoords
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Topology.Connected.TotallyDisconnected
+module
 
-/-!
-Actual affine group elements preserve the fibres of the periodic map of their full translation
-basis. They therefore induce smooth torus homeomorphisms with a literal equivariance equation.
-The kernel is exactly the translation kernel, proved using the actual discrete integer lattice.
--/
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanDeck
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffinePrimitiveCharacter
+public import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
+public import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusCoords
+public import DifferentialGeometry.Topology.Covering.LatticeCovector
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Module Submodule DifferentialGeometry.Topology.Manifold
-open GC.GraphManifold.FlatTorus
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "T3" => ((AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) × AddCircle (1 : ℝ))
@@ -37,7 +40,7 @@ private def affineTorusAmbientDiffeomorph (g : E3 ≃ᵃⁱ[ℝ] E3) : E3 ≃ₘ
       L.contDiff.contMDiff.add contMDiff_const
     exact hs.congr (fun x => affineIsometry_apply g.symm x)
 
-private theorem affineTorus_period_eq {G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)}
+theorem periodicTriple_eq_iff_sub_mem_affineTranslationModule {G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)}
     {b : Basis (Fin 3) ℝ E3}
     {hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G} {x y : E3} :
     periodicTriple b x = periodicTriple b y ↔ y - x ∈ affineTranslationModule G := by
@@ -59,7 +62,7 @@ private theorem affineTorus_linear_mem_iff {G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)}
     exact hi
   · exact affineTranslationModule_linear_mem G g
 
-private theorem affineTorus_cover_exists (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
+theorem affineTorus_cover_exists (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
     (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G) (g : G) :
     ∃ e : T3 ≃ₘ⟮addTripleModel, addTripleModel⟯ T3,
@@ -75,7 +78,7 @@ private theorem affineTorus_cover_exists (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   intro x y
   change periodicTriple b x = periodicTriple b y ↔
     periodicTriple b ((g : E3 ≃ᵃⁱ[ℝ] E3) x) = periodicTriple b ((g : E3 ≃ᵃⁱ[ℝ] E3) y)
-  rw [affineTorus_period_eq (hb := hb), affineTorus_period_eq (hb := hb)]
+  rw [periodicTriple_eq_iff_sub_mem_affineTranslationModule (hb := hb), periodicTriple_eq_iff_sub_mem_affineTranslationModule (hb := hb)]
   have he : (g : E3 ≃ᵃⁱ[ℝ] E3) y - (g : E3 ≃ᵃⁱ[ℝ] E3) x =
       (g : E3 ≃ᵃⁱ[ℝ] E3).linearIsometryEquiv (y - x) := by
     exact ((g : E3 ≃ᵃⁱ[ℝ] E3).map_vsub y x).symm
@@ -141,7 +144,7 @@ theorem affineTorusHom_ker (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (b : Basis (Fin
   constructor
   · intro hg
     have hm (x : E3) : (g : E3 ≃ᵃⁱ[ℝ] E3) x - x ∈ affineTranslationModule G := by
-      apply (affineTorus_period_eq (hb := hb)).mp
+      apply (periodicTriple_eq_iff_sub_mem_affineTranslationModule (hb := hb)).mp
       rw [← affineTorusHom_apply G b hb g x, hg]
       rfl
     let L := affineTranslationModule G
@@ -153,7 +156,7 @@ theorem affineTorusHom_ker (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (b : Basis (Fin
     have hδ : Continuous δ :=
       ((g : E3 ≃ᵃⁱ[ℝ] E3).continuous.sub continuous_id).subtype_mk hm
     have hc (x : E3) : (g : E3 ≃ᵃⁱ[ℝ] E3) x - x = (g : E3 ≃ᵃⁱ[ℝ] E3) 0 := by
-      have he : δ x = δ 0 := PreconnectedSpace.constant inferInstance hδ
+      have he : δ x = δ 0 := hδ.isConst_of_preconnectedSpace x 0
       simpa only [δ, sub_zero] using congrArg Subtype.val he
     apply LinearIsometryEquiv.ext
     intro x
@@ -177,7 +180,7 @@ theorem affineTorusHom_ker (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (b : Basis (Fin
     obtain ⟨x, rfl⟩ := periodicTriple_surjective b z
     rw [affineTorusHom_apply]
     apply Eq.symm
-    apply (affineTorus_period_eq (hb := hb)).mpr
+    apply (periodicTriple_eq_iff_sub_mem_affineTranslationModule (hb := hb)).mpr
     have hdelta : (g : E3 ≃ᵃⁱ[ℝ] E3) x - x = (g : E3 ≃ᵃⁱ[ℝ] E3) 0 := by
       rw [affineIsometry_apply (g : E3 ≃ᵃⁱ[ℝ] E3) x, hg]
       change x + (g : E3 ≃ᵃⁱ[ℝ] E3) 0 - x = (g : E3 ≃ᵃⁱ[ℝ] E3) 0
@@ -185,4 +188,4 @@ theorem affineTorusHom_ker (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (b : Basis (Fin
     rw [hdelta]
     exact hzero
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

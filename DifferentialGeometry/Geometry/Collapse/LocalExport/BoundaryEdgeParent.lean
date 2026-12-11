@@ -1,0 +1,134 @@
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology ENNReal
+open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+
+namespace BoundaryStageChainWithBounds
+
+variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
+  Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
+  {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
+
+theorem heightRatio_contMDiff :
+    ContMDiff W.model 𝓘(ℝ, ℝ) ∞ C.toChain.heightRatio := by
+  have hE := C.stage_smooth 3
+  have hh : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ C.toChain.height :=
+    ((EuclideanSpace.proj (0 : Fin 2)).contDiff.comp
+      (blockVectorCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
+        (Sum.inl S.edgeTag)).contDiff).comp_contMDiff hE
+  have hs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ C.toChain.scale :=
+    S.scaleMarker.contDiff.comp_contMDiff hE
+  exact hh.div₀ hs fun p => (C.scale_pos p).2.2.ne'
+
+theorem edgePairRank_eq_two_of_surjective (p : W.Carrier)
+    (hrk : C.toChain.stageRank 1 p = 1)
+    (ℓ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)
+    (hsurj : Function.Surjective (fun v : TangentSpace W.model p =>
+      (mvfderiv W.model (fun z => ℓ (C.toChain.stageMap 1 z)) p v,
+        mvfderiv W.model C.toChain.heightRatio p v))) :
+    C.toChain.edgePairRank p = 2 := by
+  have hf : MDifferentiableAt W.model
+      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
+      (C.toChain.stageMap 1) p :=
+    (C.contMDiff_stageMap 1 p).mdifferentiableAt (by simp)
+  have hT : MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p :=
+    (C.heightRatio_contMDiff p).mdifferentiableAt (by simp)
+  have hpair : (mvfderiv W.model
+      (fun q => (C.toChain.stageMap 1 q, C.toChain.heightRatio q)) p :
+        TangentSpace W.model p →L[ℝ]
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) × ℝ) =
+      (mvfderiv W.model (C.toChain.stageMap 1) p).prod
+        (mvfderiv W.model C.toChain.heightRatio p) :=
+    ContinuousLinearMap.ext fun v => mvfderiv_pair hf hT v
+  have hsurj' : Function.Surjective (fun v : TangentSpace W.model p =>
+      ((ℓ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ)
+        ((mvfderiv W.model (C.toChain.stageMap 1) p : TangentSpace W.model p →ₗ[ℝ]
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) v),
+        (mvfderiv W.model C.toChain.heightRatio p : TangentSpace W.model p →ₗ[ℝ] ℝ) v)) := by
+    intro y
+    obtain ⟨v, hv⟩ := hsurj y
+    refine ⟨v, ?_⟩
+    have hc := DifferentialGeometry.Analysis.mvfderiv_clm_comp ℓ hf v
+    beta_reduce at hv ⊢
+    rw [hc] at hv
+    exact hv
+  have hrk' : Module.finrank ℝ (LinearMap.range
+      ((mvfderiv W.model (C.toChain.stageMap 1) p :
+          TangentSpace W.model p →L[ℝ]
+            BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
+        TangentSpace W.model p →ₗ[ℝ]
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) = 1 := hrk
+  have key := DifferentialGeometry.Analysis.finrank_range_prod_eq_two_of_surjective_comp _ _ _ hrk' hsurj'
+  have hc := congrArg (fun L : TangentSpace W.model p →L[ℝ]
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) × ℝ =>
+    Module.finrank ℝ (LinearMap.range (L : TangentSpace W.model p →ₗ[ℝ]
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) × ℝ))) hpair
+  rw [ContinuousLinearMap.coe_prod] at hc
+  exact hc.trans key
+
+def edgeParentOfRim
+    (source : Fin 3 → Set W.Carrier)
+    (base : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)))
+    (U : Set W.Carrier) (hU : IsOpen U)
+    (hcut : source 1 = U ∩ {p | C.toChain.heightRatio p ≤ 4 * Δ})
+    (hsub : U ⊆ C.toChain.stageMap 1 ⁻¹' base 1)
+    (hrk : ∀ p ∈ U, C.toChain.stageRank 1 p = 1)
+    (hrim : ∀ p ∈ U, C.toChain.heightRatio p = 4 * Δ →
+      ∃ ℓ : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ,
+        Function.Surjective (fun v : TangentSpace W.model p =>
+          (mvfderiv W.model (fun z => ℓ (C.toChain.stageMap 1 z)) p v,
+            mvfderiv W.model C.toChain.heightRatio p v))) :
+    BoundaryEdgeParent C.toChain source base where
+  edgeParent := U
+  isOpen_edgeParent := hU
+  edgeParent_cut := hcut
+  edgeParent_subset := hsub
+  edgeParent_smooth := fun p _ =>
+    ⟨C.contMDiff_stageMap 1 p, C.heightRatio_contMDiff p⟩
+  edgeParent_rank := hrk
+  edgeParent_rank_two := fun p hp hT => by
+    obtain ⟨ℓ, hℓ⟩ := hrim p hp hT
+    exact C.edgePairRank_eq_two_of_surjective p (hrk p hp) ℓ hℓ
+
+theorem nonempty_edgeParent_empty :
+    Nonempty (BoundaryEdgeParent C.toChain (fun _ => ∅) (fun _ => ∅)) :=
+  ⟨C.edgeParentOfRim _ _ ∅ isOpen_empty (Set.empty_inter _).symm
+    (Set.empty_subset _) (fun _ hp => hp.elim) (fun _ hp _ => hp.elim)⟩
+
+end BoundaryStageChainWithBounds
+
+end DifferentialGeometry.Geometry.Collapse

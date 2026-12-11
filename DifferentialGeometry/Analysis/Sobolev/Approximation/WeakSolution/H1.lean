@@ -1,12 +1,15 @@
-import DifferentialGeometry.Analysis.Sobolev.Solutions.SmoothSequence
-import DifferentialGeometry.Analysis.Sobolev.Solutions.WeakSolution
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
+public import DifferentialGeometry.Analysis.Sobolev.Solutions.SmoothSequence
+public import DifferentialGeometry.Analysis.Sobolev.Solutions.WeakSolution
+
+public section
 
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open scoped ENNReal NNReal Convolution Pointwise BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev.BoundedSmoothSolutionSequence
@@ -22,6 +25,7 @@ private lemma contDiff_mollifyEps_of_memLp_two
     ContDiff ℝ (⊤ : ℕ∞) (mollifyEps (d := d) hε u) :=
   mollifyEps_contDiff hε (hu.locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2))
 
+omit [NeZero d] in
 private lemma is_smooth_weak_solution_mollifyEps
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : MemLp u 2 (volume : Measure E))
@@ -31,12 +35,6 @@ private lemma is_smooth_weak_solution_mollifyEps
       (B.classicalApply (mollifyEps (d := d) hε u)) :=
   SmoothEllipticBilinearForm.mollifyEps_isSmoothWeakSolution_classicalApply
     (d := d) hΩ B (hu.locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)) hε
-
-omit [NeZero d] in
-private lemma memLp_two_restrict_of_memLp_two
-    {f : E → ℝ} (hf : MemLp f 2 (volume : Measure E)) (S : Set E) :
-    MemLp f 2 (volume.restrict S) :=
-  hf.restrict S
 
 omit [NeZero d] in
 private lemma integral_sq_le_eLpNorm_sq
@@ -90,6 +88,7 @@ private lemma integral_sq_le_eLpNorm_sq
   rw [h_int_E] at h_int_le_E
   exact h_int_le_E
 
+omit [NeZero d] in
 theorem exists_mollification
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : DeGiorgi.MemW1pWitness 2 u Set.univ)
@@ -148,15 +147,15 @@ theorem exists_mollification
     exact Finset.sum_nonneg (fun j _ => sq_nonneg _)
   have hf_seq_l2_local : ∀ n, ∀ {S : Set E}, IsCompact (closure S) →
       MemLp (fSeq n) 2 (volume.restrict S) := fun n {S} _ =>
-    memLp_two_restrict_of_memLp_two (hfSeq_l2 n) S
+    (hfSeq_l2 n).restrict S
   have hu_seq_l2_local : ∀ n, ∀ {S : Set E}, IsCompact (closure S) →
       MemLp (uSeq n) 2 (volume.restrict S) := fun n {S} _ =>
-    memLp_two_restrict_of_memLp_two (huSeq_l2 n) S
+    (huSeq_l2 n).restrict S
   have hgrad_seq_l2_local : ∀ n, ∀ {S : Set E}, IsCompact (closure S) →
       ∀ j : Fin d, MemLp
         (fun y : E => (fderiv ℝ (uSeq n) y) (EuclideanSpace.single j 1))
         2 (volume.restrict S) := fun n {S} _ j =>
-    memLp_two_restrict_of_memLp_two (hgrad_l2 n j) S
+    (hgrad_l2 n j).restrict S
   refine ⟨{
     uSeq := uSeq
     fSeq := fSeq

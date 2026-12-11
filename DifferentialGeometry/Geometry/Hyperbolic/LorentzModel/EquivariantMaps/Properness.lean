@@ -2,22 +2,26 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDomain
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPartCompactness
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.BoundedTorsion
-import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+module
+
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDomain
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPartCompactness
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.BoundedTorsion
+
+public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.EquivariantProperness
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicTransitive
-open LatticeCompactness
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices
 
 variable {n : ℕ}
 
@@ -51,7 +55,7 @@ theorem exists_nhds_thick_preimage (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))
     (heq : PseudoIsometry.IsFEquivariant f hn Φ)
     {K : Set (HUpper n)} (hK : IsCompact K) :
     ∃ U : Set (PO n 1), U ∈ 𝓝 1 ∧ ∀ g : PO n 1,
-      Φ ((poMulAction hn).smul g basepointH) ∈ K → g ∈ thickSet Γ U := by
+      Φ ((poMulAction hn).smul g basepointH) ∈ K → g ∈ Analysis.Integration.Measure.GroupQuotient.thickSet Γ U := by
   classical
   obtain ⟨R, hR⟩ := hK.isBounded.subset_closedBall (basepointH : HUpper n)
   let S : Set Λ :=
@@ -184,4 +188,4 @@ theorem exists_preimage_dist_bound (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))
   rw [dist_comm basepointH y] at hd
   linarith [le_max_left R 0]
 
-end DifferentialGeometry.EquivariantProperness
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps

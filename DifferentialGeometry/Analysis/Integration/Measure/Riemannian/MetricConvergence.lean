@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Convergence
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Convergence
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+public import DifferentialGeometry.Analysis.Matrix.Continuity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,9 +13,9 @@ noncomputable section
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -18,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : MeasurableSpace M := borel M
+attribute [local instance] borel
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem tendsto_riemannianVolumeDensity_of_metricDerivNorm
@@ -30,15 +35,15 @@ theorem tendsto_riemannianVolumeDensity_of_metricDerivNorm
   have hx : x ∈ (extChartAt I x).source := mem_extChartAt_source x
   have hz : z ∈ (extChartAt I x).target := (extChartAt I x).map_source hx
   have hzx : (extChartAt I x).symm z = x := (extChartAt I x).left_inv hx
-  have hc := tendstoUniformlyOn_chartDensity_of_metricDerivNorm gs g R x
+  have hc := Chart.tendstoUniformlyOn_chartDensity_of_metricDerivNorm gs g R x
     (isCompact_singleton (x := z)) (singleton_subset_iff.mpr hz)
     (by
       rw [tendstoUniformlyOn_singleton_iff_tendsto, hzx]
       exact hconv)
-  have hd : Tendsto (fun i => chartDensity (gs i) x x) l (𝓝 (chartDensity g x x)) := by
+  have hd : Tendsto (fun i => Chart.chartDensity (gs i) x x) l (𝓝 (Chart.chartDensity g x x)) := by
     simpa only [hzx] using hc.tendsto_at (mem_singleton z)
-  have hp : chartDensity g x x ≠ 0 := (chartDensity_pos g x (mem_chart_source H x)).ne'
-  have hratio := hd.div_const (chartDensity g x x)
+  have hp : Chart.chartDensity g x x ≠ 0 := (Chart.chartDensity_pos g x (mem_chart_source H x)).ne'
+  have hratio := hd.div_const (Chart.chartDensity g x x)
   simp only [div_self hp] at hratio
   simpa only [riemannianVolumeDensity_apply_of_mem_chart_source g _ x
     (mem_chart_source H x)] using hratio
@@ -50,7 +55,7 @@ private theorem eventually_riemannianVolumeDensity_le
       (fun _ => 0) l s) :
     ∀ᶠ i in l, ∀ x ∈ s,
       riemannianVolumeDensity g (gs i) x ≤ Real.sqrt ((2 : ℝ) ^ Module.finrank ℝ E) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let n : ℝ := Module.finrank ℝ E
   have hn : 0 ≤ n := by dsimp only [n]; positivity
   have hδ : 0 < 1 / (n + 1) := by positivity
@@ -123,4 +128,4 @@ theorem tendsto_setLIntegral_of_dominated_convergence_of_metricDerivNorm
   exact (setLIntegral_withDensity_eq_setLIntegral_mul_non_measurable μ (hρmeas i)
     (fs i) hs (Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)).symm
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

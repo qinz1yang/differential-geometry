@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
-import DifferentialGeometry.Geometry.Metric.L2ProductAnchors
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
+module
+
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+public import DifferentialGeometry.Geometry.Metric.L2ProductAnchors
+
+public section
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace KleinerLottApprox
+namespace KleinerLottApproximation.KleinerLottApprox
 
 theorem supplied_anchor_distance_error {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     {q : X} {y₀ : Y} {ν : ℝ} (F : KleinerLottApprox q y₀ ν)
@@ -56,20 +60,10 @@ theorem supplied_positive_anchor_value_bound {X Y : Type*}
   apply abs_lt.mpr
   constructor <;> linarith
 
-end KleinerLottApprox
-end GC.MetricGeometry
+end KleinerLottApproximation.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace GC.MetricGeometry
-
-private theorem square_perturbation_bound {a b L η : ℝ}
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hL : b ≤ L) (hη : |a - b| ≤ η) :
-    |a ^ 2 - b ^ 2| ≤ η * (2 * L + η) := by
-  have haL : a ≤ L + η := by linarith [(abs_le.mp hη).2]
-  calc
-    |a ^ 2 - b ^ 2| = |a - b| * |a + b| := by rw [← abs_mul]; congr 1; ring
-    _ ≤ η * (2 * L + η) :=
-      mul_le_mul hη (by rw [abs_of_nonneg (by linarith)]; linarith)
-        (abs_nonneg _) ((abs_nonneg _).trans hη)
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 private theorem comparison_cosine_long_anchor_scalar_bound
     {B s η A C D E l t u r v : ℝ}
@@ -92,8 +86,26 @@ private theorem comparison_cosine_long_anchor_scalar_bound
   have hlpos : 0 < l := by linarith
   have hden : 0 < 2 * D * l := by positivity
   have hdenlo : s ≤ 2 * D * l := by nlinarith only [hDlo, hl, hDpos]
-  have hsqD := square_perturbation_bound hD hA (by linarith [(abs_le.mp hAs).2] : A ≤ s + B) hDA
-  have hsqE := square_perturbation_bound hE hC (by linarith [(abs_le.mp hCs).2] : C ≤ s + B) hEC
+  have hsqD : |D ^ 2 - A ^ 2| ≤ η * (2 * (s + B) + η) := by
+    have hη0 : 0 ≤ η := (abs_nonneg _).trans hDA
+    have hAle : A ≤ s + B := by linarith [(abs_le.mp hAs).2]
+    have hDle : D ≤ s + B + η := by
+      linarith [(abs_le.mp hDA).2, (abs_le.mp hAs).2]
+    calc
+      |D ^ 2 - A ^ 2| = |D - A| * |D + A| := by rw [← abs_mul]; congr 1; ring
+      _ ≤ η * (2 * (s + B) + η) :=
+        mul_le_mul hDA (by rw [abs_of_nonneg (add_nonneg hD hA)]; linarith)
+          (abs_nonneg _) hη0
+  have hsqE : |E ^ 2 - C ^ 2| ≤ η * (2 * (s + B) + η) := by
+    have hη0 : 0 ≤ η := (abs_nonneg _).trans hEC
+    have hCle : C ≤ s + B := by linarith [(abs_le.mp hCs).2]
+    have hEle : E ≤ s + B + η := by
+      linarith [(abs_le.mp hEC).2, (abs_le.mp hCs).2]
+    calc
+      |E ^ 2 - C ^ 2| = |E - C| * |E + C| := by rw [← abs_mul]; congr 1; ring
+      _ ≤ η * (2 * (s + B) + η) :=
+        mul_le_mul hEC (by rw [abs_of_nonneg (add_nonneg hE hC)]; linarith)
+          (abs_nonneg _) hη0
   have ht2 : t ^ 2 ≤ B ^ 2 := by nlinarith only [sq_abs t, (sq_le_sq₀ (abs_nonneg t) hB0).mpr ht]
   have hu2 : u ^ 2 ≤ B ^ 2 := by nlinarith only [sq_abs u, (sq_le_sq₀ (abs_nonneg u) hB0).mpr hu]
   have hr2 : r ^ 2 ≤ B ^ 2 := by nlinarith only [sq_abs r, (sq_le_sq₀ (abs_nonneg r) hB0).mpr hr]
@@ -130,9 +142,9 @@ private theorem comparison_cosine_long_anchor_scalar_bound
       div_le_div_of_nonneg_left (by positivity) hs0 hdenlo
     _ = 20 * B ^ 2 / s + 4 * η := by field_simp
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 private theorem comparison_cosine_opposite_anchor_scalar_bound {H s A C L : ℝ}
     (hH : 0 ≤ H) (hs : 2 * H < s)
@@ -168,9 +180,9 @@ private theorem comparison_cosine_opposite_anchor_scalar_bound {H s A C L : ℝ}
       _ = 32 * H / s := by field_simp; ring
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 private theorem product_positive_anchor_data {Y : Type*} [MetricSpace Y]
     (y₀ : Y) (x : WithLp 2 (ℝ × Y)) {B s : ℝ} (hs : 0 ≤ s)
@@ -191,7 +203,7 @@ private theorem product_positive_anchor_data {Y : Type*} [MetricSpace Y]
   · simpa only [WithLp.toLp_snd, abs_of_nonneg dist_nonneg] using hr
   · nlinarith only [hsq]
 
-namespace KleinerLottApprox
+namespace KleinerLottApproximation.KleinerLottApprox
 
 theorem supplied_positive_anchor_comparison_cosine_bound {X Y : Type*}
     [MetricSpace X] [MetricSpace Y] {q : X} {y₀ : Y} {ν R s : ℝ}
@@ -228,10 +240,10 @@ theorem supplied_positive_anchor_comparison_cosine_bound {X Y : Type*}
   convert hh using 1
   ring
 
-end KleinerLottApprox
-end GC.MetricGeometry
+end KleinerLottApproximation.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 theorem supplied_negative_anchor_comparison_cosine_bound {X Y : Type*}
     [MetricSpace X] [MetricSpace Y] {q : X} {y₀ : Y} {ν R s : ℝ}
@@ -310,4 +322,4 @@ theorem supplied_opposite_anchor_comparison_cosine_bound {X Y : Type*}
     constructor <;> linarith
   exact comparison_cosine_opposite_anchor_scalar_bound (by linarith) hs hA hC hL
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

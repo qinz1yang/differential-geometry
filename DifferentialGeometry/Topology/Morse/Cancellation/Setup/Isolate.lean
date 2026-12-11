@@ -1,15 +1,23 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Bridge
-import DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange
-import DifferentialGeometry.Topology.Morse.Rearrangement.Swap
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancellationClassFunction
+public import DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange
+public import DifferentialGeometry.Topology.Morse.Strip.StripConnected
+public import DifferentialGeometry.Topology.Order.FinsetBounds
+public import DifferentialGeometry.Analysis.ODE.Flow.TimeChange
+public import DifferentialGeometry.Analysis.ODE.Flow.InvariantCutoff
+public import DifferentialGeometry.Topology.Morse.Rearrangement.LevelSeparation
+
+@[expose] public section
 
 open Set Filter
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
-namespace MonotoneShift
+namespace Morse.Cancellation.Setup
 
 theorem exists_translationShift {c₀ c₁ lo hi d : ℝ} (hlo : c₀ < min lo (lo + d))
     (hhi : max hi (hi + d) < c₁) (hlohi : lo ≤ hi) :
@@ -22,40 +30,45 @@ theorem exists_translationShift {c₀ c₁ lo hi d : ℝ} (hlo : c₀ < min lo (
   have hlo'd : lo' ≤ lo + d := min_le_right _ _
   have hhihi' : hi ≤ hi' := le_max_left _ _
   have hdhi' : hi + d ≤ hi' := le_max_right _ _
-  have hlohi' : lo' ≤ hi' := by linarith
+  have hlohi' : lo' ≤ hi' := hlo'lo.trans (hlohi.trans hhihi')
+  have hc₀ : c₀ < lo' := by rw [hlo']; exact hlo
+  have hc₁ : hi' < c₁ := by rw [hhi']; exact hhi
   set δ := min (lo' - c₀) (c₁ - hi') / 3 with hδ
+  have h3δ : 3 * δ = min (lo' - c₀) (c₁ - hi') := by
+    rw [hδ, mul_comm]
+    exact div_mul_cancel₀ (min (lo' - c₀) (c₁ - hi')) (show (3 : ℝ) ≠ 0 by norm_num)
   have hδpos : 0 < δ := by
     rw [hδ]
-    have : 0 < min (lo' - c₀) (c₁ - hi') := lt_min (by linarith) (by linarith)
-    linarith
-  have hδlo : 3 * δ ≤ lo' - c₀ := by
-    rw [hδ]; have := min_le_left (lo' - c₀) (c₁ - hi'); linarith
-  have hδhi : 3 * δ ≤ c₁ - hi' := by
-    rw [hδ]; have := min_le_right (lo' - c₀) (c₁ - hi'); linarith
+    exact div_pos (lt_min (sub_pos.mpr hc₀) (sub_pos.mpr hc₁)) (show (0 : ℝ) < 3 by norm_num)
+  have hδlo : 3 * δ ≤ lo' - c₀ := h3δ.trans_le (min_le_left _ _)
+  have hδhi : 3 * δ ≤ c₁ - hi' := h3δ.trans_le (min_le_right _ _)
   set m := (lo' + hi') / 2 with hm
   set r := (hi' - lo') / 2 with hr
-  have hr0 : 0 ≤ r := by rw [hr]; linarith
-  let b : ContDiffBump m := ⟨r + δ, r + 2 * δ, by linarith, by linarith⟩
+  have hr0 : 0 ≤ r := by
+    rw [hr]
+    exact div_nonneg (sub_nonneg.mpr hlohi') (show (0 : ℝ) ≤ 2 by norm_num)
+  have hml : m - (r + δ) = lo' - δ := by rw [hm, hr]; ring
+  have hmh : m + (r + δ) = hi' + δ := by rw [hm, hr]; ring
+  have hml2 : m - (r + 2 * δ) = lo' - 2 * δ := by rw [hm, hr]; ring
+  have hmh2 : m + (r + 2 * δ) = hi' + 2 * δ := by rw [hm, hr]; ring
+  let b : ContDiffBump m :=
+    ⟨r + δ, r + 2 * δ, by linarith only [hr0, hδpos], by linarith only [hδpos]⟩
   have hb_one : ∀ t, lo' - δ ≤ t → t ≤ hi' + δ → b t = 1 := by
     intro t h1 h2
     apply b.one_of_mem_closedBall
     rw [Real.closedBall_eq_Icc]
-    constructor
-    · change m - (r + δ) ≤ t
-      rw [hm, hr]; linarith
-    · change t ≤ m + (r + δ)
-      rw [hm, hr]; linarith
+    exact ⟨hml.le.trans h1, h2.trans hmh.ge⟩
   have hb_zero : ∀ t, t ∉ Ioo c₀ c₁ → b t = 0 := by
     intro t ht
     apply b.zero_of_le_dist
     change r + 2 * δ ≤ dist t m
     rw [Real.dist_eq]
+    have hc₀' : c₀ < lo' - 2 * δ := by linarith only [hδlo, hδpos]
+    have hc₁' : hi' + 2 * δ < c₁ := by linarith only [hδhi, hδpos]
     by_contra hcon
     rw [not_le, abs_lt] at hcon
     apply ht
-    constructor
-    · rw [hm, hr] at hcon; linarith [hcon.1]
-    · rw [hm, hr] at hcon; linarith [hcon.2]
+    exact ⟨by linarith only [hcon.1, hml2, hc₀'], by linarith only [hcon.2, hmh2, hc₁']⟩
   have hb_smooth : ContDiff ℝ ∞ b := b.contDiff
   have hb_diff : ∀ t, HasDerivAt b (deriv b t) t := fun t =>
     ((hb_smooth.differentiable (by simp)) t).hasDerivAt
@@ -65,7 +78,9 @@ theorem exists_translationShift {c₀ c₁ lo hi d : ℝ} (hlo : c₀ < min lo (
   have hkpos : (0 : ℝ) < k := lt_of_le_of_lt (le_max_right _ _) hk
   have hkC : |d| * C < k := lt_of_le_of_lt (le_max_left _ _) hk
   set s := d / k with hs
-  have hks : (k : ℝ) * s = d := by rw [hs]; field_simp
+  have hks : (k : ℝ) * s = d := by
+    rw [hs, mul_comm]
+    exact div_mul_cancel₀ d hkpos.ne'
   set T : ℝ → ℝ := fun t => t + s * b t with hT
   have hT_deriv : ∀ t, HasDerivAt T (1 + s * deriv b t) t := fun t =>
     (hasDerivAt_id t).add ((hb_diff t).const_mul s)
@@ -76,26 +91,43 @@ theorem exists_translationShift {c₀ c₁ lo hi d : ℝ} (hlo : c₀ < min lo (
       calc |d| * |deriv b t| ≤ |d| * C :=
             mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs] using hC t) (abs_nonneg _)
         _ < k := hkC
-    have := (abs_lt.1 h1).1
-    linarith
+    have h2 := (abs_lt.1 h1).1
+    linarith only [h2]
   have hT_smooth : ContDiff ℝ ∞ T := contDiff_id.add (contDiff_const.mul hb_smooth)
   have hT_id : ∀ t, t ∉ Ioo c₀ c₁ → T t = t := by
     intro t ht
-    simp [hT, hb_zero t ht]
-  have hplateau : ∀ t ∈ Icc lo hi, ∀ j : ℕ, j ≤ k → lo' ≤ t + j * s ∧ t + j * s ≤ hi' := by
+    simp only [hT, hb_zero t ht, mul_zero, add_zero]
+  have hplateau : ∀ t ∈ Icc lo hi, ∀ j : ℕ, j ≤ k → lo' - δ ≤ t + j * s ∧ t + j * s ≤ hi' + δ := by
     intro t ht j hj
     have hθ0 : 0 ≤ (j : ℝ) / k := div_nonneg (Nat.cast_nonneg j) hkpos.le
-    have hθ1 : (j : ℝ) / k ≤ 1 := by
-      rw [div_le_one hkpos]; exact_mod_cast hj
-    have hjs : (j : ℝ) * s = (j / k) * d := by rw [hs]; ring
-    rw [hjs]
-    rcases le_or_gt 0 d with hd | hd
-    · constructor
-      · nlinarith [ht.1]
-      · nlinarith [ht.2]
-    · constructor
-      · nlinarith [ht.1]
-      · nlinarith [ht.2]
+    have hθ1 : (j : ℝ) / k ≤ 1 := by rw [div_le_one hkpos]; exact_mod_cast hj
+    have hjs : (j : ℝ) * s = (j / k) * d := by
+      rw [hs, ← mul_div_assoc, div_mul_eq_mul_div]
+    have ht1 : t ∈ Icc (lo' - δ) (hi' + δ) :=
+      ⟨(sub_le_self _ hδpos.le).trans (hlo'lo.trans ht.1),
+        (ht.2.trans hhihi').trans (le_add_of_nonneg_right hδpos.le)⟩
+    have ht2 : t + d ∈ Icc (lo' - δ) (hi' + δ) := by
+      rcases le_or_gt 0 d with hd | hd
+      · exact ⟨(sub_le_self _ hδpos.le).trans (hlo'lo.trans (ht.1.trans (le_add_of_nonneg_right hd))),
+          (add_le_add_left ht.2 d).trans (hdhi'.trans (le_add_of_nonneg_right hδpos.le))⟩
+      · exact ⟨(sub_le_self _ hδpos.le).trans (hlo'd.trans (add_le_add_left ht.1 d)),
+          (add_le_of_nonpos_right hd.le).trans ((ht.2.trans hhihi').trans (le_add_of_nonneg_right hδpos.le))⟩
+    have hconv : t + ((j : ℝ) / k) * d ∈ Icc (lo' - δ) (hi' + δ) := by
+      have hθ1' : 0 ≤ 1 - (j : ℝ) / k := sub_nonneg.mpr hθ1
+      have hkey : (1 - (j : ℝ) / k) * t + ((j : ℝ) / k) * (t + d) = t + ((j : ℝ) / k) * d := by ring
+      rw [← hkey]
+      constructor
+      · calc lo' - δ = (1 - (j : ℝ) / k) * (lo' - δ) + ((j : ℝ) / k) * (lo' - δ) := by ring
+          _ ≤ (1 - (j : ℝ) / k) * t + ((j : ℝ) / k) * (t + d) :=
+              add_le_add (mul_le_mul_of_nonneg_left ht1.1 hθ1')
+                (mul_le_mul_of_nonneg_left ht2.1 hθ0)
+      · calc (1 - (j : ℝ) / k) * t + ((j : ℝ) / k) * (t + d)
+              ≤ (1 - (j : ℝ) / k) * (hi' + δ) + ((j : ℝ) / k) * (hi' + δ) :=
+              add_le_add (mul_le_mul_of_nonneg_left ht1.2 hθ1')
+                (mul_le_mul_of_nonneg_left ht2.2 hθ0)
+          _ = hi' + δ := by ring
+    rw [← hjs] at hconv
+    exact hconv
   have hstep : ∀ t ∈ Icc lo hi, ∀ j : ℕ, j ≤ k → T^[j] t = t + j * s := by
     intro t ht j
     induction j with
@@ -106,18 +138,17 @@ theorem exists_translationShift {c₀ c₁ lo hi d : ℝ} (hlo : c₀ < min lo (
       rw [Function.iterate_succ_apply', ih hj']
       have hb1 : b (t + j * s) = 1 := by
         obtain ⟨h1, h2⟩ := hplateau t ht j hj'
-        exact hb_one _ (by linarith) (by linarith)
+        exact hb_one _ h1 h2
       simp only [hT, hb1, mul_one, Nat.cast_succ]
       ring
   have hderiv : ∀ t, ∃ d', 0 < d' ∧ HasDerivAt T^[k] d' t :=
-    fun t => exists_pos_hasDerivAt_iterate hT_deriv hT_pos k t
-  have hmono : StrictMono T^[k] := strictMono_of_deriv_pos (fun t => by
+    fun t => Rearrangement.exists_pos_hasDerivAt_iterate hT_deriv hT_pos k t
+  have hderiv_pos : ∀ t, 0 < deriv T^[k] t := by
+    intro t
     obtain ⟨d', hd, hdiff⟩ := hderiv t
-    rw [hdiff.deriv]; exact hd)
-  refine ⟨T^[k], contDiff_iterate hT_smooth k, ?_, hmono, ?_, ?_, ?_⟩
-  · intro t
-    obtain ⟨d', hd, hdiff⟩ := hderiv t
-    rw [hdiff.deriv]; exact hd
+    rwa [hdiff.deriv]
+  have hmono : StrictMono T^[k] := strictMono_of_deriv_pos hderiv_pos
+  refine ⟨T^[k], Rearrangement.contDiff_iterate hT_smooth k, hderiv_pos, hmono, ?_, ?_, ?_⟩
   · intro t ht
     exact Function.iterate_fixed (hT_id t ht) k
   · intro t ht
@@ -127,7 +158,7 @@ theorem exists_translationShift {c₀ c₁ lo hi d : ℝ} (hlo : c₀ < min lo (
   · intro t ht
     rw [hstep t ht k le_rfl, hks]
 
-end MonotoneShift
+end Morse.Cancellation.Setup
 
 section Rearrange'
 
@@ -135,7 +166,7 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
   [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} [I.Boundaryless] [IsManifold I ∞ M]
   {f : M → ℝ} {a b : ℝ}
 
-open Rearrange MonotoneShift
+open DifferentialGeometry.Topology.Morse.Rearrangement DifferentialGeometry.Topology.Morse.Rearrangement
 
 theorem rearrange' (hf : MorseStrip I f a b) {a' b' : ℝ} (ha : a ≤ a') (hab' : a' < b')
     (hb : b' ≤ b) (hreg : ∀ x, f x = a' ∨ f x = b' → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {crit : Finset M}
@@ -240,7 +271,7 @@ theorem rearrange' (hf : MorseStrip I f a b) {a' b' : ℝ} (ha : a ≤ a') (hab'
 end Rearrange'
 
 open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split morseNorm_piNorm_le recombine)
 
 noncomputable section
@@ -262,80 +293,16 @@ theorem exists_reparam {g : M → ℝ} (D : GradientLikeStrip I f a b crit)
     (hm : 0 < m) (hφb : ∀ x, m ≤ φ x ∧ φ x ≤ M₀) (hV : ∀ x, D'.V x = φ x • D.V x) (x : M) :
     ∃ σ : ℝ → ℝ, StrictMono σ ∧ σ 0 = 0 ∧ Function.Surjective σ ∧
       ∀ s, D'.flow s x = D.flow (σ s) x := by
-  set γ : ℝ → M := fun t => D.flow t x with hγdef
-  have hγ : IsMIntegralCurve γ D.V := D.isMIntegralCurve_flow x
-  have hγc : Continuous γ := D.continuous_flow_curve x
-  have hφpos : ∀ y, 0 < φ y := fun y => hm.trans_le (hφb y).1
-  have hM₀ : 0 < M₀ := hm.trans_le ((hφb x).1.trans (hφb x).2)
-  set ψ : ℝ → ℝ := fun u => (φ (γ u))⁻¹ with hψdef
-  have hψc : Continuous ψ := (hφ.comp hγc).inv₀ fun u => (hφpos _).ne'
-  have hψpos : ∀ u, 0 < ψ u := fun u => inv_pos.2 (hφpos _)
-  have hψlow : ∀ u, M₀⁻¹ ≤ ψ u := fun u => inv_anti₀ (hφpos _) (hφb _).2
-  set θ : ℝ → ℝ := fun u => ∫ v in (0 : ℝ)..u, ψ v with hθdef
-  have hθ : ∀ u, HasDerivAt θ (ψ u) u := fun u =>
-    intervalIntegral.integral_hasDerivAt_right (hψc.intervalIntegrable _ _)
-      (hψc.stronglyMeasurableAtFilter _ _) hψc.continuousAt
-  have hθ0 : θ 0 = 0 := by simp [hθdef]
-  have hθmono : StrictMono θ := strictMono_of_deriv_pos fun u => by
-    rw [(hθ u).deriv]; exact hψpos u
-  have hθc : Continuous θ := continuous_iff_continuousAt.2 fun u => (hθ u).continuousAt
-  have hθdiff : Differentiable ℝ θ := fun u => (hθ u).differentiableAt
-  have hlow : ∀ u v, u ≤ v → M₀⁻¹ * (v - u) ≤ θ v - θ u := fun u v huv =>
-    Convex.mul_sub_le_image_sub_of_le_deriv convex_univ hθc.continuousOn
-      hθdiff.differentiableOn (fun w _ => by rw [(hθ w).deriv]; exact hψlow w) u (mem_univ _)
-      v (mem_univ _) huv
-  have hM₀inv : 0 < M₀⁻¹ := inv_pos.2 hM₀
-  have htop : Tendsto θ atTop atTop := by
-    refine tendsto_atTop_mono' atTop ?_ (tendsto_id.const_mul_atTop hM₀inv)
-    filter_upwards [eventually_ge_atTop 0] with u hu
-    have := hlow 0 u hu
-    rw [hθ0] at this
-    simpa using this
-  have hbot : Tendsto θ atBot atBot := by
-    refine tendsto_atBot_mono' atBot ?_ (tendsto_id.const_mul_atBot hM₀inv)
-    filter_upwards [eventually_le_atBot 0] with u hu
-    have := hlow u 0 hu
-    rw [hθ0] at this
-    simp only [id]
-    linarith
-  have hsurj : Function.Surjective θ := hθc.surjective htop hbot
-  set e : ℝ ≃o ℝ := StrictMono.orderIsoOfSurjective θ hθmono hsurj with he
-  have he_apply : ∀ u, e u = θ u := fun u => rfl
-  set σ : ℝ → ℝ := fun s => e.symm s with hσdef
-  have hσθ : ∀ s, θ (σ s) = s := fun s => by
-    rw [← he_apply]; exact e.apply_symm_apply s
-  have hσ0 : σ 0 = 0 := hθmono.injective (by rw [hσθ 0, hθ0])
-  have hσmono : StrictMono σ := e.symm.strictMono
-  have hσsurj : Function.Surjective σ := e.symm.surjective
-  have hσc : Continuous σ := e.symm.continuous
-  have hσderiv : ∀ s, HasDerivAt σ (φ (γ (σ s))) s := by
-    intro s
-    have h := HasDerivAt.of_local_left_inverse hσc.continuousAt (hθ (σ s)) (hψpos _).ne'
-      (Eventually.of_forall hσθ)
-    simpa [hψdef] using h
-  set δ : ℝ → M := fun s => γ (σ s) with hδdef
-  have hδ : IsMIntegralCurve δ D'.V := by
-    intro s
-    have h1 : HasMFDerivAt 𝓘(ℝ, ℝ) I γ (σ s)
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (D.V (γ (σ s)))) := hγ (σ s)
-    have h2 : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) σ s
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (φ (γ (σ s)))) :=
-      (hasDerivAt_iff_hasFDerivAt.1 (hσderiv s)).hasMFDerivAt
-    have h3 := h1.comp s h2
-    have heq : ((1 : ℝ →L[ℝ] ℝ).smulRight (D.V (γ (σ s)))).comp
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (φ (γ (σ s)))) =
-        (1 : ℝ →L[ℝ] ℝ).smulRight (D'.V (δ s)) := by
-      apply ContinuousLinearMap.ext
-      intro r
-      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply,
-        one_apply_eq_self, hδdef, hV, smul_smul]
-      rfl
-    rw [← heq]
-    exact h3
-  have hflow : (fun s => D'.flow s x) = δ :=
-    integralCurve_eq_of_agree D'.V D'.smooth_one (D'.isMIntegralCurve_flow x) hδ (t₀ := 0)
-      (by simp [hδdef, hγdef, hσ0])
-  exact ⟨σ, hσmono, hσ0, hσsurj, fun s => congrFun hflow s⟩
+  have hγ : IsMIntegralCurve (fun t => D.flow t x) D.V := D.isMIntegralCurve_flow x
+  have hδ : IsMIntegralCurve (fun s => D'.flow s x) D'.V := D'.isMIntegralCurve_flow x
+  have h0 : (fun s => D'.flow s x) 0 = (fun t => D.flow t x) 0 := by
+    change D'.flow 0 x = D.flow 0 x
+    rw [D'.flow_zero, D.flow_zero]
+  obtain ⟨σ, hσmono, hσ0, hσsurj, hσeq⟩ :=
+    DifferentialGeometry.Analysis.ODE.exists_strictMono_comp_eq_of_smul
+      (I := I) (V := D.V) (V' := D'.V) D'.smooth_one
+      hγ hδ h0 hφ hm hφb hV
+  exact ⟨σ, hσmono, hσ0, hσsurj, fun s => congrFun hσeq s⟩
 
 theorem exists_nonneg_flow_mem_iff {g : M → ℝ} (D : GradientLikeStrip I f a b crit)
     (D' : GradientLikeStrip I g a b crit) {φ : M → ℝ} (hφ : Continuous φ) {m M₀ : ℝ}
@@ -370,7 +337,7 @@ section Rescale
 
 variable [I.Boundaryless]
 
-open Rearrange MonotoneShift
+open DifferentialGeometry.Topology.Morse.Rearrangement DifferentialGeometry.Topology.Morse.Rearrangement
 
 theorem deriv_eq_one_of_notMem {ρ : ℝ → ℝ} {a₃ b₃ : ℝ} (hρid : ∀ t, t ∉ Ioo a₃ b₃ → ρ t = t)
     {t : ℝ} (ht : t < a₃ ∨ b₃ < t) : deriv ρ t = 1 := by
@@ -519,7 +486,7 @@ theorem exists_rescaled (hf : MorseStrip I f a b) {a' b' : ℝ} (ha : a ≤ a') 
                 r₀ := (D.chart p hp).r₀
                 hr₀ := (D.chart p hp).hr₀
                 hr₀R := (hRn p hp).1
-                hRR' := (hRn p hp).2.trans_lt (D.chart p hp).hRR'
+                normalFormRadius_lt_chartBallRadius := (hRn p hp).2.trans_lt (D.chart p hp).normalFormRadius_lt_chartBallRadius
                 hχ0 := (D.chart p hp).hχ0
                 hball := (D.chart p hp).hball
                 hsrc := fun y hy => (D.chart p hp).hsrc y (hy.trans (hRn p hp).2)
@@ -629,9 +596,9 @@ theorem exists_trajectoryCutoff' [T2Space M] [SigmaCompactSpace M] [I.Boundaryle
     obtain ⟨t', ht'⟩ := GradientLikeStrip.exists_flow_mem_closedSmallBall_of_mem_thick hf hq hε
       (hεr q hq).1 (hεr q hq).2 hxq
     have hmemp : D.flow t x ∈ (D.chart p hp).χ '' {y | morseNorm n y < r' p hp} :=
-      image_mono (fun y (hy : morseNorm n y ≤ _) => lt_of_le_of_lt hy (hr' p hp)) ht
+      image_mono (fun y hy => by exact lt_of_le_of_lt hy (hr' p hp)) ht
     have hmemq : D.flow t' x ∈ (D.chart q hq).χ '' {y | morseNorm n y < r' q hq} :=
-      image_mono (fun y (hy : morseNorm n y ≤ _) => lt_of_le_of_lt hy (hr' q hq)) ht'
+      image_mono (fun y hy => by exact lt_of_le_of_lt hy (hr' q hq)) ht'
     refine hnocommon p hp q hq hpP hqP hpI hqI _ hmemp (t' - t) ?_
     rw [GradientLikeStrip.flow_flow, add_sub_cancel]
     exact hmemq
@@ -706,9 +673,9 @@ theorem exists_trajectoryCutoff' [T2Space M] [SigmaCompactSpace M] [I.Boundaryle
     obtain ⟨p, hp, ⟨hpP, hpI⟩, -, s, -, hs⟩ := (hmemA₀ x).1 hx₀
     obtain ⟨q, hq, ⟨hqP, hqI⟩, -, s', -, hs'⟩ := (hmemA₁ x).1 hx₁
     have hmemp : D.flow s x ∈ (D.chart p hp).χ '' {y | morseNorm n y < r' p hp} :=
-      image_mono (fun y (hy : morseNorm n y < _) => lt_of_lt_of_le hy (hρr' p hp)) hs
+      image_mono (fun y hy => by exact lt_of_lt_of_le hy (hρr' p hp)) hs
     have hmemq : D.flow s' x ∈ (D.chart q hq).χ '' {y | morseNorm n y < r' q hq} :=
-      image_mono (fun y (hy : morseNorm n y < _) => lt_of_lt_of_le hy (hρr' q hq)) hs'
+      image_mono (fun y hy => by exact lt_of_lt_of_le hy (hρr' q hq)) hs'
     refine hnocommon p hp q hq hpP hqP hpI hqI _ hmemp (s' - s) ?_
     rw [GradientLikeStrip.flow_flow, add_sub_cancel]
     exact hmemq
@@ -760,45 +727,24 @@ theorem exists_trajectoryCutoff' [T2Space M] [SigmaCompactSpace M] [I.Boundaryle
       rcases hP p hp hpI with hpP | hpP
       · exact Or.inl ((hmemA₀ x).2 ⟨p, hp, ⟨hpP, hpI⟩, hmem⟩)
       · exact Or.inr (Or.inl ((hmemA₁ x).2 ⟨p, hp, ⟨hpP, hpI⟩, hmem⟩))
-  have hνπ : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => ν (D.π c x)) :=
-    ν.contMDiff.comp (D.contMDiff_π hf c)
-  have hsmooth : ∀ x ∈ f ⁻¹' Ioo a₂ b₂, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ μ x := by
-    intro x hx
-    rcases hcover x hx with hx₀ | hx₁ | hxΩ
-    · refine (contMDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
-      filter_upwards [hA₀open.mem_nhds hx₀] with y hy
-      exact hμA₀ y hy
-    · refine (contMDiffAt_const (c := (1 : ℝ))).congr_of_eventuallyEq ?_
-      filter_upwards [hA₁open.mem_nhds hx₁] with y hy
-      exact hμA₁ y hy
-    · refine (hνπ x).congr_of_eventuallyEq ?_
-      filter_upwards [hΩopen.mem_nhds hxΩ] with y hy
-      exact hμΩ y hy
+  have hAdisj : Disjoint A₀ A₁ := by
+    rw [Set.disjoint_left]
+    exact hA01
+  have hπflow : ∀ x ∈ D.regularFlowDomain c, ∀ s,
+      D.flow s x ∈ D.regularFlowDomain c → D.π c (D.flow s x) = D.π c x := by
+    intro x hx s hs
+    exact GradientLikeStrip.π_flow (D := D) hf hcI hcU hx hs
+  have hcover' : ∀ x, x ∈ f ⁻¹' Ioo a₂ b₂ → x ∈ A₀ ∨ x ∈ A₁ ∨ x ∈ D.regularFlowDomain c := hcover
+  obtain ⟨μ, hμΩ, hμ01, hμV, hμA₀, hμA₁⟩ :=
+    DifferentialGeometry.Analysis.exists_contMDiff_flowInvariant_eq_zero_one
+      (I := I) (V := D.V) (Φ := fun t x => D.flow t x)
+      (Ω := f ⁻¹' Ioo a₂ b₂) (A₀ := A₀) (A₁ := A₁)
+      (Ωπ := D.regularFlowDomain c) (ν := fun x => ν x) (π := D.π c)
+      D.flow_zero (fun x => D.isMIntegralCurve_flow x)
+      (fun x => D.continuous_flow_curve x) hA₀open hA₁open hΩopen
+      hcover' hAdisj ν.contMDiff hν01 (D.contMDiff_π hf c) hπflow hΩA₀ hΩA₁
   refine ⟨μ, ρ, fun p hp => ⟨hρ₀ p hp, hρr' p hp, hρε p hp⟩,
-    fun x hx => (hsmooth x hx).contMDiffWithinAt, ?_, ?_, ?_, ?_⟩
-  · intro x
-    simp only [hμ]
-    split_ifs
-    · exact ⟨le_rfl, zero_le_one⟩
-    · exact ⟨zero_le_one, le_rfl⟩
-    · exact hν01 _
-    · exact ⟨le_rfl, zero_le_one⟩
-  · intro x hx
-    refine GradientLikeStrip.mfderiv_V_eq_zero_of_eventually_const
-      ((hsmooth x hx).mdifferentiableAt (by simp)) ?_
-    have hflow0 : ∀ O : Set M, IsOpen O → x ∈ O → ∀ᶠ s in 𝓝 (0 : ℝ), D.flow s x ∈ O := by
-      intro O hO hxO
-      have : {s : ℝ | D.flow s x ∈ O} ∈ 𝓝 (0 : ℝ) :=
-        (D.continuous_flow_curve x).continuousAt.preimage_mem_nhds
-          (by rw [GradientLikeStrip.flow_zero]; exact hO.mem_nhds hxO)
-      exact this
-    rcases hcover x hx with hx₀ | hx₁ | hxΩ
-    · filter_upwards [hflow0 A₀ hA₀open hx₀] with s hs
-      rw [hμA₀ _ hs, hμA₀ x hx₀]
-    · filter_upwards [hflow0 A₁ hA₁open hx₁] with s hs
-      rw [hμA₁ _ hs, hμA₁ x hx₁]
-    · filter_upwards [hflow0 (D.regularFlowDomain c) hΩopen hxΩ] with s hs
-      rw [hμΩ _ hs, hμΩ x hxΩ, GradientLikeStrip.π_flow hf hcI hcU hxΩ hs]
+    hμΩ, hμ01, hμV, ?_, ?_⟩
   · intro p hp hpP hpI x hx
     exact hμA₀ x ((hmemA₀ x).2 ⟨p, hp, ⟨hpP, hpI⟩,
       D.mem_throughBall_of_mem_ball p hp (hρR' p hp) hx⟩)
@@ -823,7 +769,7 @@ theorem morseNorm_le_succ_mul_norm (y : Fin n → ℝ) : morseNorm n y ≤ (n + 
   have h2 : morseNorm n y ^ 2 ≤ ((n + 1) * ‖y‖) ^ 2 := by
     have : (n : ℝ) ≤ (n + 1) ^ 2 := by nlinarith [Nat.cast_nonneg (α := ℝ) n]
     nlinarith [sq_nonneg ‖y‖]
-  exact (pow_le_pow_iff_left₀ (ModelField.morseNorm_nonneg y)
+  exact (pow_le_pow_iff_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y)
     (by positivity) two_ne_zero).1 h2
 
 theorem deriv_eq_one_of_translation {ρ : ℝ → ℝ} {lo hi d : ℝ}
@@ -863,9 +809,9 @@ theorem basin_eq_of_le {p : M} {hp : p ∈ crit} (hk : (D.chart p hp).k = 0) {ρ
     rw [← captured_index_zero_eq_basin hk] at hx
     obtain ⟨T, hT⟩ := captured_eventually_small hx hρ
     refine ⟨max T 0, le_max_right _ _, ?_⟩
-    exact image_mono (fun z hz => hz.1) (hT _ (le_max_left _ _))
+    exact image_mono (fun z hz => by exact hz.1) (hT _ (le_max_left _ _))
   · rintro ⟨t, ht, hmem⟩
-    exact ⟨t, ht, image_mono (fun z (hz : morseNorm n z < ρ) => hz.trans_le hρrm) hmem⟩
+    exact ⟨t, ht, image_mono (fun z hz => by exact lt_of_lt_of_le hz hρrm) hmem⟩
 
 def bottomAt (D : GradientLikeStrip I f a b crit) (a₁ : ℝ) : Set M :=
   {x | ∃ t, 0 ≤ t ∧ f (D.flow t x) < a₁}
@@ -901,7 +847,7 @@ theorem mem_bottomAt_or_exists_basin (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a�
     have hunit : dfV I f D.V (D.flow (f x - a₁) x) = -1 := by
       refine D.unit _ (by rw [mem_preimage, hfy]; exact hcI) fun p hp hmem => ?_
       exact π_notMem_closedSmallBall hΩ p hp (D.smallBall_subset_closedSmallBall p hp hmem)
-    obtain ⟨t, ht, ht0⟩ := ((eventually_f_flow_lt hf hunit).and self_mem_nhdsWithin).exists
+    obtain ⟨t, ht, ht0⟩ := ((eventually_f_flow_lt_of_dfV_eq_neg_one hf hunit).and self_mem_nhdsWithin).exists
     have ht0' : (0 : ℝ) < t := ht0
     refine ⟨f x - a₁ + t, by linarith [hx.1], ?_⟩
     rw [← flow_flow]
@@ -917,7 +863,7 @@ theorem mem_bottomAt_or_exists_basin (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a�
       rw [← hyx, (D.chart p hp).hnorm y (hy'.le.trans (D.hrm p hp).2), morseNormalForm_split]
       have h1 := morseNorm_sq_eq_negPart_add_posPart (D.chart p hp).hk y
       have h2 : morseNorm n y ^ 2 < D.rm p hp ^ 2 :=
-        pow_lt_pow_left₀ hy' (ModelField.morseNorm_nonneg y) two_ne_zero
+        pow_lt_pow_left₀ hy' (Morse.Strip.Foundations.morseNorm_nonneg y) two_ne_zero
       constructor <;> nlinarith [sq_nonneg ‖negPart (D.chart p hp).hk y‖,
         sq_nonneg ‖posPart (D.chart p hp).hk y‖]
     have h1 := f_flow_le (D := D) hf x hs.1
@@ -989,7 +935,7 @@ theorem armPt_negPart_coord {q : M} (d : MorseNormalChart I f q) (hk : d.k = 1) 
     negPart d.hk (d.armPt hk ε i) ⟨0, by omega⟩ =
       (if i = 0 then 1 else -1) * Real.sqrt (2 * ε) := by
   unfold MorseNormalChart.armPt
-  rw [ModelField.negPart_recombine, PiLp.smul_apply, PiLp.single_apply,
+  rw [Morse.Attachment.ModelCell.negPart_recombine, PiLp.smul_apply, PiLp.single_apply,
     ite_eq_left rfl, smul_eq_mul, mul_one]
 
 end MorseNormalChart
@@ -1162,26 +1108,28 @@ theorem exists_flow_armPt_eq (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D : Gradie
   have hu0 : negPart d.hk y ≠ 0 := by
     intro h
     rw [h, norm_zero] at hyu
-    linarith
+    linarith only [hyu, hε']
   have hrm0 := D.rm_pos q hq
   have hball : 2 * ε + 2 * ‖posPart d.hk y‖ ^ 2 < D.rm q hq ^ 2 := by
-    rw [hyv, norm_zero]; linarith
+    rw [hyv, norm_zero]
+    simpa using hrm
   have hlevel : f q - ε ≤ morseNormalForm d.hk (f q) y := by
-    rw [d.nf_of_mem_leftModelSphere hymem]; linarith
+    rw [d.nf_of_mem_leftModelSphere hymem]
+    exact sub_le_sub_left hε'ε (f q)
   obtain ⟨t, ht0, hft, hstay, -⟩ := exists_exit_desc hf hq hε hball hu0 hlevel
   rw [hyv, norm_zero] at hstay
   set x := d.χ y with hx
   have hSsub : {z : Fin n → ℝ | morseNorm n z ^ 2 ≤ 2 * ε + 2 * 0 ^ 2} ⊆
       {z | morseNorm n z < D.rm q hq} := fun z hz => by
     have hz' : morseNorm n z ^ 2 ≤ 2 * ε + 2 * 0 ^ 2 := hz
-    exact lt_of_pow_lt_pow_left₀ 2 hrm0.le (by linarith)
+    exact lt_of_pow_lt_pow_left₀ 2 hrm0.le (lt_of_le_of_lt hz' (by simpa using hrm))
   have hODE : ∀ s ∈ Icc 0 t, D.flow s x ∈ d.χ '' {z | morseNorm n z < D.rm q hq} :=
     fun s hs => image_mono hSsub (hstay s hs)
   have hγ := hasDerivAt_symm_flow_Icc hq hODE
   have hyrm : morseNorm n y < D.rm q hq := by
     apply lt_of_pow_lt_pow_left₀ 2 hrm0.le
     rw [morseNorm_sq_eq_negPart_add_posPart d.hk, hyu, hyv, norm_zero]
-    linarith
+    linarith only [hε'ε, hrm]
   have hyR : morseNorm n y ≤ d.R := hyrm.le.trans (D.hrm q hq).2
   have hγ0 : d.χ.symm (D.flow 0 x) = y := by
     rw [flow_zero, hx, d.χ.left_inv (d.hsrc y hyR)]
@@ -1192,27 +1140,31 @@ theorem exists_flow_armPt_eq (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D : Gradie
   have hzR : morseNorm n z ≤ d.R := hzrm.le.trans (D.hrm q hq).2
   have hzx : d.χ z = D.flow t x := d.symm_image_eq (D.modelBall_subset_image_ball q hq htO)
   have hzv : posPart d.hk z = 0 := by
-    have hanti := ModelField.normSq_posPart_antitoneOn d.hk d.hr₀ hγ (left_mem_Icc.2 ht0)
+    have hanti := Morse.Strip.Foundations.normSq_posPart_antitoneOn d.hk d.hr₀ hγ (left_mem_Icc.2 ht0)
       (right_mem_Icc.2 ht0) ht0
     beta_reduce at hanti
     rw [hγ0, hyv, norm_zero] at hanti
-    have h0 : ‖posPart d.hk z‖ = 0 := by nlinarith [norm_nonneg (posPart d.hk z)]
-    exact norm_eq_zero.1 h0
+    have hanti' : ‖posPart d.hk z‖ ^ 2 ≤ 0 := by simpa using hanti
+    have hsq : ‖posPart d.hk z‖ ^ 2 = 0 := le_antisymm hanti' (sq_nonneg _)
+    exact norm_eq_zero.1 (sq_eq_zero_iff.1 hsq)
   have hzu : ‖negPart d.hk z‖ ^ 2 = 2 * ε := by
     have hfe : f (D.flow t x) = morseNormalForm d.hk (f q) z :=
       d.f_eq_nf_symm (D.modelBall_subset_image_le q hq htO)
     rw [hft, morseNormalForm_split, hzv, norm_zero] at hfe
-    linarith
+    linarith only [hfe]
   have hzS : z ∈ d.leftModelSphere ε := ⟨hzv, hzu⟩
-  have hi : ∀ j : Fin d.k, j = ⟨0, by omega⟩ := fun j => Fin.ext (by have := j.isLt; omega)
-  set u : ℝ → ℝ := fun s => negPart d.hk (d.χ.symm (D.flow s x)) ⟨0, by omega⟩ with hu
+  have hkpos : 0 < d.k := by rw [hk]; norm_num
+  have hi : ∀ j : Fin d.k, j = ⟨0, hkpos⟩ := fun j => Fin.ext (by
+    have := j.isLt
+    omega)
+  set u : ℝ → ℝ := fun s => negPart d.hk (d.χ.symm (D.flow s x)) ⟨0, hkpos⟩ with hu
   have huc : ContinuousOn u (Icc 0 t) := by
     have h1 : ContinuousOn (fun s => d.χ.symm (D.flow s x)) (Icc 0 t) := by
       refine ContinuousOn.comp (g := d.χ.symm) (d.hχsymm.continuousOn) ?_ ?_
       · exact (D.continuous_flow_curve x).continuousOn
       · intro s hs
         exact D.modelBall_subset_image_ball q hq (hODE s hs)
-    have h2 : Continuous fun w : Fin n → ℝ => negPart d.hk w ⟨0, by omega⟩ :=
+    have h2 : Continuous fun w : Fin n → ℝ => negPart d.hk w ⟨0, hkpos⟩ :=
       (continuous_apply _).comp ((PiLp.continuous_ofLp (p := 2)
         (β := fun _ : Fin d.k => ℝ)).comp d.continuous_negPart)
     exact h2.comp_continuousOn h1
@@ -1223,21 +1175,21 @@ theorem exists_flow_armPt_eq (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D : Gradie
       rw [hi j]
       exact hus
     have hγ' : ∀ s' ∈ Icc s t, HasDerivAt (fun s => d.χ.symm (D.flow s x))
-        (ModelField.modelField d.k d.r₀ (d.χ.symm (D.flow s' x))) s' :=
+        (Morse.Strip.Foundations.modelField d.k d.r₀ (d.χ.symm (D.flow s' x))) s' :=
       fun s' hs' => hγ s' ⟨hs.1.trans hs'.1, hs'.2⟩
-    have := ModelField.negPart_eq_zero_of_left d.hk d.hr₀ hγ' hneg hs.2 t (right_mem_Icc.2 hs.2)
+    have := Morse.Strip.Foundations.negPart_eq_zero_of_left d.hk d.hr₀ hγ' hneg hs.2 t (right_mem_Icc.2 hs.2)
     rw [← hz] at this
     rw [this, norm_zero] at hzu
-    linarith
+    linarith only [hzu, hε]
   have hu0' : u 0 = (if i = 0 then 1 else -1) * Real.sqrt (2 * ε') := by
-    change negPart d.hk (d.χ.symm (D.flow 0 x)) ⟨0, by omega⟩ = _
+    change negPart d.hk (d.χ.symm (D.flow 0 x)) ⟨0, hkpos⟩ = _
     rw [hγ0]
     exact d.armPt_negPart_coord hk ε' i
-  have hs' : 0 < Real.sqrt (2 * ε') := Real.sqrt_pos.2 (by linarith)
-  have hs : 0 < Real.sqrt (2 * ε) := Real.sqrt_pos.2 (by linarith)
+  have hs' : 0 < Real.sqrt (2 * ε') := Real.sqrt_pos.2 (by linarith only [hε'])
+  have hs : 0 < Real.sqrt (2 * ε) := Real.sqrt_pos.2 (by linarith only [hε])
   rcases d.eq_armPt_of_mem_leftModelSphere hk hε hzS with hz0 | hz1
   · have hut : u t = Real.sqrt (2 * ε) := by
-      change negPart d.hk z ⟨0, by omega⟩ = _
+      change negPart d.hk z ⟨0, hkpos⟩ = _
       rw [hz0, d.armPt_negPart_coord hk ε 0, ite_eq_left rfl, one_mul]
     have hi0 : i = 0 := by
       by_contra hi
@@ -1251,7 +1203,7 @@ theorem exists_flow_armPt_eq (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D : Gradie
     refine ⟨t, ht0, ?_⟩
     rw [← hzx, hz0, hi0]
   · have hut : u t = -Real.sqrt (2 * ε) := by
-      change negPart d.hk z ⟨0, by omega⟩ = _
+      change negPart d.hk z ⟨0, hkpos⟩ = _
       rw [hz1, d.armPt_negPart_coord hk ε 1, ite_eq_right (by decide), neg_one_mul]
     have hi1 : i = 1 := by
       by_contra hi
@@ -1324,7 +1276,7 @@ theorem exists_restrict (D : GradientLikeStrip I f a b crit) {a' b' : ℝ} (ha :
                 r₀ := (D.chart r (hsub r hr)).r₀
                 hr₀ := (D.chart r (hsub r hr)).hr₀
                 hr₀R := (hRn r hr).1
-                hRR' := (hR'n r hr).1
+                normalFormRadius_lt_chartBallRadius := (hR'n r hr).1
                 hχ0 := (D.chart r (hsub r hr)).hχ0
                 hball := (Metric.ball_subset_ball (hR'n r hr).2).trans (D.chart r (hsub r hr)).hball
                 hsrc := fun y hy => (D.chart r (hsub r hr)).hsrc y (hy.trans (hRn r hr).2)
@@ -1387,10 +1339,14 @@ private theorem exists_small_cancellation_scale (n : ℕ) {ε a b : ℝ}
   refine ⟨ε', hε'0, hε'ε, ?_, ?_⟩
   · have h1 : Ap ^ 2 * (16 * (n + 1) ^ 2) = a ^ 2 := by
       rw [hAp]; field_simp; ring
-    nlinarith [pow_pos ha 2, pow_pos hn1 2]
+    have h2 := mul_le_mul_of_nonneg_left hε'p
+      (by positivity : (0 : ℝ) ≤ 128 * (n + 1) ^ 2)
+    linarith only [h2, h1, pow_pos ha 2]
   · have h1 : Aq ^ 2 * (16 * (n + 1) ^ 2) = b ^ 2 := by
       rw [hAq]; field_simp; ring
-    nlinarith [pow_pos hb 2, pow_pos hn1 2]
+    have h2 := mul_le_mul_of_nonneg_left hε'q
+      (by positivity : (0 : ℝ) ≤ 32 * (n + 1) ^ 2)
+    linarith only [h2, h1, pow_pos hb 2]
 
 theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     (hsi : isSelfIndexing I f a b) (hinj : InjOn f {x | f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x})
@@ -1432,11 +1388,11 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   have hidx : ∀ r hr s hs, (D.chart r hr).k < (D.chart s hs).k → f r < f s :=
     k_lt_imp_f_lt_of_selfIndexing D hsi hcrit
   have hεr : ∀ r hr, (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2 := fun r hr =>
-    ⟨(hD r hr).1, by linarith [(hD r hr).2.1]⟩
+    ⟨(hD r hr).1, by linarith only [hε, (hD r hr).2.1]⟩
   have hr'0 : 0 < r' := (D.chart p hp).hr₀.trans (hD p hp).2.2
   have hr'rm : ∀ r hr, r' < D.rm r hr := fun r hr => by
     apply lt_of_pow_lt_pow_left₀ 2 (D.rm_pos r hr).le
-    linarith [(hD r hr).2.1]
+    linarith only [hr'ε, hε, (hD r hr).2.1]
   have hpI : f p ∉ Ioo a₂ b₂ := fun h => by
     have := hidx1 p hp h; rw [hkp] at this; exact zero_ne_one this
   have hnocommon : ∀ r hr q' hq', r ∈ {x : M | x ≠ q} → q' ∈ ({q} : Set M) →
@@ -1460,10 +1416,10 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     (fun r h1 h2 => h1 (mem_singleton_iff.1 h2)) hc hε hεr
     (fun r hr hrI => by
       rcases hsep r hr hrI with h | h
-      · left; nlinarith [sq_nonneg (D.chart r hr).R]
-      · right; nlinarith [sq_nonneg (D.chart r hr).R])
-    (fun r hr hrI => ⟨fun h => by linarith [hcr r hr hrI], fun _ => hcr r hr hrI⟩)
-    (fun r hr hrI => by linarith [hcr r hr hrI]) (fun _ _ => r') (fun r hr => (hD r hr).2.2)
+      · left; linarith only [h, sq_nonneg (D.chart r hr).R]
+      · right; linarith only [h, sq_nonneg (D.chart r hr).R])
+    (fun r hr hrI => ⟨fun h => by linarith only [h, hε, hcr r hr hrI], fun _ => hcr r hr hrI⟩)
+    (fun r hr hrI => by intro h; linarith only [h, hε, hcr r hr hrI]) (fun _ _ => r') (fun r hr => (hD r hr).2.2)
     hnocommon
   have hρq : (D.chart q hq).r₀ < ρ q hq ∧ ρ q hq ≤ r' ∧ ρ q hq ^ 2 ≤ 2 * ε := hρ q hq
   have hρpos : ∀ r hr, 0 < ρ r hr := fun r hr => (D.chart r hr).hr₀.trans (hρ r hr).1
@@ -1474,7 +1430,7 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     (hρrm r hr).le.trans (D.rm_lt_R' r hr).le
   obtain ⟨ε', hε'0, hε'ε, hε'p', hε'q'⟩ :=
     exists_small_cancellation_scale n hε (D.rm_pos p hp) (hρpos q hq)
-  obtain ⟨ρ₁, hρ₁, hρ₁le⟩ := exists_pos_le_forall_finset crit.attach
+  obtain ⟨ρ₁, hρ₁, hρ₁le⟩ := Finset.exists_pos_forall_le_of_pos crit.attach
     (fun r => min (D.chart r.1 r.2).r₀ (min (ρ r.1 r.2 / (64 * (n + 1)))
       (D.rm r.1 r.2 / (64 * (n + 1))))) (fun r _ => lt_min (D.chart r.1 r.2).hr₀
       (lt_min (by have := hρpos r.1 r.2; positivity) (by have := D.rm_pos r.1 r.2; positivity)))
@@ -1501,9 +1457,9 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   have hEV' : ∀ x, x ∉ D.halfBalls → E.V x = D.V x := fun x hx =>
     hEV x fun r hr h => hx (D.mem_halfBalls_iff.2 ⟨r, hr, h⟩)
   obtain ⟨ρ₂, hρ₂, hρ₂', -, hρ₂id, hρ₂maps₃, hρ₂tr⟩ :=
-    MonotoneShift.exists_translationShift (c₀ := a₃) (c₁ := b₃) (lo := f q - ε) (hi := f q + ε)
-      (d := y₂ - f q) (lt_min (by linarith [hy₂.1, hy₂.2]) (by linarith [hy₂.1]))
-      (max_lt hq₃ (by linarith [hy₂.2, hq₃])) (by linarith)
+    Morse.Cancellation.Setup.exists_translationShift (c₀ := a₃) (c₁ := b₃) (lo := f q - ε) (hi := f q + ε)
+      (d := y₂ - f q) (lt_min (by linarith only [hy₂.1, hy₂.2]) (by linarith only [hy₂.1]))
+      (max_lt hq₃ (by linarith only [hy₂.2, hq₃])) (by linarith only [hε])
   have hρ₂maps : MapsTo ρ₂ (Ioo a₂ b₂) (Ioo a₂ b₂) := by
     intro t ht
     by_cases ht' : t ∈ Ioo a₃ b₃
@@ -1512,10 +1468,10 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     · rw [hρ₂id t ht']
       exact ht
   have hρ₂q : ρ₂ (f q) = y₂ := by
-    rw [hρ₂tr (f q) ⟨by linarith, by linarith⟩]; ring
+    rw [hρ₂tr (f q) ⟨by linarith only [hε], by linarith only [hε]⟩]; ring
   have hhalf_sub : ∀ r hr, (D.chart r hr).χ '' {z | morseNorm n z ≤ (D.chart r hr).r₀ / 2} ⊆
       (D.chart r hr).χ '' {z | morseNorm n z < ρ r hr} := fun r hr =>
-    halfBall_subset_lt r hr (by linarith [(hρ r hr).1, (D.chart r hr).hr₀])
+    halfBall_subset_lt r hr (by linarith only [(hρ r hr).1, (D.chart r hr).hr₀])
   have hμconst : ∀ r hr, f r ∈ Ioo a₂ b₂ →
       ∀ x ∈ (D.chart r hr).χ '' {z | morseNorm n z < ρ r hr}, μ x = if r = q then 1 else 0 := by
     intro r hr hrI x hx
@@ -1534,13 +1490,13 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
       rw [hμconst r hr hrI y hy, hμconst r hr hrI x (hhalf_sub r hr hx)]
     · intro r hr hrI x hx hxI
       have hlev := (D.chart r hr).f_mem_Icc_of_mem_image_le
-        (by linarith [D.r₀_lt_R r hr, (D.chart r hr).hr₀]) hx
+        (by linarith only [D.r₀_lt_R r hr, (D.chart r hr).hr₀]) hx
       have hr₀ε : ((D.chart r hr).r₀ / 2) ^ 2 / 2 < ε := by
         have : ((D.chart r hr).r₀ / 2) ^ 2 / 2 = (D.chart r hr).r₀ ^ 2 / 8 := by ring
-        rw [this]; linarith [(hD r hr).1]
+        rw [this]; linarith only [hε, (hD r hr).1]
       rcases hsep r hr hrI with h | h
-      · linarith [hlev.2, hxI.1, sq_nonneg (D.chart r hr).R]
-      · linarith [hlev.1, hxI.2, sq_nonneg (D.chart r hr).R]
+      · linarith only [hlev.2, hxI.1, h, hr₀ε, sq_nonneg (D.chart r hr).R]
+      · linarith only [hlev.1, hxI.2, h, hr₀ε, sq_nonneg (D.chart r hr).R]
   have hμcrit : ∀ r ∈ crit, f r ∈ Ioo a₂ b₂ → ∀ᶠ x in 𝓝 r, μ x = μ r := by
     intro r hr hrI
     have hO : IsOpen ((D.chart r hr).χ '' {z | morseNorm n z < ρ r hr}) :=
@@ -1548,7 +1504,7 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     filter_upwards [hO.mem_nhds ((D.chart r hr).p_mem_image_lt (hρpos r hr))] with y hy
     rw [hμconst r hr hrI y hy, hμconst r hr hrI r ((D.chart r hr).p_mem_image_lt (hρpos r hr))]
   have hab₂ : a₂ < b₂ := hqI.1.trans hqI.2
-  set g₁ := Rearrange.rearranged f μ ρ₂ with hg₁
+  set g₁ := Morse.Rearrangement.rearranged f μ ρ₂ with hg₁
   obtain ⟨-, -, hmod, hstrip, hcritIff, hidxEq, hval, -⟩ :=
     rearrange' hf ha₂ hab₂ hb₂ hreg E hcrit μ hμ hμ01 hμVE hμcrit ρ₂ hρ₂ hρ₂' hρ₂id h₃ hρ₂maps
   set Rn : ∀ r ∈ crit, ℝ := fun r hr => if f r ∈ Ioo a₂ b₂ then ρ r hr / 2 else (D.chart r hr).R
@@ -1567,31 +1523,31 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     have h1 := hρsρ r hr
     have h2 : ρ r hr / (64 * (n + 1)) ≤ ρ r hr / 64 := by
       apply div_le_div_of_nonneg_left (hρpos r hr).le (by norm_num)
-      nlinarith [Nat.cast_nonneg (α := ℝ) n]
-    linarith
+      linarith only [Nat.cast_nonneg (α := ℝ) n]
+    linarith only [h1, h2]
   have hρsrm' : ∀ r hr, 64 * ρs ≤ D.rm r hr := fun r hr => by
     have h1 := hρsrm r hr
     have h2 : D.rm r hr / (64 * (n + 1)) ≤ D.rm r hr / 64 := by
       apply div_le_div_of_nonneg_left (D.rm_pos r hr).le (by norm_num)
-      nlinarith [Nat.cast_nonneg (α := ℝ) n]
-    linarith
+      linarith only [Nat.cast_nonneg (α := ℝ) n]
+    linarith only [h1, h2]
   have hRn : ∀ r hr, 4 * (E.chart r hr).r₀ < Rn r hr ∧ Rn r hr ≤ (E.chart r hr).R := by
     intro r hr
     rw [hE2' r hr, hER r hr]
     by_cases hrI : f r ∈ Ioo a₂ b₂
     · rw [hRnI r hr hrI]
-      exact ⟨by linarith [hρsρ' r hr], by linarith [hρR r hr, hρpos r hr]⟩
+      exact ⟨by linarith only [hρsρ' r hr, hρs], by linarith only [hρR r hr, hρpos r hr]⟩
     · rw [hRnO r hr hrI]
-      exact ⟨by linarith [hρsrm' r hr, (D.hrm r hr).2], le_rfl⟩
+      exact ⟨by linarith only [hρsrm' r hr, (D.hrm r hr).2, hρs], le_rfl⟩
   have hrmn : ∀ r hr, 2 * (E.chart r hr).r₀ < rmn r hr ∧ rmn r hr ≤ E.rm r hr ∧
       rmn r hr ≤ Rn r hr := by
     intro r hr
     rw [hE2' r hr, hE3' r hr]
     by_cases hrI : f r ∈ Ioo a₂ b₂
     · rw [hrmnI r hr hrI, hRnI r hr hrI]
-      exact ⟨by linarith [hρsρ' r hr], by linarith [hρrm r hr, hρpos r hr], le_rfl⟩
+      exact ⟨by linarith only [hρsρ' r hr, hρs], by linarith only [hρrm r hr, hρpos r hr], le_rfl⟩
     · rw [hrmnO r hr hrI, hRnO r hr hrI]
-      exact ⟨by linarith [hρsrm' r hr], le_rfl, (D.hrm r hr).2⟩
+      exact ⟨by linarith only [hρsrm' r hr, hρs], le_rfl, (D.hrm r hr).2⟩
   have hconst : ∀ r hr, ∀ y, morseNorm n y ≤ Rn r hr →
       μ ((E.chart r hr).χ y) * (ρ₂ (f ((E.chart r hr).χ y)) - f ((E.chart r hr).χ y)) =
         μ r * (ρ₂ (f r) - f r) ∧
@@ -1601,7 +1557,7 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     by_cases hrI : f r ∈ Ioo a₂ b₂
     · rw [hRnI r hr hrI] at hy
       have hyρ : (D.chart r hr).χ y ∈ (D.chart r hr).χ '' {z | morseNorm n z < ρ r hr} :=
-        ⟨y, by change morseNorm n y < ρ r hr; linarith [hρpos r hr], rfl⟩
+        ⟨y, by change morseNorm n y < ρ r hr; linarith only [hy, hρpos r hr], rfl⟩
       have hrρ : r ∈ (D.chart r hr).χ '' {z | morseNorm n z < ρ r hr} :=
         (D.chart r hr).p_mem_image_lt (hρpos r hr)
       rw [hμconst r hr hrI _ hyρ, hμconst r hr hrI r hrρ]
@@ -1609,14 +1565,14 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
       · subst hrq
         rw [ite_eq_left rfl]
         have hlev := (D.chart r hr).f_mem_Icc_of_mem_image_le (hρR r hr)
-          (⟨y, by change morseNorm n y ≤ ρ r hr; linarith [hρpos r hr], rfl⟩ :
+          (⟨y, by change morseNorm n y ≤ ρ r hr; linarith only [hy, hρpos r hr], rfl⟩ :
             (D.chart r hr).χ y ∈ (D.chart r hr).χ '' {z | morseNorm n z ≤ ρ r hr})
         have hlev' : f ((D.chart r hr).χ y) ∈ Ioo (f r - ε) (f r + ε) := by
           have h2 : ρ r hr ^ 2 ≤ r' ^ 2 := pow_le_pow_left₀ (hρpos r hr).le (hρ r hr).2.1 2
-          have h1 : ρ r hr ^ 2 / 2 < ε := by linarith
-          exact ⟨by linarith [hlev.1], by linarith [hlev.2]⟩
+          have h1 : ρ r hr ^ 2 / 2 < ε := by linarith only [h2, hr'ε, hε]
+          exact ⟨by linarith only [hlev.1, h1], by linarith only [hlev.2, h1]⟩
         have e1 := hρ₂tr (f ((D.chart r hr).χ y)) (Ioo_subset_Icc_self hlev')
-        have e2 := hρ₂tr (f r) ⟨by linarith, by linarith⟩
+        have e2 := hρ₂tr (f r) ⟨by linarith only [hε], by linarith only [hε]⟩
         have e3 := deriv_eq_one_of_translation hρ₂tr hlev'
         rw [e1, e2, e3]
         exact ⟨by rw [one_mul, one_mul, add_sub_cancel_left, add_sub_cancel_left],
@@ -1656,7 +1612,7 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
         (fun r hr => (hD r hr).2.2) hidx hE3 hp hq hkp hkq
         ((D.chart q hq).armPt_mem_leftModelSphere hk hε.le (i + 1))).2 h)
   have hgoodE' : goodPair E ε' p q hp hq :=
-    goodPair_of_le hfs hε'0 hε'ε (by rw [hE3' q hq]; linarith [(hD q hq).2.1]) hgoodE
+    goodPair_of_le hfs hε'0 hε'ε (by rw [hE3' q hq]; linarith only [hε, (hD q hq).2.1]) hgoodE
   have hbasin : D₂.basin p hp = E.basin p hp := by
     ext x
     unfold basin
@@ -1677,8 +1633,8 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
       · rw [hμ0 x hxc hxq hxI x ((D.chart x hxc).p_mem_image_lt (hρpos x hxc))]; ring
       · have hrout : f x ∉ Ioo a₃ b₃ := by
           rcases hsep x hxc hxI with h | h
-          · exact fun h' => by nlinarith [h'.1, sq_nonneg (D.chart x hxc).R, h₃.1]
-          · exact fun h' => by nlinarith [h'.2, sq_nonneg (D.chart x hxc).R, h₃.2]
+          · exact fun h' => by linarith only [h'.1, h, hε, sq_nonneg (D.chart x hxc).R, h₃.1]
+          · exact fun h' => by linarith only [h'.2, h, hε, sq_nonneg (D.chart x hxc).R, h₃.2]
         rw [hρ₂id _ hrout]; ring
     · exact hmod.eqOn hxab
   refine ⟨g₁, D₂, ε', hε'0, hε'ε, hmod, hstrip, hcritIff, hidxEq, hg₁q, hg₁other, ?_, ?_, ?_, ?_,
@@ -1691,9 +1647,9 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     rwa [hER r hr] at this
   · intro r hr
     rw [(hD₂c r hr).2.2.1, hE2' r hr, hD₂rm r hr]
-    refine ⟨by linarith, ?_, ?_⟩
+    refine ⟨by linarith only [hρsσ, hρs], ?_, ?_⟩
     · have : (ρs / 2) ^ 2 = ρs ^ 2 / 4 := by ring
-      rw [this]; linarith
+      rw [this]; linarith only [hρsε', hε'0]
     · by_cases hrI : f r ∈ Ioo a₂ b₂
       · rw [hrmnI r hr hrI]
         have h1 := hρsρ r hr
@@ -1702,8 +1658,8 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
           have := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 8 * (n + 1) * 8)
           have h3 : 8 * (n + 1) * 8 * (ρ r hr / (64 * (n + 1))) = ρ r hr := by
             field_simp; ring
-          linarith
-        linarith [hρpos r hr]
+          linarith only [this, h3]
+        linarith only [h2, hρpos r hr]
       · rw [hrmnO r hr hrI]
         have h1 := hρsrm r hr
         have h2 : 8 * (n + 1) * ρs ≤ D.rm r hr / 8 := by
@@ -1711,14 +1667,14 @@ theorem exists_lower_q [SigmaCompactSpace M] (hf : MorseStrip I f a b)
           have := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 8 * (n + 1) * 8)
           have h3 : 8 * (n + 1) * 8 * (D.rm r hr / (64 * (n + 1))) = D.rm r hr := by
             field_simp; ring
-          linarith
-        linarith [D.rm_pos r hr]
+          linarith only [this, h3]
+        linarith only [h2, D.rm_pos r hr]
   · intro r hr hrI
     rw [hD₂rm r hr, hrmnO r hr hrI]
   · intro r hr
     rw [hD₂rm r hr]
     by_cases hrI : f r ∈ Ioo a₂ b₂
-    · rw [hrmnI r hr hrI]; linarith [hρrm r hr, hρpos r hr]
+    · rw [hrmnI r hr hrI]; linarith only [hρrm r hr, hρpos r hr]
     · rw [hrmnO r hr hrI]
   · rw [hD₂rm q hq, hrmnI q hq hqI]
     exact hε'q'
@@ -1765,7 +1721,7 @@ theorem exists_raise_p (hf : MorseStrip I f a b)
     · right; linarith
   obtain ⟨μ, hμ, hμ01, hμV, hμ1, hμ0, -⟩ := exists_basinCutoff hfs ha₁ hb₁ hsep' hidx0 hp hpI
   obtain ⟨ρ₁, hρ₁, hρ₁', -, hρ₁id, hρ₁maps₃, hρ₁tr⟩ :=
-    MonotoneShift.exists_translationShift (c₀ := a₃) (c₁ := b₃) (lo := f p - D.rm p hp ^ 2 / 2)
+    Morse.Cancellation.Setup.exists_translationShift (c₀ := a₃) (c₁ := b₃) (lo := f p - D.rm p hp ^ 2 / 2)
       (hi := f p + D.rm p hp ^ 2 / 2) (d := y₁ - f p) (lt_min hplat.1 (by linarith [hplat.1]))
       (max_lt (by linarith [hplat.2]) (by linarith [hplat.2])) (by linarith [sq_nonneg (D.rm p hp)])
   have hρ₁maps : MapsTo ρ₁ (Ioo a₁ b₁) (Ioo a₁ b₁) := by
@@ -1786,7 +1742,7 @@ theorem exists_raise_p (hf : MorseStrip I f a b)
       rw [hμ1 y hy, hμ1 r (crit_mem_basin r hr)]
     · filter_upwards [(D.isOpen_basin r hr).mem_nhds (crit_mem_basin r hr)] with y hy
       rw [hμ0 r hr hrp hrI y hy, hμ0 r hr hrp hrI r (crit_mem_basin r hr)]
-  set g₂ := Rearrange.rearranged f μ ρ₁ with hg₂
+  set g₂ := Morse.Rearrangement.rearranged f μ ρ₁ with hg₂
   obtain ⟨-, -, hmod, hstrip, hcritIff, hidxEq, hval, -⟩ :=
     rearrange' hf ha₁ hab₁ hb₁ hreg D hcrit μ hμ hμ01 hμV hμcrit ρ₁ hρ₁ hρ₁' hρ₁id h₃ hρ₁maps
   set Rn : ∀ r ∈ crit, ℝ := fun r hr =>
@@ -1926,39 +1882,18 @@ theorem exists_value_levels (hsi : isSelfIndexing I f a b)
   classical
   have hidx : ∀ r hr s hs, (D.chart r hr).k < (D.chart s hs).k → f r < f s :=
     k_lt_imp_f_lt_of_selfIndexing D hsi hcrit
-  have hkidx : ∀ r hr, (D.chart r hr).k = morseIndex I f r := fun r hr =>
-    (D.chart r hr).hkidx.symm
-  set S₀ := crit.filter fun r => morseIndex I f r = 0 with hS₀
-  have hpS₀ : p ∈ S₀ := Finset.mem_filter.2 ⟨hp, by rw [← hkidx p hp]; exact hkp⟩
-  obtain ⟨r₀, hr₀S, hr₀max⟩ := Finset.exists_max_image S₀ f ⟨p, hpS₀⟩
-  obtain ⟨hr₀c, hr₀k⟩ := Finset.mem_filter.1 hr₀S
-  have hr₀k' : (D.chart r₀ hr₀c).k = 0 := by rw [hkidx]; exact hr₀k
-  set S₁ := crit.filter fun r => 1 ≤ morseIndex I f r with hS₁
-  have hqS₁ : q ∈ S₁ := Finset.mem_filter.2 ⟨hq, by rw [← hkidx q hq, hkq]⟩
-  obtain ⟨s₁, hs₁S, hs₁min⟩ := Finset.exists_min_image S₁ f ⟨q, hqS₁⟩
-  obtain ⟨hs₁c, hs₁k⟩ := Finset.mem_filter.1 hs₁S
-  have hs₁k' : 1 ≤ (D.chart s₁ hs₁c).k := by rw [hkidx]; exact hs₁k
-  have hv₀ : ∀ r hr, (D.chart r hr).k = 0 → f r ≤ f r₀ := fun r hr hk =>
-    hr₀max r (Finset.mem_filter.2 ⟨hr, by rw [← hkidx r hr]; exact hk⟩)
-  have hu₁ : ∀ r hr, 1 ≤ (D.chart r hr).k → f s₁ ≤ f r := fun r hr hk =>
-    hs₁min r (Finset.mem_filter.2 ⟨hr, by rw [← hkidx r hr]; exact hk⟩)
-  have hv₀u : ∀ r hr, 1 ≤ (D.chart r hr).k → f r₀ + 16 * G < f r := fun r hr hk =>
-    hgap r₀ hr₀c r hr (hidx r₀ hr₀c r hr (by rw [hr₀k']; exact hk))
-  set S₂ := crit.filter fun r => 2 ≤ morseIndex I f r with hS₂
-  rcases S₂.eq_empty_or_nonempty with hemp | hne
-  · refine ⟨f r₀, f s₁, b, hv₀, (hab r₀ hr₀c).1, hv₀u, hu₁, hv₀u s₁ hs₁c hs₁k', hu₁ q hq (by
-      rw [hkq]), fun r hr hk => ?_, fun r hr _ => (hab r hr).2, le_rfl⟩
-    exfalso
-    have : r ∈ S₂ := Finset.mem_filter.2 ⟨hr, by rw [← hkidx r hr]; exact hk⟩
-    rw [hemp] at this
-    exact Finset.notMem_empty r this
-  · obtain ⟨t₂, ht₂S, ht₂min⟩ := Finset.exists_min_image S₂ f hne
-    obtain ⟨ht₂c, ht₂k⟩ := Finset.mem_filter.1 ht₂S
-    have ht₂k' : 2 ≤ (D.chart t₂ ht₂c).k := by rw [hkidx]; exact ht₂k
-    refine ⟨f r₀, f s₁, f t₂, hv₀, (hab r₀ hr₀c).1, hv₀u, hu₁, hv₀u s₁ hs₁c hs₁k', hu₁ q hq (by
-      rw [hkq]), fun r hr hk => ?_, fun r hr hk => ?_, by linarith [(hab t₂ ht₂c).2]⟩
-    · exact ht₂min r (Finset.mem_filter.2 ⟨hr, by rw [← hkidx r hr]; exact hk⟩)
-    · exact hgap r hr t₂ ht₂c (hidx r hr t₂ ht₂c (by omega))
+  obtain ⟨v₀, u₁, w₂, hv₀, hv₀lt, hu₁, hv₀u₁, hw₂, hw₂lt, hw₂b⟩ :=
+    DifferentialGeometry.Topology.exists_levels_separating_morseIndex
+      (k := fun r : {r // r ∈ crit} => (D.chart r.1 r.2).k)
+      (f := fun r : {r // r ∈ crit} => f r.1) hG
+      (fun r s hrs => hgap r.1 r.2 s.1 s.2 (hidx r.1 r.2 s.1 s.2 hrs))
+      (fun r => hab r.1 r.2)
+  have hpv : f p ≤ v₀ := hv₀ ⟨p, hp⟩ hkp
+  have hqv : u₁ ≤ f q := hu₁ ⟨q, hq⟩ (by rw [hkq])
+  exact ⟨v₀, u₁, w₂, (fun r hr hk => hv₀ ⟨r, hr⟩ hk),
+    (hab p hp).1.trans_le hpv, (fun r hr hk => hv₀lt ⟨r, hr⟩ hk),
+    (fun r hr hk => hu₁ ⟨r, hr⟩ hk), hv₀u₁, hqv,
+    (fun r hr hk => hw₂ ⟨r, hr⟩ hk), (fun r hr hk => hw₂lt ⟨r, hr⟩ hk), hw₂b⟩
 
 theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     (hsi : isSelfIndexing I f a b) (hinj : InjOn f {x | f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x})
@@ -2019,33 +1954,33 @@ theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   have hidx1 : ∀ r hr, f r ∈ Ioo a₂ b₂ → (D.chart r hr).k = 1 := by
     intro r hr hrI
     rcases hkcases r hr with h | h | h
-    · exfalso; have := hv₀ r hr h; linarith [hrI.1]
+    · exfalso; have hle := hv₀ r hr h; linarith only [hle, hrI.1, ha₂def, hG0]
     · exact h
-    · exfalso; have := hw₂a r hr h; linarith [hrI.2]
+    · exfalso; have hge := hw₂a r hr h; linarith only [hge, hrI.2, hb₂def, hG0]
   have hval1 : ∀ r hr, (D.chart r hr).k = 1 → f r ∈ Ioo a₂ b₂ := fun r hr hk =>
-    ⟨by linarith [hv₀u r hr (by rw [hk])], by linarith [hw₂b r hr (by rw [hk])]⟩
+    ⟨by linarith only [hv₀u r hr (by rw [hk]), ha₂def, hG0], by linarith only [hw₂b r hr (by rw [hk]), hb₂def, hG0]⟩
   obtain ⟨g₁, D₂, ε', hε'0, hε'ε, hmod₁, hstrip₁, hcrit₁, hidx₁, hg₁q, hg₁other, hD₂c, hD₂r₀,
       hD₂rmO, hD₂rm, hε'p, hε'q, hD₂Rq, hgood₂⟩ :=
     exists_lower_q hf hsi hinj hcrit D hε hr'ε (fun r hr => ⟨(hD r hr).2.1, (hD r hr).2.2.1,
       (hD r hr).2.2.2⟩) hE2 hE3 hp hq hkp hkq hgood (a₂ := a₂) (b₂ := b₂)
-      (a₃ := a₃) (b₃ := b₃) (y₂ := y₂) (by linarith) (by linarith)
-      ⟨by linarith, by linarith⟩ hidx1
+      (a₃ := a₃) (b₃ := b₃) (y₂ := y₂) (by linarith only [hav₀, ha₂def, hG0]) (by linarith only [hw₂b', hb₂def, hG0])
+      ⟨by linarith only [ha₂def, ha₃def, hG0], by linarith only [hb₃def, hb₂def, hG0]⟩ hidx1
       (fun r hr hrI => by
         rcases hkcases r hr with h | h | h
-        · left; have := hv₀ r hr h; have := hRG r hr; linarith
+        · left; have hle := hv₀ r hr h; have hRG' := hRG r hr; linarith only [hle, hRG', ha₂def, hG0, hεG]
         · exact absurd (hval1 r hr h) hrI
-        · right; have := hw₂a r hr h; have := hRG r hr; linarith)
-      (hval1 q hq hkq) ⟨by linarith, by linarith⟩ (by linarith)
+        · right; have hge := hw₂a r hr h; have hRG' := hRG r hr; linarith only [hge, hRG', hb₂def, hG0, hεG])
+      (hval1 q hq hkq) ⟨by linarith only [ha₃def, hy₂def, hG0, hεG], by linarith only [hy₂def, hv₀u₁, hu₁q, hG0]⟩ (by linarith only [hw₂b q hq (by rw [hkq]), hb₃def, hG0, hεG])
       (fun x hx hc => by
         have hxab : f x ∈ Ioo a b := by
-          rcases hx with hx | hx <;> rw [hx] <;> constructor <;> linarith
+          rcases hx with hx | hx <;> rw [hx] <;> constructor <;> linarith only [hav₀, hv₀u₁, hu₁q, hfq', hw₂b', ha₂def, hb₂def, hG0]
         have hxc : x ∈ crit := (hcrit x).2 ⟨hxab, hc⟩
         rcases hkcases x hxc with h | h | h
-        · have := hv₀ x hxc h; rcases hx with hx | hx <;> linarith
-        · have := hval1 x hxc h; rcases hx with hx | hx <;> linarith [this.1, this.2]
-        · have := hw₂a x hxc h; rcases hx with hx | hx <;> linarith)
-      (c := u₁ - G / 2) ⟨by linarith, by linarith⟩
-      (fun r hr hrI => by have := hu₁ r hr (by rw [hidx1 r hr hrI]); linarith) (σ := 1) one_pos
+        · have hle := hv₀ x hxc h; rcases hx with hx | hx <;> linarith only [hle, hx, ha₂def, hb₂def, hG0, hv₀u₁, hu₁q, hfq']
+        · have hmem := hval1 x hxc h; rcases hx with hx | hx <;> linarith only [hmem.1, hmem.2, hx]
+        · have hge := hw₂a x hxc h; rcases hx with hx | hx <;> linarith only [hge, hx, ha₂def, hb₂def, hG0, hv₀u₁, hu₁q, hfq'])
+      (c := u₁ - G / 2) ⟨by linarith only [hv₀u₁, ha₂def, hG0], by linarith only [hu₁q, hfq', hb₂def, hG0]⟩
+      (fun r hr hrI => by have hle := hu₁ r hr (by rw [hidx1 r hr hrI]); linarith only [hle, hεG, hG0]) (σ := 1) one_pos
   have hne_q : ∀ r hr, (D.chart r hr).k = 0 → r ≠ q := fun r hr hk h => by
     subst h; exact one_ne_zero (hkq.symm.trans hk)
   have hne_p : ∀ r hr, 1 ≤ (D.chart r hr).k → r ≠ p := fun r hr hk h => by
@@ -2075,38 +2010,38 @@ theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     intro r hr hk
     by_cases hrq : r = q
     · subst hrq; rw [hg₁q]
-    · rw [hg₁val r hr hrq]; linarith [hu₁ r hr hk, hv₀u₁]
+    · rw [hg₁val r hr hrq]; linarith only [hu₁ r hr hk, hv₀u₁, hG0]
   obtain ⟨g₂, D₁, hmod₂, hstrip₂, hcrit₂, hidx₂, hg₂p, hg₂other, hD₁c, hD₁rm, hD₁rmO, hD₁rmp,
       hD₁Rp, hbasin₁⟩ :=
     exists_raise_p hstrip₁ hcritg₁ D₂ hp (by rw [hD₂k]; exact hkp) (a₁ := a₁) (b₁ := b₁)
-      (a₃ := a₃') (b₃ := b₃') (y₁ := y₁) (by linarith) (by linarith [hpab.2, hfp])
-      ⟨by linarith, by linarith⟩
+      (a₃ := a₃') (b₃ := b₃') (y₁ := y₁) (by linarith only [ha₁def, hG0]) (by linarith only [hpab.2, hfp, hb₁def, hG0, hv₀u₁, hu₁q, hfq', hw₂b'])
+      ⟨by linarith only [ha₁def, ha₃'def, hG0], by linarith only [hb₁def, hb₃'def, hG0]⟩
       (fun r hr hrI => by
         rcases Nat.eq_zero_or_pos (D.chart r hr).k with h | h
         · rw [hD₂k]; exact h
-        · exfalso; have := hg₁hi r hr h; linarith [hrI.2])
+        · exfalso; have hge := hg₁hi r hr h; linarith only [hge, hrI.2, hb₁def, hG0])
       (fun r hr hrI => by
         rcases Nat.eq_zero_or_pos (D.chart r hr).k with h | h
         · exfalso
           rw [hg₁lo r hr h] at hrI
-          exact hrI ⟨by linarith [(hab r hr).1], by linarith [hv₀ r hr h]⟩
-        · right; have := hg₁hi r hr h; have := hD₂R r hr; linarith)
-      (by rw [hg₁lo p hp hkp]; exact ⟨by linarith [hpab.1], by linarith⟩)
-      (by rw [hg₁lo p hp hkp]; linarith)
-      ⟨by rw [hg₁lo p hp hkp]; have := hD₂rmG p hp; linarith [hpab.1],
-        by have := hD₂rmG p hp; linarith⟩
+          exact hrI ⟨by linarith only [(hab r hr).1, ha₁def, hG0], by linarith only [hv₀ r hr h, hb₁def, hG0]⟩
+        · right; have hge := hg₁hi r hr h; have hRG' := hD₂R r hr; linarith only [hge, hRG', hb₁def, hG0])
+      (by rw [hg₁lo p hp hkp]; exact ⟨by linarith only [hpab.1, ha₁def, hG0], by linarith only [hfp, hb₁def, hG0]⟩)
+      (by rw [hg₁lo p hp hkp]; linarith only [hfp, hy₁def, hG0])
+      ⟨by rw [hg₁lo p hp hkp]; have hrm := hD₂rmG p hp; linarith only [hpab.1, hrm, ha₃'def, hG0],
+        by have hrm := hD₂rmG p hp; linarith only [hrm, hy₁def, hb₃'def, hG0]⟩
       (fun x hx hc => by
         have hxab : g₁ x ∈ Ioo a b := by
-          rcases hx with hx | hx <;> rw [hx] <;> constructor <;> linarith [hpab.2, hfp]
+          rcases hx with hx | hx <;> rw [hx] <;> constructor <;> linarith only [hpab.1, hpab.2, hfp, ha₁def, hb₁def, hG0, hv₀u₁, hu₁q, hfq', hw₂b']
         have hxc : x ∈ crit := (hcritg₁ x).2 ⟨hxab, hc⟩
         rcases Nat.eq_zero_or_pos (D.chart x hxc).k with h | h
         · rw [hg₁lo x hxc h] at hx
-          have := hv₀ x hxc h; have := (hab x hxc).1
-          rcases hx with hx | hx <;> linarith
-        · have := hg₁hi x hxc h; rcases hx with hx | hx <;> linarith)
+          have hle := hv₀ x hxc h; have hgt := (hab x hxc).1
+          rcases hx with hx | hx <;> linarith only [hle, hgt, hx, ha₁def, hb₁def, hG0]
+        · have hge := hg₁hi x hxc h; rcases hx with hx | hx <;> linarith only [hge, hx, ha₁def, hb₁def, hav₀, hG0])
       (fun r hr => by
         have := (hD₂r₀ r hr).2.2
-        have hn : (1 : ℝ) ≤ n + 1 := by linarith [Nat.cast_nonneg (α := ℝ) n]
+        have hn : (1 : ℝ) ≤ n + 1 := by linarith only [Nat.cast_nonneg (α := ℝ) n]
         nlinarith only [this, hn, (D₂.chart r hr).hr₀])
   set a' : ℝ := v₀ + 2 * G with ha'def
   set b' : ℝ := v₀ + 10 * G with hb'def
@@ -2133,16 +2068,16 @@ theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     (hD₁c r hr).2.2.2.1.trans ((hD₂c r hr).2.2.1.trans (hD r hr).1)
   have hD₁RG : ∀ r hr, (D₁.chart r hr).R ^ 2 ≤ G := fun r hr =>
     pow_le_pow_left₀ (D₁.chart r hr).R_pos.le (hD₁R r hr) 2
-  have hqI₁ : g₁ q ∉ Ioo a₁ b₁ := by rw [hg₁q]; exact fun h => by linarith [h.2]
+  have hqI₁ : g₁ q ∉ Ioo a₁ b₁ := by rw [hg₁q]; exact fun h => by linarith only [h.2, hy₂def, hb₁def, hG0]
   have hD₁rmq : D₁.rm q hq = D₂.rm q hq := hD₁rmO q hq hqI₁
   have hn1 : (0 : ℝ) < n + 1 := by positivity
   have hR₁rm : ∀ r hr, D₁.rm r hr ≤ (D₁.chart r hr).R := fun r hr => (D₁.hrm r hr).2
   have hr₀ε' : ∀ r hr, (D₁.chart r hr).r₀ ^ 2 / 2 < ε' := fun r hr => by
-    rw [hD₁r₀]; linarith [(hD₂r₀ r hr).2.1]
+    rw [hD₁r₀]; linarith only [(hD₂r₀ r hr).2.1]
   have hpI₂ : f p ∉ Ioo a₂ b₂ := fun h => by have := hidx1 p hp h; omega
   have hrmp : D.rm p hp / 2 ≤ (D₁.chart p hp).R := by
     have h1 := hD₁rmp; have h2 := hD₂rmO p hp hpI₂; have h3 := hD₁Rp
-    linarith
+    linarith only [h1, h2, h3]
   have hrmq : D₂.rm q hq ≤ (D₁.chart q hq).R := by rw [← hD₁rmq]; exact hR₁rm q hq
   have hgood₁ : goodPair D₁ ε' p q hp hq :=
     goodPair_congr (hD₁c q hq).1 (hD₁c p hp).2.1 (hD₁c q hq).2.1 hbasin₁ hgood₂
@@ -2153,7 +2088,7 @@ theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     rw [hidx₂ x ((hcrit₁ x).2 hx), hidx₁ x hx]
   have hg₂other' : ∀ x, DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x → x ≠ p → x ≠ q → g₂ x = f x := fun x hx hxp hxq => by
     rw [hg₂other x ((hcrit₁ x).2 hx) hxp, hg₁other x hx hxq]
-  refine ⟨g₂, D₁, ε', v₀, G, hG0, hεG, hε'0, hε'ε, hav₀, by linarith, hmod, hstrip₂, hcritIff,
+  refine ⟨g₂, D₁, ε', v₀, G, hG0, hεG, hε'0, hε'ε, hav₀, by linarith only [hv₀u₁, hu₁q, hfq', hw₂b', hG0], hmod, hstrip₂, hcritIff,
     hidxEq,
     hg₂other', hg₂p, hg₂q, hg₂lo, hg₂hi, fun r hr => ⟨hD₁χ r hr, hD₁k r hr, hr₀ε' r hr,
     hD₁RG r hr⟩, fun r hr hrpq => ?_, hgood₁⟩
@@ -2161,11 +2096,11 @@ theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   · have h1 := (hD₂r₀ r hr).2.2
     rw [hD₂rmO r hr hpI₂] at h1
     refine ⟨?_, ?_, ?_⟩
-    · rw [hD₁r₀]; linarith
+    · rw [hD₁r₀]; linarith only [h1, hD₂rmO r hr hpI₂, hD₁Rp, hD₁rmp]
     · have h2 : (D.rm r hr / 2) ^ 2 ≤ (D₁.chart r hr).R ^ 2 :=
-        pow_le_pow_left₀ (by linarith [D.rm_pos r hr]) hrmp 2
+        pow_le_pow_left₀ (by linarith only [D.rm_pos r hr]) hrmp 2
       nlinarith only [h2, hε'p]
-    · rw [hD₁Rp]; linarith [(D₁.chart r hr).R_pos]
+    · rw [hD₁Rp]; linarith only [(D₁.chart r hr).R_pos]
   · have h1 := (hD₂r₀ r hr).2.2
     refine ⟨?_, ?_, ?_⟩
     · rw [hD₁r₀]; have := (D₂.chart r hr).hr₀; nlinarith only [h1, this, hn1, hrmq]
@@ -2173,8 +2108,8 @@ theorem exists_moves [SigmaCompactSpace M] (hf : MorseStrip I f a b)
         pow_le_pow_left₀ (D₂.rm_pos r hr).le hrmq 2
       linarith only [h2, hε'q]
     · rw [hD₁rmq]
-      have := (hD₁c r hr).2.2.2.1
-      linarith [hD₂Rq, (D₁.chart r hr).R_pos]
+      have hD₁Rle := (hD₁c r hr).2.2.2.1
+      linarith only [hD₂Rq, (D₁.chart r hr).R_pos, hD₁Rle]
 
 theorem exists_isolated_pair [SigmaCompactSpace M] [DecidableEq M] (hf : MorseStrip I f a b)
     (hsi : isSelfIndexing I f a b) (hinj : InjOn f {x | f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x})
@@ -2280,7 +2215,7 @@ theorem exists_isolated_pair [SigmaCompactSpace M] [DecidableEq M] (hf : MorseSt
       · change (D₁.chart r (hsub r hr)).R / (n + 1) ≤ (D₁.chart r (hsub r hr)).R'
         have h1 : (D₁.chart r (hsub r hr)).R / (n + 1) ≤ (D₁.chart r (hsub r hr)).R :=
           div_le_self (D₁.chart r (hsub r hr)).R_pos.le (by linarith)
-        exact h1.trans (D₁.chart r (hsub r hr)).hRR'.le)
+        exact h1.trans (D₁.chart r (hsub r hr)).normalFormRadius_lt_chartBallRadius.le)
     (fun r hr => ⟨by linarith [hr₀Rn r hr, (D₁.chart r (hsub r hr)).hr₀], hRnrm r hr, le_rfl⟩)
     (fun r hr => by
       rintro _ ⟨y, hy, rfl⟩

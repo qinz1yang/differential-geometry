@@ -1,44 +1,62 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RestrictCarrier
+module
 
-/-!
-# Contracting a set of pieces of a torus presentation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RestrictCarrier
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Sum
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.OrderClosed
 
-Chapter 6, P2a (the contract half of the relative replacement P2). For a torus presentation `T`
-of `W`, a finset `S` of pieces owning no external torus of `W` (`hext`, automatic when `W` is
-closed), a cut carrier with boundary (`hk : T.cutCarrier.kind = .withBoundary`) and an S region
-whose interior `range \ crossingSurface` is connected (`hconn`), `T.contract S hext hk hconn` is a
-torus presentation of the same `W` in which the pieces of `S` are merged into one piece.
-
-The new cut carrier `contractCut` is the disjoint sum of the cut pieces not in `S`
-(`subCarrier Sᶜ`) and the S region of K22b (`restrictCarrier`, recast to the kind of the cut
-carrier by `recastCarrier`), oriented by pullback along the fold map `contractFold` (the cut map
-on the first summand, the inclusion on the second), whose differential is bijective everywhere
-(`mfderiv_contractFold_bijective`). The pieces are those not in `S` and the S region
-(`contractComponents`, the region last); a piece is connected because its interior is
-(`range_subset_closure_diff_crossing`). `contractMap` sends the cut carrier of `T` to the new
-one (identity off `S`, the cut map on `S`), and `contractFold ∘ contractMap` is the cut map.
-
-The seams are those of `T` not internal to `S` (`NonInternal`); a side in `S` has as collar the
-half collar of the crossing seam in seam coordinates (K22b), a side not in `S` keeps its collar
-(`contractLeftCollar`, `contractRightCollar`, `sumInlPD`, `sumInrPD`). The boundary reversal is
-transferred from `T` through the two orientation-compatible fold maps
-(`collar_orientation_transfer`). The external tori are those of `T`. The gluing is equivariant
-for `contractMap` (`contractMap_flip`), so `contractFold` descends to a homeomorphism from the
-quotient onto `W` (`contractReconstruction`), and the interior diffeomorphism is the fold map on
-the interior, an injective local diffeomorphism (`isLocalDiffeomorph_contractInteriorFold`).
-Counts: `contract_components_count`, `contract_pairing_count`, `contract_externalCount`; the
-reconstruction is unchanged (`contract_reconstruction_eq`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def recastCarrier (C : CompactCarrier.{u}) (k : CarrierModel) (h : C.kind = k) :
     CompactCarrier.{u} where
@@ -91,7 +109,7 @@ theorem recast_isBoundaryPoint_iff (C : CompactCarrier.{u}) (k : CarrierModel)
   exact Iff.rfl
 
 theorem recast_isLocalDiffeomorphAt_iff (C : CompactCarrier.{u}) (k : CarrierModel)
-    (h : C.kind = k) [IsManifold J ∞ X] (f : (recastCarrier C k h).Carrier → X)
+    (h : C.kind = k) (f : (recastCarrier C k h).Carrier → X)
     (x : (recastCarrier C k h).Carrier) :
     IsLocalDiffeomorphAt (recastCarrier C k h).model J ∞ f x ↔
       IsLocalDiffeomorphAt C.model J ∞ (fun y : C.Carrier => f y) x := by
@@ -131,28 +149,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
   {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
 
-theorem contMDiffAt_of_comp_inl {f : M ⊕ M' → N} {a : M}
-    (h : ContMDiffAt I J ∞ (f ∘ Sum.inl) a) : ContMDiffAt I J ∞ f (Sum.inl a) := by
-  have hr : ContMDiff I I ∞ (Sum.elim id (fun _ => a) : M ⊕ M' → M) :=
-    ContMDiff.sumElim contMDiff_id contMDiff_const
-  have h1 : ContMDiffAt I J ∞ ((f ∘ Sum.inl) ∘ (Sum.elim id (fun _ => a) : M ⊕ M' → M))
-      (Sum.inl a) := h.comp (Sum.inl a) (hr _)
-  apply h1.congr_of_eventuallyEq
-  filter_upwards [isOpen_range_inl.mem_nhds (Set.mem_range_self a)] with y hy
-  obtain ⟨b, rfl⟩ := hy
-  rfl
-
-theorem contMDiffAt_of_comp_inr {f : M ⊕ M' → N} {a : M'}
-    (h : ContMDiffAt I J ∞ (f ∘ Sum.inr) a) : ContMDiffAt I J ∞ f (Sum.inr a) := by
-  have hr : ContMDiff I I ∞ (Sum.elim (fun _ => a) id : M ⊕ M' → M') :=
-    ContMDiff.sumElim contMDiff_const contMDiff_id
-  have h1 : ContMDiffAt I J ∞ ((f ∘ Sum.inr) ∘ (Sum.elim (fun _ => a) id : M ⊕ M' → M'))
-      (Sum.inr a) := h.comp (Sum.inr a) (hr _)
-  apply h1.congr_of_eventuallyEq
-  filter_upwards [isOpen_range_inr.mem_nhds (Set.mem_range_self a)] with y hy
-  obtain ⟨b, rfl⟩ := hy
-  rfl
-
 def sumInlPD (φ : PartialDiffeomorph J I N M ∞) (x0 : N) :
     PartialDiffeomorph J I N (M ⊕ M') ∞ where
   toFun p := Sum.inl (φ p)
@@ -173,7 +169,7 @@ def sumInlPD (φ : PartialDiffeomorph J I N M ∞) (x0 : N) :
     φ.contMDiffOn_toFun
   contMDiffOn_invFun := by
     rintro _ ⟨b, hb, rfl⟩
-    exact (contMDiffAt_of_comp_inl ((φ.contMDiffOn_invFun.contMDiffAt
+    exact (DifferentialGeometry.Geometry.Manifold.contMDiffAt_of_comp_inl ((φ.contMDiffOn_invFun.contMDiffAt
       (φ.open_target.mem_nhds hb)))).contMDiffWithinAt
 
 def sumInrPD (φ : PartialDiffeomorph J I N M' ∞) (x0 : N) :
@@ -196,7 +192,7 @@ def sumInrPD (φ : PartialDiffeomorph J I N M' ∞) (x0 : N) :
     φ.contMDiffOn_toFun
   contMDiffOn_invFun := by
     rintro _ ⟨b, hb, rfl⟩
-    exact (contMDiffAt_of_comp_inr ((φ.contMDiffOn_invFun.contMDiffAt
+    exact (DifferentialGeometry.Geometry.Manifold.contMDiffAt_of_comp_inr ((φ.contMDiffOn_invFun.contMDiffAt
       (φ.open_target.mem_nhds hb)))).contMDiffWithinAt
 
 end SumHelpers
@@ -306,11 +302,6 @@ theorem contMDiff_sub_cutMap (S' : Finset (Fin T.components.count)) :
       (fun a : (T.subCarrier S').Carrier => T.cutMap a.val) :=
   T.quotient_smooth.comp (contMDiff_subtype_val (I := T.cutCarrier.model) (U := T.subPiece S'))
 
-theorem contMDiff_contractFold (hext : ∀ i, T.externalPiece i ∉ S)
-    (hk : T.cutCarrier.kind = .withBoundary) :
-    ContMDiff T.cutCarrier.model W.model ∞ (T.contractFold S hext hk) :=
-  ContMDiff.sumElim (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk)
-
 theorem mfderiv_sub_cutMap_bijective (S' : Finset (Fin T.components.count))
     (a : (T.subCarrier S').Carrier) :
     Function.Bijective (mfderiv (T.subCarrier S').model W.model
@@ -345,7 +336,7 @@ theorem mfderiv_contractFold_bijective (hext : ∀ i, T.externalPiece i ∉ S)
     (hk : T.cutCarrier.kind = .withBoundary) (x : T.ContractCut S hext hk) :
     Function.Bijective (mfderiv T.cutCarrier.model W.model (T.contractFold S hext hk) x) := by
   have hf : MDifferentiableAt T.cutCarrier.model W.model (T.contractFold S hext hk) x :=
-    (T.contMDiff_contractFold S hext hk).mdifferentiableAt (by simp)
+    ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))).mdifferentiableAt (by simp)
   rcases x with a | r
   · have hi : MDifferentiableAt T.cutCarrier.model T.cutCarrier.model
         (Sum.inl : (T.subCarrier Sᶜ).Carrier → T.ContractCut S hext hk) a :=
@@ -374,7 +365,7 @@ def contractCutOrientation (hext : ∀ i, T.externalPiece i ∉ S)
     (hk : T.cutCarrier.kind = .withBoundary) :
     ManifoldOrientation T.cutCarrier.model (T.ContractCut S hext hk) 3 :=
   Manifold.manifoldOrientationPullback T.cutCarrier.model W.model finrank_euclideanSpace_fin
-    (T.contractFold S hext hk) (T.contMDiff_contractFold S hext hk)
+    (T.contractFold S hext hk) ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk)))
     (T.mfderiv_contractFold_bijective S hext hk) W.orientation
 
 abbrev contractCut (hext : ∀ i, T.externalPiece i ∉ S) (hk : T.cutCarrier.kind = .withBoundary) :
@@ -390,7 +381,7 @@ theorem contractCut_orientation_map (hext : ∀ i, T.externalPiece i ∉ S)
       ((T.contractCut S hext hk).orientation.orientation x) =
         W.orientation.orientation (T.contractFold S hext hk x) :=
   Manifold.orientation_map_manifoldOrientationPullback T.cutCarrier.model W.model
-    finrank_euclideanSpace_fin (T.contractFold S hext hk) (T.contMDiff_contractFold S hext hk)
+    finrank_euclideanSpace_fin (T.contractFold S hext hk) ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk)))
     (T.mfderiv_contractFold_bijective S hext hk) W.orientation x
 
 private theorem seam_mem_closure (k : Fin T.pairing.count) (t : Torus) (c : ℝ)
@@ -971,7 +962,7 @@ private theorem mdifferentiableAt_collar {C : CompactCarrier.{u}}
   exact hφd.comp (t, halfZero) hgd
 
 def contractPairing (hext : ∀ i, T.externalPiece i ∉ S) (hk : T.cutCarrier.kind = .withBoundary) :
-    TorusPairing (T.contractCut S hext hk) where
+    Geometrization.GraphPresentation.TorusPairing (T.contractCut S hext hk) where
   count := Fintype.card (T.NonInternal S)
   gluing := T.contractGluing S hext hk
   leftParam := T.contractLeftParam S hext hk
@@ -996,7 +987,7 @@ def contractPairing (hext : ∀ i, T.externalPiece i ∉ S) (hk : T.cutCarrier.k
       fun x => T.quotient_smooth.mdifferentiableAt (by simp)
     have hF'd : ∀ x, MDifferentiableAt (T.contractCut S hext hk).model W.model
         (T.contractFold S hext hk) x :=
-      fun x => (T.contMDiff_contractFold S hext hk).mdifferentiableAt (by simp)
+      fun x => ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))).mdifferentiableAt (by simp)
     obtain ⟨L', hL', hoL'⟩ := collar_orientation_transfer
       (T.reconstruction ∘ T.pairing.quotientMap) (T.contractFold S hext hk)
       T.quotient_oriented (T.contractCut_oriented S hext hk) hFd hF'd
@@ -1037,7 +1028,7 @@ theorem contractExternalCollar_apply (hext : ∀ i, T.externalPiece i ∉ S)
 
 def contractCutExternal (hext : ∀ i, T.externalPiece i ∉ S)
     (hk : T.cutCarrier.kind = .withBoundary) :
-    BoundaryTori (T.contractCut S hext hk) T.externalCount where
+    Geometrization.GraphPresentation.BoundaryTori (T.contractCut S hext hk) T.externalCount where
   collar := T.contractExternalCollar S hext hk
   source_eq i := T.subCollar_source Sᶜ _ (T.externalPiece_mem_compl S hext i)
   boundary_zero i t := by
@@ -1403,7 +1394,7 @@ def contractReconstruction (hext : ∀ i, T.externalPiece i ∉ S)
     (T.contractPairing S hext hk).QuotientSpace ≃ₜ W.Carrier :=
   @Continuous.homeoOfEquivCompactToT2 _ _ _ _ _ _
     (Equiv.ofBijective _ (T.contractQuotientFold_bijective S hext hk))
-    (continuous_quot_lift _ (T.contMDiff_contractFold S hext hk).continuous)
+    (continuous_quot_lift _ ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))).continuous)
 
 theorem contractReconstruction_quotientMap (hext : ∀ i, T.externalPiece i ∉ S)
     (hk : T.cutCarrier.kind = .withBoundary) (x : T.ContractCut S hext hk) :
@@ -1422,11 +1413,11 @@ theorem contract_seam_positive (hext : ∀ i, T.externalPiece i ∉ S)
     (t : Torus) (s : ℝ) (hs : 0 ≤ s) (h : s < 1) :
     T.seam (T.nonInternal S j).val (t, s) = T.contractReconstruction S hext hk
       ((T.contractPairing S hext hk).quotientMap ((T.contractPairing S hext hk).rightCollar j
-        ((T.contractPairing S hext hk).matching j t, halfPoint s hs))) := by
+        ((T.contractPairing S hext hk).matching j t, halfSpacePoint s hs))) := by
   rw [contractReconstruction_quotientMap]
   change _ = T.contractFold S hext hk (T.contractRightCollar S hext hk j
-    (T.pairing.matching _ t, halfPoint s hs))
-  rw [T.contractRightCollar_apply S hext hk j (show (T.pairing.matching _ t, halfPoint s hs) ∈
+    (T.pairing.matching _ t, halfSpacePoint s hs))
+  rw [T.contractRightCollar_apply S hext hk j (show (T.pairing.matching _ t, halfSpacePoint s hs) ∈
     halfCollarSource from h), contractFold_contractMap]
   exact T.seam_positive _ t s hs h
 
@@ -1435,11 +1426,11 @@ theorem contract_seam_negative (hext : ∀ i, T.externalPiece i ∉ S)
     (t : Torus) (s : ℝ) (hs : s ≤ 0) (h : -1 < s) :
     T.seam (T.nonInternal S j).val (t, s) = T.contractReconstruction S hext hk
       ((T.contractPairing S hext hk).quotientMap ((T.contractPairing S hext hk).leftCollar j
-        (t, halfPoint (-s) (neg_nonneg.mpr hs)))) := by
+        (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)))) := by
   rw [contractReconstruction_quotientMap]
   change _ = T.contractFold S hext hk (T.contractLeftCollar S hext hk j
-    (t, halfPoint (-s) (neg_nonneg.mpr hs)))
-  rw [T.contractLeftCollar_apply S hext hk j (show (t, halfPoint (-s) (neg_nonneg.mpr hs)) ∈
+    (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)))
+  rw [T.contractLeftCollar_apply S hext hk j (show (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)) ∈
     halfCollarSource from show -s < 1 by linarith), contractFold_contractMap]
   exact T.seam_negative _ t s hs h
 
@@ -1546,7 +1537,7 @@ theorem isLocalDiffeomorphAt_cutMap {y : T.cutCarrier.Carrier}
       T.cutCarrier.interior hne).target
     rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target]
     exact hz
-  refine IsLocalDiffeomorphAt.of_eventuallyEq ?_
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
     (Φ.isLocalDiffeomorphAt T.cutCarrier.model W.model ∞ (hsrc hy))
   filter_upwards [T.cutCarrier.interior.isOpen.mem_nhds hy] with z hz
   change T.cutMap z = (T.interiorDiffeomorph
@@ -1580,7 +1571,7 @@ theorem isLocalDiffeomorphAt_contractFold_inl (hext : ∀ i, T.externalPiece i �
     T.isLocalDiffeomorphAt_cutMap ha
   have hc1 := hP.comp (K := T.cutCarrier.model) (P := T.cutCarrier.Carrier) hsub'
   have hc := hc1.comp (K := W.model) (P := W.Carrier) hcut'
-  refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ hc
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hc
   filter_upwards [isOpen_range_inl.mem_nhds (Set.mem_range_self a)] with z hz
   obtain ⟨b, rfl⟩ := hz
   rfl
@@ -1606,7 +1597,7 @@ theorem isLocalDiffeomorphAt_contractFold_inr (hext : ∀ i, T.externalPiece i �
   have hreg' : IsLocalDiffeomorphAt T.cutCarrier.model W.model ∞
       (fun z : (T.contractRegion S hext hk).Carrier => z.val) (P.symm (Sum.inr r)) := hreg
   have hc := hP.comp (K := W.model) (P := W.Carrier) hreg'
-  refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ hc
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hc
   filter_upwards [isOpen_range_inr.mem_nhds (Set.mem_range_self r)] with z hz
   obtain ⟨b, rfl⟩ := hz
   rfl
@@ -1689,7 +1680,7 @@ def contract (hext : ∀ i, T.externalPiece i ∉ S) (hk : T.cutCarrier.kind = .
   cut_boundary_exhausted := T.contractCut_boundary S hext hk
   external_disjoint := T.contract_external_disjoint S hext hk
   reconstruction := T.contractReconstruction S hext hk
-  quotient_smooth := T.contMDiff_contractFold S hext hk
+  quotient_smooth := (ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))
   quotient_oriented := T.contractCut_oriented S hext hk
   interiorImage := (T.isLocalDiffeomorph_contractInteriorFold S hext hk).image
   interiorDiffeomorph := DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage _
@@ -1745,4 +1736,4 @@ end Contract
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

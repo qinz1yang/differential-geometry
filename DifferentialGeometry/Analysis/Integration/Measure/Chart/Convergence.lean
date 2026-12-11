@@ -1,16 +1,20 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.UniformConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.UniformConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+public section
 
 noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Matrix.Norms.Elementwise Topology
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Chart
 
-open Tensor.Coordinates CheegerGromovCompactness
-open Geometry.Operator (chartGramOnE chartGramOnE_contDiffOn)
+open DifferentialGeometry.Geometry.Metric.Coordinates DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.Coordinates (chartGramOnE chartGramOnE_contDiffOn)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -30,7 +34,7 @@ theorem tendstoUniformlyOn_chartDensity_of_metricDerivNorm
       (fun k z => chartDensity (g k) alpha ((extChartAt I alpha).symm z))
       (fun z => chartDensity gInf alpha ((extChartAt I alpha).symm z)) l K := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   have hb : ∀ i : Fin (Module.finrank Real E), ∃ C : Real,
       ∀ z ∈ K, Real.sqrt (chartGramOnE R alpha i i z) ≤ C := by
     intro i
@@ -62,8 +66,8 @@ theorem tendstoUniformlyOn_chartDensity_of_metricDerivNorm
     apply (dist_pi_lt_iff hε).2
     intro j
     let x := (extChartAt I alpha).symm (z : E)
-    let v := chartBasisVecFiber (I := I) alpha i x
-    let w := chartBasisVecFiber (I := I) alpha j x
+    let v := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha i x
+    let w := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) alpha j x
     have hi : Real.sqrt (R.inner x v v) ≤ A := (hC i z z.2).trans (hAi i)
     have hj : Real.sqrt (R.inner x w w) ≤ A := (hC j z z.2).trans (hAi j)
     have hn : 0 ≤ metricDerivNorm (I := I) 0 (g k) gInf R x := Real.sqrt_nonneg _
@@ -101,4 +105,4 @@ theorem tendstoUniformlyOn_chartDensity_of_metricDerivNorm
   rw [tendstoUniformlyOn_iff_tendstoUniformly_comp_coe]
   exact hG.sqrt_det hbInf
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Chart

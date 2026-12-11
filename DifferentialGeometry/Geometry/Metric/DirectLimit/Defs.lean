@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.DirectLimit.Manifold
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+module
+
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Topology.DirectLimit.Manifold
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,7 +14,7 @@ universe u uE uH
 
 namespace DifferentialGeometry
 
-open Set Topology
+open Set _root_.Topology
 open scoped Manifold ContDiff
 
 namespace SmoothSeqSystem
@@ -29,18 +33,6 @@ variable [∀ k, SigmaCompactSpace (A k)] [∀ k, T2Space (A k)]
 open Bundle
 
 omit [FiniteDimensional ℝ E] in
-private theorem mfd_comp_id
-    {M₁ : Type*} [TopologicalSpace M₁] [ChartedSpace H M₁]
-    {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H M₂]
-    {f : M₁ → M₂} {g' : M₂ → M₁} {x : M₁}
-    (hfg : g' ∘ f =ᶠ[nhds x] id)
-    (hg : MDifferentiableAt I I g' (f x)) (hf : MDifferentiableAt I I f x) :
-    (mfderiv I I g' (f x)).comp (mfderiv I I f x)
-      = ContinuousLinearMap.id ℝ (TangentSpace I x) := by
-  rw [← mfderiv_comp x hg hf, hfg.mfderiv_eq]
-  exact mfderiv_id
-
-omit [FiniteDimensional ℝ E] in
 private theorem mfd_comp_id_app
     {M₁ : Type*} [TopologicalSpace M₁] [ChartedSpace H M₁]
     {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H M₂]
@@ -49,7 +41,11 @@ private theorem mfd_comp_id_app
     (hg : MDifferentiableAt I I g' (f x)) (hf : MDifferentiableAt I I f x)
     (v : TangentSpace I x) :
     mfderiv I I g' (f x) (mfderiv I I f x v) = v := by
-  have h := DFunLike.congr_fun (mfd_comp_id (I := I) hfg hg hf) v
+  have h := DFunLike.congr_fun
+    (show (mfderiv I I g' (f x)).comp (mfderiv I I f x)
+        = ContinuousLinearMap.id ℝ (TangentSpace I x) from by
+      rw [← mfderiv_comp x hg hf, hfg.mfderiv_eq]
+      exact mfderiv_id) v
   change mfderiv I I g' (f x) (mfderiv I I f x v) =
     ContinuousLinearMap.id ℝ (TangentSpace I x) v
   exact h
@@ -60,7 +56,6 @@ private theorem inner_base_eq
     (g₀ : SmoothRiemannianMetric I M₀) {x y : M₀} (hxy : x = y) (v w : E) :
     (g₀.inner x : E →L[ℝ] E →L[ℝ] ℝ) v w = (g₀.inner y : E →L[ℝ] E →L[ℝ] ℝ) v w := by
   subst hxy; rfl
-
 
 omit [FiniteDimensional ℝ E] in
 private theorem mfd_base_eq
@@ -75,7 +70,6 @@ def MetricCocycle (g : ∀ k, SmoothRiemannianMetric I (A k)) : Prop :=
     (g ℓ).inner (S.toSeqSystem.map h a)
       (mfderiv I I (S.toSeqSystem.map h) a v) (mfderiv I I (S.toSeqSystem.map h) a w)
       = (g k).inner a v w
-
 
 omit [FiniteDimensional ℝ E] [∀ (k : ℕ), SigmaCompactSpace (A k)] [∀ (k : ℕ), T2Space (A k)] in
 theorem MetricCocycle.ofSucc (g : ∀ k, SmoothRiemannianMetric I (A k))
@@ -302,7 +296,7 @@ theorem stageInner_congr (g : ∀ k, SmoothRiemannianMetric I (A k)) (hg : S.Met
   (S.stageInner_mono g hg (le_max_left k ℓ) hzk).trans
     (S.stageInner_mono g hg (le_max_right k ℓ) hzℓ).symm
 
-omit [FiniteDimensional ℝ E] [∀ (k : ℕ), SigmaCompactSpace (A k)] [∀ (k : ℕ), T2Space (A k)] in
+omit [FiniteDimensional ℝ E] [∀ k, SigmaCompactSpace (A k)] [∀ k, T2Space (A k)] [∀ k, IsManifold I ∞ (A k)] in
 theorem mem_range_rep (z : S.toSeqSystem.Lim) :
     z ∈ Set.range (S.toSeqSystem.incl (S.toSeqSystem.rep z).1) :=
   ⟨(S.toSeqSystem.rep z).2, S.toSeqSystem.incl_rep z⟩
@@ -322,7 +316,7 @@ noncomputable def limitMetric (g : ∀ k, SmoothRiemannianMetric I (A k))
       (V₂ := fun _ : S.toSeqSystem.Lim => ℝ)
       (φ := fun z => S.stageInner g (S.toSeqSystem.rep z).1 z (Y z))
     intro W z₀
-    rw [Bundle.contMDiffAt_section]
+    rw [Bundle.contMDiffAt_section_iff]
     have hstage : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
         (fun z => S.stageInner g (S.toSeqSystem.rep z).1 z (Y z) (W z)) z₀ := by
       set k₀ := (S.toSeqSystem.rep z₀).1 with hk₀
@@ -389,7 +383,7 @@ noncomputable def limitMetric (g : ∀ k, SmoothRiemannianMetric I (A k))
           (fun z => (g k₀).inner (Function.invFun (S.toSeqSystem.incl k₀) z)
             (mfderiv I I (Function.invFun (S.toSeqSystem.incl k₀)) z (Y z))
             (mfderiv I I (Function.invFun (S.toSeqSystem.incl k₀)) z (W z))) z₀ := by
-        rw [contMDiffAt_totalSpace] at h_total
+        rw [contMDiffAt_totalSpace_iff] at h_total
         simpa using h_total.2
       refine h_scalar.congr_of_eventuallyEq ?_
       filter_upwards [hs_open.mem_nhds hz₀] with z hz

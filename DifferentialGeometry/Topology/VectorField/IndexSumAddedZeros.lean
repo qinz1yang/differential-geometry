@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VectorField.IndexSum
+module
+
+public import DifferentialGeometry.Topology.VectorField.IndexSum
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +11,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.VectorField
 variable {d : ℕ} {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   (I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (d + 1))) H) [IsManifold I 1 M]
-
 
 theorem interiorIndexSumOn_eq_of_contains_zeroSet
     (V : ∀ x : M, TangentSpace I x) (hf : {x | V x = 0}.Finite)

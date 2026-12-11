@@ -1,15 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SChartChristoffel
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.TensorSectionMDifferentiability
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.TensorSectionMDifferentiability
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SIntrinsicChartCurryFactor
+
+public section
 
 
 noncomputable section
 
-
 open scoped Manifold ContDiff Topology
-open Bundle Set DifferentialGeometry.Tensor0SBundle
-
+open Bundle Set DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -23,15 +23,6 @@ variable
   {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
-
-private noncomputable def evalEmptyCLM :
-    Tensor0SModel 0 ℝ E →L[ℝ] ℝ :=
-  ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ
-    (fun i : Fin 0 => Fin.elim0 i)
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-@[simp] private lemma evalEmptyCLM_apply (F : Tensor0SModel 0 ℝ E) :
-    evalEmptyCLM (E := E) F = F (fun i : Fin 0 => Fin.elim0 i) := rfl
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
@@ -74,11 +65,11 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2
 private lemma chartE_eval_eq_scalar (α : M)
     (T : Π b' : M, Tensor0SSpace 0 I b') {b' : M}
     (hb' : b' ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    evalEmptyCLM (E := E) (tensor0SChartESectionRepr (I := I) 0 α T b') =
+    (ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ (fun i : Fin 0 => Fin.elim0 i)) (tensor0SChartESectionRepr (I := I) 0 α T b') =
       (show ContinuousMultilinearMap ℝ
           (fun _ : Fin 0 => TangentSpace I b') ℝ from T b')
         (fun i : Fin 0 => Fin.elim0 i) := by
-  rw [evalEmptyCLM_apply]
+  rw [ContinuousMultilinearMap.apply_apply]
   exact tensor0SChartE_section_repr_zero_empty (I := I) α T hb'
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
@@ -87,7 +78,7 @@ private lemma evalEmpty_chartPullback_eventually_eq_scalar
     (α : M) (T : Π b' : M, Tensor0SSpace 0 I b')
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
     (fun y : E =>
-        evalEmptyCLM (E := E)
+        (ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ (fun i : Fin 0 => Fin.elim0 i))
           ((tensor0SChartESectionRepr (I := I) 0 α T ∘
             (extChartAt I α).symm) y)) =ᶠ[𝓝 (extChartAt I α b)]
       (fun b' : M =>
@@ -165,14 +156,14 @@ private lemma mdifferentiableAt_scalarFn_of_tensorSectionMDiffAt
   have hrepr_at : MDifferentiableAt I 𝓘(ℝ, Tensor0SModel 0 ℝ E) repr b :=
     hα_repr_diff.congr_of_eventuallyEq h_funeq
   have hcomp : MDifferentiableAt I 𝓘(ℝ)
-      ((evalEmptyCLM (E := E) : Tensor0SModel 0 ℝ E →L[ℝ] ℝ) ∘ repr) b :=
-    (evalEmptyCLM (E := E)).mdifferentiableAt.comp (I' := 𝓘(ℝ, Tensor0SModel 0 ℝ E))
+      (((ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ (fun i : Fin 0 => Fin.elim0 i)) : Tensor0SModel 0 ℝ E →L[ℝ] ℝ) ∘ repr) b :=
+    ((ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ (fun i : Fin 0 => Fin.elim0 i))).mdifferentiableAt.comp (I' := 𝓘(ℝ, Tensor0SModel 0 ℝ E))
       b hrepr_at
   have hev :
       scalarFn =ᶠ[𝓝 b]
-        (evalEmptyCLM (E := E) : Tensor0SModel 0 ℝ E →L[ℝ] ℝ) ∘ repr := by
+        ((ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ (fun i : Fin 0 => Fin.elim0 i)) : Tensor0SModel 0 ℝ E →L[ℝ] ℝ) ∘ repr := by
     filter_upwards [hbase_α_nhds] with b' hb'
-    change scalarFn b' = evalEmptyCLM (E := E) (repr b')
+    change scalarFn b' = (ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ (fun i : Fin 0 => Fin.elim0 i)) (repr b')
     rw [chartE_eval_eq_scalar (I := I) α T hb']
   exact hcomp.congr_of_eventuallyEq hev
 
@@ -206,27 +197,27 @@ theorem tensor0SIntrinsicChartCLM_zero_apply_empty_eq_mfderiv
       (fderiv ℝ
         (tensor0SChartESectionRepr (I := I) 0 α T ∘ (extChartAt I α).symm)
         (extChartAt I α b) (trivToE (I := I) α b v))]
-  change evalEmptyCLM (E := E) (fderiv ℝ (repr ∘ φ.symm) (φ b) v0) = _
+  change (ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ (fun i : Fin 0 => Fin.elim0 i)) (fderiv ℝ (repr ∘ φ.symm) (φ b) v0) = _
   have hDiff_repr_pullback : DifferentiableAt ℝ (repr ∘ φ.symm) (φ b) :=
     differentiableAt_tensor0SChartE_pullback_of_mdifferentiableAt
       (I := I) 0 α T hb hT_at
   have hChain :
-      fderiv ℝ ((evalEmptyCLM (E := E) : Tensor0SModel 0 ℝ E →L[ℝ] ℝ) ∘
+      fderiv ℝ (((ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ (fun i : Fin 0 => Fin.elim0 i)) : Tensor0SModel 0 ℝ E →L[ℝ] ℝ) ∘
             (repr ∘ φ.symm)) (φ b) =
-        (evalEmptyCLM (E := E) : Tensor0SModel 0 ℝ E →L[ℝ] ℝ).comp
+        ((ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ (fun i : Fin 0 => Fin.elim0 i)) : Tensor0SModel 0 ℝ E →L[ℝ] ℝ).comp
           (fderiv ℝ (repr ∘ φ.symm) (φ b)) := by
     rw [fderiv_comp (φ b)
-        (evalEmptyCLM (E := E)).differentiableAt hDiff_repr_pullback]
+        ((ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ (fun i : Fin 0 => Fin.elim0 i))).differentiableAt hDiff_repr_pullback]
     simp [ContinuousLinearMap.fderiv]
   have hCommute :
-      evalEmptyCLM (E := E) (fderiv ℝ (repr ∘ φ.symm) (φ b) v0) =
+      (ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ (fun i : Fin 0 => Fin.elim0 i)) (fderiv ℝ (repr ∘ φ.symm) (φ b) v0) =
         fderiv ℝ
-            ((evalEmptyCLM (E := E) : Tensor0SModel 0 ℝ E →L[ℝ] ℝ) ∘
+            (((ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ (fun i : Fin 0 => Fin.elim0 i)) : Tensor0SModel 0 ℝ E →L[ℝ] ℝ) ∘
               (repr ∘ φ.symm)) (φ b) v0 := by
     rw [hChain]; rfl
   rw [hCommute]
   have hev :
-      ((evalEmptyCLM (E := E) : Tensor0SModel 0 ℝ E →L[ℝ] ℝ) ∘
+      (((ContinuousMultilinearMap.apply ℝ (fun _ : Fin 0 => E) ℝ (fun i : Fin 0 => Fin.elim0 i)) : Tensor0SModel 0 ℝ E →L[ℝ] ℝ) ∘
         (repr ∘ φ.symm)) =ᶠ[𝓝 (φ b)] (scalarFn ∘ φ.symm) :=
     evalEmpty_chartPullback_eventually_eq_scalar (I := I) α T hb
   rw [hev.fderiv_eq]

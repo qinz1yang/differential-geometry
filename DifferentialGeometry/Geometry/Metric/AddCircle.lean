@@ -1,20 +1,24 @@
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Geometry.Metric.CompactExistence
-import DifferentialGeometry.Geometry.Metric.Conformal.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import DifferentialGeometry.Geometry.Metric.CompactExistence
+public import DifferentialGeometry.Geometry.Metric.Conformal.Basic
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+
+@[expose] public section
 
 section
 
 noncomputable section
-open Bundle
+open Bundle Set
 open scoped Manifold ContDiff
 open DifferentialGeometry
 
 namespace AddCircle
 
-private def auxiliaryMetric : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) :=
+def auxiliaryMetric : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) :=
   Classical.choice (DifferentialGeometry.Geometry.nonempty_smoothRiemannianMetric_of_compact
     (I := 𝓘(ℝ, ℝ)))
 
@@ -31,7 +35,7 @@ theorem contMDiff_parameterTangent_inner
     g.contMDiff contMDiff_parameterTangent contMDiff_parameterTangent
   intro x
   have hx := hh x
-  rw [contMDiffAt_totalSpace] at hx
+  rw [contMDiffAt_totalSpace_iff] at hx
   exact hx.2
 
 noncomputable def metricCoefficient
@@ -80,16 +84,25 @@ def flatMetric : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) whe
         (fun z => (parameterTangent_inner_pos auxiliaryMetric z).ne')
     exact hs.smul_section auxiliaryMetric.contMDiff
 
+theorem exists_flatMetric_edist_le :
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ x y : AddCircle (1 : ℝ),
+      riemannianEDistOf flatMetric x y ≤ ENNReal.ofReal D := by
+  let intrinsic := inducedMetricSpace flatMetric
+  let intrinsicPseudo : PseudoMetricSpace (AddCircle (1 : ℝ)) := intrinsic.toPseudoMetricSpace
+  let intrinsicEMetric : PseudoEMetricSpace (AddCircle (1 : ℝ)) := intrinsic.toPseudoEMetricSpace
+  obtain ⟨D, hD⟩ := Metric.isBounded_iff.mp
+    (isCompact_univ : IsCompact (univ : Set (AddCircle (1 : ℝ)))).isBounded
+  refine ⟨max D 0, le_max_right D 0, ?_⟩
+  intro x y
+  have hb := (hD (mem_univ x) (mem_univ y)).trans (le_max_left D 0)
+  exact (ENNReal.ofReal_toReal (riemannianEDistOf_ne_top flatMetric x y)).symm.trans_le
+    (ENNReal.ofReal_le_ofReal hb)
+
 theorem flatMetric_parameterTangent_unit (z : AddCircle (1 : ℝ)) :
     flatMetric.inner z (parameterTangent z) (parameterTangent z) = 1 := by
   change (auxiliaryMetric.inner z (parameterTangent z) (parameterTangent z))⁻¹ *
     auxiliaryMetric.inner z (parameterTangent z) (parameterTangent z) = 1
   exact inv_mul_cancel₀ (parameterTangent_inner_pos auxiliaryMetric z).ne'
-
-
-
-
-
 
 def metricOfCoefficient (a : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯)
     (ha : ∀ z, 0 < a z) : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) :=
@@ -162,7 +175,6 @@ theorem flatMetric_inner_mfderiv_coe (x a b : ℝ) :
   change a * (b * _) = a * b
   rw [flatMetric_parameterTangent_unit, mul_one]
 
-
 section
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -217,24 +229,20 @@ section
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem mfderiv_graph_apply
-    (f : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); 𝓘(ℝ, F), F⟯)
-    (z : AddCircle (1 : ℝ)) (v : TangentSpace 𝓘(ℝ, ℝ) z) :
-    mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F))
-      (fun y => (y, f y)) z v = (v, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, F) f z v) := by
-  erw [mfderiv_prodMk mdifferentiableAt_id (f.contMDiff.mdifferentiableAt (by simp)),
-    mfderiv_id]
-  rfl
-
-private theorem mfderiv_graph_injective
+theorem mfderiv_graph_injective
     (f : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); 𝓘(ℝ, F), F⟯)
     (z : AddCircle (1 : ℝ)) :
     Function.Injective (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F))
       (fun y => (y, f y)) z) := by
   intro v w hvw
-  rw [mfderiv_graph_apply, mfderiv_graph_apply] at hvw
+  have hgraph : ∀ v, mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F))
+      (fun y => (y, f y)) z v = (v, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, F) f z v) := by
+    intro v
+    erw [mfderiv_prodMk mdifferentiableAt_id (f.contMDiff.mdifferentiableAt (by simp)),
+      mfderiv_id]
+    rfl
+  rw [hgraph v, hgraph w] at hvw
   exact congrArg Prod.fst hvw
-
 
 end
 
@@ -249,14 +257,18 @@ theorem graphMetric_eq_pullbackOfImmersion
       (fun z => (z, f z)) (contMDiff_id.prodMk f.contMDiff) (mfderiv_graph_injective f) := by
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
+  have hgraph : ∀ v, mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F))
+      (fun y => (y, f y)) z v = (v, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, F) f z v) := by
+    intro v
+    erw [mfderiv_prodMk mdifferentiableAt_id (f.contMDiff.mdifferentiableAt (by simp)),
+      mfderiv_id]
+    rfl
   rw [graphMetric_inner, SmoothRiemannianMetric.pullbackOfImmersion_inner,
-    mfderiv_graph_apply, mfderiv_graph_apply]
+    hgraph v, hgraph w]
   erw [SmoothRiemannianMetric.prod_inner, euclideanMetric_inner]
   rfl
 
-
 end
-
 
 end AddCircle
 

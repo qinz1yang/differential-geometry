@@ -3,15 +3,19 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Homeomorph.CircleIsotopy
-import DifferentialGeometry.Topology.Homeomorph.SphereFamilyExtension
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.Homeomorph.CircleIsotopy
+public import DifferentialGeometry.Topology.Homeomorph.SphereFamilyExtension
+
+public section
 
 open Set Metric
 
 namespace DifferentialGeometry.Topology
 
-noncomputable def planarReflection :
+@[expose] noncomputable def planarReflection :
     EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
   Complex.orthonormalBasisOneI.repr.symm.trans
     (Complex.conjLIE.trans Complex.orthonormalBasisOneI.repr)

@@ -1,9 +1,14 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
-import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.ChartConstantTangent
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -40,6 +45,13 @@ private theorem writtenInExtChartAt_real_apply
   rw [writtenInExtChartAt, extChartAt_model_space_eq_id]
   rfl
 
+theorem mvfderiv_eq_mfderiv {X : Type*} [TopologicalSpace X]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {f : X → ℝ} {x : X}
+    {w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x} :
+    mvfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) f x w =
+      mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ) f x w := by
+  rw [mvfderiv]
+  rfl
 
 theorem mvfderiv_comp_diffeomorph
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -99,7 +111,7 @@ theorem mvfderiv_tangentConstInChart_eq_fderiv
     (hf : MDifferentiableAt I 𝓘(Real, Real) f p)
     (v : E) :
     mvfderiv (I := I) f p
-        (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x v p) =
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x v p) =
       fderiv Real (writtenInExtChartAt I 𝓘(Real, Real) x f) (extChartAt I x p) v := by
   let z : E := extChartAt I x p
   have hsource : p ∈ (extChartAt I x).source := by
@@ -161,7 +173,7 @@ theorem mvfderiv_tangentConstInChart_eq_fderiv
         exact congrArg (NormedSpace.fromTangentSpace (𝕜 := Real) (f p))
           (ContinuousLinearMap.comp_apply _ _ v)
   have hfield :
-      TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x v p =
+      DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x v p =
         (mfderivWithin 𝓘(Real, E) I (extChartAt I x).symm
           (Set.range I) z) v := by
     have hlin := TangentBundle.symmL_trivializationAt
@@ -176,12 +188,12 @@ theorem mvfderiv_tangentConstInChart_eq_fderiv
     rw [fderivWithin_of_mem_nhds hrange]
   calc
     mvfderiv (I := I) f p
-          (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x v p) =
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x v p) =
         NormedSpace.fromTangentSpace (𝕜 := Real) (f p)
           (mfderiv I 𝓘(Real, Real) f p
-            (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x v p)) := by
+            (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x v p)) := by
       exact mvfderiv_real_eq_mfderiv I f p
-        (TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x v p)
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x v p)
     _ = NormedSpace.fromTangentSpace (𝕜 := Real) (f p)
           (mfderiv I 𝓘(Real, Real) f p
             ((mfderivWithin 𝓘(Real, E) I (extChartAt I x).symm
@@ -325,7 +337,6 @@ theorem fixedBaseExtDerivTimeDerivativeOn_apply
       t :=
   h t x hx V
 
-
 theorem fixedBaseExtDerivTimeDerivativeOnRegular_apply
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
@@ -343,7 +354,6 @@ theorem fixedBaseExtDerivTimeDerivativeOnRegular_apply
       timeSet
       t :=
   h t ht x hx V
-
 
 theorem FixedBaseExtDerivTimeDerivativeOn.toRegular
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -919,6 +929,5 @@ theorem fixedBaseOnRegularitySmooth
   intro t ht x hx V
   exact ((hswapRegularity t ht x hx V).hasDerivAt
     (hregular_open.mem_nhds ht)).hasDerivWithinAt
-
 
 end DifferentialGeometry

@@ -1,6 +1,10 @@
-import Batteries.Tactic.Alias
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+module
+
+public import Batteries.Tactic.Alias
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
+public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,7 +15,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 
@@ -49,10 +52,10 @@ theorem riemann_contraction_nonneg
     (hsec : hasNonnegativeSectionalCurvature (I := I) g)
     (x : M) (W T : TangentSpace I x) :
     0 ≤ g.inner x W
-      (riemannOp (cov := LeviCivita (I := I) g) x W T T) := by
+      (riemannOp (cov := leviCivitaConnection (I := I) g) x W T T) := by
   have hRm : 0 ≤ metricRm04StandardAt (I := I) (M := M) g x W T T W :=
     (hasNonnegativeSectionalCurvature_iff (I := I) g).mp hsec x W T
-  rwa [rm04_eq_inner_riem (I := I) (M := M) g x W T T W] at hRm
+  rwa [eq_inner_riem (I := I) (M := M) g x W T T W] at hRm
 
 end DifferentialGeometry.Geometry
 

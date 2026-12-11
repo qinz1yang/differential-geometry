@@ -4,12 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.OverlayGraph
-import DifferentialGeometry.External.Schoenflies.Graph.OuterFace
-import DifferentialGeometry.External.Schoenflies.Graph.CycleJordan
-import DifferentialGeometry.External.Schoenflies.TwoArcs
-import DifferentialGeometry.External.Schoenflies.StripConstants
-import DifferentialGeometry.External.Schoenflies.StripConnected
+module
+
+public import DifferentialGeometry.External.Schoenflies.OverlayGraph
+public import DifferentialGeometry.External.Schoenflies.Graph.OuterFace
+public import DifferentialGeometry.External.Schoenflies.Graph.CycleJordan
+public import DifferentialGeometry.External.Schoenflies.TwoArcs
+public import DifferentialGeometry.External.Schoenflies.StripConstants
+public import DifferentialGeometry.External.Schoenflies.StripConnected
+
+@[expose] public section
 
 set_option autoImplicit true
 

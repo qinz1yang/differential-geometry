@@ -1,13 +1,9 @@
-import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
-import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
+module
 
-/-!
-# Closed disc cores under the retained smooth ambient map
+public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
+public import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 
-The ambient core is the literal full inverse image of the bundle norm bound under the supplied
-smooth diffeomorphism. Its boundary charts, smooth ambient inclusion and unit-disc map all use
-that same map. Compactness and properness follow from the actual compact-base bundle.
--/
+public section
 
 set_option autoImplicit false
 
@@ -33,14 +29,14 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
   (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞)
 
-def discCoreHomeomorph (T : ℝ) :
+@[expose] def discCoreHomeomorph (T : ℝ) :
     {z : TotalSpace F V // ‖z.2‖ ≤ T} ≃ₜ {x : N // ‖(e.symm x).2‖ ≤ T} :=
   e.toHomeomorph.subtype (by
     intro z
     change ‖z.2‖ ≤ T ↔ ‖(e.symm (e z)).2‖ ≤ T
     rw [e.symm_apply_apply])
 
-@[instance_reducible]
+@[expose, instance_reducible]
 def discCoreChartedSpace {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
     (T : ℝ) (hT : 0 < T) :
     ChartedSpace (MorseHalfSpace m) {x : N // ‖(e.symm x).2‖ ≤ T} := by
@@ -48,7 +44,7 @@ def discCoreChartedSpace {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
   exact DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
     (discCoreHomeomorph e T).symm
 
-def discCoreDiffeomorph {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
+@[expose] def discCoreDiffeomorph {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
     (T : ℝ) (hT : 0 < T) :
     let := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd T hT
     let := discCoreChartedSpace e hd T hT
@@ -60,7 +56,7 @@ def discCoreDiffeomorph {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
   exact (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
     (I := morseModelWithCornersHalfSpace m) (n := ∞) (discCoreHomeomorph e T).symm).symm
 
-theorem normClosedDisc_inclusion_contMDiff {m : ℕ}
+private theorem normClosedDisc_inclusion_contMDiff {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) (T : ℝ) (hT : 0 < T) :
     let := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd T hT
     ContMDiff (morseModelWithCornersHalfSpace m) (IB.prod 𝓘(ℝ, F)) ∞
@@ -164,7 +160,6 @@ theorem isProperMap_discCoreRadius [CompactSpace B] :
   let := smoothBundle_continuousMetric (IB := IB) (F := F) (V := V) inferInstance
   exact isProperMap_transportedFiberRadius e.toHomeomorph
 
-
 omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
   [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
 theorem contMDiff_discCoreRadiusSquared :
@@ -187,7 +182,7 @@ theorem contMDiffOn_discCoreRadius_off_zero :
 
 omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
   [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
-private theorem continuous_discCoreRadius : Continuous (fun x : N => ‖(e.symm x).2‖) := by
+theorem continuous_discCoreRadius : Continuous (fun x : N => ‖(e.symm x).2‖) := by
   have h := (contMDiff_discCoreRadiusSquared e).continuous.sqrt
   simpa only [fiberRadiusSquared, ← norm_eq_sqrt_real_inner] using h
 
@@ -195,7 +190,7 @@ omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
   [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
 theorem discCore_strictly_nested {S T : ℝ} (hST : S < T) :
     {x : N | ‖(e.symm x).2‖ ≤ S} ⊆ interior {x : N | ‖(e.symm x).2‖ ≤ T} :=
-  DifferentialGeometry.Geometry.Collapse.sublevel_subset_interior_sublevel
+  Manifold.sublevel_subset_interior_sublevel
     (continuous_discCoreRadius e) hST
 
 omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
@@ -212,37 +207,34 @@ omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
   [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
 theorem exists_eventually_compact_subset_discCore_interior {K : Set N} (hK : IsCompact K) :
     ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ T, T₀ ≤ T → K ⊆ interior {x : N | ‖(e.symm x).2‖ ≤ T} := by
-  obtain ⟨R, hR⟩ := DifferentialGeometry.Geometry.Collapse.exists_subset_interior_sublevel
+  obtain ⟨R, hR⟩ := Manifold.exists_subset_interior_sublevel
     (continuous_discCoreRadius e) hK
   refine ⟨max R 1, lt_of_lt_of_le (by norm_num) (le_max_right R 1), ?_⟩
   intro T hT
   exact hR T ((le_max_left R 1).trans hT)
 
-private theorem circleLineBundle_core_dimension :
-    Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1)) × ℝ) = 1 + 1 := by simp
-
 def circleLineAmbientCoreRadiusTwo :
     let e := Diffeomorph.refl ((𝓡 1).prod 𝓘(ℝ, ℝ)) (TotalSpace ℝ (Bundle.Trivial Circle ℝ)) ∞
     let := normClosedDiscBundleChartedSpace (IB := 𝓡 1) (V := Bundle.Trivial Circle ℝ)
-      circleLineBundle_core_dimension 1 (by norm_num)
-    let := discCoreChartedSpace e circleLineBundle_core_dimension 2 (by norm_num)
+      finrank_circleLineBundle_totalSpace_eq_two 1 (by norm_num)
+    let := discCoreChartedSpace e finrank_circleLineBundle_totalSpace_eq_two 2 (by norm_num)
     Diffeomorph (morseModelWithCornersHalfSpace 1) (morseModelWithCornersHalfSpace 1)
       {z : TotalSpace ℝ (Bundle.Trivial Circle ℝ) // ‖z.2‖ ≤ 1}
       {z : TotalSpace ℝ (Bundle.Trivial Circle ℝ) // ‖(e.symm z).2‖ ≤ 2} ∞ :=
   unitDiscCoreDiffeomorph (IB := 𝓡 1)
     (Diffeomorph.refl ((𝓡 1).prod 𝓘(ℝ, ℝ)) (TotalSpace ℝ (Bundle.Trivial Circle ℝ)) ∞)
-    circleLineBundle_core_dimension 2 (by norm_num)
+    finrank_circleLineBundle_totalSpace_eq_two 2 (by norm_num)
 
 theorem circleLineAmbientCoreRadiusTwo_apply
     (z : {z : TotalSpace ℝ (Bundle.Trivial Circle ℝ) // ‖z.2‖ ≤ 1}) :
     let e := Diffeomorph.refl ((𝓡 1).prod 𝓘(ℝ, ℝ)) (TotalSpace ℝ (Bundle.Trivial Circle ℝ)) ∞
     let := normClosedDiscBundleChartedSpace (IB := 𝓡 1) (V := Bundle.Trivial Circle ℝ)
-      circleLineBundle_core_dimension 1 (by norm_num)
-    let := discCoreChartedSpace e circleLineBundle_core_dimension 2 (by norm_num)
+      finrank_circleLineBundle_totalSpace_eq_two 1 (by norm_num)
+    let := discCoreChartedSpace e finrank_circleLineBundle_totalSpace_eq_two 2 (by norm_num)
     (circleLineAmbientCoreRadiusTwo z).val =
       (⟨z.val.proj, (2 : ℝ) • z.val.2⟩ : TotalSpace ℝ (Bundle.Trivial Circle ℝ)) := by
   exact unitDiscCoreDiffeomorph_apply (IB := 𝓡 1)
     (Diffeomorph.refl ((𝓡 1).prod 𝓘(ℝ, ℝ)) (TotalSpace ℝ (Bundle.Trivial Circle ℝ)) ∞)
-    circleLineBundle_core_dimension 2 (by norm_num) z
+    finrank_circleLineBundle_totalSpace_eq_two 2 (by norm_num) z
 
 end DifferentialGeometry.Topology.VectorBundle

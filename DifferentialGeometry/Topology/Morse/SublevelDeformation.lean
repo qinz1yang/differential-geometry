@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.DescendingField
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
-import DifferentialGeometry.Topology.Homotopy.EquivUnder
-import DifferentialGeometry.Topology.Morse.Defs
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.Homotopy.EquivUnder
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.DescendingField
+
+public section
 
 set_option autoImplicit false
 noncomputable section

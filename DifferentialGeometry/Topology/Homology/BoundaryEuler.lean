@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Homology.BoundaryEulerIndex
-import DifferentialGeometry.Topology.Homology.BoundaryEulerIndexOne
-import DifferentialGeometry.Topology.Homology.ManifoldBoundary
-import DifferentialGeometry.Topology.Homology.Relative
-import DifferentialGeometry.Topology.Homology.Manifold
+module
+
+public import DifferentialGeometry.Topology.Homology.BoundaryEulerIndex
+public import DifferentialGeometry.Topology.Homology.BoundaryEulerIndexOne
+public import DifferentialGeometry.Topology.Homology.Manifold
+public import DifferentialGeometry.Topology.Homology.ManifoldBoundary
+
+public section
 
 set_option autoImplicit false
 noncomputable section

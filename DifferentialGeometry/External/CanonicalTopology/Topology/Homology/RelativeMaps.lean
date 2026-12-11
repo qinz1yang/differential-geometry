@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Relative
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Algebra.Exact.Basic
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Relative
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Exact.Basic
+
+@[expose] public section
 
 /-! # Naturality for the original pairs and their actual singular complexes -/
 

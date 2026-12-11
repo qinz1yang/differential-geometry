@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
-import DifferentialGeometry.Geometry.Metric.LocalChartDistance
-import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
-import DifferentialGeometry.Geometry.Metric.CompactDerivative
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.Metrizable
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Metrizable
+public import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
+public import DifferentialGeometry.Geometry.Metric.CompactDerivative
+public import DifferentialGeometry.Geometry.Metric.LocalChartDistance
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+
+public section
 
 noncomputable section
 
@@ -13,14 +17,14 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Calculus.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem local_smooth_approx
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {L : ℝ≥0}
     (hf : ∀ x y, edist (f x) (f y) ≤ (L : ℝ≥0∞) * riemannianEDistOf g x y)
@@ -47,7 +51,7 @@ private theorem local_smooth_approx
   have hψφ (x : M) (hx : x ∈ (extChartAt I p).source) : ψ (φ x) = x := by
     dsimp only [φ, ψ]
     rw [A.apply_symm_apply, (extChartAt I p).left_inv hx]
-  have hV := Metric.eventually_tangent_transport_le g p hκ
+  have hV := DifferentialGeometry.Geometry.Metric.eventually_tangent_transport_le g p hκ
   obtain ⟨V, hVV, hVo, hpV⟩ := mem_nhds_iff.mp hV
   have htarget : IsOpen (A ⁻¹' (extChartAt I p).target) :=
     (isOpen_extChartAt_target p).preimage A.continuous
@@ -268,8 +272,8 @@ private theorem partition_derivative_bound {n : ℕ} (g : SmoothRiemannianMetric
     _ ≤ 1 * (A * r) + δ * (∑ i, (C i : ℝ)) * r := by gcongr
     _ = _ := by ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_contMDiff_approximation_of_lipschitz_hasCompactSupport
     [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} {L : ℝ≥0}
@@ -318,7 +322,7 @@ theorem exists_contMDiff_approximation_of_lipschitz_hasCompactSupport
   obtain ⟨ρ, hρ⟩ := SmoothPartitionOfUnity.exists_isSubordinate (I := I) hc.isClosed V hV hcover
   have hρc (i : Fin t.card) : HasCompactSupport (ρ i : M → ℝ) :=
     hQ.of_isClosed_subset (isClosed_tsupport _) (fun x hx => interior_subset (hρ i hx).2)
-  choose C hC using fun i => exists_metric_mfderiv_bound_of_hasCompactSupport g
+  choose C hC using fun i => DifferentialGeometry.Geometry.exists_metric_mfderiv_bound_of_hasCompactSupport g
     ((ρ i).contMDiff.of_le (by simp)) (hρc i)
   let S : ℝ := ∑ i, (C i : ℝ)
   have hS : 0 ≤ S := Finset.sum_nonneg (fun _ _ => NNReal.coe_nonneg _)
@@ -380,4 +384,4 @@ theorem exists_contMDiff_approximation_of_lipschitz_hasCompactSupport
     change (κ : ℝ) ^ 2 * L + δ * S ≤ L + ε
     linarith
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Calculus.Manifold

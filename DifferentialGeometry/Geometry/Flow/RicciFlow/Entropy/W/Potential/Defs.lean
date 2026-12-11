@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
+
+@[expose] public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
@@ -44,4 +48,4 @@ theorem weighted_potential [MeasurableSpace M] (mu : Measure M) (n : Nat)
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

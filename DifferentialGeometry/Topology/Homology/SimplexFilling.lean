@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Simplex.BoundaryGluing
-import DifferentialGeometry.Topology.Homotopy.SphereFilling
-import DifferentialGeometry.Topology.Homotopy.SphereClasses
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis
+public import DifferentialGeometry.Topology.Homotopy.SphereClasses
+public import DifferentialGeometry.Topology.Homotopy.SphereFilling
+public import DifferentialGeometry.Topology.Simplex.BoundaryGluing
+
+public section
 
 noncomputable section
 

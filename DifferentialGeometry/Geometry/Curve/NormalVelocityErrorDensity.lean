@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
-import DifferentialGeometry.Geometry.Metric.Family.OpenSubtypeCoefficients
-import DifferentialGeometry.Topology.UniformConvergence
+module
+
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
+public import DifferentialGeometry.Geometry.Metric.Family.OpenSubtypeCoefficients
+public import DifferentialGeometry.Topology.UniformConvergence
+
+@[expose] public section
 
 noncomputable section
 open Set
@@ -30,7 +34,6 @@ theorem normalVelocityErrorDensity_comp
     normalVelocityErrorDensity (G', L X, L A, L V) =
       normalVelocityErrorDensity (G, X, A, V) := by
   simp only [normalVelocityErrorDensity, hG, ← L.map_smul, ← L.map_sub]
-
 
 theorem normalVelocityErrorDensity_continuousAt
     (q : (E →L[ℝ] E →L[ℝ] ℝ) × E × E × E)
@@ -84,8 +87,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Curve
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] {U : TopologicalSpace.Opens F}
@@ -97,8 +99,8 @@ def covariantCurveJet (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U)
     q.2.2.2.2)
 
 theorem covariantCurveJet_continuousAt
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
-    (hG : MetricFamilySmoothOn D G) {q : ℝ × U × F × F × F}
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {q : ℝ × U × F × F × F}
     (hq : q.1 ∈ D.regular) : ContinuousAt (covariantCurveJet G) q := by
   have hz : ContinuousAt (fun p : ℝ × U × F × F × F => (p.1, p.2.1)) q :=
     continuousAt_fst.prodMk (continuousAt_fst.comp continuousAt_snd)
@@ -121,8 +123,8 @@ theorem covariantCurveJet_continuousAt
   exact hmetric.prodMk (hX.prodMk ((hxx.add hΓ).prodMk hV))
 
 theorem normalVelocityErrorDensity_covariantCurveJet_continuousAt
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
-    (hG : MetricFamilySmoothOn D G) {q : ℝ × U × F × F × F}
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {q : ℝ × U × F × F × F}
     (hq : q.1 ∈ D.regular) (hX : q.2.2.1 ≠ 0) :
     ContinuousAt (fun p => normalVelocityErrorDensity (covariantCurveJet G p)) q := by
   exact (normalVelocityErrorDensity_continuousAt (covariantCurveJet G q)
@@ -131,9 +133,9 @@ theorem normalVelocityErrorDensity_covariantCurveJet_continuousAt
 
 theorem normalVelocityErrorDensity_covariantCurveJet_tendstoUniformlyOn
     {α ι : Type*} [TopologicalSpace α] {l : Filter ι} {K : Set α}
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
     {J : ι → α → ℝ × U × F × F × F} {j : α → ℝ × U × F × F × F}
-    (hG : MetricFamilySmoothOn D G) (hK : IsCompact K)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) (hK : IsCompact K)
     (hj : ContinuousOn j K) (hreg : ∀ x ∈ K, (j x).1 ∈ D.regular)
     (hX : ∀ x ∈ K, (j x).2.2.1 ≠ 0) (hconv : TendstoUniformlyOn J j l K) :
     TendstoUniformlyOn (fun i x => normalVelocityErrorDensity (covariantCurveJet G (J i x)))

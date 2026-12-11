@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
-import Mathlib.Topology.Homotopy.Path
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Convex.Contractible
+module
+
+public import Mathlib.Topology.Homotopy.Path
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
+
+@[expose] public section
 
 open Set Topology unitInterval
 
@@ -38,7 +41,7 @@ variable {S : Set E}
 def IsPLPath {x y : S} (γ : Path x y) : Prop :=
   IsPiecewiseAffineOn (fun t : ℝ => ((γ.extend t : S) : E)) (Icc 0 1)
 
-theorem IsPLPath.cast {x y x' y' : S} {γ : Path x y} (h : IsPLPath γ) (hx : x' = x)
+protected theorem IsPLPath.cast {x y x' y' : S} {γ : Path x y} (h : IsPLPath γ) (hx : x' = x)
     (hy : y' = y) : IsPLPath (γ.cast hx hy) :=
   h
 
@@ -49,7 +52,7 @@ theorem isPLPath_of_forall_eq {x y : S} (γ : Path x y) {z : E}
 
 def segmentPath (x y : S) (h : segment ℝ (x : E) y ⊆ S) : Path x y where
   toFun t := ⟨(1 - (t : ℝ)) • (x : E) + (t : ℝ) • (y : E),
-    h ⟨1 - t, t, one_minus_nonneg t, nonneg t, sub_add_cancel 1 (t : ℝ), rfl⟩⟩
+    h ⟨1 - t, t, one_sub_nonneg t, nonneg t, sub_add_cancel 1 (t : ℝ), rfl⟩⟩
   continuous_toFun := by fun_prop
   source' := Subtype.ext (by simp)
   target' := Subtype.ext (by simp)
@@ -70,7 +73,7 @@ theorem isPLPath_comp_affine {x y : S} {γ : Path x y} (h : IsPLPath γ) (A : �
   rw [univ_inter, hab] at hcomp
   exact hcomp.congr fun t _ => rfl
 
-theorem IsPLPath.trans {x y z : S} {γ₁ : Path x y} {γ₂ : Path y z} (h₁ : IsPLPath γ₁)
+protected theorem IsPLPath.trans {x y z : S} {γ₁ : Path x y} {γ₂ : Path y z} (h₁ : IsPLPath γ₁)
     (h₂ : IsPLPath γ₂) : IsPLPath (γ₁.trans γ₂) := by
   have hl : IsPiecewiseAffineOn (fun t : ℝ => (((γ₁.trans γ₂).extend t : S) : E))
       (Icc 0 (1 / 2)) := by
@@ -234,7 +237,7 @@ section Main
 
 theorem forall_mem_of_segmentPath {S : Set E} (x y : S) (h : segment ℝ (x : E) y ⊆ S) (t : I) :
     ((segmentPath x y h t : S) : E) ∈ segment ℝ (x : E) y :=
-  ⟨1 - t, t, one_minus_nonneg t, nonneg t, sub_add_cancel 1 (t : ℝ), rfl⟩
+  ⟨1 - t, t, one_sub_nonneg t, nonneg t, sub_add_cancel 1 (t : ℝ), rfl⟩
 
 omit [NormedSpace ℝ E] in
 theorem forall_mem_trans {S : Set E} {x y z : S} (α : Path x y) (β : Path y z) {C : Set E}

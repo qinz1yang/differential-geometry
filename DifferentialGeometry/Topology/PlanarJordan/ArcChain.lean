@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.VertexArcs
-import DifferentialGeometry.External.Schoenflies.SimpleArc
-import DifferentialGeometry.External.Schoenflies.MatchedArc
+module
+
+public import DifferentialGeometry.External.Schoenflies.MatchedArc
+public import DifferentialGeometry.Topology.PlanarJordan.VertexArcs
+
+public section
 
 open Set
 

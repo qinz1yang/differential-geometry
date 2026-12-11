@@ -1,19 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
+module
 
-/-!
-# The transverse shift of a geodesic and its Gauss lemma (S-SHIFT2)
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussLemma
 
-For a point `p` of the tangent bundle and a vector field `ξ` along the geodesic `γ t = π φ_t(p)`,
-the transverse shift is `α(t, h) = π φ_h(γ t, ξ t)` (`transverseShift`; it equals
-`exp_{γ t}(h ξ t)` on the flow domain), and `G(t, h) = |∂ₜα|²` is its transverse speed
-(`transverseSpeedSq`).
-
-* `hasDerivAt_gauss_pairing_curve`: for a `C^r` curve `c` in the tangent bundle along which
-  `|c|_g = 1`, the pairing of `∂ₕ` with `∂ₛ` of `(s, h) ↦ π φ_h(c s)` is constant in `h` (the chart
-  kernel `MetricKoszul.hasDerivAt_gauss_chart` with a moving base point).
-* `inner_transverseShift_gauss`: if `ξ` is a unit field orthogonal to `γ'` and `t ↦ (γ t, ξ t)` is
-  differentiable at `t₀`, then `⟨∂ₕα, ∂ₜα⟩(t₀, h) = 0` for every `h`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,19 +11,17 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The transverse shift `α(t, h) = π φ_h(γ t, ξ t)` of the geodesic `γ t = π φ_t(p)` along `ξ`. -/
 def transverseShift {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : TangentBundle I M)
     (ξ : ℝ → E) (z : ℝ × ℝ) : M :=
   (g.geodesicFlow (⟨(g.geodesicFlow p z.1).proj, ξ z.1⟩ : TangentBundle I M) z.2).proj
 
-/-- The transverse speed `G(t, h) = |∂ₜ α(t, h)|²_g` of the transverse shift. -/
 def transverseSpeedSq {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : TangentBundle I M)
     (ξ : ℝ → E) (z : ℝ × ℝ) : ℝ :=
@@ -43,7 +30,6 @@ def transverseSpeedSq {n : ℕ∞ω}
     (mfderiv 𝓘(ℝ, ℝ) I (fun s => transverseShift g p ξ (s, z.2)) z.1 1)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-/-- Translating the parameter of a curve does not change its velocity. -/
 theorem mfderiv_comp_const_add_apply {f : ℝ → M} {s₀ : ℝ}
     (hf : MDifferentiableAt 𝓘(ℝ, ℝ) I f s₀) :
     mfderiv 𝓘(ℝ, ℝ) I (fun s => f (s₀ + s)) 0 1 = mfderiv 𝓘(ℝ, ℝ) I f s₀ 1 := by
@@ -63,7 +49,47 @@ theorem mfderiv_comp_const_add_apply {f : ℝ → M} {s₀ : ℝ}
 variable [T2Space M] {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
-/-- **Gauss pairing along a moving base point.** -/
+omit [FiniteDimensional ℝ E] [T2Space M] in
+private theorem gauss_pairing_eq_chart (hr1 : 1 ≤ r)
+    {Φ : ℝ × ℝ → TangentBundle I M} {q₀ : TangentBundle I M} {t : ℝ}
+    (hΦc : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I.tangent r Φ ((0 : ℝ), t))
+    (htsrc : (Φ ((0 : ℝ), t)).proj ∈ (chartAt H q₀.proj).source)
+    (htd : DifferentiableAt ℝ (fun p => extChartAt I.tangent q₀ (Φ p)) ((0 : ℝ), t)) :
+    g.inner (Φ (0, t)).proj (Φ (0, t)).snd
+        (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ (s, t)).proj) 0 1) =
+      g.chartInner q₀.proj (extChartAt I.tangent q₀ (Φ (0, t))).1
+        (extChartAt I.tangent q₀ (Φ (0, t))).2
+        (fderiv ℝ (fun p => extChartAt I.tangent q₀ (Φ p)) (0, t) (1, 0)).1 := by
+  set Z : ℝ × ℝ → E × E := fun p => extChartAt I.tangent q₀ (Φ p) with hZdef
+  have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ (s, t)).proj) 0 := by
+    have h1 : ContMDiffAt 𝓘(ℝ, ℝ) I r (fun s : ℝ => (Φ (s, t)).proj) 0 :=
+      (Bundle.contMDiff_proj (TangentSpace I)).contMDiffAt.comp 0
+        (hΦc.comp 0 ((contDiff_id.prodMk contDiff_const).contMDiff.contMDiffAt))
+    exact h1.mdifferentiableAt (by exact_mod_cast (zero_lt_one.trans_le hr1).ne')
+  have hV := Bundle.ContMDiffRiemannianMetric.hasDerivAt_chart_comp_curve hγ htsrc
+  have hV' : HasDerivAt (fun s : ℝ => extChartAt I q₀.proj (Φ (s, t)).proj)
+      (fderiv ℝ Z ((0 : ℝ), t) ((1 : ℝ), (0 : ℝ))).1 0 := by
+    have h := (ContinuousLinearMap.fst ℝ E E).hasFDerivAt.comp_hasDerivAt 0
+      (htd.hasFDerivAt.comp_hasDerivAt 0
+        ((hasDerivAt_id (0 : ℝ)).prodMk (hasDerivAt_const (0 : ℝ) t)))
+    have hfun : (fun s : ℝ => extChartAt I q₀.proj (Φ (s, t)).proj) =
+        ⇑(ContinuousLinearMap.fst ℝ E E) ∘ Z ∘ fun s : ℝ => (id s, t) := by
+      funext s
+      exact (TangentBundle.extChartAt_tangent_apply_fst q₀ (p := Φ (s, t))).symm
+    rw [hfun]
+    exact h
+  have hVeq := hV.unique hV'
+  have h1 := TangentBundle.extChartAt_tangent_apply_fst q₀ (p := Φ ((0 : ℝ), t))
+  have h2 := TangentBundle.extChartAt_tangent_apply_snd q₀ (p := Φ ((0 : ℝ), t)) htsrc
+  rw [TangentBundle.continuousLinearMapAt_trivializationAt htsrc] at h2
+  change g.inner (Φ (0, t)).proj (Φ (0, t)).snd
+      (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ (s, t)).proj) 0 1) =
+    g.chartInner q₀.proj (Z (0, t)).1 (Z (0, t)).2 (fderiv ℝ Z (0, t) (1, 0)).1
+  rw [g.inner_eq_chartInner htsrc, ← hVeq]
+  simp only [hZdef]
+  rw [h1, h2]
+  rfl
+
 theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle I M}
     (hc : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r c 0) (hdom : g.geodesicFlowDomain = univ)
     (hspeed : ∀ᶠ s in 𝓝 (0 : ℝ), g.inner (c s).proj (c s).snd (c s).snd = 1) (t₀ : ℝ) :
@@ -74,7 +100,7 @@ theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle
     IsCoercive.continuousDualEquivOfFiniteDimensional
   have hmem : ∀ q : TangentBundle I M × ℝ, q ∈ g.geodesicFlowDomain := fun q => by
     rw [hdom]; exact mem_univ q
-  set Φ : ℝ × ℝ → TangentBundle I M := fun p => g.geodesicFlow (c p.1) p.2 with hΦ
+  set Φ : ℝ × ℝ → TangentBundle I M := fun p => g.geodesicFlow (c p.1) p.2
   have hΦc : ∀ t : ℝ, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I.tangent r Φ (0, t) := by
     intro t
     have h1 : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I.tangent r (fun p : ℝ × ℝ => c p.1) (0, t) :=
@@ -85,7 +111,7 @@ theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle
       h1.prodMk (contDiff_snd.contMDiff.contMDiffAt)
     exact ((g.contMDiffOn_geodesicFlow hr1).contMDiffAt
       ((g.isOpen_geodesicFlowDomain hr1).mem_nhds (hmem _))).comp ((0 : ℝ), t) hin
-  set q₀ := Φ (0, t₀) with hq₀
+  set q₀ := Φ (0, t₀)
   set Z : ℝ × ℝ → E × E := fun p => extChartAt I.tangent q₀ (Φ p) with hZdef
   have hprojc : ContinuousAt (fun p => (Φ p).proj) ((0 : ℝ), t₀) :=
     (FiberBundle.continuous_proj E (TangentSpace I : M → Type _)).continuousAt.comp
@@ -98,7 +124,7 @@ theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle
   have hZ : ContDiffAt ℝ 2 Z ((0 : ℝ), t₀) :=
     (contMDiffAt_iff_contDiffAt.mp hZr).of_le (WithTop.coe_le_coe.mpr hr)
   have hflow : ∀ᶠ p in 𝓝 ((0 : ℝ), t₀), HasDerivAt (fun t => Z (p.1, t))
-      (DifferentialGeometry.MetricKoszul.metricSpray (g.chartInner q₀.proj) (Z p)) p.2 := by
+      (DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.metricSpray (g.chartInner q₀.proj) (Z p)) p.2 := by
     filter_upwards [hsrc] with p hp
     exact g.hasDerivAt_geodesicFlow_chart hr1 (hmem _) q₀ hp
   have hZ01 : (Z ((0 : ℝ), t₀)).1 = extChartAt I q₀.proj q₀.proj :=
@@ -128,7 +154,7 @@ theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle
     rw [← hread _ hs]
     rw [g.inner_geodesicFlow_eq hr1 _ _ (hmem _)]
     exact hs1
-  have hker := DifferentialGeometry.MetricKoszul.hasDerivAt_gauss_chart hZ hflow hB
+  have hker := DifferentialGeometry.MetricSpray.hasDerivAt_inner_velocity_variation hZ hflow hB
     (g.isCoercive_chartInner q₀.proj htarget) (fun a b => g.chartInner_symm q₀.proj _ a b)
     hspeedZ (hasDerivAt_const (0 : ℝ) (1 : ℝ))
   rw [zero_div] at hker
@@ -139,36 +165,8 @@ theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle
     (hZ.eventually (by simp)).mono fun p hp => hp.differentiableAt (by simp)
   filter_upwards [hslice_t.eventually (hsrc.and hZd)] with t ht
   obtain ⟨htsrc, htd⟩ := ht
-  have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ (s, t)).proj) 0 := by
-    have h1 : ContMDiffAt 𝓘(ℝ, ℝ) I r (fun s : ℝ => (Φ (s, t)).proj) 0 :=
-      (Bundle.contMDiff_proj (TangentSpace I)).contMDiffAt.comp 0
-        ((hΦc t).comp 0 ((contDiff_id.prodMk contDiff_const).contMDiff.contMDiffAt))
-    exact h1.mdifferentiableAt (by exact_mod_cast (zero_lt_one.trans_le hr1).ne')
-  have hV := Bundle.ContMDiffRiemannianMetric.hasDerivAt_chart_comp_curve hγ htsrc
-  have hV' : HasDerivAt (fun s : ℝ => extChartAt I q₀.proj (Φ (s, t)).proj)
-      (fderiv ℝ Z ((0 : ℝ), t) ((1 : ℝ), (0 : ℝ))).1 0 := by
-    have h := (ContinuousLinearMap.fst ℝ E E).hasFDerivAt.comp_hasDerivAt 0
-      (htd.hasFDerivAt.comp_hasDerivAt 0
-        ((hasDerivAt_id (0 : ℝ)).prodMk (hasDerivAt_const (0 : ℝ) t)))
-    have hfun : (fun s : ℝ => extChartAt I q₀.proj (Φ (s, t)).proj) =
-        ⇑(ContinuousLinearMap.fst ℝ E E) ∘ Z ∘ fun s : ℝ => (id s, t) := by
-      funext s
-      exact (TangentBundle.extChartAt_tangent_apply_fst q₀ (p := Φ (s, t))).symm
-    rw [hfun]
-    exact h
-  have hVeq := hV.unique hV'
-  have h1 := TangentBundle.extChartAt_tangent_apply_fst q₀ (p := Φ ((0 : ℝ), t))
-  have h2 := TangentBundle.extChartAt_tangent_apply_snd q₀ (p := Φ ((0 : ℝ), t)) htsrc
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt htsrc] at h2
-  change g.inner (Φ (0, t)).proj (Φ (0, t)).snd
-      (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ (s, t)).proj) 0 1) =
-    g.chartInner q₀.proj (Z (0, t)).1 (Z (0, t)).2 (fderiv ℝ Z (0, t) (1, 0)).1
-  rw [g.inner_eq_chartInner htsrc, ← hVeq]
-  simp only [hZdef]
-  rw [h1, h2]
-  rfl
+  exact gauss_pairing_eq_chart g hr1 (hΦc t) htsrc htd
 
-/-- **Gauss lemma for the transverse shift.** -/
 theorem inner_transverseShift_gauss (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain = univ)
     (p : TangentBundle I M) {ξ : ℝ → E} {t₀ : ℝ}
     (hV : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
@@ -181,7 +179,7 @@ theorem inner_transverseShift_gauss (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain 
   have hr1 : 1 ≤ r := le_trans (by norm_num) hr
   have hmem : ∀ q : TangentBundle I M × ℝ, q ∈ g.geodesicFlowDomain := fun q => by
     rw [hdom]; exact mem_univ q
-  set V : ℝ → TangentBundle I M := fun t => ⟨(g.geodesicFlow p t).proj, ξ t⟩ with hVdef
+  set V : ℝ → TangentBundle I M := fun t => ⟨(g.geodesicFlow p t).proj, ξ t⟩
   set c : ℝ → TangentBundle I M := fun s => V (t₀ + s) with hcdef
   have hc : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r c 0 := by
     have htr : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) r (fun s : ℝ => t₀ + s) 0 :=
@@ -194,13 +192,11 @@ theorem inner_transverseShift_gauss (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain 
         tendsto_const_nhds.add tendsto_id
       rwa [add_zero] at h
     exact htend.eventually hunit
-  -- the pairing is constant in `h`
   set P : ℝ → ℝ := fun h => g.inner (g.geodesicFlow (c 0) h).proj (g.geodesicFlow (c 0) h).snd
     (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => (g.geodesicFlow (c s) h).proj) 0 1) with hP
   have hPd : ∀ h, HasDerivAt P 0 h := fun h => hasDerivAt_gauss_pairing_curve g hr hc hdom hspeed h
   have hconst : P h = P 0 := is_const_of_deriv_eq_zero (f := P)
     (fun h => (hPd h).differentiableAt) (fun h => (hPd h).deriv) h 0
-  -- the value at `h = 0`
   have hP0 : P 0 = 0 := by
     have hfun : (fun s : ℝ => (g.geodesicFlow (c s) 0).proj) =
         fun s => (g.geodesicFlow p (t₀ + s)).proj := by
@@ -232,7 +228,6 @@ theorem inner_transverseShift_gauss (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain 
       _ = g.inner (g.geodesicFlow (c 0) 0).proj (g.geodesicFlow (c 0) 0).snd
           (g.geodesicFlow p t₀).snd := hkey2 _ _ _ _ (htr.trans hvel)
       _ = 0 := by rw [hbase]; exact hperp
-  -- identification with the transverse shift
   have hαd : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun s => transverseShift g p ξ (s, h)) t₀ := by
     have hin : ContMDiffAt 𝓘(ℝ, ℝ) (I.tangent.prod 𝓘(ℝ, ℝ)) r (fun s : ℝ => (V s, h)) t₀ :=
       hV.prodMk contMDiffAt_const
@@ -250,4 +245,4 @@ theorem inner_transverseShift_gauss (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain 
   rw [← hid]
   exact hfinal
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

@@ -1,18 +1,19 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
+module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
 
+public section
 
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Function
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Bundle Manifold ContDiff Topology ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
 
 theorem diskMapCovariantPartial_comp_conj_one (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z : ℂ) :
@@ -25,9 +26,6 @@ theorem diskMapCovariantPartial_comp_conj_one (g : SmoothRiemannianMetric 𝓘(�
   congr 1 <;> funext t
   · exact congrArg U (hc t)
   · exact congrArg (fun w : ℂ => (diskMapPartial U w 1 : E)) (hc t)
-
-
-
 
 theorem diskMapCovariantPartial_comp_conj_I (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z : ℂ) :
@@ -48,12 +46,10 @@ theorem diskMapCovariantPartial_comp_conj_I (g : SmoothRiemannianMetric 𝓘(ℝ
         (-1 : ℝ) • diskMapPartial U (conj z + ((-1 : ℝ) * t) • Complex.I) Complex.I
       rw [neg_one_smul]
       exact congrArg (fun w : ℂ => -(diskMapPartial U w Complex.I : E)) (hc t)
-  rw [he, covDerivAlong_smul, covDeriv_comp_mul]
+  rw [he, Connection.ParallelTransport.Derivative.covDerivAlong_smul, Connection.ParallelTransport.Derivative.covDeriv_comp_mul]
   simp only [neg_smul, one_smul, neg_neg]
   change (covDerivAlong g γ V ((-1 : ℝ) * 0) : E) = covDerivAlong g γ V 0
   exact congrArg (fun t : ℝ => (covDerivAlong g γ V t : E)) (mul_zero (-1 : ℝ))
-
-
 
 theorem diskMapTension_comp_conj (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z : ℂ) :

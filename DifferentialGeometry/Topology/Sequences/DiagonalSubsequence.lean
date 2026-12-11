@@ -1,10 +1,14 @@
-import Mathlib.Order.Monotone.Basic
-import Mathlib.Data.Set.Function
-import Mathlib.Tactic
+module
+
+public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Data.Set.Function
+public import Mathlib.Tactic
+
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology.Sequences
 
 theorem exists_strictMono_diagonal_of_nested_ranges
     (q : ℕ → ℕ → ℕ) (hq : ∀ n, StrictMono (q n))
@@ -34,4 +38,4 @@ theorem exists_strictMono_diagonal_of_nested_ranges
   rw [hr i, hr j]
   exact hd (Nat.add_lt_add_left hij n)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology.Sequences

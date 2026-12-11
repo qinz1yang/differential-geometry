@@ -1,9 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.SmallErrorKleinerLott
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.SmallErrorKleinerLott
+public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+
+public section
 
 set_option autoImplicit false
 
-
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {Aᵢ A Bᵢ B E : Type*} [MetricSpace Aᵢ] [MetricSpace A]
 variable [MetricSpace Bᵢ] [MetricSpace B] [MetricSpace E]
@@ -54,7 +60,7 @@ theorem exists_factor_transfer_kleinerLott_approximation {τ : ℝ}
     (h : PointedBallApprox bᵢ b (8 * (τ⁻¹ + 2)) ε)
     (H : WithLp 2 (E × B) ≃ᵢ A) (hH : H (WithLp.toLp 2 (u, b)) = a)
     (hτ : 0 < τ) (hτone : τ < 1) (hε : ε < τ / 100) :
-    ∃ F : KleinerLottApprox (WithLp.toLp 2 (u, bᵢ)) aᵢ τ,
+    ∃ F : KleinerLottApproximation.KleinerLottApprox (WithLp.toLp 2 (u, bᵢ)) aᵢ τ,
       ∀ x : BallCarrier (WithLp.toLp 2 (u, bᵢ)) (2 * (τ⁻¹ + 2)),
         dist (F.toFun x.val) aᵢ ≤ 8 * (τ⁻¹ + 2) ∧
         ∀ (hx : dist (F.toFun x.val) aᵢ ≤ 8 * (τ⁻¹ + 2))
@@ -70,4 +76,4 @@ theorem exists_factor_transfer_kleinerLott_approximation {τ : ℝ}
   intro x
   simpa only [F.toKleinerLottOfSmallError_apply hτ hτone hR herror x.val x.property] using hF x
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -3,15 +3,19 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.BicollaredComplement
-import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.Collar.Bicollar.BicollaredComplement
+public import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
+
+@[expose] public section
 
 open Set Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 private noncomputable def intervalExpansion : Icc (-1 : ℝ) 1 ≃ₜ Icc (-1 : ℝ) 1 where
   toFun t := ⟨min ((3 * t + 1) / 2) ((t + 1) / 2), by
@@ -145,7 +149,7 @@ private theorem exists_homeomorph_outward (c : TwoSidedCollar e) {N : Set X}
     · left
       rwa [hHfix y hyW]
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 namespace DifferentialGeometry.Topology
 
@@ -173,7 +177,7 @@ theorem IsBicollared.exists_thickening_fixed_on_closed {N A U : Set X}
     · simp only [Subtype.range_coe, union_empty]
     · exact disjoint_empty _
   obtain ⟨g, hgd, hgside⟩ := d.exists_outward_collar_of_frontier_zero hregular hdfront
-  obtain ⟨H, hHN, hHsub, hHfix⟩ := ThreeManifold.TwoSidedCollar.exists_homeomorph_outward g
+  obtain ⟨H, hHN, hHsub, hHfix⟩ := VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.exists_homeomorph_outward g
     (by rw [Subtype.range_coe]) hgside
   refine ⟨H '' N, hHsub.trans (union_subset hNU ((hgd.trans hdU).trans sdiff_subset)),
     hHN, H.image N, ?_⟩

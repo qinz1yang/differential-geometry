@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+
+public section
 
 noncomputable section
 
@@ -61,7 +65,7 @@ theorem eventually_mvfderiv_eq_zero_of_compactExhaustion
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M]
   [MeasurableSpace M] [BorelSpace M]
 
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Operator
 
 theorem tendsto_integral_normSq0S_differential_mul_of_compactExhaustion
     (K : CompactExhaustion M) (g : SmoothRiemannianMetric I M)

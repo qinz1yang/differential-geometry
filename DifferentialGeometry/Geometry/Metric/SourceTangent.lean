@@ -1,9 +1,11 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Add
+module
 
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
 
+public section
 
 noncomputable section
 
@@ -19,7 +21,6 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 set_option backward.isDefEq.respectTransparency false in
 
-
 theorem continuousOn_source_tangentMap {r : V → M} {U : Set V} (hU : IsOpen U)
     (hr : ContMDiffOn 𝓘(ℝ, V) I 1 r U) :
     ContinuousOn (fun p : V × V =>
@@ -28,7 +29,7 @@ theorem continuousOn_source_tangentMap {r : V → M} {U : Set V} (hU : IsOpen U)
   have hv : Continuous (fun p : V × V =>
       (TotalSpace.mk' V p.1 p.2 : TangentBundle 𝓘(ℝ, V) V)) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, V)).symm.continuous
-  apply (htr.comp hv.continuousOn (fun p hp => hp.1)).congr
+  apply (htr.comp hv.continuousOn Set.mapsTo_fst_prod).congr
   intro p hp
   dsimp only [comp_apply, tangentMapWithin]
   rw [mfderivWithin_of_mem_nhds (hU.mem_nhds hp.1)]

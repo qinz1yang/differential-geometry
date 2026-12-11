@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNaturalityCross
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
-import DifferentialGeometry.Geometry.Operator.Pullback
-import DifferentialGeometry.Geometry.Operator.Product
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNaturalityCross
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
+public import DifferentialGeometry.Geometry.Operator.Product
+public import DifferentialGeometry.Geometry.Operator.Pullback
+
+public section
 
 set_option autoImplicit false
 
@@ -59,11 +62,11 @@ theorem gradientRicciSoliton_pullbackCross
     (h : gradientRicciSoliton (I := J) g f σ)
     (Φ : M ≃ₘ⟮I, J⟯ N) :
     gradientRicciSoliton (I := I)
-      (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ)
       (f.comp Φ.toContMDiffMap) σ := by
   intro x v w
   rw [Curvature.ricciTensor_pullbackCross, Operator.hessFun_pullbackCross,
-    Diffeomorph.pullbackMetricCross_inner]
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   exact h (Φ x) (mfderiv I J (Φ : M → N) x v)
     (mfderiv I J (Φ : M → N) x w)
 
@@ -75,8 +78,8 @@ theorem gradientRicciSoliton_localPullMetric
     (hPhi : IsLocalDiffeomorph I J ∞ Phi) :
     gradientRicciSoliton (I := I) (localPullMetric g Phi hPhi)
       (f.comp ⟨Phi, hPhi.contMDiff⟩) sigma := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  let _ : CompleteSpace F := FiniteDimensional.complete Real F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace Real F
   intro x v w
   change ricciTensor (localPullMetric g Phi hPhi) x v w +
     hessFun (localPullMetric g Phi hPhi) (f ∘ Phi) x v w =
@@ -95,8 +98,8 @@ theorem gradientRicciSoliton_of_surjective_localPullMetric
     (hpull : localPullMetric (I := I) (J := J) g Phi hPhi = h)
     (hpotential : ∀ x : M, Fpot x = f (Phi x)) :
     gradientRicciSoliton (I := J) g f sigma := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  let _ : CompleteSpace F := FiniteDimensional.complete Real F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace Real F
   have hpotentialEq : (Fpot : M → Real) = f ∘ Phi :=
     funext hpotential
   intro y a b

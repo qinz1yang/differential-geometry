@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Local.FiniteSetEuler
-import DifferentialGeometry.Topology.Homology.Local.Graded
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.FiniteSetEuler
+public import DifferentialGeometry.Topology.Homology.Local.Graded
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +17,6 @@ variable {n : ℕ} {H M : Type} [TopologicalSpace H] [TopologicalSpace M]
   (Z : Set M) (hZ : Z.Finite) (hI : ∀ p ∈ Z, I.IsInteriorPoint p)
 include hZ hI
 
-
 theorem isZero_finitePunctureManifold_interior_of_gt (q : ℕ) (hq : n < q) :
     IsZero (relativeHomology (TopCat.of M) Zᶜ R q) :=
   isZero_relativeHomology_finitePuncture (TopCat.of M) Z R hZ q
@@ -22,11 +25,10 @@ theorem isZero_finitePunctureManifold_interior_of_gt (q : ℕ) (hq : n < q) :
 variable (k : Type) [Field k]
 
 theorem finiteHomologyType_finitePunctureManifold_interior :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of M) Zᶜ (ModuleCat.of k k)) :=
   finiteHomologyType_finitePuncture (TopCat.of M) Z hZ k
     (fun p => finiteHomologyType_localManifold_interior k I p.val (hI p.val p.property))
-
 
 theorem relativeEulerChar_finitePunctureManifold_interior :
     relativeEulerChar (TopCat.of M) Zᶜ k = (Nat.card Z : ℤ) * (-1 : ℤ)^n := by
@@ -45,7 +47,6 @@ variable {n : ℕ} [hn : NeZero n] {M : Type} [TopologicalSpace M]
   (Z : Set M) (hZ : Z.Finite)
 include hZ hM hn
 
-
 theorem isZero_finitePunctureManifold_of_gt (q : ℕ) (hq : n < q) :
     IsZero (relativeHomology (TopCat.of M) Zᶜ R q) :=
   isZero_relativeHomology_finitePuncture (TopCat.of M) Z R hZ q
@@ -54,7 +55,7 @@ theorem isZero_finitePunctureManifold_of_gt (q : ℕ) (hq : n < q) :
 variable (k : Type) [Field k]
 
 theorem finiteHomologyType_finitePunctureManifold :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of M) Zᶜ (ModuleCat.of k k)) := by
   apply finiteHomologyType_finitePuncture (TopCat.of M) Z hZ k
   intro p
@@ -67,7 +68,7 @@ theorem relativeEulerChar_finitePunctureManifold :
     relativeEulerChar (TopCat.of M) Zᶜ k =
       ∑ᶠ p : Z, if (𝓡∂ n).IsInteriorPoint p.val then (-1 : ℤ)^n else 0 := by
   classical
-  have hlocal (p : Z) : DifferentialGeometry.HomologicalComplex.finiteHomologyType
+  have hlocal (p : Z) : DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of M) ({p.val}ᶜ : Set M) (ModuleCat.of k k)) := by
     rcases (𝓡∂ n).isInteriorPoint_or_isBoundaryPoint p.val with hi | hb
     · exact finiteHomologyType_localManifold_interior k (𝓡∂ n) p.val hi

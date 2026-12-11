@@ -1,12 +1,18 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+
+@[expose] public section
+
+
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle
 open scoped BigOperators
@@ -81,4 +87,4 @@ theorem covDerivComp_joint
       (hA (Function.update (Fin.tail n) s p))
   simpa [covDerivStepComp, frameDirectionalDerivatives] using hext.sub hsum
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Connection

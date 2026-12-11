@@ -1,14 +1,18 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+
+public section
 
 section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem MapCInfConvergenceOnCompacts.congr_eventually_locally
+theorem congr_eventually_locally
     {U : Set E} {Φ Φ' : ℕ → E → F} {Φinf Φ'inf : E → F}
     (h : MapCInfConvergenceOnCompacts U Φ Φinf)
     (hΦ : ∀ K, IsCompact K → K ⊆ U →
@@ -22,8 +26,7 @@ theorem MapCInfConvergenceOnCompacts.congr_eventually_locally
     fun L hL hLW q => h L hL (hLW.trans hWU) q
   exact (hconv.congr_eventually hW hΦW (hΦinf.mono hWU)) K hK hKW p
 
-end DifferentialGeometry.CheegerGromovCompactness
-
+end DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
 
 end
 
@@ -32,12 +35,12 @@ section
 set_option autoImplicit false
 open Filter
 open scoped Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem MapCInfConvergenceOnCompacts.congr_eventually_germ
+theorem congr_eventually_germ
     {U : Set E} {Φ Φ' : ℕ → E → F} {Φinf Φ'inf : E → F}
     (h : MapCInfConvergenceOnCompacts U Φ Φinf)
     (hΦ : ∀ K, IsCompact K → K ⊆ U →
@@ -56,7 +59,6 @@ theorem MapCInfConvergenceOnCompacts.congr_eventually_germ
   rw [hval]
   exact hk0 k ((Nat.le_max_left k0 N).trans hk) r hr z hz
 
-end DifferentialGeometry.CheegerGromovCompactness
-
+end DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
 
 end

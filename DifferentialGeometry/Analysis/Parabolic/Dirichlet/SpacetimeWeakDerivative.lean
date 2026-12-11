@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProduct
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProduct
+
+public section
 
 noncomputable section
 
@@ -9,8 +13,7 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -21,9 +24,6 @@ variable {M : Type*} [TopologicalSpace M]
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
-
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem integral_dirichletLocalSpacetimeLp_fderiv
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -55,7 +55,7 @@ theorem eLpNorm_diffQuot_dirichletLocalSpacetimeLp_le
     (hΩ''c : IsCompact (closure Ω''))
     {Z : Type*} [MeasurableSpace Z] (μ : Measure Z)
     (u : Lp (H1ComplDirichlet q) 2 μ) (k : Fin (Module.finrank ℝ EuN))
-    {h0 : ℝ} (hh0 : 0 < h0) (hthick : Metric.cthickening h0 (closure Ω'') ⊆ Ω')
+    {h0 : ℝ} (hthick : Metric.cthickening h0 (closure Ω'') ⊆ Ω')
     {h : ℝ} (hh : |h| ≤ h0) :
     let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) μ u
@@ -66,7 +66,6 @@ theorem eLpNorm_diffQuot_dirichletLocalSpacetimeLp_le
   apply Sobolev.eLpNorm_spatial_diffQuot_le_eLpNorm_weakPartial_local hΩ hΩ' hΩ'' hΩ'c
     hΩ'Ω hΩ''c μ
   · exact hasWeakPartialDeriv_dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs μ k u
-  · exact hh0
   · exact hthick
   · exact hh
 

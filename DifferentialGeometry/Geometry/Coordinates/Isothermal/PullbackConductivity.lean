@@ -1,10 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients
-import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackBeltrami
-import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.StreamFunction
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncritical
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncritical
+public import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackBeltrami
+
+@[expose] public section
 
 section
 
@@ -14,9 +13,9 @@ open scoped ContDiff Topology Manifold ENNReal
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -109,7 +108,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -182,7 +181,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

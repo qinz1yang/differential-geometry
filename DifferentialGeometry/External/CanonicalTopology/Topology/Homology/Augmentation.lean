@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
+
+@[expose] public section
 
 /-! # Explicit augmentation of the original integral singular chains -/
 

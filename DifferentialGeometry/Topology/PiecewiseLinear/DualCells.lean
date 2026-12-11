@@ -3,7 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
+module
+
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells.Defs
+
+public section
 
 open Set Topology
 
@@ -13,42 +20,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem mem_faces_of_mem_openSimplex_of_mem_space {K L : Geometry.SimplicialComplex ℝ E}
     (hL : L.faces ⊆ K.faces) {s : Finset E} (hs : s ∈ K.faces) {x : E}
-    (hxs : x ∈ openSimplex s) (hxL : x ∈ L.space) : s ∈ L.faces := by
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxL : x ∈ L.space) : s ∈ L.faces := by
   obtain ⟨t, ht, hxt⟩ := L.mem_space_iff.mp hxL
   exact L.down_closed ht (face_subset_of_mem_openSimplex_of_mem_convexHull K hs (hL ht) hxs hxt)
     (K.nonempty_of_mem_faces hs)
-
-open Classical in
-theorem IsFlag.eq_of_image_centroid_eq {K : Geometry.SimplicialComplex ℝ E}
-    {d d' : Finset (Finset E)} (hd : IsFlag K d) (hd' : IsFlag K d')
-    (h : (d.image fun s => s.centroid ℝ id) = d'.image fun s => s.centroid ℝ id) : d = d' := by
-  classical
-  apply Finset.Subset.antisymm
-  · intro s hs
-    have hcs : s.centroid ℝ id ∈ d'.image (fun s => s.centroid ℝ id) :=
-      h ▸ Finset.mem_image_of_mem _ hs
-    obtain ⟨t, ht, hts⟩ := Finset.mem_image.mp hcs
-    have heq := injOn_faces_of_mem_openSimplex K (centroid_mem_openSimplex_of_mem_faces K)
-      (hd'.mem_faces ht) (hd.mem_faces hs) hts
-    exact heq ▸ ht
-  · intro s hs
-    have hcs : s.centroid ℝ id ∈ d.image (fun s => s.centroid ℝ id) :=
-      h.symm ▸ Finset.mem_image_of_mem _ hs
-    obtain ⟨t, ht, hts⟩ := Finset.mem_image.mp hcs
-    have heq := injOn_faces_of_mem_openSimplex K (centroid_mem_openSimplex_of_mem_faces K)
-      (hd.mem_faces ht) (hd'.mem_faces hs) hts
-    exact heq ▸ ht
-
-open Classical in
-theorem isConeBase_upperLink (K : Geometry.SimplicialComplex ℝ E) {e : Finset E}
-    (he : e ∈ K.faces) : IsConeBase (e.centroid ℝ id) (upperLink K e) :=
-  (isConeBase_geometricLink (barycentricSubdivision K)).of_faces_subset
-    (upperLink_faces_subset_geometricLink K he)
-
-open Classical in
-noncomputable def dualCell (K : Geometry.SimplicialComplex ℝ E) (e : Finset E)
-    (he : e ∈ K.faces) : Geometry.SimplicialComplex ℝ E :=
-  coneComplex (isConeBase_upperLink K he)
 
 open Classical in
 theorem IsFlag.insert_of_subset {K : Geometry.SimplicialComplex ℝ E}
@@ -172,8 +147,7 @@ theorem closedStar_barycentricSubdivision_eq_dualCell (K : Geometry.SimplicialCo
   apply Subset.antisymm
   · intro x hx
     obtain ⟨u, ⟨hu, hvu⟩, hxu⟩ := mem_iUnion₂.mp hx
-    have hvu' := mem_of_mem_convexHull_of_singleton_mem (barycentricSubdivision K)
-      ((barycentricSubdivision_isSubdivision K).singleton_mem hv) hu hvu
+    have hvu' := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := (barycentricSubdivision K)) ((barycentricSubdivision_isSubdivision K).singleton_mem hv) hu).mp hvu
     obtain ⟨d, hd, hne, himage⟩ := hu
     obtain ⟨s, hs, hcs⟩ := Finset.mem_image.mp (himage ▸ hvu')
     have hseq : s = {v} := injOn_faces_of_mem_openSimplex K
@@ -264,7 +238,7 @@ theorem eq_centroid_of_mem_dualCell_of_mem_convexHull (K : Geometry.SimplicialCo
     rw [hte]
     exact mem_singleton _
   simpa only [convexHull_singleton, mem_singleton_iff] using
-    convexHull_mono himg (openSimplex_subset_convexHull _ hxu)
+    convexHull_mono himg (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu)
 
 open Classical in
 theorem dualCell_space_inter (K L : Geometry.SimplicialComplex ℝ E)
@@ -297,11 +271,6 @@ theorem IsCombinatorialManifold.isPLBall_dualCell [FiniteDimensional ℝ E] {n :
   classical
   have := (upperLink_faces_finite K e).to_subtype
   exact (isConeBase_upperLink K he).isPLBall_of_isPLSphere (hK.isPLSphere_upperLink K he hcard hk)
-
-open Classical in
-noncomputable def splittingDisk (K : Geometry.SimplicialComplex ℝ E) (e : Finset E)
-    (he : e ∈ K.faces) : Geometry.SimplicialComplex ℝ E :=
-  starComplex (barycentricSubdivision (dualCell K e he)) (e.centroid ℝ id)
 
 open Classical in
 theorem splittingDisk_space (K : Geometry.SimplicialComplex ℝ E) {e : Finset E}
@@ -346,7 +315,7 @@ theorem centroid_mem_splittingDisk_space (K : Geometry.SimplicialComplex ℝ E) 
     (he : e ∈ K.faces) : e.centroid ℝ id ∈ (splittingDisk K e he).space := by
   classical
   rw [splittingDisk_space]
-  exact mem_closedStar_self _ ((barycentricSubdivision_isSubdivision (dualCell K e
+  exact mem_closedStar_of_singleton_mem _ ((barycentricSubdivision_isSubdivision (dualCell K e
       he)).singleton_mem
     (singleton_centroid_mem_dualCell K he))
 
@@ -387,11 +356,6 @@ theorem IsCombinatorialManifold.isPLBall_splittingDisk [FiniteDimensional ℝ E]
   rw [splittingDisk_space]
   exact PiecewiseLinear.isPLBall_closedStar _ (hsub.singleton_mem hvertex)
     ((isPLSphere_geometricLink_iff_of_isSubdivision hsub hvertex).mpr hlink)
-
-open Classical in
-noncomputable def graphDualCell (K L : Geometry.SimplicialComplex ℝ E) (v : E) :
-    Geometry.SimplicialComplex ℝ E :=
-  restrict (derivedNeighborhood K L) (closedStar (barycentricSubdivision K) v)
 
 open Classical in
 theorem mem_graphDualCell_faces_iff_of_flag {K : Geometry.SimplicialComplex ℝ E}
@@ -505,7 +469,7 @@ theorem mem_graphDualCell_space_of_singleton_mem (K L : Geometry.SimplicialCompl
       (singleton_centroid_mem_derivedNeighborhood_iff K L hvK').mpr
         ⟨{v}, hv, by simp only [Finset.centroid_singleton, id_eq, Finset.mem_singleton]⟩
   refine (graphDualCell K L v).convexHull_subset_space ⟨hvN, ?_⟩ (by simp)
-  simpa using mem_closedStar_self (barycentricSubdivision K) hvK'
+  simpa using mem_closedStar_of_singleton_mem (barycentricSubdivision K) hvK'
 
 open Classical in
 theorem mem_graphDualCell_space_iff_of_singleton_mem (K L : Geometry.SimplicialComplex ℝ E)
@@ -592,12 +556,24 @@ theorem graphDualCell_space_inter (K L : Geometry.SimplicialComplex ℝ E)
     have huD : u ∈ (splittingDisk K {v, w} (hL he)).faces :=
       hfaces ▸ (show u ∈ (graphDualCell K L v).faces ∩ (graphDualCell K L w).faces from ⟨huv, huw⟩)
     exact (splittingDisk K {v, w} (hL he)).convexHull_subset_space huD
-      (openSimplex_subset_convexHull _ hxu)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu)
   · intro x hx
     obtain ⟨u, hu, hxu⟩ := (splittingDisk K {v, w} (hL he)).mem_space_iff.mp hx
     have huC : u ∈ (graphDualCell K L v).faces ∩ (graphDualCell K L w).faces := hfaces.symm ▸ hu
     exact ⟨(graphDualCell K L v).convexHull_subset_space huC.1 hxu,
       (graphDualCell K L w).convexHull_subset_space huC.2 hxu⟩
+
+open Classical in
+theorem graphDualCell_space_inter_of_mem (K L : Geometry.SimplicialComplex ℝ E)
+    (hL : L.faces ⊆ K.faces) (hcard : ∀ s ∈ L.faces, s.card ≤ 2) {e : Finset E}
+    (he : e ∈ L.faces) {v w : E} (hv : v ∈ e) (hw : w ∈ e) (hvw : v ≠ w) :
+    (graphDualCell K L v).space ∩ (graphDualCell K L w).space =
+      (splittingDisk K e (hL he)).space := by
+  have hpair : ({v, w} : Finset E) = e := Finset.eq_of_subset_of_card_le
+    (Finset.insert_subset_iff.mpr ⟨hv, Finset.singleton_subset_iff.mpr hw⟩)
+    (by rw [Finset.card_pair hvw]; exact hcard e he)
+  subst hpair
+  exact graphDualCell_space_inter K L hL hcard hvw he
 
 open Classical in
 theorem pair_mem_of_mem_graphDualCell_faces (K L : Geometry.SimplicialComplex ℝ E)

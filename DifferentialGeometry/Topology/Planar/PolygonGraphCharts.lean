@@ -1,35 +1,39 @@
-import DifferentialGeometry.Topology.Planar.CornerNormalization
-import DifferentialGeometry.Analysis.Convex.TriangleComplement
-import DifferentialGeometry.Analysis.Convex.SegmentSigns
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
-import DifferentialGeometry.Topology.Diffeomorph.Graph
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Order.Interval.Set.UnorderedInterval
-import Mathlib.Tactic.Positivity
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import DifferentialGeometry.External.ClassificationOfSurfaces.PrePolygonDeletion
-import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshCrosscut
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
-import Mathlib.Analysis.Convex.Combination
-import DifferentialGeometry.External.Schoenflies.Graph.K33Land
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Topology.Order.DenselyOrdered
+module
 
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Order.Interval.Set.UnorderedInterval
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Topology.Order.DenselyOrdered
+public import DifferentialGeometry.Analysis.Convex.SegmentSigns
+public import DifferentialGeometry.Analysis.Convex.TriangleComplement
+public import DifferentialGeometry.External.ClassificationOfSurfaces.PrePolygonDeletion
+public import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshCrosscut
+public import DifferentialGeometry.Topology.Diffeomorph.Graph
+public import DifferentialGeometry.Topology.Planar.CornerNormalization
+public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+public import DifferentialGeometry.Analysis.Calculus.AffineGraph
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Convex.AffineHalfspace
+public import DifferentialGeometry.Analysis.Convex.TwoSegmentGraph
+public import DifferentialGeometry.Topology.PlanarJordan.Regions
+
+public section
 
 namespace LeanEval.Topology.ClassificationOfSurfaces.Moise
 
@@ -202,7 +206,6 @@ theorem TriangleMesh.one_edge_free_central_survivor_sides
     (M.eraseTriangle T.1).toPlaneComplex.isCompact_support.isClosed hsplit hattach).2
 
 end LeanEval.Topology.ClassificationOfSurfaces.Moise
-
 
 section
 
@@ -749,19 +752,8 @@ private theorem mem_closure_inter_pos_of_affine_zero
     (f : Plane →ᵃ[ℝ] ℝ) (v : Plane) (hfv : 0 < f v)
     {U : Set Plane} (hU : IsOpen U) {p : Plane} (hpU : p ∈ U) (hfp : f p = 0) :
     p ∈ closure (U ∩ {q | 0 < f q}) := by
-  have hzero : (0 : ℝ) ∈ closure (Set.Ioi (0 : ℝ)) := by
-    rw [closure_Ioi]
-    exact (show (0 : ℝ) ≤ 0 from le_rfl)
-  have hpImage : p ∈ closure ((AffineMap.lineMap p v) '' Set.Ioi (0 : ℝ)) := by
-    have h := mem_closure_image (f := AffineMap.lineMap p v)
-      AffineMap.lineMap_continuous.continuousAt hzero
-    simpa only [AffineMap.lineMap_apply_zero] using h
-  have hsub : (AffineMap.lineMap p v) '' Set.Ioi (0 : ℝ) ⊆ {q | 0 < f q} := by
-    rintro q ⟨t, ht, rfl⟩
-    change 0 < f (AffineMap.lineMap p v t)
-    rw [AffineMap.apply_lineMap, hfp, AffineMap.lineMap_apply_ring, mul_zero, zero_add]
-    exact mul_pos ht hfv
-  exact hU.inter_closure ⟨hpU, closure_mono hsub hpImage⟩
+  exact DifferentialGeometry.Analysis.mem_closure_inter_pos_of_affine_eq_zero
+    f hU hpU hfp hfv
 
 private theorem eq_left_of_mem_segment_of_affine_zero
     (f : Plane →ᵃ[ℝ] ℝ) (a v : Plane) (hfa : f a = 0) (hfv : f v ≠ 0)
@@ -1732,7 +1724,7 @@ section
 
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Planar
 
 private theorem exists_contDiff_glued_near_compact
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -1746,44 +1738,10 @@ private theorem exists_contDiff_glued_near_compact
     ∃ (g : E → F) (W : Set E), ContDiff ℝ ∞ g ∧ IsOpen W ∧ K ⊆ W ∧
       Set.EqOn g f₀ (W ∩ U₀) ∧ Set.EqOn g f₁ (W ∩ U₁) ∧
       Set.EqOn g f₂ (W ∩ V) := by
-  classical
-  let f : E → F := fun x => if x ∈ U₀ then f₀ x else if x ∈ U₁ then f₁ x else f₂ x
-  have he₀ : Set.EqOn f f₀ U₀ := fun x hx => by simp only [f, ite_eq_left hx]
-  have he₁ : Set.EqOn f f₁ U₁ := by
-    intro x hx
-    have hx₀ : x ∉ U₀ := fun hy => Set.disjoint_left.mp hdisj hy hx
-    simp only [f, ite_eq_right hx₀, ite_eq_left hx]
-  have he₂ : Set.EqOn f f₂ V := by
-    intro x hx
-    by_cases hx₀ : x ∈ U₀
-    · exact (he₀ hx₀).trans (h₀ ⟨hx₀, hx⟩)
-    by_cases hx₁ : x ∈ U₁
-    · exact (he₁ hx₁).trans (h₁ ⟨hx₁, hx⟩)
-    simp only [f, ite_eq_right hx₀, ite_eq_right hx₁]
-  have hf : ContDiffOn ℝ ∞ f (U₀ ∪ U₁ ∪ V) :=
-    ((hf₀.contDiffOn.congr (fun _ hx => he₀ hx)).union_of_isOpen
-      (hf₁.contDiffOn.congr (fun _ hx => he₁ hx)) hU₀ hU₁).union_of_isOpen
-        (hf₂.contDiffOn.congr (fun _ hx => he₂ hx)) (hU₀.union hU₁) hV
-  obtain ⟨χ, hχ, _, hχone, hχsupport, _⟩ :=
-    exists_bump_compact hK ((hU₀.union hU₁).union hV) hcover
-  obtain ⟨W, hW, hKW, hWone⟩ := mem_nhdsSet_iff_exists.mp hχone
-  refine ⟨fun x => χ x • f x, W,
-    contDiff_cutoff_smul ((hU₀.union hU₁).union hV) hχ hχsupport hf,
-    hW, hKW, ?_, ?_, ?_⟩
-  · intro x hx
-    change χ x • f x = f₀ x
-    rw [show χ x = 1 from hWone hx.1, one_smul]
-    exact he₀ hx.2
-  · intro x hx
-    change χ x • f x = f₁ x
-    rw [show χ x = 1 from hWone hx.1, one_smul]
-    exact he₁ hx.2
-  · intro x hx
-    change χ x • f x = f₂ x
-    rw [show χ x = 1 from hWone hx.1, one_smul]
-    exact he₂ hx.2
+  exact DifferentialGeometry.Analysis.exists_contDiff_eqOn_of_compact_subset_open_cover
+    hK hU₀ hU₁ hV hdisj hcover hf₀ hf₁ hf₂ h₀ h₁
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Planar
 
 end
 
@@ -1938,41 +1896,37 @@ private theorem affine_map_smul_add (f : Plane →ᵃ[ℝ] ℝ) (w p : Plane) (t
   rw [f.map_vadd, map_smul]
   rfl
 
+private theorem exists_affine_graph_kernel_witness
+    (b : AffineBasis (Fin 3) ℝ Plane) (f : Plane →ᵃ[ℝ] ℝ)
+    (hf₀ : f (b 0) = 0) (hf₁ : f (b 1) ≠ 0) :
+    ∃ v, f.linear v = 0 ∧ (b.coord 2).linear v ≠ 0 := by
+  let v := (b 2 - b 0) - (f (b 2) / f (b 1)) • (b 1 - b 0)
+  have hfv : f.linear v = 0 := by
+    change f.linear ((b 2 -ᵥ b 0) - (f (b 2) / f (b 1)) • (b 1 -ᵥ b 0)) = 0
+    rw [map_sub, map_smul, f.linear_apply_vsub, f.linear_apply_vsub, hf₀]
+    simp only [vsub_eq_sub, sub_zero, smul_eq_mul]
+    field_simp [hf₁]
+    ring
+  have hβv : (b.coord 2).linear v = 1 := by
+    change (b.coord 2).linear
+      ((b 2 -ᵥ b 0) - (f (b 2) / f (b 1)) • (b 1 -ᵥ b 0)) = 1
+    rw [map_sub, map_smul, (b.coord 2).linear_apply_vsub,
+      (b.coord 2).linear_apply_vsub]
+    norm_num [vsub_eq_sub, b.coord_apply, Fin.ext_iff]
+  have hβvne : (b.coord 2).linear v ≠ 0 := by
+    rw [hβv]
+    norm_num
+  exact ⟨v, hfv, hβvne⟩
+
 private theorem affine_graph_fderiv_ne_zero
     (b : AffineBasis (Fin 3) ℝ Plane) (f : Plane →ᵃ[ℝ] ℝ)
     (hf₀ : f (b 0) = 0) (hf₁ : f (b 1) ≠ 0)
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) {a : ℝ} (ha : a ≠ 0) (p : Plane) :
     fderiv ℝ (fun q => a * (φ (f q) - b.coord 2 q)) p ≠ 0 := by
-  let w := (b 2 - b 0) - (f (b 2) / f (b 1)) • (b 1 - b 0)
-  have hfv : f.linear w = 0 := by
-    change f.linear ((b 2 -ᵥ b 0) - (f (b 2) / f (b 1)) • (b 1 -ᵥ b 0)) = 0
-    rw [map_sub, map_smul, f.linearMap_vsub, f.linearMap_vsub, hf₀]
-    simp only [vsub_eq_sub, sub_zero, smul_eq_mul]
-    field_simp [hf₁]
-    ring
-  have hβv : (b.coord 2).linear w = 1 := by
-    change (b.coord 2).linear
-      ((b 2 -ᵥ b 0) - (f (b 2) / f (b 1)) • (b 1 -ᵥ b 0)) = 1
-    rw [map_sub, map_smul, (b.coord 2).linearMap_vsub,
-      (b.coord 2).linearMap_vsub]
-    norm_num [vsub_eq_sub, b.coord_apply, Fin.ext_iff]
-  have hf : ContDiff ℝ ∞ f :=
-    (⟨f, f.continuous_of_finiteDimensional⟩ : Plane →ᴬ[ℝ] ℝ).contDiff
-  have hβ : ContDiff ℝ ∞ (b.coord 2) :=
-    (⟨b.coord 2, (b.coord 2).continuous_of_finiteDimensional⟩ : Plane →ᴬ[ℝ] ℝ).contDiff
-  have hd := fderiv_apply_of_translation (p := p)
-    ((contDiff_const.mul ((hφ.comp hf).sub hβ)).differentiable (by simp)).differentiableAt w (-a)
-    (fun t => by
-      change a * (φ (f (t • w + p)) - b.coord 2 (t • w + p)) =
-        a * (φ (f p) - b.coord 2 p) + t * (-a)
-      rw [affine_map_smul_add f w p t, affine_map_smul_add (b.coord 2) w p t,
-        hfv, hβv]
-      simp only [mul_zero, zero_add, mul_one]
-      ring)
-  intro hz
-  simp only [Function.comp_apply] at hd
-  rw [hz, zero_apply] at hd
-  exact ha (neg_eq_zero.mp hd.symm)
+  obtain ⟨v, hfv, hβv⟩ := exists_affine_graph_kernel_witness b f hf₀ hf₁
+  exact DifferentialGeometry.Analysis.fderiv_affine_graph_ne_zero_of_independent
+    f (b.coord 2) f.continuous_of_finiteDimensional
+    (b.coord 2).continuous_of_finiteDimensional ⟨v, hfv, hβv⟩ hφ ha p
 
 private theorem barycentric_central_translation
     (b : AffineBasis (Fin 3) ℝ Plane) (σ : ℝ) (p : Plane) (t : ℝ) :
@@ -1985,7 +1939,7 @@ private theorem barycentric_central_translation
   have hβv (i : Fin 3) : (b.coord i).linear w =
       b.coord i (b 0) - b.coord i (b 2) + (b.coord i (b 1) - b.coord i (b 2)) := by
     change (b.coord i).linear ((b 0 -ᵥ b 2) + (b 1 -ᵥ b 2)) = _
-    rw [map_add, (b.coord i).linearMap_vsub, (b.coord i).linearMap_vsub]
+    rw [map_add, (b.coord i).linear_apply_vsub, (b.coord i).linear_apply_vsub]
     simp only [vsub_eq_sub]
   have h₀ : (b.coord 0).linear w = 1 := by
     rw [hβv]
@@ -2045,8 +1999,11 @@ private theorem affine_graph_interpolation_fderiv_ne_zero
     field_simp [ha.ne']
     dsimp only [a]
     ring
+  obtain ⟨v, hfv, hβv⟩ := exists_affine_graph_kernel_witness b f hf₀ hf₁
   rw [he]
-  exact affine_graph_fderiv_ne_zero b f hf₀ hf₁ hΦ ha.ne' p
+  exact DifferentialGeometry.Analysis.fderiv_affine_graph_ne_zero_of_independent
+    f (b.coord 2) f.continuous_of_finiteDimensional
+    (b.coord 2).continuous_of_finiteDimensional ⟨v, hfv, hβv⟩ hΦ ha.ne' p
 
 private theorem matched_endpoint_interpolation_fderiv_ne_zero
     (b : AffineBasis (Fin 3) ℝ Plane) (f : Plane →ᵃ[ℝ] ℝ)
@@ -3005,7 +2962,7 @@ private theorem mesh_erase_triangle_sides_of_not_mem
     exact or_iff_left hq
   have hs : M.toPlaneComplex.support =ᶠ[𝓝 p] (M.eraseTriangle T.1).toPlaneComplex.support := by
     filter_upwards [hclosed.isOpen_compl.mem_nhds hp] with q hq
-    exact propext (heq q hq)
+    exact (heq q hq)
   refine ⟨heq p hp, hs.mem_interior_iff, ?_⟩
   rw [M.toPlaneComplex.isCompact_support.isClosed.frontier_eq,
     (M.eraseTriangle T.1).toPlaneComplex.isCompact_support.isClosed.frontier_eq]
@@ -3236,7 +3193,7 @@ theorem PrePolygon.exists_regular_interpolation_near_one_edge_free_triangle
   simp only [hc1, hc2, hcoord0, hcoord1, hcoord2] at hright
   rw [htriangle] at hcover hKJ hcentral
   obtain ⟨F, W, hF, hW, hJW, he₀, he₁, he₂⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_glued_near_compact hJ hU₀ hU₁ hV
+    DifferentialGeometry.Topology.Planar.exists_contDiff_glued_near_compact hJ hU₀ hU₁ hV
       hdisjU hJcover
       _ _ _ (hleft.1.prodMk hleft.2.1) (hright.1.prodMk hright.2.1)
       ((hβ 2).neg.prodMk hleft.2.2.1)
@@ -3545,18 +3502,7 @@ private theorem negative_graph_region_sides
       (p ∈ closure (inside C) ↔ g p ≤ 0) ∧
       (p ∈ interior (closure (inside C)) ↔ g p < 0) ∧
       (p ∈ frontier (closure (inside C)) ↔ g p = 0) := by
-  intro p hp
-  have hw : p ∈ closure (inside C) ↔ g p ≤ 0 := by
-    rw [(IsRegionOf.inside C).closure_eq hC, mem_union, hside p hp, hgraph p hp]
-    exact le_iff_lt_or_eq.symm
-  have hi : p ∈ interior (closure (inside C)) ↔ g p < 0 := by
-    rw [interior_closure_inside_of_separating hC]
-    exact hside p hp
-  refine ⟨hw, hi, ?_⟩
-  rw [isClosed_closure.frontier_eq]
-  change (p ∈ closure (inside C) ∧ p ∉ interior (closure (inside C))) ↔ _
-  rw [hw, hi, not_lt]
-  exact ⟨fun h => le_antisymm h.1 h.2, fun h => ⟨h.le, h.ge⟩⟩
+  exact Schoenflies.closure_interior_frontier_inside_iff_of_local_graph hC hgraph hside
 
 private theorem affine_two_segments_graph
     (e : Plane ≃ᵃ[ℝ] Plane) {a v w : Plane}
@@ -3565,59 +3511,26 @@ private theorem affine_two_segments_graph
     p ∈ segment ℝ a v ∪ segment ℝ a w ↔
       (e p) 1 = (e v) 1 / (e v) 0 * ((e p) 0 - max ((e p) 0) 0) +
         (e w) 1 / (e w) 0 * max ((e p) 0) 0 := by
-  have hline (q : Plane) (t : ℝ) :
-      e (AffineMap.lineMap a q t) = AffineMap.lineMap (e a) (e q) t :=
-    e.toAffineMap.apply_lineMap a q t
-  have hsegment (q : Plane) (hq : (e q) 0 ≠ 0) {p : Plane}
-      (hxp : 0 ≤ (e p) 0 / (e q) 0) (hxp1 : (e p) 0 / (e q) 0 ≤ 1)
-      (hyp : (e p) 1 = (e q) 1 / (e q) 0 * (e p) 0) : p ∈ segment ℝ a q := by
-    have heq : p = AffineMap.lineMap a q ((e p) 0 / (e q) 0) := by
-      apply e.injective
-      rw [hline, ha, AffineMap.lineMap_apply_module]
-      ext i
-      fin_cases i
-      · change (e p) 0 = (1 - (e p) 0 / (e q) 0) * 0 +
-          ((e p) 0 / (e q) 0) * (e q) 0
-        rw [mul_zero, zero_add, div_mul_cancel₀ _ hq]
-      · change (e p) 1 = (1 - (e p) 0 / (e q) 0) * 0 +
-          ((e p) 0 / (e q) 0) * (e q) 1
-        rw [mul_zero, zero_add, hyp]
-        ring
-    rw [heq]
-    exact lineMap_mem_segment ℝ a q ⟨hxp, hxp1⟩
-  constructor
-  · rintro (hpv | hpw)
-    · rw [segment_eq_image_lineMap] at hpv
-      obtain ⟨t, ht, rfl⟩ := hpv
-      rw [hline, ha, AffineMap.lineMap_apply_module]
-      change (1 - t) * 0 + t * (e v) 1 =
-        (e v) 1 / (e v) 0 * (((1 - t) * 0 + t * (e v) 0) -
-          max ((1 - t) * 0 + t * (e v) 0) 0) +
-        (e w) 1 / (e w) 0 * max ((1 - t) * 0 + t * (e v) 0) 0
-      simp only [mul_zero, zero_add]
-      rw [max_eq_right (mul_nonpos_of_nonneg_of_nonpos ht.1 hv.le),
-        sub_zero, mul_zero, add_zero]
-      field_simp [hv.ne]
-    · rw [segment_eq_image_lineMap] at hpw
-      obtain ⟨t, ht, rfl⟩ := hpw
-      rw [hline, ha, AffineMap.lineMap_apply_module]
-      change (1 - t) * 0 + t * (e w) 1 =
-        (e v) 1 / (e v) 0 * (((1 - t) * 0 + t * (e w) 0) -
-          max ((1 - t) * 0 + t * (e w) 0) 0) +
-        (e w) 1 / (e w) 0 * max ((1 - t) * 0 + t * (e w) 0) 0
-      simp only [mul_zero, zero_add]
-      rw [max_eq_left (mul_nonneg ht.1 hw.le),
-        sub_self, mul_zero, zero_add]
-      field_simp [hw.ne']
-  · intro h
-    by_cases hx : (e p) 0 ≤ 0
-    · rw [max_eq_right hx, sub_zero, mul_zero, add_zero] at h
-      exact Or.inl (hsegment v hv.ne (div_nonneg_of_nonpos hx hv.le)
-        ((div_le_one_of_neg hv).mpr hp.1.le) h)
-    · have hx : 0 < (e p) 0 := lt_of_not_ge hx
-      rw [max_eq_left hx.le, sub_self, mul_zero, zero_add] at h
-      exact Or.inr (hsegment w hw.ne' (div_nonneg hx.le hw.le)
-        ((div_le_one hw).mpr hp.2.le) h)
+  let L : Plane ≃ᵃ[ℝ] (ℝ × ℝ) :=
+    ((EuclideanSpace.equiv (Fin 2) ℝ).toLinearEquiv.trans
+      (LinearEquiv.finTwoArrow ℝ ℝ)).toAffineEquiv
+  have hL (q : Plane) : L q = ((q 0, q 1) : ℝ × ℝ) := rfl
+  let e' : Plane ≃ᵃ[ℝ] (ℝ × ℝ) := e.trans L
+  have he' (q : Plane) : e' q = ((e q) 0, (e q) 1) := by
+    change L (e q) = _
+    exact hL (e q)
+  have hea : e' a = 0 := by
+    rw [he', ha]
+    rfl
+  have hev : (e' v).1 < 0 := by
+    simpa [he'] using hv
+  have hew : 0 < (e' w).1 := by
+    simpa [he'] using hw
+  have hep : (e' v).1 < (e' p).1 ∧ (e' p).1 < (e' w).1 := by
+    simpa [he'] using hp
+  have hmain := DifferentialGeometry.Analysis.mem_segment_union_iff_coord_eq
+    (e := e') (a := a) (v := v) (w := w) (p := p) hea hev hew hep
+  simpa [he'] using hmain
 
 end Schoenflies
 
@@ -4568,7 +4481,7 @@ theorem exists_regular_two_edge_affine_triangle_profiles
   have hrightF := hright.1
   simp only [hc1, hc2, hcoord2] at hrightF
   obtain ⟨F, Z, hF, hZ, hJZ, he₀, he₁, heV⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_glued_near_compact hJ hU₀ hU₁ hV
+    DifferentialGeometry.Topology.Planar.exists_contDiff_glued_near_compact hJ hU₀ hU₁ hV
       hdisj hJcover _ _ _ hleft.1 hrightF hleft.2.1
       (heq₀ ε hεbound) (heq₁ ε hεbound)
   let W := Z ∩ (U₀ ∪ U₁ ∪ V)

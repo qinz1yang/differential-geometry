@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.OriginalVolumeSplit
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.OriginalVolumeSplit
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,7 +12,7 @@ open Filter MeasureTheory Set
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
 open scoped ENNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def reducedSourceGaussianTailRate (n : ℕ) : ℝ :=
   100 * (1 + ∫ y : EuclideanSpace ℝ (Fin n),
@@ -89,6 +92,6 @@ theorem reducedSourceGaussianTail_le_rate_mul (n : ℕ) [NeZero n]
     (100 * (1 + ∫ y : V, f y)) * eps
   nlinarith only [heps]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

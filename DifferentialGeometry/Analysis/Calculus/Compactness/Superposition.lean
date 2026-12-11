@@ -1,10 +1,12 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
 
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+public section
 
-noncomputable section
+section
 
 open Set Metric
 
@@ -13,8 +15,6 @@ namespace DifferentialGeometry.Analysis
 variable {K E F : Type*} [TopologicalSpace K] [CompactSpace K]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [PseudoMetricSpace F]
-
-
 
 theorem exists_uniform_superposition_radius {c : K → E} {g : E → F} {U : Set E}
     (hc : Continuous c) (hU : IsOpen U) (hcU : range c ⊆ U) (hg : ContinuousOn g U)

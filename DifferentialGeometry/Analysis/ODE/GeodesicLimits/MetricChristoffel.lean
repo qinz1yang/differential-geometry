@@ -1,26 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+module
 
-/-!
-# Geodesic limits in coefficient form: `C¹` convergence of chart metrics
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.LipschitzTube
+public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ChristoffelLimit
 
-The chart Christoffel operator of a coefficient field `b : F → F →L F →L ℝ` is
-`MetricKoszul.raisedKoszulOp (b x) (fderiv ℝ b x)`, the second component of `MetricKoszul.metricSpray b`
-(`Geometry/Geodesic/Equation/MetricSpray.lean`); CM-P's finite-metric flow satisfies this chart equation
-(`Bundle.ContMDiffRiemannianMetric.hasDerivAt_geodesicFlow_chart`).
-
-* `exists_uniform_coercive_of_isCompact`: continuous coercive forms on a compact set are uniformly
-  coercive.
-* `norm_raisedKoszulOp_sub_le`: quantitative continuity of `(B, D) ↦ raisedKoszulOp B D` at a coercive
-  `B` (from the tree's `koszul_vec_sub_le`).
-* `tendstoUniformlyOn_raisedKoszulOp_of_mapCPConvergenceOn`: `C¹` convergence of coefficients
-  (`MapCPConvergenceOn K 1`) gives uniform convergence of the Christoffel operators on `K`.
-* `continuousOn_raisedKoszulOp_fderiv`: the limit operator is continuous on `K`.
-* `exists_C1_subseq_limit_of_metric_tendsto`: CM4.a in coefficient form (`C¹` metrics, `C¹` convergence).
-* `tendstoUniformlyOn_of_metric_tendsto`: CM4.c in coefficient form (`C²` limit metric): the whole
-  sequence of geodesics converges in `C¹` once the initial data converge.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +12,7 @@ noncomputable section
 
 open Filter Set Topology Metric
 open scoped NNReal
-open DifferentialGeometry.MetricKoszul DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
@@ -50,7 +34,6 @@ noncomputable local instance cmlTriNormedSpace : NormedSpace ℝ (F →L[ℝ] F 
   ContinuousLinearMap.toNormedSpace
 
 omit [FiniteDimensional ℝ F] [ContinuousDualEquiv F] in
-/-- A continuous family of coercive forms on a compact set is uniformly coercive. -/
 theorem exists_uniform_coercive_of_isCompact {K : Set F} (hK : IsCompact K)
     {bInf : F → F →L[ℝ] F →L[ℝ] ℝ} (hcont : ContinuousOn bInf K)
     (hco : ∀ x ∈ K, IsCoercive (bInf x)) :
@@ -90,13 +73,12 @@ theorem exists_uniform_coercive_of_isCompact {K : Set F} (hK : IsCompact K)
     rw [hsplit]
     nlinarith
 
-/-- Quantitative continuity of the Christoffel operator at a coercive form. -/
 theorem norm_raisedKoszulOp_sub_le {B B₀ : F →L[ℝ] F →L[ℝ] ℝ} {c : ℝ} (hc : 0 < c)
     (hB₀ : ∀ u : F, c * ‖u‖ * ‖u‖ ≤ B₀ u u) {δ M : ℝ} (hδ : 0 ≤ δ) (hM : 0 ≤ M)
     (hBB : ‖B - B₀‖ ≤ δ) (hδc : δ ≤ c / 2) {D D₀ : F →L[ℝ] F →L[ℝ] F →L[ℝ] ℝ}
     (hDD : ‖D - D₀‖ ≤ δ) (hD₀ : ‖D₀‖ ≤ M) :
     ‖raisedKoszulOp B D - raisedKoszulOp B₀ D₀‖ ≤ (3 / c + 3 * M / c ^ 2) * δ := by
-  have : CompleteSpace F := FiniteDimensional.complete ℝ F
+  have : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hc2 : 0 < c / 2 := by positivity
   have hB : ∀ u : F, c / 2 * ‖u‖ * ‖u‖ ≤ B u u := by
     intro u
@@ -127,30 +109,26 @@ theorem norm_raisedKoszulOp_sub_le {B B₀ : F →L[ℝ] F →L[ℝ] ℝ} {c : �
     (h3 D₀ u v w).trans (by gcongr)
   refine ContinuousLinearMap.opNorm_le_bound₂ _ (by positivity) fun v w => ?_
   rw [FunLike.coe_sub, Pi.sub_apply, FunLike.coe_sub, Pi.sub_apply,
-    raisedKoszulOp_eq hBco, raisedKoszulOp_eq hB₀co]
-  have hk := koszul_vec_sub_le hBco hB₀co hc2 hc hB hB₀ D D₀ hδ hM hsub hF v w
+    DifferentialGeometry.Geometry.Geodesic.Equation.raisedKoszulOp_eq hBco, DifferentialGeometry.Geometry.Geodesic.Equation.raisedKoszulOp_eq hB₀co]
+  have hk := DifferentialGeometry.Geometry.Geodesic.Equation.koszul_vec_sub_le hBco hB₀co hc2 hc hB hB₀ D D₀ hδ hM hsub hF v w
   have hBB' : ‖B₀ - B‖ ≤ δ := by rw [norm_sub_rev]; exact hBB
   have hv := norm_nonneg v
   have hw := norm_nonneg w
-  calc ‖koszulVec hBco D v w - koszulVec hB₀co D₀ v w‖
+  calc ‖DifferentialGeometry.Geometry.Geodesic.Equation.koszulVec hBco D v w - DifferentialGeometry.Geometry.Geodesic.Equation.koszulVec hB₀co D₀ v w‖
       ≤ (c / 2)⁻¹ * (3 / 2 * δ * ‖v‖ * ‖w‖) +
           (c / 2)⁻¹ * (‖B₀ - B‖ * (c⁻¹ * (3 / 2 * M * ‖v‖ * ‖w‖))) := hk
     _ ≤ (c / 2)⁻¹ * (3 / 2 * δ * ‖v‖ * ‖w‖) +
           (c / 2)⁻¹ * (δ * (c⁻¹ * (3 / 2 * M * ‖v‖ * ‖w‖))) := by gcongr
     _ = (3 / c + 3 * M / c ^ 2) * δ * ‖v‖ * ‖w‖ := by field_simp
 
-/-- The limit Christoffel operator of a `C¹` coefficient field is continuous on a set where the
-coefficients are coercive. -/
 theorem continuousOn_raisedKoszulOp_fderiv {U K : Set F} (hU : IsOpen U) (hKU : K ⊆ U)
     {bInf : F → F →L[ℝ] F →L[ℝ] ℝ} (hbInf : ContDiffOn ℝ 1 bInf U)
     (hco : ∀ x ∈ K, IsCoercive (bInf x)) :
     ContinuousOn (fun x => raisedKoszulOp (bInf x) (fderiv ℝ bInf x)) K :=
-  (raisedKoszulOp_contDiffOn (n := 0) (U := K)
+  (DifferentialGeometry.Geometry.Geodesic.Equation.raisedKoszulOp_contDiffOn (n := 0) (U := K)
     (contDiffOn_zero.mpr (hbInf.continuousOn.mono hKU))
     (contDiffOn_zero.mpr ((hbInf.continuousOn_fderiv_of_isOpen hU le_rfl).mono hKU)) hco).continuousOn
 
-/-- **Metric adapter.** `C¹` convergence of `C¹` coefficient fields on a compact `K` (coercive limit)
-gives uniform convergence of the Christoffel operators on `K`. -/
 theorem tendstoUniformlyOn_raisedKoszulOp_of_mapCPConvergenceOn
     {U K : Set F} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (b : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ) (bInf : F → F →L[ℝ] F →L[ℝ] ℝ)
@@ -194,9 +172,6 @@ theorem tendstoUniformlyOn_raisedKoszulOp_of_mapCPConvergenceOn
     _ = ε / 2 := by field_simp
     _ < ε := half_lt_self hε
 
-/-- **CM4.a, coefficient form.** Geodesics of `C¹` chart metrics `b i` converging in `C¹` on a compact
-`K` (coercive limit), with values in `K` and bounded speed, have a `C¹`-convergent subsequence whose
-limit solves the geodesic equation of `bInf`. -/
 theorem exists_C1_subseq_limit_of_metric_tendsto
     {U K : Set F} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (b : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ) (bInf : F → F →L[ℝ] F →L[ℝ] ℝ)
@@ -221,10 +196,6 @@ theorem exists_C1_subseq_limit_of_metric_tendsto
     (tendstoUniformlyOn_raisedKoszulOp_of_mapCPConvergenceOn hU hK hKU b bInf hb hbInf hco hconv)
     γ γ' hmaps hvel hacc hbound
 
-/-- **CM4.c, coefficient form.** Let `C¹` chart metrics `b i` converge in `C¹` on compact subsets of
-an open `U` to a `C²` coefficient field `bInf`, coercive on `U`. A geodesic `(c, c')` of `bInf` on
-`[t₀, t₁]` inside `U` is the uniform limit, with velocities, of every sequence of `b i`-geodesics whose
-initial data converge to its own. -/
 theorem tendstoUniformlyOn_of_metric_tendsto
     {U : Set F} (hU : IsOpen U)
     (b : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ) (bInf : F → F →L[ℝ] F →L[ℝ] ℝ)
@@ -244,12 +215,76 @@ theorem tendstoUniformlyOn_of_metric_tendsto
     TendstoUniformlyOn γ c atTop (Icc t₀ t₁) ∧ TendstoUniformlyOn γ' c' atTop (Icc t₀ t₁) := by
   have hbInf1 : ContDiffOn ℝ 1 bInf U := hbInf.of_le (by norm_num)
   have hΓ : ContDiffOn ℝ 1 (fun x => raisedKoszulOp (bInf x) (fderiv ℝ bInf x)) U :=
-    raisedOp_contDiffOn_succ hU (hbInf.of_le (by norm_num)) hco
+    DifferentialGeometry.Geometry.Geodesic.Equation.raisedOp_contDiffOn_succ hU (hbInf.of_le (by norm_num)) hco
   exact tendstoUniformlyOn_of_christoffel_tendsto hU
     (fun i x => raisedKoszulOp (b i x) (fderiv ℝ (b i) x))
     (fun x => raisedKoszulOp (bInf x) (fderiv ℝ bInf x)) hΓ
     (fun C hC hCU => tendstoUniformlyOn_raisedKoszulOp_of_mapCPConvergenceOn hU hC hCU b bInf hb
       hbInf1 (fun x hx => hco x (hCU hx)) (hconv C hC hCU))
     c c' hcU hc hc' γ γ' hvel hacc h0 h0'
+
+end DifferentialGeometry.Analysis.ODE.GeodesicLimits
+
+namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
+
+variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+
+omit [FiniteDimensional ℝ F] in
+theorem isCoercive_innerSL : IsCoercive (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ) :=
+  ⟨1, one_pos, fun u => by rw [one_mul, innerSL_apply_apply, real_inner_self_eq_norm_mul_norm]⟩
+
+theorem raisedKoszulOp_innerSL_fderiv_const (x : F) :
+    raisedKoszulOp (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)
+      (fderiv ℝ (fun _ : F => (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)) x) = 0 := by
+  ext u v
+  rw [fderiv_const_apply, DifferentialGeometry.Geometry.Geodesic.Equation.raisedKoszulOp_eq isCoercive_innerSL]
+  apply isCoercive_innerSL.bilin_injective
+  rw [DifferentialGeometry.Geometry.Geodesic.Equation.apply_koszul_vec]
+  ext w
+  simp [DifferentialGeometry.Geometry.Geodesic.Equation.koszulCov]
+
+theorem tendstoUniformlyOn_line_of_metric_tendsto_euclidean
+    (b : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ) (hb : ∀ i, ContDiff ℝ 1 (b i))
+    (hconv : ∀ C : Set F, IsCompact C → MapCPConvergenceOn C 1 b (fun _ => innerSL ℝ))
+    {T : ℝ} (x v : F) (γ γ' : ℕ → ℝ → F)
+    (hvel : ∀ i, ∀ t ∈ Icc 0 T, HasDerivWithinAt (γ i) (γ' i t) (Icc 0 T) t)
+    (hacc : ∀ i, ∀ t ∈ Icc 0 T, HasDerivWithinAt (γ' i)
+      (-(raisedKoszulOp (b i (γ i t)) (fderiv ℝ (b i) (γ i t)) (γ' i t) (γ' i t))) (Icc 0 T) t)
+    (h0 : Tendsto (fun i => γ i 0) atTop (𝓝 x)) (h0' : Tendsto (fun i => γ' i 0) atTop (𝓝 v)) :
+    TendstoUniformlyOn γ (fun t => x + t • v) atTop (Icc 0 T) ∧
+      TendstoUniformlyOn γ' (fun _ => v) atTop (Icc 0 T) := by
+  have hc : ∀ t ∈ Icc (0 : ℝ) T, HasDerivWithinAt (fun t : ℝ => x + t • v) v (Icc 0 T) t :=
+    fun t _ => by simpa using ((hasDerivWithinAt_id t (Icc 0 T)).smul_const v).const_add x
+  have hc' : ∀ t ∈ Icc (0 : ℝ) T, HasDerivWithinAt (fun _ : ℝ => v)
+      (-(raisedKoszulOp ((fun _ : F => (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)) (x + t • v))
+        (fderiv ℝ (fun _ : F => (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)) (x + t • v)) v v))
+      (Icc 0 T) t := fun t _ => by
+    rw [raisedKoszulOp_innerSL_fderiv_const]
+    simpa using hasDerivWithinAt_const t (Icc (0 : ℝ) T) v
+  exact tendstoUniformlyOn_of_metric_tendsto isOpen_univ b (fun _ => innerSL ℝ)
+    (fun i => (hb i).contDiffOn) contDiffOn_const (fun _ _ => isCoercive_innerSL)
+    (fun C hC _ => hconv C hC) (fun t => x + t • v) (fun _ => v) (fun _ _ => mem_univ _)
+    hc hc' γ γ' hvel hacc (by simpa using h0) h0'
+
+theorem exists_C1_subseq_line_limit_of_metric_tendsto_euclidean
+    (b : ℕ → F → F →L[ℝ] F →L[ℝ] ℝ) (hb : ∀ i, ContDiff ℝ 1 (b i))
+    {K : Set F} (hK : IsCompact K) (hconv : MapCPConvergenceOn K 1 b (fun _ => innerSL ℝ))
+    {T L : ℝ} (γ γ' : ℕ → ℝ → F) (hmaps : ∀ i, ∀ t ∈ Icc 0 T, γ i t ∈ K)
+    (hvel : ∀ i, ∀ t ∈ Icc 0 T, HasDerivWithinAt (γ i) (γ' i t) (Icc 0 T) t)
+    (hacc : ∀ i, ∀ t ∈ Icc 0 T, HasDerivWithinAt (γ' i)
+      (-(raisedKoszulOp (b i (γ i t)) (fderiv ℝ (b i) (γ i t)) (γ' i t) (γ' i t))) (Icc 0 T) t)
+    (hbound : ∀ i, ∀ t ∈ Icc 0 T, ‖γ' i t‖ ≤ L) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ c c' : ℝ → F,
+      TendstoUniformlyOn (fun i => γ (φ i)) c atTop (Icc 0 T) ∧
+      TendstoUniformlyOn (fun i => γ' (φ i)) c' atTop (Icc 0 T) ∧
+      ∀ t ∈ Icc 0 T, c t ∈ K ∧ HasDerivWithinAt c (c' t) (Icc 0 T) t ∧
+        HasDerivWithinAt c' 0 (Icc 0 T) t := by
+  obtain ⟨φ, hφ, c, c', h1, h2, h3⟩ := exists_C1_subseq_limit_of_metric_tendsto isOpen_univ hK
+    (subset_univ K) b (fun _ => innerSL ℝ) (fun i => (hb i).contDiffOn) contDiffOn_const
+    (fun _ _ => isCoercive_innerSL) hconv γ γ' hmaps hvel hacc hbound
+  refine ⟨φ, hφ, c, c', h1, h2, fun t ht => ⟨(h3 t ht).1, (h3 t ht).2.1, ?_⟩⟩
+  have h := (h3 t ht).2.2
+  rw [raisedKoszulOp_innerSL_fderiv_const] at h
+  simpa using h
 
 end DifferentialGeometry.Analysis.ODE.GeodesicLimits

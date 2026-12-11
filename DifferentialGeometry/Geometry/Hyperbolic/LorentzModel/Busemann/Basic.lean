@@ -2,49 +2,28 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic.Asymptotics
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.AsymptoticRays
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Filter Topology
+public import DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic.Asymptotics
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.AsymptoticRays
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
+
+@[expose] public section
+
+open Filter Topology
 
 namespace DifferentialGeometry.Busemann
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicAction DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary DifferentialGeometry.HyperbolicGeometry DifferentialGeometry.AsymptoticRays
-open DifferentialGeometry.HyperbolicConvexity
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.AsymptoticRays
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 open Matrix
 
 variable {n : ℕ}
 
-theorem lorB_upper_boundary_neg (x : HUpper n) (ξ : BoundaryH n) :
-    lorB x.val ξ.val < 0 := by
-  have htv : tc ξ.val = 1 := ξ.tc_eq
-  have hnull : lorB ξ.val ξ.val = 0 := ξ.is_null
-  have hsv : sdot ξ.val ξ.val = 1 := by
-    have h := hnull
-    simp only [lorB] at h
-    rw [htv] at h
-    nlinarith
-  have htx : 0 < tc x.val := x.future
-  have hx2 : tc x.val ^ 2 = 1 + sdot x.val x.val := HUpper.tc_sq x
-  have hcs : |sdot x.val ξ.val| ≤ Real.sqrt (sdot x.val x.val) := by
-    have h := abs_sdot_le x.val ξ.val
-    rw [hsv, Real.sqrt_one, mul_one] at h
-    exact h
-  have hsqrt : Real.sqrt (sdot x.val x.val) < tc x.val := by
-    have h1 : sdot x.val x.val < tc x.val ^ 2 := by linarith [hx2]
-    calc Real.sqrt (sdot x.val x.val) < Real.sqrt (tc x.val ^ 2) :=
-          Real.sqrt_lt_sqrt (sdot_self_nonneg _) h1
-      _ = tc x.val := Real.sqrt_sq (le_of_lt htx)
-  have hsd : sdot x.val ξ.val < tc x.val :=
-    lt_of_le_of_lt ((le_abs_self _).trans hcs) hsqrt
-  have heq : lorB x.val ξ.val = sdot x.val ξ.val - tc x.val := by
-    simp only [lorB]; rw [htv]; ring
-  rw [heq]; linarith [hsd]
-
 theorem neg_lorB_upper_boundary_pos (x : HUpper n) (ξ : BoundaryH n) :
     0 < - lorB x.val ξ.val :=
-  neg_pos.mpr (lorB_upper_boundary_neg x ξ)
+  neg_pos.mpr (lorB_hUpper_boundary_neg x ξ)
 
 noncomputable def busemann (ξ : BoundaryH n) (x : HUpper n) : ℝ :=
   Real.log (- lorB x.val ξ.val)
@@ -69,7 +48,7 @@ theorem add_dirTo_eq (o : HUpper n) (ξ : BoundaryH n) :
   change o.val + (- lorB o.val ξ.val)⁻¹ • (ξ.val + lorB o.val ξ.val • o.val) = _
   rw [smul_add, smul_smul]
   have h2 : (- lorB o.val ξ.val)⁻¹ * lorB o.val ξ.val = -1 := by
-    have hc : lorB o.val ξ.val ≠ 0 := ne_of_lt (lorB_upper_boundary_neg o ξ)
+    have hc : lorB o.val ξ.val ≠ 0 := ne_of_lt (lorB_hUpper_boundary_neg o ξ)
     rw [inv_neg, neg_mul, inv_mul_cancel₀ hc]
   rw [h2, neg_one_smul]
   have : o.val + ((- lorB o.val ξ.val)⁻¹ • ξ.val + -o.val)
@@ -101,7 +80,7 @@ theorem tendsto_dist_rayTo_sub (x o : HUpper n) (ξ : BoundaryH n) :
   have hAB : 0 < (- lorB x.val o.val) + (- lorB x.val (dirTo o ξ)) := by
     rw [hABeq]
     exact mul_pos (inv_pos.mpr hlam) (neg_lorB_upper_boundary_pos x ξ)
-  have hlim := DifferentialGeometry.HyperbolicFunctions.tendsto_sub_log_of_cosh
+  have hlim := DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic.tendsto_sub_log_of_cosh
     (- lorB x.val o.val) (- lorB x.val (dirTo o ξ)) hAB
     (fun t => dist_nonneg) (fun t => cosh_dist_rayTo x o ξ t)
   have hlog : Real.log ((- lorB o.val ξ.val)⁻¹ * (- lorB x.val ξ.val))
@@ -114,26 +93,22 @@ theorem tendsto_dist_rayTo_sub (x o : HUpper n) (ξ : BoundaryH n) :
 
 theorem busemann_lipschitz (ξ : BoundaryH n) (x y : HUpper n) :
     |busemann ξ x - busemann ξ y| ≤ dist x y := by
-  have hb : Real.log (- lorB (basepointH : HUpper n).val ξ.val) = 0 := by
-    rw [lorB_basepointH_boundary, neg_neg, Real.log_one]
-  have hx : Tendsto (fun t => dist x (rayTo basepointH ξ t) - t) atTop (𝓝 (busemann ξ x)) := by
-    have h := tendsto_dist_rayTo_sub x basepointH ξ
-    rw [hb, sub_zero] at h
-    exact h
-  have hy : Tendsto (fun t => dist y (rayTo basepointH ξ t) - t) atTop (𝓝 (busemann ξ y)) := by
-    have h := tendsto_dist_rayTo_sub y basepointH ξ
-    rw [hb, sub_zero] at h
-    exact h
-  have hdiff : Tendsto (fun t => dist x (rayTo basepointH ξ t) - dist y (rayTo basepointH ξ t))
-      atTop (𝓝 (busemann ξ x - busemann ξ y)) := by
-    refine (hx.sub hy).congr fun t => ?_
-    ring
-  have habs : Tendsto
-      (fun t => |dist x (rayTo basepointH ξ t) - dist y (rayTo basepointH ξ t)|)
-      atTop (𝓝 |busemann ξ x - busemann ξ y|) := hdiff.abs
-  have hbound : ∀ t, |dist x (rayTo basepointH ξ t) - dist y (rayTo basepointH ξ t)|
-      ≤ dist x y := fun t => abs_dist_sub_le x y _
-  exact le_of_tendsto habs (Filter.Eventually.of_forall hbound)
+  have hiso : Isometry (rayTo (basepointH : HUpper n) ξ) := by
+    apply Isometry.of_dist_eq
+    intro t s
+    rw [dist_rayTo, Real.dist_eq]
+  have hfun : busemann ξ = DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemannFunction
+      (rayTo (basepointH : HUpper n) ξ) := by
+    funext z
+    exact tendsto_nhds_unique
+      (by
+        have h := tendsto_dist_rayTo_sub z basepointH ξ
+        rw [lorB_basepointH_boundary, neg_neg, Real.log_one, sub_zero] at h
+        exact h)
+      (DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemannFunction_tendsto hiso z)
+  rw [hfun]
+  simpa only [Real.dist_eq, NNReal.coe_one, one_mul] using
+    (DifferentialGeometry.Geometry.Comparison.Busemann.Ray.busemannFunction_lipschitz hiso).dist_le_mul x y
 
 def horoball (ξ : BoundaryH n) (c : ℝ) : Set (HUpper n) :=
   { x | busemann ξ x ≤ c }
@@ -199,7 +174,7 @@ theorem busemann_smul_of_fix (g : LorGrp n) (ξ : BoundaryH n)
     conv_lhs => rw [← hfix]
     rw [lorB_matOf_mulVec]
   have htc : 0 < tc (matOf g *ᵥ x.val) :=
-    tc_pos_of_lorB_boundary_neg hunit (hpair ▸ lorB_upper_boundary_neg x ξ)
+    tc_pos_of_lorB_boundary_neg hunit (hpair ▸ lorB_hUpper_boundary_neg x ξ)
   have hup : upperize (matOf g *ᵥ x.val) = matOf g *ᵥ x.val := by
     unfold upperize; rw [ite_eq_left htc]
   change Real.log (- lorB (g • x).val ξ.val) = Real.log (- lorB x.val ξ.val)
@@ -209,7 +184,7 @@ theorem smul_mem_horoball_of_fix {g : LorGrp n} {ξ : BoundaryH n}
     (hfix : matOf g *ᵥ ξ.val = ξ.val) {c : ℝ} {x : HUpper n} (hx : x ∈ horoball ξ c) :
     g • x ∈ horoball ξ c := by
   change busemann ξ (g • x) ≤ c
-  rw [busemann_smul_of_fix g ξ hfix x]
+  rw [DifferentialGeometry.Busemann.busemann_smul_of_fix g ξ hfix x]
   exact hx
 
 theorem mem_horoball_geodFromTo (ξ : BoundaryH n) {c : ℝ} {x y : HUpper n}
@@ -242,7 +217,7 @@ theorem mem_horoball_geodFromTo (ξ : BoundaryH n) {c : ℝ} {x y : HUpper n}
   have hst0 : 0 ≤ Real.sinh t := Real.sinh_nonneg_iff.mpr ht0
   have hsTt : 0 ≤ Real.sinh (T - t) := Real.sinh_nonneg_iff.mpr (by linarith [htT])
   have hsum : Real.sinh (T - t) + Real.sinh t ≤ Real.sinh T :=
-    DifferentialGeometry.HyperbolicFunctions.sinh_sub_add_sinh_le (le_of_lt hTpos) ht0 (by rwa [hTdef])
+    DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic.sinh_sub_add_sinh_le (le_of_lt hTpos) ht0 (by rwa [hTdef])
   have h1 : Real.sinh (T - t) * a ≥ Real.sinh (T - t) * (- Real.exp c) :=
     mul_le_mul_of_nonneg_left (by linarith [hg0]) hsTt
   have h2 : Real.sinh t * (Real.cosh T * a + Real.sinh T * b) ≥ Real.sinh t * (- Real.exp c) :=

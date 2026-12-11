@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Topology.Separation.Hausdorff
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,6 @@ namespace DifferentialGeometry.Manifold
 variable {E H M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [IsManifold I ∞ M] [T2Space M] [Finite ι]
-
 
 theorem exists_finite_point_bumps {e : ι → M} (he : Injective e) {U : Set M}
     (hU : IsOpen U) (heU : ∀ i, e i ∈ U) :

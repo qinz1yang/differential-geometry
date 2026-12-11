@@ -1,18 +1,40 @@
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Topology.Manifold.ModelChange.StandardModel
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+public import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.VectorBundle.Hom
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.VectorBundle.Constructions
+
+public section
 
 noncomputable section
 
-open Bundle
+open Bundle Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -24,7 +46,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
 theorem MetricFamilySmoothOn.of_pullback
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) (h : ℝ → SmoothRiemannianMetric J N)
     (f : N → M) (hf : ContMDiff J I ∞ f)
     (hinner : ∀ t x (v w : TangentSpace J x),
@@ -68,23 +90,108 @@ theorem MetricFamilySmoothOn.of_pullback
         (D.regular ×ˢ u) := by
       intro p hp
       have hs := happ p hp
-      rw [Bundle.contMDiffWithinAt_totalSpace] at hs
+      rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hs
       exact hs.2
     apply hscalar.congr
     intro p _
     exact hinner p.1 p.2 _ _
 
-
 theorem MetricFamilySmoothOn.pullback
     [T2Space M]
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     (g : ℝ → SmoothRiemannianMetric J N) (hg : MetricFamilySmoothOn (I := J) D g)
     (Φ : M ≃ₘ⟮I, J⟯ N) :
-    MetricFamilySmoothOn (I := I) D (fun t => Diffeomorph.pullbackMetricCross (g t) Φ) :=
-  hg.of_pullback (fun t => Diffeomorph.pullbackMetricCross (g t) Φ) Φ Φ.contMDiff
-    (fun t x v w => Diffeomorph.pullbackMetricCross_inner (g t) Φ x v w)
+    MetricFamilySmoothOn (I := I) D (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) Φ) :=
+  hg.of_pullback (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) Φ) Φ Φ.contMDiff
+    (fun t x v w => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g t) Φ x v w)
 
-end DifferentialGeometry.Geometry.Curvature
+
+section ParameterPullback
+
+variable {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q] [T2Space Q]
+
+private theorem pullbackMetric_comp_conj
+    {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
+    (φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q)
+    (Φ : Q ≃ₘ⟮I, I⟯ Q) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g φ.symm)
+        ((φ.symm.trans Φ).trans φ) =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ) φ.symm := by
+  have hcancel : (((φ.symm.trans Φ).trans φ).trans φ.symm) = (φ.symm.trans Φ) := by
+    ext x
+    simp only [Diffeomorph.coe_trans, Function.comp_apply, φ.symm_apply_apply]
+  have hL : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g φ.symm)
+        ((φ.symm.trans Φ).trans φ) =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g (φ.symm.trans Φ) := by
+    rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans (g := g)
+        (Φ := (φ.symm.trans Φ).trans φ) (Ψ := φ.symm), hcancel]
+  have hR : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Φ) φ.symm =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g (φ.symm.trans Φ) := by
+    rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric (g := g) (Φ := Φ),
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans (g := g) (Φ := φ.symm) (Ψ := Φ)]
+  rw [hL, hR]
+
+theorem MetricFamilySmoothOn.parameterPullback
+    (c : DifferentialGeometry.Topology.Manifold.ModelChange.StandardModelCopy I Q E)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric I Q}
+    (hG : MetricFamilySmoothOn D G)
+    {Φ : ℝ → Q ≃ₘ⟮I, I⟯ Q} {T : Set ℝ} (hT : IsOpen T)
+    (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × Q => Φ p.1 p.2) (T ×ˢ univ))
+    (D' : Analysis.TimeInterval.RealTimeInterval) (hopen : D'.carrier = D'.regular)
+    (hsub : D'.carrier ⊆ T ∩ D.regular) :
+    MetricFamilySmoothOn D' (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G t) (Φ t)) := by
+  let φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ c.Q := c.equiv
+  let G' : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) c.Q :=
+    fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (G t) φ.symm
+  have hG' : MetricFamilySmoothOn D G' :=
+    MetricFamilySmoothOn.of_pullback (I := I) (M := Q) (J := 𝓘(ℝ, E)) (N := c.Q)
+      hG G' (fun x => φ.symm x) φ.symm.contMDiff
+      (fun t x v w => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (G t) φ.symm x v w)
+  let Φ' : ℝ → c.Q ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ c.Q :=
+    fun t => (φ.symm.trans (Φ t)).trans φ
+  have hΦ'sm : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
+      (fun p : ℝ × c.Q => Φ' p.1 p.2) (T ×ˢ univ) := by
+    have h1 : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) (𝓘(ℝ, ℝ).prod I) ∞
+        (fun p : ℝ × c.Q => (p.1, φ.symm p.2)) (T ×ˢ univ) :=
+      contMDiffOn_fst.prodMk
+        (φ.symm.contMDiff.comp_contMDiffOn contMDiffOn_snd)
+    have h2 := hΦ.comp h1 (fun p hp => ⟨hp.1, Set.mem_univ _⟩)
+    have h3 := φ.contMDiff.comp_contMDiffOn h2
+    exact h3.congr (fun p _ => by
+      simp only [Φ', Diffeomorph.coe_trans, Function.comp_apply])
+  have h' := DifferentialGeometry.Geometry.metricFamilySmoothOn_parameterPullback
+    (M := c.Q) hG' hT hΦ'sm D' hopen hsub
+  refine MetricFamilySmoothOn.of_pullback (I := 𝓘(ℝ, E)) (M := c.Q) (J := I) (N := Q)
+    h' (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G t) (Φ t)) (fun x => φ x) φ.contMDiff ?_
+  intro t x v w
+  have hinner := congrArg (fun (m : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q) =>
+      m.inner (φ x) (mfderiv I 𝓘(ℝ, E) (φ : Q → c.Q) x v)
+        (mfderiv I 𝓘(ℝ, E) (φ : Q → c.Q) x w))
+    (pullbackMetric_comp_conj φ (G t) (Φ t))
+  rw [hinner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
+  have hinv : ∀ v : TangentSpace I x,
+      mfderiv 𝓘(ℝ, E) I (φ.symm : c.Q → Q) (φ x)
+        (mfderiv I 𝓘(ℝ, E) (φ : Q → c.Q) x v) = v := by
+    intro v
+    have h1 : MDifferentiableAt I 𝓘(ℝ, E) (φ : Q → c.Q) x :=
+      φ.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+    have h2 : MDifferentiableAt 𝓘(ℝ, E) I (φ.symm : c.Q → Q) (φ x) :=
+      φ.symm.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+    have hid : (fun y => φ.symm (φ y)) = id :=
+      funext fun y => φ.symm_apply_apply y
+    have hcomp := mfderiv_comp (I := I) (I' := 𝓘(ℝ, E)) (I'' := I)
+      (f := (φ : Q → c.Q)) (g := (φ.symm : c.Q → Q)) x h2 h1
+    simp only [Function.comp_def] at hcomp
+    rw [hid, mfderiv_id] at hcomp
+    exact (congrArg
+      (fun (L : TangentSpace I x →L[ℝ] TangentSpace I x) => L v) hcomp).symm
+  rw [hinv v, hinv w, φ.symm_apply_apply]
+
+
+end ParameterPullback
+
+end DifferentialGeometry.Geometry.Metric.Family
 
 end
 
@@ -92,7 +199,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 variable {E F H H' X Y : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -103,7 +210,7 @@ variable {E F H H' X Y : Type*}
   [TopologicalSpace Y] [ChartedSpace H' Y] [IsManifold J ∞ Y]
 
 theorem metric_lower_on_compact_of_localPullMetric
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric I X}
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric I X}
     (hG : MetricFamilySmoothOn (I := I) (M := X) D G)
     (g : ℝ → SmoothRiemannianMetric J Y)
     (f : X → Y) (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f)
@@ -128,7 +235,7 @@ theorem metric_lower_on_compact_of_localPullMetric
   change mfderiv I J f x w = v at hw
   simpa only [hw] using hh
 
-end DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 end
 
@@ -137,7 +244,7 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 variable {E F H H' X Y : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -148,7 +255,7 @@ variable {E F H H' X Y : Type*}
   [TopologicalSpace Y] [ChartedSpace H' Y] [IsManifold J ∞ Y] [T2Space Y]
 
 theorem exists_pos_isCompact_riemannianClosedBallOf_metric_lower_of_localPullMetric
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric I X}
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric I X}
     (hG : MetricFamilySmoothOn (I := I) (M := X) D G)
     (g : ℝ → SmoothRiemannianMetric J Y)
     (f : X → Y) (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f)
@@ -171,4 +278,4 @@ theorem exists_pos_isCompact_riemannianClosedBallOf_metric_lower_of_localPullMet
     (image_mono hAL) hcpt hball gRef hmet
   exact ⟨r, c, hr, hc, hcpt, hball, fun u hu y hy v => hbound (τ u) ⟨u, hu, rfl⟩ y hy v⟩
 
-end DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn

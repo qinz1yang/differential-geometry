@@ -1,37 +1,31 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelBounds
-import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Components
+module
 
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Ricci.AffineDifference
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Ricci
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentity
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow
+public import DifferentialGeometry.Analysis.Calculus.Manifold.RicciChartDifference
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
+public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Curvature
 
-open scoped Manifold ContDiff Topology BigOperators
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
-open Filter Topology
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
+
+open DifferentialGeometry.Analysis.Calculus.Manifold
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Connection.TensorNabla
+open Filter _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -47,27 +41,27 @@ section JetExpansion
 variable (gRef : SmoothRiemannianMetric I M) (x : M)
 
 private def sRep
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (W : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) : E → Real :=
   writtenInExtChartAt I 𝓘(Real, Real) x
-    (fun w : M => (covDerivOfField (I := I) gRef A0 p) w (fun a => W a w))
+    (fun w : M => (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p) w (fun a => W a w))
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 private lemma sRep_diffAt
     [Module.Finite ℝ E]
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (W : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     {z : E} (hz : z ∈ (extChartAt I x).target) :
     DifferentiableAt Real (sRep gRef x A0 p W) z := by
-  have h := chartRep_towerScalar_contDiffOn (I := I) gRef A0 p W x
+  have h := Compactness.chartRep_towerScalar_contDiffOn (I := I) gRef A0 p W x
   have h1 : DifferentiableOn Real (sRep gRef x A0 p W) (extChartAt I x).target :=
     h.differentiableOn (by simp)
   exact h1.differentiableAt ((isOpen_extChartAt_target (I := I) x).mem_nhds hz)
@@ -77,7 +71,7 @@ omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 private lemma sRep_fderiv_germ
     [Module.Finite ℝ E]
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (W : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -88,8 +82,8 @@ private lemma sRep_fderiv_germ
       σ z = tangentConstInChart (𝕜 := Real) (I := I) x v z) :
     (fun z : E => fderiv Real (sRep gRef x A0 p W) z v)
       =ᶠ[𝓝 (extChartAt I x x)]
-      writtenInExtChartAt I 𝓘(Real, Real) x (towerStep (I := I) gRef A0 p W σ) :=
-  fderiv_chartRep_eq_towerStep (I := I) gRef A0 p W x v σ hσ
+      writtenInExtChartAt I 𝓘(Real, Real) x (Compactness.towerStep (I := I) gRef A0 p W σ) :=
+  Compactness.fderiv_chartRep_eq_towerStep (I := I) gRef A0 p W x v σ hσ
     (Set.singleton_subset_iff.mpr (mem_chart_source H x)) rfl
 
 omit [Module.Finite ℝ E] in
@@ -98,7 +92,7 @@ omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 private lemma sRep_pd_val
     [Module.Finite ℝ E]
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (W : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -106,40 +100,40 @@ private lemma sRep_pd_val
     (m : Fin (Module.finrank Real E))
     (σ : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (hσ : ∀ᶠ z in 𝓝ˢ ({x} : Set M),
-      σ z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) z) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 p W) (extChartAt I x x)
-      = towerStep (I := I) gRef A0 p W σ x := by
-  have hval := (sRep_fderiv_germ gRef x A0 p W ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) σ hσ).eq_of_nhds
+      σ z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m) z) :
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 p W) (extChartAt I x x)
+      = Compactness.towerStep (I := I) gRef A0 p W σ x := by
+  have hval := (sRep_fderiv_germ gRef x A0 p W ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m) σ hσ).eq_of_nhds
   have hx : (extChartAt I x).symm (extChartAt I x x) = x :=
     (extChartAt I x).left_inv (mem_extChartAt_source (I := I) x)
-  calc DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 p W) (extChartAt I x x)
-      = fderiv Real (sRep gRef x A0 p W) (extChartAt I x x) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := rfl
-    _ = writtenInExtChartAt I 𝓘(Real, Real) x (towerStep (I := I) gRef A0 p W σ)
+  calc DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 p W) (extChartAt I x x)
+      = fderiv Real (sRep gRef x A0 p W) (extChartAt I x x) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m) := rfl
+    _ = writtenInExtChartAt I 𝓘(Real, Real) x (Compactness.towerStep (I := I) gRef A0 p W σ)
         (extChartAt I x x) := hval
-    _ = towerStep (I := I) gRef A0 p W σ x := by
-        rw [writtenInExtChartAt_real_apply, hx]
+    _ = Compactness.towerStep (I := I) gRef A0 p W σ x := by
+        rw [Compactness.writtenInExtChartAt_real_apply, hx]
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M] in
 private lemma towerStep_rep_split
     [Module.Finite ℝ E]
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (p : ℕ)
     (W : Fin (p + 2) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (σ : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) :
-    writtenInExtChartAt I 𝓘(Real, Real) x (towerStep (I := I) gRef A0 p W σ)
+    writtenInExtChartAt I 𝓘(Real, Real) x (Compactness.towerStep (I := I) gRef A0 p W σ)
       = fun z : E =>
         sRep gRef x A0 (p + 1) (Fin.cons σ W) z
           + ∑ a : Fin (p + 2),
               sRep gRef x A0 p
                 (Function.update W a
-                  (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                  (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                    (leviCivitaConnection_contMDiffCovariantDerivative
                       (I := I) gRef) σ (W a))) z := by
   funext z
-  simp only [sRep, writtenInExtChartAt_real_apply, towerStep]
+  simp only [sRep, Compactness.writtenInExtChartAt_real_apply, Compactness.towerStep]
   set q : M := (extChartAt I x).symm z with hq
   congr 1
   · congr 1
@@ -158,44 +152,44 @@ omit [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 private lemma sRep_pd2_val
     [Module.Finite ℝ E]
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (W : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (m mm : Fin (Module.finrank Real E))
     (σm σmm : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (hσm : ∀ᶠ z in 𝓝ˢ ({x} : Set M),
-      σm z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) z)
+      σm z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m) z)
     (hσmm : ∀ᶠ z in 𝓝ˢ ({x} : Set M),
-      σmm z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) mm) z) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) mm
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 0 W)) (extChartAt I x x)
-      = towerStep (I := I) gRef A0 1 (Fin.cons σm W) σmm x
+      σmm z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) mm) z) :
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) mm
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 0 W)) (extChartAt I x x)
+      = Compactness.towerStep (I := I) gRef A0 1 (Fin.cons σm W) σmm x
         + ∑ a : Fin 2,
-            towerStep (I := I) gRef A0 0
+            Compactness.towerStep (I := I) gRef A0 0
               (Function.update W a
-                (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                  (leviCivitaConnection_contMDiffCovariantDerivative
                     (I := I) gRef) σm (W a))) σmm x := by
   have hαtarget : extChartAt I x x ∈ (extChartAt I x).target :=
     (extChartAt I x).map_source (mem_extChartAt_source (I := I) x)
-  have hgerm := sRep_fderiv_germ gRef x A0 0 W ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) σm hσm
-  have hinner : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 0 W)
-      = fun z : E => fderiv Real (sRep gRef x A0 0 W) z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := rfl
-  have hfd : fderiv Real (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 0 W))
+  have hgerm := sRep_fderiv_germ gRef x A0 0 W ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m) σm hσm
+  have hinner : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 0 W)
+      = fun z : E => fderiv Real (sRep gRef x A0 0 W) z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m) := rfl
+  have hfd : fderiv Real (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 0 W))
         (extChartAt I x x)
       = fderiv Real (writtenInExtChartAt I 𝓘(Real, Real) x
-          (towerStep (I := I) gRef A0 0 W σm)) (extChartAt I x x) := by
+          (Compactness.towerStep (I := I) gRef A0 0 W σm)) (extChartAt I x x) := by
     rw [hinner]
     exact hgerm.fderiv_eq
   set correction : Fin 2 → (E → Real) := fun a =>
     sRep gRef x A0 0
       (Function.update W a
-        (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+        (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+          (leviCivitaConnection_contMDiffCovariantDerivative
             (I := I) gRef) σm (W a))) with hcorr
   have hsplit := towerStep_rep_split gRef x A0 0 W σm
   have hsplit' : writtenInExtChartAt I 𝓘(Real, Real) x
-      (towerStep (I := I) gRef A0 0 W σm) =
+      (Compactness.towerStep (I := I) gRef A0 0 W σm) =
         fun z => sRep gRef x A0 1 (Fin.cons σm W) z + ∑ a : Fin 2, correction a z := by
     rw [hsplit]
   have hd1 : DifferentiableAt Real (sRep gRef x A0 1 (Fin.cons σm W))
@@ -203,14 +197,14 @@ private lemma sRep_pd2_val
   have hdc : ∀ a : Fin 2, DifferentiableAt Real (correction a) (extChartAt I x x) :=
     fun a => sRep_diffAt gRef x A0 0 _ hαtarget
   have hsum : fderiv Real (writtenInExtChartAt I 𝓘(Real, Real) x
-        (towerStep (I := I) gRef A0 0 W σm)) (extChartAt I x x) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) mm)
+        (Compactness.towerStep (I := I) gRef A0 0 W σm)) (extChartAt I x x) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) mm)
       = fderiv Real (sRep gRef x A0 1 (Fin.cons σm W)) (extChartAt I x x)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) mm)
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) mm)
         + ∑ a : Fin 2, fderiv Real (correction a) (extChartAt I x x)
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) mm) := by
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) mm) := by
     have hcsum := (hdc 0).hasFDerivAt.add (hdc 1).hasFDerivAt
     have htot : HasFDerivAt (writtenInExtChartAt I 𝓘(Real, Real) x
-        (towerStep (I := I) gRef A0 0 W σm))
+        (Compactness.towerStep (I := I) gRef A0 0 W σm))
         (fderiv Real (sRep gRef x A0 1 (Fin.cons σm W)) (extChartAt I x x)
           + ∑ a : Fin 2, fderiv Real (correction a) (extChartAt I x x)) (extChartAt I x x) := by
       rw [hsplit']
@@ -218,48 +212,49 @@ private lemma sRep_pd2_val
       exact hd1.hasFDerivAt.add hcsum
     rw [htot.fderiv]
     simp [add_apply]
-  calc DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) mm
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 0 W)) (extChartAt I x x)
-      = fderiv Real (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 0 W))
-          (extChartAt I x x) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) mm) := rfl
+  calc DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) mm
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 0 W)) (extChartAt I x x)
+      = fderiv Real (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (sRep gRef x A0 0 W))
+          (extChartAt I x x) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) mm) := rfl
     _ = fderiv Real (writtenInExtChartAt I 𝓘(Real, Real) x
-          (towerStep (I := I) gRef A0 0 W σm)) (extChartAt I x x)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) mm) := by rw [hfd]
+          (Compactness.towerStep (I := I) gRef A0 0 W σm)) (extChartAt I x x)
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) mm) := by rw [hfd]
     _ = fderiv Real (sRep gRef x A0 1 (Fin.cons σm W)) (extChartAt I x x)
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) mm)
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) mm)
           + ∑ a : Fin 2, fderiv Real (correction a) (extChartAt I x x)
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) mm) := hsum
-    _ = towerStep (I := I) gRef A0 1 (Fin.cons σm W) σmm x
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) mm) := hsum
+    _ = Compactness.towerStep (I := I) gRef A0 1 (Fin.cons σm W) σmm x
           + ∑ a : Fin 2,
-              towerStep (I := I) gRef A0 0
+              Compactness.towerStep (I := I) gRef A0 0
                 (Function.update W a
-                  (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                  (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                    (leviCivitaConnection_contMDiffCovariantDerivative
                       (I := I) gRef) σm (W a))) σmm x := by
         rw [show fderiv Real (sRep gRef x A0 1 (Fin.cons σm W)) (extChartAt I x x)
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) mm)
-            = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) mm (sRep gRef x A0 1 (Fin.cons σm W))
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) mm)
+            = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) mm (sRep gRef x A0 1 (Fin.cons σm W))
                 (extChartAt I x x) from rfl]
         rw [sRep_pd_val gRef x A0 1 (Fin.cons σm W) mm σmm hσmm]
         congr 1
         refine Finset.sum_congr rfl fun a _ => ?_
-        rw [show fderiv Real (correction a) (extChartAt I x x) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) mm)
-            = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) mm (correction a) (extChartAt I x x) from rfl]
+        rw [show fderiv Real (correction a) (extChartAt I x x) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) mm)
+            = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) mm (correction a) (extChartAt I x x) from rfl]
         exact sRep_pd_val gRef x A0 0 _ mm σmm hσmm
 
 omit [Module.Finite ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] [IsManifold I 2 M] in
+omit [IsManifold I 1 M] in
 private lemma eval_le
     [Module.Finite ℝ E]
     (s : ℕ) (slots : Fin s → TangentSpace I x) :
     ∃ C : Real, 0 ≤ C ∧
-      ∀ T : Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+      ∀ T : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) s x,
         |T slots| ≤ C * Real.sqrt (normSq0S (I := I) gRef x s T) := by
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gRef x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) gRef x
   refine ⟨∏ a : Fin s, Real.sqrt (gRef.inner x (slots a) (slots a)),
     Finset.prod_nonneg (fun a _ => Real.sqrt_nonneg _), fun T => ?_⟩
-  have h := abs_apply_le_sqrt_normSq0S (I := I) (g := gRef)
+  have h := TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := I) (g := gRef)
     (x := x) (s := s) basis hON T slots
   calc |T slots|
       ≤ Real.sqrt (normSq0S (I := I) gRef x s T)
@@ -277,23 +272,23 @@ private lemma towVal_le
       (TangentSpace I : M → Type _))
     (σ : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) :
     ∃ C : Real, 0 ≤ C ∧
-      ∀ A0 A0' : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      ∀ A0 A0' : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2,
-        |towerStep (I := I) gRef A0 p W σ x - towerStep (I := I) gRef A0' p W σ x| ≤
+        |Compactness.towerStep (I := I) gRef A0 p W σ x - Compactness.towerStep (I := I) gRef A0' p W σ x| ≤
           C * (Real.sqrt (normSq0S (I := I) gRef x (p + 1 + 2)
-                (covDerivOfField (I := I) gRef A0 (p + 1) x
-                  - covDerivOfField (I := I) gRef A0' (p + 1) x))
+                (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1) x
+                  - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' (p + 1) x))
               + Real.sqrt (normSq0S (I := I) gRef x (p + 2)
-                (covDerivOfField (I := I) gRef A0 p x
-                  - covDerivOfField (I := I) gRef A0' p x))) := by
+                (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p x
+                  - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' p x))) := by
   classical
   obtain ⟨C1, hC1nn, hC1⟩ := eval_le gRef x (p + 1 + 2)
     (Fin.cons (σ x) (fun a : Fin (p + 2) => W a x))
   have hCa : ∀ a : Fin (p + 2), ∃ C : Real, 0 ≤ C ∧
-      ∀ T : Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+      ∀ T : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (p + 2) x,
         |T (Function.update (fun b : Fin (p + 2) => W b x) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun r : M => W a r) x) (σ x)))| ≤
           C * Real.sqrt (normSq0S (I := I) gRef x (p + 2) T) :=
     fun a => eval_le gRef x (p + 2) _
@@ -301,60 +296,60 @@ private lemma towVal_le
   refine ⟨C1 + ∑ a : Fin (p + 2), Ca a,
     add_nonneg hC1nn (Finset.sum_nonneg fun a _ => hCann a), fun A0 A0' => ?_⟩
   set d1 : Real := Real.sqrt (normSq0S (I := I) gRef x (p + 1 + 2)
-    (covDerivOfField (I := I) gRef A0 (p + 1) x
-      - covDerivOfField (I := I) gRef A0' (p + 1) x)) with hd1def
+    (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1) x
+      - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' (p + 1) x)) with hd1def
   set d0 : Real := Real.sqrt (normSq0S (I := I) gRef x (p + 2)
-    (covDerivOfField (I := I) gRef A0 p x
-      - covDerivOfField (I := I) gRef A0' p x)) with hd0def
+    (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p x
+      - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' p x)) with hd0def
   have hd1nn : 0 ≤ d1 := Real.sqrt_nonneg _
   have hd0nn : 0 ≤ d0 := Real.sqrt_nonneg _
-  have hdiff : towerStep (I := I) gRef A0 p W σ x - towerStep (I := I) gRef A0' p W σ x
-      = (covDerivOfField (I := I) gRef A0 (p + 1) x
-            - covDerivOfField (I := I) gRef A0' (p + 1) x)
+  have hdiff : Compactness.towerStep (I := I) gRef A0 p W σ x - Compactness.towerStep (I := I) gRef A0' p W σ x
+      = (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1) x
+            - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' (p + 1) x)
           (Fin.cons (σ x) (fun a : Fin (p + 2) => W a x))
         + ∑ a : Fin (p + 2),
-            (covDerivOfField (I := I) gRef A0 p x
-                - covDerivOfField (I := I) gRef A0' p x)
+            (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p x
+                - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' p x)
               (Function.update (fun b : Fin (p + 2) => W b x) a
-                (((leviCivitaConnectionOfMetric (I := I) gRef)
+                (((leviCivitaConnection (I := I) gRef)
                   (fun r : M => W a r) x) (σ x))) := by
     have htop :
-        (covDerivOfField (I := I) gRef A0 (p + 1) x
-            - covDerivOfField (I := I) gRef A0' (p + 1) x)
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1) x
+            - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' (p + 1) x)
           (Fin.cons (σ x) (fun a : Fin (p + 2) => W a x)) =
-        covDerivOfField (I := I) gRef A0 (p + 1) x
+        Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1) x
             (Fin.cons (σ x) (fun a : Fin (p + 2) => W a x))
-          - covDerivOfField (I := I) gRef A0' (p + 1) x
+          - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' (p + 1) x
             (Fin.cons (σ x) (fun a : Fin (p + 2) => W a x)) := rfl
     have hslot (a : Fin (p + 2)) :
-        (covDerivOfField (I := I) gRef A0 p x
-            - covDerivOfField (I := I) gRef A0' p x)
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p x
+            - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' p x)
           (Function.update (fun b : Fin (p + 2) => W b x) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun r : M => W a r) x) (σ x))) =
-        covDerivOfField (I := I) gRef A0 p x
+        Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p x
             (Function.update (fun b : Fin (p + 2) => W b x) a
-              (((leviCivitaConnectionOfMetric (I := I) gRef)
+              (((leviCivitaConnection (I := I) gRef)
                 (fun r : M => W a r) x) (σ x)))
-          - covDerivOfField (I := I) gRef A0' p x
+          - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' p x
             (Function.update (fun b : Fin (p + 2) => W b x) a
-              (((leviCivitaConnectionOfMetric (I := I) gRef)
+              (((leviCivitaConnection (I := I) gRef)
                 (fun r : M => W a r) x) (σ x))) := rfl
     rw [htop]
     simp_rw [hslot]
-    unfold towerStep
+    unfold Compactness.towerStep
     rw [Finset.sum_sub_distrib]
     abel
   rw [hdiff]
   refine (abs_add_le _ _).trans ?_
-  have h1 : |(covDerivOfField (I := I) gRef A0 (p + 1) x
-        - covDerivOfField (I := I) gRef A0' (p + 1) x)
+  have h1 : |(Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1) x
+        - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' (p + 1) x)
       (Fin.cons (σ x) (fun a : Fin (p + 2) => W a x))| ≤ C1 * d1 := hC1 _
   have h2 : |∑ a : Fin (p + 2),
-        (covDerivOfField (I := I) gRef A0 p x
-            - covDerivOfField (I := I) gRef A0' p x)
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p x
+            - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' p x)
           (Function.update (fun b : Fin (p + 2) => W b x) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun r : M => W a r) x) (σ x)))| ≤
       (∑ a : Fin (p + 2), Ca a) * d0 := by
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
@@ -374,21 +369,21 @@ private lemma towVal_le'
       (TangentSpace I : M → Type _))
     (σ : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) :
     ∃ C : Real, 0 ≤ C ∧
-      ∀ A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      ∀ A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2,
-        |towerStep (I := I) gRef A0 p W σ x| ≤
+        |Compactness.towerStep (I := I) gRef A0 p W σ x| ≤
           C * (Real.sqrt (normSq0S (I := I) gRef x (p + 1 + 2)
-                (covDerivOfField (I := I) gRef A0 (p + 1) x))
+                (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1) x))
               + Real.sqrt (normSq0S (I := I) gRef x (p + 2)
-                (covDerivOfField (I := I) gRef A0 p x))) := by
+                (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p x))) := by
   classical
   obtain ⟨C1, hC1nn, hC1⟩ := eval_le gRef x (p + 1 + 2)
     (Fin.cons (σ x) (fun a : Fin (p + 2) => W a x))
   have hCa : ∀ a : Fin (p + 2), ∃ C : Real, 0 ≤ C ∧
-      ∀ T : Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+      ∀ T : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (p + 2) x,
         |T (Function.update (fun b : Fin (p + 2) => W b x) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun r : M => W a r) x) (σ x)))| ≤
           C * Real.sqrt (normSq0S (I := I) gRef x (p + 2) T) :=
     fun a => eval_le gRef x (p + 2) _
@@ -396,19 +391,19 @@ private lemma towVal_le'
   refine ⟨C1 + ∑ a : Fin (p + 2), Ca a,
     add_nonneg hC1nn (Finset.sum_nonneg fun a _ => hCann a), fun A0 => ?_⟩
   set d1 : Real := Real.sqrt (normSq0S (I := I) gRef x (p + 1 + 2)
-    (covDerivOfField (I := I) gRef A0 (p + 1) x)) with hd1def
+    (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1) x)) with hd1def
   set d0 : Real := Real.sqrt (normSq0S (I := I) gRef x (p + 2)
-    (covDerivOfField (I := I) gRef A0 p x)) with hd0def
+    (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p x)) with hd0def
   have hd1nn : 0 ≤ d1 := Real.sqrt_nonneg _
   have hd0nn : 0 ≤ d0 := Real.sqrt_nonneg _
-  rw [towerStep]
+  rw [Compactness.towerStep]
   refine (abs_add_le _ _).trans ?_
-  have h1 : |(covDerivOfField (I := I) gRef A0 (p + 1) x)
+  have h1 : |(Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (p + 1) x)
       (Fin.cons (σ x) (fun a : Fin (p + 2) => W a x))| ≤ C1 * d1 := hC1 _
   have h2 : |∑ a : Fin (p + 2),
-        (covDerivOfField (I := I) gRef A0 p x)
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 p x)
           (Function.update (fun b : Fin (p + 2) => W b x) a
-            (((leviCivitaConnectionOfMetric (I := I) gRef)
+            (((leviCivitaConnection (I := I) gRef)
               (fun r : M => W a r) x) (σ x)))| ≤
       (∑ a : Fin (p + 2), Ca a) * d0 := by
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
@@ -427,12 +422,12 @@ private lemma gram_germ
     (i j : Fin (Module.finrank Real E))
     (σi σj : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (hσi : ∀ᶠ z in 𝓝ˢ ({x} : Set M),
-      σi z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) z)
+      σi z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) z)
     (hσj : ∀ᶠ z in 𝓝ˢ ({x} : Set M),
-      σj z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) z) :
-    chartGramOnE (I := I) u x i j
+      σj z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) z) :
+    Coordinates.chartGramOnE (I := I) u x i j
       =ᶠ[𝓝 (extChartAt I x x)]
-      sRep gRef x (Tensor0SBundle.metricTensorField (I := I) u) 0 ![σi, σj] := by
+      sRep gRef x (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0 ![σi, σj] := by
   have hαtarget : extChartAt I x x ∈ (extChartAt I x).target :=
     (extChartAt I x).map_source (mem_extChartAt_source (I := I) x)
   have hx : (extChartAt I x).symm (extChartAt I x x) = x :=
@@ -442,30 +437,30 @@ private lemma gram_germ
     have h := (continuousAt_extChartAt_symm'' (I := I) (x := x) hαtarget).tendsto
     rwa [hx] at h
   have hσi0 : ∀ᶠ q in 𝓝 x,
-      σi q = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) q := by
+      σi q = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) q := by
     simpa [nhdsSet_singleton] using hσi
   have hσj0 : ∀ᶠ q in 𝓝 x,
-      σj q = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) q := by
+      σj q = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) q := by
     simpa [nhdsSet_singleton] using hσj
   filter_upwards [htend.eventually hσi0, htend.eventually hσj0] with z hzi hzj
-  simp only [sRep, writtenInExtChartAt_real_apply]
+  simp only [sRep, Compactness.writtenInExtChartAt_real_apply]
   set q : M := (extChartAt I x).symm z with hq
-  have hval : (covDerivOfField (I := I) gRef
-        (Tensor0SBundle.metricTensorField (I := I) u) 0) q
+  have hval : (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+        (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0) q
         (fun a => (![σi, σj] : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
           (TangentSpace I : M → Type _)) a q)
       = u.inner q (σi q) (σj q) := by
-    have h0 : (covDerivOfField (I := I) gRef
-          (Tensor0SBundle.metricTensorField (I := I) u) 0) q
+    have h0 : (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef
+          (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0) q
           (fun a => (![σi, σj] : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
             (TangentSpace I : M → Type _)) a q)
-        = (Tensor0SBundle.metricTensorField (I := I) u) q
+        = (MetricCompatibility.Tensor.metricTensorField (I := I) u) q
             (fun a => (![σi, σj] : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
               (TangentSpace I : M → Type _)) a q) := rfl
-    rw [h0, Tensor0SBundle.metricTensorField_apply]
+    rw [h0, MetricCompatibility.Tensor.metricTensorField_apply]
     simp
-  rw [hval, hzi, hzj, chartGramOnE]
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+  rw [hval, hzi, hzj, Coordinates.chartGramOnE]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
   congr 1
 
 omit [Module.Finite ℝ E] in
@@ -475,35 +470,35 @@ private lemma gram0_le
     :
     ∃ C : Real, 0 ≤ C ∧ ∀ (u u' : SmoothRiemannianMetric I M)
       (i j : Fin (Module.finrank Real E)),
-      |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x i j - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u' x x i j| ≤
+      |DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x i j - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u' x x i j| ≤
         C * metricDerivNorm (I := I) 0 u u' gRef x := by
   classical
   have hC : ∀ t : Fin (Module.finrank Real E) × Fin (Module.finrank Real E),
       ∃ C : Real, 0 ≤ C ∧
-        ∀ T : Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+        ∀ T : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
             (I := I) (M := M) 2 x,
-          |T ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x t.1 x, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x t.2 x]| ≤
+          |T ![DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x t.1 x, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x t.2 x]| ≤
             C * Real.sqrt (normSq0S (I := I) gRef x 2 T) :=
     fun t => eval_le gRef x 2 _
   choose Cf hCf0 hCf using hC
   refine ⟨∑ t, Cf t, Finset.sum_nonneg fun t _ => hCf0 t, fun u u' i j => ?_⟩
-  have hentry : DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x i j - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u' x x i j
+  have hentry : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x i j - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u' x x i j
       = (metricDiffCovDerivAt (I := I) 0 u u' gRef x)
-          ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x] := by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-    have hu := Tensor0SBundle.metricTensorField_apply (I := I) u x
-      (fun a => (![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x,
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x] : Fin 2 → TangentSpace I x) a)
-    have hu' := Tensor0SBundle.metricTensorField_apply (I := I) u' x
-      (fun a => (![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x,
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x] : Fin 2 → TangentSpace I x) a)
+          ![DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x] := by
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
+    have hu := MetricCompatibility.Tensor.metricTensorField_apply (I := I) u x
+      (fun a => (![DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x,
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x] : Fin 2 → TangentSpace I x) a)
+    have hu' := MetricCompatibility.Tensor.metricTensorField_apply (I := I) u' x
+      (fun a => (![DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x,
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x] : Fin 2 → TangentSpace I x) a)
     simp only [metricDiffCovDerivAt]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hu hu'
     change u.inner x _ _ - u'.inner x _ _
-      = (metricCovDeriv (I := I) u gRef 0 x) _ - (metricCovDeriv (I := I) u' gRef 0 x) _
-    rw [show (metricCovDeriv (I := I) u gRef 0 x) = Tensor0SBundle.metricTensorField (I := I) u x
+      = (Convergence.CovariantDerivative.metricCovDeriv (I := I) u gRef 0 x) _ - (Convergence.CovariantDerivative.metricCovDeriv (I := I) u' gRef 0 x) _
+    rw [show (Convergence.CovariantDerivative.metricCovDeriv (I := I) u gRef 0 x) = MetricCompatibility.Tensor.metricTensorField (I := I) u x
       from rfl,
-      show (metricCovDeriv (I := I) u' gRef 0 x) = Tensor0SBundle.metricTensorField (I := I) u' x
+      show (Convergence.CovariantDerivative.metricCovDeriv (I := I) u' gRef 0 x) = MetricCompatibility.Tensor.metricTensorField (I := I) u' x
         from rfl,
       hu, hu']
   rw [hentry]
@@ -529,18 +524,18 @@ private lemma gram_pd_eq
     (σs : Fin (Module.finrank Real E) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (hσs : ∀ i, ∀ᶠ z in 𝓝ˢ ({x} : Set M),
-      σs i z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) z)
+      σs i z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) z)
     (u : SmoothRiemannianMetric I M) (m i j : Fin (Module.finrank Real E)) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u x i j) (extChartAt I x x)
-      = towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u x i j) (extChartAt I x x)
+      = Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0
           ![σs i, σs j] (σs m) x := by
   have hg := gram_germ gRef x u i j (σs i) (σs j) (hσs i) (hσs j)
-  have h1 : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u x i j) (extChartAt I x x)
-      = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-          (sRep gRef x (Tensor0SBundle.metricTensorField (I := I) u) 0 ![σs i, σs j])
+  have h1 : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u x i j) (extChartAt I x x)
+      = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+          (sRep gRef x (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0 ![σs i, σs j])
           (extChartAt I x x) := by
-    change fderiv Real _ (extChartAt I x x) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)
-      = fderiv Real _ (extChartAt I x x) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)
+    change fderiv Real _ (extChartAt I x x) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m)
+      = fderiv Real _ (extChartAt I x x) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m)
     rw [hg.fderiv_eq]
   rw [h1, sRep_pd_val gRef x _ 0 ![σs i, σs j] m (σs m) (hσs m)]
 
@@ -553,38 +548,38 @@ private lemma gram_pd2_eq
     (σs : Fin (Module.finrank Real E) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (hσs : ∀ i, ∀ᶠ z in 𝓝ˢ ({x} : Set M),
-      σs i z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) z)
+      σs i z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) z)
     (u : SmoothRiemannianMetric I M) (mm m i j : Fin (Module.finrank Real E)) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) mm
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u x i j)) (extChartAt I x x)
-      = towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 1
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) mm
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u x i j)) (extChartAt I x x)
+      = Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 1
           (Fin.cons (σs m) ![σs i, σs j]) (σs mm) x
         + ∑ a : Fin 2,
-            towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
+            Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0
               (Function.update ![σs i, σs j] a
-                (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                  (leviCivitaConnection_contMDiffCovariantDerivative
                     (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x := by
   have hg := gram_germ gRef x u i j (σs i) (σs j) (hσs i) (hσs j)
-  have hpd : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u x i j)
+  have hpd : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u x i j)
       =ᶠ[𝓝 (extChartAt I x x)]
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (sRep gRef x (Tensor0SBundle.metricTensorField (I := I) u) 0 ![σs i, σs j]) := by
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (sRep gRef x (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0 ![σs i, σs j]) := by
     have h' : ∀ᶠ z in 𝓝 (extChartAt I x x),
-        chartGramOnE (I := I) u x i j
-          =ᶠ[𝓝 z] sRep gRef x (Tensor0SBundle.metricTensorField (I := I) u) 0
+        Coordinates.chartGramOnE (I := I) u x i j
+          =ᶠ[𝓝 z] sRep gRef x (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0
             ![σs i, σs j] := hg.eventuallyEq_nhds
     filter_upwards [h'] with z hz
-    change fderiv Real _ z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) = fderiv Real _ z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)
+    change fderiv Real _ z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m) = fderiv Real _ z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m)
     rw [hz.fderiv_eq]
-  have h1 : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) mm
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u x i j)) (extChartAt I x x)
-      = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) mm
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-            (sRep gRef x (Tensor0SBundle.metricTensorField (I := I) u) 0 ![σs i, σs j]))
+  have h1 : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) mm
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u x i j)) (extChartAt I x x)
+      = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) mm
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+            (sRep gRef x (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0 ![σs i, σs j]))
           (extChartAt I x x) := by
-    change fderiv Real _ (extChartAt I x x) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) mm)
-      = fderiv Real _ (extChartAt I x x) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) mm)
+    change fderiv Real _ (extChartAt I x x) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) mm)
+      = fderiv Real _ (extChartAt I x x) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) mm)
     rw [hpd.fderiv_eq]
   rw [h1]
   exact sRep_pd2_val gRef x _ ![σs i, σs j] m mm (σs m) (σs mm) (hσs m) (hσs mm)
@@ -598,39 +593,39 @@ private lemma gram1_le
     (σs : Fin (Module.finrank Real E) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (hσs : ∀ i, ∀ᶠ z in 𝓝ˢ ({x} : Set M),
-      σs i z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) z) :
+      σs i z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) z) :
     ∃ C : Real, 0 ≤ C ∧ ∀ (u u' : SmoothRiemannianMetric I M)
       (m i j : Fin (Module.finrank Real E)),
-      |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u x i j) (extChartAt I x x)
-        - DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u' x i j) (extChartAt I x x)| ≤
+      |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u x i j) (extChartAt I x x)
+        - DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u' x i j) (extChartAt I x x)| ≤
       C * (metricDerivNorm (I := I) 1 u u' gRef x
             + metricDerivNorm (I := I) 0 u u' gRef x) := by
   classical
   have hC : ∀ t : Fin (Module.finrank Real E) × Fin (Module.finrank Real E)
       × Fin (Module.finrank Real E), ∃ C : Real, 0 ≤ C ∧
-      ∀ A0 A0' : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      ∀ A0 A0' : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2,
-        |towerStep (I := I) gRef A0 0 ![σs t.2.1, σs t.2.2] (σs t.1) x
-          - towerStep (I := I) gRef A0' 0 ![σs t.2.1, σs t.2.2] (σs t.1) x| ≤
+        |Compactness.towerStep (I := I) gRef A0 0 ![σs t.2.1, σs t.2.2] (σs t.1) x
+          - Compactness.towerStep (I := I) gRef A0' 0 ![σs t.2.1, σs t.2.2] (σs t.1) x| ≤
         C * (Real.sqrt (normSq0S (I := I) gRef x (0 + 1 + 2)
-              (covDerivOfField (I := I) gRef A0 (0 + 1) x
-                - covDerivOfField (I := I) gRef A0' (0 + 1) x))
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (0 + 1) x
+                - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' (0 + 1) x))
             + Real.sqrt (normSq0S (I := I) gRef x (0 + 2)
-              (covDerivOfField (I := I) gRef A0 0 x
-                - covDerivOfField (I := I) gRef A0' 0 x))) :=
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 0 x
+                - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' 0 x))) :=
     fun t => towVal_le gRef x 0 ![σs t.2.1, σs t.2.2] (σs t.1)
   choose Cf hCf0 hCf using hC
   refine ⟨∑ t, Cf t, Finset.sum_nonneg fun t _ => hCf0 t, fun u u' m i j => ?_⟩
   rw [gram_pd_eq gRef x σs hσs u m i j, gram_pd_eq gRef x σs hσs u' m i j]
-  have h := hCf (m, i, j) (Tensor0SBundle.metricTensorField (I := I) u)
-    (Tensor0SBundle.metricTensorField (I := I) u')
+  have h := hCf (m, i, j) (MetricCompatibility.Tensor.metricTensorField (I := I) u)
+    (MetricCompatibility.Tensor.metricTensorField (I := I) u')
   have hd1 : Real.sqrt (normSq0S (I := I) gRef x (0 + 1 + 2)
-      (covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) (0 + 1) x
-        - covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') (0 + 1) x))
+      (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) (0 + 1) x
+        - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u') (0 + 1) x))
       = metricDerivNorm (I := I) 1 u u' gRef x := rfl
   have hd0 : Real.sqrt (normSq0S (I := I) gRef x (0 + 2)
-      (covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0 x
-        - covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') 0 x))
+      (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0 x
+        - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u') 0 x))
       = metricDerivNorm (I := I) 0 u u' gRef x := rfl
   rw [hd1, hd0] at h
   refine h.trans ?_
@@ -650,52 +645,52 @@ private lemma gram2_le
     (σs : Fin (Module.finrank Real E) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (hσs : ∀ i, ∀ᶠ z in 𝓝ˢ ({x} : Set M),
-      σs i z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) z) :
+      σs i z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) z) :
     ∃ C : Real, 0 ≤ C ∧ ∀ (u u' : SmoothRiemannianMetric I M)
       (mm m i j : Fin (Module.finrank Real E)),
-      |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) mm
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u x i j)) (extChartAt I x x)
-        - DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) mm
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u' x i j)) (extChartAt I x x)| ≤
+      |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) mm
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u x i j)) (extChartAt I x x)
+        - DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) mm
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u' x i j)) (extChartAt I x x)| ≤
       C * (metricDerivNorm (I := I) 2 u u' gRef x
             + metricDerivNorm (I := I) 1 u u' gRef x
             + metricDerivNorm (I := I) 0 u u' gRef x) := by
   classical
   have hC1 : ∀ t : (Fin (Module.finrank Real E) × Fin (Module.finrank Real E))
       × Fin (Module.finrank Real E) × Fin (Module.finrank Real E), ∃ C : Real, 0 ≤ C ∧
-      ∀ A0 A0' : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      ∀ A0 A0' : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2,
-        |towerStep (I := I) gRef A0 1 (Fin.cons (σs t.1.2) ![σs t.2.1, σs t.2.2]) (σs t.1.1) x
-          - towerStep (I := I) gRef A0' 1 (Fin.cons (σs t.1.2) ![σs t.2.1, σs t.2.2]) (σs t.1.1) x|
+        |Compactness.towerStep (I := I) gRef A0 1 (Fin.cons (σs t.1.2) ![σs t.2.1, σs t.2.2]) (σs t.1.1) x
+          - Compactness.towerStep (I := I) gRef A0' 1 (Fin.cons (σs t.1.2) ![σs t.2.1, σs t.2.2]) (σs t.1.1) x|
             ≤
         C * (Real.sqrt (normSq0S (I := I) gRef x (1 + 1 + 2)
-              (covDerivOfField (I := I) gRef A0 (1 + 1) x
-                - covDerivOfField (I := I) gRef A0' (1 + 1) x))
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (1 + 1) x
+                - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' (1 + 1) x))
             + Real.sqrt (normSq0S (I := I) gRef x (1 + 2)
-              (covDerivOfField (I := I) gRef A0 1 x
-                - covDerivOfField (I := I) gRef A0' 1 x))) :=
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 1 x
+                - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' 1 x))) :=
     fun t => towVal_le gRef x 1 (Fin.cons (σs t.1.2) ![σs t.2.1, σs t.2.2]) (σs t.1.1)
   have hC0 : ∀ t : ((Fin (Module.finrank Real E) × Fin (Module.finrank Real E))
       × Fin (Module.finrank Real E) × Fin (Module.finrank Real E)) × Fin 2,
       ∃ C : Real, 0 ≤ C ∧
-      ∀ A0 A0' : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      ∀ A0 A0' : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2,
-        |towerStep (I := I) gRef A0 0
+        |Compactness.towerStep (I := I) gRef A0 0
             (Function.update ![σs t.1.2.1, σs t.1.2.2] t.2
-              (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+              (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                (leviCivitaConnection_contMDiffCovariantDerivative
                   (I := I) gRef) (σs t.1.1.2) (![σs t.1.2.1, σs t.1.2.2] t.2))) (σs t.1.1.1) x
-          - towerStep (I := I) gRef A0' 0
+          - Compactness.towerStep (I := I) gRef A0' 0
               (Function.update ![σs t.1.2.1, σs t.1.2.2] t.2
-                (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                  (leviCivitaConnection_contMDiffCovariantDerivative
                     (I := I) gRef) (σs t.1.1.2) (![σs t.1.2.1, σs t.1.2.2] t.2))) (σs t.1.1.1) x| ≤
         C * (Real.sqrt (normSq0S (I := I) gRef x (0 + 1 + 2)
-              (covDerivOfField (I := I) gRef A0 (0 + 1) x
-                - covDerivOfField (I := I) gRef A0' (0 + 1) x))
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (0 + 1) x
+                - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' (0 + 1) x))
             + Real.sqrt (normSq0S (I := I) gRef x (0 + 2)
-              (covDerivOfField (I := I) gRef A0 0 x
-                - covDerivOfField (I := I) gRef A0' 0 x))) :=
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 0 x
+                - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0' 0 x))) :=
     fun t => towVal_le gRef x 0 _ (σs t.1.1.1)
   choose C1 hC10 hC1f using hC1
   choose C0 hC00 hC0f using hC0
@@ -709,83 +704,83 @@ private lemma gram2_le
   have hdN1nn : 0 ≤ dN1 := Real.sqrt_nonneg _
   have hdN0nn : 0 ≤ dN0 := Real.sqrt_nonneg _
   rw [gram_pd2_eq gRef x σs hσs u mm m i j, gram_pd2_eq gRef x σs hσs u' mm m i j]
-  set T1 : Real := towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 1
+  set T1 : Real := Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 1
     (Fin.cons (σs m) ![σs i, σs j]) (σs mm) x with hT1
-  set T1' : Real := towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') 1
+  set T1' : Real := Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u') 1
     (Fin.cons (σs m) ![σs i, σs j]) (σs mm) x with hT1'
   have hsplit : T1 + (∑ a : Fin 2,
-        towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
+        Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0
           (Function.update ![σs i, σs j] a
-            (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+            (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+              (leviCivitaConnection_contMDiffCovariantDerivative
                 (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x)
       - (T1' + ∑ a : Fin 2,
-          towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') 0
+          Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u') 0
             (Function.update ![σs i, σs j] a
-              (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+              (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                (leviCivitaConnection_contMDiffCovariantDerivative
                   (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x)
       = (T1 - T1') + ∑ a : Fin 2,
-          (towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
+          (Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0
               (Function.update ![σs i, σs j] a
-                (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                  (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                  (leviCivitaConnection_contMDiffCovariantDerivative
                     (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x
-            - towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') 0
+            - Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u') 0
                 (Function.update ![σs i, σs j] a
-                  (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                  (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                    (leviCivitaConnection_contMDiffCovariantDerivative
                       (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x) := by
     rw [Finset.sum_sub_distrib]
     ring
   rw [hsplit]
   refine (abs_add_le _ _).trans ?_
-  have h1 := hC1f ((mm, m), i, j) (Tensor0SBundle.metricTensorField (I := I) u)
-    (Tensor0SBundle.metricTensorField (I := I) u')
+  have h1 := hC1f ((mm, m), i, j) (MetricCompatibility.Tensor.metricTensorField (I := I) u)
+    (MetricCompatibility.Tensor.metricTensorField (I := I) u')
   have hd2 : Real.sqrt (normSq0S (I := I) gRef x (1 + 1 + 2)
-      (covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) (1 + 1) x
-        - covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') (1 + 1) x))
+      (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) (1 + 1) x
+        - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u') (1 + 1) x))
       = dN2 := rfl
   have hd1 : Real.sqrt (normSq0S (I := I) gRef x (1 + 2)
-      (covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 1 x
-        - covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') 1 x))
+      (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 1 x
+        - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u') 1 x))
       = dN1 := rfl
   rw [hd2, hd1] at h1
   have h1' : |T1 - T1'| ≤ C1 ((mm, m), i, j) * (dN2 + dN1) := h1
   have h0 : ∀ a : Fin 2,
-      |towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
+      |Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0
           (Function.update ![σs i, σs j] a
-            (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+            (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+              (leviCivitaConnection_contMDiffCovariantDerivative
                 (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x
-        - towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') 0
+        - Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u') 0
             (Function.update ![σs i, σs j] a
-              (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+              (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                (leviCivitaConnection_contMDiffCovariantDerivative
                   (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x| ≤
       C0 (((mm, m), i, j), a) * (dN1 + dN0) := by
     intro a
-    have h := hC0f (((mm, m), i, j), a) (Tensor0SBundle.metricTensorField (I := I) u)
-      (Tensor0SBundle.metricTensorField (I := I) u')
+    have h := hC0f (((mm, m), i, j), a) (MetricCompatibility.Tensor.metricTensorField (I := I) u)
+      (MetricCompatibility.Tensor.metricTensorField (I := I) u')
     have hda : Real.sqrt (normSq0S (I := I) gRef x (0 + 1 + 2)
-        (covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) (0 + 1) x
-          - covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') (0 + 1) x))
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) (0 + 1) x
+          - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u') (0 + 1) x))
         = dN1 := rfl
     have hdb : Real.sqrt (normSq0S (I := I) gRef x (0 + 2)
-        (covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0 x
-          - covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') 0 x))
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0 x
+          - Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u') 0 x))
         = dN0 := rfl
     rwa [hda, hdb] at h
   have hsum0 : |∑ a : Fin 2,
-      (towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
+      (Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0
           (Function.update ![σs i, σs j] a
-            (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+            (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+              (leviCivitaConnection_contMDiffCovariantDerivative
                 (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x
-        - towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u') 0
+        - Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u') 0
             (Function.update ![σs i, σs j] a
-              (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+              (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                (leviCivitaConnection_contMDiffCovariantDerivative
                   (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x)| ≤
       (∑ a : Fin 2, C0 (((mm, m), i, j), a)) * (dN1 + dN0) := by
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
@@ -833,13 +828,13 @@ private lemma exists_slotSections
     ∃ σs : Fin (Module.finrank Real E) → ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M → Type _),
       ∀ i, ∀ᶠ z in 𝓝ˢ ({x} : Set M),
-        σs i z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) z := by
+        σs i z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) z := by
   classical
   have hσex : ∀ i : Fin (Module.finrank Real E),
       ∃ σ : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _),
         ∀ᶠ z in 𝓝ˢ ({x} : Set M),
-          σ z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) z :=
-    fun i => exists_section_eqOn_compact (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+          σ z = tangentConstInChart (𝕜 := Real) (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) z :=
+    fun i => Compactness.exists_section_eqOn_compact (I := I) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
       isCompact_singleton (Set.singleton_subset_iff.mpr (mem_chart_source H x))
   choose σs hσs using hσex
   exact ⟨σs, hσs⟩
@@ -850,7 +845,7 @@ theorem jet2Diff_le_dNorm
     [Module.Finite ℝ E]
     :
     ∃ C : Real, 0 < C ∧ ∀ u u' : SmoothRiemannianMetric I M,
-      DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) u u' x (extChartAt I x x) ≤
+      DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) u u' x (extChartAt I x x) ≤
         C * ∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a u u' gRef x := by
   classical
   obtain ⟨σs, hσs⟩ := exists_slotSections (I := I) x
@@ -885,12 +880,12 @@ theorem jet2Diff_le_dNorm
       + metricDerivNorm (I := I) 0 u u' gRef x ≤ S := by rw [hSexp]; linarith
   have hψ : (extChartAt I x).symm (extChartAt I x x) = x :=
     (extChartAt I x).left_inv (mem_extChartAt_source (I := I) x)
-  have hA : DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) u u' x
+  have hA : DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M) u u' x
       ((extChartAt I x).symm (extChartAt I x x)) ≤ n2 * C0 * S := by
     rw [hψ]
-    unfold DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum Matrix.entrywiseL1
+    unfold DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum Matrix.entrywiseL1
     calc ∑ pq : Fin (Module.finrank Real E) × Fin (Module.finrank Real E),
-          |(DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u' x x) pq.1 pq.2|
+          |(DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u' x x) pq.1 pq.2|
         ≤ ∑ _pq : Fin (Module.finrank Real E) × Fin (Module.finrank Real E),
             C0 * S := by
           refine Finset.sum_le_sum fun pq _ => ?_
@@ -900,14 +895,14 @@ theorem jet2Diff_le_dNorm
       _ = n2 * (C0 * S) := by
           rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       _ = n2 * C0 * S := by ring
-  have hB : DifferentialGeometry.Tensor.Coordinates.chartGramPartialDiffSum (I := I) (M := M) u u' x (extChartAt I x x)
+  have hB : DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartialDiffSum (I := I) (M := M) u u' x (extChartAt I x x)
       ≤ n3 * C1 * S := by
-    unfold DifferentialGeometry.Tensor.Coordinates.chartGramPartialDiffSum DifferentialGeometry.Tensor.Coordinates.chartGramPartialAbsDiffEntry
+    unfold DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartialDiffSum DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartialAbsDiffEntry
     calc ∑ p : Fin (Module.finrank Real E) × Fin (Module.finrank Real E)
           × Fin (Module.finrank Real E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.1 (chartGramOnE (I := I) u x p.1 p.2.2)
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p.2.1 (Coordinates.chartGramOnE (I := I) u x p.1 p.2.2)
               (extChartAt I x x)
-            - DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.1 (chartGramOnE (I := I) u' x p.1 p.2.2)
+            - DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p.2.1 (Coordinates.chartGramOnE (I := I) u' x p.1 p.2.2)
               (extChartAt I x x)|
         ≤ ∑ _p : Fin (Module.finrank Real E) × Fin (Module.finrank Real E)
             × Fin (Module.finrank Real E), C1 * S := by
@@ -917,16 +912,16 @@ theorem jet2Diff_le_dNorm
       _ = n3 * (C1 * S) := by
           rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       _ = n3 * C1 * S := by ring
-  have hCc : DifferentialGeometry.Tensor.Coordinates.chartGramPartial2DiffSum (I := I) (M := M) u u' x (extChartAt I x x)
+  have hCc : DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartial2DiffSum (I := I) (M := M) u u' x (extChartAt I x x)
       ≤ n4 * C2 * S := by
-    unfold DifferentialGeometry.Tensor.Coordinates.chartGramPartial2DiffSum DifferentialGeometry.Tensor.Coordinates.chartGramPartial2AbsDiffEntry
+    unfold DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartial2DiffSum DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartial2AbsDiffEntry
     calc ∑ p : Fin (Module.finrank Real E) × Fin (Module.finrank Real E)
           × Fin (Module.finrank Real E) × Fin (Module.finrank Real E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.1
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.1 (chartGramOnE (I := I) u x p.2.2.1 p.2.2.2))
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p.1
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p.2.1 (Coordinates.chartGramOnE (I := I) u x p.2.2.1 p.2.2.2))
               (extChartAt I x x)
-            - DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.1
-                (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.1 (chartGramOnE (I := I) u' x p.2.2.1 p.2.2.2))
+            - DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p.1
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p.2.1 (Coordinates.chartGramOnE (I := I) u' x p.2.2.1 p.2.2.2))
                 (extChartAt I x x)|
         ≤ ∑ _p : Fin (Module.finrank Real E) × Fin (Module.finrank Real E)
             × Fin (Module.finrank Real E) × Fin (Module.finrank Real E), C2 * S := by
@@ -936,11 +931,11 @@ theorem jet2Diff_le_dNorm
       _ = n4 * (C2 * S) := by
           rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       _ = n4 * C2 * S := by ring
-  unfold DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum
-  calc DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) u u' x
+  unfold DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet1DiffSum
+  calc DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M) u u' x
         ((extChartAt I x).symm (extChartAt I x x))
-      + DifferentialGeometry.Tensor.Coordinates.chartGramPartialDiffSum (I := I) (M := M) u u' x (extChartAt I x x)
-      + DifferentialGeometry.Tensor.Coordinates.chartGramPartial2DiffSum (I := I) (M := M) u u' x (extChartAt I x x)
+      + DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartialDiffSum (I := I) (M := M) u u' x (extChartAt I x x)
+      + DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartial2DiffSum (I := I) (M := M) u u' x (extChartAt I x x)
       ≤ n2 * C0 * S + n3 * C1 * S + n4 * C2 * S := by
         exact add_le_add (add_le_add hA hB) hCc
     _ ≤ (n2 * C0 + n3 * C1 + n4 * C2 + 1) * S := by nlinarith
@@ -953,49 +948,49 @@ theorem gramJet_le_covNorm
     :
     ∃ C : Real, 0 < C ∧ ∀ u : SmoothRiemannianMetric I M,
       (∀ m i j : Fin (Module.finrank Real E),
-        |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u x i j) (extChartAt I x x)| ≤
-          C * ∑ a ∈ Finset.range 3, metricCovDerivNorm (I := I) a u gRef x)
+        |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u x i j) (extChartAt I x x)| ≤
+          C * ∑ a ∈ Finset.range 3, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a u gRef x)
       ∧ (∀ mm m i j : Fin (Module.finrank Real E),
-        |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) mm
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u x i j))
+        |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) mm
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u x i j))
             (extChartAt I x x)| ≤
-          C * ∑ a ∈ Finset.range 3, metricCovDerivNorm (I := I) a u gRef x) := by
+          C * ∑ a ∈ Finset.range 3, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a u gRef x) := by
   classical
   obtain ⟨σs, hσs⟩ := exists_slotSections (I := I) x
   have hK1 : ∀ t : Fin (Module.finrank Real E) × Fin (Module.finrank Real E)
       × Fin (Module.finrank Real E), ∃ C : Real, 0 ≤ C ∧
-      ∀ A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      ∀ A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2,
-        |towerStep (I := I) gRef A0 0 ![σs t.2.1, σs t.2.2] (σs t.1) x| ≤
+        |Compactness.towerStep (I := I) gRef A0 0 ![σs t.2.1, σs t.2.2] (σs t.1) x| ≤
         C * (Real.sqrt (normSq0S (I := I) gRef x (0 + 1 + 2)
-              (covDerivOfField (I := I) gRef A0 (0 + 1) x))
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (0 + 1) x))
             + Real.sqrt (normSq0S (I := I) gRef x (0 + 2)
-              (covDerivOfField (I := I) gRef A0 0 x))) :=
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 0 x))) :=
     fun t => towVal_le' gRef x 0 ![σs t.2.1, σs t.2.2] (σs t.1)
   have hK2 : ∀ t : (Fin (Module.finrank Real E) × Fin (Module.finrank Real E))
       × Fin (Module.finrank Real E) × Fin (Module.finrank Real E), ∃ C : Real, 0 ≤ C ∧
-      ∀ A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      ∀ A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2,
-        |towerStep (I := I) gRef A0 1 (Fin.cons (σs t.1.2) ![σs t.2.1, σs t.2.2]) (σs t.1.1) x| ≤
+        |Compactness.towerStep (I := I) gRef A0 1 (Fin.cons (σs t.1.2) ![σs t.2.1, σs t.2.2]) (σs t.1.1) x| ≤
         C * (Real.sqrt (normSq0S (I := I) gRef x (1 + 1 + 2)
-              (covDerivOfField (I := I) gRef A0 (1 + 1) x))
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (1 + 1) x))
             + Real.sqrt (normSq0S (I := I) gRef x (1 + 2)
-              (covDerivOfField (I := I) gRef A0 1 x))) :=
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 1 x))) :=
     fun t => towVal_le' gRef x 1 (Fin.cons (σs t.1.2) ![σs t.2.1, σs t.2.2]) (σs t.1.1)
   have hK0 : ∀ t : ((Fin (Module.finrank Real E) × Fin (Module.finrank Real E))
       × Fin (Module.finrank Real E) × Fin (Module.finrank Real E)) × Fin 2,
       ∃ C : Real, 0 ≤ C ∧
-      ∀ A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      ∀ A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2,
-        |towerStep (I := I) gRef A0 0
+        |Compactness.towerStep (I := I) gRef A0 0
             (Function.update ![σs t.1.2.1, σs t.1.2.2] t.2
-              (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+              (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                (leviCivitaConnection_contMDiffCovariantDerivative
                   (I := I) gRef) (σs t.1.1.2) (![σs t.1.2.1, σs t.1.2.2] t.2))) (σs t.1.1.1) x| ≤
         C * (Real.sqrt (normSq0S (I := I) gRef x (0 + 1 + 2)
-              (covDerivOfField (I := I) gRef A0 (0 + 1) x))
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 (0 + 1) x))
             + Real.sqrt (normSq0S (I := I) gRef x (0 + 2)
-              (covDerivOfField (I := I) gRef A0 0 x))) :=
+              (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef A0 0 x))) :=
     fun t => towVal_le' gRef x 0 _ (σs t.1.1.1)
   choose K1 hK10 hK1f using hK1
   choose K2 hK20 hK2f using hK2
@@ -1005,14 +1000,14 @@ theorem gramJet_le_covNorm
     have h2 : 0 ≤ ∑ t, K2 t := Finset.sum_nonneg fun t _ => hK20 t
     have h0 : 0 ≤ ∑ t, K0 t := Finset.sum_nonneg fun t _ => hK00 t
     linarith, fun u => ?_⟩
-  set cS : Real := ∑ a ∈ Finset.range 3, metricCovDerivNorm (I := I) a u gRef x with hcS
-  have hcSexp : cS = metricCovDerivNorm (I := I) 0 u gRef x
-      + metricCovDerivNorm (I := I) 1 u gRef x
-      + metricCovDerivNorm (I := I) 2 u gRef x := by
+  set cS : Real := ∑ a ∈ Finset.range 3, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a u gRef x with hcS
+  have hcSexp : cS = Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 0 u gRef x
+      + Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 u gRef x
+      + Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 2 u gRef x := by
     rw [hcS, Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one]
-  have hc0nn : 0 ≤ metricCovDerivNorm (I := I) 0 u gRef x := Real.sqrt_nonneg _
-  have hc1nn : 0 ≤ metricCovDerivNorm (I := I) 1 u gRef x := Real.sqrt_nonneg _
-  have hc2nn : 0 ≤ metricCovDerivNorm (I := I) 2 u gRef x := Real.sqrt_nonneg _
+  have hc0nn : 0 ≤ Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 0 u gRef x := Real.sqrt_nonneg _
+  have hc1nn : 0 ≤ Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 u gRef x := Real.sqrt_nonneg _
+  have hc2nn : 0 ≤ Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 2 u gRef x := Real.sqrt_nonneg _
   have hcSnn : 0 ≤ cS := by rw [hcSexp]; linarith
   have hK1sum : 0 ≤ ∑ t, K1 t := Finset.sum_nonneg fun t _ => hK10 t
   have hK2sum : 0 ≤ ∑ t, K2 t := Finset.sum_nonneg fun t _ => hK20 t
@@ -1020,54 +1015,54 @@ theorem gramJet_le_covNorm
   constructor
   · intro m i j
     rw [gram_pd_eq gRef x σs hσs u m i j]
-    have h := hK1f (m, i, j) (Tensor0SBundle.metricTensorField (I := I) u)
+    have h := hK1f (m, i, j) (MetricCompatibility.Tensor.metricTensorField (I := I) u)
     have hda : Real.sqrt (normSq0S (I := I) gRef x (0 + 1 + 2)
-        (covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) (0 + 1) x))
-        = metricCovDerivNorm (I := I) 1 u gRef x := rfl
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) (0 + 1) x))
+        = Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 u gRef x := rfl
     have hdb : Real.sqrt (normSq0S (I := I) gRef x (0 + 2)
-        (covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0 x))
-        = metricCovDerivNorm (I := I) 0 u gRef x := rfl
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0 x))
+        = Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 0 u gRef x := rfl
     rw [hda, hdb] at h
     refine h.trans ?_
     have hle : K1 (m, i, j) ≤ (∑ t, K1 t) + ((∑ t, K2 t) + ∑ t, K0 t) + 1 := by
       have := Finset.single_le_sum (fun t _ => hK10 t) (Finset.mem_univ (m, i, j))
       linarith
-    have hcle : metricCovDerivNorm (I := I) 1 u gRef x
-        + metricCovDerivNorm (I := I) 0 u gRef x ≤ cS := by rw [hcSexp]; linarith
-    have hbnn : 0 ≤ metricCovDerivNorm (I := I) 1 u gRef x
-        + metricCovDerivNorm (I := I) 0 u gRef x := by linarith
+    have hcle : Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 u gRef x
+        + Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 0 u gRef x ≤ cS := by rw [hcSexp]; linarith
+    have hbnn : 0 ≤ Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 u gRef x
+        + Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 0 u gRef x := by linarith
     have hBnn : 0 ≤ (∑ t, K1 t) + ((∑ t, K2 t) + ∑ t, K0 t) + 1 := by linarith
     exact mul_le_mul hle hcle hbnn hBnn
   · intro mm m i j
     rw [gram_pd2_eq gRef x σs hσs u mm m i j]
     refine (abs_add_le _ _).trans ?_
-    have h2 := hK2f ((mm, m), i, j) (Tensor0SBundle.metricTensorField (I := I) u)
+    have h2 := hK2f ((mm, m), i, j) (MetricCompatibility.Tensor.metricTensorField (I := I) u)
     have hda2 : Real.sqrt (normSq0S (I := I) gRef x (1 + 1 + 2)
-        (covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) (1 + 1) x))
-        = metricCovDerivNorm (I := I) 2 u gRef x := rfl
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) (1 + 1) x))
+        = Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 2 u gRef x := rfl
     have hdb2 : Real.sqrt (normSq0S (I := I) gRef x (1 + 2)
-        (covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 1 x))
-        = metricCovDerivNorm (I := I) 1 u gRef x := rfl
+        (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 1 x))
+        = Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 u gRef x := rfl
     rw [hda2, hdb2] at h2
     have h0 : |∑ a : Fin 2,
-        towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
+        Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0
           (Function.update ![σs i, σs j] a
-            (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-              (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+            (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+              (leviCivitaConnection_contMDiffCovariantDerivative
                 (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x| ≤
         (∑ a : Fin 2, K0 (((mm, m), i, j), a))
-          * (metricCovDerivNorm (I := I) 1 u gRef x
-              + metricCovDerivNorm (I := I) 0 u gRef x) := by
+          * (Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 u gRef x
+              + Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 0 u gRef x) := by
       refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
       rw [Finset.sum_mul]
       refine Finset.sum_le_sum fun a _ => ?_
-      have h := hK0f (((mm, m), i, j), a) (Tensor0SBundle.metricTensorField (I := I) u)
+      have h := hK0f (((mm, m), i, j), a) (MetricCompatibility.Tensor.metricTensorField (I := I) u)
       have hda : Real.sqrt (normSq0S (I := I) gRef x (0 + 1 + 2)
-          (covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) (0 + 1) x))
-          = metricCovDerivNorm (I := I) 1 u gRef x := rfl
+          (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) (0 + 1) x))
+          = Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 u gRef x := rfl
       have hdb : Real.sqrt (normSq0S (I := I) gRef x (0 + 2)
-          (covDerivOfField (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0 x))
-          = metricCovDerivNorm (I := I) 0 u gRef x := rfl
+          (Convergence.CovariantDerivative.covDerivOfField (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0 x))
+          = Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 0 u gRef x := rfl
       rwa [hda, hdb] at h
     have hK2le : K2 ((mm, m), i, j) ≤ ∑ t, K2 t :=
       Finset.single_le_sum (fun t _ => hK20 t) (Finset.mem_univ _)
@@ -1082,19 +1077,19 @@ theorem gramJet_le_covNorm
               (fun t _ _ => hK00 t)
     have hK0ann : 0 ≤ ∑ a : Fin 2, K0 (((mm, m), i, j), a) :=
       Finset.sum_nonneg fun a _ => hK00 _
-    calc |towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 1
+    calc |Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 1
             (Fin.cons (σs m) ![σs i, σs j]) (σs mm) x|
           + |∑ a : Fin 2,
-              towerStep (I := I) gRef (Tensor0SBundle.metricTensorField (I := I) u) 0
+              Compactness.towerStep (I := I) gRef (MetricCompatibility.Tensor.metricTensorField (I := I) u) 0
                 (Function.update ![σs i, σs j] a
-                  (covSection (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-                    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+                  (covSection (I := I) (leviCivitaConnection (I := I) gRef)
+                    (leviCivitaConnection_contMDiffCovariantDerivative
                       (I := I) gRef) (σs m) (![σs i, σs j] a))) (σs mm) x|
-        ≤ K2 ((mm, m), i, j) * (metricCovDerivNorm (I := I) 2 u gRef x
-              + metricCovDerivNorm (I := I) 1 u gRef x)
+        ≤ K2 ((mm, m), i, j) * (Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 2 u gRef x
+              + Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 u gRef x)
             + (∑ a : Fin 2, K0 (((mm, m), i, j), a))
-              * (metricCovDerivNorm (I := I) 1 u gRef x
-                  + metricCovDerivNorm (I := I) 0 u gRef x) := add_le_add h2 h0
+              * (Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 u gRef x
+                  + Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 0 u gRef x) := add_le_add h2 h0
       _ ≤ ((∑ t, K1 t) + ((∑ t, K2 t) + ∑ t, K0 t) + 1) * cS := by
           have h1 := hK20 ((mm, m), i, j)
           rw [hcSexp]
@@ -1104,7 +1099,7 @@ end JetEndpoints
 
 section InvGram
 
-open Matrix
+open _root_.Matrix
 
 variable (gRef : SmoothRiemannianMetric I M) (x : M)
 
@@ -1114,33 +1109,33 @@ private lemma gram_quad_low
     [Module.Finite ℝ E]
     :
     ∃ c0 : Real, 0 < c0 ∧ ∀ ξ : Fin (Module.finrank Real E) → Real,
-      c0 * (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gRef x x) *ᵥ ξ := by
+      c0 * (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gRef x x) *ᵥ ξ := by
   classical
   have hxbase : x ∈ (trivializationAt E (TangentSpace I : M → Type _) x).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' x
   set f : (Fin (Module.finrank Real E) → Real) → Real :=
-    fun ξ => ξ ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gRef x x) *ᵥ ξ with hf
+    fun ξ => ξ ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gRef x x) *ᵥ ξ with hf
   have hfeq : ∀ ξ : Fin (Module.finrank Real E) → Real, f ξ =
-      gRef.inner x (∑ i, ξ i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-        (∑ j, ξ j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x) := by
+      gRef.inner x (∑ i, ξ i • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+        (∑ j, ξ j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x) := by
     intro ξ
-    have h := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) gRef x x ξ
+    have h := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) gRef x x ξ
     have hstar : star ξ = ξ := funext fun i => by simp
     rw [hstar] at h
     exact h
   have hfpos : ∀ ξ : Fin (Module.finrank Real E) → Real, ξ ≠ 0 → 0 < f ξ := by
     intro ξ hξ
     rw [hfeq]
-    set w := ∑ i, ξ i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x with hw
+    set w := ∑ i, ξ i • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x with hw
     have hwnz : w ≠ 0 := by
       intro hw0
-      have hli := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_linearIndependent (I := I) x hxbase
+      have hli := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_linearIndependent (I := I) x hxbase
       rw [Fintype.linearIndependent_iff] at hli
       exact hξ (funext (hli ξ hw0))
     exact gRef.pos x w hwnz
   have hfcont : Continuous f := by
     have hfe : f = fun ξ : Fin (Module.finrank Real E) → Real =>
-        ∑ i, ξ i * ∑ j, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gRef x x i j * ξ j := by
+        ∑ i, ξ i * ∑ j, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gRef x x i j * ξ j := by
       funext ξ
       simp [hf, dotProduct, Matrix.mulVec]
     rw [hfe]
@@ -1208,8 +1203,8 @@ private lemma gram_quad_low
       field_simp
     have hle : f ξ0 ≤ f (r⁻¹ • ξ) := hmin hξ'S
     have hfξ' : f (r⁻¹ • ξ) = (r ^ 2)⁻¹ * f ξ := by
-      change (r⁻¹ • ξ) ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gRef x x) *ᵥ (r⁻¹ • ξ)
-        = (r ^ 2)⁻¹ * (ξ ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gRef x x) *ᵥ ξ)
+      change (r⁻¹ • ξ) ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gRef x x) *ᵥ (r⁻¹ • ξ)
+        = (r ^ 2)⁻¹ * (ξ ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gRef x x) *ᵥ ξ)
       rw [Matrix.mulVec_smul, smul_dotProduct, dotProduct_smul]
       rw [smul_eq_mul, smul_eq_mul, ← mul_assoc]
       rw [show r⁻¹ * r⁻¹ = (r ^ 2)⁻¹ by rw [sq]; rw [mul_inv]]
@@ -1236,28 +1231,28 @@ theorem invGram_le_of_low
     FiberBundle.mem_baseSet_trivializationAt' x
   have hμ : 0 < lam * c0 := by positivity
   refine ⟨(lam * c0)⁻¹, (inv_nonneg).mpr hμ.le, fun u hlow k l => ?_⟩
-  have hdet : IsUnit (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x).det :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) u x hxbase).ne'.isUnit
+  have hdet : IsUnit (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x).det :=
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) u x hxbase).ne'.isUnit
   have hulow : ∀ ξ : Fin (Module.finrank Real E) → Real,
-      lam * c0 * (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x) *ᵥ ξ := by
+      lam * c0 * (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x) *ᵥ ξ := by
     intro ξ
-    have hu := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) u x x ξ
-    have hg := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) gRef x x ξ
+    have hu := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) u x x ξ
+    have hg := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) gRef x x ξ
     have hstar : star ξ = ξ := funext fun i => by simp
     rw [hstar] at hu hg
     calc lam * c0 * (ξ ⬝ᵥ ξ) = lam * (c0 * (ξ ⬝ᵥ ξ)) := by ring
-      _ ≤ lam * (ξ ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gRef x x) *ᵥ ξ) :=
+      _ ≤ lam * (ξ ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gRef x x) *ᵥ ξ) :=
           mul_le_mul_of_nonneg_left (hquad ξ) hlam.le
-      _ = lam * gRef.inner x (∑ i, ξ i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-            (∑ j, ξ j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x) := by rw [hg]
-      _ ≤ u.inner x (∑ i, ξ i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-            (∑ j, ξ j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x) := hlow _
-      _ = ξ ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x) *ᵥ ξ := hu.symm
+      _ = lam * gRef.inner x (∑ i, ξ i • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+            (∑ j, ξ j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x) := by rw [hg]
+      _ ≤ u.inner x (∑ i, ξ i • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x)
+            (∑ j, ξ j • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x) := hlow _
+      _ = ξ ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x) *ᵥ ξ := hu.symm
   set η : Fin (Module.finrank Real E) → Real :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x)⁻¹ *ᵥ Pi.single l 1 with hη
-  have hGη : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x) *ᵥ η = Pi.single l 1 := by
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x)⁻¹ *ᵥ Pi.single l 1 with hη
+  have hGη : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x) *ᵥ η = Pi.single l 1 := by
     rw [hη, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hdet, Matrix.one_mulVec]
-  have hquadη : η ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x) *ᵥ η = η l := by
+  have hquadη : η ⬝ᵥ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x) *ᵥ η = η l := by
     rw [hGη]
     simp [dotProduct, Pi.single_apply]
   have hηnn : 0 ≤ η ⬝ᵥ η := Finset.sum_nonneg fun i _ => mul_self_nonneg _
@@ -1296,7 +1291,7 @@ theorem invGram_le_of_low
   have hentry : chartInvGramMatrix (I := I) u x x k l = η k := by
     rw [hη]
     show chartInvGramMatrix (I := I) u x x k l
-      = ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x)⁻¹ *ᵥ Pi.single l 1) k
+      = ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x)⁻¹ *ᵥ Pi.single l 1) k
     rw [chartInvGramMatrix]
     simp [Matrix.mulVec, dotProduct, Pi.single_apply]
   rw [hentry]
@@ -1308,12 +1303,6 @@ section RicciAssembly
 
 variable (gRef : SmoothRiemannianMetric I M) (x : M)
 
-private lemma abs_add_sub_le (A B C : Real) : |A + B - C| ≤ |A| + |B| + |C| := by
-  calc |A + B - C| = |A + B + (-C)| := by ring_nf
-    _ ≤ |A + B| + |(-C)| := abs_add_le _ _
-    _ ≤ (|A| + |B|) + |(-C)| := by gcongr; exact abs_add_le _ _
-    _ = |A| + |B| + |C| := by rw [abs_neg]
-
 omit [Module.Finite ℝ E] in
 omit [IsManifold I 2 M] in
 theorem chartRicci_sub_le
@@ -1322,13 +1311,17 @@ theorem chartRicci_sub_le
     ∃ C : Real, 0 < C ∧ ∀ u u' : SmoothRiemannianMetric I M,
       (∀ ξ : TangentSpace I x, lam * gRef.inner x ξ ξ ≤ u.inner x ξ ξ) →
       (∀ ξ : TangentSpace I x, lam * gRef.inner x ξ ξ ≤ u'.inner x ξ ξ) →
-      (∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a u gRef x ≤ B) →
-      (∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a u' gRef x ≤ B) →
+      (∀ a : ℕ, a ≤ 2 → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a u gRef x ≤ B) →
+      (∀ a : ℕ, a ≤ 2 → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a u' gRef x ≤ B) →
       ∀ i k : Fin (Module.finrank Real E),
         |chartRicciTensor (I := I) u x i k (extChartAt I x x)
           - chartRicciTensor (I := I) u' x i k (extChartAt I x x)| ≤
-        C * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) u u' x (extChartAt I x x) := by
+        C * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) u u' x (extChartAt I x x) := by
   classical
+  have sum_three_le {a b c r : Real} (ha : a ≤ r) (hb : b ≤ r) (hc : c ≤ r) :
+      a + b + c ≤ 3 * r := by
+    calc a + b + c ≤ r + r + r := add_le_add (add_le_add ha hb) hc
+      _ = 3 * r := by ring
   obtain ⟨CJ, hCJ0, hCJ⟩ := gramJet_le_covNorm gRef x
   obtain ⟨Mb, hMb0, hMb⟩ := invGram_le_of_low gRef x lam hlam
   have hxbase : x ∈ (trivializationAt E (TangentSpace I : M → Type _) x).baseSet :=
@@ -1397,29 +1390,29 @@ theorem chartRicci_sub_le
     add_pos_of_nonneg_of_pos (add_nonneg hSecondCoeff0 hFirstCoeff0) zero_lt_one,
     fun u u' hlowu hlowu' hcovu hcovu' i k => ?_⟩
   have hcS : ∀ (w : SmoothRiemannianMetric I M),
-      (∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a w gRef x ≤ B) →
-      (∑ a ∈ Finset.range 3, metricCovDerivNorm (I := I) a w gRef x) ≤ 3 * B := by
+      (∀ a : ℕ, a ≤ 2 → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a w gRef x ≤ B) →
+      (∑ a ∈ Finset.range 3, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a w gRef x) ≤ 3 * B := by
     intro w hw
     rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one]
     have h0 := hw 0 (by norm_num)
     have h1 := hw 1 (by norm_num)
     have h2 := hw 2 (by norm_num)
-    linarith
+    exact sum_three_le h0 h1 h2
   have hQu : ∀ m a b : Fin (Module.finrank Real E),
-      |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u x a b) (extChartAt I x x)| ≤ Q := by
+      |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u x a b) (extChartAt I x x)| ≤ Q := by
     intro m a b
     refine ((hCJ u).1 m a b).trans ?_
     rw [hQdef]
     exact mul_le_mul_of_nonneg_left (hcS u hcovu) hCJ0.le
   have hQu' : ∀ m a b : Fin (Module.finrank Real E),
-      |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u' x a b) (extChartAt I x x)| ≤ Q := by
+      |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u' x a b) (extChartAt I x x)| ≤ Q := by
     intro m a b
     refine ((hCJ u').1 m a b).trans ?_
     rw [hQdef]
     exact mul_le_mul_of_nonneg_left (hcS u' hcovu') hCJ0.le
   have hQQu : ∀ mm m a b : Fin (Module.finrank Real E),
-      |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) mm
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u x a b)) (extChartAt I x x)| ≤ Q := by
+      |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) mm
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u x a b)) (extChartAt I x x)| ≤ Q := by
     intro mm m a b
     refine ((hCJ u).2 mm m a b).trans ?_
     rw [hQdef]
@@ -1436,80 +1429,101 @@ theorem chartRicci_sub_le
   have hCinvα : ∀ k' l : Fin (Module.finrank Real E),
       |chartInvGramOnE (I := I) u x k' l (extChartAt I x x)
         - chartInvGramOnE (I := I) u' x k' l (extChartAt I x x)| ≤
-      Cinv * DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M) u u' x
+      Cinv * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M) u u' x
         ((extChartAt I x).symm (extChartAt I x x)) := by
     intro k' l
     rw [chartInvGramOnE_def, chartInvGramOnE_def, hψ]
-    have h := chartInvGramMatrix_entry_sub_abs_le_chartGramDiffSum (I := I) (M := M) u u' x
+    have h := Coordinates.chartInvGramMatrix_entry_sub_abs_le_chartGramDiffSum (I := I) (M := M) u u' x
       hxbase (fun p q => hMb u hlowu p q) (fun p q => hMb u' hlowu' p q) k' l
     rw [hCinvdef, hnR]
     exact h
   have hPu : ∀ i' j l : Fin (Module.finrank Real E),
       |chartChristoffelBracket (I := I) u x i' j l (extChartAt I x x)| ≤ P := by
     intro i' j l
-    have h := abs_add_sub_le
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j) (extChartAt I x x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i') (extChartAt I x x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j) (extChartAt I x x))
+    have h := calc
+      |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j) (extChartAt I x x)) + (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i') (extChartAt I x x)) - (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j) (extChartAt I x x))| = |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j) (extChartAt I x x)) + (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i') (extChartAt I x x)) + (-(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j) (extChartAt I x x)))| := by ring_nf
+      _ ≤ |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j) (extChartAt I x x)) + (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i') (extChartAt I x x))| + |(-(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j) (extChartAt I x x)))| := abs_add_le _ _
+      _ = |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j) (extChartAt I x x)) + (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i') (extChartAt I x x))| + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j) (extChartAt I x x))| := by rw [abs_neg]
+      _ ≤ (|(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j) (extChartAt I x x))| + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i') (extChartAt I x x))|) + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j) (extChartAt I x x))| := add_le_add (abs_add_le (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j) (extChartAt I x x)) (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i') (extChartAt I x x))) le_rfl
+      _ = |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j) (extChartAt I x x))| + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i') (extChartAt I x x))| + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j) (extChartAt I x x))| := rfl
     have hg : chartChristoffelBracket (I := I) u x i' j l (extChartAt I x x)
-        = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j) (extChartAt I x x)
-          + DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i') (extChartAt I x x)
-          - DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j) (extChartAt I x x) := rfl
+        = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j) (extChartAt I x x)
+          + DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i') (extChartAt I x x)
+          - DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j) (extChartAt I x x) := rfl
     rw [hg]
     refine h.trans ?_
     have h1 := hQu i' l j
     have h2 := hQu j l i'
     have h3 := hQu l i' j
     rw [hPdef]
-    linarith
+    exact sum_three_le h1 h2 h3
   have hRu : ∀ m i' j l : Fin (Module.finrank Real E),
       |chartChristoffelBracketDeriv (I := I) u x m i' j l (extChartAt I x x)| ≤ R := by
     intro m i' j l
-    have h := abs_add_sub_le
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j)) (extChartAt I x x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i')) (extChartAt I x x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j)) (extChartAt I x x))
+    have h := calc
+      |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j)) (extChartAt I x x)) + (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i')) (extChartAt I x x)) - (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j)) (extChartAt I x x))| = |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j)) (extChartAt I x x)) + (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i')) (extChartAt I x x)) + (-(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j)) (extChartAt I x x)))| := by ring_nf
+      _ ≤ |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j)) (extChartAt I x x)) + (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i')) (extChartAt I x x))| + |(-(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j)) (extChartAt I x x)))| := abs_add_le _ _
+      _ = |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j)) (extChartAt I x x)) + (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i')) (extChartAt I x x))| + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j)) (extChartAt I x x))| := by rw [abs_neg]
+      _ ≤ (|(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j)) (extChartAt I x x))| + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i')) (extChartAt I x x))|) + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j)) (extChartAt I x x))| := add_le_add (abs_add_le (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j)) (extChartAt I x x)) (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i')) (extChartAt I x x))) le_rfl
+      _ = |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j)) (extChartAt I x x))| + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i')) (extChartAt I x x))| + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j)) (extChartAt I x x))| := rfl
     have hg : chartChristoffelBracketDeriv (I := I) u x m i' j l (extChartAt I x x)
-        = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j)) (extChartAt I x x)
-          + DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i')) (extChartAt I x x)
-          - DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j)) (extChartAt I x x) := rfl
+        = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u x l j)) (extChartAt I x x)
+          + DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u x l i')) (extChartAt I x x)
+          - DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u x i' j)) (extChartAt I x x) := rfl
     rw [hg]
     refine h.trans ?_
     have h1 := hQQu m i' l j
     have h2 := hQQu m j l i'
     have h3 := hQQu m l i' j
     rw [hRdef]
-    linarith
+    exact sum_three_le h1 h2 h3
   have hDu' : ∀ m k' l : Fin (Module.finrank Real E),
-      |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) u' x k' l) (extChartAt I x x)| ≤ D := by
+      |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) u' x k' l) (extChartAt I x x)| ≤ D := by
     intro m k' l
     rw [partialDeriv_chartInvGramOnE_eq (I := I) u' x (extChartAt I x x) m k' l hyInt]
     rw [abs_neg]
     calc |∑ a : Fin (Module.finrank Real E), ∑ b : Fin (Module.finrank Real E),
           chartInvGramOnE (I := I) u' x k' a (extChartAt I x x) *
             chartInvGramOnE (I := I) u' x b l (extChartAt I x x) *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u' x a b) (extChartAt I x x)|
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u' x a b) (extChartAt I x x)|
         ≤ ∑ a : Fin (Module.finrank Real E), |∑ b : Fin (Module.finrank Real E),
             chartInvGramOnE (I := I) u' x k' a (extChartAt I x x) *
               chartInvGramOnE (I := I) u' x b l (extChartAt I x x) *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u' x a b) (extChartAt I x x)| :=
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u' x a b) (extChartAt I x x)| :=
           Finset.abs_sum_le_sum_abs _ _
       _ ≤ ∑ _a : Fin (Module.finrank Real E), nR * (Mb * Mb * Q) := by
           refine Finset.sum_le_sum fun a _ => ?_
           calc |∑ b : Fin (Module.finrank Real E),
                 chartInvGramOnE (I := I) u' x k' a (extChartAt I x x) *
                   chartInvGramOnE (I := I) u' x b l (extChartAt I x x) *
-                  DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u' x a b) (extChartAt I x x)|
+                  DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u' x a b) (extChartAt I x x)|
               ≤ ∑ b : Fin (Module.finrank Real E),
                   |chartInvGramOnE (I := I) u' x k' a (extChartAt I x x) *
                     chartInvGramOnE (I := I) u' x b l (extChartAt I x x) *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u' x a b) (extChartAt I x x)| :=
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (Coordinates.chartGramOnE (I := I) u' x a b) (extChartAt I x x)| :=
                 Finset.abs_sum_le_sum_abs _ _
             _ ≤ ∑ _b : Fin (Module.finrank Real E), Mb * Mb * Q := by
                 refine Finset.sum_le_sum fun b _ => ?_
@@ -1521,10 +1535,10 @@ theorem chartRicci_sub_le
                   abs_nonneg _
                 have habs2 : 0 ≤ |chartInvGramOnE (I := I) u' x b l (extChartAt I x x)| :=
                   abs_nonneg _
-                have habs3 : 0 ≤ |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-                    (chartGramOnE (I := I) u' x a b) (extChartAt I x x)| := abs_nonneg _
+                have habs3 : 0 ≤ |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+                    (Coordinates.chartGramOnE (I := I) u' x a b) (extChartAt I x x)| := abs_nonneg _
                 exact mul_le_mul (mul_le_mul hb1 hb2 habs2 hMb0) hb3 habs3
-                  (by positivity)
+                  (mul_nonneg hMb0 hMb0)
             _ = nR * (Mb * Mb * Q) := by
                 rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hnR]
       _ = nR * (nR * (Mb * Mb * Q)) := by
@@ -1536,7 +1550,7 @@ theorem chartRicci_sub_le
       (∀ i' j l : Fin (Module.finrank Real E),
         |chartChristoffelBracket (I := I) w x i' j l (extChartAt I x x)| ≤ P) →
       ∀ i' j k' : Fin (Module.finrank Real E),
-        |chartChristoffel (I := I) w x i' j k' (extChartAt I x x)| ≤ Mg := by
+        |ChartBridge.Christoffel.chartChristoffel (I := I) w x i' j k' (extChartAt I x x)| ≤ Mg := by
     intro w hMbw hPw i' j k'
     rw [chartChristoffel_eq_sum_invGramOnE_chartChristoffelBracket]
     rw [abs_mul, abs_of_nonneg (by norm_num : (0 : Real) ≤ 1 / 2)]
@@ -1559,57 +1573,59 @@ theorem chartRicci_sub_le
   have hPu' : ∀ i' j l : Fin (Module.finrank Real E),
       |chartChristoffelBracket (I := I) u' x i' j l (extChartAt I x x)| ≤ P := by
     intro i' j l
-    have h := abs_add_sub_le
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u' x l j) (extChartAt I x x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u' x l i') (extChartAt I x x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u' x i' j) (extChartAt I x x))
+    have h := calc
+      |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u' x l j) (extChartAt I x x)) + (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u' x l i') (extChartAt I x x)) - (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u' x i' j) (extChartAt I x x))| = |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u' x l j) (extChartAt I x x)) + (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u' x l i') (extChartAt I x x)) + (-(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u' x i' j) (extChartAt I x x)))| := by ring_nf
+      _ ≤ |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u' x l j) (extChartAt I x x)) + (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u' x l i') (extChartAt I x x))| + |(-(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u' x i' j) (extChartAt I x x)))| := abs_add_le _ _
+      _ = |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u' x l j) (extChartAt I x x)) + (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u' x l i') (extChartAt I x x))| + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u' x i' j) (extChartAt I x x))| := by rw [abs_neg]
+      _ ≤ (|(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u' x l j) (extChartAt I x x))| + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u' x l i') (extChartAt I x x))|) + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u' x i' j) (extChartAt I x x))| := add_le_add (abs_add_le (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u' x l j) (extChartAt I x x)) (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u' x l i') (extChartAt I x x))) le_rfl
+      _ = |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u' x l j) (extChartAt I x x))| + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u' x l i') (extChartAt I x x))| + |(DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u' x i' j) (extChartAt I x x))| := rfl
     have hg : chartChristoffelBracket (I := I) u' x i' j l (extChartAt I x x)
-        = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u' x l j) (extChartAt I x x)
-          + DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u' x l i') (extChartAt I x x)
-          - DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u' x i' j) (extChartAt I x x) := rfl
+        = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i' (Coordinates.chartGramOnE (I := I) u' x l j) (extChartAt I x x)
+          + DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (Coordinates.chartGramOnE (I := I) u' x l i') (extChartAt I x x)
+          - DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (Coordinates.chartGramOnE (I := I) u' x i' j) (extChartAt I x x) := rfl
     rw [hg]
     refine h.trans ?_
     have h1 := hQu' i' l j
     have h2 := hQu' j l i'
     have h3 := hQu' l i' j
     rw [hPdef]
-    linarith
+    exact sum_three_le h1 h2 h3
   have hMgu := hMgb u hMbu hPu
   have hMgu' := hMgb u' hMbu' hPu'
   have hCdα : ∀ (m k' l : Fin (Module.finrank Real E)),
-      |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) u x k' l) (extChartAt I x x)
-        - DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) u' x k' l) (extChartAt I x x)| ≤
-      Cd * DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) u u' x (extChartAt I x x) := by
+      |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) u x k' l) (extChartAt I x x)
+        - DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) u' x k' l) (extChartAt I x x)| ≤
+      Cd * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet1DiffSum (I := I) (M := M) u u' x (extChartAt I x x) := by
     intro m k' l
-    have h := partialDeriv_chartInvGramOnE_sub_abs_le (I := I) (M := M) u u' x hyInt
+    have h := Coordinates.partialDeriv_chartInvGramOnE_sub_abs_le (I := I) (M := M) u u' x hyInt
       hMb0 hQ0 hCinv0 hMbu hMbu' (fun m' a b => hQu m' a b) hCinvα m k' l
     rw [hCddef, hnR]
     exact h
   have hClipα : ∀ i' j k' : Fin (Module.finrank Real E),
-      |chartChristoffel (I := I) u x i' j k' (extChartAt I x x)
-        - chartChristoffel (I := I) u' x i' j k' (extChartAt I x x)| ≤
-      Clip * DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) u u' x (extChartAt I x x) := by
+      |ChartBridge.Christoffel.chartChristoffel (I := I) u x i' j k' (extChartAt I x x)
+        - ChartBridge.Christoffel.chartChristoffel (I := I) u' x i' j k' (extChartAt I x x)| ≤
+      Clip * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet1DiffSum (I := I) (M := M) u u' x (extChartAt I x x) := by
     intro i' j k'
-    have h := chartChristoffel_sub_abs_le (I := I) (M := M) u u' x
+    have h := ChartBridge.chartChristoffel_sub_abs_le (I := I) (M := M) u u' x
       hP0 hMb0 hMbu' hPu hCinvα hCinv0 i' j k'
     rw [hClipdef, hnR]
     exact h
   have hCdiffα : ∀ m i' j k' : Fin (Module.finrank Real E),
-      |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) u x i' j k') (extChartAt I x x)
-        - DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) u' x i' j k') (extChartAt I x x)| ≤
-      Cdiff * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) u u' x (extChartAt I x x) := by
+      |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) u x i' j k') (extChartAt I x x)
+        - DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (ChartBridge.Christoffel.chartChristoffel (I := I) u' x i' j k') (extChartAt I x x)| ≤
+      Cdiff * DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) u u' x (extChartAt I x x) := by
     intro m i' j k'
-    have h := partialDeriv_chartChristoffel_sub_abs_le (I := I) (M := M) u u' x hyInt
+    have h := ChartBridge.partialDeriv_chartChristoffel_sub_abs_le (I := I) (M := M) u u' x hyInt
       hCd0 hCinv0 hMb0 hP0 hD0 hR0 m i' j k'
       (fun k'' l => hCdα m k'' l) hMbu' hPu (fun k'' l => hDu' m k'' l)
       (fun i'' j' l => hRu m i'' j' l) hCinvα
     rw [hCdiffdef, hnR]
     exact h
-  set jet2 : Real := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) u u' x (extChartAt I x x)
+  set jet2 : Real := DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) u u' x (extChartAt I x x)
     with hjet2def
-  have hjet2nn : 0 ≤ jet2 := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
-  have hjet1le : DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) u u' x (extChartAt I x x) ≤ jet2 :=
-    DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum_le_chartMetricJet2DiffSum (I := I) (M := M) u u' x (extChartAt I x x)
+  have hjet2nn : 0 ≤ jet2 := DifferentialGeometry.Geometry.Metric.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
+  have hjet1le : DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet1DiffSum (I := I) (M := M) u u' x (extChartAt I x x) ≤ jet2 :=
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartMetricJet1DiffSum_le_chartMetricJet2DiffSum (I := I) (M := M) u u' x (extChartAt I x x)
   have h2nd := chartRicciSecondOrderTerm_sub_abs_le (I := I) (M := M) u u' x
     hCdiffα i k
   have h1st := chartRicciFirstOrderTerm_sub_abs_le (I := I) (M := M) u u' x
@@ -1660,8 +1676,8 @@ theorem ricciSub_le_dNorm
     ∃ C : Real, 0 < C ∧ ∀ u u' : SmoothRiemannianMetric I M,
       (∀ ξ : TangentSpace I x, lam * gRef.inner x ξ ξ ≤ u.inner x ξ ξ) →
       (∀ ξ : TangentSpace I x, lam * gRef.inner x ξ ξ ≤ u'.inner x ξ ξ) →
-      (∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a u gRef x ≤ B) →
-      (∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a u' gRef x ≤ B) →
+      (∀ a : ℕ, a ≤ 2 → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a u gRef x ≤ B) →
+      (∀ a : ℕ, a ≤ 2 → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a u' gRef x ≤ B) →
       |ricciTensor (I := I) u x v w - ricciTensor (I := I) u' x v w| ≤
         C * ∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a u u' gRef x := by
   classical
@@ -1669,15 +1685,15 @@ theorem ricciSub_le_dNorm
   obtain ⟨CJ2, hCJ20, hCJ2⟩ := jet2Diff_le_dNorm gRef x
   set crep : Real := ∑ i : Fin (Module.finrank Real E),
     ∑ k : Fin (Module.finrank Real E),
-      |((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) k| *
-        |((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) i| with hcrep
+      |((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v) k| *
+        |((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w) i| with hcrep
   have hcrep0 : 0 ≤ crep :=
     Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun k _ =>
       mul_nonneg (abs_nonneg _) (abs_nonneg _)
   refine ⟨crep * (CR * CJ2) + 1, by positivity, fun u u' h1 h2 h3 h4 => ?_⟩
   set S : Real := ∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a u u' gRef x with hSd
   have hSnn : 0 ≤ S := Finset.sum_nonneg fun a _ => Real.sqrt_nonneg _
-  have hjet : DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) u u' x (extChartAt I x x)
+  have hjet : DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M) u u' x (extChartAt I x x)
       ≤ CJ2 * S := hCJ2 u u'
   have hentry : ∀ i k : Fin (Module.finrank Real E),
       |chartRicciTensor (I := I) u x i k (extChartAt I x x)
@@ -1686,21 +1702,21 @@ theorem ricciSub_le_dNorm
     refine (hCR u u' h1 h2 h3 h4 i k).trans ?_
     exact mul_le_mul_of_nonneg_left hjet hCR0.le
   have hbru := ricciTensor_eq_chartRicciSwap_of_basis_identity (I := I) u x
-    (chartRiemannBasisIdentity_holds (I := I) u x) v w
+    (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I) u x) v w
   have hbru' := ricciTensor_eq_chartRicciSwap_of_basis_identity (I := I) u' x
-    (chartRiemannBasisIdentity_holds (I := I) u' x) v w
+    (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I) u' x) v w
   rw [hbru, hbru']
   have hdiff : (∑ i : Fin (Module.finrank Real E), ∑ k : Fin (Module.finrank Real E),
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) k *
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) i *
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v) k *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w) i *
           chartRicciTensor (I := I) u x i k (extChartAt I x x))
       - (∑ i : Fin (Module.finrank Real E), ∑ k : Fin (Module.finrank Real E),
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) k *
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) i *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v) k *
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w) i *
             chartRicciTensor (I := I) u' x i k (extChartAt I x x))
       = ∑ i : Fin (Module.finrank Real E), ∑ k : Fin (Module.finrank Real E),
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) k *
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) i *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v) k *
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w) i *
             (chartRicciTensor (I := I) u x i k (extChartAt I x x)
               - chartRicciTensor (I := I) u' x i k (extChartAt I x x)) := by
     rw [← Finset.sum_sub_distrib]
@@ -1710,13 +1726,13 @@ theorem ricciSub_le_dNorm
     ring
   rw [hdiff]
   calc |∑ i : Fin (Module.finrank Real E), ∑ k : Fin (Module.finrank Real E),
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) k *
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) i *
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v) k *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w) i *
           (chartRicciTensor (I := I) u x i k (extChartAt I x x)
             - chartRicciTensor (I := I) u' x i k (extChartAt I x x))|
       ≤ ∑ i : Fin (Module.finrank Real E), ∑ k : Fin (Module.finrank Real E),
-          |((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) k| *
-            |((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) i|
+          |((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v) k| *
+            |((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w) i|
             * (CR * (CJ2 * S)) := by
         refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
         refine Finset.sum_le_sum fun i _ => ?_
@@ -1743,9 +1759,9 @@ theorem ricciConvergence_of_dnConvergence
     (hlowInf : ∀ t ∈ Set.Icc β ψ, ∀ ξ : TangentSpace I x,
       lam * gRef.inner x ξ ξ ≤ (gInf t).inner x ξ ξ)
     (hbddSeq : ∀ k : ℕ, ∀ t ∈ Set.Icc β ψ, ∀ a : ℕ, a ≤ 2 →
-      metricCovDerivNorm (I := I) a (gSeq k t) gRef x ≤ B)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (gSeq k t) gRef x ≤ B)
     (hbddInf : ∀ t ∈ Set.Icc β ψ, ∀ a : ℕ, a ≤ 2 →
-      metricCovDerivNorm (I := I) a (gInf t) gRef x ≤ B)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (gInf t) gRef x ≤ B)
     (hconv : ∀ ε : Real, 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
       ∀ t ∈ Set.Icc β ψ, ∀ a : ℕ, a ≤ 2 →
         metricDerivNorm (I := I) a (gSeq k t) (gInf t) gRef x < ε)
@@ -1803,34 +1819,34 @@ private lemma invGram_sub_le
   have hxbase : x ∈ (trivializationAt E (TangentSpace I : M → Type _) x).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' x
   have hdN0 : 0 ≤ metricDerivNorm (I := I) 0 u u' gRef x := Real.sqrt_nonneg _
-  have hdetu : IsUnit (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x).det :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) u x hxbase).ne'.isUnit
-  have hdetu' : IsUnit (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u' x x).det :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) u' x hxbase).ne'.isUnit
-  have hunit : IsUnit (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x)
-      ↔ IsUnit (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u' x x) :=
+  have hdetu : IsUnit (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x).det :=
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) u x hxbase).ne'.isUnit
+  have hdetu' : IsUnit (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u' x x).det :=
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) u' x hxbase).ne'.isUnit
+  have hunit : IsUnit (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x)
+      ↔ IsUnit (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u' x x) :=
     iff_of_true ((Matrix.isUnit_iff_isUnit_det _).mpr hdetu)
       ((Matrix.isUnit_iff_isUnit_det _).mpr hdetu')
   have hkey : chartInvGramMatrix (I := I) u x x - chartInvGramMatrix (I := I) u' x x
       = chartInvGramMatrix (I := I) u x x
-          * (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u' x x - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x)
+          * (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u' x x - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x)
           * chartInvGramMatrix (I := I) u' x x := by
     simp only [chartInvGramMatrix]
     exact Matrix.inv_sub_inv hunit
   have hij : chartInvGramMatrix (I := I) u x x i j - chartInvGramMatrix (I := I) u' x x i j
       = (chartInvGramMatrix (I := I) u x x
-          * (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u' x x - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x)
+          * (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u' x x - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x)
           * chartInvGramMatrix (I := I) u' x x) i j := by
     rw [← hkey, Matrix.sub_apply]
   have hΔ : ∀ p q : Fin (Module.finrank Real E),
-      |(DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u' x x - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x) p q|
+      |(DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u' x x - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x) p q|
         ≤ C0 * metricDerivNorm (I := I) 0 u u' gRef x := by
     intro p q
     rw [Matrix.sub_apply, abs_sub_comm]
     exact hC0 u u' p q
   have hterm : ∀ q : Fin (Module.finrank Real E),
       |(chartInvGramMatrix (I := I) u x x
-          * (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u' x x - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x)) i q
+          * (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u' x x - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x)) i q
         * chartInvGramMatrix (I := I) u' x x q j|
       ≤ ((Module.finrank Real E : Real)
           * (Mb * (C0 * metricDerivNorm (I := I) 0 u u' gRef x))) * Mb := by
@@ -1843,7 +1859,7 @@ private lemma invGram_sub_le
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
     have hp : ∀ p : Fin (Module.finrank Real E),
         |chartInvGramMatrix (I := I) u x x i p
-          * (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u' x x - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x x) p q|
+          * (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u' x x - DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) u x x) p q|
         ≤ Mb * (C0 * metricDerivNorm (I := I) 0 u u' gRef x) := by
       intro p
       rw [abs_mul]
@@ -1864,12 +1880,12 @@ private lemma ricci_abs_le
     (v w : TangentSpace I x) :
     ∃ C : Real, 0 ≤ C ∧ ∀ u : SmoothRiemannianMetric I M,
       (∀ ξ : TangentSpace I x, lam * gRef.inner x ξ ξ ≤ u.inner x ξ ξ) →
-      (∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a u gRef x ≤ B) →
+      (∀ a : ℕ, a ≤ 2 → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a u gRef x ≤ B) →
       |ricciTensor (I := I) u x v w| ≤ C := by
   classical
-  set B0 : Real := max (metricCovDerivNorm (I := I) 0 gRef gRef x)
-    (max (metricCovDerivNorm (I := I) 1 gRef gRef x)
-      (metricCovDerivNorm (I := I) 2 gRef gRef x)) with hB0
+  set B0 : Real := max (Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 0 gRef gRef x)
+    (max (Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 gRef gRef x)
+      (Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 2 gRef gRef x)) with hB0
   have hB00 : 0 ≤ B0 := by
     rw [hB0]
     exact le_trans (Real.sqrt_nonneg _) (le_max_left _ _)
@@ -1897,9 +1913,9 @@ private lemma ricci_abs_le
         ≤ 1 * gRef.inner x ξ ξ :=
           mul_le_mul_of_nonneg_right (min_le_right _ _) (hinner ξ)
       _ = gRef.inner x ξ ξ := one_mul _
-  have h3 : ∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a u gRef x ≤ max B B0 :=
+  have h3 : ∀ a : ℕ, a ≤ 2 → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a u gRef x ≤ max B B0 :=
     fun a ha => le_trans (hbdd a ha) (le_max_left _ _)
-  have h5 : ∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a gRef gRef x ≤ B0 := by
+  have h5 : ∀ a : ℕ, a ≤ 2 → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a gRef gRef x ≤ B0 := by
     intro a ha
     rw [hB0]
     have ha' : a = 0 ∨ a = 1 ∨ a = 2 := by omega
@@ -1907,7 +1923,7 @@ private lemma ricci_abs_le
     · exact le_max_left _ _
     · exact le_trans (le_max_left _ _) (le_max_right _ _)
     · exact le_trans (le_max_right _ _) (le_max_right _ _)
-  have h4 : ∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a gRef gRef x ≤ max B B0 :=
+  have h4 : ∀ a : ℕ, a ≤ 2 → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a gRef gRef x ≤ max B B0 :=
     fun a ha => le_trans (h5 a ha) (le_max_right _ _)
   have hsub := hCA u gRef h1 h2 h3 h4
   have hdsum : ∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a u gRef gRef x
@@ -1915,7 +1931,7 @@ private lemma ricci_abs_le
     have hd : ∀ a : ℕ, a ≤ 2 →
         metricDerivNorm (I := I) a u gRef gRef x ≤ B + B0 := by
       intro a ha
-      refine le_trans (derivNorm_le_cov_add (I := I) a u gRef gRef x) ?_
+      refine le_trans (Window.derivNorm_le_cov_add (I := I) a u gRef gRef x) ?_
       exact add_le_add (hbdd a ha) (h5 a ha)
     rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one]
     have hd0 := hd 0 (by norm_num)
@@ -1944,8 +1960,8 @@ theorem scalarSub_le_dNorm
     ∃ C : Real, 0 < C ∧ ∀ u u' : SmoothRiemannianMetric I M,
       (∀ ξ : TangentSpace I x, lam * gRef.inner x ξ ξ ≤ u.inner x ξ ξ) →
       (∀ ξ : TangentSpace I x, lam * gRef.inner x ξ ξ ≤ u'.inner x ξ ξ) →
-      (∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a u gRef x ≤ B) →
-      (∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a u' gRef x ≤ B) →
+      (∀ a : ℕ, a ≤ 2 → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a u gRef x ≤ B) →
+      (∀ a : ℕ, a ≤ 2 → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a u' gRef x ≤ B) →
       |metricScalarAt (I := I) u x - metricScalarAt (I := I) u' x| ≤
         C * ∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a u u' gRef x := by
   classical
@@ -1954,11 +1970,11 @@ theorem scalarSub_le_dNorm
   choose CR hCR0 hCR using
     fun t : Fin (Module.finrank Real E) × Fin (Module.finrank Real E) =>
       ricciSub_le_dNorm gRef x lam B hlam hB
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x t.1 x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x t.2 x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x t.1 x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x t.2 x)
   choose CA hCA0 hCA using
     fun t : Fin (Module.finrank Real E) × Fin (Module.finrank Real E) =>
       ricci_abs_le gRef x lam B hlam hB
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x t.1 x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x t.2 x)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x t.1 x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x t.2 x)
   have hsum0 : 0 ≤ ∑ t : Fin (Module.finrank Real E) × Fin (Module.finrank Real E),
       (CA t * Cd + Minv * CR t) :=
     Finset.sum_nonneg fun t _ =>
@@ -1978,26 +1994,26 @@ theorem scalarSub_le_dNorm
         = chartInvGramMatrix (I := I) g x x i j := by
     intro g i j
     rw [chartInvGramOnE_def, extChartAt_to_inv]
-  rw [DifferentialGeometry.PDE.RicciFlow.metricScalar_chartTrace_eq (I := I) u x
+  rw [DifferentialGeometry.Geometry.Curvature.metricScalar_chartTrace_eq (I := I) u x
       (self_mem_chartLeviCivitaGoodSet (I := I) x),
-    DifferentialGeometry.PDE.RicciFlow.metricScalar_chartTrace_eq (I := I) u' x
+    DifferentialGeometry.Geometry.Curvature.metricScalar_chartTrace_eq (I := I) u' x
       (self_mem_chartLeviCivitaGoodSet (I := I) x)]
   simp only [hbr]
   have hdiff : (∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
         chartInvGramMatrix (I := I) u x x i j * ricciTensor (I := I) u x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x))
       - (∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
           chartInvGramMatrix (I := I) u' x x i j * ricciTensor (I := I) u' x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x))
       = ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
           ((chartInvGramMatrix (I := I) u x x i j - chartInvGramMatrix (I := I) u' x x i j)
               * ricciTensor (I := I) u x
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)
             + chartInvGramMatrix (I := I) u' x x i j
               * (ricciTensor (I := I) u x
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)
                 - ricciTensor (I := I) u' x
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x))) := by
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x))) := by
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← Finset.sum_sub_distrib]
@@ -2007,28 +2023,28 @@ theorem scalarSub_le_dNorm
   have hterm : ∀ i j : Fin (Module.finrank Real E),
       |(chartInvGramMatrix (I := I) u x x i j - chartInvGramMatrix (I := I) u' x x i j)
           * ricciTensor (I := I) u x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)
         + chartInvGramMatrix (I := I) u' x x i j
           * (ricciTensor (I := I) u x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)
             - ricciTensor (I := I) u' x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x))|
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x))|
       ≤ (CA (i, j) * Cd + Minv * CR (i, j))
           * ∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a u u' gRef x := by
     intro i j
     have e1 : |(chartInvGramMatrix (I := I) u x x i j
           - chartInvGramMatrix (I := I) u' x x i j)
         * ricciTensor (I := I) u x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)|
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)|
         ≤ (Cd * metricDerivNorm (I := I) 0 u u' gRef x) * CA (i, j) := by
       rw [abs_mul]
       exact mul_le_mul (hCd u u' h1 h2 i j) (hCA (i, j) u h1 h3) (abs_nonneg _)
         (mul_nonneg hCd0 hdN0)
     have e2 : |chartInvGramMatrix (I := I) u' x x i j
         * (ricciTensor (I := I) u x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x)
           - ricciTensor (I := I) u' x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x))|
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x j x))|
         ≤ Minv * (CR (i, j)
             * ∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a u u' gRef x) := by
       rw [abs_mul]
@@ -2063,9 +2079,9 @@ theorem scalarConvergence_of_dnConvergence
     (hlowInf : ∀ t ∈ Set.Icc β ψ, ∀ ξ : TangentSpace I x,
       lam * gRef.inner x ξ ξ ≤ (gInf t).inner x ξ ξ)
     (hbddSeq : ∀ k : ℕ, ∀ t ∈ Set.Icc β ψ, ∀ a : ℕ, a ≤ 2 →
-      metricCovDerivNorm (I := I) a (gSeq k t) gRef x ≤ B)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (gSeq k t) gRef x ≤ B)
     (hbddInf : ∀ t ∈ Set.Icc β ψ, ∀ a : ℕ, a ≤ 2 →
-      metricCovDerivNorm (I := I) a (gInf t) gRef x ≤ B)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (gInf t) gRef x ≤ B)
     (hconv : ∀ ε : Real, 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
       ∀ t ∈ Set.Icc β ψ, ∀ a : ℕ, a ≤ 2 →
         metricDerivNorm (I := I) a (gSeq k t) (gInf t) gRef x < ε) :
@@ -2152,8 +2168,8 @@ theorem ricNormSub_le_dn (lam B : Real) (hlam : 0 < lam) (hB : 0 ≤ B) :
     ∃ C : Real, 0 < C ∧ ∀ u u' : SmoothRiemannianMetric I M,
       (∀ ξ : TangentSpace I x, lam * gRef.inner x ξ ξ ≤ u.inner x ξ ξ) →
       (∀ ξ : TangentSpace I x, lam * gRef.inner x ξ ξ ≤ u'.inner x ξ ξ) →
-      (∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a u gRef x ≤ B) →
-      (∀ a : ℕ, a ≤ 2 → metricCovDerivNorm (I := I) a u' gRef x ≤ B) →
+      (∀ a : ℕ, a ≤ 2 → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a u gRef x ≤ B) →
+      (∀ a : ℕ, a ≤ 2 → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a u' gRef x ≤ B) →
       |normSq0S (I := I) u x 2 (metricRicci (I := I) (M := M) u x) -
           normSq0S (I := I) u' x 2 (metricRicci (I := I) (M := M) u' x)| ≤
         C * ∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a u u' gRef x := by
@@ -2161,7 +2177,7 @@ theorem ricNormSub_le_dn (lam B : Real) (hlam : 0 < lam) (hB : 0 ≤ B) :
   have hxbase : x ∈ (trivializationAt E (TangentSpace I : M → Type _) x).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' x
   let basis : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) x hxbase
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) x hxbase
   obtain ⟨Minv, hMinv0, hMinv⟩ := invGram_le_of_low gRef x lam hlam
   obtain ⟨Cd, hCd0, hCd⟩ := invGram_sub_le gRef x lam hlam
   choose CR hCR0 hCR using
@@ -2219,7 +2235,7 @@ theorem ricNormSub_le_dn (lam B : Real) (hlam : 0 < lam) (hB : 0 ≤ B) :
             chartInvGramMatrix (I := I) g x x j l *
             ricciTensor (I := I) g x (basis i) (basis j) *
             ricciTensor (I := I) g x (basis k) (basis l) := by
-    have hinv : MetricInverseInBasis (I := I) g x basis
+    have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
         (fun i j => chartInvGramMatrix (I := I) g x x i j) := by
       intro i j
       exact chartInvGram_inverse (I := I) g x hxbase i j
@@ -2402,9 +2418,9 @@ theorem ricNormConvergence_of_dn
     (hlowInf : ∀ t ∈ Set.Icc β ψ, ∀ ξ : TangentSpace I x,
       lam * gRef.inner x ξ ξ ≤ (gInf t).inner x ξ ξ)
     (hbddSeq : ∀ k : ℕ, ∀ t ∈ Set.Icc β ψ, ∀ a : ℕ, a ≤ 2 →
-      metricCovDerivNorm (I := I) a (gSeq k t) gRef x ≤ B)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (gSeq k t) gRef x ≤ B)
     (hbddInf : ∀ t ∈ Set.Icc β ψ, ∀ a : ℕ, a ≤ 2 →
-      metricCovDerivNorm (I := I) a (gInf t) gRef x ≤ B)
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (gInf t) gRef x ≤ B)
     (hconv : ∀ ε : Real, 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
       ∀ t ∈ Set.Icc β ψ, ∀ a : ℕ, a ≤ 2 →
         metricDerivNorm (I := I) a (gSeq k t) (gInf t) gRef x < ε) :
@@ -2440,5 +2456,5 @@ theorem ricNormConvergence_of_dn
 
 end ScalarEndpoints
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.Curvature

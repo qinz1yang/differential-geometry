@@ -1,11 +1,15 @@
-import Batteries.Tactic.Alias
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.AlongCurve
-import DifferentialGeometry.Topology.Manifold.CurveExtension
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.LinearAlgebra.Projection
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.AlongCurve
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
+public import DifferentialGeometry.Topology.Manifold.CurveExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,10 +19,9 @@ open Bundle Function Manifold
 open scoped ContDiff Manifold
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 namespace DifferentialGeometry.Geometry
 
@@ -83,7 +86,7 @@ theorem covariantAcceleration_chartCoord
     dsimp only [rep]
     rw [chartRepAt_apply]
     have hcoord :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv
         (I := I) (M := M) (γ := gamma) hgamma (gamma t) hs
     change
       (trivializationAt E (TangentSpace I) (gamma t)).continuousLinearMapAt
@@ -99,9 +102,9 @@ theorem covariantAcceleration_chartCoord
   rw [covariantAcceleration_def]
   change trivToE (I := I) (gamma t) (gamma t)
       (covDerivAlong (I := I) g gamma V t) = _
-  rw [covDerivAlong_chartCoord]
+  rw [ParallelTransport.Derivative.covDerivAlong_chartCoord]
   change chartCovDerivAlong (I := I) g (gamma t) gamma rep t = _
-  rw [chartCovDerivAlong_def, hrepDeriv, hrepSelf]
+  rw [ParallelTransport.chartCovDerivAlong_def, hrepDeriv, hrepSelf]
   rfl
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
@@ -174,7 +177,7 @@ private theorem secondFundamentalFormModelValue_add_left
       secondFundamentalFormModelValue gN gM iota x u₁ v +
         secondFundamentalFormModelValue gN gM iota x u₂ v := by
   simp only [secondFundamentalFormModelValue, map_add, add_apply,
-    ChartChristoffel.contraction_add_left]
+    ParallelTransport.contraction_add_left]
   abel
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
@@ -186,7 +189,7 @@ private theorem secondFundamentalFormModelValue_smul_left
     secondFundamentalFormModelValue gN gM iota x (a • u) v =
       a • secondFundamentalFormModelValue gN gM iota x u v := by
   simp only [secondFundamentalFormModelValue, map_smul,
-    ChartChristoffel.contraction_smul_left, smul_add, smul_sub]
+    ParallelTransport.contraction_smul_left, smul_add, smul_sub]
   rfl
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
@@ -199,7 +202,7 @@ private theorem secondFundamentalFormModelValue_add_right
       secondFundamentalFormModelValue gN gM iota x u v₁ +
         secondFundamentalFormModelValue gN gM iota x u v₂ := by
   simp only [secondFundamentalFormModelValue, map_add,
-    ChartChristoffel.contraction_add_right]
+    ParallelTransport.contraction_add_right]
   abel
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
@@ -211,16 +214,18 @@ private theorem secondFundamentalFormModelValue_smul_right
     secondFundamentalFormModelValue gN gM iota x u (a • v) =
       a • secondFundamentalFormModelValue gN gM iota x u v := by
   simp only [secondFundamentalFormModelValue, map_smul,
-    ChartChristoffel.contraction_smul_right, smul_add, smul_sub]
+    ParallelTransport.contraction_smul_right, smul_add, smul_sub]
 
-private def gaussDefectModel
+def gaussDefectModel
     (gN : SmoothRiemannianMetric IN N)
     (gM : SmoothRiemannianMetric I M) (iota : N → M) (x : N) :
     EN →L[ℝ] EN →L[ℝ] E :=
   LinearMap.toContinuousLinearMap
     { toFun := fun u ↦ LinearMap.toContinuousLinearMap
         { toFun := fun v ↦ secondFundamentalFormModelValue gN gM iota x u v
-          map_add' := secondFundamentalFormModelValue_add_right gN gM iota x u
+          map_add' := by
+            intro v₁ v₂
+            exact secondFundamentalFormModelValue_add_right gN gM iota x u v₁ v₂
           map_smul' := by
             intro a v
             simpa using secondFundamentalFormModelValue_smul_right gN gM iota x a u v }
@@ -339,7 +344,7 @@ theorem secondFundamentalFormAmbientAt_diagonal_along_curve
     change ContMDiff (modelWithCornersSelf ℝ ℝ) I ∞ (iota ∘ gamma)
     exact hiota.comp hgamma
   have hsourceCoordC2 : ContDiffAt ℝ 2 sourceCoord t := by
-    exact (CovariantDerivativeAlong.contDiffAt_chartCurve
+    exact (ParallelTransport.Derivative.contDiffAt_chartCurve
       (I := IN) (n := ∞) hgamma t).of_le
         (by decide : (2 : WithTop ℕ∞) ≤ ∞)
   have hFC2 : ContDiffAt ℝ 2 F (sourceCoord t) := by
@@ -376,7 +381,7 @@ theorem secondFundamentalFormAmbientAt_diagonal_along_curve
       tangentSpaceModelContinuousLinearEquiv (I := IN) (gamma t) velocity =
         deriv sourceCoord t := by
     have hcoord :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv
         (I := IN) (M := N) (γ := gamma) hgamma (gamma t)
         (mem_chart_source HN (gamma t))
     rw [← trivToE_self_apply_tangentSpaceModel (I := IN)]
@@ -565,25 +570,63 @@ theorem secondFundamentalFormAmbientAt_mem_normalSpaceAt
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (h : IsRiemannianIsometricImmersion gN gM iota) (x : N)
     (u v : TangentSpace IN x) :
-    secondFundamentalFormAmbientAt gN gM iota x u v ∈ h.normalSpaceAt x := by
-  rw [h.mem_normalSpaceAt_iff]
+    secondFundamentalFormAmbientAt gN gM iota x u v ∈
+      Submanifold.normalSpaceAt IN gM iota x := by
+  rw [mem_normalSpaceAt_iff]
   exact h.secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero x u v
 
 def normalProjectionAt
     {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (h : IsRiemannianIsometricImmersion gN gM iota) (x : N) :
-    TangentSpace I (iota x) →L[ℝ] h.normalSpaceAt x :=
-  LinearMap.toContinuousLinearMap
-    ((Tensor0SBundle.tangentMetricData (I := I) gM (iota x)).metric.submoduleProjection
-      (h.normalSpaceAt x))
+    TangentSpace I (iota x) →L[ℝ] Submanifold.normalSpaceAt IN gM iota x := by
+  let B : LinearMap.BilinForm ℝ (TangentSpace I (iota x)) := (gM.inner (iota x)).toBilinForm
+  let T : Submodule ℝ (TangentSpace I (iota x)) := (mfderiv IN I iota x).range
+  have hB : B.IsRefl := fun v w hvw ↦ by
+    change gM.inner (iota x) w v = 0
+    rw [gM.symm]
+    exact hvw
+  have hnd : (B.restrict T).Nondegenerate := by
+    constructor
+    · intro v hv
+      rcases v with ⟨v, hvT⟩
+      obtain ⟨u, rfl⟩ := hvT
+      have hself : B (mfderiv IN I iota x u) (mfderiv IN I iota x u) = 0 :=
+        hv ⟨mfderiv IN I iota x u, ⟨u, rfl⟩⟩
+      have hsource : gN.inner x u u = 0 := by
+        rw [← h.inner_map x u u]
+        exact hself
+      have hu : u = 0 := by
+        by_contra hu
+        exact (gN.pos x u hu).ne' hsource
+      simp [hu]
+    · intro v hv
+      rcases v with ⟨v, hvT⟩
+      obtain ⟨u, rfl⟩ := hvT
+      have hself : B (mfderiv IN I iota x u) (mfderiv IN I iota x u) = 0 := by
+        change gM.inner (iota x) (mfderiv IN I iota x u) (mfderiv IN I iota x u) = 0
+        rw [gM.symm]
+        exact hv ⟨mfderiv IN I iota x u, ⟨u, rfl⟩⟩
+      have hsource : gN.inner x u u = 0 := by
+        rw [← h.inner_map x u u]
+        exact hself
+      have hu : u = 0 := by
+        by_contra hu
+        exact (gN.pos x u hu).ne' hsource
+      simp [hu]
+  have hcompl : IsCompl T (B.orthogonal T) :=
+    LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate hB hnd
+  have hcompl' : IsCompl (Submanifold.normalSpaceAt IN gM iota x) T := by
+    simpa [Submanifold.normalSpaceAt, B, T] using hcompl.symm
+  exact LinearMap.toContinuousLinearMap
+    ((Submanifold.normalSpaceAt IN gM iota x).projectionOnto T hcompl')
 
 def secondFundamentalFormAt
     {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (h : IsRiemannianIsometricImmersion gN gM iota) (x : N) :
     TangentSpace IN x →L[ℝ]
-      TangentSpace IN x →L[ℝ] h.normalSpaceAt x :=
+      TangentSpace IN x →L[ℝ] Submanifold.normalSpaceAt IN gM iota x :=
   LinearMap.toContinuousLinearMap
     { toFun := fun u ↦ h.normalProjectionAt x ∘L
         secondFundamentalFormAmbientAt gN gM iota x u
@@ -616,11 +659,10 @@ theorem normalProjectionAt_coe
     {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (h : IsRiemannianIsometricImmersion gN gM iota) (x : N)
-    (v : h.normalSpaceAt x) :
+    (v : Submanifold.normalSpaceAt IN gM iota x) :
     h.normalProjectionAt x (v : TangentSpace I (iota x)) = v := by
-  exact Tensor0SBundle.MetricFiberData.submoduleProjection_eq_self
-    (Tensor0SBundle.tangentMetricData (I := I) gM (iota x)).metric
-    (h.normalSpaceAt x) v v.property
+  unfold normalProjectionAt
+  exact Submodule.projectionOnto_apply_left _ v
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)] in
 theorem normalProjectionAt_gauss_defect
@@ -719,7 +761,7 @@ theorem hasVanishingSecondFundamentalForm_iff
     exact hzero x u v
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)] in
-theorem hasVanishingSecondFundamentalForm.along_curves
+theorem HasVanishingSecondFundamentalForm.along_curves
     {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     {h : IsRiemannianIsometricImmersion gN gM iota}
@@ -730,7 +772,7 @@ theorem hasVanishingSecondFundamentalForm.along_curves
   rfl
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)] in
-theorem hasVanishingSecondFundamentalForm.hasGeodesicEquationAt_comp
+theorem HasVanishingSecondFundamentalForm.hasGeodesicEquationAt_comp
     {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     {h : IsRiemannianIsometricImmersion gN gM iota}
@@ -738,10 +780,11 @@ theorem hasVanishingSecondFundamentalForm.hasGeodesicEquationAt_comp
     {gamma : ℝ → N} (hgamma : ContMDiff 𝓘(ℝ, ℝ) IN ∞ gamma)
     {t : ℝ} (hgeodesic : HasGeodesicEquationAt (I := IN) gN gamma t) :
     HasGeodesicEquationAt (I := I) gM (iota ∘ gamma) t :=
-  hII.along_curves.hasGeodesicEquationAt_comp h.contMDiff hgamma hgeodesic
+  DifferentialGeometry.Geometry.HasVanishingSecondFundamentalFormAlongCurves.hasGeodesicEquationAt_comp
+    (HasVanishingSecondFundamentalForm.along_curves hII) h.contMDiff hgamma hgeodesic
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)] in
-theorem hasVanishingSecondFundamentalForm.isGeodesic_comp
+theorem HasVanishingSecondFundamentalForm.isGeodesic_comp
     {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     {h : IsRiemannianIsometricImmersion gN gM iota}
@@ -749,7 +792,8 @@ theorem hasVanishingSecondFundamentalForm.isGeodesic_comp
     {gamma : ℝ → N} (hgamma : ContMDiff 𝓘(ℝ, ℝ) IN ∞ gamma)
     (hgeodesic : IsGeodesic (I := IN) gN gamma) :
     IsGeodesic (I := I) gM (iota ∘ gamma) :=
-  hII.along_curves.isGeodesic_comp h.contMDiff hgamma hgeodesic
+  DifferentialGeometry.Geometry.HasVanishingSecondFundamentalFormAlongCurves.isGeodesic_comp
+    (HasVanishingSecondFundamentalForm.along_curves hII) h.contMDiff hgamma hgeodesic
 
 end IsRiemannianIsometricImmersion
 
@@ -775,16 +819,15 @@ theorem hasVanishingSecondFundamentalForm_id
   intro u
   apply ContinuousLinearMap.ext
   intro v
-  have hbot : h.normalSpaceAt x = ⊥ :=
-    h.normalSpaceAt_eq_bot_of_surjective_derivative x (by
+  have hbot : Submanifold.normalSpaceAt I g (id : M → M) x = ⊥ :=
+    DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.normalSpaceAt_eq_bot_of_surjective_derivative x (by
       intro w
       exact ⟨w, by simp⟩)
   apply Subtype.ext
   change (h.secondFundamentalFormAt x u v : TangentSpace I (id x)) = 0
   have hmem : (h.secondFundamentalFormAt x u v : TangentSpace I (id x)) ∈
-      h.normalSpaceAt x := Subtype.property _
-  exact (Submodule.eq_bot_iff (h.normalSpaceAt x)).mp hbot _ hmem
-
+      Submanifold.normalSpaceAt I g (id : M → M) x := Subtype.property _
+  exact (Submodule.eq_bot_iff (Submanifold.normalSpaceAt I g (id : M → M) x)).mp hbot _ hmem
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] in
@@ -814,7 +857,7 @@ theorem covariantAcceleration_chartCoord_of_contMDiffAt
     dsimp only [rep]
     rw [chartRepAt_apply]
     have hcoord :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := I) (M := M) (γ := gamma) (hgs.mdifferentiableAt (by norm_num)) (gamma t) hs
     change
       (trivializationAt E (TangentSpace I) (gamma t)).continuousLinearMapAt
@@ -830,9 +873,9 @@ theorem covariantAcceleration_chartCoord_of_contMDiffAt
   rw [covariantAcceleration_def]
   change trivToE (I := I) (gamma t) (gamma t)
       (covDerivAlong (I := I) g gamma V t) = _
-  rw [covDerivAlong_chartCoord]
+  rw [ParallelTransport.Derivative.covDerivAlong_chartCoord]
   change chartCovDerivAlong (I := I) g (gamma t) gamma rep t = _
-  rw [chartCovDerivAlong_def, hrepDeriv, hrepSelf]
+  rw [ParallelTransport.chartCovDerivAlong_def, hrepDeriv, hrepSelf]
   rfl
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
@@ -912,7 +955,7 @@ theorem secondFundamentalFormAmbientAt_diagonal_along_curve_of_contMDiffAt
       tangentSpaceModelContinuousLinearEquiv (I := IN) (gamma t) velocity =
         deriv sourceCoord t := by
     have hcoord :=
-      MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         (I := IN) (M := N) (γ := gamma) (hgamma.mdifferentiableAt (by norm_num)) (gamma t)
         (mem_chart_source HN (gamma t))
     rw [← trivToE_self_apply_tangentSpaceModel (I := IN)]
@@ -984,7 +1027,6 @@ theorem hasVanishingSecondFundamentalFormAlongCurves.covariantAcceleration_comp_
     gN gM gamma t (hiota.contMDiffAt.of_le (by decide : (2 : ℕ∞ω) ≤ ∞)) hgamma] at hz
   exact sub_eq_zero.mp hz
 
-
 end PointwiseGaussDefect
 
 end DifferentialGeometry.Geometry
@@ -993,10 +1035,3 @@ namespace DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion
 
 @[reducible] alias HasVanishingSecondFundamentalForm := DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.hasVanishingSecondFundamentalForm
 end DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion
-
-namespace DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.HasVanishingSecondFundamentalForm
-
-alias along_curves := DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.hasVanishingSecondFundamentalForm.along_curves
-alias hasGeodesicEquationAt_comp := DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.hasVanishingSecondFundamentalForm.hasGeodesicEquationAt_comp
-alias isGeodesic_comp := DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.hasVanishingSecondFundamentalForm.isGeodesic_comp
-end DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.HasVanishingSecondFundamentalForm

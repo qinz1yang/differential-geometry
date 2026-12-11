@@ -1,21 +1,25 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.PhaseFamily
-import DifferentialGeometry.Bundle.TangentSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Regularized
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.PhaseFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Regularized
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Set
-open scoped ContDiff Manifold _root_.Topology
+open _root_.Bundle Filter Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 
 universe u uE uH
 
@@ -26,15 +30,15 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedGeodesicFamily
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T s0 : Real) (x : M) (A0 : TangentSpace I x)
     (hT : T - s0 ^ 2 ∈ D.regular) :
     ∃ epsilon : Real, 0 < epsilon ∧
@@ -44,8 +48,8 @@ theorem exists_lRegularizedGeodesicFamily
               (V ×ˢ Ioo (s0 - epsilon) (s0 + epsilon)) ∧
             ∀ A ∈ V,
               alpha (A, s0) = x ∧
-                lVelocity (I := I) (fun s ↦ alpha (A, s)) s0 = A ∧
-                IsLRegularizedGeodesicOn S T (fun s ↦ alpha (A, s))
+                DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ alpha (A, s)) s0 = A ∧
+                IsLRegularizedGeodesicOn S D T (fun s ↦ alpha (A, s))
                   (Ioo (s0 - epsilon) (s0 + epsilon)) := by
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨epsilon, hepsilon, V, hVopen, hA0V, _, alpha, halpha, hcurves⟩ :=
@@ -137,13 +141,13 @@ private theorem contDiffAt_lRegularizedGeodesicFamily_seed
     contDiffAt_time_fderiv_family hF
   simpa only [F] using hpos.prodMk hvel
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     {alpha : E × Real → M} {V : Set E} {J : Set Real}
     {A0 : E} {s0 t : Real} (x x0 : M)
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -153,8 +157,8 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ J))
     (hcurves : ∀ A ∈ V,
       alpha (A, s0) = x ∧
-        lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
-        IsLRegularizedGeodesicOn S T (fun r ↦ alpha (A, r)) J)
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
+        IsLRegularizedGeodesicOn S D T (fun r ↦ alpha (A, r)) J)
     (hsrc : alpha (A0, t) ∈ (chartAt H x0).source)
     (epsilon : Real) (hepsilon : 0 < epsilon)
     {U : Set (E × E)} (hUopen : IsOpen U)
@@ -181,8 +185,8 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
               (W ×ˢ (J ∪ Ioo (t - epsilon) (t + epsilon))) ∧
             ∀ A ∈ W,
               beta (A, s0) = x ∧
-                lVelocity (I := I) (fun r ↦ beta (A, r)) s0 = A ∧
-                IsLRegularizedGeodesicOn S T (fun r ↦ beta (A, r))
+                DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ beta (A, r)) s0 = A ∧
+                IsLRegularizedGeodesicOn S D T (fun r ↦ beta (A, r))
                   (J ∪ Ioo (t - epsilon) (t + epsilon)) := by
   classical
   let pos : E → M := fun A ↦ alpha (A, t)
@@ -229,7 +233,7 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
     (extChartAt I x0).symm (phase p).1
   have hinput : ContDiffOn Real ∞ input (W ×ˢ K) := by
     have hseedW : ContDiffOn Real ∞ seed W := hseed.mono (fun _ h ↦ h.1)
-    exact (hseedW.comp contDiffOn_fst (fun p hp ↦ hp.1)).prodMk contDiffOn_snd
+    exact (hseedW.comp contDiffOn_fst Set.mapsTo_fst_prod).prodMk contDiffOn_snd
   have hinputMap : MapsTo input (W ×ˢ K) (U ×ˢ K) := by
     rintro ⟨A, r⟩ ⟨hA, hr⟩
     exact ⟨hA.2, hr⟩
@@ -255,12 +259,12 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
         MDifferentiableAt 𝓘(Real, Real) I (fun q ↦ eta (A, q)) r ∧
         DifferentiableAt Real
           (chartRepAt (I := I) (fun q ↦ eta (A, q))
-            (fun q : Real ↦ lVelocity (I := I) (fun z ↦ eta (A, z)) q) r) r ∧
-        covDerivAlong (I := I) (S.base.metric (T - r ^ 2))
+            (fun q : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z ↦ eta (A, z)) q) r) r ∧
+        covDerivAlong (I := I) (S.metric (T - r ^ 2))
             (fun q ↦ eta (A, q))
-            (fun q : Real ↦ lVelocity (I := I) (fun z ↦ eta (A, z)) q) r =
+            (fun q : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z ↦ eta (A, z)) q) r =
           lRegularizedAccel S T r (eta (A, r))
-            (lVelocity (I := I) (fun q ↦ eta (A, q)) r) := by
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun q ↦ eta (A, q)) r) := by
     intro A hA
     let z : Real → E × E := fun r ↦ phase (A, r)
     let gamma : Real → M := lPhaseCurve (I := I) x0 z
@@ -279,7 +283,7 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
       change T - r ^ 2 ∈ D.regular ∧
         (Phi (seed A, r)).1 ∈ interior (extChartAt I x0).target at hmap
       exact hmap
-    have hvel : Set.EqOn (fun r ↦ lVelocity (I := I) gamma r) B K := by
+    have hvel : Set.EqOn (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) B K := by
       intro r hr
       have hzr := hsol r hr
       have hq : HasDerivAt (fun w : Real ↦ (z w).1) (z r).2 r := by
@@ -297,7 +301,7 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
         (lPhaseField S T x0 r (z r)).2 r := by
       have h := hasFDerivAt_snd.comp_hasDerivAt r hzr
       simpa [Function.comp_def] using h
-    have hfield : (fun w ↦ lVelocity (I := I) gamma w) =ᶠ[nhds r] B :=
+    have hfield : (fun w ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma w) =ᶠ[nhds r] B :=
       hvel.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hr)
     have hgamma : MDifferentiableAt 𝓘(Real, Real) I gamma r := by
       simpa only [gamma] using
@@ -307,22 +311,22 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
         hq.differentiableAt hv.differentiableAt hrdata.2
     have hveldiff : DifferentiableAt Real
         (chartRepAt (I := I) gamma
-          (fun w : Real ↦ lVelocity (I := I) gamma w) r) r :=
+          (fun w : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma w) r) r :=
       hBdiff.congr_of_eventuallyEq
         (chartRepAt_eventuallyEq_of_eventuallyEq (I := I) gamma hfield)
-    have hacc : covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) gamma
-          (fun w : Real ↦ lVelocity (I := I) gamma w) r =
-        lRegularizedAccel S T r (gamma r) (lVelocity (I := I) gamma r) := by
+    have hacc : covDerivAlong (I := I) (S.metric (T - r ^ 2)) gamma
+          (fun w : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma w) r =
+        lRegularizedAccel S T r (gamma r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) := by
       calc
-        covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) gamma
-            (fun w : Real ↦ lVelocity (I := I) gamma w) r =
-          covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) gamma B r :=
+        covDerivAlong (I := I) (S.metric (T - r ^ 2)) gamma
+            (fun w : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma w) r =
+          covDerivAlong (I := I) (S.metric (T - r ^ 2)) gamma B r :=
             covDerivAlong_congr_of_eventuallyEq
-              (I := I) (S.base.metric (T - r ^ 2)) gamma hfield
+              (I := I) (S.metric (T - r ^ 2)) gamma hfield
         _ = lRegularizedAccel S T r (gamma r) (B r) := by
           simpa only [gamma, B] using lPhase_accel S T x0 z r hzr hrdata.2
         _ = lRegularizedAccel S T r (gamma r)
-            (lVelocity (I := I) gamma r) := by rw [hfield.eq_of_nhds]
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) := by rw [hfield.eq_of_nhds]
     simpa only [eta, gamma, lPhaseCurve, z] using
       ⟨hrdata.1, hgamma, hveldiff, hacc⟩
   have heta0 : ∀ A ∈ W, eta (A, t) = alpha (A, t) := by
@@ -335,8 +339,8 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
     rw [extChartAt_source]
     exact hA.1.2
   have hetaVelocity : ∀ A ∈ W,
-      lVelocity (I := I) (fun r ↦ eta (A, r)) t =
-        lVelocity (I := I) (fun r ↦ alpha (A, r)) t := by
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ eta (A, r)) t =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha (A, r)) t := by
     intro A hA
     let z : Real → E × E := fun r ↦ phase (A, r)
     let gamma : Real → M := lPhaseCurve (I := I) x0 z
@@ -356,19 +360,19 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
       exact hsrcA
     have hseedVelocity : (seed A).2 =
         trivToE (I := I) x0 (alpha (A, t))
-          (lVelocity (I := I) (fun r ↦ alpha (A, r)) t) :=
-      lPhaseSeed_velocity (I := I) x0 ((hcurves A (hWV hA)).2.2 t htJ).2.1 hsrcA
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha (A, r)) t) :=
+      DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := I) x0 ((hcurves A (hWV hA)).2.2 t htJ).2.1 hsrcA
     have hetaGamma : (fun r ↦ eta (A, r)) = gamma := by rfl
     have hgamma0 : gamma t = alpha (A, t) := by
       rw [← hetaGamma]
       exact heta0 A hA
     rw [hetaGamma]
-    change lVelocity (I := I) gamma t =
+    change DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma t =
       trivFromE (I := I) x0 (gamma t) (z t).2 at hphaseVelocity
     rw [hgamma0, hzt] at hphaseVelocity
     exact hphaseVelocity.trans (by
       rw [hseedVelocity]
-      exact trivFromE_trivToE (I := I) x0 hbase _)
+      exact (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase _)
   have hmatch : ∀ A ∈ W,
       Set.EqOn (fun r ↦ alpha (A, r)) (fun r ↦ eta (A, r)) (J ∩ K) := by
     intro A hA
@@ -424,11 +428,11 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
     · rw [ite_eq_right hqJ]
   have hbeta0 : beta (A, s0) = x := by
     simpa only [beta, ite_eq_left hs0J] using (hcurves A (hWV hA)).1
-  have hbetaVelocity : lVelocity (I := I) (fun r ↦ beta (A, r)) s0 = A := by
+  have hbetaVelocity : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ beta (A, r)) s0 = A := by
     have heq := hbetaAlpha s0 hs0J
     have hvel := congrArg (fun L ↦ L (1 : Real))
       (heq.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I))
-    simpa only [lVelocity] using hvel.trans (hcurves A (hWV hA)).2.1
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using hvel.trans (hcurves A (hWV hA)).2.1
   refine ⟨hbeta0, hbetaVelocity, ?_⟩
   intro r hr
   rcases hr with hrJ | hrK
@@ -436,13 +440,13 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
       ((hcurves A (hWV hA)).2.2 r hrJ)
   · exact lRegularizedData_congr S T r (hbetaEta r hrK) (hetaRegularity A hA r hrK)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem exists_lRegularizedGeodesicFamily_extension
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     {alpha : E × Real → M} {V : Set E} {J : Set Real}
     {A0 : E} {s0 t : Real} (x : M)
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -452,8 +456,8 @@ private theorem exists_lRegularizedGeodesicFamily_extension
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ J))
     (hcurves : ∀ A ∈ V,
       alpha (A, s0) = x ∧
-        lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
-        IsLRegularizedGeodesicOn S T (fun r ↦ alpha (A, r)) J) :
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
+        IsLRegularizedGeodesicOn S D T (fun r ↦ alpha (A, r)) J) :
     ∃ epsilon : Real, 0 < epsilon ∧
       ∃ W : Set E, IsOpen W ∧ A0 ∈ W ∧ W ⊆ V ∧
         ∃ beta : E × Real → M,
@@ -461,8 +465,8 @@ private theorem exists_lRegularizedGeodesicFamily_extension
               (W ×ˢ (J ∪ Ioo (t - epsilon) (t + epsilon))) ∧
             ∀ A ∈ W,
               beta (A, s0) = x ∧
-                lVelocity (I := I) (fun r ↦ beta (A, r)) s0 = A ∧
-                IsLRegularizedGeodesicOn S T (fun r ↦ beta (A, r))
+                DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ beta (A, r)) s0 = A ∧
+                IsLRegularizedGeodesicOn S D T (fun r ↦ beta (A, r))
                   (J ∪ Ioo (t - epsilon) (t + epsilon)) := by
   let x0 : M := alpha (A0, t)
   let z0 : E × E :=
@@ -486,20 +490,20 @@ private theorem exists_lRegularizedGeodesicFamily_extension
       (by simpa only [z0] using hz0U) Phi hPhi0 hPhiSmooth hPhiDeriv hPhiMap
   exact ⟨epsilon, hepsilon, W, hWopen, hA0W, hWV, beta, hbeta, hcurves'⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedGeodesicFamily_to_time
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     {gamma : Real → M} {J : Set Real} {x : M}
     {A0 : TangentSpace I x} {s0 b : Real}
     (hJopen : IsOpen J) (hJconn : IsPreconnected J)
     (hs0J : s0 ∈ J) (hbJ : b ∈ J)
     (hstart : gamma s0 = x)
-    (hvel : lVelocity (I := I) gamma s0 = A0)
-    (hgamma : IsLRegularizedGeodesicOn S T gamma J) :
+    (hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s0 = A0)
+    (hgamma : IsLRegularizedGeodesicOn S D T gamma J) :
     ∃ V : Set E, IsOpen V ∧ A0 ∈ V ∧
       ∃ K : Set Real, IsOpen K ∧ IsPreconnected K ∧
         s0 ∈ K ∧ b ∈ K ∧
@@ -508,8 +512,8 @@ theorem exists_lRegularizedGeodesicFamily_to_time
               (V ×ˢ K) ∧
             ∀ A ∈ V,
               alpha (A, s0) = x ∧
-                lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
-                IsLRegularizedGeodesicOn S T (fun r ↦ alpha (A, r)) K := by
+                DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
+                IsLRegularizedGeodesicOn S D T (fun r ↦ alpha (A, r)) K := by
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨V, hV, hA0V, _, K, hK, hKconn, hs0K, hbK, alpha, halpha, hcurves, _⟩ :=
     exists_lRegularizedGeodesicFamily_to_time_of_smooth_phase (A := E) S hS T
@@ -522,7 +526,7 @@ theorem exists_lRegularizedGeodesicFamily_to_time
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem isLRegularizedJacobi_affine_parameter
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     {alpha : E × Real → M} {V : Set E} {K : Set Real}
     {A0 B : E} {s0 : Real} (x : M)
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -531,16 +535,16 @@ theorem isLRegularizedJacobi_affine_parameter
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ K))
     (hfixed : ∀ A ∈ V, alpha (A, s0) = x)
     (hgeo : ∀ A ∈ V, ∀ s ∈ K,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r ↦ alpha (A, r))
           (fun r : Real ↦
-            lVelocity (I := I) (fun q ↦ alpha (A, q)) r) s =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun q ↦ alpha (A, q)) r) s =
         lRegularizedAccel S T s (alpha (A, s))
-          (lVelocity (I := I) (fun r ↦ alpha (A, r)) s)) :
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha (A, r)) s)) :
     IsLRegularizedJacobi S T (fun s ↦ alpha (A0, s))
-        (fun s ↦ lVelocity (I := I)
+        (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
           (fun u : Real ↦ alpha (A0 + u • B, s)) 0) K ∧
-      lVelocity (I := I)
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
         (fun u : Real ↦ alpha (A0 + u • B, s0)) 0 = 0 := by
   let line : Real → E := fun u ↦ A0 + u • B
   let f : Real → Real → M := fun u s ↦ alpha (line u, s)
@@ -595,20 +599,20 @@ theorem isLRegularizedJacobi_affine_parameter
         change (↑(3 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat)
         exact WithTop.coe_le_coe.mpr le_top)
     have hgeoNear : ∀ᶠ u in nhds (0 : Real),
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) (f u)
-            (fun r ↦ lVelocity (I := I) (f u) r) s =
-          lRegularizedAccel S T s (f u s) (lVelocity (I := I) (f u) s) := by
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) (f u)
+            (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f u) r) s =
+          lRegularizedAccel S T s (f u s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f u) s) := by
       filter_upwards [hnear] with u hu
       simpa only [f] using hgeo (line u) hu s hs
     have hraw := lRegularizedVar_jacobiAt (I := I) S T f s hf hgeoNear
     have hcurve : (fun r ↦ f 0 r) = (fun r ↦ alpha (A0, r)) := by
       funext r
       simp only [f, line, zero_smul, add_zero]
-    have hfield : (fun r ↦ lVelocity (I := I) (fun u ↦ f u r) 0) =
-        (fun r ↦ lVelocity (I := I)
+    have hfield : (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u ↦ f u r) 0) =
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
           (fun u : Real ↦ alpha (A0 + u • B, r)) 0) := by
       funext r
-      apply congrArg (fun c : Real → M ↦ lVelocity (I := I) c 0)
+      apply congrArg (fun c : Real → M ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) c 0)
       funext u
       rfl
     rw [hcurve, hfield] at hraw
@@ -617,26 +621,26 @@ theorem isLRegularizedJacobi_affine_parameter
         (fun _ ↦ x) := by
       filter_upwards [hnear] with u hu
       exact hfixed (line u) hu
-    unfold lVelocity
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [heq.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)]
     rw [mfderiv_const]
     rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem extend_lRegularizedGeodesicFamily_to_time
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     {gamma : Real → M} {J : Set Real} {x : M}
     {A0 : TangentSpace I x} {s0 b : Real}
     {alpha0 : E × Real → M} {V0 : Set E} {K0 : Set Real}
     (hJopen : IsOpen J) (hJconn : IsPreconnected J)
     (hs0J : s0 ∈ J) (hbJ : b ∈ J)
     (hstart : gamma s0 = x)
-    (hvel : lVelocity (I := I) gamma s0 = A0)
-    (hgamma : IsLRegularizedGeodesicOn S T gamma J)
+    (hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s0 = A0)
+    (hgamma : IsLRegularizedGeodesicOn S D T gamma J)
     (hV0open : IsOpen V0) (hA0V0 : A0 ∈ V0)
     (hK0open : IsOpen K0) (hK0conn : IsPreconnected K0)
     (hs0K0 : s0 ∈ K0)
@@ -644,8 +648,8 @@ private theorem extend_lRegularizedGeodesicFamily_to_time
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha0 (V0 ×ˢ K0))
     (hcurves0 : ∀ A ∈ V0,
       alpha0 (A, s0) = x ∧
-        lVelocity (I := I) (fun r ↦ alpha0 (A, r)) s0 = A ∧
-        IsLRegularizedGeodesicOn S T (fun r ↦ alpha0 (A, r)) K0) :
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha0 (A, r)) s0 = A ∧
+        IsLRegularizedGeodesicOn S D T (fun r ↦ alpha0 (A, r)) K0) :
     ∃ V : Set E, IsOpen V ∧ A0 ∈ V ∧
       ∃ K : Set Real, IsOpen K ∧ IsPreconnected K ∧ K0 ⊆ K ∧
         s0 ∈ K ∧ b ∈ K ∧
@@ -654,8 +658,8 @@ private theorem extend_lRegularizedGeodesicFamily_to_time
               (V ×ˢ K) ∧
             ∀ A ∈ V,
               alpha (A, s0) = x ∧
-                lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
-                IsLRegularizedGeodesicOn S T (fun r ↦ alpha (A, r)) K := by
+                DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
+                IsLRegularizedGeodesicOn S D T (fun r ↦ alpha (A, r)) K := by
   classical
   let Good : Set Real := {r | ∃ V : Set E, IsOpen V ∧ A0 ∈ V ∧
     ∃ K : Set Real, IsOpen K ∧ IsPreconnected K ∧ K0 ⊆ K ∧
@@ -665,8 +669,8 @@ private theorem extend_lRegularizedGeodesicFamily_to_time
             (V ×ˢ K) ∧
           ∀ A ∈ V,
             alpha (A, s0) = x ∧
-              lVelocity (I := I) (fun q ↦ alpha (A, q)) s0 = A ∧
-              IsLRegularizedGeodesicOn S T (fun q ↦ alpha (A, q)) K}
+              DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun q ↦ alpha (A, q)) s0 = A ∧
+              IsLRegularizedGeodesicOn S D T (fun q ↦ alpha (A, q)) K}
   have hGood0 : s0 ∈ Good := by
     exact ⟨V0, hV0open, hA0V0, K0, hK0open, hK0conn, Subset.rfl,
       hs0K0, hs0K0, alpha0, halpha0, hcurves0⟩
@@ -712,7 +716,7 @@ private theorem extend_lRegularizedGeodesicFamily_to_time
       exists_Icc_mem_subset_of_mem_nhds hlocalNhds
     let Q : Set Real := Icc a c
     let X : ∀ r, TangentSpace I (gamma r) :=
-      fun r ↦ lVelocity (I := I) gamma r
+      fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r
     let zref : Real → E × E := fun r ↦
       (chartCurve (I := I) x0 gamma r,
         chartRepAtBase (I := I) x0 gamma X r)
@@ -758,8 +762,8 @@ private theorem extend_lRegularizedGeodesicFamily_to_time
     have heqGerm : (fun r ↦ alpha (A0, r)) =ᶠ[nhds t] gamma :=
       hEq.eventuallyEq_of_mem
         ((hKopen.inter hJopen).mem_nhds ⟨htK, htlocal.1⟩)
-    have hvelEq : lVelocity (I := I) (fun r ↦ alpha (A0, r)) t =
-        lVelocity (I := I) gamma t := by
+    have hvelEq : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha (A0, r)) t =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma t := by
       with_unfolding_all exact
         (congrArg (fun L ↦ L (1 : Real))
           (heqGerm.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)))
@@ -778,16 +782,16 @@ private theorem extend_lRegularizedGeodesicFamily_to_time
       apply Prod.ext
       · simp only [zref, chartCurve]
         rw [hpos]
-      · have hseedVelocity := lPhaseSeed_velocity (I := I) x0
+      · have hseedVelocity := DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := I) x0
           ((hcurves A0 hA0V).2.2 t htK).2.1 halphaSource
         calc
           fderiv Real
               (fun r : Real ↦ extChartAt I x0 (alpha (A0, r))) t
               (1 : Real) =
             trivToE (I := I) x0 (alpha (A0, t))
-              (lVelocity (I := I) (fun r ↦ alpha (A0, r)) t) := hseedVelocity
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha (A0, r)) t) := hseedVelocity
           _ = trivToE (I := I) x0 (gamma t)
-              (lVelocity (I := I) gamma t) := by rw [hpos, hvelEq]
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma t) := by rw [hpos, hvelEq]
           _ = (zref t).2 := by rfl
     obtain ⟨W, hWopen, hA0W, _hWV, beta, hbeta, hcurves'⟩ :=
       extend_lRegularizedGeodesicFamily_of_phaseFlow S hS T x x0 hVopen hA0V hKopen hKconn
@@ -808,20 +812,20 @@ private theorem extend_lRegularizedGeodesicFamily_to_time
       ⟨s0, Set.left_mem_uIcc, hGood0⟩ hclosed
   exact hall Set.right_mem_uIcc
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedGeodesicFamily_to_time_containing_zero
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     {gamma : Real → M} {J : Set Real} {x : M}
     {A0 : TangentSpace I x} {s0 b : Real}
     (hJopen : IsOpen J) (hJconn : IsPreconnected J)
     (h0J : 0 ∈ J) (hs0J : s0 ∈ J) (hbJ : b ∈ J)
     (hstart : gamma s0 = x)
-    (hvel : lVelocity (I := I) gamma s0 = A0)
-    (hgamma : IsLRegularizedGeodesicOn S T gamma J) :
+    (hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s0 = A0)
+    (hgamma : IsLRegularizedGeodesicOn S D T gamma J) :
     ∃ V : Set E, IsOpen V ∧ A0 ∈ V ∧
       ∃ K : Set Real, IsOpen K ∧ IsPreconnected K ∧
         0 ∈ K ∧ s0 ∈ K ∧ b ∈ K ∧
@@ -830,8 +834,8 @@ theorem exists_lRegularizedGeodesicFamily_to_time_containing_zero
               (V ×ˢ K) ∧
             ∀ A ∈ V,
               alpha (A, s0) = x ∧
-                lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
-                IsLRegularizedGeodesicOn S T (fun r ↦ alpha (A, r)) K := by
+                DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ alpha (A, r)) s0 = A ∧
+                IsLRegularizedGeodesicOn S D T (fun r ↦ alpha (A, r)) K := by
   obtain ⟨V0, hV0open, hA0V0, K0, hK0open, hK0conn, hs0K0, h0K0,
       alpha0, halpha0, hcurves0⟩ :=
     exists_lRegularizedGeodesicFamily_to_time S hS T hJopen hJconn hs0J h0J hstart hvel hgamma
@@ -842,4 +846,4 @@ theorem exists_lRegularizedGeodesicFamily_to_time_containing_zero
   exact ⟨V, hVopen, hA0V, K, hKopen, hKconn, hK0K h0K0, hs0K, hbK,
     alpha, halpha, hcurves⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

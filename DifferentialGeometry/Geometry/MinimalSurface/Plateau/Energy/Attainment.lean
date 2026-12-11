@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakPullback
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundaryRecovery
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressConvergence
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Approximation.DiskApproximation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressConvergence
+
+public section
 
 noncomputable section
 
@@ -152,7 +157,7 @@ theorem riemannianDiskEnergy_eq_inf_of_minimizing_sequence
     (hq : ∀ z ∈ Metric.ball (0 : ℂ) 1,
       diskExtension q z = r (v (Complex.orthonormalBasisOneI.repr z)))
     {KΓ : ℝ≥0} (hΓ : LipschitzWith KΓ (fun t : ℝ => Φ (γ (t : loopCircle))))
-    (τ : C(loopCircle, loopCircle)) (hτ : IsWeaklyMonotoneOnce τ)
+    (τ : C(loopCircle, loopCircle)) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (hτ0 : τ 0 = 0) (hτ1 : τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (hτ2 : τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
     (htrace : diskTrace q = γ.comp τ)
@@ -163,7 +168,7 @@ theorem riemannianDiskEnergy_eq_inf_of_minimizing_sequence
     g (hΦ.of_le (by simp)) hN (hr.of_le (by simp)) hΦN hleft
     u hu hmin w hs hw hrep hweak hae v hvc hvw hvK q hq
   obtain ⟨qn, τn, hqn, hτn, hqnTrace, hqnUniform, hτnUniform, hqnEnergy, hhi⟩ :=
-    exists_weakly_monotone_disks_tendsto_energy_of_weak_representative
+    DifferentialGeometry.Geometry.exists_weakly_monotone_disks_tendsto_energy_of_weak_disk_representative
       g hΦ hN hr hΦN hleft γ hΓ w hw v hvc hvw hvK q hq τ hτ hτ0 hτ1 hτ2 htrace
   exact le_antisymm hlo hhi
 
@@ -198,7 +203,7 @@ theorem radialDiskEnergyFirstVariation_eq_zero_of_minimizing_sequence
     (hq : ∀ z ∈ Metric.ball (0 : ℂ) 1,
       diskExtension q z = r (v (Complex.orthonormalBasisOneI.repr z)))
     {KΓ : ℝ≥0} (hΓ : LipschitzWith KΓ (fun t : ℝ => Φ (γ (t : loopCircle))))
-    (τ : C(loopCircle, loopCircle)) (hτ : IsWeaklyMonotoneOnce τ)
+    (τ : C(loopCircle, loopCircle)) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (hτ0 : τ 0 = 0) (hτ1 : τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (hτ2 : τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
     (htrace : diskTrace q = γ.comp τ)

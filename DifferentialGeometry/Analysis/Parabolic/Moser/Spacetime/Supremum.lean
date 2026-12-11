@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,7 +13,7 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -24,23 +28,13 @@ def localizedSpacetimeSup
     (Icc a b ×ˢ Function.support cutoff.toFun))
 
 omit [Module.Finite ℝ E] [T2Space M] in
-theorem bddAbove_localizedSpacetimeValues
-    {g : SmoothRiemannianMetric I M} (cutoff : SmoothScalar g)
-    (u : ℝ → M → ℝ)
-    (hu : Continuous (fun z : ℝ × M ↦ u z.1 z.2)) (a b : ℝ) :
-    BddAbove ((fun z : ℝ × M ↦ u z.1 z.2) ''
-      (Icc a b ×ˢ Function.support cutoff.toFun)) := by
-  apply (isCompact_Icc.prod isCompact_univ).image hu |>.bddAbove.mono
-  exact image_mono (prod_mono_right (subset_univ _))
-
-omit [Module.Finite ℝ E] [T2Space M] in
 theorem le_localizedSpacetimeSup
     {g : SmoothRiemannianMetric I M} (cutoff : SmoothScalar g)
     (u : ℝ → M → ℝ)
     (hu : Continuous (fun z : ℝ × M ↦ u z.1 z.2))
     {a b t : ℝ} (ht : t ∈ Icc a b) {x : M} (hx : cutoff.toFun x ≠ 0) :
     u t x ≤ localizedSpacetimeSup (I := I) cutoff u a b := by
-  apply le_csSup (bddAbove_localizedSpacetimeValues cutoff u hu a b)
+  apply le_csSup ((isCompact_Icc.prod isCompact_univ).image hu |>.bddAbove.mono (image_mono (prod_mono_right (subset_univ _))))
   exact ⟨(t, x), ⟨ht, hx⟩, rfl⟩
 
 omit [Module.Finite ℝ E] [T2Space M] [CompactSpace M] in

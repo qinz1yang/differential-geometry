@@ -1,11 +1,51 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceClassification
-import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-import DifferentialGeometry.Geometry.Curvature.ModelChange
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Curvature.ModelChange
+public import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
+public import DifferentialGeometry.Geometry.Metric.PullbackScaling
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverGaussian
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceClassification
+public import DifferentialGeometry.Geometry.Metric.Sphere.TwoDimensionalQuotient
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Group.Subgroup.Actions
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+public section
 
 noncomputable section
 
@@ -13,11 +53,6 @@ open Bundle Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
-
-local instance : IsManifold (𝓡 2) ∞
-    (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) := inferInstance
-
-local instance : IsManifold (𝓡 2) ∞ RealProjectivePlane := inferInstance
 
 private theorem roundTwoSphereShrinkerMetric_eq_scaleMetric :
     roundTwoSphereShrinkerMetric =
@@ -39,13 +74,13 @@ theorem euclidean_round_projective_isometries_pairwise_exclusive
     (g : SmoothRiemannianMetric I M) {sigma : Real} (hsigma : 0 < sigma) :
     List.Pairwise (fun P Q : Prop => ¬ (P ∧ Q))
       [∃ e : M ≃ₘ⟮I, 𝓡 2⟯ EuclideanSpace Real (Fin 2),
-        Diffeomorph.pullbackMetricCross euclideanMetric e = g,
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric e = g,
       ∃ e : M ≃ₘ⟮I, 𝓡 2⟯ Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1,
-        Diffeomorph.pullbackMetricCross
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (scaleMetric (2 / sigma) (div_pos (by norm_num) hsigma)
             (roundMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))) e = g,
       ∃ e : M ≃ₘ⟮I, 𝓡 2⟯ RealProjectivePlane,
-        Diffeomorph.pullbackMetricCross
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (scaleMetric (2 / sigma) (div_pos (by norm_num) hsigma)
             (roundProjectiveMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))) e = g] := by
   apply List.Pairwise.cons
@@ -70,12 +105,12 @@ theorem euclidean_round_projective_isometries_pairwise_exclusive
     have hc : 0 < c := div_pos (by norm_num) hsigma
     let Phi : RealProjectivePlane ≃ₘ⟮𝓡 2, 𝓡 2⟯
         Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 := d.symm.trans e
-    have hscale : Diffeomorph.pullbackMetricCross
+    have hscale : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (scaleMetric c hc (roundMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))) Phi =
       scaleMetric c hc (roundProjectiveMetric (E := EuclideanSpace Real (Fin 3)) (n := 2)) := by
-      rw [show Phi = d.symm.trans e from rfl, ← Diffeomorph.pullbackMetricCross_trans, he]
-      exact Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hd
-    rw [Diffeomorph.pullbackMetricCross_scaleMetric] at hscale
+      rw [show Phi = d.symm.trans e from rfl, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, he]
+      exact DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hd
+    rw [DifferentialGeometry.Geometry.Metric.Diffeomorph.pullbackMetricCross_scaleMetric] at hscale
     apply not_exists_diffeomorph_pullbackMetric_roundProjectiveMetric
       (E := EuclideanSpace Real (Fin 3)) (n := 2) (by decide)
     refine ⟨Phi, ?_⟩
@@ -107,7 +142,7 @@ private theorem pullbackMetric_roundProjective_of_solitonModelCovering
       roundTwoSphereShrinkerPotential g f cover)
     (Phi : RealProjectivePlane ≃ₘ⟮𝓡 2, I⟯ M)
     (hPhi : ∀ x, Phi (realProjectivePlaneQuotientMap x) = cover x) :
-    Diffeomorph.pullbackMetricCross g Phi =
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi =
       scaleMetric 2 (by norm_num)
         (roundProjectiveMetric (E := EuclideanSpace Real (Fin 3)) (n := 2)) := by
   let q := realProjectivePlaneQuotientMap
@@ -131,7 +166,7 @@ private theorem pullbackMetric_roundProjective_of_solitonModelCovering
       (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) => k.inner x v w)
     (localPullMetric_roundProjectiveMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))
   rw [localPullMetric_inner] at hproj
-  rw [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner,
+  rw [localPullMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     localPullMetric_inner, scaleMetric_inner]
   exact hpi.symm.trans (congrArg (fun r : Real => 2 * r) hproj.symm)
 
@@ -140,15 +175,15 @@ private theorem normalizedGradientRicciSoliton_model_isometries_of_finrank_eq_tw
     (h : normalizedGradientRicciSoliton (I := I) g f)
     (hdim : Module.finrank Real E = 2) :
     (∃ e : E ≃ₘ⟮𝓘(Real, E), I⟯ M,
-      Diffeomorph.pullbackMetricCross g e = euclideanMetric ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e = euclideanMetric ∧
         ∀ x, f (e x) = gaussianPotential x) ∨
       (∃ e : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 ≃ₘ⟮𝓡 2, I⟯ M,
-        Diffeomorph.pullbackMetricCross g e =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e =
           scaleMetric 2 (by norm_num)
             (roundMetric (E := EuclideanSpace Real (Fin 3)) (n := 2)) ∧
           ∀ x, f (e x) = 1) ∨
       (∃ e : RealProjectivePlane ≃ₘ⟮𝓡 2, I⟯ M,
-        Diffeomorph.pullbackMetricCross g e =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e =
           scaleMetric 2 (by norm_num)
             (roundProjectiveMetric (E := EuclideanSpace Real (Fin 3)) (n := 2)) ∧
           ∀ x, f (e x) = 1) := by
@@ -172,7 +207,7 @@ private theorem normalizedGradientRicciSoliton_model_isometries_of_finrank_eq_tw
     · rw [← roundTwoSphereShrinkerMetric_eq_scaleMetric]
       apply SmoothRiemannianMetric.ext_inner
       intro x v w
-      rw [Diffeomorph.pullbackMetricCross_inner]
+      rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
       exact (solitonModelCovering_metric hcover x v w).symm
     · intro x
       exact (solitonModelCovering_potential hcover x).symm
@@ -207,11 +242,11 @@ private theorem exists_gaussian_isometry_of_scaled_pullbackMetric
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     {sigma a : Real} (hsigma : 0 < sigma) (hdim : Module.finrank Real E = 2)
     (e : E ≃ₘ⟮𝓘(Real, E), I⟯ M)
-    (hmetric : Diffeomorph.pullbackMetricCross (scaleMetric sigma hsigma g) e =
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (scaleMetric sigma hsigma g) e =
       euclideanMetric)
     (hpotential : ∀ x, f (e x) + a = gaussianPotential x) :
     ∃ Phi : M ≃ₘ⟮I, 𝓡 2⟯ EuclideanSpace Real (Fin 2),
-      Diffeomorph.pullbackMetricCross euclideanMetric Phi = g ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric Phi = g ∧
         ∀ x, f x + a = sigma * ‖Phi x‖ ^ 2 / 4 := by
   let L : E ≃ₗᵢ[Real] EuclideanSpace Real (Fin 2) :=
     ((stdOrthonormalBasis Real E).reindex (finCongr hdim)).repr
@@ -234,23 +269,23 @@ private theorem exists_gaussian_isometry_of_scaled_pullbackMetric
     change fderiv Real (T.toContinuousLinearMap : EuclideanSpace Real (Fin 2) → E) x = _
     exact T.toContinuousLinearMap.fderiv
   let Psi : EuclideanSpace Real (Fin 2) ≃ₘ⟮𝓡 2, I⟯ M := T.toDiffeomorph.trans e
-  have hPsi : Diffeomorph.pullbackMetricCross g Psi = euclideanMetric := by
+  have hPsi : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Psi = euclideanMetric := by
     rw [show Psi = T.toDiffeomorph.trans e from rfl,
-      ← Diffeomorph.pullbackMetricCross_trans]
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans]
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner, hderiv, euclideanMetric_inner,
-      Diffeomorph.pullbackMetricCross_inner]
-    rw [Diffeomorph.pullbackMetricCross_scaleMetric] at hmetric
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hderiv, euclideanMetric_inner,
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Diffeomorph.pullbackMetricCross_scaleMetric] at hmetric
     have hm := congrArg (fun k : SmoothRiemannianMetric 𝓘(Real, E) E =>
       k.inner (T x) (T v) (T w)) hmetric
-    change sigma * (Diffeomorph.pullbackMetricCross g e).inner
+    change sigma * (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e).inner
       (T x) (T v) (T w) = inner Real (T v) (T w) at hm
-    have hpt := Diffeomorph.pullbackMetricCross_inner g e (T x) (T v) (T w)
+    have hpt := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g e (T x) (T v) (T w)
     exact mul_left_cancel₀ hsigma.ne'
       ((congrArg (fun z : Real => sigma * z) hpt).symm.trans
         (hm.trans (hTinner v w)))
-  refine ⟨Psi.symm, Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hPsi, ?_⟩
+  refine ⟨Psi.symm, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hPsi, ?_⟩
   intro x
   have hp := hpotential (T (Psi.symm x))
   have hx : e (T (Psi.symm x)) = x := Psi.apply_symm_apply x
@@ -263,16 +298,16 @@ theorem gradientRicciSoliton_classification_of_finrank_eq_two
     (hsol : gradientRicciSoliton (I := I) g f sigma)
     (hsigma : 0 < sigma) (hdim : Module.finrank Real E = 2) :
     (∃ e : M ≃ₘ⟮I, 𝓡 2⟯ EuclideanSpace Real (Fin 2), ∃ b : Real,
-      Diffeomorph.pullbackMetricCross euclideanMetric e = g ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric e = g ∧
         ∀ x, f x + b = sigma * ‖e x‖ ^ 2 / 4) ∨
       (∃ e : M ≃ₘ⟮I, 𝓡 2⟯ Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1,
         ∃ b : Real,
-          Diffeomorph.pullbackMetricCross
+          DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
             (scaleMetric (2 / sigma) (div_pos (by norm_num) hsigma)
               (roundMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))) e = g ∧
             ∀ x, f x = b) ∨
       (∃ e : M ≃ₘ⟮I, 𝓡 2⟯ RealProjectivePlane, ∃ b : Real,
-        Diffeomorph.pullbackMetricCross
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (scaleMetric (2 / sigma) (div_pos (by norm_num) hsigma)
             (roundProjectiveMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))) e = g ∧
           ∀ x, f x = b) := by
@@ -283,12 +318,12 @@ theorem gradientRicciSoliton_classification_of_finrank_eq_two
       exists_gaussian_isometry_of_scaled_pullbackMetric hsigma hdim e hmetric hpotential
     exact Or.inl ⟨Phi, C / sigma, hPhi, hp⟩
   · refine Or.inr (Or.inl ⟨e.symm, 1 - C / sigma, ?_, ?_⟩)
-    · apply Diffeomorph.pullbackMetricCross_symm_eq_iff.mp
+    · apply DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp
       apply SmoothRiemannianMetric.ext_inner
       intro x v w
       have hm := congrArg (fun k : SmoothRiemannianMetric (𝓡 2)
         (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) => k.inner x v w) hmetric
-      simp only [Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner] at hm ⊢
+      simp only [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner] at hm ⊢
       rw [div_mul_eq_mul_div]
       apply (eq_div_iff hsigma.ne').mpr
       simpa only [mul_comm] using hm
@@ -298,12 +333,12 @@ theorem gradientRicciSoliton_classification_of_finrank_eq_two
       rw [e.apply_symm_apply] at hp
       linarith
   · refine Or.inr (Or.inr ⟨e.symm, 1 - C / sigma, ?_, ?_⟩)
-    · apply Diffeomorph.pullbackMetricCross_symm_eq_iff.mp
+    · apply DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp
       apply SmoothRiemannianMetric.ext_inner
       intro x v w
       have hm := congrArg (fun k : SmoothRiemannianMetric (𝓡 2) RealProjectivePlane =>
         k.inner x v w) hmetric
-      simp only [Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner] at hm ⊢
+      simp only [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner] at hm ⊢
       rw [div_mul_eq_mul_div]
       apply (eq_div_iff hsigma.ne').mpr
       simpa only [mul_comm] using hm
@@ -319,16 +354,16 @@ theorem gradientRicciSoliton_classification_exclusive_of_finrank_eq_two
     (hsol : gradientRicciSoliton (I := I) g f sigma)
     (hsigma : 0 < sigma) (hdim : Module.finrank Real E = 2) :
     let gaussian := ∃ e : M ≃ₘ⟮I, 𝓡 2⟯ EuclideanSpace Real (Fin 2), ∃ b : Real,
-      Diffeomorph.pullbackMetricCross euclideanMetric e = g ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric e = g ∧
         ∀ x, f x + b = sigma * ‖e x‖ ^ 2 / 4
     let sphere := ∃ e : M ≃ₘ⟮I, 𝓡 2⟯ Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1,
       ∃ b : Real,
-        Diffeomorph.pullbackMetricCross
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (scaleMetric (2 / sigma) (div_pos (by norm_num) hsigma)
             (roundMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))) e = g ∧
           ∀ x, f x = b
     let projective := ∃ e : M ≃ₘ⟮I, 𝓡 2⟯ RealProjectivePlane, ∃ b : Real,
-      Diffeomorph.pullbackMetricCross
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (scaleMetric (2 / sigma) (div_pos (by norm_num) hsigma)
           (roundProjectiveMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))) e = g ∧
         ∀ x, f x = b
@@ -361,7 +396,7 @@ theorem gradientRicciSoliton_exists_gaussian_isometry_of_finrank_eq_two_of_nonco
     (hsol : gradientRicciSoliton (I := I) g f sigma)
     (hsigma : 0 < sigma) (hdim : Module.finrank Real E = 2) :
     ∃ e : M ≃ₘ⟮I, 𝓡 2⟯ EuclideanSpace Real (Fin 2), ∃ b : Real,
-      Diffeomorph.pullbackMetricCross euclideanMetric e = g ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric e = g ∧
         ∀ x, f x + b = sigma * ‖e x‖ ^ 2 / 4 := by
   rcases gradientRicciSoliton_classification_of_finrank_eq_two hcomplete hsol hsigma hdim
     with h | ⟨e, _, _, _⟩ | ⟨e, _, _, _⟩
@@ -381,11 +416,11 @@ private theorem round_sphere_isometry_of_innerProductSpace
     (hnonflat : ∃ x : M, Curvature.metricRm04At (I := I) g x ≠ 0) :
     ∃ e : M ≃ₘ⟮I, 𝓡 2⟯ Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1,
       ∃ b : Real,
-        Diffeomorph.pullbackMetricCross
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (scaleMetric (2 / sigma) (div_pos (by norm_num) hsigma)
             (roundMetric (E := EuclideanSpace Real (Fin 3)) (n := 2))) e = g ∧
           ∀ x, f x = b := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   rcases gradientRicciSoliton_classification_of_finrank_eq_two hcomplete hsol hsigma hdim
     with ⟨e, _, hmetric, _⟩ | h | ⟨e, _, _, _⟩
   · obtain ⟨x, hx⟩ := hnonflat
@@ -430,7 +465,7 @@ theorem gradientRicciSoliton_exists_round_sphere_isometry_of_finrank_eq_two_of_s
     (hnonflat : ∃ x : M, metricRm04At (I := I) g x ≠ 0) :
     ∃ e : M ≃ₘ⟮I, 𝓡 2⟯ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1,
       ∃ b : ℝ,
-        Diffeomorph.pullbackMetricCross
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           (scaleMetric (2 / sigma) (div_pos (by norm_num) hsigma)
             (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))) e = g ∧
           ∀ x, f x = b := by
@@ -465,7 +500,7 @@ theorem gradientRicciSoliton_exists_round_sphere_isometry_of_finrank_eq_two_of_s
     round_sphere_isometry_of_innerProductSpace
       hk hu hsigma (by simp) hknonflat
   refine ⟨Phi.trans Psi, b, ?_, ?_⟩
-  · rw [← Diffeomorph.pullbackMetricCross_trans, hmetric]
+  · rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, hmetric]
     exact SmoothRiemannianMetric.pullback_transContinuousLinearEquiv g L
   · intro x
     exact hpotential x

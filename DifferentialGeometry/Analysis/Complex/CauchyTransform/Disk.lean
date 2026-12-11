@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.PolarDisk
-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Topology.ContinuousMap.Compact
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Topology.ContinuousMap.Compact
+public import DifferentialGeometry.Analysis.Integration.PolarDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +23,7 @@ private theorem closedBall_ae_ball (a : ℂ) (R : ℝ) :
     rw [ae_iff]
     simpa only [not_not, Set.ofPred_mem_eq] using Measure.addHaar_sphere volume a R
   filter_upwards [hs] with w hw
-  exact propext (by
+  exact (by
     change dist w a ≤ R ↔ dist w a < R
     exact ⟨fun h => lt_of_le_of_ne h hw, le_of_lt⟩)
 
@@ -105,7 +109,7 @@ private theorem rpow_neg_three_halves {r : ℝ} (hr : 0 ≤ r) :
     show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, Real.rpow_add (lt_of_le_of_ne hr (Ne.symm h)),
     Real.rpow_one]
 
-private theorem inverse_sub_holder {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
+theorem inverse_sub_holder {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
     ‖x⁻¹ - y⁻¹‖ ≤ Real.sqrt (2 * ‖x - y‖) *
       (‖x‖ ^ (-(3 / 2 : ℝ)) + ‖y‖ ^ (-(3 / 2 : ℝ))) := by
   have hsmall {u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0) (huv : ‖u‖ ≤ ‖v‖) :
@@ -148,7 +152,7 @@ private theorem inverse_sub_holder {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
     exact hh.trans (mul_le_mul_of_nonneg_left
       (le_add_of_nonneg_left (Real.rpow_nonneg (norm_nonneg _) _)) (Real.sqrt_nonneg _))
 
-private theorem kernel_one_integrable_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
+theorem kernel_one_integrable_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
     (z : closedBall a R) :
     Integrable (fun w : closedBall a R => ‖(z : ℂ) - w‖⁻¹)
         (volume.comap ((↑) : closedBall a R → ℂ)) ∧
@@ -163,7 +167,7 @@ private theorem kernel_one_integrable_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
     exact hb
   exact hb'.trans_eq (by ring)
 
-private theorem kernel_three_halves_integrable_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
+theorem kernel_three_halves_integrable_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
     (z : closedBall a R) :
     Integrable (fun w : closedBall a R => ‖(z : ℂ) - w‖ ^ (-(3 / 2 : ℝ)))
         (volume.comap ((↑) : closedBall a R → ℂ)) ∧
@@ -191,7 +195,7 @@ private theorem cauchy_integrand_integrable {a : ℂ} {R : ℝ} (hR : 0 < R)
       rw [norm_smul, norm_inv]
       exact mul_le_mul_of_nonneg_left (f.norm_coe_le_norm w) (by positivity)
 
-private def cauchyIntegral {a : ℂ} {R : ℝ}
+def cauchyIntegral {a : ℂ} {R : ℝ}
     (f : C(closedBall a R, F)) (z : closedBall a R) : F :=
   (Real.pi : ℂ)⁻¹ • ∫ w : closedBall a R, ((z : ℂ) - (w : ℂ))⁻¹ • f w
     ∂(volume.comap ((↑) : closedBall a R → ℂ))
@@ -286,7 +290,7 @@ private theorem norm_cauchyIntegral_sub_le {a : ℂ} {R : ℝ} (hR : 0 < R)
             Real.sqrt ‖(z : ℂ) - (z' : ℂ)‖ := by field_simp
         _ = _ := by rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]; ring
 
-private theorem continuous_cauchyIntegral {a : ℂ} {R : ℝ} (hR : 0 < R)
+theorem continuous_cauchyIntegral {a : ℂ} {R : ℝ} (hR : 0 < R)
     (f : C(closedBall a R, F)) : Continuous (cauchyIntegral f) := by
   apply continuous_iff_continuousAt.mpr
   intro z
@@ -298,7 +302,7 @@ private theorem continuous_cauchyIntegral {a : ℂ} {R : ℝ} (hR : 0 < R)
       ((continuous_subtype_val.sub continuous_const).norm))
   simpa using hc.tendsto z
 
-private def cauchyLinearMap (a : ℂ) (R : ℝ) (hR : 0 < R) :
+def cauchyLinearMap (a : ℂ) (R : ℝ) (hR : 0 < R) :
     C(closedBall a R, F) →ₗ[ℂ] C(closedBall a R, F) where
   toFun f := ⟨cauchyIntegral f, continuous_cauchyIntegral hR f⟩
   map_add' f g := by
@@ -316,63 +320,26 @@ private def cauchyLinearMap (a : ℂ) (R : ℝ) (hR : 0 < R) :
       funext fun w => smul_comm _ _ _
     rw [he, integral_smul, smul_comm]
 
-private theorem norm_cauchyLinearMap_le (a : ℂ) (R : ℝ) (hR : 0 < R)
+theorem norm_cauchyLinearMap_le (a : ℂ) (R : ℝ) (hR : 0 < R)
     (f : C(closedBall a R, F)) :
     ‖cauchyLinearMap a R hR f‖ ≤ (4 * R) * ‖f‖ := by
   apply (ContinuousMap.norm_le _ (by positivity)).mpr
   exact norm_cauchyIntegral_le hR f
 
-/-- The disk Cauchy integral on continuous normed-space-valued functions, with the literal
-Lebesgue measure on the closed disk. Its continuity follows from the singular-kernel
-Hölder estimate; no differentiability or right-inverse assertion is part of this definition. -/
 def diskCauchyTransform (a : ℂ) (R : ℝ) (hR : 0 < R) :
     C(closedBall a R, F) →L[ℂ] C(closedBall a R, F) :=
   (cauchyLinearMap a R hR).mkContinuous (4 * R) (norm_cauchyLinearMap_le a R hR)
 
-
-/-- The defining integral uses the explicit comap of ambient Lebesgue measure. -/
 theorem diskCauchyTransform_apply (a : ℂ) (R : ℝ) (hR : 0 < R)
     (f : C(closedBall a R, F)) (z : closedBall a R) :
     diskCauchyTransform a R hR f z =
       (Real.pi : ℂ)⁻¹ • ∫ w : closedBall a R, ((z : ℂ) - (w : ℂ))⁻¹ • f w
         ∂(volume.comap ((↑) : closedBall a R → ℂ)) := rfl
 
-/-- The disk Cauchy operator has norm at most four times the radius. -/
-theorem norm_diskCauchyTransform_le (a : ℂ) (R : ℝ) (hR : 0 < R) :
-    ‖diskCauchyTransform (F := F) a R hR‖ ≤ 4 * R :=
-  LinearMap.mkContinuous_norm_le _ (by positivity) _
-
-/-- A quantitative one-half Hölder estimate, valid through the boundary of the disk. -/
 theorem diskCauchyTransform_sub_le (a : ℂ) (R : ℝ) (hR : 0 < R)
     (f : C(closedBall a R, F)) (z w : closedBall a R) :
     ‖diskCauchyTransform a R hR f z - diskCauchyTransform a R hR f w‖ ≤
       16 * Real.sqrt R * ‖f‖ * Real.sqrt ‖(z : ℂ) - (w : ℂ)‖ :=
   norm_cauchyIntegral_sub_le hR f z w
-
-
-/-- The inverse-distance kernel is integrable on the disk, with its uniform radius bound. -/
-theorem integrable_disk_inverse_kernel_and_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
-    (z : closedBall a R) :
-    Integrable (fun w : closedBall a R => ‖(z : ℂ) - w‖⁻¹)
-        (volume.comap ((↑) : closedBall a R → ℂ)) ∧
-      (∫ w : closedBall a R, ‖(z : ℂ) - w‖⁻¹
-        ∂(volume.comap ((↑) : closedBall a R → ℂ))) ≤ 4 * Real.pi * R :=
-  kernel_one_integrable_bound hR z
-
-/-- The three-halves-distance kernel is integrable on the disk, with its uniform bound. -/
-theorem integrable_disk_three_halves_kernel_and_bound {a : ℂ} {R : ℝ} (hR : 0 < R)
-    (z : closedBall a R) :
-    Integrable (fun w : closedBall a R => ‖(z : ℂ) - w‖ ^ (-(3 / 2 : ℝ)))
-        (volume.comap ((↑) : closedBall a R → ℂ)) ∧
-      (∫ w : closedBall a R, ‖(z : ℂ) - w‖ ^ (-(3 / 2 : ℝ))
-        ∂(volume.comap ((↑) : closedBall a R → ℂ))) ≤
-        4 * Real.pi * Real.sqrt (2 * R) :=
-  kernel_three_halves_integrable_bound hR z
-
-/-- A one-half Hölder difference estimate for the inverse kernel away from its poles. -/
-theorem norm_inv_sub_le_sqrt {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
-    ‖x⁻¹ - y⁻¹‖ ≤ Real.sqrt (2 * ‖x - y‖) *
-      (‖x‖ ^ (-(3 / 2 : ℝ)) + ‖y‖ ^ (-(3 / 2 : ℝ))) :=
-  inverse_sub_holder hx hy
 
 end DifferentialGeometry.Analysis

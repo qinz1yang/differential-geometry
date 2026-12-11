@@ -1,9 +1,14 @@
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
-import Mathlib.MeasureTheory.Function.Holder
-import Mathlib.MeasureTheory.Function.L2Space
+module
 
-noncomputable section
+public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+
+public section
+
+section
 
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
@@ -93,7 +98,7 @@ theorem hasWeakPartialDeriv_of_tendsto_L2_weak_gradient
   have h := tendsto_nhds_unique hleft hright
   simpa only [mul_comm] using h
 
-theorem exists_subseq_weak_gradient_of_tendsto_L2
+theorem exists_subseq_weak_gradient_of_tendsto_eLpNorm_two
     {f : ℕ → E → ℝ} {v : E → ℝ}
     (hf : ∀ n, DeGiorgi.MemW1pWitness 2 (f n) Ω)
     (hv : MemLp v 2 (volume.restrict Ω)) {C : ℝ}
@@ -118,7 +123,7 @@ theorem exists_subseq_weak_gradient_of_tendsto_L2
       (real_inner_le_norm (V (σ n)) G).trans
         (mul_le_mul_of_nonneg_right (hbound (σ n)) (norm_nonneg G)))
     rw [real_inner_self_eq_norm_sq] at hvv
-    have hC : 0 ≤ C := (norm_nonneg (V 0)).trans (hbound 0)
+    have : 0 ≤ C := (norm_nonneg (V 0)).trans (hbound 0)
     nlinarith [norm_nonneg G]
   exact ⟨σ, G, hσ, hGC, hG, hasWeakPartialDeriv_of_tendsto_L2_weak_gradient
     (fun n => hf (σ n)) hv (hlim.comp hσ.tendsto_atTop) hG⟩
@@ -135,7 +140,7 @@ theorem exists_memW1pWitness_of_tendsto_L2_norm_bounded
       ∀ z : Y, Tendsto (fun n => inner ℝ (DeGiorgi.gradLpOfWitness (hf (σ n))) z)
         atTop (𝓝 (inner ℝ (DeGiorgi.gradLpOfWitness hw) z)) := by
   obtain ⟨σ, G, hσ, hGC, hG, hw⟩ :=
-    exists_subseq_weak_gradient_of_tendsto_L2 hf hv hbound hlim
+    exists_subseq_weak_gradient_of_tendsto_eLpNorm_two hf hv hbound hlim
   let hwv : DeGiorgi.MemW1pWitness 2 v Ω :=
     { memLp := hv
       weakGrad := G
@@ -167,7 +172,7 @@ private theorem exists_subseq_weak_gradients_finset_of_tendsto_L2
   | @insert i s _ ih =>
     obtain ⟨σ, G, hσ, hG⟩ := ih
     obtain ⟨τ, A, hτ, hAC, hAlim, hAweak⟩ :=
-      exists_subseq_weak_gradient_of_tendsto_L2 (fun n => hf i (σ n)) (hv i)
+      exists_subseq_weak_gradient_of_tendsto_eLpNorm_two (fun n => hf i (σ n)) (hv i)
         (fun n => hbound i (σ n)) ((hlim i).comp hσ.tendsto_atTop)
     refine ⟨σ ∘ τ, Function.update G i A, hσ.comp hτ, ?_⟩
     intro j hj

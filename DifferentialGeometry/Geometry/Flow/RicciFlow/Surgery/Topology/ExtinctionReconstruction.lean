@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapPoincareStandard
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinction
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapPoincareStandard
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
+
+public section
 
 noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.PoincareControlledExtinction
+namespace DifferentialGeometry.RicciFlow.Surgery.PoincareControlledExtinction
 
 universe u
 
@@ -29,4 +33,4 @@ theorem nonempty_diffeomorph_sphere
       W.isPoincareStandard
   exact ⟨f.trans DifferentialGeometry.Topology.standardThreeSphereLiftDiffeomorph.symm⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.PoincareControlledExtinction
+end DifferentialGeometry.RicciFlow.Surgery.PoincareControlledExtinction

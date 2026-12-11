@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Beta
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Quasilinear.Flux
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Beta
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Weighted
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,8 +24,8 @@ variable {V G F : Type*}
 structure HarmonicMapFlowCoefficients (eps K : ℝ)
     (A : ℝ × V → G →L[ℝ] F)
     (Q : ℝ × V → G →L[ℝ] G →L[ℝ] F) : Prop where
-  eps0 : 0 ≤ eps
-  K0 : 0 ≤ K
+  eps_nonneg : 0 ≤ eps
+  K_nonneg : 0 ≤ K
   principal : ∀ z, ‖A z‖ ≤ eps
   quadratic : ∀ z, ‖Q z‖ ≤ K
 
@@ -43,7 +47,7 @@ theorem harmonicMapFlowPrincipalWeightedBound {eps K T C : ℝ}
     {d : ℝ × V → G}
     (h : HarmonicMapFlowCoefficients eps K A Q) (hd : GradientWeightedBound T C d) :
     GradientWeightedBound T (eps * C) (fun z ↦ A z (d z)) :=
-  linear_weighted_bound A h.principal h.eps0 hd
+  linear_weighted_bound A h.principal h.eps_nonneg hd
 
 theorem harmonicMapFlowPrincipalCarlesonBound {eps K T : ℝ} {C : ℝ≥0∞}
     {A : ℝ × V → G →L[ℝ] F}
@@ -51,10 +55,10 @@ theorem harmonicMapFlowPrincipalCarlesonBound {eps K T : ℝ} {C : ℝ≥0∞}
     {d : ℝ × V → G}
     (h : HarmonicMapFlowCoefficients eps K A Q)
     (hae : AEStronglyMeasurable (fun z ↦ A z (d z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hd : GradientCarlesonBound T C d) :
     GradientCarlesonBound T (ENNReal.ofReal (eps ^ 2) * C) (fun z ↦ A z (d z)) :=
-  linear_carleson_bound A h.principal h.eps0 hae hd
+  linear_carleson_bound A h.principal h.eps_nonneg hae hd
 
 omit [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
@@ -66,7 +70,7 @@ theorem harmonicMapFlowCriticalTimeIntegralBound {eps K C t : ℝ}
     {Q : ℝ × V → G →L[ℝ] G →L[ℝ] F}
     (h : HarmonicMapFlowCoefficients eps K A Q) (hC : 0 ≤ C) (ht : 0 < t) :
     (∫ s : ℝ in 0..t, (eps * C) * criticalTimeKernel t s) ≤ 4 * (eps * C) :=
-  criticalTimeKernel_const_mul_integral_le ht (mul_nonneg h.eps0 hC)
+  criticalTimeKernel_const_mul_integral_le ht (mul_nonneg h.eps_nonneg hC)
 
 omit [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
@@ -82,8 +86,8 @@ theorem quadratic_difference_weighted_bound {K T A₁ A₂ AΔ : ℝ}
     (hdΔ : GradientWeightedBound T AΔ (fun z ↦ d₁ z - d₂ z)) :
     SourceWeightedBound T (K * AΔ * A₁ + K * A₂ * AΔ)
       (fun z ↦ Q z (d₁ z) (d₁ z) - Q z (d₂ z) (d₂ z)) := by
-  have h₁ := bilinear_weighted_bound_of_norm_bound Q hK hK0 hAΔ0 hdΔ hd₁
-  have h₂ := bilinear_weighted_bound_of_norm_bound Q hK hK0 hA₂0 hd₂ hdΔ
+  have h₁ := bilinear_weighted_bound_on Q (fun t x _ _ => hK (t, x)) hK0 hAΔ0 hdΔ hd₁
+  have h₂ := bilinear_weighted_bound_on Q (fun t x _ _ => hK (t, x)) hK0 hA₂0 hd₂ hdΔ
   have hadd := SourceWeightedBound.add h₁ h₂
   have hsplit :
       (fun z ↦ Q z (d₁ z) (d₁ z) - Q z (d₂ z) (d₂ z)) =
@@ -101,17 +105,17 @@ theorem quadratic_difference_carleson_bound {K T : ℝ} {C₁ C₂ CΔ : ℝ≥0
     {d₁ d₂ : ℝ × V → G}
     (hae₁ : AEStronglyMeasurable
       (fun z ↦ Q z (d₁ z - d₂ z) (d₁ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hae₂ : AEStronglyMeasurable
       (fun z ↦ Q z (d₂ z) (d₁ z - d₂ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hd₁ : GradientCarlesonBound T C₁ d₁) (hd₂ : GradientCarlesonBound T C₂ d₂)
     (hdΔ : GradientCarlesonBound T CΔ (fun z ↦ d₁ z - d₂ z)) :
     SourceCarlesonBound T
       (ENNReal.ofReal K * (CΔ + C₁) + ENNReal.ofReal K * (C₂ + CΔ))
       (fun z ↦ Q z (d₁ z) (d₁ z) - Q z (d₂ z) (d₂ z)) := by
-  have h₁ := bilinear_carleson_bound_of_norm_bound Q hK hK0 hae₁ hdΔ hd₁
-  have h₂ := bilinear_carleson_bound_of_norm_bound Q hK hK0 hae₂ hd₂ hdΔ
+  have h₁ := bilinear_carleson_bound_on Q (fun t x _ _ => hK (t, x)) hK0 hae₁ hdΔ hd₁
+  have h₂ := bilinear_carleson_bound_on Q (fun t x _ _ => hK (t, x)) hK0 hae₂ hd₂ hdΔ
   have hadd := SourceCarlesonBound.add h₁ h₂
   have hsplit :
       (fun z ↦ Q z (d₁ z) (d₁ z) - Q z (d₂ z) (d₂ z)) =
@@ -131,13 +135,13 @@ theorem harmonicMapFlowDiffSplit {eps K T A₁ A₂ AΔ : ℝ}
     (hA₂0 : 0 ≤ A₂) (hAΔ0 : 0 ≤ AΔ)
     {d₁ d₂ : ℝ × V → G}
     (haep : AEStronglyMeasurable (fun z ↦ A z (d₁ z - d₂ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hae₁ : AEStronglyMeasurable
       (fun z ↦ Q z (d₁ z - d₂ z) (d₁ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hae₂ : AEStronglyMeasurable
       (fun z ↦ Q z (d₂ z) (d₁ z - d₂ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hw₁ : GradientWeightedBound T A₁ d₁) (hw₂ : GradientWeightedBound T A₂ d₂)
     (hwΔ : GradientWeightedBound T AΔ (fun z ↦ d₁ z - d₂ z))
     (hc₁ : GradientCarlesonBound T C₁ d₁) (hc₂ : GradientCarlesonBound T C₂ d₂)
@@ -149,10 +153,10 @@ theorem harmonicMapFlowDiffSplit {eps K T A₁ A₂ AΔ : ℝ}
       (fun z ↦ A z (d₁ z - d₂ z))
       (fun z ↦ Q z (d₁ z) (d₁ z) - Q z (d₂ z) (d₂ z)) := by
   exact ⟨
-    linear_weighted_bound A h.principal h.eps0 hwΔ,
-    linear_carleson_bound A h.principal h.eps0 haep hcΔ,
-    quadratic_difference_weighted_bound Q h.quadratic h.K0 hA₂0 hAΔ0 hw₁ hw₂ hwΔ,
-    quadratic_difference_carleson_bound Q h.quadratic h.K0 hae₁ hae₂ hc₁ hc₂ hcΔ⟩
+    linear_weighted_bound_on A (fun t x _ _ => h.principal (t, x)) h.eps_nonneg hwΔ,
+    linear_carleson_bound_on A (fun t x _ _ => h.principal (t, x)) h.eps_nonneg haep hcΔ,
+    quadratic_difference_weighted_bound Q h.quadratic h.K_nonneg hA₂0 hAΔ0 hw₁ hw₂ hwΔ,
+    quadratic_difference_carleson_bound Q h.quadratic h.K_nonneg hae₁ hae₂ hc₁ hc₂ hcΔ⟩
 
 end Euclidean
 end Parabolic

@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Moise304Producer
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SphericalShellSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+
+public section
 
 open Set Topology
 open scoped Manifold
@@ -101,7 +104,7 @@ theorem isPLHomeomorphInto_symm_of_mem_maximalAtlas
 
 end MaximalAtlas
 
-theorem Moise305Tame.exists_isPLCellOn_of_mem_maximalAtlas
+theorem BicollaredNestedCellsContainPLBall.exists_isPLCellOn_of_mem_maximalAtlas
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3))}
     (hc : c ∈ (plGroupoid 3).maximalAtlas M) {C₁ C₂ : Set M} (hC₂ : C₂ ⊆ c.source)
@@ -115,7 +118,7 @@ theorem Moise305Tame.exists_isPLCellOn_of_mem_maximalAtlas
   have hsub : c '' C₁ ⊆ interior (c '' C₂) :=
     (image_mono hC₁₂).trans (interior_maximal (image_mono interior_subset)
       (c.isOpen_image_of_subset_source isOpen_interior hint))
-  obtain ⟨D, hD, hD₁, hD₂⟩ := moise305Tame _ _ hcell₁ hcell₂ hsub hshell hbi
+  obtain ⟨D, hD, hD₁, hD₂⟩ := bicollared_nested_cells_contain_pl_ball _ _ hcell₁ hcell₂ hsub hshell hbi
   have hDt : D ⊆ c.target := by
     refine (hD₂.trans interior_subset).trans ?_
     rintro _ ⟨x, hx, rfl⟩

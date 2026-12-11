@@ -6,10 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.SourceJoining
-import DifferentialGeometry.External.Schoenflies.QuantitativeStages
-import DifferentialGeometry.External.Schoenflies.StageTower
-import DifferentialGeometry.External.Schoenflies.Windows
+module
+
+public import DifferentialGeometry.External.Schoenflies.SourceJoining
+public import DifferentialGeometry.External.Schoenflies.QuantitativeStages
+public import DifferentialGeometry.External.Schoenflies.StageTower
+public import DifferentialGeometry.External.Schoenflies.Windows
+
+@[expose] public section
 
 /-!
 # Quantitative forward local-grid stages

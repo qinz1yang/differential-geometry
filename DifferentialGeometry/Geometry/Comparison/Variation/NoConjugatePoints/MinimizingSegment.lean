@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Basic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+module
 
+public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
+public import DifferentialGeometry.Geometry.Metric.MinimizingSegment
 
-open DifferentialGeometry.Geometry.Curvature
+public section
+
 
 set_option autoImplicit false
 
@@ -13,13 +14,13 @@ open scoped Manifold ContDiff ENNReal
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,92 +31,54 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-omit [FiniteDimensional ℝ E]
-  [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless]
-  [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-  [T2Space (TangentBundle I M)] in
-private theorem curveVelocity_affine
-    (γ : ℝ → M) (c d t : ℝ)
-    (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ (c * t + d)) :
-    curveVelocity (I := I) (fun s => γ (c * s + d)) t =
-      c • curveVelocity (I := I) γ (c * t + d) := by
-  let a : ℝ → ℝ := fun s => c * s + d
-  have ha : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) a t := by
-    have ha_inf : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ a := by
-      exact contMDiff_const.mul contMDiff_id |>.add contMDiff_const
-    exact ha_inf.contMDiffAt.mdifferentiableAt (by simp)
-  have hcomp :=
-    mfderiv_comp_apply (f := a) (g := γ) (x := t) hγ ha (1 : ℝ)
-  have ha_one : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) a t (1 : ℝ) = c := by
-    rw [mfderiv_eq_fderiv]
-    have hfd : HasFDerivAt a (c • (1 : ℝ →L[ℝ] ℝ)) t := by
-      let : NormedAddCommGroup ℝ := Real.normedAddCommGroup
-      let : NormedSpace ℝ ℝ := NormedAlgebra.toNormedSpace ℝ
-      change HasFDerivAt (fun s : ℝ => c * s + d) (c • (1 : ℝ →L[ℝ] ℝ)) t
-      exact ((hasFDerivAt_id t).const_mul c).add_const d
-    rw [hfd.fderiv]
-    change c • ((1 : ℝ →L[ℝ] ℝ) (1 : ℝ)) = c
-    rw [one_apply_eq_self, smul_eq_mul, mul_one]
-  change mfderiv 𝓘(ℝ, ℝ) I (γ ∘ a) t (1 : ℝ) =
-    c • mfderiv 𝓘(ℝ, ℝ) I γ (a t) (1 : ℝ)
-  rw [hcomp, ha_one]
-  change mfderiv 𝓘(ℝ, ℝ) I γ (a t) c =
-    c • mfderiv 𝓘(ℝ, ℝ) I γ (a t) (1 : ℝ)
-  calc
-    mfderiv 𝓘(ℝ, ℝ) I γ (a t) c =
-        mfderiv 𝓘(ℝ, ℝ) I γ (a t) (c • (1 : ℝ)) := by
-      rw [smul_eq_mul, mul_one]
-    _ = c • mfderiv 𝓘(ℝ, ℝ) I γ (a t) (1 : ℝ) :=
-      map_smul (mfderiv 𝓘(ℝ, ℝ) I γ (a t)) c (1 : ℝ)
-
 omit [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem tailCurve_eq
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (O : M) (v : TangentSpace I O) (s₀ : ℝ) :
     let γ := intrinsicGeodesic (I := I) g hEnorm O v
-    let z := intrinsicVelocityLift (I := I) g hEnorm O v s₀
+    let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀
     intrinsicGeodesic (I := I) g hEnorm z.proj
         ((1 - s₀) • z.snd) =
       fun t => γ ((1 - s₀) * t + s₀) := by
   dsimp only
   let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm O v
   have hcontinue :=
-    intrinsicGeodesic_continuation (I := I) g hEnorm O v s₀
+    Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm O v s₀
   funext t
   calc
     intrinsicGeodesic (I := I) g hEnorm
-          (intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
+          (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
           ((1 - s₀) •
-            (intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd) t =
+            (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd) t =
         intrinsicGeodesic (I := I) g hEnorm
-          (intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
+          (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
           (t • ((1 - s₀) •
-            (intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd)) 1 := by
+            (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd)) 1 := by
       exact
         (intrinsicGeodesic_smul (I := I) g hEnorm
-          (intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
+          (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
           ((1 - s₀) •
-            (intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd)
+            (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd)
           t).symm
     _ = intrinsicGeodesic (I := I) g hEnorm
-          (intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
+          (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
           (((1 - s₀) * t) •
-            (intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd) 1 := by
+            (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd) 1 := by
       rw [smul_smul, mul_comm]
     _ = intrinsicGeodesic (I := I) g hEnorm
-          (intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
-          (intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd
+          (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
+          (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd
           ((1 - s₀) * t) := by
       exact intrinsicGeodesic_smul (I := I) g hEnorm
-        (intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
-        (intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd
+        (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
+        (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd
         ((1 - s₀) * t)
     _ = γ ((1 - s₀) * t + s₀) := by
       have h := congrFun hcontinue ((1 - s₀) * t)
@@ -124,27 +87,27 @@ theorem tailCurve_eq
       rfl
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem tailVelocity_one
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (O : M) (v : TangentSpace I O) (s₀ : ℝ) :
-    let z := intrinsicVelocityLift (I := I) g hEnorm O v s₀
+    let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀
     let uTail : TangentSpace I z.proj := (1 - s₀) • z.snd
-    ((intrinsicVelocityLift (I := I) g hEnorm z.proj uTail 1).snd : E) =
+    ((Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm z.proj uTail 1).snd : E) =
       (1 - s₀) •
-        ((intrinsicVelocityLift (I := I) g hEnorm O v 1).snd : E) := by
+        ((Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v 1).snd : E) := by
   dsimp only
   let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm O v
   let δ : ℝ → M :=
     intrinsicGeodesic (I := I) g hEnorm
-      (intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
+      (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).proj
       ((1 - s₀) •
-        (intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd)
+        (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀).snd)
   have hδ :
       δ = fun t => γ ((1 - s₀) * t + s₀) := by
     simpa only [δ, γ] using tailCurve_eq (I := I) g hEnorm O v s₀
@@ -152,24 +115,132 @@ private theorem tailVelocity_one
       MDifferentiableAt 𝓘(ℝ, ℝ) I γ ((1 - s₀) * 1 + s₀) :=
     ((intrinsicGeodesic_contMDiffOn (I := I) g hEnorm O v).contMDiffAt
       Filter.univ_mem).mdifferentiableAt (by norm_num)
-  have hvel := curveVelocity_affine (I := I) γ (1 - s₀) s₀ 1 hγdiff
+  have hvel := Connection.ParallelTransport.curveVelocity_comp_affine (I := I) γ (1 - s₀) s₀ 1 hγdiff
   have htime : (1 - s₀) * 1 + s₀ = 1 := by ring
   rw [htime] at hvel
-  change (curveVelocity (I := I) δ 1 : E) =
-    (1 - s₀) • (curveVelocity (I := I) γ 1 : E)
+  change (Connection.ParallelTransport.curveVelocity (I := I) δ 1 : E) =
+    (1 - s₀) • (Connection.ParallelTransport.curveVelocity (I := I) γ 1 : E)
   rw [hδ]
   exact hvel
 
 omit [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [T2Space (TangentBundle I M)] in
+private theorem intrinsicGeodesic_edist_eq_mul
+    [RiemannianBundle (fun y : M => TangentSpace I y)]
+    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    {O x : M} {r : ℝ} (v : TangentSpace I O)
+    (hexp : expMapIntrinsic (I := I) g hEnorm O v = x)
+    (hlen : Real.sqrt (g.inner O v v) = r)
+    (hr_def : r = (riemannianEDist I O x).toReal)
+    (hfin : riemannianEDist I O x ≠ (⊤ : ENNReal)) :
+    ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
+      edist (intrinsicGeodesic (I := I) g hEnorm O v s)
+          (intrinsicGeodesic (I := I) g hEnorm O v t) =
+        ENNReal.ofReal (|s - t| * r) := by
+  intro s hs t ht
+  rw [IsRiemannianManifold.out (I := I)
+    (x := intrinsicGeodesic (I := I) g hEnorm O v s)
+    (y := intrinsicGeodesic (I := I) g hEnorm O v t)]
+  let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm O v
+  have hr_nonneg : 0 ≤ r := by
+    rw [hr_def]
+    exact ENNReal.toReal_nonneg
+  have hγ_one : γ 1 = x := by
+    simpa only [γ, expMapIntrinsic_def] using hexp
+  have hfull : riemannianEDist I O x = ENNReal.ofReal r := by
+    rw [hr_def, ENNReal.ofReal_toReal hfin]
+  wlog hst : s ≤ t generalizing s t with H
+  · have hts : t ≤ s := le_of_not_ge hst
+    rw [abs_sub_comm, riemannianEDist_comm]
+    exact H t ht s hs hts
+  have hleft : riemannianEDist I O (γ s) ≤ ENNReal.ofReal (s * r) := by
+    have h :=
+      Exponential.intrinsicGeodesic_riemannianEDist_le
+        (I := I) g hEnorm O v (s := 0) (t := s) hs.1
+    rw [intrinsicGeodesic_zero (I := I) g hEnorm O v, hlen] at h
+    simpa only [γ, sub_zero, mul_comm r s] using h
+  have hright : riemannianEDist I (γ t) x ≤ ENNReal.ofReal ((1 - t) * r) := by
+    have h :=
+      Exponential.intrinsicGeodesic_riemannianEDist_le
+        (I := I) g hEnorm O v (s := t) (t := 1) ht.2
+    change riemannianEDist I (γ t) (γ 1) ≤ _ at h
+    rw [hγ_one, hlen] at h
+    simpa only [mul_comm r (1 - t)] using h
+  have htri :
+      ENNReal.ofReal r ≤
+        ENNReal.ofReal (s * r) + riemannianEDist I (γ s) (γ t) +
+          ENNReal.ofReal ((1 - t) * r) := by
+    calc ENNReal.ofReal r = riemannianEDist I O x := hfull.symm
+      _ ≤ riemannianEDist I O (γ s) + riemannianEDist I (γ s) x :=
+          riemannianEDist_triangle
+      _ ≤ ENNReal.ofReal (s * r) +
+            (riemannianEDist I (γ s) (γ t) + ENNReal.ofReal ((1 - t) * r)) := by
+          exact add_le_add hleft
+            (calc riemannianEDist I (γ s) x
+                  ≤ riemannianEDist I (γ s) (γ t) + riemannianEDist I (γ t) x :=
+                    riemannianEDist_triangle
+              _ ≤ riemannianEDist I (γ s) (γ t) + ENNReal.ofReal ((1 - t) * r) :=
+                    add_le_add (le_refl _) hright)
+      _ = ENNReal.ofReal (s * r) + riemannianEDist I (γ s) (γ t) +
+            ENNReal.ofReal ((1 - t) * r) := by abel
+  have hXAB :
+      ENNReal.ofReal ((t - s) * r) +
+          (ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - t) * r)) =
+        ENNReal.ofReal r := by
+    rw [← add_assoc, ← ENNReal.ofReal_add
+      (mul_nonneg (sub_nonneg.mpr hst) hr_nonneg)
+      (mul_nonneg hs.1 hr_nonneg)]
+    rw [← ENNReal.ofReal_add
+      (by
+        have : (t - s) * r + s * r = t * r := by ring
+        rw [this]
+        exact mul_nonneg ht.1 hr_nonneg)
+      (mul_nonneg (sub_nonneg.mpr ht.2) hr_nonneg)]
+    congr 1
+    ring
+  have hlow :
+      ENNReal.ofReal ((t - s) * r) ≤ riemannianEDist I (γ s) (γ t) := by
+    have hsum :
+        ENNReal.ofReal ((t - s) * r) +
+            (ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - t) * r)) ≤
+          riemannianEDist I (γ s) (γ t) +
+            (ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - t) * r)) := by
+      calc ENNReal.ofReal ((t - s) * r) +
+              (ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - t) * r))
+            = ENNReal.ofReal r := hXAB
+        _ ≤ ENNReal.ofReal (s * r) + riemannianEDist I (γ s) (γ t) +
+              ENNReal.ofReal ((1 - t) * r) := htri
+        _ = riemannianEDist I (γ s) (γ t) +
+              (ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - t) * r)) := by abel
+    exact (ENNReal.add_le_add_iff_right
+      (ENNReal.add_ne_top.mpr
+        ⟨ENNReal.ofReal_ne_top, ENNReal.ofReal_ne_top⟩)).mp hsum
+  have hupper :
+      riemannianEDist I (γ s) (γ t) ≤ ENNReal.ofReal ((t - s) * r) := by
+    have h :=
+      Exponential.intrinsicGeodesic_riemannianEDist_le
+        (I := I) g hEnorm O v (s := s) (t := t) hst
+    rw [hlen] at h
+    simpa only [γ, mul_comm] using h
+  have hvalue : riemannianEDist I (γ s) (γ t) = ENNReal.ofReal ((t - s) * r) :=
+    le_antisymm hupper hlow
+  rw [hvalue, abs_of_nonpos (by linarith : s - t ≤ 0), neg_sub]
+
+omit [CompleteSpace E] in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem minSegment_edist
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {O x : M} {r : ℝ} (v : TangentSpace I O)
     (hexp : expMapIntrinsic (I := I) g hEnorm O v = x)
     (hlen : Real.sqrt (g.inner O v v) = r)
@@ -179,62 +250,24 @@ theorem minSegment_edist
     riemannianEDist I O
         (intrinsicGeodesic (I := I) g hEnorm O v s) =
       ENNReal.ofReal (s * r) := by
-  let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm O v
-  have hr_nonneg : 0 ≤ r := by
-    rw [hr_def]
-    exact ENNReal.toReal_nonneg
-  have hsr_nonneg : 0 ≤ s * r := mul_nonneg hs.1 hr_nonneg
-  have htail_nonneg : 0 ≤ (1 - s) * r :=
-    mul_nonneg (sub_nonneg.mpr hs.2) hr_nonneg
-  have hleft :
-      riemannianEDist I O (γ s) ≤ ENNReal.ofReal (s * r) := by
-    have h :=
-      intrinsicGeodesic_riemannianEDist_le
-        (I := I) g hEnorm O v (s := 0) (t := s) hs.1
-    rw [intrinsicGeodesic_zero (I := I) g hEnorm O v, hlen] at h
-    simpa only [γ, sub_zero, mul_comm] using h
-  have hγ_one : γ 1 = x := by
-    simpa only [γ, expMapIntrinsic_def] using hexp
-  have hright :
-      riemannianEDist I (γ s) x ≤
-        ENNReal.ofReal ((1 - s) * r) := by
-    have h :=
-      intrinsicGeodesic_riemannianEDist_le
-        (I := I) g hEnorm O v (s := s) (t := 1) hs.2
-    change riemannianEDist I (γ s) (γ 1) ≤ _ at h
-    rw [hγ_one, hlen] at h
-    simpa only [mul_comm] using h
-  have hfull :
-      riemannianEDist I O x = ENNReal.ofReal r := by
-    rw [hr_def, ENNReal.ofReal_toReal hfin]
-  have hsplit :
-      ENNReal.ofReal r =
-        ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - s) * r) := by
-    rw [← ENNReal.ofReal_add hsr_nonneg htail_nonneg]
-    congr 1
-    ring
-  have hsum :
-      ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - s) * r) ≤
-        riemannianEDist I O (γ s) +
-          ENNReal.ofReal ((1 - s) * r) := by
-    rw [← hsplit, ← hfull]
-    have htri :
-        riemannianEDist I O x ≤
-          riemannianEDist I O (γ s) + riemannianEDist I (γ s) x :=
-      riemannianEDist_triangle
-    exact htri.trans (add_le_add_right hright _)
-  exact le_antisymm hleft
-    ((ENNReal.add_le_add_iff_right ENNReal.ofReal_ne_top).mp hsum)
-
+  have h := (DifferentialGeometry.Geometry.Metric.edist_eq_mul_of_minimizing_geodesic
+    (γ := intrinsicGeodesic (I := I) g hEnorm O v)
+    (x := O) (y := x) (L := r)
+    (intrinsicGeodesic_zero (I := I) g hEnorm O v)
+    (by simpa only [expMapIntrinsic_def] using hexp)
+    (intrinsicGeodesic_edist_eq_mul (I := I) g hEnorm v hexp hlen hr_def hfin) hs).1
+  rw [IsRiemannianManifold.out (I := I)
+    (x := O) (y := intrinsicGeodesic (I := I) g hEnorm O v s)] at h
+  exact h
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem minSegment_tail_edist
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {O x : M} {r : ℝ} (v : TangentSpace I O)
     (hexp : expMapIntrinsic (I := I) g hEnorm O v = x)
     (hlen : Real.sqrt (g.inner O v v) = r)
@@ -244,54 +277,24 @@ theorem minSegment_tail_edist
     riemannianEDist I
         (intrinsicGeodesic (I := I) g hEnorm O v s) x =
       ENNReal.ofReal ((1 - s) * r) := by
-  let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm O v
-  have hr_nonneg : 0 ≤ r := by
-    rw [hr_def]
-    exact ENNReal.toReal_nonneg
-  have hsr_nonneg : 0 ≤ s * r := mul_nonneg hs.1 hr_nonneg
-  have htail_nonneg : 0 ≤ (1 - s) * r :=
-    mul_nonneg (sub_nonneg.mpr hs.2) hr_nonneg
-  have hleft :
-      riemannianEDist I O (γ s) = ENNReal.ofReal (s * r) := by
-    simpa only [γ] using
-      minSegment_edist (I := I) g hEnorm v hexp hlen hr_def hfin hs
-  have hγ_one : γ 1 = x := by
-    simpa only [γ, expMapIntrinsic_def] using hexp
-  have hright :
-      riemannianEDist I (γ s) x ≤
-        ENNReal.ofReal ((1 - s) * r) := by
-    have h :=
-      intrinsicGeodesic_riemannianEDist_le
-        (I := I) g hEnorm O v (s := s) (t := 1) hs.2
-    change riemannianEDist I (γ s) (γ 1) ≤ _ at h
-    rw [hγ_one, hlen] at h
-    simpa only [mul_comm] using h
-  have hfull :
-      riemannianEDist I O x = ENNReal.ofReal r := by
-    rw [hr_def, ENNReal.ofReal_toReal hfin]
-  have hsplit :
-      ENNReal.ofReal r =
-        ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - s) * r) := by
-    rw [← ENNReal.ofReal_add hsr_nonneg htail_nonneg]
-    congr 1
-    ring
-  have hsum :
-      ENNReal.ofReal (s * r) + ENNReal.ofReal ((1 - s) * r) ≤
-        ENNReal.ofReal (s * r) + riemannianEDist I (γ s) x := by
-    rw [← hsplit, ← hfull, ← hleft]
-    exact riemannianEDist_triangle
-  exact le_antisymm hright
-    ((ENNReal.add_le_add_iff_left ENNReal.ofReal_ne_top).mp hsum)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+  have h := (DifferentialGeometry.Geometry.Metric.edist_eq_mul_of_minimizing_geodesic
+    (γ := intrinsicGeodesic (I := I) g hEnorm O v)
+    (x := O) (y := x) (L := r)
+    (intrinsicGeodesic_zero (I := I) g hEnorm O v)
+    (by simpa only [expMapIntrinsic_def] using hexp)
+    (intrinsicGeodesic_edist_eq_mul (I := I) g hEnorm v hexp hlen hr_def hfin) hs).2
+  rw [IsRiemannianManifold.out (I := I)
+    (x := intrinsicGeodesic (I := I) g hEnorm O v s) (y := x)] at h
+  exact h
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 theorem tail_not_conj_of_min
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {O x : M} (v : TangentSpace I O)
     (hexp : expMapIntrinsic (I := I) g hEnorm O v = x)
     (hlen :
@@ -299,40 +302,40 @@ theorem tail_not_conj_of_min
         (riemannianEDist I O x).toReal)
     (hr : 0 < (riemannianEDist I O x).toReal)
     {s₀ : ℝ} (hs₀ : s₀ ∈ Ioo (0 : ℝ) 1) :
-    let z := intrinsicVelocityLift (I := I) g hEnorm O v s₀
+    let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀
     let uTail : TangentSpace I z.proj := (1 - s₀) • z.snd
-    ¬ IsConjVec (I := I) g hEnorm z.proj (uTail : E) := by
+    ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm z.proj (uTail : E) := by
   dsimp only
   classical
   let r : ℝ := (riemannianEDist I O x).toReal
   let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm O v
-  let z₁ := intrinsicVelocityLift (I := I) g hEnorm O v 1
+  let z₁ := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v 1
   let eRev : TangentSpace I z₁.proj := (-r⁻¹) • z₁.snd
-  let z := intrinsicVelocityLift (I := I) g hEnorm O v s₀
+  let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀
   let uTail : TangentSpace I z.proj := (1 - s₀) • z.snd
   let ell : ℝ := (1 - s₀) * r
   have hr_pos : 0 < r := by simpa only [r] using hr
   have hr_ne : r ≠ 0 := hr_pos.ne'
   have hz₁x : z₁.proj = x := by
-    simpa only [z₁, intrinsicVelocityLift, expMapIntrinsic_def] using hexp
+    simpa only [z₁, Exponential.Intrinsic.intrinsicVelocityLift, expMapIntrinsic_def] using hexp
   have hspeed₁ :
       g.inner z₁.proj z₁.snd z₁.snd = g.inner O v v := by
     unfold z₁
-    convert intrinsicGeodesic_speedSq_eq (I := I) g hEnorm O v 1 using 1
+    convert Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm O v 1 using 1
     rfl
   have hinner : g.inner O v v = r ^ 2 := by
     have hsqrt_sq :=
-      Real.sq_sqrt (gInner_self_nonneg (I := I) g O v)
+      Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g O v)
     rw [hlen] at hsqrt_sq
     simpa only [r] using hsqrt_sq.symm
   have heRev_unit : g.inner z₁.proj eRev eRev = 1 := by
     dsimp only [eRev]
-    rw [gInner_smul_self (I := I) g z₁.proj, hspeed₁, hinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g z₁.proj, hspeed₁, hinner]
     field_simp [hr_ne]
   have hback :
       intrinsicGeodesic (I := I) g hEnorm z₁.proj z₁.snd (-1) = O := by
     have hcontinue :=
-      intrinsicGeodesic_continuation (I := I) g hEnorm O v 1
+      Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm O v 1
     have h := congrFun hcontinue (-1)
     unfold z₁
     convert h.symm using 1
@@ -382,7 +385,7 @@ theorem tail_not_conj_of_min
         ENNReal.toReal_ofReal hη_nonneg] at hreal
       simpa only [r] using hreal
     dsimp only [γrev]
-    rw [arcLength_radial (I := I) g hEnorm z₁.proj eRev,
+    rw [HalfSquaredDistance.arcLength_radial (I := I) g hEnorm z₁.proj eRev,
       heRev_unit, Real.sqrt_one, sub_zero, mul_one]
     exact hr_le
   have hell_pos : 0 < ell := by
@@ -392,19 +395,19 @@ theorem tail_not_conj_of_min
     dsimp only [ell]
     nlinarith [hs₀.1]
   have hrev_no :
-      ¬ IsConjVec (I := I) g hEnorm z₁.proj (ell • eRev : E) :=
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm z₁.proj (ell • eRev : E) :=
     not_conj_of_min_len (I := I) g hEnorm z₁.proj (eRev : E)
       heRev_unit r hrev_min ⟨hell_pos, hell_lt⟩
   intro htail
   have htail_rev :=
-    (conjVec_reverse (I := I) g hEnorm z.proj uTail).mp htail
+    (ConjugatePoint.conjVec_reverse (I := I) g hEnorm z.proj uTail).mp htail
   have htail_curve :
       intrinsicGeodesic (I := I) g hEnorm z.proj uTail =
         fun t => γ ((1 - s₀) * t + s₀) := by
     simpa only [z, uTail, γ] using
       tailCurve_eq (I := I) g hEnorm O v s₀
   have htail_end :
-      (intrinsicVelocityLift (I := I) g hEnorm z.proj uTail 1).proj =
+      (Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm z.proj uTail 1).proj =
         z₁.proj := by
     change intrinsicGeodesic (I := I) g hEnorm z.proj uTail 1 =
       intrinsicGeodesic (I := I) g hEnorm O v 1
@@ -413,17 +416,17 @@ theorem tail_not_conj_of_min
     congr 1
     ring
   have htail_velocity :
-      ((intrinsicVelocityLift (I := I) g hEnorm z.proj uTail 1).snd : E) =
+      ((Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm z.proj uTail 1).snd : E) =
         (1 - s₀) • (z₁.snd : E) := by
     simpa only [z, uTail, z₁] using
       tailVelocity_one (I := I) g hEnorm O v s₀
   have hvec :
-      -((intrinsicVelocityLift (I := I) g hEnorm z.proj uTail 1).snd : E) =
+      -((Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm z.proj uTail 1).snd : E) =
         ell • (eRev : E) := by
     have hcoeff : -(1 - s₀) = (1 - s₀) * r * -r⁻¹ := by
       field_simp [hr_ne]
     have hneg :
-        -((intrinsicVelocityLift (I := I) g hEnorm z.proj uTail 1).snd : E) =
+        -((Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm z.proj uTail 1).snd : E) =
           -((1 - s₀) • (z₁.snd : E)) :=
       congrArg (fun y : E => -y) htail_velocity
     have hscalar :
@@ -437,15 +440,15 @@ theorem tail_not_conj_of_min
   apply hrev_no
   simpa only [htail_end, hvec] using htail_rev
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] [CompleteSpace E] in
 theorem tail_no_conj
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     {O x : M} (v : TangentSpace I O)
     (hexp : expMapIntrinsic (I := I) g hEnorm O v = x)
     (hlen :
@@ -453,16 +456,16 @@ theorem tail_no_conj
         (riemannianEDist I O x).toReal)
     (hr : 0 < (riemannianEDist I O x).toReal)
     {s₀ : ℝ} (hs₀ : s₀ ∈ Ioo (0 : ℝ) 1) :
-    let z := intrinsicVelocityLift (I := I) g hEnorm O v s₀
+    let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀
     let uTail : TangentSpace I z.proj := (1 - s₀) • z.snd
     ∀ t ∈ Ioc (0 : ℝ) 1,
-      ¬ IsConjVec (I := I) g hEnorm z.proj
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm z.proj
         ((t • uTail : TangentSpace I z.proj) : E) := by
   dsimp only
   classical
   let r : ℝ := (riemannianEDist I O x).toReal
   let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm O v
-  let z := intrinsicVelocityLift (I := I) g hEnorm O v s₀
+  let z := Exponential.Intrinsic.intrinsicVelocityLift (I := I) g hEnorm O v s₀
   let uTail : TangentSpace I z.proj := (1 - s₀) • z.snd
   let ell : ℝ := (1 - s₀) * r
   let eTail : TangentSpace I z.proj := r⁻¹ • z.snd
@@ -477,16 +480,16 @@ theorem tail_no_conj
   have hspeed :
       g.inner z.proj z.snd z.snd = g.inner O v v := by
     unfold z
-    convert intrinsicGeodesic_speedSq_eq (I := I) g hEnorm O v s₀ using 1
+    convert Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm O v s₀ using 1
     rfl
   have hinner : g.inner O v v = r ^ 2 := by
     have hsqrt_sq :=
-      Real.sq_sqrt (gInner_self_nonneg (I := I) g O v)
+      Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g O v)
     rw [hlen] at hsqrt_sq
     simpa only [r] using hsqrt_sq.symm
   have heTail_unit : g.inner z.proj eTail eTail = 1 := by
     dsimp only [eTail]
-    rw [gInner_smul_self (I := I) g z.proj, hspeed, hinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g z.proj, hspeed, hinner]
     field_simp [hr_ne]
   have hscale : ell • eTail = uTail := by
     dsimp only [ell, eTail, uTail]
@@ -498,7 +501,7 @@ theorem tail_no_conj
   have hs₀_closed : s₀ ∈ Icc (0 : ℝ) 1 := ⟨hs₀.1.le, hs₀.2.le⟩
   have htail_dist :
       riemannianEDist I z.proj x = ENNReal.ofReal ell := by
-    simpa only [z, DifferentialGeometry.Geometry.Riemannian.Exponential.velocityLift_proj, ell, r] using
+    simpa only [z, DifferentialGeometry.Geometry.Exponential.Intrinsic.velocityLift_proj, ell, r] using
       minSegment_tail_edist (I := I) g hEnorm v hexp hlen rfl hfin hs₀_closed
   have htail_curve :
       intrinsicGeodesic (I := I) g hEnorm z.proj uTail =
@@ -552,7 +555,7 @@ theorem tail_no_conj
         ENNReal.toReal_ofReal hη_nonneg] at hreal
       exact hreal
     dsimp only [γtail]
-    rw [arcLength_radial (I := I) g hEnorm z.proj eTail,
+    rw [HalfSquaredDistance.arcLength_radial (I := I) g hEnorm z.proj eTail,
       heTail_unit, Real.sqrt_one, sub_zero, mul_one]
     exact hell_le
   intro t ht
@@ -574,7 +577,7 @@ theorem tail_no_conj
     apply hno
     exact hvec.symm ▸ hconj
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints

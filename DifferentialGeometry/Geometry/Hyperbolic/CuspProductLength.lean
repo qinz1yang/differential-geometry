@@ -1,0 +1,119 @@
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ValZeroDerivative
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Analysis.Integration.IntegralMinkowski
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+open scoped Manifold ContDiff Topology ENNReal NNReal
+
+namespace DifferentialGeometry.Geometry.Hyperbolic
+
+private theorem ofReal_sqrt_le_lintegral {s : Set ℝ} {A B : ℝ → ℝ} {X Y κ : ℝ} (hX : 0 ≤ X)
+    (hY : 0 ≤ Y) (hκ : 0 ≤ κ) (hB : ∀ t, 0 ≤ B t)
+    (hXA : ENNReal.ofReal X ≤ ∫⁻ t in s, ENNReal.ofReal |A t|)
+    (hYB : ENNReal.ofReal Y ≤ ∫⁻ t in s, ENNReal.ofReal (B t)) :
+    ENNReal.ofReal (Real.sqrt (X ^ 2 + κ * Y ^ 2)) ≤
+      ∫⁻ t in s, ENNReal.ofReal (Real.sqrt (A t ^ 2 + κ * B t ^ 2)) := by
+  exact ENNReal.ofReal_sqrt_add_mul_sq_le_lintegral volume hX hY hκ hB hXA hYB
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem HyperbolicCusp.pathELength_lower_bound (Hc : HyperbolicCusp) {c : ℝ → CuspHalfSpace}
+    (hc : ContMDiffOn 𝓘(ℝ, ℝ) halfCollarModel 1 c (Icc 0 1)) {z₀ a : ℝ}
+    (hslab : ∀ r ∈ Icc (0 : ℝ) 1, |(c r).2.val 0 - z₀| ≤ a) :
+    letI : RiemannianBundle (fun x : CuspHalfSpace => TangentSpace halfCollarModel x) :=
+      ⟨Hc.metric.toRiemannianMetric⟩
+    ENNReal.ofReal (Real.exp (-a / 2) * Real.sqrt (((c 1).2.val 0 - (c 0).2.val 0) ^ 2 +
+        Real.exp (-z₀) * (riemannianEDistOf Hc.torusMetric (c 0).1 (c 1).1).toReal ^ 2)) ≤
+      pathELength halfCollarModel c 0 1 := by
+  let : RiemannianBundle (fun x : CuspHalfSpace => TangentSpace halfCollarModel x) :=
+    ⟨Hc.metric.toRiemannianMetric⟩
+  set κ : ℝ := Real.exp (-z₀) with hκ
+  have hκ0 : 0 ≤ κ := (Real.exp_pos _).le
+  let A : ℝ → ℝ := fun t => (mfderiv 𝓘(ℝ, ℝ) halfCollarModel c t 1).2 0
+  let B : ℝ → ℝ := fun t => Real.sqrt (Hc.torusMetric.inner (c t).1
+    (mfderiv 𝓘(ℝ, ℝ) halfCollarModel c t 1).1 (mfderiv 𝓘(ℝ, ℝ) halfCollarModel c t 1).1)
+  have hdiff : ∀ t ∈ Ioo (0 : ℝ) 1, MDifferentiableAt 𝓘(ℝ, ℝ) halfCollarModel c t :=
+    fun t ht => (hc.contMDiffAt (Icc_mem_nhds ht.1 ht.2)).mdifferentiableAt one_ne_zero
+  have hpt : ∀ t ∈ Ioo (0 : ℝ) 1, ENNReal.ofReal (Real.exp (-a / 2)) *
+      ENNReal.ofReal (Real.sqrt (A t ^ 2 + κ * B t ^ 2)) ≤
+        ‖mfderiv 𝓘(ℝ, ℝ) halfCollarModel c t 1‖ₑ := by
+    intro t ht
+    set v := mfderiv 𝓘(ℝ, ℝ) halfCollarModel c t 1 with hv
+    have hH := (HyperbolicCusp.inner_le_exp_frozen Hc (hslab t (Ioo_subset_Icc_self ht)) v).1
+    have hq0 : 0 ≤ Hc.torusMetric.inner (c t).1 v.1 v.1 := metric_inner_self_nonneg _ _ _
+    have hB2 : B t ^ 2 = Hc.torusMetric.inner (c t).1 v.1 v.1 := Real.sq_sqrt hq0
+    rw [← ofReal_norm, norm_eq_sqrt_real_inner, ← ENNReal.ofReal_mul (Real.exp_pos _).le]
+    apply ENNReal.ofReal_le_ofReal
+    have hexp : Real.exp (-a / 2) = Real.sqrt (Real.exp (-a)) := by
+      rw [← Real.sqrt_sq (Real.exp_pos (-a / 2)).le, ← Real.exp_nat_mul]
+      congr 2
+      ring
+    rw [hexp, ← Real.sqrt_mul (Real.exp_pos _).le]
+    apply Real.sqrt_le_sqrt
+    change Real.exp (-a) * (v.2 0 ^ 2 + κ * B t ^ 2) ≤ Hc.metric.inner (c t) v v
+    rw [hB2]
+    exact hH
+  have hheight : ENNReal.ofReal |(c 1).2.val 0 - (c 0).2.val 0| ≤
+      ∫⁻ t in Ioo (0 : ℝ) 1, ENNReal.ofReal |A t| := by
+    have hζ : ContDiffOn ℝ 1 (fun s => (c s).2.val 0) (Icc 0 1) := by
+      have h1 : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 1
+          ((EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ) ∘
+            (𝓡∂ 1) ∘ Prod.snd ∘ c) (Icc 0 1) :=
+        (ContinuousLinearMap.contMDiff _).comp_contMDiffOn
+          ((𝓡∂ 1).contMDiff.comp_contMDiffOn (contMDiff_snd.comp_contMDiffOn hc))
+      exact contMDiffOn_iff_contDiffOn.mp h1
+    have h := eNorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hζ zero_le_one
+    rw [← restrict_Ioo_eq_restrict_Icc] at h
+    rw [Real.eNorm_eq_ofReal_abs] at h
+    refine h.trans (setLIntegral_mono' measurableSet_Ioo fun t ht => ?_)
+    have hsnd := (hasMFDerivAt_snd (c t)).comp t (hdiff t ht).hasMFDerivAt
+    have hderiv := (hasDerivAt_val_zero_of_hasMFDerivAt hsnd).deriv
+    change ‖deriv (fun s => (c s).2.val 0) t‖ₑ ≤ _
+    rw [show (fun s => (c s).2.val 0) = fun s => ((Prod.snd ∘ c) s).val 0 from rfl, hderiv,
+      Real.eNorm_eq_ofReal_abs]
+    rfl
+  have htorus : ENNReal.ofReal (riemannianEDistOf Hc.torusMetric (c 0).1 (c 1).1).toReal ≤
+      ∫⁻ t in Ioo (0 : ℝ) 1, ENNReal.ofReal (B t) := by
+    let : RiemannianBundle (fun x : Topology.Torus => TangentSpace torusModel x) :=
+      ⟨Hc.torusMetric.toRiemannianMetric⟩
+    refine ENNReal.ofReal_toReal_le.trans ?_
+    have hfst : ContMDiffOn 𝓘(ℝ, ℝ) torusModel 1 (Prod.fst ∘ c) (Icc 0 1) :=
+      contMDiff_fst.comp_contMDiffOn hc
+    have h := riemannianEDist_le_pathELength hfst rfl rfl zero_le_one
+    change riemannianEDist torusModel (c 0).1 (c 1).1 ≤ _
+    refine h.trans ?_
+    rw [pathELength_eq_lintegral_mfderiv_Ioo]
+    refine setLIntegral_mono' measurableSet_Ioo fun t ht => ?_
+    have hfd : mfderiv 𝓘(ℝ, ℝ) torusModel (Prod.fst ∘ c) t 1 =
+        (mfderiv 𝓘(ℝ, ℝ) halfCollarModel c t 1).1 := by
+      rw [mfderiv_comp t mdifferentiableAt_fst (hdiff t ht), mfderiv_fst]
+      rfl
+    rw [← ofReal_norm, norm_eq_sqrt_real_inner, hfd]
+    exact le_rfl
+  have hmink := ofReal_sqrt_le_lintegral (abs_nonneg _) ENNReal.toReal_nonneg hκ0
+    (fun t => Real.sqrt_nonneg _) hheight htorus
+  rw [sq_abs] at hmink
+  rw [pathELength_eq_lintegral_mfderiv_Ioo, ENNReal.ofReal_mul (Real.exp_pos _).le]
+  calc ENNReal.ofReal (Real.exp (-a / 2)) * ENNReal.ofReal (Real.sqrt
+        (((c 1).2.val 0 - (c 0).2.val 0) ^ 2 +
+          κ * (riemannianEDistOf Hc.torusMetric (c 0).1 (c 1).1).toReal ^ 2))
+      ≤ ENNReal.ofReal (Real.exp (-a / 2)) *
+          ∫⁻ t in Ioo (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt (A t ^ 2 + κ * B t ^ 2)) := by
+        gcongr
+    _ ≤ ∫⁻ t in Ioo (0 : ℝ) 1, ENNReal.ofReal (Real.exp (-a / 2)) *
+          ENNReal.ofReal (Real.sqrt (A t ^ 2 + κ * B t ^ 2)) := lintegral_const_mul_le _ _
+    _ ≤ ∫⁻ t in Ioo (0 : ℝ) 1, ‖mfderiv 𝓘(ℝ, ℝ) halfCollarModel c t 1‖ₑ :=
+        setLIntegral_mono' measurableSet_Ioo hpt
+
+end DifferentialGeometry.Geometry.Hyperbolic

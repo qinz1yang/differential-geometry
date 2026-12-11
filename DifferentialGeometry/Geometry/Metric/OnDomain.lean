@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.LocalRealization
-import DifferentialGeometry.Geometry.Metric.Conformal.Basic
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
+public import DifferentialGeometry.Geometry.Metric.LocalRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +14,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-structure SmoothRiemannianMetricOn (s : Set M) [FiniteDimensional ℝ E] where
+structure SmoothRiemannianMetricOn (s : Set M) where
   inner : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ
   symm : ∀ x ∈ s, ∀ v w : TangentSpace I x, inner x v w = inner x w v
   pos : ∀ x ∈ s, ∀ v : TangentSpace I x, v ≠ 0 → 0 < inner x v v
@@ -55,6 +58,7 @@ def conformal (h : SmoothRiemannianMetricOn (I := I) s) (F : M → ℝ)
       Real.contDiff_exp.contMDiff.comp_contMDiffOn (contMDiffOn_const.mul hF)
     exact hs.smul_section h.contMDiffOn
 
+omit [FiniteDimensional ℝ E] in
 @[simp] theorem conformal_inner (h : SmoothRiemannianMetricOn (I := I) s) (F : M → ℝ)
     (hF : ContMDiffOn I 𝓘(ℝ) ∞ F s) (x : M) (v w : TangentSpace I x) :
     (h.conformal F hF).inner x v w = Real.exp (2 * F x) * h.inner x v w := rfl

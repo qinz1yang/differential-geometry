@@ -1,18 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackPointSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RiemannianLineLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedSectionalCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.IntrinsicLineNullPlane
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackPointSelection
+public import DifferentialGeometry.Geometry.Curvature.Sections.IntrinsicLineNullPlane
+public import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.RiemannianLineLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Filter
+open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
@@ -20,10 +23,6 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-
-local instance terminalNormalizedLineOne {N : Type*} [TopologicalSpace N]
-    [ChartedSpace H N] [IsManifold I ∞ N] : IsManifold I 1 N :=
-  IsManifold.of_le (I := I) (M := N) (n := ∞) (by decide)
 
 section ExactTransport
 
@@ -41,14 +40,14 @@ private theorem terminalLine_of_exact_sequence [NeZero (Module.finrank ℝ E)]
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     (p : M) (x : ℕ → M) (lam : ℕ → ℝ) (hlam : ∀ i, 0 < lam i)
-    (hX : X = spatialRescaledPointedSeq g x lam hlam)
+    (hX : X = Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x lam hlam)
     (hescape : Tendsto (fun i => (riemannianEDistOf (I := I) g p (x i)).toReal)
       atTop atTop)
     (hscaled : Tendsto (fun i => lam i *
       (riemannianEDistOf (I := I) g p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
-    (Phi : PointedRiemannianConvergenceMaps (I := I) X L psi)
-    (C : MetricConvergenceData (I := I) Phi)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) X L psi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
     (hcomplete : MetricComplete (I := I) L) (hconnected : ConnectedSpace L.M) :
     ∃ gamma : ℝ → L.M, gamma 0 = L.basepoint ∧
@@ -62,7 +61,7 @@ private theorem terminalLine_of_exact_sequence [NeZero (Module.finrank ℝ E)]
 
 end ExactTransport
 
-variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+variable {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance terminalLineFlowTopology : TopologicalSpace F.M := F.topology
 local instance terminalLineFlowCharted : ChartedSpace H F.M := F.charted
@@ -83,14 +82,14 @@ theorem exists_line_of_terminalCurvatureNormalizedFlowSeq_limit
     {kappa : ℝ} (hK : KLim kappa F)
     (p : F.M) (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hescape : Tendsto
-      (fun i => (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal)
+      (fun i => (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal)
       atTop atTop)
     (hscaled : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i)) *
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal) atTop atTop)
+      (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
-    (Phi : PointedRiemannianConvergenceMaps (I := I)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I)
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)) L psi)
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
     (hcomplete : MetricComplete (I := I) L) (hconnected : ConnectedSpace L.M) :
     ∃ gamma : ℝ → L.M, gamma 0 = L.basepoint ∧
@@ -99,19 +98,19 @@ theorem exists_line_of_terminalCurvatureNormalizedFlowSeq_limit
   let _ : ConnectedSpace F.M := hK.connected
   have hzero : (0 : ℝ) ∈ D.carrier := by
     simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
-  have hcompleteSource : RiemannianMetricComplete (I := I) (F.S.base.metric 0) :=
+  have hcompleteSource : RiemannianMetricComplete (I := I) (F.S.metric 0) :=
     ⟨hK.complete 0 hzero⟩
-  have hsecSource : ∀ y : F.M, metricRm04At (I := I) (F.S.base.metric 0) y ∈
+  have hsecSource : ∀ y : F.M, metricRm04At (I := I) (F.S.metric 0) y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := F.M) := by
     intro y
     apply (metricRm04At_mem_tensor04SectionalNonnegativeCone_iff
-      (I := I) (F.S.base.metric 0) y).mpr
+      (I := I) (F.S.metric 0) y).mpr
     intro v w
     have h := hK.nonnegativeCurvatureOperator 0 hzero y 1
       (fun _ => 1) (fun _ => v) (fun _ => w)
-    simpa only [Fin.sum_univ_one, one_mul, SolutionFamily.rm04,
+    simpa only [Fin.sum_univ_one, one_mul, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply, metricRm04StandardAt_apply, vec4] using h
-  exact terminalLine_of_exact_sequence (F.S.base.metric 0) hcompleteSource hsecSource
+  exact terminalLine_of_exact_sequence (F.S.metric 0) hcompleteSource hsecSource
     p x (fun i => Real.sqrt (F.S.scalar 0 (x i))) (fun i => Real.sqrt_pos.mpr (hQ i))
     (terminalCurvatureNormalizedFlowSeq_atZero_eq F hK x hQ)
     hescape hscaled hpsi Phi C hreference hcomplete hconnected
@@ -120,14 +119,14 @@ theorem exists_null_plane_of_terminalCurvatureNormalizedFlowSeq_limit
     {kappa : ℝ} (hK : KLim kappa F) (hdim : 2 ≤ Module.finrank ℝ E)
     (p : F.M) (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i))
     (hescape : Tendsto
-      (fun i => (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal)
+      (fun i => (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal)
       atTop atTop)
     (hscaled : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i)) *
-      (riemannianEDistOf (I := I) (F.S.base.metric 0) p (x i)).toReal) atTop atTop)
+      (riemannianEDistOf (I := I) (F.S.metric 0) p (x i)).toReal) atTop atTop)
     {psi : ℕ → ℕ} (hpsi : StrictMono psi)
-    (Phi : PointedRiemannianConvergenceMaps (I := I)
+    (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I)
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I)) L psi)
-    (C : MetricConvergenceData (I := I) Phi)
+    (C : Convergence.MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k =
       CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
@@ -144,7 +143,7 @@ theorem exists_null_plane_of_terminalCurvatureNormalizedFlowSeq_limit
   have hC : C.domain = CanonicalMetricCompactness.canonicalSourceData Phi :=
     funext hcanonical
   have hconv : ∀ K : Set L.M, IsCompact K →
-      metricSourceConvergesOn (I := I) Phi
+      Convergence.metricSourceConvergesOn (I := I) Phi
         (CanonicalMetricCompactness.canonicalSourceData Phi) K 2 := by
     intro K hKc
     have h := C.converges K hKc 2
@@ -158,27 +157,27 @@ theorem exists_null_plane_of_terminalCurvatureNormalizedFlowSeq_limit
     intro i y
     let g : SmoothRiemannianMetric I F.M :=
       scaleMetric (F.S.scalar 0 (x i)) (hQ i)
-        (F.S.base.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
+        (F.S.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
     change metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := F.M)
     apply (metricRm04At_mem_tensor04SectionalNonnegativeCone_iff (I := I) g y).mpr
     intro v w
     dsimp only [g]
-    rw [parabolicTime_zero, metricRmStandard_scale]
+    rw [parabolicTime_zero, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
     apply mul_nonneg (hQ i).le
     have hzero : (0 : ℝ) ∈ D.carrier := by
       simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
     have h := hK.nonnegativeCurvatureOperator 0 hzero y 1
         (fun _ => 1) (fun _ => v) (fun _ => w)
-    simpa only [Fin.sum_univ_one, one_mul, SolutionFamily.rm04,
+    simpa only [Fin.sum_univ_one, one_mul, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply, metricRm04StandardAt_apply, vec4] using h
   have hsec : ∀ q : L.M, metricRm04At (I := I) L.metric q ∈
       tensor04SectionalNonnegativeCone (I := I) (M := L.M) := by
-    apply sectional_nonnegative_of_pointed_canonical_convergence hconv
+    apply DifferentialGeometry.Geometry.Curvature.sectional_nonnegative_of_pointed_canonical_convergence hconv
     exact Filter.Eventually.of_forall (fun k y _ => hsecSeq (psi k) (Phi.map k y))
   exact exists_null_plane_of_nonnegative_sectional_intrinsic_line L.metric
     ⟨MetricComplete.complete L hcomplete⟩ hdim hsec hline q
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

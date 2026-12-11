@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularRepresentatives
-import DifferentialGeometry.Topology.LoopSpace.RegularContractibleNearby
+module
 
+public import DifferentialGeometry.Topology.LoopSpace.FiniteRegularOne
+public import DifferentialGeometry.Topology.LoopSpace.RegularContractibleNearby
+public import DifferentialGeometry.Topology.LoopSpace.SmoothRepresentatives
 
+public section
 
 noncomputable section
 
@@ -14,10 +17,6 @@ variable {K E : Type*} [TopologicalSpace K] [CompactSpace K]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M] [CompactSpace M] [Nonempty M]
-
-
-
-
 
 theorem regular_contractible_homotopicRel_of_continuous
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {n : ℕ}
@@ -48,7 +47,8 @@ theorem regular_contractible_homotopicRel_of_continuous
   let Sfun : unitInterval × K → regularContractibleLoop E M :=
     fun p => ⟨⟨S₀ p, (hs p).of_le (by exact_mod_cast le_top)⟩, hSn p⟩
   have hS : Continuous Sfun := by
-    apply (continuous_regularContractibleLoop_iff e he₁ _).mpr
+    apply (continuous_induced_rng
+      (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))).mpr
     rw [← finiteRegularLoopTopology_one e he]
     exact hCr n e he 1
   let S : C(unitInterval × K, regularContractibleLoop E M) := ⟨Sfun, hS⟩

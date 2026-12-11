@@ -1,20 +1,25 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedEndpointLines
-import DifferentialGeometry.Geometry.Metric.Approximation.PrefixCoordinateConvergence
-import DifferentialGeometry.Geometry.Comparison.LineBusemann
+module
+
+public import DifferentialGeometry.Geometry.Comparison.LineBusemann
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedEndpointLines
+public import DifferentialGeometry.Geometry.Metric.Approximation.PrefixCoordinateConvergence
+import all DifferentialGeometry.Geometry.Comparison.LineSplitting
+import all DifferentialGeometry.Geometry.Comparison.LineBusemann
+
+public section
 
 open Set Filter Metric
 open scoped Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)]
 variable {Y ι : Type*} [MetricSpace Y] [ProperSpace Y] [Finite ι]
 variable {o : ∀ i, A i} {p : Y} {L : ℕ → ι → ℝ} {η : ℕ → ℝ}
 
-theorem PointedGHConverges.exists_line_coordinates_of_opposite_endpoints
+theorem exists_line_coordinates_of_opposite_endpoints
     (h : PointedGHConverges o p)
-    (hs : fourPointComparison 0 (univ : Set Y))
+    (hs : Comparison.fourPointComparison 0 (univ : Set Y))
     (hsegments : ∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y,
       Continuous f ∧ f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
       ∀ s t, dist (f s) (f t) = dist a b * dist s t)
@@ -49,8 +54,8 @@ theorem PointedGHConverges.exists_line_coordinates_of_opposite_endpoints
         (∀ S : ℝ, 0 < S → ∀ ζ : ℝ, 0 < ζ → ∀ᶠ i in atTop,
           S ≤ R i ∧ ∀ j, ∀ x : BallCarrier (o (ψ i)) (R i), dist x.val (o (ψ i)) ≤ S →
             |dist (o (ψ i)) (aPlus (ψ i) j) - dist x.val (aPlus (ψ i) j) -
-              lineCoordinate (γ j) ((f i).toFun x)| < ζ) ∧
-        ∀ j x, Tendsto (fun T : ℝ => dist x (γ j T) - T) atTop (𝓝 (-lineCoordinate (γ j) x)) := by
+              Comparison.lineCoordinate (γ j) ((f i).toFun x)| < ζ) ∧
+        ∀ j x, Tendsto (fun T : ℝ => dist x (γ j T) - T) atTop (𝓝 (-Comparison.lineCoordinate (γ j) x)) := by
   obtain ⟨ψ, R, ε, hψ, hψconv, hR, hε, f, σ, hσLip, hσbase, hσcal, γ, hγ, hγ0, hconv⟩ :=
     h.exists_calibrated_lines_of_opposite_endpoints hcurves aPlus aMinus hLpos hL hp hm hE hηpos hη
   refine ⟨ψ, R, ε, hψ, hψconv, hR, hε, f, σ, hσLip, hσbase, hσcal, γ, hγ, hγ0, hconv, ?_, ?_⟩
@@ -58,13 +63,13 @@ theorem PointedGHConverges.exists_line_coordinates_of_opposite_endpoints
     have hj (j : ι) : ∀ᶠ i in atTop,
         S ≤ R i ∧ ∀ x : BallCarrier (o (ψ i)) (R i), dist x.val (o (ψ i)) ≤ S →
           |dist (o (ψ i)) (aPlus (ψ i) j) - dist x.val (aPlus (ψ i) j) -
-            lineCoordinate (γ j) ((f i).toFun x)| < ζ := by
+            Comparison.lineCoordinate (γ j) ((f i).toFun x)| < ζ := by
       have hEnonneg (i : ℕ) : 0 ≤ 2 * L (ψ i) j - dist (aPlus (ψ i) j) (aMinus (ψ i) j) := by
         have ht := dist_triangle (aPlus (ψ i) j) (o (ψ i)) (aMinus (ψ i) j)
         rw [dist_comm (aPlus (ψ i) j) (o (ψ i)), hp, hm] at ht
         linarith
       apply eventually_distance_coordinate_error_lt_of_converging_prefixes
-        (lineSplitting hs (hγ j) hsegments) (lineSplitting_apply_line hs (hγ j) hsegments)
+        (Comparison.lineSplitting hs (hγ j) hsegments) (Comparison.lineSplitting_apply_line hs (hγ j) hsegments)
         (hγ0 j) f hR hε (fun i => aPlus (ψ i) j) (fun i => hp (ψ i) j)
         (fun i => (hLpos (ψ i) j).le)
         (E := fun i => 2 * L (ψ i) j - dist (aPlus (ψ i) j) (aMinus (ψ i) j))
@@ -78,6 +83,6 @@ theorem PointedGHConverges.exists_line_coordinates_of_opposite_endpoints
     filter_upwards [hR.eventually (eventually_ge_atTop S), eventually_all.mpr hj] with i hi hjall
     exact ⟨hi, fun j => (hjall j).2⟩
   · intro j x
-    exact tendsto_dist_line_sub_lineCoordinate hs (hγ j) hsegments x
+    exact Comparison.tendsto_dist_line_sub_lineCoordinate hs (hγ j) hsegments x
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LiftedSimplex
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierMaps
-import Mathlib.Topology.Algebra.Monoid.FunOnFinite
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LiftedSimplex
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierMaps
+public import Mathlib.Topology.Algebra.Monoid.FunOnFinite
+
+@[expose] public section
 
 /-! # The same original face maps on lifted simplex bodies -/
 

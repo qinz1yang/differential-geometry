@@ -3,10 +3,33 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Manifold.TransverseDerivative
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.TransverseDerivative
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 open Set Function
 open scoped ContDiff Manifold Topology
@@ -54,7 +77,7 @@ theorem isLocalDiffeomorphAt_flow_of_transverse
   let F : ℝ × ℝ → M := fun z => Φ z.2 (A z.1)
   have hF : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞ F (S ×ˢ univ) :=
     (Diffeomorph.contMDiff_compactSupportFlow w hw hwc).comp_contMDiffOn
-      (contMDiffOn_snd.prodMk (hA.comp contMDiffOn_fst (fun _ hz => hz.1)))
+      (contMDiffOn_snd.prodMk (hA.comp contMDiffOn_fst Set.mapsTo_fst_prod))
   have hz : (fun u => F (u, 0)) = A := by
     funext u
     exact DFunLike.congr_fun (Diffeomorph.compactSupportFlow_zero w hw hwc) (A u)
@@ -67,7 +90,7 @@ theorem isLocalDiffeomorphAt_flow_of_transverse
       (1 : ℝ →L[ℝ] ℝ).smulRight (w (Φ 0 (A s))) at hh
     rw [show Φ 0 (A s) = A s from he] at hh
     exact hh
-  let L := DifferentialGeometry.Topology.ContinuousLinearMap.transverseEquiv (E := ℝ) (F := E)
+  let L := DifferentialGeometry.Topology.Manifold.transverseEquiv (E := ℝ) (F := E)
     (mfderiv 𝓘(ℝ, ℝ) I A s) (w (A s)) himm htrans (by simpa using hdim)
   have hd : mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I F (s, 0) = L.toContinuousLinearMap := by
     ext z

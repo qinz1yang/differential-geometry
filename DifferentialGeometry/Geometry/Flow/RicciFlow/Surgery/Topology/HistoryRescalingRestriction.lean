@@ -1,25 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRescaling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPresentation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRescaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+
+public section
 
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
 
-private theorem stageMetric_last (H : ObservedHistory.{u}) (t : ℝ) :
-    H.stageMetric (Fin.last H.eventCount) t =
-      (if h : H.time (Fin.last H.eventCount) < H.horizon then
-        (H.finalSlab h).flow.base.metric
-      else fun _ => H.initialMetric (Fin.last H.eventCount)) t := by
-  simp only [stageMetric, Fin.lastCases_last]
-
-private theorem stageMetric_castSucc (H : ObservedHistory.{u})
-    (i : Fin H.eventCount) (t : ℝ) :
-    H.stageMetric i.castSucc t = (H.event i).incoming.flow.base.metric t := by
-  simp only [stageMetric, Fin.lastCases_castSucc]
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem rescale_activeStage (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
     (t : Icc (0 : ℝ) H.horizon) :
@@ -39,15 +35,15 @@ theorem rescale_stageMetric (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
   | last =>
     change (H.rescale r hr).stageMetric (Fin.last (H.rescale r hr).eventCount) t =
       scaleMetric r⁻¹ (inv_pos.mpr hr) (H.stageMetric (Fin.last H.eventCount) (r * t))
-    rw [stageMetric_last (H.rescale r hr) t, stageMetric_last H (r * t)]
+    simp only [ObservedHistory.stageMetric, Fin.lastCases_last]
     by_cases h : H.time (Fin.last H.eventCount) < H.horizon
     · have hs : (H.rescale r hr).time (Fin.last (H.rescale r hr).eventCount) <
           (H.rescale r hr).horizon :=
         (div_lt_div_iff_of_pos_right hr).mpr h
       rw [dite_eq_left hs, dite_eq_left h]
-      change ((H.finalSlab h).rescale r hr).flow.base.metric t =
-        scaleMetric r⁻¹ (inv_pos.mpr hr) ((H.finalSlab h).flow.base.metric (r * t))
-      exact OrientedThreeStage.ClosedSlab.rescale_metric (H.finalSlab h) r hr t
+      change ((H.finalSlab h).rescale r hr).flow.metric t =
+        scaleMetric r⁻¹ (inv_pos.mpr hr) ((H.finalSlab h).flow.metric (r * t))
+      exact DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ClosedSlab.rescale_metric (H.finalSlab h) r hr t
     · have hs : ¬(H.rescale r hr).time (Fin.last (H.rescale r hr).eventCount) <
           (H.rescale r hr).horizon :=
         fun hh => h ((div_lt_div_iff_of_pos_right hr).mp hh)
@@ -57,7 +53,7 @@ theorem rescale_stageMetric (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
     let i' : Fin (H.rescale r hr).eventCount := i
     change (H.rescale r hr).stageMetric i'.castSucc t =
       scaleMetric r⁻¹ (inv_pos.mpr hr) (H.stageMetric i.castSucc (r * t))
-    rw [stageMetric_castSucc (H.rescale r hr) i' t, stageMetric_castSucc H i (r * t)]
+    simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
     exact MetricCutCapEvent.rescale_incoming_metric (H.event i) r hr t
 
 theorem rescale_stageDomain (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
@@ -137,18 +133,6 @@ theorem restrict_rescale (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     ((heq_of_eq (congrArg (fun g => scaleMetric r⁻¹ (inv_pos.mpr hr) g)
       (eq_of_heq hmOld))).trans hnew.symm)
 
-end ObservedHistory
 
-namespace InitialIdentification
 
-theorem restrict_rescale_map {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {H : ObservedHistory.{u}} (A : InitialIdentification P g H)
-    (t : Icc (0 : ℝ) H.horizon) (r : ℝ) (hr : 0 < r) :
-    HEq ((A.restrict t).rescale r hr).map
-      ((A.rescale r hr).restrict
-        ⟨t.1 / r, div_nonneg t.2.1 hr.le, (div_le_div_iff_of_pos_right hr).mpr t.2.2⟩).map :=
-  HEq.rfl
-
-end InitialIdentification
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

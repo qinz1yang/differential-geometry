@@ -1,14 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
+module
 
-/-!
-# Consumer: the side boundary of every actual edge slab is a regular level of `(f, F/ρ)`
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
 
-From `eventually_simultaneous_local_cover_with_regular_edge_slabs`: on ONE tail and scale, at every
-strong-edge centre `p ∈ Je` the actual coordinate `f` and the ONE smoothing `F` satisfy: at every
-point `x` with `d(x, p) < 100Δρ(p)`, `|f x| < 4Δ` and `F x / ρ x = 4Δ` (the side boundary of the
-actual slab `{|f| < 4Δ, F/ρ ≤ 4Δ}`), the pair `(f, F/ρ)` has surjective differential (the
-source half of LFR28.4).
--/
+public section
 
 set_option autoImplicit false
 
@@ -16,30 +10,20 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe uE uH u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Consumer: regular side boundary of the actual edge slabs.** See the module docstring. -/
 theorem eventually_edge_slab_side_boundary_regular
     (hdim : Module.finrank ℝ E = 3) {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -69,14 +53,14 @@ theorem eventually_edge_slab_side_boundary_regular
         (g : ∀ i, SmoothRiemannianMetric I (X i)),
         (∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) →
         ∀ (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          CurvatureRadius.curvatureRadius (g i) p) →
       ∀ (K : ℕ) (A : ℝ → ℝ → ℝ), (∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) →
         (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
           ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+          ∀ y ∈ riemannianBallOf (g i) p (C * Comparison.Volume.firstVolumeScale (g i) p v),
             curvatureDerivativeNorm (g i) k y ≤
-              A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
+              A C v * (Comparison.Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
       ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, (∀ p, 0 < ρ p) ∧ ∃ Je : Set (X i), Je.Finite ∧
         ∃ F : X i → ℝ, ∀ p ∈ Je, ∃ f : X i → ℝ, f p = 0 ∧
           ∀ x, dist x p < 100 * Δ * ρ p → |f x| < 4 * Δ → F x / ρ x = 4 * Δ →

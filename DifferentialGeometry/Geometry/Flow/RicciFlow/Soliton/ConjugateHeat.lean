@@ -1,10 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Pullback
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import DifferentialGeometry.Analysis.Integration.Measure.Pullback
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,13 +16,13 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -29,7 +32,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-private local instance : MeasurableSpace M := borel M
+local instance ConjugateHeat.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 noncomputable def canonicalConjugateHeatDensity
@@ -135,16 +138,16 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
     fun_prop
   have hgradF : MDiffAt
       (T% fun y : M => gradientFun (I := I) G F y) x := by
-    exact (gradFun_contMDiff_total_section (I := I) G F.contMDiff x).mdifferentiableAt
+    exact (gradFun_contMDiff_total (I := I) G F.contMDiff x).mdifferentiableAt
       (by simp)
   let expF : C^∞⟮I, M; Real⟯ :=
     ⟨fun y : M => Real.exp (-F y),
       Real.contDiff_exp.contMDiff.comp F.contMDiff.neg⟩
-  have hlapExp := laplacian_comp (I := I) (LeviCivita (I := I) G) G
+  have hlapExp := laplacian_comp (I := I) (leviCivitaConnection (I := I) G) G
     (φ := phi) (f := (F : M → Real)) (x := x) hphi hphi'
       (fun y => (F.contMDiff y).mdifferentiableAt (by simp)) hgradF
   have hlapF :
-      laplacian (I := I) (LeviCivita (I := I) G) G (F : M → Real) x =
+      laplacian (I := I) (leviCivitaConnection (I := I) G) G (F : M → Real) x =
         ΔG (I := I) G F x := by
     have hbridge := laplacian_levi_eq (I := I) G F.contMDiff x
     have hpack :
@@ -155,7 +158,7 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
     rw [hpack] at hbridge
     exact hbridge
   have hlapExpRaw :
-      laplacian (I := I) (LeviCivita (I := I) G) G
+      laplacian (I := I) (leviCivitaConnection (I := I) G) G
           (expF : M → Real) x =
         ΔG (I := I) G expF x := by
     have hbridge := laplacian_levi_eq (I := I) G expF.contMDiff x
@@ -167,7 +170,7 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
     rw [hpack] at hbridge
     exact hbridge
   have hlapExpBridge :
-      laplacian (I := I) (LeviCivita (I := I) G) G
+      laplacian (I := I) (leviCivitaConnection (I := I) G) G
           (fun y : M => phi (F y)) x =
         ΔG (I := I) G expF x := by
     have hexpFun : (expF : M → Real) = fun y : M => phi (F y) := by
@@ -182,7 +185,7 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
     rw [hphiDeriv2, hphiDeriv] at hlapExp
     calc
       ΔG (I := I) G expF x =
-          laplacian (I := I) (LeviCivita (I := I) G) G
+          laplacian (I := I) (leviCivitaConnection (I := I) G) G
             (fun y : M => phi (F y)) x := hlapExpBridge.symm
       _ = Real.exp (-F x) *
           (-ΔG (I := I) G F x + normGradSqFun (I := I) G F x) := by
@@ -192,9 +195,9 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
         ring
   have hgradExp : MDiffAt
       (T% fun y : M => gradientFun (I := I) G expF y) x := by
-    exact (gradFun_contMDiff_total_section (I := I) G expF.contMDiff x).mdifferentiableAt
+    exact (gradFun_contMDiff_total (I := I) G expF.contMDiff x).mdifferentiableAt
       (by simp)
-  have hlapDensity := laplacian_const_smul (I := I) (LeviCivita (I := I) G) G
+  have hlapDensity := laplacian_const_smul (I := I) (leviCivitaConnection (I := I) G) G
     (base ^ p) (f := (expF : M → Real)) (x := x)
       (fun y => (expF.contMDiff y).mdifferentiableAt (by simp)) hgradExp
   have hlapDensity' :
@@ -213,13 +216,13 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
       exact congrArg DFunLike.coe hdensityEq
     calc
       ΔG (I := I) G (canonicalConjugateHeatDensity (I := I) g f h t) x =
-          laplacian (I := I) (LeviCivita (I := I) G) G
+          laplacian (I := I) (leviCivitaConnection (I := I) G) G
             (canonicalConjugateHeatDensity (I := I) g f h t : M → Real) x := by
         exact (laplacian_levi_eq (I := I) G
           (canonicalConjugateHeatDensity (I := I) g f h t).contMDiff x).symm
-      _ = laplacian (I := I) (LeviCivita (I := I) G) G
+      _ = laplacian (I := I) (leviCivitaConnection (I := I) G) G
           ((base ^ p) • (expF : M → Real)) x := by rw [hdensityFun]
-      _ = base ^ p * laplacian (I := I) (LeviCivita (I := I) G) G
+      _ = base ^ p * laplacian (I := I) (leviCivitaConnection (I := I) G) G
           (expF : M → Real) x := hlapDensity
       _ = base ^ p * ΔG (I := I) G expF x := by rw [hlapExpRaw]
       _ = base ^ p * Real.exp (-F x) *
@@ -405,7 +408,7 @@ theorem canonicalConjugateHeatDensity_volumeMeasure
       (canonicalConjugateHeatDensity (I := I) g f h t).contMDiff.continuous.measurable
   rw [canonicalMetric]
   simp only [one_mul]
-  rw [riemannianVolumeMeasure_pullback_withDensity
+  rw [Analysis.Integration.Measure.riemannianVolumeMeasure_pullback_withDensity
     (I := I) (scaleMetric (I := I) (1 - t) htau g)
       (canonicalFlowDiffeomorph (I := I) g f 1 h.1 h.2.1
         (canonicalFlowParameter 1 t)) _ hrho]
@@ -414,4 +417,4 @@ theorem canonicalConjugateHeatDensity_volumeMeasure
     (canonicalFlowDiffeomorph (I := I) g f 1 h.1 h.2.1
       (canonicalFlowParameter 1 t)).symm.continuous.measurable.aemeasurable]
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

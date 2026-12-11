@@ -1,17 +1,21 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Topology.FiberBundle.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Topology.FiberBundle.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+@[expose] public section
+
 
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 
@@ -41,6 +45,16 @@ def covApply (cov : CovariantDerivative I F V)
 @[simp] lemma covApply_apply (cov : CovariantDerivative I F V)
     (X : Π b : M, TangentSpace I b) (Z : Π b : M, V b) (b : M) :
     covApply cov X Z b = cov.toFun Z b (X b) := rfl
+
+theorem covApply_congr
+    (D C : CovariantDerivative I F V) {x : M}
+    (hDC : ∀ σ : (y : M) → V y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) x → D σ x = C σ x)
+    (X : Π b : M, TangentSpace I b) {Z : Π b : M, V b}
+    (hZ : MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% Z) x) :
+    covApply D X Z x = covApply C X Z x := by
+  unfold covApply
+  rw [hDC Z hZ]
 
 def riemannSec (cov : CovariantDerivative I F V)
     (X Y : Π b : M, TangentSpace I b) (Z : Π b : M, V b) (x : M) : V x :=
@@ -212,6 +226,31 @@ lemma covApply_mdifferentiableAt
     (covApply_contMDiffOn hX hZ).contMDiffAt (Filter.univ_mem)
   exact hAt.mdifferentiableAt (by simp)
 
+theorem riemannSec_congr
+    (D C : CovariantDerivative I F V)
+    [CovariantDerivative.ContMDiffCovariantDerivative D ∞]
+    (hDC : ∀ (σ : (y : M) → V y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y → D σ y = C σ y)
+    {X Y : Π b : M, TangentSpace I b} {Z : Π b : M, V b}
+    (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
+    (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
+    (hZ : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% Z)) (x : M) :
+    riemannSec D X Y Z x = riemannSec C X Y Z x := by
+  have hZ' : ContMDiff I (I.prod 𝓘(ℝ, F)) ((∞ : WithTop ℕ∞) + 1) (T% Z) := by
+    simpa using hZ
+  have hcovX : covApply D X Z = covApply C X Z := by
+    funext y
+    exact covApply_congr D C (fun σ hσ => hDC σ y hσ) X
+      ((hZ y).mdifferentiableAt (by simp))
+  have hcovY : covApply D Y Z = covApply C Y Z := by
+    funext y
+    exact covApply_congr D C (fun σ hσ => hDC σ y hσ) Y
+      ((hZ y).mdifferentiableAt (by simp))
+  unfold riemannSec
+  rw [hDC _ x (covApply_mdifferentiableAt (cov := D) hY hZ'),
+    hDC _ x (covApply_mdifferentiableAt (cov := D) hX hZ'),
+    hDC Z x ((hZ x).mdifferentiableAt (by simp)), hcovX, hcovY]
+
 end CovApplySmooth
 
 section TorsionFreeAbstract
@@ -269,19 +308,19 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem LeviCivita_riemannSec_torsionFree_form
+theorem leviCivitaConnection_riemannSec_torsionFree_form
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     {X Y : Π b : M, TangentSpace I b} {Z : Π b : M, TangentSpace I b} {x : M}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) :
-    riemannSec (LeviCivita (I := I) g) X Y Z x =
-      (LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) Y Z) x (X x)
-        - (LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) X Z) x (Y x)
-        - ((LeviCivita (I := I) g).toFun Z x
-              ((LeviCivita (I := I) g).toFun Y x (X x))
-            - (LeviCivita (I := I) g).toFun Z x
-              ((LeviCivita (I := I) g).toFun X x (Y x))) :=
-  riemannSec_torsionFree_form (cov := LeviCivita (I := I) g)
-    (LeviCivita_torsion_eq_zero (I := I) g) hX hY
+    riemannSec (leviCivitaConnection (I := I) g) X Y Z x =
+      (leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) Y Z) x (X x)
+        - (leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) X Z) x (Y x)
+        - ((leviCivitaConnection (I := I) g).toFun Z x
+              ((leviCivitaConnection (I := I) g).toFun Y x (X x))
+            - (leviCivitaConnection (I := I) g).toFun Z x
+              ((leviCivitaConnection (I := I) g).toFun X x (Y x))) :=
+  riemannSec_torsionFree_form (cov := leviCivitaConnection (I := I) g)
+    (leviCivitaConnection_torsion_eq_zero (I := I) g) hX hY
 
 end LeviCivitaTorsionFree
 
@@ -350,7 +389,6 @@ lemma riemannSec_add_third
   rw [hZZ'_at]
   simp only [add_apply]
   abel
-
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [BoundarylessManifold I M] in
 lemma riemannSec_smul_third
@@ -442,10 +480,9 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma covApply_sub_eventuallyEq_mlieBracket
+lemma covApply_sub_eventuallyEq_mlieBracket
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.torsion = 0)
     {A B : Π b : M, TangentSpace I b} {x : M}
     (hAnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% A) b)
@@ -456,7 +493,7 @@ private lemma covApply_sub_eventuallyEq_mlieBracket
   exact (CovariantDerivative.torsion_eq_zero_iff (cov := cov)).mp htor hAb hBb
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma cov_covApply_sub_eq_cov_mlieBracket
+lemma covariantDerivative_covApply_sub_eq_covariantDerivative_mlieBracket
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) (htor : cov.torsion = 0)
     {A B : Π b : M, TangentSpace I b} {x : M}
     (hAnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% A) b)
@@ -493,7 +530,6 @@ private lemma cov_covApply_sub_eq_cov_mlieBracket
       hσ_mdiff hbracket (Filter.univ_mem) hsec_ev
   rw [← hcov_swap, hσ_val]
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem riemannSec_first_bianchi_levi_civita
@@ -503,33 +539,33 @@ theorem riemannSec_first_bianchi_levi_civita
     (hXnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% X) b)
     (hYnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% Y) b)
     (hZnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% Z) b)
-    (hcXY : MDiffAt (T% (covApply (LeviCivita (I := I) g) X Y)) x)
-    (hcYX : MDiffAt (T% (covApply (LeviCivita (I := I) g) Y X)) x)
-    (hcXZ : MDiffAt (T% (covApply (LeviCivita (I := I) g) X Z)) x)
-    (hcZX : MDiffAt (T% (covApply (LeviCivita (I := I) g) Z X)) x)
-    (hcYZ : MDiffAt (T% (covApply (LeviCivita (I := I) g) Y Z)) x)
-    (hcZY : MDiffAt (T% (covApply (LeviCivita (I := I) g) Z Y)) x)
+    (hcXY : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) X Y)) x)
+    (hcYX : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) Y X)) x)
+    (hcXZ : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) X Z)) x)
+    (hcZX : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) Z X)) x)
+    (hcYZ : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) Y Z)) x)
+    (hcZY : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) Z Y)) x)
     (hbrXY : MDiffAt (T% (VectorField.mlieBracket I X Y)) x)
     (hbrYZ : MDiffAt (T% (VectorField.mlieBracket I Y Z)) x)
     (hbrZX : MDiffAt (T% (VectorField.mlieBracket I Z X)) x)
     (hX2 : ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2) (T% X) x)
     (hY2 : ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2) (T% Y) x)
     (hZ2 : ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2) (T% Z) x) :
-    riemannSec (LeviCivita (I := I) g) X Y Z x +
-      riemannSec (LeviCivita (I := I) g) Y Z X x +
-      riemannSec (LeviCivita (I := I) g) Z X Y x = 0 := by
+    riemannSec (leviCivitaConnection (I := I) g) X Y Z x +
+      riemannSec (leviCivitaConnection (I := I) g) Y Z X x +
+      riemannSec (leviCivitaConnection (I := I) g) Z X Y x = 0 := by
   classical
   have : IsManifold I (minSmoothness ℝ 3) M := by
     rw [minSmoothness_of_isRCLikeNormedField]
     infer_instance
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
-  set cov := LeviCivita (I := I) g with hcov
-  have htor : cov.torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  set cov := leviCivitaConnection (I := I) g with hcov
+  have htor : cov.torsion = 0 := leviCivitaConnection_torsion_eq_zero (I := I) g
   unfold riemannSec
   have hpairX :
       cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov Z Y) x (X x) =
         cov.toFun (VectorField.mlieBracket I Y Z) x (X x) := by
-    have := cov_covApply_sub_eq_cov_mlieBracket (cov := cov) htor hYnhd hZnhd hcYZ hcZY hbrYZ
+    have := covariantDerivative_covApply_sub_eq_covariantDerivative_mlieBracket (cov := cov) htor hYnhd hZnhd hcYZ hcZY hbrYZ
     have happ : (cov.toFun (covApply cov Y Z) x - cov.toFun (covApply cov Z Y) x) (X x) =
         cov.toFun (VectorField.mlieBracket I Y Z) x (X x) := by rw [this]
     simp only [sub_apply] at happ
@@ -537,7 +573,7 @@ theorem riemannSec_first_bianchi_levi_civita
   have hpairY :
       cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov X Z) x (Y x) =
         cov.toFun (VectorField.mlieBracket I Z X) x (Y x) := by
-    have := cov_covApply_sub_eq_cov_mlieBracket (cov := cov) htor hZnhd hXnhd hcZX hcXZ hbrZX
+    have := covariantDerivative_covApply_sub_eq_covariantDerivative_mlieBracket (cov := cov) htor hZnhd hXnhd hcZX hcXZ hbrZX
     have happ : (cov.toFun (covApply cov Z X) x - cov.toFun (covApply cov X Z) x) (Y x) =
         cov.toFun (VectorField.mlieBracket I Z X) x (Y x) := by rw [this]
     simp only [sub_apply] at happ
@@ -545,7 +581,7 @@ theorem riemannSec_first_bianchi_levi_civita
   have hpairZ :
       cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Y X) x (Z x) =
         cov.toFun (VectorField.mlieBracket I X Y) x (Z x) := by
-    have := cov_covApply_sub_eq_cov_mlieBracket (cov := cov) htor hXnhd hYnhd hcXY hcYX hbrXY
+    have := covariantDerivative_covApply_sub_eq_covariantDerivative_mlieBracket (cov := cov) htor hXnhd hYnhd hcXY hcYX hbrXY
     have happ : (cov.toFun (covApply cov X Y) x - cov.toFun (covApply cov Y X) x) (Z x) =
         cov.toFun (VectorField.mlieBracket I X Y) x (Z x) := by rw [this]
     simp only [sub_apply] at happ

@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathCones
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathCones
+
+public section
 
 noncomputable section
 

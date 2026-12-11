@@ -1,26 +1,27 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
-import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovNonpositiveLocal
+public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.LocalJacobi
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius
 
 universe u uE uH
 
 open DifferentialGeometry.Geometry.Curvature MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff ENNReal
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open scoped _root_.Manifold ContDiff ENNReal
 
 section LocalMetricInjectivity
 
@@ -28,20 +29,20 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-open scoped Bundle
+open scoped _root_.Bundle
 
 private theorem sqrt_normSq_le_of_curvature_bound
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) (x : M) {r : ℝ} (hr : 0 < r)
     (hRm : ∀ y ∈ riemannianBallOf (I := I) g x r,
-      r ^ 4 * Tensor0SBundle.normSq0S (I := I) g y 4 (metricRm04At g y) ≤ 1) :
+      r ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4 (metricRm04At g y) ≤ 1) :
     ∀ y ∈ riemannianBallOf (I := I) g x r,
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4 (metricRm04At g y)) ≤
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4 (metricRm04At g y)) ≤
         1 / r ^ 2 := by
   intro y hy
   have h := hRm y hy
   have hr4 : 0 < r ^ 4 := by positivity
-  have hN : Tensor0SBundle.normSq0S (I := I) g y 4 (metricRm04At g y) ≤ 1 / r ^ 4 := by
+  have hN : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4 (metricRm04At g y) ≤ 1 / r ^ 4 := by
     refine (le_div_iff₀ hr4).mpr ?_
     simpa only [mul_comm] using h
   have h4 : Real.sqrt (1 / r ^ 4) = 1 / r ^ 2 := by
@@ -57,7 +58,7 @@ private theorem ricciTensor_lower_of_curvature_bound [I.Boundaryless]
     (hq₀ : q₀ = (Module.finrank ℝ E : ℝ) /
       Real.sqrt (((Module.finrank ℝ E - 1 : ℕ)) : ℝ))
     (hK : ∀ y ∈ riemannianBallOf (I := I) g x r,
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4 (metricRm04At g y)) ≤ 1 / r ^ 2) :
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4 (metricRm04At g y)) ≤ 1 / r ^ 2) :
     ∀ y ∈ riemannianBallOf (I := I) g x r, ∀ w : TangentSpace I y,
       -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (q₀ / r) ^ 2) * g.inner y w w ≤
         ricciTensor (I := I) g y w w := by
@@ -66,20 +67,20 @@ private theorem ricciTensor_lower_of_curvature_bound [I.Boundaryless]
   rcases eq_or_ne (Module.finrank ℝ E) 1 with hn1 | hn1
   · have hz : metricRm04At (I := I) (M := M) g y = 0 :=
       metricRm04At_eq_zero_of_finrank_le_one (I := I) g (by omega) y
-    have hb : Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
+    have hb : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
         (metricRm04At (I := I) (M := M) g y)) ≤ 0 := by
-      have hzero : (Tensor0SBundle.tensor0SMetricData (I := I) g y 4).inner
-          (0 : Tensor0SBundle.Tensor0SSpace 4 I y) 0 = 0 :=
-        (Tensor0SBundle.MetricFiberData.inner_self_eq_zero_iff _ _).mpr rfl
-      rw [hz, Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S, hzero, Real.sqrt_zero]
-    have h := DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := I) g hb w
+      have hzero : (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g y 4).inner
+          (0 : TensorField.Tensor0SSpace 4 I y) 0 = 0 :=
+        (DifferentialGeometry.Geometry.Metric.MetricFiberData.inner_self_eq_zero_iff _ _).mpr rfl
+      rw [hz, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S, hzero, Real.sqrt_zero]
+    have h := DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciLowerAt_of_rm (I := I) g hb w
     have hc : -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (q₀ / r) ^ 2) = 0 := by
       rw [hq₀, hn1]
       norm_num
     rw [hc]
     simpa using h
   · have h2 : 2 ≤ Module.finrank ℝ E := by omega
-    have h := DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm (I := I) g (hK y hy) w
+    have h := DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciLowerAt_of_rm (I := I) g (hK y hy) w
     have hcoef : -((Module.finrank ℝ E : ℝ) ^ 2 * (1 / r ^ 2)) =
         -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (q₀ / r) ^ 2) := by
       have hsq : Real.sqrt (((Module.finrank ℝ E - 1 : ℕ)) : ℝ) ^ 2 =
@@ -93,8 +94,8 @@ private theorem ricciTensor_lower_of_curvature_bound [I.Boundaryless]
     exact h
 
 omit [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem ball_volume_lower_bound_of_ricci_lower_bound [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
     {kappa q₀ : ℝ} {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
@@ -111,9 +112,9 @@ private theorem ball_volume_lower_bound_of_ricci_lower_bound [I.Boundaryless] [N
     [hsc : SigmaCompactSpace (connectedComponentOpen (I := I) x)]
     {c₁ : ℝ} (hc₁pos : 0 < c₁) (hc₁one : c₁ ≤ 1) :
     ENNReal.ofReal (kappa * r ^ Module.finrank ℝ E *
-        DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+        DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
           q₀ (Module.finrank ℝ E - 1) (c₁ / 8) /
-        DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+        DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
           q₀ (Module.finrank ℝ E - 1) 1) ≤
       riemannianVolumeMeasure (I := I) (M := M) g
         (riemannianBallOf (I := I) g x (c₁ * r / 8)) := by
@@ -122,15 +123,15 @@ private theorem ball_volume_lower_bound_of_ricci_lower_bound [I.Boundaryless] [N
   have hq₀nn : 0 ≤ q₀ := by
     rw [hq₀]
     exact div_nonneg (Nat.cast_nonneg _) (Real.sqrt_nonneg _)
-  set hvA : ℝ := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+  set hvA : ℝ := DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
     q₀ (Module.finrank ℝ E - 1) (c₁ / 8) with hvAdef
-  set hvB : ℝ := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+  set hvB : ℝ := DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
     q₀ (Module.finrank ℝ E - 1) (c₁ / 4) with hvBdef
-  set hv1 : ℝ := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+  set hv1 : ℝ := DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
     q₀ (Module.finrank ℝ E - 1) 1 with hv1def
   have hv1pos : 0 < hv1 := by
     rw [hv1def]
-    exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume_pos hq₀nn (by norm_num)
+    exact DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume_pos hq₀nn (by norm_num)
   let : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞))
       (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
@@ -145,7 +146,7 @@ private theorem ball_volume_lower_bound_of_ricci_lower_bound [I.Boundaryless] [N
   let : @CompleteSpace M metricM.toUniformSpace := hg.complete
   have hEnormM : ∀ y : M, ∀ v : TangentSpace I y,
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y v v)) :=
-    fun y v => DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y v
+    fun y v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y v
   let U : TopologicalSpace.Opens M := connectedComponentOpen (I := I) x
   let gU : SmoothRiemannianMetric I U := g.restrictOpen U
   let : SigmaCompactSpace U := hsc
@@ -166,10 +167,9 @@ private theorem ball_volume_lower_bound_of_ricci_lower_bound [I.Boundaryless] [N
   let : @CompleteSpace U metricU.toUniformSpace := hgU.complete
   have hEnormU : ∀ y : U, ∀ v : TangentSpace I y,
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gU.inner y v v)) :=
-    fun y v => DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) gU y v
+    fun y v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) gU y v
   have hqnn : 0 ≤ q₀ / r := by
-    rw [hq₀]
-    exact div_nonneg (div_nonneg (Nat.cast_nonneg _) (Real.sqrt_nonneg _)) hr.le
+    exact div_nonneg hq₀nn hr.le
   let : MeasurableSpace M := borel M
   let : BorelSpace M := ⟨rfl⟩
   let xU : U := connectedComponentPoint (I := I) x
@@ -199,7 +199,7 @@ private theorem ball_volume_lower_bound_of_ricci_lower_bound [I.Boundaryless] [N
     intro ρ
     have hd : Continuous (fun y : M => riemannianEDistOf (I := I) g x y) := by
       simpa only [riemannianEDistOf] using
-        DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist (I := I) g x
+        DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (I := I) g x
     exact (isOpen_lt hd continuous_const).measurableSet
   have hsubset : ∀ ρ : ℝ, riemannianBallOf (I := I) g x ρ ⊆ (U : Set M) := fun ρ =>
     DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen (I := I) g x ρ
@@ -217,39 +217,39 @@ private theorem ball_volume_lower_bound_of_ricci_lower_bound [I.Boundaryless] [N
     exact DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
       (I := I) g U (hmeas ρ) (hsubset ρ)
   have hs : 0 < c₁ * r / 8 := by positivity
-  have hsR : c₁ * r / 8 ≤ r := by nlinarith [hc₁one, hr]
+  have hsR : c₁ * r / 8 ≤ r := by nlinarith only [hc₁one, hr]
   have hs2 : c₁ * r / 8 + c₁ * r / 8 = c₁ * r / 4 := by ring
-  have h4r : c₁ * r / 4 ≤ r := by nlinarith [hc₁one, hr]
-  have hRicU' : DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ricciBoundedBelowOn
+  have h4r : c₁ * r / 4 ≤ r := by nlinarith only [hc₁one, hr]
+  have hRicU' : DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciBoundedBelowOn
       (I := I) gU {y : U | Manifold.riemannianEDist I xU y < ENNReal.ofReal r}
       (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (q₀ / r) ^ 2)) :=
     fun y hy w => hRicU y hy w
-  have hseg := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.segmentBall_vol_rel_endpoint_of_ricciBoundedBelowOn
+  have hseg := DifferentialGeometry.Geometry.Comparison.Volume.segmentBall_vol_rel_endpoint_of_ricciBoundedBelowOn
     (I := I) (M := U) gU hEnormU xU (q := q₀ / r) (s := c₁ * r / 8) (R₀ := r) hqnn hs hsR hRicU'
-  have hscaleS : DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+  have hscaleS : DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
       (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8) = r ^ Module.finrank ℝ E * hvA := by
-    have h := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume_scale
+    have h := DifferentialGeometry.Geometry.Comparison.Volume.Model.hyperbolicRadialVolume_scale
       q₀ r (c₁ / 8) (Module.finrank ℝ E - 1) hr
     have h2 : Module.finrank ℝ E - 1 + 1 = Module.finrank ℝ E := by omega
     have harg : c₁ * r / 8 = r * (c₁ / 8) := by ring
     rw [harg, h, h2]
-  have hscaleR : DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+  have hscaleR : DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
       (q₀ / r) (Module.finrank ℝ E - 1) r = r ^ Module.finrank ℝ E * hv1 := by
-    have h := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume_scale
+    have h := DifferentialGeometry.Geometry.Comparison.Volume.Model.hyperbolicRadialVolume_scale
       q₀ r 1 (Module.finrank ℝ E - 1) hr
     have h2 : Module.finrank ℝ E - 1 + 1 = Module.finrank ℝ E := by omega
     simpa only [mul_one, h2, hv1def] using h
-  have hscaleB : DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+  have hscaleB : DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
       (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8 + c₁ * r / 8) = r ^ Module.finrank ℝ E * hvB := by
-    have h := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume_scale
+    have h := DifferentialGeometry.Geometry.Comparison.Volume.Model.hyperbolicRadialVolume_scale
       q₀ r (c₁ / 4) (Module.finrank ℝ E - 1) hr
     have h2 : Module.finrank ℝ E - 1 + 1 = Module.finrank ℝ E := by omega
     have harg : c₁ * r / 8 + c₁ * r / 8 = r * (c₁ / 4) := by ring
     rw [harg, h, h2]
   have hcomb : ENNReal.ofReal (kappa * r ^ Module.finrank ℝ E) *
-        ENNReal.ofReal (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+        ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
           (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8)) ≤
-      ENNReal.ofReal (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+      ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
           (q₀ / r) (Module.finrank ℝ E - 1) r) *
         riemannianVolumeMeasure (I := I) (M := U) gU
           {y : U | Manifold.riemannianEDist I xU y < ENNReal.ofReal (c₁ * r / 8)} := by
@@ -259,13 +259,14 @@ private theorem ball_volume_lower_bound_of_ricci_lower_bound [I.Boundaryless] [N
       rw [hvolTransport r]
       exact hvol
     calc ENNReal.ofReal (kappa * r ^ Module.finrank ℝ E) *
-          ENNReal.ofReal (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+          ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
             (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8))
         ≤ riemannianVolumeMeasure (I := I) (M := U) gU
             {y : U | Manifold.riemannianEDist I xU y < ENNReal.ofReal r} *
-          ENNReal.ofReal (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
-            (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8)) := by gcongr
-      _ ≤ ENNReal.ofReal (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+          ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
+            (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8)) :=
+              mul_le_mul' hVlow le_rfl
+      _ ≤ ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
             (q₀ / r) (Module.finrank ℝ E - 1) r) *
           riemannianVolumeMeasure (I := I) (M := U) gU
             {y : U | Manifold.riemannianEDist I xU y < ENNReal.ofReal (c₁ * r / 8)} := hseg
@@ -305,8 +306,8 @@ private theorem ball_volume_lower_bound_of_ricci_lower_bound [I.Boundaryless] [N
   rw [← hvolTransport (c₁ * r / 8)]
   exact hvolU
 omit [CompleteSpace E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem injOn_expMap_of_cgt_volume_bound [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
     {kappa q₀ c₁ sig hvA hvB hv1 const₀ iot r : ℝ}
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -317,79 +318,79 @@ private theorem injOn_expMap_of_cgt_volume_bound [I.Boundaryless] [NeZero (Modul
     [hrm : IsRiemannianManifold I M] [hcp : CompleteSpace M]
     [hcc : IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     [hEmeas : MeasurableSpace E] [hEborel : BorelSpace E]
-    (hEnormM : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g)
+    (hEnormM : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hkappa : 0 < kappa) (hr : 0 < r) (hc₁pos : 0 < c₁)
     (hq₀nn : 0 ≤ q₀)
-    (hvAdef : hvA = DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+    (hvAdef : hvA = DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
       q₀ (Module.finrank ℝ E - 1) (c₁ / 8))
-    (hvBdef : hvB = DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+    (hvBdef : hvB = DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
       q₀ (Module.finrank ℝ E - 1) (c₁ / 4))
-    (hv1def : hv1 = DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+    (hv1def : hv1 = DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
       q₀ (Module.finrank ℝ E - 1) 1)
     (hsigdef : sig = (Module.finrank ℝ E : ℝ) *
-      DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume
+      DifferentialGeometry.Geometry.Comparison.Volume.Model.euclideanUnitBallVolume
         (Module.finrank ℝ E))
     (hconstdef : const₀ = sig * (hvA + hvB))
     (hiotdef : iot = c₁ * kappa * hvA / (32 * hv1 * const₀))
     (hCGT : ENNReal.ofReal (c₁ * r / 8 / 2) *
         ENNReal.ofReal (kappa * r ^ Module.finrank ℝ E * hvA / hv1) /
         ((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere Set.univ *
-            ENNReal.ofReal (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+            ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
               (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8)) +
           (volume : Measure E).toSphere Set.univ *
-            ENNReal.ofReal (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+            ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
               (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8 + c₁ * r / 8))) ≤
-      DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.intrinsicInjRadius (I := I) g hEnormM x) :
+      DifferentialGeometry.Geometry.Comparison.InjectivityRadius.intrinsicInjRadius (I := I) g hEnormM x) :
     Set.InjOn (fun v : TangentSpace I x =>
-      DifferentialGeometry.Geometry.Riemannian.Exponential.expMap (I := I) g x v)
+      DifferentialGeometry.Geometry.Exponential.expMap (I := I) g x v)
       {v | Real.sqrt (g.inner x v v) < iot * r} := by
   have hn : 0 < Module.finrank ℝ E := Nat.pos_of_ne_zero (NeZero.ne _)
   have hvApos : 0 < hvA := by
     rw [hvAdef]
-    exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume_pos
+    exact DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume_pos
       hq₀nn (by positivity)
   have hvBpos : 0 < hvB := by
     rw [hvBdef]
-    exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume_pos
+    exact DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume_pos
       hq₀nn (by positivity)
   have hv1pos : 0 < hv1 := by
     rw [hv1def]
-    exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume_pos
+    exact DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume_pos
       hq₀nn (by norm_num)
   have hsigpos : 0 < sig := by
     rw [hsigdef]
     exact mul_pos (by exact_mod_cast hn)
-      (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_pos _)
+      (DifferentialGeometry.Geometry.Comparison.Volume.Model.euclideanUnitBallVolume_pos _)
   have hconstpos : 0 < const₀ := by
     rw [hconstdef]
     exact mul_pos hsigpos (add_pos hvApos hvBpos)
   have hsphereE : (volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere Set.univ =
       ENNReal.ofReal sig := by
     rw [hsigdef]
-    exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanSphereArea_eq
+    exact DifferentialGeometry.Geometry.Comparison.Volume.Model.euclideanSphereArea_eq
       (Module.finrank ℝ E) (by omega)
   have hsphereM : (volume : Measure E).toSphere Set.univ = ENNReal.ofReal sig := by
-    rw [DifferentialGeometry.Geometry.Riemannian.VolumeComparison.volSphere_finrank (E := E), hsphereE]
-  have hscaleS : DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+    rw [DifferentialGeometry.Geometry.Comparison.Volume.Bishop.volSphere_finrank (E := E), hsphereE]
+  have hscaleS : DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
       (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8) = r ^ Module.finrank ℝ E * hvA := by
-    have h := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume_scale
+    have h := DifferentialGeometry.Geometry.Comparison.Volume.Model.hyperbolicRadialVolume_scale
       q₀ r (c₁ / 8) (Module.finrank ℝ E - 1) hr
     have h2 : Module.finrank ℝ E - 1 + 1 = Module.finrank ℝ E := by omega
     have harg : c₁ * r / 8 = r * (c₁ / 8) := by ring
     rw [harg, h, h2, hvAdef]
-  have hscaleB : DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+  have hscaleB : DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
       (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8 + c₁ * r / 8) =
         r ^ Module.finrank ℝ E * hvB := by
-    have h := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume_scale
+    have h := DifferentialGeometry.Geometry.Comparison.Volume.Model.hyperbolicRadialVolume_scale
       q₀ r (c₁ / 4) (Module.finrank ℝ E - 1) hr
     have h2 : Module.finrank ℝ E - 1 + 1 = Module.finrank ℝ E := by omega
     have harg : c₁ * r / 8 + c₁ * r / 8 = r * (c₁ / 4) := by ring
     rw [harg, h, h2, hvBdef]
   have hD : (volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere Set.univ *
-        ENNReal.ofReal (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+        ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
           (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8)) +
       (volume : Measure E).toSphere Set.univ *
-        ENNReal.ofReal (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+        ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
           (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8 + c₁ * r / 8)) =
       ENNReal.ofReal (r ^ Module.finrank ℝ E * const₀) := by
     rw [hsphereE, hsphereM, hscaleS, hscaleB]
@@ -402,7 +403,7 @@ private theorem injOn_expMap_of_cgt_volume_bound [I.Boundaryless] [NeZero (Modul
   have hCGT' : ENNReal.ofReal (c₁ * r / 16) *
         ENNReal.ofReal (kappa * r ^ Module.finrank ℝ E * hvA / hv1) /
         ENNReal.ofReal (r ^ Module.finrank ℝ E * const₀) ≤
-      DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.intrinsicInjRadius (I := I) g hEnormM x := by
+      DifferentialGeometry.Geometry.Comparison.InjectivityRadius.intrinsicInjRadius (I := I) g hEnormM x := by
     have h1 : (c₁ * r / 8) / 2 = c₁ * r / 16 := by ring
     rw [hD, h1] at hCGT
     exact hCGT
@@ -425,12 +426,12 @@ private theorem injOn_expMap_of_cgt_volume_bound [I.Boundaryless] [NeZero (Modul
       nlinarith [hnum, hden, hv1pos, hconstpos]
     exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by rw [hiotdef]; positivity)).2 hreal
   have hkey : ENNReal.ofReal (iot * r) <
-      DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.intrinsicInjRadius (I := I) g hEnormM x :=
+      DifferentialGeometry.Geometry.Comparison.InjectivityRadius.intrinsicInjRadius (I := I) g hEnormM x :=
     hlt.trans_le (by rw [← hratio]; exact hCGT')
-  exact DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.injOn_expMap_ball_of_intrinsicInjRadius
+  exact DifferentialGeometry.Geometry.Comparison.InjectivityRadius.injOn_expMap_ball_of_intrinsicInjRadius
     (I := I) g hEnormM x hkey
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
     {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ iota : ℝ, 0 < iota ∧
@@ -439,16 +440,16 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
         [T2Space (TangentBundle I M)] (g : SmoothRiemannianMetric I M),
         RiemannianMetricComplete g → ∀ x : M, ∀ r : ℝ, 0 < r →
           (∀ y ∈ riemannianBallOf (I := I) g x r,
-            r ^ 4 * Tensor0SBundle.normSq0S (I := I) g y 4 (metricRm04At g y) ≤ 1) →
+            r ^ 4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4 (metricRm04At g y) ≤ 1) →
           ENNReal.ofReal (kappa * r ^ Module.finrank ℝ E) ≤
             riemannianVolumeMeasure I M g (riemannianBallOf (I := I) g x r) →
           Set.InjOn (fun v : TangentSpace I x =>
-            DifferentialGeometry.Geometry.Riemannian.Exponential.expMap (I := I) g x v)
+            DifferentialGeometry.Geometry.Exponential.expMap (I := I) g x v)
             {v | Real.sqrt (g.inner x v v) < iota * r} := by
   classical
   have hn : 0 < Module.finrank ℝ E := Nat.pos_of_ne_zero (NeZero.ne _)
   obtain ⟨c, hcpos, hc⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.exists_uniform_gronwall_scale
+    DifferentialGeometry.Geometry.Exponential.NormalCoordinates.exists_uniform_gronwall_scale
       (Module.finrank ℝ E) hn
   set c₁ : ℝ := min c 1 with hc₁def
   have hc₁pos : 0 < c₁ := lt_min hcpos zero_lt_one
@@ -457,24 +458,24 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
   set q₀ : ℝ := (Module.finrank ℝ E : ℝ) /
     Real.sqrt (((Module.finrank ℝ E - 1 : ℕ)) : ℝ) with hq₀def
   have hq₀nn : 0 ≤ q₀ := div_nonneg (Nat.cast_nonneg _) (Real.sqrt_nonneg _)
-  set hvA : ℝ := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+  set hvA : ℝ := DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
     q₀ (Module.finrank ℝ E - 1) (c₁ / 8) with hvAdef
-  set hvB : ℝ := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+  set hvB : ℝ := DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
     q₀ (Module.finrank ℝ E - 1) (c₁ / 4) with hvBdef
-  set hv1 : ℝ := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
+  set hv1 : ℝ := DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume
     q₀ (Module.finrank ℝ E - 1) 1 with hv1def
   have hvApos : 0 < hvA := by
-    rw [hvAdef]; exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume_pos hq₀nn (by positivity)
+    rw [hvAdef]; exact DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume_pos hq₀nn (by positivity)
   have hvBpos : 0 < hvB := by
-    rw [hvBdef]; exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume_pos hq₀nn (by positivity)
+    rw [hvBdef]; exact DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume_pos hq₀nn (by positivity)
   have hv1pos : 0 < hv1 := by
-    rw [hv1def]; exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume_pos hq₀nn (by norm_num)
+    rw [hv1def]; exact DifferentialGeometry.Geometry.Comparison.Volume.Bishop.hyperbolicRadialVolume_pos hq₀nn (by norm_num)
   set sig : ℝ := (Module.finrank ℝ E : ℝ) *
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume
+    DifferentialGeometry.Geometry.Comparison.Volume.Model.euclideanUnitBallVolume
       (Module.finrank ℝ E) with hsigdef
   have hsigpos : 0 < sig := by
     rw [hsigdef]; exact mul_pos (by exact_mod_cast hn)
-      (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_pos _)
+      (DifferentialGeometry.Geometry.Comparison.Volume.Model.euclideanUnitBallVolume_pos _)
   set const₀ : ℝ := sig * (hvA + hvB) with hconstdef
   have hconstpos : 0 < const₀ := by
     rw [hconstdef]; exact mul_pos hsigpos (add_pos hvApos hvBpos)
@@ -499,7 +500,7 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
   let : @CompleteSpace M metricM.toUniformSpace := hg.complete
   have hEnormM : ∀ y : M, ∀ v : TangentSpace I y,
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y v v)) :=
-    fun y v => DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y v
+    fun y v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y v
   let U : TopologicalSpace.Opens M := connectedComponentOpen (I := I) x
   let gU : SmoothRiemannianMetric I U := g.restrictOpen U
   let : SigmaCompactSpace U := (isClosed_connectedComponent (x := x)).sigmaCompactSpace
@@ -520,11 +521,11 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
   let : @CompleteSpace U metricU.toUniformSpace := hgU.complete
   have hEnormU : ∀ y : U, ∀ v : TangentSpace I y,
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gU.inner y v v)) :=
-    fun y v => DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) gU y v
+    fun y v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) gU y v
   have hKpos : 0 < (1 : ℝ) / r ^ 2 := by positivity
   have hs : 0 < c₁ * r / 8 := by positivity
   have hs2 : c₁ * r / 8 + c₁ * r / 8 = c₁ * r / 4 := by ring
-  have h4r : c₁ * r / 4 ≤ r := by nlinarith [hc₁one, hr]
+  have h4r : c₁ * r / 4 ≤ r := by nlinarith only [hc₁one, hr]
   have hqnn : 0 ≤ q₀ / r := div_nonneg hq₀nn hr.le
   have hsc : SigmaCompactSpace (connectedComponentOpen (I := I) x) :=
     (isClosed_connectedComponent (x := x)).sigmaCompactSpace
@@ -534,7 +535,7 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
     hkappa hr hq₀def hric hvol (hsc := hsc) hc₁pos hc₁one
   rw [← hvAdef, ← hv1def] at hvolM
   have hRmK : ∀ y : M, Manifold.riemannianEDist I x y < ENNReal.ofReal r →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
         (metricRm04At (I := I) (M := M) g y)) ≤ 1 / r ^ 2 := by
     intro y hy
     rw [← DifferentialGeometry.riemannianEDistOf_eq_riemannianEDist
@@ -547,16 +548,16 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
   have hRpi : c₁ * r ≤ Real.pi / Real.sqrt (1 / r ^ 2) := by
     have hpir : Real.pi / (1 / r) = Real.pi * r := by field_simp
     rw [hsqrtK, hpir]
-    have hpi : 1 ≤ Real.pi := by linarith [Real.pi_gt_three]
-    nlinarith [hc₁one, hr]
+    have hpi : 1 ≤ Real.pi := (by norm_num : (1 : ℝ) ≤ 3).trans Real.pi_gt_three.le
+    exact mul_le_mul_of_nonneg_right (hc₁one.trans hpi) hr.le
   have hloc : IsLocalDiffeomorphOn (modelWithCornersSelf ℝ E) I (↑(⊤ : ℕ∞) : WithTop ℕ∞)
-      (DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.intrinsicFramedExp
+      (DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates.intrinsicFramedExp
         (I := I) g hEnormM x)
       (Metric.ball (0 : E) (c₁ * r)) := by
-    refine DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.intrinsicFrame_localOn_of_local_curvature
+    refine DifferentialGeometry.Geometry.Comparison.Jacobi.intrinsicFrame_localOn_of_gronwall
       (I := I) (M := M) g hEnormM x (K := 1 / r ^ 2) (R := r) (r := c₁ * r)
       (le_of_lt hKpos) ?_ ?_ ?_
-    · nlinarith [hc₁one, hr]
+    · simpa only [one_mul] using mul_le_mul_of_nonneg_right hc₁one hr.le
     · intro y hy
       exact hRmK y hy
     · intro t ht0 htr
@@ -578,7 +579,7 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
       rfl
     rwa [hset]
   have hRmBall : ∀ y : M, y ∈ Metric.eball x (ENNReal.ofReal (3 * (c₁ * r) / 4)) →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 4
         (metricRm04At (I := I) (M := M) g y)) ≤ 1 / r ^ 2 := by
     intro y hy
     have hyr : Manifold.riemannianEDist I x y < ENNReal.ofReal r := by
@@ -586,7 +587,7 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
         simpa only [Metric.eball, Set.mem_ofPred_eq] using hy
       rw [IsRiemannianManifold.out (I := I) y x,
         Manifold.riemannianEDist_comm (I := I) (x := y) (y := x)] at h
-      exact h.trans_le (ENNReal.ofReal_le_ofReal (by nlinarith [hc₁one, hr]))
+      exact h.trans_le (ENNReal.ofReal_le_ofReal (by nlinarith only [hc₁one, hr]))
     exact hRmK y hyr
   have hRicBall : ∀ y : M,
       Manifold.riemannianEDist I x y < ENNReal.ofReal (c₁ * r / 8 + c₁ * r / 8) →
@@ -600,11 +601,11 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
       (I := I) g hEnormM x y] at hy
     exact (by simpa only [riemannianBallOf, Set.mem_ofPred_eq] using
       hy.trans_le (ENNReal.ofReal_le_ofReal h4r))
-  have hfit : c₁ * r / 8 + 2 * (c₁ * r / 8) < c₁ * r := by nlinarith [hr, hc₁pos]
-  have hquarter : c₁ * r / 8 < c₁ * r / 4 := by nlinarith [hr, hc₁pos]
+  have hfit : c₁ * r / 8 + 2 * (c₁ * r / 8) < c₁ * r := by linarith only [hRpos]
+  have hquarter : c₁ * r / 8 < c₁ * r / 4 := by linarith only [hRpos]
   let : MeasurableSpace E := borel E
   let : BorelSpace E := ⟨rfl⟩
-  have hCGT := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.intrInj_ge_vol_of_local_ball
+  have hCGT := DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.intrInj_ge_vol_of_local_ball
     (I := I) (M := M) g hEnormM x (K := 1 / r ^ 2) (R := c₁ * r)
     (r₀ := c₁ * r / 8) (s := c₁ * r / 8) (q := q₀ / r)
     (v := ENNReal.ofReal (kappa * r ^ Module.finrank ℝ E * hvA / hv1))
@@ -616,4 +617,4 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
 
 end LocalMetricInjectivity
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius

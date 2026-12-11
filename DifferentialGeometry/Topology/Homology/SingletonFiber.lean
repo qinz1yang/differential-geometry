@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+
+public section
 
 namespace DifferentialGeometry.Topology
 

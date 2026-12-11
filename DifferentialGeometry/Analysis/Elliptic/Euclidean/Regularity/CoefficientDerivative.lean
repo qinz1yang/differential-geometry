@@ -1,8 +1,53 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductDifferenceBounds
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.FiniteSum
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.WeakDivergence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductDifferenceBounds
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.WeakDivergence
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
+public import DifferentialGeometry.Analysis.Integration.Convolution.Estimates
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+
+@[expose] public section
+
+section
+
+noncomputable section
+
+open MeasureTheory Set
+
+namespace DeGiorgi
+
+variable {d : ℕ}
+
+local notation "E" => EuclideanSpace ℝ (Fin d)
+
+theorem HasWeakPartialDeriv.finset_sum
+    {i : Fin d} {Omega : Set E} {ι : Type*} (s : Finset ι)
+    {f g : ι → E → ℝ}
+    (hf : ∀ j ∈ s, LocallyIntegrable (f j) (volume.restrict Omega))
+    (hg : ∀ j ∈ s, LocallyIntegrable (g j) (volume.restrict Omega))
+    (hparts : ∀ j ∈ s, HasWeakPartialDeriv i (g j) (f j) Omega) :
+    HasWeakPartialDeriv i (fun x => ∑ j ∈ s, g j x)
+      (fun x => ∑ j ∈ s, f j x) Omega := by
+  classical
+  induction s using Finset.induction with
+  | empty =>
+      intro phi hphi hphi_cpt hphi_sub
+      simp
+  | insert j s hj ih =>
+      simp only [Finset.sum_insert hj]
+      exact (hparts j (Finset.mem_insert_self _ _)).add
+        (ih (fun k hk => hf k (Finset.mem_insert_of_mem hk))
+          (fun k hk => hg k (Finset.mem_insert_of_mem hk))
+          (fun k hk => hparts k (Finset.mem_insert_of_mem hk)))
+        (hf j (Finset.mem_insert_self _ _))
+        (locallyIntegrable_finsetSum s (fun k hk => hf k (Finset.mem_insert_of_mem hk)))
+        (hg j (Finset.mem_insert_self _ _))
+        (locallyIntegrable_finsetSum s (fun k hk => hg k (Finset.mem_insert_of_mem hk)))
+
+end DeGiorgi
+end
+end
 
 noncomputable section
 
@@ -127,9 +172,9 @@ theorem memWkp_coefficientDerivativeSource
     (ha : ∀ i j, ContDiff ℝ (⊤ : ℕ∞) (fun x => a x i j))
     {u : E → ℝ} (hu : MemWkp (m + 2) p u Omega) (l : Fin d) :
     MemWkp m p (coefficientDerivativeSource p a u Omega l) Omega := by
-  apply MemWkp.finset_sum hp hOmega Finset.univ
+  apply DifferentialGeometry.Analysis.Sobolev.Euclidean.memWkp_finset_sum hp hOmega Finset.univ
   intro i _
-  apply MemWkp.finset_sum hp hOmega Finset.univ
+  apply DifferentialGeometry.Analysis.Sobolev.Euclidean.memWkp_finset_sum hp hOmega Finset.univ
   intro j _
   exact MemWkp.add hp hOmega
     (memWkp_smooth_mul m hp hOmega hcompact

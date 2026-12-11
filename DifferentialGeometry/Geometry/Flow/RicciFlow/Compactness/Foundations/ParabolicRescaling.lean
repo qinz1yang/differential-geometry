@@ -1,13 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Parabolic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.VariableIntervals
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.FlowLimit
+
+@[expose] public section
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Compactness.Foundations.FlowSequence
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 universe u
 
@@ -15,7 +20,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-namespace FlowSequence
+
 
 def terminalCurvatureRescale (X : FlowSequence.{u})
     (x : ∀ i, (X.term i).M)
@@ -31,23 +36,19 @@ def terminalCurvatureRescale (X : FlowSequence.{u})
     t2 := (X.term i).t2
     t2TangentBundle := (X.term i).t2TangentBundle
     basepoint := x i
-    S := parabolicSolution (X.term i).S 0 ((X.term i).S.scalar 0 (x i)) (hQ i) (hzero i)
-    isSolution := parabolicSolution_isSolutionOn (X.term i).S (X.term i).isSolution _ _ _ _ }
+    S := parabolicSolution (X.term i).S 0 ((X.term i).S.scalar 0 (x i)) (hQ i)
+    isSolution := parabolicSolution_isSolutionOn (X.term i).S (X.term i).isSolution 0
+      ((X.term i).S.scalar 0 (x i)) (hQ i) (hzero i) }
 
 @[simp] theorem terminalCurvatureRescale_metric (X : FlowSequence.{u})
     (x : ∀ i, (X.term i).M) (hQ : ∀ i, 0 < (X.term i).S.scalar 0 (x i))
     (hzero : ∀ i, (0 : ℝ) ∈ (X.interval i).carrier) (i : ℕ) (t : ℝ) :
-    ((X.terminalCurvatureRescale x hQ hzero).term i).S.base.metric t =
+    ((X.terminalCurvatureRescale x hQ hzero).term i).S.metric t =
       scaleMetric ((X.term i).S.scalar 0 (x i)) (hQ i)
-        ((X.term i).S.base.metric (t / (X.term i).S.scalar 0 (x i))) := by
-  simp only [terminalCurvatureRescale, parabolicSolution, parabolicFamily, parabolicTime, zero_add]
+        ((X.term i).S.metric (t / (X.term i).S.scalar 0 (x i))) := by
+  simp only [terminalCurvatureRescale, parabolicSolution, parabolicTime, zero_add]
   rfl
 
-@[simp] theorem terminalCurvatureRescale_basepoint (X : FlowSequence.{u})
-    (x : ∀ i, (X.term i).M) (hQ : ∀ i, 0 < (X.term i).S.scalar 0 (x i))
-    (hzero : ∀ i, (0 : ℝ) ∈ (X.interval i).carrier) (i : ℕ) :
-    ((X.terminalCurvatureRescale x hQ hzero).term i).basepoint = x i := rfl
 
-end FlowSequence
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Compactness.Foundations.FlowSequence

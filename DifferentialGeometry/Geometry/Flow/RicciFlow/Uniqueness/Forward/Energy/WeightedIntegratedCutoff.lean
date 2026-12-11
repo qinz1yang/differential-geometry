@@ -1,21 +1,24 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.WeightedCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.CutoffTimeDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.CutoffContinuity
-import DifferentialGeometry.Analysis.Integration.CompactExhaustionDerivative
-import DifferentialGeometry.Analysis.ODE.Gronwall.DominatedSubsolutions
+module
+
+public import DifferentialGeometry.Analysis.Integration.CompactExhaustionDerivative
+public import DifferentialGeometry.Analysis.ODE.Gronwall.DominatedSubsolutions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.CutoffContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.WeightedCutoff
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.ODE
-open scoped Topology
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open scoped _root_.Topology
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Geometry.Metric.Coordinates
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -113,8 +116,8 @@ theorem forward_uniqueness_weighted_energy_sub_le_integral_on_Ioo_of_uniform_bou
     intro α slots t ht
     have hf := tensor0SField_eval_cmdAt_slots (I := I)
       (duSec (I := I) (χ n) (χ n).contMDiff)
-      (fun i y => chartBasisVecFiber (I := I) α (slots i) y)
-      (fun i => (chartBasisVec_contMDiffOn (I := I) α (slots i)).contMDiffAt
+      (fun i y => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α (slots i) y)
+      (fun i => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α (slots i)).contMDiffAt
         ((trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds
           (mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) α)))
     have hsnd : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M => p.2) (t, α) :=
@@ -225,4 +228,4 @@ theorem forward_uniqueness_weighted_energy_sub_le_integral_on_Ioo_of_uniform_bou
   · filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
     exact hrto t (hsubinterval ht)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

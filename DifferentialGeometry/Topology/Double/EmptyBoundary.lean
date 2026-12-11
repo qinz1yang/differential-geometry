@@ -1,12 +1,15 @@
-import DifferentialGeometry.Topology.Double.ClosedCover
-import Mathlib.Topology.Constructions.SumProd
+module
+
+public import Mathlib.Topology.Constructions.SumProd
+public import DifferentialGeometry.Topology.Double.ClosedCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Topology
 namespace DifferentialGeometry.Topology
 variable {X : Type*} [TopologicalSpace X]
-
 
 def doubleEmptyHomeomorph : Double (∅ : Set X) ≃ₜ X ⊕ X where
   toFun := doubleDesc (∅ : Set X) ⟨Sum.inl, continuous_inl⟩ ⟨Sum.inr, continuous_inr⟩

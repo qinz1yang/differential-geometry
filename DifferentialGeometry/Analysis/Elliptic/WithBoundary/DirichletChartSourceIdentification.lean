@@ -1,18 +1,21 @@
-import DifferentialGeometry.Analysis.Integration.Lp.SmoothPairing
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.CompactSource
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+public import DifferentialGeometry.Analysis.Integration.Lp.SmoothPairing
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.CompactSource
+
+@[expose] public section
 
 noncomputable section
 
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
 
-
 open Bundle Manifold
 open scoped ContDiff Manifold NNReal
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -25,9 +28,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
-
 theorem integral_chart_tensor_test_of_smooth
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -137,7 +137,6 @@ theorem integral_chart_source_dual_of_smooth_tensor_test
     exact (htest τ hτ hτc v).trans hpair.symm
   exact heq ▸ hℓvar
 
-
 omit [T2Space M] [CompactSpace M] in
 private theorem smoothScalarDirichlet_chartInverse_bounds
     {q : SmoothRiemannianMetric I_hs M}
@@ -149,7 +148,7 @@ private theorem smoothScalarDirichlet_chartInverse_bounds
   intro ψ
   let U := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hP : ContDiffOn ℝ (⊤ : ℕ∞) ψ U := by
-    apply (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn α v.smooth).comp
+    apply (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn α v.smooth).comp
       (toEuclidean (E := EuN)).symm.contDiff.contDiffOn
     rintro z ⟨y, hy, rfl⟩
     simpa only [ContinuousLinearEquiv.symm_apply_apply] using interior_subset hy
@@ -206,7 +205,6 @@ theorem integral_chart_source_dual_eq_of_compact_flux
       (hB.locallyIntegrable (by norm_num)) hS hP htest hψ hτ hτc
       (hint f (Lp.memLp f)) (hint B hB)
   exact (hβ τ hτ hτc v).trans h.symm
-
 
 theorem integral_chart_source_dual_eq_of_compact_flux_pairing
     {q : SmoothRiemannianMetric I_hs M} (α : M) {Ω K : Set EuStd}
@@ -276,4 +274,4 @@ theorem integral_chart_source_dual_eq_of_compact_flux_pairing
   rw [hl, hb, hflux] at h
   exact h
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

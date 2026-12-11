@@ -1,23 +1,25 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-import DifferentialGeometry.Topology.Manifold.InteriorChart
+module
+
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry.Operator
-  DifferentialGeometry.Tensor.Coordinates
+  DifferentialGeometry.Geometry.Coordinates.MetricCompatibility
 namespace DifferentialGeometry.VectorField
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [IsManifold I ∞ M]
 
-
 def gradientInChart (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) (y : E) : E :=
   (trivializationAt E (TangentSpace I) x
     ⟨(extChartAt I x).symm y, gradientFun g f ((extChartAt I x).symm y)⟩).2
-
 
 theorem metricFlat_gradientInChart (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} {x : M} {y : E} (hy : y ∈ interior (extChartAt I x).target)
@@ -36,8 +38,8 @@ theorem metricFlat_gradientInChart (g : SmoothRiemannianMetric I M)
     (c.symm.contMDiffOn_toFun.contMDiffAt (c.symm.open_source.mem_nhds hc)).mdifferentiableAt (by simp)
   have hcomp := mfderiv_comp y hf hsymm
   ext w
-  rw [← hty, flatChart_apply g x (show (extChartAt I x).symm y ∈ coordinateFrameSet x by
-    simpa [coordinateFrameSet, coordinateTrivializationAt] using hy')]
+  rw [← hty, flatChart_apply g x (show (extChartAt I x).symm y ∈ DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet x by
+    simpa [DifferentialGeometry.Geometry.Coordinates.coordinateFrameSet, DifferentialGeometry.Geometry.Coordinates.coordinateTrivializationAt] using hy')]
   rw [hty]
   have hcancel : (trivializationAt E (TangentSpace I) x).symmL ℝ ((extChartAt I x).symm y)
       (gradientInChart g f x y) = gradientFun g f ((extChartAt I x).symm y) := by
@@ -53,13 +55,12 @@ theorem metricFlat_gradientInChart (g : SmoothRiemannianMetric I M)
   have hh := congrArg (fun L => L w) hcomp
   simpa only [mfderiv_eq_fderiv, ContinuousLinearMap.comp_apply, mvfderiv] using! hh.symm
 
-
 theorem contDiffAt_gradientInChart (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} {x : M} (hx : I.IsInteriorPoint x)
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) :
     ContDiffAt ℝ ∞ (gradientInChart g f x) (extChartAt I x x) := by
   have hc := gradientFun_contMDiffAt g hf
-  rw [contMDiffAt_section] at hc
+  rw [contMDiffAt_section_iff] at hc
   have hs := (contMDiffWithinAt_extChartAt_symm_range_self (I := I) (n := ∞) x).contMDiffAt
     (range_mem_nhds_isInteriorPoint hx)
   have hc' : ContMDiffAt I 𝓘(ℝ, E) ∞
@@ -68,7 +69,6 @@ theorem contDiffAt_gradientInChart (g : SmoothRiemannianMetric I M)
     simpa only [extChartAt_to_inv] using hc
   exact (hc'.comp (extChartAt I x x) hs).contDiffAt
 
-
 theorem gradientInChart_center_zero (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} {x : M} (hcrit : mfderiv I 𝓘(ℝ, ℝ) f x = 0) :
     gradientInChart g f x (extChartAt I x x) = 0 := by
@@ -76,7 +76,6 @@ theorem gradientInChart_center_zero (g : SmoothRiemannianMetric I M)
   rw [gradientFun_eq_zero_of_mfderiv_eq_zero g f hcrit]
   change tangentCoordChange I x x x 0 = 0
   exact map_zero _
-
 
 theorem linearizationAtZero_gradientFun_eq_fderivInChart
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -98,7 +97,6 @@ theorem contDiffAt_scalarInChart {f : M → ℝ} {x : M}
     rw [(extChartAt I x).left_inv (mem_extChartAt_source x)]
     exact hf
   exact (hf'.comp (extChartAt I x x) hs).contDiffAt
-
 
 theorem metricFlat_comp_fderiv_gradientInChart
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -130,7 +128,6 @@ theorem metricFlat_comp_fderiv_gradientInChart
     exact metricFlat_gradientInChart g hy hfy
   exact hprod.symm.trans heq.fderiv_eq
 
-
 theorem metricFlatContinuousEquiv_apply_self
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
     metricFlatContinuousEquiv g x v w = g.inner x v w := by
@@ -138,7 +135,6 @@ theorem metricFlatContinuousEquiv_apply_self
     TangentBundle.symmL_trivializationAt (mem_chart_source H x),
     mfderivWithin_range_extChartAt_symm]
   rfl
-
 
 theorem metric_inner_linearizationAtZero_gradientFun
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -151,7 +147,6 @@ theorem metric_inner_linearizationAtZero_gradientFun
   erw [linearizationAtZero_gradientFun_eq_fderivInChart g hx hf hcrit]
   rw [← metricFlatContinuousEquiv_apply_self]
   exact congrArg (fun L => L v w) (metricFlat_comp_fderiv_gradientInChart g hx hf hcrit)
-
 
 theorem linearizationAtZero_gradientFun_eq_metricSharp_hessian
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -174,12 +169,12 @@ theorem linearizationAtZero_gradientFun_apply_metricSharp
     (hcrit : mfderiv I 𝓘(ℝ, ℝ) f x = 0) (v : TangentSpace I x) :
     linearizationAtZero ((gradientFun_contMDiffAt g hf).mdifferentiableAt (by simp))
         (gradientFun_eq_zero_of_mfderiv_eq_zero g f hcrit) v =
-      metricSharp g x
+      DifferentialGeometry.Geometry.Metric.metricSharp g x
         (fderiv ℝ (fderiv ℝ (fun z => f ((extChartAt I x).symm z)))
           (extChartAt I x x) v).toLinearMap := by
   apply (metricFlatEquiv g x).injective
   ext w
-  erw [metricFlatEquiv_apply, metricFlatEquiv_apply, inner_metricSharp,
+  erw [metricFlatEquiv_apply, metricFlatEquiv_apply, DifferentialGeometry.Geometry.Metric.inner_metricSharp,
     metric_inner_linearizationAtZero_gradientFun g hx hf hcrit]
   rfl
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.CubePrismImage
-import Mathlib.Topology.Homotopy.Basic
+module
 
+public import Mathlib.Topology.Homotopy.Basic
+public import DifferentialGeometry.Topology.Homotopy.CubePrism
 
+@[expose] public section
 
 noncomputable section
 
@@ -9,8 +11,6 @@ open Set Function ContinuousMap
 open scoped Topology
 
 namespace DifferentialGeometry.Topology
-
-
 
 def cubePrismDeformation (n : ℕ) :
     (ContinuousMap.id (unitInterval × (Fin (n + 1) → unitInterval))).HomotopyRel

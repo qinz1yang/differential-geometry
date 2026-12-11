@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryOrder
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Topology.Order.ProjIcc
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrder
+
+public section
 
 noncomputable section
 open Set Filter Topology

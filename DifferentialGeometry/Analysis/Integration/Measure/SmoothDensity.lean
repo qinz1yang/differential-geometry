@@ -1,7 +1,9 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
 
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+public section
 
 noncomputable section
 
@@ -9,8 +11,6 @@ open Set MeasureTheory
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem exists_smooth_nonneg_density
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -24,7 +24,7 @@ theorem exists_smooth_nonneg_density
     exists_contDiff_tsupport_subset (n := ⊤) (hs.mem_nhds hx)
   have hn (z : E) : 0 ≤ f z := (hrange (mem_range_self z)).1
   have hpos : 0 < ∫ z, f z ∂μ :=
-    hf.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero hfc hn (by rw [hfx]; norm_num)
+    hf.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero hfc hn (by rw [hfx]; norm_num)
   refine ⟨fun z => (mass / ∫ z, f z ∂μ) * f z,
     contDiff_const.mul hf, hfc.mul_left, tsupport_mul_subset_right.trans hfs,
     fun z => mul_nonneg (div_nonneg hmass.le hpos.le) (hn z), ?_⟩

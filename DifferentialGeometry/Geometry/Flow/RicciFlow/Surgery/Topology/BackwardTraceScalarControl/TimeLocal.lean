@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceReciprocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTrace.Scalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarTimeComparison
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
+
+public section
 
 set_option autoImplicit false
 
@@ -11,50 +16,16 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem le_two_mul_of_abs_inv_max_sub_le {M R Rt Δ : ℝ} {C : ℝ≥0} (hM : 0 < M)
-    (hRt : Rt ≤ M) (hrec : |(max M R)⁻¹ - (max M Rt)⁻¹| ≤ C * Δ)
-    (htime : C * M * Δ ≤ 1 / 2) : R ≤ 2 * M := by
-  rw [max_eq_left hRt] at hrec
-  have hlow := (abs_le.mp hrec).1
-  have hhalf : C * Δ ≤ (2 * M)⁻¹ := by
-    rw [inv_eq_one_div, le_div_iff₀ (by positivity : 0 < 2 * M)]
-    nlinarith
-  have htwo : M⁻¹ = 2 * (2 * M)⁻¹ := by field_simp
-  have hinv : (2 * M)⁻¹ ≤ (max M R)⁻¹ := by linarith
-  exact (le_max_right M R).trans
-    ((inv_le_inv₀ (by positivity : 0 < 2 * M) (hM.trans_le (le_max_left M R))).mp hinv)
-
-private theorem lipschitzOnWith_inv_max_scalar_Icc {P : OrientedThreeStage.{u}}
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
-    (hS : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
-    (hq : 0 < q) (hsub : Icc a b ⊆ D.carrier) (x : P.Carrier)
-    (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
-      |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2) :
-    LipschitzOnWith C (fun v => (max q (S.scalar v x))⁻¹) (Icc a b) := by
-  apply DifferentialGeometry.Analysis.lipschitzOnWith_inv_max_of_quadratic_deriv_bound_Icc
-    (r' := fun v => derivWithin (fun w => S.scalar w x) (Iic v) v) hq
-  · intro v hv
-    exact (hS.scalarTime hv hsub x).continuousWithinAt
-  · intro v hv _
-    have hd : DifferentiableAt ℝ (fun w => S.scalar w x) v :=
-      (hS.scalarTime (K := Ioo a b) hv (Ioo_subset_Icc_self.trans hsub) x).differentiableAt
-        (Ioo_mem_nhds hv.1 hv.2)
-    rw [hd.derivWithin (uniqueDiffWithinAt_Iic v)]
-    exact hd.hasDerivAt
-  · exact hbound
-
 namespace BackwardPointTrace
 
-variable {K : ObservedHistory.{u}}
+variable {K : EventData.ObservedHistory.{u}}
 
-/-- The first reciprocal piece starts at the actual cut clock; subsequent pieces
-are the original trace and use only later derivative data. -/
 private theorem inv_max_scalar_sub_endpoint_le_on_time_window
-    {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
+    {H : EventData.ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {endpoint : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle endpoint)
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
@@ -83,7 +54,7 @@ private theorem inv_max_scalar_sub_endpoint_le_on_time_window
     (H.event i).incoming hq p hv.1 hv.2
     (fun s hs => hbound i le_rfl hl s ⟨hv.1.trans_lt hs.1, hs.2⟩ hs.1.le)
     (show v ∈ Ico v (H.time i.succ) from ⟨le_rfl, hv.2⟩)
-  have heq := MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i) (p := p) hcross
+  have heq := EventData.MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i) (p := p) hcross
   rw [H.event_output i] at heq
   rw [heq] at hstep
   have htri := abs_sub_le
@@ -94,10 +65,8 @@ private theorem inv_max_scalar_sub_endpoint_le_on_time_window
   dsimp only [B, restrictFirst] at htail
   nlinarith
 
-/-- Scalar control along an existing trace from a derivative estimate only on its
-actual time interval, with no derivative demanded at surgery births or the horizon. -/
 theorem scalar_le_two_mul_of_time_local_derivative_control
-    {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
+    {H : EventData.ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} (hat : a ≤ t)
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) y)
@@ -146,9 +115,9 @@ theorem scalar_le_two_mul_of_time_local_derivative_control
       have hfun : (fun w => G.flow.scalar w y) =
           (fun w => metricScalarAt (H.stageMetric (H.activeStage t) w) y) := by
         funext w
-        change metricScalarAt (G.flow.base.metric w) y = _
+        change metricScalarAt (G.flow.metric w) y = _
         rw [H.closedPrefixAt_metric]
-      have hh := lipschitzOnWith_inv_max_scalar_Icc G.equation hM
+      have hh := G.equation.lipschitzOnWith_inv_max_scalar_Icc hM
         (a := c) (b := (t : ℝ)) (fun w hw => ⟨hbc.trans hw.1, hw.2⟩) y
         (fun w hw hRw => by
           have haw : (a : ℝ) ≤ w := hac.trans hw.1.le
@@ -195,7 +164,7 @@ theorem scalar_le_two_mul_of_time_local_derivative_control
       have hvdom : (v : ℝ) ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
         have hd := H.activeStage_mem v
         rw [← hi] at hd
-        simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hd
+        simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hd
       have hstep := inv_max_scalar_sub_endpoint_le_on_time_window A hM i hf hl hvdom
         (fun j hfj hjl w hw hvw hRw => by
           have haw : (a : ℝ) ≤ w := (show (a : ℝ) ≤ v from hav).trans hvw
@@ -204,12 +173,12 @@ theorem scalar_le_two_mul_of_time_local_derivative_control
           let wI : Icc (0 : ℝ) H.horizon := ⟨w, a.2.1.trans haw, hwt.trans t.2.2⟩
           have hactive : H.activeStage wI = j.castSucc :=
             (H.mem_stageDomain_iff wI j.castSucc).mp (by
-              simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
+              simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
                 (show w ∈ Ico (H.time j.castSucc) (H.time j.succ) from ⟨hw.1.le, hw.2⟩))
           have hb := hstageBound wI haw hwt j.castSucc hactive (hf.trans hfj)
             (j.castSucc_lt_succ.le.trans hjl) hw.1
             (hw.2.trans_le (H.time_le_horizon_at j.succ))
-          simp only [ObservedHistory.stageMetric_castSucc_apply] at hb
+          simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at hb
           exact hb hRw)
       have hab : (a : ℝ) ≤ H.time (H.activeStage t) :=
         (show (a : ℝ) ≤ v from hav).trans (hvdom.2.le.trans (H.time_strictMono.monotone hl))
@@ -220,7 +189,7 @@ theorem scalar_le_two_mul_of_time_local_derivative_control
         abs_of_nonneg (sub_nonneg.mpr (H.activeStage_time_le t))] at htop
       simp only [H.stageMetric_initial] at htop
       rw [hvalue_eq _ _ hi.symm (H.activeStage_mono hav) (H.activeStage_mono hvt)
-        hf (i.castSucc_lt_succ.le.trans hl) v, ObservedHistory.stageMetric_castSucc_apply]
+        hf (i.castSucc_lt_succ.le.trans hl) v, EventData.ObservedHistory.stageMetric_castSucc_apply]
       have htri := abs_sub_le
         ((max M ((H.event i).incoming.flow.scalar v
           (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl))))⁻¹)
@@ -238,11 +207,11 @@ theorem scalar_le_two_mul_of_time_local_derivative_control
         (H.activeStage_mono hat) le_rfl v, A.endpoint_eq]
       simpa only [Real.dist_eq, abs_sub_comm (v : ℝ) (t : ℝ),
         abs_of_nonneg (sub_nonneg.mpr (show (v : ℝ) ≤ t from hvt))] using hh
-  refine le_two_mul_of_abs_inv_max_sub_le hM hscalar hrec ?_
+  refine DifferentialGeometry.Analysis.Estimates.le_two_mul_of_abs_inv_max_sub_le hM hscalar hrec ?_
   have hav' : (a : ℝ) ≤ v := hav
   have hC : 0 ≤ (Ctime : ℝ) * M := mul_nonneg Ctime.coe_nonneg hM.le
   nlinarith
 
 end BackwardPointTrace
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

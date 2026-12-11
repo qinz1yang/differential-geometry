@@ -1,114 +1,34 @@
-import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
-import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.WeakForm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Basic
-import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Calculus.MeanValue
-open DifferentialGeometry.Analysis.Sobolev
+module
+
+public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.WeakForm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
+public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
+public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
+public import DifferentialGeometry.Analysis.ODE.Existence.StateCoerciveMass
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
+
+
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.PDE.RicciFlow
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal NNReal
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
+namespace DifferentialGeometry.Analysis.Parabolic
 
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-
-theorem exists_solution_of_coercive_mass_ode
-    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [CompleteSpace V]
-    {mass : ℝ → V →L[ℝ] V →L[ℝ] ℝ}
-    {resid : ℝ → V → (V →L[ℝ] ℝ)} {T c A : ℝ} {L : ℝ≥0}
-    (hT : 0 < T) (hc : 0 < c) (hA : 0 ≤ A)
-    (hmass : ContinuousOn mass (Icc (0 : ℝ) T))
-    (hcoer : ∀ t ∈ Icc (0 : ℝ) T, ∀ v : V,
-      c * ‖v‖ * ‖v‖ ≤ mass t v v)
-    (hlip : ∀ t ∈ Icc (0 : ℝ) T, LipschitzWith L (resid t))
-    (hcont : ∀ v : V, ContinuousOn (fun t => resid t v) (Icc (0 : ℝ) T))
-    (haff : ∀ t ∈ Icc (0 : ℝ) T, ∀ v : V,
-      ‖resid t v‖ ≤ A + (L : ℝ) * ‖v‖)
-    (v₀ : V) :
-    let hco : ∀ t ∈ Icc (0 : ℝ) T, IsCoercive (mass t) := fun t ht =>
-      ⟨c, hc, hcoer t ht⟩
-    ∃ γ : ℝ → V, γ 0 = v₀ ∧ ContinuousOn γ (Icc (0 : ℝ) T) ∧
-      ∀ t, (ht : t ∈ Ico (0 : ℝ) T) →
-        HasDerivWithinAt γ
-          ((hco t ⟨ht.1, le_of_lt ht.2⟩).sharpCLM (resid t (γ t)))
-          (Ici (0 : ℝ)) t := by
-  classical
-  dsimp only
-  let hco : ∀ t ∈ Icc (0 : ℝ) T, IsCoercive (mass t) := fun t ht =>
-    ⟨c, hc, hcoer t ht⟩
-  let cinv : ℝ≥0 := ⟨c⁻¹, inv_nonneg.mpr hc.le⟩
-  let K : ℝ≥0 := cinv * L
-  let f : ℝ → V → V := fun t v =>
-    if ht : t ∈ Icc (0 : ℝ) T then
-      (hco t ht).sharpCLM (resid t v)
-    else 0
-  have hsharp_norm : ∀ t (ht : t ∈ Icc (0 : ℝ) T),
-      ‖(hco t ht).sharpCLM‖ ≤ c⁻¹ := by
-    intro t ht
-    exact (hco t ht).sharpCLM_norm_le hc (hcoer t ht)
-  have hlip_f : ∀ t ∈ Icc (0 : ℝ) T, LipschitzWith K (f t) := by
-    intro t ht
-    have hsharp : LipschitzWith ‖(hco t ht).sharpCLM‖₊
-        (hco t ht).sharpCLM := (hco t ht).sharpCLM.lipschitzWith
-    have hcomp := hsharp.comp (hlip t ht)
-    have hnorm_nn : ‖(hco t ht).sharpCLM‖₊ ≤ cinv := by
-      exact_mod_cast hsharp_norm t ht
-    have hKL : ‖(hco t ht).sharpCLM‖₊ * L ≤ K := by
-      simpa only [K, mul_comm] using mul_le_mul_left hnorm_nn L
-    rw [show f t = (hco t ht).sharpCLM ∘ resid t by
-      funext v
-      simp only [f, dite_eq_left ht, Function.comp_apply]]
-    exact hcomp.weaken hKL
-  have hsharp_cont : Continuous
-      (fun t : Icc (0 : ℝ) T => (hco t t.2).sharpCLM) := by
-    exact IsCoercive.sharpCLM_cont_sub mass hmass hco
-  have hcont_f : ∀ v : V, ContinuousOn (fun t => f t v) (Icc (0 : ℝ) T) := by
-    intro v
-    rw [continuousOn_iff_continuous_domRestrict]
-    have hres : Continuous (fun t : Icc (0 : ℝ) T => resid t v) :=
-      (hcont v).domRestrict
-    have happ := hsharp_cont.clm_apply hres
-    convert happ using 1
-    ext t
-    simp only [f, Set.domRestrict_apply, dite_eq_left t.property]
-  have haff_f : ∀ t ∈ Icc (0 : ℝ) T, ∀ v : V,
-      ‖f t v‖ ≤ c⁻¹ * A + (K : ℝ) * ‖v‖ := by
-    intro t ht v
-    have hop := ContinuousLinearMap.le_opNorm
-      (hco t ht).sharpCLM (resid t v)
-    have hcnn : 0 ≤ c⁻¹ := inv_nonneg.mpr hc.le
-    calc
-      ‖f t v‖ = ‖(hco t ht).sharpCLM (resid t v)‖ := by
-        simp only [f, dite_eq_left ht]
-      _ ≤ ‖(hco t ht).sharpCLM‖ * ‖resid t v‖ := hop
-      _ ≤ c⁻¹ * (A + (L : ℝ) * ‖v‖) :=
-        mul_le_mul (hsharp_norm t ht) (haff t ht v) (norm_nonneg _) hcnn
-      _ = c⁻¹ * A + (K : ℝ) * ‖v‖ := by
-        simp only [K, NNReal.coe_mul]
-        rw [show (cinv : ℝ) = c⁻¹ from rfl, mul_add, mul_assoc]
-  have hA' : 0 ≤ c⁻¹ * A := mul_nonneg (inv_nonneg.mpr hc.le) hA
-  obtain ⟨γ, hγ0, hγcont, hγderiv⟩ :=
-    forward_solution_of_lipschitzWith_affineBound
-      (E := V) (f := f) hT hA' hlip_f hcont_f haff_f v₀
-  refine ⟨γ, hγ0, hγcont, ?_⟩
-  intro t ht
-  have ht' : t ∈ Icc (0 : ℝ) T := ⟨ht.1, le_of_lt ht.2⟩
-  simpa only [f, dite_eq_left ht'] using hγderiv t ht
 
 theorem exists_ballRetraction_lipschitz_continuous_affine_bound
     {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -149,7 +69,7 @@ theorem exists_ballRetraction_lipschitz_continuous_affine_bound
   have hballLip : ∀ t ∈ Icc (0 : ℝ) T,
       LipschitzOnWith D (F t) (Metric.closedBall (0 : V) R) := by
     intro t ht
-    exact (convex_closedBall (0 : V) R).lipschitzOnWith_of_nnnorm_fderiv_le
+    exact (convex_closedBall (0 : V) R).lipschitzOnWith_of_nnNorm_fderiv_le
       (fun v hv => hdiff t ht v hv) (hDbound t ht)
   have hret : LipschitzWith 2 (ballRetraction (X := V) R) :=
     lipschitzWith_ballRetraction hR
@@ -259,7 +179,7 @@ noncomputable def harmonicMapFlowFiniteDimensionalForm
     (fun a u v => by
       simp only [map_smul, harmonicMapFlowWeak_smul_right, smul_eq_mul])).toContinuousBilinearMap
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 @[simp] theorem harmonicMapFlowFiniteDimensionalForm_apply
     (q h : SmoothRiemannianMetric I M)
     (J : V →ₗ[ℝ] SmoothCcTensor q 0 1) (u v : V) :
@@ -272,7 +192,7 @@ theorem harmonicMapFlowFiniteDimensionalMass_continuousOn
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M) {K : Set ℝ} (hK : IsCompact K)
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (J : V →ₗ[ℝ] SmoothCcTensor q 0 1) :
     ContinuousOn (fun t => harmonicMapFlowFiniteDimensionalMass (I := I) (M := M) q (g t) J) K := by
@@ -336,7 +256,7 @@ theorem harmonicMapFlowFiniteDimensionalSharp_continuousOn
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M) {K : Set ℝ} (hK : IsCompact K)
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (C : ℝ≥0∞) (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
     (hvol : ∀ t ∈ K, riemannianVolumeMeasure (I := I) (M := M) q ≤
@@ -360,7 +280,7 @@ theorem exists_harmonic_map_flow_finite_dimensional_solution
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T)
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (Icc (0 : ℝ) T ×ˢ
         (trivializationAt E (TangentSpace I) x₀).baseSet))
     (C : ℝ≥0∞) (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
@@ -395,42 +315,42 @@ theorem exists_harmonic_map_flow_finite_dimensional_solution
     exact harmonicMapFlowFiniteDimensionalMass_lower (I := I) (M := M)
       q (g t) C hC0 hCtop (hvol t ht) J horth v
   simpa only [mass] using
-    (exists_solution_of_coercive_mass_ode (mass := mass) (resid := resid) hT (inv_pos.mpr hCr)
+    (coerciveMassODE_exists (mass := mass) (resid := resid) hT (inv_pos.mpr hCr)
       hA hmass hcoer hlip hres_cont haff v₀)
 
 end FiniteHilbert
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 omit [BoundarylessManifold I M] in
 theorem harmonic_map_flow_spectral_eigenvectors_orthonormal
     (q : SmoothRiemannianMetric I M) :
     Orthonormal ℝ
-      (fun i : TensorEigenIdx (I := I) (M := M) q 0 1 =>
+      (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 1 =>
         eigenvectorSmooth (I := I) (M := M) q 0 1 i) := by
   classical
   rw [orthonormal_iff_ite]
   intro i j
-  rw [← DifferentialGeometry.Integral.L2.SmoothCcTensor.inner_toL2,
+  rw [← DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.inner_toL2,
     show SmoothCcTensor.toL2
         (eigenvectorSmooth (I := I) (M := M) q 0 1 i) =
           (eigenvectorSmooth (I := I) (M := M) q 0 1 i :
-            TensorL2 0 1 q) from rfl,
+            Integration.L2.Hilbert.TensorL2 0 1 q) from rfl,
     show SmoothCcTensor.toL2
         (eigenvectorSmooth (I := I) (M := M) q 0 1 j) =
           (eigenvectorSmooth (I := I) (M := M) q 0 1 j :
-            TensorL2 0 1 q) from rfl,
+            Integration.L2.Hilbert.TensorL2 0 1 q) from rfl,
     eigenvectorSmooth_toL2 (I := I) (M := M) q 0 1 i,
     eigenvectorSmooth_toL2 (I := I) (M := M) q 0 1 j]
   have horth :=
-    (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
+    (Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 1)).orthonormal
   rw [orthonormal_iff_ite] at horth
-  simpa only [tensorResolventHilbertEigenbasisSigma_apply] using horth i j
+  simpa only [Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma_apply] using horth i j
 
 noncomputable def harmonicMapFlowSpectralInclusion
     (q : SmoothRiemannianMetric I M)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) q 0 1)) :
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 1)) :
     EuclideanSpace ℝ {i // i ∈ S} →ₗ[ℝ] SmoothCcTensor q 0 1 where
   toFun u := ∑ j : {i // i ∈ S},
     u j • eigenvectorSmooth (I := I) (M := M) q 0 1 j.1
@@ -444,7 +364,7 @@ noncomputable def harmonicMapFlowSpectralInclusion
 omit [BoundarylessManifold I M] in
 @[simp] theorem harmonicMapFlowSpectralInclusion_apply
     (q : SmoothRiemannianMetric I M)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) q 0 1))
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 1))
     (u : EuclideanSpace ℝ {i // i ∈ S}) :
     harmonicMapFlowSpectralInclusion (I := I) (M := M) q S u =
       ∑ j : {i // i ∈ S},
@@ -453,7 +373,7 @@ omit [BoundarylessManifold I M] in
 omit [BoundarylessManifold I M] in
 theorem harmonicMapFlowSpectralInclusion_mass_self_eq_norm_sq
     (q : SmoothRiemannianMetric I M)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) q 0 1))
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 1))
     (u : EuclideanSpace ℝ {i // i ∈ S}) :
     harmonicMapFlowMass (I := I) (M := M) q q
         (harmonicMapFlowSpectralInclusion (I := I) (M := M) q S u)
@@ -480,14 +400,14 @@ theorem exists_harmonic_map_flow_spectral_solution
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T)
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
       (Icc (0 : ℝ) T ×ˢ
         (trivializationAt E (TangentSpace I) x₀).baseSet))
     (C : ℝ≥0∞) (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
       riemannianVolumeMeasure (I := I) (M := M) q ≤
         C • riemannianVolumeMeasure (I := I) (M := M) (g t))
-    (S : Finset (TensorEigenIdx (I := I) (M := M) q 0 1))
+    (S : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 1))
     (resid : ℝ → EuclideanSpace ℝ {i // i ∈ S} →
       (EuclideanSpace ℝ {i // i ∈ S} →L[ℝ] ℝ))
     {A : ℝ} {L : ℝ≥0} (hA : 0 ≤ A)
@@ -513,6 +433,6 @@ theorem exists_harmonic_map_flow_spectral_solution
     (harmonicMapFlowSpectralInclusion_mass_self_eq_norm_sq (I := I) (M := M) q S)
     resid hA hlip hres_cont haff v₀
 
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.Analysis.Parabolic
 
 end

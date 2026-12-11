@@ -6,7 +6,11 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.SkeletonLocal
+module
+
+public import DifferentialGeometry.External.Schoenflies.SkeletonLocal
+
+@[expose] public section
 
 /-!
 # The sector decomposition of a local disk, and the branches that cut it

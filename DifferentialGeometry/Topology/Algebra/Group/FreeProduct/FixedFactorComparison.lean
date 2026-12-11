@@ -1,10 +1,16 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.InheritedFreeFactor
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
+module
+
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteKurosh
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.InheritedFreeFactor
+
+public section
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 universe u
-namespace GC.Group
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 open GraphCoveringTheory.Kurosh
 
 theorem finite_freeFactor_equiv_fixed_factor {ι : Type} (F : ι → Type u)
@@ -61,4 +67,4 @@ theorem fg_finite_freeFactor_order_bound (X : Type u) [Group X] [Group.FG X] :
       IsFreeFactor A X → Nat.card A ≤ N :=
   exists_finite_freeFactor_order_bound (finiteIndecomposablePresentation_of_fg X)
 
-end GC.Group
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

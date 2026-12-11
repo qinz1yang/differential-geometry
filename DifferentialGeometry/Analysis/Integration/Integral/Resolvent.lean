@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+
+public section
 
 set_option autoImplicit false
 

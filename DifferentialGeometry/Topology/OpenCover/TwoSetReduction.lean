@@ -1,6 +1,10 @@
-import Mathlib.Data.Finset.Union
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Data.Set.Lattice.Indexed
+module
+
+public import Mathlib.Data.Finset.Union
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Data.Set.Lattice.Indexed
+
+public section
 
 namespace DifferentialGeometry.Topology
 

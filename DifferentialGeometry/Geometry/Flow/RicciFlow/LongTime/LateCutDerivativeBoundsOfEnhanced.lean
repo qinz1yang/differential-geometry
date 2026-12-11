@@ -1,0 +1,153 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWindowProperties
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalSliceScalarRatioBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCurvatureDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFrontSlice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalTracedRegions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionFromNoCapWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WiringK
+
+public section
+section LateCutFamilyEventualDerivativeBounds
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter TopologicalSpace Manifold
+open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.LongTime
+open scoped Manifold ContDiff Topology ENNReal NNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+universe u
+
+theorem lateCutFamily_hasEventualDerivativeBounds_of_canonicalNeckSupplies {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
+    (hadm : hasAnalyticAdmissibility F δ)
+    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (slices : ℕ → RegularSlice F.observation)
+    (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
+    (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
+    (Hp : AnalyticSurgeryProfile F δ)
+    (hP1 : hasLinkedCanonicalWindows Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hP4 : hasExplicitConeToleranceBound Hp)
+    (hP6 : hasLateCanonicalNeighbourhoods Hp) (hP5 : hasEventuallyLinkedCanonicalWindows Hp)
+    (hcompat : compatibleUpgradedCapRecords Hp)
+    (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
+      ∀ x : s.stage.Carrier,
+      ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+        W.capTubeHasNeckChart Hp.epsilon ∧
+        ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
+          ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
+            (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U)),
+            IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric s.time = s.metric.restrictOpen U ∧
+            Nonempty (StrongNeck S (Analysis.TimeInterval.RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time))
+    (hprof : Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧
+      2 ≤ Hp.parameters.modelOrder ∧ DifferentialGeometry.Geometry.Neck.transitionEnd + 1 ≤ Hp.parameters.modelRadius)
+    (heps : 13000 * (13000 * Hp.epsilon) ≤
+      min (Geometry.Neck.neckModelTolerance ((1 / 4000000 : ℝ) / 26000)) (((1 / 4000000 : ℝ) / 26000) / 64))
+    (hRFCa : ∀ (s : RegularSlice F.observation) (pp : CutoffParameters),
+      pp.delta = Hp.parameters.delta → pp.neckRadius = Hp.parameters.neckRadius →
+      pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < pp.modelRadius → pp.modelAccuracy ≤ 3 / 4 →
+      4 ≤ pp.modelOrder →
+      ∀ (i : Fin (sliceHistory F s).eventCount)
+        (R : GeometricCutoffRecord (sliceHistory F s).toHistory i pp),
+        (∀ b, LongTime.linkedCanonicalWindow (R.static b)) →
+        ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event i).oldOutput),
+          ∃ (b : ((sliceHistory F s).toHistory.event i).RetainedBoundaryIndex)
+            (c : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 ∧
+              (R.static b).inclusion ((R.static b).witness.retained c) = y)
+    (hCapWin : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tc εc : ℝ), 0 < εc ∧
+      ∀ s : RegularSlice F.observation, Tc ≤ s.time → ∀ T₀ : ℝ, Tc ≤ T₀ → T₀ ≤ s.time →
+      ∀ (pp : CutoffParameters)
+        (records : ∀ i : Fin (sliceHistory F s).eventCount,
+          T₀ - θ ≤ (sliceHistory F s).time i.succ →
+          GeometricCutoffRecord (sliceHistory F s).toHistory i pp),
+        pp.delta = Hp.parameters.delta → pp.neckRadius = Hp.parameters.neckRadius →
+        pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
+        32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
+        pp.modelAccuracy ≤ εc → 4 ≤ pp.modelOrder →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
+      ∀ (j : Fin (sliceHistory F s).eventCount)
+        (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
+        (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
+        ∃ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
+          ((records j hj).static b).window x =
+            ((records j hj).static b).inclusion (((records j hj).static b).witness.cap z))
+    : L.hasEventualDerivativeBounds := by
+  classical
+  have hKL82 := quarter_ball_scalar_and_volume_bound.{u}
+  have hG2c := exists_tracedRegion_of_regularSlice Hp hdec hP2 hprof
+  have hFront := LongTime.hFront Hp hRFCa
+  have hZT := LongTime.isTracedRegion_of_no_cap_window_at_high_scalar Hp Ctime hP2 hFront hCapWin
+  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
+  have hKcap := LongTime.hKcap Hp hdec hP3 hcompat Ctime hP2
+  have hKL70 := no_normalized_scalar_blowup_of_not_cap_point Hp hKcap Ctime hP2 hP5 heps
+  have hcore := exists_metricScalarAt_bound_of_recentred_witness Hp (capPtU Hp hKcap) hStrong hKL70
+  have hcap := hcap_U Hp hKcap
+  have hKcan := hKcan_of_branchesA Hp (capPtU Hp hKcap) hcore hcap
+  have hZ0 := micro_zero_order_doubled Hp (micro_low_scalar_point Hp) hKcan
+  have hpt := pointwise_curvature_derivative_bound_of_cap_or_trace Hp hP5 Ctime hP2 hZ0
+    (fun Ctime' hP2' => by
+      obtain ⟨θ, hθ, h⟩ := pointwise_curvature_derivative_bound_of_capWindow_scalar_bound Hp hdec hP3 hcompat Ctime' hP2'
+      refine ⟨θ, hθ, fun Dcap C0 hD hC0 K' => ?_⟩
+      obtain ⟨B, T, hBT⟩ := h Dcap C0 hD hC0 K'
+      exact ⟨B, T, fun s hs T₀ h1 h2 pp rec h3 h4 h5 h6 h7 h8 y ρ hρ hZ0' hcap k hk =>
+        hBT s hs T₀ h1 h2 pp rec ⟨h3, h4, h5, h6, h7, h8⟩ y ρ hρ hZ0' hcap k hk⟩) hZT
+  exact late_derivative_tests_of_flow_of_supplies_K F K δ hadm hdec slices htimes L
+    Hp hP1 Ctime hP2 hP3 hP4 hP6 hG2
+    (fun _ _ _ => microWholeBallK_of_pointwise Hp hpt K)
+
+end DifferentialGeometry.RicciFlow.LongTime
+end
+end LateCutFamilyEventualDerivativeBounds
+
+set_option autoImplicit false
+
+noncomputable section
+
+open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+theorem late_derivative_tests_of_flow_of_enhanced {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
+    (hadm : LongTime.hasEnhancedAdmissibilityFull F δ)
+    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (slices : ℕ → RegularSlice F.observation)
+    (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
+    (L : LateCutFamily F K slices) : L.hasEventualDerivativeBounds := by
+  have hadm' : hasAnalyticAdmissibility F δ := hasAnalyticAdmissibility_of_full hadm
+  obtain ⟨E⟩ := hadm
+  exact LongTime.lateCutFamily_hasEventualDerivativeBounds_of_canonicalNeckSupplies (F := F) (K := K) (δ := δ) (hadm := hadm')
+    (hdec := hdec) (slices := slices) (htimes := htimes) (L := L)
+    (Hp := E.toAnalyticSurgeryProfile)
+    (hP1 := hasLinkedCanonicalWindows_of_linkedWindows _ E.linked_windows) (Ctime := E.Ctime)
+    (hP2 := hasUniformScalarTimeDerivativeBound_of_supply _ _ E.time_derivative) (hP3 := allOrderCanonicalCollarWitnesses_of_collarWindowSupply _ E.collar_window)
+    (hP4 := explicitConeToleranceBound_of_coneEpsilonSupply _ E.epsilon_cone) (hP6 := hasLateCanonicalNeighbourhoods_of_largerBallSupply _ E.larger_ball_canonical)
+    (hP5 := lateLinkedRecords_of_supply _ E.late_linked_records)
+    (hcompat := compatibleUpgradedCapRecords_of_supply _ E.compatible_cap_records)
+    (hStrong := strongCanonicalWitnesses_of_supply _ E.strong) (hprof := modelConstraints_of_profile _ E.model_constraints)
+    (heps := epsilonBound_of_coneEpsilonSupply _ E.epsilon_cone) (hRFCa := frontierCollarClause_of_fullSupply _ E.frontier_collar_full)
+    (hCapWin := capWindowClause_of_profile _)
+
+end DifferentialGeometry.RicciFlow.LongTime

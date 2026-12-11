@@ -1,11 +1,16 @@
-import Mathlib.Topology.Covering.Quotient
-import Mathlib.Topology.Homotopy.Lifting
+module
+
+public import Mathlib.Topology.Covering.Quotient
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open scoped Topology
+open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry
 
@@ -260,5 +265,86 @@ theorem coveringDeckGroupQuotientHomeomorph_apply
     {p : E → X} (hp : IsCoveringMap p) (hsurj : Function.Surjective p) (e : E) :
     coveringDeckGroupQuotientHomeomorph hp hsurj (Quotient.mk'' e) = p e := by
   exact (isQuotientCoveringMap_coveringDeckGroup hp hsurj).orbitRelQuotientHomeomorph_apply e
+
+theorem isometry_of_comp_eq_of_localPullMetric
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M]
+    {g : SmoothRiemannianMetric J M} {h : SmoothRiemannianMetric I N}
+    {pi : N → M} (hlocal : IsLocalDiffeomorph I J ∞ pi)
+    (hpull : localPullMetric g pi hlocal = h)
+    (tau : Diffeomorph I I N N ∞)
+    (hcomp : pi ∘ (tau : N → N) = pi) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h tau = h := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, ← hpull,
+    localPullMetric_inner, localPullMetric_inner]
+  have hproj : pi (tau x) = pi x := congrFun hcomp x
+  rw [← hproj]
+  have hderiv : mfderiv I J pi (tau x) ∘L mfderiv I I (tau : N → N) x =
+      mfderiv I J pi x := by
+    have h' := mfderiv_comp x
+      (hlocal.contMDiff.mdifferentiableAt (by simp))
+      (tau.contMDiff.mdifferentiableAt (by simp))
+    rw [hcomp] at h'
+    exact h'.symm
+  have hv := congrArg (fun L => L v) hderiv
+  have hw := congrArg (fun L => L w) hderiv
+  simp only [ContinuousLinearMap.comp_apply] at hv hw
+  rw [hv, hw]
+
+theorem coveringDeckGroup_isometry
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M]
+    {g : SmoothRiemannianMetric J M} {h : SmoothRiemannianMetric I N}
+    {pi : N → M}
+    (hlocal : IsLocalDiffeomorph I J ∞ pi)
+    (hpull : localPullMetric g pi hlocal = h)
+    (gamma : coveringDeckGroup pi) (tau : Diffeomorph I I N N ∞)
+    (htau : ∀ x, tau x = gamma • x) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric h tau = h := by
+  apply isometry_of_comp_eq_of_localPullMetric hlocal hpull tau
+  funext x
+  rw [Function.comp_apply, htau x]
+  exact coveringDeckGroup_map gamma x
+
+theorem coveringDeckGroup_isometry_cross
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M]
+    {g : SmoothRiemannianMetric J M} {h : SmoothRiemannianMetric I N}
+    {pi : N → M}
+    (hlocal : IsLocalDiffeomorph I J ∞ pi)
+    (hpull : localPullMetric g pi hlocal = h)
+    (gamma : coveringDeckGroup pi) (tau : Diffeomorph I I N N ∞)
+    (htau : ∀ x, tau x = gamma • x) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h tau = h := by
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+  exact coveringDeckGroup_isometry hlocal hpull gamma tau htau
+
+theorem coveringDeckGroup_comp_eq
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
+    {M : Type*}
+    {pi : N → M} {Φ : ContMDiffMap I (modelWithCornersSelf ℝ ℝ) N ℝ ∞} {f : M → ℝ}
+    (hΦ : ∀ x, Φ x = f (pi x)) (gamma : coveringDeckGroup pi)
+    (tau : Diffeomorph I I N N ∞) (htau : ∀ x, tau x = gamma • x) :
+    Φ.comp tau.toContMDiffMap = Φ := by
+  apply ContMDiffMap.ext
+  intro x
+  change Φ (tau x) = Φ x
+  rw [htau x, hΦ, hΦ, coveringDeckGroup_map gamma x]
 
 end DifferentialGeometry

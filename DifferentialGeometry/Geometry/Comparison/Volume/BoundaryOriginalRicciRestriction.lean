@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+
+public section
 
 set_option autoImplicit false
 
@@ -8,10 +12,10 @@ noncomputable section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.CovariantDerivative
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -141,4 +145,44 @@ theorem boundaryOriginal_metricRicciAt_eq_restricted_ricciTensor
     _ = ricciTensor (g.restrictOpen (I := I) U) x v w :=
       metricRicciAt_apply_eq_ricciTensor (g.restrictOpen (I := I) U) x v w
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
+
+noncomputable section
+
+namespace DifferentialGeometry.Geometry.Comparison.Volume
+
+open DifferentialGeometry.Geometry.Curvature
+open scoped Manifold ContDiff
+
+theorem boundaryOriginal_metricRicciLower_restrictOpen
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I (∞ : WithTop ℕ∞) M] [T2Space M]
+    (g : SmoothRiemannianMetric I M) (p : M) (κ L : ℝ)
+    (U : TopologicalSpace.Opens M) [T2Space U] [IsManifold I 1 U]
+    [BoundarylessManifold I U]
+    (hRic : ∀ (x : U) (z : TangentSpace I x),
+      DifferentialGeometry.riemannianEDistOf g p (x : M) < ENNReal.ofReal L →
+      -2 * κ ^ 2 * g.inner (x : M)
+        (mfderiv I I (Subtype.val : U → M) x z)
+        (mfderiv I I (Subtype.val : U → M) x z) ≤
+        metricRicciAt (I := I) g (x : M)
+          (vec2 (mfderiv I I (Subtype.val : U → M) x z)
+            (mfderiv I I (Subtype.val : U → M) x z))) :
+    ∀ (x : U) (z : TangentSpace I x),
+      DifferentialGeometry.riemannianEDistOf g p (x : M) < ENNReal.ofReal L →
+      -2 * κ ^ 2 * (g.restrictOpen (I := I) U).inner x z z ≤
+        ricciTensor (g.restrictOpen (I := I) U) x z z := by
+  intro x z hx
+  have h := hRic x z hx
+  rw [boundaryOriginal_metricRicciAt_eq_restricted_ricciTensor (I := I) g U x z z] at h
+  simp only [mfderiv_subtype_val_apply] at h
+  have hinner := SmoothRiemannianMetric.restrictOpen_inner (I := I) g U x z z
+  rw [← hinner] at h
+  exact h
+
+end DifferentialGeometry.Geometry.Comparison.Volume
+
+end

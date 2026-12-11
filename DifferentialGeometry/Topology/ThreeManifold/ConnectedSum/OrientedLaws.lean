@@ -1,10 +1,34 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Commutative
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedTransport
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLaws
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChart.NonemptyInterior
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Commutative
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedTransport
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Convex.Contractible
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Separation.GDelta
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,12 +40,6 @@ open DifferentialGeometry.Topology.Manifold
 namespace DifferentialGeometry.Topology
 
 universe u v
-
-private theorem orientation_map_eq_self_of_refl {A : Type*} [AddCommGroup A] [Module ℝ A]
-    (e : A ≃ₗ[ℝ] A) (o : Orientation ℝ A (Fin 3)) (h : e = LinearEquiv.refl ℝ A) :
-    Orientation.map (Fin 3) e o = o := by
-  rw [h, Orientation.map_refl]
-  rfl
 
 theorem connectedSumCommDiffeomorph_preservesOrientation
     (M : ConnectedClosedOrientedManifold.{u} 3) (N : ConnectedClosedOrientedManifold.{v} 3) :
@@ -44,7 +62,7 @@ theorem connectedSumCommDiffeomorph_preservesOrientation
     IsLocalDiffeomorph.diffeomorphOfBijective (commHomeomorph_isLocalDiffeomorph M N)
       (ConnectedSumQuotient.commHomeomorph c d a.1.toHomeomorph).bijective
   change F.preservesOrientation O O'
-  obtain ⟨x⟩ := ConnectedSumUnit.nonempty_chart_interior (orientedBallChart M)
+  obtain ⟨x⟩ := BallChart.nonempty_interior (orientedBallChart M).toBallChart
   let IL := ConnectedSumQuotient.interiorLeft c d a.1
   let IR := ConnectedSumQuotient.interiorRight d c a.1
   have hcomp : (F ∘ IL) = IR := by
@@ -109,7 +127,7 @@ theorem connectedSumCommutative_holds : connectedSumCommutative.{u} :=
   fun M N => ⟨connectedSumCommDiffeomorph M N,
     connectedSumCommDiffeomorph_preservesOrientation M N⟩
 
-namespace ConnectedSumUnit
+namespace ThreeManifold.ConnectedSum
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
 variable {c : OrientedBallChart M.toClosedOrientedManifold}
@@ -143,7 +161,7 @@ theorem quotientMap_preservesOrientation (F : UnitFilling c d a) (hcollar : Ball
     IsLocalDiffeomorph.diffeomorphOfBijective (isLocalDiffeomorph_quotientMap F hcollar hS)
       (quotientMap_bijective F)
   change Φ.preservesOrientation O M.orientation
-  obtain ⟨x⟩ := ConnectedSumUnit.nonempty_chart_interior c
+  obtain ⟨x⟩ := BallChart.nonempty_interior c.toBallChart
   let IL := ConnectedSumQuotient.interiorLeft c.toBallChart d.toBallChart a.1
   have hcomp : (Φ ∘ IL) = (Subtype.val : c.toBallChart.interior → M.Carrier) := by
     funext y
@@ -186,8 +204,13 @@ theorem quotientMap_preservesOrientation (F : UnitFilling c d a) (hcollar : Ball
     have hself : Orientation.map (Fin 3) (eA.trans eB)
         (M.orientation.orientation (x : M.Carrier))
         = M.orientation.orientation (x : M.Carrier) :=
-      orientation_map_eq_self_of_refl (eA.trans eB)
-        (M.orientation.orientation (x : M.Carrier)) hlin
+      (by
+        have hrefl : Orientation.map (Fin 3)
+            (LinearEquiv.refl ℝ (TangentSpace (𝓡 3) (x : M.Carrier)))
+            (M.orientation.orientation (x : M.Carrier)) = M.orientation.orientation (x : M.Carrier) := by
+          rw [Orientation.map_refl]
+          rfl
+        exact hlin ▸ hrefl)
     have hpt : M.orientation.orientation (x : M.Carrier)
         = M.orientation.orientation (Φ (IL x)) := rfl
     exact hAeq.trans (hself.trans hpt)
@@ -204,9 +227,9 @@ theorem nonempty_orientedDiffeomorph_of_unitFilling (F : UnitFilling c d a)
   exact ⟨⟨IsLocalDiffeomorph.diffeomorphOfBijective (isLocalDiffeomorph_quotientMap F hcollar hS)
     (quotientMap_bijective F), quotientMap_preservesOrientation F hcollar hS⟩⟩
 
-end ConnectedSumUnit
+end ThreeManifold.ConnectedSum
 
-open _root_.OrientationAssembly
+open DifferentialGeometry.Topology.ThreeManifold.ConnectedSum
 
 theorem nonempty_orientedDiffeomorph_connectedSum_sphere_right_iso
     (X : ConnectedClosedOrientedManifold.{u} 3) (P : SphereUnitFilling.S3)
@@ -220,11 +243,11 @@ theorem nonempty_orientedDiffeomorph_connectedSum_sphere_right_iso
   obtain ⟨d, hd⟩ := h
   let c := orientedBallChart X
   let d' := orientedBallChart standardThreeSphereLift.{u}
-  obtain ⟨e₁⟩ := ConnectedSumUnit.nonempty_orientedDiffeomorph_of_unitFilling
+  obtain ⟨e₁⟩ := ThreeManifold.ConnectedSum.nonempty_orientedDiffeomorph_of_unitFilling
     (M := X) (c := c) (d := d) (a := boundaryAttachment)
-    (ConnectedSumUnit.unitFillingOfSphereChartIso A P d hd c)
-    (ConnectedSumUnit.ballComplementCollar_unitFillingOfSphereChartIso A P d hd c)
-    (ConnectedSumUnit.ballComplementSmooth_unitFillingOfSphereChartIso A P d hd c)
+    (ThreeManifold.ConnectedSum.unitFillingOfSphereChartIso A P d hd c)
+    (ThreeManifold.ConnectedSum.ballComplementCollar_unitFillingOfSphereChartIso A P d hd c)
+    (ThreeManifold.ConnectedSum.ballComplementSmooth_unitFillingOfSphereChartIso A P d hd c)
   obtain ⟨Ψ, hΨo, hΨ⟩ := orientedBallChartTransport_of_ballChartTransport
     d d' (connectedBallChartTransport_holds standardThreeSphereLift.{u} d d')
   obtain ⟨e₂⟩ := csTransport_diffeomorph_preservesOrientation c c d d' boundaryAttachment
@@ -247,9 +270,9 @@ theorem nonempty_orientedDiffeomorph_connectedSum_sphere_right_unit
       (reindexManifoldOrientation (𝓡 3) csIdx standardThreeSphere.orientation)
   let oF : SmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) SphereUnitFilling.E3 :=
     pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3)
-      (fun u => SphereUnitFilling.sphereChartPartialIso A₁ P u)
-      (SphereUnitFilling.contMDiff_sphereChartPartialIso A₁ P)
-      (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₁ P) oSph
+      (fun u => ThreeManifold.ConnectedSum.sphereChartPartialIso A₁ P u)
+      (ThreeManifold.ConnectedSum.contMDiff_sphereChartPartialIso A₁ P)
+      (ThreeManifold.ConnectedSum.bijective_mfderiv_sphereChartPartialIso A₁ P) oSph
   let oE : SmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) SphereUnitFilling.E3 :=
     euclideanSmoothOrientation SphereUnitFilling.E3 stdOrientationModel
   rcases smoothOrientation_eq_or_eq_neg 𝓘(ℝ, SphereUnitFilling.E3) oF oE 0 with hcase | hcase
@@ -295,22 +318,22 @@ theorem nonempty_orientedDiffeomorph_connectedSum_sphere_right_unit
       rw [hD]
       exact tangentOrientationEquiv_negLinearEquiv stdOrientationModel
     have h₂ : pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3)
-        (fun u => SphereUnitFilling.sphereChartPartialIso A₂ P u)
-        (SphereUnitFilling.contMDiff_sphereChartPartialIso A₂ P)
-        (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₂ P) oSph = oE := by
+        (fun u => ThreeManifold.ConnectedSum.sphereChartPartialIso A₂ P u)
+        (ThreeManifold.ConnectedSum.contMDiff_sphereChartPartialIso A₂ P)
+        (ThreeManifold.ConnectedSum.bijective_mfderiv_sphereChartPartialIso A₂ P) oSph = oE := by
       refine Subtype.ext (funext (fun x => ?_))
       have hcomp := pullbackSmoothOrientation_comp_apply 𝓘(ℝ, SphereUnitFilling.E3)
         𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3) (fun u : SphereUnitFilling.E3 => A₂ u)
-        (fun v : SphereUnitFilling.E3 => SphereUnitFilling.sphereChartPartialIso A₁ P v)
-        hA₂ (SphereUnitFilling.contMDiff_sphereChartPartialIso A₁ P) hbA₂
-        (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₁ P)
-        (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₂ P) oSph x
-      erw [hcomp]
-      have hinner : pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3)
-          (fun v : SphereUnitFilling.E3 => SphereUnitFilling.sphereChartPartialIso A₁ P v)
-          (SphereUnitFilling.contMDiff_sphereChartPartialIso A₁ P)
-          (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₁ P) oSph = oF := rfl
-      rw [hinner, hneg, hApull]
+        (fun v : SphereUnitFilling.E3 => ThreeManifold.ConnectedSum.sphereChartPartialIso A₁ P v)
+        hA₂ (ThreeManifold.ConnectedSum.contMDiff_sphereChartPartialIso A₁ P) hbA₂
+        (ThreeManifold.ConnectedSum.bijective_mfderiv_sphereChartPartialIso A₁ P)
+        (ThreeManifold.ConnectedSum.bijective_mfderiv_sphereChartPartialIso A₂ P) oSph x
+      have hpull : pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3)
+          𝓘(ℝ, SphereUnitFilling.E3) (fun u => A₂ u) hA₂ hbA₂ oF = oE :=
+        (congrArg (pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3)
+          𝓘(ℝ, SphereUnitFilling.E3) (fun u => A₂ u) hA₂ hbA₂) hneg).trans hApull
+      exact hcomp.trans (congrArg (fun o : SmoothOrientation
+        𝓘(ℝ, SphereUnitFilling.E3) SphereUnitFilling.E3 => o.1 x) hpull)
     refine nonempty_orientedDiffeomorph_connectedSum_sphere_right_iso X P A₂
       ⟨orientedBallChartLiftIso A₂ P h₂, ?_⟩
     intro u

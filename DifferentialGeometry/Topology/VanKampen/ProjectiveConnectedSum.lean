@@ -3,10 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Algebra.Group.TwoElementFreeProduct
-import DifferentialGeometry.Topology.FundamentalGroup.RealProjective
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSum
-import DifferentialGeometry.Topology.VanKampen.HomotopyEquivalentFreeProductCover
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.RealProjective
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSum
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -31,7 +33,6 @@ noncomputable def projectiveConnectedSumSourceEquivTwoElementCoprod :
     (boolCoprodFamily TwoElementGroup TwoElementGroup)
     projectiveConnectedSumFactorEquiv).trans
       (coprodIBoolEquivCoprod TwoElementGroup TwoElementGroup)
-
 
 theorem projectiveConnectedSumSourceEquivTwoElementCoprod_of_left
     (g : FundamentalGroup RealProjectiveThree realProjectiveThreeBasepoint) :
@@ -74,7 +75,6 @@ theorem projectiveConnectedSumSourceEquivTwoElementCoprod_of_left
           (boolCoprodFamily TwoElementGroup TwoElementGroup)
           projectiveConnectedSumFactorEquiv false) g]
   rfl
-
 
 theorem projectiveConnectedSumSourceEquivTwoElementCoprod_of_right
     (g : FundamentalGroup RealProjectiveThree realProjectiveThreeBasepoint) :
@@ -126,7 +126,6 @@ noncomputable def fundamentalGroupProjectiveConnectedSumEquiv
     FundamentalGroup X x₀ ≃* Monoid.Coprod TwoElementGroup TwoElementGroup :=
   connectedSumEquiv.symm.trans projectiveConnectedSumSourceEquivTwoElementCoprod
 
-
 theorem infinite_fundamentalGroup_projectiveConnectedSum
     {X : Type*} [TopologicalSpace X] (x₀ : X)
     (connectedSumEquiv :
@@ -138,31 +137,22 @@ theorem infinite_fundamentalGroup_projectiveConnectedSum
 
 end DifferentialGeometry.Topology.VanKampen
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 open DifferentialGeometry.Algebra.Group
 open DifferentialGeometry.Topology.VanKampen
 
 structure ProjectiveConnectedSumPresentation where
-
   left : BasedConnectedClosedSmoothThreeManifold
-
   right : BasedConnectedClosedSmoothThreeManifold
-
   result : BasedConnectedClosedSmoothThreeManifold
-
   leftHomeomorph : left ≃ₜ DifferentialGeometry.Topology.RealProjectiveThree
-
   leftHomeomorph_basepoint :
     leftHomeomorph left.basepoint = DifferentialGeometry.Topology.realProjectiveThreeBasepoint
-
   rightHomeomorph : right ≃ₜ DifferentialGeometry.Topology.RealProjectiveThree
-
   rightHomeomorph_basepoint :
     rightHomeomorph right.basepoint = DifferentialGeometry.Topology.realProjectiveThreeBasepoint
-
   step : ConnectedSumStep left right result
-
 
 noncomputable def ProjectiveConnectedSumPresentation.leftFundamentalGroupEquiv
     (p : ProjectiveConnectedSumPresentation) :
@@ -173,7 +163,6 @@ noncomputable def ProjectiveConnectedSumPresentation.leftFundamentalGroupEquiv
     p.leftHomeomorph.toHomotopyEquiv p.left.basepoint
       DifferentialGeometry.Topology.realProjectiveThreeBasepoint
       p.leftHomeomorph_basepoint).symm
-
 
 noncomputable def ProjectiveConnectedSumPresentation.rightFundamentalGroupEquiv
     (p : ProjectiveConnectedSumPresentation) :
@@ -223,7 +212,7 @@ theorem ProjectiveConnectedSumPresentation.connectedSumFundamentalGroupEquiv_com
             DifferentialGeometry.Topology.realProjectiveThreeBasepoint)
           (i := false)) =
       p.step.leftFactorHom.comp p.leftFundamentalGroupEquiv.toMonoidHom := by
-  ext g
+  ext1 g
   change p.step.forwardFundamentalGroupEquiv
       (fundamentalGroupSourceFreeProductEquivCoprod p.left.basepoint p.right.basepoint
         ((coprodIMulEquiv
@@ -259,7 +248,7 @@ theorem ProjectiveConnectedSumPresentation.connectedSumFundamentalGroupEquiv_com
             DifferentialGeometry.Topology.realProjectiveThreeBasepoint)
           (i := true)) =
       p.step.rightFactorHom.comp p.rightFundamentalGroupEquiv.toMonoidHom := by
-  ext g
+  ext1 g
   change p.step.forwardFundamentalGroupEquiv
       (fundamentalGroupSourceFreeProductEquivCoprod p.left.basepoint p.right.basepoint
         ((coprodIMulEquiv
@@ -349,4 +338,4 @@ theorem ProjectiveConnectedSumPresentation.infinite_fundamentalGroup
   infinite_fundamentalGroup_projectiveConnectedSum p.result.basepoint
     p.connectedSumFundamentalGroupEquiv
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

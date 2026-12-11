@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.CubeParametrization
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+module
+
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+public import DifferentialGeometry.Topology.Simplex.CubeParametrization
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,7 +13,7 @@ open Convexity.StdSimplex
 
 namespace DifferentialGeometry.Simplex
 
-private def joinLine {X : Type*} [TopologicalSpace X]
+def joinLine {X : Type*} [TopologicalSpace X]
     (f : C(coordinateSet ℝ (Fin 3), X)) :
     C(unitInterval × (unitInterval × unitInterval), X) where
   toFun p :=

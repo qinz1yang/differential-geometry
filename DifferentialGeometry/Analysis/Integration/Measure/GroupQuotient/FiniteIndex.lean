@@ -2,15 +2,19 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
+module
 
-noncomputable section
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
+
+@[expose] public section
+
+section
 
 open Set Function MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Pointwise ENNReal
 
-namespace DifferentialGeometry.FiniteIndexCovolume
+namespace DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient
 
 section Action
 
@@ -88,7 +92,7 @@ theorem isFundamentalDomain_of_subgroupOf (hHΓ : H ≤ Γ) {F : Set G}
     (hF : IsFundamentalDomain (H.subgroupOf Γ) F μ) :
     IsFundamentalDomain H F μ := by
   let e := Subgroup.subgroupOfEquivOfLe hHΓ
-  have h := hF.preimage_of_equiv (Measure.QuasiMeasurePreserving.id μ)
+  have h := hF.preimage_of_equiv (MeasureTheory.QuasiMeasurePreserving.id μ)
     e.bijective (fun _ _ => rfl)
   simpa only [Set.preimage_id] using h
 
@@ -127,12 +131,12 @@ theorem finiteIndex_lattice_data (hHΓ : H ≤ Γ) [(H.subgroupOf Γ).FiniteInde
     IsDiscrete (SetLike.coe H) ∧ HasFundamentalDomain H (PO n 1) ∧
       covolume H (PO n 1) ≠ 0 ∧ covolume H (PO n 1) ≠ ⊤ ∧
       covolume H (PO n 1) = (H.relIndex Γ : ℝ≥0∞) * covolume Γ (PO n 1) := by
-  let : Countable Γ := DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.countable_of_isDiscrete Γ disc
+  let : Countable Γ := DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.countable_of_isDiscrete Γ disc
   have hdisc : IsDiscrete (SetLike.coe H) := disc.mono hHΓ
   let : HasFundamentalDomain H (PO n 1) := hasFundamentalDomain_of_le hHΓ
-  exact ⟨hdisc, inferInstance, DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.covolume_ne_zero H hdisc,
+  exact ⟨hdisc, inferInstance, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.covolume_ne_zero H hdisc,
     covolume_ne_top_of_le hHΓ hcov, covolume_of_le hHΓ⟩
 
 end PO
 
-end DifferentialGeometry.FiniteIndexCovolume
+end DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient

@@ -3,9 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereBallInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereBallInclusion
+
+public section
 
 open Set
 
@@ -51,7 +53,7 @@ theorem inter_boundaryComplex_space_subset {n : ℕ}
     (boundaryComplex_faces_subset (n + 1) K) (hAK hs) hxs hxK
   exact (boundaryComplex (n + 1) A).convexHull_subset_space
     (inter_boundaryComplex_faces_subset K A hK hA hAK ⟨hs, hsK⟩)
-    (openSimplex_subset_convexHull _ hxs)
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs)
 
 open Classical in
 theorem inter_boundaryComplex_space_subset_of_subset {n : ℕ}

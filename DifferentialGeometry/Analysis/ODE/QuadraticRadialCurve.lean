@@ -1,9 +1,13 @@
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open Set
 open scoped ContDiff
@@ -83,7 +87,7 @@ theorem quadraticRadialCurve_reverse_radicand
       not_false_eq_true, zero_pow, div_zero, add_zero, inv_one]
   rw [norm_sq_quadraticRadialCurve b hx ht.le]
   have hn : ‖x‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hx)
-  have hr : ‖x‖ ^ 2 + 2 * b * t ≠ 0 := by
+  have : ‖x‖ ^ 2 + 2 * b * t ≠ 0 := by
     have heq : ‖x‖ ^ 2 + 2 * b * t = ‖x‖ ^ 2 * (1 + 2 * b * t / ‖x‖ ^ 2) := by
       field_simp
     rw [heq]

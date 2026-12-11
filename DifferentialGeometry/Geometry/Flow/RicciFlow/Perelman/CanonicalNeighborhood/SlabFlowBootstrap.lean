@@ -1,21 +1,27 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabClosedMetricEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabRm04Limit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabLimitMetricEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabRicciTensorLimit
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartMetricJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabRm04Limit
+
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Metric.Coordinates
 
 section ChartReconstruction
 
@@ -24,13 +30,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local instance slabFlowBootstrapC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-local instance slabFlowBootstrapC2 : IsManifold I 2 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in
-private theorem slabGram_model_to_manifold
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.slabGram_model_to_manifold
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (p : M)
     (i j : Fin (Module.finrank ℝ E))
     (hmodel : ContDiffOn ℝ ∞
@@ -66,7 +67,7 @@ private theorem slabGram_model_to_manifold
   rw [(extChartAt I p).left_inv hxsrc]
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in
-private theorem slabMetricCLM_Ioo
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.slabMetricCLM_Ioo
     (g : ℝ → SmoothRiemannianMetric I M) (a b : ℝ)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
@@ -78,40 +79,10 @@ private theorem slabMetricCLM_Ioo
         (E := fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) q.2
         ((g q.1).inner q.2))
       (Set.Ioo a b ×ˢ Set.univ) := by
-  set gsh : ℝ → SmoothRiemannianMetric I M := fun s => g (s + a) with hgsh
-  have haddC : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
-      (fun p : ℝ × M => (p.1 + a, p.2)) :=
-    (contMDiff_fst.add contMDiff_const).prodMk contMDiff_snd
-  have hsubC : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
-      (fun p : ℝ × M => (p.1 - a, p.2)) :=
-    (contMDiff_fst.sub contMDiff_const).prodMk contMDiff_snd
-  have hgram_sh : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => chartGramMatrix (I := I) (gsh p.1) x₀ p.2 i j)
-        (Set.Ioo (0 : ℝ) (b - a) ×ˢ
-          (trivializationAt E (TangentSpace I) x₀).baseSet) := by
-    intro x₀ i j
-    have hmaps : Set.MapsTo (fun p : ℝ × M => (p.1 + a, p.2))
-        (Set.Ioo (0 : ℝ) (b - a) ×ˢ
-          (trivializationAt E (TangentSpace I) x₀).baseSet)
-        (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
-      rintro ⟨s, m⟩ ⟨hs, hm⟩
-      exact ⟨⟨by linarith [hs.1], by linarith [hs.2]⟩, hm⟩
-    exact (hgram x₀ i j).comp haddC.contMDiffOn hmaps
-  have hsh := metricCLMSection_jointContMDiffOn_of_chartGram
-    (I := I) gsh (b - a) hgram_sh
-  have hmaps2 : Set.MapsTo (fun p : ℝ × M => (p.1 - a, p.2))
-      (Set.Ioo a b ×ˢ (Set.univ : Set M))
-      (Set.Ioo (0 : ℝ) (b - a) ×ˢ (Set.univ : Set M)) := by
-    rintro ⟨t, m⟩ ⟨ht, _⟩
-    exact ⟨⟨by linarith [ht.1], by linarith [ht.2]⟩, Set.mem_univ _⟩
-  have hcomp := hsh.comp hsubC.contMDiffOn hmaps2
-  refine hcomp.congr ?_
-  rintro ⟨t, m⟩ _
-  simp only [Function.comp_apply, hgsh, sub_add_cancel]
+  exact DifferentialGeometry.Geometry.Metric.metricCLMSection_jointContMDiffOn_of_chartGram_Ioo (I := I) g a b hgram
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in
-private theorem slabMetricFrame_Ioo
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.slabMetricFrame_Ioo
     (g : ℝ → SmoothRiemannianMetric I M) (a b : ℝ)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
@@ -148,11 +119,11 @@ private theorem slabMetricFrame_Ioo
     (w := fun p : ℝ × M => frame j p.2) hψ hv hw
   intro p hp
   have hpx := happ p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpx
   exact hpx.2
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in
-private theorem slabMetricFamilySmooth_of_gram
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.slabMetricFamilySmooth_of_gram
     (g : ℝ → SmoothRiemannianMetric I M) {a b : ℝ} (hab : a ≤ b)
     (hgram : ∀ (p : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
@@ -160,45 +131,29 @@ private theorem slabMetricFamilySmooth_of_gram
         (Icc a b ×ˢ (trivializationAt E (TangentSpace I) p).baseSet))
     (hcoeff : ∀ (x : M) (v w : TangentSpace I x),
       ContinuousOn (fun t => (g t).inner x v w) (Icc a b))
-    (htensor : tensor0SFamilyContinuousOnSet (I := I) 2 (Icc a b)
+    (htensor : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) 2 (Icc a b)
       (fun t x => metricTensorField (I := I) (g t) x)) :
-    MetricFamilySmoothOn (RealTimeInterval.closed a b hab) g := by
+    DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (TimeInterval.RealTimeInterval.closed a b hab) g := by
   have hgramOpen : ∀ (p : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun q : ℝ × M => chartGramMatrix (I := I) (g q.1) p q.2 i j)
         (Ioo a b ×ˢ (trivializationAt E (TangentSpace I) p).baseSet) :=
     fun p i j => (hgram p i j).mono fun q hq => ⟨⟨hq.1.1.le, hq.1.2.le⟩, hq.2⟩
-  refine ⟨?_, hcoeff, htensor, ?_⟩
-  · intro x v w
-    have hcurve : ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) ∞
-        (fun t : ℝ => (t, x)) (Ioo a b) :=
-      contMDiffOn_id.prodMk contMDiffOn_const
-    have hψ : ContMDiffOn 𝓘(ℝ, ℝ)
-        (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-        (fun t : ℝ => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
-          (E := fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) x
-          ((g t).inner x)) (Ioo a b) :=
-      (slabMetricCLM_Ioo g a b hgramOpen).comp hcurve (fun t ht => ⟨ht, mem_univ _⟩)
-    have hv : ContMDiffOn 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E)) ∞
-        (fun _ : ℝ => TotalSpace.mk' E (E := fun y => TangentSpace I y) x v)
-        (Ioo a b) := contMDiffOn_const
-    have hw : ContMDiffOn 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E)) ∞
-        (fun _ : ℝ => TotalSpace.mk' E (E := fun y => TangentSpace I y) x w)
-        (Ioo a b) := contMDiffOn_const
-    have happ := ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
-      (E₁ := TangentSpace I (M := M)) (E₂ := TangentSpace I (M := M))
-      (E₃ := Bundle.Trivial M ℝ) (b := fun _ : ℝ => x)
-      (ψ := fun t : ℝ => (g t).inner x)
-      (v := fun _ : ℝ => v) (w := fun _ : ℝ => w) hψ hv hw
-    have hscalar : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
-        (fun t : ℝ => (g t).inner x v w) (Ioo a b) := by
-      intro t ht
-      have hpt := happ t ht
-      rw [Bundle.contMDiffWithinAt_totalSpace] at hpt
-      exact hpt.2
-    exact hscalar.contDiffOn
-  · intro Idx _ frame u hframe i j
-    exact slabMetricFrame_Ioo g a b hgramOpen frame hframe i j
+  by_cases hlt : a < b
+  · have hcont : ∀ (p : M) (i j : Fin (Module.finrank ℝ E)),
+        ContinuousOn
+          (fun q : ℝ × M => chartGramMatrix (I := I) (g q.1) p q.2 i j)
+          (Ico a b ×ˢ (trivializationAt E (TangentSpace I) p).baseSet) :=
+      fun p i j => (hgram p i j).continuousOn.mono
+        (fun q hq => ⟨⟨hq.1.1, hq.1.2.le⟩, hq.2⟩)
+    obtain ⟨htime, _, _, hframe⟩ :=
+      DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_of_chartGram (I := I) g hlt hgramOpen hcont
+    exact ⟨htime, hcoeff, htensor, hframe⟩
+  · refine ⟨?_, hcoeff, htensor, ?_⟩
+    · intro x v w t ht
+      exact (hlt (ht.1.trans ht.2)).elim
+    · intro Idx _ frame u hframe i j p hp
+      exact (hlt (hp.1.1.trans hp.1.2)).elim
 
 end ChartReconstruction
 
@@ -206,45 +161,123 @@ universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
-variable {X : FlowSequence.{u}} {depthBound : ℝ}
+variable {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
 
 theorem IsSlabLimit.isSolutionOn_of_spatialJets
-    (L : StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}
-    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric I3 L.space.M}
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}
+    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M}
     (hlim : IsSlabLimit L delta hd g)
     (hjets : ∀ (p : L.space.M) (r : ℕ) (i j : Fin (Module.finrank ℝ ThreeSpace)),
       ContinuousOn (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
-        (chartGramOnE (I := I3) (g q.1) p i j) q.2)
-        (Icc (-delta) 0 ×ˢ (extChartAt I3 p).target)) :
+        (chartGramOnE (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g q.1) p i j) q.2)
+        (Icc (-delta) 0 ×ˢ (extChartAt DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel p).target)) :
     IsSolutionOn (flowOn (N := L.space.M)
-      (RealTimeInterval.closed (-delta) 0 (by linarith)) g) := by
-  have hpde : ∀ t ∈ Ioo (-delta) 0, ∀ (x : L.space.M) (v w : TangentSpace I3 x),
+       g) (TimeInterval.RealTimeInterval.closed (-delta) 0 (by linarith)) := by
+  have hpde : ∀ t ∈ Ioo (-delta) 0, ∀ (x : L.space.M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x),
       HasDerivAt (fun s => (g s).inner x v w)
-        (-2 * ricciTensor (I := I3) (g t) x v w) t :=
+        (-2 * ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g t) x v w) t :=
     fun t ht => IsSlabLimit.metric_hasDerivAt L hle hlim ht
   have hgram : ∀ (p : L.space.M) (i j : Fin (Module.finrank ℝ ThreeSpace)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I3) 𝓘(ℝ) ∞
-        (fun q : ℝ × L.space.M => chartGramMatrix (I := I3) (g q.1) p q.2 i j)
-        (Icc (-delta) 0 ×ˢ (trivializationAt ThreeSpace (TangentSpace I3) p).baseSet) := by
+      ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 𝓘(ℝ) ∞
+        (fun q : ℝ × L.space.M => chartGramMatrix (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g q.1) p q.2 i j)
+        (Icc (-delta) 0 ×ˢ (trivializationAt ThreeSpace (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) p).baseSet) := by
     intro p i j
-    have hmodel := chartGram_contDiffOn_of_spatialJets g p (by linarith : -delta < 0)
-      (isOpen_extChartAt_target (I := I3) p) Subset.rfl (hjets p)
+    have hmodel := chartGramPi_contDiffOn_of_spatialJets g p (by linarith : -delta < 0)
+      (isOpen_extChartAt_target (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) p) Subset.rfl (hjets p)
       hpde
     exact slabGram_model_to_manifold g (Icc (-delta) 0) p i j
       ((contDiffOn_pi.mp (contDiffOn_pi.mp hmodel i)) j)
   have hsmooth := slabMetricFamilySmooth_of_gram g (by linarith : -delta ≤ 0) hgram
     (IsSlabLimit.metricCoeff_continuousOn L hle hlim)
     (IsSlabLimit.metricTensor_cont L hle hlim)
-  exact isSolutionOn_of_regularity g hsmooth hpde
+  exact isSolutionOn_of_reg g hsmooth hpde
     (IsSlabLimit.scalar_continuousOn L hle hlim)
     (fun t ht x => scalarTime_of_joint g (Icc (-delta) 0)
       (uniqueDiffOn_Icc (by linarith)) hgram t ht x)
     (IsSlabLimit.ricciTensor_cont L hle hlim)
     (IsSlabLimit.rm04Tensor_cont L hle hlim)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+section x_descaf_design_111_09
+
+set_option autoImplicit false
+noncomputable section
+open scoped Topology
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open _root_.Bundle Filter Set DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open scoped _root_.Manifold ContDiff
+
+universe u
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
+
+variable {X : Compactness.Foundations.FlowSequence.{u}} {depthBound : ℝ}
+
+private theorem slabClosed_ricciCoeff_continuousOn
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta a b : ℝ}
+    (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M}
+    (hcomp : SlabComparison L delta k g) (hab : a ≤ b)
+    (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
+    (x : L.space.M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :
+    ContinuousOn (fun t => ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g t) x v w) (Set.Icc a b) := by
+  rw [continuousOn_iff_continuous_domRestrict]
+  have hev := (slabComparison_ricciTensor_cont L hle hk hcomp hab hsub).eval_continuous
+    (P := ↥(Set.Icc a b)) (τ := fun q => (q : ℝ)) (b := fun _ => x)
+    continuous_subtype_val (fun q => q.2) continuous_const
+    (v := fun j _ => vec2 v w j) (fun _ => continuous_const)
+  refine hev.congr (fun q => ?_)
+  exact metricRicciAt_apply_eq_ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g (q : ℝ)) x v w
+
+theorem slabComparison_metric_hasDerivWithinAt
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta a b : ℝ}
+    (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
+    {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M}
+    (hcomp : SlabComparison L delta k g) (hab : a < b)
+    (hsub : Set.Icc a b ⊆ Set.Icc (-delta) 0)
+    {t : ℝ} (ht : t ∈ Set.Icc a b)
+    (x : L.space.M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :
+    HasDerivWithinAt (fun s => (g s).inner x v w)
+      (-2 * ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g t) x v w) (Set.Icc a b) t := by
+  have hf := slabComparison_metricCoeff_continuousOn L hle hcomp hab.le hsub x v w
+  have hRic := slabClosed_ricciCoeff_continuousOn L hle hk hcomp hab.le hsub x v w
+  apply Analysis.hasDerivIcc_of_int hab hf (continuousOn_const.mul hRic) _ ht
+  intro s hs
+  have ha := (hsub (Set.left_mem_Icc.mpr hab.le)).1
+  have hb := (hsub (Set.right_mem_Icc.mpr hab.le)).2
+  exact slabComparison_metric_hasDerivAt L hle hk hcomp
+    ⟨ha.trans_lt hs.1, hs.2.trans_le hb⟩ x v w
+
+theorem IsSlabLimit.metric_hasDerivWithinAt
+    (L : Compactness.Limits.StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}
+    (hle : delta ≤ depthBound) {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M}
+    (hlim : IsSlabLimit L delta hd g)
+    {t : ℝ} (ht : t ∈ Set.Icc (-delta) 0)
+    (x : L.space.M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x) :
+    HasDerivWithinAt (fun s => (g s).inner x v w)
+      (-2 * ricciTensor (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g t) x v w) (Set.Icc (-delta) 0) t := by
+  obtain ⟨_, k, hk, hconv⟩ := hlim
+  have hcomp : SlabComparison L delta k g := by
+    intro K hK a b hab hsub order eps heps
+    filter_upwards [hconv K hK a b hab hsub order eps heps] with i hi
+    exact hi.2.2
+  exact slabComparison_metric_hasDerivWithinAt L hle hk hcomp
+    (by linarith) Set.Subset.rfl ht x v w
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end
+end x_descaf_design_111_09

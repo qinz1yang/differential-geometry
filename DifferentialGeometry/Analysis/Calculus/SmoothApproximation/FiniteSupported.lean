@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Convolution.IteratedDerivative
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.Integration.Convolution.IteratedDerivative
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -40,7 +44,7 @@ theorem exists_smooth_approx_supported_in_open_of_contDiff
       (φ n).contDiff_normed hf.continuous.locallyIntegrable
   · intro n
     apply closure_minimal _ isClosed_cthickening
-    intro x hx
+    intro _ hx
     obtain ⟨y, hy, z, hz, rfl⟩ := support_convolution_subset_swap (lsmul ℝ ℝ) hx
     apply mem_cthickening_of_dist_le (y + z) y δ (tsupport f) (subset_tsupport f hy)
     have hz' : dist z 0 < (φ n).rOut := by

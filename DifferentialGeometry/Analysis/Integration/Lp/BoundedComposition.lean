@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
+
+public section
 
 section
 

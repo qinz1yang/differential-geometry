@@ -3,14 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedBranch
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProductCut
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProductCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedCell
+
+@[expose] public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private def verticalWall (s : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
+private noncomputable def verticalWall (s : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   seamWitnessPlane '' ({s} ×ˢ Icc (0 : ℝ) 1)
 
 private theorem mem_verticalWall {s : ℝ} {z : EuclideanSpace ℝ (Fin 2)} :

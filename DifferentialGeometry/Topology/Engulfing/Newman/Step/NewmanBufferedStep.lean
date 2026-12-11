@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanSaturatedStep
-import DifferentialGeometry.Topology.Engulfing.Local.Buffers.RestorationBuffers
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Buffers.RestorationBuffers
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanSaturatedStep
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -56,7 +60,7 @@ theorem exists_simplex_step_of_buffered_local_model
       IsCompact (closure {x | h x ≠ x}) := by
   classical
   let : CompactSpace K.space := isCompact_iff_compactSpace.mp
-    (isCompact_space_of_finite_faces K hK)
+    (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   let rU := (r₀ + b.innerRadius) / 2
   let rA := (rU + b.innerRadius) / 2
   have hr₀U : r₀ < rU := by dsimp [rU]; linarith

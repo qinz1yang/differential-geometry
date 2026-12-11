@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceSplit
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceSplit
+
+public section
 
 open Set Topology
 
@@ -13,7 +17,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem HasFiniteCollaredTrace.exists_nullTraceCount_eq_zero
     {I H K R T L O F : Set E3} (h : HasFiniteCollaredTrace L T) (hT : IsPLTorus T)
-    (h303 : Moise303) (hI : IsOpen I) (hIc : IsConnected I)
+    (h303 : SeparationPreservingAnnularSplit) (hI : IsOpen I) (hIc : IsConnected I)
     (hHI : H ⊆ I) (hKI : K ⊆ I) (hHK : Disjoint H K)
     (hH : IsClosed (((↑) : I → E3) ⁻¹' H)) (hK : IsClosed (((↑) : I → E3) ⁻¹' K))
     (hCI : R ∪ (T ∪ L) ⊆ I) (hC : IsSeparatorIn I (R ∪ (T ∪ L)) H K)
@@ -26,7 +30,7 @@ theorem HasFiniteCollaredTrace.exists_nullTraceCount_eq_zero
       nullTraceCount L' T = 0 := by
   generalize hn : nullTraceCount L T = n
   induction n using Nat.strong_induction_on generalizing L with
-  | h n ih =>
+  | ind n ih =>
     by_cases hzero : n = 0
     · exact ⟨L, h, hC, hCI, ⟨rfl, rfl⟩, rfl, subset_rfl, hn.trans hzero⟩
     have hnull : ∃ G ∈ traceCircles L T, boundsDiskIn G T := by

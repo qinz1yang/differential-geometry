@@ -2,16 +2,20 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Axis
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Axis
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.AxialThinCompactness
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH)
-open HyperbolicConvexity (geodFromTo geodFromTo_zero dist_geodFromTo)
-open AxisGeometry (axisFoot axisFoot_mem eq_axisFoot_of_dist_le cosh_dist_normal_geod)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic (geodFromTo geodFromTo_zero dist_geodFromTo)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic (axisFoot axisFoot_mem eq_axisFoot_of_dist_le cosh_dist_normal_geod)
 
 variable {n : ℕ}
 
@@ -33,15 +37,15 @@ theorem dist_normal_axisFoot (ξ η : BoundaryH n) (hne : ξ ≠ η)
   rw [axisFoot_normal_geod]
   simpa only [geodFromTo_zero, sub_zero] using dist_geodFromTo hy t 0
 
-end DifferentialGeometry.AxialThinCompactness
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-namespace DifferentialGeometry.AxisGeometry
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open HyperbolicAction (poMulAction po_dist_smul)
-open HyperbolicConvexity (geodFromTo geodFromTo_zero dist_geodFromTo)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (poMulAction po_dist_smul)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic (geodFromTo geodFromTo_zero dist_geodFromTo)
 
 variable {n : ℕ}
 
@@ -79,7 +83,7 @@ theorem dist_normal_geod_le_dist_smul (hn : 1 ≤ n) (g : PO n 1)
     ((poMulAction hn).smul g (geodFromTo (axisFoot ξ η hne y) y hy t))
   rw [NNReal.coe_one, one_mul, Real.dist_eq,
     dist_axisFoot_smul hn g ξ η hne hpair,
-    AxialThinCompactness.dist_normal_axisFoot, AxialThinCompactness.dist_normal_axisFoot,
+    Geodesic.dist_normal_axisFoot, Geodesic.dist_normal_axisFoot,
     abs_of_nonneg hs, abs_of_nonneg ht] at hd
   simpa only [dist_geodFromTo] using hd
 
@@ -88,11 +92,11 @@ theorem dist_smul_axisFoot_eq_abs_log_poConfFactor (hn : 1 ≤ n) (g : PO n 1)
     (hξ : (poBoundaryMulAction hn).smul g ξ = ξ)
     (hη : (poBoundaryMulAction hn).smul g η = η) (x : HUpper n) :
     dist ((poMulAction hn).smul g (axisFoot ξ η hne x)) (axisFoot ξ η hne x) =
-      |Real.log (BusemannCocycle.poConfFactor hn g ξ)| := by
+      |Real.log (Busemann.poConfFactor hn g ξ)| := by
   have hmem := axisFoot_mem ξ η hne x
   rw [axis_eq_range_rayTo ξ η hne] at hmem
   obtain ⟨t, ht⟩ := hmem
-  rw [← ht, BoundaryStabilizer.smul_axis_ray hn g ξ η hne hξ hη,
+  rw [← ht, LorentzModel.Boundary.smul_axis_ray hn g ξ η hne hξ hη,
     AsymptoticRays.dist_rayTo, add_sub_cancel_left]
 
-end DifferentialGeometry.AxisGeometry
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

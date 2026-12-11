@@ -1,10 +1,13 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
+
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Expansion
 
 open Set _root_.Geometry
 
-set_option linter.unusedSectionVars false
 
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -91,11 +94,11 @@ theorem erasePrincipalSimplex_inter_simplex (K : SimplicialComplex ℝ E) (s : F
 omit [DecidableEq E] in
 theorem isPrincipalSimplex_of_uncovered {M : Type*} [MetricSpace M]
     {K H : SimplicialComplex ℝ E} {f : C(K.space, M)} {U : Set M} {q : ℕ}
-    (h : engulfingDecomposition K H f U q) {s : Finset E} (hs : s ∈ H.faces)
+    (h : Engulfing.engulfingDecomposition K H f U q) {s : Finset E} (hs : s ∈ H.faces)
     (hcard : q ≤ s.card)
     (huncovered : ∃ x : K.space, x.1 ∈ convexHull ℝ (s : Set E) ∧ f x ∉ U) :
     isPrincipalSimplex H s := by
   classical
   exact ⟨hs, h.principal_of_uncovered hcard huncovered⟩
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Expansion

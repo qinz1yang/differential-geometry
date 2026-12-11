@@ -1,0 +1,52 @@
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepTruncation
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepIso
+public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Geodesic
+
+set_option autoImplicit false
+noncomputable section
+open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+  DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
+open scoped Manifold ContDiff Topology
+universe u
+namespace DifferentialGeometry.Geometry.Hyperbolic.Truncation
+
+variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
+
+section Assembly
+
+variable (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) {b : ℝ} (hb : 2 ≤ b)
+
+def deepenTruncation : HyperbolicTruncation H where
+  core := deepCarrier T hclosed hb
+  connected := isConnected_iff_connectedSpace.mp (isConnected_deepSet T (by linarith))
+  inclusion := ⟨fun x => x.val, continuous_subtype_val⟩
+  embedding := (deepAtlas T hclosed hb).isSmoothEmbedding_subtype_val
+  interior_image := by
+    have ho : IsOpen {p : H.Carrier | deepHeight T b p < 0} :=
+      isOpen_lt (contMDiff_deepHeight T hclosed b).continuous continuous_const
+    rw [← HyperbolicTruncation.deepCarrier_interior_image T hclosed hb] at ho
+    exact ho
+  count := T.count
+  boundary := deepBoundary T hclosed hb
+  boundary_exhausted := deepCarrier_model_boundary_eq_image_deepBoundary T hclosed hb
+  cusp := fun i => deepCusp (T.cusp i) b
+  cuspMap := deepCuspMap T b
+  cuspEmbedding := fun i => isSmoothEmbedding_deepCuspMap T (by linarith) i
+  cuspIsometry := fun i p v w => deepCuspIsometry T (by linarith) i p v w
+  cusp_zero := fun i x =>
+    (HyperbolicTruncation.deepCuspMap_zero T i x).trans (collarPoint_zero T hb i x).symm
+  cusp_disjoint := fun i j hij =>
+    (T.cusp_disjoint hij).mono (HyperbolicTruncation.range_deepCuspMap_subset T b i)
+      (HyperbolicTruncation.range_deepCuspMap_subset T b j)
+  intersection := fun i => HyperbolicTruncation.deep_intersection T hb i
+  exhausts := HyperbolicTruncation.deep_exhausts T hb
+
+end Assembly
+
+end DifferentialGeometry.Geometry.Hyperbolic.Truncation

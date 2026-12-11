@@ -1,32 +1,28 @@
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Bundle.TangentOpenRestriction
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
 
-/- Scratch only. This identifies the canonical volume of the actual induced
-metric with the original complex-plane measure weighted by exactly one actual
-disk density. The arbitrary chart-basis Haar normalization is canceled using
-the Euclidean reference metric and Complex.orthonormalBasisOneI. -/
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry DifferentialGeometry.Analysis.Integration.Measure.Chart
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-private local instance (N : Opens ℂ) : MeasurableSpace N := borel N
+local instance instMeasurableSpaceInducedVolume (N : Opens ℂ) : MeasurableSpace N := borel N
 private local instance (N : Opens ℂ) : BorelSpace N := ⟨rfl⟩
-private local instance (N : Opens ℂ) : SigmaCompactSpace N := by
-  let : LocallyCompactSpace N := N.isOpen.locallyCompactSpace
-  infer_instance
 
 private theorem symmL_open_complex (N : Opens ℂ) (z₀ z : N) :
     (trivializationAt ℂ (TangentSpace 𝓘(ℝ, ℂ)) z₀).symmL ℝ z =
@@ -41,7 +37,7 @@ private theorem normalized_chartDensity_eq_complex_jacobian
     (N : Opens ℂ) (h : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N) (z : N) :
     (MeasureTheory.Measure.addHaarScalarFactor (modelHaar (E := ℂ)) volume : ℝ) *
         chartDensity h z z = tangentTwoJacobian h (x := z) (1 : ℂ) Complex.I := by
-  have heq := modelHaarScalarFactor_mul_chartDensity h z z Complex.orthonormalBasisOneI
+  have heq := Analysis.Integration.Measure.modelHaarScalarFactor_mul_chartDensity h z z Complex.orthonormalBasisOneI
   rw [symmL_open_complex] at heq
   let B : ℂ →L[ℝ] ℂ →L[ℝ] ℝ := h.inner z
   change (MeasureTheory.Measure.addHaarScalarFactor (modelHaar (E := ℂ)) volume : ℝ) *
@@ -54,7 +50,7 @@ private theorem normalized_chartDensity_eq_complex_jacobian
 
 private theorem volumeDensity_eq_complex_jacobian
     (N : Opens ℂ) (h : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N) (z : N) :
-    riemannianVolumeDensity ((euclideanMetric (E := ℂ)).restrictOpen N) h z =
+    Analysis.Integration.Measure.riemannianVolumeDensity ((euclideanMetric (E := ℂ)).restrictOpen N) h z =
       tangentTwoJacobian h (x := z) (1 : ℂ) Complex.I := by
   let q := (euclideanMetric (E := ℂ)).restrictOpen N
   have hq : tangentTwoJacobian q (x := z) (1 : ℂ) Complex.I = 1 := by
@@ -64,7 +60,7 @@ private theorem volumeDensity_eq_complex_jacobian
   have hqnorm := normalized_chartDensity_eq_complex_jacobian N q z
   rw [hq] at hqnorm
   have hhnorm := normalized_chartDensity_eq_complex_jacobian N h z
-  rw [riemannianVolumeDensity_apply_of_mem_chart_source q h z (mem_chart_source ℂ z)]
+  rw [Analysis.Integration.Measure.riemannianVolumeDensity_apply_of_mem_chart_source q h z (mem_chart_source ℂ z)]
   apply (div_eq_iff (ne_of_gt (chartDensity_pos q z (mem_chart_source ℂ z)))).2
   calc
     chartDensity h z z = chartDensity h z z *
@@ -75,29 +71,26 @@ private theorem volumeDensity_eq_complex_jacobian
     _ = _ := by rw [hhnorm]
 
 private theorem euclidean_open_volume_eq_comap (N : Opens ℂ) :
-    riemannianVolumeMeasure (I := 𝓘(ℝ, ℂ)) (M := N)
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := 𝓘(ℝ, ℂ)) (M := N)
         ((euclideanMetric (E := ℂ)).restrictOpen N) =
       MeasureTheory.Measure.comap (Subtype.val : N → ℂ) (volume : MeasureTheory.Measure ℂ) := by
   have hval : MeasurableEmbedding (Subtype.val : N → ℂ) :=
     N.isOpen.isOpenEmbedding_subtypeVal.measurableEmbedding (mα := borel N)
   apply hval.map_injective
   rw [DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_map_restrictOpen,
-    riemannianVolumeMeasure_euclideanMetric, hval.map_comap, Subtype.range_coe]
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_euclideanMetric, hval.map_comap, Subtype.range_coe]
 
 private theorem volume_eq_complex_jacobian_withDensity
     (N : Opens ℂ) (h : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N) :
-    riemannianVolumeMeasure (I := 𝓘(ℝ, ℂ)) (M := N) h =
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := 𝓘(ℝ, ℂ)) (M := N) h =
       (MeasureTheory.Measure.comap (Subtype.val : N → ℂ) (volume : MeasureTheory.Measure ℂ)).withDensity
         (fun z => ENNReal.ofReal (tangentTwoJacobian h (x := z) (1 : ℂ) Complex.I)) := by
-  rw [riemannianVolumeMeasure_eq_withDensity ((euclideanMetric (E := ℂ)).restrictOpen N) h,
+  rw [Analysis.Integration.Measure.riemannianVolumeMeasure_eq_withDensity ((euclideanMetric (E := ℂ)).restrictOpen N) h,
     euclidean_open_volume_eq_comap]
   congr 1
   funext z
   rw [volumeDensity_eq_complex_jacobian]
 
-/-- Canonical volume of the same actual induced metric on an open complex
-domain. This theorem uses the original area density based on `1, I`; it has
-no measure-normalization, conformality, stability, or Hessian premise. -/
 theorem riemannianVolumeMeasure_induced_complex_open
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -105,7 +98,7 @@ theorem riemannianVolumeMeasure_induced_complex_open
     (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun z : N => U z))
     (hi : ∀ z : N, Function.Injective
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun q : N => U q) z)) :
-    riemannianVolumeMeasure (I := 𝓘(ℝ, ℂ)) (M := N)
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := 𝓘(ℝ, ℂ)) (M := N)
         (g.pullback (fun z : N => U z) hU hi) =
       (MeasureTheory.Measure.comap (Subtype.val : N → ℂ) (volume : MeasureTheory.Measure ℂ)).withDensity
         (fun z => ENNReal.ofReal (riemannianAreaDensity g U z)) := by

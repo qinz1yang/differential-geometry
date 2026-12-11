@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSide
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskTheta
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellArcDiskSides
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSide
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskCircleStep
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskTheta
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellArcDiskSides
+
+public section
 
 open Set Topology
 
@@ -312,7 +316,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_isLoopTheoremDisk_arcStep
   have hrW' : IsPLHomeomorphOn (ρ ∘ qW') (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (ρ '' W') :=
     hqW'.trans (hρ.restrict hW'.isPolyhedron hW'Pl)
   have hrW'b : (ρ ∘ qW') '' stdSimplexBoundary 2 = ρ '' AW' ∪ B := by
-    rw [image_comp, hqW'.image_stdSimplexBoundary_eq_frontier (n := 1), hfrW', image_union,
+    rw [image_comp, hqW'.image_stdSimplexBoundary (n := 1), hfrW', image_union,
       hρσimg B hBCs]
   have hH₀' : IsPLHomeomorphOn H₀ ((ρ ∘ qW') '' stdSimplexBoundary 2)
       (rB '' stdSimplexBoundary 2) := by

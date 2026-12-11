@@ -1,7 +1,37 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Commutative
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChartAffine
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Commutative
+public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,40 +42,40 @@ namespace DifferentialGeometry.Topology
 
 universe u v
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+namespace ThreeManifold.ConnectedSum
 
-namespace OppositeModel
-
-def negDiffeomorph : Diffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞ where
+def negDiffeomorph : Diffeomorph 𝓘(ℝ, (EuclideanSpace ℝ (Fin 3))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) ∞ where
   toEquiv :=
     { toFun := fun x => -x
       invFun := fun x => -x
       left_inv := fun x => neg_neg x
       right_inv := fun x => neg_neg x }
-  contMDiff_toFun := contMDiff_neg 𝓘(ℝ, E3) ∞
-  contMDiff_invFun := contMDiff_neg 𝓘(ℝ, E3) ∞
+  contMDiff_toFun := contMDiff_neg 𝓘(ℝ, (EuclideanSpace ℝ (Fin 3))) ∞
+  contMDiff_invFun := contMDiff_neg 𝓘(ℝ, (EuclideanSpace ℝ (Fin 3))) ∞
 
-theorem negDiffeomorph_apply (x : E3) : negDiffeomorph x = -x := rfl
+theorem negDiffeomorph_apply (x : (EuclideanSpace ℝ (Fin 3))) : negDiffeomorph x = -x := rfl
 
-theorem neg_openPartialHomeomorph_apply (x : E3) :
-    (negDiffeomorph.toPartialDiffeomorph.toOpenPartialHomeomorph : E3 → E3) x = -x := rfl
+theorem neg_openPartialHomeomorph_apply (x : (EuclideanSpace ℝ (Fin 3))) :
+    (negDiffeomorph.toPartialDiffeomorph.toOpenPartialHomeomorph : (EuclideanSpace ℝ (Fin 3)) → (EuclideanSpace ℝ (Fin 3))) x = -x := by
+  change negDiffeomorph x = -x
+  rfl
 
-theorem mfderiv_affine_neg (x v : E3) :
-    mfderiv (𝓡 3) (𝓡 3) (fun y : E3 => (0 : E3) + (-1 : ℝ) • y) x v = -v := by
-  rw [AffineModel.mfderiv_affineDiffeomorph]
+theorem mfderiv_affine_neg (x v : (EuclideanSpace ℝ (Fin 3))) :
+    mfderiv (𝓡 3) (𝓡 3) (fun y : (EuclideanSpace ℝ (Fin 3)) => (0 : (EuclideanSpace ℝ (Fin 3))) + (-1 : ℝ) • y) x v = -v := by
+  rw [DifferentialGeometry.Topology.Manifold.mfderiv_affineDiffeomorph]
   exact neg_one_smul ℝ v
 
-end OppositeModel
+end ThreeManifold.ConnectedSum
 
 namespace BallChart
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
 
 def reflect (c : BallChart 3 (𝓡 3) M) : BallChart 3 (𝓡 3) M where
-  chart := (OppositeModel.negDiffeomorph.toPartialDiffeomorph).trans c.chart
+  chart := (ThreeManifold.ConnectedSum.negDiffeomorph.toPartialDiffeomorph).trans c.chart
   closedBall_subset_source := by
     intro x hx
-    change x ∈ ((OppositeModel.negDiffeomorph.toPartialDiffeomorph
+    change x ∈ ((ThreeManifold.ConnectedSum.negDiffeomorph.toPartialDiffeomorph
       ).toOpenPartialHomeomorph.trans c.chart.toOpenPartialHomeomorph).source
     rw [OpenPartialHomeomorph.trans_source]
     refine ⟨Set.mem_univ _, ?_⟩
@@ -55,25 +85,27 @@ def reflect (c : BallChart 3 (𝓡 3) M) : BallChart 3 (𝓡 3) M where
     simpa [Metric.mem_closedBall, dist_eq_norm] using hx
 
 omit [IsManifold (𝓡 3) ∞ M] in
-theorem reflect_apply (c : BallChart 3 (𝓡 3) M) (x : E3) :
-    (c.reflect).chart x = c.chart (-x) := rfl
+theorem reflect_apply (c : BallChart 3 (𝓡 3) M) (x : (EuclideanSpace ℝ (Fin 3))) :
+    (c.reflect).chart x = c.chart (-x) := by
+  change (c.chart : (EuclideanSpace ℝ (Fin 3)) → M) (-x) = (c.chart : (EuclideanSpace ℝ (Fin 3)) → M) (-x)
+  rfl
 
 omit [IsManifold (𝓡 3) ∞ M] in
-theorem reflect_source_subset (c : BallChart 3 (𝓡 3) M) {x : E3}
+theorem reflect_source_subset (c : BallChart 3 (𝓡 3) M) {x : (EuclideanSpace ℝ (Fin 3))}
     (hx : x ∈ (c.reflect).chart.source) : -x ∈ c.chart.source := by
   have hx' := hx
-  change x ∈ ((OppositeModel.negDiffeomorph.toPartialDiffeomorph
+  change x ∈ ((ThreeManifold.ConnectedSum.negDiffeomorph.toPartialDiffeomorph
     ).toOpenPartialHomeomorph.trans c.chart.toOpenPartialHomeomorph).source at hx'
   rw [OpenPartialHomeomorph.trans_source] at hx'
   exact hx'.2
 
 omit [IsManifold (𝓡 3) ∞ M] in
 theorem reflect_image_ball (c : BallChart 3 (𝓡 3) M) :
-    (c.reflect).chart '' Metric.ball (0 : E3) 1 = c.chart '' Metric.ball (0 : E3) 1 := by
-  have hfun : (⇑(c.reflect).chart : E3 → M) = ⇑c.chart ∘ (fun x : E3 => -x) := by
+    (c.reflect).chart '' Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 = c.chart '' Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
+  have hfun : (⇑(c.reflect).chart : (EuclideanSpace ℝ (Fin 3)) → M) = ⇑c.chart ∘ (fun x : (EuclideanSpace ℝ (Fin 3)) => -x) := by
     funext x; exact c.reflect_apply x
   rw [hfun]
-  have himg : (fun x : E3 => -x) '' Metric.ball (0 : E3) 1 = Metric.ball (0 : E3) 1 := by
+  have himg : (fun x : (EuclideanSpace ℝ (Fin 3)) => -x) '' Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 = Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
     ext y; constructor
     · rintro ⟨x, hx, rfl⟩; simpa [Metric.mem_ball, dist_eq_norm] using hx
     · intro hy; exact ⟨-y, by simpa [Metric.mem_ball, dist_eq_norm] using hy, by simp⟩
@@ -81,73 +113,75 @@ theorem reflect_image_ball (c : BallChart 3 (𝓡 3) M) :
 
 omit [IsManifold (𝓡 3) ∞ M] in
 theorem reflect_image_closedBall (c : BallChart 3 (𝓡 3) M) :
-    (c.reflect).chart '' Metric.closedBall (0 : E3) 1
-      = c.chart '' Metric.closedBall (0 : E3) 1 := by
-  have hfun : (⇑(c.reflect).chart : E3 → M) = ⇑c.chart ∘ (fun x : E3 => -x) := by
+    (c.reflect).chart '' Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1
+      = c.chart '' Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
+  have hfun : (⇑(c.reflect).chart : (EuclideanSpace ℝ (Fin 3)) → M) = ⇑c.chart ∘ (fun x : (EuclideanSpace ℝ (Fin 3)) => -x) := by
     funext x; exact c.reflect_apply x
   rw [hfun]
-  have himg : (fun x : E3 => -x) '' Metric.closedBall (0 : E3) 1
-      = Metric.closedBall (0 : E3) 1 := by
+  have himg : (fun x : (EuclideanSpace ℝ (Fin 3)) => -x) '' Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1
+      = Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
     ext y; constructor
     · rintro ⟨x, hx, rfl⟩; simpa [Metric.mem_closedBall, dist_eq_norm] using hx
     · intro hy; exact ⟨-y, by simpa [Metric.mem_closedBall, dist_eq_norm] using hy, by simp⟩
   rw [Set.image_comp, himg]
 
 omit [IsManifold (𝓡 3) ∞ M] in
-theorem reflect_boundaryMap_val (c : BallChart 3 (𝓡 3) M) (z : Metric.sphere (0 : E3) 1) :
-    ((c.reflect).boundaryMap z : M) = (c.boundaryMap (-z) : M) := rfl
+theorem reflect_boundaryMap_val (c : BallChart 3 (𝓡 3) M) (z : Metric.sphere (0 : (EuclideanSpace ℝ (Fin 3))) 1) :
+    ((c.reflect).boundaryMap z : M) = (c.boundaryMap (-z) : M) := by
+  change (c.boundaryMap (-z) : M) = (c.boundaryMap (-z) : M)
+  rfl
 
 end BallChart
 
-namespace OrientationAssembly
+namespace ThreeManifold.ConnectedSum
 
-theorem orientation_map_neg_tangent {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] (y : M)
+theorem orientation_map_neg_tangent {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] (y : M)
     (o : Orientation ℝ (TangentSpace (𝓡 3) y) (Fin 3)) :
     Orientation.map (Fin 3)
       (LinearEquiv.smulOfNeZero ℝ (TangentSpace (𝓡 3) y) (-1) (by norm_num)) o = -o := by
-  rw [Orientation.map_eq_neg_iff_det_neg o _
-    (by
-      change Fintype.card (Fin 3) = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
-      rw [finrank_euclideanSpace])]
-  have hlm : ((LinearEquiv.smulOfNeZero ℝ (TangentSpace (𝓡 3) y) (-1)
-      (by norm_num) : TangentSpace (𝓡 3) y ≃ₗ[ℝ] TangentSpace (𝓡 3) y) : _ →ₗ[ℝ] _)
-      = (-1 : ℝ) • (LinearMap.id : TangentSpace (𝓡 3) y →ₗ[ℝ] TangentSpace (𝓡 3) y) := by
+  have hcard : Fintype.card (Fin 3) = Module.finrank ℝ (TangentSpace (𝓡 3) y) := by
+    change Fintype.card (Fin 3) = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
+    rw [finrank_euclideanSpace]
+  have hodd : Odd (Module.finrank ℝ (TangentSpace (𝓡 3) y)) := by
+    rw [show Module.finrank ℝ (TangentSpace (𝓡 3) y) = 3 by
+      change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
+      rw [finrank_euclideanSpace]
+      simp]
+    norm_num
+  have hneg : LinearEquiv.smulOfNeZero ℝ (TangentSpace (𝓡 3) y) (-1) (by norm_num) =
+      (LinearEquiv.neg ℝ : TangentSpace (𝓡 3) y ≃ₗ[ℝ] TangentSpace (𝓡 3) y) := by
     ext v
     simp [LinearEquiv.smulOfNeZero_apply]
-  rw [hlm, LinearMap.det_smul, LinearMap.det_id, mul_one]
-  have hfr : Module.finrank ℝ (TangentSpace (𝓡 3) y) = 3 := by
-    change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
-    rw [finrank_euclideanSpace]
-    norm_num
-  rw [hfr]
-  norm_num
+  rw [hneg]
+  exact Orientation.map_negLinearEquiv_of_odd (R := ℝ)
+    (E := TangentSpace (𝓡 3) y) o hcard hodd
 
-end OrientationAssembly
+end ThreeManifold.ConnectedSum
 
 namespace BallChart
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
 
 set_option backward.isDefEq.respectTransparency false in
-theorem reflect_chart_mfderiv_apply (c : BallChart 3 (𝓡 3) M) {x : E3}
-    (hx : -x ∈ c.chart.source) (v : E3) :
-    mfderiv (𝓡 3) (𝓡 3) (fun y : E3 => c.chart (-y)) x v
-      = (-1 : ℝ) • mfderiv (𝓡 3) (𝓡 3) (fun y : E3 => c.chart y) (-x) v := by
-  have hfun : (fun y : E3 => c.chart (-y))
-      = fun y : E3 => c.chart ((0 : E3) + (-1 : ℝ) • y) := by
+theorem reflect_chart_mfderiv_apply (c : BallChart 3 (𝓡 3) M) {x : (EuclideanSpace ℝ (Fin 3))}
+    (hx : -x ∈ c.chart.source) (v : (EuclideanSpace ℝ (Fin 3))) :
+    mfderiv (𝓡 3) (𝓡 3) (fun y : (EuclideanSpace ℝ (Fin 3)) => c.chart (-y)) x v
+      = (-1 : ℝ) • mfderiv (𝓡 3) (𝓡 3) (fun y : (EuclideanSpace ℝ (Fin 3)) => c.chart y) (-x) v := by
+  have hfun : (fun y : (EuclideanSpace ℝ (Fin 3)) => c.chart (-y))
+      = fun y : (EuclideanSpace ℝ (Fin 3)) => c.chart ((0 : (EuclideanSpace ℝ (Fin 3))) + (-1 : ℝ) • y) := by
     funext y; simp
   rw [hfun]
-  have hcomp : mfderiv (𝓡 3) (𝓡 3) (fun y : E3 => c.chart ((0 : E3) + (-1 : ℝ) • y)) x
-      = mfderiv (𝓡 3) (𝓡 3) (fun y : E3 => c.chart y) ((0 : E3) + (-1 : ℝ) • x)
-        ∘L mfderiv (𝓡 3) (𝓡 3) (fun y : E3 => (0 : E3) + (-1 : ℝ) • y) x :=
-    mfderiv_comp (x := x) (f := fun y : E3 => (0 : E3) + (-1 : ℝ) • y)
-      (g := fun y : E3 => c.chart y)
+  have hcomp : mfderiv (𝓡 3) (𝓡 3) (fun y : (EuclideanSpace ℝ (Fin 3)) => c.chart ((0 : (EuclideanSpace ℝ (Fin 3))) + (-1 : ℝ) • y)) x
+      = mfderiv (𝓡 3) (𝓡 3) (fun y : (EuclideanSpace ℝ (Fin 3)) => c.chart y) ((0 : (EuclideanSpace ℝ (Fin 3))) + (-1 : ℝ) • x)
+        ∘L mfderiv (𝓡 3) (𝓡 3) (fun y : (EuclideanSpace ℝ (Fin 3)) => (0 : (EuclideanSpace ℝ (Fin 3))) + (-1 : ℝ) • y) x :=
+    mfderiv_comp (x := x) (f := fun y : (EuclideanSpace ℝ (Fin 3)) => (0 : (EuclideanSpace ℝ (Fin 3))) + (-1 : ℝ) • y)
+      (g := fun y : (EuclideanSpace ℝ (Fin 3)) => c.chart y)
       (PartialDiffeomorph.mdifferentiableAt c.chart (by simp) (by simpa using hx))
-      ((AffineModel.affineDiffeomorph (0 : E3) (-1) (by norm_num)).mdifferentiable (by simp) x)
+      ((DifferentialGeometry.Topology.Manifold.affineDiffeomorph (0 : (EuclideanSpace ℝ (Fin 3))) (-1) (by norm_num)).mdifferentiable (by simp) x)
   have hv := DFunLike.congr_fun hcomp v
-  erw [ContinuousLinearMap.comp_apply, OppositeModel.mfderiv_affine_neg] at hv
+  erw [ContinuousLinearMap.comp_apply, ThreeManifold.ConnectedSum.mfderiv_affine_neg] at hv
   rw [map_neg] at hv
-  rw [show (0 : E3) + (-1 : ℝ) • x = -x from by simp] at hv
+  rw [show (0 : (EuclideanSpace ℝ (Fin 3))) + (-1 : ℝ) • x = -x from by simp] at hv
   simpa [neg_one_smul] using hv
 
 end BallChart
@@ -162,55 +196,63 @@ def reflect (c : OrientedBallChart M) : OrientedBallChart M.opposite where
     intro x hx
     have hx' : -x ∈ c.toBallChart.chart.source := c.toBallChart.reflect_source_subset hx
     have hchain :
-        (OrientationAssembly.ballChartTangentEquiv (c.toBallChart.reflect) hx).toLinearEquiv
-          = (OrientationAssembly.ballChartTangentEquiv c.toBallChart hx').toLinearEquiv.trans
+        (ThreeManifold.ConnectedSum.ballChartTangentEquiv (c.toBallChart.reflect) hx).toLinearEquiv
+          = (ThreeManifold.ConnectedSum.ballChartTangentEquiv c.toBallChart hx').toLinearEquiv.trans
             (LinearEquiv.smulOfNeZero ℝ
               (TangentSpace (𝓡 3) (c.toBallChart.chart (-x))) (-1) (by norm_num)) := by
       refine LinearEquiv.ext fun v => ?_
       erw [LinearEquiv.trans_apply, LinearEquiv.smulOfNeZero_apply]
       exact BallChart.reflect_chart_mfderiv_apply c.toBallChart hx' (v := v)
-    change Orientation.map (Fin 3) (OrientationAssembly.ballChartTangentEquiv
+    change Orientation.map (Fin 3) (ThreeManifold.ConnectedSum.ballChartTangentEquiv
         (c.toBallChart.reflect) hx).toLinearEquiv
-        (OrientationAssembly.stdOrientation x)
+        (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation x)
       = M.opposite.orientation.orientation ((c.toBallChart.reflect).chart x)
     rw [hchain]
-    erw [← OrientationAssembly.orientation_map_map_trans
-      (OrientationAssembly.ballChartTangentEquiv c.toBallChart hx').toLinearEquiv
+    erw [← DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_map_map_trans
+      (ThreeManifold.ConnectedSum.ballChartTangentEquiv c.toBallChart hx').toLinearEquiv
       (LinearEquiv.smulOfNeZero ℝ
         (TangentSpace (𝓡 3) (c.toBallChart.chart (-x))) (-1) (by norm_num))
-      (OrientationAssembly.stdOrientation x)]
-    rw [show OrientationAssembly.stdOrientation x = OrientationAssembly.stdOrientation (-x)
-      from OrientationAssembly.stdOrientation_eq x (-x)]
+      (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation x)]
+    rw [show DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation x = DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation (-x)
+      from DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation_eq x (-x)]
     erw [c.preserves_orientation (-x) hx']
     rw [show M.opposite.orientation = M.orientation.opposite from rfl]
     rw [show (M.orientation.opposite).orientation
         = fun y => -(M.orientation.orientation y) from rfl]
-    exact OrientationAssembly.orientation_map_neg_tangent _ _
+    exact ThreeManifold.ConnectedSum.orientation_map_neg_tangent _ _
 
-theorem reflect_apply (c : OrientedBallChart M) (x : E3) :
-    (c.reflect).toBallChart.chart x = c.toBallChart.chart (-x) := rfl
+theorem reflect_apply (c : OrientedBallChart M) (x : (EuclideanSpace ℝ (Fin 3))) :
+    (c.reflect).toBallChart.chart x = c.toBallChart.chart (-x) := by
+  change (c.toBallChart.chart : (EuclideanSpace ℝ (Fin 3)) → M.Carrier) (-x)
+    = (c.toBallChart.chart : (EuclideanSpace ℝ (Fin 3)) → M.Carrier) (-x)
+  rfl
 
 end OrientedBallChart
-
 
 section Identity
 
 variable (X Y : ConnectedClosedOrientedManifold.{u} 3)
 
 theorem boundaryAttachment_val (z : ConnectedSumQuotient.csSphere) :
-    (((boundaryAttachment.1.toHomeomorph z : ConnectedSumQuotient.csSphere)) : E3)
-      = -(z : E3) := rfl
+    (((boundaryAttachment.1.toHomeomorph z : ConnectedSumQuotient.csSphere)) : (EuclideanSpace ℝ (Fin 3)))
+      = -(z : (EuclideanSpace ℝ (Fin 3))) := rfl
 
 def reflectChart (M : ConnectedClosedOrientedManifold.{u} 3) : BallChart 3 (𝓡 3) M.Carrier :=
   (orientedBallChart M).toBallChart.reflect
 
-theorem reflectChart_apply (M : ConnectedClosedOrientedManifold.{u} 3) (x : E3) :
-    (reflectChart M).chart x = (orientedBallChart M).toBallChart.chart (-x) := rfl
+theorem reflectChart_apply (M : ConnectedClosedOrientedManifold.{u} 3) (x : (EuclideanSpace ℝ (Fin 3))) :
+    (reflectChart M).chart x = (orientedBallChart M).toBallChart.chart (-x) := by
+  change ((orientedBallChart M).toBallChart.chart : (EuclideanSpace ℝ (Fin 3)) → M.Carrier) (-x)
+    = ((orientedBallChart M).toBallChart.chart : (EuclideanSpace ℝ (Fin 3)) → M.Carrier) (-x)
+  rfl
 
 theorem reflectChart_boundaryMap_val (M : ConnectedClosedOrientedManifold.{u} 3)
     (z : ConnectedSumQuotient.csSphere) :
     ((reflectChart M).boundaryMap z : M.Carrier)
-      = ((orientedBallChart M).toBallChart.boundaryMap (-z) : M.Carrier) := rfl
+      = ((orientedBallChart M).toBallChart.boundaryMap (-z) : M.Carrier) := by
+  change ((orientedBallChart M).toBallChart.boundaryMap (-z) : M.Carrier)
+    = ((orientedBallChart M).toBallChart.boundaryMap (-z) : M.Carrier)
+  rfl
 
 theorem reflectHomeomorph_boundary_left (z : ConnectedSumQuotient.csSphere) :
     (Homeomorph.refl X.Carrier) ((orientedBallChart X).toBallChart.chart z)
@@ -255,7 +297,6 @@ def reflectHomeomorph :
 
 end Identity
 
-
 section Smoothness
 
 variable (X Y : ConnectedClosedOrientedManifold.{u} 3)
@@ -266,13 +307,13 @@ theorem mem_interior_reflect {c : BallChart 3 (𝓡 3) X.Carrier} {y : X.Carrier
   rwa [BallChart.reflect_image_closedBall]
 
 theorem notMem_chart_ball_of_mem_interior {c : BallChart 3 (𝓡 3) X.Carrier} {y : X.Carrier}
-    (hy : y ∈ c.interior) : y ∉ c.chart '' Metric.ball (0 : E3) 1 := by
+    (hy : y ∈ c.interior) : y ∉ c.chart '' Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
   rw [BallChart.mem_interior] at hy
   exact fun h => hy (Set.image_mono Metric.ball_subset_closedBall h)
 
 theorem mem_punctured_reflect {c : BallChart 3 (𝓡 3) X.Carrier} {y : X.Carrier}
-    (hy : y ∉ c.chart '' Metric.ball (0 : E3) 1) :
-    y ∉ c.reflect.chart '' Metric.ball (0 : E3) 1 := by
+    (hy : y ∉ c.chart '' Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) 1) :
+    y ∉ c.reflect.chart '' Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
   rwa [BallChart.reflect_image_ball]
 
 theorem reflectHomeomorph_inl (p : (orientedBallChart X).toBallChart.Punctured) :
@@ -346,8 +387,8 @@ theorem reflectHomeomorph_collarMap (p : ConnectedSumQuotient.CollarDomain) :
       reflectHomeomorph_inl]
     refine congrArg (ConnectedSumQuotient.inl (reflectChart X) (reflectChart Y)
       boundaryAttachment.1.toHomeomorph) (Subtype.ext ?_)
-    change (orientedBallChart X).toBallChart.chart ((1 + (t : ℝ)) • (z : E3))
-      = (reflectChart X).chart ((1 + (t : ℝ)) • (boundaryAttachment.1.toHomeomorph z : E3))
+    change (orientedBallChart X).toBallChart.chart ((1 + (t : ℝ)) • (z : (EuclideanSpace ℝ (Fin 3))))
+      = (reflectChart X).chart ((1 + (t : ℝ)) • (boundaryAttachment.1.toHomeomorph z : (EuclideanSpace ℝ (Fin 3))))
     rw [reflectChart_apply]
     congr 1
     rw [boundaryAttachment_val]
@@ -359,17 +400,15 @@ theorem reflectHomeomorph_collarMap (p : ConnectedSumQuotient.CollarDomain) :
     refine congrArg (ConnectedSumQuotient.inr (reflectChart X) (reflectChart Y)
       boundaryAttachment.1.toHomeomorph) (Subtype.ext ?_)
     change (orientedBallChart Y).toBallChart.chart ((1 - (t : ℝ))
-        • (boundaryAttachment.1.toHomeomorph z : E3))
+        • (boundaryAttachment.1.toHomeomorph z : (EuclideanSpace ℝ (Fin 3))))
       = (reflectChart Y).chart ((1 - (t : ℝ))
-        • (boundaryAttachment.1.toHomeomorph (boundaryAttachment.1.toHomeomorph z) : E3))
+        • (boundaryAttachment.1.toHomeomorph (boundaryAttachment.1.toHomeomorph z) : (EuclideanSpace ℝ (Fin 3))))
     rw [reflectChart_apply]
     congr 1
     rw [boundaryAttachment_involutive, boundaryAttachment_val]
     simp
 
 end CollarFormula
-
-
 
 section Smooth
 
@@ -379,6 +418,18 @@ theorem mem_interior_of_reflect {c : BallChart 3 (𝓡 3) X.Carrier} {y : X.Carr
     (hy : y ∈ c.reflect.interior) : y ∈ c.interior := by
   rw [BallChart.mem_interior] at hy ⊢
   rwa [BallChart.reflect_image_closedBall] at hy
+
+private theorem reflect_localDiffeomorphAt_cancel
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+    {A B C : Type*} [TopologicalSpace A] [ChartedSpace H A]
+    [TopologicalSpace B] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) B]
+    [TopologicalSpace C] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) C]
+    {g : A → B} {F : B → C} {x : A}
+    (hg : IsLocalDiffeomorphAt I (𝓡 3) ∞ g x)
+    (hcomp : IsLocalDiffeomorphAt I (𝓡 3) ∞ (F ∘ g) x) :
+    IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ F (g x) :=
+  DifferentialGeometry.isLocalDiffeomorphAt_of_comp hcomp hg
 
 theorem isLocalDiffeomorph_reflectHomeomorph :
     letI := ConnectedSumQuotient.csChartedSpace (orientedBallChart X).toBallChart
@@ -456,31 +507,7 @@ theorem isLocalDiffeomorph_reflectHomeomorph :
           reflectHomeomorph X Y (ConnectedSumQuotient.interiorLeft
             (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
             boundaryAttachment.1 x)) u := hEq ▸ hcomposite
-    have hpt : hg.localInverse (ConnectedSumQuotient.interiorLeft
-        (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-        boundaryAttachment.1 u) = u := hg.localInverse_left_inv hg.localInverse_mem_target
-    have hFcomp' : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-        (fun x : ↥(orientedBallChart X).toBallChart.interior =>
-          reflectHomeomorph X Y (ConnectedSumQuotient.interiorLeft
-            (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-            boundaryAttachment.1 x))
-        (hg.localInverse (ConnectedSumQuotient.interiorLeft
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 u)) := by
-      rw [hpt]; exact hFcomp
-    have h2 : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-        (fun y => reflectHomeomorph X Y (ConnectedSumQuotient.interiorLeft
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 (hg.localInverse y)))
-        (ConnectedSumQuotient.interiorLeft (orientedBallChart X).toBallChart
-          (orientedBallChart Y).toBallChart boundaryAttachment.1 u) :=
-      (hg.localInverse_isLocalDiffeomorphAt).comp (K := 𝓡 3)
-        (P := ConnectedSumQuotient (reflectChart X) (reflectChart Y)
-          boundaryAttachment.1.toHomeomorph) hFcomp'
-    refine isLocalDiffeomorphAt_of_eventuallyEq ?_ h2
-    filter_upwards [hg.localInverse_eventuallyEq_right] with y hy
-    simpa only [Function.comp_apply, id_eq] using
-      (congrArg (fun z => reflectHomeomorph X Y z) hy).symm
+    exact reflect_localDiffeomorphAt_cancel (𝓡 3) hg hFcomp
   · have hg : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
         (ConnectedSumQuotient.interiorRight (orientedBallChart X).toBallChart
           (orientedBallChart Y).toBallChart boundaryAttachment.1) v :=
@@ -521,31 +548,7 @@ theorem isLocalDiffeomorph_reflectHomeomorph :
           reflectHomeomorph X Y (ConnectedSumQuotient.interiorRight
             (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
             boundaryAttachment.1 x)) v := hEq ▸ hcomposite
-    have hpt : hg.localInverse (ConnectedSumQuotient.interiorRight
-        (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-        boundaryAttachment.1 v) = v := hg.localInverse_left_inv hg.localInverse_mem_target
-    have hFcomp' : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-        (fun x : ↥(orientedBallChart Y).toBallChart.interior =>
-          reflectHomeomorph X Y (ConnectedSumQuotient.interiorRight
-            (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-            boundaryAttachment.1 x))
-        (hg.localInverse (ConnectedSumQuotient.interiorRight
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 v)) := by
-      rw [hpt]; exact hFcomp
-    have h2 : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-        (fun y => reflectHomeomorph X Y (ConnectedSumQuotient.interiorRight
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 (hg.localInverse y)))
-        (ConnectedSumQuotient.interiorRight (orientedBallChart X).toBallChart
-          (orientedBallChart Y).toBallChart boundaryAttachment.1 v) :=
-      (hg.localInverse_isLocalDiffeomorphAt).comp (K := 𝓡 3)
-        (P := ConnectedSumQuotient (reflectChart X) (reflectChart Y)
-          boundaryAttachment.1.toHomeomorph) hFcomp'
-    refine isLocalDiffeomorphAt_of_eventuallyEq ?_ h2
-    filter_upwards [hg.localInverse_eventuallyEq_right] with y hy
-    simpa only [Function.comp_apply, id_eq] using
-      (congrArg (fun z => reflectHomeomorph X Y z) hy).symm
+    exact reflect_localDiffeomorphAt_cancel (𝓡 3) hg hFcomp
   · have hg : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
         (ConnectedSumQuotient.collarMap (orientedBallChart X).toBallChart
           (orientedBallChart Y).toBallChart boundaryAttachment.1) p :=
@@ -574,33 +577,9 @@ theorem isLocalDiffeomorph_reflectHomeomorph :
           (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
           boundaryAttachment.1 x)) p := by
       rw [hEq]; exact hcomp
-    have hpt : hg.localInverse (ConnectedSumQuotient.collarMap
-        (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-        boundaryAttachment.1 p) = p := hg.localInverse_left_inv hg.localInverse_mem_target
-    have hFcomp' : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-        (fun x => reflectHomeomorph X Y (ConnectedSumQuotient.collarMap
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 x))
-        (hg.localInverse (ConnectedSumQuotient.collarMap
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 p)) := by
-      rw [hpt]; exact hFcomp
-    have h2 : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-        (fun y => reflectHomeomorph X Y (ConnectedSumQuotient.collarMap
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 (hg.localInverse y)))
-        (ConnectedSumQuotient.collarMap (orientedBallChart X).toBallChart
-          (orientedBallChart Y).toBallChart boundaryAttachment.1 p) :=
-      (hg.localInverse_isLocalDiffeomorphAt).comp (K := 𝓡 3)
-        (P := ConnectedSumQuotient (reflectChart X) (reflectChart Y)
-          boundaryAttachment.1.toHomeomorph) hFcomp'
-    refine isLocalDiffeomorphAt_of_eventuallyEq ?_ h2
-    filter_upwards [hg.localInverse_eventuallyEq_right] with y hy
-    simpa only [Function.comp_apply, id_eq] using
-      (congrArg (fun z => reflectHomeomorph X Y z) hy).symm
+    exact reflect_localDiffeomorphAt_cancel ((𝓡 2).prod 𝓘(ℝ, ℝ)) hg hFcomp
 
 end Smooth
-
 
 section Diffeomorphism
 

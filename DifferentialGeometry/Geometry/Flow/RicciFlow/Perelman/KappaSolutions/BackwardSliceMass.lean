@@ -1,25 +1,37 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
-import Mathlib.Topology.Order.MonotoneConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+module
+
+public import Mathlib.Topology.Order.MonotoneConvergence
+public import DifferentialGeometry.Analysis.Order.AntitoneLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceMass.Defs
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.CompleteLattice.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.MonotoneConvergence
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology ENNReal
-
-private theorem tendsto_antitoneOn_mul_atTop {V : ℝ → ℝ≥0∞}
-    (hV : AntitoneOn V (Ioi 0)) {tau : ℕ → ℝ}
-    (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
-    {a : ℝ} (ha : 0 < a) :
-    Tendsto (fun i => V (tau i * a)) atTop (𝓝 (⨅ t : Ioi (0 : ℝ), V t)) := by
-  have hm : Antitone (fun t : Ioi (0 : ℝ) => V t) :=
-    fun x y hxy => hV x.property y.property hxy
-  have hesc : Tendsto (fun i => (⟨tau i * a, mul_pos (htau i) ha⟩ : Ioi (0 : ℝ)))
-      atTop atTop := by
-    apply tendsto_atTop.mpr
-    intro b
-    filter_upwards [(hescape.atTop_mul_const ha).eventually_ge_atTop (b : ℝ)] with i hi
-    exact hi
-  exact (tendsto_atTop_iInf hm).comp hesc
 
 private theorem eventually_antitoneOn_mul_le {V : ℝ → ℝ≥0∞}
     (hV : AntitoneOn V (Ioi 0)) {tau : ℕ → ℝ}
@@ -28,7 +40,7 @@ private theorem eventually_antitoneOn_mul_le {V : ℝ → ℝ≥0∞}
     (hb : (⨅ t : Ioi (0 : ℝ), V t) < b) :
     ∀ᶠ i in atTop, ∀ θ ∈ Ici a,
       (⨅ t : Ioi (0 : ℝ), V t) ≤ V (tau i * θ) ∧ V (tau i * θ) < b := by
-  have hlim := tendsto_antitoneOn_mul_atTop hV htau hescape ha
+  have hlim := DifferentialGeometry.Analysis.Order.tendsto_antitoneOn_mul_atTop hV htau hescape ha
   filter_upwards [hlim.eventually (gt_mem_nhds hb)] with i hi
   intro θ hθ
   have hp : 0 < tau i * θ := mul_pos (htau i) (ha.trans_le hθ)
@@ -39,10 +51,9 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 open MeasureTheory
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -53,18 +64,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem normalizedShrinkerMass_scaleMetric (g : SmoothRiemannianMetric I M)
-    (f : M → ℝ) {c : ℝ} (hc : 0 < c) :
-    normalizedShrinkerMass (scaleMetric c hc g) f =
-      ENNReal.ofReal (Real.sqrt c) ^ Module.finrank ℝ E * normalizedShrinkerMass g f := by
-  unfold normalizedShrinkerMass
-  rw [volume_scaleMetric, lintegral_smul_measure, smul_eq_mul]
-
 theorem normalizedShrinkerMass_backward_slice_eq_intrinsicReducedVolume
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : ℝ) (p : M) {tau : ℝ} (htau : 0 < tau) :
     normalizedShrinkerMass
-      (scaleMetric tau⁻¹ (inv_pos.mpr htau) (S.base.metric (T - tau)))
+      (scaleMetric tau⁻¹ (inv_pos.mpr htau) (S.metric (T - tau)))
       (fun x => lCost S T p x tau / (2 * Real.sqrt tau)) =
         intrinsicReducedVolume S T p tau := by
   rw [normalizedShrinkerMass_scaleMetric]
@@ -83,21 +87,17 @@ theorem normalizedShrinkerMass_backward_slice_eq_intrinsicReducedVolume
   congr 2
   ring
 
-def asymptoticReducedVolume {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M) : ℝ≥0∞ :=
-  ⨅ tau : Ioi (0 : ℝ), intrinsicReducedVolume S T p tau
-
 theorem intrinsicReducedVolume_tendsto_mul_atTop_of_antitone
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M)
     (hmono : AntitoneOn (intrinsicReducedVolume S T p) (Ioi 0))
     {tau : ℕ → ℝ} (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
     {a : ℝ} (ha : 0 < a) :
     Tendsto (fun i => intrinsicReducedVolume S T p (tau i * a))
       atTop (𝓝 (asymptoticReducedVolume S T p)) :=
-  tendsto_antitoneOn_mul_atTop hmono htau hescape ha
+  DifferentialGeometry.Analysis.Order.tendsto_antitoneOn_mul_atTop hmono htau hescape ha
 
 theorem eventually_intrinsicReducedVolume_mul_lt_of_antitone
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M)
     (hmono : AntitoneOn (intrinsicReducedVolume S T p) (Ioi 0))
     {tau : ℕ → ℝ} (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
     {a : ℝ} (ha : 0 < a) {b : ℝ≥0∞} (hb : asymptoticReducedVolume S T p < b) :
@@ -107,7 +107,7 @@ theorem eventually_intrinsicReducedVolume_mul_lt_of_antitone
   eventually_antitoneOn_mul_le hmono htau hescape ha hb
 
 theorem intrinsicReducedVolume_sub_tendsto_zero_of_antitone
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M)
     (hmono : AntitoneOn (intrinsicReducedVolume S T p) (Ioi 0))
     {tau : ℕ → ℝ} (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
@@ -129,13 +129,13 @@ theorem intrinsicReducedVolume_sub_tendsto_zero_of_antitone
 section BackwardSlice
 
 variable [CompleteSpace E]
-  {D : RealTimeInterval} (F : CheegerGromovCompactness.PointedFlowData (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData (I := I) D)
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : T2Space F.M := F.t2
-private local instance : SigmaCompactSpace F.M := F.sigmaCompact
+local instance BackwardSliceMass.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance instChartedSpaceBackwardSliceMass : ChartedSpace H F.M := F.charted
+local instance instIsManifoldBackwardSliceMass : IsManifold I ∞ F.M := F.smooth
+local instance BackwardSliceMass.instT2SpaceM : T2Space F.M := F.t2
+local instance BackwardSliceMass.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem backwardSliceSequence_normalizedShrinkerMass_tendsto
     (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
@@ -157,4 +157,4 @@ theorem backwardSliceSequence_normalizedShrinkerMass_tendsto
 
 end BackwardSlice
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

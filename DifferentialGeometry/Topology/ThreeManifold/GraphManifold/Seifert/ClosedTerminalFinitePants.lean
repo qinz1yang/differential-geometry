@@ -1,26 +1,67 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteGeneration
+module
 
-/-!
-# Actual generators of the compact pants surface
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
+public import DifferentialGeometry.Topology.Homotopy.RadialAnnulus
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubsequence
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
+public import DifferentialGeometry.Analysis.Complex.Circle
 
-The left and right open halves of the compact planar pants retract radially onto the two
-native hole circles. Their overlap is convex. The circle maps and their genuine bijective
-fundamental-group maps provide the geometric input for actual boundary generation.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open Set DifferentialGeometry
 open DifferentialGeometry.Topology.VanKampen
 open scoped Topology ContinuousMap unitInterval ComplexConjugate
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Radial
 variable (K : Set ℂ) (c : ℂ) (r : ℝ)
 
 abbrev RadialAnnulus := ↥{z : ℂ | z ∈ K ∧ r ≤ ‖z - c‖}
+
+def radialSphereHomeomorph (hr : 0 < r) :
+    Circle ≃ₜ ↥(Metric.sphere (c : ℂ) r) where
+  toFun := fun t => ⟨c + (r : ℂ) * conj (t : ℂ), by
+    rw [Metric.mem_sphere, dist_eq_norm]
+    rw [add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_of_nonneg hr.le,
+      Complex.norm_conj, Circle.norm_coe, mul_one]⟩
+  invFun := circleNormalize (fun z : ↥(Metric.sphere (c : ℂ) r) => conj (z.1 - c))
+    (by fun_prop) (by
+      intro z
+      exact (map_ne_zero conj).2 (by
+        intro hz0
+        have hz := z.2
+        rw [Metric.mem_sphere, dist_eq_norm] at hz
+        rw [hz0, norm_zero] at hz
+        linarith))
+  left_inv t := by
+    apply Circle.coe_injective
+    change conj (c + (r : ℂ) * conj (t : ℂ) - c) /
+      (‖conj (c + (r : ℂ) * conj (t : ℂ) - c)‖ : ℂ) = t
+    rw [add_sub_cancel_left, map_mul, Complex.conj_ofReal, Complex.conj_conj]
+    exact DifferentialGeometry.Analysis.Complex.mul_div_norm_of_pos_of_norm_eq_one hr (Circle.norm_coe t)
+  right_inv z := by
+    apply Subtype.ext
+    change c + (r : ℂ) * conj (conj (z.1 - c) / (‖conj (z.1 - c)‖ : ℂ)) = z.1
+    rw [map_div₀, Complex.conj_conj, Complex.conj_ofReal, Complex.norm_conj]
+    have hz : ‖z.1 - c‖ = r := by
+      have h := z.2
+      rwa [Metric.mem_sphere, dist_eq_norm] at h
+    rw [hz]
+    field_simp [hr.ne']
+    ring
+  continuous_toFun := by fun_prop
+  continuous_invFun := (circleNormalize (fun z : ↥(Metric.sphere (c : ℂ) r) => conj (z.1 - c))
+    (by fun_prop) (by
+      intro z
+      exact (map_ne_zero conj).2 (by
+        intro hz0
+        have hz := z.2
+        rw [Metric.mem_sphere, dist_eq_norm] at hz
+        rw [hz0, norm_zero] at hz
+        linarith))).continuous
 
 def radialAnnulusCircle (hr : 0 < r) (hS : Metric.sphere c r ⊆ K) :
     C(Circle, RadialAnnulus K c r) :=
@@ -50,7 +91,7 @@ theorem radialAnnulusDirection_circle (hr : 0 < r) (hS : Metric.sphere c r ⊆ K
   change conj (c + (r : ℂ) * conj (t : ℂ) - c) /
     (‖conj (c + (r : ℂ) * conj (t : ℂ) - c)‖ : ℂ) = t
   rw [add_sub_cancel_left, map_mul, Complex.conj_ofReal, Complex.conj_conj]
-  exact circleNormalize_real_mul hr (Circle.norm_coe t)
+  exact DifferentialGeometry.Analysis.Complex.mul_div_norm_of_pos_of_norm_eq_one hr (Circle.norm_coe t)
 
 def radialAnnulusHomotopy (hr : 0 < r) (hS : Metric.sphere c r ⊆ K)
     (hK : Convex ℝ K) :
@@ -100,7 +141,6 @@ def radialAnnulusHomotopy (hr : 0 < r) (hS : Metric.sphere c r ⊆ K)
     have hn : ‖x.1 - c‖ ≠ 0 := (hr.trans_le x.2.2).ne'
     simp [hn]
 
-
 def radialAnnulusHomotopyEquiv (hr : 0 < r) (hS : Metric.sphere c r ⊆ K)
     (hK : Convex ℝ K) : RadialAnnulus K c r ≃ₕ Circle where
   toFun := radialAnnulusDirection K c r hr
@@ -111,19 +151,41 @@ def radialAnnulusHomotopyEquiv (hr : 0 < r) (hS : Metric.sphere c r ⊆ K)
 theorem bijective_map_radialAnnulusCircle (hr : 0 < r)
     (hS : Metric.sphere c r ⊆ K) (hK : Convex ℝ K) (t : Circle) :
     Function.Bijective (FundamentalGroup.map (radialAnnulusCircle K c r hr hS) t) := by
-  apply bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse
-    (radialAnnulusHomotopyEquiv K c r hr hS hK)
-  intro a
-  exact DFunLike.congr_fun (radialAnnulusDirection_circle K c r hr hS) a
+  let e := radialAnnulusHomotopyEquivSphere K c r hr hS hK
+  let H : C(Circle, ↥(Metric.sphere (c : ℂ) r)) :=
+    ⟨radialSphereHomeomorph (c := c) (r := r) hr,
+      (radialSphereHomeomorph (c := c) (r := r) hr).continuous⟩
+  have heq : radialAnnulusCircle K c r hr hS = e.invFun.comp H := by
+    apply ContinuousMap.ext
+    intro u
+    apply Subtype.ext
+    rfl
+  have hmap : Function.Bijective (FundamentalGroup.map e.invFun (H t)) := by
+    let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv e.symm
+    have hb : Function.Bijective (E.functor.map :
+      (FundamentalGroupoid.mk (H t) ⟶ FundamentalGroupoid.mk (H t)) →
+        (E.functor.obj (FundamentalGroupoid.mk (H t)) ⟶
+          E.functor.obj (FundamentalGroupoid.mk (H t)))) :=
+      E.fullyFaithfulFunctor.map_bijective _ _
+    exact CategoryTheory.End.homEquiv.symm.bijective.comp
+      (hb.comp CategoryTheory.End.homEquiv.bijective)
+  rw [heq, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
+  exact hmap.comp (bijective_fundamentalGroupMap_homeomorph
+    (radialSphereHomeomorph (c := c) (r := r) hr) t)
+
+private theorem pathConnectedSpace_radialAnnulus_aux (hr : 0 < r)
+    (hS : Metric.sphere c r ⊆ K) (hK : Convex ℝ K) :
+    PathConnectedSpace (RadialAnnulus K c r) := by
+  have : PathConnectedSpace ↥(Metric.sphere (c : ℂ) r) :=
+    (radialSphereHomeomorph (c := c) (r := r) hr).pathConnectedSpace
+  exact VanKampen.pathConnectedSpace_of_homotopyEquiv
+    (radialAnnulusHomotopyEquivSphere K c r hr hS hK).symm
 
 theorem pathConnectedSpace_radialAnnulus (hr : 0 < r)
     (hS : Metric.sphere c r ⊆ K) (hK : Convex ℝ K) :
     PathConnectedSpace (RadialAnnulus K c r) where
-  nonempty := ⟨radialAnnulusCircle K c r hr hS 1⟩
-  joined x y := ⟨((radialAnnulusHomotopy K c r hr hS hK).evalAt x).symm.trans
-    (((PathConnectedSpace.somePath (radialAnnulusDirection K c r hr x)
-      (radialAnnulusDirection K c r hr y)).map (radialAnnulusCircle K c r hr hS).continuous).trans
-        ((radialAnnulusHomotopy K c r hr hS hK).evalAt y))⟩
+  nonempty := (pathConnectedSpace_radialAnnulus_aux K c r hr hS hK).nonempty
+  joined x y := (pathConnectedSpace_radialAnnulus_aux K c r hr hS hK).joined x y
 
 end Radial
 
@@ -212,8 +274,8 @@ theorem closedPantsLeftCircle_val (t : Circle) :
 
 theorem bijective_map_closedPantsLeftCircle (t : Circle) :
     Function.Bijective (FundamentalGroup.map closedPantsLeftCircle t) := by
-  rw [closedPantsLeftCircle, GC.Topology.fundamentalGroup_map_comp]
-  exact (bijective_map_homeomorph closedPantsLeftRadialHomeomorph _).comp
+  rw [closedPantsLeftCircle, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
+  exact (bijective_fundamentalGroupMap_homeomorph closedPantsLeftRadialHomeomorph _).comp
     (bijective_map_radialAnnulusCircle _ _ _ (by norm_num)
       closedPantsLeftConvex_sphere convex_closedPantsLeftConvex t)
 
@@ -285,8 +347,8 @@ theorem closedPantsRightCircle_val (t : Circle) :
 
 theorem bijective_map_closedPantsRightCircle (t : Circle) :
     Function.Bijective (FundamentalGroup.map closedPantsRightCircle t) := by
-  rw [closedPantsRightCircle, GC.Topology.fundamentalGroup_map_comp]
-  exact (bijective_map_homeomorph closedPantsRightRadialHomeomorph _).comp
+  rw [closedPantsRightCircle, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
+  exact (bijective_fundamentalGroupMap_homeomorph closedPantsRightRadialHomeomorph _).comp
     (bijective_map_radialAnnulusCircle _ _ _ (by norm_num)
       closedPantsRightConvex_sphere convex_closedPantsRightConvex t)
 
@@ -294,7 +356,6 @@ instance pathConnectedSpace_closedPantsRight : PathConnectedSpace ↥closedPants
   have := pathConnectedSpace_radialAnnulus _ _ _ (by norm_num)
     closedPantsRightConvex_sphere convex_closedPantsRightConvex
   exact closedPantsRightRadialHomeomorph.pathConnectedSpace
-
 
 def closedPantsStrip : Set ℂ :=
   {z | ‖z‖ ≤ 3 ∧ z.re < 1 / 2 ∧ -(1 / 2) < z.re}
@@ -364,4 +425,4 @@ instance pathConnectedSpace_closedPants : PathConnectedSpace ClosedPants := by
         by norm_num [closedPantsLeft], by norm_num [closedPantsRight]⟩
 
 end CompactPants
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

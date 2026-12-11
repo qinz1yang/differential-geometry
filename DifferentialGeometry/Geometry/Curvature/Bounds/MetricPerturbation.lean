@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.MetricDerivatives
-import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.MetricDerivatives
+public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
+public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+
+public section
 
 set_option autoImplicit false
 
@@ -8,10 +12,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -19,12 +23,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [BoundarylessManifold I M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 theorem exists_pos_bound_intrinsic_curvature_derivative_of_metric_error
     (j : ℕ) (eps A : ℝ) (heps : eps < 1) :
     ∃ C > 0, ∀ (G g : SmoothRiemannianMetric I M) (x : M),
-      (∀ s ≤ j + 2, metricDerivNorm s g G G x ≤ eps) →
+      (∀ s ≤ j + 2, Convergence.metricDerivNorm s g G G x ≤ eps) →
       (∀ s ≤ j, Real.sqrt (normSq0S G x (4 + s)
         (iterCov G 4 (metricRm04 G) s x)) ≤ A) →
       Real.sqrt (normSq0S g x (4 + j)
@@ -49,7 +51,7 @@ theorem exists_pos_bound_intrinsic_curvature_derivative_of_metric_error
       (I := I) (M := M) j L B (max 0 A) hL hB (le_max_left _ _)
   refine ⟨C, hC, ?_⟩
   intro G g x herror hreference
-  have herr (s : ℕ) (hs : s ≤ j + 2) : metricDerivNorm s g G G x ≤ rho :=
+  have herr (s : ℕ) (hs : s ≤ j + 2) : Convergence.metricDerivNorm s g G G x ≤ rho :=
     (herror s hs).trans (le_max_right _ _)
   have hequiv (v : TangentSpace I x) :
       L⁻¹ * G.inner x v v ≤ g.inner x v v ∧
@@ -58,8 +60,8 @@ theorem exists_pos_bound_intrinsic_curvature_derivative_of_metric_error
     constructor
     · simpa only [L, inv_inv] using hl
     · exact hu.trans (mul_le_mul_of_nonneg_right hupper (metric_inner_self_nonneg G x v))
-  have hjets (s : ℕ) (hs : s ≤ j + 2) : metricCovDerivNorm s g G x ≤ B := by
-    have hself : metricCovDerivNorm s G G x ≤ Real.sqrt (Module.finrank ℝ E : ℝ) := by
+  have hjets (s : ℕ) (hs : s ≤ j + 2) : Bounds.metricCovDerivNorm s g G x ≤ B := by
+    have hself : Bounds.metricCovDerivNorm s G G x ≤ Real.sqrt (Module.finrank ℝ E : ℝ) := by
       cases s with
       | zero => exact (metricCovDerivNorm_self_zero G x).le
       | succ s => rw [covNorm_self_succ]; exact Real.sqrt_nonneg _

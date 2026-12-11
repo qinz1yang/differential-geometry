@@ -3,25 +3,22 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
-import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.CirclePrismComparison
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskPseudoIsotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
-import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerived
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
-import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceAnnulusComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryBallTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceAnnulusComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSphereRecognition
+
+public section
 
 open Set Topology
 
@@ -656,8 +653,8 @@ theorem IsCombinatorialManifold.exists_isPLSphere_one_isPreconnected_sdiff
     isPLSphere_one_of_edgeGraph_connected G hG1 (edgeGraph_connected_of_isConnected_space G hGconn)
   refine ⟨G.space, hGsph, space_mono_of_faces_subset hGfaces, ?_⟩
   set F := K.space \ G.space with hFdef
-  have hopenF : ∀ σ ∈ K.faces, σ ∉ G.faces → openSimplex σ ⊆ F := fun σ hσ hσG x hx =>
-    ⟨K.convexHull_subset_space hσ (openSimplex_subset_convexHull σ hx),
+  have hopenF : ∀ σ ∈ K.faces, σ ∉ G.faces → Analysis.Convex.openSimplex σ ⊆ F := fun σ hσ hσG x hx =>
+    ⟨K.convexHull_subset_space hσ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hx),
       notMem_space_of_notMem_faces hGfaces hσ hσG hx⟩
   have htriG : ∀ r : {s : Finset E // s ∈ K.faces ∧ s.card = 3}, r.1 ∉ G.faces := by
     intro r hr
@@ -665,11 +662,11 @@ theorem IsCombinatorialManifold.exists_isPLSphere_one_isPreconnected_sdiff
     have := r.2.2
     omega
   have hclosure {σ τ : Finset E} (hτ : τ.Nonempty) (hστ : σ ⊆ τ) {x : E}
-      (hx : x ∈ openSimplex σ) : x ∈ closure (openSimplex τ) :=
+      (hx : x ∈ Analysis.Convex.openSimplex σ) : x ∈ closure (Analysis.Convex.openSimplex τ) :=
     convexHull_subset_closure_openSimplex hτ
-      (convexHull_mono (Finset.coe_subset.mpr hστ) (openSimplex_subset_convexHull σ hx))
-  have hjoin {τ : Finset E} (x : E) (hx : x ∈ closure (openSimplex τ)) :
-      IsPreconnected (openSimplex τ ∪ {x}) :=
+      (convexHull_mono (Finset.coe_subset.mpr hστ) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hx))
+  have hjoin {τ : Finset E} (x : E) (hx : x ∈ closure (Analysis.Convex.openSimplex τ)) :
+      IsPreconnected (Analysis.Convex.openSimplex τ ∪ {x}) :=
     (convex_openSimplex τ).isPreconnected.subset_closure subset_union_left
       (union_subset subset_closure (singleton_subset_iff.mpr hx))
   obtain ⟨x₁, hx₁⟩ := hconn.nonempty
@@ -678,10 +675,10 @@ theorem IsCombinatorialManifold.exists_isPLSphere_one_isPreconnected_sdiff
     hK.isCombinatorialManifoldWithBoundary.exists_face_superset_card_eq hσ₁
   obtain ⟨r₀, -⟩ : ∃ r₀ : {s : Finset E // s ∈ K.faces ∧ s.card = 3}, r₀.1 = τ₁ :=
     ⟨⟨τ₁, hτ₁, hτ₁card⟩, rfl⟩
-  obtain ⟨x₀, hx₀⟩ : ∃ x₀, x₀ ∈ openSimplex r₀.1 :=
+  obtain ⟨x₀, hx₀⟩ : ∃ x₀, x₀ ∈ Analysis.Convex.openSimplex r₀.1 :=
     ⟨_, centroid_mem_openSimplex (K.nonempty_of_mem_faces r₀.2.1)⟩
   have htri : ∀ r : {s : Finset E // s ∈ K.faces ∧ s.card = 3},
-      openSimplex r.1 ⊆ connectedComponentIn F x₀ := by
+      Analysis.Convex.openSimplex r.1 ⊆ connectedComponentIn F x₀ := by
     intro r
     obtain ⟨p⟩ := hTsTree.connected.preconnected r r₀
     induction p with
@@ -706,12 +703,12 @@ theorem IsCombinatorialManifold.exists_isPLSphere_one_isPreconnected_sdiff
         · exact hnotT hfT
       have hfne : (r.1 ∩ r'.1).Nonempty := K.nonempty_of_mem_faces hf.1
       set z := (r.1 ∩ r'.1).centroid ℝ id
-      have hz : z ∈ openSimplex (r.1 ∩ r'.1) := centroid_mem_openSimplex hfne
+      have hz : z ∈ Analysis.Convex.openSimplex (r.1 ∩ r'.1) := centroid_mem_openSimplex hfne
       have hzF : z ∈ F := hopenF _ hf.1 hfG hz
       have hS₁ := hjoin z (hclosure (K.nonempty_of_mem_faces r.2.1) Finset.inter_subset_left hz)
       have hS₂ := hjoin z (hclosure (K.nonempty_of_mem_faces r'.2.1) Finset.inter_subset_right hz)
       have hS := hS₁.union z (Or.inr rfl) (Or.inr rfl) hS₂
-      have hSF : (openSimplex r.1 ∪ {z}) ∪ (openSimplex r'.1 ∪ {z}) ⊆ F :=
+      have hSF : (Analysis.Convex.openSimplex r.1 ∪ {z}) ∪ (Analysis.Convex.openSimplex r'.1 ∪ {z}) ⊆ F :=
         union_subset (union_subset (hopenF _ r.2.1 (htriG r)) (singleton_subset_iff.mpr hzF))
           (union_subset (hopenF _ r'.2.1 (htriG r')) (singleton_subset_iff.mpr hzF))
       have hy' := centroid_mem_openSimplex (K.nonempty_of_mem_faces r'.2.1)
@@ -722,12 +719,12 @@ theorem IsCombinatorialManifold.exists_isPLSphere_one_isPreconnected_sdiff
     intro y hy
     obtain ⟨σ, hσ, hyσ⟩ := exists_face_mem_openSimplex K hy.1
     have hσG : σ ∉ G.faces := fun h =>
-      hy.2 (G.convexHull_subset_space h (openSimplex_subset_convexHull σ hyσ))
+      hy.2 (G.convexHull_subset_space h (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hyσ))
     obtain ⟨τ, hτ, hστ, hτcard⟩ :=
       hK.isCombinatorialManifoldWithBoundary.exists_face_superset_card_eq hσ
     let r : {s : Finset E // s ∈ K.faces ∧ s.card = 3} := ⟨τ, hτ, hτcard⟩
     have hS := hjoin y (hclosure (K.nonempty_of_mem_faces hτ) hστ hyσ)
-    have hSF : openSimplex τ ∪ {y} ⊆ F :=
+    have hSF : Analysis.Convex.openSimplex τ ∪ {y} ⊆ F :=
       union_subset (hopenF τ hτ (htriG r)) (singleton_subset_iff.mpr hy)
     have hy' := centroid_mem_openSimplex (K.nonempty_of_mem_faces hτ)
     have hsub := hS.subset_connectedComponentIn (Or.inl hy') hSF

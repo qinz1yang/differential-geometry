@@ -3,11 +3,44 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.SurfacePointSmoothingMapsTo
-import DifferentialGeometry.Topology.Manifold.SurfaceSegmentFamilySmoothing
-import DifferentialGeometry.Topology.PlanarJordan.SegmentCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialFaceSeparation
-import DifferentialGeometry.Analysis.Convex.SegmentInterior
+module
+
+public import DifferentialGeometry.Analysis.Convex.SegmentInterior
+public import DifferentialGeometry.Topology.Manifold.SurfacePointSmoothingMapsTo
+public import DifferentialGeometry.Topology.Manifold.SurfaceSegmentFamilySmoothing
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialFaceSeparation
+public import DifferentialGeometry.Topology.PlanarJordan.SegmentCoordinates
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+
+public section
 
 open Set Filter Topology
 open scoped ContDiff Manifold
@@ -59,7 +92,7 @@ theorem exists_smooth_simplicial_skeleton
   have hg₀ext {x : M} (hx : x ∉ L₀)
       (hh : IsLocalDiffeomorphAt 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ h x) :
       IsLocalDiffeomorphAt 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ g₀ x := by
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hh
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hh
     filter_upwards [hL₀.isClosed.isOpen_compl.mem_nhds hx] with y hy
     exact hg₀out hy
   have hg₀P : IsLocalDiffeomorphOn 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ g₀ P := by
@@ -67,7 +100,7 @@ theorem exists_smooth_simplicial_skeleton
     by_cases hxΩ : (x : M) ∈ Ω
     · exact hg₀T ⟨x, (hPfin.inter_of_left Ω).mem_toFinset.mpr ⟨x.property, hxΩ⟩⟩
     · exact hg₀ext (fun hxL => hxΩ (hL₀Ω hxL)) (hout ⟨x, hxΩ⟩)
-  let E := {s : K.faces // s.val.card = 2 ∧ openSimplex s.val ⊆ interior K.space}
+  let E := {s : K.faces // s.val.card = 2 ∧ DifferentialGeometry.Analysis.Convex.openSimplex s.val ⊆ interior K.space}
   have hpairs (i : E) : ∃ p q : Plane, p ≠ q ∧ i.val.val = {p, q} :=
     Finset.card_eq_two.mp i.property.1
   choose p q hpq hpqs using hpairs
@@ -81,7 +114,7 @@ theorem exists_smooth_simplicial_skeleton
       AffineMap.lineMap (p i) (q i) '' Icc (0 : ℝ) 1 := by
     rw [hpqs i]
     simp only [Finset.coe_pair, convexHull_pair, segment_eq_image_lineMap]
-  have hopen (i : E) : openSimplex i.val.val =
+  have hopen (i : E) : DifferentialGeometry.Analysis.Convex.openSimplex i.val.val =
       AffineMap.lineMap (p i) (q i) '' Ioo (0 : ℝ) 1 := by
     rw [hpqs i]
     exact (openSimplex_pair_eq_openSegment (hpq i)).trans
@@ -90,7 +123,7 @@ theorem exists_smooth_simplicial_skeleton
     rw [image_image, show C i.val = a.symm '' convexHull ℝ (i.val.val : Set Plane) from rfl,
       hseg, image_image]
     exact image_congr fun t _ => hA i t
-  have hAO (i : E) : A i '' (σ '' Ioo (0 : ℝ) 1) = a.symm '' openSimplex i.val.val := by
+  have hAO (i : E) : A i '' (σ '' Ioo (0 : ℝ) 1) = a.symm '' DifferentialGeometry.Analysis.Convex.openSimplex i.val.val := by
     rw [image_image, hopen, image_image]
     exact image_congr fun t _ => hA i t
   have hhas (i : E) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : σ t ∈ (A i).source := by
@@ -114,7 +147,7 @@ theorem exists_smooth_simplicial_skeleton
     rcases convexHull_subset_or_disjoint_openSimplex K i.val.property s.property with hc | hd
     · exact Or.inl (image_mono hc)
     · exact Or.inr (hdisimage
-        ((openSimplex_subset_convexHull _).trans
+        ((DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _).trans
         ((K.convexHull_subset_space i.val.property).trans hKa))
         ((K.convexHull_subset_space s.property).trans hKa) hd)
   have hdis : Pairwise fun i j : E =>
@@ -122,7 +155,7 @@ theorem exists_smooth_simplicial_skeleton
     intro i j hij
     rw [hAO, hAS]
     exact hdisimage
-      ((openSimplex_subset_convexHull _).trans
+      ((DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _).trans
         ((K.convexHull_subset_space i.val.property).trans hKa))
       ((K.convexHull_subset_space j.val.property).trans hKa)
       (disjoint_openSimplex_convexHull_of_card_eq K i.val.property j.val.property
@@ -136,11 +169,11 @@ theorem exists_smooth_simplicial_skeleton
     simpa only [hA, AffineMap.lineMap_apply_zero, AffineMap.lineMap_apply_one] using
       And.intro (mem_image_of_mem a.symm hp) (mem_image_of_mem a.symm hq)
   have hAΩ (i : E) (t : ℝ) (ht : t ∈ Ioo (0 : ℝ) 1) : A i (σ t) ∈ Ω \ P := by
-    have hx : A i (σ t) ∈ a.symm '' openSimplex i.val.val :=
+    have hx : A i (σ t) ∈ a.symm '' DifferentialGeometry.Analysis.Convex.openSimplex i.val.val :=
       hAO i ▸ mem_image_of_mem (A i) (mem_image_of_mem σ ht)
     refine ⟨image_mono i.property.2 hx, ?_⟩
     exact fun hxp => disjoint_left.mp (hdisimage
-      ((openSimplex_subset_convexHull _).trans
+      ((DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _).trans
         ((K.convexHull_subset_space i.val.property).trans hKa))
       (K.vertices_subset_space.trans hKa)
       (disjoint_openSimplex_vertices_of_one_lt_card K i.val.property
@@ -154,7 +187,7 @@ theorem exists_smooth_simplicial_skeleton
   have hgext {x : M} (hx : x ∉ L₁)
       (hh : IsLocalDiffeomorphAt 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ g₀ x) :
       IsLocalDiffeomorphAt 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ g x := by
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := g₀) _ hh
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := g₀) _ hh
     filter_upwards [hL₁.isClosed.isOpen_compl.mem_nhds hx] with y hy
     exact hgout hy
   have hgP : IsLocalDiffeomorphOn 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ g P :=
@@ -178,7 +211,7 @@ theorem exists_smooth_simplicial_skeleton
       exact hgP ⟨x, hvx ▸ mem_image_of_mem a.symm hs⟩
     · have hs2 : s.card = 2 := by omega
       obtain ⟨p, q, hpq, hspq⟩ := Finset.card_eq_two.mp hs2
-      have hopen' : openSimplex s = openSegment ℝ p q := by
+      have hopen' : DifferentialGeometry.Analysis.Convex.openSimplex s = openSegment ℝ p q := by
         rw [hspq]
         exact openSimplex_pair_eq_openSegment hpq
       have hpK : p ∈ K.space := K.subset_space hs (by rw [hspq]; simp)
@@ -188,7 +221,7 @@ theorem exists_smooth_simplicial_skeleton
         have hxS : (x : M) ∈ A i '' (σ '' Icc (0 : ℝ) 1) := (hAS i).symm ▸ x.property
         obtain ⟨_, ⟨t, ht, rfl⟩, htx⟩ := hxS
         exact htx ▸ hgseg i t ht
-      · by_cases hvopen : v ∈ openSimplex s
+      · by_cases hvopen : v ∈ DifferentialGeometry.Analysis.Convex.openSimplex s
         · have hxout : (x : M) ∉ Ω := by
             rintro ⟨w, hw, hwx⟩
             have hvw := a.symm.toOpenPartialHomeomorph.injOn

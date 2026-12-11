@@ -1,18 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
-import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceCoordinates
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Frame
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Frame
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceCoordinates
+public import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
+
+public section
+
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle Filter
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open scoped Manifold Topology ContDiff BigOperators
+open _root_.Bundle Filter
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open scoped Manifold _root_.Topology ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [FiniteDimensional ℝ E]
@@ -21,60 +22,49 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M]
 
-private theorem connectionDifferenceLowAt_chart_tendsto_zero
-    {T : Type*} {l : Filter T}
-    (g₁ g₂ : T → SmoothRiemannianMetric I M)
-    (g₀ : SmoothRiemannianMetric I M) (x : M)
-    (hgram : ∀ i j : Fin (Module.finrank ℝ E),
-      Tendsto (fun t => chartGramMatrix (I := I) (g₁ t) x x i j) l
-        (𝓝 (chartGramMatrix (I := I) g₀ x x i j)))
-    (hconn₁ : ∀ i j k : Fin (Module.finrank ℝ E),
-      Tendsto (fun t => chartChristoffel (I := I) (g₁ t) x i j k (extChartAt I x x)) l
-        (𝓝 (chartChristoffel (I := I) g₀ x i j k (extChartAt I x x))))
-    (hconn₂ : ∀ i j k : Fin (Module.finrank ℝ E),
-      Tendsto (fun t => chartChristoffel (I := I) (g₂ t) x i j k (extChartAt I x x)) l
-        (𝓝 (chartChristoffel (I := I) g₀ x i j k (extChartAt I x x))))
-    (K : Fin 3 → Fin (Module.finrank ℝ E)) :
-    Tendsto (fun t => connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x
-      (fun a => chartBasisVecFiber (I := I) x (K a) x)) l (𝓝 0) := by
-  have hterm (m : Fin (Module.finrank ℝ E)) :
-      Tendsto (fun t =>
-        (chartChristoffel (I := I) (g₁ t) x (K 0) (K 1) m (extChartAt I x x) -
-          chartChristoffel (I := I) (g₂ t) x (K 0) (K 1) m (extChartAt I x x)) *
-            chartGramMatrix (I := I) (g₁ t) x x m (K 2)) l (𝓝 0) := by
-    simpa only [sub_self, zero_mul] using
-      ((hconn₁ (K 0) (K 1) m).sub (hconn₂ (K 0) (K 1) m)).mul (hgram m (K 2))
-  simpa only [connChartComp (g₁ _) (g₂ _) x K
-      (self_mem_chartLeviCivitaGoodSet (I := I) (α := x)), Finset.sum_const_zero] using
-    tendsto_finsetSum Finset.univ (fun m _ => hterm m)
 
 theorem tendsto_connectionDifferenceSq_zero_of_chartChristoffel
     {T : Type*} {l : Filter T}
     (g₁ g₂ : T → SmoothRiemannianMetric I M)
     (g₀ : SmoothRiemannianMetric I M) (x : M)
     (hgram : ∀ i j : Fin (Module.finrank ℝ E),
-      Tendsto (fun t => chartGramMatrix (I := I) (g₁ t) x x i j) l
-        (𝓝 (chartGramMatrix (I := I) g₀ x x i j)))
+      Tendsto (fun t => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ t) x x i j) l
+        (𝓝 (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g₀ x x i j)))
     (hconn₁ : ∀ i j k : Fin (Module.finrank ℝ E),
-      Tendsto (fun t => chartChristoffel (I := I) (g₁ t) x i j k (extChartAt I x x)) l
-        (𝓝 (chartChristoffel (I := I) g₀ x i j k (extChartAt I x x))))
+      Tendsto (fun t => ChartBridge.Christoffel.chartChristoffel (I := I) (g₁ t) x i j k (extChartAt I x x)) l
+        (𝓝 (ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i j k (extChartAt I x x))))
     (hconn₂ : ∀ i j k : Fin (Module.finrank ℝ E),
-      Tendsto (fun t => chartChristoffel (I := I) (g₂ t) x i j k (extChartAt I x x)) l
-        (𝓝 (chartChristoffel (I := I) g₀ x i j k (extChartAt I x x)))) :
+      Tendsto (fun t => ChartBridge.Christoffel.chartChristoffel (I := I) (g₂ t) x i j k (extChartAt I x x)) l
+        (𝓝 (ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i j k (extChartAt I x x)))) :
     Tendsto (fun t => connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x) l (𝓝 0) := by
-  exact DifferentialGeometry.Tensor0SBundle.tendsto_normSq0S_zero_of_chart_components
+  have hlow :
+      ∀ K : Fin 3 → Fin (Module.finrank ℝ E),
+      Tendsto (fun t => connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x
+        (fun a => chartBasisVecFiber (I := I) x (K a) x)) l (𝓝 0)
+      := by
+        intro K
+        have hterm (m : Fin (Module.finrank ℝ E)) :
+            Tendsto (fun t =>
+              (ChartBridge.Christoffel.chartChristoffel (I := I) (g₁ t) x (K 0) (K 1) m (extChartAt I x x) -
+                ChartBridge.Christoffel.chartChristoffel (I := I) (g₂ t) x (K 0) (K 1) m (extChartAt I x x)) *
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ t) x x m (K 2)) l (𝓝 0) := by
+          simpa only [sub_self, zero_mul] using
+            ((hconn₁ (K 0) (K 1) m).sub (hconn₂ (K 0) (K 1) m)).mul (hgram m (K 2))
+        simpa only [connChartComp (g₁ _) (g₂ _) x K
+            (self_mem_chartLeviCivitaGoodSet (I := I) (α := x)), Finset.sum_const_zero] using
+          tendsto_finsetSum Finset.univ (fun m _ => hterm m)
+  exact DifferentialGeometry.Geometry.Metric.Family.tendsto_normSq0S_zero_of_chart_components
     g₁ g₀ x (fun t => connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x) hgram
-    (connectionDifferenceLowAt_chart_tendsto_zero g₁ g₂ g₀ x hgram hconn₁ hconn₂)
+    hlow
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Connection
 
 end
 
 noncomputable section
 
 open Bundle Filter Set
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -89,33 +79,33 @@ private theorem leviCivita_difference_eq_sum
     (g g₀ : SmoothRiemannianMetric I M) (x : M)
     (u w : TangentSpace I x)
     (hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
-    CovariantDerivative.difference (LeviCivita (I := I) g) (LeviCivita (I := I) g₀) x u w =
+    CovariantDerivative.difference (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g₀) x u w =
       ∑ j, ∑ i,
         ((chartBasisFamily (I := I) x hx).repr u j *
           (chartBasisFamily (I := I) x hx).repr w i) •
-          ∑ k, (chartChristoffel (I := I) g x i j k (extChartAt I x x) -
-            chartChristoffel (I := I) g₀ x i j k (extChartAt I x x)) •
+          ∑ k, (ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x) -
+            ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i j k (extChartAt I x x)) •
               chartBasisVecFiber (I := I) x k x := by
   classical
   let b := chartBasisFamily (I := I) x hx
   let A := CovariantDerivative.difference
-    (LeviCivita (I := I) g) (LeviCivita (I := I) g₀) x
+    (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g₀) x
   have hchart (i j : Fin (Module.finrank ℝ E)) :
       A (b j) (b i) =
-        ∑ k, (chartChristoffel (I := I) g x i j k (extChartAt I x x) -
-          chartChristoffel (I := I) g₀ x i j k (extChartAt I x x)) •
+        ∑ k, (ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x) -
+          ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i j k (extChartAt I x x)) •
             chartBasisVecFiber (I := I) x k x := by
     dsimp only [A, b]
     rw [chartBasisFamily_apply, chartBasisFamily_apply,
-      christoffelSymbolDifference_expansion _ _ _ (chartBasisVecFiber_isLocalFrame x) hx]
+      Coordinates.Connection.christoffelSymbolDifference_expansion _ _ _ (chartBasisVecFiber_isLocalFrame x) hx]
     refine Finset.sum_congr rfl fun k _ => ?_
     apply congrArg (fun c : ℝ => c • chartBasisVecFiber (I := I) x k x)
-    rw [christoffelSymbolDifferenceInFrame_eq_sub _ _ _ _ i j k
+    rw [Coordinates.Connection.christoffelSymbolDifferenceInFrame_eq_sub _ _ _ _ i j k
       (chartBasisVec_alpha_mdifferentiableAt (I := I) x j
         (self_mem_chartLeviCivitaGoodSet (I := I) (α := x))),
-      christoffelSymbolInFrame_chartBasisVecFiber g x
+      ChartBridge.christoffelSymbolInFrame_chartBasisVecFiber g x
         (self_mem_chartLeviCivitaGoodSet (I := I) (α := x)),
-      christoffelSymbolInFrame_chartBasisVecFiber g₀ x
+      ChartBridge.christoffelSymbolInFrame_chartBasisVecFiber g₀ x
         (self_mem_chartLeviCivitaGoodSet (I := I) (α := x))]
   have hu : A u = ∑ j, b.repr u j • A (b j) := by
     conv_lhs => rw [← b.sum_repr u]
@@ -136,23 +126,23 @@ theorem tendsto_leviCivita_difference_zero_of_chartChristoffel
     (g : T → SmoothRiemannianMetric I M) (g₀ : SmoothRiemannianMetric I M)
     (x : M)
     (hconn : ∀ i j k : Fin (Module.finrank ℝ E),
-      Tendsto (fun t => chartChristoffel (I := I) (g t) x i j k (extChartAt I x x)) l
-        (𝓝 (chartChristoffel (I := I) g₀ x i j k (extChartAt I x x))))
+      Tendsto (fun t => ChartBridge.Christoffel.chartChristoffel (I := I) (g t) x i j k (extChartAt I x x)) l
+        (𝓝 (ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i j k (extChartAt I x x))))
     (u w : TangentSpace I x) :
     Tendsto (fun t => CovariantDerivative.difference
-      (LeviCivita (I := I) (g t)) (LeviCivita (I := I) g₀) x u w) l (𝓝 0) := by
+      (leviCivitaConnection (I := I) (g t)) (leviCivitaConnection (I := I) g₀) x u w) l (𝓝 0) := by
   classical
   have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     mem_baseSet_trivializationAt E (TangentSpace I) x
   let b := chartBasisFamily (I := I) x hx
   have hsum (i j) : Tendsto (fun t =>
-      ∑ k, (chartChristoffel (I := I) (g t) x i j k (extChartAt I x x) -
-        chartChristoffel (I := I) g₀ x i j k (extChartAt I x x)) •
+      ∑ k, (ChartBridge.Christoffel.chartChristoffel (I := I) (g t) x i j k (extChartAt I x x) -
+        ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i j k (extChartAt I x x)) •
           chartBasisVecFiber (I := I) x k x) l (𝓝 0) := by
     simpa only [sub_self, zero_smul, Finset.sum_const_zero] using
       tendsto_finsetSum Finset.univ (fun k _ =>
         ((hconn i j k).sub (tendsto_const_nhds (x :=
-          chartChristoffel (I := I) g₀ x i j k (extChartAt I x x)))).smul
+          ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i j k (extChartAt I x x)))).smul
           (tendsto_const_nhds (x := chartBasisVecFiber (I := I) x k x)))
   have h := tendsto_finsetSum Finset.univ fun j _ =>
     tendsto_finsetSum Finset.univ fun i _ =>
@@ -165,11 +155,11 @@ theorem tendsto_leviCivita_difference_pairing_zero_of_chartChristoffel
     (g : T → SmoothRiemannianMetric I M) (g₀ h : SmoothRiemannianMetric I M)
     (x : M)
     (hconn : ∀ i j k : Fin (Module.finrank ℝ E),
-      Tendsto (fun t => chartChristoffel (I := I) (g t) x i j k (extChartAt I x x)) l
-        (𝓝 (chartChristoffel (I := I) g₀ x i j k (extChartAt I x x))))
+      Tendsto (fun t => ChartBridge.Christoffel.chartChristoffel (I := I) (g t) x i j k (extChartAt I x x)) l
+        (𝓝 (ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i j k (extChartAt I x x))))
     (u w v : TangentSpace I x) :
     Tendsto (fun t => h.inner x (CovariantDerivative.difference
-      (LeviCivita (I := I) (g t)) (LeviCivita (I := I) g₀) x u w) v) l (𝓝 0) := by
+      (leviCivitaConnection (I := I) (g t)) (leviCivitaConnection (I := I) g₀) x u w) v) l (𝓝 0) := by
   have ht := tendsto_leviCivita_difference_zero_of_chartChristoffel g g₀ x hconn u w
   have hc : Continuous (fun z : TangentSpace I x => h.inner x z v) :=
     (h.inner x).continuous.clm_apply continuous_const

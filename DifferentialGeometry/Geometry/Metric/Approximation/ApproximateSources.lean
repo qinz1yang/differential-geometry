@@ -1,9 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+
+public section
 
 open Filter
 open scoped Topology
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 universe u v w
 variable {X : ℕ → Type u} {Y : ℕ → Type v} {Z : Type w}
@@ -11,7 +17,7 @@ variable [∀ i, MetricSpace (X i)] [∀ i, MetricSpace (Y i)] [MetricSpace Z]
 variable {p : ∀ i, X i} {q : ∀ i, Y i} {z : Z} {δ : ℕ → ℝ}
 
 theorem of_approximate_sources (h : PointedGHConverges q z)
-    (f : ∀ i, KleinerLottApprox (p i) (q i) (δ i))
+    (f : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (q i) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) : PointedGHConverges p z := by
   refine ⟨h.complete_space, fun R ε hε hεR => ?_⟩
   have hR : 0 < R := hε.trans hεR
@@ -32,4 +38,4 @@ theorem of_approximate_sources (h : PointedGHConverges q z)
   rw [he] at H
   exact ⟨H⟩
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

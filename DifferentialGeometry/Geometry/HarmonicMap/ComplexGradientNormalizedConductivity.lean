@@ -1,25 +1,23 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootConductivity
-import DifferentialGeometry.Analysis.Complex.PowerConjugation
-import DifferentialGeometry.Analysis.Elliptic.Planar.PowerPullback
-import Mathlib.Analysis.Matrix.Normed
+module
+
+public import Mathlib.Analysis.Matrix.Normed
+public import DifferentialGeometry.Analysis.Complex.PowerConjugation
+public import DifferentialGeometry.Analysis.Elliptic.Planar.PowerPullback
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootConductivity
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Metric Manifold Bundle DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
--- This scope supplies the finite-dimensional matrix regularity structures.
--- Every quantitative estimate below still uses the complex-plane operator norm.
 open scoped Matrix.Norms.Elementwise
 
 namespace DifferentialGeometry.Geometry
-
-private theorem complexPlaneMatrixOperator_one :
-    complexPlaneMatrixOperator 1 = ContinuousLinearMap.id ℝ ℂ := by
-  ext z
-  apply Complex.ext <;> simp [complexPlaneMatrixOperator, Complex.real_smul]
 
 private theorem complexPlaneMatrixOperator_mul
     (A B : Matrix (Fin 2) (Fin 2) ℝ) :
@@ -71,19 +69,15 @@ private theorem complexPlaneMatrixOperator_power_conjugate
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The literal matrix principal in the normalized branch coordinate extends
-with one continuous derivative and zero derivative at the center. Its operator
-bounds and physical chart domain come from the same original-metric height and
-leading frame. No coefficient estimate is an additional hypothesis. -/
 theorem chartLeadingPlaneProjection_normalized_conductivity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hsrc : x ∈ (chartAt E p).source)
     {b : Fin (Module.finrank ℝ E) → ℂ} (hb : b ≠ 0)
-    (hnull : (∑ i, ∑ j, (chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
+    (hnull : (∑ i, ∑ j, (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x i j : ℂ) * b i * b j) = 0)
     {N : E} (hN : chartLeadingPlaneProjection g p x b N = 0)
     (hunit : chartGramBilin g p x N N = 1)
     (L : ℂ →L[ℝ] E)
-    (hL : ∀ w, L w = (chartModelBasis E).equivFunL.symm
+    (hL : ∀ w, L w = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)) (c : ℂ)
     {m : ℕ} (hm : 1 ≤ m) {H : ℂ → ℝ}
     (hH : ContDiffAt ℝ 2 H 0) (hH0 : H 0 = 0) (hDH : fderiv ℝ H 0 = 0)

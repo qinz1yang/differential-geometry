@@ -1,5 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZeroNaturality
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZeroNaturality
+
+@[expose] public section
+
 noncomputable section
 
 open CategoryTheory ContinuousMap Module Set

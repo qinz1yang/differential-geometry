@@ -1,10 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapQuotient
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M]
 variable {precision : ι → ℝ} {L : ℝ}
@@ -14,10 +17,10 @@ variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
 local notation "LabelQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
-private def componentOnSum : IndexedCaps ι L ⊕ cutCore f → ConnectedComponents (cutCore f) :=
+def componentOnSum : IndexedCaps ι L ⊕ cutCore f → ConnectedComponents (cutCore f) :=
   Sum.elim (fun p => cuttingSphereComponent hδ f hf hdisj p.1) ConnectedComponents.mk
 
-private theorem componentOnSum_rel (a b : IndexedCaps ι L ⊕ cutCore f)
+theorem componentOnSum_rel (a b : IndexedCaps ι L ⊕ cutCore f)
     (h : adjunctionRel (indexedCapBoundary (ι := ι) hL)
       (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj) a b) :
     componentOnSum hδ f hf hdisj a = componentOnSum hδ f hf hdisj b := by

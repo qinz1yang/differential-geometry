@@ -1,34 +1,49 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryData
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
+module
 
-/-!
-# Closed triangle blocks with hyperbolic base: the shape and the model
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Rat
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.Rat
+import all Mathlib.Algebra.Star.Rat
+import all Mathlib.Data.Rat.Cast.Defs
+import all Mathlib.Algebra.Order.Star.Rat
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
 
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §0).
-For charts `C` of a closed triangle block with `orbChi < 0` the hole orders satisfy
-`1/p₁ + 1/p₂ + 1/p₃ < 1` (`sum_inv_holeOrder_of_hyp`), so they give CF's hyperbolic
-`CompactShape` with the outer cone third (`closedHypShape`). The model `closedConnectionModel` is
-`H² × ℝ` when `euler = 0` and `SL₂~` otherwise (`closedConnectionModel_of_hyp`), in both cases with
-base curvature `-1`; its connection curvature is `0`, resp. `1`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open GC.Geometry GC.Endpoint
+open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace SeifertData
+namespace Data.SeifertData
 
 variable (d : SeifertData)
 
 theorem closedConnectionModel_of_hyp (hχ : d.orbChi < 0) :
     d.closedConnectionModel = if d.euler = 0 then .hyperbolicProduct else .universalSL2 := by
-  simp [closedConnectionModel, not_lt.mpr hχ.le, hχ.ne]
+  unfold closedConnectionModel
+  simp only [not_lt.mpr hχ.le, hχ.ne]
+  rfl
 
 theorem closedConnectionModel_hyp_cases (hχ : d.orbChi < 0) :
     d.closedConnectionModel = .hyperbolicProduct ∨ d.closedConnectionModel = .universalSL2 := by
@@ -51,11 +66,11 @@ theorem closedConnectionModel_connectionCurvature_of_hyp (hχ : d.orbChi < 0) :
   rw [d.closedConnectionModel_of_hyp hχ]
   split_ifs <;> rfl
 
-end SeifertData
+end Data.SeifertData
 
-namespace SeifertBlockCharts
+namespace BlockCharts.SeifertBlockCharts
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d)
   (hc : d.ports = 0) (h3 : d.cones.length = 3)
 
 theorem sum_inv_holeOrder_of_hyp (hχ : d.orbChi < 0) :
@@ -63,7 +78,7 @@ theorem sum_inv_holeOrder_of_hyp (hχ : d.orbChi < 0) :
   have h := C.orbChi_eq_holes hc h3
   rw [Fin.sum_univ_three] at h
   have hq : (1 / (C.holeOrder hc h3 1 : ℚ) + 1 / C.holeOrder hc h3 2 +
-      1 / C.holeOrder hc h3 0) < 1 := by linarith
+      1 / C.holeOrder hc h3 0) < 1 := by linarith only [h, hχ]
   have := (Rat.cast_lt (K := ℝ)).mpr hq
   push_cast at this
   exact this
@@ -81,6 +96,6 @@ def closedHypShape (hχ : d.orbChi < 0) : CompactShape where
 theorem closedHypShape_curv (hχ : d.orbChi < 0) :
     (C.closedHypShape hc h3 hχ).curv = .hyperbolic := rfl
 
-end SeifertBlockCharts
+end BlockCharts.SeifertBlockCharts
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

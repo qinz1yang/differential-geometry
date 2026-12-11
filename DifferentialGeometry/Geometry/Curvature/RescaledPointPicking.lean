@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.ScalarPointPicking
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Curvature.ScalarPointPicking
+
+public section
 
 noncomputable section
 open Set Filter

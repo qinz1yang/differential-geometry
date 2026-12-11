@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.StageTransition
-import DifferentialGeometry.External.Schoenflies.LimitMap
-import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
+module
+
+public import DifferentialGeometry.External.Schoenflies.StageTransition
+public import DifferentialGeometry.External.Schoenflies.LimitMap
+public import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
+
+@[expose] public section
 
 /-!
 # From a sequence of transferred stages to a `LimitTower`

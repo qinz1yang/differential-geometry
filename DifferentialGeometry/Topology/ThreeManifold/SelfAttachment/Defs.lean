@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.BallChart.Defs
-import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
+module
+
+public import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
+public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -85,7 +89,7 @@ theorem continuous_secondBoundaryMap : Continuous (c.secondBoundaryMap d hdisj) 
 
 end BallChart
 
-namespace SelfAttachment
+namespace ThreeManifold.SelfAttachment.Defs
 
 variable {n : ℕ}
 
@@ -136,12 +140,12 @@ theorem continuous_attachingMap : Continuous (attachingMap c d hdisj a) := by
   · exact c.continuous_firstBoundaryMap d hdisj
   · exact (c.continuous_secondBoundaryMap d hdisj).comp a.continuous
 
-abbrev Quotient := AdjunctionSpace (boundaryInclusion (n := n)) (attachingMap c d hdisj a)
+protected abbrev Quotient := AdjunctionSpace (boundaryInclusion (n := n)) (attachingMap c d hdisj a)
 
-def coreInclusion : c.DoublePunctured d → Quotient c d hdisj a :=
+def coreInclusion : c.DoublePunctured d → Defs.Quotient c d hdisj a :=
   adjunctionLower (i := boundaryInclusion) (attachingMap c d hdisj a)
 
-def bandInclusion : Band (n := n) → Quotient c d hdisj a :=
+def bandInclusion : Band (n := n) → Defs.Quotient c d hdisj a :=
   adjunctionCell boundaryInclusion (attachingMap c d hdisj a)
 
 theorem seam_eq (q : Bool × Sphere (n := n)) :
@@ -175,12 +179,12 @@ theorem inclusions_inter :
       range (bandInclusion c d hdisj a ∘ boundaryInclusion) :=
   Manifold.Attachment.adjunction_inclusions_inter _ _ boundaryInclusion_injective
 
-instance instT2Space [T2Space M] : T2Space (Quotient c d hdisj a) :=
+instance instT2Space [T2Space M] : T2Space (Defs.Quotient c d hdisj a) :=
   Manifold.Attachment.adjunction_t2Space _ _ boundaryInclusion_injective
     (attachingMap_injective c d hdisj a) continuous_boundaryInclusion
     (continuous_attachingMap c d hdisj a)
 
-instance instCompactSpace [CompactSpace M] : CompactSpace (Quotient c d hdisj a) :=
+instance instCompactSpace [CompactSpace M] : CompactSpace (Defs.Quotient c d hdisj a) :=
   _root_.Quot.compactSpace
 
 theorem isClosedEmbedding_coreInclusion [T2Space M] :
@@ -195,5 +199,5 @@ theorem isClosedEmbedding_bandInclusion [T2Space M] :
     (attachingMap_injective c d hdisj a) continuous_boundaryInclusion
     (continuous_attachingMap c d hdisj a)
 
-end SelfAttachment
+end ThreeManifold.SelfAttachment.Defs
 end DifferentialGeometry.Topology

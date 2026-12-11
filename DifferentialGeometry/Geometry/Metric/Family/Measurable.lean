@@ -1,19 +1,23 @@
-import DifferentialGeometry.Analysis.Calculus.Manifold.Derivative.Measurable
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Derivative.Measurable
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+
+public section
 
 noncomputable section
 
 open Bundle MeasureTheory Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
 
-theorem MetricFamilySmoothOn.metricQuadratic_continuousOn_carrier
+theorem metricQuadratic_continuousOn_carrier
     (hg : MetricFamilySmoothOn D g) :
     ContinuousOn (fun p : ℝ × TangentBundle I M => (g p.1).inner p.2.proj p.2.2 p.2.2)
       (D.carrier ×ˢ univ) := by
@@ -36,7 +40,7 @@ theorem MetricFamilySmoothOn.metricQuadratic_continuousOn_carrier
 
 variable [I.Boundaryless]
 
-theorem MetricFamilySmoothOn.aemeasurable_metricQuadratic_mfderiv
+theorem aemeasurable_metricQuadratic_mfderiv
     (hg : MetricFamilySmoothOn D g) {μ : Measure ℝ} {Ω : Set ℝ} (hΩ : IsOpen Ω)
     (γ : ℝ → M) (hγ : ContinuousOn γ Ω)
     (hd : ∀ᵐ t ∂μ.restrict Ω, MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
@@ -46,7 +50,7 @@ theorem MetricFamilySmoothOn.aemeasurable_metricQuadratic_mfderiv
   apply Manifold.aemeasurable_continuous_tangentMap hΩ γ hγ hd
     (fun p => (g (τ p.1)).inner p.2.proj p.2.2 p.2.2)
   exact hg.metricQuadratic_continuousOn_carrier.comp
-    ((hτ.comp continuous_fst.continuousOn (fun p hp => hp.1)).prodMk
+    ((hτ.comp continuous_fst.continuousOn Set.mapsTo_fst_prod).prodMk
       continuous_snd.continuousOn) (fun p hp => ⟨hclock hp.1, mem_univ _⟩)
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn

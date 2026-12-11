@@ -1,5 +1,46 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BallEmbeddingIsotopy
-import DifferentialGeometry.Topology.Manifold.ManifoldIsotopyExtension
+module
+
+public import DifferentialGeometry.Topology.Manifold.ManifoldIsotopyExtension
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Module
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +48,8 @@ open Bundle Manifold Set Metric Filter Topology
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology (BallChart)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
@@ -35,8 +77,8 @@ theorem ballChartCenterTubeWithin_of_center_eq {U : Type u} [TopologicalSpace U]
   exact Set.disjoint_left.mp hdisj ⟨0, Metric.mem_closedBall_self (by norm_num), rfl⟩ hC
 
 theorem orientedBallChartIsotopicAwayFromCompact_of_centerComparison_and_centerTubeWithin
-    {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    [T2Space U] (o : ManifoldOrientation ThreeModel U 3) (b b' : OrientedBallEmbedding U o)
+    {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold Background.ThreeModel ∞ U]
+    [T2Space U] (o : ManifoldOrientation Background.ThreeModel U 3) (b b' : Reconstruction.OrientedBallEmbedding U o)
     (C : Set U) (hC : IsCompact C)
     (hdisj : Disjoint (b.chart '' Metric.closedBall (0 : ThreeSpace) 1) C)
     (hdisj' : Disjoint (b'.chart '' Metric.closedBall (0 : ThreeSpace) 1) C)
@@ -55,8 +97,8 @@ theorem ballChart_center_mem_target_of_center_eq {U : Type u} [TopologicalSpace 
   exact b'.chart.map_source (b'.closedBall_subset_source (Metric.mem_closedBall_self (by norm_num)))
 
 theorem orientedBallChartIsotopicAwayFromCompact_of_center_eq
-    {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
-    [T2Space U] (o : ManifoldOrientation ThreeModel U 3) (b b' : OrientedBallEmbedding U o)
+    {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold Background.ThreeModel ∞ U]
+    [T2Space U] (o : ManifoldOrientation Background.ThreeModel U 3) (b b' : Reconstruction.OrientedBallEmbedding U o)
     (C : Set U) (hC : IsCompact C)
     (hdisj : Disjoint (b.chart '' Metric.closedBall (0 : ThreeSpace) 1) C)
     (hdisj' : Disjoint (b'.chart '' Metric.closedBall (0 : ThreeSpace) 1) C)
@@ -77,7 +119,7 @@ private theorem affineBallChart_mem_source_iff
     exact DifferentialGeometry.Topology.BallChart.affine_source_subset c.toBallChart s r hr hs hx
   · intro hx
     rw [show (c.affine s r hr hs).chart.source
-        = Set.univ ∩ (DifferentialGeometry.Topology.AffineModel.affineDiffeomorph s r
+        = Set.univ ∩ (DifferentialGeometry.Topology.Manifold.affineDiffeomorph s r
             (ne_of_gt hr)).toPartialDiffeomorph.toPartialEquiv ⁻¹' c.chart.source from rfl]
     exact ⟨Set.mem_univ _, hx⟩
 
@@ -122,7 +164,7 @@ private theorem affineBallChart_centerTube_mem
   · rw [hpoint, DifferentialGeometry.Topology.OrientedBallChart.affine_apply, hshift]
 
 theorem exists_orientedBallEmbedding_not_ballChartCenterTubeWithin :
-    ∃ (b b' : OrientedBallEmbedding
+    ∃ (b b' : Reconstruction.OrientedBallEmbedding
         (DifferentialGeometry.Topology.standardThreeSphereLift.{0}).Carrier
         (DifferentialGeometry.Topology.standardThreeSphereLift.{0}).orientation)
       (C : Set (DifferentialGeometry.Topology.standardThreeSphereLift.{0}).Carrier),
@@ -149,10 +191,10 @@ theorem exists_orientedBallEmbedding_not_ballChartCenterTubeWithin :
     rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
       abs_of_pos (by norm_num : (0 : ℝ) < 3 / 4), hnorm]
     norm_num
-  let b : OrientedBallEmbedding M.Carrier M.orientation :=
-    OrientedBallEmbedding.ofOrientedBallChart c
-  let b' : OrientedBallEmbedding M.Carrier M.orientation :=
-    OrientedBallEmbedding.ofOrientedBallChart (c.affine s (1 / 8) hr hs)
+  let b : Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
+    Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c
+  let b' : Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
+    Reconstruction.OrientedBallEmbedding.ofOrientedBallChart (c.affine s (1 / 8) hr hs)
   have hb : b.chart = c.chart := rfl
   have hb' : b'.chart = (c.affine s (1 / 8) hr hs).chart := rfl
   refine ⟨b, b', {c.chart ((3 / 4 : ℝ) • s)}, isCompact_singleton, ?_, ?_, ?_, ?_⟩
@@ -160,7 +202,7 @@ theorem exists_orientedBallEmbedding_not_ballChartCenterTubeWithin :
     rintro y ⟨x, hx, rfl⟩ hy
     rw [Set.mem_singleton_iff] at hy
     have hxsrc : x ∈ c.chart.source :=
-      c.closedBall_subset_source (Metric.closedBall_subset_closedBall (by norm_num) hx)
+      c.closedBall_subset_source (_root_.Metric.closedBall_subset_closedBall (by norm_num) hx)
     have hxval : x = (3 / 4 : ℝ) • s := c.chart.toPartialEquiv.injOn hxsrc h3src hy
     have h1 : ‖x‖ ≤ 1 := by simpa [Metric.mem_closedBall, dist_eq_norm] using hx
     rw [hxval] at h1
@@ -214,7 +256,7 @@ theorem exists_orientedBallEmbedding_not_ballChartCenterTubeWithin :
     exact hmem (by simp)
 
 theorem exists_orientedBallEmbedding_ballChartCenterTubeWithin :
-    ∃ (b b' : OrientedBallEmbedding
+    ∃ (b b' : Reconstruction.OrientedBallEmbedding
         (DifferentialGeometry.Topology.standardThreeSphereLift.{0}).Carrier
         (DifferentialGeometry.Topology.standardThreeSphereLift.{0}).orientation)
       (C : Set (DifferentialGeometry.Topology.standardThreeSphereLift.{0}).Carrier),
@@ -245,10 +287,10 @@ theorem exists_orientedBallEmbedding_ballChartCenterTubeWithin :
     rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
       abs_of_pos (by norm_num : (0 : ℝ) < 9 / 8), hnorm]
     norm_num
-  let b : OrientedBallEmbedding M.Carrier M.orientation :=
-    OrientedBallEmbedding.ofOrientedBallChart c
-  let b' : OrientedBallEmbedding M.Carrier M.orientation :=
-    OrientedBallEmbedding.ofOrientedBallChart (c.affine s (1 / 8) hr hs)
+  let b : Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
+    Reconstruction.OrientedBallEmbedding.ofOrientedBallChart c
+  let b' : Reconstruction.OrientedBallEmbedding M.Carrier M.orientation :=
+    Reconstruction.OrientedBallEmbedding.ofOrientedBallChart (c.affine s (1 / 8) hr hs)
   have hb : b.chart = c.chart := rfl
   have hb' : b'.chart = (c.affine s (1 / 8) hr hs).chart := rfl
   refine ⟨b, b', {c.chart ((9 / 8 : ℝ) • s)}, ?_, Set.singleton_nonempty _,
@@ -264,7 +306,7 @@ theorem exists_orientedBallEmbedding_ballChartCenterTubeWithin :
     rintro y ⟨x, hx, rfl⟩ hy
     rw [Set.mem_singleton_iff] at hy
     have hxsrc : x ∈ c.chart.source :=
-      c.closedBall_subset_source (Metric.closedBall_subset_closedBall (by norm_num) hx)
+      c.closedBall_subset_source (_root_.Metric.closedBall_subset_closedBall (by norm_num) hx)
     have hxval : x = (9 / 8 : ℝ) • s := c.chart.toPartialEquiv.injOn hxsrc h9src hy
     have h1 : ‖x‖ ≤ 1 := by simpa [Metric.mem_closedBall, dist_eq_norm] using hx
     rw [hxval] at h1
@@ -323,4 +365,4 @@ theorem exists_orientedBallEmbedding_ballChartCenterTubeWithin :
       nlinarith [hv.2]
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold

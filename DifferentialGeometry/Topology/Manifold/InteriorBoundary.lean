@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+
+public section
 
 open Manifold Set
 open scoped Manifold Topology
@@ -42,3 +46,15 @@ theorem dense_interior : Dense (I.interior M) := by
     (chart_mem_atlas H x) hys.2).mpr hp_inExtTarget
 
 end ModelWithCorners
+
+namespace DifferentialGeometry.Topology.Manifold
+
+theorem boundarylessManifold_of_forall_isInteriorPoint {E H M : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H}
+    [TopologicalSpace M] [ChartedSpace H M]
+    (U : TopologicalSpace.Opens M) (hU : ∀ y ∈ U, I.IsInteriorPoint y) :
+    BoundarylessManifold I U :=
+  ⟨fun x => I.isInteriorPoint_iff_isInteriorPoint_val.mpr (hU x.1 x.2)⟩
+
+end DifferentialGeometry.Topology.Manifold

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.MarkedBallTubeProducer
-import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationBlockCount
-import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationSeam
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.MarkedBallRealization
+public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationBlockCount
+public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationSeam
+
+@[expose] public section
 
 noncomputable section
 
@@ -123,7 +127,7 @@ namespace PartialRealization
 
 variable {G : MarkedManifoldGraph.{u}} {e : G.Edge}
 
-theorem StepAssemblyData.partialRealization_flagCovered (D : StepAssemblyData G ∅ e) :
+theorem StepData.partialRealization_flagCovered (D : StepData G ∅ e) :
     (D.partialRealization).FlagCovered e := by
   intro x
   rcases D.partialRealization.covers x with ⟨v, y, hy⟩ | ⟨f, hf, q, hq⟩
@@ -132,8 +136,8 @@ theorem StepAssemblyData.partialRealization_flagCovered (D : StepAssemblyData G 
     subst hfe
     exact Or.inr ⟨_, q, hq⟩
 
-theorem StepAssemblyData.partialRealization_isBlockInvariant
-    {Z : ConnectedClosedOrientedManifold.{u} 3} (D : StepAssemblyData G ∅ e)
+theorem StepData.partialRealization_isBlockInvariant
+    {Z : ConnectedClosedOrientedManifold.{u} 3} (D : StepData G ∅ e)
     (hcorr : (D.partialRealization).componentCorrespondence)
     (hpres : (D.partialRealization).HasBlockPresentation Z) :
     (D.partialRealization).IsBlockInvariant Z :=
@@ -146,9 +150,9 @@ namespace MarkedManifoldGraph
 
 variable (G : MarkedManifoldGraph.{u})
 
-theorem not_stepAssemblyRel_cylinder_of_mem {S : Finset G.Edge} {e f : G.Edge}
+theorem not_stepRel_cylinder_of_mem {S : Finset G.Edge} {e f : G.Edge}
     (he : e ∉ S) (hf : f ∈ S) (q : G.cylinderCarrier f) (y : G.assemblyCarrier (insert e S)) :
-    ¬ G.stepAssemblyRel S e (Sum.inr ⟨⟨f, Finset.mem_insert_of_mem hf⟩, q⟩) y := by
+    ¬ G.stepGluingRel S e (Sum.inr ⟨⟨f, Finset.mem_insert_of_mem hf⟩, q⟩) y := by
   intro h
   have hne : f ≠ e := fun hfe => he (hfe ▸ hf)
   rcases h with ⟨z, hx, -⟩ | ⟨z, -, hx⟩ | ⟨z, hx, -⟩ | ⟨z, -, hx⟩

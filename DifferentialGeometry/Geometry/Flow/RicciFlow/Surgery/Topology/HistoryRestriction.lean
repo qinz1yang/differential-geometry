@@ -1,17 +1,24 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
-import Mathlib.Data.Finset.Max
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+module
+
+public import Mathlib.Data.Finset.Max
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
+
+public section
+
+section
 
 noncomputable section
 open Set
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
 
-def activeStage (t : Icc (0 : ℝ) H.horizon) : Fin (H.eventCount + 1) := by
+@[expose] def activeStage (t : Icc (0 : ℝ) H.horizon) : Fin (H.eventCount + 1) := by
   classical
   let S := Finset.univ.filter (fun j => H.time j ≤ t.1)
   have hS : S.Nonempty := ⟨0, by simp [S, H.time_zero, t.2.1]⟩
@@ -31,27 +38,12 @@ theorem le_activeStage (t : Icc (0 : ℝ) H.horizon)
   classical
   exact Finset.le_max' _ j (by simp [hj])
 
-theorem activeStage_mono : Monotone H.activeStage := by
-  intro t s hts
-  exact H.le_activeStage s _ ((H.activeStage_time_le t).trans hts)
-
 theorem time_nonneg (j : Fin (H.eventCount + 1)) : 0 ≤ H.time j := by
   rw [← H.time_zero]
   exact H.time_strictMono.monotone (Fin.zero_le j)
 
 theorem time_le_horizon_at (j : Fin (H.eventCount + 1)) : H.time j ≤ H.horizon :=
   (H.time_strictMono.monotone (Fin.le_last j)).trans H.time_le_horizon
-
-theorem activeStage_at_time (j : Fin (H.eventCount + 1)) :
-    H.activeStage ⟨H.time j, H.time_nonneg j, H.time_le_horizon_at j⟩ = j := by
-  apply le_antisymm
-  · exact H.time_strictMono.le_iff_le.mp (H.activeStage_time_le _)
-  · exact H.le_activeStage _ j le_rfl
-
-theorem activeStage_at_horizon :
-    H.activeStage ⟨H.horizon, H.horizon_nonneg, le_rfl⟩ = Fin.last H.eventCount := by
-  apply le_antisymm (Fin.le_last _)
-  exact H.le_activeStage _ _ H.time_le_horizon
 
 theorem activeStage_before_next (t : Icc (0 : ℝ) H.horizon)
     (h : (H.activeStage t).val < H.eventCount) :
@@ -62,14 +54,14 @@ theorem activeStage_before_next (t : Icc (0 : ℝ) H.horizon)
   change (H.activeStage t).val + 1 ≤ (H.activeStage t).val at hle
   omega
 
-
-abbrev stageAt (t : Icc (0 : ℝ) H.horizon) : OrientedThreeStage.{u} :=
+abbrev stageAt (t : Icc (0 : ℝ) H.horizon) : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u} :=
   H.stage (H.activeStage t)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 variable {P : OrientedThreeStage} {g : ℝ → P.Metric} {J K : Set ℝ}
 
 theorem MetricSmoothUpTo.mono (hg : P.MetricSmoothUpTo g J) (hK : K ⊆ J) :
@@ -80,54 +72,44 @@ theorem MetricSmoothUpTo.mono (hg : P.MetricSmoothUpTo g J) (hK : K ⊆ J) :
   intro s hs x hx i j
   exact heq s ⟨hs.1, hK hs.2⟩ x hx i j
 
-def IncomingSlab.closedPrefix {a s : ℝ} (G : P.IncomingSlab a s)
+@[expose] def IncomingSlab.closedPrefix {a s : ℝ} (G : P.IncomingSlab a s)
     (b : ℝ) (hab : a < b) (hbs : b < s) : P.ClosedSlab a b where
   lt := hab
-  flow := G.flow.timeRestrict _
-  equation := isSolutionOn_timeRestrict G.equation
+  flow := G.flow
+  equation := RicciFlow.isSolutionOn_timeRestrict (D' := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) G.equation
     (fun _ ht => ⟨ht.1, ht.2.trans_lt hbs⟩)
     (fun _ ht => ⟨ht.1, ht.2.trans hbs⟩)
   smoothUpTo := G.smoothUpTo.mono (fun _ ht => ⟨ht.1, ht.2.trans_lt hbs⟩)
 
-
 def ClosedSlab.closedPrefix {a b : ℝ} (G : P.ClosedSlab a b)
     (c : ℝ) (hac : a < c) (hcb : c ≤ b) : P.ClosedSlab a c where
   lt := hac
-  flow := G.flow.timeRestrict _
-  equation := isSolutionOn_timeRestrict G.equation
+  flow := G.flow
+  equation := RicciFlow.isSolutionOn_timeRestrict (D' := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closed a c hac.le) G.equation
     (fun _ ht => ⟨ht.1, ht.2.trans hcb⟩)
     (fun _ ht => ⟨ht.1, ht.2.trans_le hcb⟩)
   smoothUpTo := G.smoothUpTo.mono (fun _ ht => ⟨ht.1, ht.2.trans hcb⟩)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
 
-
-def stageTime (j : Fin (H.eventCount + 1)) : Icc (0 : ℝ) H.horizon :=
+@[expose] def stageTime (j : Fin (H.eventCount + 1)) : Icc (0 : ℝ) H.horizon :=
   ⟨H.time j, H.time_nonneg j, H.time_le_horizon_at j⟩
 
-@[simp] theorem activeStage_stageTime (j : Fin (H.eventCount + 1)) :
-    H.activeStage (H.stageTime j) = j := H.activeStage_at_time j
-
-theorem activeStage_eq_of_maximal (t : Icc (0 : ℝ) H.horizon)
-    (j : Fin (H.eventCount + 1)) (hj : H.time j ≤ t.1)
-    (hmax : ∀ k : Fin (H.eventCount + 1), H.time k ≤ t.1 → k ≤ j) :
-    H.activeStage t = j :=
-  le_antisymm (hmax _ (H.activeStage_time_le t)) (H.le_activeStage t j hj)
-
-def stageDomain (j : Fin (H.eventCount + 1)) : Set ℝ :=
+@[expose] def stageDomain (j : Fin (H.eventCount + 1)) : Set ℝ :=
   Fin.lastCases (Icc (H.time (Fin.last H.eventCount)) H.horizon)
     (fun i => Ico (H.time i.castSucc) (H.time i.succ)) j
 
-def stageMetric (j : Fin (H.eventCount + 1)) : ℝ → (H.stage j).Metric :=
+@[expose] def stageMetric (j : Fin (H.eventCount + 1)) : ℝ → (H.stage j).Metric :=
   Fin.lastCases
     (if h : H.time (Fin.last H.eventCount) < H.horizon then
-      (H.finalSlab h).flow.base.metric
+      (H.finalSlab h).flow.metric
     else fun _ => H.initialMetric (Fin.last H.eventCount))
-    (fun i => (H.event i).incoming.flow.base.metric) j
+    (fun i => (H.event i).incoming.flow.metric) j
 
 private def closedPrefixOnStage (t : Icc (0 : ℝ) H.horizon)
     (k : Fin (H.eventCount + 1)) :
@@ -175,19 +157,18 @@ private theorem closedPrefixOnStage_castSucc (t : Icc (0 : ℝ) H.horizon)
 private theorem closedPrefixOnStage_initial (t : Icc (0 : ℝ) H.horizon)
     (k : Fin (H.eventCount + 1)) (hleft : H.time k < t.1)
     (hright : ∀ i : Fin H.eventCount, k = i.castSucc → t.1 < H.time i.succ) :
-    (H.closedPrefixOnStage t k hleft hright).flow.base.metric (H.time k) =
+    (H.closedPrefixOnStage t k hleft hright).flow.metric (H.time k) =
       H.initialMetric k := by
   cases k using Fin.lastCases with
   | last =>
     rw [H.closedPrefixOnStage_last]
-    change (H.finalSlab (hleft.trans_le t.2.2)).flow.base.metric
+    change (H.finalSlab (hleft.trans_le t.2.2)).flow.metric
       (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount)
     exact H.final_initial (hleft.trans_le t.2.2)
   | cast i =>
     rw [H.closedPrefixOnStage_castSucc]
-    change (H.event i).incoming.flow.base.metric (H.time i.castSucc) = H.initialMetric i.castSucc
+    change (H.event i).incoming.flow.metric (H.time i.castSucc) = H.initialMetric i.castSucc
     exact H.event_initial i
-
 
 def closedPrefixAt (t : Icc (0 : ℝ) H.horizon) (h : H.time (H.activeStage t) < t.1) :
     (H.stage (H.activeStage t)).ClosedSlab (H.time (H.activeStage t)) t.1 :=
@@ -201,10 +182,9 @@ def closedPrefixAt (t : Icc (0 : ℝ) H.horizon) (h : H.time (H.activeStage t) <
       exact congrArg (· + 1) hv
     simpa only [he] using hn)
 
-
 theorem closedPrefixAt_initial (t : Icc (0 : ℝ) H.horizon)
     (h : H.time (H.activeStage t) < t.1) :
-    (H.closedPrefixAt t h).flow.base.metric (H.time (H.activeStage t)) =
+    (H.closedPrefixAt t h).flow.metric (H.time (H.activeStage t)) =
       H.initialMetric (H.activeStage t) :=
   H.closedPrefixOnStage_initial t (H.activeStage t) h _
 
@@ -212,7 +192,7 @@ private theorem closedPrefixOnStage_metric (t : Icc (0 : ℝ) H.horizon)
     (k : Fin (H.eventCount + 1)) (hleft : H.time k < t.1)
     (hright : ∀ i : Fin H.eventCount, k = i.castSucc → t.1 < H.time i.succ)
     (τ : ℝ) :
-    (H.closedPrefixOnStage t k hleft hright).flow.base.metric τ = H.stageMetric k τ := by
+    (H.closedPrefixOnStage t k hleft hright).flow.metric τ = H.stageMetric k τ := by
   cases k using Fin.lastCases with
   | last =>
     have hf : H.time (Fin.last H.eventCount) < H.horizon := hleft.trans_le t.2.2
@@ -226,10 +206,10 @@ private theorem closedPrefixOnStage_metric (t : Icc (0 : ℝ) H.horizon)
 
 theorem closedPrefixAt_metric (t : Icc (0 : ℝ) H.horizon)
     (h : H.time (H.activeStage t) < t.1) (τ : ℝ) :
-    (H.closedPrefixAt t h).flow.base.metric τ = H.stageMetric (H.activeStage t) τ :=
+    (H.closedPrefixAt t h).flow.metric τ = H.stageMetric (H.activeStage t) τ :=
   H.closedPrefixOnStage_metric t (H.activeStage t) h _ τ
 
-def restrict (t : Icc (0 : ℝ) H.horizon) : ObservedHistory.{u} := by
+@[expose] def restrict (t : Icc (0 : ℝ) H.horizon) : ObservedHistory.{u} := by
   let k := H.activeStage t
   have hk : k.val ≤ H.eventCount := Nat.le_of_lt_succ k.isLt
   let cast : Fin (k.val + 1) → Fin (H.eventCount + 1) :=
@@ -250,14 +230,97 @@ def restrict (t : Icc (0 : ℝ) H.horizon) : ObservedHistory.{u} := by
     finalSlab := fun h => H.closedPrefixAt t h
     final_initial := fun h => H.closedPrefixAt_initial t h }
 
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+variable (H : ObservedHistory.{u})
+
+@[expose] def eventTimes : Set ℝ := Set.range (fun i : Fin H.eventCount => H.time i.succ)
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
+
+universe u
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H : EventData.ObservedHistory.{u}}
+
+@[expose] def restrict (A : InitialIdentification P g H) (t : Icc (0 : ℝ) H.horizon) :
+    InitialIdentification P g (H.restrict t) where
+  map := A.map
+  positive := A.positive
+  metric_eq := A.metric_eq
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
+
+end
+end
+
+noncomputable section
+open Set
+open scoped Topology
+
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+variable (H : ObservedHistory.{u})
+
+theorem activeStage_mono : Monotone H.activeStage := by
+  intro t s hts
+  exact H.le_activeStage s _ ((H.activeStage_time_le t).trans hts)
+
+theorem activeStage_at_time (j : Fin (H.eventCount + 1)) :
+    H.activeStage ⟨H.time j, H.time_nonneg j, H.time_le_horizon_at j⟩ = j := by
+  apply le_antisymm
+  · exact H.time_strictMono.le_iff_le.mp (H.activeStage_time_le _)
+  · exact H.le_activeStage _ j le_rfl
+
+theorem activeStage_at_horizon :
+    H.activeStage ⟨H.horizon, H.horizon_nonneg, le_rfl⟩ = Fin.last H.eventCount := by
+  apply le_antisymm (Fin.le_last _)
+  exact H.le_activeStage _ _ H.time_le_horizon
+
+theorem lt_time_succ_of_activeStage_eq
+    (s : Icc (0 : ℝ) H.horizon) :
+    ∀ e : Fin H.eventCount, H.activeStage s = e.castSucc → (s : ℝ) < H.time e.succ := by
+  intro e he
+  have hlt : (H.activeStage s : ℕ) < H.eventCount := by
+    rw [he]
+    exact e.isLt
+  have h := H.activeStage_before_next s hlt
+  have heq : (⟨(H.activeStage s : ℕ) + 1, by omega⟩ : Fin (H.eventCount + 1)) = e.succ := by
+    apply Fin.ext
+    simp only [he, Fin.val_castSucc, Fin.val_succ]
+  rwa [heq] at h
+
+@[simp] theorem activeStage_stageTime (j : Fin (H.eventCount + 1)) :
+    H.activeStage (H.stageTime j) = j := H.activeStage_at_time j
+
+theorem activeStage_eq_of_maximal (t : Icc (0 : ℝ) H.horizon)
+    (j : Fin (H.eventCount + 1)) (hj : H.time j ≤ t.1)
+    (hmax : ∀ k : Fin (H.eventCount + 1), H.time k ≤ t.1 → k ≤ j) :
+    H.activeStage t = j :=
+  le_antisymm (hmax _ (H.activeStage_time_le t)) (H.le_activeStage t j hj)
+
 @[simp] theorem restrict_horizon (t : Icc (0 : ℝ) H.horizon) :
     (H.restrict t).horizon = t.1 := rfl
 
 @[simp] theorem restrict_eventCount (t : Icc (0 : ℝ) H.horizon) :
     (H.restrict t).eventCount = (H.activeStage t).val := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+theorem activeStage_le_castSucc (i : Fin H.eventCount)
+    (t : Icc (0 : ℝ) H.horizon) (ht : (t : ℝ) < H.time i.succ) :
+    H.activeStage t ≤ i.castSucc := by
+  by_contra hlt
+  have hsk : i.succ ≤ H.activeStage t := Fin.castSucc_lt_iff_succ_le.mp (not_le.mp hlt)
+  exact absurd (lt_of_lt_of_le ht ((H.time_strictMono.monotone hsk).trans
+    (H.activeStage_time_le t))) (lt_irrefl _)
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -284,9 +347,6 @@ theorem event_reached_iff (t : Icc (0 : ℝ) H.horizon) (i : Fin H.eventCount) :
     change i.val + 1 ≤ (H.activeStage t).val
     omega
 
-
-def eventTimes : Set ℝ := Set.range (fun i : Fin H.eventCount => H.time i.succ)
-
 theorem restrict_eventTimes (t : Icc (0 : ℝ) H.horizon) :
     (H.restrict t).eventTimes = H.eventTimes ∩ Ioc 0 t.1 := by
   ext s
@@ -301,20 +361,24 @@ theorem restrict_eventTimes (t : Icc (0 : ℝ) H.horizon) :
   · rintro ⟨⟨i, rfl⟩, ht⟩
     exact ⟨⟨i.val, (H.event_reached_iff t i).mp ht.2⟩, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+theorem edist_congr_idx {m m' : Fin (H.eventCount + 1)}
+    (h : m = m') (v : ℝ) {a b : (H.stage m).Carrier} {a' b' : (H.stage m').Carrier}
+    (ha : HEq a a') (hb : HEq b b') :
+    DifferentialGeometry.riemannianEDistOf (H.stageMetric m v) a b =
+      DifferentialGeometry.riemannianEDistOf (H.stageMetric m' v) a' b' := by
+  subst h
+  cases ha
+  cases hb
+  rfl
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.InitialIdentification
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification
 
 universe u
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
-
-def restrict (A : InitialIdentification P g H) (t : Icc (0 : ℝ) H.horizon) :
-    InitialIdentification P g (H.restrict t) where
-  map := A.map
-  positive := A.positive
-  metric_eq := A.metric_eq
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H : EventData.ObservedHistory.{u}}
 
 @[simp] theorem restrict_map (A : InitialIdentification P g H) (t : Icc (0 : ℝ) H.horizon) :
     (A.restrict t).map = A.map := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.InitialIdentification
+end DifferentialGeometry.RicciFlow.Surgery.Topology.InitialIdentification

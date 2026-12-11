@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Defs
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+module
 
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,10 +12,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -20,11 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
@@ -32,31 +32,28 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 noncomputable def tensorResolventL2 (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     TensorL2 r s g →L[ℝ] TensorL2 r s g :=
-  (TensorH1ComplToTensorL2 (I := I) (M := M) g r s).comp
-    (tensorResolvent (I := I) (M := M) g r s)
-
+  (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s).comp
+    (Variational.tensorResolvent (I := I) (M := M) g r s)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma tensorResolventL2_apply (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (f : TensorL2 r s g) :
     tensorResolventL2 (I := I) (M := M) g r s f =
-      TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-        (tensorResolvent (I := I) (M := M) g r s f) := rfl
-
+      Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+        (Variational.tensorResolvent (I := I) (M := M) g r s f) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma inner_tensorResolventL2_eq_inner_tensorResolvent
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (f h : TensorL2 r s g) :
     ⟪tensorResolventL2 (I := I) (M := M) g r s f, h⟫_ℝ =
-      ⟪tensorResolvent (I := I) (M := M) g r s f,
-        tensorResolvent (I := I) (M := M) g r s h⟫_ℝ := by
+      ⟪Variational.tensorResolvent (I := I) (M := M) g r s f,
+        Variational.tensorResolvent (I := I) (M := M) g r s h⟫_ℝ := by
   rw [tensorResolventL2_apply]
-  have hvar := tensorResolvent_inner_eq_lpFunctional (I := I) (M := M) g r s h
-    (tensorResolvent (I := I) (M := M) g r s f)
+  have hvar := Variational.tensorResolvent_inner_eq_lpFunctional (I := I) (M := M) g r s h
+    (Variational.tensorResolvent (I := I) (M := M) g r s f)
   rw [← hvar]
   exact real_inner_comm _ _
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorResolventL2_symm
@@ -70,7 +67,6 @@ theorem tensorResolventL2_symm
   rw [inner_tensorResolventL2_eq_inner_tensorResolvent (I := I) (M := M) g r s h f]
   exact real_inner_comm _ _
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorResolventL2_isSelfAdjoint
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
@@ -79,9 +75,9 @@ theorem tensorResolventL2_isSelfAdjoint
   intro f h
   exact tensorResolventL2_symm (I := I) (M := M) g r s f h
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 
 end

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularTopology
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
-import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
-import Mathlib.Analysis.Calculus.MeanValue
+module
 
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+public import DifferentialGeometry.Topology.LoopSpace.Regular
 
+public section
 
 noncomputable section
 
@@ -18,8 +22,8 @@ variable {K E F : Type*} [TopologicalSpace K] [CompactSpace K]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_regular_family_lipschitz_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)
     (hemb : _root_.Topology.IsEmbedding e)
@@ -37,7 +41,7 @@ theorem exists_regular_family_lipschitz_bound (g : SmoothRiemannianMetric 𝓘(�
   have hDbound (k : K) (t : ℝ) : ‖deriv (fun s : ℝ => e ((Γ k).val (s : loopCircle))) t‖ ≤ D :=
     (hB _ (mem_range_self (k, (t : loopCircle)))).trans (le_max_left _ _)
   have hLip (k : K) : LipschitzWith D (fun t : ℝ => e ((Γ k).val (t : loopCircle))) := by
-    apply lipschitzWith_of_nnnorm_deriv_le
+    apply lipschitzWith_of_nnNorm_deriv_le
       ((regularLoop_embedded_contDiff e he₁ (Γ k)).differentiable one_ne_zero)
     intro t
     exact_mod_cast hDbound k t

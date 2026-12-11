@@ -1,9 +1,26 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import Mathlib.Analysis.Convex.PathConnected
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import Mathlib.Analysis.Convex.PathConnected
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Basic
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 noncomputable section
 
@@ -14,7 +31,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private theorem interior_maximal_chart {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem mem_interior_extend_target_of_mem_interior_extend_target {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     {e e' : OpenPartialHomeomorph M H} {x : M}
@@ -69,7 +86,7 @@ theorem immersion_image_mem_nhds {E : Type*} [NormedAddCommGroup E] [NormedSpace
   let A : E ≃L[ℝ] E' := (ContinuousLinearEquiv.prodUnique ℝ E F).symm.trans h.equiv
   have hA (z : E) : A z = h.equiv (z, 0) := rfl
   have hxi : h.domChart.extend I x ∈ interior (h.domChart.extend I).target :=
-    interior_maximal_chart (IsManifold.subset_maximalAtlas (chart_mem_atlas H x))
+    mem_interior_extend_target_of_mem_interior_extend_target (IsManifold.subset_maximalAtlas (chart_mem_atlas H x))
       h.domChart_mem_maximalAtlas (mem_chart_source H x) h.mem_domChart_source
       ((I.isInteriorPoint_iff).mp hx)
   have hxrange : h.domChart.extend I x ∈ interior (range I) :=

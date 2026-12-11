@@ -1,16 +1,19 @@
-import DifferentialGeometry.Topology.Morse.SmoothMorseChart
-import DifferentialGeometry.Topology.Morse.ModifiedFunction
-import DifferentialGeometry.Topology.Morse.Attachment.ModifiedSublevel
-import DifferentialGeometry.Topology.Morse.SublevelDeformation
-import DifferentialGeometry.Topology.Morse.CellAdjunction
+module
+
+public import DifferentialGeometry.Topology.Morse.CellAdjunction
+public import DifferentialGeometry.Topology.Morse.ModifiedFunction
+public import DifferentialGeometry.Topology.Morse.SmoothMorseChart
+public import DifferentialGeometry.Topology.Morse.SublevelDeformation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment
-open DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+open DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 open DifferentialGeometry.Topology.Homotopy
 
 namespace DifferentialGeometry.Morse

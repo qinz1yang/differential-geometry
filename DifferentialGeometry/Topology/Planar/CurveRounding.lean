@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Planar.InscribedPolygon
-import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+public import DifferentialGeometry.Analysis.Calculus.PolygonalRounding
+public import DifferentialGeometry.Topology.Planar.InscribedPolygon
+
+public section
 
 open Set
 open scoped ContDiff NNReal
@@ -41,13 +45,13 @@ theorem exists_inscribed_rounding_injOn_interpolation_forall_width
   obtain ⟨B, hB, hbound⟩ :=
     DifferentialGeometry.Analysis.exists_bound_of_continuous_unit_periodic hv hvperiod
   have hLip : LipschitzWith ⟨B, hB.le⟩ γ :=
-    lipschitzWith_of_nnnorm_deriv_le (hγ.differentiable (by simp)) (fun t => by
+    lipschitzWith_of_nnNorm_deriv_le (hγ.differentiable (by simp)) (fun t => by
       exact_mod_cast hbound t)
-  obtain ⟨η, hη, hstable⟩ := PeriodicCurve.exists_pos_forall_injOn_of_periodic
+  obtain ⟨η, hη, hstable⟩ := DifferentialGeometry.Topology.Embedding.exists_pos_forall_injOn_of_periodic
     hv hd hne hperiod hinj
   obtain ⟨δ, hδ, happrox⟩ :=
     DifferentialGeometry.Analysis.roundedPolygonalCurve.exists_uniform_deriv_approximation hd
-      (DifferentialGeometry.Analysis.uniformContinuous_of_continuous_unit_periodic hv hvperiod)
+      (Function.Periodic.uniformContinuous one_ne_zero hv hvperiod)
       (half_pos hη)
   obtain ⟨m, P, hmesh, hp, _⟩ := exists_inscribed_prePolygon hv hd hne hperiod hinj
     (show 0 < min δ (min (η / (2 * B)) ε) from

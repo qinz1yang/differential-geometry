@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.IntervalFlowConvergence
-import Mathlib.Topology.UniformSpace.UniformApproximation
+module
 
-/-!
-# Original geodesic-flow convergence at moving times
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.IntervalFlowConvergence
 
-The native closed-interval propagation and one actual chart near the limit time control the
-original moving states. The conclusion retains the native tangent bundle and original metrics.
--/
+public section
 
 set_option autoImplicit false
 
@@ -15,9 +12,9 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -42,7 +39,7 @@ theorem geodesicFlow_tendsto_at_moving_time_of_metricCP
     hab hdom hdomInf hinit
   let q := gInf.geodesicFlow pInf t
   let e :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
   have heSource (x : TangentBundle I M) : x ∈ e.source ↔
       x.proj ∈ (chartAt H q.proj).source := by
     change x ∈ (extChartAt I.tangent q).source ↔ _
@@ -102,11 +99,11 @@ theorem realZero_geodesicFlow_converges_at_moving_time :
     g.mem_geodesicFlowDomain_zeroSection 0 t
   apply geodesicFlow_tendsto_at_moving_time_of_metricCP (fun _i : ℕ => g) g g
     (fun C _hC epsilon hepsilon => ⟨0, fun _i _hi => by
-      rw [metricDerivNormSupOn_self]; exact hepsilon⟩) (fun _i : ℕ => p) p
+      rw [DerivativeNorm.metricDerivNormSupOn_self]; exact hepsilon⟩) (fun _i : ℕ => p) p
     (a := 0) (b := 2) (t := 1) (by constructor <;> norm_num)
     (fun _i s _hs => hdom s) (fun s _hs => hdom s) tendsto_const_nhds
     (fun i : ℕ => 1 + 1 / (i + 1 : ℝ))
   simpa using (tendsto_const_nhds.add
     (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)))
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

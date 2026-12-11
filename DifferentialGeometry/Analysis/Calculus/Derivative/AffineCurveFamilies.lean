@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Add
+module
 
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
 
+public section
 
 noncomputable section
 
@@ -14,16 +18,6 @@ namespace DifferentialGeometry.Analysis
 variable {T K F : Type*} [TopologicalSpace T] [TopologicalSpace K]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-
-
-theorem deriv_affine_curve {f g : ℝ → F} (hf : Differentiable ℝ f)
-    (hg : Differentiable ℝ g) (a t : ℝ) :
-    deriv (fun x => f x + a • (g x - f x)) t =
-      deriv f t + a • (deriv g t - deriv f t) := by
-  exact ((hf t).hasDerivAt.add (((hg t).hasDerivAt.sub (hf t).hasDerivAt).const_smul a)).deriv
-
-
-
 theorem continuous_deriv_affine_family {f g : K × ℝ → F} {a : T → ℝ}
     (hf : ∀ k, Differentiable ℝ (fun t => f (k, t)))
     (hg : ∀ k, Differentiable ℝ (fun t => g (k, t))) (ha : Continuous a)
@@ -31,10 +25,12 @@ theorem continuous_deriv_affine_family {f g : K × ℝ → F} {a : T → ℝ}
     (hdg : Continuous (fun p : K × ℝ => deriv (fun t => g (p.1, t)) p.2)) :
     Continuous (fun p : (T × K) × ℝ =>
       deriv (fun t => f (p.1.2, t) + a p.1.1 • (g (p.1.2, t) - f (p.1.2, t))) p.2) := by
-  simp_rw [deriv_affine_curve (hf _) (hg _)]
   have hproj : Continuous (fun p : (T × K) × ℝ => (p.1.2, p.2)) :=
     (continuous_snd.comp continuous_fst).prodMk continuous_snd
-  exact (hdf.comp hproj).add ((ha.comp (continuous_fst.comp continuous_fst)).smul
-    ((hdg.comp hproj).sub (hdf.comp hproj)))
+  exact ((hdf.comp hproj).add ((ha.comp (continuous_fst.comp continuous_fst)).smul
+    ((hdg.comp hproj).sub (hdf.comp hproj)))).congr fun p =>
+      (((hf p.1.2 p.2).hasDerivAt.add
+        (((hg p.1.2 p.2).hasDerivAt.sub (hf p.1.2 p.2).hasDerivAt).const_smul
+          (a p.1.1))).deriv).symm
 
 end DifferentialGeometry.Analysis

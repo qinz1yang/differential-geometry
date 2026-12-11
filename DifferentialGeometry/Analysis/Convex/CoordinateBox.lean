@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Convex.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Convex.Basic
+
+public section
 
 section
 
@@ -83,7 +87,7 @@ theorem exists_pos_coordinate_box_subset_of_mem_nhds_zero
   apply hεU
   apply mem_ball_zero_iff.mpr
   have heq : (∑ i, EuclideanSpace.single i (y i)) = y := by ext; simp
-  have hnorm : ‖y‖ ≤ Fintype.card ι * τ := by
+  have : ‖y‖ ≤ Fintype.card ι * τ := by
     calc
       ‖y‖ = ‖∑ i, EuclideanSpace.single i (y i)‖ := by rw [heq]
       _ ≤ ∑ i, ‖EuclideanSpace.single i (y i)‖ := norm_sum_le _ _
@@ -92,7 +96,7 @@ theorem exists_pos_coordinate_box_subset_of_mem_nhds_zero
         intro i hi
         simpa only [PiLp.norm_single, Real.norm_eq_abs] using hy i
       _ = _ := by simp
-  have he : (Fintype.card ι + 1 : ℝ) * τ = ε := by
+  have : (Fintype.card ι + 1 : ℝ) * τ = ε := by
     dsimp only [τ]
     field_simp
   linarith

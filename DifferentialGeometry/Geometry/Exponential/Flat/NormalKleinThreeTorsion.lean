@@ -1,13 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.FourElementRepresentationAverage
-import DifferentialGeometry.Geometry.Exponential.Flat.KleinAutomorphismCycle
-import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
-import DifferentialGeometry.Geometry.Exponential.Flat.TetrahedralTorsion
+module
 
-/-!
-An actual normal four-element half-turn point subgroup and a nontrivial order-three motion
-cannot occur in a free positive lattice affine group. Conjugation has an actual three-cycle;
-its internally derived zero average supplies the genuine tetrahedral torsion obstruction.
--/
+public import DifferentialGeometry.Geometry.Exponential.Flat.FourElementRepresentationAverage
+public import DifferentialGeometry.Geometry.Exponential.Flat.KleinAutomorphismCycle
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
+public import DifferentialGeometry.Geometry.Exponential.Flat.TetrahedralTorsion
+
+public section
 
 set_option autoImplicit false
 
@@ -15,7 +13,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -67,9 +65,8 @@ private theorem four_cycle_average_trace (K : Type*) [instG : Group K]
     _ = v + (rho a v + (L (rho a v) + L (L (rho a v)))) := by abel
     _ = 0 := he
 
-
 theorem affineFree_normalKlein_three_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
-    [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)
+    (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
     (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, γ.val x ≠ x)
     (hpos : ∀ γ : G, 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearMap)
@@ -155,4 +152,4 @@ theorem affineFree_normalKlein_three_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ
   rw [hk]
   exact four_cycle_average_trace K hc T hT3 a ha rho L hconj hsum v hv
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

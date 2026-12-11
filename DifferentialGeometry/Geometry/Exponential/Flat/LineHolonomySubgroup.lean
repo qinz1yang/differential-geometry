@@ -1,17 +1,15 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
-import Mathlib.GroupTheory.Index
+module
 
-/-!
-A finite positive three-dimensional isometry group preserving an unoriented line has an
-actual cyclic normal subgroup of index at most two. This is the fixed-vector stabilizer;
-its two-point orbit bounds the index and its actual SO3 image proves cyclicity.
--/
+public import Mathlib.GroupTheory.Index
+public import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -63,4 +61,4 @@ theorem exists_lineHolonomy_cyclicSubgroup (H : Subgroup (E3 ≃ₗᵢ[ℝ] E3))
     exact (Set.ncard_le_ncard horbit).trans hpair
   exact ⟨K, hcyclic, hnormal, hindex, hK⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

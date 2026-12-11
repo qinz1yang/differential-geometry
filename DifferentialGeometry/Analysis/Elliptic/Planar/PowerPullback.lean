@@ -1,12 +1,17 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
+public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,30 +19,12 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis
 
-/-- The real matrix of multiplication by a complex number in the basis `1, I`. -/
 def planarComplexMulMatrix (q : ℂ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![q.re, -q.im; q.im, q.re]
 
-/-- The trace-free combination appearing in the Hessian correction for a
-holomorphic change of planar coordinates. No symmetry is required. -/
 def planarMatrixSpin (K : Matrix (Fin 2) (Fin 2) ℝ) : ℂ :=
   (K 0 0 - K 1 1 : ℝ) + (K 0 1 + K 1 0 : ℝ) * Complex.I
 
-private theorem complex_bilinear_coordinates
-    (T : ℂ →L[ℝ] ℂ →L[ℝ] ℝ) (z t : ℂ) :
-    T z t = z.re * t.re * T 1 1 + z.re * t.im * T 1 Complex.I +
-      z.im * t.re * T Complex.I 1 + z.im * t.im * T Complex.I Complex.I := by
-  have hdecomp (v : ℂ) : v = v.re • (1 : ℂ) + v.im • Complex.I := by
-    apply Complex.ext <;> simp
-  calc
-    T z t = T (z.re • (1 : ℂ) + z.im • Complex.I)
-        (t.re • (1 : ℂ) + t.im • Complex.I) := by rw [← hdecomp z, ← hdecomp t]
-    _ = _ := by
-      simp only [map_add, map_smul, add_apply, smul_apply, smul_eq_mul]
-      ring
-
-/-- Conjugation by complex multiplication gives the exact scalar principal
-factor. Neither the coefficient matrix nor the bilinear form must be symmetric. -/
 theorem planar_principal_contraction_complex_conjugate
     (A : Matrix (Fin 2) (Fin 2) ℝ) {q : ℂ} (hq : q ≠ 0)
     (T : ℂ →L[ℝ] ℂ →L[ℝ] ℝ) :
@@ -52,10 +39,10 @@ theorem planar_principal_contraction_complex_conjugate
   rw [← Complex.normSq_eq_norm_sq]
   simp only [K, planarComplexMulMatrix, Matrix.mul_apply, Fin.sum_univ_two,
     Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-  rw [complex_bilinear_coordinates T (q * 1) (q * 1),
-    complex_bilinear_coordinates T (q * 1) (q * Complex.I),
-    complex_bilinear_coordinates T (q * Complex.I) (q * 1),
-    complex_bilinear_coordinates T (q * Complex.I) (q * Complex.I)]
+  rw [Geometry.clm2_expand T (q * 1) (q * 1),
+    Geometry.clm2_expand T (q * 1) (q * Complex.I),
+    Geometry.clm2_expand T (q * Complex.I) (q * 1),
+    Geometry.clm2_expand T (q * Complex.I) (q * Complex.I)]
   simp only [Complex.inv_re, Complex.inv_im,
     Complex.mul_re, Complex.mul_im,
     Complex.I_re, Complex.I_im, mul_one, mul_zero, add_zero, zero_sub]
@@ -80,9 +67,6 @@ private theorem planar_second_derivative_contraction
   rw [← hsum]
   simp only [map_sum, map_smul, smul_eq_mul]
 
-/-- The complete finite-dimensional power-pullback identity, including the
-coordinate-Hessian drift and the original lower terms. The coefficient `q`
-and coordinate second derivative `delta` are kept literal. -/
 theorem planar_full_contraction_complex_conjugate
     (A : Matrix (Fin 2) (Fin 2) ℝ) {q : ℂ} (hq : q ≠ 0)
     (delta beta : ℂ) (c value : ℝ)
@@ -112,9 +96,6 @@ theorem planar_full_contraction_complex_conjugate
   simp only [smul_eq_mul]
   ring
 
-/-- The actual scalar operator chain rule receives the conjugated coefficient
-and explicit lower terms. The hypotheses identify the genuine first and second
-coordinate derivatives at this point; no equation for the solution is assumed. -/
 theorem planarScalarOperator_comp_complex_conjugate
     (A : Matrix (Fin 2) (Fin 2) ℝ) {q : ℂ} (hq : q ≠ 0)
     (delta beta : ℂ) (c : ℝ) {f : ℂ → ℝ} {P : ℂ → ℂ} {w : ℂ}
@@ -159,23 +140,6 @@ theorem planarScalarOperator_comp_complex_conjugate
   rw [planarScalarOperator, hD]
   simpa only [K, b, mul_add, add_assoc] using hid
 
-private theorem normalized_power_hasFDerivAt (m : ℕ) (center z : ℂ) :
-    HasFDerivAt (fun v : ℂ => center + v ^ (m + 1) / ((m + 1 : ℕ) : ℂ))
-      (ContinuousLinearMap.mul ℝ ℂ (z ^ m)) z := by
-  have hm : ((m + 1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
-  have hd : HasDerivAt
-      (fun v : ℂ => center + v ^ (m + 1) / ((m + 1 : ℕ) : ℂ)) (z ^ m) z := by
-    convert (hasDerivAt_const z center).add
-      ((hasDerivAt_pow (m + 1) z).div_const ((m + 1 : ℕ) : ℂ)) using 1
-    simp only [Nat.add_sub_cancel, zero_add, mul_div_cancel_left₀ _ hm]
-  convert hd.hasFDerivAt.restrictScalars ℝ using 1
-  ext v
-  change z ^ m * v = v * z ^ m
-  exact mul_comm _ _
-
-/-- Specialization to the literal normalized branch power. The original
-solution and all three original coefficients are retained; the equality includes
-the singular drift factor `m / w`, rather than discarding it. -/
 theorem planarScalarOperator_normalized_power_pullback
     {m : ℕ} (hm : 1 ≤ m) (center : ℂ) {w : ℂ} (hw : w ≠ 0)
     (A : Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ) (c : ℝ) {f : ℂ → ℝ}
@@ -188,15 +152,28 @@ theorem planarScalarOperator_normalized_power_pullback
     ‖w ^ m‖ ^ 2 * planarScalarOperator (fun _ => A)
       (fun _ => ![beta.re, beta.im]) (fun _ => c) f (P w) := by
   intro P K b
+  have hderiv (z : ℂ) :
+      HasFDerivAt (fun v : ℂ => center + v ^ (m + 1) / ((m + 1 : ℕ) : ℂ))
+        (ContinuousLinearMap.mul ℝ ℂ (z ^ m)) z := by
+    have hm : ((m + 1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
+    have hd : HasDerivAt
+        (fun v : ℂ => center + v ^ (m + 1) / ((m + 1 : ℕ) : ℂ)) (z ^ m) z := by
+      convert (hasDerivAt_const z center).add
+        ((hasDerivAt_pow (m + 1) z).div_const ((m + 1 : ℕ) : ℂ)) using 1
+      simp only [Nat.add_sub_cancel, zero_add, mul_div_cancel_left₀ _ hm]
+    convert hd.hasFDerivAt.restrictScalars ℝ using 1
+    ext v
+    change z ^ m * v = v * z ^ m
+    exact mul_comm _ _
   have hP : ContDiffAt ℝ 2 P w :=
     contDiffAt_const.add ((contDiffAt_id.pow (m + 1)).div_const ((m + 1 : ℕ) : ℂ))
   have hfirst (v : ℂ) : fderiv ℝ P w v = w ^ m * v := by
-    rw [(normalized_power_hasFDerivAt m center w).fderiv]
+    rw [(hderiv w).fderiv]
     rfl
   have hsecond (v t : ℂ) :
       fderiv ℝ (fderiv ℝ P) w v t = ((m : ℂ) * w ^ (m - 1)) * v * t := by
     have hfun : fderiv ℝ P = fun z => ContinuousLinearMap.mul ℝ ℂ (z ^ m) :=
-      funext fun z => (normalized_power_hasFDerivAt m center z).fderiv
+      funext fun z => (hderiv z).fderiv
     rw [hfun]
     have hp := (hasDerivAt_pow m w).hasFDerivAt.restrictScalars ℝ
     have hd := ((ContinuousLinearMap.mul ℝ ℂ).hasFDerivAt.comp w hp).fderiv

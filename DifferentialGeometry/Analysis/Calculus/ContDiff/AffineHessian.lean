@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineDerivative
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Operator.Bilinear
+module
 
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineDerivative
+
+public section
 
 namespace DifferentialGeometry.Analysis.Calculus
 

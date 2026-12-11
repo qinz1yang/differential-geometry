@@ -1,24 +1,42 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphDiscs
+module
 
-/-!
-# The wall patches of a spherical closed triangle fold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphDiscs
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Order.Group
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
 
-Lane B3d2 (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §5, with
-review 32 §5.4 and §6.6; the spherical analogue of B3c's `ClosedTriangleGeometryHypPatches`).
-For a spherical datum `K` with walls `wᵢ = σ.wallSide i` and reflections `rᵢ = σ.refl i`, the
-patch of wall `i` is `{z ∈ V i | Gᵢ z ∧ Gᵢ (rᵢ z)}` where `Gᵢ` collects open conditions which hold
-strictly on wall `i` minus its two vertices: the two other side functions are positive, both
-gauges `1 + v̄ⱼ z` have positive real part (each gauge is used on its own branch only, review 32
-§6.6), the wall image of `f` (`Re f < -3/2`, `> 3/2`, `|Re f| < 3/2` with `|f|² < 25/4`), and
-the angular wedges in the vertex discs of the wall; patch 0 also keeps `|Im z| < μ/2`, away from
-the mirror disc of `v₁`. Patch 2 is cut down further by the continuity window of the gauge defect
-`ψ₁ z + ψ₁ (r₂ z) - ψ₂ z - ψ₂ (r₂ z)` around `2 arg (1 + v₂ v₁)` (`patchTwo_window`). Since
-`rᵢ` is an involution on `V i` and the defect is symmetric, each patch is stable under its
-reflection (`patchZero_spec`, …); all conditions are continuous at the points where they hold,
-so the patches are open. The main set `openTriangle ∪ patches` avoids the vertices, lies in both
-gauge branches, meets its mirror only in patch 0 and never meets the mirror disc of `v₁`.
--/
+public import Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -27,38 +45,37 @@ noncomputable section
 open Set Complex Filter
 open scoped ComplexConjugate Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPatches
 
-namespace ClosedTriangle
 
-namespace Sph
 
-namespace Lay
 
-open TwoConeFold
+
+
+
 
 variable (K : SphDatum)
 
 def goodZero (z : ℂ) : Prop :=
   0 < K.σ.wallSide 1 z ∧ 0 < K.σ.wallSide 2 z ∧ 0 < (1 + conj K.σ.vertexOne * z).re ∧
-    0 < (1 + conj K.σ.vertexTwo * z).re ∧ (K.D.f z).re < -(3 / 2) ∧ |z.im| < sphMu K / 2 ∧
-    (radTwo K < ‖K.σ.rotTwo z‖ ∨
+    0 < (1 + conj K.σ.vertexTwo * z).re ∧ (K.D.f z).re < -(3 / 2) ∧ |z.im| < ClosedTriangleGeometrySphDiscs.sphMu K / 2 ∧
+    (ClosedTriangleGeometrySphDiscs.radTwo K < ‖K.σ.rotTwo z‖ ∨
       exp (-((K.σ.θ₂ : ℂ) * I)) * K.σ.rotTwo z ∈ wedgeSet (K.σ.θ₂ / 2)) ∧
-    (radThree K < ‖z‖ ∨ z ∈ wedgeSet (K.σ.θ₃ / 2))
+    (ClosedTriangleGeometrySphDiscs.radThree K < ‖z‖ ∨ z ∈ wedgeSet (K.σ.θ₃ / 2))
 
 def goodOne (z : ℂ) : Prop :=
   0 < K.σ.wallSide 0 z ∧ 0 < K.σ.wallSide 2 z ∧ 0 < (1 + conj K.σ.vertexOne * z).re ∧
     0 < (1 + conj K.σ.vertexTwo * z).re ∧ 3 / 2 < (K.D.f z).re ∧
-    (radOne K < ‖K.σ.rotOne z‖ ∨ K.σ.rotOne z ∈ wedgeSet (K.σ.θ₁ / 2)) ∧
-    (radThree K < ‖z‖ ∨ exp (-((K.σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (K.σ.θ₃ / 2))
+    (ClosedTriangleGeometrySphDiscs.radOne K < ‖K.σ.rotOne z‖ ∨ K.σ.rotOne z ∈ wedgeSet (K.σ.θ₁ / 2)) ∧
+    (ClosedTriangleGeometrySphDiscs.radThree K < ‖z‖ ∨ exp (-((K.σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (K.σ.θ₃ / 2))
 
 def goodTwo (z : ℂ) : Prop :=
   0 < K.σ.wallSide 0 z ∧ 0 < K.σ.wallSide 1 z ∧ 0 < (1 + conj K.σ.vertexOne * z).re ∧
     0 < (1 + conj K.σ.vertexTwo * z).re ∧ -(3 / 2) < (K.D.f z).re ∧ (K.D.f z).re < 3 / 2 ∧
     normSq (K.D.f z) < 25 / 4 ∧
-    (radOne K < ‖K.σ.rotOne z‖ ∨
+    (ClosedTriangleGeometrySphDiscs.radOne K < ‖K.σ.rotOne z‖ ∨
       exp (-((K.σ.θ₁ : ℂ) * I)) * K.σ.rotOne z ∈ wedgeSet (K.σ.θ₁ / 2)) ∧
-    (radTwo K < ‖K.σ.rotTwo z‖ ∨ K.σ.rotTwo z ∈ wedgeSet (K.σ.θ₂ / 2))
+    (ClosedTriangleGeometrySphDiscs.radTwo K < ‖K.σ.rotTwo z‖ ∨ K.σ.rotTwo z ∈ wedgeSet (K.σ.θ₂ / 2))
 
 def defect (z : ℂ) : ℝ :=
   psiS K.σ.vertexOne z + psiS K.σ.vertexOne (K.σ.refl 2 z) - psiS K.σ.vertexTwo z -
@@ -75,10 +92,6 @@ def mainSet : Set ℂ := K.σ.openTriangle ∪ patchZero K ∪ patchOne K ∪ pa
 
 section Continuity
 
-theorem ne_of_re_pos {w : ℂ} (h : 0 < w.re) : w ≠ 0 := fun h0 => by
-  rw [h0, zero_re] at h
-  exact lt_irrefl _ h
-
 theorem continuousAt_rotOne {z : ℂ} (h : 1 + conj K.σ.vertexOne * z ≠ 0) :
     ContinuousAt K.σ.rotOne z := by
   have e : K.σ.rotOne = fun z => -exp (-((K.σ.θ₃ : ℂ) * I)) * discV K.σ.vertexOne z :=
@@ -93,9 +106,6 @@ theorem continuousAt_rotTwo {z : ℂ} (h : 1 + conj K.σ.vertexTwo * z ≠ 0) :
   rw [e]
   exact continuousAt_const.mul (hasDerivAt_discV _ h).continuousAt
 
-theorem continuousAt_f {z : ℂ} (hz : z ∈ K.D.U) : ContinuousAt K.D.f z :=
-  K.D.contDiffOn_f.continuousOn.continuousAt (K.D.isOpen_U.mem_nhds hz)
-
 theorem continuousAt_refl (i : Fin 3) {z : ℂ} (hz : z ∈ K.σ.reflChart i) :
     ContinuousAt (K.σ.refl i) z :=
   (CompactShape.continuousOn_refl_sph K.hσ i).continuousAt
@@ -104,82 +114,85 @@ theorem continuousAt_refl (i : Fin 3) {z : ℂ} (hz : z ∈ K.σ.reflChart i) :
 theorem continuousAt_psiS (v : ℂ) {z : ℂ} (h : 0 < (1 + conj v * z).re) :
     ContinuousAt (psiS v) z := by
   have hs : 1 + conj v * z ∈ slitPlane := mem_slitPlane_iff.mpr (Or.inl h)
-  have hc : ContinuousAt (fun y => 1 + conj v * y) z := by fun_prop
+  have hc : ContinuousAt (fun y => 1 + conj v * y) z :=
+    continuousAt_const.add (continuousAt_const.mul continuousAt_id)
   have h2 : ContinuousAt (fun y => arg (1 + conj v * y)) z :=
     ContinuousAt.comp (g := arg) (f := fun y => 1 + conj v * y) (continuousAt_arg hs) hc
   change ContinuousAt (fun y => -arg (1 + conj v * y)) z
   exact h2.neg
 
-theorem ev_lt {g : ℂ → ℝ} {z : ℂ} {a : ℝ} (hg : ContinuousAt g z) (h : a < g z) :
-    ∀ᶠ y in 𝓝 z, a < g y := hg.tendsto.eventually (lt_mem_nhds h)
-
-theorem ev_gt {g : ℂ → ℝ} {z : ℂ} {a : ℝ} (hg : ContinuousAt g z) (h : g z < a) :
-    ∀ᶠ y in 𝓝 z, g y < a := hg.tendsto.eventually (gt_mem_nhds h)
-
 theorem ev_wedge {g g' : ℂ → ℂ} {z : ℂ} {r a : ℝ} (ha : a ≤ Real.pi) (hg : ContinuousAt g z)
     (hg' : ContinuousAt g' z) (h : r < ‖g z‖ ∨ g' z ∈ wedgeSet a) :
     ∀ᶠ y in 𝓝 z, r < ‖g y‖ ∨ g' y ∈ wedgeSet a := by
   rcases h with h | h
-  · filter_upwards [ev_lt hg.norm h] with y hy
+  · filter_upwards [continuousAt_const.eventually_lt hg.norm h] with y hy
     exact Or.inl hy
   · filter_upwards [hg'.tendsto.eventually ((isOpen_wedgeSet ha).mem_nhds h)] with y hy
     exact Or.inr hy
 
-theorem half_le_pi {θ : ℝ} (h0 : 0 < θ) (h : θ ≤ Real.pi / 2) : θ / 2 ≤ Real.pi := by
-  linarith [Real.pi_pos]
 
 theorem continuousAt_reOne {z : ℂ} :
-    ContinuousAt (fun y => (1 + conj K.σ.vertexOne * y).re) z := by fun_prop
+    ContinuousAt (fun y => (1 + conj K.σ.vertexOne * y).re) z :=
+  continuous_re.continuousAt.comp
+    (continuousAt_const.add (continuousAt_const.mul continuousAt_id))
 
 theorem continuousAt_reTwo {z : ℂ} :
-    ContinuousAt (fun y => (1 + conj K.σ.vertexTwo * y).re) z := by fun_prop
-
-theorem continuousAt_wall (i : Fin 3) {z : ℂ} : ContinuousAt (K.σ.wallSide i) z :=
-  (K.σ.continuous_wallSide i).continuousAt
+    ContinuousAt (fun y => (1 + conj K.σ.vertexTwo * y).re) z :=
+  continuous_re.continuousAt.comp
+    (continuousAt_const.add (continuousAt_const.mul continuousAt_id))
 
 theorem ev_goodZero {z : ℂ} (hU : z ∈ K.D.U) (hz : goodZero K z) :
     ∀ᶠ y in 𝓝 z, goodZero K y := by
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := hz
   have hf : ContinuousAt (fun y => (K.D.f y).re) z :=
-    continuous_re.continuousAt.comp (continuousAt_f K hU)
-  have hi : ContinuousAt (fun y : ℂ => |y.im|) z := by fun_prop
-  have hr := continuousAt_rotTwo K (ne_of_re_pos h4)
-  filter_upwards [ev_lt (continuousAt_wall K 1) h1, ev_lt (continuousAt_wall K 2) h2,
-    ev_lt (continuousAt_reOne K) h3, ev_lt (continuousAt_reTwo K) h4, ev_gt hf h5, ev_gt hi h6,
-    ev_wedge (half_le_pi K.σ.θ₂_pos K.σ.θ₂_le) hr (continuousAt_const.mul hr) h7,
-    ev_wedge (half_le_pi K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id continuousAt_id h8]
-    with y e1 e2 e3 e4 e5 e6 e7 e8
-  exact ⟨e1, e2, e3, e4, e5, e6, e7, e8⟩
+    continuous_re.continuousAt.comp (K.D.contDiffOn_f.continuousOn.continuousAt (K.D.isOpen_U.mem_nhds hU))
+  have hi : ContinuousAt (fun y : ℂ => |y.im|) z := Complex.continuous_im.abs.continuousAt
+  have hr := continuousAt_rotTwo K (Complex.ne_zero_of_re_pos h4)
+  exact (continuousAt_const.eventually_lt ((K.σ.continuous_wallSide 1).continuousAt) h1).and
+    ((continuousAt_const.eventually_lt ((K.σ.continuous_wallSide 2).continuousAt) h2).and
+      ((continuousAt_const.eventually_lt (continuousAt_reOne K) h3).and
+        ((continuousAt_const.eventually_lt (continuousAt_reTwo K) h4).and
+          ((hf.eventually_lt continuousAt_const h5).and
+            ((hi.eventually_lt continuousAt_const h6).and
+              ((ev_wedge (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two K.σ.θ₂ K.σ.θ₂_pos K.σ.θ₂_le) hr
+                  (continuousAt_const.mul hr) h7).and
+                (ev_wedge (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two K.σ.θ₃ K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
+                  continuousAt_id h8)))))))
 
 theorem ev_goodOne {z : ℂ} (hU : z ∈ K.D.U) (hz : goodOne K z) :
     ∀ᶠ y in 𝓝 z, goodOne K y := by
   obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := hz
   have hf : ContinuousAt (fun y => (K.D.f y).re) z :=
-    continuous_re.continuousAt.comp (continuousAt_f K hU)
-  have hr := continuousAt_rotOne K (ne_of_re_pos h3)
-  filter_upwards [ev_lt (continuousAt_wall K 0) h1, ev_lt (continuousAt_wall K 2) h2,
-    ev_lt (continuousAt_reOne K) h3, ev_lt (continuousAt_reTwo K) h4, ev_lt hf h5,
-    ev_wedge (half_le_pi K.σ.θ₁_pos K.σ.θ₁_le) hr hr h6,
-    ev_wedge (half_le_pi K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
-      (continuousAt_const.mul continuousAt_id) h7]
-    with y e1 e2 e3 e4 e5 e6 e7
-  exact ⟨e1, e2, e3, e4, e5, e6, e7⟩
+    continuous_re.continuousAt.comp (K.D.contDiffOn_f.continuousOn.continuousAt (K.D.isOpen_U.mem_nhds hU))
+  have hr := continuousAt_rotOne K (Complex.ne_zero_of_re_pos h3)
+  exact (continuousAt_const.eventually_lt ((K.σ.continuous_wallSide 0).continuousAt) h1).and
+    ((continuousAt_const.eventually_lt ((K.σ.continuous_wallSide 2).continuousAt) h2).and
+      ((continuousAt_const.eventually_lt (continuousAt_reOne K) h3).and
+        ((continuousAt_const.eventually_lt (continuousAt_reTwo K) h4).and
+          ((continuousAt_const.eventually_lt hf h5).and
+            ((ev_wedge (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two K.σ.θ₁ K.σ.θ₁_pos K.σ.θ₁_le) hr hr h6).and
+              (ev_wedge (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two K.σ.θ₃ K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
+                (continuousAt_const.mul continuousAt_id) h7))))))
 
 theorem ev_goodTwo {z : ℂ} (hU : z ∈ K.D.U) (hz : goodTwo K z) :
     ∀ᶠ y in 𝓝 z, goodTwo K y := by
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := hz
   have hf : ContinuousAt (fun y => (K.D.f y).re) z :=
-    continuous_re.continuousAt.comp (continuousAt_f K hU)
+    continuous_re.continuousAt.comp (K.D.contDiffOn_f.continuousOn.continuousAt (K.D.isOpen_U.mem_nhds hU))
   have hn : ContinuousAt (fun y => normSq (K.D.f y)) z :=
-    Complex.continuous_normSq.continuousAt.comp (continuousAt_f K hU)
-  have hr1 := continuousAt_rotOne K (ne_of_re_pos h3)
-  have hr2 := continuousAt_rotTwo K (ne_of_re_pos h4)
-  filter_upwards [ev_lt (continuousAt_wall K 0) h1, ev_lt (continuousAt_wall K 1) h2,
-    ev_lt (continuousAt_reOne K) h3, ev_lt (continuousAt_reTwo K) h4, ev_lt hf h5, ev_gt hf h6,
-    ev_gt hn h7, ev_wedge (half_le_pi K.σ.θ₁_pos K.σ.θ₁_le) hr1 (continuousAt_const.mul hr1) h8,
-    ev_wedge (half_le_pi K.σ.θ₂_pos K.σ.θ₂_le) hr2 hr2 h9]
-    with y e1 e2 e3 e4 e5 e6 e7 e8 e9
-  exact ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9⟩
+    Complex.continuous_normSq.continuousAt.comp (K.D.contDiffOn_f.continuousOn.continuousAt (K.D.isOpen_U.mem_nhds hU))
+  have hr1 := continuousAt_rotOne K (Complex.ne_zero_of_re_pos h3)
+  have hr2 := continuousAt_rotTwo K (Complex.ne_zero_of_re_pos h4)
+  exact (continuousAt_const.eventually_lt ((K.σ.continuous_wallSide 0).continuousAt) h1).and
+    ((continuousAt_const.eventually_lt ((K.σ.continuous_wallSide 1).continuousAt) h2).and
+      ((continuousAt_const.eventually_lt (continuousAt_reOne K) h3).and
+        ((continuousAt_const.eventually_lt (continuousAt_reTwo K) h4).and
+          ((continuousAt_const.eventually_lt hf h5).and
+            ((hf.eventually_lt continuousAt_const h6).and
+              ((hn.eventually_lt continuousAt_const h7).and
+                ((ev_wedge (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two K.σ.θ₁ K.σ.θ₁_pos K.σ.θ₁_le) hr1
+                    (continuousAt_const.mul hr1) h8).and
+                  (ev_wedge (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two K.σ.θ₂ K.σ.θ₂_pos K.σ.θ₂_le) hr2 hr2 h9))))))))
 
 theorem refl_zero_mem_V {z : ℂ} (hV : z ∈ K.D.V 0) : conj z ∈ K.D.V 0 := by
   have := K.D.refl_mapsTo_V 0 hV
@@ -225,7 +238,7 @@ theorem isOpen_patchTwo : IsOpen (patchTwo K) := by
   have hd : ContinuousAt (fun y => |defect K y - 2 * arg (1 + K.σ.vertexTwo * K.σ.vertexOne)|)
       z :=
     continuous_abs.continuousAt.comp ((continuousAt_defect K hc hg hg').sub continuousAt_const)
-  filter_upwards [(K.D.isOpen_V 2).mem_nhds hV, e1, e2, ev_gt hd hw] with y a b c d
+  filter_upwards [(K.D.isOpen_V 2).mem_nhds hV, e1, e2, hd.eventually_lt continuousAt_const hw] with y a b c d
   exact ⟨a, b, c, d⟩
 
 end Continuity
@@ -342,7 +355,7 @@ theorem re_pos_of_triangle {z : ℂ} (hz : z ∈ K.σ.triangle) :
   have a := CompactShape.conj_vertexOne_mul_re_nonneg_sph K.hσ hz
   have b := CompactShape.vertexTwo_mul_re_nonneg_sph K.hσ hz
   rw [add_re, add_re, one_re]
-  constructor <;> linarith
+  exact ⟨add_pos_of_pos_of_nonneg zero_lt_one a, add_pos_of_pos_of_nonneg zero_lt_one b⟩
 
 theorem main_re_pos : ∀ z ∈ mainSet K,
     0 < (1 + conj K.σ.vertexOne * z).re ∧ 0 < (1 + conj K.σ.vertexTwo * z).re := by
@@ -372,24 +385,24 @@ theorem main_conj : ∀ z ∈ mainSet K, conj z ∈ mainSet K → z ∈ patchZer
   · have := (patchZero_spec K (conj z) h').2.2
     rwa [conj_conj] at this
   · rw [conj_im] at h'
-    linarith
+    exact absurd h' (not_lt.mpr (neg_nonpos.mpr h.le))
 
-theorem main_mirror : ∀ z ∈ mainSet K, conj z ∉ discOneR K (radOne K) := by
+theorem main_mirror : ∀ z ∈ mainSet K, conj z ∉ discOneR K (ClosedTriangleGeometrySphDiscs.radOne K) := by
   intro z hz h1
-  have hi := im_gt_of_mem_discOne K h1
+  have hi := ClosedTriangleGeometrySphDiscs.im_gt_of_mem_discOne K h1
   rw [conj_im] at hi
-  have := sphMu_pos K
+  have hm := ClosedTriangleGeometrySphDiscs.sphMu_pos K
   rcases im_pos_or_patchZero K z hz with h | h
-  · have := (abs_lt.mp h.2.1.2.2.2.2.2.1).1
-    linarith
-  · linarith
+  · have hb := (abs_lt.mp h.2.1.2.2.2.2.2.1).1
+    linarith only [hb, hi, hm]
+  · linarith only [h, hi, hm]
 
 end Main
 
-end Lay
 
-end Sph
 
-end ClosedTriangle
 
-end GC.Seifert
+
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPatches

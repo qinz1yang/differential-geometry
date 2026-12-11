@@ -2,17 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Defs
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Defs
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Faithfulness
 
-namespace DifferentialGeometry.HyperbolicTransitive
+@[expose] public section
+
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
+
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
 open DifferentialGeometry.Hyperbolic
 open DifferentialGeometry.Hyperbolic.HUpper
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary
 open Matrix
 
 variable {n : ℕ}
@@ -53,29 +58,29 @@ theorem partialSd_self (x : HUpper n) : partialSd x n = sdot x.val x.val := by
   rw [pow_two]
 
 theorem boostMat_mulVec_apply (k : Fin n) (c s : ℝ) (v : LorVec n) (a : Fin n ⊕ Fin 1) :
-    (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostMat k c s *ᵥ v) a
+    (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostMat k c s *ᵥ v) a
       = (Sum.elim (fun j => if j = k then c else 1) (fun _ => c) a) * v a
         + s * ((if a = Sum.inl k then v (Sum.inr 0) else 0)
             + (if a = Sum.inr 0 then v (Sum.inl k) else 0)) := by
-  rw [DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostMat, Matrix.add_mulVec, Pi.add_apply, Matrix.smul_mulVec, Pi.smul_apply,
-    DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostD, Matrix.mulVec_diagonal, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostS, Matrix.add_mulVec, Pi.add_apply,
+  rw [DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostMat, Matrix.add_mulVec, Pi.add_apply, Matrix.smul_mulVec, Pi.smul_apply,
+    DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostD, Matrix.mulVec_diagonal, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostS, Matrix.add_mulVec, Pi.add_apply,
     Matrix.single_mulVec, Matrix.single_mulVec, Function.update_apply, Function.update_apply]
   simp only [Pi.zero_apply, one_mul, smul_eq_mul]
 
 theorem boostMat_mulVec_inl_ne (k : Fin n) (c s : ℝ) (v : LorVec n) {j : Fin n}
     (hj : j ≠ k) :
-    (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostMat k c s *ᵥ v) (Sum.inl j) = v (Sum.inl j) := by
+    (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostMat k c s *ᵥ v) (Sum.inl j) = v (Sum.inl j) := by
   rw [boostMat_mulVec_apply]
   simp [Sum.elim_inl, hj]
 
 theorem boostMat_mulVec_inl_self (k : Fin n) (c s : ℝ) (v : LorVec n) :
-    (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostMat k c s *ᵥ v) (Sum.inl k)
+    (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostMat k c s *ᵥ v) (Sum.inl k)
       = c * v (Sum.inl k) + s * v (Sum.inr 0) := by
   rw [boostMat_mulVec_apply]
   simp [Sum.elim_inl]
 
 theorem boostMat_mulVec_inr (k : Fin n) (c s : ℝ) (v : LorVec n) :
-    (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostMat k c s *ᵥ v) (Sum.inr 0)
+    (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostMat k c s *ᵥ v) (Sum.inr 0)
       = s * v (Sum.inl k) + c * v (Sum.inr 0) := by
   rw [boostMat_mulVec_apply]
   simp [Sum.elim_inr]
@@ -123,9 +128,9 @@ theorem exists_unitary_partial (x : HUpper n) (k : ℕ) :
       have h2 : T ^ 2 + xk ^ 2 - xk ^ 2 = T ^ 2 := by ring
       rw [h2]
       exact div_self (pow_ne_zero 2 (ne_of_gt hTpos))
-    set B : LorGrp n := ⟨DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostMatM kk c s, DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostMat_mem kk hcs⟩ with hBdef
-    have hmatB : matOf B = DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostMat kk c s := rfl
-    have hstep : matOf (B * A) *ᵥ eTime = DifferentialGeometry.ProjectiveOrthogonalGroup.Center.boostMat kk c s *ᵥ v := by
+    set B : LorGrp n := ⟨DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostMatM kk c s, DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostMat_mem kk hcs⟩ with hBdef
+    have hmatB : matOf B = DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostMat kk c s := rfl
+    have hstep : matOf (B * A) *ᵥ eTime = DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.boostMat kk c s *ᵥ v := by
       rw [hvdef, matOf_mul, hmatB, ← Matrix.mulVec_mulVec]
     refine ⟨B * A, T', ?_, ?_, ?_, ?_, ?_⟩
     · intro j hj
@@ -209,4 +214,4 @@ theorem exists_po_smul_eq (hn : 1 ≤ n) (x y : HUpper n) :
   rw [mul_smul, hinv]
   exact hgy'
 
-end DifferentialGeometry.HyperbolicTransitive
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel

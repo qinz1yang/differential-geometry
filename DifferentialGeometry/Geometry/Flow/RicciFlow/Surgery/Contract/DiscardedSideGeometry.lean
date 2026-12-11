@@ -1,10 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareStandardControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareStandardGeometricFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
-import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareStandardControl
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+public import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCurvatureBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedModelGeometry
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,16 +22,19 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Curvature (admitsConstantPositiveSectionalCurvature)
+open DifferentialGeometry.Geometry.Curvature (admitsConstantPositiveSectionalCurvature
+  admitsConstantPositiveSectionalCurvature_of_diffeomorph
+  admitsConstantPositiveSectionalCurvature_standardThreeSphereLift)
 
 def DiscardedComponentsRoundOrSphereProduct (D : ClosedOrientedManifold.{u} 3) : Prop :=
   ∀ C : ConnectedComponents D.Carrier,
-    admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := (D.component C).Carrier) ∨
+    admitsConstantPositiveSectionalCurvature (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (D.component C).Carrier) ∨
       isSphereTwoTimesCircleFactor (D.component C)
 
 theorem componentwisePositiveCurvatureOrSphereProduct_of_discardedComponentsRoundOrSphereProduct
@@ -38,25 +51,25 @@ theorem componentwisePositiveCurvatureOrSphereProduct_of_discardedComponentsRoun
       subst hF
       exact Or.inr hcy, ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩⟩
 
-theorem MetricCutCapEvent.poincareStandardDiscarded_of_discardedComponentsRoundOrSphereProduct
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.poincareStandardDiscarded_of_discardedComponentsRoundOrSphereProduct
+    {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
     (h : DiscardedComponentsRoundOrSphereProduct E.discarded.toClosedOrientedManifold) :
     E.poincareStandardDiscarded :=
-  MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveCurvatureOrSphereProduct
+  EventData.MetricCutCapEvent.poincareStandardDiscarded_of_componentwisePositiveCurvatureOrSphereProduct
     E
     (componentwisePositiveCurvatureOrSphereProduct_of_discardedComponentsRoundOrSphereProduct
       E.discarded.toClosedOrientedManifold h)
 
-def RetainedCoreObservationTower.discardedSideGeometry {P : OrientedThreeStage.{u}}
-    {g : P.Metric} (T : RetainedCoreObservationTower P g) : Prop :=
+def _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreObservationTower.discardedSideGeometry {P : ThreeManifold.EventData.OrientedThreeStage.{u}}
+    {g : P.Metric} (T : Surgery.Topology.RetainedCoreObservationTower P g) : Prop :=
   ∀ (n : ℕ) (j : Fin (T.history n).eventCount),
     DiscardedComponentsRoundOrSphereProduct
       ((T.history n).coreEvent j).toMetricCutCapEvent.discarded.toClosedOrientedManifold
 
-theorem RetainedCoreObservationTower.hasPoincareStandardDiscarded_of_discardedSideGeometry
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : RetainedCoreObservationTower P g)
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreObservationTower.hasPoincareStandardDiscarded_of_discardedSideGeometry
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} (T : Surgery.Topology.RetainedCoreObservationTower P g)
     (h : T.discardedSideGeometry) : T.hasPoincareStandardDiscarded :=
-  fun n j => MetricCutCapEvent.poincareStandardDiscarded_of_discardedComponentsRoundOrSphereProduct
+  fun n j => EventData.MetricCutCapEvent.poincareStandardDiscarded_of_discardedComponentsRoundOrSphereProduct
     _ (h n j)
 
 theorem discardedComponentsRoundOrSphereProduct_standardThreeSphereLift :
@@ -77,29 +90,29 @@ theorem discardedComponentsRoundOrSphereProduct_sphereTwoTimesCircleLift :
     ⟨sphereTwoTimesCircleLift.toClosedOrientedManifold.componentOrientedDiffeomorph C⟩
     isSphereTwoTimesCircleFactor_sphereTwoTimesCircleLift)
 
-theorem discardedSideGeometry_empty (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
+theorem discardedSideGeometry_empty (P : ThreeManifold.EventData.OrientedThreeStage.{u}) [IsEmpty P.Carrier]
     (g : P.Metric) :
-    (RetainedCoreObservationTower.empty P g).discardedSideGeometry :=
-  fun n j => Fin.elim0 (Fin.cast (RetainedCoreObservationTower.empty_eventCount P g n) j)
+    (Surgery.Topology.RetainedCoreObservationTower.empty P g).discardedSideGeometry :=
+  fun n j => Fin.elim0 (Fin.cast (Surgery.Topology.RetainedCoreObservationTower.empty_eventCount P g n) j)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_poincare_controlled_extinction_of_retainedCoreTower_discardedSideGeometry
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (T : RetainedCoreObservationTower (OrientedThreeStage.ofClosedOrientedManifold
+    (T : RetainedCoreObservationTower (DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.ofClosedOrientedManifold
       M.toClosedOrientedManifold) g)
     (hbfr : T.hasBoundaryFrameReversing)
     (h : T.discardedSideGeometry)
-    (hextinct : towerExtinct T.toObservationTower) :
+    (hextinct : Extinction.Families.towerExtinct T.toObservationTower) :
     Nonempty (PoincareControlledExtinction M.toClosedOrientedManifold g) :=
   exists_poincare_controlled_extinction_of_retainedCoreTower_cutCap M g T hbfr
     (T.hasPoincareStandardDiscarded_of_discardedSideGeometry h) hextinct
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

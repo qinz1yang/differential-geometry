@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileBoundaryRank
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.BoundaryCollar
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.BoundaryCollar
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileBoundaryRank
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,19 +13,14 @@ noncomputable section
 open Bundle Filter Manifold Set Metric TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Metric.BarrierProfile
 open scoped Manifold ContDiff Topology
 
-namespace DiskRegularity.ConsumerAudit
+namespace DiskRegularity
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- The original completed-profile disk has finitely many critical points, and
-all fibers over their values lie in one compact interior subdisk. Boundary
-rank, separation and singleton fibers are derived for the supplied disk and
-smooth extension. No interior rank or finite-fiber hypothesis is assumed. -/
 theorem profile_boundary_singletons_and_finite_critical_set
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : ℝ) (ha : 0 < a)
     (ρ : M → ℝ) (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -30,11 +29,11 @@ theorem profile_boundary_singletons_and_finite_critical_set
     (hcontact : ∀ x : M, ρ x = 0 → ∀ v : TangentSpace 𝓘(ℝ, E) x,
       v ≠ 0 → 0 < hessFun g ρ x v v) :
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : M → ℝ := fun x => cutoff a (ρ x)
+    let δ : M → ℝ := fun x => Metric.smoothCutoff a (ρ x)
     let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth a).contMDiff.comp hρ
+      (DifferentialGeometry.Geometry.Metric.cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : M, x ∈ U ↔ 0 < δ x :=
-      fun x => (cutoff_pos_iff ha (ρ x)).symm
+      fun x => (DifferentialGeometry.Geometry.Metric.smoothCutoff_pos_iff ha (ρ x)).symm
     let G := canonicalPositiveDomainMetric g hδ U hU
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
       IsSmoothEmbeddedLoop (E := E) γU → IsMorreyDisk G γU q →
@@ -67,7 +66,7 @@ theorem profile_boundary_singletons_and_finite_critical_set
     rw [hessFun_restrictOpen_of_contMDiff g U ρ hρ]
     simpa only [mfderiv_subtype_val_apply] using hcontact (x : M) hx v hv
   have hqProfile : IsMorreyDisk
-      (profileMetric (g.restrictOpen U) a ha ρU hρU hρUa) γU q := hq
+      (DifferentialGeometry.Geometry.Metric.Conformal.profileMetric (g.restrictOpen U) a ha ρU hρU hρUa) γU q := hq
   obtain ⟨_, hstrict, _⟩ :=
     IsMorreyDisk.profile_confinement (g.restrictOpen U) a ha ρU hρU hρUa
       hbaseU hcontactU hqProfile hγ (fun θ => (hγzero θ).le)
@@ -91,7 +90,7 @@ theorem profile_boundary_singletons_and_finite_critical_set
   have hboundary := hQ.boundary_fiber_eq hγ hσ htrace hrankQ hseparate
   have hsingle (z : closedDisk) (hz : ‖(z : ℂ)‖ = 1)
       (w : closedDisk) (hw : q w = q z) : w = z := by
-    obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one hz
+    obtain ⟨θ, hθ⟩ := Analysis.Calculus.exists_diskBoundary_eq_of_norm_eq_one hz
     have hθz : diskBoundary θ = z := Subtype.ext hθ
     exact (hboundary θ w (hw.trans (congrArg q hθz).symm)).trans hθz
   obtain ⟨r₀, hr₀, hr₀1, hcollar⟩ := hQ.exists_singleton_regular_collar hsingle hrankQ
@@ -135,4 +134,4 @@ theorem profile_boundary_singletons_and_finite_critical_set
   have hbEq : b = z := (hcollar z hlt).1 b hbz
   exact (not_lt_of_ge (hbEq ▸ hBinner b hb)) hlt
 
-end DiskRegularity.ConsumerAudit
+end DiskRegularity

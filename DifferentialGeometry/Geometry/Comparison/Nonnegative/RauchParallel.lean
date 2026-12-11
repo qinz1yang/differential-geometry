@@ -1,8 +1,16 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
+module
+
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.Topology.UniformSpace.Dini
+public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,13 +18,12 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -24,20 +31,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem rauch_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
@@ -49,15 +48,13 @@ theorem dist_le_arcLength (g : SmoothRiemannianMetric I M)
   have hnn : 0 ≤ arcLength (I := I) g η a b := by
     unfold arcLength
     exact intervalIntegral.integral_nonneg hab fun _ _ => Real.sqrt_nonneg _
-  have h := Geodesic.riemannianEDist_le_arcLength (I := I) g hab hη
+  have h := Variation.Curve.riemannianEDist_le_arcLength (I := I) g hab hη
     fun t _ => hEnorm (η t) _
-  rw [← rauch_toReal_eq_dist (I := I)]
+  rw [← DistanceSmoothing.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
   calc (riemannianEDist I (η a) (η b)).toReal
       ≤ (ENNReal.ofReal (arcLength (I := I) g η a b)).toReal :=
         ENNReal.toReal_mono ENNReal.ofReal_ne_top h
     _ = arcLength (I := I) g η a b := ENNReal.toReal_ofReal hnn
-
-
 
 omit [ConnectedSpace M] in
 theorem exists_parallel_perp_unit_field
@@ -74,21 +71,21 @@ theorem exists_parallel_perp_unit_field
         g.inner (intrinsicGeodesic (I := I) g hEnorm y u t) (ξ t) (ξ t) = 1) ∧
       (∀ t ∈ Icc (0 : ℝ) L,
         g.inner (intrinsicGeodesic (I := I) g hEnorm y u t) (ξ t)
-          (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm y u) t) = 0) := by
+          (Connection.ParallelTransport.curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm y u) t) = 0) := by
   set τ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm y u with hτdef
   have hτ0 : τ 0 = y := intrinsicGeodesic_zero (I := I) g hEnorm y u
   have hsm : ContMDiff 𝓘(ℝ, ℝ) I ∞ τ :=
     intrinsicGeodesic_contMDiff (I := I) g hEnorm y u
   have hsm2 : ContMDiff 𝓘(ℝ, ℝ) I ((2 : ℕ) : ℕ∞) τ :=
     hsm.of_le (by exact_mod_cast le_top)
-  have hgeo : Geodesic.IsGeodesic (I := I) g τ :=
+  have hgeo : Geodesic.Equation.IsGeodesic (I := I) g τ :=
     intrinsicGeodesic_isGeodesic (I := I) g hEnorm y u
   obtain ⟨V, hV0, hVdiff, hVpar⟩ :=
-    exists_parallel_transport_on_Icc (I := I) g τ (N := 2) le_rfl hsm2 hL
+    Connection.ParallelTransport.Construction.exists_parallel_transport_on_Icc (I := I) g τ (N := 2) le_rfl hsm2 hL
       (show TangentSpace I (τ 0) from w)
   refine ⟨V, hV0, hVdiff, hVpar, ?_, ?_⟩
   · intro t ht
-    have hconst := parallel_transport_preserves_inner_product (I := I) g τ
+    have hconst := Connection.ParallelTransport.Construction.parallel_transport_preserves_inner_product (I := I) g τ
       (N := 2) le_rfl hsm2 V V hVdiff hVdiff hVpar hVpar t ht
     rw [hconst, hV0]
     have : g.inner (τ 0) (show TangentSpace I (τ 0) from w)
@@ -105,22 +102,22 @@ theorem exists_parallel_perp_unit_field
           (show TangentSpace I (τ 0) from u) = g.inner y w u := by rw [hτ0]
       rw [this, g.symm y w u]
       exact huw
-    exact perp_to_velocity_preserved_of_parallel (I := I) g τ hsm hgeo V
+    exact Variation.PerpendicularFrame.perp_to_velocity_preserved_of_parallel (I := I) g τ hsm hgeo V
       hVdiff hVpar hperp0 t ht
 
-def IsParallelPerpUnitField (g : SmoothRiemannianMetric I M)
+structure IsParallelPerpUnitField (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (y : M) (u : TangentSpace I y)
     (ξ : ∀ t : ℝ, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm y u t))
-    (L : ℝ) : Prop :=
-  (∀ t ∈ Icc (0 : ℝ) L, DifferentiableAt ℝ
-      (chartRepAt (I := I) (intrinsicGeodesic (I := I) g hEnorm y u) ξ t) t) ∧
-    (∀ t ∈ Icc (0 : ℝ) L,
-      covDerivAlong (I := I) g (intrinsicGeodesic (I := I) g hEnorm y u) ξ t = 0) ∧
-    (∀ t ∈ Icc (0 : ℝ) L,
-      g.inner (intrinsicGeodesic (I := I) g hEnorm y u t) (ξ t) (ξ t) = 1) ∧
-    (∀ t ∈ Icc (0 : ℝ) L,
-      g.inner (intrinsicGeodesic (I := I) g hEnorm y u t) (ξ t)
-        (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm y u) t) = 0)
+    (L : ℝ) : Prop where
+  differentiableAt : ∀ t ∈ Icc (0 : ℝ) L, DifferentiableAt ℝ
+    (chartRepAt (I := I) (intrinsicGeodesic (I := I) g hEnorm y u) ξ t) t
+  parallel : ∀ t ∈ Icc (0 : ℝ) L,
+    covDerivAlong (I := I) g (intrinsicGeodesic (I := I) g hEnorm y u) ξ t = 0
+  unit : ∀ t ∈ Icc (0 : ℝ) L,
+    g.inner (intrinsicGeodesic (I := I) g hEnorm y u t) (ξ t) (ξ t) = 1
+  perp : ∀ t ∈ Icc (0 : ℝ) L,
+    g.inner (intrinsicGeodesic (I := I) g hEnorm y u t) (ξ t)
+      (Connection.ParallelTransport.curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm y u) t) = 0
 
 omit [ConnectedSpace M] in
 theorem exists_isParallelPerpUnitField
@@ -131,9 +128,7 @@ theorem exists_isParallelPerpUnitField
       ξ 0 = w ∧ IsParallelPerpUnitField (I := I) g hEnorm y u ξ L := by
   obtain ⟨ξ, h0, h1, h2, h3, h4⟩ :=
     exists_parallel_perp_unit_field (I := I) g hEnorm u w hw huw hL
-  exact ⟨ξ, h0, h1, h2, h3, h4⟩
-
-
+  exact ⟨ξ, h0, ⟨h1, h2, h3, h4⟩⟩
 
 def parallelShift (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (y : M) (u : TangentSpace I y)
@@ -158,7 +153,7 @@ omit [ConnectedSpace M] in
     (t : ℝ) :
     parallelShift (I := I) g hEnorm y u ξ 0 t
       = intrinsicGeodesic (I := I) g hEnorm y u t := by
-  rw [parallelShift, zero_smul, expMapIntrinsic_zero]
+  rw [parallelShift, zero_smul, Exponential.expMapIntrinsic_zero]
 
 omit [ConnectedSpace M] in
 theorem parallelShift_zero_time (g : SmoothRiemannianMetric I M)
@@ -176,8 +171,6 @@ theorem parallelShift_zero_time (g : SmoothRiemannianMetric I M)
       (h • (show TangentSpace I z from w))) hτ0
   rw [hbase, expMapIntrinsic_def]
   exact intrinsicGeodesic_smul (I := I) g hEnorm y w h
-
-
 
 def HasParallelVariationLengthBound (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) : Prop :=
@@ -226,6 +219,6 @@ theorem hasParallelShiftBound_of_lengthBound
   · rw [abs_of_nonneg (by linarith), dist_comm]
     exact key t₂ ht₂ t₁ ht₁ hle
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Nonnegative
 
 end

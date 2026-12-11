@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.ClosedCover
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
+module
+
+public import DifferentialGeometry.Topology.Connected.ClosedCover
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
+
+public section
 
 open Set
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 variable {S X : Type*} [TopologicalSpace S] [TopologicalSpace X]
   {e : S → X} (c : TwoSidedCollar e)
@@ -123,4 +127,4 @@ theorem pathConnectedSpace_left_of_closed_cover
   exact (d.domainRetraction_leftInverse hP hPf.subset hdP).surjective.pathConnectedSpace
     (d.domainRetraction hdP).continuous
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

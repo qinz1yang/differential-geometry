@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -114,17 +118,25 @@ theorem hyperbolicInterpolate_eq_cosh {k A : ℝ} (hk : 0 < k) (hA : 0 < A)
   field_simp
   ring
 
+theorem hyperbolic_quotient_le_of_chord {f : ℝ → ℝ} {k A a : ℝ}
+    (hk : 0 < k) (hA : 0 < A) (ha : 0 < a)
+    (h : Real.cosh (k * a) * f 0 + Real.sinh (k * a) / Real.sinh (k * A) *
+      (f A - Real.cosh (k * A) * f 0) ≤ f a) :
+    (Real.cosh (k * a) * f 0 - f a) / Real.sinh (k * a) ≤
+      (Real.cosh (k * A) * f 0 - f A) / Real.sinh (k * A) := by
+  have hsa : 0 < Real.sinh (k * a) := Real.sinh_pos_iff.mpr (mul_pos hk ha)
+  have hsA : 0 < Real.sinh (k * A) := Real.sinh_pos_iff.mpr (mul_pos hk hA)
+  rw [div_le_div_iff₀ hsa hsA]
+  have hmul := mul_le_mul_of_nonneg_right h hsA.le
+  field_simp at hmul
+  nlinarith
+
 theorem hyperbolic_quotient_le_of_interpolate_le {f : ℝ → ℝ} {k A t : ℝ}
     (hk : 0 < k) (hA : 0 < A) (ht : 0 < t)
     (h : hyperbolicInterpolate k A (f 0) (f A) t ≤ f t) :
     (Real.cosh (k * t) * f 0 - f t) / Real.sinh (k * t) ≤
       (Real.cosh (k * A) * f 0 - f A) / Real.sinh (k * A) := by
   rw [hyperbolicInterpolate_eq_cosh hk hA] at h
-  have hst : 0 < Real.sinh (k * t) := Real.sinh_pos_iff.mpr (mul_pos hk ht)
-  have hsA : 0 < Real.sinh (k * A) := Real.sinh_pos_iff.mpr (mul_pos hk hA)
-  rw [div_le_div_iff₀ hst hsA]
-  have hmul := mul_le_mul_of_nonneg_right h hsA.le
-  field_simp at hmul
-  nlinarith
+  exact hyperbolic_quotient_le_of_chord hk hA ht h
 
 end DifferentialGeometry.Analysis.ODE

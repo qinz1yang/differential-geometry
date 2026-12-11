@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Extend
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+
+public section
+
+section
 
 open Filter Set
 open scoped Topology

@@ -1,24 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataFill
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidInj
+module
 
-/-!
-# Local diffeomorphism, collar and injectivity of the capped solid torus of a mixed split
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataFill
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidInj
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-Lane N2f, tier 2. The texts of `MoveSplitCappedSideModelSolidLocal` and
-`MoveSplitCappedSideModelSolidInj` for a mixed split site: `solMap` is a local diffeomorphism on
-the open model solid torus (`isLocalDiffeomorphAt_solMap`), reads the host collar of the port near
-radius three (`solMap_collar`), is injective on the closed model solid torus (`solMap_injOn`), and
-the two sides take a common value only at boundary points of both model solid tori
-(`solMap_cross`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -26,18 +19,18 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open GC.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
-  discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
-  sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
-  sgnR_mul_lt_three sqrt_three_half_sq sqrt_three_half_lt_one seamHeight_pos_of_lt
-  seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq
-  abs_sgnR_mul_of_pos sgnR_false sgnR_true)
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
+ discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
+ sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
+ sgnR_mul_lt_three sqrt_three_half_lt_one seamHeight_pos_of_lt
+ seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq
+ abs_sgnR_mul_of_pos sgnR_false sgnR_true)
 
 section
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} {SD : σ.SplitData h}
@@ -62,8 +55,8 @@ theorem symm_mem_V_of_level {q : ℂ × Circle} (h3 : ‖q.1‖ < 3)
   have hpn : ‖(p : E3)‖ = 1 := norm_eq_of_mem_sphere p
   have hdir : shellDir t (p : E3) = (p, σ.sideLevel h t q) := by
     refine Prod.ext ?_ ?_
-    · change Manifold.sphereDirection poleS2 (p : E3) = p
-      have := Manifold.sphereDirection_pos_smul poleS2 p one_pos
+    · change Manifold.sphereDirection SphericalCapping.poleS2 (p : E3) = p
+      have := Manifold.sphereDirection_pos_smul SphericalCapping.poleS2 p one_pos
       rwa [one_smul] at this
     · change 2 * sgnR t * ‖(p : E3)‖ = _
       rw [hpn, hL]
@@ -76,16 +69,13 @@ theorem symm_mem_V_of_level {q : ℂ × Circle} (h3 : ‖q.1‖ < 3)
 
 def fakeMap (q : ℂ × Circle) : N.Carrier := S.Φ ((2 : ℝ) • S.G.symm (torusPD q))
 
-theorem norm_two_smul (x : E3) : ‖(2 : ℝ) • x‖ = 2 * ‖x‖ := by
-  rw [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
-
 theorem isLocalDiffeomorphAt_fakeMap {q : ℂ × Circle} (h4 : ‖q.1‖ < 4)
     (h5 : ‖(2 : ℝ) • S.G.symm (torusPD q)‖ < 5 / 2) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ S.fakeMap q := by
   let L : E3 ≃L[ℝ] E3 :=
     (LinearEquiv.smulOfUnit (Units.mk0 (2 : ℝ) (by norm_num))).toContinuousLinearEquiv
   have a1 : IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ torusPD q :=
-    isLocalDiffeomorphAt_torusPD h4
+    torusPD.isLocalDiffeomorphAt _ _ ∞ (x := q) h4
   have a2 := a1.comp _ _ (S.G.symm.isLocalDiffeomorph (torusPD q))
   have a3 := a2.comp _ _ (L.toDiffeomorph.isLocalDiffeomorph (S.G.symm (torusPD q)))
   exact a3.comp _ _ (S.loc _ h5)
@@ -97,10 +87,6 @@ theorem solMap_eq_fakeMap_of_mem {q : ℂ × Circle} (h3 : ‖q.1‖ < 3)
   · rw [S.solMap_of_real (not_le.mp h2)]
     exact (S.fake_eq_real h3 hV).symm
 
-theorem continuousOn_symm_torusPD :
-    ContinuousOn (fun q : ℂ × Circle => S.G.symm (torusPD q)) {q | ‖q.1‖ < 4} :=
-  S.G.symm.continuous.comp_continuousOn torusPD.toOpenPartialHomeomorph.continuousOn
-
 theorem isLocalDiffeomorphAt_solMap {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ S.solMap q := by
   have hcn : Continuous fun q : ℂ × Circle => ‖q.1‖ := continuous_norm.comp continuous_fst
@@ -108,16 +94,17 @@ theorem isLocalDiffeomorphAt_solMap {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) :
   by_cases hV : S.G.symm (torusPD q) ∈ S.V
   · have hU : IsOpen ({q : ℂ × Circle | ‖q.1‖ < 3} ∩
         (fun q : ℂ × Circle => S.G.symm (torusPD q)) ⁻¹' S.V) :=
-      (S.continuousOn_symm_torusPD.mono fun q (hq : ‖q.1‖ < 3) =>
+      ((S.G.symm.continuous.comp_continuousOn torusPD.toOpenPartialHomeomorph.continuousOn).mono
+        (t := {q : ℂ × Circle | ‖q.1‖ < 3}) fun q (hq : ‖q.1‖ < 3) =>
         show ‖q.1‖ < 4 by linarith).isOpen_inter_preimage hO3 S.V_open
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (S.isLocalDiffeomorphAt_fakeMap
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (S.isLocalDiffeomorphAt_fakeMap
       (by linarith) ?_)
     · exact eventuallyEq_of_mem (hU.mem_nhds ⟨h3, hV⟩) fun q' hq' =>
         S.solMap_eq_fakeMap_of_mem hq'.1 hq'.2
-    · rw [norm_two_smul]
+    · rw [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
       linarith [(S.V_shell hV).2]
   · rcases lt_trichotomy (sgnR t * σ.sideLevel h t q) 2 with hlt | heq | hgt
-    · refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (S.isLocalDiffeomorphAt_fakeMap
+    · refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (S.isLocalDiffeomorphAt_fakeMap
         (by linarith) ?_)
       · exact eventuallyEq_of_mem ((σ.isOpen_fakeSet h t).mem_nhds ⟨h3, hlt⟩) fun q' hq' =>
           S.solMap_of_fake hq'.1 hq'.2.le
@@ -134,14 +121,14 @@ theorem isLocalDiffeomorphAt_solMap {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) :
       have hlev : 1 < |σ.sideLevel h t q| := by
         rw [← SplitCharts.abs_sgnR_mul t]
         exact lt_of_lt_of_le (by linarith) (le_abs_self _)
-      refine IsLocalDiffeomorphAt.of_eventuallyEq ?_
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
         (isLocalDiffeomorphAt_coreMap_liftMap (hlin := hlin) (K := K) hqd hlev)
       exact eventuallyEq_of_mem (hU.mem_nhds ⟨h3, hgt⟩) fun q' hq' =>
         S.solMap_of_real (hq'.2 : sgnR t * σ.sideLevel h t q' ∈ Ioi 2)
 
 theorem solMap_collar {q : ℂ × Circle} (h1 : 5 / 2 ≤ ‖q.1‖) (h3 : ‖q.1‖ ≤ 3) :
     S.solMap q = coreMap K (σ.hostMap SD (planarCollarFormula 3 (sidePort (σ.hostSide h) t)
-      (((q.2⁻¹ : Circle) : ℂ), collarDepth ‖q.1‖), σ.liftFib h SD hlin q)) := by
+      (((q.2⁻¹ : Circle) : ℂ), MoveSplitCappedSideModelFamily.collarDepth ‖q.1‖), σ.liftFib h SD hlin q)) := by
   have hlev := σ.three_lt_sideLevel_of_ge h t h1 h3
   rw [S.solMap_of_real (by linarith), SplitCharts.liftMap_of_gt _ t (by linarith)]
   unfold SplitCharts.liftH
@@ -154,7 +141,7 @@ end
 
 section
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 section Cross
 
@@ -179,7 +166,7 @@ theorem sideLevel_eq_of_liftPt_eq {t t' : Bool} {q q' : ℂ × Circle} (hq : σ.
     obtain ⟨e1, e2⟩ := σ.solidPt_inj h SD (hn _ h1) (hn _ h1') he
     have hqq : q = q' := by
       refine Prod.ext (smul_right_injective ℂ (by norm_num : (2 : ℝ) ≠ 0) e1) ?_
-      rw [← zpow_zpow_unit he₀ q.2, e2, zpow_zpow_unit he₀]
+      rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀ q.2, e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀]
     subst hqq
     exact σ.sideLevel_eq_of_le h t t' (by linarith)
   · simp only [h1, h1', ↓reduceIte] at he
@@ -203,10 +190,10 @@ theorem liftMap_cross {t t' : Bool} {q q' : ℂ × Circle} (hq : σ.sideDom h t 
   rw [σ.liftMap_eq_cutMap, σ.liftMap_eq_cutMap] at he
   by_cases hi : σ.toTorus.cutCarrier.model.IsInteriorPoint (σ.liftPt h SD hlin t q)
   · exact Or.inl (σ.sideLevel_eq_of_liftPt_eq h SD hlin hq hq'
-      (σ.toTorus.cutMap_eq_of_isInteriorPoint hi he))
+      (σ.toTorus.eq_of_cutMap_eq_of_interior hi he))
   by_cases hi' : σ.toTorus.cutCarrier.model.IsInteriorPoint (σ.liftPt h SD hlin t' q')
   · exact Or.inl (σ.sideLevel_eq_of_liftPt_eq h SD hlin hq' hq
-      (σ.toTorus.cutMap_eq_of_isInteriorPoint hi' he.symm)).symm
+      (σ.toTorus.eq_of_cutMap_eq_of_interior hi' he.symm)).symm
   rcases σ.liftPt_radius h SD hlin hq hi with h1 | h1 <;>
     rcases σ.liftPt_radius h SD hlin hq' hi' with h1' | h1'
   · left
@@ -215,7 +202,7 @@ theorem liftMap_cross {t t' : Bool} {q q' : ℂ × Circle} (hq : σ.sideDom h t 
     have e2 : q.2 ^ (σ.splitCharts SD hlin).e₀ = q'.2 ^ (σ.splitCharts SD hlin).e₀ := e.2
     have hqq : q = q' := by
       refine Prod.ext (eq_of_norm_eq_of_unitOf_eq (by rw [h1, h1']) e.1) ?_
-      rw [← zpow_zpow_unit he₀ q.2, e2, zpow_zpow_unit he₀]
+      rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀ q.2, e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀]
     subst hqq
     exact σ.sideLevel_eq_of_le h t t' (by linarith)
   · rw [σ.liftPt_of_three_halves h SD hlin t h1, σ.liftPt_of_three h SD hlin t' h1'] at he
@@ -241,7 +228,7 @@ theorem coreMap_liftMap_ne_cap {t : Bool} {q : ℂ × Circle} (hq : σ.sideDom h
     (hlev : 1 < |σ.sideLevel h t q|) (c : (σ.splitSeamTube SD hlin).Boundary)
     (w : ClosedCell 3) : coreMap K ((σ.splitCharts SD hlin).liftMap t q) ≠ K.cap c w := by
   rw [coreMap_of_mem K (liftMap_mem_core hq hlev)]
-  exact coreInclusion_ne_cap_of_forall_ne K _ (fun c' z => liftMap_ne_boundarySphere hq hlev c' z)
+  exact K.coreInclusion_ne_cap_of_forall_ne _ (fun c' z => liftMap_ne_boundarySphere hq hlev c' z)
     c w
 
 theorem coreMap_liftMap_ne_tubeMap {t : Bool} {q : ℂ × Circle} (hq : σ.sideDom h t q)
@@ -378,4 +365,4 @@ theorem solMap_cross (S : σ.SideCap h SD hlin K false) (S' : σ.SideCap h SD hl
 
 end
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

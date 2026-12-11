@@ -1,13 +1,21 @@
-import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
+module
 
-/-!
-# Collar coordinates as smooth functions on the manifold
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 
-From the smooth collar of `exists_definingFunction_sublevel_collar` (a closed embedding
-`c : ∂M × [0, a] → M` with `r ∘ c = t`, and a diffeomorphism `d : {t < a} ≅ {r < a}` agreeing with
-`c`), `exists_collar_projection` extracts the collar projection `π : M → ∂M`, smooth on `{r < a}`,
-with `π (c q) = q.1` for `q.2 < a` and `c (π x, r x) = x` for `r x < a`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -15,24 +23,23 @@ noncomputable section
 
 open Set Function TopologicalSpace
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
 variable {n : ℕ} {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
   [IsManifold (𝓡∂ (n + 1)) ∞ M]
 
-/-- The collar projection of a smooth collar given by a diffeomorphism `d` of open sets. -/
 theorem exists_collar_projection [Nonempty (BoundaryManifold (𝓡∂ (n + 1)) M)] {r : M → ℝ}
     (hr0 : ∀ x, 0 ≤ r x) {a : ℝ} [Fact ((0 : ℝ) < a)]
     {c : BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) a → M} (hrc : ∀ q, r (c q) = q.2.val)
     (U : Opens (BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) a))
     (hU : (U : Set (BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) a)) = {q | q.2.val < a})
     (Y : Opens M) (hY : (Y : Set M) = {x | r x < a})
-    (d : Diffeomorph ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+    (d : Diffeomorph ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
       (𝓡∂ (n + 1)) U Y ∞) (hd : ∀ q : U, (d q).val = c q.val) :
     ∃ π : M → BoundaryManifold (𝓡∂ (n + 1)) M,
-      ContMDiffOn (𝓡∂ (n + 1)) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ π
+      ContMDiffOn (𝓡∂ (n + 1)) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ π
         {x | r x < a} ∧
       (∀ q : BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) a, q.2.val < a → π (c q) = q.1) ∧
       ∀ x (hx : r x < a), c (π x, ⟨r x, hr0 x, hx.le⟩) = x := by
@@ -48,7 +55,7 @@ theorem exists_collar_projection [Nonempty (BoundaryManifold (𝓡∂ (n + 1)) M
   refine ⟨π, ?_, ?_, ?_⟩
   · intro x hx
     have hxY : x ∈ Y := by rw [← SetLike.mem_coe, hY]; exact hx
-    have hloc : ContMDiffAt (𝓡∂ (n + 1)) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞
+    have hloc : ContMDiffAt (𝓡∂ (n + 1)) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞
         (fun y : Y => π y) ⟨x, hxY⟩ := by
       have hfun : (fun y : Y => π y) = fun y : Y => (d.symm y).val.1 := by
         funext y

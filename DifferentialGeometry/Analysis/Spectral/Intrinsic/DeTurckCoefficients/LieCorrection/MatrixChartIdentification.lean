@@ -1,26 +1,26 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.SummandLipschitz
-import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.SummandLipschitz
+public import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
+
+public section
+
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff Matrix BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace DeTurckCoefficients
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection
 
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.DeTurck
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+
+
+open DifferentialGeometry.Geometry.Metric.DeTurck
+open DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -35,7 +35,7 @@ lemma chartCoeff_eq_repr_trivToE (α : M)
     (k : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     chartCoeff (I := I) α X k x =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x (X x))) k := by
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x (X x))) k := by
   rw [chartCoeff_def]
   congr 1
   rw [trivToE,
@@ -44,7 +44,7 @@ lemma chartCoeff_eq_repr_trivToE (α : M)
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem chartCoeff_deTurckVF_eq_chartDeTurckVFComp
     (g g_bg : SmoothRiemannianMetric I M) (α : M)
     (k : Fin (Module.finrank ℝ E)) {x : M}
@@ -60,18 +60,18 @@ theorem chartCoeff_deTurckVF_eq_chartDeTurckVFComp
   rw [map_sum]
   simp only [Finsupp.coe_finsetSum, Finset.sum_apply]
   have hbasis : ∀ p : Fin (Module.finrank ℝ E),
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x
           (chartDeTurckVFComp (I := I) g g_bg α p (extChartAt I α x) •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x))) k =
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p x))) k =
         (if p = k then chartDeTurckVFComp (I := I) g g_bg α p (extChartAt I α x)
           else 0) := by
     intro p
     rw [map_smul]
-    have htriv : trivToE (I := I) α x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x) =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p := by
-      have : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x =
-          trivFromE (I := I) α x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p) := rfl
-      rw [this, trivToE_trivFromE (I := I) α hx_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p)]
+    have htriv : trivToE (I := I) α x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p x) =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p := by
+      have : DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p x =
+          trivFromE (I := I) α x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p) := rfl
+      rw [this, (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p)]
     rw [htriv, map_smul, Finsupp.smul_apply, Module.Basis.repr_self,
       Finsupp.single_apply, smul_eq_mul]
     by_cases hpk : p = k
@@ -84,7 +84,7 @@ theorem chartCoeff_deTurckVF_eq_chartDeTurckVFComp
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem chartCoeffOnE_deTurckVF_eqOn_goodSet_image
     (g g_bg : SmoothRiemannianMetric I M) (α : M)
     (k : Fin (Module.finrank ℝ E)) :
@@ -99,14 +99,14 @@ theorem chartCoeffOnE_deTurckVF_eqOn_goodSet_image
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem partialDeriv_chartCoeffOnE_deTurckVF_eq
     (g g_bg : SmoothRiemannianMetric I M) (α : M)
     (m k : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
         (chartCoeffOnE (I := I) α (deTurckVF (I := I) g g_bg) k) (extChartAt I α x) =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
         (chartDeTurckVFComp (I := I) g g_bg α k) (extChartAt I α x) := by
   have hU_open : IsOpen ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
     chartLeviCivitaGoodSet_image_isOpen (I := I) α
@@ -117,26 +117,26 @@ theorem partialDeriv_chartCoeffOnE_deTurckVF_eq
       chartCoeffOnE (I := I) α (deTurckVF (I := I) g g_bg) k =ᶠ[𝓝 (extChartAt I α x)]
         chartDeTurckVFComp (I := I) g g_bg α k :=
     heqOn.eventuallyEq_of_mem (hU_open.mem_nhds hx_mem)
-  rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv, DifferentialGeometry.Tensor.Coordinates.partialDeriv, heventually.fderiv_eq]
+  rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, heventually.fderiv_eq]
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem chartLieDerivMetricMatrix_deTurckVF_eq_chartLieDeTurckComp
     (g g_bg : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
-    chartLieDerivMetricMatrix (I := I) g (deTurckVF (I := I) g g_bg) α i j x =
+    DifferentialGeometry.Geometry.Metric.LieDerivative.chartLieDerivMetricMatrix (I := I) g (deTurckVF (I := I) g g_bg) α i j x =
       chartLieDeTurckComp (I := I) g g_bg α i j (extChartAt I α x) := by
   classical
   have hx_source : x ∈ (extChartAt I α).source :=
     chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hx
   have hgram : ∀ a b : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x a b =
-        chartGramOnE (I := I) g α a b (extChartAt I α x) := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α x a b =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a b (extChartAt I α x) := by
     intro a b
-    rw [chartGramOnE, (extChartAt I α).left_inv hx_source]
-  rw [chartLieDerivMetricMatrix_def, chartLieDeTurckComp_def]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE, (extChartAt I α).left_inv hx_source]
+  rw [DifferentialGeometry.Geometry.Metric.LieDerivative.chartLieDerivMetricMatrix_def, chartLieDeTurckComp_def]
   refine congr_arg₂ (· + ·) (congr_arg₂ (· + ·) ?_ ?_) ?_
   · refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [chartCoeff_deTurckVF_eq_chartDeTurckVFComp (I := I) g g_bg α k hx]
@@ -147,9 +147,9 @@ theorem chartLieDerivMetricMatrix_deTurckVF_eq_chartLieDeTurckComp
     rw [hgram i k,
       partialDeriv_chartCoeffOnE_deTurckVF_eq (I := I) g g_bg α j k hx]
 
-end DeTurckCoefficients
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection
 
 end

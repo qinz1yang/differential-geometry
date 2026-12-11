@@ -1,29 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainGaf07Trivial
-import DifferentialGeometry.Topology.Embedding.Lift
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+module
 
-/-!
-# G17 kernel (e): connectedness / standard type of the whole adjusted fibre from the original one
-(S-BAUG-D2)
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleSlimLocalTriviality
 
-`connected_adjusted_level_of_isotopy_BAUGD` (generic, chain-free): on an open `U ⊆ N` of a smooth
-boundaryless manifold, `η, g : U → F` smooth with `‖g − η‖ < 1/800`, a right inverse of `Dη` of
-bounded size in a gauge `ν`, `‖Dg − Dη‖ ≤ c ν` with `c K < 1`, a compact trace
-`{‖η‖ ≤ 4.01 ℓ}`, a level `‖a‖ < 4ℓ` and `dim F < dim N`: if the ORIGINAL level
-`{y ∈ U | η y = a}` is connected, so is the WHOLE adjusted level `{y ∈ U | g y = a}`. This is FC34a
-(`exists_embedding_pair_level_on_open_GAFD`: one manifold `S` with smooth embeddings onto the two
-levels) with the connectedness transported through `S`. It is the connectedness input of the
-circle stage of the whole-fibre layer (`smoothProductChartAt_circle_of_record_BAUGD` asks the
-connectedness of the whole fibre); the stage-level hypotheses (`‖g − η‖ < 1/800`, the right
-inverse, `‖Dg − Dη‖`) are the chain's.
-
-`exists_embedding_adjusted_level_BAUGD`: with the same hypotheses, if the ORIGINAL level is the
-image of a smooth embedding `e₀ : P → N` of a (boundaryless) standard model `P` (circle, `S²`,
-`T²`), then the WHOLE adjusted level is the image of a smooth embedding `ψ : P → N`
-(`ψ = ι₁ ∘ lift e₀`): the standard-fibre input `ψ` of `smoothProductChartAt_of_record_BAUGD` for
-the circle, slim `S²` and slim `T²` stages. Closed twin: `gaf07_slim_whole_fibre_standard_GAFC`
-(via `SlimChart.exists_standard_level_embedding_SSTD`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -34,6 +13,8 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
 section Connected
 
 variable {E F H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -42,9 +23,7 @@ variable {E F H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [LocallyCompactSpace M] [SecondCountableTopology M]
 
-/-- **The whole adjusted level is connected when the original level is** (FC34a, see the module
-docstring). -/
-theorem connected_adjusted_level_of_isotopy_BAUGD
+theorem connected_adjusted_level_of_isotopy
     (hdim : Module.finrank ℝ F < Module.finrank ℝ E)
     {U : Set M} (hU : IsOpen U) {η g : M → F}
     (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η U) (hg : ContMDiffOn I 𝓘(ℝ, F) ∞ g U) {a : F} {ℓ : ℝ}
@@ -59,7 +38,7 @@ theorem connected_adjusted_level_of_isotopy_BAUGD
     (hconn : IsConnected {y | y ∈ U ∧ η y = a}) :
     IsConnected {y | y ∈ U ∧ g y = a} := by
   obtain ⟨S, _, _, _, ι₀, ι₁, h₀, h₁, r₀, r₁⟩ :=
-    exists_embedding_pair_level_on_open_GAFD hdim hU hη hg hℓ ha hgη ν hc hcK hright hDg hQ
+    exists_embedding_pair_level_on_open hdim hU hη hg hℓ ha hgη ν hc hcK hright hDg hQ
   have h0pre : IsPreconnected (range ι₀) := by rw [r₀]; exact hconn.isPreconnected
   have hS : IsPreconnected (univ : Set S) := by
     rw [← image_univ] at h0pre
@@ -75,9 +54,7 @@ theorem connected_adjusted_level_of_isotopy_BAUGD
   rw [← r₁]
   exact ⟨range_nonempty ι₁, h1pre⟩
 
-/-- **The whole adjusted level is a standard smooth fibre when the original level is** (FC34a, see
-the module docstring): `ψ = ι₁ ∘ lift e₀`. -/
-theorem exists_embedding_adjusted_level_BAUGD
+theorem exists_embedding_adjusted_level
     (hdim : Module.finrank ℝ F < Module.finrank ℝ E)
     {U : Set M} (hU : IsOpen U) {η g : M → F}
     (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η U) (hg : ContMDiffOn I 𝓘(ℝ, F) ∞ g U) {a : F} {ℓ : ℝ}
@@ -96,7 +73,7 @@ theorem exists_embedding_adjusted_level_BAUGD
     (he₀r : range e₀ = {y | y ∈ U ∧ η y = a}) :
     ∃ ψ : P → M, IsSmoothEmbedding IF I ∞ ψ ∧ range ψ = {y | y ∈ U ∧ g y = a} := by
   obtain ⟨S, _, _, hSm, ι₀, ι₁, h₀, h₁, r₀, r₁⟩ :=
-    exists_embedding_pair_level_on_open_GAFD hdim hU hη hg hℓ ha hgη ν hc hcK hright hDg hQ
+    exists_embedding_pair_level_on_open hdim hU hη hg hℓ ha hgη ν hc hcK hright hDg hQ
   have hsub : range e₀ ⊆ range ι₀ := by rw [he₀r, ← r₀]
   have hlift : IsSmoothEmbedding IF
       𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) ∞ (h₀.lift e₀ hsub) :=
@@ -112,5 +89,54 @@ theorem exists_embedding_adjusted_level_BAUGD
   rw [this, image_univ]
 
 end Connected
+
+theorem modelCircleBundle_adjusted_level :
+    IsConnected {y : ℝ² × Circle | y ∈ (univ : Set (ℝ² × Circle)) ∧
+      (Prod.fst : ℝ² × Circle → ℝ²) y = 0} ∧
+    (∀ e₀ : Circle → ℝ² × Circle, IsSmoothEmbedding (𝓡 1) ((𝓡 2).prod (𝓡 1)) ∞ e₀ →
+      range e₀ = {y | y ∈ (univ : Set (ℝ² × Circle)) ∧ (Prod.fst : ℝ² × Circle → ℝ²) y = 0} →
+      ∃ ψ : Circle → ℝ² × Circle, IsSmoothEmbedding (𝓡 1) ((𝓡 2).prod (𝓡 1)) ∞ ψ ∧
+        range ψ = {y | y ∈ (univ : Set (ℝ² × Circle)) ∧
+          (Prod.fst : ℝ² × Circle → ℝ²) y = 0}) := by
+  have hdim : Module.finrank ℝ ℝ² < Module.finrank ℝ (ℝ² × EuclideanSpace ℝ (Fin 1)) := by
+    simp [Module.finrank_prod]
+  have hsm : ContMDiffOn ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ, ℝ²) ∞
+      (Prod.fst : ℝ² × Circle → ℝ²) univ := contMDiff_fst.contMDiffOn
+  have hQ : IsCompact {y : ℝ² × Circle | y ∈ (univ : Set (ℝ² × Circle)) ∧
+      ‖(Prod.fst : ℝ² × Circle → ℝ²) y‖ ≤ 401 / 100 * 1} := by
+    have : {y : ℝ² × Circle | y ∈ (univ : Set (ℝ² × Circle)) ∧
+        ‖(Prod.fst : ℝ² × Circle → ℝ²) y‖ ≤ 401 / 100 * 1} =
+        closedBall (0 : ℝ²) (401 / 100 * 1) ×ˢ (univ : Set Circle) := by
+      ext p
+      simp
+    rw [this]
+    exact (isCompact_closedBall _ _).prod isCompact_univ
+  have hright : ∀ y ∈ (univ : Set (ℝ² × Circle)), ∃ R : ℝ² →L[ℝ] (ℝ² × EuclideanSpace ℝ (Fin 1)),
+      (show (ℝ² × EuclideanSpace ℝ (Fin 1)) →L[ℝ] ℝ² from
+        mfderiv ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ, ℝ²) (Prod.fst : ℝ² × Circle → ℝ²) y).comp R =
+          ContinuousLinearMap.id ℝ ℝ² ∧
+      ∀ w, ‖R w‖ ≤ 1 * ‖w‖ := by
+    intro y _
+    refine ⟨ContinuousLinearMap.inl ℝ ℝ² (EuclideanSpace ℝ (Fin 1)), ?_, fun w => ?_⟩
+    · have h : mfderiv ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ, ℝ²) (Prod.fst : ℝ² × Circle → ℝ²) y =
+          ContinuousLinearMap.fst ℝ ℝ² (EuclideanSpace ℝ (Fin 1)) := mfderiv_fst
+      ext w
+      simp [h]
+    · simp
+  have hconn : IsConnected {y : ℝ² × Circle | y ∈ (univ : Set (ℝ² × Circle)) ∧
+      (Prod.fst : ℝ² × Circle → ℝ²) y = 0} := by
+    have : {y : ℝ² × Circle | y ∈ (univ : Set (ℝ² × Circle)) ∧
+        (Prod.fst : ℝ² × Circle → ℝ²) y = 0} = ({0} : Set ℝ²) ×ˢ (univ : Set Circle) := by
+      ext p
+      simp
+    rw [this]
+    exact isConnected_singleton.prod isConnected_univ
+  refine ⟨connected_adjusted_level_of_isotopy (I := (𝓡 2).prod (𝓡 1)) hdim isOpen_univ hsm
+    hsm (a := (0 : ℝ²)) (ℓ := 1) le_rfl (by simp) (fun y _ => by simp) (fun _ v => ‖v‖)
+    (le_refl 0) (by simp) (fun y hy => hright y hy) (fun y _ v => by simp) hQ hconn,
+    fun e₀ he₀ he₀r => ?_⟩
+  exact exists_embedding_adjusted_level (I := (𝓡 2).prod (𝓡 1)) hdim isOpen_univ hsm hsm
+    (a := (0 : ℝ²)) (ℓ := 1) le_rfl (by simp) (fun y _ => by simp) (fun _ v => ‖v‖)
+    (le_refl 0) (by simp) (fun y hy => hright y hy) (fun y _ v => by simp) hQ (𝓡 1) e₀ he₀ he₀r
 
 end DifferentialGeometry.Geometry.Collapse

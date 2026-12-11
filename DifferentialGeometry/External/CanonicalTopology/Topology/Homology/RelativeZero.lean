@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ConnectedZeroHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ConnectedZeroHomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+
+@[expose] public section
 
 /-! # Actual relative H0 for a path-connected pair -/
 

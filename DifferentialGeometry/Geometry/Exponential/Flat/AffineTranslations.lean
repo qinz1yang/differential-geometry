@@ -1,13 +1,9 @@
-import Mathlib.Analysis.Normed.Affine.Isometry
-import Mathlib.Algebra.Module.Submodule.Lattice
+module
 
-/-!
-# Actual translation subgroups of Euclidean affine groups
+public import Mathlib.Analysis.Normed.Affine.Isometry
+public import Mathlib.Algebra.Module.Submodule.Lattice
 
-The translation vectors and the linear-part kernel are constructed from the given affine group.
-Conjugation transports a translation by the actual linear part. Bounded orbit finiteness passes
-to the actual translation vectors without any full-rank or finite-index premise.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +11,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instSpace : NormedSpace ℝ V]
@@ -101,4 +97,4 @@ theorem affineTranslationModule_bounded_finite (G : Subgroup (V ≃ᵃⁱ[ℝ] V
   · simpa using hv.2
   · simp
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

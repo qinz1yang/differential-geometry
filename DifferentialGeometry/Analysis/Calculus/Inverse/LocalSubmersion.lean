@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
+module
+
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open scoped ContDiff Topology
 

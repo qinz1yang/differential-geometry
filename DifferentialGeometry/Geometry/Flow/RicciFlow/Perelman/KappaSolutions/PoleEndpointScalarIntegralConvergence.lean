@@ -1,18 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointScalarConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointScalarContinuity
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
+module
 
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import DifferentialGeometry.Analysis.Integration.UniformConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointScalarContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointScalarConvergence
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -20,34 +23,32 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+attribute [local instance] Compactness.Foundations.PointedFlowData.topology Compactness.Foundations.PointedFlowData.charted Compactness.Foundations.PointedFlowData.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpacePoleEndpointScalarIntegralConvergence : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 namespace HalfLineMetricConvergenceData
 
-private theorem poleEndpoint_scalar_chart_tendstoUniformlyOn
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.poleEndpoint_scalar_chart_tendstoUniformlyOn
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     {a c : ℝ} (ha : 1 ≤ a) (rho : ℕ → ℕ) (hrho : Tendsto rho atTop atTop)
     (x : P.M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I x).target) :
@@ -59,7 +60,7 @@ private theorem poleEndpoint_scalar_chart_tendstoUniformlyOn
   let J : Set P.M := (extChartAt I x).symm '' K
   have hJ : IsCompact J :=
     hK.image_of_continuousOn ((continuousOn_extChartAt_symm x).mono hKt)
-  have hu := tendstoUniformlyOn_poleEndpoint_scalar
+  have hu := Compactness.Fields.Open.HalfLineMetricConvergenceData.tendstoUniformlyOn_poleEndpoint_scalar (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R co (c := c) ha hJ
   rw [Metric.tendstoUniformlyOn_iff] at hu ⊢
   intro epsilon hepsilon
@@ -67,25 +68,25 @@ private theorem poleEndpoint_scalar_chart_tendstoUniformlyOn
   intro z hz
   exact hk (z.2, (extChartAt I x).symm z.1) ⟨hz.2, mem_image_of_mem _ hz.1⟩
 
-private theorem poleEndpoint_scalar_limit_chart_continuousOn
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.poleEndpoint_scalar_limit_chart_continuousOn
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     {a c : ℝ} (ha : 1 ≤ a) (x : P.M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I x).target) :
     ContinuousOn
       (fun z : E × ℝ => metricScalarAt (co.gInf (1 - z.2)) ((extChartAt I x).symm z.1))
       (K ×ˢ Icc a c) := by
-  have hcontinuous := PointedCGHMaps.eventually_continuousOn_poleEndpoint_scalar_in_chart
+  have hcontinuous := Compactness.Foundations.PointedCGHMaps.eventually_continuousOn_poleEndpoint_scalar_in_chart
     F hcar hreg b hbmem tau q hsigma Phi co.φ co.strictMono.tendsto_atTop x hK hKt (c := c) ha
-  have hu := poleEndpoint_scalar_chart_tendstoUniformlyOn
+  have hu := Compactness.Fields.Open.HalfLineMetricConvergenceData.poleEndpoint_scalar_chart_tendstoUniformlyOn (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R co (c := c) ha id tendsto_id x hK hKt
   exact hu.continuousOn hcontinuous.frequently
 
-theorem integrableOn_poleEndpoint_scalar_limit_chart
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integrableOn_poleEndpoint_scalar_limit_chart
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     {a c : ℝ} (ha : 1 ≤ a) (x : P.M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I x).target)
     (w : E × ℝ → ℝ) (hw : ContinuousOn w (K ×ˢ Icc a c)) :
@@ -93,29 +94,27 @@ theorem integrableOn_poleEndpoint_scalar_limit_chart
       (fun z : E × ℝ => w z *
         metricScalarAt (co.gInf (1 - z.2)) ((extChartAt I x).symm z.1))
       (K ×ˢ Icc a c)
-      ((DifferentialGeometry.Integral.Measure.modelHaar (E := E)).prod
+      ((DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)).prod
         (volume : Measure ℝ)) := by
-  have hcont := poleEndpoint_scalar_limit_chart_continuousOn
+  have hcont := Compactness.Fields.Open.HalfLineMetricConvergenceData.poleEndpoint_scalar_limit_chart_continuousOn (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R co (c := c) ha x hK hKt
   exact (hw.mul hcont).integrableOn_compact (hK.prod isCompact_Icc)
 
-theorem tendsto_integral_poleEndpoint_scalar_chart
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.tendsto_integral_poleEndpoint_scalar_chart
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     {a c : ℝ} (ha : 1 ≤ a) (rho : ℕ → ℕ) (hrho : Tendsto rho atTop atTop)
     (x : P.M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I x).target)
     (w : E × ℝ → ℝ) (hw : ContinuousOn w (K ×ˢ Icc a c)) :
-    let ν := (DifferentialGeometry.Integral.Measure.modelHaar (E := E)).prod
+    let ν := (DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)).prod
       (volume : Measure ℝ)
     Tendsto (fun k => ∫ z in K ×ˢ Icc a c, w z *
       ((U).term (phi (co.φ (rho k)))).S.scalar (-z.2)
         (Phi.map (co.φ (rho k)) ((extChartAt I x).symm z.1)) ∂ν) atTop
       (𝓝 (∫ z in K ×ˢ Icc a c, w z *
         metricScalarAt (co.gInf (1 - z.2)) ((extChartAt I x).symm z.1) ∂ν)) := by
-  let ν := (DifferentialGeometry.Integral.Measure.modelHaar (E := E)).prod
-    (volume : Measure ℝ)
   let C : Set (E × ℝ) := K ×ˢ Icc a c
   let f : ℕ → E × ℝ → ℝ := fun k z =>
     ((U).term (phi (co.φ (rho k)))).S.scalar (-z.2)
@@ -124,40 +123,21 @@ theorem tendsto_integral_poleEndpoint_scalar_chart
     metricScalarAt (co.gInf (1 - z.2)) ((extChartAt I x).symm z.1)
   have hC : IsCompact C := hK.prod isCompact_Icc
   have hu : TendstoUniformlyOn f f₀ atTop C :=
-    poleEndpoint_scalar_chart_tendstoUniformlyOn
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.poleEndpoint_scalar_chart_tendstoUniformlyOn (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R co ha rho hrho x hK hKt
-  have hcontinuous : ∀ᶠ k in atTop, ContinuousOn (f k) C := by
-    simpa only [Function.comp_apply] using
-      PointedCGHMaps.eventually_continuousOn_poleEndpoint_scalar_in_chart
-        F hcar hreg b hbmem tau q hsigma Phi (co.φ ∘ rho)
-        (co.strictMono.tendsto_atTop.comp hrho) x hK hKt (c := c) ha
-  have hlimCont : ContinuousOn f₀ C := hu.continuousOn hcontinuous.frequently
-  have hsourceInt : ∀ᶠ k in atTop, Integrable (fun z => w z * f k z) (ν.restrict C) :=
-    hcontinuous.mono fun _ hk => (hw.mul hk).integrableOn_compact hC
-  obtain ⟨B, hB⟩ := hC.exists_bound_of_continuousOn hlimCont
-  have hbound : ∀ᶠ k in atTop, ∀ᵐ z ∂ν.restrict C,
-      ‖w z * f k z‖ ≤ ‖w z‖ * (B + 1) := by
-    filter_upwards [Metric.tendstoUniformlyOn_iff.mp hu 1 zero_lt_one] with k hk
-    filter_upwards [ae_restrict_mem hC.measurableSet] with z hz
-    have hclose : ‖f k z - f₀ z‖ < 1 := by
-      simpa only [dist_eq_norm, norm_sub_rev] using hk z hz
-    have htriangle : ‖f k z‖ ≤ ‖f k z - f₀ z‖ + ‖f₀ z‖ := by
-      calc
-        ‖f k z‖ = ‖(f k z - f₀ z) + f₀ z‖ := by rw [sub_add_cancel]
-        _ ≤ ‖f k z - f₀ z‖ + ‖f₀ z‖ := norm_add_le _ _
-    have hfbound : ‖f k z‖ ≤ B + 1 := by linarith [hB z hz]
-    rw [norm_mul]
-    exact mul_le_mul_of_nonneg_left hfbound (norm_nonneg _)
-  have hintegrable : Integrable (fun z => ‖w z‖ * (B + 1)) (ν.restrict C) :=
-    (hw.norm.mul continuousOn_const).integrableOn_compact hC
-  have hlimit : ∀ᵐ z ∂ν.restrict C,
-      Tendsto (fun k => w z * f k z) atTop (𝓝 (w z * f₀ z)) := by
-    filter_upwards [ae_restrict_mem hC.measurableSet] with z hz
-    exact tendsto_const_nhds.mul (hu.tendsto_at hz)
-  exact tendsto_integral_filter_of_dominated_convergence
-    (fun z => ‖w z‖ * (B + 1))
-    (hsourceInt.mono fun _ hk => hk.aestronglyMeasurable) hbound hintegrable hlimit
+  have hcontinuous : ∀ᶠ k in atTop, ContinuousOn (f k) C :=
+    Compactness.Foundations.PointedCGHMaps.eventually_continuousOn_poleEndpoint_scalar_in_chart
+      F hcar hreg b hbmem tau q hsigma Phi (co.φ ∘ rho)
+      (co.strictMono.tendsto_atTop.comp hrho) x hK hKt (c := c) ha
+  let ν := (DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)).prod
+    (volume : Measure ℝ)
+  have hmain := DifferentialGeometry.Analysis.tendsto_integral_mul_of_tendstoUniformlyOn
+    (μ := ν) (s := C) (w := w) (f := f₀) (g := fun _ => (1 : ℝ))
+    (f_k := f) (g_k := fun _ _ => (1 : ℝ)) hC hw hu
+    (tendsto_const_nhds.tendstoUniformlyOn_const C) hcontinuous
+    (Eventually.of_forall fun _ => continuousOn_const (c := (1 : ℝ)) (s := C))
+  simpa only [mul_one] using hmain.2.2
 
 end HalfLineMetricConvergenceData
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions

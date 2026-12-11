@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Data.Finset.Max
-import Mathlib.Basic.Real.Basic
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Basic.Real.Basic
 
-set_option linter.unusedSectionVars false
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates
+
 
 open Set
 open scoped BigOperators
@@ -116,4 +119,4 @@ theorem isFaceChain.affineIndependent_centroids {v : ι → E} (hv : AffineIndep
       subst C
       exact affineIndependent_of_subsingleton ℝ _
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates

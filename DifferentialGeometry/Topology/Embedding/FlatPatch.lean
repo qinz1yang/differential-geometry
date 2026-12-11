@@ -1,5 +1,19 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
-import Mathlib.Geometry.Manifold.Immersion
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+public section
 
 open Set
 open scoped ContDiff Manifold
@@ -25,8 +39,8 @@ theorem isImmersionAtOfComplement_of_flat_patch
   let C := Ψ.symm.trans A
   apply IsImmersionAtOfComplement.mk_of_charts L χ.symm.toOpenPartialHomeomorph
     C.toPartialDiffeomorph.toOpenPartialHomeomorph (χ.map_source hx) (mem_univ _)
-    (DifferentialGeometry.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas χ.symm)
-    (DifferentialGeometry.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas χ.symm)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas
       C.toPartialDiffeomorph)
   · exact fun _ _ => mem_univ _
   · intro y hy

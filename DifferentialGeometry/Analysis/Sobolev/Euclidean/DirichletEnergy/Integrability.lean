@@ -1,8 +1,12 @@
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+module
 
-noncomputable section
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+
+public section
+
+section
 open Set MeasureTheory
 open scoped ENNReal
 

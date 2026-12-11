@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceAnnularComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceNullNormalization
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceAnnularComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceNullNormalization
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceSubsurface
+
+@[expose] public section
 
 open Set Topology
 
@@ -56,7 +61,7 @@ theorem IsCanonicalSurface.exists_window_component_classification [DecidableEq E
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' (h '' D {u, v}) (h '' Dbd {u, v}) W
       (interior (h '' C u ∪ h '' C v)) P')
     (havoid : ∀ i : ℤ, Disjoint (φ '' S i) ({h u, h v} : Set E3))
-    (h303 : Moise303) (h286 : Moise286) (h314 : Moise314)
+    (h303 : SeparationPreservingAnnularSplit) (h286 : AnnularComponentBetweenPLSpheres) (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk)
     {X : ℤ → Geometry.SimplicialComplex ℝ E3}
     (hX : IsCanonicalSurface X (fun i => φ '' S i) T''
       (interior (h '' C u ∪ h '' C v)) P' (h u) (h v))
@@ -125,7 +130,7 @@ theorem IsCanonicalTower.exists_initial_window_component_classification [Decidab
         initialSurface S'' T'' P')
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h u})
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h v}))
-    (h303 : Moise303) (h286 : Moise286) (h314 : Moise314)
+    (h303 : SeparationPreservingAnnularSplit) (h286 : AnnularComponentBetweenPLSpheres) (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk)
     (rows : Finset ℤ) {F : Set E3}
     (hFO : ∀ i ∈ towerWindowSeams rows, Disjoint F (interior (φ '' S (2 * i)))) :
     ∃ X Y : ℤ → Geometry.SimplicialComplex ℝ E3,
@@ -142,7 +147,16 @@ theorem IsCanonicalTower.exists_initial_window_component_classification [Decidab
   obtain ⟨Y, hclass⟩ := IsCanonicalSurface.exists_window_component_classification
     ht hu hv huv he htw havoid h303 h286 h314 hX hmodel rows hFO
   refine ⟨X, Y, hspace, ?_, hclass⟩
-  rw [htw.initialSurface_eq_iUnion]
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := h '' D {u, v}, Dbdimg := h '' Dbd {u, v}, W := W,
+      I := interior (h '' C u ∪ h '' C v), P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hapart : dtw.apart :=
+    htw.apart
+  have hise : initialSurface S'' T'' P' = (⋃ i, T'' (2 * i) ∪ canonicalOddPiece S'' T'' i) ∪ {P'} :=
+    IsCanonicalTower.initialSurface_eq_iUnion dtw hconfig hapart
+  rw [hise]
   simp only [towerSurface, hspace]
 
 end DifferentialGeometry.Topology.PiecewiseLinear

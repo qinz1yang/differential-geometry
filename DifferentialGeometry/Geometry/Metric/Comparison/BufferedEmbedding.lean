@@ -1,22 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+module
 
-/-!
-# LC39: buffered distance and ball coverage
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
 
-Blueprint LC39 (master207A:21690). Let `j : O → M` be a smooth embedding between Riemannian
-manifolds of the same dimension (here: a `PartialDiffeomorph` whose source contains the closed
-ball `B̄(n, L)`), with `(1-λ)² h ≤ j^*g ≤ (1+λ)² h` on that closed ball, `0 ≤ λ < 1`. Then
-
-* coverage: `B_g(j n, (1-λ) L) ⊆ j (B_h(n, L))`;
-* for every `x` with `d_h(n, x) < L`: `(1-λ) d_h(n,x) ≤ d_g(j n, j x) ≤ (1+λ) d_h(n,x)`.
-
-The blueprint also assumes `(1+λ) r < (1-λ) L` for the radial bounds on `B̄(n, r)`; that
-condition is not needed (the bounds hold on the whole open ball `B(n, L)`), so the statement
-below is stronger. Completeness enters only through compactness of the closed `L`-ball
-(Hopf–Rinow), which is taken as the hypothesis `hcpt`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -32,13 +18,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-
-omit [T3Space M] in
-private theorem isClosed_riemannianClosedBallOf' (h : SmoothRiemannianMetric I N) (n : N)
-    (r : ℝ) : IsClosed (riemannianClosedBallOf h n r) :=
-  isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (I := I) h n) continuous_const
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] [T3Space M] [T3Space N] in
 private theorem ball_subset_closedBall' (h : SmoothRiemannianMetric I N) (n : N) (r : ℝ) :
@@ -47,8 +28,6 @@ private theorem ball_subset_closedBall' (h : SmoothRiemannianMetric I N) (n : N)
     change riemannianEDistOf h n y ≤ ENNReal.ofReal r
     exact le_of_lt hy
 
-/-- LC39, coverage: the `g`-ball of radius `(1-λ)L` about `j n` lies in the image of the open
-`h`-ball of radius `L`. -/
 theorem riemannianBallOf_subset_image_ball_of_buffered (h : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (j : PartialDiffeomorph I I N M ∞) (n : N) {L lam : ℝ}
     (hlam1 : lam < 1) (hcpt : IsCompact (riemannianClosedBallOf h n L))
@@ -89,7 +68,7 @@ theorem riemannianBallOf_subset_image_ball_of_buffered (h : SmoothRiemannianMetr
   have hsub' : riemannianClosedBallOf h n R' ⊆ riemannianClosedBallOf h n L :=
     riemannianClosedBallOf_mono h n hR'L.le
   have hcpt' : IsCompact (riemannianClosedBallOf h n R') :=
-    hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf' h n R') hsub'
+    hcpt.of_isClosed_subset (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (I := I) h n) continuous_const) hsub'
   have hlowerC : ∀ z ∈ riemannianClosedBallOf h n R', ∀ v : TangentSpace I z,
       h.inner z v v ≤ C ^ 2 * g.inner (j z) (mfderiv I I (j : N → M) z v)
         (mfderiv I I (j : N → M) z v) := by
@@ -104,7 +83,7 @@ theorem riemannianBallOf_subset_image_ball_of_buffered (h : SmoothRiemannianMetr
     change riemannianEDistOf h n n < ENNReal.ofReal r
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hr
-  have hcover := PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower h g j hC
+  have hcover := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower h g j hC
     hcpt' (hsub'.trans hsrc) hlowerC hn hmargin
   have hyA : y ∈ riemannianBallOf g (j n) A := by
     change riemannianEDistOf g (j n) y < ENNReal.ofReal A
@@ -120,7 +99,6 @@ theorem riemannianBallOf_subset_image_ball_of_buffered (h : SmoothRiemannianMetr
     (by linarith : (0 : ℝ) ≤ R')).mpr hR'L)
 
 omit [FiniteDimensional ℝ E] [T3Space M] [T3Space N] in
-/-- LC39, upper radial bound: `d_g(j n, j x) ≤ (1+λ) d_h(n, x)` on the open `L`-ball. -/
 theorem riemannianEDistOf_map_le_of_buffered (h : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (j : PartialDiffeomorph I I N M ∞) (n : N) {L lam : ℝ}
     (hL : 0 < L) (hlam0 : 0 ≤ lam) (hsrc : riemannianClosedBallOf h n L ⊆ j.source)
@@ -129,11 +107,9 @@ theorem riemannianEDistOf_map_le_of_buffered (h : SmoothRiemannianMetric I N)
         (1 + lam) ^ 2 * h.inner z v v)
     {x : N} (hx : riemannianEDistOf h n x < ENNReal.ofReal L) :
     riemannianEDistOf g (j n) (j x) ≤ ENNReal.ofReal (1 + lam) * riemannianEDistOf h n x :=
-  PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball h g j n x hL
+  Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball h g j n x hL
     (by linarith) hsrc hupper hx
 
-/-- LC39, lower radial bound: `(1-λ) d_h(n, x) ≤ d_g(j n, j x)` on the open `L`-ball. A curve
-that leaves the image of the `L`-ball already costs `(1-λ) L`; one that stays in it lifts. -/
 theorem le_riemannianEDistOf_map_of_buffered (h : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (j : PartialDiffeomorph I I N M ∞) (n : N) {L lam : ℝ}
     (hlam1 : lam < 1) (hcpt : IsCompact (riemannianClosedBallOf h n L))
@@ -190,7 +166,7 @@ theorem le_riemannianEDistOf_map_of_buffered (h : SmoothRiemannianMetric I N)
       calc h.inner z v v = C ^ 2 * ((1 - lam) ^ 2 * h.inner z v v) := by
             rw [← mul_assoc, hC2, one_mul]
         _ ≤ _ := mul_le_mul_of_nonneg_left hl (sq_nonneg C)
-    have hinv := PartialDiffeomorph.metric_upper_symm_of_metric_lower j h g hsrc hlowerC
+    have hinv := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.metric_upper_symm_of_metric_lower j h g hsrc hlowerC
     have hupperS : ∀ z ∈ riemannianClosedBallOf g (j n) R, ∀ w : TangentSpace I z,
         h.inner (j.symm z) (mfderiv I I (j.symm : M → N) z w)
           (mfderiv I I (j.symm : M → N) z w) ≤ C ^ 2 * g.inner z w w := by
@@ -200,7 +176,7 @@ theorem le_riemannianEDistOf_map_of_buffered (h : SmoothRiemannianMetric I N)
     have hxR : riemannianEDistOf g (j n) (j x) < ENNReal.ofReal R := by
       rw [← ENNReal.ofReal_toReal hfin]
       exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg hδ0).mpr hδR
-    have hmain := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    have hmain := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
       g h j.symm (j n) (j x) hR hCpos
       (fun z hz => by
         obtain ⟨y, hy, hyz⟩ := hball hz

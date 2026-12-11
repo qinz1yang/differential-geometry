@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarAxialOrder
-import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceOrder
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarAxialOrder
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceOrder
+
+public section
 
 set_option autoImplicit false
 
@@ -7,7 +11,7 @@ noncomputable section
 
 open Set Metric Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 section SimplyConnected
 
@@ -107,4 +111,4 @@ theorem finite_bicollar_ordered_band_of_homotopic_disjoint
 
 end HomotopicDisjoint
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation

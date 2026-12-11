@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Localization
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+module
+
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Localization
+
+public section
 
 noncomputable section
 
@@ -89,9 +92,9 @@ theorem normed_convolution_eventuallyEq_of_eqOn_cthickening
   intro y hy
   apply hfg
   apply Metric.mem_cthickening_of_dist_le y x δ S hx
-  have hdist := dist_triangle y z x
-  have hyz := Metric.mem_closedBall.mp hy
-  have hzx := Metric.mem_ball.mp hz
+  have := dist_triangle y z x
+  have := Metric.mem_closedBall.mp hy
+  have := Metric.mem_ball.mp hz
   linarith
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
@@ -206,7 +209,7 @@ theorem tendsto_eLpNorm_partial_normed_convolution_indicator_sub_weakGrad
   let G : E → F := fun x => WithLp.toLp 2 (fun i => (hf i).weakGrad x j)
   have hfm : MemLp f 2 (volume.restrict Ω) := MemLp.of_eval_piLp fun i => (hf i).memLp
   have hglobal : LocallyIntegrable (Ω.indicator f) volume :=
-    ((memLp_indicator_iff_restrict hΩ.measurableSet).mpr hfm).locallyIntegrable (by norm_num)
+    ((memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hfm).locallyIntegrable (by norm_num)
   have hU (n : ℕ) : ContDiff ℝ ∞ (U n) :=
     (mollifierBumpEps (d := d) (hε n)).hasCompactSupport_normed.contDiff_convolution_left
       (lsmul ℝ ℝ) (mollifierBumpEps (d := d) (hε n)).contDiff_normed hglobal
@@ -274,13 +277,13 @@ theorem tendsto_eLpNorm_normed_convolution_indicator_sub
   let U (n : ℕ) := (mollifierBumpEps (d := d) (hε n)).normed volume
     ⋆[lsmul ℝ ℝ, volume] (Ω.indicator f)
   have hglobal : LocallyIntegrable (Ω.indicator f) volume :=
-    ((memLp_indicator_iff_restrict hΩ).mpr hf).locallyIntegrable (by norm_num)
+    ((memLp_indicator_iff_restrict hΩ.nullMeasurableSet).mpr hf).locallyIntegrable (by norm_num)
   have hΩae : ∀ᵐ x ∂volume.restrict S, x ∈ Ω :=
     ae_mono (Measure.restrict_mono_set volume hSΩ) (ae_restrict_mem hΩ)
   have hcoord (i : ι) : Tendsto (fun n => eLpNorm (fun x => U n x i - f x i)
       2 (volume.restrict S)) atTop (𝓝 0) := by
     have hi : MemLp (Ω.indicator (fun x => f x i)) 2 volume :=
-      (memLp_indicator_iff_restrict hΩ).mpr (hf.eval_piLp i)
+      (memLp_indicator_iff_restrict hΩ.nullMeasurableSet).mpr (hf.eval_piLp i)
     have ht := tendsto_eLpNorm_mollifyEps_sub_of_memLp hi hε hε0
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ht (fun _ => zero_le)
     intro n

@@ -1,39 +1,41 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalRadialReserve
+module
 
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalRadialReserve
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps C1 C2 : ℝ} {x : M} {t : ℝ}
 
-
 theorem CanonicalWitness.one_le_comparison_constant
-    (W : CanonicalWitness S eps C1 C2 x t) : 1 ≤ C2 :=
+    (W : CanonicalWitness S D eps C1 C2 x t) : 1 ≤ C2 :=
   one_le_of_le_mul_right₀ W.Q_pos
     (W.scalar_bounds x (interior_subset W.center_inside)).2
 
-
 theorem CanonicalWitness.alternative_eq_neck_or_cap_of_mul_scalar_lt {y : M}
-    (W : CanonicalWitness S eps C1 C2 x t) (hy : y ∈ connectedComponent x)
+    (W : CanonicalWitness S D eps C1 C2 x t) (hy : y ∈ connectedComponent x)
     (hscalar : C2 * S.scalar t y < S.scalar t x) :
-    (∃ neck : LocalNeck S eps x t W.domain.carrier,
+    (∃ neck : LocalNeck S D eps x t W.domain.carrier,
       W.alternative = CanonicalAlternative.neck neck) ∨
-    ∃ cap : LocalCap S eps x t W.domain.carrier,
+    ∃ cap : LocalCap S D eps x t W.domain.carrier,
       ∃ hdepth : ∀ z ∈ cap.tube,
-        10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x z,
+        10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x z,
         W.alternative = CanonicalAlternative.cap cap hdepth := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   have hproper : W.domain.carrier ≠ connectedComponent x := by
@@ -50,18 +52,81 @@ theorem CanonicalWitness.alternative_eq_neck_or_cap_of_mul_scalar_lt {y : M}
   | positive whole data hsec => exact (hproper whole).elim
   | round whole data => exact (hproper whole).elim
 
+section
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
+  {eps C1 C2 A : ℝ} {x y : M} {t : ℝ}
+
+theorem CanonicalWitness.scalar_band_at_four_mul_level
+    (W : CanonicalWitness S D eps C1 C2 x t) (hA : 0 < A)
+    (hQ : S.scalar t x = 4 * C2 * A) :
+    ∀ z ∈ W.domain.carrier,
+      2 * A < S.scalar t z ∧ S.scalar t z ≤ 4 * C2 ^ 2 * A := by
+  have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
+  intro z hz
+  have hb := W.scalar_bounds z hz
+  rw [hQ] at hb
+  have hlo : C2⁻¹ * (4 * C2 * A) = 4 * A := by
+    field_simp
+  have hhi : C2 * (4 * C2 * A) = 4 * C2 ^ 2 * A := by ring
+  rw [hlo, hhi] at hb
+  exact ⟨by linarith [hb.1], hb.2⟩
+
+theorem CanonicalWitness.neck_or_cap_at_four_mul_level
+    (W : CanonicalWitness S D eps C1 C2 x t) (hA : 0 < A)
+    (hQ : S.scalar t x = 4 * C2 * A)
+    (hy : y ∈ connectedComponent x) (hyA : S.scalar t y ≤ A) :
+    (∃ nk : LocalNeck S D eps x t W.domain.carrier,
+      W.alternative = CanonicalAlternative.neck nk) ∨
+    ∃ cap : LocalCap S D eps x t W.domain.carrier,
+      ∃ hdepth : ∀ z ∈ cap.tube,
+        10000 / Real.sqrt (S.scalar t x) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) x z,
+        W.alternative = CanonicalAlternative.cap cap hdepth := by
+  have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
+  apply W.alternative_eq_neck_or_cap_of_mul_scalar_lt hy
+  rw [hQ]
+  have hmul := mul_le_mul_of_nonneg_left hyA hC2.le
+  nlinarith [mul_pos hC2 hA]
+
+end
+
+section
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M] [NoncompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {flow : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
+  {eps C1 C2 time : ℝ} {x : M}
+
+theorem CanonicalWitness.neck_or_cap_on_noncompact
+    (witness : CanonicalWitness flow D eps C1 C2 x time) :
+    Nonempty (Geometry.Neck.SpatialNeck (flow.metric time) eps x) ∨
+      ∃ cap : LocalCap flow D eps x time witness.domain.carrier,
+        ∃ depth : ∀ z ∈ cap.tube, 10000 / Real.sqrt (flow.scalar time x) ≤
+          DifferentialGeometry.Geometry.Neck.metricDistance (flow.metric time) x z,
+          witness.alternative = CanonicalAlternative.cap cap depth := by
+  cases witness.alternative with
+  | neck data => exact Or.inl ⟨data.strong.toSpatialNeck⟩
+  | cap data deep => exact Or.inr ⟨data, deep, rfl⟩
+  | positive whole data sec =>
+    have hu : witness.domain.carrier = univ := whole.trans (PreconnectedSpace.connectedComponent_eq_univ x)
+    exact (noncompact_univ (X := M) (hu ▸ witness.domain.compact)).elim
+  | round whole data =>
+    have hu : witness.domain.carrier = univ := whole.trans (PreconnectedSpace.connectedComponent_eq_univ x)
+    exact (noncompact_univ (X := M) (hu ▸ witness.domain.compact)).elim
+
+end
 
 theorem CanonicalWitness.strict_curvature_volume_reserves
-    (W : CanonicalWitness S eps C1 C2 x t) :
+    (W : CanonicalWitness S D eps C1 C2 x t) :
     let C := max C1 C2 + 1
     1 ≤ C ∧ C1 < C ∧ C2 < C ∧
       (∀ y ∈ W.domain.carrier,
         C⁻¹ * S.scalar t x < S.scalar t y ∧ S.scalar t y < C * S.scalar t x) ∧
       (∀ y ∈ W.domain.carrier,
-        Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
+        Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
       (W.alternative.requiresVolume →
         ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-          riemannianVolumeMeasure I3 M (S.base.metric t) W.domain.carrier) := by
+          riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (S.metric t) W.domain.carrier) := by
   let C := max C1 C2 + 1
   have hc1 : C1 < C := by dsimp only [C]; linarith [le_max_left C1 C2]
   have hc2 : C2 < C := by dsimp only [C]; linarith [le_max_right C1 C2]
@@ -85,62 +150,27 @@ theorem CanonicalWitness.strict_curvature_volume_reserves
     exact ((ENNReal.ofReal_lt_ofReal_iff (div_pos (inv_pos.mpr hC2) hden)).mpr hratio).trans_le
       (W.volume hvolume)
 
-omit [T2Space M] [SigmaCompactSpace M] in
-private theorem sectional_area_nonneg (g : SmoothRiemannianMetric I3 M) (y : M)
-    (v w : TangentSpace I3 y) :
-    0 ≤ g.inner y v v * g.inner y w w - (g.inner y v w) ^ 2 := by
-  let G := (Tensor0SBundle.tangentMetricData (I := I3) g y).metric
-  let : PreInnerProductSpace.Core ℝ (TangentSpace I3 y) := G.toCore.toCore
-  let : Inner ℝ (TangentSpace I3 y) := G.toCore.toCore.toInner
-  have hcs := InnerProductSpace.Core.inner_mul_inner_self_le
-    (𝕜 := ℝ) (F := TangentSpace I3 y) v w
-  have hvw : Inner.inner ℝ v w = g.inner y v w :=
-    Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I3) g y) v w
-  have hwv : Inner.inner ℝ w v = g.inner y v w := by
-    calc
-      _ = g.inner y w v := Tensor0SBundle.TangentMetricData.inner_eq
-        (Tensor0SBundle.tangentMetricData (I := I3) g y) w v
-      _ = _ := g.symm y w v
-  have hvv : Inner.inner ℝ v v = g.inner y v v :=
-    Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I3) g y) v v
-  have hww : Inner.inner ℝ w w = g.inner y w w :=
-    Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I3) g y) w w
-  rw [hvw, hwv, hvv, hww] at hcs
-  apply sub_nonneg.mpr
-  simpa [Real.norm_eq_abs, pow_two] using hcs
-
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem SecLower.mono {g : SmoothRiemannianMetric I3 M} {a b : ℝ} {U : Set M}
-    (h : SecLower g b U) (hab : a ≤ b) : SecLower g a U := by
-  intro y hy v w
-  exact (mul_le_mul_of_nonneg_right hab (sectional_area_nonneg g y v w)).trans (h y hy v w)
-
-
 def CanonicalAlternative.monoConstant {C C' : ℝ} {U : Set M}
-    (A : CanonicalAlternative S eps C x t U) (hC : 0 < C) (hCC : C ≤ C')
-    (hQ : 0 ≤ S.scalar t x) : CanonicalAlternative S eps C' x t U := by
+    (A : CanonicalAlternative S D eps C x t U) (hC : 0 < C) (hCC : C ≤ C')
+    (hQ : 0 ≤ S.scalar t x) : CanonicalAlternative S D eps C' x t U := by
   cases A with
-  | neck data => exact .neck data
-  | cap data deep => exact .cap data deep
+  | neck data => exact CanonicalAlternative.neck data
+  | cap data deep => exact CanonicalAlternative.cap data deep
   | positive whole data hsec =>
     have hinv : C'⁻¹ ≤ C⁻¹ := (inv_le_inv₀ (hC.trans_le hCC) hC).mpr hCC
-    exact .positive whole data (hsec.mono (mul_le_mul_of_nonneg_right hinv hQ))
-  | round whole data => exact .round whole data
+    exact CanonicalAlternative.positive whole data (hsec.mono (mul_le_mul_of_nonneg_right hinv hQ))
+  | round whole data => exact CanonicalAlternative.round whole data
 
 omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem CanonicalAlternative.mono_constant_requiresVolume
-    {C C' : ℝ} {U : Set M} (A : CanonicalAlternative S eps C x t U)
+    {C C' : ℝ} {U : Set M} (A : CanonicalAlternative S D eps C x t U)
     (hC : 0 < C) (hCC : C ≤ C') (hQ : 0 ≤ S.scalar t x) :
     (A.monoConstant hC hCC hQ).requiresVolume = A.requiresVolume := by
   cases A <;> rfl
 
-
-def CanonicalWitness.enlargeConstants (W : CanonicalWitness S eps C1 C2 x t)
+def CanonicalWitness.enlargeConstants (W : CanonicalWitness S D eps C1 C2 x t)
     {C1' C2' : ℝ} (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
-    CanonicalWitness S eps C1' C2' x t := by
+    CanonicalWitness S D eps C1' C2' x t := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   have hinv : C2'⁻¹ ≤ C2⁻¹ := (inv_le_inv₀ (hC2.trans_le h2) hC2).mpr h2
   have hupper : C2 * S.scalar t x ≤ C2' * S.scalar t x :=
@@ -176,40 +206,37 @@ def CanonicalWitness.enlargeConstants (W : CanonicalWitness S eps C1 C2 x t)
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h2 W.Q_pos.le)
         (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
-
 @[simp] theorem CanonicalWitness.enlarge_constants_domain
-    (W : CanonicalWitness S eps C1 C2 x t) {C1' C2' : ℝ}
+    (W : CanonicalWitness S D eps C1 C2 x t) {C1' C2' : ℝ}
     (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
     (W.enlargeConstants h1 h2).domain = W.domain := rfl
 
-
 @[simp] theorem CanonicalWitness.enlarge_constants_requiresVolume
-    (W : CanonicalWitness S eps C1 C2 x t) {C1' C2' : ℝ}
+    (W : CanonicalWitness S D eps C1 C2 x t) {C1' C2' : ℝ}
     (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
     (W.enlargeConstants h1 h2).alternative.requiresVolume = W.alternative.requiresVolume := by
   exact CanonicalAlternative.mono_constant_requiresVolume W.alternative
     (zero_lt_one.trans_le W.one_le_comparison_constant) h2 W.Q_pos.le
 
-
 theorem CanonicalWitness.exists_strict_reserve_witness
-    (W : CanonicalWitness S eps C1 C2 x t) :
+    (W : CanonicalWitness S D eps C1 C2 x t) :
     let C := max C1 C2 + 1
-    1 ≤ C ∧ ∃ W' : CanonicalWitness S eps C C x t,
+    1 ≤ C ∧ ∃ W' : CanonicalWitness S D eps C C x t,
       W'.domain = W.domain ∧ ∃ a b margin : ℝ,
         0 < a ∧ 0 < margin ∧ b < (2 - margin) * a ∧
-        riemannianClosedBallOf (I := I3) (S.base.metric t) x a ⊆ W'.domain.carrier ∧
-        W'.domain.carrier ⊆ riemannianBallOf (I := I3) (S.base.metric t) x b ∧
+        riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x a ⊆ W'.domain.carrier ∧
+        W'.domain.carrier ⊆ riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x b ∧
         (∀ y ∈ W'.domain.carrier,
           C⁻¹ * S.scalar t x < S.scalar t y ∧ S.scalar t y < C * S.scalar t x) ∧
         (∀ y ∈ W'.domain.carrier,
-          Real.sqrt (FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
+          Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq S t y) < C * S.scalar t x) ∧
         (W'.alternative.requiresVolume →
           ENNReal.ofReal (C⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) <
-            riemannianVolumeMeasure I3 M (S.base.metric t) W'.domain.carrier) := by
+            riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M (S.metric t) W'.domain.carrier) := by
   obtain ⟨hC, h1, h2, hscalar, hrm, hvolume⟩ := W.strict_curvature_volume_reserves
   let W' := W.enlargeConstants h1.le h2.le
   obtain ⟨a, b, margin, ha, har, hm, hab, _, houter⟩ := W'.exists_radial_reserve
-  have hinner : riemannianClosedBallOf (I := I3) (S.base.metric t) x a ⊆ W'.domain.carrier := by
+  have hinner : riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.metric t) x a ⊆ W'.domain.carrier := by
     intro y hy
     apply W'.ball_inside
     exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (ha.trans har)).mpr har)
@@ -218,6 +245,6 @@ theorem CanonicalWitness.exists_strict_reserve_witness
   apply hvolume
   simpa only [W', CanonicalWitness.enlarge_constants_requiresVolume] using hv
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

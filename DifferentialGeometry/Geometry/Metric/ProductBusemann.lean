@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
-import DifferentialGeometry.Geometry.Metric.L2Product
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+public import DifferentialGeometry.Geometry.Metric.L2Product
+
+public section
 
 open Filter
 open scoped Topology
@@ -44,7 +48,11 @@ theorem dist_real_axis_sub_bounds (x : WithLp 2 (ℝ × Y)) (b : Y) {B T : ℝ}
     rw [hsq]
     exact pow_le_pow_left₀ dist_nonneg hB 2
   have hp : dist x (toLp 2 (T, b)) = Real.sqrt ((T - x.fst) ^ 2 + dist x.snd b ^ 2) := by
-    rw [prod_dist_eq_sqrt_sq_add_sq]
+    have hdist : dist x (toLp 2 (T, b)) =
+        Real.sqrt (dist x.fst (toLp 2 (T, b)).fst ^ 2 + dist x.snd (toLp 2 (T, b)).snd ^ 2) := by
+      simpa [Real.sqrt_eq_rpow, Real.rpow_two] using
+        (prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal) x (toLp 2 (T, b)))
+    rw [hdist]
     change Real.sqrt (dist x.fst T ^ 2 + dist x.snd b ^ 2) = _
     simp only [Real.dist_eq, sq_abs]
     congr 1
@@ -59,13 +67,17 @@ theorem dist_negative_real_axis_sub_bounds (x : WithLp 2 (ℝ × Y)) (b : Y) {B 
     0 ≤ dist x (toLp 2 (-T, b)) - T - x.fst ∧
       dist x (toLp 2 (-T, b)) - T - x.fst ≤ B ^ 2 / (2 * (T - B)) := by
   let y : WithLp 2 (ℝ × Y) := toLp 2 (-x.fst, x.snd)
+  have hdist : ∀ (a b : WithLp 2 (ℝ × Y)),
+      dist a b = Real.sqrt (dist a.fst b.fst ^ 2 + dist a.snd b.snd ^ 2) := fun a b => by
+    simpa [Real.sqrt_eq_rpow, Real.rpow_two] using
+      (prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal) a b)
   have hzero : dist y (toLp 2 ((0 : ℝ), b)) = dist x (toLp 2 ((0 : ℝ), b)) := by
-    simp only [prod_dist_eq_sqrt_sq_add_sq]
+    simp only [hdist]
     change Real.sqrt (dist (-x.fst) (0 : ℝ) ^ 2 + dist x.snd b ^ 2) =
       Real.sqrt (dist x.fst (0 : ℝ) ^ 2 + dist x.snd b ^ 2)
     simp only [Real.dist_eq, sub_zero, sq_abs, neg_sq]
   have hneg : dist y (toLp 2 (T, b)) = dist x (toLp 2 (-T, b)) := by
-    simp only [prod_dist_eq_sqrt_sq_add_sq]
+    simp only [hdist]
     change Real.sqrt (dist (-x.fst) T ^ 2 + dist x.snd b ^ 2) =
       Real.sqrt (dist x.fst (-T) ^ 2 + dist x.snd b ^ 2)
     rw [← dist_neg_neg x.fst (-T), neg_neg]

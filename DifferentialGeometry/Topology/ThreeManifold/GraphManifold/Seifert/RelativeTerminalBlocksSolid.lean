@@ -1,27 +1,21 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksFrozen
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
+module
 
-/-!
-# Solid vertices in relative terminal stages
+public import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksFrozen
+public import DifferentialGeometry.Topology.FundamentalGroup.InjectiveCompHomeomorph
 
-A solid product piece has one actual owned side. Its incident seam cannot be protected:
-incompressibility would inject the noncyclic torus group into its cyclic fundamental group.
-At an inner seam, terminality excludes an annulus host and filling distances zero and one
-on a pants host. The argument uses only actual local pieces and the protected seam ledger.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -37,16 +31,12 @@ theorem seamSide_eq_seamSide_iff {j j' : Fin σ.toTorus.pairing.count} {b b' : B
     σ.seamSide j b = σ.seamSide j' b' ↔ j = j' ∧ b = b' := by
   cases b <;> cases b' <;> simp [seamSide]
 
-theorem solid_ownedSide_subsingleton {i : Fin σ.toTorus.components.count}
-    (hi : i ∉ σ.frozen) (hk : σ.kind i = 1) : Subsingleton (σ.toTorus.OwnedSide i) := by
-  apply Fintype.card_le_one_iff_subsingleton.mp
-  rw [(σ.piece i hi).card_ownedSide, hk]
 
 theorem eq_of_solid_seamPiece_eq {j : Fin σ.toTorus.pairing.count} {b : Bool}
     (hi : σ.seamPiece j b ∉ σ.frozen) (hk : σ.kind (σ.seamPiece j b) = 1)
     {j' : Fin σ.toTorus.pairing.count} {b' : Bool}
     (he : σ.seamPiece j' b' = σ.seamPiece j b) : j' = j ∧ b' = b := by
-  have hs := σ.solid_ownedSide_subsingleton hi hk
+  have hs : Subsingleton (σ.toTorus.OwnedSide (σ.seamPiece j b)) := Fintype.card_le_one_iff_subsingleton.mp (by rw [(σ.piece (σ.seamPiece j b) hi).card_ownedSide, hk])
   have h := congrArg Subtype.val (hs.elim
     (⟨σ.seamSide j' b', (σ.sidePiece_seamSide j' b').trans he⟩ :
       σ.toTorus.OwnedSide (σ.seamPiece j b))
@@ -81,19 +71,19 @@ theorem solid_seam_not_protected
         (show σ.seamPiece k false = σ.seamPiece j b from h)).1 ▸ hj)
   let m : Fin (Fintype.card (σ.toTorus.OwnedSide i)) :=
     ⟨0, by rw [P.card_ownedSide]; decide⟩
-  have hnon := not_isCyclic_of_injective
+  have hnon := DifferentialGeometry.Topology.Group.not_isCyclic_of_injective
     (FundamentalGroup.map ((σ.toTorus.pieceBoundaryTori i).boundaryMap m) (1, 1))
     (hin m (1, 1)) (indecomposableNoncyclic_torus (1, 1)).2
   exact hnon (P.isCyclic_fundamentalGroup
     ((σ.toTorus.pieceBoundaryTori i).boundaryMap m (1, 1)))
 
 theorem solid_incident_seam_not_injective
-    {T : TorusPresentation (NoCuts.carrier Q)} {i : Fin T.components.count}
+    {T : TorusPresentation (Geometrization.carrier Q)} {i : Fin T.components.count}
     {j : Fin T.pairing.count} (P : SolidTorusPiece T i)
     (hside : T.leftPiece j = i ∨ T.rightPiece j = i) :
     ¬ ∀ t, Function.Injective (FundamentalGroup.map (T.seamTorus j) t) := by
   intro hinj
-  obtain ⟨s, f, hf, hs⟩ : ∃ (s : T.OwnedSide i) (f : C(Torus, (NoCuts.carrier Q).Carrier)),
+  obtain ⟨s, f, hf, hs⟩ : ∃ (s : T.OwnedSide i) (f : C(Torus, (Geometrization.carrier Q).Carrier)),
       (∀ t, Function.Injective (FundamentalGroup.map f t)) ∧
         ∀ t, T.cutMap (T.sideCollar s.val (t, halfZero)) = f t := by
     rcases hside with hl | hr
@@ -120,10 +110,10 @@ theorem solid_incident_seam_not_injective
     simpa only [m, Equiv.symm_apply_apply] using hs t
   have hport : Function.Injective
       (FundamentalGroup.map ((T.pieceBoundaryTori i).boundaryMap m) (1, 1)) := by
-    apply GC.Topology.injective_inner_of_composite _ (T.pieceToCarrier i) (1, 1)
+    apply DifferentialGeometry.Topology.injective_inner_of_composite _ (T.pieceToCarrier i) (1, 1)
     rw [heq]
     exact hf (1, 1)
-  exact (not_isCyclic_of_injective _ hport (indecomposableNoncyclic_torus (1, 1)).2)
+  exact (DifferentialGeometry.Topology.Group.not_isCyclic_of_injective _ hport (indecomposableNoncyclic_torus (1, 1)).2)
     (P.isCyclic_fundamentalGroup ((T.pieceBoundaryTori i).boundaryMap m (1, 1)))
 
 theorem terminal_inner_solid_host_ne_two (ht : σ.IsTerminal)
@@ -141,4 +131,4 @@ theorem terminal_inner_solid_distance_ge_two (ht : σ.IsTerminal)
     fun h => (ht j b).1 ⟨hj, hk, by omega, h⟩
   omega
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

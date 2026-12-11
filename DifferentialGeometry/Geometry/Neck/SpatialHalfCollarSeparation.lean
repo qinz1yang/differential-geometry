@@ -1,19 +1,24 @@
-import DifferentialGeometry.Geometry.Neck.DisjointSphereAnnulus
-import DifferentialGeometry.Geometry.Neck.SpatialLevelOverlap
+module
+
+public import DifferentialGeometry.Geometry.Neck.DisjointSphereAnnulus
+public import DifferentialGeometry.Geometry.Neck.SpatialLevelOverlap
+
+public section
+open DifferentialGeometry.Geometry.Neck
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p₀ p₁ : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p₀ p₁ : M}
 
 omit [T2Space M] in
 private theorem SpatialNeck.half_collar_disjoint_of_level_slab
@@ -51,18 +56,18 @@ private theorem SpatialNeck.half_collar_disjoint_of_level_slab
   obtain ⟨hsub, hcenter⟩ := hslab q₀ q₁ (ν₀ * t₀) (ν₁ * t₁) habs₀ habs₁
     (by rw [heq₀, heq₁]; exact hmeet.symm)
   have hlen : (4 : ℝ) < eps⁻¹ :=
-    (lt_inv_comm₀ (by norm_num) nk₀.eps_pos).mpr (by linarith [nk₀.eps_small])
+    (lt_inv_comm₀ (by norm_num) nk₀.eps_pos).mpr (by linarith only [nk₀.eps_small])
   let γ : ℝ → M := fun t => nk₀.map (q₀, a + ν₀ * t)
   have hγsrc (t : ℝ) (ht : t ∈ Icc (0 : ℝ) t₀) :
       (q₀, a + ν₀ * t) ∈ nk₀.map.source := by
     apply nk₀.domain
     refine ⟨mem_univ _, ?_, ?_⟩ <;> rcases hν₀ with rfl | rfl <;>
-      nlinarith [(abs_le.mp ha).1, (abs_le.mp ha).2, ht.1, ht.2, ht₀.2]
+      linarith only [hlen, (abs_le.mp ha).1, (abs_le.mp ha).2, ht.1, ht.2, ht₀.2]
   have hγcontrol (t : ℝ) (ht : t ∈ Icc (0 : ℝ) t₀) :
       γ t ∈ nk₁.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
     apply hsub
     refine ⟨(q₀, a + ν₀ * t), ⟨mem_univ _, ?_, ?_⟩, rfl⟩ <;>
-      rcases hν₀ with rfl | rfl <;> nlinarith [ht.1, ht.2, ht₀.2]
+      rcases hν₀ with rfl | rfl <;> linarith only [ht.1, ht.2, ht₀.2]
   have hγtarget (t : ℝ) (ht : t ∈ Icc (0 : ℝ) t₀) : γ t ∈ nk₁.map.target := by
     obtain ⟨z, hz, hzγ⟩ := hγcontrol t ht
     exact hzγ ▸ nk₁.map.map_source (nk₁.domain hz)
@@ -80,7 +85,7 @@ private theorem SpatialNeck.half_collar_disjoint_of_level_slab
     rw [← heq₁]
     apply nk₁.domain
     refine ⟨mem_univ _, ?_, ?_⟩ <;> rcases hν₁ with rfl | rfl <;>
-      nlinarith [(abs_le.mp hb).1, (abs_le.mp hb).2, ht₁.1, ht₁.2]
+      linarith only [hlen, (abs_le.mp hb).1, (abs_le.mp hb).2, ht₁.1, ht₁.2]
   have hfinal : f t₀ = t₁ := by
     dsimp only [f, γ]
     rw [heq₀, ← hmeet]
@@ -96,7 +101,7 @@ private theorem SpatialNeck.half_collar_disjoint_of_level_slab
       hf ⟨hf0, hfinal.symm ▸ ht₁.1.le⟩
     have hheight : (nk₁.map.symm (γ t)).2 = b := by
       change ν₁ * ((nk₁.map.symm (γ t)).2 - b) = 0 at hft
-      rcases hν₁ with rfl | rfl <;> nlinarith
+      rcases hν₁ with rfl | rfl <;> linarith only [hft]
     have hsphere : γ t ∈ range (fun q : Sphere 2 => nk₁.map (q, b)) := by
       refine ⟨(nk₁.map.symm (γ t)).1, ?_⟩
       change nk₁.map ((nk₁.map.symm (γ t)).1, b) = γ t
@@ -109,7 +114,7 @@ private theorem SpatialNeck.half_collar_disjoint_of_level_slab
       apply disjoint_left.mp havoid₀ ?_ hsphere
       refine ⟨(q₀, a + ν₀ * t), ?_, rfl⟩
       change 0 < ν₀ * (a + ν₀ * t - a) ∧ ν₀ * (a + ν₀ * t - a) < 1 / 2
-      rcases hν₀ with rfl | rfl <;> constructor <;> nlinarith [ht.2, ht₀.2]
+      rcases hν₀ with rfl | rfl <;> constructor <;> linarith only [htpos, ht.2, ht₀.2]
   have hsmall : |f 0| < 1 / 2 := by
     have h := hcenter q₀
     rcases hν₁ with rfl | rfl
@@ -119,15 +124,14 @@ private theorem SpatialNeck.half_collar_disjoint_of_level_slab
   refine ⟨nk₁.map.symm (γ 0), ⟨hzero, (abs_lt.mp hsmall).2⟩, ?_⟩
   exact (nk₁.map.right_inv (hγtarget 0 ⟨le_rfl, ht₀.1.le⟩)).trans (by simp [γ])
 
-
 universe u
 
 theorem exists_spatial_neck_disjoint_half_collars_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (a b ν₀ ν₁ A : ℝ), |a| ≤ 3 → |b| ≤ 3 →
           (ν₀ = 1 ∨ ν₀ = -1) → (ν₁ = 1 ∨ ν₁ = -1) →
@@ -146,8 +150,8 @@ theorem exists_spatial_neck_disjoint_half_collars_tolerance :
             Disjoint
               (nk₀.map '' {z : Cylinder | 0 ≤ ν₀ * (z.2 - a) ∧ ν₀ * (z.2 - a) ≤ 1 / 8})
               (nk₁.map '' {z : Cylinder | 0 ≤ ν₁ * (z.2 - b) ∧ ν₁ * (z.2 - b) ≤ 1 / 8}) := by
-  obtain ⟨eta₀, heta₀, havoid⟩ := exists_spatial_neck_half_collar_avoids_sphere_tolerance.{u}
-  obtain ⟨eta₁, heta₁, hslab⟩ := exists_spatial_neck_level_slab_tolerance.{u}
+  obtain ⟨eta₀, heta₀, havoid⟩ := Geometry.Neck.exists_spatial_neck_half_collar_avoids_sphere_tolerance.{u}
+  obtain ⟨eta₁, heta₁, hslab⟩ := Geometry.Neck.exists_spatial_neck_level_slab_tolerance.{u}
   refine ⟨min eta₀ eta₁, lt_min heta₀ heta₁, ?_⟩
   intro eps heps M _ _ _ _ g p₀ p₁ nk₀ nk₁ a b ν₀ ν₁ A
     ha hb hν₀ hν₁ hA₀ hA₁ hdisjoint V hV hlow hVavoid hgerm₀ hgerm₁
@@ -156,7 +160,7 @@ theorem exists_spatial_neck_disjoint_half_collars_tolerance :
   have hav₁ := havoid eps (heps.trans (min_le_left _ _)) M g p₁ p₀ nk₁ nk₀
     b a ν₁ A hb ha hν₁ hA₁ hdisjoint.symm V hV hlow
     (union_comm _ _ ▸ hVavoid) hgerm₁
-  have hsmall := nk₀.half_collar_disjoint_of_level_slab nk₁ a b ν₀ ν₁ ha hb hν₀ hν₁
+  have hsmall := (SpatialNeck.half_collar_disjoint_of_level_slab nk₀) nk₁ a b ν₀ ν₁ ha hb hν₀ hν₁
     hdisjoint hav₀ hav₁
     (hslab eps (heps.trans (min_le_right _ _)) M g p₀ p₁ nk₀ nk₁ · · a b · · ha hb)
   rw [disjoint_left]
@@ -180,4 +184,4 @@ theorem exists_spatial_neck_disjoint_half_collars_tolerance :
         ⟨z₀, ⟨lt_of_le_of_ne hz₀.1 (Ne.symm h₀), hz₀.2⟩, rfl⟩
         ⟨z₁, ⟨lt_of_le_of_ne hz₁.1 (Ne.symm h₁), hz₁.2⟩, hmeet⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

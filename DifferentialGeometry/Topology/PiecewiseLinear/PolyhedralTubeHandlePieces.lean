@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeConnected
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeConnected
+
+public section
 
 open Set Topology
 
@@ -83,12 +87,12 @@ theorem IsPolyhedralTubeNeighborhood.exists_handlePieceSurface
       (restrict T' Jall).space = Jall → ∀ s ∈ T'.faces, ∀ y ∈ convexHull ℝ (s : Set E3),
         y ∈ Cpp v → y ∉ Jall → convexHull ℝ (s : Set E3) ⊆ Cpp v := by
     intro T' hT'sp hT'J s hs y hys hyC hyJ
-    have hopen : openSimplex s ⊆
+    have hopen : Analysis.Convex.openSimplex s ⊆
         interior N' \ ⋃ e ∈ {e : Finset E3 | e ∈ K.faces ∧ e.card = 2}, Ec e := by
       intro z hz
       have hzS : z ∈ frontier XK.space := by
         rw [← hT'sp]
-        exact T'.convexHull_subset_space hs (openSimplex_subset_convexHull s hz)
+        exact T'.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hz)
       refine hSJ z hzS fun hzJ => hyJ ?_
       have hsJ : s ∈ (restrict T' Jall).faces :=
         mem_faces_of_mem_openSimplex_of_mem_space (restrict_faces_subset T' Jall) hs hz
@@ -148,7 +152,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_handlePieceSurface
   have hAsp : A.space = Cpp v ∩ frontier XK.space := by
     refine Subset.antisymm (restrict_space_subset T _) fun y hy => ?_
     obtain ⟨s, hs, hys⟩ := exists_face_mem_openSimplex T (by rw [hTsp]; exact hy.2)
-    have hyconv := openSimplex_subset_convexHull s hys
+    have hyconv := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hys
     by_cases hyJ : y ∈ Jall
     · obtain ⟨f, hf, hvf, hyf⟩ := hJv y hyJ hy.1
       have hsJ : s ∈ (restrict T Jall).faces :=
@@ -283,7 +287,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_handlePieceSurface
       · exact hzf.2
     have hFc : ∀ u', IsClosed u' → IsClosed (Fset u') := fun u' hu' =>
       ((hCc.inter isClosed_frontier).inter hu').union
-        ((hfin.subset fun f hf => hf.1).isClosed_biUnion fun f hf =>
+        ((hfin.subset fun f hf => by exact hf.1).isClosed_biUnion fun f hf =>
           (hd.pseudoCell f hf.1.1 hf.1.2).isClosed.inter hXc)
     have hdisF : ∀ u' w' : Set E3,
         (∀ y ∈ Cpp v ∩ frontier XK.space, y ∈ u' → y ∈ w' → False) →

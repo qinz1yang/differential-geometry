@@ -1,10 +1,13 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneCut
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneCut
+
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Stellar
 
 open Set _root_.Geometry
 
-set_option linter.unusedSectionVars false
 
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -49,7 +52,7 @@ def vertexRestriction (K : SimplicialComplex ℝ E) (S : Set E) : SimplicialComp
 
 omit [DecidableEq E] in
 theorem vertexRestriction_refines (K : SimplicialComplex ℝ E) (S : Set E) :
-    simplicialRefines (vertexRestriction K S) K := by
+    Barycentric.Subdivision.simplicialRefines (vertexRestriction K S) K := by
   classical
   exact fun s hs => ⟨s, hs.1, subset_rfl⟩
 
@@ -187,7 +190,7 @@ theorem exists_subdivision_with_halfspace_subcomplexes {ι : Type*}
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) (J : Finset ι)
     (F : ι → Finset (E →ᵃ[ℝ] ℝ)) {n : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ n + 1) ∧
+      Barycentric.Subdivision.simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ n + 1) ∧
       ∀ j ∈ J, (vertexRestriction L {x | ∀ f ∈ F j, 0 ≤ f x}).space =
         K.space ∩ {x | ∀ f ∈ F j, 0 ≤ f x} := by
   classical
@@ -199,4 +202,4 @@ theorem exists_subdivision_with_halfspace_subcomplexes {ι : Type*}
   simpa only [id_eq, hspace] using vertexRestriction_finite_halfspaces L (F j) id
     (fun f hf => hcut f (Finset.mem_biUnion.mpr ⟨j, hj, hf⟩))
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Stellar

@@ -1,21 +1,23 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+
+@[expose] public section
 
 
-open DifferentialGeometry.Geometry.Curvature
-
-
-set_option autoImplicit false
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
 open scoped Manifold ContDiff
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
+  [FiniteDimensional ℝ E] [completeSpaceE : CompleteSpace E] [NeZero (Module.finrank ℝ E)]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] [CompleteSpace F] [NeZero (Module.finrank ℝ F)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -73,7 +75,7 @@ theorem mpullback_symm_applyCross
   exact congrArg
     (fun f : TangentSpace I x →L[ℝ] TangentSpace J (Phi x) => f (X x)) hinv
 
-private abbrev pushFwdFieldCross
+abbrev pushFwdFieldCross
     (Phi : M ≃ₘ⟮I, J⟯ N) (X : (p : M) -> TangentSpace I p) :
     (q : N) -> TangentSpace J q :=
   VectorField.mpullback J I (Phi.symm : N -> M) X
@@ -85,7 +87,6 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
     pushFwdFieldCross (I := I) (J := J) Phi X (Phi x) =
       mfderiv I J (Phi : M -> N) x (X x) :=
   mpullback_symm_applyCross (I := I) (J := J) Phi X x
-
 
 noncomputable def pushFwdSectionCross
     [IsManifold I 1 M] [IsManifold J 1 N]
@@ -124,26 +125,22 @@ theorem directionalDeriv_pullbackCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (A P Q : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) (x : M) :
-    DifferentialGeometry.Geometry.Connection.directionalDerivAlong (I := I) (fun p : M => A p)
-        (fun y : M =>
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi).inner y (P y) (Q y)) x =
-      DifferentialGeometry.Geometry.Connection.directionalDerivAlong (I := J)
-        (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi A q)
-        (fun q : N =>
+    mvfderiv (I := I) ((fun y : M =>
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi).inner y (P y) (Q y))) (x) (((fun p : M => A p)) (x)) =
+      mvfderiv (I := J) ((fun q : N =>
           g.inner q (pushFwdSectionCross (I := I) (J := J) Phi P q)
-            (pushFwdSectionCross (I := I) (J := J) Phi Q q)) (Phi x) := by
+            (pushFwdSectionCross (I := I) (J := J) Phi Q q))) ((Phi x)) (((fun q : N => pushFwdSectionCross (I := I) (J := J) Phi A q)) ((Phi x))) := by
   have hfun :
       (fun y : M =>
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi).inner y (P y) (Q y)) =
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi).inner y (P y) (Q y)) =
         fun y : M =>
           (fun q : N =>
             g.inner q (pushFwdSectionCross (I := I) (J := J) Phi P q)
               (pushFwdSectionCross (I := I) (J := J) Phi Q q)) (Phi y) := by
     funext y
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     simp only [pushFwdSectionCross_apply_at_image]
   rw [hfun]
-  unfold DifferentialGeometry.Geometry.Connection.directionalDerivAlong
   dsimp only
   rw [pushFwdSectionCross_apply_at_image]
   rw [mvfderiv_real_eq_mfderiv, mvfderiv_real_eq_mfderiv]
@@ -167,7 +164,6 @@ theorem directionalDeriv_pullbackCross
       (f := (Phi : M -> N)) (x := x) hG_diff hPhi_diff (A x)
   simpa [Function.comp_def] using hcomp
 
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ F]
     [NeZero (Module.finrank ℝ F)] in
 private theorem inner_bracket_pullback_pushFwdCross
@@ -176,7 +172,7 @@ private theorem inner_bracket_pullback_pushFwdCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (A P Q : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) (x : M) :
-    (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi).inner x (A x)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi).inner x (A x)
         (VectorField.mlieBracket I (fun p : M => P p) (fun p : M => Q p) x) =
       g.inner (Phi x) (pushFwdSectionCross (I := I) (J := J) Phi A (Phi x))
         (VectorField.mlieBracket J
@@ -212,9 +208,8 @@ private theorem inner_bracket_pullback_pushFwdCross
     simpa [pushFwdSectionCross, pushFwdFieldCross] using hbr'
   rw [← hbr]
   rw [mpullback_symm_applyCross]
-  rw [Diffeomorph.pullbackMetricCross_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   rw [pushFwdSectionCross_apply_at_image]
-
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ F]
     [NeZero (Module.finrank ℝ F)] in
@@ -225,7 +220,7 @@ private theorem koszulScalar_pullback_pushFwdCross
     (A B C : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) (x : M) :
     DifferentialGeometry.Geometry.Connection.koszulScalar (I := I)
-        (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
         (fun p : M => A p) (fun p : M => B p) (fun p : M => C p) x =
       DifferentialGeometry.Geometry.Connection.koszulScalar (I := J) g
         (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi A q)
@@ -240,15 +235,15 @@ private theorem koszulScalar_pullback_pushFwdCross
     inner_bracket_pullback_pushFwdCross (I := I) (J := J) g Phi B C A x,
     inner_bracket_pullback_pushFwdCross (I := I) (J := J) g Phi C A B x]
 
-
 omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in
+omit completeSpaceE in
 theorem metricCov_pullbackCross
     [T2Space M]
     [IsManifold I 1 M] [IsManifold J 1 N] (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) (x : M) (v : TangentSpace I x) :
     mfderiv I J (Phi : M -> N) x
-        ((metricCov (I := I) (M := M) (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+        ((metricCov (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
           (fun p : M => Y p) x) v)
       =
       (metricCov (I := J) (M := N) g
@@ -276,16 +271,16 @@ theorem metricCov_pullbackCross
   have hkoszul_h :
       g.inner (Phi x)
           (mfderiv I J (Phi : M -> N) x
-            (metricCov (I := I) (M := M) (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+            (metricCov (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
               (fun p : M => Y p) x v)) u
         = (1 / 2 : ℝ) *
             DifferentialGeometry.Geometry.Connection.koszulScalar (I := I)
-              (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+              (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
               (fun p : M => Xv p) (fun p : M => Y p) (fun p : M => Zw p) x := by
-    rw [← hdw, ← Diffeomorph.pullbackMetricCross_inner, ← hXv, ← hZw]
+    rw [← hdw, ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, ← hXv, ← hZw]
     exact
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_inner_eq_koszulScalar
-      (I := I) (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_inner_eq_koszulScalar
+      (I := I) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
       (fun p : M => Xv p) (fun p : M => Y p) (fun p : M => Zw p) x
       (Xv.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
       (Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
@@ -302,7 +297,7 @@ theorem metricCov_pullbackCross
               (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi Zw q) (Phi x) := by
     rw [← hu, ← hv]
     exact
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_inner_eq_koszulScalar
       (I := J) g
       (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi Xv q)
       (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi Y q)
@@ -325,7 +320,7 @@ private theorem connectionRiemannCurvatureField_pullback_pushFwdCross
     mfderiv I J (Phi : M -> N) x
         (DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField
           (I := I)
-          (metricCov (I := I) (M := M) (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
+          (metricCov (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
           (fun p : M => X p) (fun p : M => Y p) (fun p : M => Z p) x)
       =
       DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField
@@ -333,7 +328,7 @@ private theorem connectionRiemannCurvatureField_pullback_pushFwdCross
         (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi X q)
         (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi Y q)
         (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi Z q) (Phi x) := by
-  let h : SmoothRiemannianMetric I M := Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi
+  let h : SmoothRiemannianMetric I M := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi
   let covh : CovariantDerivative I E (TangentSpace I : M -> Type _) :=
     metricCov (I := I) (M := M) h
   let covg : CovariantDerivative J F (TangentSpace J : N -> Type _) :=
@@ -464,7 +459,7 @@ theorem metricRm04Standard_pullbackCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)
     (x : M) (X Y Z W : TangentSpace I x) :
     metricRm04StandardAt (I := I) (M := M)
-        (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x X Y Z W =
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x X Y Z W =
       metricRm04StandardAt (I := J) (M := N) g (Phi x)
         (mfderiv I J (Phi : M -> N) x X)
         (mfderiv I J (Phi : M -> N) x Y)
@@ -487,11 +482,11 @@ theorem metricRm04Standard_pullbackCross
   have hleft :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.riemannCurvature04At_apply_smooth
       (I := I)
-      (g := Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+      (g := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
       (cov := metricCov (I := I) (M := M)
-        (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
       (hcov := metricCov_smooth (I := I) (M := M)
-        (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
       Xs Ys Zs Ws x
   have hright :=
     DifferentialGeometry.Geometry.Curvature.CovariantDerivative.riemannCurvature04At_apply_smooth
@@ -504,15 +499,15 @@ theorem metricRm04Standard_pullbackCross
       (pushFwdSectionCross (I := I) (J := J) Phi Zs)
       (pushFwdSectionCross (I := I) (J := J) Phi Ws) (Phi x)
   rw [show DifferentialGeometry.Geometry.Curvature.CovariantDerivative.riemannCurvature04At
-        (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
-        (metricCov (I := I) (M := M) (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
+        (metricCov (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
         (metricCov_smooth (I := I) (M := M)
-          (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
+          (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
         x (vec4 X Y Z W) =
-      (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi).inner x W
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi).inner x W
         (DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField
           (I := I)
-          (metricCov (I := I) (M := M) (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
+          (metricCov (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi))
           (fun p : M => Xs p) (fun p : M => Ys p) (fun p : M => Zs p) x) by
         simpa [hXs, hYs, hZs, hWs] using hleft]
   rw [show DifferentialGeometry.Geometry.Curvature.CovariantDerivative.riemannCurvature04At
@@ -530,7 +525,7 @@ theorem metricRm04Standard_pullbackCross
           (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi Ys q)
           (fun q : N => pushFwdSectionCross (I := I) (J := J) Phi Zs q) (Phi x)) by
         simpa [hXs, hYs, hZs, hWs] using hright]
-  rw [Diffeomorph.pullbackMetricCross_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   rw [connectionRiemannCurvatureField_pullback_pushFwdCross
     (I := I) (J := J) g Phi Xs Ys Zs x]
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.NormalBundle
-import DifferentialGeometry.Bundle.PositiveSection
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Collar
+module
+
+public import DifferentialGeometry.Geometry.Bundle.PositiveSection
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Collar
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.NormalBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -66,12 +70,12 @@ theorem exists_contMDiff_transverse_of_normalTrivialization {e : S → M}
       (E := fun s : S ↦ T s →L[ℝ] ℝ) s (ν s)) :=
     continuous_covector_of_continuous_apply T ν
       (continuous_normalTrivializationCovector_apply I J e t ht)
-  obtain ⟨V, hV, hpos⟩ := DifferentialGeometry.VectorBundle.exists_contMDiff_section_covector_pos I T ν hν
+  obtain ⟨V, hV, hpos⟩ := DifferentialGeometry.Geometry.Bundle.VectorBundle.exists_contMDiff_section_covector_pos I T ν hν
     (normalTrivializationCovector_ne_zero I J e t ht)
   refine ⟨V, ?_, hpos, ?_, ?_⟩
   · intro x
-    apply Bundle.contMDiffAt_totalSpace.mpr
-    exact ⟨he x, (Bundle.contMDiffAt_totalSpace.mp (hV x)).2⟩
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
+    exact ⟨he x, (Bundle.contMDiffAt_totalSpace_iff.mp (hV x)).2⟩
   · intro s hs
     change V s = (0 : T s) at hs
     have hz : ν s (V s) = 0 := hs ▸ (ν s).map_zero

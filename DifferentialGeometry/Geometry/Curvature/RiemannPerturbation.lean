@@ -1,23 +1,25 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Connection.Convergence
+
+public section
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.Coordinates
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -29,17 +31,17 @@ theorem riemann_difference_bound_of_small_metric_derivatives
     (g gRef : SmoothRiemannianMetric I M) (x : M) (ε : ℝ) (hε : ε ≤ 1 / 2)
     (hsmall : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k g gRef gRef x ≤ ε)
     (u v w : TangentSpace I x) :
-    let d := riemannOp (LeviCivita g) x u v w - riemannOp (LeviCivita gRef) x u v w
+    let d := riemannOp (leviCivitaConnection g) x u v w - riemannOp (leviCivitaConnection gRef) x u v w
     Real.sqrt (gRef.inner x d d) ≤
       240 * ε * Real.sqrt (gRef.inner x u u) *
         Real.sqrt (gRef.inner x v v) * Real.sqrt (gRef.inner x w w) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
   have hnn (z : TangentSpace I x) : 0 ≤ gRef.inner x z z := by
     by_cases hz : z = 0
     · simp [hz]
     · exact (gRef.pos x z hz).le
-  have hequiv : MetricUniformEquivalentOn (I := I) {x} gRef g 2 := by
+  have hequiv : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) {x} gRef g 2 := by
     have h := metricUniformEquivalentOn_of_quadFormDiff (I := I)
       (K := {x}) (g := gRef) (h := g) (δ := 1 / 2)
       (by norm_num) (by norm_num) ?_
@@ -53,16 +55,16 @@ theorem riemann_difference_bound_of_small_metric_derivatives
       exact hb.trans (mul_le_mul_of_nonneg_right
         ((hsmall 0 (by norm_num)).trans hε) (hnn z))
   have hjet (k : ℕ) (hk : k + 1 ≤ 2) :
-      MetricCovDerivOrderBoundOn (I := I) {x} (k + 1) g gRef ε := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn (I := I) {x} (k + 1) g gRef ε := by
     intro y hy
     have hyx : y = x := Set.mem_singleton_iff.mp hy
     subst y
-    have h := covNorm_le_add (k + 1) g gRef gRef x
-    rw [covNorm_self_succ, zero_add] at h
+    have h := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add (k + 1) g gRef gRef x
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_self_succ, zero_add] at h
     exact h.trans (hsmall (k + 1) hk)
   let N (z : TangentSpace I x) := Real.sqrt (gRef.inner x z z)
   let S (z : TangentSpace I x) := smoothExtensionTangent (I := I) x z
-  let A := CovariantDerivative.difference (LeviCivita g) (LeviCivita gRef) x
+  let A := CovariantDerivative.difference (leviCivitaConnection g) (leviCivitaConnection gRef) x
   have hA (a b : TangentSpace I x) : N (A b a) ≤ 12 * ε * N a * N b := by
     have h := connectionDifference_gJet_le (I := I) hequiv (hjet 0 (by norm_num))
       (Set.mem_singleton x) a b
@@ -94,33 +96,33 @@ theorem riemann_difference_bound_of_small_metric_derivatives
             (mul_le_mul_of_nonneg_right hc (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
           (Real.sqrt_nonneg _)
   have hsec (m : SmoothRiemannianMetric I M) :
-      riemannOp (LeviCivita m) x u v w = riemannSec (LeviCivita m) (S u) (S v) (S w) x := by
-    have h := riemannOp_apply_smooth (cov := LeviCivita m) (x := x)
+      riemannOp (leviCivitaConnection m) x u v w = riemannSec (leviCivitaConnection m) (S u) (S v) (S w) x := by
+    have h := riemannOp_apply_smooth (cov := leviCivitaConnection m) (x := x)
       (smoothExtensionTangent_contMDiff (I := I) x u)
       (smoothExtensionTangent_contMDiff (I := I) x v)
       (smoothExtensionTangent_contMDiff (I := I) x w)
     simpa only [smoothExtensionTangent_eq] using h
-  have hid : riemannOp (LeviCivita g) x u v w - riemannOp (LeviCivita gRef) x u v w =
+  have hid : riemannOp (leviCivitaConnection g) x u v w - riemannOp (leviCivitaConnection gRef) x u v w =
       (covDerivConnectionDifference gRef g (S u) (S v) (S w) x -
         covDerivConnectionDifference gRef g (S v) (S u) (S w) x) +
       (A (A w v) u - A (A w u) v) := by
     rw [hsec g, hsec gRef,
-      riemannSec_difference (LeviCivita gRef) (LeviCivita g)
+      riemannSec_difference (leviCivitaConnection gRef) (leviCivitaConnection g)
         (smoothExtensionTangent_contMDiff (I := I) x u)
         (smoothExtensionTangent_contMDiff (I := I) x v)
         (smoothExtensionTangent_contMDiff (I := I) x w)
-        (LeviCivita_torsion_eq_zero gRef)]
+        (leviCivitaConnection_torsion_eq_zero gRef)]
     dsimp only [diffSec, S]
     simp only [smoothExtensionTangent_eq]
-    change _ = (covDerivDiff (LeviCivita gRef) (LeviCivita g) (S u) (S v) (S w) x -
-      covDerivDiff (LeviCivita gRef) (LeviCivita g) (S v) (S u) (S w) x) + _
+    change _ = (covDerivDiff (leviCivitaConnection gRef) (leviCivitaConnection g) (S u) (S v) (S w) x -
+      covDerivDiff (leviCivitaConnection gRef) (leviCivitaConnection g) (S v) (S u) (S w) x) + _
     abel
   have hsub (a b : TangentSpace I x) : N (a - b) ≤ N a + N b := by
-    have h := DifferentialGeometry.Geometry.Riemannian.sqrt_inner_add_le gRef x a (-b)
+    have h := DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le gRef x a (-b)
     simpa only [sub_eq_add_neg, map_neg, neg_apply, neg_neg] using h
   dsimp only
   rw [hid]
-  apply (DifferentialGeometry.Geometry.Riemannian.sqrt_inner_add_le gRef x _ _).trans
+  apply (DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le gRef x _ _).trans
   apply (add_le_add (hsub _ _) (hsub _ _)).trans
   have h := add_le_add (add_le_add (hD u v w) (hD v u w))
     (add_le_add (hQ u v w) (hQ v u w))
@@ -141,12 +143,12 @@ theorem abs_metricRm04_sub_le_of_small_metric_derivatives
     |metricRm04StandardAt g x u v w z - metricRm04StandardAt G x u v w z| ≤
       eps * (360 * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
         Real.sqrt (G.inner x w w) +
-        Real.sqrt (G.inner x (riemannOp (LeviCivita G) x u v w)
-          (riemannOp (LeviCivita G) x u v w))) * Real.sqrt (G.inner x z z) := by
+        Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x u v w)
+          (riemannOp (leviCivitaConnection G) x u v w))) * Real.sqrt (G.inner x z z) := by
   have heps0 : 0 ≤ eps := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
   let N (a : TangentSpace I x) := Real.sqrt (G.inner x a a)
-  let Rg := riemannOp (LeviCivita g) x u v w
-  let RG := riemannOp (LeviCivita G) x u v w
+  let Rg := riemannOp (leviCivitaConnection g) x u v w
+  let RG := riemannOp (leviCivitaConnection G) x u v w
   let d := Rg - RG
   let P := N u * N v * N w
   have hP : 0 ≤ P := by dsimp [P, N]; positivity
@@ -168,7 +170,7 @@ theorem abs_metricRm04_sub_le_of_small_metric_derivatives
     rw [← map_sub]
     exact (abs_metric_inner_le_sqrt_metric_quadratic G x z d).trans
       (mul_le_mul_of_nonneg_left hd (Real.sqrt_nonneg _))
-  rw [metricRm04StandardAt_eq_inner_riemannOp, metricRm04StandardAt_eq_inner_riemannOp]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp]
   change |g.inner x z Rg - G.inner x z RG| ≤ _
   calc
     _ ≤ |g.inner x z Rg - G.inner x z Rg| + |G.inner x z Rg - G.inner x z RG| :=
@@ -179,7 +181,6 @@ theorem abs_metricRm04_sub_le_of_small_metric_derivatives
     _ ≤ eps * (360 * P + N RG) * N z := by gcongr; linarith
     _ = _ := by dsimp only [P, N, RG]; ring
 
-
 theorem metricRm04_difference_norm_le_of_metricDerivNorm_le
     (g h : SmoothRiemannianMetric I M) (x : M) {delta : ℝ}
     (hdelta : delta ≤ 1 / 2)
@@ -188,13 +189,13 @@ theorem metricRm04_difference_norm_le_of_metricDerivNorm_le
       (Module.finrank ℝ E : ℝ)^2 * delta *
         (Real.sqrt (normSq0S g x 4 (metricRm04At g x)) + 360) := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hdelta0 : 0 ≤ delta := (Real.sqrt_nonneg _).trans (hjet 0 (by norm_num))
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis g x
   have hinv := metricInverseInBasis_of_orthonormal g basis hON
   let R := Real.sqrt (normSq0S g x 4 (metricRm04At g x))
   have hcomponent (v : Fin 4 → Fin (Module.finrank ℝ (TangentSpace I x))) :
-      |component0S basis (metricRm04At h x - metricRm04At g x) v| ≤ delta * (R + 360) := by
+      |TensorField.Coordinates.component0S basis (metricRm04At h x - metricRm04At g x) v| ≤ delta * (R + 360) := by
     have hdiff := abs_metricRm04_sub_le_of_small_metric_derivatives
       h g x hdelta hjet (basis (v 0)) (basis (v 1)) (basis (v 2)) (basis (v 3))
     have hu (i) : g.inner x (basis i) (basis i) = 1 := by simpa using hON i i
@@ -204,7 +205,7 @@ theorem metricRm04_difference_norm_le_of_metricDerivNorm_le
         vec4 (basis (v 0)) (basis (v 1)) (basis (v 2)) (basis (v 3)) := by
       funext j
       fin_cases j <;> rfl
-    rw [component0S_apply, hv]
+    rw [TensorField.Coordinates.component0S_apply, hv]
     change |metricRm04StandardAt h x _ _ _ _ - metricRm04StandardAt g x _ _ _ _| ≤ _
     exact hdiff.trans (mul_le_mul_of_nonneg_left ((add_le_add (le_refl 360) hR).trans_eq (add_comm 360 R)) hdelta0)
   have h := sqrt_normSq0S_le_card_of_component_bound g x 4 basis hinv
@@ -227,8 +228,8 @@ theorem sqrt_normSq_metricRm04At_le_of_metricDerivNorm_le
       4 * (Real.sqrt (normSq0S g x 4 (metricRm04At g x)) +
         (Module.finrank ℝ E : ℝ)^2 * delta *
           (Real.sqrt (normSq0S g x 4 (metricRm04At g x)) + 360)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hequiv : MetricUniformEquivalentOn {x} g h 2 := by
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  have hequiv : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn {x} g h 2 := by
     have hh := metricUniformEquivalentOn_of_quadFormDiff
       (K := {x}) (g := g) (h := h) (δ := 1/2) (by norm_num) (by norm_num) ?_
     · norm_num at hh
@@ -242,7 +243,7 @@ theorem sqrt_normSq_metricRm04At_le_of_metricDerivNorm_le
   have hnorm := sqrt_normSq0S_le_of_metric_equiv g h x 4 (by norm_num : (1 : ℝ) ≤ 2)
     (hequiv.2 x (Set.mem_singleton x)) (metricRm04At h x)
   norm_num at hnorm
-  have htri := _root_.DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_add_le g x 4
+  have htri := _root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.sqrt_normSq0S_add_le g x 4
     (metricRm04At h x - metricRm04At g x) (metricRm04At g x)
   rw [sub_add_cancel] at htri
   have hdiff := metricRm04_difference_norm_le_of_metricDerivNorm_le

@@ -1,24 +1,125 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Cm
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Density
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.Analysis.Normed.Module.Completion
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ManifoldC0
+public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormModelComparison
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.HigherOrder
+
+@[expose] public section
+
+section CmBody
+
+
+namespace DifferentialGeometry.Analysis.Sobolev
+
+open Bundle DifferentialGeometry.Geometry.TensorField
+open scoped _root_.Manifold ContDiff
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
+  [T2Space M] [SigmaCompactSpace M]
+
+noncomputable local instance tensorSobolevEmbeddingRiemannianNormedAddCommGroup
+    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
+    NormedAddCommGroup (TensorRSSpace r s I b) :=
+  (h.g.toCore b).toNormedAddCommGroupOfTopology
+    (h.g.continuousAt b) (h.g.isVonNBounded b)
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
+omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
+theorem tensorPouSobolevHilbert_embedding_Ck
+    [I.Boundaryless]
+    {g : SmoothRiemannianMetric I M} {r s k m : ℕ}
+    (h_super : 2 * k > Module.finrank ℝ E + 2 * m) :
+    letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (T : SmoothCcTensor g r s) (x : M),
+        ‖T.toSection x‖ ≤
+          C *
+            ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T‖ :=
+  tensorPouSobolevHilbert_embedding_Ck_gNorm (I := I) (M := M) g r s k m h_super
+
+end
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
+  [T2Space M] [SigmaCompactSpace M]
+
+omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+theorem tensorFiberNorm_sq_le_chartCenterComponents
+    {g : SmoothRiemannianMetric I M} {r s : ℕ}
+    (T : SmoothCcTensor g r s) (x : M) :
+    ‖T.toSection x‖ ^ 2 ≤
+      DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.midxPairCard
+          (E := E) r s *
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartBasisNormConstant
+          (E := E) r s) ^ 2 *
+        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw
+              (I := I) (M := M) g r s T x Idx Jdx x) ^ 2 := by
+  classical
+  set Tmod : TensorRSModel r s ℝ E :=
+    TensorRSSpace.toModel (𝕜 := ℝ) (I := I) (T.toSection x) with hTmod_def
+  have h_norm_eq : ‖T.toSection x‖ = ‖Tmod‖ := rfl
+  have h_raw_eq : ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
+      (Jdx : Fin s → Fin (Module.finrank ℝ E)),
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection
+          (E := E) r s Idx Jdx Tmod =
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw
+          (I := I) (M := M) g r s T x Idx Jdx x := by
+    intro Idx Jdx
+    rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_def]
+    congr 1
+    symm
+    rw [hTmod_def]
+    exact DifferentialGeometry.Analysis.Sobolev.HebeyBlock.triv_eq_toModel_at_chartCenter
+      (I := I) r s x (T.toSection x)
+  have h_alg :=
+    Spectral.Tensor.Estimates.ComponentL2.tensorRSModel_norm_sq_le_sum_projection_sq
+      (E := E) r s Tmod
+  rw [h_norm_eq]
+  refine h_alg.trans_eq ?_
+  congr 1
+  refine Finset.sum_congr rfl (fun Idx _ => ?_)
+  refine Finset.sum_congr rfl (fun Jdx _ => ?_)
+  rw [h_raw_eq Idx Jdx]
+
+end DifferentialGeometry.Analysis.Sobolev
+end CmBody
+
+
 open DifferentialGeometry.Analysis.Sobolev
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
-open DifferentialGeometry.Geometry.Curvature
+    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
+    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle Topology Metric
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField Topology Metric
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 
 section NormedSpaceModel
 
@@ -79,60 +180,60 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance tensorRSRiemannianNormedAddCommGroup_local
+local instance Embedding.Tensor.ContinuousRealization.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
 set_option backward.isDefEq.respectTransparency true in
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 def gSupVal (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) : ℝ :=
   letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   ⨆ x : M, ‖T.toSection x‖
 
 set_option backward.isDefEq.respectTransparency true in
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 lemma bddAbove_section_norm_range
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     (hk : 2 * k > Module.finrank ℝ E) (T : SmoothCcTensor g r s) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     BddAbove (Set.range (fun x : M => ‖T.toSection x‖)) := by
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   obtain ⟨C, _, hC⟩ := tensorPouSobolevHilbert_embedding_Ck (I := I) (M := M)
     (g := g) (r := r) (s := s) (k := k) (m := 0) (by omega)
-  exact ⟨C * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T‖,
+  exact ⟨C * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T‖,
     by rintro _ ⟨x, rfl⟩; exact hC T x⟩
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency true in
 lemma gSupVal_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) : 0 ≤ gSupVal (I := I) (M := M) g r s T := by
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   rcases isEmpty_or_nonempty M with hM | hM
   · rw [gSupVal, Real.iSup_of_isEmpty]
   · rw [gSupVal]; exact Real.iSup_nonneg (fun x => norm_nonneg _)
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency true in
 lemma gSupVal_zero (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     gSupVal (I := I) (M := M) g r s 0 = 0 := by
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   rw [gSupVal]
   have hz : (fun x : M => ‖(0 : SmoothCcTensor g r s).toSection x‖)
       = fun _ => (0 : ℝ) := by
@@ -142,8 +243,8 @@ lemma gSupVal_zero (g : SmoothRiemannianMetric I M) (r s : ℕ) :
   · rw [Real.iSup_of_isEmpty]
   · rw [ciSup_const]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency true in
@@ -151,13 +252,13 @@ lemma gSupVal_neg (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) :
     gSupVal (I := I) (M := M) g r s (-T) = gSupVal (I := I) (M := M) g r s T := by
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   rw [gSupVal, gSupVal]
   congr 1; funext x
   rw [smoothCcTensor_toSection_neg_apply, norm_neg]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 set_option backward.isDefEq.respectTransparency true in
 lemma gSupVal_add_le (g : SmoothRiemannianMetric I M) (r s k : ℕ)
@@ -165,7 +266,7 @@ lemma gSupVal_add_le (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     gSupVal (I := I) (M := M) g r s (S + T) ≤
       gSupVal (I := I) (M := M) g r s S + gSupVal (I := I) (M := M) g r s T := by
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   rcases isEmpty_or_nonempty M with hM | hM
   · simp only [gSupVal]
     rw [Real.iSup_of_isEmpty, Real.iSup_of_isEmpty, Real.iSup_of_isEmpty]; norm_num
@@ -179,8 +280,8 @@ lemma gSupVal_add_le (g : SmoothRiemannianMetric I M) (r s k : ℕ)
       rw [smoothCcTensor_toSection_add_apply]; exact norm_add_le _ _
     exact le_trans hpt (add_le_add (le_ciSup hbS x) (le_ciSup hbT x))
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 set_option backward.isDefEq.respectTransparency true in
 lemma gSupVal_smul_le (g : SmoothRiemannianMetric I M) (r s k : ℕ)
@@ -188,7 +289,7 @@ lemma gSupVal_smul_le (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     gSupVal (I := I) (M := M) g r s (c • T) ≤
       |c| * gSupVal (I := I) (M := M) g r s T := by
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   rcases isEmpty_or_nonempty M with hM | hM
   · simp only [gSupVal]
     rw [Real.iSup_of_isEmpty, Real.iSup_of_isEmpty, mul_zero]
@@ -201,8 +302,8 @@ lemma gSupVal_smul_le (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     rw [hpt]
     exact mul_le_mul_of_nonneg_left (le_ciSup hbT x) (abs_nonneg c)
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 lemma gSupVal_smul (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     (hk : 2 * k > Module.finrank ℝ E) (c : ℝ) (T : SmoothCcTensor g r s) :
@@ -222,7 +323,7 @@ lemma gSupVal_smul (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     rwa [← mul_assoc, mul_inv_cancel₀ (ne_of_gt hcpos), one_mul] at h2
 
 structure CSupTensor (g : SmoothRiemannianMetric I M) (r s k : ℕ) where
-  toHsTensor : DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k)
+  toHsTensor : DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k)
 
 namespace CSupTensor
 
@@ -238,8 +339,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     [T2Space M] [SigmaCompactSpace M] in
 lemma toHsTensor_injective :
     Function.Injective
-      (fun S : CSupTensor g r s k => S.toHsTensor) := by
-  intro S T h; exact ext h
+      (fun S : CSupTensor g r s k => S.toHsTensor) :=
+  fun _ _ h => ext h
 
 instance : Zero (CSupTensor g r s k) := ⟨⟨0⟩⟩
 instance : Add (CSupTensor g r s k) :=
@@ -313,7 +414,7 @@ instance : AddCommGroup (CSupTensor g r s k) :=
 
 def toHsTensorAddHom :
     CSupTensor g r s k →+
-      DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k) where
+      DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k) where
   toFun := fun S => S.toHsTensor
   map_zero' := toHsTensor_zero
   map_add' := toHsTensor_add
@@ -322,7 +423,7 @@ instance : Module ℝ (CSupTensor g r s k) :=
   toHsTensor_injective.module ℝ toHsTensorAddHom toHsTensor_smul
 
 def ofHs :
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s
+    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s
       (2 * k) →ₗ[ℝ] CSupTensor g r s k where
   toFun := fun S => ⟨S⟩
   map_add' := fun _ _ => rfl
@@ -331,7 +432,7 @@ def ofHs :
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 @[simp] lemma ofHs_apply
-    (S : DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k)) :
+    (S : DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k)) :
     (ofHs (g := g) (r := r) (s := s) (k := k) S).toHsTensor = S := rfl
 
 def toCc (S : CSupTensor g r s k) : SmoothCcTensor g r s :=
@@ -354,8 +455,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 
 end CSupTensor
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 def gSupAddGroupSeminorm (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     (hk : 2 * k > Module.finrank ℝ E) :
     AddGroupSeminorm (CSupTensor g r s k) where
@@ -374,8 +475,8 @@ def gSupAddGroupSeminorm (g : SmoothRiemannianMetric I M) (r s k : ℕ)
       gSupVal (I := I) (M := M) g r s S.toCc
     rw [CSupTensor.toCc_neg, gSupVal_neg]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 @[reducible] noncomputable def csupSeminormedAddCommGroup
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     (hk : 2 * k > Module.finrank ℝ E) :
@@ -383,8 +484,8 @@ attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   AddGroupSeminorm.toSeminormedAddCommGroup
     (gSupAddGroupSeminorm (I := I) (M := M) g r s k hk)
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 lemma csupSeminormedAddCommGroup_norm
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)
@@ -392,8 +493,8 @@ lemma csupSeminormedAddCommGroup_norm
     @norm _ (csupSeminormedAddCommGroup (I := I) (M := M) g r s k hk).toNorm S =
       gSupVal (I := I) (M := M) g r s S.toCc := rfl
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 @[reducible] noncomputable def csupNormedSpace
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     (hk : 2 * k > Module.finrank ℝ E) :
@@ -438,12 +539,12 @@ instance instCSupBanachCompleteSpace
   (inferInstance :
     CompleteSpace (UniformSpace.Completion (CSupTensor g r s k)))
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 noncomputable def smoothToC0Lin
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     (hk : 2 * k > Module.finrank ℝ E) :
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k) →ₗ[ℝ]
+    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k) →ₗ[ℝ]
       CSupBanach (I := I) (M := M) g r s k hk :=
   letI := csupSeminormedAddCommGroup (I := I) (M := M) g r s k hk
   letI := csupNormedSpace (I := I) (M := M) g r s k hk
@@ -452,13 +553,13 @@ noncomputable def smoothToC0Lin
       UniformSpace.Completion (CSupTensor g r s k)).toLinearMap.comp
     (CSupTensor.ofHs (g := g) (r := r) (s := s) (k := k))
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 lemma norm_smoothToC0Lin
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     (hk : 2 * k > Module.finrank ℝ E)
-    (S : DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k)) :
+    (S : DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k)) :
     ‖smoothToC0Lin (I := I) (M := M) g r s k hk S‖ =
       gSupVal (I := I) (M := M) g r s S.toCcTensor := by
   let := csupSeminormedAddCommGroup (I := I) (M := M) g r s k hk
@@ -474,36 +575,36 @@ lemma norm_smoothToC0Lin
   rw [hval, csupSeminormedAddCommGroup_norm (I := I) (M := M) g r s k hk]
   rfl
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 lemma norm_coe_toCompl_eq_toHs
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)
-    (S : DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k)) :
+    (S : DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k)) :
     ‖(S : TensorPouSobolevHilbert g r s (2 * k))‖ =
-      ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) S.toCcTensor‖ := by
-  have hrhs : SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) S.toCcTensor =
-      ((⟨S.toCcTensor⟩ : DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
+      ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) S.toCcTensor‖ := by
+  have hrhs : TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) S.toCcTensor =
+      ((⟨S.toCcTensor⟩ : DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs
         g r s (2 * k)) :
         TensorPouSobolevHilbert g r s (2 * k)) := rfl
   have hS : (⟨S.toCcTensor⟩ :
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k)) = S := by
+    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k)) = S := by
     cases S; rfl
   rw [hrhs, hS]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 set_option backward.isDefEq.respectTransparency true in
 lemma exists_smoothToC0Lin_norm_le
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     (hk : 2 * k > Module.finrank ℝ E) :
     ∃ C : ℝ, 0 < C ∧
-      ∀ S : DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k),
+      ∀ S : DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k),
         ‖smoothToC0Lin (I := I) (M := M) g r s k hk S‖ ≤
           C * ‖(S : TensorPouSobolevHilbert g r s (2 * k))‖ := by
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   obtain ⟨C, hCpos, hC⟩ := tensorPouSobolevHilbert_embedding_Ck (I := I) (M := M)
     (g := g) (r := r) (s := s) (k := k) (m := 0) (by omega)
   refine ⟨C, hCpos, fun S => ?_⟩
@@ -517,8 +618,8 @@ lemma exists_smoothToC0Lin_norm_le
       (mul_nonneg (le_of_lt hCpos) (norm_nonneg _))
     exact hC S.toCcTensor x
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 noncomputable def tensorHsToC0
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     (hk : 2 * k > Module.finrank ℝ E) :
@@ -526,36 +627,36 @@ noncomputable def tensorHsToC0
       CSupBanach (I := I) (M := M) g r s k hk :=
   (smoothToC0Lin (I := I) (M := M) g r s k hk).extendOfNorm
     (UniformSpace.Completion.toComplL :
-      DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k) →L[ℝ]
+      DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k) →L[ℝ]
         TensorPouSobolevHilbert g r s (2 * k)).toLinearMap
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 lemma denseRange_toComplL_toLinearMap
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
     DenseRange
       ⇑(UniformSpace.Completion.toComplL :
-        DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k) →L[ℝ]
+        DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k) →L[ℝ]
           TensorPouSobolevHilbert g r s (2 * k)).toLinearMap := by
   have hcoe : ⇑(UniformSpace.Completion.toComplL :
-        DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k) →L[ℝ]
+        DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k) →L[ℝ]
           TensorPouSobolevHilbert g r s (2 * k)).toLinearMap =
-      ((↑) : DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k) →
+      ((↑) : DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k) →
         UniformSpace.Completion
-          (DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s
+          (DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s
           (2 * k))) := by
     funext S; rfl
   rw [hcoe]
   exact UniformSpace.Completion.denseRange_coe
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 theorem tensorHsToC0_coe
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)
     (hk : 2 * k > Module.finrank ℝ E)
-    (S : DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k)) :
+    (S : DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k)) :
     tensorHsToC0 (I := I) (M := M) g r s k hk
         (S : TensorPouSobolevHilbert g r s (2 * k)) =
       smoothToC0Lin (I := I) (M := M) g r s k hk S := by
@@ -563,14 +664,14 @@ theorem tensorHsToC0_coe
   have h := LinearMap.extendOfNorm_eq
     (f := smoothToC0Lin (I := I) (M := M) g r s k hk)
     (e := (UniformSpace.Completion.toComplL :
-      DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k) →L[ℝ]
+      DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k) →L[ℝ]
         TensorPouSobolevHilbert g r s (2 * k)).toLinearMap)
     (denseRange_toComplL_toLinearMap (I := I) (M := M) g r s k)
     ⟨C, hC⟩ S
   exact h
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 theorem tensorHsToC0_norm_apply_le
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)
@@ -581,10 +682,14 @@ theorem tensorHsToC0_norm_apply_le
   obtain ⟨C, hCpos, hC⟩ := exists_smoothToC0Lin_norm_le (I := I) (M := M) g r s k hk
   refine ⟨C, hCpos, fun u => ?_⟩
   exact LinearMap.norm_extendOfNorm_apply_le
+    (f := smoothToC0Lin (I := I) (M := M) g r s k hk)
+    (e := (UniformSpace.Completion.toComplL :
+      DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k) →L[ℝ]
+        TensorPouSobolevHilbert g r s (2 * k)).toLinearMap)
     (denseRange_toComplL_toLinearMap (I := I) (M := M) g r s k) C hC u
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 theorem tensorHsToC0_opNorm_le
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)
@@ -593,11 +698,15 @@ theorem tensorHsToC0_opNorm_le
   obtain ⟨C, hCpos, hC⟩ := exists_smoothToC0Lin_norm_le (I := I) (M := M) g r s k hk
   refine ⟨C, hCpos, ?_⟩
   exact LinearMap.opNorm_extendOfNorm_le
+    (f := smoothToC0Lin (I := I) (M := M) g r s k hk)
+    (e := (UniformSpace.Completion.toComplL :
+      DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs g r s (2 * k) →L[ℝ]
+        TensorPouSobolevHilbert g r s (2 * k)).toLinearMap)
     (denseRange_toComplL_toLinearMap (I := I) (M := M) g r s k)
     (le_of_lt hCpos) hC
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 theorem tensorHsToC0_norm_le_of_norm_le
     (g : SmoothRiemannianMetric I M) (r s k : ℕ)

@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+
+public section
 
 set_option autoImplicit false
 
@@ -21,17 +25,14 @@ theorem fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv
     Function.Bijective (FundamentalGroup.mapOfEq e.toFun h) := by
   let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv e
   have hmap : Function.Bijective (FundamentalGroup.map e.toFun x) := by
-    change Function.Bijective (E.functor.map :
-      (FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk x) →
-        (E.functor.obj (FundamentalGroupoid.mk x) ⟶
-          E.functor.obj (FundamentalGroupoid.mk x)))
-    exact E.fullyFaithfulFunctor.map_bijective _ _
+    change Function.Bijective (E.functor.mapEnd (FundamentalGroupoid.mk x))
+    exact (E.fullyFaithfulFunctor.mulEquivEnd _).bijective
   have hconj : Function.Bijective
       (eqToIso (congrArg FundamentalGroupoid.mk h)).conj.toMonoidHom :=
     (eqToIso (congrArg FundamentalGroupoid.mk h)).conj.bijective
   exact hconj.comp hmap
 
-noncomputable def fundamentalGroupMulEquivOfHomotopyEquiv
+@[expose] noncomputable def fundamentalGroupMulEquivOfHomotopyEquiv
     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
     (e : X ≃ₕ Y) (x : X) (y : Y) (h : e x = y) :
     FundamentalGroup X x ≃* FundamentalGroup Y y :=

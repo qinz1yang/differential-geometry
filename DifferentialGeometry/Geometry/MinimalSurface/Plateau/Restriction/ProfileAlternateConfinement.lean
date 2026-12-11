@@ -3,27 +3,26 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfinement
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
-import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
-import DifferentialGeometry.Geometry.Operator.Restriction
-import DifferentialGeometry.Geometry.HarmonicMap.CompactTargetCriticalValues
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.HarmonicMap.CompactTargetCriticalValues
+public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfinement
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+public import DifferentialGeometry.Geometry.Operator.Restriction
+
+public section
 
 noncomputable section
 
 open Bundle Filter Manifold Set Metric TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Metric.BarrierProfile
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-/-- An alternate Morrey disk spanning the literal inner trace has a uniform negative
-profile margin below the original outer level. The full inverse image of its
-range under the original disk is compact and interior. Both disks and the metric
-are unchanged; no boundary phase inverse or rank hypothesis is used. -/
 theorem profile_alternate_negative_margin_and_compact_original_preimage
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -35,11 +34,11 @@ theorem profile_alternate_negative_margin_and_compact_original_preimage
     (hcontact : ∀ x : M, ρ x = 0 → ∀ v : TangentSpace 𝓘(ℝ, E) x,
       v ≠ 0 → 0 < hessFun g ρ x v v) :
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : M → ℝ := fun x => cutoff a (ρ x)
+    let δ : M → ℝ := fun x => Metric.smoothCutoff a (ρ x)
     let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth a).contMDiff.comp hρ
+      (DifferentialGeometry.Geometry.Metric.cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : M, x ∈ U ↔ 0 < δ x :=
-      fun x => (cutoff_pos_iff ha (ρ x)).symm
+      fun x => (DifferentialGeometry.Geometry.Metric.smoothCutoff_pos_iff ha (ρ x)).symm
     let G := canonicalPositiveDomainMetric g hδ U hU
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
       IsSmoothEmbeddedLoop (E := E) γU → IsMorreyDisk G γU q →
@@ -68,7 +67,7 @@ theorem profile_alternate_negative_margin_and_compact_original_preimage
     rw [hessFun_restrictOpen_of_contMDiff g U ρ hρ]
     simpa only [mfderiv_subtype_val_apply] using hcontact (x : M) hx v hv
   have hqProfile : IsMorreyDisk
-      (profileMetric (g.restrictOpen U) a ha ρU hρU hρUa) γU q := hq
+      (DifferentialGeometry.Geometry.Metric.Conformal.profileMetric (g.restrictOpen U) a ha ρU hρU hρUa) γU q := hq
   obtain ⟨_, hqStrict, _⟩ :=
     IsMorreyDisk.profile_confinement (g.restrictOpen U) a ha ρU hρU hρUa
       hbaseU hcontactU hqProfile hγ (fun θ => (hγzero θ).le)
@@ -85,7 +84,7 @@ theorem profile_alternate_negative_margin_and_compact_original_preimage
     rw [hvalue]
     exact hqStrict z hnorm
   have haProfile : IsMorreyDisk
-      (profileMetric (g.restrictOpen U) a ha ρU hρU hρUa)
+      (DifferentialGeometry.Geometry.Metric.Conformal.profileMetric (g.restrictOpen U) a ha ρU hρU hρUa)
       (diskTrace (affineSubdisk q 0 r)) aOrig := haOrig
   obtain ⟨_, haStrict, _⟩ :=
     IsMorreyDisk.profile_confinement (g.restrictOpen U) a ha ρU hρU hρUa
@@ -96,7 +95,7 @@ theorem profile_alternate_negative_margin_and_compact_original_preimage
     · have hzle : ‖(z : ℂ)‖ ≤ 1 := by
         simpa only [mem_closedBall, dist_zero_right] using z.property
       have hzeq : ‖(z : ℂ)‖ = 1 := le_antisymm hzle (le_of_not_gt hz)
-      obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one hzeq
+      obtain ⟨θ, hθ⟩ := Analysis.Calculus.exists_diskBoundary_eq_of_norm_eq_one hzeq
       have hzθ : diskBoundary θ = z := Subtype.ext hθ
       obtain ⟨σ, _, htrace⟩ := haOrig.trace
       have hvalue : aOrig (diskBoundary θ) =

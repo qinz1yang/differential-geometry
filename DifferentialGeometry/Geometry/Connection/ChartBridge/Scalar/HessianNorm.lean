@@ -1,16 +1,21 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-open DifferentialGeometry.Tensor.RicciIdentity
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
-open Bundle Manifold Set FiberBundle DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set FiberBundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -23,18 +28,15 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
-
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 noncomputable def leviHessSec
     (g : SmoothRiemannianMetric I M)
     (f : M -> Real) (hf : ContMDiff I 𝓘(Real, Real) ∞ f) :
     TwoTensorSection (I := I) (M := M) :=
   hessianSec (I := I)
-    (leviCivitaConnectionOfMetric (I := I) g)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    (leviCivitaConnection (I := I) g)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g)
     f hf
 
@@ -48,13 +50,13 @@ private theorem hessSec_abs
       abstractHessian (I := I) g f x v w := by
   classical
   change hessianSec (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (leviCivitaConnection (I := I) g)
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
       f hf x (vec2 (I := I) v w) = _
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   obtain ⟨X, hX⟩ :=
     ContMDiffSection.exists_eq_at
@@ -63,7 +65,7 @@ private theorem hessSec_abs
     ContMDiffSection.exists_eq_at
       (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x w
   have hsec := (hessianSec_nabla (I := I) cov hcov f hf) x X (Y x)
-  have heval := nabla0SFun_one_eval_smooth_slots
+  have heval := Coordinates.NablaComponents.OneForm.nabla0SFun_one_eval_smooth_slots
     (I := I) cov X Y (duSec (I := I) f hf) x
   have htheta : MDiffAtCotangent (mvfderiv (I := I) f) x :=
     ((cotangentCov_mvfderiv_smooth (I := I) hf) x).mdifferentiableAt (by simp)
@@ -79,7 +81,7 @@ private theorem hessSec_abs
   rw [← hX, ← hY]
   rw [hsec]
   change
-    (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       1 cov X (duSec (I := I) f hf) x) (fun _ : Fin 1 => Y x) = _
   rw [heval, hdufun, duSec_apply,
     differential1FormFun_apply_eq_mvfderiv]
@@ -118,57 +120,6 @@ private theorem hessSec_chart_comp
         centeredChartTangentBasis (I := I) x j by
       simp only [chartBasisFamily_apply, chartBasisVecFiber_self]]
   exact chartHessianMatrixIdentity_holds (I := I) g hf x i j
-
-omit [NeZero (Module.finrank Real E)] in
-omit [SigmaCompactSpace M] in
-private theorem hessSec_norm_coord
-    (g : SmoothRiemannianMetric I M)
-    {f : M -> Real} (hf : ContMDiff I 𝓘(Real, Real) ∞ f)
-    (x : M) (hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
-    normSq0S (I := I) g x 2 (leviHessSec (I := I) g f hf x) =
-      ∑ i : Fin (Module.finrank Real E),
-      ∑ j : Fin (Module.finrank Real E),
-      ∑ k : Fin (Module.finrank Real E),
-      ∑ l : Fin (Module.finrank Real E),
-        chartInvGramMatrix (I := I) g x x i k *
-          chartInvGramMatrix (I := I) g x x j l *
-            leviHessSec (I := I) g f hf x
-              (fun a : Fin 2 => if a = 0 then
-                chartBasisFamily (I := I) x hx i else
-                  chartBasisFamily (I := I) x hx j) *
-            leviHessSec (I := I) g f hf x
-              (fun a : Fin 2 => if a = 0 then
-                chartBasisFamily (I := I) x hx k else
-                  chartBasisFamily (I := I) x hx l) := by
-  have hinv : MetricInverseInBasis (I := I) g x
-      (chartBasisFamily (I := I) x hx)
-      (fun i j => chartInvGramMatrix (I := I) g x x i j) := by
-    intro i j
-    refine ⟨?_, ?_⟩
-    · have hmul := chartInvGramMatrix_mul_chartGramMatrix (I := I) g x hx
-      have hentry :
-          (chartInvGramMatrix (I := I) g x x *
-            chartGramMatrix (I := I) g x x) i j =
-              (1 : Matrix _ _ Real) i j := by
-        rw [hmul]
-      rw [Matrix.mul_apply, Matrix.one_apply] at hentry
-      rw [← hentry]
-      exact Finset.sum_congr rfl fun k _ => by
-        rw [chartGramMatrix_apply, chartBasisFamily_apply, chartBasisFamily_apply]
-    · have hmul := chartGramMatrix_mul_chartInvGramMatrix (I := I) g x hx
-      have hentry :
-          (chartGramMatrix (I := I) g x x *
-            chartInvGramMatrix (I := I) g x x) i j =
-              (1 : Matrix _ _ Real) i j := by
-        rw [hmul]
-      rw [Matrix.mul_apply, Matrix.one_apply] at hentry
-      rw [← hentry]
-      exact Finset.sum_congr rfl fun k _ => by
-        rw [chartGramMatrix_apply, chartBasisFamily_apply, chartBasisFamily_apply]
-  exact normSq0S_two_eq_coord (I := I) g x
-    (chartBasisFamily (I := I) x hx)
-    (fun i j => chartInvGramMatrix (I := I) g x x i j)
-    hinv (leviHessSec (I := I) g f hf x)
 
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
@@ -278,7 +229,53 @@ theorem hessSec_normSq [I.Boundaryless]
   classical
   let hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     mem_baseSet_trivializationAt E (TangentSpace I) x
-  rw [hessSec_norm_coord (I := I) g hf x hx]
+  have hnorm :
+      normSq0S (I := I) g x 2 (leviHessSec (I := I) g f hf x) =
+        ∑ i : Fin (Module.finrank Real E),
+        ∑ j : Fin (Module.finrank Real E),
+        ∑ k : Fin (Module.finrank Real E),
+        ∑ l : Fin (Module.finrank Real E),
+          chartInvGramMatrix (I := I) g x x i k *
+            chartInvGramMatrix (I := I) g x x j l *
+              leviHessSec (I := I) g f hf x
+                (fun a : Fin 2 => if a = 0 then
+                  chartBasisFamily (I := I) x hx i else
+                    chartBasisFamily (I := I) x hx j) *
+              leviHessSec (I := I) g f hf x
+                (fun a : Fin 2 => if a = 0 then
+                  chartBasisFamily (I := I) x hx k else
+                    chartBasisFamily (I := I) x hx l)
+      := by
+        have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x
+            (chartBasisFamily (I := I) x hx)
+            (fun i j => chartInvGramMatrix (I := I) g x x i j) := by
+          intro i j
+          refine ⟨?_, ?_⟩
+          · have hmul := chartInvGramMatrix_mul_chartGramMatrix (I := I) g x hx
+            have hentry :
+                (chartInvGramMatrix (I := I) g x x *
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x) i j =
+                    (1 : Matrix _ _ Real) i j := by
+              rw [hmul]
+            rw [Matrix.mul_apply, Matrix.one_apply] at hentry
+            rw [← hentry]
+            exact Finset.sum_congr rfl fun k _ => by
+              rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, chartBasisFamily_apply, chartBasisFamily_apply]
+          · have hmul := chartGramMatrix_mul_chartInvGramMatrix (I := I) g x hx
+            have hentry :
+                (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x *
+                  chartInvGramMatrix (I := I) g x x) i j =
+                    (1 : Matrix _ _ Real) i j := by
+              rw [hmul]
+            rw [Matrix.mul_apply, Matrix.one_apply] at hentry
+            rw [← hentry]
+            exact Finset.sum_congr rfl fun k _ => by
+              rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, chartBasisFamily_apply, chartBasisFamily_apply]
+        exact normSq0S_two_eq_coord (I := I) g x
+          (chartBasisFamily (I := I) x hx)
+          (fun i j => chartInvGramMatrix (I := I) g x x i j)
+          hinv (leviHessSec (I := I) g f hf x)
+  rw [hnorm]
   rw [chartHessFrobeniusSq_def]
   apply Finset.sum_congr rfl
   intro i _

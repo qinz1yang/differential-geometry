@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Attachment
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ClosedStripDiffeomorph
-import DifferentialGeometry.Topology.Manifold.Collar.Attachment
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Attachment
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ClosedStripDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.Collar.Attachment
+
+public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
@@ -20,7 +24,7 @@ theorem exists_boundaryAttachment_smooth_realization
         (a : ℝ) (ha : 0 < a) (har : a < r)
         (c : C(BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) ε, M))
         (hc : IsClosedEmbedding c),
-        ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+        ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
           (𝓡∂ (n + 1)) ∞ c ∧
         (∀ p, c (p, ⟨0, ⟨le_rfl, hε.le⟩⟩) = boundaryInclusion (𝓡∂ (n + 1)) M p) ∧
         ∃ σ : C(Icc (0 : ℝ) ε, Icc (0 : ℝ) ε),
@@ -37,7 +41,7 @@ theorem exists_boundaryAttachment_smooth_realization
                     nlinarith⟩⟩)) ∧
             ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) ∞
               (fun x => h (attachmentOriginal (𝓡∂ (n + 1)) x)) ∧
-            ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+            ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
               (𝓡∂ (n + 1)) ∞ (fun q => h (attachmentProduct (𝓡∂ (n + 1)) q)) ∧
             (∀ p : BoundaryManifold (𝓡∂ (n + 1)) M,
               h (attachmentProduct (𝓡∂ (n + 1)) (p, 1)) = boundaryInclusion (𝓡∂ (n + 1)) M p) ∧

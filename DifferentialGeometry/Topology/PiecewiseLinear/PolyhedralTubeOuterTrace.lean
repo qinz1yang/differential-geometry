@@ -3,12 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.ClosedBallImage
-import DifferentialGeometry.Topology.PiecewiseLinear.ConsecutiveCellUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeTraces
-import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConsecutiveCellUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeTraces
+
+public section
 
 open Set Topology
 
@@ -282,7 +283,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_outerTrace
   let Din : Set E3 := Ψ ⁻¹' Schoenflies.inside (Ψ '' J) ∩ Eint e
   obtain ⟨W, hW, hWeq⟩ := continuousOn_iff'.mp hΨc _ hsep.isOpen_inside
   have hcell : IsTopologicalCellWithInterior 2 (Din ∪ J) Din := by
-    obtain ⟨θ⟩ := PlanarJordan.nonempty_homeomorph_closure_inside hJor₀
+    obtain ⟨θ⟩ := PiecewiseLinear.nonempty_homeomorph_closure_inside hJor₀
     let f : Metric.closedBall (0 : Schoenflies.Plane) 1 → E3 := fun q => Φ (θ.symm q)
     have hfc : Continuous f := hΦc.comp_continuous
       (continuous_subtype_val.comp θ.symm.continuous) fun q => hclball (θ.symm q).2

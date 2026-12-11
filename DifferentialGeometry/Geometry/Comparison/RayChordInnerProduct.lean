@@ -1,22 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.RayChord
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+module
 
-/-!
-# Ray chords in a real inner product space
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import DifferentialGeometry.Geometry.Comparison.RayChord
 
-The concrete consumer of `RayChord` (Tits-cone tier T1). A real inner product space `V` satisfies
-`fourPointComparison 0 univ` (`fourPointComparison_zero_of_innerProductSpace`): the Euclidean
-comparison angle is the angle of the difference vectors (`metricComparisonAngle_eq_angle_sub`), and
-three angles at a point sum to at most `2π` by the triangle inequality for angles.
-
-For unit vectors `v, w` the maps `t ↦ q + t • v` are rays from `q` (`isometry_lineRay`). Applying
-the general results of `RayChord` to them:
-* the limit chord is `‖v - w‖` (`rayChordLimit_lineRay`, through `tendsto_dist_div_rayChordLimit`);
-* I3 returns the Euclidean cosine law `‖a v - b w‖ = √((a - b)² + a b ‖v - w‖²)`
-  (`norm_smul_sub_smul_eq_sqrt`);
-* the limit angle `arccos (1 - ρ∞² / 2)` is the actual angle `∠(v, w)`
-  (`tendsto_metricComparisonAngle_lineRay`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -25,14 +12,12 @@ noncomputable section
 open Set Filter InnerProductGeometry
 open scoped NNReal Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Comparison
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- In a real inner product space the Euclidean comparison angle at `o` is the angle between
-`x - o` and `y - o`. -/
 theorem metricComparisonAngle_eq_angle_sub (x o y : V) :
     metricComparisonAngle x o y = angle (x - o) (y - o) := by
   rw [metricComparisonAngle, comparisonAngle, comparisonCosine, angle,
@@ -42,7 +27,6 @@ theorem metricComparisonAngle_eq_angle_sub (x o y : V) :
   congr 1
   ring
 
-/-- A real inner product space satisfies the four-point comparison at curvature `0`. -/
 theorem fourPointComparison_zero_of_innerProductSpace : fourPointComparison 0 (univ : Set V) := by
   rintro x - a - b - c - - - -
   simp only [comparisonAngleNegCurvature_zero]
@@ -57,14 +41,12 @@ theorem fourPointComparison_zero_of_innerProductSpace : fourPointComparison 0 (u
   have h2 := angle_comm (c - x) (a - x)
   linarith
 
-/-- For a unit vector `v`, `t ↦ q + t • v` is a ray from `q`. -/
 theorem isometry_lineRay (q v : V) (hv : ‖v‖ = 1) :
     Isometry (fun t : ℝ≥0 => q + (t : ℝ) • v) ∧ (fun t : ℝ≥0 => q + (t : ℝ) • v) 0 = q := by
   refine ⟨Isometry.of_dist_eq fun s t => ?_, by simp⟩
   rw [dist_add_left, dist_eq_norm, ← sub_smul, norm_smul, hv, mul_one, Real.norm_eq_abs,
     NNReal.dist_eq]
 
-/-- The limit chord of two rays `t ↦ q + t • v`, `t ↦ q + t • w` is `‖v - w‖`. -/
 theorem rayChordLimit_lineRay (q v w : V) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) :
     rayChordLimit (fun t : ℝ≥0 => q + (t : ℝ) • v) (fun t : ℝ≥0 => q + (t : ℝ) • w) =
       ‖v - w‖ := by
@@ -77,7 +59,6 @@ theorem rayChordLimit_lineRay (q v w : V) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) 
   rw [dist_add_left, dist_eq_norm, ← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos htR,
     mul_div_cancel_left₀ _ htR.ne']
 
-/-- I3 applied to two rays of an inner product space is the Euclidean cosine law. -/
 theorem norm_smul_sub_smul_eq_sqrt (v w : V) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) (a b : ℝ≥0) :
     ‖(a : ℝ) • v - (b : ℝ) • w‖ = Real.sqrt (((a : ℝ) - b) ^ 2 + a * b * ‖v - w‖ ^ 2) := by
   have hI3 := tendsto_dist_mul_div_of_ray fourPointComparison_zero_of_innerProductSpace
@@ -92,15 +73,12 @@ theorem norm_smul_sub_smul_eq_sqrt (v w : V) (hv : ‖v‖ = 1) (hw : ‖w‖ = 
     mul_comm (b : ℝ), mul_smul, mul_smul, ← smul_sub, norm_smul, Real.norm_eq_abs,
     abs_of_pos htR, mul_div_cancel_left₀ _ htR.ne']
 
-/-- For unit vectors, `arccos (1 - ‖v - w‖² / 2)` is the angle between `v` and `w`. -/
 theorem arccos_one_sub_norm_sub_sq_div_two {v w : V} (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) :
     Real.arccos (1 - ‖v - w‖ ^ 2 / 2) = angle v w := by
   rw [angle, real_inner_eq_norm_mul_self_add_norm_mul_self_sub_norm_sub_mul_self_div_two, hv, hw]
   congr 1
   ring
 
-/-- The limit angle of two rays of an inner product space is the actual angle of their
-directions. -/
 theorem tendsto_metricComparisonAngle_lineRay (q v w : V) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1)
     {a b : ℝ≥0} (ha : 0 < a) (hb : 0 < b) :
     Tendsto (fun t : ℝ≥0 => metricComparisonAngle (q + ((a * t : ℝ≥0) : ℝ) • v) q
@@ -109,4 +87,45 @@ theorem tendsto_metricComparisonAngle_lineRay (q v w : V) (hv : ‖v‖ = 1) (hw
     (isometry_lineRay q v hv) (isometry_lineRay q w hw) ha hb
   rwa [rayChordLimit_lineRay q v w hv hw, arccos_one_sub_norm_sub_sq_div_two hv hw] at h
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Comparison
+
+section RayDensityInnerProduct
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set
+
+namespace DifferentialGeometry.Geometry.Comparison
+
+open DifferentialGeometry.Geometry.Comparison.Toponogov
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+theorem fourPointComparison_zero_subtype (C : Set V) : fourPointComparison 0 (univ : Set C) := by
+  rintro x - a - b - c - hax hbx hcx
+  exact fourPointComparison_zero_of_innerProductSpace (x : V) trivial (a : V) trivial (b : V)
+    trivial (c : V) trivial (fun h => hax (Subtype.ext h)) (fun h => hbx (Subtype.ext h))
+    (fun h => hcx (Subtype.ext h))
+
+theorem segments_of_convex {C : Set V} (hC : Convex ℝ C) (a b : C) :
+    ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧ f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
+      ∀ s t, dist (f s) (f t) = dist a b * dist s t := by
+  refine ⟨fun t => ⟨(a : V) + (t : ℝ) • ((b : V) - a), hC.add_smul_sub_mem a.2 b.2 t.2⟩,
+    ?_, ?_, ?_, ?_⟩
+  · exact (continuous_const.add (continuous_subtype_val.smul continuous_const)).subtype_mk _
+  · ext
+    simp
+  · ext
+    simp
+  · intro s t
+    rw [Subtype.dist_eq, Subtype.dist_eq, Subtype.dist_eq, dist_add_left, dist_eq_norm,
+      ← sub_smul, norm_smul, Real.norm_eq_abs, dist_eq_norm, norm_sub_rev, Real.dist_eq,
+      mul_comm]
+
+end DifferentialGeometry.Geometry.Comparison
+
+end
+
+end RayDensityInnerProduct

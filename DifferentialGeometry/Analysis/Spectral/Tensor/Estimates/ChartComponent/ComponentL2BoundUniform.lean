@@ -1,35 +1,32 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2Bound
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
-import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise
-  tensorInnerPointwise_nonneg)
-open DifferentialGeometry.Geometry.Curvature
+module
 
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
+public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
+public import DifferentialGeometry.Analysis.Integration.L2.SquareRootBound
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise
+  tensorInnerPointwise_nonneg)
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -46,45 +43,45 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     [SigmaCompactSpace M] in
 lemma chartTensorInner_tensorTrivProj_eq_tensorInner_toFun
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensor g r s) {b : M}
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b
-        (tensorTrivProj (I := I) (M := M) g r s S α b)
-        (tensorTrivProj (I := I) (M := M) g r s S α b) =
+    ChartTensor.Inner.chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α b)
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α b) =
       tensorInnerPointwise (I := I) (M := M) g r s b
         (S.toFun b) (S.toFun b) := by
   classical
-  rw [chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
+  rw [ChartTensor.Inner.chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
     (I := I) (M := M) g r s α hb _ _]
-  rw [tensorTrivProj_eq_chartRSTwistInv_toFun (I := I) (M := M) g r s α S hb]
-  rw [chartRSTwist_chartRSTwistInv (I := I) (M := M) α hb r s (S.toFun b)]
+  rw [TrivProj.tensorTrivProj_eq_chartRSTwistInv_toFun (I := I) (M := M) g r s α S hb]
+  rw [ChartTensor.InnerBounds.chartRSTwist_chartRSTwistInv (I := I) (M := M) α hb r s (S.toFun b)]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tensorTrivProj_norm_sq_le_const_mul_tensorInner
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ K : ℝ, 0 ≤ K ∧
-      ∀ (S : SmoothCcTensor g r s) (b : M),
+      ∀ (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (b : M),
         b ∈ tsupport (fun x : M =>
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
-          ‖tensorTrivProj (I := I) (M := M) g r s S α b‖ ^ 2 ≤
+          ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α b‖ ^ 2 ≤
             K * tensorInnerPointwise (I := I) (M := M) g r s b
               (S.toFun b) (S.toFun b) := by
   classical
   obtain ⟨K, hK_nn, h_norm⟩ :=
-    chartTrivializationNorm_le_const_mul_chartTensorInnerPointwise_rs_model_on_pouTsupport
+    NormEstimates.chartTrivializationNorm_le_const_mul_chartTensorInnerPointwise_rs_model_on_pouTsupport
       (I := I) (M := M) (E := E) g r s α
   refine ⟨K, hK_nn, ?_⟩
   intro S b hb
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    pouTsupport_subset_baseSet (I := I) (M := M) α hb
-  have h := h_norm b hb (tensorTrivProj (I := I) (M := M) g r s S α b)
+    ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α hb
+  have h := h_norm b hb (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α b)
   rwa [chartTensorInner_tensorTrivProj_eq_tensorInner_toFun
     (I := I) (M := M) g r s α S hb_base] at h
 
 noncomputable def chartComponentProjectionUniformBound (r s : ℕ) : ℝ :=
   ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E)),
-    ‖tensorChartComponentProjection (E := E) r s p.1 p.2‖
+    ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s p.1 p.2‖
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartComponentProjectionUniformBound_nonneg (r s : ℕ) :
@@ -95,7 +92,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorChartComponentProjection_norm_le_uniform (r s : ℕ)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ ≤
+    ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx‖ ≤
       chartComponentProjectionUniformBound (E := E) r s := by
   classical
   set V : Finset ((Fin r → Fin (Module.finrank ℝ E)) ×
@@ -103,15 +100,15 @@ lemma tensorChartComponentProjection_norm_le_uniform (r s : ℕ)
   have hmem : (Idx, Jdx) ∈ V := Finset.mem_univ _
   have h_split :
       chartComponentProjectionUniformBound (E := E) r s =
-        ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ +
+        ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx‖ +
           ∑ p ∈ V.erase (Idx, Jdx),
-            ‖tensorChartComponentProjection (E := E) r s p.1 p.2‖ := by
+            ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s p.1 p.2‖ := by
     unfold chartComponentProjectionUniformBound
     rw [← Finset.sum_erase_add _ _ hmem, add_comm]
   rw [h_split]
   have h_rest_nn :
       0 ≤ ∑ p ∈ V.erase (Idx, Jdx),
-        ‖tensorChartComponentProjection (E := E) r s p.1 p.2‖ :=
+        ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s p.1 p.2‖ :=
     Finset.sum_nonneg (fun _ _ => norm_nonneg _)
   linarith
 
@@ -119,7 +116,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tensorChartComponentScalar_sq_le_const_mul_tensorInner
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensor g r s)
+      ∀ (S : Integration.L2.SmoothSections.SmoothCcTensor g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E))
         (b : M),
@@ -139,9 +136,9 @@ lemma tensorChartComponentScalar_sq_le_const_mul_tensorInner
   set ρ : M → ℝ := fun x : M =>
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x
   set T : TensorRSModel r s ℝ E :=
-    tensorTrivProj (I := I) (M := M) g r s S α b
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α b
   set P_IJ : TensorRSModel r s ℝ E →L[ℝ] ℝ :=
-    tensorChartComponentProjection (E := E) r s Idx Jdx
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx
   have hQ_nn : 0 ≤ tensorInnerPointwise (I := I) (M := M) g r s b
       (S.toFun b) (S.toFun b) :=
     tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _
@@ -227,13 +224,13 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tensorChartComponentRaw_sq_le_const_mul_tensorInner
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensor g r s)
+      ∀ (S : Integration.L2.SmoothSections.SmoothCcTensor g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E))
         (b : M),
         b ∈ tsupport (fun x : M =>
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
-        (tensorChartComponentRaw (I := I) (M := M)
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M)
             g r s S α Idx Jdx b) ^ 2 ≤
           C * tensorInnerPointwise (I := I) (M := M) g r s b
             (S.toFun b) (S.toFun b) := by
@@ -247,13 +244,13 @@ lemma tensorChartComponentRaw_sq_le_const_mul_tensorInner
   refine ⟨C_proj ^ 2 * K, mul_nonneg (sq_nonneg _) hK_nn, ?_⟩
   intro S Idx Jdx b hb
   set T : TensorRSModel r s ℝ E :=
-    tensorTrivProj (I := I) (M := M) g r s S α b
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α b
   set P_IJ : TensorRSModel r s ℝ E →L[ℝ] ℝ :=
-    tensorChartComponentProjection (E := E) r s Idx Jdx
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx
   have hQ_nn : 0 ≤ tensorInnerPointwise (I := I) (M := M) g r s b
       (S.toFun b) (S.toFun b) :=
     tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _
-  have hraw_eq : tensorChartComponentRaw (I := I) (M := M)
+  have hraw_eq : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M)
       g r s S α Idx Jdx b = P_IJ T := rfl
   have h_proj_le : ‖P_IJ T‖ ≤ C_proj * ‖T‖ :=
     (ContinuousLinearMap.le_opNorm _ _).trans
@@ -287,55 +284,26 @@ lemma tensorChartComponentRaw_sq_le_const_mul_tensorInner
             (S.toFun b) (S.toFun b) := by ring
   linarith [h_chain_sq, h_rhs_rearr.le, h_rhs_rearr.symm.le]
 
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {α : Type*} [MeasurableSpace α] (μ : Measure α) (f : α → ℝ)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-  classical
-  have h2_ne_zero : (2 : ℝ≥0∞) ≠ 0 := by norm_num
-  have h2_ne_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ) h2_ne_zero h2_ne_top hf]
-  have h2_toReal : ((2 : ℝ≥0∞)).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
-  rw [h2_toReal]
-  have h_inner_eq : ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂μ =
-      ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-    refine lintegral_congr_ae ?_
-    filter_upwards with x
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, ENNReal.rpow_natCast]
-  rw [h_inner_eq, ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
-
-private lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
-    x ≤ y ^ ((1 : ℝ) / 2) := by
-  have h_xpow : x = (x ^ 2) ^ ((1 : ℝ) / 2) := by
-    rw [← ENNReal.rpow_natCast x 2, ← ENNReal.rpow_mul]
-    norm_num
-  conv_lhs => rw [h_xpow]
-  exact ENNReal.rpow_le_rpow h (by norm_num)
-
-private lemma sqrt_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
-    (ENNReal.ofReal S) ^ ((1 : ℝ) / 2) = ENNReal.ofReal (Real.sqrt S) := by
-  rw [show S = Real.sqrt S * Real.sqrt S from (Real.mul_self_sqrt hS).symm,
-    ENNReal.ofReal_mul (Real.sqrt_nonneg _),
-    show (ENNReal.ofReal (Real.sqrt S)) * (ENNReal.ofReal (Real.sqrt S)) =
-      (ENNReal.ofReal (Real.sqrt S)) ^ 2 from by ring,
-    ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
-
 private lemma eLpNorm_two_le_ofReal_sqrt
     {α : Type*} [MeasurableSpace α] {μ : Measure α} {f : α → ℝ}
     {S : ℝ} (hS : 0 ≤ S)
     (h_sq : (eLpNorm f 2 μ) ^ 2 ≤ ENNReal.ofReal S) :
     eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt S) := by
-  have h_pow := le_sqrt_of_sq_le h_sq
-  rw [sqrt_ofReal_eq_ofReal_sqrt hS] at h_pow
+  have h_pow : eLpNorm f 2 μ ≤ (ENNReal.ofReal S) ^ ((1 : ℝ) / 2) := by
+    have h_xpow : eLpNorm f 2 μ = (eLpNorm f 2 μ ^ 2) ^ ((1 : ℝ) / 2) := by
+      rw [← ENNReal.rpow_natCast (eLpNorm f 2 μ) 2, ← ENNReal.rpow_mul]
+      norm_num
+    conv_lhs => rw [h_xpow]
+    exact ENNReal.rpow_le_rpow h_sq (by norm_num)
+  rw [Real.sqrt_eq_rpow]
+  rw [ENNReal.ofReal_rpow_of_nonneg hS (by norm_num)] at h_pow
   exact h_pow
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma sq_eLpNorm_two_le_const_mul_tensorL2Inner
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensor g r s)
+      ∀ (S : Integration.L2.SmoothSections.SmoothCcTensor g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         (eLpNorm (tensorChartComponentScalar (I := I) (M := M)
@@ -352,61 +320,42 @@ private lemma sq_eLpNorm_two_le_const_mul_tensorL2Inner
   set f : M → ℝ := tensorChartComponentScalar (I := I) (M := M)
     g r s S α Idx Jdx
   set μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) g
-  have h_pt_enn : ∀ b : M,
-      (‖f b‖ₑ : ℝ≥0∞) ^ 2 ≤
-        ENNReal.ofReal (C * tensorInnerPointwise (I := I) (M := M)
-          g r s b (S.toFun b) (S.toFun b)) := by
-    intro b
-    rw [show (‖f b‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal ((f b) ^ 2) by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
-        sq_abs]]
-    exact ENNReal.ofReal_le_ofReal (h_pt S Idx Jdx b)
-  have h_inner_int := SmoothCcTensor.integrable_inner_cross
-    (I := I) (M := M) (g := g) (r := r) (s := s) S S
-  have h_C_smul_int :
-      Integrable (fun b : M => C *
-        tensorInnerPointwise (I := I) (M := M) g r s b
-          (S.toFun b) (S.toFun b)) μ :=
-    h_inner_int.const_mul C
-  have h_C_smul_nn :
-      0 ≤ᵐ[μ] (fun b : M => C * tensorInnerPointwise
-        (I := I) (M := M) g r s b (S.toFun b) (S.toFun b)) := by
-    refine Filter.Eventually.of_forall ?_
-    intro b
-    exact mul_nonneg hC_nn
-      (tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _)
   have hf_meas : AEStronglyMeasurable f μ :=
     (tensorChartComponentScalar_contMDiff
       (I := I) (M := M) g r s S α Idx Jdx).continuous.aestronglyMeasurable
-  rw [sq_eLpNorm_two_eq_lintegral_enorm_sq μ f hf_meas]
-  have h_lint_le :
-      ∫⁻ b, (‖f b‖ₑ : ℝ≥0∞) ^ 2 ∂μ ≤
-        ∫⁻ b, ENNReal.ofReal (C * tensorInnerPointwise
-          (I := I) (M := M) g r s b (S.toFun b) (S.toFun b)) ∂μ := by
-    refine lintegral_mono_ae ?_
-    filter_upwards with b using h_pt_enn b
-  have h_lint_eq :
-      ∫⁻ b, ENNReal.ofReal (C * tensorInnerPointwise
-        (I := I) (M := M) g r s b (S.toFun b) (S.toFun b)) ∂μ =
-        ENNReal.ofReal (∫ b, C * tensorInnerPointwise
-          (I := I) (M := M) g r s b (S.toFun b) (S.toFun b) ∂μ) :=
-    (MeasureTheory.ofReal_integral_eq_lintegral_ofReal
-      h_C_smul_int h_C_smul_nn).symm
-  rw [h_lint_eq] at h_lint_le
-  have h_int_const_mul :
-      ∫ b, C * tensorInnerPointwise (I := I) (M := M) g r s b
-        (S.toFun b) (S.toFun b) ∂μ =
-        C * tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun := by
-    unfold tensorL2Inner
-    rw [integral_const_mul]
-  rw [h_int_const_mul] at h_lint_le
-  exact h_lint_le
+  have h_inner_int := Integration.L2.SmoothSections.SmoothCcTensor.integrable_inner_cross
+    (I := I) (M := M) (g := g) (r := r) (s := s) S S
+  have h_inner_nn :
+      0 ≤ tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun :=
+    tensorL2Inner_nonneg (I := I) (M := M) g r s S.toFun
+  have h_norm_sq :
+      tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun =
+        (tensorL2Norm (I := I) (M := M) g r s S.toFun) ^ 2 := by
+    unfold tensorL2Norm
+    rw [sq, Real.mul_self_sqrt h_inner_nn]
+  have h_int_le :
+      ∫ b, tensorInnerPointwise (I := I) (M := M) g r s b
+          (S.toFun b) (S.toFun b) ∂μ ≤
+        (tensorL2Norm (I := I) (M := M) g r s S.toFun) ^ 2 := by
+    rw [show (∫ b, tensorInnerPointwise (I := I) (M := M) g r s b
+        (S.toFun b) (S.toFun b) ∂μ) =
+        tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun from rfl, h_norm_sq]
+  have hCeq :
+      C * tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun =
+        C * (tensorL2Norm (I := I) (M := M) g r s S.toFun) ^ 2 := by
+    rw [h_norm_sq]
+  rw [hCeq]
+  exact sq_eLpNorm_two_le_ofReal_mul_of_sq_le_mul hC_nn
+    (tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun) hf_meas
+    h_inner_int
+    (fun b => tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _)
+    (fun b => h_pt S Idx Jdx b) h_int_le
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorChartComponentScalar_eLpNorm_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensor g r s)
+      ∀ (S : Integration.L2.SmoothSections.SmoothCcTensor g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         eLpNorm (tensorChartComponentScalar (I := I) (M := M)
@@ -450,9 +399,9 @@ theorem tensorChartComponentScalar_eLpNorm_le_uniform
     ENNReal.ofReal_mul (Real.sqrt_nonneg _)] at h_eLpNorm_le
   exact h_eLpNorm_le
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
 
 end

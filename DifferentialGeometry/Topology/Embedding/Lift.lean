@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.Factor
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Embedding.Factor
+
+public section
 
 open scoped ContDiff
 

@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Linarith
+module
 
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Linarith
+
+public section
 
 namespace Real
 
@@ -9,7 +12,7 @@ theorem min_sqrt_sub_le_sqrt_sub_max_half {δ tau a : ℝ} (h : δ ≤ tau) :
   have hsqrt := sqrt_le_sqrt h
   rcases le_total a (sqrt tau / 2) with ha | ha
   · rw [max_eq_right ha]
-    have hm := min_le_right (sqrt δ - a) (sqrt δ / 2)
+    have := min_le_right (sqrt δ - a) (sqrt δ / 2)
     linarith
   · rw [max_eq_left ha]
     exact (min_le_left _ _).trans (sub_le_sub_right hsqrt a)
@@ -24,7 +27,7 @@ theorem sqrt_midpoint_one_lt {δ : ℝ} (hδ : 1 < δ) :
   · linarith
   · linarith
 
-theorem one_sub_sq_mem_Icc_of_mem_final_tail
+theorem one_sub_sq_mem_Icc_of_mem_tail
     {δ T tau s : ℝ} (hδ : 1 < δ) (htau : tau ∈ Set.Icc δ T)
     (hs : s ∈ Set.Icc (max (sqrt ((1 + δ) / 2)) (sqrt tau / 2)) (sqrt tau)) :
     1 - s ^ 2 ∈ Set.Icc (1 - T) (-(δ - 1) / 2) := by

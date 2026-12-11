@@ -1,34 +1,65 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantOrderFibreNormBounds
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeFibreExtraction
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantOrderFibreNormBounds
+public import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.IntervalCases
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
 
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Curvature
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference
 
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,39 +68,37 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance tensorRSRiemannianNormedAddCommGroup_local
-    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
-    (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
+local instance CovariantDerivativeQuadraticBounds.tensorRSRiemannianNormedAddCommGroup
+    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b)]
+    (b : M) : NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [SigmaCompactSpace M] in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem exists_norm_covGrad_connectionDifferenceSection_le_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) (B : ℝ)
     (hB : 0 ≤ B) :
     ∃ Cw : ℝ, 0 ≤ Cw ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
         (_htie : ∀ (x : M) (v w : TangentSpace I x),
           g₁.inner x v w = g₀.inner x v w +
             ccTensorBilinSymm (I := I) g₀ P x v w)
         (x : M),
         (∀ j : ℕ, j ≤ 2 →
             (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
+              DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
             ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖) ≤ B) →
           letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 1 3 I b) :=
-            Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 1 3
-          ‖((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x :
-              Tensor0SBundle.TensorRSSpace 1 3 I x)‖ ≤ Cw := by
+            DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 1 3
+          ‖((covGrad (I := I) (M := M) g₀ 1 2 (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) g₁ g₀)).toSection x :
+              DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x)‖ ≤ Cw := by
   classical
   let instW : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 1 3 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 1 3
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 1 3
   obtain ⟨Ck0, hCk00, hKos0⟩ := riemannianFiberNormSq_raisedKoszul_le_of_lt_one (I := I) (M := M) g₀
     hδ₀0 hδ₀
   obtain ⟨Ck1, hCk10, hKos1⟩ :=
@@ -99,13 +128,13 @@ private theorem exists_norm_covGrad_connectionDifferenceSection_le_of_jetEnvelop
   intro g₁ P δ hδ_le hδ0 hδ htie x henv
   have hδlt1 : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   let inst3 : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 3 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
   let inst4 : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 4 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
   set N1 : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hN1_def
+      DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 3 I x)‖ with hN1_def
   set N2 : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 2 P).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 4 I x)‖ with hN2_def
+      DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 4 I x)‖ with hN2_def
   have hN1_nn : 0 ≤ N1 := norm_nonneg _
   have hN2_nn : 0 ≤ N2 := norm_nonneg _
   have hN1_le : N1 ≤ B := by
@@ -170,94 +199,39 @@ private theorem exists_norm_covGrad_connectionDifferenceSection_le_of_jetEnvelop
   have hjet := riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_le (I := I) (M := M) g₀ g₁ 1 x
     Bf Sf
     hKos hSharp hSf_nn
-  have hiter1 : (iteratedCovGrad (I := I) g₀ 1 2 1 (connectionDifferenceSection (I := I) g₁ g₀)) =
-      covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) := by
+  have hiter1 : (iteratedCovGrad (I := I) g₀ 1 2 1 (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) g₁ g₀)) =
+      covGrad (I := I) (M := M) g₀ 1 2 (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) g₁ g₀) := by
     rw [iteratedCovGrad_succ, iteratedCovGrad_zero]
   rw [hiter1] at hjet
   have hWsq : riemannianFiberNormSq (I := I) (M := M) g₀ 1 3 x
-      ((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) ≤
+      ((covGrad (I := I) (M := M) g₀ 1 2 (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) g₁ g₀)).toSection x) ≤
       diagonalGridGrowthFactor (E := E) 1 *
         ∑ i ∈ Finset.range 2, Bf i * ∑ l ∈ Finset.range (2 - i), Sf l :=
     hjet
   rw [riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 1 3 x] at hWsq
-  have hWnn : 0 ≤ ‖((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection
+  have hWnn : 0 ≤ ‖((covGrad (I := I) (M := M) g₀ 1 2 (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) g₁ g₀)).toSection
     x :
-      Tensor0SBundle.TensorRSSpace 1 3 I x)‖ := norm_nonneg _
+      DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x)‖ := norm_nonneg _
   rw [← Real.sqrt_sq hWnn]
   exact Real.sqrt_le_sqrt hWsq
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private theorem covGrad_connectionDifferenceSection_flat_eval_eq_inner
-    (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) (v w u : TangentSpace I x) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
-          (g0FlatCLM (I := I) g₀ x
-            (covDerivConnectionDifference (I := I) g₀ g₁
-              (smoothExtensionTangent (I := I) x v)
-              (smoothExtensionTangent (I := I) x w)
-              (smoothExtensionTangent (I := I) x u) x)))
-        (Fin.cons v (Fin.cons u ![w])) =
-      g₀.inner x
-        (covDerivConnectionDifference (I := I) g₀ g₁
-          (smoothExtensionTangent (I := I) x v)
-          (smoothExtensionTangent (I := I) x w)
-          (smoothExtensionTangent (I := I) x u) x)
-        (covDerivConnectionDifference (I := I) g₀ g₁
-          (smoothExtensionTangent (I := I) x v)
-          (smoothExtensionTangent (I := I) x w)
-          (smoothExtensionTangent (I := I) x u) x) := by
-  classical
-  set A : TangentSpace I x :=
-    covDerivConnectionDifference (I := I) g₀ g₁
-      (smoothExtensionTangent (I := I) x v)
-      (smoothExtensionTangent (I := I) x w)
-      (smoothExtensionTangent (I := I) x u) x with hA_def
-  set Xsec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothExtensionTangent (I := I) x v)
-      (smoothExtensionTangent_contMDiff (I := I) x v) with hXsec_def
-  set Ysec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothExtensionTangent (I := I) x u)
-      (smoothExtensionTangent_contMDiff (I := I) x u) with hYsec_def
-  set Zsec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothExtensionTangent (I := I) x w)
-      (smoothExtensionTangent_contMDiff (I := I) x w) with hZsec_def
-  have hXx : Xsec x = v := smoothExtensionTangent_eq (I := I) x v
-  have hYx : Ysec x = u := smoothExtensionTangent_eq (I := I) x u
-  have hZx : Zsec x = w := smoothExtensionTangent_eq (I := I) x w
-  have hA_bridge : covDerivConnectionDifference (I := I) g₀ g₁ Xsec Zsec Ysec x = A := by
-    rw [hA_def]; rfl
-  obtain ⟨om, hom⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-    (F := Tensor0SModel 1 ℝ E) (V := fun y : M => Tensor0SSpace 1 I y) x
-    (g0FlatCLM (I := I) g₀ x A)
-  have hbridge := connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference (I := I) g₁ g₀ om Xsec Ysec Zsec x
-  rw [hom, hXx, hYx, hZx, hA_bridge] at hbridge
-  have hflatA : (g0FlatCLM (I := I) g₀ x A) (fun _ : Fin 1 => A) = g₀.inner x A A := by
-    rw [show (g0FlatCLM (I := I) g₀ x A) (fun _ : Fin 1 => A) =
-        cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x A) A from
-      (cotangentToDual_apply (I := I) (x := x) _ _).symm]
-    rw [cotangentToDual_g0FlatCLM (I := I) g₀ x A A]
-  rw [hflatA] at hbridge
-  rw [hA_def]
-  exact hbridge
-
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [SigmaCompactSpace M] in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_covDerivConnectionDifference_gQuadratic_le_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ)
     (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ max δ₀ 0)
-        (_hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
         (_htie : ∀ (x : M) (v w : TangentSpace I x),
           g₁.inner x v w = g₀.inner x v w +
             ccTensorBilinSymm (I := I) g₀ P x v w)
         (x : M),
         (∑ j ∈ Finset.range 3,
             (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
+              DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
             ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
           ∀ (v w u : TangentSpace I x),
             Real.sqrt (g₀.inner x
@@ -273,7 +247,7 @@ theorem exists_covDerivConnectionDifference_gQuadratic_le_of_jetEnvelope
                 Real.sqrt (g₀.inner x u u) := by
   classical
   let instW : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 1 3 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 1 3
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 1 3
   have hm0 : (0 : ℝ) ≤ max δ₀ 0 := le_max_right _ _
   have hm1 : max δ₀ 0 < 1 := max_lt hδ₀ (by norm_num)
   obtain ⟨Cw, hCw_nn, hCw⟩ :=
@@ -283,7 +257,7 @@ theorem exists_covDerivConnectionDifference_gQuadratic_le_of_jetEnvelope
   set δ' : ℝ := max δ 0 with hδ'_def
   have hδ'_nn : 0 ≤ δ' := le_max_right _ _
   have hδ'_le : δ' ≤ max δ₀ 0 := max_le hδ_le hm0
-  have hδ'_bound : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P)
+  have hδ'_bound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P)
     δ' := by
     intro y a b
     refine le_trans (hδ y a b) ?_
@@ -297,23 +271,23 @@ theorem exists_covDerivConnectionDifference_gQuadratic_le_of_jetEnvelope
       _ = δ' * Real.sqrt (g₀.inner y a a) * Real.sqrt (g₀.inner y b b) := by ring
   have henv' : ∀ j : ℕ, j ≤ 2 →
       (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-        Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
+        DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
       ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖) ≤ B := by
     intro j hj
     have hterms : ∀ k ∈ Finset.range 3, (0 : ℝ) ≤
         (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + k) I b) :=
-          Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
+          DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
         ‖(iteratedCovGrad (I := I) g₀ 0 2 k P).toSection x‖) := by
       intro k _
       let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + k) I b) :=
-        Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
+        DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
       exact norm_nonneg _
     have hjmem : j ∈ Finset.range 3 := by
       rw [Finset.mem_range]; omega
     exact le_trans (Finset.single_le_sum hterms hjmem) henv
   have hWnorm := hCw g₁ P hδ'_le hδ'_nn hδ'_bound htie x henv'
-  set W : Tensor0SBundle.TensorRSSpace 1 3 I x :=
-    (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x with hW_def
+  set W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x :=
+    (covGrad (I := I) (M := M) g₀ 1 2 (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifferenceSection (I := I) g₁ g₀)).toSection x with hW_def
   set A : TangentSpace I x :=
     covDerivConnectionDifference (I := I) g₀ g₁
       (smoothExtensionTangent (I := I) x v)
@@ -322,9 +296,9 @@ theorem exists_covDerivConnectionDifference_gQuadratic_le_of_jetEnvelope
   have hAA_nn : 0 ≤ g₀.inner x A A := metric_inner_self_nonneg (I := I) (M := M) g₀ x A
   set NA : ℝ := Real.sqrt (g₀.inner x A A) with hNA_def
   have hNA_nn : 0 ≤ NA := Real.sqrt_nonneg _
-  have hbridge := covGrad_connectionDifferenceSection_flat_eval_eq_inner (I := I) (M := M) g₀ g₁ x v w u
+  have hbridge := DifferentialGeometry.Geometry.Connection.Convergence.covGrad_connectionDifferenceSection_flat_eval_eq_inner (I := I) (M := M) g₀ g₁ x v w u
   rw [← hA_def, ← hW_def] at hbridge
-  have hprim := abs_tensor_one_three_flat_eval_le_fibreNorm_mul_sqrt (I := I) (M := M) g₀ x W A v u
+  have hprim := FunctionalAnalysis.TensorField.abs_tensor_one_three_flat_eval_le_fibreNorm_mul_sqrt (I := I) (M := M) g₀ x W A v u
     w
   rw [hbridge] at hprim
   rw [abs_of_nonneg hAA_nn] at hprim
@@ -338,7 +312,7 @@ theorem exists_covDerivConnectionDifference_gQuadratic_le_of_jetEnvelope
   have hSv_nn : 0 ≤ Sv := Real.sqrt_nonneg _
   have hSw_nn : 0 ≤ Sw := Real.sqrt_nonneg _
   have hSu_nn : 0 ≤ Su := Real.sqrt_nonneg _
-  set NW : ℝ := ‖(W : Tensor0SBundle.TensorRSSpace 1 3 I x)‖ with hNW_def
+  set NW : ℝ := ‖(W : DifferentialGeometry.Geometry.TensorField.TensorRSSpace 1 3 I x)‖ with hNW_def
   have hNW_nn : 0 ≤ NW := norm_nonneg _
   have hprim' : NA ^ 2 ≤ NW * NA * Sv * Su * Sw := by
     have hp := hprim
@@ -362,8 +336,8 @@ theorem exists_covDerivConnectionDifference_gQuadratic_le_of_jetEnvelope
         have hprod_nn : 0 ≤ Sv * Sw * Su := by positivity
         nlinarith only [hWnorm, hprod_nn, hSv_nn, hSw_nn, hSu_nn, hNW_nn]
 
-end Curvature
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference
 
 end

@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
-import DifferentialGeometry.Topology.MetricSpace.CompactBall
-import DifferentialGeometry.Geometry.Exponential.RadialPath
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.RadialSurjectivity
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.RadialSurjectivity
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,8 +13,8 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -47,8 +48,8 @@ theorem riemannianEDistOf_eq_of_near_minimizer_trapping
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_smooth_geodesic_minimizer_of_compact_trapping
     (g : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K)
     {p q : M} {delta : ℝ} (hdelta : 0 < delta) (hfinite : riemannianEDistOf g p q ≠ ⊤)
@@ -62,7 +63,7 @@ theorem exists_smooth_geodesic_minimizer_of_compact_trapping
       metricPathELength g gamma 0 1 = riemannianEDistOf g p q ∧
       (∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1,
         metricPathELength g gamma a b = ENNReal.ofReal (b - a) * riemannianEDistOf g p q) ∧
-      Riemannian.Geodesic.IsGeodesicOn (I := I) g gamma (Icc (0 : ℝ) 1) ∧
+      Geodesic.Equation.IsGeodesicOn (I := I) g gamma (Icc (0 : ℝ) 1) ∧
       ∀ s ∈ Icc (0 : ℝ) 1,
         g.inner (gamma s) (mfderiv 𝓘(ℝ, ℝ) I gamma s 1)
           (mfderiv 𝓘(ℝ, ℝ) I gamma s 1) = (riemannianEDistOf g p q).toReal ^ 2 := by
@@ -88,12 +89,12 @@ theorem exists_smooth_geodesic_minimizer_of_compact_trapping
     rw [← hdist', heqdist]
     exact hfinite
   obtain ⟨v, hv, hspeed⟩ := minExp_of_ne_top g' hEnorm p q hfinite'
-  let gamma : ℝ → M := intrinsicGeodesic g' hEnorm p v
-  have hstart : gamma 0 = p := intrinsicGeodesic_zero g' hEnorm p v
+  let gamma : ℝ → M := Intrinsic.Geodesic.intrinsicGeodesic g' hEnorm p v
+  have hstart : gamma 0 = p := Intrinsic.Geodesic.intrinsicGeodesic_zero g' hEnorm p v
   have hend : gamma 1 = q := hv
   have hsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma :=
-    isGeodesic_contMDiff g' (intrinsicGeodesic_isGeodesic g' hEnorm p v)
-      (intrinsicGeodesic_continuous g' hEnorm p v)
+    isGeodesic_contMDiff g' (Intrinsic.Geodesic.intrinsicGeodesic_isGeodesic g' hEnorm p v)
+      (Intrinsic.Geodesic.intrinsicGeodesic_continuous g' hEnorm p v)
   have hspeedAll (s : ℝ) :
       g'.inner (gamma s) (mfderiv 𝓘(ℝ, ℝ) I gamma s 1)
         (mfderiv 𝓘(ℝ, ℝ) I gamma s 1) = g'.inner p v v :=
@@ -127,8 +128,8 @@ theorem exists_smooth_geodesic_minimizer_of_compact_trapping
         simp_rw [hspeedAll]
         rw [setLIntegral_const, Real.volume_Ioo, hspeed, ENNReal.ofReal_toReal hfinite',
           ← hdist', heqdist, mul_comm]
-  · apply (Riemannian.Geodesic.isGeodesicOn_iff_of_metric_eventuallyEq g g' ?_).mpr
-      ((intrinsicGeodesic_isGeodesic g' hEnorm p v).isGeodesicOn _)
+  · apply (Geodesic.Naturality.isGeodesicOn_iff_of_metric_eventuallyEq g g' ?_).mpr
+      ((Intrinsic.Geodesic.intrinsicGeodesic_isGeodesic g' hEnorm p v).isGeodesicOn _)
     intro t ht
     filter_upwards [hUopen.mem_nhds (hKU (hmem t ht))] with y hy
     intro v w
@@ -136,7 +137,7 @@ theorem exists_smooth_geodesic_minimizer_of_compact_trapping
   · intro t ht
     rw [← heqU (gamma t) (hKU (hmem t ht)), hspeedAll]
     calc
-      _ = (Real.sqrt (g'.inner p v v)) ^ 2 := (Real.sq_sqrt (metric_inner_self_nonneg g' p v)).symm
+      _ = (Real.sqrt (g'.inner p v v)) ^ 2 := (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g' p v)).symm
       _ = _ := by rw [hspeed, ← hdist', heqdist]
 
 theorem exists_smooth_minimizer_with_subinterval_lengths
@@ -184,7 +185,7 @@ theorem exists_smooth_geodesic_minimizer_of_isCompact_closedBall
       metricPathELength g gamma 0 1 = ENNReal.ofReal (dist p q) ∧
       (∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1,
         metricPathELength g gamma a b = ENNReal.ofReal (b - a) * ENNReal.ofReal (dist p q)) ∧
-      Riemannian.Geodesic.IsGeodesicOn (I := I) g gamma (Icc (0 : ℝ) 1) ∧
+      Geodesic.Equation.IsGeodesicOn (I := I) g gamma (Icc (0 : ℝ) 1) ∧
       ∀ s ∈ Icc (0 : ℝ) 1,
         g.inner (gamma s) (mfderiv 𝓘(ℝ, ℝ) I gamma s 1)
           (mfderiv 𝓘(ℝ, ℝ) I gamma s 1) = dist p q ^ 2 := by
@@ -223,9 +224,8 @@ theorem exists_smooth_geodesic_minimizer_of_isCompact_closedBall
   · intro s hs
     simpa only [hdist, ENNReal.toReal_ofReal dist_nonneg] using hspeed s hs
 
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_smooth_geodesic_minimizer_of_punctured_compact_ball
     {X : Type*} [MetricSpace X] (g : SmoothRiemannianMetric I N)
     (hmetric : ∀ x y : N, edist x y = riemannianEDistOf g x y)
@@ -240,7 +240,7 @@ theorem exists_smooth_geodesic_minimizer_of_punctured_compact_ball
       metricPathELength g gamma 0 1 = ENNReal.ofReal (dist p q) ∧
       (∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1,
         metricPathELength g gamma a b = ENNReal.ofReal (b - a) * ENNReal.ofReal (dist p q)) ∧
-      Riemannian.Geodesic.IsGeodesicOn (I := I) g gamma (Icc (0 : ℝ) 1) ∧
+      Geodesic.Equation.IsGeodesicOn (I := I) g gamma (Icc (0 : ℝ) 1) ∧
       ∀ s ∈ Icc (0 : ℝ) 1,
         g.inner (gamma s) (mfderiv 𝓘(ℝ, ℝ) I gamma s 1)
           (mfderiv 𝓘(ℝ, ℝ) I gamma s 1) = dist p q ^ 2 := by
@@ -306,7 +306,6 @@ theorem exists_smooth_geodesic_minimizer_of_punctured_compact_ball
   · intro t ht
     simpa only [hdist, ENNReal.toReal_ofReal dist_nonneg] using hspeed t ht
 
-
 end DifferentialGeometry.Geometry
 
 set_option autoImplicit false
@@ -315,10 +314,10 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Distance
 
-open Exponential
-open HopfRinow
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -327,8 +326,8 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall
     (g : SmoothRiemannianMetric I M) (p q : M) {R : ℝ}
     (hR : riemannianEDistOf g p q < ENNReal.ofReal R)
@@ -354,8 +353,8 @@ theorem exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall
     ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
   let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let : IsRiemannianManifold I M := ⟨fun _ _ => rfl⟩
-  have hEnorm : IsMetricNorm (I := I) g :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
+  have hEnorm : TensorInner.Tangent.IsMetricNorm (I := I) g :=
+    fun x v => TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
   have hdist (x y : M) : riemannianEDistOf g x y = riemannianEDist I x y :=
     riemannianEDistOf_eq_riemannianEDist g hEnorm x y
   have hball : IsCompact (Metric.closedEBall p (ENNReal.ofReal R)) := by
@@ -363,7 +362,7 @@ theorem exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall
     ext y
     change edist y p ≤ ENNReal.ofReal R ↔ riemannianEDistOf g p y ≤ ENNReal.ofReal R
     rw [edist_comm, IsRiemannianManifold.out (I := I), hdist]
-  obtain ⟨v, hv, hvq, hvlen⟩ := RadialSurjectivity.minExp_of_cptBall g hEnorm p q
+  obtain ⟨v, hv, hvq, hvlen⟩ := Comparison.HopfRinow.minExp_of_cptBall g hEnorm p q
     (by simpa only [hdist] using hR) hball
   let L : ℝ := (riemannianEDistOf g p q).toReal
   have hfinite : riemannianEDistOf g p q ≠ ⊤ := ne_top_of_lt hR
@@ -376,11 +375,11 @@ theorem exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall
     rw [ENNReal.toReal_ofReal (Real.sqrt_nonneg _), ← hdist p q] at h
     exact h
   have hvv : g.inner p v v = L ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg g p v), hvnorm]
+    rw [← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g p v), hvnorm]
   let u : TangentSpace I p := L⁻¹ • v
   have hunit : g.inner p u u = 1 := by
     dsimp only [u]
-    rw [gInner_smul_self g p, hvv, ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self g p, hvv, ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
   have hLv : L • u = v := by
     dsimp only [u]
     rw [smul_smul, mul_inv_cancel₀ hL.ne', one_smul]
@@ -397,13 +396,13 @@ theorem exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall
     intro t ht
     have hline : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun s : ℝ => s • (show E from u)) :=
       contMDiff_id.smul contMDiff_const
-    exact ((contMDiffAt_expMap g p (hdom t ht)).comp t
+    exact ((Smoothness.contMDiffAt_expMap g p (hdom t ht)).comp t
       hline.contMDiffAt).contMDiffWithinAt
   have hspeed : ∀ t ∈ Icc 0 L,
       ‖mfderiv 𝓘(ℝ, ℝ) I gamma t (1 : ℝ)‖ₑ ≤ ENNReal.ofReal 1 := by
     intro t ht
     rw [hEnorm]
-    have hi := inner_curveVelocity_expMap_smul g p (show E from u) (hdom t ht)
+    have hi := GaussLemma.inner_curveVelocity_expMap_smul g p (show E from u) (hdom t ht)
     change g.inner (gamma t) (mfderiv 𝓘(ℝ, ℝ) I gamma t 1)
       (mfderiv 𝓘(ℝ, ℝ) I gamma t 1) = g.inner p u u at hi
     have hiEq := congrArg (fun r : ℝ => ENNReal.ofReal (Real.sqrt r)) (hi.trans hunit)
@@ -462,7 +461,7 @@ theorem exists_distance_parametrized_minimizer_in_closedBall
     rw [← ENNReal.ofReal_add hR hR] at h
     simpa only [two_mul] using h
   have hclosed : IsClosed (riemannianClosedBallOf g p (2 * R + 1)) :=
-    isClosed_le (continuous_riemannianEDist g p) continuous_const
+    isClosed_le (Comparison.Distance.continuous_riemannianEDist g p) continuous_const
   have hsub : riemannianClosedBallOf g p (2 * R + 1) ⊆
       riemannianClosedBallOf g o (3 * R + 1) := by
     intro z hz
@@ -537,5 +536,4 @@ theorem exists_inward_point_and_minimizer_of_isCompact_closedBall
     rw [← ENNReal.ofReal_add hd0 (by positivity : 0 ≤ r / 2)] at hpy
     exact hpy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR).mpr (by linarith))
 
-
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Distance

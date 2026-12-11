@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Neck.InwardCurve
-import DifferentialGeometry.Geometry.Neck.BoundaryFiber
-import DifferentialGeometry.Topology.Ehresmann.BoundaryCompletion
-import DifferentialGeometry.Topology.Manifold.BoundaryOrder
+module
+
+public import DifferentialGeometry.Geometry.Neck.BoundaryFiber
+public import DifferentialGeometry.Geometry.Neck.InwardCurve
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryCompletion
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrder
+
+public section
 
 noncomputable section
 open Set Filter Topology
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Boundary DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 namespace DifferentialGeometry.Geometry.Neck
 

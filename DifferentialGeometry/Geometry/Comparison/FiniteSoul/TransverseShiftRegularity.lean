@@ -1,18 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussLemma
-import DifferentialGeometry.Bundle.TangentChart
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
 
-/-!
-# A continuous unit normal along a geodesic of a surface is `C^r` (S-SHIFT2, regularity)
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
-In dimension two, a unit vector field `ξ` along a unit-speed geodesic `γ = π φ_t(p)` of a `C^(r+1)`
-metric which is orthogonal to `γ'` and continuous (as a curve in the tangent bundle) is locally the
-Gram–Schmidt normal of the chart velocity, hence `t ↦ (γ t, ξ t)` is `C^r`
-(`contMDiffAt_unitNormal_dim_two`). No parallel transport is used: in a two-dimensional inner product
-space the unit vectors orthogonal to a unit vector are `±` one vector (`eq_smul_of_orthonormal_dim_two`),
-and the sign is locally constant.
--/
+public section
 
 set_option autoImplicit false
 
@@ -21,14 +13,12 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section Algebra
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- In a two-dimensional space with a positive symmetric bilinear form `B`, a vector `X` orthogonal to
-a unit vector `U` is a multiple of any unit vector `N` orthogonal to `U`: `X = B(X, N) N`. -/
 theorem eq_smul_of_orthonormal_dim_two (hdim : Module.finrank ℝ E = 2)
     {B : E →L[ℝ] E →L[ℝ] ℝ} (hsymm : ∀ u v, B u v = B v u) {U N X : E}
     (hU : B U U = 1) (hN : B N N = 1) (hNU : B N U = 0) (hXU : B X U = 0) :
@@ -64,7 +54,37 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **Regularity of a continuous unit normal (dimension two).** -/
+omit [FiniteDimensional ℝ E] in
+private theorem gramSchmidt_normal_orthonormal
+    (B : E →L[ℝ] E →L[ℝ] ℝ) (U W : E) (a d : ℝ)
+    (hUU : B U U = 1) (hWU : B W U = a) (hUW : B U W = a)
+    (hd : d = B W W - a ^ 2) (hdpos : 0 < d) :
+    B ((Real.sqrt d)⁻¹ • (W - a • U)) U = 0 ∧
+      B ((Real.sqrt d)⁻¹ • (W - a • U))
+        ((Real.sqrt d)⁻¹ • (W - a • U)) = 1 := by
+  have hsq := Real.sq_sqrt hdpos.le
+  have hs0 : Real.sqrt d ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hdpos)
+  have hZZ : B (W - a • U) (W - a • U) = d := by
+    simp only [map_sub, map_smul, sub_apply, smul_apply, smul_eq_mul, hUU, hWU, hUW]
+    rw [hd]
+    ring
+  constructor
+  · simp only [map_smul, map_sub, smul_apply, sub_apply, smul_eq_mul, hUU, hWU]
+    ring
+  · simp only [map_smul, smul_apply, smul_eq_mul, hZZ]
+    have hd' : d = Real.sqrt d * Real.sqrt d := by simpa only [pow_two] using hsq.symm
+    calc
+      (Real.sqrt d)⁻¹ * ((Real.sqrt d)⁻¹ * d) =
+          (Real.sqrt d)⁻¹ * ((Real.sqrt d)⁻¹ * (Real.sqrt d * Real.sqrt d)) :=
+        congrArg (fun x : ℝ => (Real.sqrt d)⁻¹ * ((Real.sqrt d)⁻¹ * x)) hd'
+      _ = (Real.sqrt d)⁻¹ * (((Real.sqrt d)⁻¹ * Real.sqrt d) * Real.sqrt d) := by
+        simp only [mul_assoc]
+      _ = 1 := by rw [inv_mul_cancel₀ hs0, one_mul, inv_mul_cancel₀ hs0]
+
+private theorem eq_one_of_pos_mul_self {c : ℝ} (hpos : 0 < c) (hsq : c * c = 1) :
+    c = 1 := by
+  nlinarith only [hpos, hsq]
+
 theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r) (hdim : Module.finrank ℝ E = 2) (p : TangentBundle I M)
@@ -81,7 +101,6 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
   set q₀ := Fl t₀ with hq₀
   set x₀ := q₀.proj with hx₀
   set ψ := extChartAt I.tangent q₀ with hψ
-  -- regularity of the flow line and its chart reading
   have hFlc : ∀ t, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r Fl t := by
     intro t
     have hin : ContMDiff 𝓘(ℝ, ℝ) (I.tangent.prod 𝓘(ℝ, ℝ)) ∞ (fun s : ℝ => (p, s)) :=
@@ -97,7 +116,6 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
   set X : ℝ → E := fun t => (ψ (V t)).2 with hX
   have hYc : ContDiffAt ℝ r Y t₀ := hψFl.fst
   have hUc : ContDiffAt ℝ r U t₀ := hψFl.snd
-  -- the chart neighbourhood
   have hFlcont : Continuous Fl := continuous_iff_continuousAt.mpr fun t => (hFlc t).continuousAt
   have hγc : Continuous fun t => (g.geodesicFlow p t).proj :=
     (FiberBundle.continuous_proj E (TangentSpace I : M → Type _)).comp hFlcont
@@ -106,7 +124,6 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     hγc.continuousAt.preimage_mem_nhds
       ((chartAt H x₀).open_source.mem_nhds (by rw [hγt₀]; exact mem_chart_source H x₀))
   have hJn : ∀ᶠ t in 𝓝 t₀, t ∈ J := hJ.mem_nhds ht₀
-  -- chart readings
   have hV1 : ∀ t, (ψ (V t)).1 = Y t := fun t => by
     simp only [hY, hψ]
     rw [TangentBundle.extChartAt_tangent_apply_fst q₀, TangentBundle.extChartAt_tangent_apply_fst q₀]
@@ -127,7 +144,6 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     rfl
   have hYeq : ∀ t, Y t = extChartAt I x₀ (g.geodesicFlow p t).proj := fun t =>
     TangentBundle.extChartAt_tangent_apply_fst q₀
-  -- the chart coefficients along the geodesic
   set B : ℝ → E →L[ℝ] E →L[ℝ] ℝ := fun t => g.chartInner x₀ (Y t) with hB
   have hYt₀ : Y t₀ ∈ (extChartAt I x₀).target := by
     rw [hYeq, hγt₀]; exact mem_extChartAt_target x₀
@@ -161,7 +177,6 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     rw [hperp t htJ] at h
     rw [hXeq t ht, hUeq t ht]; exact h.symm
   have hBsymm : ∀ t (a b : E), B t a b = B t b a := fun t a b => g.chartInner_symm x₀ _ a b
-  -- the Gram–Schmidt normal
   set W : E := X t₀ with hW
   have hS₀ : (g.geodesicFlow p t₀).proj ∈ (chartAt H x₀).source := by
     rw [hγt₀]; exact mem_chart_source H x₀
@@ -185,23 +200,8 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
   have hNorth : ∀ t, (g.geodesicFlow p t).proj ∈ (chartAt H x₀).source → 0 < d t →
       B t (N t) (U t) = 0 ∧ B t (N t) (N t) = 1 := by
     intro t ht hdt
-    have hUU := hBUU t ht
-    have hUW : B t (U t) W = a t := hBsymm t _ _
-    have hsq := Real.sq_sqrt hdt.le
-    have hsp := Real.sqrt_pos.mpr hdt
-    constructor
-    · simp only [hN, map_smul, map_sub, smul_apply,
-        sub_apply, smul_eq_mul, hUU]
-      simp only [ha]
-      ring
-    · simp only [hN, map_smul, map_sub, smul_apply,
-        sub_apply, smul_eq_mul, hUU, hUW]
-      simp only [ha] at hUW ⊢
-      have : B t W W - a t ^ 2 = Real.sqrt (d t) ^ 2 := by rw [hsq]
-      field_simp
-      simp only [hd] at hsq
-      nlinarith [hsq]
-  -- the sign is locally constant
+    exact gramSchmidt_normal_orthonormal (B t) (U t) W (a t) (d t)
+      (hBUU t ht) rfl (hBsymm t _ _) rfl hdt
   have hVc : ContinuousAt V t₀ := hcont.continuousAt (hJ.mem_nhds ht₀)
   have hVsrc : V t₀ ∈ (chartAt (ModelProd H E) q₀).source := by
     rw [TangentBundle.mem_chart_source_iff]; exact hS₀
@@ -223,11 +223,10 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     simp only [map_smul, smul_apply, smul_eq_mul, hNN, mul_one] at hXX
     have hc1 : c t = 1 := by
       have h2 : c t * c t = 1 := by simpa [hc] using hXX
-      nlinarith
+      exact eq_one_of_pos_mul_self hct h2
     rw [hrep]
     change c t • N t = N t
     rw [hc1, one_smul]
-  -- conclusion
   have hVeq : V =ᶠ[𝓝 t₀] fun t => ψ.symm (Y t, N t) := by
     filter_upwards [hS, hXN] with t ht hxt
     have hsrc : V t ∈ ψ.source := by
@@ -245,4 +244,4 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     (hYc.prodMk hNc).contMDiffAt
   exact ((hsymm_sm.of_le (by exact_mod_cast le_top)).comp t₀ hpairc).congr_of_eventuallyEq hVeq
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

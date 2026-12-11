@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Rademacher
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.Rademacher
+
+public section
+
+section
 
 open Filter MeasureTheory Set
 open scoped Topology

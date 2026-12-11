@@ -1,22 +1,25 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.RicciBound
+module
 
-open DifferentialGeometry.PDE.RicciFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.RicciBound
+
+public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
-open Bundle Filter Manifold Set Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open scoped Manifold ContDiff ENNReal
+open _root_.Bundle Filter _root_.Manifold Set _root_.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
 
@@ -26,40 +29,40 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_ballCalabi
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
-    {S : SolutionOn (I := I) (M := M) D}
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
-    (B : FlowMetricBall S time) (hB : B.IsRmControlled)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
+    (B : Noncollapsing.FlowMetricBall S time) (hB : B.IsRmControlled)
     {t : Real}
     (ht : t ∈ Set.Icc ((time : Real) - B.radius ^ 2) (time : Real))
-    (hEnorm : IsMetricNorm (I := I) (M := M) (S.base.metric t))
+    (hEnorm : IsMetricNorm (I := I) (M := M) (S.metric t))
     {x : M} (hOx : B.center ≠ x)
     (hx : x ∈ Metric.eball B.center (ENNReal.ofReal (B.radius / 2))) :
     let n : Real := Module.finrank Real E
     let q : Real := n / B.radius
     let r := riemannianEDist I B.center x |>.toReal
-    ∃ tail : CalabiTail (I := I) (S.base.metric t) hEnorm B.center x r,
+    ∃ tail : CalabiTail (I := I) (S.metric t) hEnorm B.center x r,
       tail.initialLength + tail.terminalLength * tail.conjugateScale < B.radius ∧
       let rho : M → Real := fun y =>
-        tail.initialLength + branchRadius (I := I) (S.base.metric t) tail.branch y
+        tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) (S.metric t) tail.branch y
       ContMDiffAt I 𝓘(Real, Real) ∞ rho x ∧
       rho x = r ∧
       (∀ᶠ y in 𝓝 x, (riemannianEDist I B.center y).toReal ≤ rho y) ∧
       (∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(Real, Real) rho y) ∧
       MDifferentiableAt I (I.prod 𝓘(Real, E))
-        (T% fun y : M => gradientFun (I := I) (S.base.metric t) rho y) x ∧
-      (S.base.metric t).inner x
-          (gradientFun (I := I) (S.base.metric t) rho x)
-          (gradientFun (I := I) (S.base.metric t) rho x) = 1 ∧
-      laplacian (I := I) (LeviCivita (I := I) (S.base.metric t))
-          (S.base.metric t) rho x ≤
+        (T% fun y : M => gradientFun (I := I) (S.metric t) rho y) x ∧
+      (S.metric t).inner x
+          (gradientFun (I := I) (S.metric t) rho x)
+          (gradientFun (I := I) (S.metric t) rho x) = 1 ∧
+      laplacian (I := I) (leviCivitaConnection (I := I) (S.metric t))
+          (S.metric t) rho x ≤
         2 * ((Module.finrank Real E - 1 : Nat) : Real) / r +
           ((Module.finrank Real E - 1 : Nat) : Real) * q := by
   classical
@@ -95,8 +98,8 @@ theorem exists_ballCalabi
       ∀ y ∈ Metric.eball B.center (ENNReal.ofReal B.radius),
         ∀ w : TangentSpace I y,
           -(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2) *
-              (S.base.metric t).inner y w w ≤
-            ricciTensor (I := I) (S.base.metric t) y w w := by
+              (S.metric t).inner y w w ≤
+            ricciTensor (I := I) (S.metric t) y w w := by
     intro hd y hy w
     have hyriem :
         riemannianEDist I B.center y < ENNReal.ofReal B.radius := by
@@ -106,10 +109,10 @@ theorem exists_ballCalabi
         IsRiemannianManifold.out (I := I) B.center y] at hy'
       exact hy'
     have hyset : y ∈ B.setAt t := by
-      change riemannianEDistOf (I := I) (S.base.metric t) B.center y <
+      change riemannianEDistOf (I := I) (S.metric t) B.center y <
         ENNReal.ofReal B.radius
       rw [riemannianEDistOf_eq_riemannianEDist
-        (I := I) (S.base.metric t) hEnorm]
+        (I := I) (S.metric t) hEnorm]
       exact hyriem
     have hbase := ricci_ge_of_rm (I := I) B hB ht hyset w
     have hdOneNat : 1 ≤ Module.finrank Real E - 1 := hd
@@ -128,48 +131,48 @@ theorem exists_ballCalabi
         q ^ 2 = 1 * q ^ 2 := (one_mul _).symm
         _ ≤ ((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2 :=
           mul_le_mul_of_nonneg_right hdOne (sq_nonneg q)
-    have hinner : 0 ≤ (S.base.metric t).inner y w w := by
+    have hinner : 0 ≤ (S.metric t).inner y w w := by
       rcases eq_or_ne w 0 with rfl | hw
       · simp
-      · exact ((S.base.metric t).pos y w hw).le
+      · exact ((S.metric t).pos y w hw).le
     have hmul := mul_le_mul_of_nonneg_right hcoeff hinner
     calc
       -(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2) *
-            (S.base.metric t).inner y w w =
+            (S.metric t).inner y w w =
           -((((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2) *
-            (S.base.metric t).inner y w w) := by ring
+            (S.metric t).inner y w w) := by ring
       _ ≤ -(n ^ 2 * Real.sqrt (1 / B.radius ^ 4) *
-            (S.base.metric t).inner y w w) := neg_le_neg hmul
+            (S.metric t).inner y w w) := neg_le_neg hmul
       _ = -(n ^ 2 * Real.sqrt (1 / B.radius ^ 4)) *
-            (S.base.metric t).inner y w w := by ring
-      _ ≤ ricciTensor (I := I) (S.base.metric t) y w w := by
+            (S.metric t).inner y w w := by ring
+      _ ≤ ricciTensor (I := I) (S.metric t) y w w := by
         simpa only [n] using hbase
-  exact exists_calabiData_lt (I := I) (S.base.metric t) hEnorm q hq
+  exact exists_calabiData_lt (I := I) (S.metric t) hEnorm q hq
     hRic hOx hfinite hr
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_ballFlow
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
-    (B : FlowMetricBall S time) (hB : B.IsRmControlled)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
+    (B : Noncollapsing.FlowMetricBall S time) (hB : B.IsRmControlled)
     {T t : Real}
     (hT : 0 < T)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t)
     (htB : t ∈ Set.Icc ((time : Real) - B.radius ^ 2) (time : Real))
-    (hEnorm : IsMetricNorm (I := I) (M := M) (S.base.metric t))
+    (hEnorm : IsMetricNorm (I := I) (M := M) (S.metric t))
     {x : M} (hOx : B.center ≠ x)
     (hx : x ∈ Metric.eball B.center (ENNReal.ofReal (B.radius / 2))) :
     let d : Real := Module.finrank Real E
     let Λ : Real := d ^ 2 / B.radius ^ 2
     let r := riemannianEDist I B.center x |>.toReal
     Nonempty
-      (DistanceBarrier.ScaledDistanceSupport
+      (Estimates.Distance.ScaledDistanceSupport
         (I := I) S B.center T t x d Λ r) := by
   classical
   dsimp only
@@ -237,8 +240,8 @@ theorem exists_ballFlow
       abs_of_pos (one_div_pos.mpr (sq_pos_of_pos B.radius_pos))]
   have hricBall : ∀ y ∈ Metric.eball B.center (ENNReal.ofReal B.radius),
       ∀ v : TangentSpace I y,
-        |ricciTensor (I := I) (S.base.metric t) y v v| ≤
-          Λ * (S.base.metric t).inner y v v := by
+        |ricciTensor (I := I) (S.metric t) y v v| ≤
+          Λ * (S.metric t).inner y v v := by
     intro y hy v
     have hyriem :
         riemannianEDist I B.center y < ENNReal.ofReal B.radius := by
@@ -248,10 +251,10 @@ theorem exists_ballFlow
         IsRiemannianManifold.out (I := I) B.center y] at hy'
       exact hy'
     have hyset : y ∈ B.setAt t := by
-      change riemannianEDistOf (I := I) (S.base.metric t) B.center y <
+      change riemannianEDistOf (I := I) (S.metric t) B.center y <
         ENNReal.ofReal B.radius
       rw [riemannianEDistOf_eq_riemannianEDist
-        (I := I) (S.base.metric t) hEnorm]
+        (I := I) (S.metric t) hEnorm]
       exact hyriem
     have habs := ricci_abs_of_rm (I := I) B hB htB hyset v
     rw [hsqrt] at habs
@@ -259,18 +262,18 @@ theorem exists_ballFlow
   have hRicTail : 0 < Module.finrank Real E - 1 →
       let γ : Real → M :=
         intrinsicGeodesic
-          (I := I) (S.base.metric t) hEnorm tail.splitPoint tail.endpointVector
+          (I := I) (S.metric t) hEnorm tail.splitPoint tail.endpointVector
       ∀ u ∈ Set.Ioo (0 : Real) tail.conjugateScale,
         -(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2) *
-              (S.base.metric t).inner (γ u)
-                (Geometry.Riemannian.Variation.curveVelocity
+              (S.metric t).inner (γ u)
+                (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
                   (I := I) γ u)
-                (Geometry.Riemannian.Variation.curveVelocity
+                (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
                   (I := I) γ u) ≤
-          ricciTensor (I := I) (S.base.metric t) (γ u)
-            (Geometry.Riemannian.Variation.curveVelocity
+          ricciTensor (I := I) (S.metric t) (γ u)
+            (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
               (I := I) γ u)
-            (Geometry.Riemannian.Variation.curveVelocity
+            (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
               (I := I) γ u) := by
     intro hd
     dsimp only
@@ -279,10 +282,10 @@ theorem exists_ballFlow
       simpa only [nNat, dNat] using hd
     have huBall := tail.mem_eball hreach ⟨hu.1.le, hu.2.le⟩
     have habs := hricBall _ huBall
-      (Geometry.Riemannian.Variation.curveVelocity
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity
         (I := I)
         (intrinsicGeodesic
-          (I := I) (S.base.metric t) hEnorm tail.splitPoint tail.endpointVector) u)
+          (I := I) (S.metric t) hEnorm tail.splitPoint tail.endpointVector) u)
     have hneg := neg_le_of_abs_le habs
     rw [show ((Module.finrank Real E - 1 : Nat) : Real) = n by rfl,
       hscale hnNat_pos]
@@ -295,10 +298,10 @@ theorem exists_ballFlow
       simpa only [hdn] using hnq
     rw [show ((Module.finrank Real E - 1 : Nat) : Real) = n by rfl,
       hdn, hnq']
-  exact DistanceBarrier.exists_scaled_distance_support_of_calabi_tail
+  exact Estimates.Distance.exists_scaled_distance_support_of_calabi_tail
     (I := I) S hS B.center hT hreg ht htpos x hEnorm tail hreach hq
       hRicTail hricBall hcoef
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

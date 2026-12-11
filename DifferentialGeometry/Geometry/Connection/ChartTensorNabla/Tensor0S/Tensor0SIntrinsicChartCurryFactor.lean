@@ -1,14 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SChartChristoffel
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
+module
 
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
+
+@[expose] public section
 
 noncomputable section
 
-
 open scoped Manifold ContDiff Topology
-open Bundle Set DifferentialGeometry.Tensor0SBundle
+open Bundle Set DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -27,15 +27,6 @@ noncomputable def curryLeftEvalCLM (s : ℕ) (w : E) :
   (ContinuousLinearMap.apply ℝ (Tensor0SModel s ℝ E) w).comp
     (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s + 1) => E)
         ℝ).toContinuousLinearEquiv.toContinuousLinearMap
-
-omit [CompleteSpace E] in
-@[simp] lemma curryLeftEvalCLM_apply (s : ℕ) (w : E)
-    (F : Tensor0SModel (s + 1) ℝ E) (m : Fin s → E) :
-    (curryLeftEvalCLM (E := E) s w F) m = F (Fin.cons w m) := by
-  classical
-  unfold curryLeftEvalCLM
-  simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply,
-    continuousMultilinearCurryLeftEquiv_apply]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem tensor0SChartE_section_repr_apply_tuple {n : ℕ} (α : M)
@@ -107,7 +98,7 @@ theorem tensor0SChartE_section_repr_cons_eq_partialEval (s : ℕ) (α : M)
     (tensor0SChartESectionRepr (I := I) (s + 1) α T b')
         (Fin.cons (trivToE (I := I) α b v) m) =
       (tensor0SChartESectionRepr (I := I) s α
-        (Tensor0SPartialEval.tensor0SPartialEval I M T
+        (TensorNabla.Tensor0S.tensor0SPartialEval I M T
           (chartParallelExtend (I := I) α b v)) b') m := by
   classical
   rw [tensor0SChartE_section_repr_apply_tuple (I := I) (n := s + 1) α T hb']
@@ -115,7 +106,7 @@ theorem tensor0SChartE_section_repr_cons_eq_partialEval (s : ℕ) (α : M)
   have hRHS_eval :
       (show ContinuousMultilinearMap ℝ
           (fun _ : Fin s => TangentSpace I b') ℝ from
-          Tensor0SPartialEval.tensor0SPartialEval I M T
+          TensorNabla.Tensor0S.tensor0SPartialEval I M T
             (chartParallelExtend (I := I) α b v) b')
           (fun i => trivFromE (I := I) α b' (m i)) =
       (show ContinuousMultilinearMap ℝ
@@ -131,7 +122,7 @@ theorem tensor0SChartE_section_repr_cons_eq_partialEval (s : ℕ) (α : M)
           (fun _ : Fin (s + 1) => TangentSpace I b') ℝ from T b')
         (Fin.cons (chartParallelExtend (I := I) α b v b')
           (fun i => trivFromE (I := I) α b' (m i)))
-    exact TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+    exact Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
       (T := T b') (v0 := chartParallelExtend (I := I) α b v b')
       (vs := fun i => trivFromE (I := I) α b' (m i))
   rw [hRHS_eval]
@@ -146,16 +137,16 @@ theorem tensor0SChartE_section_repr_partialEval_eq_curryLeftEval (s : ℕ) (α :
     (T : Π b : M, Tensor0SSpace (s + 1) I b) {b : M} (v : TangentSpace I b)
     {b' : M} (hb' : b' ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     tensor0SChartESectionRepr (I := I) s α
-        (Tensor0SPartialEval.tensor0SPartialEval I M T
+        (TensorNabla.Tensor0S.tensor0SPartialEval I M T
           (chartParallelExtend (I := I) α b v)) b' =
       curryLeftEvalCLM (E := E) s (trivToE (I := I) α b v)
         (tensor0SChartESectionRepr (I := I) (s + 1) α T b') := by
   classical
   apply ContinuousMultilinearMap.ext
   intro m
-  rw [curryLeftEvalCLM_apply]
   exact (tensor0SChartE_section_repr_cons_eq_partialEval (I := I) (M := M) s α T
-    (b := b) v (b' := b') hb' m).symm
+    (b := b) v (b' := b') hb' m).symm.trans
+    (continuousMultilinearCurryLeftEquiv_apply _ _ _).symm
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem partialEval_chartPullback_eventually_eq_curryLeftEval_chartPullback
@@ -165,7 +156,7 @@ theorem partialEval_chartPullback_eventually_eq_curryLeftEval_chartPullback
     (hb_target : extChartAt I α b ∈ interior ((extChartAt I α).target : Set E))
     (hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     (tensor0SChartESectionRepr (I := I) s α
-        (Tensor0SPartialEval.tensor0SPartialEval I M T
+        (TensorNabla.Tensor0S.tensor0SPartialEval I M T
           (chartParallelExtend (I := I) α b v)) ∘
         (extChartAt I α).symm) =ᶠ[𝓝 (extChartAt I α b)]
       (fun y : E =>
@@ -202,7 +193,7 @@ theorem fderiv_partialEval_chartPullback_eq_comp_curryLeftEval (s : ℕ) (α : M
       (extChartAt I α b)) :
     fderiv ℝ
         (tensor0SChartESectionRepr (I := I) s α
-            (Tensor0SPartialEval.tensor0SPartialEval I M T
+            (TensorNabla.Tensor0S.tensor0SPartialEval I M T
               (chartParallelExtend (I := I) α b v)) ∘
           (extChartAt I α).symm)
         (extChartAt I α b) =
@@ -235,7 +226,7 @@ theorem tensor0SIntrinsicChartCLM_factor
         (Fin.cons (chartParallelExtend (I := I) α b v b) m) =
       Tensor0SSpace.eval
         (tensor0SIntrinsicChartCLM (I := I) s α
-          (Tensor0SPartialEval.tensor0SPartialEval I M T
+          (TensorNabla.Tensor0S.tensor0SPartialEval I M T
             (chartParallelExtend (I := I) α b v))
           b (X b)) m := by
   classical
@@ -276,7 +267,7 @@ theorem tensor0SIntrinsicChartCLM_factor
     · simp only [Fin.cons_zero]
       change trivToE (I := I) α b
           (trivFromE (I := I) α b (trivToE (I := I) α b v)) = trivToE (I := I) α b v
-      exact trivToE_trivFromE (I := I) α hb_base _
+      exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base _
     · intro k
       simp only [Fin.cons_succ]
       rfl
@@ -284,12 +275,12 @@ theorem tensor0SIntrinsicChartCLM_factor
   have hRHS_unfold :
       Tensor0SSpace.eval
         (tensor0SIntrinsicChartCLM (I := I) s α
-          (Tensor0SPartialEval.tensor0SPartialEval I M T
+          (TensorNabla.Tensor0S.tensor0SPartialEval I M T
             (chartParallelExtend (I := I) α b v))
           b (X b)) m =
       (fderiv ℝ
         (tensor0SChartESectionRepr (I := I) s α
-            (Tensor0SPartialEval.tensor0SPartialEval I M T
+            (TensorNabla.Tensor0S.tensor0SPartialEval I M T
               (chartParallelExtend (I := I) α b v)) ∘
           (extChartAt I α).symm)
         (extChartAt I α b) w) mE := by
@@ -297,7 +288,7 @@ theorem tensor0SIntrinsicChartCLM_factor
     unfold tensor0SChartFiberFromModel
     set D' := fderiv ℝ
         (tensor0SChartESectionRepr (I := I) s α
-          (Tensor0SPartialEval.tensor0SPartialEval I M T
+          (TensorNabla.Tensor0S.tensor0SPartialEval I M T
             (chartParallelExtend (I := I) α b v)) ∘ (extChartAt I α).symm)
         (extChartAt I α b) (trivToE (I := I) α b (X b))
     rw [tensor0SBundle_symmL_apply_eq_compContinuousLinearMap
@@ -309,7 +300,7 @@ theorem tensor0SIntrinsicChartCLM_factor
     (I := I) (M := M) s α T (b := b) v hb_source hb_target hb_base hT
   have hfderiv_at_w : fderiv ℝ
         (tensor0SChartESectionRepr (I := I) s α
-            (Tensor0SPartialEval.tensor0SPartialEval I M T
+            (TensorNabla.Tensor0S.tensor0SPartialEval I M T
               (chartParallelExtend (I := I) α b v)) ∘
           (extChartAt I α).symm)
         (extChartAt I α b) w =
@@ -320,7 +311,8 @@ theorem tensor0SIntrinsicChartCLM_factor
           (extChartAt I α b) w) := by
     have := congrArg (fun L : E →L[ℝ] Tensor0SModel s ℝ E => L w) hfderivEq
     simpa [ContinuousLinearMap.comp_apply] using this
-  rw [hfderiv_at_w, curryLeftEvalCLM_apply]
+  rw [hfderiv_at_w]
+  exact (continuousMultilinearCurryLeftEquiv_apply _ _ _).symm
 
 end Connection
 end Geometry

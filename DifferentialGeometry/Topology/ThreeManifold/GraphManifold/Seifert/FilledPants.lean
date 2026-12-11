@@ -1,43 +1,95 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsDegrees
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
+module
 
-/-!
-# The pants with one filled hole as a Seifert block
+public import DifferentialGeometry.Topology.Combinatorics.FinTwo
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Int.Order.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.LinearAlgebra.Matrix.Notation
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Coprime.Lemmas
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
 
-Chapter 6, packet K06c. For a `ConeFilling` `c` (`p ≥ 1`, `p b - a q = 1`) the cut carrier
-`productSet 3 ⊕ solidSet` with the pairing `filledPairing` (solid torus on the left, the hole about
-`3/2` of the pants on the right, `matching = linearTorusDiffeomorph !![-p, a; -q, b]`) and the two
-free tori of the pants is a torus presentation `filledPresentation` of `filledCarrier`. The cut
-carrier is oriented by pulling back along the fold, so `quotient_oriented` holds by construction,
-and the two collars reverse the boundary orientation because, after folding, they are the seam
-composed with `s ↦ -s` and the seam itself (`filledReversing`). The interior of the cut carrier is
-identified with the interior of the filled carrier minus the seam torus
-(`filledInteriorDiffeomorph`).
-
-The pants piece is product fibred over `pantsPlanarBase` (`filledProductPiece`, ports: outer
-circle, filled hole, second hole) and the solid torus over `discPlanarBase p`
-(`filledSolidPiece`). The matrix of `linearTorusDiffeomorph A` is `A`
-(`torusMapMatrix_linearTorusMap`, the named input `TorusMatrixLinear` of K08 for all `A`), so the
-meridian goes to `-(p, q)` and `filledBlock` is a `SeifertBlock` for `oneConeData p q`
-(`k = 3`, two free ports, one cone `(p, q)`, `p ≥ 2`). It is good by `isGoodBlock_of_one_filling`
-(`filledBlock_isGoodBlock`). `oneConeBlock p q` builds it from any coprime `(p, q)`, `p ≥ 2`,
-through Bézout coefficients (`coneFillingOf`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
+open DifferentialGeometry.Topology.FundamentalGroup in
 theorem torusMapMatrix_linearTorusMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
-    torusMapMatrix ⟨linearTorusMap A, (contMDiff_linearTorusMap A).continuous⟩ = A := by
+    DehnFilling.torusMapMatrix ⟨linearTorusMap A, (contMDiff_linearTorusMap A).continuous⟩ = A := by
   have h : (⟨linearTorusMap A, (contMDiff_linearTorusMap A).continuous⟩ : C(Torus, Torus)) =
       torusFst ^ A 0 0 * (torusFst.comp torusSwap) ^ A 0 1 * (torusSwap.comp torusFst) ^ A 1 0 *
         (torusSwap.comp (torusFst.comp torusSwap)) ^ A 1 1 := by
@@ -51,10 +103,6 @@ theorem torusMapMatrix_linearTorusMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
 namespace ConeFilling
 
 variable (c : ConeFilling)
-
-theorem isOpen_halfCollarSource : IsOpen halfCollarSource :=
-  isOpen_lt ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd))
-    continuous_const
 
 def rightCollarMatched :
     PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) FilledCut.{u} ∞ :=
@@ -202,9 +250,9 @@ theorem filledReversing :
   have hdet : LinearMap.det ((A.trans B.symm : _ ≃ₗ[ℝ] _) :
       TangentSpace halfCollarModel q0 →ₗ[ℝ] TangentSpace halfCollarModel q0) < 0 := by
     let Sₗ : TangentSpace signedCollarModel y0 →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) := dS.toLinearMap
-    rw [det_trans_symm_eq_det A B J P Sₗ]
+    rw [LinearEquiv.det_trans_symm_eq_det A B J P Sₗ]
     · rw [show LinearMap.det P = -1 from
-        det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))]
+        LinearEquiv.det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))]
       norm_num
     · intro v
       change D (c.leftCollar q0) (L v) = Sₗ (P (J v))
@@ -229,7 +277,7 @@ theorem filledReversing :
       (c.filledCutOrientation.orientation (c.rightCollarMatched q0))
   rw [hO, hO, hOS _ _ hpt]
   let o := c.filledCarrier.orientation.orientation (c.filledFold (c.leftCollar.{u} q0))
-  have key := orientation_map_symm_eq_neg_of_det_neg (finrank_halfCollarTangent q0) A B o hdet
+  have key := Orientation.orientation_map_symm_eq_neg_of_det_neg (DifferentialGeometry.Topology.Manifold.finrank_halfCollarTangent q0) A B o hdet
   have hA' : A.symm = (D (c.leftCollar q0)).symm.trans L.symm :=
     LinearEquiv.ext fun _ => rfl
   have hB' : B.symm = (D (c.rightCollarMatched q0)).symm.trans R.symm :=
@@ -239,7 +287,7 @@ theorem filledReversing :
     o).symm.trans (key.trans (congrArg Neg.neg (DifferentialGeometry.orientation_map_trans
       (D (c.rightCollarMatched q0)).symm R.symm o)))
 
-abbrev filledPairing : TorusPairing c.filledCutCarrier.{u} where
+abbrev filledPairing : Geometrization.GraphPresentation.TorusPairing c.filledCutCarrier.{u} where
   count := 1
   gluing := c.gluing
   leftParam _ := c.leftParam
@@ -499,11 +547,11 @@ abbrev filledPresentation : TorusPresentation c.filledCarrier.{u} where
   seam_positive _ t s hs hs1 := by
     apply Subtype.ext
     rw [c.seam_apply_val ⟨by linarith, hs1⟩]
-    exact (c.coneLift_productCollar_matching t (h := halfPoint s hs) hs1).symm
+    exact (c.coneLift_productCollar_matching t (h := halfSpacePoint s hs) hs1).symm
   seam_negative _ t s hs hs1 := by
     apply Subtype.ext
     rw [c.seam_apply_val ⟨hs1, by linarith⟩]
-    change _ = (solidCollar.{u} c.p (t, halfPoint (-s) (neg_nonneg.mpr hs))).val
+    change _ = (solidCollar.{u} c.p (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))).val
     rw [c.solidCollar_val_eq t (by change -s < 1; linarith)]
     change c.seamPoint (t, s) = c.seamPoint (t, -(-s))
     rw [neg_neg]
@@ -536,14 +584,14 @@ def productPort : Fin 3 ≃ c.filledPresentation.{u}.OwnedSide 0 where
   toFun := c.productPortFun
   invFun := c.productPortInv
   left_inv j := by
-    rcases fin_three_cases j with rfl | rfl | rfl <;> rfl
+    rcases Fin.eq_zero_or_eq_one_or_eq_two j with rfl | rfl | rfl <;> rfl
   right_inv s := by
     rcases s with ⟨m | m | e, h⟩
     · change (1 : Fin 2) = 0 at h
       exact absurd h (by decide)
     · obtain rfl : m = 0 := Subsingleton.elim m 0
       rfl
-    · rcases fin_two_cases e with rfl | rfl <;> rfl
+    · rcases Fin.eq_zero_or_eq_one e with rfl | rfl <;> rfl
 
 def productTrivialization :
     (planarSet.{u} 3 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯
@@ -557,7 +605,7 @@ def filledProductPiece : ProductFibredPiece c.filledPresentation.{u} 0 3 where
   collar_eq j p hp := by
     apply Subtype.ext
     rw [TorusPresentation.pieceCollar_apply _ _ _ hp]
-    rcases fin_three_cases j with rfl | rfl | rfl <;> rfl
+    rcases Fin.eq_zero_or_eq_one_or_eq_two j with rfl | rfl | rfl <;> rfl
 
 def solidPort : Fin 1 ≃ c.filledPresentation.{u}.OwnedSide 1 where
   toFun _ := ⟨.inl 0, rfl⟩
@@ -586,7 +634,7 @@ def filledSolidPiece : SolidTorusPiece c.filledPresentation.{u} 1 where
     rw [TorusPresentation.pieceCollar_apply _ _ _ hp, Subsingleton.elim j 0]
     rfl
 
-theorem torusMatrix_matching : torusMatrix c.matching = c.matchingMatrix :=
+theorem torusMatrix_matching : DehnFilling.torusMatrix c.matching = c.matchingMatrix :=
   torusMatrix_linearTorusDiffeomorph c.matchingUnit
 
 theorem gcd_eq_one : Int.gcd (c.p : ℤ) c.q = 1 := by
@@ -595,7 +643,7 @@ theorem gcd_eq_one : Int.gcd (c.p : ℤ) c.q = 1 := by
 
 end ConeFilling
 
-abbrev oneConeData (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.gcd (p : ℤ) q = 1) : SeifertData where
+abbrev oneConeData (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.gcd (p : ℤ) q = 1) : Seifert.Data.SeifertData where
   k := 3
   ports := 2
   cones := [(p, q)]
@@ -634,7 +682,7 @@ def pieceEquiv (hp : 2 ≤ c.p) :
       subst hm
       rfl
   right_inv i := by
-    rcases fin_two_cases i with rfl | rfl <;> rfl
+    rcases Fin.eq_zero_or_eq_one i with rfl | rfl <;> rfl
 
 def portEquiv (hp : 2 ≤ c.p) :
     Fin (oneConeData c.p c.q hp c.gcd_eq_one).ports ⊕
@@ -644,12 +692,12 @@ def portEquiv (hp : 2 ≤ c.p) :
   invFun j := if j = 1 then .inr ⟨0, Nat.one_pos⟩ else if j = 0 then .inl 0 else .inl 1
   left_inv o := by
     rcases o with r | m
-    · rcases fin_two_cases r with rfl | rfl <;> rfl
+    · rcases Fin.eq_zero_or_eq_one r with rfl | rfl <;> rfl
     · have hm : m = ⟨0, Nat.one_pos⟩ := Fin.ext (c.eq_zero_of_fillingCount hp m)
       subst hm
       rfl
   right_inv j := by
-    rcases fin_three_cases j with rfl | rfl | rfl <;> rfl
+    rcases Fin.eq_zero_or_eq_one_or_eq_two j with rfl | rfl | rfl <;> rfl
 
 theorem fillingSlope_oneConeData (hp : 2 ≤ c.p)
     (m : Fin (oneConeData c.p c.q hp c.gcd_eq_one).fillingCount) :
@@ -668,17 +716,17 @@ def filledBlock (hp : 2 ≤ c.p) :
   seam := Equiv.refl _
   free := Equiv.refl _
   free_port r := by
-    rcases fin_two_cases r with rfl | rfl <;> rfl
+    rcases Fin.eq_zero_or_eq_one r with rfl | rfl <;> rfl
   filled_port m := congrArg (fun k => Sum.inr (Sum.inl k))
     (Fin.ext (c.eq_zero_of_fillingCount hp m).symm)
   solid_port m := congrArg Sum.inl (Fin.ext (c.eq_zero_of_fillingCount hp m).symm)
   slope m := by
-    rw [meridianSlope, PrimitiveSlope.smul_mk, PrimitiveSlope.mk_eq_mk_iff,
+    rw [meridianSlope, DehnFilling.PrimitiveSlope.smul_mk, DehnFilling.PrimitiveSlope.mk_eq_mk_iff,
       c.fillingSlope_oneConeData hp m]
     right
-    change ((c.p : ℤ), c.q) = -smulVec (torusMatrix c.matching) (1, 0)
+    change ((c.p : ℤ), c.q) = -DehnFilling.smulVec (DehnFilling.torusMatrix c.matching) (1, 0)
     rw [torusMatrix_matching]
-    simp [smulVec, matchingMatrix, reflectMatrix, chartMatrix, Matrix.mul_apply,
+    simp [DehnFilling.smulVec, matchingMatrix, reflectMatrix, chartMatrix, Matrix.mul_apply,
       Fin.sum_univ_two]
 
 theorem filledBlock_isGoodBlock (hp : 2 ≤ c.p) : (c.filledBlock.{u} hp).IsGoodBlock :=
@@ -705,4 +753,4 @@ theorem oneConeBlock_isGoodBlock (p : ℕ) (q : ℤ) (hp : 2 ≤ p) (hpq : Int.g
     (oneConeBlock.{u} p q hp hpq).IsGoodBlock :=
   (coneFillingOf p q hp hpq).filledBlock_isGoodBlock hp
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

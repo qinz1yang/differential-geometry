@@ -1,12 +1,15 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarEdgeWeights
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarEdgeCoverage
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarEdgeCoverage
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarEdgeWeights
+
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Stellar
 
 open Set _root_.Geometry
 
-set_option linter.unusedSectionVars false
 
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -179,7 +182,7 @@ theorem convexHull_subset_parent {s V : Finset E} (hsV : s ⊆ insert d.p V)
     · exact (hedge hv).2
   · exact subset_convexHull ℝ _ hV
 
-theorem subdivision_refines : simplicialRefines d.subdivision K := by
+theorem subdivision_refines : Barycentric.Subdivision.simplicialRefines d.subdivision K := by
   intro s hs
   obtain ⟨V, hV, hsV, hedge⟩ := hs.2.2
   exact ⟨V, hV, d.convexHull_subset_parent hsV hedge⟩
@@ -237,4 +240,4 @@ theorem subdivision_face_card_le {n : ℕ} (hK : ∀ V ∈ K.faces, V.card ≤ n
 
 end EdgeSubdivisionPoint
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Stellar

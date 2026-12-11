@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LinearSystemBounds
-import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothLimits
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothLimits
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LinearSystemBounds
+
+public section
 
 noncomputable section
 
@@ -11,19 +15,6 @@ namespace DifferentialGeometry.Analysis.Calculus
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-
-private local instance derivativeNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] F) :=
-  inferInstance
-
-private local instance derivativeNormedSpace : NormedSpace ℝ (E →L[ℝ] F) :=
-  inferInstance
-
-private local instance hessianNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) :=
-  inferInstance
-
-private local instance hessianNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] F) :=
-  inferInstance
 
 theorem contDiffOn_and_continuousOn_spatial_iteratedFDeriv_Icc_of_hessian_eq
     {a b : ℝ} (hab : a < b) {U : Set E} (hU : IsOpen U)
@@ -48,7 +39,7 @@ theorem contDiffOn_and_continuousOn_spatial_iteratedFDeriv_Icc_of_hessian_eq
   have hfTime (x : E) (hx : x ∈ U) : ContinuousOn (fun t => f t x) (Icc a b) :=
     hf.comp (continuous_id.prodMk continuous_const).continuousOn
       (fun _ ht => ⟨ht, hx⟩)
-  apply CheegerGromovCompactness.contDiffOn_and_continuousOn_spatial_iteratedFDeriv_Icc
+  apply Compactness.contDiffOn_and_continuousOn_spatial_iteratedFDeriv_Icc
     hab hU f (fun x hx => (hfTime x hx).mono Ico_subset_Icc_self)
     (fun x hx => (hfTime x hx b ⟨hab.le, le_rfl⟩).mono Ico_subset_Icc_self) hfs
   intro r K hK hKU

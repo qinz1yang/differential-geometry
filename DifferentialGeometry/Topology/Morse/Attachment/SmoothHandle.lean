@@ -1,25 +1,30 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+module
 
-namespace DifferentialGeometry.Topology.Morse
+public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 
-open Manifold
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.Morse.Attachment
+
+open _root_.Manifold
 open DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Topology.Homotopy
 open DifferentialGeometry.Analysis.ODE
-open scoped _root_.Topology Manifold ContDiff
+open scoped _root_.Topology _root_.Manifold ContDiff
 
 noncomputable section
 
-namespace ManifoldCellAttachment
 
-open CellAttachment
+
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 noncomputable def sublevelCellAdjunctionHomotopyEquivUnderOfMorseChart {n : ℕ} {H : Type}
     [TopologicalSpace H] {M : Type} [TopologicalSpace M]
     [ChartedSpace H M] [T2Space M] (I : ModelWithCorners ℝ (MorseModel n) H) [I.Boundaryless]
     [IsManifold I (⊤ : WithTop ℕ∞) M] (f : M → ℝ) (hf : Continuous f)
     (c : ℝ) (k : ℕ) (hk : k ≤ n)
-    (data : MorseChart n k hk c I f)
+    (data : ManifoldHandle.MorseChart n k hk c I f)
     (g : M → ℝ) (hg : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) g)
     (hg_le : ∀ x : M, g x ≤ f x)
     (hlow : HomotopyEquivUnder
@@ -27,10 +32,10 @@ noncomputable def sublevelCellAdjunctionHomotopyEquivUnderOfMorseChart {n : ℕ}
       (Y := SublevelSpace g (c - data.ε))
       (Z := {x : M // x ∈ sublevel f (c - data.ε) ∪ data.χ '' (Set.range (fun z : ClosedCell k =>
         cellMap (Real.sqrt (2 * data.ε)) (z : EuclideanSpace ℝ (Fin k))))})
-      (toBase := sublevelInclusionLE hg_le (c - data.ε))
-      (fromBase := sublevelUnionInclusion (c - data.ε) (data.χ '' (Set.range (fun z : ClosedCell k =>
+      (toBase := ManifoldHandle.sublevelInclusionLE hg_le (c - data.ε))
+      (fromBase := ManifoldHandle.sublevelUnionInclusion (c - data.ε) (data.χ '' (Set.range (fun z : ClosedCell k =>
         cellMap (Real.sqrt (2 * data.ε)) (z : EuclideanSpace ℝ (Fin k)))))))
-    (hcell : cellImage hk c data = data.χ '' (Set.range (fun z : ClosedCell k =>
+    (hcell : ManifoldHandle.cellImage hk c data = data.χ '' (Set.range (fun z : ClosedCell k =>
       cellMap (Real.sqrt (2 * data.ε)) (z : EuclideanSpace ℝ (Fin k)))))
     (hunion_sub : ∀ x : M, x ∈ sublevel f (c - data.ε) ∪ data.χ '' (Set.range (fun z : ClosedCell k =>
       cellMap (Real.sqrt (2 * data.ε)) (z : EuclideanSpace ℝ (Fin k)))) → g x ≤ c - data.ε)
@@ -49,12 +54,12 @@ noncomputable def sublevelCellAdjunctionHomotopyEquivUnderOfMorseChart {n : ℕ}
       (NormedSpace.fromTangentSpace (g x)) ((mfderiv I 𝓘(ℝ, ℝ) g x) (v x)) ≤ 0) :
     HomotopyEquivUnder
       (X := SublevelSpace f (c - data.ε)) (Y := SublevelSpace f (c + data.ε))
-      (Z := CellAdjunctionSpace k (cellAttachingMap hk c data))
+      (Z := CellAdjunctionSpace k (ManifoldHandle.cellAttachingMap hk c data))
       (toBase := sublevelInclusion f (by linarith [data.epsilon_pos]))
-      (fromBase := ContinuousMap.mk (adjunctionLower (i := cellBoundaryInclusion k) (cellAttachingMap hk c data))
-        (continuous_adjunctionLower (i := cellBoundaryInclusion k) (cellAttachingMap hk c data))) := by
-  let E : Set M := cellImage hk c data
-  let φ : C(CellBoundary k, SublevelSpace f (c - data.ε)) := cellAttachingMap hk c data
+      (fromBase := ContinuousMap.mk (adjunctionLower (i := cellBoundaryInclusion k) (ManifoldHandle.cellAttachingMap hk c data))
+        (continuous_adjunctionLower (i := cellBoundaryInclusion k) (ManifoldHandle.cellAttachingMap hk c data))) := by
+  let E : Set M := ManifoldHandle.cellImage hk c data
+  let φ : C(CellBoundary k, SublevelSpace f (c - data.ε)) := ManifoldHandle.cellAttachingMap hk c data
   let U₀ : Set M := data.χ '' (Set.range (fun z : ClosedCell k =>
     cellMap (Real.sqrt (2 * data.ε)) (z : EuclideanSpace ℝ (Fin k))))
   let Z₀ : Type := {x : M // x ∈ sublevel f (c - data.ε) ∪ U₀}
@@ -154,19 +159,19 @@ noncomputable def sublevelCellAdjunctionHomotopyEquivUnderOfMorseChart {n : ℕ}
             exact hle)))
   let hset : sublevel f (c - data.ε) ∪ U₀ = sublevel f (c - data.ε) ∪ E := by
     simp [E, U₀, hcell]
-  let hcast : Z₀ ≃ₜ Z' := subtypeSetHomeomorph hset
+  let hcast : Z₀ ≃ₜ Z' := ManifoldHandle.subtypeSetHomeomorph hset
   let hAdj : CellAdjunctionSpace k φ ≃ₜ Z' := by
-    simpa [E, φ] using (cellAdjunctionSpaceHomeomorphLowerUnion (I := I) (hf := hf) (data := data))
+    simpa [E, φ] using (ManifoldHandle.cellAdjunctionSpaceHomeomorphLowerUnion (I := I) (hf := hf) (data := data))
   have hAdjLower : ∀ x : SublevelSpace f (c - data.ε),
       hAdj (adjunctionLower (i := cellBoundaryInclusion k) φ x) = ⟨x.1, Or.inl x.2⟩ := by
     intro x
     change adjunctionRealization (sublevel f (c - data.ε)) (cellBoundaryInclusion k)
-      (cellEmbedding hk c data)
-      (fun b : CellBoundary k => cellAttachingMap hk c data b) (by intro b; rfl)
-      (adjunctionLower (i := cellBoundaryInclusion k) (cellAttachingMap hk c data) x) =
+      (ManifoldHandle.cellEmbedding hk c data)
+      (fun b : CellBoundary k => ManifoldHandle.cellAttachingMap hk c data b) (by intro b; rfl)
+      (adjunctionLower (i := cellBoundaryInclusion k) (ManifoldHandle.cellAttachingMap hk c data) x) =
       ⟨x.1, Or.inl x.2⟩
     exact adjunctionRealization_lower (i := cellBoundaryInclusion k)
-      (c := cellEmbedding hk c data) (by intro b; rfl) x
+      (c := ManifoldHandle.cellEmbedding hk c data) (by intro b; rfl) x
   let toFun : C(SublevelSpace f (c + data.ε), CellAdjunctionSpace k φ) :=
     ContinuousMap.mk
       (fun y => hAdj.symm (hcast (hlow.toFun (flowRetract y))))
@@ -241,13 +246,13 @@ noncomputable def sublevelCellAdjunctionHomotopyEquivUnderOfMorseChart {n : ℕ}
       rcases hx with ⟨y, rfl⟩
       change intoUpper (hlow.leftInv (t, flowRetract (ι y))) =
         intoUpper ((hlow.invFun.comp hlow.toFun) (flowRetract (ι y)))
-      have hfr : flowRetract (ι y) = sublevelInclusionLE hg_le (c - data.ε) y := by
+      have hfr : flowRetract (ι y) = ManifoldHandle.sublevelInclusionLE hg_le (c - data.ε) y := by
         apply Subtype.ext
         change curveAt v hcomplete y.1 (T y.1) = y.1
         rw [hT_zero y.1 (by
           exact le_trans (hg_le y.1) (by change f y.1 ≤ c - data.ε; exact y.2)),
           curveAt_zero v hcomplete y.1]
-      have hz : flowRetract (ι y) ∈ Set.range (sublevelInclusionLE hg_le (c - data.ε)) := by
+      have hz : flowRetract (ι y) ∈ Set.range (ManifoldHandle.sublevelInclusionLE hg_le (c - data.ε)) := by
         rw [hfr]
         exact Set.mem_range.mpr ⟨y, rfl⟩
       exact congrArg intoUpper (hlow.leftInv.prop t (flowRetract (ι y)) hz)
@@ -307,13 +312,13 @@ noncomputable def sublevelCellAdjunctionHomotopyEquivUnderOfMorseChart {n : ℕ}
       rcases hz with ⟨x, rfl⟩
       change hAdj.symm (hcast (hlow.rightInv (t, hcast.symm (hAdj (j x))))) =
         hAdj.symm (hcast (hlow.toFun (flowRetract (intoUpper (hlow.invFun (hcast.symm (hAdj (j x))))))))
-      have hz₀ : hcast.symm (hAdj (j x)) = sublevelUnionInclusion (c - data.ε) U₀ x := by
+      have hz₀ : hcast.symm (hAdj (j x)) = ManifoldHandle.sublevelUnionInclusion (c - data.ε) U₀ x := by
         apply Subtype.ext
         change (hAdj (j x)).1 = x.1
         simpa [j] using congrArg Subtype.val (hAdjLower x)
       have hrel : hlow.rightInv (t, hcast.symm (hAdj (j x))) =
           (hlow.toFun.comp hlow.invFun) (hcast.symm (hAdj (j x))) := by
-        have hmem : hcast.symm (hAdj (j x)) ∈ Set.range (sublevelUnionInclusion (c - data.ε) U₀) := by
+        have hmem : hcast.symm (hAdj (j x)) ∈ Set.range (ManifoldHandle.sublevelUnionInclusion (c - data.ε) U₀) := by
           rw [hz₀]
           exact Set.mem_range.mpr ⟨x, rfl⟩
         exact hlow.rightInv.prop t (hcast.symm (hAdj (j x))) hmem
@@ -340,15 +345,15 @@ noncomputable def sublevelCellAdjunctionHomotopyEquivUnderOfMorseChart {n : ℕ}
         ext x
         calc
           toFun (ι x) = hAdj.symm (hcast (hlow.toFun (flowRetract (ι x)))) := rfl
-          _ = hAdj.symm (hcast (hlow.toFun (sublevelInclusionLE hg_le (c - data.ε) x))) := by
+          _ = hAdj.symm (hcast (hlow.toFun (ManifoldHandle.sublevelInclusionLE hg_le (c - data.ε) x))) := by
             exact congrArg (fun w => hAdj.symm (hcast (hlow.toFun w))) (by
               apply Subtype.ext
-              dsimp [flowRetract, sublevelInclusionLE, ι]
+              dsimp [flowRetract, ManifoldHandle.sublevelInclusionLE, ι]
               change curveAt v hcomplete x.1 (T x.1) = x.1
               rw [hT_zero x.1 (by
                 exact le_trans (hg_le x.1) (by change f x.1 ≤ c - data.ε; exact x.2)),
                 curveAt_zero v hcomplete x.1])
-          _ = hAdj.symm (hcast (sublevelUnionInclusion (c - data.ε) U₀ x)) := by
+          _ = hAdj.symm (hcast (ManifoldHandle.sublevelUnionInclusion (c - data.ε) U₀ x)) := by
             exact congrArg (fun w => hAdj.symm (hcast w)) (hlow.map_toBase_apply x)
           _ = hAdj.symm (⟨x.1, Or.inl x.2⟩ : Z') := by
             exact congrArg hAdj.symm (by
@@ -367,11 +372,11 @@ noncomputable def sublevelCellAdjunctionHomotopyEquivUnderOfMorseChart {n : ℕ}
             invFun (j x) = intoUpper (hlow.invFun (hcast.symm (hAdj (j x)))) := rfl
             _ = intoUpper (hlow.invFun (hcast.symm (⟨x.1, Or.inl x.2⟩ : Z'))) := by
               exact congrArg (fun w => intoUpper (hlow.invFun (hcast.symm w))) (hAdjLower x)
-            _ = intoUpper (hlow.invFun (sublevelUnionInclusion (c - data.ε) U₀ x)) := by
+            _ = intoUpper (hlow.invFun (ManifoldHandle.sublevelUnionInclusion (c - data.ε) U₀ x)) := by
               exact congrArg (fun w => intoUpper (hlow.invFun w)) (by
                 apply Subtype.ext
                 rfl)
-            _ = intoUpper (sublevelInclusionLE hg_le (c - data.ε) x) := by
+            _ = intoUpper (ManifoldHandle.sublevelInclusionLE hg_le (c - data.ε) x) := by
               exact congrArg intoUpper (hlow.map_fromBase_apply x)
             _ = ι x := by
               exact Subtype.ext (by rfl))
@@ -474,16 +479,16 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
                   ∀ p : AttachingRegion k (m + 1 - k), (φ₀ p).1 = (φ p).1) ∧
             @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
               (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
-              (morseAttachedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr) _
-              (morseAttachedChartedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr) ∧
+              (ManifoldHandle.morseAttachedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr) _
+              (ManifoldHandle.morseAttachedChartedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr) ∧
             ∃ Ψ : @Diffeomorph ℝ _ (MorseModel (m + 1)) _ _ (MorseModel (m + 1)) _ _
               (MorseHalfSpace m) _ (MorseHalfSpace m) _ (morseModelWithCornersHalfSpace m)
               (morseModelWithCornersHalfSpace m)
-              (morseAttachedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr) _
-              (morseAttachedChartedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr)
-              (morseUpperSublevel hk c r) _ (morseUpperChartedSpace hk c r hr)
+              (ManifoldHandle.morseAttachedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr) _
+              (ManifoldHandle.morseAttachedChartedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr)
+              (ManifoldHandle.morseUpperSublevel hk c r) _ (ManifoldHandle.morseUpperChartedSpace hk c r hr)
               (⊤ : ℕ∞),
-              morseAttachedDiffeomorphRelative hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr
+              ManifoldHandle.morseAttachedDiffeomorphRelative hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr
                 (Ψ := Ψ) ∧
             ∃ φc : C(CellBoundary k, SublevelSpace f (c - ε)),
                 Nonempty (HomotopyEquivUnder
@@ -505,11 +510,11 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
     exact lt_min ha (lt_min (sq_pos_of_pos hRpos) (sq_pos_of_pos hR'pos))
   have hε₀ : 0 < ε₀ := by
     dsimp [ε₀]
-    positivity
+    exact div_pos hminpos (by norm_num)
   have hδ₀ : 0 < δ₀ := by
     dsimp [δ₀]
     have hsqrt : 0 < Real.sqrt ε₀ := Real.sqrt_pos.2 hε₀
-    nlinarith
+    exact div_pos hsqrt (by norm_num)
   have hεa : ε₀ ≤ a := by
     dsimp [ε₀]
     have h1 : min a (min (R ^ 2) (R' ^ 2)) / 16 ≤ min a (min (R ^ 2) (R' ^ 2)) := by
@@ -521,6 +526,17 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
     have hdiv : min a (min (R ^ 2) (R' ^ 2)) / 16 ≤ min (R ^ 2) (R' ^ 2) / 16 := by
       exact div_le_div_of_nonneg_right hle (by norm_num : (0 : ℝ) ≤ 16)
     exact hdiv
+  have hεR2 : ε₀ ≤ R ^ 2 / 16 :=
+    le_trans hεmin (div_le_div_of_nonneg_right (min_le_left (R ^ 2) (R' ^ 2))
+      (by norm_num : (0 : ℝ) ≤ 16))
+  have hεR'2 : ε₀ ≤ R' ^ 2 / 16 :=
+    le_trans hεmin (div_le_div_of_nonneg_right (min_le_right (R ^ 2) (R' ^ 2))
+      (by norm_num : (0 : ℝ) ≤ 16))
+  have hbound : 4 * ε₀ + 9 * (ε₀ / 16) / 4 ≤
+      265 * (min (R ^ 2) (R' ^ 2) / 16) / 64 := by
+    linarith only [hεmin]
+  have hR2pos : 0 < R ^ 2 := sq_pos_of_pos hRpos
+  have hR'2pos : 0 < R' ^ 2 := sq_pos_of_pos hR'pos
   have hsqδ : δ₀ ^ 2 = ε₀ / 16 := by
     dsimp [δ₀]
     rw [div_pow]
@@ -528,169 +544,136 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
     ring
   have hR' : 4 * ε₀ + 9 * δ₀ ^ 2 / 4 < R ^ 2 := by
     rw [hsqδ]
-    have hbound : 4 * ε₀ + 9 * (ε₀ / 16) / 4 ≤ 265 * (min (R ^ 2) (R' ^ 2) / 16) / 64 := by
-      nlinarith [hεmin]
     have h265 : 265 * (min (R ^ 2) (R' ^ 2) / 16) / 64 < R ^ 2 := by
       have h1 : min (R ^ 2) (R' ^ 2) ≤ R ^ 2 := min_le_left (R ^ 2) (R' ^ 2)
-      nlinarith [h1, sq_pos_of_pos hRpos]
+      linarith only [h1, hR2pos]
     exact lt_of_le_of_lt hbound h265
   have hΦr : 4 * ε₀ + 9 * δ₀ ^ 2 / 4 < R' ^ 2 := by
     rw [hsqδ]
-    have hbound : 4 * ε₀ + 9 * (ε₀ / 16) / 4 ≤ 265 * (min (R ^ 2) (R' ^ 2) / 16) / 64 := by
-      nlinarith [hεmin]
     have h265 : 265 * (min (R ^ 2) (R' ^ 2) / 16) / 64 < R' ^ 2 := by
       have h1 : min (R ^ 2) (R' ^ 2) ≤ R' ^ 2 := min_le_right (R ^ 2) (R' ^ 2)
-      nlinarith [h1, sq_pos_of_pos hR'pos]
+      linarith only [h1, hR'2pos]
     exact lt_of_le_of_lt hbound h265
   have hδε : 9 * δ₀ ^ 2 < 4 * ε₀ := by
     rw [hsqδ]
-    nlinarith [hε₀]
+    linarith only [hε₀]
   have hεR : Real.sqrt (2 * ε₀) ≤ R := by
     have hsq : (Real.sqrt (2 * ε₀)) ^ 2 ≤ R ^ 2 := by
-      rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε₀)]
-      have hle : 2 * ε₀ ≤ R ^ 2 := by
-        have h1 : ε₀ ≤ R ^ 2 / 16 := le_trans hεmin (by
-          have hle' := min_le_left (R ^ 2) (R' ^ 2)
-          nlinarith)
-        nlinarith [h1]
-      nlinarith [hle]
+      rw [Real.sq_sqrt (le_of_lt (mul_pos (by norm_num : (0 : ℝ) < 2) hε₀))]
+      have hle : 2 * ε₀ ≤ R ^ 2 := by linarith only [hεR2, hR2pos]
+      exact hle
     have hnonneg : 0 ≤ Real.sqrt (2 * ε₀) := Real.sqrt_nonneg _
     have habs := sq_le_sq.mp hsq
     rwa [abs_of_nonneg hnonneg, abs_of_nonneg (le_of_lt hRpos)] at habs
-  let g : M → ℝ := morseModifiedFunction (M := M) hk c ε₀ δ₀ R χ f
+  let g : M → ℝ := ManifoldHandle.morseModifiedFunction (M := M) hk c ε₀ δ₀ R χ f
   have hgmd : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) g := by
     dsimp [g]
-    exact contMDiff_morseModifiedFunction (H := H) (M := M) hk c ε₀ δ₀ R R' hε₀ hδ₀
+    exact ManifoldHandle.contMDiff_morseModifiedFunction (H := H) (M := M) hk c ε₀ δ₀ R R' hε₀ hδ₀
       hR' hΦr hRpos hR'pos I f hf χ hnorm hχsource hχsymmOn
   have hg : Continuous g := hgmd.continuous
   have hg_le : ∀ x : M, g x ≤ f x := by
     intro x
     dsimp [g]
-    exact morseModifiedFunction_le_f (M := M) hk c ε₀ δ₀ R hε₀ χ f hnorm x
+    exact ManifoldHandle.morseModifiedFunction_le_f (M := M) hk c ε₀ δ₀ R hε₀ χ f hnorm x
   have hgup : {x : M | g x ≤ c + ε₀} = sublevel f (c + ε₀) := by
     dsimp [g]
-    exact sublevel_upper_identity_morseModifiedFunction (M := M) hk c ε₀ δ₀ R hε₀ hδ₀
+    exact ManifoldHandle.sublevel_upper_identity_morseModifiedFunction (M := M) hk c ε₀ δ₀ R hε₀ hδ₀
       hδε χ f hnorm
   have hcompactG : IsCompact (g ⁻¹' Set.Icc (c - ε₀) (c + ε₀)) := by
     dsimp [g]
-    exact isCompact_strip_morseModifiedFunction (M := M) hk c ε₀ δ₀ R a hε₀ hδ₀ hδε hεa
+    exact ManifoldHandle.isCompact_strip_morseModifiedFunction (M := M) hk c ε₀ δ₀ R a hε₀ hδ₀ hδε hεa
       χ f hf.continuous hnorm hg hcompact
   have hregularG : ∀ x : M, x ∈ g ⁻¹' Set.Icc (c - ε₀) (c + ε₀) →
       ¬ IsCriticalPointAt I g x := by
     intro x hx
     dsimp [g] at hx ⊢
-    exact no_critical_point_morseModifiedFunction (H := H) (M := M) hk c ε₀ δ₀ R R' a hε₀ hδ₀ hδε
+    exact ManifoldHandle.no_critical_point_morseModifiedFunction (H := H) (M := M) hk c ε₀ δ₀ R R' a hε₀ hδ₀ hδε
       hR' hΦr hRpos hR'pos hεa I f p χ hχ0val hnorm hχsource hχsymmOn hχon hunique hx
-  have hreg_low : ∀ x : M, g x = c - ε₀ → ¬ IsCriticalPointAt I g x := by
-    intro x hx
-    exact hregularG x (by
-      change g x ∈ Set.Icc (c - ε₀) (c + ε₀)
-      exact ⟨le_of_eq hx.symm, by linarith⟩)
-  have hreg_up : ∀ x : M, g x = c + ε₀ → ¬ IsCriticalPointAt I g x := by
-    intro x hx
-    exact hregularG x (by
-      change g x ∈ Set.Icc (c - ε₀) (c + ε₀)
-      exact ⟨by linarith, le_of_eq hx⟩)
-  rcases no_critical_value_transport (I := I) (f := g) hgmd (by linarith : c - ε₀ ≤ c + ε₀)
-      hcompactG hregularG with
-    ⟨v, Φ, hv, hsupp, hdfOn, hrate, ⟨hcomplete, htransport, htie⟩,
-      hbnd, hstrict, hbnd', hstrict'⟩
-  have hdiff : Nonempty (@Diffeomorph ℝ _ (MorseModel (m + 1)) _ _ (MorseModel (m + 1)) _ _
-      (MorseHalfSpace m) _ (MorseHalfSpace m) _ (morseModelWithCornersHalfSpace m)
-      (morseModelWithCornersHalfSpace m)
-      (SublevelSpace g (c - ε₀)) _ (manifoldSublevelChartedSpace I g (c - ε₀) hgmd hreg_low)
-      (SublevelSpace g (c + ε₀)) _ (manifoldSublevelChartedSpace I g (c + ε₀) hgmd hreg_up)
-      (⊤ : ℕ∞)) :=
-    sublevelTransport_diffeomorph_of_setImage (I := I) g g (c - ε₀) (c + ε₀) hgmd hgmd
-      hreg_low hreg_up Φ htransport hbnd hstrict hbnd' hstrict'
-  rcases hdiff with ⟨Θ⟩
+  obtain ⟨v, Φ, hv, hsupp, hdfOn, hrate, hrest⟩ :=
+    no_critical_value_transport (I := I) (f := g) hgmd (by linarith only [hε₀] : c - ε₀ ≤ c + ε₀)
+      hcompactG hregularG
+  obtain ⟨hcomplete, htransport, htie⟩ := hrest.1
   let r₀ : ℝ := Real.sqrt (2 * ε₀)
   let δ₁ : ℝ := 3 * ε₀ / 2
   have hr₀ : r₀ ≠ 0 := by
     dsimp [r₀]
-    exact ne_of_gt (Real.sqrt_pos.2 (by positivity : 0 < 2 * ε₀))
+    exact ne_of_gt (Real.sqrt_pos.2 (mul_pos (by norm_num : (0 : ℝ) < 2) hε₀))
   have hr₀sq : r₀ ^ 2 = 2 * ε₀ := by
     dsimp [r₀]
-    rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε₀)]
+    rw [Real.sq_sqrt (le_of_lt (mul_pos (by norm_num : (0 : ℝ) < 2) hε₀))]
   have hδ₁₀ : 0 < δ₁ := by
     dsimp [δ₁]
-    positivity
+    exact div_pos (mul_pos (by norm_num : (0 : ℝ) < 3) hε₀) (by norm_num : (0 : ℝ) < 2)
   have hδ₁r : δ₁ < r₀ ^ 2 := by
     rw [hr₀sq]
     dsimp [δ₁]
-    nlinarith [hε₀]
+    linarith only [hε₀]
   have hεr₀ : Real.sqrt (2 * ε₀ + 2 * r₀ ^ 2) ≤ R := by
     rw [hr₀sq]
     have hsix : 2 * ε₀ + 2 * (2 * ε₀) = 6 * ε₀ := by ring
     rw [hsix]
     have hsq : (Real.sqrt (6 * ε₀)) ^ 2 ≤ R ^ 2 := by
-      rw [Real.sq_sqrt (by positivity : 0 ≤ 6 * ε₀)]
-      have h1 : ε₀ ≤ R ^ 2 / 16 := le_trans hεmin (by
-        have hle' := min_le_left (R ^ 2) (R' ^ 2)
-        nlinarith)
-      nlinarith [h1]
+      rw [Real.sq_sqrt (le_of_lt (mul_pos (by norm_num : (0 : ℝ) < 6) hε₀))]
+      linarith only [hεR2, hR2pos]
     exact le_of_sq_le_sq hsq (le_of_lt hRpos)
-  let data : MorseChart (m + 1) k hk c I f :=
+  let data : ManifoldHandle.MorseChart (m + 1) k hk c I f :=
     { p := p, R := R, smoothRadius := R', ε := ε₀, χ := χ, map_zero := hχ0val,
       radius_pos := hRpos, smoothRadius_pos := hR'pos, epsilon_pos := hε₀,
       sqrt_two_epsilon_le_radius := hεR, normalForm_on := hnorm,
       closedBall_subset_source := hχsource, contMDiffOn := hχon,
       symm_contMDiffOn := hχsymmOn }
   let φ : AttachingRegion k (m + 1 - k) → SublevelSpace f (c - ε₀) :=
-    fun p => ⟨(cocoreAttachingEmbedding hk c ε₀ r₀ data hε₀ hεr₀ p).1,
-      le_of_eq (cocoreAttachingEmbedding_value hk c ε₀ r₀ data hε₀ hεr₀ p)⟩
+    fun p => ⟨(ManifoldHandle.cocoreAttachingEmbedding hk c ε₀ r₀ data hε₀ hεr₀ p).1,
+      le_of_eq (ManifoldHandle.cocoreAttachingEmbedding_value hk c ε₀ r₀ data hε₀ hεr₀ p)⟩
   have hφ_boundary : ∀ p : AttachingRegion k (m + 1 - k), f (φ p).1 = c - ε₀ := by
     intro p
     dsimp [φ]
-    exact cocoreAttachingEmbedding_value hk c ε₀ r₀ data hε₀ hεr₀ p
+    exact ManifoldHandle.cocoreAttachingEmbedding_value hk c ε₀ r₀ data hε₀ hεr₀ p
   have hφ_inj : Function.Injective φ := by
     intro p q h
-    have h' : (cocoreAttachingEmbedding hk c ε₀ r₀ data hε₀ hεr₀ p).1 =
-        (cocoreAttachingEmbedding hk c ε₀ r₀ data hε₀ hεr₀ q).1 := by
+    have h' : (ManifoldHandle.cocoreAttachingEmbedding hk c ε₀ r₀ data hε₀ hεr₀ p).1 =
+        (ManifoldHandle.cocoreAttachingEmbedding hk c ε₀ r₀ data hε₀ hεr₀ q).1 := by
       change (φ p).1 = (φ q).1
       exact congrArg Subtype.val h
-    exact cocoreAttachingEmbedding_injective hk c ε₀ r₀ data hε₀ hr₀ hεr₀
+    exact ManifoldHandle.cocoreAttachingEmbedding_injective hk c ε₀ r₀ data hε₀ hr₀ hεr₀
       (Subtype.ext h')
   have hcontModel : Continuous (fun p : AttachingRegion k (m + 1 - k) =>
-      (cocoreModelPoint hk ε₀ r₀ p : MorseModel (m + 1))) := by
-    have hrew : (fun p : AttachingRegion k (m + 1 - k) =>
-        (cocoreModelPoint hk ε₀ r₀ p : MorseModel (m + 1))) =
-        fun p : AttachingRegion k (m + 1 - k) =>
-          recombine hk
-            ((Real.sqrt (2 * ε₀ + r₀ ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2)) •
-              (p.1 : EuclideanSpace ℝ (Fin k)))
-            (r₀ • (p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))) := by
-      funext p
-      dsimp [cocoreModelPoint]
-      rw [negPart_cellMap_smul hk]
-    rw [hrew]
-    have hpair : Continuous (fun p : AttachingRegion k (m + 1 - k) =>
-        ((Real.sqrt (2 * ε₀ + r₀ ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2)) •
-          (p.1 : EuclideanSpace ℝ (Fin k)),
-         r₀ • (p.2 : EuclideanSpace ℝ (Fin (m + 1 - k))))) := by
-      fun_prop
-    exact continuous_recombine hk |>.comp hpair
+      (ManifoldHandle.cocoreModelPoint hk ε₀ r₀ p : MorseModel (m + 1))) := by
+    have hu : Continuous (fun p : AttachingRegion k (m + 1 - k) =>
+        (p.1 : EuclideanSpace ℝ (Fin k))) :=
+      continuous_subtype_val.comp continuous_fst
+    have hv : Continuous (fun p : AttachingRegion k (m + 1 - k) =>
+        (p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))) :=
+      continuous_subtype_val.comp continuous_snd
+    have hs : Continuous (fun p : AttachingRegion k (m + 1 - k) =>
+        Real.sqrt (2 * ε₀ + r₀ ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2)) :=
+      Real.continuous_sqrt.comp
+        ((continuous_const (y := 2 * ε₀)).add ((continuous_const (y := r₀ ^ 2)).mul (hv.norm.pow 2)))
+    have hp : Continuous (fun p : AttachingRegion k (m + 1 - k) =>
+        (Real.sqrt (2 * ε₀ + r₀ ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2) •
+          (p.1 : EuclideanSpace ℝ (Fin k)), r₀ • (p.2 : EuclideanSpace ℝ (Fin (m + 1 - k))))) :=
+      (hs.smul hu).prodMk ((continuous_const (y := r₀)).smul hv)
+    dsimp [ManifoldHandle.cocoreModelPoint]
+    simp only [negPart_cellMap_smul]
+    exact (continuous_recombine hk).comp hp
   have hφ_cont : Continuous φ := by
     have hχon : ContinuousOn χ (Set.range (fun p : AttachingRegion k (m + 1 - k) =>
-        cocoreModelPoint hk ε₀ r₀ p)) := by
-      refine χ.continuousOn_toFun.mono ?_
-      intro y hy
-      rcases hy with ⟨p, hp⟩
-      rw [← hp]
-      exact data.closedBall_subset_source (cocoreModelPoint hk ε₀ r₀ p)
-        (le_trans (cocoreModelPoint_norm_le hk ε₀ r₀ (le_of_lt hε₀) p) hεr₀)
+        ManifoldHandle.cocoreModelPoint hk ε₀ r₀ p)) :=
+      χ.continuousOn_toFun.mono (Set.range_subset_iff.mpr fun p =>
+        data.closedBall_subset_source (ManifoldHandle.cocoreModelPoint hk ε₀ r₀ p)
+          (le_trans (ManifoldHandle.cocoreModelPoint_norm_le hk ε₀ r₀ (le_of_lt hε₀) p) hεr₀))
     have hmap : Set.MapsTo (fun p : AttachingRegion k (m + 1 - k) =>
-        cocoreModelPoint hk ε₀ r₀ p) Set.univ
-        (Set.range (fun p : AttachingRegion k (m + 1 - k) => cocoreModelPoint hk ε₀ r₀ p)) := by
+        ManifoldHandle.cocoreModelPoint hk ε₀ r₀ p) Set.univ
+        (Set.range (fun p : AttachingRegion k (m + 1 - k) => ManifoldHandle.cocoreModelPoint hk ε₀ r₀ p)) := by
       intro p hp
       exact Set.mem_range_self p
     have hmain : Continuous (fun p : AttachingRegion k (m + 1 - k) =>
-        data.χ (cocoreModelPoint hk ε₀ r₀ p)) := by
+        data.χ (ManifoldHandle.cocoreModelPoint hk ε₀ r₀ p)) := by
       have hstep := ContinuousOn.comp' hχon hcontModel.continuousOn hmap
       exact (continuousOn_univ.mp hstep)
     exact Continuous.subtype_mk hmain (by
       intro p
-      exact le_of_eq (cocoreAttachingEmbedding_value hk c ε₀ r₀ data hε₀ hεr₀ p))
+      exact le_of_eq (ManifoldHandle.cocoreAttachingEmbedding_value hk c ε₀ r₀ data hε₀ hεr₀ p))
   have hφ_closed : Topology.IsClosedEmbedding φ := by
     let : CompactSpace (AttachingRegion k (m + 1 - k)) := inferInstance
     let : T2Space (SublevelSpace f (c - ε₀)) := inferInstance
@@ -698,30 +681,30 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
   let Ψ : @Diffeomorph ℝ _ (MorseModel (m + 1)) _ _ (MorseModel (m + 1)) _ _
       (MorseHalfSpace m) _ (MorseHalfSpace m) _ (morseModelWithCornersHalfSpace m)
       (morseModelWithCornersHalfSpace m)
-      (morseAttachedSpace hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀) _
-      (morseAttachedChartedSpace hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀)
-      (morseUpperSublevel hk c r₀) _ (morseUpperChartedSpace hk c r₀ hr₀)
+      (ManifoldHandle.morseAttachedSpace hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀) _
+      (ManifoldHandle.morseAttachedChartedSpace hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀)
+      (ManifoldHandle.morseUpperSublevel hk c r₀) _ (ManifoldHandle.morseUpperChartedSpace hk c r₀ hr₀)
       (⊤ : ℕ∞) :=
-    morseAttachedDiffeomorphUpper hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀
-  have hrelative : morseAttachedDiffeomorphRelative hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀
+    ManifoldHandle.morseAttachedDiffeomorphUpper hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀
+  have hrelative : ManifoldHandle.morseAttachedDiffeomorphRelative hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀
       (Ψ := Ψ) := by
-    dsimp [morseAttachedDiffeomorphRelative]
+    dsimp [ManifoldHandle.morseAttachedDiffeomorphRelative]
     constructor
     · intro a
-      change morseAttachedToUpper hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀
+      change ManifoldHandle.morseAttachedToUpper hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀
         (DifferentialGeometry.Topology.adjunctionCell
-          (i := fun a : morseLowerSublevel hk c ε₀ => a)
-          (morseHandleGlueMap hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀) a) =
-        (⟨a.1, morseLowerSublevel_mem_upper hk c ε₀ r₀ (le_of_lt hε₀) a⟩ :
-          morseUpperSublevel hk c r₀)
-      exact morseAttachedToUpper_lower hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀ a
+          (i := fun a : ManifoldHandle.morseLowerSublevel hk c ε₀ => a)
+          (ManifoldHandle.morseHandleGlueMap hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀) a) =
+        (⟨a.1, ManifoldHandle.morseLowerSublevel_mem_upper hk c ε₀ r₀ (le_of_lt hε₀) a⟩ :
+          ManifoldHandle.morseUpperSublevel hk c r₀)
+      exact ManifoldHandle.morseAttachedToUpper_lower hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀ a
     · intro p
-      change morseAttachedToUpper hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀
-        (morseHandleEmbeddingAttached hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀ p) =
-        (⟨CellAttachment.modelHandleMap hk ε₀ r₀ p,
-          CellAttachment.modelHandleMap_mem_upper hk c ε₀ r₀ (le_of_lt hε₀) p⟩ :
-          morseUpperSublevel hk c r₀)
-      exact morseAttachedToUpper_handleEmbedding hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀ p
+      change ManifoldHandle.morseAttachedToUpper hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀
+        (ManifoldHandle.morseHandleEmbeddingAttached hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀ p) =
+        (⟨Attachment.modelHandleMap hk ε₀ r₀ p,
+          Attachment.modelHandleMap_mem_upper hk c ε₀ r₀ (le_of_lt hε₀) p⟩ :
+          ManifoldHandle.morseUpperSublevel hk c r₀)
+      exact ManifoldHandle.morseAttachedToUpper_handleEmbedding hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀ p
   have hmin : ∃ m : ℝ, ∀ x ∈ tsupport v, m ≤ g x := by
     by_cases hS : (tsupport v).Nonempty
     · rcases hsupp.exists_isMinOn hS hg.continuousOn with ⟨x₀, hx₀, hmin⟩
@@ -732,7 +715,7 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
   have hηpos : 0 < η := by
     have h : 0 ≤ max (c - ε₀ - m) 0 := le_max_right (c - ε₀ - m) 0
     dsimp [η]
-    linarith
+    linarith only [h]
   have hηmain : ∀ x : M, g x ≤ c - ε₀ - η → Φ.toEquiv x = x := by
     intro x hx
     have hnot : x ∉ tsupport v := by
@@ -740,15 +723,8 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
       have hle : m ≤ g x := hgm x hxv
       have hlt : c - ε₀ - η < m := by
         dsimp [η]
-        by_cases hm : c - ε₀ - m ≤ 0
-        · have hmax : max (c - ε₀ - m) 0 = 0 := by
-            rw [max_eq_right hm]
-          rw [hmax]
-          linarith
-        · have hmax : max (c - ε₀ - m) 0 = c - ε₀ - m := by
-            rw [max_eq_left (le_of_not_ge hm)]
-          rw [hmax]
-          linarith
+        have hmax : c - ε₀ - m ≤ max (c - ε₀ - m) 0 := le_max_left _ _
+        linarith only [hmax]
       exact (not_lt_of_ge hle) (lt_of_le_of_lt hx hlt)
     have hflow : curveAt v hcomplete x ((c - ε₀) - (c + ε₀)) = x := by
       exact curveAt_eq_self_of_not_mem_tsupport v hv hcomplete hnot _
@@ -758,12 +734,12 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
       (Y := SublevelSpace g (c - ε₀))
       (Z := {x : M // x ∈ sublevel f (c - ε₀) ∪ χ '' (Set.range (fun z : ClosedCell k =>
         cellMap (Real.sqrt (2 * ε₀)) (z : EuclideanSpace ℝ (Fin k))))})
-      (toBase := sublevelInclusionLE hg_le (c - ε₀))
-      (fromBase := sublevelUnionInclusion (c - ε₀) (χ '' (Set.range (fun z : ClosedCell k =>
+      (toBase := ManifoldHandle.sublevelInclusionLE hg_le (c - ε₀))
+      (fromBase := ManifoldHandle.sublevelUnionInclusion (c - ε₀) (χ '' (Set.range (fun z : ClosedCell k =>
         cellMap (Real.sqrt (2 * ε₀)) (z : EuclideanSpace ℝ (Fin k)))))) :=
-    morseModifiedLowerSublevelHomotopyEquivUnder (M := M) hk c ε₀ δ₀ R hε₀ hδ₀ hR'
+    ManifoldHandle.morseModifiedLowerSublevelHomotopyEquivUnder (M := M) hk c ε₀ δ₀ R hε₀ hδ₀ hR'
       hεR χ f hg hnorm hχsource
-  have hcell : cellImage hk c data = χ '' (Set.range (fun z : ClosedCell k =>
+  have hcell : ManifoldHandle.cellImage hk c data = χ '' (Set.range (fun z : ClosedCell k =>
       cellMap (Real.sqrt (2 * ε₀)) (z : EuclideanSpace ℝ (Fin k)))) := by
     change Set.range (fun z : ClosedCell k =>
         χ (cellMap (Real.sqrt (2 * ε₀)) (z : EuclideanSpace ℝ (Fin k)))) =
@@ -775,7 +751,7 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
       cellMap (Real.sqrt (2 * ε₀)) (z : EuclideanSpace ℝ (Fin k)))) → g x ≤ c - ε₀ := by
     intro x hx
     dsimp [g]
-    exact lowerUnionCellImage_subset_modifiedSublevel (M := M) hk c ε₀ δ₀ R hε₀ hδ₀ hεR
+    exact ManifoldHandle.lowerUnionCellImage_subset_modifiedSublevel (M := M) hk c ε₀ δ₀ R hε₀ hδ₀ hεR
       χ f hnorm hχsource hx
   have hlow_invFun_val : ∀ z : {x : M // x ∈ sublevel f (c - ε₀) ∪ χ '' (Set.range (fun z : ClosedCell k =>
       cellMap (Real.sqrt (2 * ε₀)) (z : EuclideanSpace ℝ (Fin k))))}, (hlow0.invFun z).1 = z.1 := by
@@ -783,11 +759,11 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
     rfl
   have hcelladj : Nonempty (HomotopyEquivUnder
       (X := SublevelSpace f (c - ε₀)) (Y := SublevelSpace f (c + ε₀))
-      (Z := CellAdjunctionSpace k (cellAttachingMap hk c data))
-      (toBase := sublevelInclusion f (by linarith [hε₀]))
+      (Z := CellAdjunctionSpace k (ManifoldHandle.cellAttachingMap hk c data))
+      (toBase := sublevelInclusion f (by linarith only [hε₀]))
       (fromBase := ContinuousMap.mk (adjunctionLower (i := cellBoundaryInclusion k)
-        (cellAttachingMap hk c data))
-        (continuous_adjunctionLower (i := cellBoundaryInclusion k) (cellAttachingMap hk c data)))) :=
+        (ManifoldHandle.cellAttachingMap hk c data))
+        (continuous_adjunctionLower (i := cellBoundaryInclusion k) (ManifoldHandle.cellAttachingMap hk c data)))) :=
     ⟨sublevelCellAdjunctionHomotopyEquivUnderOfMorseChart (I := I) (hf := hf.continuous)
       (f := f) (c := c) (k := k) (hk := hk) (data := data) (g := g) hgmd hg_le hlow0 hcell hunion_sub
       hlow_invFun_val hgup v hv hsupp hdfOn hrate⟩
@@ -802,11 +778,8 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
         have hsix : 2 * ε₀ + 2 * (2 * ε₀) = 6 * ε₀ := by ring
         rw [hsix]
         have hsq : (Real.sqrt (6 * ε₀)) ^ 2 < data.smoothRadius ^ 2 := by
-          rw [Real.sq_sqrt (by positivity : 0 ≤ 6 * ε₀)]
-          have h1 : ε₀ ≤ R' ^ 2 / 16 := le_trans hεmin (by
-            have hle' := min_le_right (R ^ 2) (R' ^ 2)
-            nlinarith)
-          nlinarith [h1, sq_pos_of_pos hR'pos]
+          rw [Real.sq_sqrt (le_of_lt (mul_pos (by norm_num : (0 : ℝ) < 6) hε₀))]
+          linarith only [hεR'2, hR'2pos]
         have hlt : |Real.sqrt (6 * ε₀)| < data.smoothRadius :=
           abs_lt_of_sq_lt_sq hsq (le_of_lt hR'pos)
         have hnonneg : 0 ≤ Real.sqrt (6 * ε₀) := Real.sqrt_nonneg _
@@ -815,20 +788,21 @@ private theorem morse_smooth_handle_attachment_relative {m : ℕ} {H : Type} [To
         intro x hx
         rcases hunique x (by
           rw [hx]
-          constructor <;> linarith [hεa]) with hxp | hcrit
+          constructor <;> linarith only [hεa, hε₀]) with hxp | hcrit
         · exfalso
           have hc' : f x = c := by rw [hxp, hfp]
-          linarith
+          have hsub : c - ε₀ = c := hx.symm.trans hc'
+          exact (ne_of_gt hε₀) (sub_eq_self.mp hsub)
         · exact hcrit
-      rcases morse_smooth_handle_attachment_cell hk c ε₀ r₀ I f data hε₀ hr₀ hεr₀ hεr₀'
+      rcases ManifoldHandle.morse_smooth_handle_attachment_cell hk c ε₀ r₀ I f data hε₀ hr₀ hεr₀ hεr₀'
         hf hreg_f with
         ⟨φ₀, hφ₀md, hφ₀cl, hφ₀rel⟩
       exact ⟨hreg_f, φ₀, hφ₀md, hφ₀cl, fun p => by
         have hrel := hφ₀rel p
         change (φ₀ p).1 = (φ p).1
         rw [hrel]⟩),
-    (morseAttachedIsManifold hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀), Ψ, hrelative,
-    ⟨cellAttachingMap hk c data, hcelladj⟩⟩
+    (ManifoldHandle.morseAttachedIsManifoldNatural hk c ε₀ r₀ δ₁ (le_of_lt hε₀) hδ₁₀ hδ₁r hr₀), Ψ, hrelative,
+    ⟨ManifoldHandle.cellAttachingMap hk c data, hcelladj⟩⟩
   · exact hgup
   · intro x hx
     exact le_trans (hg_le x) hx
@@ -897,18 +871,18 @@ private theorem morse_smooth_handle_attachment_relative_natural {m : ℕ} {H : T
                   ∀ p : AttachingRegion k (m + 1 - k), (φ₀ p).1 = (φ p).1) ∧
             @IsManifold ℝ _ (MorseModel (m + 1)) _ _ (MorseHalfSpace m) _
               (morseModelWithCornersHalfSpace m) (⊤ : ℕ∞)
-              (morseAttachedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr) _
-              (morseAttachedNaturalChartedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr) ∧
+              (ManifoldHandle.morseAttachedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr) _
+              (ManifoldHandle.morseAttachedNaturalChartedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr) ∧
             ∃ Ψ : @Diffeomorph ℝ _ (MorseModel (m + 1)) _ _ (MorseModel (m + 1)) _ _
               (MorseHalfSpace m) _ (MorseHalfSpace m) _ (morseModelWithCornersHalfSpace m)
               (morseModelWithCornersHalfSpace m)
-              (morseAttachedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr) _
-              (morseAttachedNaturalChartedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr)
-              (morseUpperSublevel hk c r) _ (morseUpperChartedSpace hk c r hr)
+              (ManifoldHandle.morseAttachedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr) _
+              (ManifoldHandle.morseAttachedNaturalChartedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr)
+              (ManifoldHandle.morseUpperSublevel hk c r) _ (ManifoldHandle.morseUpperChartedSpace hk c r hr)
               (⊤ : ℕ∞),
-              morseAttachedDiffeomorphRelative hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr
-                (hcs₁ := morseAttachedNaturalChartedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr)
-                (hcs₂ := morseUpperChartedSpace hk c r hr)
+              ManifoldHandle.morseAttachedDiffeomorphRelative hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr
+                (hcs₁ := ManifoldHandle.morseAttachedNaturalChartedSpace hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr)
+                (hcs₂ := ManifoldHandle.morseUpperChartedSpace hk c r hr)
                 (Ψ := Ψ) ∧
             ∃ φc : C(CellBoundary k, SublevelSpace f (c - ε)),
                 Nonempty (HomotopyEquivUnder
@@ -917,17 +891,50 @@ private theorem morse_smooth_handle_attachment_relative_natural {m : ℕ} {H : T
                   (toBase := sublevelInclusion f (by linarith [hε]))
                   (fromBase := ContinuousMap.mk (adjunctionLower (i := cellBoundaryInclusion k) φc)
                     (continuous_adjunctionLower (i := cellBoundaryInclusion k) φc)))  := by
-  rcases morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd hindex
-    hfp a ha hcompact hunique with
-    ⟨ε, hε, hεa, g, hg, hg_le, hgup, hglow, v, hv, hsupp, hdf, hrate, Φ, htransport, htie,
-      ⟨η, hη, hηmain⟩, r, hr, hrsq, δ₁, hδ₁₀, hδ₁r, φ, hφb, hφinj, hφcl, hsmooth, hmani,
-      Ψ₀, hrel₀, ⟨φc, hcelladj⟩⟩
-  refine ⟨ε, hε, hεa, g, hg, hg_le, hgup, hglow, v, hv, hsupp, hdf, hrate, Φ, htransport, htie,
-    ⟨η, hη, hηmain⟩, r, hr, hrsq, δ₁, hδ₁₀, hδ₁r, φ, hφb, hφinj, hφcl, hsmooth, ?_, ?_⟩
-  · exact morseAttachedNaturalIsManifold hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr
-  · refine ⟨morseAttachedNaturalDiffeomorphUpper hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr,
-      morseAttachedNaturalDiffeomorphRelative hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr,
-      ⟨φc, hcelladj⟩⟩
+  let hmain := morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd hindex
+    hfp a ha hcompact hunique
+  let ε : ℝ := hmain.choose
+  let hεE := hmain.choose_spec
+  let hε : 0 < ε := hεE.choose
+  let hεaE := hεE.choose_spec
+  let hεa : ε ≤ a := hεaE.choose
+  let hgE := hεaE.choose_spec
+  let g : M → ℝ := hgE.choose
+  let hgE' := hgE.choose_spec
+  let hg : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) g := hgE'.choose
+  let hP := hgE'.choose_spec
+  let hvE := hP.2.2.2
+  let v : (x : M) → TangentSpace I x := hvE.choose
+  let hvP := hvE.choose_spec
+  let hΦE := hvP.2.2.2.2
+  let Φ : Diffeomorph I I M M (↑(⊤ : ℕ∞) : WithTop ℕ∞) := hΦE.choose
+  let hΦP := hΦE.choose_spec
+  let hηE := hΦP.2.2.1
+  let η : ℝ := hηE.choose
+  let hRE := hΦP.2.2.2
+  let r : ℝ := hRE.choose
+  let hrE := hRE.choose_spec
+  let hr : r ≠ 0 := hrE.choose
+  let hrsqE := hrE.choose_spec
+  let hrsq : r ^ 2 = 2 * ε := hrsqE.choose
+  let hδE := hrsqE.choose_spec
+  let δ₁ : ℝ := hδE.choose
+  let hδ₁₀E := hδE.choose_spec
+  let hδ₁₀ : 0 < δ₁ := hδ₁₀E.choose
+  let hδ₁rE := hδ₁₀E.choose_spec
+  let hδ₁r : δ₁ < r ^ 2 := hδ₁rE.choose
+  let hφE := hδ₁rE.choose_spec
+  let φ : AttachingRegion k (m + 1 - k) → SublevelSpace f (c - ε) := hφE.choose
+  let hφdata := hφE.choose_spec
+  let hφcE := hφdata.2.2.2.2.2.choose_spec.2
+  let φc : C(CellBoundary k, SublevelSpace f (c - ε)) := hφcE.choose
+  refine ⟨ε, hε, hεa, g, hg, hP.1, hP.2.1, hP.2.2.1, v, hvP.1, hvP.2.1, hvP.2.2.1,
+    hvP.2.2.2.1, Φ, hΦP.1, hΦP.2.1, ⟨η, hηE.choose_spec.1, hηE.choose_spec.2⟩, r, hr,
+    hrsq, δ₁, hδ₁₀, hδ₁r, φ, hφdata.1, hφdata.2.1, hφdata.2.2.1, hφdata.2.2.2.1, ?_, ?_⟩
+  · exact ManifoldHandle.morseAttachedNaturalIsManifold hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr
+  · exact ⟨ManifoldHandle.morseAttachedNaturalDiffeomorphUpper hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr,
+      ManifoldHandle.morseAttachedNaturalDiffeomorphRelative hk c ε r δ₁ (le_of_lt hε) hδ₁₀ hδ₁r hr,
+      ⟨φc, hφcE.choose_spec⟩⟩
 
 theorem one_critical_point_cell_attachment {m : ℕ} {H : Type} [TopologicalSpace H] {M : Type}
     [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [SigmaCompactSpace M]
@@ -950,10 +957,71 @@ theorem one_critical_point_cell_attachment {m : ℕ} {H : Type} [TopologicalSpac
         (toBase := sublevelInclusion f (by linarith [hε]))
         (fromBase := ContinuousMap.mk (adjunctionLower (i := cellBoundaryInclusion k) φ)
           (continuous_adjunctionLower (i := cellBoundaryInclusion k) φ))) := by
-  rcases morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd hindex
-    hfp a ha hcompact hunique with
-    ⟨ε, hε, hεa, g, hg, hg_le, hgup, hglow, v, hv, hsupp, hdf, hrate, Φ, htransport, htie, ⟨η, hη, hηmain⟩, r, hr,
-      hrsq, δ₁, hδ₁₀, hδ₁r, φ, hφb, hφinj, hφcl, hsmooth, hmani, Ψ, hrel, ⟨φc, hcelladj⟩⟩
+  refine Exists.elim (morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd
+    hindex hfp a ha hcompact hunique) ?_
+  intro ε h1
+  refine Exists.elim h1 ?_
+  intro hε h2
+  refine Exists.elim h2 ?_
+  intro hεa h3
+  refine Exists.elim h3 ?_
+  intro g h4
+  refine Exists.elim h4 ?_
+  intro hg h5
+  refine And.elim ?_ h5
+  intro hg_le h6
+  refine And.elim ?_ h6
+  intro hgup h7
+  refine And.elim ?_ h7
+  intro hglow h8
+  refine Exists.elim h8 ?_
+  intro v h9
+  refine And.elim ?_ h9
+  intro hv h10
+  refine And.elim ?_ h10
+  intro hsupp h11
+  refine And.elim ?_ h11
+  intro hdf h12
+  refine And.elim ?_ h12
+  intro hrate h13
+  refine Exists.elim h13 ?_
+  intro Φ h14
+  refine And.elim ?_ h14
+  intro htransport h15
+  refine And.elim ?_ h15
+  intro htie h16
+  refine And.elim ?_ h16
+  intro hη h17
+  refine Exists.elim h17 ?_
+  intro r h18
+  refine Exists.elim h18 ?_
+  intro hr h19
+  refine Exists.elim h19 ?_
+  intro hrsq h20
+  refine Exists.elim h20 ?_
+  intro δ₁ h21
+  refine Exists.elim h21 ?_
+  intro hδ₁₀ h22
+  refine Exists.elim h22 ?_
+  intro hδ₁r h23
+  refine Exists.elim h23 ?_
+  intro φ h24
+  refine And.elim ?_ h24
+  intro hφb h25
+  refine And.elim ?_ h25
+  intro hφinj h26
+  refine And.elim ?_ h26
+  intro hφcl h27
+  refine And.elim ?_ h27
+  intro hsmooth h28
+  refine And.elim ?_ h28
+  intro hmani h29
+  refine Exists.elim h29 ?_
+  intro Ψ h30
+  refine And.elim ?_ h30
+  intro hrel h31
+  refine Exists.elim h31 ?_
+  intro φc hcelladj
   exact ⟨ε, hε, hεa, φc, hcelladj⟩
 
 theorem exists_contMDiff_isClosedEmbedding_attachingRegion {m : ℕ} {H : Type} [TopologicalSpace H]
@@ -990,14 +1058,23 @@ theorem exists_contMDiff_isClosedEmbedding_attachingRegion {m : ℕ} {H : Type} 
             φ₀ ∧
           Topology.IsClosedEmbedding φ₀ ∧
           ∀ p : AttachingRegion k (m + 1 - k), (φ₀ p).1 = (φ p).1) := by
-  rcases morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd hindex
-    hfp a ha hcompact hunique with
-    ⟨ε, hε, hεa, g, hg, hg_le, hgup, hglow, v, hv, hsupp, hdf, hrate, Φ, htransport, htie, ⟨η, hη, hηmain⟩, r, hr,
-      hrsq, δ₁, hδ₁₀, hδ₁r, φ, hφb, hφinj, hφcl, hsmooth, hmani, Ψ, hrel, ⟨φc, hcelladj⟩⟩
-  exact ⟨ε, hε, hεa, φ, hφb, hφinj, hφcl,
-    hsmooth (inferInstance : NeZero k) (inferInstance : NeZero (m + 1 - k))⟩
+  let hmain := morse_smooth_handle_attachment_relative (m := m) (H := H) (M := M) I f hf p c k hk hnd hindex
+    hfp a ha hcompact hunique
+  let ε : ℝ := hmain.choose
+  let hε : 0 < ε := hmain.choose_spec.choose
+  let hεa : ε ≤ a := hmain.choose_spec.choose_spec.choose
+  let hrest := hmain.choose_spec.choose_spec.choose_spec
+  let hvE := hrest.choose_spec.choose_spec.2.2.2
+  let hΦE := hvE.choose_spec.2.2.2.2
+  let hRE := hΦE.choose_spec.2.2.2
+  let hδE := hRE.choose_spec.choose_spec.choose_spec
+  let hφE := hδE.choose_spec.choose_spec.choose_spec
+  let φ : AttachingRegion k (m + 1 - k) → SublevelSpace f (c - ε) := hφE.choose
+  let hφdata := hφE.choose_spec
+  exact ⟨ε, hε, hεa, φ, hφdata.1, hφdata.2.1, hφdata.2.2.1,
+    hφdata.2.2.2.1 (inferInstance : NeZero k) (inferInstance : NeZero (m + 1 - k))⟩
 
-end ManifoldCellAttachment
+
 
 end
-end DifferentialGeometry.Topology.Morse
+end DifferentialGeometry.Topology.Morse.Attachment

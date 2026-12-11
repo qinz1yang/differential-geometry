@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.SphereDomainAnnulus
-import DifferentialGeometry.Topology.Covering.EmbeddedBoundaryLift
+module
+
+public import DifferentialGeometry.Geometry.Boundary.SphereDomainAnnulus
+public import DifferentialGeometry.Topology.Covering.EmbeddedBoundaryLift
+
+public section
 
 noncomputable section
 open Set Metric Topology Manifold
@@ -7,7 +11,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.SphereSeparation
 
 theorem exists_diffeomorph_sphere_prod_interval_of_spherical_cover

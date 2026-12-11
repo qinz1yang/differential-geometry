@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Topology.Manifold.ContMDiffLogarithm
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,12 +13,12 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -33,9 +37,8 @@ theorem contMDiff_log_of_pos
     (hpos : ∀ t x, 0 < u t x) :
     ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => Real.log (u p.1 p.2)) := by
-  intro p
-  exact (Real.contDiffAt_log.2 (hpos p.1 p.2).ne').comp_contMDiffAt
-    (x := p) (hu p)
+  rw [← contMDiffOn_univ]
+  exact ContMDiffOn.log hu.contMDiffOn (fun p _ => (hpos p.1 p.2).ne')
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M] in
 theorem contMDiff_log_of_pos_slice
@@ -43,9 +46,8 @@ theorem contMDiff_log_of_pos_slice
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hpos : ∀ x : M, 0 < f x) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => Real.log (f x)) := by
-  intro x
-  exact (Real.contDiffAt_log.2 (hpos x).ne').comp_contMDiffAt
-    (x := x) (hf x)
+  rw [← contMDiffOn_univ]
+  exact ContMDiffOn.log hf.contMDiffOn (fun x _ => (hpos x).ne')
 
 omit [I.Boundaryless] [T2Space M] in
 theorem inner_gradientFun_log_self
@@ -141,7 +143,7 @@ theorem log_supersolution
       (T% fun y : M => gradientFun (I := I) g ut.toFun y) x :=
     (gradG (I := I) g ut.toContMDiffMap).mdifferentiable x
   have hlap_raw := laplacian_log (I := I)
-    (LeviCivita (I := I) g) g
+    (leviCivitaConnection (I := I) g) g
     (fun y => ut.smooth.mdifferentiable (by simp) y)
     (fun y => hpos t y) hgrad
   have hlap :
@@ -154,9 +156,9 @@ theorem log_supersolution
     unfold SmoothScalar.toContMDiffMap
     rw [← laplacian_levi_eq (I := I) g logut.smooth x,
       ← laplacian_levi_eq (I := I) g ut.smooth x]
-    change laplacian (LeviCivita (I := I) g) g
+    change laplacian (leviCivitaConnection (I := I) g) g
         (fun y : M => Real.log (u t y)) x =
-      (u t x)⁻¹ * laplacian (LeviCivita (I := I) g) g (fun y : M => u t y) x -
+      (u t x)⁻¹ * laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y) x -
         (u t x ^ 2)⁻¹ *
           g.inner x (gradientFun (I := I) g (fun y : M => u t y) x)
             (gradientFun (I := I) g (fun y : M => u t y) x)

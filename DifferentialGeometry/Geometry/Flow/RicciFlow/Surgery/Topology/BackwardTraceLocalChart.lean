@@ -1,6 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
+public import DifferentialGeometry.Topology.Compactness.FiniteIndexSelection
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,10 +22,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {last : Fin (H.eventCount + 1)}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {last : Fin (H.eventCount + 1)}
   {hle : i.succ ≤ last} {endpoint : (H.stage last).Carrier}
 
 def restrictFirst {first next : Fin (H.eventCount + 1)} {hfirst : first ≤ last}
@@ -32,7 +46,6 @@ def restrictLast {first next : Fin (H.eventCount + 1)} {hfirst : first ≤ last}
     (A : BackwardPointTrace H first last hfirst endpoint) (hfn : first ≤ next) (hnl : next ≤ last)
     (j : Fin (H.eventCount + 1)) (hf : first ≤ j) (hj : j ≤ next) :
     (A.restrictLast hfn hnl).point j hf hj = A.point j hf (hj.trans hnl) := rfl
-
 
 def prepend (A : BackwardPointTrace H i.succ last hle endpoint)
     (p : (H.stage i.castSucc).Carrier)
@@ -76,7 +89,32 @@ def prepend (A : BackwardPointTrace H i.succ last hle endpoint)
     (A.prepend p hcross).point i.castSucc le_rfl (i.castSucc_lt_succ.le.trans hle) = p := by
   simp [prepend]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_uniform_backwardPointTrace_of_forall (K : EventData.ObservedHistory.{u})
+    (S : Set (K.stage (Fin.last K.eventCount)).Carrier) {c : ℝ} (hc : 0 ≤ c)
+    (hS : ∀ y ∈ S, ∃ f : Fin (K.eventCount + 1), K.time f ≤ c ∧
+      Nonempty (BackwardPointTrace K f (Fin.last K.eventCount) (Fin.le_last f) y)) :
+    ∃ first : Fin (K.eventCount + 1), K.time first ≤ c ∧
+      ∀ y ∈ S, Nonempty (BackwardPointTrace K first (Fin.last K.eventCount)
+        (Fin.le_last first) y) := by
+  let r : Fin (K.eventCount + 1) → (K.stage (Fin.last K.eventCount)).Carrier → Prop :=
+    fun f y => Nonempty (BackwardPointTrace K f (Fin.last K.eventCount) (Fin.le_last f) y)
+  have hmono : ∀ i j : Fin (K.eventCount + 1), i ≤ j → ∀ y, r i y → r j y := by
+    intro i j hij y ⟨A⟩
+    exact ⟨A.restrictFirst hij (Fin.le_last j)⟩
+  have h0 : K.time 0 ≤ c := by
+    rw [K.time_zero]
+    exact hc
+  simpa only [r] using
+    (DifferentialGeometry.Topology.Compactness.exists_uniform_index_of_forall
+      (r := r) hmono S K.time h0 hS)
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
@@ -85,14 +123,15 @@ open Set Manifold
 open DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 theorem RegularCrossing.exists_ambient_partialDiffeomorph
     {p : P.Carrier} {q : Q.Carrier} (h : E.RegularCrossing p q) :
-    ∃ F : PartialDiffeomorph ThreeModel ThreeModel P.Carrier Q.Carrier ∞,
+    ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier Q.Carrier ∞,
       p ∈ F.source ∧ F p = q ∧
       ∀ x ∈ F.source, E.RegularCrossing x (F x) := by
   obtain ⟨z, hz, hp, hq⟩ := h
@@ -101,7 +140,7 @@ theorem RegularCrossing.exists_ambient_partialDiffeomorph
   have hc : E.RegularCrossing p₀.val q := ⟨z, hz, (E.oldTerminal_eq z).symm, hq⟩
   obtain ⟨F, _, hsrc, heq, _, hcross, _⟩ := hc.exists_survivor_partialDiffeomorph E
   let inc := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph
-    ThreeModel E.incoming.terminalRegularOpen ⟨p₀⟩
+    DifferentialGeometry.Topology.Manifold.Background.ThreeModel E.incoming.terminalRegularOpen ⟨p₀⟩
   let C := inc.symm.trans F
   have hinc : inc p₀ = p := by
     change p₀.val = p
@@ -123,7 +162,7 @@ theorem RegularCrossing.exists_ambient_partialDiffeomorph
     change E.RegularCrossing x (F (inc.symm x))
     rwa [hincl] at h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 set_option autoImplicit false
 noncomputable section
@@ -131,15 +170,15 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
-variable {H : ObservedHistory.{u}}
+variable {H : EventData.ObservedHistory.{u}}
 
 theorem exists_partialDiffeomorph_point_traces (last first : Fin (H.eventCount + 1)) :
     ∀ (hle : first ≤ last) (endpoint : (H.stage last).Carrier)
       (A : BackwardPointTrace H first last hle endpoint),
-    ∃ F : PartialDiffeomorph ThreeModel ThreeModel (H.stage last).Carrier (H.stage first).Carrier ∞,
+    ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier (H.stage first).Carrier ∞,
       endpoint ∈ F.source ∧ F endpoint = A.point first le_rfl hle ∧
       ∀ q ∈ F.source, ∃ B : BackwardPointTrace H first last hle q,
         B.point first le_rfl hle = F q := by
@@ -148,7 +187,7 @@ theorem exists_partialDiffeomorph_point_traces (last first : Fin (H.eventCount +
     intro hle endpoint A
     have heq : last = Fin.last H.eventCount := le_antisymm (Fin.le_last _) hle
     subst last
-    refine ⟨(Diffeomorph.refl ThreeModel _ ∞).toPartialDiffeomorph,
+    refine ⟨(Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel _ ∞).toPartialDiffeomorph,
       by trivial, A.endpoint_eq.symm, ?_⟩
     intro q _
     exact ⟨singleton H _ q, rfl⟩
@@ -156,7 +195,7 @@ theorem exists_partialDiffeomorph_point_traces (last first : Fin (H.eventCount +
     intro hle endpoint A
     by_cases heq : i.castSucc = last
     · subst last
-      refine ⟨(Diffeomorph.refl ThreeModel _ ∞).toPartialDiffeomorph,
+      refine ⟨(Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel _ ∞).toPartialDiffeomorph,
       by trivial, A.endpoint_eq.symm, ?_⟩
       intro q _
       exact ⟨singleton H _ q, rfl⟩
@@ -196,7 +235,7 @@ theorem exists_smooth_stage_charts
     {endpoint : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle endpoint) :
     ∃ U : TopologicalSpace.Opens (H.stage last).Carrier, endpoint ∈ U ∧
       ∃ chart : ∀ j, first ≤ j → j ≤ last →
-          PartialDiffeomorph ThreeModel ThreeModel (H.stage last).Carrier (H.stage j).Carrier ∞,
+          PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier (H.stage j).Carrier ∞,
         (∀ j hj hl, (U : Set (H.stage last).Carrier) ⊆ (chart j hj hl).source) ∧
         (∀ j hj hl, chart j hj hl endpoint = A.point j hj hl) ∧
         (∀ x ∈ U, chart last hle le_rfl x = x) ∧
@@ -237,16 +276,16 @@ theorem exists_smooth_stage_charts
     have h := B.crossing i hf hl
     simpa only [hB] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 set_option autoImplicit false
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
-variable {H : ObservedHistory.{u}}
+variable {H : EventData.ObservedHistory.{u}}
 
 theorem isOpen_setOf_nonempty (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) :
     IsOpen {q : (H.stage last).Carrier | Nonempty (BackwardPointTrace H first last hle q)} := by
@@ -258,5 +297,4 @@ theorem isOpen_setOf_nonempty (first last : Fin (H.eventCount + 1)) (hle : first
   obtain ⟨B, _⟩ := htrace x hx
   exact ⟨B⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.BackwardPointTrace
+end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

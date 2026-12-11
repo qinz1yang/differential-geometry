@@ -1,21 +1,22 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
-import Mathlib.Topology.UniformSpace.UniformApproximation
+module
 
-set_option autoImplicit false
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+public import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle Filter Manifold Set
+open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.Tensor0SBundle
-open scoped _root_.Topology ContDiff Manifold
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
 
@@ -23,28 +24,21 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance pointedScalarModelComplete : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
-
-private local instance pointedScalarManifoldOne {P : Type*} [TopologicalSpace P]
-    [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
-  IsManifold.of_le (I := I) (M := P) (n := ∞) (by decide)
-
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-private local instance pointedScalarLimitTopology : TopologicalSpace L.M := L.topology
-private local instance pointedScalarLimitCharted : ChartedSpace H L.M := L.charted
-private local instance pointedScalarLimitSmooth : IsManifold I ∞ L.M := L.smooth
-private local instance pointedScalarLimitT2 : T2Space L.M := L.t2
-private local instance pointedScalarLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
+local instance pointedScalarLimitTopology : TopologicalSpace L.M := L.topology
+local instance pointedScalarLimitCharted : ChartedSpace H L.M := L.charted
+local instance pointedScalarLimitSmooth : IsManifold I ∞ L.M := L.smooth
+local instance pointedScalarLimitT2 : T2Space L.M := L.t2
+local instance pointedScalarLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
-private local instance pointedScalarApproxTopology (k : ℕ) :
+local instance pointedScalarApproxTopology (k : ℕ) :
     TopologicalSpace (X.obj k).M := (X.obj k).topology
-private local instance pointedScalarApproxCharted (k : ℕ) :
+local instance pointedScalarApproxCharted (k : ℕ) :
     ChartedSpace H (X.obj k).M := (X.obj k).charted
-private local instance pointedScalarApproxSmooth (k : ℕ) :
+local instance pointedScalarApproxSmooth (k : ℕ) :
     IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
 private local instance pointedScalarApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
 private local instance pointedScalarApproxSigma (k : ℕ) :
@@ -83,7 +77,7 @@ theorem pointedScalar_tendstoUniformlyOn_of_canonical_metric_convergence
     TendstoUniformlyOn
       (fun k x => metricScalarAt (I := I) (X.obj (subseq k)).metric (Phi.map k x))
       (fun x => metricScalarAt (I := I) L.metric x) atTop K := by
-  obtain ⟨A, hA0, hA⟩ := Geometry.Tensor.exists_pos_bound_norm_on_compact
+  obtain ⟨A, hA0, hA⟩ := DifferentialGeometry.Geometry.Metric.Tensor.exists_pos_bound_norm_on_compact
     L.metric (metricRicci L.metric) hK
   let n : ℝ := Module.finrank ℝ E
   let Kb : ℝ := n * A
@@ -94,7 +88,7 @@ theorem pointedScalar_tendstoUniformlyOn_of_canonical_metric_convergence
   have hKb (x : L.M) (hx : x ∈ K) (v : TangentSpace I x) :
       |ricciTensor (I := I) L.metric x v v| ≤ Kb * L.metric.inner x v v := by
     rw [← metricRicciAt_apply_eq_ricciTensor (I := I) L.metric x v v]
-    exact (tensor02_quadForm_abs_le_normSq0S L.metric (metricRicciAt L.metric x) v).trans
+    exact (tensor02_quadForm_abs_le_normSq L.metric (metricRicciAt L.metric x) v).trans
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hA x hx) hn)
         (metric_inner_self_nonneg L.metric x v))
   apply Metric.tendstoUniformlyOn_iff.mpr
@@ -118,26 +112,26 @@ theorem pointedScalar_tendstoUniformlyOn_of_canonical_metric_convergence
   obtain ⟨hsource, hsup⟩ := hk0 k hk
   let xu : MetricSourceDomain (I := I) Phi k := ⟨x, hsource hx⟩
   let gU := L.metric.restrictOpen (I := I) (metricSourceOpenSubset Phi k)
-  let hU := Diffeomorph.pullbackMetric (I := I)
+  let hU := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
     ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
     (metricSourceTargetDiffeomorph Phi k)
   have hcompact : IsCompact (metricSourceCompactSet (I := I) Phi k K) :=
     metric_source_compact_set_is_compact (I := I) Phi k hK hsource
-  change metricDerivNormSupOn (I := I)
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
     (metricSourceCompactSet (I := I) Phi k K) 2 hU gU gU < delta at hsup
-  have hjet (a : ℕ) (ha : a ≤ 2) : metricDerivNorm (I := I) a hU gU gU xu ≤ delta := by
-    have ht := derivNorm_le_sup (I := I) hcompact ha
+  have hjet (a : ℕ) (ha : a ≤ 2) : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a hU gU gU xu ≤ delta := by
+    have ht := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hcompact ha
       hU gU gU (x := xu) hx
     exact ht.trans hsup.le
   have hKbU (v : TangentSpace I xu) :
       |ricciTensor (I := I) gU xu v v| ≤ Kb * gU.inner xu v v := by
-    have hr := ricciTensor_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu v v
+    have hr := RicciRestriction.ricciTensor_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu v v
     erw [mfderiv_subtype_val_apply] at hr
     change ricciTensor (I := I) gU xu v v = ricciTensor (I := I) L.metric x v v at hr
     rw [hr]
     change |ricciTensor (I := I) L.metric x v v| ≤ Kb * L.metric.inner x v v
     exact hKb x hx v
-  have hb := metricScalar_difference_le_relative_two_jets gU hU xu hd0.le hd1 hdn
+  have hb := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.metricScalar_difference_le_relative_two_jets gU hU xu hd0.le hd1 hdn
     hjet hKbU
   have hlim : metricScalarAt (I := I) gU xu = metricScalarAt (I := I) L.metric x :=
     metricScalarAt_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu
@@ -146,7 +140,7 @@ theorem pointedScalar_tendstoUniformlyOn_of_canonical_metric_convergence
     calc
       _ = metricScalarAt (I := I)
           ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
-          (metricSourceTargetDiffeomorph Phi k xu) := metricScalarAt_pullback _ _ _
+          (metricSourceTargetDiffeomorph Phi k xu) := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricScalarAt_pullback _ _ _
       _ = _ := by
         have hr := metricScalarAt_restrictOpen (X.obj (subseq k)).metric
           (metricTargetOpenSubset Phi k) (metricSourceTargetDiffeomorph Phi k xu)
@@ -192,21 +186,19 @@ theorem pointedScalar_tendsto_of_inverse_tendsto
     (Phi.partialDiffeomorph n).right_inv hn
   rw [hinv]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end
 
-set_option autoImplicit false
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle Filter Manifold Set
+open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
-open scoped _root_.Topology ContDiff Manifold
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
 
@@ -214,53 +206,17 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance pointedScalarManifoldOne {P : Type*} [TopologicalSpace P]
-    [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
-  IsManifold.of_le (I := I) (M := P) (n := ∞) (by decide)
-
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-local instance pointedScalarLimitTopology : TopologicalSpace L.M := L.topology
-local instance pointedScalarLimitCharted : ChartedSpace H L.M := L.charted
-local instance pointedScalarLimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance pointedScalarLimitT2 : T2Space L.M := L.t2
-local instance pointedScalarLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
-
-local instance pointedScalarApproxTopology (k : ℕ) :
-    TopologicalSpace (X.obj k).M := (X.obj k).topology
-local instance pointedScalarApproxCharted (k : ℕ) :
-    ChartedSpace H (X.obj k).M := (X.obj k).charted
-local instance pointedScalarApproxSmooth (k : ℕ) :
-    IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-local instance pointedScalarApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
-local instance pointedScalarApproxSigma (k : ℕ) :
-    SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
-
-local instance pointedScalarSourceTopology (k : ℕ) :
-    TopologicalSpace (MetricSourceDomain (I := I) Phi k) := metricSourceDomainTopology Phi k
-local instance pointedScalarSourceCharted (k : ℕ) :
-    ChartedSpace H (MetricSourceDomain (I := I) Phi k) := metricSourceDomainChartedSpace Phi k
-local instance pointedScalarSourceSmooth (k : ℕ) :
-    IsManifold I ∞ (MetricSourceDomain (I := I) Phi k) := metric_source_domain_smooth Phi k
-local instance pointedScalarSourceT2 (k : ℕ) :
-    T2Space (MetricSourceDomain (I := I) Phi k) := metric_source_domain_t2 Phi k
-local instance pointedScalarSourceSigma (k : ℕ) :
-    SigmaCompactSpace (MetricSourceDomain (I := I) Phi k) :=
-  metric_source_domain_sigma_compact Phi k (PointedRiemannianConvergenceMaps.isSigmaCompact_source Phi k)
-
-local instance pointedScalarTargetTopology (k : ℕ) :
-    TopologicalSpace (MetricTargetDomain (I := I) Phi k) := metricTargetDomainTopology Phi k
-local instance pointedScalarTargetCharted (k : ℕ) :
-    ChartedSpace H (MetricTargetDomain (I := I) Phi k) := metricTargetDomainChartedSpace Phi k
-local instance pointedScalarTargetSmooth (k : ℕ) :
-    IsManifold I ∞ (MetricTargetDomain (I := I) Phi k) := metric_target_domain_smooth Phi k
-local instance pointedScalarTargetT2 (k : ℕ) :
-    T2Space (MetricTargetDomain (I := I) Phi k) := metric_target_domain_t2 Phi k
-local instance pointedScalarTargetSigma (k : ℕ) :
-    SigmaCompactSpace (MetricTargetDomain (I := I) Phi k) :=
-  metric_target_domain_sigma_compact Phi k (PointedRiemannianConvergenceMaps.isSigmaCompact_target Phi k)
+attribute [local instance] pointedScalarLimitTopology pointedScalarLimitCharted
+  pointedScalarLimitSmooth pointedScalarLimitT2 pointedScalarLimitSigma pointedScalarApproxTopology
+  pointedScalarApproxCharted pointedScalarApproxSmooth pointedScalarApproxT2
+  pointedScalarApproxSigma pointedScalarSourceTopology pointedScalarSourceCharted
+  pointedScalarSourceSmooth pointedScalarSourceT2 pointedScalarSourceSigma
+  pointedScalarTargetTopology pointedScalarTargetCharted pointedScalarTargetSmooth
+  pointedScalarTargetT2 pointedScalarTargetSigma
 
 variable {Phi}
 
@@ -281,7 +237,7 @@ theorem pointedScalar_tendsto_of_canonical_metric_convergence
   have hKb (v : TangentSpace I x) :
       |ricciTensor (I := I) L.metric x v v| ≤ Kb * L.metric.inner x v v := by
     rw [← metricRicciAt_apply_eq_ricciTensor (I := I) L.metric x v v]
-    exact tensor02_quadForm_abs_le_normSq0S L.metric (metricRicciAt (I := I) L.metric x) v
+    exact tensor02_quadForm_abs_le_normSq L.metric (metricRicciAt (I := I) L.metric x) v
   apply Metric.tendsto_atTop.mpr
   intro epsilon hepsilon
   let delta : ℝ := min 1 (min (1 / (2 * (n + 1))) (epsilon / (B + 1)))
@@ -302,26 +258,26 @@ theorem pointedScalar_tendsto_of_canonical_metric_convergence
   obtain ⟨hsource, hsup⟩ := hk0 k hk
   let xu : MetricSourceDomain (I := I) Phi k := ⟨x, hsource (Set.mem_singleton x)⟩
   let gU := L.metric.restrictOpen (I := I) (metricSourceOpenSubset Phi k)
-  let hU := Diffeomorph.pullbackMetric (I := I)
+  let hU := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
     ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
     (metricSourceTargetDiffeomorph Phi k)
   have hcompact : IsCompact (metricSourceCompactSet (I := I) Phi k {x}) :=
     metric_source_compact_set_is_compact (I := I) Phi k isCompact_singleton hsource
-  change metricDerivNormSupOn (I := I)
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
     (metricSourceCompactSet (I := I) Phi k {x}) 2 hU gU gU < delta at hsup
-  have hjet (a : ℕ) (ha : a ≤ 2) : metricDerivNorm (I := I) a hU gU gU xu ≤ delta := by
-    have ht := derivNorm_le_sup (I := I) hcompact ha
+  have hjet (a : ℕ) (ha : a ≤ 2) : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a hU gU gU xu ≤ delta := by
+    have ht := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hcompact ha
       hU gU gU (x := xu) (Set.mem_singleton x)
     exact ht.trans hsup.le
   have hKbU (v : TangentSpace I xu) :
       |ricciTensor (I := I) gU xu v v| ≤ Kb * gU.inner xu v v := by
-    have hr := DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu v v
+    have hr := DifferentialGeometry.Geometry.Curvature.RicciRestriction.ricciTensor_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu v v
     erw [mfderiv_subtype_val_apply] at hr
     change ricciTensor (I := I) gU xu v v = ricciTensor (I := I) L.metric x v v at hr
     rw [hr]
     change |ricciTensor (I := I) L.metric x v v| ≤ Kb * L.metric.inner x v v
     exact hKb v
-  have hb := metricScalar_difference_le_relative_two_jets gU hU xu hd0.le hd1 hdn
+  have hb := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.metricScalar_difference_le_relative_two_jets gU hU xu hd0.le hd1 hdn
     hjet hKbU
   have hlim : metricScalarAt (I := I) gU xu = metricScalarAt (I := I) L.metric x :=
     metricScalarAt_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu
@@ -330,7 +286,7 @@ theorem pointedScalar_tendsto_of_canonical_metric_convergence
     calc
       _ = metricScalarAt (I := I)
           ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
-          (metricSourceTargetDiffeomorph Phi k xu) := metricScalarAt_pullback _ _ _
+          (metricSourceTargetDiffeomorph Phi k xu) := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricScalarAt_pullback _ _ _
       _ = _ := by
         have hr := metricScalarAt_restrictOpen (X.obj (subseq k)).metric
           (metricTargetOpenSubset Phi k) (metricSourceTargetDiffeomorph Phi k xu)
@@ -388,22 +344,19 @@ theorem scalar_base_eq_in_canonicalMetricCompactness
   pointedScalar_base_eq_of_metricCG_canonical_domains C.compactness.convergence.metrics
     C.domain_eq_canonical (fun k => hbase (C.compactness.subseq k))
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end
 
-set_option autoImplicit false
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle Filter Manifold Set
+open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
-open scoped _root_.Topology ContDiff Manifold
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
 
@@ -411,25 +364,21 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance pointedCompactScalarManifoldOne {P : Type*} [TopologicalSpace P]
-    [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
-  IsManifold.of_le (I := I) (M := P) (n := ∞) (by decide)
-
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-private local instance pointedCompactScalarLimitTopology : TopologicalSpace L.M := L.topology
-private local instance pointedCompactScalarLimitCharted : ChartedSpace H L.M := L.charted
-private local instance pointedCompactScalarLimitSmooth : IsManifold I ∞ L.M := L.smooth
+local instance pointedCompactScalarLimitTopology : TopologicalSpace L.M := L.topology
+local instance pointedCompactScalarLimitCharted : ChartedSpace H L.M := L.charted
+local instance pointedCompactScalarLimitSmooth : IsManifold I ∞ L.M := L.smooth
 private local instance pointedCompactScalarLimitT2 : T2Space L.M := L.t2
 private local instance pointedCompactScalarLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
-private local instance pointedCompactScalarApproxTopology (k : ℕ) :
+local instance pointedCompactScalarApproxTopology (k : ℕ) :
     TopologicalSpace (X.obj k).M := (X.obj k).topology
-private local instance pointedCompactScalarApproxCharted (k : ℕ) :
+local instance pointedCompactScalarApproxCharted (k : ℕ) :
     ChartedSpace H (X.obj k).M := (X.obj k).charted
-private local instance pointedCompactScalarApproxSmooth (k : ℕ) :
+local instance pointedCompactScalarApproxSmooth (k : ℕ) :
     IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
 private local instance pointedCompactScalarApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
 private local instance pointedCompactScalarApproxSigma (k : ℕ) :
@@ -473,7 +422,7 @@ theorem pointedScalar_uniform_on_compact_of_canonical_domains
   have hdomain : C.domain = CanonicalMetricCompactness.canonicalSourceData Phi :=
     funext hcanonical
   rw [hdomain] at hconv
-  have hU := CheegerGromovCompactness.pointedScalar_tendstoUniformlyOn_of_canonical_metric_convergence
+  have hU := Convergence.pointedScalar_tendstoUniformlyOn_of_canonical_metric_convergence
     hK hconv
   intro epsilon hepsilon
   have he := Metric.tendstoUniformlyOn_iff.mp hU epsilon hepsilon
@@ -508,14 +457,14 @@ theorem exists_pointed_scalar_bound_on_compact
       abs_add_le _ _
     _ ≤ max R 0 + 1 := by linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Set Filter DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff Topology
+open Set Filter DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.RicciRestriction
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -535,7 +484,7 @@ theorem exists_positive_pointed_scalar_bounds_on_compact
       K ⊆ Phi.source i ∧ ∀ x ∈ K,
         c ≤ metricScalarAt (X.obj (subseq i)).metric (Phi.map i x) ∧
           metricScalarAt (X.obj (subseq i)).metric (Phi.map i x) ≤ B := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rcases K.eq_empty_or_nonempty with hKempty | hKne
   · subst K
     exact ⟨1,1,zero_lt_one,zero_lt_one,le_rfl,Eventually.of_forall fun _ => by simp⟩
@@ -554,4 +503,4 @@ theorem exists_positive_pointed_scalar_bounds_on_compact
   dsimp only [c] at *
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

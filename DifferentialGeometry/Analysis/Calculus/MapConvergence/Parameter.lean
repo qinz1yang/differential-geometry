@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Filter Set
 open scoped Topology ContDiff
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 section ContinuousParameter
 variable {P E F : Type*} [TopologicalSpace P]
@@ -75,4 +79,4 @@ theorem mapCInfConvergenceOnCompacts_smul_of_tendsto_parameter
     (G := fun (q : ℝ × P) (x : E) => q.1 • G q.2 x) hV hfamily (fun n => (w n, τ n))
     (fun n => ⟨mem_univ _, hτ n⟩) ⟨mem_univ _, hp⟩ (hw.prodMk_nhds htend)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Approximation
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Cancellation
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Higher
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Convolution
+module
 
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Convolution
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Supremum
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Cancellation
+
+@[expose] public section
 
 noncomputable section
 
@@ -241,7 +243,7 @@ private theorem heatD2Maj_le_localMajor {t : Real} (ht : 0 < t)
     calc
       ‖z - b‖ ≤ ‖z‖ + ‖b‖ := norm_sub_le z b
       _ ≤ ‖z‖ + 1 := by gcongr
-  have hz_sq : ‖z‖ ^ 2 ≤ 2 * ‖a‖ ^ 2 + 2 := by
+  have : ‖z‖ ^ 2 ≤ 2 * ‖a‖ ^ 2 + 2 := by
     have hsq : ‖z‖ ^ 2 ≤ (‖a‖ + 1) ^ 2 :=
       sq_le_sq₀ (norm_nonneg z) (by positivity) |>.2 hz_le
     nlinarith [sq_nonneg (‖a‖ - 1)]

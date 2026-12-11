@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.LoopSpace.Regular
+module
 
+public import DifferentialGeometry.Topology.LoopSpace.Regular
 
+@[expose] public section
 
 noncomputable section
 
@@ -12,8 +14,6 @@ namespace DifferentialGeometry.Topology
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
-
-
 
 def regularLoopDist (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 e)
     (γ η : regularLoop E M) : ℝ :=
@@ -56,9 +56,6 @@ theorem regularLoopDist_eq_zero_iff (e : M → F)
     exact hi (congrArg (fun f : freeLoop F => f θ) hv)
   · rintro rfl
     exact regularLoopDist_self e he γ
-
-
-
 
 theorem regularLoopTopology_isOpen_iff (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 e) (s : Set (regularLoop E M)) :

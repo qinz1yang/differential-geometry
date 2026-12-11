@@ -1,0 +1,36 @@
+module
+
+public import DifferentialGeometry.Geometry.Boundary.ClosedMemberModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportRows
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Manifold
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+universe u
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.boundary_empty {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} (M : Boundary.ClosedModel W g) :
+    W.model.boundary W.Carrier = ∅ := by
+  rw [← M.ψ.image_boundary (by simp), ModelWithCorners.Boundaryless.boundary_eq_empty,
+    image_empty]
+
+def _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.cusp {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
+    (M : Boundary.ClosedModel W g) : CuspCores W (Geometrization.GraphPresentation.BoundaryTori.empty W) :=
+  CuspCores.ofBoundaryEmpty M.boundary_empty
+
+end DifferentialGeometry.Geometry.Collapse

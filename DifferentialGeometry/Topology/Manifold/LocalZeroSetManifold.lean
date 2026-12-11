@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.LocalSubmersionSlices
-import DifferentialGeometry.Topology.Manifold.LocalSliceManifold
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import Mathlib.Geometry.Manifold.SmoothEmbedding
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Manifold.LocalSliceManifold
+public import DifferentialGeometry.Topology.Manifold.LocalSubmersionSlices
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -35,7 +39,6 @@ theorem exists_local_zero_set_manifold
   let cs := localSliceChartedSpace s e a hxe hse
   let _ := cs
   have hM : IsManifold 𝓘(ℝ,Fin k → ℝ) ∞ s := localSliceIsManifold s e a hxe hse hce hci
-  let _ := hM
   have hc := contMDiff_localSliceInclusion s e a hxe hse hci
   have hd := mfderiv_localSliceInclusion_injective s e a hxe hse hce hci
   exact ⟨cs,hM,⟨isImmersion_of_injective_mfderiv (by simp) hc hd,

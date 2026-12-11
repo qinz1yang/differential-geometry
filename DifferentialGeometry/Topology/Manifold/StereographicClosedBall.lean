@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
-import DifferentialGeometry.Topology.Embedding.Frontier
+module
+
+public import DifferentialGeometry.Topology.Embedding.Frontier
+public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+
+public section
 
 open scoped ContDiff Manifold
 
@@ -10,22 +14,20 @@ open Set Metric
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
 
-theorem stereographic_symm_zero (p : Metric.sphere (0 : E) 1) :
-    (stereographic' n p).symm 0 = -p := by
-  apply Subtype.ext
-  change ((stereographic' n p).symm 0 : E) = -(p : E)
-  norm_num [stereographic'_symm_apply, smul_smul]
-
 theorem mem_antipodal_stereographic_symm_closedBall
     (p : Metric.sphere (0 : E) 1) {r : ℝ} (hr : 0 < r)
     (x : EuclideanSpace ℝ (Fin n)) :
     -(stereographic' n p).symm x ∈ (stereographic' n p).symm '' closedBall 0 (4 / r) ↔
       r ≤ ‖x‖ := by
+  have hsz : (stereographic' n p).symm 0 = -p := by
+    apply Subtype.ext
+    change ((stereographic' n p).symm 0 : E) = -(p : E)
+    norm_num [stereographic'_symm_apply, smul_smul]
   let c := stereographic' n p
   have hinj : Function.Injective c.symm := (c.symm.isOpenEmbedding (by simp [c])).injective
   by_cases hx : x = 0
   · subst x
-    rw [stereographic_symm_zero, neg_neg, norm_zero]
+    rw [hsz, neg_neg, norm_zero]
     have hp : p ∉ c.symm '' closedBall 0 (4 / r) := by
       rintro ⟨y, _, hy⟩
       have hs := c.map_target (show y ∈ c.target by simp [c])
@@ -47,6 +49,10 @@ theorem antipodal_image_stereographic_symm_closedBall
     (p : Metric.sphere (0 : E) 1) {r : ℝ} (hr : 0 < r) :
     Neg.neg '' ((stereographic' n p).symm '' closedBall 0 (4 / r)) =
       ((stereographic' n p).symm '' ball 0 r)ᶜ := by
+  have hsz : (stereographic' n p).symm 0 = -p := by
+    apply Subtype.ext
+    change ((stereographic' n p).symm 0 : E) = -(p : E)
+    norm_num [stereographic'_symm_apply, smul_smul]
   let c := stereographic' n p
   have hinj : Function.Injective c.symm := (c.symm.isOpenEmbedding (by simp [c])).injective
   ext y
@@ -61,7 +67,7 @@ theorem antipodal_image_stereographic_symm_closedBall
   by_cases hy : y = p
   · subst y
     have hmem : -p ∈ c.symm '' closedBall 0 (4 / r) :=
-      ⟨0, mem_closedBall_self (by positivity), stereographic_symm_zero p⟩
+      ⟨0, mem_closedBall_self (by positivity), hsz⟩
     have hnot : p ∉ c.symm '' ball 0 r := by
       rintro ⟨x, _, hx⟩
       have hs := c.map_target (show x ∈ c.target by simp [c])

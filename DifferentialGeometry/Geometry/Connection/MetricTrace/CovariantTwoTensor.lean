@@ -1,19 +1,44 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Tensor.RSTensor
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.Tensor.RSTensor
+namespace DifferentialGeometry.Geometry.Connection.MetricTrace
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Filter
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField Filter
+open DifferentialGeometry.Geometry.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -30,7 +55,7 @@ theorem metricTrace_input_vec2_eq_vec4 {x : M}
   funext a
   fin_cases a <;> rfl
 
-private def freezeHead03Slots
+def freezeFirstThreeSlots
     (x₀ : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
@@ -39,23 +64,23 @@ private def freezeHead03Slots
   | ⟨1, _⟩ => coordinateFrameAt (I := I) x₀ (σ 0)
   | ⟨2, _⟩ => coordinateFrameAt (I := I) x₀ (σ 1)
 
-private theorem freezeHead03Slots_vec3
+theorem freezeFirstThreeSlots_vec3
     (x₀ y : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
-    (fun q : Fin 3 => freezeHead03Slots (I := I) x₀ σ Y q y) =
+    (fun q : Fin 3 => freezeFirstThreeSlots (I := I) x₀ σ Y q y) =
       vec3 (I := I) (Y y)
         (coordinateFrameAt (I := I) x₀ (σ 0) y)
         (coordinateFrameAt (I := I) x₀ (σ 1) y) := by
   funext q
   fin_cases q <;> rfl
 
-noncomputable def freezeHead03Field
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+noncomputable def freezeHeadFieldOfRankThree
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 := by
   letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
     (M := M) 2
@@ -71,10 +96,10 @@ noncomputable def freezeHead03Field
   have hcoeff :
       ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
         (fun y : M =>
-          A y (fun q : Fin 3 => freezeHead03Slots (I := I) x₀ σ Y q y))
+          A y (fun q : Fin 3 => freezeFirstThreeSlots (I := I) x₀ σ Y q y))
         x₀ := by
     let v : Fin 3 -> (y : M) -> TangentSpace I y :=
-      fun q y => freezeHead03Slots (I := I) x₀ σ Y q y
+      fun q y => freezeFirstThreeSlots (I := I) x₀ σ Y q y
     have hv : ∀ q : Fin 3,
         ContMDiffAt I (I.prod 𝓘(Real, E)) (∞ : WithTop ℕ∞)
           (fun y : M =>
@@ -88,7 +113,7 @@ noncomputable def freezeHead03Field
       · exact (coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffAt
           (coordinateFrameSet_open (I := I) x₀)
           (coordinateFrameAt_mem (I := I) x₀) (σ 1)
-    have hA := TensorMultilinear.contMDiffAt_section_apply
+    have hA := Multilinear.Bundle.contMDiffAt_section_apply
       (𝕜 := Real) (I := I) (M := M) (n := 3)
       (T := fun y : M => A y) (A.contMDiff x₀) v hv
     change ContMDiffAt I (modelWithCornersSelf ℝ ℝ) (∞ : WithTop ℕ∞)
@@ -106,13 +131,13 @@ noncomputable def freezeHead03Field
         (TangentSpace I : M -> Type _)) x₀
       ⟨y, F y⟩).2)
       (fun a : Fin 2 => b (σ a)) =
-    A y (fun q : Fin 3 => freezeHead03Slots (I := I) x₀ σ Y q y)
+    A y (fun q : Fin 3 => freezeFirstThreeSlots (I := I) x₀ σ Y q y)
   change (tensor0SSpaceFiberContinuousLinearEquiv
       (I := I) (M := M) 2 y (F y)).compContinuousLinearMap
       (fun _ : Fin 2 =>
         (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real y)
       (fun a : Fin 2 => b (σ a)) =
-    A y (fun q : Fin 3 => freezeHead03Slots (I := I) x₀ σ Y q y)
+    A y (fun q : Fin 3 => freezeFirstThreeSlots (I := I) x₀ σ Y q y)
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
   change F y (fun a : Fin 2 =>
       (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real y
@@ -149,22 +174,33 @@ noncomputable def freezeHead03Field
         (e.linearEquivAt Real y hye).symm (b (σ 1))
       rw [e.symmL_apply hye, e.linearEquivAt_symm_apply]
   rw [hslot]
-  rw [metricTrace_tensor0S_curry_apply_cons]
+  conv_lhs =>
+    change
+      (((continuousMultilinearCurryLeftEquiv Real
+          (fun _ : Fin (2 + 1) => TangentSpace I y) Real)
+          ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (2 + 1) y)
+            (A y))
+          (Y y))
+          (vec2 (I := I)
+            (coordinateFrameAt (I := I) x₀ (σ 0) y)
+            (coordinateFrameAt (I := I) x₀ (σ 1) y)))
+  rw [continuousMultilinearCurryLeftEquiv_apply]
   rw [metricTrace_finCons_vec2_eq_vec3]
-  rw [freezeHead03Slots_vec3]
+  rw [freezeFirstThreeSlots_vec3]
+  rfl
 
-@[simp] theorem freezeHead03Field_apply
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+@[simp] theorem freezeHeadFieldOfRankThree_apply
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 3)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (x : M) :
-    freezeHead03Field (I := I) (M := M) A Y x =
+    freezeHeadFieldOfRankThree (I := I) (M := M) A Y x =
       tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x (A x) (Y x) := by
-  unfold freezeHead03Field
+  unfold freezeHeadFieldOfRankThree
   rfl
 
-private def freezeTail04Slots
+def freezeLastFourSlots
     (x₀ : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
@@ -174,11 +210,11 @@ private def freezeTail04Slots
   | ⟨2, _⟩ => fun y => Y y
   | ⟨3, _⟩ => fun y => Z y
 
-private theorem freezeTail04Slots_vec4
+theorem freezeLastFourSlots_vec4
     (x₀ y : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
-    (fun q : Fin 4 => freezeTail04Slots (I := I) x₀ σ Y Z q y) =
+    (fun q : Fin 4 => freezeLastFourSlots (I := I) x₀ σ Y Z q y) =
       vec4 (I := I)
         (coordinateFrameAt (I := I) x₀ (σ 0) y)
         (coordinateFrameAt (I := I) x₀ (σ 1) y)
@@ -186,12 +222,12 @@ private theorem freezeTail04Slots_vec4
   funext q
   fin_cases q <;> rfl
 
-noncomputable def freezeTail04Field
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+noncomputable def freezeTailFieldOfRankFour
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 := by
   letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
     (M := M) 2
@@ -208,10 +244,10 @@ noncomputable def freezeTail04Field
   have hcoeff :
       ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
         (fun y : M =>
-          A y (fun q : Fin 4 => freezeTail04Slots (I := I) x₀ σ Y Z q y))
+          A y (fun q : Fin 4 => freezeLastFourSlots (I := I) x₀ σ Y Z q y))
         x₀ := by
     let v : Fin 4 -> (y : M) -> TangentSpace I y :=
-      fun q y => freezeTail04Slots (I := I) x₀ σ Y Z q y
+      fun q y => freezeLastFourSlots (I := I) x₀ σ Y Z q y
     have hv : ∀ q : Fin 4,
         ContMDiffAt I (I.prod 𝓘(Real, E)) (∞ : WithTop ℕ∞)
           (fun y : M =>
@@ -226,7 +262,7 @@ noncomputable def freezeTail04Field
           (coordinateFrameAt_mem (I := I) x₀) (σ 1)
       · exact Y.contMDiff x₀
       · exact Z.contMDiff x₀
-    have hA := TensorMultilinear.contMDiffAt_section_apply
+    have hA := Multilinear.Bundle.contMDiffAt_section_apply
       (𝕜 := Real) (I := I) (M := M) (n := 4)
       (T := fun y : M => A y) (A.contMDiff x₀) v hv
     change ContMDiffAt I (modelWithCornersSelf ℝ ℝ) (∞ : WithTop ℕ∞)
@@ -244,13 +280,13 @@ noncomputable def freezeTail04Field
         (TangentSpace I : M -> Type _)) x₀
       ⟨y, F y⟩).2)
       (fun a : Fin 2 => b (σ a)) =
-    A y (fun q : Fin 4 => freezeTail04Slots (I := I) x₀ σ Y Z q y)
+    A y (fun q : Fin 4 => freezeLastFourSlots (I := I) x₀ σ Y Z q y)
   change (tensor0SSpaceFiberContinuousLinearEquiv
       (I := I) (M := M) 2 y (F y)).compContinuousLinearMap
       (fun _ : Fin 2 =>
         (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real y)
       (fun a : Fin 2 => b (σ a)) =
-    A y (fun q : Fin 4 => freezeTail04Slots (I := I) x₀ σ Y Z q y)
+    A y (fun q : Fin 4 => freezeLastFourSlots (I := I) x₀ σ Y Z q y)
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
   change F y (fun a : Fin 2 =>
       (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real y
@@ -289,20 +325,20 @@ noncomputable def freezeTail04Field
   rw [hslot]
   rw [freezeFirstTwo0S_apply]
   rw [metricTrace_input_vec2_eq_vec4]
-  rw [freezeTail04Slots_vec4]
+  rw [freezeLastFourSlots_vec4]
 
-@[simp] theorem freezeTail04Field_apply
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+@[simp] theorem freezeTailFieldOfRankFour_apply
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (x : M) :
-    freezeTail04Field (I := I) (M := M) A Y Z x =
+    freezeTailFieldOfRankFour (I := I) (M := M) A Y Z x =
       freezeFirstTwo0S (I := I) (A x) (vec2 (I := I) (Y x) (Z x)) := by
-  unfold freezeTail04Field
+  unfold freezeTailFieldOfRankFour
   rfl
 
-private def freezeMiddle04Slots
+def freezeMiddleFourSlots
     (x₀ : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
@@ -312,11 +348,11 @@ private def freezeMiddle04Slots
   | ⟨2, _⟩ => fun y => Z y
   | ⟨3, _⟩ => coordinateFrameAt (I := I) x₀ (σ 1)
 
-private theorem freezeMiddle04Slots_vec4
+theorem freezeMiddleFourSlots_vec4
     (x₀ y : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
-    (fun q : Fin 4 => freezeMiddle04Slots (I := I) x₀ σ Y Z q y) =
+    (fun q : Fin 4 => freezeMiddleFourSlots (I := I) x₀ σ Y Z q y) =
       vec4 (I := I)
         (coordinateFrameAt (I := I) x₀ (σ 0) y)
         (Y y) (Z y)
@@ -324,12 +360,12 @@ private theorem freezeMiddle04Slots_vec4
   funext q
   fin_cases q <;> rfl
 
-noncomputable def freezeMiddle04Field
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+noncomputable def freezeMiddleFieldOfRankFour
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 := by
   letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
     (M := M) 2
@@ -347,10 +383,10 @@ noncomputable def freezeMiddle04Field
   have hcoeff :
       ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
         (fun y : M =>
-          A y (fun q : Fin 4 => freezeMiddle04Slots (I := I) x₀ σ Y Z q y))
+          A y (fun q : Fin 4 => freezeMiddleFourSlots (I := I) x₀ σ Y Z q y))
         x₀ := by
     let v : Fin 4 -> (y : M) -> TangentSpace I y :=
-      fun q y => freezeMiddle04Slots (I := I) x₀ σ Y Z q y
+      fun q y => freezeMiddleFourSlots (I := I) x₀ σ Y Z q y
     have hv : ∀ q : Fin 4,
         ContMDiffAt I (I.prod 𝓘(Real, E)) (∞ : WithTop ℕ∞)
           (fun y : M =>
@@ -365,7 +401,7 @@ noncomputable def freezeMiddle04Field
       · exact (coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffAt
           (coordinateFrameSet_open (I := I) x₀)
           (coordinateFrameAt_mem (I := I) x₀) (σ 1)
-    have hA := TensorMultilinear.contMDiffAt_section_apply
+    have hA := Multilinear.Bundle.contMDiffAt_section_apply
       (𝕜 := Real) (I := I) (M := M) (n := 4)
       (T := fun y : M => A y) (A.contMDiff x₀) v hv
     change ContMDiffAt I (modelWithCornersSelf ℝ ℝ) (∞ : WithTop ℕ∞)
@@ -383,13 +419,13 @@ noncomputable def freezeMiddle04Field
         (TangentSpace I : M -> Type _)) x₀
       ⟨y, F y⟩).2)
       (fun a : Fin 2 => b (σ a)) =
-    A y (fun q : Fin 4 => freezeMiddle04Slots (I := I) x₀ σ Y Z q y)
+    A y (fun q : Fin 4 => freezeMiddleFourSlots (I := I) x₀ σ Y Z q y)
   change (tensor0SSpaceFiberContinuousLinearEquiv
       (I := I) (M := M) 2 y (F y)).compContinuousLinearMap
       (fun _ : Fin 2 =>
         (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real y)
       (fun a : Fin 2 => b (σ a)) =
-    A y (fun q : Fin 4 => freezeMiddle04Slots (I := I) x₀ σ Y Z q y)
+    A y (fun q : Fin 4 => freezeMiddleFourSlots (I := I) x₀ σ Y Z q y)
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
   change F y (fun a : Fin 2 =>
       (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real y
@@ -429,22 +465,22 @@ noncomputable def freezeMiddle04Field
   rw [freezeFirstTwo0S_apply]
   rw [Tensor0SSpace.domDomCongr_apply]
   rw [metricTrace_input_vec2_eq_vec4]
-  rw [freezeMiddle04Slots_vec4]
+  rw [freezeMiddleFourSlots_vec4]
   congr 1
   funext q
   fin_cases q <;> simp [covariantFourTracePerm, DifferentialGeometry.Geometry.Curvature.vec4]
 
-@[simp] theorem freezeMiddle04Field_apply
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+@[simp] theorem freezeMiddleFieldOfRankFour_apply
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (x : M) :
-    freezeMiddle04Field (I := I) (M := M) A Y Z x =
+    freezeMiddleFieldOfRankFour (I := I) (M := M) A Y Z x =
       freezeFirstTwo0S (I := I)
         ((A x).domDomCongr covariantFourTracePerm)
         (vec2 (I := I) (Y x) (Z x)) := by
-  unfold freezeMiddle04Field
+  unfold freezeMiddleFieldOfRankFour
   rfl
 
 theorem differential_metricTrace_eq_trace_totalNabla_inBasis
@@ -453,16 +489,16 @@ theorem differential_metricTrace_eq_trace_totalNabla_inBasis
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv)
     (X : TangentSpace I x) :
     let traceA : M -> Real := fun y => metricTracePair0SAt (I := I) g (A y)
     let nablaA :=
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov A x
     let dTrace := differential1FormFun (I := I) traceA x
     dTrace (fun _ : Fin 1 => X) =
@@ -471,7 +507,7 @@ theorem differential_metricTrace_eq_trace_totalNabla_inBasis
   classical
   let traceA : M -> Real := fun y => metricTracePair0SAt (I := I) g (A y)
   let nablaA :=
-    totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       2 cov A x
   let dTrace := differential1FormFun (I := I) traceA x
   let Xsec : ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -484,37 +520,37 @@ theorem differential_metricTrace_eq_trace_totalNabla_inBasis
       (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
       x X).choose_spec
   have hinner :=
-    inner0S_two_nabla (I := I) cov g hmc
-      (Tensor0SBundle.metricTensorField (I := I) g) A Xsec x
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.inner0S_two_nabla (I := I) cov g hmc
+      (MetricCompatibility.Tensor.metricTensorField (I := I) g) A Xsec x
   have hmetric :
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov Xsec
-        (Tensor0SBundle.metricTensorField (I := I) g) x = 0 :=
-    Tensor0SBundle.nabla_metric_zero (I := I) cov g hmc Xsec x
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 cov Xsec
+        (MetricCompatibility.Tensor.metricTensorField (I := I) g) x = 0 :=
+    MetricCompatibility.Tensor.nabla_metric_zero (I := I) cov g hmc Xsec x
   have htrace :
       mvfderiv (I := I) traceA x (Xsec x) =
         metricTracePair0SAt (I := I) g
-          (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov Xsec A x) := by
     have hfun :
         traceA =
           fun y : M =>
-            inner0S (I := I) g y 2
-              (Tensor0SBundle.metricTensorField (I := I) g y) (A y) := by
+            DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 2
+              (MetricCompatibility.Tensor.metricTensorField (I := I) g y) (A y) := by
       funext y
-      simp [traceA, metricTracePair0SAt, metricTrace_metricField_eq0S]
+      simp [traceA, metricTracePair0SAt, metricTensorField_eq_metricTensor0S]
     have hzero :
-        inner0S (I := I) g x 2
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2
           (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
           (A x) = 0 := by
-      change (((tensor0SMetricData (I := I) g x 2).flat)
+      change (((DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2).flat)
           (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x))
           (A x) = 0
       have hflat :
-          (tensor0SMetricData (I := I) g x 2).flat
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2).flat
             (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
               2 x) = 0 := by
         exact LinearMap.map_zero
-          ((tensor0SMetricData (I := I) g x 2).flat.toLinearMap :
+          ((DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2).flat.toLinearMap :
             Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
               2 x →ₗ[Real]
             Module.Dual Real
@@ -525,15 +561,15 @@ theorem differential_metricTrace_eq_trace_totalNabla_inBasis
     rw [hfun]
     rw [hinner, hmetric]
     rw [hzero]
-    simp [metricTracePair0SAt, metricTrace_metricField_eq0S]
+    simp [metricTracePair0SAt, metricTensorField_eq_metricTensor0S]
   have hnabla :
       ∀ i j : Idx,
         nablaA (vec3 (I := I) X (basis i) (basis j)) =
-          nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov Xsec A x (vec2 (I := I) (basis i) (basis j)) := by
     intro i j
     have h :=
-      totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
+      TensorNabla.Iterated.totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 2 cov Xsec A x
         (vec2 (I := I) (basis i) (basis j))
     simpa [nablaA, hXsec, metricTrace_finCons_vec2_eq_vec3 (I := I)] using h
@@ -544,15 +580,15 @@ theorem differential_metricTrace_eq_trace_totalNabla_inBasis
     _ = mvfderiv (I := I) traceA x (Xsec x) := by
             rw [hXsec]
     _ = metricTracePair0SAt (I := I) g
-          (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov Xsec A x) := htrace
     _ = ∑ i : Idx, ∑ j : Idx,
           gInv i j *
-            nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
               2 cov Xsec A x (vec2 (I := I) (basis i) (basis j)) := by
             exact metricTracePair0SAt_eq_sum_basis
               (I := I) g basis gInv hinv
-              (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+              (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                 2 cov Xsec A x)
     _ = ∑ i : Idx, ∑ j : Idx,
           gInv i j * nablaA (vec3 (I := I) X (basis i) (basis j)) := by
@@ -568,7 +604,7 @@ theorem differential_metricTrace_eq_metricTrace_nabla
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
@@ -576,45 +612,45 @@ theorem differential_metricTrace_eq_metricTrace_nabla
     let traceA : M -> Real := fun y => metricTracePair0SAt (I := I) g (A y)
     differential1FormFun (I := I) traceA x (fun _ : Fin 1 => X x) =
       metricTracePair0SAt (I := I) g
-        (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov X A x) := by
   classical
   let traceA : M -> Real := fun y => metricTracePair0SAt (I := I) g (A y)
   let basis := coordinateFrameAtToBasis (I := I) x
   let gInv : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
     fun i j =>
-      inverseMetricFlatModelInChartComponent (I := I) g x i j
+      MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x i j
         (extChartAt I x x)
   have hinv :
-      MetricInverseInBasis (I := I) (M := M) g x basis gInv := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g x basis gInv := by
     simpa [basis, gInv] using
-      (inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) g x)
+      (MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) g x)
   have htrace :=
     differential_metricTrace_eq_trace_totalNabla_inBasis (I := I) (M := M) cov g hmc A basis gInv hinv (X x)
   have htot :
       ∀ i j : CoordinateIdx (𝕜 := Real) E,
-        totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov A x (vec3 (I := I) (X x) (basis i) (basis j)) =
-          nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov X A x (vec2 (I := I) (basis i) (basis j)) := by
     intro i j
     have h :=
-      totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
+      TensorNabla.Iterated.totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) 2 cov X A x
         (vec2 (I := I) (basis i) (basis j))
     simpa [metricTrace_finCons_vec2_eq_vec3 (I := I)] using h
   have hsum :
       metricTracePair0SAt (I := I) g
-          (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+          (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov X A x) =
         ∑ i : CoordinateIdx (𝕜 := Real) E,
           ∑ j : CoordinateIdx (𝕜 := Real) E,
             gInv i j *
-              nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+              TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                 2 cov X A x (vec2 (I := I) (basis i) (basis j)) := by
     exact metricTracePair0SAt_eq_sum_basis
       (I := I) g basis gInv hinv
-      (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov X A x)
   dsimp [traceA] at htrace ⊢
   calc
@@ -625,22 +661,22 @@ theorem differential_metricTrace_eq_metricTrace_nabla
       ∑ i : CoordinateIdx (𝕜 := Real) E,
         ∑ j : CoordinateIdx (𝕜 := Real) E,
           gInv i j *
-            totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
               2 cov A x (vec3 (I := I) (X x) (basis i) (basis j)) := htrace
     _ =
       ∑ i : CoordinateIdx (𝕜 := Real) E,
         ∑ j : CoordinateIdx (𝕜 := Real) E,
           gInv i j *
-            nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
               2 cov X A x (vec2 (I := I) (basis i) (basis j)) := by
         refine Finset.sum_congr rfl fun i _ => ?_
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [htot i j]
     _ =
       metricTracePair0SAt (I := I) g
-        (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov X A x) := hsum.symm
 
 end
 
-end DifferentialGeometry.Tensor.RSTensor
+end DifferentialGeometry.Geometry.Connection.MetricTrace

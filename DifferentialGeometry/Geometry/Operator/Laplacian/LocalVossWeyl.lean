@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Bundle.SmoothScalarGerm
+module
+
+public import DifferentialGeometry.Geometry.Bundle.SmoothScalarGerm
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+
+public section
 
 noncomputable section
 
 open Filter Set
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Operator
@@ -43,16 +46,16 @@ theorem laplacian_eq_chartVossWeyl_of_contMDiffOn
     (g : SmoothRiemannianMetric I M) (a : M) {f : M → ℝ} {U : Set M} {x : M}
     (hU : IsOpen U) (hxU : x ∈ U) (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
     (hx : x ∈ (chartAt H a).source) :
-    laplacian (Connection.LeviCivita g) g f x = chartVossWeylLaplacian g a f x := by
+    laplacian (Connection.leviCivitaConnection g) g f x = chartVossWeylLaplacian g a f x := by
   obtain ⟨F, hF, hFf⟩ := exists_smooth_germ hU hxU hf
   calc
-    laplacian (Connection.LeviCivita g) g f x =
-        laplacian (Connection.LeviCivita g) g F x :=
-      laplacian_congr_of_eventuallyEq (Connection.LeviCivita g) g
+    laplacian (Connection.leviCivitaConnection g) g f x =
+        laplacian (Connection.leviCivitaConnection g) g F x :=
+      laplacian_congr_of_eventuallyEq (Connection.leviCivitaConnection g) g
         (hf.contMDiffAt (hU.mem_nhds hxU)) hF.contMDiffAt hFf.symm
     _ = ΔG g ⟨F, hF⟩ x := laplacian_levi_eq g hF x
     _ = chartVossWeylLaplacian g a F x :=
-      voss_weyl_laplacian_formula_pointwise g a hF hx
+      voss_weyl_laplacian_formula_of_closed g a hF hx
     _ = chartVossWeylLaplacian g a f x :=
       chartVossWeylLaplacian_congr_of_eventuallyEq g a
         (by rwa [extChartAt_source (I := I) a]) hFf

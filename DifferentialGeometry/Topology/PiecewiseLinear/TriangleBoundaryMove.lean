@@ -3,29 +3,19 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcTriangleMove
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleComplementaryArc
-import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskArcGluing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcTriangleMove
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleComplementaryArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskArcGluing
+
+public section
 
 open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-
-theorem IsPLHomeomorphOn.inter_closure_circle_sdiff
-    {S A : Set E} (hS : IsPLSphere 1 S) {γ : ℝ → E}
-    (hγ : IsPLHomeomorphOn γ (Icc 0 1) A) (hAS : A ⊆ S) :
-    A ∩ closure (S \ A) = {γ 0, γ 1} := by
-  obtain ⟨B, δ, hδ, hδ0, hδ1, hunion, hinter⟩ :=
-    exists_complementary_arc_of_isPLSphere_one hS hγ hAS
-  have hdiff : S \ A = B \ {δ 0, δ 1} := by
-    rw [hδ0, hδ1, ← hunion, ← hinter]
-    ext x
-    simp only [mem_sdiff, mem_union, mem_inter_iff]
-    tauto
-  rw [hdiff, hδ.closure_sdiff_endpoints zero_lt_one, hinter]
 
 omit [FiniteDimensional ℝ E] in
 open Classical in
@@ -70,8 +60,8 @@ theorem closure_simplexBoundary_sdiff_face (T : Finset E) (hT : T.Nonempty)
     intro y hy
     refine ⟨?_, fun hyT => ?_⟩
     · rw [hbd]
-      exact Or.inr (mem_iUnion₂.mpr ⟨v, hv, openSimplex_subset_convexHull _ hy⟩)
-    · have hsub := subset_of_mem_openSimplex_of_mem_convexHull hind
+      exact Or.inr (mem_iUnion₂.mpr ⟨v, hv, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hy⟩)
+    · have hsub := DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull hind
         (Finset.insert_subset_insert a (Finset.erase_subset v T))
         (Finset.subset_insert a T) hy hyT
       exact ha (hsub (Finset.mem_insert_self a _))
@@ -128,8 +118,9 @@ theorem exists_isPLHomeomorphOn_disk_boundary_one_edge_deletion
     change segment ℝ a b ∩ closure ((boundaryComplex 2 K).space \ A.space) = _
     rw [hdiff]
     simpa only [AffineMap.lineMap_apply_zero, AffineMap.lineMap_apply_one] using
-      (isPLHomeomorphOn_lineMap_Icc_segment hab).inter_closure_circle_sdiff
-        (isPLSphere_boundaryComplex_space_of_isPLBall K hK) hsegsub
+      IsPLSphere.inter_closure_sdiff_eq_pair_of_Icc
+        (isPLSphere_boundaryComplex_space_of_isPLBall K hK)
+        (isPLHomeomorphOn_lineMap_Icc_segment hab) hsegsub
   have hmeet : convexHull ℝ ({c, a, b} : Set E) ∩ R ⊆ {a, b} := by
     intro x hx
     exact hends.subset ⟨htrace.subset ⟨hRsub hx.2, hx.1⟩, hx.2⟩

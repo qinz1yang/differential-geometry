@@ -1,21 +1,22 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Parameter
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ChartConvergence
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ChartConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-open Filter Set DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
+open Filter Set DifferentialGeometry.Geometry.Coordinates.Frame DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped _root_.Topology
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [I.Boundaryless]
 
@@ -23,11 +24,11 @@ private theorem metricDerivNorm_tendsto_of_joint_chart_smooth
     (g h R : P → SmoothRiemannianMetric I M) (x : M)
     {A : Set P} {V : Set E} (hV : IsOpen V) (hVt : V ⊆ (extChartAt I x).target)
     (hg : ∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun q : P × E => chartGramOnE (g q.1) x i j q.2) (A ×ˢ V))
+      (fun q : P × E => Coordinates.chartGramOnE (g q.1) x i j q.2) (A ×ˢ V))
     (hh : ∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun q : P × E => chartGramOnE (h q.1) x i j q.2) (A ×ˢ V))
+      (fun q : P × E => Coordinates.chartGramOnE (h q.1) x i j q.2) (A ×ˢ V))
     (hR : ∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun q : P × E => chartGramOnE (R q.1) x i j q.2) (A ×ˢ V))
+      (fun q : P × E => Coordinates.chartGramOnE (R q.1) x i j q.2) (A ×ˢ V))
     (τ : ℕ → P) (hτ : ∀ n, τ n ∈ A) {p : P} (hp : p ∈ A)
     (hτp : Tendsto τ atTop (𝓝 p))
     {K : Set E} (hK : IsCompact K) (hKV : K ⊆ V)
@@ -37,22 +38,22 @@ private theorem metricDerivNorm_tendsto_of_joint_chart_smooth
       ((extChartAt I x).symm (z n))) atTop
       (𝓝 (metricDerivNorm (I := I) r (g p) (h p) (R p) ((extChartAt I x).symm z₀))) := by
   let T (q : P) := metricTensorField (I := I) (g q) - metricTensorField (I := I) (h q)
-  have hT (slots : Fin 2 → Fin (Module.finrank ℝ E)) : MapCInfConvergenceOnCompacts V
+  have hT (slots : Fin 2 → Fin (Module.finrank ℝ E)) : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun n y => T (τ n) ((extChartAt I x).symm y)
         (fun j => chartBasisVecFiber (I := I) x (slots j) ((extChartAt I x).symm y)))
       (fun y => T p ((extChartAt I x).symm y)
         (fun j => chartBasisVecFiber (I := I) x (slots j) ((extChartAt I x).symm y))) := by
-    have hc := mapCInfConvergenceOnCompacts_of_tendsto_parameter
-      (G := fun q y => chartGramOnE (g q) x (slots 0) (slots 1) y -
-        chartGramOnE (h q) x (slots 0) (slots 1) y)
+    have hc := Analysis.Calculus.MapConvergence.mapCInfConvergenceOnCompacts_of_tendsto_parameter
+      (G := fun q y => Coordinates.chartGramOnE (g q) x (slots 0) (slots 1) y -
+        Coordinates.chartGramOnE (h q) x (slots 0) (slots 1) y)
       hV ((hg (slots 0) (slots 1)).sub (hh (slots 0) (slots 1))) τ hτ hp hτp
     simpa only [T, ContMDiffSection.coe_sub, Pi.sub_apply,
-      Tensor0SSpace.sub_apply, metricTensorField_apply, chartGramOnE,
-      chartGramMatrix_apply] using hc
-  have hn := tensor02_covariant_norm_tendsto_of_smooth_chart_convergence
+      TensorField.Tensor0SSpace.sub_apply, metricTensorField_apply, Coordinates.chartGramOnE,
+      Coordinates.chartGramMatrix_apply] using hc
+  have hn := Convergence.CovariantDerivative.Norm.tensor02_covariant_norm_tendsto_of_smooth_chart_convergence
       (fun n => R (τ n)) (R p) (fun n => T (τ n)) (T p) x hV hVt
-      (fun i j => mapCInfConvergenceOnCompacts_of_tendsto_parameter
-        (G := fun q y => chartGramOnE (R q) x i j y) hV (hR i j) τ hτ hp hτp)
+      (fun i j => Analysis.Calculus.MapConvergence.mapCInfConvergenceOnCompacts_of_tendsto_parameter
+        (G := fun q y => Coordinates.chartGramOnE (R q) x i j y) hV (hR i j) τ hτ hp hτp)
       hT hK hKV z hzK hz₀ hz r
   simpa only [T, tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm] using hn
 
@@ -60,11 +61,11 @@ private theorem metricDerivNorm_continuousOn_of_joint_chart_smooth
     (g h R : P → SmoothRiemannianMetric I M) (x : M)
     {A : Set P} {V : Set E} (hV : IsOpen V) (hVt : V ⊆ (extChartAt I x).target)
     (hg : ∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun q : P × E => chartGramOnE (g q.1) x i j q.2) (A ×ˢ V))
+      (fun q : P × E => Coordinates.chartGramOnE (g q.1) x i j q.2) (A ×ˢ V))
     (hh : ∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun q : P × E => chartGramOnE (h q.1) x i j q.2) (A ×ˢ V))
+      (fun q : P × E => Coordinates.chartGramOnE (h q.1) x i j q.2) (A ×ˢ V))
     (hR : ∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun q : P × E => chartGramOnE (R q.1) x i j q.2) (A ×ˢ V)) (r : ℕ) :
+      (fun q : P × E => Coordinates.chartGramOnE (R q.1) x i j q.2) (A ×ˢ V)) (r : ℕ) :
     ContinuousOn (fun q : P × E => metricDerivNorm (I := I) r
       (g q.1) (h q.1) (R q.1) ((extChartAt I x).symm q.2)) (A ×ˢ V) := by
   apply continuousOn_iff_continuous_domRestrict.mpr
@@ -87,9 +88,9 @@ theorem metricDerivNorm_joint_continuousOn
     (g h R : P → SmoothRiemannianMetric I M) {A : Set P} {U : Set M}
     (hlocal : ∀ x ∈ U, ∃ V : Set E, IsOpen V ∧ extChartAt I x x ∈ V ∧
       V ⊆ (extChartAt I x).target ∧ ∀ i j : Fin (Module.finrank ℝ E),
-        ContDiffOn ℝ ∞ (fun q : P × E => chartGramOnE (g q.1) x i j q.2) (A ×ˢ V) ∧
-        ContDiffOn ℝ ∞ (fun q : P × E => chartGramOnE (h q.1) x i j q.2) (A ×ˢ V) ∧
-        ContDiffOn ℝ ∞ (fun q : P × E => chartGramOnE (R q.1) x i j q.2) (A ×ˢ V)) (r : ℕ) :
+        ContDiffOn ℝ ∞ (fun q : P × E => Coordinates.chartGramOnE (g q.1) x i j q.2) (A ×ˢ V) ∧
+        ContDiffOn ℝ ∞ (fun q : P × E => Coordinates.chartGramOnE (h q.1) x i j q.2) (A ×ˢ V) ∧
+        ContDiffOn ℝ ∞ (fun q : P × E => Coordinates.chartGramOnE (R q.1) x i j q.2) (A ×ˢ V)) (r : ℕ) :
     ContinuousOn (fun q : P × M => metricDerivNorm (I := I) r (g q.1) (h q.1) (R q.1) q.2)
       (A ×ˢ U) := by
   intro q hq
@@ -116,9 +117,9 @@ theorem metricDerivNorm_tendstoUniformlyOn
     (g h R : P → SmoothRiemannianMetric I M) {A : Set P} {U : Set M}
     (hlocal : ∀ x ∈ U, ∃ V : Set E, IsOpen V ∧ extChartAt I x x ∈ V ∧
       V ⊆ (extChartAt I x).target ∧ ∀ i j : Fin (Module.finrank ℝ E),
-        ContDiffOn ℝ ∞ (fun q : P × E => chartGramOnE (g q.1) x i j q.2) (A ×ˢ V) ∧
-        ContDiffOn ℝ ∞ (fun q : P × E => chartGramOnE (h q.1) x i j q.2) (A ×ˢ V) ∧
-        ContDiffOn ℝ ∞ (fun q : P × E => chartGramOnE (R q.1) x i j q.2) (A ×ˢ V))
+        ContDiffOn ℝ ∞ (fun q : P × E => Coordinates.chartGramOnE (g q.1) x i j q.2) (A ×ˢ V) ∧
+        ContDiffOn ℝ ∞ (fun q : P × E => Coordinates.chartGramOnE (h q.1) x i j q.2) (A ×ˢ V) ∧
+        ContDiffOn ℝ ∞ (fun q : P × E => Coordinates.chartGramOnE (R q.1) x i j q.2) (A ×ˢ V))
     {K : Set M} (hK : IsCompact K) (hKU : K ⊆ U) {p : P} (hp : p ∈ A) (r : ℕ) :
     TendstoUniformlyOn (fun q x => metricDerivNorm (I := I) r (g q) (h q) (R q) x)
       (fun x => metricDerivNorm (I := I) r (g p) (h p) (R p) x) (𝓝[A] p) K := by
@@ -136,9 +137,9 @@ theorem metricDerivNormSupOn_continuousOn
     (g h R : P → SmoothRiemannianMetric I M) {A : Set P} {U : Set M}
     (hlocal : ∀ x ∈ U, ∃ V : Set E, IsOpen V ∧ extChartAt I x x ∈ V ∧
       V ⊆ (extChartAt I x).target ∧ ∀ i j : Fin (Module.finrank ℝ E),
-        ContDiffOn ℝ ∞ (fun q : P × E => chartGramOnE (g q.1) x i j q.2) (A ×ˢ V) ∧
-        ContDiffOn ℝ ∞ (fun q : P × E => chartGramOnE (h q.1) x i j q.2) (A ×ˢ V) ∧
-        ContDiffOn ℝ ∞ (fun q : P × E => chartGramOnE (R q.1) x i j q.2) (A ×ˢ V))
+        ContDiffOn ℝ ∞ (fun q : P × E => Coordinates.chartGramOnE (g q.1) x i j q.2) (A ×ˢ V) ∧
+        ContDiffOn ℝ ∞ (fun q : P × E => Coordinates.chartGramOnE (h q.1) x i j q.2) (A ×ˢ V) ∧
+        ContDiffOn ℝ ∞ (fun q : P × E => Coordinates.chartGramOnE (R q.1) x i j q.2) (A ×ˢ V))
     {K : Set M} (hK : IsCompact K) (hKU : K ⊆ U) (r : ℕ) :
     ContinuousOn (fun q => metricDerivNormSupOn (I := I) K r (g q) (h q) (R q)) A := by
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
@@ -172,4 +173,4 @@ theorem metricDerivNormSupOn_continuousOn
       exact ⟨a.val, by omega, x.val, x.property, heq⟩
   exact continuousOn_iff_continuous_domRestrict.mpr (hsup.congr fun q => (heq q).symm)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

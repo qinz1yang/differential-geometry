@@ -3,37 +3,19 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.ClosedBall.Retraction
-import DifferentialGeometry.Topology.OpenEmbeddingFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration
+module
+
+public import DifferentialGeometry.Topology.ClosedBall.Retraction
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarCellUnion
+
+@[expose] public section
 
 open Set Topology Metric
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 noncomputable section
-
-private def planarProjection (p : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 2) :=
-  EuclideanSpace.single 0 (p 0) + EuclideanSpace.single 1 (p 1)
-
-private theorem planarProjection_apply_zero (p : EuclideanSpace ℝ (Fin 3)) :
-    planarProjection p 0 = p 0 := by
-  simp [planarProjection, PiLp.add_apply]
-
-private theorem planarProjection_apply_one (p : EuclideanSpace ℝ (Fin 3)) :
-    planarProjection p 1 = p 1 := by
-  simp [planarProjection, PiLp.add_apply]
-
-private theorem continuous_planarProjection : Continuous planarProjection := by
-  have h : planarProjection = fun p : EuclideanSpace ℝ (Fin 3) =>
-      WithLp.toLp 2 (fun i : Fin 2 => p i.castSucc) := by
-    funext p
-    apply PiLp.ext
-    intro i
-    fin_cases i <;> simp [planarProjection, PiLp.add_apply]
-  rw [h]
-  exact (PiLp.continuous_toLp (p := 2) (β := fun _ : Fin 2 => ℝ)).comp
-    (continuous_pi fun i => continuous_euclideanApply i.castSucc)
 
 private theorem planarProjection_injOn_plane :
     Set.InjOn planarProjection {p : EuclideanSpace ℝ (Fin 3) | p 2 = 0} := by

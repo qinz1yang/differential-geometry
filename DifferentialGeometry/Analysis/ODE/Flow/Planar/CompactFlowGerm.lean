@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.FlowSupport
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+
+public section
+
+section
 open Set Metric Filter Topology
 open scoped ContDiff Manifold
 
@@ -50,14 +54,34 @@ theorem exists_compact_isotopy_realizing_flow_germ
       (a := 0) (b := 1) (fun t _ ↦ (hderiv x t).hasDerivWithinAt)
       (fun t ht ↦ (hcurve t ht).hasDerivWithinAt) (by rw [hzero, hΓzero]; rfl)
     exact he (show (1 : ℝ) ∈ Icc 0 1 by simp)
+  have hwtop : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
+      (fun x : E => (⟨x, w x⟩ : TangentBundle 𝓘(ℝ, E) E)) :=
+    contMDiff_vectorSpace_iff_contDiff.mpr hw
+  have hw1 : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent 1
+      (fun x : E => (⟨x, w x⟩ : TangentBundle 𝓘(ℝ, E) E)) :=
+    contMDiff_vectorSpace_iff_contDiff.mpr (hw.of_le (by simp))
+  have hcomplete : ∀ x : E, ∃ γ : ℝ → E, γ 0 = x ∧
+      IsMIntegralCurve (I := 𝓘(ℝ, E)) (M := E) γ w := by
+    intro x
+    exact ⟨fun q : ℝ => D q x, by change D 0 x = x; rw [hzero]; rfl,
+      fun t => (hderiv x t).hasFDerivAt.hasMFDerivAt⟩
+  have hcurve (p : ℝ) (x : E) :
+      D p x = ODE.curveAt (I := 𝓘(ℝ, E)) (M := E) w hcomplete x p := by
+    have hDint : IsMIntegralCurve (I := 𝓘(ℝ, E)) (M := E) (fun q : ℝ => D q x) w :=
+      fun t => (hderiv x t).hasFDerivAt.hasMFDerivAt
+    have heq : (fun q : ℝ => D q x) =
+        ODE.curveAt (I := 𝓘(ℝ, E)) (M := E) w hcomplete x :=
+      isMIntegralCurve_Ioo_eq_of_contMDiff_boundaryless hw1 hDint
+        (ODE.curveAt_integralCurve w hcomplete x)
+        (by rw [hzero]; exact (ODE.curveAt_zero (I := 𝓘(ℝ, E)) (M := E) w hcomplete x).symm)
+    exact congrFun heq p
   have hs : tsupport w ⊆ closedBall 0 (2 * r) := by
     have hh : tsupport w ⊆ tsupport (β : E → ℝ) := tsupport_smul_subset_left β v
     exact hh.trans_eq β.tsupport_eq
   have hfix (p : ℝ) (x : E) (hx : x ∉ closedBall 0 (2 * r)) : D p x = x := by
-    have hDs := tsupport_integralCurveFamily_sub_subset (hw.of_le (by simp))
-      (Γ := fun x t ↦ D t x) (fun x ↦ by rw [hzero]; rfl) hderiv p
-    exact sub_eq_zero.mp (image_eq_zero_of_notMem_tsupport
-      (f := fun x ↦ D p x - x) (fun h ↦ hx (hs (hDs h))))
+    rw [hcurve p x]
+    exact ODE.curveAt_eq_self_of_not_mem_tsupport w hwtop hcomplete
+      (fun h => hx (hs h)) p
   refine ⟨D, hD, hDi, hzero, hgerm, ?_⟩
   intro p x hx
   refine ⟨hfix p x hx, ?_⟩
@@ -87,9 +111,10 @@ theorem exists_compact_isotopy_realizing_exp_germ
     have hval : (((ContinuousLinearMap.apply ℝ E) x) ∘SL
         (NormedSpace.exp (t • X) • (1 : ℝ →L[ℝ] ℝ).smulRight X)) 1 =
         X (NormedSpace.exp (t • X) x) := by
-      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply, smul_apply,
-        ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul, smul_eq_mul]
-      rw [← mul_apply_eq_comp, ((Commute.refl X).smul_left t).exp_left.eq, mul_apply_eq_comp]
+      rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply]
+      change (NormedSpace.exp (t • X) * (1 : ℝ →L[ℝ] ℝ).smulRight X 1) x = _
+      simp only [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul]
+      rw [((Commute.refl X).smul_left t).exp_left.eq, mul_apply_eq_comp]
     have hd := hc.hasDerivAt
     rw [hval] at hd
     simpa only [ContinuousLinearMap.apply_apply] using hd
@@ -108,6 +133,5 @@ theorem exists_compact_isotopy_realizing_exp_germ
       (fun q : E × ℝ ↦ NormedSpace.exp (q.2 • X) q.1) hΓcont hΓzero hΓfix
       (fun x t _ ↦ hderiv x t) r hr
   exact ⟨D, hD, hDi, hD0, by simpa only [one_smul] using hDg, hDfix⟩
-
 
 end DifferentialGeometry.Analysis

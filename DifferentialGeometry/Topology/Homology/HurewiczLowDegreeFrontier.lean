@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
+
+@[expose] public section
 
 noncomputable section
 

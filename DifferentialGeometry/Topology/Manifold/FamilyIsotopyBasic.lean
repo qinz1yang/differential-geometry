@@ -1,0 +1,37 @@
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.Isotopy.GraphMap
+
+public section
+
+set_option autoImplicit false
+open scoped Manifold ContDiff Topology
+open Set Function Filter
+noncomputable section
+namespace DifferentialGeometry.Topology.Manifold
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [IsManifold I ∞ M] in
+theorem mfderiv_slice {F : ℝ × N → M} {t : ℝ} {x : N}
+    (hF : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) I F (t, x)) :
+    mfderiv I I (fun y => F (t, y)) x =
+      (mfderiv (𝓘(ℝ, ℝ).prod I) I F (t, x)).comp (ContinuousLinearMap.inr ℝ ℝ E) := by
+  have h1 : (fun y => F (t, y)) = F ∘ (fun y : N => (t, y)) := rfl
+  have hmd : MDifferentiableAt I (𝓘(ℝ, ℝ).prod I) (fun y : N => (t, y)) x :=
+    mdifferentiableAt_const.prodMk mdifferentiableAt_id
+  rw [h1, mfderiv_comp x hF hmd, mfderiv_prod_right]
+  rfl
+
+end DifferentialGeometry.Topology.Manifold

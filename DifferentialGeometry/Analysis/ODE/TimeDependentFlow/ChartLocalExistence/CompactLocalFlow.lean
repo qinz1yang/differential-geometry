@@ -1,21 +1,72 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartFieldLipschitz
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.BoundedChartPicard
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.ChartFlowDerivative
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.UniformBijective
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-open DifferentialGeometry.Geometry.Curvature
+module
 
-open DifferentialGeometry.Geometry.Connection
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.BoundedChartPicard
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartFieldLipschitz
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ChartOperator.ChartTrivializationDerivative
+public import DifferentialGeometry.Analysis.Matrix.Continuity
+
+public section
+
+
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle MeasureTheory
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
+  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private lemma chartTrivRepr_eq_tangentCoordChange_of_target
+    (X : ℝ → ∀ x : M, TangentSpace I x) (α : M) (s : ℝ) {c : E}
+    (hc : c ∈ (extChartAt I α).target) :
+    chartTrivRepr (I := I) α (X s) c =
+      tangentCoordChange I ((extChartAt I α).symm c) α
+        ((extChartAt I α).symm c) (X s ((extChartAt I α).symm c)) := by
+  have hq_source : (extChartAt I α).symm c ∈ (chartAt H α).source := by
+    rw [← extChartAt_source (I := I) α]
+    exact (extChartAt I α).map_target hc
+  change (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ ((extChartAt I α).symm c)
+        (X s ((extChartAt I α).symm c)) = _
+  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (I := I) hq_source]
+  rfl
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+theorem chart_flow_has_mfderiv
+    (X : ℝ → ∀ x : M, TangentSpace I x) (α : M) (flow : E → ℝ → E) (y : E) {a b : ℝ}
+    (hconf : ∀ t ∈ Set.Ioo a b, flow y t ∈ (extChartAt I α).target)
+    (hode : ∀ t ∈ Set.Ioo a b, HasDerivWithinAt (flow y) (chartTrivRepr (I := I) α (X t) (flow y t))
+      (Set.Ioo a b) t) :
+    ∀ t ∈ Set.Ioo a b,
+      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (extChartAt I α).symm (flow y s)) (Set.Ioo a b) t
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (X t ((extChartAt I α).symm (flow y t)))) := by
+  set F : ℝ → E → E := fun s c =>
+    tangentCoordChange I ((extChartAt I α).symm c) α
+      ((extChartAt I α).symm c) (X s ((extChartAt I α).symm c)) with hF_def
+  have hF : ∀ (s : ℝ) (c : E), F s c =
+      tangentCoordChange I ((extChartAt I α).symm c) α
+        ((extChartAt I α).symm c) (X s ((extChartAt I α).symm c)) := fun s c => rfl
+  have hode' : ∀ t ∈ Set.Ioo a b,
+      HasDerivWithinAt (flow y) (F t (flow y t)) (Set.Ioo a b) t := by
+    intro t ht
+    have hpt : F t (flow y t) = chartTrivRepr (I := I) α (X t) (flow y t) := by
+      rw [hF t (flow y t)]
+      exact (chartTrivRepr_eq_tangentCoordChange_of_target X α t (hconf t ht)).symm
+    rw [hpt]
+    exact hode t ht
+  exact chartFlow_eq_integralCurve_on (I := I) X α F
+    (fun cs => flow y cs.2) ((extChartAt I α).source) (a := a) (b := b)
+    (fun p _ t ht => hode' t ht)
+    hF
+    (fun p _ t ht => hconf t ht)
+    α (mem_extChartAt_source (I := I) α)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -26,7 +77,7 @@ private lemma intervalIntegrable_chartTrivRepr_along_orbit
       HasDerivWithinAt g (chartTrivRepr (I := I) α (X u) (g u)) (Set.Icc (0 : ℝ) Tα) u)
     (hbd : ∀ u ∈ Set.Icc (0 : ℝ) Tα, ‖chartTrivRepr (I := I) α (X u) (g u)‖ ≤ C) :
     IntervalIntegrable (fun u : ℝ => chartTrivRepr (I := I) α (X u) (g u)) volume 0 s := by
-  set φ : ℝ → E := fun u => chartTrivRepr (I := I) α (X u) (g u) with hφ
+  let φ : ℝ → E := fun u => chartTrivRepr (I := I) α (X u) (g u)
   have hφ_eq : ∀ u ∈ Set.Ioo (0 : ℝ) s, derivWithin g (Set.Ici u) u = φ u := by
     intro u hu
     have huT : u ∈ Set.Icc (0 : ℝ) Tα := ⟨hu.1.le, (lt_of_lt_of_le hu.2 hsT).le⟩
@@ -76,7 +127,7 @@ theorem time_dependent_vf_compact_local_flow_with_chart_bounds
           ∧ ‖chartTrivRepr (I := I) α (X s) (extChartAt I α (Φ0 s x))‖ ≤ C) ∧
       (∀ x : M, ContinuousWithinAt (fun s : ℝ => Φ0 s x) (Set.Ici (0 : ℝ)) 0) := by
   classical
-  set center : M → E := fun α => I ((chartAt H α) α) with hcenter
+  let center : M → E := fun α => I ((chartAt H α) α)
   have hper : ∀ α : M, ∃ (Tα rα r'α Cα : ℝ),
       0 < Tα ∧ 0 < rα ∧ 0 < r'α ∧ 0 ≤ Cα ∧
       Metric.closedBall (center α) rα ⊆ (extChartAt I α).target ∧
@@ -96,8 +147,8 @@ theorem time_dependent_vf_compact_local_flow_with_chart_bounds
         ⟨L, K, hL, hK, hContBall, hLipBall⟩
     exact ⟨Tα, rα, r'α, Cα, hTα, hrα, hr'α, hCα, hsub, flowα, hflowα⟩
   choose! Tα rα r'α Cα hTα hrα hr'α hCα hsub flowα hflowα using hper
-  set U : M → Set M := fun α =>
-    (chartAt H α).source ∩ ((chartAt H α) ⁻¹' (I ⁻¹' Metric.ball (center α) (r'α α))) with hU
+  let U : M → Set M := fun α =>
+    (chartAt H α).source ∩ ((chartAt H α) ⁻¹' (I ⁻¹' Metric.ball (center α) (r'α α)))
   have hU_open : ∀ α : M, IsOpen (U α) := by
     intro α
     refine (((chartAt H α).continuousOn).isOpen_inter_preimage (chartAt H α).open_source ?_)
@@ -111,25 +162,20 @@ theorem time_dependent_vf_compact_local_flow_with_chart_bounds
     exact Metric.ball_subset_closedBall hx.2
   have hCover : (Set.univ : Set M) ⊆ ⋃ α : M, U α := fun x _ =>
     Set.mem_iUnion.mpr ⟨x, hU_mem x⟩
-  obtain ⟨S, hS⟩ := isCompact_univ.elim_finite_subcover U hU_open hCover
+  obtain ⟨S, hS, σ, hσ_pos, hσ_le_mem⟩ :=
+    DifferentialGeometry.Topology.exists_finset_uniform_positive_le_of_compact
+      (K := (Set.univ : Set M)) isCompact_univ U hU_open hCover Tα hTα
   have hMem : ∀ x : M, ∃ α ∈ S, x ∈ U α := by
     intro x
     rcases Set.mem_iUnion₂.mp (hS (Set.mem_univ x)) with ⟨α, hαS, hxU⟩
     exact ⟨α, hαS, hxU⟩
-  set αRep : M → M := fun x => (hMem x).choose with hαRep
+  let αRep : M → M := fun x => (hMem x).choose
   have hαRep_U : ∀ x : M, x ∈ U (αRep x) := fun x => (hMem x).choose_spec.2
   have hαRep_S : ∀ x : M, αRep x ∈ S := fun x => (hMem x).choose_spec.1
-  obtain ⟨σ, hσ_pos, hσ_le⟩ :
-      ∃ σ : ℝ, 0 < σ ∧ ∀ x : M, σ ≤ Tα (αRep x) := by
-    rcases S.eq_empty_or_nonempty with hSe | hSne
-    · refine ⟨1, one_pos, fun x => ?_⟩
-      exact absurd (hαRep_S x) (by rw [hSe]; exact Finset.notMem_empty _)
-    · refine ⟨(S.image Tα).min' (by rw [Finset.image_nonempty]; exact hSne), ?_, fun x => ?_⟩
-      · obtain ⟨α₀, _, hα₀⟩ := Finset.mem_image.mp (Finset.min'_mem (S.image Tα) _)
-        rw [← hα₀]; exact hTα α₀
-      · exact Finset.min'_le _ _ (Finset.mem_image.mpr ⟨αRep x, hαRep_S x, rfl⟩)
-  set Φ0 : ℝ → M → M := fun s x =>
-    (extChartAt I (αRep x)).symm (flowα (αRep x) (extChartAt I (αRep x) x) s) with hΦ0
+  have hσ_le : ∀ x : M, σ ≤ Tα (αRep x) :=
+    fun x => hσ_le_mem (αRep x) (hαRep_S x)
+  let Φ0 : ℝ → M → M := fun s x =>
+    (extChartAt I (αRep x)).symm (flowα (αRep x) (extChartAt I (αRep x) x) s)
   have hxsrc : ∀ x : M, x ∈ (chartAt H (αRep x)).source := fun x => (hαRep_U x).1
   have hxinit : ∀ x : M,
       extChartAt I (αRep x) x ∈ Metric.closedBall (center (αRep x)) (r'α (αRep x)) :=
@@ -190,9 +236,9 @@ theorem time_dependent_vf_compact_local_flow_with_chart_bounds
     exact chart_flow_has_mfderiv (I := I) X (αRep x)
       (flowα (αRep x)) (extChartAt I (αRep x) x) hconf' hode' t ht
   · intro x
-    set α := αRep x with hαdef
-    set ext := extChartAt I α with hextdef
-    set g : ℝ → E := flowα α (ext x) with hgdef
+    let α : M := αRep x
+    let ext := extChartAt I α
+    let g : ℝ → E := flowα α (ext x)
     refine ⟨α, Tα α, Cα α, hTα α, hxsrc x, fun s hs => ?_⟩
     obtain ⟨hs0, hsmin⟩ := hs
     rw [lt_min_iff] at hsmin

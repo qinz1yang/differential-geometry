@@ -1,24 +1,29 @@
-import DifferentialGeometry.Topology.Manifold.ClosedCellChart
-import DifferentialGeometry.Geometry.Metric.Family.Pullback
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
+public import DifferentialGeometry.Geometry.Metric.Family.Pullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Topology.Manifold.ClosedCellChart
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Connection
 
-private local instance (m : ℕ) :
+local instance instChartedSpaceClosedCellPullback (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   Handle.closedCellChartedSpaceSucc m
 
-private local instance (m : ℕ) :
+local instance instIsManifoldClosedCellPullback (m : ℕ) :
     IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m
 
@@ -27,7 +32,7 @@ variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-variable (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+variable (D : Analysis.TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
   (Φ : PartialDiffeomorph (𝓡 (m + 1)) I
     (EuclideanSpace ℝ (Fin (m + 1))) M ∞)
   (c : EuclideanSpace ℝ (Fin (m + 1))) {r : ℝ} (hr : 0 < r)
@@ -38,11 +43,11 @@ def closedCellPullbackMetricFamily :
   metric t := (g t).pullback (closedCellChartMap Φ c r)
     (contMDiff_closedCellChartMap Φ c hr.le hsource)
     (injective_mfderiv_closedCellChartMap Φ c hr hsource)
-  connection t := leviCivitaConnectionOfMetric
+  connection t := leviCivitaConnection
     ((g t).pullback (closedCellChartMap Φ c r)
       (contMDiff_closedCellChartMap Φ c hr.le hsource)
       (injective_mfderiv_closedCellChartMap Φ c hr hsource))
-  metricCompatible _ := leviCivitaConnectionOfMetric_isMetricCompatible _
+  metricCompatible _ := leviCivitaConnection_isMetricCompatible _
 
 omit [FiniteDimensional ℝ E] in
 @[simp]
@@ -60,4 +65,4 @@ theorem metricFamilySmoothOn_closedCellPullbackMetricFamily
     (closedCellChartMap Φ c r) (contMDiff_closedCellChartMap Φ c hr.le hsource)
     (fun _ _ _ _ => rfl)
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family

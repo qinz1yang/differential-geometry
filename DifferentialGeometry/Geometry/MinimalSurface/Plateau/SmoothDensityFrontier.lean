@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SpanningDiskAreaDensity
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.LeastArea
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceAnnulus
+
+public section
 
 noncomputable section
 
@@ -97,12 +101,11 @@ omit [FiniteDimensional ℝ E] [T3Space M] [CompactSpace M] in
 theorem areaUpperApproximation_constantLipschitzContractibleLoop
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : M) :
     ∀ v : C(closedDisk, M),
-      v ∈ spanningDiskCompetitors g (constantLipschitzContractibleLoop g q).val.val →
-        ∀ ε : ℝ, 0 < ε → ∃ (w : C(closedDisk, M)) (W : ℂ → M),
-          SmoothDiskExtension (E := E) w W ∧
-            diskTrace w = (constantLipschitzContractibleLoop g q).val.val ∧
-              riemannianDiskArea g w ≤ riemannianDiskArea g v + ε := by
-  intro v _hv ε hε
+      ∀ ε : ℝ, 0 < ε → ∃ (w : C(closedDisk, M)) (W : ℂ → M),
+        SmoothDiskExtension (E := E) w W ∧
+          diskTrace w = (constantLipschitzContractibleLoop g q).val.val ∧
+            riemannianDiskArea g w ≤ riemannianDiskArea g v + ε := by
+  intro v ε hε
   refine ⟨ContinuousMap.const closedDisk q, fun _ => q, ⟨fun _ => rfl, univ, isOpen_univ,
     subset_univ _, contMDiffOn_const⟩, rfl, ?_⟩
   change riemannianDiskArea g (fun _ : closedDisk => q) ≤ riemannianDiskArea g v + ε

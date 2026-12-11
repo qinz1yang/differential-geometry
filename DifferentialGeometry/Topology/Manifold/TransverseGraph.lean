@@ -1,8 +1,31 @@
-import DifferentialGeometry.Topology.Covering.OrderedFiber
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Covering.SimplyConnected
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Topology.Covering.OrderedFiber
+public import DifferentialGeometry.Topology.Covering.SimplyConnected
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+public section
 
 noncomputable section
 open Set Function
@@ -65,7 +88,7 @@ theorem exists_diffeomorph_graph_of_transverse_embedding
     exact isLocalDiffeomorphAt_of_hasMFDerivAt_equiv q hq p A
       ((hq.mdifferentiable (by decide) p).hasMFDerivAt)
   let : T2Space M := T2Space.of_injective_continuous hinj he.continuous
-  have hcover := hloc.isLocalHomeomorph.covering_compact
+  have hcover := isLocalHomeomorph_iff_isCoveringMap.mp hloc.isLocalHomeomorph
   have hbij : Function.Bijective q :=
     ⟨DifferentialGeometry.Topology.Covering.injective_of_continuous_fiber_separating_map hcover
       (fun p ↦ (e p).2) (continuous_snd.comp he.continuous)

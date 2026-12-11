@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Constructions
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Constructions
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
@@ -19,6 +23,9 @@ def cellBoundaryInclusion (n : ℕ) : CellBoundary n → ClosedCell n :=
 
 def closedCellCenter (n : ℕ) : ClosedCell n :=
   ⟨0, by simp⟩
+
+instance closedCellNonempty (n : ℕ) : Nonempty (ClosedCell n) :=
+  ⟨closedCellCenter n⟩
 
 def cellInteriorInclusion (n : ℕ) : CellInterior n → ClosedCell n :=
   fun x => ⟨x, le_of_lt x.2⟩

@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+module
 
-namespace DifferentialGeometry.Horospherical
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
 
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open HyperbolicAction (poMulAction)
-open MobiusBoundary (ptInfty ptInfty_val_castSucc horoVec_castSucc horizOf)
-open AsymptoticRays (rayTo)
-open ProjectiveOrthogonalGroup (PO)
+public section
+
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
+
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (poMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations (ptInfty ptInfty_val_castSucc horoVec_castSucc horizOf)
+open DifferentialGeometry.AsymptoticRays (rayTo)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
 
 variable {m : ℕ}
 
@@ -18,11 +22,11 @@ theorem rayTo_ofCoords (x : Horizontal m) (h : ℝ) (hh : 0 < h) (t : ℝ) :
     rw [Real.exp_neg, mul_inv_rev]
   apply ext_of_horizOf_vHeight
   · ext i
-    simp only [HorosphereProjection.rayTo_val_exp, ofCoords, ofCoordsVec, horizOf,
+    simp only [Horosphere.rayTo_val_exp, ofCoords, ofCoordsVec, horizOf,
       Pi.add_apply, Pi.smul_apply, smul_eq_mul, horoVec_castSucc,
       ptInfty_val_castSucc, mul_zero, add_zero]
     rw [← mul_assoc, he]
-  · rw [HorosphereProjection.rayTo_val_exp, vHeight_add, vHeight_smul,
+  · rw [Horosphere.rayTo_val_exp, vHeight_add, vHeight_smul,
       vHeight_smul, vHeight_ptInfty]
     change Real.exp (-t) * vHeight (ofCoordsVec x h) + _ * 0 =
       vHeight (ofCoordsVec x (h * Real.exp t))
@@ -40,7 +44,7 @@ theorem rayTo_inv_smul_ofCoords_exp (ξ : BoundaryH (m + 1)) (a : PO (m + 1) 1)
   change a • ξ = ptInfty at ha
   have hi : a⁻¹ • (ptInfty : BoundaryH (m + 1)) = ξ := by
     rw [← ha, inv_smul_smul]
-  have h := BoundaryExtension.po_smul_rayTo (Nat.le_add_left 1 m) a⁻¹
+  have h := LorentzModel.Boundary.po_smul_rayTo (Nat.le_add_left 1 m) a⁻¹
     (ofCoords x (Real.exp ℓ) (Real.exp_pos ℓ)) ptInfty t
   rw [hi, rayTo_ofCoords] at h
   change rayTo (a⁻¹ • ofCoords x (Real.exp ℓ) (Real.exp_pos ℓ)) ξ t =
@@ -50,4 +54,4 @@ theorem rayTo_inv_smul_ofCoords_exp (ξ : BoundaryH (m + 1)) (a : PO (m + 1) 1)
   apply HUpper.ext
   simp only [ofCoords, Real.exp_add]
 
-end DifferentialGeometry.Horospherical
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere

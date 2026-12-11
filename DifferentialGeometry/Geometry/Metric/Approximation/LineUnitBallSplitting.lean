@@ -1,41 +1,24 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainer
-import DifferentialGeometry.Geometry.Metric.Approximation.OppositeLineLifts
-import DifferentialGeometry.Geometry.Metric.Approximation.UniformLongStrainerSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
-import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
-import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
-import DifferentialGeometry.Geometry.Comparison.FourPointMonotone
+module
 
-/-!
-# A line approximation excludes rank zero on the unit ball (LC76, metric kernel)
+public import DifferentialGeometry.Geometry.Comparison.FourPointMonotone
+public import Mathlib.Topology.Bases
+public import DifferentialGeometry.Geometry.Comparison.ModelSide
+public import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainer
+public import DifferentialGeometry.Geometry.Metric.Approximation.OppositeLineLifts
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+public import DifferentialGeometry.Geometry.Metric.Approximation.UniformLongStrainerSplitting
+public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 
-Blueprint `master207A.tex`, LC76 (`lem:collapse-line-cone-unit-splitting`, lines 24480–24529).
-For every `0 < β < 1` and dimension bound `n ≥ 1` there are `δℓ, Λℓ > 0` such that a complete
-geodesic space `X` with `dimH B(p, 2) ≤ n`, four-point comparison at curvature `-(1/60)²` on
-`B(p, 7)`, and a pointed Kleiner–Lott `δ`-map from `(X, p)` to the real line
-with `δ < δℓ` has, at EVERY `q ∈ B(p, 1)` and for EVERY factor `λ ≥ Λℓ`, a normalized
-`(1, β)`-splitting of `(X, λ d, q)`.
+open DifferentialGeometry.Geometry.Comparison
 
-The proof is the blueprint's: opposite lifts of `F(q) ± 4` shortened to equal legs
-(`exists_equal_radius_line_lifts`), the equal-leg angle defect at curvature `-(1/60)²`, AC64
-shortening of both legs to `L / λ` with `L = σ⁻¹`, the resulting chord forces the comparison
-angle above `π - σ` at curvature `-σ` for `λ d`, and AC55 (`exists_prescribed_splitting_parameter`)
-gives the splitting. AC55 consumes comparison at curvature `-σ λ²` for the original distance;
-it follows from the single level `-(1/60)²` by monotonicity of four-point comparison in the
-curvature (`fourPointComparison.forall_ge`, lane MON).
--/
+public section
 
 set_option autoImplicit false
 
 open Set Metric Real
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-/-- Four-point comparison is invariant under rescaling the distance by `c` and the curvature by
-`c⁻²`. -/
 theorem fourPointComparison_rescale_iff {X : Type*} {m : MetricSpace X} {c κ : ℝ} (hc : 0 < c)
     (hκ : 0 ≤ κ) {Ω : Set X} :
     @fourPointComparison X (m.rescale c hc) κ Ω ↔ @fourPointComparison X m (κ * c ^ 2) Ω := by
@@ -51,8 +34,6 @@ theorem fourPointComparison_rescale_iff {X : Type*} {m : MetricSpace X} {c κ : 
     simp only [MetricSpace.rescale_dist, hscale]
     exact ht
 
-/-- AC64 shortening of an equal-leg triangle with a comparison angle above `π - θ` to legs of
-length `s`: the chord of the shortened triangle exceeds `2 s cos (θ/2)`. -/
 theorem exists_shortened_equal_leg_chord {X : Type*} [MetricSpace X]
     (hsegments : ∀ x y : X, ∃ c : Icc (0 : ℝ) 1 → X,
       c ⟨0, by norm_num⟩ = x ∧ c ⟨1, by norm_num⟩ = y ∧
@@ -96,8 +77,6 @@ theorem exists_shortened_equal_leg_chord {X : Type*} [MetricSpace X]
   exact two_mul_cos_half_lt_of_pi_sub_lt_comparisonAngleNegCurvature hK hs dist_nonneg hup hθ
     hθpi h
 
-/-- The chord of a shortened triangle, rescaled to legs `σ⁻¹`, forces the comparison angle
-above `π - σ` at curvature `-σ`, for the auxiliary angle of `exists_annular_strainer_angle`. -/
 theorem pi_sub_lt_comparisonAngle_of_scaled_chord {σ θ s c lam : ℝ} (hσ : 0 < σ)
     (hθbudget : 4 * cosh (sqrt σ * (σ⁻¹ + σ⁻¹)) * (1 - cos (θ / 2)) < 1 - cos σ)
     (hs : 0 < s) (hlam : 0 < lam) (hlams : lam * s = σ⁻¹)
@@ -127,16 +106,12 @@ theorem pi_sub_lt_comparisonAngle_of_scaled_chord {σ θ s c lam : ℝ} (hσ : 0
     linarith
   rwa [sq_sqrt hσ.le] at hfinal
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u
 
-/-- AC55 applied to a one-strainer at exact scale `σ⁻¹` of the rescaled distance `λ d` at `q`:
-the conclusion is a normalized `(1, β)`-splitting of `(X, λ d, q)`. The geometric inputs are
-read off in the original distance: dimension of the `σ⁻¹ / λ`-ball, comparison at curvature
-`-σ λ²` on an open set containing it, and the two anchors at exact distance `σ⁻¹ / λ`. -/
 theorem hasEuclideanSplitting_one_of_rescaled_strainer {n : ℕ} {β σ : ℝ}
     (hσ : 0 < σ)
     (hAC55 : ∀ k : ℕ, 1 ≤ k → k ≤ n →
@@ -156,7 +131,7 @@ theorem hasEuclideanSplitting_one_of_rescaled_strainer {n : ℕ} {β σ : ℝ}
       (∀ j l, j ≠ l → Real.pi / 2 - σ ≤
         comparisonAngleNegCurvature σ σ⁻¹ σ⁻¹ (dist (aPlus j) (aMinus l))) →
       ∃ (Z : Type) (m : MetricSpace Z), letI := m
-        ∃ (z : Z) (F : KleinerLottApprox o
+        ∃ (z : Z) (F : KleinerLottApproximation.KleinerLottApprox o
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), z)) β),
           ∀ x : X, (F.toFun x).fst =
             WithLp.toLp 2 (fun j => dist o (aPlus j) - dist x (aPlus j)))
@@ -170,7 +145,7 @@ theorem hasEuclideanSplitting_one_of_rescaled_strainer {n : ℕ} {β σ : ℝ}
     (ha : lam * dist q a = σ⁻¹) (hb : lam * dist q b = σ⁻¹)
     (hangle : π - σ < comparisonAngleNegCurvature σ (lam * dist q a) (lam * dist q b)
       (lam * dist a b)) :
-    @HasEuclideanSplitting.{u, 0} X (m.rescale lam hlam) q 1 β := by
+    @SplittingRank.HasEuclideanSplitting.{u, 0} X (m.rescale lam hlam) q 1 β := by
   have hball := MetricSpace.rescale_ball m lam hlam q (σ⁻¹ / lam)
   have hc : lam * (σ⁻¹ / lam) = σ⁻¹ := by field_simp
   rw [hc] at hball
@@ -190,8 +165,6 @@ theorem hasEuclideanSplitting_one_of_rescaled_strainer {n : ℕ} {β σ : ℝ}
     (fun j l hjl => absurd (Subsingleton.elim j l) hjl)
   exact ⟨Z, mZ, z, ⟨F⟩⟩
 
-/-- **LC76 (metric kernel).** A line approximation excludes rank zero on the unit ball at
-every sufficiently large scale. -/
 theorem exists_line_unit_ball_splitting_parameter {n : ℕ} (hn : 1 ≤ n) {β : ℝ} (hβ : 0 < β)
     (hβone : β < 1) :
     ∃ δℓ Λℓ : ℝ, 0 < δℓ ∧ 0 < Λℓ ∧
@@ -201,9 +174,9 @@ theorem exists_line_unit_ball_splitting_parameter {n : ℕ} (hn : 1 ≤ n) {β :
           ∀ s t, dist (f s) (f t) = dist x y * dist s t) →
       ∀ p : X, dimH (ball p 2) ≤ n →
       fourPointComparison ((1 / 60) ^ 2) (ball p 7) →
-      ∀ {δ o : ℝ}, KleinerLottApprox p o δ → δ < δℓ →
+      ∀ {δ o : ℝ}, KleinerLottApproximation.KleinerLottApprox p o δ → δ < δℓ →
       ∀ q ∈ ball p 1, ∀ (lam : ℝ) (hlam : 0 < lam), Λℓ ≤ lam →
-        @HasEuclideanSplitting.{u, 0} X (m.rescale lam hlam) q 1 β := by
+        @SplittingRank.HasEuclideanSplitting.{u, 0} X (m.rescale lam hlam) q 1 β := by
   obtain ⟨σ, hσ, hσone, hAC55⟩ := exists_prescribed_splitting_parameter.{u} hn hβ hβone
   obtain ⟨θ, hθ, hθone, hθbudget⟩ := exists_annular_strainer_angle hσ hσone
   have hcosθ : 0 < 1 - cos θ := by
@@ -229,7 +202,6 @@ theorem exists_line_unit_ball_splitting_parameter {n : ℕ} (hn : 1 ≤ n) {β :
   have hδinv : 100 < δ⁻¹ := by
     rw [lt_inv_comm₀ (by norm_num) hδpos]
     linarith
-  -- Opposite lifts of `F(q) ± 4`, shortened to equal legs.
   have hqball : q ∈ ball p δ⁻¹ := by
     change dist q p < δ⁻¹
     linarith
@@ -243,7 +215,6 @@ theorem exists_line_unit_ball_splitting_parameter {n : ℕ} (hn : 1 ≤ n) {β :
       (by nlinarith) hθ.le
     rw [div_lt_iff₀ hDpos]
     nlinarith
-  -- Shorten both legs to `s = L / λ ≤ 1 < D`.
   set s : ℝ := L / lam with hs
   have hspos : 0 < s := div_pos hLpos hlam
   have hs1 : s ≤ 1 := by
@@ -262,7 +233,6 @@ theorem exists_line_unit_ball_splitting_parameter {n : ℕ} (hn : 1 ≤ n) {β :
     hchord dist_nonneg hcs
   have hangle' : π - σ < comparisonAngleNegCurvature σ (lam * dist q x') (lam * dist q y')
       (lam * dist x' y') := by rw [hqx', hqy']; exact hangle
-  -- AC55 in the rescaled distance.
   have hσlam : (1 / 60) ^ 2 ≤ σ * lam ^ 2 := by
     have h1 : 1 ≤ σ * lam := by
       have := mul_le_mul_of_nonneg_left hΛ hσ.le
@@ -278,4 +248,4 @@ theorem exists_line_unit_ball_splitting_parameter {n : ℕ} (hn : 1 ≤ n) {β :
     change dist w p < 7
     linarith [dist_triangle w q p]
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

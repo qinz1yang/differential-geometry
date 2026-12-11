@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
-import Mathlib.Analysis.Calculus.TangentCone.Basic
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+public import Mathlib.Analysis.Calculus.TangentCone.Basic
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,22 +22,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def iteratedFDerivSeminorm (N : ℕ) (f : E → ℝ) (s : Set E) (y : E) : ℝ :=
   ∑ l ∈ Finset.range (N + 1), ‖iteratedFDerivWithin ℝ l f s y‖
 
-lemma iteratedFDerivSeminorm_nonneg (N : ℕ) (f : E → ℝ) (s : Set E) (y : E) :
-    0 ≤ iteratedFDerivSeminorm N f s y :=
-  Finset.sum_nonneg fun _ _ => norm_nonneg _
-
 lemma iteratedFDerivSeminorm_mono
     {N N' : ℕ} (hN : N ≤ N') (f : E → ℝ) (s : Set E) (y : E) :
     iteratedFDerivSeminorm N f s y ≤ iteratedFDerivSeminorm N' f s y := by
   unfold iteratedFDerivSeminorm
   refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun _ _ _ => norm_nonneg _)
   exact Finset.range_mono (Nat.succ_le_succ hN)
-
-lemma norm_iteratedFDerivWithin_le_seminorm
-    {N l : ℕ} (hl : l ≤ N) (f : E → ℝ) (s : Set E) (y : E) :
-    ‖iteratedFDerivWithin ℝ l f s y‖ ≤ iteratedFDerivSeminorm N f s y :=
-  Finset.single_le_sum (f := fun l => ‖iteratedFDerivWithin ℝ l f s y‖)
-    (fun _ _ => norm_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hl))
 
 lemma iteratedFDerivSeminorm_sub_comm
     {f g : E → ℝ} {s : Set E} (hs : UniqueDiffOn ℝ s) {y : E} (hy : y ∈ s) (N : ℕ) :
@@ -95,7 +89,7 @@ theorem norm_iteratedFDerivWithin_mul_le_uniformBound
     norm_iteratedFDerivWithin_mul_le hδ hh hs.uniqueDiffOn hyS (by exact_mod_cast le_top)
   refine hLeibniz.trans ?_
   have hseminorm_nn : 0 ≤ iteratedFDerivSeminorm N δ s y :=
-    iteratedFDerivSeminorm_nonneg N δ s y
+    Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hterm : ∀ i ∈ Finset.range (N + 1),
       (N.choose i : ℝ) * ‖iteratedFDerivWithin ℝ i δ s y‖ *
           ‖iteratedFDerivWithin ℝ (N - i) h s y‖ ≤
@@ -103,7 +97,8 @@ theorem norm_iteratedFDerivWithin_mul_le_uniformBound
     intro i hi
     have hiN : i ≤ N := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
     have hδ_le : ‖iteratedFDerivWithin ℝ i δ s y‖ ≤ iteratedFDerivSeminorm N δ s y :=
-      norm_iteratedFDerivWithin_le_seminorm hiN δ s y
+      Finset.single_le_sum (f := fun l => ‖iteratedFDerivWithin ℝ l δ s y‖)
+        (fun _ _ => norm_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hiN))
     have hh_le : ‖iteratedFDerivWithin ℝ (N - i) h s y‖ ≤ B :=
       hHbound y hy (N - i) (Nat.sub_le N i)
     have hchoose_nn : (0 : ℝ) ≤ (N.choose i : ℝ) := by positivity

@@ -1,7 +1,11 @@
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+public section
 
 set_option autoImplicit false
 
@@ -9,7 +13,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 variable {A M : Type*} [TopologicalSpace A] [CompactSpace A] [ConnectedSpace A]
   [TopologicalSpace M] [T2Space M]
@@ -23,7 +27,6 @@ theorem bicollar_band_compact_connected {s t : ℝ} (hst : s ≤ t) :
       IsConnected (φ '' ((univ : Set A) ×ˢ Icc s t)) :=
   ⟨(isCompact_univ.prod isCompact_Icc).image hφ.continuous,
     (isConnected_univ.prod (isConnected_Icc hst)).image φ hφ.continuous.continuousOn⟩
-
 
 theorem bicollar_band_closure {s t : ℝ} (hst : s < t) :
     closure (φ '' ((univ : Set A) ×ˢ Ioo s t)) =
@@ -58,7 +61,6 @@ theorem bicollar_band_interior (s t : ℝ) :
     exact ⟨x, hx, rfl⟩
   · exact hφ.isOpenMap.image_interior_subset C
 
-
 theorem bicollar_band_frontier {s t : ℝ} (hst : s < t) :
     frontier (φ '' ((univ : Set A) ×ˢ Icc s t)) =
       range (fun y => φ (y, s)) ∪ range (fun y => φ (y, t)) := by
@@ -85,4 +87,4 @@ theorem bicollar_band_frontier {s t : ℝ} (hst : s < t) :
       change z = t at hz
       exact (ne_of_lt hzhi) hz
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation

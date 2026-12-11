@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.CurveSubdivision
+module
+
+public import DifferentialGeometry.Analysis.Calculus.CurveSubdivision
+
+public section
 
 open Set Metric
 
-namespace DifferentialGeometry.Topology.PeriodicCurve
+namespace DifferentialGeometry.Topology.Embedding
 
 theorem exists_uniform_separation
     {E : Type*} [NormedAddCommGroup E] {γ : ℝ → E}
@@ -28,7 +32,6 @@ theorem exists_uniform_separation
     ((hγ.comp continuous_fst).sub (hγ.comp continuous_snd)).continuousOn hne
   exact ⟨ε, hε, fun x hx y hy hlow hhigh => by
     simpa only [dist_eq_norm, Pi.sub_apply, Function.comp_apply] using hbound (x, y) ⟨⟨hx, hy⟩, hlow, hhigh⟩⟩
-
 
 private theorem exists_positive_projection_margin
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -122,4 +125,4 @@ theorem exists_pos_forall_injOn_of_periodic
     intro heq
     simp only [heq, map_zero, lt_self_iff_false] at h
 
-end DifferentialGeometry.Topology.PeriodicCurve
+end DifferentialGeometry.Topology.Embedding

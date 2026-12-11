@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.Tensor04SectionalNonnegativeCone
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Tensor
+module
+
+public import DifferentialGeometry.Analysis.Convex.Tensor04SectionalNonnegativeCone
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Tensor
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,9 +11,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open DifferentialGeometry.Analysis.Convex
-open DifferentialGeometry.Analysis.InnerProductSpace
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

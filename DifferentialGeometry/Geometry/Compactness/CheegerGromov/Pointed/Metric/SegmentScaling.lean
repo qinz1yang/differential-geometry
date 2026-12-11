@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scaling
-import DifferentialGeometry.Geometry.Metric.Segment
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Metric.Segment
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +12,7 @@ open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -18,7 +21,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-theorem PointedRiemannianManifold.exists_isometric_segment_scaleMetric
+theorem exists_isometric_segment_scaleMetric
     (L : PointedRiemannianManifold.{u, uE, uH} I) (hL : PathConnectedSpace L.M)
     (c : ℝ) (hc : 0 < c) {rho : ℝ} (hrho : 0 < rho) :
     let _ : EMetricSpace L.M := L.emetricSpace
@@ -104,4 +107,4 @@ theorem PointedRiemannianManifold.exists_isometric_segment_scaleMetric
       (metricScalar_smooth LB.metric).continuous.continuousAt) hx.symm
   exact ⟨gB, fun _ => rfl, hiso, hbaseB, hblowB, q, hq, hdist, hmissing⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold

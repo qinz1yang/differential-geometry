@@ -1,8 +1,12 @@
-import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
-import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
-import Mathlib.CategoryTheory.Limits.Types.Pushouts
-import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,10 +16,9 @@ open CategoryTheory CategoryTheory.Limits Simplicial Opposite
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 variable {X : _root_.SSet.{u}} (s : X.N)
-
 
 def costar : X.Subcomplex where
   obj m := {x | ¬s.subcomplex ≤ Subfunctor.ofSection x}
@@ -23,19 +26,15 @@ def costar : X.Subcomplex where
     rw [Subfunctor.ofSection_le_iff]
     exact ⟨f, rfl⟩))
 
-
 @[simp]
 theorem mem_costar_iff {m : SimplexCategoryᵒᵖ} (x : X.obj m) :
     x ∈ (costar s).obj m ↔ ¬s.subcomplex ≤ Subfunctor.ofSection x := Iff.rfl
 
-
 theorem notMem_costar : s.simplex ∉ (costar s).obj _ := by
   exact fun h ↦ h le_rfl
 
-
 def nondegenerateCellMap : (Δ[s.dim] : _root_.SSet.{u}) ⟶ X :=
   _root_.SSet.yonedaEquiv.symm s.simplex
-
 
 theorem costar_preimage_cellMap :
     (costar s).preimage (nondegenerateCellMap s) = _root_.SSet.boundary s.dim := by
@@ -62,7 +61,6 @@ theorem costar_preimage_cellMap :
 theorem nondegenerate_mem_costar_iff (t : X.N) :
     t.simplex ∈ (costar s).obj _ ↔ ¬s ≤ t := Iff.rfl
 
-
 theorem costar_sup_cell_eq_top (hs : IsMax s) :
     costar s ⊔ s.subcomplex = ⊤ := by
   apply top_unique
@@ -75,7 +73,6 @@ theorem costar_sup_cell_eq_top (hs : IsMax s) :
     exact le_sup_right
   · exact (show t.subcomplex ≤ costar s from
       (Subfunctor.ofSection_le_iff _ _).mpr h).trans le_sup_left
-
 
 theorem nondegenerateCellMap_injOn_compl_boundary (m : ℕ) :
     Set.InjOn ((nondegenerateCellMap s).app (op ⦋m⦌))
@@ -96,12 +93,10 @@ def costarAttachingMap : (_root_.SSet.boundary s.dim : _root_.SSet.{u}) ⟶ cost
       costar_preimage_cellMap]
     simp)
 
-
 @[reassoc (attr := simp)]
 theorem costarAttachingMap_inclusion :
     costarAttachingMap s ≫ (costar s).ι =
       (_root_.SSet.boundary s.dim).ι ≫ nondegenerateCellMap s := rfl
-
 
 theorem costar_cell_isPullback :
     IsPullback (costarAttachingMap s) (_root_.SSet.boundary s.dim).ι
@@ -174,4 +169,4 @@ theorem card_costar_nondegenerate_lt [X.Finite] :
   obtain ⟨t, ht⟩ := h s
   exact (costarNondegenerateEquiv s t).prop (le_of_eq ht.symm)
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

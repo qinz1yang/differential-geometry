@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Extension
+module
 
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Extension
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
 
+@[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
@@ -12,15 +14,14 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric
+
 
 open Set TopologicalSpace
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -29,7 +30,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 def normalQuarter
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -44,7 +45,7 @@ def normalQuarter
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalQuarter_sub
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -59,7 +60,7 @@ theorem normalQuarter_sub
   exact normalInner_sub (I := I) Y x
 
 def normalQuarterImage
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -75,7 +76,7 @@ def normalQuarterImage
       (normalQuarter_sub (I := I) Y x)⟩
 
 noncomputable def normalQuarterDiffeo
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -87,28 +88,12 @@ noncomputable def normalQuarterDiffeo
   letI : IsManifold I ∞ Y.M := Y.smooth
   letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   unfold normalQuarterImage
-  exact PartialDiffeomorph.toOpensDiffeo (normalExpPD (I := I) Y x)
+  exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo (normalExpPD (I := I) Y x)
     (normalQuarter_sub (I := I) Y x)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem normalQuarterSigma
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
-    letI : TopologicalSpace Y.M := Y.topology
-    letI : ChartedSpace H Y.M := Y.charted
-    letI : IsManifold I ∞ Y.M := Y.smooth
-    letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-    SigmaCompactSpace (normalQuarter (I := I) Y x) := by
-  let : TopologicalSpace Y.M := Y.topology
-  let : ChartedSpace H Y.M := Y.charted
-  let : IsManifold I ∞ Y.M := Y.smooth
-  let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-  let : LocallyCompactSpace (normalQuarter (I := I) Y x) :=
-    (normalQuarter (I := I) Y x).2.locallyCompactSpace
-  infer_instance
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem normalQuarterImageSigma
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -119,7 +104,8 @@ theorem normalQuarterImageSigma
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
+    (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   apply isSigmaCompact_univ_iff.mp
   have hrange : Set.range (normalQuarterDiffeo (I := I) Y x :
       normalQuarter (I := I) Y x → normalQuarterImage (I := I) Y x) =
@@ -130,7 +116,7 @@ theorem normalQuarterImageSigma
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem quarterDiffeo_apply
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (z : normalQuarter (I := I) Y x) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -143,7 +129,7 @@ theorem quarterDiffeo_apply
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem quarterDiffeo_mfd
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (z : normalQuarter (I := I) Y x) (v : E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -162,7 +148,7 @@ theorem quarterDiffeo_mfd
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-  have h := PartialDiffeomorph.mfderiv_toOpensDiffeo
+  have h := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
     (normalExpPD (I := I) Y x) (normalQuarter_sub (I := I) Y x) z
       ((tangentSpaceModelContinuousLinearEquiv
         (I := modelWithCornersSelf Real E) z).symm v)
@@ -200,7 +186,7 @@ private theorem metric_ext
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalTotal_quarter
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -208,12 +194,13 @@ theorem normalTotal_quarter
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-      normalQuarterSigma (I := I) Y x
+      (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
     letI : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
       normalQuarterImageSigma (I := I) Y x
     (normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E))
         (normalQuarter (I := I) Y x) =
-      Diffeomorph.pullbackMetricCross
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (Y.metric.restrictOpen (I := I) (normalQuarterImage (I := I) Y x))
         (normalQuarterDiffeo (I := I) Y x) := by
   let : TopologicalSpace Y.M := Y.topology
@@ -223,7 +210,8 @@ theorem normalTotal_quarter
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
+    (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   let : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
     normalQuarterImageSigma (I := I) Y x
   apply metric_ext (M := normalQuarter (I := I) Y x)
@@ -245,7 +233,7 @@ theorem normalTotal_quarter
       (I := modelWithCornersSelf Real E) (z : E)).injective
     simp only [      tangentSpaceModelContinuousLinearEquiv_symm_apply]
   rw [SmoothRiemannianMetric.restrictOpen_inner,
-    Diffeomorph.pullbackMetricCross_inner,
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     SmoothRiemannianMetric.restrictOpen_inner]
   rw [quarterDiffeo_apply, quarterDiffeo_mfd, quarterDiffeo_mfd]
   calc
@@ -269,7 +257,7 @@ theorem normalTotal_quarter
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normal_cov_map
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -277,7 +265,8 @@ theorem normal_cov_map
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-      normalQuarterSigma (I := I) Y x
+      (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
     letI : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
       normalQuarterImageSigma (I := I) Y x
     ∀ (V : ContMDiffSection 𝓘(Real, E) E (∞ : WithTop ℕ∞)
@@ -318,7 +307,8 @@ theorem normal_cov_map
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
+    (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   let : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
     normalQuarterImageSigma (I := I) Y x
   intro V Z z v hEq
@@ -423,11 +413,11 @@ theorem normal_cov_map
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalGeo_map
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (gamma : Real → E) (s : Set Real) (hs : IsOpen s)
     (hmem : ∀ t ∈ s, gamma t ∈ (normalQuarter (I := I) Y x : Set E))
     (hgamma : ContMDiffOn 𝓘(Real, Real) 𝓘(Real, E) ∞ gamma s)
-    (hgeo : Geometry.Riemannian.Geodesic.IsGeodesicOn (I := 𝓘(Real, E))
+    (hgeo : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicOn (I := 𝓘(Real, E))
       (normalTotal (I := I) Y x) gamma s) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -435,7 +425,7 @@ theorem normalGeo_map
     letI : SigmaCompactSpace Y.M := Y.sigmaCompact
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-    Geometry.Riemannian.Geodesic.IsGeodesicOn (I := I) Y.metric
+    DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicOn (I := I) Y.metric
       (fun t ↦ expMapDiffeo (I := I) Y.metric x (gamma t)) s := by
   classical
   let : TopologicalSpace Y.M := Y.topology
@@ -445,7 +435,8 @@ theorem normalGeo_map
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
+    (letI := (normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   let : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
     normalQuarterImageSigma (I := I) Y x
   let z0 : normalQuarter (I := I) Y x := ⟨0, by
@@ -467,31 +458,31 @@ theorem normalGeo_map
       (V := normalQuarter (I := I) Y x) (f := fun r ↦ (gammaQ r : E))
       (fun r ↦ (gammaQ r).2)
       ((hbaseSmooth t ht).contMDiffAt (hs.mem_nhds ht))).contMDiffWithinAt
-  have hqGeoAmbient : Geometry.Riemannian.Geodesic.IsGeodesicOn
+  have hqGeoAmbient : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicOn
       (I := 𝓘(Real, E)) (normalTotal (I := I) Y x)
       (fun t ↦ (gammaQ t : E)) s := by
     intro t ht
     have hev : (fun r ↦ (gammaQ r : E)) =ᶠ[nhds t] gamma :=
       (Set.EqOn.eventuallyEq_of_mem hval (hs.mem_nhds ht))
-    exact Geometry.Riemannian.Geodesic.HasGeodesicEquationAt.congr_of_eventuallyEq_at
+    exact DifferentialGeometry.Geometry.Geodesic.Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at
       (hval t ht) hev (hgeo t ht)
-  have hqGeoRestr : Geometry.Riemannian.Geodesic.IsGeodesicOn
+  have hqGeoRestr : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicOn
       (I := 𝓘(Real, E))
       ((normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E))
         (normalQuarter (I := I) Y x)) gammaQ s :=
-    (Geometry.Riemannian.Geodesic.geodesicOn_open_iff
+    (DifferentialGeometry.Geometry.Geodesic.Naturality.geodesicOn_open_iff
       (I := 𝓘(Real, E)) (normalTotal (I := I) Y x)
       (normalQuarter (I := I) Y x) gammaQ s).2 hqGeoAmbient
   rw [normalTotal_quarter (I := I) Y x] at hqGeoRestr
-  have hmapRestr := Geometry.Riemannian.Geodesic.geodesicOn_mapLocal
+  have hmapRestr := DifferentialGeometry.Geometry.Geodesic.Naturality.geodesicOn_mapLocal
     (I := 𝓘(Real, E)) (J := I)
     (Y.metric.restrictOpen (I := I) (normalQuarterImage (I := I) Y x))
     (normalQuarterDiffeo (I := I) Y x) gammaQ s hs hqSmooth hqGeoRestr
-  have hmapAmbient : Geometry.Riemannian.Geodesic.IsGeodesicOn (I := I)
+  have hmapAmbient : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicOn (I := I)
       Y.metric
       (fun t ↦ ((normalQuarterDiffeo (I := I) Y x (gammaQ t) :
         normalQuarterImage (I := I) Y x) : Y.M)) s :=
-    (Geometry.Riemannian.Geodesic.geodesicOn_open_iff (I := I) Y.metric
+    (DifferentialGeometry.Geometry.Geodesic.Naturality.geodesicOn_open_iff (I := I) Y.metric
       (normalQuarterImage (I := I) Y x)
       (fun t ↦ normalQuarterDiffeo (I := I) Y x (gammaQ t)) s).1 hmapRestr
   intro t ht
@@ -501,8 +492,8 @@ theorem normalGeo_map
     filter_upwards [hs.mem_nhds ht] with r hr
     rw [← hval r hr]
     exact (quarterDiffeo_apply (I := I) Y x (gammaQ r)).symm
-  exact Geometry.Riemannian.Geodesic.HasGeodesicEquationAt.congr_of_eventuallyEq_at
+  exact DifferentialGeometry.Geometry.Geodesic.Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at
     hev.self_of_nhds hev (hmapAmbient t ht)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric

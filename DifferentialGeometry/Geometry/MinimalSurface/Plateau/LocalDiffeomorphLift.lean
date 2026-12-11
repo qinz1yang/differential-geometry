@@ -1,8 +1,33 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionLift
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIsoDifferentiable
-import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIsoDifferentiable
+public import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
+public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionLift
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionSmoothInterior
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.Regular
+
+public section
 
 set_option autoImplicit false
 
@@ -10,23 +35,10 @@ noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set MeasureTheory
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
-
-private theorem diskMapPartial_comp_of_mdifferentiableAt
-    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace E M]
-    [TopologicalSpace N] [ChartedSpace F N]
-    (p : M → N) (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)
-    {U : ℂ → M} {z : ℂ} (hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)
-    (v : ℂ) :
-    diskMapPartial (p ∘ U) z v =
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) p (U z) (diskMapPartial U z v) := by
-  exact congrArg (fun L : ℂ →L[ℝ] F => L v)
-    (mfderiv_comp z (hp.mdifferentiableAt (by simp)) hU)
 
 private theorem diskSmoothInterior_of_localDiffeomorph_lift
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -86,7 +98,7 @@ private theorem diskMapCovariantPartial_map_localIso
       (hs.mem_nhds hz0)).comp 0 hline
   have hfield : DifferentiableAt ℝ (chartRepAt curve field 0) 0 :=
     (contDiffAt_chartRepAt_of_section hsection).differentiableAt (by simp)
-  have hnat := covDerivAlong_map_localIso_of_mdifferentiableAt
+  have hnat := Connection.ParallelTransport.Naturality.covDerivAlong_map_localIso_of_mdifferentiableAt
     (g.pullback p hp himm) g hps
     (fun x a b => SmoothRiemannianMetric.pullback_inner g p hp himm x a b)
     curve field 0 hcurve hfield
@@ -94,7 +106,7 @@ private theorem diskMapCovariantPartial_map_localIso
       covDerivAlong g (fun t => p (curve t))
         (fun t => mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) p (curve t) (field t)) 0 =
       diskMapCovariantPartial g (p ∘ U) z v w := by
-    apply DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+    apply DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
     · exact Eventually.of_forall fun _ => rfl
     · filter_upwards [hline.continuousAt.preimage_mem_nhds (hs.mem_nhds hz0)] with t ht
       exact (diskMapPartial_comp_of_mdifferentiableAt p hp
@@ -121,9 +133,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N] [T2Space N]
 
-/-- The supplied lift of the same Morrey disk is a Morrey disk for the literal
-pullback metric. The boundary compatibility and metric-Lipschitz bound belong
-to that same lift; interior smoothness and harmonicity are derived. -/
 theorem IsMorreyDisk.of_localDiffeomorph_lift
     {g : SmoothRiemannianMetric 𝓘(ℝ, F) N} {γ : freeLoop N} {u : C(closedDisk, N)}
     (hu : IsMorreyDisk g γ u) (p : M → N)

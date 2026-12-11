@@ -1,19 +1,24 @@
-import DifferentialGeometry.Geometry.Metric.RadialConnection
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
+public import DifferentialGeometry.Geometry.Metric.RadialConnection
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open Bundle Manifold Set
 open scoped Manifold InnerProductSpace Topology ContDiff
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
 private def coeff (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) (y u v : E) : E :=
   tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) y
-    ((leviCivitaConnectionOfMetric (I := 𝓘(ℝ, E)) g
+    ((leviCivitaConnection (I := 𝓘(ℝ, E)) g
       (constantModelVectorField v) y)
       ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) y).symm u))
 
@@ -31,27 +36,27 @@ private theorem riemann_model
     (hBdiff : DifferentiableAt ℝ B x) (hco : IsCoercive (B x))
     (u v z : E) :
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x
-      (riemannOp (cov := LeviCivita (I := 𝓘(ℝ, E)) g) x
+      (riemannOp (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) x
         (constantModelVectorField u x) (constantModelVectorField v x)
         (constantModelVectorField z x)) =
       fderiv ℝ (fun y => coeff g y v z) x u -
       fderiv ℝ (fun y => coeff g y u z) x v +
       coeff g x u (coeff g x v z) - coeff g x v (coeff g x u z) := by
   let : CovariantDerivative.ContMDiffCovariantDerivative
-      (LeviCivita (I := 𝓘(ℝ, E)) g) ∞ := LeviCivita_isContMDiff g
+      (leviCivitaConnection (I := 𝓘(ℝ, E)) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative g
   have hc (p q : E) := covApply_mdifferentiableAt
-    (cov := LeviCivita (I := 𝓘(ℝ, E)) g) (x := x)
+    (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) (x := x)
     (const_smooth p) (const_smooth q)
   have hconv (p q : E) :
       (fun y : E => (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) y).symm
         (coeff g y p q)) =
-      covApply (LeviCivita (I := 𝓘(ℝ, E)) g)
+      covApply (leviCivitaConnection (I := 𝓘(ℝ, E)) g)
         (constantModelVectorField p) (constantModelVectorField q) := by
     funext y
     simp only [coeff, ContinuousLinearEquiv.symm_apply_apply]
     rfl
   have hcov (p q s : E) := cov_eq_fderiv_add g B hB hBdiff hco
-    (fun y => coeff g y p q) (by simpa only [coeff, ContinuousLinearEquiv.symm_apply_apply, covApply, LeviCivita, constantModelVectorField] using hc p q) s
+    (fun y => coeff g y p q) (by simpa only [coeff, ContinuousLinearEquiv.symm_apply_apply, covApply, leviCivitaConnection, constantModelVectorField] using hc p q) s
   rw [riemannOp_apply_smooth _ (const_smooth u) (const_smooth v) (const_smooth z)]
   rw [riemannSec_def]
   have hbr : VectorField.mlieBracket 𝓘(ℝ, E)
@@ -63,27 +68,15 @@ private theorem riemann_model
   rw [hbr, map_zero, sub_zero, map_sub]
   rw [← hconv v z, ← hconv u z]
   change (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x)
-    ((leviCivitaConnectionOfMetric g _ x) ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm u)) -
+    ((leviCivitaConnection g _ x) ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm u)) -
     (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x)
-    ((leviCivitaConnectionOfMetric g _ x) ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm v)) = _
+    ((leviCivitaConnection g _ x) ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm v)) = _
   rw [hcov v z u, hcov u z v]
   rw [← const_cov_eq_nhds g B hB hBdiff hco u (coeff g x v z),
     ← const_cov_eq_nhds g B hB hBdiff hco v (coeff g x u z)]
   change _ + coeff g x u (coeff g x v z) -
     (_ + coeff g x v (coeff g x u z)) = _
   abel
-omit [FiniteDimensional ℝ E] in
-private theorem norm_deriv {x : E} (hx : x ≠ 0) :
-    HasFDerivAt (fun y : E => ‖y‖) (‖x‖⁻¹ • innerSL ℝ x) x := by
-  have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
-  have h := (hasStrictFDerivAt_norm_sq x).hasFDerivAt.sqrt (pow_ne_zero 2 hn)
-  convert h using 1
-  · funext y
-    simp only [Real.sqrt_sq (norm_nonneg y)]
-  · ext u
-    simp only [smul_apply, smul_eq_mul, Real.sqrt_sq (norm_nonneg x)]
-    field_simp
-    simp [mul_comm]
 
 private def expr (A B C : ℝ → ℝ) (y u v : E) : E :=
   A ‖y‖ • (⟪y, u⟫_ℝ • v + ⟪y, v⟫_ℝ • u) +
@@ -100,7 +93,7 @@ private theorem expr_fderiv {A B C : ℝ → ℝ} {A' B' C' : ℝ} {x : E}
         C' / ‖x‖ * ⟪x, t⟫_ℝ * ⟪x, u⟫_ℝ * ⟪x, v⟫_ℝ +
         C ‖x‖ * (⟪t, u⟫_ℝ * ⟪x, v⟫_ℝ + ⟪x, u⟫_ℝ * ⟪t, v⟫_ℝ)) • x +
       (B ‖x‖ * ⟪u, v⟫_ℝ + C ‖x‖ * ⟪x, u⟫_ℝ * ⟪x, v⟫_ℝ) • t := by
-  have hnorm := norm_deriv hx
+  have hnorm := Analysis.hasFDerivAt_norm hx
   have hAN := hA.comp_hasFDerivAt x hnorm
   have hBN := hB.comp_hasFDerivAt x hnorm
   have hCN := hC.comp_hasFDerivAt x hnorm
@@ -185,10 +178,10 @@ theorem metricRm04StdAt_radialBilinearField_radial
   have hA := (coeff_differentiable ha hn hane).1.hasDerivAt
   have hB := beta_deriv ha hn
   have hC := (coeff_differentiable ha hn hane).2.hasDerivAt
-  rw [rm04_eq_inner_riem]
+  rw [eq_inner_riem]
   change tangentBilinearFormToModel x (g.inner x) x
     ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x)
-      (riemannOp (cov := LeviCivita (I := 𝓘(ℝ, E)) g) x
+      (riemannOp (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) x
         (constantModelVectorField x x) (constantModelVectorField v x)
         (constantModelVectorField v x))) = _
   rw [hg.eq_of_nhds, riemann_model g _ hg hdiff (radial_coercive hx hane)]
@@ -226,10 +219,10 @@ theorem metricRm04StdAt_radialBilinearField_tangential
   have hA := (coeff_differentiable ha hn hane).1.hasDerivAt
   have hB := beta_deriv ha hn
   have hC := (coeff_differentiable ha hn hane).2.hasDerivAt
-  rw [rm04_eq_inner_riem]
+  rw [eq_inner_riem]
   change tangentBilinearFormToModel x (g.inner x) v
     ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x)
-      (riemannOp (cov := LeviCivita (I := 𝓘(ℝ, E)) g) x
+      (riemannOp (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) x
         (constantModelVectorField v x) (constantModelVectorField w x)
         (constantModelVectorField w x))) = _
   rw [hg.eq_of_nhds, riemann_model g _ hg hdiff (radial_coercive hx hane)]
@@ -284,10 +277,10 @@ theorem metricRm04StdAt_radialBilinearField
   have hB := beta_deriv ha hn
   have hC := (coeff_differentiable ha hn hane).2.hasDerivAt
   dsimp only
-  rw [rm04_eq_inner_riem]
+  rw [eq_inner_riem]
   change tangentBilinearFormToModel x (g.inner x) z
     ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x)
-      (riemannOp (cov := LeviCivita (I := 𝓘(ℝ, E)) g) x
+      (riemannOp (cov := leviCivitaConnection (I := 𝓘(ℝ, E)) g) x
         (constantModelVectorField u x) (constantModelVectorField v x)
         (constantModelVectorField w x))) = _
   rw [hg.eq_of_nhds, riemann_model g _ hg hdiff (radial_coercive hx hane)]
@@ -350,4 +343,28 @@ theorem metricRm04StdAt_radialBilinearField_nonneg
     · simpa only [real_inner_self_eq_norm_sq, ← pow_two, sub_nonneg] using
         real_inner_mul_inner_self_le
           (u - (⟪x, u⟫_ℝ / ‖x‖ ^ 2) • x) (v - (⟪x, v⟫_ℝ / ‖x‖ ^ 2) • x)
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric
+
+namespace DifferentialGeometry.Geometry.Metric
+
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+theorem radialBilinearField_gramDet (a : ℝ → ℝ) {x : E} (hx : x ≠ 0) (u v : E) :
+    let r := ‖x‖
+    let uT := u - (⟪x, u⟫_ℝ / r ^ 2) • x
+    let vT := v - (⟪x, v⟫_ℝ / r ^ 2) • x
+    radialBilinearField a x u u * radialBilinearField a x v v -
+      radialBilinearField a x u v ^ 2 =
+      a r ^ 2 / r ^ 4 * ‖⟪x, u⟫_ℝ • v - ⟪x, v⟫_ℝ • u‖ ^ 2 +
+        a r ^ 4 / r ^ 4 * (‖uT‖ ^ 2 * ‖vT‖ ^ 2 - ⟪uT, vT⟫_ℝ ^ 2) := by
+  have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
+  dsimp only
+  simp only [radialBilinearField_apply, ← real_inner_self_eq_norm_sq,
+    inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right]
+  simp only [real_inner_comm]
+  rw [real_inner_self_eq_norm_sq x]
+  field_simp
+  ring
+
+end DifferentialGeometry.Geometry.Metric

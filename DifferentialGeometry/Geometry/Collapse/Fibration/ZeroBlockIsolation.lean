@@ -1,0 +1,83 @@
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Fibration.FirstComparisonList
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
+
+local instance instMetricNZ
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (a : X) : MetricSpace (P.N a) :=
+  P.instMetricN a
+
+local instance instChartedNZ
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (a : X) : ChartedSpace E3 (P.N a) :=
+  P.instChartedN a
+
+local instance instMetricCZ
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (a : X) : MetricSpace (P.C a) :=
+  P.instMetricC a
+
+theorem zero_cutoff_scale_bound
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) {c : X} (hc : c ∈ P.zero.centres) {p : X}
+    (hp : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
+      ((P.zero.zero c hc).radial y))) :
+    ρ p ≤ 20 * (P.zero.zero c hc).radius / T := by
+  have hball := zeroModelBall_tsupport_annularCutoff_subset_ball (P.zero.zero c hc) hεr he hp
+  rw [P.zero.zero_center c hc, mem_ball] at hball
+  have hr := (P.zero.zero c hc).radius_pos
+  have hcp : dist c p ≤ 10 * (P.zero.zero c hc).radius := by
+    rw [dist_comm]
+    linarith
+  have hratio := P.zero_local_comparison c hc p hcp
+  have hρp := hρ p
+  rw [le_div_iff₀ hρp] at hratio
+  rw [le_div_iff₀ hT]
+  linarith
+
+theorem original_zero_block
+    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) (i : P.zero.finite_centres.toFinset)
+    {p : X} (hρp : 20 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p) :
+    cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i)))) = 0 := by
+  have hi := (Set.Finite.mem_toFinset _).mp i.2
+  have hcut :
+      Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p) = 0 := by
+    by_contra h
+    have hmem : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
+        ((P.zero.zero i.1 hi).radial y)) := subset_tsupport _ h
+    have := zero_cutoff_scale_bound P hT he hεr hi hmem
+    linarith
+  change WithLp.toLp 2 ((cgpRadius P.toLocalChartFamily P.zero (.inr (.inr (.inr (.inl i)))) p *
+      Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p)) •
+      cgpCoord P.toLocalChartFamily P.zero (.inr (.inr (.inr (.inl i)))) p,
+    cgpRadius P.toLocalChartFamily P.zero (.inr (.inr (.inr (.inl i)))) p *
+      Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p)) = 0
+  rw [hcut, mul_zero, zero_smul]
+  rfl
+
+end DifferentialGeometry.Geometry.Collapse

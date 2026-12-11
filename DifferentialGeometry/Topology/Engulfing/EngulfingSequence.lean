@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Compactness.Compact
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,27 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+module
 
-/-!
-# BASE-1b: the circle carrier of a simple closed geodesic (lane CMS3-CARRIER, group G1)
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSlice
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CourantLebesgueCircle
+public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
-Frozen interface `soulBase_closedGeodesic` (D-CMS3 §9, review §10: correct). For a closed unit
-geodesic `γ t = π Φ_t p` of least period `ℓ` of a complete `C^{r+1}` metric (`r ≥ 2`), the map
-`b : AddCircle 1 → M`, `b t = γ (ℓ t)`, is `C^{r−1}`, injective, has the trace of `γ` as range, and
-has a global left inverse `R : M → AddCircle 1` that is `C^{r−1}` at every point of the trace.
-
-Route (no tube is needed):
-* `exists_local_leftInverse_curve`: a `C^n` curve with nonzero velocity at `t₀` has, near `γ t₀`, a
-  real `C^n` left inverse `ρ` (`ρ (γ t) = t` near `t₀`): `ρ = t₀ + h⁻¹ ∘ λ ∘ (φ − c₀)` with `φ` the
-  chart at `γ t₀`, `λ` a functional with `λ (γ' t₀) = 1`, and `h τ = λ (φ (γ (t₀ + τ)) − c₀)`
-  (one-dimensional inverse function theorem, `h' 0 = 1`);
-* `exists_leftInverse_addCircle_of_local`: local left inverses of an injective continuous
-  `b : AddCircle 1 → M` are glued by `F = Σ φ_i · exp (2π i ρ_i)` (smooth bump functions `φ_i`) and
-  `R = arg F / 2π`; near a point of the trace `R` is the class of the smooth real function
-  `σ + arg (F · e^{−2π i σ}) / 2π`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -30,7 +18,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section LocalInverse
 
@@ -38,9 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Local left inverse of an immersed curve.** A `C^n` curve (`1 ≤ n`) whose velocity at `t₀` is
-nonzero has, on an open neighbourhood `U` of `γ t₀`, a real `C^n` function `ρ` with `ρ (γ t) = t`
-for `t` near `t₀`. -/
 theorem exists_local_leftInverse_curve {n : ℕ∞} (hn : 1 ≤ n) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I n γ) {t₀ : ℝ} {v : E}
     (hv : HasMFDerivAt 𝓘(ℝ, ℝ) I γ t₀ ((1 : ℝ →L[ℝ] ℝ).smulRight v)) (hv0 : v ≠ 0) :
@@ -50,7 +35,6 @@ theorem exists_local_leftInverse_curve {n : ℕ∞} (hn : 1 ≤ n) {γ : ℝ →
   have hn0 : (n : WithTop ℕ∞) ≠ 0 := (zero_lt_one.trans_le hn').ne'
   set x₀ : M := γ t₀ with hx₀
   set φ := extChartAt I x₀ with hφ
-  -- the chart representative of the curve
   set O : Set ℝ := γ ⁻¹' (chartAt H x₀).source with hO
   have hOo : IsOpen O := (chartAt H x₀).open_source.preimage hγ.continuous
   have ht₀O : t₀ ∈ O := mem_chart_source H x₀
@@ -68,9 +52,7 @@ theorem exists_local_leftInverse_curve {n : ℕ∞} (hn : 1 ≤ n) {γ : ℝ →
         t₀ := hasMFDerivAt_iff_hasFDerivAt.mp hcomp
     rw [ContinuousLinearMap.id_comp] at hF
     exact hasDerivAt_iff_hasFDerivAt.mpr hF
-  -- a functional with `λ v = 1`
   obtain ⟨L, hL⟩ := SeparatingDual.exists_eq_one (R := ℝ) hv0
-  -- the scalar function `h`
   set O' : Set ℝ := (fun τ => t₀ + τ) ⁻¹' O with hO'
   have hO'o : IsOpen O' := hOo.preimage (continuous_const.add continuous_id)
   have h0O' : (0 : ℝ) ∈ O' := by simpa [hO'] using ht₀O
@@ -89,7 +71,7 @@ theorem exists_local_leftInverse_curve {n : ℕ∞} (hn : 1 ≤ n) {γ : ℝ →
   have hhcd : ∀ τ ∈ O', ContDiffAt ℝ n h τ := fun τ hτ =>
     (hhO' τ hτ).contDiffAt (hO'o.mem_nhds hτ)
   have hstrict : HasStrictDerivAt h 1 0 := by
-    have := (hhcd 0 h0O').hasStrictDerivAt hn0
+    have := (hhcd 0 h0O').hasStrictDerivAt_deriv hn0
     rwa [hhder0.deriv] at this
   have hstrictF : HasStrictFDerivAt h
       ((ContinuousLinearEquiv.refl ℝ ℝ : ℝ ≃L[ℝ] ℝ) : ℝ →L[ℝ] ℝ) 0 := by
@@ -101,7 +83,6 @@ theorem exists_local_leftInverse_curve {n : ℕ∞} (hn : 1 ≤ n) {γ : ℝ →
   set Φ := hstrictF.toOpenPartialHomeomorph h with hΦ
   have hΦcoe : (Φ : ℝ → ℝ) = h := rfl
   have h0src : (0 : ℝ) ∈ Φ.source := hstrictF.mem_toOpenPartialHomeomorph_source
-  -- where the derivative of `h` stays nonzero
   have hderc : ContinuousOn (deriv h) O' := hhO'.continuousOn_deriv_of_isOpen hO'o hn'
   set W : Set ℝ := Φ.source ∩ (O' ∩ {τ | deriv h τ ≠ 0}) with hW
   have hWo : IsOpen W :=
@@ -120,7 +101,6 @@ theorem exists_local_leftInverse_curve {n : ℕ∞} (hn : 1 ≤ n) {γ : ℝ →
       (Φ.map_source hτW.1) ?_ ?_
     · rw [hτs]; exact hdiff.hasDerivAt
     · rw [hτs]; exact hhcd τ hτW.2.1
-  -- the left inverse
   refine ⟨?_, ?_, {y | y ∈ (chartAt H x₀).source ∧ L (φ y - c t₀) ∈ T}, ?_, ?_,
     fun y => t₀ + Φ.symm (L (φ y - c t₀)), ?_, ?_⟩
   · exact Classical.choose (Metric.isOpen_iff.mp (Φ.open_source.inter hO'o) 0 ⟨h0src, h0O'⟩)
@@ -169,52 +149,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- Adding an integer does not change the class in `AddCircle 1`. -/
-theorem coe_add_int_addCircle (a : ℝ) (k : ℤ) :
-    (((a + k : ℝ)) : AddCircle (1 : ℝ)) = (a : AddCircle (1 : ℝ)) := by
-  rw [AddCircle.coe_add]
-  have hk : ((k : ℝ) : AddCircle (1 : ℝ)) = 0 :=
-    (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).mpr ⟨k, by simp⟩
-  rw [hk, add_zero]
-
-/-- Two reals with the same class in `AddCircle 1` differ by an integer. -/
-theorem exists_int_of_coe_eq_addCircle {a b : ℝ}
-    (h : (a : AddCircle (1 : ℝ)) = (b : AddCircle (1 : ℝ))) : ∃ k : ℤ, b = a + k := by
-  have h' : ((b - a : ℝ) : AddCircle (1 : ℝ)) = 0 := by rw [AddCircle.coe_sub, h, sub_self]
-  obtain ⟨k, hk⟩ := (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).mp h'
-  refine ⟨k, ?_⟩
-  have : (k : ℝ) = b - a := by simpa using hk
-  linarith
-
-/-- `exp (2π i t)` depends only on the class of `t` in `AddCircle 1`. -/
 theorem cexp_two_pi_mul_I_eq_of_coe_eq {a b : ℝ}
     (h : (a : AddCircle (1 : ℝ)) = (b : AddCircle (1 : ℝ))) :
     Complex.exp (((2 * Real.pi * a : ℝ) : ℂ) * Complex.I) =
       Complex.exp (((2 * Real.pi * b : ℝ) : ℂ) * Complex.I) := by
-  obtain ⟨k, rfl⟩ := exists_int_of_coe_eq_addCircle h
+  obtain ⟨k, rfl⟩ := DifferentialGeometry.Geometry.exists_int_of_coe_eq h
   have : (((2 * Real.pi * (a + k) : ℝ) : ℂ) * Complex.I) =
       ((2 * Real.pi * a : ℝ) : ℂ) * Complex.I + (k : ℂ) * (2 * Real.pi * Complex.I) := by
     push_cast; ring
   rw [this, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
 
-/-- The argument of `exp (2π i σ)`, divided by `2π`, has the class of `σ`. -/
-theorem coe_arg_cexp_div_two_pi (σ : ℝ) :
-    ((Complex.arg (Complex.exp (((2 * Real.pi * σ : ℝ) : ℂ) * Complex.I)) / (2 * Real.pi) : ℝ) :
-      AddCircle (1 : ℝ)) = (σ : AddCircle (1 : ℝ)) := by
-  rw [Complex.arg_exp]
-  have him : ((((2 * Real.pi * σ : ℝ) : ℂ) * Complex.I).im) = 2 * Real.pi * σ := by simp
-  rw [him]
-  have hdecomp := toIocMod_add_toIocDiv_zsmul Real.two_pi_pos (-Real.pi) (2 * Real.pi * σ)
-  have hpi : (2 * Real.pi) ≠ 0 := Real.two_pi_pos.ne'
-  have heq : toIocMod Real.two_pi_pos (-Real.pi) (2 * Real.pi * σ) / (2 * Real.pi) =
-      σ + ((-(toIocDiv Real.two_pi_pos (-Real.pi) (2 * Real.pi * σ)) : ℤ) : ℝ) := by
-    rw [zsmul_eq_mul] at hdecomp
-    field_simp
-    push_cast
-    linarith
-  rw [heq, coe_add_int_addCircle]
-
-/-- The class of `arg w / 2π` changes by the angle of a unimodular factor. -/
 theorem coe_arg_mul_cexp_div_two_pi {w : ℂ} (hw : w ≠ 0) (σ : ℝ) :
     ((σ + Complex.arg (w * Complex.exp (((-(2 * Real.pi * σ)) : ℝ) * Complex.I)) /
       (2 * Real.pi) : ℝ) : AddCircle (1 : ℝ)) =
@@ -234,12 +178,8 @@ theorem coe_arg_mul_cexp_div_two_pi {w : ℂ} (hw : w ≠ 0) (σ : ℝ) :
       Complex.arg w / (2 * Real.pi) + (k : ℝ) := by
     field_simp
     linarith
-  rw [heq, coe_add_int_addCircle]
+  rw [heq, VectorField.coe_add_intCast_period]
 
-/-- **Gluing local left inverses of a circle.** If an injective continuous `b : AddCircle 1 → M`
-has, near every point of its image, a real `C^n` function `ρ` with `ρ (b z') ≡ z'`, then it has a
-global left inverse `R : M → AddCircle 1` that is `C^n` at every point of its image (injectivity
-of `b` follows from the local property). -/
 theorem exists_leftInverse_addCircle_of_local {n : ℕ∞} {b : AddCircle (1 : ℝ) → M}
     (hb : Continuous b)
     (hloc : ∀ z : AddCircle (1 : ℝ), ∃ U : Set M, IsOpen U ∧ b z ∈ U ∧ ∃ ρ : M → ℝ,
@@ -291,11 +231,10 @@ theorem exists_leftInverse_addCircle_of_local {n : ℕ∞} {b : AddCircle (1 : �
     | H σ =>
       change ((Complex.arg (F (b σ)) / (2 * Real.pi) : ℝ) : AddCircle (1 : ℝ)) = σ
       rw [hFb σ, Complex.real_smul, Complex.arg_real_mul _ (hsum_pos σ)]
-      exact coe_arg_cexp_div_two_pi σ
+      exact Topology.circleMap_arg_twoPi σ
   refine ⟨R, hRb, fun s => ?_⟩
   obtain ⟨σ, rfl⟩ := QuotientAddGroup.mk_surjective s
   set x : M := b σ with hx
-  -- smoothness of `F` at `x`
   have hexp : ContDiff ℝ ∞ (fun τ : ℝ => Complex.exp (((2 * Real.pi * τ : ℝ) : ℂ) * Complex.I)) := by
     have h1 : ContDiff ℝ ∞ (fun τ : ℝ => ((2 * Real.pi * τ : ℝ) : ℂ) * Complex.I) :=
       (Complex.ofRealCLM.contDiff.comp (contDiff_const.mul contDiff_id)).mul contDiff_const
@@ -312,7 +251,6 @@ theorem exists_leftInverse_addCircle_of_local {n : ℕ∞} {b : AddCircle (1 : �
         filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hxt] with y hy
         rw [hy, Pi.zero_apply, zero_smul]
       exact contMDiffAt_const.congr_of_eventuallyEq hev
-  -- the local real lift of `R`
   set u : ℂ := Complex.exp ((((-(2 * Real.pi * σ)) : ℝ) : ℂ) * Complex.I) with hu
   have hwx : F x * u = ((∑ z ∈ t, f z x : ℝ) : ℂ) := by
     rw [hx, hFb σ, Complex.real_smul, mul_assoc, hu, ← Complex.exp_add]
@@ -356,7 +294,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 
-/-- A map out of `AddCircle 1` is `C^n` as soon as its periodic lift is. -/
 theorem contMDiff_addCircle_of_comp_coe {n : ℕ∞} {f : AddCircle (1 : ℝ) → N}
     (hf : ContMDiff 𝓘(ℝ, ℝ) J n (fun t : ℝ => f (t : AddCircle (1 : ℝ)))) :
     ContMDiff 𝓘(ℝ, ℝ) J n f := by
@@ -381,12 +318,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- `2 ≤ r` gives `1 ≤ r - 1` in `ℕ∞`. -/
 theorem soulCarrier_one_le_sub_one {k : ℕ∞} (hk : 2 ≤ k) : 1 ≤ k - 1 := by
   induction k using ENat.recTopCoe with
   | top => simp
@@ -395,8 +331,6 @@ theorem soulCarrier_one_le_sub_one {k : ℕ∞} (hk : 2 ≤ k) : 1 ≤ k - 1 := 
     rw [← ENat.natCast_one, ← ENat.natCast_sub]
     exact_mod_cast (by omega : 1 ≤ m - 1)
 
-/-- **BASE-1b** (`2 ≤ r`). The circle carrier `AddCircle 1` of a simple closed geodesic, with the base
-contract. -/
 theorem soulBase_closedGeodesic
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -441,7 +375,7 @@ theorem soulBase_closedGeodesic
       have := mul_left_cancel₀ hℓ.ne' this
       linarith
     change ((s : ℝ) : AddCircle (1 : ℝ)) = ((t : ℝ) : AddCircle (1 : ℝ))
-    rw [hst, coe_add_int_addCircle]
+    rw [hst, VectorField.coe_add_intCast_period]
   have hrange : range b = range (fun t => (g.geodesicFlow p t).proj) := by
     ext x
     constructor
@@ -454,7 +388,6 @@ theorem soulBase_closedGeodesic
       rw [mul_div_cancel₀ τ hℓ.ne']
   have hbcont : Continuous b := hbs.continuous
   have hemb := hbcont.isClosedEmbedding hbinj
-  -- local left inverses along the circle
   have hloc : ∀ z : AddCircle (1 : ℝ), ∃ U : Set M, IsOpen U ∧ b z ∈ U ∧ ∃ ρ : M → ℝ,
       ContMDiffOn I 𝓘(ℝ, ℝ) n ρ U ∧
         ∀ z' : AddCircle (1 : ℝ), b z' ∈ U → ((ρ (b z') : ℝ) : AddCircle (1 : ℝ)) = z' := by
@@ -502,4 +435,78 @@ theorem soulBase_closedGeodesic
 
 end BaseCircle
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+section SoulCarrierBaseApplications
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold Set Filter Metric Function
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
+variable {r : ℕ∞}
+
+theorem soulBase_of_slice_dim_one
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    {S : Set M} (hSc : IsCompact S) (hconn : IsConnected S)
+    (hS : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) 1 S) (htg : IsTotallyGeodesicFinite g S) :
+    ∃ b : AddCircle (1 : ℝ) → M, ContMDiff 𝓘(ℝ, ℝ) I ((r - 1 : ℕ∞) : ℕ∞ω) b ∧ Injective b ∧
+      range b = S ∧ ∃ R : M → AddCircle (1 : ℝ), (∀ s, R (b s) = s) ∧
+        ∀ x ∈ S, ContMDiffAt I 𝓘(ℝ, ℝ) ((r - 1 : ℕ∞) : ℕ∞ω) R x := by
+  obtain ⟨p, ℓ, hℓ, hunit, hper, hinj, hSeq⟩ :=
+    exists_closedGeodesic_of_slice_dim_one g hr hnorm hSc hconn hS htg
+  obtain ⟨b, -, hb, hbinj, hbr, R, hRb, hR⟩ :=
+    soulBase_closedGeodesic g hr hnorm p hℓ hunit hper hinj
+  refine ⟨b, hb, hbinj, hbr.trans hSeq.symm, R, hRb, fun x hx => hR x ?_⟩
+  rwa [← hSeq]
+
+theorem soulBase_closedGeodesic_mfderiv_injective
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (p : TangentBundle I M) {ℓ : ℝ} (hℓ : 0 < ℓ) (hunit : g.inner p.proj p.snd p.snd = 1)
+    (hper : g.geodesicFlow p ℓ = p) (hinj : InjOn (fun t => (g.geodesicFlow p t).proj) (Ico 0 ℓ)) :
+    ∃ b : AddCircle (1 : ℝ) → M, range b = range (fun t => (g.geodesicFlow p t).proj) ∧
+      ∀ s, Injective (mfderiv 𝓘(ℝ, ℝ) I b s) := by
+  obtain ⟨b, -, hb, -, hbr, R, hRb, hR⟩ :=
+    soulBase_closedGeodesic g hr hnorm p hℓ hunit hper hinj
+  refine ⟨b, hbr, fun s => ?_⟩
+  have hn : ((r - 1 : ℕ∞) : ℕ∞ω) ≠ 0 := by
+    have h1 : (1 : ℕ∞) ≤ r - 1 := soulCarrier_one_le_sub_one hr
+    have h1' : (1 : ℕ∞ω) ≤ ((r - 1 : ℕ∞) : ℕ∞ω) := by exact_mod_cast h1
+    exact (zero_lt_one.trans_le h1').ne'
+  have hbd : MDifferentiableAt 𝓘(ℝ, ℝ) I b s := (hb s).mdifferentiableAt hn
+  have hRd : MDifferentiableAt I 𝓘(ℝ, ℝ) R (b s) :=
+    (hR (b s) (hbr ▸ mem_range_self s)).mdifferentiableAt hn
+  have hcomp := mfderiv_comp s hRd hbd
+  have hid : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (R ∘ b) s = ContinuousLinearMap.id ℝ _ := by
+    have heq : R ∘ b = id := funext hRb
+    rw [heq, mfderiv_id]
+  have key : ∀ u, mfderiv I 𝓘(ℝ, ℝ) R (b s) (mfderiv 𝓘(ℝ, ℝ) I b s u) = u := fun u => by
+    have h := congrArg (fun L : TangentSpace 𝓘(ℝ, ℝ) s →L[ℝ] TangentSpace 𝓘(ℝ, ℝ) ((R ∘ b) s) =>
+      L u) hcomp
+    rw [hid] at h
+    exact h.symm
+  intro v w hvw
+  rw [← key v, ← key w, hvw]
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+end
+
+end SoulCarrierBaseApplications

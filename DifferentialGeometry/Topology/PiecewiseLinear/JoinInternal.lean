@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Join
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Join
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
+
+@[expose] public section
 
 open Set
 
@@ -19,10 +23,6 @@ variable [DecidableEq E] (K A B : Geometry.SimplicialComplex ℝ E)
 def internalJoinFaces : Set (Finset E) :=
   {u | ∃ s t : Finset E, (s = ∅ ∨ s ∈ A.faces) ∧ (t = ∅ ∨ t ∈ B.faces) ∧
     (s.Nonempty ∨ t.Nonempty) ∧ u = s ∪ t}
-
-theorem mem_internalJoinFaces_iff {u : Finset E} :
-    u ∈ internalJoinFaces A B ↔ ∃ s t : Finset E, (s = ∅ ∨ s ∈ A.faces) ∧
-      (t = ∅ ∨ t ∈ B.faces) ∧ (s.Nonempty ∨ t.Nonempty) ∧ u = s ∪ t := Iff.rfl
 
 theorem internalJoinFaces_isRelLowerSet :
     IsRelLowerSet (internalJoinFaces A B) Finset.Nonempty := by

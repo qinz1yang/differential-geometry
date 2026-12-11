@@ -1,20 +1,75 @@
-import Mathlib.Analysis.Calculus.Implicit
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Analysis.Convex.PathConnected
+module
+
+public import Mathlib.Analysis.Calculus.Implicit
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Analysis.Convex.PathConnected
+public import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunction
+public import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Torsion.Free
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Calculus.Implicit
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
 
 section
 
 noncomputable section
 
 open Set
-open scoped ContDiff Topology
+open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.LevelSet
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -25,7 +80,7 @@ theorem exists_local_coordinates_of_fderiv_ne_zero
     ∃ e : OpenPartialHomeomorph (ℝ × ℝ) E,
       (0 : ℝ × ℝ) ∈ e.source ∧ e 0 = p ∧ e.target ⊆ D ∧
       ∀ z ∈ e.source, f (e z) = f p + z.2 := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let L := fderiv ℝ f p
   have hLn : L.toLinearMap ≠ 0 := by
     intro h
@@ -39,7 +94,7 @@ theorem exists_local_coordinates_of_fderiv_ne_zero
     rw [Module.finrank_self]
     omega
   let k : L.ker ≃L[ℝ] ℝ := ContinuousLinearEquiv.ofFinrankEq hkdim
-  have hstrict : HasStrictFDerivAt f L p := hf.hasStrictFDerivAt (by norm_num)
+  have hstrict : HasStrictFDerivAt f L p := hf.hasStrictFDerivAt_fderiv (by norm_num)
   let φ₀ := hstrict.implicitToOpenPartialHomeomorphOfComplemented f L hLr hLk
   let φ := φ₀.restrOpen D hD
   have hpφ : p ∈ φ.source :=
@@ -74,7 +129,7 @@ theorem exists_local_coordinates_of_fderiv_ne_zero
     change f (φ.symm (ψ z)) = f p + z.2 at hval
     exact hval
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.LevelSet
 
 end
 
@@ -85,9 +140,9 @@ section
 noncomputable section
 
 open Set Metric Filter
-open scoped ContDiff Topology
+open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.LevelSet
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -130,7 +185,139 @@ theorem mem_closure_strict_levels_of_fderiv_ne_zero
     exact add_lt_of_neg_right _ ht.2
   simpa only [hep] using And.intro hpos hneg
 
-end DifferentialGeometry.Analysis
+theorem mem_closure_Ioo_of_mfderiv_ne_zero {E H M : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M]
+    [ChartedSpace H M] {I : ModelWithCorners ℝ E H} [I.Boundaryless] {f : M → ℝ} {x : M}
+    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hd : mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) (c : ℝ) :
+    (f x < c → x ∈ closure {y | f x < f y ∧ f y < c}) ∧
+      (c < f x → x ∈ closure {y | c < f y ∧ f y < f x}) := by
+  let G : M → ℝ := fun y => f y - f x
+  let b : M → ℝ := fun y => c - f y
+  let g : M → ℝ := fun y => G y * b y
+  have hG : MDifferentiableAt I 𝓘(ℝ, ℝ) G x :=
+    (hf.sub contMDiffAt_const).mdifferentiableAt (by simp)
+  have hb : MDifferentiableAt I 𝓘(ℝ, ℝ) b x :=
+    (contMDiffAt_const.sub hf).mdifferentiableAt (by simp)
+  have hGx : G x = 0 := by simp [G]
+  have hgx : g x = 0 := by simp [g, hGx]
+  have hGd : mfderiv I 𝓘(ℝ, ℝ) G x ≠ 0 := by
+    rw [show G = fun y => f y - f x from rfl]
+    rw [show mfderiv I 𝓘(ℝ, ℝ) (fun y => f y - f x) x =
+        mfderiv I 𝓘(ℝ, ℝ) f x by
+      change mfderiv I 𝓘(ℝ, ℝ) (f - (fun _ : M => f x)) x =
+        mfderiv I 𝓘(ℝ, ℝ) f x
+      erw [mfderiv_sub (f := f) (g := fun _ : M => f x)
+        (hf.mdifferentiableAt (by simp)) mdifferentiableAt_const]
+      rw [mfderiv_const]
+      exact sub_zero (mfderiv I 𝓘(ℝ, ℝ) f x)]
+    exact hd
+  have hgd (hc : f x ≠ c) : mfderiv I 𝓘(ℝ, ℝ) g x ≠ 0 := by
+    rw [show g = fun y => G y * b y from rfl,
+      DifferentialGeometry.Topology.Manifold.mfderiv_mul_of_eq_zero hG hb hGx]
+    exact smul_ne_zero (sub_ne_zero.mpr (Ne.symm hc)) hGd
+  have hcl (hc : f x ≠ c) : x ∈ closure {y | g x < g y} :=
+    DifferentialGeometry.Topology.mem_closure_pos_of_nonzero_mfderiv
+      (I := I) (hgd hc)
+  have above (hc : f x < c) :
+      x ∈ closure {y | f x < f y ∧ f y < c} := by
+    have hset : {y | g x < g y} = {y | f x < f y ∧ f y < c} := by
+      ext y
+      simp only [g, G, b, hgx, mem_ofPred_eq]
+      constructor
+      · intro h
+        constructor
+        · by_contra hle
+          push Not at hle
+          have hbneg : c - f y < 0 := by
+            by_contra hbnonneg
+            push Not at hbnonneg
+            have hnonpos : (f y - f x) * (c - f y) ≤ 0 :=
+              mul_nonpos_of_nonpos_of_nonneg (by linarith) hbnonneg
+            linarith
+          linarith
+        · by_contra hle
+          push Not at hle
+          have haneg : f y - f x < 0 := by
+            by_contra hanonneg
+            push Not at hanonneg
+            have hnonpos : (f y - f x) * (c - f y) ≤ 0 :=
+              mul_nonpos_of_nonneg_of_nonpos hanonneg (by linarith)
+            linarith
+          linarith
+      · rintro ⟨h1, h2⟩
+        exact mul_pos (sub_pos.mpr h1) (sub_pos.mpr h2)
+    have hcl' := hcl (ne_of_lt hc)
+    rwa [hset] at hcl'
+  have below (hc : c < f x) :
+      x ∈ closure {y | c < f y ∧ f y < f x} := by
+    have hset : {y | g x < g y} = {y | c < f y ∧ f y < f x} := by
+      ext y
+      simp only [g, G, b, hgx, mem_ofPred_eq]
+      constructor
+      · intro h
+        constructor
+        · by_contra hle
+          push Not at hle
+          have haneg : f y - f x < 0 := by
+            by_contra hanonneg
+            push Not at hanonneg
+            have hnonpos : (f y - f x) * (c - f y) ≤ 0 :=
+              mul_nonpos_of_nonneg_of_nonpos hanonneg (by linarith)
+            linarith
+          have hbneg : c - f y < 0 := by
+            by_contra hbnonneg
+            push Not at hbnonneg
+            have hnonpos : (f y - f x) * (c - f y) ≤ 0 :=
+              mul_nonpos_of_nonpos_of_nonneg (by linarith) hbnonneg
+            linarith
+          linarith
+        · by_contra hle
+          push Not at hle
+          have haneg : f y - f x < 0 := by
+            by_contra hanonneg
+            push Not at hanonneg
+            have hnonpos : (f y - f x) * (c - f y) ≤ 0 :=
+              mul_nonpos_of_nonneg_of_nonpos hanonneg (by linarith)
+            linarith
+          linarith
+      · rintro ⟨h1, h2⟩
+        exact mul_pos_of_neg_of_neg (sub_neg.mpr h2) (sub_neg.mpr h1)
+    have hcl' := hcl (ne_of_gt hc)
+    rwa [hset] at hcl'
+  exact ⟨above, below⟩
+
+theorem interior_setOf_le_eq_setOf_lt {E H M : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M]
+    [ChartedSpace H M] {I : ModelWithCorners ℝ E H} [I.Boundaryless] {f : M → ℝ}
+    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+    (hreg : ∀ x, f x = 0 → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
+    interior {y | f y ≤ 0} = {y | f y < 0} := by
+  apply Subset.antisymm
+  · intro p hp
+    have hp_mem : p ∈ ({y | f y ≤ 0} : Set M) :=
+      (interior_subset : interior ({y | f y ≤ 0} : Set M) ⊆ ({y | f y ≤ 0} : Set M)) hp
+    have hp_le : f p ≤ 0 := hp_mem
+    rcases lt_or_eq_of_le hp_le with hlt | heq
+    · exact hlt
+    · exfalso
+      have hcl := (mem_closure_Ioo_of_mfderiv_ne_zero (I := I) (f := f) (x := p)
+        (hf p) (hreg p heq) 1).1 (by rw [heq]; norm_num)
+      have hdisj : Disjoint {y | f y ≤ 0} {y | f p < f y ∧ f y < 1} := by
+        rw [Set.disjoint_left]
+        intro y hy hyB
+        rw [heq] at hyB
+        change f y ≤ 0 at hy
+        change 0 < f y ∧ f y < 1 at hyB
+        linarith [hy, hyB.1]
+      obtain ⟨y, hyint, hyB⟩ := mem_closure_iff.1 hcl (interior {y | f y ≤ 0})
+        isOpen_interior hp
+      exact (Set.disjoint_left.1 hdisj)
+        (show y ∈ {y | f y ≤ 0} from interior_subset hyint) hyB
+  · intro p hp
+    exact interior_maximal (fun y hy => le_of_lt hy)
+      (isOpen_lt hf.continuous continuous_const) hp
+
+end DifferentialGeometry.Topology.LevelSet
 
 end
 
@@ -141,9 +328,9 @@ section
 noncomputable section
 
 open Set Metric Filter
-open scoped ContDiff Topology
+open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.LevelSet
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -196,7 +383,7 @@ theorem locallyPathConnectedSpace_level_of_fderiv_ne_zero
   rw [Filter.hasBasis_self]
   intro s hs
   obtain ⟨T, hTs, hT, hpT⟩ := _root_.mem_nhds_iff.mp hs
-  obtain ⟨U, hU, hUT⟩ := _root_.Topology.IsInducing.subtypeVal.isOpen_iff.mp hT
+  obtain ⟨U, hU, hUT⟩ := _root_.Topology.IsEmbedding.subtypeVal.isInducing.isOpen_iff.mp hT
   have hpU : (p : E) ∈ U := by
     have h := Set.ext_iff.mp hUT p
     exact h.mpr hpT
@@ -216,7 +403,7 @@ theorem locallyPathConnectedSpace_level_of_fderiv_ne_zero
     apply hTs
     exact (Set.ext_iff.mp hUT x).mp (hWD hx.1).2
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.LevelSet
 
 end
 

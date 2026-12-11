@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+public section
 
 noncomputable section
 
@@ -32,14 +36,6 @@ theorem abs_affine_reciprocal_taylor_remainder_le
     _ ≤ t ^ 2 * C ^ 2 * B :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsq (sq_nonneg t)) hB
     _ = C ^ 2 * t ^ 2 * B := by ring
-
-theorem abs_affine_reciprocal_taylor_remainder_le_sum
-    (A B t a C : ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B)
-    (ht : |t * a| ≤ 1 / 2) (ha : |a| ≤ C) :
-    |((1 + t * a) * A + (1 + t * a)⁻¹ * B) / 2 - (A + B) / 2 -
-        t * a * (A - B) / 2| ≤ C ^ 2 * t ^ 2 * (A + B) := by
-  apply (abs_affine_reciprocal_taylor_remainder_le A B t a C hB ht ha).trans
-  exact mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg (sq_nonneg C) (sq_nonneg t))
 
 private theorem integrable_affine_reciprocal_sum
     {α : Type*} [MeasurableSpace α] {μ : Measure α} {A B a : α → ℝ}

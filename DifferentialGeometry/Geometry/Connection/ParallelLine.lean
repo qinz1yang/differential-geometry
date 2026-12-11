@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
-import DifferentialGeometry.Geometry.Connection.ExteriorDerivative
-import DifferentialGeometry.Tensor.Exterior.Poincare
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
+public import DifferentialGeometry.Geometry.DifferentialForm.Poincare
+public import DifferentialGeometry.Geometry.Connection.ParallelSectionPotential
+
+public section
 
 set_option autoImplicit false
 
@@ -30,7 +34,7 @@ theorem exists_local_gradient_potential_of_parallel_section
     {x : M} (hxU : x ∈ U)
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯)
     (hparallel : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) s y v = 0) :
+      (leviCivitaConnection (I := I) g) s y v = 0) :
     ∃ (V : Set M) (f : M → ℝ),
       And (IsOpen V) (And (x ∈ V) (And (V ⊆ U)
         (And (f x = 0) (And (ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f V)
@@ -44,22 +48,12 @@ theorem exists_local_gradient_potential_of_parallel_section
   let alpha : DifferentialGeometry.DifferentialForm I M 1 :=
     DifferentialGeometry.DifferentialForm.ofCotangent theta htheta
   have halpha : ∀ y ∈ U, DifferentialGeometry.DifferentialForm.exteriorDerivative alpha y = 0 := by
-    intro y hy
-    apply ContinuousAlternatingMap.ext
-    intro q
-    have hq : q = ![q 0, q 1] := by
-      funext i
-      fin_cases i <;> rfl
-    rw [hq]
-    rw [DifferentialGeometry.DifferentialForm.exteriorDerivative_ofCotangent_apply
-      (LeviCivita (I := I) g) theta htheta y (q 0) (q 1)]
-    rw [cotangentCov_metricDuality g
-      (s.contMDiff.mdifferentiableAt (by simp)) (q 0) (q 1)]
-    rw [cotangentCov_metricDuality g
-      (s.contMDiff.mdifferentiableAt (by simp)) (q 1) (q 0)]
-    rw [hparallel y hy (q 0), hparallel y hy (q 1)]
-    rw [LeviCivita_torsion_eq_zero (I := I) g]
-    simp [theta]
+    exact exteriorDerivative_eq_zero_on_of_parallel_twoTensor_dual
+      g (totalNabla0SFun_metricTensorField_eq_zero g)
+      (X := s) hparallel (theta := theta)
+      (fun y v => by
+        simp [theta, DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply])
+      htheta
   obtain ⟨V, f, hVopen, hxV, hVU, hfx, hf, hdf⟩ :=
     DifferentialGeometry.DifferentialForm.exists_local_potential_of_exteriorDerivative_eq_zero_on
       alpha U hUopen halpha hxU
@@ -75,14 +69,14 @@ theorem ContMDiffVectorSubbundle.exists_local_unit_gradient_section_of_rank_eq_o
     (S : ContMDiffVectorSubbundle
       (I := I) (F := E) (V := TangentSpace I) (n := (∞ : WithTop ℕ∞)))
     (hSrank : S.rank = 1)
-    (hS : IsCovariantlyInvariantSubmoduleFamily (LeviCivita (I := I) g) S.fiber)
+    (hS : IsCovariantlyInvariantSubmoduleFamily (leviCivitaConnection (I := I) g) S.fiber)
     (x : M) :
     ∃ (U : Set M) (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (f : M → ℝ),
       And (IsOpen U) (And (x ∈ U)
         (And (∀ y ∈ U, s y ∈ S.fiber y)
           (And (∀ y ∈ U, g.inner y (s y) (s y) = 1)
             (And (∀ y ∈ U, ∀ v : TangentSpace I y,
-              (LeviCivita (I := I) g) s y v = 0)
+              (leviCivitaConnection (I := I) g) s y v = 0)
               (And (f x = 0) (And (ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
                 (∀ y ∈ U, ∀ v : TangentSpace I y,
                   mvfderiv (I := I) f y v = g.inner y (s y) v))))))) := by

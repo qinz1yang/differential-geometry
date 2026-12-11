@@ -3,8 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEdgeEnds
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubdivisionTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEndPoints
+
+public section
 
 open Set
 

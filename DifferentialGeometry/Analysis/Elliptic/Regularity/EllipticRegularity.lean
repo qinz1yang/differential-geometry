@@ -1,24 +1,25 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+module
 
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+
+@[expose] public section
 
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold
 open scoped Manifold ContDiff ENNReal NNReal Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace EllipticRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 
 def chartLocalEuclideanForm
     (Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) :
-    DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean.SmoothEllipticBilinearForm
+    DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm
       (Module.finrank ℝ E) Ω where
   a := fun _ => (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ)
   c := fun _ => 0
@@ -61,42 +62,42 @@ def chartLocalEuclideanForm
     rw [h_id_action]
     rw [one_mul, real_inner_self_eq_norm_mul_norm, sq]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartLocalEuclideanForm_a_apply
     (Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
     (x : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
     (chartLocalEuclideanForm (E := E) Ω).a x =
       (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) := rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartLocalEuclideanForm_c_apply
     (Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
     (x : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
     (chartLocalEuclideanForm (E := E) Ω).c x = 0 := rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartLocalEuclideanForm_lam
     (Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) :
     (chartLocalEuclideanForm (E := E) Ω).lam = 1 := rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartLocalEuclideanForm_capLam
     (Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) :
     (chartLocalEuclideanForm (E := E) Ω).capLam = 1 := rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem chartLocalEuclideanForm_principalIntegrand
     (Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
     (u v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ)
     (x : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
-    Analysis.Sobolev.NirenbergEuclidean.SmoothEllipticBilinearForm.principalIntegrand
+    Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm.principalIntegrand
       (chartLocalEuclideanForm (E := E) Ω) u v x =
       ∑ i : Fin (Module.finrank ℝ E),
         ((fderiv ℝ u x) (EuclideanSpace.single i 1)) *
           ((fderiv ℝ v x) (EuclideanSpace.single i 1)) := by
   classical
   unfold
-    Analysis.Sobolev.NirenbergEuclidean.SmoothEllipticBilinearForm.principalIntegrand
+    Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm.principalIntegrand
   refine Finset.sum_congr rfl ?_
   intro i _
   rw [Finset.sum_eq_single i]
@@ -109,12 +110,12 @@ theorem chartLocalEuclideanForm_principalIntegrand
   · intro hk
     exact absurd (Finset.mem_univ i) hk
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem chartLocalEuclideanForm_principalIntegrand_self
     (Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
     (u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ)
     (x : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
-    Analysis.Sobolev.NirenbergEuclidean.SmoothEllipticBilinearForm.principalIntegrand
+    Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm.principalIntegrand
       (chartLocalEuclideanForm (E := E) Ω) u u x =
       ∑ i : Fin (Module.finrank ℝ E),
         ((fderiv ℝ u x) (EuclideanSpace.single i 1)) ^ 2 := by
@@ -123,36 +124,36 @@ theorem chartLocalEuclideanForm_principalIntegrand_self
   intro i _
   rw [sq]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem chartLocalEuclideanForm_principalIntegrand_self_eq_gradient_sq
     (Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
     (u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ)
     (x : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
-    Analysis.Sobolev.NirenbergEuclidean.SmoothEllipticBilinearForm.principalIntegrand
+    Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm.principalIntegrand
       (chartLocalEuclideanForm (E := E) Ω) u u x =
-      ‖Analysis.Sobolev.NirenbergEuclidean.SmoothEllipticBilinearForm.gradientVec
+      ‖Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm.gradientVec
         u x‖ ^ 2 := by
   rw [chartLocalEuclideanForm_principalIntegrand_self]
   rw
-    [Analysis.Sobolev.NirenbergEuclidean.SmoothEllipticBilinearForm.gradientVec_norm_sq_eq_sum]
+    [Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm.gradientVec_norm_sq_eq_sum]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem chartLocalEuclideanForm_bilin
     (Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
     (u v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ) :
-    DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean.SmoothEllipticBilinearForm.bilin
+    DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm.bilin
       (chartLocalEuclideanForm (E := E) Ω) u v =
       ∫ x in Ω,
         (∑ i : Fin (Module.finrank ℝ E),
           ((fderiv ℝ u x) (EuclideanSpace.single i 1)) *
             ((fderiv ℝ v x) (EuclideanSpace.single i 1)))
         ∂(volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) := by
-  unfold DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean.SmoothEllipticBilinearForm.bilin
+  unfold DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm.bilin
   refine integral_congr_ae ?_
   refine Filter.Eventually.of_forall ?_
   intro x
   change
-    Analysis.Sobolev.NirenbergEuclidean.SmoothEllipticBilinearForm.principalIntegrand
+    Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm.principalIntegrand
       (chartLocalEuclideanForm (E := E) Ω) u v x +
       (chartLocalEuclideanForm (E := E) Ω).c x * u x * v x =
       ∑ i : Fin (Module.finrank ℝ E),
@@ -161,7 +162,7 @@ theorem chartLocalEuclideanForm_bilin
   rw [chartLocalEuclideanForm_principalIntegrand, chartLocalEuclideanForm_c_apply]
   ring
 
-end EllipticRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity

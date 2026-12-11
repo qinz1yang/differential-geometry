@@ -1,5 +1,14 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.Foundations
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+unused instance arguments removed; the statements so generalized are listed in this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Foundations
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+
+@[expose] public section
 
 /-!
 # Chapter 03: Coefficients
@@ -45,7 +54,7 @@ It is designed to serve both:
   and upper bounds.
 
 The upper bounds are intentionally not primitive fields in this structure. -/
-structure EllipticCoeff (d : ℕ) [NeZero d] (Ω : Set (AmbientSpace d)) where
+structure EllipticCoeff (d : ℕ) (Ω : Set (AmbientSpace d)) where
   /-- Matrix-valued coefficient field. -/
   a : AmbientSpace d → Matrix (Fin d) (Fin d) ℝ
   /-- Lower ellipticity constant. -/
@@ -66,40 +75,48 @@ structure EllipticCoeff (d : ℕ) [NeZero d] (Ω : Set (AmbientSpace d)) where
     Λ⁻¹ * ‖ξ‖ ^ 2 ≤ ⟪ξ, matMulE ((a x)⁻¹) ξ⟫_ℝ
 
 /-- The ellipticity ratio governing scale-invariant estimates. -/
-def ellipticityRatio {d : ℕ} [NeZero d] {Ω : Set (AmbientSpace d)}
+def ellipticityRatio {d : ℕ} {Ω : Set (AmbientSpace d)}
     (A : EllipticCoeff d Ω) : ℝ :=
   A.Λ / A.lam
 
 /-- Optional normalized view of the unified coefficient structure. -/
-abbrev NormalizedEllipticCoeff (d : ℕ) [NeZero d] (Ω : Set (AmbientSpace d)) :=
+abbrev NormalizedEllipticCoeff (d : ℕ) (Ω : Set (AmbientSpace d)) :=
   {A : EllipticCoeff d Ω // A.lam = 1}
 
 namespace EllipticCoeff
 
 variable {d : ℕ} [NeZero d] {Ω : Set (AmbientSpace d)} (A : EllipticCoeff d Ω)
 
+omit [NeZero d] in
 @[simp] theorem ellipticityRatio_def :
     ellipticityRatio A = A.Λ / A.lam := rfl
 
+omit [NeZero d] in
 theorem lam_nonneg : 0 ≤ A.lam :=
   le_of_lt A.hlam
 
+omit [NeZero d] in
 theorem Λ_pos : 0 < A.Λ :=
   lt_of_lt_of_le A.hlam A.hΛ
 
+omit [NeZero d] in
 theorem Λ_nonneg : 0 ≤ A.Λ :=
   A.Λ_pos.le
 
+omit [NeZero d] in
 theorem ellipticityRatio_pos : 0 < ellipticityRatio A := by
   dsimp [ellipticityRatio]
   exact div_pos A.Λ_pos A.hlam
 
+omit [NeZero d] in
 theorem ellipticityRatio_nonneg : 0 ≤ ellipticityRatio A :=
   (A.ellipticityRatio_pos).le
 
+omit [NeZero d] in
 theorem one_le_ellipticityRatio : 1 ≤ ellipticityRatio A := by
   simpa [ellipticityRatio] using (one_le_div A.hlam).2 A.hΛ
 
+omit [NeZero d] in
 theorem ae_coercive_nonneg :
     ∀ᵐ x ∂(MeasureTheory.volume.restrict Ω), ∀ ξ : AmbientSpace d,
       0 ≤ ⟪ξ, matMulE (A.a x) ξ⟫_ℝ := by
@@ -109,6 +126,7 @@ theorem ae_coercive_nonneg :
     exact mul_nonneg A.lam_nonneg (sq_nonneg ‖ξ‖)
   exact le_trans hnonneg (hx ξ)
 
+omit [NeZero d] in
 theorem ae_coercive_inv_nonneg :
     ∀ᵐ x ∂(MeasureTheory.volume.restrict Ω), ∀ ξ : AmbientSpace d,
       0 ≤ ⟪ξ, matMulE ((A.a x)⁻¹) ξ⟫_ℝ := by
@@ -118,10 +136,12 @@ theorem ae_coercive_inv_nonneg :
     exact mul_nonneg (inv_nonneg.mpr A.Λ_nonneg) (sq_nonneg ‖ξ‖)
   exact le_trans hnonneg (hx ξ)
 
+omit [NeZero d] in
 theorem measurable_apply (i j : Fin d) :
     Measurable (fun x => A.a x i j) :=
   A.measurable_comp i j
 
+omit [NeZero d] in
 theorem det_ne_zero_of_coercive {x : AmbientSpace d}
     (hx : ∀ ξ : AmbientSpace d,
       A.lam * ‖ξ‖ ^ 2 ≤ ⟪ξ, matMulE (A.a x) ξ⟫_ℝ) :
@@ -152,6 +172,7 @@ theorem det_ne_zero_of_coercive {x : AmbientSpace d}
     simpa [ξ] using hcoords
   exact hv_ne hv_zero'
 
+omit [NeZero d] in
 theorem inv_matMulE_matMulE {x : AmbientSpace d}
     (hx : ∀ ξ : AmbientSpace d,
       A.lam * ‖ξ‖ ^ 2 ≤ ⟪ξ, matMulE (A.a x) ξ⟫_ℝ)
@@ -163,6 +184,7 @@ theorem inv_matMulE_matMulE {x : AmbientSpace d}
     (isUnit_iff_ne_zero.2 <| A.det_ne_zero_of_coercive hx)
   simp [matMulE, Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hdet_unit, Matrix.one_mulVec]
 
+omit [NeZero d] in
 /-- Mixed quadratic bound derived from inverse coercivity. -/
 theorem mulVec_sq_le :
     ∀ᵐ x ∂(MeasureTheory.volume.restrict Ω), ∀ ξ : AmbientSpace d,
@@ -186,6 +208,7 @@ theorem mulVec_sq_le :
     _ = A.Λ * ⟪ξ, matMulE (A.a x) ξ⟫_ℝ := by
       rfl
 
+omit [NeZero d] in
 /-- Pointwise quadratic upper bound derived from the mixed bound. -/
 theorem quadratic_upper :
     ∀ᵐ x ∂(MeasureTheory.volume.restrict Ω), ∀ ξ : AmbientSpace d,
@@ -215,6 +238,7 @@ theorem quadratic_upper :
         hq_pos
   simpa [q, n] using hupper
 
+omit [NeZero d] in
 /-- Mixed bilinear bound needed by the variational branch. -/
 theorem mixed_bound :
     ∀ᵐ x ∂(MeasureTheory.volume.restrict Ω), ∀ ξ ζ : AmbientSpace d,
@@ -253,9 +277,11 @@ namespace NormalizedEllipticCoeff
 variable {d : ℕ} [NeZero d] {Ω : Set (AmbientSpace d)}
   (A : NormalizedEllipticCoeff d Ω)
 
+omit [NeZero d] in
 @[simp] theorem lam_eq_one : A.1.lam = 1 :=
   A.2
 
+omit [NeZero d] in
 theorem ellipticityRatio_eq_Λ :
     ellipticityRatio A.1 = A.1.Λ := by
   simp [ellipticityRatio]

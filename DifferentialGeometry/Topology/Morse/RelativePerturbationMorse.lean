@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.RelativePerturbationPositive
-import DifferentialGeometry.Topology.Morse.Defs
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Topology.Morse.Defs
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationPositive
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,13 +14,11 @@ open DifferentialGeometry.Topology.Morse
 namespace DifferentialGeometry.Morse
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
 theorem associated_chartHessianAt_eq {g : E → ℝ} {x : E} (hg : ContDiffAt ℝ 2 g x) :
     QuadraticMap.associated (R := ℝ) (chartHessianAt g x) = chartHessianBilinAt g x := by
   apply QuadraticMap.associated_left_inverse
   intro v w
   exact hg.isSymmSndFDerivAt (by norm_num) v w
-
 
 theorem separatingLeft_chartHessianAt_iff {g : E → ℝ} {x : E} (hg : ContDiffAt ℝ 2 g x) :
     (QuadraticMap.associated (R := ℝ) (chartHessianAt g x)).SeparatingLeft ↔
@@ -39,7 +41,6 @@ theorem separatingLeft_chartHessianAt_iff {g : E → ℝ} {x : E} (hg : ContDiff
 variable {H M : Type} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [IsManifold I ∞ M]
 
-
 theorem isNondegenerateCriticalPointAt_of_bijective_hessian {f : M → ℝ} {x : M}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hx : I.IsInteriorPoint x)
     (hcrit : mfderiv I 𝓘(ℝ, ℝ) f x = 0)
@@ -54,7 +55,6 @@ theorem isNondegenerateCriticalPointAt_of_bijective_hessian {f : M → ℝ} {x :
       (show (2 : WithTop ℕ∞) ≤ ∞ from WithTop.coe_le_coe.mpr le_top)
 
 variable [FiniteDimensional ℝ E] [T2Space M]
-
 
 theorem exists_positive_relative_morse_on_isCompact {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {K U S : Set M}

@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainHomotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis
-import Mathlib.Algebra.Homology.AlternatingConst
-import Mathlib.Topology.Homotopy.Contractible
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainHomotopy
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis
+public import Mathlib.Algebra.Homology.AlternatingConst
+public import Mathlib.Topology.Homotopy.Contractible
+
+@[expose] public section
 
 noncomputable section
 

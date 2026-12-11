@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArrangementGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.TwoFoldCrossing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArrangementGeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.TwoFoldCrossing
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology
@@ -112,7 +116,7 @@ open Classical in
 theorem eventually_mem_space_iff_mem_coface_pair_foldedPlane [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {s : Finset E}
     (hs : s ∈ K.faces) (hbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1)
-    {x a b : E} (hx : x ∈ openSimplex s)
+    {x a b : E} (hx : x ∈ Analysis.Convex.openSimplex s)
     (hpair : {w | w ∉ s ∧ insert w s ∈ K.faces} = {a, b}) :
     ∀ᶠ y in 𝓝 x, y ∈ K.space ↔
       y - x ∈ foldedPlane (vectorSpan ℝ (s : Set E)) (a - x) (b - x) := by
@@ -155,7 +159,7 @@ theorem hasPLCrossingAt_of_two_fold_faces [FiniteDimensional ℝ E]
     (hspan : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = LinearMap.ker ℓ)
     (haPos : 0 < ℓ (aPos - x)) (haNeg : ℓ (aNeg - x) < 0)
     (hbPos : 0 < ℓ (bPos - x)) (hbNeg : ℓ (bNeg - x) < 0)
-    (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) :
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) :
     HasPLCrossingAt K.space L.space x := by
   have hSdim : Module.finrank ℝ (vectorSpan ℝ (s : Set E)) = 1 := by
     have h := (K.indep hs).finrank_vectorSpan
@@ -199,14 +203,14 @@ theorem IsArrangementGeneralFoldPair.hasPLCrossingAt [FiniteDimensional ℝ E]
     (hL : IsCombinatorialManifoldWithBoundary 2 L)
     (hdim : Module.finrank ℝ E = 3) {s t : Finset E}
     (hs : s ∈ K.faces) (ht : t ∈ L.faces) (hscard : s.card = 2) (htcard : t.card = 2)
-    {x : E} (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t)
+    {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t)
     (h : IsArrangementGeneralFoldPair l K L s t x) :
     HasPLCrossingAt K.space L.space x := by
   obtain ⟨k, aPos, aNeg, bPos, bNeg, hKpair, hLpair, hx, hspan,
     haPos, haNeg, hbPos, hbNeg⟩ := h
   have hvsub : ∀ y : E, (l k).linear (y - x) = l k y := by
     intro y
-    have hmap := (l k).linearMap_vsub y x
+    have hmap := (l k).linear_apply_vsub y x
     simpa only [vsub_eq_sub, hx, sub_zero] using hmap
   exact hasPLCrossingAt_of_two_fold_faces K L hK hL hdim hs ht hscard htcard
     hKpair hLpair (l k).linear hspan (by rwa [hvsub]) (by rwa [hvsub])
@@ -221,7 +225,7 @@ theorem IsArrangementGeneralFoldPair.foldDirections_ne [FiniteDimensional ℝ E]
     vectorSpan ℝ (s : Set E) ≠ vectorSpan ℝ (t : Set E) := by
   obtain ⟨k, aPos, _, _, _, _, _, hx, hspan, haPos, _, _, _⟩ := h
   have hlinPos : 0 < (l k).linear (aPos - x) := by
-    have hmap := (l k).linearMap_vsub aPos x
+    have hmap := (l k).linear_apply_vsub aPos x
     have heq : (l k).linear (aPos - x) = l k aPos := by
       simpa only [vsub_eq_sub, hx, sub_zero] using hmap
     rw [heq]
@@ -257,7 +261,7 @@ theorem hasPLCrossingAt_of_transverse_or_arrangement_fold [FiniteDimensional ℝ
     (hL : IsCombinatorialManifoldWithBoundary 2 L)
     (hdim : Module.finrank ℝ E = 3) {s t : Finset E}
     (hs : s ∈ K.faces) (ht : t ∈ L.faces) {x : E}
-    (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t)
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t)
     (hgeneral : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = ⊤ ∨
       s.card = 2 ∧ t.card = 2 ∧ IsArrangementGeneralFoldPair l K L s t x) :
     HasPLCrossingAt K.space L.space x := by
@@ -341,7 +345,7 @@ theorem IsBoundaryArrangementGeneralPair.hasPLBoundaryCrossingAt [FiniteDimensio
     (hL : IsCombinatorialManifoldWithBoundary 2 L)
     (hdim : Module.finrank ℝ E = 3) {s t : Finset E}
     (hs : s ∈ K.faces) (ht : t ∈ L.faces) (hscard : s.card = 2) (htcard : t.card = 2)
-    {x : E} (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t)
+    {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t)
     (h : IsBoundaryArrangementGeneralPair l K L s t x) :
     ∃ k, HasPLBoundaryCrossingAt {y : E | 0 ≤ l k y} K.space L.space x := by
   obtain ⟨k, a, b, hKpair, hLpair, hx, hspan, ha, hb⟩ := h
@@ -357,3 +361,83 @@ theorem IsBoundaryArrangementGeneralPair.hasPLBoundaryCrossingAt [FiniteDimensio
     hKbound hLbound hKpair hLpair (l k) hspan ha hb hx hxs hxt⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+open Classical in
+theorem IsVertexMapGeneralInArrangement.card_le_finrank_of_zero
+    {κ ι η ζ : Type*} {l : κ → E →ᵃ[ℝ] ℝ} {V B : Finset ι} {φ₀ φ : ι → E}
+    {c : η → Finset ι} {s t : ζ → Finset ι}
+    (h : IsVertexMapGeneralInArrangement l V B φ₀ φ c s t)
+    (hfix : EqOn φ φ₀ (B : Set ι)) (j : η) (k : κ) (hk : (l k).linear ≠ 0)
+    (hzero : ∀ v ∈ c j ∩ (B ∪ V), l k (φ₀ v) = 0) :
+    (c j ∩ (B ∪ V)).card ≤ Module.finrank ℝ E := by
+  let p : (c j ∩ (B ∪ V) : Finset ι) → E := fun v => φ v
+  have hpzero : EqOn (l k) (fun _ => 0) (Set.range p) := by
+    rintro _ ⟨v, rfl⟩
+    rcases Finset.mem_union.mp (Finset.mem_inter.mp v.property).2 with hvB | hvV
+    · change l k (φ v) = 0
+      rw [hfix hvB]
+      exact hzero v v.property
+    · have hsign := congrFun (h.1 v hvV) k
+      exact sign_eq_zero_iff.mp (hsign.trans (sign_eq_zero_iff.mpr (hzero v v.property)))
+  have hle : vectorSpan ℝ (Set.range p) ≤ LinearMap.ker (l k).linear := by
+    intro v hv
+    exact AffineMap.linear_eqOn_vectorSpan (g := AffineMap.const ℝ E 0) hpzero hv
+  calc
+    (c j ∩ (B ∪ V)).card ≤ Module.finrank ℝ (vectorSpan ℝ (Set.range p)) + 1 := by
+      simpa only [Fintype.card_coe] using (h.2.1 j).card_le_finrank_succ
+    _ ≤ Module.finrank ℝ (LinearMap.ker (l k).linear) + 1 :=
+      Nat.add_le_add_right (Submodule.finrank_mono hle) 1
+    _ = Module.finrank ℝ E := Module.Dual.finrank_ker_add_one_of_ne_zero hk
+
+open Classical in
+theorem IsVertexMapGeneralInArrangement.card_le_finrank_of_complete_zero
+    {κ ι η ζ : Type*} {l : κ → E →ᵃ[ℝ] ℝ} {V B : Finset ι} {φ₀ φ : ι → E}
+    {c : η → Finset ι} {s t : ζ → Finset ι}
+    (h : IsVertexMapGeneralInArrangement l V B φ₀ φ c s t)
+    (hfix : EqOn φ φ₀ (B : Set ι)) (q : ζ)
+    (hcover : s q ∪ t q ⊆ B ∪ V)
+    (hcomplete : ∀ u : Finset ι, u ⊆ s q ∪ t q →
+      u.card ≤ Module.finrank ℝ (arrangementEnvelope l φ₀ (s q ∪ t q)).direction + 1 →
+        ∃ j, c j = u)
+    (u : Finset ι) (hu : u ⊆ s q ∪ t q)
+    (hcard : u.card ≤ Module.finrank ℝ (arrangementEnvelope l φ₀ (s q ∪ t q)).direction + 1)
+    (k : κ) (hk : (l k).linear ≠ 0) (hzero : ∀ v ∈ u, l k (φ₀ v) = 0) :
+    u.card ≤ Module.finrank ℝ E := by
+  obtain ⟨j, hj⟩ := hcomplete u hu hcard
+  have hinter : c j ∩ (B ∪ V) = u := by
+    rw [hj, Finset.inter_eq_left.mpr (hu.trans hcover)]
+  have hz : ∀ v ∈ c j ∩ (B ∪ V), l k (φ₀ v) = 0 := by
+    simpa only [hinter] using hzero
+  simpa only [hinter] using h.card_le_finrank_of_zero hfix j k hk hz
+
+open Classical in
+theorem not_isVertexMapGeneralInArrangement_of_complete_hyperplane
+    {κ ι η ζ : Type*} {l : κ → E →ᵃ[ℝ] ℝ} {V B : Finset ι} {φ₀ φ : ι → E}
+    {c : η → Finset ι} {s t : ζ → Finset ι}
+    (hfix : EqOn φ φ₀ (B : Set ι)) (q : ζ)
+    (hcover : s q ∪ t q ⊆ B ∪ V)
+    (hcomplete : ∀ u : Finset ι, u ⊆ s q ∪ t q →
+      u.card ≤ Module.finrank ℝ (arrangementEnvelope l φ₀ (s q ∪ t q)).direction + 1 →
+        ∃ j, c j = u)
+    (henv : (arrangementEnvelope l φ₀ (s q ∪ t q)).direction = ⊤)
+    (u : Finset ι) (hu : u ⊆ s q ∪ t q) (hcard : u.card = Module.finrank ℝ E + 1)
+    (k : κ) (hk : (l k).linear ≠ 0) (hzero : ∀ v ∈ u, l k (φ₀ v) = 0) :
+    ¬ IsVertexMapGeneralInArrangement l V B φ₀ φ c s t := by
+  intro h
+  have hcard' : u.card ≤
+      Module.finrank ℝ (arrangementEnvelope l φ₀ (s q ∪ t q)).direction + 1 := by
+    rw [henv, finrank_top, hcard]
+  have hbound := h.card_le_finrank_of_complete_zero hfix q hcover hcomplete u hu hcard' k hk hzero
+  omega
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end

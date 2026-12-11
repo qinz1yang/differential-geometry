@@ -1,23 +1,19 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
+module
 
-/-!
-# Meridian preserving solid torus extensions with actual collar germs
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-Linear extensions use the existing explicit disc rotations and reflections. General extensions
-consume the existing smooth mapping class isotopy, including its jointly smooth inverse. Actual
-boundary maps are straightened on a positive collar germ of the compact solid torus model.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 open ElementaryPresentation
 
@@ -110,4 +106,4 @@ theorem exists_meridianPreserving_solidTorusDiffeomorph_of_mappingClassLinear
     (fun t => hD t.1 t.2)
   exact exists_solidTorusGermExtension_of_boundaryExtension φ H hH
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -1,14 +1,20 @@
-import DifferentialGeometry.Topology.Homology.Algebra.EulerCharacteristic
-import Mathlib.Algebra.Homology.HomologySequence
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.Algebra.Category.ModuleCat.Abelian
+module
+
+public import Mathlib.Algebra.Homology.HomologySequence
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
 noncomputable section
 universe u v
 
-namespace DifferentialGeometry.ShortComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra
 
 variable {k : Type u} [Field k]
 
@@ -20,9 +26,9 @@ theorem finrank_eq_range_add_range (S : CategoryTheory.ShortComplex (ModuleCat.{
   rw [heq]
   exact S.g.hom.finrank_range_add_finrank_ker.symm.trans (add_comm _ _)
 
-end DifferentialGeometry.ShortComplex
+end DifferentialGeometry.Topology.Homology.Algebra
 
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 
 variable {k : Type u} [Field k]
   (S : CategoryTheory.ShortComplex (ChainComplex (ModuleCat.{v} k) ℕ)) (hS : S.ShortExact)
@@ -41,7 +47,7 @@ private theorem homology_rank_one (n : ℕ) :
     (Module.finrank k (S.X₁.homology n) : ℤ) = connectingRank S hS n +
       Module.finrank k (LinearMap.range (_root_.HomologicalComplex.homologyMap S.f n).hom) := by
   unfold connectingRank
-  exact_mod_cast DifferentialGeometry.ShortComplex.finrank_eq_range_add_range _ (hS.homology_exact₁ (n + 1) n rfl)
+  exact_mod_cast DifferentialGeometry.Topology.Homology.Algebra.finrank_eq_range_add_range _ (hS.homology_exact₁ (n + 1) n rfl)
 
 omit [∀ n : ℕ, FiniteDimensional k (S.X₁.homology n)]
   [∀ n : ℕ, FiniteDimensional k (S.X₃.homology n)] in
@@ -49,7 +55,7 @@ private theorem homology_rank_two (n : ℕ) :
     (Module.finrank k (S.X₂.homology n) : ℤ) =
       Module.finrank k (LinearMap.range (_root_.HomologicalComplex.homologyMap S.f n).hom) +
         Module.finrank k (LinearMap.range (_root_.HomologicalComplex.homologyMap S.g n).hom) := by
-  exact_mod_cast DifferentialGeometry.ShortComplex.finrank_eq_range_add_range _ (hS.homology_exact₂ n)
+  exact_mod_cast DifferentialGeometry.Topology.Homology.Algebra.finrank_eq_range_add_range _ (hS.homology_exact₂ n)
 
 omit [∀ n : ℕ, FiniteDimensional k (S.X₁.homology n)]
   [∀ n : ℕ, FiniteDimensional k (S.X₂.homology n)] in
@@ -58,7 +64,7 @@ private theorem homology_rank_three (n : ℕ) :
       Module.finrank k (LinearMap.range (_root_.HomologicalComplex.homologyMap S.g (n + 1)).hom) +
         connectingRank S hS n := by
   unfold connectingRank
-  exact_mod_cast DifferentialGeometry.ShortComplex.finrank_eq_range_add_range _ (hS.homology_exact₃ (n + 1) n rfl)
+  exact_mod_cast DifferentialGeometry.Topology.Homology.Algebra.finrank_eq_range_add_range _ (hS.homology_exact₃ (n + 1) n rfl)
 
 omit [∀ n : ℕ, FiniteDimensional k (S.X₁.homology n)]
   [∀ n : ℕ, FiniteDimensional k (S.X₂.homology n)]
@@ -143,4 +149,4 @@ theorem homologyEulerChar_additive
   simp [ComplexShape.χ]
   linarith
 
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex

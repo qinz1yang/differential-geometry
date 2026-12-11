@@ -1,0 +1,403 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSlice2
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceRebase
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedPositive
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalWindowScalarBound
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open scoped Manifold ContDiff Topology NNReal ENNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime.Local
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+private theorem false_of_terminal_counterexamples_P6L {ε : ℝ}
+    (heps : 13000 * (13000 * ε) ≤
+      min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
+    {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {A Cq θ : ℝ} (hA : 0 < A) (hθ : 0 < θ)
+    {K : ℝ} (hK : K = max Cq 1) (Dn : ℕ → ℝ) (hDn : Tendsto Dn atTop atTop)
+    (H : ℕ → Surgery.Topology.RetainedCoreHistory.{u})
+    (hend : ∀ n, (H n).time (Fin.last (H n).eventCount) = (H n).horizon) (s : ℕ → ℝ)
+    (G : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).IncomingSlab
+      ((H n).time (Fin.last (H n).eventCount)) (s n))
+    (hG : ∀ n, (G n).flow.metric ((H n).time (Fin.last (H n).eventCount)) =
+      (H n).initialMetric (Fin.last (H n).eventCount))
+    {p : ℕ → Surgery.Topology.CutoffParameters}
+    (records : ∀ n (i : Fin (H n).eventCount), Surgery.Topology.GeometricCutoffRecord (H n).toHistory i (p n))
+    (hcan : ∀ n i b, ((records n i).static b).hasCanonicalWindow)
+    (hscale : ∀ n i b z, ((records n i).static b).neck.scale / 2 ≤
+      metricScalarAt ((records n i).static b).witness.metric
+        (((records n i).static b).witness.cap z))
+    (hacc : ∀ n, (p n).modelAccuracy ≤ 1 / 2) (hradius : ∀ n, Dn n ≤ (p n).modelRadius)
+    (t : ℕ → ℝ) (ht : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n)
+    (hts : ∀ n, t n < s n) (y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier)
+    (q ρ : ℕ → ℝ) (hq : ∀ n, 0 < q n)
+    (hqy : ∀ n, q n ≤ Cq * (G n).flow.scalar (t n) (y n))
+    (hΛ : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ (G n).flow.scalar (t n) (y n))
+    (hΛt : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ (G n).flow.scalar (t n) (y n) * t n)
+    (U : ∀ n, Set ((H n).stage (Fin.last (H n).eventCount)).Carrier) {Rad : ℝ}
+    (hRad : 3 * A + 2 * A * Real.sqrt K + 4 ≤ Rad)
+    (hUy : ∀ n, ∀ w ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
+      (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))), w ∈ U n)
+    (hW : ∀ n, ∀ x ∈ U n, q n < (G n).flow.scalar (t n) x →
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((G n).flow.metric (t n)) ε C1 C2 x,
+        W.capTubeHasNeckChart ε)
+    (hslabs : ∀ n, ∀ j : Fin (H n).eventCount,
+      ∀ (first : Fin ((H n).eventCount + 1)) (hf : first ≤ j.castSucc),
+      ∀ z ∈ U n, ∀ B : Surgery.Topology.BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
+        (Fin.le_last first) z,
+      ∀ v ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ),
+      q n < ((H n).toHistory.event j).incoming.flow.scalar v
+        (B.point j.castSucc hf (Fin.le_last _)) →
+      |derivWithin (fun w => ((H n).toHistory.event j).incoming.flow.scalar w
+        (B.point j.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
+        Ctime * ((H n).toHistory.event j).incoming.flow.scalar v
+          (B.point j.castSucc hf (Fin.le_last _)) ^ 2)
+    (hder : ∀ n, ∀ x ∈ U n, ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
+      q n < (G n).flow.scalar v x →
+      |derivWithin (fun w => (G n).flow.scalar w x) (Iic v) v| ≤
+        Ctime * (G n).flow.scalar v x ^ 2)
+    (hgrad : ∀ n, ∀ x ∈ U n, ∀ v ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (t n),
+      q n < (G n).flow.scalar v x → ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        |Evolution.Curvature.scalarDifferential (G n).flow v x w| ≤
+          Cgrad * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
+            Real.sqrt (((G n).flow.metric v).inner x w w))
+    (hpinch : ∀ n, (H n).EventSlabsPinched phi)
+    (hpinchG : ∀ n, Perelman.PhiAlmostNonnegative (G n).flow
+      (Ico ((H n).time (Fin.last (H n).eventCount)) (s n)) phi)
+    (hnc : ∀ n (T : ℝ) (hT : (H n).time (Fin.last (H n).eventCount) < T) (hTs : T < s n),
+      T ≤ t n →
+      let B := (H n).extendHorizon T ((hend n) ▸ hT.le) ((G n).closedPrefix T hT hTs) (hG n)
+      let tm : Icc (0 : ℝ) B.horizon :=
+        ⟨T, (H n).horizon_nonneg.trans ((hend n) ▸ hT.le), le_rfl⟩
+      ∀ z ∈ U n, ∀ (yy : (B.toHistory.stageAt tm).Carrier), HEq yy z →
+      ∀ (b : ℝ), 0 < b → b ≤ ρ n →
+        B.toHistory.isParabolicallyRmControlledBall tm yy b →
+          ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
+              (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
+              (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm) yy b))
+    (hρ : ∀ n : ℕ, (n : ℝ) + K + 1 ≤ ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n)))
+    (hnot : ∀ n, ¬ (H n).CapWindowPoint (records n) (Fin.last (H n).eventCount) (y n) (t n)
+      (Dn n) θ)
+    (z : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier)
+    (hz : ∀ n, z n ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
+      (A / Real.sqrt ((G n).flow.scalar (t n) (y n))))
+    (hbad : ∀ n : ℕ, ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) <
+      (G n).flow.scalar (t n) (z n)) : False := by
+  have hK1 : 1 ≤ K := hK ▸ le_max_right _ _
+  have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
+  have hRpos (n : ℕ) : 0 < (G n).flow.scalar (t n) (y n) := by
+    linarith only [hΛ n, hn0 n, hK1]
+  have hqK (n : ℕ) : q n ≤ K * (G n).flow.scalar (t n) (y n) :=
+    (hqy n).trans (mul_le_mul_of_nonneg_right (hK ▸ le_max_left _ _) (hRpos n).le)
+  let Asl : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).ClosedSlab
+      ((H n).time (Fin.last (H n).eventCount)) (t n) := fun n =>
+    (G n).closedPrefix (t n) (ht n) (hts n)
+  have hzmax (n : ℕ) : max (q n) ((G n).flow.scalar (t n) (y n)) ≤
+      (G n).flow.scalar (t n) (z n) := by
+    have hKR : K * (G n).flow.scalar (t n) (y n) ≤
+        ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) :=
+      mul_le_mul_of_nonneg_right (by linarith only [hn0 n]) (hRpos n).le
+    have hRR : (G n).flow.scalar (t n) (y n) ≤
+        ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) :=
+      le_mul_of_one_le_left (hRpos n).le (by linarith only [hn0 n, hK1])
+    refine max_le ?_ ?_
+    · exact (hqK n).trans (hKR.trans (hbad n).le)
+    · exact hRR.trans (hbad n).le
+  have hlpr := localPropagationRadius_pos Cgrad.coe_nonneg
+  have hlpr' := localPropagationRadius_le Cgrad.coe_nonneg
+  have hsR (n : ℕ) : 0 < Real.sqrt ((G n).flow.scalar (t n) (y n)) := Real.sqrt_pos.mpr (hRpos n)
+  have hsRm (n : ℕ) : Real.sqrt ((G n).flow.scalar (t n) (y n)) ≤
+      Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))) :=
+    Real.sqrt_le_sqrt (by
+      linarith only [le_max_right (q n) ((G n).flow.scalar (t n) (y n)), hRpos n])
+  have hsRm' (n : ℕ) : Real.sqrt ((G n).flow.scalar (t n) (y n)) ≤
+      Real.sqrt (max (q n) ((G n).flow.scalar (t n) (y n))) :=
+    Real.sqrt_le_sqrt (le_max_right _ _)
+  have hRadA : A + 1 ≤ Rad := by
+    have : 0 ≤ 2 * A * Real.sqrt K := by positivity
+    linarith only [hRad, hA, this]
+  have hUreb (n : ℕ) := rebase_ball_subset ((G n).flow.metric (t n)) (U n) (y n) hA
+    (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' hRadA (hUy n)
+  choose xc Nc pc hxc hxy hpc0 hpcN hchainc hMc hNc using fun n =>
+    (Asl n).exists_rebase_chain_on_region Cgrad (hq n) (U n)
+      (fun y' hy' t' ht' hq' v => hgrad n y' hy' t' ht' hq' v)
+      (y n) (z n) (hz n) (hzmax n) (hUreb n)
+  have hQy (n : ℕ) : (G n).flow.scalar (t n) (y n) ≤ max (q n) ((G n).flow.scalar (t n) (y n)) :=
+    le_max_right _ _
+  have hQK (n : ℕ) : max (q n) ((G n).flow.scalar (t n) (y n)) ≤
+      K * (G n).flow.scalar (t n) (y n) :=
+    max_le (hqK n) (le_mul_of_one_le_left (hRpos n).le hK1)
+  have hU (n : ℕ) (w : ((H n).stage (Fin.last (H n).eventCount)).Carrier) :
+      w ∈ ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen := by
+    change w ∈ ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularRegion
+    rw [(Asl n).terminalRegularRegion_eq_univ _]
+    trivial
+  let x : ∀ n, ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen :=
+    fun n => ⟨xc n, hU n (xc n)⟩
+  have hxQ (n : ℕ) : (Asl n).flow.scalar (t n) (x n).val =
+      max (q n) ((G n).flow.scalar (t n) (y n)) := hxc n
+  have hQ1 (n : ℕ) : 1 ≤ (Asl n).flow.scalar (t n) (x n).val := by
+    rw [hxQ n]
+    linarith only [hQy n, hΛ n, hn0 n, hK1]
+  have hlp := localPropagationRadius_pos Cgrad.coe_nonneg
+  have hr₀ (n : ℕ) : 0 < localPropagationRadius Cgrad /
+      (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n)))) := by
+    have : 0 < max (q n) ((G n).flow.scalar (t n) (y n)) := (hq n).trans_le (le_max_left _ _)
+    positivity
+  have hlamc (n : ℕ) : ∑ k ∈ Finset.range (Nc n), (fun _ : ℕ => localPropagationRadius Cgrad /
+      (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))))) k ≤
+      (2 * A * Real.sqrt K + localPropagationRadius Cgrad) /
+        Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) := by
+    rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, hxQ n]
+    exact DifferentialGeometry.Analysis.Estimates.rebase_lam_bound hA hK1 (hRpos n) (hQy n) (hQK n) hlp rfl (hNc n)
+  have hRad2 : 2 * A + 1 ≤ Rad := by
+    have : 0 ≤ 2 * A * Real.sqrt K := by positivity
+    linarith only [hRad, hA, this]
+  have hchainUc (n : ℕ) := chain_ball_subset ((G n).flow.metric (t n)) (U n) (y n)
+    (pc n) (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' (hpc0 n)
+    (hchainc n) (hNc n) hRad2 (hUy n)
+  have htr (n : ℕ) := Surgery.Topology.RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_on_region
+    (H n) (hend n) (G n) (hG n) (ht n) (hts n) (records n) (hcan n) (hscale n) (hacc n) hphi
+    (hpinch n) (hpinchG n) (U n) (hslabs n) (hder n) le_rfl (hradius n) (y n) (hnot n) (pc n)
+    (fun _ => localPropagationRadius Cgrad /
+      (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))))) (hpc0 n)
+    (fun _ _ => hr₀ n) (hchainc n) (hchainUc n) (hMc n) (hlamc n)
+  have hRad3 : A + (2 * A * Real.sqrt K + 3) ≤ Rad := by
+    linarith only [hRad, hA]
+  have hUTP (n : ℕ) := scaled_ball_subset_of_base_ball (Asl n)
+    (zero_lt_one.trans_le (hQ1 n)) (hRpos n)
+    (by rw [hxQ n]; exact le_max_right _ _) (x n) (y n) (U n) (hxy n) hA.le
+    (by positivity : (0 : ℝ) ≤ 2 * A * Real.sqrt K + 3) hRad3 (hUy n)
+  have hlam : 0 ≤ 2 * A * Real.sqrt K + localPropagationRadius Cgrad := by positivity
+  have hDn' : Tendsto Dn atTop atTop := hDn
+  have hQlim : Tendsto (fun n => (Asl n).flow.scalar (t n) (x n).val) atTop atTop := by
+    refine tendsto_atTop_mono (fun n => ?_)
+      (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
+    rw [hxQ n]
+    linarith only [hQy n, hΛ n, hK1]
+  have htime : Tendsto (fun n => (Asl n).flow.scalar (t n) (x n).val * t n) atTop atTop := by
+    refine tendsto_atTop_mono (fun n => ?_)
+      (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
+    have ht0 : 0 ≤ t n := ((H n).toHistory.time_nonneg _).trans (ht n).le
+    rw [hxQ n]
+    have := mul_le_mul_of_nonneg_right (hQy n) ht0
+    linarith only [this, hΛt n, hK1]
+  have hσQ (n : ℕ) : 1 ≤ ρ n * Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) := by
+    have h1 : 1 ≤ ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n)) :=
+      le_trans (by linarith only [hn0 n, hK1]) (hρ n)
+    have hρpos : 0 ≤ ρ n := by
+      by_contra hneg
+      have := mul_nonpos_of_nonpos_of_nonneg (not_le.mp hneg).le
+        (Real.sqrt_nonneg ((G n).flow.scalar (t n) (y n)))
+      linarith only [h1, this]
+    rw [hxQ n]
+    exact h1.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hQy n)) hρpos)
+  obtain ⟨B, hB⟩ := Surgery.Topology.RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_of_local_ball
+    H t Asl (fun n => hG n) (fun n => (hend n) ▸ ht n) Ctime Cgrad q hq U hslabs
+    (fun n y' hy' t' ht' hq' => hder n y' hy' t' ht' hq')
+    (fun n y' hy' t' ht' hq' v => hgrad n y' hy' t' ht' hq' v) x hQ1
+    (fun n => by rw [hxQ n]; exact le_max_left _ _) (2 * A * Real.sqrt K + 3) hUTP hQlim hphi
+    (fun n => hpinch n)
+    (fun n τ hτ w => hpinchG n τ ⟨hτ.1, hτ.2.trans (hts n)⟩ w) ρ hκ one_pos hσQ
+    (fun n T hT hTt => by
+      intro _ tm zz hzz yy hyy b hb hbρ hball
+      exact hnc n T (by rw [hend n]; exact hT) (hTt.trans (hts n)) hTt.le zz hzz yy hyy b hb hbρ
+        hball)
+    heps (fun n => hW n) htime (Kc := 6) hlam hθ Dn hDn'
+    (fun n N pp δ M τ h0 hδ hUm hch hb hKc h1 hτ0 hτt hC h4 hDD =>
+      htr n N pp δ M τ (h0.trans (hpcN n).symm) hδ hUm hch hb
+        (by rw [hxQ n] at hKc; exact hKc) (by
+          rw [hxQ n] at hKc
+          have := le_max_left (q n) ((G n).flow.scalar (t n) (y n))
+          linarith only [hKc, this, h1]) h1 hτ0 hτt hC h4 hDD)
+    (2 * A * Real.sqrt K + 1) (by positivity) (by linarith only [])
+  obtain ⟨n, hn, hnB⟩ := (hB.and (eventually_gt_atTop ⌈B * K⌉₊)).exists
+  let z' : ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen :=
+    ⟨z n, hU n (z n)⟩
+  have hsx : 0 < Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) :=
+    Real.sqrt_pos.mpr (zero_lt_one.trans_le (hQ1 n))
+  have hsy : 0 < Real.sqrt ((G n).flow.scalar (t n) (y n)) := Real.sqrt_pos.mpr (hRpos n)
+  have hratio : Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) ≤
+      Real.sqrt K * Real.sqrt ((G n).flow.scalar (t n) (y n)) := by
+    rw [← Real.sqrt_mul (zero_le_one.trans hK1), hxQ n]
+    exact Real.sqrt_le_sqrt (hQK n)
+  have hxz : riemannianEDistOf ((G n).flow.metric (t n)) (xc n) (z n) <
+      ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) := by
+    calc riemannianEDistOf ((G n).flow.metric (t n)) (xc n) (z n)
+        ≤ riemannianEDistOf ((G n).flow.metric (t n)) (xc n) (y n) +
+          riemannianEDistOf ((G n).flow.metric (t n)) (y n) (z n) :=
+          riemannianEDistOf_triangle _ _ _ _
+      _ < ENNReal.ofReal (A / Real.sqrt ((G n).flow.scalar (t n) (y n))) +
+          ENNReal.ofReal (A / Real.sqrt ((G n).flow.scalar (t n) (y n))) := by
+          rw [riemannianEDistOf_comm]
+          exact ENNReal.add_lt_add (hxy n) (hz n)
+      _ = ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) := by
+          rw [← ENNReal.ofReal_add (div_nonneg hA.le (Real.sqrt_nonneg _))
+            (div_nonneg hA.le (Real.sqrt_nonneg _))]
+          ring_nf
+  have hdist : riemannianEDistOf (scaleMetric ((Asl n).flow.scalar (t n) (x n).val)
+      (zero_lt_one.trans_le (hQ1 n))
+      ((Asl n).endpointTerminalLimitMetric _).metric) (x n) z' <
+        ENNReal.ofReal (2 * A * Real.sqrt K + 1) := by
+    rw [(Asl n).scaled_endpoint_edist_eq]
+    calc ENNReal.ofReal (Real.sqrt ((Asl n).flow.scalar (t n) (x n).val)) *
+          riemannianEDistOf ((Asl n).flow.metric (t n)) (x n).val z'.val <
+        ENNReal.ofReal (Real.sqrt ((Asl n).flow.scalar (t n) (x n).val)) *
+          ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) :=
+          ENNReal.mul_lt_mul_right (ENNReal.ofReal_pos.mpr hsx).ne' ENNReal.ofReal_ne_top hxz
+      _ = ENNReal.ofReal (Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) *
+          (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n))))) :=
+          (ENNReal.ofReal_mul hsx.le).symm
+      _ ≤ ENNReal.ofReal (2 * A * Real.sqrt K) := by
+          apply ENNReal.ofReal_le_ofReal
+          rw [show Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) *
+            (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) =
+            2 * A * (Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) /
+              Real.sqrt ((G n).flow.scalar (t n) (y n))) by ring]
+          apply mul_le_mul_of_nonneg_left _ (by positivity)
+          rw [div_le_iff₀ hsy]
+          exact hratio
+      _ < ENNReal.ofReal (2 * A * Real.sqrt K + 1) :=
+          (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith only [])
+  have hle := hn z' hdist
+  have hscal : metricScalarAt ((Asl n).endpointTerminalLimitMetric _).metric z' =
+      (G n).flow.scalar (t n) (z n) := metricScalarAt_restrictOpen _ _ _
+  rw [hscal, div_le_iff₀ (zero_lt_one.trans_le (hQ1 n)), hxQ n] at hle
+  have hceil : B * K ≤ (n : ℝ) := (Nat.le_ceil (B * K)).trans (by exact_mod_cast hnB.le)
+  have hbig := hbad n
+  have hQKn := hQK n
+  have hRyn := hRpos n
+  have hn1 := hn0 n
+  rcases le_or_gt 0 B with hB0 | hB0
+  · have h1 : B * max (q n) ((G n).flow.scalar (t n) (y n)) ≤
+        B * (K * (G n).flow.scalar (t n) (y n)) := mul_le_mul_of_nonneg_left hQKn hB0
+    have h2 : B * K * (G n).flow.scalar (t n) (y n) ≤ n * (G n).flow.scalar (t n) (y n) :=
+      mul_le_mul_of_nonneg_right hceil hRyn.le
+    linarith only [hle, hbig, h1, h2, hRyn,
+      mul_nonneg (zero_le_one.trans hK1) hRyn.le]
+  · have h1 : B * max (q n) ((G n).flow.scalar (t n) (y n)) ≤ 0 :=
+      mul_nonpos_of_nonpos_of_nonneg hB0.le ((hRpos n).le.trans (hQy n))
+    linarith only [hle, hbig, h1, hRyn,
+      mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
+
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_on_region
+    {ε : ℝ} (hεle : ε ≤ Surgery.Topology.coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
+    (Cq θ : ℝ) (hθ : 0 < θ) :
+    ∃ Q Λ Dcap Rrad ζ₀ Rad : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
+    0 < ζ₀ ∧
+    ∀ (H : Surgery.Topology.RetainedCoreHistory.{u})
+      (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
+      (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
+      (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
+        H.initialMetric (Fin.last H.eventCount))
+      (p₀ : Surgery.Topology.CutoffParameters) (δbound ρbound : ℝ) {p : Surgery.Topology.CutoffParameters}
+      (records : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H.toHistory i p),
+      H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
+      Rrad ≤ p₀.modelRadius → 2 ≤ p₀.modelOrder → p₀.modelAccuracy ≤ ζ₀ →
+      ∀ {t : ℝ} (_ : H.time (Fin.last H.eventCount) < t) (_ : t < s)
+        (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
+      0 < q → q ≤ Cq * G.flow.scalar t y → Λ ≤ G.flow.scalar t y →
+      Λ ≤ G.flow.scalar t y * t →
+      ∀ (U : Set (H.stage (Fin.last H.eventCount)).Carrier),
+      (∀ w ∈ riemannianBallOf (G.flow.metric t) y (Rad / Real.sqrt (G.flow.scalar t y)),
+        w ∈ U) →
+      (∀ x ∈ U, q < G.flow.scalar t x →
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε C1 C2 x,
+          W.capTubeHasNeckChart ε) →
+      (∀ j : Fin H.eventCount,
+        ∀ (first : Fin (H.eventCount + 1)) (hf : first ≤ j.castSucc),
+        ∀ z ∈ U, ∀ B : Surgery.Topology.BackwardPointTrace H.toHistory first (Fin.last H.eventCount)
+          (Fin.le_last first) z,
+        ∀ v ∈ Ioo (H.time j.castSucc) (H.time j.succ),
+        q < (H.toHistory.event j).incoming.flow.scalar v
+          (B.point j.castSucc hf (Fin.le_last _)) →
+        |derivWithin (fun w => (H.toHistory.event j).incoming.flow.scalar w
+          (B.point j.castSucc hf (Fin.le_last _))) (Iic v) v| ≤
+          Ctime * (H.toHistory.event j).incoming.flow.scalar v
+            (B.point j.castSucc hf (Fin.le_last _)) ^ 2) →
+      (∀ x ∈ U, ∀ v ∈ Ioo (H.time (Fin.last H.eventCount)) t, q < G.flow.scalar v x →
+        |derivWithin (fun w => G.flow.scalar w x) (Iic v) v| ≤ Ctime * G.flow.scalar v x ^ 2) →
+      (∀ x ∈ U, ∀ v ∈ Ioo (H.time (Fin.last H.eventCount)) t, q < G.flow.scalar v x →
+        ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+          |Evolution.Curvature.scalarDifferential G.flow v x w| ≤
+            Cgrad * G.flow.scalar v x * Real.sqrt (G.flow.scalar v x) *
+              Real.sqrt ((G.flow.metric v).inner x w w)) →
+      H.EventSlabsPinched phi →
+      Perelman.PhiAlmostNonnegative G.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
+      (∀ (T : ℝ) (hT : H.time (Fin.last H.eventCount) < T) (hTs : T < s), T ≤ t →
+        let B := H.extendHorizon T (hend ▸ hT.le) (G.closedPrefix T hT hTs) hG
+        let tm : Icc (0 : ℝ) B.horizon := ⟨T, H.horizon_nonneg.trans (hend ▸ hT.le), le_rfl⟩
+        ∀ z ∈ U, ∀ (yy : (B.toHistory.stageAt tm).Carrier), HEq yy z →
+        ∀ (b : ℝ), 0 < b → b ≤ ρ →
+          B.toHistory.isParabolicallyRmControlledBall tm yy b →
+            ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
+              riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (B.toHistory.stageAt tm).Carrier
+                (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
+                (riemannianBallOf (B.toHistory.stageMetric (B.toHistory.activeStage tm) tm)
+                  yy b)) →
+      Λ ≤ ρ * Real.sqrt (G.flow.scalar t y) →
+      ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θ →
+      ∀ z ∈ riemannianBallOf (G.flow.metric t) y (A / Real.sqrt (G.flow.scalar t y)),
+        G.flow.scalar t z ≤ Q * G.flow.scalar t y := by
+  have heps : 13000 * (13000 * ε) ≤
+      min (Geometry.Neck.neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
+    unfold Surgery.Topology.coneAccuracy at hεle
+    have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
+    linarith
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
+  have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
+  have hDn (n : ℕ) : DifferentialGeometry.Geometry.Neck.transitionEnd < DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n := by
+    linarith [hn0 n]
+  have hK1 : (1 : ℝ) ≤ max Cq 1 := le_max_right _ _
+  choose ε₀ hε₀ hsc using fun n : ℕ =>
+    Surgery.Topology.exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
+      (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n) (hDn n)
+  by_contra hcon
+  push Not at hcon
+  choose H hend s G hG p₀ δb ρb p records hrec hRrad hord hζ t ht hts y q ρ hq hqy hΛ hΛt U hUy
+    hW hslabs hder hgrad hpinch hpinchG hnc hρ hnot z hz hbad using fun n : ℕ =>
+    hcon ((n : ℝ) + max Cq 1 + 1) ((n : ℝ) + max Cq 1 + 1) (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n)
+      (DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n))
+      (3 * A + 2 * A * Real.sqrt (max Cq 1) + 4) (by linarith [hn0 n])
+      (by linarith [hn0 n]) (hDn n) le_rfl (lt_min (by norm_num) (hε₀ n))
+  have hcan (n : ℕ) := (hrec n).2.2.2.2.2.1
+  have hradius (n : ℕ) : DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n ≤ (p n).modelRadius := by
+    rw [(hrec n).2.1]
+    exact hRrad n
+  have hacc (n : ℕ) : (p n).modelAccuracy ≤ 1 / 2 := by
+    rw [(hrec n).2.2.2.1]
+    exact (hζ n).trans (min_le_left _ _)
+  have hscale (n : ℕ) (i : Fin (H n).eventCount)
+      (b : ((H n).toHistory.event i).RetainedBoundaryIndex) (w : Topology.Manifold.ThreeBall) :
+      ((records n i).static b).neck.scale / 2 ≤
+      metricScalarAt ((records n i).static b).witness.metric
+        (((records n i).static b).witness.cap w) :=
+    hsc n ((H n).toHistory.event i) (hradius n)
+      (by rw [(hrec n).2.2.2.1]; exact (hζ n).trans (min_le_right _ _))
+      (by rw [(hrec n).2.2.1]; exact hord n) ((records n i).static b) (hcan n i b) w
+  refine false_of_terminal_counterexamples_P6L heps hκ hphi hA hθ rfl
+    (fun n => DifferentialGeometry.Geometry.Neck.transitionEnd + 1 + n) ?_ H hend s G hG records hcan hscale hacc
+    hradius t ht hts y q ρ hq hqy hΛ hΛt U le_rfl hUy hW hslabs hder hgrad hpinch hpinchG hnc hρ
+    hnot z hz hbad
+  exact tendsto_atTop_add_const_left atTop _ tendsto_natCast_atTop_atTop
+
+end DifferentialGeometry.RicciFlow.LongTime.Local

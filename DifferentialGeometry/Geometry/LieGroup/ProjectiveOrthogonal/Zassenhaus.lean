@@ -2,25 +2,29 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.BoundedTorsion
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.Topology.Algebra.Star.Unitary
-import DifferentialGeometry.Topology.Algebra.Group.CommutatorContraction
-import DifferentialGeometry.Analysis.NormedRing.CommutatorContraction
+module
+
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import DifferentialGeometry.Analysis.Normed.Ring.CommutatorContraction
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.BoundedTorsion
+public import DifferentialGeometry.Topology.Algebra.Group.CommutatorContraction
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology commutatorElement
 
 namespace DifferentialGeometry.Zassenhaus
 
 section Lorentz
 
-open HyperbolicAction
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 open scoped Matrix.Norms.Operator
 
 variable {n : ℕ}
@@ -35,25 +39,25 @@ theorem isEmbedding_matOf : Topology.IsEmbedding (matOf : LorGrp n →
     Matrix (Fin n ⊕ Fin 1) (Fin n ⊕ Fin 1) ℝ) :=
   ⟨⟨rfl⟩, fun _ _ h => Subtype.ext h⟩
 
-theorem continuous_size : Continuous (size (lorentzUnits (n := n))) := by
+theorem continuous_size : Continuous (Analysis.Normed.Ring.size (lorentzUnits (n := n))) := by
   change Continuous (fun A : LorGrp n =>
     max ‖matOf A - 1‖ ‖matOf A⁻¹ - 1‖)
   exact (BoundedTorsion.continuous_matOf.sub continuous_const).norm.max
     ((BoundedTorsion.continuous_matOf.comp continuous_inv).sub continuous_const).norm
 
 def lorentzNeighborhood (n : ℕ) : Set (LorGrp n) :=
-  {A | size lorentzUnits A < 1 / 16}
+  {A | Analysis.Normed.Ring.size lorentzUnits A < 1 / 16}
 
 theorem isOpen_lorentzNeighborhood : IsOpen (lorentzNeighborhood n) :=
   isOpen_lt continuous_size continuous_const
 
 theorem one_mem_lorentzNeighborhood : (1 : LorGrp n) ∈ lorentzNeighborhood n := by
-  change size lorentzUnits 1 < 1 / 16
-  rw [size_one]
+  change Analysis.Normed.Ring.size lorentzUnits 1 < 1 / 16
+  rw [Analysis.Normed.Ring.size_one]
   norm_num
 
 theorem exists_size_gap (H : Subgroup (LorGrp n)) (hH : IsDiscrete (SetLike.coe H)) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ A : H, size (lorentzUnits.comp H.subtype) A < ε → A = 1 := by
+    ∃ ε : ℝ, 0 < ε ∧ ∀ A : H, Analysis.Normed.Ring.size (lorentzUnits.comp H.subtype) A < ε → A = 1 := by
   let : DiscreteTopology H := SetLike.isDiscrete_iff_discreteTopology.mp hH
   have hind : Topology.IsInducing (fun A : H => matOf (A : LorGrp n)) :=
     isEmbedding_matOf.isInducing.comp Topology.IsEmbedding.subtypeVal.isInducing
@@ -65,7 +69,7 @@ theorem exists_size_gap (H : Subgroup (LorGrp n)) (hH : IsDiscrete (SetLike.coe 
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hV
   refine ⟨ε, hε, fun A hA => ?_⟩
   have hn : ‖matOf (A : LorGrp n) - 1‖ < ε :=
-    (norm_sub_one_le_size (lorentzUnits.comp H.subtype) A).trans_lt hA
+    (show ‖((lorentzUnits.comp H.subtype) A).val - 1‖ ≤ Analysis.Normed.Ring.size (lorentzUnits.comp H.subtype) A from le_max_left _ _).trans_lt hA
   exact hsub (hball (by simpa only [Metric.mem_ball, dist_eq_norm] using hn))
 
 theorem isNilpotent_lorentz_closure {S : Set (LorGrp n)}
@@ -74,19 +78,19 @@ theorem isNilpotent_lorentz_closure {S : Set (LorGrp n)}
     Group.IsNilpotent (Subgroup.closure S) := by
   let H := Subgroup.closure S
   let ρ := lorentzUnits.comp H.subtype
-  apply isNilpotent_of_contraction (size ρ) (H.subtype ⁻¹' S)
+  apply DifferentialGeometry.Topology.Algebra.Group.isNilpotent_of_contraction (Analysis.Normed.Ring.size ρ) (H.subtype ⁻¹' S)
     (Subgroup.closure_preimage_eq_top S) (r := 1 / 16) (by norm_num)
   · intro s hs
-    change size lorentzUnits (s : LorGrp n) ≤ 1 / 16
+    change Analysis.Normed.Ring.size lorentzUnits (s : LorGrp n) ≤ 1 / 16
     exact (hS hs).le
-  · exact fun a b ha hb => size_commutator_contract ρ ha hb
+  · exact fun a b ha hb => Analysis.Normed.Ring.size_commutator_contract ρ ha hb
   · exact exists_size_gap H hdisc
 
 end Lorentz
 
 section Projective
 
-open HyperbolicAction
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
 variable {n : ℕ}
 
@@ -106,7 +110,7 @@ theorem isDiscrete_comap_quotient (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
   let K : Set H := p ⁻¹' {1}
   have hKopen : IsOpen K := (isOpen_discrete _).preimage hp
   have hcfin : (((↑) : H → LorGrp n) ⁻¹' (Subgroup.center (LorGrp n) : Set (LorGrp n))).Finite :=
-    (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.center_finite hn).preimage Subtype.coe_injective.injOn
+    (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.center_finite hn).preimage Subtype.coe_injective.injOn
   have hKfin : K.Finite := hcfin.subset (by
     intro A hA
     have hqA : q (A : LorGrp n) = 1 :=

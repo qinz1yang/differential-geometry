@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+module
+
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+
+public section
 
 set_option autoImplicit false
 
@@ -6,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -21,13 +25,13 @@ theorem tensor02_lower_on_of_positive_definite
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := ∞) 2)
     (hA : ∀ x : M, x ∈ K → ∀ v : TangentSpace I x, v ≠ 0 →
-      0 < quad02 (I := I) (M := M) (A x) v) :
+      0 < tensorQuadraticForm (I := I) (M := M) (A x) v) :
     ∃ c : Real, 0 < c ∧
       ∀ (x : M), x ∈ K → ∀ v : TangentSpace I x,
-        c * g.inner x v v ≤ quad02 (I := I) (M := M) (A x) v := by
+        c * g.inner x v v ≤ tensorQuadraticForm (I := I) (M := M) (A x) v := by
   classical
   let q : MetricUnitTangent (I := I) (M := M) g → Real := fun p =>
-    quad02 (I := I) (M := M)
+    tensorQuadraticForm (I := I) (M := M)
       (A (MetricUnitTangent.base (I := I) (M := M) p))
       (MetricUnitTangent.vec (I := I) (M := M) p)
   have hq_cont : Continuous q :=
@@ -55,7 +59,7 @@ theorem tensor02_lower_on_of_positive_definite
     intro x hx v
     by_cases hv : v = 0
     · subst hv
-      have hzero : quad02 (I := I) (M := M) (A x) (0 : TangentSpace I x) = 0 := by
+      have hzero : tensorQuadraticForm (I := I) (M := M) (A x) (0 : TangentSpace I x) = 0 := by
         with_unfolding_all exact (A x).map_coord_zero (0 : Fin 2) rfl
       rw [hzero, (g.inner x).map_zero]
       simp
@@ -75,18 +79,18 @@ theorem tensor02_lower_on_of_positive_definite
       have hpK : MetricUnitTangent.base (I := I) (M := M) p ∈ K := by
         simpa [p, MetricUnitTangent.base] using hx
       have hqp : c ≤ q p := (isMinOn_iff.mp hmin) p hpK
-      have hqp_eq : q p = s⁻¹ * s⁻¹ * quad02 (I := I) (M := M) (A x) v := by
-        change quad02 (I := I) (M := M) (A x) u = _
+      have hqp_eq : q p = s⁻¹ * s⁻¹ * tensorQuadraticForm (I := I) (M := M) (A x) v := by
+        change tensorQuadraticForm (I := I) (M := M) (A x) u = _
         rw [hu_def, tensor02_smul2]
       rw [hqp_eq] at hqp
-      have hkey : c * (s * s) ≤ quad02 (I := I) (M := M) (A x) v := by
+      have hkey : c * (s * s) ≤ tensorQuadraticForm (I := I) (M := M) (A x) v := by
         have hmul := mul_le_mul_of_nonneg_right hqp
           (by positivity : (0 : Real) ≤ s * s)
         calc
           c * (s * s) ≤
-              (s⁻¹ * s⁻¹ * quad02 (I := I) (M := M) (A x) v) *
+              (s⁻¹ * s⁻¹ * tensorQuadraticForm (I := I) (M := M) (A x) v) *
                 (s * s) := hmul
-          _ = quad02 (I := I) (M := M) (A x) v := by
+          _ = tensorQuadraticForm (I := I) (M := M) (A x) v := by
             field_simp
       rw [hss] at hkey
       exact hkey
@@ -94,7 +98,7 @@ theorem tensor02_lower_on_of_positive_definite
     intro x hx v
     by_cases hv : v = 0
     · subst hv
-      have hzero : quad02 (I := I) (M := M) (A x) (0 : TangentSpace I x) = 0 := by
+      have hzero : tensorQuadraticForm (I := I) (M := M) (A x) (0 : TangentSpace I x) = 0 := by
         with_unfolding_all exact (A x).map_coord_zero (0 : Fin 2) rfl
       rw [hzero, (g.inner x).map_zero]
       simp

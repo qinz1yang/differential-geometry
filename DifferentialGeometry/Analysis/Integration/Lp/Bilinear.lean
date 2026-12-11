@@ -1,14 +1,19 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.Normed.Operator.Bilinear
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Algebra.Order.Star.Real
+
+public section
 
 noncomputable section
 
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
 
-namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+namespace DifferentialGeometry.Analysis.Integration.Lp
 
-theorem AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
+theorem clm_apply_of_apply_aestronglyMeasurable
     {P X Y : Type*} [MeasurableSpace P]
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -51,7 +56,7 @@ theorem AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
     (A p).continuous.continuousAt.tendsto.comp hs_tendsto
   simpa only [u', hup] using happly
 
-end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+end DifferentialGeometry.Analysis.Integration.Lp
 
 namespace MeasureTheory
 
@@ -68,10 +73,10 @@ theorem integrable_bilinear_of_apply_aestronglyMeasurable
     {u : P → X} (hu : MemLp u 2 μ) {v : P → Y} (hv : MemLp v 2 μ) :
     Integrable (fun t => B t (u t) (v t)) μ := by
   have hmeas : AEStronglyMeasurable (fun t => B t (u t) (v t)) μ := by
-    apply DifferentialGeometry.Analysis.Parabolic.TimeSobolev.AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
+    apply DifferentialGeometry.Analysis.Integration.Lp.clm_apply_of_apply_aestronglyMeasurable
       (fun t => B t (u t)) _ v hv.aestronglyMeasurable
     intro y
-    exact DifferentialGeometry.Analysis.Parabolic.TimeSobolev.AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
+    exact DifferentialGeometry.Analysis.Integration.Lp.clm_apply_of_apply_aestronglyMeasurable
       (fun t => (B t).flip y) (fun x => hB x y) u hu.aestronglyMeasurable
   have hprod : Integrable (fun t => ‖u t‖ * ‖v t‖) μ :=
     hu.norm.integrable_mul hv.norm

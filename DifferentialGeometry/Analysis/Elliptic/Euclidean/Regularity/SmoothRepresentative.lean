@@ -1,11 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
-import DifferentialGeometry.External.DeGiorgi.Localization
-import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
-import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
+public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
+
+public section
 
 section
 
@@ -14,8 +15,7 @@ open Set Filter MeasureTheory
 open scoped ContDiff ENNReal
 
 namespace DeGiorgi
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -70,49 +70,12 @@ open scoped ContDiff ENNReal
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
 
-theorem IsSolution.exists_smooth_representative_hasWeakDiv
-    {Ω : Set V} (hΩ : IsOpen Ω) {A : EllipticCoeff d Ω} {u : V → ℝ}
-    (hu : IsSolution A u) (B : SmoothEllipticBilinearForm d (univ : Set V))
-    (hcoeff : EqOn A.a B.a Ω) {c : V} {r : ℝ} (hr : 0 < r)
-    (hsub : Metric.closedBall c r ⊆ Ω) :
-    ∃ v : V → ℝ, ContDiffOn ℝ ∞ v (Metric.ball c r) ∧
-      u =ᵐ[volume.restrict (Metric.ball c r)] v ∧
-      HasWeakDiv 0 (fun x => matMulE (A.a x) (smoothGradField v x)) (Metric.ball c r) := by
-  obtain ⟨v, hv, huv⟩ := EuclideanIteratedEmbedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two
-    Metric.isOpen_ball (fun k => hu.memWkp k hΩ Metric.isOpen_ball
-      (by rw [closure_ball c hr.ne']; exact isCompact_closedBall _ _)
-      (by rwa [closure_ball c hr.ne']) B (rho := 1) one_ne_zero
-      (by
-        intro x hx i j
-        rw [hcoeff hx, one_mul]))
-  have hsol := hu.restrict_ball hΩ hr hsub
-  exact ⟨v, hv, huv, hsol.hasWeakDiv_smooth_representative Metric.isOpen_ball
-    (hv.of_le (by norm_cast)) huv⟩
-
-end DeGiorgi
-
-end
-
-end
-
-section
-
-noncomputable section
-open Set Filter MeasureTheory
-open scoped ContDiff ENNReal
-
-namespace DeGiorgi
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-
-variable {d : ℕ} [NeZero d]
-local notation "V" => EuclideanSpace ℝ (Fin d)
-
-theorem IsSolution.exists_contDiffOn_ae_eq
+private theorem exists_contDiffOn_ae_eq_global
     {Ω : Set V} (hΩ : IsOpen Ω) {A : EllipticCoeff d Ω} {u : V → ℝ}
     (hu : IsSolution A u) (B : SmoothEllipticBilinearForm d (univ : Set V))
     (hcoeff : EqOn A.a B.a Ω) :
@@ -123,8 +86,16 @@ theorem IsSolution.exists_contDiffOn_ae_eq
     obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.mp hΩ x hx
     have hhalf : Metric.closedBall x (r / 2) ⊆ Ω :=
       (Metric.closedBall_subset_ball (by linarith : r / 2 < r)).trans hsub
-    obtain ⟨f, hf, huf, _⟩ := hu.exists_smooth_representative_hasWeakDiv hΩ B hcoeff
-      (half_pos hr) hhalf
+    have hball : IsCompact (closure (Metric.ball x (r / 2))) := by
+      rw [closure_ball x (half_pos hr).ne']
+      exact isCompact_closedBall _ _
+    have hsubball : closure (Metric.ball x (r / 2)) ⊆ Ω := by
+      rw [closure_ball x (half_pos hr).ne']
+      exact hhalf
+    obtain ⟨f, hf, huf⟩ :=
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two
+        Metric.isOpen_ball (fun k => hu.memWkp k hΩ Metric.isOpen_ball hball hsubball B
+          (rho := 1) one_ne_zero (by intro y hy i j; rw [hcoeff hy, one_mul]))
     exact ⟨Metric.ball x (r / 2), f, Metric.isOpen_ball, Metric.mem_ball_self (half_pos hr),
       Metric.ball_subset_closedBall.trans hhalf, hf, huf.symm⟩
   obtain ⟨v, hvc, hvu⟩ := exists_continuousOn_ae_eq_of_locally_continuousOn_ae_eq volume
@@ -142,6 +113,22 @@ theorem IsSolution.exists_contDiffOn_ae_eq
     (hvc.mono hUΩ) hf.continuousOn
   exact ⟨U, hU, hxU, (hf.mono inter_subset_right).congr (fun y hy => heq hy.2)⟩
 
+theorem IsSolution.exists_smooth_representative_hasWeakDiv
+    {Ω : Set V} (hΩ : IsOpen Ω) {A : EllipticCoeff d Ω} {u : V → ℝ}
+    (hu : IsSolution A u) (B : SmoothEllipticBilinearForm d (univ : Set V))
+    (hcoeff : EqOn A.a B.a Ω) {c : V} {r : ℝ} (hr : 0 < r)
+    (hsub : Metric.closedBall c r ⊆ Ω) :
+    ∃ v : V → ℝ, ContDiffOn ℝ ∞ v (Metric.ball c r) ∧
+      u =ᵐ[volume.restrict (Metric.ball c r)] v ∧
+      HasWeakDiv 0 (fun x => matMulE (A.a x) (smoothGradField v x)) (Metric.ball c r) := by
+  obtain ⟨v, hv, huv⟩ := exists_contDiffOn_ae_eq_global hΩ hu B hcoeff
+  have hball : Metric.ball c r ⊆ Ω := (Metric.ball_subset_closedBall).trans hsub
+  have huv_ball : u =ᵐ[volume.restrict (Metric.ball c r)] v :=
+    huv.filter_mono (MeasureTheory.ae_mono (Measure.restrict_mono hball le_rfl))
+  exact ⟨v, hv.mono hball, huv_ball,
+    (hu.restrict_ball hΩ hr hsub).hasWeakDiv_smooth_representative Metric.isOpen_ball
+      ((hv.mono hball).of_le (by norm_cast)) huv_ball⟩
+
 end DeGiorgi
 
 end
@@ -155,7 +142,32 @@ open Set Filter MeasureTheory
 open scoped ContDiff ENNReal
 
 namespace DeGiorgi
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+
+variable {d : ℕ} [NeZero d]
+local notation "V" => EuclideanSpace ℝ (Fin d)
+
+theorem IsSolution.exists_contDiffOn_ae_eq
+    {Ω : Set V} (hΩ : IsOpen Ω) {A : EllipticCoeff d Ω} {u : V → ℝ}
+    (hu : IsSolution A u) (B : SmoothEllipticBilinearForm d (univ : Set V))
+    (hcoeff : EqOn A.a B.a Ω) :
+    ∃ v : V → ℝ, ContDiffOn ℝ ∞ v Ω ∧ u =ᵐ[volume.restrict Ω] v :=
+  exists_contDiffOn_ae_eq_global hΩ hu B hcoeff
+
+end DeGiorgi
+
+end
+
+end
+
+section
+
+noncomputable section
+open Set Filter MeasureTheory
+open scoped ContDiff ENNReal
+
+namespace DeGiorgi
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)

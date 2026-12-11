@@ -1,14 +1,10 @@
-import DifferentialGeometry.Topology.LoopSpace.Regular
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
+module
 
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+public import DifferentialGeometry.Topology.LoopSpace.Regular
 
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -22,8 +18,6 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [NormedAddCommGroup G] [NormedSpace ℝ G]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [Nonempty M]
-
-
 
 theorem continuous_regularLoopTopology_change (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e) (hemb : _root_.Topology.IsEmbedding e)
@@ -52,8 +46,6 @@ theorem continuous_regularLoopTopology_change (e : M → F)
     exact DifferentialGeometry.Analysis.continuous_deriv_family_comp hU har
       (fun γ => (regularLoop_embedded_contDiff e he₁ γ).differentiable one_ne_zero)
       hreal hd (fun p => heU (mem_range_self _))
-
-
 
 theorem regularLoopTopology_eq [FiniteDimensional ℝ G]
     (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)

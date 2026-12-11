@@ -3,9 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.PlanarArcSmoothing
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+public import DifferentialGeometry.Topology.PlanarJordan.PolarStrip
+
+public section
 
 open Set Metric Filter Manifold
 open scoped Topology ContDiff Manifold
@@ -104,7 +109,7 @@ theorem symm_restr_polarBand_mem_maximalAtlas {S : Type*} [TopologicalSpace S]
     obtain ⟨t, ht, htw⟩ := exists_polarStripMap_eq hwpos
     refine ⟨Plane.mk t (‖w‖ - 3 / 2), htw, hsm _ ht ?_⟩
     simpa using hw'
-  refine DifferentialGeometry.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn c.symm ?_ ?_
+  refine DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn c.symm ?_ ?_
   · intro y hy
     have hy' : y ∈ c.target := hy
     set w := c.symm y with hwdef

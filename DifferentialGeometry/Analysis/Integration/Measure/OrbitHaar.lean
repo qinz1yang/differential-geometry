@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.GroupAction.OrbitSection
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.MeasureTheory.Group.Action
-import Mathlib.Tactic.Group
+module
 
-noncomputable section
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.MeasureTheory.Group.Action
+public import Mathlib.Tactic.Group
+public import DifferentialGeometry.Topology.GroupAction.OrbitSection
+
+@[expose] public section
+
+section
 
 open MeasureTheory MeasureTheory.Measure
 open scoped Topology NNReal

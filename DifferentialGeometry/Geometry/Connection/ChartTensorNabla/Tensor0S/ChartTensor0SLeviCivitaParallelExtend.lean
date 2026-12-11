@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SChartParallelExtend
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SIntrinsicChartRank0
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SChartParallelExtend
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SIntrinsicChartCurryFactor
+
+public section
 
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Tensor0SBundle
-
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -23,8 +27,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -121,8 +123,21 @@ private lemma chartTensor0SParallelExtend_zero_scalar_apply
     funext i; exact i.elim0
   rw [htuple_eq] at happly
   rw [← happly]
-  have hrepr := chartTensor0SE_section_repr_chartTensor0SParallelExtend
-    (I := I) 0 α b T₀ hb'
+  have hrepr : tensor0SChartESectionRepr (I := I) 0 α
+        (chartTensor0SParallelExtend (I := I) 0 α b T₀) b' =
+      (trivializationAt (Tensor0SModel 0 ℝ E)
+          (fun y : M => Tensor0SSpace 0 I y) α).continuousLinearMapAt ℝ b T₀ := by
+    change (trivializationAt (Tensor0SModel 0 ℝ E)
+        (fun y : M => Tensor0SSpace 0 I y) α).continuousLinearMapAt ℝ b'
+        ((trivializationAt (Tensor0SModel 0 ℝ E)
+            (fun y : M => Tensor0SSpace 0 I y) α).symmL ℝ b'
+          ((trivializationAt (Tensor0SModel 0 ℝ E)
+              (fun y : M => Tensor0SSpace 0 I y) α).continuousLinearMapAt ℝ b T₀)) =
+      (trivializationAt (Tensor0SModel 0 ℝ E)
+          (fun y : M => Tensor0SSpace 0 I y) α).continuousLinearMapAt ℝ b T₀
+    exact (trivializationAt (Tensor0SModel 0 ℝ E)
+        (fun y : M => Tensor0SSpace 0 I y) α).continuousLinearMapAt_symmL
+      (R := ℝ) hb' _
   change (tensor0SChartESectionRepr (I := I) 0 α
         (chartTensor0SParallelExtend (I := I) 0 α b T₀) b')
       (fun i : Fin 0 => Fin.elim0 i) =

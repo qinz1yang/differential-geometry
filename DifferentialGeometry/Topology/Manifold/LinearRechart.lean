@@ -1,10 +1,18 @@
-import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Morse.Defs
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
 open Set Function
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 noncomputable section
 
@@ -42,22 +50,29 @@ theorem linearRechart_isManifold (L : E ≃L[ℝ] F) (r : ℕ∞ω)
     [IsManifold 𝓘(ℝ, E) r M] :
     letI := linearRechart (M := M) L
     IsManifold 𝓘(ℝ, F) r M := by
-  let := linearRechart (M := M) L
-  refine isManifold_of_contDiffOn 𝓘(ℝ, F) r M ?_
-  rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
-  have h := ((contDiffGroupoid r 𝓘(ℝ, E)).compatible he he').1
-  refine L.contDiff.comp_contDiffOn (h.comp L.symm.contDiff.contDiffOn ?_)
-  simp only [modelWithCornersSelf_coe_symm, id_eq, LinearEquiv.invFun_eq_symm,
-    ContinuousLinearEquiv.coe_symm_toLinearEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
-    OpenPartialHomeomorph.symm_toPartialEquiv, PartialEquiv.trans_source, PartialEquiv.symm_source,
-    PartialEquiv.trans_target, Homeomorph.toOpenPartialHomeomorph_target,
-    PartialHomeomorph.coe_toPartialEquiv_symm, OpenPartialHomeomorph.coe_toPartialHomeomorph_symm,
-    Homeomorph.toOpenPartialHomeomorph_symm_apply, ContinuousLinearEquiv.coe_symm_toHomeomorph,
-    univ_inter, PartialEquiv.coe_trans_symm, PartialHomeomorph.toFun_eq_coe,
-    OpenPartialHomeomorph.coe_toPartialHomeomorph, Homeomorph.toOpenPartialHomeomorph_source,
-    preimage_univ, inter_univ, preimage_inter, preimage_id_eq, modelWithCornersSelf_coe, range_id,
-    mapsTo_inter]
-  exact ⟨fun _ hx => hx.1, fun _ hx => hx.2⟩
+  let C : ChartedSpace F E :=
+    L.toHomeomorph.toOpenPartialHomeomorph.singletonChartedSpace (by simp)
+  have hC : linearRechart (M := M) L =
+      DifferentialGeometry.Manifold.chartedSpaceTransHomeomorph (M := M) L.toHomeomorph := by
+    change linearRechart (M := M) L = @ChartedSpace.comp F _ E _ M _ C _
+    refine ChartedSpace.ext ?_ ?_
+    · change ((fun e : OpenPartialHomeomorph M E =>
+          e.trans L.toHomeomorph.toOpenPartialHomeomorph) '' atlas E M) =
+        Set.image2 OpenPartialHomeomorph.trans (atlas E M) (@atlas F _ E _ C)
+      have hAtlas : @atlas F _ E _ C = {L.toHomeomorph.toOpenPartialHomeomorph} := rfl
+      rw [hAtlas]
+      ext c
+      constructor
+      · rintro ⟨e, he, rfl⟩
+        exact ⟨e, he, L.toHomeomorph.toOpenPartialHomeomorph, by simp, rfl⟩
+      · rintro ⟨e, he, e', he', rfl⟩
+        rw [Set.mem_singleton_iff] at he'
+        subst e'
+        exact ⟨e, he, rfl⟩
+    · rfl
+  rw [hC]
+  exact DifferentialGeometry.Manifold.isManifold_transHomeomorph_of_le
+    (n := r) (m := r) 𝓘(ℝ, E) 𝓘(ℝ, F) L.toHomeomorph L (fun _ => rfl) (le_refl r)
 
 def linearRechartDiffeomorph (L : E ≃L[ℝ] F) (r : ℕ∞ω) :
     letI := linearRechart (M := M) L
@@ -135,6 +150,27 @@ theorem isCriticalPointAt_linearRechart_iff (L : E ≃L[ℝ] F)
     exact ContinuousLinearMap.zero_comp _
 
 end LinearRechart
+
+local notation "E2" => EuclideanSpace ℝ (Fin 2)
+
+theorem exists_euclideanTwo_charts_of_finTwo
+    {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM]
+    {IM : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
+    {B : Type*} [TopologicalSpace B] [ChartedSpace (Fin 2 → ℝ) B]
+    [IsManifold 𝓘(ℝ, Fin 2 → ℝ) ∞ B] {n : ℕ∞ω} (b : B → M)
+    (hb : ContMDiff 𝓘(ℝ, Fin 2 → ℝ) IM n b) (R : M → B) (S : Set M)
+    (hR : ∀ x ∈ S, ContMDiffAt IM 𝓘(ℝ, Fin 2 → ℝ) n R x) :
+    ∃ cs : ChartedSpace E2 B,
+      letI := cs
+      IsManifold (𝓡 2) ∞ B ∧ ContMDiff (𝓡 2) IM n b ∧ ∀ x ∈ S, ContMDiffAt IM (𝓡 2) n R x := by
+  let L : (Fin 2 → ℝ) ≃L[ℝ] E2 := ContinuousLinearEquiv.ofFinrankEq (by simp)
+  let cs : ChartedSpace E2 B := DifferentialGeometry.Topology.linearRechart (M := B) L
+  let Φ := DifferentialGeometry.Topology.linearRechartDiffeomorph (M := B) L n
+  refine ⟨cs, ?_, ?_, ?_⟩
+  · exact DifferentialGeometry.Topology.linearRechart_isManifold (M := B) L ∞
+  · exact hb.comp Φ.symm.contMDiff
+  · intro x hx
+    exact (Φ.contMDiff (R x)).comp x (hR x hx)
 
 def productModelEquiv (n : ℕ) :
     (EuclideanSpace ℝ (Fin n) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1)) :=

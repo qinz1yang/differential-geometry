@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConsecutiveCellUnion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConsecutiveCellUnion
+
+public section
 
 open Set
 
@@ -19,7 +23,7 @@ theorem isTopologicalCell_planar_union {A B : Set E3}
   have hInt : IsTopologicalCell 2 (planarProjection '' A ∩ planarProjection '' B) := by
     rw [← planarProjection_image_inter hAp hBp]
     exact isTopologicalCell_of_planarProjection (fun p hp => hAp p hp.1) hAB
-  have hproj := PlanarJordan.isTopologicalCell_union_of_isTopologicalCell_inter
+  have hproj := PiecewiseLinear.isTopologicalCell_union_of_isTopologicalCell_inter
     (isTopologicalCell_of_planarProjection hAp hA)
     (isTopologicalCell_of_planarProjection hBp hB) hInt
   have himage : planarPoint '' (planarProjection '' A ∪ planarProjection '' B) = A ∪ B := by

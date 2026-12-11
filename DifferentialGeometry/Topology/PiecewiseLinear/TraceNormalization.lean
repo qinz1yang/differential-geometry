@@ -1,0 +1,71 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicExcessCrossings
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCircleModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceMeetsMeridians
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceNonseparating
+public import DifferentialGeometry.Topology.PiecewiseLinear.Trace
+
+public section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+universe u
+
+section Leaves
+
+variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
+  {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
+  [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
+  {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+
+theorem trace_of_noOperation
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
+    {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
+    (hnc : ∀ s, ¬ Compression 𝒦 𝒦' (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) fbl fblBd s)
+    (hnb : ∀ s, ¬ BigonSlide 𝒦 𝒦' (vertexBallImage src f₁)
+      (vertexBallImage srcBd f₁) (splitDiskImage src f₁)
+      (splitDiskImage srcBd f₁) fblBd s) :
+    Trace 𝒦 𝒦' (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fblBd := by
+  apply trace_of_intrinsic_operation_dichotomies
+    (fun s => exists_positive_finite_trace_circles hcut hgraph hinv s) ?_ ?_ hnc hnb
+  · intro s J hJ hJT e he
+    obtain ⟨P, C, u, hP, hu, hUP, hfront, hC, hCfr, hUC⟩ :=
+      exists_trace_circle_intrinsic_model hcut hgraph hinv s hJ hJT
+    have hCF : C ⊆ u ⁻¹' fblBd s :=
+      fun x hx => (hJT (hUC.subset ⟨x, hx, rfl⟩)).1
+    have hcarry := hinv.model_trace_circle_carriesFirstHomologyOnto_of_no_operation
+      hcut hgraph hnc hnb s hP hu hUP hfront hC hCfr hCF
+    apply Or.inl
+    rw [← hUC]
+    exact intrinsic_trace_circle_inter_splitDiskBoundary_nonempty hcut hgraph.2.2.1
+      s hP hu hUP hC hCfr hcarry e he
+  · intro s J hJ hJT e he hmore
+    obtain ⟨P, C, u, hP, hu, hUP, hfront, hC, hCfr, hUC⟩ :=
+      exists_trace_circle_intrinsic_model hcut hgraph hinv s hJ hJT
+    have hCF : C ⊆ u ⁻¹' fblBd s :=
+      fun x hx => (hJT (hUC.subset ⟨x, hx, rfl⟩)).1
+    have hcarry := hinv.model_trace_circle_carriesFirstHomologyOnto_of_no_operation
+      hcut hgraph hnc hnb s hP hu hUP hfront hC hCfr hCF
+    obtain ⟨t, ht⟩ := exists_bigonSlide_of_excess_meridian_crossings hinv hcut hgraph
+      hnc s hP hu hUP hC hCfr (by rwa [hUC]) (by rwa [hUC]) hcarry
+        ⟨e, he, by rwa [hUC]⟩
+    exact ⟨t, Or.inr ht⟩
+
+end Leaves
+
+end DifferentialGeometry.Topology.PiecewiseLinear

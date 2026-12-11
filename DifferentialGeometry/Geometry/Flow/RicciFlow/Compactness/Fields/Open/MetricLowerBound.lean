@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
+module
 
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricLowerBound
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
+
+public section
+
 
 set_option autoImplicit false
 
@@ -10,8 +13,8 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.OpenMetricConvergenceData
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -19,12 +22,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-variable {X : PointedFlowSeq (I := I)}
-variable {P : PointedRiemannianManifold (I := I)}
+variable {X : Foundations.PointedFlowSeq (I := I)}
+variable {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
 variable {subseq : Nat → Nat}
-variable (Φ : PointedCGHMaps (I := I) X P subseq)
+variable (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
 
-namespace OpenMetricConvergenceData
+
 
 omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] in
@@ -33,17 +36,17 @@ theorem metric_lower
       letI : ChartedSpace H P.M := P.charted;
       letI : IsManifold I ∞ P.M := P.smooth;
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    {a b t₀ : Real} (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc htgt a b t₀)
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
+    {a b t₀ : Real} (co : OpenMetricConvergenceData (I := I) Φ R bf hsrc a b t₀)
     (c : Nat → Real) (hc : ∀ n, 0 < c n)
     (hseq : letI : TopologicalSpace P.M := P.topology;
       letI : ChartedSpace H P.M := P.charted;
       letI : IsManifold I ∞ P.M := P.smooth;
       ∀ (n k : Nat) (t : Real),
-        t ∈ RealTimeInterval.openWindow a b t₀ n →
+        t ∈ Analysis.TimeInterval.RealTimeInterval.openWindow a b t₀ n →
           ∀ (x : P.M) (v : TangentSpace I x),
             c n * R.inner x v v ≤
-              (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t).inner x v v)
+              (gSeqExt (I := I) Φ R bf hsrc (co.φ k) t).inner x v v)
     {t : Real} (ht : t ∈ Set.Ioo a b) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -56,11 +59,11 @@ theorem metric_lower
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  obtain ⟨n, htn⟩ := RealTimeInterval.mem_openWindow (t₀ := t₀) ht
+  obtain ⟨n, htn⟩ := Analysis.TimeInterval.RealTimeInterval.mem_openWindow (t₀ := t₀) ht
   refine ⟨c n, hc n, ?_⟩
   exact FlowMetricConvergenceData.lower_of (I := I) (Φ := Φ) (OpenMetricConvergenceData.atWindow Φ co n)
     (hseq n) t htn
 
-end OpenMetricConvergenceData
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.OpenMetricConvergenceData

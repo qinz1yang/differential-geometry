@@ -1,28 +1,28 @@
-import DifferentialGeometry.Analysis.Elliptic.Operator.ChartLocalLaplacian
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
+module
 
+public import DifferentialGeometry.Analysis.Elliptic.Operator.ChartLocalLaplacian
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ManifoldH2
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ManifoldH2
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+open DifferentialGeometry.Analysis.Elliptic.Operator
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -68,21 +68,9 @@ theorem local_chart_pulled
   exact ⟨g, hg_memLp, hg_weak, Ω', hΩ'_open, hΩ''_in_Ω', hΩ'_in,
     hΩ'_compact, C, hC_nn, hbound⟩
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [FiniteDimensional ℝ E] in
-theorem memLp_two_continuous_compactSupport_restrict
-    {f : EuclN → ℝ} (hf_cont : Continuous f) (hf_cs : HasCompactSupport f)
-    (Ω' : Set EuclN) :
-    MemLp f 2 ((volume : Measure EuclN).restrict Ω') := by
-  have h_global : MemLp f 2 (volume : Measure EuclN) :=
-    hf_cont.memLp_of_hasCompactSupport (μ := volume) (p := 2) hf_cs
-  exact h_global.restrict _
-
 theorem local_chart_pulled_manifold
     (g : SmoothRiemannianMetric I M) (α : M)
-    {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
-    (hu_cs : HasCompactSupport u)
-    (hu_support : tsupport u ⊆ (chartAt H α).source)
+    {u : M → ℝ}
     (B : SmoothEllipticBilinearForm (Module.finrank ℝ E)
       (Set.univ : Set EuclN))
     {F : EuclN → ℝ}
@@ -111,13 +99,10 @@ theorem local_chart_pulled_manifold
                 ∂(volume : Measure EuclN) +
               ∫ x in Ω', (F x)^2 ∂(volume : Measure EuclN)) := by
   let _ := g
-  let _ := hu_smooth
-  let _ := hu_cs
-  let _ := hu_support
   exact local_chart_pulled (E := E)
     B h_weak hF_l2_local hΩ'' hΩ''_compact_closure
 
-end ManifoldH2
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ManifoldH2

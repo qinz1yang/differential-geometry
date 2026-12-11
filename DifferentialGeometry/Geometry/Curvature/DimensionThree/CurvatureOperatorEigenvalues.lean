@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralRank
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralRank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+
+public section
 
 set_option autoImplicit false
 
@@ -7,8 +11,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Bundle
-open scoped Manifold ContDiff
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -24,7 +28,7 @@ theorem traceNormalizedCurvatureOperatorMatrixAt_posSemidef_of_mem_nonnegativeCo
   refine ⟨traceNormalizedCurvatureOperatorMatrixAt_isHermitian x basis A, ?_⟩
   intro c
   have h := mem_algebraicCurvatureOperatorNonnegativeCone.mp hA 3 c
-    (fun i => basis (bivectorIndex3 i).1) (fun i => basis (bivectorIndex3 i).2)
+    (fun i => basis (Analysis.LinearAlgebra.bivectorIndex3 i).1) (fun i => basis (Analysis.LinearAlgebra.bivectorIndex3 i).2)
   simpa only [dotProduct, Matrix.mulVec, traceNormalizedCurvatureOperatorMatrixAt_apply,
       Pi.star_apply, star_trivial, algebraicCurvatureOperatorQuadraticEval,
       Finset.mul_sum, Finset.sum_mul, mul_assoc, mul_left_comm, mul_comm] using

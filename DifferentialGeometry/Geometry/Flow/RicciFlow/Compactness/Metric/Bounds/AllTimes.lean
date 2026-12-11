@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.Bounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.FixedDomain
+module
 
-open DifferentialGeometry.PDE.RicciFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.FixedDomain
+public import DifferentialGeometry.Geometry.Metric.Convergence.Window.Bounds
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -10,12 +14,12 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds
 
 attribute [local instance] Fintype.ofFinite
-namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology
+
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -27,25 +31,23 @@ section FixedDomain
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-local instance : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  simpa using (inferInstance : IsManifold I (∞ : WithTop ℕ∞) M)
 structure MetricFirstOrderWindowBoundsAssumptions
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (K u : Set M) (β ψ t0 : Real)
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (SSeq : Nat -> DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (SSeq : Nat -> DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gRef : SmoothRiemannianMetric I M)
     (T :
       forall _i : Nat, Real -> forall x : M,
-        Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+        TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) 2 x)
     (A : Real) where
   base :
-    MetricWindowBoundsAssumptions (I := I) K β ψ t0
-      (fun i t => (SSeq i).family.metric t) gRef
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.MetricWindowBoundsAssumptions (I := I) K β ψ t0
+      (fun i t => (SSeq i).metric t) gRef
   log_derivative :
-    MetricLogDerivativeAssumptions (I := I) K β ψ t0
-      (fun i t => (SSeq i).family.metric t) T A
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.MetricLogDerivativeAssumptions (I := I) K β ψ t0
+      (fun i t => (SSeq i).metric t) T A
   frame : Idx -> (x : M) -> TangentSpace I x
   frame_isLocal : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u
   domain_isOpen : IsOpen u
@@ -61,12 +63,12 @@ structure MetricFirstOrderWindowBoundsAssumptions
   inverseMetricComponents :
     forall i : Nat, forall s : Real, s ∈ Set.Icc β ψ ->
       DifferentialGeometry.Geometry.Curvature.InverseMetricComponentsInFrame
-        (I := I) ((SSeq i).family.metric s) (gInv i s) frame
+        (I := I) ((SSeq i).metric s) (gInv i s) frame
   christoffelEvolution :
     forall i : Nat,
-      DifferentialGeometry.PDE.RicciFlow.ChristoffelEvolutionEquationInFrameOn
-        (I := I) (SSeq i) (gInv i) frame
-        (localFrameOneOfInf (I := I) frame frame_isLocal) (nablaRic i)
+      DifferentialGeometry.RicciFlow.ChristoffelEvolutionEquationInFrameOn
+        (I := I) (SSeq i) D (gInv i) frame
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.localFrameOneOfInf (I := I) frame frame_isLocal) (nablaRic i)
   R : Real
   R_nonneg : 0 <= R
   nablaRic_bound :
@@ -78,61 +80,60 @@ structure MetricFirstOrderWindowBoundsAssumptions
   initialOneC : Real
   initial_one_bound :
     forall i : Nat, forall x : M, x ∈ K ->
-      metricCovDerivNorm (I := I) 1 ((SSeq i).family.metric t0) gRef x <=
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 ((SSeq i).metric t0) gRef x <=
         initialOneC
   Bmax : Real
   B_le_Bmax :
     forall t : Real, t ∈ Set.Icc β ψ ->
-      metricEquivalenceFactor base.equivC A t t0 <= Bmax
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor base.equivC A t t0 <= Bmax
   timeRadius : Real
   time_abs_le :
     forall t : Real, t ∈ Set.Icc β ψ -> |t - t0| <= timeRadius
 
 structure MetricFirstOrderWindowBounds
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (K : Set M) (β ψ : Real)
-    (SSeq : Nat -> DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (SSeq : Nat -> DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gRef : SmoothRiemannianMetric I M) where
   B : Real -> Real
   equiv_on_window :
-    MetricUniformEquivalentOnWindow (I := I) K β ψ gRef
-      (fun i t => (SSeq i).family.metric t) B
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) K β ψ gRef
+      (fun i t => (SSeq i).metric t) B
   C1 : Real
   order_one_bound :
-    MetricCovDerivOrderBoundOnWindow (I := I) K β ψ
-      (fun i t => (SSeq i).family.metric t) gRef 1 C1
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOnWindow (I := I) K β ψ
+      (fun i t => (SSeq i).metric t) gRef 1 C1
 
 omit [SigmaCompactSpace M] in
 theorem metricCovOrderOneWindow_of_christoffel
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    {K u : Set M} {β ψ t0 : Real} {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {SSeq : Nat -> DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D}
+    {K u : Set M} {β ψ t0 : Real} {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {SSeq : Nat -> DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {gRef : SmoothRiemannianMetric I M}
     {T :
       forall _i : Nat, Real -> forall x : M,
-        Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+        TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) 2 x}
     {A : Real}
     (H :
       MetricFirstOrderWindowBoundsAssumptions (I := I) (Idx := Idx) K u β ψ t0
         (D := D) SSeq gRef T A) :
-    MetricCovDerivOrderBoundOnWindow (I := I) K β ψ
-      (fun i t => (SSeq i).family.metric t) gRef 1
-      (metricFirstOrderConstant
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOnWindow (I := I) K β ψ
+      (fun i t => (SSeq i).metric t) gRef 1
+      (DifferentialGeometry.Geometry.Metric.Convergence.Window.metricFirstOrderConstant
         H.base.equivC H.Bmax H.R H.timeRadius H.initialOneC) := by
   have hEquivC : 1 <= H.base.equivC := (H.base.equiv_at_t0 0).1
   have hequiv_window :
-      MetricUniformEquivalentOnWindow (I := I) K β ψ gRef
-        (fun i t => (SSeq i).family.metric t)
-        (fun t : Real => metricEquivalenceFactor H.base.equivC A t t0) :=
-    metricUniformEquivalentOnWindow_of_log_derivative_bound
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) K β ψ gRef
+        (fun i t => (SSeq i).metric t)
+        (fun t : Real => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor H.base.equivC A t t0) :=
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.metricUniformEquivalentOnWindow_of_log_derivative_bound
       (I := I) K β ψ t0 H.base.equivC A gRef
-      (fun i t => (SSeq i).family.metric t) T
+      (fun i t => (SSeq i).metric t) T
       H.base.t0_mem hEquivC H.base.equiv_at_t0 H.log_derivative
   refine
-    metricCovOrderWindow_of_pointwise (I := I) K β ψ
-      (fun i t => (SSeq i).family.metric t) gRef 1
-      (metricFirstOrderConstant
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovOrderWindow_of_pointwise (I := I) K β ψ
+      (fun i t => (SSeq i).metric t) gRef 1
+      (DifferentialGeometry.Geometry.Metric.Convergence.Window.metricFirstOrderConstant
         H.base.equivC H.Bmax H.R H.timeRadius H.initialOneC) ?_
   intro i t ht x hxK
   have hsegment : Set.uIcc t0 t ⊆ Set.Icc β ψ :=
@@ -143,12 +144,12 @@ theorem metricCovOrderOneWindow_of_christoffel
       forall s : Real, s ∈ Set.uIcc t0 t -> s ∈ D.regular := fun s hs =>
     H.regular_on_window s (hsegment hs)
   have hEq_t :
-      MetricUniformEquivalentOn
-        (I := I) K gRef ((SSeq i).family.metric t) H.Bmax :=
-    metricUniformEquivalentOn_of_le
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn
+        (I := I) K gRef ((SSeq i).metric t) H.Bmax :=
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_of_le
       (I := I) (hequiv_window i t ht) (H.B_le_Bmax t ht)
   have hraw :
-      metricCovDerivNorm (I := I) 1 ((SSeq i).family.metric t) gRef x <=
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 1 ((SSeq i).metric t) gRef x <=
         Real.sqrt (H.Bmax ^ 3) *
           (2 *
             (3 * H.R * |t - t0| +
@@ -185,9 +186,9 @@ theorem metricCovOrderOneWindow_of_christoffel
             (3 * H.R * |t - t0| +
               (3 / 2 : Real) *
                 (Real.sqrt (H.base.equivC ^ 3) * H.initialOneC))) <=
-        metricFirstOrderConstant
+        DifferentialGeometry.Geometry.Metric.Convergence.Window.metricFirstOrderConstant
           H.base.equivC H.Bmax H.R H.timeRadius H.initialOneC := by
-    unfold metricFirstOrderConstant
+    unfold DifferentialGeometry.Geometry.Metric.Convergence.Window.metricFirstOrderConstant
     exact
       mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_left hinside (by norm_num : (0 : Real) <= 2))
@@ -196,28 +197,28 @@ theorem metricCovOrderOneWindow_of_christoffel
 
 def metricFirstOrderWindowBounds
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    {K u : Set M} {β ψ t0 : Real} {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {SSeq : Nat -> DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D}
+    {K u : Set M} {β ψ t0 : Real} {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {SSeq : Nat -> DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {gRef : SmoothRiemannianMetric I M}
     {T :
       forall _i : Nat, Real -> forall x : M,
-        Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+        TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) 2 x}
     {A : Real}
     (H :
       MetricFirstOrderWindowBoundsAssumptions (I := I) (Idx := Idx) K u β ψ t0
         (D := D) SSeq gRef T A) :
     MetricFirstOrderWindowBounds (I := I) K β ψ SSeq gRef where
-  B := fun t : Real => metricEquivalenceFactor H.base.equivC A t t0
+  B := fun t : Real => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor H.base.equivC A t t0
   equiv_on_window := by
     have hEquivC : 1 <= H.base.equivC := (H.base.equiv_at_t0 0).1
     exact
-      metricUniformEquivalentOnWindow_of_log_derivative_bound
+      DifferentialGeometry.Geometry.Metric.Convergence.Window.metricUniformEquivalentOnWindow_of_log_derivative_bound
         (I := I) K β ψ t0 H.base.equivC A gRef
-        (fun i t => (SSeq i).family.metric t) T
+        (fun i t => (SSeq i).metric t) T
         H.base.t0_mem hEquivC H.base.equiv_at_t0 H.log_derivative
   C1 :=
-    metricFirstOrderConstant
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.metricFirstOrderConstant
       H.base.equivC H.Bmax H.R H.timeRadius H.initialOneC
   order_one_bound :=
     metricCovOrderOneWindow_of_christoffel (I := I) (Idx := Idx) H
@@ -242,12 +243,12 @@ def MetricCovOrderEvolutionOn
     (gRef : SmoothRiemannianMetric I M) (p : Nat)
     (nablaRic :
       Nat -> Real -> (x : M) ->
-        Tensor0SBundle.Tensor0SSpace
+        TensorField.Tensor0SSpace
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (p + 2) x) :
     Prop :=
   forall i : Nat, forall x : M, x ∈ K -> forall s : Real, s ∈ Set.Icc β ψ ->
       HasDerivAt
-        (fun r : Real => metricCovDeriv (I := I) (gSeq i r) gRef p x)
+        (fun r : Real => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (I := I) (gSeq i r) gRef p x)
         ((-2 : Real) • nablaRic i s x) s
 
 def MetricCovOrderNormSqEvolutionOn
@@ -256,19 +257,19 @@ def MetricCovOrderNormSqEvolutionOn
     (gRef : SmoothRiemannianMetric I M) (p : Nat)
     (nablaRic :
       Nat -> Real -> (x : M) ->
-        Tensor0SBundle.Tensor0SSpace
+        TensorField.Tensor0SSpace
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (p + 2) x) :
     Prop :=
   forall i : Nat, forall x : M, x ∈ K -> forall s : Real, s ∈ Set.Icc β ψ ->
     exists d : Real,
       HasDerivAt
         (fun r : Real =>
-          metricCovDerivNorm (I := I) p (gSeq i r) gRef x ^ 2) d s ∧
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) p (gSeq i r) gRef x ^ 2) d s ∧
         |d| <=
-          metricCovDerivNorm (I := I) p (gSeq i s) gRef x ^ 2 +
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) p (gSeq i s) gRef x ^ 2 +
             (2 *
               Real.sqrt
-                (Tensor0SBundle.normSq0S (I := I) gRef x (p + 2)
+                (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef x (p + 2)
                   (nablaRic i s x))) ^ 2
 
 structure MetricCovOrderEvolutionBounds
@@ -278,7 +279,7 @@ structure MetricCovOrderEvolutionBounds
   t0_mem : t0 ∈ Set.Icc β ψ
   nablaRic :
     Nat -> Real -> (x : M) ->
-      Tensor0SBundle.Tensor0SSpace
+      TensorField.Tensor0SSpace
         (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (p + 2) x
   normsq_evolution :
     MetricCovOrderNormSqEvolutionOn (I := I) K β ψ gSeq gRef p nablaRic
@@ -290,14 +291,14 @@ structure MetricCovOrderEvolutionBounds
     forall i : Nat, forall s : Real, s ∈ Set.Icc β ψ ->
       forall x : M, x ∈ K ->
         Real.sqrt
-          (Tensor0SBundle.normSq0S (I := I) gRef x (p + 2)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef x (p + 2)
             (nablaRic i s x)) <=
-          Cpp * metricCovDerivNorm (I := I) p (gSeq i s) gRef x + Cppp
+          Cpp * DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) p (gSeq i s) gRef x + Cppp
   initialC : Real
   initialC_nonneg : 0 <= initialC
   initial_bound :
     forall i : Nat, forall x : M, x ∈ K ->
-      metricCovDerivNorm (I := I) p (gSeq i t0) gRef x <= initialC
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) p (gSeq i t0) gRef x <= initialC
   timeRadius : Real
   time_abs_le :
     forall t : Real, t ∈ Set.Icc β ψ -> |t - t0| <= timeRadius
@@ -309,16 +310,16 @@ theorem metricCovOrderWindow_of_evolution
     {gRef : SmoothRiemannianMetric I M} {p : Nat}
     (Hin :
       MetricCovOrderEvolutionBounds (I := I) K β ψ t0 gSeq gRef p) :
-    MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef p
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef p
       (metricCovOrderEvolutionConstant
         Hin.Cpp Hin.Cppp Hin.timeRadius Hin.initialC) := by
   refine
-    metricCovOrderWindow_of_pointwise (I := I) K β ψ gSeq gRef p
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovOrderWindow_of_pointwise (I := I) K β ψ gSeq gRef p
       (metricCovOrderEvolutionConstant
         Hin.Cpp Hin.Cppp Hin.timeRadius Hin.initialC) ?_
   intro i t ht x hxK
   let U : Real -> Real := fun s =>
-    metricCovDerivNorm (I := I) p (gSeq i s) gRef x ^ 2
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) p (gSeq i s) gRef x ^ 2
   have hsegment : Set.uIcc t0 t ⊆ Set.Icc β ψ :=
     Set.uIcc_subset_Icc Hin.t0_mem ht
   let derivData :
@@ -327,7 +328,7 @@ theorem metricCovOrderWindow_of_evolution
           |d| <= U s +
             (2 *
               Real.sqrt
-                (Tensor0SBundle.normSq0S (I := I) gRef x (p + 2)
+                (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef x (p + 2)
                   (Hin.nablaRic i s x))) ^ 2 := fun s hs =>
     by
       simpa [U] using Hin.normsq_evolution i x hxK s hs
@@ -367,14 +368,14 @@ theorem metricCovOrderWindow_of_evolution
           U s +
             (2 *
               Real.sqrt
-                (Tensor0SBundle.normSq0S (I := I) gRef x (p + 2)
+                (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef x (p + 2)
                   (Hin.nablaRic i s x))) ^ 2 := by
       simpa [hchoose] using hspec.2
     let q : Real :=
       Real.sqrt
-        (Tensor0SBundle.normSq0S (I := I) gRef x (p + 2)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef x (p + 2)
           (Hin.nablaRic i s x))
-    let y : Real := metricCovDerivNorm (I := I) p (gSeq i s) gRef x
+    let y : Real := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) p (gSeq i s) gRef x
     have hq_nonneg : 0 <= q := by
       exact Real.sqrt_nonneg _
     have hy_nonneg : 0 <= y := by
@@ -418,16 +419,16 @@ theorem metricCovOrderWindow_of_evolution
           (U t0 +
             metricCovOrderEvolutionBeta Hin.Cppp /
               metricCovOrderEvolutionAlpha Hin.Cpp) :=
-    affineGronwall_of_abs_deriv_le U U'
+    DifferentialGeometry.Geometry.Metric.Variation.affineGronwall_of_abs_deriv_le U U'
       halpha_pos hbeta_pos hU_nonneg hU_deriv hbound
   have hU0 :
       U t0 <= Hin.initialC ^ 2 := by
     have hinit := Hin.initial_bound i x hxK
     have hnorm_nonneg :
-        0 <= metricCovDerivNorm (I := I) p (gSeq i t0) gRef x :=
+        0 <= DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) p (gSeq i t0) gRef x :=
       Real.sqrt_nonneg _
     have hsquare :
-        (metricCovDerivNorm (I := I) p (gSeq i t0) gRef x) ^ 2 <=
+        (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) p (gSeq i t0) gRef x) ^ 2 <=
           Hin.initialC ^ 2 :=
       (sq_le_sq₀ hnorm_nonneg Hin.initialC_nonneg).2 hinit
     simpa [U] using hsquare
@@ -483,7 +484,7 @@ theorem metricCovOrderWindow_of_evolution
               metricCovOrderEvolutionAlpha Hin.Cpp) :=
     mul_nonneg (le_of_lt (Real.exp_pos _)) hbracket_nonneg
   have hnorm_le :
-      metricCovDerivNorm (I := I) p (gSeq i t) gRef x <=
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) p (gSeq i t) gRef x <=
         metricCovOrderEvolutionConstant Hin.Cpp Hin.Cppp Hin.timeRadius Hin.initialC := by
     unfold metricCovOrderEvolutionConstant
     refine
@@ -493,36 +494,17 @@ theorem metricCovOrderWindow_of_evolution
     exact hfinal_sq
   exact hnorm_le
 
-omit [SigmaCompactSpace M] in
-theorem metricMixedOneWindow_of_evolution
-    {K : Set M} {β ψ t0 : Real}
-    {gSeq : Nat -> Real -> SmoothRiemannianMetric I M}
-    {gRef : SmoothRiemannianMetric I M} {p : Nat} {Csp0 : Real}
-    (Hin :
-      MetricCovOrderEvolutionBounds (I := I) K β ψ t0 gSeq gRef p)
-    (hmixed :
-      MetricMixedDerivOneEvolutionOn (I := I) K β ψ gSeq gRef p Hin.nablaRic)
-    (hspatial :
-      MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef p Csp0) :
-    MetricMixedDerivBoundOnWindow (I := I) K β ψ gSeq gRef p 1
-      (metricMixedOneConstant Hin.Cpp Csp0 Hin.Cppp) := by
-  exact
-    metricMixedOneWindow_of_ric_bound (I := I)
-      (K := K) (β := β) (ψ := ψ) (gSeq := gSeq) (gRef := gRef)
-      (p := p) (Csp0 := Csp0) (nablaRic := Hin.nablaRic)
-      Hin.Cpp Hin.Cppp Hin.Cpp_nonneg Hin.ric_bound hmixed hspatial
-
 def MetricMixedDerivLayerEvolutionOn
     (K : Set M) (β ψ : Real)
     (gSeq : Nat -> Real -> SmoothRiemannianMetric I M)
     (gRef : SmoothRiemannianMetric I M) (p q : Nat)
     (layer :
       Nat -> Real -> (x : M) ->
-        Tensor0SBundle.Tensor0SSpace
+        TensorField.Tensor0SSpace
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (p + 2) x) :
     Prop :=
   forall i : Nat, forall x : M, x ∈ K -> forall t : Real, t ∈ Set.Icc β ψ ->
-    metricMixedDeriv (I := I) p q (gSeq i) gRef x t =
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.metricMixedDeriv (I := I) p q (gSeq i) gRef x t =
       (-2 : Real) • layer i t x
 
 def metricMixedQConstant (Cpq : Real) : Real :=
@@ -535,7 +517,7 @@ theorem metricMixedQWindow_of_evolution
     {gRef : SmoothRiemannianMetric I M} {p q : Nat}
     {layer :
       Nat -> Real -> (x : M) ->
-        Tensor0SBundle.Tensor0SSpace
+        TensorField.Tensor0SSpace
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (p + 2) x}
     (Cpq : Real)
     (hmixed :
@@ -544,50 +526,37 @@ theorem metricMixedQWindow_of_evolution
       forall i : Nat, forall t : Real, t ∈ Set.Icc β ψ ->
         forall x : M, x ∈ K ->
           Real.sqrt
-            (Tensor0SBundle.normSq0S (I := I) gRef x (p + 2)
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef x (p + 2)
               (layer i t x)) <= Cpq) :
-    MetricMixedDerivBoundOnWindow (I := I) K β ψ gSeq gRef p q
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.MetricMixedDerivBoundOnWindow (I := I) K β ψ gSeq gRef p q
       (metricMixedQConstant Cpq) := by
   refine
-    metricMixedWindow_of_pointwise (I := I) K β ψ gSeq gRef p q
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.metricMixedWindow_of_pointwise (I := I) K β ψ gSeq gRef p q
       (metricMixedQConstant Cpq) ?_
   intro i t ht x hx
   have heq :
-      metricMixedDeriv (I := I) p q (gSeq i) gRef x t =
+      DifferentialGeometry.Geometry.Metric.Convergence.Window.metricMixedDeriv (I := I) p q (gSeq i) gRef x t =
         (-2 : Real) • layer i t x :=
     hmixed i x hx t ht
   have hnorm :
-      metricMixedDerivNorm (I := I) p q (gSeq i) gRef x t =
+      DifferentialGeometry.Geometry.Metric.Convergence.Window.metricMixedDerivNorm (I := I) p q (gSeq i) gRef x t =
         2 *
           Real.sqrt
-            (Tensor0SBundle.normSq0S (I := I) gRef x (p + 2)
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef x (p + 2)
               (layer i t x)) := by
-    unfold metricMixedDerivNorm
-    rw [heq, Tensor0SBundle.sqrt_normSq0S_smul]
+    unfold DifferentialGeometry.Geometry.Metric.Convergence.Window.metricMixedDerivNorm
+    rw [heq, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.sqrt_normSq0S_smul]
     norm_num
   have hlayer :=
     layer_bound i t ht x hx
   have hscaled :
       2 *
           Real.sqrt
-            (Tensor0SBundle.normSq0S (I := I) gRef x (p + 2)
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef x (p + 2)
               (layer i t x)) <=
         2 * Cpq :=
     mul_le_mul_of_nonneg_left hlayer (by norm_num : (0 : Real) <= 2)
   simpa [hnorm, metricMixedQConstant] using hscaled
-
-omit [SigmaCompactSpace M] in
-theorem metricMixedZeroWindow_of_spatial
-    {K : Set M} {β ψ : Real}
-    {gSeq : Nat -> Real -> SmoothRiemannianMetric I M}
-    {gRef : SmoothRiemannianMetric I M}
-    (a : Nat) (C : Real)
-    (h :
-      MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef a C) :
-    MetricMixedDerivBoundOnWindow (I := I) K β ψ gSeq gRef a 0 C := by
-  refine metricMixedWindow_of_pointwise (I := I) K β ψ gSeq gRef a 0 C ?_
-  intro i t ht x hx
-  simpa using h i t ht x hx
 
 noncomputable def metricMixedCumulativeConstant
     (D : Nat -> Nat -> Real) (p q : Nat) : Real :=
@@ -605,12 +574,12 @@ theorem metricMixedBoundsWindow_of_layerBounds
     (hD : forall a b : Nat, 0 <= D a b)
     (hlayer :
       forall a b : Nat,
-        MetricMixedDerivBoundOnWindow (I := I) K β ψ gSeq gRef a b
+        DifferentialGeometry.Geometry.Metric.Convergence.Window.MetricMixedDerivBoundOnWindow (I := I) K β ψ gSeq gRef a b
           (D a b)) :
-    MetricMixedDerivBoundsOnWindow (I := I) K β ψ gSeq gRef
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.MetricMixedDerivBoundsOnWindow (I := I) K β ψ gSeq gRef
       (metricMixedCumulativeConstant D) := by
   refine
-    metricMixedBoundsWindow_of_pointwise (I := I) K β ψ gSeq gRef
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.metricMixedBoundsWindow_of_pointwise (I := I) K β ψ gSeq gRef
       (metricMixedCumulativeConstant D) ?_
   intro i t ht p q a ha b hb x hx
   have hmem :
@@ -631,12 +600,12 @@ structure MetricMixedLayerWindowBounds
     (gRef : SmoothRiemannianMetric I M) where
   B : Real -> Real
   equiv_on_window :
-    MetricUniformEquivalentOnWindow (I := I) K β ψ gRef gSeq B
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) K β ψ gRef gSeq B
   layerC : Nat -> Nat -> Real
   layerC_nonneg : forall a b : Nat, 0 <= layerC a b
   layer_on_window :
     forall a b : Nat,
-      MetricMixedDerivBoundOnWindow (I := I) K β ψ gSeq gRef a b
+      DifferentialGeometry.Geometry.Metric.Convergence.Window.MetricMixedDerivBoundOnWindow (I := I) K β ψ gSeq gRef a b
         (layerC a b)
 
 noncomputable def metricMixedWindowBounds
@@ -644,7 +613,7 @@ noncomputable def metricMixedWindowBounds
     {gSeq : Nat -> Real -> SmoothRiemannianMetric I M}
     {gRef : SmoothRiemannianMetric I M}
     (H : MetricMixedLayerWindowBounds (I := I) K β ψ gSeq gRef) :
-    MetricMixedWindowBounds (I := I) K β ψ gSeq gRef where
+    DifferentialGeometry.Geometry.Metric.Convergence.Window.MetricMixedWindowBounds (I := I) K β ψ gSeq gRef where
   B := H.B
   equiv_on_window := H.equiv_on_window
   metricC := metricMixedCumulativeConstant H.layerC
@@ -654,5 +623,5 @@ noncomputable def metricMixedWindowBounds
 
 end FixedDomain
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds

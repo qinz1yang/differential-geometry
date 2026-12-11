@@ -1,27 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+module
 
-/-!
-# S-SHAVE, R1(i): the open core of a totally convex set (finite metric)
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteChartMetric
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
+public import DifferentialGeometry.Topology.MetricSpace.InfDist
 
-Lane CMS-B (finite soul package CM-S-surface, review `review-finite-soul.md` §4 R1(i)). For a
-complete metric `g` of class `C^{r+1}` (`2 ≤ r`, `hnorm`) and a totally convex set `C`
-(`IsTotallyConvexFinite`, every geodesic-flow arc with ends in `C` stays in `C`):
-
-* `exists_expMap_smul_mem_interior` (radial cone, kernel): on a compact set `K` there is a uniform
-  radius `ρ` such that for `y ∈ K ∩ C` and `|v|_{g_y} < ρ`, `exp_y v ∈ int C` forces
-  `exp_y (a v) ∈ int C` for every `a ∈ (0, 1]`. Proof: in the normal chart `e` of CM1.d the map
-  `z ↦ e (a e⁻¹ z)` is open and, by total convexity, maps `int C ∩ ball y ρ` into `C`. No
-  "no conjugate points" statement and no short interpolation `J` is needed.
-* `IsTotallyConvexFinite.proj_geodesicFlow_mem_interior` (R1(i), propagation): if a geodesic arc
-  `γ = π ∘ φ_·(p)` maps `[a, b]` into `C` and meets `int C` at one time, then `γ (a, b) ⊆ int C`.
-  Short steps by the radial cone (always at the midpoint) and connectedness of `(a, b)`.
-* `IsTotallyConvexFinite.expMap_smul_mem_interior_of_segment`: the segment form `[x, y) ⊆ int C`.
-* `ball_infDist_frontier_subset_interior`: `ball y (d(y, ∂C)) ⊆ int C` for `y ∈ C` (no convexity).
--/
+public section
 
 set_option autoImplicit false
 
@@ -30,7 +14,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology Pointwise
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -38,13 +22,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- **Radial cone (kernel of R1(i)).** Uniformly on a compact set `K`: for `y ∈ K ∩ C`, `C` totally
-convex, and `|v|_{g_y} < ρ`, if `exp_y v ∈ int C` then `exp_y (a v) ∈ int C` for all `a ∈ (0, 1]`. -/
 theorem exists_expMap_smul_mem_interior
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -74,9 +56,9 @@ theorem exists_expMap_smul_mem_interior
     rw [hsrc]
     change g.inner y (a • w) (a • w) < ρ ^ 2
     have hsm : g.inner y (a • w) (a • w) = a ^ 2 * g.inner y w w :=
-      DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self g y a w
+      DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self g y a w
     rw [hsm]
-    have h0 := DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g y w
+    have h0 := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g y w
     have ha2 : a ^ 2 ≤ 1 := by nlinarith [ha.1, ha.2]
     nlinarith
   have hWsrc : a • V ⊆ e.source := by
@@ -98,12 +80,11 @@ theorem exists_expMap_smul_mem_interior
   rwa [(hexp (a • v) (hsmul_src v hvV)).2] at hint
 
 omit [IsManifold I ∞ M] in
-private theorem convex_comb_mem_Ioo {a b s θ : ℝ} (hab : a < b) (hs : s ∈ Icc a b)
+theorem convex_comb_midpoint_mem_Ioo {a b s θ : ℝ} (hab : a < b) (hs : s ∈ Icc a b)
     (hθ : θ ∈ Ioc (0 : ℝ) 1) : s + θ * ((a + b) / 2 - s) ∈ Ioo a b := by
   obtain ⟨hθ0, hθ1⟩ := hθ
   constructor <;> nlinarith [hs.1, hs.2]
 
-/-- The geodesic flow read through the exponential map from an intermediate time. -/
 theorem proj_geodesicFlow_add_eq_expMap
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -116,9 +97,6 @@ theorem proj_geodesicFlow_add_eq_expMap
   rw [g.geodesicFlow_add hr1 (by rw [hD]; exact mem_univ _) (by rw [hD]; exact mem_univ _),
     g.expMap_smul_eq_proj_geodesicFlow hr1 _ _ τ (by rw [hD]; exact mem_univ _)]
 
-/-- **R1(i): the open core along an arbitrary geodesic arc.** If `γ = π ∘ φ_·(p)` maps `[a, b]`
-into the totally convex set `C` and `γ s ∈ int C` for one `s ∈ [a, b]`, then `γ t ∈ int C` for every
-`t ∈ (a, b)`. -/
 theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     (hr : 2 ≤ r)
@@ -145,17 +123,16 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
         nlinarith
   obtain ⟨ρ, hρ, hcone⟩ :=
     exists_expMap_smul_mem_interior g hr hnorm (isCompact_Icc.image hγc : IsCompact (γ '' Icc a b))
-  -- the short step
   have hstep : ∀ s₁ ∈ Icc a b, ∀ s₂ ∈ Icc a b, σ * |s₁ - s₂| < ρ → γ s₁ ∈ interior C →
       ∀ c ∈ Ioc (0 : ℝ) 1, γ (s₂ + c * (s₁ - s₂)) ∈ interior C := by
     intro s₁ hs₁ s₂ hs₂ hlt hint c hc
     have hspeed : g.inner (g.geodesicFlow p s₂).proj (g.geodesicFlow p s₂).snd
         (g.geodesicFlow p s₂).snd = σ ^ 2 := by
       rw [g.inner_geodesicFlow_eq hr1 p s₂ (by rw [hD]; exact mem_univ _), hσ,
-        Real.sq_sqrt (DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g _ _)]
+        Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g _ _)]
     have hv : g.inner (g.geodesicFlow p s₂).proj ((s₁ - s₂) • (g.geodesicFlow p s₂).snd)
         ((s₁ - s₂) • (g.geodesicFlow p s₂).snd) < ρ ^ 2 := by
-      rw [DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self, hspeed]
+      rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self, hspeed]
       have h1 : (σ * |s₁ - s₂|) ^ 2 < ρ ^ 2 := by
         have h0 : 0 ≤ σ * |s₁ - s₂| := mul_nonneg hσ0 (abs_nonneg _)
         nlinarith
@@ -174,7 +151,6 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
     exact h
   intro t ht
   have hab : a < b := ht.1.trans ht.2
-  -- connectedness of `(a, b)`
   set u : Set ℝ := γ ⁻¹' interior C with hu
   set v : Set ℝ := {t | ∃ δ > 0, ∀ z ∈ Ioo a b, |z - t| < δ → γ z ∉ interior C} with hv
   have huo : IsOpen u := isOpen_interior.preimage hγc
@@ -214,14 +190,13 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
     simp only [mem_inter_iff, mem_empty_iff_false, iff_false, not_and]
     rintro hx hxu ⟨δ, hδ, hkey⟩
     exact hkey x hx (by rw [sub_self, abs_zero]; exact hδ) hxu
-  -- a point of `(a, b)` in `u`
   have hne : (Ioo a b ∩ u).Nonempty := by
     set m : ℝ := (a + b) / 2 with hm
     set c : ℝ := min 1 (ρ / ((σ + 1) * (|m - s| + 1))) with hc
     have hc0 : 0 < c := lt_min one_pos (by positivity)
     have hc1 : c ≤ 1 := min_le_left _ _
     have hs₂ : s + c * (m - s) ∈ Icc a b :=
-      Ioo_subset_Icc_self (convex_comb_mem_Ioo hab hs ⟨hc0, hc1⟩)
+      Ioo_subset_Icc_self (convex_comb_midpoint_mem_Ioo hab hs ⟨hc0, hc1⟩)
     have hlt : σ * |s - (s + c * (m - s))| < ρ := by
       rw [show s - (s + c * (m - s)) = -(c * (m - s)) by ring, abs_neg, abs_mul, abs_of_pos hc0]
       have hcle : c * ((σ + 1) * (|m - s| + 1)) ≤ ρ := by
@@ -230,7 +205,7 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
         exact this
       nlinarith [abs_nonneg (m - s)]
     have h := hstep s hs (s + c * (m - s)) hs₂ hlt hsC (1 / 2) ⟨by norm_num, by norm_num⟩
-    refine ⟨s + c / 2 * (m - s), convex_comb_mem_Ioo hab hs ⟨by positivity, by linarith⟩, ?_⟩
+    refine ⟨s + c / 2 * (m - s), convex_comb_midpoint_mem_Ioo hab hs ⟨by positivity, by linarith⟩, ?_⟩
     change γ _ ∈ interior C
     rwa [show s + c * (m - s) + 1 / 2 * (s - (s + c * (m - s))) = s + c / 2 * (m - s) by ring] at h
   rcases (isPreconnected_iff_subset_of_disjoint.1 isPreconnected_Ioo) u v huo hvo hcover hdisj with
@@ -241,8 +216,6 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
     obtain ⟨δ, hδ, hkey⟩ := hsub hx
     exact hkey x hx (by rw [sub_self, abs_zero]; exact hδ) hxu
 
-/-- **R1(i), segment form** (design R1(i)): for `x ∈ int C`, `y ∈ C` and the unit initial vector `u`
-of a segment from `x` to `y`, the half-open segment `[x, y)` lies in `int C`. -/
 theorem IsTotallyConvexFinite.expMap_smul_mem_interior_of_segment
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     (hr : 2 ≤ r)
@@ -267,64 +240,20 @@ theorem IsTotallyConvexFinite.expMap_smul_mem_interior_of_segment
     exact hC.proj_geodesicFlow_mem_interior hr hnorm _ (fun t ht => by rw [← hflow]; exact hmem t ht)
       ⟨le_rfl, dist_nonneg⟩ h0 s ⟨h, hs.2⟩
 
-/-- The open ball of radius `d(y, ∂C)` about `y ∈ C` lies in `int C` (segments and connectedness; no
-convexity). -/
 theorem ball_infDist_frontier_subset_interior [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {C : Set M} {y : M} (hy : y ∈ C) : ball y (infDist y (frontier C)) ⊆ interior C := by
-  have hr1 : 1 ≤ r := one_le_two.trans hr
+  refine Metric.ball_infDist_frontier_subset_interior_of_geodesic hy ?_
   intro z hz
-  rw [mem_ball, dist_comm] at hz
-  have hl : 0 < infDist y (frontier C) := lt_of_le_of_lt dist_nonneg hz
   obtain ⟨u, -, hseg, hend⟩ := g.exists_unit_segment_expMap hr hnorm y z
-  set d := dist y z with hd
-  set c : ℝ → M := fun s => g.expMap (⟨y, s • u⟩ : TangentBundle I M) with hcdef
-  have hc0 : c 0 = y := by simp only [hcdef, zero_smul]; exact g.expMap_zero hr1 y
-  have hcd : ∀ s ∈ Icc 0 d, dist y (c s) = s := by
-    intro s hs
-    have h := hseg 0 ⟨le_rfl, dist_nonneg⟩ s hs
-    change dist (c 0) (c s) = |0 - s| at h
-    rw [hc0, zero_sub, abs_neg, abs_of_nonneg hs.1] at h
-    exact h
-  have hcont : ContinuousOn c (Icc 0 d) := by
-    refine Metric.continuousOn_iff.2 fun s hs ε hε => ⟨ε, hε, fun t ht hts => ?_⟩
-    have h := hseg t ht s hs
-    simp only [hcdef]
-    rw [h, ← Real.dist_eq]
-    exact hts
-  have hnf : ∀ s ∈ Icc 0 d, c s ∉ frontier C := by
-    intro s hs hf
-    have h1 := infDist_le_dist_of_mem (x := y) hf
-    rw [hcd s hs] at h1
-    linarith [hs.2]
-  have hyint : y ∈ interior C := by
-    have hyf : y ∉ frontier C := fun hf => by
-      rw [infDist_zero_of_mem hf] at hl; exact lt_irrefl 0 hl
-    by_contra hyi
-    exact hyf ⟨subset_closure hy, hyi⟩
-  have hpre : IsPreconnected (c '' Icc 0 d) := isPreconnected_Icc.image c hcont
-  have hcover : c '' Icc 0 d ⊆ interior C ∪ (closure C)ᶜ := by
-    rintro _ ⟨s, hs, rfl⟩
-    by_cases hi : c s ∈ interior C
-    · exact Or.inl hi
-    · right
-      intro hcl
-      exact hnf s hs ⟨hcl, hi⟩
-  have hdisj : c '' Icc 0 d ∩ (interior C ∩ (closure C)ᶜ) = ∅ := by
-    ext w
-    simp only [mem_inter_iff, mem_compl_iff, mem_empty_iff_false, iff_false, not_and, not_not]
-    intro _ hw
-    exact interior_subset_closure hw
-  rcases (isPreconnected_iff_subset_of_disjoint.1 hpre) _ _ isOpen_interior
-      isClosed_closure.isOpen_compl hcover hdisj with hsub | hsub
-  · have hzimg : z ∈ c '' Icc 0 d := ⟨d, ⟨dist_nonneg, le_rfl⟩, hend⟩
-    exact hsub hzimg
-  · exfalso
-    have hyimg : y ∈ c '' Icc 0 d := ⟨0, ⟨le_rfl, dist_nonneg⟩, hc0⟩
-    exact hsub hyimg (subset_closure hy)
+  have hr1 : 1 ≤ r := one_le_two.trans hr
+  refine ⟨fun s => g.expMap (⟨y, s • u⟩ : TangentBundle I M), ?_, hend, hseg⟩
+  change g.expMap (⟨y, (0 : ℝ) • u⟩ : TangentBundle I M) = y
+  rw [zero_smul]
+  exact g.expMap_zero hr1 y
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end

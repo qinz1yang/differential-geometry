@@ -1,23 +1,28 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-variable (K : ObservedHistory.{u})
+variable (K : EventData.ObservedHistory.{u})
 
-theorem activeStage_eq_of_forall_time_not_mem_Ioc {a b : Icc (0 : ℝ) K.horizon} (hab : a ≤ b)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.activeStage_eq_of_forall_time_not_mem_Ioc {a b : Icc (0 : ℝ) K.horizon} (hab : a ≤ b)
     (hno : ∀ i : Fin K.eventCount, K.time i.succ ∉ Ioc (a : ℝ) b) :
     K.activeStage a = K.activeStage b := by
   refine le_antisymm (K.activeStage_mono hab) ?_
@@ -28,19 +33,19 @@ theorem activeStage_eq_of_forall_time_not_mem_Ioc {a b : Icc (0 : ℝ) K.horizon
   exact hno i ((K.crossed_event_iff_mem_Ioc a b i).mp
     ⟨hi.ge, Fin.castSucc_lt_iff_succ_le.mp (hi.trans_lt hlt)⟩)
 
-theorem stageMetric_inner_le_exp_of_normSq_le (k : Fin (K.eventCount + 1))
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.stageMetric_inner_le_exp_of_normSq_le (k : Fin (K.eventCount + 1))
     (x : (K.stage k).Carrier) {a b C s w : ℝ} (hak : K.time k ≤ a)
     (hnext : ∀ i : Fin K.eventCount, k = i.castSucc → b < K.time i.succ) (hb : b ≤ K.horizon)
     (hbound : ∀ r ∈ Icc a b,
       normSq0S (K.stageMetric k r) x 4 (metricRm04At (K.stageMetric k r) x) ≤ C)
-    (hs : s ∈ Icc a b) (hw : w ∈ Icc a b) (ξ : TangentSpace ThreeModel x) :
+    (hs : s ∈ Icc a b) (hw : w ∈ Icc a b) (ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     (K.stageMetric k s).inner x ξ ξ ≤
       Real.exp (18 * Real.sqrt C * |s - w|) * (K.stageMetric k w).inner x ξ ξ := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   cases k using Fin.lastCases with
   | last =>
     by_cases h : K.time (Fin.last K.eventCount) < K.horizon
-    · simp only [ObservedHistory.stageMetric_last_of_lt (h := h)] at hbound ⊢
+    · simp only [EventData.ObservedHistory.stageMetric_last_of_lt (h := h)] at hbound ⊢
       have hc := (metric_inner_exp_bounds_of_curvature_bound (K.finalSlab h).flow
         (K.finalSlab h).equation (a := a) (b := b)
         (fun r hr => ⟨hak.trans hr.1, hr.2.trans hb⟩)
@@ -49,13 +54,13 @@ theorem stageMetric_inner_le_exp_of_normSq_le (k : Fin (K.eventCount + 1))
       convert hc using 3
       push_cast
       ring
-    · simp only [ObservedHistory.stageMetric_last_of_le (not_lt.mp h)]
+    · simp only [EventData.ObservedHistory.stageMetric_last_of_le (not_lt.mp h)]
       have h0 := metric_inner_self_nonneg (K.initialMetric (Fin.last K.eventCount)) x ξ
       have h1 : 1 ≤ Real.exp (18 * Real.sqrt C * |s - w|) :=
         Real.one_le_exp (by positivity)
       nlinarith
   | cast i =>
-    simp only [ObservedHistory.stageMetric_castSucc_apply] at hbound ⊢
+    simp only [EventData.ObservedHistory.stageMetric_castSucc_apply] at hbound ⊢
     have hbi := hnext i rfl
     have hc := (metric_inner_exp_bounds_of_curvature_bound (K.event i).incoming.flow
       (K.event i).incoming.equation (a := a) (b := b)
@@ -85,38 +90,6 @@ private theorem time_lt_succ_of_activeStage_eq_castSucc (t : Icc (0 : ℝ) H.toH
     simp [hi]
   rw [he] at h
   exact h
-
-private theorem le_two_mul_of_abs_inv_max_sub_le_of_time {M R Rt Δ : ℝ} {C : ℝ≥0}
-    (hM : 0 < M) (hRt : Rt ≤ M) (hrec : |(max M R)⁻¹ - (max M Rt)⁻¹| ≤ C * Δ)
-    (htime : C * M * Δ ≤ 1 / 2) : R ≤ 2 * M := by
-  rw [max_eq_left hRt] at hrec
-  have hlow := (abs_le.mp hrec).1
-  have hhalf : C * Δ ≤ (2 * M)⁻¹ := by
-    rw [inv_eq_one_div, le_div_iff₀ (by positivity : 0 < 2 * M)]
-    nlinarith
-  have htwo : M⁻¹ = 2 * (2 * M)⁻¹ := by field_simp
-  have hinv : (2 * M)⁻¹ ≤ (max M R)⁻¹ := by linarith
-  exact (le_max_right M R).trans
-    ((inv_le_inv₀ (by positivity : 0 < 2 * M) (hM.trans_le (le_max_left M R))).mp hinv)
-
-private theorem normSq_le_sq_of_sqrt_le_mul_max {N C R M : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
-    (hsqrt : Real.sqrt N ≤ C * max R 1) (hR : R ≤ 2 * M) (hM : 1 ≤ M) :
-    N ≤ (2 * C * M) ^ 2 := by
-  have hmax : max R 1 ≤ 2 * M := max_le hR (by linarith)
-  have h1 : Real.sqrt N ≤ 2 * C * M := hsqrt.trans (by nlinarith)
-  calc N = Real.sqrt N ^ 2 := (Real.sq_sqrt hN).symm
-    _ ≤ (2 * C * M) ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 2
-
-private theorem trace_normSq_eq_of_stage_eq' {K : ObservedHistory.{u}}
-    {first last : Fin (K.eventCount + 1)} {hle : first ≤ last} {x : (K.stage last).Carrier}
-    (A : BackwardPointTrace K first last hle x) {j k : Fin (K.eventCount + 1)} (hjk : j = k)
-    (hj : first ≤ j) (hjl : j ≤ last) (hk : first ≤ k) (hkl : k ≤ last) (v : ℝ) :
-    normSq0S (K.stageMetric j v) (A.point j hj hjl) 4
-      (metricRm04At (K.stageMetric j v) (A.point j hj hjl)) =
-    normSq0S (K.stageMetric k v) (A.point k hk hkl) 4
-      (metricRm04At (K.stageMetric k v) (A.point k hk hkl)) := by
-  subst hjk
-  rfl
 
 theorem scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_at
     {Ctime : ℝ≥0} {qcan M : ℝ} {u' u t : Icc (0 : ℝ) H.toHistory.horizon}
@@ -165,7 +138,7 @@ theorem scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_at
       (H.toHistory.activeStage_mono hvu) (H.toHistory.activeStage_time_le v)
       (fun i hi => H.time_lt_succ_of_activeStage_eq_castSucc v i hi) hvu
   rw [BackwardPointTrace.restrictLast_point] at hrec
-  refine le_two_mul_of_abs_inv_max_sub_le_of_time hM hanchor hrec ?_
+  refine DifferentialGeometry.Analysis.Estimates.le_two_mul_of_abs_inv_max_sub_le hM hanchor hrec ?_
   have hv : (u' : ℝ) ≤ v := huv
   have hC : 0 ≤ (Ctime : ℝ) * M := mul_nonneg Ctime.coe_nonneg hM.le
   nlinarith
@@ -200,7 +173,7 @@ theorem scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_above
 
 theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul
     {M : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -251,7 +224,7 @@ theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul
     have hs := H.sqrt_rmNormSq_stageMetric_le_of_pinched hphi hpinch v hv
       (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono hav)
         (H.toHistory.activeStage_mono hvt))
-    have hN := normSq_le_sq_of_sqrt_le_mul_max (normSq0S_nonneg _ _ _ _) hC hs
+    have hN := DifferentialGeometry.Analysis.Real.le_sq_of_sqrt_le_mul_max (normSq0S_nonneg _ _ _ _) hC hs
       (hscal v hav hvt) hM
     calc _ ≤ (2 * (4 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * M) ^ 2 := hN
       _ = (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := by ring
@@ -264,16 +237,16 @@ theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul
   have hav : a ≤ v := hIoc.1.le
   have hvt : v ≤ t := hIoc.2
   have hb := hall v hav hvt
-  rw [trace_normSq_eq_of_stage_eq' A hav' (H.toHistory.activeStage_mono hav)
+  rw [BackwardPointTrace.rmNormSq_eq_of_stage_eq A hav' (H.toHistory.activeStage_mono hav)
     (H.toHistory.activeStage_mono hvt) (hf.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
-  have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.toHistory.event i) (p := x)
+  have hx := EventData.MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.toHistory.event i) (p := x)
     (A.crossing i hf hl)
   rw [hx, H.toHistory.event_output i, ← H.toHistory.stageMetric_initial]
   exact hb
 
 theorem isRmControlled_of_backwardPointTrace_of_scalar_le_two_mul
     {M r : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -298,7 +271,7 @@ theorem isRmControlled_of_backwardPointTrace_of_scalar_le_two_mul
 
 theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step
     {Ctime : ℝ≥0} {qcan Q R₀ : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u' u t : Icc (0 : ℝ) H.toHistory.horizon} (hu'u : u' ≤ u) (hut : u ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -370,7 +343,7 @@ private theorem eight_mul_depth_le_one_of_eq {Ctime : ℝ≥0} {M u u' : ℝ} (h
 
 theorem exists_backwardPointTrace_scalar_le_two_mul_of_depth_eq
     {Ctime : ℝ≥0} {qcan Q R₀ : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u' u t : Icc (0 : ℝ) H.toHistory.horizon} (hu'u : u' ≤ u) (hut : u ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -420,7 +393,7 @@ theorem exists_backwardPointTrace_scalar_le_two_mul_of_depth_eq
 
 theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step_of_no_event
     {Ctime : ℝ≥0} {qcan Q R₀ : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u' u t : Icc (0 : ℝ) H.toHistory.horizon} (hu'u : u' ≤ u) (hut : u ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -467,7 +440,7 @@ theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step_of_no_event
             (metricRm04At (H.toHistory.event i).terminal.metric z) ≤
           (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (Q * R₀)) ^ 2) ∧
       ∀ s ∈ Icc (u' : ℝ) u, ∀ w ∈ Icc (u' : ℝ) u,
-        ∀ ξ : TangentSpace ThreeModel
+        ∀ ξ : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (A.point (H.toHistory.activeStage u) (H.toHistory.activeStage_mono hu'u)
             (H.toHistory.activeStage_mono hut)),
           (H.toHistory.stageMetric (H.toHistory.activeStage u) s).inner
@@ -491,9 +464,11 @@ theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step_of_no_event
   refine ⟨A, hscal, hall, hcross, ?_⟩
   intro s hs w hw ξ
   have hK : 0 ≤ 8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (Q * R₀) := by
-    have := hphi.pos 0
-    have := hphi.pos 1
-    exact mul_nonneg (by positivity) (by linarith)
+    have hphi01 : 0 ≤ 1 + phi 1 + phi 0 :=
+      add_nonneg (add_nonneg zero_le_one (hphi.pos 1).le) (hphi.pos 0).le
+    exact mul_nonneg
+      (mul_nonneg (mul_nonneg (by norm_num) (Real.sqrt_nonneg 3)) hphi01)
+      (zero_le_one.trans hQR)
   have hbound : ∀ r ∈ Icc (u' : ℝ) u,
       normSq0S (H.toHistory.stageMetric (H.toHistory.activeStage u) r)
           (A.point (H.toHistory.activeStage u) (H.toHistory.activeStage_mono hu'u)
@@ -511,7 +486,7 @@ theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step_of_no_event
       le_antisymm (H.toHistory.activeStage_mono hvu)
         (hstage.symm.le.trans (H.toHistory.activeStage_mono huv))
     have hb := hall v huv hvt
-    rw [trace_normSq_eq_of_stage_eq' A hav (H.toHistory.activeStage_mono huv)
+    rw [BackwardPointTrace.rmNormSq_eq_of_stage_eq A hav (H.toHistory.activeStage_mono huv)
       (H.toHistory.activeStage_mono hvt) (H.toHistory.activeStage_mono hu'u)
       (H.toHistory.activeStage_mono hut)] at hb
     exact hb
@@ -524,12 +499,14 @@ theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step_of_no_event
     (fun i hi => H.time_lt_succ_of_activeStage_eq_castSucc u i hi) u.2.2 hbound hs hw ξ
   rw [Real.sqrt_sq hK] at hd
   have habs : |s - w| ≤ (u : ℝ) - u' :=
-    abs_le.mpr ⟨by linarith [hs.1, hw.2], by linarith [hs.2, hw.1]⟩
+    abs_le.mpr ⟨by simpa only [neg_sub] using (sub_le_sub hs.1 hw.2),
+      sub_le_sub hs.2 hw.1⟩
   have hexp : Real.exp (18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (Q * R₀)) * |s - w|) ≤
       Real.exp (18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (Q * R₀)) * ((u : ℝ) - u')) :=
-    Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left habs (by linarith))
+    Real.exp_le_exp.mpr
+      (mul_le_mul_of_nonneg_left habs (mul_nonneg (by norm_num) hK))
   exact hd.trans (mul_le_mul_of_nonneg_right hexp (metric_inner_self_nonneg _ _ _))
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

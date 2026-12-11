@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
-import DifferentialGeometry.Tensor.Alternating.Composition
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,7 +11,7 @@ noncomputable section
 namespace CovariantDerivative
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

@@ -1,21 +1,48 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle Filter
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
-open scoped Manifold ContDiff _root_.Topology ENNReal
+open _root_.Bundle Filter
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
@@ -24,14 +51,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ} {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
-private local instance distanceErrorLimitTopology : TopologicalSpace L.M := L.topology
-private local instance distanceErrorLimitCharted : ChartedSpace H L.M := L.charted
-private local instance distanceErrorLimitSmooth : IsManifold I ∞ L.M := L.smooth
-private local instance distanceErrorSourceTopology (k : ℕ) :
+local instance distanceErrorLimitTopology : TopologicalSpace L.M := L.topology
+local instance distanceErrorLimitCharted : ChartedSpace H L.M := L.charted
+local instance distanceErrorLimitSmooth : IsManifold I ∞ L.M := L.smooth
+local instance distanceErrorSourceTopology (k : ℕ) :
     TopologicalSpace (X.obj (subseq k)).M := (X.obj (subseq k)).topology
-private local instance distanceErrorSourceCharted (k : ℕ) :
+local instance distanceErrorSourceCharted (k : ℕ) :
     ChartedSpace H (X.obj (subseq k)).M := (X.obj (subseq k)).charted
-private local instance distanceErrorSourceSmooth (k : ℕ) :
+local instance distanceErrorSourceSmooth (k : ℕ) :
     IsManifold I ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
 
 theorem tendsto_pointed_inverse_distance_sub_source
@@ -106,4 +133,4 @@ theorem tendsto_pointed_inverse_distance_sub_source
   have heb := mul_le_mul_of_nonneg_left hb hepsilon.le
   constructor <;> nlinarith [mul_nonneg hepsilon.le hrho]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

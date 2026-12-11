@@ -3,10 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeReading
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeTransverse
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCellPredicate
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCellProperness
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCellPredicate
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeReading
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeTransverse
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCrossing
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalModels
+public import DifferentialGeometry.Topology.Connected.Preimage
+public import DifferentialGeometry.Topology.Sets.NowhereDense
+
+public section
 
 open Set Topology
 
@@ -40,12 +48,7 @@ theorem false_of_isOpen_inter_subset {O W V K : Set (EuclideanSpace ℝ (Fin 2))
   have hxcl : x ∈ closure (interior V) := by
     rw [IsPLBall.closure_interior (n := 1) hV]
     exact hxV
-  obtain ⟨z, hzO, hzV⟩ := mem_closure_iff.mp hxcl O hO hxO
-  have hsub : O ∩ interior V ⊆ K := fun w hw =>
-    hWV ⟨hOW ⟨hw.1, interior_subset hw.2⟩, interior_subset hw.2⟩
-  have hzK : z ∈ interior K := interior_maximal hsub (hO.inter isOpen_interior) ⟨hzO, hzV⟩
-  rw [hK] at hzK
-  exact hzK
+  exact Topology.false_of_isOpen_inter_subset_of_mem_closure_interior hO hxO hxcl hOW hWV hK
 
 section Helpers
 
@@ -57,23 +60,9 @@ theorem isPreconnected_inter_preimage_crossOpenSheetOf (hchart : ContinuousOn ch
     (huniq : ∀ x ∈ Dom, ∀ y ∈ Dom, f x = f y → f x ∈ chart '' crossOpenSheetOf i → x = y)
     (hsurj : chart '' crossOpenSheetOf i ⊆ f '' Dom) :
     IsPreconnected (Dom ∩ f ⁻¹' (chart '' crossOpenSheetOf i)) := by
-  have hcont : ContinuousOn (Function.invFunOn f Dom ∘ chart) (crossOpenSheetOf i) :=
-    (continuousOn_invFunOn_of_isCompact_of_forall_eq hDom hf hsurj huniq).comp
-      (hchart.mono (crossOpenSheetOf_subset_spliceCylinder i)) fun q hq => ⟨q, hq, rfl⟩
-  have heq : Dom ∩ f ⁻¹' (chart '' crossOpenSheetOf i) =
-      (Function.invFunOn f Dom ∘ chart) '' crossOpenSheetOf i := by
-    ext x
-    constructor
-    · rintro ⟨hx, q, hq, hqx⟩
-      refine ⟨q, hq, ?_⟩
-      have hex : ∃ a ∈ Dom, f a = chart q := ⟨x, hx, hqx.symm⟩
-      exact huniq _ (Function.invFunOn_mem hex) x hx ((Function.invFunOn_eq hex).trans hqx)
-        (by rw [Function.invFunOn_eq hex]; exact ⟨q, hq, rfl⟩)
-    · rintro ⟨q, hq, rfl⟩
-      have hex : ∃ a ∈ Dom, f a = chart q := hsurj ⟨q, hq, rfl⟩
-      exact ⟨Function.invFunOn_mem hex, q, hq, (Function.invFunOn_eq hex).symm⟩
-  rw [heq]
-  exact (convex_crossOpenSheetOf i).isPreconnected.image _ hcont
+  exact Topology.isPreconnected_inter_preimage_of_isCompact hDom hf
+    (convex_crossOpenSheetOf i).isPreconnected
+    (hchart.mono (crossOpenSheetOf_subset_spliceCylinder i)) hsurj huniq
 
 omit [TopologicalSpace X] [T2Space X] in
 theorem nonempty_inter_preimage_crossOpenSheetOf {i : Fin 4}
@@ -205,6 +194,59 @@ theorem nonempty_plCrossSeamReading_comp_crossQuarterTurn {M : Type u} [Topologi
   · rw [crossSeamPage_comp_crossQuarterTurn]
     exact h3
 
+private theorem nonempty_plCrossSeamReading_of_adjacent_pages
+    {M : Type u} [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {chart : (ℝ × ℝ) × ℝ → M}
+    (hPL : PLSeamTubeChart M chart) (hchart : ContinuousOn chart spliceCylinder)
+    (hinjc : InjOn chart spliceCylinder) {G : SingularTwoCell M}
+    {J₁ J₂ : Set (EuclideanSpace ℝ (Fin 2))}
+    (hJ : G.domain ∩ ⇑G ⁻¹' (chart '' spliceCore) = J₁ ∪ J₂)
+    (hJ₁ : IsClosed J₁) (hJ₂ : IsClosed J₂) (hJJ : Disjoint J₁ J₂)
+    (hinj₁ : InjOn (⇑G) J₁) (hinj₂ : InjOn (⇑G) J₂)
+    (hsurj₁ : chart '' spliceCore ⊆ ⇑G '' J₁) (hsurj₂ : chart '' spliceCore ⊆ ⇑G '' J₂)
+    (huniq : ∀ x ∈ G.domain, ∀ y ∈ G.domain, G x = G y →
+      G x ∈ chart '' (crossingFigure \ spliceCore) → x = y)
+    (himage : ∀ x ∈ G.domain, G x ∈ chart '' spliceCylinder → G x ∈ chart '' crossingFigure)
+    (hsurj : chart '' crossingFigure ⊆ ⇑G '' G.domain) {BdM : Set M}
+    (htube : chart '' spliceCylinder ∩ BdM = chart '' spliceEndDisks)
+    (hfront : ∀ x ∈ frontier G.domain, G x ∈ BdM)
+    (hbd : ∀ x ∈ G.domain, G x ∈ BdM → G x ∈ chart '' (crossingFigure \ spliceCore) →
+      x ∈ frontier G.domain)
+    {k α γ : Fin 4} (hα : α = k ∨ α = k + 2) (hγ : γ = k + 1 ∨ γ = k + 3)
+    (h₁α : J₁ ⊆ crossSeamPage chart G G.domain α)
+    (h₁γ : J₁ ⊆ crossSeamPage chart G G.domain γ)
+    (h₂α : J₂ ⊆ crossSeamPage chart G G.domain (α + 2))
+    (h₂γ : J₂ ⊆ crossSeamPage chart G G.domain (γ + 2)) :
+    Nonempty (PLCrossSeamReading chart G) ∨
+      Nonempty (PLCrossSeamReading (chart ∘ crossQuarterTurn) G) := by
+  have hJ' : G.domain ∩ ⇑G ⁻¹' (chart '' spliceCore) = J₂ ∪ J₁ := by
+    rw [hJ, union_comm]
+  have hcases : ∀ k α γ : Fin 4, (α = k ∨ α = k + 2) → (γ = k + 1 ∨ γ = k + 3) →
+      (α = 0 ∧ γ = 3) ∨ (α = 3 ∧ γ = 0) ∨ (α = 1 ∧ γ = 2) ∨ (α = 2 ∧ γ = 1) ∨
+        (α = 0 ∧ γ = 1) ∨ (α = 1 ∧ γ = 0) ∨ (α = 2 ∧ γ = 3) ∨ (α = 3 ∧ γ = 2) := by decide
+  rcases hcases k α γ hα hγ with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+      ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hPL hchart hinjc hJ hJ₁ hJ₂ hJJ
+      hinj₁ hinj₂ hsurj₁ hsurj₂ huniq himage hsurj htube hfront hbd h₁α h₁γ h₂γ h₂α)
+  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hPL hchart hinjc hJ hJ₁ hJ₂ hJJ
+      hinj₁ hinj₂ hsurj₁ hsurj₂ huniq himage hsurj htube hfront hbd h₁γ h₁α h₂α h₂γ)
+  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hPL hchart hinjc hJ' hJ₂ hJ₁
+      hJJ.symm hinj₂ hinj₁ hsurj₂ hsurj₁ huniq himage hsurj htube hfront hbd h₂γ h₂α h₁α
+      h₁γ)
+  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hPL hchart hinjc hJ' hJ₂ hJ₁
+      hJJ.symm hinj₂ hinj₁ hsurj₂ hsurj₁ huniq himage hsurj htube hfront hbd h₂α h₂γ h₁γ
+      h₁α)
+  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hPL hchart hinjc hJ hJ₁ hJ₂
+      hJJ hinj₁ hinj₂ hsurj₁ hsurj₂ huniq himage hsurj htube hfront hbd h₁γ h₁α h₂α h₂γ)
+  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hPL hchart hinjc hJ hJ₁ hJ₂
+      hJJ hinj₁ hinj₂ hsurj₁ hsurj₂ huniq himage hsurj htube hfront hbd h₁α h₁γ h₂γ h₂α)
+  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hPL hchart hinjc hJ' hJ₂
+      hJ₁ hJJ.symm hinj₂ hinj₁ hsurj₂ hsurj₁ huniq himage hsurj htube hfront hbd h₂γ h₂α
+      h₁α h₁γ)
+  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hPL hchart hinjc hJ' hJ₂
+      hJ₁ hJJ.symm hinj₂ hinj₁ hsurj₂ hsurj₁ huniq himage hsurj htube hfront hbd h₂α h₂γ
+      h₁γ h₁α)
+
 theorem exists_plCrossSeamReading_of_isCrossRegluedCell
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M]
     {D : SingularTwoCell M} {BdM B U : Set M} {hD : NormalSingularCellData D BdM B}
@@ -217,10 +259,13 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
   have hGim := hD.image_subset_of_isCrossRegluedCell hG
   have hGdps := hD.doublePointSet_eq_of_isCrossRegluedCell hG
   have hGfr := hD.image_frontier_eq_of_isCrossRegluedCell hG
-  obtain ⟨A, C, U₁, U₂, U₃, P, Q, P', Q', A', _, _, _, _, _, _, _, _, g, f₁, f₂, h, f₃, H, hA, hC,
+  obtain ⟨A, C, U₁, U₂, U₃, P, Q, P', Q', A', _, _, _, _, _, _, _, _, g, f₁, f₂, h, f₃, H,
+    hData⟩ := hG
+  obtain ⟨hA, hC,
     hAC, hpre, hg, hcompat, -, -, -, -, -, hdomains, hinter₁₂, hinter₂₃, hdisj₁₃, hP, hQ,
-    hHdomain, hf₁, hf₂, hf₁seam, hf₂seam, hH₁, hH₂, hA'def, -, hA'seam, -, -, hP', hQ',
-    hGdomain, hh, hf₃, hhseam, hf₃seam, hGH, hG₃, -⟩ := hG
+    hTail⟩ := hData
+  obtain ⟨hHdomain, hf₁, hf₂, hf₁seam, hf₂seam, hH₁, hH₂, hA'def, -, hA'seam, -, -, hP', hQ',
+    hGdomain, hh, hf₃, hhseam, hf₃seam, hGH, hG₃, -⟩ := hTail
   have hcc : ContinuousOn T.chart spliceCylinder := T.isTube.continuousOn_chart
   have hci : InjOn T.chart spliceCylinder := T.isTube.injOn_chart
   have hcore : T.chart '' spliceCore = hD.singularSet.branchCarrier c := T.isTube.image_spliceCore
@@ -230,9 +275,9 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
       hD.singularSet.branchCarrier c := T.doublePointSet_inter_image_spliceCylinder
   have hopen := isOpen_image_crossSeamBox hcc hci
   have hDdom : IsCompact D.domain := D.isPLBall_domain.isPolyhedron.isCompact
-  have hDc := D.continuousOn
+  have hDc : ContinuousOn (⇑D) D.domain := D.continuousOn
   have hGdom : IsCompact G.domain := G.isPLBall_domain.isPolyhedron.isCompact
-  have hGc := G.continuousOn
+  have hGc : ContinuousOn (⇑G) G.domain := G.continuousOn
   have hAcl : IsClosed A := hA.isPolyhedron.isCompact.isClosed
   have hCcl : IsClosed C := hC.isPolyhedron.isCompact.isClosed
   have hU₁b : IsPLBall 2 U₁ := hP.of_isPLHomeomorphOn hf₁
@@ -245,27 +290,15 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
   have hQc : IsClosed Q := hQ.isPolyhedron.isCompact.isClosed
   have hP'c : IsClosed P' := hP'.isPolyhedron.isCompact.isClosed
   have hQ'c : IsClosed Q' := hQ'.isPolyhedron.isCompact.isClosed
-  have hU₁D : U₁ ⊆ D.domain := by
-    rw [← hdomains]
-    exact subset_union_left.trans subset_union_left
-  have hU₂D : U₂ ⊆ D.domain := by
-    rw [← hdomains]
-    exact subset_union_right.trans subset_union_left
-  have hU₃D : U₃ ⊆ D.domain := by
-    rw [← hdomains]
-    exact subset_union_right
-  have hAU₁ : A ⊆ U₁ := by
-    rw [← hinter₁₂]
-    exact inter_subset_left
-  have hAU₂ : A ⊆ U₂ := by
-    rw [← hinter₁₂]
-    exact inter_subset_right
-  have hCU₂ : C ⊆ U₂ := by
-    rw [← hinter₂₃]
-    exact inter_subset_left
-  have hCU₃ : C ⊆ U₃ := by
-    rw [← hinter₂₃]
-    exact inter_subset_right
+  have hU₁D : U₁ ⊆ D.domain :=
+    (subset_union_left.trans subset_union_left).trans hdomains.subset
+  have hU₂D : U₂ ⊆ D.domain :=
+    (subset_union_right.trans subset_union_left).trans hdomains.subset
+  have hU₃D : U₃ ⊆ D.domain := subset_union_right.trans hdomains.subset
+  have hAU₁ : A ⊆ U₁ := hinter₁₂.symm.subset.trans inter_subset_left
+  have hAU₂ : A ⊆ U₂ := hinter₁₂.symm.subset.trans inter_subset_right
+  have hCU₂ : C ⊆ U₂ := hinter₂₃.symm.subset.trans inter_subset_left
+  have hCU₃ : C ⊆ U₃ := hinter₂₃.symm.subset.trans inter_subset_right
   have hAD : A ⊆ D.domain := hAU₁.trans hU₁D
   have hCD : C ⊆ D.domain := hCU₃.trans hU₃D
   have hAint : interior A = ∅ := hA.interior_eq_empty_of_lt_finrank (by simp)
@@ -284,18 +317,10 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
     refine false_of_three_mem_fiber hD.fiber_le_two (hCD hx) (hCD hy) (hAD hx') hne
       (fun he => disjoint_left.mp hAC hx' (by rw [← he]; exact hx))
       (fun he => disjoint_left.mp hAC hx' (by rw [← he]; exact hy)) hxy.symm (hcompat hx')
-  have hAcar : ∀ y ∈ A, D y ∈ hD.singularSet.branchCarrier c := by
-    intro y hy
-    have hm : y ∈ hD.branchPreimage c := by
-      rw [hpre]
-      exact Or.inl hy
-    exact hm.2
-  have hCcar : ∀ y ∈ C, D y ∈ hD.singularSet.branchCarrier c := by
-    intro y hy
-    have hm : y ∈ hD.branchPreimage c := by
-      rw [hpre]
-      exact Or.inr hy
-    exact hm.2
+  have hAcar : ∀ y ∈ A, D y ∈ hD.singularSet.branchCarrier c :=
+    fun y hy => (hpre.symm.subset (Or.inl hy)).2
+  have hCcar : ∀ y ∈ C, D y ∈ hD.singularSet.branchCarrier c :=
+    fun y hy => (hpre.symm.subset (Or.inr hy)).2
   have hJD : D.domain ∩ ⇑D ⁻¹' (T.chart '' spliceCore) = A ∪ C := by
     rw [hcore]
     exact hpre
@@ -330,17 +355,14 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
     rw [← hdps]
     exact ⟨⟨x, hx, y, hy, hne, rfl, hxy.symm⟩, hfigcyl hm⟩
   have himageD : ∀ x ∈ D.domain, D x ∈ T.chart '' spliceCylinder →
-      D x ∈ T.chart '' crossingFigure := fun x hx hfx => by
-    rw [hfig]
-    exact ⟨⟨x, hx, rfl⟩, hfx⟩
-  have hsurjD : T.chart '' crossingFigure ⊆ ⇑D '' D.domain := by
-    rw [hfig]
-    exact inter_subset_left
+      D x ∈ T.chart '' crossingFigure := fun x hx hfx =>
+    hfig.symm.subset ⟨⟨x, hx, rfl⟩, hfx⟩
+  have hsurjD : T.chart '' crossingFigure ⊆ ⇑D '' D.domain :=
+    hfig.subset.trans inter_subset_left
   have hmidcore : (((0 : ℝ), (0 : ℝ)), (1 / 2 : ℝ)) ∈ spliceCore :=
     ⟨mem_singleton _, by norm_num, by norm_num⟩
-  have hmid : T.chart (((0 : ℝ), (0 : ℝ)), 1 / 2) ∈ hD.singularSet.branchCarrier c := by
-    rw [← hcore]
-    exact ⟨_, hmidcore, rfl⟩
+  have hmid : T.chart (((0 : ℝ), (0 : ℝ)), 1 / 2) ∈ hD.singularSet.branchCarrier c :=
+    hcore.subset ⟨_, hmidcore, rfl⟩
   have hmidBd : T.chart (((0 : ℝ), (0 : ℝ)), 1 / 2) ∉ BdM := by
     intro hB
     have hm : T.chart (((0 : ℝ), (0 : ℝ)), 1 / 2) ∈ T.chart '' spliceEndDisks := by
@@ -358,8 +380,13 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
     huniqD x hx y hy hxy (image_mono (crossOpenSheetOf_subset_sdiff i) hm)
   have hsuD : ∀ i, T.chart '' crossOpenSheetOf i ⊆ ⇑D '' D.domain := fun i =>
     (image_mono ((crossOpenSheetOf_subset_sdiff i).trans sdiff_subset)).trans hsurjD
-  have hclassD := fun i => crossSeamPage_class hcc hci hDdom hDc hJD hAcl hCcl hAC hinjA hinjC
-    hsurjA hsurjC (hhuD i) (hsuD i)
+  have hclassD : ∀ i : Fin 4,
+      (A ⊆ crossSeamPage T.chart D D.domain i ∧
+        Disjoint C (crossSeamPage T.chart D D.domain i)) ∨
+      (C ⊆ crossSeamPage T.chart D D.domain i ∧
+        Disjoint A (crossSeamPage T.chart D D.domain i)) :=
+    fun i => crossSeamPage_class hcc hci hDdom hDc hJD hAcl hCcl hAC hinjA hinjC
+      hsurjA hsurjC (hhuD i) (hsuD i)
   have hplaceD : ∀ i, crossSeamPage T.chart D D.domain i ⊆ U₁ ∨
       crossSeamPage T.chart D D.domain i ⊆ U₂ ∨ crossSeamPage T.chart D D.domain i ⊆ U₃ :=
     fun i => crossSeamPage_subset_of_three_closed hcc hci hDdom hDc hJD (hhuD i) (hsuD i) hU₁c
@@ -373,19 +400,16 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
     have hyZ : y ∈ crossSeamPage T.chart D D.domain i := subset_closure hy
     have hyAC : y ∉ A ∪ C :=
       disjoint_left.mp (disjoint_inter_preimage_crossOpenSheetOf hci hJD i) hy
-    refine ⟨fun hy1 => ?_, fun hy2 => ?_, fun hy3 => ?_⟩
-    · rcases hplaceD i with h1 | h2 | h3
-      · exact h1
-      · exact absurd (Or.inl (hinter₁₂.subset ⟨hy1, h2 hyZ⟩)) hyAC
-      · exact absurd (h3 hyZ) (disjoint_left.mp hdisj₁₃ hy1)
-    · rcases hplaceD i with h1 | h2 | h3
-      · exact absurd (Or.inl (hinter₁₂.subset ⟨h1 hyZ, hy2⟩)) hyAC
-      · exact h2
-      · exact absurd (Or.inr (hinter₂₃.subset ⟨hy2, h3 hyZ⟩)) hyAC
-    · rcases hplaceD i with h1 | h2 | h3
-      · exact absurd hy3 (disjoint_left.mp hdisj₁₃ (h1 hyZ))
-      · exact absurd (Or.inr (hinter₂₃.subset ⟨h2 hyZ, hy3⟩)) hyAC
-      · exact h3
+    rcases hplaceD i with h1 | h2 | h3
+    · exact ⟨fun _ => h1,
+        fun hy2 => (hyAC (Or.inl (hinter₁₂.subset ⟨h1 hyZ, hy2⟩))).elim,
+        fun hy3 => (disjoint_left.mp hdisj₁₃ (h1 hyZ) hy3).elim⟩
+    · exact ⟨fun hy1 => (hyAC (Or.inl (hinter₁₂.subset ⟨hy1, h2 hyZ⟩))).elim,
+        fun _ => h2,
+        fun hy3 => (hyAC (Or.inr (hinter₂₃.subset ⟨h2 hyZ, hy3⟩))).elim⟩
+    · exact ⟨fun hy1 => (disjoint_left.mp hdisj₁₃ hy1 (h3 hyZ)).elim,
+        fun hy2 => (hyAC (Or.inr (hinter₂₃.subset ⟨hy2, h3 hyZ⟩))).elim,
+        fun _ => h3⟩
   have hAone : ∀ i, A ⊆ crossSeamPage T.chart D D.domain i →
       crossSeamPage T.chart D D.domain i ⊆ U₁ ∨ crossSeamPage T.chart D D.domain i ⊆ U₂ := by
     intro i hi
@@ -480,9 +504,8 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
         (fun y hy => hboth U₃ h1 h2 ⟨hy.1, hU₂D hy.2⟩)
         (fun y hy => hinter₂₃.subset ⟨hy.2, hy.1⟩) hCint).elim
   have hhc : ContinuousOn h P' := hh.isPiecewiseAffineOn.continuousOn
-  have hhP' : ∀ x ∈ P', h x ∈ P ∪ Q := fun x hx => by
-    rw [← hHdomain]
-    exact hh.bijOn.mapsTo hx
+  have hhP' : ∀ x ∈ P', h x ∈ P ∪ Q :=
+    fun x hx => hHdomain.subset (hh.bijOn.mapsTo hx)
   have hA'Q : A' ⊆ Q := by
     rw [hA'def]
     rintro _ ⟨y, hy, rfl⟩
@@ -507,11 +530,8 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
     apply Subset.antisymm
     · rintro x ⟨hxG, hxc⟩
       have hmemAC : ∀ y ∈ D.domain, D y ∈ hD.singularSet.branchCarrier c → y ∈ A ∪ C :=
-        fun y hy hyc => by
-          rw [← hpre]
-          exact ⟨hy, hyc⟩
-      rw [hGdomain] at hxG
-      rcases hxG with hxP' | hxQ'
+        fun y hy hyc => hpre.subset ⟨hy, hyc⟩
+      rcases hGdomain.subset hxG with hxP' | hxQ'
       · rcases hhP' x hxP' with hxP | hxQ
         · have hm := hmemAC _ (hU₁D (hf₁.bijOn.mapsTo hxP))
             (by rw [← hGL x hxP' hxP]; exact hxc)
@@ -547,10 +567,10 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
           rw [hux] at hu
           exact Or.inr hu
     · rintro x (⟨hxP', hxPQ⟩ | ⟨hxP', hxQ'⟩)
-      · refine ⟨by rw [hGdomain]; exact Or.inl hxP', ?_⟩
+      · refine ⟨hGdomain.symm.subset (Or.inl hxP'), ?_⟩
         rw [mem_preimage, hGL x hxP' hxPQ.1]
         exact hAcar _ (by rw [← hf₁seam]; exact ⟨h x, hxPQ, rfl⟩)
-      · refine ⟨by rw [hGdomain]; exact Or.inr hxQ', ?_⟩
+      · refine ⟨hGdomain.symm.subset (Or.inr hxQ'), ?_⟩
         rw [mem_preimage, hGR x hxQ']
         exact hCcar _ (by rw [← hf₃seam]; exact ⟨x, ⟨hxP', hxQ'⟩, rfl⟩)
   have hJFc : IsClosed (P' ∩ h ⁻¹' (P ∩ Q)) :=
@@ -602,58 +622,45 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
     rw [← hdps, ← hGdps]
     exact ⟨⟨x, hx, y, hy, hne, rfl, hxy.symm⟩, hfigcyl hm⟩
   have hDG : ⇑D '' D.domain ⊆ ⇑G '' G.domain := by
-    rintro _ ⟨x, hx, rfl⟩
-    rw [← hdomains] at hx
-    rcases hx with (hx | hx) | hx
-    · rw [← hf₁.bijOn.image_eq] at hx
-      obtain ⟨u, hu, rfl⟩ := hx
-      have huH : u ∈ H.domain := by
-        rw [hHdomain]
-        exact Or.inl hu
-      obtain ⟨z, hz, rfl⟩ := hh.bijOn.surjOn huH
-      exact ⟨z, by rw [hGdomain]; exact Or.inl hz, hGL z hz hu⟩
-    · rw [← hf₂.bijOn.image_eq] at hx
-      obtain ⟨u, hu, rfl⟩ := hx
-      have huH : u ∈ H.domain := by
-        rw [hHdomain]
-        exact Or.inr hu
-      obtain ⟨z, hz, rfl⟩ := hh.bijOn.surjOn huH
-      exact ⟨z, by rw [hGdomain]; exact Or.inl hz, hGM z hz hu⟩
-    · rw [← hf₃.bijOn.image_eq] at hx
-      obtain ⟨z, hz, rfl⟩ := hx
-      exact ⟨z, by rw [hGdomain]; exact Or.inr hz, hGR z hz⟩
+    rintro y ⟨x, hx, hxy⟩
+    rcases hdomains.symm.subset hx with (hx | hx) | hx
+    · obtain ⟨u, hu, hux⟩ := hf₁.bijOn.surjOn hx
+      have huH : u ∈ H.domain := hHdomain.symm.subset (Or.inl hu)
+      obtain ⟨z, hz, hzu⟩ := hh.bijOn.surjOn huH
+      have hzP : h z ∈ P := hzu.symm ▸ hu
+      refine ⟨z, hGdomain.symm.subset (Or.inl hz), ?_⟩
+      exact (hGL z hz hzP).trans
+        ((congrArg (fun w => D (f₁ w)) hzu).trans ((congrArg D hux).trans hxy))
+    · obtain ⟨u, hu, hux⟩ := hf₂.bijOn.surjOn hx
+      have huH : u ∈ H.domain := hHdomain.symm.subset (Or.inr hu)
+      obtain ⟨z, hz, hzu⟩ := hh.bijOn.surjOn huH
+      have hzQ : h z ∈ Q := hzu.symm ▸ hu
+      refine ⟨z, hGdomain.symm.subset (Or.inl hz), ?_⟩
+      exact (hGM z hz hzQ).trans
+        ((congrArg (fun w => D (f₂ w)) hzu).trans ((congrArg D hux).trans hxy))
+    · obtain ⟨z, hz, hzx⟩ := hf₃.bijOn.surjOn hx
+      exact ⟨z, hGdomain.symm.subset (Or.inr hz),
+        (hGR z hz).trans ((congrArg D hzx).trans hxy)⟩
   have himageG : ∀ x ∈ G.domain, G x ∈ T.chart '' spliceCylinder →
-      G x ∈ T.chart '' crossingFigure := fun x hx hfx => by
-    rw [hfig]
-    exact ⟨hGim ⟨x, hx, rfl⟩, hfx⟩
-  have hsurjG : T.chart '' crossingFigure ⊆ ⇑G '' G.domain := by
-    rw [hfig]
-    exact inter_subset_left.trans hDG
+      G x ∈ T.chart '' crossingFigure := fun x hx hfx =>
+    hfig.symm.subset ⟨hGim ⟨x, hx, rfl⟩, hfx⟩
+  have hsurjG : T.chart '' crossingFigure ⊆ ⇑G '' G.domain :=
+    hfig.subset.trans (inter_subset_left.trans hDG)
   have hfrontG : ∀ x ∈ frontier G.domain, G x ∈ BdM := by
     intro x hx
-    have hm : G x ∈ ⇑D '' frontier D.domain := by
-      rw [← hGfr]
-      exact ⟨x, hx, rfl⟩
-    obtain ⟨y, hy, hyx⟩ := hm
-    rw [← hyx]
-    have hyB : y ∈ D.domain ∩ ⇑D ⁻¹' BdM := by
-      rw [hD.preimage_boundary_eq_frontier]
-      exact hy
-    exact hyB.2
+    obtain ⟨y, hy, hyx⟩ := hGfr.subset ⟨x, hx, rfl⟩
+    have hyB : y ∈ D.domain ∩ ⇑D ⁻¹' BdM :=
+      hD.preimage_boundary_eq_frontier.symm.subset hy
+    exact hyx ▸ hyB.2
   have hbdG : ∀ x ∈ G.domain, G x ∈ BdM → G x ∈ T.chart '' (crossingFigure \ spliceCore) →
       x ∈ frontier G.domain := by
     intro x hx hxB hxf
-    have hrange : G x ∈ Set.range D.boundary := by
-      rw [← hD.image_inter_boundary]
-      exact ⟨hGim ⟨x, hx, rfl⟩, hxB⟩
+    have hrange : G x ∈ Set.range D.boundary :=
+      hD.image_inter_boundary.subset ⟨hGim ⟨x, hx, rfl⟩, hxB⟩
     obtain ⟨⟨y, hy⟩, hyx⟩ := hrange
-    have hm : G x ∈ ⇑G '' frontier G.domain := by
-      rw [hGfr]
-      exact ⟨y, hy, hyx⟩
-    obtain ⟨x', hx', hx'x⟩ := hm
-    have hxx' := huniqG x' (G.frontier_subset_domain hx') x hx hx'x (by rw [hx'x]; exact hxf)
-    rw [← hxx']
-    exact hx'
+    obtain ⟨x', hx', hx'x⟩ := hGfr.symm.subset ⟨y, hy, hyx⟩
+    have hxx' := huniqG x' (G.frontier_subset_domain hx') x hx hx'x (hx'x.symm ▸ hxf)
+    exact hxx' ▸ hx'
   have hhuG : ∀ i, ∀ x ∈ G.domain, ∀ y ∈ G.domain, G x = G y →
       G x ∈ T.chart '' crossOpenSheetOf i → x = y := fun i x hx y hy hxy hm =>
     huniqG x hx y hy hxy (image_mono (crossOpenSheetOf_subset_sdiff i) hm)
@@ -663,17 +670,18 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
   have hVMc : IsClosed (P' ∩ h ⁻¹' Q) := hhc.preimage_isClosed_of_isClosed hP'c hQc
   have hLR : Disjoint (P' ∩ h ⁻¹' P) Q' :=
     disjoint_left.mpr fun x hxL hxR => disjoint_left.mp hA'P (hJSA' x ⟨hxL.1, hxR⟩) hxL.2
+  have hGcover : G.domain ⊆ (P' ∩ h ⁻¹' P) ∪ (P' ∩ h ⁻¹' Q) ∪ Q' := by
+    intro x hxG
+    rcases hGdomain.subset hxG with hx | hx
+    · rcases hhP' x hx with h1 | h2
+      · exact Or.inl (Or.inl ⟨hx, h1⟩)
+      · exact Or.inl (Or.inr ⟨hx, h2⟩)
+    · exact Or.inr hx
   have hplaceG : ∀ i, crossSeamPage T.chart G G.domain i ⊆ P' ∩ h ⁻¹' P ∨
       crossSeamPage T.chart G G.domain i ⊆ P' ∩ h ⁻¹' Q ∨
         crossSeamPage T.chart G G.domain i ⊆ Q' := fun i =>
     crossSeamPage_subset_of_three_closed hcc hci hGdom hGc hJG (hhuG i) (hsuG i) hVLc hVMc hQ'c
-      (by
-        rw [hGdomain]
-        rintro x (hx | hx)
-        · rcases hhP' x hx with h1 | h2
-          · exact Or.inl (Or.inl ⟨hx, h1⟩)
-          · exact Or.inl (Or.inr ⟨hx, h2⟩)
-        · exact Or.inr hx)
+      hGcover
       (fun x hx => Or.inl ⟨hx.1.1, hx.1.2, hx.2.2⟩) (fun x hx => Or.inr ⟨hx.1.1, hx.2⟩) hLR
   have hcorr : ∀ i, (crossSeamPage T.chart G G.domain i ⊆ P' ∩ h ⁻¹' P →
         crossSeamPage T.chart D D.domain i ⊆ U₁) ∧
@@ -684,7 +692,8 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
     obtain ⟨z, hzG, hzW⟩ := nonempty_inter_preimage_crossOpenSheetOf (hsuG i)
     have hzZ : z ∈ crossSeamPage T.chart G G.domain i := subset_closure ⟨hzG, hzW⟩
     have hPi : ∀ y ∈ D.domain, D y = G z → y ∈ D.domain ∩ ⇑D ⁻¹' (T.chart '' crossOpenSheetOf i) :=
-      fun y hy hyz => ⟨hy, by rw [mem_preimage, hyz]; exact hzW⟩
+      fun y hy hyz => ⟨hy, Eq.mpr
+        (congrArg (fun w : M => w ∈ T.chart '' crossOpenSheetOf i) hyz) hzW⟩
     refine ⟨fun hsub => ?_, fun hsub => ?_, fun hsub => ?_⟩
     · have hzL := hsub hzZ
       have hy := hf₁.bijOn.mapsTo hzL.2
@@ -695,8 +704,13 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
     · have hzR := hsub hzZ
       have hy := hf₃.bijOn.mapsTo hzR
       exact (hpick i _ (hPi _ (hU₃D hy) (hGR z hzR).symm)).2.2 hy
-  have hclassG := fun i => crossSeamPage_class hcc hci hGdom hGc hJG hJFc hJSc hJFS hinjF hinjS
-    hsurjF hsurjS (hhuG i) (hsuG i)
+  have hclassG : ∀ i : Fin 4,
+      (P' ∩ h ⁻¹' (P ∩ Q) ⊆ crossSeamPage T.chart G G.domain i ∧
+        Disjoint (P' ∩ Q') (crossSeamPage T.chart G G.domain i)) ∨
+      (P' ∩ Q' ⊆ crossSeamPage T.chart G G.domain i ∧
+        Disjoint (P' ∩ h ⁻¹' (P ∩ Q)) (crossSeamPage T.chart G G.domain i)) :=
+    fun i => crossSeamPage_class hcc hci hGdom hGc hJG hJFc hJSc hJFS hinjF hinjS
+      hsurjF hsurjS (hhuG i) (hsuG i)
   obtain ⟨zF, hzF, -⟩ := hsurjF ⟨_, hmidcore, rfl⟩
   obtain ⟨zS, hzS, -⟩ := hsurjS ⟨_, hmidcore, rfl⟩
   have hUU : ∀ i {V W : Set (EuclideanSpace ℝ (Fin 2))}, V ∩ W ⊆ A ∪ C →
@@ -791,41 +805,24 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
     have e32 : k + 3 + 2 = k + 1 := by
       have key : ∀ x : Fin 4, x + 3 + 2 = x + 1 := by decide
       exact key k
-    rcases hplA with ⟨hk, hk2⟩ | ⟨hk, hk2⟩ <;> rcases hplC with ⟨hk1, hk3⟩ | ⟨hk1, hk3⟩
-    · exact ⟨k, k + 1, Or.inl rfl, Or.inl rfl, hG1 k hk, hG4 (k + 1) hCk1 hk1,
-        hG3 (k + 2) hAk2 hk2, by rw [e12]; exact hG2 (k + 3) hk3⟩
-    · exact ⟨k, k + 3, Or.inl rfl, Or.inr rfl, hG1 k hk, hG4 (k + 3) hCk3 hk3,
-        hG3 (k + 2) hAk2 hk2, by rw [e32]; exact hG2 (k + 1) hk1⟩
-    · exact ⟨k + 2, k + 1, Or.inr rfl, Or.inl rfl, hG1 (k + 2) hk2, hG4 (k + 1) hCk1 hk1,
-        by rw [e22]; exact hG3 k hAk hk, by rw [e12]; exact hG2 (k + 3) hk3⟩
-    · exact ⟨k + 2, k + 3, Or.inr rfl, Or.inr rfl, hG1 (k + 2) hk2, hG4 (k + 3) hCk3 hk3,
-        by rw [e22]; exact hG3 k hAk hk, by rw [e32]; exact hG2 (k + 1) hk1⟩
-  have hJG' : G.domain ∩ ⇑G ⁻¹' (T.chart '' spliceCore) = (P' ∩ Q') ∪ (P' ∩ h ⁻¹' (P ∩ Q)) := by
-    rw [hJG, union_comm]
-  have hcases : ∀ k α γ : Fin 4, (α = k ∨ α = k + 2) → (γ = k + 1 ∨ γ = k + 3) →
-      (α = 0 ∧ γ = 3) ∨ (α = 3 ∧ γ = 0) ∨ (α = 1 ∧ γ = 2) ∨ (α = 2 ∧ γ = 1) ∨
-        (α = 0 ∧ γ = 1) ∨ (α = 1 ∧ γ = 0) ∨ (α = 2 ∧ γ = 3) ∨ (α = 3 ∧ γ = 2) := by decide
-  rcases hcases k α γ hα hγ with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
-      ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hchart hcc hci hJG hJFc hJSc hJFS
-      hinjF hinjS hsurjF hsurjS huniqG himageG hsurjG htubeBdM hfrontG hbdG hFα hFγ hSγ hSα)
-  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hchart hcc hci hJG hJFc hJSc hJFS
-      hinjF hinjS hsurjF hsurjS huniqG himageG hsurjG htubeBdM hfrontG hbdG hFγ hFα hSα hSγ)
-  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hchart hcc hci hJG' hJSc hJFc
-      hJFS.symm hinjS hinjF hsurjS hsurjF huniqG himageG hsurjG htubeBdM hfrontG hbdG hSγ hSα hFα
-      hFγ)
-  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hchart hcc hci hJG' hJSc hJFc
-      hJFS.symm hinjS hinjF hsurjS hsurjF huniqG himageG hsurjG htubeBdM hfrontG hbdG hSα hSγ hFγ
-      hFα)
-  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hchart hcc hci hJG hJFc hJSc
-      hJFS hinjF hinjS hsurjF hsurjS huniqG himageG hsurjG htubeBdM hfrontG hbdG hFγ hFα hSα hSγ)
-  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hchart hcc hci hJG hJFc hJSc
-      hJFS hinjF hinjS hsurjF hsurjS huniqG himageG hsurjG htubeBdM hfrontG hbdG hFα hFγ hSγ hSα)
-  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hchart hcc hci hJG' hJSc
-      hJFc hJFS.symm hinjS hinjF hsurjS hsurjF huniqG himageG hsurjG htubeBdM hfrontG hbdG hSγ hSα
-      hFα hFγ)
-  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hchart hcc hci hJG' hJSc
-      hJFc hJFS.symm hinjS hinjF hsurjS hsurjF huniqG himageG hsurjG htubeBdM hfrontG hbdG hSα hSγ
-      hFγ hFα)
+    obtain ⟨α, hα, hFα, hSα⟩ : ∃ α : Fin 4, (α = k ∨ α = k + 2) ∧
+        P' ∩ h ⁻¹' (P ∩ Q) ⊆ crossSeamPage T.chart G G.domain α ∧
+        P' ∩ Q' ⊆ crossSeamPage T.chart G G.domain (α + 2) := by
+      rcases hplA with ⟨hk, hk2⟩ | ⟨hk, hk2⟩
+      · exact ⟨k, Or.inl rfl, hG1 k hk, hG3 (k + 2) hAk2 hk2⟩
+      · exact ⟨k + 2, Or.inr rfl, hG1 (k + 2) hk2,
+          by rw [e22]; exact hG3 k hAk hk⟩
+    obtain ⟨γ, hγ, hFγ, hSγ⟩ : ∃ γ : Fin 4, (γ = k + 1 ∨ γ = k + 3) ∧
+        P' ∩ h ⁻¹' (P ∩ Q) ⊆ crossSeamPage T.chart G G.domain γ ∧
+        P' ∩ Q' ⊆ crossSeamPage T.chart G G.domain (γ + 2) := by
+      rcases hplC with ⟨hk1, hk3⟩ | ⟨hk1, hk3⟩
+      · exact ⟨k + 1, Or.inl rfl, hG4 (k + 1) hCk1 hk1,
+          by rw [e12]; exact hG2 (k + 3) hk3⟩
+      · exact ⟨k + 3, Or.inr rfl, hG4 (k + 3) hCk3 hk3,
+          by rw [e32]; exact hG2 (k + 1) hk1⟩
+    exact ⟨α, γ, hα, hγ, hFα, hFγ, hSα, hSγ⟩
+  exact nonempty_plCrossSeamReading_of_adjacent_pages hchart hcc hci hJG hJFc hJSc hJFS
+    hinjF hinjS hsurjF hsurjS huniqG himageG hsurjG htubeBdM hfrontG hbdG hα hγ
+    hFα hFγ hSα hSγ
 
 end DifferentialGeometry.Topology.PiecewiseLinear

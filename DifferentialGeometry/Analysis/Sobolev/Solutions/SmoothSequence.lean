@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
+
+@[expose] public section
 
 noncomputable section
 
 open MeasureTheory Set
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
@@ -57,7 +61,7 @@ theorem exists_weak_second_partial_integral_le
         (fun y : E => (fderiv ℝ (S.uSeq n) y) (EuclideanSpace.single i 1)) Ω'' ∧
       ∃ K : ℝ, 0 ≤ K ∧
         ∫ x in Ω'', g x ^ 2 ∂(volume : Measure E) ≤ K * S.dataBound := by
-  obtain ⟨C, hC_nn, h_eng⟩ := NirenbergCrossBounds.local_smooth_solution (d := d) B
+  obtain ⟨C, hC_nn, h_eng⟩ := Nirenberg.H2Regularity.local_smooth_solution (d := d) B
     hΩ'' hΩ''_compact_closure h_room
   intro i k n
   obtain ⟨g, hg_l2, hg_partial, Ω', hΩ'_open, _, _,

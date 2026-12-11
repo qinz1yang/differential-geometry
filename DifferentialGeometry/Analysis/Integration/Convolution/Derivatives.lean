@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+
+public section
 
 noncomputable section
 open MeasureTheory
@@ -20,14 +24,6 @@ theorem MeasureTheory.fderiv_convolution_right_apply
   rw [(hc.hasFDerivAt_convolution_right L hk hf x).fderiv]
   exact convolution_precompR_apply L hk (hc.fderiv 𝕜)
     (hf.continuous_fderiv (by norm_num)) x v
-
-theorem MeasureTheory.fderiv_convolution_left_apply [μ.IsNegInvariant]
-    (L : A →L[𝕜] B →L[𝕜] F) {k : E → A} {f : E → B}
-    (hc : HasCompactSupport k) (hk : ContDiff 𝕜 1 k) (hf : LocallyIntegrable f μ) (x v : E) :
-    fderiv 𝕜 (k ⋆[L, μ] f) x v =
-      ((fun y => fderiv 𝕜 k y v) ⋆[L, μ] f) x := by
-  simp +singlePass only [← convolution_flip]
-  exact fderiv_convolution_right_apply L.flip hf hc hk x v
 
 theorem MeasureTheory.fderiv_fderiv_convolution_right_apply
     (L : A →L[𝕜] B →L[𝕜] F) {k : E → A} {f : E → B}

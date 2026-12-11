@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import Mathlib.Combinatorics.Graph.Delete
-import DifferentialGeometry.External.Schoenflies.Graph.Walk
+module
+
+public import Mathlib.Combinatorics.Graph.Delete
+public import DifferentialGeometry.External.Schoenflies.Graph.Walk
+
+@[expose] public section
 
 /-!
 # Cycles, acyclicity and bridges

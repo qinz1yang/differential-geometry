@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
-import DifferentialGeometry.Topology.MetricSpace.ClosedBallDensity
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.ClosedBallDensity
+public import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
+
+public section
 
 set_option autoImplicit false
 
@@ -27,7 +31,6 @@ theorem closedBall_eq_segment_range_at_endpoint_of_isOpen
   · rintro z ⟨t, rfl⟩
     rw [mem_closedBall, hσ.dist_eq]
     simpa only [Subtype.dist_eq, Real.dist_eq, sub_zero, abs_of_nonneg t.property.1] using t.property.2
-
 
 theorem isometry_dist_from_endpoint_of_isOpen_segments
     (hsegments : ∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,

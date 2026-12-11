@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurfaceSplit
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurfaceSplit
+
+public section
 
 open Set Topology
 
@@ -15,7 +19,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_separating_nullTraceCount_eq_
     [d : DecidableEq E3] (X : Geometry.SimplicialComplex ℝ E3) [Finite X.faces]
     (hX : IsCombinatorialManifoldWithBoundary 2 X) (hXo : IsOrientable 2 X)
     {I H K R T O F : Set E3} (htrace : HasFiniteCollaredTrace X.space T)
-    (hT : IsPLTorus T) (h303 : Moise303) (hI : IsOpen I) (hIc : IsConnected I)
+    (hT : IsPLTorus T) (h303 : SeparationPreservingAnnularSplit) (hI : IsOpen I) (hIc : IsConnected I)
     (hHI : H ⊆ I) (hKI : K ⊆ I) (hHK : Disjoint H K)
     (hH : IsClosed (((↑) : I → E3) ⁻¹' H)) (hK : IsClosed (((↑) : I → E3) ⁻¹' K))
     (hCI : R ∪ (T ∪ X.space) ⊆ I) (hC : IsSeparatorIn I (R ∪ (T ∪ X.space)) H K)
@@ -38,7 +42,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_separating_nullTraceCount_eq_
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
   generalize hn : nullTraceCount X.space T = n
   induction n using Nat.strong_induction_on generalizing X with
-  | h n ih =>
+  | ind n ih =>
     by_cases hzero : n = 0
     · exact ⟨X, Set.toFinite X.faces, 0, hX, hXo, htrace, hC, hCI, ⟨rfl, rfl⟩,
         rfl, subset_rfl, hn.trans hzero, hboundary, subset_rfl, rfl, Nat.zero_le _, by simp⟩

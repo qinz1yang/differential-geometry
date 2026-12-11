@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Diameter
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Diameter
+
+public section
 
 noncomputable section
 
 open scoped ENNReal NNReal Topology
 
-namespace DifferentialGeometry.HorosphereProjection
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open AsymptoticRays (rayTo dist_rayTo_self)
-open Busemann (busemann horosphere)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.AsymptoticRays (rayTo dist_rayTo_self)
+open DifferentialGeometry.Busemann (busemann horosphere)
 
 variable {n : ℕ} {M : Type*} [PseudoEMetricSpace M]
 
@@ -40,14 +44,14 @@ theorem edist_le_add_of_ediam_horosphere_le
   (edist_le_ediam_horosphere_add_busemann_sub ξ p hp x y).trans (add_le_add hdiam hheight)
 
 theorem eventually_edist_le_of_busemann_eq
-    (hn : 1 ≤ n) (P : Subgroup (ProjectiveOrthogonalGroup.PO n 1)) (ξ : BoundaryH n) (c : ℝ)
-    (hhor : ∀ γ : P, (poBoundaryMulAction hn).smul (γ : ProjectiveOrthogonalGroup.PO n 1) ξ = ξ ∧
-      BusemannCocycle.poConfFactor hn (γ : ProjectiveOrthogonalGroup.PO n 1) ξ = 1)
+    (hn : 1 ≤ n) (P : Subgroup (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO n 1)) (ξ : BoundaryH n) (c : ℝ)
+    (hhor : ∀ γ : P, (poBoundaryMulAction hn).smul (γ : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO n 1) ξ = ξ ∧
+      Busemann.poConfFactor hn (γ : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO n 1) ξ = 1)
     (hcompact : IsCompact ((Quotient.mk
-      (@MulAction.orbitRel P (HUpper n) _ (EquivariantMap.subAction hn P))) '' horosphere ξ c))
+      (@MulAction.orbitRel P (HUpper n) _ (EquivariantMaps.subAction hn P))) '' horosphere ξ c))
     (p : HUpper n → M) {L : ℝ≥0} (hp : LipschitzWith L p)
-    (hinv : ∀ (γ : P) (x : HUpper n), p ((HyperbolicAction.poMulAction hn).smul
-      (γ : ProjectiveOrthogonalGroup.PO n 1) x) = p x)
+    (hinv : ∀ (γ : P) (x : HUpper n), p ((LorentzModel.poMulAction hn).smul
+      (γ : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO n 1) x) = p x)
     {D : ℝ≥0∞} (hD : 0 < D) :
     ∀ᶠ t : ℝ in Filter.atTop, ∀ x y : HUpper n, busemann ξ x = c - t →
       edist (p x) (p y) ≤ D + L * ENNReal.ofReal |busemann ξ y - busemann ξ x| := by
@@ -57,4 +61,4 @@ theorem eventually_edist_le_of_busemann_eq
   have hd : Metric.ediam (p '' horosphere ξ (busemann ξ x)) ≤ D := by rwa [hx]
   exact edist_le_add_of_ediam_horosphere_le ξ p hp x y hd le_rfl
 
-end DifferentialGeometry.HorosphereProjection
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere

@@ -1,5 +1,12 @@
-import DifferentialGeometry.Topology.Attachment.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import Mathlib.Analysis.Convolution
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+
+public section
 
 noncomputable section
 
@@ -7,7 +14,7 @@ namespace Homeomorph
 
 variable {ι : Type*} (X : ι → Type*) [∀ i, TopologicalSpace (X i)]
 
-noncomputable def sigmaSplitPair (i j : ι) (hij : i ≠ j) :
+@[expose] noncomputable def sigmaSplitPair (i j : ι) (hij : i ≠ j) :
     (Σ k, X k) ≃ₜ (X i ⊕ X j) ⊕ (Σ k : {k // k ≠ i ∧ k ≠ j}, X k.val) := by
   classical
   refine
@@ -146,10 +153,14 @@ def sigmaAdjunction (i j : V) (hij : i ≠ j) (l : A → X i) (r : A → X j) :
           | refl p => rfl
           | symm p q _ ih => exact ih.symm
           | trans p q r _ _ ih ih' => exact ih.trans ih'
-        | inr q => exact (Sum.inl_ne_inr (by simpa only [Sum.map_inl, Sum.map_inr] using hpq)).elim
+        | inr q =>
+          rw [Sum.map_inl, Sum.map_inr] at hpq
+          exact (Sum.inl_ne_inr hpq).elim
       | inr p =>
         cases q with
-        | inl q => exact (Sum.inr_ne_inl (by simpa only [Sum.map_inl, Sum.map_inr] using hpq)).elim
+        | inl q =>
+          rw [Sum.map_inl, Sum.map_inr] at hpq
+          exact (Sum.inr_ne_inl hpq).elim
         | inr q => exact congrArg (fun z => Quot.mk ρ (e.symm (Sum.inr z))) (Sum.inr.inj hpq)
     exact (by simpa only [e.symm_apply_apply] using hfiber (e x) (e y) h)
   have hGquotient : _root_.Topology.IsQuotientMap G :=
@@ -184,11 +195,9 @@ def sigmaAdjunction (i j : V) (hij : i ≠ j) (l : A → X i) (r : A → X j) :
   rw [sigmaSplitPair_mk_remaining]
   rfl
 
-
-
 variable {V : Type*} (X : Option V → Type*) [∀ v, TopologicalSpace (X v)]
 
-def sigmaOption : (Σ v, X v) ≃ₜ X none ⊕ (Σ v, X (some v)) where
+@[expose] def sigmaOption : (Σ v, X v) ≃ₜ X none ⊕ (Σ v, X (some v)) where
   toFun p := match p with
     | ⟨none, x⟩ => Sum.inl x
     | ⟨some v, x⟩ => Sum.inr ⟨v, x⟩
@@ -218,7 +227,7 @@ def sigmaOption : (Σ v, X v) ≃ₜ X none ⊕ (Σ v, X (some v)) where
 variable {I : Type*} {Y Z : I → Type*}
   [∀ i, TopologicalSpace (Y i)] [∀ i, TopologicalSpace (Z i)]
 
-def sigmaCongrRight (h : ∀ i, Y i ≃ₜ Z i) : (Σ i, Y i) ≃ₜ (Σ i, Z i) where
+@[expose] def sigmaCongrRight (h : ∀ i, Y i ≃ₜ Z i) : (Σ i, Y i) ≃ₜ (Σ i, Z i) where
   toEquiv := Equiv.sigmaCongrRight fun i => (h i).toEquiv
   continuous_toFun := Continuous.sigma_map fun i => (h i).continuous
   continuous_invFun := Continuous.sigma_map fun i => (h i).symm.continuous
@@ -229,7 +238,6 @@ def sigmaCongrRight (h : ∀ i, Y i ≃ₜ Z i) : (Σ i, Y i) ≃ₜ (Σ i, Z i)
 @[simp] theorem sigmaCongrRight_symm_apply (h : ∀ i, Y i ≃ₜ Z i) (i : I) (x : Z i) :
     (sigmaCongrRight h).symm ⟨i, x⟩ = ⟨i, (h i).symm x⟩ := rfl
 
-
 end Homeomorph
 
 namespace Homeomorph
@@ -238,7 +246,7 @@ universe u v
 
 variable {V : Type u} (X : V → Type v) [∀ i, TopologicalSpace (X i)]
 
-def sigmaSplit (i : V) :
+@[expose] def sigmaSplit (i : V) :
     (Σ v, X v) ≃ₜ X i ⊕ (Σ v : {v // v ≠ i}, X v.val) := by
   classical
   refine
@@ -335,13 +343,13 @@ def sigmaQuotient (i : V) (r : X i → X i → Prop) :
           | symm p q _ ih => exact ih.symm
           | trans p q z _ _ ih ih' => exact ih.trans ih'
         | inr q =>
-          exact (Sum.inl_ne_inr
-            (by simpa only [Sum.map_inl, Sum.map_inr] using hpq)).elim
+          rw [Sum.map_inl, Sum.map_inr] at hpq
+          exact (Sum.inl_ne_inr hpq).elim
       | inr p =>
         cases q with
         | inl q =>
-          exact (Sum.inr_ne_inl
-            (by simpa only [Sum.map_inl, Sum.map_inr] using hpq)).elim
+          rw [Sum.map_inl, Sum.map_inr] at hpq
+          exact (Sum.inr_ne_inl hpq).elim
         | inr q =>
           exact congrArg (fun z => Quot.mk ρ (e.symm (Sum.inr z))) (Sum.inr.inj hpq)
     simpa only [e.symm_apply_apply] using hfiber (e x) (e y) h

@@ -1,30 +1,19 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitNative
+module
 
-/-!
-# Sides and seam charts of the native mixed split system
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitNative
 
-Lane MS, tier MS4 (design `handoffs/20261004-design-ms-mixed-split.md` §3.3), continuing
-`MixedSplitNative`. The surviving seams are the seams `c ≠ j` of the fixed presentation. A side of
-such a seam is a port of a passive piece, read in the cut system `capCut`, unless it is a port of
-the host, in which case it is the unique port of the capped solid torus `D.solidOf` of that host
-circle (`capSide`, lane N2c's `cappedSide`). `recover` reads a port back as a side of the old
-presentation; it is injective and inverts `capSide` (`recover_capSide`), so `capSide` is a
-bijection onto all ports (`capSide_bijective`). The seam chart of `c` is the fixed seam read
-through the core (`capSeam`); on a passive side it reads the passive collar (Lane BA's seam
-formulas of `capCut`), on a host port the collar of the capped solid torus
-(`solid_collar_eq_fixed`), which gives `capSeam_neg` and `capSeam_pos` with the fixed matching.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} {S : σ.SplitData h}
@@ -88,7 +77,7 @@ theorem recover_capSide (c : CapSeam σ j) (β : Bool) :
   · rw [capSide_of_host D hC c hH]
     change (σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1
       (D.port (D.solidOf (σ.hostPortOf h hH)))).val = _
-    rw [D.port_solidOf (σ.hostPortOf_ne_hostSide c.2 hH), standardPort_hostPortOf]
+    rw [D.port_solidOf (σ.hostPortOf_ne_hostSide c.2 hH), hostPortOf, Equiv.apply_symm_apply]
   · rw [capSide_of_not_host D hC c hH]
     change (capTorus D hC).sideEquiv.symm ((capCut D hC).side c.1 β) = _
     change (capTorus D hC).sideEquiv.symm ((capTorus D hC).sideEquiv
@@ -110,7 +99,9 @@ theorem standardPort_port_ne_seamSide (t β : Bool) :
     exact σ.seamPiece_ne_hostPiece h hH
   rw [hβ] at hcβ
   have := (σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1).injective
-    (Subtype.ext (hcβ.trans (congrArg Subtype.val (σ.standardPort_hostSide h)).symm))
+    (Subtype.ext (hcβ.trans (congrArg Subtype.val (Equiv.apply_symm_apply
+      (σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1)
+      ⟨σ.seamSide j !b, σ.sidePiece_seamSide j !b⟩)).symm))
   exact D.port_ne t this
 
 theorem recover_injective : Injective (recover D hC) := by
@@ -170,4 +161,4 @@ theorem capSide_bijective : Bijective (uncurry (capSide D hC)) := by
     change recover D hC (capSide D hC ⟨c, hc⟩ β) = _
     rw [recover_capSide, hcβ]
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

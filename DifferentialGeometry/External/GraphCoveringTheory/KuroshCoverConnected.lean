@@ -1,8 +1,15 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
-import DifferentialGeometry.External.GraphCoveringTheory.KuroshCoverAction
-import DifferentialGeometry.External.GraphCoveringTheory.KuroshFreeFiber
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): Integration repairs 2026-11-07 (compiled): `simp` followed by `exact h` replaced by the equivalent `simpa using h`. See MODIFICATIONS.md. -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.GraphCoveringTheory.KuroshCoverAction
+public import DifferentialGeometry.External.GraphCoveringTheory.KuroshFreeFiber
+
+@[expose] public section
 
 -- Preserve the original standalone port elaboration setting.
 set_option autoImplicit true
@@ -28,13 +35,13 @@ theorem test_coverFreeFactorLoopPath {ι : Type v}
   let z : KuroshFreePart G H := x⁻¹
   obtain ⟨q, hq⟩ := test_coverFreePath_exists G H
     (a := rawBassSerreOrbitRoot G H)
-    (b := rawBassSerreOrbitRoot G H) z
+    (b := rawBassSerreOrbitRoot G H) z.asHom
   have hloop : coverPathFreeLoop G H q = x⁻¹ := by
     unfold coverPathFreeLoop
+    apply CategoryTheory.End.ext
     rw [coverQuotientTreePathHom_root]
     simp only [Groupoid.inv_eq_inv]
-    simp
-    exact hq
+    simpa using hq
   have hvalue : coverPathValue G H q =
       treeKuroshFreeInclusion G H x := by
     calc

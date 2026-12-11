@@ -1,16 +1,23 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergTest
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolevNorm
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.NormBounds
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Sobolev
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.NormBounds
+
+@[expose] public section
+
+section
 
 noncomputable section
 
 open Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -27,10 +34,157 @@ private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+private theorem ofReal_add_sum_mul {ι : Type*} [Fintype ι]
+    (a : ℝ) (b : ι → ℝ) (c : ℝ) (ha : 0 ≤ a) (hb : ∀ i, 0 ≤ b i) (hc : 0 ≤ c) :
+    ENNReal.ofReal (a * c) + ∑ i, ENNReal.ofReal (b i * c) =
+      ENNReal.ofReal ((a + ∑ i, b i) * c) := by
+  classical
+  rw [add_mul, Finset.sum_mul, ENNReal.ofReal_add (mul_nonneg ha hc)
+    (Finset.sum_nonneg fun i _ => mul_nonneg (hb i) hc),
+    ENNReal.ofReal_sum_of_nonneg (fun i _ => mul_nonneg (hb i) hc)]
+
+theorem exists_wkpNorm_chartInverse_H1ComplDirichletToLp_le
+    (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
+    (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
+    (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ u : H1ComplDirichlet q,
+      iteratedWeakSobolevNorm 1 2 (fun z => H1ComplDirichletToLp q u
+        ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))) Ω ≤
+        ENNReal.ofReal (C * ‖u‖) := by
+  let R := (chartRestrictionLp q α hΩ.measurableSet hΩc
+    (hΩs.trans (image_mono interior_subset)) 2).comp (H1ComplDirichletToLp q)
+  let D := dirichletLocalWeakPartialLp q α hΩ hΩc hΩs
+  refine ⟨‖R‖ + ∑ i, ‖D i‖, add_nonneg (norm_nonneg R)
+    (Finset.sum_nonneg fun i _ => norm_nonneg (D i)), ?_⟩
+  intro u
+  let v : EuStd → ℝ := fun z => H1ComplDirichletToLp q u
+    ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))
+  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse q α hΩ hΩc hΩs u
+  have heq : (R u : EuStd → ℝ) =ᵐ[volume.restrict Ω] v :=
+    chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
+      (hΩs.trans (image_mono interior_subset)) 2 (H1ComplDirichletToLp q u)
+  have hD (i : Fin (Module.finrank ℝ EuN)) : chosenWeakPartialOrZero 2 i v Ω =ᵐ[volume.restrict Ω]
+      (D i u : EuStd → ℝ) :=
+    DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ
+      (chosenWeakPartialOrZero_isWeakPartial_of_mem hv.memW1p i)
+      (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u)
+      ((chosenWeakPartialOrZero_memLp_of_mem hv.memW1p i).locallyIntegrable (by norm_num))
+      ((Lp.memLp _).locallyIntegrable (by norm_num))
+  have hzero : eLpNorm v 2 (volume.restrict Ω) ≤ ENNReal.ofReal (‖R‖ * ‖u‖) := by
+    rw [← eLpNorm_congr_ae heq, ← Lp.eNorm_def, ← ofReal_norm]
+    exact ENNReal.ofReal_le_ofReal (R.le_opNorm u)
+  have hpart (i : Fin (Module.finrank ℝ EuN)) :
+      eLpNorm (chosenWeakPartialOrZero 2 i v Ω) 2 (volume.restrict Ω) ≤
+        ENNReal.ofReal (‖D i‖ * ‖u‖) := by
+    rw [eLpNorm_congr_ae (hD i), ← Lp.eNorm_def, ← ofReal_norm]
+    exact ENNReal.ofReal_le_ofReal ((D i).le_opNorm u)
+  change iteratedWeakSobolevNorm 1 2 v Ω ≤ _
+  rw [wkpNorm_succ_eq_eLpNorm_add_sum_partial 0 2 Ω v]
+  simp only [wkpNorm_zero]
+  calc
+    _ ≤ ENNReal.ofReal (‖R‖ * ‖u‖) + ∑ i, ENNReal.ofReal (‖D i‖ * ‖u‖) :=
+      add_le_add hzero (Finset.sum_le_sum fun i _ => hpart i)
+    _ = ENNReal.ofReal ((‖R‖ + ∑ i, ‖D i‖) * ‖u‖) := by
+      exact ofReal_add_sum_mul ‖R‖ (fun i => ‖D i‖) ‖u‖
+        (norm_nonneg R) (fun i => norm_nonneg (D i)) (norm_nonneg u)
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
+end
+end
+
+section
+
+noncomputable section
+
+open Manifold MeasureTheory Set
+open scoped ContDiff ENNReal Manifold Topology
+
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+open DifferentialGeometry.Analysis.Sobolev.Chart
+open DifferentialGeometry.Analysis.Sobolev.Euclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
+open DifferentialGeometry.Analysis.Integration.Measure
+
+variable {n : ℕ} [NeZero n]
+variable {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanHalfSpace n) M]
+  [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
+  [T2Space M] [CompactSpace M]
+
+local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
+local notation "EuN" => EuclideanSpace ℝ (Fin n)
+local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
+
+private local instance : MeasurableSpace M := borel _
+private local instance : BorelSpace M := ⟨rfl⟩
+private local instance : MeasurableSpace EuStd :=
+  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
+
+theorem exists_h1ComplDirichlet_nirenbergTestFunction
+    (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
+    (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
+    (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
+    (u : H1ComplDirichlet q) {η : EuStd → ℝ}
+    (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
+    (k : Fin (Module.finrank ℝ EuN)) (h : ℝ)
+    (hηs : Metric.cthickening |h| (tsupport η) ⊆ Ω) :
+    let f := nirenbergTestFunction k h η (fun z => H1ComplDirichletToLp q u
+      ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)))
+    ∃ w : H1ComplDirichlet q,
+      (H1ComplDirichletToLp q w : M → ℝ) =ᵐ[Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q]
+        chartPullback I_hs α f ∧
+      ∀ i, (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i w : EuStd → ℝ)
+        =ᵐ[volume.restrict Ω] chosenWeakPartialOrZero 2 i f Ω := by
+  let v : EuStd → ℝ := fun z => H1ComplDirichletToLp q u
+    ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))
+  let f := nirenbergTestFunction k h η v
+  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse q α hΩ hΩc hΩs u
+  have hf : MemWkp 1 2 f Ω :=
+    (memWkp_nirenbergTestFunction_of_memWkp_local hΩ hv hη hηc k h hηs).mono_set
+      (by norm_num) hΩ (subset_univ _)
+  have hfs : tsupport f ⊆ Ω :=
+    (nirenbergTestFunction_tsupport_subset_cthickening k h η v).trans hηs
+  refine ⟨h1ComplDirichletChartPullback q α hΩ hΩc hΩs hf hfs,
+    h1ComplDirichletChartPullback_coeFn q α hΩ hΩc hΩs hf hfs, ?_⟩
+  intro i
+  exact dirichletLocalWeakPartialLp_h1ComplDirichletChartPullback_eq_ae q α hΩ hΩc hΩs hf hfs i
+    ((chosenWeakPartialOrZero_memLp_of_mem hf.memW1p i).locallyIntegrable (by norm_num))
+    (chosenWeakPartialOrZero_isWeakPartial_of_mem hf.memW1p i)
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
+end
+end
+
+noncomputable section
+
+open Manifold MeasureTheory Set
+open scoped ContDiff ENNReal Manifold Topology
+
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+open DifferentialGeometry.Analysis.Sobolev.Euclidean
+open DifferentialGeometry.Analysis.Integration.Measure
+
+variable {n : ℕ} [NeZero n]
+variable {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanHalfSpace n) M]
+  [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
+  [T2Space M] [CompactSpace M]
+
+local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
+local notation "EuN" => EuclideanSpace ℝ (Fin n)
+local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
+
+private local instance : MeasurableSpace M := borel _
+private local instance : BorelSpace M := ⟨rfl⟩
+private local instance : MeasurableSpace EuStd :=
+  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
+
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
-private def nirenbergTest
+def nirenbergTest
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -49,12 +203,12 @@ private theorem nirenbergTest_coeFn
   (hηs : Metric.cthickening |h| (tsupport η) ⊆ Ω)
      (u : H1ComplDirichlet (n := n) (M := M) q) :
     (H1ComplDirichletToLp q (nirenbergTest q α hΩ hΩc hΩs hη hηc k h hηs u) : M → ℝ)
-      =ᵐ[riemannianVolumeMeasure (I := I_hs) (M := M) q]
+      =ᵐ[Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q]
         chartPullback I_hs α (nirenbergTestFunction k h η (fun z => H1ComplDirichletToLp q u
           ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)))) :=
   (exists_h1ComplDirichlet_nirenbergTestFunction (n := n) (M := M) q α hΩ hΩc hΩs u hη hηc k h hηs).choose_spec.1
 
-private theorem nirenbergTest_add
+theorem nirenbergTest_add
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
   (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
   (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -88,7 +242,7 @@ private theorem nirenbergTest_add
   simp only [chartPullback]
   split_ifs <;> simp
 
-private theorem nirenbergTest_smul
+theorem nirenbergTest_smul
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
   (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
   (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -118,7 +272,7 @@ private theorem nirenbergTest_smul
   simp only [chartPullback]
   split_ifs <;> simp
 
-private def nirenbergTestLinear
+def nirenbergTestLinear
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
   (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
   (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -130,8 +284,7 @@ private def nirenbergTestLinear
   map_add' := nirenbergTest_add q α hΩ hΩc hΩs hη hηc k h hηs
   map_smul' := nirenbergTest_smul q α hΩ hΩc hΩs hη hηc k h hηs
 
-
-private theorem exists_norm_nirenbergTest_le
+theorem exists_norm_nirenbergTest_le
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -149,7 +302,7 @@ private theorem exists_norm_nirenbergTest_le
   let v : EuStd → ℝ := fun z => H1ComplDirichletToLp q u
     ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))
   let f := nirenbergTestFunction k h η v
-  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u
+  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse q α hΩ hΩc hΩs u
   have hroom := (Metric.cthickening_mono hh (tsupport η)).trans hηs
   have hf : MemWkp 1 2 f Ω :=
     (memWkp_nirenbergTestFunction_of_memWkp_local hΩ hv hη hηc k h hroom).mono_set
@@ -185,7 +338,6 @@ def dirichletNirenbergTest
     ((exists_norm_nirenbergTest_le q α hΩ hΩc hΩs hη hηc hηs).choose * |h⁻¹| ^ 2)
     (fun u => (exists_norm_nirenbergTest_le q α hΩ hΩc hΩs hη hηc hηs).choose_spec.2 k h le_rfl u)
 
-
 theorem dirichletNirenbergTest_coeFn
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -194,7 +346,7 @@ theorem dirichletNirenbergTest_coeFn
     (k : Fin (Module.finrank ℝ EuN)) (h : ℝ)
     (hηs : Metric.cthickening |h| (tsupport η) ⊆ Ω) (u : H1ComplDirichlet q) :
     (H1ComplDirichletToLp q (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hηs u) : M → ℝ)
-      =ᵐ[riemannianVolumeMeasure (I := I_hs) (M := M) q]
+      =ᵐ[Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q]
         chartPullback I_hs α (nirenbergTestFunction k h η (fun z => H1ComplDirichletToLp q u
           ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)))) :=
   nirenbergTest_coeFn q α hΩ hΩc hΩs hη hηc k h hηs u
@@ -269,11 +421,10 @@ theorem dirichletNirenbergTest_zero_h
   apply Lp.ext
   simp only [zero_apply, map_zero]
   filter_upwards [dirichletNirenbergTest_coeFn q α hΩ hΩc hΩs hη hηc k 0 hηs u,
-    Lp.coeFn_zero ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)] with x hx hz
+    Lp.coeFn_zero ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)] with x hx hz
   rw [hx, hz, nirenbergTestFunction_zero_h]
   simp only [chartPullback]
   split_ifs <;> rfl
-
 
 theorem dirichletNirenbergTest_compLpL_coeFn
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -286,11 +437,11 @@ theorem dirichletNirenbergTest_compLpL_coeFn
     ∀ᵐ t ∂μ,
       (H1ComplDirichletToLp q
         ((dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hηs).compLpL 2 μ u t) : M → ℝ)
-        =ᵐ[riemannianVolumeMeasure (I := I_hs) (M := M) q]
+        =ᵐ[Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q]
           chartPullback I_hs α (nirenbergTestFunction k h η (fun z => H1ComplDirichletToLp q (u t)
             ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)))) := by
   filter_upwards [(dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hηs).coeFn_compLpL u] with t ht
   rw [ht]
   exact dirichletNirenbergTest_coeFn q α hΩ hΩc hΩs hη hηc k h hηs (u t)
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

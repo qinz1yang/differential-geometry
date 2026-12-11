@@ -1,12 +1,12 @@
-import DifferentialGeometry.Bundle.TangentChart
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
-import DifferentialGeometry.Geometry.Geodesic.Reparametrization.Affine
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
 
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.PreconnectedPropagation
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+public import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness.Defs
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -16,15 +16,13 @@ open scoped Manifold Topology ContDiff
 open TangentBundle
   (chartFiberCoord chartFiberCoord_self_zero extChartAt_tangent_zero_apply_chartFiber)
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Variation
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Integral.Measure
+
+
+
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -38,71 +36,60 @@ variable [riemannianBundle : RiemannianBundle (fun (x : M) ↦ TangentSpace I x)
 section DiagExp
 
 omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-def diagExp
-    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-    [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g) :
-    TangentBundle I M → M × M :=
-  fun u => (u.proj, expMapIntrinsic (I := I) g hEnorm u.proj u.snd)
-
-omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 @[simp] theorem diagExp_apply
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (u : TangentBundle I M) :
-    diagExp (I := I) g hEnorm u =
-      (u.proj, expMapIntrinsic (I := I) g hEnorm u.proj u.snd) := rfl
+    Smoothness.diagExp (I := I) g hEnorm u =
+      (u.proj, Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm u.proj u.snd) := rfl
 
 omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 @[simp] theorem diagExp_fst
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (u : TangentBundle I M) :
-    (diagExp (I := I) g hEnorm u).1 = u.proj := rfl
+    (Smoothness.diagExp (I := I) g hEnorm u).1 = u.proj := rfl
 
 omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 @[simp] theorem diagExp_snd
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (u : TangentBundle I M) :
-    (diagExp (I := I) g hEnorm u).2 =
-      expMapIntrinsic (I := I) g hEnorm u.proj u.snd := rfl
+    (Smoothness.diagExp (I := I) g hEnorm u).2 =
+      Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm u.proj u.snd := rfl
 
 end DiagExp
 
 section JointVariationSmooth
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private def chartVelocityLift (α : M) (Γ : ℝ → M) : ℝ → TangentBundle I M :=
   fun s => (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).symm
     (chartCurve (I := I) α Γ s, deriv (chartCurve (I := I) α Γ) s)
 
 omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
     [ConnectedSpace M] in
 private theorem chartVelocityLift_isMIntegralCurveOn
-    [CompleteSpace E] [hT2 : T2Space (TangentBundle I M)]
+    [CompleteSpace E]
     (g : SmoothRiemannianMetric I M) (α : M) {Γ : ℝ → M} {O : Set ℝ}
     (hO_open : IsOpen O)
     (hΓ_cont : ContinuousOn Γ O)
@@ -111,21 +98,20 @@ private theorem chartVelocityLift_isMIntegralCurveOn
     IsMIntegralCurveOn (chartVelocityLift (I := I) α Γ)
       (geodesicVectorFieldChart (I := I) g α) O := by
   let _ := riemannianBundle
-  let _ := hT2
   classical
   apply IsMIntegralCurveAt.isMIntegralCurveOn
   intro s₀ hs₀
   set cphase : ℝ → E × E :=
     fun s => (chartCurve (I := I) α Γ s, deriv (chartCurve (I := I) α Γ) s) with hcphase_def
   have hΓ_s₀_source : Γ s₀ ∈ (chartAt H α).source := hsrc s₀ hs₀
-  have hev := chartPhase_eventually_of_geodesicOn (I := I) g α hO_open hs₀ hΓ_cont hsrc hgeo
+  have hev := Intrinsic.Geodesic.chartPhase_eventually_of_geodesicOn (I := I) g α hO_open hs₀ hΓ_cont hsrc hgeo
   have hcphase_s₀_interior : cphase s₀ ∈
       (interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) :=
     (hev.self_of_nhds).2
   have hL_s₀_source : (chartVelocityLift (I := I) α Γ s₀).proj ∈ (chartAt H α).source := by
     change ((extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).symm
       (cphase s₀)).proj ∈ _
-    exact chartAt_source_of_extChartAt_tangent_zero_symm (I := I) α hcphase_s₀_interior
+    exact ChartFlow.Orbit.chartAt_source_of_extChartAt_tangent_zero_symm (I := I) α hcphase_s₀_interior
   have hsmoothVF : ContMDiffAt I.tangent I.tangent.tangent 1
       (fun u : TangentBundle I M =>
         (⟨u, geodesicVectorFieldChart (I := I) g α u⟩ :
@@ -142,7 +128,7 @@ private theorem chartVelocityLift_isMIntegralCurveOn
   have hg_local_s₀_source : (g_local s₀).proj ∈ (chartAt H α).source := by
     rw [hg_local_s₀]; exact hL_s₀_source
   have hd_gloc :=
-    eventually_hasDerivAt_chartPhaseVF_at_zero_section (I := I)
+    ChartFlow.Orbit.eventually_hasDerivAt_chartPhaseVF_at_zero_section (I := I)
       (g := g) (α := α) (s₀ := s₀) (f := g_local) hg_local_s₀_source hg_local_int
   set c₁ : ℝ → E × E := fun s =>
     extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) (g_local s) with hc₁_def
@@ -156,12 +142,12 @@ private theorem chartVelocityLift_isMIntegralCurveOn
     rw [this, hg_local_s₀]
     change extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)
       ((extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).symm (cphase s₀)) = w₀
-    rw [extChartAt_tangent_zero_apply_symm (I := I) α hcphase_s₀_interior]
+    rw [ChartFlow.Orbit.extChartAt_tangent_zero_apply_symm (I := I) α hcphase_s₀_interior]
   have hd_c₂ : ∀ᶠ s in 𝓝 s₀,
-      HasDerivAt c₂ (chartPhaseVF (I := I) g α (c₂ s)) s ∧
+      HasDerivAt c₂ (Geodesic.Flow.chartPhaseVF (I := I) g α (c₂ s)) s ∧
       c₂ s ∈ (interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) := hev
   have hd_c₁ : ∀ᶠ s in 𝓝 s₀,
-      HasDerivAt c₁ (chartPhaseVF (I := I) g α (c₁ s)) s ∧
+      HasDerivAt c₁ (Geodesic.Flow.chartPhaseVF (I := I) g α (c₁ s)) s ∧
       c₁ s ∈ (interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) := by
     have hπ_cont : Continuous (Bundle.TotalSpace.proj : TangentBundle I M → M) :=
       FiberBundle.continuous_proj E (TangentSpace I)
@@ -178,10 +164,10 @@ private theorem chartVelocityLift_isMIntegralCurveOn
     have h_extsrc : (g_local s).proj ∈ (extChartAt I α).source := by
       rw [extChartAt_source]; exact hs_source
     exact
-      Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+      DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
       (I := I) α ((extChartAt I α).map_source h_extsrc)
   have hc_eq : c₁ =ᶠ[𝓝 s₀] c₂ :=
-    chartPhaseVF_orbit_uniqueness_at (I := I) (g := g) (q := α)
+    Intrinsic.Geodesic.chartPhaseVF_orbit_uniqueness_at (I := I) (g := g) (q := α)
       (c₁ := c₁) (c₂ := c₂) (z₀ := w₀) (t := s₀) hw₀_interior hc₁_zero hc₂_zero hd_c₁ hd_c₂
   have hgloc_proj_source_nhds : ∀ᶠ s in 𝓝 s₀, (g_local s).proj ∈ (chartAt H α).source := by
     have hπ_cont : Continuous (Bundle.TotalSpace.proj : TangentBundle I M → M) :=
@@ -193,7 +179,7 @@ private theorem chartVelocityLift_isMIntegralCurveOn
     filter_upwards [hc_eq, hgloc_proj_source_nhds] with s hs_c hs_source
     have hgloc_chsrc : g_local s ∈
         (chartAt (ModelProd H E) (⟨α, (0 : E)⟩ : TangentBundle I M)).source :=
-      (mem_chartAt_modelProd_zero_source_iff (I := I) α (g_local s)).mpr hs_source
+      (ChartFlow.Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) α (g_local s)).mpr hs_source
     have hgloc_extsrc : g_local s ∈
         (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).source := by
       rw [extChartAt_source]; exact hgloc_chsrc
@@ -215,8 +201,8 @@ private theorem chartVelocityLift_isMIntegralCurveOn
   exact hx.symm
 
 omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)] in
@@ -232,26 +218,26 @@ private theorem chartVelocityLift_proj
     have hΓ_target : extChartAt I α (Γ s) ∈ (extChartAt I α).target :=
       (extChartAt I α).map_source hext_source
     change chartCurve (I := I) α Γ s ∈ _
-    rw [chartCurve_def]
+    rw [ParallelTransport.chartCurve_def]
     exact
-      Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+      DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
       (I := I) α hΓ_target
   change ((extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).symm
     (chartCurve (I := I) α Γ s, deriv (chartCurve (I := I) α Γ) s)).proj = Γ s
-  rw [extChartAt_tangent_zero_symm_proj (I := I) α hmem]
+  rw [ChartFlow.Orbit.extChartAt_tangent_zero_symm_proj (I := I) α hmem]
   change (extChartAt I α).symm (chartCurve (I := I) α Γ s) = Γ s
-  rw [chartCurve_def, (extChartAt I α).left_inv hext_source]
+  rw [ParallelTransport.chartCurve_def, (extChartAt I α).left_inv hext_source]
 
 omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 theorem expMapIntrinsic_eq_chartFlow_proj_residual
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (α : M) (n : ℕ)
     (Φ : (E × E) × ℝ → E × E) (ρ T t' : ℝ)
     (hΦ : 0 < ρ ∧ 0 < T ∧ t' ∈ Set.Ioo (-T) T ∧ 0 < t' ∧
@@ -263,7 +249,7 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
       (∀ z ∈ Metric.ball ((extChartAt I α α, (0 : E)) : E × E) ρ,
         ∀ s ∈ Set.Ioo (-T) T,
         HasDerivAt (fun s' : ℝ => Φ ((z, s') : (E × E) × ℝ))
-          (chartPhaseVF (I := I) g α (Φ ((z, s) : (E × E) × ℝ))) s) ∧
+          (Geodesic.Flow.chartPhaseVF (I := I) g α (Φ ((z, s) : (E × E) × ℝ))) s) ∧
       (∀ z ∈ Metric.ball ((extChartAt I α α, (0 : E)) : E × E) ρ,
         ∀ s ∈ Set.Icc (-T) T,
         Φ ((z, s) : (E × E) × ℝ) ∈
@@ -273,7 +259,7 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
         chartFiberCoord (I := I) α
           (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) q (t'⁻¹ • w))) : E × E)
       ∈ Metric.ball ((extChartAt I α α, (0 : E)) : E × E) ρ) :
-    expMapIntrinsic (I := I) g hEnorm q w =
+    Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm q w =
       (extChartAt I α).symm
         (Φ (((extChartAt I α q,
             chartFiberCoord (I := I) α
@@ -289,7 +275,7 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
   have hz₀_initial : Φ ((z₀, (0 : ℝ)) : (E × E) × ℝ) = z₀ := hΦ_initial z₀ hz₀_ball
   have hz₀_ode : ∀ s ∈ Set.Ioo (-T) T,
       HasDerivAt (fun s' : ℝ => Φ ((z₀, s') : (E × E) × ℝ))
-        (chartPhaseVF (I := I) g α (Φ ((z₀, s) : (E × E) × ℝ))) s := hΦ_ode z₀ hz₀_ball
+        (Geodesic.Flow.chartPhaseVF (I := I) g α (Φ ((z₀, s) : (E × E) × ℝ))) s := hΦ_ode z₀ hz₀_ball
   have hz₀_target : ∀ s ∈ Set.Icc (-T) T,
       Φ ((z₀, s) : (E × E) × ℝ) ∈
         (interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) := hΦ_target z₀ hz₀_ball
@@ -305,7 +291,7 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
     rw [extChartAt_tangent_zero_apply_chartFiber (I := I) α hQq_proj]
   have hQq_chsrc : (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) q vq) ∈
       (chartAt (ModelProd H E) (⟨α, (0 : E)⟩ : TangentBundle I M)).source :=
-    (mem_chartAt_modelProd_zero_source_iff (I := I) α _).mpr hQq_proj
+    (ChartFlow.Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) α _).mpr hQq_proj
   have hQq_extsrc : (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) q vq) ∈
       (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).source := by
     rw [extChartAt_source]; exact hQq_chsrc
@@ -317,12 +303,12 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
   have hF_proj_source : ∀ s ∈ Set.Icc (-T) T, (F s).proj ∈ (chartAt H α).source := by
     intro s hs
     rw [hF_def]; simp only
-    exact chartAt_source_of_extChartAt_tangent_zero_symm (I := I) α (hz₀_target s hs)
+    exact ChartFlow.Orbit.chartAt_source_of_extChartAt_tangent_zero_symm (I := I) α (hz₀_target s hs)
   have hF_proj_eq : ∀ s ∈ Set.Icc (-T) T,
       (F s).proj = (extChartAt I α).symm (Φ ((z₀, s) : (E × E) × ℝ)).1 := by
     intro s hs
     rw [hF_def]; simp only
-    exact extChartAt_tangent_zero_symm_proj (I := I) α (hz₀_target s hs)
+    exact ChartFlow.Orbit.extChartAt_tangent_zero_symm_proj (I := I) α (hz₀_target s hs)
   have hF_intAt : ∀ s₀ ∈ Set.Ioo (-T) T,
       IsMIntegralCurveAt F (geodesicVectorFieldChart (I := I) g α) s₀ := by
     intro s₀ hs₀
@@ -342,7 +328,7 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
     have hg_local_s₀_source : (g_local s₀).proj ∈ (chartAt H α).source := by
       rw [hg_local_s₀]; exact hFs₀_source
     have hd_gloc :=
-      eventually_hasDerivAt_chartPhaseVF_at_zero_section (I := I)
+      ChartFlow.Orbit.eventually_hasDerivAt_chartPhaseVF_at_zero_section (I := I)
         (g := g) (α := α) (s₀ := s₀) (f := g_local) hg_local_s₀_source hg_local_int
     set c₁ : ℝ → E × E := fun τ : ℝ =>
       extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M) (g_local (s₀ + τ)) with hc₁_def
@@ -357,9 +343,9 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
         Φ ((z₀, s₀) : (E × E) × ℝ)
       rw [add_zero, hg_local_s₀, hF_def]
       simp only
-      exact extChartAt_tangent_zero_apply_symm (I := I) α hw₀_interior
+      exact ChartFlow.Orbit.extChartAt_tangent_zero_apply_symm (I := I) α hw₀_interior
     have hd_c₂ : ∀ᶠ τ in 𝓝 (0 : ℝ),
-        HasDerivAt c₂ (chartPhaseVF (I := I) g α (c₂ τ)) τ ∧
+        HasDerivAt c₂ (Geodesic.Flow.chartPhaseVF (I := I) g α (c₂ τ)) τ ∧
         c₂ τ ∈ (interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) := by
       have hshift_tendsto : Tendsto (fun τ : ℝ => s₀ + τ) (𝓝 0) (𝓝 s₀) := by
         have : Tendsto (fun τ : ℝ => s₀ + τ) (𝓝 0) (𝓝 (s₀ + 0)) :=
@@ -380,7 +366,7 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
       filter_upwards with z
       simp only [hc₂_def, Function.comp_apply]
     have hd_c₁ : ∀ᶠ τ in 𝓝 (0 : ℝ),
-        HasDerivAt c₁ (chartPhaseVF (I := I) g α (c₁ τ)) τ ∧
+        HasDerivAt c₁ (Geodesic.Flow.chartPhaseVF (I := I) g α (c₁ τ)) τ ∧
         c₁ τ ∈ (interior (extChartAt I α).target) ×ˢ (Set.univ : Set E) := by
       have hπ_cont : Continuous (Bundle.TotalSpace.proj : TangentBundle I M → M) :=
         FiberBundle.continuous_proj E (TangentSpace I)
@@ -408,7 +394,7 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
         have h_extsrc : (g_local (s₀ + τ)).proj ∈ (extChartAt I α).source := by
           rw [extChartAt_source]; exact hτ
         exact
-          Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+          DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
           (I := I) α ((extChartAt I α).map_source h_extsrc)
       have hshift_tendsto : Tendsto (fun τ : ℝ => s₀ + τ) (𝓝 0) (𝓝 s₀) := by
         have : Tendsto (fun τ : ℝ => s₀ + τ) (𝓝 0) (𝓝 (s₀ + 0)) :=
@@ -425,7 +411,7 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
       filter_upwards with z
       simp only [hc₁_def, Function.comp_apply]
     have hc_eq : c₁ =ᶠ[𝓝 (0 : ℝ)] c₂ :=
-      chartPhaseVF_orbit_uniqueness (I := I) (g := g) (α := α)
+      ChartFlow.Orbit.chartPhaseVF_orbit_uniqueness (I := I) (g := g) (α := α)
         (c₁ := c₁) (c₂ := c₂) (z₀ := w₀) hw₀_interior hc₁_zero hc₂_zero hd_c₁ hd_c₂
     have hπ_cont : Continuous (Bundle.TotalSpace.proj : TangentBundle I M → M) :=
       FiberBundle.continuous_proj E (TangentSpace I)
@@ -452,7 +438,7 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
         rw [← h₁, hs_c, h₂]
       have hgloc_chsrc : g_local s ∈
           (chartAt (ModelProd H E) (⟨α, (0 : E)⟩ : TangentBundle I M)).source :=
-        (mem_chartAt_modelProd_zero_source_iff (I := I) α (g_local s)).mpr hs_source
+        (ChartFlow.Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) α (g_local s)).mpr hs_source
       have hgloc_extsrc : g_local s ∈
           (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).source := by
         rw [extChartAt_source]; exact hgloc_chsrc
@@ -483,10 +469,10 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
     have hGeoAt : IsGeodesicAt (I := I) g γF s :=
       ⟨α, F, fun _ => rfl, hF_proj_source s hs_Icc, hF_at⟩
     exact hGeoAt.hasGeodesicEquationAt (I := I) g
-  set Γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm q vq with hΓ_def
-  have hΓ_geo : IsGeodesic (I := I) g Γ := intrinsicGeodesic_isGeodesic (I := I) g hEnorm q vq
-  have hΓ_cont : Continuous Γ := intrinsicGeodesic_continuous (I := I) g hEnorm q vq
-  have hΓ0 : Γ 0 = q := intrinsicGeodesic_zero (I := I) g hEnorm q vq
+  set Γ : ℝ → M := Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm q vq with hΓ_def
+  have hΓ_geo : IsGeodesic (I := I) g Γ := Intrinsic.Geodesic.intrinsicGeodesic_isGeodesic (I := I) g hEnorm q vq
+  have hΓ_cont : Continuous Γ := Intrinsic.Geodesic.intrinsicGeodesic_continuous (I := I) g hEnorm q vq
+  have hΓ0 : Γ 0 = q := Intrinsic.Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm q vq
   set S_Γ : Set ℝ :=
     Set.Ioo (-T) T ∩ (Γ ⁻¹' (chartAt H α).source) with hS_def
   have hS_open : IsOpen S_Γ := by
@@ -510,18 +496,18 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
     chartVelocityLift_isMIntegralCurveOn (I := I) g α hS_open hΓ_cont.continuousOn
       hΓ_source_S hΓ_geo_S
   have hΓ_mdiff0 : MDifferentiableAt 𝓘(ℝ, ℝ) I Γ 0 :=
-    ((intrinsicGeodesic_contMDiffOn (I := I) g hEnorm q vq).contMDiffAt
+    ((Intrinsic.Geodesic.intrinsicGeodesic_contMDiffOn (I := I) g hEnorm q vq).contMDiffAt
       (Filter.univ_mem)).mdifferentiableAt (by norm_num)
   have hΓv : (mfderiv 𝓘(ℝ, ℝ) I Γ 0 (1 : ℝ) : E) = (vq : E) :=
-    intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm q vq
+    Intrinsic.Geodesic.intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm q vq
   have hLΓ0 : chartVelocityLift (I := I) α Γ 0 = (⟨q, vq⟩ : TangentBundle I M) := by
     have hcc_comp : chartCurve (I := I) α Γ = (extChartAt I α) ∘ Γ := by
-      funext s; rw [chartCurve_def]; rfl
+      funext s; rw [ParallelTransport.chartCurve_def]; rfl
     have hderiv_fderiv : deriv (chartCurve (I := I) α Γ) 0
         = (fderiv ℝ ((extChartAt I α) ∘ Γ) 0 : ℝ →L[ℝ] E) (1 : ℝ) := by
       rw [hcc_comp]
       exact (fderiv_apply_one_eq_deriv (f := (extChartAt I α) ∘ Γ) (x := (0 : ℝ))).symm
-    have hbridge := MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+    have hbridge := ParallelTransport.Derivative.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
       (I := I) (γ := Γ) (t := 0) hΓ_mdiff0 α (by rw [hΓ0]; exact hq)
     rw [hΓ0] at hbridge
     have hderiv0 : deriv (chartCurve (I := I) α Γ) 0 =
@@ -536,7 +522,7 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
       rw [Trivialization.continuousLinearMapAt_apply]
       rw [(trivializationAt E (TangentSpace I) α).coe_linearMapAt_of_mem hq_base]
     have hcc0 : chartCurve (I := I) α Γ 0 = extChartAt I α q := by
-      rw [chartCurve_def, hΓ0]
+      rw [ParallelTransport.chartCurve_def, hΓ0]
     have hQq_eq :
         extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)
             (⟨q, vq⟩ : TangentBundle I M) =
@@ -545,7 +531,7 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
     have hQq_extsrc : (⟨q, vq⟩ : TangentBundle I M) ∈
         (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).source := by
       rw [extChartAt_source]
-      exact (mem_chartAt_modelProd_zero_source_iff (I := I) α _).mpr hq
+      exact (ChartFlow.Coordinates.mem_chartAt_modelProd_zero_source_iff (I := I) α _).mpr hq
     change (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).symm
       (chartCurve (I := I) α Γ 0, deriv (chartCurve (I := I) α Γ) 0) = _
     rw [← hQq_eq]
@@ -559,7 +545,7 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
     have hF_source_J₀ : ∀ s ∈ J₀, (F s).proj ∈ (chartAt H α).source :=
       fun s hs => hF_proj_source s (Set.Ioo_subset_Icc_self (hJ₀_sub_Ioo hs))
     have h0_eq : F 0 = chartVelocityLift (I := I) α Γ 0 := by rw [hF0, hLΓ0]
-    exact isMIntegralCurveOn_eq_of_isPreconnected (I := I) (g := g) (p := α)
+    exact ChartFlow.Orbit.isMIntegralCurveOn_eq_of_isPreconnected (I := I) (g := g) (p := α)
       (f₁ := F) (f₂ := chartVelocityLift (I := I) α Γ)
       hJ₀_open hJ₀_conn h0_J₀ hF_on_J₀ hL_on_J₀ hF_source_J₀ h0_eq
   have hγF_eq_Γ : ∀ s ∈ J₀, γF s = Γ s := by
@@ -635,32 +621,23 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
   have ht'_ne : t' ≠ 0 := ne_of_gt ht'_pos
   have hw_eq : w = t' • vq := by
     rw [hvq_def, smul_smul, mul_inv_cancel₀ ht'_ne, one_smul]
-  have hΓt'_chain : Γ t' = expMapIntrinsic (I := I) g hEnorm q w := by
+  have hΓt'_chain : Γ t' = Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm q w := by
     rw [hΓ_def]
-    rw [show expMapIntrinsic (I := I) g hEnorm q w =
-      intrinsicGeodesic (I := I) g hEnorm q w 1 from rfl]
-    rw [hw_eq, intrinsicGeodesic_smul (I := I) g hEnorm q vq t']
+    rw [show Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm q w =
+      Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm q w 1 from rfl]
+    rw [hw_eq, Intrinsic.Geodesic.intrinsicGeodesic_smul (I := I) g hEnorm q vq t']
   rw [← hΓt'_chain, ← hFt'_Γ, hFt'_orbit, hz₀_def]
 
 end JointVariationSmooth
 
 section CoordMap
 
-def chartFlowVelocityCoordMap
-    (α : M) (γ : ℝ → M) (V₀ : ℝ → TangentBundle I M) (c : ℝ) :
-    ℝ × ℝ → E × E :=
-  fun p =>
-    (extChartAt I α (γ p.2),
-      chartFiberCoord (I := I) α
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ p.2)
-          ((p.1 / c) • (V₀ p.2).snd)))
-
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)] in
 @[simp] lemma chartFlowVelocityCoordMap_apply
     (α : M) (γ : ℝ → M) (V₀ : ℝ → TangentBundle I M) (c : ℝ) (p : ℝ × ℝ) :
-    chartFlowVelocityCoordMap (I := I) α γ V₀ c p =
+    Smoothness.chartFlowVelocityCoordMap (I := I) α γ V₀ c p =
       (extChartAt I α (γ p.2),
         chartFiberCoord (I := I) α
           (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ p.2)
@@ -685,7 +662,7 @@ private lemma rescaledSection_fiberCoord_contMDiffAt
   have hcoord0 : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) ∞
       (fun p : ℝ × ℝ =>
         (trivializationAt E (TangentSpace I) (V₀ p₀.2).proj (V₀ p.2)).2) p₀ :=
-    (Bundle.contMDiffAt_totalSpace.mp hbase).2
+    (Bundle.contMDiffAt_totalSpace_iff.mp hbase).2
   have hbp : (V₀ p₀.2).proj = γ p₀.2 := hproj p₀.2
   rw [hbp] at hcoord0
   have hcoeff : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
@@ -718,7 +695,7 @@ private lemma chartFlowVelocityCoordMap_contMDiffAt
     (hV₀ : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞ V₀)
     (hproj : ∀ t, (V₀ t).proj = γ t) (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (s₀ t₀ : ℝ) :
     ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E × E) ∞
-      (chartFlowVelocityCoordMap (I := I) (γ t₀) γ V₀ c) (s₀, t₀) := by
+      (Smoothness.chartFlowVelocityCoordMap (I := I) (γ t₀) γ V₀ c) (s₀, t₀) := by
   classical
   have hfst : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) ∞
       (fun p : ℝ × ℝ => extChartAt I (γ t₀) (γ p.2)) (s₀, t₀) := by
@@ -741,15 +718,15 @@ end CoordMap
 
 section Headline
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 theorem expMapIntrinsic_variation_contMDiff
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (γ : ℝ → M) (V₀ : ℝ → TangentBundle I M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
     (hV₀ : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞ V₀)
@@ -765,24 +742,24 @@ theorem expMapIntrinsic_variation_contMDiff
       (∀ z ∈ Metric.ball ((extChartAt I (γ t₀) (γ t₀), (0 : E)) : E × E) ρ,
         ∀ s ∈ Set.Ioo (-T) T,
         HasDerivAt (fun s' : ℝ => Φ ((z, s') : (E × E) × ℝ))
-          (chartPhaseVF (I := I) g (γ t₀) (Φ ((z, s) : (E × E) × ℝ))) s) ∧
+          (Geodesic.Flow.chartPhaseVF (I := I) g (γ t₀) (Φ ((z, s) : (E × E) × ℝ))) s) ∧
       (∀ z ∈ Metric.ball ((extChartAt I (γ t₀) (γ t₀), (0 : E)) : E × E) ρ,
         ∀ s ∈ Set.Icc (-T) T,
         Φ ((z, s) : (E × E) × ℝ) ∈
           (interior (extChartAt I (γ t₀)).target) ×ˢ (Set.univ : Set E)))
     (hsmall : ∀ᶠ p in 𝓝 (s₀, t₀),
       γ p.2 ∈ (chartAt H (γ t₀)).source ∧
-        chartFlowVelocityCoordMap (I := I) (γ t₀) γ V₀ t' p ∈
+        Smoothness.chartFlowVelocityCoordMap (I := I) (γ t₀) γ V₀ t' p ∈
           Metric.ball ((extChartAt I (γ t₀) (γ t₀), (0 : E)) : E × E) ρ) :
     ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I (n : ℕ∞)
       (fun p : ℝ × ℝ =>
-        expMapIntrinsic (I := I) g hEnorm (γ p.2)
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm (γ p.2)
           ((p.1 • (V₀ p.2).snd : E) : TangentSpace I (γ p.2))) (s₀, t₀) := by
   classical
   set α : M := γ t₀ with hα_def
   obtain ⟨hρ_pos, hT_pos, ht'_Ioo, ht'_pos, hG_cd, hΦ_initial, hΦ_ode, hΦ_target⟩ := hΦ
   set G : E × E → E := fun z => (Φ ((z, t') : (E × E) × ℝ)).1 with hG_def
-  set Ψ : ℝ × ℝ → E × E := chartFlowVelocityCoordMap (I := I) α γ V₀ t' with hΨ_def
+  set Ψ : ℝ × ℝ → E × E := Smoothness.chartFlowVelocityCoordMap (I := I) α γ V₀ t' with hΨ_def
   have hΨ_cd : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E × E) (∞ : WithTop ℕ∞) Ψ (s₀, t₀) := by
     rw [hΨ_def]
     exact chartFlowVelocityCoordMap_contMDiffAt (I := I) γ V₀ t' hV₀ hproj hγ s₀ t₀
@@ -837,15 +814,15 @@ theorem expMapIntrinsic_variation_contMDiff
     = (extChartAt I α).symm (G (Ψ p))
   rw [hG_def, hΨ_def, chartFlowVelocityCoordMap_apply, hsmul_eq]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 theorem expMapIntrinsic_variation_contMDiffAt
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (γ : ℝ → M) (V₀ : ℝ → TangentBundle I M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
     (hV₀ : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞ V₀)
@@ -854,23 +831,23 @@ theorem expMapIntrinsic_variation_contMDiffAt
     ∃ (ρ t' : ℝ), 0 < ρ ∧ 0 < t' ∧
       ((∀ᶠ p in 𝓝 (s₀, t₀),
         γ p.2 ∈ (chartAt H (γ t₀)).source ∧
-          chartFlowVelocityCoordMap (I := I) (γ t₀) γ V₀ t' p ∈
+          Smoothness.chartFlowVelocityCoordMap (I := I) (γ t₀) γ V₀ t' p ∈
             Metric.ball ((extChartAt I (γ t₀) (γ t₀), (0 : E)) : E × E) ρ) →
       ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I (n : ℕ∞)
         (fun p : ℝ × ℝ =>
-          expMapIntrinsic (I := I) g hEnorm (γ p.2)
+          Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm (γ p.2)
             ((p.1 • (V₀ p.2).snd : E) : TangentSpace I (γ p.2))) (s₀, t₀)) := by
   classical
   obtain ⟨Φ, ρ, T, t', hρ_pos, hT_pos, ht'_Ioo, ht'_pos, hG_cd, hΦ_initial, hΦ_ode,
     hΦ_target, _hΦ_cd⟩ :=
-    exists_chartExp_jointContDiffOn_nat (I := I) g (γ t₀) n
+    Smoothness.AwayFromZero.exists_chartExp_jointContDiffOn_nat (I := I) g (γ t₀) n
   refine ⟨ρ, t', hρ_pos, ht'_pos, fun hsmall => ?_⟩
   exact expMapIntrinsic_variation_contMDiff (I := I) g hEnorm γ V₀ hγ hV₀ hproj n
     s₀ t₀ Φ ρ T t'
     ⟨hρ_pos, hT_pos, ht'_Ioo, ht'_pos, hG_cd, hΦ_initial, hΦ_ode, hΦ_target⟩ hsmall
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   riemannianBundle in
@@ -883,13 +860,13 @@ theorem expMapIntrinsic_variation_smallField_phaseBall
     ∃ δ > 0, ∀ s₀ ∈ Metric.ball (0 : ℝ) δ,
       ∀ᶠ p in 𝓝 (s₀, t₀),
         γ p.2 ∈ (chartAt H (γ t₀)).source ∧
-          chartFlowVelocityCoordMap (I := I) (γ t₀) γ V₀ t' p ∈
+          Smoothness.chartFlowVelocityCoordMap (I := I) (γ t₀) γ V₀ t' p ∈
             Metric.ball ((extChartAt I (γ t₀) (γ t₀), (0 : E)) : E × E) ρ := by
   classical
   set α : M := γ t₀ with hα_def
-  have hΨ_cont : ContinuousAt (chartFlowVelocityCoordMap (I := I) α γ V₀ t') (0, t₀) :=
+  have hΨ_cont : ContinuousAt (Smoothness.chartFlowVelocityCoordMap (I := I) α γ V₀ t') (0, t₀) :=
     (chartFlowVelocityCoordMap_contMDiffAt (I := I) γ V₀ t' hV₀ hproj hγ 0 t₀).continuousAt
-  have hΨ0_eq : chartFlowVelocityCoordMap (I := I) α γ V₀ t' (0, t₀) =
+  have hΨ0_eq : Smoothness.chartFlowVelocityCoordMap (I := I) α γ V₀ t' (0, t₀) =
       ((extChartAt I α α, (0 : E)) : E × E) := by
     rw [chartFlowVelocityCoordMap_apply]
     refine Prod.ext ?_ ?_
@@ -913,13 +890,13 @@ theorem expMapIntrinsic_variation_smallField_phaseBall
     rw [hα_def]; exact mem_chart_source H (γ t₀)
   have hU : ∀ᶠ p in 𝓝 ((0 : ℝ), t₀),
       γ p.2 ∈ (chartAt H α).source ∧
-        chartFlowVelocityCoordMap (I := I) α γ V₀ t' p ∈
+        Smoothness.chartFlowVelocityCoordMap (I := I) α γ V₀ t' p ∈
           Metric.ball ((extChartAt I α α, (0 : E)) : E × E) ρ := by
     have hball_ev : ∀ᶠ p in 𝓝 ((0 : ℝ), t₀),
-        chartFlowVelocityCoordMap (I := I) α γ V₀ t' p ∈
+        Smoothness.chartFlowVelocityCoordMap (I := I) α γ V₀ t' p ∈
           Metric.ball ((extChartAt I α α, (0 : E)) : E × E) ρ := by
       have hmem : Metric.ball ((extChartAt I α α, (0 : E)) : E × E) ρ ∈
-          𝓝 (chartFlowVelocityCoordMap (I := I) α γ V₀ t' (0, t₀)) := by
+          𝓝 (Smoothness.chartFlowVelocityCoordMap (I := I) α γ V₀ t' (0, t₀)) := by
         rw [hΨ0_eq]; exact Metric.isOpen_ball.mem_nhds hcenter_mem
       exact hΨ_cont.preimage_mem_nhds hmem
     have hsrc_ev : ∀ᶠ p in 𝓝 ((0 : ℝ), t₀),
@@ -941,14 +918,14 @@ theorem expMapIntrinsic_variation_smallField_phaseBall
   exact hO_sub p hp
 
 omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 theorem expMapIntrinsic_variation_contMDiffAt_of_smallField
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (γ : ℝ → M) (V₀ : ℝ → TangentBundle I M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
     (hV₀ : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞ V₀)
@@ -957,7 +934,7 @@ theorem expMapIntrinsic_variation_contMDiffAt_of_smallField
     ∃ δ > 0, ∀ s₀ ∈ Metric.ball (0 : ℝ) δ,
       ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I (n : ℕ∞)
         (fun p : ℝ × ℝ =>
-          expMapIntrinsic (I := I) g hEnorm (γ p.2)
+          Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm (γ p.2)
             ((p.1 • (V₀ p.2).snd : E) : TangentSpace I (γ p.2))) (s₀, t₀) := by
   classical
   let W : ℝ × ℝ → TangentBundle I M := fun p =>
@@ -975,9 +952,9 @@ theorem expMapIntrinsic_variation_contMDiffAt_of_smallField
       rw [heq]
       exact hγ.comp contMDiff_snd
     intro p₀
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     have hVcomp₀ :=
-      (contMDiffAt_totalSpace (f := fun p : ℝ × ℝ => V₀ p.2)).1 (hVcomp p₀)
+      (contMDiffAt_totalSpace_iff (f := fun p : ℝ × ℝ => V₀ p.2)).1 (hVcomp p₀)
     refine ⟨hbaseDiff p₀, ?_⟩
     have hsmul := contMDiffAt_fst.smul hVcomp₀.2
     refine hsmul.congr_of_eventuallyEq ?_
@@ -1005,15 +982,15 @@ theorem expMapIntrinsic_variation_contMDiffAt_of_smallField
     exact map_smul _ _ _
   have hsmooth : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
       (fun p : ℝ × ℝ =>
-        expMapIntrinsic (I := I) g hEnorm (V₀ p.2).proj
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm (V₀ p.2).proj
           (p.1 • (V₀ p.2).snd)) :=
-    (intrinsicExp_smooth (I := I) g hEnorm).comp hW
+    (Intrinsic.intrinsicExp_smooth (I := I) g hEnorm).comp hW
   have hfun :
       (fun p : ℝ × ℝ =>
-        expMapIntrinsic (I := I) g hEnorm (γ p.2)
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm (γ p.2)
           ((p.1 • (V₀ p.2).snd : E) : TangentSpace I (γ p.2))) =
       fun p : ℝ × ℝ =>
-        expMapIntrinsic (I := I) g hEnorm (V₀ p.2).proj
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm (V₀ p.2).proj
           (p.1 • (V₀ p.2).snd) := by
     funext p
     rw [hproj]
@@ -1022,14 +999,14 @@ theorem expMapIntrinsic_variation_contMDiffAt_of_smallField
   rw [hfun]
   exact hsmooth.contMDiffAt.of_le ENat.LEInfty.out
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 theorem diagExp_variation_contMDiffAt_of_smallField
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (γ : ℝ → M) (V₀ : ℝ → TangentBundle I M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
     (hV₀ : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞ V₀)
@@ -1038,7 +1015,7 @@ theorem diagExp_variation_contMDiffAt_of_smallField
     ∃ δ > 0, ∀ s₀ ∈ Metric.ball (0 : ℝ) δ,
       ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (I.prod I) (n : ℕ∞)
         (fun p : ℝ × ℝ =>
-          diagExp (I := I) g hEnorm
+          Smoothness.diagExp (I := I) g hEnorm
             (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ p.2)
               ((p.1 • (V₀ p.2).snd : E) : TangentSpace I (γ p.2))))
         (s₀, t₀) := by
@@ -1056,28 +1033,28 @@ theorem diagExp_variation_contMDiffAt_of_smallField
   have hpair : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (I.prod I) (n : ℕ∞)
       (fun p : ℝ × ℝ =>
         (γ p.2,
-          expMapIntrinsic (I := I) g hEnorm (γ p.2)
+          Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm (γ p.2)
             ((p.1 • (V₀ p.2).snd : E) : TangentSpace I (γ p.2)))) (s₀, t₀) :=
     hfst.prodMk hsnd
-  simpa [diagExp, TotalSpace.mk'] using hpair
+  simpa [Smoothness.diagExp, TotalSpace.mk'] using hpair
 
 omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 theorem diagExp_contMDiffAt_zero
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (n : ℕ) :
-    ContMDiffAt I.tangent (I.prod I) (n : ℕ∞) (diagExp (I := I) g hEnorm)
+    ContMDiffAt I.tangent (I.prod I) (n : ℕ∞) (Smoothness.diagExp (I := I) g hEnorm)
       (⟨p, (0 : E)⟩ : TangentBundle I M) := by
   classical
   obtain ⟨Φ, ρ, T, t', hρ_pos, hT_pos, ht'_Ioo, ht'_pos, hG_cd, hΦ_initial, hΦ_ode,
     hΦ_target, _hΦ_cd⟩ :=
-    exists_chartExp_jointContDiffOn_nat (I := I) g p n
+    Smoothness.AwayFromZero.exists_chartExp_jointContDiffOn_nat (I := I) g p n
   set u₀ : TangentBundle I M := (⟨p, (0 : E)⟩ : TangentBundle I M) with hu₀_def
   set ctr : E × E := ((extChartAt I p p, (0 : E)) : E × E) with hctr_def
   set Ξ : TangentBundle I M → E × E := fun u => extChartAt I.tangent u₀ u with hΞ_def
@@ -1121,7 +1098,7 @@ theorem diagExp_contMDiffAt_zero
   have hcomp := hsymm.comp u₀ hGRΞ
   have h2 : ContMDiffAt I.tangent I (n : ℕ∞)
       (fun u : TangentBundle I M =>
-        expMapIntrinsic (I := I) g hEnorm u.proj u.snd) u₀ := by
+        Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm u.proj u.snd) u₀ := by
     refine hcomp.congr_of_eventuallyEq ?_
     have hsrc_ev : ∀ᶠ u in 𝓝 u₀, u.proj ∈ (chartAt H p).source := by
       have hproj_cont : ContinuousAt (fun u : TangentBundle I M => u.proj) u₀ :=
@@ -1135,7 +1112,7 @@ theorem diagExp_contMDiffAt_zero
         rw [hΞ0, hRctr]; exact Metric.isOpen_ball.mem_nhds hctr_ball
       exact hcont.preimage_mem_nhds hmem
     filter_upwards [hsrc_ev, hball_ev] with u hu_source hu_ball
-    change expMapIntrinsic (I := I) g hEnorm u.proj u.snd
+    change Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm u.proj u.snd
         = (extChartAt I p).symm (G (R (Ξ u)))
     have hRΞ : R (Ξ u) =
         ((extChartAt I p u.proj, t'⁻¹ • chartFiberCoord (I := I) p u) : E × E) := by
@@ -1143,7 +1120,7 @@ theorem diagExp_contMDiffAt_zero
       rw [extChartAt_tangent_zero_apply_chartFiber (I := I) p (p := u) hu_source]
     have hfs : chartFiberCoord (I := I) p
           (⟨u.proj, t'⁻¹ • u.snd⟩ : TangentBundle I M) = t'⁻¹ • chartFiberCoord (I := I) p u :=
-      chartFiberCoord_fiberScale (I := I) p (t'⁻¹) (q := u) hu_source
+      Geodesic.Reparametrization.chartFiberCoord_fiberScale (I := I) p (t'⁻¹) (q := u) hu_source
     have harg : ((extChartAt I p u.proj,
           chartFiberCoord (I := I) p (⟨u.proj, t'⁻¹ • u.snd⟩ : TangentBundle I M)) : E × E)
         = R (Ξ u) := by rw [hRΞ, hfs]
@@ -1158,15 +1135,15 @@ theorem diagExp_contMDiffAt_zero
   have h1 : ContMDiffAt I.tangent I (n : ℕ∞)
       (fun u : TangentBundle I M => u.proj) u₀ := contMDiffAt_proj (TangentSpace I)
   have hpair := h1.prodMk h2
-  rw [show diagExp (I := I) g hEnorm =
-      fun x => (x.proj, intrinsicGeodesic (I := I) g hEnorm x.proj x.snd 1) by
+  rw [show Smoothness.diagExp (I := I) g hEnorm =
+      fun x => (x.proj, Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm x.proj x.snd 1) by
     funext x
     exact diagExp_apply (I := I) g hEnorm x]
   exact hpair
 
 end Headline
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Variation

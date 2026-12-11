@@ -2,19 +2,23 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Charts
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.PeripheralGroups
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Charts
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.PeripheralGroups
+
+@[expose] public section
 
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.CuspCorrespondence
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary Horospherical
-open BusemannCocycle BoundaryStabilizer ParabolicRegions
-open OrbifoldThinRegions CuspCrossSections PeripheralGroups
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary ParabolicRegions
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections PeripheralGroups
 
 variable {n m : ℕ}
 
@@ -31,7 +35,7 @@ theorem IsCuspCenter.thinRegion_nonempty {hn : 1 ≤ n}
     {Γ : Subgroup (PO n 1)} (hΓ : IsDiscrete (SetLike.coe Γ))
     {r : ℝ} (hr : 0 < r)
     (hgeom : ∀ x : HUpper n,
-      ElementaryGeometry hn (OrbifoldStrata.closedSmallSubgroup hn Γ r x))
+      ElementaryGeometry hn (Orbifolds.closedSmallSubgroup hn Γ r x))
     {ξ : BoundaryH n} (hξ : IsCuspCenter hn Γ ξ) :
     (thinRegion hn Γ r {ξ}).Nonempty := by
   obtain ⟨g, hg⟩ := hξ
@@ -43,7 +47,7 @@ theorem exists_infinite_order_of_translation_lattice
     [DiscreteTopology D] [IsZLattice ℝ D]
     (P : Subgroup (PO n 1)) (H : Subgroup P) (e : Multiplicative D ≃* H) :
     ∃ g : P, ¬IsOfFinOrder (g : PO n 1) := by
-  let : IsAddTorsionFree D := .of_isTorsionFree ℤ D
+  let : HasUniqueDiv D := .of_isTorsionFree ℤ D
   have hinf : Infinite (Multiplicative D) := not_finite_iff_infinite.mp (by
     intro hf
     let := hf
@@ -68,7 +72,7 @@ theorem isCuspCenter_of_thinRegion (hn : 1 ≤ n) (hdim : 3 ≤ n)
     {ξ : BoundaryH n} (hξ : (thinRegion hn Γ r {ξ}).Nonempty) :
     IsCuspCenter hn Γ ξ := by
   obtain ⟨D, hD, hfull, H, _, ⟨e⟩⟩ :=
-    CuspCharts.exists_virtual_translation_lattice hn (by omega) Γ hΓ hcov hr hre hgeom hξ
+    Cusps.exists_virtual_translation_lattice hn (by omega) Γ hΓ hcov hr hre hgeom hξ
   let := hD
   let := hfull
   let P := endStabilizer hn Γ {ξ}
@@ -87,9 +91,9 @@ theorem IsCuspCenter.virtual_translation_lattice {hn : 1 ≤ n} (hdim : 3 ≤ n)
       IsZLattice ℝ D ∧ ∃ H : Subgroup P, H.FiniteIndex ∧ Nonempty (Multiplicative D ≃* H) := by
   obtain ⟨ε, hε, hgeom⟩ := exists_margulis_geometry_constant hn
   have hcgeom (x : HUpper n) :=
-    OrbifoldStrata.closedSmallSubgroup_geometry hn Γ (by linarith : ε / 2 < ε)
+    Orbifolds.closedSmallSubgroup_geometry hn Γ (by linarith : ε / 2 < ε)
       x (hgeom Γ hΓ x)
-  exact CuspCharts.exists_virtual_translation_lattice hn (by omega) Γ hΓ hcov
+  exact Cusps.exists_virtual_translation_lattice hn (by omega) Γ hΓ hcov
     (by linarith : 0 < ε / 2) (by linarith : ε / 2 < ε)
       (hgeom Γ hΓ) (hξ.thinRegion_nonempty hΓ (by linarith) hcgeom)
 
@@ -278,4 +282,4 @@ theorem peripheralIso_coe (ξ : {ξ : BoundaryH n // IsCuspCenter hn Γ ξ})
 
 end Correspondence
 
-end DifferentialGeometry.CuspCorrespondence
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps

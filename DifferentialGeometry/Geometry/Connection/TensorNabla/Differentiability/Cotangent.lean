@@ -1,22 +1,24 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Bundle.Equiv
-import DifferentialGeometry.Bundle.Frame
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
+public import DifferentialGeometry.Geometry.Connection.DualConnection
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.Defs
+
+@[expose] public section
 
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -28,15 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-
-local instance cotangentFiberBundle :
-    FiberBundle (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ) :=
-  inferInstance
-
-local instance cotangentVectorBundle :
-    VectorBundle ℝ (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ) :=
-  inferInstance
 
 def MDiffAtCotangent
     (θ : Π x : M, TangentSpace I x →L[ℝ] ℝ) (x : M) : Prop :=
@@ -344,6 +337,11 @@ omit [NeZero (Module.finrank ℝ E)] in
     (cotangentCov cov).toFun = cotangentCovFun cov := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
+theorem cotangentCov_eq_dual [T2Space M]
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) :
+    cotangentCov cov = CovariantDerivative.dual cov := rfl
+
+omit [NeZero (Module.finrank ℝ E)] in
 theorem cotangentCov_dualPairing
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     {θ : Π x : M, TangentSpace I x →L[ℝ] ℝ} {x : M}
@@ -407,31 +405,55 @@ lemma metricFlat_mdiff
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 theorem cotangentCov_metricDuality
     (g : SmoothRiemannianMetric I M)
     {X : Π x : M, TangentSpace I x} {x : M} (hX : MDiffAt (T% X) x)
     (v y : TangentSpace I x) :
-    ((cotangentCov (LeviCivita (I := I) g)).toFun (metricFlat g X) x v) y =
-      g.inner x ((LeviCivita (I := I) g).toFun X x v) y := by
+    ((cotangentCov (leviCivitaConnection (I := I) g)).toFun (metricFlat g X) x v) y =
+      g.inner x ((leviCivitaConnection (I := I) g).toFun X x v) y := by
   classical
   set Y : Π x : M, TangentSpace I x := FiberBundle.extend E y
   have hY : MDiffAt (T% Y) x := mdifferentiableAt_extend ..
   have hYx : Y x = y := by simp [Y]
   have hflat : MDiffAtCotangent (metricFlat g X) x := metricFlat_mdiff g hX
   have hpair :=
-    cotangentCov_dualPairing (LeviCivita (I := I) g) hflat hY v
+    cotangentCov_dualPairing (leviCivitaConnection (I := I) g) hflat hY v
   have hpair_eq : (fun b : M => (metricFlat g X) b (Y b)) =
       (fun b : M => g.inner b (X b) (Y b)) := by
     funext b; rfl
   rw [hpair_eq] at hpair
   have hMC :=
-    (LeviCivita_isMetricCompatible (I := I) g) hX hY (Set.mem_univ x) v
+    (leviCivitaConnection_isMetricCompatible (I := I) g) hX hY (Set.mem_univ x) v
   have heq := hpair.symm.trans hMC
-  have h_flat_apply : (metricFlat g X) x ((LeviCivita (I := I) g).toFun Y x v) =
-      g.inner x (X x) ((LeviCivita (I := I) g).toFun Y x v) := rfl
+  have h_flat_apply : (metricFlat g X) x ((leviCivitaConnection (I := I) g).toFun Y x v) =
+      g.inner x (X x) ((leviCivitaConnection (I := I) g).toFun Y x v) := rfl
   rw [h_flat_apply] at heq
   rw [hYx] at heq
   exact add_right_cancel heq
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
+    [BoundarylessManifold I M] in
+theorem mdiffAtCotangent_mvfderiv_of_contMDiffAt
+    {f : M → ℝ} {x : M} (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) :
+    MDiffAtCotangent (mvfderiv (I := I) f) x := by
+  have hf_cmd1 : ContMDiffAt I 𝓘(ℝ, E →L[ℝ] ℝ) 1
+      (inTangentCoordinates I 𝓘(ℝ, ℝ) id f (mfderiv I 𝓘(ℝ, ℝ) f) x) x := by
+    have := hf.mfderiv_const (m := 1) (le_refl _)
+    simpa using this
+  change MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))
+    (fun b : M => TotalSpace.mk' (E →L[ℝ] ℝ)
+      (E := fun x : M => TangentSpace I x →L[ℝ] ℝ) b
+      (mvfderiv (I := I) f b)) x
+  rw [mdifferentiableAt_hom_bundle]
+  refine ⟨mdifferentiableAt_id, ?_⟩
+  refine (hf_cmd1.mdifferentiableAt (by norm_num)).congr_of_eventuallyEq ?_
+  filter_upwards with y
+  simp only [inTangentCoordinates, ContinuousLinearMap.inCoordinates,
+    Bundle.Trivial.fiberBundle_trivializationAt',
+    Bundle.Trivial.continuousLinearMapAt_trivialization,
+    TangentBundle.continuousLinearMapAt_model_space, mvfderiv, id_eq]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem cotangentCov_mvfderiv_smooth
@@ -480,7 +502,7 @@ theorem cotangentCov_pairing_contMDiff
       (b := fun x : M => x)
       (ϕ := fun x => θ x) (v := fun x => Y x) hθ hY
   intro x
-  exact (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mp (hap x)
+  exact (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) x).mp (hap x)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
@@ -545,7 +567,7 @@ theorem cotangentCov_double_apply_smooth
         (ϕ := fun x => mvfderiv (I := I) (fun b => θ b (Z b)) x)
         (v := fun x => Y x) h_extDeriv Y.contMDiff
     intro x
-    exact (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mp (hap x)
+    exact (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) x).mp (hap x)
   have h_covZ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (E →L[ℝ] E)
         (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) x
@@ -600,7 +622,7 @@ instance cotangentCov_isContMDiff
               (fun x => ((cotangentCov cov).toFun θ x (Y x)) (Z x)) :=
             cotangentCov_double_apply_smooth cov hθ_inf Y Z
           intro x
-          rw [contMDiffAt_section]
+          rw [contMDiffAt_section_iff]
           refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
           filter_upwards with y
           change ((cotangentCov cov).toFun θ y (Y y)) (Z y) =

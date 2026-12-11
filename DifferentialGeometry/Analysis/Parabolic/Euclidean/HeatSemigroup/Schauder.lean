@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Estimate
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Estimate
+
+@[expose] public section
 
 noncomputable section
 
@@ -71,7 +74,7 @@ theorem heatD3Convolution_norm_of_bounded {t : Real} (ht : 0 < t)
       rw [integral_mul_const]
     _ ≤ (‖h‖ * ‖v‖ * ‖w‖ * t⁻¹ * (heatScale t)⁻¹ * heatC3 V) * ‖u‖ := by
       gcongr
-      exact integral_norm_D3 ht h v w
+      exact integral_norm_heatD3_le ht h v w
     _ = ‖h‖ * ‖v‖ * ‖w‖ * ‖u‖ * t⁻¹ * (heatScale t)⁻¹ * heatC3 V := by
       ring
 
@@ -197,7 +200,7 @@ theorem heatD2Convolution_space_sub_eq_integral_heatD3Convolution_of_bounded
           -heatD3 t h v w (z + s • (-h))) • u (x - z) := by
       apply integral_congr_ae
       filter_upwards with z
-      rw [heatD2_space_sub_eq_integral_heatD3]
+      rw [heatSecondDerivative_sub_eq_integral_heatThirdDerivative]
     _ = ∫ z : V, ∫ s : Real in 0..1,
         (-heatD3 t h v w (z + s • (-h))) • u (x - z) := by
       apply integral_congr_ae
@@ -503,10 +506,10 @@ theorem heatScaled_integrable (t : Real)
     unfold baseHeat heatScale
     fun_prop
   · filter_upwards with z
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (baseHeat_nonneg z)]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
     simpa only [mul_comm] using
       mul_le_mul_of_nonneg_left (u.norm_coe_le_norm _)
-        (baseHeat_nonneg z)
+        (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
 
 omit [CompleteSpace F] in
 theorem heatScaled_space_sub_norm_le_of_holder
@@ -537,7 +540,7 @@ theorem heatScaled_space_sub_norm_le_of_holder
       apply norm_integral_le_of_norm_le hmajor
       filter_upwards with z
       rw [norm_smul, Real.norm_eq_abs,
-        abs_of_nonneg (baseHeat_nonneg z)]
+        abs_of_nonneg (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
       have hdist : dist (x - heatScale t • z)
           (y - heatScale t • z) = dist x y := by
         rw [dist_eq_norm, dist_eq_norm]
@@ -550,7 +553,7 @@ theorem heatScaled_space_sub_norm_le_of_holder
               ((K : Real) * dist x y ^ (alpha : Real)) := by
           rw [← dist_eq_norm, ← hdist]
           exact mul_le_mul_of_nonneg_left
-            (hu.dist_le _ _) (baseHeat_nonneg z)
+            (hu.dist_le _ _) (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
         _ = ((K : Real) * dist x y ^ (alpha : Real)) * baseHeat z := by
           ring
     _ = (K : Real) * dist x y ^ (alpha : Real) := by
@@ -588,7 +591,7 @@ theorem heatScaled_time_sub_norm_le_of_holder
       apply norm_integral_le_of_norm_le hmajor
       filter_upwards with z
       rw [norm_smul, Real.norm_eq_abs,
-        abs_of_nonneg (baseHeat_nonneg z)]
+        abs_of_nonneg (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
       have hdist : dist (x - heatScale t • z)
           (x - heatScale s • z) =
           |heatScale t - heatScale s| * ‖z‖ := by
@@ -606,7 +609,7 @@ theorem heatScaled_time_sub_norm_le_of_holder
                 (alpha : Real)) := by
           rw [← dist_eq_norm, ← hdist]
           exact mul_le_mul_of_nonneg_left
-            (hu.dist_le _ _) (baseHeat_nonneg z)
+            (hu.dist_le _ _) (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
         _ = A * baseHeatHolder alpha z := by
           rw [Real.mul_rpow (abs_nonneg _) (norm_nonneg _)]
           unfold A baseHeatHolder

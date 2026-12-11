@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.VectorField.CollarExtension
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Basic.Sign.Basic
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Basic.Sign.Basic
+public import DifferentialGeometry.Topology.VectorField.CollarExtension
+
+public section
 
 set_option autoImplicit false
 

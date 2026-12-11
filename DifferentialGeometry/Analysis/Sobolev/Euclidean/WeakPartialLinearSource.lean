@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeUniqueness
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
+
+public section
+
+section
 
 open Filter MeasureTheory Set
 open scoped ContDiff ENNReal
@@ -147,6 +150,5 @@ theorem ae_eq_weak_partial_linear_source
     intro i hi
     rw [hFiEq i]
   · rw [hF0Eq]
-
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

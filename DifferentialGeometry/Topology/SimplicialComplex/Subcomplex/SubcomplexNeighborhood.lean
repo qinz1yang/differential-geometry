@@ -1,11 +1,17 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalReplacement
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalReplacement
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Subcomplex
 
 open Set _root_.Geometry _root_.Topology
-
-set_option linter.unusedSectionVars false
 
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -23,19 +29,19 @@ def simplicialNeighborhood (K : SimplicialComplex ℝ E) (A : Set E) :
   indep := fun hs => K.indep hs.1
   inter_subset_convexHull := fun hs ht => K.inter_subset_convexHull hs.1 ht.1
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem simplicialNeighborhood_faces_subset (K : SimplicialComplex ℝ E) (A : Set E) :
     (simplicialNeighborhood K A).faces ⊆ K.faces := by
   classical
   exact fun _ h => h.1
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem simplicialNeighborhood_finite_faces (K : SimplicialComplex ℝ E)
     (hK : K.faces.Finite) (A : Set E) : (simplicialNeighborhood K A).faces.Finite := by
   classical
   exact hK.subset (simplicialNeighborhood_faces_subset K A)
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem subset_simplicialNeighborhood (K : SimplicialComplex ℝ E) (A : Set E) :
     A ∩ K.space ⊆ (simplicialNeighborhood K A).space := by
   classical
@@ -44,7 +50,7 @@ theorem subset_simplicialNeighborhood (K : SimplicialComplex ℝ E) (A : Set E) 
   exact (simplicialNeighborhood K A).convexHull_subset_space
     ⟨hs, s, hs, subset_rfl, x, hxs, hxA⟩ hxs
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem simplicialNeighborhood_space_subset (K : SimplicialComplex ℝ E) (A U : Set E)
     (hU : ∀ s ∈ K.faces, (convexHull ℝ (s : Set E) ∩ A).Nonempty →
       convexHull ℝ (s : Set E) ⊆ U) :
@@ -62,25 +68,25 @@ theorem exists_subcomplex_neighborhood_preserving
     (hU : IsOpen U) (hAU : A ⊆ U) {d : ℕ}
     (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ P J D : SimplicialComplex ℝ E,
-      P.faces.Finite ∧ P.space = K.space ∧ simplicialRefines P K ∧
+      P.faces.Finite ∧ P.space = K.space ∧ Barycentric.Subdivision.simplicialRefines P K ∧
       (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
-      J.faces.Finite ∧ J.faces ⊆ P.faces ∧ J.space = L.space ∧ simplicialRefines J L ∧
+      J.faces.Finite ∧ J.faces ⊆ P.faces ∧ J.space = L.space ∧ Barycentric.Subdivision.simplicialRefines J L ∧
       D.faces.Finite ∧ D.faces ⊆ P.faces ∧ D.space ⊆ U ∧ A ⊆ D.space ∧
       (Subtype.val ⁻¹' A : Set P.space) ⊆ interior (Subtype.val ⁻¹' D.space) := by
   classical
   obtain ⟨V, hV, hAV, hVU⟩ := normal_exists_closure_subset hA.isClosed hU hAU
   let N := K.space ∩ closure V
-  have hN : IsCompact N := (isCompact_space_of_finite_faces K hK).inter_right isClosed_closure
+  have hN : IsCompact N := (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK).inter_right isClosed_closure
   have hNU : N ⊆ U := fun _ hx => hVU hx.2
   obtain ⟨Q, hQ, hQspace, hQref, hnear⟩ :=
-    exists_subdivision_faces_near_compact K hK hN hU hNU
+    Engulfing.exists_subdivision_faces_near_compact K hK hN hU hNU
   have hLQ : L.space ⊆ Q.space := by
     rw [hQspace]
     intro x hx
     obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp hx
     exact K.convexHull_subset_space (hLK hs) hxs
   obtain ⟨P, J, hP, hPspace, hPref, hPdim, hJ, hJP, hJspace, hJref⟩ :=
-    exists_subdivision_containing_complex Q L hQ (hK.subset hLK) hLQ
+    Refinement.exists_subdivision_containing_complex Q L hQ (hK.subset hLK) hLQ
       (hQref.face_card_le hd)
   let D := simplicialNeighborhood P N
   have hDspace : D.space ⊆ U := by
@@ -103,4 +109,4 @@ theorem exists_subcomplex_neighborhood_preserving
     exact (preimage_mono hAV).trans
       ((hV.preimage continuous_subtype_val).subset_interior_iff.mpr hVsub)
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Subcomplex

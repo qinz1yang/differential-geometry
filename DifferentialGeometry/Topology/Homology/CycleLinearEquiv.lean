@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cochains
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cochains
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
+
+@[expose] public section
 
 noncomputable section
 

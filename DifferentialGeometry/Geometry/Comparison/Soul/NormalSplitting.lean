@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
-import Mathlib.Analysis.Normed.Operator.Banach
+module
+
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,21 +12,17 @@ noncomputable section
 
 open Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {S : Set M} {d : ℕ}
-
-private instance tangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
 
 theorem embeddedSlice_inclusion_mfderiv_injective
     (hS : IsEmbeddedSlice I d S) (p : S) :
@@ -85,4 +85,4 @@ def normalSplitting (g : SmoothRiemannianMetric I M)
   intro a n
   rfl
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

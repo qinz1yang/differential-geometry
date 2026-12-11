@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.InverseSqrtScalarDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+module
+
+public import DifferentialGeometry.Geometry.Metric.InverseSqrtGradientBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
+public import DifferentialGeometry.Geometry.Metric.Distance.ScalarGradient
+
+public section
 
 set_option autoImplicit false
 
@@ -12,7 +17,8 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -33,20 +39,23 @@ theorem TerminalLimitMetric.inv_sqrt_sub_inv_sqrt_scalar_le_of_gradientBoundBefo
     exact (neg_nonpos.mpr (inv_nonneg.mpr (Real.sqrt_nonneg _))).trans (by positivity)
   have hxpos : 0 < metricScalarAt L.metric x := hm0.trans hx
   have hlim : Tendsto (fun t => (Real.sqrt m)⁻¹ -
-      (Real.sqrt (metricScalarAt (G.flow.base.metric t) x.1))⁻¹) (𝓝[<] s)
+      (Real.sqrt (metricScalarAt (G.flow.metric t) x.1))⁻¹) (𝓝[<] s)
       (𝓝 ((Real.sqrt m)⁻¹ - (Real.sqrt (metricScalarAt L.metric x))⁻¹)) :=
     ((L.tendsto_metricScalarAt x).sqrt.inv₀ (Real.sqrt_pos.mpr hxpos).ne').const_sub _
   refine le_of_tendsto hlim ?_
   filter_upwards [Ioo_mem_nhdsLT G.lt, (L.tendsto_metricScalarAt x).eventually (lt_mem_nhds hx),
     (L.tendsto_metricScalarAt y).eventually (gt_mem_nhds hy),
     L.eventually_riemannianEDistOf_lt x y hxy] with t ht hxt hyt hd
-  exact Perelman.CanonicalNeighborhood.inv_sqrt_sub_inv_sqrt_scalar_le_of_threshold_gradient_bound
-    G.flow Cgrad.coe_nonneg hqm (fun z hz v => hgrad z t ht hz v) hxt.le hyt.le hr
-    (show riemannianEDistOf (G.flow.base.metric t) x.1 y.1 ≤ ENNReal.ofReal r from hd.le)
+  exact DifferentialGeometry.inv_sqrt_sub_inv_sqrt_le_of_gradient_bound
+    (g := G.flow.metric t) (f := G.flow.scalar t)
+    ((RicciFlow.scalarSmoothOfSolution G.flow t).of_le (by simp))
+    Cgrad.coe_nonneg hqm (fun z hz v => hgrad z t ht hz v) hxt.le hyt.le hr
+    (show riemannianEDistOf (G.flow.metric t) x.1 y.1 ≤ ENNReal.ofReal r from hd.le)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -63,42 +72,21 @@ theorem ofReal_lt_riemannianEDistOf_frontier_of_gradientBoundBefore {D : OneStep
   intro w hw
   set μ := max (Λ * (P.coreRadius ^ 2)⁻¹) q with hμdef
   have hμ : 0 < μ := hq.trans_le (le_max_right _ _)
-  set R := metricScalarAt D.terminal.metric x with hRdef
+  have h2μ : 0 < 2 * μ := by positivity
   have hqm : q < 2 * μ := by linarith [le_max_right (Λ * (P.coreRadius ^ 2)⁻¹) q]
   have hwμ : metricScalarAt D.terminal.metric w < 2 * μ := by
     linarith [P.frontier_scalar_le c hc hw, le_max_left (Λ * (P.coreRadius ^ 2)⁻¹) q]
-  have hCA : 0 ≤ (Cgrad : ℝ) * A := mul_nonneg Cgrad.coe_nonneg hA
-  have h1 : 1 ≤ (1 + (Cgrad : ℝ) * A) ^ 2 := by nlinarith
-  have hxμ : 2 * μ < R := lt_of_le_of_lt (le_mul_of_one_le_right (by positivity) h1) hx
-  have hRpos : 0 < R := by linarith
-  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hRpos
-  have hsm : 0 < Real.sqrt (2 * μ) := Real.sqrt_pos.mpr (by positivity)
-  by_contra hcon
-  have hle := not_lt.mp hcon
-  have hbound : (Real.sqrt (2 * μ))⁻¹ - (Real.sqrt R)⁻¹ ≤ Cgrad / 2 * (A / Real.sqrt R) := by
-    refine le_of_forall_pos_le_add fun η hη => ?_
-    have hη' : 0 < η / ((Cgrad : ℝ) / 2 + 1) := by positivity
-    have hlt : riemannianEDistOf D.terminal.metric x w <
-        ENNReal.ofReal (A / Real.sqrt R + η / ((Cgrad : ℝ) / 2 + 1)) :=
-      hle.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith))
-    have h := D.terminal.inv_sqrt_sub_inv_sqrt_scalar_le_of_gradientBoundBefore hgrad hqm hxμ
-      hwμ hlt
-    have hCη : (Cgrad : ℝ) / 2 * (η / ((Cgrad : ℝ) / 2 + 1)) ≤ η := by
-      rw [mul_div_assoc', div_le_iff₀ (by positivity)]
-      nlinarith [Cgrad.coe_nonneg]
-    nlinarith
-  have hkey : Real.sqrt R / Real.sqrt (2 * μ) - 1 ≤ (Cgrad : ℝ) * A / 2 := by
-    have h2 := mul_le_mul_of_nonneg_left hbound hsR.le
-    rw [mul_sub, mul_inv_cancel₀ hsR.ne', ← div_eq_mul_inv] at h2
-    calc Real.sqrt R / Real.sqrt (2 * μ) - 1 ≤ Real.sqrt R * ((Cgrad : ℝ) / 2 * (A / Real.sqrt R))
-          := h2
-      _ = (Cgrad : ℝ) * A / 2 := by field_simp
-  have hsq : Real.sqrt (2 * μ) * (1 + (Cgrad : ℝ) * A) < Real.sqrt R := by
-    rw [← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ 1 + Cgrad * A), ← Real.sqrt_mul (by positivity)]
-    exact Real.sqrt_lt_sqrt (by positivity) hx
-  have hdiv : 1 + (Cgrad : ℝ) * A < Real.sqrt R / Real.sqrt (2 * μ) := by
-    rw [lt_div_iff₀ hsm]
-    linarith
-  linarith
+  have hx' : 2 * μ * (1 + Cgrad * A) ^ 2 < metricScalarAt D.terminal.metric x := by
+    simpa only [μ] using hx
+  have hxμ : 2 * μ < metricScalarAt D.terminal.metric x := by
+    have hCA : 0 ≤ (Cgrad : ℝ) * A := mul_nonneg Cgrad.coe_nonneg hA
+    have hsq : 1 ≤ (1 + (Cgrad : ℝ) * A) ^ 2 := by
+      nlinarith [sq_nonneg ((Cgrad : ℝ) * A), hCA]
+    nlinarith [mul_le_mul_of_nonneg_left hsq h2μ.le]
+  refine DifferentialGeometry.Geometry.Metric.ofReal_lt_riemannianEDistOf_of_inv_sqrt_gap
+    D.terminal.metric Cgrad.coe_nonneg h2μ hA hx' ?_
+  intro r hr hball
+  exact D.terminal.inv_sqrt_sub_inv_sqrt_scalar_le_of_gradientBoundBefore hgrad hqm hxμ hwμ hball
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

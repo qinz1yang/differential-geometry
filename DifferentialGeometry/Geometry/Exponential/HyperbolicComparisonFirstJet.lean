@@ -3,15 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Exponential.HyperbolicComparison
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Exponential
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
+module
+
+public import DifferentialGeometry.Geometry.Exponential.HyperbolicComparison
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
+
+public section
 
 set_option autoImplicit false
 
 open scoped Manifold ContDiff Bundle
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -24,8 +27,8 @@ theorem hyperboloid_expMapIntrinsicOriginDiffeomorph_symm_origin :
   rw [Hyperboloid.expMapIntrinsicOriginDiffeomorph_symm_apply, Hyperboloid.origin_space,
     smul_zero]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem hyperbolicComparison_origin (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (p : M) :
     letI -zeta : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
@@ -48,16 +51,16 @@ theorem hyperbolicComparison_origin (g : SmoothRiemannianMetric I M)
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let _ : PseudoEMetricSpace M := (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let _ : CompleteSpace M := hg.complete
-  let hEnorm : IsMetricNorm (I := I) g :=
-    fun x w => tensor0SBundle_enorm_eq_riemannianBundle_enorm g x w
+  let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g :=
+    fun x w => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm g x w
   dsimp only
   intro i
   rw [hyperbolicComparison_apply, hyperboloid_expMapIntrinsicOriginDiffeomorph_symm_origin,
     map_zero]
   exact expMapIntrinsic_zero (I := I) g hEnorm p
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem hyperbolicComparison_mfderiv_origin (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (p : M) :
     letI -zeta : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
@@ -80,11 +83,11 @@ theorem hyperbolicComparison_mfderiv_origin (g : SmoothRiemannianMetric I M)
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let _ : PseudoEMetricSpace M := (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let _ : CompleteSpace M := hg.complete
-  let hEnorm : IsMetricNorm (I := I) g :=
-    fun x w => tensor0SBundle_enorm_eq_riemannianBundle_enorm g x w
+  let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g :=
+    fun x w => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm g x w
   let _ : Bundle.RiemannianBundle (TangentSpace 𝓘(ℝ, E) : Hyperboloid E → Type _) :=
     ⟨(Hyperboloid.riemannianMetric (E := E)).toContinuousRiemannianMetric.toRiemannianMetric⟩
-  let hHNorm := isMetricNorm_of_riemannianBundle (Hyperboloid.riemannianMetric (E := E))
+  let hHNorm := DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (Hyperboloid.riemannianMetric (E := E))
   let _ : IsRiemannianManifold 𝓘(ℝ, E) (Hyperboloid E) :=
     ⟨fun a b => (Hyperboloid.riemannianEDistOf_eq_edist a b).symm⟩
   let _ : IsContinuousRiemannianBundle E
@@ -93,13 +96,13 @@ theorem hyperbolicComparison_mfderiv_origin (g : SmoothRiemannianMetric I M)
   intro i v
   let j : E ≃L[ℝ] E := (show E ≃ₗ[ℝ] E from i.toLinearEquiv).toContinuousLinearEquiv
   have hsymm0 := hyperboloid_expMapIntrinsicOriginDiffeomorph_symm_origin (E := E)
-  have hmodel : (fun a : E => expMapIntrinsic (I := 𝓘(ℝ, E))
+  have hmodel : (fun a : E => Intrinsic.Geodesic.expMapIntrinsic (I := 𝓘(ℝ, E))
       (Hyperboloid.riemannianMetric (E := E)) hHNorm Hyperboloid.origin
       (show TangentSpace 𝓘(ℝ, E) (Hyperboloid.origin : Hyperboloid E) from a)) =
         (Hyperboloid.expMapIntrinsicOriginDiffeomorph (E := E) : E → Hyperboloid E) := by
     funext a
     rfl
-  have hΦ0 := mfderiv_expMapIntrinsic_at_zero (I := 𝓘(ℝ, E))
+  have hΦ0 := Smoothness.AtZero.mfderiv_expMapIntrinsic_at_zero (I := 𝓘(ℝ, E))
     (Hyperboloid.riemannianMetric (E := E)) hHNorm Hyperboloid.origin
   rw [hmodel] at hΦ0
   have hid : ((Hyperboloid.expMapIntrinsicOriginDiffeomorph (E := E) : E → Hyperboloid E) ∘
@@ -126,13 +129,13 @@ theorem hyperbolicComparison_mfderiv_origin (g : SmoothRiemannianMetric I M)
       ((Hyperboloid.expMapIntrinsicOriginDiffeomorph (E := E)).symm : Hyperboloid E → E))
         Hyperboloid.origin = 0 :=
     (DFunLike.congr_arg j hsymm0).trans (map_zero j)
-  have hexpd := (intrinsicFiber_smooth g hEnorm p).mdifferentiableAt (by simp) (x := (0 : E))
+  have hexpd := (Intrinsic.intrinsicFiber_smooth g hEnorm p).mdifferentiableAt (by simp) (x := (0 : E))
   have hstep := mfderiv_comp_apply_of_eq Hyperboloid.origin hexpd hjsd hy v
-  rw [mfderiv_expMapIntrinsic_at_zero (I := I) g hEnorm p,
+  rw [Smoothness.AtZero.mfderiv_expMapIntrinsic_at_zero (I := I) g hEnorm p,
     mfderiv_comp_apply Hyperboloid.origin hjd hsd v, ContinuousLinearEquiv.mfderiv_eq,
     hsymm] at hstep
   have hF : (hyperbolicComparison g hg p i : Hyperboloid E → M) =
-      (fun u : E => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from u)) ∘
+      (fun u : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from u)) ∘
         ((j : E → E) ∘
           ((Hyperboloid.expMapIntrinsicOriginDiffeomorph (E := E)).symm :
             Hyperboloid E → E)) := by
@@ -141,4 +144,4 @@ theorem hyperbolicComparison_mfderiv_origin (g : SmoothRiemannianMetric I M)
   rw [hF]
   exact hstep
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

@@ -1,41 +1,79 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplementCylinder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectivePresentation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarDepth
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarDepth
+public import DifferentialGeometry.Geometry.Neck.ProjectivePresentation
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplementCylinder
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+public section
 
 noncomputable section
 
 open Set Metric
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps t : ℝ} {x : M} {U : Set M}
 
 theorem LocalCap.exists_ball_complement_chart_of_core_ball_complement_chart
-    (cap : LocalCap S eps x t U)
+    (cap : LocalCap S D eps x t U)
     {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [T2Space Z] [CompactSpace Z]
-    (b : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-    (P : PartialDiffeomorph I3 I3 Z M ∞)
+    (b : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace Z ∞)
+    (P : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Z M ∞)
     (hb : closedBall (0 : ThreeSpace) 1 ⊆ b.source)
     (hP : (b '' ball (0 : ThreeSpace) 1)ᶜ ⊆ P.source)
     (hcore : P '' (b '' ball (0 : ThreeSpace) 1)ᶜ = cap.core.carrier) :
-    ∃ (B : PartialDiffeomorph I3 I3 Z M ∞)
-      (F : ThreeSpace ≃ₘ⟮I3, I3⟯ ThreeSpace),
+    ∃ (B : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Z M ∞)
+      (F : ThreeSpace ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ ThreeSpace),
       F '' closedBall (0 : ThreeSpace) 1 = closedBall (0 : ThreeSpace) 1 ∧
       ((b ∘ F) '' ball (0 : ThreeSpace) (1 / 2))ᶜ ⊆ B.source ∧
       B '' ((b ∘ F) '' ball (0 : ThreeSpace) (1 / 2))ᶜ = U ∧
       EqOn B P (b '' ball (0 : ThreeSpace) 1)ᶜ ∧
       (∀ q : Sphere 2, ∀ a ∈ Icc (0 : ℝ) 1,
         B (b (F ((1 - a / 2) • (q : ThreeSpace)))) = cap.tubeMap (q, a)) ∧
-      ∃ V : Set Cylinder, IsOpen V ∧ univ ×ˢ Icc (0 : ℝ) 1 ⊆ V ∧
+      ∃ V : Set Geometry.Neck.Cylinder, IsOpen V ∧ univ ×ˢ Icc (0 : ℝ) 1 ⊆ V ∧
         EqOn (fun q => B (b (F ((1 - q.2 / 2) • (q.1 : ThreeSpace))))) cap.tubeMap V := by
   have hK : IsCompact (b '' ball (0 : ThreeSpace) 1)ᶜ :=
     (b.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball
@@ -59,20 +97,20 @@ theorem LocalCap.exists_ball_complement_chart_of_core_ball_complement_chart
   rw [hBi, hcore, cap.tube_eq, ← cap.union_eq]
 
 theorem LocalCap.exists_projective_model_of_core_projective_chart
-    (cap : LocalCap S eps x t U)
+    (cap : LocalCap S D eps x t U)
     {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-    [IsManifold I3 ∞ Z] [T2Space Z] [CompactSpace Z]
-    (pr : ProjectivePresentation Z)
-    (b : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-    (P : PartialDiffeomorph I3 I3 Z M ∞)
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
+    (pr : DifferentialGeometry.Topology.ThreeManifold.ProjectivePresentation Z)
+    (b : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace Z ∞)
+    (P : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Z M ∞)
     (hb : closedBall (0 : ThreeSpace) 1 ⊆ b.source)
     (hP : (b '' ball (0 : ThreeSpace) 1)ᶜ ⊆ P.source)
     (hcore : P '' (b '' ball (0 : ThreeSpace) 1)ᶜ = cap.core.carrier) :
-    ∃ (e : RealProjectiveThreeSpace ≃ₘ⟮I3, I3⟯ Z),
+    ∃ (e : RealProjectiveThreeSpace ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ Z),
       (∀ a : Sphere 3, e (realProjectiveSpaceQuotientMap a) = pr.quotient a) ∧
-      ∃ (b' : PartialDiffeomorph I3 I3 ThreeSpace Z ∞)
-      (B : PartialDiffeomorph I3 I3 Z M ∞)
-      (F : ThreeSpace ≃ₘ⟮I3, I3⟯ ThreeSpace),
+      ∃ (b' : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ThreeSpace Z ∞)
+      (B : PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Z M ∞)
+      (F : ThreeSpace ≃ₘ⟮DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel, DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel⟯ ThreeSpace),
       (∀ z, b' z = b (F ((1 / 2 : ℝ) • z))) ∧
       F '' closedBall (0 : ThreeSpace) 1 = closedBall (0 : ThreeSpace) 1 ∧
       closedBall (0 : ThreeSpace) 2 ⊆ b'.source ∧
@@ -81,8 +119,8 @@ theorem LocalCap.exists_projective_model_of_core_projective_chart
       EqOn B P (b '' ball (0 : ThreeSpace) 1)ᶜ ∧
       (∀ q : Sphere 2, ∀ a ∈ Icc (0 : ℝ) 1,
         B (b' ((2 - a) • (q : ThreeSpace))) = cap.tubeMap (q, a)) ∧
-      Nonempty (CapCore U) ∧
-      ∃ V : Set Cylinder, IsOpen V ∧ univ ×ˢ Icc (0 : ℝ) 1 ⊆ V ∧
+      Nonempty (DifferentialGeometry.Topology.ThreeManifold.CapCore U) ∧
+      ∃ V : Set Geometry.Neck.Cylinder, IsOpen V ∧ univ ×ˢ Icc (0 : ℝ) 1 ⊆ V ∧
         EqOn (fun q => B (b' ((2 - q.2) • (q.1 : ThreeSpace)))) cap.tubeMap V := by
   obtain ⟨e, he⟩ := pr.exists_realProjectiveThree_diffeomorph
   refine ⟨e, he, ?_⟩
@@ -122,7 +160,7 @@ theorem LocalCap.exists_projective_model_of_core_projective_chart
   have hb's : (b' '' ball (0 : ThreeSpace) 1)ᶜ ⊆ B.source := hball.symm ▸ hBs
   have hbi : B '' (b' '' ball (0 : ThreeSpace) 1)ᶜ = U := hball.symm ▸ hBi
   refine ⟨b', B, F, fun _ => rfl, hF, hb', hb's, hbi, hBP, ?_,
-    ⟨CapCore.projective Z pr b' hb' B hb's hbi⟩, V, hVo, hVs, ?_⟩
+    ⟨DifferentialGeometry.Topology.ThreeManifold.CapCore.projective Z pr b' hb' B hb's hbi⟩, V, hVo, hVs, ?_⟩
   · intro q a ha
     change B (b (F ((1 / 2 : ℝ) • ((2 - a) • (q : ThreeSpace))))) = _
     have heq : (1 / 2 : ℝ) • ((2 - a) • (q : ThreeSpace)) =
@@ -136,4 +174,4 @@ theorem LocalCap.exists_projective_model_of_core_projective_chart
     rw [heq]
     exact hBV hq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

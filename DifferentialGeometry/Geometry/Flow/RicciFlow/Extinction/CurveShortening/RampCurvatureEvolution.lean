@@ -1,15 +1,18 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicMaximum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampAngleEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicMaximum
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampAngleEvolution
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -17,18 +20,27 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem ProductCurve.ds_neg (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
+private theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.ds_neg (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
     (lambda : ℝ) (f : ℝ → ℝ → ℝ) :
     c.ds g lambda (fun x t => -(f x t)) = fun x t => -(c.ds g lambda f x t) := by
   funext x t
   have h : (fun z : ℝ => -(f z t)) = fun z : ℝ => (0 : ℝ) - f z t := by
     funext z
     ring
-  simp only [ProductCurve.ds, h, deriv_const_sub, zero_sub, mul_neg]
+  simp only [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.ds, h, deriv_const_sub, zero_sub, mul_neg]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -36,28 +48,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem initialMinAngle_pos (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
-    (lambda a : ℝ) (hcont : Continuous fun x : ℝ => c.angle g lambda x a)
-    (hramp : c.IsRampOn g lambda {a}) :
-    0 < c.initialMinAngle g lambda a := by
-  obtain ⟨x₀, hx₀, hmin⟩ := isCompact_Icc.exists_isMinOn
-    (⟨(0 : ℝ), by norm_num⟩ : (Icc (0 : ℝ) 1).Nonempty) hcont.continuousOn
-  have hle : c.angle g lambda x₀ a ≤
-      sInf ((fun x => c.angle g lambda x a) '' Icc (0 : ℝ) 1) :=
-    le_csInf ⟨_, x₀, hx₀, rfl⟩ (by rintro y ⟨x, hx, rfl⟩; exact hmin hx)
-  exact lt_of_lt_of_le (hramp.2 x₀ a (mem_singleton a)) hle
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [CompleteSpace E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem exp_mul_deriv_nonpos_of_isLocalMax (c : ProductCurve M)
+private theorem exp_mul_deriv_nonpos_of_isLocalMax (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda C B₀ a τ : ℝ)
     (J : Set ℝ) (hJnhds : J ∈ 𝓝 τ) (f : ℝ → ℝ → ℝ) (x : ℝ)
     (hspeed : DifferentiableAt ℝ (fun y => c.speed g lambda y τ) x)
@@ -75,7 +66,7 @@ private theorem exp_mul_deriv_nonpos_of_isLocalMax (c : ProductCurve M)
     filter_upwards [hmax] with y hy
     exact le_of_mul_le_mul_left hy (Real.exp_pos _)
   have hdsf : c.ds g lambda f x τ = 0 := by
-    rw [ProductCurve.ds, hmaxf.deriv_eq_zero, mul_zero]
+    rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.ds, hmaxf.deriv_eq_zero, mul_zero]
   have hdsdsf : c.ds g lambda (c.ds g lambda f) x τ ≤ 0 := by
     have hmin : IsLocalMin (fun y => -(f y τ)) x := hmaxf.neg
     have hw : DifferentiableAt ℝ (fun y => -(f y τ)) x := hf.neg
@@ -89,9 +80,9 @@ private theorem exp_mul_deriv_nonpos_of_isLocalMax (c : ProductCurve M)
         rw [h0, deriv_const_sub]
       rw [heq]
       exact hf'.neg
-    have hle := le_zero_ds_ds_of_isLocalMin c g lambda (fun y σ => -(f y σ)) x τ
+    have hle := DifferentialGeometry.Geometry.Flow.CurveShortening.le_zero_ds_ds_of_isLocalMin c g lambda (fun y σ => -(f y σ)) x τ
       hspeed hspos hw hw2 hmin
-    rw [ProductCurve.ds_neg, ProductCurve.ds_neg] at hle
+    rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.ds_neg, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.ds_neg] at hle
     exact neg_nonneg.mp (by simpa using hle)
   have hfbound : deriv (fun σ => f x σ) τ ≤ (C + B₀) * f x τ := by
     have h1 := hpde
@@ -114,48 +105,48 @@ private theorem exp_mul_deriv_nonpos_of_isLocalMax (c : ProductCurve M)
     mul_le_mul_of_nonneg_left hfbound hepos.le
   linarith [h1]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 structure RampCurvatureEvolution (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ)
     (J : Set ℝ) where
-  periodic_angle : ∀ (c : ProductCurve M) (x t : ℝ),
+  periodic_angle : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (x t : ℝ),
     c.angle B.family.metric lambda (x + 1) t = c.angle B.family.metric lambda x t
-  periodic_curvature : ∀ (c : ProductCurve M) (x t : ℝ),
+  periodic_curvature : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (x t : ℝ),
     c.curvature B.family.metric lambda (x + 1) t = c.curvature B.family.metric lambda x t
-  continuous_angle_at_start : ∀ (c : ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
+  continuous_angle_at_start : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
     c.IsRampOn B.family.metric lambda {a} →
       Continuous (fun x : ℝ => c.angle B.family.metric lambda x a)
-  continuous_curvature_at_start : ∀ (c : ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
+  continuous_curvature_at_start : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
     c.IsRampOn B.family.metric lambda {a} →
       Continuous (fun x : ℝ => c.curvature B.family.metric lambda x a)
-  angle_lower : ∀ (c : ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
+  angle_lower : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
     ∀ x t, t ∈ J → c.initialMinAngle B.family.metric lambda a *
         Real.exp (-B.B₀ * (t - a)) ≤ c.angle B.family.metric lambda x t
-  quotient_continuous : ∀ (c : ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
+  quotient_continuous : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
     ContinuousOn (fun p : ℝ × ℝ => c.curvature B.family.metric lambda p.1 p.2 /
       c.angle B.family.metric lambda p.1 p.2) (Icc 0 1 ×ˢ J)
-  quotient_differentiable_time : ∀ (c : ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
+  quotient_differentiable_time : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
     ∀ x t, t ∈ J → DifferentiableAt ℝ
       (fun τ => c.curvature B.family.metric lambda x τ / c.angle B.family.metric lambda x τ) t
-  quotient_differentiable_space : ∀ (c : ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
+  quotient_differentiable_space : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
     ∀ x t, t ∈ J → DifferentiableAt ℝ
       (fun y => c.curvature B.family.metric lambda y t / c.angle B.family.metric lambda y t) x
-  quotient_differentiable_space_deriv : ∀ (c : ProductCurve M),
+  quotient_differentiable_space_deriv : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M),
     c.IsSolutionOn B.family.metric lambda J → ∀ x t, t ∈ J → DifferentiableAt ℝ
       (fun y => deriv (fun z => c.curvature B.family.metric lambda z t /
         c.angle B.family.metric lambda z t) y) x
-  differentiable_space_speed : ∀ (c : ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
+  differentiable_space_speed : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), c.IsSolutionOn B.family.metric lambda J →
     ∀ x t, t ∈ J → DifferentiableAt ℝ (fun y => c.speed B.family.metric lambda y t) x
-  pde : ∀ (c : ProductCurve M), c.IsSolutionOn B.family.metric lambda J → ∀ x t, t ∈ J →
+  pde : ∀ (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M), c.IsSolutionOn B.family.metric lambda J → ∀ x t, t ∈ J →
     derivWithin (fun τ => c.curvature B.family.metric lambda x τ /
         c.angle B.family.metric lambda x τ) J t ≤
       c.ds B.family.metric lambda (c.ds B.family.metric lambda (fun x τ =>
@@ -167,31 +158,18 @@ structure RampCurvatureEvolution (B : RicciBackground (I := I) (M := M) D a b) (
         (B.C + B.B₀) *
           (c.curvature B.family.metric lambda x t / c.angle B.family.metric lambda x t)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
-private theorem le_of_mem_Ico_or_Icc {T t : ℝ} {J : Set ℝ}
-    (hJ : J = Ico a T ∨ J = Icc a T) (ht : t ∈ J) : a ≤ t := by
-  rcases hJ with h | h <;> rw [h] at ht
-  · exact ht.1
-  · exact ht.1
-
-private theorem Icc_subset_of_mem_Ico_or_Icc {T t : ℝ} {J : Set ℝ}
-    (hJ : J = Ico a T ∨ J = Icc a T) (ht : t ∈ J) : Icc a t ⊆ J := by
-  rcases hJ with h | h
-  · rw [h] at ht ⊢
-    exact fun s hs => ⟨hs.1, lt_of_le_of_lt hs.2 ht.2⟩
-  · rw [h] at ht ⊢
-    exact Icc_subset_Icc le_rfl ht.2
-
+omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem RampCurvatureInput.of_evolution (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ) (hlambda : 0 < lambda) (J : Set ℝ) (T : ℝ)
     (hJ : J = Ico a T ∨ J = Icc a T)
@@ -199,10 +177,18 @@ theorem RampCurvatureInput.of_evolution (B : RicciBackground (I := I) (M := M) D
     RampCurvatureInput (I := I) (M := M) (D := D) (a := a) (b := b) B lambda J := by
   refine ⟨E.continuous_angle_at_start, ?_⟩
   intro c hc hramp x t ht
-  have hle_t : a ≤ t := le_of_mem_Ico_or_Icc hJ ht
-  have hsub : Icc a t ⊆ J := Icc_subset_of_mem_Ico_or_Icc hJ ht
+  have hle_t : a ≤ t := by
+    rcases hJ with h | h <;> rw [h] at ht
+    · exact ht.1
+    · exact ht.1
+  have hsub : Icc a t ⊆ J := by
+    rcases hJ with h | h
+    · rw [h] at ht ⊢
+      exact fun s hs => ⟨hs.1, lt_of_le_of_lt hs.2 ht.2⟩
+    · rw [h] at ht ⊢
+      exact Icc_subset_Icc le_rfl ht.2
   have hu₀pos : 0 < c.initialMinAngle B.family.metric lambda a :=
-    initialMinAngle_pos c B.family.metric lambda a (E.continuous_angle_at_start c hc hramp) hramp
+    DifferentialGeometry.Geometry.Flow.CurveShortening.ramp_initialMinAngle_pos c B.family.metric lambda a (E.continuous_angle_at_start c hc hramp) hramp
   have hk₀ : ∀ y, c.curvature B.family.metric lambda y a ≤
       c.initialMaxCurvature B.family.metric lambda a := fun y =>
     le_csSup_Icc_of_periodic (F := fun y => c.curvature B.family.metric lambda y a)
@@ -219,12 +205,12 @@ theorem RampCurvatureInput.of_evolution (B : RicciBackground (I := I) (M := M) D
   have hu : 0 < c.angle B.family.metric lambda x t :=
     lt_of_lt_of_le (mul_pos hu₀pos (Real.exp_pos _)) (E.angle_lower c hc x t ht)
   have hk : 0 ≤ c.curvature B.family.metric lambda x t :=
-    ProductCurve.curvature_nonneg c B.family.metric lambda x t
+    DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.curvature_nonneg c B.family.metric lambda x t
   have hq_nonneg : 0 ≤ c.curvature B.family.metric lambda x t /
       c.angle B.family.metric lambda x t := div_nonneg hk hu.le
   have hu_one : c.angle B.family.metric lambda x t ≤ 1 :=
     (abs_le.mp ((sq_le_one_iff_abs_le_one _).mp
-      (ProductCurve.angle_sq_le_one c B.family.metric lambda x t))).2
+      (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.angle_sq_le_one c B.family.metric lambda x t))).2
   have hkq : c.curvature B.family.metric lambda x t ≤
       c.curvature B.family.metric lambda x t / c.angle B.family.metric lambda x t := by
     have h := div_le_div_of_nonneg_left hk hu hu_one
@@ -237,7 +223,7 @@ theorem RampCurvatureInput.of_evolution (B : RicciBackground (I := I) (M := M) D
     have hyk := hk₀ y
     have hyu := hu₀ y
     have hyk0 : 0 ≤ c.curvature B.family.metric lambda y a :=
-      ProductCurve.curvature_nonneg c B.family.metric lambda y a
+      DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.curvature_nonneg c B.family.metric lambda y a
     have hyu_pos : 0 < c.angle B.family.metric lambda y a := lt_of_lt_of_le hu₀pos hyu
     rw [div_le_div_iff₀ hyu_pos hu₀pos]
     have h1 : c.curvature B.family.metric lambda y a *
@@ -256,7 +242,7 @@ theorem RampCurvatureInput.of_evolution (B : RicciBackground (I := I) (M := M) D
     have henv : c.curvatureEnvelope B.family.metric lambda B.B₀ B.C a b a =
         (c.initialMaxCurvature B.family.metric lambda a + 1) /
           c.initialMinAngle B.family.metric lambda a := by
-      simp [ProductCurve.curvatureEnvelope]
+      simp [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.curvatureEnvelope]
     rw [henv]
     exact le_trans hkq (hinit_bound x)
   · have hinit : ∀ y, Real.exp (-(B.C + B.B₀) * (a - a)) *
@@ -305,7 +291,7 @@ theorem RampCurvatureInput.of_evolution (B : RicciBackground (I := I) (M := M) D
       exact exp_mul_deriv_nonpos_of_isLocalMax c B.family.metric lambda B.C B.B₀ a σ J hnhds
         (fun y ρ => c.curvature B.family.metric lambda y ρ / c.angle B.family.metric lambda y ρ) y
         (E.differentiable_space_speed c hc y σ hσJ)
-        (ProductCurve.speed_pos_of_immersed c B.family.metric lambda hlambda hc.immersed y σ hσJ)
+        (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.speed_pos_of_immersed c B.family.metric lambda hlambda hc.immersed y σ hσJ)
         (E.quotient_differentiable_space c hc y σ hσJ)
         (E.quotient_differentiable_space_deriv c hc y σ hσJ)
         (E.quotient_differentiable_time c hc y σ hσJ)
@@ -339,7 +325,7 @@ theorem RampCurvatureInput.of_evolution (B : RicciBackground (I := I) (M := M) D
               c.initialMinAngle B.family.metric lambda a +
             B.C * (t - a) /
               (c.initialMinAngle B.family.metric lambda a * Real.exp (-B.B₀ * (b - a)))) := by
-      simp [ProductCurve.curvatureEnvelope]
+      simp [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.curvatureEnvelope]
     rw [henv]
     have hadd : 0 ≤ B.C * (t - a) /
         (c.initialMinAngle B.family.metric lambda a * Real.exp (-B.B₀ * (b - a))) := by
@@ -348,4 +334,4 @@ theorem RampCurvatureInput.of_evolution (B : RicciBackground (I := I) (M := M) D
     exact le_trans hkq (le_trans hqbound
       (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hadd) (Real.exp_pos _).le))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

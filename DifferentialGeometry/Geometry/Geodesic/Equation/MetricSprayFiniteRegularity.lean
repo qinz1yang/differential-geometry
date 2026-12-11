@@ -1,10 +1,15 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+import all DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.MetricKoszul
+namespace DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ContinuousDualEquiv E] [FiniteDimensional ℝ E]
@@ -15,7 +20,7 @@ theorem raisedKoszulOp_contDiffOn
     {D : E → E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ}
     (hg : ContDiffOn ℝ n g U) (hD : ContDiffOn ℝ n D U)
     (hco : ∀ x ∈ U, IsCoercive (g x)) :
-    ContDiffOn ℝ n (fun x => raisedKoszulOp (g x) (D x)) U := by
+    ContDiffOn ℝ n (fun x => MetricSpray.raisedKoszulOp (g x) (D x)) U := by
   let gram : (E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] E) :=
     ContinuousLinearMap.compL ℝ E (E →L[ℝ] ℝ) E
       (ContinuousDualEquiv.equiv (E := E)).symm.toContinuousLinearMap
@@ -52,7 +57,7 @@ theorem raisedOp_contDiffOn_succ
     {g : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hg : ContDiffOn ℝ (n + 1) g U)
     (hco : ∀ x ∈ U, IsCoercive (g x)) :
-    ContDiffOn ℝ n (fun x => raisedKoszulOp (g x) (fderiv ℝ g x)) U := by
+    ContDiffOn ℝ n (fun x => MetricSpray.raisedKoszulOp (g x) (fderiv ℝ g x)) U := by
   exact raisedKoszulOp_contDiffOn
     (hg.of_le (le_add_of_nonneg_right zero_le_one))
     (hg.fderiv_of_isOpen hU le_rfl) hco
@@ -62,13 +67,13 @@ theorem metricSpray_contDiffOn_succ
     {g : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hg : ContDiffOn ℝ (n + 1) g U)
     (hco : ∀ x ∈ U, IsCoercive (g x)) :
-    ContDiffOn ℝ n (metricSpray g) (U ×ˢ Set.univ) := by
+    ContDiffOn ℝ n (MetricSpray.metricSpray g) (U ×ˢ Set.univ) := by
   have hR := raisedOp_contDiffOn_succ hU hg hco
   have hdiag : ContDiffOn ℝ n
-      (fun z : E × E => raisedKoszulOp (g z.1) (fderiv ℝ g z.1) z.2 z.2)
+      (fun z : E × E => MetricSpray.raisedKoszulOp (g z.1) (fderiv ℝ g z.1) z.2 z.2)
       (U ×ˢ Set.univ) :=
-    ((hR.comp contDiffOn_fst (fun z hz => hz.1)).clm_apply
+    ((hR.comp contDiffOn_fst Set.mapsTo_fst_prod).clm_apply
       contDiffOn_snd).clm_apply contDiffOn_snd
   exact contDiffOn_snd.prodMk hdiag.neg
 
-end DifferentialGeometry.MetricKoszul
+end DifferentialGeometry.Geometry.Geodesic.Equation

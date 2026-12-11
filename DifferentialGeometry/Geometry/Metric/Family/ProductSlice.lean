@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.ProductSlice
-import DifferentialGeometry.Geometry.Metric.Family.Pullback
-import DifferentialGeometry.Geometry.Metric.Product
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Pullback
+public import DifferentialGeometry.Geometry.Metric.ProductSlice
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 open Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -24,8 +27,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [T2Space N] in
 set_option backward.isDefEq.respectTransparency false in
-theorem MetricFamilySmoothOn.sliceFst
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric (I.prod J) (M × N)}
+theorem sliceFst
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric (I.prod J) (M × N)}
     (hg : MetricFamilySmoothOn D g) (y : N) :
     MetricFamilySmoothOn D (fun t => (g t).sliceFst y) := by
   apply hg.of_pullback (fun t => (g t).sliceFst y) (fun x : M => (x, y))
@@ -35,8 +38,8 @@ theorem MetricFamilySmoothOn.sliceFst
   exact SmoothRiemannianMetric.sliceFst_inner (g t) y x v w
 
 set_option backward.isDefEq.respectTransparency false in
-theorem MetricFamilySmoothOn.eq_sliceFst_prod_at_terminal_of_lt
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric (I.prod J) (M × N)}
+theorem eq_sliceFst_prod_at_terminal_of_lt
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric (I.prod J) (M × N)}
     (hg : MetricFamilySmoothOn D g) {b : ℝ} (hcarrier : Iic b ⊆ D.carrier)
     (h : SmoothRiemannianMetric J N) (y : N)
     (hprod : ∀ t < b, g t = ((g t).sliceFst y).prod h) :
@@ -62,8 +65,8 @@ theorem MetricFamilySmoothOn.eq_sliceFst_prod_at_terminal_of_lt
   exact tendsto_nhds_unique (hA.mono_left (nhdsWithin_mono b Iio_subset_Iic_self))
     ((hB.mono_left (nhdsWithin_mono b Iio_subset_Iic_self)).congr' heq.symm)
 
-theorem MetricFamilySmoothOn.eq_sliceFst_prod_at_terminal_of_eventually
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric (I.prod J) (M × N)}
+theorem eq_sliceFst_prod_at_terminal_of_eventually
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric (I.prod J) (M × N)}
     (hg : MetricFamilySmoothOn D g) {b : ℝ} (hb : b ∈ D.carrier)
     (hleft : D.carrier ∈ 𝓝[<] b)
     (h : SmoothRiemannianMetric J N) (y : N)
@@ -91,4 +94,4 @@ theorem MetricFamilySmoothOn.eq_sliceFst_prod_at_terminal_of_eventually
       q.inner z v w) ht).trans (hinner t)
   exact (tendsto_nhds_unique hA (hB.congr' heq.symm)).trans (hinner b).symm
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn

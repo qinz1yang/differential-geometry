@@ -1,7 +1,13 @@
-import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
+module
+
+public import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.Construction.Existence
+public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -91,11 +97,11 @@ theorem contMDiff_bilinear_restrictOpen
           (mfderiv I I incl y (W y))) := by
       intro y
       have hat := htotal y
-      rw [contMDiffAt_totalSpace] at hat
+      rw [contMDiffAt_totalSpace_iff] at hat
       simpa using hat.2
     simpa only [incl, mfderiv_subtype_val_apply] using hscalar'
   intro y
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine hscalar.contMDiffAt.congr_of_eventuallyEq ?_
   filter_upwards with z
   rfl

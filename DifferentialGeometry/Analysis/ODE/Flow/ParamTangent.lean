@@ -1,15 +1,16 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
-import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Function Set
 open scoped ContDiff
@@ -19,21 +20,21 @@ namespace Analysis
 namespace ODE
 namespace Flow
 
-def paramTangentVF
+noncomputable def paramTangentVF
     (P : Type*) [NormedAddCommGroup P] [NormedSpace ℝ P]
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (v : ℝ → X → X) :
     ℝ → (X × (P →L[ℝ] X)) → X × (P →L[ℝ] X) :=
   fun t z => (v t z.1, (fderiv ℝ (v t) z.1).comp z.2)
 
-def paramTangentInitial
+noncomputable def paramTangentInitial
     {P X : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     (a : P → X) (p : P) : X × (P →L[ℝ] X) :=
   (a p, fderiv ℝ a p)
 
-def paramTangentCurve
+noncomputable def paramTangentCurve
     {P X : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -238,7 +239,6 @@ theorem paramTangentCurve_initial_isIntegralCurveOn
       (fun x hx => ⟨hI ht, hx⟩)
   exact hv_slice.differentiableOn (by simp)
 
-
 theorem fderiv_paramTangentVF_apply
     {P X : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -259,15 +259,13 @@ theorem fderiv_paramTangentVF_apply
   rw [hboth.fderiv]
   rfl
 
-
 end Flow
 end ODE
 end Analysis
 
-namespace CheegerGromovCompactness
+namespace Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
 
-
-theorem MapCInfConvergenceOnCompacts.paramTangentInitial
+theorem paramTangentInitial
     {P X : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -290,7 +288,7 @@ theorem MapCInfConvergenceOnCompacts.paramTangentInitial
     mapCInfConvergence_prodMk hA ha_convergence hderiv_convergence ha_cd haInf_cd
       hderiv_cd hderivInf_cd
 
-theorem MapCInfConvergenceOnCompacts.paramTangentVF
+theorem paramTangentVF
     {P X : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -442,10 +440,10 @@ theorem MapCInfConvergenceOnCompacts.paramTangentVF
     rw [hpartial]
     rfl
 
-end CheegerGromovCompactness
+end Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
 end DifferentialGeometry
 
-noncomputable section
+section
 
 open scoped ContDiff
 

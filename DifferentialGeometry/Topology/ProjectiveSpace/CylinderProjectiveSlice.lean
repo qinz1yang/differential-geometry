@@ -1,15 +1,19 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import Mathlib.Geometry.Manifold.SmoothEmbedding
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.ProjectiveSpace
 
-open Set _root_.Topology Manifold
+open Set _root_.Topology _root_.Manifold
 open scoped ContDiff
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -58,7 +62,7 @@ theorem isCompact_range_projectiveSlice : IsCompact (Set.range projectiveSlice) 
   isCompact_range continuous_projectiveSlice
 
 theorem contMDiff_projectiveSlice : ContMDiff (𝓡 2) CylinderI ∞ projectiveSlice := by
-  apply contMDiff_of_comp_surjective_localDiffeomorph
+  apply Topology.Manifold.contMDiff_of_comp_surjective_localDiffeomorph
     SphereAntipodalQuotient.proj SphereAntipodalQuotient.isLocalDiffeomorph_proj
     SphereAntipodalQuotient.surjective_proj
   exact isLocalDiffeomorph_proj.contMDiff.comp (contMDiff_id.prodMk contMDiff_const)
@@ -103,7 +107,6 @@ theorem isSmoothEmbedding_projectiveSlice :
     exact ha.symm.trans (hvw.trans hb)
   exact congrArg A (congrArg Prod.fst (B.injective hab))
 
-
 end CylinderDiagonalQuotient
 
 namespace SphereAntipodalQuotient
@@ -128,9 +131,8 @@ theorem isSmoothEmbedding_zeroSlice : IsSmoothEmbedding (𝓡 2) CylinderI ∞ z
   rw [mfderiv_prod_left]
   exact fun _ _ h => congrArg Prod.fst h
 
-
 end SphereAntipodalQuotient
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.ProjectiveSpace
 
 end

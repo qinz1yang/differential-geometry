@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.EigenBasis
-import Mathlib.Analysis.SpecialFunctions.Exp
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.EigenBasis
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.L2Approximation
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -19,24 +24,18 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-abbrev TensorEigenIdx (g : SmoothRiemannianMetric I M) (r s : ℕ) : Type _ :=
-  Σ μ : TensorNonzeroResolventEigenvalue (I := I) (M := M) g r s,
-    Fin (Module.finrank ℝ
-      (tensorResolventEigenspace (I := I) (M := M) g r s μ.val))
-
-noncomputable abbrev TensorEigenIdx.lambda
+noncomputable abbrev _root_.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (i : TensorEigenIdx (I := I) (M := M) g r s) : ℝ :=
-  tensorLaplacianEigenvalueOf i.fst.val
+  Spectral.Scalar.Spectrum.laplacianEigenvalueOf i.fst.val
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensor_lambda_nonneg
@@ -44,12 +43,12 @@ theorem tensor_lambda_nonneg
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i := by
   obtain ⟨u, hu_mem, hu_ne⟩ := i.fst.hasEigenvalue.exists_hasEigenvector
-  have hu_in : u ∈ tensorResolventEigenspace
+  have hu_in : u ∈ Spectral.Tensor.Spectrum.tensorResolventEigenspace
       (I := I) (M := M) g r s i.fst.val := hu_mem
   have h_mem_unit : i.fst.val ∈ Set.Ioc (0 : ℝ) 1 :=
-    tensorResolvent_eigenvalue_mem_unit_interval
+    Spectral.Tensor.Spectrum.tensorResolvent_eigenvalue_mem_unit_interval
       (I := I) (M := M) g r s hu_in hu_ne
-  exact tensorLaplacianEigenvalueOf_nonneg_of_resolventEigenvalue h_mem_unit
+  exact Spectral.Tensor.Spectrum.tensorLaplacianEigenvalueOf_nonneg_of_resolventEigenvalue h_mem_unit
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensor_heat_coeff_mem_unit_interval
@@ -78,13 +77,13 @@ lemma tensor_heat_coeff_sq_le_one
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorSummable_basis_coeff_sq
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (T : TensorL2 r s g) :
     Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-      ‖⟪tensorResolventHilbertEigenbasisSigma
+      ‖⟪Spectral.Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma
             (I := I) (M := M) h_compact i, T⟫_ℝ‖ ^ 2) := by
-  set b := tensorResolventHilbertEigenbasisSigma
+  set b := Spectral.Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma
     (I := I) (M := M) (g := g) (r := r) (s := s) h_compact
   have h_orthonormal : Orthonormal ℝ b := b.orthonormal
   have h_orthFam :
@@ -117,14 +116,14 @@ lemma tensorSummable_basis_coeff_sq
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorParseval_norm_sq
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Spectral.Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (T : TensorL2 r s g) :
     ‖T‖ ^ 2 =
       ∑' i : TensorEigenIdx (I := I) (M := M) g r s,
-        ‖⟪tensorResolventHilbertEigenbasisSigma
+        ‖⟪Spectral.Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma
             (I := I) (M := M) h_compact i, T⟫_ℝ‖ ^ 2 := by
-  set b := tensorResolventHilbertEigenbasisSigma
+  set b := Spectral.Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma
     (I := I) (M := M) (g := g) (r := r) (s := s) h_compact
   have h_par := b.tsum_inner_mul_inner T T
   have h_sq : ⟪T, T⟫_ℝ = ‖T‖ ^ 2 := real_inner_self_eq_norm_sq T

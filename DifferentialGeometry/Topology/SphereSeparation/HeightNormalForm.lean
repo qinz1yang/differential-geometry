@@ -1,18 +1,25 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightTangent
-import DifferentialGeometry.Topology.Morse.EmbeddedNormalFormGlobal
-import DifferentialGeometry.Topology.Morse.ModelTransport
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
-import DifferentialGeometry.Topology.Embedding.GraphNeighborhood
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+module
+
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
+public import DifferentialGeometry.Topology.Embedding.GraphNeighborhood
+public import DifferentialGeometry.Topology.Embedding.LinearEquiv
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+public import DifferentialGeometry.Topology.Morse.EmbeddedNormalFormGlobal
+public import DifferentialGeometry.Topology.Morse.ModelTransport
+public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+
+public section
 
 open Set Metric Manifold
 open scoped Manifold ContDiff
 open DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 

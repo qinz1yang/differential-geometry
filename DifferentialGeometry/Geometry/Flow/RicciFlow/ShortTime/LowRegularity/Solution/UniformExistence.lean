@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.Absorption
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.AllTimes
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.Absorption
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Solution
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -31,8 +34,8 @@ structure HasUniformLowRegularityEnergyGate
     MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
     (∀ a : ℕ, a ≤ 3 →
       MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
-    HasEnergyLadderAbsorptionConstants (I := I) (M := M) g K.top K.rad
+    Energy.HasEnergyLadderAbsorptionConstants (I := I) (M := M) g K.top K.rad
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Solution
 
 end

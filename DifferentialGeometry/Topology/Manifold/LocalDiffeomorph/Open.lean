@@ -1,4 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 set_option autoImplicit false
 
@@ -6,7 +16,7 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-open Set Topology TopologicalSpace
+open Set _root_.Topology TopologicalSpace
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -141,3 +151,31 @@ theorem isLocalDiffeomorph_comp
     rfl
 
 end DifferentialGeometry
+
+namespace DifferentialGeometry.Topology.Manifold
+
+open Set Filter Function
+open scoped ContDiff
+
+variable {E F H H' M N : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [TopologicalSpace H] [TopologicalSpace H']
+  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
+  [TopologicalSpace M] [ChartedSpace H M]
+  [TopologicalSpace N] [ChartedSpace H' N]
+
+theorem isOpen_image_of_isLocalDiffeomorphAt {f : M → N} {U : Set M} (hU : IsOpen U)
+    (hf : ∀ x ∈ U, IsLocalDiffeomorphAt I J ∞ f x) : IsOpen (f '' U) := by
+  refine isOpen_iff_mem_nhds.mpr ?_
+  rintro _ ⟨x, hx, rfl⟩
+  obtain ⟨Φ, hxΦ, hΦ⟩ := hf x hx
+  have himg : Φ '' (Φ.source ∩ U) ⊆ f '' U := by
+    rintro _ ⟨z, hz, rfl⟩
+    exact ⟨z, hz.2, hΦ hz.1⟩
+  refine Filter.mem_of_superset ?_ himg
+  rw [hΦ hxΦ]
+  exact (Φ.toOpenPartialHomeomorph.isOpen_image_of_subset_source (Φ.open_source.inter hU)
+    inter_subset_left).mem_nhds ⟨x, ⟨hxΦ, hx⟩, rfl⟩
+
+end DifferentialGeometry.Topology.Manifold

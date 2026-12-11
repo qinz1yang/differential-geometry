@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleStabilizers
-import DifferentialGeometry.Geometry.Exponential.Flat.FiniteOrbitCounts
+module
 
-/-!
-The actual holonomy pole orbits are labelled by a set of at most three indices. Their real
-orbit and cyclic stabilizer cardinals retain the orbit-stabilizer products and the exact
-Burnside sum, supplying numerical signatures without a classification premise.
--/
+public import DifferentialGeometry.Geometry.Exponential.Flat.FiniteOrbitCounts
+public import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleStabilizers
+
+public section
 
 set_option autoImplicit false
 
@@ -13,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -58,7 +56,7 @@ theorem affineFree_unitPole_orbit_data (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
       exact hγ.symm.trans he
     have hc := affineFree_unit_fixed_card G b hb hfree γ (hpos γ) hne
     rw [hγ] at hc
-    exact (Nat.card_congr (unitPole_fixedByEquiv H a ha)).trans
+    exact (Nat.card_congr (unitPoleFixedByEquiv H a ha)).trans
       ((Nat.card_coe_set_eq _).trans hc)
   have hburn := finite_twoFixed_orbit_card_eq H P htwo
   have hsum := finite_orbit_sum_card H P
@@ -71,7 +69,7 @@ theorem affineFree_unitPole_orbit_data (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   refine ⟨k, hk, e, ?_, ?_⟩
   · rw [hsumFin, ← hburn, hkn]
   · intro i
-    have hd := affineFree_unitPole_stabilizer_order_cases G b hb hfree hpos (e i).out
+    have hd := affineFree_unitPole_stabilizer_order_cases G b hb hpos (e i).out
     let instOrbit : Fintype (MulAction.orbit H (e i).out) := Fintype.ofFinite _
     let instStabilizer : Fintype (MulAction.stabilizer H (e i).out) := Fintype.ofFinite _
     have hprod : Nat.card (MulAction.orbit H (e i).out) *
@@ -80,4 +78,4 @@ theorem affineFree_unitPole_orbit_data (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
         MulAction.card_orbit_mul_card_stabilizer_eq_card_group H (e i).out
     exact ⟨hd, hprod⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

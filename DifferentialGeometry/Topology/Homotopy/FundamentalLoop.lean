@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Homotopy.Adjunction
+module
 
+public import DifferentialGeometry.Topology.Homotopy.Adjunction
 
+@[expose] public section
 
 noncomputable section
 
@@ -10,8 +12,6 @@ open scoped Topology
 namespace DifferentialGeometry.Topology
 
 variable {N X : Type*} [TopologicalSpace X] [DecidableEq N]
-
-
 
 def genLoopFundamentalGroupMulEquiv (x : X) :
     FundamentalGroup (GenLoop N X x) GenLoop.const ≃* HomotopyGroup (Fin 1 ⊕ N) X x :=

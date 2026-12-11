@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+
+public section
 
 set_option autoImplicit false
 
@@ -7,8 +10,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open scoped _root_.Manifold ContDiff BigOperators
 
 private theorem matrix_quad_abs_le_of_component_bound
     {n : Type*} [Fintype n] (A : Matrix n n Real) {R : Real} (hR : 0 ≤ R)
@@ -53,7 +56,7 @@ theorem curvatureOperatorLowerBoundAt_iff_le_leastCurvatureOperatorEigenvalueAt
   rw [curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le basis horth]
   constructor <;> intro h <;> linarith
 
-theorem curvatureOperatorLowerBoundAt_sqrt_normSq0S
+theorem curvatureOperatorLowerBoundAt_sqrt_normSq
     [FiniteDimensional Real E]
     (g : SmoothRiemannianMetric I M) (x : M)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
@@ -61,25 +64,25 @@ theorem curvatureOperatorLowerBoundAt_sqrt_normSq0S
     curvatureOperatorLowerBoundAt (I := I) g x A
       (3 * Real.sqrt (normSq0S (I := I) g x 4 A.1)) := by
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x hdim
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin 3)) :=
-    metricInverseInBasis_of_orthonormal (I := I) g basis horth
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis horth
   have hcomp : ∀ i j, |curvatureOperatorMatrixAt (I := I) x basis A i j| ≤
       Real.sqrt (normSq0S (I := I) g x 4 A.1) := by
     intro i j
     have h := abs_component0S_le_sqrt_normSq0S (I := I) g basis hinv A.1
-      (slots4 (bivectorIndex3 i).1 (bivectorIndex3 i).2
-        (bivectorIndex3 j).2 (bivectorIndex3 j).1)
+      (slots4 (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+        (Analysis.LinearAlgebra.bivectorIndex3 j).2 (Analysis.LinearAlgebra.bivectorIndex3 j).1)
     change |rm04CompAt (I := I) basis A.1
-      (bivectorIndex3 i).1 (bivectorIndex3 i).2
-      (bivectorIndex3 j).2 (bivectorIndex3 j).1| ≤ _ at h
+      (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+      (Analysis.LinearAlgebra.bivectorIndex3 j).2 (Analysis.LinearAlgebra.bivectorIndex3 j).1| ≤ _ at h
     simpa only [rm04CompAt_apply, curvatureOperatorMatrixAt, tensor04StandardAt_apply] using h
   intro n c v w
   rw [algebraicCurvatureOperatorQuadraticEval_eq_bivectorQuad (I := I) x basis A c v w,
     algebraicCurvatureIdentityQuadraticEval_eq_bivectorNormSq (I := I) g x c v w basis horth]
   let b : Fin 3 → Real := fun i => ∑ k : Fin n, c k *
-    (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-      basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1)
+    (basis.repr (v k) (Analysis.LinearAlgebra.bivectorIndex3 i).1 * basis.repr (w k) (Analysis.LinearAlgebra.bivectorIndex3 i).2 -
+      basis.repr (v k) (Analysis.LinearAlgebra.bivectorIndex3 i).2 * basis.repr (w k) (Analysis.LinearAlgebra.bivectorIndex3 i).1)
   have hbound := matrix_quad_abs_le_of_component_bound
     (curvatureOperatorMatrixAt (I := I) x basis A) (Real.sqrt_nonneg _) hcomp b
   simp only [Fintype.card_fin, Nat.cast_ofNat] at hbound
@@ -95,13 +98,13 @@ theorem exists_curvatureOperatorLowerBoundAt_metricRm04
       curvatureOperatorLowerBoundAt (I := I) g x
         ⟨metricRm04 (I := I) g x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩ K := by
-  obtain ⟨K, _, hK⟩ := exists_rm04_bound (I := I) g
+  obtain ⟨K, _, hK⟩ := exists_normSq_metricRm04_bound (I := I) g
   refine ⟨3 * Real.sqrt K + 1, by positivity, fun x => ?_⟩
   have hdimx : Module.finrank Real (TangentSpace I x) = 3 := hdim
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x hdimx
   rw [curvatureOperatorLowerBoundAt_iff_le_leastCurvatureOperatorEigenvalueAt
     (I := I) g x basis horth]
-  have h := curvatureOperatorLowerBoundAt_sqrt_normSq0S (I := I) g x hdimx
+  have h := curvatureOperatorLowerBoundAt_sqrt_normSq (I := I) g x hdimx
     ⟨metricRm04 (I := I) g x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩
   rw [curvatureOperatorLowerBoundAt_iff_le_leastCurvatureOperatorEigenvalueAt

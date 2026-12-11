@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SingularSubdivision
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexPushFaces
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SingularSubdivision
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexPushFaces
+
+@[expose] public section
 
 /-! # Exact ordered faces of the universal subdivided simplex chains -/
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.LocalJetSubsequence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.LocalJetSubsequence
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,11 +11,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds
 
-open Bundle Set Filter
-open scoped Manifold Topology ContDiff
+
+open _root_.Bundle Set Filter
+open scoped _root_.Manifold _root_.Topology ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -31,7 +35,7 @@ structure SeqBallGeometry
     ∀ x : (X.obj j).M,
       riemannianEDistOf (I := I) (X.obj j).metric (X.obj j).basepoint x ≤
         ENNReal.ofReal (n : Real) →
-      curvDerivNorm (I := I) p (X.obj j).metric x ≤ C n p
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj j).metric x ≤ C n p
 
 namespace SeqBallGeometry
 
@@ -73,7 +77,7 @@ theorem bound_of_le
     ∀ x : (X.obj j).M,
       riemannianEDistOf (I := I) (X.obj j).metric (X.obj j).basepoint x ≤
         ENNReal.ofReal (n' : Real) →
-      curvDerivNorm (I := I) p (X.obj j).metric x ≤ h.C n p := by
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj j).metric x ≤ h.C n p := by
   intro j hnj x hx
   exact h.bound n p j hnj x (hx.trans (ENNReal.ofReal_le_ofReal (Nat.cast_le.mpr hn)))
 
@@ -91,12 +95,12 @@ theorem exists_subseq_seqBallGeometry_of_local_jets
         let _ : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C) :
+            ENNReal.ofReal A → Curvature.CurvatureOperator.Derivatives.curvDerivNorm (I := I) p (X.obj i).metric x ≤ C) :
     ∃ φ : Nat → Nat, StrictMono φ ∧
       Nonempty (SeqBallGeometry (I := I) (X.subseq φ)) := by
   obtain ⟨φ, hφ, C, hC0, hC⟩ :=
     exists_subsequence_curvDerivNorm_ball_le_of_local_jets X hjets
   exact ⟨φ, hφ, ⟨{ C := C, nonneg := hC0, bound := fun n p j hnj => hC n p j hnj }⟩⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds

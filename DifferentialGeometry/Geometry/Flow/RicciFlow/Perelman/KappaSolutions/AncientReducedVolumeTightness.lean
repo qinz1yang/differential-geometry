@@ -1,19 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostTwoPoint
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostTwoPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 
-noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Filter Set MeasureTheory
+open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Measure
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Estimates
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open CanonicalNeighborhood
 open scoped ContDiff ENNReal _root_.Topology
 
@@ -22,13 +24,13 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : T2Space F.M := F.t2
-private local instance : SigmaCompactSpace F.M := F.sigmaCompact
+local instance AncientReducedVolumeTightness.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance AncientReducedVolumeTightness.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance AncientReducedVolumeTightness.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
+local instance AncientReducedVolumeTightness.instT2SpaceM : T2Space F.M := F.t2
+local instance AncientReducedVolumeTightness.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
@@ -36,21 +38,21 @@ theorem ancient_redLength_ge_rescaled_distance_sq
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q x : F.M) {tau A : ℝ}
     (htau : 0 < tau) (hbase : redLength F.S 0 p q tau ≤ A) :
-    let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))
+    let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))
     (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ * (riemannianEDistOf g q x).toReal ^ 2 - 1 - A ≤
       redLength F.S 0 p x tau := by
   have h := ancient_reducedCost_two_point_between F hF p q x htau
   simp only [one_div] at h
   change (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ *
-    (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal ^ 2 / tau - 1 -
+    (riemannianEDistOf (I := I) (F.S.metric (-tau)) q x).toReal ^ 2 / tau - 1 -
     redLength F.S 0 p q tau ≤ redLength F.S 0 p x tau at h
   dsimp only
   rw [edistOf_scale, ENNReal.toReal_mul,
     ENNReal.toReal_ofReal (Real.sqrt_nonneg _), Real.sqrt_inv, mul_pow, inv_pow,
     Real.sq_sqrt htau.le]
   have heq : (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ *
-      (tau⁻¹ * (riemannianEDistOf (F.S.base.metric (-tau)) q x).toReal ^ 2) =
-      (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ * (riemannianEDistOf (F.S.base.metric (-tau)) q x).toReal ^ 2 / tau := by
+      (tau⁻¹ * (riemannianEDistOf (F.S.metric (-tau)) q x).toReal ^ 2) =
+      (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ * (riemannianEDistOf (F.S.metric (-tau)) q x).toReal ^ 2 / tau := by
     ring
   rw [heq]
   linarith
@@ -59,37 +61,37 @@ private theorem rescaled_ricci_nonnegative
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {tau : ℝ} (htau : 0 < tau) :
     RicciBoundedBelow (I := I)
-      (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))) 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+      (scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))) 0 := by
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro x v
   rw [zero_mul, ← metricRicciAt_apply_eq_ricciTensor]
   apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
   rw [metricAlgebraicCurvatureTensorAt_scaleMetric]
   apply algebraicCurvatureOperatorNonnegativeCone.smul_mem ?_ (inv_pos.mpr htau).le
   apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-    (F.S.base.metric (-tau)) x).mpr
+    (F.S.metric (-tau)) x).mpr
   intro n c a b
-  simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
     hF.nonnegativeCurvatureOperator (-tau) (neg_nonpos.mpr htau.le) x n c a b
 
 theorem ancient_lintegral_exp_neg_redLength_tail_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q : F.M) {tau A : ℝ}
     (htau : 0 < tau) (hbase : redLength F.S 0 p q tau ≤ A) (N : ℕ) :
-    let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))
+    let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))
     ∫⁻ x in {x : F.M | (N : ℝ) ≤ (riemannianEDistOf g q x).toReal},
         ENNReal.ofReal (Real.exp (-redLength F.S 0 p x tau)) ∂riemannianVolumeMeasure (I := I) (M := F.M) g ≤
       ENNReal.ofReal (Real.exp (1 + A)) *
         (((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere univ) *
           ENNReal.ofReal ((Module.finrank ℝ E : ℝ)⁻¹)) * gaussianTail (Module.finrank ℝ E) (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ N := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, x, hx⟩ := hF.notFlat
-    exact Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) x (by norm_num : 0 < 4) (F.S.base.rm04 t x) hx⟩
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
+      (F.S.metric t) x (by norm_num : 0 < 4) (F.S.rm04 t x) hx⟩
   let _ : ConnectedSpace F.M := hF.connected
-  let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))
-  have hc : RiemannianMetricComplete (I := I) (F.S.base.metric (-tau)) :=
+  let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))
+  have hc : RiemannianMetricComplete (I := I) (F.S.metric (-tau)) :=
     ⟨hF.complete (-tau) (neg_nonpos.mpr htau.le)⟩
   have hcomplete : RiemannianMetricComplete (I := I) g :=
     hc.of_lower (inv_pos.mpr htau) (fun _ _ => le_rfl)
@@ -124,7 +126,7 @@ theorem ancient_exp_neg_redLength_uniform_tightness
     (A : ℝ) {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ N : ℕ, ∀ (p q : F.M) (tau : ℝ) (htau : 0 < tau),
       redLength F.S 0 p q tau ≤ A →
-      let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))
+      let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.metric (-tau))
       ∫⁻ x in {x : F.M | (N : ℝ) ≤ (riemannianEDistOf g q x).toReal},
           ENNReal.ofReal (Real.exp (-redLength F.S 0 p x tau))
           ∂riemannianVolumeMeasure (I := I) (M := F.M) g ≤ ε := by
@@ -142,4 +144,4 @@ theorem ancient_exp_neg_redLength_uniform_tightness
   exact (ancient_lintegral_exp_neg_redLength_tail_le F hF p q htau hbase N).trans
     (hN N le_rfl).le
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

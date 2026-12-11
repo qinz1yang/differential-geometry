@@ -1,17 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.ActualBlockBudgets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitativeApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
+module
 
-/-!
-# Boundary port (lane B-PORT-A): circle / slim / edge coordinate Lipschitz and cutoff germs (CGP02 (b) inputs)
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitativeApplications
+public import DifferentialGeometry.Geometry.Collapse.Fibration.BlockBudgets
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualBlockBudgets.lean` by `build-logs/scratch/B-PORT-A/gen_shared.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,8 +13,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -28,10 +21,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-
-attribute [local instance] nezero_finrank_euclideanThree_LC87
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Profiles
 
@@ -55,25 +46,22 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax : ℝ}
   {τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The circle chart coordinate `η_j : X → ℝ²` of the family (normalized at `j`); the coordinate
-of the circle block of `𝓔⁰`. -/
-def cgpCircleCoord_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def circleCoord (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (j : X) (hj : j ∈ L.circle.centres) : X → ℝ² :=
   let c := L.circle.chart j hj
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   c.coord
 
-/-- The circle coordinate `η_j` is `2/ρ(j)`-Lipschitz on the physical ball `B(j, 200ρ(j))`. -/
-theorem cgpCircleCoord_lipschitz_BAUGP
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
+theorem circleCoord_lipschitz
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) :
     ∀ y ∈ ball j (200 * ρ j), ∀ z ∈ ball j (200 * ρ j),
-      ‖cgpCircleCoord_BAUGP L j hj y - cgpCircleCoord_BAUGP L j hj z‖ ≤ 2 / ρ j * dist y z := by
+      ‖circleCoord L j hj y - circleCoord L j hj z‖ ≤ 2 / ρ j * dist y z := by
   intro y hy z hz
   have hc := L.circle.chart_center j hj
   have hrj := hρ j
-  have hy1 : (ρ j)⁻¹ * dist y j < 200 := inv_mul_dist_lt_of_mem_ball_LC87 hrj hy
-  have hz1 : (ρ j)⁻¹ * dist z j < 200 := inv_mul_dist_lt_of_mem_ball_LC87 hrj hz
+  have hy1 : (ρ j)⁻¹ * dist y j < 200 := inv_mul_dist_lt_of_mem_ball hrj hy
+  have hz1 : (ρ j)⁻¹ * dist z j < 200 := inv_mul_dist_lt_of_mem_ball hrj hz
   have he : ((2 : NNReal) : ℝ) * ((ρ j)⁻¹ * dist y z) = 2 / ρ j * dist y z := by
     push_cast
     ring
@@ -95,51 +83,47 @@ theorem cgpCircleCoord_lipschitz_BAUGP
   rw [← dist_eq_norm]
   linarith
 
-/-- The circle coordinate is smooth on the physical ball `B(j, 200ρ(j))`. -/
-theorem cgpCircleCoord_contMDiffOn_BAUGP
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
+theorem circleCoord_contMDiffOn
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) :
-    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (cgpCircleCoord_BAUGP L j hj) (ball j (200 * ρ j)) := by
+    ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (circleCoord L j hj) (ball j (200 * ρ j)) := by
   have hc := L.circle.chart_center j hj
   have hrj := hρ j
   let c := L.circle.chart j hj
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   have hc' : c.center = j := hc
   refine c.contMDiffOn_coord.mono fun x hx => ?_
-  have hd := @inv_mul_dist_lt_of_mem_ball_LC87 X mX ρ j x 200 hrj hx
+  have hd := @inv_mul_dist_lt_of_mem_ball X mX ρ j x 200 hrj hx
   change (ρ j)⁻¹ * @dist X mX.toDist x c.center < 200
   rw [hc']
   exact hd
 
-/-- Near a point of the physical ball `B(j, 200ρ(j))` the circle cutoff is `ψ ∘ η_j`
-(LC87 packet (ii)). -/
-theorem circle_cutoff_eventuallyEq_KA2_BAUGP
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
+theorem circleFamilyOn_cutoff_eventuallyEq
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j)) :
     L.circle.cutoff j =ᶠ[𝓝 x]
-      fun y => circleCutoffBump_LC87 (cgpCircleCoord_BAUGP L j hj y) := by
+      fun y => circleCutoffBump (circleCoord L j hj y) := by
   filter_upwards [isOpen_ball.mem_nhds hx] with y hy
   have h : L.circle.cutoff j y = if dist y j < 200 * ρ j then
-      circleCutoffBump_LC87 (cgpCircleCoord_BAUGP L j hj y) else 0 :=
-    L.circle_cutoff_apply_BAUGP hj y
+      circleCutoffBump (circleCoord L j hj y) else 0 :=
+    L.circle_cutoff_apply hj y
   simp only [h, mem_ball.mp hy, ↓reduceIte]
 
-/-- The slim coordinate is `(1 + σ)/ρ(j)`-Lipschitz for the physical distance. -/
-theorem slimCentre_coord_lipschitz_KA2_BAUGP {β₁ : ℝ} {j : X}
+theorem slimCentreOn_coord_lipschitz {β₁ : ℝ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ 1 + σs) (y z : X) :
-    |c.coord_BCG2 y - c.coord_BCG2 z| ≤ (1 + σs) / ρ j * dist y z := by
+    |c.coord y - c.coord z| ≤ (1 + σs) / ρ j * dist y z := by
   have hrj := hρ j
   have he : ((Real.toNNReal (1 + σs) : NNReal) : ℝ) * ((ρ j)⁻¹ * dist y z) =
       (1 + σs) / ρ j * dist y z := by
     rw [Real.coe_toNNReal _ hσs]
     field_simp
-  let P := c.packet
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
@@ -149,57 +133,53 @@ theorem slimCentre_coord_lipschitz_KA2_BAUGP {β₁ : ℝ} {j : X}
   change |P.coord y - P.coord z| ≤ (1 + σs) / ρ j * @dist X mX.toDist y z
   linarith
 
-/-- Where the slim cutoff is nonzero, `|η_j| < 89·10⁴Δ`. -/
-theorem slimCentre_abs_coord_lt_of_cutoff_ne_zero_KA2_BAUGP {β₁ : ℝ} {j : X}
-    (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {y : X} (hy : c.cutoff_BCNT y ≠ 0) :
-    |c.coord_BCG2 y| < 89 * 10 ^ 4 * Δ := by
-  let P := c.packet
+theorem slimCentreOn_abs_coord_lt_of_cutoff_ne_zero {β₁ : ℝ} {j : X}
+    (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {y : X} (hy : c.cutoff y ≠ 0) :
+    |c.coord y| < 89 * 10 ^ 4 * Δ := by
+  let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact (P.cutoff_ne_zero y hy).2
 
-theorem slimFamily_cutoff_eq_KA2_BAUGP
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
-    (hj : j ∈ L.slim.centres) : L.slim.cutoff_BCNT j = (L.slim.centre j hj).cutoff_BCNT := by
-  unfold SlimFamilyOn.cutoff_BCNT
+theorem slimFamilyOn_cutoff_eq
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
+    (hj : j ∈ L.slim.centres) : L.slim.cutoff j = (L.slim.centre j hj).cutoff := by
+  unfold SlimFamilyOn.cutoff
   rw [dite_eq_left hj]
 
-/-- Near a point of the physical ball `B(j, 10⁶Δρ(j))` the slim cutoff is `φ(η_j/(10⁵Δ))`
-(LC87 packet (ii)). -/
-theorem slim_cutoff_eventuallyEq_KA2_BAUGP
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
+theorem slimFamilyOn_cutoff_eventuallyEq
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.slim.centres) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) :
-    L.slim.cutoff_BCNT j =ᶠ[𝓝 x]
-      fun y => slimCutoffProfile_LC87 ((L.slim.centre j hj).coord_BCG2 y / (10 ^ 5 * Δ)) := by
+    L.slim.cutoff j =ᶠ[𝓝 x]
+      fun y => slimCutoffProfile ((L.slim.centre j hj).coord y / (10 ^ 5 * Δ)) := by
   filter_upwards [isOpen_ball.mem_nhds hx] with y hy
-  rw [slimFamily_cutoff_eq_KA2_BAUGP L hj, L.slim_cutoff_apply_BAUGP hj y]
+  rw [slimFamilyOn_cutoff_eq L hj, L.slim_cutoff_apply hj y]
   simp only [mem_ball.mp hy, ↓reduceIte]
 
-/-- The edge coordinate `η_j` is `(1 + σ)/ρ(j)`-Lipschitz for the physical distance. -/
-theorem EdgeFamilyOn.coord_lipschitz_KA2_BAUGP {β : ℕ → ℝ}
+theorem EdgeFamilyOn.coord_lipschitz_of_nonneg {β : ℕ → ℝ}
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hσc : 0 ≤ 1 + σc) {j : X}
     (hj : j ∈ F.centres) (y z : X) :
-    |F.coord_BAUGA j y - F.coord_BAUGA j z| ≤ (1 + σc) / ρ j * dist y z := by
+    |F.coord j y - F.coord j z| ≤ (1 + σc) / ρ j * dist y z := by
   have hrj := hρ j
   have he : ((Real.toNNReal (1 + σc) : NNReal) : ℝ) * ((ρ j)⁻¹ * dist y z) =
       (1 + σc) / ρ j * dist y z := by
     rw [Real.coe_toNNReal _ hσc]
     field_simp
-  rw [F.coord_BAUGA_of_mem hj]
-  unfold EdgeFamilyOn.coord_BCG1
+  rw [F.coord_eq_coordOfMem_of_mem hj]
+  unfold Collapse.EdgeFamilyOn.coordOfMem
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
@@ -209,16 +189,13 @@ theorem EdgeFamilyOn.coord_lipschitz_KA2_BAUGP {β : ℕ → ℝ}
   change |C.coord y - C.coord z| ≤ (1 + σc) / ρ j * @dist X mX.toDist y z
   linarith
 
-/-- **The edge height near a collar point** (LFR38's collar, LC84 item 3): at a collar point `x` of
-the chart at `j`, `ρ(x)/ρ(j) ≥ 99/100` and `t = F/ρ` is `(1 + γ)/ρ(x)`-Lipschitz on the physical
-ball `B(x, 100ρ(x))`. -/
-theorem EdgeFamilyOn.height_lipschitz_of_collar_KA2_BAUGP {β : ℕ → ℝ}
+theorem EdgeFamilyOn.height_lipschitz_of_collar {β : ℕ → ℝ}
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X} (hj : j ∈ F.centres)
-    {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (hcoord : |F.coord_BAUGA j x| ≤ 10 * Δ)
+    {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) (hcoord : |F.coord j x| ≤ 10 * Δ)
     (h1 : Δ / 10 ≤ F.smoothing x / ρ x) (h2 : F.smoothing x / ρ x ≤ 10 * Δ) :
     99 / 100 ≤ ρ x / ρ j ∧ ∀ y ∈ ball x (100 * ρ x), ∀ z ∈ ball x (100 * ρ x),
       |F.smoothing y / ρ y - F.smoothing z / ρ z| ≤ (1 + γc) / ρ x * dist y z := by
-  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
+  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball (hρ j) hx
   have hc := F.chart_center j hj
   have hrj := hρ j
   have hrx := hρ x
@@ -235,14 +212,14 @@ theorem EdgeFamilyOn.height_lipschitz_of_collar_KA2_BAUGP {β : ℕ → ℝ}
   have hlipeq : ∀ y z : X, (1 + γc) * ((ρ j)⁻¹ * dist y z / (ρ x / ρ j)) =
       (1 + γc) / ρ x * dist y z := fun y z => by
     field_simp
-  rw [F.coord_BAUGA_of_mem hj] at hcoord
-  unfold EdgeFamilyOn.coord_BCG1 at hcoord
+  rw [F.coord_eq_coordOfMem_of_mem hj] at hcoord
+  unfold Collapse.EdgeFamilyOn.coordOfMem at hcoord
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
@@ -257,13 +234,12 @@ theorem EdgeFamilyOn.height_lipschitz_of_collar_KA2_BAUGP {β : ℕ → ℝ}
   refine ⟨hqq.1, fun y hy z hz => ?_⟩
   have hy' : y ∈ ball x (100 * (ρ x / ρ j)) := hball y hy
   have hz' : z ∈ ball x (100 * (ρ x / ρ j)) := hball z hz
-  have h := (abs_euclid_one_sub_le_KA2 _ _).trans (hJlip y hy' z hz')
+  have h := (abs_euclid_one_sub_le _ _).trans (hJlip y hy' z hz')
   change |Fs y / ρ j / (ρ y / ρ j) - Fs z / ρ j / (ρ z / ρ j)| ≤
     (1 + γc) * ((ρ j)⁻¹ * @dist X mX.toDist y z / (ρ x / ρ j)) at h
   rw [hq y, hq z, hlipeq y z] at h
   exact h
 
 end Families
-
 
 end DifferentialGeometry.Geometry.Collapse

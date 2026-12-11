@@ -1,22 +1,26 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
+module
 
-/-!
-# LFR20 item 3 in sequence form (modulo LFR14 data)
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
+public import DifferentialGeometry.Geometry.Metric.Splitting.Distance
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrame
+public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingDerivative
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-Blueprint LFR20 (master207A:26358), item 3, with `L = 10⁶Δ`, `e = Δ/100`, `a = 9L/10`,
-`b = 19L/20`, for LFR14's embeddings `j i` and slim charts `c i` (`f_i = η_i ∘ j_i`):
-eventually,
-
-1. `|f_i - t| < 2e` on the cylinder `{|t| ≤ b}`;
-2. `∂_t f_i = d f_i(V) > 3/4` on the cylinder, and `dt(V) = 1`, so every straight interpolation
-   `(1 - u) t + u f_i`, `u ∈ [0, 1]`, has derivative `> 3/4` along `V` (transverse);
-3. every point of every source fibre over `[-a, a]` in `B(p i, L)` is `j i` of a point with
-   `|t| < 0.93 L < b` (the image contains EVERY source fibre);
-4. the inverse images of `[-a, a]` under every interpolation lie in `{|t| < a + 2e}`, inside the
-   compact `Q = {|t| ≤ a + 3e} ⊂ {|t| < b}`.
-
-`mvfderiv_splitting_fst_vertical`: `dt(V) = 1` for LFR18's vertical field.
--/
+public section
 
 set_option autoImplicit false
 
@@ -27,15 +31,14 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.ExactSplitting
-open GC.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Convergence
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 section Vertical
 
@@ -45,29 +48,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
   [CompleteSpace N] {r : ℕ∞} {W : Type*} [MetricSpace W]
-
-/-- **`dt(V) = 1`.** The splitting coordinate has derivative one along LFR18's vertical field. -/
-theorem mvfderiv_splitting_fst_vertical
-    (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
-    (hr : 2 ≤ r)
-    (hnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
-    (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) {ℓ : ℝ} (hℓ : 0 < ℓ) (V : ∀ x : N, TangentSpace I x)
-    (hVdir : ∀ x, G.finiteMinimizingDirectionsTo
-      {Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x = {V x}) (x : N) :
-    mvfderiv I (fun y => (Φ y).fst) x (V x) = 1 := by
-  obtain ⟨w, hw1, hdw, hline⟩ := exists_unit_line_expMap_forall G hr hnorm Φ x
-    (u := (1 : ℝ)) (by simp)
-  have hmem : (w : TangentSpace I x) ∈ G.finiteMinimizingDirectionsTo
-      {Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x := by
-    refine ⟨hw1, ?_⟩
-    rw [infDist_singleton, dist_splitting_shift Φ x hℓ.le]
-    erw [hline ℓ hℓ.le]
-    rw [smul_eq_mul, mul_one]
-    exact mem_singleton _
-  rw [hVdir x] at hmem
-  have hwV : (w : TangentSpace I x) = V x := hmem
-  rw [← hwV]
-  exact hdw
 
 end Vertical
 
@@ -83,7 +63,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
   {W : Type*} [MetricSpace W]
 
-/-- **LFR20 item 3, sequence form (modulo LFR14 data).** -/
 theorem eventually_slimChart_model_embedding [CompactSpace W]
     {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -121,7 +100,7 @@ theorem eventually_slimChart_model_embedding [CompactSpace W]
               |(Φ x).fst| < 9 / 10 * (10 ^ 6 * Δ) + 2 * (Δ / 100))) ∧
         ∀ y ∈ ball (p i) (10 ^ 6 * Δ), |(c i).coord y| ≤ 9 / 10 * (10 ^ 6 * Δ) →
           ∃ x, |(Φ x).fst| < 93 / 100 * (10 ^ 6 * Δ) ∧ j i x = y := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num) hΔ
   set L : ℝ := 10 ^ 6 * Δ with hLdef
   have hL : 0 < L := by positivity
   set b : ℝ := 95 / 100 * L with hbdef
@@ -145,24 +124,29 @@ theorem eventually_slimChart_model_embedding [CompactSpace W]
   have hCyl : IsCompact Cyl := isCompact_splitting_cylinder Φ b
   have hDb : ∀ x ∈ Cyl, dist x q < 96 / 100 * L := by
     intro x hx
-    refine (dist_le_of_splitting hD Φ hq0 hx).trans_lt ?_
+    refine (dist_le_of_splitting_zero_factor hD Φ hq0 hx).trans_lt ?_
     rw [Real.sqrt_lt' (by positivity)]
-    nlinarith
+    dsimp only [b, L]
+    nlinarith only [sq_pos_of_pos hΔ0]
   have hDsh : ∀ x ∈ Cyl, dist (sh x) q < 3 * L := by
     intro x hx
     have hx' : |(Φ (sh x)).fst| ≤ b + ℓ := by
       rw [hshfst]
-      exact (abs_add_le _ _).trans (by rw [abs_of_pos hℓ]; linarith [show |(Φ x).fst| ≤ b from hx])
-    refine (dist_le_of_splitting hD Φ hq0 hx').trans_lt ?_
+      exact (abs_add_le _ _).trans (by
+        rw [abs_of_pos hℓ]
+        exact add_le_add (show |(Φ x).fst| ≤ b from hx) (le_refl ℓ))
+    refine (dist_le_of_splitting_zero_factor hD Φ hq0 hx').trans_lt ?_
     rw [Real.sqrt_lt' (by positivity)]
-    nlinarith
-  have hshd : ∀ x, dist x (sh x) = ℓ := fun x => dist_splitting_shift Φ x hℓ.le
+    dsimp only [b, ℓ, L]
+    nlinarith only [sq_pos_of_pos hΔ0]
+  have hshd : ∀ x, dist x (sh x) = ℓ := fun x => DifferentialGeometry.Geometry.Metric.Splitting.dist_splitting_shift Φ x hℓ.le
   obtain ⟨V, hVdir, hVcont, -⟩ := exists_vertical_field_eventually_inverse_directions_close hr G
     hGnorm g hmetric hK q j hexh hconv hdist hcover Φ hℓ hCyl
   have hball : ∀ᶠ i in atTop, ∀ x ∈ Cyl, j i x ∈ ball (p i) L ∧ dist (j i (sh x)) (p i) < 4 * L ∧
       L < dist (j i x) (j i (sh x)) := by
     filter_upwards [hdist (3 * L) (L / 100) (by positivity)] with i hi x hx
-    have hxq : x ∈ ball q (3 * L) := mem_ball.mpr ((hDb x hx).trans (by linarith))
+    have hxq : x ∈ ball q (3 * L) :=
+      mem_ball.mpr ((hDb x hx).trans (by linarith only [hL]))
     have hshq : sh x ∈ ball q (3 * L) := mem_ball.mpr (hDsh x hx)
     have hqq : q ∈ ball q (3 * L) := mem_ball_self (by positivity)
     have h1 := abs_lt.mp (hi x hxq q hqq)
@@ -170,10 +154,10 @@ theorem eventually_slimChart_model_embedding [CompactSpace W]
     have h3 := abs_lt.mp (hi x hxq (sh x) hshq)
     rw [hpt i] at h1 h2
     refine ⟨mem_ball.mpr ?_, ?_, ?_⟩
-    · linarith [hDb x hx]
-    · linarith [hDsh x hx]
+    · linarith only [h1.2, hDb x hx, hL]
+    · linarith only [h2.2, hDsh x hx, hL]
     · rw [hshd x] at h3
-      linarith
+      linarith only [h3.1, hℓdef, hL]
   have hsmooth : ∀ᶠ i in atTop, ∀ x ∈ Cyl, MDifferentiableAt I 𝓘(ℝ, ℝ) (c i).coord (j i x) := by
     filter_upwards [hball] with i hi x hx
     have hxb := (hi x hx).1
@@ -194,16 +178,21 @@ theorem eventually_slimChart_model_embedding [CompactSpace W]
       Bundle.ContMDiffRiemannianMetric.expMap_smul_eq_intrinsicGeodesic (g i) (hEnorm i)] at hwend
     refine (c i).test (j i x) hxb (j i (sh x)) (mem_ball.mpr ?_) hlt w hw1 hwend
     rw [lt_div_iff₀ hσ]
-    nlinarith
-  have hstep2 := eventually_three_quarters_lt_mvfderiv_vertical hr G hGnorm g hmetric hK q j hexh
+    have hσ4 : 4 * σ ≤ 1 := by linarith only [hσ1]
+    calc
+      dist (j i (sh x)) (p i) * σ < (4 * L) * σ := mul_lt_mul_of_pos_right hshb hσ
+      _ = (4 * σ) * L := by ring
+      _ ≤ 1 * L := mul_le_mul_of_nonneg_right hσ4 hL.le
+      _ = L := one_mul L
+  have hstep2 := FiniteSurface.eventually_three_quarters_lt_mvfderiv_vertical hr G hGnorm g hmetric hK q j hexh
     hconv hdist hcover Φ hℓ hσ hCyl V hVdir hVcont (fun i => (c i).coord)
     (fun i x => ((α i).toFun x).fst) (fun i => (c i).lipschitz) hsmooth h19 hU hσ1
   have hval : ∀ᶠ i in atTop, ∀ x ∈ Cyl,
       dist ((Φ x).fst) (((α i).toFun (j i x)).fst) < Δ / 100 :=
     Metric.tendstoUniformlyOn_iff.mp (hU Cyl hCyl) (Δ / 100) (by positivity)
-  refine ⟨V, hVdir, mvfderiv_splitting_fst_vertical G hr hGnorm Φ hℓ V hVdir, ?_⟩
+  refine ⟨V, hVdir, DifferentialGeometry.Geometry.mvfderiv_splitting_fst_vertical G hr hGnorm Φ hℓ V hVdir, ?_⟩
   filter_upwards [hball, hstep2, hval,
-    hcover (92 / 100 * L) (93 / 100 * L) (by positivity) (by linarith)] with
+    hcover (92 / 100 * L) (93 / 100 * L) (by positivity) (by linarith only [hL])] with
     i hbi hst hvi hcov
   refine ⟨fun x hx => ?_, fun y hy hya => ?_⟩
   · have hfv : |(c i).coord (j i x) - (Φ x).fst| < 2 * (Δ / 100) := by
@@ -212,21 +201,22 @@ theorem eventually_slimChart_model_embedding [CompactSpace W]
       rw [Real.dist_eq] at h2
       have := abs_sub_le ((c i).coord (j i x)) (((α i).toFun (j i x)).fst) ((Φ x).fst)
       rw [abs_sub_comm (((α i).toFun (j i x)).fst)] at this
-      linarith
+      linarith only [h1, h2, this]
     have hd := hst x hx
-    refine ⟨(hbi x hx).1, hfv, hd, fun u hu => ⟨three_quarters_lt_interpolation_deriv hd hu, ?_⟩⟩
-    have h := (interpolation_enclosure (t := (Φ x).fst) (f := (c i).coord (j i x))
+    refine ⟨(hbi x hx).1, hfv, hd, fun u hu => ⟨Analysis.three_quarters_lt_interpolation_deriv hd hu, ?_⟩⟩
+    have h := (Analysis.interpolation_enclosure (t := (Φ x).fst) (f := (c i).coord (j i x))
       (c := 2 * (Δ / 100)) (a := 9 / 10 * L) hfv hu).2
     exact h
-  · have hyd := (c i).enclosure y hy (by nlinarith)
+  · have hyd := (c i).enclosure y hy (by linarith only [hya, hL])
     have hyb : y ∈ ball (j i q) (92 / 100 * L) := by
       rw [hpt i, mem_ball]
-      linarith
+      linarith only [hyd, hL, hLdef, hΔ0]
     obtain ⟨x, hxq, rfl⟩ := hcov hyb
     refine ⟨x, ?_, rfl⟩
-    have h1 : |(Φ x).fst - (Φ q).fst| ≤ dist (Φ x) (Φ q) := abs_fst_sub_le_dist_withLp _ _
+    have h1 : |(Φ x).fst - (Φ q).fst| ≤ dist (Φ x) (Φ q) := by
+      simpa only [Real.dist_eq] using WithLp.dist_fst_le (Φ x) (Φ q)
     rw [hq0, sub_zero, Φ.dist_eq] at h1
     have := mem_ball.mp hxq
-    linarith
+    linarith only [h1, this]
 
 end DifferentialGeometry.Geometry.Collapse

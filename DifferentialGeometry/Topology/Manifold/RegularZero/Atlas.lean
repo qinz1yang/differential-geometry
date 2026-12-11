@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,18 +13,17 @@ variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimension
   {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ B]
   {g : A → B} {S : Set A} {n : ℕ∞ω}
 
-private def coordinates (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
+def coordinates (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :=
   (exists_coordinates_finrank hn hs hg x.property.1 (hr x x.property.1 x.property.2)).choose
 
-private theorem coordinates_spec (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
+theorem coordinates_spec (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :
     x.val ∈ (coordinates hn hs hg hr x).source ∧
       (coordinates hn hs hg hr x).source ⊆ S ∧
       (∀ y, (coordinates hn hs hg hr x y).1 = g y) ∧
       (coordinates hn hs hg hr x x.val).2 = 0 :=
   (exists_coordinates_finrank hn hs hg x.property.1 (hr x x.property.1 x.property.2)).choose_spec
-
 
 def chart (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :
@@ -29,23 +32,19 @@ def chart (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
   fiberChart g (coordinates hn hs hg hr x)
     (coordinates_spec hn hs hg hr x).2.2.1 (coordinates_spec hn hs hg hr x).2.1 x
 
-
-theorem mem_chart_source (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
+protected theorem mem_chart_source (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :
     x ∈ (chart hn hs hg hr x).source := (coordinates_spec hn hs hg hr x).1
-
 
 theorem chart_center (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :
     chart hn hs hg hr x x = 0 := (coordinates_spec hn hs hg hr x).2.2.2
-
 
 theorem contDiffOn_chart_symm (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) (x : {y : A // y ∈ S ∧ g y = 0}) :
     ContDiffOn ℝ n (fun z => ((chart hn hs hg hr x).symm z).val)
       (chart hn hs hg hr x).target := by
   apply contDiffOn_fiberChart_symm
-
 
 theorem contDiffOn_chart_transition (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x))
@@ -55,7 +54,6 @@ theorem contDiffOn_chart_transition (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDif
         (chart hn hs hg hr x).symm ⁻¹' (chart hn hs hg hr y).source) :=
   by apply contDiffOn_fiberChart_transition
 
-
 @[reducible]
 def chartedSpace (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) :
@@ -63,9 +61,8 @@ def chartedSpace (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
       {y : A // y ∈ S ∧ g y = 0} where
   atlas := range (chart hn hs hg hr)
   chartAt := chart hn hs hg hr
-  mem_chart_source := mem_chart_source hn hs hg hr
+  mem_chart_source := RegularZero.mem_chart_source hn hs hg hr
   chart_mem_atlas x := ⟨x,rfl⟩
-
 
 theorem isManifold (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) :
@@ -77,8 +74,7 @@ theorem isManifold (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
   rintro e e' ⟨x,rfl⟩ ⟨y,rfl⟩
   simpa using contDiffOn_chart_transition hn hs hg hr x y
 
-
-theorem contMDiff_inclusion (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
+protected theorem contMDiff_inclusion (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ n g S)
     (hr : ∀ x ∈ S, g x = 0 → Surjective (fderiv ℝ g x)) :
     let _ := chartedSpace hn hs hg hr
     ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ A - Module.finrank ℝ B) → ℝ) 𝓘(ℝ, A) n
@@ -90,7 +86,7 @@ theorem contMDiff_inclusion (hn : n ≠ 0) (hs : IsOpen S) (hg : ContDiffOn ℝ 
   intro x
   let C := Fin (Module.finrank ℝ A - Module.finrank ℝ B) → ℝ
   let c := chart hn hs hg hr x
-  have hx : x ∈ c.source := mem_chart_source hn hs hg hr x
+  have hx : x ∈ c.source := RegularZero.mem_chart_source hn hs hg hr x
   have hc : ContDiffAt ℝ n (fun z => (c.symm z).val) (c x) :=
     (contDiffOn_chart_symm hn hs hg hr x).contDiffAt
       (c.open_target.mem_nhds (c.map_source hx))

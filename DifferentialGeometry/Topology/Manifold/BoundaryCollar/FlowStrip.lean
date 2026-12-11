@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowEmbedding
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformFlow
-import Mathlib.Geometry.Manifold.Instances.Icc
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowEmbedding
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformFlow
+
+public section
 
 open Set Function Filter Manifold
 open scoped Topology ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 
@@ -19,7 +23,7 @@ theorem exists_smooth_embedded_boundary_strip
       let : Fact ((0 : ℝ) < ε) := ⟨hε⟩
       ∃ c : BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) ε → M,
         Topology.IsClosedEmbedding c ∧
-        ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+        ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
           (𝓡∂ (n + 1)) ∞ c ∧
         (∀ p, c (p, ⟨0, ⟨le_rfl, hε.le⟩⟩) = boundaryInclusion (𝓡∂ (n + 1)) M p) ∧
         ∀ p (t : Icc (0 : ℝ) ε), 0 < (t : ℝ) → (𝓡∂ (n + 1)).IsInteriorPoint (c (p, t)) := by
@@ -30,9 +34,9 @@ theorem exists_smooth_embedded_boundary_strip
   let I := 𝓡∂ (n + 1)
   let B := BoundaryManifold I M
   let c : B × Icc (0 : ℝ) ε → M := fun q => F ((q.1 : M), (q.2 : ℝ))
-  have hc : ContMDiff ((HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)) I ∞ c := by
+  have hc : ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)) I ∞ c := by
     exact hF.comp_contMDiff
-      ((boundaryInclusion_contMDiff (I := I) (M := M)).prodMap
+      ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := M)).prodMap
         (contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := ε)))
       (fun q => ⟨hKU q.1.2, q.2.2⟩)
   have hcinj : Injective c := boundary_flow_injective hV hKU hzero hcurve hi

@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.ParallelLatticePeriods
-import DifferentialGeometry.Geometry.Exponential.Flat.DihedralFourPeriodCorrection
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+module
 
-/-!
-An actual fourfold rotation and a reversing half-turn in a free oriented lattice affine
-group force torsion. Their actual square periods provide a lattice correction internally.
--/
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+public import DifferentialGeometry.Geometry.Exponential.Flat.DihedralFourPeriodCorrection
+public import DifferentialGeometry.Geometry.Exponential.Flat.ParallelLatticePeriods
+public import DifferentialGeometry.Geometry.Exponential.Flat.QuarterTurnPlane
+
+public section
 
 set_option autoImplicit false
 
@@ -13,7 +13,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -37,8 +37,8 @@ private theorem affineFree_halfTurn_norm_obstruction (G : Subgroup (E3 ≃ᵃⁱ
   have hpoint : (a.val ^ 2) p = p := by
     change x + g.val (x + g.val p) = p
     rw [hgadd]
-    change x + (g.val.linearIsometryEquiv x + (g.val ^ 2) p) = p
-    rw [hperiod]
+    have hper : g.val (g.val p) = u + p := hperiod
+    rw [hper]
     calc
       x + (g.val.linearIsometryEquiv x + (u + p)) =
           (u + x + g.val.linearIsometryEquiv x) + p := by abel
@@ -67,7 +67,7 @@ theorem affineFree_dihedralFour_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)
     intro he
     have hh := smul_left_injective ℝ hq
       (show (1 : ℝ) • q = (-1 : ℝ) • q by simpa only [one_smul, neg_one_smul] using he)
-    norm_num at hh
+    linarith only [hh]
   have hkn : K ≠ 1 := by
     intro he
     change K q = -q at hflip
@@ -124,7 +124,7 @@ theorem affineFree_dihedralFour_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)
     have he := a.val.linearIsometryEquiv.inner_map_map q w
     change inner ℝ (a.val.linearIsometryEquiv q) (K (L w)) = inner ℝ q w at he
     rw [haq, hRw, inner_neg_left] at he
-    linarith
+    linarith only [he]
   have hKw : K w = L w := by
     have he := congrArg K hRw
     rw [hKK] at he
@@ -155,7 +155,7 @@ theorem affineFree_dihedralFour_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)
   have hqt : inner ℝ q t = 0 := by
     have he := K.inner_map_map q t
     rw [hflip, hKt, inner_neg_left] at he
-    linarith
+    linarith only [he]
   have hL2w : (L ^ 2) w = -w :=
     orderFour_orthogonal_square_neg L horder hgpos q w hq hfix hqw
   have hL2t : (L ^ 2) t = -t :=
@@ -177,4 +177,4 @@ theorem affineFree_dihedralFour_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)
   · exact affineFree_halfTurn_norm_obstruction G hfree a hanL z w x
       (by rw [hwpow]; rfl) hx he
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

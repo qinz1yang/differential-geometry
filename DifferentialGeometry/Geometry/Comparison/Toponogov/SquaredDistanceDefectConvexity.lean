@@ -3,11 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Geometry.Comparison.Toponogov.Convexity
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RealizedConnectors
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Metric.CurveEnergy
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ConnectorSmooth
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,10 +21,10 @@ open scoped ENNReal Manifold ContDiff Topology
 namespace DifferentialGeometry.Toponogov
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -98,7 +100,7 @@ theorem riemannianDistance_le_sub_of_unitSpeed
         rw [uIcc_of_le hst] at hu
         exact hspeed hu
       _ = t - s := by simp
-  have hsq := riemannianEDistOf_toReal_sq_le_curveEnergy
+  have hsq := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_toReal_sq_le_curveEnergy
     (I := I) g hst hsmooth hspeedIntegrable
   rw [henergy] at hsq
   change riemannianDistance (I := I) g (beta s) (beta t) ^ 2 ≤
@@ -107,23 +109,6 @@ theorem riemannianDistance_le_sub_of_unitSpeed
     ENNReal.toReal_nonneg
   have hsubNonneg : 0 ≤ t - s := sub_nonneg.mpr hst
   exact (sq_le_sq₀ hdistNonneg hsubNonneg).mp (by simpa [pow_two] using hsq)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [CompleteSpace E]
-    [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-    [BoundarylessManifold I M] in
-private theorem riemannianDistance_comm
-    (g : SmoothRiemannianMetric I M) (x y : M) :
-    riemannianDistance (I := I) g x y =
-      riemannianDistance (I := I) g y x := by
-  unfold riemannianDistance
-  let : RiemannianBundle (fun z : M ↦ TangentSpace I z) :=
-    ⟨g.toRiemannianMetric⟩
-  change (Manifold.riemannianEDist I x y).toReal =
-    (Manifold.riemannianEDist I y x).toReal
-  rw [Manifold.riemannianEDist_comm]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
@@ -135,7 +120,7 @@ private theorem continuousOn_riemannianDistance_comp
     ContinuousOn (fun r : ℝ ↦ riemannianDistance (I := I) g p (beta r)) J := by
   have hed : Continuous (fun q : M ↦ riemannianEDistOf (I := I) g p q) := by
     simpa only [riemannianEDistOf] using
-      (continuous_riemannianEDist (I := I) g p)
+      (Comparison.Distance.continuous_riemannianEDist (I := I) g p)
   intro r hr
   unfold riemannianDistance
   have hcomp : ContinuousWithinAt

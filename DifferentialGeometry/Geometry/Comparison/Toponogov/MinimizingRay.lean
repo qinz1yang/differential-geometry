@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
+
+public section
 
 set_option autoImplicit false
 
@@ -7,11 +12,9 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -21,8 +24,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -41,7 +44,7 @@ private theorem unit_initial_subsegment_edist
     intrinsicGeodesic_smul (I := I) g hEnorm p u a
   have hlen : Real.sqrt (g.inner p v v) = a := by
     dsimp only [v]
-    rw [sqrt_gInner_smul_self (I := I) g p ha.le, hu, Real.sqrt_one, mul_one]
+    rw [Exponential.sqrt_gInner_smul_self (I := I) g p ha.le, hu, Real.sqrt_one, mul_one]
   have hfin : riemannianEDist I p (intrinsicGeodesic (I := I) g hEnorm p u a) ≠ ⊤ := by
     intro htop
     rw [htop, ENNReal.toReal_top] at hmin
@@ -71,7 +74,7 @@ theorem minimizing_ray_of_tendsto_unit_vectors
   intro L hL
   have hc : Continuous (fun w : TangentSpace I p =>
       riemannianEDist I p (expMapIntrinsic (I := I) g hEnorm p (L • w))) := by
-    have h := (continuous_riemannianEDist_to (I := I) p).comp
+    have h := (Exponential.continuous_riemannianEDist_to (I := I) p).comp
       ((expMapIntrinsic_continuous (I := I) g hEnorm p).comp
         (continuous_const_smul L : Continuous (fun w : TangentSpace I p => L • w)))
     simpa only [Function.comp_def, riemannianEDist_comm] using h
@@ -102,7 +105,7 @@ theorem exists_minimizing_ray_subsequence
         ∀ L : ℝ, 0 ≤ L → riemannianEDist I p
           (intrinsicGeodesic (I := I) g hEnorm p u L) = ENNReal.ofReal L := by
   obtain ⟨u, hu, phi, hphi, hlim⟩ :=
-    (gUnitSphere_isCompact (I := I) g p).tendsto_subseq hunit
+    (Exponential.gUnitSphere_isCompact (I := I) g p).tendsto_subseq hunit
   refine ⟨u, hu, phi, hphi, hlim, ?_⟩
   exact minimizing_ray_of_tendsto_unit_vectors (I := I) g hEnorm p (v ∘ phi) (d ∘ phi) u
     (fun n => hunit (phi n)) (fun n => hdpos (phi n)) (fun n => hmin (phi n))

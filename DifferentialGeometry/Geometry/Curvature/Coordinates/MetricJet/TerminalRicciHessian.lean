@@ -1,0 +1,56 @@
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.TensorDerivative
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import DifferentialGeometry.Analysis.Calculus.CInfConvergence
+
+public section
+
+set_option autoImplicit false
+noncomputable section
+namespace DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle Filter Set
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+section Geometry
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+export DifferentialGeometry.Geometry.Connection (totalNabla0S_chartComponent)
+
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+
+omit [FiniteDimensional ℝ E] in
+theorem mapCInfConvergence_sumOn {J : Type*} {W : Set E} (hW : IsOpen W) (s : Finset J)
+    {f : J → ℕ → E → ℝ} {f₀ : J → E → ℝ}
+    (hf : ∀ i, MapCInfConvergenceOnCompacts W (f i) (f₀ i))
+    (hfc : ∀ i n, ContDiffOn ℝ ∞ (f i n) W) (hf₀c : ∀ i, ContDiffOn ℝ ∞ (f₀ i) W) :
+    MapCInfConvergenceOnCompacts W (fun n y => ∑ i ∈ s, f i n y) (fun y => ∑ i ∈ s, f₀ i y) := by
+  classical
+  induction s using Finset.induction with
+  | empty =>
+      simpa only [Finset.sum_empty] using (mapCInfConvergence_const (fun _ : E => (0 : ℝ)) (U := W))
+  | @insert i s his ih =>
+      have hsum := DifferentialGeometry.Analysis.Calculus.mapCInfConvergence_scalar_binopOn hW (fun z => z.1 + z.2)
+        (contDiff_fst.add contDiff_snd) (hf i) ih (hfc i) (hf₀c i)
+        (fun n => ContDiffOn.sum fun j _ => hfc j n) (ContDiffOn.sum fun j _ => hf₀c j)
+      simpa only [Finset.sum_insert his] using hsum
+
+end Geometry
+
+section Flow
+
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M]
+
+end Flow
+
+end DifferentialGeometry.Geometry.Curvature

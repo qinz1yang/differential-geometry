@@ -1,0 +1,96 @@
+module
+
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.ThreeManifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.Manifold
+
+universe u
+
+theorem interior_of_pos {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.Carrier}
+    (hcont : ContinuousOn toFun cuspDomain) (hinj : InjOn toFun cuspDomain)
+    {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (hpos : 0 < p.2.val 0) :
+    W.model.IsInteriorPoint (toFun p) := by
+  let ψ := extChartAt halfCollarModel p
+  let φ := extChartAt W.model (toFun p)
+  have hψp : ψ p ∈ interior ψ.target :=
+    halfCollarModel.isInteriorPoint_iff.mp (Geometry.Collapse.cusp_isInteriorPoint_of_height_pos hpos)
+  have hV : IsOpen (cuspDomain ∩ toFun ⁻¹' φ.source) :=
+    hcont.isOpen_inter_preimage DifferentialGeometry.Geometry.Collapse.isOpen_cuspDomain (isOpen_extChartAt_source (toFun p))
+  have hU : IsOpen (interior ψ.target ∩ ψ.symm ⁻¹' (cuspDomain ∩ toFun ⁻¹' φ.source)) :=
+    ((continuousOn_extChartAt_symm p).mono interior_subset).isOpen_inter_preimage
+      isOpen_interior hV
+  let F0 := φ ∘ toFun ∘ ψ.symm
+  have hψsrc : p ∈ ψ.source := mem_extChartAt_source p
+  have hmem : ψ p ∈ interior ψ.target ∩ ψ.symm ⁻¹' (cuspDomain ∩ toFun ⁻¹' φ.source) := by
+    refine ⟨hψp, ?_⟩
+    change ψ.symm (ψ p) ∈ cuspDomain ∩ toFun ⁻¹' φ.source
+    rw [ψ.left_inv hψsrc]
+    exact ⟨hp, mem_extChartAt_source (toFun p)⟩
+  have hcontF : ContinuousOn F0
+      (interior ψ.target ∩ ψ.symm ⁻¹' (cuspDomain ∩ toFun ⁻¹' φ.source)) := by
+    have h1 : ContinuousOn ψ.symm
+        (interior ψ.target ∩ ψ.symm ⁻¹' (cuspDomain ∩ toFun ⁻¹' φ.source)) :=
+      (continuousOn_extChartAt_symm p).mono (inter_subset_left.trans interior_subset)
+    have h2 : ContinuousOn toFun (cuspDomain ∩ toFun ⁻¹' φ.source) :=
+      hcont.mono inter_subset_left
+    have h3 : ContinuousOn φ φ.source := continuousOn_extChartAt (toFun p)
+    exact h3.comp (h2.comp h1 (fun z hz => hz.2)) (fun z hz => hz.2.2)
+  have hinjF : InjOn F0 (interior ψ.target ∩ ψ.symm ⁻¹' (cuspDomain ∩ toFun ⁻¹' φ.source)) := by
+    intro x hx y hy hxy
+    have hφ := φ.injOn hx.2.2 hy.2.2 hxy
+    have h2 := hinj hx.2.1 hy.2.1 hφ
+    exact ψ.symm.injOn (by rw [PartialEquiv.symm_source]; exact interior_subset hx.1)
+      (by rw [PartialEquiv.symm_source]; exact interior_subset hy.1) h2
+  have hdim : Module.finrank ℝ
+      ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) =
+      Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
+    simp [Module.finrank_prod]
+  have hopen := DifferentialGeometry.Topology.invariance_of_domain_isOpen_image_of_finrank_eq
+    hdim hU hcontF hinjF
+  have hsub : F0 '' (interior ψ.target ∩ ψ.symm ⁻¹' (cuspDomain ∩ toFun ⁻¹' φ.source)) ⊆
+      Set.range W.model := by
+    rintro _ ⟨z, hz, rfl⟩
+    have := φ.map_source hz.2.2
+    rw [extChartAt_target] at this
+    exact this.2
+  have hFp : F0 (ψ p) = φ (toFun p) := by
+    change φ (toFun (ψ.symm (ψ p))) = _
+    rw [ψ.left_inv hψsrc]
+  have hint : φ (toFun p) ∈ interior (Set.range W.model) :=
+    (hopen.subset_interior_iff.mpr hsub) ⟨ψ p, hmem, hFp⟩
+  exact hint
+
+theorem boundary_preimage {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.Carrier}
+    (hcont : ContinuousOn toFun cuspDomain) (hinj : InjOn toFun cuspDomain)
+    (hslice : ∀ t : Topology.Torus, toFun (t, halfZero) ∈ W.model.boundary W.Carrier) :
+    ∀ {p : CuspHalfSpace}, p ∈ cuspDomain →
+      (toFun p ∈ W.model.boundary W.Carrier ↔ p.2.val 0 = 0) := by
+  intro p hp
+  constructor
+  · intro hb
+    by_contra hne
+    have hnn : 0 ≤ p.2.val 0 := p.2.property
+    have hpos : 0 < p.2.val 0 := lt_of_le_of_ne hnn (Ne.symm hne)
+    have hi := interior_of_pos hcont hinj hp hpos
+    exact ((W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hi) hb
+  · intro h0
+    have : p = (p.1, halfZero) := Prod.ext rfl (GraphManifold.Seifert.TorusPresentation.eq_halfZero_of_coord h0)
+    rw [this]
+    exact hslice p.1
+
+end DifferentialGeometry.Topology.Manifold

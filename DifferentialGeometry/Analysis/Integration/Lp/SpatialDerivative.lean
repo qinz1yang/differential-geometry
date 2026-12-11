@@ -1,14 +1,18 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import Mathlib.Analysis.Calculus.ContDiff.Comp
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+
+public section
 
 section
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Integration.Lp
 
 open Filter
 open scoped NNReal Topology
@@ -31,7 +35,7 @@ theorem norm_fderiv_comp_inl_le_of_lipschitzOn
   · rw [fderiv_zero_of_not_differentiableAt hdiff]
     simpa only [ContinuousLinearMap.zero_comp, norm_zero] using C.coe_nonneg
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Integration.Lp
 
 namespace MeasureTheory
 
@@ -55,7 +59,7 @@ theorem memLp_fderiv_comp_inl_of_lipschitzOn
         (measurable_fderiv ℝ f)
   apply MemLp.of_bound hm.aestronglyMeasurable (C : ℝ)
   filter_upwards [ae_restrict_mem (hK.prod hJ)] with z hz
-  exact DifferentialGeometry.Analysis.Calculus.norm_fderiv_comp_inl_le_of_lipschitzOn
+  exact DifferentialGeometry.Analysis.Integration.Lp.norm_fderiv_comp_inl_le_of_lipschitzOn
     f z (hU.mem_nhds (hKU hz.1)) (hf z.2 hz.2)
 
 end MeasureTheory
@@ -106,6 +110,30 @@ theorem memLp_top_and_spatial_fderiv_of_contDiffOn
       hc.congr (fun p hp => heq p hp)
     exact (hs.mono (prod_mono hJS hΩU)).memLp_top_of_subset_isCompact
       (hJ.prod hΩc) (hJ.measurableSet.prod hΩ) (prod_mono Subset.rfl subset_closure)
+
+
+section
+
+open scoped ContDiff
+
+variable {E F : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem memLp_top_spatial_fderiv_of_contDiffOn
+    {b : ℝ × E → F} {S : Set ℝ} {U : Set E}
+    (hS : IsOpen S) (hU : IsOpen U) (hb : ContDiffOn ℝ 1 b (S ×ˢ U))
+    {J : Set ℝ} {Ω : Set E} (hJ : IsCompact J) (hΩ : MeasurableSet Ω)
+    (hΩc : IsCompact (closure Ω)) (hJsub : J ⊆ S) (hΩsub : closure Ω ⊆ U)
+    (v : E) (μ : Measure (ℝ × E)) :
+    MemLp (fun p : ℝ × E => fderiv ℝ (fun x => b (p.1, x)) p.2 v) ∞
+      (μ.restrict (J ×ˢ Ω)) :=
+  (memLp_top_and_spatial_fderiv_of_contDiffOn
+    (Z := ℝ) (E := E) (F := F) (S := S) (J := J) (U := U) (Ω := Ω)
+    hS hJ hJsub hU hΩ hΩc hΩsub (A := fun t x => b (t, x))
+    (hA := hb) (μ := μ)).2 v
+
+end
 
 end DifferentialGeometry.Analysis
 

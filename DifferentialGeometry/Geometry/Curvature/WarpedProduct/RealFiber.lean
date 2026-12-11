@@ -1,9 +1,21 @@
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Connection.Product
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Evaluation
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct
+public import DifferentialGeometry.Geometry.VectorField.Product
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
 
 set_option autoImplicit false
 
@@ -145,7 +157,7 @@ private theorem koszulScalar_warped_real
       koszulScalar g X Y Z p.1 +
         2 * f p.1 * (mvfderiv I f p.1 (X p.1) * b * c +
           mvfderiv I f p.1 (Y p.1) * a * c - mvfderiv I f p.1 (Z p.1) * a * b) := by
-  simp only [koszulScalar, directionalDerivAlong]
+  simp only [koszulScalar]
   rw [warped_inner_deriv, warped_inner_deriv, warped_inner_deriv]
   simp only [mlieBracket_realProductField, realProductField_apply,
     warped_real_inner, mul_zero, zero_mul, add_zero]
@@ -157,13 +169,13 @@ private theorem leviCivita_warped_real_productField
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hpos : ∀ x, 0 < f x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (b : ℝ)
     (p : M × ℝ) (v : TangentSpace (I.prod 𝓘(ℝ, ℝ)) p) :
-    (LeviCivita (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos))
+    (leviCivitaConnection (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos))
         (realProductField Y b) p v =
-      ((LeviCivita g) Y p.1 v.1 - (f p.1 * v.2 * b) • gradFun g f p.1,
+      ((leviCivitaConnection g) Y p.1 v.1 - (f p.1 * v.2 * b) • gradFun g f p.1,
         (b * mvfderiv I f p.1 v.1 + v.2 * mvfderiv I f p.1 (Y p.1)) / f p.1) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let G := g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos
-  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq G
+  apply DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq G
   intro w
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) p.1 v.1
@@ -171,21 +183,21 @@ private theorem leviCivita_warped_real_productField
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) p.1 w.1
   have hv : realProductField X v.2 p = v := Prod.ext hX rfl
   have hw : realProductField Z w.2 p = w := Prod.ext hZ rfl
-  have hk := leviCivitaConnectionOfMetric_inner_eq_koszulScalar G
+  have hk := leviCivitaConnection_inner_eq_koszulScalar G
     (realProductField X v.2) (realProductField Y b) (realProductField Z w.2) p
     (realProductField X v.2).mdifferentiableAt
     (realProductField Y b).mdifferentiableAt
     (realProductField Z w.2).mdifferentiableAt
   rw [hv, hw] at hk
-  change G.inner p ((LeviCivita G) (realProductField Y b) p v) w = _ at hk
+  change G.inner p ((leviCivitaConnection G) (realProductField Y b) p v) w = _ at hk
   rw [hk]
   change (1 / 2 : ℝ) * koszulScalar
     (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos) _ _ _ p = _
   rw [koszulScalar_warped_real]
-  have hbase := leviCivitaConnectionOfMetric_inner_eq_koszulScalar g X Y Z p.1
+  have hbase := leviCivitaConnection_inner_eq_koszulScalar g X Y Z p.1
     X.mdifferentiableAt Y.mdifferentiableAt Z.mdifferentiableAt
   rw [hX, hZ] at hbase
-  change g.inner p.1 ((LeviCivita g) Y p.1 v.1) w.1 = _ at hbase
+  change g.inner p.1 ((leviCivitaConnection g) Y p.1 v.1) w.1 = _ at hbase
   rw [hX, hZ, show G = g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos from rfl,
     warped_real_inner]
   simp only [map_sub, sub_apply,
@@ -199,10 +211,10 @@ private theorem riemannSec_warped_real_vertical [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (f : M → ℝ)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hpos : ∀ x, 0 < f x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (p : M × ℝ) :
-    riemannSec (LeviCivita (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos))
+    riemannSec (leviCivitaConnection (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos))
         (realProductField Y 0) (realProductField 0 1) (realProductField 0 1) p =
-      (-(f p.1) • (LeviCivita g) (gradFun g f) p.1 (Y p.1), 0) := by
-  let C := LeviCivita (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos)
+      (-(f p.1) • (leviCivitaConnection g) (gradFun g f) p.1 (Y p.1), 0) := by
+  let C := leviCivitaConnection (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos)
   let U := realProductField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) 1
   let X := realProductField Y 0
   let V : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
@@ -223,15 +235,15 @@ private theorem riemannSec_warped_real_vertical [I.Boundaryless]
   have hUU : covApply C U U = a • (fun z => W z) := by
     funext z
     change C U z (0, 1) = _
-    rw [show C = LeviCivita (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos) from rfl,
+    rw [show C = leviCivitaConnection (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos) from rfl,
       leviCivita_warped_real_productField]
-    simp [a, W, V, realProductField_apply, (LeviCivita g).zero]
+    simp [a, W, V, realProductField_apply, (leviCivitaConnection g).zero]
   have hXU : covApply C X U = q • (fun z => U z) := by
     funext z
     change C U z (Y z.1, 0) = _
-    rw [show C = LeviCivita (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos) from rfl,
+    rw [show C = leviCivitaConnection (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos) from rfl,
       leviCivita_warped_real_productField]
-    simp [U, q, realProductField_apply, (LeviCivita g).zero]
+    simp [U, q, realProductField_apply, (leviCivitaConnection g).zero]
   have hbracket : _root_.VectorField.mlieBracket (I.prod 𝓘(ℝ, ℝ)) X U p = 0 := by
     rw [show X = realProductField Y 0 from rfl,
       show U = realProductField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) 1 from rfl,
@@ -255,8 +267,8 @@ private theorem riemannSec_warped_real_vertical [I.Boundaryless]
     C.isCovariantDerivativeOnUniv.leibniz U.mdifferentiableAt hq]
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
     hda, hdq, zero_smul, add_zero]
-  have hWX : C W p (X p) = ((LeviCivita g) V p.1 (Y p.1), 0) := by
-    change (LeviCivita (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos))
+  have hWX : C W p (X p) = ((leviCivitaConnection g) V p.1 (Y p.1), 0) := by
+    change (leviCivitaConnection (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos))
       (realProductField V 0) p (Y p.1, 0) = _
     rw [leviCivita_warped_real_productField]
     simp
@@ -265,14 +277,14 @@ private theorem riemannSec_warped_real_vertical [I.Boundaryless]
     change C U p (U p) = (-f p.1) • (V p.1, (0 : ℝ)) at h
     exact h.trans (Prod.ext rfl (smul_zero _))
   rw [hWX, hUUp]
-  change a p • ((LeviCivita g) V p.1 (Y p.1), 0) +
+  change a p • ((leviCivitaConnection g) V p.1 (Y p.1), 0) +
       (-mvfderiv I f p.1 (Y p.1)) • (V p.1, 0) -
       q p • (-(f p.1) • V p.1, 0) = _
   have hcancel : q p * (-f p.1) = -mvfderiv I f p.1 (Y p.1) := by
     dsimp [q]
     field_simp [ne_of_gt (hpos p.1)]
   apply Prod.ext
-  · change (-f p.1) • ((LeviCivita g) V p.1 (Y p.1)) +
+  · change (-f p.1) • ((leviCivitaConnection g) V p.1 (Y p.1)) +
       (-mvfderiv I f p.1 (Y p.1)) • V p.1 -
       q p • (-(f p.1) • V p.1) = _
     rw [smul_smul, hcancel, add_sub_cancel_right]
@@ -287,22 +299,23 @@ theorem metricRm04StandardAt_warpedProduct_real_mixed [I.Boundaryless]
     (x : M) (r : ℝ) (u : TangentSpace I x) :
     metricRm04StandardAt (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos)
       (x, r) (u, 0) (0, 1) (0, 1) (u, 0) = -f x * hessFun g f x u u := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x u
   let U := realProductField (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) 1
   let X := realProductField Y 0
   have hR := riemannOp_apply_smooth
-    (LeviCivita (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos))
+    (leviCivitaConnection (g.warpedProduct (euclideanMetric (E := ℝ)) f hf hpos))
     X.contMDiff U.contMDiff U.contMDiff (x := (x, r))
   rw [riemannSec_warped_real_vertical] at hR
-  rw [rm04_eq_inner_riem]
+  rw [eq_inner_riem]
   have hX : X (x, r) = (u, 0) := Prod.ext hY rfl
   have hU : U (x, r) = (0, 1) := rfl
   rw [hX, hU, hY] at hR
   rw [hR, warped_real_inner]
   simp only [map_smul, smul_eq_mul,
     mul_zero, add_zero]
-  rw [g.symm x u, ← hessFun_eq_cov_grad g hf x u u]
+  have hhess := hessFun_eq_cov_grad g hf x u u
+  rw [g.symm x u, ← hhess]
 
 end DifferentialGeometry.Geometry.Curvature

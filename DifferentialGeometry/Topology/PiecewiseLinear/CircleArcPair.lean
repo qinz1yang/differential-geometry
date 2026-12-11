@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
-import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
-import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
+
+public section
 
 open Set
 
@@ -84,7 +88,7 @@ private theorem exists_isPLHomeomorphOn_map_arc_eqOn_disjoint_arc_planar
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-theorem exists_isPLHomeomorphOn_map_arc_eqOn_disjoint_arc
+theorem exists_isPLHomeomorphOn_map_arc_eqOn_disjoint_arc_aux
     {S D A B : Set E} (hS : IsPLSphere 1 S) (hD : IsPLBall 1 D) (hDS : D ⊆ S)
     (hA : IsPLBall 1 A) (hAS : A ⊆ S) (hB : IsPLBall 1 B) (hBS : B ⊆ S)
     (hDA : Disjoint D A) (hDB : Disjoint D B) :
@@ -131,7 +135,7 @@ theorem exists_isPLHomeomorphOn_map_arc_pair_eqOn_arc
     apply disjoint_left.mpr
     rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, heq⟩
     exact disjoint_left.mp hdis hx (hf.bijOn.injOn (hD₁S hy) (hD₀S hx) heq ▸ hy)
-  obtain ⟨k, hk, hkA, hkfix⟩ := exists_isPLHomeomorphOn_map_arc_eqOn_disjoint_arc
+  obtain ⟨k, hk, hkA, hkfix⟩ := exists_isPLHomeomorphOn_map_arc_eqOn_disjoint_arc_aux
     hS' (hD₀.of_isPLHomeomorphOn hg) hD₀'S' hA hAS hD₁' hD₁'S' hDA hdis'
   refine ⟨k ∘ f, hf.trans hk, ?_, (image_comp k f D₁).trans hkA⟩
   intro x hx

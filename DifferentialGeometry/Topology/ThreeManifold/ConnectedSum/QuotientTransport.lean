@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStructure
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -102,36 +105,9 @@ def adjunctionSpaceHomeomorphOfRelHomeomorph
     (e : B ⊕ X ≃ₜ B' ⊕ X')
     (h : ∀ u v, adjunctionRel i φ u v → adjunctionRel i' φ' (e u) (e v))
     (h' : ∀ u v, adjunctionRel i' φ' u v → adjunctionRel i φ (e.symm u) (e.symm v)) :
-    AdjunctionSpace i φ ≃ₜ AdjunctionSpace i' φ' := by
-  classical
-  have hFrel : ∀ u v, adjunctionRel i φ u v →
-      adjunctionMk i' φ' (e u) = adjunctionMk i' φ' (e v) :=
-    fun u v huv => Quot.sound (h u v huv)
-  let F : AdjunctionSpace i φ → AdjunctionSpace i' φ' :=
-    Quot.lift (fun s => adjunctionMk i' φ' (e s)) hFrel
-  have hFcont : Continuous F :=
-    continuous_adjunction_lift i φ hFrel ((continuous_adjunctionMk i' φ').comp e.continuous)
-  have hGrel : ∀ u v, adjunctionRel i' φ' u v →
-      adjunctionMk i φ (e.symm u) = adjunctionMk i φ (e.symm v) :=
-    fun u v huv => Quot.sound (h' u v huv)
-  let G : AdjunctionSpace i' φ' → AdjunctionSpace i φ :=
-    Quot.lift (fun s => adjunctionMk i φ (e.symm s)) hGrel
-  have hGcont : Continuous G :=
-    continuous_adjunction_lift i' φ' hGrel ((continuous_adjunctionMk i φ).comp e.symm.continuous)
-  have hleft : Function.LeftInverse G F := by
-    intro z
-    induction z using Quot.induction_on with
-    | _ s =>
-      change Quot.mk (adjunctionRel i φ) (e.symm (e s)) = Quot.mk (adjunctionRel i φ) s
-      rw [e.symm_apply_apply]
-  have hright : Function.RightInverse G F := by
-    intro z
-    induction z using Quot.induction_on with
-    | _ s =>
-      change Quot.mk (adjunctionRel i' φ') (e (e.symm s)) = Quot.mk (adjunctionRel i' φ') s
-      rw [e.apply_symm_apply]
-  exact Homeomorph.mk
-    { toFun := F, invFun := G, left_inv := hleft, right_inv := hright } hFcont hGcont
+    AdjunctionSpace i φ ≃ₜ AdjunctionSpace i' φ' :=
+  Homeomorph.Quot.congr e fun u v =>
+    ⟨h u v, fun huv => by simpa using h' (e u) (e v) huv⟩
 
 end DifferentialGeometry.Topology
 
@@ -268,68 +244,6 @@ def homeomorphOfBallImage
 
 end DifferentialGeometry.Topology.ConnectedSumQuotient
 
-namespace DifferentialGeometry.Topology
-
-universe u v u' v'
-
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-
-theorem connectedSum_homeomorph_of_ballChart_agreement
-    (M : ConnectedClosedOrientedManifold.{u} 3) (M' : ConnectedClosedOrientedManifold.{u'} 3)
-    (N : ConnectedClosedOrientedManifold.{v} 3) (N' : ConnectedClosedOrientedManifold.{v'} 3)
-    (Φ : M.Carrier ≃ₜ M'.Carrier) (Ψ : N.Carrier ≃ₜ N'.Carrier)
-    (hΦ : ∀ x ∈ Metric.closedBall (0 : E3) 1,
-      Φ ((orientedBallChart M).toBallChart.chart x) =
-        (orientedBallChart M').toBallChart.chart x)
-    (hΨ : ∀ x ∈ Metric.closedBall (0 : E3) 1,
-      Ψ ((orientedBallChart N).toBallChart.chart x) =
-        (orientedBallChart N').toBallChart.chart x) :
-    Nonempty ((connectedSum M N).Carrier ≃ₜ (connectedSum M' N').Carrier) := by
-  let c := (orientedBallChart M).toBallChart
-  let c' := (orientedBallChart M').toBallChart
-  let d := (orientedBallChart N).toBallChart
-  let d' := (orientedBallChart N').toBallChart
-  let a := boundaryAttachment.1.toHomeomorph
-  have hclosed : ∀ z : Metric.sphere (0 : E3) 1, (z : E3) ∈ Metric.closedBall (0 : E3) 1 :=
-    fun z => Metric.sphere_subset_closedBall z.2
-  have hballM : Φ '' (c.chart '' Metric.ball (0 : E3) 1) =
-      c'.chart '' Metric.ball (0 : E3) 1 := by
-    ext y
-    constructor
-    · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
-      exact ⟨x, hx, (hΦ x (Metric.ball_subset_closedBall hx)).symm⟩
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨c.chart x, ⟨x, hx, rfl⟩, hΦ x (Metric.ball_subset_closedBall hx)⟩
-  have hballN : Ψ '' (d.chart '' Metric.ball (0 : E3) 1) =
-      d'.chart '' Metric.ball (0 : E3) 1 := by
-    ext y
-    constructor
-    · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
-      exact ⟨x, hx, (hΨ x (Metric.ball_subset_closedBall hx)).symm⟩
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨d.chart x, ⟨x, hx, rfl⟩, hΨ x (Metric.ball_subset_closedBall hx)⟩
-  have hB : ∀ z : Metric.sphere (0 : E3) 1,
-      Φ (c.chart (z : E3)) = c'.chart ((Homeomorph.refl (Metric.sphere (0 : E3) 1)) z : E3) :=
-    fun z => hΦ (z : E3) (hclosed z)
-  have hX : ∀ z : Metric.sphere (0 : E3) 1,
-      Ψ (d.chart (a z : E3)) =
-        d'.chart (a ((Homeomorph.refl (Metric.sphere (0 : E3) 1)) z) : E3) :=
-    fun z => hΨ (a z : E3) (hclosed (a z))
-  exact ⟨ConnectedSumQuotient.homeomorphOfBallImage c c' d d' a a Φ Ψ hballM hballN
-    (Homeomorph.refl _) hB hX⟩
-
-theorem connectedSum_homeomorph_comm (M : ConnectedClosedOrientedManifold.{u} 3)
-    (N : ConnectedClosedOrientedManifold.{v} 3) :
-    Nonempty ((connectedSum M N).Carrier ≃ₜ (connectedSum N M).Carrier) := by
-  have hsymm : (boundaryAttachment.1.toHomeomorph).symm = boundaryAttachment.1.toHomeomorph := by
-    rw [← Diffeomorph.symm_toHomeomorph, boundaryAttachment_symm]
-  have h := ConnectedSumQuotient.commHomeomorph (orientedBallChart M).toBallChart
-    (orientedBallChart N).toBallChart boundaryAttachment.1.toHomeomorph
-  rw [hsymm] at h
-  exact ⟨h⟩
-
-end DifferentialGeometry.Topology
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Topology
@@ -349,11 +263,11 @@ theorem chart_image_ball_of_closedBall_two
   ext y
   constructor
   · rintro ⟨z, ⟨x, hx, rfl⟩, rfl⟩
-    exact ⟨x, hx, (hΦ x (Metric.closedBall_subset_closedBall (by norm_num)
+    exact ⟨x, hx, (hΦ x (_root_.Metric.closedBall_subset_closedBall (by norm_num)
       (Metric.ball_subset_closedBall hx))).symm⟩
   · rintro ⟨x, hx, rfl⟩
     exact ⟨c.chart x, ⟨x, hx, rfl⟩,
-      hΦ x (Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hx))⟩
+      hΦ x (_root_.Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hx))⟩
 
 theorem chart_sphere_agreement_of_closedBall_two
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -362,7 +276,7 @@ theorem chart_sphere_agreement_of_closedBall_two
       Φ (c.chart x) = c'.chart x)
     (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     Φ (c.chart (z : EuclideanSpace ℝ (Fin 3))) = c'.chart (z : EuclideanSpace ℝ (Fin 3)) :=
-  hΦ (z : EuclideanSpace ℝ (Fin 3)) (Metric.closedBall_subset_closedBall (by norm_num)
+  hΦ (z : EuclideanSpace ℝ (Fin 3)) (_root_.Metric.closedBall_subset_closedBall (by norm_num)
     (Metric.sphere_subset_closedBall z.2))
 
 end DifferentialGeometry.Topology
@@ -446,7 +360,6 @@ theorem homeomorphOfClosedBallTwoAgreement_seamMap (x : Seam) :
   · exact homeomorphOfClosedBallTwoAgreement_seamRight c c' d d' a Φ Ψ hΦ hΨ x
 
 end DifferentialGeometry.Topology.ConnectedSumQuotient
-
 
 namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 

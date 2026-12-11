@@ -2,20 +2,23 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Calculus.Quasiconformal.MetricDifferentiability
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Distortion
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Charts
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Quasiconformal.MetricDifferentiability
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Distortion
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Charts
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.EuclideanBoundary
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open Hyperbolic HyperbolicFaithful HyperbolicBoundary BoundaryTopology MobiusBoundary Horospherical
-open BoundaryHomeomorph BoundaryVisual BoundaryDistortion
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
 variable {m : ℕ}
 
@@ -176,15 +179,15 @@ theorem crossRatio_smul (hn : 1 ≤ n) (g : PO n 1) (a b c d : BoundaryH n)
   have hac' : g • a ≠ g • c := fun h => hac (MulAction.injective g h)
   have hbd' : g • b ≠ g • d := fun h => hbd (MulAction.injective g h)
   change crossRatioSq (g • a) (g • b) (g • c) (g • d) = crossRatioSq a b c d
-  rw [crossRatioSq_eq_ratio ((HyperbolicAction.poMulAction hn).smul g basepointH)
+  rw [crossRatioSq_eq_ratio ((LorentzModel.poMulAction hn).smul g basepointH)
     _ _ _ _ hac' hbd']
-  change ratio ((HyperbolicAction.poMulAction hn).smul g basepointH)
+  change ratio ((LorentzModel.poMulAction hn).smul g basepointH)
       ((poBoundaryMulAction hn).smul g a) ((poBoundaryMulAction hn).smul g b) *
-    ratio ((HyperbolicAction.poMulAction hn).smul g basepointH)
+    ratio ((LorentzModel.poMulAction hn).smul g basepointH)
       ((poBoundaryMulAction hn).smul g c) ((poBoundaryMulAction hn).smul g d) /
-    (ratio ((HyperbolicAction.poMulAction hn).smul g basepointH)
+    (ratio ((LorentzModel.poMulAction hn).smul g basepointH)
       ((poBoundaryMulAction hn).smul g a) ((poBoundaryMulAction hn).smul g c) *
-    ratio ((HyperbolicAction.poMulAction hn).smul g basepointH)
+    ratio ((LorentzModel.poMulAction hn).smul g basepointH)
       ((poBoundaryMulAction hn).smul g b) ((poBoundaryMulAction hn).smul g d)) = _
   simp only [ratio_smul, ratio_basepoint]
   rfl
@@ -277,7 +280,7 @@ theorem exists_normalized_chart_with_globalDistortion
       MetricDifferentiability.HasGlobalDistortion F ∧
       MetricDifferentiability.HasGlobalDistortion F.symm := by
   have hn : 1 ≤ m + 1 := by omega
-  obtain ⟨a, ha⟩ := CuspCharts.exists_normalizing_element (φ ptInfty)
+  obtain ⟨a, ha⟩ := Cusps.exists_normalizing_element (φ ptInfty)
   let ψ := φ.trans (actionHomeomorph hn a)
   have hfix : ψ ptInfty = ptInfty := by
     simpa only [ψ, Homeomorph.trans_apply, actionHomeomorph_apply] using ha
@@ -310,4 +313,4 @@ theorem exists_normalized_chart
     exists_normalized_chart_with_globalDistortion φ hφ hφi
   exact ⟨a, F, ha, hF, hf.local, hfi.local⟩
 
-end DifferentialGeometry.EuclideanBoundary
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

@@ -1,18 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- Enlarge the parameter bounds for accuracy and neck radius at the same event.
-All six geometric data fields are retained. Membership in a cutoff class with
-additional upper bounds on the new parameters requires separate proofs. -/
 theorem GeometricCutoffRecord.exists_of_delta_le_of_neckRadius_le
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p q : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p q : CutoffParameters}
     (R : GeometricCutoffRecord H i p)
     (hdelta : p.delta (H.time i.succ) ≤ q.delta (H.time i.succ))
     (hneck : p.neckRadius (H.time i.succ) ≤ q.neckRadius (H.time i.succ))
@@ -77,4 +78,4 @@ theorem GeometricCutoffRecord.exists_of_delta_le_of_neckRadius_le
         curvature_preserving := R.curvature_preserving
         scalar_preserving := R.scalar_preserving }, rfl, rfl, rfl, HEq.rfl, HEq.rfl, HEq.rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

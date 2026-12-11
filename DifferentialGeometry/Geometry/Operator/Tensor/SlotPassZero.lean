@@ -1,0 +1,376 @@
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.EndomorphismFields
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Geometry.Manifold.VectorBundle.Hom
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
+
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
+  (riemannianFiberNormSq)
+
+open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
+
+noncomputable section
+
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
+open scoped Manifold Topology ContDiff ENNReal BigOperators
+
+namespace DifferentialGeometry.Geometry.Operator.Tensor
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
+open DifferentialGeometry.Geometry.Metric.Perturbation (metricCauchySchwarzBound)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev (ccTensorBilinSymm)
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+  [T2Space M] [SigmaCompactSpace M]
+
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+section NormedDomReindexing
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+  [T2Space M] [SigmaCompactSpace M]
+
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [SigmaCompactSpace M] in
+theorem rsDomDomCongrFib_contMDiff (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (σ : Equiv.Perm (Fin s)) (R : SmoothCcTensor g r s) :
+    ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
+        (E := fun z : M => TensorRSSpace r s I z) x
+        (tensorRSDomDomCongr σ (R.toSection x))) := by
+  classical
+  apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
+    (F₁ := Tensor0SModel r ℝ E) (V₁ := fun x : M => Tensor0SSpace r I x)
+    (F₂ := Tensor0SModel s ℝ E) (V₂ := fun x : M => Tensor0SSpace s I x)
+    (φ := fun x : M => tensorRSDomDomCongr σ (R.toSection x))
+  intro Y
+  have hZ := ContMDiff.clm_bundle_apply (b := id) R.toSection.contMDiff Y.contMDiff
+  have hperm : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
+        (E := fun z : M => Tensor0SSpace s I z) x
+        (Tensor0SSpace.ofModel (ContinuousMultilinearMap.domDomCongr σ
+          (Tensor0SSpace.toModel
+            ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from R.toSection x)
+              (Y x)))))) := by
+    refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
+      (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
+      (fun x => (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+          (ContinuousMultilinearMap.domDomCongr σ
+            (Tensor0SSpace.toModel
+              ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from R.toSection x) (Y x)))) :
+            Tensor0SSpace s I x))).mpr ?_
+    have hZcoord := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
+      (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
+      (fun x => (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from R.toSection x) (Y x))).mp
+        hZ
+    intro τ x₀
+    refine (hZcoord (τ ∘ σ) x₀).congr_of_eventuallyEq ?_
+    filter_upwards [Filter.univ_mem] with x _
+    rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr]
+    change (ContinuousMultilinearMap.domDomCongr σ
+        (Tensor0SSpace.toModel
+          ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from R.toSection x) (Y x))))
+        (fun j => (Bundle.Trivialization.symmL ℝ (trivializationAt E (TangentSpace I) x₀) x)
+          ((Module.finBasis ℝ E) (τ j))) = _
+    rfl
+  refine hperm.congr (fun x => ?_)
+  refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel s ℝ E)
+    (E := fun z : M => Tensor0SSpace s I z) x t) ?_
+  apply Tensor0SSpace.toModel_injective
+  change Tensor0SSpace.toModel
+      ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
+        tensorRSDomDomCongr σ (R.toSection x)) (Y x))
+    = Tensor0SSpace.toModel
+        (Tensor0SSpace.ofModel (ContinuousMultilinearMap.domDomCongr σ
+          (Tensor0SSpace.toModel
+            ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from R.toSection x) (Y x)))))
+  rw [toModel_rsDomDomCongr_apply, Tensor0SSpace.toModel_ofModel]
+
+def rsDomDomCongrSection (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (σ : Equiv.Perm (Fin s)) (R : SmoothCcTensor g r s) : SmoothCcTensor g r s where
+  toSection :=
+    { toFun := fun x : M => tensorRSDomDomCongr σ (R.toSection x)
+      contMDiff_toFun := rsDomDomCongrFib_contMDiff (I := I) (M := M) g r s σ R }
+  hasCompactSupport := HasCompactSupport.of_compactSpace _
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
+    [SigmaCompactSpace M] in
+@[simp] lemma rsDomDomCongrSection_toSection (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (σ : Equiv.Perm (Fin s)) (R : SmoothCcTensor g r s) (x : M) :
+    (rsDomDomCongrSection (I := I) (M := M) g r s σ R).toSection x =
+      tensorRSDomDomCongr σ (R.toSection x) := rfl
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+lemma rsDomDomCongr_sub (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (σ : Equiv.Perm (Fin s)) (X Y : SmoothCcTensor g r s) :
+    rsDomDomCongrSection (I := I) (M := M) g r s σ (X - Y) =
+      rsDomDomCongrSection (I := I) (M := M) g r s σ X -
+        rsDomDomCongrSection (I := I) (M := M) g r s σ Y := by
+  let := tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s
+  let := tensorRSBundleFiber (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s
+  apply SmoothCcTensor.ext
+  apply DFunLike.ext _ _
+  intro x
+  have hsub : (X - Y).toSection x = X.toSection x - Y.toSection x := by
+    rw [SmoothCcTensor.toSection_sub]
+    rfl
+  have hsub2 :
+      (rsDomDomCongrSection (I := I) (M := M) g r s σ X -
+          rsDomDomCongrSection (I := I) (M := M) g r s σ Y).toSection x =
+        (rsDomDomCongrSection (I := I) (M := M) g r s σ X).toSection x -
+          (rsDomDomCongrSection (I := I) (M := M) g r s σ Y).toSection x := by
+    rw [SmoothCcTensor.toSection_sub]
+    rfl
+  rw [rsDomDomCongrSection_toSection, hsub, hsub2,
+    rsDomDomCongrSection_toSection, rsDomDomCongrSection_toSection]
+  change tensorRSDomDomCongr σ (X.toSection x - Y.toSection x) =
+    tensorRSDomDomCongr σ (X.toSection x) - tensorRSDomDomCongr σ (Y.toSection x)
+  apply ContinuousLinearMap.ext
+  intro D
+  apply tensor0SSpace_ext (𝕜 := ℝ) s x
+  intro m
+  change Tensor0SSpace.eval
+      ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
+        tensorRSDomDomCongr σ (X.toSection x - Y.toSection x)) D) m =
+    Tensor0SSpace.eval
+      ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
+        tensorRSDomDomCongr σ (X.toSection x) -
+          tensorRSDomDomCongr σ (Y.toSection x)) D) m
+  rw [rsDomDomCongr_apply_eval (I := I) (M := M) σ
+    (X.toSection x - Y.toSection x) D m]
+  rw [show ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
+      rsDomDomCongr σ (X.toSection x) - rsDomDomCongr σ (Y.toSection x)) D) =
+      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
+        rsDomDomCongr σ (X.toSection x)) D -
+      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
+        rsDomDomCongr σ (Y.toSection x)) D from rfl]
+  rw [show ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
+      (X.toSection x - Y.toSection x : TensorRSSpace r s I x)) D) =
+      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from X.toSection x) D -
+      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Y.toSection x) D from rfl]
+  rw [Tensor0SSpace.eval_sub]
+  rw [Tensor0SSpace.eval_sub]
+  rw [rsDomDomCongr_apply_eval (I := I) (M := M) σ (X.toSection x) D m]
+  rw [rsDomDomCongr_apply_eval (I := I) (M := M) σ (Y.toSection x) D m]
+
+end NormedDomReindexing
+
+def termSlotEndoPassZeroCc (g : SmoothRiemannianMetric I M)
+    (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
+      (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x))) :
+    SmoothCcTensor g 2 3 :=
+  rsDomDomCongrSection (I := I) (M := M) g 2 3 (finRotate 3)
+    (bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term)
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
+    [SigmaCompactSpace M] in
+@[simp] lemma termSlotEndoPassZeroCc_toSection (g : SmoothRiemannianMetric I M)
+    (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
+      (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)))
+    (x : M) :
+    (termSlotEndoPassZeroCc (I := I) (M := M) g Term).toSection x =
+      tensorRSDomDomCongr (finRotate 3)
+        ((bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term).toSection x) := rfl
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
+    [SigmaCompactSpace M] in
+theorem toModel_operatorFieldComposition_termSlotEndoPassZeroCc_eval (g : SmoothRiemannianMetric I M)
+    (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
+      (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)))
+    (W : SmoothCcTensor g 1 2) (x : M) (om : Tensor0SSpace 1 I x)
+    (v : Fin 3 → E) :
+    Tensor0SSpace.toModel
+        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+          (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 2 3
+            (termSlotEndoPassZeroCc (I := I) (M := M) g Term) W).toSection x) om) v =
+      Tensor0SSpace.toModel
+        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x) om)
+        (fun j : Fin 2 => if j = 0 then
+          tangentSpaceModelContinuousLinearEquiv (I := I) x
+            (Term x
+              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
+              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)))
+        else v 0) := by
+  classical
+  let vt : Fin 3 → TangentSpace I x :=
+    fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v i)
+  have hcomp : (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g 1 2 3
+          (termSlotEndoPassZeroCc (I := I) (M := M) g Term) W).toSection x) om =
+      (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
+        (termSlotEndoPassZeroCc (I := I) (M := M) g Term).toSection x)
+        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x) om) := by
+    rw [OperatorField.operatorFieldComposition_toSection]
+    rfl
+  rw [hcomp, termSlotEndoPassZeroCc_toSection]
+  change Tensor0SSpace.eval
+      ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
+        tensorRSDomDomCongr (finRotate 3)
+          ((bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term).toSection x))
+        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x) om)) vt =
+    Tensor0SSpace.eval
+      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x) om)
+      (fun j : Fin 2 => if j = 0 then Term x (vt 1) (vt 2) else vt 0)
+  rw [rsDomDomCongr_apply_eval]
+  rw [termSlotEndoCc_toSection]
+  rw [show (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
+        TensorRSSpace.ofCLM (bilinearSlotInsertCLM (I := I) (M := M) 1 x (Term x)))
+        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x) om) =
+      bilinearSlotInsertCLM (I := I) (M := M) 1 x (Term x)
+        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x) om) from rfl]
+  rw [termSlotFib_apply_eval]
+  have hslot := slotInsertEndoFib_apply_eval (I := I) (M := M) (1 + 1) 0 x
+    ((Term x) (vt ((finRotate 3) 0)))
+    ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x) om)
+    (Matrix.vecTail fun k => vt ((finRotate 3) k))
+  change Tensor0SSpace.eval
+      (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) (1 + 1) 0 x
+        ((Term x) (vt ((finRotate 3) 0)))
+        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x) om))
+      (Matrix.vecTail fun k => vt ((finRotate 3) k)) =
+    Tensor0SSpace.eval
+      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x) om)
+      (Function.update (Matrix.vecTail fun k => vt ((finRotate 3) k)) 0
+        (((Term x) (vt ((finRotate 3) 0)))
+          ((Matrix.vecTail fun k => vt ((finRotate 3) k)) 0))) at hslot
+  rw [hslot]
+  have hr0 : finRotate 3 (0 : Fin 3) = 1 := by decide
+  have hr1 : finRotate 3 (1 : Fin 3) = 2 := by decide
+  have hr2 : finRotate 3 (2 : Fin 3) = 0 := by decide
+  congr 1
+  funext j
+  refine Fin.cases ?_ ?_ j
+  · rw [Function.update_self, ite_eq_left rfl]
+    change Term x (vt (finRotate 3 0)) (vt (finRotate 3 1)) = Term x (vt 1) (vt 2)
+    rw [hr0, hr1]
+  · intro i
+    have hi : i = 0 := Subsingleton.elim i 0
+    subst hi
+    rw [Function.update_of_ne (Fin.succ_ne_zero 0), ite_eq_right (Fin.succ_ne_zero 0)]
+    change vt (finRotate 3 2) = vt 0
+    rw [hr2]
+
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
+private lemma exists_iteratedCovGrad_termSlotEndoPassZeroCc_toSection_eq
+    (g : SmoothRiemannianMetric I M)
+    (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
+      (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)))
+    (j : ℕ) :
+    ∃ τ : Equiv.Perm (Fin (3 + j)), ∀ (x : M) (d : Tensor0SSpace 2 I x),
+      Tensor0SSpace.toModel
+          ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (3 + j) I x from
+            (CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
+              (termSlotEndoPassZeroCc (I := I) (M := M) g Term)).toSection x) d) =
+        ContinuousMultilinearMap.domDomCongr τ
+          (Tensor0SSpace.toModel
+            ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (3 + j) I x from
+              (CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
+                (bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term)).toSection x) d)) := by
+  induction j with
+  | zero =>
+    refine ⟨finRotate 3, fun x d => ?_⟩
+    rw [CovariantGradient.iteratedCovGrad_zero, CovariantGradient.iteratedCovGrad_zero, termSlotEndoPassZeroCc_toSection,
+      toModel_rsDomDomCongr_apply]
+  | succ j ih =>
+    obtain ⟨τ, hτ⟩ := ih
+    refine ⟨Equiv.Perm.decomposeFin.symm (0, τ), fun x d => ?_⟩
+    rw [CovariantGradient.iteratedCovGrad_succ, CovariantGradient.iteratedCovGrad_succ]
+    apply ContinuousMultilinearMap.ext
+    intro v
+    exact covGrad_rs_toModel_domDomCongr (I := I) (M := M) g 2 (3 + j) τ
+      (CovariantGradient.iteratedCovGrad (I := I) g 2 3 j (bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term))
+      (CovariantGradient.iteratedCovGrad (I := I) g 2 3 j (termSlotEndoPassZeroCc (I := I) (M := M) g Term))
+      hτ x d v
+
+omit [SigmaCompactSpace M] [I.Boundaryless] in
+theorem riemannianFiberNormSq_iteratedCovGrad_termSlotEndoPassZeroCc_eq
+    (g : SmoothRiemannianMetric I M)
+    (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
+      (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)))
+    (j : ℕ) (x : M) :
+    riemannianFiberNormSq (I := I) (M := M) g 2 (3 + j) x
+        ((CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
+          (termSlotEndoPassZeroCc (I := I) (M := M) g Term)).toSection x) =
+      riemannianFiberNormSq (I := I) (M := M) g 2 (3 + j) x
+        ((CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
+          (bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term)).toSection x) := by
+  classical
+  obtain ⟨τ, hτ⟩ := exists_iteratedCovGrad_termSlotEndoPassZeroCc_toSection_eq
+    (I := I) (M := M) g Term j
+  have hsec : (CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
+        (termSlotEndoPassZeroCc (I := I) (M := M) g Term)).toSection x =
+      tensorRSDomDomCongr τ
+        ((CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
+          (bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term)).toSection x) := by
+    apply ContinuousLinearMap.ext
+    intro d
+    apply Tensor0SSpace.toModel_injective
+    change Tensor0SSpace.toModel
+        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (3 + j) I x from
+          (CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
+            (termSlotEndoPassZeroCc (I := I) (M := M) g Term)).toSection x) d) =
+      Tensor0SSpace.toModel
+        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (3 + j) I x from
+          tensorRSDomDomCongr τ
+            ((CovariantGradient.iteratedCovGrad (I := I) g 2 3 j
+              (bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term)).toSection x)) d)
+    rw [toModel_rsDomDomCongr_apply]
+    exact hτ x d
+  rw [hsec]
+  exact riemannianFiberNormSq_domDomCongr_covariant (I := I) (M := M) g 2 (3 + j) x τ _
+
+
+
+end DifferentialGeometry.Geometry.Operator.Tensor
+
+end

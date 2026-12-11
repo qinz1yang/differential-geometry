@@ -1,12 +1,13 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskIsotopyDensity
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskIsotopyIntegral
+module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskIsotopyDensity
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskIsotopyIntegral
 
+public section
 
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold
 
@@ -16,14 +17,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
 
-
-
-
-
 theorem SmoothDiskExtension.hasDerivAt_area_isotopy_flux
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {T : Set ℝ}
     (hT : IsOpen T) (hT₀ : t₀ ∈ T)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
@@ -54,7 +51,7 @@ theorem SmoothDiskExtension.hasDerivAt_area_isotopy_flux
   have hflux := integral_diskMapSectionDivergence (G t₀) hs hU hDs hconf hharm hW
   have heq :
       (∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskMapMetricVariationDensity (fun r => Diffeomorph.pullbackMetric (G r) (Φ r)) t₀ U z) =
+        diskMapMetricVariationDensity (fun r => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G r) (Φ r)) t₀ U z) =
       (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapMetricVariationDensity G t₀ U z) -
         ∫ θ in -Real.pi..Real.pi,
           (G t₀).inner (U (circleMap 0 1 θ)) (W (circleMap 0 1 θ))
@@ -82,7 +79,6 @@ section
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold
 
@@ -94,8 +90,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem SmoothDiskExtension.hasDerivWithinAt_area_isotopy_flux_on_Icc
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ}
     {Φ : ℝ → M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {a b : ℝ}
     (hT₀ : t₀ ∈ Ico a b) (hreg : Icc a b ⊆ D.regular)
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
@@ -129,7 +125,7 @@ theorem SmoothDiskExtension.hasDerivWithinAt_area_isotopy_flux_on_Icc
   have hflux := integral_diskMapSectionDivergence (G t₀) hs hU hDs hconf hharm hW
   have heq :
       (∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskMapMetricVariationWithinDensity (fun r => Diffeomorph.pullbackMetric (G r) (Φ r))
+        diskMapMetricVariationWithinDensity (fun r => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (G r) (Φ r))
           (Icc a b) t₀ U z) =
       (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapMetricVariationDensity G t₀ U z) -
         ∫ θ in -Real.pi..Real.pi,

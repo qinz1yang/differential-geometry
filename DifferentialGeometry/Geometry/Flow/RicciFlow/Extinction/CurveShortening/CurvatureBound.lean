@@ -1,24 +1,27 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductEmbedding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureBootstrap
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Bootstrap
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Bootstrap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureBootstrap
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductEmbedding
+
+public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : TimeInterval.RealTimeInterval} {a b : ℝ}
 
 omit [CompactSpace M] in
 private theorem curvatureSq_continuousOn_and_periodic
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ) (hlambda : 0 < lambda) (c : ProductCurve M) (J : Set ℝ)
     (hJ : UniqueDiffOn ℝ J) (hc : c.IsSolutionOn B.family.metric lambda J)
     (s u : ℝ) (hsu : s < u) (hsub : Icc s u ⊆ J) (hwindow : Icc s u ⊆ Icc a b) :
@@ -28,7 +31,7 @@ private theorem curvatureSq_continuousOn_and_periodic
   let A : QuotientProductAtlas I M := quotientProductAtlas
   let _ := A.charts
   let _ := A.smoothManifold
-  obtain ⟨D', _, _, hBG⟩ := exists_quotientProduct_ricciBackground_on_regular A B
+  obtain ⟨D', _, _, hBG⟩ := RicciFlow.Extinction.CurveShortening.exists_quotientProduct_ricciBackground_on_regular A B
   obtain ⟨Bhat, hfamily, _, _, _, _⟩ := hBG lambda hlambda
   have hm : Bhat.family.metric = fun τ => quotientProductMetric A (B.family.metric τ) lambda hlambda :=
     congrArg (fun G => G.metric) hfamily
@@ -60,7 +63,7 @@ private theorem curvatureSq_continuousOn_and_periodic
   exact ⟨hk, hper⟩
 
 theorem exists_uniform_curvatureSq_bound_of_small_arcTotalCurvature
-    (B : RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ) (hL₀ : 0 ≤ L₀) (hΘ₀ : 0 ≤ Θ₀) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ) (hL₀ : 0 ≤ L₀) (hΘ₀ : 0 ≤ Θ₀) :
     ∃ δ r₀ : ℝ, 0 < δ ∧ δ < 1 ∧ 0 < r₀ ∧ r₀ ≤ 1 ∧
       ∀ lambda : ℝ, 0 < lambda → ∀ c : ProductCurve M, ∀ J : Set ℝ,
       UniqueDiffOn ℝ J → c.IsSolutionOn B.family.metric lambda J →
@@ -84,7 +87,7 @@ theorem exists_uniform_curvatureSq_bound_of_small_arcTotalCurvature
   exact hh.trans (div_lt_div_of_pos_right (by norm_num : (2 : ℝ) < 4) (sub_pos.mpr hv.1))
 
 theorem exists_uniform_curvatureSq_bound_on_solution_interval
-    (B : RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ) (hL₀ : 0 ≤ L₀) (hΘ₀ : 0 ≤ Θ₀) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ) (hL₀ : 0 ≤ L₀) (hΘ₀ : 0 ≤ Θ₀) :
     ∃ δ r₀ : ℝ, 0 < δ ∧ δ < 1 ∧ 0 < r₀ ∧ r₀ ≤ 1 ∧
       ∀ lambda : ℝ, 0 < lambda →
       ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
@@ -115,22 +118,21 @@ theorem exists_uniform_curvatureSq_bound_on_solution_interval
   exact hbound lambda hlambda c J hdiff hc hlen₀ htotal₀ s u r hs.1 hsu hub hinterval
     hr hrr₀ hlen htime hsmall x
 
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem rfs_csf_curvature_bound
     (B : RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ) (hL₀ : 0 ≤ L₀) (hΘ₀ : 0 ≤ Θ₀) :
     ∃ δ r₀ : ℝ, 0 < δ ∧ δ < 1 ∧ 0 < r₀ ∧ r₀ ≤ 1 ∧
       (∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
-      ∀ c : CurveMap M, c.IsSolutionOn B.family.metric J →
+      ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap M, c.IsSolutionOn B.family.metric J →
       c.length B.family.metric a ≤ L₀ → c.totalCurvature B.family.metric a ≤ Θ₀ →
       ∀ s ∈ Ico a T, ∀ r : ℝ, 0 < r → r ≤ r₀ → r ≤ c.length B.family.metric s →
       (∀ p q : ℝ, p ≤ q → q ≤ p + 1 → c.arcLength B.family.metric p q s = r →
@@ -139,7 +141,7 @@ theorem rfs_csf_curvature_bound
       c.curvatureSq B.family.metric x u ≤ 4 / (u - s)) ∧
       (∀ lambda : ℝ, 0 < lambda →
       ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
-      ∀ c : ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
+      ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c.IsSolutionOn B.family.metric lambda J →
       c.length B.family.metric lambda a ≤ L₀ → c.totalCurvature B.family.metric lambda a ≤ Θ₀ →
       ∀ s ∈ Ico a T, ∀ r : ℝ, 0 < r → r ≤ r₀ → r ≤ c.length B.family.metric lambda s →
       (∀ p q : ℝ, p ≤ q → q ≤ p + 1 → c.arcLength B.family.metric lambda p q s = r →
@@ -147,7 +149,7 @@ theorem rfs_csf_curvature_bound
       ∀ x u, u ∈ J → s < u → u ≤ s + δ * r ^ 2 →
       c.curvatureSq B.family.metric lambda x u ≤ 4 / (u - s)) := by
   obtain ⟨δ, r₀, hδ, hδ1, hr₀, hr₀1, hbound⟩ :=
-    ProductCurve.exists_uniform_curvatureSq_bound_on_solution_interval B L₀ Θ₀ hL₀ hΘ₀
+    DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.exists_uniform_curvatureSq_bound_on_solution_interval B L₀ Θ₀ hL₀ hΘ₀
   refine ⟨δ, r₀, hδ, hδ1, hr₀, hr₀1, ?_, hbound⟩
   intro T haT hTb J hJ c hc hlen₀ htotal₀ s hs r hr hrr₀ hlen hsmall x u hu hsu htime
   have hsol : c.toProductCurve.IsSolutionOn B.family.metric 1 J :=
@@ -166,4 +168,4 @@ theorem rfs_csf_curvature_bound
     s hs r hr hrr₀ hlen' hsmall' x u hu hsu htime
   rwa [c.toProductCurve_curvatureSq] at hh
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

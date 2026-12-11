@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Coordinates.OrthogonalCurve
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.Coordinates.OrthogonalCurve
+public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Pullback.ChartJet
+
+public section
 
 noncomputable section
 open Set Filter Bundle Manifold
@@ -12,28 +16,6 @@ namespace DifferentialGeometry.Geometry
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private theorem contDiffOn_chartMetricBilin (g : SmoothRiemannianMetric I M) (a : M) :
-    ContDiffOn ℝ ∞ (chartMetricBilin g a) (extChartAt I a).target := by
-  apply contDiffOn_clm_apply.mpr
-  intro v
-  apply contDiffOn_clm_apply.mpr
-  intro w
-  have hEq (z : E) : chartMetricBilin g a z v w =
-      ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        Operator.chartGramOnE g a i j z * Riemannian.Geodesic.chartCoord (E := E) i v *
-          Riemannian.Geodesic.chartCoord (E := E) j w := by
-    exact Riemannian.AlongCurve.inner_eq_chartGramOnE_bilinear_on_baseSet g a v w
-  have hs : ContDiffOn ℝ ∞ (fun z : E =>
-      ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        Operator.chartGramOnE g a i j z * Riemannian.Geodesic.chartCoord (E := E) i v *
-          Riemannian.Geodesic.chartCoord (E := E) j w) (extChartAt I a).target := by
-    apply ContDiffOn.sum
-    intro i _
-    apply ContDiffOn.sum
-    intro j _
-    exact ((Operator.chartGramOnE_contDiffOn g a i j).mul contDiffOn_const).mul contDiffOn_const
-  exact hs.congr (fun z _ => hEq z)
 
 omit [FiniteDimensional ℝ E] in
 private theorem chartMetricBilin_pos (g : SmoothRiemannianMetric I M) (a : M)
@@ -49,7 +31,7 @@ private theorem chartMetricBilin_pos (g : SmoothRiemannianMetric I M) (a : M)
   calc
     v = Connection.trivToE I a ((extChartAt I a).symm z)
         (Connection.trivFromE I a ((extChartAt I a).symm z) v) :=
-      (Connection.trivToE_trivFromE I a hp v).symm
+      ((trivializationAt E (TangentSpace (I)) (a)).continuousLinearMapAt_symmL (R := ℝ) hp v).symm
     _ = 0 := by rw [hzero, map_zero]
 
 omit [FiniteDimensional ℝ E] in
@@ -154,7 +136,7 @@ private theorem exists_orthogonal_local_curve_chart [I.Boundaryless]
   have hccmap : MapsTo cc J' (extChartAt I a).target :=
     fun s hs => (extChartAt I a).map_source hs.2
   let B : ℝ → E →L[ℝ] E →L[ℝ] ℝ := fun s => chartMetricBilin g a (cc s)
-  have hB : ContDiffOn ℝ ∞ B J' := (contDiffOn_chartMetricBilin g a).comp hcc hccmap
+  have hB : ContDiffOn ℝ ∞ B J' := (contDiffOn_chartMetricBilin_target g a).comp hcc hccmap
   have hdc : deriv cc 0 ≠ 0 := by
     rw [deriv_chartCurve_zero ((hc.contMDiffAt (hJ.mem_nhds h0)).mdifferentiableAt (by simp))]
     exact hv

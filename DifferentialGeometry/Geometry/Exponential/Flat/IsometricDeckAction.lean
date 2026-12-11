@@ -1,22 +1,19 @@
-import DifferentialGeometry.Topology.Covering.DeckGroup
-import Mathlib.Analysis.Normed.Affine.MazurUlam
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+module
 
-/-!
-# Affine realization of the actual isometric deck action
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Covering.DeckGroup
 
-Mazur–Ulam realizes each metric deck transformation as the same affine map. The actual
-covering supplies freeness, bounded orbit finiteness and, over a compact base, an orbit net.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V]
 variable {Y : Type*}
@@ -116,4 +113,4 @@ theorem isometricDeckAffineGroup_free
     rw [hone]
     exact (isometricDeckAffineHom p hIso).rangeRestrict.map_one)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

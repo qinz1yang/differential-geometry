@@ -1,28 +1,31 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.BaseTimeComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Approximation
-import Mathlib.Topology.Semicontinuity.Basic
+module
+
+public import Mathlib.Topology.Semicontinuity.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.BaseTimeComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Approximation
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open scoped ContDiff Manifold _root_.Topology
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {D : RealTimeInterval}
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lCost_le_add_of_metric_antitone_of_scalar_time_lipschitz
     [PreconnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b C R T tau : ℝ} (hcarrier : D.carrier = Iic b) (hC : 0 ≤ C)
     (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
-      AntitoneOn (fun t => (S.base.metric t).inner x v v) (Iic b))
+      AntitoneOn (fun t => (S.metric t).inner x v v) (Iic b))
     (hscalarTime : ∀ s ≤ b, ∀ t ≤ b, ∀ x : M,
       |S.scalar s x - S.scalar t x| ≤ C * |s - t|)
     (hscalar : ∀ t ≤ b, ∀ z : M, 0 ≤ S.scalar t z)
@@ -42,10 +45,10 @@ theorem lCost_le_add_of_metric_antitone_of_scalar_time_lipschitz
 
 theorem lCost_lowerSemicontinuousWithinAt_of_metric_antitone_of_scalar_time_lipschitz
     [PreconnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b C T tau : ℝ} (hcarrier : D.carrier = Iic b) (hC : 0 ≤ C)
     (hmetric : ∀ x : M, ∀ v : TangentSpace I x,
-      AntitoneOn (fun t => (S.base.metric t).inner x v v) (Iic b))
+      AntitoneOn (fun t => (S.metric t).inner x v v) (Iic b))
     (hscalarTime : ∀ s ≤ b, ∀ t ≤ b, ∀ x : M,
       |S.scalar s x - S.scalar t x| ≤ C * |s - t|)
     (hscalar : ∀ t ≤ b, ∀ z : M, 0 ≤ S.scalar t z)
@@ -63,28 +66,27 @@ theorem lCost_lowerSemicontinuousWithinAt_of_metric_antitone_of_scalar_time_lips
     hcarrier hC hmetric hscalarTime hscalar hR hT htau x y
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Set
-open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Curvature
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [PreconnectedSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lCost_upperSemicontinuousWithinAt_of_scalar_nonneg
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdown : ∀ {a b : ℝ}, b ∈ D.carrier → a ≤ b → a ∈ D.carrier)
     (hscalar : ∀ t ∈ D.carrier, ∀ z : M, 0 ≤ S.scalar t z)
     {T tau : ℝ} (hT : T ∈ D.carrier) (htau : 0 < tau) (x y : M) :
@@ -113,4 +115,4 @@ theorem lCost_upperSemicontinuousWithinAt_of_scalar_nonneg
     · exact ⟨alpha, halpha, halpha0, halphab, rfl⟩
   exact hcost.trans_lt hRact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

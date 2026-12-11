@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import Mathlib.Geometry.Manifold.Riemannian.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,8 +18,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_riemannianBallOf_subset_of_mem_nhds
     (g : SmoothRiemannianMetric I M) (p : M) {U : Set M} (hU : U ∈ 𝓝 p) :
     ∃ r : ℝ, 0 < r ∧ riemannianBallOf g p r ⊆ U := by

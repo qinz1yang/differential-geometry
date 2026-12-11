@@ -1,33 +1,21 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.CommonLocalFlows
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+module
 
-/-!
-# Uniform inverse radius under `C¹` convergence (LFR09 kernel, step (b)–(c))
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.CommonLocalFlows
 
-W4-F7b's smallest failing statement for LFR09 was a radius `b > 0`, uniform in `i`, on which the
-maps `w ↦ exp_x^{h_i}(w)` are uniformly close in `C¹` to an isomorphism, so that the contraction
-argument solves `exp_x^{h_i}(w) = y` for all `y` close to `x`. Abstract form, for any parametrised
-family `G i : P × E → E` converging in `C¹` on a box around `(x₀, w₀)`:
-
-* `exists_uniform_surjOn_of_mapCPConvergenceOn_one`: if the partial derivative in `w` of the limit at
-  `(x₀, w₀)` is an isomorphism `A` and the limit has a derivative continuous at `(x₀, w₀)`, there are
-  `b, c, K > 0` such that for a tail of `i`, every `x ∈ closedBall x₀ b` and every `y` with
-  `‖y - G i (x, w₀)‖ ≤ c` there is `w ∈ closedBall w₀ b` with `G i (x, w) = y` and
-  `‖w - w₀‖ ≤ K ‖y - G i (x, w₀)‖`.
--/
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Function Filter Metric
 open scoped Topology NNReal
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
-/-- **Uniform inverse radius under `C¹` convergence.** -/
 theorem exists_uniform_surjOn_of_mapCPConvergenceOn_one
     {P E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -99,11 +87,11 @@ theorem exists_uniform_surjOn_of_mapCPConvergenceOn_one
       hw₂ hw₁
   let N : (A : E →L[ℝ] E).NonlinearRightInverse :=
     { toFun := A.symm
-      nnnorm := κ
+      nnNorm := κ
       bound' := fun z => by
         have h := (A.symm : E →L[ℝ] E).le_opNorm z
         have hk : ‖(A.symm : E →L[ℝ] E)‖ ≤ κ := by
-          rw [hκ_def, NNReal.coe_add, coe_nnnorm, NNReal.coe_one]
+          rw [hκ_def, NNReal.coe_add, coe_nnNorm, NNReal.coe_one]
           linarith
         exact h.trans (mul_le_mul_of_nonneg_right hk (norm_nonneg _))
       right_inv' := fun z => A.apply_symm_apply z }
@@ -116,8 +104,8 @@ theorem exists_uniform_surjOn_of_mapCPConvergenceOn_one
       _ = b := by field_simp
   have hsurj := happrox.surjOn_closedBall_of_nonlinearRightInverse N hε0
     (closedBall_subset_closedBall hεb)
-  have hy' : y ∈ closedBall (f w₀) (((N.nnnorm : ℝ)⁻¹ - c₀) * ε) := by
-    have hN : (N.nnnorm : ℝ) = κ := rfl
+  have hy' : y ∈ closedBall (f w₀) (((N.nnNorm : ℝ)⁻¹ - c₀) * ε) := by
+    have hN : (N.nnNorm : ℝ) = κ := rfl
     rw [mem_closedBall, dist_eq_norm, hN, hc₀, hε_def]
     have h : ((κ : ℝ)⁻¹ - 1 / (2 * κ)) * (2 * κ * ‖y - f w₀‖) = ‖y - f w₀‖ := by
       field_simp

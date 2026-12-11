@@ -1,20 +1,24 @@
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Basic
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
+public import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Basic
+
+public section
 
 open Bundle Manifold Set
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem IsMinimizingLine.riemannianEDist_eq_ofReal_abs_sub
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem riemannianEDist_eq_ofReal_abs_sub
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
     (hγ : IsMinimizingLine (I := I) g γ) (s t : ℝ) :
     riemannianEDist I (γ s) (γ t) = ENNReal.ofReal |s - t| := by
@@ -25,9 +29,9 @@ theorem IsMinimizingLine.riemannianEDist_eq_ofReal_abs_sub
   · rw [riemannianEDist_comm, abs_of_nonneg (sub_nonneg.mpr hts)]
     exact hγ.edist_eq hts
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem IsMinimizingLine.isometry
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem isometry
     [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
     (hγ : IsMinimizingLine (I := I) g γ) : Isometry γ := by
@@ -35,9 +39,9 @@ theorem IsMinimizingLine.isometry
   rw [IsRiemannianManifold.out (I := I) (γ s) (γ t), edist_dist, Real.dist_eq]
   exact hγ.riemannianEDist_eq_ofReal_abs_sub s t
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem IsMinimizingLine.continuous
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem continuous
     [T2Space M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
@@ -57,15 +61,15 @@ theorem IsMinimizingLine.continuous
   obtain ⟨c, hc, hsub⟩ := setOfPred_riemannianEDist_lt_subset_nhds' I (hs.mem_nhds ht)
   exact Filter.mem_of_superset (hd (Iio_mem_nhds hc)) (fun _ hu => hsub hu)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem IsMinimizingLine.contMDiff
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem contMDiff
     [I.Boundaryless] [T2Space M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
     (hγ : IsMinimizingLine (I := I) g γ) : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ := by
   apply contMDiffOn_univ.mp
-  exact Geodesic.isGeodesicOn_contMDiffOn_infty g isOpen_univ
+  exact Chart.isGeodesicOn_contMDiffOn_infty g isOpen_univ
     (hγ.isGeodesic.isGeodesicOn Set.univ) hγ.continuous.continuousOn
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine

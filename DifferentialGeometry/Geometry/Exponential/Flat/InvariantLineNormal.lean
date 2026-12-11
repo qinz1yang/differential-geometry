@@ -1,13 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.InvariantLineLattice
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
 
-/-!
-A nonzero actual lattice vector preserved up to sign gives a normal infinite cyclic
-translation subgroup of the same free affine group. Conjugation sends the constructed
-translation to itself or its inverse. Signed lattice averaging produces this subgroup
-from an ordinary invariant unoriented direction without a supplied normal subgroup.
--/
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+public import DifferentialGeometry.Geometry.Exponential.Flat.InvariantLineLattice
+
+public section
 
 set_option autoImplicit false
 
@@ -15,7 +12,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V] {ι : Type*}
@@ -65,4 +62,4 @@ theorem exists_invariantLine_normalCyclic (G : Subgroup (V ≃ᵃⁱ[ℝ] V))
   obtain ⟨v, hv, hL, hcov⟩ := exists_invariantLine_integerVector G b hb q hq hline
   exact exists_normalCyclic_translation G hfree v hv hL hcov
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -1,50 +1,142 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusTwist
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
-import DifferentialGeometry.Topology.Manifold.Interval.Tangent
+module
 
-/-!
-# Circle bundles over a Möbius base: the twisted chart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusTwist
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.OfCompactT2
 
-Chapter 6, lane MD5, tier T4 of the P1 Morse-decomposition plan
-(`docs/geometrization/handoffs/20261003-survey-p1-morse-decomposition.md`, §3, errata after
-review 8), final file; the construction is spread over `SF/PlanarBundleMobiusCover.lean` (the
-double cover of the Möbius model by the annulus), `SF/PlanarBundleMobiusPullback.lean` (the
-pulled-back fibration) and `SF/PlanarBundleMobiusTwist.lean` (positive and twisted coordinates).
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusCover
 
-Review 8, item 4: an arbitrary trivialisation of the pulled-back bundle gives a deck-cocycle
-family, not one circle map. Here a positive global coordinate `τ` of the pulled-back fibration
-and its positive twist `twistCoord τ = (deck × conj) ∘ τ ∘ deck` are glued once by
-`FibreCoordinate.glue` over the two half annuli `rightOpen` and `leftOpen` (their overlap is a
-contractible sector, `isSimplyConnected_sector`), giving `τu` that equals `τ` near the ray
-`arg = 0` and the twist near `arg = π`. On the closed upper half annulus the chart is `τu⁻¹`,
-on the lower half it is `deck ∘ τu⁻¹ ∘ (deck × conj)` (`assembled`); the two formulas agree on
-the seam (`seam_agree`), so the result is smooth (`contMDiff_assembled`) and deck-equivariant
-(`assembled_annDeck`). Composed with `unwrap z t = (1/2 + 5t/2) z` and the projection of the fibre
-product this is the twisted chart (`isTwistedChart_chartMap`): smooth, onto, identifying exactly
-`p` and `mobiusDeck p`, with injective differential (a smooth local left inverse, through a sheet
-of the covering, `injective_mfderiv_pullSndU_assembled`, and `injective_mfderiv_unwrapA`).
-
-Main results: `circleBundlesOverPlanarBases_mobius` (the frozen Möbius clause, by relabelling the
-base along `e`, `CircleFibration.relabelBase`) and `circleBundlesOverPlanarBasesStandard`
-(T1 together with T4).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace MobiusCover
+section
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} {F : CircleFibration C U}
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} {F : Geometrization.GraphPresentation.CircleFibration C U}
   {E : F.base.Carrier → EuclideanSpace ℝ (Fin 3)}
-  {hE : Manifold.IsSmoothEmbedding (SurfaceModel.model F.base.kind)
+  {hE : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ E} {hrange : range E = mobiusModel}
 
 section Assembly
@@ -181,7 +273,7 @@ theorem eventually_assembled_B {p₀ : annulusSurface.{u}.Carrier × Circle}
 omit hU0 hU1 in
 theorem contMDiffAt_branchA {p : annulusSurface.{u}.Carrier × Circle}
     (hp : p.1 ∈ rightOpen.{u} ⊔ leftOpen.{u}) :
-    ContMDiffAt ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
+    ContMDiffAt ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
       (pullCarrier F hE hrange).model ∞ (fun q => τu.symmFn q.1 q.2) p :=
   (τu.contMDiffOn_symmFn p ⟨hp, trivial⟩).contMDiffAt
     (((rightOpen ⊔ leftOpen).isOpen.prod isOpen_univ).mem_nhds ⟨hp, mem_univ _⟩)
@@ -189,11 +281,11 @@ theorem contMDiffAt_branchA {p : annulusSurface.{u}.Carrier × Circle}
 omit hU0 hU1 in
 theorem contMDiffAt_branchB {p : annulusSurface.{u}.Carrier × Circle}
     (hp : annDeck p.1 ∈ rightOpen.{u} ⊔ leftOpen.{u}) :
-    ContMDiffAt ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
+    ContMDiffAt ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
       (pullCarrier F hE hrange).model ∞
       (fun q => deckT F hE hrange (τu.symmFn (annDeck q.1) q.2⁻¹)) p := by
-  have hm : ContMDiff ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
-      ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) ∞
+  have hm : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
+      ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) ∞
       (fun q : annulusSurface.{u}.Carrier × Circle => (annDeck q.1, q.2⁻¹)) :=
     (contMDiff_annDeck.comp contMDiff_fst).prodMk ((contMDiff_inv (𝓡 1) ∞).comp contMDiff_snd)
   have hA := contMDiffAt_branchA (τu := τu) (p := (annDeck p.1, p.2⁻¹)) hp
@@ -201,7 +293,7 @@ theorem contMDiffAt_branchB {p : annulusSurface.{u}.Carrier × Circle}
 
 include hU0 hU1 in
 theorem contMDiff_assembled :
-    ContMDiff ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
+    ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
       (pullCarrier F hE hrange).model ∞ (assembled τu) := by
   intro p
   by_cases h : 0 ≤ (annEmb p.1).im
@@ -215,22 +307,6 @@ theorem contMDiff_assembled :
 end Assembly
 
 section Unwrap
-
-theorem injective_mfderiv_of_leftInverse {EM HM M EN HN N : Type*} [NormedAddCommGroup EM]
-    [NormedSpace ℝ EM] [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M]
-    [ChartedSpace HM M] [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
-    {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N]
-    {f : M → N} {g : N → M} {x : M} (hf : MDifferentiableAt I J f x)
-    (hg : MDifferentiableAt J I g (f x)) (hgf : g ∘ f =ᶠ[𝓝 x] id) :
-    Function.Injective (mfderiv I J f x) := by
-  intro v w h
-  have h1 := mfderiv_comp x hg hf
-  rw [hgf.mfderiv_eq, mfderiv_id] at h1
-  have hv := DFunLike.congr_fun h1 v
-  have hw := DFunLike.congr_fun h1 w
-  change v = mfderiv J I g (f x) (mfderiv I J f x v) at hv
-  change w = mfderiv J I g (f x) (mfderiv I J f x w) at hw
-  rw [hv, hw, h]
 
 def unwrapA (p : Circle × unitInterval) : annulusSurface.{u}.Carrier :=
   annMk (unwrap p.1 p.2) (unwrap_mem_annulus p.1 p.2)
@@ -249,7 +325,7 @@ theorem contMDiff_unwrap :
   exact h1.smul h2
 
 theorem contMDiff_unwrapA :
-    ContMDiff ((𝓡 1).prod (𝓡∂ 1)) (SurfaceModel.model annulusSurface.{u}.kind) ∞ unwrapA.{u} :=
+    ContMDiff ((𝓡 1).prod (𝓡∂ 1)) (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) ∞ unwrapA.{u} :=
   (ContMDiff.iff_comp_isImmersion isSmoothEmbedding_annEmb.isImmersion).mpr
     ⟨continuous_annMk contMDiff_unwrap.continuous _, contMDiff_unwrap⟩
 
@@ -282,7 +358,7 @@ theorem surjective_unwrapA : Function.Surjective unwrapA.{u} := by
 
 theorem injective_mfderiv_unwrapA (p : Circle × unitInterval) :
     Function.Injective (mfderiv ((𝓡 1).prod (𝓡∂ 1))
-      (SurfaceModel.model annulusSurface.{u}.kind) unwrapA.{u} p) := by
+      (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) unwrapA.{u} p) := by
   have : Fact ((0 : ℝ) < 1) := ⟨zero_lt_one⟩
   let h2 : Circle × ℝ → ℂ := fun q => (1 / 2 + 5 / 2 * q.2) • (q.1 : ℂ)
   let κ : Circle × unitInterval → Circle × ℝ := fun p => (p.1, (p.2 : ℝ))
@@ -310,7 +386,7 @@ theorem injective_mfderiv_unwrapA (p : Circle × unitInterval) :
       (2 * ‖(1 / 2 + 5 / 2 * q.2) • (q.1 : ℂ)‖ - 1) / 5) = q
     rw [unitOf_smul hq, norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg hq.le]
     exact Prod.ext rfl (by ring)
-  have hinj2 := injective_mfderiv_of_leftInverse ((hh2.mdifferentiable (by simp)) (κ p)) hr2 hinv
+  have hinj2 := DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_leftInverse ((hh2.mdifferentiable (by simp)) (κ p)) hr2 hinv
   have hinjκ : Function.Injective (mfderiv ((𝓡 1).prod (𝓡∂ 1)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) κ p) := by
     have hm : mfderiv ((𝓡 1).prod (𝓡∂ 1)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) κ p =
         (mfderiv (𝓡 1) (𝓡 1) id p.1).prodMap
@@ -340,7 +416,7 @@ theorem injective_mfderiv_unwrapA (p : Circle × unitInterval) :
         (fun p : Circle × unitInterval => unwrap p.1 p.2) p w := by
     have e1 := DFunLike.congr_fun hcomp2 v
     have e2 := DFunLike.congr_fun hcomp2 w
-    exact e1.trans ((DFunLike.congr_arg (mfderiv (SurfaceModel.model annulusSurface.{u}.kind)
+    exact e1.trans ((DFunLike.congr_arg (mfderiv (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind)
       𝓘(ℝ, ℂ) annEmb (unwrapA p)) h).trans e2.symm)
   have e3 := DFunLike.congr_fun hcomp v
   have e4 := DFunLike.congr_fun hcomp w
@@ -370,12 +446,12 @@ theorem pullTop_ext {y y' : (⊤ : TopologicalSpace.Opens (pullCarrier F hE hran
 
 omit hU0 hU1 in
 theorem projection_pullSndU (y : (⊤ : TopologicalSpace.Opens (pullCarrier F hE hrange).Carrier)) :
-    F.projection (pullSndU y) = cover hrange ((pullFibration F hE hrange).projection y) :=
+    F.projection (pullSndU y) = PlanarBundleMobiusCover.cover hrange ((pullFibration F hE hrange).projection y) :=
   y.val.2.symm
 
 include hU0 hU1 in
 theorem injective_mfderiv_pullSndU_assembled (q₀ : annulusSurface.{u}.Carrier × Circle) :
-    Function.Injective (mfderiv ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
+    Function.Injective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
       C.model (fun q => pullSndU (assembled τu q)) q₀) := by
   set y₀ := assembled τu q₀
   set hl := isLocalHomeomorph_pullProj F hE hrange
@@ -409,7 +485,7 @@ theorem injective_mfderiv_pullSndU_assembled (q₀ : annulusSurface.{u}.Carrier 
     change e (pullProj F hrange (assembled τu q).val) = (assembled τu q).val
     rw [← he]
     exact e.right_inv hq
-  have hf : MDifferentiableAt ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
+  have hf : MDifferentiableAt ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
       C.model (fun q => pullSndU (assembled τu q)) q₀ :=
     ((contMDiff_pullSndU.comp (contMDiff_assembled hU0 hU1)).mdifferentiable (by simp)) q₀
   by_cases h : 0 ≤ (annEmb q₀.1).im
@@ -420,15 +496,15 @@ theorem injective_mfderiv_pullSndU_assembled (q₀ : annulusSurface.{u}.Carrier 
       rw [projection_assembled]
       exact mem_sup_of_im_nonneg h
     have hG : ContMDiffAt (pullCarrier F hE hrange).model
-        ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) ∞ G y₀ :=
+        ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) ∞ G y₀ :=
       (pullFibration F hE hrange).smooth.contMDiffAt.prodMk
         ((τu.contMDiffOn_angle _ hv0).contMDiffAt
-          ((FibreCoordinate.isOpen_preimage _).mem_nhds hv0))
+          ((IsOpen.preimage (pullFibration F hE hrange).projection.continuous (rightOpen.{u} ⊔ leftOpen.{u}).isOpen).mem_nhds hv0))
     have hH : MDifferentiableAt C.model
-        ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) (G ∘ sec) (pullSndU y₀) := by
+        ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) (G ∘ sec) (pullSndU y₀) := by
       have := (hsec0 ▸ hG).comp (pullSndU y₀) hsec
       exact this.mdifferentiableAt (by simp)
-    refine injective_mfderiv_of_leftInverse hf hH ?_
+    refine DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_leftInverse hf hH ?_
     filter_upwards [hev_sec, eventually_assembled_A hU0 hU1 h] with q h1 h2
     change G (sec (pullSndU (assembled τu q))) = q
     rw [h1]
@@ -444,17 +520,17 @@ theorem injective_mfderiv_pullSndU_assembled (q₀ : annulusSurface.{u}.Carrier 
       rw [projection_deckT, projection_assembled]
       exact annDeck_mem_sup_of_neg h'
     have hG : ContMDiffAt (pullCarrier F hE hrange).model
-        ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) ∞ G y₀ :=
+        ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) ∞ G y₀ :=
       (pullFibration F hE hrange).smooth.contMDiffAt.prodMk
         (((contMDiff_inv (𝓡 1) ∞).contMDiffAt).comp y₀
           (((τu.contMDiffOn_angle _ hv0).contMDiffAt
-            ((FibreCoordinate.isOpen_preimage _).mem_nhds hv0)).comp y₀
+            ((IsOpen.preimage (pullFibration F hE hrange).projection.continuous (rightOpen.{u} ⊔ leftOpen.{u}).isOpen).mem_nhds hv0)).comp y₀
               ((contMDiff_deckT F hE hrange) y₀)))
     have hH : MDifferentiableAt C.model
-        ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) (G ∘ sec) (pullSndU y₀) := by
+        ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) (G ∘ sec) (pullSndU y₀) := by
       have := (hsec0 ▸ hG).comp (pullSndU y₀) hsec
       exact this.mdifferentiableAt (by simp)
-    refine injective_mfderiv_of_leftInverse hf hH ?_
+    refine DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_leftInverse hf hH ?_
     filter_upwards [hev_sec, eventually_assembled_B (τu := τu) h'] with q h1 h2
     change G (sec (pullSndU (assembled τu q))) = q
     rw [h1]
@@ -478,7 +554,7 @@ def chartMap (p : (Circle × unitInterval) × Circle) : U :=
 include hU0 hU1 in
 theorem isTwistedChart_chartMap : IsTwistedChart F E (chartMap τu) := by
   have hsm : ContMDiff (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1))
-      ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) ∞
+      ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) ∞
       (fun p : (Circle × unitInterval) × Circle => (unwrapA p.1, p.2)) :=
     (contMDiff_unwrapA.comp contMDiff_fst).prodMk contMDiff_snd
   refine ⟨contMDiff_pullSndU.comp ((contMDiff_assembled hU0 hU1).comp hsm), ?_, ?_, ?_, ?_⟩
@@ -497,7 +573,7 @@ theorem isTwistedChart_chartMap : IsTwistedChart F E (chartMap τu) := by
   · intro p q
     constructor
     · intro h
-      have hc : cover hrange (unwrapA p.1) = cover hrange (unwrapA q.1) := by
+      have hc : PlanarBundleMobiusCover.cover hrange (unwrapA p.1) = PlanarBundleMobiusCover.cover hrange (unwrapA q.1) := by
         have e1 := projection_pullSndU (assembled τu (unwrapA p.1, p.2))
         have e2 := projection_pullSndU (assembled τu (unwrapA q.1, q.2))
         rw [projection_assembled] at e1 e2
@@ -534,21 +610,21 @@ theorem isTwistedChart_chartMap : IsTwistedChart F E (chartMap τu) := by
   · intro p
     have h1 := injective_mfderiv_pullSndU_assembled hU0 hU1 (unwrapA p.1, p.2)
     have hm : mfderiv (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1))
-        ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
+        ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
         (fun p : (Circle × unitInterval) × Circle => (unwrapA p.1, p.2)) p =
-        (mfderiv ((𝓡 1).prod (𝓡∂ 1)) (SurfaceModel.model annulusSurface.{u}.kind)
+        (mfderiv ((𝓡 1).prod (𝓡∂ 1)) (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind)
           unwrapA.{u} p.1).prodMap (mfderiv (𝓡 1) (𝓡 1) id p.2) :=
       mfderiv_prodMap ((contMDiff_unwrapA.mdifferentiable (by simp)) p.1) mdifferentiableAt_id
     have h2 : Function.Injective (mfderiv (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1))
-        ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
+        ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
         (fun p : (Circle × unitInterval) × Circle => (unwrapA p.1, p.2)) p) := by
       rw [hm, mfderiv_id]
       intro v w h
       have e1 := congrArg Prod.fst h
       have e2 := congrArg Prod.snd h
-      change mfderiv ((𝓡 1).prod (𝓡∂ 1)) (SurfaceModel.model annulusSurface.{u}.kind)
+      change mfderiv ((𝓡 1).prod (𝓡∂ 1)) (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind)
         unwrapA.{u} p.1 v.1 = mfderiv ((𝓡 1).prod (𝓡∂ 1))
-          (SurfaceModel.model annulusSurface.{u}.kind) unwrapA.{u} p.1 w.1 at e1
+          (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) unwrapA.{u} p.1 w.1 at e1
       change (v.2 : EuclideanSpace ℝ (Fin 1)) = w.2 at e2
       exact Prod.ext (injective_mfderiv_unwrapA p.1 e1) e2
     have hc := mfderiv_comp p
@@ -564,77 +640,77 @@ theorem isTwistedChart_chartMap : IsTwistedChart F E (chartMap τu) := by
 
 end TwistedChart
 
-theorem exists_isTwistedChart (F : CircleFibration C U)
+theorem exists_isTwistedChart (F : Geometrization.GraphPresentation.CircleFibration C U)
     {E : F.base.Carrier → EuclideanSpace ℝ (Fin 3)}
-    (hE : Manifold.IsSmoothEmbedding (SurfaceModel.model F.base.kind)
+    (hE : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
       𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ E) (hrange : range E = mobiusModel) :
     ∃ Ψ : (Circle × unitInterval) × Circle → U, IsTwistedChart F E Ψ := by
   obtain ⟨τ, hτ⟩ := exists_positive_pullCoord F hE hrange
   obtain ⟨τu, hU0, hU1⟩ := exists_upperCoord F hE hrange τ hτ
   exact ⟨chartMap τu, isTwistedChart_chartMap hU0 hU1⟩
 
-end MobiusCover
+end
 
 section Transport
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
-def CircleFibration.baseNbhd (F : CircleFibration C U) (B : CompactSurface.{u})
-    (e : F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind, SurfaceModel.model B.kind⟯ B.Carrier)
+def baseNbhd (F : Geometrization.GraphPresentation.CircleFibration C U) (B : Geometrization.GraphPresentation.CompactSurface.{u})
+    (e : F.base.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model F.base.kind, Geometrization.GraphPresentation.SurfaceModel.model B.kind⟯ B.Carrier)
     (b : B.Carrier) : TopologicalSpace.Opens B.Carrier :=
   ⟨e '' F.neighborhood (e.symm b), e.toHomeomorph.isOpenMap _ (F.neighborhood _).isOpen⟩
 
-theorem CircleFibration.mem_baseNbhd_iff (F : CircleFibration C U) (B : CompactSurface.{u})
-    (e : F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind, SurfaceModel.model B.kind⟯ B.Carrier)
+theorem mem_baseNbhd_iff (F : Geometrization.GraphPresentation.CircleFibration C U) (B : Geometrization.GraphPresentation.CompactSurface.{u})
+    (e : F.base.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model F.base.kind, Geometrization.GraphPresentation.SurfaceModel.model B.kind⟯ B.Carrier)
     (b : B.Carrier) (y : F.base.Carrier) :
-    e y ∈ CircleFibration.baseNbhd F B e b ↔ y ∈ F.neighborhood (e.symm b) := by
+    e y ∈ Seifert.baseNbhd F B e b ↔ y ∈ F.neighborhood (e.symm b) := by
   constructor
   · rintro ⟨y', hy', hyy⟩
     rwa [← e.injective hyy]
   · intro hy
     exact ⟨y, hy, rfl⟩
 
-theorem CircleFibration.symm_mem_neighborhood (F : CircleFibration C U) (B : CompactSurface.{u})
-    (e : F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind, SurfaceModel.model B.kind⟯ B.Carrier)
-    (b : B.Carrier) (y : CircleFibration.baseNbhd F B e b) :
+theorem symm_mem_neighborhood (F : Geometrization.GraphPresentation.CircleFibration C U) (B : Geometrization.GraphPresentation.CompactSurface.{u})
+    (e : F.base.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model F.base.kind, Geometrization.GraphPresentation.SurfaceModel.model B.kind⟯ B.Carrier)
+    (b : B.Carrier) (y : Seifert.baseNbhd F B e b) :
     e.symm y.val ∈ F.neighborhood (e.symm b) := by
   have h := y.2
   rw [← e.apply_symm_apply y.val] at h
-  exact (CircleFibration.mem_baseNbhd_iff F B e b _).mp h
+  exact (Seifert.mem_baseNbhd_iff F B e b _).mp h
 
-def CircleFibration.relabelBase (F : CircleFibration C U) (B : CompactSurface.{u})
-    (e : F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind, SurfaceModel.model B.kind⟯ B.Carrier) :
-    CircleFibration C U where
+def relabelBase (F : Geometrization.GraphPresentation.CircleFibration C U) (B : Geometrization.GraphPresentation.CompactSurface.{u})
+    (e : F.base.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model F.base.kind, Geometrization.GraphPresentation.SurfaceModel.model B.kind⟯ B.Carrier) :
+    Geometrization.GraphPresentation.CircleFibration C U where
   base := B
   projection := ⟨fun x => e (F.projection x), e.continuous.comp F.projection.continuous⟩
   surjective b := by
     obtain ⟨x, hx⟩ := F.surjective (e.symm b)
     exact ⟨x, by simp only [ContinuousMap.coe_mk, hx, Diffeomorph.apply_symm_apply]⟩
   smooth := e.contMDiff.comp F.smooth
-  neighborhood := CircleFibration.baseNbhd F B e
+  neighborhood := Seifert.baseNbhd F B e
   mem_neighborhood b := ⟨e.symm b, F.mem_neighborhood _, e.apply_symm_apply b⟩
   trivialization b :=
     { toFun := fun x => (⟨e (F.projection x.val), x.2⟩,
         (F.trivialization (e.symm b) ⟨x.val,
-          (CircleFibration.mem_baseNbhd_iff F B e b (F.projection x.val)).mp x.2⟩).2)
+          (Seifert.mem_baseNbhd_iff F B e b (F.projection x.val)).mp x.2⟩).2)
       invFun := fun p => ⟨((F.trivialization (e.symm b)).symm (⟨e.symm p.1.val,
-          CircleFibration.symm_mem_neighborhood F B e b p.1⟩, p.2)).val, by
-          change e (F.projection _) ∈ CircleFibration.baseNbhd F B e b
+          Seifert.symm_mem_neighborhood F B e b p.1⟩, p.2)).val, by
+          change e (F.projection _) ∈ Seifert.baseNbhd F B e b
           rw [← F.projection_trivialization, Diffeomorph.apply_symm_apply]
-          change e (e.symm p.1.val) ∈ CircleFibration.baseNbhd F B e b
+          change e (e.symm p.1.val) ∈ Seifert.baseNbhd F B e b
           rw [e.apply_symm_apply]
           exact p.1.2⟩
       left_inv := fun x => by
         apply Subtype.ext
-        have hx := (CircleFibration.mem_baseNbhd_iff F B e b (F.projection x.val)).mp x.2
-        have hpair : ((⟨e.symm (e (F.projection x.val)), CircleFibration.symm_mem_neighborhood F
+        have hx := (Seifert.mem_baseNbhd_iff F B e b (F.projection x.val)).mp x.2
+        have hpair : ((⟨e.symm (e (F.projection x.val)), Seifert.symm_mem_neighborhood F
             B e b ⟨e (F.projection x.val), x.2⟩⟩ : F.neighborhood (e.symm b)),
             (F.trivialization (e.symm b) ⟨x.val, hx⟩).2) =
             F.trivialization (e.symm b) ⟨x.val, hx⟩ :=
           Prod.ext (Subtype.ext (by rw [F.projection_trivialization]; exact e.symm_apply_apply _))
             rfl
         change ((F.trivialization (e.symm b)).symm (⟨e.symm (e (F.projection x.val)),
-          CircleFibration.symm_mem_neighborhood F B e b ⟨e (F.projection x.val), x.2⟩⟩,
+          Seifert.symm_mem_neighborhood F B e b ⟨e (F.projection x.val), x.2⟩⟩,
           (F.trivialization (e.symm b) ⟨x.val, hx⟩).2)).val = x.val
         rw [hpair, Diffeomorph.symm_apply_apply]
       right_inv := fun p => by
@@ -644,7 +720,7 @@ def CircleFibration.relabelBase (F : CircleFibration C U) (B : CompactSurface.{u
           rw [← F.projection_trivialization, Diffeomorph.apply_symm_apply]
           exact e.apply_symm_apply p.1.val
         · change ((F.trivialization (e.symm b)) ((F.trivialization (e.symm b)).symm
-            (⟨e.symm p.1.val, CircleFibration.symm_mem_neighborhood F B e b p.1⟩, p.2))).2 = p.2
+            (⟨e.symm p.1.val, Seifert.symm_mem_neighborhood F B e b p.1⟩, p.2))).2 = p.2
           rw [Diffeomorph.apply_symm_apply]
       contMDiff_toFun := by
         refine ContMDiff.prodMk ?_ ?_
@@ -655,17 +731,17 @@ def CircleFibration.relabelBase (F : CircleFibration C U) (B : CompactSurface.{u
           exact contMDiff_subtype_val
       contMDiff_invFun := by
         apply (ContMDiff.subtypeVal_comp_iff _ _).mp
-        have hN : ContMDiff ((SurfaceModel.model B.kind).prod (𝓡 1))
-            (SurfaceModel.model F.base.kind) ∞
-            (fun p : CircleFibration.baseNbhd F B e b × Circle =>
-              (⟨e.symm p.1.val, CircleFibration.symm_mem_neighborhood F B e b p.1⟩ :
+        have hN : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model B.kind).prod (𝓡 1))
+            (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞
+            (fun p : Seifert.baseNbhd F B e b × Circle =>
+              (⟨e.symm p.1.val, Seifert.symm_mem_neighborhood F B e b p.1⟩ :
                 F.neighborhood (e.symm b))) := by
           apply (ContMDiff.subtypeVal_comp_iff _ _).mp
           exact e.symm.contMDiff.comp (contMDiff_subtype_val.comp contMDiff_fst)
-        have h : ContMDiff ((SurfaceModel.model B.kind).prod (𝓡 1)) C.model ∞
-            (fun p : CircleFibration.baseNbhd F B e b × Circle =>
+        have h : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model B.kind).prod (𝓡 1)) C.model ∞
+            (fun p : Seifert.baseNbhd F B e b × Circle =>
               ((F.trivialization (e.symm b)).symm (⟨e.symm p.1.val,
-                CircleFibration.symm_mem_neighborhood F B e b p.1⟩, p.2)).val) :=
+                Seifert.symm_mem_neighborhood F B e b p.1⟩, p.2)).val) :=
           contMDiff_subtype_val.comp
             ((F.trivialization (e.symm b)).symm.contMDiff.comp (hN.prodMk contMDiff_snd))
         exact h }
@@ -674,15 +750,15 @@ def CircleFibration.relabelBase (F : CircleFibration C U) (B : CompactSurface.{u
 end Transport
 
 theorem circleBundlesOverPlanarBases_mobius (C : CompactCarrier.{u})
-    (U : TopologicalSpace.Opens C.Carrier) (F : CircleFibration C U) (M : MobiusBase.{u})
-    (e : F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind,
-      SurfaceModel.model M.surface.kind⟯ M.surface.Carrier) :
+    (U : TopologicalSpace.Opens C.Carrier) (F : Geometrization.GraphPresentation.CircleFibration C U) (M : MobiusBase.{u})
+    (e : F.base.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model F.base.kind,
+      Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind⟯ M.surface.Carrier) :
     ∃ Ψ : (Circle × unitInterval) × Circle → U, IsTwistedChart F (M.embedding ∘ e) Ψ :=
-  MobiusCover.exists_isTwistedChart (CircleFibration.relabelBase F M.surface e) M.isSmoothEmbedding
+  Seifert.exists_isTwistedChart (Seifert.relabelBase F M.surface e) M.isSmoothEmbedding
     M.range_embedding
 
 theorem circleBundlesOverPlanarBasesStandard : CircleBundlesOverPlanarBasesStandard.{u} :=
   fun C U F => ⟨fun k hk P e => circleBundlesOverPlanarBases_planar C U F k hk P e,
     fun M e => circleBundlesOverPlanarBases_mobius C U F M e⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -1,8 +1,12 @@
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.Order.LeftRightNhds
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Order.LeftRightNhds
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+public section
 
 open Set
 open scoped Topology
@@ -23,13 +27,13 @@ theorem exists_scaling_of_uniform_quad_bound
   have hne : ∀ s ∈ Ioo s₁ T, (S s).Nonempty := fun s hs => ⟨1, zero_le_one, hbound s hs⟩
   have hell : ∀ s ∈ Ioo s₁ T, 1 ≤ 1 + sInf (S s) := by
     intro s hs
-    have h0 : 0 ≤ sInf (S s) := le_csInf (hne s hs) fun b hb => hb.1
+    have : 0 ≤ sInf (S s) := le_csInf (hne s hs) fun b hb => hb.1
     linarith
   have hquad : ∀ s ∈ Ioo s₁ T, ∀ x, P s x ≤ (1 + sInf (S s)) ^ 2 * Q s x := by
     intro s hs x
     have hsinf0 : 0 ≤ sInf (S s) := le_csInf (hne s hs) fun b hb => hb.1
     have hmem : ∀ b ∈ S s, |P s x - Q s x| ≤ b * Q s x := fun b hb => hb.2 x
-    have hhalf : P s x - Q s x ≤ sInf (S s) * Q s x := by
+    have : P s x - Q s x ≤ sInf (S s) * Q s x := by
       rcases eq_or_lt_of_le (hQ s x) with hzero | hpos
       · have hQ0 : Q s x = 0 := hzero.symm
         have hb1 := hmem 1 (show (1 : ℝ) ∈ S s from ⟨zero_le_one, hbound s hs⟩)
@@ -56,7 +60,7 @@ theorem exists_scaling_of_uniform_quad_bound
       obtain ⟨d, hd, hdb⟩ := h (ε / 2) (by linarith)
       filter_upwards [Ioo_mem_nhdsLT (show d < T from hd.2)] with s hs
       have hlow : 0 ≤ sInf (S s) := le_csInf ⟨ε / 2, by linarith, hdb s hs⟩ fun b hb => hb.1
-      have hup : sInf (S s) ≤ ε / 2 :=
+      have : sInf (S s) ≤ ε / 2 :=
         csInf_le ⟨0, fun b hb => hb.1⟩ (show ε / 2 ∈ S s from ⟨by linarith, hdb s hs⟩)
       rw [Real.dist_eq, sub_zero, abs_of_nonneg hlow]
       linarith

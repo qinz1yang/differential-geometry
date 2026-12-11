@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstaclePullbackSetup
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembraneIteration
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstaclePullbackSetup
+public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembraneIteration
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -27,7 +31,7 @@ structure LocalObstacleAttachmentPreparation
   active_space : active.space = convexHull ℝ (V : Set E)
   active_dimension : ∀ s ∈ model.source.faces,
     convexHull ℝ (s : Set E) ⊆ active.space → s.card ≤ q + 2
-  expansion : FiniteSimplexExpansionIn model.source covered.space (covered.space ∪ active.space)
+  expansion : DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn model.source covered.space (covered.space ∪ active.space)
   covered_image : X ∪ chartSetup.pullbackMap model '' (Subtype.val ⁻¹' covered.space) ⊆ U
 
 theorem exists_local_obstacle_attachment_preparation
@@ -35,30 +39,30 @@ theorem exists_local_obstacle_attachment_preparation
     (hd : ∀ s ∈ K.faces, s.card ≤ p + 2) (hpn : p + 1 ≤ n)
     (g : C(K.space, M)) {X U : Set M} (hU : IsOpen U)
     (b : AdaptedPiecewiseLinearChart K L g X n p)
-    (C : Set E) (hC : IsCompact C) (hCpoly : isSubcomplexSpace K C)
-    (hCp : C ⊆ (skeleton K p).space)
+    (C : Set E) (hC : IsCompact C) (hCpoly : DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace K C)
+    (hCp : C ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K p).space)
     (V B : Finset E) (hV : V ∈ K.faces) (hVq : V.card ≤ q + 2)
-    (ha : SimplexAttachment C V B)
+    (ha : DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachment C V B)
     (hVcore : ∀ x : K.space, x.val ∈ convexHull ℝ (V : Set E) → g x ∈ b.toBufferedChart.core)
     (hcover : X ∪ g '' (Subtype.val ⁻¹' C) ⊆ U)
     {ε : ℝ} (hε : 0 < ε) :
     Nonempty (LocalObstacleAttachmentPreparation K L g b C V U p q ε) := by
-  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
+  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   have hC' : IsCompact (Subtype.val ⁻¹' C : Set K.space) :=
     (hC.isClosed.preimage continuous_subtype_val).isCompact
   obtain ⟨δ, hδ, hcontrol⟩ := exists_perturbation_control g hC' hU isClosed_empty
     (subset_union_right.trans hcover) (disjoint_empty _)
   obtain ⟨S₀⟩ := exists_local_obstacle_chart_setup K L hK hLK hd (Nat.le_succ p) g b
     (convexHull ℝ (V : Set E)) (V.finite_toSet.isCompact_convexHull ℝ)
-    (K.convexHull_subset_space hV) hVcore (lt_min hε hδ)
+    hVcore (lt_min hε hδ)
   let S : LocalObstacleChartSetup K L g b (convexHull ℝ (V : Set E)) (p + 1) ε :=
     { S₀ with map_near := fun x => (S₀.map_near x).trans_le (min_le_left ε δ) }
   obtain ⟨m⟩ := S.approximation.exists_pullbackModel hpn
   have hspace : m.source.space = K.space := m.space.trans S.space
-  have href : simplicialRefines m.source K := m.refines.trans S.refines
+  have href : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines m.source K := m.refines.trans S.refines
   obtain ⟨H, hHK, hHC, hHd⟩ := (hCpoly.refine href hspace).exists_of_subset_skeleton
     (hCp.trans (href.old_skeleton_subset hspace p))
-  obtain ⟨Y, hYK, hYV⟩ := (isSubcomplexSpace.face hV).refine href hspace
+  obtain ⟨Y, hYK, hYV⟩ := (DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.isSubcomplexSpace.face hV).refine href hspace
   have hYd : ∀ s ∈ m.source.faces,
       convexHull ℝ (s : Set E) ⊆ Y.space → s.card ≤ q + 2 := by
     intro s hs hsub
@@ -66,8 +70,8 @@ theorem exists_local_obstacle_attachment_preparation
       (fun x hx => convexHull_subset_affineSpan (V : Set E)
         (hYV.subset (hsub (subset_convexHull ℝ _ hx))))
     exact hcard.trans hVq
-  have hexp : FiniteSimplexExpansionIn K C (C ∪ convexHull ℝ (V : Set E)) :=
-    FiniteSimplexExpansionIn.snoc (.refl C) hV ha
+  have hexp : DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K C (C ∪ convexHull ℝ (V : Set E)) :=
+    DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn.snoc (.refl C) hV ha
   have hexp' := m.expansions C (C ∪ convexHull ℝ (V : Set E))
     (fun x hx => S.space.symm ▸
       (union_subset hCpoly.subset (K.convexHull_subset_space hV) hx))

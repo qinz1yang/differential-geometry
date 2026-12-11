@@ -1,11 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+module
 
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+
+@[expose] public section
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -13,11 +15,10 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -66,13 +67,6 @@ theorem tensorPouSobolevNorm_eq
                   (Fin (Module.finrank ℝ E))))) ^ (1 / 2 : ℝ) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem tensorPouSobolevNorm_nonneg
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (k : ℕ) (T : SmoothCcTensor g r s) :
-    0 ≤ tensorPouSobolevNorm (I := I) (M := M) g k T :=
-  zero_le
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma tensorChartComponentRaw_zero_section
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -81,7 +75,7 @@ private lemma tensorChartComponentRaw_zero_section
         (0 : SmoothCcTensor g r s) α Idx Jdx = (fun _ : M => 0) := by
   classical
   funext x
-  have h := tensorChartComponent_smul (I := I) (M := M) g r s (0 : ℝ)
+  have h := DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponent_smul (I := I) (M := M) g r s (0 : ℝ)
     (0 : SmoothCcTensor g r s) α Idx Jdx
   unfold tensorChartComponentRaw
   have h0 : (trivializationAt (TensorRSModel r s ℝ E)
@@ -262,7 +256,7 @@ theorem tensorPouSobolevNorm_le_succ
                 ∂(volume :
                   Measure (EuclideanSpace ℝ
                     (Fin (Module.finrank ℝ E))))) := by
-    exact ENNReal.tsum_le_tsum hper_chart
+    exact tsum_le_tsum hper_chart
   exact ENNReal.rpow_le_rpow htsum_le (by norm_num)
 
 end Tensor

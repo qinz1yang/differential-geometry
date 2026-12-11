@@ -1,24 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
-import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
+module
 
-/-!
-# The strong-edge charts with their recorded coarse-border composite (review-42 packet (iv))
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneValueCoordinates
+public import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
+public import DifferentialGeometry.Geometry.Metric.CoarseBorder
 
-LFR44 (`exists_strong_edge_full_collar_cover`, F7) builds at every strong edge centre `p` the plane
-comparison map `Qn = ρ(p)⁻¹ Q_p` from LFR32's physical coarse-border chart `Q_p` (the composite of
-the centre's strong maps, `exists_physical_coarse_border_chart_with_splitting`), with
-`(Qn z)₁ = (F_p z)₁` for the recorded splitting `F_p`, but its statement keeps only that identity.
-Chapter 14 (FC17/FC18(ii), FC12 edge half, EGP02, EDP03) needs the coarse-border clauses of the SAME
-`Qn` at normalized scale, so that the chart coordinate satisfies `|η_p − Qn₁| < μΔ ≤ Δ/100`.
-
-* `normalized_coarse_border_LC87`: LFR32's physical clauses of `Q` (tolerance `τΔρ(p)` on
-  `B(p, 200Δρ(p))`) are the normalized clauses of `ρ(p)⁻¹ Q` (tolerance `τΔ` on `B(p, 200Δ)` of
-  `ρ(p)⁻¹ d`).
-* `exists_strong_edge_full_collar_cover_Q`: LFR44 (same proof) with these clauses of `Qn` recorded.
-* `exists_edgeCharts_of_strong_edge_family_Q`: `exists_edgeCharts_of_strong_edge_family` (same
-  proof) with the clauses recorded for the chart's own `Qn`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -26,18 +13,16 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric.Approximation DifferentialGeometry.Analysis
 
 universe u w uE uH uM
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-/-- **LFR32's clauses at normalized scale.** -/
-theorem normalized_coarse_border_LC87 {M : Type*} [m : MetricSpace M] {p : M} {r Δ τ : ℝ}
+theorem normalized_coarse_border {M : Type*} [m : MetricSpace M] {p : M} {r Δ τ : ℝ}
     {A : Set M} (Q : M → WithLp 2 (ℝ × ℝ)) (hr : 0 < r) (h0 : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * (Δ * r)), ∀ y ∈ ball p (200 * (Δ * r)),
       |dist (Q x) (Q y) - dist x y| ≤ τ * (Δ * r))
@@ -57,83 +42,14 @@ theorem normalized_coarse_border_LC87 {M : Type*} [m : MetricSpace M] {p : M} {r
       (∀ a ∈ A ∩ ball p (190 * Δ), ((fun z => r⁻¹ • Q z) a).snd ≤ τ * Δ) ∧
       ∀ t : ℝ, |t| ≤ 100 * Δ → ∃ a ∈ A ∩ ball p (190 * Δ),
         dist ((fun z => r⁻¹ • Q z) a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ := by
-  have hri : 0 < r⁻¹ := inv_pos.mpr hr
-  have hball : ∀ (k : ℝ) (x : M), (r⁻¹ * @dist M m.toDist x p < k ↔
-      @dist M m.toDist x p < k * r) := by
-    intro k x
-    rw [inv_mul_lt_iff₀ hr, mul_comm]
-  have hnorm : ‖r⁻¹‖ = r⁻¹ := Real.norm_of_nonneg hri.le
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · change r⁻¹ • Q p = 0
-    rw [h0, smul_zero]
-  · intro x hx y hy
-    have hx' : @dist M m.toDist x p < 200 * (Δ * r) := by
-      have := (hball (200 * Δ) x).mp hx
-      linarith
-    have hy' : @dist M m.toDist y p < 200 * (Δ * r) := by
-      have := (hball (200 * Δ) y).mp hy
-      linarith
-    have h := hdist x hx' y hy'
-    change |dist (r⁻¹ • Q x) (r⁻¹ • Q y) - r⁻¹ * @dist M m.toDist x y| ≤ τ * Δ
-    rw [dist_smul₀, hnorm, ← mul_sub, abs_mul, abs_of_pos hri]
-    calc r⁻¹ * |dist (Q x) (Q y) - @dist M m.toDist x y| ≤ r⁻¹ * (τ * (Δ * r)) :=
-          mul_le_mul_of_nonneg_left h hri.le
-      _ = τ * Δ := by field_simp
-  · intro x hx
-    have hx' : @dist M m.toDist x p < 200 * (Δ * r) := by
-      have := (hball (200 * Δ) x).mp hx
-      linarith
-    change 0 ≤ (r⁻¹ • Q x).snd
-    rw [WithLp.smul_snd]
-    exact mul_nonneg hri.le (hnn x hx')
-  · intro z hz1 hz2
-    obtain ⟨x, hx, hxz⟩ := hcov (r • z) (by
-        rw [WithLp.smul_fst, smul_eq_mul, abs_mul, abs_of_pos hr]
-        nlinarith) (by
-        rw [WithLp.smul_snd, smul_eq_mul]
-        exact ⟨mul_nonneg hr.le hz2.1, by nlinarith [hz2.2]⟩)
-    refine ⟨x, ?_, ?_⟩
-    · change r⁻¹ * @dist M m.toDist x p < 200 * Δ
-      rw [hball]
-      have := mem_ball.mp hx
-      linarith
-    · change dist (r⁻¹ • Q x) z ≤ τ * Δ
-      have he : r⁻¹ • Q x - z = r⁻¹ • (Q x - r • z) := by
-        rw [smul_sub, smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
-      rw [dist_eq_norm, he, norm_smul, hnorm, ← dist_eq_norm]
-      calc r⁻¹ * dist (Q x) (r • z) ≤ r⁻¹ * (τ * (Δ * r)) :=
-            mul_le_mul_of_nonneg_left hxz hri.le
-        _ = τ * Δ := by field_simp
-  · rintro a ⟨haA, ha⟩
-    have ha' : @dist M m.toDist a p < 190 * (Δ * r) := by
-      have := (hball (190 * Δ) a).mp ha
-      linarith
-    change (r⁻¹ • Q a).snd ≤ τ * Δ
-    rw [WithLp.smul_snd, smul_eq_mul]
-    calc r⁻¹ * (Q a).snd ≤ r⁻¹ * (τ * (Δ * r)) :=
-          mul_le_mul_of_nonneg_left (hlow a ⟨haA, ha'⟩) hri.le
-      _ = τ * Δ := by field_simp
-  · intro t ht
-    obtain ⟨a, ⟨haA, ha⟩, hat⟩ := hline (r * t) (by rw [abs_mul, abs_of_pos hr]; nlinarith)
-    refine ⟨a, ⟨haA, ?_⟩, ?_⟩
-    · change r⁻¹ * @dist M m.toDist a p < 190 * Δ
-      rw [hball]
-      have := mem_ball.mp ha
-      linarith
-    · change dist (r⁻¹ • Q a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ
-      have ht' : WithLp.toLp 2 (t, (0 : ℝ)) = r⁻¹ • WithLp.toLp 2 (r * t, (0 : ℝ)) := by
-        rw [← WithLp.toLp_smul, Prod.smul_mk, smul_eq_mul, smul_eq_mul, ← mul_assoc,
-          inv_mul_cancel₀ hr.ne', one_mul, mul_zero]
-      have he : r⁻¹ • Q a - WithLp.toLp 2 (t, (0 : ℝ)) =
-          r⁻¹ • (Q a - WithLp.toLp 2 (r * t, (0 : ℝ))) := by
-        rw [smul_sub, ← ht']
-      rw [dist_eq_norm, he, norm_smul, hnorm, ← dist_eq_norm]
-      calc r⁻¹ * dist (Q a) (WithLp.toLp 2 (r * t, (0 : ℝ))) ≤ r⁻¹ * (τ * (Δ * r)) :=
-            mul_le_mul_of_nonneg_left hat hri.le
-        _ = τ * Δ := by field_simp
+  have hQ : DifferentialGeometry.Geometry.Metric.CoarseBorderClauses m p (Δ * r) τ A Q :=
+    ⟨h0, hdist, hnn, hcov, hlow, hline⟩
+  obtain ⟨hbase, hdistR, hnnR, hcovR, hlowR, hlineR⟩ :=
+    DifferentialGeometry.Geometry.Metric.coarse_border_clauses_rescale m hr hQ
+  exact ⟨hbase, hdistR, hnnR, hcovR, hlowR, hlineR⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_strong_edge_full_collar_cover_Q {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
@@ -160,15 +76,15 @@ theorem exists_strong_edge_full_collar_cover_Q {β γ : ℝ} (hβ : 0 < β) (hβ
       J.Nonempty →
       (∀ p ∈ J, @isEdgePoint.{uM, w} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) p Δ b s) →
       (∀ p ∈ J, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-        SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
-      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
+        Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
+      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), Comparison.SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
       LipschitzWith Λ ρ → ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ →
       let A : Set M := closure
         {x | @isEdgePoint.{uM, w} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x Δ b' s'}
       ∃ F : M → ℝ, (∀ x, 0 ≤ F x) ∧ LipschitzWith (Real.toNNReal (1 + ε)) F ∧
         ∀ p ∈ J, (∀ x, |F x - infDist x A| < μ * (Δ * ρ p)) ∧
         ∃ (Y : Type w) (mY : MetricSpace Y), letI := mY
-          ∃ (q : Y) (Fp : @KleinerLottApprox M (WithLp 2 (ℝ × Y))
+          ∃ (q : Y) (Fp : @KleinerLottApproximation.KleinerLottApprox M (WithLp 2 (ℝ × Y))
               (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p (WithLp.toLp 2 ((0 : ℝ), q)) b)
             (Qn : M → WithLp 2 (ℝ × ℝ)),
           (letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
@@ -183,11 +99,11 @@ theorem exists_strong_edge_full_collar_cover_Q {β γ : ℝ} (hβ : 0 < β) (hβ
             (∀ a ∈ A ∩ ball p (190 * Δ), (Qn a).snd ≤ τ * Δ) ∧
             (∀ t : ℝ, (|t| ≤ 100 * Δ) → ∃ a ∈ A ∩ ball p (190 * Δ),
               dist (Qn a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ))) ∧
-          (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+          (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-            radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+            Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold I M :=
             radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : CompleteSpace M :=
@@ -213,10 +129,10 @@ theorem exists_strong_edge_full_collar_cover_Q {β γ : ℝ} (hβ : 0 < β) (hβ
           ∃ hq : 99 / 100 ≤ ρ x / ρ p ∧ ρ x / ρ p ≤ 101 / 100,
             (letI := (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).rescale (ρ x / ρ p)⁻¹
               (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq.1));
-              ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
+              ∃ Φ : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
                 ∀ y, Φ.toFun y = @planeComparisonMap M
                   (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) Qn p x Δ (ρ x / ρ p) y) ∧
-            let J := edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]
+            let J := Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]
             ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ J (ball x (300 * (ρ x / ρ p))) ∧
             (∀ y ∈ ball x (100 * (ρ x / ρ p)), Function.Surjective (mvfderiv (I := I) J y)) ∧
             (∀ y ∈ ball x (100 * (ρ x / ρ p)), ∀ z ∈ ball x (100 * (ρ x / ρ p)),
@@ -251,7 +167,7 @@ theorem exists_strong_edge_full_collar_cover_Q {β γ : ℝ} (hβ : 0 < β) (hβ
       (∀ t : ℝ, |t| ≤ 100 * (Δ * ρ p) → ∃ a ∈ A ∩ ball p (190 * (Δ * ρ p)),
           dist (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * (Δ * ρ p)) ∧
       ∃ (Y : Type w) (mY : MetricSpace Y), letI := mY
-        ∃ (q : Y) (Fp : @KleinerLottApprox M (WithLp 2 (ℝ × Y))
+        ∃ (q : Y) (Fp : @KleinerLottApproximation.KleinerLottApprox M (WithLp 2 (ℝ × Y))
             (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p (WithLp.toLp 2 ((0 : ℝ), q)) b),
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           ∀ z, (Q z).fst = ρ p * (Fp.toFun z).fst := fun p hp =>
@@ -268,16 +184,16 @@ theorem exists_strong_edge_full_collar_cover_Q {β γ : ℝ} (hβ : 0 < β) (hβ
   have hr : 0 < ρ p := hρpos p
   obtain ⟨Y, mY, q, Fp, hrel⟩ := (hQ p hp).2.2.2.2.2.2.2
   refine ⟨Y, mY, q, Fp, fun z => (ρ p)⁻¹ • Q p z, fun z => ?_,
-    normalized_coarse_border_LC87 (Q p) hr (hQ p hp).1 (hQ p hp).2.1 (hQ p hp).2.2.1
+    normalized_coarse_border (Q p) hr (hQ p hp).1 (hQ p hp).2.1 (hQ p hp).2.2.1
       (hQ p hp).2.2.2.1 (hQ p hp).2.2.2.2.2.1 (hQ p hp).2.2.2.2.2.2.1, ?_⟩
   · change (ρ p)⁻¹ * (Q p z).fst = _
     rw [hrel z, ← mul_assoc, inv_mul_cancel₀ hr.ne', one_mul]
-  have hsecbR := radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
+  have hsecbR := Curvature.CurvatureRadius.radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
   have hvalR := radialScaled_value_clause (A := A) hr (hcent p hp).1
   have hscale' : Δ * (Λ : ℝ) ≤ 1 / 1000000 := by
     have h := (lt_div_iff₀ (by positivity : (0 : ℝ) < 1000000 * Δ)).mp hscale
     nlinarith
-  have hρ' := lipschitzWith_normalized_scale hρ hr
+  have hρ' := DifferentialGeometry.Geometry.Metric.Scaling.lipschitzWith_normalized_scale hρ hr
   have hpA : p ∈ A := (hQ p hp).2.2.2.2.1
   intro hmetric gR hnR f hfs hfL hfval htest
   refine ⟨?_, fun x hx hfx hη hη' => ?_⟩
@@ -290,7 +206,6 @@ theorem exists_strong_edge_full_collar_cover_Q {β γ : ℝ} (hβ : 0 < β) (hβ
         ∀ z ∈ ball p (200 * Δ), (Q p z).fst = ρ p * (Fp.toFun z).fst := fun z _ => hrel z
     exact (hcent p hp).2 Y q Fp hsecbR hQα f hfs hfL hfval htest x hx hfx hη hη'
 
-/-- **LC84 items 1–3 with the recorded coarse-border composite** (see the module docstring). -/
 theorem exists_edgeCharts_of_strong_edge_family_Q {β γ : ℝ} (hβ : 0 < β) (hβγ : β < γ / 1000)
     (hγ : 0 < γ) (hγ1 : γ < 1 / 100) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ → 1 ≤ Δ →
@@ -317,18 +232,18 @@ theorem exists_edgeCharts_of_strong_edge_family_Q {β γ : ℝ} (hβ : 0 < β) (
       J.Nonempty →
       (∀ p ∈ J, @isEdgePoint.{uM, 0} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) p Δ b s) →
       (∀ p ∈ J, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-        SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
-      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
+        Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
+      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), Comparison.SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
       LipschitzWith Λ ρ → ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ →
       let A : Set M := closure
         {x | @isEdgePoint.{uM, 0} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x Δ b' s'}
       ∃ F : M → ℝ, (∀ x, 0 ≤ F x) ∧ LipschitzWith (Real.toNNReal (1 + ε)) F ∧
         ∀ p ∈ J, (∀ x, |F x - infDist x A| < μ * (Δ * ρ p)) ∧
-          (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+          (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-            radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+            Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold I M :=
             radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : CompleteSpace M :=
@@ -355,7 +270,7 @@ theorem exists_edgeCharts_of_strong_edge_family_Q {β γ : ℝ} (hβ : 0 < β) (
   intro σ ε μ τ κ s b' s' hσ hσσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hκ hκκ₀
     hb'domain hs'domain hb'error hs'error hsb' hss'
   have hΔ0 : 0 < Δ := by linarith
-  obtain ⟨b₁, hb₁, h19⟩ := exists_rankOne_coordinate_value_tolerance
+  obtain ⟨b₁, hb₁, h19⟩ := Comparison.exists_rankOne_coordinate_value_tolerance
     (L := 100 * Δ) (T := 1000 * Δ) (e := μ * Δ) (σ := σ) (by positivity) (by linarith)
     (by positivity) hσ ((hσσ₀.trans (min_le_right _ _)).trans_lt (by norm_num))
   refine ⟨b₁, hb₁, fun Λ hlam hbudget hscale hend => ?_⟩
@@ -368,15 +283,15 @@ theorem exists_edgeCharts_of_strong_edge_family_Q {β γ : ℝ} (hβ : 0 < β) (
     E H I M g hEnorm ρ hρpos J hJ hJE hsec hsecb hρ hρs
   refine ⟨F, hF0, hFL, fun p hp => ⟨(hcent p hp).1, ?_⟩⟩
   have hr : 0 < ρ p := hρpos p
-  have hpA : p ∈ A := (exists_physical_coarse_border_chart hρ hρpos hΔ1 hτ hτsmall hscale hend
+  have hpA : p ∈ A := (exists_coarse_border_chart_of_isEdgePoint hρ hρpos hΔ1 hτ hτsmall hscale hend
     hb'domain hs'domain hb'error hs'error hsb' hss' hbs p (hJE p hp)).choose_spec.2.2.2.2.1
   obtain ⟨Y, mY, q, Fp, Qn, hQn, hQprops, hcl⟩ := (hcent p hp).2
-  have hsecbR := radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
-  have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+  have hsecbR := Curvature.CurvatureRadius.radialScaled_sectional_bound g (r := b⁻¹) hr (hsecb p hp)
+  have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
   let _ := m.rescale (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr hr)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
   let _ : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ : CompleteSpace M := (m.rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr hr)).mpr hM
   let gR : SmoothRiemannianMetric I M :=

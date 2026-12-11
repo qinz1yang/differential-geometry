@@ -1,14 +1,15 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.ChartPairing
-import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
+module
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
+public import DifferentialGeometry.Geometry.Operator.Gradient.ChartPairing
+
+public section
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
 open Filter MeasureTheory Set
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.DivergenceTheorem
 open scoped Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

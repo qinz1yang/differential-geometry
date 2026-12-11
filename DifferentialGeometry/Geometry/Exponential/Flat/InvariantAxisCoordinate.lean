@@ -1,13 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
 
-/-!
-A common nonzero fixed vector of the finite actual linear group produces an invariant
-integer covector. Finite averaging of actual lattice coordinates is nonzero on that vector.
-Multiplication by the group cardinality makes every affine increment integral. Neither a
-coordinate nor cyclic holonomy is supplied.
--/
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+
+public section
 
 set_option autoImplicit false
 
@@ -16,7 +13,7 @@ noncomputable section
 open Module Function
 open scoped BigOperators
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -120,4 +117,4 @@ theorem exists_invariantAxis_integerCovector
     refine ⟨(N : ℤ) * m, ?_⟩
     simp only [smul_apply, smul_eq_mul, hm, Int.cast_mul, Int.cast_natCast]
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

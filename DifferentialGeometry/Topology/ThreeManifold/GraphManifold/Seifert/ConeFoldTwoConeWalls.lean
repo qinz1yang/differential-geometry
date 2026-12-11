@@ -1,23 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCore
+module
 
-/-!
-# Wall identities and wall values of the assembled two-cone fold
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeInjective
 
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5–§6, J5 and
-erratum 2, two-cone shapes). For each wall `i` an open set containing the wall of the triangle on
-which `foldE₂` is equivariant for the wall reflection:
-* wall 1: `wallSetOneC`, outside `R₂`, the apex zone at `v₁`, or `|φ₁| < foldPhiA` with either
-  `η₁ < h` (cone region) or `sinh n > 1/10` and blend weight `1` (corner at `∞`)
-  (`foldE₂_refl_one`);
-* wall 0: `wallSetZeroC = swapPt⁻¹ (wallSetOneC of the swap)`, the same conditions at `v₂` with
-  blend weight `0` (`swap_blendFn`: the swap negates the blend function) (`foldE₂_refl_zero`);
-* wall 2: `wallSetTwoC`, the band `|sinh n| < 1/80` with `cos(θᵢ - φᵢ) > 0` outside both apex zones,
-  where both cone regions are pure in the angle and the lens branch is the globally equivariant
-  bridge `bridgeTwoC` (`foldE₂_refl_two`).
-The walls of the triangle lie in these sets (`foldWall_subset_wallSetC`), and the wall values are
-the one-sided segments required by `bijOn_of_local'` before the mirror (`foldE₂_wall_zero_re`,
-`foldE₂_wall_one_re`, `foldE₂_wall_two_re`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,9 +12,9 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -52,7 +38,7 @@ def wallSetC (hθ : 0 < σ.θ₂) : Fin 3 → Set ℂ
   | 2 => σ.wallSetTwoC hθ
 
 theorem etaTwoC_refl_zero (z : ℂ) : σ.etaTwoC (σ.refl 0 z) = σ.etaTwoC z := by
-  simp only [etaTwoC, coneHeight]
+  simp only [etaTwoC, Geometry.Hyperbolic.coneHeight]
   rw [← discTwo, ← discTwo, σ.discTwo_refl_zero, Complex.norm_conj]
 
 theorem swap_blendFn (hθ : 0 < σ.θ₂) (z : ℂ) :
@@ -61,9 +47,9 @@ theorem swap_blendFn (hθ : 0 < σ.θ₂) (z : ℂ) :
   have h1 := σ.etaOne_pos (z := z)
   have e1 : (σ.swap hθ).etaTwo (σ.swapPt z) = σ.etaOne z := by
     rw [(σ.swap hθ).etaTwo_eq_of_cone σ.θ₁_pos, σ.swap_etaTwoC hθ]
-  have e2 : coneHeight (σ.swap hθ).vertexOne (σ.swapPt z) = σ.etaTwoC z := σ.swap_etaOne hθ z
+  have e2 : Geometry.Hyperbolic.coneHeight (σ.swap hθ).vertexOne (σ.swapPt z) = σ.etaTwoC z := σ.swap_etaOne hθ z
   have e3 : σ.etaTwo z = σ.etaTwoC z := by rw [σ.etaTwo_eq_of_cone hθ]
-  have e4 : coneHeight σ.vertexOne z = σ.etaOne z := rfl
+  have e4 : Geometry.Hyperbolic.coneHeight σ.vertexOne z = σ.etaOne z := rfl
   rw [blendFn, blendFn, e1, e2, e3, e4, σ.swap_width hθ, swapPt_re]
   by_cases hs : σ.etaTwoC z + σ.etaOne z = 0
   · have hs' : σ.etaOne z + σ.etaTwoC z = 0 := by linarith
@@ -74,13 +60,10 @@ theorem swap_blendFn (hθ : 0 < σ.θ₂) (z : ℂ) :
     field_simp
     ring
 
-theorem continuousAt_discAngle' {z : ℂ} (hz : z ∈ σ.domOne) :
-    ContinuousAt (fun u => discAngle (σ.discOne u)) z := σ.continuousAt_discAngle hz
-
 theorem isOpen_wallSetOneC (hθ : 0 < σ.θ₂) : IsOpen σ.wallSetOneC := by
   rw [isOpen_iff_mem_nhds]
   rintro z ⟨hz0, h2, hz1⟩
-  have hup := isOpen_upper.mem_nhds hz0
+  have hup := _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz0
   have h2e := continuousAt_const.eventually_lt (σ.continuousAt_etaTwoC hθ hz0) h2
   change σ.wallSetOneC ∈ 𝓝 z
   rcases hz1 with h | ⟨hd, hφ, h'⟩
@@ -101,13 +84,10 @@ theorem isOpen_wallSetOneC (hθ : 0 < σ.θ₂) : IsOpen σ.wallSetOneC := by
         with w hw hw2 hwφ hwd hws hwb
       exact ⟨hw, hw2, Or.inr ⟨hwd, hwφ, Or.inr ⟨hws, hwb⟩⟩⟩
 
-theorem isOpen_wallSetZeroC (hθ : 0 < σ.θ₂) : IsOpen (σ.wallSetZeroC hθ) :=
-  ((σ.swap hθ).isOpen_wallSetOneC σ.θ₁_pos).preimage σ.continuous_swapPt
-
 theorem isOpen_conePartTwo : IsOpen σ.conePartTwo := by
   rw [isOpen_iff_mem_nhds]
   rintro z ⟨hz0, h⟩
-  have hup := isOpen_upper.mem_nhds hz0
+  have hup := _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz0
   change σ.conePartTwo ∈ 𝓝 z
   rcases h with h | ⟨hd, hc⟩
   · filter_upwards [hup, (σ.continuousAt_etaOne hz0).eventually_lt continuousAt_const h]
@@ -131,7 +111,7 @@ theorem isOpen_wallSetTwoC (hθ : 0 < σ.θ₂) : IsOpen (σ.wallSetTwoC hθ) :=
 
 theorem isOpen_wallSetC (hθ : 0 < σ.θ₂) (i : Fin 3) : IsOpen (σ.wallSetC hθ i) := by
   fin_cases i
-  · exact σ.isOpen_wallSetZeroC hθ
+  · exact ((σ.swap hθ).isOpen_wallSetOneC σ.θ₁_pos).preimage σ.continuous_swapPt
   · exact σ.isOpen_wallSetOneC hθ
   · exact σ.isOpen_wallSetTwoC hθ
 
@@ -240,8 +220,6 @@ theorem foldE₂_refl_two {p q : ℕ} (hpθ : σ.θ₁ * p = Real.pi) (hqθ : σ
 
 end Identities
 
-/-! ### The walls lie in the wall sets -/
-
 section WallSets
 
 variable (hθ : 0 < σ.θ₂) (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁)
@@ -252,11 +230,11 @@ theorem sinhN_wallOne_gtC {z : ℂ} (hx : z.re = σ.width) (hz : 0 < z.im) (h1 :
     7 / 50 < σ.sinhN z := by
   have hH := σ.foldH_pos
   rw [σ.sinhN_of_wallOne hx]
-  have hw' := σ.window_lt_foldSD_mul h₁ h₂
+  have hw' := σ.windowEnd_lt_foldSinhDistance_mul_sin_thetaOne h₁ h₂
   have hvy : σ.vertexOne.im = Real.sin σ.θ₁ / 4 := σ.vertexOne_im
-  have hSD : σ.foldSD * Real.sin σ.θ₁ = 2 * (σ.foldH ^ 2 - σ.vertexOne.im ^ 2) / σ.foldH := by
+  have hSD : σ.foldSinhDistance * Real.sin σ.θ₁ = 2 * (σ.foldH ^ 2 - σ.vertexOne.im ^ 2) / σ.foldH := by
     have hs0 := σ.sin_θ₁_pos.ne'
-    unfold foldSD sinhRad
+    unfold foldSinhDistance sinhRad
     rw [hvy]
     field_simp
     ring
@@ -294,7 +272,7 @@ theorem mem_wallSetOneC_of_wall {z : ℂ} (hz : z ∈ σ.triangle) (hx : z.re = 
   have hd := σ.mem_domOne_of_mem_triangle hz hzv
   refine Or.inr ⟨hd, ?_, ?_⟩
   · rw [σ.discOne_of_wallOne hx hz.1]
-    simp only [discAngle, ofReal_im, halfArg_zero, abs_zero]
+    simp only [discAngle, ofReal_im, Analysis.Complex.halfArg_zero, abs_zero]
     exact σ.foldPhiA_pos h₁ h₂
   · by_cases h1 : σ.etaOne z < σ.foldH
     · exact Or.inl h1
@@ -343,8 +321,6 @@ theorem foldWall_subset_wallSetC (i : Fin 3) : σ.foldWall i ⊆ σ.wallSetC hθ
 
 end WallSets
 
-/-! ### Values of `foldE₂` on the walls -/
-
 section Values
 
 variable (hθ : 0 < σ.θ₂) (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁)
@@ -355,14 +331,14 @@ theorem bridgeZeroC_im_of_wallZero {z : ℂ} (hz : 0 < z.im) (hx : z.re = 0) :
     (σ.bridgeZeroC z).im = 0 := by
   have hv2 := σ.vertexTwo_im_pos hθ
   have h1 := σ.im_coneDisc_vertexTwo_mul z
-  have hN := normSq_sub_conj_pos hv2 hz
+  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv2 hz
   have hw : σ.wallZeroC z = 0 := by
-    have : (coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) = 0 := by
+    have : (Geometry.Hyperbolic.coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) = 0 := by
       rw [h1]; simp [wallSide, hx]
     have := (mul_eq_zero.1 this).resolve_right hN.ne'
     rw [wallZeroC, discTwo, this, neg_zero]
   rw [bridgeZeroC, outerBridge, hw]
-  exact twoCircle_im_eq_zero _ _ _ _ _
+  exact Geometry.Euclidean.twoCircle_im_eq_zero _ _ _ _ _
 
 include hθ h₁ h₂ in
 theorem foldE₂_wall_one_re {p q : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
@@ -388,7 +364,7 @@ theorem foldE₂_wall_one_re {p q : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ
       rw [he]; exact σ.im_le_etaTwoC hθ hd0)
     linarith
   rw [σ.foldE₂_of_inf hθ h2.le h1 hL, cornerInfC, angleInfC, σ.blendWeight_eq_one hb,
-    angleOneInf, σ.bridgeOne_im_of_wallOne hwall, negHalfArg_zero]
+    angleOneInf, σ.bridgeOne_im_of_wallOne hwall, Analysis.Complex.negHalfArg_zero]
   simp only [sub_self, zero_mul, one_mul, zero_add, Complex.exp_pi_mul_I, mul_neg, mul_one,
     neg_re, ofReal_re]
   linarith [two_lt_outerProfile hK σ.sqrt_constK_le_half
@@ -422,7 +398,7 @@ theorem foldE₂_wall_zero_re {p q : ℕ} (hq : 1 ≤ q) {z : ℂ} (hz : z ∈ �
       rw [σ.etaTwo_eq_of_cone hθ, he]; exact σ.im_le_etaOne hd1)
     linarith
   rw [σ.foldE₂_of_inf hθ h2 h1.le hL, cornerInfC, angleInfC, σ.blendWeight_eq_zero hb,
-    angleZeroInfC, σ.bridgeZeroC_im_of_wallZero hθ hz.1 hx, halfArg_zero]
+    angleZeroInfC, σ.bridgeZeroC_im_of_wallZero hθ hz.1 hx, Analysis.Complex.halfArg_zero]
   simp only [sub_zero, one_mul, zero_mul, add_zero, ofReal_zero, Complex.exp_zero, mul_one,
     ofReal_re]
   linarith [two_lt_outerProfile hK σ.sqrt_constK_le_half
@@ -473,6 +449,6 @@ theorem foldE₂_wall_two_re {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpθ : �
 
 end Values
 
-end ConeShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

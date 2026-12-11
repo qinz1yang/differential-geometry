@@ -1,22 +1,25 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Distribution
-import DifferentialGeometry.Analysis.Viscosity.Parabolic
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+module
+
+public import DifferentialGeometry.Analysis.Viscosity.Parabolic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Distribution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+
+public section
 
 noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff Topology Matrix.Norms.Elementwise
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.RicciFlow.Entropy
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Multilinear.Coordinates DifferentialGeometry.Analysis.Integration.Measure.Chart
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem conjugate_heat_distribution_le_in_chart_of_upper_tests
     [MeasurableSpace (ℝ × E)] [BorelSpace (ℝ × E)]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) {J : Set ℝ} (hJ : IsOpen J) (hreg : ∀ t ∈ J, T - t ∈ D.regular)
     (a : M) {u : ℝ × E → ℝ}
     (hu : LocallyLipschitzOn (J ×ˢ interior (extChartAt I a).target) u)
@@ -25,19 +28,19 @@ theorem conjugate_heat_distribution_le_in_chart_of_upper_tests
       IsLocalMax (fun w => u w - phi w) z →
       fderiv ℝ phi z (1, 0) -
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (S.base.metric (T - z.1)) a i j z.2 *
+          chartInvGramOnE (S.metric (T - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (S.base.metric (T - z.1)) a i j k z.2 *
+                DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (S.metric (T - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k))) +
         S.scalar (T - z.1) ((extChartAt I a).symm z.2) * u z ≤ 0)
     (μ : Measure (ℝ × E)) [μ.IsAddHaarMeasure]
     {φ : ℝ × E → ℝ} (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ)
     (hφs : tsupport φ ⊆ J ×ˢ interior (extChartAt I a).target) (hφ0 : ∀ x, 0 ≤ φ x) :
     let A := fun w : ℝ × E => fun i j : Fin (Module.finrank ℝ E) =>
-      chartInvGramOnE (S.base.metric (T - w.1)) a i j w.2
+      chartInvGramOnE (S.metric (T - w.1)) a i j w.2
     let beta := fun w : ℝ × E => fun k : Fin (Module.finrank ℝ E) =>
-      ∑ i, ∑ j, A w i j * chartChristoffel (S.base.metric (T - w.1)) a i j k w.2;
+      ∑ i, ∑ j, A w i j * DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (S.metric (T - w.1)) a i j k w.2;
     -(∑ i, ∑ j, ∫ w, u w * fderiv ℝ (fderiv ℝ (fun z => A z i j * φ z))
         w (0, chartModelBasis E j) (0, chartModelBasis E i) ∂μ) -
       (∫ w, u w * fderiv ℝ φ w (1, 0) ∂μ) -
@@ -45,9 +48,9 @@ theorem conjugate_heat_distribution_le_in_chart_of_upper_tests
       (∫ w, (S.scalar (T - w.1) ((extChartAt I a).symm w.2) * u w) * φ w ∂μ) ≤ 0 := by
   classical
   let A : ℝ × E → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun w i j => chartInvGramOnE (I := I) (S.base.metric (T - w.1)) a i j w.2
+    fun w i j => chartInvGramOnE (I := I) (S.metric (T - w.1)) a i j w.2
   let Gamma := fun w : ℝ × E => fun i j k : Fin (Module.finrank ℝ E) =>
-    chartChristoffel (I := I) (S.base.metric (T - w.1)) a i j k w.2
+    DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (S.metric (T - w.1)) a i j k w.2
   let beta := fun w : ℝ × E => fun k : Fin (Module.finrank ℝ E) =>
     ∑ i, ∑ j, A w i j * Gamma w i j k
   let e := chartModelBasis E
@@ -62,14 +65,14 @@ theorem conjugate_heat_distribution_le_in_chart_of_upper_tests
     intro w hw
     exact ⟨hreg w.1 hw.1, hw.2⟩
   have hAc (i j : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞ (fun w => A w i j) Ω := by
-    have h := MetricFamilySmoothOn.chartInvGramOnE_contDiffOn (I := I) (M := M)
-      (D := D) (g_fam := S.base.metric) hS.smoothMetric
+    have h := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_contDiffOn (I := I) (M := M)
+      (D := D) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) Subset.rfl a i j
     have hh := h.comp hmap.contDiffOn hmaps
     exact hh
   have hGc (i j k : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞ (fun w => Gamma w i j k) Ω := by
-    have h := MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn (I := I) (M := M)
-      (D := D) (g_fam := S.base.metric) hS.smoothMetric
+    have h := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn (I := I) (M := M)
+      (D := D) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) Subset.rfl D.regular_isOpen.uniqueDiffOn a i j k
     have hh := h.comp hmap.contDiffOn hmaps
     exact hh
@@ -107,7 +110,7 @@ theorem conjugate_heat_distribution_le_in_chart_of_upper_tests
     ring
   have h := Analysis.Viscosity.parabolic_distribution_le_of_upper_tests_of_locallyLipschitzOn
     (μ := μ) e hΩ hu ((contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr (hAc i)).of_le (WithTop.coe_le_coe.mpr le_top))
-    (fun w hw => chartInvGramOnE_posDef (S.base.metric (T - w.1)) a (interior_subset hw.2))
+    (fun w hw => chartInvGramOnE_posDef (S.metric (T - w.1)) a (interior_subset hw.2))
     (hb.of_le (by norm_num)) ((hcc.of_le (by norm_num)).locallyLipschitzOn_of_isOpen hΩ)
     (r := fun _ => 0) (LipschitzWith.const (0 : ℝ)).locallyLipschitz.locallyLipschitzOn
     (fun w hw ψ hψ hm => ?_) hφ hφc hφs hφ0
@@ -123,7 +126,7 @@ theorem conjugate_heat_distribution_le_in_chart_of_upper_tests
 
 private theorem conjugate_heat_weak_le_in_chart_of_upper_tests_of_contDiff
     [MeasurableSpace (ℝ × E)] [BorelSpace (ℝ × E)]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) {J : Set ℝ} (hJ : IsOpen J) (hreg : ∀ t ∈ J, T - t ∈ D.regular)
     (a : M) {u : ℝ × E → ℝ}
     (hu : LocallyLipschitzOn (J ×ˢ interior (extChartAt I a).target) u)
@@ -132,18 +135,18 @@ private theorem conjugate_heat_weak_le_in_chart_of_upper_tests_of_contDiff
       IsLocalMax (fun w => u w - phi w) z →
       fderiv ℝ phi z (1, 0) -
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (S.base.metric (T - z.1)) a i j z.2 *
+          chartInvGramOnE (S.metric (T - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (S.base.metric (T - z.1)) a i j k z.2 *
+                DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (S.metric (T - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k))) +
         S.scalar (T - z.1) ((extChartAt I a).symm z.2) * u z ≤ 0)
     (μ : Measure (ℝ × E)) [μ.IsAddHaarMeasure]
     {φ : ℝ × E → ℝ} (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ)
     (hφs : tsupport φ ⊆ J ×ˢ interior (extChartAt I a).target) (hφ0 : ∀ x, 0 ≤ φ x) :
-    let ρ := fun w : ℝ × E => chartDensityOnE (S.base.metric (T - w.1)) a w.2
+    let ρ := fun w : ℝ × E => chartDensityOnE (S.metric (T - w.1)) a w.2
     let A := fun w : ℝ × E => fun i j : Fin (Module.finrank ℝ E) =>
-      chartInvGramOnE (S.base.metric (T - w.1)) a i j w.2;
+      chartInvGramOnE (S.metric (T - w.1)) a i j w.2;
     (∑ i, ∑ j, ∫ w, (A w i j * ρ w) * lineDeriv ℝ u w (0, chartModelBasis E j) *
       fderiv ℝ φ w (0, chartModelBasis E i) ∂μ) ≤
         ∫ w, ρ w * u w * fderiv ℝ φ w (1, 0) ∂μ := by
@@ -151,7 +154,7 @@ private theorem conjugate_heat_weak_le_in_chart_of_upper_tests_of_contDiff
   let Ω := J ×ˢ interior (extChartAt I a).target
   have hΩ : IsOpen Ω := hJ.prod isOpen_interior
   have hρ : ContDiffOn ℝ ∞ ρ Ω := by
-    have h := chartDensityOnE_family_contDiffOn hS.smoothMetric Subset.rfl a
+    have h := Analysis.Integration.Measure.chartDensityOnE_family_contDiffOn hS.smoothMetric Subset.rfl a
     have hm : ContDiff ℝ ∞ (fun w : ℝ × E => (T - w.1, w.2)) :=
       (contDiff_const.sub contDiff_fst).prodMk contDiff_snd
     have hh := h.comp (s := Ω) hm.contDiffOn
@@ -172,7 +175,7 @@ private theorem conjugate_heat_weak_le_in_chart_of_upper_tests_of_contDiff
 
 theorem conjugate_heat_weak_le_in_chart_of_upper_tests
     [MeasurableSpace (ℝ × E)] [BorelSpace (ℝ × E)]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) {J : Set ℝ} (hJ : IsOpen J) (hreg : ∀ t ∈ J, T - t ∈ D.regular)
     (a : M) {u : ℝ × E → ℝ}
     (hu : LocallyLipschitzOn (J ×ˢ interior (extChartAt I a).target) u)
@@ -181,18 +184,18 @@ theorem conjugate_heat_weak_le_in_chart_of_upper_tests
       IsLocalMax (fun w => u w - phi w) z →
       fderiv ℝ phi z (1, 0) -
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (S.base.metric (T - z.1)) a i j z.2 *
+          chartInvGramOnE (S.metric (T - z.1)) a i j z.2 *
             (fderiv ℝ (fderiv ℝ phi) z (0, chartModelBasis E i) (0, chartModelBasis E j) -
               ∑ k : Fin (Module.finrank ℝ E),
-                chartChristoffel (S.base.metric (T - z.1)) a i j k z.2 *
+                DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (S.metric (T - z.1)) a i j k z.2 *
                   fderiv ℝ phi z (0, chartModelBasis E k))) +
         S.scalar (T - z.1) ((extChartAt I a).symm z.2) * u z ≤ 0)
     (μ : Measure (ℝ × E)) [μ.IsAddHaarMeasure]
     {φ : ℝ × E → ℝ} (hφ : LocallyLipschitzOn (J ×ˢ interior (extChartAt I a).target) φ) (hφc : HasCompactSupport φ)
     (hφs : tsupport φ ⊆ J ×ˢ interior (extChartAt I a).target) (hφ0 : ∀ x, 0 ≤ φ x) :
-    let ρ := fun w : ℝ × E => chartDensityOnE (S.base.metric (T - w.1)) a w.2
+    let ρ := fun w : ℝ × E => chartDensityOnE (S.metric (T - w.1)) a w.2
     let A := fun w : ℝ × E => fun i j : Fin (Module.finrank ℝ E) =>
-      chartInvGramOnE (S.base.metric (T - w.1)) a i j w.2;
+      chartInvGramOnE (S.metric (T - w.1)) a i j w.2;
     (∑ i, ∑ j, ∫ w, (A w i j * ρ w) * lineDeriv ℝ u w (0, chartModelBasis E j) *
       fderiv ℝ φ w (0, chartModelBasis E i) ∂μ) ≤
         ∫ w, ρ w * u w * fderiv ℝ φ w (1, 0) ∂μ := by
@@ -200,7 +203,7 @@ theorem conjugate_heat_weak_le_in_chart_of_upper_tests
   let Ω := J ×ˢ interior (extChartAt I a).target
   have hΩ : IsOpen Ω := hJ.prod isOpen_interior
   have hρ : ContDiffOn ℝ ∞ ρ Ω := by
-    have h := chartDensityOnE_family_contDiffOn hS.smoothMetric Subset.rfl a
+    have h := Analysis.Integration.Measure.chartDensityOnE_family_contDiffOn hS.smoothMetric Subset.rfl a
     have hm : ContDiff ℝ ∞ (fun w : ℝ × E => (T - w.1, w.2)) :=
       (contDiff_const.sub contDiff_fst).prodMk contDiff_snd
     have hh := h.comp (s := Ω) hm.contDiffOn
@@ -213,8 +216,8 @@ theorem conjugate_heat_weak_le_in_chart_of_upper_tests
     intro w hw
     exact ⟨hreg w.1 hw.1, hw.2⟩
   have hAc (i j : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞ (fun w => A w i j) Ω := by
-    have h := MetricFamilySmoothOn.chartInvGramOnE_contDiffOn (I := I) (M := M)
-      (D := D) (g_fam := S.base.metric) hS.smoothMetric
+    have h := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_contDiffOn (I := I) (M := M)
+      (D := D) (g_fam := S.metric) hS.smoothMetric
       (J := D.regular) Subset.rfl a i j
     have hh := h.comp hmap.contDiffOn hmaps
     exact hh
@@ -252,4 +255,4 @@ theorem conjugate_heat_weak_le_in_chart_of_upper_tests
   rw [hsum] at h
   exact sub_nonneg.mp h
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

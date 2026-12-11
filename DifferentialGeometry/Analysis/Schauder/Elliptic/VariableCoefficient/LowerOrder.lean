@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.LowerOrder
-import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.LowerOrder
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,124 +14,122 @@ namespace DifferentialGeometry.Analysis.Schauder
 
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
 
-private abbrev Euc (n : Type*) := EuclideanSpace Real n
-
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F]
 
 def gradientComponentBoundedContinuousFunction
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (i : n) : BoundedContinuousFunction (Euc n) F :=
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (i : n) : BoundedContinuousFunction (EuclideanSpace ℝ n) F :=
   (ContinuousLinearMap.apply Real F (EuclideanSpace.basisFun n Real i))
-    |>.compLeftContinuousBounded (Euc n) du
+    |>.compLeftContinuousBounded (EuclideanSpace ℝ n) du
 
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 @[simp]
 theorem gradientComponentBoundedContinuousFunction_apply
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (i : n) (x : Euc n) :
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (i : n) (x : EuclideanSpace ℝ n) :
     gradientComponentBoundedContinuousFunction du i x =
       du x (EuclideanSpace.basisFun n Real i) := rfl
 
 def driftTerm
-    (b : n → BoundedContinuousFunction (Euc n) Real)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F)) :
-    BoundedContinuousFunction (Euc n) F :=
+    (b : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F)) :
+    BoundedContinuousFunction (EuclideanSpace ℝ n) F :=
   ∑ i, b i • gradientComponentBoundedContinuousFunction du i
 
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 @[simp]
 theorem driftTerm_apply
-    (b : n → BoundedContinuousFunction (Euc n) Real)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (x : Euc n) :
+    (b : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (x : EuclideanSpace ℝ n) :
     driftTerm b du x =
       ∑ i, b i x • du x (EuclideanSpace.basisFun n Real i) := by
-  simp only [driftTerm, BoundedContinuousFunction.sum_apply]
+  simp only [driftTerm, sum_apply]
   apply Finset.sum_congr rfl
   intro i hi
   rfl
 
 def potentialTerm
-    (c : BoundedContinuousFunction (Euc n) Real)
-    (u : BoundedContinuousFunction (Euc n) F) :
-    BoundedContinuousFunction (Euc n) F :=
+    (c : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F) :
+    BoundedContinuousFunction (EuclideanSpace ℝ n) F :=
   c • u
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 @[simp]
 theorem potentialTerm_apply
-    (c : BoundedContinuousFunction (Euc n) Real)
-    (u : BoundedContinuousFunction (Euc n) F) (x : Euc n) :
+    (c : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F) (x : EuclideanSpace ℝ n) :
     potentialTerm c u x = c x • u x := rfl
 
 def lowerOrderTerm
-    (b : n → BoundedContinuousFunction (Euc n) Real)
-    (c : BoundedContinuousFunction (Euc n) Real)
-    (u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F)) :
-    BoundedContinuousFunction (Euc n) F :=
+    (b : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (c : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F)) :
+    BoundedContinuousFunction (EuclideanSpace ℝ n) F :=
   driftTerm b du + potentialTerm c u
 
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 @[simp]
 theorem lowerOrderTerm_apply
-    (b : n → BoundedContinuousFunction (Euc n) Real)
-    (c : BoundedContinuousFunction (Euc n) Real)
-    (u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (x : Euc n) :
+    (b : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (c : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (x : EuclideanSpace ℝ n) :
     lowerOrderTerm b c u du x =
       ∑ i, b i x • du x (EuclideanSpace.basisFun n Real i) +
         c x • u x := by
-  rw [lowerOrderTerm, BoundedContinuousFunction.add_apply,
+  rw [lowerOrderTerm, add_apply,
     driftTerm_apply, potentialTerm_apply]
 
 def nondivergenceOperator
-    (a : n → n → BoundedContinuousFunction (Euc n) Real)
-    (b : n → BoundedContinuousFunction (Euc n) Real)
-    (c : BoundedContinuousFunction (Euc n) Real)
-    (u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F)) :
-    BoundedContinuousFunction (Euc n) F :=
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (b : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (c : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (d2u : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F)) :
+    BoundedContinuousFunction (EuclideanSpace ℝ n) F :=
   variableMatrixLap a d2u + lowerOrderTerm b c u du
 
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 @[simp]
 theorem nondivergenceOperator_apply
-    (a : n → n → BoundedContinuousFunction (Euc n) Real)
-    (b : n → BoundedContinuousFunction (Euc n) Real)
-    (c : BoundedContinuousFunction (Euc n) Real)
-    (u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
-    (x : Euc n) :
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (b : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (c : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (d2u : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F))
+    (x : EuclideanSpace ℝ n) :
     nondivergenceOperator a b c u du d2u x =
       matrixLap (fun i j ↦ a i j x) (d2u x) +
         (∑ i, b i x • du x (EuclideanSpace.basisFun n Real i) +
           c x • u x) := by
-  simp only [nondivergenceOperator, BoundedContinuousFunction.add_apply,
+  simp only [nondivergenceOperator, add_apply,
     variableMatrixLap_apply, lowerOrderTerm_apply]
 
 def gradientComponentEval (i : n) :
-    (Euc n →L[Real] F) →L[Real] F :=
+    (EuclideanSpace ℝ n →L[Real] F) →L[Real] F :=
   ContinuousLinearMap.apply Real F (EuclideanSpace.basisFun n Real i)
 
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 @[simp]
-theorem gradientComponentEval_apply (i : n) (A : Euc n →L[Real] F) :
+theorem gradientComponentEval_apply (i : n) (A : EuclideanSpace ℝ n →L[Real] F) :
     gradientComponentEval i A = A (EuclideanSpace.basisFun n Real i) :=
   rfl
 
 def contDiffHolderSpaceLowerOrderTerm
     (alpha : NNReal) (halpha : alpha ≤ 1)
-    (b : n → BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (c : BoundedHolderSpace (X := Euc n) (F := Real) alpha) :
-    ContDiffHolderSpace (V := Euc n) (F := F) 2 alpha →L[Real]
-      BoundedHolderSpace (X := Euc n) (F := F) alpha :=
+    (b : n → BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha) :
+    ContDiffHolderSpace (V := EuclideanSpace ℝ n) (F := F) 2 alpha →L[Real]
+      BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := F) alpha :=
   (∑ i,
     (boundedHolderSpaceSmu alpha (b i)).comp
       ((boundedHolderSpaceMap alpha
@@ -140,10 +142,10 @@ omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 @[simp]
 theorem contDiffHolderSpaceLowerOrderTerm_apply
     (alpha : NNReal) (halpha : alpha ≤ 1)
-    (b : n → BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (c : BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (u : ContDiffHolderSpace (V := Euc n) (F := F) 2 alpha)
-    (x : Euc n) :
+    (b : n → BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (u : ContDiffHolderSpace (V := EuclideanSpace ℝ n) (F := F) 2 alpha)
+    (x : EuclideanSpace ℝ n) :
     contDiffHolderSpaceLowerOrderTerm alpha halpha b c u x =
       (∑ i, b i x •
         fderiv Real (contDiffHolderSpaceFun u) x
@@ -159,24 +161,24 @@ theorem contDiffHolderSpaceLowerOrderTerm_apply
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem norm_contDiffHolderSpaceLowerOrderTerm_le
     (alpha : NNReal) (halpha : alpha ≤ 1)
-    (b : n → BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (c : BoundedHolderSpace (X := Euc n) (F := Real) alpha) :
+    (b : n → BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha) :
     ‖contDiffHolderSpaceLowerOrderTerm
       (F := F) alpha halpha b c‖ ≤
       9 * (∑ i, ‖b i‖) + 9 * ‖c‖ := by
   classical
-  have hsmu : ∀ a : BoundedHolderSpace (X := Euc n) (F := Real) alpha,
+  have hsmu : ∀ a : BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha,
       ‖boundedHolderSpaceSmu (F := F) alpha a‖ ≤ 3 * ‖a‖ := by
     intro a
     calc
       ‖boundedHolderSpaceSmu (F := F) alpha a‖ ≤
-          ‖boundedHolderSpaceSmu (X := Euc n)
+          ‖boundedHolderSpaceSmu (X := EuclideanSpace ℝ n)
             (F := F) alpha‖ * ‖a‖ :=
-        (boundedHolderSpaceSmu (X := Euc n)
+        (boundedHolderSpaceSmu (X := EuclideanSpace ℝ n)
           (F := F) alpha).le_opNorm a
       _ ≤ 3 * ‖a‖ := mul_le_mul_of_nonneg_right
         (norm_boundedHolderSpaceSmu_le
-          (X := Euc n) (F := F) alpha) (norm_nonneg _)
+          (X := EuclideanSpace ℝ n) (F := F) alpha) (norm_nonneg _)
   have hdrift : ∀ i,
       ‖(boundedHolderSpaceSmu alpha (b i)).comp
         ((boundedHolderSpaceMap alpha
@@ -203,7 +205,7 @@ theorem norm_contDiffHolderSpaceLowerOrderTerm_le
               (gradientComponentEval (F := F) i)).trans
                 (norm_apply_euclideanBasis_le_one (G := F) i))
             (norm_contDiffHolderSpaceFDerivHolder_le
-              (V := Euc n) (F := F) 2 alpha (by omega) halpha)
+              (V := EuclideanSpace ℝ n) (F := F) 2 alpha (by omega) halpha)
             (norm_nonneg _) zero_le_one))
         (norm_nonneg _)
         (mul_nonneg (by norm_num) (norm_nonneg (b i)))
@@ -218,11 +220,12 @@ theorem norm_contDiffHolderSpaceLowerOrderTerm_le
             (by omega) halpha)‖ ≤
         ‖boundedHolderSpaceSmu (F := F) alpha c‖ *
           ‖contDiffHolderSpaceValueHolder
-            (V := Euc n) (F := F) 2 alpha (by omega) halpha‖ :=
+            (V := EuclideanSpace ℝ n) (F := F) 2 alpha (by omega) halpha‖ :=
         ContinuousLinearMap.opNorm_comp_le _ _
       _ ≤ (3 * ‖c‖) * 3 := mul_le_mul (hsmu c)
-        (norm_contDiffHolderSpaceValueHolder_le
-          (V := Euc n) (F := F) 2 alpha (by omega) halpha)
+        (LinearMap.mkContinuous_norm_le _ (by norm_num)
+          (norm_contDiffHolderSpaceValueHolderLinearMap_le
+            (V := EuclideanSpace ℝ n) (F := F) (by omega) halpha))
         (norm_nonneg _)
         (mul_nonneg (by norm_num) (norm_nonneg c))
       _ = 9 * ‖c‖ := by ring
@@ -259,11 +262,11 @@ theorem norm_contDiffHolderSpaceLowerOrderTerm_le
 
 def contDiffHolderSpaceNondivergenceOperator
     (alpha : NNReal) (halpha : alpha ≤ 1)
-    (a : n → n → BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (b : n → BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (c : BoundedHolderSpace (X := Euc n) (F := Real) alpha) :
-    ContDiffHolderSpace (V := Euc n) (F := F) 2 alpha →L[Real]
-      BoundedHolderSpace (X := Euc n) (F := F) alpha :=
+    (a : n → n → BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (b : n → BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha) :
+    ContDiffHolderSpace (V := EuclideanSpace ℝ n) (F := F) 2 alpha →L[Real]
+      BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := F) alpha :=
   contDiffHolderSpaceVariableMatrixLaplacian alpha a +
     contDiffHolderSpaceLowerOrderTerm alpha halpha b c
 
@@ -271,14 +274,14 @@ omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 @[simp]
 theorem contDiffHolderSpaceNondivergenceOperator_apply
     (alpha : NNReal) (halpha : alpha ≤ 1)
-    (a : n → n → BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (b : n → BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (c : BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (u : ContDiffHolderSpace (V := Euc n) (F := F) 2 alpha)
-    (x : Euc n) :
+    (a : n → n → BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (b : n → BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (u : ContDiffHolderSpace (V := EuclideanSpace ℝ n) (F := F) 2 alpha)
+    (x : EuclideanSpace ℝ n) :
     contDiffHolderSpaceNondivergenceOperator alpha halpha a b c u x =
       matrixLap (fun i j ↦ a i j x)
-          (hessianCurryEquiv (Euc n) F
+          (hessianCurryEquiv (EuclideanSpace ℝ n) F
             (iteratedFDeriv Real 2 (contDiffHolderSpaceFun u) x)) +
         ((∑ i, b i x •
           fderiv Real (contDiffHolderSpaceFun u) x
@@ -291,9 +294,9 @@ theorem contDiffHolderSpaceNondivergenceOperator_apply
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem norm_contDiffHolderSpaceNondivergenceOperator_le
     (alpha : NNReal) (halpha : alpha ≤ 1)
-    (a : n → n → BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (b : n → BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (c : BoundedHolderSpace (X := Euc n) (F := Real) alpha) :
+    (a : n → n → BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (b : n → BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha) :
     ‖contDiffHolderSpaceNondivergenceOperator
       (F := F) alpha halpha a b c‖ ≤
       3 * (∑ i, ∑ j, ‖a i j‖) +
@@ -317,10 +320,10 @@ theorem norm_contDiffHolderSpaceNondivergenceOperator_le
 
 def parabolicC2HolderSpaceLowerOrderTerm
     (alpha : NNReal) (halpha : alpha ≤ 1)
-    (b : n → ParabolicHolderSpace (V := Euc n) (F := Real) alpha)
-    (c : ParabolicHolderSpace (V := Euc n) (F := Real) alpha) :
-    ParabolicC2HolderSpace (V := Euc n) (F := F) alpha →L[Real]
-      ParabolicHolderSpace (V := Euc n) (F := F) alpha :=
+    (b : n → ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha) :
+    ParabolicC2HolderSpace (V := EuclideanSpace ℝ n) (F := F) alpha →L[Real]
+      ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := F) alpha :=
   (∑ i,
     (boundedHolderSpaceSmu alpha (b i)).comp
       ((boundedHolderSpaceMap alpha
@@ -333,10 +336,10 @@ omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 @[simp]
 theorem parabolicC2HolderSpaceLowerOrderTerm_apply
     (alpha : NNReal) (halpha : alpha ≤ 1)
-    (b : n → ParabolicHolderSpace (V := Euc n) (F := Real) alpha)
-    (c : ParabolicHolderSpace (V := Euc n) (F := Real) alpha)
-    (u : ParabolicC2HolderSpace (V := Euc n) (F := F) alpha)
-    (p : ParabolicPoint (Euc n)) :
+    (b : n → ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha)
+    (u : ParabolicC2HolderSpace (V := EuclideanSpace ℝ n) (F := F) alpha)
+    (p : ParabolicPoint (EuclideanSpace ℝ n)) :
     parabolicC2HolderSpaceLowerOrderTerm alpha halpha b c u p =
       parabolicLowerOrderTerm
         (fun i q ↦ b i q) (fun q ↦ c q)
@@ -352,7 +355,7 @@ theorem parabolicC2HolderSpaceLowerOrderTerm_apply
     parabolicGradientComponent]
   have hgradient :
       fderiv Real (parabolicC2HolderSpaceFun u p.time) p.space =
-        continuousMultilinearCurryFin1 Real (Euc n) F
+        continuousMultilinearCurryFin1 Real (EuclideanSpace ℝ n) F
           (parabolicSpatialJet 1 (parabolicC2HolderSpaceFun u) p) := by
     apply ContinuousLinearMap.ext
     intro v
@@ -365,24 +368,24 @@ theorem parabolicC2HolderSpaceLowerOrderTerm_apply
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem norm_parabolicC2HolderSpaceLowerOrderTerm_le
     (alpha : NNReal) (halpha : alpha ≤ 1)
-    (b : n → ParabolicHolderSpace (V := Euc n) (F := Real) alpha)
-    (c : ParabolicHolderSpace (V := Euc n) (F := Real) alpha) :
+    (b : n → ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha) :
     ‖parabolicC2HolderSpaceLowerOrderTerm
       (F := F) alpha halpha b c‖ ≤
       18 * (∑ i, ‖b i‖) + 9 * ‖c‖ := by
   classical
-  have hsmu : ∀ a : ParabolicHolderSpace (V := Euc n) (F := Real) alpha,
+  have hsmu : ∀ a : ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha,
       ‖boundedHolderSpaceSmu (F := F) alpha a‖ ≤ 3 * ‖a‖ := by
     intro a
     calc
       ‖boundedHolderSpaceSmu (F := F) alpha a‖ ≤
-          ‖boundedHolderSpaceSmu (X := ParabolicPoint (Euc n))
+          ‖boundedHolderSpaceSmu (X := ParabolicPoint (EuclideanSpace ℝ n))
             (F := F) alpha‖ * ‖a‖ :=
-        (boundedHolderSpaceSmu (X := ParabolicPoint (Euc n))
+        (boundedHolderSpaceSmu (X := ParabolicPoint (EuclideanSpace ℝ n))
           (F := F) alpha).le_opNorm a
       _ ≤ 3 * ‖a‖ := mul_le_mul_of_nonneg_right
         (norm_boundedHolderSpaceSmu_le
-          (X := ParabolicPoint (Euc n)) (F := F) alpha) (norm_nonneg _)
+          (X := ParabolicPoint (EuclideanSpace ℝ n)) (F := F) alpha) (norm_nonneg _)
   have hdrift : ∀ i,
       ‖(boundedHolderSpaceSmu alpha (b i)).comp
         ((boundedHolderSpaceMap alpha
@@ -407,7 +410,7 @@ theorem norm_parabolicC2HolderSpaceLowerOrderTerm_le
               (gradientComponentEval (F := F) i)).trans
                 (norm_apply_euclideanBasis_le_one (G := F) i))
             (norm_parabolicC2HolderSpaceSpatialGradient_le
-              (V := Euc n) (F := F) alpha halpha)
+              (V := EuclideanSpace ℝ n) (F := F) alpha halpha)
             (norm_nonneg _) zero_le_one))
         (norm_nonneg _)
         (mul_nonneg (by norm_num) (norm_nonneg (b i)))
@@ -415,18 +418,19 @@ theorem norm_parabolicC2HolderSpaceLowerOrderTerm_le
   have hpotential :
       ‖(boundedHolderSpaceSmu (F := F) alpha c).comp
         (parabolicC2HolderSpaceValue
-          (V := Euc n) (F := F) alpha halpha)‖ ≤ 9 * ‖c‖ := by
+          (V := EuclideanSpace ℝ n) (F := F) alpha halpha)‖ ≤ 9 * ‖c‖ := by
     calc
       ‖(boundedHolderSpaceSmu (F := F) alpha c).comp
           (parabolicC2HolderSpaceValue
-            (V := Euc n) (F := F) alpha halpha)‖ ≤
+            (V := EuclideanSpace ℝ n) (F := F) alpha halpha)‖ ≤
         ‖boundedHolderSpaceSmu (F := F) alpha c‖ *
           ‖parabolicC2HolderSpaceValue
-            (V := Euc n) (F := F) alpha halpha‖ :=
+            (V := EuclideanSpace ℝ n) (F := F) alpha halpha‖ :=
         ContinuousLinearMap.opNorm_comp_le _ _
       _ ≤ (3 * ‖c‖) * 3 := mul_le_mul (hsmu c)
-        (norm_parabolicC2HolderSpaceValue_le
-          (V := Euc n) (F := F) alpha halpha)
+        (LinearMap.mkContinuous_norm_le _ (by norm_num)
+          (norm_parabolicC2HolderSpaceValueLinearMap_le
+            (V := EuclideanSpace ℝ n) (F := F) halpha))
         (norm_nonneg _)
         (mul_nonneg (by norm_num) (norm_nonneg c))
       _ = 9 * ‖c‖ := by ring
@@ -439,7 +443,7 @@ theorem norm_parabolicC2HolderSpaceLowerOrderTerm_le
               (parabolicC2HolderSpaceSpatialGradient alpha halpha))) +
         (boundedHolderSpaceSmu (F := F) alpha c).comp
           (parabolicC2HolderSpaceValue
-            (V := Euc n) (F := F) alpha halpha)‖ ≤
+            (V := EuclideanSpace ℝ n) (F := F) alpha halpha)‖ ≤
       ‖∑ i,
           (boundedHolderSpaceSmu alpha (b i)).comp
             ((boundedHolderSpaceMap alpha
@@ -447,7 +451,7 @@ theorem norm_parabolicC2HolderSpaceLowerOrderTerm_le
               (parabolicC2HolderSpaceSpatialGradient alpha halpha))‖ +
         ‖(boundedHolderSpaceSmu (F := F) alpha c).comp
           (parabolicC2HolderSpaceValue
-            (V := Euc n) (F := F) alpha halpha)‖ := norm_add_le _ _
+            (V := EuclideanSpace ℝ n) (F := F) alpha halpha)‖ := norm_add_le _ _
     _ ≤ (∑ i, 18 * ‖b i‖) + 9 * ‖c‖ := add_le_add
       ((norm_sum_le Finset.univ fun i ↦
         (boundedHolderSpaceSmu alpha (b i)).comp
@@ -460,11 +464,11 @@ theorem norm_parabolicC2HolderSpaceLowerOrderTerm_le
 
 def parabolicC2HolderSpaceNondivergenceOperator
     (alpha : NNReal) (halpha : alpha ≤ 1)
-    (a : n → n → ParabolicHolderSpace (V := Euc n) (F := Real) alpha)
-    (b : n → ParabolicHolderSpace (V := Euc n) (F := Real) alpha)
-    (c : ParabolicHolderSpace (V := Euc n) (F := Real) alpha) :
-    ParabolicC2HolderSpace (V := Euc n) (F := F) alpha →L[Real]
-      ParabolicHolderSpace (V := Euc n) (F := F) alpha :=
+    (a : n → n → ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha)
+    (b : n → ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha) :
+    ParabolicC2HolderSpace (V := EuclideanSpace ℝ n) (F := F) alpha →L[Real]
+      ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := F) alpha :=
   parabolicC2HolderSpaceVariableMatrixOperator alpha a -
     parabolicC2HolderSpaceLowerOrderTerm alpha halpha b c
 
@@ -472,11 +476,11 @@ omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 @[simp]
 theorem parabolicC2HolderSpaceNondivergenceOperator_apply
     (alpha : NNReal) (halpha : alpha ≤ 1)
-    (a : n → n → ParabolicHolderSpace (V := Euc n) (F := Real) alpha)
-    (b : n → ParabolicHolderSpace (V := Euc n) (F := Real) alpha)
-    (c : ParabolicHolderSpace (V := Euc n) (F := Real) alpha)
-    (u : ParabolicC2HolderSpace (V := Euc n) (F := F) alpha)
-    (p : ParabolicPoint (Euc n)) :
+    (a : n → n → ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha)
+    (b : n → ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha)
+    (u : ParabolicC2HolderSpace (V := EuclideanSpace ℝ n) (F := F) alpha)
+    (p : ParabolicPoint (EuclideanSpace ℝ n)) :
     parabolicC2HolderSpaceNondivergenceOperator
         alpha halpha a b c u p =
       parabolicNondivergenceOperator
@@ -492,9 +496,9 @@ theorem parabolicC2HolderSpaceNondivergenceOperator_apply
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem norm_parabolicC2HolderSpaceNondivergenceOperator_le
     (alpha : NNReal) (halpha : alpha ≤ 1)
-    (a : n → n → ParabolicHolderSpace (V := Euc n) (F := Real) alpha)
-    (b : n → ParabolicHolderSpace (V := Euc n) (F := Real) alpha)
-    (c : ParabolicHolderSpace (V := Euc n) (F := Real) alpha) :
+    (a : n → n → ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha)
+    (b : n → ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : ParabolicHolderSpace (V := EuclideanSpace ℝ n) (F := Real) alpha) :
     ‖parabolicC2HolderSpaceNondivergenceOperator
       (F := F) alpha halpha a b c‖ ≤
       1 + 3 * (∑ i, ∑ j, ‖a i j‖) +
@@ -518,13 +522,13 @@ theorem norm_parabolicC2HolderSpaceNondivergenceOperator_le
 
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem variableMatrixLap_eq_nondivergenceOperator_sub_lowerOrderTerm
-    (a : n → n → BoundedContinuousFunction (Euc n) Real)
-    (b : n → BoundedContinuousFunction (Euc n) Real)
-    (c : BoundedContinuousFunction (Euc n) Real)
-    (u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F)) :
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (b : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (c : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (d2u : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F)) :
     variableMatrixLap a d2u =
       nondivergenceOperator a b c u du d2u - lowerOrderTerm b c u du := by
   unfold nondivergenceOperator
@@ -532,8 +536,8 @@ theorem variableMatrixLap_eq_nondivergenceOperator_sub_lowerOrderTerm
 
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem norm_driftTerm_le
-    (b : n → BoundedContinuousFunction (Euc n) Real)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
+    (b : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
     (Bb : n → NNReal) (Mdu : NNReal)
     (hb : ∀ i x, ‖b i x‖ ≤ Bb i)
     (hdu : ∀ x, ‖du x‖ ≤ Mdu) :
@@ -551,16 +555,16 @@ theorem norm_driftTerm_le
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem driftTerm_holderWith
     {alpha Kdu : NNReal}
-    (b : n → BoundedContinuousFunction (Euc n) Real)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
+    (b : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
     (Kb Bb : n → NNReal) (Mdu : NNReal)
-    (hb : ∀ i, HolderWith (Kb i) alpha (b i : Euc n → Real))
+    (hb : ∀ i, HolderWith (Kb i) alpha (b i : EuclideanSpace ℝ n → Real))
     (hbNorm : ∀ i x, ‖b i x‖ ≤ Bb i)
     (hdu : HolderWith Kdu alpha
-      (du : Euc n → Euc n →L[Real] F))
+      (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F))
     (hduNorm : ∀ x, ‖du x‖ ≤ Mdu) :
     HolderWith (∑ i, (Bb i * Kdu + Mdu * Kb i)) alpha
-      (driftTerm b du : Euc n → F) := by
+      (driftTerm b du : EuclideanSpace ℝ n → F) := by
   have hcomponent : ∀ i, HolderWith (Bb i * Kdu + Mdu * Kb i) alpha
       (fun x ↦ b i x • du x (EuclideanSpace.basisFun n Real i)) := by
     intro i
@@ -580,15 +584,15 @@ theorem driftTerm_holderWith
     (K := fun i ↦ Bb i * Kdu + Mdu * Kb i)
     (f := fun i x ↦ b i x • du x (EuclideanSpace.basisFun n Real i))
     (fun i hi ↦ hcomponent i)
-  rw [show (driftTerm b du : Euc n → F) =
+  rw [show (driftTerm b du : EuclideanSpace ℝ n → F) =
     fun x ↦ ∑ i, b i x • du x (EuclideanSpace.basisFun n Real i) from
       funext fun x ↦ driftTerm_apply b du x]
   simpa only [Finset.sum_filter, Finset.mem_univ, implies_true] using hsum
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem norm_potentialTerm_le
-    (c : BoundedContinuousFunction (Euc n) Real)
-    (u : BoundedContinuousFunction (Euc n) F)
+    (c : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
     (Bc Mu : NNReal)
     (hc : ∀ x, ‖c x‖ ≤ Bc) (hu : ∀ x, ‖u x‖ ≤ Mu) :
     ‖potentialTerm c u‖ ≤ (Bc : Real) * Mu := by
@@ -601,37 +605,29 @@ theorem norm_potentialTerm_le
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem potentialTerm_holderWith
     {alpha Kc Ku Bc Mu : NNReal}
-    (c : BoundedContinuousFunction (Euc n) Real)
-    (u : BoundedContinuousFunction (Euc n) F)
-    (hc : HolderWith Kc alpha (c : Euc n → Real))
-    (hu : HolderWith Ku alpha (u : Euc n → F))
+    (c : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (hc : HolderWith Kc alpha (c : EuclideanSpace ℝ n → Real))
+    (hu : HolderWith Ku alpha (u : EuclideanSpace ℝ n → F))
     (hcNorm : ∀ x, ‖c x‖ ≤ Bc) (huNorm : ∀ x, ‖u x‖ ≤ Mu) :
     HolderWith (Bc * Ku + Mu * Kc) alpha
-      (potentialTerm c u : Euc n → F) := by
+      (potentialTerm c u : EuclideanSpace ℝ n → F) := by
   let h : HolderWith (Bc * Ku + Mu * Kc) alpha
-      (potentialTerm c u : Euc n → F) :=
+      (potentialTerm c u : EuclideanSpace ℝ n → F) :=
     holderWith_smul_of_norm_le hc hu hcNorm huNorm
   exact h
 
-def lowerOrderSupConst
-    (Bb : n → NNReal) (Bc Mdu Mu : NNReal) : NNReal :=
-  (∑ i, Bb i * Mdu) + Bc * Mu
-
-def lowerOrderHolderConst
-    (Kb Bb : n → NNReal) (Kc Kdu Ku Mdu Bc Mu : NNReal) : NNReal :=
-  (∑ i, (Bb i * Kdu + Mdu * Kb i)) + (Bc * Ku + Mu * Kc)
-
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem norm_lowerOrderTerm_le
-    (b : n → BoundedContinuousFunction (Euc n) Real)
-    (c : BoundedContinuousFunction (Euc n) Real)
-    (u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
+    (b : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (c : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
     (Bb : n → NNReal) (Bc Mdu Mu : NNReal)
     (hb : ∀ i x, ‖b i x‖ ≤ Bb i)
     (hc : ∀ x, ‖c x‖ ≤ Bc)
     (hdu : ∀ x, ‖du x‖ ≤ Mdu) (hu : ∀ x, ‖u x‖ ≤ Mu) :
-    ‖lowerOrderTerm b c u du‖ ≤ lowerOrderSupConst Bb Bc Mdu Mu := by
+    ‖lowerOrderTerm b c u du‖ ≤ Nondivergence.lowerOrderSupConst Bb Bc Mdu Mu := by
   rw [lowerOrderTerm]
   refine (norm_add_le _ _).trans ?_
   have hb' := norm_driftTerm_le b du Bb Mdu hb hdu
@@ -641,55 +637,55 @@ theorem norm_lowerOrderTerm_le
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem lowerOrderTerm_holderWith
     {alpha Kc Kdu Ku : NNReal}
-    (b : n → BoundedContinuousFunction (Euc n) Real)
-    (c : BoundedContinuousFunction (Euc n) Real)
-    (u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
+    (b : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (c : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
     (Kb Bb : n → NNReal) (Mdu Bc Mu : NNReal)
-    (hb : ∀ i, HolderWith (Kb i) alpha (b i : Euc n → Real))
-    (hc : HolderWith Kc alpha (c : Euc n → Real))
+    (hb : ∀ i, HolderWith (Kb i) alpha (b i : EuclideanSpace ℝ n → Real))
+    (hc : HolderWith Kc alpha (c : EuclideanSpace ℝ n → Real))
     (hdu : HolderWith Kdu alpha
-      (du : Euc n → Euc n →L[Real] F))
-    (hu : HolderWith Ku alpha (u : Euc n → F))
+      (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F))
+    (hu : HolderWith Ku alpha (u : EuclideanSpace ℝ n → F))
     (hbNorm : ∀ i x, ‖b i x‖ ≤ Bb i)
     (hcNorm : ∀ x, ‖c x‖ ≤ Bc)
     (hduNorm : ∀ x, ‖du x‖ ≤ Mdu)
     (huNorm : ∀ x, ‖u x‖ ≤ Mu) :
-    HolderWith (lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
-      (lowerOrderTerm b c u du : Euc n → F) := by
+    HolderWith (Nondivergence.lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
+      (lowerOrderTerm b c u du : EuclideanSpace ℝ n → F) := by
   exact (driftTerm_holderWith b du Kb Bb Mdu hb hbNorm hdu hduNorm).add
     (potentialTerm_holderWith c u hc hu hcNorm huNorm)
 
 theorem variable_coefficient_schauder_estimate_of_lower_order_source
     {alpha KL Klo BL Blo M Kd2u : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (a : n → n → BoundedContinuousFunction (Euc n) Real) (x0 : Euc n)
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real) (x0 : EuclideanSpace ℝ n)
     (hA : Matrix.PosDef (fun i j ↦ a i j x0))
-    (b : n → BoundedContinuousFunction (Euc n) Real)
-    (c : BoundedContinuousFunction (Euc n) Real)
-    (u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
-    (hu : ∀ x, HasFDerivAt (u : Euc n → F) (du x) x)
+    (b : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (c : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (d2u : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F))
+    (hu : ∀ x, HasFDerivAt (u : EuclideanSpace ℝ n → F) (du x) x)
     (hdu : ∀ x,
-      HasFDerivAt (du : Euc n → Euc n →L[Real] F) (d2u x) x)
+      HasFDerivAt (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F) (d2u x) x)
     (hLBound : ‖nondivergenceOperator a b c u du d2u‖ ≤ BL)
     (hLHolder : HolderWith KL alpha
       (nondivergenceOperator a b c u du d2u))
     (hloBound : ‖lowerOrderTerm b c u du‖ ≤ Blo)
     (hloHolder : HolderWith Klo alpha (lowerOrderTerm b c u du))
     (Ka omega : n → n → NNReal)
-    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : Euc n → Real))
+    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : EuclideanSpace ℝ n → Real))
     (homega : ∀ i j x, ‖a i j x0 - a i j x‖ ≤ omega i j)
     (hd2unorm : ∀ x, ‖d2u x‖ ≤ M)
     (hd2uHolder : HolderWith Kd2u alpha
-      (d2u : Euc n → Euc n →L[Real] Euc n →L[Real] F))
+      (d2u : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F))
     (hsmall : spdLaplacianSchauderDefectConst
       (fun i j ↦ a i j x0) hA alpha
         (∑ i, ∑ j, (omega i j + Ka i j))
         (∑ i, ∑ j, omega i j) < 1) :
-    eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) ≤
+    eContDiffHolderGaugeOn 2 alpha Set.univ (u : EuclideanSpace ℝ n → F) ≤
       ((spdLaplacianSchauderConst (fun i j ↦ a i j x0) hA
         alpha (KL + Klo) (BL + Blo) u) /
         (1 - spdLaplacianSchauderDefectConst
@@ -713,27 +709,27 @@ theorem variable_coefficient_schauder_estimate_of_lower_order_source
 theorem nondivergence_schauder_estimate_of_small_oscillation
     {alpha KL BL Kc Kdu Ku Mdu Bc Mu M Kd2u : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (a : n → n → BoundedContinuousFunction (Euc n) Real) (x0 : Euc n)
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real) (x0 : EuclideanSpace ℝ n)
     (hA : Matrix.PosDef (fun i j ↦ a i j x0))
-    (b : n → BoundedContinuousFunction (Euc n) Real)
-    (c : BoundedContinuousFunction (Euc n) Real)
-    (u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
-    (huDeriv : ∀ x, HasFDerivAt (u : Euc n → F) (du x) x)
+    (b : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (c : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (d2u : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F))
+    (huDeriv : ∀ x, HasFDerivAt (u : EuclideanSpace ℝ n → F) (du x) x)
     (hduDeriv : ∀ x,
-      HasFDerivAt (du : Euc n → Euc n →L[Real] F) (d2u x) x)
+      HasFDerivAt (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F) (d2u x) x)
     (hLBound : ‖nondivergenceOperator a b c u du d2u‖ ≤ BL)
     (hLHolder : HolderWith KL alpha
       (nondivergenceOperator a b c u du d2u))
     (Kb Bb : n → NNReal) (Ka omega : n → n → NNReal)
-    (hb : ∀ i, HolderWith (Kb i) alpha (b i : Euc n → Real))
-    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : Euc n → Real))
-    (hc : HolderWith Kc alpha (c : Euc n → Real))
+    (hb : ∀ i, HolderWith (Kb i) alpha (b i : EuclideanSpace ℝ n → Real))
+    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : EuclideanSpace ℝ n → Real))
+    (hc : HolderWith Kc alpha (c : EuclideanSpace ℝ n → Real))
     (hduHolder : HolderWith Kdu alpha
-      (du : Euc n → Euc n →L[Real] F))
-    (huHolder : HolderWith Ku alpha (u : Euc n → F))
+      (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F))
+    (huHolder : HolderWith Ku alpha (u : EuclideanSpace ℝ n → F))
     (hbNorm : ∀ i x, ‖b i x‖ ≤ Bb i)
     (hcNorm : ∀ x, ‖c x‖ ≤ Bc)
     (hduNorm : ∀ x, ‖du x‖ ≤ Mdu)
@@ -741,23 +737,23 @@ theorem nondivergence_schauder_estimate_of_small_oscillation
     (homega : ∀ i j x, ‖a i j x0 - a i j x‖ ≤ omega i j)
     (hd2unorm : ∀ x, ‖d2u x‖ ≤ M)
     (hd2uHolder : HolderWith Kd2u alpha
-      (d2u : Euc n → Euc n →L[Real] Euc n →L[Real] F))
+      (d2u : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F))
     (hsmall : spdLaplacianSchauderDefectConst
       (fun i j ↦ a i j x0) hA alpha
         (∑ i, ∑ j, (omega i j + Ka i j))
         (∑ i, ∑ j, omega i j) < 1) :
-    eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) ≤
+    eContDiffHolderGaugeOn 2 alpha Set.univ (u : EuclideanSpace ℝ n → F) ≤
       ((spdLaplacianSchauderConst (fun i j ↦ a i j x0) hA alpha
-        (KL + lowerOrderHolderConst
+        (KL + Nondivergence.lowerOrderHolderConst
           Kb Bb Kc Kdu Ku Mdu Bc Mu)
-        (BL + lowerOrderSupConst Bb Bc Mdu Mu) u) /
+        (BL + Nondivergence.lowerOrderSupConst Bb Bc Mdu Mu) u) /
         (1 - spdLaplacianSchauderDefectConst
           (fun i j ↦ a i j x0) hA alpha
             (∑ i, ∑ j, (omega i j + Ka i j))
             (∑ i, ∑ j, omega i j)) : NNReal) := by
   exact variable_coefficient_schauder_estimate_of_lower_order_source
-    (Klo := lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu)
-    (Blo := lowerOrderSupConst Bb Bc Mdu Mu)
+    (Klo := Nondivergence.lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu)
+    (Blo := Nondivergence.lowerOrderSupConst Bb Bc Mdu Mu)
     halpha0 halpha1 a x0 hA b c u du d2u huDeriv hduDeriv
     hLBound hLHolder
     (norm_lowerOrderTerm_le b c u du Bb Bc Mdu Mu
@@ -768,11 +764,11 @@ theorem nondivergence_schauder_estimate_of_small_oscillation
 
 def nondivergenceSchauderNormConst
     (alpha : NNReal) (halpha : alpha ≤ 1)
-    (a : n → n → BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (x0 : Euc n) (hA : Matrix.PosDef (fun i j ↦ a i j x0))
-    (b : n → BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (c : BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (u : ContDiffHolderSpace (V := Euc n) (F := F) 2 alpha) : NNReal :=
+    (a : n → n → BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (x0 : EuclideanSpace ℝ n) (hA : Matrix.PosDef (fun i j ↦ a i j x0))
+    (b : n → BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (u : ContDiffHolderSpace (V := EuclideanSpace ℝ n) (F := F) 2 alpha) : NNReal :=
   let Lu := contDiffHolderSpaceNondivergenceOperator
     alpha halpha a b c u
   let lo := contDiffHolderSpaceLowerOrderTerm alpha halpha b c u
@@ -783,18 +779,18 @@ def nondivergenceSchauderNormConst
 
 theorem nondivergence_schauder_norm_estimate_of_small_oscillation
     {alpha : NNReal} (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (a : n → n → BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (x0 : Euc n) (hA : Matrix.PosDef (fun i j ↦ a i j x0))
-    (b : n → BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (c : BoundedHolderSpace (X := Euc n) (F := Real) alpha)
-    (u : ContDiffHolderSpace (V := Euc n) (F := F) 2 alpha)
+    (a : n → n → BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (x0 : EuclideanSpace ℝ n) (hA : Matrix.PosDef (fun i j ↦ a i j x0))
+    (b : n → BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (c : BoundedHolderSpace (X := EuclideanSpace ℝ n) (F := Real) alpha)
+    (u : ContDiffHolderSpace (V := EuclideanSpace ℝ n) (F := F) 2 alpha)
     (hsmall : variableCoefficientSchauderDefectConst alpha a x0 hA < 1) :
     ‖u‖ ≤ nondivergenceSchauderNormConst
       alpha halpha1.le a x0 hA b c u := by
-  let a0 : n → n → BoundedContinuousFunction (Euc n) Real :=
+  let a0 : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real :=
     fun i j ↦ boundedHolderSpaceToBoundedContinuousFunction
       alpha halpha0 (a i j)
-  let b0 : n → BoundedContinuousFunction (Euc n) Real :=
+  let b0 : n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real :=
     fun i ↦ boundedHolderSpaceToBoundedContinuousFunction
       alpha halpha0 (b i)
   let c0 := boundedHolderSpaceToBoundedContinuousFunction alpha halpha0 c
@@ -811,13 +807,13 @@ theorem nondivergence_schauder_norm_estimate_of_small_oscillation
     fun i j ↦ boundedHolderSpaceHolderConst (a i j)
   let omega : n → n → NNReal :=
     fun i j ↦ boundedHolderSpaceOscillationAt (a i j) x0
-  have hu : ∀ x : Euc n, HasFDerivAt (u0 : Euc n → F) (du x) x := by
+  have hu : ∀ x : EuclideanSpace ℝ n, HasFDerivAt (u0 : EuclideanSpace ℝ n → F) (du x) x := by
     intro x
-    let h : HasFDerivAt (u0 : Euc n → F) (du x) x :=
+    let h : HasFDerivAt (u0 : EuclideanSpace ℝ n → F) (du x) x :=
       contDiffHolderSpace_hasFDerivAt 2 alpha (by omega) u x
     exact h
-  have hdu : ∀ x : Euc n,
-      HasFDerivAt (du : Euc n → Euc n →L[Real] F) (d2u x) x := by
+  have hdu : ∀ x : EuclideanSpace ℝ n,
+      HasFDerivAt (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F) (d2u x) x := by
     intro x
     have hd2eq : d2u x =
         contDiffHolderSpaceHessian 2 alpha (by omega) u x := by
@@ -855,7 +851,7 @@ theorem nondivergence_schauder_norm_estimate_of_small_oscillation
   have hLHolder : HolderWith ‖Lu‖₊ alpha
       (nondivergenceOperator a0 b0 c0 u0 du d2u) := by
     rw [hLsource]
-    let h : HolderWith ‖Lu‖₊ alpha (L0 : Euc n → F) :=
+    let h : HolderWith ‖Lu‖₊ alpha (L0 : EuclideanSpace ℝ n → F) :=
       boundedHolderSpace_holderWith Lu
     exact h
   have hloBound : ‖lowerOrderTerm b0 c0 u0 du‖ ≤ ‖lo‖₊ := by
@@ -866,13 +862,13 @@ theorem nondivergence_schauder_norm_estimate_of_small_oscillation
   have hloHolder : HolderWith ‖lo‖₊ alpha
       (lowerOrderTerm b0 c0 u0 du) := by
     rw [hlosource]
-    let h : HolderWith ‖lo‖₊ alpha (lo0 : Euc n → F) :=
+    let h : HolderWith ‖lo‖₊ alpha (lo0 : EuclideanSpace ℝ n → F) :=
       boundedHolderSpace_holderWith lo
     exact h
   have ha : ∀ i j, HolderWith (Ka i j) alpha
-      (a0 i j : Euc n → Real) := by
+      (a0 i j : EuclideanSpace ℝ n → Real) := by
     intro i j
-    let h : HolderWith (Ka i j) alpha (a0 i j : Euc n → Real) :=
+    let h : HolderWith (Ka i j) alpha (a0 i j : EuclideanSpace ℝ n → Real) :=
       boundedHolderSpace_holderWith_holderConst (a i j)
     exact h
   have homega : ∀ i j x, ‖a0 i j x0 - a0 i j x‖ ≤ omega i j := by
@@ -884,9 +880,9 @@ theorem nondivergence_schauder_norm_estimate_of_small_oscillation
     simp only [d2u, boundedHolderSpaceToBoundedContinuousFunction_apply]
     simpa using norm_boundedHolderSpace_apply_le d2 x
   have hd2uHolder : HolderWith ‖d2‖₊ alpha
-      (d2u : Euc n → Euc n →L[Real] Euc n →L[Real] F) := by
+      (d2u : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F) := by
     let h : HolderWith ‖d2‖₊ alpha
-        (d2u : Euc n → Euc n →L[Real] Euc n →L[Real] F) :=
+        (d2u : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F) :=
       boundedHolderSpace_holderWith d2
     exact h
   have hsmall' : spdLaplacianSchauderDefectConst

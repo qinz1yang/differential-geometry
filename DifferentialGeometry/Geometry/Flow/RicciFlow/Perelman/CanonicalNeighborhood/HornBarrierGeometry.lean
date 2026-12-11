@@ -1,85 +1,66 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornStructure
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersRadialNesting
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Analysis.Asymptotics.AsymptoticRatio
+
+@[expose] public section
+
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
-
-theorem isConnected_roundSphereTwo :
-    IsConnected (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
-  apply isConnected_sphere _ _ (by norm_num)
-  rw [← Module.finrank_eq_rank]
-  norm_num
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-theorem isCompact_range_hornBarrierSphere {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g}
-    {ray : EndRay H.endpoint} {d : ℕ → ℝ} (b : HornBarriers H ray d) (i : ℕ) :
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.isCompact_range_hornBarrierSphere {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g}
+    {ray : Geometry.EndRay H.endpoint} {d : ℕ → ℝ} (b : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.HornBarriers H ray d) (i : ℕ) :
     IsCompact (Set.range (b.sphere i)) := by
   have h : IsCompact (Set.image (b.sphere i) Set.univ) :=
     (Topology.IsEmbedding.isCompact_iff (b.embedding i)).mp isCompact_univ
   rwa [Set.image_univ] at h
 
 omit [SigmaCompactSpace W] in
-theorem isConnected_range_hornBarrierSphere {g : SmoothRiemannianMetric I3 W}
-    {H : FiniteHorn g} {ray : EndRay H.endpoint} {d : ℕ → ℝ}
-    (b : HornBarriers H ray d) (i : ℕ) : IsConnected (Set.range (b.sphere i)) := by
-  let : ConnectedSpace (Sphere 2) := Subtype.connectedSpace isConnected_roundSphereTwo
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.isConnected_range_hornBarrierSphere {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    {H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g} {ray : Geometry.EndRay H.endpoint} {d : ℕ → ℝ}
+    (b : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.HornBarriers H ray d) (i : ℕ) : IsConnected (Set.range (b.sphere i)) := by
+  let : ConnectedSpace (Sphere 2) := Subtype.connectedSpace
+    (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
+      (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)
   exact isConnected_range (b.embedding i).continuous
 
-theorem hornBarrier_div_sqrt_lt_scale_of_diverges {d s : ℕ → ℝ} (hd : ∀ i, 0 < d i)
-    (hlarge : Filter.Tendsto (fun i => s i * d i ^ 2) Filter.atTop Filter.atTop)
-    {L delta : ℝ} (hL : 0 < L) (hdelta : 0 < delta) :
-    ∀ᶠ i in Filter.atTop, L / Real.sqrt (s i) < delta * d i := by
-  have hLd : 0 < L / delta := div_pos hL hdelta
-  have hd2 : ∀ i, 0 < d i ^ 2 := fun i => pow_pos (hd i) 2
-  filter_upwards [hlarge.eventually_gt_atTop ((L / delta) ^ 2),
-    hlarge.eventually_ge_atTop 1] with i hsq hone
-  have hs_pos : 0 < s i := by nlinarith [hone, hd2 i]
-  have hlt : L / delta < Real.sqrt (s i * d i ^ 2) := by
-    rw [Real.lt_sqrt hLd.le]
-    exact hsq
-  have hsqrt : Real.sqrt (s i * d i ^ 2) = Real.sqrt (s i) * d i := by
-    rw [Real.sqrt_mul hs_pos.le, Real.sqrt_sq (hd i).le]
-  rw [hsqrt] at hlt
-  have hmain : L < delta * (Real.sqrt (s i) * d i) := by
-    have h := mul_lt_mul_of_pos_left hlt hdelta
-    have heq : delta * (L / delta) = L := by field_simp
-    rwa [heq] at h
-  have hsqrt_pos : 0 < Real.sqrt (s i) := Real.sqrt_pos.mpr hs_pos
-  rw [div_lt_iff₀ hsqrt_pos]
-  calc L < delta * (Real.sqrt (s i) * d i) := hmain
-    _ = delta * d i * Real.sqrt (s i) := by ring
-
 omit [SigmaCompactSpace W] in
-def endDistance (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) (x : W) : ℝ :=
+def _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.endDistance (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (x : W) : ℝ :=
   dist (x : UniformSpace.Completion W) H.endpoint
 
 omit [SigmaCompactSpace W] in
-def hornScaleAnnulus (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) (delta d : ℝ) :
+def _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.hornScaleAnnulus (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (delta d : ℝ) :
     Set W :=
   {x : W | (1 - delta) * d < endDistance g H x ∧ endDistance g H x < (1 + delta) * d}
 
 omit [SigmaCompactSpace W] in
-theorem eventually_range_hornBarrierSphere_subset_annulus {g : SmoothRiemannianMetric I3 W}
-    {H : FiniteHorn g} {ray : EndRay H.endpoint} {d : ℕ → ℝ} (b : HornBarriers H ray d)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.eventually_range_hornBarrierSphere_subset_annulus {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    {H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g} {ray : Geometry.EndRay H.endpoint} {d : ℕ → ℝ} (b : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.HornBarriers H ray d)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
     {delta : ℝ} (hdelta : 0 < delta) :
     ∀ᶠ i in Filter.atTop, Set.range (b.sphere i) ⊆ hornScaleAnnulus g H delta (d i) := by
   obtain ⟨L, hL, hb⟩ := b.diameter_bound
-  filter_upwards [hb, hornBarrier_div_sqrt_lt_scale_of_diverges
+  filter_upwards [hb, DifferentialGeometry.Analysis.Asymptotics.div_sqrt_lt_mul_of_tendsto_mul_sq_atTop
     (fun i => (hd i).1) hlarge hL hdelta] with i hi hsmall
   intro x hx
   have hcenter : dist (ray.point (d i)) x ≤
@@ -107,8 +88,8 @@ theorem eventually_range_hornBarrierSphere_subset_annulus {g : SmoothRiemannianM
     linarith
 
 omit [SigmaCompactSpace W] in
-theorem eventually_hornBarrierSphere_separates_paths {g : SmoothRiemannianMetric I3 W}
-    {H : FiniteHorn g} {ray : EndRay H.endpoint} {d : ℕ → ℝ} (b : HornBarriers H ray d)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.eventually_hornBarrierSphere_separates_paths {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    {H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g} {ray : Geometry.EndRay H.endpoint} {d : ℕ → ℝ} (b : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.HornBarriers H ray d)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     {delta : ℝ} (hdelta : 0 < delta) (hdelta10 : delta < 1 / 10) :
     ∀ᶠ i in Filter.atTop, ∀ c : C(Set.Icc (0 : ℝ) 1, W),
@@ -124,9 +105,9 @@ theorem eventually_hornBarrierSphere_separates_paths {g : SmoothRiemannianMetric
     exact hc1
 
 omit [SigmaCompactSpace W] in
-theorem eventually_exists_compact_connected_hornBarrier_in_annulus
-    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {ray : EndRay H.endpoint}
-    {d : ℕ → ℝ} (b : HornBarriers H ray d) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.eventually_exists_compact_connected_hornBarrier_in_annulus
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} {H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g} {ray : Geometry.EndRay H.endpoint}
+    {d : ℕ → ℝ} (b : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.HornBarriers H ray d) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
     {delta : ℝ} (hdelta : 0 < delta) (hdelta10 : delta < 1 / 10) :
@@ -137,18 +118,99 @@ theorem eventually_exists_compact_connected_hornBarrier_in_annulus
         dist (c ⟨0, by simp⟩ : UniformSpace.Completion W) H.endpoint < (1 - delta) * d i →
         (1 + delta) * d i < dist (c ⟨1, by simp⟩ : UniformSpace.Completion W) H.endpoint →
         ∃ t, c t ∈ K) := by
-  filter_upwards [eventually_range_hornBarrierSphere_subset_annulus b hd hlarge hdelta,
-    eventually_hornBarrierSphere_separates_paths b hd hdelta hdelta10]
+  filter_upwards [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.eventually_range_hornBarrierSphere_subset_annulus b hd hlarge hdelta,
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.eventually_hornBarrierSphere_separates_paths b hd hdelta hdelta10]
     with i hann hsep
-  exact ⟨Set.range (b.sphere i), isCompact_range_hornBarrierSphere b i,
-    isConnected_range_hornBarrierSphere b i,
-    (isConnected_range_hornBarrierSphere b i).nonempty, hann, hsep⟩
+  exact ⟨Set.range (b.sphere i), DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.isCompact_range_hornBarrierSphere b i,
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.isConnected_range_hornBarrierSphere b i,
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.isConnected_range_hornBarrierSphere b i).nonempty, hann, hsep⟩
 
-theorem exists_compact_connected_nonempty_sphere_three :
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_compact_connected_nonempty_sphere_three :
     ∃ K : Set (EuclideanSpace ℝ (Fin 3)), IsCompact K ∧ IsConnected K ∧ K.Nonempty := by
   have hconn : IsConnected (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-    isConnected_roundSphereTwo
+    isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num) _ zero_le_one
   exact ⟨Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1,
     isCompact_sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, hconn, hconn.nonempty⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+section x_descaf_design_111_07
+
+
+set_option autoImplicit false
+noncomputable section
+open scoped Topology
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open scoped _root_.Manifold ContDiff ENNReal
+
+universe u
+
+attribute [local instance] DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.ambientMetric
+attribute [local instance] DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.EndAngles.metric
+
+variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
+
+omit [SigmaCompactSpace W] in
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.hornRadialExitPositionAtEndChart_of_hornRadialOuterPosition
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
+    (hout : HornRadialOuterPosition g H ray d) :
+    HornRadialExitPositionAtEndChart g H ray d := by
+  intro e he he10
+  filter_upwards [hout e he he10] with i hi hx x hxfar
+  have htube : neckTube g H ray d i = (endChart g H (ray.point (d i)) hx).cross.tube := by
+    rw [neckTube, dite_eq_left hx]
+  rw [htube] at hi
+  exact hi x hxfar
+
+omit [SigmaCompactSpace W] in
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.hornRadialExitPositionAtEndChart_iff_hornRadialOuterPosition
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
+    (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+    (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) :
+    HornRadialExitPositionAtEndChart g H ray d ↔ HornRadialOuterPosition g H ray d := by
+  refine ⟨?_, fun hout =>
+    hornRadialExitPositionAtEndChart_of_hornRadialOuterPosition H ray d hout⟩
+  intro hexit e he he10
+  filter_upwards [hexit e he he10, eventually_mem_tail g H ray d hd hzero] with i hi hgood
+  intro x hxfar
+  have htube : neckTube g H ray d i = (endChart g H (ray.point (d i)) hgood).cross.tube := by
+    rw [neckTube, dite_eq_left hgood]
+  rw [htube]
+  exact hi hgood x hxfar
+
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.hornRadialPosition_iff_hornRadialExitPositionAtEndChart
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
+    (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+    (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
+    (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
+      Filter.atTop Filter.atTop) :
+    HornRadialPosition g H ray d ↔ HornRadialExitPositionAtEndChart g H ray d :=
+  (hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).trans
+    (hornRadialExitPositionAtEndChart_iff_hornRadialOuterPosition H ray d hd hzero).symm
+
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.finite_horn_barriers_iff_without_endGeometry (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) :
+    (∀ (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (_endData : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.EndGeometry H) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ),
+        (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
+        Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
+          Filter.atTop Filter.atTop →
+        Nonempty (DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.HornBarriers H ray d)) ↔
+      (∀ (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ),
+        (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
+        Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
+          Filter.atTop Filter.atTop →
+        Nonempty (DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.HornBarriers H ray d)) := by
+  constructor
+  · intro h H ray d hd hzero hlarge
+    exact h H (Classical.choice (finite_horn_end_rays H)) ray d hd hzero hlarge
+  · intro h H _endData ray d hd hzero hlarge
+    exact h H ray d hd hzero hlarge
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end
+end x_descaf_design_111_07

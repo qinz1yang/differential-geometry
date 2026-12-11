@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.SphereSeparation.ComponentCount
-import DifferentialGeometry.Topology.SphereSeparation.Defs
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.SphereSeparation.ComponentCount
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,11 +25,7 @@ private theorem unitSphere_connected :
     norm_num [EuclideanThree, Module.finrank_fin_fun]
   · positivity
 
-theorem isConnected_sphereTwo : IsConnected (Set.univ : Set SphereTwo) := by
-  let _ : ConnectedSpace SphereTwo := Subtype.connectedSpace unitSphere_connected
-  exact isConnected_univ
-
-private theorem exterior_connected :
+theorem exterior_connected :
     IsConnected ((closedBall (0 : EuclideanThree) 1)ᶜ) := by
   let f : EuclideanThree × ℝ → EuclideanThree := fun p => p.2 • p.1
   have hsource :
@@ -58,7 +57,7 @@ private theorem exterior_connected :
   rw [← himage]
   exact hsource.image f (by fun_prop)
 
-private theorem exterior_noncompact :
+theorem exterior_noncompact :
     ¬ IsCompact (closure ((closedBall (0 : EuclideanThree) 1)ᶜ)) := by
   intro hcompact
   have hbounded := hcompact.isBounded
@@ -66,7 +65,7 @@ private theorem exterior_noncompact :
   obtain ⟨r, hr⟩ := hbounded
   let e : EuclideanThree := EuclideanSpace.single 0 (max 2 (r + 1))
   have heNorm : ‖e‖ = max 2 (r + 1) := by
-    simp [e, Real.norm_eq_abs, abs_of_nonneg (le_trans (by positivity) (le_max_left _ _))]
+    simp [e, Real.norm_eq_abs, abs_of_nonneg (le_trans (zero_le_two (α := ℝ)) (le_max_left _ _))]
   have heExterior : e ∈ (closedBall (0 : EuclideanThree) 1)ᶜ := by
     rw [mem_compl_iff, mem_closedBall_zero_iff, not_le, heNorm]
     exact lt_of_lt_of_le (by norm_num) (le_max_left _ _)

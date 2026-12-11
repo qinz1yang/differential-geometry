@@ -1,18 +1,23 @@
-import DifferentialGeometry.Geometry.Neck.StaticSlabCapture
-import DifferentialGeometry.Topology.GraphBand
-import DifferentialGeometry.Topology.Connected.Frontier
+module
 
+public import DifferentialGeometry.Geometry.Neck.StaticSlabCapture
+public import DifferentialGeometry.Topology.Connected.Frontier
+public import DifferentialGeometry.Topology.GraphBand
+
+public section
+
+set_option autoImplicit false
 noncomputable section
 open Set Manifold
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {g : SmoothRiemannianMetric I3 M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
   {eps : ℝ} {p : M} {W : Set M}
 
 theorem SpatialNeck.quarter_band_subset_ball_sdiff_of_outward_graph
@@ -24,23 +29,23 @@ theorem SpatialNeck.quarter_band_subset_ball_sdiff_of_outward_graph
     (hfront : frontier W = range (fun q : Sphere 2 => nk.map (q, f q)))
     (hout : ∃ r > 0, ∀ a, 0 < a → a < r → nk.map (nk.center, a) ∉ W) :
     nk.map '' (univ ×ˢ Icc (1 / 8 : ℝ) (3 / 8)) ⊆ V \ W := by
-  have hcap := nk.image_slab_subset_of_ball_subset heps nk.center
-    (by norm_num : |(0 : ℝ)| ≤ 4) nk.center_eq hball
+  have hcap := (SpatialNeck.image_slab_subset_of_ball_subset nk) heps nk.center
+    (by norm_num) nk.center_eq hball
   have hlen : (1 : ℝ) < eps⁻¹ :=
-    (one_lt_inv₀ nk.eps_pos).mpr (by linarith [nk.eps_small])
+    (one_lt_inv₀ nk.eps_pos).mpr (by linarith only [nk.eps_small])
   let A := nk.map '' {z : Cylinder | f z.1 < z.2 ∧ z.2 < 1}
   have hsrc : {z : Cylinder | f z.1 < z.2 ∧ z.2 < 1} ⊆ nk.map.source := by
     intro z hz
-    exact nk.domain ⟨mem_univ _, by linarith [(abs_lt.mp (hsmall z.1)).1, hz.1], hz.2.trans hlen⟩
+    exact nk.domain ⟨mem_univ _, by linarith only [(abs_lt.mp (hsmall z.1)).1, hz.1, hlen], hz.2.trans hlen⟩
   have hfsrc (q : Sphere 2) : (q, f q) ∈ nk.map.source :=
     nk.domain ⟨mem_univ _, by constructor <;>
-      linarith [(abs_lt.mp (hsmall q)).1, (abs_lt.mp (hsmall q)).2]⟩
+      linarith only [(abs_lt.mp (hsmall q)).1, (abs_lt.mp (hsmall q)).2, hlen]⟩
   let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
       (0 : ThreeSpace) zero_le_one)
   have hconn : IsPreconnected A :=
     (DifferentialGeometry.Topology.isPreconnected_openGraphBand f (fun _ => 1) hf continuous_const
-      (by intro q; linarith [(abs_lt.mp (hsmall q)).2])).image nk.map
+      (by intro q; linarith only [(abs_lt.mp (hsmall q)).2])).image nk.map
       (nk.map.contMDiffOn_toFun.continuousOn.mono hsrc)
   have havoid : Disjoint A (frontier Wᶜ) := by
     rw [frontier_compl, hfront, disjoint_left]
@@ -62,9 +67,9 @@ theorem SpatialNeck.quarter_band_subset_ball_sdiff_of_outward_graph
         ⟨(nk.center, b), ⟨by simpa only [hzero] using hb, hb1⟩, rfl⟩,
         hW.isOpen_compl.interior_eq.symm ▸ hrout b hb hbr⟩).trans interior_subset
   rintro x ⟨z, hz, rfl⟩
-  refine ⟨hcap ⟨z, ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩, rfl⟩, ?_⟩
-  exact hAout ⟨z, ⟨by linarith [(abs_lt.mp (hsmall z.1)).2, hz.2.1],
-    by linarith [hz.2.2]⟩, rfl⟩
+  refine ⟨hcap ⟨z, ⟨hz.1, by constructor <;>
+    linarith only [hz.2.1, hz.2.2, hlen]⟩, rfl⟩, ?_⟩
+  exact hAout ⟨z, ⟨by linarith only [(abs_lt.mp (hsmall z.1)).2, hz.2.1],
+    by linarith only [hz.2.2]⟩, rfl⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

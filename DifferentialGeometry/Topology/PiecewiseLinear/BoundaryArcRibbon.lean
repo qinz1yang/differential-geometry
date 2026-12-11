@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+
+public section
 
 open Set Topology
 
@@ -22,7 +26,6 @@ private theorem exists_isPLHomeomorphOn_square_map_boundary_arc
     ∃ f : ℝ × ℝ → E,
       IsPLHomeomorphOn f (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) B ∧
       f '' (Icc (0 : ℝ) 1 ×ˢ {(0 : ℝ)}) = β := by
-  classical
   let _ : DecidableEq (ℝ × ℝ) := Classical.decEq _
   let _ : DecidableEq E := Classical.decEq _
   have hI : IsPLBall 1 (Icc (0 : ℝ) 1) := isPLBall_Icc zero_lt_one

@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
-import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold BigOperators
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -19,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -32,7 +36,6 @@ private instance tangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x
 
 private instance tangentT2 (x : M) : T2Space (TangentSpace I x) :=
   inferInstanceAs (T2Space E)
-
 
 abbrev normalBundleFiber (g : SmoothRiemannianMetric I M) (S : Set M) (x : S) : Type _ :=
   normalSpace (I := I) g S x.1
@@ -61,14 +64,14 @@ variable (g : SmoothRiemannianMetric I M) {S : Set M}
 
 local notation "FN" => (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
 
-private structure NormalFrameData (p : S) where
+structure NormalFrameData (p : S) where
   functions : Fin (Module.finrank ℝ E - maxSliceDim I S) → M → ℝ
   domain : Set M
   mem_domain : p.1 ∈ domain
   family : IsSliceDefiningFamilyOn (I := I) g S functions domain
 
-private def normalFrameData (hEnorm : IsMetricNorm (I := I) g)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) (p : S) :
+def normalFrameData (hEnorm : IsMetricNorm (I := I) g)
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) (p : S) :
     NormalFrameData g p := by
   have h : Nonempty (NormalFrameData g p) := by
     obtain ⟨m, F, W, hp, hfam, hm, _, _⟩ :=
@@ -88,7 +91,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
 variable {g} {p : S} (D : NormalFrameData g p) (hB : relBoundary I S = ∅)
 
-private def equiv (q : S) (hq : q.1 ∈ D.domain) : FN ≃ₗ[ℝ] normalBundleFiber g S q := by
+def equiv (q : S) (hq : q.1 ∈ D.domain) : FN ≃ₗ[ℝ] normalBundleFiber g S q := by
   have hn : q.1 ∈ maxSliceLocus I S := by
     rw [relBoundary_eq_empty_iff.mp hB]
     exact q.property
@@ -135,7 +138,7 @@ private theorem pairing_contMDiff [I.Boundaryless] :
     ContMDiff I.tangent 𝓘(ℝ, FN) ∞
       (fun z : TangentBundle I M =>
         normalFramePairing (I := I) g D.functions z.proj z.snd) := by
-  apply contMDiff_pi_space.2
+  apply contMDiff_pi_module_iff.2
   intro j
   have hb : ContMDiff I.tangent I ∞
       (TotalSpace.proj : TangentBundle I M → M) := Bundle.contMDiff_proj _
@@ -145,12 +148,12 @@ private theorem pairing_contMDiff [I.Boundaryless] :
           TotalSpace ℝ (Bundle.Trivial M ℝ))) :=
     ContMDiff.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
       (b := fun z : TangentBundle I M => z.proj) (g.contMDiff.comp hb)
-      ((gradFun_contMDiff_total_section (I := I) g (D.family.contMDiff j)).comp hb)
+      ((gradFun_contMDiff_total (I := I) g (D.family.contMDiff j)).comp hb)
       contMDiff_id
   intro z
-  exact (Bundle.contMDiffAt_totalSpace.mp (happ z)).2
+  exact (Bundle.contMDiffAt_totalSpace_iff.mp (happ z)).2
 
-private def pretrivialization : Pretrivialization FN
+def pretrivialization : Pretrivialization FN
     (TotalSpace.proj : TotalSpace FN (normalBundleFiber g S) → S) := by
   classical
   refine
@@ -189,14 +192,14 @@ private theorem pretrivialization_symm (q : S) (hq : q.1 ∈ D.domain) (v : FN) 
   rw [D.pretrivialization_apply hB q hq, LinearEquiv.symm_apply_apply] at h
   exact h
 
-private theorem pretrivialization_isLinear : (D.pretrivialization hB).IsLinear ℝ := by
+theorem pretrivialization_isLinear : (D.pretrivialization hB).IsLinear ℝ := by
   constructor
   intro q hq
   convert! (D.equiv hB q hq).symm.toLinearMap.isLinear using 1
   funext v
   exact congrArg Prod.snd (D.pretrivialization_apply hB q hq v)
 
-private def transition {p' : S} (D' : NormalFrameData g p') (x : M) : FN →L[ℝ] FN :=
+def transition {p' : S} (D' : NormalFrameData g p') (x : M) : FN →L[ℝ] FN :=
   (ContinuousLinearEquiv.piRing (𝕜 := ℝ) (E := FN)
     (Fin (Module.finrank ℝ E - maxSliceDim I S))).symm
     (fun j => normalGramInverse (I := I) g D'.functions x
@@ -212,30 +215,30 @@ private theorem transition_apply {p' : S} (D' : NormalFrameData g p')
   rw [LinearEquiv.piRing_symm_apply]
   simp only [normalFrameSynthesis_apply, map_sum, map_smul]
 
-private theorem transition_contMDiffAt [I.Boundaryless] (hB : relBoundary I S = ∅)
+theorem transition_contMDiffAt [I.Boundaryless] (hB : relBoundary I S = ∅)
     {p' : S} (D' : NormalFrameData g p')
     {x : M} (hx : x ∈ D'.domain) (hxS : x ∈ S) :
     ContMDiffAt I 𝓘(ℝ, FN →L[ℝ] FN) ∞ (D.transition D') x := by
   have hcols : ContMDiffAt I 𝓘(ℝ, Fin (Module.finrank ℝ E - maxSliceDim I S) → FN) ∞
       (fun y j => normalGramInverse (I := I) g D'.functions y
         (normalFramePairing (I := I) g D'.functions y (gradFun (I := I) g (D.functions j) y))) x := by
-    apply contMDiffAt_pi_space.2
+    apply contMDiffAt_pi_module_iff.2
     intro j
     exact D'.family.normalCoordinates_contMDiffAt hx
       (by rw [relBoundary_eq_empty_iff.mp hB]; exact hxS)
-      (gradFun_contMDiff_total_section (I := I) g (D.family.contMDiff j))
+      (gradFun_contMDiff_total (I := I) g (D.family.contMDiff j))
   exact (ContinuousLinearEquiv.piRing (𝕜 := ℝ) (E := FN)
     (Fin (Module.finrank ℝ E - maxSliceDim I S))).symm.toContinuousLinearMap.contMDiff.contMDiffAt.comp
       x hcols
 
-private theorem transition_eq_coordChange {p' : S} (D' : NormalFrameData g p')
+theorem transition_eq_coordChange {p' : S} (D' : NormalFrameData g p')
     (q : S) (hq : q.1 ∈ D.domain) (hq' : q.1 ∈ D'.domain) (v : FN) :
     D.transition D' q.1 v =
       (D'.pretrivialization hB ⟨q, (D.pretrivialization hB).symm q v⟩).2 := by
   rw [D.pretrivialization_symm hB q hq, D'.pretrivialization_apply hB q hq']
   rw [D'.equiv_symm_apply hB q hq', D.equiv_apply hB q hq, D.transition_apply]
 
-private theorem totalSpaceMk_isInducing :
+theorem totalSpaceMk_isInducing :
     _root_.Topology.IsInducing
       (D.pretrivialization hB ∘ (TotalSpace.mk p : normalBundleFiber g S p →
         TotalSpace FN (normalBundleFiber g S))) := by
@@ -248,7 +251,7 @@ private theorem totalSpaceMk_isInducing :
 end NormalFrameData
 
 def normalBundlePrebundle (hEnorm : IsMetricNorm (I := I) g)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     VectorPrebundle ℝ FN (normalBundleFiber (I := I) g S) := by
   let D := normalFrameData g hEnorm hconv hB
   refine
@@ -270,7 +273,7 @@ def normalBundlePrebundle (hEnorm : IsMetricNorm (I := I) g)
       exact (D p).transition_eq_coordChange hB (D p') q hq.1 hq.2 v
 
 theorem exists_normalBundle_trivializationAt_frame (hEnorm : IsMetricNorm (I := I) g)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) (p : S) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) (p : S) :
     let a := normalBundlePrebundle g hEnorm hconv hB
     let _ := a.totalSpaceTopology
     let _ := a.toFiberBundle
@@ -291,7 +294,7 @@ theorem exists_normalBundle_trivializationAt_frame (hEnorm : IsMetricNorm (I := 
     normalFrameSynthesis_apply]
 
 theorem normalBundle_isContMDiff (hEnorm : IsMetricNorm (I := I) g)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
     let a := normalBundlePrebundle g hEnorm hconv hB
@@ -306,7 +309,7 @@ theorem normalBundle_isContMDiff (hEnorm : IsMetricNorm (I := I) g)
   let _ := a.totalSpaceTopology
   let _ := a.toFiberBundle
   let _ := a.toVectorBundle
-  have ha : a.IsContMDiff 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ) ∞ := by
+  have _ha : a.IsContMDiff 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ) ∞ := by
     constructor
     rintro _ ⟨p, rfl⟩ _ ⟨p', rfl⟩
     let D := normalFrameData g hEnorm hconv hB
@@ -316,11 +319,10 @@ theorem normalBundle_isContMDiff (hEnorm : IsMetricNorm (I := I) g)
         (embeddedSlice_inclusion_contMDiff hS q)).contMDiffWithinAt
     · intro q hq v
       exact (D p).transition_eq_coordChange hB (D p') q hq.1 hq.2 v
-  let _ := ha
   exact a.contMDiffVectorBundle 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ)
 
 theorem normalBundleInclusion_contMDiff (hEnorm : IsMetricNorm (I := I) g)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
     let a := normalBundlePrebundle g hEnorm hconv hB
@@ -349,19 +351,19 @@ theorem normalBundleInclusion_contMDiff (hEnorm : IsMetricNorm (I := I) g)
   let e := trivializationAt FN (normalBundleFiber g S) z.proj
   let eM := trivializationAt E (TangentSpace I) (b z)
   have hc : ContMDiffAt IN 𝓘(ℝ, FN) ∞ (fun y => (e y).2) z :=
-    (Bundle.contMDiffAt_totalSpace.mp (contMDiffAt_id (I := IN))).2
+    (Bundle.contMDiffAt_totalSpace_iff.mp (contMDiffAt_id (I := IN))).2
   have hgrad (j : Fin (Module.finrank ℝ E - maxSliceDim I S)) :
       ContMDiffAt IN 𝓘(ℝ, E) ∞
         (fun y => (eM ⟨b y, gradFun (I := I) g (D.functions j) (b y)⟩).2) z :=
-    ((Bundle.contMDiffAt_totalSpace.mp
-      (gradFun_contMDiff_total_section (I := I) g (D.family.contMDiff j) (b z))).2).comp z (hb z)
+    ((Bundle.contMDiffAt_totalSpace_iff.mp
+      (gradFun_contMDiff_total (I := I) g (D.family.contMDiff j) (b z))).2).comp z (hb z)
   have hsum : ContMDiffAt IN 𝓘(ℝ, E) ∞
       (fun y => ∑ j, (e y).2 j •
         (eM ⟨b y, gradFun (I := I) g (D.functions j) (b y)⟩).2) z := by
     apply ContMDiffAt.sum
     intro j _
-    exact ((contMDiffAt_pi_space.mp hc) j).smul (hgrad j)
-  apply Bundle.contMDiffAt_totalSpace.mpr
+    exact ((contMDiffAt_pi_module_iff.mp hc) j).smul (hgrad j)
+  apply Bundle.contMDiffAt_totalSpace_iff.mpr
   refine ⟨hb z, hsum.congr_of_eventuallyEq ?_⟩
   have hD : ∀ᶠ y in 𝓝 z, b y ∈ D.domain :=
     (hb z).continuousAt (D.family.isOpen.mem_nhds D.mem_domain)
@@ -380,7 +382,7 @@ theorem normalBundleInclusion_contMDiff (hEnorm : IsMetricNorm (I := I) g)
   simp only [eM.continuousLinearMapAt_apply_of_mem ℝ hyM]
 
 theorem normalBundleInclusion_isEmbedding (hEnorm : IsMetricNorm (I := I) g)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     let a := normalBundlePrebundle g hEnorm hconv hB
     let _ := a.totalSpaceTopology
     _root_.Topology.IsEmbedding (normalBundleInclusion (I := I) g S) := by
@@ -436,4 +438,4 @@ theorem normalBundleInclusion_isEmbedding (hEnorm : IsMetricNorm (I := I) g)
     { e with continuous_toFun := he, continuous_invFun := he' }
   exact _root_.Topology.IsEmbedding.subtypeVal.comp H.isEmbedding
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

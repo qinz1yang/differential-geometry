@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallSubspaceInclusion
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallSubspaceInclusion
+
+@[expose] public section
 
 /-! # The same relative complex formed using original small chains -/
 

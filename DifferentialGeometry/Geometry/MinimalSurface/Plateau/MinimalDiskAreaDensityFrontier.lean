@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SpanningDiskAreaDensity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensityFrontier
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SpanningDiskAreaDensity
+
+@[expose] public section
 
 noncomputable section
 

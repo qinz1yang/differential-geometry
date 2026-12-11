@@ -1,12 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
-import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Tensor.LinearAlgebra.HyperplaneInterpolation
-import DifferentialGeometry.Tensor.LinearAlgebra.BoundaryBlockDeterminant
-import Mathlib.Analysis.Calculus.FDeriv.Mul
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+public import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDeterminant
+public import DifferentialGeometry.Analysis.LinearAlgebra.HyperplaneInterpolation
+public import DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
+
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology
@@ -14,19 +17,6 @@ open scoped ContDiff Manifold Topology
 namespace Diffeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-private theorem fderiv_apply_tangent_of_eqOn_zeroSection
-    {F : E × ℝ → E × ℝ} {U : Set E} {x : E}
-    (hU : UniqueDiffWithinAt ℝ U x)
-    (hfixed : ∀ y ∈ U, F (y, 0) = (y, 0)) (hx : x ∈ U)
-    (hF : DifferentiableAt ℝ F (x, 0)) (v : E) :
-    fderiv ℝ F (x, 0) (v, 0) = (v, 0) := by
-  have hd := hF.hasFDerivAt.comp (f := fun y : E => (y, (0 : ℝ))) x
-    ((hasFDerivAt_id x).prodMk (hasFDerivAt_const (𝕜 := ℝ) (0 : ℝ) x))
-  have hid := ((hasFDerivAt_id x).prodMk
-    (hasFDerivAt_const (𝕜 := ℝ) (0 : ℝ) x)).hasFDerivWithinAt.congr hfixed (hfixed x hx)
-  exact congrArg (fun L : E →L[ℝ] E × ℝ => L v)
-    (hU.eq hd.hasFDerivWithinAt hid)
 
 private theorem injective_fderiv_collar_interpolation
     {F : E × ℝ → E × ℝ} {U : Set E} {x : E}
@@ -37,8 +27,13 @@ private theorem injective_fderiv_collar_interpolation
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     Function.Injective (fderiv ℝ (fun p => (1 - t) • p + t • F p) (x, 0)) := by
   let B := fderiv ℝ F (x, 0)
-  have htangent (v : E) : B (v, 0) = (v, 0) :=
-    fderiv_apply_tangent_of_eqOn_zeroSection hU hfixed hx hF v
+  have htangent (v : E) : B (v, 0) = (v, 0) := by
+    have hd := hF.hasFDerivAt.comp (f := fun y : E => (y, (0 : ℝ))) x
+      ((hasFDerivAt_id x).prodMk (hasFDerivAt_const (𝕜 := ℝ) (0 : ℝ) x))
+    have hid := ((hasFDerivAt_id x).prodMk
+      (hasFDerivAt_const (𝕜 := ℝ) (0 : ℝ) x)).hasFDerivWithinAt.congr hfixed (hfixed x hx)
+    exact congrArg (fun L : E →L[ℝ] E × ℝ => L v)
+      (hU.eq hd.hasFDerivWithinAt hid)
   have hnormal (v : E × ℝ) : (B v).2 = (B (0, 1)).2 * v.2 := by
     rw [show v = (v.1, 0) + v.2 • (0, (1 : ℝ)) from by ext <;> simp,
       map_add, map_smul, htangent]
@@ -58,7 +53,6 @@ private theorem injective_fderiv_collar_interpolation
       exact (htangent v.1).symm)
     zero_lt_one hpos (by apply LinearMap.ext; intro v; exact (one_mul v.2).symm)
     (by apply LinearMap.ext; intro v; exact hnormal v) ht
-
 
 theorem exists_contDiff_compact_isotopy_eqOn_of_injective_convex_combination_preserving_linear_map
     [FiniteDimensional ℝ E] {F : E → E} {W : Set E}
@@ -107,7 +101,7 @@ theorem exists_contDiff_compact_isotopy_eqOn_of_injective_convex_combination_pre
         rw [hd.fderiv]
         exact hinj _ z.property.2 _ z.property.1
     obtain ⟨φ, hCφ, hφ⟩ :=
-      DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
         hGloc hC hCne (by intro z hz w hw h; rwa [hGcore z hz, hGcore w hw] at h)
     let A := φ.source ∩ (univ ×ˢ W)
     have hA : IsOpen A := φ.open_source.inter (isOpen_univ.prod hW)
@@ -122,7 +116,7 @@ theorem exists_contDiff_compact_isotopy_eqOn_of_injective_convex_combination_pre
       rw [show φ z = z from by rw [hφ]; exact hGcore z hz]
       exact hzA
     obtain ⟨ψ, hψs, _, hψ⟩ :=
-      DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
         (show IsLocalDiffeomorphOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ × E) ∞ φ T from
           fun z => φ.isLocalDiffeomorphAt _ _ _ z.property.1.1)
         hT (hCne.mono hCT) (φ.toPartialEquiv.injOn.mono (fun _ hz => hz.1.1))
@@ -369,10 +363,17 @@ theorem exists_diffeomorph_eqOn_neighborhood_of_fixed_zeroSection
           EqOn G id Lᶜ ∧ EqOn G.symm id Lᶜ := by
   have hpos (x : E) (hx : x ∈ K) : 0 < (fderiv ℝ F (x, 0) (0, 1)).2 := by
     change 0 < ((fderiv ℝ F (x, 0)).toLinearMap (0, 1)).2
+    have htangent (v : E) : fderiv ℝ F (x, 0) (v, 0) = (v, 0) := by
+      have hd := (F.contDiff.differentiable (by simp) (x, 0)).hasFDerivAt.comp
+        (f := fun y : E => (y, (0 : ℝ))) x
+        ((hasFDerivAt_id x).prodMk (hasFDerivAt_const (𝕜 := ℝ) (0 : ℝ) x))
+      have hid := ((hasFDerivAt_id x).prodMk
+        (hasFDerivAt_const (𝕜 := ℝ) (0 : ℝ) x)).hasFDerivWithinAt.congr
+        (fun y hy => hfixed ⟨hy, rfl⟩) (hfixed ⟨hKS hx, rfl⟩)
+      exact congrArg (fun L : E →L[ℝ] E × ℝ => L v)
+        ((hdiff x hx).eq hd.hasFDerivWithinAt hid)
     rw [normal_coefficient_eq_det_of_fixed_zeroSection (fderiv ℝ F (x, 0)).toLinearMap
-      (fun v => fderiv_apply_tangent_of_eqOn_zeroSection (hdiff x hx)
-        (fun y hy => hfixed ⟨hy, rfl⟩) (hKS hx)
-        (F.contDiff.differentiable (by simp) (x, 0)) v)]
+      (fun v => htangent v)]
     exact F.det_fderiv_pos_of_eqOn_compl_isCompact hC hFc (x, 0)
   obtain ⟨V, hV, hKV, _, Φ, _, _, _, htrack, hfix, L, hL, hLO, hsupport⟩ :=
     exists_contDiff_compact_isotopy_eqOn_zeroSection isOpen_univ F.contDiff.contDiffOn

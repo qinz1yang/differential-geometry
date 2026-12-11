@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyEstimate
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeRegularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeightedEnergy
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeRegularity
+
+public section
 
 noncomputable section
 
@@ -9,10 +13,9 @@ open scoped ContDiff ENNReal InnerProductSpace Manifold NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -24,9 +27,9 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 
 theorem exists_uniform_local_weak_second_derivative_norm_le_initial
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -53,7 +56,7 @@ theorem exists_uniform_local_weak_second_derivative_norm_le_initial
     (hηs : tsupport η ⊆ Ω'') {r : ℝ} (hr : 0 < r)
     (hroom : Metric.cthickening r (closure Ω'') ⊆ Ω')
     (φ : C^∞⟮I_hs, M; ℝ⟯)
-    (hφ : ∀ z ∈ Ω, chartDensity (I := I_hs) q α
+    (hφ : ∀ z ∈ Ω, Integration.Measure.Chart.chartDensity (I := I_hs) q α
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)) *
         φ ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)) = 1)
     (hXsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I_hs) ((I_hs).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) ∞
@@ -64,14 +67,14 @@ theorem exists_uniform_local_weak_second_derivative_norm_le_initial
     (hcoer : ∀ t ∈ Icc (0 : ℝ) T, ∀ y ∈ Ω,
       ∀ ξ : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) → ℝ,
       lam * ∑ i, (ξ i) ^ 2 ≤ ∑ i, ∑ j,
-        DifferentialGeometry.Analysis.Laplacian.MetricExtension.invGramOnEuclid (I := I_hs)
+        DifferentialGeometry.Analysis.Elliptic.invGramOnEuclid (I := I_hs)
           (G.metric t) α i j y * ξ i * ξ j)
     {t₀ t₁ : ℝ} (ht₀ : 0 < t₀) (ht₁ : t₁ < T)
     {Ω₀ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ₀ : IsOpen Ω₀) (hηone : ∀ z ∈ Ω₀, η z = 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀
       (f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q))
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q))
       (u : timeL2 (H1ComplDirichlet q) T), IsWeakEvolutionSolution hG hT hreg X a Bx Bv
         (fun t ht => hX t ⟨ht.1, ht.2.le⟩) htrace f₀ u → ∀ i k : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))),
       ∀ H : Lp ℝ 2 (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀)),
@@ -88,7 +91,8 @@ theorem exists_uniform_local_weak_second_derivative_norm_le_initial
     hη hηc hηs hr hroom φ hφ hXsmooth hηb hlam hcoer ht₀ ht₁ hΩ₀ hηone
   let A := ∑ i, ‖dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i‖
   have hA : 0 ≤ A := Finset.sum_nonneg fun _ _ => norm_nonneg _
-  refine ⟨Real.sqrt (K * E) + L * A * Real.sqrt E, by positivity, ?_⟩
+  refine ⟨Real.sqrt (K * E) + L * A * Real.sqrt E,
+    add_nonneg (Real.sqrt_nonneg _) (mul_nonneg (mul_nonneg hL hA) (Real.sqrt_nonneg _)), ?_⟩
   intro f₀ u hu i k H hH
   have hbound := hsecond f₀ u hu i k H hH
   have hunorm := henergy f₀ u hu
@@ -96,22 +100,17 @@ theorem exists_uniform_local_weak_second_derivative_norm_le_initial
     simpa only [TimeSobolev.norm_sq_eq_integral, timeMeasure] using hunorm
   have hAnorm : ‖dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i‖ ≤ A :=
     Finset.single_le_sum (fun _ _ => norm_nonneg _) (Finset.mem_univ i)
-  have hfirst : Real.sqrt (K * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T) ≤
-      Real.sqrt (K * E) * ‖f₀‖ := by
-    have hs := Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left huintegral hK)
-    have heq : Real.sqrt (K * (E * ‖f₀‖ ^ 2)) = Real.sqrt (K * E) * ‖f₀‖ := by
-      rw [← mul_assoc, Real.sqrt_mul (mul_nonneg hK hE), Real.sqrt_sq (norm_nonneg _)]
-    exact hs.trans_eq heq
-  have hsecondnorm : ‖u‖ ≤ Real.sqrt E * ‖f₀‖ := by
-    have hs := Real.sqrt_le_sqrt hunorm
-    rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_mul hE, Real.sqrt_sq (norm_nonneg _)] at hs
   calc
-    ‖H‖ ≤ Real.sqrt (K * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T) +
-        L * ‖dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i‖ * ‖u‖ := hbound
+    ‖H‖ ≤ _ := hbound
     _ ≤ Real.sqrt (K * E) * ‖f₀‖ + L * A * (Real.sqrt E * ‖f₀‖) := by
-      apply add_le_add hfirst
-      exact mul_le_mul (mul_le_mul_of_nonneg_left hAnorm hL) hsecondnorm
-        (norm_nonneg _) (mul_nonneg hL hA)
+      apply add_le_add
+      · exact (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left huintegral hK)).trans_eq
+          (by rw [← mul_assoc, Real.sqrt_mul (mul_nonneg hK hE), Real.sqrt_sq (norm_nonneg _)])
+      · exact mul_le_mul (mul_le_mul_of_nonneg_left hAnorm hL)
+          (by
+            have hs := Real.sqrt_le_sqrt hunorm
+            rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_mul hE, Real.sqrt_sq (norm_nonneg _)] at hs)
+          (norm_nonneg _) (mul_nonneg hL hA)
     _ = _ := by ring
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

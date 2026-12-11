@@ -1,8 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.Analysis.InnerProductSpace.Basic
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
+module
+
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import DifferentialGeometry.Analysis.Integration.PolarAnnulus
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +21,7 @@ private theorem norm_sq_rotation (v w : F) (a b : ℝ) (h : a ^ 2 + b ^ 2 = 1) :
     real_inner_smul_left, real_inner_smul_right, neg_sq]
   linear_combination (‖v‖ ^ 2 + ‖w‖ ^ 2) * h
 
-private theorem hasFDerivAt_complex_polar (p : ℝ × ℝ) :
+theorem hasFDerivAt_complex_polar (p : ℝ × ℝ) :
     HasFDerivAt Complex.polarCoord.symm
       (Complex.equivRealProdCLM.symm.toContinuousLinearMap.comp (fderivPolarCoordSymm p)) p := by
   change HasFDerivAt (Complex.equivRealProdCLM.symm ∘ polarCoord.symm) _ p
@@ -84,7 +89,7 @@ namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-private theorem hasFDerivAt_affine_angle (c d : ℝ) (p : ℝ × ℝ) :
+theorem hasFDerivAt_affine_angle (c d : ℝ) (p : ℝ × ℝ) :
     HasFDerivAt (fun q : ℝ × ℝ => (q.1, c * q.2 + d))
       ((ContinuousLinearMap.fst ℝ ℝ ℝ).prod (c • ContinuousLinearMap.snd ℝ ℝ ℝ)) p := by
   simpa only [Pi.smul_apply, smul_eq_mul] using!
@@ -164,11 +169,6 @@ variable {X F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 private def columnEnergy (g : X → F) (v w x : X) : ℝ :=
   (‖fderiv ℝ g x v‖ ^ 2 + ‖fderiv ℝ g x w‖ ^ 2) / 2
 
-private theorem columnEnergy_nonneg (g : X → F) (v w x : X) :
-    0 ≤ columnEnergy g v w x := by
-  unfold columnEnergy
-  positivity
-
 private theorem columnEnergy_le_of_fderiv_bound (g : X → F) {v w x : X}
     (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) {B : ℝ} (hB : 0 ≤ B)
     (hD : ‖fderiv ℝ g x‖ ≤ B) : columnEnergy g v w x ≤ B ^ 2 := by
@@ -197,7 +197,7 @@ private theorem integrableOn_columnEnergy_of_fderiv_bound
   apply Integrable.mono' (integrable_const (B ^ 2))
     (measurable_columnEnergy g v w).aestronglyMeasurable
   filter_upwards [ae_restrict_mem hs] with x hx
-  rw [Real.norm_eq_abs, abs_of_nonneg (columnEnergy_nonneg g v w x)]
+  rw [Real.norm_eq_abs, abs_of_nonneg (by unfold columnEnergy; positivity)]
   exact columnEnergy_le_of_fderiv_bound g hv hw hB (hD x hx)
 
 private theorem contDiff_normalized_polar :
@@ -263,7 +263,10 @@ theorem integral_annulus_fderiv_energy_le {g : ℂ → F} {L : ℝ≥0}
   let S : Set (ℝ × ℝ) := Icc a R ×ˢ Icc (0 : ℝ) 1
   let C : ℝ := max R (((2 * Real.pi) ^ 2 * a)⁻¹)
   have he : Measurable e := measurable_columnEnergy g 1 Complex.I
-  have he0 (z : ℂ) : 0 ≤ e z := columnEnergy_nonneg g 1 Complex.I z
+  have he0 (z : ℂ) : 0 ≤ e z := by
+    change 0 ≤ columnEnergy g 1 Complex.I z
+    unfold columnEnergy
+    positivity
   have heB (z : ℂ) : e z ≤ (L : ℝ) ^ 2 :=
     columnEnergy_le_of_fderiv_bound g norm_one Complex.norm_I L.coe_nonneg
       (norm_fderiv_le_of_lipschitz ℝ hg)

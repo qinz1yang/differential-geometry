@@ -1,17 +1,17 @@
-import DifferentialGeometry.Geometry.Curvature.UniformSectionalBound
-import DifferentialGeometry.Geometry.Curvature.SectionalHomogeneity
-import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
+module
 
+public import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
 
+public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff BigOperators
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Integral.Connection
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 namespace DifferentialGeometry.Geometry
 
@@ -40,7 +40,7 @@ theorem ricciBoundedBelow_of_orthonormal_sectional_bound
     simp only [map_smul, smul_apply, smul_eq_mul]
     rw [← hs2]
     field_simp
-  obtain ⟨e, hON, hperp⟩ := exists_perp_pos g x v hvpos
+  obtain ⟨e, hON, hperp⟩ := Variation.PerpendicularFrame.exists_perp_pos g x v hvpos
   have hbound (i : Fin (Module.finrank ℝ E - 1)) :
       k * g.inner x v v ≤ metricRm04StandardAt g x (e i) v v (e i) := by
     have heu : g.inner x (e i) u = 0 := by
@@ -70,7 +70,20 @@ theorem ricciBoundedBelow_of_orthonormal_sectional_bound
     _ = _ := by
       apply Finset.sum_congr rfl
       intro i _
-      rw [rm04_eq_inner_riem, g.symm]
+      rw [eq_inner_riem, g.symm]
+
+namespace Curvature
+
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+
+theorem ricciBoundedBelowOn_of_sectionalBoundedBelowAt
+    (g : SmoothRiemannianMetric I M) {S : Set M} {K : ℝ}
+    (hsec : ∀ q ∈ S, SectionalBoundedBelowAt g q K) :
+    ricciBoundedBelowOn g S (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * K) := by
+  intro q hq v
+  exact ricci_lower_of_sectionalBoundedBelowAt g q (hsec q hq) v
+
+end Curvature
 
 theorem HasPositiveSectionalCurvature.exists_positive_ricci_bound [CompactSpace M]
     {g : SmoothRiemannianMetric I M} (hg : HasPositiveSectionalCurvature g)

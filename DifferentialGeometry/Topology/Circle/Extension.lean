@@ -3,21 +3,21 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
-import DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Homeomorph.Ball
+module
+
+public import DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Homeomorph.Ball
+public import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold
 
 namespace Circle
 
-open DifferentialGeometry.Topology.PeriodicCurve
+open DifferentialGeometry.Topology.Embedding
   (exists_compactly_supported_ambient_isotopy_of_increasing_lift) in
 theorem exists_diffeomorph_extension
     (Q : Diffeomorph (𝓡 1) (𝓡 1) Circle Circle ∞) :
@@ -85,6 +85,12 @@ theorem exists_diffeomorph_extension
   · intro hz
     obtain ⟨x, hx⟩ := Q.surjective ⟨z, hz⟩
     exact ⟨x.val, x.property, (hD x).trans (congrArg Subtype.val hx)⟩
+
+theorem contMDiff_zpow_of_abs_eq_one {ε : ℤ} (hε : ε = 1 ∨ ε = -1) :
+    ContMDiff (𝓡 1) (𝓡 1) ∞ (fun z : Circle => z ^ ε) := by
+  rcases hε with rfl | rfl
+  · exact contMDiff_id.congr fun z => zpow_one z
+  · exact (contMDiff_inv (𝓡 1) (n := ∞) (G := Circle)).congr fun z => zpow_neg_one z
 
 end Circle
 

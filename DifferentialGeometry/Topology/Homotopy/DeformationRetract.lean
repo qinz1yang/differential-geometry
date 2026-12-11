@@ -3,11 +3,20 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Homotopy.Basic
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Topology.NhdsWithin
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Topology.NhdsWithin
+public import Mathlib.Tactic.Inclusion.Core.Elab
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Find
+import all Mathlib.Topology.NhdsWithin
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Homotopy
 
@@ -97,7 +106,7 @@ theorem prod_homotopy_apply (r₁ : StrongDeformationRetract A) (r₂ : StrongDe
       (r₁.homotopy (t, x), r₂.homotopy (t, y)) := by
   rfl
 
-def refl (X : Type u) [TopologicalSpace X] : StrongDeformationRetract (Set.univ : Set X) where
+protected def refl (X : Type u) [TopologicalSpace X] : StrongDeformationRetract (Set.univ : Set X) where
   retraction := ⟨fun x => ⟨x, trivial⟩,
     continuous_id.subtype_mk (p := fun x : X => x ∈ Set.univ) (fun x => trivial)⟩
   homotopy := {
@@ -117,7 +126,7 @@ theorem refl_homotopy_apply (t : I) (x : X) :
     (StrongDeformationRetract.refl X).homotopy (t, x) = x := by
   rfl
 
-def congr {A B : Set X} (h : A = B) (r : StrongDeformationRetract A) :
+protected def congr {A B : Set X} (h : A = B) (r : StrongDeformationRetract A) :
     StrongDeformationRetract B := by
   let retraction : C(X, B) := ⟨fun x =>
     ⟨(r.retraction x : X), by simpa [h] using (r.retraction x).2⟩,
@@ -233,7 +242,7 @@ variable {X : Type u} [TopologicalSpace X] {A B : ℕ → Set X}
 
 open Classical in
 noncomputable def exhaustionIndex (B : ℕ → Set X) (x : ⋃ i, B i) : ℕ :=
-  Nat.find (by simpa only [mem_iUnion] using x.2)
+  Nat.find (p := fun n => (x : X) ∈ B n) (by simpa only [mem_iUnion] using x.2)
 
 omit [TopologicalSpace X] in
 open Classical in

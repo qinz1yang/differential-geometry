@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
+
+@[expose] public section
 
 open Set
 
@@ -116,7 +120,7 @@ theorem IsGlueIso.card_image_right (h : IsGlueIso A B φ φ')
 open Classical in
 theorem IsGlueIso.eraseTriangleComplex (h : IsGlueIso A B φ φ')
     {t : Finset E} (ht : t ∈ A.faces) :
-    IsGlueIso (eraseTriangleComplex A t) (eraseTriangleComplex B (t.image φ)) φ φ' := by
+    IsGlueIso (PiecewiseLinear.eraseTriangleComplex A t) (PiecewiseLinear.eraseTriangleComplex B (t.image φ)) φ φ' := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · rintro s ⟨u, hu, hucard, hut, hsu, hs⟩
     have huB := h.image₁ u hu

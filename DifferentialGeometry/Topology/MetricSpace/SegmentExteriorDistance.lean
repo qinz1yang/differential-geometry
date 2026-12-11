@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.MetricSpace.Isometry
+
+public section
 
 set_option autoImplicit false
 

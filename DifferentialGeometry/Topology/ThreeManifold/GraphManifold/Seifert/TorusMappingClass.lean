@@ -1,56 +1,22 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+module
 
-/-!
-# Torus mapping classes: reduction, lifts, fibre-preserving maps
+public import DifferentialGeometry.Topology.Circle.RegularValue
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+public import DifferentialGeometry.Analysis.Convex.Combination
+public import DifferentialGeometry.Topology.Connected.RealLine
 
-Chapter 6, packet K08, lane MC0 of the `TorusMappingClassLinear` programme
-(`docs/geometrization/handoffs/20261004-survey-torus-mapping-class.md`, corrected by review 12).
-
-Common vocabulary: `TDiff` (diffeomorphisms of `Torus`), `torusRefl`, the axes `alphaCircle`,
-`betaCircle`, `heightOnCircle φ z = (φ (z, 1)).2`, and the covering
-`torusCover (x, y) = (exp 2πix, exp 2πiy)`, a surjective local diffeomorphism and an open quotient
-map, with the section `torusSection`.
-
-(1) Reduction. `torusMappingClassLinear_of_isotopic_refl`: if every `φ` with `torusMatrix φ = 1` is
-isotopic to the identity, then `TorusMappingClassLinear` (compose with `L⁻¹`, `L` linear).
-
-(2) Lift dictionary. Every `φ` has a smooth lift `Φ : ℝ² → ℝ²` (`exists_torusLift`); for ANY
-continuous lift the deck translations are the columns of `torusMatrix φ`, in the column/`mulVec`
-convention of `Slope` and `Adapters`: `Φ (p + (m, n)) = Φ p + A (m, n)` (`torusLift_add_int`).
-The matrix is identified by the straight-line homotopy from `Φ` to the linear map `A`, which
-descends to a homotopy from `φ` to `Circle.matrixContinuousMap A`. Lifts are unique up to `ℤ²`
-(`exists_int_of_torusCover_eq`, `eq_of_torusCover_eq`); a lift can be normalised to take a
-prescribed value at a chosen point (`exists_torusLift_apply_eq`); no lift is asked to fix `0`.
-The normalised lift is a global diffeomorphism of `ℝ²` whose inverse lifts `φ.symm`
-(`exists_torusLiftDiffeomorph`): the composite of the two lifts lifts the identity and agrees with
-it at one point.
-
-(3) Isotopies from lifts. `torusFamily` descends a jointly smooth family `G` on `ℝ × ℝ²`, with a
-jointly smooth inverse family `Ginv`, both `ℤ²`-periodic modulo `ℤ²`, to a family of torus
-diffeomorphisms; `isotopicDiffeomorph_of_lift` turns it into `IsotopicDiffeomorph` (the parameter
-ranges over all of `ℝ`, the inverse is jointly smooth by construction).
-
-(4) Easy layer. If `(φ (u, v)).1` does not depend on `v`, then `φ` lifts to
-`(x, y) ↦ (a x, b (x, y))` with `A 0 1 = 0`, `A 0 0, A 1 1 ∈ {±1}`, and `A 0 0 · a' > 0`,
-`A 1 1 · ∂_y b > 0` everywhere: the base map and every fibre map are circle diffeomorphisms, of
-either degree sign (`exists_fibrePreserving_lift`; the signs come from the invertibility of the
-Jacobian of the global lift). The straight lines `(1 - τ) a + τ A₀₀ x` and
-`(1 - τ) b + τ (A₁₀ x + A₁₁ y)`, `τ = cutoff 0 1 t`, keep both signs; their inverses are
-parametrised inverses of one-variable families (`exists_contDiff_inverse_of_sign`). This gives
-`isotopicDiffeomorph_linear_of_fst_eq`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open AnnulusStraightening
 
 abbrev TDiff := Torus ≃ₘ⟮torusModel, torusModel⟯ Torus
 
@@ -62,15 +28,40 @@ def betaCircle (w : Circle) : Torus := (1, w)
 
 def heightOnCircle (φ : TDiff) (z : Circle) : Circle := (φ (alphaCircle z)).2
 
+def IsRegularHeight (φ : TDiff) (s : Circle) : Prop :=
+  ∀ z, heightOnCircle φ z = s → mfderiv (𝓡 1) (𝓡 1) (heightOnCircle φ) z ≠ 0
+
+theorem contMDiff_alphaCircle : ContMDiff (𝓡 1) torusModel ∞ alphaCircle :=
+  contMDiff_id.prodMk contMDiff_const
+
+theorem contMDiff_heightOnCircle (φ : TDiff) :
+    ContMDiff (𝓡 1) (𝓡 1) ∞ (heightOnCircle φ) :=
+  contMDiff_snd.comp (φ.contMDiff.comp contMDiff_alphaCircle)
+
+private theorem exists_isRegularHeight_mem (φ : TDiff) {U : Set Circle} (hU : IsOpen U)
+    (hne : U.Nonempty) : ∃ s ∈ U, IsRegularHeight φ s :=
+  circle_exists_regular_mem (contMDiff_heightOnCircle φ) hU hne
+
+theorem exists_isRegularHeight (φ : TDiff) : ∃ s : Circle, IsRegularHeight φ s := by
+  obtain ⟨s, -, hs⟩ := exists_isRegularHeight_mem φ isOpen_univ univ_nonempty
+  exact ⟨s, hs⟩
+
+theorem IsRegularHeight.finite {φ : TDiff} {s : Circle} (hs : IsRegularHeight φ s) :
+    {z | heightOnCircle φ z = s}.Finite :=
+  circle_finite_fiber_of_regular (contMDiff_heightOnCircle φ) hs
+
 theorem torusMappingClassLinear_of_isotopic_refl
-    (h : ∀ φ : TDiff, torusMatrix φ = 1 → IsotopicDiffeomorph φ torusRefl) :
+    (h : ∀ φ : TDiff, DehnFilling.torusMatrix φ = 1 → IsotopicDiffeomorph φ torusRefl) :
     TorusMappingClassLinear := by
   intro φ
   set L := linearTorusDiffeomorph (torusUnit φ)
-  have hL : torusMatrix L.symm * torusMatrix φ = 1 := by
+  have hL : DehnFilling.torusMatrix L.symm * DehnFilling.torusMatrix φ = 1 := by
     have hu : torusUnit L = torusUnit φ := torusUnit_linearTorusDiffeomorph _
-    have h1 : torusMatrix L.symm = ((torusUnit L)⁻¹ : GL (Fin 2) ℤ) := rfl
-    rw [h1, hu, ← val_torusUnit φ, ← Units.val_mul, inv_mul_cancel, Units.val_one]
+    have h1 : DehnFilling.torusMatrix L.symm = ((torusUnit L)⁻¹ : GL (Fin 2) ℤ) := rfl
+    have hval : (torusUnit φ : Matrix (Fin 2) (Fin 2) ℤ) = DehnFilling.torusMatrix φ :=
+      Units.val_mk (DehnFilling.torusMatrix φ) (DehnFilling.torusMatrix φ.symm)
+        (torusUnit φ).val_inv (torusUnit φ).inv_val
+    rw [h1, hu, ← hval, ← Units.val_mul, inv_mul_cancel, Units.val_one]
   obtain ⟨F, hF, hF', h0, h1⟩ := h (φ.trans L.symm) (by rw [torusMatrix_trans]; exact hL)
   refine ⟨fun t => (F t).trans L, L.contMDiff.comp hF, hF'.comp
     (contMDiff_fst.prodMk (L.symm.contMDiff.comp contMDiff_snd)), ?_, ?_⟩
@@ -78,6 +69,18 @@ theorem torusMappingClassLinear_of_isotopic_refl
     rw [h0]; exact Diffeomorph.ext fun x => L.apply_symm_apply (φ x)
   · change (F 1).trans L = L
     rw [h1]; exact Diffeomorph.ext fun x => rfl
+
+theorem isotopicDiffeomorph_trans_of_refl (φ : TDiff) {Q : TDiff}
+    (hQ : IsotopicDiffeomorph torusRefl Q) : IsotopicDiffeomorph φ (φ.trans Q) := by
+  obtain ⟨F, hF, hF', h0, h1⟩ := hQ
+  refine ⟨fun t => φ.trans (F t), hF.comp (contMDiff_fst.prodMk (φ.contMDiff.comp contMDiff_snd)),
+    φ.symm.contMDiff.comp hF', ?_, ?_⟩
+  · refine Diffeomorph.ext fun x => ?_
+    change F 0 (φ x) = φ x
+    rw [h0]
+    rfl
+  · change φ.trans (F 1) = φ.trans Q
+    rw [h1]
 
 def torusCover (p : ℝ × ℝ) : Torus :=
   (Circle.exp (2 * Real.pi * p.1), Circle.exp (2 * Real.pi * p.2))
@@ -105,11 +108,11 @@ theorem torusCover_surjective : Function.Surjective torusCover := by
   obtain ⟨b, rfl⟩ := cexp_surjective v
   exact ⟨(a, b), torusCover_eq (a, b)⟩
 
-theorem torusCover_zero : torusCover 0 = torusBase := by
+theorem torusCover_zero : torusCover 0 = DehnFilling.torusBase := by
   rw [torusCover_eq]
   exact Prod.ext cexp_zero cexp_zero
 
-def planeModelEquiv : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (ℝ × ℝ) where
+private def planeModelEquiv : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (ℝ × ℝ) where
   toEquiv := Equiv.refl _
   contMDiff_toFun := contDiff_fst.contMDiff.prodMk contDiff_snd.contMDiff
   contMDiff_invFun := contMDiff_fst.prodMk_space contMDiff_snd
@@ -138,7 +141,7 @@ theorem linearTorusMap_torusCover (A : Matrix (Fin 2) (Fin 2) ℤ) (p : ℝ × �
     rw [mul_left_comm _ ((A _ _ : ℤ) : ℝ), mul_left_comm _ ((A _ _ : ℤ) : ℝ),
       Circle.exp_intCast_mul, Circle.exp_intCast_mul]
 
-theorem exists_int_of_torusCover_eq {A : Type*} [TopologicalSpace A] [PreconnectedSpace A]
+private theorem exists_int_of_torusCover_eq {A : Type*} [TopologicalSpace A] [PreconnectedSpace A]
     {F F' : A → ℝ × ℝ} (hF : Continuous F) (hF' : Continuous F')
     (h : ∀ a, torusCover (F' a) = torusCover (F a)) (a₀ : A) :
     ∃ m n : ℤ, ∀ a, F' a = ((F a).1 + m, (F a).2 + n) := by
@@ -157,25 +160,26 @@ def torusSection (z : Torus) : ℝ × ℝ := (rep z.1, rep z.2)
 theorem torusCover_torusSection (z : Torus) : torusCover (torusSection z) = z := by
   rw [torusCover_eq, torusSection, cexp_rep, cexp_rep]
 
-theorem exists_torusSection_torusCover (p : ℝ × ℝ) :
+private theorem exists_torusSection_torusCover (p : ℝ × ℝ) :
     ∃ m n : ℤ, torusSection (torusCover p) = (p.1 + m, p.2 + n) :=
   torusCover_eq_torusCover_iff.mp (torusCover_torusSection (torusCover p))
 
 theorem isOpenQuotientMap_torusCover : IsOpenQuotientMap torusCover :=
-  ⟨torusCover_surjective, continuous_torusCover, isLocalDiffeomorph_torusCover.isOpenMap⟩
+  ⟨torusCover_surjective, continuous_torusCover,
+    isLocalDiffeomorph_torusCover.isLocalHomeomorph.isOpenMap⟩
 
 section Lift
 
 variable {φ : TDiff} {Φ : ℝ × ℝ → ℝ × ℝ}
 
-theorem exists_torusLift_shift (hΦ : Continuous Φ)
+private theorem exists_torusLift_shift (hΦ : Continuous Φ)
     (hlift : ∀ p, φ (torusCover p) = torusCover (Φ p)) (m n : ℤ) :
     ∃ a b : ℤ, ∀ p : ℝ × ℝ, Φ (p.1 + m, p.2 + n) = ((Φ p).1 + a, (Φ p).2 + b) :=
   exists_int_of_torusCover_eq hΦ
     (hΦ.comp ((continuous_fst.add continuous_const).prodMk (continuous_snd.add continuous_const)))
     (fun p => by rw [← hlift, ← hlift, torusCover_add_int]) 0
 
-theorem exists_matrix_torusLift (hΦ : Continuous Φ)
+private theorem exists_matrix_torusLift (hΦ : Continuous Φ)
     (hlift : ∀ p, φ (torusCover p) = torusCover (Φ p)) :
     ∃ A : Matrix (Fin 2) (Fin 2) ℤ, ∀ (p : ℝ × ℝ) (m n : ℤ),
       Φ (p.1 + m, p.2 + n) =
@@ -218,7 +222,7 @@ theorem torusMatrix_eq_of_torusLift (hΦ : Continuous Φ)
       Φ (p.1 + m, p.2 + n) =
         ((Φ p).1 + ((A 0 0 * m + A 0 1 * n : ℤ) : ℝ),
           (Φ p).2 + ((A 1 0 * m + A 1 1 * n : ℤ) : ℝ))) :
-    torusMatrix φ = A := by
+    DehnFilling.torusMatrix φ = A := by
   let lin : ℝ × ℝ → ℝ × ℝ := fun p => (A 0 0 * p.1 + A 0 1 * p.2, A 1 0 * p.1 + A 1 1 * p.2)
   let G : unitInterval × (ℝ × ℝ) → Torus := fun q =>
     torusCover ((1 - (q.1 : ℝ)) * (Φ q.2).1 + q.1 * (lin q.2).1,
@@ -249,7 +253,7 @@ theorem torusMatrix_eq_of_torusLift (hΦ : Continuous Φ)
       IsOpenQuotientMap.id.prodMap isOpenQuotientMap_torusCover
     rw [← hq.continuous_comp_iff, hHG]
     exact hGc
-  have hF : torusAut ⟨φ, φ.continuous⟩ = torusAut (Circle.matrixContinuousMap A) :=
+  have hF : DehnFilling.torusAut ⟨φ, φ.continuous⟩ = DehnFilling.torusAut (Circle.matrixContinuousMap A) :=
     torusAut_eq_of_homotopy
       { toFun := H
         continuous_toFun := hHc
@@ -261,14 +265,14 @@ theorem torusMatrix_eq_of_torusLift (hΦ : Continuous Φ)
           change G (1, torusSection z) = linearTorusMap A z
           simp only [G, Set.Icc.coe_one, sub_self, zero_mul, one_mul, zero_add]
           rw [← torusCover_torusSection z, linearTorusMap_torusCover, torusCover_torusSection] }
-  rw [torusMatrix, torusMapMatrix, hF, ← torusMapMatrix, torusMapMatrix_matrixContinuousMap]
+  rw [DehnFilling.torusMatrix, DehnFilling.torusMapMatrix, hF, ← DehnFilling.torusMapMatrix, torusMapMatrix_matrixContinuousMap]
 
 theorem torusLift_add_int (hΦ : Continuous Φ)
     (hlift : ∀ p, φ (torusCover p) = torusCover (Φ p)) (p : ℝ × ℝ) (m n : ℤ) :
     (Φ (p.1 + m, p.2 + n)).1 =
-        (Φ p).1 + ((torusMatrix φ 0 0 * m + torusMatrix φ 0 1 * n : ℤ) : ℝ) ∧
+        (Φ p).1 + ((DehnFilling.torusMatrix φ 0 0 * m + DehnFilling.torusMatrix φ 0 1 * n : ℤ) : ℝ) ∧
       (Φ (p.1 + m, p.2 + n)).2 =
-        (Φ p).2 + ((torusMatrix φ 1 0 * m + torusMatrix φ 1 1 * n : ℤ) : ℝ) := by
+        (Φ p).2 + ((DehnFilling.torusMatrix φ 1 0 * m + DehnFilling.torusMatrix φ 1 1 * n : ℤ) : ℝ) := by
   obtain ⟨A, hA⟩ := exists_matrix_torusLift hΦ hlift
   rw [torusMatrix_eq_of_torusLift hΦ hlift A hA, hA p m n]
   exact ⟨rfl, rfl⟩
@@ -280,9 +284,9 @@ theorem exists_torusLift (φ : TDiff) :
       (∀ p, φ (torusCover p) = torusCover (Φ p)) ∧
       ∀ (p : ℝ × ℝ) (m n : ℤ),
         (Φ (p.1 + m, p.2 + n)).1 =
-          (Φ p).1 + ((torusMatrix φ 0 0 * m + torusMatrix φ 0 1 * n : ℤ) : ℝ) ∧
+          (Φ p).1 + ((DehnFilling.torusMatrix φ 0 0 * m + DehnFilling.torusMatrix φ 0 1 * n : ℤ) : ℝ) ∧
         (Φ (p.1 + m, p.2 + n)).2 =
-          (Φ p).2 + ((torusMatrix φ 1 0 * m + torusMatrix φ 1 1 * n : ℤ) : ℝ) := by
+          (Φ p).2 + ((DehnFilling.torusMatrix φ 1 0 * m + DehnFilling.torusMatrix φ 1 1 * n : ℤ) : ℝ) := by
   have hf : ContMDiff 𝓘(ℝ, ℝ × ℝ) torusModel ∞ (fun p => φ (torusCover p)) :=
     φ.contMDiff.comp contMDiff_torusCover
   obtain ⟨F₁, hF₁, h₁⟩ := exists_contDiff_cexp_lift (contMDiff_fst.comp hf)
@@ -310,7 +314,7 @@ theorem eq_of_torusCover_eq {A : Type*} [TopologicalSpace A] [PreconnectedSpace 
   funext a
   rw [hmn a, hm, hn, add_zero, add_zero]
 
-theorem exists_torusLift_apply_eq (φ : TDiff) {p₀ q₀ : ℝ × ℝ}
+private theorem exists_torusLift_apply_eq (φ : TDiff) {p₀ q₀ : ℝ × ℝ}
     (h₀ : φ (torusCover p₀) = torusCover q₀) :
     ∃ Φ : ℝ × ℝ → ℝ × ℝ, ContDiff ℝ ∞ Φ ∧ Φ p₀ = q₀ ∧
       ∀ p, φ (torusCover p) = torusCover (Φ p) := by
@@ -329,9 +333,9 @@ theorem exists_torusLiftDiffeomorph (φ : TDiff) {p₀ q₀ : ℝ × ℝ}
       (∀ p, φ.symm (torusCover p) = torusCover (Φ.symm p)) ∧
       ∀ (p : ℝ × ℝ) (m n : ℤ),
         (Φ (p.1 + m, p.2 + n)).1 =
-          (Φ p).1 + ((torusMatrix φ 0 0 * m + torusMatrix φ 0 1 * n : ℤ) : ℝ) ∧
+          (Φ p).1 + ((DehnFilling.torusMatrix φ 0 0 * m + DehnFilling.torusMatrix φ 0 1 * n : ℤ) : ℝ) ∧
         (Φ (p.1 + m, p.2 + n)).2 =
-          (Φ p).2 + ((torusMatrix φ 1 0 * m + torusMatrix φ 1 1 * n : ℤ) : ℝ) := by
+          (Φ p).2 + ((DehnFilling.torusMatrix φ 1 0 * m + DehnFilling.torusMatrix φ 1 1 * n : ℤ) : ℝ) := by
   obtain ⟨Φ, hΦ, hΦ₀, hΦl⟩ := exists_torusLift_apply_eq φ h₀
   have h₀' : φ.symm (torusCover q₀) = torusCover p₀ := by
     rw [← h₀, Diffeomorph.symm_apply_apply]
@@ -353,18 +357,18 @@ theorem exists_torusLiftDiffeomorph (φ : TDiff) {p₀ q₀ : ℝ × ℝ}
       contMDiff_invFun := hΨ.contMDiff }
   exact ⟨D, hΦ₀, hΦl, hΨl, torusLift_add_int hΦ.continuous hΦl⟩
 
-def timeCover (q : ℝ × (ℝ × ℝ)) : ℝ × Torus := (q.1, torusCover q.2)
+private def timeCover (q : ℝ × (ℝ × ℝ)) : ℝ × Torus := (q.1, torusCover q.2)
 
-theorem isLocalDiffeomorph_timeCover :
+private theorem isLocalDiffeomorph_timeCover :
     IsLocalDiffeomorph (𝓘(ℝ).prod 𝓘(ℝ, ℝ × ℝ)) (𝓘(ℝ).prod torusModel) ∞ timeCover :=
   (Diffeomorph.refl 𝓘(ℝ) ℝ ∞).isLocalDiffeomorph.prodMap isLocalDiffeomorph_torusCover
 
-theorem timeCover_surjective : Function.Surjective timeCover := by
+private theorem timeCover_surjective : Function.Surjective timeCover := by
   rintro ⟨t, z⟩
   obtain ⟨p, rfl⟩ := torusCover_surjective z
   exact ⟨(t, p), rfl⟩
 
-theorem contMDiff_of_contDiff_timeCover {G : ℝ × (ℝ × ℝ) → ℝ × ℝ} (hG : ContDiff ℝ ∞ G)
+private theorem contMDiff_of_contDiff_timeCover {G : ℝ × (ℝ × ℝ) → ℝ × ℝ} (hG : ContDiff ℝ ∞ G)
     {f : ℝ × Torus → Torus} (hf : ∀ q, f (timeCover q) = torusCover (G q)) :
     ContMDiff (𝓘(ℝ).prod torusModel) torusModel ∞ f := by
   refine isLocalDiffeomorph_timeCover.contMDiff_of_comp_of_surjective timeCover_surjective ?_
@@ -435,78 +439,18 @@ end Family
 
 section EasyLayer
 
-theorem pos_or_neg_of_forall_ne_zero {X : Type*} [TopologicalSpace X] [PreconnectedSpace X]
-    {f : X → ℝ} (hf : Continuous f) (h : ∀ x, f x ≠ 0) : (∀ x, 0 < f x) ∨ ∀ x, f x < 0 := by
-  by_contra hc
-  push Not at hc
-  obtain ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ := hc
-  obtain ⟨c, -, hc⟩ := isPreconnected_univ.intermediate_value (mem_univ a) (mem_univ b)
-    hf.continuousOn ⟨ha, hb⟩
-  exact h c hc
-
-theorem bijective_of_hasDerivAt_sign {f f' : ℝ → ℝ} {ε : ℤ} (hε : ε = 1 ∨ ε = -1)
-    (hf : ∀ x, HasDerivAt f (f' x) x) (hpos : ∀ x, 0 < (ε : ℝ) * f' x)
-    (hper : ∀ x (n : ℤ), f (x + n) = f x + ε * n) : Function.Bijective f := by
-  have hε2 : (ε : ℝ) * ε = 1 := by rcases hε with rfl | rfl <;> norm_num
-  have hg : Function.Bijective (fun x => (ε : ℝ) * f x) := by
-    refine bijective_of_deriv_pos_of_add_int (fun x => ?_) (fun x n => ?_)
-    · rw [((hf x).const_mul (ε : ℝ)).deriv]
-      exact hpos x
-    · rw [hper, mul_add, ← mul_assoc, hε2, one_mul]
-  have hmul : Function.Bijective (fun y : ℝ => (ε : ℝ) * y) := by
-    refine ⟨fun y y' h => ?_, fun y => ⟨ε * y, by simp only [← mul_assoc, hε2, one_mul]⟩⟩
-    have := congrArg (fun z => (ε : ℝ) * z) h
-    simpa only [← mul_assoc, hε2, one_mul] using this
-  have hcomp : f = (fun y : ℝ => (ε : ℝ) * y) ∘ (fun x => (ε : ℝ) * f x) := by
-    funext x
-    simp only [Function.comp, ← mul_assoc, hε2, one_mul]
-  rw [hcomp]
-  exact hmul.comp hg
-
-theorem hasDerivAt_comp_prodMk {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {h : E × ℝ → ℝ} (hh : Differentiable ℝ h) (p : E) (x : ℝ) :
-    HasDerivAt (fun y => h (p, y)) (fderiv ℝ h (p, x) (0, 1)) x :=
-  (hh (p, x)).hasFDerivAt.comp_hasDerivAt x ((hasDerivAt_const x p).prodMk (hasDerivAt_id x))
-
-theorem exists_contDiff_inverse_of_sign {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [CompleteSpace E] {h h' : E × ℝ → ℝ} (hh : ContDiff ℝ ∞ h) {ε : ℤ} (hε : ε = 1 ∨ ε = -1)
-    (hd : ∀ p x, HasDerivAt (fun y => h (p, y)) (h' (p, x)) x)
-    (hpos : ∀ p x, 0 < (ε : ℝ) * h' (p, x))
-    (hper : ∀ p x (n : ℤ), h (p, x + n) = h (p, x) + ε * n) :
-    ∃ R : E × ℝ → ℝ, ContDiff ℝ ∞ R ∧ (∀ p x, R (p, h (p, x)) = x) ∧
-      ∀ p y, h (p, R (p, y)) = y := by
-  obtain ⟨R, hR, h1, h2⟩ := DifferentialGeometry.Analysis.exists_contDiffOn_inverse_of_bijective
-    (h := h) (V := univ) isOpen_univ hh.contDiffOn
-    (fun p _ => bijective_of_hasDerivAt_sign hε (hd p) (fun x => hpos p x) (hper p))
-    (fun p _ x => by
-      rw [(hasDerivAt_comp_prodMk (hh.differentiable (by simp)) p x).unique (hd p x)]
-      intro h0
-      have := hpos p x
-      rw [h0, mul_zero] at this
-      exact lt_irrefl _ this)
-  refine ⟨R, ?_, fun p x => h1 p (mem_univ p) x, fun p y => h2 p (mem_univ p) y⟩
-  rw [← contDiffOn_univ]
-  simpa only [univ_prod_univ] using hR
-
-theorem pos_convex_add {s X : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (hX : 0 < X) :
-    0 < (1 - s) * X + s := by
-  rcases eq_or_lt_of_le hs1 with h | h
-  · rw [h]
-    norm_num
-  · nlinarith [mul_pos (sub_pos.mpr h) hX]
-
-theorem exists_fibrePreserving_lift (φ : TDiff)
+private theorem exists_fibrePreserving_lift (φ : TDiff)
     (hφ : ∀ u v v' : Circle, (φ (u, v)).1 = (φ (u, v')).1) :
     ∃ (a : ℝ → ℝ) (b : ℝ × ℝ → ℝ), ContDiff ℝ ∞ a ∧ ContDiff ℝ ∞ b ∧
       (∀ p, φ (torusCover p) = torusCover (a p.1, b p)) ∧
-      torusMatrix φ 0 1 = 0 ∧
-      (torusMatrix φ 0 0 = 1 ∨ torusMatrix φ 0 0 = -1) ∧
-      (torusMatrix φ 1 1 = 1 ∨ torusMatrix φ 1 1 = -1) ∧
-      (∀ x, 0 < (torusMatrix φ 0 0 : ℝ) * deriv a x) ∧
-      (∀ x y, 0 < (torusMatrix φ 1 1 : ℝ) * deriv (fun y => b (x, y)) y) ∧
-      (∀ x (m : ℤ), a (x + m) = a x + torusMatrix φ 0 0 * m) ∧
+      DehnFilling.torusMatrix φ 0 1 = 0 ∧
+      (DehnFilling.torusMatrix φ 0 0 = 1 ∨ DehnFilling.torusMatrix φ 0 0 = -1) ∧
+      (DehnFilling.torusMatrix φ 1 1 = 1 ∨ DehnFilling.torusMatrix φ 1 1 = -1) ∧
+      (∀ x, 0 < (DehnFilling.torusMatrix φ 0 0 : ℝ) * deriv a x) ∧
+      (∀ x y, 0 < (DehnFilling.torusMatrix φ 1 1 : ℝ) * deriv (fun y => b (x, y)) y) ∧
+      (∀ x (m : ℤ), a (x + m) = a x + DehnFilling.torusMatrix φ 0 0 * m) ∧
       ∀ (p : ℝ × ℝ) (m n : ℤ),
-        b (p.1 + m, p.2 + n) = b p + (torusMatrix φ 1 0 * m + torusMatrix φ 1 1 * n) := by
+        b (p.1 + m, p.2 + n) = b p + (DehnFilling.torusMatrix φ 1 0 * m + DehnFilling.torusMatrix φ 1 1 * n) := by
   obtain ⟨Φ, -, hlift, -, hdeck⟩ := exists_torusLiftDiffeomorph φ (p₀ := 0)
     (torusCover_torusSection (φ (torusCover 0))).symm
   have hΦ : ContDiff ℝ ∞ Φ := contMDiff_iff_contDiff.mp Φ.contMDiff
@@ -536,28 +480,28 @@ theorem exists_fibrePreserving_lift (φ : TDiff)
       linarith
     rw [hn y, hn0, add_zero]
   have hb' (p : ℝ × ℝ) : (Φ p).2 = b p := by rw [hb_def]
-  have hA01 : torusMatrix φ 0 1 = 0 := by
+  have hA01 : DehnFilling.torusMatrix φ 0 1 = 0 := by
     have h := (hdeck (0, 0) 0 1).1
     simp only [Int.cast_zero, Int.cast_one, add_zero, zero_add, hP, mul_zero, mul_one,
       left_eq_add, Int.cast_eq_zero] at h
     exact h
-  have hdet : torusMatrix φ 0 0 * torusMatrix φ 1 1 = 1 ∨
-      torusMatrix φ 0 0 * torusMatrix φ 1 1 = -1 := by
-    have h := torusMatrix_det φ
+  have hdet : DehnFilling.torusMatrix φ 0 0 * DehnFilling.torusMatrix φ 1 1 = 1 ∨
+      DehnFilling.torusMatrix φ 0 0 * DehnFilling.torusMatrix φ 1 1 = -1 := by
+    have h := DifferentialGeometry.Topology.FundamentalGroup.torusMatrix_det φ
     rwa [Matrix.det_fin_two, hA01, zero_mul, sub_zero] at h
-  have hunit : IsUnit (torusMatrix φ 0 0 * torusMatrix φ 1 1) := Int.isUnit_iff.mpr hdet
-  have hA00 : torusMatrix φ 0 0 = 1 ∨ torusMatrix φ 0 0 = -1 :=
+  have hunit : IsUnit (DehnFilling.torusMatrix φ 0 0 * DehnFilling.torusMatrix φ 1 1) := Int.isUnit_iff.mpr hdet
+  have hA00 : DehnFilling.torusMatrix φ 0 0 = 1 ∨ DehnFilling.torusMatrix φ 0 0 = -1 :=
     Int.isUnit_iff.mp (isUnit_of_mul_isUnit_left hunit)
-  have hA11 : torusMatrix φ 1 1 = 1 ∨ torusMatrix φ 1 1 = -1 :=
+  have hA11 : DehnFilling.torusMatrix φ 1 1 = 1 ∨ DehnFilling.torusMatrix φ 1 1 = -1 :=
     Int.isUnit_iff.mp (isUnit_of_mul_isUnit_right hunit)
-  have hpa (x : ℝ) (m : ℤ) : a (x + m) = a x + torusMatrix φ 0 0 * m := by
+  have hpa (x : ℝ) (m : ℤ) : a (x + m) = a x + DehnFilling.torusMatrix φ 0 0 * m := by
     have h := (hdeck (x, 0) m 0).1
     simp only [Int.cast_zero, add_zero, hP, mul_zero, hA01] at h
     rw [h]
     push_cast
     ring
   have hpb (p : ℝ × ℝ) (m n : ℤ) :
-      b (p.1 + m, p.2 + n) = b p + (torusMatrix φ 1 0 * m + torusMatrix φ 1 1 * n) := by
+      b (p.1 + m, p.2 + n) = b p + (DehnFilling.torusMatrix φ 1 0 * m + DehnFilling.torusMatrix φ 1 1 * n) := by
     have h := (hdeck p m n).2
     rw [hb', hb'] at h
     rw [h]
@@ -621,13 +565,13 @@ theorem exists_fibrePreserving_lift (φ : TDiff)
         fun p => (fderiv ℝ Φ p (0, 1)).2 := funext fun p => hsb p.1 p.2
     rw [h]
     exact ((hΦ.continuous_fderiv (by simp)).clm_apply continuous_const).snd
-  have hsa : ∀ x, 0 < (torusMatrix φ 0 0 : ℝ) * deriv a x := by
+  have hsa : ∀ x, 0 < (DehnFilling.torusMatrix φ 0 0 : ℝ) * deriv a x := by
     have h1 := hpa 0 1
     simp only [Int.cast_one, zero_add, mul_one] at h1
-    rcases pos_or_neg_of_forall_ne_zero hda (fun x => (hne x 0).2) with hpos | hneg
+    rcases _root_.DifferentialGeometry.Topology.pos_or_neg_of_continuous_ne_zero hda (fun x => (hne x 0).2) with hpos | hneg
     · have h2 := strictMono_of_deriv_pos hpos (show (0 : ℝ) < 1 by norm_num)
       rw [h1] at h2
-      have hA : torusMatrix φ 0 0 = 1 := by
+      have hA : DehnFilling.torusMatrix φ 0 0 = 1 := by
         rcases hA00 with h | h
         · exact h
         · rw [h] at h2
@@ -637,7 +581,7 @@ theorem exists_fibrePreserving_lift (φ : TDiff)
       exact hpos x
     · have h2 := strictAnti_of_deriv_neg hneg (show (0 : ℝ) < 1 by norm_num)
       rw [h1] at h2
-      have hA : torusMatrix φ 0 0 = -1 := by
+      have hA : DehnFilling.torusMatrix φ 0 0 = -1 := by
         rcases hA00 with h | h
         · rw [h] at h2
           norm_num at h2
@@ -645,15 +589,15 @@ theorem exists_fibrePreserving_lift (φ : TDiff)
       intro x
       rw [hA, Int.cast_neg, Int.cast_one, neg_one_mul, neg_pos]
       exact hneg x
-  have hsb' : ∀ x y, 0 < (torusMatrix φ 1 1 : ℝ) * deriv (fun y => b (x, y)) y := by
+  have hsb' : ∀ x y, 0 < (DehnFilling.torusMatrix φ 1 1 : ℝ) * deriv (fun y => b (x, y)) y := by
     have h1 := hpb (0, 0) 0 1
     simp only [Int.cast_zero, Int.cast_one, add_zero, zero_add, mul_zero, mul_one] at h1
-    rcases pos_or_neg_of_forall_ne_zero hdb (fun p => (hne p.1 p.2).1) with hpos | hneg
+    rcases _root_.DifferentialGeometry.Topology.pos_or_neg_of_continuous_ne_zero hdb (fun p => (hne p.1 p.2).1) with hpos | hneg
     · have h2 := strictMono_of_deriv_pos (f := fun y => b (0, y)) (fun y => hpos (0, y))
         (show (0 : ℝ) < 1 by norm_num)
       simp only at h2
       rw [h1] at h2
-      have hA : torusMatrix φ 1 1 = 1 := by
+      have hA : DehnFilling.torusMatrix φ 1 1 = 1 := by
         rcases hA11 with h | h
         · exact h
         · rw [h] at h2
@@ -665,7 +609,7 @@ theorem exists_fibrePreserving_lift (φ : TDiff)
         (show (0 : ℝ) < 1 by norm_num)
       simp only at h2
       rw [h1] at h2
-      have hA : torusMatrix φ 1 1 = -1 := by
+      have hA : DehnFilling.torusMatrix φ 1 1 = -1 := by
         rcases hA11 with h | h
         · rw [h] at h2
           norm_num at h2
@@ -684,20 +628,20 @@ theorem isotopicDiffeomorph_linear_of_fst_eq (φ : TDiff)
   have hτ : ContDiff ℝ ∞ (cutoff 0 1) := contDiff_cutoff 0 1
   have hτ0 : cutoff 0 1 0 = 0 := cutoff_of_le zero_lt_one le_rfl
   have hτ1 : cutoff 0 1 1 = 1 := cutoff_of_ge zero_lt_one le_rfl
-  have hsq₁ : (torusMatrix φ 0 0 : ℝ) * torusMatrix φ 0 0 = 1 := by
+  have hsq₁ : (DehnFilling.torusMatrix φ 0 0 : ℝ) * DehnFilling.torusMatrix φ 0 0 = 1 := by
     rcases hA00 with h | h <;> rw [h] <;> norm_num
-  have hsq₂ : (torusMatrix φ 1 1 : ℝ) * torusMatrix φ 1 1 = 1 := by
+  have hsq₂ : (DehnFilling.torusMatrix φ 1 1 : ℝ) * DehnFilling.torusMatrix φ 1 1 = 1 := by
     rcases hA11 with h | h <;> rw [h] <;> norm_num
-  have hpb' (x y : ℝ) (n : ℤ) : b (x, y + n) = b (x, y) + torusMatrix φ 1 1 * n := by
+  have hpb' (x y : ℝ) (n : ℤ) : b (x, y + n) = b (x, y) + DehnFilling.torusMatrix φ 1 1 * n := by
     have h := hpb (x, y) 0 n
     simp only [Int.cast_zero, add_zero, mul_zero, zero_add] at h
     exact h
   obtain ⟨g₁, hg₁⟩ : ∃ g : ℝ × ℝ → ℝ,
-      g = fun q => (1 - cutoff 0 1 q.1) * a q.2 + cutoff 0 1 q.1 * (torusMatrix φ 0 0 * q.2) :=
+      g = fun q => (1 - cutoff 0 1 q.1) * a q.2 + cutoff 0 1 q.1 * (DehnFilling.torusMatrix φ 0 0 * q.2) :=
     ⟨_, rfl⟩
   obtain ⟨g₂, hg₂⟩ : ∃ g : (ℝ × ℝ) × ℝ → ℝ,
       g = fun q => (1 - cutoff 0 1 q.1.1) * b (q.1.2, q.2) +
-        cutoff 0 1 q.1.1 * (torusMatrix φ 1 0 * q.1.2 + torusMatrix φ 1 1 * q.2) := ⟨_, rfl⟩
+        cutoff 0 1 q.1.1 * (DehnFilling.torusMatrix φ 1 0 * q.1.2 + DehnFilling.torusMatrix φ 1 1 * q.2) := ⟨_, rfl⟩
   have hg₁c : ContDiff ℝ ∞ g₁ := by
     rw [hg₁]
     exact ((contDiff_const.sub (hτ.comp contDiff_fst)).mul (ha.comp contDiff_snd)).add
@@ -709,67 +653,105 @@ theorem isotopicDiffeomorph_linear_of_fst_eq (φ : TDiff)
       ((hτ.comp contDiff_fst.fst).mul ((contDiff_const.mul contDiff_fst.snd).add
         (contDiff_const.mul contDiff_snd)))
   have hd₁ (q : ℝ) (x : ℝ) : HasDerivAt (fun y => g₁ (q, y))
-      ((1 - cutoff 0 1 q) * deriv a x + cutoff 0 1 q * torusMatrix φ 0 0) x := by
+      ((1 - cutoff 0 1 q) * deriv a x + cutoff 0 1 q * DehnFilling.torusMatrix φ 0 0) x := by
     rw [hg₁]
     have h := ((((ha.differentiable (by simp)) x).hasDerivAt).const_mul (1 - cutoff 0 1 q)).add
-      (((hasDerivAt_id x).const_mul (torusMatrix φ 0 0 : ℝ)).const_mul (cutoff 0 1 q))
+      (((hasDerivAt_id x).const_mul (DehnFilling.torusMatrix φ 0 0 : ℝ)).const_mul (cutoff 0 1 q))
     exact h.congr_deriv (by simp)
   have hd₂ (q : ℝ × ℝ) (y : ℝ) : HasDerivAt (fun y => g₂ (q, y))
       ((1 - cutoff 0 1 q.1) * deriv (fun y => b (q.2, y)) y +
-        cutoff 0 1 q.1 * torusMatrix φ 1 1) y := by
+        cutoff 0 1 q.1 * DehnFilling.torusMatrix φ 1 1) y := by
     rw [hg₂]
     have hby : HasDerivAt (fun y => b (q.2, y)) (deriv (fun y => b (q.2, y)) y) y :=
       ((hb.comp (contDiff_const.prodMk contDiff_id)).differentiable (by simp) y).hasDerivAt
     have h := (hby.const_mul (1 - cutoff 0 1 q.1)).add
-      (((hasDerivAt_const y ((torusMatrix φ 1 0 : ℝ) * q.2)).add
-        ((hasDerivAt_id y).const_mul (torusMatrix φ 1 1 : ℝ))).const_mul (cutoff 0 1 q.1))
+      (((hasDerivAt_const y ((DehnFilling.torusMatrix φ 1 0 : ℝ) * q.2)).add
+        ((hasDerivAt_id y).const_mul (DehnFilling.torusMatrix φ 1 1 : ℝ))).const_mul (cutoff 0 1 q.1))
     exact h.congr_deriv (by simp)
-  have hpos₁ (q : ℝ) (x : ℝ) : 0 < (torusMatrix φ 0 0 : ℝ) *
+  have hpos₁ (q : ℝ) (x : ℝ) : 0 < (DehnFilling.torusMatrix φ 0 0 : ℝ) *
       ((fun q : ℝ × ℝ => (1 - cutoff 0 1 q.1) * deriv a q.2 + cutoff 0 1 q.1 *
-        torusMatrix φ 0 0) (q, x)) := by
-    have h := pos_convex_add (cutoff_nonneg 0 1 q) (cutoff_le_one 0 1 q) (hsa x)
-    have he : (torusMatrix φ 0 0 : ℝ) * ((1 - cutoff 0 1 q) * deriv a x +
-        cutoff 0 1 q * torusMatrix φ 0 0) =
-        (1 - cutoff 0 1 q) * ((torusMatrix φ 0 0 : ℝ) * deriv a x) +
-          cutoff 0 1 q * ((torusMatrix φ 0 0 : ℝ) * torusMatrix φ 0 0) := by ring
+        DehnFilling.torusMatrix φ 0 0) (q, x)) := by
+    have h := _root_.DifferentialGeometry.Analysis.pos_convex_add (cutoff_nonneg 0 1 q) (cutoff_le_one 0 1 q) (hsa x)
+    have he : (DehnFilling.torusMatrix φ 0 0 : ℝ) * ((1 - cutoff 0 1 q) * deriv a x +
+        cutoff 0 1 q * DehnFilling.torusMatrix φ 0 0) =
+        (1 - cutoff 0 1 q) * ((DehnFilling.torusMatrix φ 0 0 : ℝ) * deriv a x) +
+          cutoff 0 1 q * ((DehnFilling.torusMatrix φ 0 0 : ℝ) * DehnFilling.torusMatrix φ 0 0) := by ring
     simp only
     rw [he, hsq₁, mul_one]
     exact h
-  have hpos₂ (q : ℝ × ℝ) (y : ℝ) : 0 < (torusMatrix φ 1 1 : ℝ) *
+  have hpos₂ (q : ℝ × ℝ) (y : ℝ) : 0 < (DehnFilling.torusMatrix φ 1 1 : ℝ) *
       ((fun q : (ℝ × ℝ) × ℝ => (1 - cutoff 0 1 q.1.1) * deriv (fun y => b (q.1.2, y)) q.2 +
-        cutoff 0 1 q.1.1 * torusMatrix φ 1 1) (q, y)) := by
-    have h := pos_convex_add (cutoff_nonneg 0 1 q.1) (cutoff_le_one 0 1 q.1) (hsb q.2 y)
-    have he : (torusMatrix φ 1 1 : ℝ) * ((1 - cutoff 0 1 q.1) * deriv (fun y => b (q.2, y)) y +
-        cutoff 0 1 q.1 * torusMatrix φ 1 1) =
-        (1 - cutoff 0 1 q.1) * ((torusMatrix φ 1 1 : ℝ) * deriv (fun y => b (q.2, y)) y) +
-          cutoff 0 1 q.1 * ((torusMatrix φ 1 1 : ℝ) * torusMatrix φ 1 1) := by ring
+        cutoff 0 1 q.1.1 * DehnFilling.torusMatrix φ 1 1) (q, y)) := by
+    have h := _root_.DifferentialGeometry.Analysis.pos_convex_add (cutoff_nonneg 0 1 q.1) (cutoff_le_one 0 1 q.1) (hsb q.2 y)
+    have he : (DehnFilling.torusMatrix φ 1 1 : ℝ) * ((1 - cutoff 0 1 q.1) * deriv (fun y => b (q.2, y)) y +
+        cutoff 0 1 q.1 * DehnFilling.torusMatrix φ 1 1) =
+        (1 - cutoff 0 1 q.1) * ((DehnFilling.torusMatrix φ 1 1 : ℝ) * deriv (fun y => b (q.2, y)) y) +
+          cutoff 0 1 q.1 * ((DehnFilling.torusMatrix φ 1 1 : ℝ) * DehnFilling.torusMatrix φ 1 1) := by ring
     simp only
     rw [he, hsq₂, mul_one]
     exact h
-  have hper₁ (q : ℝ) (x : ℝ) (n : ℤ) : g₁ (q, x + n) = g₁ (q, x) + torusMatrix φ 0 0 * n := by
+  have hper₁ (q : ℝ) (x : ℝ) (n : ℤ) : g₁ (q, x + n) = g₁ (q, x) + DehnFilling.torusMatrix φ 0 0 * n := by
     rw [hg₁]
     simp only
     rw [hpa]
     ring
   have hper₂ (q : ℝ × ℝ) (y : ℝ) (n : ℤ) :
-      g₂ (q, y + n) = g₂ (q, y) + torusMatrix φ 1 1 * n := by
+      g₂ (q, y + n) = g₂ (q, y) + DehnFilling.torusMatrix φ 1 1 * n := by
     rw [hg₂]
     simp only
     rw [hpb']
     ring
   have hshift₂ (t x y : ℝ) (m n : ℤ) : g₂ ((t, x + m), y + n) =
-      g₂ ((t, x), y) + ((torusMatrix φ 1 0 * m + torusMatrix φ 1 1 * n : ℤ) : ℝ) := by
+      g₂ ((t, x), y) + ((DehnFilling.torusMatrix φ 1 0 * m + DehnFilling.torusMatrix φ 1 1 * n : ℤ) : ℝ) := by
     rw [hg₂]
     simp only
     rw [show ((x + m, y + n) : ℝ × ℝ) = ((x, y).1 + m, (x, y).2 + n) from rfl, hpb]
     push_cast
     ring
-  obtain ⟨R₁, hR₁, hR₁l, hR₁r⟩ := exists_contDiff_inverse_of_sign (E := ℝ)
-    (h' := fun q : ℝ × ℝ => (1 - cutoff 0 1 q.1) * deriv a q.2 + cutoff 0 1 q.1 *
-      torusMatrix φ 0 0) hg₁c hA00 (fun q x => hd₁ q x) hpos₁ hper₁
-  obtain ⟨R₂, hR₂, hR₂l, hR₂r⟩ := exists_contDiff_inverse_of_sign (E := ℝ × ℝ)
-    (h' := fun q : (ℝ × ℝ) × ℝ => (1 - cutoff 0 1 q.1.1) * deriv (fun y => b (q.1.2, y)) q.2 +
-      cutoff 0 1 q.1.1 * torusMatrix φ 1 1) hg₂c hA11 (fun q y => hd₂ q y) hpos₂ hper₂
+  obtain ⟨e₁, -, he₁, hval₁⟩ :=
+    _root_.DifferentialGeometry.Analysis.exists_contDiff_equiv_prodMk_of_fiber_sign
+      (E := ℝ) (h := g₁)
+      (h' := fun q : ℝ × ℝ => (1 - cutoff 0 1 q.1) * deriv a q.2 + cutoff 0 1 q.1 *
+        DehnFilling.torusMatrix φ 0 0) hg₁c hA00 (fun q x => hd₁ q x) hpos₁ hper₁
+  let R₁ : ℝ × ℝ → ℝ := fun q => (e₁.symm q).2
+  have hR₁ : ContDiff ℝ ∞ R₁ := he₁.snd
+  have hR₁l : ∀ p x, R₁ (p, g₁ (p, x)) = x := by
+    intro p x
+    have h1 := hval₁ p x
+    rw [← h1]
+    exact congrArg Prod.snd (e₁.symm_apply_apply (p, x))
+  have hR₁r : ∀ p y, g₁ (p, R₁ (p, y)) = y := by
+    intro p y
+    have h3 : e₁ (e₁.symm (p, y)) = (p, y) := e₁.apply_symm_apply (p, y)
+    have h2 := congrArg Prod.snd (hval₁ (e₁.symm (p, y)).1 (e₁.symm (p, y)).2)
+    rw [h3] at h2
+    have hfirst : (e₁.symm (p, y)).1 = p := by
+      rw [← congrArg Prod.fst (hval₁ (e₁.symm (p, y)).1 (e₁.symm (p, y)).2)]
+      exact congrArg Prod.fst h3
+    rw [hfirst] at h2
+    exact h2.symm
+  obtain ⟨e₂, -, he₂, hval₂⟩ :=
+    _root_.DifferentialGeometry.Analysis.exists_contDiff_equiv_prodMk_of_fiber_sign
+      (E := ℝ × ℝ) (h := g₂)
+      (h' := fun q : (ℝ × ℝ) × ℝ => (1 - cutoff 0 1 q.1.1) * deriv (fun y => b (q.1.2, y)) q.2 +
+        cutoff 0 1 q.1.1 * DehnFilling.torusMatrix φ 1 1) hg₂c hA11 (fun q y => hd₂ q y) hpos₂ hper₂
+  let R₂ : (ℝ × ℝ) × ℝ → ℝ := fun q => (e₂.symm q).2
+  have hR₂ : ContDiff ℝ ∞ R₂ := he₂.snd
+  have hR₂l : ∀ p x, R₂ (p, g₂ (p, x)) = x := by
+    intro p x
+    have h1 := hval₂ p x
+    rw [← h1]
+    exact congrArg Prod.snd (e₂.symm_apply_apply (p, x))
+  have hR₂r : ∀ p y, g₂ (p, R₂ (p, y)) = y := by
+    intro p y
+    have h3 : e₂ (e₂.symm (p, y)) = (p, y) := e₂.apply_symm_apply (p, y)
+    have h2 := congrArg Prod.snd (hval₂ (e₂.symm (p, y)).1 (e₂.symm (p, y)).2)
+    rw [h3] at h2
+    have hfirst : (e₂.symm (p, y)).1 = p := by
+      rw [← congrArg Prod.fst (hval₂ (e₂.symm (p, y)).1 (e₂.symm (p, y)).2)]
+      exact congrArg Prod.fst h3
+    rw [hfirst] at h2
+    exact h2.symm
   let G : ℝ × (ℝ × ℝ) → ℝ × ℝ := fun q => (g₁ (q.1, q.2.1), g₂ ((q.1, q.2.1), q.2.2))
   let Ginv : ℝ × (ℝ × ℝ) → ℝ × ℝ := fun q =>
     (R₁ (q.1, q.2.1), R₂ ((q.1, R₁ (q.1, q.2.1)), q.2.2))
@@ -785,8 +767,8 @@ theorem isotopicDiffeomorph_linear_of_fst_eq (φ : TDiff)
   have hright (t : ℝ) (p : ℝ × ℝ) : G (t, Ginv (t, p)) = p := by
     simp only [G, Ginv, hR₁r, hR₂r]
   have hGshift (t : ℝ) (p : ℝ × ℝ) (m n : ℤ) : G (t, (p.1 + m, p.2 + n)) =
-      ((G (t, p)).1 + ((torusMatrix φ 0 0 * m : ℤ) : ℝ),
-        (G (t, p)).2 + ((torusMatrix φ 1 0 * m + torusMatrix φ 1 1 * n : ℤ) : ℝ)) := by
+      ((G (t, p)).1 + ((DehnFilling.torusMatrix φ 0 0 * m : ℤ) : ℝ),
+        (G (t, p)).2 + ((DehnFilling.torusMatrix φ 1 0 * m + DehnFilling.torusMatrix φ 1 1 * n : ℤ) : ℝ)) := by
     simp only [G]
     rw [hper₁, hshift₂]
     push_cast
@@ -799,9 +781,9 @@ theorem isotopicDiffeomorph_linear_of_fst_eq (φ : TDiff)
   have hperinv (t : ℝ) (p : ℝ × ℝ) (m n : ℤ) :
       torusCover (Ginv (t, (p.1 + m, p.2 + n))) = torusCover (Ginv (t, p)) := by
     have h : Ginv (t, (p.1 + m, p.2 + n)) =
-        ((Ginv (t, p)).1 + ((torusMatrix φ 0 0 * m : ℤ) : ℝ),
-          (Ginv (t, p)).2 + ((torusMatrix φ 1 1 *
-            (n - torusMatrix φ 1 0 * (torusMatrix φ 0 0 * m)) : ℤ) : ℝ)) := by
+        ((Ginv (t, p)).1 + ((DehnFilling.torusMatrix φ 0 0 * m : ℤ) : ℝ),
+          (Ginv (t, p)).2 + ((DehnFilling.torusMatrix φ 1 1 *
+            (n - DehnFilling.torusMatrix φ 1 0 * (DehnFilling.torusMatrix φ 0 0 * m)) : ℤ) : ℝ)) := by
       refine hGinj t ?_
       rw [hright, hGshift, hright]
       refine Prod.ext ?_ ?_
@@ -810,18 +792,18 @@ theorem isotopicDiffeomorph_linear_of_fst_eq (φ : TDiff)
         linear_combination (-(m : ℝ)) * hsq₁
       · simp only
         push_cast
-        linear_combination (-((n : ℝ) - (torusMatrix φ 1 0 : ℝ) *
-          ((torusMatrix φ 0 0 : ℝ) * m))) * hsq₂
+        linear_combination (-((n : ℝ) - (DehnFilling.torusMatrix φ 1 0 : ℝ) *
+          ((DehnFilling.torusMatrix φ 0 0 : ℝ) * m))) * hsq₂
     rw [h, torusCover_add_int]
   refine isotopicDiffeomorph_of_lift hG hGinv hleft hright hper hperinv (fun p => ?_)
     (fun p => ?_)
   · rw [hlift]
     simp only [G, hg₁, hg₂, hτ0, sub_zero, one_mul, zero_mul, add_zero]
-  · change linearTorusMap (torusMatrix φ) (torusCover p) = _
+  · change linearTorusMap (DehnFilling.torusMatrix φ) (torusCover p) = _
     rw [linearTorusMap_torusCover]
     simp only [G, hg₁, hg₂, hτ1, sub_self, zero_mul, one_mul, zero_add, hA01, Int.cast_zero,
       add_zero]
 
 end EasyLayer
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

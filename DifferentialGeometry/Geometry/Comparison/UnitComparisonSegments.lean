@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Comparison.PairedPacketDimension
-import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
-import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
+module
+
+public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
+public import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
+public import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric Real
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 
@@ -44,7 +48,7 @@ private theorem exists_injOn_dist_ball_at_segment_interior_of_unit_comparison_an
     rw [hab]
     exact comparisonAngleNegCurvature_add (by norm_num)
       (by rw [hpa]; linarith) (by rw [hpb]; linarith)
-  have hp : PairedComparisonPacket (δ/2) {σ p} a b := by
+  have hp : PairedAngleComparison (δ/2) {σ p} a b := by
     constructor
     · intro z hz i
       have hz' : z = σ p := mem_singleton_iff.mp hz
@@ -119,4 +123,4 @@ theorem isOpen_segment_image_of_unit_comparison_and_dimH_le_one
     rw [hempty, image_empty]
     exact isOpen_empty
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaAnnulus
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaComponent
-import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
-import DifferentialGeometry.Topology.LoopSpace.RegularContractible
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaComponent
+public import DifferentialGeometry.Topology.LoopSpace.RegularContractible
+public import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
 
+@[expose] public section
 
 noncomputable section
 
@@ -17,13 +18,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M]
 
-
-
 def regularContractibleToLipschitz (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : regularContractibleLoop E M) : lipschitzContractibleLoop g :=
   ⟨regularContractibleLoopInclusion γ, regularLoop_riemannian_lipschitz g γ.val⟩
-
-
 
 def regularLeastArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : regularContractibleLoop E M) : ℝ :=

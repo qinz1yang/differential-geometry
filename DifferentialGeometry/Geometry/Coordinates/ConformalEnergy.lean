@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
-import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+module
+
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
+public import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+
+public section
 
 noncomputable section
 open Set Filter Bundle Manifold InnerProductSpace
@@ -42,7 +46,7 @@ private theorem exists_compact_coordinateMetric_bounds (g : SmoothRiemannianMetr
     hc (fun x hx v hv => coordinateMetric_pos g Φ (hKs hx) hv)
   have hcq : ContinuousOn (fun p : E × E => pullbackMetricCoefficients g Φ p.1 p.2 p.2)
       (K ×ˢ Metric.closedBall (0 : E) 1) :=
-    ((hc.comp continuousOn_fst (fun _ hp => hp.1)).clm_apply continuousOn_snd).clm_apply
+    ((hc.comp continuousOn_fst Set.mapsTo_fst_prod).clm_apply continuousOn_snd).clm_apply
       continuousOn_snd
   obtain ⟨C, hC⟩ := (hK.prod (isCompact_closedBall (0 : E) 1)).exists_bound_of_continuousOn hcq
   refine ⟨m, max m C, hm, le_max_left _ _, fun x hx v => ⟨hml x hx v, ?_⟩⟩
@@ -74,19 +78,6 @@ private theorem exists_local_coordinateMetric_bounds (g : SmoothRiemannianMetric
     (Metric.closedBall_subset_ball (by linarith : δ / 2 < δ)).trans hsub
   obtain ⟨m, A, hm, hmA, hb⟩ := exists_compact_coordinateMetric_bounds g Φ (isCompact_closedBall _ _) hs
   exact ⟨δ / 2, m, A, half_pos hδ, hm, hmA, hs, hb⟩
-
-omit [FiniteDimensional ℝ E] in
-private theorem norm_sq_add_le_transverse_of_conformal
-    (B : E →L[ℝ] E →L[ℝ] ℝ) (hB : LinearMap.IsPosSemidef B.toBilinForm)
-    {m A : ℝ} (hm : 0 < m) (hlo : ∀ v : E, m * ‖v‖ ^ 2 ≤ B v v)
-    (hhi : ∀ v : E, B v v ≤ A * ‖v‖ ^ 2)
-    {u v : E} (ho : B u v = 0) (he : B u u = B v v) (t : E) (a b : ℝ) :
-    ‖u‖ ^ 2 + ‖v‖ ^ 2 ≤ (2 * A / m) * (‖u - a • t‖ ^ 2 + ‖v - b • t‖ ^ 2) := by
-  have hb := hB.apply_self_le_sum_sub_smul_of_orthogonal ho he t a b
-  change B u u ≤ B (u - a • t) (u - a • t) + B (v - b • t) (v - b • t) at hb
-  rw [div_mul_eq_mul_div]
-  apply (le_div_iff₀ hm).mpr
-  nlinarith [hlo u, hlo v, hhi (u - a • t), hhi (v - b • t)]
 
 omit [FiniteDimensional ℝ E] in
 private theorem coordinateMetric_fderiv (g : SmoothRiemannianMetric I M)
@@ -129,7 +120,8 @@ theorem exists_transverse_coordinate_energy_bound (g : SmoothRiemannianMetric I 
       pullbackMetricCoefficients g Φ (X z) (fderiv ℝ X z Complex.I) (fderiv ℝ X z Complex.I) := by
     rw [coordinateMetric_fderiv g Φ hU hz, coordinateMetric_fderiv g Φ hU hz]
     exact he
-  have hbound := norm_sq_add_le_transverse_of_conformal (pullbackMetricCoefficients g Φ (X z))
+  have hbound := DifferentialGeometry.Analysis.InnerProductSpace.norm_sq_add_le_transverse_of_conformal
+    (pullbackMetricCoefficients g Φ (X z))
     (coordinateMetric_posSemidef g Φ (X z)) hm
     (fun v => (hb (X z) hball v).1) (fun v => (hb (X z) hball v).2) ho' he' t
     (l (fderiv ℝ X z 1)) (l (fderiv ℝ X z Complex.I))

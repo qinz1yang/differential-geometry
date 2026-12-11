@@ -1,23 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionJoin
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.CarrierIntegrability
+module
 
-noncomputable section
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.CarrierIntegrability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionJoin
+
+public section
+
+section
 open Set Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology Interval
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_lRegularizedAction_join_lt_on_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a c b : ℝ) (hac : a < c) (hcb : c < b)
     (α β : ℝ → M)
     (hα : ContMDiffOn 𝓘(ℝ, ℝ) I 1 α (Icc a c))
@@ -29,7 +32,7 @@ theorem exists_lRegularizedAction_join_lt_on_carrier
       lRegularizedAction S T γ a b <
         lRegularizedAction S T α a c + lRegularizedAction S T β c b + ε := by
   obtain ⟨η, m, t, p, u, hhead, htail, htmono, hta, htb, _, hsrc, hrep⟩ :=
-    exists_chartH1_join (I := I) a c b hac hcb α β hα hβ hnode
+    DifferentialGeometry.Analysis.Parabolic.TimeSobolev.exists_chartH1_join (I := I) a c b hac hcb α β hα hβ hnode
   obtain ⟨δ, hδ, hδa, hδb, hlimit⟩ :=
     exists_lRegAction_c1_approx_on_carrier S hMet hSc T a b t htmono hta htb
       p η u hsrc hrep hback
@@ -61,9 +64,9 @@ theorem exists_lRegularizedAction_join_lt_on_carrier
   simpa only [haction] using hn
 
 theorem exists_lRegularizedAction_join_lt_on_carrier_of_contMDiff
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a c b : ℝ) (hac : a ≤ c) (hcb : c ≤ b)
     (α β : ℝ → M) (hα : ContMDiff 𝓘(ℝ, ℝ) I 1 α) (hβ : ContMDiff 𝓘(ℝ, ℝ) I 1 β)
     (hnode : α c = β c)
@@ -85,27 +88,26 @@ theorem exists_lRegularizedAction_join_lt_on_carrier_of_contMDiff
   exact exists_lRegularizedAction_join_lt_on_carrier S hMet hSc T a c b hac hcb
     α β hα.contMDiffOn hβ.contMDiffOn hnode hback hε
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
-noncomputable section
+section
 open Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_lRegularizedAction_finite_join_lt_on_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S) (T : ℝ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D) (T : ℝ)
     (n : ℕ) (hn : 0 < n) (t : ℕ → ℝ) (β : ℕ → ℝ → M)
     (ht : ∀ k < n, t k ≤ t (k + 1))
     (hβ : ∀ k < n, ContMDiff 𝓘(ℝ, ℝ) I 1 (β k))
@@ -149,4 +151,4 @@ theorem exists_lRegularizedAction_finite_join_lt_on_carrier
     · rw [Finset.sum_range_succ]
       linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

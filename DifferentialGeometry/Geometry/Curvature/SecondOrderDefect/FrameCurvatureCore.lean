@@ -1,18 +1,20 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.FrozenFrameTrace
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
+module
 
-open DifferentialGeometry.TensorMetric
+public import DifferentialGeometry.Geometry.Connection.Laplacian.FrozenFrameTrace
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.OffDiagonalCurvatureCore
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq
     riemannianFiberNormSq_sum_le_card_mul)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
@@ -20,11 +22,8 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -34,14 +33,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 theorem frame_offDiag_curvature_sum_fiberNormSq_le
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M)
     (a : Fin (Module.finrank ℝ E)) :
@@ -94,7 +91,7 @@ theorem frame_offDiag_curvature_sum_fiberNormSq_le
         rw [hcard, hconst_sum]
     _ = (Module.finrank ℝ E : ℝ) ^ 2 * Cx * rS := by ring
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 theorem exists_frame_offDiag_curvature_sum_fiberNormSq_bound
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M)
     (a : Fin (Module.finrank ℝ E)) :
@@ -122,16 +119,17 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem frozenFrameTrace_eq_rawTensorConnLap_fixedFrame
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x y : M) :
-    frozenFrameTrace (I := I) g r s T x y =
+    Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y =
       rawTensorConnLapFixedFrame (I := I) g r s (smoothOrthoFrame (I := I) g x) T y := by
-  rw [frozenFrameTrace_def, rawTensorConnLap_fixedFrame_def]
+  rw [Connection.Laplacian.frozenFrameTrace_def, rawTensorConnLap_fixedFrame_def]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [tensorSecondCovDeriv_def]
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem frozenFrameTrace_eq_rawTensorConnLap_of_mem_neighborhood
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)
@@ -139,14 +137,14 @@ theorem frozenFrameTrace_eq_rawTensorConnLap_of_mem_neighborhood
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y (T y)))
     (x : M) {y : M} (hy : y ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) x) :
-    frozenFrameTrace (I := I) g r s T x y = rawTensorConnLap (I := I) g r s T y := by
+    Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y = rawTensorConnLap (I := I) g r s T y := by
   rw [frozenFrameTrace_eq_rawTensorConnLap_fixedFrame]
   exact (rawTensorConnLap_eq_fixedFrame_of_orthonormal (I := I) g r s T hT_total
     (B := smoothOrthoFrame (I := I) g x)
     (fun i => smoothOrthoFrame_smooth (I := I) g x i) y
     (fun i j => smoothOrthoFrame_orthonormal (I := I) g x hy i j)).symm
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem rawTensorConnLap_eventuallyEq_frozenFrameTrace
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)
@@ -155,7 +153,7 @@ theorem rawTensorConnLap_eventuallyEq_frozenFrameTrace
         (E := fun z : M => TensorRSSpace r s I z) y (T y)))
     (x : M) :
     ∀ᶠ y in 𝓝 x, rawTensorConnLap (I := I) g r s T y =
-      frozenFrameTrace (I := I) g r s T x y := by
+      Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y := by
   filter_upwards [smoothOrthoFrameNeighborhood_mem_nhds (I := I) (M := M) x] with y hy
   exact (frozenFrameTrace_eq_rawTensorConnLap_of_mem_neighborhood (I := I) g r s T hT_total x hy).symm
 

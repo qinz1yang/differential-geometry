@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBoundaryTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
-import DifferentialGeometry.Topology.PiecewiseLinear.DisplacedArcConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.JoinTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBoundaryTrace
+
+public section
 
 open Set Topology Metric
 
@@ -105,7 +109,7 @@ theorem IsPLBall.exists_isPLBall_neighborhood_with_arc_traces
     apply hr.trans
     apply interior_maximal _ isOpen_ball
     rw [hKspace]
-    exact hTP.trans (openSimplex_subset_convexHull T)
+    exact hTP.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T)
   let H := ⋃ i, q i '' stdSimplexBoundary 1
   have hH : IsClosed H := isClosed_iUnion_of_finite (fun i =>
     (hq i).isPLSphere_image_stdSimplexBoundary.isPolyhedron.isClosed)
@@ -174,7 +178,7 @@ theorem IsPLBall.exists_isPLBall_neighborhood_with_arc_traces
     · exact hi' (derivedNeighborhoodCell_space_eq_closedStar R (hLR hs) ▸ hxs)
     · have hcent : s.centroid ℝ id ∈ D :=
         hLD ▸ L.convexHull_subset_space hs (s.centroid_mem_convexHull (L.nonempty_of_mem_faces hs))
-      exact (hi' (mem_closedStar_self _ hc) hcent).elim
+      exact (hi' (mem_closedStar_of_singleton_mem _ hc) hcent).elim
   have hDN : D ⊆ interior N.space := by
     intro x hx
     apply mem_interior_iff_mem_nhds.mpr

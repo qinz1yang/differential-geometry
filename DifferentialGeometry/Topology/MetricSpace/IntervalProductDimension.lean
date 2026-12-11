@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.MetricSpace.PositiveHausdorffCover
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Algebra.Order.Floor.Semiring
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import DifferentialGeometry.Topology.MetricSpace.PositiveHausdorffCover
+
+public section
 
 set_option autoImplicit false
 
@@ -62,12 +66,12 @@ private theorem interval_prod_null_of_positive_covers
     calc
       (∑' a, ediam (V k a) ^ (s + 1)) ≤
           ∑' a : Σ i : ℕ, Fin (N k i), (ENNReal.ofReal (r k a.1)) ^ (s + 1) :=
-        ENNReal.tsum_le_tsum fun a => ENNReal.rpow_le_rpow (hVdiam k a) (by linarith)
+        tsum_le_tsum fun a => ENNReal.rpow_le_rpow (hVdiam k a) (by linarith)
       _ = ∑' i, (N k i : ℝ≥0∞) * (ENNReal.ofReal (r k i)) ^ (s + 1) := by
-        rw [ENNReal.tsum_sigma']
+        rw [tsum_sigma']
         simp only [tsum_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       _ ≤ ∑' i, ENNReal.ofReal (B + 1) * (ENNReal.ofReal (r k i)) ^ s := by
-        apply ENNReal.tsum_le_tsum
+        apply tsum_le_tsum
         intro i
         calc
           (N k i : ℝ≥0∞) * (ENNReal.ofReal (r k i)) ^ (s + 1) =

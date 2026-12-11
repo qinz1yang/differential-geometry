@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.Product
-import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
+public import DifferentialGeometry.Geometry.Connection.Product
+
+public section
 
 noncomputable section
 
@@ -8,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -44,21 +48,6 @@ private theorem mdifferentiableWithinAt_tangentBundle_prod {γ : ℝ → M} {γ'
     (Set.subset_univ s)
   exact hcomp.congr (fun u _ => rfl) rfl
 
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℝ F] [IsManifold I' ∞ N] in
-private theorem derivWithin_pair {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    {Y' : Type*} [NormedAddCommGroup Y'] [NormedSpace ℝ Y']
-    (f : ℝ → Y) (g : ℝ → Y') {s : Set ℝ} {x : ℝ}
-    (hf : DifferentiableWithinAt ℝ f s x) (hg : DifferentiableWithinAt ℝ g s x) :
-    derivWithin (fun u => (f u, g u)) s x = (derivWithin f s x, derivWithin g s x) := by
-  simp only [derivWithin]
-  by_cases hU : UniqueDiffWithinAt ℝ s x
-  · rw [hf.fderivWithin_prodMk hg hU, ContinuousLinearMap.prod_apply]
-  · rw [fderivWithin_zero_of_not_uniqueDiffWithinAt hU,
-      fderivWithin_zero_of_not_uniqueDiffWithinAt hU,
-      fderivWithin_zero_of_not_uniqueDiffWithinAt hU]
-    rfl
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem mfderivWithin_zero_of_not_uniqueDiffWithinAt
     {γ : ℝ → M} {s : Set ℝ} {x : ℝ} (h : ¬ UniqueDiffWithinAt ℝ s x) :
@@ -93,9 +82,9 @@ theorem derivAlongWithin_prod [T2Space M] [T2Space N]
       (fun u => (⟨γ u, Z u⟩ : TangentBundle I M)) s x)
     (hZ' : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I'.tangent
       (fun u => (⟨γ' u, Z' u⟩ : TangentBundle I' N)) s x) :
-    (LeviCivita (g.prod g')).derivAlongWithin (fun u => (γ u, γ' u))
+    (leviCivitaConnection (g.prod g')).derivAlongWithin (fun u => (γ u, γ' u))
         (fun u => (Z u, Z' u)) s x =
-      ((LeviCivita g).derivAlongWithin γ Z s x, (LeviCivita g').derivAlongWithin γ' Z' s x) := by
+      ((leviCivitaConnection g).derivAlongWithin γ Z s x, (leviCivitaConnection g').derivAlongWithin γ' Z' s x) := by
   have hpair := mdifferentiableWithinAt_tangentBundle_prod hZ hZ'
   have hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ s x := by
     have h := (mdifferentiableWithinAt_totalSpace (IB := I) (IM := 𝓘(ℝ, ℝ))
@@ -149,30 +138,42 @@ theorem derivAlongWithin_prod [T2Space M] [T2Space N]
           (trivializationAt F (TangentSpace I') (γ' x)).continuousLinearMapAt ℝ (γ' u) (Z' u))
           s x) := by
     rw [hφ.derivWithin_eq hw]
-    exact derivWithin_pair _ _
-      (CovariantDerivative.hasDerivWithinAt_coord (LeviCivita g)
+    have hf : DifferentiableWithinAt ℝ
+        (fun u => (trivializationAt E (TangentSpace I) (γ x)).continuousLinearMapAt ℝ (γ u) (Z u))
+        s x :=
+      (CovariantDerivative.hasDerivWithinAt_coord (leviCivitaConnection g)
         (trivializationAt E (TangentSpace I) (γ x)) hp₁ hZ).differentiableWithinAt
-      (CovariantDerivative.hasDerivWithinAt_coord (LeviCivita g')
+    have hg : DifferentiableWithinAt ℝ
+        (fun u => (trivializationAt F (TangentSpace I') (γ' x)).continuousLinearMapAt ℝ (γ' u) (Z' u))
+        s x :=
+      (CovariantDerivative.hasDerivWithinAt_coord (leviCivitaConnection g')
         (trivializationAt F (TangentSpace I') (γ' x)) hp₂ hZ').differentiableWithinAt
-  have hB : (LeviCivita (g.prod g')).connectionForm
+    simp only [derivWithin]
+    by_cases hU : UniqueDiffWithinAt ℝ s x
+    · rw [hf.fderivWithin_prodMk hg hU, ContinuousLinearMap.prod_apply]
+    · rw [fderivWithin_zero_of_not_uniqueDiffWithinAt hU,
+        fderivWithin_zero_of_not_uniqueDiffWithinAt hU,
+        fderivWithin_zero_of_not_uniqueDiffWithinAt hU]
+      rfl
+  have hB : (leviCivitaConnection (g.prod g')).connectionForm
         (trivializationAt (E × F) (TangentSpace (I.prod I')) (γ x, γ' x)) (γ x, γ' x)
         (mfderivWithin 𝓘(ℝ, ℝ) (I.prod I') (fun u => (γ u, γ' u)) s x
           ((NormedSpace.fromTangentSpace x).symm 1))
         ((trivializationAt (E × F) (TangentSpace (I.prod I')) (γ x, γ' x)).continuousLinearMapAt
           ℝ (γ x, γ' x) (Z x, Z' x)) =
-      ((LeviCivita g).connectionForm (trivializationAt E (TangentSpace I) (γ x)) (γ x)
+      ((leviCivitaConnection g).connectionForm (trivializationAt E (TangentSpace I) (γ x)) (γ x)
           (mfderivWithin 𝓘(ℝ, ℝ) I γ s x ((NormedSpace.fromTangentSpace x).symm 1))
           ((trivializationAt E (TangentSpace I) (γ x)).continuousLinearMapAt ℝ (γ x) (Z x)),
-       (LeviCivita g').connectionForm (trivializationAt F (TangentSpace I') (γ' x)) (γ' x)
+       (leviCivitaConnection g').connectionForm (trivializationAt F (TangentSpace I') (γ' x)) (γ' x)
           (mfderivWithin 𝓘(ℝ, ℝ) I' γ' s x ((NormedSpace.fromTangentSpace x).symm 1))
           ((trivializationAt F (TangentSpace I') (γ' x)).continuousLinearMapAt ℝ (γ' x) (Z' x))) :=
     (connectionForm_leviCivita_prod (I := I) (J := I') g g' (γ x, γ' x) _ _).trans
       (by rw [hX₁, hX₂, congrArg Prod.fst hw, congrArg Prod.snd hw])
-  rw [CovariantDerivative.derivAlongWithin_eq (LeviCivita (g.prod g'))
+  rw [CovariantDerivative.derivAlongWithin_eq (leviCivitaConnection (g.prod g'))
       (trivializationAt (E × F) (TangentSpace (I.prod I')) (γ x, γ' x)) hp hpair,
-    CovariantDerivative.derivAlongWithin_eq (LeviCivita g)
+    CovariantDerivative.derivAlongWithin_eq (leviCivitaConnection g)
       (trivializationAt E (TangentSpace I) (γ x)) hp₁ hZ,
-    CovariantDerivative.derivAlongWithin_eq (LeviCivita g')
+    CovariantDerivative.derivAlongWithin_eq (leviCivitaConnection g')
       (trivializationAt F (TangentSpace I') (γ' x)) hp₂ hZ',
     hA, hB, trivializationAt_symmL_prod (I := I) (J := I') (γ x, γ' x) (γ x, γ' x) hp,
     Prod.fst_add, Prod.snd_add]

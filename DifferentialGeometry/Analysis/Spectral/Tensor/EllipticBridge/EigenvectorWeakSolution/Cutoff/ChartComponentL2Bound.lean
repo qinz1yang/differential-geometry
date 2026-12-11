@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
+public import DifferentialGeometry.Analysis.Integration.Measure.WithDensityLp
+
+@[expose] public section
 
 
 noncomputable section
@@ -10,10 +14,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -21,12 +25,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension hiding chartTargetEuclid
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -39,17 +41,6 @@ private def cutoffKernelEuclid (α : M) : Set EuclN :=
   (toEuclidean : E ≃L[ℝ] EuclN) '' (cutoffChartKernel (I := I) (M := M) α)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffKernelEuclid_isCompact (α : M) :
-    IsCompact (cutoffKernelEuclid (I := I) (M := M) α) :=
-  (cutoffChartKernel_isCompact (I := I) (M := M) α).image
-    (toEuclidean (E := E)).continuous
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffKernelEuclid_measurableSet (α : M) :
-    MeasurableSet (cutoffKernelEuclid (I := I) (M := M) α) :=
-  (cutoffKernelEuclid_isCompact (I := I) (M := M) α).isClosed.measurableSet
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma cutoffKernelEuclid_subset_chartTargetEuclid (α : M) :
     cutoffKernelEuclid (I := I) (M := M) α ⊆
       chartTargetEuclid (I := I) (M := M) α := by
@@ -60,8 +51,8 @@ private lemma cutoffKernelEuclid_subset_chartTargetEuclid (α : M) :
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma cutoffComponentEuclid_support_subset_cutoffKernelEuclid
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     Function.support
         (cutoffComponentEuclid (I := I) (M := M) g r s S α P₀.1 P₀.2) ⊆
       cutoffKernelEuclid (I := I) (M := M) α := by
@@ -88,7 +79,7 @@ private lemma cutoffComponentEuclid_support_subset_cutoffKernelEuclid
         (I := I) (M := M) g r s S α P₀.1 P₀.2
         ⟨_, hp_tsupp, rfl⟩
     have hy_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target :=
-      toEuclidean_symm_mem_target (I := I) hy_in
+      Elliptic.toEuclidean_symm_mem_target (I := I) hy_in
     rw [(extChartAt I α).right_inv hy_target] at hx_kernel
     refine ⟨(toEuclidean (E := E)).symm y, hx_kernel, ?_⟩
     exact (toEuclidean (E := E)).apply_symm_apply y
@@ -97,14 +88,13 @@ private lemma cutoffComponentEuclid_support_subset_cutoffKernelEuclid
         g r s S α P₀.1 P₀.2 hy_in)
       hy_ne
 
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma eLpNorm_chartPulledWeighted_restrict_le_of_support_subset
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN}
     (densitySup : ℝ) (hdensitySup_pos : 0 < densitySup)
-    (hdensitySup_bd : ∀ y ∈ K, densityOnEuclid (I := I) g α y ≤ densitySup)
+    (hdensitySup_bd : ∀ y ∈ K, Elliptic.densityOnEuclid (I := I) g α y ≤ densitySup)
     {f : EuclN → ℝ} (hf_support : Function.support f ⊆ K) :
     eLpNorm f 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
@@ -115,69 +105,24 @@ private lemma eLpNorm_chartPulledWeighted_restrict_le_of_support_subset
             (chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   set S : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hS_def
-  have hS_open : IsOpen S :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
-      (I := I) (M := M) α
-  have hS_meas : MeasurableSet S := hS_open.measurableSet
-  by_cases hf_meas : AEStronglyMeasurable f ((volume : Measure EuclN).restrict S)
-  · have hf_weighted : AEStronglyMeasurable f
-        ((chartPulledWeightedMeasure (I := I) g α).restrict S) := by
-      have hac : (chartPulledWeightedMeasure (I := I) g α).restrict S ≪
-          (volume : Measure EuclN).restrict S := by
-        unfold chartPulledWeightedMeasure
-        exact (MeasureTheory.withDensity_absolutelyContinuous _ _).restrict S
-      exact hf_meas.mono_ac hac
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)
-      hf_weighted]
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)
-      hf_meas]
-    have h2 : (2 : ℝ≥0∞).toReal = 2 := by norm_num
-    rw [h2]
-    have h_lint_le :
-        ∫⁻ y, ‖f y‖ₑ ^ (2 : ℝ)
-            ∂((chartPulledWeightedMeasure (I := I) g α).restrict S) ≤
-          ENNReal.ofReal densitySup *
-            ∫⁻ y, ‖f y‖ₑ ^ (2 : ℝ) ∂((volume : Measure EuclN).restrict S) := by
-      rw [show (chartPulledWeightedMeasure (I := I) g α).restrict S =
-          ((volume : Measure EuclN).restrict S).withDensity
-            (fun y => ENNReal.ofReal (densityOnEuclid (I := I) g α y)) by
-        unfold chartPulledWeightedMeasure
-        exact MeasureTheory.restrict_withDensity hS_meas _]
-      rw [MeasureTheory.lintegral_withDensity_eq_lintegral_mul_non_measurable₀]
-      rotate_left
-      · have hdens_contOn : ContinuousOn (densityOnEuclid (I := I) g α) S :=
-          densityOnEuclid_continuousOn (I := I) g α
-        exact (hdens_contOn.aemeasurable hS_meas).ennreal_ofReal
-      · exact Filter.Eventually.of_forall (fun y => ENNReal.ofReal_lt_top)
-      rw [show ENNReal.ofReal densitySup *
-            ∫⁻ y, ‖f y‖ₑ ^ (2 : ℝ) ∂((volume : Measure EuclN).restrict S) =
-          ∫⁻ y, ENNReal.ofReal densitySup * ‖f y‖ₑ ^ (2 : ℝ)
-            ∂((volume : Measure EuclN).restrict S) from
-        (MeasureTheory.lintegral_const_mul' (r := ENNReal.ofReal densitySup) _
-          ENNReal.ofReal_ne_top).symm]
-      refine MeasureTheory.lintegral_mono_ae ?_
-      refine Filter.Eventually.of_forall (fun y => ?_)
-      simp only [Pi.mul_apply]
-      by_cases hfy : f y = 0
-      · simp [hfy, ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 2)]
-      · have hy_in : y ∈ K := hf_support hfy
-        have h_dens_le :
-            ENNReal.ofReal (densityOnEuclid (I := I) g α y) ≤
-              ENNReal.ofReal densitySup :=
-          ENNReal.ofReal_le_ofReal (hdensitySup_bd y hy_in)
-        gcongr
-    refine le_trans (ENNReal.rpow_le_rpow h_lint_le (by positivity)) ?_
-    rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity : (0 : ℝ) ≤ 1 / 2)]
-    gcongr
-    rw [ENNReal.ofReal_rpow_of_pos hdensitySup_pos]
-  · rw [eLpNorm_of_not_aestronglyMeasurable hf_meas]
-    have hc : ENNReal.ofReal (densitySup ^ (1 / (2 : ℝ))) ≠ 0 :=
-      (ENNReal.ofReal_pos.mpr (by positivity)).ne'
-    calc
-      eLpNorm f 2 ((chartPulledWeightedMeasure (I := I) g α).restrict S) ≤
-          (∞ : ℝ≥0∞) := le_top
-      _ = ENNReal.ofReal (densitySup ^ (1 / (2 : ℝ))) * (∞ : ℝ≥0∞) :=
-        (ENNReal.mul_top hc).symm
+  have hS_meas : MeasurableSet S :=
+    (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
+      (I := I) (M := M) α).measurableSet
+  rw [show (chartPulledWeightedMeasure (I := I) g α).restrict S =
+      ((volume : Measure EuclN).restrict S).withDensity
+        (fun y => ENNReal.ofReal (Elliptic.densityOnEuclid (I := I) g α y)) by
+    unfold chartPulledWeightedMeasure
+    exact MeasureTheory.restrict_withDensity hS_meas _]
+  refine DifferentialGeometry.Analysis.eLpNorm_withDensity_le_of_le_on_support
+    (nu := (volume : Measure EuclN).restrict S)
+    (rho := fun y => ENNReal.ofReal (Elliptic.densityOnEuclid (I := I) g α y))
+    (f := f) (p := 2) (D := densitySup)
+    (by norm_num) (by norm_num) hdensitySup_pos ?_ ?_
+  · have hdens_contOn : ContinuousOn (Elliptic.densityOnEuclid (I := I) g α) S :=
+      Elliptic.Regularity.ChartBilinear.densityOnEuclid_continuousOn (I := I) g α
+    exact (hdens_contOn.aemeasurable hS_meas).ennreal_ofReal
+  · refine Filter.Eventually.of_forall (fun y hy => ?_)
+    exact ENNReal.ofReal_le_ofReal (hdensitySup_bd y (hf_support hy))
 
 private def chartL2RestrictLin (α : M) (s : Set EuclN) :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) →ₗ[ℝ]
@@ -246,16 +191,17 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 private lemma chartL2RestrictCLM_tensorL2ChartComponentCutoff_smooth_eq_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     chartL2RestrictCLM (I := I) (M := M) α
         (cutoffKernelEuclid (I := I) (M := M) α)ᶜ
         (tensorL2ChartComponentCutoffCLM (I := I) (M := M) g r s α P₀
-          (SmoothCcTensor.toL2 (g := g) (r := r) (s := s) S))
+          (Integration.L2.SmoothSections.SmoothCcTensor.toL2 (g := g) (r := r) (s := s) S))
       = 0 := by
   classical
   have hKcompl_meas : MeasurableSet (cutoffKernelEuclid (I := I) (M := M) α)ᶜ :=
-    (cutoffKernelEuclid_measurableSet (I := I) (M := M) α).compl
+    (((cutoffChartKernel_isCompact (I := I) (M := M) α).image
+      (toEuclidean (E := E)).continuous).isClosed.measurableSet).compl
   have h_ae :
       ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
           (S : TensorL2 r s g) α P₀ :
@@ -277,7 +223,7 @@ private lemma chartL2RestrictCLM_tensorL2ChartComponentCutoff_smooth_eq_zero
         (cutoffComponentEuclid_support_subset_cutoffKernelEuclid
           (I := I) (M := M) g r s S α P₀ hne)
     simpa using hy_zero
-  rw [tensorL2ChartComponentCutoffCLM_apply, SmoothCcTensor.toL2_apply]
+  rw [tensorL2ChartComponentCutoffCLM_apply, Integration.L2.SmoothSections.SmoothCcTensor.toL2_apply]
   exact (chartL2RestrictCLM_eq_zero_iff (I := I) (M := M) α
     (cutoffKernelEuclid (I := I) (M := M) α)ᶜ
     (tensorL2ChartComponentCutoff (I := I) (M := M) g r s
@@ -289,7 +235,7 @@ omit [I.Boundaryless] in
 private lemma tensorL2ChartComponentCutoff_aeEq_zero_off_cutoffKernel
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u : TensorL2 r s g) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P₀ :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
       =ᵐ[(chartLebesgueMeasure (I := I) (M := M) α).restrict
@@ -301,7 +247,7 @@ private lemma tensorL2ChartComponentCutoff_aeEq_zero_off_cutoffKernel
           (tensorL2ChartComponentCutoffCLM (I := I) (M := M) g r s α P₀ u)
         = 0 := by
     refine DenseRange.induction_on
-      (SmoothCcTensor.denseRange_toL2
+      (Integration.L2.SmoothSections.SmoothCcTensor.denseRange_toL2
         (g := g) (r := r) (s := s))
       u ?_ ?_
     · exact isClosed_eq
@@ -324,7 +270,7 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem eLpNorm_tensorL2ChartComponentCutoff_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (u : TensorL2 r s g) :
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (u : TensorL2 r s g) :
     ∃ C : ℝ, 0 ≤ C ∧
       eLpNorm ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P₀ :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) 2
@@ -337,13 +283,15 @@ theorem eLpNorm_tensorL2ChartComponentCutoff_le
   set f : EuclN → ℝ := (w : EuclN → ℝ) with hf_def
   set K : Set EuclN := cutoffKernelEuclid (I := I) (M := M) α with hK_def
   have hK_compact : IsCompact K :=
-    cutoffKernelEuclid_isCompact (I := I) (M := M) α
+    (cutoffChartKernel_isCompact (I := I) (M := M) α).image
+      (toEuclidean (E := E)).continuous
   have hK_meas : MeasurableSet K :=
-    cutoffKernelEuclid_measurableSet (I := I) (M := M) α
+    ((cutoffChartKernel_isCompact (I := I) (M := M) α).image
+      (toEuclidean (E := E)).continuous).isClosed.measurableSet
   have hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
     cutoffKernelEuclid_subset_chartTargetEuclid (I := I) (M := M) α
   obtain ⟨_c_min, c_max, _hc_min_pos, hc_le, h_dens_bd⟩ :=
-    densityOnEuclid_bounded_on_compact (I := I) (M := M) g α hK_compact hK_in
+    Elliptic.Regularity.ChartBilinear.densityOnEuclid_bounded_on_compact (I := I) (M := M) g α hK_compact hK_in
   have hc_max_pos : 0 < c_max := lt_of_lt_of_le _hc_min_pos hc_le
   set Cop : ℝ := ‖tensorL2ChartComponentCutoffCLM (I := I) (M := M) g r s α P₀‖
     with hCop_def
@@ -387,7 +335,7 @@ theorem eLpNorm_tensorL2ChartComponentCutoff_le
       (chartTargetEuclid (I := I) (M := M) α)] fK := hf_aeEq_fK
   have hf_eLpNorm_eq : eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) =
       ‖w‖ₑ := by
-    rw [hf_def, Lp.enorm_def]
+    rw [hf_def, Lp.eNorm_def]
   have hw_op : ‖w‖ ≤ Cop * ‖u‖ := by
     rw [hw_def, hCop_def,
       ← tensorL2ChartComponentCutoffCLM_apply (I := I) (M := M) g r s α P₀ u]
@@ -428,7 +376,7 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem eLpNorm_tensorL2ChartComponentCutoff_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) :
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ u : TensorL2 r s g,
         eLpNorm ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P₀ :
@@ -439,13 +387,15 @@ theorem eLpNorm_tensorL2ChartComponentCutoff_le_uniform
   classical
   set K : Set EuclN := cutoffKernelEuclid (I := I) (M := M) α with hK_def
   have hK_compact : IsCompact K :=
-    cutoffKernelEuclid_isCompact (I := I) (M := M) α
+    (cutoffChartKernel_isCompact (I := I) (M := M) α).image
+      (toEuclidean (E := E)).continuous
   have hK_meas : MeasurableSet K :=
-    cutoffKernelEuclid_measurableSet (I := I) (M := M) α
+    ((cutoffChartKernel_isCompact (I := I) (M := M) α).image
+      (toEuclidean (E := E)).continuous).isClosed.measurableSet
   have hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
     cutoffKernelEuclid_subset_chartTargetEuclid (I := I) (M := M) α
   obtain ⟨_c_min, c_max, _hc_min_pos, hc_le, h_dens_bd⟩ :=
-    densityOnEuclid_bounded_on_compact (I := I) (M := M) g α hK_compact hK_in
+    Elliptic.Regularity.ChartBilinear.densityOnEuclid_bounded_on_compact (I := I) (M := M) g α hK_compact hK_in
   have hc_max_pos : 0 < c_max := lt_of_lt_of_le _hc_min_pos hc_le
   set Cop : ℝ := ‖tensorL2ChartComponentCutoffCLM (I := I) (M := M) g r s α P₀‖
     with hCop_def
@@ -492,7 +442,7 @@ theorem eLpNorm_tensorL2ChartComponentCutoff_le_uniform
       (chartTargetEuclid (I := I) (M := M) α)] fK := hf_aeEq_fK
   have hf_eLpNorm_eq : eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) =
       ‖w‖ₑ := by
-    rw [hf_def, Lp.enorm_def]
+    rw [hf_def, Lp.eNorm_def]
   have hw_op : ‖w‖ ≤ Cop * ‖u‖ := by
     rw [hw_def, hCop_def,
       ← tensorL2ChartComponentCutoffCLM_apply (I := I) (M := M) g r s α P₀ u]
@@ -529,7 +479,7 @@ theorem eLpNorm_tensorL2ChartComponentCutoff_le_uniform
         rw [ENNReal.ofReal_mul hCop_nn,
           ENNReal.ofReal_mul (Real.rpow_nonneg hc_max_pos.le _), mul_assoc]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.Cayley
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Topology
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import DifferentialGeometry.Analysis.InnerProductSpace.Cayley
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Topology
+import all DifferentialGeometry.Analysis.InnerProductSpace.Cayley
+
+@[expose] public section
 
 noncomputable section
 
@@ -163,7 +168,9 @@ private theorem contDiffWithinAt_cayleyChart_comp {X : Type*} [NormedAddCommGrou
     hp.contDiffAt.comp_contDiffWithinAt x hr
   apply h.congr_of_eventuallyEq _ (cayleyChart_eq_skewAdjointPart (f x) hx)
   have hc : ContinuousWithinAt f s x :=
-    isEmbedding_toContinuousLinearMap.isInducing.continuousWithinAt_iff.mpr hf.continuousWithinAt
+    ((PseudoMetricSpace.isometry_induced (fun e : E ≃ₗᵢ[ℝ] E => (e : E →L[ℝ] E)) :
+      Isometry (fun e : E ≃ₗᵢ[ℝ] E => (e : E →L[ℝ] E)))).isEmbedding.isInducing.continuousWithinAt_iff.mpr
+        hf.continuousWithinAt
   filter_upwards [hc (isOpen_isUnit_one_add.mem_nhds hx)] with y hy
   exact cayleyChart_eq_skewAdjointPart (f y) hy
 
@@ -230,7 +237,9 @@ theorem contMDiffWithinAt_iff :
     exact contMDiff_toContinuousLinearMap.contMDiffAt.comp_contMDiffWithinAt x hf
   · intro hf
     rw [_root_.contMDiffWithinAt_iff] at hf ⊢
-    refine ⟨isEmbedding_toContinuousLinearMap.isInducing.continuousWithinAt_iff.mpr hf.1, ?_⟩
+    refine ⟨((PseudoMetricSpace.isometry_induced (fun e : E ≃ₗᵢ[ℝ] E => (e : E →L[ℝ] E)) :
+      Isometry (fun e : E ≃ₗᵢ[ℝ] E => (e : E →L[ℝ] E)))).isEmbedding.isInducing.continuousWithinAt_iff.mpr
+        hf.1, ?_⟩
     change ContDiffWithinAt ℝ n
       (fun y => cayleyChart ((f x)⁻¹ * f ((extChartAt I x).symm y))) _ _
     apply contDiffWithinAt_cayleyChart_comp

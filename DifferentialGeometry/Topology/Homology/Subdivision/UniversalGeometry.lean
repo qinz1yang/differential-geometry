@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.Singular
+module
+
+public import DifferentialGeometry.Topology.Homology.Subdivision.Singular
+import all DifferentialGeometry.Topology.Homology.Subdivision.Universal
+
+public section
 
 set_option autoImplicit false
 
@@ -10,8 +15,7 @@ universe u
 
 namespace DifferentialGeometry.Homology
 
-
-def simplexCoordinateEmbedding (n : ℕ) :
+@[expose] def simplexCoordinateEmbedding (n : ℕ) :
     SimplexCategory.toTop.{u}.obj ⦋n⦌ ⟶ TopCat.of (ULift.{u} (Fin (n + 1) → ℝ)) :=
   TopCat.ofHom ⟨fun x ↦ ⟨x.down.weights⟩,
     continuous_uliftUp.comp
@@ -75,7 +79,6 @@ private theorem coordinateChainIso_inv_inclusion (n : ℕ) :
           (fun _ : Unit ↦ coordinateRegion n)).ι R := by
   rw [← coordinateChainIso_inclusion R n, Iso.inv_hom_id_assoc]
 
-
 theorem mono_simplexCoordinateEmbedding_chainMap_f (n d : ℕ) :
     Mono ((SSet.chainComplexMap (TopCat.toSSet.map (simplexCoordinateEmbedding n)) R).f d) := by
   have h := HomologicalComplex.congr_hom (coordinateChainIso_inclusion R n) d
@@ -87,8 +90,7 @@ theorem mono_simplexCoordinateEmbedding_chainMap_f (n d : ℕ) :
     mono_smallChainMap_f _ _ R d
   infer_instance
 
-
-theorem simplexSubdivision_coordinateEmbedding (n : ℕ) :
+private theorem simplexSubdivision_coordinateEmbedding (n : ℕ) :
     simplexSubdivision R n ≫
         SSet.chainComplexMap (TopCat.toSSet.map (simplexCoordinateEmbedding n)) R =
       SSet.chainComplexMap (TopCat.toSSet.map (simplexCoordinateEmbedding n)) R ≫
@@ -101,8 +103,7 @@ theorem simplexSubdivision_coordinateEmbedding (n : ℕ) :
   rw [smallAffineSubdivision_inclusion]
   rw [← Category.assoc ((coordinateChainIso R n).hom), coordinateChainIso_inclusion]
 
-
-theorem affineSimplex_coordinateVertices (n : ℕ) (x : Convexity.StdSimplex ℝ (Fin (n + 1))) :
+private theorem affineSimplex_coordinateVertices (n : ℕ) (x : Convexity.StdSimplex ℝ (Fin (n + 1))) :
     affineSimplex (fun i ↦ (ULift.up (Pi.single i (1 : ℝ)) :
       ULift.{u} (Fin (n + 1) → ℝ))) x = ULift.up (x.weights : Fin (n + 1) → ℝ) := by
   apply ULift.ext
@@ -113,7 +114,6 @@ theorem affineSimplex_coordinateVertices (n : ℕ) (x : Convexity.StdSimplex ℝ
   ext i
   simp [Finset.sum_apply, Pi.single_apply]
 
-
 theorem singularSimplexMap_coordinateVertices (n : ℕ) :
     singularSimplexMap (TopCat.of (ULift.{u} (Fin (n + 1) → ℝ)))
         (affineSingularSimplex (fun i ↦ ULift.up (Pi.single i (1 : ℝ)))) =
@@ -122,8 +122,7 @@ theorem singularSimplexMap_coordinateVertices (n : ℕ) :
   intro x
   exact affineSimplex_coordinateVertices n x.down
 
-
-theorem barycentricSimplexChain_coordinateEmbedding (n : ℕ) :
+private theorem barycentricSimplexChain_coordinateEmbedding (n : ℕ) :
     barycentricSimplexChain R n ≫
         (SSet.chainComplexMap (TopCat.toSSet.map (simplexCoordinateEmbedding n)) R).f n =
       (TopCat.toSSet.obj (TopCat.of (ULift.{u} (Fin (n + 1) → ℝ)))).ιChainComplex
@@ -136,8 +135,7 @@ theorem barycentricSimplexChain_coordinateEmbedding (n : ℕ) :
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
-def vertexCoordinateMap {n : ℕ} (v : Fin (n + 1) → E) :
+@[expose] def vertexCoordinateMap {n : ℕ} (v : Fin (n + 1) → E) :
     ULift.{u} (Fin (n + 1) → ℝ) →L[ℝ] E where
   toFun x := ∑ i, x.down i • v i
   map_add' x y := by
@@ -149,18 +147,15 @@ def vertexCoordinateMap {n : ℕ} (v : Fin (n + 1) → E) :
   cont := continuous_finsetSum _ (fun i _ ↦
     ((continuous_apply i).comp continuous_uliftDown).smul continuous_const)
 
-
 @[simp]
 theorem vertexCoordinateMap_vertex {n : ℕ} (v : Fin (n + 1) → E) (i : Fin (n + 1)) :
     vertexCoordinateMap v (ULift.up (Pi.single i (1 : ℝ))) = v i := by
   simp [vertexCoordinateMap, Pi.single_apply]
 
-
-theorem simplexCoordinateEmbedding_vertexCoordinateMap {n : ℕ} (v : Fin (n + 1) → E) :
+private theorem simplexCoordinateEmbedding_vertexCoordinateMap {n : ℕ} (v : Fin (n + 1) → E) :
     simplexCoordinateEmbedding n ≫ TopCat.ofHom (⟨vertexCoordinateMap v,
         (vertexCoordinateMap v).continuous⟩ : C(ULift.{u} (Fin (n + 1) → ℝ), E)) =
       singularSimplexMap (TopCat.of E) (affineSingularSimplex v) := rfl
-
 
 theorem singularSubdivisionMap_affine {n : ℕ} (v : Fin (n + 1) → E) :
     (TopCat.toSSet.obj (TopCat.of E)).ιChainComplex (affineSingularSimplex v) ≫

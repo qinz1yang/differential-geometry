@@ -1,55 +1,57 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.AnnulusLongCollar
-import DifferentialGeometry.Topology.Manifold.CollarStretch
+module
 
-/-!
-# The merged piece of an absorb contraction is the solid torus
+public import DifferentialGeometry.Topology.Manifold.CollarStretch
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.AnnulusLongCollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
 
-Lane N3b: `mergedSolidTorus` proves `MergedSolidTorus` of `Seifert/MoveAbsorb.lean`, so the absorb
-move needs only `ContractionRecollar` (`moveAbsorb_of_contractionRecollar`).
-
-Let `j` be an absorb seam of an elementary presentation on side `b`: `V = seamPiece j b` is a solid
-torus, `A = hostPiece j b` is `P₂ × S¹` over an annulus, and the contraction of `{V, A}` has the
-region `R = cutMap (V ∪ A)` (with the `restrictCarrier` structure) as its merged piece
-(`contractLastDiffeomorph`). `IsAbsorbSeam.exists_diffeomorph_region` gives `V ≅ R` by the collar
-stretch `exists_diffeomorph_collarStretch` of `CollarStretch.lean`, with `X = V`, `F = cutMap`
-(`regionMap`), the collar `c` of `V` at `j`, `a = 10` and the external collar
-`ℓ : T² × [0, 11) → R` built as follows. `exists_annulus_longCollar` gives a half collar `Λ` of `A`
-on `T² × [0, 10)` from the far port of `A` to its port on `j`: near `0` it is the presentation
-collar of the far port, near `10` the presentation collar of the port on `j` read backwards. Then
-`ℓ (t, u)` is `cutMap (Λ (μ t, u))` for `u < 10` and the seam chart `seam j (ν t, ε (u - 10))` for
-`u ≥ 10`, with `ν = pairTwist j b`, `ε = seamSign b` and `μ = ι ∘ (pairTwist j !b)⁻¹ ∘ ν` (`ι`
-inverts the first circle), so that both formulas agree near `u = 10` and
-`cutMap (c (t, s)) = ℓ (t, s + 10)`. Locally `ℓ` is the crossing collar of the far port
-(`crossRegion`) near `0`, the cut map at an interior point of `A`
-(`isLocalDiffeomorphAt_regionMap`) in the middle and the seam chart of the region (`seamRegion`,
-composed with `seamCoordinate`) near `10`. Injectivity and covering come from the gluing relation:
-two distinct points of `V ∪ A` with the same image lie on the two sides of `j`
-(`IsAbsorbSeam.cutMap_eq_block`), and `Λ` never reaches the torus of `A` on `j`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
-
-theorem cutMap_continuous : Continuous T.cutMap :=
-  T.reconstruction.continuous.comp T.pairing.quotientMap.continuous
-
-theorem piece_eq_of_mem {x : T.cutCarrier.Carrier} {i i' : Fin T.components.count}
-    (hi : x ∈ T.components.piece i) (hi' : x ∈ T.components.piece i') : i = i' := by
-  by_contra h
-  exact (T.components.disjoint h).le_bot ⟨hi, hi'⟩
 
 theorem cutMap_eq_cases {x y : T.cutCarrier.Carrier} (h : T.cutMap x = T.cutMap y) :
     x = y ∨ ∃ k, (x ∈ T.pairing.gluing.left k ∧ y ∈ T.pairing.gluing.right k) ∨
@@ -126,7 +128,7 @@ theorem regionMap_val {i : Fin T.components.count} (hi : i ∈ S) (x : T.compone
 
 theorem continuous_regionMap {i : Fin T.components.count} (hi : i ∈ S) :
     Continuous (T.regionMap S hext hk hi) :=
-  (T.cutMap_continuous.comp continuous_subtype_val).subtype_mk _
+  (T.continuous_cutMap.comp continuous_subtype_val).subtype_mk _
 
 theorem isLocalDiffeomorphAt_val_region (r : (T.contractRegion S hext hk).Carrier)
     (hr : r.val ∉ T.crossingSurface S) :
@@ -240,15 +242,15 @@ theorem IsAbsorbSeam.cutMap_eq_block (h : E.IsAbsorbSeam j b)
   · exact (hne he).elim
   · rcases hk with ⟨hl, hr⟩ | ⟨hr, hl⟩
     · have h1 : E.toTorus.leftPiece k = i :=
-        E.toTorus.piece_eq_of_mem (E.toTorus.left_owned k hl) hx
+        E.toTorus.eq_of_mem_piece (E.toTorus.left_owned k hl) hx
       have h2 : E.toTorus.rightPiece k = i' :=
-        E.toTorus.piece_eq_of_mem (E.toTorus.right_owned k hr) hy
+        E.toTorus.eq_of_mem_piece (E.toTorus.right_owned k hr) hy
       obtain rfl := h.eq_of_internal (by rw [h1]; exact hi) (by rw [h2]; exact hi')
       exact Or.inl ⟨hl, hr⟩
     · have h1 : E.toTorus.rightPiece k = i :=
-        E.toTorus.piece_eq_of_mem (E.toTorus.right_owned k hr) hx
+        E.toTorus.eq_of_mem_piece (E.toTorus.right_owned k hr) hx
       have h2 : E.toTorus.leftPiece k = i' :=
-        E.toTorus.piece_eq_of_mem (E.toTorus.left_owned k hl) hy
+        E.toTorus.eq_of_mem_piece (E.toTorus.left_owned k hl) hy
       obtain rfl := h.eq_of_internal (by rw [h2]; exact hi') (by rw [h1]; exact hi)
       exact Or.inr ⟨hr, hl⟩
 
@@ -259,11 +261,11 @@ theorem IsAbsorbSeam.injOn_cutMap (h : E.IsAbsorbSeam j b) {i : Fin E.toTorus.co
   by_contra hne
   rcases h.cutMap_eq_block hi hi hx hy hxy hne with ⟨hl, hr⟩ | ⟨hr, hl⟩
   · exact h.leftPiece_ne_rightPiece
-      ((E.toTorus.piece_eq_of_mem (E.toTorus.left_owned j hl) hx).trans
-        (E.toTorus.piece_eq_of_mem (E.toTorus.right_owned j hr) hy).symm)
+      ((E.toTorus.eq_of_mem_piece (E.toTorus.left_owned j hl) hx).trans
+        (E.toTorus.eq_of_mem_piece (E.toTorus.right_owned j hr) hy).symm)
   · exact h.leftPiece_ne_rightPiece
-      ((E.toTorus.piece_eq_of_mem (E.toTorus.left_owned j hl) hy).trans
-        (E.toTorus.piece_eq_of_mem (E.toTorus.right_owned j hr) hx).symm)
+      ((E.toTorus.eq_of_mem_piece (E.toTorus.left_owned j hl) hy).trans
+        (E.toTorus.eq_of_mem_piece (E.toTorus.right_owned j hr) hx).symm)
 
 theorem IsAbsorbSeam.eq_sideCollar_of_cutMap_eq (h : E.IsAbsorbSeam j b)
     {x y : E.toTorus.cutCarrier.Carrier} (hx : x ∈ E.toTorus.components.piece (E.seamPiece j b))
@@ -271,16 +273,16 @@ theorem IsAbsorbSeam.eq_sideCollar_of_cutMap_eq (h : E.IsAbsorbSeam j b)
     (hxy : E.toTorus.cutMap x = E.toTorus.cutMap y) :
     ∃ t, y = E.toTorus.sideCollar (E.toTorus.pairSide j !b) (t, halfZero) := by
   have hne : x ≠ y := fun he =>
-    h.seamPiece_ne_hostPiece (E.toTorus.piece_eq_of_mem hx (he ▸ hy))
+    h.seamPiece_ne_hostPiece (E.toTorus.eq_of_mem_piece hx (he ▸ hy))
   rcases h.cutMap_eq_block (seamPiece_mem_seamPair j b) (hostPiece_mem_seamPair j b) hx hy hxy
     hne with ⟨-, hr⟩ | ⟨-, hl⟩
   · have hA : E.toTorus.rightPiece j = E.hostPiece j b :=
-      E.toTorus.piece_eq_of_mem (E.toTorus.right_owned j hr) hy
+      E.toTorus.eq_of_mem_piece (E.toTorus.right_owned j hr) hy
     cases b
     · exact (h.leftPiece_ne_rightPiece hA.symm).elim
     · exact ⟨_, E.toTorus.eq_rightCollar_of_mem hr⟩
   · have hA : E.toTorus.leftPiece j = E.hostPiece j b :=
-      E.toTorus.piece_eq_of_mem (E.toTorus.left_owned j hl) hy
+      E.toTorus.eq_of_mem_piece (E.toTorus.left_owned j hl) hy
     cases b
     · exact ⟨_, E.toTorus.eq_leftCollar_of_mem hl⟩
     · exact (h.leftPiece_ne_rightPiece hA).elim
@@ -296,20 +298,20 @@ theorem IsAbsorbSeam.mem_target_of_isBoundaryPoint (h : E.IsAbsorbSeam j b)
   · obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hb'
     rcases hk with hl | hr
     · have hs : E.toTorus.sidePiece (.inl k) = E.seamPiece j b :=
-        E.toTorus.piece_eq_of_mem (E.toTorus.left_owned k hl) hx
+        E.toTorus.eq_of_mem_piece (E.toTorus.left_owned k hl) hx
       rw [← h.eq_seamSide hs]
       have hxe := E.toTorus.eq_leftCollar_of_mem hl
       rw [hxe]
       exact (E.toTorus.sideCollar _).map_source' (E.toTorus.zero_mem_sideCollar_source _ _)
     · have hs : E.toTorus.sidePiece (.inr (.inl k)) = E.seamPiece j b :=
-        E.toTorus.piece_eq_of_mem (E.toTorus.right_owned k hr) hx
+        E.toTorus.eq_of_mem_piece (E.toTorus.right_owned k hr) hx
       rw [← h.eq_seamSide hs]
       have hxe := E.toTorus.eq_rightCollar_of_mem hr
       rw [hxe]
       exact (E.toTorus.sideCollar _).map_source' (E.toTorus.zero_mem_sideCollar_source _ _)
   · obtain ⟨e, he⟩ := Set.mem_iUnion.mp hb'
     obtain ⟨t, ht⟩ := he
-    have hpe := E.toTorus.piece_eq_of_mem (E.toTorus.external_owned e ⟨t, ht⟩) hx
+    have hpe := E.toTorus.eq_of_mem_piece (E.toTorus.external_owned e ⟨t, ht⟩) hx
     exact absurd (by rw [hpe]; exact seamPiece_mem_seamPair j b) (hext e)
 
 theorem IsAbsorbSeam.isInteriorPoint_of_not_mem (h : E.IsAbsorbSeam j b)
@@ -375,27 +377,26 @@ def seamCoordinate (ν : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (b : Bo
 
 theorem seamCoordinate_apply (ν : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (b : Bool)
     (q : Torus × EuclideanHalfSpace 1) :
-    seamCoordinate ν b q = (ν q.1, seamSign b * (q.2.val 0 - 10)) := rfl
+    seamCoordinate ν b q = (ν q.1, seamSign b * (q.2.val 0 - 10)) := by
+  change DifferentialGeometry.Topology.PartialDiffeomorph.prod ν.toPartialDiffeomorph
+    (Manifold.halfSpaceOneInteriorDiffeomorph.symm.trans
+      (affineSeam b).toPartialDiffeomorph) q = _
+  simp only [PartialDiffeomorph.prod]
+  change (ν.toPartialDiffeomorph.toOpenPartialHomeomorph.prod
+    (Manifold.halfSpaceOneInteriorDiffeomorph.symm.trans
+      (affineSeam b).toPartialDiffeomorph).toOpenPartialHomeomorph) q = _
+  rw [OpenPartialHomeomorph.prod_apply]
+  simp only [Diffeomorph.toPartialDiffeomorph.eq_1]
+  rfl
 
 theorem mem_seamCoordinate_source (ν : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (b : Bool)
     {q : Torus × EuclideanHalfSpace 1} (hq : 0 < q.2.val 0) :
     q ∈ (seamCoordinate ν b).source :=
   ⟨trivial, hq, trivial⟩
 
-theorem liftVal_of_nonneg {t : ℝ} (ht : 0 ≤ t) : (Manifold.halfSpaceOneLift t).val 0 = t :=
-  show max t 0 = t from max_eq_left ht
-
-theorem halfSpace_ext {h h' : EuclideanHalfSpace 1} (e : h.val 0 = h'.val 0) : h = h' := by
-  rw [← halfSpaceOneLift_coord h, ← halfSpaceOneLift_coord h', e]
-
 theorem continuous_collarCoord :
     Continuous fun q : Torus × EuclideanHalfSpace 1 => q.2.val 0 :=
   (EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd)
-
-theorem exists_ne_fin_two (n : Fin 2) : ∃ m : Fin 2, m ≠ n := by
-  fin_cases n
-  · exact ⟨1, by decide⟩
-  · exact ⟨0, by decide⟩
 
 theorem seamSign_mem_signedCollarSource (b : Bool) (t : Torus) {u : ℝ} (h1 : 9 < u)
     (h2 : u < 11) : (t, seamSign b * (u - 10)) ∈ signedCollarSource := by
@@ -420,7 +421,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
     ⟨h.2 ▸ E.piece (E.hostPiece j b)⟩
   obtain ⟨nn, hnn⟩ : ∃ nn, (P.port nn).val = E.toTorus.pairSide j !b :=
     ⟨P.port.symm ⟨_, E.sidePiece_pairSide j !b⟩, by rw [P.port.apply_symm_apply]⟩
-  obtain ⟨nf, hne⟩ := exists_ne_fin_two nn
+  obtain ⟨nf, hne⟩ := exists_ne nn
   have hs₁ne : (P.port nf).val ≠ E.toTorus.pairSide j !b := fun e =>
     hne (P.port.injective (Subtype.ext (e.trans hnn.symm)))
   obtain ⟨Λ, δ, hδ0, hδ1, hΛs, hΛf, hΛn, hΛc⟩ := exists_annulus_longCollar P hne
@@ -436,8 +437,8 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
     intro t u hu1 hu2
     rw [hΛn t u hu1 hu2, E.toTorus.pieceCollar_apply _ _
       (show (Manifold.halfSpaceOneLift (10 - u)).val 0 < 1 by
-        rw [liftVal_of_nonneg (by linarith)]
-        linarith), hnn]
+        rw [Manifold.lift_val_of_nonneg (sub_nonneg.mpr hu2.le)]
+        linarith only [hu1, hδ1]), hnn]
   have hΛint : ∀ p : Torus × EuclideanHalfSpace 1, 0 < p.2.val 0 → p.2.val 0 < 10 →
       E.toTorus.cutCarrier.model.IsInteriorPoint (Λ p : E.toTorus.cutCarrier.Carrier) := by
     intro p hp0 hp
@@ -510,19 +511,20 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
   have hV2 : ∀ q : Torus × EuclideanHalfSpace 1, 10 ≤ q.2.val 0 → q.2.val 0 < 11 →
       (ℓ q).val = E.toTorus.seam j (ν q.1, seamSign b * (q.2.val 0 - 10)) := by
     intro q h1 h2
-    rw [hℓ2 q (not_lt.mpr h1), hseamR _ (seamSign_mem_signedCollarSource b _ (by linarith) h2)]
+    rw [hℓ2 q (not_lt.mpr h1),
+      hseamR _ (seamSign_mem_signedCollarSource b _ (by linarith only [h1]) h2)]
   have hV3 : ∀ q : Torus × EuclideanHalfSpace 1, 10 - δ < q.2.val 0 → q.2.val 0 < 10 →
       (ℓ q).val = E.toTorus.seam j (ν q.1, seamSign b * (q.2.val 0 - 10)) := by
     rintro ⟨t, w⟩ h1 h2
     rw [hℓ1 _ h2]
     change E.toTorus.cutMap (Λ (μ t, w) : E.toTorus.cutCarrier.Carrier) = _
     have hΛw := hΛn' (μ t) (w.val 0) h1 h2
-    rw [halfSpaceOneLift_coord] at hΛw
+    rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self] at hΛw
     have hsrc : (Manifold.halfSpaceOneLift (10 - w.val 0)).val 0 < 1 := by
-      rw [liftVal_of_nonneg (by linarith)]
-      linarith
+      rw [Manifold.lift_val_of_nonneg (sub_nonneg.mpr h2.le)]
+      linarith only [h1, hδ1]
     rw [hΛw, E.toTorus.cutMap_sideCollar_pairSide_eq j (!b) hsrc, hμ,
-      liftVal_of_nonneg (by linarith), seamSign_not]
+      Manifold.lift_val_of_nonneg (sub_nonneg.mpr h2.le), seamSign_not]
     change E.toTorus.seam j (ν' (ν'.symm (ν t)), _) = _
     rw [Diffeomorph.apply_symm_apply,
       show -seamSign b * (10 - w.val 0) = seamSign b * (w.val 0 - 10) by ring]
@@ -530,7 +532,8 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
       ℓ q = E.toTorus.seamRegion _ hext hk j' (seamCoordinate ν b q) := by
     intro q h1 h2
     apply Subtype.ext
-    rw [seamCoordinate_apply, hseamR _ (seamSign_mem_signedCollarSource b _ (by linarith) h2)]
+    rw [seamCoordinate_apply,
+      hseamR _ (seamSign_mem_signedCollarSource b _ (by linarith only [h1, hδ1]) h2)]
     by_cases h3 : q.2.val 0 < 10
     · exact hV3 q h1 h3
     · exact hV2 q (not_lt.mp h3) h2
@@ -538,7 +541,8 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
       ℓ q = E.toTorus.crossRegion _ hext hk a (μ q.1, q.2) := by
     intro q hq
     apply Subtype.ext
-    rw [hℓ1 q (by linarith), E.toTorus.crossRegion_val _ hext hk a (p := (μ q.1, q.2))
+    rw [hℓ1 q (by linarith only [hq, hδ1]),
+      E.toTorus.crossRegion_val _ hext hk a (p := (μ q.1, q.2))
       (show q.2.val 0 < 1 from hq.trans_le hδ1)]
     change E.toTorus.cutMap (Λ (μ q.1, q.2) : E.toTorus.cutCarrier.Carrier) = _
     rw [hΛf' (μ q.1, q.2) hq]
@@ -546,16 +550,17 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
       ℓ q = F (c (q.1, Manifold.halfSpaceOneLift (q.2.val 0 - 10))) := by
     intro q h1 h2
     have hl : (Manifold.halfSpaceOneLift (q.2.val 0 - 10)).val 0 = q.2.val 0 - 10 :=
-      liftVal_of_nonneg (by linarith)
+      Manifold.lift_val_of_nonneg (sub_nonneg.mpr h1)
     apply Subtype.ext
-    rw [hV2 q h1 h2, hV1 _ (by rw [hl]; linarith), hl]
+    rw [hV2 q h1 h2, hV1 _ (by rw [hl]; linarith only [h2]), hl]
   have hFc : ∀ p : Torus × EuclideanHalfSpace 1, p.2.val 0 < 1 →
       F (c p) = ℓ (p.1, Manifold.halfSpaceOneLift (p.2.val 0 + 10)) := by
     intro p hp
     have hl : (Manifold.halfSpaceOneLift (p.2.val 0 + 10)).val 0 = p.2.val 0 + 10 :=
-      liftVal_of_nonneg (by linarith [p.2.2])
+      Manifold.lift_val_of_nonneg (by linarith only [p.2.2])
     apply Subtype.ext
-    rw [hV1 p hp, hV2 _ (by rw [hl]; linarith [p.2.2]) (by rw [hl]; linarith), hl,
+    rw [hV1 p hp, hV2 _ (by rw [hl]; linarith only [p.2.2])
+      (by rw [hl]; linarith only [hp]), hl,
       add_sub_cancel_right]
   have hFinj : Injective F := fun x y hxy =>
     Subtype.ext (h.injOn_cutMap hV x.property y.property (congrArg Subtype.val hxy))
@@ -578,7 +583,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
       have hloc := (G.isLocalDiffeomorph q).comp (K := E.toTorus.cutCarrier.model)
         (P := (E.toTorus.contractRegion (E.toTorus.seamPair j) hext hk).Carrier)
         ((E.toTorus.crossRegion _ hext hk a).isLocalDiffeomorphAt _ _ ∞ hsrc)
-      refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hloc
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hloc
       filter_upwards [(isOpen_lt continuous_collarCoord continuous_const).mem_nhds h1] with q' hq'
       exact hℓcross q' hq'
     · by_cases h2 : q.2.val 0 < 10
@@ -589,7 +594,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
           (Λ.isLocalDiffeomorphAt _ _ ∞ hsrc)).comp (K := E.toTorus.cutCarrier.model)
           (P := (E.toTorus.contractRegion (E.toTorus.seamPair j) hext hk).Carrier)
           (E.toTorus.isLocalDiffeomorphAt_regionMap _ hext hk hA hint)
-        refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hloc
+        refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hloc
         filter_upwards [(isOpen_lt continuous_collarCoord continuous_const).mem_nhds h2]
           with q' hq'
         exact hℓ1 q' hq'
@@ -597,18 +602,20 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
         have hsrc : q ∈ ((seamCoordinate ν b).trans
             (E.toTorus.seamRegion _ hext hk j')).source := by
           rw [PartialDiffeomorph.trans_source]
-          refine ⟨mem_seamCoordinate_source ν b (by linarith), ?_⟩
+          refine ⟨mem_seamCoordinate_source ν b (by linarith only [h10]), ?_⟩
           change seamCoordinate ν b q ∈ (E.toTorus.seamRegion _ hext hk j').source
           rw [E.toTorus.seamRegion_source, seamCoordinate_apply]
-          exact seamSign_mem_signedCollarSource b _ (by linarith) (by linarith)
-        refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+          exact seamSign_mem_signedCollarSource b _ (by linarith only [h10])
+            (by linarith only [hq])
+        refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
           (((seamCoordinate ν b).trans (E.toTorus.seamRegion _ hext hk j')).isLocalDiffeomorphAt
             _ _ ∞ hsrc)
         have hO : IsOpen {q' : Torus × EuclideanHalfSpace 1 |
             10 - δ < q'.2.val 0 ∧ q'.2.val 0 < 11} :=
           (isOpen_lt continuous_const continuous_collarCoord).inter
             (isOpen_lt continuous_collarCoord continuous_const)
-        filter_upwards [hO.mem_nhds ⟨by linarith, by linarith⟩] with q' hq'
+        filter_upwards [hO.mem_nhds ⟨by linarith only [h10, hδ0],
+          by linarith only [hq]⟩] with q' hq'
         exact hℓseam q' hq'.1 hq'.2
   have hFloc : ∀ x, x ∉ c.target →
       IsLocalDiffeomorphAt E.toTorus.cutCarrier.model E.toTorus.cutCarrier.model ∞ F x := by
@@ -620,11 +627,11 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
     have hq11 : q.2.val 0 < 11 := by
       have := hq
       simp only [mem_ofPred_eq] at this
-      linarith
+      linarith only [this]
     have hq11' : q'.2.val 0 < 11 := by
       have := hq'
       simp only [mem_ofPred_eq] at this
-      linarith
+      linarith only [this]
     by_cases h1 : q.2.val 0 < 10 <;> by_cases h2 : q'.2.val 0 < 10
     · rw [hℓ1 q h1, hℓ1 q' h2] at he
       have h4 := Λ.toPartialEquiv.injOn ((hΛs (μ q.1, q.2)).mpr h1)
@@ -640,14 +647,14 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
       exact (hΛnot (μ q'.1, q'.2) h2 τ hτ).elim
     · rw [hℓV q (not_lt.mp h1) hq11, hℓV q' (not_lt.mp h2) hq11'] at he
       have hl : (Manifold.halfSpaceOneLift (q.2.val 0 - 10)).val 0 = q.2.val 0 - 10 :=
-        liftVal_of_nonneg (by linarith)
+        Manifold.lift_val_of_nonneg (sub_nonneg.mpr (not_lt.mp h1))
       have hl' : (Manifold.halfSpaceOneLift (q'.2.val 0 - 10)).val 0 = q'.2.val 0 - 10 :=
-        liftVal_of_nonneg (by linarith)
-      have h3 := c.toPartialEquiv.injOn (hcsrc _ (by rw [hl]; linarith))
-        (hcsrc _ (by rw [hl']; linarith)) (hFinj he)
+        Manifold.lift_val_of_nonneg (sub_nonneg.mpr (not_lt.mp h2))
+      have h3 := c.toPartialEquiv.injOn (hcsrc _ (by rw [hl]; linarith only [hq11]))
+        (hcsrc _ (by rw [hl']; linarith only [hq11'])) (hFinj he)
       have h4 := congrArg (fun p : Torus × EuclideanHalfSpace 1 => p.2.val 0) h3
       simp only [hl, hl'] at h4
-      exact Prod.ext (Prod.mk.inj h3).1 (halfSpace_ext (by linarith))
+      exact Prod.ext (Prod.mk.inj h3).1 (Manifold.OneManifold.coord_injective (by linarith only [h4]))
   have hdisj : ∀ x, x ∉ c.target → ∀ q : Torus × EuclideanHalfSpace 1,
       q.2.val 0 < 1 + 10 → F x ≠ ℓ q := by
     intro x hx q hq he
@@ -657,11 +664,11 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
         (congrArg Subtype.val he)
       exact hΛnot (μ q.1, q.2) h1 τ hτ
     · have hl : (Manifold.halfSpaceOneLift (q.2.val 0 - 10)).val 0 = q.2.val 0 - 10 :=
-        liftVal_of_nonneg (by linarith)
-      rw [hℓV q (not_lt.mp h1) (by linarith)] at he
+        Manifold.lift_val_of_nonneg (sub_nonneg.mpr (not_lt.mp h1))
+      rw [hℓV q (not_lt.mp h1) (by linarith only [hq])] at he
       apply hx
       rw [hFinj he]
-      exact c.map_source' (hcsrc _ (by rw [hl]; linarith))
+      exact c.map_source' (hcsrc _ (by rw [hl]; linarith only [hq]))
   have hcover : ∀ y, (∃ x, x ∉ c.target ∧ F x = y) ∨
       ∃ q : Torus × EuclideanHalfSpace 1, q.2.val 0 < 1 + 10 ∧ ℓ q = y := by
     intro y
@@ -679,8 +686,8 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
         refine ⟨((c.symm ⟨z, hzi⟩).1,
           Manifold.halfSpaceOneLift ((c.symm ⟨z, hzi⟩).2.val 0 + 10)), ?_, ?_⟩
         · change (Manifold.halfSpaceOneLift _).val 0 < 1 + 10
-          rw [liftVal_of_nonneg (by linarith [(c.symm ⟨z, hzi⟩).2.2])]
-          linarith
+          rw [Manifold.lift_val_of_nonneg (by linarith only [(c.symm ⟨z, hzi⟩).2.2])]
+          linarith only [hp1]
         · rw [← hFc _ hp1, PartialDiffeomorph.apply_symm_apply c hxc]
           exact Subtype.ext hz
       · exact Or.inl ⟨⟨z, hzi⟩, hxc, Subtype.ext hz⟩
@@ -690,7 +697,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
         have hp10 := (hΛs _).mp hp
         refine ⟨(μ.symm (Λ.symm ⟨z, hzi⟩).1, (Λ.symm ⟨z, hzi⟩).2), by
           change (Λ.symm ⟨z, hzi⟩).2.val 0 < 1 + 10
-          linarith, ?_⟩
+          linarith only [hp10], ?_⟩
         rw [hℓ1 (μ.symm (Λ.symm ⟨z, hzi⟩).1, (Λ.symm ⟨z, hzi⟩).2) hp10]
         change F' (Λ (μ (μ.symm (Λ.symm ⟨z, hzi⟩).1), (Λ.symm ⟨z, hzi⟩).2)) = y
         rw [Diffeomorph.apply_symm_apply, Prod.mk.eta, PartialDiffeomorph.apply_symm_apply Λ hy']
@@ -698,9 +705,9 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
       · right
         refine ⟨(ν.symm (ν' τ), Manifold.halfSpaceOneLift 10), ?_, ?_⟩
         · change (Manifold.halfSpaceOneLift 10).val 0 < 1 + 10
-          rw [liftVal_of_nonneg (by norm_num)]
+          rw [Manifold.lift_val_of_nonneg (by norm_num)]
           norm_num
-        · have h10 : (Manifold.halfSpaceOneLift 10).val 0 = 10 := liftVal_of_nonneg (by norm_num)
+        · have h10 : (Manifold.halfSpaceOneLift 10).val 0 = 10 := Manifold.lift_val_of_nonneg (by norm_num)
           have hz' : z = E.toTorus.sideCollar (E.toTorus.pairSide j !b) (τ, halfZero) := by
             have h3 := congrArg Subtype.val hτ
             rw [E.toTorus.pieceCollar_apply _ _ (zero_mem_halfCollarSource τ), hnn] at h3
@@ -727,4 +734,4 @@ theorem mergedSolidTorus : MergedSolidTorus.{u} := by
 theorem moveAbsorb_of_contractionRecollar (hR : ContractionRecollar.{u}) : MoveAbsorb.{u} :=
   moveAbsorb_of_mergedSolidTorus_of_contractionRecollar mergedSolidTorus hR
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

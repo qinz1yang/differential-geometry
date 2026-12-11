@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeUniqueness
-import DifferentialGeometry.Analysis.Integration.Lp.Product
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.Product
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+public import Mathlib.RingTheory.Finiteness.Prod
+
+public section
 
 noncomputable section
 
@@ -53,7 +57,6 @@ theorem exists_lp_product_weakPartial
     rw [hx]
   exact he.trans (congrArg Neg.neg hright.symm)
 
-
 theorem exists_lp_divergence_of_weakPartials
     {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [MeasurableSpace Z] [OpensMeasurableSpace Z] {μ : Measure Z} [IsLocallyFiniteMeasure μ] {Ω : Set E} {p : ℝ≥0∞}
@@ -89,7 +92,7 @@ theorem exists_lp_divergence_of_weakPartials
     simp only [Finset.sum_apply] at hp hi
     rw [hp]
     apply Finset.sum_congr rfl
-    intro i himem
+    intro i _
     exact hi i
   refine ⟨F, ?_, ?_⟩
   · filter_upwards [hF, ae_all_iff.mpr fun i => ae_all_iff.mpr (hW i)] with p hp hWp
@@ -97,7 +100,7 @@ theorem exists_lp_divergence_of_weakPartials
     apply Finset.sum_congr rfl
     intro i hi
     apply Finset.sum_congr rfl
-    intro j hj
+    intro j _
     exact hWp i j
   · intro φ hφ hφc hφs
     have hI (i j) : Integrable (fun p => W i j p * φ p) (μ.prod (volume.restrict Ω)) :=

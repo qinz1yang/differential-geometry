@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.TetrahedronJoinQuotient
-import DifferentialGeometry.Topology.Simplex.TriangleCubeSphere
-import DifferentialGeometry.Topology.Homotopy.CubicalBoundaryFilling
-import DifferentialGeometry.Topology.Simplex.TetrahedronHomotopyRelation
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubicalBoundaryFilling
+public import DifferentialGeometry.Topology.Simplex.TetrahedronHomotopyRelation
+public import DifferentialGeometry.Topology.Simplex.TetrahedronJoinQuotient
+public import DifferentialGeometry.Topology.Simplex.TriangleCubeSphere
+
+@[expose] public section
 
 noncomputable section
 open scoped unitInterval
@@ -113,7 +116,6 @@ private theorem triangleJoinReverse_surjective : Function.Surjective Simplex.tri
     linarith
   · exact hst
   · rfl
-
 
 private def loopFamilyCube (F : C(unitInterval × unitInterval, GenLoop Other X x)) :
     C(unitInterval × unitInterval × unitInterval, X) :=

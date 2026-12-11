@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembrane
-import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfingChart
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralIntersection
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembrane
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
+public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
+public import DifferentialGeometry.Topology.ContinuousMap.Pasting
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -11,28 +14,26 @@ open scoped ContinuousMap BigOperators
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-
 variable {ι E : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 def simplexBoundary (v : ι → E) : Set E := ⋃ i, simplexFacet v i
 
-omit [DecidableEq ι] [Fintype ι] in
+omit [DecidableEq ι] [Fintype ι] [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem simplexFacet_subset_convexHull [Finite ι] (v : ι → E) (i : ι) :
     simplexFacet v i ⊆ convexHull ℝ (range v) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
   exact convexHull_mono (image_subset_range _ _)
 
-omit [DecidableEq ι] [Fintype ι] in
+omit [DecidableEq ι] [Fintype ι] [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem simplexBoundary_subset_convexHull [Finite ι] (v : ι → E) :
     simplexBoundary v ⊆ convexHull ℝ (range v) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
   exact iUnion_subset (simplexFacet_subset_convexHull v)
 
-omit [DecidableEq ι] [Fintype ι] in
+omit [DecidableEq ι] [Fintype ι] [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem isCompact_simplexBoundary [Finite ι] (v : ι → E) : IsCompact (simplexBoundary v) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
@@ -58,14 +59,14 @@ def simplexHullHomeomorph (v : ι → E) (hv : AffineIndependent ℝ v) :
   exact Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f ⟨hinj, hsurj⟩)
     (((continuous_simplexPoint v).comp continuous_subtype_val).subtype_mk _)
 
-omit [DecidableEq ι] in
+omit [DecidableEq ι] [FiniteDimensional ℝ E] in
 @[simp] theorem simplexHullHomeomorph_apply (v : ι → E) (hv : AffineIndependent ℝ v)
     (x : standardBarycentricSimplex ι) :
     (simplexHullHomeomorph v hv x).1 = simplexPoint v x := by
   classical
   exact rfl
 
-omit [DecidableEq ι] in
+omit [DecidableEq ι] [FiniteDimensional ℝ E] in
 theorem simplexPoint_mem_boundary_iff (v : ι → E) (hv : AffineIndependent ℝ v)
     (x : standardBarycentricSimplex ι) :
     simplexPoint v x ∈ simplexBoundary v ↔ ∃ i, x.1 i = 0 := by
@@ -73,14 +74,14 @@ theorem simplexPoint_mem_boundary_iff (v : ι → E) (hv : AffineIndependent ℝ
   simp only [simplexBoundary, mem_iUnion]
   exact exists_congr (fun i => simplexPoint_mem_facet_iff v hv x.2 i)
 
-omit [DecidableEq ι] in
+omit [DecidableEq ι] [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem affineBasis_coord_simplexPoint (b : AffineBasis ι ℝ E)
     (x : standardBarycentricSimplex ι) (i : ι) : b.coord i (simplexPoint b x) = x.1 i := by
   classical
   rw [simplexPoint, ← Finset.affineCombination_eq_linear_combination _ _ _ x.2.2]
   exact b.coord_apply_combination_of_mem (Finset.mem_univ i) x.2.2
 
-omit [DecidableEq ι] [Fintype ι] in
+omit [DecidableEq ι] [Fintype ι] [FiniteDimensional ℝ E] in
 theorem affineBasis_frontier_eq_simplexBoundary [Finite ι] (b : AffineBasis ι ℝ E) :
     frontier (convexHull ℝ (range b)) = simplexBoundary b := by
   classical
@@ -102,7 +103,7 @@ theorem affineBasis_frontier_eq_simplexBoundary [Finite ι] (b : AffineBasis ι 
       hy (hclosed.closure_eq ▸ frontier_subset_closure h)
     simp [hn, hn']
 
-omit [DecidableEq ι] in
+omit [DecidableEq ι] [FiniteDimensional ℝ E] in
 theorem exists_simplex_disk_parameterization_of_card {q : ℕ}
     (v : ι → E) (hv : AffineIndependent ℝ v) (hcard : Fintype.card ι = q + 1) :
     ∃ e : Disk q ≃ₜ convexHull ℝ (range v),
@@ -123,13 +124,14 @@ theorem exists_simplex_disk_parameterization_of_card {q : ℕ}
   change (d x).1 ∈ simplexBoundary b ↔ simplexPoint v w ∈ simplexBoundary v
   rw [← hw, simplexPoint_mem_boundary_iff b b.ind w, simplexPoint_mem_boundary_iff v hv w]
 
+omit [FiniteDimensional ℝ E] in
 theorem exists_simplex_disk_parameterization {q : ℕ}
     (v : Fin (q + 1) → E) (hv : AffineIndependent ℝ v) :
     ∃ e : Disk q ≃ₜ convexHull ℝ (range v),
       ∀ x, x ∈ diskSphere q ↔ (e x).1 ∈ simplexBoundary v :=
   exists_simplex_disk_parameterization_of_card v hv (by simp)
 
-omit [DecidableEq ι] in
+omit [DecidableEq ι] [FiniteDimensional ℝ E] in
 theorem exists_simplex_boundary_extension_of_card {q : ℕ} {M : Type*} [TopologicalSpace M]
     (v : ι → E) (hv : AffineIndependent ℝ v) (hcard : Fintype.card ι = q + 2)
     (f : C(simplexBoundary v, M))
@@ -155,6 +157,7 @@ theorem exists_simplex_boundary_extension_of_card {q : ℕ} {M : Type*} [Topolog
   congr 1
   exact Subtype.ext (congrArg (fun z : convexHull ℝ (range v) => z.1) (e.apply_symm_apply y))
 
+omit [FiniteDimensional ℝ E] in
 theorem exists_simplex_boundary_extension {q : ℕ} {M : Type*} [TopologicalSpace M]
     (v : Fin (q + 2) → E) (hv : AffineIndependent ℝ v)
     (f : C(simplexBoundary v, M))
@@ -163,7 +166,7 @@ theorem exists_simplex_boundary_extension {q : ℕ} {M : Type*} [TopologicalSpac
       F ⟨x.1, simplexBoundary_subset_convexHull v x.2⟩ = f x :=
   exists_simplex_boundary_extension_of_card v hv (by simp) f hM
 
-omit [Fintype ι] in
+omit [Fintype ι] [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem convexHull_image_inter_of_independent [Finite ι] (v : ι → E) (hv : AffineIndependent ℝ v)
     (s t : Finset ι) :
     convexHull ℝ (v '' (s : Set ι)) ∩ convexHull ℝ (v '' (t : Set ι)) =
@@ -182,7 +185,7 @@ theorem convexHull_image_inter_of_independent [Finite ι] (v : ι → E) (hv : A
 
 def facetVertices (v : ι → E) (a : ι) : {i : ι // i ≠ a} → E := fun i => v i.1
 
-omit [DecidableEq ι] [Fintype ι] in
+omit [DecidableEq ι] [Fintype ι] [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem convexHull_facetVertices [Finite ι] (v : ι → E) (a : ι) :
     convexHull ℝ (range (facetVertices v a)) = simplexFacet v a := by
   classical
@@ -190,14 +193,14 @@ theorem convexHull_facetVertices [Finite ι] (v : ι → E) (a : ι) :
   rw [simplexFacet, image_eq_range]
   rfl
 
-omit [DecidableEq ι] [Fintype ι] in
+omit [DecidableEq ι] [Fintype ι] [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem facetVertices_independent [Finite ι] (v : ι → E) (hv : AffineIndependent ℝ v) (a : ι) :
     AffineIndependent ℝ (facetVertices v a) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
   exact hv.comp_embedding (.subtype _)
 
-omit [DecidableEq ι] [Fintype ι] in
+omit [DecidableEq ι] [Fintype ι] [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem simplexFacet_facetVertices [Finite ι] (v : ι → E) (hv : AffineIndependent ℝ v) (a : ι)
     (j : {i : ι // i ≠ a}) :
     simplexFacet (facetVertices v a) j = simplexFacet v a ∩ simplexFacet v j.1 := by
@@ -224,14 +227,17 @@ namespace SimplexSplit
 def upperRoof (s : SimplexSplit ι) (v : ι → E) : Set E :=
   ⋃ i ∈ s.left, simplexFacet v i
 
+omit [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem lowerRoof_subset_simplex (s : SimplexSplit ι) (v : ι → E) :
     s.lowerRoof v ⊆ convexHull ℝ (range v) :=
   iUnion_subset (fun i => iUnion_subset (fun _ => simplexFacet_subset_convexHull v i))
 
+omit [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem upperRoof_subset_simplex (s : SimplexSplit ι) (v : ι → E) :
     s.upperRoof v ⊆ convexHull ℝ (range v) :=
   iUnion_subset (fun i => iUnion_subset (fun _ => simplexFacet_subset_convexHull v i))
 
+omit [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem lowerRoof_union_upperRoof (s : SimplexSplit ι) (v : ι → E) :
     s.lowerRoof v ∪ s.upperRoof v = simplexBoundary v := by
   ext x
@@ -311,11 +317,13 @@ def coneSplit [Nontrivial ι] (a : ι) : SimplexSplit ι where
     obtain ⟨b, hb⟩ := exists_ne a
     exact ⟨b, by simpa using hb⟩
 
+omit [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem coneSplit_upperRoof [Nontrivial ι] (v : ι → E) (a : ι) :
     (coneSplit a).upperRoof v = simplexFacet v a := by
   ext x
   simp [SimplexSplit.upperRoof, coneSplit]
 
+omit [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem facet_boundary_eq_inter_roof [Nontrivial ι]
     (v : ι → E) (hv : AffineIndependent ℝ v) (a : ι) :
     simplexBoundary (facetVertices v a) = simplexFacet v a ∩ (coneSplit a).lowerRoof v := by
@@ -334,51 +342,16 @@ theorem facet_boundary_eq_inter_roof [Nontrivial ι]
     rw [simplexFacet_facetVertices v hv a]
     exact ⟨hxa, hxj⟩
 
-omit [DecidableEq ι] [Fintype ι] in
+omit [DecidableEq ι] [Fintype ι] [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem isCompact_simplexFacet [Finite ι] (v : ι → E) (a : ι) : IsCompact (simplexFacet v a) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
   exact ((toFinite ({a}ᶜ : Set ι)).image v).isCompact_convexHull ℝ
 
+omit [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem SimplexSplit.isCompact_lowerRoof (s : SimplexSplit ι) (v : ι → E) :
     IsCompact (s.lowerRoof v) :=
   s.right.finite_toSet.isCompact_biUnion (fun i _ => isCompact_simplexFacet v i)
-
-theorem exists_continuousMap_compact_union {X M : Type*}
-    [TopologicalSpace X] [T2Space X] [TopologicalSpace M]
-    {A B : Set X} (hA : IsCompact A) (hB : IsCompact B)
-    (f : C(A, M)) (g : C(B, M))
-    (hfg : ∀ (x : X) (hxA : x ∈ A) (hxB : x ∈ B), f ⟨x, hxA⟩ = g ⟨x, hxB⟩) :
-    ∃ F : C(↥(A ∪ B), M),
-      (∀ x : A, F ⟨x.1, Or.inl x.2⟩ = f x) ∧
-      (∀ x : B, F ⟨x.1, Or.inr x.2⟩ = g x) := by
-  let : CompactSpace A := isCompact_iff_compactSpace.mp hA
-  let : CompactSpace B := isCompact_iff_compactSpace.mp hB
-  let q : C(A ⊕ B, ↥(A ∪ B)) :=
-    ⟨Sum.elim (fun x => ⟨x.1, Or.inl x.2⟩) (fun x => ⟨x.1, Or.inr x.2⟩),
-      (continuous_subtype_val.subtype_mk _).sumElim (continuous_subtype_val.subtype_mk _)⟩
-  have hqs : Function.Surjective q := by
-    intro x
-    rcases x.2 with hx | hx
-    · exact ⟨Sum.inl ⟨x.1, hx⟩, rfl⟩
-    · exact ⟨Sum.inr ⟨x.1, hx⟩, rfl⟩
-  have hq : IsQuotientMap q := .of_surjective_continuous hqs q.continuous
-  let a : C(A ⊕ B, M) := ⟨Sum.elim f g, f.continuous.sumElim g.continuous⟩
-  have ha : Function.FactorsThrough a q := by
-    intro x y hxy
-    have hval := congrArg (fun z : ↥(A ∪ B) => z.1) hxy
-    rcases x with x | x <;> rcases y with y | y
-    · exact congrArg f (Subtype.ext hval)
-    · change f x = g y
-      have hyB : x.1 ∈ B := hval ▸ y.2
-      exact (hfg x.1 x.2 hyB).trans (congrArg g (Subtype.ext hval))
-    · change g x = f y
-      have hyA : x.1 ∈ A := hval ▸ y.2
-      exact (hfg x.1 hyA x.2).symm.trans (congrArg f (Subtype.ext hval))
-    · exact congrArg g (Subtype.ext hval)
-  refine ⟨hq.lift a ha, fun x => ?_, fun x => ?_⟩
-  · exact congrArg (fun c => c (Sum.inl x)) (hq.lift_comp a ha)
-  · exact congrArg (fun c => c (Sum.inr x)) (hq.lift_comp a ha)
 
 theorem exists_affine_cone_membrane {q : ℕ} {M : Type*} [TopologicalSpace M]
     (v : Fin (q + 3) → E) (hv : AffineIndependent ℝ v) (a : Fin (q + 3))
@@ -424,7 +397,7 @@ theorem exists_affine_cone_membrane {q : ℕ} {M : Type*} [TopologicalSpace M]
     ⟨fun x => g' ⟨s.roofReflection v hv x.1, hr x.1 x.2⟩,
       continuous_subtype_val.comp (g'.continuous.comp
         (((s.roofReflection v hv).continuous.comp continuous_subtype_val).subtype_mk _))⟩
-  obtain ⟨c, hc₀, hc₁⟩ := exists_continuousMap_compact_union
+  obtain ⟨c, hc₀, hc₁⟩ := DifferentialGeometry.Topology.exists_continuousMap_union
     (isCompact_simplexFacet v a) (s.isCompact_lowerRoof v) f r (by
       intro x hx hxR
       have hxU : x ∈ s.upperRoof v := (coneSplit_upperRoof v a).symm ▸ hx
@@ -474,7 +447,7 @@ theorem exists_affine_cone_membrane_glue {q : ℕ} {M : Type*} [TopologicalSpace
     apply hboundary ⟨x.1, hfa x.2⟩
     rw [facet_boundary_eq_inter_roof v hv a]
     exact ⟨x.2, hx⟩) hU hM
-  obtain ⟨F, hF₀, hF₁⟩ := exists_continuousMap_compact_union hA
+  obtain ⟨F, hF₀, hF₁⟩ := DifferentialGeometry.Topology.exists_continuousMap_union hA
     ((finite_range v).isCompact_convexHull ℝ) f G (by
       intro x hxA hxS
       have hxB : x ∈ simplexFacet v a := hattach ▸ (show x ∈ A ∩ convexHull ℝ (range v)
@@ -486,7 +459,7 @@ theorem exists_affine_cone_membrane_glue {q : ℕ} {M : Type*} [TopologicalSpace
 
 variable [DecidableEq E]
 
-omit [DecidableEq ι] in
+omit [DecidableEq ι] [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem convexHull_erase_vertex_image (v : ι → E) (hv : AffineIndependent ℝ v) (i : ι) :
     convexHull ℝ (((Finset.univ.image v).erase (v i) : Finset E) : Set E) =
       simplexFacet v i := by
@@ -496,28 +469,29 @@ theorem convexHull_erase_vertex_image (v : ι → E) (hv : AffineIndependent ℝ
   rw [← image_univ, ← image_singleton, ← image_sdiff hv.injective]
   rw [← compl_eq_univ_sdiff]
 
-omit [DecidableEq ι] in
+omit [DecidableEq ι] [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem simplexRoof_image_vertices (v : ι → E) (hv : AffineIndependent ℝ v) (B : Finset ι) :
-    simplexRoof (Finset.univ.image v) (B.image v) = ⋃ i ∈ B, simplexFacet v i := by
+    DifferentialGeometry.Topology.SimplicialComplex.Expansion.simplexRoof (Finset.univ.image v) (B.image v) = ⋃ i ∈ B, simplexFacet v i := by
   classical
   ext x
-  simp only [simplexRoof, mem_iUnion, exists_prop, Finset.mem_image]
+  simp only [DifferentialGeometry.Topology.SimplicialComplex.Expansion.simplexRoof, mem_iUnion, exists_prop, Finset.mem_image]
   constructor
   · rintro ⟨y, ⟨i, hi, rfl⟩, hx⟩
     exact ⟨i, hi, (convexHull_erase_vertex_image v hv i) ▸ hx⟩
   · rintro ⟨i, hi, hx⟩
     exact ⟨v i, ⟨i, hi, rfl⟩, (convexHull_erase_vertex_image v hv i).symm ▸ hx⟩
 
+omit [Nonempty ι] [FiniteDimensional ℝ E] in
 theorem SimplexSplit.finiteSimplexExpansion_roof (s : SimplexSplit ι)
     (v : ι → E) (hv : AffineIndependent ℝ v) :
-    FiniteSimplexExpansion (s.lowerRoof v) (convexHull ℝ (range v)) := by
+    DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansion (s.lowerRoof v) (convexHull ℝ (range v)) := by
   classical
   have hv' : AffineIndependent ℝ ((↑) : ↑(Finset.univ.image v) → E) := by
     have h := hv.range
     have heq : range v = (Finset.univ.image v : Set E) := by simp
     rw [heq] at h
     exact h
-  have hB : ProperSimplexRoof (Finset.univ.image v) (s.right.image v) := by
+  have hB : DifferentialGeometry.Topology.SimplicialComplex.Expansion.ProperSimplexRoof (Finset.univ.image v) (s.right.image v) := by
     refine ⟨Finset.image_subset_image (Finset.subset_univ _), s.right_nonempty.image v, ?_⟩
     obtain ⟨i, hi⟩ := s.left_nonempty
     refine ⟨v i, Finset.mem_sdiff.mpr ⟨Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩, ?_⟩⟩
@@ -526,7 +500,7 @@ theorem SimplexSplit.finiteSimplexExpansion_roof (s : SimplexSplit ι)
     have heq := hv.injective hji
     subst j
     exact (Finset.mem_compl.mp hj) hi
-  have h := FiniteSimplexExpansion.simplex_of_properRoof hv' hB
+  have h := DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansion.simplex_of_properRoof hv' hB
   rw [simplexRoof_image_vertices v hv, Finset.coe_image, Finset.coe_univ, image_univ] at h
   exact h
 
@@ -537,12 +511,12 @@ theorem exists_finite_complex_adjoin_simplex {q d : ℕ}
     ∃ T J : Geometry.SimplicialComplex ℝ E,
       T.faces.Finite ∧ T.space = K.space ∪ convexHull ℝ (range v) ∧
       (∀ s ∈ T.faces, s.card ≤ max d (q + 2) + 1) ∧
-      J.faces.Finite ∧ J.faces ⊆ T.faces ∧ J.space = K.space ∧ simplicialRefines J K := by
+      J.faces.Finite ∧ J.faces ⊆ T.faces ∧ J.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J K := by
   classical
   let : Fintype K.faces := hK.fintype
   let V : K.faces ⊕ Unit → Finset E :=
     Sum.elim (fun s => s.1) (fun _ => Finset.univ.image v)
-  obtain ⟨T₀, hT₀, hspace₀, hparent⟩ := exists_complex_finite_convexHulls V
+  obtain ⟨T₀, hT₀, hspace₀, hparent⟩ := PiecewiseLinear.Polyhedral.Geometry.exists_complex_finite_convexHulls V
   have hnew : convexHull ℝ (V (Sum.inr ()) : Set E) = convexHull ℝ (range v) := by
     simp only [V, Sum.elim_inr, Finset.coe_image, Finset.coe_univ, image_univ]
   have hspace : T₀.space = K.space ∪ convexHull ℝ (range v) := by
@@ -571,7 +545,7 @@ theorem exists_finite_complex_adjoin_simplex {q d : ℕ}
     · change (Finset.univ.image v).card ≤ _
       exact Finset.card_image_le.trans (by simp only [Finset.card_univ, Fintype.card_fin]; omega)
   obtain ⟨T, J, hT, hTS, -, hdimT, hJ, hJT, hJS, hJref⟩ :=
-    exists_subdivision_containing_complex T₀ K hT₀ hK
+    DifferentialGeometry.Topology.SimplicialComplex.Refinement.exists_subdivision_containing_complex T₀ K hT₀ hK
       (hspace.symm ▸ (subset_union_left : K.space ⊆ K.space ∪ convexHull ℝ (range v))) hdim
   exact ⟨T, J, hT, hTS.trans hspace, hdimT, hJ, hJT, hJS, hJref⟩
 
@@ -588,7 +562,7 @@ theorem exists_affine_cone_membrane_on_finite_complex {q d : ℕ}
     (hM : ∀ b : C(sphere (0 : EuclideanSpace ℝ (Fin (q + 2))) 1, M), b.Nullhomotopic) :
     ∃ T J : Geometry.SimplicialComplex ℝ E,
       T.faces.Finite ∧ (∀ s ∈ T.faces, s.card ≤ max d (q + 2) + 1) ∧
-      J.faces.Finite ∧ J.faces ⊆ T.faces ∧ J.space = K.space ∧ simplicialRefines J K ∧
+      J.faces.Finite ∧ J.faces ⊆ T.faces ∧ J.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J K ∧
       ∃ (hspace : T.space = K.space ∪ convexHull ℝ (range v)) (F : C(T.space, M)),
         (∀ x : K.space, F ⟨x.1, hspace.symm ▸ (show x.1 ∈ K.space ∪ convexHull ℝ (range v)
           from Or.inl x.2)⟩ = f x) ∧

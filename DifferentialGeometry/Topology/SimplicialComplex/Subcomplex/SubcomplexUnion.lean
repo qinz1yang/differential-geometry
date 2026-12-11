@@ -1,6 +1,15 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Tactic
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Subcomplex
 
 open Set _root_.Geometry
 
@@ -79,4 +88,4 @@ theorem affineIndependent_card_le_of_subset_affineSubspace [FiniteDimensional â„
   rw [hrank] at hcard
   exact hcard.trans (Nat.add_le_add_right hdim 1)
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Subcomplex

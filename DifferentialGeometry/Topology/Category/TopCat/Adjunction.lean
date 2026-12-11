@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Attachment.Basic
-import Mathlib.Topology.Category.TopCat.Limits.Basic
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+module
+
+public import Mathlib.Topology.Category.TopCat.Limits.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+public import DifferentialGeometry.Topology.Attachment.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,14 +13,11 @@ namespace DifferentialGeometry.TopCat.Adjunction
 universe u
 variable {A B X : TopCat.{u}} (i : A ⟶ B) (φ : A ⟶ X)
 
-
 def cellMap : B ⟶ TopCat.of (AdjunctionSpace i φ) :=
   TopCat.ofHom ⟨adjunctionCell i φ, continuous_adjunctionCell i φ⟩
 
-
 def lowerMap : X ⟶ TopCat.of (AdjunctionSpace i φ) :=
   TopCat.ofHom ⟨adjunctionLower (i := i) φ, continuous_adjunctionLower i φ⟩
-
 
 theorem isPushout : IsPushout i φ (cellMap i φ) (lowerMap i φ) := by
   refine ⟨⟨?_⟩, ⟨?_⟩⟩

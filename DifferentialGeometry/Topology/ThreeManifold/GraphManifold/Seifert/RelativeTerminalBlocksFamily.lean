@@ -1,37 +1,29 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksFlip
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksIncidence
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksStars
+module
 
-/-!
-# The actual initial family of a terminal mixed stage
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksFlip
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksIncidence
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksStars
 
-The canonical actual flip places every nonfrozen solid endpoint on the left. The finite centers
-with positive arm count give pairwise disjoint selected stars. Every nonfrozen solid piece lies
-in one of these actual stars, so the remaining nonfrozen pieces are unfilled good block vertices.
-Only the original protected injection and terminality assumptions are used.
--/
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
 abbrev RelativeCentre :=
   {c : Fin σ.toTorus.components.count //
     c ∉ σ.frozen ∧ σ.kind c = 3 ∧ 0 < σ.relativeArmCount c}
 
-instance relativeCentre_fintype : Fintype σ.RelativeCentre := by
+instance relativeCentreFintype : Fintype σ.RelativeCentre := by
   classical
   exact Subtype.fintype _
 
-abbrev relativeFamilyData (ht : σ.IsTerminal) (c : σ.RelativeCentre) : SeifertData :=
+abbrev relativeFamilyData (ht : σ.IsTerminal) (c : σ.RelativeCentre) : Seifert.Data.SeifertData :=
   σ.relativeCentreData ht c.val c.property.1 c.property.2.1
 
 theorem relativeFamilyData_good (ht : σ.IsTerminal) (c : σ.RelativeCentre) :
@@ -189,4 +181,4 @@ theorem solidLeftFlip_outside_family_not_one
   obtain ⟨c, hc⟩ := σ.solidLeftFlip_solid_in_family hInc ht hp i hi hk
   exact houtside c hc
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

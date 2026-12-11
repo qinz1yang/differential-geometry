@@ -1,0 +1,78 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainSlimCornerDescent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerRankPrim
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+namespace ClosedChainOrientedRowsSource
+
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
+  {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+
+section At
+
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
+  (hεr : εr < 1 / 2) (A : SmoothStageBases S) (hK : 5 ≤ K)
+
+abbrev rows3At (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr)) :
+    CutRows (S.stagesAtZ hT hεr A).A (S.stagesAtZ hT hεr A).cut :=
+  (S.stagesAtZ hT hεr A).rows
+    (S.slimCutExit hT hεr A (S.zeroDomainExit hεr) (S.slimExitAt3 hT hεr A hK))
+    (S.edgeExitAtZ hT hNb hcw hεr A Htail)
+    (S.finalExitAtZ hT hNb hcw hεr A Htail
+      (S.cut_M₃_eq_circleRegion hT hεr A (S.zeroDomainExit hεr) hNb hcw))
+
+theorem closed_rows_gate_prim3 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr))
+    (faces : JunctionFaceExitWithCharts (S.stagesAtZ hT hεr A)
+      (S.slimCutExit hT hεr A (S.zeroDomainExit hεr)
+        (S.slimExitAt3 hT hεr A hK))
+      (S.edgeExitAtZ hT hNb hcw hεr A Htail)
+      (S.finalExitAtZ hT hNb hcw hεr A Htail
+        (S.cut_M₃_eq_circleRegion hT hεr A (S.zeroDomainExit hεr) hNb hcw)))
+    (rims : JunctionRimFacts (S.stagesAtZ hT hεr A).A (S.stagesAtZ hT hεr A).cut
+      (S.rows3At hT hεr A hK hNb hcw Htail))
+    (hprim : ∀ e : (S.rows3At hT hεr A hK hNb hcw Htail).edge.EdgeEnd,
+      ∃ (b : (S.rows3At hT hεr A hK hNb hcw Htail).edge.Base → ℝ)
+        (U : TopologicalSpace.Opens (S.rows3At hT hεr A hK hNb hcw Htail).edge.Base),
+        e.1 ∈ U ∧ ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ b U ∧ mfderiv (𝓡 1) 𝓘(ℝ, ℝ) b e.1 ≠ 0 ∧
+        (S.rows3At hT hεr A hK hNb hcw Htail).edge.cbase ∩ U =
+          {c | c ∈ U ∧ 0 ≤ b c} ∧
+        ∃ N' : Set W.Carrier, IsOpen N' ∧
+          (S.rows3At hT hεr A hK hNb hcw Htail).edge.rim e.1 ⊆ N' ∧ ∀ x ∈ N',
+          ∃ hx : x ∈ (S.rows3At hT hεr A hK hNb hcw Htail).edge.source,
+            (S.rows3At hT hεr A hK hNb hcw Htail).slimPieces.residualFn
+              (faces.facts.horizontal e) x =
+              b ((S.rows3At hT hεr A hK hNb hcw Htail).edge.proj ⟨x, hx⟩)) :
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W),
+      ClosedRowsLinkAt S (S.goodCut hT hεr) Rw ∧
+      Nonempty (StrongCertificate W (Geometrization.GraphPresentation.BoundaryTori.empty W)) :=
+  S.closed_rows_of_slim_corner_descent hT hεr A hK hNb hcw Htail faces rims fun e => by
+    obtain ⟨b, U, heU, hb, hbreg, hCU, hN⟩ := hprim e
+    exact CutRows.cornerRankDescended_of_prim
+      (S.zero_piece_boundary_slim_relInt hT hεr A (S.zeroDomainExit hεr)) e
+      (S.cornerDescentAtSlimExit hT hεr A hK _ _ _ rfl faces.facts rims e) b U heU hb hbreg hCU hN
+
+end At
+
+end ClosedChainOrientedRowsSource
+
+end DifferentialGeometry.Geometry.Collapse

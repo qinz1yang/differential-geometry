@@ -1,23 +1,19 @@
-import DifferentialGeometry.Topology.Morse.GraphReplacement
-import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
-import DifferentialGeometry.Analysis.Calculus.Interpolation.ParabolicCompression
-import DifferentialGeometry.Topology.PlanarJordan.ParabolicLens
-import DifferentialGeometry.Topology.SphereSeparation.SaddleCutoffCollar
-import DifferentialGeometry.Topology.SphereSeparation.SaddleCutoffRegion
-import DifferentialGeometry.Topology.SphereSeparation.HeightCapGraphNeighborhood
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
-import DifferentialGeometry.Topology.SphereSeparation.OneSaddleClosingArcFamily
-import DifferentialGeometry.Topology.SphereSeparation.HeightCapChart
-import DifferentialGeometry.Topology.Diffeomorph.FiberwiseReparametrization
-import DifferentialGeometry.Topology.PlanarJordan.SaddleCutoffIsotopy
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleGraphNeighborhood
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffGraph
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffProjection
-import DifferentialGeometry.Topology.Embedding.Cylinder
-import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Compactness.BoundaryCollar
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.ParabolicCompression
+public import DifferentialGeometry.Topology.Compactness.BoundaryCollar
+public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseReparametrization
+public import DifferentialGeometry.Topology.Morse.GraphReplacement
+public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffGraph
+public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleGraphNeighborhood
+public import DifferentialGeometry.Topology.PlanarJordan.ParabolicLens
+public import DifferentialGeometry.Topology.PlanarJordan.SaddleCutoffIsotopy
+public import DifferentialGeometry.Topology.SphereSeparation.OneSaddleClosingArcFamily
+public import DifferentialGeometry.Topology.SphereSeparation.SaddleCutoffCollar
+public import DifferentialGeometry.Topology.SphereSeparation.SaddleCutoffRegion
+public import DifferentialGeometry.Topology.Embedding.ParaboloidCap
+
+@[expose] public section
 
 open Set Metric Manifold
 open Schoenflies (Plane IsCutPair)
@@ -63,7 +59,7 @@ private theorem exists_regular_lower_graph_of_parabolic_lens
   let f : (ℝ × ℝ) → ℝ := fun p => ψ.symm (g (F p)) - ℓ
   have hf : ContinuousOn f (X \ V) :=
     (ψ.symm.continuous.comp_continuousOn (hg.continuousOn.comp F.continuous.continuousOn
-      (fun p hp => hFO (mem_image_of_mem F hp.1)))).sub continuousOn_const
+      (fun p hp => by exact hFO (mem_image_of_mem F hp.1)))).sub continuousOn_const
   have hfp : ∀ p ∈ X \ V, a < f p := by
     intro p hp
     have hh : ℓ + a < ψ.symm (g (F p)) := hψ.lt_iff_lt.mp (by
@@ -251,7 +247,6 @@ private theorem exists_isOpen_graph_upper_saddle_cap {e : SphereTwo → Euclidea
   rw [← hzcap.2]
   exact (hψ (by linarith)).trans_le hzcap.1
 
-
 private theorem isCompact_reference_circle_compl_selected_arc
     (B : (ℝ × ℝ) ≃ₘ[ℝ] Schoenflies.Plane)
     (G : Schoenflies.Plane ≃ₘ[ℝ] Schoenflies.Plane)
@@ -288,7 +283,6 @@ private theorem isCompact_reference_circle_compl_selected_arc
         (by nlinarith only [hu1.1, hu1.2]))
   rw [← hEq, sdiff_self_inter]
   exact ((isCompact_sphere 0 r).image G.continuous).diff (B.toHomeomorph.isOpenMap _ hO)
-
 
 private theorem exists_exp_projection_eq_imp_mem_reference_wall
     (B : (ℝ × ℝ) ≃ₘ[ℝ] Schoenflies.Plane)
@@ -506,7 +500,7 @@ private theorem exists_reference_cap_side
     exact saddleBandLevelCurve_height hs ht hσ
       ⟨by linarith [hu.1], hu.2.trans_lt hh⟩ 0
   obtain ⟨V, hV, hcurve, hVsub, _, hVside⟩ :=
-    exists_open_side_neighborhood_of_saddleBandLevelCurve hC B hs ht hσ hh
+    exists_open_side_neighborhood_of_saddleBandLevelCurve_local hC B hs ht hσ hh
       hbound hselected hout hlevel
   refine ⟨V, hV, hcurve, hVsub, ?_⟩
   intro z hz
@@ -879,7 +873,7 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
   have hW : IsOpen W := (isOpen_lt continuous_subtype_val continuous_const).union
     (isOpen_lt continuous_const continuous_subtype_val)
   have hW0 : (0 : unitInterval) ∈ W := Or.inl (by simpa using hε)
-  have hW1 : (1 : unitInterval) ∈ W := Or.inr (by change 1 - ε < 1; linarith)
+  have hW1 : (1 : unitInterval) ∈ W := Or.inr (by change 1 - ε < 1; linarith only [hε])
   have hσsq : σ ^ 2 = 1 := by
     rcases hσ with hσ | hσ
     · rw [hσ]; norm_num
@@ -903,7 +897,7 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
         (G (c + s + t₀) '' closedBall 0 r)ᶜ := by
     have ht₀pos : 0 < t₀ := (half_pos hδ).trans ht₀.1
     have ht₀δ : t₀ ≤ δ := (ht₀.2.trans_le (min_le_left _ _)).le
-    have ht₀I : t₀ ∈ Icc (-δ) δ := ⟨by linarith, ht₀δ⟩
+    have ht₀I : t₀ ∈ Icc (-δ) δ := ⟨(neg_nonpos.mpr hδ.le).trans ht₀pos.le, ht₀δ⟩
     have ht₀cap : t₀ ∈ Icc (δ / 2) (e p 2 - r ^ 2 / 2 - (c + s)) :=
       ⟨ht₀.1.le, (ht₀.2.trans_le (min_le_right _ _)).le⟩
     have hcircle : G (c + s + t₀) '' sphere 0 r =
@@ -927,31 +921,31 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
       rintro _ ⟨_, ⟨u, hu, rfl⟩, rfl⟩
       have hnegσ : (-σ) ^ 2 = 1 := by simpa only [neg_sq] using hσsq
       have hzu := hrectangle (hmodelRect t₀ ht₀I (-σ) hnegσ u hu)
-      have huone : u ∈ Ioo (-1 : ℝ) 1 := ⟨by linarith [hu.1], by linarith [hu.2]⟩
+      have huone : u ∈ Ioo (-1 : ℝ) 1 := ⟨(neg_lt_neg hh1).trans_le hu.1, hu.2.trans_lt hh1⟩
       have hpoint := hgraph _ hzu
       rw [saddleBandLevelCurve_height hs.le ht₀pos hnegσ huone c] at hpoint
       exact ⟨β (saddleBandLevelCurve s t₀ (-σ) u), congrArg Prod.snd hpoint,
         congrArg Prod.fst hpoint⟩
     exact PlanarJordan.exists_cthickening_saddle_band_sublevel_disjoint_image_closedBall
       B.toHomeomorph (G (c + s + t₀)).toHomeomorph hs.le ht₀pos hσsq hh1 hcircle
-      hclosing (hcontact (c + s + t₀) ⟨by linarith [ht₀cap.1], by linarith [ht₀cap.2]⟩)
+      hclosing (hcontact (c + s + t₀) ⟨add_le_add le_rfl ht₀cap.1, by linarith only [ht₀cap.2]⟩)
       hopposite (by
         rintro _ ⟨u, hu, rfl⟩
         exact hmodelRect t₀ ht₀I (-σ) (by simpa only [neg_sq] using hσsq) u hu) ha
   have hgap : δ / 2 < min δ (e p 2 - r ^ 2 / 2 - (c + s)) :=
-    lt_min (half_lt_self hδ) (by linarith)
+    lt_min (half_lt_self hδ) (by linarith only [hab])
   obtain ⟨t₀, hτt₀, ht₀⟩ := exists_between hgap
   have ht₀pos : 0 < t₀ := (half_pos hδ).trans hτt₀
   have ht₀δ : t₀ < δ := ht₀.trans_le (min_le_left _ _)
   have ht₀b : c + s + t₀ < e p 2 - r ^ 2 / 2 := by
-    linarith [ht₀.trans_le (min_le_right _ _)]
+    linarith only [ht₀.trans_le (min_le_right _ _)]
   let d₀ := (t₀ + δ) / 2
-  have ht₀d₀ : t₀ < d₀ := by dsimp [d₀]; linarith
-  have hd₀δ : d₀ < δ := by dsimp [d₀]; linarith
+  have ht₀d₀ : t₀ < d₀ := by dsimp [d₀]; linarith only [ht₀δ]
+  have hd₀δ : d₀ < δ := by dsimp [d₀]; linarith only [ht₀δ]
   have hd₀pos : 0 < d₀ := ht₀pos.trans ht₀d₀
   have hJ : Icc (-d₀) d₀ ⊆ Ioo (-δ) δ := by
     intro t ht
-    constructor <;> linarith [ht.1, ht.2]
+    constructor <;> linarith only [ht.1, ht.2, hd₀δ]
   obtain ⟨εcut, hεcut, hεcutd, hεcutt, hεcuth, θ, hθ, hθ01, hθ0, hθ1, hθzero,
       κ, hκin, hκout, hθformula, Ξ, hΞ, hΞi, hΞ0, hΞheight, hΞbase, hΞarc,
       ⟨Vcut, hVcut, hKcut, hΞcut, hVregular⟩, S, hS, hΞS⟩ :=
@@ -967,8 +961,8 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
       (hz : |z.1| ≤ h) (hgraphz : (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2 = s + t) : z ∈ U := by
     apply hrectangle
     exact mem_rectangle_of_saddle_band_height_le (abs_lt.mp (hz.trans_lt hh1))
-      (by rw [hgraphz]; linarith [ht.2])
-      (hmodelRect d₀ ⟨by linarith, hd₀δ.le⟩ 1 (by norm_num) z.1 (abs_le.mp hz))
+      (by rw [hgraphz]; linarith only [ht.2])
+      (hmodelRect d₀ ⟨(neg_nonpos.mpr hδ.le).trans hd₀pos.le, hd₀δ.le⟩ 1 (by norm_num) z.1 (abs_le.mp hz))
   obtain ⟨P, hP, hPi, hPformula, hPiformula, hP₀⟩ :=
     exists_inverse_fiber_family (Ξ 1) (hΞheight 1) (hΞbase 1)
   have hParc (t : ℝ) (ht : t ∈ Icc (-d₀) d₀) (u : unitInterval) :
@@ -977,7 +971,7 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
     have hcur := congrArg Prod.snd (hΞarc 1 ⟨by norm_num, le_rfl⟩ t ht u)
     simpa only [sub_self, zero_mul, one_mul, zero_add] using hcur
   let ε₀ := min (t₀ / 4) ((d₀ - t₀) / 2)
-  have hε₀ : 0 < ε₀ := lt_min (by positivity) (half_pos (sub_pos.mpr ht₀d₀))
+  have hε₀ : 0 < ε₀ := lt_min (by exact div_pos ht₀pos (by norm_num)) (half_pos (sub_pos.mpr ht₀d₀))
   have hε₀t : ε₀ ≤ t₀ / 4 := min_le_left _ _
   have hε₀d : ε₀ ≤ (d₀ - t₀) / 2 := min_le_right _ _
   have hPC (t : ℝ) (ht : t ∈ Icc (t₀ - ε₀) (t₀ + ε₀)) :
@@ -985,22 +979,23 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
         (connectedComponentIn {x | c + s + t₀ ≤ e x 2} p ∩ {x | e x 2 = c + s + t₀})) =
       (fun x => (L (e x)).1) ''
         (connectedComponentIn {x | c + s + t ≤ e x 2} p ∩ {x | e x 2 = c + s + t}) := by
-    have htpos : 0 < t := by linarith [ht.1]
-    have htJ : t ∈ Icc (-d₀) d₀ := by constructor <;> linarith [ht.1, ht.2]
+    have htpos : 0 < t := by linarith only [ht.1, hε₀t, ht₀pos]
+    have htJ : t ∈ Icc (-d₀) d₀ :=
+      ⟨(neg_nonpos.mpr hd₀pos.le).trans htpos.le, by linarith only [ht.2, hε₀d, ht₀d₀]⟩
     have htδ : t ≤ δ := htJ.2.trans hd₀δ.le
     apply PlanarJordan.image_circle_eq_of_closing_arc_and_saddle_band_time_change
       (P t).toEquiv B hs.le ht₀pos.le htpos hσsq hh1
       (hcoverage t ⟨htpos, htδ⟩) (hcoverage t₀ ⟨ht₀pos, ht₀δ.le⟩)
       (θ := fun u => θ (t, u))
-      (fun u _ => hθ1 t u (Or.inl (by linarith [ht.1])))
+      (fun u _ => hθ1 t u (Or.inl (by linarith only [ht.1, hε₀t, ht₀pos])))
       (hParc t htJ)
     intro z hz hgraphz
     change (P t).symm (B z) = _
     rw [hPiformula]
     have hzV : (t, z) ∈ Vcut := by
       apply hKcut
-      refine ⟨⟨by linarith, htJ.2⟩, hz, hgraphz.ge, ?_⟩
-      simp only [hgraphz, hθ1 t z.1 (Or.inl (by linarith [ht.1])), sub_self, zero_mul,
+      refine ⟨⟨(neg_nonpos.mpr hεcut.le).trans htpos.le, htJ.2⟩, hz, hgraphz.ge, ?_⟩
+      simp only [hgraphz, hθ1 t z.1 (Or.inl (by linarith only [ht.1, hε₀t, ht₀pos])), sub_self, zero_mul,
         add_zero, le_refl]
     have hmodel := congrArg Prod.snd (hΞcut 1 ⟨by norm_num, le_rfl⟩ (t, z) hzV)
     simpa only [one_mul] using hmodel
@@ -1022,11 +1017,11 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
   have hcircle (t : ℝ) (ht : t ∈ Ioo (c + s + t₀ - djoin) (c + s + t₀ + djoin)) :
       Q t '' (G (c + s + t₀) '' sphere 0 r) = G t '' sphere 0 r := by
     have htime : t - (c + s) ∈ Icc (t₀ - ε₀) (t₀ + ε₀) := by
-      constructor <;> linarith [ht.1, ht.2]
+      constructor <;> linarith only [ht.1, ht.2, hdjoinε]
     have href : t₀ ∈ Icc (δ / 2) (e p 2 - r ^ 2 / 2 - (c + s)) :=
-      ⟨hτt₀.le, by linarith⟩
+      ⟨hτt₀.le, by linarith only [ht₀b]⟩
     have htarget : t - (c + s) ∈ Icc (δ / 2) (e p 2 - r ^ 2 / 2 - (c + s)) := by
-      constructor <;> linarith [ht.1, ht.2,
+      constructor <;> linarith only [ht.1, ht.2, hdjoinl, hdjoinr, hτt₀, ht₀,
         min_le_right δ (e p 2 - r ^ 2 / 2 - (c + s))]
     have hh := hPC (t - (c + s)) htime
     dsimp only at hCcap
@@ -1038,14 +1033,15 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
       D, hD, _, hDlo, hDhi, hregion, hinter, hDlower⟩ :=
     exists_diffeomorph_heightCapRegion_lower_family_of_image_sphere_eq
       (L ∘ e) G Q hG hGi hQ hQi A hA
-      (by linarith : c + s + δ / 2 ≤ c + s + t₀ - djoin)
-      (by linarith [min_le_right δ (e p 2 - r ^ 2 / 2 - (c + s))] :
+      (by linarith only [hdjoinl, hτt₀] : c + s + δ / 2 ≤ c + s + t₀ - djoin)
+      (by linarith only [hdjoinr, ht₀,
+        min_le_right δ (e p 2 - r ^ 2 / 2 - (c + s))] :
         c + s + t₀ + djoin < e p 2 - r ^ 2 / 2)
       hdjoin rfl hr hrR hrR₀.le hrτcap.le hδcap hmodel hnormal' hcontact hQ₀ hcircle
   have hεsub : Ioo (t₀ - εjoin) (t₀ + εjoin) ⊆
       Ioo (δ / 2) (min δ (e p 2 - r ^ 2 / 2 - (c + s))) := by
     intro t ht
-    constructor <;> linarith [ht.1, ht.2]
+    constructor <;> linarith only [ht.1, ht.2, hεjoinle, hdjoinl, hdjoinr, hτt₀, ht₀]
   have hHdisk (t : ℝ) (ht : c + s + t₀ - εjoin < t) :
       H t '' closedBall 0 r = G t '' closedBall 0 r := by
     rw [hHhi t ht, hFdisk]
@@ -1066,21 +1062,21 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
         (G (c + s + t₀) '' sphere 0 r) ×ˢ Icc (c + s + t₀) (e p 2 - r ^ 2 / 2) := by
     apply hTwhole (L ∘ e) (closedBall 0 r) (sphere 0 r)
     intro t ht
-    have htime : c + s + t₀ - εjoin < t := by linarith [ht.1]
+    have htime : c + s + t₀ - εjoin < t := by linarith only [ht.1, hεjoin]
     rw [hHdisk t htime, hHsphere t htime]
-    exact hcontact t ⟨by linarith [ht.1], ht.2⟩
+    exact hcontact t ⟨(add_le_add le_rfl hτt₀.le).trans ht.1, ht.2⟩
   let d := min d₀ (t₀ + εjoin / 2)
-  have ht₀d : t₀ < d := lt_min ht₀d₀ (by linarith)
+  have ht₀d : t₀ < d := lt_min ht₀d₀ (by linarith only [hεjoin])
   have hdd₀ : d ≤ d₀ := min_le_left _ _
   have hdδ : d < δ := hdd₀.trans_lt hd₀δ
-  have hdjoin : d < t₀ + εjoin := (min_le_right _ _).trans_lt (by linarith)
+  have hdjoin : d < t₀ + εjoin := (min_le_right _ _).trans_lt (by linarith only [hεjoin])
   have hdsub : Icc (-d) d ⊆ Icc (-d₀) d₀ := by
     intro t ht
-    constructor <;> linarith [ht.1, ht.2]
+    constructor <;> linarith only [ht.1, ht.2, hdd₀]
   have hTlower (t : ℝ) (ht : t < t₀ + εjoin) (y : Plane) :
       T (y, c + s + t) = ((Ξ 1 (t, y)).2, c + s + t) := by
     have htrack := hTtrack (c + s + t) ((G (c + s + t₀)).symm ((P t).symm y))
-    rw [hHlo (c + s + t) (by linarith)] at htrack
+    rw [hHlo (c + s + t) (by linarith only [ht])] at htrack
     change T (P (c + s + t - (c + s))
       (G (c + s + t₀) ((G (c + s + t₀)).symm ((P t).symm y))), c + s + t) =
       (G (c + s + t₀) ((G (c + s + t₀)).symm ((P t).symm y)), c + s + t) at htrack
@@ -1107,8 +1103,8 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
     by_cases ht : q.1 ≤ t₀
     · exact le_add_of_nonneg_right
         (mul_nonneg (sub_nonneg.mpr (hθ01 _).2) (sub_nonneg.mpr ht))
-    · rw [hθ1 q.1 q.2.1 (Or.inl (by linarith))]
-      simp
+    · rw [hθ1 q.1 q.2.1 (Or.inl (by linarith only [ht, ht₀pos]))]
+      simp only [sub_self, zero_mul, add_zero, le_refl]
   have hKV : {q : ℝ × (ℝ × ℝ) | q.1 ∈ Icc (-εcut) d ∧ |q.2.1| ≤ h ∧
       (1 - q.2.1 ^ 2) * (q.2.2 ^ 2 + 2 * s) / 2 = s + q.1} ⊆ V :=
     hrawFilled.trans hKfilledV
@@ -1135,12 +1131,18 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
         (sub_nonneg.mpr ht₀d.le)
       nlinarith only [hfirst, hsecond, hq.2.2.2]
     exact mem_rectangle_of_saddle_band_height_le (abs_lt.mp (hq.2.1.trans_lt hh1))
-      henergy (hmodelRect d ⟨by linarith, hdδ.le⟩ 1 (by norm_num) q.2.1
+      henergy (hmodelRect d ⟨(neg_nonpos.mpr hδ.le).trans (ht₀pos.trans ht₀d).le, hdδ.le⟩ 1 (by norm_num) q.2.1
         (abs_le.mp hq.2.1))
   have henergyContinuous : Continuous (fun q : ℝ × (ℝ × ℝ) =>
-      (1 - q.2.1 ^ 2) * (q.2.2 ^ 2 + 2 * s) / 2) := by fun_prop
+      (1 - q.2.1 ^ 2) * (q.2.2 ^ 2 + 2 * s) / 2) :=
+    ((continuous_const.sub (continuous_snd.fst.pow 2)).mul
+      ((continuous_snd.snd.pow 2).add continuous_const)).div_const 2
   have hupperContinuous : Continuous (fun q : ℝ × (ℝ × ℝ) =>
-      s + q.1 + (1 - θ (q.1, q.2.1)) * (t₀ - q.1)) := by fun_prop
+      s + q.1 + (1 - θ (q.1, q.2.1)) * (t₀ - q.1)) :=
+    (continuous_const.add continuous_fst).add
+      ((continuous_const.sub (hθ.continuous.comp
+        (continuous_fst.prodMk continuous_snd.fst))).mul
+          (continuous_const.sub continuous_fst))
   have hfilledClosed : IsClosed Kfilled :=
     (isClosed_Icc.preimage continuous_fst).inter
       ((isClosed_le (continuous_snd.fst.abs) continuous_const).inter
@@ -1196,9 +1198,10 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
       (B.symm (B q.2)).2 ∈ Ioo (-(2 * ρ)) (2 * ρ) ∧
         c + s + q.1 - (c + s) ∈ Ioo (-(2 * δ)) (2 * δ)
     rw [B.symm_apply_apply, add_sub_cancel_left]
-    exact ⟨⟨by linarith [hrect.1.1], by linarith [hrect.1.2]⟩,
-      ⟨by linarith [hrect.2.1], by linarith [hrect.2.2]⟩,
-      ⟨by linarith [hq.1.1], by linarith [hq.1.2]⟩⟩
+    exact ⟨⟨by linarith only [hrect.1.1, hh], by linarith only [hrect.1.2, hh]⟩,
+      ⟨by linarith only [hrect.2.1, hρ], by linarith only [hrect.2.2, hρ]⟩,
+      ⟨by linarith only [hq.1.1, hεcutt, ht₀δ, hδ],
+        by linarith only [hq.1.2, hdδ, hδ]⟩⟩
   have hTmodelPhys (y : Plane × ℝ) (hy : y ∈ Vphys) :
       T y = (B (saddleBandCurve (B.symm y.1)
         (θ (y.2 - (c + s), (B.symm y.1).1) * (t₀ - (y.2 - (c + s))))), y.2) := by
@@ -1213,7 +1216,8 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
         rcases hVreg (y.2 - (c + s), B.symm y.1) hy with hz | hr
         · exact Or.inl hz
         · exact Or.inr ⟨hr.1, hr.2.1, hr.2.2.le⟩)
-      (hfilledCompact.image (by fun_prop)) hfilledPhysV hfilledPhysW
+      (hfilledCompact.image ((B.continuous.comp continuous_snd).prodMk
+        (continuous_const.add continuous_fst))) hfilledPhysV hfilledPhysW
   have hZT : Z ⊆ T '' ((fun q : ℝ × (ℝ × ℝ) => (B q.2, c + s + q.1)) '' V) := by
     rwa [hVphysEq] at hZTphys
   have hρZ : cthickening ρclear
@@ -1221,13 +1225,14 @@ private theorem exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap
     (cthickening_subset_of_subset _ (image_mono (image_mono hrawFilled))).trans hρfilledZ
   obtain ⟨O, hO, g, hg, hgt, Wgraph, hWgraph, hWZ, hWO, hgraphcover, hgrapheq⟩ :=
     exists_isOpen_inter_eq_graph_of_saddle_band_cutoff B.toHomeomorph κ.contDiff
-      ht₀pos (show -εcut < t₀ / 2 by linarith) hθformula hZ hZeq
+      ht₀pos (show -εcut < t₀ / 2 by linarith only [hεcut, ht₀pos]) hθformula hZ hZeq
   have hactive : T '' ((fun q : ℝ × (ℝ × ℝ) => (B q.2, c + s + q.1)) ''
       {q | q.1 ∈ Ioo (-εcut) (t₀ / 2) ∧ |q.2.1| < h / 2 ∧
         (1 - q.2.1 ^ 2) * (q.2.2 ^ 2 + 2 * s) / 2 = s + q.1}) ⊆ Wgraph := by
     rintro y ⟨_, ⟨q, hq, rfl⟩, rfl⟩
     have hqK : q ∈ K :=
-      ⟨⟨hq.1.1.le, by linarith [hq.1.2]⟩, by linarith [hq.2.1], hq.2.2⟩
+      ⟨⟨hq.1.1.le, by linarith only [hq.1.2, ht₀pos, ht₀d]⟩,
+        by linarith only [hq.2.1, hh], hq.2.2⟩
     have hqZ : T (B q.2, c + s + q.1) ∈ Z :=
       hρZ (self_subset_cthickening _ ⟨_, ⟨q, hqK, rfl⟩, rfl⟩)
     have hsourceq : L (e (β q.2)) = (B q.2, c + s + q.1) := by
@@ -1446,7 +1451,7 @@ private theorem exists_isOpen_graph_reference_neck
       exact hyA ⟨_, ⟨u, ⟨hu.1.le, hu.2.le⟩, rfl⟩, heq⟩
     · linarith only [ht.2, hτd]
   obtain ⟨W, hW, hneckW, hneckEq⟩ :=
-    exists_isOpen_inter_range_eq_paraboloid_of_cylinder he (by simp) Q G.toEquiv ψ
+    IsSmoothEmbedding.exists_isOpen_inter_range_eq_paraboloid he (by simp) Q G.toEquiv ψ
       (a := ℓ - ε) (d := ℓ + τ) (b := b) (m := m)
       hbaseb hbm hr hrsq hψ hψb hQfull hAinner hneckRange
   refine ⟨W, hW, ?_, by simpa only [range_comp] using hneckEq⟩
@@ -1722,31 +1727,31 @@ private theorem saddleBandLevelCurve_subset_height_projection_of_graph
   exact ⟨β (saddleBandLevelCurve s t σ u), congrArg Prod.snd hpoint,
     congrArg Prod.fst hpoint⟩
 
-private abbrev saddleCutoffHalfBand (s h v₀ σ εcut j : ℝ) : Set (ℝ × ℝ) :=
+abbrev saddleCutoffHalfBand (s h v₀ σ εcut j : ℝ) : Set (ℝ × ℝ) :=
   ({z : ℝ × ℝ | |z.1| ≤ 5 * h / 8 ∧ -v₀ ≤ σ * z.2 ∧
   -εcut / 2 ≤ (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2 - s ∧
   (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2 - s ≤ j})
 
-private noncomputable abbrev saddleCutoffModelMap (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
+noncomputable abbrev saddleCutoffModelMap (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
     (T : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ)) (c s : ℝ) : (ℝ × ℝ) → (ℝ × ℝ) × ℝ :=
   (fun z : ℝ × ℝ =>
   (B.symm (T (B z, c + (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2)).1,
     (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2 - s))
 
-private noncomputable abbrev saddleCutoffSource (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
+noncomputable abbrev saddleCutoffSource (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
     (T : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ)) (G : ℝ → Plane ≃ₘ[ℝ] Plane)
     (c s t₀ r h v₀ σ εcut j : ℝ) : Set (Plane × ℝ) :=
   (((fun q : (ℝ × ℝ) × ℝ => (B q.1, q.2)) '' ((saddleCutoffModelMap B T c s) '' (saddleCutoffHalfBand s h v₀ σ εcut j))) ∪
   (G (c + s + t₀) '' sphere 0 r \ B ''
     (saddleBandLevelCurve s t₀ σ '' Ioo (-(5 * h / 8)) (5 * h / 8))) ×ˢ Icc (-εcut / 2) j)
 
-private noncomputable abbrev saddleCutoffUpperCap (D : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ))
+noncomputable abbrev saddleCutoffUpperCap (D : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ))
     (T : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ)) (G : ℝ → Plane ≃ₘ[ℝ] Plane)
     (c s t₀ r j b m : ℝ) : Set (Plane × ℝ) :=
   ((G (c + s + t₀) '' sphere 0 r) ×ˢ Icc (c + s + j) b ∪
   (D.trans T) '' {q : Plane × ℝ | b ≤ q.2 ∧ q.2 = m - ‖q.1‖ ^ 2 / 2})
 
-private noncomputable abbrev saddleCutoffSurfacePatch (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
+noncomputable abbrev saddleCutoffSurfacePatch (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
     (D : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ)) (T : (Plane × ℝ) ≃ₘ[ℝ] (Plane × ℝ))
     (G : ℝ → Plane ≃ₘ[ℝ] Plane) (c s t₀ r h v₀ σ εcut j b m : ℝ) : Set (Plane × ℝ) :=
   ((fun q : Plane × ℝ => (q.1, c + s + q.2)) '' (saddleCutoffSource B T G c s t₀ r h v₀ σ εcut j) ∪ (saddleCutoffUpperCap D T G c s t₀ r j b m))
@@ -1808,7 +1813,6 @@ private theorem lt_graph_on_interior_saddle_cutoff_region
   apply lt_of_le_of_ne (hlower q hq)
   intro he
   exact disjoint_left.mp disjoint_interior_frontier hx (hbottom q hq he.symm)
-
 
 section CutoffGraphBoundary
 
@@ -2151,10 +2155,7 @@ private theorem exists_saddle_cutoff_graph_boundary_collars
   rw [hQheight, hTheight] at hy'
   exact hy'
 
-
-
 end CutoffGraphBoundary
-
 
 private theorem exists_cutoff_projection_graph_and_boundary_collars {e : ↑SphereTwo → EuclideanThree}
   (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e) (B : (ℝ × ℝ) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 2)) {β : ℝ × ℝ → ↑SphereTwo}
@@ -2554,7 +2555,6 @@ private theorem exists_cutoff_projection_graph_and_boundary_collars {e : ↑Sphe
         simpa only [← range_comp, Function.comp_def] using hc)
       hwholeTrace he
 
-
 theorem exists_height_preserving_diffeomorph_saddle_cutoff_graph_and_cap_of_one_saddle
     {e : SphereTwo → EuclideanThree} (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)
     (hnd : ∀ x, IsCriticalPointAt (𝓡 2) (fun x => e x 2) x →
@@ -2803,18 +2803,188 @@ theorem exists_height_preserving_diffeomorph_saddle_cutoff_graph_and_cap_of_one_
                       (fun y => (Q (y, c + s + (-ε / 2))).1) ''
                         (G (c + s + t₀) '' sphere 0 r \ B ''
                           (saddleBandLevelCurve s t₀ σ '' Ioo (-(5 * h / 8)) (5 * h / 8)))) := by
-  obtain ⟨p, hpmax, hpnd, hpnotmax, σ, hσ, h, hh, hh1, δ, hδ,
-      η, hη, Φ, hΦ, hΦi, hΦ0, hγ, hslices, hcoverage,
-      r, hr, hab, A, hA, hcap, G, hG, hGi, hCcap, hcontact,
-      t₀, hτt₀, ht₀δ, ht₀b, d, ht₀d, hdδ, εcut, hεcut, hεcutt, hεcuth,
-      θ, hθ, hθ01, hθ0, hθ1, hθzero, κ, hκin, hκout, hθformula, ν, hν, hνsub,
-      H, hH, hHi, hH₀, hHdisk, D, hD, hDlo, hDhi, hregion, hinter,
-      T, hT, hTheight, hTbase, hTarc, hwhole, V, hV, hKV, hVreg, hTmodel,
-      hrawU, Z, hZ, hZT, hZeq, ρclear, hρclear, hρZ, hρfilledZ,
-      ρ, hρ, hrectangle, hmodelRect, hclear, O, hO, g, hg, hgt,
-      Wgraph, hWgraph, hWZ, hWO, hactive, hgrapheq, hcontactRect⟩ :=
+  obtain ⟨p, hp⟩ :=
     exists_height_preserving_diffeomorph_saddle_cutoff_model_and_cap_of_one_saddle he hnd hinj hone hconn
       B hU hzero hβ hs hgraph hβcrit hβindex
+  have hpmax := hp.1
+  have hp := hp.2
+  have hpnd := hp.1
+  have hp := hp.2
+  have hpnotmax := hp.1
+  have hp := hp.2
+  obtain ⟨σ, hp⟩ := hp
+  have hσ := hp.1
+  have hp := hp.2
+  obtain ⟨h, hp⟩ := hp
+  have hh := hp.1
+  have hp := hp.2
+  have hh1 := hp.1
+  have hp := hp.2
+  obtain ⟨δ, hp⟩ := hp
+  have hδ := hp.1
+  have hp := hp.2
+  obtain ⟨η, hp⟩ := hp
+  have hη := hp.1
+  have hp := hp.2
+  obtain ⟨Φ, hp⟩ := hp
+  have hΦ := hp.1
+  have hp := hp.2
+  have hΦi := hp.1
+  have hp := hp.2
+  have hΦ0 := hp.1
+  have hp := hp.2
+  have hγ := hp.1
+  have hp := hp.2
+  have hslices := hp.1
+  have hp := hp.2
+  have hcoverage := hp.1
+  have hp := hp.2
+  obtain ⟨r, hp⟩ := hp
+  have hr := hp.1
+  have hp := hp.2
+  have hab := hp.1
+  have hp := hp.2
+  obtain ⟨A, hp⟩ := hp
+  have hA := hp.1
+  have hp := hp.2
+  have hcap := hp.1
+  have hp := hp.2
+  obtain ⟨G, hp⟩ := hp
+  have hG := hp.1
+  have hp := hp.2
+  have hGi := hp.1
+  have hp := hp.2
+  have hCcap := hp.1
+  have hp := hp.2
+  have hcontact := hp.1
+  have hp := hp.2
+  obtain ⟨t₀, hp⟩ := hp
+  have hτt₀ := hp.1
+  have hp := hp.2
+  have ht₀δ := hp.1
+  have hp := hp.2
+  have ht₀b := hp.1
+  have hp := hp.2
+  obtain ⟨d, hp⟩ := hp
+  have ht₀d := hp.1
+  have hp := hp.2
+  have hdδ := hp.1
+  have hp := hp.2
+  obtain ⟨εcut, hp⟩ := hp
+  have hεcut := hp.1
+  have hp := hp.2
+  have hεcutt := hp.1
+  have hp := hp.2
+  have hεcuth := hp.1
+  have hp := hp.2
+  obtain ⟨θ, hp⟩ := hp
+  have hθ := hp.1
+  have hp := hp.2
+  have hθ01 := hp.1
+  have hp := hp.2
+  have hθ0 := hp.1
+  have hp := hp.2
+  have hθ1 := hp.1
+  have hp := hp.2
+  have hθzero := hp.1
+  have hp := hp.2
+  obtain ⟨κ, hp⟩ := hp
+  have hκin := hp.1
+  have hp := hp.2
+  have hκout := hp.1
+  have hp := hp.2
+  have hθformula := hp.1
+  have hp := hp.2
+  obtain ⟨ν, hp⟩ := hp
+  have hν := hp.1
+  have hp := hp.2
+  have hνsub := hp.1
+  have hp := hp.2
+  obtain ⟨H, hp⟩ := hp
+  have hH := hp.1
+  have hp := hp.2
+  have hHi := hp.1
+  have hp := hp.2
+  have hH₀ := hp.1
+  have hp := hp.2
+  have hHdisk := hp.1
+  have hp := hp.2
+  obtain ⟨D, hp⟩ := hp
+  have hD := hp.1
+  have hp := hp.2
+  have hDlo := hp.1
+  have hp := hp.2
+  have hDhi := hp.1
+  have hp := hp.2
+  have hregion := hp.1
+  have hp := hp.2
+  have hinter := hp.1
+  have hp := hp.2
+  obtain ⟨T, hp⟩ := hp
+  have hT := hp.1
+  have hp := hp.2
+  have hTheight := hp.1
+  have hp := hp.2
+  have hTbase := hp.1
+  have hp := hp.2
+  have hTarc := hp.1
+  have hp := hp.2
+  have hwhole := hp.1
+  have hp := hp.2
+  obtain ⟨V, hp⟩ := hp
+  have hV := hp.1
+  have hp := hp.2
+  have hKV := hp.1
+  have hp := hp.2
+  have hVreg := hp.1
+  have hp := hp.2
+  have hTmodel := hp.1
+  have hp := hp.2
+  have hrawU := hp.1
+  have hp := hp.2
+  obtain ⟨Z, hp⟩ := hp
+  have hZ := hp.1
+  have hp := hp.2
+  have hZT := hp.1
+  have hp := hp.2
+  have hZeq := hp.1
+  have hp := hp.2
+  obtain ⟨ρclear, hp⟩ := hp
+  have hρclear := hp.1
+  have hp := hp.2
+  have hρZ := hp.1
+  have hp := hp.2
+  have hρfilledZ := hp.1
+  have hp := hp.2
+  obtain ⟨ρ, hp⟩ := hp
+  have hρ := hp.1
+  have hp := hp.2
+  have hrectangle := hp.1
+  have hp := hp.2
+  have hmodelRect := hp.1
+  have hp := hp.2
+  have hclear := hp.1
+  have hp := hp.2
+  obtain ⟨O, hp⟩ := hp
+  have hO := hp.1
+  have hp := hp.2
+  obtain ⟨g, hp⟩ := hp
+  have hg := hp.1
+  have hp := hp.2
+  have hgt := hp.1
+  have hp := hp.2
+  obtain ⟨Wgraph, hp⟩ := hp
+  have hWgraph := hp.1
+  have hp := hp.2
+  have hWZ := hp.1
+  have hp := hp.2
+  have hWO := hp.1
+  have hp := hp.2
+  have hactive := hp.1
+  have hp := hp.2
+  have hgrapheq := hp.1
+  have hp := hp.2
+  have hcontactRect := hp
   let L := EuclideanSpace.equivProdLast (𝕜 := ℝ) 2
   let γ := fun q : ℝ × unitInterval => (L (e (Φ (q.1 - δ / 2) (η q.2)))).1
   have ht₀pos : 0 < t₀ := (half_pos hδ).trans hτt₀
@@ -2928,7 +3098,6 @@ theorem exists_height_preserving_diffeomorph_saddle_cutoff_graph_and_cap_of_one_
     ρ hmodelRect hclear ht₀pos hσsq hreferenceWall hcircleRef Vside hVside hcurveVside hside hlowerClearance hwedge
     hcurveRef v₀ hv₀ hv₀t hwide
 
-
 theorem exists_height_preserving_diffeomorph_saddle_cutoff_and_cap_of_one_saddle
     {e : SphereTwo → EuclideanThree} (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)
     (hnd : ∀ x, IsCriticalPointAt (𝓡 2) (fun x => e x 2) x →
@@ -3035,23 +3204,156 @@ theorem exists_height_preserving_diffeomorph_saddle_cutoff_and_cap_of_one_saddle
               θ (q.2 - (c + s), (B.symm q.1).1) * (t₀ - (q.2 - (c + s)))} ∧
         ∃ ρ > 0, cthickening ρ
           (T '' ((fun q : ℝ × (ℝ × ℝ) => (B q.2, c + s + q.1)) '' K)) ⊆ Z := by
-  obtain ⟨p, hpmax, hpnd, hpnotmax, σ, hσ, h, hh, hh1, δ, hδ,
-      η, hη, Φ, hΦ, hΦi, hΦ0, hγ, hslices, hcoverage,
-      r, hr, hab, A, hA, hcap, G, hG, hGi, hCcap, hcontact,
-      t₀, hτt₀, ht₀δ, ht₀b, d, ht₀d, hdδ, ε, hε, hεt, hεh,
-      θ, hθ, hθ01, hθ0, hθ1, hθzero, _, _, _, _, ν, hν, hνsub,
-      H, hH, hHi, hH₀, hHdisk, D, hD, hDlo, hDhi, hregion, hinter,
-      T, hT, hTheight, hTbase, hTarc, hwhole, V, hV, hKV, hVreg, hTmodel,
-      hrawU, Z, hZ, hZT, hZeq, ρ, hρ, hρZ, _, _⟩ :=
+  obtain ⟨p, hp⟩ :=
     exists_height_preserving_diffeomorph_saddle_cutoff_graph_and_cap_of_one_saddle
       he hnd hinj hone hconn B hU hzero hβ hs hgraph hβcrit hβindex
-  exact ⟨p, hpmax, hpnd, hpnotmax, σ, hσ, h, hh, hh1, δ, hδ,
-    η, hη, Φ, hΦ, hΦi, hΦ0, hγ, hslices, hcoverage,
-    r, hr, hab, A, hA, hcap, G, hG, hGi, hCcap, hcontact,
-    t₀, hτt₀, ht₀δ, ht₀b, d, ht₀d, hdδ, ε, hε, hεt, hεh,
-    θ, hθ, hθ01, hθ0, hθ1, hθzero, ν, hν, hνsub,
-    H, hH, hHi, hH₀, hHdisk, D, hD, hDlo, hDhi, hregion, hinter,
-    T, hT, hTheight, hTbase, hTarc, hwhole, V, hV, hKV, hVreg, hTmodel,
-    hrawU, Z, hZ, hZT, hZeq, ρ, hρ, hρZ⟩
+  have hpmax := hp.1
+  have hp := hp.2
+  have hpnd := hp.1
+  have hp := hp.2
+  have hpnotmax := hp.1
+  have hp := hp.2
+  obtain ⟨σ, hp⟩ := hp
+  have hσ := hp.1
+  have hp := hp.2
+  obtain ⟨h, hp⟩ := hp
+  have hh := hp.1
+  have hp := hp.2
+  have hh1 := hp.1
+  have hp := hp.2
+  obtain ⟨δ, hp⟩ := hp
+  have hδ := hp.1
+  have hp := hp.2
+  obtain ⟨η, hp⟩ := hp
+  have hη := hp.1
+  have hp := hp.2
+  obtain ⟨Φ, hp⟩ := hp
+  have hΦ := hp.1
+  have hp := hp.2
+  have hΦi := hp.1
+  have hp := hp.2
+  have hΦ0 := hp.1
+  have hp := hp.2
+  have hγ := hp.1
+  have hp := hp.2
+  have hslices := hp.1
+  have hp := hp.2
+  have hcoverage := hp.1
+  have hp := hp.2
+  obtain ⟨r, hp⟩ := hp
+  have hr := hp.1
+  have hp := hp.2
+  have hab := hp.1
+  have hp := hp.2
+  obtain ⟨A, hp⟩ := hp
+  have hA := hp.1
+  have hp := hp.2
+  have hcap := hp.1
+  have hp := hp.2
+  obtain ⟨G, hp⟩ := hp
+  have hG := hp.1
+  have hp := hp.2
+  have hGi := hp.1
+  have hp := hp.2
+  have hCcap := hp.1
+  have hp := hp.2
+  have hcontact := hp.1
+  have hp := hp.2
+  obtain ⟨t₀, hp⟩ := hp
+  have hτt₀ := hp.1
+  have hp := hp.2
+  have ht₀δ := hp.1
+  have hp := hp.2
+  have ht₀b := hp.1
+  have hp := hp.2
+  obtain ⟨d, hp⟩ := hp
+  have ht₀d := hp.1
+  have hp := hp.2
+  have hdδ := hp.1
+  have hp := hp.2
+  obtain ⟨ε, hp⟩ := hp
+  have hε := hp.1
+  have hp := hp.2
+  have hεt := hp.1
+  have hp := hp.2
+  have hεh := hp.1
+  have hp := hp.2
+  obtain ⟨θ, hp⟩ := hp
+  have hθ := hp.1
+  have hp := hp.2
+  have hθ01 := hp.1
+  have hp := hp.2
+  have hθ0 := hp.1
+  have hp := hp.2
+  have hθ1 := hp.1
+  have hp := hp.2
+  have hθzero := hp.1
+  have hp := hp.2
+  obtain ⟨_, hp⟩ := hp
+  have hp := hp.2
+  have hp := hp.2
+  have hp := hp.2
+  obtain ⟨ν, hp⟩ := hp
+  have hν := hp.1
+  have hp := hp.2
+  have hνsub := hp.1
+  have hp := hp.2
+  obtain ⟨H, hp⟩ := hp
+  have hH := hp.1
+  have hp := hp.2
+  have hHi := hp.1
+  have hp := hp.2
+  have hH₀ := hp.1
+  have hp := hp.2
+  have hHdisk := hp.1
+  have hp := hp.2
+  obtain ⟨D, hp⟩ := hp
+  have hD := hp.1
+  have hp := hp.2
+  have hDlo := hp.1
+  have hp := hp.2
+  have hDhi := hp.1
+  have hp := hp.2
+  have hregion := hp.1
+  have hp := hp.2
+  have hinter := hp.1
+  have hp := hp.2
+  obtain ⟨T, hp⟩ := hp
+  have hT := hp.1
+  have hp := hp.2
+  have hTheight := hp.1
+  have hp := hp.2
+  have hTbase := hp.1
+  have hp := hp.2
+  have hTarc := hp.1
+  have hp := hp.2
+  have hwhole := hp.1
+  have hp := hp.2
+  obtain ⟨V, hp⟩ := hp
+  have hV := hp.1
+  have hp := hp.2
+  have hKV := hp.1
+  have hp := hp.2
+  have hVreg := hp.1
+  have hp := hp.2
+  have hTmodel := hp.1
+  have hp := hp.2
+  have hrawU := hp.1
+  have hp := hp.2
+  obtain ⟨Z, hp⟩ := hp
+  have hZ := hp.1
+  have hp := hp.2
+  have hZT := hp.1
+  have hp := hp.2
+  have hZeq := hp.1
+  have hp := hp.2
+  obtain ⟨ρ, hp⟩ := hp
+  have hρ := hp.1
+  have hp := hp.2
+  have hρZ := hp.1
+  exact ⟨p, hpmax, hpnd, hpnotmax, σ, hσ, h, hh, hh1, δ, hδ, η, hη, Φ, hΦ, hΦi, hΦ0, hγ, hslices, hcoverage, r,
+     hr, hab, A, hA, hcap, G, hG, hGi, hCcap, hcontact, t₀, hτt₀, ht₀δ, ht₀b, d, ht₀d, hdδ, ε, hε, hεt, hεh, θ,
+     hθ, hθ01, hθ0, hθ1, hθzero, ν, hν, hνsub, H, hH, hHi, hH₀, hHdisk, D, hD, hDlo, hDhi, hregion, hinter, T, hT,
+     hTheight, hTbase, hTarc, hwhole, V, hV, hKV, hVreg, hTmodel, hrawU, Z, hZ, hZT, hZeq, ρ, hρ, hρZ⟩
 
 end DifferentialGeometry.Topology.SphereSeparation

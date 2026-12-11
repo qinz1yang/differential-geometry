@@ -1,24 +1,27 @@
-import DifferentialGeometry.Tensor.Multilinear.BundleComp
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TriangularJets
-import DifferentialGeometry.Analysis.Calculus.Multilinear
-import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackTensor
-import DifferentialGeometry.Geometry.Connection.Laplacian.CovariantTensor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Multilinear
+public import DifferentialGeometry.Geometry.Connection.Laplacian.CovariantTensor
+public import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackTensor
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TriangularJets
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Coordinates
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators Topology
+open DifferentialGeometry.Geometry.TensorField
+open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -29,7 +32,7 @@ private theorem tensor0S_pullback_hasDerivWithinAt_of_endomorphism
     {k : ℕ} {x : M} {t : ℝ} (A : ℝ → Tensor0SSpace k I x)
     (B : Tensor0SSpace k I x) (L : TangentSpace I x →L[ℝ] TangentSpace I x)
     (hA : ∀ v, HasDerivAt (fun s => A s v)
-      ((B - covariantEndomorphismAction0S (A t) L) v) t)
+      ((B - DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (A t) L) v) t)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ι : ℝ → F →L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ∀ v, HasDerivWithinAt (fun s => ι s v) (L (ι t v)) J t)
@@ -37,21 +40,21 @@ private theorem tensor0S_pullback_hasDerivWithinAt_of_endomorphism
     HasDerivWithinAt (fun s => A s (fun q => ι s (v q)))
       (B (fun q => ι t (v q))) J t := by
   let e := tensor0SSpaceFiberContinuousLinearEquiv (I := I) k x
-  have hT : HasDerivAt (fun s => e (A s)) (e (B - covariantEndomorphismAction0S (A t) L)) t := by
+  have hT : HasDerivAt (fun s => e (A s)) (e (B - DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (A t) L)) t := by
     apply ContinuousMultilinearMap.hasDerivAt_of_basis_eval (coordinateFrameAtToBasis (I := I) x)
     intro m
     exact hA (fun q => coordinateFrameAtToBasis (I := I) x (m q))
   have hd := hT.hasDerivWithinAt.continuousMultilinearMap_apply (fun q => hι (v q))
   apply hd.congr_deriv
-  change (B - covariantEndomorphismAction0S (A t) L) (fun q => ι t (v q)) +
+  change (B - DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (A t) L) (fun q => ι t (v q)) +
     ∑ q, A t (Function.update (fun j => ι t (v j)) q (L (ι t (v q)))) = _
-  rw [Tensor0SSpace.sub_apply, covariantEndomorphismAction0S_apply]
+  rw [Tensor0SSpace.sub_apply, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S_apply]
   exact sub_add_cancel _ _
 
 private theorem tensor0S_pullback_hasDerivWithinAt_laplacian
-    [I.Boundaryless] {k : ℕ} {t : ℝ}
+    {k : ℕ} {t : ℝ}
     (g : SmoothRiemannianMetric I M)
-    (A : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) k)
+    (A : ℝ → Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) k)
     (B : ∀ y, Tensor0SSpace k I y)
     (φ : ℝ → ∀ y, TangentSpace I y ≃L[ℝ] TangentSpace I y)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) 1
@@ -60,25 +63,25 @@ private theorem tensor0S_pullback_hasDerivWithinAt_laplacian
     (x : M) (L : TangentSpace I x →L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hode : ∀ v, HasDerivWithinAt (fun s => φ s x v) (L (φ t x v)) J t)
     (hA : ∀ v, HasDerivAt (fun s => A s x v)
-      ((roughLap0SField g (A t) x + B x - covariantEndomorphismAction0S (A t x) L) v) t)
+      ((roughLap0SField g (A t) x + B x - DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (A t x) L) v) t)
     (v : Fin k → TangentSpace I x) :
     HasDerivWithinAt (fun s => tensor0SPullbackCLE k (φ s x).toLinearEquiv (A s x) v)
       (rawBundleConnLap g
         ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)).multilinear k)
+          (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)).multilinear k)
         (fun y => tensor0SPullbackCLE k (φ t y).toLinearEquiv (A t y)) x v +
         tensor0SPullbackCLE k (φ t x).toLinearEquiv (B x) v) J t := by
   have hd := tensor0S_pullback_hasDerivWithinAt_of_endomorphism
     (fun s => A s x) (roughLap0SField g (A t) x + B x) L hA
     (fun s => (φ s x).toContinuousLinearMap) hode v
   have hlap := rawBundleConnLap_multilinear_pullbackFiberwiseLinearEquiv
-    (φ t) hφ g (LeviCivita g) k ((A t).contMDiff x |>.of_le
+    (φ t) hφ g (leviCivitaConnection g) k ((A t).contMDiff x |>.of_le
       (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top))
   have hbase := rawBundleConnLap_multilinear_eq_roughLap0SField g (A t) x
   rw [hbase] at hlap
   have hlap' : rawBundleConnLap g
       ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)).multilinear k)
+        (fun y => (φ t y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)).multilinear k)
       (fun y => tensor0SPullbackCLE k (φ t y).toLinearEquiv (A t y)) x =
       tensor0SPullbackCLE k (φ t x).toLinearEquiv (roughLap0SField g (A t) x) := hlap
   rw [hlap']
@@ -87,13 +90,13 @@ private theorem tensor0S_pullback_hasDerivWithinAt_laplacian
   · rfl
   · change roughLap0SField g (A t) x (fun q => φ t x (v q)) +
       B x (fun q => φ t x (v q)) = _
-    rw [Tensor0SSpace.add_apply]
+    rw [add_apply]
     rfl
 
-theorem hamilton_test_jet_realization_pullback
-    [I.Boundaryless] (g : SmoothRiemannianMetric I M) (x : M) (clock : HarnackClock)
+private theorem hamilton_test_jet_realization_pullback
+    (g : SmoothRiemannianMetric I M) (x : M) (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric : Tensor0SSpace 2 I x)
-    (U₀ : HamiltonHarnackTwoForm (TangentSpace I x))
+    (U₀ : Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm (TangentSpace I x))
     (W₀ : StrongDual ℝ (TangentSpace I x))
     (φ : ℝ → ∀ y, TangentSpace I y ≃L[ℝ] TangentSpace I y)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) 1
@@ -102,8 +105,8 @@ theorem hamilton_test_jet_realization_pullback
     {J : Set ℝ}
     (hode : ∀ v, HasDerivWithinAt (fun s => φ s x v)
       ((ricciEndAt g Ric).toContinuousLinearMap (φ clock.time x v)) J clock.time) :
-    ∃ (U : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-      (W : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 1),
+    ∃ (U : ℝ → Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
+      (W : ℝ → Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 1),
       ContMDiff (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
         (fun p : M × ℝ => (⟨p.1, U p.2 p.1⟩ : TotalSpace (Tensor0SModel 2 ℝ E)
           (fun y : M => Tensor0SSpace 2 I y))) ∧
@@ -114,7 +117,7 @@ theorem hamilton_test_jet_realization_pullback
       U clock.time x = U₀.toTensor0S ∧
       (∀ X, W clock.time x (fun _ => X) = W₀ X) ∧
       let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)
       let fixedU := fun r y => tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)
       let fixedW := fun r y => tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)
       (∀ X Y, cov.multilinear 1 (fixedW clock.time) x (φ clock.time x X) (fun _ => Y) = 0) ∧
@@ -130,8 +133,8 @@ theorem hamilton_test_jet_realization_pullback
         (rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v +
           (1 / clock.elapsed : ℝ) * fixedW clock.time x v) J clock.time) := by
   obtain ⟨Ualt, U, W, hUalt, hUjoint, hWjoint, hU, hW, hDW, hDU, hUt, hWt⟩ :=
-    hamilton_test_jet_realization (LeviCivita g) (metricCov_smooth g) g
-      (leviCivitaConnectionOfMetric_isMetricCompatible g) x clock Ric U₀ W₀
+    hamilton_test_jet_realization (leviCivitaConnection g) (metricCov_smooth g) g
+      (leviCivitaConnection_isMetricCompatible g) x clock Ric U₀ W₀
   have hUvalue : U clock.time x = U₀.toTensor0S := by
     rw [← hUalt, hU]
   have hskew (r : ℝ) (y : M) (X Y : TangentSpace I y) :
@@ -148,11 +151,11 @@ theorem hamilton_test_jet_realization_pullback
   dsimp only
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro X Y
-    rw [multilinear_pullback_eq_totalNabla0SFun (φ clock.time) hφ]
+    rw [TensorNabla.multilinear_pullback_eq_totalNabla0SFun (φ clock.time) hφ]
     rw [hDW]
     simp
   · intro X Y Z
-    rw [multilinear_pullback_eq_totalNabla0SFun (φ clock.time) hφ]
+    rw [TensorNabla.multilinear_pullback_eq_totalNabla0SFun (φ clock.time) hφ]
     simp only [tensor0SPullbackCLE_apply, tensor0SPullbackCLM_apply]
     have hv : (fun q : Fin 3 => (φ clock.time x).toLinearEquiv
         ((Fin.cons X (vec2 Y Z) : Fin 3 → TangentSpace I x) q)) =
@@ -164,7 +167,7 @@ theorem hamilton_test_jet_realization_pullback
   · intro v
     have htU : ∀ w, HasDerivAt (fun r => U r x w)
         ((roughLap0SField g (U clock.time) x + 0 -
-          covariantEndomorphismAction0S (U clock.time x) (ricciEndAt g Ric).toContinuousLinearMap) w)
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (U clock.time x) (ricciEndAt g Ric).toContinuousLinearMap) w)
         clock.time := by
       intro w
       convert hUt w using 1
@@ -176,7 +179,7 @@ theorem hamilton_test_jet_realization_pullback
   · intro v
     have htW : ∀ w, HasDerivAt (fun r => W r x w)
         ((roughLap0SField g (W clock.time) x + (1 / clock.elapsed : ℝ) • W clock.time x -
-          covariantEndomorphismAction0S (W clock.time x) (ricciEndAt g Ric).toContinuousLinearMap) w)
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.covariantEndomorphismAction0S (W clock.time x) (ricciEndAt g Ric).toContinuousLinearMap) w)
         clock.time := hWt
     have hd := tensor0S_pullback_hasDerivWithinAt_laplacian g W
       (fun y => (1 / clock.elapsed : ℝ) • W clock.time y)
@@ -185,7 +188,7 @@ theorem hamilton_test_jet_realization_pullback
 
 omit [T2Space M] in
 private theorem tensor0S_pullback_joint_contMDiffOn
-    {k : ℕ} (A : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) k)
+    {k : ℕ} (A : ℝ → Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) k)
     (hA : ContMDiff (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel k ℝ E)) ∞
       (fun p : M × ℝ => (⟨p.1, A p.2 p.1⟩ : TotalSpace (Tensor0SModel k ℝ E)
         (fun y : M => Tensor0SSpace k I y))))
@@ -201,11 +204,11 @@ private theorem tensor0S_pullback_joint_contMDiffOn
   have h := hA'.contMDiffOn.multilinear_bundle_comp (fun _ => hφ)
   exact h
 
-theorem exists_hamilton_test_jets_in_fixed_bundle
-    [I.Boundaryless] (gSource : RiemannianMetric (TangentSpace I : M → Type _))
-    (g : SmoothRiemannianMetric I M) (x : M) (clock : HarnackClock)
+private theorem exists_hamilton_test_jets_in_fixed_bundle
+    (gSource : RiemannianMetric (TangentSpace I : M → Type _))
+    (g : SmoothRiemannianMetric I M) (x : M) (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (Ric : Tensor0SSpace 2 I x)
-    (U₀ : HamiltonHarnackTwoForm (TangentSpace I x)) (W₀ : StrongDual ℝ (TangentSpace I x))
+    (U₀ : Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm (TangentSpace I x)) (W₀ : StrongDual ℝ (TangentSpace I x))
     (φ : ℝ → ∀ y, TangentSpace I y ≃L[ℝ] TangentSpace I y)
     {J : Set ℝ} (ht : clock.time ∈ J)
     (hφjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
@@ -215,13 +218,13 @@ theorem exists_hamilton_test_jets_in_fixed_bundle
     (hiso : ∀ X Y, g.inner x (φ clock.time x X) (φ clock.time x Y) = gSource.inner x X Y)
     (hode : ∀ v, HasDerivWithinAt (fun s => φ s x v)
       ((ricciEndAt g Ric).toContinuousLinearMap (φ clock.time x v)) J clock.time) :
-    ∃ (U : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-      (W : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 1)
+    ∃ (U : ℝ → Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
+      (W : ℝ → Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 1)
       (hφ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) 1
         (fun y => (⟨y, (φ clock.time y).toContinuousLinearMap⟩ :
           TotalSpace (E →L[ℝ] E) (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y)))),
       let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita g)
+        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (leviCivitaConnection g)
       let fixedU := fun r y => tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)
       let fixedW := fun r y => tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)
       let fixedRic := tensor0SPullbackCLE 2 (φ clock.time x).toLinearEquiv Ric
@@ -270,7 +273,7 @@ theorem exists_hamilton_test_jets_in_fixed_bundle
     apply tensor0SSpace_ext
     intro v
     simp only [tensor0SPullbackCLE_apply, tensor0SPullbackCLM_apply,
-      HamiltonHarnackTwoForm.toTensor0S_apply, Ut,
+      Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm.toTensor0S_apply, Ut,
       ContinuousAlternatingMap.compContinuousLinearMap_apply]
     congr 1
     funext q
@@ -289,10 +292,9 @@ theorem exists_hamilton_test_jets_in_fixed_bundle
     simp only [hv, Wt, e, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
       ContinuousLinearEquiv.symm_apply_apply, hiso]
 
-
 theorem exists_uhlenbeck_isometry_with_hamilton_test_jets [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D)
     {J : Set ℝ} {s : ℝ} (hJ : J.OrdConnected) (hs : s ∈ J)
     (hJD : J ⊆ D.regular)
     (gSource : RiemannianMetric (TangentSpace I : M → Type _))
@@ -301,7 +303,7 @@ theorem exists_uhlenbeck_isometry_with_hamilton_test_jets [I.Boundaryless]
       (fun x => (⟨x, (ι₀ x).toContinuousLinearMap⟩ :
         TotalSpace (E →L[ℝ] E)
           (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))))
-    (h₀ : ∀ x v w, (S.family.metric s).inner x (ι₀ x v) (ι₀ x w) =
+    (h₀ : ∀ x v w, (S.metric s).inner x (ι₀ x v) (ι₀ x w) =
       gSource.inner x v w) :
     ∃ ι : ℝ → ∀ x : M, TangentSpace I x ≃L[ℝ] TangentSpace I x,
       (∀ x, ι s x = ι₀ x) ∧
@@ -316,21 +318,21 @@ theorem exists_uhlenbeck_isometry_with_hamilton_test_jets [I.Boundaryless]
             (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)))
         (J ×ˢ (Set.univ : Set M)) ∧
       (∀ x v, ∀ t ∈ J, HasDerivWithinAt (fun r => ι r x v)
-        (ricciSharp (S.family.metric t) x (ι t x v)) J t) ∧
+        (ricciSharp (S.metric t) x (ι t x v)) J t) ∧
       (∀ t ∈ J, ∀ x v w,
-        (S.family.metric t).inner x (ι t x v) (ι t x w) = gSource.inner x v w) ∧
-      ∀ (clock : HarnackClock) (_ : clock.time ∈ J) (x : M)
-        (U₀ : HamiltonHarnackTwoForm (TangentSpace I x))
+        (S.metric t).inner x (ι t x v) (ι t x w) = gSource.inner x v w) ∧
+      ∀ (clock : Analysis.Multilinear.Alternating.HarnackClock) (_ : clock.time ∈ J) (x : M)
+        (U₀ : Analysis.Multilinear.Alternating.HamiltonHarnackTwoForm (TangentSpace I x))
         (W₀ : StrongDual ℝ (TangentSpace I x)),
-        ∃ (U : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-          (W : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 1)
+        ∃ (U : ℝ → Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 2)
+          (W : ℝ → Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) 1)
           (hι : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) 1
             (fun y => (⟨y, (ι clock.time y).toContinuousLinearMap⟩ :
               TotalSpace (E →L[ℝ] E)
                 (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y)))),
-          let g := S.family.metric clock.time
+          let g := S.metric clock.time
           let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
+            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (leviCivitaConnection g)
           let fixedU := fun r y => tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)
           let fixedW := fun r y => tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)
           let fixedRic := tensor0SPullbackCLE 2 (ι clock.time x).toLinearEquiv (metricRicci g x)
@@ -382,24 +384,24 @@ theorem exists_uhlenbeck_isometry_with_hamilton_test_jets [I.Boundaryless]
   refine ⟨ι, hinit, hjoint, hinv, hode, hiso, ?_⟩
   intro clock ht x U₀ W₀
   have hRicEnd :
-      (ricciEndAt (S.family.metric clock.time)
-        (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap =
-        ricciSharp (S.family.metric clock.time) x := by
+      (ricciEndAt (S.metric clock.time)
+        (metricRicci (S.metric clock.time) x)).toContinuousLinearMap =
+        ricciSharp (S.metric clock.time) x := by
     ext v
-    apply ricciSharpVec_unique (S.family.metric clock.time) x v
+    apply ricciSharpVec_unique (S.metric clock.time) x v
     intro w
     rw [LinearMap.coe_toContinuousLinearMap', ricciEnd_inner]
-    exact metricRicciAt_apply_eq_ricciTensor (S.family.metric clock.time) x v w
+    exact metricRicciAt_apply_eq_ricciTensor (S.metric clock.time) x v w
   have hRicODE : ∀ v, HasDerivWithinAt (fun r => ι r x v)
-      ((ricciEndAt (S.family.metric clock.time)
-        (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap
+      ((ricciEndAt (S.metric clock.time)
+        (metricRicci (S.metric clock.time) x)).toContinuousLinearMap
           (ι clock.time x v)) J clock.time := by
     intro v
     simpa only [hRicEnd] using hode x v clock.time ht
   obtain ⟨U, W, hι, hUjoint, hWjoint, hskew, hU, hW, hDW, hDU, hUt, hWt⟩ :=
     exists_hamilton_test_jets_in_fixed_bundle
-      gSource (S.family.metric clock.time) x clock
-      (metricRicci (S.family.metric clock.time) x) U₀ W₀ ι ht hjoint
+      gSource (S.metric clock.time) x clock
+      (metricRicci (S.metric clock.time) x) U₀ W₀ ι ht hjoint
       (hiso clock.time ht x) hRicODE
   refine ⟨U, W, hι, ?_⟩
   dsimp only
@@ -418,4 +420,4 @@ theorem exists_uhlenbeck_isometry_with_hamilton_test_jets [I.Boundaryless]
     rw [((hWt v).hasDerivAt hJnhds).deriv]
     exact add_sub_cancel_left _ _
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

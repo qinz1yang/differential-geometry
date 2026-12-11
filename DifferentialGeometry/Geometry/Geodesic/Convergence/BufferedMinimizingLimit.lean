@@ -1,15 +1,16 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedOpenCompact
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLengthConvergence
-import DifferentialGeometry.Geometry.Geodesic.Convergence.UnitBufferedFlow
-import DifferentialGeometry.Geometry.Geodesic.Convergence.MovingTimeFlowConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+module
 
-/-!
-# Original inward minimizing directions under buffered metric convergence
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLengthConvergence
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftBinding
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLimitDomain
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedOpenCompact
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.MovingTimeFlowConvergence
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.UnitBufferedFlow
 
-The actual inverse unit vectors converge in the native open-source tangent bundle. Common
-flow domains and moving endpoint times identify their limit with an original inward direction.
--/
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
+public section
 
 set_option autoImplicit false
 
@@ -18,14 +19,14 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -40,12 +41,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
 theorem exists_subseq_inward_direction_limit
-    (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
+    (g : SmoothRiemannianMetric I N) (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
     (U : TopologicalSpace.Opens N) (n : U)
     (hbuffer : Metric.closedBall (n : N) 10 ⊆ U)
     (hSeq : ℕ → SmoothRiemannianMetric I U)
     (gSeq : ∀ i, SmoothRiemannianMetric I (M i))
-    (hSeqNorm : ∀ i, IsMetricNorm (gSeq i))
+    (hSeqNorm : ∀ i, DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (gSeq i))
     (j : ∀ i, PartialDiffeomorph I I U (M i) ∞)
     (hj : ∀ i, (j i).source = univ)
     (hmetric : ∀ i, ∀ x : U, ∀ v w : TangentSpace I x,
@@ -68,7 +69,7 @@ theorem exists_subseq_inward_direction_limit
         atTop (𝓝 xInf) := by
   let hInf := g.restrictOpen U
   let : RiemannianBundle (fun x : U => TangentSpace I x) := ⟨hInf.toRiemannianMetric⟩
-  let hNativeNorm : IsMetricNorm hInf := isMetricNorm_of_riemannianBundle hInf
+  let hNativeNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm hInf := DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle hInf
   let : IsContinuousRiemannianBundle E (fun x : U => TangentSpace I x) :=
     hNativeNorm.isContinuousRiemannianBundle
   let : SecondCountableTopology H := I.secondCountableTopology
@@ -80,7 +81,7 @@ theorem exists_subseq_inward_direction_limit
     intro epsilon hepsilon
     obtain ⟨i0, hi0⟩ := hconv D hD (epsilon / 2) (half_pos hepsilon)
     refine ⟨i0, fun i hi => lt_of_le_of_lt ?_ (half_lt_self hepsilon)⟩
-    apply metricDerivNormSupOn_le_of_forall D 0 (hSeq i) hInf hInf
+    apply DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall D 0 (hSeq i) hInf hInf
       (epsilon / 2) (half_pos hepsilon).le
     intro a ha x hx
     exact (derivNorm_le_sup hD (by omega : a ≤ 1) (hSeq i) hInf hInf hx).trans
@@ -92,7 +93,7 @@ theorem exists_subseq_inward_direction_limit
       (fun i x _hx v w => hmetric i x v w) (fun i => (hwSeq i).1)
   have hcpt := bufferedOpen_native_closedBall_compact g hNorm U n hbuffer
   have hbounds := (hconv0 (riemannianClosedBallOf hInf n 10) hcpt).eventually_quadratic_bounds
-    hcpt (by norm_num : (0 : ℝ) < 1 / 100)
+    hcpt (by norm_num1 : (0 : ℝ) < 1 / 100)
   obtain ⟨i0, hi0⟩ := eventually_atTop.1 hbounds
   have hshift : StrictMono (fun i : ℕ => i + i0) :=
     fun a b hab => Nat.add_lt_add_right hab i0
@@ -117,11 +118,13 @@ theorem exists_subseq_inward_direction_limit
       by_cases hv : v = 0
       · simp [hv]
       · exact (hInf.pos x v hv).le
-    constructor <;> nlinarith [hh.1, hh.2]
+    constructor
+    · nlinarith only [hn, hh.1]
+    · nlinarith only [hn, hh.2]
   have hdom (i : ℕ) (t : ℝ) (ht : t ∈ Icc 0 4) :
       (p i, t) ∈ (hSeq (psi i)).geodesicFlowDomain := by
     have hflow := bufferedUnitLift_eq_geodesicFlow hInf (hSeq (psi i)) (gSeq (psi i))
-      (hSeqNorm (psi i)) (j (psi i)) n (lam := 1 / 10) (by norm_num) le_rfl
+      (hSeqNorm (psi i)) (j (psi i)) n (lam := 1 / 10) (by norm_num1) le_rfl
       hcpt (fun x _hx => hsource (psi i) x)
       (fun x hx v => by rw [← hmetric]; exact (hquad i x hx v).1)
       (fun x hx v => by rw [← hmetric]; exact (hquad i x hx v).2)
@@ -133,7 +136,7 @@ theorem exists_subseq_inward_direction_limit
       (xInf, t) ∈ hInf.geodesicFlowDomain :=
     (bufferedOpenLimit_geodesicFlow_domain g hNorm U (n : N)
       (fun x hx => hbuffer (Metric.ball_subset_closedBall hx)) xInf.proj
-      (hCnear _ hxC) xInf.snd hxUnit (by norm_num) (by norm_num) t ht).1
+      (hCnear _ hxC) xInf.snd hxUnit (by norm_num1) (by norm_num1) t ht).1
   have hconvPsi (D : Set U) (hD : IsCompact D) :
       MetricCPConvergenceOn D 1 (fun i => hSeq (psi i)) hInf hInf := by
     intro epsilon hepsilon
@@ -167,7 +170,7 @@ theorem exists_subseq_inward_direction_limit
     refine ⟨dist_pos.mpr (hCaway _ hxC).symm, ?_⟩
     have hh := hCnear _ hxC
     rw [Metric.mem_ball, dist_comm] at hh
-    exact hh.trans (by norm_num)
+    exact hh.trans (by norm_num1)
   have hinit : Tendsto (fun i => (hSeq (psi i)).geodesicFlow (p i) 0)
       atTop (𝓝 (hInf.geodesicFlow xInf 0)) := by
     have hz (i : ℕ) : (hSeq (psi i)).geodesicFlow (p i) 0 = p i :=
@@ -182,7 +185,7 @@ theorem exists_subseq_inward_direction_limit
     apply Eventually.of_forall
     intro i
     have hflow := bufferedReferenceLift_eq_geodesicFlow hInf (hSeq (psi i)) (gSeq (psi i))
-      (hSeqNorm (psi i)) (j (psi i)) n (lam := 1 / 10) (by norm_num) le_rfl
+      (hSeqNorm (psi i)) (j (psi i)) n (lam := 1 / 10) (by norm_num1) le_rfl
       hcpt (fun x _hx => hsource (psi i) x)
       (fun x hx v => by rw [← hmetric]; exact (hquad i x hx v).1)
       (fun x hx v => by rw [← hmetric]; exact (hquad i x hx v).2)
@@ -201,31 +204,20 @@ theorem exists_subseq_inward_direction_limit
     exact tendsto_nhds_unique hh (tendsto_const_nhds.congr' (hendpoint.mono (fun _i hi => hi.symm)))
   have hambient := (bufferedOpenLimit_geodesicFlow_domain g hNorm U (n : N)
     (fun x hx => hbuffer (Metric.ball_subset_closedBall hx)) xInf.proj (hCnear _ hxC)
-    xInf.snd hxUnit (by norm_num) (by norm_num) ellInf (Ioo_subset_Icc_self hell)).2
+    xInf.snd hxUnit (by norm_num1) (by norm_num1) ellInf (Ioo_subset_Icc_self hell)).2
   have hunit : g.inner (xInf.proj : N) (xInf.snd : E) (xInf.snd : E) = 1 := hxUnit
   refine ⟨xInf, hxC, ⟨hunit, ?_⟩, psi, hpsi, hlimPsi⟩
   exact hambient.symm.trans (congrArg Subtype.val hlimitEndpoint)
 
-private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
-private theorem realMetricNorm : IsMetricNorm (euclideanMetric (E := ℝ)) := by
-  intro x v
-  rw [← ofReal_norm, euclideanMetric_inner, real_inner_self_eq_norm_sq,
-    Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg v)]
-
-private instance realRiemannianContinuous :
-    IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  realMetricNorm.isContinuousRiemannianBundle
-
 theorem realOpen_inward_direction_limit
     (w : TangentSpace 𝓘(ℝ, ℝ) (1 : ℝ))
-    (hw : w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) realMetricNorm 0 1) :
+    (hw : w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) isMetricNorm_euclideanMetric 0 1) :
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-11) 11, isOpen_Ioo⟩
     let q : U := ⟨1, by constructor <;> norm_num⟩
     let j := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓘(ℝ, ℝ)) U ⟨q⟩
     ∃ xInf : TangentBundle 𝓘(ℝ, ℝ) U, xInf.proj = q ∧
       (xInf.snd : ℝ) ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ))
-        realMetricNorm 0 (xInf.proj : ℝ) ∧
+        isMetricNorm_euclideanMetric 0 (xInf.proj : ℝ) ∧
       ∃ phi : ℕ → ℕ, StrictMono phi ∧ Tendsto
         (fun _i : ℕ => (⟨q, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (j.symm : ℝ → U) 1 w⟩ :
           TangentBundle 𝓘(ℝ, ℝ) U)) atTop (𝓝 xInf) := by
@@ -239,8 +231,8 @@ theorem realOpen_inward_direction_limit
     rw [Metric.mem_closedBall, Real.dist_eq, sub_zero, abs_le] at hx
     exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
   obtain ⟨xInf, hxC, hxDir, phi, hphi, hlim⟩ := exists_subseq_inward_direction_limit
-    (M := fun _i : ℕ => ℝ) g realMetricNorm U n hbuffer
-    (fun _i : ℕ => g.restrictOpen U) (fun _i : ℕ => g) (fun _i : ℕ => realMetricNorm)
+    (M := fun _i : ℕ => ℝ) g isMetricNorm_euclideanMetric U n hbuffer
+    (fun _i : ℕ => g.restrictOpen U) (fun _i : ℕ => g) (fun _i : ℕ => isMetricNorm_euclideanMetric)
     (fun _i : ℕ => j) (fun _i : ℕ => rfl) (fun _i x v u => by
       change g.inner (x : ℝ) v u = g.inner (x : ℝ)
         (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (Subtype.val : U → ℝ) x v)
@@ -248,13 +240,13 @@ theorem realOpen_inward_direction_limit
       rw [DifferentialGeometry.mfderiv_subtype_val_apply,
         DifferentialGeometry.mfderiv_subtype_val_apply])
     (fun C _hC epsilon hepsilon => ⟨0, fun _i _hi => by
-      rw [metricDerivNormSupOn_self]; exact hepsilon⟩)
+      rw [DerivativeNorm.metricDerivNormSupOn_self]; exact hepsilon⟩)
     (C := {q}) (isCompact_singleton : IsCompact {q})
     (fun x hx => by rw [mem_singleton_iff] at hx; subst x; norm_num [Metric.mem_ball, n, q])
     (fun x hx => by rw [mem_singleton_iff] at hx; subst x; norm_num [n, q])
     (fun _i : ℕ => q) (fun _i : ℕ => mem_singleton q) (fun _i : ℕ => w)
     (fun _i : ℕ => by
-      change w ∈ inwardMinimizingDirections g realMetricNorm 0 1
+      change w ∈ inwardMinimizingDirections g isMetricNorm_euclideanMetric 0 1
       exact hw)
   refine ⟨xInf, mem_singleton_iff.mp hxC, hxDir, phi, hphi, ?_⟩
   change Tendsto (fun _i : ℕ => (⟨q,
@@ -264,18 +256,18 @@ theorem realOpen_inward_direction_limit
 
 theorem realOpen_exists_inward_direction_limit :
     ∃ w : TangentSpace 𝓘(ℝ, ℝ) (1 : ℝ),
-      w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) realMetricNorm 0 1 ∧
+      w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) isMetricNorm_euclideanMetric 0 1 ∧
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-11) 11, isOpen_Ioo⟩
     let q : U := ⟨1, by constructor <;> norm_num⟩
     let j := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓘(ℝ, ℝ)) U ⟨q⟩
     ∃ xInf : TangentBundle 𝓘(ℝ, ℝ) U, xInf.proj = q ∧
       (xInf.snd : ℝ) ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ))
-        realMetricNorm 0 (xInf.proj : ℝ) ∧
+        isMetricNorm_euclideanMetric 0 (xInf.proj : ℝ) ∧
       ∃ phi : ℕ → ℕ, StrictMono phi ∧ Tendsto
         (fun _i : ℕ => (⟨q, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (j.symm : ℝ → U) 1 w⟩ :
           TangentBundle 𝓘(ℝ, ℝ) U)) atTop (𝓝 xInf) := by
   obtain ⟨w, hw⟩ := inwardMinimizingDirections_nonempty (euclideanMetric (E := ℝ))
-    realMetricNorm (by norm_num : (0 : ℝ) ≠ 1)
+    isMetricNorm_euclideanMetric (by norm_num : (0 : ℝ) ≠ 1)
   exact ⟨w, hw, realOpen_inward_direction_limit w hw⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

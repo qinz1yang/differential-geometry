@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Measure.Area.ImmersionPullback
-import DifferentialGeometry.Geometry.Metric.Pullback.ImmersionDistance
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ImmersionPullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.ImmersionDistance
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+
+public section
 
 set_option autoImplicit false
 
@@ -24,10 +28,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N]
 
-/-- A lift of the original minimizing disk retains its full weak-Jordan-trace
-Lipschitz comparison law for the metric pulled back by the given immersion.
-Both the lifted disk and lifted boundary loop are tied to the original ones by
-their projection equations. -/
 theorem IsMorreyDisk.minimizesLipschitz_of_immersion_lift
     {g : SmoothRiemannianMetric 𝓘(ℝ, F) N}
     {γ : freeLoop N} {u : C(closedDisk, N)} (hu : IsMorreyDisk g γ u)

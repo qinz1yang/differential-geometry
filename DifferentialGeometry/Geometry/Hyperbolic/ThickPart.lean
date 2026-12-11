@@ -1,23 +1,25 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Quotient
-import DifferentialGeometry.Geometry.Measure.HyperbolicUniversalCover
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Volume
-import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Metric.GroupAction.Displacement
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Volume
+public import DifferentialGeometry.Geometry.Hyperbolic.Quotient
+public import DifferentialGeometry.Geometry.Measure.HyperbolicUniversalCover
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+public import DifferentialGeometry.Topology.GroupAction.IsometricDisplacement
+
+@[expose] public section
 
 open scoped Manifold ContDiff ENNReal Bundle
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
-
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -26,8 +28,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem isClosed_image_setOf_le_deck_displacement
     [Inhabited M] [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M]
@@ -71,8 +73,8 @@ private theorem isClosed_image_setOf_le_deck_displacement
   rw [hpre]
   exact hq.preimage continuous_quot_mk
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem isCompact_image_setOf_le_normalized_deck_displacement
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
     (κ : ℝ) (hκ : κ < 0) (x₀ : M)
@@ -106,7 +108,7 @@ theorem isCompact_image_setOf_le_normalized_deck_displacement
   let μ := riemannianVolumeMeasure I M gN
   have hμ : μ Set.univ < ⊤ := by
     rw [show μ = riemannianVolumeMeasure I M (scaleMetric (-κ) (neg_pos.mpr hκ) g) from rfl,
-      Integral.Measure.volume_scale_apply]
+      Analysis.Integration.Measure.Riemannian.volume_scale_apply]
     exact ENNReal.mul_lt_top (ENNReal.pow_lt_top ENNReal.ofReal_lt_top) hvol
   let _ : MeasureTheory.IsFiniteMeasure μ := ⟨hμ⟩
   let r := δ / 2
@@ -125,7 +127,7 @@ theorem isCompact_image_setOf_le_normalized_deck_displacement
       have he : 2 * r = δ := by dsimp [r]; ring
       rw [he]
       exact hx
-    have h := riemannianVolumeMeasure_normalized_ball_eq_of_le_deck_displacement
+    have h := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_normalized_ball_eq_of_le_deck_displacement
       g hg κ hκ x₀ hsec x r hx'
     change μ (riemannianBallOf gN (UniversalCover.proj x) r) = v at h
     rw [hball] at h
@@ -172,8 +174,8 @@ private theorem range_displacement_iff
       (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp hd'
     simpa only [hγ] using hreal
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem isCompact_image_setOf_le_normalized_deckRepresentation_displacement
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
     (κ : ℝ) (hκ : κ < 0) (x₀ : M)

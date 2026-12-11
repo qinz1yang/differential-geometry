@@ -1,10 +1,100 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.SimplexInequalities
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.VertexPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
-import Mathlib.Analysis.Convex.Radon
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Analysis.Convex.Radon
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Tactic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
+public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
+
+@[expose] public section
+
+section SimplexInequalities
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps
+
+open Set _root_.Geometry
+
+variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+
+omit [DecidableEq E] in
+theorem exists_affine_inequalities_of_affineIndependent (V : Finset E)
+    (hV : AffineIndependent ℝ ((↑) : V → E)) :
+    ∃ F : Finset (E →ᵃ[ℝ] ℝ), convexHull ℝ (V : Set E) = {x | ∀ f ∈ F, 0 ≤ f x} := by
+  classical
+  obtain ⟨T, hVT, hT, htop⟩ := exists_subset_affineIndependent_affineSpan_eq_top hV
+  let b : AffineBasis T ℝ E :=
+    { toFun := Subtype.val, ind' := hT,
+      tot' := by simpa only [Subtype.range_coe] using htop }
+  let : Finite T := b.finite
+  let : Fintype T := Fintype.ofFinite T
+  let J : Finset T := Finset.univ.filter (fun i => (i : E) ∈ V)
+  let F : Finset (E →ᵃ[ℝ] ℝ) := Finset.univ.image b.coord ∪
+    (Finset.univ.filter (fun i : T => (i : E) ∉ V)).image (fun i => -b.coord i)
+  refine ⟨F, ?_⟩
+  ext x
+  constructor
+  · intro hx f hf
+    have hnonneg (i : T) : 0 ≤ b.coord i x := by
+      apply convexHull_min _ ((convex_Ici (0 : ℝ)).affine_preimage (b.coord i)) hx
+      intro v hv
+      let j : T := ⟨v, hVT hv⟩
+      change 0 ≤ b.coord i (b j)
+      rw [b.coord_apply]
+      split_ifs <;> norm_num
+    have hzero (i : T) (hi : (i : E) ∉ V) : b.coord i x = 0 := by
+      apply convexHull_min _ ((convex_singleton (0 : ℝ)).affine_preimage (b.coord i)) hx
+      intro v hv
+      let j : T := ⟨v, hVT hv⟩
+      change b.coord i (b j) = 0
+      apply b.coord_apply_ne
+      intro hij
+      exact hi (by simpa [j] using hij ▸ hv)
+    rcases Finset.mem_union.mp hf with hf | hf
+    · obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hf
+      exact hnonneg i
+    · obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hf
+      change 0 ≤ -b.coord i x
+      rw [hzero i (Finset.mem_filter.mp hi).2]
+      norm_num
+  · intro hx
+    have hnonneg (i : T) : 0 ≤ b.coord i x := hx _
+      (Finset.mem_union_left _ (Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩))
+    have hzero (i : T) (hi : (i : E) ∉ V) : b.coord i x = 0 := by
+      have hneg := hx (-b.coord i) (Finset.mem_union_right _
+        (Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩, rfl⟩))
+      have hle : b.coord i x ≤ 0 := neg_nonneg.mp (show 0 ≤ -b.coord i x from hneg)
+      exact le_antisymm hle (hnonneg i)
+    have hsum : ∑ i ∈ J, b.coord i x = 1 := by
+      rw [← b.sum_coord_apply_eq_one x]
+      apply Finset.sum_subset (Finset.subset_univ _)
+      intro i _ hi
+      exact hzero i (by simpa [J] using hi)
+    have hpoint : ∑ i ∈ J, b.coord i x • b i = x := by
+      calc
+        ∑ i ∈ J, b.coord i x • b i = ∑ i, b.coord i x • b i := by
+          apply Finset.sum_subset (Finset.subset_univ _)
+          intro i _ hi
+          rw [hzero i (by simpa [J] using hi), zero_smul]
+        _ = x := b.linear_combination_coord_eq_self x
+    rw [← hpoint]
+    apply (convex_convexHull ℝ (V : Set E)).sum_mem (fun i _ => hnonneg i) hsum
+    intro i hi
+    exact subset_convexHull ℝ _ (Finset.mem_filter.mp hi).2
+
+end DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps
+
+end SimplexInequalities
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps
 
 open Set _root_.Geometry
 open scoped _root_.Topology
@@ -17,7 +107,7 @@ theorem vertexRestriction_space_of_facewise_inter (K : SimplicialComplex ℝ E) 
     [DecidablePred (fun x => x ∈ S)]
     (hface : ∀ s ∈ K.faces, convexHull ℝ (s : Set E) ∩ S =
       convexHull ℝ ((s.filter (fun x => x ∈ S) : Finset E) : Set E)) :
-    (vertexRestriction K S).space = K.space ∩ S := by
+    (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K S).space = K.space ∩ S := by
   classical
   apply Subset.antisymm
   · intro x hx
@@ -33,7 +123,7 @@ theorem vertexRestriction_space_of_facewise_inter (K : SimplicialComplex ℝ E) 
       exact ⟨hxs, hxS⟩
     have hne : (s.filter (fun x => x ∈ S)).Nonempty := by
       exact_mod_cast (convexHull_nonempty_iff.mp ⟨x, hxf⟩)
-    exact (vertexRestriction K S).convexHull_subset_space
+    exact (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K S).convexHull_subset_space
       ⟨K.down_closed hs (Finset.filter_subset _ _) hne,
         fun v hv => (Finset.mem_filter.mp hv).2⟩ hxf
 
@@ -43,7 +133,7 @@ theorem vertexRestriction_piecewise_affine_nonneg (K : SimplicialComplex ℝ E)
     (haff : ∀ s ∈ K.faces, ∃ a : E →ᵃ[ℝ] ℝ, EqOn q a (convexHull ℝ (s : Set E)))
     (hcut : ∀ s ∈ K.faces, convexHull ℝ (s : Set E) ⊆ {x | q x ≤ 0} ∨
       convexHull ℝ (s : Set E) ⊆ {x | 0 ≤ q x}) :
-    (vertexRestriction K {x | 0 ≤ q x}).space = K.space ∩ {x | 0 ≤ q x} := by
+    (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K {x | 0 ≤ q x}).space = K.space ∩ {x | 0 ≤ q x} := by
   classical
   apply vertexRestriction_space_of_facewise_inter
   intro s hs
@@ -59,7 +149,7 @@ theorem vertexRestriction_piecewise_affine_nonneg (K : SimplicialComplex ℝ E)
       change (0 ≤ q x) ↔ a x = 0
       rw [← ha hx]
       exact ⟨fun h => le_antisymm (hle hx) h, fun h => h.ge⟩
-    rw [hzero, convexHull_inter_affine_zero_of_nonpos s a
+    rw [hzero, DifferentialGeometry.Topology.SimplicialComplex.Stellar.convexHull_inter_affine_zero_of_nonpos s a
       (fun v hv => by rw [← ha (subset_convexHull ℝ _ hv)]; exact hle (subset_convexHull ℝ _ hv))]
     congr 2
     apply Finset.filter_congr
@@ -79,7 +169,7 @@ theorem vertexRestriction_piecewise_affine_halfspaces {ι : Type*}
     (hcut : ∀ s ∈ K.faces, ∀ i ∈ I,
       convexHull ℝ (s : Set E) ⊆ {x | q i x ≤ 0} ∨
         convexHull ℝ (s : Set E) ⊆ {x | 0 ≤ q i x}) :
-    (vertexRestriction K {x | ∀ i ∈ I, 0 ≤ q i x}).space =
+    (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K {x | ∀ i ∈ I, 0 ≤ q i x}).space =
       K.space ∩ {x | ∀ i ∈ I, 0 ≤ q i x} := by
   classical
   induction I using Finset.induction_on generalizing K with
@@ -87,8 +177,8 @@ theorem vertexRestriction_piecewise_affine_halfspaces {ι : Type*}
   | @insert i I hi ih =>
     have hset : {x | ∀ j ∈ insert i I, 0 ≤ q j x} =
         {x | 0 ≤ q i x} ∩ {x | ∀ j ∈ I, 0 ≤ q j x} := by ext x; simp
-    rw [hset, ← vertexRestriction_inter]
-    rw [ih (vertexRestriction K {x | 0 ≤ q i x})
+    rw [hset, ← DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction_inter]
+    rw [ih (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K {x | 0 ≤ q i x})
       (fun s hs j hj => haff s hs.1 j (Finset.mem_insert_of_mem hj))
       (fun s hs j hj => hcut s hs.1 j (Finset.mem_insert_of_mem hj)),
       vertexRestriction_piecewise_affine_nonneg K (q i)
@@ -102,8 +192,8 @@ theorem exists_subdivision_pullback_halfspaces {ι : Type*}
     (J : Finset ι) (P : ι → Finset (F →ᵃ[ℝ] ℝ)) {d : ℕ}
     (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
-      ∀ j ∈ J, (vertexRestriction L {x | ∀ a ∈ P j, 0 ≤ a (f x)}).space =
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
+      ∀ j ∈ J, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L {x | ∀ a ∈ P j, 0 ≤ a (f x)}).space =
         K.space ∩ {x | ∀ a ∈ P j, 0 ≤ a (f x)} := by
   classical
   let := hK.fintype
@@ -111,7 +201,7 @@ theorem exists_subdivision_pullback_halfspaces {ι : Type*}
   let I : Finset (K.faces × (F →ᵃ[ℝ] ℝ)) := Finset.univ.product (J.biUnion P)
   let Q : K.faces × (F →ᵃ[ℝ] ℝ) → E →ᵃ[ℝ] ℝ := fun p => p.2.comp (A p.1)
   obtain ⟨L, hL, hspace, href, hcut, hdim⟩ :=
-    exists_subdivision_respects_affineHyperplanes K hK I Q hd
+    DifferentialGeometry.Topology.SimplicialComplex.Stellar.exists_subdivision_respects_affineHyperplanes K hK I Q hd
   refine ⟨L, hL, hspace, href, hdim, ?_⟩
   intro j hj
   rw [← hspace]
@@ -141,8 +231,8 @@ theorem exists_subdivision_pullback_simplices {ι : Type*} [Finite ι]
     (V : ι → Finset F) (hV : ∀ i, AffineIndependent ℝ ((↑) : V i → F)) {d : ℕ}
     (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
-      ∀ i, (vertexRestriction L (f ⁻¹' convexHull ℝ (V i : Set F))).space =
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
+      ∀ i, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L (f ⁻¹' convexHull ℝ (V i : Set F))).space =
         K.space ∩ f ⁻¹' convexHull ℝ (V i : Set F) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
@@ -526,10 +616,10 @@ theorem exists_subdivision_pullback_simplices_with_card_bound {ι : Type*} [Fini
     (V : ι → Finset F) (hV : ∀ i, AffineIndependent ℝ ((↑) : V i → F)) {d : ℕ}
     (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
-      ∀ i, (vertexRestriction L (f ⁻¹' convexHull ℝ (V i : Set F))).space =
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
+      ∀ i, (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L (f ⁻¹' convexHull ℝ (V i : Set F))).space =
         K.space ∩ f ⁻¹' convexHull ℝ (V i : Set F) ∧
-        ∀ t ∈ (vertexRestriction L (f ⁻¹' convexHull ℝ (V i : Set F))).faces,
+        ∀ t ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L (f ⁻¹' convexHull ℝ (V i : Set F))).faces,
           t.card ≤ (V i).card := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
@@ -555,7 +645,7 @@ theorem exists_subdivision_preimage_complex [FiniteDimensional ℝ F]
     (T : SimplicialComplex ℝ F) (hT : T.faces.Finite) {d e : ℕ}
     (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) (he : ∀ t ∈ T.faces, t.card ≤ e + 1) :
     ∃ L P : SimplicialComplex ℝ E,
-      L.faces.Finite ∧ L.space = K.space ∧ simplicialRefines L K ∧
+      L.faces.Finite ∧ L.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧
       (∀ s ∈ L.faces, s.card ≤ d + 1) ∧ P.faces.Finite ∧ P.faces ⊆ L.faces ∧
       P.space = K.space ∩ f ⁻¹' T.space ∧ (∀ s ∈ P.faces, s.card ≤ e + 1) := by
   classical
@@ -564,27 +654,27 @@ theorem exists_subdivision_preimage_complex [FiniteDimensional ℝ F]
     exists_subdivision_pullback_simplices_with_card_bound K hK f hf hinj
       (fun t : T.faces => t.1) (fun t => T.indep t.2) hd
   let J : T.faces → SimplicialComplex ℝ E :=
-    fun t => vertexRestriction L (f ⁻¹' convexHull ℝ (t.1 : Set F))
+    fun t => DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L (f ⁻¹' convexHull ℝ (t.1 : Set F))
   have hJ (i : T.faces) : (J i).faces ⊆ L.faces := fun _ h => h.1
-  refine ⟨L, subcomplexUnion L J hJ, hL, hspace, href, hdim,
-    hL.subset (subcomplexUnion_faces_subset L J hJ),
-    subcomplexUnion_faces_subset L J hJ, ?_, ?_⟩
-  · rw [subcomplexUnion_space]
+  refine ⟨L, DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion L J hJ, hL, hspace, href, hdim,
+    hL.subset (DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_faces_subset L J hJ),
+    DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_faces_subset L J hJ, ?_, ?_⟩
+  · rw [DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_space]
     ext x
     constructor
     · intro hx
       obtain ⟨i, hi⟩ := mem_iUnion.mp hx
-      change x ∈ (vertexRestriction L (f ⁻¹' convexHull ℝ (i.1 : Set F))).space at hi
+      change x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L (f ⁻¹' convexHull ℝ (i.1 : Set F))).space at hi
       rw [(hrestr i).1] at hi
       exact ⟨hi.1, T.convexHull_subset_space i.2 hi.2⟩
     · rintro ⟨hx, hfx⟩
       obtain ⟨t, ht, hft⟩ := SimplicialComplex.mem_space_iff.mp hfx
       apply mem_iUnion.mpr
       refine ⟨⟨t, ht⟩, ?_⟩
-      change x ∈ (vertexRestriction L (f ⁻¹' convexHull ℝ (t : Set F))).space
+      change x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L (f ⁻¹' convexHull ℝ (t : Set F))).space
       rw [(hrestr ⟨t, ht⟩).1]
       exact ⟨hx, hft⟩
-  · apply subcomplexUnion_face_card_le
+  · apply DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_face_card_le
     intro i s hs
     exact ((hrestr i).2 s hs).trans (he i.1 i.2)
 
@@ -596,7 +686,7 @@ theorem exists_subdivision_preimage_of_interpolate [FiniteDimensional ℝ E]
     (T : SimplicialComplex ℝ F) (hT : T.faces.Finite) {d e : ℕ}
     (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) (he : ∀ t ∈ T.faces, t.card ≤ e + 1) :
     ∃ L P : SimplicialComplex ℝ E,
-      L.faces.Finite ∧ L.space = K.space ∧ simplicialRefines L K ∧
+      L.faces.Finite ∧ L.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧
       (∀ s ∈ L.faces, s.card ≤ d + 1) ∧ P.faces.Finite ∧ P.faces ⊆ L.faces ∧
       P.space = Subtype.val '' (interpolateVertices K hK w ⁻¹' T.space) ∧
       (∀ s ∈ P.faces, s.card ≤ e + 1) := by
@@ -613,7 +703,7 @@ theorem exists_subdivision_preimage_of_interpolate [FiniteDimensional ℝ E]
     have hxK := K.convexHull_subset_space hs hx
     have hyK := K.convexHull_subset_space hs hy
     rw [hfeq x hxK, hfeq y hyK] at hxy
-    exact congrArg Subtype.val (interpolateVertices_injOn_face K hK w ⟨s, hs⟩
+    exact congrArg Subtype.val (Approximation.interpolateVertices_injOn_face K hK w ⟨s, hs⟩
       (hw s hs) (x₁ := ⟨x, hxK⟩) (x₂ := ⟨y, hyK⟩) hx hy hxy)
   obtain ⟨L, P, hL, hspace, href, hdim, hP, hPL, hPspace, hPdim⟩ :=
     exists_subdivision_preimage_complex K hK f hf hinj T hT hd he
@@ -653,7 +743,7 @@ theorem face_subset_of_centroid_mem (K : SimplicialComplex ℝ E) {s t : Finset 
       ⟨s.centroid_mem_convexHull (K.nonempty_of_mem_faces hs), hc⟩
   intro v hv
   by_contra hvt
-  exact centroid_notMem_affineSpan (K.indep hs) Finset.univ_nonempty
+  exact DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.centroid_notMem_affineSpan (K.indep hs) Finset.univ_nonempty
     (Finset.mem_univ (⟨v, hv⟩ : s)) (by simpa only [R, Finset.mem_filter,
       Finset.mem_univ, true_and] using hvt) hcspan
 
@@ -677,7 +767,7 @@ theorem exists_subdivision_mapping_faces [FiniteDimensional ℝ F]
     (T : SimplicialComplex ℝ F) (hT : T.faces.Finite) (hmap : MapsTo f K.space T.space)
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
       ∀ s ∈ L.faces, ∃ t ∈ T.faces,
         MapsTo f (convexHull ℝ (s : Set E)) (convexHull ℝ (t : Set F)) := by
   classical
@@ -685,14 +775,14 @@ theorem exists_subdivision_mapping_faces [FiniteDimensional ℝ F]
   obtain ⟨L, hL, hspace, href, hdim, hrestr⟩ := exists_subdivision_pullback_simplices
     K hK f hf (fun t : T.faces => t.1) (fun t => T.indep t.2) hd
   let J : T.faces → SimplicialComplex ℝ E :=
-    fun t => vertexRestriction L (f ⁻¹' convexHull ℝ (t.1 : Set F))
+    fun t => DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L (f ⁻¹' convexHull ℝ (t.1 : Set F))
   have hJ (i : T.faces) : (J i).faces ⊆ L.faces := fun _ h => h.1
   have hcover : ∀ x ∈ L.space, ∃ i, x ∈ (J i).space := by
     intro x hx
     have hxK : x ∈ K.space := hspace ▸ hx
     obtain ⟨t, ht, hft⟩ := SimplicialComplex.mem_space_iff.mp (hmap hxK)
     refine ⟨⟨t, ht⟩, ?_⟩
-    change x ∈ (vertexRestriction L (f ⁻¹' convexHull ℝ (t : Set F))).space
+    change x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L (f ⁻¹' convexHull ℝ (t : Set F))).space
     rw [hrestr ⟨t, ht⟩]
     exact ⟨hxK, hft⟩
   refine ⟨L, hL, hspace, href, hdim, ?_⟩
@@ -700,7 +790,7 @@ theorem exists_subdivision_mapping_faces [FiniteDimensional ℝ F]
   obtain ⟨i, hi⟩ := exists_subcomplex_containing_face_of_cover L J hJ hcover hs
   refine ⟨i.1, i.2, fun x hx => ?_⟩
   have hm := (J i).convexHull_subset_space hi hx
-  change x ∈ (vertexRestriction L (f ⁻¹' convexHull ℝ (i.1 : Set F))).space at hm
+  change x ∈ (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L (f ⁻¹' convexHull ℝ (i.1 : Set F))).space at hm
   rw [hrestr i] at hm
   exact hm.2
 
@@ -714,7 +804,7 @@ theorem exists_subdivision_piecewise_affine_comp {G : Type*}
     (hg : ∀ t ∈ T.faces, ∃ B : F →ᵃ[ℝ] G, EqOn g B (convexHull ℝ (t : Set F)))
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ d + 1) ∧
       ∀ s ∈ L.faces, ∃ C : E →ᵃ[ℝ] G,
         EqOn (g ∘ f) C (convexHull ℝ (s : Set E)) := by
   classical
@@ -728,4 +818,4 @@ theorem exists_subdivision_piecewise_affine_comp {G : Type*}
   obtain ⟨B, hB⟩ := hg t ht
   exact ⟨B.comp A, fun x hx => (hB (hst hx)).trans (congrArg B (hA (hsr hx)))⟩
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps

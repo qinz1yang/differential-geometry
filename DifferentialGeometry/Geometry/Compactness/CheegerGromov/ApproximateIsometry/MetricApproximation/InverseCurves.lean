@@ -1,16 +1,19 @@
-import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.BallImage
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.BallImage
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation
 
-open Set Filter Bundle
-open scoped Manifold ContDiff _root_.Topology NNReal ENNReal
+open Set Filter _root_.Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology NNReal ENNReal
 
 universe u uE uH
 
@@ -22,13 +25,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [RiemannianBundle (fun y : N => TangentSpace I y)] [IsRiemannianManifold I N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem PartialDiffeomorphMetricApproximation.lipschitzOnWith_symm_comp
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem lipschitzOnWith_symm_comp
     (Φ : PartialDiffeomorph I I M N ∞) {K : Set M} {ε : ℝ} {p : ℕ}
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric I N}
-    (hgnorm : Geometry.Riemannian.IsMetricNorm g)
-    (hhnorm : Geometry.Riemannian.IsMetricNorm h)
+    (hgnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
+    (hhnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm h)
     (D : PartialDiffeomorphMetricApproximation K ε p Φ g h)
     {V : Set N} (hV : IsOpen V) (hcapture : V ⊆ (Φ : M → N) '' K)
     {gamma : ℝ → N} {a b : ℝ} {C : ℝ≥0}
@@ -76,7 +79,7 @@ theorem PartialDiffeomorphMetricApproximation.lipschitzOnWith_symm_comp
         exact Metric.mem_closedBall.mpr (by simpa only [dist_comm] using hx)
       rw [Real.sq_sqrt (by linarith [D.forward.eps_pos] : 0 ≤ 1 + ε),
         ← D.reverse.pullback_apply x (hcapture (hRV hxball)) (fun _ => v)]
-      exact (tensor_apply_bounds_of_metricTensorErrorNorm_le D.reverse.pullback h
+      exact (DifferentialGeometry.Geometry.Metric.Convergence.tensor_apply_bounds_of_metricTensorErrorNorm_le D.reverse.pullback h
         (D.reverse.c0_small x (hcapture (hRV hxball))) v).2
     have hzball : z ∈ riemannianClosedBallOf h y (R / 4) := by
       change riemannianEDistOf h y z ≤ ENNReal.ofReal (R / 4)
@@ -86,7 +89,7 @@ theorem PartialDiffeomorphMetricApproximation.lipschitzOnWith_symm_comp
       change riemannianEDistOf h y w ≤ ENNReal.ofReal (R / 4)
       rw [hhedist, edist_dist]
       exact ENNReal.ofReal_le_ofReal (by simpa only [dist_comm] using (Metric.mem_ball.mp hw).le)
-    have hbound := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
+    have hbound := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
       h g Φ.symm y z w (by positivity : 0 ≤ R / 4) (by linarith : 3 * (R / 4) < R)
       hLpos hsource hupper hzball hwball
     have hbound' : edist (Φ.symm z) (Φ.symm w) ≤
@@ -108,13 +111,13 @@ theorem PartialDiffeomorphMetricApproximation.lipschitzOnWith_symm_comp
   · intro s hs
     exact Φ.right_inv' (htarget (gamma s) (hmem hs)).1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem PartialDiffeomorphMetricApproximation.lipschitzOnWith_symm_comp_of_mapsTo_ball
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem lipschitzOnWith_symm_comp_of_mapsTo_ball
     (Φ : PartialDiffeomorph I I M N ∞) {O x : M} {r R A ε : ℝ} {p : ℕ}
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric I N}
-    (hgnorm : Geometry.Riemannian.IsMetricNorm g)
-    (hhnorm : Geometry.Riemannian.IsMetricNorm h)
+    (hgnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
+    (hhnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm h)
     (hcompact : IsCompact (Metric.closedBall O R))
     (hx : x ∈ Metric.ball O r) (hmargin : Real.sqrt (1 + ε) * A + r < R)
     (D : PartialDiffeomorphMetricApproximation (Metric.closedBall O R) ε p Φ g h)
@@ -125,8 +128,8 @@ theorem PartialDiffeomorphMetricApproximation.lipschitzOnWith_symm_comp_of_mapsT
         ((Φ.symm : N → M) ∘ gamma) (Icc a b) ∧
       MapsTo ((Φ.symm : N → M) ∘ gamma) (Icc a b) (Metric.closedBall O R) ∧
       ∀ s ∈ Icc a b, Φ (Φ.symm (gamma s)) = gamma s := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact D.lipschitzOnWith_symm_comp Φ hgnorm hhnorm Metric.isOpen_ball
     (D.ball_subset_image_closedBall Φ hgnorm hhnorm hcompact hx hmargin) hgamma hmem
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation

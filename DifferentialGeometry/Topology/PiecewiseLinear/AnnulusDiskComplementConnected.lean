@@ -3,10 +3,20 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorDensity
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismLateralCircleSides
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeOfGraphDualCells
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorDensity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusEnds
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeOfGraphDualCells
+
+public section
 
 open Set Topology
 

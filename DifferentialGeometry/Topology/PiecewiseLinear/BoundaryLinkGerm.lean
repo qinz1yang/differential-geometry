@@ -3,22 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.RetainedDiskLink
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.RetainedDiskLink
+
+public section
 
 open Set Topology Filter
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
-
-theorem mem_faces_of_mem_openSimplex_mem_space_of_faces_subset
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (K L : Geometry.SimplicialComplex ℝ E) (hLK : L.faces ⊆ K.faces)
-    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hxs : x ∈ openSimplex s)
-    (hxL : x ∈ L.space) : s ∈ L.faces := by
-  classical
-  obtain ⟨t, ht, hxt⟩ := L.mem_space_iff.mp hxL
-  exact L.down_closed ht
-    (face_subset_of_mem_openSimplex_of_mem_convexHull K hs (hLK ht) hxs hxt)
-    (K.nonempty_of_mem_faces hs)
 
 theorem map_le_of_mem_geometricLink_space_of_eventually
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [dE : DecidableEq E]
@@ -112,22 +105,22 @@ theorem mem_geometricLink_boundaryComplex_of_height_eq_of_eventually
       · exact (hxv hxv').elim
     · intro hxq
       exact ⟨fun hxv => hqne (hxq.symm.trans hxv), Or.inl hxq⟩
-  have hqopen : q ∈ openSimplex ((insert q ({v} : Finset E)).erase v) := by
+  have hqopen : q ∈ Analysis.Convex.openSimplex ((insert q ({v} : Finset E)).erase v) := by
     rw [herase]
     exact mem_openSimplex_singleton q
-  have hropen : r t ∈ openSimplex (insert q {v}) := by
+  have hropen : r t ∈ Analysis.Convex.openSimplex (insert q {v}) := by
     apply openSegment_subset_openSimplex_of_mem_openSimplex_erase
       (M.indep hface) (by simp) hqopen
     simpa only [r, AffineMap.lineMap_apply_module', add_comm] using
       lineMap_mem_openSegment ℝ q v ht01
   have hrM : r t ∈ M.space :=
-    M.convexHull_subset_space hface (openSimplex_subset_convexHull _ hropen)
+    M.convexHull_subset_space hface (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hropen)
   have hrlevel : ℓ (r t) = ℓ q := by
     simp only [r, map_add, map_smul, map_sub, hvq, sub_self, smul_eq_mul, mul_zero,
       add_zero]
   have hrB : r t ∈ (boundaryComplex 2 M).space := ht.mpr ⟨hrM, hrlevel⟩
   have hBface : insert q {v} ∈ (boundaryComplex 2 M).faces :=
-    mem_faces_of_mem_openSimplex_mem_space_of_faces_subset M (boundaryComplex 2 M)
+    mem_faces_of_mem_openSimplex_of_mem_space (K := M) (L := boundaryComplex 2 M)
       (boundaryComplex_faces_subset 2 M) hface hropen hrB
   exact (SimplicialComplex.mem_geometricLink_singleton (boundaryComplex 2 M) q {v}).mpr
     ⟨hne, hqv, hBface⟩

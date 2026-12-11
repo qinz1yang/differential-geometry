@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Homology.SimplexBoundaryChain
-import DifferentialGeometry.Topology.Homology.SimplexDegreeNaturality
-import DifferentialGeometry.Topology.Homology.HurewiczOnePathLoopBridge
-import DifferentialGeometry.Topology.Homology.SimplexFaceLocalHomology
-import DifferentialGeometry.Topology.Homology.TetrahedronLocalGenerator
+module
+
+public import DifferentialGeometry.Topology.Homology.SimplexBoundaryChain
+public import DifferentialGeometry.Topology.Homology.SimplexFaceLocalHomology
+public import DifferentialGeometry.Topology.Homology.TetrahedronLocalGenerator
+public import DifferentialGeometry.Topology.Homology.CubeLocalClass
+public import DifferentialGeometry.Topology.VanKampen.Representative
+
+public section
 
 noncomputable section
 
@@ -19,14 +23,14 @@ private theorem simplexChainHom_eq {X : Type u} [TopologicalSpace X]
     (n : ℕ) (σ : C(Convexity.StdSimplex ℝ (Fin (n + 1)), X)) :
     integralChainHom n (integralSimplexChain n
       ((integralSingularSimplexEquiv n X).symm σ)) =
-      SimplexDegree.integralSimplexChain n
+      Homology.integralSimplexChain n
         (σ.comp ⟨(coordinateHomeomorph ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩) := by
   have hσ : (σ.comp ⟨(coordinateHomeomorph ℝ _).symm,
       (coordinateHomeomorph ℝ _).symm.continuous⟩).comp
         ⟨coordinateEquiv ℝ _, (coordinateHomeomorph ℝ _).continuous⟩ = σ := by
     ext p
     exact congrArg σ ((coordinateHomeomorph ℝ _).symm_apply_apply p)
-  unfold SimplexDegree.integralSimplexChain
+  unfold Homology.integralSimplexChain
   rw [hσ]
   apply ModuleCat.hom_ext
   apply LinearMap.ext
@@ -37,28 +41,7 @@ private theorem simplexChainHom_eq {X : Type u} [TopologicalSpace X]
     simp
   rw [hk, map_zsmul, map_zsmul]
   congr 1
-  exact integralChainHom_apply_one n _
-
-private theorem simplexChain_projection_zero {X : Type u} [TopologicalSpace X]
-    (n : ℕ) (A : Set X) (σ : C(coordinateSet ℝ (Fin (n + 1)), X))
-    (hσ : ∀ t, σ t ∈ A) :
-    SimplexDegree.integralSimplexChain n σ ≫ (integralRelativeProjection A).f n = 0 := by
-  let τ : C(coordinateSet ℝ (Fin (n + 1)), A) :=
-    ⟨fun t => ⟨σ t, hσ t⟩, σ.continuous.subtype_mk _⟩
-  have hchain : SimplexDegree.integralSimplexChain n τ ≫
-      (integralSingularChainMap (singularSubspaceInclusion A)).f n =
-      SimplexDegree.integralSimplexChain n σ :=
-    SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of A))
-      (TopCat.toSSet.obj (TopCat.of X))
-      (TopCat.toSSet.map (TopCat.ofHom (singularSubspaceInclusion A)))
-      integralSingularCoefficients
-      ((TopCat.toSSetObjEquiv (TopCat.of A) (.op ⦋n⦌)).symm
-        (τ.comp ⟨coordinateEquiv ℝ _, (coordinateHomeomorph ℝ _).continuous⟩))
-  have hπ : (integralSingularChainMap (singularSubspaceInclusion A)).f n ≫
-      (integralRelativeProjection A).f n = 0 :=
-    congrArg (fun f => f.f n) (integralRelativeProjection_condition A)
-  rw [← hchain]
-  erw [Category.assoc, hπ, Limits.comp_zero]
+  exact Homology.integralChainHom_apply_one n _
 
 theorem simplexBoundaryFace_ne_face_zero_barycenter (n : ℕ)
     (i : Fin (n + 3)) (hi : i ≠ 0) (q : Convexity.StdSimplex ℝ (Fin (n + 2))) :
@@ -97,7 +80,7 @@ theorem simplexBoundaryChain_comp_projection_face_zero (n : ℕ) :
       (integralRelativeProjection
         ({simplexBoundaryFace n 0 barycenter}ᶜ :
           Set (ULift.{u} (Simplex.boundary (Fin (n + 3)))))).f (n + 1) =
-      SimplexDegree.integralSimplexChain (n + 1)
+      Homology.integralSimplexChain (n + 1)
         ((simplexBoundaryFace n 0).comp
           ⟨(coordinateHomeomorph ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩) ≫
         (integralRelativeProjection
@@ -109,7 +92,7 @@ theorem simplexBoundaryChain_comp_projection_face_zero (n : ℕ) :
   rw [Preadditive.sum_comp, Finset.sum_eq_single (0 : Fin (n + 3))]
   · simp
   · intro i _ hi
-    rw [Linear.smul_comp, simplexChain_projection_zero]
+    rw [Linear.smul_comp, integralSimplexChain_comp_relativeProjection_eq_zero_of_mem]
     · exact smul_zero _
     · exact fun q => simplexBoundaryFace_ne_face_zero_barycenter n i hi
         ((coordinateHomeomorph ℝ _).symm q)
@@ -139,15 +122,15 @@ private theorem simplexBoundaryFace_coordinates (n : ℕ) (i : Fin (n + 3)) :
   rw [Homeomorph.apply_symm_apply]
   rfl
 
-private theorem simplexBoundaryFace_zero_faces_ne_barycenter
+theorem simplexBoundaryFace_zero_faces_ne_barycenter
     (i : Fin 4) (q : coordinateSet ℝ (Fin 3)) :
     simplexBoundaryFace.{u} 2 0
-      ((coordinateHomeomorph ℝ _).symm (SimplexDegree.orientedSimplexFace i q)) ≠
+      ((coordinateHomeomorph ℝ _).symm (Homology.orientedSimplexFace i q)) ≠
       simplexBoundaryFace 2 0 barycenter := by
   intro h
-  apply SimplexDegree.tetrahedronIdentitySimplex_face_ne_barycenter.{u} i q
+  apply Homology.tetrahedronIdentitySimplex_face_ne_barycenter.{u} i q
   rw [simplexBoundaryFace_barycenter] at h
-  have hc := congrArg (fun f => f (SimplexDegree.orientedSimplexFace i q))
+  have hc := congrArg (fun f => f (Homology.orientedSimplexFace i q))
     (simplexBoundaryFace_coordinates.{u} 2 0)
   exact Simplex.liftedFaceToBoundary_injective (0 : Fin 5) (hc.symm.trans h)
 
@@ -156,7 +139,7 @@ theorem integralAbsoluteToRelative_simplexBoundaryChain_face_zero :
       ({simplexBoundaryFace 2 0 barycenter}ᶜ :
         Set (ULift.{u} (Simplex.boundary (Fin 5))))
       (integralHomologyClass 2 (simplexBoundaryChain 2) (simplexBoundaryChain_boundary 2)) =
-      SimplexDegree.simplexLocalClass (simplexBoundaryFace 2 0 barycenter)
+      Homology.simplexLocalClass (simplexBoundaryFace 2 0 barycenter)
         ((simplexBoundaryFace 2 0).comp
           ⟨(coordinateHomeomorph ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩)
         simplexBoundaryFace_zero_faces_ne_barycenter := by
@@ -168,42 +151,42 @@ theorem integralAbsoluteToRelative_simplexBoundaryChain_face_zero :
         Set (ULift.{u} (Simplex.boundary (Fin 5))))).d 3 2 = 0 := by
     rw [simplexBoundaryChain_comp_projection_face_zero]
     exact integralRelativeChain_projection_boundary 1 _ _
-      (SimplexDegree.puncturedSimplexBoundary _ _ simplexBoundaryFace_zero_faces_ne_barycenter)
-      (SimplexDegree.puncturedSimplexBoundary_chain _ _ simplexBoundaryFace_zero_faces_ne_barycenter)
+      (Homology.puncturedSimplexBoundary _ _ simplexBoundaryFace_zero_faces_ne_barycenter)
+      (Homology.puncturedSimplexBoundary_chain _ _ simplexBoundaryFace_zero_faces_ne_barycenter)
   rw [integralAbsoluteToRelative_homologyClass 2 _ _ _ hz]
   exact integralRelativeClassOf_congr 2 _ (simplexBoundaryChain_comp_projection_face_zero 2)
 
 theorem simplexBoundaryFace_zero_localClass_generator :
     Function.Bijective (fun z : ℤ => z •
-      SimplexDegree.simplexLocalClass (simplexBoundaryFace.{u} 2 0 barycenter)
+      Homology.simplexLocalClass (simplexBoundaryFace.{u} 2 0 barycenter)
         ((simplexBoundaryFace 2 0).comp
           ⟨(coordinateHomeomorph ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩)
         simplexBoundaryFace_zero_faces_ne_barycenter) := by
   let f := integralRelativeHomologyMap 3 (Simplex.liftedFaceToBoundary.{u} (0 : Fin 5))
-    (Simplex.liftedFaceToBoundary_mapsTo 0 SimplexDegree.liftedTetrahedronBarycenter)
+    (Simplex.liftedFaceToBoundary_mapsTo 0 Homology.liftedTetrahedronBarycenter)
   have hf : Function.Bijective f :=
     integralRelativeHomologyMap_liftedFaceToBoundary_barycenter_bijective 3 0
-  have h := hf.comp SimplexDegree.simplexIdentityLocalClass_generator.{u}
-  have hmap (z : ℤ) : f (z • SimplexDegree.simplexLocalClass
-      SimplexDegree.liftedTetrahedronBarycenter SimplexDegree.tetrahedronIdentitySimplex
-        SimplexDegree.tetrahedronIdentitySimplex_face_ne_barycenter) =
-      z • SimplexDegree.simplexLocalClass
-        (Simplex.liftedFaceToBoundary 0 SimplexDegree.liftedTetrahedronBarycenter)
-        ((Simplex.liftedFaceToBoundary 0).comp SimplexDegree.tetrahedronIdentitySimplex)
+  have h := hf.comp Homology.simplexIdentityLocalClass_generator.{u}
+  have hmap (z : ℤ) : f (z • Homology.simplexLocalClass
+      Homology.liftedTetrahedronBarycenter Homology.tetrahedronIdentitySimplex
+        Homology.tetrahedronIdentitySimplex_face_ne_barycenter) =
+      z • Homology.simplexLocalClass
+        (Simplex.liftedFaceToBoundary 0 Homology.liftedTetrahedronBarycenter)
+        ((Simplex.liftedFaceToBoundary 0).comp Homology.tetrahedronIdentitySimplex)
         (fun i q => (Simplex.liftedFaceToBoundary_injective 0).ne
-          (SimplexDegree.tetrahedronIdentitySimplex_face_ne_barycenter i q)) := by
+          (Homology.tetrahedronIdentitySimplex_face_ne_barycenter i q)) := by
     rw [map_zsmul]
     congr 1
-    exact SimplexDegree.integralRelativeHomologyMap_simplexLocalClass
+    exact Homology.integralRelativeHomologyMap_simplexLocalClass
       (Simplex.liftedFaceToBoundary 0) _ _ _ _ _
   simp only [Function.comp_def, hmap] at h
   have transport
       (p : ULift.{u} (Simplex.boundary (Fin 5)))
       (σ : C(coordinateSet ℝ (Fin 4), ULift.{u} (Simplex.boundary (Fin 5))))
-      (hp : p = Simplex.liftedFaceToBoundary 0 SimplexDegree.liftedTetrahedronBarycenter)
-      (hσ : σ = (Simplex.liftedFaceToBoundary 0).comp SimplexDegree.tetrahedronIdentitySimplex)
-      (hface : ∀ i q, σ (SimplexDegree.orientedSimplexFace i q) ≠ p) :
-      Function.Bijective (fun z : ℤ => z • SimplexDegree.simplexLocalClass p σ hface) := by
+      (hp : p = Simplex.liftedFaceToBoundary 0 Homology.liftedTetrahedronBarycenter)
+      (hσ : σ = (Simplex.liftedFaceToBoundary 0).comp Homology.tetrahedronIdentitySimplex)
+      (hface : ∀ i q, σ (Homology.orientedSimplexFace i q) ≠ p) :
+      Function.Bijective (fun z : ℤ => z • Homology.simplexLocalClass p σ hface) := by
     subst p
     subst σ
     exact h

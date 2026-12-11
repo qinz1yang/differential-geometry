@@ -1,15 +1,18 @@
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 
+@[expose] public section
+
+section
 
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
-namespace SmoothCcTensor
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -34,14 +37,13 @@ def retagEquiv
     ext
     rfl
 
-
 @[simp]
 theorem retag_toSection
     (g h : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
     (retagEquiv g h r s S).toSection = S.toSection := rfl
 
-end SmoothCcTensor
-end L2
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor

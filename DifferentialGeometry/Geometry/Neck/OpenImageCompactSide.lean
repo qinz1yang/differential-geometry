@@ -1,41 +1,38 @@
-import DifferentialGeometry.Geometry.Neck.CompactSide
-import DifferentialGeometry.Geometry.Neck.SpatialRestriction
-import DifferentialGeometry.Topology.Manifold.ConnectedComponent
-import DifferentialGeometry.Topology.SphereSeparation.OpenEmbeddingSides
+module
+
+public import DifferentialGeometry.Geometry.Neck.CompactSide
+public import DifferentialGeometry.Geometry.Neck.SpatialRestriction
+public import DifferentialGeometry.Topology.SphereSeparation.OpenEmbeddingSides
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology.SphereSeparation
-
-private theorem compactSide_cast
-    {X : Type*} [TopologicalSpace X] {S T : Set X} (h : S = T) (d : SphereSides S) :
-    (h ▸ d).compactSide = d.compactSide := by
-  cases h
-  rfl
 
 theorem exists_spatial_neck_open_image_side_exclusion_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (X M : Type*) [TopologicalSpace X] [ConnectedSpace X]
           [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p : M) (nk : SpatialNeck g eps p)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p : M) (nk : Geometry.Neck.SpatialNeck g eps p)
           (f : X → M), _root_.Topology.IsOpenEmbedding f →
-          (∀ x ∈ range f, Nonempty (SpatialNeck g eps x)) →
+          (∀ x ∈ range f, Nonempty (Geometry.Neck.SpatialNeck g eps x)) →
           ¬ IsCompact (connectedComponent p) →
           ∀ S : Set X, f '' S = range (fun q : Sphere 2 => nk.map (q, 0)) →
             ¬ Nonempty (SphereSides S) := by
-  obtain ⟨eta,heta,hexclude⟩ := exists_spatial_neck_compact_side_exclusion_tolerance
+  obtain ⟨eta,heta,hexclude⟩ := Geometry.Neck.exists_spatial_neck_compact_side_exclusion_tolerance
   refine ⟨eta,heta,?_⟩
   intro eps heps X M _ _ _ _ _ _ g p nk f hf hall hnoncompact S hS ⟨d⟩
-  let U := DifferentialGeometry.connectedComponentOpen (I := I3) p
+  let U := DifferentialGeometry.connectedComponentOpen (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) p
   let : LocallyConnectedSpace U := ChartedSpace.locallyConnectedSpace ThreeSpace U
   let : ConnectedSpace U := DifferentialGeometry.connectedComponentOpen_connectedSpace p
   let : NoncompactSpace U := ⟨by
@@ -65,7 +62,7 @@ theorem exists_spatial_neck_open_image_side_exclusion_tolerance :
     funext q
     exact (hmap _ (hzero q)).symm
   let e' : SphereSides (range (fun q : Sphere 2 => out.map (q,0))) := hs ▸ e
-  have he' : e'.compactSide = F '' d.compactSide := (compactSide_cast hs e).trans he
+  have he' : e'.compactSide = F '' d.compactSide := (SphereSides.compactSide_cast hs e).trans he
   apply hexclude eps heps U (g.restrictOpen U) ⟨p,hp⟩ out e'
   intro x hx
   obtain ⟨y,_,hy⟩ := he' ▸ hx
@@ -77,4 +74,4 @@ theorem exists_spatial_neck_open_image_side_exclusion_tolerance :
   obtain ⟨hxU,nxU,_⟩ := nx.exists_restrict_target U hcapture
   exact ⟨nxU⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

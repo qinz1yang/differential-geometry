@@ -1,16 +1,20 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Function Manifold Set
-open DifferentialGeometry.CheegerGromovCompactness
-open scoped ContDiff Manifold _root_.Topology
+open Function _root_.Manifold Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 universe u uE uH
 
@@ -20,13 +24,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-private local instance pointedDomainLimitTopology : TopologicalSpace L.M := L.topology
-private local instance pointedDomainLimitCharted : ChartedSpace H L.M := L.charted
+local instance pointedDomainLimitTopology : TopologicalSpace L.M := L.topology
+local instance pointedDomainLimitCharted : ChartedSpace H L.M := L.charted
 private local instance pointedDomainLimitSmooth : IsManifold I ∞ L.M := L.smooth
 
-private local instance pointedDomainApproxTopology (k : ℕ) :
+local instance pointedDomainApproxTopology (k : ℕ) :
     TopologicalSpace (X.obj k).M := (X.obj k).topology
-private local instance pointedDomainApproxCharted (k : ℕ) :
+local instance pointedDomainApproxCharted (k : ℕ) :
     ChartedSpace H (X.obj k).M := (X.obj k).charted
 private local instance pointedDomainApproxSmooth (k : ℕ) :
     IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -45,7 +49,7 @@ theorem pointedMaps_restrict_isSmoothEmbedding
       ((Phi.partialDiffeomorph k).isLocalDiffeomorphAt I I ∞ (hU ⟨x, x.2, rfl⟩))
   have hrestricted : IsLocalDiffeomorph J I ∞ (fun x : U => Phi.map k (e x)) :=
     DifferentialGeometry.isLocalDiffeomorph_restrict_open U hlocal
-  apply localDiffeomorph_isSmoothEmbedding_of_injective hrestricted
+  apply Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hrestricted
   intro x y hxy
   apply Subtype.ext
   apply e.injective
@@ -77,6 +81,6 @@ theorem pointedMaps_eventually_fixedDomainEmbedding
   exact ⟨pointedDomainEmbedding Phi e U k hU,
     pointedMaps_restrict_isSmoothEmbedding Phi e U k hU, fun _ => rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end

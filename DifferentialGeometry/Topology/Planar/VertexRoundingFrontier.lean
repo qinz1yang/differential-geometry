@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Planar.VertexRoundingProfile
-import DifferentialGeometry.Topology.Planar.PolygonVertexArcs
-import DifferentialGeometry.Topology.Planar.CornerRounding
-import DifferentialGeometry.Analysis.Calculus.RegularRegion
-import Mathlib.Data.Finset.Lattice.Fold
+module
+
+public import Mathlib.Data.Finset.Lattice.Fold
+public import DifferentialGeometry.Analysis.Calculus.RegularRegion
+public import DifferentialGeometry.Topology.Planar.CornerRounding
+public import DifferentialGeometry.Topology.Planar.PolygonVertexArcs
+public import DifferentialGeometry.Topology.Planar.VertexRoundingProfile
+
+public section
 
 open Set Metric Filter
 open scoped Topology
@@ -109,7 +113,7 @@ theorem PrePolygon.frontier_finite_vertex_rounding
       exact hp (mem_iUnion.mpr ⟨i, hKU i hi⟩)
     have hsame : D' =ᶠ[𝓝 p] D := by
       filter_upwards [(isCompact_iUnion hK).isClosed.isOpen_compl.mem_nhds hpK] with q hq
-      exact propext (hout q hq)
+      exact (hout q hq)
     rw [← hfD, hD'.isClosed.frontier_eq, isClosed_closure.frontier_eq]
     change (p ∈ D' ∧ p ∉ interior D') ↔ (p ∈ D ∧ p ∉ interior D)
     exact and_congr (hout p hpK) (not_congr hsame.mem_interior_iff)

@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import DifferentialGeometry.Analysis.Calculus.HolderInterpolation
+
+@[expose] public section
 
 noncomputable section
-
 
 open Set
 open scoped BoundedContinuousFunction NNReal
@@ -20,30 +23,8 @@ theorem norm_first_order_taylor_remainder_le_on
     {x y : E} (hx : x ∈ s) (hy : y ∈ s) :
     ‖f y - f x - fderiv Real f x (y - x)‖ ≤
       C * ‖y - x‖ ^ (1 + (alpha : Real)) := by
-  by_cases hxy : y = x
-  · subst y
-    simp only [sub_self, map_zero, norm_zero]
-    positivity
-  have hnorm : 0 < ‖y - x‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hxy)
-  have hbound : ∀ z ∈ segment Real x y,
-      ‖fderiv Real f z - fderiv Real f x‖ ≤
-        C * ‖y - x‖ ^ (alpha : Real) := by
-    intro z hz
-    have hz' : z ∈ s := hs.segment_subset hx hy hz
-    have hdist : dist z x ≤ ‖y - x‖ := by
-      simpa only [dist_eq_norm] using norm_sub_le_of_mem_segment hz
-    simpa only [dist_eq_norm] using hDf.dist_le_of_le hz' hx hdist
-  have hmean := (convex_segment x y).norm_image_sub_le_of_norm_fderiv_le'
-    (s := segment Real x y) (x := x) (y := y) (f := f)
-    (C := (C : Real) * ‖y - x‖ ^ (alpha : Real))
-    (φ := fderiv Real f x) (fun z hz => hf z (hs.segment_subset hx hy hz)) hbound
-    (left_mem_segment Real x y) (right_mem_segment Real x y)
-  calc
-    ‖f y - f x - fderiv Real f x (y - x)‖ ≤
-        ((C : Real) * ‖y - x‖ ^ (alpha : Real)) * ‖y - x‖ := hmean
-    _ = C * ‖y - x‖ ^ (1 + (alpha : Real)) := by
-      rw [add_comm, Real.rpow_add hnorm, Real.rpow_one]
-      ring
+  exact DifferentialGeometry.Analysis.Calculus.norm_taylor_remainder_le_of_holderOnWith_fderiv
+    hs hf hDf hx hy
 
 theorem norm_first_order_taylor_remainder_le
     {f : E → F} {C alpha : NNReal}
@@ -51,8 +32,8 @@ theorem norm_first_order_taylor_remainder_le
     (hDf : HolderWith C alpha (fderiv Real f)) (x y : E) :
     ‖f y - f x - fderiv Real f x (y - x)‖ ≤
       C * ‖y - x‖ ^ (1 + (alpha : Real)) :=
-  norm_first_order_taylor_remainder_le_on convex_univ
-    (fun z _ => hf z) (hDf.holderOnWith univ) (mem_univ x) (mem_univ y)
+  DifferentialGeometry.Analysis.Calculus.norm_taylor_remainder_le_of_holderOnWith_fderiv
+    convex_univ (fun z _ => hf z) (hDf.holderOnWith univ) (mem_univ x) (mem_univ y)
 
 theorem norm_fderiv_le_at_scale
     {f : E → F} {M C alpha : NNReal}
@@ -61,47 +42,9 @@ theorem norm_fderiv_le_at_scale
     (hfnorm : ∀ z, ‖f z‖ ≤ M) {epsilon : Real} (hepsilon : 0 < epsilon) (x : E) :
     ‖fderiv Real f x‖ ≤
       2 * M / epsilon + C * epsilon ^ (alpha : Real) := by
-  apply ContinuousLinearMap.opNorm_le_of_unit_norm
-  · positivity
-  intro v hv
-  let y := x + epsilon • v
-  have hstep : y - x = epsilon • v := by simp [y]
-  have hstepnorm : ‖y - x‖ = epsilon := by
-    rw [hstep, norm_smul, Real.norm_of_nonneg hepsilon.le, hv, mul_one]
-  have htaylor := norm_first_order_taylor_remainder_le hf hDf x y
-  have hfunction : ‖f y - f x‖ ≤ 2 * M := by
-    calc
-      ‖f y - f x‖ ≤ ‖f y‖ + ‖f x‖ := norm_sub_le _ _
-      _ ≤ M + M := add_le_add (hfnorm y) (hfnorm x)
-      _ = 2 * M := by ring
-  have hderivstep : ‖fderiv Real f x (y - x)‖ ≤
-      2 * M + C * epsilon ^ (1 + (alpha : Real)) := by
-    calc
-      ‖fderiv Real f x (y - x)‖ ≤
-          ‖f y - f x‖ + ‖(f y - f x) - fderiv Real f x (y - x)‖ :=
-        norm_le_norm_add_norm_sub (f y - f x) (fderiv Real f x (y - x))
-      _ ≤ 2 * M + C * ‖y - x‖ ^ (1 + (alpha : Real)) :=
-        add_le_add hfunction htaylor
-      _ = 2 * M + C * epsilon ^ (1 + (alpha : Real)) := by rw [hstepnorm]
-  have hleft : ‖fderiv Real f x (y - x)‖ =
-      epsilon * ‖fderiv Real f x v‖ := by
-    rw [hstep, map_smul, norm_smul, Real.norm_of_nonneg hepsilon.le]
-  have hright : epsilon * (2 * M / epsilon + C * epsilon ^ (alpha : Real)) =
-      2 * M + C * epsilon ^ (1 + (alpha : Real)) := by
-    rw [mul_add, mul_div_cancel₀ _ hepsilon.ne']
-    congr 1
-    calc
-      epsilon * (C * epsilon ^ (alpha : Real)) =
-          C * (epsilon ^ (1 : Real) * epsilon ^ (alpha : Real)) := by
-        rw [Real.rpow_one]
-        ring
-      _ = C * epsilon ^ (1 + (alpha : Real)) := by
-        rw [Real.rpow_add hepsilon]
-  have hmul : epsilon * ‖fderiv Real f x v‖ ≤
-      epsilon * (2 * M / epsilon + C * epsilon ^ (alpha : Real)) := by
-    rw [hright]
-    simpa only [hleft] using hderivstep
-  exact le_of_mul_le_mul_left hmul hepsilon
+  exact DifferentialGeometry.Analysis.Calculus.norm_fderiv_le_add_rpow_of_holderOnWith_fderiv
+    convex_univ (fun z _ => hf z) (hDf.holderOnWith univ) (fun z _ => hfnorm z)
+    hepsilon (mem_univ x) (fun v _ => mem_univ (x + epsilon • v))
 
 theorem norm_fderiv_le_at_scale_on
     {f : E → F} {M C alpha : NNReal} {s : Set E}
@@ -113,49 +56,8 @@ theorem norm_fderiv_le_at_scale_on
     (hstep : ∀ v : E, ‖v‖ = 1 → x + epsilon • v ∈ s) :
     ‖fderiv Real f x‖ ≤
       2 * M / epsilon + C * epsilon ^ (alpha : Real) := by
-  apply ContinuousLinearMap.opNorm_le_of_unit_norm
-  · positivity
-  intro v hv
-  let y := x + epsilon • v
-  have hy : y ∈ s := hstep v hv
-  have hstepEq : y - x = epsilon • v := by simp [y]
-  have hstepnorm : ‖y - x‖ = epsilon := by
-    rw [hstepEq, norm_smul, Real.norm_of_nonneg hepsilon.le, hv, mul_one]
-  have htaylor := norm_first_order_taylor_remainder_le_on
-    hs hf hDf hx hy
-  have hfunction : ‖f y - f x‖ ≤ 2 * M := by
-    calc
-      ‖f y - f x‖ ≤ ‖f y‖ + ‖f x‖ := norm_sub_le _ _
-      _ ≤ M + M := add_le_add (hfnorm y hy) (hfnorm x hx)
-      _ = 2 * M := by ring
-  have hderivstep : ‖fderiv Real f x (y - x)‖ ≤
-      2 * M + C * epsilon ^ (1 + (alpha : Real)) := by
-    calc
-      ‖fderiv Real f x (y - x)‖ ≤
-          ‖f y - f x‖ + ‖(f y - f x) - fderiv Real f x (y - x)‖ :=
-        norm_le_norm_add_norm_sub (f y - f x) (fderiv Real f x (y - x))
-      _ ≤ 2 * M + C * ‖y - x‖ ^ (1 + (alpha : Real)) :=
-        add_le_add hfunction htaylor
-      _ = 2 * M + C * epsilon ^ (1 + (alpha : Real)) := by rw [hstepnorm]
-  have hleft : ‖fderiv Real f x (y - x)‖ =
-      epsilon * ‖fderiv Real f x v‖ := by
-    rw [hstepEq, map_smul, norm_smul, Real.norm_of_nonneg hepsilon.le]
-  have hright : epsilon * (2 * M / epsilon + C * epsilon ^ (alpha : Real)) =
-      2 * M + C * epsilon ^ (1 + (alpha : Real)) := by
-    rw [mul_add, mul_div_cancel₀ _ hepsilon.ne']
-    congr 1
-    calc
-      epsilon * (C * epsilon ^ (alpha : Real)) =
-          C * (epsilon ^ (1 : Real) * epsilon ^ (alpha : Real)) := by
-        rw [Real.rpow_one]
-        ring
-      _ = C * epsilon ^ (1 + (alpha : Real)) := by
-        rw [Real.rpow_add hepsilon]
-  have hmul : epsilon * ‖fderiv Real f x v‖ ≤
-      epsilon * (2 * M / epsilon + C * epsilon ^ (alpha : Real)) := by
-    rw [hright]
-    simpa only [hleft] using hderivstep
-  exact le_of_mul_le_mul_left hmul hepsilon
+  exact DifferentialGeometry.Analysis.Calculus.norm_fderiv_le_add_rpow_of_holderOnWith_fderiv
+    hs hf hDf hfnorm hepsilon hx hstep
 
 theorem norm_iteratedFDeriv_succ_le_at_scale
     {f : E → F} {k : Nat} {M C alpha : NNReal}
@@ -172,9 +74,13 @@ theorem norm_iteratedFDeriv_succ_le_at_scale
     rw [fderiv_iteratedFDeriv]
     simpa only [curryEquiv, one_mul, NNReal.rpow_one, NNReal.coe_one] using
       (curryEquiv.lipschitzWith.holderWith.comp hjet)
-  have hbound := norm_fderiv_le_at_scale
-    (hf.differentiable_iteratedFDeriv (mod_cast Nat.lt_succ_self k))
-    hderivHolder hfnorm hepsilon x
+  have hbound :=
+    DifferentialGeometry.Analysis.Calculus.norm_fderiv_le_add_rpow_of_holderOnWith_fderiv
+      (s := univ) convex_univ
+      (fun z _ => hf.differentiable_iteratedFDeriv
+        (mod_cast Nat.lt_succ_self k) z)
+      (hderivHolder.holderOnWith univ) (fun z _ => hfnorm z)
+      hepsilon (mem_univ x) (fun v _ => mem_univ (x + epsilon • v))
   rwa [norm_fderiv_iteratedFDeriv] at hbound
 
 def hessianInterpolationFunctionConst (epsilon M : NNReal) : NNReal :=
@@ -210,7 +116,7 @@ theorem norm_hessian_le_hessianInterpolationConst
     exact (hdu x).fderiv
   have hduLipschitz : LipschitzWith ‖d2u‖₊
       (du : E → E →L[Real] F) := by
-    apply lipschitzWith_of_nnnorm_fderiv_le (f := (du : E → E →L[Real] F))
+    apply lipschitzWith_of_nnNorm_fderiv_le (f := (du : E → E →L[Real] F))
       (fun x ↦ (hdu x).differentiableAt)
     intro x
     rw [hfderivDu]
@@ -252,13 +158,13 @@ theorem norm_hessian_le_hessianInterpolationConst
         16 * (‖u‖₊ : Real) / (epsilon : Real) ^ 2 +
           ‖d2u‖ / 2 + K * (epsilon : Real) ^ (alpha : Real) := by
     simp only [G, NNReal.coe_add, NNReal.coe_div, NNReal.coe_mul,
-      NNReal.coe_ofNat, coe_nnnorm]
+      NNReal.coe_ofNat, coe_nnNorm]
     field_simp [ne_of_gt hepsilon]
     ring
   rw [hrewrite] at hrawNorm
   let A : Real := 16 * (‖u‖₊ : Real) / (epsilon : Real) ^ 2
   let B : Real := (K : Real) * (epsilon : Real) ^ (alpha : Real)
-  have hrawNorm' : ‖d2u‖ ≤ A + ‖d2u‖ / 2 + B := by
+  have : ‖d2u‖ ≤ A + ‖d2u‖ / 2 + B := by
     simpa only [A, B] using hrawNorm
   have habsorb : ‖d2u‖ ≤ 2 * (A + B) := by
     linarith
@@ -287,7 +193,7 @@ theorem lipschitzOnWith_time_slice_of_parabolicC2HolderGaugeOn_of_mem
       (parabolicCylinder J Omega) u ≤ C)
     {x : V} (hx : x ∈ Omega) :
     LipschitzOnWith C (fun t ↦ u t x) J := by
-  apply hJ.lipschitzOnWith_of_nnnorm_deriv_le
+  apply hJ.lipschitzOnWith_of_nnNorm_deriv_le
   · intro t ht
     exact hu.2 (parabolicPoint t x) ⟨ht, hx⟩
   · intro t ht
@@ -295,7 +201,7 @@ theorem lipschitzOnWith_time_slice_of_parabolicC2HolderGaugeOn_of_mem
     have htime := parabolicTimeDerivative_norm_le hgauge
       (p := parabolicPoint t x) ⟨ht, hx⟩
     simpa only [parabolicTimeDerivative, deriv, parabolicPoint_time,
-      parabolicPoint_space, coe_nnnorm] using htime
+      parabolicPoint_space, coe_nnNorm] using htime
 
 theorem lipschitzOnWith_time_slice_of_parabolicC2HolderGaugeOn
     {J : Set Real} (hJ : Convex Real J)
@@ -320,13 +226,13 @@ theorem lipschitzOnWith_parabolicValue_of_parabolicC2HolderGaugeOn_of_convex
       (parabolicCylinder J Omega) := by
   have hspace : ∀ t ∈ J, LipschitzOnWith C (u t) Omega := by
     intro t ht
-    apply hOmega.lipschitzOnWith_of_nnnorm_fderiv_le (𝕜 := Real)
+    apply hOmega.lipschitzOnWith_of_nnNorm_fderiv_le (𝕜 := Real)
     · intro x hx
       exact (hu.1 (parabolicPoint t x) ⟨ht, hx⟩).differentiableAt
         (by norm_num)
     · intro x hx
       rw [← NNReal.coe_le_coe]
-      simp only [coe_nnnorm]
+      simp only [coe_nnNorm]
       rw [← norm_iteratedFDeriv_one]
       exact parabolicSpatialJet_norm_le hgauge (by omega)
         (p := parabolicPoint t x) ⟨ht, hx⟩
@@ -476,13 +382,13 @@ theorem lipschitzOnWith_parabolicValue_of_parabolicC2HolderGaugeOn
       (parabolicCylinder J Set.univ) := by
   have hspace : ∀ t ∈ J, LipschitzWith C (u t) := by
     intro t ht
-    apply lipschitzWith_of_nnnorm_fderiv_le (𝕜 := Real)
+    apply lipschitzWith_of_nnNorm_fderiv_le (𝕜 := Real)
     · intro x
       exact (hu.1 (parabolicPoint t x) ⟨ht, Set.mem_univ x⟩).differentiableAt
         (by norm_num)
     · intro x
       rw [← NNReal.coe_le_coe]
-      simp only [coe_nnnorm]
+      simp only [coe_nnNorm]
       rw [← norm_iteratedFDeriv_one]
       exact parabolicSpatialJet_norm_le hgauge (by omega)
         (p := parabolicPoint t x) ⟨ht, Set.mem_univ x⟩
@@ -598,13 +504,13 @@ theorem lipschitzWith_parabolicValue
     LipschitzWith (2 * C) (fun p : ParabolicPoint V ↦ u p.time p.space) := by
   have hspace : ∀ t, LipschitzWith C (u t) := by
     intro t
-    apply lipschitzWith_of_nnnorm_fderiv_le (𝕜 := Real)
+    apply lipschitzWith_of_nnNorm_fderiv_le (𝕜 := Real)
     · intro x
       exact (hu.1 (parabolicPoint t x) (Set.mem_univ _)).differentiableAt
         (by norm_num)
     · intro x
       rw [← NNReal.coe_le_coe]
-      simp only [coe_nnnorm]
+      simp only [coe_nnNorm]
       rw [← norm_iteratedFDeriv_one]
       exact parabolicSpatialJet_norm_le hgauge (by omega)
         (p := parabolicPoint t x) (Set.mem_univ _)
@@ -734,10 +640,10 @@ theorem norm_parabolicSpatialJet_one_time_sub_le_of_mem
       _ = 2 * C := by ring
   have hholder : HolderWith (2 * C) 1 (fderiv Real f) := by
     apply LipschitzWith.holderWith
-    apply lipschitzWith_of_nnnorm_fderiv_le hfdiff
+    apply lipschitzWith_of_nnNorm_fderiv_le hfdiff
     intro y
     rw [← NNReal.coe_le_coe]
-    simpa only [coe_nnnorm, NNReal.coe_mul, NNReal.coe_ofNat] using hsecond y
+    simpa only [coe_nnNorm, NNReal.coe_mul, NNReal.coe_ofNat] using hsecond y
   let delta : NNReal := Real.toNNReal |t - s|
   have hfnorm : ∀ y, ‖f y‖ ≤ C * delta := by
     intro y
@@ -863,7 +769,7 @@ theorem norm_parabolicSpatialJet_one_le_of_interpolation
     intro x
     exact hu.1 (parabolicPoint p.time x) ⟨hp.1, Set.mem_univ x⟩
   have hspace : LipschitzWith C (fderiv Real (u p.time)) := by
-    apply lipschitzWith_of_nnnorm_fderiv_le
+    apply lipschitzWith_of_nnNorm_fderiv_le
       ((((contDiff_succ_iff_fderiv (n := 1)).mp hut).2.2).differentiable
         (by norm_num))
     intro x
@@ -906,7 +812,7 @@ theorem norm_parabolicSpatialJet_one_le_of_buffered_ball
       _ < R := hbuffer
   have hspace : LipschitzOnWith C (fderiv Real (u p.time))
       (Metric.ball center R) := by
-    apply (convex_ball center R).lipschitzOnWith_of_nnnorm_fderiv_le
+    apply (convex_ball center R).lipschitzOnWith_of_nnNorm_fderiv_le
       (𝕜 := Real)
     · intro x hx
       have hcd : ContDiffAt Real 2 (u p.time) x :=
@@ -914,7 +820,7 @@ theorem norm_parabolicSpatialJet_one_le_of_buffered_ball
       exact (hcd.fderiv_right (m := 1) (by norm_num)).differentiableAt_one
     · intro x hx
       rw [← NNReal.coe_le_coe]
-      simp only [coe_nnnorm]
+      simp only [coe_nnNorm]
       rw [← hessianCurryEquiv_iteratedFDeriv_two_eq_fderiv,
         LinearIsometryEquiv.norm_map]
       exact parabolicSpatialJet_norm_le hgauge
@@ -1012,11 +918,11 @@ theorem norm_parabolicSpatialJet_one_time_sub_le_of_mem_buffered_ball
   have hholder : HolderOnWith (2 * C) 1 (fderiv Real f)
       (Metric.ball center R) := by
     apply LipschitzOnWith.holderOnWith
-    apply (convex_ball center R).lipschitzOnWith_of_nnnorm_fderiv_le
+    apply (convex_ball center R).lipschitzOnWith_of_nnNorm_fderiv_le
       (𝕜 := Real) hfdiff
     · intro y hy
       rw [← NNReal.coe_le_coe]
-      simpa only [coe_nnnorm, NNReal.coe_mul, NNReal.coe_ofNat] using hsecond y hy
+      simpa only [coe_nnNorm, NNReal.coe_mul, NNReal.coe_ofNat] using hsecond y hy
   let theta : NNReal := Real.toNNReal |t - s|
   have hfnorm : ∀ y ∈ Metric.ball center R, ‖f y‖ ≤ C * theta := by
     intro y hy
@@ -1152,7 +1058,7 @@ theorem lipschitzOnWith_parabolicSpatialJet_one_of_buffered_ball
   have hspace : ∀ t ∈ J,
       LipschitzOnWith C (fderiv Real (u t)) (Metric.ball center R) := by
     intro t ht
-    apply (convex_ball center R).lipschitzOnWith_of_nnnorm_fderiv_le
+    apply (convex_ball center R).lipschitzOnWith_of_nnNorm_fderiv_le
       (𝕜 := Real)
     · intro x hx
       have hcd : ContDiffAt Real 2 (u t) x :=
@@ -1160,7 +1066,7 @@ theorem lipschitzOnWith_parabolicSpatialJet_one_of_buffered_ball
       exact (hcd.fderiv_right (m := 1) (by norm_num)).differentiableAt_one
     · intro x hx
       rw [← NNReal.coe_le_coe]
-      simp only [coe_nnnorm]
+      simp only [coe_nnNorm]
       rw [← hessianCurryEquiv_iteratedFDeriv_two_eq_fderiv,
         LinearIsometryEquiv.norm_map]
       exact parabolicSpatialJet_norm_le hgauge
@@ -1507,10 +1413,10 @@ theorem norm_parabolicSpatialJet_one_time_sub_le
       _ = 2 * C := by ring
   have hholder : HolderWith (2 * C) 1 (fderiv Real f) := by
     apply LipschitzWith.holderWith
-    apply lipschitzWith_of_nnnorm_fderiv_le hfdiff
+    apply lipschitzWith_of_nnNorm_fderiv_le hfdiff
     intro y
     rw [← NNReal.coe_le_coe]
-    simpa only [coe_nnnorm, NNReal.coe_mul, NNReal.coe_ofNat] using hsecond y
+    simpa only [coe_nnNorm, NNReal.coe_mul, NNReal.coe_ofNat] using hsecond y
   let delta : NNReal := Real.toNNReal |t - s|
   have hfnorm : ∀ y, ‖f y‖ ≤ C * delta := by
     intro y
@@ -1575,7 +1481,7 @@ theorem lipschitzOnWith_parabolicSpatialJet_one_of_parabolicC2HolderGaugeOn
       (parabolicCylinder J Set.univ) := by
   have hspace : ∀ t ∈ J, LipschitzWith C (fderiv Real (u t)) := by
     intro t ht
-    apply lipschitzWith_of_nnnorm_fderiv_le (𝕜 := Real)
+    apply lipschitzWith_of_nnNorm_fderiv_le (𝕜 := Real)
     · have hut : ContDiff Real 2 (u t) := by
         rw [contDiff_iff_contDiffAt]
         intro y
@@ -1590,7 +1496,7 @@ theorem lipschitzOnWith_parabolicSpatialJet_one_of_parabolicC2HolderGaugeOn
         (j := 2) (by omega) (p := parabolicPoint t y)
           ⟨ht, Set.mem_univ y⟩
       simpa only [parabolicSpatialJet, parabolicPoint_time,
-        parabolicPoint_space, coe_nnnorm] using hbound
+        parabolicPoint_space, coe_nnNorm] using hbound
   apply LipschitzOnWith.of_dist_le_mul
   intro p hp q hq
   have htime := norm_parabolicSpatialJet_one_time_sub_le_of_mem
@@ -1754,7 +1660,7 @@ theorem lipschitzWith_parabolicSpatialJet_one
     LipschitzWith (5 * C) (parabolicSpatialJet 1 u) := by
   have hspace : ∀ t, LipschitzWith C (fderiv Real (u t)) := by
     intro t
-    apply lipschitzWith_of_nnnorm_fderiv_le (𝕜 := Real)
+    apply lipschitzWith_of_nnNorm_fderiv_le (𝕜 := Real)
     · have hut : ContDiff Real 2 (u t) := by
         rw [contDiff_iff_contDiffAt]
         intro y
@@ -1768,7 +1674,7 @@ theorem lipschitzWith_parabolicSpatialJet_one
       have hbound := parabolicSpatialJet_norm_le hgauge
         (j := 2) (by omega) (p := parabolicPoint t y) (Set.mem_univ _)
       simpa only [parabolicSpatialJet, parabolicPoint_time,
-        parabolicPoint_space, coe_nnnorm] using hbound
+        parabolicPoint_space, coe_nnNorm] using hbound
   apply LipschitzWith.of_dist_le_mul
   intro p q
   have htime := norm_parabolicSpatialJet_one_time_sub_le hu hgauge

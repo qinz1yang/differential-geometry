@@ -1,14 +1,18 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Boundary.Model.Basic
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Geometry.Boundary.Model.Basic
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -20,25 +24,25 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 theorem modelHaar_frontier_range_eq_zero [HasSmoothBoundary E H I] :
-    modelHaar (E := E) (frontier (Set.range I)) = 0 := by
+    Chart.modelHaar (E := E) (frontier (Set.range I)) = 0 := by
   let μ : Measure E := (Module.finBasis ℝ E).addHaar
   have hμ : μ (frontier (Set.range I)) = 0 := by
-    exact HasSmoothBoundary.range_frontier_basisAddHaar_volume_zero I
-  have hac : modelHaar (E := E) ≪ μ :=
-    Measure.absolutelyContinuous_isAddHaarMeasure (modelHaar (E := E)) μ
+    exact (inferInstance : HasSmoothBoundary E H I).range_frontier_basis_addHaar_zero
+  have hac : Chart.modelHaar (E := E) ≪ μ :=
+    Measure.absolutelyContinuous_isAddHaarMeasure (Chart.modelHaar (E := E)) μ
   exact hac hμ
 
 theorem chartLocalMeasure_boundary_eq_zero [HasSmoothBoundary E H I]
-    (g : SmoothRiemannianMetric I M) (α : M) : chartLocalMeasure g α (I.boundary M) = 0 := by
+    (g : SmoothRiemannianMetric I M) (α : M) : Chart.chartLocalMeasure g α (I.boundary M) = 0 := by
   have hb : MeasurableSet (I.boundary M) := (I.isClosed_boundary (by simp : (∞ : WithTop ℕ∞) ≠ 0)).measurableSet
-  rw [chartLocalMeasure_def, Measure.map_apply_of_aemeasurable
-    ((aemeasurable_extChartAt_symm_restrict_target α).mono_ac
+  rw [Chart.chartLocalMeasure_def, Measure.map_apply_of_aemeasurable
+    ((Riemannian.aemeasurable_extChartAt_symm_restrict_target α).mono_ac
       (withDensity_absolutelyContinuous _ _)) hb]
   apply withDensity_absolutelyContinuous _ _
-  rw [Measure.restrict_apply' (measurableSet_extChartAt_target α)]
+  rw [Measure.restrict_apply' (Riemannian.measurableSet_extChartAt_target α)]
   have hsub : (extChartAt I α).symm ⁻¹' I.boundary M ∩ (extChartAt I α).target ⊆
       frontier (range I) := by
     intro z hz
@@ -61,13 +65,13 @@ theorem chartLocalMeasure_boundary_eq_zero [HasSmoothBoundary E H I]
 theorem riemannianVolumeMeasure_boundary_eq_zero
     [T2Space M] [SigmaCompactSpace M] [HasSmoothBoundary E H I]
     (g : SmoothRiemannianMetric I M) :
-    riemannianVolumeMeasure (I := I) (M := M) g (I.boundary M) = 0 := by
-  rw [riemannianVolumeMeasure_def, riemannianMeasure_def, Measure.sum_apply]
-  · apply ENNReal.tsum_eq_zero.mpr
+    Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (I.boundary M) = 0 := by
+  rw [Riemannian.riemannianVolumeMeasure_def, Riemannian.riemannianMeasure_def, Measure.sum_apply]
+  · apply tsum_eq_zero_iff.mpr
     intro α
     exact withDensity_absolutelyContinuous _ _ (chartLocalMeasure_boundary_eq_zero g α)
   · exact (I.isClosed_boundary (by simp : (∞ : WithTop ℕ∞) ≠ 0)).measurableSet
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure

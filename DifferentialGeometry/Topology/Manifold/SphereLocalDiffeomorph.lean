@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.SphereDirection
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Topology.Embedding.Sphere
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Manifold.SphereDirection
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology
@@ -18,7 +21,7 @@ theorem isLocalDiffeomorphOn_sphereDirection_comp_of_norm_eq_one
     (hder : ∀ x ∈ U, Function.Injective (fderiv ℝ f x))
     (hdim : Module.finrank ℝ E = n) :
     IsLocalDiffeomorphOn 𝓘(ℝ, E) (𝓡 n) ∞ (sphereDirection v ∘ f) U := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let g := sphereDirection v ∘ f
   have hne (x : E) (hx : x ∈ U) : f x ≠ 0 :=
     norm_ne_zero_iff.mp ((hnorm x hx).trans_ne one_ne_zero)

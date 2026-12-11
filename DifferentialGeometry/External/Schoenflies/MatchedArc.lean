@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import Mathlib.Combinatorics.Graph.Maps
-import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
+module
+
+public import Mathlib.Combinatorics.Graph.Maps
+public import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
+
+@[expose] public section
 
 /-!
 # Matching and cutting simple polygonal arcs

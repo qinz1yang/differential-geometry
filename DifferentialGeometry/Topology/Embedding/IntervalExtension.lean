@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.ConvexOpen
-import DifferentialGeometry.Topology.Manifold.IntervalExtension
-import DifferentialGeometry.Topology.Embedding.Stability
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+public import DifferentialGeometry.Topology.Embedding.Stability
+public import DifferentialGeometry.Topology.Manifold.IntervalExtension
+
+public section
 
 open scoped ContDiff Manifold Topology
 

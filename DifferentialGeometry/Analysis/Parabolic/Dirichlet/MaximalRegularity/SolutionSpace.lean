@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.OperatorEquation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.OperatorEquation
+public import DifferentialGeometry.Analysis.Parabolic.Semilinear
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,18 +23,24 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev SolutionSpace.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-  (kernelIntegral_time_le_one)
+  (kernelIntegral_time_le_one spectralHomogeneousMode
+    spectralHomogeneousDerivMode spectralHomogeneousDerivMode_eq_smul
+    SpectralModes spectralWeight spectralDerivMode spectralSolMode
+    spectralLaplacian_coeff maximalRegularityDerivFieldOfSpectral
+    maximalRegularityDerivFieldOfSpectral_coeff
+    maximalRegularitySolutionFieldOfSpectral
+    maximalRegularitySolutionFieldOfSpectral_coeff
+    maximalRegularityOp_solves_of_spectral)
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 
-variable {g : SmoothRiemannianMetric (I_half n) M}
+variable {g : SmoothRiemannianMetric (SolutionSpace.halfSpaceModel n) M}
 variable {a T : ℝ}
 
 abbrev MaximalRegularitySolutionSpace (a : ℝ) (T : ℝ) : Type _ :=
@@ -57,19 +68,10 @@ theorem homogeneousDerivModeCoeff_eq_smul
     homogeneousDerivModeCoeff (a := a) (T := T) u₀ i =
       (-dirichletLaplacianEigenvalue i) •
         homogeneousModeCoeff (a := a) (T := T) u₀ i := by
-  refine Lp.ext ?_
-  have hderiv : homogeneousDerivModeCoeff (a := a) (T := T) u₀ i
-      =ᵐ[timeMeasure T] fun t => -dirichletLaplacianEigenvalue i *
-        (Real.exp (-dirichletLaplacianEigenvalue i * t) * u₀.coeff i) :=
-    TimeSobolev.coeFn_ofContinuousOn _
-  have hmode : homogeneousModeCoeff (a := a) (T := T) u₀ i
-      =ᵐ[timeMeasure T] fun t =>
-        Real.exp (-dirichletLaplacianEigenvalue i * t) * u₀.coeff i :=
-    TimeSobolev.coeFn_ofContinuousOn _
-  have hsmul := Lp.coeFn_smul (-dirichletLaplacianEigenvalue i)
-    (homogeneousModeCoeff (a := a) (T := T) u₀ i)
-  filter_upwards [hderiv, hmode, hsmul] with t htderiv htmode htsmul
-  rw [htderiv, htsmul, Pi.smul_apply, htmode, smul_eq_mul]
+  simpa only [homogeneousDerivModeCoeff, homogeneousModeCoeff,
+    spectralHomogeneousDerivMode, spectralHomogeneousMode] using
+    spectralHomogeneousDerivMode_eq_smul
+      (dirichletLaplacianEigenvalue (g := g)) (u := fun i => u₀.coeff i) i
 
 private theorem norm_homogeneousModeCoeff_sq_eq
     (u₀ : DirichletHs g (a + 1))
@@ -494,8 +496,26 @@ theorem maximalRegularityDuhamelMap_timeDeriv_eq (hT : 0 < T)
   rw [TimeSobolev.timeH1.timeDeriv_apply,
     maximalRegularityDuhamelMap_deriv]
   rw [maximalRegularityHomogeneousDerivField_eq_laplacian hT.le u₀]
-  have hsolve := maximalRegularityOp_solves (a := a) hT f
-  rw [maximalRegularityOp_timeDeriv (a := a) hT f] at hsolve
+  have hsolve : maximalRegularityDerivField a hT.le f =
+      timeDirichletHsLaplacian g a
+        (maximalRegularitySolField a hT.le f) + f := by
+    refine timeModeCoeff_injective (fun i => ?_)
+    rw [timeModeCoeff_add, timeModeCoeff_timeDirichletHsLaplacian,
+      maximalRegularityDerivField_timeModeCoeff (a := a) hT.le f i,
+      maximalRegularitySolField_timeModeCoeff (a := a) hT.le f i]
+    let c : SpectralModes (dirichletLaplacianEigenvalue (g := g)) a T :=
+      { coeff := fun i => timeModeCoeff f i
+        weighted_summable := by
+          simpa only [spectralWeight, dirichletSobolevWeight] using
+            (summable_weight_mul_norm_timeModeCoeff_sq (a := a) (f := f)) }
+    have hgen := maximalRegularityOp_solves_of_spectral
+      (dirichletLaplacianEigenvalue (g := g))
+      (dirichletLaplacianEigenvalue_nonneg (g := g)) hT.le c i
+    simpa only [c, spectralDerivMode, spectralSolMode, spectralLaplacian_coeff,
+      maximalRegularityDerivFieldOfSpectral_coeff,
+      maximalRegularitySolutionFieldOfSpectral_coeff,
+      spectralWeight, dirichletSobolevWeight, derivModeCoeff, solModeCoeff,
+      neg_smul] using hgen
   rw [hsolve, maximalRegularityDuhamelSolField, map_add]
   abel
 
@@ -572,3 +592,83 @@ end Dirichlet
 end Parabolic
 end Analysis
 end DifferentialGeometry
+
+end
+
+section
+
+noncomputable section
+
+open MeasureTheory Filter Set
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity
+
+open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+open DifferentialGeometry.Analysis.Sobolev
+
+variable {n : ℕ} [NeZero n]
+variable {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanHalfSpace n) M]
+  [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
+  [T2Space M] [CompactSpace M]
+variable {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
+variable {a T : ℝ}
+
+theorem maximalRegularityDuhamelMap_exists_timeH1_deriv_of_nonautonomous_equation
+    (hT : 0 < T) (u₀ : DirichletHs g (a + 1))
+    (f : timeL2 (DirichletHs g a) T)
+    (v : timeH1 (DirichletHs g (a + 2)) T)
+    (hv : v.toFunL2 = maximalRegularityDuhamelSolField a hT u₀ f)
+    (F : timeH1 (DirichletHs g a) T)
+    (A : ℝ → DirichletHs g (a + 2) →L[ℝ] DirichletHs g a)
+    (hA : ContDiffOn ℝ 1 A (Icc (0 : ℝ) T))
+    (hAm : AEStronglyMeasurable A (timeMeasure T))
+    (C : NNReal) (hC : ∀ᵐ t ∂timeMeasure T, ‖A t‖ ≤ (C : ℝ))
+    (hf : f = timeOp A hAm C hC (maximalRegularityDuhamelSolField a hT u₀ f) + F.toFunL2) :
+    let u := maximalRegularityDuhamelMap a hT u₀ f
+    ∃ w : timeH1 (DirichletHs g a) T,
+      w.toFunL2 = u.deriv ∧
+      (∀ t ∈ Icc (0 : ℝ) T, w.toFun t =
+        DirichletHs.dirichletHsLaplacian g a (v.toFun t) + A t (v.toFun t) + F.toFun t) ∧
+      (w.deriv =ᵐ[timeMeasure T] fun t =>
+        DirichletHs.dirichletHsLaplacian g a (v.deriv t) +
+          _root_.deriv A t (v.toFun t) + A t (v.deriv t) + F.deriv t) ∧
+      ContDiffOn ℝ 1 u.toFun (Icc (0 : ℝ) T) ∧
+      (∀ t ∈ Icc (0 : ℝ) T, HasDerivWithinAt u.toFun
+        (DirichletHs.dirichletHsLaplacian g a (v.toFun t) + A t (v.toFun t) + F.toFun t)
+          (Icc (0 : ℝ) T) t) := by
+  intro u
+  let L : DirichletHs g (a + 2) →L[ℝ] DirichletHs g a := DirichletHs.dirichletHsLaplacian g a
+  let B : ℝ → DirichletHs g (a + 2) →L[ℝ] DirichletHs g a := fun t => L + A t
+  have hB : ContDiffOn ℝ 1 B (Icc (0 : ℝ) T) := contDiffOn_const.add hA
+  have hBm : AEStronglyMeasurable B (timeMeasure T) := aestronglyMeasurable_const.add hAm
+  let D : NNReal := ‖L‖₊ + C
+  have hD : ∀ᵐ t ∂timeMeasure T, ‖B t‖ ≤ (D : ℝ) := by
+    filter_upwards [hC] with t ht
+    exact (norm_add_le L (A t)).trans (add_le_add_right ht ‖L‖)
+  have hop (q : timeL2 (DirichletHs g (a + 2)) T) :
+      timeDirichletHsLaplacian g a q + timeOp A hAm C hC q = timeOp B hBm D hD q := by
+    apply Lp.ext
+    filter_upwards [Lp.coeFn_add (timeDirichletHsLaplacian g a q) (timeOp A hAm C hC q),
+      timeDirichletHsLaplacian_coeFn q, timeOp_apply_ae A hAm C hC q,
+      timeOp_apply_ae B hBm D hD q] with t hs hl ha hb
+    exact hs.trans ((congrArg₂ (fun x y : DirichletHs g a => x + y) hl ha).trans hb.symm)
+  have heq : u.deriv = timeOp B hBm D hD v.toFunL2 + F.toFunL2 := by
+    have hu : u.deriv = timeDirichletHsLaplacian g a
+        (maximalRegularityDuhamelSolField a hT u₀ f) + f :=
+      maximalRegularityDuhamelMap_timeDeriv_eq hT u₀ f
+    calc
+      u.deriv = timeDirichletHsLaplacian g a
+          (maximalRegularityDuhamelSolField a hT u₀ f) + f := hu
+      _ = timeDirichletHsLaplacian g a (maximalRegularityDuhamelSolField a hT u₀ f) +
+          (timeOp A hAm C hC (maximalRegularityDuhamelSolField a hT u₀ f) + F.toFunL2) :=
+        congrArg (fun z : timeL2 (DirichletHs g a) T => timeDirichletHsLaplacian g a
+          (maximalRegularityDuhamelSolField a hT u₀ f) + z) hf
+      _ = _ := by rw [← add_assoc, hop, ← hv]
+  exact exists_timeH1_deriv_of_semilinear_equation u v F L A B hB hBm D hD
+    (fun t => rfl) heq
+
+end DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity
+end
+end

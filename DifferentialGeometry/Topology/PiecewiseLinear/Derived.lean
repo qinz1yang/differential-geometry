@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision
+
+@[expose] public section
 
 open Set
 
@@ -69,7 +73,7 @@ end IsFlag
 section Derived
 
 variable (K : Geometry.SimplicialComplex ℝ E) {c : Finset E → E}
-  (hc : ∀ s ∈ K.faces, c s ∈ openSimplex s)
+  (hc : ∀ s ∈ K.faces, c s ∈ Analysis.Convex.openSimplex s)
 
 include hc
 
@@ -81,7 +85,7 @@ theorem injOn_faces_of_mem_openSimplex : Set.InjOn c K.faces := by
 
 theorem mem_convexHull_of_subset_of_mem_openSimplex {u s : Finset E} (hsu : s ⊆ u)
     (hs : s ∈ K.faces) : c s ∈ convexHull ℝ (u : Set E) :=
-  convexHull_mono (Finset.coe_subset.mpr hsu) (openSimplex_subset_convexHull s (hc s hs))
+  convexHull_mono (Finset.coe_subset.mpr hsu) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s (hc s hs))
 
 theorem weights_pos_iff_of_mem_openSimplex {u s : Finset E} (hu : u ∈ K.faces) (hsu : s ⊆ u)
     (hs : s ∈ K.faces) {v : E} (hv : v ∈ u) : 0 < weights u (c s) v ↔ v ∈ s :=
@@ -94,7 +98,7 @@ theorem IsFlag.injOn {d : Finset (Finset E)} (hd : IsFlag K d) :
 
 theorem mem_openSimplex_top [DecidableEq E] {d : Finset (Finset E)} (hd : IsFlag K d)
     {u : Finset E} (hu : u ∈ d) (htop : ∀ s ∈ d, s ⊆ u) {x : E}
-    (hx : x ∈ openSimplex (d.image c)) : x ∈ openSimplex u := by
+    (hx : x ∈ Analysis.Convex.openSimplex (d.image c)) : x ∈ Analysis.Convex.openSimplex u := by
   obtain ⟨l, hl₀, hl₁, hlx⟩ := (mem_openSimplex_image_iff (hd.injOn K hc)).mp hx
   have huK := hd.mem_faces hu
   have hcs : ∀ s ∈ d, c s ∈ convexHull ℝ (u : Set E) := fun s hs =>
@@ -170,8 +174,8 @@ theorem top_coeff_le {d d' : Finset (Finset E)} (hd : IsFlag K d)
 
 theorem eq_of_mem_openSimplex_image_aux [DecidableEq E] :
     ∀ (n : ℕ) {d d' : Finset (Finset E)}, d.card ≤ n → IsFlag K d → IsFlag K d' →
-      d.Nonempty → d'.Nonempty → ∀ {x : E}, x ∈ openSimplex (d.image c) →
-        x ∈ openSimplex (d'.image c) → d = d' := by
+      d.Nonempty → d'.Nonempty → ∀ {x : E}, x ∈ Analysis.Convex.openSimplex (d.image c) →
+        x ∈ Analysis.Convex.openSimplex (d'.image c) → d = d' := by
   intro n
   induction n with
   | zero =>
@@ -230,7 +234,7 @@ theorem eq_of_mem_openSimplex_image_aux [DecidableEq E] :
       have hne₁' := hrest hu' hl'₀ hl'₁ (hlu ▸ hlt)
       have hremainder : ∀ {e : Finset (Finset E)} {m : Finset E → ℝ}, IsFlag K e → u ∈ e →
           (∀ s ∈ e, 0 < m s) → ∑ s ∈ e, m s = 1 → ∑ s ∈ e, m s • c s = x → m u < 1 →
-          (1 - m u)⁻¹ • (x - m u • c u) ∈ openSimplex ((e.erase u).image c) := by
+          (1 - m u)⁻¹ • (x - m u • c u) ∈ Analysis.Convex.openSimplex ((e.erase u).image c) := by
         intro e m he hue hm₀ hm₁ hmx hmu
         rw [mem_openSimplex_image_iff ((he.mono (Finset.erase_subset u e)).injOn K hc)]
         have hne0 : 1 - m u ≠ 0 := (sub_pos.mpr hmu).ne'
@@ -252,7 +256,7 @@ theorem eq_of_mem_openSimplex_image_aux [DecidableEq E] :
 
 theorem eq_of_mem_openSimplex_image [DecidableEq E] {d d' : Finset (Finset E)} (hd : IsFlag K d)
     (hd' : IsFlag K d') (hne : d.Nonempty) (hne' : d'.Nonempty) {x : E}
-    (hx : x ∈ openSimplex (d.image c)) (hx' : x ∈ openSimplex (d'.image c)) : d = d' :=
+    (hx : x ∈ Analysis.Convex.openSimplex (d.image c)) (hx' : x ∈ Analysis.Convex.openSimplex (d'.image c)) : d = d' :=
   eq_of_mem_openSimplex_image_aux K hc d.card le_rfl hd hd' hne hne' hx hx'
 
 theorem weights_eq_zero_of_notMem {u s : Finset E} (hu : u ∈ K.faces) (hsu : s ⊆ u)
@@ -336,7 +340,7 @@ theorem eq_zero_of_sum_smul_eq_zero {d : Finset (Finset E)} (hd : IsFlag K d) (h
     have hab₀ : a s₀ / W = b s₀ / W := mul_right_cancel₀ hpos.ne' hkey
     have hms₀ : m s₀ = 0 := by
       rw [← hab s₀, sub_eq_zero]
-      exact (div_left_inj' hWpos.ne').mp hab₀
+      exact (div_left_inj₀ hWpos.ne').mp hab₀
     exact absurd hms₀ (Finset.mem_filter.mp hs₀).2
 
 theorem affineIndependent_image [DecidableEq E] {d : Finset (Finset E)} (hd : IsFlag K d)
@@ -379,8 +383,8 @@ noncomputable def derived [DecidableEq E] : Geometry.SimplicialComplex ℝ E whe
     exact affineIndependent_image K hc hd hne
   inter_subset_convexHull := by
     rintro f g ⟨d, hd, hne, rfl⟩ ⟨d', hd', hne', rfl⟩ x ⟨hxf, hxg⟩
-    obtain ⟨T, hTf, hTne, hxT⟩ := exists_openSimplex_of_mem_convexHull hxf
-    obtain ⟨T', hTg, hTne', hxT'⟩ := exists_openSimplex_of_mem_convexHull hxg
+    obtain ⟨T, hTf, hTne, hxT⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxf
+    obtain ⟨T', hTg, hTne', hxT'⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxg
     rw [← image_filter_mem_eq hTf] at hxT
     rw [← image_filter_mem_eq hTg] at hxT'
     have heT : (d.filter fun s => c s ∈ T).Nonempty := by
@@ -393,7 +397,7 @@ noncomputable def derived [DecidableEq E] : Geometry.SimplicialComplex ℝ E whe
       exact ⟨s, Finset.mem_filter.mpr ⟨hs, hp⟩⟩
     have heq := eq_of_mem_openSimplex_image K hc (hd.mono (Finset.filter_subset _ _))
       (hd'.mono (Finset.filter_subset _ _)) heT heT' hxT hxT'
-    refine convexHull_mono ?_ (openSimplex_subset_convexHull _ hxT)
+    refine convexHull_mono ?_ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxT)
     intro p hp
     obtain ⟨s, hs, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hp)
     refine ⟨Finset.mem_coe.mpr (Finset.mem_image_of_mem c (Finset.mem_of_mem_filter s hs)), ?_⟩
@@ -405,7 +409,7 @@ theorem mem_derived_faces_iff [DecidableEq E] {f : Finset E} :
   Iff.rfl
 
 theorem exists_flag_of_mem_openSimplex_aux [DecidableEq E] :
-    ∀ (n : ℕ) {u : Finset E}, u.card ≤ n → u ∈ K.faces → ∀ {x : E}, x ∈ openSimplex u →
+    ∀ (n : ℕ) {u : Finset E}, u.card ≤ n → u ∈ K.faces → ∀ {x : E}, x ∈ Analysis.Convex.openSimplex u →
       ∃ d : Finset (Finset E), IsFlag K d ∧ d.Nonempty ∧ (∀ s ∈ d, s ⊆ u) ∧
         x ∈ convexHull ℝ ((d.image c : Finset E) : Set E) := by
   intro n
@@ -416,8 +420,8 @@ theorem exists_flag_of_mem_openSimplex_aux [DecidableEq E] :
   | succ n ih =>
     intro u hcard hu x hx
     have hindep := K.indep hu
-    have hxu : x ∈ convexHull ℝ (u : Set E) := openSimplex_subset_convexHull u hx
-    have hcu : c u ∈ convexHull ℝ (u : Set E) := openSimplex_subset_convexHull u (hc u hu)
+    have hxu : x ∈ convexHull ℝ (u : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hx
+    have hcu : c u ∈ convexHull ℝ (u : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u (hc u hu)
     have hw : ∀ v ∈ u, 0 < weights u x v := (mem_openSimplex_self_iff hindep hxu).mp hx
     have hμ : ∀ v ∈ u, 0 < weights u (c u) v := (mem_openSimplex_self_iff hindep hcu).mp (hc u hu)
     obtain ⟨v₀, hv₀, hmin⟩ :=
@@ -466,7 +470,7 @@ theorem exists_flag_of_mem_openSimplex_aux [DecidableEq E] :
       have hw'v₀ : w' v₀ = 0 := by
         simp only [w', hrdef]
         rw [div_mul_cancel₀ _ (hμ v₀ hv₀).ne', sub_self, zero_div]
-      obtain ⟨t, htu, htne, hyt⟩ := exists_openSimplex_of_mem_convexHull hy
+      obtain ⟨t, htu, htne, hyt⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hy
       have htne' : t ≠ u := by
         intro htu'
         subst htu'
@@ -514,7 +518,7 @@ theorem exists_flag_of_mem_openSimplex_aux [DecidableEq E] :
             (Finset.image_subset_image (Finset.subset_insert u d₁))) hyd₁
 
 theorem exists_flag_of_mem_openSimplex [DecidableEq E] {u : Finset E} (hu : u ∈ K.faces) {x : E}
-    (hx : x ∈ openSimplex u) :
+    (hx : x ∈ Analysis.Convex.openSimplex u) :
     ∃ d : Finset (Finset E), IsFlag K d ∧ d.Nonempty ∧ (∀ s ∈ d, s ⊆ u) ∧
       x ∈ convexHull ℝ ((d.image c : Finset E) : Set E) :=
   exists_flag_of_mem_openSimplex_aux K hc u.card le_rfl hu hx
@@ -543,7 +547,7 @@ theorem derived_isSubdivision [DecidableEq E] : IsSubdivision (derived K hc) K :
 end Derived
 
 theorem centroid_mem_openSimplex {s : Finset E} (hs : s.Nonempty) :
-    s.centroid ℝ id ∈ openSimplex s := by
+    s.centroid ℝ id ∈ Analysis.Convex.openSimplex s := by
   have hcard : (0 : ℝ) < s.card := Nat.cast_pos.mpr (Finset.card_pos.mpr hs)
   refine ⟨fun _ => (s.card : ℝ)⁻¹, fun v _ => inv_pos.mpr hcard, ?_, ?_⟩
   · rw [Finset.sum_const, nsmul_eq_mul, mul_inv_cancel₀ hcard.ne']
@@ -552,7 +556,7 @@ theorem centroid_mem_openSimplex {s : Finset E} (hs : s.Nonempty) :
     exact Finset.sum_congr rfl fun v _ => by rw [Finset.centroidWeights_apply]; rfl
 
 theorem centroid_mem_openSimplex_of_mem_faces (K : Geometry.SimplicialComplex ℝ E) :
-    ∀ s ∈ K.faces, s.centroid ℝ id ∈ openSimplex s :=
+    ∀ s ∈ K.faces, s.centroid ℝ id ∈ Analysis.Convex.openSimplex s :=
   fun _ hs => centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
 
 noncomputable def barycentricSubdivision [DecidableEq E] (K : Geometry.SimplicialComplex ℝ E) :

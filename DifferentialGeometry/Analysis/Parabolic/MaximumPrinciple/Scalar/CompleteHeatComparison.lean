@@ -1,10 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.CompleteScalarComparison
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.CompleteScalarComparison
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
@@ -18,7 +21,7 @@ variable {E H M : Type*}
   [I.Boundaryless]
 
 theorem nonpositive_of_heat_subsolution_and_cutoffs
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T : ℝ) (hT : 0 < T)
     (q : ℝ → M → ℝ) (C : ℝ)
     (hcont : ContinuousOn (fun p : ℝ × M => q p.1 p.2)
@@ -125,7 +128,7 @@ theorem nonpositive_of_heat_subsolution_and_cutoffs
           Real.exp (q t x) *
             parabolicOperatorWithDrift G T (fun _ _ => 0) q t x -
               Real.exp (q t x) * N t x := by
-      simpa only [u, hφderiv, Real.deriv_exp, gradientAt, N] using
+      simpa only [u, hφderiv, Real.deriv_exp, Family.gradientAt, N] using
         (parabolic_comp (I := I) G T (fun _ _ => 0)
           (φ := φ) q t x hφdiff hφ'
           (htime t ht hp x)

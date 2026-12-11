@@ -1,15 +1,12 @@
-import DifferentialGeometry.Topology.LoopSpace.BasedSwap
-import DifferentialGeometry.Topology.LoopSpace.FreeHomotopyInjection
-import DifferentialGeometry.Topology.LoopSpace.FreeHomotopySurjection
-import DifferentialGeometry.Topology.Homotopy.FundamentalLoop
-import DifferentialGeometry.Topology.Homotopy.Connectivity
+module
 
+public import DifferentialGeometry.Topology.Homotopy.Connectivity
+public import DifferentialGeometry.Topology.Homotopy.FundamentalLoop
+public import DifferentialGeometry.Topology.LoopSpace.BasedSwap
+public import DifferentialGeometry.Topology.LoopSpace.FreeHomotopyInjection
+public import DifferentialGeometry.Topology.LoopSpace.FreeHomotopySurjection
 
-
-
-
-
-
+@[expose] public section
 
 noncomputable section
 
@@ -20,13 +17,11 @@ namespace DifferentialGeometry.Topology
 
 variable {N X : Type*} [TopologicalSpace X] [DecidableEq N] [Nonempty N]
 
-
 def basedCircleInclusionHom (x : X) :
     HomotopyGroup N (basedCircleLoop x) (basedCircleConstant x) →*
       HomotopyGroup N (freeLoop X) (FreeLoop.constants x) :=
   homotopyGroupBasedMapHom (basedCircleInclusion x) (basedCircleConstant x)
     (FreeLoop.constants x) rfl
-
 
 theorem basedCircleInclusionHom_injective (x : X) :
     Injective (basedCircleInclusionHom (N := N) x) := by
@@ -44,8 +39,6 @@ theorem basedCircleInclusionHom_injective (x : X) :
       simpa only [Homeomorph.symm_apply_apply] using
         hj.map (genLoopBasedCircleHomeomorph x).symm.continuous
 
-
-
 theorem basedCircleInclusionHom_surjective (x : X)
     [Subsingleton (HomotopyGroup N X x)] :
     Surjective (basedCircleInclusionHom (N := N) x) := by
@@ -61,16 +54,11 @@ theorem basedCircleInclusionHom_surjective (x : X)
     change (genLoopBasedCircleHomeomorph x a).val.Homotopic (genLoopFreeLoopHomeomorph x p)
     simpa only [a, Homeomorph.apply_symm_apply] using hδ
 
-
-
 def basedCircleInclusionMulEquiv (x : X) [Subsingleton (HomotopyGroup N X x)] :
     HomotopyGroup N (basedCircleLoop x) (basedCircleConstant x) ≃*
       HomotopyGroup N (freeLoop X) (FreeLoop.constants x) :=
   MulEquiv.ofBijective (basedCircleInclusionHom x)
     ⟨basedCircleInclusionHom_injective x, basedCircleInclusionHom_surjective x⟩
-
-
-
 
 def piThreeFreeLoopPiTwoMulEquiv (x : X)
     [Subsingleton (HomotopyGroup (Fin 2) X x)] :

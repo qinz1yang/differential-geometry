@@ -1,13 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaComponent
-import DifferentialGeometry.Geometry.Metric.LoopDistanceContinuity
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
+public import DifferentialGeometry.Geometry.Metric.LoopDistanceContinuity
 
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -21,8 +17,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M]
-
-
 
 theorem continuous_regularLeastArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)
@@ -44,7 +38,7 @@ theorem continuous_regularLeastArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   have hB : Continuous B := continuous_const.mul hjet.snd.norm
   have hlength (γ : regularContractibleLoop E M) :
       riemannianCurveLength g (fun t : ℝ => γ.val.val (t : loopCircle)) 0 1 ≤ B γ := by
-    simpa only [B, NNReal.coe_mul, coe_nnnorm] using
+    simpa only [B, NNReal.coe_mul, coe_nnNorm] using
       loop_arclength_le_of_riemannian_lipschitz g (hCr γ.val)
   apply continuous_iff_continuousAt.mpr
   intro γ₀
@@ -115,6 +109,5 @@ theorem continuous_regularLeastArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   refine ha.trans ?_
   exact mul_le_mul_of_nonneg_left (add_le_add (hlength γ) (hlength γ₀))
     (mul_nonneg C.coe_nonneg NNReal.zero_le_coe)
-
 
 end DifferentialGeometry.Geometry

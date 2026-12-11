@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Neck.SpatialUnitBandReturn
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialUnitBandReturn
+
+public section
 
 set_option autoImplicit false
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  (g : SmoothRiemannianMetric I3 M) {eps : ℝ} {K : Set M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {eps : ℝ} {K : Set M}
   (hK : IsCompact K) (heps : eps ≤ 1 / 156000) (p : ℕ → M)
   (neck : ∀ n, SpatialNeck g eps (p n))
   (hp : ∀ n, (neck n).map ((neck n).center, 3 / 2) ∈ K)
@@ -33,4 +36,4 @@ theorem not_forall_spatial_neck_unit_band_subset_sdiff :
     (fun n x hx => (hband n hx).1)
   exact (hband n ⟨((neck n).center, 3 / 2), ⟨mem_univ _, by norm_num⟩, rfl⟩).2 hn
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

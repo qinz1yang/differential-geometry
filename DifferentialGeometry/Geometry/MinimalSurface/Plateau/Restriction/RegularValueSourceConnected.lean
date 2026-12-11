@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.HarmonicMap.CountableCriticalValues
-import DifferentialGeometry.Geometry.EuclideanDisk.CountablePunctures
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FiniteFibers
+module
+
+public import DifferentialGeometry.Topology.ClosedBall.CountablePunctures
+public import DifferentialGeometry.Geometry.HarmonicMap.CountableCriticalValues
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FiniteFibers
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,10 +14,7 @@ open Set Metric Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold
 
-/-- For the literal original affine restriction with the supplied SAME selected
-trace-fiber law, deleting both actual disks' critical VALUES leaves a connected
-full source preimage. The alternate disk needs no boundary singleton law. -/
-theorem IMS03Embeddedness.ConsumerAudit.actual_proper_restriction_regular_value_source_connected
+theorem Embeddedness.proper_restriction_regular_value_source_connected
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
@@ -54,7 +55,7 @@ theorem IMS03Embeddedness.ConsumerAudit.actual_proper_restriction_regular_value_
   have hqval (z : closedDisk) : qRest z = u (φ z) := diskExtension_coe u (φ z)
   have hsingle (z : closedDisk) (hz : ‖(z : ℂ)‖ = 1)
       (w : closedDisk) (hw : qRest w = qRest z) : w = z := by
-    obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one hz
+    obtain ⟨θ, hθ⟩ := Analysis.Calculus.exists_diskBoundary_eq_of_norm_eq_one hz
     have hθz : diskBoundary θ = z := Subtype.ext hθ
     have hvalue : u (φ w) = diskTrace qRest θ :=
       (hqval w).symm.trans (hw.trans (congrArg qRest hθz).symm)
@@ -65,7 +66,7 @@ theorem IMS03Embeddedness.ConsumerAudit.actual_proper_restriction_regular_value_
       simpa only [inv_smul_smul₀ hr.ne'] using hh
     exact (Subtype.ext hcoord).trans hθz
   have hfiber :=
-    DiskRegularity.ConsumerAudit.morrey_finite_fibers_of_boundary_fibers_singleton
+    DiskRegularity.morrey_finite_fibers_of_boundary_fibers_singleton
       hqRest hloop hsingle
   have hK : K.Countable :=
     (hqRest.countable_interior_critical_values hloop).union
@@ -87,7 +88,7 @@ theorem IMS03Embeddedness.ConsumerAudit.actual_proper_restriction_regular_value_
         by_contra hnot
         have heq : ‖(z : ℂ)‖ = 1 :=
           le_antisymm (mem_closedBall_zero_iff.mp z.property) (le_of_not_gt hnot)
-        obtain ⟨θ, hθ⟩ := exists_diskBoundary_eq_of_norm_eq_one heq
+        obtain ⟨θ, hθ⟩ := Analysis.Calculus.exists_diskBoundary_eq_of_norm_eq_one heq
         exact haway ⟨θ, congrArg qRest (Subtype.ext hθ)⟩
       refine ⟨mem_ball_zero_iff.mpr hnorm, ?_⟩
       rintro ⟨w, hw, heq⟩
@@ -105,7 +106,7 @@ theorem IMS03Embeddedness.ConsumerAudit.actual_proper_restriction_regular_value_
         rw [hzθ, hnormθ] at hxnorm
         exact (lt_irrefl 1) hxnorm
       · exact hnot ⟨z, hKz, rfl⟩
-  have hconnected := isConnected_openDisk_diff_countable hS
+  have hconnected := ClosedBall.isConnected_openDisk_diff_countable hS
   have hpre : IsPreconnected (qRest ⁻¹' V) := by
     apply Topology.IsInducing.subtypeVal.isPreconnected_image.mp
     rw [himage]

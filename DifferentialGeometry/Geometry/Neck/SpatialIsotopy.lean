@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Neck.SpatialOverlap
-import DifferentialGeometry.Geometry.Neck.FiniteSelection
-import Mathlib.Topology.Homotopy.Basic
+module
+
+public import Mathlib.Topology.Homotopy.Basic
+public import DifferentialGeometry.Geometry.Neck.FiniteSelection
+public import DifferentialGeometry.Topology.Manifold.GraphIsotopy
+
+public section
+open DifferentialGeometry.Geometry.Neck
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -19,13 +23,13 @@ theorem exists_spatial_neck_center_graph_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
             nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧
             (∀ q, (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) ∧
             ∀ q, nk₁.map (q, h q) = nk₀.map (η q, 0) := by
   obtain ⟨eta₀, C, heta₀, _, hC, hvalue⟩ := exists_spatial_neck_anchored_overlap_estimates.{u}
@@ -78,115 +82,113 @@ theorem exists_spatial_neck_center_graph_tolerance :
   have he : y = (q, h q) := nk₁.map.injOn hySource hqSource (hyeq.trans (heq q).symm)
   exact he ▸ hy
 
-
 theorem exists_spatial_neck_center_isotopy_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
             nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧
             let H := fun x : ℝ × Sphere 2 => nk₁.map (x.2, (1 - x.1) * h x.2)
-            ContMDiffOn (𝓘(ℝ).prod I2) I3 ∞ H (Icc (0 : ℝ) 1 ×ˢ univ) ∧
+            ContMDiffOn (𝓘(ℝ).prod SphereModel) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ H (Icc (0 : ℝ) 1 ×ˢ univ) ∧
             (∀ q, H (0, q) = nk₀.map (η q, 0)) ∧
             (∀ q, H (1, q) = nk₁.map (q, 0)) ∧
             (∀ s ∈ Icc (0 : ℝ) 1, _root_.Topology.IsEmbedding (fun q => H (s, q))) ∧
             (∀ s ∈ Icc (0 : ℝ) 1, ∀ q,
-              Function.Injective (mfderiv I2 I3 (fun q => H (s, q)) q)) ∧
+              Function.Injective (mfderiv SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun q => H (s, q)) q)) ∧
             ∀ x ∈ Icc (0 : ℝ) 1 ×ˢ univ,
               H x ∈ nk₁.map '' (univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) := by
   obtain ⟨eta, heta, hgraph⟩ := exists_spatial_neck_center_graph_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g p₀ p₁ nk₀ nk₁ hmeet
   obtain ⟨η, h, hh, hmem, heq⟩ := hgraph eps heps M g p₀ p₁ nk₀ nk₁ hmeet
+  let a : ℝ := eps⁻¹ - 1
   have hlen : (1 : ℝ) < eps⁻¹ :=
     (one_lt_inv₀ nk₁.eps_pos).mpr (nk₁.eps_small.trans (by norm_num))
-  have hzero : (0 : ℝ) ∈ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1) := by
-    constructor <;> linarith
-  have hinside (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) (q : Sphere 2) :
-      (q, (1 - s) * h q) ∈ univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1) := by
-    refine ⟨mem_univ _, ?_⟩
-    have hc := (convex_Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1))
-      (hmem q).2 hzero (sub_nonneg.mpr hs.2) hs.1 (by ring : (1 - s) + s = 1)
-    simpa only [smul_eq_mul, mul_zero, add_zero] using hc
-  have hsource (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) (q : Sphere 2) :
-      (q, (1 - s) * h q) ∈ nk₁.map.source := by
-    have hx := hinside s hs q
-    exact nk₁.domain ⟨hx.1, by constructor <;> linarith [hx.2.1, hx.2.2]⟩
-  let H := fun x : ℝ × Sphere 2 => nk₁.map (x.2, (1 - x.1) * h x.2)
-  have hcoordinates : ContMDiff (𝓘(ℝ).prod I2) IC ∞
-      (fun x : ℝ × Sphere 2 => (x.2, (1 - x.1) * h x.2)) :=
-    contMDiff_snd.prodMk ((contMDiff_const.sub contMDiff_fst).mul (hh.comp contMDiff_snd))
-  have hH : ContMDiffOn (𝓘(ℝ).prod I2) I3 ∞ H (Icc (0 : ℝ) 1 ×ˢ univ) :=
-    nk₁.map.contMDiffOn_toFun.comp hcoordinates.contMDiffOn (fun x hx => hsource x.1 hx.1 x.2)
-  refine ⟨η, h, hh, hH, ?_, ?_, ?_, ?_, ?_⟩
+  have ha : 0 < a := by dsimp only [a]; linarith
+  have hsource : univ ×ˢ Ioo (-a) a ⊆ nk₁.map.source := by
+    intro z hz
+    apply nk₁.domain
+    exact ⟨mem_univ _, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+  have hrange (q : Sphere 2) : h q ∈ Ioo (-a) a := by
+    have hx := hmem q
+    exact ⟨by linarith [hx.2.1], by linarith [hx.2.2]⟩
+  have hU : nk₁.map '' (univ ×ˢ Ioo (-a) a) ⊆
+      nk₁.map '' (univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) := by
+    apply image_mono
+    intro z hz
+    exact ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+  obtain ⟨H, hformula, hH, hzero, hone, hslice, hmemU⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_isotopy_graph_to_section
+      (a := a) nk₁.map ha hsource h hh hrange hU
+  have hHfun : H = (fun x : ℝ × Sphere 2 => nk₁.map (x.2, (1 - x.1) * h x.2)) :=
+    funext hformula
+  refine ⟨η, h, hh, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hHfun] at hH
+    exact hH
   · intro q
-    simpa only [H, sub_zero, one_mul] using heq q
+    have h := (hzero q).trans (heq q)
+    rw [hHfun] at h
+    exact h
   · intro q
-    dsimp only [H]
-    rw [sub_self, zero_mul]
+    have h := hone q
+    rw [hHfun] at h
+    exact h
   · intro s hs
-    have hcoord : Continuous (fun q : Sphere 2 => (q, (1 - s) * h q)) :=
-      continuous_id.prodMk (continuous_const.mul hh.continuous)
-    have hc : Continuous (fun q => H (s, q)) :=
-      nk₁.map.contMDiffOn_toFun.continuousOn.comp_continuous hcoord (hsource s hs)
-    apply (hc.isClosedEmbedding ?_).isEmbedding
-    intro q r heq
-    have hc := nk₁.map.injOn (hsource s hs q) (hsource s hs r) heq
-    exact congrArg Prod.fst hc
+    have h := (hslice s hs).isEmbedding
+    rw [hHfun] at h
+    exact h
   · intro s hs q
-    let f : Sphere 2 → Cylinder := fun q => (q, (1 - s) * h q)
-    have hf : ContMDiff I2 IC ∞ f :=
-      contMDiff_id.prodMk (contMDiff_const.mul hh)
-    have hderiv := mfderiv_comp q
-      (mdifferentiableAt_fst : MDifferentiableAt IC I2 Prod.fst (f q))
-      (hf.mdifferentiable (by simp) q)
-    have hcomp : Prod.fst ∘ f = id := rfl
-    rw [hcomp, mfderiv_id] at hderiv
-    have hinj : Function.Injective (mfderiv I2 IC f q) := by
-      intro v w hvw
-      have hv := DFunLike.congr_fun hderiv v
-      have hw := DFunLike.congr_fun hderiv w
-      change v = (mfderiv IC I2 Prod.fst (f q)) (mfderiv I2 IC f q v) at hv
-      change w = (mfderiv IC I2 Prod.fst (f q)) (mfderiv I2 IC f q w) at hw
-      exact hv.trans ((congrArg (mfderiv IC I2 Prod.fst (f q)) hvw).trans hw.symm)
-    change Function.Injective (mfderiv I2 I3 (nk₁.map ∘ f) q)
-    rw [mfderiv_comp q (nk₁.map.mdifferentiableAt (by simp) (hsource s hs q))
-      (hf.mdifferentiable (by simp) q)]
-    have hmd : nk₁.map.toOpenPartialHomeomorph.MDifferentiable IC I3 :=
-      ⟨nk₁.map.contMDiffOn_toFun.mdifferentiableOn (by simp),
-        nk₁.map.contMDiffOn_invFun.mdifferentiableOn (by simp)⟩
-    exact (hmd.mfderiv_injective (hsource s hs q)).comp hinj
-  · intro x hx
-    exact ⟨(x.2, (1 - x.1) * h x.2), hinside x.1 hx.1 x.2, rfl⟩
+    have h := (hslice s hs).isImmersion.mfderiv_injective (by simp) q
+    rw [hHfun] at h
+    exact h
+  · rintro ⟨s, q⟩ hx
+    have h := hmemU (s, q) hx
+    rw [hHfun] at h
+    exact h
 
-private theorem SpatialNeck.continuous_center_sphere
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) :
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) :
     Continuous (fun q : Sphere 2 => nk.map (q, 0)) := by
   apply nk.map.contMDiffOn_toFun.continuousOn.comp_continuous
     (continuous_id.prodMk continuous_const)
   intro q
   exact nk.domain ⟨mem_univ _, neg_lt_zero.mpr (inv_pos.mpr nk.eps_pos), inv_pos.mpr nk.eps_pos⟩
 
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
+universe u
 
 theorem exists_spatial_neck_center_homotopy_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
             nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty →
-          ∃ η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+          ∃ η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
             (⟨fun q => nk₀.map (η q, 0),
-              nk₀.continuous_center_sphere.comp η.continuous⟩ : C(Sphere 2, M)).Homotopic
-                ⟨fun q => nk₁.map (q, 0), nk₁.continuous_center_sphere⟩ := by
+              (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere nk₀).comp η.continuous⟩ : C(Sphere 2, M)).Homotopic
+                ⟨fun q => nk₁.map (q, 0), (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere nk₁)⟩ := by
   obtain ⟨eta, heta, hisotopy⟩ := exists_spatial_neck_center_isotopy_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g p₀ p₁ nk₀ nk₁ hmeet
@@ -201,43 +203,57 @@ theorem exists_spatial_neck_center_homotopy_tolerance :
     ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
     (fun x => ⟨x.1.property, mem_univ _⟩)
 
+end DifferentialGeometry.Geometry.Neck
 
-private theorem SpatialNeck.center_mem_buffer
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
+private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.center_mem_buffer
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (q : Sphere 2) :
     nk.map (q, 0) ∈ nk.map '' (univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) := by
   have hlen : (1 : ℝ) < eps⁻¹ :=
     (one_lt_inv₀ nk.eps_pos).mpr (nk.eps_small.trans (by norm_num))
   exact ⟨(q, 0), ⟨mem_univ _, by constructor <;> linarith⟩, rfl⟩
 
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
+universe u
 
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_spatial_neck_centers_homotopic_in_region :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (C U : Set M), IsPreconnected C →
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (C U : Set M), IsPreconnected C →
           ∀ (neck : ∀ p ∈ C, SpatialNeck g eps p),
           (∀ p (hp : p ∈ C), (neck p hp).map ''
             (univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) ⊆ U) →
-          ∀ a b : C, ∃ η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+          ∀ a b : C, ∃ η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
             ∃ H : ContinuousMap.Homotopy
               (⟨fun q => (neck a a.property).map (η q, 0),
-                (neck a a.property).continuous_center_sphere.comp η.continuous⟩ : C(Sphere 2, M))
+                (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere (neck a a.property)).comp η.continuous⟩ : C(Sphere 2, M))
               ⟨fun q => (neck b b.property).map (q, 0),
-                (neck b b.property).continuous_center_sphere⟩,
+                (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere (neck b b.property))⟩,
               ∀ x, H x ∈ U := by
   obtain ⟨eta, heta, hiso⟩ := exists_spatial_neck_center_isotopy_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g C U hC neck hbuffer a b
   let f (p : C) : C(Sphere 2, M) :=
-    ⟨fun q => (neck p p.property).map (q, 0), (neck p p.property).continuous_center_sphere⟩
+    ⟨fun q => (neck p p.property).map (q, 0), (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere (neck p p.property))⟩
   have hstep (a b : C)
       (hinter : ((neck a a.property).map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
         (neck b b.property).map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty) :
-      ∃ η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+      ∃ η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
         ∃ H : ContinuousMap.Homotopy ((f a).comp ⟨η, η.continuous⟩) (f b), ∀ x, H x ∈ U := by
     obtain ⟨η, h, _, hH, hzero, hone, _, _, hmem⟩ :=
       hiso eps heps M g a b (neck a a.property) (neck b b.property) hinter
@@ -252,13 +268,13 @@ theorem exists_spatial_neck_centers_homotopic_in_region :
   obtain ⟨n, p, hfirst, hlast, _, hmeet, _⟩ :=
     exists_spatial_neck_chain_with_disjoint_nonadjacent_slabs g hC neck a b
   have hind (k : ℕ) (hk : k ≤ n) :
-      ∃ η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+      ∃ η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
         ∃ H : ContinuousMap.Homotopy ((f (p 0)).comp ⟨η, η.continuous⟩)
           (f (p ⟨k, by omega⟩)), ∀ x, H x ∈ U := by
     induction k with
     | zero =>
-      exact ⟨Diffeomorph.refl I2 (Sphere 2) ∞, ContinuousMap.Homotopy.refl (f (p 0)),
-        fun x => hbuffer (p 0) (p 0).property ((neck (p 0) (p 0).property).center_mem_buffer x.2)⟩
+      exact ⟨Diffeomorph.refl SphereModel (Sphere 2) ∞, ContinuousMap.Homotopy.refl (f (p 0)),
+        fun x => hbuffer (p 0) (p 0).property ((DifferentialGeometry.Geometry.Neck.SpatialNeck.center_mem_buffer (neck (p 0) (p 0).property)) x.2)⟩
     | succ k ih =>
       obtain ⟨η, H, hH⟩ := ih (by omega)
       let j : Fin n := ⟨k, by omega⟩
@@ -282,19 +298,19 @@ theorem exists_spatial_neck_centers_homotopic_of_preconnected :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (C : Set M), IsPreconnected C →
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (C : Set M), IsPreconnected C →
           ∀ (neck : ∀ p ∈ C, SpatialNeck g eps p) (a b : C),
-          ∃ η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2,
+          ∃ η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
             (⟨fun q => (neck a a.property).map (η q, 0),
-              (neck a a.property).continuous_center_sphere.comp η.continuous⟩ :
+              (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere (neck a a.property)).comp η.continuous⟩ :
                 C(Sphere 2, M)).Homotopic
                 ⟨fun q => (neck b b.property).map (q, 0),
-                  (neck b b.property).continuous_center_sphere⟩ := by
+                  (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere (neck b b.property))⟩ := by
   obtain ⟨eta, heta, hhom⟩ := exists_spatial_neck_centers_homotopic_in_region.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g C hC neck a b
   obtain ⟨η, H, _⟩ := hhom eps heps M g C univ hC neck (fun _ _ => subset_univ _) a b
   exact ⟨η, ⟨H⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

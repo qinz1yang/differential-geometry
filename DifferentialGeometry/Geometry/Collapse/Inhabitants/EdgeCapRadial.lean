@@ -1,24 +1,22 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCylindrical
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSplitting
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCylindrical
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSplitting
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+
+@[expose] public section
+
 set_option autoImplicit false
 noncomputable section
-open Bundle Set Function Manifold Metric MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCylindrical
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSplitting
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open Set MeasureTheory
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
+open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology InnerProductSpace
 attribute [local instance] capPlaneDimensionFact
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapRadial
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 def capRayPoint (θ : AddCircle (1 : ℝ)) (r : ℝ) : E2 :=
   (r / capExampleEpsilon) • (capAngle θ).val
@@ -61,7 +59,7 @@ theorem capRayPoint_edist (θ : AddCircle (1 : ℝ)) (r s : ℝ) (hr : 0 ≤ r) 
 theorem capRayPoint_angular_smooth (r : ℝ) :
     ContMDiff 𝓘(ℝ, ℝ) (𝓡 2) ∞ (fun θ : AddCircle (1 : ℝ) => capRayPoint θ r) :=
   ((r / capExampleEpsilon) • ContinuousLinearMap.id ℝ E2).contDiff.contMDiff.comp
-    (contMDiff_coe_sphere.comp capAngle_smooth)
+    (contMDiff_coe_sphere.comp capAngle.contMDiff)
 
 theorem capRayPoint_polar (r : ℝ) :
     (fun θ : AddCircle (1 : ℝ) => capRayPoint θ r) =
@@ -77,7 +75,8 @@ theorem capRayPoint_angular_metric (θ : AddCircle (1 : ℝ)) (r : ℝ)
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) (fun a : AddCircle (1 : ℝ) => capRayPoint a r) θ w) =
       smallFlatCircleMetric.inner θ v w := by
   have hrpos : 0 < r := by
-    nlinarith [transitionEnd_pos, inv_pos.mpr capExampleEpsilon_pos]
+    exact (mul_pos_iff_of_pos_left (inv_pos.mpr capExampleEpsilon_pos)).mp
+      (transitionEnd_pos.trans_le hr)
   have hsrc : (θ, r) ∈ (capPolarPartial capExampleEpsilon capExampleEpsilon_pos).source :=
     (capPolarPartial_source _ _).mpr hrpos
   have hC : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞
@@ -209,4 +208,4 @@ theorem capRayPoint_distance_upper (θ η : AddCircle (1 : ℝ)) (r s : ℝ)
   exact h.trans (add_le_add le_rfl (capRayPoint_fibre_distance s hend θ η))
 end ActualDistance
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapRadial
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

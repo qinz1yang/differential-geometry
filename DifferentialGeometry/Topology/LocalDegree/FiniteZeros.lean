@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
-import Mathlib.Topology.Separation.Basic
+module
+
+public import Mathlib.Topology.Separation.Basic
+public import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -30,7 +34,6 @@ theorem closedBall_zeroSet_subset_ball {a : E} {r : ℝ}
     {x ∈ closedBall a r | f x = 0} ⊆ ball a r := by
   intro x hx
   exact lt_of_le_of_ne hx.1 (fun he => hb x (mem_sphere.mpr he) hx.2)
-
 
 theorem isolatedZero_of_finite_closedBall_zeroSet {a : E} {r : ℝ}
     (hf : ContinuousOn f (closedBall a r)) (hZ : {x ∈ closedBall a r | f x = 0}.Finite)

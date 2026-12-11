@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
-import DifferentialGeometry.Analysis.Integration.Lp.Pairing
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+public import DifferentialGeometry.Analysis.Integration.Lp.Pairing
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory
@@ -9,7 +14,7 @@ open scoped ENNReal
 namespace MeasureTheory
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-private def lpMulCLM (c : Lp ℝ ∞ μ) : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ :=
+def lpMulCLM (c : Lp ℝ ∞ μ) : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ :=
   LinearMap.mkContinuous
     { toFun := fun f => c • f
       map_add' := fun f g => Lp.add_smul c f g
@@ -28,13 +33,10 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold NNReal Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -45,7 +47,6 @@ variable {M : Type*} [TopologicalSpace M]
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
-
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
@@ -86,7 +87,7 @@ private theorem chart_weak_partial_ibp_smooth
   have hw := hweak ψ hψ hψc hψs
   have hRv : (R (smoothToH1ComplDirichlet q v) : EuStd → ℝ) =ᵐ[volume.restrict Ω] V := by
     rw [hR]
-    filter_upwards [DifferentialGeometry.Integral.Measure.chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
+    filter_upwards [DifferentialGeometry.Analysis.Integration.Measure.chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) 2 (H1ComplDirichletToLp q (smoothToH1ComplDirichlet q v)),
       ae_chartInverse_of_ae q α hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset))
         v.memLp_two.coeFn_toLp] with z hz hvz
@@ -119,7 +120,6 @@ private theorem chart_weak_partial_ibp_smooth
   have halg {a b c d : ℝ} (h₁ : a + b = -c) (h₂ : d = c) : -a - b = d := by
     linarith only [h₁, h₂]
   exact halg (heleft.trans hw) heright
-
 
 private theorem exists_chart_weak_partial_dual
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -208,12 +208,12 @@ theorem inner_eq_integral_chartPullback_mul
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     {η : EuStd → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηs : tsupport η ⊆ Ω)
     (P : Lp ℝ 2 (volume.restrict Ω)) (v z : H1ComplDirichlet q)
-    (hv : (H1ComplDirichletToLp q v : M → ℝ) =ᵐ[riemannianVolumeMeasure (I := I_hs) (M := M) q]
+    (hv : (H1ComplDirichletToLp q v : M → ℝ) =ᵐ[Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q]
       DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback I_hs α (fun x => η x * P x)) :
     inner ℝ (H1ComplDirichletToLp q v) (H1ComplDirichletToLp q z) =
-      ∫ x in Ω, P x * (MetricExtension.densityOnEuclid q α x * η x) *
+      ∫ x in Ω, P x * (Elliptic.densityOnEuclid q α x * η x) *
         H1ComplDirichletToLp q z ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm x)) := by
-  have hfs : Function.support (fun x => η x * P x) ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
+  have hfs : Function.support (fun x => η x * P x) ⊆ Elliptic.chartTargetEuclid (I := I_hs) α :=
     (Function.support_mul_subset_left η (P : EuStd → ℝ)).trans ((subset_tsupport η).trans
       (hηs.trans (subset_closure.trans (hΩs.trans (image_mono interior_subset)))))
   have hchart := DifferentialGeometry.Analysis.Sobolev.Chart.integral_mul_chartPullback_eq_integral_euclidean q α
@@ -222,7 +222,7 @@ theorem inner_eq_integral_chartPullback_mul
   have he : inner ℝ (H1ComplDirichletToLp q v) (H1ComplDirichletToLp q z) =
       ∫ x, H1ComplDirichletToLp q z x *
         DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback I_hs α (fun y => η y * P y) x
-        ∂riemannianVolumeMeasure (I := I_hs) (M := M) q := by
+        ∂Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q := by
     rw [L2.inner_def]
     apply integral_congr_ae
     filter_upwards [hv] with x hx
@@ -236,9 +236,8 @@ theorem inner_eq_integral_chartPullback_mul
     (fun x hx => by simp only [Pi.mul_apply, hzero x hx, zero_mul, mul_zero])]
   apply integral_congr_ae
   filter_upwards with x
-  dsimp only [MetricExtension.densityOnEuclid, Pi.mul_apply]
+  dsimp only [Elliptic.densityOnEuclid, Pi.mul_apply]
   ring
-
 
 theorem exists_lp_dual_weak_partial_eq_integral
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -295,4 +294,4 @@ theorem exists_lp_dual_weak_partial
     (hΩs.trans (image_mono interior_subset)) 2 (H1ComplDirichletToLp q u)] with z hz
   exact congrArg (· * fderiv ℝ ψ z (EuclideanSpace.single k 1)) hz
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

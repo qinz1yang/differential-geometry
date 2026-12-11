@@ -1,9 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIdentities
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceFlux
-import DifferentialGeometry.Geometry.Operator.HessianExtrema
-import DifferentialGeometry.Topology.Morse.CriticalPoints
-import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
-import DifferentialGeometry.Topology.Morse.Riemannian
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceFlux
+public import DifferentialGeometry.Geometry.Operator.HessianExtrema
+public import DifferentialGeometry.Topology.Morse.CriticalPoints
+public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
+public import DifferentialGeometry.Topology.Morse.Riemannian
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.FinitePartitionOfUnity
+public import DifferentialGeometry.Topology.Connected.OpenPartialHomeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +21,7 @@ open scoped Manifold Topology ContDiff
 namespace DifferentialGeometry.Geometry
 
 open Curvature Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Topology.Morse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -69,24 +75,11 @@ private lemma isConnected_source_inter_preimage_sphere
     IsConnected (e.source ∩ e ⁻¹' Metric.sphere (0 : Plane) r) := by
   have hsphereTarget : Metric.sphere (0 : Plane) r ⊆ e.target :=
     (Metric.sphere_subset_ball hrR).trans hball
-  have himage : e.symm '' Metric.sphere (0 : Plane) r =
-      e.source ∩ e ⁻¹' Metric.sphere (0 : Plane) r := by
-    ext x
-    constructor
-    · rintro ⟨z, hz, rfl⟩
-      have hzTarget := hsphereTarget hz
-      refine ⟨e.map_target hzTarget, ?_⟩
-      change e (e.symm z) ∈ Metric.sphere (0 : Plane) r
-      rw [e.right_inv hzTarget]
-      exact hz
-    · rintro ⟨hxsource, hxe⟩
-      exact ⟨e x, hxe, e.left_inv hxsource⟩
-  rw [← himage]
   have hrank : 1 < Module.rank Real Plane := by
     rw [← Module.finrank_eq_rank]
     norm_num [Plane]
-  exact (isConnected_sphere (E := Plane) hrank 0 hr).image
-    e.symm (e.continuousOn_symm.mono hsphereTarget)
+  exact OpenPartialHomeomorph.isConnected_preimage e
+    (isConnected_sphere (E := Plane) hrank 0 hr) hsphereTarget
 
 private lemma exists_gt_strictMonoOn_sub_const_mul_exp
     {c a : Real} (hc : 0 ≤ c) (ha : c * Real.exp a < 1) :
@@ -168,14 +161,6 @@ private noncomputable def connectedComponentsEquivOfPairwiseDisjointOpenConnecte
       exact Set.disjoint_left.mp (hdisj k.property) hxk hxu
   rw [hcompl]
   exact isOpen_iUnion fun k => hopen k
-
-private lemma isConnected_of_image_subtype_val
-    {X : Type*} [TopologicalSpace X] {s : Set X} {U : Set s}
-    (hU : IsConnected (Subtype.val '' U)) :
-    IsConnected U := by
-  refine ⟨?_, ?_⟩
-  · exact Set.image_nonempty.mp hU.nonempty
-  · exact Topology.IsInducing.subtypeVal.isPreconnected_image.mp hU.isPreconnected
 
 private lemma sum_eq_zero_partitioned_by_equicardinal_predicates
     {X : Type*} [Fintype X] (P Q : X → Prop)
@@ -374,52 +359,21 @@ private theorem exists_finite_bumps
       ∀ q ∈ s,
         (fun x : M => 1 - ∑ p : ↥hs.toFinset, (χ p : M → Real) x) =ᶠ[𝓝 q] 0 := by
   classical
-  have hnhds : ∀ p : ↥hs.toFinset,
-      U p ∩ (s \ {(p : M)})ᶜ ∈ 𝓝 (p : M) := by
-    intro p
-    apply inter_mem (hU p)
-    apply hs.sdiff.isClosed.isOpen_compl.mem_nhds
-    exact fun hp => hp.2 rfl
-  have hbump : ∀ p : ↥hs.toFinset,
-      ∃ χ : SmoothBumpFunction I (p : M),
-        tsupport (χ : M → Real) ⊆ U p ∩ (s \ {(p : M)})ᶜ := by
-    intro p
-    obtain ⟨χ, _, hχ⟩ :=
-      (SmoothBumpFunction.nhds_basis_tsupport (I := I) (p : M)).mem_iff.mp
-        (hnhds p)
-    exact ⟨χ, hχ⟩
-  choose χ hχ using hbump
-  refine ⟨χ, fun p => (hχ p).trans inter_subset_left, ?_⟩
-  intro q hq
-  let q' : ↥hs.toFinset := ⟨q, hs.mem_toFinset.mpr hq⟩
-  have hnear : ∀ p : ↥hs.toFinset,
-      ∀ᶠ x in 𝓝 q, (χ p : M → Real) x = if p = q' then 1 else 0 := by
-    intro p
-    by_cases hp : p = q'
-    · subst p
-      filter_upwards [(χ q').eventuallyEq_one] with x hx
-      simpa only [ite_eq_left, Pi.one_apply] using hx
-    · have hqNotSupport : q ∉ tsupport (χ p : M → Real) := by
-        intro hqSupport
-        have hqAvoid := (hχ p hqSupport).2
-        apply hqAvoid
-        refine ⟨hq, ?_⟩
-        intro hqp
-        apply hp
-        apply Subtype.ext
-        simpa only [q'] using hqp.symm
-      filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hqNotSupport] with x hx
-      simpa only [hp, ite_false, Pi.zero_apply] using hx
-  have hall : ∀ᶠ x in 𝓝 q, ∀ p ∈ (Finset.univ : Finset ↥hs.toFinset),
-      (χ p : M → Real) x = if p = q' then 1 else 0 :=
-    (eventually_all_finset (Finset.univ : Finset ↥hs.toFinset)).2
-      (fun p _ => hnear p)
-  filter_upwards [hall] with x hx
-  have hsum : (∑ p : ↥hs.toFinset, (χ p : M → Real) x) =
-      ∑ p : ↥hs.toFinset, if p = q' then 1 else 0 :=
-    Finset.sum_congr rfl fun p hp => hx p hp
-  rw [hsum]
-  simp
+  let U' : M → Set M := fun p => if hp : p ∈ hs.toFinset then U ⟨p, hp⟩ else univ
+  have hU' : ∀ p ∈ hs.toFinset, U' p ∈ 𝓝 p := by
+    intro p hp
+    have hUp : U' p = U ⟨p, hp⟩ := by simp only [U', dite_eq_left hp]
+    rw [hUp]
+    exact hU ⟨p, hp⟩
+  obtain ⟨χ, hχ, hsum⟩ :=
+    DifferentialGeometry.Analysis.exists_finset_smoothBump_sum_eq_one_near
+      (I := I) (s := hs.toFinset) U' hU'
+  refine ⟨χ, ?_, ?_⟩
+  · intro p
+    have hp : (p : M) ∈ hs.toFinset := p.property
+    simpa only [U', dite_eq_left hp] using hχ p
+  · intro q hq
+    exact hsum q (hs.mem_toFinset.mpr hq)
 
 private theorem sum_regularized_gradient_flux_at_criticalPoints_eq_zero
     [CompactSpace M]
@@ -481,7 +435,7 @@ private theorem sum_regularized_gradient_flux_at_criticalPoints_eq_zero
         simpa only [Pi.zero_apply] using hy)
     exact hxNotSupport hxs
   have hBIntegrable : Integrable B μ := by
-    exact DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    exact DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hBContinuous (HasCompactSupport.of_compactSpace B)
   have hremTendsto : Tendsto remainderIntegral (𝓝[>] 0) (𝓝 0) := by
     simpa only [remainderIntegral, μ] using
@@ -517,7 +471,7 @@ private theorem sum_regularized_gradient_flux_at_criticalPoints_eq_zero
       (ε * (normGradSqFun (I := I) g f x + ε)⁻¹ ^ 2) • B x
     have hAIntegrable : ∀ p ∈ (Finset.univ : Finset ↥C), Integrable (A p) μ := by
       intro p _
-      apply DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+      apply DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
         (I := I) g
       · exact (((continuous_const.mul
           (continuous_const.sub
@@ -529,7 +483,7 @@ private theorem sum_regularized_gradient_flux_at_criticalPoints_eq_zero
     have hDContinuous : Continuous D := by
       exact (continuous_const.mul hdenContinuous).smul hBContinuous
     have hDIntegrable : Integrable D μ := by
-      exact DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+      exact DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
         (I := I) g hDContinuous (HasCompactSupport.of_compactSpace D)
     have hdecomp :
         (∑ p : ↥C, localIntegral p ε) + ∫ x, D x ∂μ =
@@ -980,46 +934,48 @@ private theorem exists_low_regular_level_components_equiv_minima
     exact Set.mem_iUnion.mpr ⟨p, hxp⟩
   have hUconn : ∀ p : P, IsConnected (U p) := by
     intro p
-    apply isConnected_of_image_subtype_val
-    have himage : Subtype.val '' U p =
-        (e p).source ∩ (e p) ⁻¹' Metric.sphere (0 : Plane) r := by
-      ext x
-      constructor
-      · rintro ⟨y, hy, rfl⟩
-        have hlevel : f (y : M) = a := by
-          simpa only [L, Set.mem_preimage, Set.mem_singleton_iff] using y.property
-        have hnormsq : ‖e p y‖ ^ 2 = q a := by
-          calc
-            ‖e p y‖ ^ 2 = normGradSqFun (I := I) g f y := hnorm p y hy
-            _ = q (f y) := (hqgrad y).symm
-            _ = q a := by rw [hlevel]
-        have hnormeq : ‖e p y‖ = r := by
-          nlinarith [norm_nonneg (e p y), hr0]
-        exact ⟨hy, by
-          change dist (e p y) 0 = r
-          simpa only [dist_zero_right] using hnormeq⟩
-      · rintro ⟨hxsource, hxsphere⟩
-        have hnormeq : ‖e p x‖ = r := by
-          change dist (e p x) 0 = r at hxsphere
-          simpa only [dist_zero_right] using hxsphere
-        have hqeq : q (f x) = q a := by
-          calc
-            q (f x) = normGradSqFun (I := I) g f x := hqgrad x
-            _ = ‖e p x‖ ^ 2 := (hnorm p x hxsource).symm
-            _ = r ^ 2 := by rw [hnormeq]
-            _ = q a := hrsq
-        have hfx : f x = a := by
-          apply (hmono p).injOn
-          · exact le_of_lt (hfT p x hxsource)
-          · exact le_of_lt (haGood.2.1 p)
-          · exact hqeq
-        let y : L := ⟨x, by
-          change f x ∈ ({a} : Set Real)
-          simpa only [Set.mem_singleton_iff] using hfx⟩
-        exact ⟨y, hxsource, rfl⟩
-    rw [himage]
-    exact isConnected_source_inter_preimage_sphere
-      (e p) hr0 (hrR p) (hball p)
+    have hconn : IsConnected (Subtype.val '' U p) := by
+      have himage : Subtype.val '' U p =
+          (e p).source ∩ (e p) ⁻¹' Metric.sphere (0 : Plane) r := by
+        ext x
+        constructor
+        · rintro ⟨y, hy, rfl⟩
+          have hlevel : f (y : M) = a := by
+            simpa only [L, Set.mem_preimage, Set.mem_singleton_iff] using y.property
+          have hnormsq : ‖e p y‖ ^ 2 = q a := by
+            calc
+              ‖e p y‖ ^ 2 = normGradSqFun (I := I) g f y := hnorm p y hy
+              _ = q (f y) := (hqgrad y).symm
+              _ = q a := by rw [hlevel]
+          have hnormeq : ‖e p y‖ = r := by
+            nlinarith [norm_nonneg (e p y), hr0]
+          exact ⟨hy, by
+            change dist (e p y) 0 = r
+            simpa only [dist_zero_right] using hnormeq⟩
+        · rintro ⟨hxsource, hxsphere⟩
+          have hnormeq : ‖e p x‖ = r := by
+            change dist (e p x) 0 = r at hxsphere
+            simpa only [dist_zero_right] using hxsphere
+          have hqeq : q (f x) = q a := by
+            calc
+              q (f x) = normGradSqFun (I := I) g f x := hqgrad x
+              _ = ‖e p x‖ ^ 2 := (hnorm p x hxsource).symm
+              _ = r ^ 2 := by rw [hnormeq]
+              _ = q a := hrsq
+          have hfx : f x = a := by
+            apply (hmono p).injOn
+            · exact le_of_lt (hfT p x hxsource)
+            · exact le_of_lt (haGood.2.1 p)
+            · exact hqeq
+          let y : L := ⟨x, by
+            change f x ∈ ({a} : Set Real)
+            simpa only [Set.mem_singleton_iff] using hfx⟩
+          exact ⟨y, hxsource, rfl⟩
+      rw [himage]
+      exact isConnected_source_inter_preimage_sphere
+        (e p) hr0 (hrR p) (hball p)
+    exact ⟨Set.image_nonempty.mp hconn.nonempty,
+      Topology.IsInducing.subtypeVal.isPreconnected_image.mp hconn.isPreconnected⟩
   let componentEquiv : ConnectedComponents L ≃ P :=
     connectedComponentsEquivOfPairwiseDisjointOpenConnectedCover
       U hUopen hUdisj hUcover hUconn
@@ -1245,46 +1201,48 @@ private theorem exists_high_regular_level_components_equiv_maxima
     exact Set.mem_iUnion.mpr ⟨p, hxp⟩
   have hUconn : ∀ p : P, IsConnected (U p) := by
     intro p
-    apply isConnected_of_image_subtype_val
-    have himage : Subtype.val '' U p =
-        (e p).source ∩ (e p) ⁻¹' Metric.sphere (0 : Plane) r := by
-      ext x
-      constructor
-      · rintro ⟨y, hy, rfl⟩
-        have hlevel : f (y : M) = b := by
-          simpa only [L, Set.mem_preimage, Set.mem_singleton_iff] using y.property
-        have hnormsq : ‖e p y‖ ^ 2 = q b := by
-          calc
-            ‖e p y‖ ^ 2 = normGradSqFun (I := I) g f y := hnorm p y hy
-            _ = q (f y) := (hqgrad y).symm
-            _ = q b := by rw [hlevel]
-        have hnormeq : ‖e p y‖ = r := by
-          nlinarith [norm_nonneg (e p y), hr0]
-        exact ⟨hy, by
-          change dist (e p y) 0 = r
-          simpa only [dist_zero_right] using hnormeq⟩
-      · rintro ⟨hxsource, hxsphere⟩
-        have hnormeq : ‖e p x‖ = r := by
-          change dist (e p x) 0 = r at hxsphere
-          simpa only [dist_zero_right] using hxsphere
-        have hqeq : q (f x) = q b := by
-          calc
-            q (f x) = normGradSqFun (I := I) g f x := hqgrad x
-            _ = ‖e p x‖ ^ 2 := (hnorm p x hxsource).symm
-            _ = r ^ 2 := by rw [hnormeq]
-            _ = q b := hrsq
-        have hfx : f x = b := by
-          apply (hanti p).injOn
-          · exact le_of_lt (hTf p x hxsource)
-          · exact le_of_lt (hbGood.2.1 p)
-          · exact hqeq
-        let y : L := ⟨x, by
-          change f x ∈ ({b} : Set Real)
-          simpa only [Set.mem_singleton_iff] using hfx⟩
-        exact ⟨y, hxsource, rfl⟩
-    rw [himage]
-    exact isConnected_source_inter_preimage_sphere
-      (e p) hr0 (hrR p) (hball p)
+    have hconn : IsConnected (Subtype.val '' U p) := by
+      have himage : Subtype.val '' U p =
+          (e p).source ∩ (e p) ⁻¹' Metric.sphere (0 : Plane) r := by
+        ext x
+        constructor
+        · rintro ⟨y, hy, rfl⟩
+          have hlevel : f (y : M) = b := by
+            simpa only [L, Set.mem_preimage, Set.mem_singleton_iff] using y.property
+          have hnormsq : ‖e p y‖ ^ 2 = q b := by
+            calc
+              ‖e p y‖ ^ 2 = normGradSqFun (I := I) g f y := hnorm p y hy
+              _ = q (f y) := (hqgrad y).symm
+              _ = q b := by rw [hlevel]
+          have hnormeq : ‖e p y‖ = r := by
+            nlinarith [norm_nonneg (e p y), hr0]
+          exact ⟨hy, by
+            change dist (e p y) 0 = r
+            simpa only [dist_zero_right] using hnormeq⟩
+        · rintro ⟨hxsource, hxsphere⟩
+          have hnormeq : ‖e p x‖ = r := by
+            change dist (e p x) 0 = r at hxsphere
+            simpa only [dist_zero_right] using hxsphere
+          have hqeq : q (f x) = q b := by
+            calc
+              q (f x) = normGradSqFun (I := I) g f x := hqgrad x
+              _ = ‖e p x‖ ^ 2 := (hnorm p x hxsource).symm
+              _ = r ^ 2 := by rw [hnormeq]
+              _ = q b := hrsq
+          have hfx : f x = b := by
+            apply (hanti p).injOn
+            · exact le_of_lt (hTf p x hxsource)
+            · exact le_of_lt (hbGood.2.1 p)
+            · exact hqeq
+          let y : L := ⟨x, by
+            change f x ∈ ({b} : Set Real)
+            simpa only [Set.mem_singleton_iff] using hfx⟩
+          exact ⟨y, hxsource, rfl⟩
+      rw [himage]
+      exact isConnected_source_inter_preimage_sphere
+        (e p) hr0 (hrR p) (hball p)
+    exact ⟨Set.image_nonempty.mp hconn.nonempty,
+      Topology.IsInducing.subtypeVal.isPreconnected_image.mp hconn.isPreconnected⟩
   let componentEquiv : ConnectedComponents L ≃ P :=
     connectedComponentsEquivOfPairwiseDisjointOpenConnectedCover
       U hUopen hUdisj hUcover hUconn

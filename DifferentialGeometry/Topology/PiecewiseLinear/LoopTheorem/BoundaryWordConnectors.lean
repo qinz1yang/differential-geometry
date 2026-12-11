@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordElimination
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordElimination
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
+
+@[expose] public section
 
 open CategoryTheory
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordConnectors
+namespace DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem
 
 universe u
 
@@ -19,15 +23,14 @@ def pathArrow {a b : X} (p : Path a b) :
   Path.Homotopic.Quotient.mk p
 
 def basedPathClass {a : X} (p : Path a a) : FundamentalGroup X a :=
-  pathArrow p
+  FundamentalGroup.fromArrow (pathArrow p)
 
 theorem basedPathClass_boundaryWord_caseThree {a b : X} (c σ υ : Path a b) (τ φ : Path b a) :
     basedPathClass (σ.trans (τ.trans (υ.trans φ))) =
       basedPathClass (c.trans φ) * basedPathClass (υ.trans c.symm) *
         basedPathClass (c.trans τ) * basedPathClass (σ.trans c.symm) := by
   unfold basedPathClass pathArrow
-  simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
-    Path.Homotopic.Quotient.mk_symm]
+  apply CategoryTheory.End.ext
   change (pathArrow σ ≫ (pathArrow τ ≫ (pathArrow υ ≫ pathArrow φ))) =
     (pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow c)) ≫
       ((pathArrow c ≫ pathArrow τ) ≫
@@ -39,8 +42,7 @@ theorem basedPathClass_firstCandidate_caseThree {a b : X} (c σ υ : Path a b) :
     basedPathClass (σ.trans υ.symm) =
       (basedPathClass (υ.trans c.symm))⁻¹ * basedPathClass (σ.trans c.symm) := by
   unfold basedPathClass pathArrow
-  simp only [FundamentalGroup.mul_def, FundamentalGroup.inv_def,
-    Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm]
+  apply CategoryTheory.End.ext
   change pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow υ) =
     (pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow c)) ≫
       CategoryTheory.Groupoid.inv
@@ -53,8 +55,7 @@ theorem basedPathClass_secondCandidate_caseThree {a b : X} (c σ υ : Path a b)
       basedPathClass (c.trans τ) * basedPathClass (υ.trans c.symm) *
         basedPathClass (c.trans φ) * basedPathClass (σ.trans c.symm) := by
   unfold basedPathClass pathArrow
-  simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
-    Path.Homotopic.Quotient.mk_symm]
+  apply CategoryTheory.End.ext
   change (pathArrow σ ≫ (pathArrow φ ≫ (pathArrow υ ≫ pathArrow τ))) =
     (pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow c)) ≫
       ((pathArrow c ≫ pathArrow φ) ≫
@@ -68,8 +69,7 @@ theorem basedPathClass_boundaryWord_caseFour {a b : X} (c σ : Path a b) (τ : P
       basedPathClass φ * basedPathClass (c.trans υ) *
         basedPathClass (c.trans (τ.trans c.symm)) * basedPathClass (σ.trans c.symm) := by
   unfold basedPathClass pathArrow
-  simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
-    Path.Homotopic.Quotient.mk_symm]
+  apply CategoryTheory.End.ext
   change (pathArrow σ ≫ (pathArrow τ ≫ (pathArrow υ ≫ pathArrow φ))) =
     (pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow c)) ≫
       ((pathArrow c ≫
@@ -81,8 +81,7 @@ theorem basedPathClass_firstCandidate_caseFour {a b : X} (c σ : Path a b) (υ :
     basedPathClass (σ.trans υ) =
       basedPathClass (c.trans υ) * basedPathClass (σ.trans c.symm) := by
   unfold basedPathClass pathArrow
-  simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
-    Path.Homotopic.Quotient.mk_symm]
+  apply CategoryTheory.End.ext
   change pathArrow σ ≫ pathArrow υ =
     (pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow c)) ≫
       (pathArrow c ≫ pathArrow υ)
@@ -95,8 +94,7 @@ theorem basedPathClass_secondCandidate_caseFour {a b : X} (c σ : Path a b) (τ 
         (basedPathClass (c.trans (τ.trans c.symm)))⁻¹ *
         basedPathClass (σ.trans c.symm) := by
   unfold basedPathClass pathArrow
-  simp only [FundamentalGroup.mul_def, FundamentalGroup.inv_def,
-    Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm]
+  apply CategoryTheory.End.ext
   change (pathArrow σ ≫ (CategoryTheory.Groupoid.inv (pathArrow τ) ≫
       (pathArrow υ ≫ CategoryTheory.Groupoid.inv (pathArrow φ)))) =
     (pathArrow σ ≫ CategoryTheory.Groupoid.inv (pathArrow c)) ≫
@@ -124,7 +122,7 @@ theorem basedPathClass_boundaryWord_mem_of_caseThree_mem {a b : X}
     have h := N.inv_mem h₂
     rwa [show (T * U * P * S)⁻¹ = S⁻¹ * P⁻¹ * U⁻¹ * T⁻¹ by group] at h
   have key : S⁻¹ * T⁻¹ * U⁻¹ * P⁻¹ ∈ N :=
-    BoundaryWordElimination.boundaryWord_mem_of_caseThree_mem k₁ k₂
+    LoopTheorem.boundaryWord_mem_of_caseThree_mem k₁ k₂
   have h := N.inv_mem key
   rwa [show (S⁻¹ * T⁻¹ * U⁻¹ * P⁻¹)⁻¹ = P * U * T * S by group] at h
 
@@ -147,7 +145,7 @@ theorem basedPathClass_boundaryWord_mem_of_caseFour_mem {a b : X}
     have h := N.inv_mem h₂
     rwa [show (P⁻¹ * U * T⁻¹ * S)⁻¹ = S⁻¹ * (T⁻¹)⁻¹ * U⁻¹ * (P⁻¹)⁻¹ by group] at h
   have key : S⁻¹ * T⁻¹ * U⁻¹ * P⁻¹ ∈ N :=
-    BoundaryWordElimination.boundaryWord_mem_of_caseFour_mem k₁ k₂
+    LoopTheorem.boundaryWord_mem_of_caseFour_mem k₁ k₂
   have h := N.inv_mem key
   rwa [show (S⁻¹ * T⁻¹ * U⁻¹ * P⁻¹)⁻¹ = P * U * T * S by group] at h
 
@@ -190,4 +188,4 @@ theorem loopClassMeets_boundaryWord_of_caseFour [PathConnectedSpace X] {x a b : 
     ((loopClassMeets_pathToCircle_iff_basedPathClass_mem_comap q N _).mp h₁)
     ((loopClassMeets_pathToCircle_iff_basedPathClass_mem_comap q N _).mp h₂)
 
-end DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordConnectors
+end DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem

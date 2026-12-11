@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Graph.Walk
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Data.Set.Finite.Basic
+module
+
+public import DifferentialGeometry.External.Schoenflies.Graph.Walk
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Data.Set.Finite.Basic
+
+@[expose] public section
 
 /-!
 # A path presented as a graph

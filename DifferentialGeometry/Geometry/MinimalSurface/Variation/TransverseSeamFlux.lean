@@ -1,18 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Topology.Algebra.Indicator
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseConormal
-import DifferentialGeometry.Topology.Manifold.CompactCutoff
-import DifferentialGeometry.Bundle.Section
-import DifferentialGeometry.Bundle.TangentMap
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Topology.Algebra.Indicator
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseConormal
+public import DifferentialGeometry.Topology.Manifold.CompactCutoff
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory Bundle _root_.Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology ContDiff _root_.Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -43,14 +44,6 @@ private theorem continuous_compact_indicator_Icc
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Choose the source seam patch using the uncut local field first. Every later
-nonnegative target cutoff with positive center and vanishing patch endpoints
-then gives strictly negative total outward flux. The factor `sqrt (g(T,T))`
-is the actual seam-speed measure, shared by both inward conormals.
-
-The indicator is source localization: target compact support does not imply
-that its preimage under a possibly returning seam is compact. No individual
-half-sheet sign, derivative at the seam, or strict area-decrease law is assumed. -/
 theorem exists_patch_for_strict_negative_outward_seam_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : ℝ → M)
     (T Y νPlus νMinus : ∀ s, TangentSpace 𝓘(ℝ, E) (γ s))
@@ -129,7 +122,7 @@ theorem exists_patch_for_strict_negative_outward_seam_flux
     rw [map_add]
     ring
   have hsumpos : 0 < ∫ s : ℝ, S.indicator FPlus s + S.indicator FMinus s := by
-    apply integral_pos_of_integrable_nonneg_nonzero (x := s₀)
+    apply integral_pos_of_integrable_nonneg_ne_zero (x := s₀)
       (hcPlus.add hcMinus) (hiPlus.add hiMinus)
     · intro s
       change 0 ≤ S.indicator FPlus s + S.indicator FMinus s
@@ -159,7 +152,6 @@ theorem exists_patch_for_strict_negative_outward_seam_flux
   change -(∫ s : ℝ, S.indicator _ s) - (∫ s : ℝ, S.indicator _ s) < 0
   rw [heqPlus, heqMinus, sub_eq_add_neg, ← neg_add, ← integral_add hiPlus hiMinus]
   exact neg_lt_zero.mpr hsumpos
-
 
 private theorem uniqueDiffOn_seam_halfdisk {r : ℝ} (hr : 0 < r) :
     UniqueDiffOn ℝ (closedHalfDisk 0 r) := by
@@ -193,7 +185,7 @@ private theorem seam_halfdisk_subset_buffer {r : ℝ} (hr : 0 < r) :
   intro z hz
   exact lt_of_le_of_lt (show dist z (0 : ℂ) ≤ r from hz.2) (by linarith)
 
-private theorem inner_cast_seam
+theorem inner_tangentSpaceCast
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M} (h : x = y)
     (v w : TangentSpace 𝓘(ℝ, E) y) :
     g.inner x (tangentSpaceCast 𝓘(ℝ, E) y x v)
@@ -201,14 +193,14 @@ private theorem inner_cast_seam
   subst y
   rfl
 
-private theorem inner_section_cast_seam
+theorem inner_section_tangentSpaceCast
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M} (h : x = y)
     (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) (w : TangentSpace 𝓘(ℝ, E) y) :
     g.inner x (Y x) (tangentSpaceCast 𝓘(ℝ, E) y x w) = g.inner y (Y y) w := by
   subst y
   rfl
 
-private theorem continuousOn_seam_gram
+theorem continuousOn_gramWithin
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F : ℂ → M} {H : Set ℂ}
     (hH : UniqueDiffOn ℝ H) (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 F H) :
     ContinuousOn (fun z => gramWithin g F H z 1 1) H := by
@@ -223,7 +215,7 @@ private theorem continuousOn_seam_gram
           ((hF.of_le (by simp)) z hz)
       · exact hT z hz
       · exact hT z hz
-    exact (contMDiffWithinAt_totalSpace.mp h).2.contDiffWithinAt
+    exact (contMDiffWithinAt_totalSpace_iff.mp h).2.contDiffWithinAt
   exact hc.continuousOn
 
 private theorem paired_seam_tangent_speed
@@ -302,13 +294,10 @@ private theorem paired_seam_tangent_speed
       g.inner (F₂ (s : ℂ)) (partialWithin F₂ H (s : ℂ) (1 : ℂ))
         (partialWithin F₂ H (s : ℂ) (1 : ℂ))
   rw [ht]
-  exact inner_cast_seam g hbase _ _
+  exact inner_tangentSpaceCast g hbase _ _
 
 variable [FiniteDimensional ℝ E] [T2Space M]
 
-/-- One compactly supported ambient field realizes the PLUS conormal sum and
-has strictly negative total outward flux on the original paired half-disks.
-The literal seam parameter, both endpoint tangents and both speeds are retained. -/
 theorem exists_compactSupport_vectorField_negative_paired_seam_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {S : Set ℂ} {a b : ℂ}
@@ -391,7 +380,6 @@ theorem exists_compactSupport_vectorField_negative_paired_seam_flux
     paired_halfdisk_inward_conormals_ne_zero_of_transverse g hS hU heq hia hib
       htrans hdim hr ψ₁ ψ₂ hcenter₁ hcenter₂ hbuffer htarget₁ htarget₂
       hψ₁sm hψ₂sm hψ₁bij hψ₂bij hseam
-  -- The uncut field is chosen before the smaller scalar positivity interval.
   obtain ⟨Y₀, hY₀center⟩ :=
     ContMDiffSection.exists_eq_at (I := 𝓘(ℝ, E)) (F := E)
       (V := TangentSpace 𝓘(ℝ, E)) (n := (⊤ : ℕ∞)) (F₁ 0)
@@ -418,9 +406,9 @@ theorem exists_compactSupport_vectorField_negative_paired_seam_flux
       g.inner (F₂ (s : ℂ)) (Y₀ (F₂ (s : ℂ))) (inwardConormalWithin g F₂ H (s : ℂ))
     rw [show νMinus s = tangentSpaceCast 𝓘(ℝ, E) (F₂ (s : ℂ)) (F₁ (s : ℂ))
       (inwardConormalWithin g F₂ H (s : ℂ)) from ite_eq_left hs]
-    exact inner_section_cast_seam g (hall s hs).1 (fun x => Y₀ x) _
+    exact inner_section_tangentSpaceCast g (hall s hs).1 (fun x => Y₀ x) _
   have hspeed : ContinuousOn (fun s => g.inner (γ₀ s) (T s) (T s)) J :=
-    (continuousOn_seam_gram g huniq hFH₁).comp Complex.continuous_ofReal.continuousOn hreal
+    (continuousOn_gramWithin g huniq hFH₁).comp Complex.continuous_ofReal.continuousOn hreal
   have hcenter : Y₀ (γ₀ 0) = νPlus 0 + νMinus 0 := by
     simpa only [γ₀, νPlus, νMinus, ite_eq_left hzeroJ, Complex.ofReal_zero] using hY₀center
   have hfold₀ : νPlus 0 + νMinus 0 ≠ 0 := by
@@ -442,7 +430,6 @@ theorem exists_compactSupport_vectorField_negative_paired_seam_flux
   have hρr : ρ ≤ r := hρδ.trans hδr
   let K : Set ℝ := Icc (-ρ) ρ
   have hKJ : K ⊆ J := Icc_subset_Icc (neg_le_neg hρr) hρr
-  -- Both curved edges and every remaining real-seam point are excluded.
   let A : Set ℂ := (upperClosed ∩ Metric.sphere (0 : ℂ) r) ∪
     (fun s : ℝ => (s : ℂ)) '' (Icc (-r) (-ρ) ∪ Icc ρ r)
   have hAc : IsCompact A :=
@@ -570,7 +557,7 @@ theorem exists_compactSupport_vectorField_negative_paired_seam_flux
         change g.inner (F₁ (s : ℂ)) (Y (F₁ (s : ℂ))) (νMinus s) = _
         rw [show νMinus s = tangentSpaceCast 𝓘(ℝ, E) (F₂ (s : ℂ)) (F₁ (s : ℂ))
           (inwardConormalWithin g F₂ H (s : ℂ)) from ite_eq_left hsJ]
-        exact inner_section_cast_seam g (hall s hsJ).1 Y _
+        exact inner_section_tangentSpaceCast g (hall s hsJ).1 Y _
       change Real.sqrt (gramWithin g F₂ H (s : ℂ) 1 1) *
         g.inner (F₂ (s : ℂ)) (Y (F₂ (s : ℂ)))
           (-inwardConormalWithin g F₂ H (s : ℂ)) = -PMinus s

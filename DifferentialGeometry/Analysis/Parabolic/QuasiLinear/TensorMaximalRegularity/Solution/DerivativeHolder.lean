@@ -1,7 +1,57 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleAgmon
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.Holder
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ContinuousRepresentative
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ContinuousRepresentative
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleAgmon
+public import Mathlib.Topology.MetricSpace.Holder
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.MinMax
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.ProperAction.Basic
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.Instances.ZMultiples
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
+@[expose] public section
 
 noncomputable section
 
@@ -53,8 +103,8 @@ private theorem exists_holderOnWith_of_agmon
         mul_le_mul_of_nonneg_left (u.toFun_sub_le hz ht) (norm_nonneg _)
       _ = _ := by ring
   have hhigh : ‖v t - v z‖ ≤ 2 * max M 0 := by
-    have ht' := (hM t ht).trans (le_max_left M 0)
-    have hz' := (hM z hz).trans (le_max_left M 0)
+    have := (hM t ht).trans (le_max_left M 0)
+    have := (hM z hz).trans (le_max_left M 0)
     exact (norm_sub_le _ _).trans (by linarith)
   calc
     _ ≤ C * ‖j (v t - v z)‖ * ‖v t - v z‖ := hbound _
@@ -69,47 +119,44 @@ namespace AddCircle
 
 open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private def derivativeH2H1
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    TensorHs g 0 0 2 →L[ℝ] TensorHs g 0 0 1 :=
+    Tensor.SobolevScale.TensorHs g 0 0 2 →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 1 :=
   (tensorHsInclusion (show (1 : ℝ) ≤ ((1 : ℕ) : ℝ) by norm_num)).comp
     ((parameterDerivativeHs g 1).comp
       (tensorHsInclusion (show ((1 : ℕ) : ℝ) + 1 ≤ 2 by norm_num)))
 
 private def derivativeH1H0
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    TensorHs g 0 0 1 →L[ℝ] TensorHs g 0 0 0 :=
+    Tensor.SobolevScale.TensorHs g 0 0 1 →L[ℝ] Tensor.SobolevScale.TensorHs g 0 0 0 :=
   (tensorHsInclusion (show (0 : ℝ) ≤ ((0 : ℕ) : ℝ) by norm_num)).comp
     ((parameterDerivativeHs g 0).comp
       (tensorHsInclusion (show ((0 : ℕ) : ℝ) + 1 ≤ 1 by norm_num)))
 
 private theorem derivativeH2H1_inclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (u : TensorHs g 0 0 2) :
+    (u : Tensor.SobolevScale.TensorHs g 0 0 2) :
     tensorHsInclusion (show (0 : ℝ) ≤ 1 by norm_num) (derivativeH2H1 g u) =
       derivativeH1H0 g (tensorHsInclusion (show (1 : ℝ) ≤ 2 by norm_num) u) := by
   dsimp only [derivativeH2H1, derivativeH1H0, ContinuousLinearMap.comp_apply]
-  rw [← tensorHsInclusion_trans_apply, ← tensorHsInclusion_trans_apply]
+  rw [← Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply, ← Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply]
   have h := parameterDerivativeHs_tensorHsInclusion g (by norm_num : 0 ≤ 1)
     (tensorHsInclusion (show ((1 : ℕ) : ℝ) + 1 ≤ 2 by norm_num) u)
-  rw [← tensorHsInclusion_trans_apply] at h
-  rw [h, ← tensorHsInclusion_trans_apply]
+  rw [← Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply] at h
+  rw [h, ← Tensor.SobolevScale.Embedding.tensorHsInclusion_trans_apply]
 
 variable {ι : Type*} {T : ℝ}
 
 private def derivativeH2H1Pi
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 2) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+    PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2) →L[ℝ]
+      PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1) :=
   ContinuousLinearMap.piLpMap 2 (fun _ : ι => derivativeH2H1 g)
 
 private theorem derivativeH2H1Pi_inclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (u : PiLp 2 (fun _ : ι => TensorHs g 0 0 2)) :
+    (u : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2)) :
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (show (0 : ℝ) ≤ 1 by norm_num)) (derivativeH2H1Pi g u) =
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => derivativeH1H0 g))
@@ -121,8 +168,8 @@ private theorem derivativeH2H1Pi_inclusion
 
 private theorem exists_holderOnWith_derivativeH2H1Pi [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T)
-    (w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 2))
+    (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) T)
+    (w : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2))
     (hw : ContinuousOn w (Set.Icc 0 T))
     (hproducer : ∀ t ∈ Set.Icc 0 T,
       ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -147,8 +194,8 @@ private theorem exists_holderOnWith_derivativeH2H1Pi [Fintype ι]
 
 theorem exists_holderOnWith_parameterDerivativeHsPi [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T)
-    (w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 2))
+    (u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) T)
+    (w : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2))
     (hw : ContinuousOn w (Set.Icc 0 T))
     (hproducer : ∀ t ∈ Set.Icc 0 T,
       ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -167,18 +214,16 @@ end AddCircle
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open TensorHeatEquation TensorSpectral TimeSobolev
+open TimeSobolev
 open DifferentialGeometry.Analysis.Spectral
 
 variable {ι : Type*} [Fintype ι]
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
 theorem maximalRegularityDuhamelVectorMap_exists_holderOnWith_parameterDerivative
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
-    (u₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2)))
-    (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T) :
-    ∃ w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 2),
+    (u₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℝ) + 2)))
+    (F : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) T) :
+    ∃ w : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 2),
       ContinuousOn w (Set.Icc 0 T) ∧
       (∀ t ∈ Set.Icc 0 T, ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -196,32 +241,31 @@ theorem maximalRegularityDuhamelVectorMap_exists_holderOnWith_parameterDerivativ
               (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
                 tensorHsInclusion (show ((1 : ℕ) : ℝ) + 1 ≤ 2 by norm_num)) (w t)))))
         (Set.Icc 0 T) := by
-  obtain ⟨w, hw, hlo, hhi⟩ :=
-    maximalRegularityDuhamelVectorMap_exists_continuousOn_representative hT
-      (tensorResolventL2_isCompactOperator
-        (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0) u₀ F
-  let L := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (show (2 : ℝ) ≤ (1 : ℝ) + 1 by norm_num))
-  have hw' : ContinuousOn (fun t => L (w t)) (Set.Icc 0 T) :=
-    L.continuous.comp_continuousOn hw
-  have hlo' : ∀ t ∈ Set.Icc 0 T, ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
-        (show (1 : ℝ) ≤ 2 by norm_num)) (L (w t)) =
-      (maximalRegularityDuhamelVectorMap hT u₀ F).toFun t := by
-    intro t ht
-    rw [← hlo t ht]
-    apply PiLp.ext
-    intro i
-    exact (tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (w t i)).symm
-  refine ⟨fun t => L (w t), hw', hlo', ?_, ?_⟩
-  · filter_upwards [hhi] with t ht
-    rw [ht]
-    apply PiLp.ext
-    intro i
-    exact (tensorHsInclusion_trans_apply (by norm_num) (by norm_num)
-      (maximalRegularityDuhamelVectorField hT u₀ F t i)).symm
-  · exact AddCircle.exists_holderOnWith_parameterDerivativeHsPi g
-      (maximalRegularityDuhamelVectorMap hT u₀ F) (fun t => L (w t)) hw' hlo'
+  let u : timeH1 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) T :=
+    maximalRegularityDuhamelVectorMap hT u₀ F
+  let v : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((1 : ℝ) + 2))) T :=
+    maximalRegularityDuhamelVectorField hT u₀ F
+  let P : ℝ → Prop := fun s =>
+    ∃ hlow : (1 : ℝ) ≤ s, ∃ hhigh : s ≤ (1 : ℝ) + 2,
+      ∃ w : ℝ → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 s),
+        ContinuousOn w (Set.Icc 0 T) ∧
+        (∀ t ∈ Set.Icc 0 T, ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+          tensorHsInclusion (g := g) (r := 0) (s := 0) hlow) (w t) = u.toFun t) ∧
+        (w =ᵐ[timeMeasure T] fun t => ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+          tensorHsInclusion (g := g) (r := 0) (s := 0) hhigh) (v t))
+  have hc := tensorResolventL2_isCompactOperator
+    (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0
+  have hP : P ((1 : ℝ) + 1) := by
+    refine ⟨by norm_num, by norm_num, ?_⟩
+    exact maximalRegularityDuhamelVectorMap_exists_continuousOn_representative
+      (ι := ι) (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
+      (g := g) (r := 0) (s := 0) (a := 1) (T := T)
+      hT hc u₀ F
+  have hP2 : P 2 :=
+    Eq.mp (congrArg P (show (1 : ℝ) + 1 = 2 by norm_num)) hP
+  obtain ⟨hlow, hhigh, w, hw, hlo, hhi⟩ := hP2
+  refine ⟨w, hw, hlo, hhi, ?_⟩
+  exact AddCircle.exists_holderOnWith_parameterDerivativeHsPi
+    (ι := ι) (T := T) g u w hw hlo
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

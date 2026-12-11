@@ -1,37 +1,36 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceNormalized
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeMonotonicity
+module
 
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceNormalized
 
+open DifferentialGeometry.Geometry.Neck
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
 local instance normalizedSourceTopology : TopologicalSpace F.M := F.topology
 local instance normalizedSourceCharted : ChartedSpace H F.M := F.charted
 local instance normalizedSourceSmooth : IsManifold I ∞ F.M := F.smooth
 local instance normalizedSourceT2 : T2Space F.M := F.t2
 local instance normalizedSourceSigma : SigmaCompactSpace F.M := F.sigmaCompact
-
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
@@ -44,8 +43,8 @@ theorem exists_samePole_normalized_asymptotic_shrinker
       StrictMono phi ∧
       (∀ i, lCost F.S 0 p (q i) (tau i) / (2 * Real.sqrt (tau i)) ≤
         (Module.finrank ℝ E : ℝ) / 2) ∧
-      ∃ (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
-        (C : MetricConvergenceData (I := I) Phi),
+      ∃ (Phi : Convergence.PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
+        (C : Convergence.MetricConvergenceData (I := I) Phi),
         (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k) ∧
         MetricComplete (I := I) L ∧
         (let _ : TopologicalSpace L.M := L.topology
@@ -80,10 +79,10 @@ theorem exists_samePole_normalized_asymptotic_shrinker
 omit [I.Boundaryless] in
 set_option backward.isDefEq.respectTransparency false in
 theorem ancient_reducedVolume_antitone_of_redVolume_antitone
-    (hgap : ∀ (D : RealTimeInterval)
-      (S : SolutionOn (I := I) (M := F.M) D)
+    (hgap : ∀ (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := F.M))
       (T : ℝ) (x : F.M) {tau1 tau2 : ℝ},
-      IsSolutionOn (I := I) S →
+      IsSolutionOn (I := I) S D →
       0 < tau1 → tau1 ≤ tau2 → T ∈ D.carrier →
       Set.Ico (T - tau2) T ⊆ D.regular →
       redVolume S T x tau2 ≤ redVolume S T x tau1)
@@ -99,10 +98,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
   [T2Space M] [SigmaCompactSpace M]
 
 omit [I.Boundaryless] in
-def redVolumeIcoSlabAntitone {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) : Prop :=
+def redVolumeIcoSlabAntitone
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : Analysis.TimeInterval.RealTimeInterval) : Prop :=
   ∀ (T : ℝ) (x : M) {tau1 tau2 : ℝ},
-    IsSolutionOn (I := I) S →
+    IsSolutionOn (I := I) S D →
     0 < tau1 → tau1 ≤ tau2 → T ∈ D.carrier →
     Set.Ico (T - tau2) T ⊆ D.regular →
     redVolume S T x tau2 ≤ redVolume S T x tau1
@@ -111,11 +110,11 @@ end IcoSlab
 
 omit [I.Boundaryless] in
 theorem ancient_reducedVolume_antitone_of_icoSlabAntitone
-    (h : ∀ (D : RealTimeInterval) (S : SolutionOn (I := I) (M := F.M) D),
-      redVolumeIcoSlabAntitone (I := I) (D := D) S)
+    (h : ∀ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := F.M)),
+      redVolumeIcoSlabAntitone (I := I) S D)
     (p : F.M) :
     AntitoneOn (intrinsicReducedVolume F.S 0 p) (Ioi 0) :=
   ancient_reducedVolume_antitone_of_redVolume_antitone F
     (fun D S T x => h D S T x) p
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

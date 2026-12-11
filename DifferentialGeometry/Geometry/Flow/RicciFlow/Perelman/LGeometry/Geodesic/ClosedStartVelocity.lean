@@ -1,22 +1,66 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.WindowSolutionMap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SpeedBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.UniformBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SpeedBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.WindowSolutionMap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.UniformBounds
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.VectorBundle.Constructions
+
+public section
 
 set_option autoImplicit false
-
-noncomputable section
 
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection (trivToE trivFromE_trivToE)
+open DifferentialGeometry.Geometry.Connection (trivToE)
 open DifferentialGeometry.Geometry.Operator (gradientFun inner_gradientFun)
 
 section ChartLowerBound
@@ -25,8 +69,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem exists_pos_mul_norm_sq_le_chart_inner_of_contMDiffOn
     {g : ℝ → SmoothRiemannianMetric I M} {A : Set ℝ}
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -68,7 +112,7 @@ private theorem exists_pos_mul_norm_sq_le_chart_inner_of_contMDiffOn
       (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) α
     have hbc : ContinuousWithinAt b (J ×ˢ K) p :=
       ((continuousOn_extChartAt_symm (I := I) α).comp continuousOn_snd
-        (fun _ hq => hK hq.2)) p hp
+        (fun _ hq => by exact hK hq.2)) p hp
     have hmc : ContinuousWithinAt (fun q : ℝ × E =>
         TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
           (E := fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
@@ -113,64 +157,64 @@ section ClosedStart
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem exists_slab_gradient_ricci_bounds [CompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D) {a b : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {a b : ℝ}
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × M => (⟨q.2, (S.base.metric q.1).inner q.2⟩ :
+      (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Icc a b ×ˢ (univ : Set M))) :
     ∃ G K : ℝ, 0 ≤ G ∧ 0 ≤ K ∧ ∀ t ∈ Icc a b, ∀ x : M, ∀ V : TangentSpace I x,
-      |(S.base.metric t).inner x (gradientFun (S.base.metric t) (S.scalar t) x) V| ≤
-          G * Real.sqrt ((S.base.metric t).inner x V V) ∧
-        |S.ricciAt t x (vec2 V V)| ≤ K * (S.base.metric t).inner x V V := by
+      |(S.metric t).inner x (gradientFun (S.metric t) (S.scalar t) x) V| ≤
+          G * Real.sqrt ((S.metric t).inner x V V) ∧
+        |S.ricciAt t x (vec2 V V)| ≤ K * (S.metric t).inner x V V := by
   have hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-          (S.base.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
+          (S.metric p.1) x₀ p.2 i j)
         (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := fun x₀ i j =>
-    chartGramMatrix_joint_contMDiffOn S.base.metric (Icc a b) hmetric x₀ i j
-  obtain ⟨BR, -, hric⟩ := ricciSlabSup (a := a) (c := b) S.base.metric S.base.metric hgram hgram
+    DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn S.metric (Icc a b) hmetric x₀ i j
+  obtain ⟨BR, -, hric⟩ := DifferentialGeometry.Geometry.Metric.Family.ricciNormSq_slabSup (a := a) (c := b) S.metric S.metric hgram hgram
   obtain ⟨B1, -, hnab⟩ :=
-    nablaKRmSlabSup (a := a) (c := b) S.base.metric S.base.metric hgram hgram 1
+    nablaKRmSlabSup (a := a) (c := b) S.metric S.metric hgram hgram 1
   refine ⟨(Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B1, (Module.finrank ℝ E : ℝ) * Real.sqrt BR,
     by positivity, by positivity, fun t ht x V => ⟨?_, ?_⟩⟩
-  · have hfirst : CheegerGromovCompactness.curvDerivNormSq 1 (S.base.metric t) x ≤ B1 := by
-      have heq := CheegerGromovCompactness.curvNormSq_eq
-        (solutionOfMetric (D := RealTimeInterval.univ 0) S.base.metric) 1 t x
-      change CheegerGromovCompactness.curvDerivNormSq 1 (S.base.metric t) x = _ at heq
+  · have hfirst : CurvatureOperator.Derivatives.curvDerivNormSq 1 (S.metric t) x ≤ B1 := by
+      have heq := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq
+        (solutionOfMetric S.metric) 1 t x
+      change CurvatureOperator.Derivatives.curvDerivNormSq 1 (S.metric t) x = _ at heq
       rw [heq]
       exact hnab t ht x
     have h := abs_scalarDifferential_le_of_curvature_jet S x hfirst V
     rw [inner_gradientFun, DifferentialGeometry.mvfderiv_real_eq_mfderiv]
     exact h
-  · have h := tensor02_quadForm_abs_le_normSq0S (S.base.metric t) (S.ricciAt t x) V
-    have hroot : Real.sqrt (Tensor0SBundle.normSq0S (S.base.metric t) x 2 (S.ricciAt t x)) ≤
+  · have h := tensor02_quadForm_abs_le_normSq (S.metric t) (S.ricciAt t x) V
+    have hroot : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) x 2 (S.ricciAt t x)) ≤
         Real.sqrt BR := Real.sqrt_le_sqrt (hric t ht x)
-    have hV := metric_inner_self_nonneg (S.base.metric t) x V
+    have hV := metric_inner_self_nonneg (S.metric t) x V
     refine h.trans ?_
     change (Module.finrank ℝ E : ℝ) * _ * _ ≤ _
     gcongr
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem exists_lRegularizedSpeedSq_le_of_closedStart [CompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S) {a b : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) {a b : ℝ}
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × M => (⟨q.2, (S.base.metric q.1).inner q.2⟩ :
+      (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Icc a b ×ˢ (univ : Set M)))
     {T s₁ s₂ v : ℝ} (hs₁ : 0 < s₁) (hs₁₂ : s₁ < s₂) (hs₂v : s₂ < v) (hstart : T - v ^ 2 = a)
-    (hs₂b : T - s₂ ^ 2 ≤ b) {γ : ℝ → M} (hγ : IsLRegularizedGeodesicOn S T γ (Ioo s₁ v)) :
+    (hs₂b : T - s₂ ^ 2 ≤ b) {γ : ℝ → M} (hγ : IsLRegularizedGeodesicOn S D T γ (Ioo s₁ v)) :
     ∃ Q : ℝ, ∀ s ∈ Ico s₂ v, lRegularizedSpeedSq S T γ s ≤ Q := by
   obtain ⟨G, K, hG, hK, hbd⟩ := exists_slab_gradient_ricci_bounds S hmetric
-  have hcurve : IsLRegularizedCurveOn S T γ (Ioo s₁ v) (γ 0)
-      ((2 : ℝ)⁻¹ • lVelocity (I := I) γ 0) := by
+  have hcurve : IsLRegularizedCurveOn S D T γ (Ioo s₁ v) (γ 0)
+      ((2 : ℝ)⁻¹ • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) γ 0) := by
     refine ⟨rfl, ?_, hγ⟩
     rw [two_nsmul, ← add_smul]
     norm_num
@@ -200,20 +244,20 @@ private theorem exists_lRegularizedSpeedSq_le_of_closedStart [CompactSpace M]
   rw [abs_of_nonneg (sub_nonneg.2 hs.1)]
   linarith [hs.2, hs₁.trans hs₁₂]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_tendsto_lVelocity_of_isLRegularizedGeodesicOn_of_closedStart [CompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S) {a c : ℝ} (hac : a < c)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D) {a c : ℝ} (hac : a < c)
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × M => (⟨q.2, (S.base.metric q.1).inner q.2⟩ :
+      (fun q : ℝ × M => (⟨q.2, (S.metric q.1).inner q.2⟩ :
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Ico a c ×ˢ (univ : Set M)))
     {T s₁ v : ℝ} (hs₁ : 0 < s₁) (hs₁v : s₁ < v) (hstart : T - v ^ 2 = a)
     (hreg : ∀ s ∈ Ioo s₁ v, T - s ^ 2 ∈ D.regular) {γ : ℝ → M}
-    (hγ : IsLRegularizedGeodesicOn S T γ (Ioo s₁ v)) :
+    (hγ : IsLRegularizedGeodesicOn S D T γ (Ioo s₁ v)) :
     ∃ ξ : TangentBundle I M,
-      Tendsto (fun s => (TotalSpace.mk' E (γ s) (lVelocity (I := I) γ s) : TangentBundle I M))
+      Tendsto (fun s => (TotalSpace.mk' E (γ s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) γ s) : TangentBundle I M))
         (𝓝[<] v) (𝓝 ξ) := by
   classical
   have hv : 0 < v := hs₁.trans hs₁v
@@ -258,7 +302,7 @@ theorem exists_tendsto_lVelocity_of_isLRegularizedGeodesicOn_of_closedStart [Com
     subset_rfl isCompact_Icc y (fun w hw => interior_subset (hKint hw)) hKc
   set R : ℝ := Real.sqrt (Q / c₀)
   let z : ℝ → E × E := fun s =>
-    (extChartAt I y (γ s), trivToE (I := I) y (γ s) (lVelocity (I := I) γ s))
+    (extChartAt I y (γ s), trivToE (I := I) y (γ s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) γ s))
   let P : ℝ → Prop := fun s =>
     s ∈ Ico s₂ v ∧ γ s ∈ (chartAt H y).source ∧ extChartAt I y (γ s) ∈ Kc
   have hPz : ∀ s, P s → z s ∈ Kc ×ˢ Metric.closedBall (0 : E) R := by
@@ -274,8 +318,8 @@ theorem exists_tendsto_lVelocity_of_isLRegularizedGeodesicOn_of_closedStart [Com
       (extChartAt I y).left_inv hsrc'
     have hl := hlow (T - s ^ 2, extChartAt I y (γ s)) ⟨htime s hs.1, hs.2.2⟩ (z s).2
     have htriv : (trivializationAt E (TangentSpace I) y).symmL ℝ (γ s) (z s).2 =
-        lVelocity (I := I) γ s := trivFromE_trivToE (I := I) y hbase _
-    have hmet : ∀ x : M, x = γ s → (S.base.metric (T - s ^ 2)).inner x
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) γ s := (trivializationAt E (TangentSpace (I)) (y)).symmL_continuousLinearMapAt (R := ℝ) hbase _
+    have hmet : ∀ x : M, x = γ s → (S.metric (T - s ^ 2)).inner x
         ((trivializationAt E (TangentSpace I) y).symmL ℝ x (z s).2)
         ((trivializationAt E (TangentSpace I) y).symmL ℝ x (z s).2) =
         lRegularizedSpeedSq S T γ s := by
@@ -350,10 +394,10 @@ theorem exists_tendsto_lVelocity_of_isLRegularizedGeodesicOn_of_closedStart [Com
       rw [Real.dist_eq, abs_lt]
       constructor <;> linarith [hr.1, hr.2]
     exact interior_subset (s := (extChartAt I y).target) (hδ'int hr')
-  refine ⟨_, tendsto_lVelocity_lift_of_family hδ hβ fun r hr => ?_⟩
+  refine ⟨_, DifferentialGeometry.Geometry.Metric.Defs.tendsto_lVelocity_lift_of_family hδ hβ fun r hr => ?_⟩
   have hrL : r ∈ Ioo (max s₁ (v - ε)) v := ⟨by linarith [hr.1], hr.2⟩
   exact (heqOn ⟨(hLsub r hrL).2, hrL⟩).symm
 
 end ClosedStart
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

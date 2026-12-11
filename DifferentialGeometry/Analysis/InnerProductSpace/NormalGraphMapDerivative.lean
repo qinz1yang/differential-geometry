@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 namespace DifferentialGeometry.Analysis
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 

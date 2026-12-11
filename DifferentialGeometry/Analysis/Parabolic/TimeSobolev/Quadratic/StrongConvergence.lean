@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.WeakConvergence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Variation.EulerLagrange
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.WeakConvergence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -65,6 +70,31 @@ theorem timeQuad_strong
     rw [inner_sub_right]
     ring]
   simpa only [add_zero] using (hv_weak u_lim).add herr
+
+def timeQuadPot
+    (A : ℝ → X →L[ℝ] X)
+    (hA : AEStronglyMeasurable A (timeMeasure T))
+    (C : NNReal)
+    (hC : ∀ᵐ t ∂timeMeasure T, ‖A t‖ ≤ (C : ℝ))
+    (P : timeH1 X T → ℝ) (u : timeH1 X T) : ℝ :=
+  timeQuad A hA C hC u.deriv + P u
+
+theorem timeQuad_weak_euler
+    (hT : 0 ≤ T)
+    (A : ℝ → X →L[ℝ] X)
+    (hA : AEStronglyMeasurable A (timeMeasure T))
+    (C : NNReal)
+    (hC : ∀ᵐ t ∂timeMeasure T, ‖A t‖ ≤ (C : ℝ))
+    (hself : ∀ᵐ t ∂timeMeasure T, IsSelfAdjoint (A t))
+    (P : timeH1 X T → ℝ) (u : timeH1 X T) (F : timeL2 X T)
+    (hP : HasFDerivAt P
+      ((innerSL ℝ F).comp (timeH1.toTimeL2 X T)) u)
+    (hmin : IsLocalMinOn (timeQuadPot A hA C hC P) (Calculus.Variation.EulerLagrange.sameTimeEnds u) u)
+    (v : timeH1 X T) (hv0 : v.initial = 0) (hvT : v.toFun T = 0) :
+    2 * inner ℝ (timeOp A hA C hC u.deriv) v.deriv +
+      inner ℝ F v.toFunL2 = 0 := by
+  exact DifferentialGeometry.Analysis.Calculus.Variation.weak_eulerLagrange_of_isLocalMin
+    hT A hA C hC hself P u F hP hmin v hv0 hvT
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 

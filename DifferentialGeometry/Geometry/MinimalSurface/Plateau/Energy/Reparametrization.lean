@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Analysis.Calculus.Complex.RadialExtension
-import DifferentialGeometry.Tensor.LinearAlgebra.PlanarBilinear
+module
+
+public import DifferentialGeometry.Analysis.Complex.RadialExtension
+public import DifferentialGeometry.Analysis.Integration.Measure.ComplexSlitPlane
+public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
+
+public section
 
 noncomputable section
 
@@ -137,14 +141,14 @@ theorem riemannianDiskEnergy_inverse_radial_reparametrize
     (radialDiskHomeomorph_lipschitz _ hF hG)
     (radialDiskHomeomorph_symm_lipschitz _ hF hG)]
   apply integral_congr_ae
-  filter_upwards [ae_disk_interior, ae_restrict_of_ae ae_mem_complex_slitPlane,
+  filter_upwards [ae_disk_interior, ae_restrict_of_ae Integration.Measure.ae_mem_complex_slitPlane,
     ae_restrict_of_ae hDΨ] with z hz hzs hDz
   have hzclosed := Metric.ball_subset_closedBall hz
   have heqΦ : Φ =ᶠ[𝓝 z] radialExtension (geometricCircleHomeomorph δ) := by
     filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
     exact hΦcoe ⟨w, Metric.ball_subset_closedBall hw⟩
   have hdiffΦ : DifferentiableAt ℝ Φ z :=
-    (hasFDerivAt_radialExtension_geometricCircleHomeomorph δ hδ hzs (hf _)).differentiableAt.congr_of_eventuallyEq heqΦ
+    (Analysis.Complex.hasFDerivAt_radialExtension_geometricCircleHomeomorph δ hδ hzs (hf _)).differentiableAt.congr_of_eventuallyEq heqΦ
   have heqcomp : Ψ ∘ Φ =ᶠ[𝓝 z] id := by
     filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
     exact hinv w (Metric.ball_subset_closedBall hw)
@@ -156,10 +160,10 @@ theorem riemannianDiskEnergy_inverse_radial_reparametrize
   let a := deriv f (Complex.arg z / (2 * Real.pi))
   have hrad : fderiv ℝ Φ z e = e' := by
     rw [heqΦ.fderiv_eq]
-    exact fderiv_radialExtension_radialDirection δ hδ hzs (hf _)
+    exact Analysis.Complex.fderiv_radialExtension_radialDirection δ hδ hzs (hf _)
   have htan : fderiv ℝ Φ z (Complex.I * e) = a • (Complex.I * e') := by
     rw [heqΦ.fderiv_eq]
-    exact fderiv_radialExtension_tangentDirection δ hδ hzs (hf _)
+    exact Analysis.Complex.fderiv_radialExtension_tangentDirection δ hδ hzs (hf _)
   have hBr : fderiv ℝ Ψ (Φ z) e' = e := by
     have h := congrArg (fun A : ℂ →L[ℝ] ℂ => A e) hBA
     simpa only [ContinuousLinearMap.comp_apply, hrad, one_apply_eq_self] using h
@@ -171,7 +175,7 @@ theorem riemannianDiskEnergy_inverse_radial_reparametrize
         rw [inv_smul_smul₀ (ne_of_gt (hpos _))]
       _ = _ := by rw [h]
   have hdet : |(fderiv ℝ Φ z).toLinearMap.det| = a := by
-    rw [heqΦ.fderiv_eq, det_fderiv_radialExtension_geometricCircleHomeomorph δ hδ hzs (hf _)]
+    rw [heqΦ.fderiv_eq, Analysis.Complex.det_fderiv_radialExtension_geometricCircleHomeomorph δ hδ hzs (hf _)]
     exact abs_of_pos (hpos _)
   let Q := (g.inner (U z)).bilinearComp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)
     (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)

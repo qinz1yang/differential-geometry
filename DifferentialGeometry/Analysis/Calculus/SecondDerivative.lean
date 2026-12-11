@@ -1,5 +1,9 @@
-import Batteries.Tactic.Alias
-import Mathlib.Analysis.Calculus.DerivativeTest
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Analysis.Calculus.DerivativeTest
+
+public section
 
 set_option autoImplicit false
 
@@ -38,7 +42,5 @@ theorem second_derivative_nonneg_of_isLocalMin
 end DifferentialGeometry
 
 namespace DifferentialGeometry.Analysis
-
-alias second_derivative_nonneg_of_isLocalMin := DifferentialGeometry.second_derivative_nonneg_of_isLocalMin
 
 end DifferentialGeometry.Analysis

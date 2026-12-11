@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseImmersion
-import DifferentialGeometry.Geometry.Boundary.Model.Basic
-import Mathlib.Analysis.Convex.Topology
+module
+
+public import Mathlib.Analysis.Convex.Topology
+public import DifferentialGeometry.Analysis.Calculus.Inverse.OneSidedTransverseInverse
+public import DifferentialGeometry.Geometry.Boundary.Model.Basic
+
+@[expose] public section
 
 noncomputable section
 open Set Function
@@ -8,7 +12,7 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [hI : HasSmoothBoundary E H I]

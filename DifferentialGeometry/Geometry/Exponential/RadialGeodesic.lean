@@ -1,16 +1,21 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Continuity
-import DifferentialGeometry.Geometry.Geodesic.Reparametrization.Affine
-import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Continuity
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
+public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+public import DifferentialGeometry.Geometry.Geodesic.Reparametrization.Affine
+
+public section
 
 noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
-open Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -19,12 +24,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem expMap_smul_eventually_eq_maximalGeodesic
     (g : SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p) :
-    (fun t : ℝ => expMap g p (t • v)) =ᶠ[𝓝 (0 : ℝ)] maximalGeodesic g p v := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  obtain ⟨f, hf0, hf⟩ := exists_isMIntegralCurveAt_geodesicVectorFieldChart (I := I) g p v
+    (fun t : ℝ => expMap g p (t • v)) =ᶠ[𝓝 (0 : ℝ)] Geodesic.Maximal.maximalGeodesic g p v := by
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  obtain ⟨f, hf0, hf⟩ := Geodesic.Local.exists_isMIntegralCurveAt_geodesicVectorFieldChart (I := I) g p v
   obtain ⟨ε, hε, hfon, _, hsource⟩ :=
-    exists_interval_isGeodesicOnWithInitial_of_integralCurveAt g p v hf0 hf
-  have horig := maximalGeodesic_eqOn_lift_of_footInSource
+    ChartFlow.Orbit.exists_interval_isGeodesicOnWithInitial_of_integralCurveAt g p v hf0 hf
+  have horig := ChartFlow.maximalGeodesic_eqOn_lift_of_footInSource
     Metric.isOpen_ball (convex_ball (0 : ℝ) ε).isPreconnected (Metric.mem_ball_self hε)
     hf0 hfon hsource
   filter_upwards [Metric.ball_mem_nhds (0 : ℝ) (half_pos hε)] with c hc
@@ -38,12 +43,12 @@ theorem expMap_smul_eventually_eq_maximalGeodesic
     dsimp only [L]
     rw [mul_zero, add_zero, hf0]
   have hLon : IsMIntegralCurveOn L (geodesicVectorFieldChart g p) (Ioo (-2 : ℝ) 2) := by
-    have h := scaledTangentLift_transport g p hfon c 0
+    have h := Geodesic.Reparametrization.scaledTangentLift_transport g p hfon c 0
     exact h.mono (fun s hs => by simpa only [mem_ofPred_eq, add_zero] using hmul s hs)
   have hLsource : ∀ s ∈ Ioo (-2 : ℝ) 2, (L s).proj ∈ (chartAt H p).source := by
     intro s hs
     simpa only [L, add_zero] using hsource (c * s) (hmul s hs)
-  have hscaled := maximalGeodesic_eqOn_lift_of_footInSource
+  have hscaled := ChartFlow.maximalGeodesic_eqOn_lift_of_footInSource
     isOpen_Ioo isPreconnected_Ioo (show (0 : ℝ) ∈ Ioo (-2 : ℝ) 2 by norm_num)
     hL0 hLon hLsource (show (1 : ℝ) ∈ Ioo (-2 : ℝ) 2 by norm_num)
   have hcball : c ∈ Metric.ball (0 : ℝ) ε := by
@@ -56,14 +61,14 @@ theorem expMap_smul_eventually_hasGeodesicEquationAt
     (g : SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p) :
     ∀ᶠ t in 𝓝 (0 : ℝ),
       HasGeodesicEquationAt g (fun s : ℝ => expMap g p (s • v)) t := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  obtain ⟨f, hf0, hf⟩ := exists_isMIntegralCurveAt_geodesicVectorFieldChart (I := I) g p v
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  obtain ⟨f, hf0, hf⟩ := Geodesic.Local.exists_isMIntegralCurveAt_geodesicVectorFieldChart (I := I) g p v
   obtain ⟨ε, hε, hfon, hgeo, hsource⟩ :=
-    exists_interval_isGeodesicOnWithInitial_of_integralCurveAt g p v hf0 hf
-  have horig := maximalGeodesic_eqOn_lift_of_footInSource
+    ChartFlow.Orbit.exists_interval_isGeodesicOnWithInitial_of_integralCurveAt g p v hf0 hf
+  have horig := ChartFlow.maximalGeodesic_eqOn_lift_of_footInSource
     Metric.isOpen_ball (convex_ball (0 : ℝ) ε).isPreconnected (Metric.mem_ball_self hε)
     hf0 hfon hsource
-  have hmax : maximalGeodesic g p v =ᶠ[𝓝 (0 : ℝ)] projectCurve f := by
+  have hmax : Geodesic.Maximal.maximalGeodesic g p v =ᶠ[𝓝 (0 : ℝ)] Geodesic.Local.projectCurve f := by
     filter_upwards [Metric.ball_mem_nhds (0 : ℝ) hε] with s hs
     exact horig hs
   have heq := (expMap_smul_eventually_eq_maximalGeodesic g p v).trans hmax
@@ -79,10 +84,10 @@ theorem exp_radial_geo_zero
 
 theorem exp_radial_d2_zero
     (g : SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p) :
-    CovariantDerivativeAlong.covDerivAlong g (fun s : ℝ => expMap g p (s • v))
+    Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong g (fun s : ℝ => expMap g p (s • v))
       (fun s => mfderiv 𝓘(ℝ, ℝ) I (fun r : ℝ => expMap g p (r • v)) s (1 : ℝ)) 0 = 0 := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  obtain ⟨δ, hδ, hexp⟩ := expMap_contMDiffAt_infty_of_norm_lt g p
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  obtain ⟨δ, hδ, hexp⟩ := Smoothness.AwayFromZero.expMap_contMDiffAt_infty_of_norm_lt g p
   have hzero := hexp 0 (by simpa only [norm_zero] using hδ)
   let a : E := v
   have hC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun s : ℝ => expMap g p (s • v)) 0 := by
@@ -92,7 +97,7 @@ theorem exp_radial_d2_zero
     have hsmul : ContMDiffAt (M' := E) 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 2 (fun s : ℝ => s • a) 0 :=
       contMDiffAt_id.smul contMDiffAt_const
     exact hzero2.comp_of_eq hsmul (zero_smul ℝ a)
-  exact CovariantDerivativeAlong.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g _ 0 hC2
+  exact Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g _ 0 hC2
     (exp_radial_geo_zero g p v)
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

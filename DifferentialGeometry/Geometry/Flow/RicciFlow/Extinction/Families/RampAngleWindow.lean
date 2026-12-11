@@ -1,92 +1,105 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GoodWindows
+module
+
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.RampAngleWindow
+import all DifferentialGeometry.Geometry.Flow.CurveShortening.RampAngleWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Ramps
+public import DifferentialGeometry.Analysis.Integration.LipschitzIntegralBound
+
+public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families
+
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-private theorem deriv_add_period_real {F : ℝ → ℝ} (hF : ∀ z, F (z + 1) = F z) (x : ℝ) :
-    deriv F (x + 1) = deriv F x := by
-  have hfun : (fun z => F (z + 1)) = F := funext hF
-  rw [← deriv_comp_add_const (f := F) (a := 1) (x := x), hfun]
+omit [CompleteSpace E] in
+theorem angle_le_of_curvature_le {g : SmoothRiemannianMetric I Q} {c : CurveShortening.ProductCurve Q}
+    {lam t ell K : ℝ} (hlam : 0 < lam) (hell : 0 < ell) (hK : 0 < K)
+    (hdeg : c.degree = 1) (hsm : c.SmoothOn (I := I) {t})
+    (hramp : c.IsRampOn (fun _ => g) lam {t})
+    (hlen : ell ≤ c.length (fun _ => g) lam t)
+    (hcurv : ∀ x, c.curvature (fun _ => g) lam x t ≤ K) :
+    ∀ x, c.angle (fun _ => g) lam x t ≤ 2 * lam / ell + 2 * Real.sqrt (K * lam) := by
+  intro x
+  have ht : t ∈ ({t} : Set ℝ) := mem_singleton t
+  have hucont : ContinuousOn (fun z => c.angle (fun _ => g) lam z t) (Icc x (x + 1)) :=
+    ((c.angle_contDiff_of_immersedOn (fun _ => g) lam hlam hsm hramp.1 t
+      ht).continuous).continuousOn
+  have hvcont : ContinuousOn (fun z => c.speed (fun _ => g) lam z t) (Icc x (x + 1)) :=
+    ((c.speed_contDiff_of_immersedOn (fun _ => g) lam hlam hsm hramp.1 t
+      ht).continuous).continuousOn
+  have hvnn : ∀ z ∈ Icc x (x + 1), 0 ≤ c.speed (fun _ => g) lam z t :=
+    fun z _ => Real.sqrt_nonneg _
+  have hunonneg : ∀ z ∈ Icc x (x + 1), 0 ≤ c.angle (fun _ => g) lam z t :=
+    fun z _ => (hramp.2 z t ht).le
+  have hslope : ∀ y ∈ Icc x (x + 1),
+      c.angle (fun _ => g) lam x t -
+          K * ∫ z in x..y, c.speed (fun _ => g) lam z t ≤
+        c.angle (fun _ => g) lam y t := by
+    intro y hy
+    have h := c.abs_angle_sub_le_mul_arcLength (fun _ => g) lam hlam hsm hramp.1 ht
+      hcurv hy.1
+    have hle : |c.angle (fun _ => g) lam y t - c.angle (fun _ => g) lam x t| ≤
+        K * ∫ z in x..y, c.speed (fun _ => g) lam z t := by
+      simpa [CurveShortening.ProductCurve.arcLength] using h
+    have hneg := neg_le_abs
+      (c.angle (fun _ => g) lam y t - c.angle (fun _ => g) lam x t)
+    linarith
+  have hmass : (∫ z in x..(x + 1),
+      c.angle (fun _ => g) lam z t * c.speed (fun _ => g) lam z t) = lam := by
+    have hshift := (c.angle_mul_speed_periodic (fun _ => g) lam hsm t ht).intervalIntegral_add_eq x 0
+    rw [zero_add] at hshift
+    have hbase := CurveShortening.productCurve_integral_angle_of_smoothOn c (fun _ => g) lam hlam hsm ht
+    rw [CurveShortening.ProductCurve.integral, hdeg, Int.cast_one, one_mul] at hbase
+    calc (∫ z in x..(x + 1),
+          c.angle (fun _ => g) lam z t * c.speed (fun _ => g) lam z t)
+        = ∫ z in (0 : ℝ)..1,
+          c.angle (fun _ => g) lam z t * c.speed (fun _ => g) lam z t := hshift
+      _ = lam := hbase
+  have hlen' : ell ≤ ∫ z in x..(x + 1), c.speed (fun _ => g) lam z t := by
+    have hlen_eq : (∫ z in x..(x + 1), c.speed (fun _ => g) lam z t) =
+        c.length (fun _ => g) lam t :=
+      c.arcLength_period_eq_length (fun _ => g) lam hsm t ht x
+    rw [hlen_eq]
+    exact hlen
+  exact DifferentialGeometry.Analysis.le_of_sub_le_integral_mul
+    (u := fun z => c.angle (fun _ => g) lam z t)
+    (v := fun z => c.speed (fun _ => g) lam z t)
+    (a := x) (b := x + 1) (K := K) (ell := ell) (lam := lam)
+    (by linarith) hK hell hucont hvcont hvnn hunonneg hslope hmass hlen'
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families
+
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
 namespace CurveMap
-
-omit [CompleteSpace E] in
-theorem curvatureSq_add_period (g : ℝ → SmoothRiemannianMetric I Q)
-    (c : CurveMap Q) (J : Set ℝ) (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
-    (t : ℝ) (ht : t ∈ J) (x : ℝ) :
-    c.curvatureSq g (x + 1) t = c.curvatureSq g x t := by
-  have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun y => c.lift y t) (x + 1) :=
-    (contMDiffOn_univ.mp (c.space_slice_contMDiffOn (I := I) J hc t ht)).mdifferentiableAt
-      (by simp)
-  have hsp : c.speed g (x + 1) t = c.speed g x t := c.speed_add_period g t x hγ
-  have hper : c.curvatureSq g (x + 1) t * c.speed g (x + 1) t =
-      c.curvatureSq g x t * c.speed g x t :=
-    CurveMap.curvatureSq_speed_periodic g c J hc hi t ht x
-  rw [hsp] at hper
-  have hpos : c.speed g x t ≠ 0 := by
-    rw [CurveMap.speed]
-    exact ne_of_gt (Real.sqrt_pos.mpr ((g t).pos (c.lift x t) (c.X x t) (hi x t ht)))
-  exact mul_right_cancel₀ hpos hper
 
 end CurveMap
 
 namespace ProductCurve
 
-variable (c : ProductCurve Q) (g : ℝ → SmoothRiemannianMetric I Q) (lambda : ℝ)
-
-theorem curvatureSq_add_period [SigmaCompactSpace Q] [T2Space Q] [I.Boundaryless]
-    (hlambda : 0 < lambda) {J : Set ℝ}
-    (hc : c.IsSolutionOn g lambda J) (hi : c.projection.ImmersedOn (I := I) J)
-    (t : ℝ) (ht : t ∈ J) (x : ℝ) :
-    c.curvatureSq g lambda (x + 1) t = c.curvatureSq g lambda x t := by
-  have hsp : ∀ z, c.speed g lambda (z + 1) t = c.speed g lambda z t :=
-    speed_add_period c g lambda hc.smooth t ht
-  have hang : ∀ z, c.angle g lambda (z + 1) t = c.angle g lambda z t :=
-    angle_add_period c g lambda hc.smooth t ht
-  have hpe : ∀ z, c.horizontalSpeedFraction g lambda (z + 1) t =
-      c.horizontalSpeedFraction g lambda z t :=
-    fun z => by simp only [horizontalSpeedFraction, hang z]
-  have hdpe : deriv (fun z => c.horizontalSpeedFraction g lambda z t) (x + 1) =
-      deriv (fun z => c.horizontalSpeedFraction g lambda z t) x :=
-    deriv_add_period_real hpe x
-  rw [curvatureSq_eq c g lambda hlambda hc hi (x + 1) t ht,
-    curvatureSq_eq c g lambda hlambda hc hi x t ht]
-  set F : ℝ → ℝ := fun z => (c.speed g lambda z t)⁻¹ * deriv (fun w => c.y w t) z with hFdef
-  have hFper : ∀ z, F (z + 1) = F z := by
-    intro z
-    simp only [hFdef, hsp z, deriv_y_add_period c t z]
-  have hFd : deriv F (x + 1) = deriv F x := deriv_add_period_real hFper x
-  have hproj := CurveMap.curvatureSq_add_period g c.projection J hc.smooth.1 hi t ht x
-  rw [hsp x, hpe x, hdpe, hFd, hproj]
-
-theorem sliceRegularity [SigmaCompactSpace Q] [T2Space Q] [I.Boundaryless]
-    (hlambda : 0 < lambda) {J : Set ℝ}
-    (hc : c.IsSolutionOn g lambda J) (hi : c.projection.ImmersedOn (I := I) J)
-    (t : ℝ) (ht : t ∈ J) :
-    ProductCurve.SliceRegularity c g lambda t where
-  speed_continuous := (speed_contDiff c g lambda hc.smooth hi t ht).continuous
-  curvatureSq_continuous := curvatureSq_continuous c g lambda hlambda hc hi t ht
-  curvatureSq_speed_periodic := fun x => by
-    change c.curvatureSq g lambda (x + 1) t * c.speed g lambda (x + 1) t =
-      c.curvatureSq g lambda x t * c.speed g lambda x t
-    rw [curvatureSq_add_period c g lambda hlambda hc hi t ht x,
-      speed_add_period c g lambda hc.smooth t ht x]
+variable (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q) (g : ℝ → SmoothRiemannianMetric I Q) (lambda : ℝ)
 
 end ProductCurve
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open CurveShortening
 
@@ -124,7 +137,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hT2 hCompact hConnected hBoundary
 
@@ -133,7 +146,7 @@ theorem exists_lambda_ramp_angle_window
     (B : RicciBackground (I := I) (M := Q) D a b)
     (K ell eta : ℝ) (hK : 0 < K) (hell : 0 < ell) (heta : 0 < eta) :
     ∃ lambda₀ : ℝ, 0 < lambda₀ ∧ lambda₀ ≤ 1 ∧
-      ∀ lambda : ℝ, 0 < lambda → lambda ≤ lambda₀ → ∀ c : ProductCurve Q,
+      ∀ lambda : ℝ, 0 < lambda → lambda ≤ lambda₀ → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
         (∀ t ∈ Icc a b, ell ≤ c.length B.family.metric lambda t) →
@@ -161,8 +174,9 @@ theorem exists_lambda_ramp_angle_window
     fun z => hcurv t ht z
   have hb : c.angle B.family.metric lambda x t ≤
       2 * lambda / ell + 2 * Real.sqrt (K * lambda) :=
-    rfs_ramp_small_angle (B.family.metric t) c lambda t ell K hlambda hell hK hdeg
-      hsmooth hramp' hlen' hcurv' x
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.angle_le_of_curvature_le
+      (g := B.family.metric t) (c := c) (lam := lambda) (t := t) (ell := ell) (K := K)
+      hlambda hell hK hdeg hsmooth hramp' hlen' hcurv' x
   linarith [hb, hsmall lambda hlambda hle]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.EightHolonomyTorsion
-import DifferentialGeometry.Geometry.Exponential.Flat.SmallHolonomyClassification
+module
 
-/-!
-Actual finite positive holonomy of a free lattice affine group is cyclic or Klein four.
-The eight-, twelve-, and twenty-four-element alternatives are excluded internally.
--/
+public import DifferentialGeometry.Geometry.Exponential.Flat.EightHolonomyTorsion
+public import DifferentialGeometry.Geometry.Exponential.Flat.SmallHolonomyClassification
+
+public section
 
 set_option autoImplicit false
 
@@ -12,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -43,4 +42,4 @@ theorem affineFree_holonomy_classification (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   affineFree_small_holonomy_classification G b hb hfree hpos
     (affineFree_holonomy_card_le_six G b hb hfree hpos)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

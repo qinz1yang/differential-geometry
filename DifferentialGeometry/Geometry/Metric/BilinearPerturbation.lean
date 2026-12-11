@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.DerivativeENorm
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
+
+public section
 
 set_option autoImplicit false
 noncomputable section
-open Bundle Set DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Bundle Set DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Metric
 

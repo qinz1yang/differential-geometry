@@ -3,13 +3,151 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Geometry.Curvature.Nonnegative
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
-import DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ConnectorSmooth
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ConvexityBridge
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SupportAlgebra
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.Convexity
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
+public import DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
+public import DifferentialGeometry.Geometry.Curvature.Nonnegative
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+@[expose] public section
+
+section
+
+open Set Topology
+
+noncomputable section
+
+namespace DifferentialGeometry.Toponogov
+
+structure C2LowerSupportAt (f : ℝ → ℝ) (I : Set ℝ) (x : ℝ) where
+  left : ℝ
+  right : ℝ
+  center_mem : x ∈ Ioo left right
+  interval_subset : Ioo left right ⊆ I
+  support : ℝ → ℝ
+  contDiffOn_support : ContDiffOn ℝ 2 support (Ioo left right)
+  support_le : ∀ y ∈ Ioo left right, support y ≤ f y
+  support_eq : support x = f x
+  secondDeriv_nonneg : 0 ≤ deriv (deriv support) x
+
+def C2LowerSupportAt.toLowerSupportAt {f : ℝ → ℝ} {I : Set ℝ} {x : ℝ}
+    (S : C2LowerSupportAt f I x) : LowerSupportAt f I x where
+  support := S.support
+  supportDeriv := deriv S.support
+  supportSecondDeriv := deriv (deriv S.support) x
+  domain := Ioo S.left S.right
+  domain_mem_nhds := Ioo_mem_nhds S.center_mem.1 S.center_mem.2
+  domain_subset := S.interval_subset
+  support_le := S.support_le
+  support_eq := S.support_eq
+  hasDerivAt_support := by
+    intro y hy
+    exact ((S.contDiffOn_support.differentiableOn (by norm_num)) y hy).differentiableAt
+      (isOpen_Ioo.mem_nhds hy) |>.hasDerivAt
+  hasDerivAt_supportDeriv := by
+    have hderiv : ContDiffOn ℝ 1 (deriv S.support) (Ioo S.left S.right) :=
+      S.contDiffOn_support.deriv_of_isOpen isOpen_Ioo (by norm_num)
+    exact ((hderiv.differentiableOn (by norm_num)) x S.center_mem).differentiableAt
+      (isOpen_Ioo.mem_nhds S.center_mem) |>.hasDerivAt
+  supportSecondDeriv_nonneg := S.secondDeriv_nonneg
+
+theorem convexOn_of_c2LowerSupport {I : Set ℝ} {f : ℝ → ℝ}
+    (hI : Convex ℝ I) (hf : ContinuousOn f I)
+    (hsupport : ∀ x ∈ interior I, C2LowerSupportAt f I x) :
+    ConvexOn ℝ I f := by
+  exact convexOn_of_lowerSupport hI hf fun x hx ↦ (hsupport x hx).toLowerSupportAt
+
+end DifferentialGeometry.Toponogov
+
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Topology
+
+namespace DifferentialGeometry.Toponogov
+
+def lowerSupportAtSqSubSqOfEnergy
+    {distance energy energyDeriv : ℝ → ℝ} {J U : Set ℝ}
+    {r₀ L energySecond : ℝ}
+    (hU : U ∈ 𝓝 r₀) (hUJ : U ⊆ J)
+    (hmajor : ∀ r ∈ U, distance r ^ 2 ≤ L * energy r)
+    (hcontact : distance r₀ ^ 2 = L * energy r₀)
+    (henergy : ∀ r ∈ U, HasDerivAt energy (energyDeriv r) r)
+    (henergy' : HasDerivAt energyDeriv energySecond r₀)
+    (hsecond : L * energySecond ≤ 2) :
+    LowerSupportAt (fun r ↦ r ^ 2 - distance r ^ 2) J r₀ := by
+  refine
+    { support := fun r ↦ r ^ 2 - L * energy r
+      supportDeriv := fun r ↦ 2 * r - L * energyDeriv r
+      supportSecondDeriv := 2 - L * energySecond
+      domain := U
+      domain_mem_nhds := hU
+      domain_subset := hUJ
+      support_le := ?_
+      support_eq := ?_
+      hasDerivAt_support := ?_
+      hasDerivAt_supportDeriv := ?_
+      supportSecondDeriv_nonneg := ?_ }
+  · intro r hr
+    nlinarith [hmajor r hr]
+  · nlinarith [hcontact]
+  · intro r hr
+    convert! (hasDerivAt_pow 2 r).sub ((henergy r hr).const_mul L) using 1
+    ring
+  · convert! ((hasDerivAt_id r₀).const_mul 2).sub
+      (henergy'.const_mul L) using 1
+    ring
+  · linarith
+
+def lowerSupportAtSqSubSqOfZero
+    {distance : ℝ → ℝ} {J U : Set ℝ} {r₀ : ℝ}
+    (hU : U ∈ 𝓝 r₀) (hUJ : U ⊆ J)
+    (hdistance_nonneg : ∀ r ∈ U, 0 ≤ distance r)
+    (hdistance_le : ∀ r ∈ U, distance r ≤ |r - r₀|)
+    (hdistance_zero : distance r₀ = 0) :
+    LowerSupportAt (fun r ↦ r ^ 2 - distance r ^ 2) J r₀ := by
+  refine
+    { support := fun r ↦ 2 * r₀ * r - r₀ ^ 2
+      supportDeriv := fun _ ↦ 2 * r₀
+      supportSecondDeriv := 0
+      domain := U
+      domain_mem_nhds := hU
+      domain_subset := hUJ
+      support_le := ?_
+      support_eq := ?_
+      hasDerivAt_support := ?_
+      hasDerivAt_supportDeriv := ?_
+      supportSecondDeriv_nonneg := le_rfl }
+  · intro r hr
+    have hsquare : distance r ^ 2 ≤ |r - r₀| ^ 2 :=
+      (sq_le_sq₀ (hdistance_nonneg r hr) (abs_nonneg _)).2
+        (hdistance_le r hr)
+    rw [sq_abs] at hsquare
+    nlinarith
+  · rw [hdistance_zero]
+    ring
+  · intro r _hr
+    convert! ((hasDerivAt_id r).const_mul (2 * r₀)).sub_const (r₀ ^ 2) using 1
+    ring
+  · exact hasDerivAt_const r₀ (2 * r₀)
+
+end DifferentialGeometry.Toponogov
+
+end
 
 set_option autoImplicit false
 
@@ -22,11 +160,11 @@ open DifferentialGeometry
 namespace DifferentialGeometry.Toponogov
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Comparison.Variation
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -44,43 +182,7 @@ def squaredRiemannianDistanceDefect (g : SmoothRiemannianMetric I M)
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in
-private theorem riemannianEDistOf_toReal_sq_le_curveEnergy_of_contMDiffOn
-    (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
-    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a b))
-    (hE : IntegrableOn (fun t : ℝ => g.inner (γ t)
-      (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
-      (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))) (Icc a b) (MeasureTheory.volume)) :
-    (riemannianEDistOf (I := I) g (γ a) (γ b)).toReal ^ 2 ≤
-      (b - a) * curveEnergy (I := I) g γ a b := by
-  have hENN := edistOf_le_energy (I := I) g hab hγ hE
-  have hright : ENNReal.ofReal (Real.sqrt (b - a) *
-      Real.sqrt (curveEnergy (I := I) g γ a b)) ≠ (⊤ : ℝ≥0∞) := ENNReal.ofReal_ne_top
-  have hleft : riemannianEDistOf (I := I) g (γ a) (γ b) ≠ (⊤ : ℝ≥0∞) :=
-    ne_top_of_le_ne_top hright hENN
-  have hreal := (ENNReal.toReal_le_toReal hleft hright).2 hENN
-  rw [ENNReal.toReal_ofReal
-    (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))] at hreal
-  have hlen : 0 ≤ b - a := sub_nonneg.mpr hab
-  have henergy : 0 ≤ curveEnergy (I := I) g γ a b := by
-    apply intervalIntegral.integral_nonneg hab
-    intro t _ht
-    let v := mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)
-    rcases eq_or_ne v 0 with hv | hv
-    · simp only [v, hv, map_zero]
-      exact le_rfl
-    · exact (g.pos (γ t) v hv).le
-  have hsquare := (sq_le_sq₀ ENNReal.toReal_nonneg
-    (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))).2 hreal
-  calc
-    (riemannianEDistOf (I := I) g (γ a) (γ b)).toReal ^ 2 ≤
-        (Real.sqrt (b - a) * Real.sqrt (curveEnergy (I := I) g γ a b)) ^ 2 := hsquare
-    _ = (b - a) * curveEnergy (I := I) g γ a b := by
-      rw [mul_pow, Real.sq_sqrt hlen, Real.sq_sqrt henergy]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-    [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-    [BoundarylessManifold I M] in
-private theorem inner_congr_of_base_eq (g : SmoothRiemannianMetric I M) {a b : M}
+theorem inner_congr_of_base_eq (g : SmoothRiemannianMetric I M) {a b : M}
     {v w : TangentSpace I a} {v' w' : TangentSpace I b}
     (hab : a = b) (hv : v = v') (hw : w = w') :
     g.inner a v w = g.inner b v' w' := by
@@ -190,12 +292,12 @@ theorem exists_squaredDistanceLowerSupport_of_positive
     have hcurve : energy r₀ = curveEnergy (I := I) g (fun t : ℝ => D.variation 0 t) 0 L := by
       simp only [energy, E, sub_self]
     rw [hcurve, curveEnergy_slice_eq_integral_speedSq]
-    have hInt : (∫ t in (0 : ℝ)..L, speedSq (I := I) g D.variation 0 t) =
+    have hInt : (∫ t in (0 : ℝ)..L, Curve.speedSq (I := I) g D.variation 0 t) =
         ∫ _t in (0 : ℝ)..L, (1 : ℝ) := by
       apply intervalIntegral.integral_congr
       intro t ht
       rw [Set.uIcc_of_le hL.le] at ht
-      simpa only [speedSq] using D.centralUnitSpeed t ht
+      simpa only [Curve.speedSq] using D.centralUnitSpeed t ht
     rw [hInt, intervalIntegral.integral_const]
     ring
   have hslice_smooth : ∀ σ : ℝ, ContMDiffOn 𝓘(ℝ, ℝ) I 1
@@ -212,7 +314,7 @@ theorem exists_squaredDistanceLowerSupport_of_positive
     have hc0 : (fun t : ℝ => D.variation (r - r₀) t) 0 = p := by
       change D.variation (r - r₀) 0 = p
       rw [D.fixedInitial (r - r₀), D.central 0, D.agrees 0 ⟨le_rfl, hL.le⟩, hγ0]
-    have hbound := riemannianEDistOf_toReal_sq_le_curveEnergy_of_contMDiffOn (I := I) g
+    have hbound := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_toReal_sq_le_curveEnergy (I := I) g
       (γ := fun t : ℝ => D.variation (r - r₀) t) hL.le (hslice_smooth (r - r₀))
       (integrableOn_inner_mfderiv_self_of_contMDiffOn (I := I) g (hslice_smooth (r - r₀)))
     have hbound' : (riemannianEDistOf (I := I) g p (β r)).toReal ^ 2 ≤
@@ -255,7 +357,7 @@ theorem exists_squaredDistanceLowerSupport_of_positive
   have hsecond : L * deriv (deriv E) 0 ≤ 2 := by
     have hbound := RadialEndpointVariation.secondVariation_half_energy_le_inv (I := I) D hL (by
       intro t _
-      let R := (Curvature.riemannOp (Connection.LeviCivita (I := I) g) (D.variation 0 t))
+      let R := (Curvature.riemannOp (Connection.leviCivitaConnection (I := I) g) (D.variation 0 t))
         (D.parallelField t)
         (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => D.variation 0 u) t (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => D.variation 0 u) t (1 : ℝ))

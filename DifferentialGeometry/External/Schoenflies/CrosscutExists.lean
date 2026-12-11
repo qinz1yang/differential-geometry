@@ -6,7 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.OuterChain
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): a structure parameter that no field
+uses was removed; the statements so changed are listed in this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.OuterChain
+
+@[expose] public section
 
 /-!
 # Building the crosscut of the outer-chain descent
@@ -240,7 +246,7 @@ theorem exists_isCycleCrosscut {H F : Graph α β} {e : β} {u v : α} {D : List
     (hdisj : Disjoint S₁ S₂) (hcover : H.walkVertices u D = S₁ ∪ S₂)
     (hpres : ∀ f ∈ e :: D, f ∈ E(F) → ∀ z w, H.IsLink f z w → (z ∈ S₁ ↔ w ∈ S₁))
     (hconn : F.Connected) (ha : ∃ a ∈ S₁, a ∈ V(F)) (hb : ∃ b ∈ S₂, b ∈ V(F)) :
-    ∃ (a b : α) (R D₁ D₂ : List β), IsCycleCrosscut H F e u v D a b R D₁ D₂ := by
+    ∃ (a b : α) (R D₁ D₂ : List β), IsCycleCrosscut H F e u D a b R D₁ D₂ := by
   classical
   -- Walking along cycle edges that `F` also has never crosses from one side to the other.
   have hside : ∀ (a' b' : α) (T : List β), H.IsWalk a' T b' → (∀ f ∈ T, f ∈ E(F)) →

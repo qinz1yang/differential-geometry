@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkRadial
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.StellarSphere
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkRadial
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.StellarSphere
+
+public section
 
 open Set
 
@@ -37,7 +41,7 @@ include hT
 
 theorem exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexComplex
     (hK : IsSubdivision K (simplexComplex T hT)) {u : E} (hu : {u} ∈ K.faces) {σ₀ : Finset E}
-    (hσ₀T : σ₀ ⊆ T) (huσ : u ∈ openSimplex σ₀) :
+    (hσ₀T : σ₀ ⊆ T) (huσ : u ∈ Analysis.Convex.openSimplex σ₀) :
     ∃ f : E → E, IsPLHomeomorphOn f (SimplicialComplex.geometricLink K {u}).space
       (simplexAvoiding T hT {σ₀}).space := by
   have hfin := (simplexAvoiding_faces_finite T hT {σ₀}).to_subtype
@@ -62,12 +66,12 @@ theorem exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexComplex
   · intro y hy t ht0 ht1
     rw [hspace, add_smul_sub_eq_combo]
     exact (convex_convexHull ℝ _)
-      (convexHull_mono (Finset.coe_subset.mpr hσ₀T) (openSimplex_subset_convexHull _ huσ))
+      (convexHull_mono (Finset.coe_subset.mpr hσ₀T) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ huσ))
       (simplexAvoiding_space_subset T hT _ hy) (by linarith) ht0.le (by ring)
 
 theorem exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexBoundary
     (hK : IsSubdivision K (simplexBoundary T hT)) {u : E} (hu : {u} ∈ K.faces) {σ₀ : Finset E}
-    (hσ₀T : σ₀ ⊆ T) (huσ : u ∈ openSimplex σ₀) :
+    (hσ₀T : σ₀ ⊆ T) (huσ : u ∈ Analysis.Convex.openSimplex σ₀) :
     ∃ f : E → E, IsPLHomeomorphOn f (SimplicialComplex.geometricLink K {u}).space
       (simplexAvoiding T hT {σ₀, T \ σ₀}).space := by
   have hfin := (simplexAvoiding_faces_finite T hT {σ₀, T \ σ₀}).to_subtype
@@ -81,7 +85,7 @@ theorem exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexBoundary
     obtain ⟨F, hF, hsub⟩ := hK.exists_face_subset ht
     obtain ⟨hFT, -, hFne⟩ := mem_simplexBoundary_faces_iff.mp hF
     have huF : u ∈ convexHull ℝ (F : Set E) := hsub hut
-    have hσ₀F : σ₀ ⊆ F := subset_of_mem_openSimplex_of_mem_convexHull hT hσ₀T hFT huσ huF
+    have hσ₀F : σ₀ ⊆ F := DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull hT hσ₀T hFT huσ huF
     have hxF : x ∈ convexHull ℝ (F : Set E) := hsub hxt
     have hF' : AffineIndependent ℝ ((↑) : F → E) := affineIndependent_of_subset hT hFT
     obtain ⟨v, hv, hxv⟩ := exists_mem_convexHull_insert_erase_of_mem_openSimplex hF' hσ₀F huσ hxF
@@ -120,13 +124,13 @@ theorem exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexBoundary
     · rw [add_smul_sub_eq_combo]
       exact (convex_convexHull ℝ _)
         (convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_left)
-          (openSimplex_subset_convexHull _ huσ))
+          (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ huσ))
         (convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_right) hys)
         (by linarith) ht0.le (by ring)
 
 theorem isPLBall_geometricLink_of_isSubdivision_simplexComplex {n : ℕ} (hcard : T.card = n + 2)
     (hK : IsSubdivision K (simplexComplex T hT)) {u : E} (hu : {u} ∈ K.faces) {σ₀ : Finset E}
-    (hσ₀T : σ₀ ⊆ T) (huσ : u ∈ openSimplex σ₀) (hne : σ₀ ≠ T) :
+    (hσ₀T : σ₀ ⊆ T) (huσ : u ∈ Analysis.Convex.openSimplex σ₀) (hne : σ₀ ≠ T) :
     IsPLBall n (SimplicialComplex.geometricLink K {u}).space := by
   obtain ⟨f, hf⟩ :=
     exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexComplex hT hK hu hσ₀T huσ
@@ -135,7 +139,7 @@ theorem isPLBall_geometricLink_of_isSubdivision_simplexComplex {n : ℕ} (hcard 
 
 theorem isPLSphere_geometricLink_of_isSubdivision_simplexComplex_of_mem_openSimplex {n : ℕ}
     (hcard : T.card = n + 2) (hK : IsSubdivision K (simplexComplex T hT)) {u : E}
-    (hu : {u} ∈ K.faces) (huT : u ∈ openSimplex T) :
+    (hu : {u} ∈ K.faces) (huT : u ∈ Analysis.Convex.openSimplex T) :
     IsPLSphere n (SimplicialComplex.geometricLink K {u}).space := by
   obtain ⟨f, hf⟩ := exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexComplex hT hK hu
     (Finset.Subset.refl T) huT
@@ -148,7 +152,7 @@ theorem isPLSphere_geometricLink_of_isSubdivision_simplexBoundary {n : ℕ}
   have huK : u ∈ K.space := K.convexHull_subset_space hu (subset_convexHull ℝ _ (by simp))
   rw [hK.space_eq, simplexBoundary_space T hT (by omega)] at huK
   obtain ⟨w, hw, huw⟩ := mem_iUnion₂.mp huK
-  obtain ⟨σ₀, hσ₀w, hσ₀ne, huσ⟩ := exists_openSimplex_of_mem_convexHull huw
+  obtain ⟨σ₀, hσ₀w, hσ₀ne, huσ⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull huw
   have hσ₀T : σ₀ ⊆ T := hσ₀w.trans (Finset.erase_subset w T)
   have hσ₀ : σ₀ ≠ T := fun h => Finset.notMem_erase w T (hσ₀w (h ▸ hw))
   obtain ⟨f, hf⟩ :=
@@ -162,7 +166,7 @@ theorem isPLBall_geometricLink_iff_of_isSubdivision_simplexComplex {n : ℕ}
       u ∈ (simplexBoundary T hT).space := by
   have huK : u ∈ K.space := K.convexHull_subset_space hu (subset_convexHull ℝ _ (by simp))
   rw [hK.space_eq, simplexComplex_space T hT (Finset.card_pos.mp (by omega))] at huK
-  obtain ⟨σ₀, hσ₀T, hσ₀ne, huσ⟩ := exists_openSimplex_of_mem_convexHull huK
+  obtain ⟨σ₀, hσ₀T, hσ₀ne, huσ⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull huK
   rw [simplexBoundary_space T hT (by omega)]
   by_cases hσ₀ : σ₀ = T
   · subst hσ₀
@@ -170,14 +174,14 @@ theorem isPLBall_geometricLink_iff_of_isSubdivision_simplexComplex {n : ℕ}
       hcard hK hu huσ
     refine ⟨fun hB => (hB.not_isPLSphere hsph).elim, fun h => ?_⟩
     obtain ⟨w, hw, huw⟩ := mem_iUnion₂.mp h
-    exact absurd (subset_of_mem_openSimplex_of_mem_convexHull hT (Finset.Subset.refl _)
+    exact absurd (DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull hT (Finset.Subset.refl _)
       (Finset.erase_subset w _) huσ huw hw) (Finset.notMem_erase w _)
   · refine ⟨fun _ => ?_, fun _ =>
       isPLBall_geometricLink_of_isSubdivision_simplexComplex hT hcard hK hu hσ₀T huσ hσ₀⟩
     obtain ⟨w, hwT, hwσ⟩ :=
       Finset.exists_of_ssubset (Finset.ssubset_iff_subset_ne.mpr ⟨hσ₀T, hσ₀⟩)
     refine mem_iUnion₂.mpr ⟨w, hwT, convexHull_mono (Finset.coe_subset.mpr fun v hv => ?_)
-      (openSimplex_subset_convexHull _ huσ)⟩
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ huσ)⟩
     exact Finset.mem_erase.mpr ⟨fun h => hwσ (h ▸ hv), hσ₀T hv⟩
 
 theorem isPLSphere_geometricLink_iff_of_isSubdivision_simplexComplex {n : ℕ}
@@ -187,7 +191,7 @@ theorem isPLSphere_geometricLink_iff_of_isSubdivision_simplexComplex {n : ℕ}
       u ∉ (simplexBoundary T hT).space := by
   have huK : u ∈ K.space := K.convexHull_subset_space hu (subset_convexHull ℝ _ (by simp))
   rw [hK.space_eq, simplexComplex_space T hT (Finset.card_pos.mp (by omega))] at huK
-  obtain ⟨σ₀, hσ₀T, hσ₀ne, huσ⟩ := exists_openSimplex_of_mem_convexHull huK
+  obtain ⟨σ₀, hσ₀T, hσ₀ne, huσ⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull huK
   rw [← isPLBall_geometricLink_iff_of_isSubdivision_simplexComplex hT hcard hK hu]
   by_cases hσ₀ : σ₀ = T
   · subst hσ₀

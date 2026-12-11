@@ -6,8 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.FaceCyclesLand
-import DifferentialGeometry.External.Schoenflies.Graph.TwoConnected
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): a structure parameter that no field
+uses was removed; the statements so changed are listed in this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.FaceCyclesLand
+public import DifferentialGeometry.External.Schoenflies.Graph.TwoConnected
+
+@[expose] public section
 
 /-!
 # The outer face of a chain of plane graphs
@@ -270,7 +276,7 @@ sides, so that it does not matter which of the two spliced cycles turns out to e
 /-- **A crosscut of a cycle.** `R` is a path of `H` between two vertices `a ≠ b` of the cycle
 `e :: D`, lying in `F`, using no edge of the cycle and no vertex of it internally; `D₁, D₂` are
 the two arcs the cycle splits into, each carrying an edge outside `F`. -/
-structure IsCycleCrosscut (H F : Graph α β) (e : β) (u v : α) (D : List β) (a b : α)
+structure IsCycleCrosscut (H F : Graph α β) (e : β) (u : α) (D : List β) (a b : α)
     (R D₁ D₂ : List β) : Prop where
   /-- The two cut points are distinct. -/
   ne : a ≠ b
@@ -301,7 +307,7 @@ structure IsCycleCrosscut (H F : Graph α β) (e : β) (u v : α) (D : List β) 
 with their edge lists named. Both are produced by `Graph.exists_spliced_cycle`, applied to the
 cycle's own subgraph and to each arc in turn. -/
 theorem exists_spliced_cycles {H F : Graph α β} {e : β} {u v a b : α} {D R D₁ D₂ : List β}
-    (hcyc : H.IsCycleThrough e u v D) (hcc : IsCycleCrosscut H F e u v D a b R D₁ D₂) :
+    (hcyc : H.IsCycleThrough e u v D) (hcc : IsCycleCrosscut H F e u D a b R D₁ D₂) :
     ∃ (e₁ e₂ : β) (u₁ v₁ u₂ v₂ : α) (T₁ T₂ : List β),
       H.IsCycleThrough e₁ u₁ v₁ T₁ ∧ H.IsCycleThrough e₂ u₂ v₂ T₂ ∧
         (e₁ :: T₁).Perm (D₁ ++ R) ∧ (e₂ :: T₂).Perm (D₂ ++ R) := by
@@ -632,7 +638,7 @@ def CrosscutExists (Γ : ℕ → Graph Plane β) (drawing : β → ℝ → Plane
       (∃ g ∈ e :: D, g ∈ E(Γ (i + m + 2)) ∧ g ∉ E(Γ (i + m + 1))) →
       (∃ g ∈ e :: D, g ∈ E(chainUnion Γ i m) ∧ g ∉ E(Γ (i + m + 1))) →
       ∃ (a b : Plane) (R D₁ D₂ : List β),
-        IsCycleCrosscut (chainUnion Γ i (m + 2)) (Γ (i + m + 1)) e u v D a b R D₁ D₂
+        IsCycleCrosscut (chainUnion Γ i (m + 2)) (Γ (i + m + 1)) e u D a b R D₁ D₂
 
 /- The geometric half of the descent step **used to be stated here**, as `CrosscutEncloses`:
 the same statement as `Graph.CrosscutEnclosesOff` in `Schoenflies/CrosscutEncloses.lean` but

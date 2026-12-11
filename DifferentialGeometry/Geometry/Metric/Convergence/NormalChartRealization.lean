@@ -1,18 +1,20 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.PointedAtlasRealization
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.PointedAtlasRealization
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Filter Topology Manifold Metric
 open scoped ContDiff NNReal ENNReal
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients)
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn
   tendstoUniformlyOn_of_cPConvergence)
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 private theorem exists_extension_of_closedBall {E X : Type*} [NormedAddCommGroup E]
     (x₀ : X) {δ : ℝ} (g : closedBall (0 : E) δ → X) :
@@ -20,20 +22,6 @@ private theorem exists_extension_of_closedBall {E X : Type*} [NormedAddCommGroup
   classical
   refine ⟨fun u => if hu : u ∈ closedBall (0 : E) δ then g ⟨u, hu⟩ else x₀, fun u hu => ?_⟩
   exact dite_eq_left hu
-
-private theorem tendstoUniformlyOn_closedBall_of_tendstoUniformly
-    {E X : Type*} [NormedAddCommGroup E] [MetricSpace X]
-    {δ : ℝ} {G : ℕ → E → X} {g : closedBall (0 : E) δ → X} {L : E → X}
-    (hconv : TendstoUniformly (fun i (u : closedBall (0 : E) δ) => G i u) g atTop)
-    (hL : ∀ u (hu : u ∈ closedBall (0 : E) δ), L u = g ⟨u, hu⟩) :
-    TendstoUniformlyOn G L atTop (closedBall 0 δ) := by
-  rw [Metric.tendstoUniformlyOn_iff]
-  intro η hη
-  filter_upwards [Metric.tendstoUniformly_iff.mp hconv η hη] with i hi
-  intro u hu
-  have h := hi ⟨u, hu⟩
-  rw [hL u hu]
-  exact h
 
 private theorem tendstoUniformlyOn_of_mapCPConvergenceOn_subset
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -74,7 +62,7 @@ theorem exists_unique_metric_of_normal_chart_limits
     [∀ i, IsManifold 𝓘(ℝ, E) ∞ (Y i)]
     (hX : ∀ x y : X, Metric.intrinsicEDist x y = edist x y) (K : ℕ)
     (p : X) (o : ∀ i, Y i) {R ε : ℕ → ℝ}
-    (F : ∀ i, PointedBallApprox (o i) p (R i) (ε i)) (hε : Tendsto ε atTop (𝓝 0))
+    (F : ∀ i, Approximation.PointedBallApprox (o i) p (R i) (ε i)) (hε : Tendsto ε atTop (𝓝 0))
     (g : ∀ i, DifferentialGeometry.SmoothRiemannianMetric 𝓘(ℝ, E) (Y i))
     (hg : ∀ i, letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : Y i → Type _) :=
       ⟨(g i).toRiemannianMetric⟩; IsRiemannianManifold 𝓘(ℝ, E) (Y i))
@@ -149,8 +137,13 @@ theorem exists_unique_metric_of_normal_chart_limits
       (closedBall (0 : E) (a j / 2 / 4)) := by
     have h8 : a j / 2 / 4 = a j / 8 := by ring
     rw [h8]
-    exact tendstoUniformlyOn_closedBall_of_tendstoUniformly
-      (G := fun i w => (F i).extendToWholeSpace (Φ j i w)) (hconv j) (hL j)
+    rw [Metric.tendstoUniformlyOn_iff]
+    intro η hη
+    filter_upwards [Metric.tendstoUniformly_iff.mp (hconv j) η hη] with i hi
+    intro u hu
+    have h := hi ⟨u, hu⟩
+    rw [hL j u hu]
+    exact h
   have hch (j : ι) : EqOn (ψ j).symm.symm (L j) (ψ j).symm.target := by
     intro u hu
     have hu' : u ∈ ball (0 : E) (a j / 16) := by
@@ -172,4 +165,4 @@ theorem exists_unique_metric_of_normal_chart_limits
     (fun j => Eventually.of_forall fun i => (hin j i).2.2.2.2)
     b hbs hcv (fun _ => 1 / 2) (fun _ => one_half_pos) hlow hcompat o p F hε L hdom hmap hch
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Convergence

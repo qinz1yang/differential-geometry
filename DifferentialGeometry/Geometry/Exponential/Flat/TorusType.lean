@@ -1,23 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.TranslationIsometry
-import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.Quotient
+module
 
-/-!
-# SF4(c): a compact orientable flat surface is a torus
+public import DifferentialGeometry.Geometry.Exponential.Flat.TranslationIsometry
+public import DifferentialGeometry.Topology.Manifold.AddCircle
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 
-* `nonempty_diffeomorph_addCircle_prod_of_periodic_cover` (no metric): a surface with an onto
-  local diffeomorphism from its model plane whose fibres are exactly the cosets of `ℤv₁ + ℤv₂`
-  for a basis `(v₁, v₂)` is diffeomorphic to `ℝ/ℤ × ℝ/ℤ`. Both directions are descended through
-  the two periodic local diffeomorphisms `E → M` and `E → (ℝ/ℤ)²`
-  (`IsLocalDiffeomorph.contMDiff_of_comp_of_surjective`).
-* `exists_periodic_cover_of_flat`: for a compact connected orientable smooth flat surface, `exp_p`
-  is such a cover. The translation lattice `Λ` of SF4(b) is discrete; compactness of `M` makes it
-  cocompact (review §4.2 step 4: "free + discrete" alone allows rank `0`, `1` or `2`), so it is
-  spanned over `ℤ` by an `ℝ`-basis (`exists_basis_span_eq_of_discrete_of_cocompact`).
-* `nonempty_diffeomorph_addCircle_prod_of_flat`: the smooth type is the torus.
--/
+public section
 
 set_option autoImplicit false
 
@@ -26,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 section Descent
 
@@ -35,7 +22,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional ℝ E] in
-private theorem injective_mfderiv_coe_comp (L : E →L[ℝ] ℝ) (y : E) :
+theorem eq_of_mfderiv_addCircle_coe_eq (L : E →L[ℝ] ℝ) (y : E) :
     ∀ u u', mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y u =
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y u' → L u = L u' := by
   have hc : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) (L y) :=
@@ -53,7 +40,7 @@ private theorem injective_mfderiv_coe_comp (L : E →L[ℝ] ℝ) (y : E) :
   rw [hcomp, hL] at h
   exact (AddCircle.bijective_mfderiv_coe (L y)).1 h
 
-private theorem addCircle_coe_eq_coe_iff {a b : ℝ} :
+theorem addCircle_coe_eq_coe_iff {a b : ℝ} :
     (a : AddCircle (1 : ℝ)) = (b : AddCircle (1 : ℝ)) ↔ ∃ m : ℤ, b - a = m := by
   rw [QuotientAddGroup.eq, AddSubgroup.mem_zmultiples_iff]
   constructor
@@ -63,9 +50,6 @@ private theorem addCircle_coe_eq_coe_iff {a b : ℝ} :
   · rintro ⟨m, hm⟩
     exact ⟨m, by rw [zsmul_eq_mul, mul_one]; linarith⟩
 
-/-- **The standard torus from a periodic cover.** A manifold with an onto local diffeomorphism
-from its model plane whose fibres are the cosets of `ℤv₁ + ℤv₂`, for a basis `(v₁, v₂)`, is
-diffeomorphic to `ℝ/ℤ × ℝ/ℤ`. -/
 theorem nonempty_diffeomorph_addCircle_prod_of_periodic_cover (hdim : Module.finrank ℝ E = 2)
     {cov : E → M} (hcov : IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ cov) (hsurj : Surjective cov)
     {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂])
@@ -105,8 +89,8 @@ theorem nonempty_diffeomorph_addCircle_prod_of_periodic_cover (hdim : Module.fin
   have hpair_inj : ∀ y, Injective (mfderiv 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) pair y) := by
     intro y u u' h
     rw [mfderiv_prodMk (h₁.mdifferentiableAt (by simp)) (h₂.mdifferentiableAt (by simp))] at h
-    have e1 := injective_mfderiv_coe_comp c₁ y u u' (congrArg Prod.fst h)
-    have e2 := injective_mfderiv_coe_comp c₂ y u u' (congrArg Prod.snd h)
+    have e1 := eq_of_mfderiv_addCircle_coe_eq c₁ y u u' (congrArg Prod.fst h)
+    have e2 := eq_of_mfderiv_addCircle_coe_eq c₂ y u u' (congrArg Prod.snd h)
     rw [← hrepr u, ← hrepr u', e1, e2]
   have hpair : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞ pair :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv pair hpair_s
@@ -164,9 +148,9 @@ theorem nonempty_diffeomorph_addCircle_prod_of_periodic_cover (hdim : Module.fin
 
 end Descent
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 open Connection Curvature
 
@@ -176,29 +160,25 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- **SF4(c), periodic cover.** A compact connected orientable smooth flat surface has a periodic
-covering by its model plane: `exp_p` is an onto covering local diffeomorphism whose fibres are the
-cosets of `ℤv₁ + ℤv₂` for a basis `(v₁, v₂)`. -/
 theorem exists_periodic_cover_of_flat (hdim : Module.finrank ℝ E = 2) [CompactSpace M]
     [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0) :
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0) :
     ∃ (cov : E → M) (v₁ v₂ : E), IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ cov ∧ IsCoveringMap cov ∧
       Surjective cov ∧ LinearIndependent ℝ ![v₁, v₂] ∧
       ∀ y z : E, cov y = cov z ↔ ∃ m n : ℤ, z - y = m • v₁ + n • v₂ := by
   obtain ⟨p⟩ : Nonempty M := inferInstance
-  let F : E → M := fun z => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
+  let F : E → M := fun z => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
   obtain ⟨hloc, -, hcovF, hsurj⟩ :=
     flat_expMapIntrinsic_isLocalIsometry_isCoveringMap (I := I) g hEnorm hR p
   obtain ⟨Λ, hdisc, hfibΛ⟩ := flat_exists_translationLattice (I := I) hdim o g hEnorm hR p
-  -- compactness of `M` makes the lattice cocompact
   have hopen : ∀ n : ℕ, IsOpen (F '' Metric.ball (0 : E) n) := fun n =>
     hloc.isOpenMap _ Metric.isOpen_ball
   have hcover : (univ : Set M) ⊆ ⋃ n : ℕ, F '' Metric.ball (0 : E) n := by
@@ -207,7 +187,7 @@ theorem exists_periodic_cover_of_flat (hdim : Module.finrank ℝ E = 2) [Compact
     obtain ⟨n, hn⟩ := exists_nat_gt ‖y‖
     exact mem_iUnion.mpr ⟨n, y, mem_ball_zero_iff.mpr hn, rfl⟩
   have hmono : Monotone fun n : ℕ => F '' Metric.ball (0 : E) n := fun a c hac =>
-    image_mono (Metric.ball_subset_ball (by exact_mod_cast hac))
+    image_mono (_root_.Metric.ball_subset_ball (by exact_mod_cast hac))
   obtain ⟨n, hn⟩ := isCompact_univ.elim_directed_cover _ hopen hcover hmono.directed_le
   have hcocpt : ∀ y : E, ∃ l ∈ Λ.toIntSubmodule, ‖y - l‖ ≤ n := by
     intro y
@@ -217,7 +197,7 @@ theorem exists_periodic_cover_of_flat (hdim : Module.finrank ℝ E = 2) [Compact
     exact (mem_ball_zero_iff.mp hz).le
   have : DiscreteTopology Λ.toIntSubmodule := hdisc
   obtain ⟨b, hb⟩ :=
-    DifferentialGeometry.Geometry.FlatSurface.exists_basis_span_eq_of_discrete_of_cocompact
+    DifferentialGeometry.Geometry.Exponential.Flat.exists_basis_span_eq_of_discrete_of_cocompact
       Λ.toIntSubmodule hcocpt
   let b₂ := b.reindex (finCongr hdim)
   have hrange : Set.range b = {b₂ 0, b₂ 1} := by
@@ -242,16 +222,51 @@ theorem exists_periodic_cover_of_flat (hdim : Module.finrank ℝ E = 2) [Compact
     · rintro ⟨m, k, h⟩
       exact ⟨m, k, h.symm⟩
 
-/-- **SF4(c).** A compact connected orientable smooth flat surface is diffeomorphic to the torus
-`ℝ/ℤ × ℝ/ℤ`. -/
 theorem nonempty_diffeomorph_addCircle_prod_of_flat (hdim : Module.finrank ℝ E = 2)
     [CompactSpace M] [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0) :
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0) :
     Nonempty (M ≃ₘ⟮I, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) := by
   obtain ⟨cov, v₁, v₂, hloc, -, hsurj, hli, hfib⟩ :=
     exists_periodic_cover_of_flat hdim o g hEnorm hR
-  exact DifferentialGeometry.Geometry.FlatSurface.nonempty_diffeomorph_addCircle_prod_of_periodic_cover
+  exact DifferentialGeometry.Geometry.Exponential.Flat.nonempty_diffeomorph_addCircle_prod_of_periodic_cover
     hdim hloc hsurj hli hfib
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.Flat
+
+namespace DifferentialGeometry.Geometry.Exponential.Flat
+
+open Connection Curvature
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
+
+theorem exists_periodic_cover_add_zsmul_of_flat (hdim : Module.finrank ℝ E = 2) [CompactSpace M]
+    [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0) :
+    ∃ (cov : E → M) (v₁ v₂ : E), Surjective cov ∧ LinearIndependent ℝ ![v₁, v₂] ∧
+      ∀ (y : E) (m n : ℤ), cov (y + (m • v₁ + n • v₂)) = cov y := by
+  obtain ⟨cov, v₁, v₂, -, -, hsurj, hli, hfib⟩ := exists_periodic_cover_of_flat hdim o g hEnorm hR
+  refine ⟨cov, v₁, v₂, hsurj, hli, fun y m n => ((hfib y _).mpr ⟨m, n, ?_⟩).symm⟩
+  abel
+
+theorem nonempty_homeomorph_addCircle_prod_of_flat (hdim : Module.finrank ℝ E = 2)
+    [CompactSpace M] [ConnectedSpace M] (o : DifferentialGeometry.ManifoldOrientation I M 2)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0) :
+    Nonempty (M ≃ₜ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) := by
+  obtain ⟨Φ⟩ := nonempty_diffeomorph_addCircle_prod_of_flat hdim o g hEnorm hR
+  exact ⟨Φ.toHomeomorph⟩
+
+end DifferentialGeometry.Geometry.Exponential.Flat

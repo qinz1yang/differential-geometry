@@ -1,4 +1,13 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryTopology
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.Group.Units
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boost
+public import DifferentialGeometry.Geometry.Metric.Isometry.Topology
+
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 

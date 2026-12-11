@@ -1,5 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportParametric
-import Mathlib.Analysis.Calculus.ParametricIntegral
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+
+public section
 
 noncomputable section
 open MeasureTheory Set Filter Metric
@@ -66,7 +72,6 @@ theorem hasDerivAt_integral_of_compact_support
     rw [setIntegral_eq_integral_of_forall_compl_eq_zero (hd0 p₀ hp₀)]
   rw [hdint] at hint
   exact hint.2.congr_of_eventuallyEq hfull
-
 
 theorem hasDerivAt_planeIntegral_of_compact_support
     {f : ℝ → ℂ → ℝ} {S : Set ℝ} {K : Set ℂ} (hS : IsOpen S) (hK : IsCompact K)

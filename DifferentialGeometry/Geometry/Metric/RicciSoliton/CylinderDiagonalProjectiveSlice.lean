@@ -1,16 +1,22 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
+public import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
+open DifferentialGeometry.Topology.ProjectiveSpace
+open DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "ThreeSpace" => EuclideanSpace ℝ (Fin 3)
@@ -20,42 +26,42 @@ variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold (𝓡 3) ∞ N]
 
 theorem exists_projective_slice_diagonal_image
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), 𝓡 3⟯ M)
+    (d : CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), 𝓡 3⟯ M)
     (Phi : PartialDiffeomorph (𝓡 3) (𝓡 3) M N ∞)
     {L : ℝ} (hL : 0 ≤ L)
-    (hsource : d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ⊆
+    (hsource : d '' (CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ⊆
       Phi.source) :
     ∃ e : SphereAntipodalQuotient → N,
       Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e ∧
       (∀ z : SphereTwo, e (SphereAntipodalQuotient.proj z) =
-        Phi (d (Geometry.cylinderDiagonalQuotientMap (z, 0)))) ∧
-      range e = Phi '' (d '' (Geometry.cylinderDiagonalQuotientMap ''
+        Phi (d (CylinderQuotient.cylinderDiagonalQuotientMap (z, 0)))) ∧
+      range e = Phi '' (d '' (CylinderQuotient.cylinderDiagonalQuotientMap ''
         (univ ×ˢ ({0} : Set ℝ)))) ∧
-      range e ⊆ Phi '' (d '' (Geometry.cylinderDiagonalQuotientMap ''
+      range e ⊆ Phi '' (d '' (CylinderQuotient.cylinderDiagonalQuotientMap ''
         (univ ×ˢ Icc (-L) L))) := by
   let f : SphereAntipodalQuotient → M :=
-    d ∘ CylinderDiagonalQuotient.projectiveSlice
+    d ∘ projectiveSlice
   have hf : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f :=
-    (diffeomorph_isSmoothEmbedding d).comp
-      CylinderDiagonalQuotient.isSmoothEmbedding_projectiveSlice (by simp)
+    (Topology.Manifold.diffeomorph_isSmoothEmbedding d).comp
+      isSmoothEmbedding_projectiveSlice (by simp)
   have hfproj (z : SphereTwo) : f (SphereAntipodalQuotient.proj z) =
-      d (Geometry.cylinderDiagonalQuotientMap (z, 0)) := by
-    exact congrArg d (CylinderDiagonalQuotient.projectiveSlice_proj z)
-  have hfrange : range f = d '' (Geometry.cylinderDiagonalQuotientMap ''
+      d (CylinderQuotient.cylinderDiagonalQuotientMap (z, 0)) := by
+    exact congrArg d (projectiveSlice_proj z)
+  have hfrange : range f = d '' (CylinderQuotient.cylinderDiagonalQuotientMap ''
       (univ ×ˢ ({0} : Set ℝ))) := by
     ext y
     constructor
     · rintro ⟨z, rfl⟩
       obtain ⟨w, rfl⟩ := SphereAntipodalQuotient.surjective_proj z
-      exact ⟨Geometry.cylinderDiagonalQuotientMap (w, 0),
+      exact ⟨CylinderQuotient.cylinderDiagonalQuotientMap (w, 0),
         ⟨(w, 0), ⟨mem_univ _, rfl⟩, rfl⟩, (hfproj w).symm⟩
     · rintro ⟨z, ⟨⟨w, s⟩, ⟨_, hs⟩, rfl⟩, rfl⟩
       have hs0 : s = 0 := hs
       subst s
       exact ⟨SphereAntipodalQuotient.proj w, hfproj w⟩
-  have hslab : d '' (Geometry.cylinderDiagonalQuotientMap ''
+  have hslab : d '' (CylinderQuotient.cylinderDiagonalQuotientMap ''
       (univ ×ˢ ({0} : Set ℝ))) ⊆
-      d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) := by
+      d '' (CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) := by
     apply image_mono
     apply image_mono
     intro z hz
@@ -74,13 +80,13 @@ theorem exists_projective_slice_diagonal_image
     exact image_mono hslab
 
 theorem not_diagonal_slab_image_subset_partialDiffeomorph_target
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), 𝓡 3⟯ M)
+    (d : CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), 𝓡 3⟯ M)
     (Phi : PartialDiffeomorph (𝓡 3) (𝓡 3) M N ∞)
     {L : ℝ} (hL : 0 ≤ L)
-    (hsource : d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ⊆
+    (hsource : d '' (CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ⊆
       Phi.source)
     (chart : PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeSpace N ∞) :
-    ¬ Phi '' (d '' (Geometry.cylinderDiagonalQuotientMap ''
+    ¬ Phi '' (d '' (CylinderQuotient.cylinderDiagonalQuotientMap ''
       (univ ×ˢ Icc (-L) L))) ⊆ chart.target := by
   obtain ⟨e, he, _, _, hsub⟩ := exists_projective_slice_diagonal_image d Phi hL hsource
   intro hchart
@@ -88,14 +94,14 @@ theorem not_diagonal_slab_image_subset_partialDiffeomorph_target
     (hsub.trans hchart)
 
 theorem not_diagonal_slab_image_subset_partialDiffeomorph_image
-    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), 𝓡 3⟯ M)
+    (d : CylinderQuotient.CylinderDiagonalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), 𝓡 3⟯ M)
     (Phi : PartialDiffeomorph (𝓡 3) (𝓡 3) M N ∞)
     {L : ℝ} (hL : 0 ≤ L)
-    (hsource : d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ⊆
+    (hsource : d '' (CylinderQuotient.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ⊆
       Phi.source)
     (chart : PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeSpace N ∞)
     {A : Set ThreeSpace} (hA : A ⊆ chart.source) :
-    ¬ Phi '' (d '' (Geometry.cylinderDiagonalQuotientMap ''
+    ¬ Phi '' (d '' (CylinderQuotient.cylinderDiagonalQuotientMap ''
       (univ ×ˢ Icc (-L) L))) ⊆ chart '' A := by
   intro hsub
   apply not_diagonal_slab_image_subset_partialDiffeomorph_target d Phi hL hsource chart
@@ -103,6 +109,6 @@ theorem not_diagonal_slab_image_subset_partialDiffeomorph_image
   rintro y ⟨z, hz, rfl⟩
   exact chart.map_source (hA hz)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 end

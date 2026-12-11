@@ -1,6 +1,34 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionDepthStep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
+public import DifferentialGeometry.Geometry.Metric.PullbackScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionCompatibleFlows
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.ReducedAction
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Topology.LocallyConstant.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
+public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+public import DifferentialGeometry.Geometry.Metric.Noncollapsing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionBackwardStep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryHorizonExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAt
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
+
+public section
 
 set_option autoImplicit false
 
@@ -10,7 +38,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature (metricScalarAt)
 open scoped NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
@@ -55,10 +83,10 @@ theorem scalar_le_two_mul_along_backward_traces_of_scalar_le_on_ball
 private theorem scalar_le_on_ball_extendHorizon_of_final_slab
     (H : RetainedCoreHistory.{u}) {t : ℝ} (hT : H.horizon ≤ t)
     (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-    (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (y : (H.stage (Fin.last H.eventCount)).Carrier) {ρ M : ℝ}
-    (hball : ∀ z ∈ riemannianBallOf (S.flow.base.metric t) y ρ, S.flow.scalar t z ≤ M)
+    (hball : ∀ z ∈ riemannianBallOf (S.flow.metric t) y ρ, S.flow.scalar t z ≤ M)
     (tt : Icc (0 : ℝ) (H.extendHorizon t hT S hS).toHistory.horizon) (htt : (tt : ℝ) = t)
     (k : Fin (H.eventCount + 1)) (hk : k = Fin.last H.eventCount)
     (y' : ((H.extendHorizon t hT S hS).toHistory.stage k).Carrier) (hy : HEq y' y) :
@@ -69,22 +97,22 @@ private theorem scalar_le_on_ball_extendHorizon_of_final_slab
   rw [H.stageMetric_extendHorizon_last hT S hS S.lt, htt]
   exact hball
 
-theorem exists_scalar_le_along_backward_traces_of_final_slab_window
+theorem exists_scalar_le_along_backward_traces_of_slab_window
     (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) :
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) :
     ∃ εcone : ℝ, 0 < εcone ∧ ∀ ε : ℝ, ε ≤ εcone → ∀ A : ℝ, 0 < A →
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧
       ∀ (H : RetainedCoreHistory.{u})
         (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
         (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-        (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
           H.initialMetric (Fin.last H.eventCount))
         (y : (H.stage (Fin.last H.eventCount)).Carrier) (q ρ : ℝ),
         1 ≤ q → Λ * q < S.flow.scalar t y →
         H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t y →
         (∀ x, q < S.flow.scalar t x →
-          ∃ W : Perelman.CanonicalNeighborhood.FiniteHorn.SpatialCanonicalWitness
-              (S.flow.base.metric t) ε C1 C2 x,
+          ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+              (S.flow.metric t) ε C1 C2 x,
             W.capTubeHasNeckChart ε) →
         H.EventSlabsDerivative Ctime q (Fin.last H.eventCount) →
         (S.restrictIncoming le_rfl S.lt le_rfl).DerivativeBoundBefore Ctime q t →
@@ -119,7 +147,7 @@ theorem exists_scalar_le_along_backward_traces_of_final_slab_window
               ((H.extendHorizon t hT S hS).toHistory.activeStage_mono hvt)) ≤
             2 * (Q * S.flow.scalar t y) := by
   obtain ⟨εcone, hεcone, hbound⟩ :=
-    exists_scalar_bound_at_distance_of_final_slab_window.{u} κ C1 C2 hκ Ctime Cgrad hphi
+    exists_scalar_bound_at_distance_of_slab_window.{u} κ C1 C2 hκ Ctime Cgrad hphi
   refine ⟨εcone, hεcone, fun ε hε A hA => ?_⟩
   obtain ⟨Q, Λ, hQ1, hΛ1, hQ⟩ := hbound ε hε A hA
   refine ⟨Q, Λ, hQ1, hΛ1, ?_⟩
@@ -147,4 +175,4 @@ theorem exists_scalar_le_along_backward_traces_of_final_slab_window
     rw [htt]
     exact hfinal
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

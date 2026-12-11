@@ -1,17 +1,38 @@
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Data.Finsupp.Basic
-import Mathlib.Algebra.Group.Prod
-import Mathlib.Algebra.Group.TypeTags.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Pi
-import Mathlib.LinearAlgebra.TensorProduct.Prod
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.LinearAlgebra.Finsupp.Defs
-import Mathlib.RingTheory.Finiteness.Basic
+module
+
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Pi
+public import Mathlib.LinearAlgebra.TensorProduct.Prod
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.LinearAlgebra.Finsupp.Defs
+public import Mathlib.RingTheory.Finiteness.Basic
+
+@[expose] public section
 
 open scoped TensorProduct
 
 noncomputable section
+
+theorem LinearMap.injective_of_surjective_zsmul_of_injective_zsmul
+    {A B : Type*} [AddCommGroup A] [Module ℤ A] [AddCommGroup B] [Module ℤ B]
+    (f : A →ₗ[ℤ] B) {z : A} {c : B} (hz : f z = c)
+    (hgen : Function.Surjective fun k : ℤ => k • z)
+    (htors : Function.Injective fun k : ℤ => k • c) : Function.Injective f := by
+  intro x y hxy
+  obtain ⟨p, rfl⟩ := hgen x
+  obtain ⟨q, rfl⟩ := hgen y
+  have hpq : (p - q) • c = 0 := by
+    simp only [map_zsmul, hz] at hxy
+    rw [sub_zsmul]
+    simpa only [sub_eq_add_neg] using (sub_eq_zero.mpr hxy : p • c - q • c = 0)
+  have hpq' : p = q := by
+    have h0 : (p - q) • c = (0 : ℤ) • c := by simpa using hpq
+    exact sub_eq_zero.mp (htors h0)
+  rw [hpq']
 
 namespace DifferentialGeometry.Algebra.Module
 

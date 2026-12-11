@@ -1,12 +1,16 @@
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
 
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+
+@[expose] public section
 
 noncomputable section
 
@@ -71,7 +75,7 @@ theorem hasDerivAt_rescale_time (q Q s τ v : ℝ) :
     HasDerivAt (fun v => q * (s + v / Q - τ)) (q / Q) v := by
   have hd : HasDerivAt (fun v : ℝ => s + v / Q - τ) (1 / Q) v := by
     convert ((hasDerivAt_id v).div_const Q).const_add s |>.sub_const τ using 1
-    all_goals rfl
+    rfl
   simpa only [mul_one_div] using hd.const_mul q
 
 theorem deriv_rescale_time (q Q s τ v : ℝ) :
@@ -95,8 +99,6 @@ theorem iteratedDeriv_rescale_time (q Q s τ v : ℝ) {k : ℕ} (hk : 2 ≤ k) :
   simp_rw [funext (deriv_rescale_time _ _ _ _)]
   simp [iteratedDeriv_const]
 
-
-
 def clippedAffineTime (s τ q Q v : ℝ) : ℝ :=
   τ + max (-1) (min (q * (s + v / Q - τ)) 0) / q
 
@@ -110,7 +112,7 @@ private theorem abs_clip_sub_le {u v : ℝ} (hv : v ∈ Icc (-1 : ℝ) 0) :
   · by_cases hu : 0 ≤ u
     · rw [min_eq_right hu, max_eq_right (by norm_num), zero_sub, abs_neg,
         abs_of_nonneg hu]
-      have h := le_abs_self (u - v)
+      have := le_abs_self (u - v)
       linarith [hv.2]
     · rw [min_eq_left (le_of_not_ge hu), max_eq_right (le_of_not_ge hl),
         sub_self, abs_zero]
@@ -122,7 +124,7 @@ theorem clippedAffineTime_mem_source {s τ q Q v : ℝ} (hq : 0 < q) :
   have hhi : max (-1 : ℝ) (min (q * (s + v / Q - τ)) 0) ≤ 0 :=
     max_le (by norm_num) (min_le_right _ _)
   have hl := div_le_div_of_nonneg_right hlo hq.le
-  have hh := div_nonpos_of_nonpos_of_nonneg hhi hq.le
+  have := div_nonpos_of_nonpos_of_nonneg hhi hq.le
   simp only [neg_div, one_div] at hl
   constructor <;> dsimp [clippedAffineTime] <;> linarith
 
@@ -164,7 +166,6 @@ theorem tendstoUniformlyOn_clippedAffineTime {ι : Type*} {l : Filter ι}
   rw [Real.dist_eq, abs_sub_comm]
   exact (abs_clippedAffineTime_sub_le (hqpos i) hv).trans_lt hi
 
-
 theorem tendstoUniformlyOn_comp_clippedAffineTime
     {ι X Y : Type*} {l : Filter ι} [PseudoMetricSpace X] [PseudoMetricSpace Y]
     {q τ : ι → ℝ} {Q s a b : ℝ} (hq : Tendsto q l (𝓝 Q))
@@ -187,6 +188,5 @@ theorem tendstoUniformlyOn_comp_clippedAffineTime
     (clippedAffineTime s (τ i) (q i) Q p.1, p.2)
     ⟨hi (clippedAffineTime_mem_source (hqpos i)), hp.2⟩
   simpa only [Prod.dist_eq, dist_self, max_eq_left (dist_nonneg)] using ht p.1 hp.1
-
 
 end Real

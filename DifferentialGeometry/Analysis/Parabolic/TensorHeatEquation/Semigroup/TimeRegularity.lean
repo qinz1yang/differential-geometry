@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Equation
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Equation
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,11 +24,9 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -33,20 +35,20 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 def tensorHeatSemigroupHsExt
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ t : ℝ) :
-    TensorHs (I := I) (M := M) g r s σ →L[ℝ]
-      TensorHs (I := I) (M := M) g r s σ :=
+    Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ →L[ℝ]
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ :=
   if h : 0 < t then
     tensorHeatSemigroupHs (I := I) (M := M)
       (g := g) (r := r) (s := s) h (a := σ) (b := σ)
   else
-    ContinuousLinearMap.id ℝ (TensorHs (I := I) (M := M) g r s σ)
+    ContinuousLinearMap.id ℝ (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem tensorHeatSemigroupHsExt_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ) :
     tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ 0 =
       ContinuousLinearMap.id ℝ
-        (TensorHs (I := I) (M := M) g r s σ) := by
+        (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ) := by
   unfold tensorHeatSemigroupHsExt
   simp
 
@@ -64,7 +66,7 @@ theorem tensorHeatSemigroupHsExt_of_nonpos
     {g : SmoothRiemannianMetric I M} {r s : ℕ} {σ t : ℝ} (ht : t ≤ 0) :
     tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ t =
       ContinuousLinearMap.id ℝ
-        (TensorHs (I := I) (M := M) g r s σ) := by
+        (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ) := by
   unfold tensorHeatSemigroupHsExt
   simp [not_lt.mpr ht]
 
@@ -98,7 +100,7 @@ theorem tensorHeatSemigroupHsExt_opNorm_le_one
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHeatSemigroupHsExt_coeff
     {g : SmoothRiemannianMetric I M} {r s : ℕ} {σ t : ℝ} (ht : 0 ≤ t)
-    (T : TensorHs (I := I) (M := M) g r s σ)
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     (tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ t T).coeff i =
       Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
@@ -114,65 +116,53 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHsInclusion_tensorHeatSemigroupHsExt
     {g : SmoothRiemannianMetric I M} {r s : ℕ} {τ σ t : ℝ}
     (hτσ : τ ≤ σ) (ht : 0 ≤ t)
-    (T : TensorHs (I := I) (M := M) g r s σ) :
-    tensorHsInclusion (I := I) (M := M)
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ) :
+    Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
         (g := g) (r := r) (s := s) hτσ
         (tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ t T) =
       tensorHeatSemigroupHsExt (I := I) (M := M) g r s τ t
-        (tensorHsInclusion (I := I) (M := M)
+        (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
           (g := g) (r := r) (s := s) hτσ T) := by
-  apply TensorHs.ext
+  apply Spectral.Tensor.SobolevScale.TensorHs.ext
   funext i
-  rw [tensorHsInclusion_coeff_apply,
+  rw [Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply,
     tensorHeatSemigroupHsExt_coeff (I := I) (M := M) ht,
     tensorHeatSemigroupHsExt_coeff (I := I) (M := M) ht,
-    tensorHsInclusion_coeff_apply]
+    Spectral.Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHeatSemigroupHsExt_eq_abstractSpectralSemigroup
     {g : SmoothRiemannianMetric I M} {r s : ℕ} {σ t : ℝ} (ht : 0 ≤ t) :
     tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ t =
       abstractSpectralSemigroup
-        (tensorHsHilbertBasis (I := I) (M := M)
+        (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (I := I) (M := M)
           (g := g) (r := r) (s := s) σ)
         (fun i => tensor_lambda_nonneg (I := I) (M := M) i) t := by
+  have hcancel (w a x y : ℝ) (hw : 0 < w)
+      (h : Real.sqrt w * y = a * (Real.sqrt w * x)) : a * x = y :=
+    mul_left_cancel₀ (Real.sqrt_pos.mpr hw).ne'
+      ((mul_left_comm (Real.sqrt w) a x).trans h.symm)
   apply ContinuousLinearMap.ext
   intro T
-  apply TensorHs.ext
+  apply Spectral.Tensor.SobolevScale.TensorHs.ext
   funext i
-  set b := tensorHsHilbertBasis (I := I) (M := M)
-    (g := g) (r := r) (s := s) σ with hb
-  have habs := abstractSpectralSemigroup_repr_apply b
-    (fun i => tensor_lambda_nonneg (I := I) (M := M) i) ht T i
-  rw [hb, tensorHsHilbertBasis_repr_apply_apply,
-    tensorHsHilbertBasis_repr_apply_apply] at habs
-  have hsqrt_ne : Real.sqrt
-      (tensorSobolevWeight (I := I) (M := M) i σ) ≠ 0 :=
-    (Real.sqrt_pos.mpr
-      (tensorSobolevWeight_pos (I := I) (M := M) i σ)).ne'
-  apply mul_left_cancel₀ hsqrt_ne
   rw [tensorHeatSemigroupHsExt_coeff (I := I) (M := M) ht]
-  rw [heatCoeff_def] at habs
-  calc
-    Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-          (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-            T.coeff i) =
-        Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-          (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-            T.coeff i) := by ring
-    _ = Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-          (abstractSpectralSemigroup b
-            (fun i => tensor_lambda_nonneg (I := I) (M := M) i) t T).coeff i :=
-      habs.symm
+  refine hcancel (Spectral.Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) _ _ _
+    (Spectral.Tensor.SobolevScale.tensorSobolevWeight_pos (I := I) (M := M) i σ) ?_
+  simpa only [Spectral.Tensor.SobolevScale.Embedding.tensorHsHilbertBasis_repr_apply_apply, heatCoeff_def] using
+    (abstractSpectralSemigroup_repr_apply
+      (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (I := I) (M := M)
+        (g := g) (r := r) (s := s) σ)
+      (fun i => tensor_lambda_nonneg (I := I) (M := M) i) ht T i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHeatSemigroupHsExt_continuousOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ)
-    (T : TensorHs (I := I) (M := M) g r s σ) :
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ) :
     ContinuousOn (fun t : ℝ =>
       tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ t T)
       (Set.Ici 0) := by
-  set b := tensorHsHilbertBasis (I := I) (M := M)
+  set b := Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (I := I) (M := M)
     (g := g) (r := r) (s := s) σ
   refine (abstractSpectralSemigroup_continuousOn b
     (fun i => tensor_lambda_nonneg (I := I) (M := M) i) T).congr ?_
@@ -184,16 +174,16 @@ theorem tensorHeatSemigroupHsExt_continuousOn
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasDerivAt_tensorHeatSemigroupHsExt_eq_tensorScaleLaplacian
     (g : SmoothRiemannianMetric I M) (r s : ℕ) {σ t : ℝ} (ht : 0 < t)
-    (T : TensorHs (I := I) (M := M) g r s σ) :
+    (T : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ) :
     HasDerivAt
       (fun u : ℝ =>
         tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ u T)
       (tensorScaleLaplacian (I := I) (M := M) σ
         (tensorHeatSemigroupHs (I := I) (M := M)
           (g := g) (r := r) (s := s) ht (a := σ) (b := σ + 2) T)) t := by
-  set b := tensorHsHilbertBasis (I := I) (M := M)
+  set b := Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsHilbertBasis (I := I) (M := M)
     (g := g) (r := r) (s := s) σ with hb
-  have habs := abstractSpectralSemigroup_hasDerivAt b
+  have habs := Spectral.Intrinsic.HeatSemigroup.abstractSpectralSemigroup_hasDerivAt b
     (fun i => tensor_lambda_nonneg (I := I) (M := M) i) ht T
   have heq : (fun u : ℝ =>
       tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ u T) =ᶠ[𝓝 t]
@@ -208,40 +198,17 @@ theorem hasDerivAt_tensorHeatSemigroupHsExt_eq_tensorScaleLaplacian
   apply b.repr.injective
   apply lp.ext
   funext i
-  rw [abstractSpectralSemigroupDeriv_repr_apply b
+  rw [Spectral.Intrinsic.HeatSemigroup.abstractSpectralSemigroupDeriv_repr_apply b
       (fun i => tensor_lambda_nonneg (I := I) (M := M) i) ht,
-    hb, tensorHsHilbertBasis_repr_apply_apply,
-    tensorHsHilbertBasis_repr_apply_apply,
+    hb, Spectral.Tensor.SobolevScale.Embedding.tensorHsHilbertBasis_repr_apply_apply,
+    Spectral.Tensor.SobolevScale.Embedding.tensorHsHilbertBasis_repr_apply_apply,
     tensorScaleLaplacian_coeff, tensorHeatSemigroupHs_coeff,
-    heatDerivCoeff_def]
+    Spectral.Intrinsic.HeatSemigroup.heatDerivCoeff_def]
   ring
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem deriv_tensorHeatSemigroupHsExt_eq_tensorScaleLaplacian
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) {σ t : ℝ} (ht : 0 < t)
-    (T : TensorHs (I := I) (M := M) g r s σ) :
-    deriv (fun u : ℝ =>
-      tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ u T) t =
-      tensorScaleLaplacian (I := I) (M := M) σ
-        (tensorHeatSemigroupHs (I := I) (M := M)
-          (g := g) (r := r) (s := s) ht (a := σ) (b := σ + 2) T) :=
-  (hasDerivAt_tensorHeatSemigroupHsExt_eq_tensorScaleLaplacian
-    (I := I) (M := M) g r s ht T).deriv
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensorHeatSemigroupHsExt_differentiableOn
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ)
-    (T : TensorHs (I := I) (M := M) g r s σ) :
-    DifferentiableOn ℝ (fun t : ℝ =>
-      tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ t T)
-      (Set.Ioi 0) := by
-  intro t ht
-  exact (hasDerivAt_tensorHeatSemigroupHsExt_eq_tensorScaleLaplacian
-    (I := I) (M := M) g r s ht T).differentiableAt.differentiableWithinAt
 
 def tensorHsBoundedC0Semigroup
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ) :
-    BoundedC0Semigroup (TensorHs (I := I) (M := M) g r s σ) where
+    BoundedC0Semigroup (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s σ) where
   toFun := tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ
   apply_zero := tensorHeatSemigroupHsExt_zero (I := I) (M := M) g r s σ
   apply_add := fun _ _ ht hu =>

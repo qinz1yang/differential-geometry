@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Measure.ChartVolume
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.ChartVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set MeasureTheory TopologicalSpace
 open scoped Manifold Topology ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Measure
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Chart
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -33,8 +37,8 @@ private theorem modelHaar_snd_fiber_eq_zero (c : ℝ) :
 theorem riemannianVolumeMeasure_snd_fiber_eq_zero
     [T2Space M] (U : Opens (M × ℝ)) [SigmaCompactSpace U]
     (g : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) U) (c : ℝ) :
-    riemannianVolumeMeasure (I.prod 𝓘(ℝ)) U g {x | x.val.2 = c} = 0 := by
-  apply riemannianVolumeMeasure_eq_zero_of_chart_preimages g
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I.prod 𝓘(ℝ)) U g {x | x.val.2 = c} = 0 := by
+  apply Analysis.Integration.Chart.Measure.riemannianVolumeMeasure_eq_zero_of_chart_preimages g
     ((isClosed_eq (continuous_snd.comp continuous_subtype_val) continuous_const).measurableSet)
   intro α
   apply measure_mono_null _ (modelHaar_snd_fiber_eq_zero (E := E) c)

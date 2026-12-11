@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
+
+public section
 
 open Set
 
@@ -26,7 +30,7 @@ theorem derivedNeighborhood_simplex_space_eq_of_card_le_three
     obtain ⟨t, ht, hxt⟩ := mem_iUnion₂.mp hx
     by_cases hts : t = s
     · exact Or.inl (Or.inl (hts ▸ hxt))
-    · have hlt := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨ht.2, hts⟩)
+    · have := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨ht.2, hts⟩)
       have hpos := Finset.card_pos.mpr ht.1
       have hc : t.card = 1 ∨ t.card = 2 := by omega
       rcases hc with hc | hc
@@ -101,7 +105,7 @@ private theorem isPLBall_triangle_cells
         (f : Finset E) (hf : f ∈ arms) (hne : e ≠ f) :
         ¬e ⊆ f ∧ ¬f ⊆ e := by
       have hec := (hedges e (harme e he)).2
-      have hfc := (hedges f (harme f hf)).2
+      have := (hedges f (harme f hf)).2
       exact ⟨fun h => hne (Finset.eq_of_subset_of_card_le h (by omega)),
         fun h => hne (Finset.eq_of_subset_of_card_le h (by omega)).symm⟩
     have hattach : IsPLBall 2 (C {v} ∩ (C s ∪ ⋃ e ∈ arms, C e)) :=

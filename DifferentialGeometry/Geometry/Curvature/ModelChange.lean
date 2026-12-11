@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Metric.ModelChange
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Metric.ModelChange
+public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+
+public section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -17,9 +22,9 @@ omit [SigmaCompactSpace M] in
 theorem metricScalarAt_transContinuousLinearEquiv
     (g : SmoothRiemannianMetric I M) (e : E ≃L[ℝ] F) (x : M) :
     metricScalarAt (g.transContinuousLinearEquiv e) x = metricScalarAt g x := by
-  change metricScalarAt (Diffeomorph.pullbackMetricCross g
+  change metricScalarAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g
     (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm) x = _
-  rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric]
   exact metricScalarAt_localPull g
     (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm
     (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm.isLocalDiffeomorph x

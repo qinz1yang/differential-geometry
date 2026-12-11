@@ -3,10 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Morse.CriticalFinite
-import Mathlib.Geometry.Manifold.SmoothApprox
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Order.Interval.Set.Infinite
+module
+
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Order.Interval.Set.Infinite
+public import DifferentialGeometry.Topology.Morse.CriticalFinite
+
+public section
 
 open Set Filter Function
 open scoped Manifold ContDiff Topology
@@ -87,7 +91,7 @@ theorem isCompact_criticalPoints_inter {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {K : Set M} (hK : IsCompact K)
     (hKI : ∀ x ∈ K, I.IsInteriorPoint x) :
     IsCompact {x : M | x ∈ K ∧ IsCriticalPointAt I f x} := by
-  apply hK.of_isClosed_subset _ (fun _ hx => hx.1)
+  apply hK.of_isClosed_subset _ (fun _ hx => by exact hx.1)
   rw [← isOpen_compl_iff]
   apply isOpen_iff_mem_nhds.mpr
   intro x hx

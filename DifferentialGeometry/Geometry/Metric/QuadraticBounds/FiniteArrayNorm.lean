@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Norm
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.QuadraticBounds
+
 
 open scoped BigOperators
 
@@ -17,7 +21,7 @@ theorem sum_delta_erase_slot_eq [DecidableEq Idx] {s : ℕ}
     (I0 : Fin s → Idx) (b : Fin s) (G : (Fin s → Idx) → Real) :
     (∑ J0 : Fin s → Idx,
         (∏ a ∈ (Finset.univ : Finset (Fin s)).erase b,
-            identityInvMetric (Idx := Idx) (I0 a) (J0 a)) * G J0) =
+            TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (I0 a) (J0 a)) * G J0) =
       ∑ e : Idx, G (Function.update I0 b e) := by
   classical
   have hinj : Function.Injective (fun e : Idx => Function.update I0 b e) := by
@@ -29,15 +33,15 @@ theorem sum_delta_erase_slot_eq [DecidableEq Idx] {s : ℕ}
         ∑ J0 ∈ (Finset.univ : Finset Idx).image
             (fun e : Idx => Function.update I0 b e),
           (∏ a ∈ (Finset.univ : Finset (Fin s)).erase b,
-              identityInvMetric (Idx := Idx) (I0 a) (J0 a)) * G J0 := by
+              TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (I0 a) (J0 a)) * G J0 := by
     rw [Finset.sum_image (fun a _ b _ h => hinj h)]
     refine Finset.sum_congr rfl fun e _ => ?_
     have hprod :
         (∏ a ∈ (Finset.univ : Finset (Fin s)).erase b,
-            identityInvMetric (Idx := Idx) (I0 a) (Function.update I0 b e a)) = 1 := by
+            TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (I0 a) (Function.update I0 b e a)) = 1 := by
       refine Finset.prod_eq_one fun a ha => ?_
       rw [Function.update_of_ne (Finset.ne_of_mem_erase ha)]
-      rw [identityInvMetric_apply_self]
+      rw [TensorInner.Tensor0S.Coordinates.identityInvMetric_apply_self]
     rw [hprod, one_mul]
   rw [himg]
   refine (Finset.sum_subset (Finset.subset_univ _) ?_).symm
@@ -57,8 +61,7 @@ theorem sum_delta_erase_slot_eq [DecidableEq Idx] {s : ℕ}
   obtain ⟨a, hab, hdis⟩ := hsome
   refine mul_eq_zero_of_left ?_ _
   refine Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hab, Finset.mem_univ a⟩) ?_
-  rw [identityInvMetric, diagonalInvMetric_eq_zero_of_ne hdis]
-
+  rw [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne hdis]
 
 private def slotUpdateEquiv {s : ℕ}
     (b : Fin s) : ((Fin s → Idx) × Idx) ≃ ((Fin s → Idx) × Idx) where
@@ -76,10 +79,10 @@ private def slotUpdateEquiv {s : ℕ}
 theorem covariantEndomorphismActionArray_pairing_self_adjoint {s : ℕ}
     (ric : Idx → Idx → Real) (cA cB : (Fin s → Idx) → Real)
     (hric : ∀ i j, ric i j = ric j i) :
-    (∑ I0 : Fin s → Idx, covariantEndomorphismActionArray ric cA I0 * cB I0) =
-      ∑ I0 : Fin s → Idx, cA I0 * covariantEndomorphismActionArray ric cB I0 := by
+    (∑ I0 : Fin s → Idx, TensorInner.FiberMetric.covariantEndomorphismActionArray ric cA I0 * cB I0) =
+      ∑ I0 : Fin s → Idx, cA I0 * TensorInner.FiberMetric.covariantEndomorphismActionArray ric cB I0 := by
   classical
-  unfold covariantEndomorphismActionArray
+  unfold TensorInner.FiberMetric.covariantEndomorphismActionArray
   simp_rw [Finset.sum_mul, Finset.mul_sum]
   rw [Finset.sum_comm]
   conv_rhs => rw [Finset.sum_comm]
@@ -125,11 +128,11 @@ theorem covariantEndomorphismActionArray_pairing_self_adjoint {s : ℕ}
 theorem metricVariationContract_eq_coordContract {s : ℕ}
     (gInv ric : Idx → Idx → Real)
     (cA cB : (Fin s → Idx) → Real) :
-    metricVariationContract gInv ric cA cB =
-      2 * coordContract gInv cA
-        (covariantEndomorphismActionArray (fun i e => ∑ q : Idx, gInv e q * ric i q) cB) := by
+    TensorInner.FiberMetric.metricVariationContract gInv ric cA cB =
+      2 * TensorInner.FiberMetric.coordContract gInv cA
+        (TensorInner.FiberMetric.covariantEndomorphismActionArray (fun i e => ∑ q : Idx, gInv e q * ric i q) cB) := by
   classical
-  unfold metricVariationContract coordContract covariantEndomorphismActionArray
+  unfold TensorInner.FiberMetric.metricVariationContract TensorInner.FiberMetric.coordContract TensorInner.FiberMetric.covariantEndomorphismActionArray
   congr 1
   have hslot (I0 : Fin s → Idx) (b : Fin s) :
       (∑ J0 : Fin s → Idx,
@@ -243,10 +246,10 @@ theorem metricVariationContract_symm {s : ℕ}
     (cA cB : (Fin s → Idx) → Real)
     (hgInv : ∀ i j, gInv i j = gInv j i)
     (hric : ∀ i j, ric i j = ric j i) :
-    metricVariationContract gInv ric cA cB =
-      metricVariationContract gInv ric cB cA := by
+    TensorInner.FiberMetric.metricVariationContract gInv ric cA cB =
+      TensorInner.FiberMetric.metricVariationContract gInv ric cB cA := by
   classical
-  unfold metricVariationContract
+  unfold TensorInner.FiberMetric.metricVariationContract
   congr 1
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun I0 _ => ?_
@@ -283,61 +286,59 @@ theorem metricVariationContract_symm {s : ℕ}
   rw [hcoeff]
   ring
 
-
-
 theorem metricVariationContract_identityInvMetric [DecidableEq Idx] {s : ℕ}
     (ric : Idx → Idx → Real) (cA cB : (Fin s → Idx) → Real) :
-    metricVariationContract (identityInvMetric (Idx := Idx)) ric cA cB =
-      2 * ∑ I0 : Fin s → Idx, cA I0 * covariantEndomorphismActionArray ric cB I0 := by
+    TensorInner.FiberMetric.metricVariationContract (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) ric cA cB =
+      2 * ∑ I0 : Fin s → Idx, cA I0 * TensorInner.FiberMetric.covariantEndomorphismActionArray ric cB I0 := by
   classical
-  unfold metricVariationContract covariantEndomorphismActionArray
+  unfold TensorInner.FiberMetric.metricVariationContract TensorInner.FiberMetric.covariantEndomorphismActionArray
   congr 1
   refine Finset.sum_congr rfl fun I0 _ => ?_
   have hric : ∀ (J0 : Fin s → Idx) (b : Fin s),
       (∑ p : Idx, ∑ q : Idx,
-          identityInvMetric (Idx := Idx) (I0 b) p *
-            identityInvMetric (Idx := Idx) (J0 b) q * ric p q) =
+          TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (I0 b) p *
+            TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (J0 b) q * ric p q) =
         ric (I0 b) (J0 b) := by
     intro J0 b
     rw [Finset.sum_eq_single (I0 b)]
     · rw [Finset.sum_eq_single (J0 b)]
-      · rw [identityInvMetric_apply_self, identityInvMetric_apply_self]; ring
+      · rw [TensorInner.Tensor0S.Coordinates.identityInvMetric_apply_self, TensorInner.Tensor0S.Coordinates.identityInvMetric_apply_self]; ring
       · intro q _ hq
-        rw [show identityInvMetric (Idx := Idx) (J0 b) q = 0 from
-          diagonalInvMetric_eq_zero_of_ne (fun h => hq h.symm)]
+        rw [show TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (J0 b) q = 0 from
+          TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne (fun h => hq h.symm)]
         ring
       · intro h; exact absurd (Finset.mem_univ (J0 b)) h
     · intro p _ hp
       refine Finset.sum_eq_zero fun q _ => ?_
-      rw [show identityInvMetric (Idx := Idx) (I0 b) p = 0 from
-        diagonalInvMetric_eq_zero_of_ne (fun h => hp h.symm)]
+      rw [show TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (I0 b) p = 0 from
+        TensorInner.Tensor0S.Coordinates.diagonalInvMetric_eq_zero_of_ne (fun h => hp h.symm)]
       ring
     · intro h; exact absurd (Finset.mem_univ (I0 b)) h
   have hstep1 :
       (∑ J0 : Fin s → Idx,
           (∑ b : Fin s,
               (∏ a ∈ (Finset.univ : Finset (Fin s)).erase b,
-                  identityInvMetric (Idx := Idx) (I0 a) (J0 a)) *
+                  TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (I0 a) (J0 a)) *
                 (∑ p : Idx, ∑ q : Idx,
-                  identityInvMetric (Idx := Idx) (I0 b) p *
-                    identityInvMetric (Idx := Idx) (J0 b) q * ric p q)) *
+                  TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (I0 b) p *
+                    TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (J0 b) q * ric p q)) *
             cA I0 * cB J0) =
         ∑ b : Fin s, ∑ J0 : Fin s → Idx,
           (∏ a ∈ (Finset.univ : Finset (Fin s)).erase b,
-              identityInvMetric (Idx := Idx) (I0 a) (J0 a)) *
+              TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (I0 a) (J0 a)) *
             (ric (I0 b) (J0 b) * cB J0) * cA I0 := by
     have hdist :
         (∑ J0 : Fin s → Idx,
             (∑ b : Fin s,
                 (∏ a ∈ (Finset.univ : Finset (Fin s)).erase b,
-                    identityInvMetric (Idx := Idx) (I0 a) (J0 a)) *
+                    TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (I0 a) (J0 a)) *
                   (∑ p : Idx, ∑ q : Idx,
-                    identityInvMetric (Idx := Idx) (I0 b) p *
-                      identityInvMetric (Idx := Idx) (J0 b) q * ric p q)) *
+                    TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (I0 b) p *
+                      TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (J0 b) q * ric p q)) *
               cA I0 * cB J0) =
           ∑ J0 : Fin s → Idx, ∑ b : Fin s,
             (∏ a ∈ (Finset.univ : Finset (Fin s)).erase b,
-                identityInvMetric (Idx := Idx) (I0 a) (J0 a)) *
+                TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (I0 a) (J0 a)) *
               (ric (I0 b) (J0 b) * cB J0) * cA I0 := by
       refine Finset.sum_congr rfl fun J0 _ => ?_
       rw [Finset.sum_mul, Finset.sum_mul]
@@ -351,12 +352,12 @@ theorem metricVariationContract_identityInvMetric [DecidableEq Idx] {s : ℕ}
   have hstep2 :
       (∑ J0 : Fin s → Idx,
           (∏ a ∈ (Finset.univ : Finset (Fin s)).erase b,
-              identityInvMetric (Idx := Idx) (I0 a) (J0 a)) *
+              TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (I0 a) (J0 a)) *
             (ric (I0 b) (J0 b) * cB J0) * cA I0) =
         cA I0 *
           ∑ J0 : Fin s → Idx,
             (∏ a ∈ (Finset.univ : Finset (Fin s)).erase b,
-                identityInvMetric (Idx := Idx) (I0 a) (J0 a)) *
+                TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) (I0 a) (J0 a)) *
               (ric (I0 b) (J0 b) * cB J0) := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun J0 _ => ?_
@@ -377,9 +378,9 @@ theorem hasDerivWithinAt_inner0S_of_metric_variation_orthonormal
     [IsManifold I (⊤ : WithTop ℕ∞) M]
     {s : Nat} {x : M} {u : Set Real} {t : Real}
     (g : Real -> SmoothRiemannianMetric I M)
-    (Q : Tensor0SSpace 2 I x)
-    (A B : Real -> Tensor0SSpace s I x)
-    (Adot Bdot : Tensor0SSpace s I x)
+    (Q : TensorField.Tensor0SSpace 2 I x)
+    (A B : Real -> TensorField.Tensor0SSpace s I x)
+    (Adot Bdot : TensorField.Tensor0SSpace s I x)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (horth : ∀ i j : Idx,
       (g t).inner x (basis i) (basis j) =
@@ -392,36 +393,36 @@ theorem hasDerivWithinAt_inner0S_of_metric_variation_orthonormal
     (hB : ∀ v : Fin s -> TangentSpace I x,
       HasDerivWithinAt (fun r : Real => B r v) (Bdot v) u t) :
     HasDerivWithinAt
-      (fun r : Real => inner0S (I := I) (g r) x s (A r) (B r))
+      (fun r : Real => TensorInner.FiberMetric.inner0S (I := I) (g r) x s (A r) (B r))
       (2 * ∑ slots : Fin s -> Idx,
-          tensor0SComponent (I := I) (A t) basis slots *
-            covariantEndomorphismActionArray
+          TensorInner.FiberMetric.tensor0SComponent (I := I) (A t) basis slots *
+            TensorInner.FiberMetric.covariantEndomorphismActionArray
               (fun i j => Q (fun a : Fin 2 =>
                 if a = 0 then basis i else basis j))
-              (fun slots' => tensor0SComponent (I := I) (B t) basis slots')
+              (fun slots' => TensorInner.FiberMetric.tensor0SComponent (I := I) (B t) basis slots')
               slots +
-        inner0S (I := I) (g t) x s Adot (B t) +
-        inner0S (I := I) (g t) x s (A t) Bdot)
+        TensorInner.FiberMetric.inner0S (I := I) (g t) x s Adot (B t) +
+        TensorInner.FiberMetric.inner0S (I := I) (g t) x s (A t) Bdot)
       u t := by
   classical
   let gInv : Real -> Idx -> Idx -> Real := fun r =>
-    basisInvMetric (I := I) (g r) x basis
+    TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (g r) x basis
   let ric : Idx -> Idx -> Real := fun i j =>
     Q (fun a : Fin 2 => if a = 0 then basis i else basis j)
   let gInvDt : Idx -> Idx -> Real := fun i j =>
     -(∑ p, ∑ q, gInv t i p * ((-2 : Real) * ric p q) * gInv t q j)
   let Adt : (Fin s -> Idx) -> Real := fun slots =>
-    tensor0SComponent (I := I) Adot basis slots
+    TensorInner.FiberMetric.tensor0SComponent (I := I) Adot basis slots
   let Bdt : (Fin s -> Idx) -> Real := fun slots =>
-    tensor0SComponent (I := I) Bdot basis slots
+    TensorInner.FiberMetric.tensor0SComponent (I := I) Bdot basis slots
   have hinvAll (r : Real) :
-      MetricInverseInBasis (I := I) (g r) x basis (gInv r) := by
-    simpa only [gInv] using basisInvMetric_isInverse (I := I) (g r) x basis
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) (g r) x basis (gInv r) := by
+    simpa only [gInv] using TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g r) x basis
   have hgInv (i j : Idx) :
       HasDerivWithinAt (fun r : Real => gInv r i j) (gInvDt i j) u t := by
     have hfull : HasDerivAt (fun r : Real => gInv r i j) (gInvDt i j) t := by
       simpa only [gInv, gInvDt, ric] using
-        (hasDerivAt_basisInvMetric (I := I) g (fun p q => (-2 : Real) * ric p q) basis
+        (TensorInner.FiberMetric.hasDerivAt_basisInvMetric (I := I) g (fun p q => (-2 : Real) * ric p q) basis
           (fun p q => by simpa only [ric] using hg (basis p) (basis q)) i j)
     exact hfull.hasDerivWithinAt
   have hflow (i j : Idx) :
@@ -433,7 +434,7 @@ theorem hasDerivWithinAt_inner0S_of_metric_variation_orthonormal
       refine Finset.sum_congr rfl fun p _ => ?_
       refine Finset.sum_congr rfl fun q _ => ?_
       simp only [gInv]
-      rw [basisInvMetric_symm (I := I) (g t) x basis q j]
+      rw [TensorInner.Cotangent.basisInvMetric_symm (I := I) (g t) x basis q j]
       ring
     have hfactor :
         (∑ p, ∑ q, (-2 : Real) *
@@ -445,16 +446,16 @@ theorem hasDerivWithinAt_inner0S_of_metric_variation_orthonormal
     simp only [gInvDt]
     rw [hterm, hfactor]
     ring
-  have hmain := hasDerivWithinAt_inner0S_of_metric_variation
+  have hmain := TensorInner.FiberMetric.hasDerivWithinAt_inner0S_of_metric_variation
     (I := I) g gInv gInvDt ric A B Adt Bdt Adot Bdot basis hinvAll hgInv
     (fun slots => hA (fun a => basis (slots a)))
     (fun slots => hB (fun a => basis (slots a)))
     (fun _ => rfl) (fun _ => rfl) hflow
-  have hinvId : MetricInverseInBasis (I := I) (g t) x basis
-      (identityInvMetric (Idx := Idx)) :=
-    metricInverseInBasis_identity_of_orthonormal (I := I) (g t) basis horth
-  have hgInvId : gInv t = identityInvMetric (Idx := Idx) :=
-    MetricInverseInBasis.unique (I := I) (g t) x basis _ _ (hinvAll t) hinvId
+  have hinvId : TensorInner.Cotangent.MetricInverseInBasis (I := I) (g t) x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx)) :=
+    TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) (g t) basis horth
+  have hgInvId : gInv t = TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx) :=
+    TensorInner.Cotangent.MetricInverseInBasis.unique (I := I) (g t) x basis _ _ (hinvAll t) hinvId
   rw [hgInvId, metricVariationContract_identityInvMetric] at hmain
   simpa only [ric, Adt, Bdt] using hmain
 
@@ -463,34 +464,34 @@ theorem abs_covariantEndomorphismActionArray_le {s : ℕ}
     (Rbnd : Real) (hRbnd_nonneg : (0 : Real) ≤ Rbnd)
     (hRbnd : ∀ p q : Idx, |ric p q| ≤ Rbnd)
     (I0 : Fin s → Idx) :
-    |covariantEndomorphismActionArray ric cB I0| ≤
+    |TensorInner.FiberMetric.covariantEndomorphismActionArray ric cB I0| ≤
       (s : Real) * (Fintype.card Idx : Real) * Rbnd *
-        Real.sqrt (compNormSqMulti cB) := by
+        Real.sqrt (TensorField.Coordinates.compNormSqMulti cB) := by
   classical
-  unfold covariantEndomorphismActionArray
+  unfold TensorInner.FiberMetric.covariantEndomorphismActionArray
   have hstep :
       |∑ b : Fin s, ∑ e : Idx, ric (I0 b) e * cB (Function.update I0 b e)| ≤
-        ∑ b : Fin s, ∑ e : Idx, Rbnd * Real.sqrt (compNormSqMulti cB) := by
+        ∑ b : Fin s, ∑ e : Idx, Rbnd * Real.sqrt (TensorField.Coordinates.compNormSqMulti cB) := by
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
     refine Finset.sum_le_sum fun b _ => ?_
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
     refine Finset.sum_le_sum fun e _ => ?_
     rw [abs_mul]
     exact mul_le_mul (hRbnd (I0 b) e)
-      (abs_le_sqrt_compNormSqMulti cB (Function.update I0 b e))
+      (TensorField.Coordinates.abs_le_sqrt_compNormSqMulti cB (Function.update I0 b e))
       (abs_nonneg _) hRbnd_nonneg
   refine le_trans hstep ?_
   rw [Finset.sum_const, Finset.sum_const, Finset.card_univ, Finset.card_univ,
     Fintype.card_fin, nsmul_eq_mul, nsmul_eq_mul]
   rw [show ((Fintype.card Idx : Real) *
-        (Rbnd * Real.sqrt (compNormSqMulti cB))) =
+        (Rbnd * Real.sqrt (TensorField.Coordinates.compNormSqMulti cB))) =
       (Fintype.card Idx : Real) * Rbnd *
-        Real.sqrt (compNormSqMulti cB) from by ring]
+        Real.sqrt (TensorField.Coordinates.compNormSqMulti cB) from by ring]
   rw [show ((s : Real) *
         ((Fintype.card Idx : Real) * Rbnd *
-          Real.sqrt (compNormSqMulti cB))) =
+          Real.sqrt (TensorField.Coordinates.compNormSqMulti cB))) =
       (s : Real) * (Fintype.card Idx : Real) * Rbnd *
-        Real.sqrt (compNormSqMulti cB) from by ring]
+        Real.sqrt (TensorField.Coordinates.compNormSqMulti cB) from by ring]
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.QuadraticBounds

@@ -1,27 +1,20 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.CutoffDiffQuot
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.CutoffDiffQuot
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
+
+public section
 
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
-open DifferentialGeometry.Analysis.Sobolev
 open scoped ENNReal NNReal Convolution Pointwise BigOperators
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 variable {d : ℕ} [NeZero d]
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin d)
-
-omit [NeZero d] in
-private lemma locallyIntegrable_continuous_mul
-    {η f : EuclN → ℝ} (hη : Continuous η)
-    (hf_localInt : LocallyIntegrable f (volume : Measure EuclN)) :
-    LocallyIntegrable (fun x => η x * f x) (volume : Measure EuclN) := by
-  rw [← locallyIntegrableOn_univ] at hf_localInt ⊢
-  have hcl : IsLocallyClosed (Set.univ : Set EuclN) :=
-    isClosed_univ.isLocallyClosed
-  exact LocallyIntegrableOn.continuousOn_mul hf_localInt hη.continuousOn hcl
 
 omit [NeZero d] in
 private lemma locallyIntegrable_of_restrict_univ
@@ -73,19 +66,19 @@ theorem hasWeakPartialDeriv_nirenbergTestFunction
     locallyIntegrable_diffQuot (d := d) k h hg_j_localInt'
   have h_F_localInt : LocallyIntegrable
       (fun y => (η y)^2 * diffQuot k h u y) (volume : Measure EuclN) :=
-    locallyIntegrable_continuous_mul (d := d) hη_sq_cont h_dq_u_localInt
+    MeasureTheory.locallyIntegrableOn_univ.1 (MeasureTheory.LocallyIntegrableOn.continuousOn_mul (MeasureTheory.locallyIntegrableOn_univ.mpr h_dq_u_localInt) hη_sq_cont.continuousOn isClosed_univ.isLocallyClosed)
   have h_F_localInt_restrict : LocallyIntegrable
       (fun y => (η y)^2 * diffQuot k h u y)
       ((volume : Measure EuclN).restrict Set.univ) :=
     locallyIntegrable_to_restrict_univ (d := d) h_F_localInt
   have h_term1_localInt : LocallyIntegrable
       (fun y => (η y)^2 * diffQuot k h g_j y) (volume : Measure EuclN) :=
-    locallyIntegrable_continuous_mul (d := d) hη_sq_cont h_dq_g_localInt
+    MeasureTheory.locallyIntegrableOn_univ.1 (MeasureTheory.LocallyIntegrableOn.continuousOn_mul (MeasureTheory.locallyIntegrableOn_univ.mpr h_dq_g_localInt) hη_sq_cont.continuousOn isClosed_univ.isLocallyClosed)
   have h_term2_localInt : LocallyIntegrable
       (fun y => 2 * η y * (fderiv ℝ η y) (EuclideanSpace.single j 1) *
           diffQuot k h u y)
       (volume : Measure EuclN) :=
-    locallyIntegrable_continuous_mul (d := d) h_2η_partial_cont h_dq_u_localInt
+    MeasureTheory.locallyIntegrableOn_univ.1 (MeasureTheory.LocallyIntegrableOn.continuousOn_mul (MeasureTheory.locallyIntegrableOn_univ.mpr h_dq_u_localInt) h_2η_partial_cont.continuousOn isClosed_univ.isLocallyClosed)
   have h_partial_localInt : LocallyIntegrable
       (fun y => (η y)^2 * diffQuot k h g_j y +
         2 * η y * (fderiv ℝ η y) (EuclideanSpace.single j 1) *
@@ -137,11 +130,11 @@ private lemma eLpNorm_const_mul
     funext x; rw [Pi.smul_apply, smul_eq_mul]
   rw [h_eq]
   rw [eLpNorm_const_smul c f]
-  simp [Real.enorm_eq_ofReal_abs]
+  simp [Real.eNorm_eq_ofReal_abs]
 
 omit [NeZero d] in
-private lemma eLpNorm_translate_eq (k : Fin d) (h : ℝ) (F : EuclN → ℝ) :
-    eLpNorm (translate k h F) 2 (volume : Measure EuclN) =
+lemma eLpNorm_translate_eq (k : Fin d) (h : ℝ) (F : EuclN → ℝ) :
+    eLpNorm (Sobolev.translate k h F) 2 (volume : Measure EuclN) =
       eLpNorm F 2 (volume : Measure EuclN) := by
   set τ : EuclN ≃ₜ EuclN :=
     Homeomorph.addRight (h • EuclideanSpace.single k 1) with hτ_def
@@ -150,7 +143,7 @@ private lemma eLpNorm_translate_eq (k : Fin d) (h : ℝ) (F : EuclN → ℝ) :
       from rfl]
     exact measurePreserving_add_right volume _
   have hτ_emb : MeasurableEmbedding τ := τ.measurableEmbedding
-  have h_eq : translate k h F = F ∘ (τ : EuclN → EuclN) := rfl
+  have h_eq : Sobolev.translate k h F = F ∘ (τ : EuclN → EuclN) := rfl
   rw [h_eq]
   rw [show eLpNorm F 2 (volume : Measure EuclN) =
       eLpNorm F 2 (Measure.map τ volume) from by rw [hMP.map_eq]]
@@ -163,27 +156,27 @@ private lemma eLpNorm_diffQuot_neg_le
       (2 / ENNReal.ofReal |h|) * eLpNorm F 2 (volume : Measure EuclN) := by
   have hnh : (-h) ≠ 0 := neg_ne_zero.mpr hh
   have h_dq_eq : diffQuot k (-h) F =
-      fun x => (-h)⁻¹ * (translate k (-h) F x - F x) := by
+      fun x => (-h)⁻¹ * (Sobolev.translate k (-h) F x - F x) := by
     funext x
     rw [diffQuot_apply_of_ne (d := d) k hnh F x]
     change (F (x + (-h) • EuclideanSpace.single k 1) - F x) / (-h) =
       (-h)⁻¹ * (F (x + (-h) • EuclideanSpace.single k 1) - F x)
     field_simp
   rw [h_dq_eq]
-  have h_eq2 : (fun x => (-h)⁻¹ * (translate k (-h) F x - F x)) =
-      fun x => (-h)⁻¹ * ((translate k (-h) F - F) x) := by
+  have h_eq2 : (fun x => (-h)⁻¹ * (Sobolev.translate k (-h) F x - F x)) =
+      fun x => (-h)⁻¹ * ((Sobolev.translate k (-h) F - F) x) := by
     funext x; simp [Pi.sub_apply]
-  rw [h_eq2, eLpNorm_const_mul (-h)⁻¹ (translate k (-h) F - F)]
-  have h_minkowski : eLpNorm (translate k (-h) F - F) 2
+  rw [h_eq2, eLpNorm_const_mul (-h)⁻¹ (Sobolev.translate k (-h) F - F)]
+  have h_minkowski : eLpNorm (Sobolev.translate k (-h) F - F) 2
       (volume : Measure EuclN) ≤
-        eLpNorm (translate k (-h) F) 2 (volume : Measure EuclN) +
+        eLpNorm (Sobolev.translate k (-h) F) 2 (volume : Measure EuclN) +
           eLpNorm F 2 (volume : Measure EuclN) :=
     eLpNorm_sub_le (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  have h_τF_eq : eLpNorm (translate k (-h) F) 2 (volume : Measure EuclN) =
+  have h_τF_eq : eLpNorm (Sobolev.translate k (-h) F) 2 (volume : Measure EuclN) =
       eLpNorm F 2 (volume : Measure EuclN) :=
     eLpNorm_translate_eq (d := d) k (-h) F
   rw [h_τF_eq] at h_minkowski
-  have h_step : eLpNorm (translate k (-h) F - F) 2 (volume : Measure EuclN) ≤
+  have h_step : eLpNorm (Sobolev.translate k (-h) F - F) 2 (volume : Measure EuclN) ≤
       2 * eLpNorm F 2 (volume : Measure EuclN) := by
     rw [two_mul]; exact h_minkowski
   have h_inv_abs : |(-h)⁻¹| = |h|⁻¹ := by
@@ -195,7 +188,7 @@ private lemma eLpNorm_diffQuot_neg_le
     exact ENNReal.ofReal_inv_of_pos habs_h_pos
   rw [h_ofReal_inv]
   calc (ENNReal.ofReal |h|)⁻¹ *
-        eLpNorm (translate k (-h) F - F) 2 (volume : Measure EuclN)
+        eLpNorm (Sobolev.translate k (-h) F - F) 2 (volume : Measure EuclN)
       ≤ (ENNReal.ofReal |h|)⁻¹ * (2 * eLpNorm F 2 (volume : Measure EuclN)) := by
         gcongr
     _ = 2 / ENNReal.ofReal |h| * eLpNorm F 2 (volume : Measure EuclN) := by
@@ -261,4 +254,4 @@ theorem eLpNorm_nirenbergTestFunction_le
           eLpNorm (diffQuot k h u) 2 (volume : Measure EuclN) := by
         rw [mul_assoc]
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction

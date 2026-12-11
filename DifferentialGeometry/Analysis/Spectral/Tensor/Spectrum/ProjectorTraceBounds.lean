@@ -1,28 +1,65 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.SmoothRepresentativeRealization
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ContinuousRealization
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.PointwiseCurvatureBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FrameExpansion
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-open DifferentialGeometry.TensorMetric
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ContinuousRealization
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.SmoothRepresentativeRealization
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.InnerProductSpace.Completion
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq
     riemannianFiberNormSq_nonneg)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace Mercer
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,10 +68,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 
 private local instance : MeasurableSpace E := borel E
@@ -63,38 +99,38 @@ lemma two_mul_mercerHalfOrder_gt_finrank :
   unfold mercerHalfOrder; omega
 
 def eigenSubLevel (g : SmoothRiemannianMetric I M) (Λ : ℝ) :
-    Finset (TensorEigenIdx (I := I) (M := M) g 0 2) :=
-  (tensorEigenIdx_one_add_lambda_lt_finite (I := I) (M := M) g 0 2 Λ).toFinset
+    Finset (EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :=
+  (Intrinsic.TensorHsInterpolationLimit.tensorEigenIdx_one_add_lambda_lt_finite (I := I) (M := M) g 0 2 Λ).toFinset
 
 omit [BoundarylessManifold I M] in
 lemma mem_eigenSubLevel (g : SmoothRiemannianMetric I M) (Λ : ℝ)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
     i ∈ eigenSubLevel (I := I) (M := M) g Λ ↔
-      1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ := by
+      1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i < Λ := by
   unfold eigenSubLevel
   rw [Set.Finite.mem_toFinset]
   rfl
 
 omit [BoundarylessManifold I M] in
 private lemma finiteEigenCombo_toSection_apply (g : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (x : M) :
+    (F : Finset (EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (x : M) :
     (DifferentialGeometry.Analysis.Spectral.finiteEigenCombo
         (I := I) (M := M) g F c).toSection x =
       ∑ i ∈ F, c i • (eigenSmooth (I := I) (M := M) g i).toSection x := by
   rw [DifferentialGeometry.Analysis.Spectral.finiteEigenCombo_eq,
-    SmoothCcTensor.toSection_sum_apply]
+    Integration.L2.SmoothSections.SmoothCcTensor.toSection_sum_apply]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [DifferentialGeometry.Analysis.Sobolev.smoothCcTensor_toSection_smul_apply]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 private lemma eigenProjector_frame_component_sq_le (g : SmoothRiemannianMetric I M)
     {C : ℝ} (hC_nn : 0 ≤ C) (Λ : ℝ) (hΛ : 0 ≤ Λ)
     (hC : ∀ (x : M)
-        (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
+        (c : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
         letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
-          Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 2
+          DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g 0 2
         ‖(DifferentialGeometry.Analysis.Spectral.finiteEigenCombo
             (I := I) (M := M) g (eigenSubLevel (I := I) (M := M) g Λ) c).toSection x‖ ≤
           C * (1 + Λ) ^ (2 * mercerHalfOrder (E := E)) *
@@ -104,15 +140,15 @@ private lemma eigenProjector_frame_component_sq_le (g : SmoothRiemannianMetric I
     (x : M)
     (v : TensorRSSpace 0 2 I x) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 2
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g 0 2
     ∑ i ∈ eigenSubLevel (I := I) (M := M) g Λ,
         (inner ℝ ((eigenSmooth (I := I) (M := M) g i).toSection x) v) ^ 2 ≤
       (C * (1 + Λ) ^ (2 * mercerHalfOrder (E := E))) ^ 2 * ‖v‖ ^ 2 := by
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 2
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g 0 2
   classical
   set S := eigenSubLevel (I := I) (M := M) g Λ with hS
-  set c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
+  set c : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     fun i => inner ℝ ((eigenSmooth (I := I) (M := M) g i).toSection x) v with hc
   set K := DifferentialGeometry.Analysis.Spectral.finiteEigenCombo
     (I := I) (M := M) g S c with hK
@@ -150,8 +186,8 @@ private lemma eigenProjector_frame_component_sq_le (g : SmoothRiemannianMetric I
     _ ≤ (D * ‖v‖) ^ 2 := pow_le_pow_left₀ hN_nn hN_le 2
     _ = D ^ 2 * ‖v‖ ^ 2 := by rw [mul_pow]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 < C ∧ ∀ (Λ : ℝ) (x : M),
       ∑ i ∈ eigenSubLevel (I := I) (M := M) g Λ,
@@ -159,9 +195,9 @@ theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
             ((eigenSmooth (I := I) (M := M) g i).toSection x) ≤
         C * (1 + Λ) ^ ((mercerSobolevExp (E := E) : ℕ) : ℝ) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let instRB : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 2
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g 0 2
   set k₂ : ℕ := mercerHalfOrder (E := E) with hk₂
   have hsuper : 2 * k₂ > Module.finrank ℝ E := two_mul_mercerHalfOrder_gt_finrank (E := E)
   obtain ⟨C₂, hC₂_pos, hC₂⟩ :=
@@ -175,7 +211,7 @@ theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
     have : (0 : ℝ) ≤ C₁ * (↑(2 * k₂) + 1) := by positivity
     exact mul_nonneg (le_of_lt hC₂_pos) this
   have hCpt : ∀ (Λ : ℝ) (_hΛ : 0 ≤ Λ) (x : M)
-      (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
+      (c : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ),
       ‖(DifferentialGeometry.Analysis.Spectral.finiteEigenCombo
           (I := I) (M := M) g (eigenSubLevel (I := I) (M := M) g Λ) c).toSection x‖ ≤
         Cgard * (1 + Λ) ^ (2 * k₂) *
@@ -188,12 +224,12 @@ theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
     set K := DifferentialGeometry.Analysis.Spectral.finiteEigenCombo
       (I := I) (M := M) g S c with hK
     have h1 : ‖K.toSection x‖ ≤
-        C₂ * ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g)
+        C₂ * ‖DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.toHs (g := g)
           (r := 0) (s := 2) (2 * k₂) K‖ := hC₂ K x
-    have h2 : ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g)
+    have h2 : ‖DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.toHs (g := g)
       (r := 0) (s := 2) (2 * k₂) K‖ =
         (tensorPouSobolevHsNorm (I := I) (M := M) g (2 * k₂) K).toReal :=
-      DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.tensorPouSobolevHilbert_norm_eq
+      DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.tensorPouSobolevHilbert_norm_eq
         (I := I) (M := M) g (2 * k₂) K
     have h3 : (tensorPouSobolevHsNorm (I := I) (M := M) g (2 * k₂) K).toReal ≤
         (C₁ * (↑(2 * k₂) + 1)) *
@@ -210,30 +246,30 @@ theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
         DifferentialGeometry.Analysis.Spectral.finiteEigenCombo_l2NormSq
           (I := I) (M := M) g S c
       have hsum_le : ∑ i ∈ S,
-          (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((2 * (2 * k₂) : ℕ) : ℝ) *
+          (1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((2 * (2 * k₂) : ℕ) : ℝ) *
             (c i) ^ 2 ≤
           (1 + Λ) ^ (2 * (2 * k₂)) * ∑ i ∈ S, (c i) ^ 2 := by
         rw [Finset.mul_sum]
         refine Finset.sum_le_sum (fun i hi => ?_)
-        have hlt : 1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ := by
+        have hlt : 1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i < Λ := by
           rw [hS, mem_eigenSubLevel (I := I) (M := M) g Λ i] at hi
           exact hi
-        have hlam_nn : 0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
+        have hlam_nn : 0 ≤ EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i :=
           DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensor_lambda_nonneg
             (I := I) (M := M) i
-        have hbase_nn : 0 ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by linarith
-        have hbase_le : 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ 1 + Λ := by linarith
-        have hrpow_eq : (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
+        have hbase_nn : 0 ≤ 1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i := by linarith
+        have hbase_le : 1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i ≤ 1 + Λ := by linarith
+        have hrpow_eq : (1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^
               ((2 * (2 * k₂) : ℕ) : ℝ) =
-            (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * (2 * k₂)) := by
+            (1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * (2 * k₂)) := by
           rw [Real.rpow_natCast]
         rw [hrpow_eq]
-        have hpow_le : (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * (2 * k₂)) ≤
+        have hpow_le : (1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^ (2 * (2 * k₂)) ≤
             (1 + Λ) ^ (2 * (2 * k₂)) :=
           pow_le_pow_left₀ hbase_nn hbase_le (2 * (2 * k₂))
         exact mul_le_mul_of_nonneg_right hpow_le (sq_nonneg (c i))
       calc Real.sqrt
-            (∑ i ∈ S, (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
+            (∑ i ∈ S, (1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i) ^
                 ((2 * (2 * k₂) : ℕ) : ℝ) * (c i) ^ 2)
           ≤ Real.sqrt ((1 + Λ) ^ (2 * (2 * k₂)) * ∑ i ∈ S, (c i) ^ 2) :=
             Real.sqrt_le_sqrt hsum_le
@@ -246,7 +282,7 @@ theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
     have hKL2_nn : 0 ≤ ‖(K : TensorL2 0 2 g)‖ := norm_nonneg _
     have hpowΛ_nn : 0 ≤ (1 + Λ) ^ (2 * k₂) := pow_nonneg h1Λ_nn _
     calc ‖K.toSection x‖
-        ≤ C₂ * ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g)
+        ≤ C₂ * ‖DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.toHs (g := g)
           (r := 0) (s := 2) (2 * k₂) K‖ := h1
       _ = C₂ * (tensorPouSobolevHsNorm (I := I) (M := M) g (2 * k₂) K).toReal := by rw [h2]
       _ ≤ C₂ * ((C₁ * (↑(2 * k₂) + 1)) *
@@ -264,7 +300,7 @@ theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
       rw [Finset.eq_empty_iff_forall_notMem]
       intro i hi
       rw [mem_eigenSubLevel (I := I) (M := M) g Λ i] at hi
-      have hlam_nn : 0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
+      have hlam_nn : 0 ≤ EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i :=
         DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensor_lambda_nonneg
           (I := I) (M := M) i
       linarith
@@ -300,7 +336,7 @@ theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
         rw [b.orthonormal.1 a, one_pow, mul_one]
     _ = (n2 : ℝ) * (Cgard * (1 + Λ) ^ (2 * k₂)) ^ 2 := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-          hn2, Tensor0SBundle.finrank_tensorRSSpace]
+          hn2, DifferentialGeometry.Geometry.TensorField.finrank_tensorRSSpace]
     _ ≤ ((n2 : ℝ) * Cgard ^ 2 + 1) * (1 + Λ) ^ ((mercerSobolevExp (E := E) : ℕ) : ℝ) := by
         have hexp : ((mercerSobolevExp (E := E) : ℕ) : ℝ) = ((2 * (2 * k₂) : ℕ) : ℝ) := by
           rw [hk₂]; norm_cast
@@ -314,17 +350,17 @@ theorem eigenProjector_diagonal_le (g : SmoothRiemannianMetric I M) :
 
 omit [BoundarylessManifold I M] in
 private theorem eigenSmooth_toL2_norm_eq_one (g : SmoothRiemannianMetric I M)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ‖(eigenSmooth (I := I) (M := M) g i : TensorL2 0 2 g)‖ = 1 := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set b :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorResolventHilbertEigenbasisSigma
+    DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma
     (I := I) (M := M) (hCompact (I := I) (M := M) g) with hb_def
   have hbi : (eigenSmooth (I := I) (M := M) g i : TensorL2 0 2 g) = b i := by
     rw [hb_def,
-      Analysis.Parabolic.TensorSpectral.tensorResolventHilbertEigenbasisSigma_apply
+      Spectral.Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma_apply
       (I := I) (M := M) (hCompact (I := I) (M := M) g) i]
-    exact DifferentialGeometry.Analysis.Parabolic.TensorSpectral.eigenvectorSmooth_toL2
+    exact DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.eigenvectorSmooth_toL2
         (I := I) (M := M) g 0 2 i
   rw [hbi]
   exact b.orthonormal.norm_eq_one i
@@ -332,30 +368,30 @@ private theorem eigenSmooth_toL2_norm_eq_one (g : SmoothRiemannianMetric I M)
 omit [BoundarylessManifold I M] in
 private theorem integral_riemannianFiberNormSq_eigenSmooth_eq_one
     (g : SmoothRiemannianMetric I M)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 2 x
         ((eigenSmooth (I := I) (M := M) g i).toSection x)
       ∂riemannianVolumeMeasure I M g = 1 := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hkey := tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  have hkey := Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
     (I := I) (M := M) g 2 (eigenSmooth (I := I) (M := M) g i)
-  have hnorm : tensorL2Norm (I := I) (M := M) g 0 2
+  have hnorm : Integration.L2.Pairing.tensorL2Norm (I := I) (M := M) g 0 2
       (eigenSmooth (I := I) (M := M) g i).toFun =
       ‖eigenSmooth (I := I) (M := M) g i‖ :=
     DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm
       (I := I) (M := M) g (eigenSmooth (I := I) (M := M) g i)
   have hnorm_l2 : ‖eigenSmooth (I := I) (M := M) g i‖ =
       ‖(eigenSmooth (I := I) (M := M) g i : TensorL2 0 2 g)‖ := by
-    rw [← SmoothCcTensor.toL2_apply, SmoothCcTensor.norm_toL2]
+    rw [← Integration.L2.SmoothSections.SmoothCcTensor.toL2_apply, Integration.L2.SmoothSections.SmoothCcTensor.norm_toL2]
   rw [← hkey, hnorm, hnorm_l2, eigenSmooth_toL2_norm_eq_one (I := I) (M := M) g i,
     one_pow]
 
 theorem eigenProjector_card_le_mercer (g : SmoothRiemannianMetric I M) :
     ∃ K : ℝ, 0 < K ∧ ∀ Λ : ℝ,
-      (Nat.card {i : TensorEigenIdx (I := I) (M := M) g 0 2 |
-        1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ} : ℝ) ≤
+      (Nat.card {i : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 |
+        1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i < Λ} : ℝ) ≤
         K * (1 + Λ) ^ ((mercerSobolevExp (E := E) : ℕ) : ℝ) := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have : IsFiniteMeasure (riemannianVolumeMeasure I M g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
   obtain ⟨C, hC, hdiag⟩ := eigenProjector_diagonal_le (I := I) (M := M) g
@@ -363,10 +399,10 @@ theorem eigenProjector_card_le_mercer (g : SmoothRiemannianMetric I M) :
   have hvol_nonneg : 0 ≤ vol := ENNReal.toReal_nonneg
   refine ⟨C * vol + 1, by positivity, fun Λ => ?_⟩
   set F := eigenSubLevel (I := I) (M := M) g Λ with hF_def
-  have hcard : (Nat.card {i : TensorEigenIdx (I := I) (M := M) g 0 2 |
-        1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ} : ℝ) = (F.card : ℝ) := by
-    have hset : {i : TensorEigenIdx (I := I) (M := M) g 0 2 |
-        1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ} = (F : Set _) := by
+  have hcard : (Nat.card {i : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 |
+        1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i < Λ} : ℝ) = (F.card : ℝ) := by
+    have hset : {i : EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 |
+        1 + EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i < Λ} = (F : Set _) := by
       ext i
       rw [Set.mem_ofPred_eq, Finset.mem_coe,
         mem_eigenSubLevel (I := I) (M := M) g Λ i]
@@ -377,7 +413,7 @@ theorem eigenProjector_card_le_mercer (g : SmoothRiemannianMetric I M) :
           ((eigenSmooth (I := I) (M := M) g i).toSection x))
         ∂riemannianVolumeMeasure I M g := by
     rw [integral_finsetSum F
-      (fun i _ => integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 2
+      (fun i _ => Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 2
         (eigenSmooth (I := I) (M := M) g i))]
     rw [Finset.sum_congr rfl
       (fun i _ => integral_riemannianFiberNormSq_eigenSmooth_eq_one (I := I) (M := M) g i)]
@@ -404,9 +440,9 @@ theorem eigenProjector_card_le_mercer (g : SmoothRiemannianMetric I M) :
   rw [hbase]
   nlinarith [hpow_nonneg]
 
-end Mercer
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 
 end

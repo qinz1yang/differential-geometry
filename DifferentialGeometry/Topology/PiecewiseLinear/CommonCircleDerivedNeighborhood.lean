@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
+
+public section
 
 open Set Topology
 
@@ -28,7 +33,6 @@ theorem exists_common_derivedNeighborhood_with_surface_traces
       (derivedNeighborhood R L).space ∈ nhdsSetWithin J K.space ∧
       (derivedNeighborhood R L).space ∩ S₀ = (derivedNeighborhood P₀ L).space ∧
       (derivedNeighborhood R L).space ∩ S₁ = (derivedNeighborhood P₁ L).space := by
-  classical
   obtain ⟨K₀, hK₀, hK₀fin, hS₀space⟩ :=
     exists_isSubdivision_restrict_space K hS₀ hS₀K
   let _ : Finite K₀.faces := hK₀fin.to_subtype

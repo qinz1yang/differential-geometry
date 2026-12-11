@@ -1,19 +1,23 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import DifferentialGeometry.Analysis.Integration.L2.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
+
+public section
+
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-noncomputable section
+section
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open scoped Manifold ContDiff
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open scoped _root_.Manifold ContDiff
 
 theorem sobolev_intrinsic
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -45,15 +49,15 @@ theorem sobolev_intrinsic
     rw [← ENNReal.ofReal_one]
     exact ENNReal.ofReal_le_ofReal hp_one
   obtain ⟨Cs, hCs, hs⟩ :=
-    Chart.sobolev_closed (I := I) (M := M) g hp_one hp_dim
+    Sobolev.Manifold.Embedding.sobolev_closed (I := I) (M := M) g hp_one hp_dim
   obtain ⟨Cr, hCr, hr⟩ :=
-    EquivalenceReverse.wkpNormChart_le_const_mul_intrinsicLpComponents_smooth_uniform
+    Intrinsic.Equivalence.IntrinsicToChart.wkpNormChart_le_const_mul_intrinsicLpComponents_smooth_uniform
       (I := I) (M := M) g hp_enn ENNReal.ofReal_ne_top
   refine ⟨Cs * Cr, mul_nonneg hCs hCr, ?_⟩
   intro u hu
   have hmem :
       Chart.MemWkpChart (I := I) (M := M) 1 (ENNReal.ofReal p) u :=
-    Equivalence.MemWkpChart_of_contMDiff (I := I) (M := M) hp_enn hu
+    Equivalence.MemWkpChart_of_contMDiff (I := I) (M := M) hu
   calc
     eLpNorm u
           (ENNReal.ofReal
@@ -80,7 +84,6 @@ theorem sobolev_intrinsic
                 (gradFun (I := I) g u x)))
             (ENNReal.ofReal p) (riemannianVolumeMeasure I M g)) := by
       rw [← mul_assoc, ← ENNReal.ofReal_mul hCs]
-
 
 theorem sobolev_lpNorm
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -216,13 +219,13 @@ theorem sq_sobolev_two_lpNorm
         (gradFun (I := I) g u x)
         (gradFun (I := I) g u x)))
     2 (riemannianVolumeMeasure I M g)
-  have hA : 0 ≤ A := lpNorm_nonneg
-  have hB : 0 ≤ B := lpNorm_nonneg
-  have hD : 0 ≤ D := lpNorm_nonneg
+  have : 0 ≤ A := lpNorm_nonneg
+  have : 0 ≤ B := lpNorm_nonneg
+  have : 0 ≤ D := lpNorm_nonneg
   have hmain : A ≤ C * (B + D) := hSob hu
   have hsquare : A ^ 2 ≤ (C * (B + D)) ^ 2 := by
     nlinarith
-  have hadd : (B + D) ^ 2 ≤ 2 * (B ^ 2 + D ^ 2) := by
+  have : (B + D) ^ 2 ≤ 2 * (B ^ 2 + D ^ 2) := by
     nlinarith [sq_nonneg (B - D)]
   dsimp only [A, B, D] at hsquare ⊢
   calc
@@ -264,7 +267,7 @@ theorem sobolev_two_integral
       (gradFun (I := I) g u x)
       (gradFun (I := I) g u x))
   have hu_l2 : lpNorm u 2 μ ^ 2 = ∫ x, u x ^ 2 ∂μ :=
-    DifferentialGeometry.Integral.L2.lpNorm_two_sq_eq_integral_sq
+    DifferentialGeometry.Analysis.Integration.L2.lpNorm_two_sq_eq_integral_sq
       hu.continuous.aestronglyMeasurable
   have hgrad_cont : Continuous gradNorm := by
     have hinner := TangentBundle.continuous_g_inner_of_smooth_sections
@@ -278,7 +281,7 @@ theorem sobolev_two_integral
       ∫ x, g.inner x
           (gradFun (I := I) g u x)
           (gradFun (I := I) g u x) ∂μ := by
-    rw [DifferentialGeometry.Integral.L2.lpNorm_two_sq_eq_integral_sq
+    rw [DifferentialGeometry.Analysis.Integration.L2.lpNorm_two_sq_eq_integral_sq
       hgrad_cont.aestronglyMeasurable]
     refine integral_congr_ae (ae_of_all μ fun x => ?_)
     dsimp only [gradNorm]

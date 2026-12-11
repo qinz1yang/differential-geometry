@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedUniformCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LongSegmentNecks
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedNeckRadius
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedNeckRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedUniformCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LongSegmentNecks
+public import DifferentialGeometry.Geometry.Metric.QuasiIsometry
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,11 +13,10 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -21,13 +24,13 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance_le
     {eps kappa A B delta : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness eps kappa S x t)
+    (W : WindowedModelWitness eps kappa S D x t)
     (hA : 0 < A) (hB : 0 ≤ B) (hdelta : 0 < delta) (hdelta_one : delta < 1)
     (heps : eps ≤ delta / (1 + delta))
     (hradius : (1 + delta) * (3 * (A + B) + 2) ≤ modelRadius eps)
@@ -37,55 +40,60 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
     (hsegment : ∀ s ∈ Icc (-A) A, ∀ r ∈ Icc (-A) A,
       riemannianEDistOf (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
         (γ s) (γ r) = ENNReal.ofReal |s - r|) :
-    riemannianEDistOf (W.model.S.family.metric 0)
+    riemannianEDistOf (W.model.S.metric 0)
       W.model.basepoint (W.embedding.symm (γ 0)) ≤ ENNReal.ofReal ((1 + delta) * B) ∧
       ∀ s ∈ Icc (-A) A, ∀ r ∈ Icc (-A) A,
         ENNReal.ofReal ((1 - delta) * |s - r|) ≤
-          riemannianEDistOf (W.model.S.family.metric 0)
+          riemannianEDistOf (W.model.S.metric 0)
             (W.embedding.symm (γ s)) (W.embedding.symm (γ r)) ∧
-        riemannianEDistOf (W.model.S.family.metric 0)
+        riemannianEDistOf (W.model.S.metric 0)
             (W.embedding.symm (γ s)) (W.embedding.symm (γ r)) ≤
           ENNReal.ofReal ((1 + delta) * |s - r|) := by
   let L := 1 + delta
   let R := L * (3 * (A + B) + 2)
-  let g := W.model.S.base.metric 0
+  let g := W.model.S.metric 0
   let h := rescaledMetric S t (S.scalar t x) W.scalar_pos 0
-  have hL : 0 < L := by dsimp only [L]; linarith
-  have hLone : 1 ≤ L := by dsimp only [L]; linarith
+  have hL : 0 < L := add_pos zero_lt_one hdelta
+  have hLone : 1 ≤ L := le_add_of_nonneg_right hdelta.le
   have heps_delta : eps ≤ delta := heps.trans (div_le_self hdelta.le hLone)
   have heps_mul : eps * L ≤ delta := (le_div_iff₀ hL).mp heps
-  have hfactor : 1 ≤ L * (1 - eps) := by dsimp only [L] at *; nlinarith
-  have hLsq : L ≤ L ^ 2 := by nlinarith
+  have hfactor : 1 ≤ L * (1 - eps) := by
+    calc
+      1 = L - delta := by dsimp only [L]; ring
+      _ ≤ L - eps * L := sub_le_sub_left heps_mul L
+      _ = L * (1 - eps) := by ring
+  have hLsq : L ≤ L ^ 2 := by
+    simpa only [mul_one, pow_two] using mul_le_mul_of_nonneg_left hLone hL.le
   have hsource : riemannianClosedBallOf g W.model.basepoint R ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _
       (hradius.trans (le_add_of_nonneg_right zero_le_one))).trans W.buffered_ball
   have hcompact : IsCompact (riemannianClosedBallOf g W.model.basepoint R) := by
     apply RiemannianMetricComplete.closedEBall_isCompact
-    exact ⟨MetricComplete.complete (W.model.atTime 0) (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))⟩
+    exact ⟨DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (W.model.atTime 0) (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))⟩
   have hquad (y : W.model.M) (hy : y ∈ riemannianClosedBallOf g W.model.basepoint R)
-      (v : TangentSpace I3 y) :
-      h.inner (W.embedding y) (mfderiv I3 I3 W.embedding y v)
-          (mfderiv I3 I3 W.embedding y v) ≤ L ^ 2 * g.inner y v v ∧
+      (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y) :
+      h.inner (W.embedding y) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y v)
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y v) ≤ L ^ 2 * g.inner y v v ∧
       g.inner y v v ≤ L ^ 2 * h.inner (W.embedding y)
-          (mfderiv I3 I3 W.embedding y v) (mfderiv I3 I3 W.embedding y v) := by
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y v) := by
     have hyfull := riemannianClosedBallOf_mono g W.model.basepoint hradius hy
     have hc := W.comparison.equivalence 0
       (show (0 : ℝ) ∈ Icc (-modelDepth eps) 0 from
         ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩) y hyfull v
     rw [W.comparison.pullback_eq 0 y hyfull (fun _ => v)] at hc
-    have ha := inner_self_nonneg g y v
-    have hb := inner_self_nonneg h (W.embedding y) (mfderiv I3 I3 W.embedding y v)
+    have ha := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasCurvDerivBound.inner_self_nonneg g y v
+    have hb := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasCurvDerivBound.inner_self_nonneg h (W.embedding y) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y v)
     constructor
     · exact hc.2.trans (mul_le_mul_of_nonneg_right
-        ((by dsimp only [L]; nlinarith : 1 + eps ≤ L ^ 2)) ha)
+        ((add_le_add (le_refl (1 : ℝ)) heps_delta).trans hLsq) ha)
     · have hbound : g.inner y v v ≤ L * h.inner (W.embedding y)
-          (mfderiv I3 I3 W.embedding y v) (mfderiv I3 I3 W.embedding y v) := by
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y v) := by
         calc
           _ ≤ (L * (1 - eps)) * g.inner y v v := le_mul_of_one_le_left ha hfactor
           _ = L * ((1 - eps) * g.inner y v v) := mul_assoc _ _ _
           _ ≤ _ := mul_le_mul_of_nonneg_left hc.1 hL.le
       exact hbound.trans (mul_le_mul_of_nonneg_right hLsq hb)
-  have hcontrol := KappaSolutions.inverse_distance_control_on_buffered_metric_ball
+  have hcontrol := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.inverse_distance_control_on_buffered_metric_ball
     g h W.embedding W.model.basepoint hLone (add_nonneg hA.le hB) hcompact hsource
     (fun y hy v => (hquad y hy v).1) (fun y hy v => (hquad y hy v).2)
   have hbaseSource : W.model.basepoint ∈ W.embedding.source :=
@@ -102,7 +110,7 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
     change riemannianEDistOf h (W.embedding W.model.basepoint) (γ a) ≤ _
     rw [W.base_map]
     have hd : riemannianEDistOf h (γ 0) (γ a) ≤ ENNReal.ofReal A := by
-      rw [hsegment 0 ⟨by linarith, hA.le⟩ a ha]
+      rw [hsegment 0 ⟨neg_nonpos.mpr hA.le, hA.le⟩ a ha]
       simp only [zero_sub, abs_neg]
       exact ENNReal.ofReal_le_ofReal (abs_le.mpr ha)
     calc
@@ -110,37 +118,29 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
         riemannianEDistOf_triangle h _ _ _
       _ ≤ ENNReal.ofReal B + ENNReal.ofReal A := add_le_add hcenter hd
       _ = ENNReal.ofReal (A + B) := by rw [← ENNReal.ofReal_add hB hA.le, add_comm]
-  refine ⟨?_, ?_⟩
-  · have hp := (hcontrol.2 (W.embedding W.model.basepoint) hbaseBall
-      (γ 0) (hball 0 ⟨by linarith, hA.le⟩)).1
-    rw [hinvBase, W.base_map] at hp
-    exact hp.trans ((mul_le_mul_right hcenter (ENNReal.ofReal L)).trans_eq
-      (ENNReal.ofReal_mul hL.le).symm)
-  · intro s hs r hr
-    have hp := hcontrol.2 (γ s) (hball s hs) (γ r) (hball r hr)
-    rw [hsegment s hs r hr] at hp
-    have hupper : riemannianEDistOf g (W.embedding.symm (γ s)) (W.embedding.symm (γ r)) ≤
-        ENNReal.ofReal (L * |s - r|) := by
-      rw [ENNReal.ofReal_mul hL.le]
-      exact hp.1
-    have hfinite := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hupper
-    have hreal := ENNReal.toReal_mono
-      (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfinite) hp.2
-    rw [ENNReal.toReal_ofReal (abs_nonneg _), ENNReal.toReal_mul,
-      ENNReal.toReal_ofReal hL.le] at hreal
-    have hlower : (1 - delta) * |s - r| ≤
-        (riemannianEDistOf g (W.embedding.symm (γ s)) (W.embedding.symm (γ r))).toReal := by
-      have hb := mul_le_mul_of_nonneg_left hreal (sub_nonneg.mpr hdelta_one.le)
-      have hn := ENNReal.toReal_nonneg
-        (a := riemannianEDistOf g (W.embedding.symm (γ s)) (W.embedding.symm (γ r)))
-      dsimp only [L] at hb
-      nlinarith [mul_nonneg (sq_nonneg delta) hn]
-    exact ⟨(ENNReal.ofReal_le_ofReal hlower).trans_eq (ENNReal.ofReal_toReal hfinite), hupper⟩
+  have hcenterBase : riemannianEDistOf h (W.embedding W.model.basepoint) (γ 0) ≤
+      ENNReal.ofReal B := by
+    simpa only [W.base_map] using hcenter
+  have hcmp : ∀ z w : M,
+      riemannianEDistOf h (W.embedding W.model.basepoint) z ≤ ENNReal.ofReal (A + B) →
+      riemannianEDistOf h (W.embedding W.model.basepoint) w ≤ ENNReal.ofReal (A + B) →
+      riemannianEDistOf g (W.embedding.symm z) (W.embedding.symm w) ≤
+        ENNReal.ofReal (1 + delta) * riemannianEDistOf h z w ∧
+      riemannianEDistOf h z w ≤ ENNReal.ofReal (1 + delta) *
+        riemannianEDistOf g (W.embedding.symm z) (W.embedding.symm w) := by
+    intro z w hz hw
+    simpa only [L] using hcontrol.2 z hz w hw
+  exact DifferentialGeometry.biLipschitzOn_of_quasiIsometry_geodesic
+    (riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g)
+    (riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) h)
+    (fun z => riemannianEDistOf_self (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) h z)
+    (fun x y z => riemannianEDistOf_triangle (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) h x y z)
+    W.embedding.symm hinvBase hA hB hdelta hdelta_one γ hcenterBase hsegment hcmp
 
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.almost_isometric_inverse_segment
     {eps kappa A delta : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness eps kappa S x t)
+    (W : WindowedModelWitness eps kappa S D x t)
     (hA : 0 < A) (hdelta : 0 < delta) (hdelta_one : delta < 1)
     (heps : eps ≤ delta / (1 + delta))
     (hradius : (1 + delta) * (3 * A + 2) ≤ modelRadius eps)
@@ -151,9 +151,9 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment
     W.embedding.symm (γ 0) = W.model.basepoint ∧
       ∀ s ∈ Icc (-A) A, ∀ r ∈ Icc (-A) A,
         ENNReal.ofReal ((1 - delta) * |s - r|) ≤
-          riemannianEDistOf (W.model.S.family.metric 0)
+          riemannianEDistOf (W.model.S.metric 0)
             (W.embedding.symm (γ s)) (W.embedding.symm (γ r)) ∧
-        riemannianEDistOf (W.model.S.family.metric 0)
+        riemannianEDistOf (W.model.S.metric 0)
             (W.embedding.symm (γ s)) (W.embedding.symm (γ r)) ≤
           ENNReal.ofReal ((1 + delta) * |s - r|) := by
   have hdist : riemannianEDistOf
@@ -169,33 +169,32 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment
   exact (congrArg (fun z => W.embedding.symm z)
     (hcenter.trans W.base_map.symm)).trans (W.embedding.left_inv' hbaseSource)
 
-
 theorem exists_windowed_strongNeck_near_minimizing_segment (kappa B : ℝ)
     (hB : 0 ≤ B)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ A epsStar : ℝ, 0 < A ∧ 0 < epsStar ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
-        IsSolutionOn S → ∀ (eps : ℝ) (x : M) (t : ℝ)
-          (W : WindowedModelWitness eps kappa S x t),
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S D → ∀ (eps : ℝ) (x : M) (t : ℝ)
+          (W : WindowedModelWitness eps kappa S D x t),
           eps ≤ epsStar →
           (∀ s ∈ Ioo (-modelDepth eps) 0,
             parabolicTime t (S.scalar t x) s ∈ D.regular) →
-          Nonempty (TangentOrientationSection W.model.M) →
+          Nonempty (DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection W.model.M) →
           ∀ γ : ℝ → M,
             riemannianEDistOf (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
               x (γ 0) ≤ ENNReal.ofReal B →
             (∀ s ∈ Icc (-A) A, ∀ r ∈ Icc (-A) A,
               riemannianEDistOf (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
                 (γ s) (γ r) = ENNReal.ofReal |s - r|) →
-            Nonempty (StrongNeck S (2 * alpha) x t) := by
-  have htol : neckModelTolerance alpha < 1 / 11 :=
-    (neckModelTolerance_le_smallness alpha).trans_lt
-      ((backgroundJetSmallness_ceil_lt_self _ ha hsmall).trans (by linarith))
+            Nonempty (StrongNeck S D (2 * alpha) x t) := by
+  have htol : Geometry.Neck.neckModelTolerance alpha < 1 / 11 :=
+    (Geometry.Neck.neckModelTolerance_le_smallness alpha).trans_lt
+      ((Geometry.Neck.backgroundJetSmallness_ceil_lt_self _ ha hsmall).trans (by linarith))
   obtain ⟨A, delta, hA, hdelta, hdelta_one, hneck⟩ :=
     KappaSolutions.exists_strongNeck_radius_near_almost_isometric_segment.{u}
-      kappa (2 * B) (mul_nonneg (by norm_num) hB) (neckModelTolerance_pos ha) htol
+      kappa (2 * B) (mul_nonneg (by norm_num) hB) (Geometry.Neck.neckModelTolerance_pos ha) htol
   obtain ⟨epsTransfer, hepsTransfer, htransfer⟩ := exists_windowed_neck_transfer_threshold.{u} ha hsmall
   let R := (1 + delta) * (3 * (A + B) + 2)
   have hR : 0 < R := mul_pos (by linarith) (by linarith)
@@ -227,19 +226,19 @@ theorem exists_windowed_strongNeck_of_minimizing_segment (kappa : ℝ)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ A epsStar : ℝ, 0 < A ∧ 0 < epsStar ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
-        IsSolutionOn S → ∀ (eps : ℝ) (x : M) (t : ℝ)
-          (W : WindowedModelWitness eps kappa S x t),
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S D → ∀ (eps : ℝ) (x : M) (t : ℝ)
+          (W : WindowedModelWitness eps kappa S D x t),
           eps ≤ epsStar →
           (∀ s ∈ Ioo (-modelDepth eps) 0,
             parabolicTime t (S.scalar t x) s ∈ D.regular) →
-          Nonempty (TangentOrientationSection W.model.M) →
+          Nonempty (DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection W.model.M) →
           ∀ γ : ℝ → M, γ 0 = x →
             (∀ s ∈ Icc (-A) A, ∀ r ∈ Icc (-A) A,
               riemannianEDistOf (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
                 (γ s) (γ r) = ENNReal.ofReal |s - r|) →
-            Nonempty (StrongNeck S (2 * alpha) x t) := by
+            Nonempty (StrongNeck S D (2 * alpha) x t) := by
   obtain ⟨A, epsStar, hA, hepsStar, hneck⟩ :=
     exists_windowed_strongNeck_near_minimizing_segment.{u} kappa 0 le_rfl ha hsmall
   refine ⟨A, epsStar, hA, hepsStar, ?_⟩
@@ -253,22 +252,22 @@ theorem exists_windowed_strongNeck_near_long_minimizing_segment (kappa B : ℝ)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ A epsStar : ℝ, 0 < A ∧ 0 < epsStar ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
-        IsSolutionOn S → ∀ (eps : ℝ) (x : M) (t : ℝ)
-          (W : WindowedModelWitness eps kappa S x t),
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S D → ∀ (eps : ℝ) (x : M) (t : ℝ)
+          (W : WindowedModelWitness eps kappa S D x t),
           eps ≤ epsStar →
           (∀ s ∈ Ioo (-modelDepth eps) 0,
             parabolicTime t (S.scalar t x) s ∈ D.regular) →
-          Nonempty (TangentOrientationSection W.model.M) →
+          Nonempty (DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection W.model.M) →
           ∀ (γ : ℝ → M) (a b tau : ℝ),
             (∀ s ∈ Icc a b, ∀ r ∈ Icc a b,
-              riemannianEDistOf (S.base.metric t) (γ s) (γ r) = ENNReal.ofReal |s - r|) →
+              riemannianEDistOf (S.metric t) (γ s) (γ r) = ENNReal.ofReal |s - r|) →
             ENNReal.ofReal (Real.sqrt (S.scalar t x)) *
-              riemannianEDistOf (S.base.metric t) x (γ tau) ≤ ENNReal.ofReal B →
+              riemannianEDistOf (S.metric t) x (γ tau) ≤ ENNReal.ofReal B →
             A ≤ Real.sqrt (S.scalar t x) * (tau - a) →
             A ≤ Real.sqrt (S.scalar t x) * (b - tau) →
-            Nonempty (StrongNeck S (2 * alpha) x t) := by
+            Nonempty (StrongNeck S D (2 * alpha) x t) := by
   obtain ⟨A, epsStar, hA, hepsStar, hneck⟩ :=
     exists_windowed_strongNeck_near_minimizing_segment.{u} kappa B hB ha hsmall
   refine ⟨A, epsStar, hA, hepsStar, ?_⟩
@@ -304,27 +303,27 @@ theorem exists_eventually_windowed_strongNeck_near_scalar_blowup_endpoint (kappa
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
-        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold I3 ∞ (M i)]
+        [∀ i, ChartedSpace ThreeSpace (M i)] [∀ i, IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (M i)]
         [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
-        (D : ℕ → RealTimeInterval)
-        (S : ∀ i, SolutionOn (I := I3) (M := M i) (D i)),
-        (∀ i, IsSolutionOn (S i)) → ∀ (eps : ℝ), eps ≤ epsStar →
+        (D : ℕ → Analysis.TimeInterval.RealTimeInterval)
+        (S : ∀ i, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M i)),
+        (∀ i, IsSolutionOn (S i) (D i)) → ∀ (eps : ℝ), eps ≤ epsStar →
           ∀ (t : ℕ → ℝ) (γ : ∀ i, ℝ → M i) (ell : ℕ → ℝ) (rho : ℝ),
             0 < rho → Tendsto ell atTop (𝓝 rho) → ∀ R : Ico 0 rho → ℝ,
               (∀ i, ∀ s ∈ Icc 0 (ell i), ∀ r ∈ Icc 0 (ell i),
-                riemannianEDistOf ((S i).base.metric (t i)) (γ i s) (γ i r) =
+                riemannianEDistOf ((S i).metric (t i)) (γ i s) (γ i r) =
                   ENNReal.ofReal |s - r|) →
               (∀ tau : Ico 0 rho,
                 Tendsto (fun i => (S i).scalar (t i) (γ i tau)) atTop (𝓝 (R tau))) →
               Tendsto R (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop →
               Tendsto (fun i => (S i).scalar (t i) (γ i (ell i))) atTop atTop →
               (∀ tau : Ico 0 rho, 2 < R tau → ∀ᶠ i in atTop,
-                ∃ W : WindowedModelWitness eps kappa (S i) (γ i tau) (t i),
+                ∃ W : WindowedModelWitness eps kappa (S i) (D i) (γ i tau) (t i),
                   (∀ s ∈ Ioo (-modelDepth eps) 0,
                     parabolicTime (t i) ((S i).scalar (t i) (γ i tau)) s ∈ (D i).regular) ∧
-                  Nonempty (TangentOrientationSection W.model.M)) →
+                  Nonempty (DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection W.model.M)) →
               ∀ᶠ tau : Ico 0 rho in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
-                ∀ᶠ i in atTop, Nonempty (StrongNeck (S i) (2 * alpha) (γ i tau) (t i)) := by
+                ∀ᶠ i in atTop, Nonempty (StrongNeck (S i) (D i) (2 * alpha) (γ i tau) (t i)) := by
   obtain ⟨A, epsNeck, hA, hepsNeck, hneck⟩ :=
     exists_windowed_strongNeck_near_long_minimizing_segment.{u} kappa 0 le_rfl ha hsmall
   obtain ⟨epsEnd, hepsEnd, hend⟩ :=
@@ -341,7 +340,7 @@ theorem exists_eventually_windowed_strongNeck_near_scalar_blowup_endpoint (kappa
   have hRpos : 0 < R tau := by linarith only [hR]
   have hw := hgood tau hR
   have hdist : ∀ᶠ i in atTop,
-      riemannianEDistOf ((S i).base.metric (t i)) (γ i tau) (γ i (ell i)) ≤
+      riemannianEDistOf ((S i).metric (t i)) (γ i tau) (γ i (ell i)) ≤
         ENNReal.ofReal (ell i - tau) := by
     filter_upwards [hell.eventually (eventually_gt_nhds tau.property.2)] with i hi
     rw [hsegment i tau ⟨tau.property.1, hi.le⟩ (ell i)
@@ -371,5 +370,5 @@ theorem exists_eventually_windowed_strongNeck_near_scalar_blowup_endpoint (kappa
   · simpa only [sub_zero, Function.comp_def] using hlefti.le
   · exact hrighti.le
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end

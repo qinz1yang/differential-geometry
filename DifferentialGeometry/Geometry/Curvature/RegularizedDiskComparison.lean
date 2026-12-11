@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DiskGauss
-import DifferentialGeometry.Geometry.Curvature.RegularizedConformalDisk
+module
 
+public import DifferentialGeometry.Geometry.Conformal.DiskGauss
+public import DifferentialGeometry.Geometry.Conformal.RegularizedConformalDisk
 
+public section
 
 noncomputable section
 
@@ -11,7 +13,7 @@ open scoped Topology ContDiff Bundle Manifold
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
@@ -29,10 +31,6 @@ theorem regularizedConformalMetric_eq_pullback_add
   unfold regularizedConformalCoefficient
   rw [heq]
   ring
-
-
-
-
 
 theorem regularizedDisk_curvatureDensity_le_sectional
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

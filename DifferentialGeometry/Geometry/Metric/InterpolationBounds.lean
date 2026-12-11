@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.GeodesicInterpolation
-import DifferentialGeometry.Geometry.Metric.ShortGeodesicBounds
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+module
 
+public import DifferentialGeometry.Geometry.Metric.GeodesicInterpolation
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+public import DifferentialGeometry.Geometry.Metric.ShortGeodesicBounds
+public import DifferentialGeometry.Topology.MetricSpace.Geodesic
 
+public section
 
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -17,12 +20,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M] [Nonempty M] [PreconnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 set_option backward.isDefEq.respectTransparency false in
-
-
 
 theorem exists_geodesicInterpolation_ambient_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     ∃ (n : ℕ) (e : M → EuclideanSpace ℝ (Fin n)) (r : EuclideanSpace ℝ (Fin n) → M),
@@ -47,7 +48,9 @@ theorem exists_geodesicInterpolation_ambient_bound (g : SmoothRiemannianMetric �
     exists_compact_embedding_and_retraction (E := E) (M := M)
   refine ⟨n, e, r, he, hleft, ?_⟩
   by_cases hdim : Module.finrank ℝ E = 0
-  · let : Subsingleton M := subsingleton_of_zero_model hdim
+  · let : Subsingleton E := Module.finrank_zero_iff.mp hdim
+    let : DiscreteTopology M := ChartedSpace.discreteTopology E M
+    let : Subsingleton M := subsingleton_of_preconnected_totallyDisconnected
     let q : M := Classical.choice ‹Nonempty M›
     have hconst : geodesicInterpolation g = fun _ _ _ => q := by
       funext x y t
@@ -82,7 +85,9 @@ theorem riemannianEDistOf_geodesicInterpolation
     riemannianEDistOf g (geodesicInterpolation g x y s) (geodesicInterpolation g x y t) =
       ENNReal.ofReal |s - t| * riemannianEDistOf g x y := by
   by_cases hdim : Module.finrank ℝ E = 0
-  · let : Subsingleton M := subsingleton_of_zero_model hdim
+  · let : Subsingleton E := Module.finrank_zero_iff.mp hdim
+    let : DiscreteTopology M := ChartedSpace.discreteTopology E M
+    let : Subsingleton M := subsingleton_of_preconnected_totallyDisconnected
     have hyx : y = x := Subsingleton.elim y x
     subst hyx
     simp only [geodesicInterpolation, dite_eq_left hdim, riemannianEDistOf_self, mul_zero]
@@ -107,15 +112,15 @@ theorem riemannianEDistOf_geodesicInterpolation
     have hnorm : Real.sqrt (g.inner x v v) = r := minimizingLog_norm g hg h
     have hup (u w : ℝ) (huw : u ≤ w) :
         riemannianEDistOf g (γ u) (γ w) ≤ ENNReal.ofReal (r * (w - u)) := by
-      have hle := intrinsicGeodesic_riemannianEDist_le (I := 𝓘(ℝ, E)) g hg x v huw
+      have hle := Exponential.intrinsicGeodesic_riemannianEDist_le (I := 𝓘(ℝ, E)) g hg x v huw
       rw [hnorm] at hle
       exact hle
     have hlow (u w : ℝ) (hu : u ∈ Icc (0 : ℝ) 1) (hw : w ∈ Icc (0 : ℝ) 1) (huw : u ≤ w) :
         ENNReal.ofReal (r * (w - u)) ≤ riemannianEDistOf g (γ u) (γ w) := by
-      have hAu := intrinsicGeodesic_riemannianEDist_le (I := 𝓘(ℝ, E)) g hg x v
+      have hAu := Exponential.intrinsicGeodesic_riemannianEDist_le (I := 𝓘(ℝ, E)) g hg x v
         (s := 0) (t := u) hu.1
       rw [intrinsicGeodesic_zero, hnorm, sub_zero] at hAu
-      have hBw := intrinsicGeodesic_riemannianEDist_le (I := 𝓘(ℝ, E)) g hg x v
+      have hBw := Exponential.intrinsicGeodesic_riemannianEDist_le (I := 𝓘(ℝ, E)) g hg x v
         (s := w) (t := 1) hw.2
       rw [hgeo1, hnorm] at hBw
       have ht1 : riemannianEDistOf g x y ≤
@@ -140,26 +145,70 @@ theorem riemannianEDistOf_geodesicInterpolation
       rw [← ENNReal.ofReal_sub r (mul_nonneg hr0 (by linarith [hu.1, hw.2]))] at hsub
       have harg : r - r * (u + (1 - w)) = r * (w - u) := by ring
       rwa [harg] at hsub
-    have hgoal (u w : ℝ) (hu : u ∈ Icc (0 : ℝ) 1) (hw : w ∈ Icc (0 : ℝ) 1) :
-        riemannianEDistOf g (γ u) (γ w) = ENNReal.ofReal |u - w| * riemannianEDistOf g x y := by
-      rcases le_total u w with huw | hwu
-      · have harg : ENNReal.ofReal (r * (w - u)) = ENNReal.ofReal |u - w| * riemannianEDistOf g x y := by
-          rw [← ENNReal.ofReal_toReal h, ← ENNReal.ofReal_mul (abs_nonneg (u - w))]
-          congr 1
-          rw [abs_sub_comm (a := u) (b := w), abs_of_nonneg (sub_nonneg.mpr huw)]
-          ring
-        rw [← harg]
-        exact le_antisymm (hup u w huw) (hlow u w hu hw huw)
-      · have harg : ENNReal.ofReal (r * (u - w)) = ENNReal.ofReal |u - w| * riemannianEDistOf g x y := by
-          rw [← ENNReal.ofReal_toReal h, ← ENNReal.ofReal_mul (abs_nonneg (u - w))]
-          congr 1
-          rw [abs_of_nonneg (sub_nonneg.mpr hwu)]
-          ring
-        have hcomm : riemannianEDistOf g (γ u) (γ w) = riemannianEDistOf g (γ w) (γ u) :=
-          riemannianEDistOf_comm g (γ u) (γ w)
-        rw [hcomm, ← harg]
-        exact le_antisymm (hup w u hwu) (hlow w u hw hu hwu)
+    let L : ℝ≥0 := ⟨r, hr0⟩
+    have hγlip : LipschitzOnWith L γ (Icc (0 : ℝ) 1) := by
+      intro u hu v hv
+      change riemannianEDistOf g (γ u) (γ v) ≤ (L : ℝ≥0∞) * edist u v
+      rcases le_total u v with huv | hvu
+      · calc
+          riemannianEDistOf g (γ u) (γ v) ≤ ENNReal.ofReal (r * (v - u)) := hup u v huv
+          _ = (L : ℝ≥0∞) * edist u v := by
+            rw [edist_dist, Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr huv)]
+            have hL : (L : ℝ≥0∞) = ENNReal.ofReal r :=
+              (ENNReal.ofReal_coe_nnreal (p := L)).symm
+            rw [hL, ENNReal.ofReal_mul hr0]
+            ring_nf
+      · have h := hup v u hvu
+        rw [riemannianEDistOf_comm g (γ u) (γ v)]
+        calc
+          riemannianEDistOf g (γ v) (γ u) ≤ ENNReal.ofReal (r * (u - v)) := h
+          _ = (L : ℝ≥0∞) * edist u v := by
+            rw [edist_dist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hvu)]
+            have hL : (L : ℝ≥0∞) = ENNReal.ofReal r :=
+              (ENNReal.ofReal_coe_nnreal (p := L)).symm
+            rw [hL, ENNReal.ofReal_mul hr0]
+    have hγ1 : γ 1 = y := by simpa only [hγ] using hgeo1
+    have hxyE : edist x y = (L : ℝ≥0∞) := by
+      change riemannianEDistOf g x y = (L : ℝ≥0∞)
+      have hL : (L : ℝ≥0∞) = ENNReal.ofReal r :=
+        (ENNReal.ofReal_coe_nnreal (p := L)).symm
+      rw [hL]
+      exact (ENNReal.ofReal_toReal h).symm
+    have hminE : ∀ t ∈ Icc (0 : ℝ) 1,
+        edist x (γ t) = ENNReal.ofReal (t * (L : ℝ)) ∧
+        edist (γ t) y = ENNReal.ofReal ((1 - t) * (L : ℝ)) := by
+      intro t ht
+      constructor
+      · change riemannianEDistOf g x (γ t) = ENNReal.ofReal (t * (L : ℝ))
+        have hupper : riemannianEDistOf g x (γ t) ≤ ENNReal.ofReal (t * (L : ℝ)) := by
+          have h := hup 0 t (by linarith [ht.1])
+          rw [hγ0, sub_zero] at h
+          rw [show (L : ℝ) = r by rfl]
+          simpa [mul_comm] using h
+        have hlower : ENNReal.ofReal (t * (L : ℝ)) ≤ riemannianEDistOf g x (γ t) := by
+          have h := hlow 0 t ⟨le_rfl, by norm_num⟩ ht (by linarith [ht.1])
+          rw [hγ0, sub_zero] at h
+          rw [show (L : ℝ) = r by rfl]
+          simpa [mul_comm] using h
+        exact le_antisymm hupper hlower
+      · change riemannianEDistOf g (γ t) y = ENNReal.ofReal ((1 - t) * (L : ℝ))
+        have hupper : riemannianEDistOf g (γ t) y ≤ ENNReal.ofReal ((1 - t) * (L : ℝ)) := by
+          have h := hup t 1 ht.2
+          rw [hγ1] at h
+          rw [show (L : ℝ) = r by rfl]
+          simpa [mul_comm] using h
+        have hlower : ENNReal.ofReal ((1 - t) * (L : ℝ)) ≤ riemannianEDistOf g (γ t) y := by
+          have h := hlow t 1 ht ⟨by norm_num, le_rfl⟩ ht.2
+          rw [hγ1] at h
+          rw [show (L : ℝ) = r by rfl]
+          simpa [mul_comm] using h
+        exact le_antisymm hupper hlower
+    have hcore := Metric.edist_of_minimizing_geodesic (x := x) (y := y) (γ := γ) (L := L)
+      hxyE hγlip hminE
     rw [hshort s, hshort t]
-    exact hgoal s t hs ht
+    change edist (γ s) (γ t) = ENNReal.ofReal |s - t| * riemannianEDistOf g x y
+    rw [hcore s hs t ht]
+    rw [← ENNReal.ofReal_toReal h, ← ENNReal.ofReal_mul (abs_nonneg (s - t))]
+    congr 1
 
 end DifferentialGeometry.Geometry

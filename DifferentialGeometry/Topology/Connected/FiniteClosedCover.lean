@@ -1,4 +1,8 @@
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Topology.Connected.Clopen
+
+public section
 
 open Set
 

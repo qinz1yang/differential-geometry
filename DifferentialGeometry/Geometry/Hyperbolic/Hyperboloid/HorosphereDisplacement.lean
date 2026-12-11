@@ -1,13 +1,28 @@
-import DifferentialGeometry.Geometry.Affine.PlaneIsometry
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneMetric
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTransitivity
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryStabilizer
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Horosphere
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereAction
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereDistance
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphericalCoordinates
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import DifferentialGeometry.Geometry.Metric.Isometry.ProperDiscontinuity
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Geometry.Affine.PlaneIsometry
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTransitivity
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Horosphere
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereAction
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereDistance
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphericalCoordinates
+public import DifferentialGeometry.Geometry.Metric.Isometry.ProperDiscontinuity
+
+@[expose] public section
 
 noncomputable section
 
@@ -148,7 +163,7 @@ private theorem northPole_plane_displacement_sq_lower
   norm_num only at hcosh
   nlinarith
 
-private theorem exists_bound_north_height_of_small_displacement
+theorem exists_bound_north_height_of_small_displacement
     (Γ : Subgroup (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)) [DiscreteTopology Γ]
     (hfree : ∀ γ : Γ, γ ≠ 1 → ∀ x, (γ : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) x ≠ x)
     (hn : ∀ γ : Γ, boundaryHomeomorph (γ : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)
@@ -298,24 +313,5 @@ theorem exists_bound_time_sub_inner_of_small_displacement
     simpa only [sphereNorthPole_coe, EuclideanSpace.inner_single_right,
       starRingEnd_apply, star_trivial, one_mul] using hheight
   rwa [heighteq] at hbound
-
-
-theorem exists_bound_time_sub_space_zero_of_small_displacement
-    (Γ : Subgroup (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)) [DiscreteTopology Γ]
-    (hfree : ∀ γ : Γ, γ ≠ 1 → ∀ x, (γ : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) x ≠ x)
-    (hn : ∀ γ : Γ, boundaryHomeomorph (γ : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)
-      sphereNorthPole = sphereNorthPole)
-    (hs : ∀ γ : Γ, (lorentzExtension (γ : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃)
-      (1, (sphereNorthPole : E₃))).1 = 1)
-    (ε : ℝ) :
-    ∃ C : ℝ, ∀ x : Hyperboloid E₃,
-      (∃ γ : Γ, γ ≠ 1 ∧ dist ((γ : Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) x) x < ε) →
-      x.time - x.space 0 ≤ C := by
-  obtain ⟨C, hC⟩ := exists_bound_time_sub_inner_of_small_displacement
-    Γ hfree sphereNorthPole hn hs ε
-  refine ⟨C, ?_⟩
-  intro x hx
-  simpa only [sphereNorthPole_coe, EuclideanSpace.inner_single_right,
-    starRingEnd_apply, star_trivial, one_mul] using hC x hx
 
 end DifferentialGeometry.Hyperboloid

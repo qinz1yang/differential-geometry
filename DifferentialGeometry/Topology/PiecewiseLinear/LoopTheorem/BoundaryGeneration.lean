@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Cell.Coordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAttachmentKernel
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.Data.List.FinRange
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.Data.List.FinRange
+public import DifferentialGeometry.Topology.Attachment.Coordinates
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.LoopSpace.FreeLoopConjugacy
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
+public import DifferentialGeometry.Topology.Attachment.AttachmentFundamentalGroup
+
+@[expose] public section
 
 open Set
 open scoped ContinuousMap
@@ -42,11 +46,11 @@ theorem attachedTwoCellGeometricGeneratorLoopAtLeft_mk
     (hx₀ : x₀ ∈ attachedCellOuter (X := X) e ∩ attachedCellInner X D) :
     Path.Homotopic.Quotient.mk
         (circleToPath (attachedTwoCellGeometricGeneratorLoopAtLeft e hboundary x₀ hx₀)) =
-      (VanKampen.fundamentalGroupInterToLeft
+      FundamentalGroup.toPath ((VanKampen.fundamentalGroupInterToLeft
         (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀).hom
         (attachedCellOverlapTwoFundamentalGroupGenerator e hboundary
           (VanKampen.overlapBasepoint
-            (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀)) := by
+            (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀))) := by
   exact eq_of_heq
     (attachedTwoCellGeometricGeneratorLoop_mk_heq e hboundary x₀ hx₀)
 
@@ -100,50 +104,84 @@ theorem ker_fundamentalGroupMap_attachedCellOuter_eq_normalClosure
         (VanKampen.subsetToAmbient (attachedCellOuter (X := X) e))
         (VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1)) =
       Subgroup.normalClosure
-        ({Path.Homotopic.Quotient.mk
-            (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀))} :
+        ({FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+            (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀)))} :
           Set (FundamentalGroup (attachedCellOuter (X := X) e)
             (VanKampen.leftBasepoint
               (attachedCellOuter (X := X) e) x₀ hx₀.1))) := by
+  let U := attachedCellOuter (X := X) e
+  let _ : PathConnectedSpace U :=
+    pathConnectedSpace_attachedCellOuter e hX hD hboundary
+  let j := VanKampen.subsetToAmbient U
+  let xU₀ := VanKampen.leftBasepoint U x₀ hx₀.1
+  let p : X := Classical.choice inferInstance
+  let xU := attachedCellBaseToOuter e hboundary p
+  let q : Path xU xU₀ := PathConnectedSpace.somePath xU xU₀
+  let k := attachedCellBaseToOuterEquiv e hX hD hboundary p
+  let z : FundamentalGroup U xU₀ :=
+    (fundamentalGroupChangeBasepoint q).symm
+      (k (boundaryLoopClass e hX hD hboundary p))
   have hmaps :
-      (VanKampen.fundamentalGroupLeftToAmbient
-        (attachedCellOuter (X := X) e) x₀ hx₀.1).hom =
-      FundamentalGroup.map
-        (VanKampen.subsetToAmbient (attachedCellOuter (X := X) e))
-        (VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1) := by
-    ext g
+      (VanKampen.fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom =
+        FundamentalGroup.map j xU₀ := by
+    ext g : 1
     exact eq_of_heq
       (VanKampen.fundamentalGroup_mapOfEq_heq_map
-        (VanKampen.subsetToAmbient (attachedCellOuter (X := X) e))
-        (VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1) x₀
-        (VanKampen.leftBasepoint_toAmbient
-          (attachedCellOuter (X := X) e) x₀ hx₀.1) g)
+        j xU₀ x₀ (VanKampen.leftBasepoint_toAmbient U x₀ hx₀.1) g)
+  have hgen : MonoidHom.ker (FundamentalGroup.map j xU₀) =
+      Subgroup.normalClosure
+        ({FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+            (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀)))} :
+          Set (FundamentalGroup U xU₀)) := by
+    calc
+      MonoidHom.ker (FundamentalGroup.map j xU₀) =
+          MonoidHom.ker
+            (VanKampen.fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom :=
+        congrArg MonoidHom.ker hmaps.symm
+      _ = Subgroup.normalClosure
+          ({(VanKampen.fundamentalGroupInterToLeft U (attachedCellInner X D)
+              x₀ hx₀).hom
+              (attachedCellOverlapTwoFundamentalGroupGenerator e hboundary
+                (VanKampen.overlapBasepoint U (attachedCellInner X D) x₀ hx₀))} :
+            Set (FundamentalGroup U xU₀)) :=
+        ker_fundamentalGroup_attachedCellOuterToUnion_eq_normalClosure
+          e hX hD hboundary x₀ hx₀
+      _ = Subgroup.normalClosure
+          ({FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+              (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀)))} :
+            Set (FundamentalGroup U xU₀)) := by
+        rw [attachedTwoCellKernelGeneratorLoop_mk]
+  have hker : MonoidHom.ker (FundamentalGroup.map j xU₀) =
+      Subgroup.normalClosure ({z} : Set (FundamentalGroup U xU₀)) := by
+    calc
+      MonoidHom.ker (FundamentalGroup.map j xU₀) =
+          (MonoidHom.ker (FundamentalGroup.map j xU)).comap
+            (fundamentalGroupChangeBasepoint q) :=
+        ker_fundamentalGroupMap_changeBasepoint j q
+      _ = (Subgroup.normalClosure
+            ({k (boundaryLoopClass e hX hD hboundary p)} :
+              Set (FundamentalGroup U xU))).comap
+            (fundamentalGroupChangeBasepoint q) := by
+        rw [ker_fundamentalGroupMap_attachedCellOuter_at_eq_normalClosure
+          e hX hD hboundary p]
+      _ = Subgroup.normalClosure
+          ((fundamentalGroupChangeBasepoint q) ⁻¹'
+            ({k (boundaryLoopClass e hX hD hboundary p)} :
+              Set (FundamentalGroup U xU))) := by
+        rw [Subgroup.comap_normalClosure]
+      _ = Subgroup.normalClosure ({z} : Set (FundamentalGroup U xU₀)) := by
+        congr 1
+        ext g
+        change (fundamentalGroupChangeBasepoint q) g =
+            k (boundaryLoopClass e hX hD hboundary p) ↔ g = z
+        exact (MulEquiv.eq_symm_apply (fundamentalGroupChangeBasepoint q)).symm
   calc
-    MonoidHom.ker (FundamentalGroup.map
-        (VanKampen.subsetToAmbient (attachedCellOuter (X := X) e))
-        (VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1)) =
-        MonoidHom.ker
-          (VanKampen.fundamentalGroupLeftToAmbient
-            (attachedCellOuter (X := X) e) x₀ hx₀.1).hom :=
-      congrArg MonoidHom.ker hmaps.symm
+    MonoidHom.ker (FundamentalGroup.map j xU₀) =
+        Subgroup.normalClosure ({z} : Set (FundamentalGroup U xU₀)) := hker
     _ = Subgroup.normalClosure
-        ({(VanKampen.fundamentalGroupInterToLeft
-            (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀).hom
-            (attachedCellOverlapTwoFundamentalGroupGenerator e hboundary
-              (VanKampen.overlapBasepoint
-                (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀))} :
-          Set (FundamentalGroup (attachedCellOuter (X := X) e)
-            (VanKampen.leftBasepoint
-              (attachedCellOuter (X := X) e) x₀ hx₀.1))) :=
-      ker_fundamentalGroup_attachedCellOuterToUnion_eq_normalClosure
-        e hX hD hboundary x₀ hx₀
-    _ = Subgroup.normalClosure
-        ({Path.Homotopic.Quotient.mk
-            (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀))} :
-          Set (FundamentalGroup (attachedCellOuter (X := X) e)
-            (VanKampen.leftBasepoint
-              (attachedCellOuter (X := X) e) x₀ hx₀.1))) := by
-      rw [attachedTwoCellKernelGeneratorLoop_mk]
+        ({FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+            (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀)))} :
+          Set (FundamentalGroup U xU₀)) := hker.symm.trans hgen
 
 open Classical in
 theorem surjective_fundamentalGroupMap_attachedCellOuter
@@ -157,22 +195,31 @@ theorem surjective_fundamentalGroupMap_attachedCellOuter
     Function.Surjective (FundamentalGroup.map
       (VanKampen.subsetToAmbient (attachedCellOuter (X := X) e))
       (VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1)) := by
-  have hmaps :
-      (VanKampen.fundamentalGroupLeftToAmbient
-        (attachedCellOuter (X := X) e) x₀ hx₀.1).hom =
-      FundamentalGroup.map
-        (VanKampen.subsetToAmbient (attachedCellOuter (X := X) e))
-        (VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1) := by
-    ext g
-    exact eq_of_heq
-      (VanKampen.fundamentalGroup_mapOfEq_heq_map
-        (VanKampen.subsetToAmbient (attachedCellOuter (X := X) e))
-        (VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1) x₀
-        (VanKampen.leftBasepoint_toAmbient
-          (attachedCellOuter (X := X) e) x₀ hx₀.1) g)
-  rw [← hmaps]
-  exact surjective_fundamentalGroup_attachedCellOuterToUnion
-    e hX hD hboundary x₀ hx₀
+  let _ : PathConnectedSpace ↑(attachedCellOuter (X := X) e) :=
+    pathConnectedSpace_attachedCellOuter e hX hD hboundary
+  let p : X := Classical.choice inferInstance
+  let j := VanKampen.subsetToAmbient (attachedCellOuter (X := X) e)
+  let xU := attachedCellBaseToOuter e hboundary p
+  let xU₀ := VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1
+  have hsurj := surjective_fundamentalGroupMap_attachedCell e hX hD hboundary p
+  rw [map_attachedCellUnionInclusion e hboundary p] at hsurj
+  have hsurjU : Function.Surjective (FundamentalGroup.map j xU) :=
+    Function.Surjective.of_comp
+      (f := FundamentalGroup.map j xU)
+      (g := FundamentalGroup.map (attachedCellBaseToOuter e hboundary) p) hsurj
+  let q : Path xU₀ xU := PathConnectedSpace.somePath xU₀ xU
+  let qA := q.map j.continuous
+  intro y
+  obtain ⟨g, hg⟩ := hsurjU ((fundamentalGroupChangeBasepoint qA).symm y)
+  refine ⟨fundamentalGroupChangeBasepoint q g, ?_⟩
+  calc
+    FundamentalGroup.map j xU₀ (fundamentalGroupChangeBasepoint q g) =
+        fundamentalGroupChangeBasepoint qA (FundamentalGroup.map j xU g) :=
+      (fundamentalGroupChangeBasepoint_map_continuousMap j q g).symm
+    _ = fundamentalGroupChangeBasepoint qA
+          ((fundamentalGroupChangeBasepoint qA).symm y) :=
+      congrArg (fundamentalGroupChangeBasepoint qA) hg
+    _ = y := (fundamentalGroupChangeBasepoint qA).apply_symm_apply y
 
 theorem pathHomotopicQuotient_map_trans
     {A C : Type u} [TopologicalSpace A] [TopologicalSpace C]
@@ -192,56 +239,34 @@ theorem pathHomotopicQuotient_map_symm
   induction p using Path.Homotopic.Quotient.ind with
   | mk p => rfl
 
-theorem fundamentalGroupChangeBasepoint_map
-    {A C : Type u} [TopologicalSpace A] [TopologicalSpace C]
-    {a₀ a₁ : A} (f : C(A, C)) (q : Path a₀ a₁)
-    (g : FundamentalGroup A a₁) :
-    fundamentalGroupChangeBasepoint (q.map f.continuous)
-        (FundamentalGroup.map f a₁ g) =
-      FundamentalGroup.map f a₀ (fundamentalGroupChangeBasepoint q g) := by
-  rw [fundamentalGroupChangeBasepoint_apply, fundamentalGroupChangeBasepoint_apply]
-  change (Path.Homotopic.Quotient.trans
-      (Path.Homotopic.Quotient.mk (q.map f.continuous))
-      (FundamentalGroup.map f a₁ g)).trans
-        (Path.Homotopic.Quotient.symm
-          (Path.Homotopic.Quotient.mk (q.map f.continuous))) = _
-  change ((Path.Homotopic.Quotient.mk (q.map f.continuous)).trans
-      (Path.Homotopic.Quotient.map g f)).trans
-        (Path.Homotopic.Quotient.mk (q.map f.continuous)).symm =
-    Path.Homotopic.Quotient.map
-      (((Path.Homotopic.Quotient.mk q).trans g).trans
-        (Path.Homotopic.Quotient.mk q).symm) f
-  rw [pathHomotopicQuotient_map_trans, pathHomotopicQuotient_map_trans,
-    pathHomotopicQuotient_map_symm, Path.Homotopic.Quotient.mk_map]
-
 open Classical in
-theorem FreeLoop.conjugacyClass_postcompose
+theorem PiecewiseLinear.LoopTheorem.conjugacyClass_postcompose
     {A C : Type u} [TopologicalSpace A] [TopologicalSpace C]
     [PathConnectedSpace A] [PathConnectedSpace C]
     (f : C(A, C)) (γ : freeLoop A) (a : A) :
-    FreeLoop.conjugacyClass (FreeLoop.postcompose f γ) (f a) =
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass (FreeLoop.postcompose f γ) (f a) =
       ConjClasses.map (FundamentalGroup.map f a)
-        (FreeLoop.conjugacyClass γ a) := by
-  let δ := FreeLoop.basedRepresentative γ a
+        (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ a) := by
+  let δ := DifferentialGeometry.Topology.LoopSpace.basedRepresentative γ a
   let δf : basedCircleLoop (f a) := ⟨f.comp δ.1, by
     change f (δ.1 0) = f a
     rw [δ.2]⟩
   have hδf : δf.1.Homotopic (FreeLoop.postcompose f γ) :=
     (ContinuousMap.Homotopic.refl f).comp
-      (FreeLoop.basedRepresentative_homotopic γ a)
-  have hsource := FreeLoop.conjugacyClass_eq_mk_circleToPath γ a δ
-    (FreeLoop.basedRepresentative_homotopic γ a)
+      (DifferentialGeometry.Topology.LoopSpace.basedRepresentative_homotopic γ a)
+  have hsource := DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_circleToPath γ a δ
+    (DifferentialGeometry.Topology.LoopSpace.basedRepresentative_homotopic γ a)
   calc
-    FreeLoop.conjugacyClass (FreeLoop.postcompose f γ) (f a) =
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass (FreeLoop.postcompose f γ) (f a) =
         ConjClasses.mk (basedCircleFundamentalGroupClass δf) :=
-      FreeLoop.conjugacyClass_eq_mk_circleToPath _ _ δf hδf
+      DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_circleToPath _ _ δf hδf
     _ = ConjClasses.map (FundamentalGroup.map f a)
         (ConjClasses.mk (basedCircleFundamentalGroupClass δ)) := by
       change ConjClasses.mk (basedCircleFundamentalGroupClass δf) =
         ConjClasses.mk (FundamentalGroup.map f a (basedCircleFundamentalGroupClass δ))
       congr 1
     _ = ConjClasses.map (FundamentalGroup.map f a)
-        (FreeLoop.conjugacyClass γ a) := congrArg _ hsource.symm
+        (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ a) := congrArg _ hsource.symm
 
 open Classical in
 theorem loopClassMeets_postcompose_map
@@ -254,23 +279,11 @@ theorem loopClassMeets_postcompose_map
       (N.map (FundamentalGroup.map f a)) := by
   obtain ⟨g, hgC, hgN⟩ := hγ
   refine ⟨FundamentalGroup.map f a g, ?_, ⟨g, hgN, rfl⟩⟩
-  rw [FreeLoop.conjugacyClass_postcompose]
+  rw [PiecewiseLinear.LoopTheorem.conjugacyClass_postcompose]
   apply ConjClasses.mem_carrier_iff_mk_eq.mpr
   change ConjClasses.map (FundamentalGroup.map f a) (ConjClasses.mk g) =
-    ConjClasses.map (FundamentalGroup.map f a) (FreeLoop.conjugacyClass γ a)
+    ConjClasses.map (FundamentalGroup.map f a) (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ a)
   rw [ConjClasses.mem_carrier_iff_mk_eq.mp hgC]
-
-open Classical in
-noncomputable def attachedTwoCellOverlapPoint
-    {Y : Type u} [TopologicalSpace Y] {X D : Set Y}
-    (e : ClosedCell 2 ≃ₜ D)
-    (hboundary : ∀ d : ClosedCell 2, (e d : Y) ∈ X ↔
-      ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1) :
-    ↑(attachedCellOuter (X := X) e ∩ attachedCellInner X D) := by
-  let _ : PathConnectedSpace
-      ↑(attachedCellOuter (X := X) e ∩ attachedCellInner X D) :=
-    pathConnectedSpace_attachedCellOverlap_two e hboundary
-  exact Classical.choice inferInstance
 
 open Classical in
 theorem attachedCellOverlapTwoGeneratorCircle_surjective
@@ -329,6 +342,7 @@ theorem attachedCellOverlapTwoGeneratorCircle_surjective
         FundamentalGroup.mapOfEq h.toFun rfl from
       fundamentalGroupMulEquivOfHomotopyEquiv_toMonoidHom h x (h x) rfl]
     rw [FundamentalGroup.mapOfEq_apply]
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.map
         (Path.Homotopic.Quotient.mk (circleToPath γ)) h.toFun =
       Path.Homotopic.Quotient.map
@@ -340,7 +354,7 @@ theorem attachedCellOverlapTwoGeneratorCircle_surjective
     rw [hmaps, hγU, map_one]
   apply hg_ne
   have hγ : basedCircleFundamentalGroupClass γ = g :=
-    fundamentalGroupBasedCircleRepresentative_mk g
+    CategoryTheory.End.ext (fundamentalGroupBasedCircleRepresentative_mk g)
   rw [hγ] at hF
   exact F.injective (hF.trans (map_one F).symm)
 
@@ -475,31 +489,6 @@ noncomputable def attachedCellBaseToOuterHomotopyEquiv
   }
 
 open Classical in
-theorem bijective_fundamentalGroupMap_attachedCellBaseToOuter
-    {Y : Type u} [TopologicalSpace Y] {X D : Set Y}
-    (e : ClosedCell 2 ≃ₜ D) (hX : IsClosed X) (hD : IsClosed D)
-    (hboundary : ∀ d : ClosedCell 2, (e d : Y) ∈ X ↔
-      ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1) (p : X) :
-    Function.Bijective (FundamentalGroup.map (attachedCellBaseToOuter e hboundary) p) := by
-  let hbase : attachedCellBaseToOuter e hboundary p =
-      attachedCellBaseToOuter e hboundary p := rfl
-  have hbij := fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv
-    (attachedCellBaseToOuterHomotopyEquiv e hX hD hboundary) p
-    (attachedCellBaseToOuter e hboundary p) hbase
-  change Function.Bijective
-    (FundamentalGroup.mapOfEq (attachedCellBaseToOuter e hboundary) hbase) at hbij
-  have hmaps :
-      FundamentalGroup.mapOfEq (attachedCellBaseToOuter e hboundary) hbase =
-        FundamentalGroup.map (attachedCellBaseToOuter e hboundary) p := by
-    ext g
-    rw [FundamentalGroup.mapOfEq_apply]
-    rw [show hbase = rfl from Subsingleton.elim _ _,
-      Path.Homotopic.Quotient.cast_rfl_rfl]
-    rfl
-  rw [hmaps] at hbij
-  exact hbij
-
-open Classical in
 theorem surjective_fundamentalGroupMap_attachedCellOuter_at
     {Y : Type u} [TopologicalSpace Y] [T1Space Y]
     {X D : Set Y} [PathConnectedSpace X]
@@ -510,28 +499,14 @@ theorem surjective_fundamentalGroupMap_attachedCellOuter_at
     Function.Surjective (FundamentalGroup.map
       (VanKampen.subsetToAmbient (attachedCellOuter (X := X) e))
       (attachedCellBaseToOuter e hboundary p)) := by
-  let _ : PathConnectedSpace ↑(attachedCellOuter (X := X) e) :=
-    pathConnectedSpace_attachedCellOuter e hX hD hboundary
-  let x := attachedTwoCellOverlapPoint e hboundary
-  let x₀ : AttachedCellUnion X D := x.1
-  have hx₀ : x₀ ∈ attachedCellOuter (X := X) e ∩ attachedCellInner X D := x.2
-  let pU := attachedCellBaseToOuter e hboundary p
-  let xU := VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1
-  let q : Path pU xU := PathConnectedSpace.somePath pU xU
-  let j := VanKampen.subsetToAmbient (attachedCellOuter (X := X) e)
-  let qA := q.map j.continuous
-  have hsurj := surjective_fundamentalGroupMap_attachedCellOuter
-    e hX hD hboundary x₀ hx₀
-  intro y
-  obtain ⟨g, hg⟩ := hsurj ((fundamentalGroupChangeBasepoint qA).symm y)
-  refine ⟨fundamentalGroupChangeBasepoint q g, ?_⟩
-  calc
-    FundamentalGroup.map j pU (fundamentalGroupChangeBasepoint q g) =
-        fundamentalGroupChangeBasepoint qA (FundamentalGroup.map j xU g) :=
-      (fundamentalGroupChangeBasepoint_map j q g).symm
-    _ = fundamentalGroupChangeBasepoint qA ((fundamentalGroupChangeBasepoint qA).symm y) :=
-      congrArg (fundamentalGroupChangeBasepoint qA) hg
-    _ = y := (fundamentalGroupChangeBasepoint qA).apply_symm_apply y
+  have hsurj := surjective_fundamentalGroupMap_attachedCell e hX hD hboundary p
+  rw [map_attachedCellUnionInclusion e hboundary p] at hsurj
+  exact Function.Surjective.of_comp
+    (f := FundamentalGroup.map
+      (VanKampen.subsetToAmbient (attachedCellOuter (X := X) e))
+      (attachedCellBaseToOuter e hboundary p))
+    (g := FundamentalGroup.map (attachedCellBaseToOuter e hboundary) p)
+    hsurj
 
 open Classical in
 theorem surjective_attachedTwoCellFundamentalGroupHom
@@ -542,7 +517,7 @@ theorem surjective_attachedTwoCellFundamentalGroupHom
       ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1)
     (p : X) : Function.Surjective (attachedTwoCellFundamentalGroupHom e hboundary p) :=
   (surjective_fundamentalGroupMap_attachedCellOuter_at e hX hD hboundary p).comp
-    (bijective_fundamentalGroupMap_attachedCellBaseToOuter e hX hD hboundary p).2
+    (bijective_fundamentalGroupMap_attachedCellBaseToOuterAux e hX hD hboundary p).2
 
 open Classical in
 noncomputable def attachedTwoCellBoundaryFreeLoop
@@ -552,8 +527,8 @@ noncomputable def attachedTwoCellBoundaryFreeLoop
       ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1) :
     freeLoop X :=
   attachedTwoCellBoundaryLoop e hX hD hboundary
-    (attachedTwoCellOverlapPoint e hboundary).1
-    (attachedTwoCellOverlapPoint e hboundary).2
+    (attachedCellOverlapBasepoint e hboundary).1
+    (attachedCellOverlapBasepoint e hboundary).2
 
 theorem attachedTwoCellBoundaryFreeLoop_mem_attached_cell
     {Y : Type u} [TopologicalSpace Y] {X D : Set Y}
@@ -562,8 +537,8 @@ theorem attachedTwoCellBoundaryFreeLoop_mem_attached_cell
       ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1) (θ : loopCircle) :
     ((attachedTwoCellBoundaryFreeLoop e hX hD hboundary θ : X) : Y) ∈ D :=
   attachedTwoCellBoundaryLoop_mem_attached_cell e hX hD hboundary
-    (attachedTwoCellOverlapPoint e hboundary).1
-    (attachedTwoCellOverlapPoint e hboundary).2 θ
+    (attachedCellOverlapBasepoint e hboundary).1
+    (attachedCellOverlapBasepoint e hboundary).2 θ
 
 open Classical in
 theorem ker_attachedTwoCellFundamentalGroupHom_le_of_loopClassMeets
@@ -581,7 +556,7 @@ theorem ker_attachedTwoCellFundamentalGroupHom_le_of_loopClassMeets
   let pU := attachedCellBaseToOuter e hboundary p
   let j := VanKampen.subsetToAmbient U
   let i := FundamentalGroup.map j pU
-  let x := attachedTwoCellOverlapPoint e hboundary
+  let x := attachedCellOverlapBasepoint e hboundary
   let x₀ : A := x.1
   have hx₀ : x₀ ∈ U ∩ attachedCellInner X D := x.2
   let xU := VanKampen.leftBasepoint U x₀ hx₀.1
@@ -592,7 +567,7 @@ theorem ker_attachedTwoCellFundamentalGroupHom_le_of_loopClassMeets
   let qA := q.map j.continuous
   let γ := attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀
   let Nouter := N.map a
-  have ha := bijective_fundamentalGroupMap_attachedCellBaseToOuter
+  have ha := bijective_fundamentalGroupMap_attachedCellBaseToOuterAux
     e hX hD hboundary p
   let _ : PathConnectedSpace U :=
     pathConnectedSpace_attachedCellOuter e hX hD hboundary
@@ -610,54 +585,55 @@ theorem ker_attachedTwoCellFundamentalGroupHom_le_of_loopClassMeets
         (attachedTwoCellBoundaryFreeLoop e hX hD hboundary)) :=
     attachedTwoCellKernelGeneratorLoop_homotopic_boundaryLoop
       e hX hD hboundary x₀ hx₀
-  have hclass := FreeLoop.conjugacyClass_eq_of_homotopic hhom pU
-  have halong := FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong q γ
+  have hclass := DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_of_homotopic hhom pU
+  have halong := DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong q γ
   have hrepresentative : loopRepresentativeAlong q γ ∈ Nouter := by
     apply hcarrier
     apply ConjClasses.mem_carrier_iff_mk_eq.mpr
     exact halong.symm.trans hclass
-  let N₀ := Nouter.comap (fundamentalGroupChangeBasepoint q).toMonoidHom
-  let _ : N₀.Normal := Subgroup.Normal.comap (inferInstance : Nouter.Normal)
-    (fundamentalGroupChangeBasepoint q).toMonoidHom
-  have hgenerator : Path.Homotopic.Quotient.mk (circleToPath γ) ∈ N₀ := by
-    change fundamentalGroupChangeBasepoint q
-      (Path.Homotopic.Quotient.mk (circleToPath γ)) ∈ Nouter
-    exact hrepresentative
-  have hclosure : Subgroup.normalClosure
-      ({Path.Homotopic.Quotient.mk (circleToPath γ)} :
-        Set (FundamentalGroup U xU)) ≤ N₀ := by
-    apply Subgroup.normalClosure_le_normal
+  have hbconj : IsConj (a (boundaryLoopClass e hX hD hboundary p))
+      (loopRepresentativeAlong q γ) := by
+    have h := isConj_map_boundaryLoopClass e hX hD hboundary p q.symm
+    convert h using 1
+    · rfl
+    · symm
+      change (fundamentalGroupChangeBasepoint q.symm).symm
+          (attachedCellBoundaryGeneratorClass e hboundary x₀ hx₀) =
+        loopRepresentativeAlong q γ
+      rw [← fundamentalGroupChangeBasepoint_symm q.symm]
+      rw [Path.symm_symm]
+      dsimp [attachedCellBoundaryGeneratorClass]
+      exact congrArg (fundamentalGroupChangeBasepoint q)
+        (CategoryTheory.End.ext (attachedTwoCellKernelGeneratorLoop_mk e hboundary x₀ hx₀).symm)
+  have habN : a (boundaryLoopClass e hX hD hboundary p) ∈ Nouter := by
+    obtain ⟨c, hc⟩ := isConj_iff.mp hbconj
+    have hc' : a (boundaryLoopClass e hX hD hboundary p) =
+        c⁻¹ * loopRepresentativeAlong q γ * c := by
+      rw [← hc]
+      group
+    rw [hc']
+    simpa using (inferInstance : Nouter.Normal).conj_mem
+      (loopRepresentativeAlong q γ) hrepresentative c⁻¹
+  have hbN : boundaryLoopClass e hX hD hboundary p ∈ N := by
+    change a (boundaryLoopClass e hX hD hboundary p) ∈ N.map a at habN
+    rw [Subgroup.mem_map] at habN
+    obtain ⟨n, hn, hna⟩ := habN
+    have hnb : n = boundaryLoopClass e hX hD hboundary p := ha.1 hna
+    simpa [hnb] using hn
+  have hmap : attachedTwoCellFundamentalGroupHom e hboundary p =
+      FundamentalGroup.map (attachedCellUnionInclusion (X := X) (D := D)) p := by
+    rw [map_attachedCellUnionInclusion e hboundary p]
+    rfl
+  rw [show MonoidHom.ker (attachedTwoCellFundamentalGroupHom e hboundary p) =
+      MonoidHom.ker (FundamentalGroup.map
+        (attachedCellUnionInclusion (X := X) (D := D)) p) from
+    congrArg MonoidHom.ker hmap]
+  rw [ker_fundamentalGroupMap_attachedCell_eq_normalClosure e hX hD hboundary p]
+  exact Subgroup.normalClosure_le_normal (by
     intro z hz
-    rw [Set.mem_singleton_iff.mp hz]
-    exact hgenerator
-  intro g hg
-  have hfg := MonoidHom.mem_ker.mp hg
-  change i (a g) = 1 at hfg
-  let g₀ := (fundamentalGroupChangeBasepoint q).symm (a g)
-  have hag : fundamentalGroupChangeBasepoint q g₀ = a g :=
-    (fundamentalGroupChangeBasepoint q).apply_symm_apply (a g)
-  have hi₀ : FundamentalGroup.map j xU g₀ = 1 := by
-    apply (fundamentalGroupChangeBasepoint qA).injective
-    rw [fundamentalGroupChangeBasepoint_map]
-    rw [hag, hfg, map_one]
-  have hg₀closure : g₀ ∈ Subgroup.normalClosure
-      ({Path.Homotopic.Quotient.mk (circleToPath γ)} :
-        Set (FundamentalGroup U xU)) := by
-    rw [← ker_fundamentalGroupMap_attachedCellOuter_eq_normalClosure
-      e hX hD hboundary x₀ hx₀]
-    exact MonoidHom.mem_ker.mpr hi₀
-  have hg₀N : g₀ ∈ N₀ := hclosure hg₀closure
-  have hagN : a g ∈ Nouter := by
-    rw [← hag]
-    exact hg₀N
-  obtain ⟨n, hn, hng⟩ := hagN
-  rw [← ha.1 hng]
-  exact hn
-
-def attachedCellUnionInclusion
-    {Y : Type u} [TopologicalSpace Y] {X D : Set Y} :
-    C(X, AttachedCellUnion X D) :=
-  ContinuousMap.inclusion subset_union_left
+    rw [Set.mem_singleton_iff] at hz
+    subst z
+    exact hbN)
 
 theorem attachedCellBaseToUnion
     {Y : Type u} [TopologicalSpace Y] {X D : Set Y}
@@ -814,12 +790,12 @@ noncomputable def diskClosedCellHomeomorph [FiniteDimensional ℝ E]
     (q : Fin k → (Fin 3 → ℝ) → E)
     (hq : ∀ i, IsPLHomeomorphOn (q i) (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (D i))
     (i : Fin k) : ClosedCell 2 ≃ₜ D i :=
-  (DifferentialGeometry.Cell.stdSimplexClosedCellHomeomorph 2).symm.trans
+  (DifferentialGeometry.Topology.Attachment.stdSimplexClosedCellHomeomorph 2).symm.trans
     (hq i).homeomorph
 
 theorem stdSimplexClosedCellHomeomorph_norm_eq_one_iff
     (s : Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) :
-    ‖((DifferentialGeometry.Cell.stdSimplexClosedCellHomeomorph 2 s : ClosedCell 2) :
+    ‖((DifferentialGeometry.Topology.Attachment.stdSimplexClosedCellHomeomorph 2 s : ClosedCell 2) :
       EuclideanSpace ℝ (Fin 2))‖ = 1 ↔
       s ∈ DifferentialGeometry.Simplex.boundary (Fin 3) := by
   change ‖(DifferentialGeometry.Simplex.stdSimplexNormedBallHomeomorph
@@ -839,7 +815,7 @@ theorem diskClosedCellHomeomorph_mem_stage_iff [FiniteDimensional ℝ E]
     {i : Fin k} {l : List (Fin k)} (hil : i ∉ l) (d : ClosedCell 2) :
     ((diskClosedCellHomeomorph q hq i d : D i) : E) ∈ diskAttachmentStage B D l ↔
       ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1 := by
-  let s := (DifferentialGeometry.Cell.stdSimplexClosedCellHomeomorph 2).symm d
+  let s := (DifferentialGeometry.Topology.Attachment.stdSimplexClosedCellHomeomorph 2).symm d
   have hinter := disk_inter_diskAttachmentStage q hB hq hDB hdisj hil
   change q i s ∈ diskAttachmentStage B D l ↔ _
   constructor
@@ -854,15 +830,15 @@ theorem diskClosedCellHomeomorph_mem_stage_iff [FiniteDimensional ℝ E]
       rw [hst]
       exact ht.2
     have hnorm := (stdSimplexClosedCellHomeomorph_norm_eq_one_iff s).mpr hsboundary
-    rw [show DifferentialGeometry.Cell.stdSimplexClosedCellHomeomorph 2 s = d from
-      (DifferentialGeometry.Cell.stdSimplexClosedCellHomeomorph 2).apply_symm_apply d] at hnorm
+    rw [show DifferentialGeometry.Topology.Attachment.stdSimplexClosedCellHomeomorph 2 s = d from
+      (DifferentialGeometry.Topology.Attachment.stdSimplexClosedCellHomeomorph 2).apply_symm_apply d] at hnorm
     exact hnorm
   · intro hd
     have hnorm :
-        ‖((DifferentialGeometry.Cell.stdSimplexClosedCellHomeomorph 2 s).1 :
+        ‖((DifferentialGeometry.Topology.Attachment.stdSimplexClosedCellHomeomorph 2 s).1 :
           EuclideanSpace ℝ (Fin 2))‖ = 1 := by
-      rw [show DifferentialGeometry.Cell.stdSimplexClosedCellHomeomorph 2 s = d from
-        (DifferentialGeometry.Cell.stdSimplexClosedCellHomeomorph 2).apply_symm_apply d]
+      rw [show DifferentialGeometry.Topology.Attachment.stdSimplexClosedCellHomeomorph 2 s = d from
+        (DifferentialGeometry.Topology.Attachment.stdSimplexClosedCellHomeomorph 2).apply_symm_apply d]
       exact hd
     have hsboundary : s ∈ DifferentialGeometry.Simplex.boundary (Fin 3) :=
       (stdSimplexClosedCellHomeomorph_norm_eq_one_iff s).mp hnorm
@@ -1085,7 +1061,7 @@ theorem diskBoundaryLoopInRemovedSphere_range [FiniteDimensional ℝ E]
   let hboundary : ∀ d : ClosedCell 2, (e d : E) ∈ X ↔
       ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1 :=
     diskClosedCellHomeomorph_mem_stage_iff q hB hq hDB hdisj hil
-  let x := attachedTwoCellOverlapPoint e hboundary
+  let x := attachedCellOverlapBasepoint e hboundary
   calc
     Set.range (fun θ =>
         ((diskBoundaryLoopInRemovedSphere q hB hq hDB hdisj hil θ :

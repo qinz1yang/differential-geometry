@@ -1,15 +1,10 @@
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
-import DifferentialGeometry.Bundle.Orientation.Transport
-import DifferentialGeometry.Bundle.Orientation.BasisContinuity
-import Mathlib.Topology.Homeomorph.Defs
+module
 
-/-!
-# Unit vectors and orientations of an actual rank-one inner-product space
+public import Mathlib.Topology.Homeomorph.Defs
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.Transport
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 
-The singleton basis at a unit vector identifies its unit sphere with its orientation torsor.
-Negating the vector negates the orientation. This is the fibre kernel of LFR51's orientation-cover
-identification; it does not assert a global identification with the base tangent orientation cover.
--/
+public section
 
 set_option autoImplicit false
 
@@ -22,7 +17,7 @@ namespace DifferentialGeometry.Topology.VectorBundle
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
 omit [InnerProductSpace ℝ W] in
-private theorem unit_nonzero (u : {u : W // ‖u‖ = 1}) : u.val ≠ 0 := by
+theorem unit_nonzero (u : {u : W // ‖u‖ = 1}) : u.val ≠ 0 := by
   intro hz
   have hu := u.property
   rw [hz, norm_zero] at hu
@@ -34,7 +29,7 @@ def unitOrientation (hW : finrank ℝ W = 1) (u : {u : W // ‖u‖ = 1}) :
 
 variable {hW : finrank ℝ W = 1}
 
-theorem unitOrientation_neg (u : {u : W // ‖u‖ = 1}) :
+private theorem unitOrientation_neg (u : {u : W // ‖u‖ = 1}) :
     unitOrientation hW ⟨-u.val, by simpa using u.property⟩ = -unitOrientation hW u := by
   let b := basisSingleton (Fin 1) hW u.val (unit_nonzero u)
   have hb : basisSingleton (Fin 1) hW (-u.val)
@@ -48,7 +43,7 @@ theorem unitOrientation_neg (u : {u : W // ‖u‖ = 1}) :
   change (basisSingleton (Fin 1) hW (-u.val) _).orientation = -b.orientation
   rw [hb, Basis.orientation_neg_single]
 
-theorem unitOrientation_bijective (hW : finrank ℝ W = 1) :
+private theorem unitOrientation_bijective (hW : finrank ℝ W = 1) :
     Function.Bijective (unitOrientation hW) := by
   constructor
   · intro u v huv
@@ -66,18 +61,18 @@ theorem unitOrientation_bijective (hW : finrank ℝ W = 1) :
       rw [unitOrientation_neg (hW := hW) ⟨u, hu⟩]
       exact ho.symm
 
-def unitOrientationEquiv (hW : finrank ℝ W = 1) :
+private def unitOrientationEquiv (hW : finrank ℝ W = 1) :
     {u : W // ‖u‖ = 1} ≃ Orientation ℝ W (Fin 1) :=
   Equiv.ofBijective (unitOrientation hW) (unitOrientation_bijective hW)
 
-attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
+attribute [local instance] DifferentialGeometry.Topology.Orientation.VectorBundle.orientationTopology
 
 local instance unitOrientationDiscrete : DiscreteTopology (Orientation ℝ W (Fin 1)) := ⟨rfl⟩
 
 def unitOrientationHomeomorph (hW : finrank ℝ W = 1) :
     {u : W // ‖u‖ = 1} ≃ₜ Orientation ℝ W (Fin 1) := by
   letI unitOrientationsFinite : Finite (Orientation ℝ W (Fin 1)) :=
-    Finite.of_equiv Bool (DifferentialGeometry.VectorBundle.orientationEquivBool
+    Finite.of_equiv Bool (DifferentialGeometry.Topology.Orientation.VectorBundle.orientationEquivBool
       (basisSingleton (Fin 1) hW
         (Classical.choose (RankOneQuotient.exists_norm_eq_one_of_finrank_eq_one hW))
         (unit_nonzero ⟨_, Classical.choose_spec

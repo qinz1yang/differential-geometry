@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.InnerDual
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Semilinear
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.Invariant
+module
+
+public import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Semilinear
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.Invariant
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,12 +12,11 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 universe u uE uH uF
 
@@ -61,7 +63,7 @@ theorem parallelProperCone_heat_pot_supersolution_mem_of_potential_le
     [∀ x, CompleteSpace (F x)]
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (potential : Real → M → Real)
     (P : LinearIsometricTransport F)
@@ -70,7 +72,7 @@ theorem parallelProperCone_heat_pot_supersolution_mem_of_potential_le
     (x₀ : M)
     (u : Real → ∀ x, F x)
     (hsol : IsInnerDualHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G potential (C x₀)
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G potential (C x₀)
         (transportedSectionFamily F P x₀ u))
     (B : Real)
     (hpotential : ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, potential t x ≤ B)
@@ -92,7 +94,7 @@ theorem parallelProperCone_heat_supersolution_mem
     [∀ x, CompleteSpace (F x)]
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (P : LinearIsometricTransport F)
     (C : ProperConeFamily F)
@@ -100,7 +102,7 @@ theorem parallelProperCone_heat_supersolution_mem
     (x₀ : M)
     (u : Real → ∀ x, F x)
     (hsol : IsInnerDualHeatSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G (C x₀)
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G (C x₀)
         (transportedSectionFamily F P x₀ u))
     (hinit : ∀ x : M, u 0 x ∈ C x) :
     ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, u t x ∈ C x := by
@@ -112,7 +114,7 @@ theorem parallelProperCone_heat_reaction_mem_of_tangent
     [∀ x, CompleteSpace (F x)]
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (P : LinearIsometricTransport F)
     (C : ProperConeFamily F)
@@ -121,7 +123,7 @@ theorem parallelProperCone_heat_reaction_mem_of_tangent
     (reaction : Real → (x : M) → F x → F x)
     (u : Real → ∀ x, F x)
     (hsol : IsInnerProductHeatReactionOn
-      (RealTimeInterval.closed 0 T hT) G
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G
         (transportedReactionFamily F P x₀ reaction)
         (transportedSectionFamily F P x₀ u))
     (L : NNReal)
@@ -152,7 +154,7 @@ theorem parallelProperCone_heat_reaction_mem_of_tangent
       let q : F x := P.transport x₀ x p
       have hq : q ∈ C x := (hC.transport_mem_iff F x₀ x p).2 hp
       have htangentq := htangent t ht x q hq
-      have hmapped := ContinuousLinearEquiv.mapsTo_posTangentConeAt
+      have hmapped := InvariantSet.mapsTo_posTangentConeAt
         (P.transport x x₀).toContinuousLinearEquiv htangentq
       have himage : (P.transport x x₀).toContinuousLinearEquiv ''
           (C x : Set (F x)) = (C x₀ : Set (F x₀)) := by
@@ -172,7 +174,7 @@ theorem parallelProperCone_heat_reaction_mem_of_mapsTo
     [∀ x, CompleteSpace (F x)]
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (P : LinearIsometricTransport F)
     (C : ProperConeFamily F)
@@ -181,7 +183,7 @@ theorem parallelProperCone_heat_reaction_mem_of_mapsTo
     (reaction : Real → (x : M) → F x → F x)
     (u : Real → ∀ x, F x)
     (hsol : IsInnerProductHeatReactionOn
-      (RealTimeInterval.closed 0 T hT) G
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G
         (transportedReactionFamily F P x₀ reaction)
         (transportedSectionFamily F P x₀ u))
     (L : NNReal)
@@ -204,7 +206,7 @@ theorem parallelProperCone_heat_reaction_mem_of_dualZeroFace_nonneg
     [∀ x, CompleteSpace (F x)]
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (P : LinearIsometricTransport F)
     (C : ProperConeFamily F)
@@ -213,7 +215,7 @@ theorem parallelProperCone_heat_reaction_mem_of_dualZeroFace_nonneg
     (reaction : Real → (x : M) → F x → F x)
     (u : Real → ∀ x, F x)
     (hsol : IsInnerProductHeatReactionOn
-      (RealTimeInterval.closed 0 T hT) G
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G
         (transportedReactionFamily F P x₀ reaction)
         (transportedSectionFamily F P x₀ u))
     (L : NNReal)

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RelativeTriangulation
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RelativeTriangulationInduction
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RelativeTriangulation
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RelativeTriangulationInduction
+
+public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Refinement
 
 open Set _root_.Geometry
 
@@ -20,10 +24,10 @@ omit [DecidableEq E] in
 theorem exists_relative_triangulation
     (K D J : SimplicialComplex ℝ E) (hK : K.faces.Finite)
     (hDK : D.faces ⊆ K.faces) (hJ : J.faces.Finite)
-    (hJD : simplicialRefines J D) (hJs : J.space = D.space)
+    (hJD : Barycentric.Subdivision.simplicialRefines J D) (hJs : J.space = D.space)
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ T : SimplicialComplex ℝ E, T.faces.Finite ∧ T.space = K.space ∧
-      simplicialRefines T K ∧ J.faces ⊆ T.faces ∧
+      Barycentric.Subdivision.simplicialRefines T K ∧ J.faces ⊆ T.faces ∧
       ∀ s ∈ T.faces, s.card ≤ d + 1 := by
   classical
   exact exists_relative_refinement_of_boundary_filling boundary_simplex_filling
@@ -33,7 +37,7 @@ omit [FiniteDimensional ℝ E] in
 omit [DecidableEq E] in
 theorem complexRestriction_eq_of_prescribed_refinement
     (T D J : SimplicialComplex ℝ E) (hJT : J.faces ⊆ T.faces)
-    (hJD : simplicialRefines J D) (hJs : J.space = D.space) :
+    (hJD : Barycentric.Subdivision.simplicialRefines J D) (hJs : J.space = D.space) :
     complexRestriction T D = J := by
   classical
   apply SimplicialComplex.ext
@@ -47,7 +51,7 @@ theorem complexRestriction_eq_of_prescribed_refinement
         ((convexHull_min hst (convex_convexHull ℝ _))
           (s.centroid_mem_convexHull (T.nonempty_of_mem_faces hs.1)))
     obtain ⟨u, hu, hcu⟩ := SimplicialComplex.mem_space_iff.mp hc
-    exact J.down_closed hu (face_subset_of_centroid_mem T hs.1 (hJT hu) hcu)
+    exact J.down_closed hu (PiecewiseLinear.Polyhedral.Maps.face_subset_of_centroid_mem T hs.1 (hJT hu) hcu)
       (T.nonempty_of_mem_faces hs.1)
   · intro hs
     obtain ⟨t, ht, hst⟩ := hJD s hs
@@ -55,4 +59,4 @@ theorem complexRestriction_eq_of_prescribed_refinement
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Refinement

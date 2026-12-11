@@ -1,13 +1,28 @@
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
+module
 
-/-!
-# Consumer: LFR44's packets — disk-domain cover and rank-two collar from ONE smoothing
+public import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
 
-`exists_strong_edge_full_collar_cover` at `γ = 1/1000`, `β₂ = 10⁻⁷`: for a finite family of strong
-edge points, one smoothing `F` such that at every centre, for every LFR19-type coordinate `f` of
-the strong edge's splitting, the centre lies in the actual edge disk domain and the original pair
-`(f, F/ρ)` is onto `ℝ²` throughout the own-scale ball of every band point.
--/
+public section
 
 set_option autoImplicit false
 
@@ -15,18 +30,17 @@ noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 universe w uE uH uM
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-/-- One smoothing; every strong-edge centre is in its disk domain and the pair has rank two. -/
 theorem strong_edge_family_centre_in_disk_and_rankTwo :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ → 1 ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧
@@ -51,18 +65,18 @@ theorem strong_edge_family_centre_in_disk_and_rankTwo :
       J.Nonempty →
       (∀ p ∈ J, @isEdgePoint.{uM, w} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) p Δ b s) →
       (∀ p ∈ J, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-        SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
-      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
+        Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
+      (∀ p ∈ J, ∀ z ∈ ball p (b⁻¹ * ρ p), Comparison.SectionalBoundedBelowAt g z (-(b / ρ p) ^ 2)) →
       LipschitzWith Λ ρ → ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ →
       ∃ F : M → ℝ, ∀ p ∈ J,
         ∃ (Y : Type w) (mY : MetricSpace Y), letI := mY
-          ∃ (q : Y) (Fp : @KleinerLottApprox M (WithLp 2 (ℝ × Y))
+          ∃ (q : Y) (Fp : @KleinerLottApproximation.KleinerLottApprox M (WithLp 2 (ℝ × Y))
               (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p (WithLp.toLp 2 ((0 : ℝ), q)) b),
-          (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+          (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-            radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+            Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold I M :=
             radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : CompleteSpace M :=
@@ -81,7 +95,7 @@ theorem strong_edge_family_centre_in_disk_and_rankTwo :
           ∀ x ∈ ball p (100 * Δ), |f x| ≤ 10 * Δ →
             Δ / 10 ≤ F x / ρ p / (ρ x / ρ p) → F x / ρ p / (ρ x / ρ p) ≤ 10 * Δ →
             ∀ y ∈ ball x (100 * (ρ x / ρ p)), Function.Surjective (mvfderiv (I := I)
-              (edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]) y)) := by
+              (Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]) y)) := by
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hcov⟩ := exists_strong_edge_full_collar_cover.{w, uE, uH, uM}
     (β := 1 / 10000000) (γ := 1 / 1000) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num)
@@ -98,9 +112,8 @@ theorem strong_edge_family_centre_in_disk_and_rankTwo :
   obtain ⟨-, Y, mY, q, Fp, Qn, -, hblock⟩ := hcent p hp
   refine ⟨Y, mY, q, Fp, ?_⟩
   intro hmetric gR hnR f hfs hfL hfval htest
-  have hall := hblock f hfs hfL hfval htest
-  obtain ⟨⟨hdisk, -⟩, hcol⟩ := hall
-  have hΔpos : 0 < Δ := by linarith
+  obtain ⟨⟨hdisk, -⟩, hcol⟩ := hblock f hfs hfL hfval htest
+  have hΔpos : 0 < Δ := hΔ₀.trans_le hΔ
   refine ⟨hdisk (@mem_ball_self M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).toPseudoMetricSpace
     p (3 * Δ) (by positivity)), fun x hx hfx hη hη' y hy => ?_⟩
   obtain ⟨_hq, _hΦ, hJ'⟩ := hcol x hx hfx hη hη'

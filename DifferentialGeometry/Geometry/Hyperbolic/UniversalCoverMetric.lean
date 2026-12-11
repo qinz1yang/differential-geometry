@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Distance
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Distance
+
+public section
 
 open scoped Manifold ContDiff Bundle
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -14,8 +18,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem image_ball_proj_normalizedUniversalCoverIsometryEquiv (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -72,8 +76,8 @@ theorem image_ball_proj_normalizedUniversalCoverIsometryEquiv (g : SmoothRiemann
   exact UniversalCover.image_ball_proj_of_isometryEquiv gN
     (normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i) x r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem isCoveringMap_proj_normalizedUniversalCoverIsometryEquiv (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -127,8 +131,8 @@ theorem isCoveringMap_proj_normalizedUniversalCoverIsometryEquiv (g : SmoothRiem
   exact UniversalCover.proj_isCoveringMap.comp_homeomorph
     (normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i).toHomeomorph
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem lipschitzWith_proj_normalizedUniversalCoverIsometryEquiv (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -179,7 +183,8 @@ theorem lipschitzWith_proj_normalizedUniversalCoverIsometryEquiv (g : SmoothRiem
   let _ : T3Space (UniversalCover M) := inferInstance
   let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
-    ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
+    ⟨⟨ĝ.inner, (ContMDiff.continuous (I := I)
+      (I' := I.prod 𝓘(ℝ, E₃ →L[ℝ] E₃ →L[ℝ] ℝ)) ĝ.contMDiff), by intro x v w; rfl⟩⟩
   let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric I (UniversalCover M)
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
@@ -189,23 +194,24 @@ theorem lipschitzWith_proj_normalizedUniversalCoverIsometryEquiv (g : SmoothRiem
   let _ : T3Space M := inferInstance
   let _ : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨gN.toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : M → Type _) :=
-    ⟨⟨gN.inner, gN.contMDiff.continuous, by intro x v w; rfl⟩⟩
+    ⟨⟨gN.inner, (ContMDiff.continuous (I := I)
+      (I' := I.prod 𝓘(ℝ, E₃ →L[ℝ] E₃ →L[ℝ] ℝ)) gN.contMDiff), by intro x v w; rfl⟩⟩
   let _ : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M
   dsimp only
   intro i
   let e := normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i
   have hbase (x : M) (v : TangentSpace I x) :
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gN.inner x v v)) := by
-    rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-    rfl
+    exact (ofReal_norm v).symm.trans
+      (congrArg ENNReal.ofReal (norm_eq_sqrt_real_inner v))
   have hcover :
       letI : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) :=
         ⟨ĝ.toRiemannianMetric⟩
       ∀ (x : UniversalCover M) (v : TangentSpace I x),
         ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (ĝ.inner x v v)) := by
     intro x v
-    rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-    rfl
+    exact (ofReal_norm v).symm.trans
+      (congrArg ENNReal.ofReal (norm_eq_sqrt_real_inner v))
   have hp : LipschitzWith 1 (UniversalCover.proj : UniversalCover M → M) :=
     UniversalCover.proj_lipschitzWith_one gN hbase hcover
   simpa only [Function.comp_def, one_mul] using hp.comp e.isometry.lipschitzWith

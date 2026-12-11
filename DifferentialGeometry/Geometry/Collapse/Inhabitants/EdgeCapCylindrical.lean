@@ -1,23 +1,71 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
-import DifferentialGeometry.Topology.Diffeomorph.LinearIsometrySphere
-import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+module
 
-/-! Actual angular and positive-radius cap maps with the genuine cylindrical metric. -/
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
+public import DifferentialGeometry.Geometry.Metric.PolarCoordinates
+public import DifferentialGeometry.Topology.Diffeomorph.LinearIsometrySphere
+public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
+public import Mathlib.Topology.Algebra.ProperAction.Basic
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Action.Units
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Torsion.Free
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Nontrivial.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.DedekindDomain.Basic
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.ProperAction.Basic
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.Instances.ZMultiples
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff InnerProductSpace
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapCylindrical
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 local instance capPlaneDimensionFact : Fact (Module.finrank ℝ E2 = 1 + 1) := ⟨by simp⟩
-local instance capComplexDimensionFact : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by simp⟩
 
 def capAngle : AddCircle (1 : ℝ) ≃ₘ⟮𝓘(ℝ, ℝ), 𝓡 1⟯ Metric.sphere (0 : E2) 1 :=
   AddCircle.diffeomorphCircle.trans
@@ -28,9 +76,7 @@ theorem capAngle_coe (t : ℝ) :
       Complex.orthonormalBasisOneI.repr (Circle.exp (2 * Real.pi * t)).val := by
   change Complex.orthonormalBasisOneI.repr
     (AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ))).val = _
-  rw [DifferentialGeometry.Topology.Ehresmann.CircleFibre.diffeomorphCircle_coe]
-
-theorem capAngle_smooth : ContMDiff 𝓘(ℝ, ℝ) (𝓡 1) ∞ capAngle := capAngle.contMDiff
+  rw [AddCircle.diffeomorphCircle_apply_coe]
 
 theorem capAngle_surjective (q : Metric.sphere (0 : E2) 1) :
     ∃ a : AddCircle (1 : ℝ), capAngle a = q :=
@@ -127,7 +173,7 @@ theorem capAngle_round_pullback (q : AddCircle (1 : ℝ))
   have hflat := AddCircle.flatMetric_inner_mfderiv_coe t ar br
   exact hl.trans (congrArg (fun r : ℝ => (2 * Real.pi) ^ 2 * r) hflat.symm)
 
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Neck
 theorem cap_plane_polar_inner {e : E2} (he : ‖e‖ = 1) {v w : E2}
     (hv : ⟪e, v⟫_ℝ = 0) (hw : ⟪e, w⟫_ℝ = 0) {r : ℝ} (hr : 0 < r) (s t : ℝ) :
     surfaceMetric.inner (r • e) (s • e + r • v) (t • e + r • w) =
@@ -167,7 +213,14 @@ def capPolarPartial (ε : ℝ) (hε : 0 < ε) :
     (euclideanPolarDiffeomorph (E := E2) (n := 1))
 
 theorem capPolarPartial_apply (ε : ℝ) (hε : 0 < ε) (q : AddCircle (1 : ℝ) × ℝ) :
-    capPolarPartial ε hε q = (ε⁻¹ * q.2) • (capAngle q.1).val := rfl
+    capPolarPartial ε hε q = (ε⁻¹ * q.2) • (capAngle q.1).val := by
+  change (euclideanPolarDiffeomorph (E := E2) (n := 1))
+    ((capAngle.prodCongr (capPhysicalRadius ε hε)).toPartialDiffeomorph q) =
+      (ε⁻¹ * q.2) • (capAngle q.1).val
+  have hD : (capAngle.prodCongr (capPhysicalRadius ε hε)).toPartialDiffeomorph q =
+      (capAngle q.1, capPhysicalRadius ε hε q.2) := rfl
+  rw [hD, euclideanPolarDiffeomorph_apply]
+  rfl
 
 theorem capPolarPartial_source (ε : ℝ) (hε : 0 < ε) {q : AddCircle (1 : ℝ) × ℝ} :
     q ∈ (capPolarPartial ε hε).source ↔ 0 < q.2 := by
@@ -220,6 +273,50 @@ theorem cap_selected_angular_coefficient :
   simp only [capExampleEpsilon, div_pow, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   field_simp [hp]
 
+private theorem capPolarPartial_metric_formula (ε : ℝ) (hε : 0 < ε)
+    (q : AddCircle (1 : ℝ) × ℝ) (hq : transitionEnd ≤ ε⁻¹ * q.2)
+    (v w : TangentSpace (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) q) :
+    (scaledCapMetric ε hε).inner (capPolarPartial ε hε q)
+      (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) (capPolarPartial ε hε) q v)
+      (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) (capPolarPartial ε hε) q w) =
+      v.2 * w.2 + (2 * ε ^ 2 * (2 * Real.pi) ^ 2) *
+        AddCircle.flatMetric.inner q.1 v.1 w.1 := by
+  let r : ℝ := ε⁻¹ * q.2
+  let e : E2 := (capAngle q.1).val
+  let av := mfderiv 𝓘(ℝ, ℝ) (𝓡 1) capAngle q.1 v.1
+  let aw := mfderiv 𝓘(ℝ, ℝ) (𝓡 1) capAngle q.1 w.1
+  let s : ℝ := v.2
+  let t : ℝ := w.2
+  have hV : @Eq E2 (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2)
+      (capPolarPartial ε hε) q v)
+      ((s / ε) • e + r • dIncl (n := 1) (capAngle q.1) av) := by
+    have H := capPolarPartial_mfderiv ε hε q v
+    change @Eq E2 _ _ at H
+    simpa only [capRadialVelocity, s, r, av, e, div_eq_mul_inv, mul_comm] using H
+  have hW : @Eq E2 (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2)
+      (capPolarPartial ε hε) q w)
+      ((t / ε) • e + r • dIncl (n := 1) (capAngle q.1) aw) := by
+    have H := capPolarPartial_mfderiv ε hε q w
+    change @Eq E2 _ _ at H
+    simpa only [capRadialVelocity, t, r, aw, e, div_eq_mul_inv, mul_comm] using H
+  have hpoint : capPolarPartial ε hε q = r • e := rfl
+  have hm := congrArg₂ (fun a b : E2 =>
+    (scaledCapMetric ε hε).inner
+      (capPolarPartial ε hε q) a b) hV hW
+  have hp := congrArg (fun x : E2 => (scaledCapMetric ε hε).inner x
+    ((s / ε) • e + r • dIncl (n := 1) (capAngle q.1) av)
+    ((t / ε) • e + r • dIncl (n := 1) (capAngle q.1) aw)) hpoint
+  have hc := scaled_cap_cylindrical_inner ε hε
+    (norm_eq_of_mem_sphere (capAngle q.1))
+    (dIncl_orth (capAngle q.1) av) (dIncl_orth (capAngle q.1) aw) hq s t
+  have hang : @Eq ℝ
+      ⟪dIncl (n := 1) (capAngle q.1) av, dIncl (n := 1) (capAngle q.1) aw⟫_ℝ
+      ((2 * Real.pi) ^ 2 * AddCircle.flatMetric.inner q.1 v.1 w.1) :=
+    (roundMetric_inner (capAngle q.1) av aw).symm.trans (capAngle_round_pullback q.1 v.1 w.1)
+  have hall := (hm.trans hp).trans (hc.trans
+    (congrArg (fun a : ℝ => s * t + 2 * ε ^ 2 * a) hang))
+  simpa only [mul_assoc] using hall
+
 theorem capPolarPartial_selected_metric (q : AddCircle (1 : ℝ) × ℝ)
     (hq : transitionEnd ≤ capExampleEpsilon⁻¹ * q.2)
     (v w : TangentSpace (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) q) :
@@ -230,49 +327,12 @@ theorem capPolarPartial_selected_metric (q : AddCircle (1 : ℝ) × ℝ)
       (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2)
         (capPolarPartial capExampleEpsilon capExampleEpsilon_pos) q w) =
       (smallFlatCircleMetric.prod (euclideanMetric (E := ℝ))).inner q v w := by
-  let ε : ℝ := capExampleEpsilon
-  let r : ℝ := ε⁻¹ * q.2
-  let e : E2 := (capAngle q.1).val
-  let av := mfderiv 𝓘(ℝ, ℝ) (𝓡 1) capAngle q.1 v.1
-  let aw := mfderiv 𝓘(ℝ, ℝ) (𝓡 1) capAngle q.1 w.1
-  let s : ℝ := v.2
-  let t : ℝ := w.2
-  have hV : @Eq E2 (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2)
-      (capPolarPartial ε capExampleEpsilon_pos) q v)
-      ((s / ε) • e + r • dIncl (n := 1) (capAngle q.1) av) := by
-    have H := capPolarPartial_mfderiv ε capExampleEpsilon_pos q v
-    change @Eq E2 _ _ at H
-    simpa only [capRadialVelocity, s, r, av, e, div_eq_mul_inv, mul_comm] using H
-  have hW : @Eq E2 (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2)
-      (capPolarPartial ε capExampleEpsilon_pos) q w)
-      ((t / ε) • e + r • dIncl (n := 1) (capAngle q.1) aw) := by
-    have H := capPolarPartial_mfderiv ε capExampleEpsilon_pos q w
-    change @Eq E2 _ _ at H
-    simpa only [capRadialVelocity, t, r, aw, e, div_eq_mul_inv, mul_comm] using H
-  have hpoint : capPolarPartial ε capExampleEpsilon_pos q = r • e := rfl
-  have hm := congrArg₂ (fun a b : E2 =>
-    (scaledCapMetric ε capExampleEpsilon_pos).inner
-      (capPolarPartial ε capExampleEpsilon_pos q) a b) hV hW
-  have hp := congrArg (fun x : E2 => (scaledCapMetric ε capExampleEpsilon_pos).inner x
-    ((s / ε) • e + r • dIncl (n := 1) (capAngle q.1) av)
-    ((t / ε) • e + r • dIncl (n := 1) (capAngle q.1) aw)) hpoint
-  have hc := scaled_cap_cylindrical_inner ε capExampleEpsilon_pos
-    (norm_eq_of_mem_sphere (capAngle q.1))
-    (dIncl_orth (capAngle q.1) av) (dIncl_orth (capAngle q.1) aw) hq s t
-  have hang : @Eq ℝ
-      ⟪dIncl (n := 1) (capAngle q.1) av, dIncl (n := 1) (capAngle q.1) aw⟫_ℝ
-      ((2 * Real.pi) ^ 2 * AddCircle.flatMetric.inner q.1 v.1 w.1) :=
-    (roundMetric_inner (capAngle q.1) av aw).symm.trans (capAngle_round_pullback q.1 v.1 w.1)
-  have hall := (hm.trans hp).trans (hc.trans
-    (congrArg (fun a : ℝ => s * t + 2 * ε ^ 2 * a) hang))
-  have hcoeff : 2 * ε ^ 2 * (2 * Real.pi) ^ 2 = smallFlatCircleScale ^ 2 :=
-    cap_selected_angular_coefficient
+  have h := capPolarPartial_metric_formula capExampleEpsilon capExampleEpsilon_pos q hq v w
+  rw [cap_selected_angular_coefficient] at h
   rw [SmoothRiemannianMetric.prod_inner]
-  have hreal : @Eq ℝ ((euclideanMetric (E := ℝ)).inner q.2 v.2 w.2) (s * t) := by
-    change ⟪s, t⟫_ℝ = s * t
-    exact Real.inner_apply s t
-  rw [hreal]
-  change _ = smallFlatCircleScale ^ 2 * AddCircle.flatMetric.inner q.1 v.1 w.1 + s * t
-  exact hall.trans (by rw [← mul_assoc, hcoeff]; ring)
+  change _ = smallFlatCircleScale ^ 2 * AddCircle.flatMetric.inner q.1 v.1 w.1 +
+    ⟪v.2, w.2⟫_ℝ
+  rw [Real.inner_apply]
+  exact h.trans (add_comm _ _)
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapCylindrical
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

@@ -1,36 +1,22 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPhase
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
+module
 
-/-!
-# The fibre phase of a closed triangle block on a flat base
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPhase
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypScrews
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.PoincareDisk
 
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§2.4, confirmed by review 27). Phase data are the twists `kⱼ = qⱼ/pⱼ` of the three cones (cone `3`
-on the outer hole), the connection curvature `c` of the model, the signed fibre step `ℓ` and the
-inner vertices `v₁`, `v₂`; `e = -(k₁ + k₂ + k₃)`. With `φ_c = phaseArg c`, smooth cutoffs
-`step` (of `Re u`), `eta` and `chi` (of `|u|²`; `eta = 1` on `|u| ≤ 5/2`, `0` on `|u| ≥ 11/4`;
-`chi = 0` on `|u| ≤ 11/4`, `1` on `|u| ≥ 3`), the local gauges `ψⱼ z = -c (vⱼ × z)/2`,
-`χ₁ = eta·step`, `χ₂ = eta·(1 - step)` and `Λ = -π step - π chi (1 - step)`, the phase is
-`Θ(z, u) = (1 - chi)(k₁ φ_{3/2} u + k₂ φ_{-3/2} u) - chi k₃ φ₀ u + (2π/ℓ)(χ₁ ψ₁ z + χ₂ ψ₂ z) + e Λ`.
-The three wall rules (`theta_wallZero`, `theta_wallOne`, `theta_wallTwo`; the last one uses the
-closing equation `-c (v₁ × v₂) = ℓ e`) and the three vertex formulas (`theta_vertexOne`,
-`theta_vertexTwo`, `theta_outer`) are exact identities. The outer formula is the pure
-`-k₃ φ₀ - π e`; with `φ₀ (outerGerm_p z) = π - p arg z` (`phaseArg_compactOuterGerm`) it is
-`q₃ arg z` up to a constant, which is a sufficient (not a necessary) choice for the outer tube.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
+
 
 structure PhaseData where
   k₁ : ℝ
@@ -89,19 +75,17 @@ theorem chi_eq_zero {u : ℂ} (h : normSq u ≤ 121 / 16) : chi u = 0 :=
 theorem chi_eq_one {u : ℂ} (h : 9 ≤ normSq u) : chi u = 1 :=
   Real.smoothTransition.one_of_one_le (by rw [le_div_iff₀ (by norm_num)]; linarith)
 
-theorem step_conj (u : ℂ) : step (conj u) = step u := by simp [step]
-
 theorem eta_conj (u : ℂ) : eta (conj u) = eta u := by simp [eta]
 
 theorem chi_conj (u : ℂ) : chi (conj u) = chi u := by simp [chi]
 
-theorem lam_conj (u : ℂ) : lam (conj u) = lam u := by simp [lam, step_conj, chi_conj]
+theorem lam_conj (u : ℂ) : lam (conj u) = lam u := by simp [lam, step, Complex.conj_re, chi_conj]
 
 theorem chiOne_conj (u : ℂ) : chiOne (conj u) = chiOne u := by
-  simp [chiOne, eta_conj, step_conj]
+  simp [chiOne, eta_conj, step, Complex.conj_re]
 
 theorem chiTwo_conj (u : ℂ) : chiTwo (conj u) = chiTwo u := by
-  simp [chiTwo, eta_conj, step_conj]
+  simp [chiTwo, eta_conj, step, Complex.conj_re]
 
 theorem psi_add (v z z' : ℂ) : P.psi v z + P.psi v z' = -P.c * planeCrossC v (z + z') / 2 := by
   simp only [psi, planeCrossC, add_re, add_im]
@@ -247,21 +231,16 @@ theorem theta_outer {z u : ℂ} (h : 9 ≤ normSq u) :
   simp only [chiOne, chiTwo, lam, hc, he]
   ring
 
-theorem contDiff_normSq' : ContDiff ℝ ∞ (fun u : ℂ => normSq u) := by
-  have : (fun u : ℂ => normSq u) = fun u => u.re * u.re + u.im * u.im := by
-    funext u; rw [normSq_apply]
-  rw [this]
-  exact (reCLM.contDiff.mul reCLM.contDiff).add (imCLM.contDiff.mul imCLM.contDiff)
 
 theorem contDiff_step : ContDiff ℝ ∞ step :=
   Real.smoothTransition.contDiff.comp ((reCLM.contDiff.add contDiff_const).div_const 2)
 
 theorem contDiff_eta : ContDiff ℝ ∞ eta :=
   contDiff_const.sub (Real.smoothTransition.contDiff.comp
-    ((contDiff_normSq'.sub contDiff_const).div_const _))
+    ((Complex.contDiff_normSq.sub contDiff_const).div_const _))
 
 theorem contDiff_chi : ContDiff ℝ ∞ chi :=
-  Real.smoothTransition.contDiff.comp ((contDiff_normSq'.sub contDiff_const).div_const _)
+  Real.smoothTransition.contDiff.comp ((Complex.contDiff_normSq.sub contDiff_const).div_const _)
 
 theorem contDiff_psi (v : ℂ) : ContDiff ℝ ∞ (P.psi v) := by
   have : P.psi v = fun z => -P.c * (v.re * z.im - v.im * z.re) / 2 := by
@@ -277,7 +256,7 @@ theorem contDiffAt_chi_mul_phaseArg_zero {u₀ : ℂ}
   · exact contDiff_chi.contDiffAt.mul (contDiffAt_phaseArg h)
   · have hev : (fun u => chi u * phaseArg 0 u) =ᶠ[nhds u₀] fun _ => (0 : ℝ) := by
       have ho : IsOpen {u : ℂ | normSq u < 121 / 16} :=
-        isOpen_lt contDiff_normSq'.continuous continuous_const
+        isOpen_lt Complex.contDiff_normSq.continuous continuous_const
       filter_upwards [ho.mem_nhds h] with u hu
       rw [chi_eq_zero (le_of_lt hu), zero_mul]
     exact contDiffAt_const.congr_of_eventuallyEq hev
@@ -320,8 +299,8 @@ end PhaseData
 
 theorem phaseArg_compactOuterGerm {p : ℕ} {z : ℂ} (hz : z ≠ 0) (hzp : ‖z‖ ^ p < 7)
     (h1 : -(Real.pi / 2) ≤ p * arg z) (h2 : p * arg z < 3 * Real.pi / 2) :
-    phaseArg 0 (compactOuterGerm p z) = Real.pi - p * arg z := by
-  unfold phaseArg compactOuterGerm
+    phaseArg 0 (DifferentialGeometry.Geometry.Euclidean.compactOuterGerm p z) = Real.pi - p * arg z := by
+  unfold phaseArg DifferentialGeometry.Geometry.Euclidean.compactOuterGerm
   have hn : 0 < ‖z‖ := norm_pos_iff.mpr hz
   have hr : 0 < 7 / 2 - ‖z‖ ^ p / 2 := by linarith
   have hz' := norm_mul_exp_arg_mul_I z
@@ -346,6 +325,6 @@ theorem phaseArg_compactOuterGerm {p : ℕ} {z : ℂ} (hz : z ≠ 0) (hzp : ‖z
   rw [e, arg_real_mul _ hr, exp_mul_I, arg_cos_add_sin_mul_I ⟨by linarith, by linarith⟩]
   ring
 
-end ClosedTriangle
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

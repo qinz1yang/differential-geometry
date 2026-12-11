@@ -6,12 +6,18 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.AccessibleJoin
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import DifferentialGeometry.External.Schoenflies.Inversion
-import DifferentialGeometry.External.Schoenflies.ModelCurve
-import DifferentialGeometry.External.Schoenflies.ArcComplementPrep
-import DifferentialGeometry.External.Schoenflies.Graph.Drawing
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.AccessibleJoin
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+public import DifferentialGeometry.External.Schoenflies.Inversion
+public import DifferentialGeometry.External.Schoenflies.ModelCurve
+public import DifferentialGeometry.External.Schoenflies.ArcComplementPrep
+public import DifferentialGeometry.External.Schoenflies.Graph.Drawing
+
+@[expose] public section
 
 /-!
 # `lem:skeleton-crosscuts`: a crosscut inside one stage of the skeleton
@@ -182,7 +188,7 @@ theorem diff_subset_edgeArc [G.Finite] (h : IsStageOn G drawing C D)
   have hRclosed : IsClosed R := by
     refine (Graph.finite_vertexSet (G := G)).isCompact.isClosed.union ?_
     refine (Set.Finite.isCompact_biUnion ?_
-      fun f hf => h.isDrawing.isCompact_edgeArc hf.1).isClosed
+      fun f hf => by exact h.isDrawing.isCompact_edgeArc hf.1).isClosed
     exact (Graph.finite_edgeSet (G := G)).subset fun f hf => hf.1
   have hcover : pointSet G drawing ⊆ edgeArc drawing e ∪ R := by
     rintro p (hv | hp)
@@ -277,7 +283,7 @@ theorem interiorPart_subset_pointSet : interiorPart G drawing D ⊆ pointSet G d
 theorem isClosed_interiorPart [G.Finite] (h : IsDrawing G drawing) :
     IsClosed (interiorPart G drawing D) := by
   refine ((Graph.finite_vertexSet (G := G)).inter_of_left D).isCompact.isClosed.union ?_
-  refine (Set.Finite.isCompact_biUnion ?_ fun e he => h.isCompact_edgeArc he.1).isClosed
+  refine (Set.Finite.isCompact_biUnion ?_ fun e he => by exact h.isCompact_edgeArc he.1).isClosed
   exact (Graph.finite_edgeSet (G := G)).subset fun e he => he.1
 
 /-- The union of a subset of `Λ` with the closed edges meeting it. The blueprint attaches the
@@ -292,7 +298,7 @@ theorem subset_attachEdges {S : Set Plane} : S ⊆ attachEdges G drawing S := su
 theorem isClosed_attachEdges [G.Finite] (h : IsDrawing G drawing) {S : Set Plane}
     (hS : IsClosed S) : IsClosed (attachEdges G drawing S) := by
   refine hS.union ?_
-  refine (Set.Finite.isCompact_biUnion ?_ fun e he => h.isCompact_edgeArc he.1).isClosed
+  refine (Set.Finite.isCompact_biUnion ?_ fun e he => by exact h.isCompact_edgeArc he.1).isClosed
   exact (Graph.finite_edgeSet (G := G)).subset fun e he => he.1
 
 namespace IsStageOn
@@ -578,7 +584,7 @@ theorem exists_crosscut [G.Finite] (h : IsStageOn G drawing C D) {a b : Plane}
       · exact hbnb
     have hfin : (Sum.inl '' (V(G) ∩ D) ∪ Sum.inr '' EE : Set (Plane ⊕ β)).Finite :=
       (((Graph.finite_vertexSet (G := G)).inter_of_left D).image _).union
-        (((Graph.finite_edgeSet (G := G)).subset fun e he => he.1).image _)
+        (((Graph.finite_edgeSet (G := G)).subset fun e he => by exact he.1).image _)
     have hApoly : ∀ i ∈ (Sum.inl '' (V(G) ∩ D) ∪ Sum.inr '' EE : Set (Plane ⊕ β)),
         IsPolygonal (Sum.elim (fun v : Plane => ({v} : Set Plane)) (edgeArc drawing) i) := by
       rintro (v | e) hi

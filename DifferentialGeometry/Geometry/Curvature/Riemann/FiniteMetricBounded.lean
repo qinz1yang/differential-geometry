@@ -1,20 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+module
 
-/-!
-# The sectional curvature of a finite-order metric is bounded on compact sets
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergence
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 
-* `exists_abs_coefficientSectional_le` (kernel): for a `C²` symmetric positive coefficient field `c`
-  on an open set `U` and a compact `L ⊆ U`, `|coefficientSectional c y v w| ≤ Λ` on `L`, for ALL pairs
-  `(v, w)` (the degenerate pairs give `0`). Route: orthogonalize the pair inside its span
-  (`coefficientSectional_eq_of_span_eq`), bound the numerator by `C |v|² |w|²`
-  (`exists_eventually_abs_coefficientRm04_le` for the constant sequence) and the denominator from
-  below by uniform coercivity.
-* `exists_abs_sectionalCurvature_le_of_isCompact` (binding): the same for
-  `Bundle.ContMDiffRiemannianMetric.sectionalCurvature` of a `C^(r+1)` metric, `2 ≤ r`, on a compact
-  subset of the manifold (finite cover by chart balls, `IsCompact.induction_on`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -23,38 +13,26 @@ noncomputable section
 open Set Filter Metric Bundle
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Riemann
 
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn mapDerivNorm)
-
-/-- A constant sequence converges to its value in every `C^p` sense. -/
-theorem mapCPConvergenceOn_const {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] (K : Set V) (p : ℕ) (c : V → F) :
-    MapCPConvergenceOn K p (fun _ => c) c := by
-  intro ε hε
-  refine ⟨0, fun k _ r _ x _ => ?_⟩
-  have h0 : (fun y => c y - c y) = fun _ => (0 : F) := funext fun y => sub_self (c y)
-  simp only [mapDerivNorm, h0, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
-  exact hε.le
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn mapDerivNorm)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Kernel.** The coefficient sectional curvature of a `C²` positive symmetric field is bounded on
-a compact subset of its domain, uniformly in the pair. -/
 theorem exists_abs_coefficientSectional_le {U L : Set E} {c : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hU : IsOpen U) (hL : IsCompact L) (hLU : L ⊆ U) (hc : ContDiffOn ℝ 2 c U)
     (hsymm : ∀ y ∈ U, ∀ u v, c y u v = c y v u) (hpos : ∀ y ∈ U, ∀ v, v ≠ 0 → 0 < c y v v) :
-    ∃ Λ : ℝ, 0 ≤ Λ ∧ ∀ y ∈ L, ∀ v w : E, |coefficientSectional c y v w| ≤ Λ := by
-  obtain ⟨C, hC0, hCev⟩ := exists_eventually_abs_coefficientRm04_le hU hL hLU (fun _ => hc) hc
-    hpos (mapCPConvergenceOn_const L 2 c)
+    ∃ Λ : ℝ, 0 ≤ Λ ∧ ∀ y ∈ L, ∀ v w : E, |Coordinates.MetricJet.coefficientSectional c y v w| ≤ Λ := by
+  obtain ⟨C, hC0, hCev⟩ := Coordinates.MetricJet.exists_eventually_abs_coefficientRm04_le hU hL hLU (fun _ => hc) hc
+    hpos (MapCPConvergenceOn.const_seq c)
   obtain ⟨k, hC⟩ := hCev.exists
-  obtain ⟨lam, hlam, hco⟩ := exists_uniform_coercive_of_continuousOn hL (hc.continuousOn.mono hLU)
+  obtain ⟨lam, hlam, hco⟩ := DifferentialGeometry.Analysis.Analytic.exists_pos_lower_bound hL (hc.continuousOn.mono hLU)
     (fun y hy => hpos y (hLU hy))
   refine ⟨C / lam ^ 2, by positivity, fun y hy v w => ?_⟩
   have hyU := hLU hy
   have hs := hsymm y hyU
   by_cases hgram : c y v v * c y w w - (c y v w) ^ 2 = 0
-  · rw [coefficientSectional_def, hgram, div_zero, abs_zero]
+  · rw [Coordinates.MetricJet.coefficientSectional_def, hgram, div_zero, abs_zero]
     positivity
   have hv : v ≠ 0 := by
     rintro rfl
@@ -75,7 +53,7 @@ theorem exists_abs_coefficientSectional_le {U L : Set E} {c : E → E →L[ℝ] 
     field_simp
     ring
   have hgram_pos : 0 < c y v v * c y w w - (c y v w) ^ 2 :=
-    lt_of_le_of_ne (bilin_gram_nonneg hs (fun z => by
+    lt_of_le_of_ne (Coordinates.MetricJet.bilin_gram_nonneg hs (fun z => by
       by_cases hz : z = 0
       · rw [hz]; simp
       · exact (hpos y hyU z hz).le) v w) (Ne.symm hgram)
@@ -115,9 +93,9 @@ theorem exists_abs_coefficientSectional_le {U L : Set E} {c : E → E →L[ℝ] 
         exact Submodule.add_mem _ (Submodule.subset_span (by simp))
           (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
   have hcoy : IsCoercive (c y) := (c y).isCoercive_of_posDef (hpos y hyU)
-  have heq := coefficientSectional_eq_of_span_eq (hc.contDiffAt (hU.mem_nhds hyU))
+  have heq := Coordinates.MetricJet.coefficientSectional_eq_of_span_eq (hc.contDiffAt (hU.mem_nhds hyU))
     (eventually_of_mem (hU.mem_nhds hyU) hsymm) hcoy hli hspan
-  rw [← heq, coefficientSectional_def, hvw']
+  rw [← heq, Coordinates.MetricJet.coefficientSectional_def, hvw']
   have hden : 0 < c y v v * c y w' w' := mul_pos hvv hw'pos
   have hnum := hC y hy v w'
   have hv2 : lam * ‖v‖ ^ 2 ≤ c y v v := hco y hy v
@@ -127,12 +105,12 @@ theorem exists_abs_coefficientSectional_le {U L : Set E} {c : E → E →L[ℝ] 
   have hprod : lam ^ 2 * (‖v‖ ^ 2 * ‖w'‖ ^ 2) ≤ c y v v * c y w' w' := by
     have := mul_le_mul hv2 hw2 (by positivity) hvv.le
     nlinarith
-  calc |coefficientRm04 c y v w' w' v| * lam ^ 2 ≤ C * ‖v‖ ^ 2 * ‖w'‖ ^ 2 * lam ^ 2 :=
+  calc |DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 c y v w' w' v| * lam ^ 2 ≤ C * ‖v‖ ^ 2 * ‖w'‖ ^ 2 * lam ^ 2 :=
         mul_le_mul_of_nonneg_right hnum (by positivity)
     _ = C * (lam ^ 2 * (‖v‖ ^ 2 * ‖w'‖ ^ 2)) := by ring
     _ ≤ C * (c y v v * c y w' w') := mul_le_mul_of_nonneg_left hprod hC0
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Riemann
 
 namespace Bundle.ContMDiffRiemannianMetric
 
@@ -140,7 +118,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Sectional curvature is bounded on compact sets** (finite-order metric, `2 ≤ r`). -/
 theorem exists_abs_sectionalCurvature_le_of_isCompact {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r) {K : Set M} (hK : IsCompact K) :
@@ -172,7 +149,7 @@ theorem exists_abs_sectionalCurvature_le_of_isCompact {r : ℕ∞}
     obtain ⟨C, hC, hCv⟩ := g.isCoercive_chartInner q₀ hy
     exact lt_of_lt_of_le (mul_pos (mul_pos hC (norm_pos_iff.mpr hv)) (norm_pos_iff.mpr hv))
       (hCv v)
-  obtain ⟨Λ, hΛ, hbound⟩ := DifferentialGeometry.Analysis.exists_abs_coefficientSectional_le hT
+  obtain ⟨Λ, hΛ, hbound⟩ := DifferentialGeometry.Geometry.Curvature.Riemann.exists_abs_coefficientSectional_le hT
     (isCompact_closedBall y₀ (ε / 2)) hLsub hc (fun y _ u v => g.chartInner_symm q₀ y u v) hpos
   refine ⟨(extChartAt I q₀).source ∩ extChartAt I q₀ ⁻¹' closedBall y₀ (ε / 2),
     mem_nhdsWithin_of_mem_nhds (inter_mem (extChartAt_source_mem_nhds q₀)
@@ -180,7 +157,7 @@ theorem exists_abs_sectionalCurvature_le_of_isCompact {r : ℕ∞}
         (closedBall_mem_nhds y₀ (by linarith : (0 : ℝ) < ε / 2)))), Λ, hΛ, ?_⟩
   intro q hq v w
   rw [sectionalCurvature_eq_coefficientSectional g hn
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 q₀) hq.1 v w]
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 q₀) hq.1 v w]
   exact hbound _ hq.2 _ _
 
 end Bundle.ContMDiffRiemannianMetric

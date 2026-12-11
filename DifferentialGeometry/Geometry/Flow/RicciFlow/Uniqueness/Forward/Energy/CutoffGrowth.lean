@@ -1,20 +1,24 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.UniformCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.CutoffContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Noncompact
-import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyHierarchy
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CovariantSlotNorm
+module
+
+public import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyHierarchy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.CutoffContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.UniformCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Noncompact
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CovariantSlotNorm
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.ODE
-open scoped Topology
+open scoped _root_.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Geometry.Metric.Coordinates
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -88,7 +92,7 @@ theorem forward_unique_of_cutoff_energy_growth
   have hint (n : ℕ) (t : ℝ) :
       Integrable (fun x => χ n x ^ 2 * forwardUniqueDensity (I := I) g₁ g₂ t x)
         (riemannianMeasureFamily g₁ t) := by
-    apply DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    apply DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (g₁ t) (hcont n t)
     apply HasCompactSupport.mono (hχsupport n)
     intro x hx hzero
@@ -100,7 +104,7 @@ theorem forward_unique_of_cutoff_energy_growth
       deriv (u n) t ≤ K * u n t + (10 * L) * u (n + 1) t := by
     have he := henergy (χ n) (hχsupport n) t ht
     dsimp only at he
-    simp_rw [normSq0S_covGradBundleEquiv_smulRight, unitScalarRSLiftSection_apply_unit] at he
+    simp_rw [DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.normSq0S_covGradBundleEquiv_smulRight, unitScalarRSLiftSection_apply_unit] at he
     have hd : 0 ≤ ∫ x, χ n x ^ 2 * normSq0S (I := I) (g₁ t) x 5
         (metricNabla0S (I := I) (g₁ t) (S t) x) ∂riemannianMeasureFamily g₁ t :=
       integral_nonneg fun x => mul_nonneg (sq_nonneg _) (normSq0S_nonneg (I := I) (g₁ t) x 5 _)
@@ -142,7 +146,7 @@ theorem forward_unique_of_cutoff_energy_growth
       simp only [u, density_eq_zero_of_eq (I := I) g₁ g₂ hinitial, mul_zero, integral_zero]
   have hμpos : (riemannianMeasureFamily (I := I) (M := M) g₁ c).IsOpenPosMeasure := by
     rw [riemannianMeasureFamily_def]
-    exact riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) (g₁ c)
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) (g₁ c)
   have hzero : (fun x => forwardUniqueDensity (I := I) g₁ g₂ c x) = 0 := by
     funext x
     obtain ⟨n, hn⟩ := hχcover x
@@ -160,4 +164,4 @@ theorem forward_unique_of_cutoff_energy_growth
   · change (∫ x, forwardUniqueDensity (I := I) g₁ g₂ c x ∂riemannianMeasureFamily g₁ c) = 0
     simp only [hzero, Pi.zero_apply, integral_zero]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

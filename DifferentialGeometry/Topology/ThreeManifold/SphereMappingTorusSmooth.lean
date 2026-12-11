@@ -1,9 +1,41 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorus
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.Quotient
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorus
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,8 +43,6 @@ open Set Function
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology
-
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 namespace SphereMappingTorusIsotopy
 
@@ -41,15 +71,15 @@ theorem flatten_upper (D : SphereMappingTorusIsotopy) {t : ℝ} (ht : 2 / 3 ≤ 
   exact D.isotopy_one
 
 theorem contMDiff_flatten_apply (D : SphereMappingTorusIsotopy)
-    (hD : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1)) :
-    ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.flatten.isotopy p.2 p.1) :=
+    (hD : ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1)) :
+    ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.flatten.isotopy p.2 p.1) :=
   hD.comp (contMDiff_fst.prodMk
     (Real.smoothTransition.contDiff.contMDiff.comp
       (contMDiff_const.mul contMDiff_snd |>.sub contMDiff_const)))
 
 theorem contMDiff_flatten_symm_apply (D : SphereMappingTorusIsotopy)
-    (hD : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
-    ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.flatten.isotopy p.2).symm p.1) :=
+    (hD : ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
+    ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.flatten.isotopy p.2).symm p.1) :=
   hD.comp (contMDiff_fst.prodMk
     (Real.smoothTransition.contDiff.contMDiff.comp
       (contMDiff_const.mul contMDiff_snd |>.sub contMDiff_const)))
@@ -84,11 +114,11 @@ theorem sphereMappingTorusHomeomorph_flatten_seam (D : SphereMappingTorusIsotopy
     simp only [AddCircle.coe_add, AddCircle.coe_period, zero_add]
 
 private theorem isLocalDiffeomorph_sphere_prod_circle :
-    IsLocalDiffeomorph IC IC ∞
+    IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞
       (fun p : SphereTwo × ℝ => (p.1, (p.2 : AddCircle (1 : ℝ)))) := by
   intro p
   obtain ⟨d, hp, hd⟩ := AddCircle.isLocalDiffeomorph_coe p.2
-  let F : PartialDiffeomorph IC IC (SphereTwo × ℝ) (SphereTwo × AddCircle (1 : ℝ)) ∞ :=
+  let F : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) (SphereTwo × ℝ) (SphereTwo × AddCircle (1 : ℝ)) ∞ :=
     { toPartialEquiv := (PartialEquiv.refl SphereTwo).prod d.toPartialEquiv
       open_source := isOpen_univ.prod d.open_source
       open_target := isOpen_univ.prod d.open_target
@@ -108,14 +138,14 @@ def sphereMappingTorusChartedSpace (D : SphereMappingTorusIsotopy) :
 
 def sphereMappingTorusDiffeomorph (D : SphereMappingTorusIsotopy) :
     let _ := sphereMappingTorusChartedSpace D
-    Diffeomorph IC IC (SphereMappingTorus D.target) (SphereTwo × AddCircle (1 : ℝ)) ∞ :=
+    Diffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) (SphereMappingTorus D.target) (SphereTwo × AddCircle (1 : ℝ)) ∞ :=
   DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := IC) (n := ∞) (sphereMappingTorusHomeomorph D)
+    (I := ((𝓡 2).prod 𝓘(ℝ, ℝ))) (n := ∞) (sphereMappingTorusHomeomorph D)
 
 theorem sphereMappingTorusSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy) :
     let _ : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SphereMappingTorus D.target) :=
       sphereMappingTorusChartedSpace D.flatten
-    IsLocalDiffeomorph IC IC ∞ (sphereMappingTorusSeam D.target) := by
+    IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞ (sphereMappingTorusSeam D.target) := by
   let _ : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SphereMappingTorus D.target) :=
       sphereMappingTorusChartedSpace D.flatten
   have hproj := DifferentialGeometry.isLocalDiffeomorph_restrict_open
@@ -134,13 +164,12 @@ theorem sphereMappingTorusSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy
   rw [heq] at h
   exact h
 
-
 namespace SphereMappingTorusIsotopy
 
 def track (D : SphereMappingTorusIsotopy)
-    (hD : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
-    (hDi : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
-    Diffeomorph IC IC (SphereTwo × ℝ) (SphereTwo × ℝ) ∞ where
+    (hD : ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
+    (hDi : ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
+    Diffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) (SphereTwo × ℝ) (SphereTwo × ℝ) ∞ where
   toFun p := (D.isotopy p.2 p.1, p.2)
   invFun p := ((D.isotopy p.2).symm p.1, p.2)
   left_inv p := Prod.ext ((D.isotopy p.2).symm_apply_apply p.1) rfl
@@ -164,10 +193,10 @@ theorem sphereMappingTorusHomeomorph_interior (D : SphereMappingTorusIsotopy)
       (D.isotopy p.val.2 p.val.1, (p.val.2 : AddCircle (1 : ℝ))) := rfl
 
 theorem sphereMappingTorusInterior_isLocalDiffeomorph (D : SphereMappingTorusIsotopy)
-    (hD : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
-    (hDi : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
+    (hD : ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
+    (hDi : ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
     let _ := sphereMappingTorusChartedSpace D
-    IsLocalDiffeomorph IC IC ∞ (sphereMappingTorusInterior D.target) := by
+    IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞ (sphereMappingTorusInterior D.target) := by
   let _ := sphereMappingTorusChartedSpace D
   have hfull := DifferentialGeometry.isLocalDiffeomorph_comp
     isLocalDiffeomorph_sphere_prod_circle (D.track hD hDi).isLocalDiffeomorph
@@ -183,7 +212,7 @@ theorem sphereMappingTorusInterior_isLocalDiffeomorph (D : SphereMappingTorusIso
     apply (sphereMappingTorusHomeomorph D).injective
     change sphereMappingTorusHomeomorph D ((sphereMappingTorusHomeomorph D).symm _) = _
     rw [Homeomorph.apply_symm_apply, sphereMappingTorusHomeomorph_interior]
-  change IsLocalDiffeomorph IC IC ∞ ((sphereMappingTorusDiffeomorph D).symm ∘
+  change IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞ ((sphereMappingTorusDiffeomorph D).symm ∘
     (fun p : sphereMappingTorusInteriorDomain =>
       (D.isotopy p.val.2 p.val.1, (p.val.2 : AddCircle (1 : ℝ))))) at h
   rw [heq] at h
@@ -214,18 +243,18 @@ theorem sphereMappingTorus_interior_seam_cover
         rfl
 
 theorem sphereMappingTorus_flatten_smooth_charts (D : SphereMappingTorusIsotopy)
-    (hD : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
-    (hDi : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
+    (hD : ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
+    (hDi : ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
     let _ : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SphereMappingTorus D.target) :=
       sphereMappingTorusChartedSpace D.flatten
-    IsManifold IC ∞ (SphereMappingTorus D.target) ∧
-      IsLocalDiffeomorph IC IC ∞ (sphereMappingTorusInterior D.target) ∧
-      IsLocalDiffeomorph IC IC ∞ (sphereMappingTorusSeam D.target) := by
+    IsManifold ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞ (SphereMappingTorus D.target) ∧
+      IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞ (sphereMappingTorusInterior D.target) ∧
+      IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞ (sphereMappingTorusSeam D.target) := by
   let _ : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (SphereMappingTorus D.target) :=
     sphereMappingTorusChartedSpace D.flatten
   refine ⟨?_, ?_, sphereMappingTorusSeam_isLocalDiffeomorph D⟩
   · exact DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
-      (I := IC) (n := ∞) (sphereMappingTorusHomeomorph D.flatten)
+      (I := ((𝓡 2).prod 𝓘(ℝ, ℝ))) (n := ∞) (sphereMappingTorusHomeomorph D.flatten)
   · exact sphereMappingTorusInterior_isLocalDiffeomorph D.flatten
       (D.contMDiff_flatten_apply hD) (D.contMDiff_flatten_symm_apply hDi)
 

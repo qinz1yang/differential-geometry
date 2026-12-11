@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+module
+
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+
+public section
 
 noncomputable section
 open Set Filter Bundle
@@ -28,7 +31,7 @@ theorem contMDiff_parameterTangent_smul {β : ℝ × AddCircle (1 : ℝ) → ℝ
     contMDiff_parameterTangent.comp contMDiff_snd
   intro p₀
   have hVat := hV p₀
-  rw [Bundle.contMDiffAt_totalSpace] at hVat ⊢
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hVat ⊢
   refine ⟨hVat.1, ?_⟩
   let e := trivializationAt ℝ (TangentSpace 𝓘(ℝ, ℝ) : AddCircle (1 : ℝ) → Type) p₀.2
   have hfib := (hβ p₀).smul hVat.2

@@ -1,7 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckMarkSideBridge
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCoreTruncation
-import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NeckFamilySeparation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCoreTruncation
+public import DifferentialGeometry.Geometry.Neck.RetainedNeckSide
+public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPatchSelection
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreBall
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,22 +17,20 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
-
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-
 theorem retainedCore_subset_terminal_of_slices_removed
     {ι : Type*} {δ : ι → ℝ}
     (f : ∀ i, bufferedCylinder (δ i) → D.stage.Carrier)
     (t : ∀ c, P.hornIndex c → ℝ) (ht : ∀ c e, 0 < t c e)
-    (hcut : ∀ c ∈ P.component, ∀ e : P.hornIndex c, ∀ y : Sphere 2,
+    (hcut : ∀ c ∈ P.component, ∀ e : P.hornIndex c, ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       (P.horn c e (y, t c e)).val ∈ ⋃ i, removedSlab (f i)) :
     MapsTo (Subtype.val : cutCore f → D.stage.Carrier)
       (retainedCore f (scalarSublevelComponents D.slab.terminalRegularOpen D.terminal.metric f
@@ -47,13 +52,12 @@ theorem retainedCore_subset_terminal_of_slices_removed
   obtain ⟨x, _, hx⟩ := interior_subset (hsub ⟨p, hp, rfl⟩)
   exact hx ▸ x.property
 
-
 theorem retainedCore_subset_terminal_of_neck_slices
     {ι : Type*} {δ : ι → ℝ} (hδ : ∀ i, 0 < δ i)
     (f : ∀ i, bufferedCylinder (δ i) → D.stage.Carrier)
     (t : ∀ c, P.hornIndex c → ℝ) (ht : ∀ c e, 0 < t c e)
     (index : ∀ c, P.hornIndex c → ι)
-    (hneck : ∀ c ∈ P.component, ∀ e : P.hornIndex c, ∀ y : Sphere 2,
+    (hneck : ∀ c ∈ P.component, ∀ e : P.hornIndex c, ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       f (index c e) ⟨(y, 0), by
         change -(δ (index c e))⁻¹ - 1 < 0 ∧ 0 < (δ (index c e))⁻¹ + 1
         constructor <;> linarith [inv_pos.mpr (hδ (index c e))]⟩ =
@@ -70,7 +74,7 @@ theorem retainedCore_subset_terminal_of_neck_slices
   · change (-1 : ℝ) < 0 ∧ (0 : ℝ) < 1
     norm_num
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
 end
 
@@ -82,13 +86,12 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
-
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 abbrev HornCutIndex := Σ c : P.component, P.hornIndex c.val
 
@@ -97,7 +100,7 @@ def hornCutMap (δ : P.HornCutIndex → ℝ) (t : ∀ c, P.hornIndex c → ℝ)
   fun q => (P.horn j.1.val j.2 (q.val.1, t j.1.val j.2 - q.val.2)).val
 
 theorem horn_mem_component (c : ConnectedComponents D.slab.terminalRegularOpen)
-    (hc : c ∈ P.component) (e : P.hornIndex c) (y : Sphere 2) {a : ℝ} (ha : 0 ≤ a) :
+    (hc : c ∈ P.component) (e : P.hornIndex c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {a : ℝ} (ha : 0 ≤ a) :
     ConnectedComponents.mk (P.horn c e (y, a)) = c := by
   have hmem : P.horn c e (y, a) ∈
       P.core c ∪ ⋃ e, range (fun p : HalfNeckCylinder => P.horn c e p.val) :=
@@ -162,10 +165,9 @@ theorem horn_segment_subset_cutCore_hornCutMap
   change -1 < q.val.2 ∧ q.val.2 < 1 at hq
   linarith [hp.2.2, hq.2]
 
-
 theorem inner_horn_point_mem_retainedCore
     (δ : P.HornCutIndex → ℝ) (t : ∀ c, P.hornIndex c → ℝ)
-    (ht : ∀ c e, 1 < t c e) (j : P.HornCutIndex) (y : Sphere 2) :
+    (ht : ∀ c e, 1 < t c e) (j : P.HornCutIndex) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     ∃ hx : (P.horn j.1.val j.2 (y, t j.1.val j.2 - 1)).val ∈ cutCore (P.hornCutMap δ t),
       (⟨(P.horn j.1.val j.2 (y, t j.1.val j.2 - 1)).val, hx⟩ : cutCore (P.hornCutMap δ t)) ∈
         retainedCore (P.hornCutMap δ t)
@@ -175,10 +177,10 @@ theorem inner_horn_point_mem_retainedCore
   let core := cutCore (P.hornCutMap δ t)
   let S := P.core j.1.val ∪ P.horn j.1.val j.2 '' (univ ×ˢ Icc (0 : ℝ) (t j.1.val j.2 - 1))
   have hs : IsPreconnected S := by
-    have hsphere : IsPreconnected (univ : Set (Sphere 2)) := by
-      let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
+    have hsphere : IsPreconnected (univ : Set (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)) := by
+      let : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := isConnected_iff_connectedSpace.mp
         (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num)
-          (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
+          (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
       exact isPreconnected_univ
     have hprod := hsphere.prod (isPreconnected_Icc : IsPreconnected (Icc (0 : ℝ) (t j.1.val j.2 -
       1)))
@@ -210,7 +212,6 @@ theorem inner_horn_point_mem_retainedCore
   refine ⟨hsub q, x, hxlow, hsub p, ?_⟩
   exact hconstant p q
 
-
 theorem hornIndex_component_mem (c : ConnectedComponents D.slab.terminalRegularOpen)
     (e : P.hornIndex c) : c ∈ P.component := by
   by_contra hc
@@ -219,7 +220,7 @@ theorem hornIndex_component_mem (c : ConnectedComponents D.slab.terminalRegularO
 theorem hornCutMap_slices_removed
     (δ : P.HornCutIndex → ℝ) (hδ : ∀ j, 0 < δ j)
     (t : ∀ c, P.hornIndex c → ℝ) :
-    ∀ c ∈ P.component, ∀ e : P.hornIndex c, ∀ y : Sphere 2,
+    ∀ c ∈ P.component, ∀ e : P.hornIndex c, ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       (P.horn c e (y, t c e)).val ∈ ⋃ j, removedSlab (P.hornCutMap δ t j) := by
   intro c hc e y
   let j : P.HornCutIndex := ⟨⟨c, hc⟩, e⟩
@@ -244,7 +245,7 @@ theorem hornCutMap_retained_terminal
 
 theorem outer_horn_point_not_mem_truncatedRegion
     (t : ∀ c, P.hornIndex c → ℝ) (ht : ∀ c e, 0 < t c e)
-    (j : P.HornCutIndex) (y : Sphere 2) :
+    (j : P.HornCutIndex) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     P.horn j.1.val j.2 (y, t j.1.val j.2 + 1) ∉ P.truncatedRegion t := by
   intro hx
   obtain ⟨c, hc, hxC⟩ := mem_iUnion₂.mp hx
@@ -268,7 +269,7 @@ theorem outer_horn_point_not_mem_truncatedRegion
 theorem outer_horn_point_not_mem_retainedCore
     (δ : P.HornCutIndex → ℝ) (hδ : ∀ j, 0 < δ j)
     (t : ∀ c, P.hornIndex c → ℝ) (ht : ∀ c e, 0 < t c e)
-    (j : P.HornCutIndex) (y : Sphere 2)
+    (j : P.HornCutIndex) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     (hx : (P.horn j.1.val j.2 (y, t j.1.val j.2 + 1)).val ∈ cutCore (P.hornCutMap δ t)) :
     (⟨(P.horn j.1.val j.2 (y, t j.1.val j.2 + 1)).val, hx⟩ : cutCore (P.hornCutMap δ t)) ∉
       retainedCore (P.hornCutMap δ t)
@@ -289,10 +290,9 @@ theorem outer_horn_point_not_mem_retainedCore
   have hxx : x = P.horn j.1.val j.2 (y, t j.1.val j.2 + 1) := Subtype.ext heq
   exact P.outer_horn_point_not_mem_truncatedRegion t ht j y (hxx ▸ hxK)
 
-
 theorem outer_horn_point_mem_cutCore
     (δ : P.HornCutIndex → ℝ) (t : ∀ c, P.hornIndex c → ℝ)
-    (ht : ∀ c e, 1 < t c e) (j : P.HornCutIndex) (y : Sphere 2) :
+    (ht : ∀ c e, 1 < t c e) (j : P.HornCutIndex) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     (P.horn j.1.val j.2 (y, t j.1.val j.2 + 1)).val ∈ cutCore (P.hornCutMap δ t) := by
   intro hcut
   obtain ⟨k, q, hq, heq⟩ := mem_iUnion.mp hcut
@@ -330,14 +330,14 @@ theorem hornCutMap_retains_exactly_inner_side
     (δ : P.HornCutIndex → ℝ) (hδ : ∀ j, 0 < δ j)
     (t : ∀ c, P.hornIndex c → ℝ) (ht : ∀ c e, 1 < t c e)
     (j : P.HornCutIndex) :
-    (∀ y : Sphere 2,
+    (∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       ∃ hx : (P.horn j.1.val j.2 (y, t j.1.val j.2 - 1)).val ∈ cutCore (P.hornCutMap δ t),
         (⟨(P.horn j.1.val j.2 (y, t j.1.val j.2 - 1)).val, hx⟩ : cutCore (P.hornCutMap δ t)) ∈
           retainedCore (P.hornCutMap δ t)
             (scalarSublevelComponents D.slab.terminalRegularOpen D.terminal.metric (P.hornCutMap δ
               t)
               (P.coreRadius ^ 2)⁻¹)) ∧
-    (∀ y : Sphere 2,
+    (∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       ∃ hx : (P.horn j.1.val j.2 (y, t j.1.val j.2 + 1)).val ∈ cutCore (P.hornCutMap δ t),
         (⟨(P.horn j.1.val j.2 (y, t j.1.val j.2 + 1)).val, hx⟩ : cutCore (P.hornCutMap δ t)) ∉
           retainedCore (P.hornCutMap δ t)
@@ -349,7 +349,6 @@ theorem hornCutMap_retains_exactly_inner_side
   exact ⟨P.outer_horn_point_mem_cutCore δ t ht j y,
     P.outer_horn_point_not_mem_retainedCore δ hδ t (fun c e => lt_trans zero_lt_one (ht c e))
       j y _⟩
-
 
 private local instance : Finite P.HornCutIndex := by
   let := P.component_finite.fintype
@@ -386,7 +385,7 @@ theorem hornCutMap_cuttingSphereComponent_mem_iff
     rw [heq]
     exact iff_of_true hm rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
 end
 
@@ -398,7 +397,8 @@ open Set
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -407,7 +407,7 @@ variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D
 theorem exists_scalar_bound_hornCutMap_retained
     (t : ∀ c, P.hornIndex c → ℝ) (ht : ∀ c e, 0 < t c e) :
     ∃ K : ℝ, 0 < K ∧
-      (∀ (j : P.HornCutIndex) (y : Sphere 2),
+      (∀ (j : P.HornCutIndex) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2),
         metricScalarAt D.terminal.metric (P.horn j.1.val j.2 (y, t j.1.val j.2)) ≤ K) ∧
       ∀ δ : P.HornCutIndex → ℝ, (∀ j, 0 < δ j) →
         ∀ x : D.slab.terminalRegularOpen,
@@ -445,7 +445,7 @@ theorem exists_scalar_bound_hornCutMap_retained
     have hzx : z = x := Subtype.ext heq
     exact hzx ▸ hbound z hz
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
 end
 
@@ -457,7 +457,8 @@ open Set
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -466,8 +467,8 @@ variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D
 theorem exists_scalar_bound_of_neck_slices
     (t : ∀ c, P.hornIndex c → ℝ) (ht : ∀ c e, 0 < t c e) :
     ∃ K : ℝ, 0 < K ∧ ∀ (δ : P.HornCutIndex → ℝ) (order : P.HornCutIndex → ℕ)
-      (N : ∀ j, NormalizedNeck D.terminal.metric (δ j) (order j)),
-      (∀ (j : P.HornCutIndex) (y : Sphere 2),
+      (N : ∀ j, StaticCap.NormalizedNeck D.terminal.metric (δ j) (order j)),
+      (∀ (j : P.HornCutIndex) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2),
         (N j).chart ⟨(y, 0), by
           have := inv_pos.mpr (N j).delta_pos
           constructor <;> linarith⟩ = P.horn j.1.val j.2 (y, t j.1.val j.2)) →
@@ -520,7 +521,7 @@ theorem exists_scalar_bound_of_normalizedDatum_slices
     ∃ K : ℝ, 0 < K ∧ ∀ (δ : P.HornCutIndex → ℝ) (order : P.HornCutIndex → ℕ)
       (x₀ : P.HornCutIndex → D.slab.terminalRegularOpen)
       (d : ∀ j, normalizedDatum D.terminal.metric (x₀ j) (δ j) (order j)),
-      (∀ (j : P.HornCutIndex) (y : Sphere 2),
+      (∀ (j : P.HornCutIndex) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2),
         (d j).map ⟨(y, 0), by
           have := inv_pos.mpr (d j).precision_pos
           constructor <;> linarith⟩ = P.horn j.1.val j.2 (y, t j.1.val j.2)) →
@@ -551,7 +552,7 @@ theorem exists_scalar_bound_of_normalizedDatum_slices
     Subtype.ext hp
   exact hpx ▸ hscalar
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
 end
 
@@ -561,7 +562,8 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
@@ -571,7 +573,7 @@ private theorem core_subset_cutCore_of_central_horn_matching
     {ι : Type v} (δ : ι → ℝ)
     (e : ι → P.HornCutIndex) (a : ι → ℝ) (ha : ∀ j, 1 ≤ a j)
     (f : ∀ j, bufferedCylinder (δ j) → D.stage.Carrier)
-    (ν : ι → Sphere 2 → Sphere 2)
+    (ν : ι → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     (hmatch : ∀ j q, q ∈ centralDomain (δ j) →
       f j q = (P.horn (e j).1.val (e j).2 (ν j q.val.1, a j - q.val.2)).val)
     (c : ConnectedComponents D.slab.terminalRegularOpen) (hc : c ∈ P.component) :
@@ -597,7 +599,7 @@ theorem low_mem_interior_cutCore_of_central_horn_matching
     {ι : Type v} (δ : ι → ℝ)
     (e : ι → P.HornCutIndex) (a : ι → ℝ) (ha : ∀ j, 1 ≤ a j)
     (f : ∀ j, bufferedCylinder (δ j) → D.stage.Carrier)
-    (ν : ι → Sphere 2 → Sphere 2)
+    (ν : ι → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     (hmatch : ∀ j q, q ∈ centralDomain (δ j) →
       f j q = (P.horn (e j).1.val (e j).2 (ν j q.val.1, a j - q.val.2)).val)
     (x : D.slab.terminalRegularOpen)
@@ -614,7 +616,7 @@ theorem retainedCore_protected_of_central_horn_matching
     {ι : Type v} (δ : ι → ℝ)
     (e : ι → P.HornCutIndex) (a : ι → ℝ) (ha : ∀ j, 1 ≤ a j)
     (f : ∀ j, bufferedCylinder (δ j) → D.stage.Carrier)
-    (ν : ι → Sphere 2 → Sphere 2)
+    (ν : ι → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     (hmatch : ∀ j q, q ∈ centralDomain (δ j) →
       f j q = (P.horn (e j).1.val (e j).2 (ν j q.val.1, a j - q.val.2)).val)
     (x : D.slab.terminalRegularOpen)
@@ -646,6 +648,117 @@ theorem retainedCore_protected_of_central_horn_matching
   exact D.slab.terminalRegularOpen.isOpen.isOpenMap_subtype_val.image_interior_subset
     (P.core c) ⟨x, hxcore, rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 
+end
+
+set_option autoImplicit false
+noncomputable section
+open Set Manifold
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.ThreeManifold.Surgery
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+private local instance : Finite P.HornCutIndex := by
+  let : Finite P.component := P.component_finite.to_subtype
+  let (c : P.component) : Finite (P.hornIndex c.val) := P.hornIndex_finite c.val
+  infer_instance
+
+theorem exists_scale_threshold_protected_neck_family_retainedCore
+    (hε : ε ≤ 1 / 8646) {δ : ℝ} (hεδ : ε ≤ δ) (hδ1 : δ < 1)
+    (hfit : δ⁻¹ + 1 < ε⁻¹) (r : ∀ c, P.hornIndex c → ℝ) (L : ℝ) :
+    ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ Q : ℝ, Q₀ < Q → ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
+      ∃ (t δ₀ : ∀ c, P.hornIndex c → ℝ) (k : ∀ c, P.hornIndex c → ℕ)
+        (N : ∀ c e, StaticCap.NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
+        (hδ : ∀ c e, δ₀ c e ≤ δ),
+        (∀ c e, 0 < t c e ∧ (N c e).center = P.horn c e (y, t c e) ∧
+          (N c e).scale = Q ∧ δ₀ c e ≤ ε ∧ ⌊ε⁻¹⌋₊ + 1 ≤ k c e ∧
+          ∃ Θ : StaticCap.neckBuffer δ → positiveHornDomain,
+            IsSmoothEmbedding StaticCap.NeckCylinderModel StaticCap.NeckCylinderModel ∞ Θ ∧
+            (∀ q : StaticCap.neckBuffer δ,
+              P.horn c e (Θ q).val = ((N c e).monoDelta (hδ c e) hδ1).chart q) ∧
+            (∀ q : StaticCap.neckBuffer δ, r c e < (Θ q).val.2)) ∧
+        let f := fun j : P.HornCutIndex => fun q : bufferedCylinder δ =>
+          (((N j.1.val j.2).monoDelta (hδ j.1.val j.2) hδ1).chart q).val
+        let R := scalarSublevelComponents D.slab.terminalRegularOpen D.terminal.metric f L
+        (∀ j, _root_.Topology.IsOpenEmbedding (f j)) ∧
+        Pairwise (fun j j' => Disjoint (range (f j)) (range (f j'))) ∧
+        (∀ x : D.slab.terminalRegularOpen, metricScalarAt D.terminal.metric x ≤ L →
+          x.val ∈ interior ((Subtype.val : cutCore f → D.stage.Carrier) '' retainedCore f R)) ∧
+        (∀ C : ConnectedComponents (cutCore f),
+          (∃ z : cutCore f, ConnectedComponents.mk z = C ∧ z ∈ retainedCore f R) →
+          ∃ x : D.slab.terminalRegularOpen, metricScalarAt D.terminal.metric x ≤ L ∧
+            ∃ hx : x.val ∈ cutCore f, ConnectedComponents.mk (⟨x.val,hx⟩ : cutCore f) = C) := by
+  obtain ⟨Q₀,hQ₀,hfamily⟩ := P.exists_scale_threshold_disjoint_neck_family_in_horns
+    hε hεδ hδ1 hfit r L
+  refine ⟨Q₀,hQ₀,?_⟩
+  intro Q hQ y
+  obtain ⟨t,δ₀,k,N,hδ,hN,hdisjoint,hprotected⟩ := hfamily Q hQ y
+  refine ⟨t,δ₀,k,N,hδ,?_,?_⟩
+  · intro c e
+    obtain ⟨ht,hcenter,hscale,hδ₀,hk,_,_,_,Θ,hΘ,hmap,hdepth,_⟩ := hN c e
+    exact ⟨ht,hcenter,hscale,hδ₀,hk,Θ,hΘ,hmap,hdepth⟩
+  · let f := fun j : P.HornCutIndex => fun q : bufferedCylinder δ =>
+      (((N j.1.val j.2).monoDelta (hδ j.1.val j.2) hδ1).chart q).val
+    let R := scalarSublevelComponents D.slab.terminalRegularOpen D.terminal.metric f L
+    change (∀ j, _root_.Topology.IsOpenEmbedding (f j)) ∧ _
+    have hf : ∀ j, _root_.Topology.IsOpenEmbedding (f j) := by
+      intro j
+      let nj := (N j.1.val j.2).monoDelta (hδ j.1.val j.2) hδ1
+      have hn : _root_.Topology.IsOpenEmbedding nj.chart :=
+        ⟨nj.chart_smooth.isEmbedding, Manifold.isOpen_range_of_isSmoothEmbedding
+          (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]) nj.chart_smooth⟩
+      exact D.slab.terminalRegularOpen.isOpen.isOpenEmbedding_subtypeVal.comp hn
+    have hd : Pairwise (fun j j' => Disjoint (range (f j)) (range (f j'))) := by
+      intro j j' hj
+      rw [disjoint_left]
+      rintro x ⟨q,rfl⟩ ⟨q',heq⟩
+      have hindices : (⟨j.1.val,j.2⟩ : (c : ConnectedComponents D.slab.terminalRegularOpen) × P.hornIndex c) ≠
+          ⟨j'.1.val,j'.2⟩ := by
+        intro hh
+        apply hj
+        cases j with
+        | mk c e =>
+          cases j' with
+          | mk c' e' =>
+            have hcc := congrArg Sigma.fst hh
+            have hcc' : c = c' := Subtype.ext hcc
+            subst c'
+            exact congrArg (Sigma.mk c) (eq_of_heq (Sigma.mk.inj_iff.mp hh).2)
+      have hn := hdisjoint hindices
+      exact hn.le_bot ⟨subset_closure ⟨q,rfl⟩,
+        subset_closure ⟨q',Subtype.ext heq⟩⟩
+    let : LocallyPathConnectedSpace D.stage.Carrier :=
+      DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+    have hδpos : ∀ j : P.HornCutIndex, 0 < δ :=
+      fun j => ((N j.1.val j.2).monoDelta (hδ j.1.val j.2) hδ1).delta_pos
+    have hopen := (isClopen_retained_discardedCore hδpos f hf hd R).1.isOpen
+    refine ⟨hf,hd,?_,?_⟩
+    · intro x hx
+      have hint : x.val ∈ interior (cutCore f) := by
+        apply interior_mono ?_ (hprotected x hx)
+        intro z hz
+        change z ∉ ⋃ j, removedSlab (f j)
+        intro hcut
+        obtain ⟨j,q,_,heq⟩ := mem_iUnion.mp hcut
+        exact hz (mem_iUnion.mpr ⟨j.1.val,mem_iUnion.mpr ⟨j.2,q,heq⟩⟩)
+      let z : cutCore f := ⟨x.val,interior_subset hint⟩
+      have hz : z ∈ retainedCore f R := ⟨x,hx,z.property,rfl⟩
+      exact DifferentialGeometry.Topology.mem_interior_image_val_of_isOpen hopen hz hint
+    · intro C hC
+      obtain ⟨z,hz,hret⟩ := hC
+      change ConnectedComponents.mk z ∈ R at hret
+      rw [hz] at hret
+      exact hret
+
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
 end

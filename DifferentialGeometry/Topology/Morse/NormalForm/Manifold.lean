@@ -1,10 +1,15 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.Euclidean
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Local
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.LinearAlgebra.QuadraticForm.Real
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+public import DifferentialGeometry.Topology.Morse.NormalForm.Euclidean
+
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+
+public section
 
 open scoped Topology Manifold
 
@@ -13,7 +18,7 @@ namespace DifferentialGeometry.Topology.Morse
 open Filter
 open Set
 open DifferentialGeometry.Analysis
-open CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 noncomputable section
 
@@ -142,7 +147,7 @@ theorem fderiv_fderiv_eq_associated_chartHessian (f : E → ℝ) (hf : ContDiff 
     intro x
     rfl
   have hs : IsSymmSndFDerivAt ℝ f 0 := by
-    exact hf.contDiffAt.isSymmSndFDerivAt (by norm_num [minSmoothness])
+    exact hf.contDiffAt.isSymmSndFDerivAt (by simp)
   have hsymm : (fderiv ℝ (fderiv ℝ f) 0 a) b = (fderiv ℝ (fderiv ℝ f) 0 b) a :=
     IsSymmSndFDerivAt.eq hs a b
   have htwoL : 2 * (fderiv ℝ (fderiv ℝ f) 0 a) b =
@@ -379,7 +384,7 @@ private theorem morseLemma {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*
     rw [hpb]
     rw [h1]
     exact hmain
-  rcases Completion.morse_lemma_diagonal n h hh hcrit_h w hw hdiag_h
+  rcases NormalForm.morse_lemma_diagonal n h hh hcrit_h w hw hdiag_h
     with ⟨ψ, hψsource, hψtarget, hψ0, hψsmooth, hψsymmSmooth, hψnorm⟩
   rcases mem_nhds_iff.mp hg1Eq with ⟨U, hUg, hUopen, hU0⟩
   let D : Set (MorseModel n) := ψ.target ∩ (fun y => σ (ψ y)) ⁻¹' U
@@ -691,7 +696,7 @@ theorem morse_lemma_smooth {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*
     rw [hpb]
     rw [h1]
     exact hmain
-  rcases Completion.morse_lemma_diagonal_smooth n h hh hcrit_h w hw hdiag_h
+  rcases NormalForm.morse_lemma_diagonal_smooth n h hh hcrit_h w hw hdiag_h
     with ⟨ψ, hψsource, hψtarget, hψ0, hψsmooth, hψsymmSmooth, hψLocal, hψnorm⟩
   rcases mem_nhds_iff.mp hg1Eq with ⟨U, hUg, hUopen, hU0⟩
   let D : Set (MorseModel n) := ψ.target ∩ (fun y => σ (ψ y)) ⁻¹' U
@@ -1032,7 +1037,7 @@ theorem morse_lemma {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [Topo
   have hRlt : R < r := by dsimp [R]; linarith
   have hball : ∀ y : MorseModel n, morseNorm n y ≤ R → y ∈ T ⁻¹' S := by
     intro y hy
-    have hsup : ‖y‖ ≤ R := le_trans (supNorm_le_morseNorm y) hy
+    have hsup : ‖y‖ ≤ R := le_trans (morseNorm_piNorm_le y) hy
     have hmem : y ∈ Metric.ball (0 : MorseModel n) r := by
       rw [Metric.mem_ball, dist_zero_right]
       linarith

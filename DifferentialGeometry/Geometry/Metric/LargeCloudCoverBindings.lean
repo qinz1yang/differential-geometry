@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudCover
+module
+
+public import DifferentialGeometry.Geometry.Metric.LargeCloudCover
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 theorem exists_large_cloud_cover_of_blueprint_smallness
     (S T : Set H) (hST : S ⊆ T) (hS : TotallyBounded S)
@@ -44,4 +48,4 @@ theorem exists_large_cloud_cover_of_blueprint_smallness
   exact exists_large_cloud_cover_of_hausdorffEDist_le
     S T hST hS r P k hdim rmin R b B δ hrmin hlower hupper hb hB hδ hi hscale hcloud
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

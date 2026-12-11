@@ -1,19 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.L2Product
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
 
-/-!
-# Original two-stratum enlargement lies in its comparison ball (TCP01, last clause)
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Metric.L2Product
 
-Blueprint `master207B.tex`, TCP01 (`lem:fibration-first-comparison-list`, lines 5250–5309): LFR07's
-original residual bound and value error `< 1/10` give `d(p_i, q)/R_i < √((8 + 1/10)² + 1) + 1/10 < 10`
-whenever `|η_i(q)| ≤ 8`. Kernel form, in `R_i` units: a product map `F = (u, v)` to
-`ℝ² × Y` based at `p` (`u p = 0`), with distortion `< 1/10` between `q` and `p`, residual distance at most
-`1` and smooth coordinate within `1/10` of `u` at `q`.
--/
+public section
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+open Set Metric
+
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem dist_lt_ten_of_circle_coordinate {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     (F : X → WithLp 2 (EuclideanSpace ℝ (Fin 2) × Y)) (η : X → EuclideanSpace ℝ (Fin 2))
@@ -37,4 +33,36 @@ theorem dist_lt_ten_of_circle_coordinate {X Y : Type*} [MetricSpace X] [MetricSp
     nlinarith [dist_nonneg (x := F q) (y := F p)]
   linarith [(abs_lt.mp hdist).1]
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric
+
+namespace DifferentialGeometry.Geometry.Metric
+
+theorem dist_lt_ten_of_approx_product {M Y : Type*} [MetricSpace M] [MetricSpace Y]
+    {q : M} {a : Y} {β : ℝ} (F : M → WithLp 2 (EuclideanSpace ℝ (Fin 2) × Y))
+    (η : M → EuclideanSpace ℝ (Fin 2)) (hβ0 : 0 < β) (hβ : β ≤ 1 / 200)
+    (hbase : F q = WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), a))
+    (hdist : ∀ x ∈ ball q β⁻¹, |dist (F x) (F q) - dist x q| ≤ β)
+    (hres : ∀ x ∈ ball q 200, dist (F x).snd a < 1)
+    (hval : ∀ x ∈ ball q 200, ‖η x - (F x).fst‖ < 1 / 10) :
+    ∀ x ∈ ball q 200, ‖η x‖ ≤ 8 → x ∈ ball q 10 := by
+  intro x hx h8
+  have h200 : (200 : ℝ) ≤ β⁻¹ := by
+    rw [le_inv_comm₀ (by norm_num) hβ0]
+    linarith
+  have hxβ : x ∈ ball q β⁻¹ := _root_.Metric.ball_subset_ball h200 hx
+  have hq : q ∈ ball q β⁻¹ := mem_ball_self (inv_pos.mpr hβ0)
+  have hdistq := hdist x hxβ
+  have hp : (F q).fst = 0 := by
+    rw [hbase]
+    rfl
+  have hsnd : (F q).snd = a := by
+    rw [hbase]
+    rfl
+  refine DifferentialGeometry.Geometry.Metric.dist_lt_ten_of_circle_coordinate F η hp ?_ ?_
+    (hval x hx) h8
+  · exact hdistq.trans_lt (by linarith)
+  · rw [hsnd]
+    exact (hres x hx).le
+
+
+end DifferentialGeometry.Geometry.Metric

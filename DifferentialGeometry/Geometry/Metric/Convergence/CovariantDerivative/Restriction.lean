@@ -1,6 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+module
 
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -12,10 +22,9 @@ noncomputable section
 open Set Function Filter Bundle Manifold
 open scoped Manifold Topology ContDiff ENNReal
 
-open DifferentialGeometry.Geometry.Curvature.CovariantDerivative
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -29,7 +38,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 omit [SigmaCompactSpace M] in
 private theorem covDerivOfField_succ_eval
     (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
+    (A0 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (a : Nat)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
@@ -44,22 +53,22 @@ private theorem covDerivOfField_succ_eval
         ∑ p : Fin (a + 2),
           covDerivOfField (I := I) gRef A0 a x
             (Function.update (fun q : Fin (a + 2) => V q x) p
-              (((leviCivitaConnectionOfMetric (I := I) gRef)
+              (((leviCivitaConnection (I := I) gRef)
                   (fun y : M => V p y) x) (X x))) := by
   rw [covDerivOfField_succ, metricCovDerivStep_apply,
-    Tensor0SBundle.totalNabla0SFun_apply_section]
-  exact Tensor0SBundle.nabla0SFun_eval_smooth_slots
+    TensorNabla.Iterated.totalNabla0SFun_apply_section]
+  exact TensorNabla.Regularity.nabla0SFun_eval_smooth_slots
     (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-    (leviCivitaConnectionOfMetric (I := I) gRef) X V
+    (leviCivitaConnection (I := I) gRef) X V
     (covDerivOfField (I := I) gRef A0 a) x
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 theorem covDerivOfField_restrictOpen
     (gRef : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
-    [T2Space U] [IsManifold I 1 U] [IsManifold I 2 U] (A0U : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
+    [T2Space U] [IsManifold I 1 U] [IsManifold I 2 U] (A0U : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := U) (n := (∞ : WithTop ℕ∞)) 2)
-    (A0M : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
+    (A0M : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (hA0 : ∀ (x : U) (slots : Fin 2 → TangentSpace I x),
       A0U x slots = A0M (x : M) slots) :
@@ -120,7 +129,7 @@ theorem covDerivOfField_restrictOpen
           have hf : MDifferentiableAt I 𝓘(ℝ, ℝ)
               (fun z : M => covDerivOfField (I := I) gRef A0M a z
                 (fun q : Fin (a + 2) => V q z)) (x : M) :=
-            (Tensor0SBundle.tensor0SField_eval_smooth_slots_contMDiffAt
+            (TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
               (I := I) (covDerivOfField (I := I) gRef A0M a)
               (fun q : Fin (a + 2) => V q) (x : M)).mdifferentiableAt (by simp)
           rw [hscalar]
@@ -133,20 +142,20 @@ theorem covDerivOfField_restrictOpen
             (∑ p : Fin (a + 2),
               covDerivOfField (I := I) (gRef.restrictOpen (I := I) U) A0U a x
                 (Function.update (fun q : Fin (a + 2) => VU q x) p
-                  (((leviCivitaConnectionOfMetric (I := I) (gRef.restrictOpen (I := I) U))
+                  (((leviCivitaConnection (I := I) (gRef.restrictOpen (I := I) U))
                       (fun y : U => VU p y) x) (XU x)))) =
               ∑ p : Fin (a + 2),
                 covDerivOfField (I := I) gRef A0M a (x : M)
                   (Function.update (fun q : Fin (a + 2) => V q (x : M)) p
-                    (((leviCivitaConnectionOfMetric (I := I) gRef)
+                    (((leviCivitaConnection (I := I) gRef)
                         (fun z : M => V p z) (x : M)) (X (x : M)))) := by
           apply Finset.sum_congr rfl
           intro p _
           set covL : TangentSpace I x :=
-            ((leviCivitaConnectionOfMetric (I := I) (gRef.restrictOpen (I := I) U))
+            ((leviCivitaConnection (I := I) (gRef.restrictOpen (I := I) U))
               (fun y : U => VU p y) x) (XU x) with hcovL_def
           set covR : TangentSpace I (x : M) :=
-            ((leviCivitaConnectionOfMetric (I := I) gRef)
+            ((leviCivitaConnection (I := I) gRef)
               (fun z : M => V p z) (x : M)) (X (x : M)) with hcovR_def
           have hcov : covL = covR := by
             have hcov' := metricCov_restrictOpen_globalSection (I := I) gRef U (V p) x (X (x : M))
@@ -204,5 +213,112 @@ theorem covDerivOfField_restrictOpen
       rw [hcons, hconsM] at hsmooth
       exact hsmooth
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+theorem ricciSection_restrictOpen
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M] [IsManifold I 1 M]
+    (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
+    [T2Space U] [BoundarylessManifold I U]
+    [IsManifold I 1 U]
+    (x : U) (slots : Fin 2 → TangentSpace I x) :
+    CovariantDerivative.ricciSection (I := I)
+        (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U))
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I)
+          (g.restrictOpen (I := I) U)) x slots
+      = CovariantDerivative.ricciSection (I := I)
+          (leviCivitaConnection (I := I) g)
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)
+          (x : M) slots := by
+  simpa only [metricRicci, metricCov, mfderiv_subtype_val_apply] using
+    RicciRestriction.metricRicci_restrictOpen_eval (I := I) g U x slots
+
+theorem ricCovTower_restrictOpen
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M] [IsManifold I 1 M] [IsManifold I 2 M]
+    (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
+    [T2Space U] [BoundarylessManifold I U]
+    [IsManifold I 1 U] [IsManifold I 2 U]
+    (s : ℕ) (x : U) (slots : Fin (2 + s) → TangentSpace I x) :
+    Bounds.ricCovTower (I := I) (g.restrictOpen (I := I) U)
+        (g.restrictOpen (I := I) U) s x slots
+      = Bounds.ricCovTower (I := I) g g s (x : M) slots := by
+  let slotsU : Fin (s + 2) → TangentSpace I x := slots ∘ (DerivativeNorm.acEquiv s).symm
+  let slotsM : Fin (2 + s) → TangentSpace I (x : M) := fun i => slots i
+  let slotsCovM : Fin (s + 2) → TangentSpace I (x : M) :=
+    slotsM ∘ (DerivativeNorm.acEquiv s).symm
+  let slotsUCoe : Fin (s + 2) → TangentSpace I (x : M) := fun i => slotsU i
+  have hrestrict := covDerivOfField_restrictOpen (I := I) g U
+    (CovariantDerivative.ricciSection (I := I)
+      (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U))
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I)
+        (g.restrictOpen (I := I) U)))
+    (CovariantDerivative.ricciSection (I := I)
+      (leviCivitaConnection (I := I) g)
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g))
+    (ricciSection_restrictOpen (I := I) g U) s x slotsU
+  change covDerivOfField (I := I) (g.restrictOpen (I := I) U)
+      (CovariantDerivative.ricciSection (I := I)
+        (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U))
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I)
+          (g.restrictOpen (I := I) U))) s x slotsU =
+    covDerivOfField (I := I) g
+      (CovariantDerivative.ricciSection (I := I)
+        (leviCivitaConnection (I := I) g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g))
+      s (x : M) slotsUCoe at hrestrict
+  have hslots : slotsUCoe = slotsCovM := by
+    funext i
+    rfl
+  rw [hslots] at hrestrict
+  rw [DerivativeNorm.covDerivOfField_apply_eq_iterCov (I := I),
+    DerivativeNorm.covDerivOfField_apply_eq_iterCov (I := I)] at hrestrict
+  change
+    (iterCov (I := I) (g.restrictOpen (I := I) U) 2
+      (CovariantDerivative.ricciSection (I := I)
+        (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U))
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I)
+          (g.restrictOpen (I := I) U))) s x) slots =
+      (iterCov (I := I) g 2
+        (CovariantDerivative.ricciSection (I := I)
+          (leviCivitaConnection (I := I) g)
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g))
+        s (x : M)) slotsM
+  convert hrestrict using 2 <;>
+    funext i
+  · change slots i = slots ((DerivativeNorm.acEquiv s).symm ((DerivativeNorm.acEquiv s) i))
+    rw [Equiv.symm_apply_apply]
+  · change slotsM i = slotsM ((DerivativeNorm.acEquiv s).symm ((DerivativeNorm.acEquiv s) i))
+    rw [Equiv.symm_apply_apply]
+
+theorem ricCovTower_normSq0S_restrictOpen
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [BoundarylessManifold I M] [IsManifold I 1 M] [IsManifold I 2 M]
+    (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
+    [T2Space U] [BoundarylessManifold I U]
+    [IsManifold I 1 U] [IsManifold I 2 U]
+    (s : ℕ) (x : U) :
+    TensorInner.FiberMetric.normSq0S (I := I) (g.restrictOpen (I := I) U) x (2 + s)
+        (Bounds.ricCovTower (I := I) (g.restrictOpen (I := I) U)
+          (g.restrictOpen (I := I) U) s x)
+      = TensorInner.FiberMetric.normSq0S (I := I) g (x : M) (2 + s)
+          (Bounds.ricCovTower (I := I) g g s (x : M)) := by
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply
+    (I := I) g U (2 + s) x
+    (Bounds.ricCovTower (I := I) (g.restrictOpen (I := I) U) (g.restrictOpen (I := I) U) s x)]
+  have htensor :
+      Bounds.ricCovTower (I := I) (g.restrictOpen (I := I) U) (g.restrictOpen (I := I) U) s x
+        = Bounds.ricCovTower (I := I) g g s (x : M) := by
+    ext slots
+    exact ricCovTower_restrictOpen (I := I) g U s x slots
+  rw [htensor]
+
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative

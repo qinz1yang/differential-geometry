@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TangentCone
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+module
+
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+public import DifferentialGeometry.Geometry.Metric.TangentCone
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,7 +11,6 @@ noncomputable section
 
 open Set Filter Topology Metric
 open scoped NNReal RealInnerProductSpace
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace Metric.TangentCone
 
@@ -62,7 +65,8 @@ theorem surjective_unitVector (e : TangentCone p ≃ᵢ E) (he : e EuclideanCone
   refine ⟨u, Subtype.ext ?_⟩
   change e (EuclideanCone.mk 1 u) = v.val
   have hm : EuclideanCone.mk 1 u = x := by
-    rw [hxu, EuclideanCone.mk_pos (show (0 : ℝ) < (1 : ℝ≥0) by norm_num)]
+    rw [hxu, show EuclideanCone.mk 1 u = some (⟨1, by norm_num⟩, u) from
+      dite_eq_left (show (0 : ℝ) < (1 : ℝ≥0) by norm_num)]
     congr 2
     exact Subtype.ext hr.symm
   rw [hm]

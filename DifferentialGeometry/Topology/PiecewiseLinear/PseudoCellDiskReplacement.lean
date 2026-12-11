@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskMeetsGraph
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralDiskRecognition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMeetsGraph
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralDiskRecognition
+
+public section
 
 open Set
 
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem IsPseudoCell.exists_plDisk_agreeing_off_ball (h324 : Moise324)
+theorem IsPseudoCell.exists_plDisk_agreeing_off_ball (h324 : PseudoCellLocalDisk)
     {Ec Eint Ebd : Set E3} {P : E3} (hpc : IsPseudoCell Ec Eint Ebd P) {DJ DJint : Set E3}
     (hDJ : IsTopologicalCellWithInterior 2 DJ DJint) (hDJE : DJ ⊆ Eint)
     (hJ : IsPLSphere 1 (DJ \ DJint)) (hPDJ : P ∈ DJint) {δ₀ : ℝ} (hδ₀ : 0 < δ₀) :

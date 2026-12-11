@@ -1,29 +1,32 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-open DifferentialGeometry.Geometry.Operator
+module
 
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -236,7 +239,7 @@ theorem SmoothScalar.inner_grad_self_le_gradientSqSup
     (Set.mem_range_self x)).trans (le_max_left _ _)
 
 omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-lemma SmoothScalar.continuous_mul {g : SmoothRiemannianMetric I M}
+protected lemma SmoothScalar.continuous_mul {g : SmoothRiemannianMetric I M}
     (f h : SmoothScalar g) :
     Continuous (fun x : M => f.toFun x * h.toFun x) :=
   f.smooth.continuous.mul h.smooth.continuous
@@ -306,15 +309,6 @@ lemma SmoothScalar.integral_mul_self_nonneg {g : SmoothRiemannianMetric I M}
   intro x
   exact mul_self_nonneg _
 
-omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-lemma SmoothRiemannianMetric_inner_self_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v := by
-  by_cases hv : v = 0
-  · subst hv
-    simp [map_zero]
-  · exact (g.pos x v hv).le
-
 lemma SmoothScalar.integral_inner_grad_self_nonneg
     {g : SmoothRiemannianMetric I M} (f : SmoothScalar g) :
     0 ≤ ∫ x, g.inner x ((gradG (I := I) g ⟨f.toFun, f.smooth⟩ :
@@ -324,7 +318,7 @@ lemma SmoothScalar.integral_inner_grad_self_nonneg
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   refine integral_nonneg ?_
   intro x
-  exact SmoothRiemannianMetric_inner_self_nonneg g x _
+  exact metric_inner_self_nonneg g x _
 
 lemma smoothScalarH1Inner_nonneg {g : SmoothRiemannianMetric I M}
     (f : SmoothScalar g) :
@@ -438,7 +432,7 @@ lemma SmoothScalar.grad_g_smul_apply {g : SmoothRiemannianMetric I M}
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) := by
   change gradFun (I := I) g (c • f).toFun x =
     c • gradFun (I := I) g f.toFun x
-  apply metricFlatLinear_injective (I := I) g x
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x
   ext v
   change g.inner x (gradFun (I := I) g (c • f.toFun) x) v =
     g.inner x (c • gradFun (I := I) g f.toFun x) v
@@ -543,8 +537,8 @@ noncomputable instance instInnerProductSpaceSmoothScalar
     (f h : SmoothScalar g) :
     @inner ℝ _ _ f h = smoothScalarH1Inner (I := I) (M := M) f h := rfl
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity
 
 end

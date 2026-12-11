@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
+module
+
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+
+public section
 
 noncomputable section
 open MeasureTheory Set Filter
@@ -204,7 +209,7 @@ theorem HasWeakDiv.comm_of_locallyIntegrableOn
         -(∫ x in Omega, F x i * (fderiv ℝ (D l) x) (EuclideanSpace.single i 1)) := by
     intro i
     have hi := hparts i (D i) (hD i) (hD_cpt i) (hD_sub i)
-    have heq : (∫ x in Omega, F x i * (fderiv ℝ (D i) x) (EuclideanSpace.single l 1)) =
+    have : (∫ x in Omega, F x i * (fderiv ℝ (D i) x) (EuclideanSpace.single l 1)) =
         ∫ x in Omega, F x i * (fderiv ℝ (D l) x) (EuclideanSpace.single i 1) :=
       integral_congr_ae (Eventually.of_forall fun x => by dsimp only; rw [hcomm x i])
     linarith

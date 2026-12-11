@@ -1,38 +1,34 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.DifferentiatedCurvature
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.Contraction
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+module
 
-open DifferentialGeometry.TensorMetric
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.Contraction
+public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq
     riemannianFiberNormSq_nonneg)
 
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.TensorMultilinear
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -41,20 +37,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 def ricEndoRaisedFib (g : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x :=
   LinearMap.toContinuousLinearMap
-    { toFun := fun v => metricSharp (I := I) g x (ricciTensor (I := I) g x v).toLinearMap
+    { toFun := fun v => DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (ricciTensor (I := I) g x v).toLinearMap
       map_add' := fun v v' => by
         have h : (ricciTensor (I := I) g x (v + v')).toLinearMap =
             (ricciTensor (I := I) g x v).toLinearMap +
               (ricciTensor (I := I) g x v').toLinearMap := by
           ext w
           simp [map_add]
-        rw [show metricSharp (I := I) g x (ricciTensor (I := I) g x (v + v')).toLinearMap =
-            (metricFlatMap (I := I) g x).symm
+        rw [show DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (ricciTensor (I := I) g x (v + v')).toLinearMap =
+            (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x).symm
               (ricciTensor (I := I) g x (v + v')).toLinearMap from rfl,
           h, map_add]
         rfl
@@ -63,8 +59,8 @@ def ricEndoRaisedFib (g : SmoothRiemannianMetric I M) (x : M) :
             c • (ricciTensor (I := I) g x v).toLinearMap := by
           ext w
           simp [map_smul]
-        rw [show metricSharp (I := I) g x (ricciTensor (I := I) g x (c • v)).toLinearMap =
-            (metricFlatMap (I := I) g x).symm
+        rw [show DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (ricciTensor (I := I) g x (c • v)).toLinearMap =
+            (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x).symm
               (ricciTensor (I := I) g x (c • v)).toLinearMap from rfl,
           h, map_smul]
         rfl }
@@ -75,7 +71,7 @@ omit [SigmaCompactSpace M] in
 @[simp] lemma ricEndoRaisedFib_apply (g : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) :
     ricEndoRaisedFib (I := I) g x v =
-      metricSharp (I := I) g x (ricciTensor (I := I) g x v).toLinearMap := by
+      DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (ricciTensor (I := I) g x v).toLinearMap := by
   rw [ricEndoRaisedFib, LinearMap.coe_toContinuousLinearMap']
   rfl
 
@@ -86,7 +82,7 @@ lemma inner_ricEndoRaisedFib (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
     g.inner x (ricEndoRaisedFib (I := I) g x v) w = ricciTensor (I := I) g x v w := by
   rw [ricEndoRaisedFib_apply]
-  exact inner_metricSharp (I := I) g x (ricciTensor (I := I) g x v).toLinearMap w
+  exact DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g x (ricciTensor (I := I) g x v).toLinearMap w
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -102,7 +98,7 @@ theorem ricEndoRaisedFib_contMDiff (g : SmoothRiemannianMetric I M) :
   have hcv : ∀ (α : M) (j : Fin (Module.finrank ℝ E)),
       ContMDiffOn I 𝓘(ℝ) ∞
         (fun b : M => (ricciTensor (I := I) g b (Y b)).toLinearMap
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
         (chartAt H α).source := by
     intro α j
     have hRic : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -111,12 +107,12 @@ theorem ricEndoRaisedFib_contMDiff (g : SmoothRiemannianMetric I M) :
           (ricciTensor (I := I) g b)) :=
       ricciTensor_contMDiff (I := I) g
     have hBasis : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) α j)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := I) α j)
         (trivializationAt E (TangentSpace I) α).baseSet :=
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α j
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α j
     have happ : ContMDiffOn I (I.prod 𝓘(ℝ, ℝ)) ∞
         (fun b : M => (⟨b,
-            ricciTensor (I := I) g b (Y b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)⟩ :
+            ricciTensor (I := I) g b (Y b) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)⟩ :
             TotalSpace ℝ (Bundle.Trivial M ℝ)))
         (trivializationAt E (TangentSpace I) α).baseSet :=
       ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
@@ -127,14 +123,14 @@ theorem ricEndoRaisedFib_contMDiff (g : SmoothRiemannianMetric I M) :
     rw [hbase_eq] at happ
     intro b hb
     have hpb := happ b hb
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hpb
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpb
     exact hpb.2
   have hsmooth := metricSharp_contMDiff_total (I := I) g
     (cv := fun b : M => (ricciTensor (I := I) g b (Y b)).toLinearMap) hcv
   refine hsmooth.congr ?_
   intro x
   change TotalSpace.mk' E x
-      (metricSharp (I := I) g x (ricciTensor (I := I) g x (Y x)).toLinearMap) =
+      (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (ricciTensor (I := I) g x (Y x)).toLinearMap) =
     TotalSpace.mk' E x (ricEndoRaisedFib (I := I) g x (Y x))
   rw [ricEndoRaisedFib_apply]
 
@@ -222,29 +218,13 @@ theorem ricSlotOpFib_contMDiff (g : SmoothRiemannianMetric I M) (s : ℕ) :
       (fun x : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
         (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SSpace s I z) x
         (((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
-          (ricEndoRaisedFib (I := I) g x))) := by
-    apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
+          (ricEndoRaisedFib (I := I) g x))) :=
+    ContMDiff.clm_bundle_comp (b := id)
       (F₁ := E) (V₁ := fun x : M => TangentSpace I x)
-      (F₂ := Tensor0SModel s ℝ E) (V₂ := fun x : M => Tensor0SSpace s I x)
-      (φ := fun x => ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
-        (ricEndoRaisedFib (I := I) g x))
-    intro Z
-    have heqZ : (fun x : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
-        (E := fun z : M => Tensor0SSpace s I z) x
-        ((((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
-          (ricEndoRaisedFib (I := I) g x)) (Z x))) =
-        (fun x : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
-        (E := fun z : M => Tensor0SSpace s I z) x
-        ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)
-          (ricEndoRaisedFib (I := I) g x (Z x)))) := by
-      funext x; rfl
-    rw [heqZ]
-    have hinner : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-        (fun x : M => TotalSpace.mk' E
-          (E := fun z : M => TangentSpace I z) x (ricEndoRaisedFib (I := I) g x (Z x))) :=
-      ContMDiff.clm_bundle_apply (b := id) (ricEndoRaisedFib_contMDiff (I := I) g) Z.contMDiff
-    exact ContMDiff.clm_bundle_apply (b := id) hcurriedY hinner
-  exact contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
+      (F₂ := E) (V₂ := fun x : M => TangentSpace I x)
+      (F₃ := Tensor0SModel s ℝ E) (V₃ := fun x : M => Tensor0SSpace s I x)
+      hcurriedY (ricEndoRaisedFib_contMDiff (I := I) g)
+  exact OperatorField.Defs.Spectral.contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
     (fun x : M => ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
       (ricEndoRaisedFib (I := I) g x)) hG
 
@@ -264,11 +244,11 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
 
 def ricTraceSection (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     SmoothCcTensor g 0 (s + 1) :=
-  operatorFieldApply (I := I) (M := M) g (s + 1) (s + 1)
+  OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 1) (s + 1)
     (ricSlotOpField (I := I) (M := M) g s) (covGrad (I := I) (M := M) g 0 s S)
 
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 @[simp] lemma ricTraceSection_toSection (g : SmoothRiemannianMetric I M) (s : ℕ)
     (S : SmoothCcTensor g 0 s) (x : M) :
     (ricTraceSection (I := I) (M := M) g s S).toSection x =
@@ -277,10 +257,11 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           (covGrad (I := I) (M := M) g 0 s S).toSection x) := by
   rw [ricTraceSection,
-    operatorFieldApplication_toSection (I := I) (M := M) g (s + 1) (s + 1)
+    OperatorField.Defs.Spectral.operatorFieldApplication_toSection (I := I) (M := M) g (s + 1) (s + 1)
       (ricSlotOpField (I := I) (M := M) g s) (covGrad (I := I) (M := M) g 0 s S) x]
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem exists_ricTraceSection_fiberNormSq_bound
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℕ → ℝ, (∀ s, 0 ≤ C s) ∧
@@ -299,57 +280,54 @@ theorem exists_ricTraceSection_fiberNormSq_bound
           ((covGrad (I := I) (M := M) g 0 s S).toSection x) := by
     intro s
     obtain ⟨C, hC_nn, hC⟩ :=
-      exists_uniform_riemannianFiberNormSq_operatorFieldApplication_le (I := I) (M := M) g (s + 1) (s + 1)
+      Analysis.FunctionalAnalysis.TensorField.exists_uniform_riemannianFiberNormSq_operatorFieldApplication_le (I := I) (M := M) g (s + 1) (s + 1)
         (ricSlotOpField (I := I) (M := M) g s)
     refine ⟨C, hC_nn, fun S x => ?_⟩
     have h := hC (covGrad (I := I) (M := M) g 0 s S) x
-    rwa [show (operatorFieldApply (I := I) (M := M) g (s + 1) (s + 1)
+    rwa [show (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (s + 1) (s + 1)
           (ricSlotOpField (I := I) (M := M) g s) (covGrad (I := I) (M := M) g 0 s S)) =
         ricTraceSection (I := I) (M := M) g s S from rfl] at h
   choose C hC_nn hC using hC
   refine ⟨fun s => Real.sqrt (C s), fun s => Real.sqrt_nonneg _, fun s S x => ?_⟩
   have hKsq : Real.sqrt (C s) ^ 2 = C s := Real.sq_sqrt (hC_nn s)
   rw [hKsq]
-  have hfgS_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-      ((covGrad (I := I) (M := M) g 0 s S).toSection x) :=
-    riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (s + 1) x _
   have hfS_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g 0 s x (S.toSection x) :=
     riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 s x _
-  have h := hC s S x
-  nlinarith [h, hfgS_nn, hfS_nn, hC_nn s, mul_nonneg (hC_nn s) hfgS_nn]
-
+  exact (hC s S x).trans
+    (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hfS_nn) (hC_nn s))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem ricTraceSection_zero_apply (g : SmoothRiemannianMetric I M) (f : SmoothCcTensor g 0 0)
     (x : M) (v : TangentSpace I x) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 1) I x from
           (ricTraceSection (I := I) (M := M) g 0 f).toSection x)
-          (unitZeroSec (I := I) (M := M) x)) (Fin.cons v (fun i : Fin 0 => i.elim0)) =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (Fin.cons v (fun i : Fin 0 => i.elim0)) =
       Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 1) I x from
           (covGrad (I := I) (M := M) g 0 0 f).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (Fin.cons (ricEndoRaisedFib (I := I) g x v) (fun i : Fin 0 => i.elim0)) := by
   classical
   have hval : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 1) I x from
         (ricTraceSection (I := I) (M := M) g 0 f).toSection x)
-        (unitZeroSec (I := I) (M := M) x) =
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) =
       ricSlotOpFib (I := I) (M := M) g 0 x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 1) I x from
           (covGrad (I := I) (M := M) g 0 0 f).toSection x)
-          (unitZeroSec (I := I) (M := M) x)) := by
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) := by
     rw [ricTraceSection_toSection, ricSlotOpField_toSection]
     rfl
   rw [hval]
   rw [ricSlotOpFib_apply_eval (I := I) (M := M) g 0 x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 1) I x from
       (covGrad (I := I) (M := M) g 0 0 f).toSection x)
-      (unitZeroSec (I := I) (M := M) x)) v (fun i : Fin 0 => i.elim0)]
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v (fun i : Fin 0 => i.elim0)]
   rw [tensor0S_curry_apply_eval (I := I) (M := M) (n := 0)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 1) I x from
       (covGrad (I := I) (M := M) g 0 0 f).toSection x)
-      (unitZeroSec (I := I) (M := M) x)) (ricEndoRaisedFib (I := I) g x v)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) (ricEndoRaisedFib (I := I) g x v)
     (fun i : Fin 0 => i.elim0)]
 
 end Curvature

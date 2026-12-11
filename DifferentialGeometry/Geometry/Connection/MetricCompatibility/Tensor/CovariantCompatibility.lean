@@ -1,26 +1,25 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.TensorSectionMDifferentiability
-import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.TensorSectionMDifferentiability
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.InnerProduct
+public import DifferentialGeometry.Analysis.InnerProductSpace.Parseval
+public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
+
+@[expose] public section
 
 
 noncomputable section
 
-
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix
-
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SNabla
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [CompleteSpace E]
@@ -56,15 +55,16 @@ lemma scalarFn_eq_eval_elim0
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_zero_toModel_apply
     (g : SmoothRiemannianMetric I M)
     (T : Π x : M, Tensor0SSpace 0 I x) (x : M) (v : TangentSpace I x) :
     (Tensor0SSpace.toModel
-        (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v))
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v))
       (fun i => Fin.elim0 i) =
       mfderiv I 𝓘(ℝ, ℝ) (scalarFn I M T) x v := by
-  rw [tensor0SCovariantDerivative_apply_zero (I := I) (M := M)
-    (LeviCivita (I := I) g) T x v]
+  rw [TensorNabla.Tensor0S.tensor0SCovariantDerivative_apply_zero (I := I) (M := M)
+    (leviCivitaConnection (I := I) g) T x v]
   have hcoe : (Tensor0SSpace.toModel
         ((tensor0Iso I M x).symm
           (mvfderiv (I := I) (scalarFn I M T) x v)))
@@ -82,11 +82,12 @@ lemma tensor0SCovariantDerivative_zero_toModel_apply
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_zero_eval_apply
     (g : SmoothRiemannianMetric I M)
     (T : Π x : M, Tensor0SSpace 0 I x) (x : M) (v : TangentSpace I x) :
     Tensor0SSpace.eval
-        (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v)
         (fun i => Fin.elim0 i) =
       mfderiv I 𝓘(ℝ, ℝ) (scalarFn I M T) x v := by
   rw [← Tensor0SSpace.toModel_apply_tangent]
@@ -99,15 +100,16 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
 lemma tensorInnerPointwise_0s_zero_eq_scalarFn_mul
     (g : SmoothRiemannianMetric I M)
     (W T : Π x : M, Tensor0SSpace 0 I x) (x : M) :
-    TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
         (Tensor0SSpace.toModel (W x)) (Tensor0SSpace.toModel (T x)) =
       scalarFn I M W x * scalarFn I M T x := by
-  rw [TensorMetric.tensorInnerPointwise_0s_zero_arity,
+  rw [DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_0s_zero_arity,
     scalarFn_eq_toModel_elim0 (I := I) (M := M) W x,
     scalarFn_eq_toModel_elim0 (I := I) (M := M) T x]
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible_zero
     (g : SmoothRiemannianMetric I M)
     (W T : Π x : M, Tensor0SSpace 0 I x) {x : M}
@@ -115,53 +117,53 @@ theorem tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible_zero
     (hT : MDifferentiableAt I 𝓘(ℝ, ℝ) (scalarFn I M T) x)
     (v : TangentSpace I x) :
     mfderiv I 𝓘(ℝ, ℝ)
-        (fun y : M => TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) 0 g y
+        (fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) 0 g y
           (Tensor0SSpace.toModel (W y)) (Tensor0SSpace.toModel (T y))) x v =
-      TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
+      DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
           (Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) W x v))
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) W x v))
           (Tensor0SSpace.toModel (T x))
-        + TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
+        + DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
           (Tensor0SSpace.toModel (W x))
           (Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v)) := by
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v)) := by
   classical
   set f : M → ℝ := scalarFn I M W with hf_def
   set h : M → ℝ := scalarFn I M T with hh_def
-  have hintegrand : (fun y : M => TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) 0 g y
+  have hintegrand : (fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) 0 g y
         (Tensor0SSpace.toModel (W y)) (Tensor0SSpace.toModel (T y))) =
       fun y : M => f y * h y := by
     funext y
     rw [tensorInnerPointwise_0s_zero_eq_scalarFn_mul (I := I) (M := M) g W T y]
   rw [hintegrand]
   change mvfderiv (I := I) (fun y : M => f y * h y) x v =
-    TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
         (Tensor0SSpace.toModel
-          (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) W x v))
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) W x v))
         (Tensor0SSpace.toModel (T x))
-      + TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
+      + DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) 0 g x
         (Tensor0SSpace.toModel (W x))
         (Tensor0SSpace.toModel
-          (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v))
-  rw [mvfderiv_mul_apply (I := I) (p := f) (q := h) hW hT v]
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v))
+  rw [DifferentialGeometry.Geometry.Connection.mvfderiv_mul_apply (I := I) (p := f) (q := h) hW hT v]
   rw [tensorInnerPointwise_0s_zero_eq_scalarFn_mul (I := I) (M := M) g
-    (fun _ : M => tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) W x v) T x,
+    (fun _ : M => TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) W x v) T x,
     tensorInnerPointwise_0s_zero_eq_scalarFn_mul (I := I) (M := M) g
-    W (fun _ : M => tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v) x]
+    W (fun _ : M => TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v) x]
   have hWcov : scalarFn I M
-        (fun _ : M => tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) W x v) x =
+        (fun _ : M => TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) W x v) x =
       mvfderiv (I := I) f x v := by
     rw [hf_def,
       scalarFn_eq_toModel_elim0 (I := I) (M := M)
-        (fun _ : M => tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) W x v) x,
+        (fun _ : M => TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) W x v) x,
       tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g W x v]
     rfl
   have hTcov : scalarFn I M
-        (fun _ : M => tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v) x =
+        (fun _ : M => TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v) x =
       mvfderiv (I := I) h x v := by
     rw [hh_def,
       scalarFn_eq_toModel_elim0 (I := I) (M := M)
-        (fun _ : M => tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g) T x v) x,
+        (fun _ : M => TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g) T x v) x,
       tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g T x v]
     rfl
   rw [hWcov, hTcov]
@@ -169,7 +171,7 @@ theorem tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible_zero
     mvfderiv (I := I) f x v * h x + f x * mvfderiv (I := I) h x v
   ring
 
-open DifferentialGeometry.Tensor0SBundle in
+open DifferentialGeometry.Geometry.TensorField in
 omit [Module.Finite ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
 lemma toModel_tensor0S_curry_eq_curryLeft {s : ℕ} {x : M}
@@ -181,15 +183,15 @@ lemma toModel_tensor0S_curry_eq_curryLeft {s : ℕ} {x : M}
   rw [Tensor0SSpace.toModel_apply_model_vector,
     ContinuousMultilinearMap.curryLeft_apply,
     Tensor0SSpace.toModel_apply_model_vector]
-  exact TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+  exact Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
     (T := A) (v0 := v) (vs := m)
 
-private noncomputable def mixedGramMatrix
+noncomputable def mixedGramMatrix
     (g : SmoothRiemannianMetric I M) (x : M)
     (frame : Fin (Module.finrank ℝ E) → TangentSpace I x) :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
   Matrix.of fun i a =>
-    g.inner x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) (frame a)
+    g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) (frame a)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
@@ -198,7 +200,7 @@ private lemma mixedGramMatrix_apply
     (frame : Fin (Module.finrank ℝ E) → TangentSpace I x)
     (i a : Fin (Module.finrank ℝ E)) :
     mixedGramMatrix (I := I) (M := M) g x frame i a =
-      g.inner x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) (frame a) := rfl
+      g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) (frame a) := rfl
 
 omit [Module.Finite ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
@@ -209,24 +211,31 @@ private lemma orthonormal_expansion
     (v : TangentSpace I x) :
     v = ∑ a : Fin (Module.finrank ℝ E), g.inner x v (frame a) • frame a := by
   classical
-  conv_lhs => rw [← frame.sum_repr v]
-  refine Finset.sum_congr rfl (fun a _ => ?_)
-  congr 1
-  have hv : g.inner x v (frame a) =
-      ∑ b : Fin (Module.finrank ℝ E),
-        frame.repr v b * g.inner x (frame b) (frame a) := by
-    conv_lhs => rw [show v = ∑ b : Fin (Module.finrank ℝ E),
-      frame.repr v b • frame b from (frame.sum_repr v).symm]
-    rw [map_sum, sum_apply]
-    refine Finset.sum_congr rfl (fun b _ => ?_)
-    rw [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul]
-  rw [hv]
-  rw [Finset.sum_eq_single a]
-  · rw [horth a a, ite_eq_left rfl, mul_one]
-  · intro b _ hba
-    rw [horth b a, ite_eq_right (by simpa [eq_comm] using hba), mul_zero]
-  · intro hb
-    exact absurd (Finset.mem_univ a) hb
+  let _ : FiniteDimensional ℝ (TangentSpace I x) :=
+    frame.finiteDimensional_of_finite
+  let cd : InnerProductSpace.Core ℝ (TangentSpace I x) := g.toRiemannianMetric.toCore x
+  have hc : ContinuousAt (fun z : TangentSpace I x => cd.inner z z) 0 :=
+    g.toRiemannianMetric.continuousAt x
+  have hbnd : Bornology.IsVonNBounded ℝ {z : TangentSpace I x |
+      RCLike.re (cd.inner z z) < 1} :=
+    g.toRiemannianMetric.isVonNBounded x
+  let nag : NormedAddCommGroup (TangentSpace I x) :=
+    cd.toNormedAddCommGroupOfTopology hc hbnd
+  let ips : InnerProductSpace ℝ (TangentSpace I x) :=
+    InnerProductSpace.ofCoreOfTopology cd hc hbnd
+  have hinner_eq : ∀ u v : TangentSpace I x, (inner ℝ u v : ℝ) = g.inner x u v :=
+    fun u v => rfl
+  have horth' : ∀ i j, inner ℝ (frame i) (frame j) = if i = j then (1 : ℝ) else 0 := by
+    intro i j
+    rw [hinner_eq]
+    exact horth i j
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.orthonormal_expansion
+    (V := TangentSpace I x) (e := fun a => frame a) horth' v
+  calc
+    v = ∑ a : Fin (Module.finrank ℝ E), inner ℝ (frame a) v • frame a := h.symm
+    _ = ∑ a : Fin (Module.finrank ℝ E), g.inner x v (frame a) • frame a := by
+      refine Finset.sum_congr rfl (fun a _ => ?_)
+      rw [hinner_eq, g.symm x (frame a) v]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
@@ -234,24 +243,24 @@ private lemma gramMatrixAt_eq_mixed_mul_transpose
     (g : SmoothRiemannianMetric I M) (x : M)
     (frame : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x))
     (horth : ∀ a b, g.inner x (frame a) (frame b) = if a = b then 1 else 0) :
-    TensorMetric.gramMatrixAt (I := I) (M := M) g x =
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x =
       mixedGramMatrix (I := I) (M := M) g x frame *
         (mixedGramMatrix (I := I) (M := M) g x frame)ᵀ := by
   classical
   ext i j
-  rw [TensorMetric.gramMatrixAt_apply, TensorMetric.modelInnerAt_apply,
-    DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_symm_chart_basis,
-    DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_symm_chart_basis, Matrix.mul_apply]
-  have hexp : DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j =
+  rw [DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt_apply, DifferentialGeometry.Geometry.Metric.PointwiseInner.modelInnerAt_apply,
+    DifferentialGeometry.Geometry.Coordinates.Frame.tangent_model_equiv_symm_chart_basis,
+    DifferentialGeometry.Geometry.Coordinates.Frame.tangent_model_equiv_symm_chart_basis, Matrix.mul_apply]
+  have hexp : DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j =
       ∑ a : Fin (Module.finrank ℝ E),
-        g.inner x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j) (frame a) • frame a :=
+        g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j) (frame a) • frame a :=
     orthonormal_expansion (I := I) (M := M) g x frame horth
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)
-  calc g.inner x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)
-      = g.inner x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j)
+  calc g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j)
+      = g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
           (∑ a : Fin (Module.finrank ℝ E),
-            g.inner x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j) (frame a) • frame a) := by
+            g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j) (frame a) • frame a) := by
         rw [← hexp]
     _ = ∑ a : Fin (Module.finrank ℝ E),
           mixedGramMatrix (I := I) (M := M) g x frame i a *
@@ -272,8 +281,8 @@ private lemma mixedGramMatrix_isUnit
   classical
   rw [Matrix.isUnit_iff_isUnit_det]
   have hG := gramMatrixAt_eq_mixed_mul_transpose (I := I) (M := M) g x frame horth
-  have hdetG : (TensorMetric.gramMatrixAt (I := I) (M := M) g x).det ≠ 0 := by
-    have := TensorMetric.gramMatrixAt_isUnit (I := I) (M := M) g x
+  have hdetG : (DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x).det ≠ 0 := by
+    have := DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt_isUnit (I := I) (M := M) g x
     rwa [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero] at this
   rw [hG, Matrix.det_mul, Matrix.det_transpose] at hdetG
   rw [isUnit_iff_ne_zero]
@@ -288,14 +297,14 @@ private lemma mixedGram_transpose_mul_inv_mul
     (frame : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x))
     (horth : ∀ a b, g.inner x (frame a) (frame b) = if a = b then 1 else 0) :
     (mixedGramMatrix (I := I) (M := M) g x frame)ᵀ *
-        ((TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ *
+        ((DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x)⁻¹ *
           mixedGramMatrix (I := I) (M := M) g x frame) = 1 := by
   classical
   set S := mixedGramMatrix (I := I) (M := M) g x frame with hS_def
   have hS_unit : IsUnit S := mixedGramMatrix_isUnit (I := I) (M := M) g x frame horth
-  have hG : TensorMetric.gramMatrixAt (I := I) (M := M) g x = S * Sᵀ :=
+  have hG : DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x = S * Sᵀ :=
     gramMatrixAt_eq_mixed_mul_transpose (I := I) (M := M) g x frame horth
-  have hGinv : (TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ = Sᵀ⁻¹ * S⁻¹ := by
+  have hGinv : (DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x)⁻¹ = Sᵀ⁻¹ * S⁻¹ := by
     rw [hG, Matrix.mul_inv_rev]
   rw [hGinv]
   have hSdet : IsUnit S.det := Matrix.isUnit_iff_isUnit_det _ |>.mp hS_unit
@@ -311,15 +320,15 @@ private lemma tensorInnerPointwise_0s_sum_smul_left
     {ι : Type*} (A : Finset ι) (a : ι → ℝ)
     (ψ : ι → ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ)
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) :
-    TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x (∑ i ∈ A, a i • ψ i) T =
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x (∑ i ∈ A, a i • ψ i) T =
       ∑ i ∈ A, a i *
-        TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x (ψ i) T := by
+        DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x (ψ i) T := by
   classical
   induction A using Finset.induction with
-  | empty => simp [TensorMetric.tensorInnerPointwise_0s_zero_left]
+  | empty => simp [DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_0s_zero_left]
   | insert i A hi ih =>
-      rw [Finset.sum_insert hi, TensorMetric.tensorInnerPointwise_0s_add_left,
-        TensorMetric.tensorInnerPointwise_0s_smul_left, ih, Finset.sum_insert hi]
+      rw [Finset.sum_insert hi, DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_0s_add_left,
+        DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_0s_smul_left, ih, Finset.sum_insert hi]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
@@ -328,15 +337,15 @@ private lemma tensorInnerPointwise_0s_sum_smul_right
     {ι : Type*} (A : Finset ι) (a : ι → ℝ)
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ)
     (ψ : ι → ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) :
-    TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x S (∑ i ∈ A, a i • ψ i) =
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x S (∑ i ∈ A, a i • ψ i) =
       ∑ i ∈ A, a i *
-        TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x S (ψ i) := by
+        DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x S (ψ i) := by
   classical
   induction A using Finset.induction with
-  | empty => simp [TensorMetric.tensorInnerPointwise_0s_zero_right]
+  | empty => simp [DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_0s_zero_right]
   | insert i A hi ih =>
-      rw [Finset.sum_insert hi, TensorMetric.tensorInnerPointwise_0s_add_right,
-        TensorMetric.tensorInnerPointwise_0s_smul_right, ih, Finset.sum_insert hi]
+      rw [Finset.sum_insert hi, DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_0s_add_right,
+        DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_0s_smul_right, ih, Finset.sum_insert hi]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
@@ -344,11 +353,11 @@ private lemma tensorInnerPointwise_0s_bisum
     (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
     {ι : Type*} (A : Finset ι) (c d : ι → ℝ)
     (ψ φ : ι → ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) :
-    TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
         (∑ a ∈ A, c a • ψ a) (∑ b ∈ A, d b • φ b) =
       ∑ a ∈ A, ∑ b ∈ A,
         (c a * d b) *
-          TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x (ψ a) (φ b) := by
+          DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x (ψ a) (φ b) := by
   classical
   rw [tensorInnerPointwise_0s_sum_smul_left]
   refine Finset.sum_congr rfl ?_
@@ -358,18 +367,6 @@ private lemma tensorInnerPointwise_0s_bisum
   intro b _
   ring
 
-omit [Module.Finite ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma curryLeft_sum_smul {s : ℕ}
-    (P : ContinuousMultilinearMap ℝ (fun _ : Fin (s + 1) => E) ℝ)
-    {ι : Type*} (A : Finset ι) (c : ι → ℝ) (w : ι → E) :
-    P.curryLeft (∑ a ∈ A, c a • w a) =
-      ∑ a ∈ A, c a • P.curryLeft (w a) := by
-  classical
-  induction A using Finset.induction with
-  | empty => simp
-  | insert a A ha ih =>
-      rw [Finset.sum_insert ha, map_add, map_smul, ih, Finset.sum_insert ha]
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
 private lemma tensorInnerPointwise_0s_succ_orthoFrame
@@ -377,44 +374,47 @@ private lemma tensorInnerPointwise_0s_succ_orthoFrame
     (frame : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x))
     (horth : ∀ a b, g.inner x (frame a) (frame b) = if a = b then 1 else 0)
     (S T : ContinuousMultilinearMap ℝ (fun _ : Fin (s + 1) => E) ℝ) :
-    TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) (s + 1) g x S T =
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) (s + 1) g x S T =
       ∑ a : Fin (Module.finrank ℝ E),
-        TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+        DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (S.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a)))
           (T.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a))) := by
   classical
-  rw [TensorMetric.tensorInnerPointwise_0s_succ]
+  rw [DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_0s_succ]
   have hmodel_exp : ∀ i : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i =
         ∑ a : Fin (Module.finrank ℝ E),
           mixedGramMatrix (I := I) (M := M) g x frame i a •
             tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a) := by
     intro i
     have hexp := orthonormal_expansion (I := I) (M := M) g x frame horth
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
     have hmapped := congrArg
       (tangentSpaceModelContinuousLinearEquiv (I := I) x) hexp
     simpa only [map_sum, map_smul,
-      DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_centered_chart_basis, mixedGramMatrix_apply] using hmapped
+      DifferentialGeometry.Geometry.Coordinates.Frame.tangent_model_equiv_centered_chart_basis, mixedGramMatrix_apply] using hmapped
   have hcurry_exp : ∀ (P : ContinuousMultilinearMap ℝ (fun _ : Fin (s + 1) => E) ℝ)
       (i : Fin (Module.finrank ℝ E)),
-      P.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
+      P.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
         ∑ a : Fin (Module.finrank ℝ E),
           mixedGramMatrix (I := I) (M := M) g x frame i a •
             P.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a)) := by
     intro P i
     rw [hmodel_exp i]
-    exact curryLeft_sum_smul (E := E) P Finset.univ _ _
+    rw [map_sum]
+    refine Finset.sum_congr rfl ?_
+    intro a _
+    rw [map_smul]
   have hstep : ∀ i j : Fin (Module.finrank ℝ E),
-      (TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
-          TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
-            (S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (T.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) =
+      (DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
+          DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
+            (S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+            (T.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) =
         ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
           (mixedGramMatrix (I := I) (M := M) g x frame i a *
-              (TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
+              (DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
             mixedGramMatrix (I := I) (M := M) g x frame j b) *
-            TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+            DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
               (S.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a)))
               (T.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame b))) := by
     intro i j
@@ -429,15 +429,15 @@ private lemma tensorInnerPointwise_0s_succ_orthoFrame
     intro b _
     ring
   rw [show (∑ i, ∑ j,
-        (TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
-          TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
-            (S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (T.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))) =
+        (DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
+          DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
+            (S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+            (T.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))) =
       ∑ i, ∑ j, ∑ a, ∑ b,
         (mixedGramMatrix (I := I) (M := M) g x frame i a *
-            (TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
+            (DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
             mixedGramMatrix (I := I) (M := M) g x frame j b) *
-          TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+          DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
             (S.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a)))
             (T.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame b)))
     from by
@@ -449,9 +449,9 @@ private lemma tensorInnerPointwise_0s_succ_orthoFrame
   have hkey := mixedGram_transpose_mul_inv_mul (I := I) (M := M) g x frame horth
   set F := fun (i j a b : Fin (Module.finrank ℝ E)) =>
     (mixedGramMatrix (I := I) (M := M) g x frame i a *
-        (TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
+        (DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
         mixedGramMatrix (I := I) (M := M) g x frame j b) *
-      TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+      DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
         (S.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a)))
         (T.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame b))) with hF_def
   have hreindex :
@@ -468,38 +468,38 @@ private lemma tensorInnerPointwise_0s_succ_orthoFrame
   have hcollapse : ∀ a b : Fin (Module.finrank ℝ E),
       ∑ i, ∑ j, F i j a b =
         ((mixedGramMatrix (I := I) (M := M) g x frame)ᵀ *
-            ((TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ *
+            ((DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x)⁻¹ *
               mixedGramMatrix (I := I) (M := M) g x frame)) a b *
-          TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+          DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
             (S.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a)))
             (T.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame b))) := by
     intro a b
     rw [Matrix.mul_apply]
     rw [show (∑ i, (mixedGramMatrix (I := I) (M := M) g x frame)ᵀ a i *
-          ((TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ *
+          ((DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x)⁻¹ *
             mixedGramMatrix (I := I) (M := M) g x frame) i b) *
-        TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+        DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (S.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a)))
           (T.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame b)))
       = ∑ i, ((mixedGramMatrix (I := I) (M := M) g x frame)ᵀ a i *
-          ((TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ *
+          ((DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x)⁻¹ *
             mixedGramMatrix (I := I) (M := M) g x frame) i b) *
-        TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+        DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (S.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a)))
           (T.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame b)))
       from by rw [Finset.sum_mul]]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [Matrix.mul_apply]
     rw [show ((mixedGramMatrix (I := I) (M := M) g x frame)ᵀ a i *
-          ∑ j, (TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
+          ∑ j, (DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
             mixedGramMatrix (I := I) (M := M) g x frame j b) *
-        TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+        DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (S.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a)))
           (T.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame b)))
       = ∑ j, ((mixedGramMatrix (I := I) (M := M) g x frame)ᵀ a i *
-          ((TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
+          ((DifferentialGeometry.Geometry.Metric.PointwiseInner.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
             mixedGramMatrix (I := I) (M := M) g x frame j b)) *
-        TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+        DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (S.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a)))
           (T.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame b)))
       from by rw [Finset.mul_sum, Finset.sum_mul]]
@@ -518,7 +518,7 @@ private lemma tensorInnerPointwise_0s_succ_orthoFrame
 
 omit [Module.Finite ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma linearIndependent_of_orthonormal
+lemma linearIndependent_of_orthonormal
     (g : SmoothRiemannianMetric I M) {y : M}
     (frame : Fin (Module.finrank ℝ E) → TangentSpace I y)
     (horth : ∀ a b, g.inner y (frame a) (frame b) = if a = b then 1 else 0) :
@@ -564,52 +564,54 @@ private lemma smoothOrthoBasis_apply
   unfold smoothOrthoBasis
   rw [coe_basisOfLinearIndependentOfCardEqFinrank]
 
-open DifferentialGeometry.Tensor0SNabla in
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge in
 noncomputable def tensorMetricCompatDiff
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W T : Π x : M, Tensor0SSpace s I x) (x : M) :
     TangentSpace I x →L[ℝ] ℝ :=
-  ((DifferentialGeometry.Tensor.Tensor0SRiemannian.innerModelCLM (I := I) (M := M) g s x).flip
+  ((DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.innerModelCLM (I := I) (M := M) g s x).flip
         (Tensor0SSpace.toModel (T x))).comp
       ((Tensor0SSpace.toModelL s x).comp
-        (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) W x)) +
-    ((DifferentialGeometry.Tensor.Tensor0SRiemannian.innerModelCLM (I := I) (M := M) g s x)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) W x)) +
+    ((DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.innerModelCLM (I := I) (M := M) g s x)
         (Tensor0SSpace.toModel (W x))).comp
       ((Tensor0SSpace.toModelL s x).comp
-        (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) T x))
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) T x))
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 @[simp]
 lemma tensorMetricCompatDiff_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W T : Π x : M, Tensor0SSpace s I x) (x : M) (v : TangentSpace I x) :
     tensorMetricCompatDiff (I := I) (M := M) g s W T x v =
-      TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+      DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) W x v))
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) W x v))
           (Tensor0SSpace.toModel (T x))
-        + TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+        + DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (Tensor0SSpace.toModel (W x))
           (Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) T x v)) := by
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) T x v)) := by
   rfl
 
-open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.HomConnection in
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_curriedSection_hom_leibniz
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
     (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x) :
-    tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+    TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
         (fun y : M => curriedSection I M W y (Y y)) x v =
       tensor0SCurry (I := I) (M := M) s x
-          (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v)
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v)
           (Y x) +
         curriedSection I M W x
-          ((LeviCivita (I := I) g).toFun (fun y => Y y) x v) := by
+          ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v) := by
   classical
   have hC := mdifferentiableAt_curriedSection_of_section (I := I) (M := M) s W hW
   obtain ⟨Vfield, hVx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
@@ -620,31 +622,32 @@ lemma tensor0SCovariantDerivative_curriedSection_hom_leibniz
   have hYfield : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y (Y y)) x :=
     Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hHom := HomConnection.homBundleCovariantDerivativeFun_apply_eq
+  have hHom := HomBundle.Basic.homBundleCovariantDerivativeFun_apply_eq
     (I := I) (M := M) (E_U := E) (U := TangentSpace I) (F := Tensor0SModel s ℝ E)
     (V := fun x : M => Tensor0SSpace s I x)
-    (cov_U := LeviCivita (I := I) g)
-    (cov_V := tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+    (cov_U := leviCivitaConnection (I := I) g)
+    (cov_V := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
     (τ := curriedSection I M W) (x := x) hC
     (V_field := fun y => Vfield y) (Y := fun y => Y y) hVfield hYfield
   have hsucc : tensor0SCurry (I := I) (M := M) s x
-      (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v) =
-      HomConnection.homBundleCovariantDerivativeFun (I := I) (M := M) (E_U := E) (U := TangentSpace I)
+      (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v) =
+      HomBundle.Basic.homBundleCovariantDerivativeFun (I := I) (M := M) (E_U := E) (U := TangentSpace I)
         (F := Tensor0SModel s ℝ E)
         (V := fun x : M => Tensor0SSpace s I x)
-        (cov_U := LeviCivita (I := I) g)
-        (cov_V := tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+        (cov_U := leviCivitaConnection (I := I) g)
+        (cov_V := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
         (τ := curriedSection I M W) x v := by
-    rw [tensor0SCovariantDerivative_succ_eq, tensor0SCovariantDerivative_succ_apply]
+    rw [TensorNabla.Tensor0S.tensor0SCovariantDerivative_succ_eq, TensorNabla.Tensor0S.tensor0SCovariantDerivative_succ_apply]
     exact (tensor0SCurry (I := I) (M := M) s x).apply_symm_apply _
   rw [hsucc]
   rw [show v = Vfield x from hVx.symm]
   rw [hHom]
   abel
 
-open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.HomConnection in
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_succ_consEval_peel
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
@@ -652,45 +655,46 @@ lemma tensor0SCovariantDerivative_succ_consEval_peel
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x)
     (m : Fin s → E) :
     Tensor0SSpace.toModel
-        (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x)) m) =
       Tensor0SSpace.toModel
-          (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
             (fun y : M => curriedSection I M W y (Y y)) x v) m
         - Tensor0SSpace.toModel (W x)
             (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              ((LeviCivita (I := I) g).toFun (fun y => Y y) x v)) m) := by
+              ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v)) m) := by
   classical
   have hleib := tensor0SCovariantDerivative_curriedSection_hom_leibniz
     (I := I) (M := M) g s W hW Y v
   have hterm1 : Tensor0SSpace.toModel
         (tensor0SCurry (I := I) (M := M) s x
-          (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v) (Y x)) m =
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v) (Y x)) m =
       Tensor0SSpace.toModel
-        (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x)) m) := by
     simpa only [ContinuousLinearEquiv.symm_apply_apply] using
-      TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
-        (T := tensor0SCovariantDerivative I M (s + 1)
-          (LeviCivita (I := I) g) W x v)
+      Multilinear.Bundle.tensor0S_curry_toModel_apply (I := I) (M := M)
+        (T := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1)
+          (leviCivitaConnection (I := I) g) W x v)
         (v0 := tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x)) (vs := m)
   have hterm2 : Tensor0SSpace.toModel
-        (curriedSection I M W x ((LeviCivita (I := I) g).toFun (fun y => Y y) x v)) m =
+        (curriedSection I M W x ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v)) m =
       Tensor0SSpace.toModel (W x)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          ((LeviCivita (I := I) g).toFun (fun y => Y y) x v)) m) := by
-    rw [curriedSection_apply]
+          ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v)) m) := by
+    rw [Connection.Realization.curriedSection_apply]
     simpa only [ContinuousLinearEquiv.symm_apply_apply] using
-      TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
+      Multilinear.Bundle.tensor0S_curry_toModel_apply (I := I) (M := M)
         (T := W x) (v0 := tangentSpaceModelContinuousLinearEquiv (I := I) x
-          ((LeviCivita (I := I) g).toFun (fun y => Y y) x v)) (vs := m)
-  rw [← hterm1, hleib, Tensor0SBundle.Tensor0SSpace.toModel_add,
+          ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v)) (vs := m)
+  rw [← hterm1, hleib, TensorField.Tensor0SSpace.toModel_add,
     add_apply, hterm2]
   ring
 
-open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.HomConnection in
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_succ_consEval_peel_natural
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
@@ -698,68 +702,70 @@ lemma tensor0SCovariantDerivative_succ_consEval_peel_natural
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x)
     (m : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval
-        (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v)
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v)
         (Fin.cons (Y x) m) =
       Tensor0SSpace.eval
-          (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+          (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
             (fun y : M => curriedSection I M W y (Y y)) x v) m
         - Tensor0SSpace.eval (W x)
-            (Fin.cons ((LeviCivita (I := I) g).toFun (fun y => Y y) x v) m) := by
+            (Fin.cons ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v) m) := by
   classical
   have hleib := tensor0SCovariantDerivative_curriedSection_hom_leibniz
     (I := I) (M := M) g s W hW Y v
-  have hterm1 := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-    (T := tensor0SCovariantDerivative I M (s + 1)
-      (LeviCivita (I := I) g) W x v) (v0 := Y x) (vs := m)
-  have hterm2 := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+  have hterm1 := Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
+    (T := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1)
+      (leviCivitaConnection (I := I) g) W x v) (v0 := Y x) (vs := m)
+  have hterm2 := Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
     (T := W x)
-    (v0 := (LeviCivita (I := I) g).toFun (fun y => Y y) x v) (vs := m)
+    (v0 := (leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v) (vs := m)
   have hterm2' : Tensor0SSpace.eval
-        (curriedSection I M W x ((LeviCivita (I := I) g).toFun (fun y => Y y) x v)) m =
+        (curriedSection I M W x ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v)) m =
       Tensor0SSpace.eval (W x)
-        (Fin.cons ((LeviCivita (I := I) g).toFun (fun y => Y y) x v) m) := by
-    rw [curriedSection_apply]
+        (Fin.cons ((leviCivitaConnection (I := I) g).toFun (fun y => Y y) x v) m) := by
+    rw [Connection.Realization.curriedSection_apply]
     exact hterm2
   rw [← hterm1, hleib, Tensor0SSpace.eval_add, hterm2']
   ring
 
-open DifferentialGeometry.TensorRSNabla in
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0SCovariantDerivative_apply_eq_of_vanishing
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
     (w : Cₛ^∞⟮I; Tensor0SModel r ℝ E, (fun x : M => Tensor0SSpace r I x)⟯)
     {x : M} (hw0 : w x = 0) (v : TangentSpace I x) :
-    tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+    TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g)
         (fun y : M =>
           (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace s I y from S y) (w y)) x v =
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from S x)
-        (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g) w x v) := by
+        (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M r (leviCivitaConnection (I := I) g) w x v) := by
   have hrs := tensorRSCovariantDerivative_apply (I := I) M r s
-    (LeviCivita (I := I) g) S w x v
+    (leviCivitaConnection (I := I) g) S w x v
   rw [hw0, map_zero] at hrs
   exact sub_eq_zero.mp hrs.symm
 
 omit [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 private lemma smoothOrthoFrame_connection_skew
     (g : SmoothRiemannianMetric I M) (x : M)
     (a b : Fin (Module.finrank ℝ E)) (v : TangentSpace I x) :
     g.inner x
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x a) x v)
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x a) x v)
         (smoothOrthoFrame (I := I) g x b x)
       + g.inner x
         (smoothOrthoFrame (I := I) g x a x)
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x b) x v) = 0 := by
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x b) x v) = 0 := by
   classical
   have hEa : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y
         (smoothOrthoFrame (I := I) g x a y)) x :=
-    (smoothOrthoFrame_smooth (I := I) g x a).contMDiffAt.mdifferentiableAt (by simp)
+    (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x a).contMDiffAt.mdifferentiableAt (by simp)
   have hEb : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y
         (smoothOrthoFrame (I := I) g x b y)) x :=
-    (smoothOrthoFrame_smooth (I := I) g x b).contMDiffAt.mdifferentiableAt (by simp)
+    (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x b).contMDiffAt.mdifferentiableAt (by simp)
   have hconst : (fun y : M => g.inner y
         (smoothOrthoFrame (I := I) g x a y)
         (smoothOrthoFrame (I := I) g x b y)) =ᶠ[nhds x]
@@ -771,18 +777,18 @@ private lemma smoothOrthoFrame_connection_skew
         (smoothOrthoFrame (I := I) g x b y)) x v = 0 := by
     rw [hconst.mfderiv_eq, mfderiv_const]
     rfl
-  have hmc := (LeviCivita_isMetricCompatible (I := I) g).apply
+  have hmc := (leviCivitaConnection_isMetricCompatible (I := I) g).apply
     (Y := fun y => smoothOrthoFrame (I := I) g x a y)
     (Z := fun y => smoothOrthoFrame (I := I) g x b y)
     (x := x) hEa hEb v
   rw [hmfderiv0] at hmc
   exact hmc.symm
 
-open DifferentialGeometry.Tensor0SNabla in
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge in
 private noncomputable def smoothOrthoFrameSection
     (g : SmoothRiemannianMetric I M) (x : M) (a : Fin (Module.finrank ℝ E)) :
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-  ⟨smoothOrthoFrame (I := I) g x a, smoothOrthoFrame_smooth (I := I) g x a⟩
+  ⟨smoothOrthoFrame (I := I) g x a, DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x a⟩
 
 omit [CompleteSpace E] [BoundarylessManifold I M] in
 @[simp]
@@ -791,10 +797,10 @@ private lemma smoothOrthoFrameSection_apply
     smoothOrthoFrameSection (I := I) (M := M) g x a y =
       smoothOrthoFrame (I := I) g x a y := rfl
 
-open DifferentialGeometry.Tensor0SNabla in
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma tensorSectionMDiffAt_curriedSection_apply
+private lemma tensorSectionMDiffAt_curriedSection_apply'
     (s : ℕ) (W : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
     (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -814,8 +820,9 @@ private lemma tensorSectionMDiffAt_curriedSection_apply
     (b := id) (ϕ := fun y : M => curriedSection I M W y)
     (v := fun y : M => Y y) hCurried hY
 
-open DifferentialGeometry.Tensor0SNabla in
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge in
 omit [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 private lemma tensorMetricCompatDiff_succ_eq_sum
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W T : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
@@ -846,21 +853,21 @@ private lemma tensorMetricCompatDiff_succ_eq_sum
     intro a; rw [hframeB_def, smoothOrthoBasis_apply]
   have hframeB_E : ∀ a : Fin n, frameB a = E_ a x := by
     intro a; rw [hframeB_apply a, hE_def]; rfl
-  set Pw := tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) W x v
+  set Pw := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) W x v
     with hPw_def
-  set Pt := tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g) T x v
+  set Pt := TensorNabla.Tensor0S.tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g) T x v
     with hPt_def
   set omgW := fun a : Fin n =>
-    (LeviCivita (I := I) g).toFun (fun y => E_ a y) x v with homgW_def
+    (leviCivitaConnection (I := I) g).toFun (fun y => E_ a y) x v with homgW_def
   have hWleib : ∀ a : Fin n,
-      tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) (WC a) x v =
+      TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) (WC a) x v =
         tensor0SCurry (I := I) (M := M) s x Pw (E_ a x) +
           curriedSection I M W x (omgW a) := by
     intro a
     exact tensor0SCovariantDerivative_curriedSection_hom_leibniz
       (I := I) (M := M) g s W hW (E_ a) v
   have hTleib : ∀ a : Fin n,
-      tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) (TC a) x v =
+      TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) (TC a) x v =
         tensor0SCurry (I := I) (M := M) s x Pt (E_ a x) +
           curriedSection I M T x (omgW a) := by
     intro a
@@ -892,44 +899,44 @@ private lemma tensorMetricCompatDiff_succ_eq_sum
     exact toModel_tensor0S_curry_eq_curryLeft (I := I) (M := M) (T x) (E_ a x)
   have hsummand : ∀ a : Fin n,
       tensorMetricCompatDiff (I := I) (M := M) g s (WC a) (TC a) x v =
-        (TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+        (DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
             ((Tensor0SSpace.toModel Pw).curryLeft
               (tangentSpaceModelContinuousLinearEquiv (I := I) x (E_ a x)))
             (Tensor0SSpace.toModel (TC a x)) +
-          TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+          DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
             (Tensor0SSpace.toModel (WC a x))
             ((Tensor0SSpace.toModel Pt).curryLeft
               (tangentSpaceModelContinuousLinearEquiv (I := I) x (E_ a x)))) +
-        (TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+        (DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
             (Tensor0SSpace.toModel (curriedSection I M W x (omgW a)))
             (Tensor0SSpace.toModel (TC a x)) +
-          TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+          DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
             (Tensor0SSpace.toModel (WC a x))
             (Tensor0SSpace.toModel (curriedSection I M T x (omgW a)))) := by
     intro a
     rw [tensorMetricCompatDiff_apply]
     rw [hWleib a, hTleib a]
-    rw [Tensor0SBundle.Tensor0SSpace.toModel_add,
-      Tensor0SBundle.Tensor0SSpace.toModel_add]
-    rw [TensorMetric.tensorInnerPointwise_0s_add_left,
-      TensorMetric.tensorInnerPointwise_0s_add_right]
+    rw [TensorField.Tensor0SSpace.toModel_add,
+      TensorField.Tensor0SSpace.toModel_add]
+    rw [DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_0s_add_left,
+      DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_0s_add_right]
     rw [hcurryW a, hcurryT a]
     ring
   rw [Finset.sum_congr rfl (fun a _ => hsummand a)]
   rw [Finset.sum_add_distrib]
   have hmain :
       ∑ a : Fin n,
-          (TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+          (DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
               ((Tensor0SSpace.toModel Pw).curryLeft
                 (tangentSpaceModelContinuousLinearEquiv (I := I) x (E_ a x)))
               (Tensor0SSpace.toModel (TC a x)) +
-            TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+            DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
               (Tensor0SSpace.toModel (WC a x))
               ((Tensor0SSpace.toModel Pt).curryLeft
                 (tangentSpaceModelContinuousLinearEquiv (I := I) x (E_ a x)))) =
-        TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) (s + 1) g x
+        DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) (s + 1) g x
             (Tensor0SSpace.toModel Pw) (Tensor0SSpace.toModel (T x)) +
-          TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) (s + 1) g x
+          DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) (s + 1) g x
             (Tensor0SSpace.toModel (W x)) (Tensor0SSpace.toModel Pt) := by
     rw [Finset.sum_add_distrib]
     congr 1
@@ -943,10 +950,10 @@ private lemma tensorMetricCompatDiff_succ_eq_sum
       rw [hframeB_E a, hWCmodel a]
   have herror :
       ∑ a : Fin n,
-          (TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+          (DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
               (Tensor0SSpace.toModel (curriedSection I M W x (omgW a)))
               (Tensor0SSpace.toModel (TC a x)) +
-            TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+            DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
               (Tensor0SSpace.toModel (WC a x))
               (Tensor0SSpace.toModel (curriedSection I M T x (omgW a)))) = 0 := by
     set omg := fun a b : Fin n => g.inner x (omgW a) (frameB b) with homg_def
@@ -966,9 +973,9 @@ private lemma tensorMetricCompatDiff_succ_eq_sum
         congr 1
         rw [hWC_def, hframeB_E b]
       rw [htensor]
-      rw [← Tensor0SBundle.Tensor0SSpace.toModelL_apply, map_sum]
+      rw [← TensorField.Tensor0SSpace.toModelL_apply, map_sum]
       refine Finset.sum_congr rfl (fun b _ => ?_)
-      rw [map_smul, Tensor0SBundle.Tensor0SSpace.toModelL_apply]
+      rw [map_smul, TensorField.Tensor0SSpace.toModelL_apply]
     have hTcurried : ∀ a : Fin n,
         Tensor0SSpace.toModel (curriedSection I M T x (omgW a)) =
           ∑ b : Fin n, omg a b • Tensor0SSpace.toModel (TC b x) := by
@@ -981,20 +988,20 @@ private lemma tensorMetricCompatDiff_succ_eq_sum
         congr 1
         rw [hTC_def, hframeB_E b]
       rw [htensor]
-      rw [← Tensor0SBundle.Tensor0SSpace.toModelL_apply, map_sum]
+      rw [← TensorField.Tensor0SSpace.toModelL_apply, map_sum]
       refine Finset.sum_congr rfl (fun b _ => ?_)
-      rw [map_smul, Tensor0SBundle.Tensor0SSpace.toModelL_apply]
+      rw [map_smul, TensorField.Tensor0SSpace.toModelL_apply]
     have hexpand : ∀ a : Fin n,
-        TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+        DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
             (Tensor0SSpace.toModel (curriedSection I M W x (omgW a)))
             (Tensor0SSpace.toModel (TC a x)) +
-          TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+          DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
             (Tensor0SSpace.toModel (WC a x))
             (Tensor0SSpace.toModel (curriedSection I M T x (omgW a))) =
         ∑ b : Fin n,
-          (omg a b * TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+          (omg a b * DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
               (Tensor0SSpace.toModel (WC b x)) (Tensor0SSpace.toModel (TC a x)) +
-            omg a b * TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+            omg a b * DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
               (Tensor0SSpace.toModel (WC a x)) (Tensor0SSpace.toModel (TC b x))) := by
       intro a
       rw [hWcurried a, hTcurried a]
@@ -1006,18 +1013,18 @@ private lemma tensorMetricCompatDiff_succ_eq_sum
     rw [Finset.sum_congr rfl (fun a _ => hexpand a)]
     have hsplit :
         ∑ a : Fin n, ∑ b : Fin n,
-            (omg a b * TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+            (omg a b * DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
                 (Tensor0SSpace.toModel (WC b x)) (Tensor0SSpace.toModel (TC a x)) +
-              omg a b * TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+              omg a b * DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
                 (Tensor0SSpace.toModel (WC a x)) (Tensor0SSpace.toModel (TC b x))) =
           ∑ a : Fin n, ∑ b : Fin n,
-            (omg a b + omg b a) * TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+            (omg a b + omg b a) * DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
               (Tensor0SSpace.toModel (WC b x)) (Tensor0SSpace.toModel (TC a x)) := by
       rw [Finset.sum_congr rfl (fun a _ => Finset.sum_add_distrib)]
       rw [Finset.sum_add_distrib]
       rw [Finset.sum_comm
         (f := fun a b => omg a b *
-          TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+          DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (Tensor0SSpace.toModel (WC a x)) (Tensor0SSpace.toModel (TC b x)))]
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun a _ => ?_)
@@ -1030,14 +1037,14 @@ private lemma tensorMetricCompatDiff_succ_eq_sum
     have hskew : omg a b + omg b a = 0 := by
       have homg_ab : omg a b =
           g.inner x
-            ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x a) x v)
+            ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x a) x v)
             (smoothOrthoFrame (I := I) g x b x) := by
         simp only [homg_def, homgW_def, hE_def, smoothOrthoFrameSection_apply]
         rw [hframeB_apply b]
       have homg_ba : omg b a =
           g.inner x
             (smoothOrthoFrame (I := I) g x a x)
-            ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x b) x v) := by
+            ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x b) x v) := by
         simp only [homg_def, homgW_def, hE_def, smoothOrthoFrameSection_apply]
         rw [hframeB_apply a]
         exact g.symm x _ _
@@ -1046,14 +1053,15 @@ private lemma tensorMetricCompatDiff_succ_eq_sum
     rw [hskew, zero_mul]
   rw [hmain, herror, add_zero]
 
-open DifferentialGeometry.Tensor0SNabla in
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge in
 omit [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 theorem tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
     ∀ (W T : Π x : M, Tensor0SSpace s I x) {x : M},
       TensorSectionMDiffAt (I := I) s W x → TensorSectionMDiffAt (I := I) s T x →
       HasMFDerivAt I 𝓘(ℝ, ℝ)
-        (fun y : M => TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g y
+        (fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g y
           (Tensor0SSpace.toModel (W y)) (Tensor0SSpace.toModel (T y))) x
         (tensorMetricCompatDiff (I := I) (M := M) g s W T x) := by
   classical
@@ -1061,10 +1069,10 @@ theorem tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible
   | zero =>
       intro W T x hW hT
       have hW' : MDifferentiableAt I 𝓘(ℝ, ℝ) (scalarFn I M W) x :=
-        (mdifferentiableAt_scalarFn_iff_section (I := I) (M := M) W).mpr hW
+        (Connection.Realization.mdifferentiableAt_scalarFn_iff_section (I := I) (M := M) W).mpr hW
       have hT' : MDifferentiableAt I 𝓘(ℝ, ℝ) (scalarFn I M T) x :=
-        (mdifferentiableAt_scalarFn_iff_section (I := I) (M := M) T).mpr hT
-      have hfun : (fun y : M => TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) 0 g y
+        (Connection.Realization.mdifferentiableAt_scalarFn_iff_section (I := I) (M := M) T).mpr hT
+      have hfun : (fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) 0 g y
             (Tensor0SSpace.toModel (W y)) (Tensor0SSpace.toModel (T y))) =
           fun y : M => scalarFn I M W y * scalarFn I M T y := by
         funext y
@@ -1087,27 +1095,27 @@ theorem tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible
         curriedSection I M T y
           (smoothOrthoFrameSection (I := I) (M := M) g x a y) with hTC_def
       have hWCdiff : ∀ a, TensorSectionMDiffAt (I := I) s (WC a) x := fun a =>
-        tensorSectionMDiffAt_curriedSection_apply (I := I) (M := M) s W hW
+        tensorSectionMDiffAt_curriedSection_apply' (I := I) (M := M) s W hW
           (smoothOrthoFrameSection (I := I) (M := M) g x a)
       have hTCdiff : ∀ a, TensorSectionMDiffAt (I := I) s (TC a) x := fun a =>
-        tensorSectionMDiffAt_curriedSection_apply (I := I) (M := M) s T hT
+        tensorSectionMDiffAt_curriedSection_apply' (I := I) (M := M) s T hT
           (smoothOrthoFrameSection (I := I) (M := M) g x a)
       have hIH : ∀ a, HasMFDerivAt I 𝓘(ℝ, ℝ)
-          (fun y : M => TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g y
+          (fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g y
             (Tensor0SSpace.toModel (WC a y)) (Tensor0SSpace.toModel (TC a y))) x
           (tensorMetricCompatDiff (I := I) (M := M) g s (WC a) (TC a) x) := fun a =>
         ih (WC a) (TC a) (hWCdiff a) (hTCdiff a)
       have hSum := HasMFDerivAt.sum (t := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))
         (f := fun a => fun y : M =>
-          TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g y
+          DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g y
           (Tensor0SSpace.toModel (WC a y)) (Tensor0SSpace.toModel (TC a y)))
         (f' := fun a => tensorMetricCompatDiff (I := I) (M := M) g s (WC a) (TC a) x)
         (fun a _ => hIH a)
       have hEq : (fun y : M =>
-          TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) (s + 1) g y
+          DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) (s + 1) g y
             (Tensor0SSpace.toModel (W y)) (Tensor0SSpace.toModel (T y))) =ᶠ[nhds x]
           (∑ a : Fin (Module.finrank ℝ E),
-            fun y : M => TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g y
+            fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g y
               (Tensor0SSpace.toModel (WC a y)) (Tensor0SSpace.toModel (TC a y))) := by
         filter_upwards [smoothOrthoFrameNeighborhood_mem_nhds (I := I) (M := M) x] with y hy
         rw [Finset.sum_apply]
@@ -1127,8 +1135,8 @@ theorem tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible
       have hSum' := hSum.congr_of_eventuallyEq hEq
       rwa [tensorMetricCompatDiff_succ_eq_sum (I := I) (M := M) g s W T hW hT] at hSum'
 
-open DifferentialGeometry.Tensor0SNabla in
-omit [CompleteSpace E] in
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge in
+omit [CompleteSpace E] [BoundarylessManifold I M] in
 theorem tensorInnerPointwise_0s_mfderiv_metricCompatible
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W T : Π x : M, Tensor0SSpace s I x) {x : M}
@@ -1136,16 +1144,16 @@ theorem tensorInnerPointwise_0s_mfderiv_metricCompatible
     (hT : TensorSectionMDiffAt (I := I) s T x)
     (v : TangentSpace I x) :
     mfderiv I 𝓘(ℝ, ℝ)
-        (fun y : M => TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g y
+        (fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g y
           (Tensor0SSpace.toModel (W y)) (Tensor0SSpace.toModel (T y))) x v =
-      TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+      DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) W x v))
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) W x v))
           (Tensor0SSpace.toModel (T x))
-        + TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
+        + DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) s g x
           (Tensor0SSpace.toModel (W x))
           (Tensor0SSpace.toModel
-            (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g) T x v)) := by
+            (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g) T x v)) := by
   have hmf := (tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible
     (I := I) (M := M) g s W T hW hT).mfderiv
   rw [hmf]

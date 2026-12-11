@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CellComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+@[expose] public section
 
 open Set Topology Metric
 
@@ -27,13 +30,13 @@ theorem mem_arrangementLayer_iff {κ : Type*} (l : κ → E →ᵃ[ℝ] ℝ) {x 
   rw [arrangementLayer, AffineSubspace.mem_mk', mem_arrangementDirection_iff]
   constructor
   · intro h k hk
-    have hmap := (l k).linearMap_vsub y x
+    have hmap := (l k).linear_apply_vsub y x
     calc
       l k y = l k y - l k x := by rw [hk, sub_zero]
       _ = (l k).linear (y - x) := by simpa only [vsub_eq_sub] using hmap.symm
       _ = 0 := by simpa only [vsub_eq_sub] using h k hk
   · intro h k hk
-    have hmap := (l k).linearMap_vsub y x
+    have hmap := (l k).linear_apply_vsub y x
     simpa only [vsub_eq_sub, h k hk, hk, sub_self] using hmap
 
 theorem self_mem_arrangementLayer {κ : Type*} (l : κ → E →ᵃ[ℝ] ℝ) (x : E) :

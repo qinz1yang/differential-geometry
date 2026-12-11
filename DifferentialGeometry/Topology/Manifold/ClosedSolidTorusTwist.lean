@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusAction
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusAction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-private theorem twist_contMDiff (k : ℤ) :
+theorem twist_contMDiff (k : ℤ) :
     ContMDiff ((𝓡∂ 2).prod (𝓡 1)) ((𝓡∂ 2).prod (𝓡 1)) ∞
       (fun x : ClosedCell 2 × Circle => (closedDiskRotation (x.2 ^ k) x.1, x.2)) :=
   (closedDiskRotation_contMDiff.comp

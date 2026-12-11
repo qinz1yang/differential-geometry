@@ -1,16 +1,9 @@
-import DifferentialGeometry.Topology.Handle.BallTwoDiskExtension
-import DifferentialGeometry.Topology.Handle.BallIsotopy
+module
 
-/-!
-# Two boundary disks of the closed 3-cell (consumer of group G2 of lane ASM-L1)
+public import DifferentialGeometry.Topology.Handle.BallTwoDiskExtension
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
 
-The ball model of L1 is `ClosedCell 3` with its `𝓡∂ 3` structure. A diffeomorphism of `ℝ³`
-preserving the closed unit ball restricts to a diffeomorphism of `ClosedCell 3`
-(`closedCellDiffeomorphOfImageEq`), so the two-disk normalization
-`exists_diffeomorph_closedBall_eqOn_two_boundary_disks` gives a self-diffeomorphism of the closed
-3-cell which agrees with the two prescribed germs near the cap and near `K₁`
-(`exists_closedCell_diffeomorph_eqOn_two_boundary_disks`, the form route A consumes).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,33 +16,11 @@ namespace DifferentialGeometry.Topology.Handle
 
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-/-- A diffeomorphism of `ℝ³` preserving the closed unit ball, restricted to the closed 3-cell. -/
 def closedCellDiffeomorphOfImageEq
     (Q : EuclideanSpace ℝ (Fin 3) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 3))
     (hQ : Q '' closedBall 0 1 = closedBall 0 1) :
-    Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (ClosedCell 3) (ClosedCell 3) ∞ := by
-  have hmem (x : EuclideanSpace ℝ (Fin 3)) : ‖x‖ ≤ 1 ↔ ‖Q x‖ ≤ 1 := by
-    constructor
-    · intro hx
-      have h : Q x ∈ Q '' closedBall 0 1 := ⟨x, mem_closedBall_zero_iff.mpr hx, rfl⟩
-      rw [hQ] at h
-      exact mem_closedBall_zero_iff.mp h
-    · intro hx
-      have h : Q x ∈ closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 := mem_closedBall_zero_iff.mpr hx
-      rw [← hQ] at h
-      obtain ⟨y, hy, hyx⟩ := h
-      rw [← Q.injective hyx]
-      exact mem_closedBall_zero_iff.mp hy
-  let e : ClosedCell 3 ≃ ClosedCell 3 := Q.toEquiv.subtypeEquiv (fun x => hmem x)
-  refine { toEquiv := e, contMDiff_toFun := ?_, contMDiff_invFun := ?_ }
-  · apply (ContMDiff.iff_comp_isImmersion
-      (closedCellInclusion_isSmoothEmbedding 2).isImmersion).mpr
-    exact ⟨(Q.continuous.comp continuous_subtype_val).subtype_mk _,
-      Q.contMDiff.comp (closedCellInclusion_contMDiff 2)⟩
-  · apply (ContMDiff.iff_comp_isImmersion
-      (closedCellInclusion_isSmoothEmbedding 2).isImmersion).mpr
-    exact ⟨(Q.symm.continuous.comp continuous_subtype_val).subtype_mk _,
-      Q.symm.contMDiff.comp (closedCellInclusion_contMDiff 2)⟩
+    Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (ClosedCell 3) (ClosedCell 3) ∞ :=
+  DifferentialGeometry.Topology.Manifold.closedCellDiffeomorph (m := 2) Q hQ
 
 theorem closedCellDiffeomorphOfImageEq_val
     (Q : EuclideanSpace ℝ (Fin 3) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 3))
@@ -58,10 +29,6 @@ theorem closedCellDiffeomorphOfImageEq_val
       Q (x : EuclideanSpace ℝ (Fin 3)) :=
   rfl
 
-/-- **Consumer (closed 3-cell form of G2).** Under the hypotheses of
-`exists_diffeomorph_closedBall_eqOn_two_boundary_disks`, a self-diffeomorphism of `ClosedCell 3`
-agrees with `F₀` on the cell points of a neighbourhood of the round cap and with `F₁` on the cell
-points of a neighbourhood of `K₁`. -/
 theorem exists_closedCell_diffeomorph_eqOn_two_boundary_disks
     (F₀ F₁ : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       (EuclideanSpace ℝ (Fin 3)) ∞)

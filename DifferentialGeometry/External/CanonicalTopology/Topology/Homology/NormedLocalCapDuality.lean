@@ -1,8 +1,13 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalCapDuality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeEmpty
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ConnectedZeroCohomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Algebra.Module.Pairing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OneDimensionalLocalCapDuality
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalCapDuality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeEmpty
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ConnectedZeroCohomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Algebra.Module.Pairing
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OneDimensionalLocalCapDuality
+
+@[expose] public section
+
 noncomputable section
 
 open CategoryTheory Metric Module Set

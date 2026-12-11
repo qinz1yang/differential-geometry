@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
+module
 
+public import DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+public import DifferentialGeometry.Analysis.Sobolev.TranslationEstimate
+
+public section
 
 noncomputable section
 
@@ -176,7 +181,8 @@ lemma eLpNorm_translate_sub_le_sum_components
   have hStepA :
       eLpNorm (fun x => φ x - φ (x - h)) p volume ≤
         ENNReal.ofReal ‖h‖ * eLpNorm (fun x => ‖fderiv ℝ φ x‖) p volume :=
-    eLpNorm_translate_sub_le_smul_eLpNorm_fderiv (d := d) hp_one hp_top hφ h
+    DifferentialGeometry.Analysis.Sobolev.eLpNorm_sub_translate_le_norm_mul_eLpNorm_fderiv
+      (μ := volume) hp_one hp_top (hφ.of_le (by norm_cast)) h
   have hSym :
       eLpNorm (fun x => φ (x - h) - φ x) p volume =
         eLpNorm (fun x => φ x - φ (x - h)) p volume := by
@@ -198,7 +204,7 @@ lemma eLpNorm_translate_sub_le_sum_components
     eLpNorm_fderiv_le_sum_components (d := d) hp_one hφ
   gcongr
 
-private lemma eLpNorm_grad_eq_restrict
+lemma eLpNorm_fderiv_single_eq_restrict
     {Ω : Set E} (hΩ_meas : MeasurableSet Ω)
     {φ : E → ℝ} (hφ_smooth : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hφ_sub : tsupport φ ⊆ Ω)
@@ -219,10 +225,10 @@ private lemma eLpNorm_grad_eq_restrict
   conv_lhs => rw [hgrad_eq_indicator]
   exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
     (μ := volume) (s := Ω) (p := p)
-    (f := fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) hΩ_meas
+    (f := fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) hΩ_meas.nullMeasurableSet
 
 omit [NeZero d] in
-private lemma eLpNorm_phi_sub_indicator_eq
+lemma eLpNorm_sub_indicator_eq_eLpNorm_sub_restrict
     {Ω : Set E} (hΩ_meas : MeasurableSet Ω)
     {φ u : E → ℝ}
     (hφ_sub : tsupport φ ⊆ Ω)
@@ -240,7 +246,7 @@ private lemma eLpNorm_phi_sub_indicator_eq
       simp [hx, hφx]
   conv_lhs => rw [hEq]
   exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-    (μ := volume) (s := Ω) (p := p) (f := fun x => φ x - u x) hΩ_meas
+    (μ := volume) (s := Ω) (p := p) (f := fun x => φ x - u x) hΩ_meas.nullMeasurableSet
 
 theorem eLpNorm_translate_sub_le_of_memW01p
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
@@ -286,7 +292,7 @@ theorem eLpNorm_translate_sub_le_of_memW01p
         (fun n => eLpNorm (fun x => φ n x - Ω.indicator u x) p volume) =
           (fun n => eLpNorm (fun x => φ n x - u x) p (volume.restrict Ω)) := by
       funext n
-      exact eLpNorm_phi_sub_indicator_eq (d := d) hΩ_meas (hφ_sub n) (φ := φ n) (u := u)
+      exact eLpNorm_sub_indicator_eq_eLpNorm_sub_restrict (d := d) hΩ_meas (hφ_sub n) (φ := φ n) (u := u)
     rw [hEq]
     exact hφ_fun
   set LHS : ℝ≥0∞ :=
@@ -371,15 +377,21 @@ theorem eLpNorm_translate_sub_le_of_memW01p
           ∑ i : Fin d,
             eLpNorm (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1))
               p volume :=
-    fun n =>
-      eLpNorm_translate_sub_le_sum_components hp_one hp_top (hφ_smooth n) h
+    fun n => by
+      rw [show (fun x => φ n (x - h) - φ n x) =
+        ((fun x => φ n (x - h)) - (fun x => φ n x)) from rfl,
+        eLpNorm_sub_comm]
+      exact
+        (DifferentialGeometry.Analysis.Sobolev.eLpNorm_sub_translate_le_norm_mul_eLpNorm_fderiv
+          (μ := volume) hp_one hp_top ((hφ_smooth n).of_le (by norm_cast)) h).trans
+          (mul_le_mul' le_rfl (eLpNorm_fderiv_le_sum_components hp_one (hφ_smooth n)))
   have hgrad_eLp_eq :
       ∀ n i,
         eLpNorm (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1)) p volume =
           eLpNorm (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1)) p
             (volume.restrict Ω) := by
     intro n i
-    exact eLpNorm_grad_eq_restrict (d := d) hΩ_meas (hφ_smooth n) (hφ_sub n) i
+    exact eLpNorm_fderiv_single_eq_restrict (d := d) hΩ_meas (hφ_smooth n) (hφ_sub n) i
   have hgrad_triangle : ∀ n i,
       eLpNorm (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1)) p
           (volume.restrict Ω) ≤
@@ -487,12 +499,6 @@ theorem eLpNorm_translate_sub_le_of_memW01p
   exact le_of_tendsto_of_tendsto' tendsto_const_nhds h_sum_tendsto hLHS_le
 
 omit [NeZero d] in
-private lemma isCompact_closure_of_bounded
-    {Ω : Set E} (hΩ_bdd : Bornology.IsBounded Ω) :
-    IsCompact (closure Ω) :=
-  hΩ_bdd.isCompact_closure
-
-omit [NeZero d] in
 private lemma indicator_support_subset_closure
     {Ω : Set E} {u : E → ℝ} (x : E) (hx : x ∉ closure Ω) :
     Ω.indicator u x = 0 := by
@@ -520,7 +526,7 @@ theorem rellich_kondrachov_W01p_seq
           Filter.atTop (𝓝 0) := by
   classical
   set K : Set E := closure Ω with hK_def
-  have hK_compact : IsCompact K := isCompact_closure_of_bounded (d := d) hΩ_bdd
+  have hK_compact : IsCompact K := hΩ_bdd.isCompact_closure
   have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
   set u_ext : ℕ → E → ℝ := fun n => Ω.indicator (u n) with hu_ext_def
   have hu_ext_support : ∀ n, ∀ x, x ∉ K → u_ext n x = 0 := by
@@ -530,7 +536,7 @@ theorem rellich_kondrachov_W01p_seq
   have hu_ext_memLp : ∀ n, MemLp (u_ext n) p volume := by
     intro n
     have h_iff := MeasureTheory.memLp_indicator_iff_restrict (μ := volume) (s := Ω)
-      (f := u n) (p := p) hΩ_meas
+      (f := u n) (p := p) hΩ_meas.nullMeasurableSet
     rw [hu_ext_def]
     exact h_iff.mpr ((hu_mem n).1).1
   have hu_ext_eLp : ∀ n,
@@ -538,7 +544,7 @@ theorem rellich_kondrachov_W01p_seq
     intro n
     rw [hu_ext_def]
     exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict (μ := volume) (s := Ω)
-      (f := u n) (p := p) hΩ_meas
+      (f := u n) (p := p) hΩ_meas.nullMeasurableSet
   have hu_ext_bdd : ∀ n, eLpNorm (u_ext n) p volume ≤ ENNReal.ofReal R := by
     intro n
     rw [hu_ext_eLp n]

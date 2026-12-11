@@ -1,30 +1,60 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.TransverseCore
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.Globalization
-import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
-import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+module
 
-/-!
-# LC38, noncompact alternative: every radial sublevel is a closed normal disc bundle
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
 
-Master207A, A:21622 (LC38) with the noncompact LC37 packet (A:21601). The packet's specified
-diffeomorphism `D_N ≃ D(νS)` is encoded as a smooth partial diffeomorphism
-`eN : TotalSpace F V ⇀ N` from (an open neighbourhood of) the closed unit disc bundle of a smooth
-Riemannian vector bundle over a compact base, with `D_N = eN '' D₁`. The bundle is arbitrary, so
-the soul's normal bundle (NB-INST) is an instance; LC55's disc-core output is the case of a global
-diffeomorphism. The packet's enclosure and outward transversality of `D = j(D_N)` are exactly the
-hypotheses of LC36 (`radial_core_isotopy_of_transverse`).
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.TransverseCore
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
+public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
+public import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.VectorBundle.Constructions
 
-* `exists_closedDisc_diffeomorph_sublevel` (generic): a smooth partial diffeomorphism `Ψ` from the
-  total space with `D₁ ⊆ Ψ.source` and `Ψ '' D₁ = {f ≤ a}` for a smooth `f` regular at `a` gives a
-  diffeomorphism of manifolds with boundary from X84's closed unit disc bundle onto the regular
-  sublevel `{f ≤ a}` (via `exists_sublevel_diffeomorph_of_contMDiffOn`).
-* `lc38_noncompact_sublevel_disc_embedding`: the LC36 isotopy `H` and `Ψ = H₁ ∘ j ∘ eN`, a smooth
-  embedding of a neighbourhood of `D₁` carrying `D₁` onto `A_ρ`, for every `ρ ∈ [1/5, 2]`.
-* `lc38_noncompact_sublevel_diffeomorph`: `A_ρ` with the regular-sublevel structure of a globally
-  smooth `f` that equals `η` near the band `η⁻¹[1/8, 3]` (so `{f ≤ ρ} = A_ρ`) is diffeomorphic, as
-  a manifold with boundary, to the closed unit disc bundle; the diffeomorphism is `H₁ ∘ j ∘ eN`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -34,6 +64,8 @@ open Set Filter Bundle Manifold
 open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
+
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 open DifferentialGeometry.Topology.Morse DifferentialGeometry.Manifold.RegularLevel
 open DifferentialGeometry.Topology.VectorBundle
@@ -50,87 +82,14 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V]
 
-/-- **A partial diffeomorphism carrying the closed unit disc bundle onto a regular sublevel
-restricts to a diffeomorphism of manifolds with boundary.** The disc carries X84's structure
-`normClosedDiscBundleChartedSpace`, the sublevel `{f ≤ a}` the regular-sublevel structure for the
-model `I` transported to `MorseModel (m + 1)`. -/
-theorem exists_closedDisc_diffeomorph_sublevel {m : ℕ}
-    (hd : Module.finrank ℝ (EB × F) = m + 1)
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (eM : E ≃L[ℝ] MorseModel (m + 1))
-    (Ψ : PartialDiffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace F V) M ∞)
-    (hdisc : {z : TotalSpace F V | ‖z.2‖ ≤ 1} ⊆ Ψ.source)
-    {f : M → ℝ} {a : ℝ}
-    (hf : ContMDiff (I.transContinuousLinearEquiv eM) 𝓘(ℝ, ℝ) ∞ f)
-    (hr : ∀ x, f x = a → mfderiv (I.transContinuousLinearEquiv eM) 𝓘(ℝ, ℝ) f x ≠ 0)
-    (himg : (Ψ : TotalSpace F V → M) '' {z | ‖z.2‖ ≤ 1} = {x | f x ≤ a}) :
-    let _ := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd 1 one_pos
-    let _ := sublevelChartedSpace (I.transContinuousLinearEquiv eM) hf hr
-    ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace m) (morseModelWithCornersHalfSpace m)
-      {z : TotalSpace F V // ‖z.2‖ ≤ 1} {x : M // f x ≤ a} ∞, ∀ z, (Φ z : M) = Ψ z := by
-  let J := bundleRadiusBoundaryModel (IB := IB) hd
-  let I' := I.transContinuousLinearEquiv eM
-  have hf₁ : ContMDiff J 𝓘(ℝ, ℝ) ∞ (fiberRadiusSquared (F := F) (V := V)) :=
-    (bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_left.mpr
-      contMDiff_fiberRadiusSquared
-  have hr₁ : ∀ z : TotalSpace F V, fiberRadiusSquared z = 1 ^ 2 →
-      mfderiv J 𝓘(ℝ, ℝ) (fiberRadiusSquared (F := F) (V := V)) z ≠ 0 := by
-    intro z hz hzero
-    apply mfderiv_fiberRadiusSquared_level_ne_zero (IB := IB) one_pos z hz
-    exact (isCriticalPointAt_transContinuousLinearEquiv_iff (IB.prod 𝓘(ℝ, F))
-      (bundleRadiusBoundaryEquiv hd) (fiberRadiusSquared (F := F) (V := V)) z).mp hzero
-  have hrad : ∀ z : TotalSpace F V, fiberRadiusSquared z ≤ 1 ^ 2 ↔ ‖z.2‖ ≤ 1 := by
-    intro z
-    rw [fiberRadiusSquared, real_inner_self_eq_norm_sq]
-    exact sq_le_sq₀ (norm_nonneg _) zero_le_one
-  have hS₂ : {y | f y ≤ a} ⊆ Ψ.target := by
-    rw [← himg]
-    rintro y ⟨z, hz, rfl⟩
-    exact Ψ.map_source (hdisc hz)
-  have hψ : ContMDiffOn J I' ∞ Ψ Ψ.source :=
-    (bundleRadiusBoundaryEquiv hd).contMDiffOn_transContinuousLinearEquiv_left.mpr
-      (eM.contMDiffOn_transContinuousLinearEquiv_right.mpr Ψ.contMDiffOn)
-  have hφ : ContMDiffOn I' J ∞ Ψ.symm Ψ.target :=
-    eM.contMDiffOn_transContinuousLinearEquiv_left.mpr
-      ((bundleRadiusBoundaryEquiv hd).contMDiffOn_transContinuousLinearEquiv_right.mpr
-        Ψ.symm.contMDiffOn)
-  have hψS : ∀ z : TotalSpace F V, fiberRadiusSquared z ≤ 1 ^ 2 → f (Ψ z) ≤ a := by
-    intro z hz
-    have h : Ψ z ∈ (Ψ : TotalSpace F V → M) '' {z | ‖z.2‖ ≤ 1} := ⟨z, (hrad z).1 hz, rfl⟩
-    rw [himg] at h
-    exact h
-  have hφS : ∀ y, f y ≤ a → fiberRadiusSquared (Ψ.symm y) ≤ 1 ^ 2 := by
-    intro y hy
-    have h : y ∈ (Ψ : TotalSpace F V → M) '' {z | ‖z.2‖ ≤ 1} := by rw [himg]; exact hy
-    obtain ⟨z, hz, rfl⟩ := h
-    rw [Ψ.symm_apply_apply (hdisc hz)]
-    exact (hrad z).2 hz
-  obtain ⟨Φ₀, hΦ₀⟩ := exists_sublevel_diffeomorph_of_contMDiffOn J I' hf₁ hr₁ hf hr
-    Ψ.open_source Ψ.open_target (fun z hz => hdisc ((hrad z).1 hz)) hS₂ hψ hφ hψS hφS
-    (fun z hz => Ψ.symm_apply_apply (hdisc ((hrad z).1 hz)))
-    (fun y hy => Ψ.apply_symm_apply (hS₂ hy))
-  let _ := closedDiscBundleChartedSpace (IB := IB) (V := V) hd 1 one_pos
-  have := closedDiscBundle_isManifold (IB := IB) (V := V) hd 1 one_pos
-  let _ := sublevelChartedSpace I' hf hr
-  let h := normClosedDiscSublevelHomeomorph (F := F) (V := V) 1 one_pos
-  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
-    (H := MorseHalfSpace m) h
-  let D := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := morseModelWithCornersHalfSpace m) (n := ∞) h
-  refine ⟨D.trans Φ₀, fun z => ?_⟩
-  change (Φ₀ (h z) : M) = Ψ z
-  exact hΦ₀ (h z)
-
 end Disc
 
 section Soul
 
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Operator
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -151,33 +110,8 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [IsContMDiffRiemannianBundle IB ∞ F V]
 
 omit [FiniteDimensional ℝ EB] [IB.Boundaryless] [IsManifold IB ∞ B]
-  [ContMDiffVectorBundle ∞ F V IB] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless] [IsManifold I ∞ M] [SigmaCompactSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- The image of the closed unit disc bundle under a partial homeomorphism-type map that is
-continuous on a neighbourhood of it, followed by a second such map, is closed. -/
-theorem isClosed_image_closedUnitDisc {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
-    (j : PartialDiffeomorph I I N M ∞)
-    (eN : PartialDiffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace F V) N ∞)
-    (hdisc : {z : TotalSpace F V | ‖z.2‖ ≤ 1} ⊆ eN.source)
-    (hDN : (eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1} ⊆ j.source) :
-    IsClosed ((j : N → M) '' ((eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1})) := by
-  obtain ⟨gB, hgB, heq⟩ := (inferInstance : IsContMDiffRiemannianBundle IB ∞ F V).exists_contMDiff
-  have : IsContinuousRiemannianBundle F V := ⟨gB, hgB.continuous, heq⟩
-  have hc : IsCompact {z : TotalSpace F V | ‖z.2‖ ≤ 1} := isCompact_closedDiscBundle 1
-  have hc' := hc.image_of_continuousOn (eN.contMDiffOn.continuousOn.mono hdisc)
-  exact (hc'.image_of_continuousOn (j.contMDiffOn.continuousOn.mono hDN)).isClosed
-
-omit [FiniteDimensional ℝ EB] [IB.Boundaryless] [IsManifold IB ∞ B]
   [ContMDiffVectorBundle ∞ F V IB] in
-/-- **LC38, noncompact alternative, embedding form** (master207A, A:21622). For the LC30 radial
-function `η` and an LC37 packet — a model embedding `j`, the soul disc identification `eN` of
-the closed unit disc bundle onto `D_N`, and the enclosure and outward transversality of
-`D = j(D_N)` (the hypotheses of LC36) — and every `ρ ∈ [1/5, 2]`: a compactly supported smooth
-ambient isotopy `H` with `H₁(D) = A_ρ`, and the smooth partial diffeomorphism `Ψ = H₁ ∘ j ∘ eN`,
-defined near the closed unit disc bundle, carries that disc bundle onto `A_ρ = {η ≤ ρ}`. -/
-theorem lc38_noncompact_sublevel_disc_embedding (g : SmoothRiemannianMetric I M)
+theorem noncompact_sublevel_disc_embedding (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
     (hlip : LipschitzWith ε (fun x => η x - dist p x))
@@ -226,13 +160,7 @@ theorem lc38_noncompact_sublevel_disc_embedding (g : SmoothRiemannianMetric I M)
     rw [image_comp, image_comp]
     exact himg
 
-/-- **LC38, noncompact alternative, as manifolds with boundary** (master207A, A:21622). Under the
-hypotheses of `lc38_noncompact_sublevel_disc_embedding` and the dimension count
-`dim (EB × F) = dim E = m + 1`: there is a globally smooth `f` equal to `η` near the band
-`η⁻¹[1/8, 3]`, regular at `ρ`, with `{f ≤ ρ} = A_ρ`; with the regular-sublevel structure on
-`{f ≤ ρ}` and X84's structure on the closed unit disc bundle, the map `H₁ ∘ j ∘ eN` (`H` the LC36
-isotopy) is a diffeomorphism of manifolds with boundary from the disc bundle onto `A_ρ`. -/
-theorem lc38_noncompact_sublevel_diffeomorph (g : SmoothRiemannianMetric I M)
+theorem noncompact_sublevel_diffeomorph (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
     (hlip : LipschitzWith ε (fun x => η x - dist p x))
@@ -281,13 +209,13 @@ theorem lc38_noncompact_sublevel_diffeomorph (g : SmoothRiemannianMetric I M)
   let eM : E ≃L[ℝ] MorseModel (m + 1) :=
     ContinuousLinearEquiv.ofFinrankEq (hE.trans (Module.finrank_fin_fun ℝ).symm)
   obtain ⟨Hs, h0, hs1, hs2, hsupp, Ψ, hΨs, hΨ, hΨimg⟩ :=
-    lc38_noncompact_sublevel_disc_embedding g hEnorm hε1 he hclose hlip hW hCW hηW hgrad j eN
+    noncompact_sublevel_disc_embedding g hEnorm hε1 he hclose hlip hW hCW hηW hgrad j eN
       hdisc hDN hAD hDb hdef hρ
   have hη : Continuous η :=
     (hlip.continuous.add (continuous_const.dist continuous_id)).congr
       (fun x => sub_add_cancel (η x) (dist p x))
   have : ProperSpace M :=
-    ⟨fun x r => DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall
+    ⟨fun x r => DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall
       (I := I) g hEnorm x r⟩
   have hK : IsCompact (η ⁻¹' Icc (1 / 8 : ℝ) 3) :=
     isCompact_preimage_of_abs_sub_dist_lt hη hclose isCompact_Icc
@@ -295,13 +223,13 @@ theorem lc38_noncompact_sublevel_diffeomorph (g : SmoothRiemannianMetric I M)
   have hKW : η ⁻¹' Icc (1 / 8 : ℝ) 3 ⊆ W := fun x hx =>
     hCW x (hann hx).1.le (hann hx).2.le
   obtain ⟨f, hfI, ⟨O, hO, hKO, hOW, hEq⟩, hlo, hhi⟩ :=
-    exists_contMDiff_eqOn_band hη hW hηW (by norm_num : (1 / 8 : ℝ) < 3) hK hKW
+    Topology.Manifold.exists_contMDiff_eqOn_band hη hW hηW (by norm_num : (1 / 8 : ℝ) < 3) hK hKW
   have hρb : ρ ∈ Icc (1 / 8 : ℝ) 3 := ⟨by linarith [hρ.1], by linarith [hρ.2]⟩
-  have hle : ∀ x, f x ≤ ρ ↔ η x ≤ ρ := fun x => band_le_iff hEq hKO hlo hhi hρb
+  have hle : ∀ x, f x ≤ ρ ↔ η x ≤ ρ := fun x => Topology.Manifold.band_le_iff hEq hKO hlo hhi hρb
   have hf : ContMDiff I' 𝓘(ℝ, ℝ) ∞ f := eM.contMDiff_transContinuousLinearEquiv_left.mpr hfI
   have hr : ∀ x, f x = ρ → mfderiv I' 𝓘(ℝ, ℝ) f x ≠ 0 := by
     intro x hx hzero
-    have hηx : η x = ρ := (band_eq_iff hEq hKO hlo hhi hρb).1 hx
+    have hηx : η x = ρ := (Topology.Manifold.band_eq_iff hEq hKO hlo hhi hρb).1 hx
     have hxK : x ∈ η ⁻¹' Icc (1 / 8 : ℝ) 3 := by
       change η x ∈ Icc (1 / 8 : ℝ) 3
       rw [hηx]
@@ -329,10 +257,186 @@ theorem lc38_noncompact_sublevel_diffeomorph (g : SmoothRiemannianMetric I M)
     rw [hΨimg]
     ext x
     exact (hle x).symm
-  refine ⟨f, hf, hr, hle, fun x => band_eq_iff hEq hKO hlo hhi hρb, ⟨O, hO, hKO, hEq⟩, Hs, h0,
+  refine ⟨f, hf, hr, hle, fun x => Topology.Manifold.band_eq_iff hEq hKO hlo hhi hρb, ⟨O, hO, hKO, hEq⟩, Hs, h0,
     hs1, hs2, hsupp, ?_⟩
   obtain ⟨Φ, hΦ⟩ := exists_closedDisc_diffeomorph_sublevel hd eM Ψ hΨs hf hr himg
   exact ⟨Φ, fun z => (hΦ z).trans (hΨ z)⟩
+
+theorem noncompact_distance_ball_homeomorph (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
+    (hε : (ε : ℝ) < 1 / 2) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
+    (hlip : LipschitzWith ε (fun x => η x - dist p x))
+    {W : Set M} (hW : IsOpen W) (hCW : ∀ x, 1 / 10 ≤ dist p x → dist p x ≤ 10 → x ∈ W)
+    (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W)
+    (hgrad : ∀ x, 1 / 10 ≤ dist p x → dist p x ≤ 10 →
+      (1 - (ε : ℝ)) ^ 2 ≤
+        g.inner x (gradientFun (I := I) g η x) (gradientFun (I := I) g η x))
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
+    (j : PartialDiffeomorph I I N M ∞)
+    (eN : PartialDiffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace F V) N ∞)
+    (hdisc : {z : TotalSpace F V | ‖z.2‖ ≤ 1} ⊆ eN.source)
+    (hDN : (eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1} ⊆ j.source)
+    (hAD : {x | η x ≤ 1 / 8} ⊆
+      interior ((j : N → M) '' ((eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1})))
+    (hDb : (j : N → M) '' ((eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1}) ⊆ {x | η x < 3})
+    (hdef : ∀ q ∈ frontier ((j : N → M) '' ((eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1})),
+      ∃ U : Set M, IsOpen U ∧ q ∈ U ∧ ∃ f : M → ℝ,
+        ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U ∧
+        ((j : N → M) '' ((eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1})) ∩ U =
+          {x | f x ≤ 0} ∩ U ∧
+        0 < mvfderiv (I := I) f q
+          ((g.inner q (gradientFun (I := I) g η q) (gradientFun (I := I) g η q))⁻¹ •
+            gradientFun (I := I) g η q))
+    {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1) (hE : Module.finrank ℝ E = m + 1)
+    {ρ : ℝ} (hρ : ρ ∈ Icc (1 / 5 : ℝ) 2) :
+    ∃ h : {z : TotalSpace F V // ‖z.2‖ ≤ 1} ≃ₜ Metric.closedBall p ρ,
+      ∀ z, ((h z : M) ∈ Metric.sphere p ρ ↔ ‖z.1.2‖ = 1) ∧
+        ((h z : M) ∈ Metric.ball p ρ ↔ ‖z.1.2‖ < 1) := by
+  obtain ⟨f, hf, hr, hle, heq, -, Hs, -, -, -, -, hΦ⟩ :=
+    noncompact_sublevel_diffeomorph g hEnorm (lt_trans hε (by norm_num)) he hclose hlip hW
+      hCW hηW hgrad j eN hdisc hDN hAD hDb hdef hd hE hρ
+  let I' := I.transContinuousLinearEquiv
+    (ContinuousLinearEquiv.ofFinrankEq (hE.trans (Module.finrank_fin_fun ℝ).symm) :
+      E ≃L[ℝ] MorseModel (m + 1))
+  let _ := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd 1 one_pos
+  have := normClosedDiscBundle_isManifold (IB := IB) (V := V) hd 1 one_pos
+  let _ := sublevelChartedSpace I' hf hr
+  have := sublevelIsManifold I' hf hr
+  obtain ⟨Φ, -⟩ := hΦ
+  obtain ⟨G, -, -, -, -, -, hGball, hGsph, hGb⟩ :=
+    radial_distance_sublevel_isotopy g hEnorm hε he hclose hlip hW hCW hηW hgrad hρ
+  obtain ⟨gB, hgB, hgBeq⟩ :=
+    (inferInstance : IsContMDiffRiemannianBundle IB ∞ F V).exists_contMDiff
+  have : IsContinuousRiemannianBundle F V := ⟨gB, hgB.continuous, hgBeq⟩
+  have : CompactSpace {z : TotalSpace F V // ‖z.2‖ ≤ 1} :=
+    isCompact_iff_compactSpace.mp (isCompact_closedDiscBundle 1)
+  have hmem : ∀ z, G 1 (Φ z) ∈ Metric.closedBall p ρ := by
+    intro z
+    rw [← hGball]
+    exact ⟨Φ z, (hle _).1 (Φ z).2, rfl⟩
+  let k : {z : TotalSpace F V // ‖z.2‖ ≤ 1} → Metric.closedBall p ρ :=
+    fun z => ⟨G 1 (Φ z), hmem z⟩
+  have hk : Continuous k :=
+    ((G 1).continuous.comp (continuous_subtype_val.comp Φ.continuous)).subtype_mk _
+  have hinj : Function.Injective k := by
+    intro z w hzw
+    have h1 : G 1 (Φ z) = G 1 (Φ w) := congrArg Subtype.val hzw
+    exact Φ.injective (Subtype.ext ((G 1).injective h1))
+  have hsurj : Function.Surjective k := by
+    rintro ⟨y, hy⟩
+    rw [← hGball] at hy
+    obtain ⟨x, hx, rfl⟩ := hy
+    refine ⟨Φ.symm ⟨x, (hle x).2 hx⟩, Subtype.ext ?_⟩
+    change G 1 (Φ (Φ.symm ⟨x, (hle x).2 hx⟩) : M) = G 1 x
+    rw [Φ.apply_symm_apply]
+  let h := hk.homeoOfEquivCompactToT2 (f := Equiv.ofBijective k ⟨hinj, hsurj⟩)
+  have hbd : ∀ z : {z : TotalSpace F V // ‖z.2‖ ≤ 1}, η (Φ z : M) = ρ ↔ ‖z.1.2‖ = 1 := by
+    intro z
+    have hb : (morseModelWithCornersHalfSpace m).IsBoundaryPoint (Φ z) ↔ f (Φ z) = ρ :=
+      sublevelBoundary_iff I' hf hr (Φ z)
+    have hz : (morseModelWithCornersHalfSpace m).IsBoundaryPoint z ↔ ‖z.1.2‖ = 1 :=
+      normClosedDiscBundle_boundary_iff (IB := IB) hd 1 one_pos z
+    exact (heq _).symm.trans (hb.symm.trans
+      (((Φ.isLocalDiffeomorph z).isBoundaryPoint_iff (by simp)).symm.trans hz))
+  refine ⟨h, fun z => ⟨?_, ?_⟩⟩
+  · exact (Set.ext_iff.mp hGsph (G 1 (Φ z : M))).symm.trans
+      (((G 1).injective.mem_set_image).trans (hbd z))
+  · have hle1 : η (Φ z : M) ≤ ρ := (hle _).1 (Φ z).2
+    refine (Set.ext_iff.mp hGb (G 1 (Φ z : M))).symm.trans
+      (((G 1).injective.mem_set_image).trans ?_)
+    change η (Φ z : M) < ρ ↔ ‖z.1.2‖ < 1
+    rw [lt_iff_le_and_ne, lt_iff_le_and_ne]
+    exact ⟨fun h' => ⟨z.2, fun h1 => h'.2 ((hbd z).2 h1)⟩,
+      fun h' => ⟨hle1, fun h1 => h'.2 ((hbd z).1 h1)⟩⟩
+
+theorem soul_disc_sublevel_type {N : Type*} [TopologicalSpace N]
+    [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
+    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ} (hlam0 : 0 ≤ lam)
+    (hlam1 : lam < 1 / 10) (hcpt : IsCompact (riemannianClosedBallOf gN n 10))
+    (hsrc : riemannianClosedBallOf gN n 10 ⊆ j.source)
+    (hlower : ∀ z ∈ riemannianClosedBallOf gN n 10, ∀ v : TangentSpace I z,
+      (1 - lam) ^ 2 * gN.inner z v v ≤
+        g.inner (j z) (mfderiv I I j z v) (mfderiv I I j z v))
+    (hupper : ∀ z ∈ riemannianClosedBallOf gN n 10, ∀ v : TangentSpace I z,
+      g.inner (j z) (mfderiv I I j z v) (mfderiv I I j z v) ≤
+        (1 + lam) ^ 2 * gN.inner z v v)
+    {η : M → ℝ} {ε : ℝ≥0} {e : ℝ} (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40)
+    (hclose : ∀ x, |η x - dist (j n) x| < e)
+    (hlip : LipschitzWith ε (fun x => η x - dist (j n) x))
+    {W : Set M} (hW : IsOpen W)
+    (hCW : ∀ x, 1 / 10 ≤ dist (j n) x → dist (j n) x ≤ 10 → x ∈ W)
+    (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W)
+    (hgrad : ∀ x, 1 / 10 ≤ dist (j n) x → dist (j n) x ≤ 10 →
+      (1 - (ε : ℝ)) ^ 2 ≤
+        g.inner x (gradientFun (I := I) g η x) (gradientFun (I := I) g η x))
+    (eN : PartialDiffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace F V) N ∞)
+    (hdisc : {z : TotalSpace F V | ‖z.2‖ ≤ 1} ⊆ eN.source)
+    (hin : riemannianClosedBallOf gN n (1 / 2) ⊆
+      interior ((eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1}))
+    (hout : (eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1} ⊆ riemannianBallOf gN n 2)
+    {O : Set N} (hO : IsOpen O) (Vf : (x : N) → TangentSpace I x)
+    (hV : ContMDiffOn I I.tangent ∞ (fun x => (⟨x, Vf x⟩ : TangentBundle I N)) O)
+    (hdef : ∀ q ∈ frontier ((eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1}),
+      ∃ L : Set N, IsOpen L ∧ q ∈ L ∧ ∃ f : N → ℝ, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧
+        (eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1} ∩ L = {x | f x ≤ 0} ∩ L ∧
+        0 < mvfderiv (I := I) f q (Vf q))
+    {Wc : Set M} (hWc : IsOpen Wc)
+    (hfrWc : frontier ((j : N → M) '' ((eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1})) ⊆ Wc)
+    (hWcO : Wc ⊆ (j : N → M) '' (O ∩ j.source)) (hpWc : j n ∉ Wc)
+    {α Bd : ℝ}
+    (hZB : ∀ x ∈ Wc, √(g.inner x (modelPushedField j Vf x) (modelPushedField j Vf x)) ≤ Bd)
+    (hdir : ∀ x ∈ Wc, ∀ u ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm (j n) x,
+      g.inner x (modelPushedField j Vf x) u ≤ -α)
+    (hmargin : ε * Bd < α)
+    {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1) (hE : Module.finrank ℝ E = m + 1) :
+    let I' := I.transContinuousLinearEquiv
+      (ContinuousLinearEquiv.ofFinrankEq (hE.trans (Module.finrank_fin_fun ℝ).symm) :
+        E ≃L[ℝ] MorseModel (m + 1))
+    ∃ j₁ : PartialDiffeomorph I I N M ∞, j₁.source = j.source ∧ j₁ n = j n ∧
+      (j₁ : N → M) '' ((eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1}) = {x | η x ≤ 1} ∧
+      ∀ ρ ∈ Icc (1 / 5 : ℝ) 2, ∃ f : M → ℝ, ∃ hf : ContMDiff I' 𝓘(ℝ, ℝ) ∞ f,
+        ∃ hr : ∀ x, f x = ρ → mfderiv I' 𝓘(ℝ, ℝ) f x ≠ 0,
+        (∀ x, f x ≤ ρ ↔ η x ≤ ρ) ∧
+        let _ := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd 1 one_pos
+        let _ := sublevelChartedSpace I' hf hr
+        ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace m) (morseModelWithCornersHalfSpace m)
+          {z : TotalSpace F V // ‖z.2‖ ≤ 1} {x : M // f x ≤ ρ} ∞,
+          ∃ K : Diffeomorph I I M M ∞, ∀ z, (Φ z : M) = K (j₁ (eN z)) := by
+  intro I'
+  obtain ⟨gB, hgB, hgBeq⟩ :=
+    (inferInstance : IsContMDiffRiemannianBundle IB ∞ F V).exists_contMDiff
+  have : IsContinuousRiemannianBundle F V := ⟨gB, hgB.continuous, hgBeq⟩
+  have hDNc : IsClosed ((eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1}) :=
+    ((isCompact_closedDiscBundle 1).image_of_continuousOn
+      (eN.contMDiffOn.continuousOn.mono hdisc)).isClosed
+  have hDN10 : (eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1} ⊆
+      riemannianClosedBallOf gN n 10 := fun z hz => by
+    have h := hout hz
+    change riemannianEDistOf gN n z < _ at h
+    change riemannianEDistOf gN n z ≤ _
+    exact h.le.trans (ENNReal.ofReal_le_ofReal (by norm_num))
+  obtain ⟨-, -, -, -, -, j₁, hj₁s, -, hj₁n, hj₁D, -, hAD, hDb, hdef₁⟩ :=
+    exists_core_sublevel_isotopy_of_source_collar gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1
+      he hclose hlip hW hCW hηW hgrad hDNc hin hout hO Vf hV hdef hWc hfrWc hWcO hpWc hZB hdir
+      hmargin
+  refine ⟨j₁, hj₁s, hj₁n, hj₁D, fun ρ hρ => ?_⟩
+  have hclose₁ : ∀ x, |η x - dist (j₁ n) x| < e := by rw [hj₁n]; exact hclose
+  have hlip₁ : LipschitzWith ε (fun x => η x - dist (j₁ n) x) := by rw [hj₁n]; exact hlip
+  have hCW₁ : ∀ x, 1 / 10 ≤ dist (j₁ n) x → dist (j₁ n) x ≤ 10 → x ∈ W := by
+    rw [hj₁n]; exact hCW
+  have hgrad₁ : ∀ x, 1 / 10 ≤ dist (j₁ n) x → dist (j₁ n) x ≤ 10 →
+      (1 - (ε : ℝ)) ^ 2 ≤
+        g.inner x (gradientFun (I := I) g η x) (gradientFun (I := I) g η x) := by
+    rw [hj₁n]; exact hgrad
+  obtain ⟨f, hf, hr, hle, -, -, Hs, -, -, -, -, hΦ⟩ :=
+    noncompact_sublevel_diffeomorph g hEnorm hε1 he hclose₁ hlip₁ hW hCW₁ hηW hgrad₁ j₁ eN
+      hdisc (by rw [hj₁s]; exact hDN10.trans hsrc) hAD hDb
+      (fun q hq => by
+        obtain ⟨L, hL, hqL, f', hf', hset, h1⟩ := hdef₁ q hq
+        exact ⟨L, hL, hqL, f', hf', hset, by rw [h1]; exact one_pos⟩) hd hE hρ
+  obtain ⟨Φ, hΦ'⟩ := hΦ
+  exact ⟨f, hf, hr, hle, Φ, Hs 1, hΦ'⟩
 
 end Soul
 

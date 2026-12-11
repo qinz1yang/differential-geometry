@@ -1,21 +1,26 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardDirection
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTube
+module
 
-/-!
-# One outward direction for a point and a compact set, finite-order metric (CMS3-FLOW, POINT, G2)
+public import DifferentialGeometry.Geometry.Comparison.Soul.CommonOutwardDirection
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTube
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-Design `docs/geometrization/chapter13/design-finite-soul-three-20261004.md` §0.9, §3 "POINT" (finite
-LC52; the LC21 cone is dropped, review §12). On a complete manifold with a `C^(r+1)` metric (`r ≥ 2`) of
-`sec ≥ 0`, for a point `p` and a compact `S` there is `A > 0` such that every `q` with `d(p, q) ≥ A`
-carries one unit vector `w` with `g(w, v) < −1/2` for EVERY unit minimizing direction `v` from `q` to `p`
-and EVERY one from `q` to `S`.
-
-Route: the remote two-hinge argument of the smooth `exists_common_outward_direction`
-(`Collapse/SublevelCore/CommonOutwardDirection.lean`) with the finite hinge
-`dist_sq_le_hinge_finite` (CMS-B) and the real kernel `lt_neg_half_of_remote_two_hinge` (reused).
--/
+public section
 
 set_option autoImplicit false
 
@@ -24,21 +29,20 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
 omit [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- The `g_x`-unit sphere of a tangent space is compact. -/
 theorem isCompact_unitSphere_outward {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x : M) :
     IsCompact {u : E | g.inner x u u = 1} := by
@@ -59,7 +63,6 @@ theorem isCompact_unitSphere_outward {n : ℕ∞ω}
     rw [one_div] at h3
     exact h3.trans (le_max_right _ _)
 
-/-- A unit minimizing direction from `q` to a closed `T` reaches `T` at distance `d(q, T)`. -/
 theorem dist_expMap_minimizingDirection_outward
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -69,15 +72,13 @@ theorem dist_expMap_minimizingDirection_outward
   apply le_antisymm
   · have h := dist_proj_expMap_le_tube g hr hnorm (⟨q, infDist q T • v⟩ : TangentBundle I M)
     change dist q _ ≤ Real.sqrt (g.inner q (infDist q T • v) (infDist q T • v)) at h
-    rw [DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self, hv.1, mul_one,
+    rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self, hv.1, mul_one,
       Real.sqrt_sq infDist_nonneg] at h
     exact h
   · exact infDist_le_dist_of_mem hv.2
 
-/-- **Finite LC52.** -/
-theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 2 ≤ r)
+private theorem exists_common_outward_direction_of_three [NeZero (Module.finrank ℝ E)]
+    (g : ContMDiffRiemannianMetric I ((2 : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
     (p : M) {S : Set M} (hS : IsCompact S) :
@@ -85,7 +86,8 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
       ∀ v ∈ g.finiteMinimizingDirectionsTo {p} q ∪ g.finiteMinimizingDirectionsTo S q,
         g.inner q w v < -(1 / 2) := by
   classical
-  have hr1 : 1 ≤ r := one_le_two.trans hr
+  have hr : (2 : ℕ∞) ≤ 2 := by norm_num
+  have hr1 : (1 : ℕ∞) ≤ 2 := by norm_num
   obtain ⟨D, hD0, hSD⟩ : ∃ D : ℝ, 0 ≤ D ∧ ∀ s ∈ S, dist p s ≤ D := by
     obtain ⟨C, hC⟩ := hS.isBounded.subset_closedBall p
     refine ⟨max C 0, le_max_right _ _, fun s hs => ?_⟩
@@ -98,7 +100,6 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
   have hd (n : ℕ) : 0 < dist p (q n) := by
     have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith [hq n]
-  -- unit directions at `p` toward the bad points
   have hdir : ∀ n : ℕ, ∃ U : E, g.inner p U U = 1 ∧
       g.expMap (⟨p, dist p (q n) • U⟩ : TangentBundle I M) = q n := by
     intro n
@@ -134,14 +135,12 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
   set x₂ := q (φ k) with hx₂
   have hr0 : 0 < dist p x₁ := hd (φ n)
   have hR0 : 0 < dist p x₂ := hd (φ k)
-  -- the hinge at `p`
   have hmin1 : dist p (g.expMap (⟨p, dist p x₁ • U (φ n)⟩ : TangentBundle I M)) = dist p x₁ := by
     rw [hUq]
   have hmin2 : dist p (g.expMap (⟨p, dist p x₂ • U (φ k)⟩ : TangentBundle I M)) = dist p x₂ := by
     rw [hUq]
   have hfirst := dist_sq_le_hinge_finite g hr hnorm hsec p hr0 hR0 (hU _) (hU _) hmin1 hmin2
   rw [hUq, hUq] at hfirst
-  -- the direction `w` from the bad point toward `x₂`
   have hβlow : dist p x₂ - dist p x₁ ≤ dist x₁ x₂ := by
     have := dist_triangle p x₁ x₂
     linarith
@@ -157,13 +156,12 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
     rw [infDist_singleton] at h
     exact h
   obtain ⟨v, hv, hvw⟩ := hqbad (φ n) w hw.1
-  -- the endpoint `s ∈ S ∪ {p}` of the minimizing direction `v`
   obtain ⟨s, a, hv1, hγ, hdist, hps⟩ : ∃ s : M, ∃ a : ℝ, g.inner x₁ v v = 1 ∧
       g.expMap (⟨x₁, a • v⟩ : TangentBundle I M) = s ∧ dist x₁ s = a ∧ dist p s ≤ D := by
     rcases hv with hvp | hvS
     · refine ⟨p, infDist x₁ {p}, hvp.1, hvp.2, ?_, by rw [dist_self]; exact hD0⟩
       rw [infDist_singleton]
-    · refine ⟨_, _, hvS.1, rfl, dist_expMap_minimizingDirection_outward g hr1 hnorm hvS,
+    · refine ⟨_, _, hvS.1, rfl, dist_expMap_minimizingDirection_outward g (by norm_num : (1 : ℕ∞) ≤ 2) hnorm hvS,
         hSD _ hvS.2⟩
   have har : |a - dist p x₁| ≤ D := by
     rw [← hdist, dist_comm p x₁]
@@ -174,7 +172,6 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
   have ha : 0 < a := by
     have := (abs_le.mp har).1
     linarith
-  -- the hinge at the bad point
   have hminA : dist x₁ (g.expMap (⟨x₁, a • v⟩ : TangentBundle I M)) = a := by rw [hγ, hdist]
   have hminB : dist x₁ (g.expMap (⟨x₁, dist x₁ x₂ • w⟩ : TangentBundle I M)) = dist x₁ x₂ := by
     rw [hwx]
@@ -188,9 +185,53 @@ theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
   have hc : dist p x₂ - D ≤ dist s x₂ := by
     have := dist_triangle p s x₂
     linarith
-  have hlt := Collapse.lt_neg_half_of_remote_two_hinge hD0 hn2 hk2 har ha hβpos (by linarith) hc
+  have hlt := Comparison.Soul.lt_neg_half_of_remote_two_hinge hD0 hn2 hk2 har ha hβpos (by linarith) hc
     hk1.le hfirst hsecond
   have hvw' : -(1 / 2) ≤ g.inner x₁ v w := by rw [g.symm]; exact hvw
   linarith
 
-end DifferentialGeometry.Geometry.FiniteSoul
+theorem exists_common_outward_direction_of_three_le {n : ℕ∞ω} (hn : 3 ≤ n)
+    [NeZero (Module.finrank ℝ E)]
+    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (p : M) {S : Set M} (hS : IsCompact S) :
+    ∃ A : ℝ, 0 < A ∧ ∀ q : M, A ≤ dist p q → ∃ w : E, g.inner q w w = 1 ∧
+      ∀ v ∈ g.finiteMinimizingDirectionsTo {p} q ∪ g.finiteMinimizingDirectionsTo S q,
+        g.inner q w v < -(1 / 2) := by
+  have h23 : ((2 : ℕ∞ω) + 1) = 3 := by norm_num
+  let g3 : ContMDiffRiemannianMetric I ((2 : ℕ∞ω) + 1) E (TangentSpace I : M → Type _) :=
+    { g with contMDiff := g.contMDiff.of_le (h23 ▸ hn) }
+  have hnorm3 : ∀ (x : M) (w : TangentSpace I x),
+      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g3.inner x w w)) := hnorm
+  have hsec3 : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g3.sectionalCurvature y w₁ w₂ := hsec
+  obtain ⟨A, hA, hout⟩ := exists_common_outward_direction_of_three g3 hnorm3 hsec3 p hS
+  refine ⟨A, hA, fun q hq => ?_⟩
+  obtain ⟨w, hw, hwv⟩ := hout q hq
+  have hdirp : g3.finiteMinimizingDirectionsTo {p} q = g.finiteMinimizingDirectionsTo {p} q := rfl
+  have hdirS : g3.finiteMinimizingDirectionsTo S q = g.finiteMinimizingDirectionsTo S q := rfl
+  refine ⟨w, ?_, ?_⟩
+  · simpa [g3] using hw
+  · intro v hv
+    rw [← hdirp, ← hdirS] at hv
+    exact hwv v hv
+
+theorem exists_common_outward_direction_finite [NeZero (Module.finrank ℝ E)]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (p : M) {S : Set M} (hS : IsCompact S) :
+    ∃ A : ℝ, 0 < A ∧ ∀ q : M, A ≤ dist p q → ∃ w : E, g.inner q w w = 1 ∧
+      ∀ v ∈ g.finiteMinimizingDirectionsTo {p} q ∪ g.finiteMinimizingDirectionsTo S q,
+        g.inner q w v < -(1 / 2) := by
+  have h3 : (3 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := by
+    rw [← WithTop.coe_one, ← WithTop.coe_add]
+    change ((3 : ℕ∞) : ℕ∞ω) ≤ ((r + 1 : ℕ∞) : ℕ∞ω)
+    rw [WithTop.coe_le_coe]
+    have h : (2 : ℕ∞) + 1 ≤ r + 1 :=
+      (ENat.add_le_add_iff_right (by simp : (1 : ℕ∞) ≠ ⊤)).mpr hr
+    simpa only [show (2 : ℕ∞) + 1 = 3 by rfl] using h
+  exact exists_common_outward_direction_of_three_le h3 g hnorm hsec p hS
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

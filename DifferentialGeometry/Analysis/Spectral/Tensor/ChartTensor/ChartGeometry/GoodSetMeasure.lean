@@ -1,29 +1,32 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-open DifferentialGeometry.Geometry.Connection
+module
 
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology
 open scoped Manifold Topology ContDiff BigOperators ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+local instance instMeasurableSpaceGoodSetMeasure : MeasurableSpace E := borel E
+local instance instBorelSpaceGoodSetMeasure : BorelSpace E := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
@@ -119,7 +122,7 @@ theorem mem_imageEuclid_chartLeviCivitaGoodSet_iff_mem_chartTargetEuclid
       ↔ y ∈ chartTargetEuclid (I := I) (M := M) α := by
   rw [chartLeviCivitaGoodSet_imageEuclid_eq_chartTargetEuclid (I := I) (M := M) α]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry

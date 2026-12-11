@@ -1,22 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.ShortInterpolation
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
+module
 
-/-!
-# Short geodesic interpolation is minimizing (add-on to the shared interface D5)
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.ShortInterpolation
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FiniteMetricGeodesicFlow
 
-For a complete metric `g` of class `C^{r+1}` (`2 ≤ r`) whose length distance is the ambient
-distance (`hnorm`), the neighbourhood `W` of `exists_shortInterpolation_chart` can be chosen so that,
-with `x = κ⁻¹ z.1`, `y = κ⁻¹ z.2`, `v = dκ⁻¹(L z)` and `J_s = exp_x (s v)`:
-
-* `J_s = π Φ_s ⟨x, v⟩` (the interpolation runs along the geodesic arc from `x` to `y`);
-* `|v|_{g_x} = d(x, y)`;
-* `d(x, J_s) = s · d(x, y)` and `d(J_s, y) = (1 - s) · d(x, y)` for `s ∈ [0, 1]`
-
-(`exists_shortInterpolation_chart_dist`). Route: uniform normal charts (CM1.d) on a compact
-neighbourhood of `x₀` give the first distance; the unit-speed bound of the geodesic flow and the
-triangle inequality give the second.
--/
+public section
 
 set_option autoImplicit false
 
@@ -27,8 +16,8 @@ open scoped Manifold ContDiff Topology
 
 namespace Bundle.ContMDiffRiemannianMetric
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -36,9 +25,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
   {r : ℕ∞}
 
-/-- **Short geodesic interpolation with distances (add-on to D5).** All clauses of
-`exists_shortInterpolation_chart`, plus: `J_s` lies on the geodesic arc from `x` to `y`,
-`|v|_{g_x} = d(x, y)`, `d(x, J_s) = s d(x, y)` and `d(J_s, y) = (1 - s) d(x, y)` for `s ∈ [0, 1]`. -/
 theorem exists_shortInterpolation_chart_dist
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -89,16 +75,14 @@ theorem exists_shortInterpolation_chart_dist
     g.exists_shortInterpolation_chart hr1 x₀
   set κ := extChartAt I x₀ with hκ
   set a₀ : E := κ x₀ with ha₀
-  -- a compact neighbourhood of `x₀` with uniform normal charts
   obtain ⟨ε₀, hε₀, hball₀⟩ := Metric.isOpen_iff.mp (isOpen_extChartAt_target (I := I) x₀)
     a₀ (mem_extChartAt_target x₀)
   have hcb : closedBall a₀ (ε₀ / 2) ⊆ κ.target :=
-    (closedBall_subset_ball (by linarith)).trans hball₀
+    (closedBall_subset_ball (half_lt_self hε₀)).trans hball₀
   have hK₀c : IsCompact (κ.symm '' closedBall a₀ (ε₀ / 2)) :=
     (isCompact_closedBall a₀ (ε₀ / 2)).image_of_continuousOn
       ((continuousOn_extChartAt_symm x₀).mono hcb)
   obtain ⟨ρ, hρ, hN⟩ := g.exists_uniform_normal_charts hr hnorm hK₀c
-  -- the squared length of `v`
   set q : E × E → ℝ := fun z => g.chartInner x₀ z.1 (L z) (L z) with hq
   have hqc : ContinuousOn q W := by
     have h1 : ContinuousOn (fun z : E × E => g.chartInner x₀ z.1) W :=
@@ -114,12 +98,11 @@ theorem exists_shortInterpolation_chart_dist
   set W' : Set (E × E) := W₁ ∩ q ⁻¹' Iio (ρ ^ 2) with hW'
   have hW'o : IsOpen W' := (hqc.mono inter_subset_left).isOpen_inter_preimage hW₁o isOpen_Iio
   have hw₀' : ((a₀, a₀) : E × E) ∈ W' := by
-    refine ⟨⟨hw₀, mem_ball_self (by positivity)⟩, ?_⟩
+    refine ⟨⟨hw₀, mem_ball_self (half_pos hε₀)⟩, ?_⟩
     change q (a₀, a₀) < ρ ^ 2
     rw [hq0]
-    positivity
+    exact sq_pos_of_pos hρ
   have hW'W : W' ⊆ W := fun z hz => hz.1.1
-  -- the distance identities on `W'`
   have hdists : ∀ z ∈ W', ∀ s ∈ Icc (0 : ℝ) 1,
       dist (κ.symm z.1) (g.expMap (⟨κ.symm z.1,
         s • mfderiv 𝓘(ℝ, E) I κ.symm z.1 (L z)⟩ : TangentBundle I M)) = s * Real.sqrt (q z) := by
@@ -138,8 +121,10 @@ theorem exists_shortInterpolation_chart_dist
       rw [hesrc]
       change g.inner (κ.symm z.1) (s • v) (s • v) < ρ ^ 2
       rw [hin]
-      have hs2 : s ^ 2 ≤ 1 := by nlinarith [hs.1, hs.2]
-      nlinarith
+      have hs2 : s ^ 2 ≤ 1 := pow_le_one₀ hs.1 hs.2
+      calc s ^ 2 * q z ≤ 1 * q z := mul_le_mul_of_nonneg_right hs2 hq0'
+        _ = q z := one_mul _
+        _ < ρ ^ 2 := hqlt
     have hd := hdist _ hse
     rw [(hexpe _ hse).2] at hd
     rw [hd, hin, Real.sqrt_mul (sq_nonneg s), Real.sqrt_sq hs.1]

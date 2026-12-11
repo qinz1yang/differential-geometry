@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Ball
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Existence
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,23 +15,11 @@ namespace DifferentialGeometry.Analysis.Schauder
 variable {V : Type*}
   [NormedAddCommGroup V] [InnerProductSpace Real V] [FiniteDimensional Real V]
 
-private abbrev Hess (V : Type*) [NormedAddCommGroup V] [NormedSpace Real V] :=
+abbrev Hess (V : Type*) [NormedAddCommGroup V] [NormedSpace Real V] :=
   V →L[Real] V →L[Real] Real
 
-private abbrev Third (V : Type*) [NormedAddCommGroup V] [NormedSpace Real V] :=
+abbrev Third (V : Type*) [NormedAddCommGroup V] [NormedSpace Real V] :=
   V →L[Real] Hess V
-
-local instance : NormedAddCommGroup (Hess V) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance : NormedSpace Real (Hess V) :=
-  ContinuousLinearMap.toNormedSpace
-
-local instance : NormedAddCommGroup (Third V) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance : NormedSpace Real (Third V) :=
-  ContinuousLinearMap.toNormedSpace
 
 def ballCutoffFDeriv3BoundedContinuousFunction
     (center : V) {r R : Real} (hr : 0 ≤ r) (hrR : r < R) :

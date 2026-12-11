@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
-import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFilling
+
+public section
 
 set_option autoImplicit false
 
 open Function Set Metric Manifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 noncomputable section
 
@@ -12,13 +16,6 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 
 local notation "E³" => EuclideanThree
 local notation "S²" => sphere (0 : E³) 1
-
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by norm_num [Module.finrank_fin_fun]⟩
-
-private theorem isSmoothEmbedding_coe_sphereThree_local :
-    IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (fun x : S² => (x : E³)) :=
-  isSmoothEmbedding_coe_sphere (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
 theorem smoothSchoenfliesBallFilling_iff_closedBall_closure :
     smoothSchoenfliesBallFilling ↔
@@ -96,29 +93,27 @@ theorem smoothSchoenfliesThree_iff_closedBallComplement_endSide :
 
 private theorem endSide_jordanBrouwer_coe_sphere :
     (smoothSphereSidesOpenThreeSpace (Subtype.val : S² → E³)
-      isSmoothEmbedding_coe_sphereThree_local
+      isSmoothEmbedding_coe_sphereThree
       (Diffeomorph.refl 𝓘(ℝ, E³) E³ ∞)).endSide = (closedBall (0 : E³) 1)ᶜ := by
   have hrange : Set.range (Subtype.val : S² → E³) = Metric.sphere (0 : E³) 1 := by
     rw [Subtype.range_coe]
   exact (SphereSides.side_sets_unique_of_core_properties
     (smoothSphereSidesOpenThreeSpace (Subtype.val : S² → E³)
-      isSmoothEmbedding_coe_sphereThree_local
+      isSmoothEmbedding_coe_sphereThree
       (Diffeomorph.refl 𝓘(ℝ, E³) E³ ∞)).toSphereSides
     (ball (0 : E³) 1) ((closedBall (0 : E³) 1)ᶜ)
     standardUnitSphereSides.isOpen_compactSide
     standardUnitSphereSides.isOpen_endSide
     standardUnitSphereSides.isConnected_compactSide
-    standardUnitSphereSides.isConnected_endSide
     standardUnitSphereSides.disjoint
     (by rw [hrange]; exact standardUnitSphereSides.union_eq_compl)
-    standardUnitSphereSides.isCompact_closure_compactSide
-    standardUnitSphereSides.not_isCompact_closure_endSide).2.symm
+    standardUnitSphereSides.isCompact_closure_compactSide).2.symm
 
 theorem exists_diffeomorph_image_closedBallComplement_roundSphere :
     ∃ D : E³ ≃ₘ[ℝ] E³,
       D '' (closedBall (0 : E³) 1)ᶜ =
         (smoothSphereSidesOpenThreeSpace (Subtype.val : S² → E³)
-          isSmoothEmbedding_coe_sphereThree_local
+          isSmoothEmbedding_coe_sphereThree
           (Diffeomorph.refl 𝓘(ℝ, E³) E³ ∞)).endSide := by
   refine ⟨Diffeomorph.refl 𝓘(ℝ, E³) E³ ∞, ?_⟩
   rw [Diffeomorph.coe_refl, Set.image_id, endSide_jordanBrouwer_coe_sphere]

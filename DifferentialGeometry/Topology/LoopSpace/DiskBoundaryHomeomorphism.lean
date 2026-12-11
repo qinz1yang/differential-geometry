@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModulus
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModulus
+
+public section
 
 section
 
 noncomputable section
 open Set
-open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 

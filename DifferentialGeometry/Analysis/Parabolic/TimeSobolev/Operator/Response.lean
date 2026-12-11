@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.L2
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.L2
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,7 +18,7 @@ variable {X Y Z W : Type*}
   [NormedAddCommGroup W] [NormedSpace ℝ W]
   {T : ℝ}
 
-private def timeResponseFun
+def timeResponseFun
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ x, ∀ᵐ t ∂timeMeasure T, ‖J (L x t)‖ ≤ (C : ℝ) * ‖x‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (x : X) : timeL2 W T :=
@@ -29,7 +33,7 @@ private theorem timeResponseFun_apply_ae
     timeResponseFun L J C hC A hA x =ᵐ[timeMeasure T] fun t => A t (J (L x t)) :=
   timeOpL2_apply_ae _ _ _ _ _ _
 
-private theorem timeResponseFun_add
+theorem timeResponseFun_add
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ x, ∀ᵐ t ∂timeMeasure T, ‖J (L x t)‖ ≤ (C : ℝ) * ‖x‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (x y : X) :
@@ -45,7 +49,7 @@ private theorem timeResponseFun_add
   rw [hsum, hout, Pi.add_apply, hx, hy, map_add L, hfield, Pi.add_apply,
     map_add J, map_add]
 
-private theorem timeResponseFun_smul
+theorem timeResponseFun_smul
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ x, ∀ᵐ t ∂timeMeasure T, ‖J (L x t)‖ ≤ (C : ℝ) * ‖x‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (c : ℝ) (x : X) :
@@ -58,7 +62,7 @@ private theorem timeResponseFun_smul
   rw [hsmul, hout, Pi.smul_apply, hx, map_smul L, hfield, Pi.smul_apply,
     map_smul J, map_smul]
 
-private theorem timeResponseFun_norm_le
+theorem timeResponseFun_norm_le
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ x, ∀ᵐ t ∂timeMeasure T, ‖J (L x t)‖ ≤ (C : ℝ) * ‖x‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (x : X) :
@@ -66,10 +70,10 @@ private theorem timeResponseFun_norm_le
   apply (timeOpL2_norm_le A hA (fun t => J (L x t))
     (J.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable (L x)))
     (C * ‖x‖₊) (hC x)).trans_eq
-  simp only [NNReal.coe_mul, coe_nnnorm]
+  simp only [NNReal.coe_mul, coe_nnNorm]
   ring
 
-private def timeResponseLin
+def timeResponseLin
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ x, ∀ᵐ t ∂timeMeasure T, ‖J (L x t)‖ ≤ (C : ℝ) * ‖x‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) : X →ₗ[ℝ] timeL2 W T where
@@ -90,14 +94,6 @@ theorem timeResponseL_apply_ae
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (x : X) :
     timeResponseL L J C hC A hA x =ᵐ[timeMeasure T] fun t => A t (J (L x t)) :=
   timeResponseFun_apply_ae L J C hC A hA x
-
-theorem timeResponseL_norm_le
-    (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
-    (C : ℝ≥0) (hC : ∀ x, ∀ᵐ t ∂timeMeasure T, ‖J (L x t)‖ ≤ (C : ℝ) * ‖x‖)
-    (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) :
-    ‖timeResponseL L J C hC A hA‖ ≤ (C : ℝ) * ‖hA.toLp A‖ :=
-  LinearMap.mkContinuous_norm_le (timeResponseLin L J C hC A hA)
-    (mul_nonneg C.coe_nonneg (norm_nonneg _)) (timeResponseFun_norm_le L J C hC A hA)
 
 theorem timeResponseL_sub
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
@@ -126,7 +122,9 @@ theorem timeResponseL_sub_norm_le
     ‖timeResponseL L J C hC A hA - timeResponseL L J C hC B hB‖ ≤
       (C : ℝ) * ‖hA.toLp A - hB.toLp B‖ := by
   rw [timeResponseL_sub]
-  exact (timeResponseL_norm_le L J C hC (A - B) (hA.sub hB)).trans_eq
+  exact (LinearMap.mkContinuous_norm_le (timeResponseLin L J C hC (A - B) (hA.sub hB))
+    (mul_nonneg C.coe_nonneg (norm_nonneg _))
+    (timeResponseFun_norm_le L J C hC (A - B) (hA.sub hB))).trans_eq
     (congrArg (fun a : timeL2 (Y →L[ℝ] W) T => (C : ℝ) * ‖a‖)
       (MemLp.toLp_sub hA hB))
 

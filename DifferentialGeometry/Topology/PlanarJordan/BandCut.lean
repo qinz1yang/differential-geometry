@@ -1,8 +1,12 @@
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+
+public section
 
 open Set Bornology
 
@@ -181,7 +185,6 @@ theorem exists_cut_regions_of_homeomorph_segment
       by_cases hzP : z ∈ P
       · exact Or.inr hzP
       · exact Or.inl (hcovereq ▸ ⟨hz, hzP⟩)
-
 
 theorem exists_cut_regions_of_band
     {C : Set Schoenflies.Plane} (hC : Schoenflies.IsJordanCurve C)
@@ -364,7 +367,6 @@ theorem exists_cut_regions_of_band
       · exact Or.inr (Or.inr ⟨hc.1, hc.2.2.1, hc.2.1, hc.2.2.2⟩)
       · exact Or.inr (Or.inl ⟨hc.1, hc.2.2.1, hc.2.1, hc.2.2.2⟩)
 
-
 theorem exists_cut_regions_of_attached_band
     {C : Set Schoenflies.Plane} (hC : Schoenflies.IsJordanCurve C)
     (B : (ℝ × ℝ) ≃ₜ Schoenflies.Plane)
@@ -461,7 +463,7 @@ theorem exists_cut_regions_of_attached_band
     · obtain rfl := mem_singleton_iff.mp ha
       norm_num
   intro a ha
-  exact ⟨hedgearc _ (fun v hv => ⟨by linarith [hv.1], hv.2⟩) V₀ A₀ hupper hcl₀ a ha,
-    hedgearc _ (fun v hv => ⟨hv.1, by linarith [hv.2]⟩) V₁ A₁ hlower hcl₁ a ha⟩
+  exact ⟨hedgearc _ (fun v hv => by exact ⟨by linarith [hv.1], hv.2⟩) V₀ A₀ hupper hcl₀ a ha,
+    hedgearc _ (fun v hv => by exact ⟨hv.1, by linarith [hv.2]⟩) V₁ A₁ hlower hcl₁ a ha⟩
 
 end DifferentialGeometry.Topology.PlanarJordan

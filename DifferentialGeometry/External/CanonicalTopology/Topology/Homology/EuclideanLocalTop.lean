@@ -1,8 +1,12 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractibleCoverOne
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeEmpty
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractibleCoverOne
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeEmpty
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 section
 

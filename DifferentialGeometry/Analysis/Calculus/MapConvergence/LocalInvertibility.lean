@@ -1,14 +1,18 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Topology.Manifold.InverseFunction
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
+
+public section
 
 section
 
 open Set Filter Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -22,8 +26,8 @@ theorem MapCInfConvergenceOnCompacts.eventually_injOn
   filter_upwards [eventually_ge_atTop N, hdiff] with n hn hdn
   have hd : ∀ z ∈ K, DifferentiableAt ℝ (F n) z :=
     fun z hz => (hdn z (hKU hz)).differentiableAt (hU.mem_nhds (hKU hz))
-  exact Coordinates.injOn_of_fderiv_near_id hconvex (by norm_num) hd
-    (fun z hz => neumannOfDerivNorm (hd z hz) (hN n hn 1 le_rfl z hz))
+  exact DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.injOn_of_fderiv_near_id hconvex (by norm_num) hd
+    (fun z hz => Inverse.neumannOfDerivNorm (hd z hz) (hN n hn 1 le_rfl z hz))
 
 theorem MapCInfConvergenceOnCompacts.eventually_injOn_nhds
     [ProperSpace E] {U : Set E} (hU : IsOpen U) {F : ℕ → E → E}
@@ -38,7 +42,7 @@ theorem MapCInfConvergenceOnCompacts.eventually_injOn_nhds
     hF.eventually_injOn hU (isCompact_closedBall x (r / 2)) hKsub
       (convex_closedBall x (r / 2)) hdiff⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end
 
@@ -47,7 +51,7 @@ section
 open Set Filter Topology
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
@@ -58,7 +62,7 @@ theorem MapCPConvergenceOn.eventually_isInvertible_fderiv
   obtain ⟨N, hN⟩ := hF (1 / 2) (by norm_num)
   filter_upwards [eventually_ge_atTop N, hdiff] with n hn hdn z hz
   exact ContinuousLinearMap.invertible_of_id_sub
-    ((neumannOfDerivNorm (hdn z hz) (hN n hn 1 le_rfl z hz)).trans_lt (by norm_num))
+    ((Inverse.neumannOfDerivNorm (hdn z hz) (hN n hn 1 le_rfl z hz)).trans_lt (by norm_num))
 
 theorem MapCPConvergenceOn.eventually_isLocalDiffeomorphOn
     {U K : Set E} (hU : IsOpen U) (hKU : K ⊆ U)
@@ -82,6 +86,6 @@ theorem MapCInfConvergenceOnCompacts.eventually_isLocalDiffeomorphOn
     ∀ᶠ n in atTop, IsLocalDiffeomorphOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (F n) K :=
   (hF K hK hKU 1).eventually_isLocalDiffeomorphOn hU hKU hC
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end

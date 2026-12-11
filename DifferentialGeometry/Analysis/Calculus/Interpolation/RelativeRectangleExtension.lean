@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology
@@ -11,14 +15,6 @@ namespace DifferentialGeometry.Analysis
 def extendRectangleById {P : Type*} (a b c d : ℝ) (f : P × ℂ → ℂ) (q : P × ℂ) : ℂ := by
   classical
   exact if q.2 ∈ Complex.reProdIm (Icc a b) (Icc c d) then f q else q.2
-
-private theorem extendRectangleById_of_mem {P : Type*} {a b c d : ℝ}
-    (f : P × ℂ → ℂ) {q : P × ℂ} (hq : q.2 ∈ Complex.reProdIm (Icc a b) (Icc c d)) :
-    extendRectangleById a b c d f q = f q := ite_eq_left hq
-
-private theorem extendRectangleById_of_notMem {P : Type*} {a b c d : ℝ}
-    (f : P × ℂ → ℂ) {q : P × ℂ} (hq : q.2 ∉ Complex.reProdIm (Icc a b) (Icc c d)) :
-    extendRectangleById a b c d f q = q.2 := ite_eq_right hq
 
 theorem contDiffOn_extendRectangleById
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -40,7 +36,7 @@ theorem contDiffOn_extendRectangleById
     have hqin : q ∈ S ×ˢ Q := ⟨hq.1, ⟨hqint.1.1.le, hqint.1.2.le⟩, ⟨hqint.2.1.le, hqint.2.2.le⟩⟩
     apply ((hf q hqin).mono_of_mem_nhdsWithin hmem).congr_of_eventuallyEq_of_mem _ hq
     filter_upwards [hmem] with r hrQ
-    exact extendRectangleById_of_mem f hrQ.2
+    exact show extendRectangleById a b c d f r = f r from ite_eq_left hrQ.2
   · let U : Set (P × ℂ) := {r | r.2.re < a + ε ∨ b - ε < r.2.re ∨ r.2.im < c + ε ∨ d - ε < r.2.im}
     have hU : IsOpen U := (isOpen_lt hr continuous_const).union
       ((isOpen_lt continuous_const hr).union ((isOpen_lt hi continuous_const).union
@@ -55,10 +51,10 @@ theorem contDiffOn_extendRectangleById
     apply contDiffWithinAt_snd.congr_of_eventuallyEq_of_mem _ hq
     filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (hU.mem_nhds hUq)] with r hrS hrU
     by_cases hrQ : r.2 ∈ Q
-    · rw [extendRectangleById_of_mem f hrQ]
+    · rw [show extendRectangleById a b c d f r = f r from ite_eq_left hrQ]
       exact hfixed r.1 hrS.1 r.2 hrQ (hrU.imp le_of_lt
         (Or.imp le_of_lt (Or.imp le_of_lt le_of_lt)))
-    · exact extendRectangleById_of_notMem f hrQ
+    · exact show extendRectangleById a b c d f r = r.2 from ite_eq_right hrQ
 
 theorem leftInverse_extendRectangleById
     {P : Type*} {a b c d : ℝ} {f g : P × ℂ → ℂ} {p : P}
@@ -70,10 +66,11 @@ theorem leftInverse_extendRectangleById
   intro z
   change extendRectangleById a b c d g (p, extendRectangleById a b c d f (p, z)) = z
   by_cases hz : z ∈ Complex.reProdIm (Icc a b) (Icc c d)
-  · rw [extendRectangleById_of_mem f (q := (p, z)) hz,
-      extendRectangleById_of_mem g (q := (p, f (p, z))) (hf hz)]
+  · rw [show extendRectangleById a b c d f (p, z) = f (p, z) from ite_eq_left hz,
+      show extendRectangleById a b c d g (p, f (p, z)) = g (p, f (p, z)) from
+        ite_eq_left (hf hz)]
     exact hinv z hz
-  · rw [extendRectangleById_of_notMem f (q := (p, z)) hz,
-      extendRectangleById_of_notMem g (q := (p, z)) hz]
+  · rw [show extendRectangleById a b c d f (p, z) = (p, z).2 from ite_eq_right hz,
+      show extendRectangleById a b c d g (p, z) = (p, z).2 from ite_eq_right hz]
 
 end DifferentialGeometry.Analysis

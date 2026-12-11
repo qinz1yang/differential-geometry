@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularBounds
-import DifferentialGeometry.Geometry.Metric.CurveLength
+module
 
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
+public import DifferentialGeometry.Geometry.Metric.CurveLength
+public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+public import DifferentialGeometry.Topology.LoopSpace.Regular
 
+public section
 
 noncomputable section
 
@@ -16,8 +21,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_regular_loop_lipschitz_factor (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)
     (hemb : _root_.Topology.IsEmbedding e)
@@ -36,7 +41,7 @@ theorem exists_regular_loop_lipschitz_factor (g : SmoothRiemannianMetric 𝓘(�
   refine ⟨C, fun γ θ η => ?_⟩
   let D := ‖regularLoopDerivative e he₁ γ‖₊
   have hLip : LipschitzWith D (fun t : ℝ => e (γ.val (t : loopCircle))) := by
-    apply lipschitzWith_of_nnnorm_deriv_le ((regularLoop_embedded_contDiff e he₁ γ).differentiable one_ne_zero)
+    apply lipschitzWith_of_nnNorm_deriv_le ((regularLoop_embedded_contDiff e he₁ γ).differentiable one_ne_zero)
     intro t
     exact_mod_cast (regularLoopDerivative e he₁ γ).norm_coe_le_norm (t : loopCircle)
   have hlift : LipschitzWith (C * D) (fun t : ℝ => γ.val (t : loopCircle)) := by
@@ -46,8 +51,6 @@ theorem exists_regular_loop_lipschitz_factor (g : SmoothRiemannianMetric 𝓘(�
     simpa only [hleft] using! h
   exact loop_lipschitz_of_lift hlift θ η
 
-
-
 theorem regularLoop_riemannian_lipschitz (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : regularLoop E M) :
     ∃ L : ℝ≥0, ∀ θ η, riemannianEDistOf g (γ.val θ) (γ.val η) ≤ (L : ℝ≥0∞) * edist θ η := by
@@ -55,8 +58,8 @@ theorem regularLoop_riemannian_lipschitz (g : SmoothRiemannianMetric 𝓘(ℝ, E
   obtain ⟨C, hC⟩ := exists_regular_loop_lipschitz_factor g e he hemb.isEmbedding hi
   exact ⟨_, hC γ⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompactSpace M] [Nonempty M] in
 theorem loop_arclength_le_of_riemannian_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : loopCircle → M} {L : ℝ≥0}

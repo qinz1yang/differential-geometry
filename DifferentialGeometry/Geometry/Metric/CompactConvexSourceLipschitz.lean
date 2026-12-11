@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
+
+public section
 
 noncomputable section
 
@@ -12,8 +16,8 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_compact_convex_source_riemannian_lipschitz
     (g : SmoothRiemannianMetric I M) {f : V → M} {s S : Set V}
     (hf : ContMDiffOn 𝓘(ℝ, V) I 1 f s) (hs : UniqueMDiffOn 𝓘(ℝ, V) s)
@@ -21,7 +25,7 @@ theorem exists_compact_convex_source_riemannian_lipschitz
     ∃ C : ℝ≥0, ∀ x ∈ S, ∀ y ∈ S,
       riemannianEDistOf g (f x) (f y) ≤ (C : ℝ≥0∞) * edist x y := by
   have hquad : Continuous (metricTimeBundleQuad (fun _ : ℝ => g) ({0} : Set ℝ)) :=
-    (metricQuad_cont g).comp continuous_snd
+    (DifferentialGeometry.Geometry.continuous_metric_quadraticForm g).comp continuous_snd
   obtain ⟨L, hL, hbound⟩ := exists_sqrt_inner_mfderivWithin_le_of_isCompact
     (fun _ : ℝ => g) (isCompact_singleton (x := (0 : ℝ))) hquad
     hf hs.uniqueDiffOn hSs hS

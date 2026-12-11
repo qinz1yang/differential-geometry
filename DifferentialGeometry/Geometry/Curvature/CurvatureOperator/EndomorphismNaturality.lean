@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.KernelNaturality
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.KernelNaturality
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+
+public section
 
 set_option autoImplicit false
 
@@ -7,8 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -17,12 +21,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
-
-noncomputable local instance twoFormFiniteDimensionalNaturality (x : M) :
-    FiniteDimensional Real
-      (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
 
 omit [CompleteSpace E] [T2Space M] in
 theorem twoFormMetricData_inner_congrLeft
@@ -38,7 +36,7 @@ theorem twoFormMetricData_inner_congrLeft
           (ι := Fin 2) b) =
       (twoFormMetricData (I := I) gSource x).inner a b := by
   rw [twoFormMetricData_inner, twoFormMetricData_inner]
-  rw [← DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE
+  rw [← DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_tensor0SPullbackCLE
     (I := I) gSource gTarget x y 2 e hiso]
   rw [tensor0SPullbackCLE_twoFormTensorAt_congrLeft,
     tensor0SPullbackCLE_twoFormTensorAt_congrLeft]

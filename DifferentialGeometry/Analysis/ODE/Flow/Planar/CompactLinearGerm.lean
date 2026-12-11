@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
-import Mathlib.LinearAlgebra.Matrix.Transvection
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Filter Topology
@@ -25,7 +29,7 @@ theorem RealizesGerm.mono {f : E → E} {K K' : Set E} (h : RealizesGerm f K) (h
     fun p z hz => hD.2.2.2.2 p z fun hk => hz (hKK' hk)⟩⟩
 
 omit [FiniteDimensional ℝ E] in
-theorem RealizesGerm.refl (K : Set E) (hK : IsCompact K) :
+protected theorem RealizesGerm.refl (K : Set E) (hK : IsCompact K) :
     RealizesGerm (id : E → E) K :=
   ⟨rfl, hK, fun _ => Diffeomorph.refl 𝓘(ℝ, E) E ∞, contDiff_snd, contDiff_snd, rfl,
     Filter.EventuallyEq.refl _ _, fun _ _ _ => ⟨rfl, rfl⟩⟩
@@ -66,7 +70,6 @@ theorem RealizesGerm.exp (X : E →L[ℝ] E) (r : ℝ) (hr : 0 < r) :
   obtain ⟨D, hD, hDi, hD0, hDg, hfix⟩ :=
     exists_compact_isotopy_realizing_exp_germ X r hr
   exact ⟨by simp, isCompact_closedBall _ _, D, hD, hDi, hD0, hDg, hfix⟩
-
 
 variable {n : ℕ}
 
@@ -327,9 +330,8 @@ theorem realizesGerm_matEnd_planeFlip {i j : Fin n} (hij : i ≠ j) :
   simp only [mul_one, Real.cos_pi, Real.sin_pi]
   module
 
-
 omit [FiniteDimensional ℝ E] in
-theorem RealizesGerm.congr {f g : E → E} {K : Set E} (hfg : f = g) (h : RealizesGerm f K) :
+protected theorem RealizesGerm.congr {f g : E → E} {K : Set E} (hfg : f = g) (h : RealizesGerm f K) :
     RealizesGerm g K := by
   rw [← hfg]
   exact h
@@ -352,13 +354,6 @@ theorem realizesGerm_matEnd_prod (l : List (Matrix (Fin n) (Fin n) ℝ))
       funext x
       simp only [Function.comp_apply]
       rw [List.prod_cons, matEnd_mul, mul_apply_eq_comp]
-
-
-theorem coordProjM_mul_self' (i : Fin n) : coordProjM i * coordProjM i = coordProjM i := by
-  rw [coordProjM, Matrix.diagonal_mul_diagonal]
-  congr 1
-  funext k
-  by_cases hk : k = i <;> simp [hk]
 
 theorem coordProjM_mul_diagonal (i : Fin n) (d : Fin n → ℝ) :
     coordProjM i * Matrix.diagonal d = Matrix.diagonal (Pi.single i (d i)) := by

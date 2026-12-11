@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Defs
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Defs
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+
+@[expose] public section
 
 noncomputable section
 

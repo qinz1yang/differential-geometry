@@ -1,27 +1,28 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionConstancy
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionMatch
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Existence
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Existence
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionMatch
+
+public section
+
 
 noncomputable section
 
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Geodesic.Flow
 
 section Existence
 
@@ -34,7 +35,7 @@ theorem hasChartFlowGeodesicMatchAtZero
   classical
   obtain ⟨Φ, ρ, T, T_match, hρ_pos, hT_pos, hT_match_pos, hT_match_le_T,
     hΦ_cd, hΦ_initial0, hΦ_initial_v, hΦ_target, hΦ_phase, hΦ_const_zero, _hF_int⟩ :=
-    exists_unified_chartFlow (I := I) g p
+    ChartFlow.Orbit.exists_unified_chartFlow (I := I) g p
   set t' : ℝ := T_match / 2 with ht'_def
   have ht'_pos : 0 < t' := by
     have : (0 : ℝ) < T_match / 2 := half_pos hT_match_pos
@@ -63,7 +64,7 @@ theorem hasChartFlowGeodesicMatchAtZero
       intro s hs
       exact hΦ_phase v hv_ball s hs
     have hproj1 :=
-      chartFlowOrbitLiftRescaled_proj_at_one (I := I) (g := g) (p := p) (v := v)
+      ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_proj_at_one (I := I) (g := g) (p := p) (v := v)
         (T := T) (t' := t') ht'_pos ht'_lt_T (Φ := Φ)
         hΦ_initial_v_at hΦ_target_v hΦ_phase_v
     have hΦ_target_t' : Φ (((extChartAt I p p, v) : E × E), t' * 1) ∈
@@ -71,12 +72,12 @@ theorem hasChartFlowGeodesicMatchAtZero
       rw [ht'_mul_one]
       exact hΦ_target_v t' (Set.Ioo_subset_Icc_self ht'_in_Ioo)
     have hproj_def :=
-      chartFlowOrbitLiftRescaled_proj (I := I) (p := p) (v := v) (t' := t')
+      ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_proj (I := I) (p := p) (v := v) (t' := t')
         (Φ := Φ) (s := 1) hΦ_target_t'
     have hcand_unfold : chartFlowSlice (I := I) Φ p t' v =
         (extChartAt I p).symm (Φ (((extChartAt I p p, v) : E × E), t')).1 := rfl
     have hproj_def' :
-        (chartFlowOrbitLiftRescaled (I := I) Φ p t' v 1).proj =
+        (ChartFlow.Rescaling.chartFlowOrbitLiftRescaled (I := I) Φ p t' v 1).proj =
           (extChartAt I p).symm (Φ (((extChartAt I p p, v) : E × E), t')).1 := by
       rw [hproj_def, ht'_mul_one]
     rw [← hproj1, hproj_def', ← hcand_unfold]
@@ -119,9 +120,9 @@ theorem expMap_contMDiffAt_zero
 
 end MainResult
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
 
 end

@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.RadialBandPush
-import DifferentialGeometry.External.Schoenflies.Plane
+module
+
+public import DifferentialGeometry.External.Schoenflies.Plane
+public import DifferentialGeometry.Topology.MetricSpace.RadialBandPush
+
+public section
 
 open Set Metric Topology Schoenflies
 
@@ -12,25 +16,25 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 theorem norm_radialBandPush_const_mem {α β p q : ℝ} (hα : 0 < α) (hαp : α < p) (hpβ : p < β)
     (hαq : α < q) (hqβ : q < β) {x : Plane} :
-    (α ≤ ‖x‖ → ‖x‖ ≤ p → α ≤ ‖radialBandPush α β (fun _ => p) (fun _ => q) x‖ ∧
-      ‖radialBandPush α β (fun _ => p) (fun _ => q) x‖ ≤ q) ∧
-    (p ≤ ‖x‖ → ‖x‖ ≤ β → q ≤ ‖radialBandPush α β (fun _ => p) (fun _ => q) x‖ ∧
-      ‖radialBandPush α β (fun _ => p) (fun _ => q) x‖ ≤ β) := by
+    (α ≤ ‖x‖ → ‖x‖ ≤ p → α ≤ ‖DifferentialGeometry.Topology.radialBandPush α β (fun _ => p) (fun _ => q) x‖ ∧
+      ‖DifferentialGeometry.Topology.radialBandPush α β (fun _ => p) (fun _ => q) x‖ ≤ q) ∧
+    (p ≤ ‖x‖ → ‖x‖ ≤ β → q ≤ ‖DifferentialGeometry.Topology.radialBandPush α β (fun _ => p) (fun _ => q) x‖ ∧
+      ‖DifferentialGeometry.Topology.radialBandPush α β (fun _ => p) (fun _ => q) x‖ ≤ β) := by
   have hP : ∀ u : Plane, α < (fun _ => p) u ∧ (fun _ => p) u < β := fun _ => ⟨hαp, hpβ⟩
   have hQ : ∀ u : Plane, α < (fun _ => q) u ∧ (fun _ => q) u < β := fun _ => ⟨hαq, hqβ⟩
   constructor
   · intro h1 h2
     rcases le_or_gt ‖x‖ α with hxa | hxa
-    · rw [radialBandPush_of_norm_le (fun u => (hP u).1) hxa]
+    · rw [DifferentialGeometry.Topology.radialBandPush_of_norm_le (fun u => (hP u).1) hxa]
       exact ⟨h1, by linarith⟩
     · rw [norm_radialBandPush hα hP hQ hxa]
-      exact ⟨(lt_radialProfile hαp hpβ hαq hqβ hxa).le, radialProfile_le hαp hpβ hαq h2⟩
+      exact ⟨(lt_radialBandProfile hαp hpβ hαq hqβ hxa).le, radialBandProfile_le hαp hpβ hαq h2⟩
   · intro h1 h2
     have hxa : α < ‖x‖ := by linarith
     rcases eq_or_lt_of_le h2 with hxb | hxb
-    · rw [radialBandPush_of_le_norm (fun u => (hP u).2) hxb.symm.le, hxb]
+    · rw [DifferentialGeometry.Topology.radialBandPush_of_le_norm (fun u => (hP u).2) hxb.symm.le, hxb]
       exact ⟨hqβ.le, le_rfl⟩
-    · rw [norm_radialBandPush hα hP hQ hxa, radialProfile_of_le_of_le_right hαp hpβ h1 h2]
+    · rw [norm_radialBandPush hα hP hQ hxa, radialBandProfile_of_le_of_le_right hαp hpβ h1 h2]
       constructor
       · have : (β - ‖x‖) * (β - q) / (β - p) ≤ β - q := by
           rw [div_le_iff₀ (by linarith)]
@@ -42,29 +46,29 @@ theorem norm_radialBandPush_const_mem {α β p q : ℝ} (hα : 0 < α) (hαp : �
 
 theorem image_radialBandPush_const {α β p q : ℝ} (hα : 0 < α) (hαp : α < p) (hpβ : p < β)
     (hαq : α < q) (hqβ : q < β) :
-    radialBandPush α β (fun _ => p) (fun _ => q) '' {x : Plane | α ≤ ‖x‖ ∧ ‖x‖ ≤ p} =
+    DifferentialGeometry.Topology.radialBandPush α β (fun _ => p) (fun _ => q) '' {x : Plane | α ≤ ‖x‖ ∧ ‖x‖ ≤ p} =
       {x : Plane | α ≤ ‖x‖ ∧ ‖x‖ ≤ q} ∧
-    radialBandPush α β (fun _ => p) (fun _ => q) '' {x : Plane | p ≤ ‖x‖ ∧ ‖x‖ ≤ β} =
+    DifferentialGeometry.Topology.radialBandPush α β (fun _ => p) (fun _ => q) '' {x : Plane | p ≤ ‖x‖ ∧ ‖x‖ ≤ β} =
       {x : Plane | q ≤ ‖x‖ ∧ ‖x‖ ≤ β} := by
   have hP : ∀ u : Plane, α < (fun _ => p) u ∧ (fun _ => p) u < β := fun _ => ⟨hαp, hpβ⟩
   have hQ : ∀ u : Plane, α < (fun _ => q) u ∧ (fun _ => q) u < β := fun _ => ⟨hαq, hqβ⟩
-  have hinv : ∀ y : Plane, radialBandPush α β (fun _ => p) (fun _ => q)
-      (radialBandPush α β (fun _ => q) (fun _ => p) y) = y :=
-    fun y => radialBandPush_radialBandPush hα hQ hP y
+  have hinv : ∀ y : Plane, DifferentialGeometry.Topology.radialBandPush α β (fun _ => p) (fun _ => q)
+      (DifferentialGeometry.Topology.radialBandPush α β (fun _ => q) (fun _ => p) y) = y :=
+    fun y => DifferentialGeometry.Topology.radialBandPush_radialBandPush hα hQ hP y
   constructor
   · ext y
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact (norm_radialBandPush_const_mem hα hαp hpβ hαq hqβ).1 hx.1 hx.2
     · intro hy
-      refine ⟨radialBandPush α β (fun _ => q) (fun _ => p) y, ?_, hinv y⟩
+      refine ⟨DifferentialGeometry.Topology.radialBandPush α β (fun _ => q) (fun _ => p) y, ?_, hinv y⟩
       exact (norm_radialBandPush_const_mem hα hαq hqβ hαp hpβ).1 hy.1 hy.2
   · ext y
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact (norm_radialBandPush_const_mem hα hαp hpβ hαq hqβ).2 hx.1 hx.2
     · intro hy
-      refine ⟨radialBandPush α β (fun _ => q) (fun _ => p) y, ?_, hinv y⟩
+      refine ⟨DifferentialGeometry.Topology.radialBandPush α β (fun _ => q) (fun _ => p) y, ?_, hinv y⟩
       exact (norm_radialBandPush_const_mem hα hαq hqβ hαp hpβ).2 hy.1 hy.2
 
 theorem exists_radialBandPush_const_family {α β p q : ℝ} (hα : 0 < α) (hαp : α < p)
@@ -72,7 +76,7 @@ theorem exists_radialBandPush_const_family {α β p q : ℝ} (hα : 0 < α) (hα
     ∃ σ : ℝ → Plane ≃ₜ Plane, Continuous (fun z : ℝ × Plane => σ z.1 z.2) ∧
       Continuous (fun z : ℝ × Plane => (σ z.1).symm z.2) ∧ σ 0 = Homeomorph.refl Plane ∧
       (∀ t, EqOn (σ t) id {x : Plane | α < ‖x‖ ∧ ‖x‖ < β}ᶜ) ∧
-      ∀ x, σ 1 x = radialBandPush α β (fun _ => p) (fun _ => q) x := by
+      ∀ x, σ 1 x = DifferentialGeometry.Topology.radialBandPush α β (fun _ => p) (fun _ => q) x := by
   let P : ℝ × Plane → ℝ := fun _ => p
   let Q : ℝ × Plane → ℝ := fun z => p + max 0 (min 1 z.1) * (q - p)
   have hQm : ∀ t : ℝ, 0 ≤ max 0 (min 1 t) ∧ max 0 (min 1 t) ≤ 1 := fun t =>
@@ -92,20 +96,20 @@ theorem exists_radialBandPush_const_family {α β p q : ℝ} (hα : 0 < α) (hα
           (sub_pos.mpr hαp).le]
       · nlinarith [mul_pos hm0 (sub_pos.mpr hqβ), mul_nonneg (sub_nonneg.mpr h1)
           (sub_pos.mpr hpβ).le]
-  obtain ⟨σ, hσc, hσi, hσeq⟩ := exists_radialBandPush_family hα (P := P) (Q := Q)
+  obtain ⟨σ, hσc, hσi, hσeq⟩ := DifferentialGeometry.Topology.exists_radialBandPush_family hα (P := P) (Q := Q)
     continuous_const (continuous_const.add ((continuous_const.max (continuous_const.min
       continuous_fst)).mul continuous_const)) (fun _ => ⟨hαp, hpβ⟩) hQ
   refine ⟨σ, hσc, hσi, ?_, fun t x hx => ?_, fun x => ?_⟩
   · refine Homeomorph.ext fun x => ?_
     rw [(hσeq 0 x).1]
-    apply radialBandPush_of_eq
+    apply DifferentialGeometry.Topology.radialBandPush_of_eq
     change p = p + max 0 (min 1 (0 : ℝ)) * (q - p)
     simp
   · rw [(hσeq t x).1]
     simp only [mem_compl_iff, mem_ofPred_eq, not_and_or, not_lt] at hx
     rcases hx with hx | hx
-    · exact radialBandPush_of_norm_le (fun _ => hαp) hx
-    · exact radialBandPush_of_le_norm (fun _ => hpβ) hx
+    · exact DifferentialGeometry.Topology.radialBandPush_of_norm_le (fun _ => hαp) hx
+    · exact DifferentialGeometry.Topology.radialBandPush_of_le_norm (fun _ => hpβ) hx
   · rw [(hσeq 1 x).1]
     congr 1
     funext u
@@ -167,11 +171,11 @@ theorem exists_isotopy_radial_annulus {r₁ r₂ q₁ q₂ : ℝ} (h1 : 1 < r₁
     change (R t).symm y = y
     conv_lhs => rw [← h]
     exact (R t).symm_apply_apply y
-  · have e1 : (σ₁ 1 : Plane → Plane) = radialBandPush r₁ (2 - η) (fun _ => r₂)
+  · have e1 : (σ₁ 1 : Plane → Plane) = DifferentialGeometry.Topology.radialBandPush r₁ (2 - η) (fun _ => r₂)
         (fun _ => 2 - 2 * η) := funext hσ₁1
-    have e2 : (σ₂ 1 : Plane → Plane) = radialBandPush (1 + η) (2 - 2 * η) (fun _ => r₁)
+    have e2 : (σ₂ 1 : Plane → Plane) = DifferentialGeometry.Topology.radialBandPush (1 + η) (2 - 2 * η) (fun _ => r₁)
         (fun _ => q₁) := funext hσ₂1
-    have e3 : (σ₃ 1 : Plane → Plane) = radialBandPush q₁ (2 - η) (fun _ => 2 - 2 * η)
+    have e3 : (σ₃ 1 : Plane → Plane) = DifferentialGeometry.Topology.radialBandPush q₁ (2 - η) (fun _ => 2 - 2 * η)
         (fun _ => q₂) := funext hσ₃1
     have hR : ((R 1 : Plane ≃ₜ Plane) : Plane → Plane) = σ₃ 1 ∘ σ₂ 1 ∘ σ₁ 1 := rfl
     rw [hR, image_comp, image_comp, e1, e2, e3,

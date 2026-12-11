@@ -3,13 +3,19 @@ Copyright (c) 2026 Yury Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 -/
-import DifferentialGeometry.External.RiemannMapping.RiemannMapIncrease
-import DifferentialGeometry.External.RiemannMapping.HurwitzInjectivity
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Topology.UniformSpace.Ascoli
-import Mathlib.Topology.Compactness.SigmaCompact
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.RiemannMapping.RiemannMapIncrease
+public import DifferentialGeometry.External.RiemannMapping.HurwitzInjectivity
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.AbsMax
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.Compactness.SigmaCompact
+
+@[expose] public section
 
 /-!
 # Riemann mapping theorem (draft)
@@ -144,7 +150,7 @@ theorem exists_bijOn_unitBall_map_eq_zero {U : Set ℂ} (hUo : IsOpen U) (hUc : 
       norm_num [← this, hfx₀] at hz
     · exact eqOn_const_or_injOn_of_tendstoLocallyUniformlyOn hUo
         hUc.isPathConnected.isConnected.isPreconnected
-        (eventually_mem_nhdsWithin.mono fun g hg ↦ hg.2.1)
+        (eventually_mem_nhdsWithin.mono fun g hg ↦ by exact hg.2.1)
         (eventually_mem_nhdsWithin.mono hsd)
         htendsto
   have hcont : ContinuousOn (fun f ↦ ‖deriv (F f) x₀‖) (closure s) := by
@@ -165,7 +171,7 @@ theorem exists_bijOn_unitBall_map_eq_zero {U : Set ℂ} (hUo : IsOpen U) (hUc : 
     unfold const at hdf₀_x₀
     simp at hdf₀_x₀
   refine ⟨F f₀, hf₀_diff, ⟨hf₀_mapsTo, hf₀_inj, ?_⟩, hf₀_x₀⟩
-  by_contra! hsurj
+  by_contra hsurj
   clear hf₀_mem hdf₀_x₀
   rw [isMaxOn_iff] at hf₀_max
   wlog hf₀_lt : ∀ z, ‖F f₀ z‖ < 1 generalizing f₀

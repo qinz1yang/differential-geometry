@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
-import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
-import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+public import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
+public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+
+public section
 
 noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped ContDiff Manifold Topology
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 namespace DifferentialGeometry.Geometry
 
@@ -34,7 +37,7 @@ theorem eventually_isGeodesicAt {g : SmoothRiemannianMetric I M} {γ : ℝ → M
 theorem contMDiffAt_of_isGeodesicAt {g : SmoothRiemannianMetric I M} {γ : ℝ → M} {t : ℝ}
     (hγ : IsGeodesicAt (I := I) g γ t) : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t := by
   obtain ⟨U, hUsub, hUopen, htU⟩ := mem_nhds_iff.mp (eventually_isGeodesicAt hγ)
-  exact isGeodesicOn_contMDiffAt_infty g hUopen htU
+  exact Geodesic.Chart.isGeodesicOn_contMDiffAt_infty g hUopen htU
     (fun s hs ↦ (hUsub hs).hasGeodesicEquationAt)
     (fun s hs ↦ (hUsub hs).continuousAt.continuousWithinAt)
 

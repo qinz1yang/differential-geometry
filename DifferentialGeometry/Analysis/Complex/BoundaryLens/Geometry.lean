@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Convex.GaugeRescale.Lipschitz
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Algebra.ConstMulAction
-import DifferentialGeometry.Analysis.Complex.CircleArc
-import Mathlib.Analysis.Normed.Module.Normalize
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import DifferentialGeometry.Analysis.Complex.CircleArc
+public import DifferentialGeometry.Analysis.Convex.GaugeRescale.Lipschitz
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+
+@[expose] public section
 
 noncomputable section
 
@@ -135,9 +139,6 @@ open Set Metric
 open scoped NNReal Topology
 
 namespace DifferentialGeometry.Analysis
-
-theorem boundaryLens_convex (ρ : ℝ) : Convex ℝ (boundaryLens ρ) :=
-  (convex_closedBall (-1 : ℂ) ρ).inter (convex_closedBall 0 1)
 
 theorem exists_boundaryLens_bilipschitz_homeomorph {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) :

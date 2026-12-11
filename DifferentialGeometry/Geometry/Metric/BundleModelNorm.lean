@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
-import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology
+
+public section
 
 noncomputable section
 
-open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
+open DifferentialGeometry.Geometry.Metric (MetricFiberData)
 open scoped Manifold ContDiff
 
 namespace Bundle
@@ -163,9 +167,9 @@ theorem contMDiffWithinAt_totalSpace_model_metric_iff (D : MetricFiberData F)
       _ _ (by let : SeminormedAddCommGroup F := oldNorm.toSeminormedAddCommGroup
               let : NormedSpace ℝ F := oldSpace
               infer_instance) _ _ D
-  rw [@contMDiffWithinAt_totalSpace n ℝ B F A V _ newNorm newInner.toNormedSpace
+  rw [@contMDiffWithinAt_totalSpace_iff n ℝ B F A V _ newNorm newInner.toNormedSpace
       _ _ EB _ _ HB _ IB EA _ _ HA _ IA _ _ _ _ _ f s x,
-    @contMDiffWithinAt_totalSpace n ℝ B F A V _ oldNorm oldSpace
+    @contMDiffWithinAt_totalSpace_iff n ℝ B F A V _ oldNorm oldSpace
       _ _ EB _ _ HB _ IB EA _ _ HA _ IA _ _ _ _ _ f s x]
   exact and_congr_right fun _ => @contMDiffWithinAt_model_metric_iff EA _ _ HA _ IA A _ _
     F oldNorm oldSpace _ D n _ s x
@@ -214,7 +218,7 @@ theorem isContMDiffRiemannianBundle_model_metric (D : MetricFiberData F)
   let norm₀ : Unit → NormedAddCommGroup (F →L[ℝ] F →L[ℝ] ℝ) := fun _ => inferInstance
   let space₀ : Unit → @NormedSpace ℝ (F →L[ℝ] F →L[ℝ] ℝ) _ (norm₀ ()).toSeminormedAddCommGroup :=
     fun _ => inferInstance
-  have hOld := fun x => (@contMDiffWithinAt_totalSpace n ℝ B (F →L[ℝ] F →L[ℝ] ℝ) B
+  have hOld := fun x => (@contMDiffWithinAt_totalSpace_iff n ℝ B (F →L[ℝ] F →L[ℝ] ℝ) B
     (fun x => V x →L[ℝ] V x →L[ℝ] ℝ) _ (norm₀ ()) (space₀ ()) _ _
     EB _ _ HB _ IB EB _ _ HB _ IB _ _ _ _ _ _ Set.univ x).mp
     ((hg x).contMDiffWithinAt (s := Set.univ))
@@ -232,7 +236,7 @@ theorem isContMDiffRiemannianBundle_model_metric (D : MetricFiberData F)
   refine ⟨g, ?_, hinner⟩
   intro x
   rw [← contMDiffWithinAt_univ]
-  apply (@contMDiffWithinAt_totalSpace n ℝ B (F →L[ℝ] F →L[ℝ] ℝ) B
+  apply (@contMDiffWithinAt_totalSpace_iff n ℝ B (F →L[ℝ] F →L[ℝ] ℝ) B
     (fun x => V x →L[ℝ] V x →L[ℝ] ℝ) _ norm₁ space₁ _ _
     EB _ _ HB _ IB EB _ _ HB _ IB _ _ _ _ _ _ Set.univ x).mpr
   refine ⟨(hOld x).1, ?_⟩

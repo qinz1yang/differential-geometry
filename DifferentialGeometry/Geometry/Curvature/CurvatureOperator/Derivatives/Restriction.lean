@@ -1,24 +1,24 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.MetricRestriction
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.MetricRestriction
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
-open Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-local instance : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
 
 theorem curvCovDeriv_restrictOpen (g : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) (k : ℕ) (x : U)
@@ -43,7 +43,7 @@ theorem curvCovDeriv_restrictOpen (g : SmoothRiemannianMetric I M)
         restrictOpen0S (k + 4) (curvCovDeriv g k) := by
       ext y v
       exact ih y v
-    rw [hA, totalNabla0SFun_metricCov_restrictOpen]
+    rw [hA, Connection.TensorNabla.Naturality.totalNabla0SFun_metricCov_restrictOpen]
     rfl
 
 theorem curvDerivNorm_restrictOpen (g : SmoothRiemannianMetric I M)
@@ -53,6 +53,6 @@ theorem curvDerivNorm_restrictOpen (g : SmoothRiemannianMetric I M)
     ext slots
     exact curvCovDeriv_restrictOpen g U k x slots
   unfold curvDerivNorm curvDerivNormSq
-  rw [normSq0S_restrictOpen_apply, h]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply, h]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives

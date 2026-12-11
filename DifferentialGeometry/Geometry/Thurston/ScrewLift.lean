@@ -1,25 +1,70 @@
-import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
-import DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
+module
 
-/-!
-# Length-parametrised screw lifts and solid-torus marks
+public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.MonodromyQuotient
+public import DifferentialGeometry.Topology.Algebra.Group.Bezout
+public import DifferentialGeometry.Geometry.Thurston.ScrewDiffeomorphism
+import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.LinearAlgebra.Matrix.Notation
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.DivMod
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
 
-The four connection models with nonpositive base curvature have fibre-preserving isometric
-recentering maps. Smooth screw diffeomorphisms are accompanied by their permutation groups,
-whose multiplication applies the right factor first. Positive fibre length scales the actual
-solid-torus quotient chart. The marked clockwise section and fibre satisfy exact Bezout
-identities and the filling matrix sends the meridian to the negative filling slope.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
-private def screwLiftTranslate (v : ModelCoordinates) :
+def screwLiftTranslate (v : ModelCoordinates) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates where
   toFun x := x + v
   invFun x := x - v
@@ -28,7 +73,7 @@ private def screwLiftTranslate (v : ModelCoordinates) :
   contMDiff_toFun := (by fun_prop : ContDiff ℝ ∞ fun x : ModelCoordinates => x + v).contMDiff
   contMDiff_invFun := (by fun_prop : ContDiff ℝ ∞ fun x : ModelCoordinates => x - v).contMDiff
 
-private def screwLiftChart (m : ConnectionModel) :
+def screwLiftChart (m : ConnectionModel) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
   match m with
   | .euclidean => shearDiffeo 0
@@ -37,7 +82,7 @@ private def screwLiftChart (m : ConnectionModel) :
   | .universalSL2 => hyperboloidDiffeo 1
   | .sphericalProduct | .spherical => Diffeomorph.refl (𝓡 3) ModelCoordinates ∞
 
-private def screwLiftNormalMetric (m : ConnectionModel) :
+def screwLiftNormalMetric (m : ConnectionModel) :
     SmoothRiemannianMetric (𝓡 3) ModelCoordinates :=
   match m with
   | .nil => coordinateModelMetric .nil
@@ -45,7 +90,7 @@ private def screwLiftNormalMetric (m : ConnectionModel) :
   | .universalSL2 => coordinateModelMetric .universalSL2
   | .euclidean | .sphericalProduct | .spherical => euclideanModelMetric
 
-private def screwLiftNormalShift (m : ConnectionModel) (a b : ModelCoordinates) :
+def screwLiftNormalShift (m : ConnectionModel) (a b : ModelCoordinates) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
   match m with
   | .nil => coordinateShiftDiffeomorph .nil a b
@@ -53,7 +98,7 @@ private def screwLiftNormalShift (m : ConnectionModel) (a b : ModelCoordinates) 
   | .universalSL2 => coordinateShiftDiffeomorph .universalSL2 a b
   | .euclidean | .sphericalProduct | .spherical => screwLiftTranslate (b - a)
 
-private def screwLiftRecentre (m : ConnectionModel) (v : ModelCoordinates) :
+def screwLiftRecentre (m : ConnectionModel) (v : ModelCoordinates) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
   let Φ := screwLiftChart m
   Φ.trans ((screwLiftNormalShift m (Φ 0) (Φ v)).trans Φ.symm)
@@ -91,7 +136,7 @@ theorem recentre_zero (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
   exact (screwLiftChart m).symm_apply_apply v
 
 private theorem screwLiftChart_metric (m : ConnectionModel) (hm : m.baseCurvature ≤ 0) :
-    m.coneProfile.metric = Diffeomorph.pullbackMetricCross (screwLiftNormalMetric m)
+    m.coneProfile.metric = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (screwLiftNormalMetric m)
       (screwLiftChart m) := by
   cases m
   · apply (flatProfile 0).metric_eq_pullbackMetricCross euclideanModelMetric (shearDiffeo 0)
@@ -128,57 +173,57 @@ private theorem screwLiftChart_metric (m : ConnectionModel) (hm : m.baseCurvatur
 
 private theorem screwLiftCoordinateShift_isometry (k : CoordinateModel)
     (a b : ModelCoordinates) :
-    Diffeomorph.pullbackMetricCross (coordinateModelMetric k)
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (coordinateModelMetric k)
       (coordinateShiftDiffeomorph k a b) = coordinateModelMetric k := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetricCross_inner, mfderiv_eq_fderiv]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, mfderiv_eq_fderiv]
   change (coordinateModelMetric k).inner (coordinateShift k a b x)
     (fderiv ℝ (coordinateShift k a b) x v) (fderiv ℝ (coordinateShift k a b) x w) = _
   rw [(coordinateShift_hasFDerivAt k a b x).fderiv]
-  change coordinateBilinear k (coordinateShift k a b x)
+  change (coordinateModelMetric k).inner (coordinateShift k a b x)
     (coordinateShiftLinear k a b v) (coordinateShiftLinear k a b w) =
-      coordinateBilinear k x v w
-  exact (coordinateBilinear_apply k _ _ _).trans
+      (coordinateModelMetric k).inner x v w
+  exact (coordinateModelMetric_inner k _ _ _).trans
     ((coordinateShift_preserves_inner k a b x v w).trans
-      (coordinateBilinear_apply k x v w).symm)
+      (coordinateModelMetric_inner k x v w).symm)
 
 private theorem screwLiftNormalShift_isometry (m : ConnectionModel)
     (a b : ModelCoordinates) :
-    Diffeomorph.pullbackMetricCross (screwLiftNormalMetric m)
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (screwLiftNormalMetric m)
       (screwLiftNormalShift m a b) = screwLiftNormalMetric m := by
   cases m
-  · change Diffeomorph.pullbackMetricCross euclideanModelMetric
+  · change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanModelMetric
       (screwLiftTranslate (b - a)) = euclideanModelMetric
-    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact euclideanModelMetric_pullback_affine _ (LinearIsometryEquiv.refl ℝ ModelCoordinates)
       (b - a) fun x => rfl
-  · change Diffeomorph.pullbackMetricCross euclideanModelMetric
+  · change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanModelMetric
       (screwLiftTranslate (b - a)) = euclideanModelMetric
-    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact euclideanModelMetric_pullback_affine _ (LinearIsometryEquiv.refl ℝ ModelCoordinates)
       (b - a) fun x => rfl
   · exact screwLiftCoordinateShift_isometry .hyperbolicProduct a b
   · exact screwLiftCoordinateShift_isometry .nil a b
   · exact screwLiftCoordinateShift_isometry .universalSL2 a b
-  · change Diffeomorph.pullbackMetricCross euclideanModelMetric
+  · change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanModelMetric
       (screwLiftTranslate (b - a)) = euclideanModelMetric
-    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact euclideanModelMetric_pullback_affine _ (LinearIsometryEquiv.refl ℝ ModelCoordinates)
       (b - a) fun x => rfl
 
 theorem recentre_isometry (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
     (v : ModelCoordinates) :
-    Diffeomorph.pullbackMetric m.coneProfile.metric (recentre m hm v) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric m.coneProfile.metric (recentre m hm v) =
       m.coneProfile.metric := by
-  rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, recentre_eq]
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric, recentre_eq]
   let Φ := screwLiftChart m
   let S := screwLiftNormalShift m (Φ 0) (Φ v)
-  change Diffeomorph.pullbackMetricCross m.coneProfile.metric (Φ.trans (S.trans Φ.symm)) = _
-  rw [← Diffeomorph.pullbackMetricCross_trans, ← Diffeomorph.pullbackMetricCross_trans]
-  have hinv : Diffeomorph.pullbackMetricCross m.coneProfile.metric Φ.symm =
+  change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross m.coneProfile.metric (Φ.trans (S.trans Φ.symm)) = _
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans]
+  have hinv : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross m.coneProfile.metric Φ.symm =
       screwLiftNormalMetric m :=
-    (Diffeomorph.pullbackMetricCross_symm_eq_iff.mp (screwLiftChart_metric m hm).symm)
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp (screwLiftChart_metric m hm).symm)
   rw [hinv, screwLiftNormalShift_isometry]
   exact (screwLiftChart_metric m hm).symm
 
@@ -194,13 +239,13 @@ private theorem screwLiftShear_fibre (l : ℝ) (x : ModelCoordinates) (t : ℝ) 
   fin_cases i <;> simp [shearMap]
   ring
 
-private theorem screwLiftHyperInv_fibre (l : ℝ) (x : ModelCoordinates) (t : ℝ) :
+theorem hyperboloidInv_add_fibreShift (l : ℝ) (x : ModelCoordinates) (t : ℝ) :
     hyperboloidInv l (x + fibreShift t) = hyperboloidInv l x + fibreShift t := by
   ext i
   fin_cases i <;> simp [hyperboloidInv, hyperboloidHeight]
   ring
 
-private theorem screwLiftHyperMap_fibre (l : ℝ) (x : ModelCoordinates) (t : ℝ) :
+theorem hyperboloidMap_add_fibreShift (l : ℝ) (x : ModelCoordinates) (t : ℝ) :
     hyperboloidMap l (x + fibreShift t) = hyperboloidMap l x + fibreShift t := by
   ext i
   fin_cases i <;> simp [hyperboloidMap]
@@ -211,9 +256,9 @@ private theorem screwLiftChart_fibre (m : ConnectionModel) (x : ModelCoordinates
   cases m
   · exact screwLiftShear_fibre (-0) x t
   · rfl
-  · exact screwLiftHyperInv_fibre 0 x t
+  · exact hyperboloidInv_add_fibreShift 0 x t
   · exact screwLiftShear_fibre (-1) x t
-  · exact screwLiftHyperInv_fibre 1 x t
+  · exact hyperboloidInv_add_fibreShift 1 x t
   · rfl
 
 private theorem screwLiftChart_symm_fibre (m : ConnectionModel)
@@ -223,9 +268,9 @@ private theorem screwLiftChart_symm_fibre (m : ConnectionModel)
   cases m
   · exact screwLiftShear_fibre 0 x t
   · rfl
-  · exact screwLiftHyperMap_fibre 0 x t
+  · exact hyperboloidMap_add_fibreShift 0 x t
   · exact screwLiftShear_fibre 1 x t
-  · exact screwLiftHyperMap_fibre 1 x t
+  · exact hyperboloidMap_add_fibreShift 1 x t
   · rfl
 
 private theorem screwLiftNormalShift_fibre (m : ConnectionModel)
@@ -250,26 +295,6 @@ private theorem recentre_add_fibreShift (m : ConnectionModel) (hm : m.baseCurvat
 theorem recentre_fibreShift (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
     (v : ModelCoordinates) (t : ℝ) : recentre m hm v (fibreShift t) = v + fibreShift t := by
   simpa only [zero_add, recentre_zero] using recentre_add_fibreShift m hm v 0 t
-
-def screwDiffeomorph (θ s : ℝ) :
-    ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
-  MulAction.smulDiffeomorph (n := ∞) (𝓡 3) (⟨1⟩ : ScrewGroup θ s)
-
-private theorem screwDiffeomorph_apply (θ s : ℝ) (x : ModelCoordinates) :
-    screwDiffeomorph θ s x = planeRotation θ x + fibreShift s := by
-  change planeRotation (θ * ((1 : ℤ) : ℝ)) x + fibreShift (s * ((1 : ℤ) : ℝ)) = _
-  simp only [Int.cast_one, mul_one]
-
-def fibreTranslation (s : ℝ) :
-    ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
-  screwDiffeomorph 0 s
-
-private theorem fibreTranslation_apply (s : ℝ) (x : ModelCoordinates) :
-    fibreTranslation s x = x + fibreShift s := by
-  rw [fibreTranslation, screwDiffeomorph_apply]
-  congr 1
-  ext i
-  fin_cases i <;> simp
 
 def screwGenerator (p : ℕ+) (a : ℤ) (ℓ : ℝ) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
@@ -304,8 +329,8 @@ theorem screwDiffeomorph_zpow (θ s : ℝ) (n : ℤ) :
   change planeRotation (θ * n) x + fibreShift (s * n) = _
   exact (screwDiffeomorph_apply (θ * n) (s * n) x).symm
 
-private theorem screwDiffeomorph_isometry (P : RadialProfile) (θ s : ℝ) :
-    Diffeomorph.pullbackMetric P.metric (screwDiffeomorph θ s) = P.metric := by
+theorem screwDiffeomorph_isometry (P : RadialProfile) (θ s : ℝ) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric P.metric (screwDiffeomorph θ s) = P.metric := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hfun : (screwDiffeomorph θ s : ModelCoordinates → ModelCoordinates) =
@@ -315,25 +340,25 @@ private theorem screwDiffeomorph_isometry (P : RadialProfile) (θ s : ℝ) :
       (planeRotation θ : ModelCoordinates →L[ℝ] ModelCoordinates) := by
     rw [mfderiv_eq_fderiv, hfun]
     exact ((planeRotation θ).toContinuousLinearEquiv.hasFDerivAt.add_const _).fderiv
-  rw [Diffeomorph.pullbackMetric_inner, hder, hfun]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hder, hfun]
   exact P.inner_rotation θ s x v w
 
 theorem screwAt_isometry (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
     (v : ModelCoordinates) (p : ℕ+) (q : ℤ) (ℓ : ℝ) :
-    Diffeomorph.pullbackMetric m.coneProfile.metric (screwAt m hm v p q ℓ) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric m.coneProfile.metric (screwAt m hm v p q ℓ) =
       m.coneProfile.metric := by
-  rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
-  have hR : Diffeomorph.pullbackMetricCross m.coneProfile.metric (recentre m hm v) =
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+  have hR : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross m.coneProfile.metric (recentre m hm v) =
       m.coneProfile.metric := by
-    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact recentre_isometry m hm v
-  have hB : Diffeomorph.pullbackMetricCross m.coneProfile.metric
+  have hB : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross m.coneProfile.metric
       (screwDiffeomorph (-2 * Real.pi / p) (-ℓ * q / p)) = m.coneProfile.metric := by
-    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact screwDiffeomorph_isometry _ _ _
-  have hRinv := Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hR
+  have hRinv := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hR
   unfold screwAt
-  rw [← Diffeomorph.pullbackMetricCross_trans, ← Diffeomorph.pullbackMetricCross_trans,
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans,
     hR, hB, hRinv]
 
 private theorem screwLiftPeriodic (θ s : ℝ) (n : ℤ) :
@@ -342,9 +367,9 @@ private theorem screwLiftPeriodic (θ s : ℝ) (n : ℤ) :
   apply Equiv.ext
   intro x
   change screwDiffeomorph (θ + n * (2 * Real.pi)) s x = screwDiffeomorph θ s x
-  apply modelCoordinates_ext
+  apply DifferentialGeometry.Topology.ThreeManifold.SolidTorus.modelCoordinates_ext
   · simp only [screwDiffeomorph_apply,
-      planeOf_add_fibreShift, planeOf_planeRotation]
+      DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf_add_fibreShift, DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf_planeRotation]
     rw [Circle.exp_add, Circle.exp_int_mul_two_pi, mul_one]
   · simp only [screwDiffeomorph_apply,
       PiLp.add_apply, planeRotation_apply_two, fibreShift_apply_two]
@@ -430,35 +455,6 @@ private theorem screwGenerator_pow (p : ℕ+) (a : ℤ) (ℓ : ℝ) :
   rw [hθ, hs]
   exact screwLiftFullRotation (-a) ℓ
 
-private theorem screwLiftBezoutAlgebra {G : Type*} [Group G] (u h : G)
-    (p : ℕ+) (q a b : ℤ) (hu : u ^ (p : ℕ) = h)
-    (hpb : (p : ℤ) * b - a * q = 1) :
-    (u ^ (-q)) ^ (p : ℕ) = h ^ (-q) ∧ (u ^ (-q)) ^ a * h ^ b = u ∧
-      Subgroup.closure ({u ^ (-q), h} : Set G) = Subgroup.zpowers u := by
-  have huz : u ^ (p : ℤ) = h := by simpa only [zpow_natCast] using hu
-  have hpower : (u ^ (-q)) ^ (p : ℕ) = h ^ (-q) := by
-    rw [← zpow_natCast, ← huz, ← zpow_mul, ← zpow_mul]
-    congr 1
-    ring
-  have hlongitude : (u ^ (-q)) ^ a * h ^ b = u := by
-    rw [← huz, ← zpow_mul, ← zpow_mul, ← zpow_add]
-    have he : (-q) * a + (p : ℤ) * b = 1 := by nlinarith [hpb]
-    rw [he, zpow_one]
-  refine ⟨hpower, hlongitude, le_antisymm ?_ ?_⟩
-  · apply (Subgroup.closure_le (Subgroup.zpowers u)).mpr
-    intro z hz
-    rcases Set.mem_insert_iff.mp hz with rfl | hz
-    · exact Subgroup.mem_zpowers_iff.mpr ⟨-q, rfl⟩
-    · have he : z = h := Set.mem_singleton_iff.mp hz
-      subst z
-      exact Subgroup.mem_zpowers_iff.mpr ⟨p, huz⟩
-  · apply Subgroup.zpowers_le.mpr
-    let K := Subgroup.closure ({u ^ (-q), h} : Set G)
-    have hc : u ^ (-q) ∈ K := Subgroup.subset_closure (Or.inl rfl)
-    have hh : h ∈ K := Subgroup.subset_closure (Or.inr rfl)
-    have hmem := K.mul_mem (K.zpow_mem hc a) (K.zpow_mem hh b)
-    simpa only [hlongitude] using hmem
-
 private theorem screwLiftClockwise (p : ℕ+) (q a b : ℤ) (ℓ : ℝ)
     (hpb : (p : ℤ) * b - a * q = 1) :
     (screwGenerator p a ℓ).toEquiv ^ (-q) =
@@ -489,30 +485,30 @@ theorem screwBezout (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
   dsimp only
   have hu := screwGenerator_pow p a ℓ
   obtain ⟨hpower, hlongitude, hsubgroup⟩ :=
-    screwLiftBezoutAlgebra (screwGenerator p a ℓ).toEquiv (fibreTranslation ℓ).toEquiv
+    Topology.zpow_pair_closure_eq_zpowers (screwGenerator p a ℓ).toEquiv (fibreTranslation ℓ).toEquiv
       p q a b hu hpb
   refine ⟨hu, hpower, hlongitude, hsubgroup, ?_⟩
   rw [screwLiftClockwise p q a b ℓ hpb, screwAt_conj]
 
-private instance screwLiftStep_ne_zero (p : ℕ+) (ℓ : ℝ) [Fact (0 < ℓ)] :
+instance screwLiftStep_ne_zero (p : ℕ+) (ℓ : ℝ) [Fact (0 < ℓ)] :
     Fact (ℓ / (p : ℝ) ≠ 0) :=
   ⟨ne_of_gt (div_pos (Fact.out : 0 < ℓ) (by positivity))⟩
 
 def scaledScrewTubeDiffeomorph (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 < ℓ)] :
-    ScrewQuotient (2 * Real.pi * (-a) / p) (ℓ / p)
+    DifferentialGeometry.Topology.ThreeManifold.SolidTorus.ScrewQuotient (2 * Real.pi * (-a) / p) (ℓ / p)
       ≃ₘ⟮𝓡 3, 𝓘(ℝ, ℂ).prod (𝓡 1)⟯ openUnitDisc × Circle :=
-  (ScrewGroup.untwistDiffeo _ _).trans
+  (_root_.DifferentialGeometry.Topology.ThreeManifold.SolidTorus.untwistDiffeo _ _).trans
     (discDiffeo.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))
 
 theorem scaledScrewTubeDiffeomorph_mk (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 < ℓ)]
     (x : ModelCoordinates) :
     scaledScrewTubeDiffeomorph p a ℓ (Quotient.mk'' x) =
-      (discDiffeo ((Circle.exp (2 * Real.pi * a * x 2 / ℓ) : ℂ) * planeOf x),
+      (discDiffeo ((Circle.exp (2 * Real.pi * a * x 2 / ℓ) : ℂ) * DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf x),
         Circle.exp (2 * Real.pi * p * x 2 / ℓ)) := by
   have hp : (p : ℝ) ≠ 0 := by positivity
   have hℓ : ℓ ≠ 0 := ne_of_gt (Fact.out : 0 < ℓ)
-  change (discDiffeo (ScrewGroup.untwist (2 * Real.pi * (-a) / p) (ℓ / p) x).1,
-    (ScrewGroup.untwist (2 * Real.pi * (-a) / p) (ℓ / p) x).2) = _
+  simp only [scaledScrewTubeDiffeomorph, Diffeomorph.coe_trans, Function.comp_apply,
+    Diffeomorph.coe_prodCongr, Diffeomorph.coe_refl, ScrewGroup.untwistDiffeo_mk]
   simp only [ScrewGroup.untwist]
   have hphase : -(2 * Real.pi * -(a : ℝ) / (p : ℝ) * x 2 / (ℓ / p)) =
       2 * Real.pi * a * x 2 / ℓ := by
@@ -522,8 +518,9 @@ theorem scaledScrewTubeDiffeomorph_mk (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 
       2 * Real.pi * p * x 2 / ℓ := by
     field_simp
   rw [hphase, hcircle]
+  rfl
 
-private theorem screwLiftDisc_phase (c : Circle) (w : ℂ) :
+theorem discMap_circle_mul (c : Circle) (w : ℂ) :
     discMap ((c : ℂ) * w) = (c : ℂ) * discMap w := by
   simp only [discMap, norm_mul, Circle.norm_coe, one_mul]
   rw [mul_smul_comm]
@@ -536,7 +533,7 @@ theorem scaledScrewTube_fibre (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 < ℓ)]
       (T (x + fibreShift t)).2 = Circle.exp (2 * Real.pi * p * t / ℓ) * (T x).2 := by
   dsimp only
   rw [scaledScrewTubeDiffeomorph_mk, scaledScrewTubeDiffeomorph_mk]
-  simp only [discDiffeo_apply_coe, planeOf_add_fibreShift]
+  simp only [discDiffeo_apply_coe, DifferentialGeometry.Topology.ThreeManifold.SolidTorus.planeOf_add_fibreShift]
   have hz : (x + fibreShift t) 2 = x 2 + t := by simp [fibreShift]
   rw [hz]
   have ha : 2 * Real.pi * a * (x 2 + t) / ℓ =
@@ -544,7 +541,7 @@ theorem scaledScrewTube_fibre (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 < ℓ)]
   have hp : 2 * Real.pi * p * (x 2 + t) / ℓ =
       2 * Real.pi * p * t / ℓ + 2 * Real.pi * p * x 2 / ℓ := by ring
   rw [ha, hp, Circle.exp_add, Circle.exp_add, Circle.coe_mul, mul_assoc]
-  exact ⟨screwLiftDisc_phase _ _, rfl⟩
+  exact ⟨discMap_circle_mul _ _, rfl⟩
 
 theorem screwMark_basis (p : ℕ+) (q a b : ℤ) (ℓ : ℝ)
     (hpb : (p : ℤ) * b - a * q = 1) :
@@ -557,7 +554,7 @@ theorem screwMark_basis (p : ℕ+) (q a b : ℤ) (ℓ : ℝ)
   dsimp only
   have hu := screwGenerator_pow p a ℓ
   obtain ⟨hpower, hlongitude, hsubgroup⟩ :=
-    screwLiftBezoutAlgebra (screwGenerator p a ℓ).toEquiv (fibreTranslation ℓ).toEquiv
+    Topology.zpow_pair_closure_eq_zpowers (screwGenerator p a ℓ).toEquiv (fibreTranslation ℓ).toEquiv
       p q a b hu hpb
   refine ⟨?_, ?_, ?_, hlongitude⟩
   · ext i
@@ -576,4 +573,4 @@ theorem screwLift_regressions :
         (-2 : ℤ) % 5 = 3 ∧ (3 : ℤ) ≠ 2 := by
   norm_num
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

@@ -1,35 +1,30 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.GradientLaplacian.Green
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Laplacian
-import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-open DifferentialGeometry.Geometry.Operator
+module
 
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace WithBoundary
-namespace Neumann
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
+
+
+
+
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 
 private local instance : MeasurableSpace (EuclideanSpace ℝ (Fin n)) :=
@@ -38,17 +33,13 @@ private local instance : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private abbrev I_half (n : ℕ) [NeZero n] :
-    ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
-  modelWithCornersEuclideanHalfSpace n
-
-structure UnrestrictedSmoothScalar (g : SmoothRiemannianMetric (I_half n) M) where
+structure UnrestrictedSmoothScalar (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) where
   toFun : M → ℝ
-  smooth : ContMDiff (I_half n) 𝓘(ℝ, ℝ) ∞ toFun
+  smooth : ContMDiff (modelWithCornersEuclideanHalfSpace n) 𝓘(ℝ, ℝ) ∞ toFun
 
 namespace UnrestrictedSmoothScalar
 
-variable {g : SmoothRiemannianMetric (I_half n) M}
+variable {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
 
 @[ext] theorem ext {f h : UnrestrictedSmoothScalar g} (hfh : f.toFun = h.toFun) : f = h := by
   cases f; cases h; congr
@@ -165,60 +156,57 @@ end UnrestrictedSmoothScalar
 
 variable [T2Space M] [CompactSpace M]
 
-
 omit [T2Space M] [CompactSpace M] in
 lemma UnrestrictedSmoothScalar.continuous_inner_grad
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} (f h : UnrestrictedSmoothScalar g) :
     Continuous (fun x : M =>
-      g.inner x (gradFun (I := I_half n) g f.toFun x)
-        (gradFun (I := I_half n) g h.toFun x)) :=
+      g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f.toFun x)
+        (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x)) :=
   continuous_g_inner_gradFun_gradFun_euclideanHalfSpace (n := n) (M := M) g f.smooth h.smooth
 
 omit [T2Space M] [CompactSpace M] in
-lemma UnrestrictedSmoothScalar.continuous_mul
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : UnrestrictedSmoothScalar g) :
+protected lemma UnrestrictedSmoothScalar.continuous_mul
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} (f h : UnrestrictedSmoothScalar g) :
     Continuous (fun x : M => f.toFun x * h.toFun x) :=
   f.smooth.continuous.mul h.smooth.continuous
 
 lemma UnrestrictedSmoothScalar.integrable_mul
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} (f h : UnrestrictedSmoothScalar g) :
     Integrable (fun x : M => f.toFun x * h.toFun x)
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
-  have : IsFiniteMeasure (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I_half n) (M := M) g
+      (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) := by
+  have : IsFiniteMeasure (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) :=
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := modelWithCornersEuclideanHalfSpace n) (M := M) g
   exact (f.continuous_mul h).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
 lemma UnrestrictedSmoothScalar.integrable_inner_grad
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} (f h : UnrestrictedSmoothScalar g) :
     Integrable (fun x : M =>
-        g.inner x (gradFun (I := I_half n) g f.toFun x)
-          (gradFun (I := I_half n) g h.toFun x))
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+        g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f.toFun x)
+          (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x))
+      (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) :=
   integrable_g_inner_gradFun_gradFun (n := n) (M := M) g f.smooth h.smooth
 
 def unrestrictedSmoothScalarH1Inner
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
     (f h : UnrestrictedSmoothScalar g) : ℝ :=
   (∫ x, f.toFun x * h.toFun x
-      ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) +
-  (∫ x, g.inner x (gradFun (I := I_half n) g f.toFun x)
-        (gradFun (I := I_half n) g h.toFun x)
-      ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g))
-
+      ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) +
+  (∫ x, g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f.toFun x)
+        (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x)
+      ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g))
 
 lemma unrestrictedSmoothScalarH1Inner_def
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} (f h : UnrestrictedSmoothScalar g) :
     unrestrictedSmoothScalarH1Inner f h =
       (∫ x, f.toFun x * h.toFun x
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) +
-      (∫ x, g.inner x (gradFun (I := I_half n) g f.toFun x)
-            (gradFun (I := I_half n) g h.toFun x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) := rfl
-
+          ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) +
+      (∫ x, g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f.toFun x)
+            (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x)
+          ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) := rfl
 
 lemma unrestrictedSmoothScalarH1Inner_symm
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} (f h : UnrestrictedSmoothScalar g) :
     unrestrictedSmoothScalarH1Inner f h = unrestrictedSmoothScalarH1Inner h f := by
   unfold unrestrictedSmoothScalarH1Inner
   congr 1
@@ -228,63 +216,60 @@ lemma unrestrictedSmoothScalarH1Inner_symm
     intro x
     exact g.symm x _ _
 
-
 lemma UnrestrictedSmoothScalar.integral_mul_self_nonneg
-    {g : SmoothRiemannianMetric (I_half n) M} (f : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} (f : UnrestrictedSmoothScalar g) :
     0 ≤ ∫ x, f.toFun x * f.toFun x
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+        ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) := by
   refine integral_nonneg ?_
   intro x
   exact mul_self_nonneg _
 
 omit [T2Space M] [CompactSpace M] in
 lemma SmoothRiemannianMetric_inner_self_nonneg
-    (g : SmoothRiemannianMetric (I_half n) M) (x : M)
-    (v : TangentSpace (I_half n) x) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (x : M)
+    (v : TangentSpace (modelWithCornersEuclideanHalfSpace n) x) :
     0 ≤ g.inner x v v := by
   by_cases hv : v = 0
   · subst hv; simp [map_zero]
   · exact (g.pos x v hv).le
 
-
 lemma UnrestrictedSmoothScalar.integral_inner_grad_self_nonneg
-    {g : SmoothRiemannianMetric (I_half n) M} (f : UnrestrictedSmoothScalar g) :
-    0 ≤ ∫ x, g.inner x (gradFun (I := I_half n) g f.toFun x)
-          (gradFun (I := I_half n) g f.toFun x)
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} (f : UnrestrictedSmoothScalar g) :
+    0 ≤ ∫ x, g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f.toFun x)
+          (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f.toFun x)
+        ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) := by
   refine integral_nonneg ?_
   intro x
   exact SmoothRiemannianMetric_inner_self_nonneg g x _
 
-
 lemma unrestrictedSmoothScalarH1Inner_nonneg
-    {g : SmoothRiemannianMetric (I_half n) M} (f : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} (f : UnrestrictedSmoothScalar g) :
     0 ≤ unrestrictedSmoothScalarH1Inner f f := by
   unfold unrestrictedSmoothScalarH1Inner
   exact add_nonneg f.integral_mul_self_nonneg f.integral_inner_grad_self_nonneg
 
 omit [T2Space M] [CompactSpace M] in
 lemma UnrestrictedSmoothScalar.gradFun_add_apply
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
     (f₁ f₂ : UnrestrictedSmoothScalar g) (x : M) :
-    gradFun (I := I_half n) g (f₁ + f₂).toFun x =
-      gradFun (I := I_half n) g f₁.toFun x +
-        gradFun (I := I_half n) g f₂.toFun x := by
+    gradFun (I := modelWithCornersEuclideanHalfSpace n) g (f₁ + f₂).toFun x =
+      gradFun (I := modelWithCornersEuclideanHalfSpace n) g f₁.toFun x +
+        gradFun (I := modelWithCornersEuclideanHalfSpace n) g f₂.toFun x := by
   have hfun : (f₁ + f₂).toFun = f₁.toFun + f₂.toFun := rfl
   rw [hfun]
-  exact gradFun_add (I := I_half n) g
+  exact gradFun_add (I := modelWithCornersEuclideanHalfSpace n) g
     (f₁.smooth.mdifferentiable (by simp) x)
     (f₂.smooth.mdifferentiable (by simp) x)
 
 lemma unrestrictedSmoothScalar_integral_mul_add_left
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
     (f₁ f₂ h : UnrestrictedSmoothScalar g) :
     (∫ x, (f₁ + f₂).toFun x * h.toFun x
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) =
+        ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) =
       (∫ x, f₁.toFun x * h.toFun x
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) +
+          ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) +
       (∫ x, f₂.toFun x * h.toFun x
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) := by
+          ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) := by
   have hpt : ∀ x : M, (f₁ + f₂).toFun x * h.toFun x =
       f₁.toFun x * h.toFun x + f₂.toFun x * h.toFun x := by
     intro x
@@ -296,38 +281,38 @@ lemma unrestrictedSmoothScalar_integral_mul_add_left
   exact integral_add (f₁.integrable_mul h) (f₂.integrable_mul h)
 
 lemma unrestrictedSmoothScalar_integral_inner_grad_add_left
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
     (f₁ f₂ h : UnrestrictedSmoothScalar g) :
-    (∫ x, g.inner x (gradFun (I := I_half n) g (f₁ + f₂).toFun x)
-          (gradFun (I := I_half n) g h.toFun x)
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) =
-      (∫ x, g.inner x (gradFun (I := I_half n) g f₁.toFun x)
-            (gradFun (I := I_half n) g h.toFun x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) +
-      (∫ x, g.inner x (gradFun (I := I_half n) g f₂.toFun x)
-            (gradFun (I := I_half n) g h.toFun x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) := by
+    (∫ x, g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g (f₁ + f₂).toFun x)
+          (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x)
+        ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) =
+      (∫ x, g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f₁.toFun x)
+            (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x)
+          ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) +
+      (∫ x, g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f₂.toFun x)
+            (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x)
+          ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) := by
   have hpt : ∀ x : M, g.inner x
-      (gradFun (I := I_half n) g (f₁ + f₂).toFun x)
-      (gradFun (I := I_half n) g h.toFun x) =
-      g.inner x (gradFun (I := I_half n) g f₁.toFun x)
-        (gradFun (I := I_half n) g h.toFun x) +
-      g.inner x (gradFun (I := I_half n) g f₂.toFun x)
-        (gradFun (I := I_half n) g h.toFun x) := by
+      (gradFun (I := modelWithCornersEuclideanHalfSpace n) g (f₁ + f₂).toFun x)
+      (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x) =
+      g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f₁.toFun x)
+        (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x) +
+      g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f₂.toFun x)
+        (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x) := by
     intro x
     rw [UnrestrictedSmoothScalar.gradFun_add_apply f₁ f₂ x]
     rw [map_add, add_apply]
   rw [show (fun x : M => g.inner x
-      (gradFun (I := I_half n) g (f₁ + f₂).toFun x)
-      (gradFun (I := I_half n) g h.toFun x)) =
-      (fun x : M => g.inner x (gradFun (I := I_half n) g f₁.toFun x)
-          (gradFun (I := I_half n) g h.toFun x) +
-        g.inner x (gradFun (I := I_half n) g f₂.toFun x)
-          (gradFun (I := I_half n) g h.toFun x)) from funext hpt]
+      (gradFun (I := modelWithCornersEuclideanHalfSpace n) g (f₁ + f₂).toFun x)
+      (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x)) =
+      (fun x : M => g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f₁.toFun x)
+          (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x) +
+        g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f₂.toFun x)
+          (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x)) from funext hpt]
   exact integral_add (f₁.integrable_inner_grad h) (f₂.integrable_inner_grad h)
 
 lemma unrestrictedSmoothScalarH1Inner_add_left
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
     (f₁ f₂ h : UnrestrictedSmoothScalar g) :
     unrestrictedSmoothScalarH1Inner (f₁ + f₂) h =
       unrestrictedSmoothScalarH1Inner f₁ h + unrestrictedSmoothScalarH1Inner f₂ h := by
@@ -338,70 +323,67 @@ lemma unrestrictedSmoothScalarH1Inner_add_left
 
 omit [T2Space M] [CompactSpace M] in
 lemma UnrestrictedSmoothScalar.gradFun_smul_apply
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
     (c : ℝ) (f : UnrestrictedSmoothScalar g) (x : M) :
-    gradFun (I := I_half n) g (c • f).toFun x =
-      c • gradFun (I := I_half n) g f.toFun x := by
-  apply metricFlatLinear_injective (I := I_half n) g x
+    gradFun (I := modelWithCornersEuclideanHalfSpace n) g (c • f).toFun x =
+      c • gradFun (I := modelWithCornersEuclideanHalfSpace n) g f.toFun x := by
+  apply metricFlatLinear_injective (I := modelWithCornersEuclideanHalfSpace n) g x
   ext v
-  change g.inner x (gradFun (I := I_half n) g (c • f.toFun) x) v =
-    g.inner x (c • gradFun (I := I_half n) g f.toFun x) v
-  rw [inner_gradFun (I := I_half n) g (c • f.toFun) x v]
-  rw [show g.inner x (c • gradFun (I := I_half n) g f.toFun x) v =
-      c * g.inner x (gradFun (I := I_half n) g f.toFun x) v from ?_]
+  change g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g (c • f.toFun) x) v =
+    g.inner x (c • gradFun (I := modelWithCornersEuclideanHalfSpace n) g f.toFun x) v
+  rw [inner_gradFun (I := modelWithCornersEuclideanHalfSpace n) g (c • f.toFun) x v]
+  rw [show g.inner x (c • gradFun (I := modelWithCornersEuclideanHalfSpace n) g f.toFun x) v =
+      c * g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f.toFun x) v from ?_]
   swap
   · rw [map_smul, smul_apply, smul_eq_mul]
-  rw [inner_gradFun (I := I_half n) g f.toFun x v]
-  set d_f : TangentSpace (I_half n) x →L[ℝ] ℝ :=
-    mfderiv (I_half n) 𝓘(ℝ, ℝ) f.toFun x with hd_f_def
-  have hHaf : HasMFDerivAt (I_half n) 𝓘(ℝ, ℝ) f.toFun x d_f := by
+  rw [inner_gradFun (I := modelWithCornersEuclideanHalfSpace n) g f.toFun x v]
+  set d_f : TangentSpace (modelWithCornersEuclideanHalfSpace n) x →L[ℝ] ℝ :=
+    mfderiv (modelWithCornersEuclideanHalfSpace n) 𝓘(ℝ, ℝ) f.toFun x with hd_f_def
+  have hHaf : HasMFDerivAt (modelWithCornersEuclideanHalfSpace n) 𝓘(ℝ, ℝ) f.toFun x d_f := by
     rw [hd_f_def]
     exact (f.smooth.mdifferentiable (by simp) x).hasMFDerivAt
-  have hHa_smul : HasMFDerivAt (I_half n) 𝓘(ℝ, ℝ) (c • f.toFun) x (c • d_f) :=
+  have hHa_smul : HasMFDerivAt (modelWithCornersEuclideanHalfSpace n) 𝓘(ℝ, ℝ) (c • f.toFun) x (c • d_f) :=
     hHaf.const_smul c
-  have hd_smul : mfderiv (I_half n) 𝓘(ℝ, ℝ) (c • f.toFun) x = c • d_f :=
+  have hd_smul : mfderiv (modelWithCornersEuclideanHalfSpace n) 𝓘(ℝ, ℝ) (c • f.toFun) x = c • d_f :=
     hHa_smul.mfderiv
   rw [hd_smul]
   change (c • d_f) v = c * d_f v
   rw [smul_apply, smul_eq_mul]
 
-
 lemma unrestrictedSmoothScalar_integral_mul_smul_left
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
     (c : ℝ) (f h : UnrestrictedSmoothScalar g) :
     (∫ x, (c • f).toFun x * h.toFun x
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) =
+        ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) =
       c * (∫ x, f.toFun x * h.toFun x
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) := by
+          ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) := by
   have hpt : (fun x : M => (c • f).toFun x * h.toFun x) =
       (fun x : M => c * (f.toFun x * h.toFun x)) := by
     funext x; rw [UnrestrictedSmoothScalar.toFun_smul_apply]; ring
   rw [hpt]
   rw [integral_const_mul]
 
-
 lemma unrestrictedSmoothScalar_integral_inner_grad_smul_left
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
     (c : ℝ) (f h : UnrestrictedSmoothScalar g) :
-    (∫ x, g.inner x (gradFun (I := I_half n) g (c • f).toFun x)
-          (gradFun (I := I_half n) g h.toFun x)
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) =
-      c * (∫ x, g.inner x (gradFun (I := I_half n) g f.toFun x)
-            (gradFun (I := I_half n) g h.toFun x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g)) := by
+    (∫ x, g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g (c • f).toFun x)
+          (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x)
+        ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) =
+      c * (∫ x, g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f.toFun x)
+            (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x)
+          ∂(riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) := by
   have hpt : (fun x : M => g.inner x
-      (gradFun (I := I_half n) g (c • f).toFun x)
-      (gradFun (I := I_half n) g h.toFun x)) =
-      (fun x : M => c * g.inner x (gradFun (I := I_half n) g f.toFun x)
-        (gradFun (I := I_half n) g h.toFun x)) := by
+      (gradFun (I := modelWithCornersEuclideanHalfSpace n) g (c • f).toFun x)
+      (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x)) =
+      (fun x : M => c * g.inner x (gradFun (I := modelWithCornersEuclideanHalfSpace n) g f.toFun x)
+        (gradFun (I := modelWithCornersEuclideanHalfSpace n) g h.toFun x)) := by
     funext x
     rw [UnrestrictedSmoothScalar.gradFun_smul_apply c f x]
     rw [map_smul, smul_apply, smul_eq_mul]
   rw [hpt, integral_const_mul]
 
-
 lemma unrestrictedSmoothScalarH1Inner_smul_left
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
     (c : ℝ) (f h : UnrestrictedSmoothScalar g) :
     unrestrictedSmoothScalarH1Inner (c • f) h =
       c * unrestrictedSmoothScalarH1Inner f h := by
@@ -411,7 +393,7 @@ lemma unrestrictedSmoothScalarH1Inner_smul_left
   ring
 
 noncomputable instance instPreInnerProductSpaceCoreUnrestrictedSmoothScalar
-    {g : SmoothRiemannianMetric (I_half n) M} :
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} :
     PreInnerProductSpace.Core ℝ (UnrestrictedSmoothScalar g) where
   inner f h := unrestrictedSmoothScalarH1Inner f h
   conj_inner_symm f h := by
@@ -431,23 +413,23 @@ noncomputable instance instPreInnerProductSpaceCoreUnrestrictedSmoothScalar
     exact unrestrictedSmoothScalarH1Inner_smul_left c f h
 
 noncomputable instance instSeminormedAddCommGroupUnrestrictedSmoothScalar
-    {g : SmoothRiemannianMetric (I_half n) M} :
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} :
     SeminormedAddCommGroup (UnrestrictedSmoothScalar g) :=
   InnerProductSpace.Core.toSeminormedAddCommGroup (𝕜 := ℝ)
 
 noncomputable instance instInnerProductSpaceUnrestrictedSmoothScalar
-    {g : SmoothRiemannianMetric (I_half n) M} :
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} :
     InnerProductSpace ℝ (UnrestrictedSmoothScalar g) :=
   InnerProductSpace.ofCore _
 
 @[simp] lemma UnrestrictedSmoothScalar.inner_def
-    {g : SmoothRiemannianMetric (I_half n) M} (f h : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M} (f h : UnrestrictedSmoothScalar g) :
     @inner ℝ _ _ f h = unrestrictedSmoothScalarH1Inner f h := rfl
 
-end Neumann
-end WithBoundary
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted
 
 end

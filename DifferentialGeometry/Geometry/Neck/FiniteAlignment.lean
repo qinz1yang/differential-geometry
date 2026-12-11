@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Neck.Chart
-import DifferentialGeometry.Geometry.Curvature.LeastRicciOverlap
-import DifferentialGeometry.Geometry.Gradient.SignedDifference
-import DifferentialGeometry.Geometry.Gradient.AffineCoordinate
-import DifferentialGeometry.Geometry.Affine.FiniteLineAlignment
+module
+
+public import DifferentialGeometry.Geometry.Affine.FiniteLineAlignment
+public import DifferentialGeometry.Geometry.Curvature.LeastRicciOverlap
+public import DifferentialGeometry.Geometry.Operator.Gradient.AffineCoordinate
+public import DifferentialGeometry.Geometry.Operator.Gradient.SignedDifference
+public import DifferentialGeometry.Geometry.Neck.Chart
+
+public section
 
 noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Gradient DifferentialGeometry.Geometry.Affine
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator.Gradient DifferentialGeometry.Geometry.Affine
 
 namespace DifferentialGeometry.Geometry.Neck
 

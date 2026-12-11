@@ -1,11 +1,14 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarInvariantSubdivision
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarInvariantSubdivision
+
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Stellar
 
 open Set Metric _root_.Geometry Module
 
-set_option linter.unusedSectionVars false
 
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -13,7 +16,7 @@ variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 noncomputable def coordinateGridCut {ι : Type*} (b : Basis ι ℝ E) (z : ι × ℝ) :
     E →ᵃ[ℝ] ℝ := (b.coord z.1).toAffineMap - AffineMap.const ℝ E z.2
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 @[simp] theorem coordinateGridCut_apply {ι : Type*} (b : Basis ι ℝ E) (z : ι × ℝ) (x : E) :
     coordinateGridCut b z x = b.coord z.1 x - z.2 := by
   classical
@@ -32,7 +35,7 @@ theorem isOpen_affineCutSeparates (f : E →ᵃ[ℝ] ℝ) :
     ((isOpen_lt (hf.comp continuous_snd) continuous_const).inter
       (isOpen_lt continuous_const (hf.comp continuous_fst)))
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem exists_coordinateGridCut_separates {ι : Type*} (b : Basis ι ℝ E)
     {x y : E} (hxy : x ≠ y) : ∃ z : ι × ℝ, affineCutSeparates (coordinateGridCut b z) x y := by
   classical
@@ -78,7 +81,7 @@ theorem exists_finite_separating_coordinate_grid {ι : Type*} (b : Basis ι ℝ 
   obtain ⟨hzI, hzxy⟩ := mem_iUnion.mp hz
   exact ⟨z, hzI, hzxy⟩
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem respectsAffineHyperplane.not_separates {K : SimplicialComplex ℝ E}
     {f : E →ᵃ[ℝ] ℝ} (h : respectsAffineHyperplane K f) {s : Finset E} (hs : s ∈ K.faces)
     {x y : E} (hx : x ∈ convexHull ℝ (s : Set E)) (hy : y ∈ convexHull ℝ (s : Set E)) :
@@ -93,14 +96,14 @@ theorem respectsAffineHyperplane.not_separates {K : SimplicialComplex ℝ E}
     have hyge : 0 ≤ f y := hge hy
     exact hsep.elim (fun h => h.1.not_ge hxge) (fun h => h.1.not_ge hyge)
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem mesh_le_of_respects_separating_grid {ι : Type*} (b : Basis ι ℝ E)
     {S : Set E} {ε : ℝ} (hε : 0 ≤ ε) (I : Finset (ι × ℝ))
     (hI : ∀ x ∈ S, ∀ y ∈ S, ε ≤ dist x y →
       ∃ z ∈ I, affineCutSeparates (coordinateGridCut b z) x y)
     (K : SimplicialComplex ℝ E) (hKS : K.space ⊆ S)
     (hcut : ∀ z ∈ I, respectsAffineHyperplane K (coordinateGridCut b z)) :
-    hasMeshLE K ε := by
+    Barycentric.Subdivision.hasMeshLE K ε := by
   classical
   intro s hs
   apply diam_le_of_forall_dist_le hε
@@ -117,7 +120,7 @@ theorem exists_fine_grid_subdivision_preserving
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) (hP : P K)
     {n : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) {ε : ℝ} (hε : 0 < ε) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ n + 1) ∧
+      Barycentric.Subdivision.simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ n + 1) ∧
       (∀ s ∈ L.faces, diam (convexHull ℝ (s : Set E)) < ε) ∧ P L := by
   have hcompact : IsCompact K.space :=
     hK.isCompact_biUnion (fun s _ => s.finite_toSet.isCompact_convexHull ℝ)
@@ -137,6 +140,7 @@ inductive EdgeStellarRefinement (K : SimplicialComplex ℝ E) : SimplicialComple
   | step {L : SimplicialComplex ℝ E} (h : EdgeStellarRefinement K L)
       (d : EdgeSubdivisionPoint L) : EdgeStellarRefinement K d.subdivision
 
+omit [FiniteDimensional ℝ E] in
 theorem EdgeStellarRefinement.preserves {K L : SimplicialComplex ℝ E}
     (h : EdgeStellarRefinement K L) (P : SimplicialComplex ℝ E → Prop)
     (hstable : ∀ K (d : EdgeSubdivisionPoint K), P K → P d.subdivision) (hK : P K) : P L := by
@@ -148,7 +152,7 @@ theorem exists_fine_edge_stellar_refinement
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite)
     {n : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) {ε : ℝ} (hε : 0 < ε) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ n + 1) ∧
+      Barycentric.Subdivision.simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ n + 1) ∧
       (∀ s ∈ L.faces, diam (convexHull ℝ (s : Set E)) < ε) ∧ EdgeStellarRefinement K L :=
   exists_fine_grid_subdivision_preserving (EdgeStellarRefinement K)
     (fun _ d h => h.step d) K hK .refl hd hε
@@ -160,27 +164,27 @@ variable {F : Type*} [DecidableEq F] [NormedAddCommGroup F] [InnerProductSpace �
 
 theorem exists_fine_grid_subdivision_with_expansion
     (K : SimplicialComplex ℝ F) (hK : K.faces.Finite) {A C : Set F}
-    (hAC : FiniteSimplexExpansionIn K A C)
+    (hAC : Expansion.FiniteSimplexExpansionIn K A C)
     {n : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) {ε : ℝ} (hε : 0 < ε) :
     ∃ L : SimplicialComplex ℝ F, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ n + 1) ∧
+      Barycentric.Subdivision.simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ n + 1) ∧
       (∀ s ∈ L.faces, diam (convexHull ℝ (s : Set F)) < ε) ∧
-      FiniteSimplexExpansionIn L A C :=
-  exists_fine_grid_subdivision_preserving (fun L => FiniteSimplexExpansionIn L A C)
+      Expansion.FiniteSimplexExpansionIn L A C :=
+  exists_fine_grid_subdivision_preserving (fun L => Expansion.FiniteSimplexExpansionIn L A C)
     (fun _ d h => d.preserves_finite_expansion h) K hK hAC hd hε
 
 theorem exists_fine_grid_subdivision_preserving_expansions
     (K : SimplicialComplex ℝ F) (hK : K.faces.Finite)
     {n : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) {ε : ℝ} (hε : 0 < ε) :
     ∃ L : SimplicialComplex ℝ F, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ n + 1) ∧
+      Barycentric.Subdivision.simplicialRefines L K ∧ (∀ s ∈ L.faces, s.card ≤ n + 1) ∧
       (∀ s ∈ L.faces, diam (convexHull ℝ (s : Set F)) < ε) ∧
-      ∀ A C, FiniteSimplexExpansionIn K A C → FiniteSimplexExpansionIn L A C :=
+      ∀ A C, Expansion.FiniteSimplexExpansionIn K A C → Expansion.FiniteSimplexExpansionIn L A C :=
   exists_fine_grid_subdivision_preserving
-    (fun L => ∀ A C, FiniteSimplexExpansionIn K A C → FiniteSimplexExpansionIn L A C)
+    (fun L => ∀ A C, Expansion.FiniteSimplexExpansionIn K A C → Expansion.FiniteSimplexExpansionIn L A C)
     (fun _ d h A C hAC => d.preserves_finite_expansion (h A C hAC))
     K hK (fun _ _ h => h) hd hε
 
 end InnerProduct
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Stellar

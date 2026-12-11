@@ -1,19 +1,22 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Tensor.Coordinates.ModelBasis
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
+
+@[expose] public section
 
 noncomputable section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+
 
 open MeasureTheory Set Module
-open scoped Manifold ContDiff ENNReal Matrix
+open scoped Manifold ContDiff ENNReal _root_.Matrix
 
 section MeasureReduction
 
@@ -28,16 +31,16 @@ theorem riemannianMeasure_eq_sum_support
     (g : SmoothRiemannianMetric I M) (ρ : SmoothPartitionOfUnity M I M univ) :
     riemannianMeasure (I := I) g ρ =
       MeasureTheory.Measure.sum (fun α : {α : M | (Function.support (ρ α)).Nonempty} =>
-        (chartLocalMeasure (I := I) g α.val).withDensity
+        (Chart.chartLocalMeasure (I := I) g α.val).withDensity
           (fun x => ENNReal.ofReal (ρ α.val x))) := by
   rw [riemannianMeasure_def]
   set s : Set M := {α : M | (Function.support (ρ α)).Nonempty} with hs
   have h := Measure.sum_add_sum_compl s
-    (fun α : M => (chartLocalMeasure (I := I) g α).withDensity
+    (fun α : M => (Chart.chartLocalMeasure (I := I) g α).withDensity
       (fun x : M => ENNReal.ofReal (ρ α x)))
   rw [← h]
   have hzero : Measure.sum (fun i : ↥sᶜ =>
-      (chartLocalMeasure (I := I) g i.val).withDensity
+      (Chart.chartLocalMeasure (I := I) g i.val).withDensity
         (fun x : M => ENNReal.ofReal (ρ i.val x))) = 0 := by
     rw [Measure.sum_eq_zero]
     intro i
@@ -59,33 +62,28 @@ section EuclideanVolume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+local instance Euclidean.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace E := borel E
+local instance instBorelSpaceEuclidean : BorelSpace E := ⟨rfl⟩
 
-open Tensor.Coordinates
-
-omit [FiniteDimensional ℝ E] in
-theorem extChartAt_modelWithCornersSelf (x₀ : E) :
-    extChartAt 𝓘(ℝ, E) x₀ = PartialEquiv.refl E := by
-  ext x <;> simp [chartAt_self_eq]
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 theorem chartBasisVecFiber_modelWithCornersSelf (x₀ x : E) (i : Fin (Module.finrank ℝ E)) :
-    chartBasisVecFiber (I := 𝓘(ℝ, E)) x₀ i x = chartModelBasis E i := by
-  rw [chartBasisVecFiber, TangentBundle.symmL_model_space]
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := 𝓘(ℝ, E)) x₀ i x = chartModelBasis E i := by
+  rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber, TangentBundle.symmL_model_space]
   rfl
 
 theorem chartDensity_euclideanMetric (x₀ x : E) :
-    chartDensity (I := 𝓘(ℝ, E)) (euclideanMetric (E := E)) x₀ x =
+    Chart.chartDensity (I := 𝓘(ℝ, E)) (euclideanMetric (E := E)) x₀ x =
       Real.sqrt (Matrix.det (Matrix.of fun i j => inner ℝ (chartModelBasis E i)
         (chartModelBasis E j))) := by
-  have hgram : chartGramMatrix (I := 𝓘(ℝ, E)) (euclideanMetric (E := E)) x₀ x =
+  have hgram : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := 𝓘(ℝ, E)) (euclideanMetric (E := E)) x₀ x =
       Matrix.of (fun i j => inner ℝ (chartModelBasis E i) (chartModelBasis E j)) := by
     ext i j
-    rw [chartGramMatrix_apply, euclideanMetric_inner,
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, euclideanMetric_inner,
       chartBasisVecFiber_modelWithCornersSelf x₀ x i,
       chartBasisVecFiber_modelWithCornersSelf x₀ x j]
     rfl
-  rw [chartDensity, hgram]
+  rw [Chart.chartDensity, hgram]
 
 theorem addHaar_withDensity_sqrt_det_gramMatrix_eq_volume
     (b : Basis (Fin (Module.finrank ℝ E)) ℝ E) :
@@ -93,64 +91,36 @@ theorem addHaar_withDensity_sqrt_det_gramMatrix_eq_volume
       (Matrix.det (Matrix.of fun i j => inner ℝ (b i) (b j))))) =
       (volume : Measure E) := by
   classical
-  have hu : (stdOrthonormalBasis ℝ E).toBasis.addHaar = (volume : Measure E) :=
-    (stdOrthonormalBasis ℝ E).addHaar_eq_volume
-  have hterm : ∀ (k i : Fin (Module.finrank ℝ E)),
-      ((stdOrthonormalBasis ℝ E).toBasis.repr (b i)) k =
-        inner ℝ (b i) ((stdOrthonormalBasis ℝ E) k) := by
-    intro k i
-    rw [OrthonormalBasis.coe_toBasis_repr_apply, OrthonormalBasis.repr_apply_apply,
-      real_inner_comm]
-  have hgram : (Matrix.of fun i j => inner ℝ (b i) (b j)) =
-      ((stdOrthonormalBasis ℝ E).toBasis.toMatrix b)ᵀ *
-        ((stdOrthonormalBasis ℝ E).toBasis.toMatrix b) := by
+  have hgram : LinearMap.BilinForm.toMatrix b (innerₗ E) =
+      Matrix.of (fun i j => inner ℝ (b i) (b j)) := by
     ext i j
-    rw [Matrix.of_apply, Matrix.mul_apply]
-    simp only [Matrix.transpose_apply, Basis.toMatrix_apply, hterm]
-    rw [← OrthonormalBasis.sum_inner_mul_inner (stdOrthonormalBasis ℝ E) (b i) (b j)]
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [real_inner_comm (b j) ((stdOrthonormalBasis ℝ E) k)]
-  have hdet : Matrix.det (Matrix.of fun i j => inner ℝ (b i) (b j)) =
-      ((stdOrthonormalBasis ℝ E).toBasis.det b) ^ 2 := by
-    rw [hgram, Matrix.det_mul, Matrix.det_transpose, sq]
-    rw [Basis.det_apply]
-  have hc : ENNReal.ofReal (Real.sqrt
-      (Matrix.det (Matrix.of fun i j => inner ℝ (b i) (b j)))) =
-      ENNReal.ofReal |((stdOrthonormalBasis ℝ E).toBasis.det b)| := by
-    rw [hdet, Real.sqrt_sq_eq_abs]
-  have hvol : (volume : Measure E) (b.parallelepiped : Set E) =
-      ENNReal.ofReal |((stdOrthonormalBasis ℝ E).toBasis.det b)| := by
-    rw [← hu]
-    exact Measure.addHaar_parallelepiped (stdOrthonormalBasis ℝ E).toBasis b
-  have huniq : (volume : Measure E) =
-      ENNReal.ofReal |((stdOrthonormalBasis ℝ E).toBasis.det b)| • b.addHaar := by
-    rw [Basis.addHaar_def, Measure.addHaarMeasure_unique (volume : Measure E) b.parallelepiped,
-      hvol]
-  rw [withDensity_const, hc, huniq]
+    rw [LinearMap.BilinForm.toMatrix_apply]
+    rfl
+  have horth : LinearMap.BilinForm.toMatrix
+      ((stdOrthonormalBasis ℝ E).toBasis) (innerₗ E) = 1 := by
+    ext i j
+    rw [LinearMap.BilinForm.toMatrix_apply, Matrix.one_apply]
+    exact (stdOrthonormalBasis ℝ E).inner_eq_ite i j
+  have h := LinearMap.BilinForm.sqrt_det_smul_addHaar_eq
+    (B := innerₗ E) b ((stdOrthonormalBasis ℝ E).toBasis)
+  rw [hgram, horth, Matrix.det_one, Real.sqrt_one, ENNReal.ofReal_one,
+    one_smul, (stdOrthonormalBasis ℝ E).addHaar_eq_volume] at h
+  rw [← h, withDensity_const]
 
 theorem chartLocalMeasure_euclideanMetric (x₀ : E) :
-    chartLocalMeasure (I := 𝓘(ℝ, E)) (M := E) (euclideanMetric (E := E)) x₀ =
+    Chart.chartLocalMeasure (I := 𝓘(ℝ, E)) (M := E) (euclideanMetric (E := E)) x₀ =
       (volume : Measure E) := by
-  rw [chartLocalMeasure_def, extChartAt_modelWithCornersSelf x₀]
+  rw [Chart.chartLocalMeasure_def, extChartAt_model_space_eq_id ℝ x₀]
   simp only [PartialEquiv.refl_symm, PartialEquiv.refl_target, PartialEquiv.refl_coe,
     Measure.restrict_univ, Measure.map_id, id_eq]
   have hdens : (fun y : E => ENNReal.ofReal
-      (chartDensity (I := 𝓘(ℝ, E)) (euclideanMetric (E := E)) x₀ y)) =
+      (Chart.chartDensity (I := 𝓘(ℝ, E)) (euclideanMetric (E := E)) x₀ y)) =
       (fun _ : E => ENNReal.ofReal (Real.sqrt (Matrix.det (Matrix.of fun i j =>
         inner ℝ (chartModelBasis E i) (chartModelBasis E j))))) := by
     funext y
     rw [chartDensity_euclideanMetric]
-  rw [hdens, modelHaar]
+  rw [hdens, Chart.modelHaar]
   exact addHaar_withDensity_sqrt_det_gramMatrix_eq_volume (chartModelBasis E)
-
-end EuclideanVolume
-
-section ModelSpaceVolume
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_euclideanMetric
     [T2Space E] [SigmaCompactSpace E] :
@@ -162,7 +132,7 @@ theorem riemannianVolumeMeasure_euclideanMetric
   have hC : Countable T :=
     (countable_nonempty_support_of_pou (I := 𝓘(ℝ, E)) ρ).to_subtype
   rw [riemannianVolumeMeasure_def, riemannianMeasure_eq_sum_support (I := 𝓘(ℝ, E)) _ ρ]
-  have hp : (fun α : T => (chartLocalMeasure (I := 𝓘(ℝ, E)) (M := E)
+  have hp : (fun α : T => (Chart.chartLocalMeasure (I := 𝓘(ℝ, E)) (M := E)
         (euclideanMetric (E := E)) α.val).withDensity
         (fun x => ENNReal.ofReal (ρ α.val x))) =
       (fun α : T => (volume : Measure E).withDensity
@@ -185,12 +155,12 @@ theorem riemannianVolumeMeasure_euclideanMetric
         rw [hempty] at this
         exact this.elim
       linarith
-    rw [← tsum_subtype_eq_of_support_subset hsupp]
+    rw [← Riemannian.tsum_subtype_eq_of_support_subset hsupp]
     exact tsum_ofReal_pou_eq_one (I := 𝓘(ℝ, E)) ρ x
   rw [hsum, withDensity_one]
 
-end ModelSpaceVolume
+end EuclideanVolume
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

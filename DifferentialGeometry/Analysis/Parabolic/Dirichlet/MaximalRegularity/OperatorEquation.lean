@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Operator
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Laplacian
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Operator
+public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Laplacian
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,31 +23,26 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
-    ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
-  modelWithCornersEuclideanHalfSpace n
-
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
   (perModeConvolutionDerivL2_apply)
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 
-variable {g : SmoothRiemannianMetric (I_half n) M}
+variable {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
 variable {a T : ℝ}
 
-def timeDirichletHsLaplacian (g : SmoothRiemannianMetric (I_half n) M)
+def timeDirichletHsLaplacian (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)
     (a : ℝ) {T : ℝ} :
     timeL2 (DirichletHs g (a + 2)) T →L[ℝ]
       timeL2 (DirichletHs g a) T :=
-  (dirichletHsLaplacian g a).compLpL 2 (timeMeasure T)
+  (DirichletHs.dirichletHsLaplacian g a).compLpL 2 (timeMeasure T)
 
 theorem timeDirichletHsLaplacian_coeFn
     (v : timeL2 (DirichletHs g (a + 2)) T) :
     timeDirichletHsLaplacian g a v =ᵐ[timeMeasure T]
-      fun t => dirichletHsLaplacian g a (v t) :=
-  (dirichletHsLaplacian g a).coeFn_compLpL
+      fun t => DirichletHs.dirichletHsLaplacian g a (v t) :=
+  (DirichletHs.dirichletHsLaplacian g a).coeFn_compLpL
     (p := 2) (μ := timeMeasure T) v
 
 theorem timeModeCoeff_timeDirichletHsLaplacian
@@ -59,7 +58,7 @@ theorem timeModeCoeff_timeDirichletHsLaplacian
     (timeModeCoeff v i)
   have hvcoe := timeModeCoeff_coeFn v i
   filter_upwards [hlhs, hΔ, hsmul, hvcoe] with t ht hΔt hsmt hvt
-  rw [ht, hΔt, dirichletHsLaplacian_coeff, hsmt, Pi.smul_apply, hvt,
+  rw [ht, hΔt, DirichletHs.dirichletHsLaplacian_coeff, hsmt, Pi.smul_apply, hvt,
     smul_eq_mul]
 
 theorem maximalRegularityOp_solves_perMode (hT : 0 ≤ T)

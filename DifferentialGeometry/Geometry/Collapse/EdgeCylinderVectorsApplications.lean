@@ -1,19 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectors
-import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVerticalDirection
+module
 
-/-!
-# Consumers of LFR28 B4 / B4b: the vector conditions from the product chart and the vertical field
+public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 
-* `mfderiv_edgeCylinder_eq_verticalField` (B4b + LFR18's uniqueness form): if the minimizing
-  directions from `y` to its vertical shift are exactly `{V y}` (the `hVdir` clause of LFR18's
-  `exists_vertical_field_eventually_inverse_directions_close`), then the product chart of
-  `exists_edgeCylinderProductChart_vertical` carries `∂_t` to the vertical field: `dΘ_p(1, 0) = V (Θ p)`.
-* `edgeCylinder_vectors_of_productChart` (B4 with the product pull-back): with `Θ^*G = dt² + κ`
-  and `dΘ(1, 0) = V ∘ Θ`, the `(LFR28.3)` bound in its F7-DOWN form (against `G(V, ·)`), the
-  `(LFR28.4)` bound, the model derivative identity and a `κ`-unit-ball model direction `Y` with
-  `Δ dh(Y) ≥ 1/2` give the eight `hpair` clauses of `edgeSourceSlab_disk_bundle_of_model` at `x`;
-  `edgeCylinder_row_of_productChart` gives the two `hrow` clauses.
--/
+public section
 
 set_option autoImplicit false
 
@@ -24,17 +17,222 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open Bundle
+open _root_.Bundle
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-/-- **B4b + LFR18.** If the minimizing directions to the vertical shift by `ℓ > 0` are the
-singletons `{V y}`, a chart `Θ` whose time derivative is such a minimizing direction carries `∂_t`
-to `V`. -/
+section
+
+variable {S : Type*} [MetricSpace S] [ChartedSpace E2 S]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N]
+  {X : Type*}
+
+theorem mfderiv_edgeCylinder_comp {z₀ : S} {Δ : ℝ} {r : WithTop ℕ∞} (hr : r ≠ 0)
+    (Θ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (ℝ × S) N r) {F : N → ℝ × ℝ}
+    (x : edgeModelCylinder z₀ Δ) (hF : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ) F (Θ x))
+    (v : ℝ × E2) :
+    mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ) (fun z : edgeModelCylinder z₀ Δ => F (Θ z)) x v =
+      mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ) F (Θ x)
+        (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) v) := by
+  have hΘ : MDifferentiableAt (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) :=
+    Θ.mdifferentiable hr _
+  have hd := (hF.hasMFDerivAt.comp (x : ℝ × S) hΘ.hasMFDerivAt).comp x
+    (DifferentialGeometry.hasMFDerivAt_subtype_val (I := 𝓘(ℝ, ℝ).prod (𝓡 2)) _ x)
+  have hmf : mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+      (fun z : edgeModelCylinder z₀ Δ => F (Θ z)) x =
+      ((mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ) F (Θ x)).comp
+        (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S))).comp
+        (ContinuousLinearMap.id ℝ (ℝ × E2)) := hd.mfderiv
+  rw [hmf]
+  rfl
+
+theorem mfderiv_edgeCylinder_model {z₀ : S} {h : S → ℝ} {Δ : ℝ}
+    (x : edgeModelCylinder z₀ Δ) (hhx : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) h (x : ℝ × S).2)
+    (v : ℝ × E2) :
+    mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+      (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ)) x v =
+      (v.1, Δ * mvfderiv (𝓡 2) h (x : ℝ × S).2 v.2) := by
+  have hs : HasMFDerivAt (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓡 2)
+      (fun y : edgeModelCylinder z₀ Δ => (y : ℝ × S).2) x
+      ((ContinuousLinearMap.snd ℝ ℝ E2).comp (ContinuousLinearMap.id ℝ (ℝ × E2))) :=
+    (hasMFDerivAt_snd (x : ℝ × S)).comp x (DifferentialGeometry.hasMFDerivAt_subtype_val _ x)
+  have hf : HasMFDerivAt (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ)
+      (fun y : edgeModelCylinder z₀ Δ => (y : ℝ × S).1) x
+      ((ContinuousLinearMap.fst ℝ ℝ E2).comp (ContinuousLinearMap.id ℝ (ℝ × E2))) :=
+    (hasMFDerivAt_fst (x : ℝ × S)).comp x (DifferentialGeometry.hasMFDerivAt_subtype_val _ x)
+  have hg := (hhx.hasMFDerivAt.comp x hs).const_smul Δ
+  have hv : HasMFDerivAt (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+      (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ)) x
+      (((ContinuousLinearMap.fst ℝ ℝ E2).comp (ContinuousLinearMap.id ℝ (ℝ × E2))).prod
+        (Δ • (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) h (x : ℝ × S).2).comp
+          ((ContinuousLinearMap.snd ℝ ℝ E2).comp (ContinuousLinearMap.id ℝ (ℝ × E2))))) :=
+    ⟨hf.1.prodMk hg.1, hf.2.prodMk hg.2⟩
+  rw [hv.mfderiv]
+  rfl
+
+theorem edgeCylinder_row_of_covector_bound [IsManifold 𝓘(ℝ, E3) ∞ N] {z₀ : S} {h : S → ℝ} {Δ : ℝ}
+    {r : WithTop ℕ∞}
+    (hr : r ≠ 0) (Θ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (ℝ × S) N r) (j : N → X)
+    {f H : X → ℝ} {n : ℕ∞ω}
+    (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) n E3 (TangentSpace 𝓘(ℝ, E3) : N → Type _))
+    (x : edgeModelCylinder z₀ Δ) (hhx : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) h (x : ℝ × S).2)
+    (hfj : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => f (j y)) (Θ x))
+    (hHj : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => H (j y)) (Θ x))
+    (hVV : G.inner (Θ x) (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((1 : ℝ), (0 : E2)))
+      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((1 : ℝ), (0 : E2))) = 1)
+    (h3 : ∀ Z : E3, |mvfderiv 𝓘(ℝ, E3) (fun y => f (j y)) (Θ x) Z -
+      G.inner (Θ x) (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((1 : ℝ), (0 : E2))) Z| ≤
+        1 / 1000 * Real.sqrt (G.inner (Θ x) Z Z)) :
+    ∃ X₀ : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) x,
+      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+        (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ))
+        x X₀).1 = 1 ∧
+      |(mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+        (fun z : edgeModelCylinder z₀ Δ => ((f (j (Θ z)), H (j (Θ z))) : ℝ × ℝ)) x X₀).1 - 1|
+        ≤ 1 / 1000 := by
+  refine ⟨((1 : ℝ), (0 : E2)), ?_, ?_⟩
+  · rw [mfderiv_edgeCylinder_model x hhx]
+  · have hpair : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ)
+        (fun y => ((f (j y), H (j y)) : ℝ × ℝ)) (Θ x) := hfj.prodMk_space hHj
+    have hpair_deriv : ∀ Z : TangentSpace 𝓘(ℝ, E3) (Θ x),
+        mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ)
+          (fun y => ((f (j y), H (j y)) : ℝ × ℝ)) (Θ x) Z =
+          (mvfderiv 𝓘(ℝ, E3) (fun y => f (j y)) (Θ x) Z,
+            mvfderiv 𝓘(ℝ, E3) (fun y => H (j y)) (Θ x) Z) := by
+      intro Z
+      have hd : HasMFDerivAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ)
+          (fun y => ((f (j y), H (j y)) : ℝ × ℝ)) (Θ x)
+          ((mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => f (j y)) (Θ x)).prod
+            (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => H (j y)) (Θ x))) :=
+        ⟨hfj.hasMFDerivAt.1.prodMk hHj.hasMFDerivAt.1,
+          hfj.hasMFDerivAt.2.prodMk hHj.hasMFDerivAt.2⟩
+      rw [hd.mfderiv]
+      rfl
+    rw [mfderiv_edgeCylinder_comp hr Θ (F := fun y => ((f (j y), H (j y)) : ℝ × ℝ)) x hpair,
+      hpair_deriv]
+    have h := h3 (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((1 : ℝ), (0 : E2)))
+    rw [hVV, Real.sqrt_one, mul_one] at h
+    exact h
+
+theorem edgeCylinder_vectors_of_covector_bounds [IsManifold 𝓘(ℝ, E3) ∞ N] {z₀ : S} {h : S → ℝ}
+    {Δ : ℝ} {r : WithTop ℕ∞}
+    (hr : r ≠ 0) (Θ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (ℝ × S) N r) (j : N → X)
+    {f H : X → ℝ} {GN : N → ℝ} {n : ℕ∞ω}
+    (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) n E3 (TangentSpace 𝓘(ℝ, E3) : N → Type _))
+    (x : edgeModelCylinder z₀ Δ) (hhx : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) h (x : ℝ × S).2)
+    (hfj : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => f (j y)) (Θ x))
+    (hHj : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => H (j y)) (Θ x))
+    (hVV : G.inner (Θ x) (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((1 : ℝ), (0 : E2)))
+      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((1 : ℝ), (0 : E2))) = 1)
+    (hVY : ∀ Y : E2, G.inner (Θ x)
+      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((1 : ℝ), (0 : E2)))
+      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y)) = 0)
+    (h3 : ∀ Z : E3, |mvfderiv 𝓘(ℝ, E3) (fun y => f (j y)) (Θ x) Z -
+      G.inner (Θ x) (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((1 : ℝ), (0 : E2))) Z| ≤
+        1 / 1000 * Real.sqrt (G.inner (Θ x) Z Z))
+    {c : ℝ} (hc0 : 0 ≤ c) (hc : c ≤ 1 / 1000)
+    (h4 : ∀ Z : E3, |mvfderiv 𝓘(ℝ, E3) (fun y => H (j y)) (Θ x) Z - mvfderiv 𝓘(ℝ, E3) GN (Θ x) Z| ≤
+      c * Real.sqrt (G.inner (Θ x) Z Z))
+    (hGN : ∀ (a : ℝ) (Y : E2), mvfderiv 𝓘(ℝ, E3) GN (Θ x)
+      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) (a, Y)) =
+        Δ * mvfderiv (𝓡 2) h (x : ℝ × S).2 Y)
+    {Y : E2}
+    (hY1 : G.inner (Θ x) (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y))
+      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y)) ≤ 1)
+    (hY2 : 1 / 2 ≤ Δ * mvfderiv (𝓡 2) h (x : ℝ × S).2 Y) :
+    ∃ X₁ X₂ : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) x,
+      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+        (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ))
+        x X₁).1 = 1 ∧
+      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+        (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ))
+        x X₂).1 = 0 ∧
+      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+        (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ))
+        x X₁).2 = 0 ∧
+      1 / 2 ≤ (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+        (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ))
+        x X₂).2 ∧
+      |(mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+        (fun z : edgeModelCylinder z₀ Δ => ((f (j (Θ z)), H (j (Θ z))) : ℝ × ℝ)) x X₁).1 - 1|
+          ≤ 1 / 1000 ∧
+      |(mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+        (fun z : edgeModelCylinder z₀ Δ => ((f (j (Θ z)), H (j (Θ z))) : ℝ × ℝ)) x X₂).1|
+          ≤ 1 / 1000 ∧
+      |(mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+        (fun z : edgeModelCylinder z₀ Δ => ((f (j (Θ z)), H (j (Θ z))) : ℝ × ℝ)) x X₁).2|
+          ≤ 1 / 1000 ∧
+      |(mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+        (fun z : edgeModelCylinder z₀ Δ => ((f (j (Θ z)), H (j (Θ z))) : ℝ × ℝ)) x X₂).2 -
+        (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+          (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ))
+          x X₂).2| ≤ 1 / 1000 := by
+  have hpair : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ)
+      (fun y => ((f (j y), H (j y)) : ℝ × ℝ)) (Θ x) := hfj.prodMk_space hHj
+  have hw : ∀ v : ℝ × E2, mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
+      (fun z : edgeModelCylinder z₀ Δ => ((f (j (Θ z)), H (j (Θ z))) : ℝ × ℝ)) x v =
+      (mvfderiv 𝓘(ℝ, E3) (fun y => f (j y)) (Θ x)
+          (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) v),
+        mvfderiv 𝓘(ℝ, E3) (fun y => H (j y)) (Θ x)
+          (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) v)) := by
+    intro v
+    have hpair_deriv : ∀ Z : TangentSpace 𝓘(ℝ, E3) (Θ x),
+        mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ)
+          (fun y => ((f (j y), H (j y)) : ℝ × ℝ)) (Θ x) Z =
+          (mvfderiv 𝓘(ℝ, E3) (fun y => f (j y)) (Θ x) Z,
+            mvfderiv 𝓘(ℝ, E3) (fun y => H (j y)) (Θ x) Z) := by
+      intro Z
+      have hd : HasMFDerivAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ)
+          (fun y => ((f (j y), H (j y)) : ℝ × ℝ)) (Θ x)
+          ((mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => f (j y)) (Θ x)).prod
+            (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => H (j y)) (Θ x))) :=
+        ⟨hfj.hasMFDerivAt.1.prodMk hHj.hasMFDerivAt.1,
+          hfj.hasMFDerivAt.2.prodMk hHj.hasMFDerivAt.2⟩
+      rw [hd.mfderiv]
+      rfl
+    rw [mfderiv_edgeCylinder_comp hr Θ (F := fun y => ((f (j y), H (j y)) : ℝ × ℝ)) x hpair,
+      hpair_deriv]
+  have hsY : Real.sqrt (G.inner (Θ x)
+      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y))
+      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y))) ≤ 1 := by
+    rw [show (1 : ℝ) = Real.sqrt 1 by rw [Real.sqrt_one]]
+    exact Real.sqrt_le_sqrt hY1
+  have hdh0 : mvfderiv (𝓡 2) h (x : ℝ × S).2 (0 : E2) = 0 :=
+    (mvfderiv (𝓡 2) h (x : ℝ × S).2).map_zero
+  refine ⟨((1 : ℝ), (0 : E2)), ((0 : ℝ), Y), ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [mfderiv_edgeCylinder_model x hhx]
+  · rw [mfderiv_edgeCylinder_model x hhx]
+  · rw [mfderiv_edgeCylinder_model x hhx]
+    dsimp only
+    rw [hdh0, mul_zero]
+  · rw [mfderiv_edgeCylinder_model x hhx]
+    exact hY2
+  · rw [hw]
+    have h := h3 (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((1 : ℝ), (0 : E2)))
+    rw [hVV, Real.sqrt_one, mul_one] at h
+    exact h
+  · rw [hw]
+    have h := h3 (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y))
+    rw [hVY Y, sub_zero] at h
+    exact h.trans (by simpa only [mul_one] using
+      mul_le_mul_of_nonneg_left hsY (show (0 : ℝ) ≤ 1 / 1000 by norm_num))
+  · rw [hw]
+    have h := h4 (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((1 : ℝ), (0 : E2)))
+    rw [hGN, hdh0, mul_zero, sub_zero, hVV, Real.sqrt_one, mul_one] at h
+    exact h.trans hc
+  · rw [hw, mfderiv_edgeCylinder_model x hhx]
+    dsimp only
+    have h := h4 (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y))
+    rw [hGN] at h
+    exact h.trans ((mul_le_mul_of_nonneg_left hsY hc0).trans
+      (by simpa only [mul_one] using hc))
+
+end
+
 theorem mfderiv_edgeCylinder_eq_verticalField {N W S : Type} [MetricSpace N]
     [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [MetricSpace W] [TopologicalSpace S]
     [ChartedSpace E2 S] {n : ℕ∞ω}
@@ -54,7 +252,6 @@ theorem mfderiv_edgeCylinder_eq_verticalField {N W S : Type} [MetricSpace N]
   rw [hVdir (Θ p)] at h
   exact h
 
-/-- **LFR28 B4 with the product chart (pair).** -/
 theorem edgeCylinder_vectors_of_productChart {S : Type*} [MetricSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S]
     {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] {X : Type*}
     {z₀ : S} {h : S → ℝ} {Δ : ℝ} {r : WithTop ℕ∞}
@@ -142,7 +339,6 @@ theorem edgeCylinder_vectors_of_productChart {S : Type*} [MetricSpace S] [Charte
   exact edgeCylinder_vectors_of_covector_bounds hr Θ j G x hhx hfj hHj hVV hVY h3' hc0 hc h4 hGN
     hY1' hY2
 
-/-- **LFR28 B4 with the product chart (row).** -/
 theorem edgeCylinder_row_of_productChart {S : Type*} [MetricSpace S] [ChartedSpace E2 S] [IsManifold (𝓡 2) ∞ S]
     {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] {X : Type*}
     {z₀ : S} {h : S → ℝ} {Δ : ℝ} {r : WithTop ℕ∞}

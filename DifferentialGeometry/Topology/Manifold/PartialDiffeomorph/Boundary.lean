@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+
+public section
 
 section
 
@@ -42,6 +46,19 @@ theorem image_frontier_of_isCompact (P : PartialDiffeomorph I J M N n)
   simpa only [inter_eq_right.mpr hfs, inter_eq_right.mpr hft] using h
 
 end PartialDiffeomorph
+
+namespace PartialHomeomorph
+
+theorem closure_image_symm {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X]
+    (e : PartialHomeomorph X Y) {A : Set Y}
+    (hcl : closure A ⊆ e.target) (hcpt : IsCompact (closure A)) :
+    closure (e.symm '' A) = e.symm '' closure A := by
+  have hcont : ContinuousOn e.symm (closure A) := e.continuousOn_invFun.mono hcl
+  exact le_antisymm
+    (closure_minimal (image_mono subset_closure) (hcpt.image_of_continuousOn hcont).isClosed)
+    hcont.image_closure
+
+end PartialHomeomorph
 
 end
 

@@ -1,10 +1,16 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.CancelPair
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Dynamics.OmegaLimit
+public import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
+
+@[expose] public section
 
 open Set Filter
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M]

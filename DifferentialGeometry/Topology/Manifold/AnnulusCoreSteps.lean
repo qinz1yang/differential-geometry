@@ -3,10 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.PolarBandChart
-import DifferentialGeometry.Topology.Manifold.SurfaceChartSmoothing
-import DifferentialGeometry.Topology.Homeomorph.DisjointFamily
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import DifferentialGeometry.Topology.Homeomorph.DisjointFamily
+public import DifferentialGeometry.Topology.Manifold.PolarBandChart
+public import DifferentialGeometry.Topology.Manifold.SurfaceChartSmoothing
+public import DifferentialGeometry.Topology.PlanarJordan.PlanarArcSmoothing
+
+public section
 
 open Set Metric Filter Manifold
 open scoped Topology ContDiff Manifold
@@ -77,15 +82,6 @@ theorem eq_and_eq_zero_of_abs_sub_lt {n j k : ℕ} (hj : j < n) (hk : k < n) {m 
   constructor
   · omega
   · rfl
-
-theorem homeomorph_mem_of_eqOn_compl {X : Type*} (a : X ≃ X) {K : Set X}
-    (ha : EqOn a id Kᶜ) {y : X} (hy : y ∈ K) : a y ∈ K := by
-  by_contra hn
-  have h1 : a (a y) = a y := ha hn
-  have h2 : a y = y := a.injective h1
-  apply hn
-  rw [h2]
-  exact hy
 
 theorem exists_isotopy_smooth_polar_junctions {S : Type*} [TopologicalSpace S] [T2Space S]
     [ChartedSpace Plane S] [IsManifold 𝓘(ℝ, Plane) ∞ S] (Φ : OpenPartialHomeomorph Plane S)
@@ -215,7 +211,13 @@ theorem exists_isotopy_smooth_polar_junctions {S : Type*} [TopologicalSpace S] [
     by_cases hin : Φ (polarStripMap y) ∈ ⋃ i, κ i '' K i
     · obtain ⟨k, v, hv, hvy⟩ := mem_iUnion.mp hin
       have hvb := hKU k hv
-      have havK : a k 1 v ∈ K k := homeomorph_mem_of_eqOn_compl (a k 1).toEquiv (hafix k 1) hv
+      have havK : a k 1 v ∈ K k := by
+        by_contra hn
+        have h1 : a k 1 (a k 1 v) = a k 1 v := hafix k 1 hn
+        have h2 : a k 1 v = v := (a k 1).injective h1
+        apply hn
+        rw [h2]
+        exact hv
       have havb := hKU k havK
       have hvs : v ∈ (κ k).source := hκs k ▸ hballs hvb
       have havs : a k 1 v ∈ (κ k).source := hκs k ▸ hballs havb
@@ -306,7 +308,14 @@ theorem exists_isotopy_smooth_arc_chart {S : Type*} [TopologicalSpace S] [T2Spac
     intro v hv
     have hv' : v ∈ planeOpenRect (τa - 3 * ρ) (τb + 3 * ρ) (-W) W :=
       ⟨hv.1, hv.2.1, by linarith [hv.2.2.1], by linarith [hv.2.2.2]⟩
-    exact hRb _ (hsubR (hopenC (homeomorph_mem_of_eqOn_compl h.toEquiv hhid hv')))
+    have hmem : h v ∈ planeOpenRect (τa - 3 * ρ) (τb + 3 * ρ) (-W) W := by
+      by_contra hn
+      have h1 : h (h v) = h v := hhid hn
+      have h2 : h v = v := h.injective h1
+      apply hn
+      rw [h2]
+      exact hv'
+    exact hRb _ (hsubR (hopenC hmem))
   obtain ⟨D, hDc, hDi, hD0, hD1, hDfix⟩ :=
     exists_isotopy_eqOn_compl_planeOpenRect hab' (by linarith : -W < W) h hhid
   set C := planeRect (τa - 3 * ρ) (τb + 3 * ρ) (-W) W with hC

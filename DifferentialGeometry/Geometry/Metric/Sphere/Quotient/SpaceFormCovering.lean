@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectional
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
-import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,6 +12,7 @@ noncomputable section
 
 open Bundle Manifold Metric
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
@@ -35,7 +37,6 @@ noncomputable def roundSphereQuotientOfSphericalSpaceFormGroup
     sectionAt := fun x =>
       LocalSmoothSection.ofLocal (proj := G.projection) G.projection_surjective
         G.projection_isLocalDiffeomorph x }
-
 
 open DifferentialGeometry.Topology
 open Curvature

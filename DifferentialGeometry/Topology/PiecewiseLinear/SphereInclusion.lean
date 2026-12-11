@@ -3,9 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
+
+public section
 
 open Set
 
@@ -17,7 +19,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 theorem IsPLSphere.surjOn_of_continuousOn_injOn {n : ℕ} {S : Set E} {T : Set F}
     (hS : IsPLSphere (n + 1) S) (hT : IsPLSphere (n + 1) T) {f : E → F}
     (hf : ContinuousOn f S) (hinj : InjOn f S) (hmap : MapsTo f S T) : SurjOn f S T := by
-  classical
   obtain ⟨K, hKfin, hKS⟩ := hS.isPolyhedron.exists_simplicialComplex
   obtain ⟨L, hLfin, hLT⟩ := hT.isPolyhedron.exists_simplicialComplex
   let _ : Finite K.faces := hKfin.to_subtype

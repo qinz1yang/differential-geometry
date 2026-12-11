@@ -1,5 +1,978 @@
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Inhomogeneous
+module
 
+public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.GlobalExistence
+public import Mathlib.Analysis.ODE.Gronwall
+
+@[expose] public section
+
+section
+
+noncomputable section
+
+open Set Function Filter Metric Asymptotics Real
+open scoped Topology NNReal ContDiff
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace ODE
+namespace Flow
+
+section JointContinuity
+
+variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
+
+omit [CompleteSpace G] in
+private theorem linearODE_apriori_bound
+    {A : ℝ → (G →L[ℝ] G)} {a b α β c M : ℝ}
+    (hα_lt : a < α) (hβ_lt : β < b)
+    (hc_mem : c ∈ Icc α β) (hM_nn : 0 ≤ M)
+    (hA_bd : ∀ s ∈ Icc α β, ‖A s‖ ≤ M)
+    {Z : ℝ → G} (hZ_deriv : ∀ t ∈ Ioo a b, HasDerivAt Z (A t (Z t)) t)
+    (t : ℝ) (ht : t ∈ Icc α β) :
+    ‖Z t‖ ≤ ‖Z c‖ * Real.exp (M * (β - α)) := by
+  have hsub : Icc α β ⊆ Ioo a b := fun s hs =>
+    ⟨lt_of_lt_of_le hα_lt hs.1, lt_of_le_of_lt hs.2 hβ_lt⟩
+  have hZ_cont : ContinuousOn Z (Icc α β) := fun s hs =>
+    ((hZ_deriv s (hsub hs)).continuousAt).continuousWithinAt
+  have hZ_deriv_within_right : ∀ s ∈ Icc α β, HasDerivWithinAt Z (A s (Z s)) (Ici s) s :=
+    fun s hs => ((hZ_deriv s (hsub hs)).hasDerivWithinAt)
+  have hZ'_bound : ∀ s ∈ Icc α β, ‖A s (Z s)‖ ≤ M * ‖Z s‖ + 0 := by
+    intro s hs
+    have h1 : ‖A s (Z s)‖ ≤ ‖A s‖ * ‖Z s‖ := (A s).le_opNorm (Z s)
+    have h2 : ‖A s‖ * ‖Z s‖ ≤ M * ‖Z s‖ :=
+      mul_le_mul_of_nonneg_right (hA_bd s hs) (norm_nonneg _)
+    linarith
+  rcases le_total c t with hct | htc
+  · have hsub' : Icc c t ⊆ Icc α β := fun s hs =>
+      ⟨le_trans hc_mem.1 hs.1, le_trans hs.2 ht.2⟩
+    have hZ_cont_ct : ContinuousOn Z (Icc c t) := hZ_cont.mono hsub'
+    have hZ_deriv_within_right_ct :
+        ∀ s ∈ Ico c t, HasDerivWithinAt Z (A s (Z s)) (Ici s) s :=
+      fun s hs => hZ_deriv_within_right s (hsub' (Ico_subset_Icc_self hs))
+    have hZ'_bound_ct : ∀ s ∈ Ico c t, ‖A s (Z s)‖ ≤ M * ‖Z s‖ + 0 :=
+      fun s hs => hZ'_bound s (hsub' (Ico_subset_Icc_self hs))
+    have habs := norm_le_gronwallBound_of_norm_deriv_right_le hZ_cont_ct
+      hZ_deriv_within_right_ct (le_refl _) hZ'_bound_ct t (right_mem_Icc.mpr hct)
+    rw [gronwallBound_ε0] at habs
+    have h_mono : M * (t - c) ≤ M * (β - α) := by
+      apply mul_le_mul_of_nonneg_left _ hM_nn
+      linarith [ht.2, hc_mem.1]
+    have h_exp_mono : Real.exp (M * (t - c)) ≤ Real.exp (M * (β - α)) :=
+      Real.exp_le_exp.mpr h_mono
+    calc ‖Z t‖ ≤ ‖Z c‖ * Real.exp (M * (t - c)) := habs
+      _ ≤ ‖Z c‖ * Real.exp (M * (β - α)) :=
+          mul_le_mul_of_nonneg_left h_exp_mono (norm_nonneg _)
+  · set W : ℝ → G := fun s => Z (2 * c - s) with hW_def
+    have h_t_le_c : t ≤ c := htc
+    have h_2ctmt_ge_c : c ≤ 2 * c - t := by linarith
+    have h_dom_sub : ∀ s ∈ Icc c (2 * c - t), 2 * c - s ∈ Icc α β := by
+      intro s hs
+      refine ⟨?_, ?_⟩
+      · have h_eq : 2 * c - (2 * c - t) = t := by ring
+        linarith [ht.1, hs.2]
+      · have h_eq : 2 * c - c = c := by ring
+        linarith [hc_mem.2, hs.1]
+    have hW_cont : ContinuousOn W (Icc c (2 * c - t)) := by
+      apply ContinuousOn.comp hZ_cont (s := Icc c (2 * c - t))
+        (t := Icc α β) (f := fun s => 2 * c - s)
+      · exact (continuous_const.sub continuous_id).continuousOn
+      · exact h_dom_sub
+    have hW_deriv : ∀ s ∈ Icc c (2 * c - t),
+        HasDerivAt W (-(A (2 * c - s) (Z (2 * c - s)))) s := by
+      intro s hs
+      have hs_mem : (2 * c - s) ∈ Ioo a b := hsub (h_dom_sub s hs)
+      have hd : HasDerivAt Z (A (2 * c - s) (Z (2 * c - s))) (2 * c - s) :=
+        hZ_deriv (2 * c - s) hs_mem
+      have h_chain : HasDerivAt (fun s => 2 * c - s) (-1 : ℝ) s := by
+        have h := (hasDerivAt_const s (2 * c)).sub (hasDerivAt_id s)
+        have hfun : (fun _ : ℝ => 2 * c) - id = fun r => 2 * c - r := by
+          funext r
+          rfl
+        rw [hfun, zero_sub] at h
+        exact h
+      have hd' : HasDerivAt (Z ∘ (fun s => 2 * c - s))
+          ((-1 : ℝ) • A (2 * c - s) (Z (2 * c - s))) s := hd.scomp s h_chain
+      have hZ_eq : (Z ∘ (fun s => 2 * c - s)) = W := rfl
+      rw [hZ_eq] at hd'
+      have h_smul_eq : ((-1 : ℝ) • A (2 * c - s) (Z (2 * c - s)) : G) =
+          -(A (2 * c - s) (Z (2 * c - s))) := by
+        rw [neg_one_smul]
+      rw [h_smul_eq] at hd'
+      exact hd'
+    have hW_deriv_within_right :
+        ∀ s ∈ Icc c (2 * c - t),
+          HasDerivWithinAt W (-(A (2 * c - s) (Z (2 * c - s)))) (Ici s) s :=
+      fun s hs => (hW_deriv s hs).hasDerivWithinAt
+    have hW'_bound : ∀ s ∈ Ico c (2 * c - t),
+        ‖-(A (2 * c - s) (Z (2 * c - s)))‖ ≤ M * ‖W s‖ + 0 := by
+      intro s hs
+      have h_in : 2 * c - s ∈ Icc α β := h_dom_sub s (Ico_subset_Icc_self hs)
+      have h1 : ‖A (2 * c - s) (Z (2 * c - s))‖ ≤ ‖A (2 * c - s)‖ * ‖Z (2 * c - s)‖ :=
+        (A _).le_opNorm _
+      have h2 : ‖A (2 * c - s)‖ * ‖Z (2 * c - s)‖ ≤ M * ‖Z (2 * c - s)‖ :=
+        mul_le_mul_of_nonneg_right (hA_bd _ h_in) (norm_nonneg _)
+      have hWs_eq : W s = Z (2 * c - s) := rfl
+      rw [hWs_eq, norm_neg]
+      linarith
+    have hW_initial : ‖W c‖ ≤ ‖Z c‖ := by
+      have h_eq : W c = Z c := by
+        change Z (2 * c - c) = Z c
+        have : 2 * c - c = c := by ring
+        rw [this]
+      rw [h_eq]
+    have habs := norm_le_gronwallBound_of_norm_deriv_right_le hW_cont
+      (fun s hs => hW_deriv_within_right s (Ico_subset_Icc_self hs)) hW_initial
+      hW'_bound (2 * c - t) (right_mem_Icc.mpr h_2ctmt_ge_c)
+    rw [gronwallBound_ε0] at habs
+    have hW_eq_Z : W (2 * c - t) = Z t := by
+      change Z (2 * c - (2 * c - t)) = Z t
+      have : 2 * c - (2 * c - t) = t := by ring
+      rw [this]
+    rw [hW_eq_Z] at habs
+    have h_sub : (2 * c - t) - c = c - t := by ring
+    rw [h_sub] at habs
+    have h_mono : M * (c - t) ≤ M * (β - α) := by
+      apply mul_le_mul_of_nonneg_left _ hM_nn
+      linarith [hc_mem.2, ht.1]
+    have h_exp_mono : Real.exp (M * (c - t)) ≤ Real.exp (M * (β - α)) :=
+      Real.exp_le_exp.mpr h_mono
+    calc ‖Z t‖ ≤ ‖Z c‖ * Real.exp (M * (c - t)) := habs
+      _ ≤ ‖Z c‖ * Real.exp (M * (β - α)) :=
+          mul_le_mul_of_nonneg_left h_exp_mono (norm_nonneg _)
+
+omit [CompleteSpace G] in
+theorem linearODE_gronwall_forward
+    {A₁ A₂ : ℝ → (G →L[ℝ] G)} {Z₁ Z₂ : ℝ → G} {h₀ β K η : ℝ}
+    (hK_nn : 0 ≤ K)
+    (hZ₁_cont : ContinuousOn Z₁ (Icc h₀ β))
+    (hZ₂_cont : ContinuousOn Z₂ (Icc h₀ β))
+    (hZ₁_deriv : ∀ t ∈ Icc h₀ β, HasDerivAt Z₁ (A₁ t (Z₁ t)) t)
+    (hZ₂_deriv : ∀ t ∈ Icc h₀ β, HasDerivAt Z₂ (A₂ t (Z₂ t)) t)
+    (hA₁_bd : ∀ t ∈ Icc h₀ β, ‖A₁ t‖ ≤ K)
+    (hdiff_bd : ∀ t ∈ Icc h₀ β, ‖(A₂ t - A₁ t) (Z₂ t)‖ ≤ η)
+    (t : ℝ) (ht : t ∈ Icc h₀ β) :
+    ‖Z₁ t - Z₂ t‖ ≤ gronwallBound ‖Z₁ h₀ - Z₂ h₀‖ K η (t - h₀) := by
+  let v : ℝ → G → G := fun s y => A₁ s y
+  let Knn : ℝ≥0 := ⟨K, hK_nn⟩
+  have hv_lip : ∀ s ∈ Ico h₀ β, LipschitzOnWith Knn (v s) (univ : Set G) := by
+    intro s hs
+    have h_lip : LipschitzWith Knn (A₁ s) :=
+      (A₁ s).lipschitzWith_of_opNorm_le (hA₁_bd s (Ico_subset_Icc_self hs))
+    exact h_lip.lipschitzOnWith
+  have hZ₁_deriv_right : ∀ s ∈ Ico h₀ β, HasDerivWithinAt Z₁ (A₁ s (Z₁ s)) (Ici s) s :=
+    fun s hs => (hZ₁_deriv s (Ico_subset_Icc_self hs)).hasDerivWithinAt
+  have hZ₂_deriv_right : ∀ s ∈ Ico h₀ β, HasDerivWithinAt Z₂ (A₂ s (Z₂ s)) (Ici s) s :=
+    fun s hs => (hZ₂_deriv s (Ico_subset_Icc_self hs)).hasDerivWithinAt
+  have f_bound : ∀ s ∈ Ico h₀ β, dist (A₁ s (Z₁ s)) (v s (Z₁ s)) ≤ 0 := by
+    intro s _; change dist (A₁ s (Z₁ s)) (A₁ s (Z₁ s)) ≤ 0; rw [dist_self]
+  have g_bound : ∀ s ∈ Ico h₀ β, dist (A₂ s (Z₂ s)) (v s (Z₂ s)) ≤ η := by
+    intro s hs
+    have hsmem : s ∈ Icc h₀ β := Ico_subset_Icc_self hs
+    change dist (A₂ s (Z₂ s)) (A₁ s (Z₂ s)) ≤ η
+    rw [dist_eq_norm]
+    have h_eq : A₂ s (Z₂ s) - A₁ s (Z₂ s) = (A₂ s - A₁ s) (Z₂ s) := by
+      simp [sub_apply]
+    rw [h_eq]
+    exact hdiff_bd s hsmem
+  have hres := dist_le_of_approx_trajectories_ODE_of_mem (v := v) (s := fun _ => univ)
+    (K := Knn) (f := Z₁) (g := Z₂) (f' := fun s => A₁ s (Z₁ s))
+    (g' := fun s => A₂ s (Z₂ s))
+    (a := h₀) (b := β) (εf := 0) (εg := η) (δ := ‖Z₁ h₀ - Z₂ h₀‖)
+    hv_lip hZ₁_cont hZ₁_deriv_right f_bound (fun _ _ => mem_univ _)
+    hZ₂_cont hZ₂_deriv_right g_bound (fun _ _ => mem_univ _)
+    (by rw [dist_eq_norm])
+  have := hres t ht
+  rw [dist_eq_norm] at this
+  rw [zero_add] at this
+  exact this
+
+omit [CompleteSpace G] in
+theorem linearODE_gronwall_backward
+    {A₁ A₂ : ℝ → (G →L[ℝ] G)} {Z₁ Z₂ : ℝ → G} {α h₀ K η : ℝ}
+    (hαh₀ : α ≤ h₀) (hK_nn : 0 ≤ K)
+    (hZ₁_cont : ContinuousOn Z₁ (Icc α h₀))
+    (hZ₂_cont : ContinuousOn Z₂ (Icc α h₀))
+    (hZ₁_deriv : ∀ t ∈ Icc α h₀, HasDerivAt Z₁ (A₁ t (Z₁ t)) t)
+    (hZ₂_deriv : ∀ t ∈ Icc α h₀, HasDerivAt Z₂ (A₂ t (Z₂ t)) t)
+    (hA₁_bd : ∀ t ∈ Icc α h₀, ‖A₁ t‖ ≤ K)
+    (hdiff_bd : ∀ t ∈ Icc α h₀, ‖(A₂ t - A₁ t) (Z₂ t)‖ ≤ η)
+    (t : ℝ) (ht : t ∈ Icc α h₀) :
+    ‖Z₁ t - Z₂ t‖ ≤ gronwallBound ‖Z₁ h₀ - Z₂ h₀‖ K η (h₀ - t) := by
+  set W₁ : ℝ → G := fun s => Z₁ (2 * h₀ - s)
+  set W₂ : ℝ → G := fun s => Z₂ (2 * h₀ - s)
+  set B₁ : ℝ → (G →L[ℝ] G) := fun s => -A₁ (2 * h₀ - s)
+  set B₂ : ℝ → (G →L[ℝ] G) := fun s => -A₂ (2 * h₀ - s)
+  have h_h₀_le_2h₀mα : h₀ ≤ 2 * h₀ - α := by linarith
+  have h_dom_swap : ∀ s ∈ Icc h₀ (2 * h₀ - α), 2 * h₀ - s ∈ Icc α h₀ := by
+    intro s hs
+    refine ⟨by linarith [hs.2], by linarith [hs.1]⟩
+  have hW₁_cont : ContinuousOn W₁ (Icc h₀ (2 * h₀ - α)) := by
+    apply ContinuousOn.comp hZ₁_cont (s := Icc h₀ (2 * h₀ - α))
+      (t := Icc α h₀) (f := fun s => 2 * h₀ - s)
+    · exact (continuous_const.sub continuous_id).continuousOn
+    · exact h_dom_swap
+  have hW₂_cont : ContinuousOn W₂ (Icc h₀ (2 * h₀ - α)) := by
+    apply ContinuousOn.comp hZ₂_cont (s := Icc h₀ (2 * h₀ - α))
+      (t := Icc α h₀) (f := fun s => 2 * h₀ - s)
+    · exact (continuous_const.sub continuous_id).continuousOn
+    · exact h_dom_swap
+  have hW₁_deriv : ∀ s ∈ Icc h₀ (2 * h₀ - α), HasDerivAt W₁ (B₁ s (W₁ s)) s := by
+    intro s hs
+    have hd : HasDerivAt Z₁ (A₁ (2 * h₀ - s) (Z₁ (2 * h₀ - s))) (2 * h₀ - s) :=
+      hZ₁_deriv (2 * h₀ - s) (h_dom_swap s hs)
+    have h_chain : HasDerivAt (fun s => 2 * h₀ - s) (-1 : ℝ) s := by
+      have h := (hasDerivAt_const s (2 * h₀)).sub (hasDerivAt_id s)
+      have hfun : (fun _ : ℝ => 2 * h₀) - id = fun r => 2 * h₀ - r := by
+        funext r
+        rfl
+      rw [hfun, zero_sub] at h
+      exact h
+    have hd' : HasDerivAt (Z₁ ∘ (fun s => 2 * h₀ - s))
+        ((-1 : ℝ) • A₁ (2 * h₀ - s) (Z₁ (2 * h₀ - s))) s := hd.scomp s h_chain
+    have hZ₁_eq : (Z₁ ∘ (fun s => 2 * h₀ - s)) = W₁ := rfl
+    rw [hZ₁_eq] at hd'
+    have hW₁s_eq : W₁ s = Z₁ (2 * h₀ - s) := rfl
+    have hB₁s_eq : B₁ s = -A₁ (2 * h₀ - s) := rfl
+    have h_eq : ((-1 : ℝ) • A₁ (2 * h₀ - s) (Z₁ (2 * h₀ - s)) : G) = B₁ s (W₁ s) := by
+      rw [hB₁s_eq, hW₁s_eq, neg_apply, neg_one_smul]
+    rw [h_eq] at hd'
+    exact hd'
+  have hW₂_deriv : ∀ s ∈ Icc h₀ (2 * h₀ - α), HasDerivAt W₂ (B₂ s (W₂ s)) s := by
+    intro s hs
+    have hd : HasDerivAt Z₂ (A₂ (2 * h₀ - s) (Z₂ (2 * h₀ - s))) (2 * h₀ - s) :=
+      hZ₂_deriv (2 * h₀ - s) (h_dom_swap s hs)
+    have h_chain : HasDerivAt (fun s => 2 * h₀ - s) (-1 : ℝ) s := by
+      have h := (hasDerivAt_const s (2 * h₀)).sub (hasDerivAt_id s)
+      have hfun : (fun _ : ℝ => 2 * h₀) - id = fun r => 2 * h₀ - r := by
+        funext r
+        rfl
+      rw [hfun, zero_sub] at h
+      exact h
+    have hd' : HasDerivAt (Z₂ ∘ (fun s => 2 * h₀ - s))
+        ((-1 : ℝ) • A₂ (2 * h₀ - s) (Z₂ (2 * h₀ - s))) s := hd.scomp s h_chain
+    have hZ₂_eq : (Z₂ ∘ (fun s => 2 * h₀ - s)) = W₂ := rfl
+    rw [hZ₂_eq] at hd'
+    have hW₂s_eq : W₂ s = Z₂ (2 * h₀ - s) := rfl
+    have hB₂s_eq : B₂ s = -A₂ (2 * h₀ - s) := rfl
+    have h_eq : ((-1 : ℝ) • A₂ (2 * h₀ - s) (Z₂ (2 * h₀ - s)) : G) = B₂ s (W₂ s) := by
+      rw [hB₂s_eq, hW₂s_eq, neg_apply, neg_one_smul]
+    rw [h_eq] at hd'
+    exact hd'
+  have hB₁_bd : ∀ s ∈ Icc h₀ (2 * h₀ - α), ‖B₁ s‖ ≤ K := by
+    intro s hs
+    change ‖-A₁ (2 * h₀ - s)‖ ≤ K
+    rw [norm_neg]
+    exact hA₁_bd _ (h_dom_swap s hs)
+  have hdiff_bd' : ∀ s ∈ Icc h₀ (2 * h₀ - α), ‖(B₂ s - B₁ s) (W₂ s)‖ ≤ η := by
+    intro s hs
+    have h_in : 2 * h₀ - s ∈ Icc α h₀ := h_dom_swap s hs
+    have h_eq : B₂ s - B₁ s = -(A₂ (2 * h₀ - s) - A₁ (2 * h₀ - s)) := by
+      change -A₂ (2 * h₀ - s) - (-A₁ (2 * h₀ - s)) =
+        -(A₂ (2 * h₀ - s) - A₁ (2 * h₀ - s))
+      abel
+    rw [h_eq]
+    have hW₂s : W₂ s = Z₂ (2 * h₀ - s) := rfl
+    rw [hW₂s, neg_apply, norm_neg]
+    exact hdiff_bd _ h_in
+  have hres := linearODE_gronwall_forward (A₁ := B₁) (A₂ := B₂) (Z₁ := W₁) (Z₂ := W₂)
+    (h₀ := h₀) (β := 2 * h₀ - α) (K := K) (η := η) hK_nn
+    hW₁_cont hW₂_cont hW₁_deriv hW₂_deriv hB₁_bd hdiff_bd' (2 * h₀ - t)
+    ⟨by linarith [ht.2], by linarith [ht.1]⟩
+  have h_W_initial : ‖W₁ h₀ - W₂ h₀‖ = ‖Z₁ h₀ - Z₂ h₀‖ := by
+    have hW₁h : W₁ h₀ = Z₁ h₀ := by
+      change Z₁ (2 * h₀ - h₀) = Z₁ h₀
+      have : 2 * h₀ - h₀ = h₀ := by ring
+      rw [this]
+    have hW₂h : W₂ h₀ = Z₂ h₀ := by
+      change Z₂ (2 * h₀ - h₀) = Z₂ h₀
+      have : 2 * h₀ - h₀ = h₀ := by ring
+      rw [this]
+    rw [hW₁h, hW₂h]
+  have h_W_t : W₁ (2 * h₀ - t) - W₂ (2 * h₀ - t) = Z₁ t - Z₂ t := by
+    change Z₁ (2 * h₀ - (2 * h₀ - t)) - Z₂ (2 * h₀ - (2 * h₀ - t)) = Z₁ t - Z₂ t
+    have h_eq : 2 * h₀ - (2 * h₀ - t) = t := by ring
+    rw [h_eq]
+  have h_time : 2 * h₀ - t - h₀ = h₀ - t := by ring
+  rw [h_time, h_W_initial] at hres
+  have h_lhs : ‖W₁ (2 * h₀ - t) - W₂ (2 * h₀ - t)‖ = ‖Z₁ t - Z₂ t‖ := by
+    rw [h_W_t]
+  rw [h_lhs] at hres
+  exact hres
+
+theorem linearODESolution_continuousOn
+    {F G : Type*} [NormedAddCommGroup F] [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
+    {A : F → ℝ → (G →L[ℝ] G)} {h₀ : ℝ} {Z₀ : F → G}
+    {a b : ℝ} (h₀_mem : h₀ ∈ Set.Ioo a b)
+    {U : Set F} (hU : IsOpen U)
+    (hA_cont : ContinuousOn (Function.uncurry A) (U ×ˢ Set.Ioo a b))
+    (hZ₀_cont : ContinuousOn Z₀ U) :
+    ContinuousOn
+      (Function.uncurry (linearODESolution A a b h₀ Z₀))
+      (U ×ˢ Set.Ioo a b) := by
+  set Z : F → ℝ → G := linearODESolution A a b h₀ Z₀ with hZ_def
+  have hZ_exists : ∀ x ∈ U, HasLinearODESolution A a b h₀ Z₀ x := fun x hx =>
+    hasLinearODESolution_of_continuousOn h₀_mem hA_cont hx
+  have hZ_deriv : ∀ x ∈ U, ∀ t ∈ Ioo a b, HasDerivAt (Z x) (A x t (Z x t)) t := by
+    intro x hx t ht
+    exact linearODESolution_hasDerivAt_of_hasSolution A a b h₀ Z₀ (hZ_exists x hx) ht
+  have hZ_cont_t : ∀ x ∈ U, ContinuousOn (Z x) (Ioo a b) := by
+    intro x hx t ht
+    exact ((hZ_deriv x hx t ht).continuousAt).continuousWithinAt
+  have hZ_initial : ∀ x, Z x h₀ = Z₀ x := fun x => linearODESolution_initial A a b h₀ Z₀ x
+  have hS_open : IsOpen (U ×ˢ Set.Ioo a b : Set (F × ℝ)) := hU.prod isOpen_Ioo
+  refine IsOpen.continuousOn_iff hS_open |>.mpr ?_
+  rintro ⟨x₀, t₀⟩ hp
+  obtain ⟨hx₀U, ht₀⟩ := hp
+  rw [Metric.continuousAt_iff]
+  intro ε hε
+  set α : ℝ := (a + min t₀ h₀) / 2 with hα_def
+  set β : ℝ := (b + max t₀ h₀) / 2 with hβ_def
+  have hα_lt_min : α < min t₀ h₀ := by
+    rw [hα_def]
+    have := lt_min ht₀.1 h₀_mem.1
+    linarith
+  have hα_lt_a : a < α := by
+    rw [hα_def]
+    have := lt_min ht₀.1 h₀_mem.1
+    linarith
+  have hmax_lt_β : max t₀ h₀ < β := by
+    rw [hβ_def]
+    have := max_lt ht₀.2 h₀_mem.2
+    linarith
+  have hβ_lt_b : β < b := by
+    rw [hβ_def]
+    have := max_lt ht₀.2 h₀_mem.2
+    linarith
+  have hα_le_t₀ : α ≤ t₀ := le_of_lt (lt_of_lt_of_le hα_lt_min (min_le_left _ _))
+  have hα_le_h₀ : α ≤ h₀ := le_of_lt (lt_of_lt_of_le hα_lt_min (min_le_right _ _))
+  have ht₀_le_β : t₀ ≤ β := le_of_lt (lt_of_le_of_lt (le_max_left _ _) hmax_lt_β)
+  have hh₀_le_β : h₀ ≤ β := le_of_lt (lt_of_le_of_lt (le_max_right _ _) hmax_lt_β)
+  have hα_le_β : α ≤ β := le_trans hα_le_h₀ hh₀_le_β
+  have hIcc_sub_Ioo : Icc α β ⊆ Ioo a b := fun s hs =>
+    ⟨lt_of_lt_of_le hα_lt_a hs.1, lt_of_le_of_lt hs.2 hβ_lt_b⟩
+  have ht₀_mem_Icc : t₀ ∈ Icc α β := ⟨hα_le_t₀, ht₀_le_β⟩
+  have hh₀_mem_Icc : h₀ ∈ Icc α β := ⟨hα_le_h₀, hh₀_le_β⟩
+  have hIcc_compact : IsCompact (Icc α β) := isCompact_Icc
+  obtain ⟨M, hM_nn, hM_x₀_bd⟩ :
+      ∃ M : ℝ, 0 ≤ M ∧ ∀ s ∈ Icc α β, ‖A x₀ s‖ ≤ M := by
+    have hAx₀_cont : ContinuousOn (A x₀) (Icc α β) := by
+      have hAx₀_uncurry : ContinuousOn (A x₀) (Ioo a b) :=
+        ContinuousOn.uncurry_left x₀ hx₀U hA_cont
+      exact hAx₀_uncurry.mono (fun s hs => hIcc_sub_Ioo hs)
+    have hnorm_Ax₀ : ContinuousOn (fun s => ‖A x₀ s‖) (Icc α β) :=
+      continuous_norm.comp_continuousOn hAx₀_cont
+    have hne : (Icc α β).Nonempty := ⟨h₀, hh₀_mem_Icc⟩
+    rcases hIcc_compact.exists_isMaxOn hne hnorm_Ax₀ with ⟨τ, _, hτ_max⟩
+    exact ⟨‖A x₀ τ‖, norm_nonneg _, fun s hs => hτ_max hs⟩
+  have hS_open' : IsOpen (U ×ˢ Set.Ioo a b : Set (F × ℝ)) := hS_open
+  have h_open_set : IsOpen
+      {q : F × ℝ | q.1 ∈ U ∧ q.2 ∈ Ioo a b ∧ ‖A q.1 q.2‖ < M + 1} := by
+    set normA : F × ℝ → ℝ := fun p => ‖A p.1 p.2‖
+    have hnormA_cont : ContinuousOn normA (U ×ˢ Set.Ioo a b) :=
+      continuous_norm.comp_continuousOn hA_cont
+    have hpre_open : IsOpen ((U ×ˢ Set.Ioo a b) ∩ normA ⁻¹' Set.Iio (M + 1)) :=
+      hnormA_cont.isOpen_inter_preimage hS_open' isOpen_Iio
+    have h_eq : {q : F × ℝ | q.1 ∈ U ∧ q.2 ∈ Ioo a b ∧ ‖A q.1 q.2‖ < M + 1} =
+        (U ×ˢ Set.Ioo a b) ∩ normA ⁻¹' Set.Iio (M + 1) := by
+      ext q
+      constructor
+      · rintro ⟨h1, h2, h3⟩; exact ⟨⟨h1, h2⟩, h3⟩
+      · rintro ⟨⟨h1, h2⟩, h3⟩; exact ⟨h1, h2, h3⟩
+    rw [h_eq]
+    exact hpre_open
+  have h_slice_in_open : ({x₀} : Set F) ×ˢ Icc α β ⊆
+      {q : F × ℝ | q.1 ∈ U ∧ q.2 ∈ Ioo a b ∧ ‖A q.1 q.2‖ < M + 1} := by
+    intro q hq
+    obtain ⟨hq1, hq2⟩ := hq
+    rw [Set.mem_singleton_iff] at hq1
+    subst hq1
+    refine ⟨hx₀U, hIcc_sub_Ioo hq2, ?_⟩
+    exact lt_of_le_of_lt (hM_x₀_bd q.2 hq2) (by linarith)
+  obtain ⟨W₀, V, hW₀_open, _hV_open, hx₀_W₀, hIcc_V, hWV_sub⟩ :=
+    generalized_tube_lemma isCompact_singleton hIcc_compact h_open_set h_slice_in_open
+  have hx₀_W₀' : x₀ ∈ W₀ := hx₀_W₀ (Set.mem_singleton x₀)
+  set Wopen : Set F := W₀ ∩ U with hWopen_def
+  have hWopen_open : IsOpen Wopen := hW₀_open.inter hU
+  have hx₀_Wopen : x₀ ∈ Wopen := ⟨hx₀_W₀', hx₀U⟩
+  have hWopen_sub_U : Wopen ⊆ U := fun x hx => hx.2
+  have hMbd_W : ∀ x ∈ Wopen, ∀ s ∈ Icc α β, ‖A x s‖ ≤ M + 1 := by
+    intro x hx s hs
+    have hx_W₀ : x ∈ W₀ := hx.1
+    have hs_V : s ∈ V := hIcc_V hs
+    have hxs_sub : (x, s) ∈ W₀ ×ˢ V := ⟨hx_W₀, hs_V⟩
+    have := hWV_sub hxs_sub
+    exact le_of_lt this.2.2
+  set K : ℝ := M + 1 with hK_def
+  have hK_nn : 0 ≤ K := by rw [hK_def]; linarith
+  have hZ_apriori : ∀ x ∈ Wopen, ∀ t ∈ Icc α β,
+      ‖Z x t‖ ≤ ‖Z₀ x‖ * Real.exp (K * (β - α)) := by
+    intro x hx t ht
+    have hZxh₀_eq : Z x h₀ = Z₀ x := hZ_initial x
+    have hZx_deriv_all : ∀ s ∈ Ioo a b, HasDerivAt (Z x) (A x s (Z x s)) s :=
+      hZ_deriv x (hWopen_sub_U hx)
+    have habs := linearODE_apriori_bound (A := A x) (a := a) (b := b) (α := α) (β := β)
+      (c := h₀) (M := K) hα_lt_a hβ_lt_b hh₀_mem_Icc hK_nn
+      (fun s hs => hMbd_W x hx s hs) hZx_deriv_all t ht
+    rw [hZxh₀_eq] at habs
+    exact habs
+  set T : ℝ := β - α with hT_def
+  have hT_nn : 0 ≤ T := by rw [hT_def]; linarith
+  have hgb_eq_zero : gronwallBound 0 K 0 T = 0 := by simp [gronwallBound_ε0_δ0]
+  have hK_pos : 0 < K := by rw [hK_def]; linarith
+  have hK_ne : K ≠ 0 := ne_of_gt hK_pos
+  have hgb_cont : Continuous (fun p : ℝ × ℝ => gronwallBound p.1 K p.2 T) := by
+    simp only [gronwallBound_of_K_ne_0 hK_ne]
+    fun_prop
+  have hgb_tendsto : Tendsto (fun p : ℝ × ℝ => gronwallBound p.1 K p.2 T)
+      (𝓝 (0, 0)) (𝓝 0) := by
+    have := hgb_cont.continuousAt (x := (0, 0))
+    rw [ContinuousAt, hgb_eq_zero] at this
+    exact this
+  rw [Metric.tendsto_nhds] at hgb_tendsto
+  obtain ⟨ρ, hρ_pos, hρ_bd⟩ := Metric.mem_nhds_iff.mp (hgb_tendsto (ε / 2) (by linarith))
+  set δ_target : ℝ := ρ / 2 with hδ_target_def
+  set η_target : ℝ := ρ / 2 with hη_target_def
+  have hδ_target_pos : 0 < δ_target := by rw [hδ_target_def]; linarith
+  have hη_target_pos : 0 < η_target := by rw [hη_target_def]; linarith
+  have hbd_gb : ∀ δ η : ℝ, 0 ≤ δ → 0 ≤ η → δ < δ_target → η < η_target →
+      gronwallBound δ K η T < ε / 2 := by
+    intro δ η hδ_nn hη_nn hδ_lt hη_lt
+    have h_pair_mem : (δ, η) ∈ Metric.ball ((0 : ℝ), (0 : ℝ)) ρ := by
+      rw [Metric.mem_ball, Prod.dist_eq]
+      have h1 : dist δ 0 < ρ := by
+        rw [Real.dist_0_eq_abs, abs_of_nonneg hδ_nn]
+        exact lt_of_lt_of_le hδ_lt (by rw [hδ_target_def]; linarith)
+      have h2 : dist η 0 < ρ := by
+        rw [Real.dist_0_eq_abs, abs_of_nonneg hη_nn]
+        exact lt_of_lt_of_le hη_lt (by rw [hη_target_def]; linarith)
+      exact max_lt h1 h2
+    have hd := hρ_bd h_pair_mem
+    simp only [Set.mem_ofPred_eq] at hd
+    rw [Real.dist_0_eq_abs] at hd
+    exact lt_of_le_of_lt (le_abs_self _) hd
+  set R' : ℝ := (‖Z₀ x₀‖ + 1) * Real.exp (K * T) with hR'_def
+  have hR'_pos : 0 < R' := by
+    rw [hR'_def]
+    apply mul_pos
+    · linarith [norm_nonneg (Z₀ x₀)]
+    · exact Real.exp_pos _
+  set η_op : ℝ := η_target / (R' + 1) with hη_op_def
+  have hη_op_pos : 0 < η_op := div_pos hη_target_pos (by linarith)
+  set g : F × ℝ → ℝ := fun p => ‖A p.1 p.2 - A x₀ p.2‖
+  have hg_cont : ContinuousOn g (U ×ˢ Set.Ioo a b) := by
+    have h_swap : ContinuousOn (fun p : F × ℝ => A x₀ p.2) (U ×ˢ Set.Ioo a b) := by
+      have h_A_x₀_cont : ContinuousOn (A x₀) (Ioo a b) :=
+        ContinuousOn.uncurry_left x₀ hx₀U hA_cont
+      exact h_A_x₀_cont.comp continuousOn_snd (fun _ hp => hp.2)
+    have : ContinuousOn (fun p : F × ℝ => A p.1 p.2 - A x₀ p.2) (U ×ˢ Set.Ioo a b) :=
+      hA_cont.sub h_swap
+    exact continuous_norm.comp_continuousOn this
+  have hg_x₀ : ∀ s, g (x₀, s) = 0 := fun s => by
+    change ‖A x₀ s - A x₀ s‖ = 0
+    rw [sub_self, norm_zero]
+  have h_gopen : IsOpen
+      {p : F × ℝ | p.1 ∈ U ∧ p.2 ∈ Ioo a b ∧ g p < η_op} := by
+    have hpre_open : IsOpen ((U ×ˢ Set.Ioo a b) ∩ g ⁻¹' Set.Iio η_op) :=
+      hg_cont.isOpen_inter_preimage hS_open' isOpen_Iio
+    have h_eq : {p : F × ℝ | p.1 ∈ U ∧ p.2 ∈ Ioo a b ∧ g p < η_op} =
+        (U ×ˢ Set.Ioo a b) ∩ g ⁻¹' Set.Iio η_op := by
+      ext p; constructor
+      · rintro ⟨h1, h2, h3⟩; exact ⟨⟨h1, h2⟩, h3⟩
+      · rintro ⟨⟨h1, h2⟩, h3⟩; exact ⟨h1, h2, h3⟩
+    rw [h_eq]
+    exact hpre_open
+  have h_slice_in_gopen : ({x₀} : Set F) ×ˢ Icc α β ⊆
+      {p : F × ℝ | p.1 ∈ U ∧ p.2 ∈ Ioo a b ∧ g p < η_op} := by
+    intro p hp
+    obtain ⟨hp1, hp2⟩ := hp
+    rw [Set.mem_singleton_iff] at hp1; subst hp1
+    refine ⟨hx₀U, hIcc_sub_Ioo hp2, ?_⟩
+    rw [hg_x₀]; exact hη_op_pos
+  obtain ⟨W₁, V₁, hW₁_open, _hV₁_open, hx₀_W₁, hIccα_V₁, hW₁V₁_sub⟩ :=
+    generalized_tube_lemma isCompact_singleton hIcc_compact h_gopen h_slice_in_gopen
+  have hx₀_W₁' : x₀ ∈ W₁ := hx₀_W₁ (Set.mem_singleton x₀)
+  have hZ₀_cont_at : ContinuousAt Z₀ x₀ := (hZ₀_cont x₀ hx₀U).continuousAt (hU.mem_nhds hx₀U)
+  have hZ₀_diff_eps : ∀ᶠ x in 𝓝 x₀, ‖Z₀ x - Z₀ x₀‖ < δ_target := by
+    have h_tendsto_diff : Tendsto (fun x => Z₀ x - Z₀ x₀) (𝓝 x₀) (𝓝 0) := by
+      have h_tendsto : Tendsto Z₀ (𝓝 x₀) (𝓝 (Z₀ x₀)) := hZ₀_cont_at
+      have := h_tendsto.sub (tendsto_const_nhds (x := Z₀ x₀))
+      simpa using this
+    rw [Metric.tendsto_nhds] at h_tendsto_diff
+    have := h_tendsto_diff δ_target hδ_target_pos
+    filter_upwards [this] with x hx
+    have h_eq : dist (Z₀ x - Z₀ x₀) 0 = ‖Z₀ x - Z₀ x₀‖ := by
+      rw [dist_zero_right]
+    rwa [h_eq] at hx
+  have hZ₀_norm_eps : ∀ᶠ x in 𝓝 x₀, ‖Z₀ x‖ < ‖Z₀ x₀‖ + 1 := by
+    have h_norm_cont : ContinuousAt (fun x => ‖Z₀ x‖) x₀ :=
+      continuous_norm.continuousAt.comp hZ₀_cont_at
+    have h_one_pos : ‖Z₀ x₀‖ < ‖Z₀ x₀‖ + 1 := by linarith
+    have h_open : IsOpen {y : ℝ | y < ‖Z₀ x₀‖ + 1} := isOpen_Iio
+    have hmem : ‖Z₀ x₀‖ ∈ {y : ℝ | y < ‖Z₀ x₀‖ + 1} := h_one_pos
+    exact h_norm_cont.preimage_mem_nhds (h_open.mem_nhds hmem)
+  obtain ⟨W_diff, hZ₀_diff_in, hW_diff_open, hx₀_W_diff⟩ := _root_.mem_nhds_iff.mp hZ₀_diff_eps
+  obtain ⟨W_norm, hZ₀_norm_in, hW_norm_open, hx₀_W_norm⟩ := _root_.mem_nhds_iff.mp hZ₀_norm_eps
+  set Wparam : Set F := Wopen ∩ W₁ ∩ W_diff ∩ W_norm with hWparam_def
+  have hWparam_open : IsOpen Wparam :=
+    ((hWopen_open.inter hW₁_open).inter hW_diff_open).inter hW_norm_open
+  have hx₀_Wparam : x₀ ∈ Wparam :=
+    ⟨⟨⟨hx₀_Wopen, hx₀_W₁'⟩, hx₀_W_diff⟩, hx₀_W_norm⟩
+  have hWparam_sub_Wopen : Wparam ⊆ Wopen := fun x hx => hx.1.1.1
+  have hWparam_sub_U : Wparam ⊆ U := fun x hx => hWopen_sub_U (hWparam_sub_Wopen hx)
+  have hWparam_diff_lt : ∀ x ∈ Wparam, ‖Z₀ x - Z₀ x₀‖ < δ_target :=
+    fun x hx => hZ₀_diff_in hx.1.2
+  have hWparam_norm_lt : ∀ x ∈ Wparam, ‖Z₀ x‖ < ‖Z₀ x₀‖ + 1 :=
+    fun x hx => hZ₀_norm_in hx.2
+  have hWparam_g_lt : ∀ x ∈ Wparam, ∀ s ∈ Icc α β, ‖A x s - A x₀ s‖ < η_op := by
+    intro x hx s hs
+    have hx_W₁ : x ∈ W₁ := hx.1.1.2
+    have hs_V₁ : s ∈ V₁ := hIccα_V₁ hs
+    have hxs_sub : (x, s) ∈ W₁ ×ˢ V₁ := ⟨hx_W₁, hs_V₁⟩
+    exact (hW₁V₁_sub hxs_sub).2.2
+  have hbd_diff : ∀ x ∈ Wparam, ∀ t ∈ Icc α β,
+      ‖Z x t - Z x₀ t‖ ≤ gronwallBound ‖Z₀ x - Z₀ x₀‖ K η_target |t - h₀| := by
+    intro x hx t ht
+    have hxU : x ∈ U := hWparam_sub_U hx
+    have h_Zxs_bd : ∀ s ∈ Icc α β, ‖Z x s‖ ≤ R' := by
+      intro s hs
+      have hZx_apr := hZ_apriori x (hWparam_sub_Wopen hx) s hs
+      have hZ₀x_lt : ‖Z₀ x‖ < ‖Z₀ x₀‖ + 1 := hWparam_norm_lt x hx
+      have hexp_pos : 0 < Real.exp (K * T) := Real.exp_pos _
+      have h_bound : ‖Z₀ x‖ * Real.exp (K * T) ≤ (‖Z₀ x₀‖ + 1) * Real.exp (K * T) :=
+        mul_le_mul_of_nonneg_right hZ₀x_lt.le hexp_pos.le
+      exact le_trans hZx_apr h_bound
+    have hAx_bd : ∀ s ∈ Icc α β, ‖A x s‖ ≤ K :=
+      fun s hs => hMbd_W x (hWparam_sub_Wopen hx) s hs
+    have hAx₀_bd : ∀ s ∈ Icc α β, ‖A x₀ s‖ ≤ K :=
+      fun s hs => le_trans (hM_x₀_bd s hs) (by linarith)
+    have hZx_cont : ContinuousOn (Z x) (Icc α β) := by
+      intro s hs; exact (hZ_cont_t x hxU s (hIcc_sub_Ioo hs)).mono (fun u hu => hIcc_sub_Ioo hu)
+    have hZx₀_cont : ContinuousOn (Z x₀) (Icc α β) := by
+      intro s hs; exact (hZ_cont_t x₀ hx₀U s (hIcc_sub_Ioo hs)).mono (fun u hu => hIcc_sub_Ioo hu)
+    have hZx_deriv_Icc : ∀ s ∈ Icc α β, HasDerivAt (Z x) (A x s (Z x s)) s :=
+      fun s hs => hZ_deriv x hxU s (hIcc_sub_Ioo hs)
+    have hZx₀_deriv_Icc : ∀ s ∈ Icc α β, HasDerivAt (Z x₀) (A x₀ s (Z x₀ s)) s :=
+      fun s hs => hZ_deriv x₀ hx₀U s (hIcc_sub_Ioo hs)
+    have hdiff_bd_full : ∀ s ∈ Icc α β, ‖(A x s - A x₀ s) (Z x s)‖ ≤ η_target := by
+      intro s hs
+      have h1 : ‖(A x s - A x₀ s) (Z x s)‖ ≤ ‖A x s - A x₀ s‖ * ‖Z x s‖ :=
+        (A x s - A x₀ s).le_opNorm _
+      have h2 : ‖A x s - A x₀ s‖ * ‖Z x s‖ ≤ η_op * R' := by
+        have hop_lt : ‖A x s - A x₀ s‖ < η_op := hWparam_g_lt x hx s hs
+        have hZ_lt : ‖Z x s‖ ≤ R' := h_Zxs_bd s hs
+        have h_nn_Z : 0 ≤ ‖Z x s‖ := norm_nonneg _
+        have h_op_nn : 0 ≤ ‖A x s - A x₀ s‖ := norm_nonneg _
+        have h_η_op_nn : 0 ≤ η_op := le_of_lt hη_op_pos
+        have h_R'_nn : 0 ≤ R' := le_of_lt hR'_pos
+        calc ‖A x s - A x₀ s‖ * ‖Z x s‖
+            ≤ η_op * ‖Z x s‖ := mul_le_mul_of_nonneg_right hop_lt.le h_nn_Z
+          _ ≤ η_op * R' := mul_le_mul_of_nonneg_left hZ_lt h_η_op_nn
+      have h3 : η_op * R' ≤ η_target := by
+        rw [hη_op_def]
+        rw [div_mul_eq_mul_div, mul_comm]
+        rw [div_le_iff₀ (by linarith)]
+        have hR'_nn : 0 ≤ R' := le_of_lt hR'_pos
+        have h_η_t_nn : 0 ≤ η_target := le_of_lt hη_target_pos
+        have h_le : R' ≤ R' + 1 := by linarith
+        calc R' * η_target ≤ (R' + 1) * η_target :=
+              mul_le_mul_of_nonneg_right h_le h_η_t_nn
+          _ = η_target * (R' + 1) := by ring
+      linarith
+    rcases le_total h₀ t with hht | hth
+    · have hh₀_le_t : h₀ ≤ t := hht
+      have hZ₁_cont_ht : ContinuousOn (Z x₀) (Icc h₀ β) := by
+        intro s hs
+        exact (hZx₀_cont s ⟨le_trans hα_le_h₀ hs.1, hs.2⟩).mono
+          (fun u hu => ⟨le_trans hα_le_h₀ hu.1, hu.2⟩)
+      have hZ₂_cont_ht : ContinuousOn (Z x) (Icc h₀ β) := by
+        intro s hs
+        exact (hZx_cont s ⟨le_trans hα_le_h₀ hs.1, hs.2⟩).mono
+          (fun u hu => ⟨le_trans hα_le_h₀ hu.1, hu.2⟩)
+      have hZ₁_deriv_ht : ∀ s ∈ Icc h₀ β, HasDerivAt (Z x₀) (A x₀ s (Z x₀ s)) s :=
+        fun s hs => hZx₀_deriv_Icc s ⟨le_trans hα_le_h₀ hs.1, hs.2⟩
+      have hZ₂_deriv_ht : ∀ s ∈ Icc h₀ β, HasDerivAt (Z x) (A x s (Z x s)) s :=
+        fun s hs => hZx_deriv_Icc s ⟨le_trans hα_le_h₀ hs.1, hs.2⟩
+      have hAx₀_bd_ht : ∀ s ∈ Icc h₀ β, ‖A x₀ s‖ ≤ K :=
+        fun s hs => hAx₀_bd s ⟨le_trans hα_le_h₀ hs.1, hs.2⟩
+      have hdiff_bd_ht : ∀ s ∈ Icc h₀ β, ‖(A x s - A x₀ s) (Z x s)‖ ≤ η_target :=
+        fun s hs => hdiff_bd_full s ⟨le_trans hα_le_h₀ hs.1, hs.2⟩
+      have hres := linearODE_gronwall_forward (A₁ := A x₀) (A₂ := A x) (Z₁ := Z x₀) (Z₂ := Z x)
+        hK_nn hZ₁_cont_ht hZ₂_cont_ht hZ₁_deriv_ht hZ₂_deriv_ht
+        hAx₀_bd_ht hdiff_bd_ht t ⟨hh₀_le_t, ht.2⟩
+      have h_initial_eq : ‖Z x₀ h₀ - Z x h₀‖ = ‖Z₀ x - Z₀ x₀‖ := by
+        rw [hZ_initial x, hZ_initial x₀]
+        rw [← norm_neg]; congr 1; abel
+      rw [h_initial_eq] at hres
+      have h_lhs_eq : ‖Z x t - Z x₀ t‖ = ‖Z x₀ t - Z x t‖ := by
+        rw [← norm_neg]; congr 1; abel
+      rw [h_lhs_eq]
+      have h_abs : |t - h₀| = t - h₀ := abs_of_nonneg (by linarith)
+      rw [h_abs]
+      exact hres
+    · have ht_le_h₀ : t ≤ h₀ := hth
+      have hZ₁_cont_th : ContinuousOn (Z x₀) (Icc α h₀) := by
+        intro s hs
+        exact (hZx₀_cont s ⟨hs.1, le_trans hs.2 hh₀_le_β⟩).mono
+          (fun u hu => ⟨hu.1, le_trans hu.2 hh₀_le_β⟩)
+      have hZ₂_cont_th : ContinuousOn (Z x) (Icc α h₀) := by
+        intro s hs
+        exact (hZx_cont s ⟨hs.1, le_trans hs.2 hh₀_le_β⟩).mono
+          (fun u hu => ⟨hu.1, le_trans hu.2 hh₀_le_β⟩)
+      have hZ₁_deriv_th : ∀ s ∈ Icc α h₀, HasDerivAt (Z x₀) (A x₀ s (Z x₀ s)) s :=
+        fun s hs => hZx₀_deriv_Icc s ⟨hs.1, le_trans hs.2 hh₀_le_β⟩
+      have hZ₂_deriv_th : ∀ s ∈ Icc α h₀, HasDerivAt (Z x) (A x s (Z x s)) s :=
+        fun s hs => hZx_deriv_Icc s ⟨hs.1, le_trans hs.2 hh₀_le_β⟩
+      have hAx₀_bd_th : ∀ s ∈ Icc α h₀, ‖A x₀ s‖ ≤ K :=
+        fun s hs => hAx₀_bd s ⟨hs.1, le_trans hs.2 hh₀_le_β⟩
+      have hdiff_bd_th : ∀ s ∈ Icc α h₀, ‖(A x s - A x₀ s) (Z x s)‖ ≤ η_target :=
+        fun s hs => hdiff_bd_full s ⟨hs.1, le_trans hs.2 hh₀_le_β⟩
+      have hres := linearODE_gronwall_backward (A₁ := A x₀) (A₂ := A x) (Z₁ := Z x₀) (Z₂ := Z x)
+        hα_le_h₀ hK_nn hZ₁_cont_th hZ₂_cont_th hZ₁_deriv_th hZ₂_deriv_th
+        hAx₀_bd_th hdiff_bd_th t ⟨ht.1, ht_le_h₀⟩
+      have h_initial_eq : ‖Z x₀ h₀ - Z x h₀‖ = ‖Z₀ x - Z₀ x₀‖ := by
+        rw [hZ_initial x, hZ_initial x₀]
+        rw [← norm_neg]; congr 1; abel
+      rw [h_initial_eq] at hres
+      have h_lhs_eq : ‖Z x t - Z x₀ t‖ = ‖Z x₀ t - Z x t‖ := by
+        rw [← norm_neg]; congr 1; abel
+      rw [h_lhs_eq]
+      have h_abs : |t - h₀| = h₀ - t := by
+        rw [abs_of_nonpos (by linarith)]; ring
+      rw [h_abs]
+      exact hres
+  have hZx₀_cont_Ioo : ContinuousOn (Z x₀) (Ioo a b) := hZ_cont_t x₀ hx₀U
+  have hZx₀_cont_at : ContinuousAt (Z x₀) t₀ :=
+    (hZx₀_cont_Ioo t₀ ht₀).continuousAt (isOpen_Ioo.mem_nhds ht₀)
+  have hZx₀_tendsto : Tendsto (Z x₀) (𝓝 t₀) (𝓝 (Z x₀ t₀)) := hZx₀_cont_at
+  rw [Metric.tendsto_nhds] at hZx₀_tendsto
+  obtain ⟨δ_t, hδ_t_pos, hδ_t_bd⟩ :=
+    Metric.mem_nhds_iff.mp (hZx₀_tendsto (ε / 2) (by linarith))
+  obtain ⟨ρ_param, hρ_param_pos, hρ_param_sub⟩ :=
+    Metric.isOpen_iff.mp hWparam_open x₀ hx₀_Wparam
+  set δ_time : ℝ := min δ_t (min (β - t₀) (t₀ - α)) with hδ_time_def
+  have hδ_time_pos : 0 < δ_time := by
+    rw [hδ_time_def]
+    refine lt_min hδ_t_pos (lt_min ?_ ?_)
+    · linarith [lt_of_le_of_lt (le_max_left _ _) hmax_lt_β]
+    · linarith [lt_of_lt_of_le hα_lt_min (min_le_left _ _)]
+  set δ_final : ℝ := min ρ_param δ_time with hδ_final_def
+  have hδ_final_pos : 0 < δ_final :=
+    lt_min hρ_param_pos hδ_time_pos
+  use δ_final
+  refine ⟨hδ_final_pos, ?_⟩
+  intro p hp
+  obtain ⟨x, t⟩ := p
+  rw [Prod.dist_eq] at hp
+  have hdx : dist x x₀ < δ_final := lt_of_le_of_lt (le_max_left _ _) hp
+  have hdt : dist t t₀ < δ_final := lt_of_le_of_lt (le_max_right _ _) hp
+  have hx_param : x ∈ Wparam := hρ_param_sub
+    (Metric.mem_ball.mpr (lt_of_lt_of_le hdx (min_le_left _ _)))
+  have hdt_t : dist t t₀ < δ_t :=
+    lt_of_lt_of_le hdt (le_trans (min_le_right _ _) (min_le_left _ _))
+  have hdt_β : dist t t₀ < β - t₀ :=
+    lt_of_lt_of_le hdt (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_left _ _)))
+  have hdt_α : dist t t₀ < t₀ - α :=
+    lt_of_lt_of_le hdt (le_trans (min_le_right _ _)
+      (le_trans (min_le_right _ _) (min_le_right _ _)))
+  have ht_Icc : t ∈ Icc α β := by
+    rw [Real.dist_eq] at hdt_β hdt_α
+    refine ⟨?_, ?_⟩
+    · have := abs_lt.mp hdt_α
+      linarith [this.1]
+    · have := abs_lt.mp hdt_β
+      linarith [this.2]
+  have h_triangle : ‖Z x t - Z x₀ t₀‖ ≤ ‖Z x t - Z x₀ t‖ + ‖Z x₀ t - Z x₀ t₀‖ := by
+    have h_eq : Z x t - Z x₀ t₀ = (Z x t - Z x₀ t) + (Z x₀ t - Z x₀ t₀) := by abel
+    rw [h_eq]
+    exact norm_add_le _ _
+  have h_t_piece : ‖Z x₀ t - Z x₀ t₀‖ < ε / 2 := by
+    have hd := hδ_t_bd (Metric.mem_ball.mpr hdt_t)
+    simp only [Set.mem_ofPred_eq] at hd
+    rw [dist_eq_norm] at hd
+    exact hd
+  have hbd := hbd_diff x hx_param t ht_Icc
+  have h_initial_bd : ‖Z₀ x - Z₀ x₀‖ < δ_target := hWparam_diff_lt x hx_param
+  have h_t_h0_le_T : |t - h₀| ≤ T := by
+    rw [hT_def]
+    rcases le_total h₀ t with hht | hth
+    · rw [abs_of_nonneg (by linarith)]; linarith [ht_Icc.2, hh₀_mem_Icc.1]
+    · rw [abs_of_nonpos (by linarith)]; linarith [ht_Icc.1, hh₀_mem_Icc.2]
+  have h_t_h0_nn : 0 ≤ |t - h₀| := abs_nonneg _
+  have h_initial_nn : 0 ≤ ‖Z₀ x - Z₀ x₀‖ := norm_nonneg _
+  have h_eta_nn : 0 ≤ η_target := le_of_lt hη_target_pos
+  have h_gb_mono := gronwallBound_mono h_initial_nn h_eta_nn hK_nn h_t_h0_le_T
+  have hbd' : ‖Z x t - Z x₀ t‖ ≤ gronwallBound ‖Z₀ x - Z₀ x₀‖ K η_target T :=
+    le_trans hbd h_gb_mono
+  have h_param_piece : ‖Z x t - Z x₀ t‖ < ε / 2 := by
+    have h_gb_lt : gronwallBound ‖Z₀ x - Z₀ x₀‖ K η_target T < ε / 2 := by
+      have h_gb_mono_eps : gronwallBound ‖Z₀ x - Z₀ x₀‖ K η_target T ≤
+          gronwallBound δ_target K η_target T := by
+        simp only [gronwallBound_of_K_ne_0 hK_ne]
+        have h_exp_pos : 0 < Real.exp (K * T) := Real.exp_pos _
+        have h_initial_le : ‖Z₀ x - Z₀ x₀‖ ≤ δ_target := le_of_lt h_initial_bd
+        have h_mul_le : ‖Z₀ x - Z₀ x₀‖ * Real.exp (K * T) ≤ δ_target * Real.exp (K * T) :=
+          mul_le_mul_of_nonneg_right h_initial_le h_exp_pos.le
+        linarith
+      have h_inner_lt : gronwallBound δ_target K η_target T < ε / 2 := by
+        have h_pair_in_ball : (δ_target, η_target) ∈ Metric.ball ((0 : ℝ), (0 : ℝ)) ρ := by
+          rw [Metric.mem_ball, Prod.dist_eq]
+          have h1 : dist δ_target 0 < ρ := by
+            rw [Real.dist_0_eq_abs, abs_of_nonneg (le_of_lt hδ_target_pos)]
+            rw [hδ_target_def]; linarith
+          have h2 : dist η_target 0 < ρ := by
+            rw [Real.dist_0_eq_abs, abs_of_nonneg (le_of_lt hη_target_pos)]
+            rw [hη_target_def]; linarith
+          exact max_lt h1 h2
+        have hd := hρ_bd h_pair_in_ball
+        simp only [Set.mem_ofPred_eq] at hd
+        rw [Real.dist_0_eq_abs] at hd
+        exact lt_of_le_of_lt (le_abs_self _) hd
+      exact lt_of_le_of_lt h_gb_mono_eps h_inner_lt
+    exact lt_of_le_of_lt hbd' h_gb_lt
+  have h_dist_eq : dist (Z x t) (Z x₀ t₀) = ‖Z x t - Z x₀ t₀‖ := dist_eq_norm _ _
+  change dist (Z x t) (Z x₀ t₀) < ε
+  rw [h_dist_eq]
+  calc ‖Z x t - Z x₀ t₀‖
+      ≤ ‖Z x t - Z x₀ t‖ + ‖Z x₀ t - Z x₀ t₀‖ := h_triangle
+    _ < ε / 2 + ε / 2 := add_lt_add h_param_piece h_t_piece
+    _ = ε := by ring
+
+end JointContinuity
+
+end Flow
+end ODE
+end Analysis
+end DifferentialGeometry
+
+end
+end
+
+section
+
+noncomputable section
+
+open Set Function Filter Metric Asymptotics Real
+open scoped Topology NNReal ContDiff
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace ODE
+namespace Flow
+
+section Inhomogeneous
+
+variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
+
+noncomputable def inhomogAugmentedCoeff
+    (A : F → ℝ → (G →L[ℝ] G)) (b : F → ℝ → G) (x : F) (t : ℝ) :
+    (G × ℝ) →L[ℝ] (G × ℝ) :=
+  (((A x t).comp (ContinuousLinearMap.fst ℝ G ℝ)) +
+    ((ContinuousLinearMap.snd ℝ G ℝ).smulRight (b x t))).prod 0
+
+omit [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace G] in
+@[simp] lemma inhomogAugmentedCoeff_apply
+    (A : F → ℝ → (G →L[ℝ] G)) (b : F → ℝ → G) (x : F) (t : ℝ) (gc : G × ℝ) :
+    inhomogAugmentedCoeff A b x t gc = (A x t gc.1 + gc.2 • b x t, 0) := by
+  simp [inhomogAugmentedCoeff]
+
+omit [NormedSpace ℝ F] [CompleteSpace G] in
+private lemma inhomogAugmentedCoeff_continuousOn
+    {A : F → ℝ → (G →L[ℝ] G)} {b : F → ℝ → G}
+    {U : Set F} {a b' : ℝ}
+    (hA_cont : ContinuousOn (Function.uncurry A) (U ×ˢ Set.Ioo a b'))
+    (hb_cont : ContinuousOn (Function.uncurry b) (U ×ˢ Set.Ioo a b')) :
+    ContinuousOn (Function.uncurry (inhomogAugmentedCoeff A b))
+      (U ×ˢ Set.Ioo a b') := by
+  have h_first : ContinuousOn
+      (fun p : F × ℝ => (A p.1 p.2).comp (ContinuousLinearMap.fst ℝ G ℝ))
+      (U ×ˢ Set.Ioo a b') := by
+    exact hA_cont.clm_comp (continuousOn_const)
+  have h_second : ContinuousOn
+      (fun p : F × ℝ =>
+        (ContinuousLinearMap.snd ℝ G ℝ).smulRight (b p.1 p.2))
+      (U ×ˢ Set.Ioo a b') := by
+    have h_smul_cont :
+        Continuous (fun y : G => (ContinuousLinearMap.snd ℝ G ℝ).smulRight y) :=
+      (ContinuousLinearMap.smulRightL ℝ (G × ℝ) G
+        (ContinuousLinearMap.snd ℝ G ℝ)).continuous
+    exact h_smul_cont.comp_continuousOn hb_cont
+  have h_sum : ContinuousOn
+      (fun p : F × ℝ =>
+        ((A p.1 p.2).comp (ContinuousLinearMap.fst ℝ G ℝ)) +
+          ((ContinuousLinearMap.snd ℝ G ℝ).smulRight (b p.1 p.2)))
+      (U ×ˢ Set.Ioo a b') := h_first.add h_second
+  have h_prodL_cont :
+      Continuous (fun q : ((G × ℝ) →L[ℝ] G) × ((G × ℝ) →L[ℝ] ℝ) =>
+        q.1.prod q.2) :=
+    (ContinuousLinearMap.prodL (𝕜 := ℝ) (E := G × ℝ) (F := G) (G := ℝ)
+      ℝ).continuous
+  have h_pair : ContinuousOn
+      (fun p : F × ℝ =>
+        (((A p.1 p.2).comp (ContinuousLinearMap.fst ℝ G ℝ)) +
+          ((ContinuousLinearMap.snd ℝ G ℝ).smulRight (b p.1 p.2)),
+        (0 : (G × ℝ) →L[ℝ] ℝ)))
+      (U ×ˢ Set.Ioo a b') := h_sum.prodMk continuousOn_const
+  have hcomp : ContinuousOn
+      ((fun q : ((G × ℝ) →L[ℝ] G) × ((G × ℝ) →L[ℝ] ℝ) => q.1.prod q.2) ∘
+        (fun p : F × ℝ =>
+          (((A p.1 p.2).comp (ContinuousLinearMap.fst ℝ G ℝ)) +
+            ((ContinuousLinearMap.snd ℝ G ℝ).smulRight (b p.1 p.2)),
+          (0 : (G × ℝ) →L[ℝ] ℝ))))
+      (U ×ˢ Set.Ioo a b') :=
+    h_prodL_cont.comp_continuousOn h_pair
+  exact hcomp
+
+def HasInhomogLinearODESolution
+    (A : F → ℝ → (G →L[ℝ] G)) (b : F → ℝ → G)
+    (a b' h₀ : ℝ) (Z₀ : F → G) (x : F) : Prop :=
+  ∃ Z : ℝ → G, Z h₀ = Z₀ x ∧
+    ∀ t ∈ Set.Ioo a b', HasDerivAt Z (A x t (Z t) + b x t) t
+
+noncomputable def inhomogLinearODESolution
+    (A : F → ℝ → (G →L[ℝ] G)) (b : F → ℝ → G)
+    (a b' h₀ : ℝ) (Z₀ : F → G) : F → ℝ → G :=
+  fun x t =>
+    (linearODESolution (inhomogAugmentedCoeff A b) a b' h₀
+      (fun y => (Z₀ y, (1 : ℝ))) x t).1
+
+omit [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace G] in
+theorem inhomogLinearODESolution_initial
+    (A : F → ℝ → (G →L[ℝ] G)) (b : F → ℝ → G)
+    (a b' h₀ : ℝ) (Z₀ : F → G) (x : F) :
+    inhomogLinearODESolution A b a b' h₀ Z₀ x h₀ = Z₀ x := by
+  unfold inhomogLinearODESolution
+  rw [linearODESolution_initial]
+
+omit [NormedSpace ℝ F] in
+private theorem inhomogLinearODESolution_second_eq_one
+    {A : F → ℝ → (G →L[ℝ] G)} {b : F → ℝ → G}
+    {a b' h₀ : ℝ} {Z₀ : F → G}
+    (h₀_mem : h₀ ∈ Set.Ioo a b')
+    {U : Set F}
+    (hA_cont : ContinuousOn (Function.uncurry A) (U ×ˢ Set.Ioo a b'))
+    (hb_cont : ContinuousOn (Function.uncurry b) (U ×ˢ Set.Ioo a b'))
+    {x : F} (hx : x ∈ U) {t : ℝ} (ht : t ∈ Set.Ioo a b') :
+    (linearODESolution (inhomogAugmentedCoeff A b) a b' h₀
+        (fun y => (Z₀ y, (1 : ℝ))) x t).2 = 1 := by
+  set AHat : F → ℝ → (G × ℝ) →L[ℝ] (G × ℝ) := inhomogAugmentedCoeff A b with hAHat_def
+  set ZHat : ℝ → G × ℝ := fun s =>
+    linearODESolution AHat a b' h₀ (fun y => (Z₀ y, (1 : ℝ))) x s with hZHat_def
+  have hAHat_cont : ContinuousOn (Function.uncurry AHat) (U ×ˢ Set.Ioo a b') :=
+    inhomogAugmentedCoeff_continuousOn hA_cont hb_cont
+  have hZHat_deriv : ∀ s ∈ Set.Ioo a b',
+      HasDerivAt ZHat (AHat x s (ZHat s)) s :=
+    fun s hs => linearODESolution_hasDerivAt h₀_mem hAHat_cont hx hs
+  have hZHat_initial : ZHat h₀ = (Z₀ x, (1 : ℝ)) := linearODESolution_initial _ _ _ _ _ _
+  set w : ℝ → ℝ := fun s => (ZHat s).2 with hw_def
+  have hw_initial : w h₀ = 1 := by
+    change (ZHat h₀).2 = 1
+    rw [hZHat_initial]
+  have hw_deriv : ∀ s ∈ Set.Ioo a b', HasDerivAt w 0 s := by
+    intro s hs
+    have hd : HasDerivAt ZHat (AHat x s (ZHat s)) s := hZHat_deriv s hs
+    have h_snd_eq : (AHat x s (ZHat s)).2 = 0 := by
+      simp [hAHat_def, inhomogAugmentedCoeff_apply]
+    have h_fderiv_snd : HasFDerivAt (Prod.snd : G × ℝ → ℝ)
+        (ContinuousLinearMap.snd ℝ G ℝ) (ZHat s) := hasFDerivAt_snd
+    have h_comp := h_fderiv_snd.comp_hasDerivAt s hd
+    have h_eq_w : (Prod.snd : G × ℝ → ℝ) ∘ ZHat = w := rfl
+    rw [h_eq_w] at h_comp
+    have h_eq_val :
+        (ContinuousLinearMap.snd ℝ G ℝ) (AHat x s (ZHat s)) = (AHat x s (ZHat s)).2 := rfl
+    rw [h_eq_val, h_snd_eq] at h_comp
+    exact h_comp
+  have h_diff : DifferentiableOn ℝ w (Set.Ioo a b') := by
+    intro s hs
+    exact ((hw_deriv s hs).differentiableAt).differentiableWithinAt
+  have h_deriv_zero : Set.EqOn (deriv w) 0 (Set.Ioo a b') := by
+    intro s hs
+    have hd : HasDerivAt w 0 s := hw_deriv s hs
+    simp [hd.deriv]
+  have h_open : IsOpen (Set.Ioo a b' : Set ℝ) := isOpen_Ioo
+  have h_preconn : IsPreconnected (Set.Ioo a b' : Set ℝ) := isPreconnected_Ioo
+  have h_const := h_open.is_const_of_deriv_eq_zero h_preconn h_diff h_deriv_zero ht h₀_mem
+  change w t = 1
+  rw [h_const, hw_initial]
+
+omit [NormedSpace ℝ F] in
+theorem inhomogLinearODESolution_hasDerivAt
+    {A : F → ℝ → (G →L[ℝ] G)} {b : F → ℝ → G}
+    {a b' h₀ : ℝ} {Z₀ : F → G}
+    (h₀_mem : h₀ ∈ Set.Ioo a b')
+    {U : Set F}
+    (hA_cont : ContinuousOn (Function.uncurry A) (U ×ˢ Set.Ioo a b'))
+    (hb_cont : ContinuousOn (Function.uncurry b) (U ×ˢ Set.Ioo a b'))
+    {x : F} (hx : x ∈ U) {t : ℝ} (ht : t ∈ Set.Ioo a b') :
+    HasDerivAt (inhomogLinearODESolution A b a b' h₀ Z₀ x ·)
+      (A x t (inhomogLinearODESolution A b a b' h₀ Z₀ x t) + b x t) t := by
+  set AHat : F → ℝ → (G × ℝ) →L[ℝ] (G × ℝ) := inhomogAugmentedCoeff A b with hAHat_def
+  set ZHat : ℝ → G × ℝ := fun s =>
+    linearODESolution AHat a b' h₀ (fun y => (Z₀ y, (1 : ℝ))) x s with hZHat_def
+  have hAHat_cont : ContinuousOn (Function.uncurry AHat) (U ×ˢ Set.Ioo a b') :=
+    inhomogAugmentedCoeff_continuousOn hA_cont hb_cont
+  have hZHat_deriv : HasDerivAt ZHat (AHat x t (ZHat t)) t :=
+    linearODESolution_hasDerivAt h₀_mem hAHat_cont hx ht
+  have h_snd_one : (ZHat t).2 = 1 :=
+    inhomogLinearODESolution_second_eq_one
+      h₀_mem hA_cont hb_cont hx ht
+  have h_fst_eq : (AHat x t (ZHat t)).1 = A x t (ZHat t).1 + (ZHat t).2 • b x t := by
+    simp [hAHat_def, inhomogAugmentedCoeff_apply]
+  have h_fderiv_fst : HasFDerivAt (Prod.fst : G × ℝ → G)
+      (ContinuousLinearMap.fst ℝ G ℝ) (ZHat t) := hasFDerivAt_fst
+  have h_comp := h_fderiv_fst.comp_hasDerivAt t hZHat_deriv
+  have h_proj : (Prod.fst : G × ℝ → G) ∘ ZHat =
+      (inhomogLinearODESolution A b a b' h₀ Z₀ x ·) := by
+    funext s
+    rfl
+  rw [h_proj] at h_comp
+  have h_fst_val :
+      (ContinuousLinearMap.fst ℝ G ℝ) (AHat x t (ZHat t)) = (AHat x t (ZHat t)).1 := rfl
+  rw [h_fst_val, h_fst_eq, h_snd_one, one_smul] at h_comp
+  have h_ZHat_fst : (ZHat t).1 = inhomogLinearODESolution A b a b' h₀ Z₀ x t := rfl
+  rw [h_ZHat_fst] at h_comp
+  exact h_comp
+
+omit [NormedSpace ℝ F] in
+theorem inhomogLinearODESolution_continuousOn
+    {A : F → ℝ → (G →L[ℝ] G)} {b : F → ℝ → G}
+    {a b' h₀ : ℝ} {Z₀ : F → G}
+    (h₀_mem : h₀ ∈ Set.Ioo a b')
+    {U : Set F} (hU : IsOpen U)
+    (hA_cont : ContinuousOn (Function.uncurry A) (U ×ˢ Set.Ioo a b'))
+    (hb_cont : ContinuousOn (Function.uncurry b) (U ×ˢ Set.Ioo a b'))
+    (hZ₀_cont : ContinuousOn Z₀ U) :
+    ContinuousOn
+      (Function.uncurry (inhomogLinearODESolution A b a b' h₀ Z₀))
+      (U ×ˢ Set.Ioo a b') := by
+  set AHat : F → ℝ → (G × ℝ) →L[ℝ] (G × ℝ) := inhomogAugmentedCoeff A b with hAHat_def
+  have hAHat_cont : ContinuousOn (Function.uncurry AHat) (U ×ˢ Set.Ioo a b') :=
+    inhomogAugmentedCoeff_continuousOn hA_cont hb_cont
+  have hZHat₀_cont : ContinuousOn (fun y => (Z₀ y, (1 : ℝ))) U :=
+    hZ₀_cont.prodMk continuousOn_const
+  have h_aug_cont : ContinuousOn
+      (Function.uncurry
+        (linearODESolution AHat a b' h₀ (fun y => (Z₀ y, (1 : ℝ)))))
+      (U ×ˢ Set.Ioo a b') :=
+    linearODESolution_continuousOn h₀_mem hU hAHat_cont hZHat₀_cont
+  have h_eq : Function.uncurry (inhomogLinearODESolution A b a b' h₀ Z₀) =
+      Prod.fst ∘
+        Function.uncurry
+          (linearODESolution AHat a b' h₀ (fun y => (Z₀ y, (1 : ℝ)))) := by
+    funext p
+    rfl
+  rw [h_eq]
+  exact continuous_fst.comp_continuousOn h_aug_cont
+
+end Inhomogeneous
+
+end Flow
+end ODE
+end Analysis
+end DifferentialGeometry
+
+end
+end
 
 noncomputable section
 
@@ -96,26 +1069,10 @@ theorem variationalW_hasDerivAt
       (Function.uncurry (fun x t => variationalForcing A a b' h₀ Z₀ x v t))
       (U ×ˢ Set.Ioo a b') :=
     variationalForcing_continuousOn h₀_mem hU hA_cont hDA_cont hZ₀_cont v
-  have hderiv : HasDerivAt
-      (inhomogLinearODESolution A
-        (fun y t => variationalForcing A a b' h₀ Z₀ y v t) a b' h₀
-        (fun y => (fderiv ℝ Z₀ y) v) x ·)
-      (A x t (inhomogLinearODESolution A
-          (fun y t => variationalForcing A a b' h₀ Z₀ y v t) a b' h₀
-          (fun y => (fderiv ℝ Z₀ y) v) x t)
-        + variationalForcing A a b' h₀ Z₀ x v t) t :=
-    inhomogLinearODESolution_hasDerivAt h₀_mem hA_cont hb_cont hx ht
-  have hderiv' : HasDerivAt
-      (inhomogLinearODESolution A
-        (fun y t => variationalForcing A a b' h₀ Z₀ y v t) a b' h₀
-        (fun y => (fderiv ℝ Z₀ y) v) x ·)
-      (variationalForcing A a b' h₀ Z₀ x v t
-        + A x t (inhomogLinearODESolution A
-          (fun y t => variationalForcing A a b' h₀ Z₀ y v t) a b' h₀
-          (fun y => (fderiv ℝ Z₀ y) v) x t)) t := by
-    have := hderiv
-    rwa [add_comm] at this
-  exact hderiv'
+  have h := inhomogLinearODESolution_hasDerivAt (A := A)
+    (b := fun y t => variationalForcing A a b' h₀ Z₀ y v t)
+    (Z₀ := fun y => (fderiv ℝ Z₀ y) v) h₀_mem hA_cont hb_cont hx ht
+  simpa only [variationalSolution, variationalForcing, add_comm] using h
 
 theorem variationalW_continuousOn
     {A : F → ℝ → (G →L[ℝ] G)} {a b' h₀ : ℝ} {Z₀ : F → G}
@@ -400,6 +1357,106 @@ theorem variationalW_linear_in_v
   ⟨fun v₁ v₂ => variationalW_add_in_v h₀_mem hU hA_cont hDA_cont hZ₀_cont hx v₁ v₂ ht,
    fun c v => variationalW_smul_in_v h₀_mem hU hA_cont hDA_cont hZ₀_cont hx c v ht⟩
 
+omit [CompleteSpace G] in
+theorem norm_le_gronwallBound_on_Icc
+    {R R' : ℝ → G} {α β h₀ t r₀ K η : ℝ}
+    (hh₀_mem : h₀ ∈ Set.Icc α β) (ht_mem : t ∈ Set.Icc α β)
+    (hr₀_nn : 0 ≤ r₀) (hK_nn : 0 ≤ K) (hη_nn : 0 ≤ η)
+    (hR_cont : ContinuousOn R (Set.Icc α β))
+    (hR_deriv : ∀ s ∈ Set.Icc α β, HasDerivAt R (R' s) s)
+    (hR_initial : ‖R h₀‖ ≤ r₀)
+    (hR_bd : ∀ s ∈ Set.Icc α β, ‖R' s‖ ≤ K * ‖R s‖ + η) :
+    ‖R t‖ ≤ gronwallBound r₀ K η (β - α) := by
+  have h_α_le_h₀ : α ≤ h₀ := hh₀_mem.1
+  have h_h₀_le_β : h₀ ≤ β := hh₀_mem.2
+  rcases le_total h₀ t with hht | hth
+  · have ht_fwd : t ∈ Set.Icc h₀ β := ⟨hht, ht_mem.2⟩
+    have hIcc_fwd_sub : Set.Icc h₀ β ⊆ Set.Icc α β := fun s hs =>
+      ⟨le_trans h_α_le_h₀ hs.1, hs.2⟩
+    have hR_cont_fwd : ContinuousOn R (Set.Icc h₀ β) :=
+      hR_cont.mono hIcc_fwd_sub
+    have hR_deriv_within_right : ∀ s ∈ Set.Ico h₀ β,
+        HasDerivWithinAt R (R' s) (Set.Ici s) s := fun s hs =>
+      (hR_deriv s (hIcc_fwd_sub (Set.Ico_subset_Icc_self hs))).hasDerivWithinAt
+    have h_bound_fwd : ∀ s ∈ Set.Ico h₀ β,
+        ‖R' s‖ ≤ K * ‖R s‖ + η := fun s hs =>
+      hR_bd s (hIcc_fwd_sub (Set.Ico_subset_Icc_self hs))
+    have hgw := norm_le_gronwallBound_of_norm_deriv_right_le
+      hR_cont_fwd hR_deriv_within_right hR_initial h_bound_fwd t ht_fwd
+    have h_t_sub_le : t - h₀ ≤ β - α := by
+      linarith [ht_mem.2, h_α_le_h₀]
+    have h_mono :
+        gronwallBound r₀ K η (t - h₀) ≤
+          gronwallBound r₀ K η (β - α) :=
+      gronwallBound_mono hr₀_nn hη_nn hK_nn h_t_sub_le
+    exact hgw.trans h_mono
+  · have ht_bwd : t ∈ Set.Icc α h₀ := ⟨ht_mem.1, hth⟩
+    have hIcc_bwd_sub : Set.Icc α h₀ ⊆ Set.Icc α β := fun s hs =>
+      ⟨hs.1, le_trans hs.2 h_h₀_le_β⟩
+    let Rb : ℝ → G := fun s => R (2 * h₀ - s)
+    have h_h₀_le_2h₀_t : h₀ ≤ 2 * h₀ - t := by linarith
+    have h_dom_swap :
+        ∀ s ∈ Set.Icc h₀ (2 * h₀ - t), 2 * h₀ - s ∈ Set.Icc α h₀ := by
+      intro s hs
+      refine ⟨?_, ?_⟩ <;> linarith [hs.1, hs.2, ht_bwd.1]
+    have hRb_cont : ContinuousOn Rb (Set.Icc h₀ (2 * h₀ - t)) := by
+      apply ContinuousOn.comp (hR_cont.mono hIcc_bwd_sub)
+        (s := Set.Icc h₀ (2 * h₀ - t)) (t := Set.Icc α h₀)
+        (f := fun s => 2 * h₀ - s)
+      · exact (continuous_const.sub continuous_id).continuousOn
+      · exact h_dom_swap
+    have hRb_deriv : ∀ s ∈ Set.Icc h₀ (2 * h₀ - t),
+        HasDerivAt Rb (-(R' (2 * h₀ - s))) s := by
+      intro s hs
+      have hd := hR_deriv (2 * h₀ - s)
+        (hIcc_bwd_sub (h_dom_swap s hs))
+      have hchain : HasDerivAt (fun r : ℝ => 2 * h₀ - r) (-1 : ℝ) s := by
+        refine (((hasDerivAt_const s (2 * h₀)).sub (hasDerivAt_id s)).congr_of_eventuallyEq
+          ?_).congr_deriv ?_
+        · exact Filter.Eventually.of_forall fun r => by
+            change 2 * h₀ - r = 2 * h₀ - r
+            rfl
+        · norm_num
+      have hd' := hd.scomp s hchain
+      rw [show ((-1 : ℝ) • R' (2 * h₀ - s) : G) =
+        -(R' (2 * h₀ - s)) by exact neg_one_smul ℝ _] at hd'
+      exact hd'
+    have hRb_deriv_within_right : ∀ s ∈ Set.Ico h₀ (2 * h₀ - t),
+        HasDerivWithinAt Rb (-(R' (2 * h₀ - s))) (Set.Ici s) s :=
+      fun s hs => (hRb_deriv s (Set.Ico_subset_Icc_self hs)).hasDerivWithinAt
+    have hRb_initial : Rb h₀ = R h₀ := by
+      change R (2 * h₀ - h₀) = R h₀
+      congr 1
+      ring
+    have hRb_initial_bd : ‖Rb h₀‖ ≤ r₀ := by
+      rw [hRb_initial]
+      exact hR_initial
+    have hRb_bd : ∀ s ∈ Set.Ico h₀ (2 * h₀ - t),
+        ‖-(R' (2 * h₀ - s))‖ ≤ K * ‖Rb s‖ + η := by
+      intro s hs
+      have hin : 2 * h₀ - s ∈ Set.Icc α β :=
+        hIcc_bwd_sub (h_dom_swap s (Set.Ico_subset_Icc_self hs))
+      have hbound := hR_bd (2 * h₀ - s) hin
+      rw [norm_neg]
+      exact hbound
+    have hgw_bwd := norm_le_gronwallBound_of_norm_deriv_right_le
+      hRb_cont hRb_deriv_within_right hRb_initial_bd hRb_bd (2 * h₀ - t)
+      (right_mem_Icc.mpr h_h₀_le_2h₀_t)
+    have hRb_t : Rb (2 * h₀ - t) = R t := by
+      change R (2 * h₀ - (2 * h₀ - t)) = R t
+      congr 1
+      ring
+    rw [hRb_t] at hgw_bwd
+    have h_time : 2 * h₀ - t - h₀ = h₀ - t := by ring
+    rw [h_time] at hgw_bwd
+    have h_h₀_sub_t_le : h₀ - t ≤ β - α := by
+      linarith [ht_bwd.1, h_h₀_le_β]
+    have h_mono :
+        gronwallBound r₀ K η (h₀ - t) ≤
+          gronwallBound r₀ K η (β - α) :=
+      gronwallBound_mono hr₀_nn hη_nn hK_nn h_h₀_sub_t_le
+    exact hgw_bwd.trans h_mono
+
 private theorem variationalW_norm_bound_on_Icc
     {A : F → ℝ → (G →L[ℝ] G)} {a b' h₀ : ℝ} {Z₀ : F → G}
     (h₀_mem : h₀ ∈ Set.Ioo a b')
@@ -410,7 +1467,7 @@ private theorem variationalW_norm_bound_on_Icc
       (U ×ˢ Set.Ioo a b'))
     (hZ₀_cont : ContinuousOn Z₀ U)
     {x : F} (hx : x ∈ U)
-    {α β : ℝ} (_hαβ : α ≤ β) (hα_lt : a < α) (hβ_lt : β < b')
+    {α β : ℝ} (hα_lt : a < α) (hβ_lt : β < b')
     (hh₀_mem : h₀ ∈ Set.Icc α β)
     (M P Q R : ℝ) (hM_nn : 0 ≤ M) (hP_nn : 0 ≤ P) (hQ_nn : 0 ≤ Q) (hR_nn : 0 ≤ R)
     (hA_bd : ∀ s ∈ Set.Icc α β, ‖A x s‖ ≤ M)
@@ -457,12 +1514,6 @@ private theorem variationalW_norm_bound_on_Icc
             * ‖linearODESolution A a b' h₀ Z₀ x s‖ := h3
       _ ≤ (P * ‖v‖) * Q := h4
       _ = P * Q * ‖v‖ := by ring
-  have h_h₀_le_β : h₀ ≤ β := hh₀_mem.2
-  have h_α_le_h₀ : α ≤ h₀ := hh₀_mem.1
-  have hIcc_fwd_sub : Set.Icc h₀ β ⊆ Set.Icc α β := fun s hs =>
-    ⟨le_trans h_α_le_h₀ hs.1, hs.2⟩
-  have hIcc_bwd_sub : Set.Icc α h₀ ⊆ Set.Icc α β := fun s hs =>
-    ⟨hs.1, le_trans hs.2 h_h₀_le_β⟩
   have hW'_bound : ∀ s ∈ Set.Icc α β,
       ‖(fderiv ℝ (fun y => A y s) x) v (linearODESolution A a b' h₀ Z₀ x s)
         + A x s (W s)‖ ≤ M * ‖W s‖ + P * Q * ‖v‖ := by
@@ -483,7 +1534,6 @@ private theorem variationalW_norm_bound_on_Icc
     calc ‖(fderiv ℝ Z₀ x) v‖
         ≤ ‖fderiv ℝ Z₀ x‖ * ‖v‖ := (fderiv ℝ Z₀ x).le_opNorm v
       _ ≤ R * ‖v‖ := mul_le_mul_of_nonneg_right hZ₀'_bd (norm_nonneg _)
-  have hv_nn : 0 ≤ ‖v‖ := norm_nonneg _
   have hPQ_nn : 0 ≤ P * Q := mul_nonneg hP_nn hQ_nn
   have h_gb_scale : ∀ y : ℝ,
       gronwallBound (R * ‖v‖) M (P * Q * ‖v‖) y
@@ -494,117 +1544,13 @@ private theorem variationalW_norm_bound_on_Icc
       ring
     · simp only [gronwallBound_of_K_ne_0 hM_eq]
       field_simp
-  have h_gb_mono : ∀ y₁ y₂ : ℝ, y₁ ≤ y₂ →
-      gronwallBound R M (P * Q) y₁ ≤ gronwallBound R M (P * Q) y₂ :=
-    fun y₁ y₂ hy => gronwallBound_mono hR_nn hPQ_nn hM_nn hy
-  rcases le_total h₀ t with hh₀t | hth₀
-  · have ht' : t ∈ Set.Icc h₀ β := ⟨hh₀t, ht.2⟩
-    have hW_cont_fwd : ContinuousOn W (Set.Icc h₀ β) := hW_cont.mono hIcc_fwd_sub
-    have hW_deriv_right : ∀ s ∈ Set.Ico h₀ β, HasDerivWithinAt W
-        ((fderiv ℝ (fun y => A y s) x) v (linearODESolution A a b' h₀ Z₀ x s)
-          + A x s (W s)) (Set.Ici s) s := fun s hs =>
-      (hW_deriv s (hIcc_fwd_sub (Set.Ico_subset_Icc_self hs))).hasDerivWithinAt
-    have hbound_fwd : ∀ s ∈ Set.Ico h₀ β,
-        ‖(fderiv ℝ (fun y => A y s) x) v (linearODESolution A a b' h₀ Z₀ x s)
-          + A x s (W s)‖ ≤ M * ‖W s‖ + P * Q * ‖v‖ := fun s hs =>
-      hW'_bound s (hIcc_fwd_sub (Set.Ico_subset_Icc_self hs))
-    have hgw := norm_le_gronwallBound_of_norm_deriv_right_le
-      hW_cont_fwd hW_deriv_right hW_initial_bd hbound_fwd t ht'
-    rw [h_gb_scale (t - h₀)] at hgw
-    have h_t_sub_le : t - h₀ ≤ β - α := by linarith [ht.2, h_α_le_h₀]
-    have h_step : gronwallBound R M (P * Q) (t - h₀) ≤ gronwallBound R M (P * Q) (β - α) :=
-      h_gb_mono _ _ h_t_sub_le
-    calc ‖W t‖
-        ≤ gronwallBound R M (P * Q) (t - h₀) * ‖v‖ := hgw
-      _ ≤ gronwallBound R M (P * Q) (β - α) * ‖v‖ :=
-          mul_le_mul_of_nonneg_right h_step hv_nn
-  · have ht' : t ∈ Set.Icc α h₀ := ⟨ht.1, hth₀⟩
-    set Wb : ℝ → G := fun s => W (2 * h₀ - s) with hWb_def
-    have h_h₀_le_2h₀mt : h₀ ≤ 2 * h₀ - t := by linarith
-    have h_dom_swap : ∀ s ∈ Set.Icc h₀ (2 * h₀ - t), 2 * h₀ - s ∈ Set.Icc α h₀ := by
-      intro s hs
-      refine ⟨?_, ?_⟩
-      · linarith [hs.2, ht'.1]
-      · linarith [hs.1]
-    have hWb_cont : ContinuousOn Wb (Set.Icc h₀ (2 * h₀ - t)) := by
-      apply ContinuousOn.comp (hW_cont.mono hIcc_bwd_sub) (s := Set.Icc h₀ (2 * h₀ - t))
-        (t := Set.Icc α h₀) (f := fun s => 2 * h₀ - s)
-      · exact (continuous_const.sub continuous_id).continuousOn
-      · exact h_dom_swap
-    have hWb_deriv : ∀ s ∈ Set.Icc h₀ (2 * h₀ - t),
-        HasDerivAt Wb (-((fderiv ℝ (fun y => A y (2 * h₀ - s)) x) v
-              (linearODESolution A a b' h₀ Z₀ x (2 * h₀ - s))
-            + A x (2 * h₀ - s) (W (2 * h₀ - s)))) s := by
-      intro s hs
-      have hd : HasDerivAt W
-          ((fderiv ℝ (fun y => A y (2 * h₀ - s)) x) v
-            (linearODESolution A a b' h₀ Z₀ x (2 * h₀ - s))
-          + A x (2 * h₀ - s) (W (2 * h₀ - s))) (2 * h₀ - s) :=
-        hW_deriv (2 * h₀ - s) (hIcc_bwd_sub (h_dom_swap s hs))
-      have h_chain : HasDerivAt (fun r : ℝ => 2 * h₀ - r) (-1 : ℝ) s := by
-        refine (((hasDerivAt_const s (2 * h₀)).sub (hasDerivAt_id s)).congr_of_eventuallyEq
-          ?_).congr_deriv ?_
-        · exact Filter.Eventually.of_forall fun r => by
-            change 2 * h₀ - r = 2 * h₀ - r
-            rfl
-        · norm_num
-      have hd' := hd.scomp s h_chain
-      have h_eq_smul :
-          (-1 : ℝ) • ((fderiv ℝ (fun y => A y (2 * h₀ - s)) x) v
-              (linearODESolution A a b' h₀ Z₀ x (2 * h₀ - s))
-            + A x (2 * h₀ - s) (W (2 * h₀ - s)))
-          = -((fderiv ℝ (fun y => A y (2 * h₀ - s)) x) v
-              (linearODESolution A a b' h₀ Z₀ x (2 * h₀ - s))
-            + A x (2 * h₀ - s) (W (2 * h₀ - s))) :=
-        neg_one_smul ℝ _
-      rw [h_eq_smul] at hd'
-      exact hd'
-    have hWb_initial : Wb h₀ = W h₀ := by
-      change W (2 * h₀ - h₀) = W h₀
-      have : 2 * h₀ - h₀ = h₀ := by ring
-      rw [this]
-    have hWb'_bound : ∀ s ∈ Set.Icc h₀ (2 * h₀ - t),
-        ‖-((fderiv ℝ (fun y => A y (2 * h₀ - s)) x) v
-              (linearODESolution A a b' h₀ Z₀ x (2 * h₀ - s))
-            + A x (2 * h₀ - s) (W (2 * h₀ - s)))‖
-          ≤ M * ‖Wb s‖ + P * Q * ‖v‖ := by
-      intro s hs
-      have h_in : 2 * h₀ - s ∈ Set.Icc α β := hIcc_bwd_sub (h_dom_swap s hs)
-      have h := hW'_bound (2 * h₀ - s) h_in
-      have hWbs_eq : Wb s = W (2 * h₀ - s) := rfl
-      rw [norm_neg, hWbs_eq]
-      exact h
-    have hWb_initial_bd : ‖Wb h₀‖ ≤ R * ‖v‖ := by
-      rw [hWb_initial]; exact hW_initial_bd
-    have hWb_deriv_right : ∀ s ∈ Set.Ico h₀ (2 * h₀ - t),
-        HasDerivWithinAt Wb (-((fderiv ℝ (fun y => A y (2 * h₀ - s)) x) v
-            (linearODESolution A a b' h₀ Z₀ x (2 * h₀ - s))
-          + A x (2 * h₀ - s) (W (2 * h₀ - s)))) (Set.Ici s) s := fun s hs =>
-      (hWb_deriv s (Set.Ico_subset_Icc_self hs)).hasDerivWithinAt
-    have hbound_bwd : ∀ s ∈ Set.Ico h₀ (2 * h₀ - t),
-        ‖-((fderiv ℝ (fun y => A y (2 * h₀ - s)) x) v
-              (linearODESolution A a b' h₀ Z₀ x (2 * h₀ - s))
-            + A x (2 * h₀ - s) (W (2 * h₀ - s)))‖
-          ≤ M * ‖Wb s‖ + P * Q * ‖v‖ := fun s hs =>
-      hWb'_bound s (Set.Ico_subset_Icc_self hs)
-    have hgw_bwd := norm_le_gronwallBound_of_norm_deriv_right_le
-      hWb_cont hWb_deriv_right hWb_initial_bd hbound_bwd
-      (2 * h₀ - t) (right_mem_Icc.mpr h_h₀_le_2h₀mt)
-    have hWb_t : Wb (2 * h₀ - t) = W t := by
-      change W (2 * h₀ - (2 * h₀ - t)) = W t
-      have : 2 * h₀ - (2 * h₀ - t) = t := by ring
-      rw [this]
-    rw [hWb_t] at hgw_bwd
-    have h_time : 2 * h₀ - t - h₀ = h₀ - t := by ring
-    rw [h_time] at hgw_bwd
-    rw [h_gb_scale (h₀ - t)] at hgw_bwd
-    have h_h₀mt_le : h₀ - t ≤ β - α := by linarith [ht.1, h_h₀_le_β]
-    have h_step : gronwallBound R M (P * Q) (h₀ - t) ≤ gronwallBound R M (P * Q) (β - α) :=
-      h_gb_mono _ _ h_h₀mt_le
-    calc ‖W t‖
-        ≤ gronwallBound R M (P * Q) (h₀ - t) * ‖v‖ := hgw_bwd
-      _ ≤ gronwallBound R M (P * Q) (β - α) * ‖v‖ :=
-          mul_le_mul_of_nonneg_right h_step hv_nn
+  have h := norm_le_gronwallBound_on_Icc (R := W)
+    (R' := fun s => (fderiv ℝ (fun y => A y s) x) v
+      (linearODESolution A a b' h₀ Z₀ x s) + A x s (W s))
+    hh₀_mem ht (mul_nonneg hR_nn (norm_nonneg _)) hM_nn
+    (mul_nonneg hPQ_nn (norm_nonneg _)) hW_cont hW_deriv hW_initial_bd hW'_bound
+  rw [h_gb_scale (β - α)] at h
+  exact h
 
 noncomputable def variationalWClm
     {A : F → ℝ → (G →L[ℝ] G)} {a b' : ℝ}
@@ -708,7 +1654,7 @@ noncomputable def variationalWClm
       have hRv_nn : 0 ≤ Rv := norm_nonneg _
       refine ⟨gronwallBound Rv Mv (Pv * Qv) (β - α), fun v => ?_⟩
       have h := variationalW_norm_bound_on_Icc h₀_mem hU hA_cont hDA_cont hZ₀_cont
-        hx hα_le_β ha_lt_α hβ_lt_b' hh₀_mem Mv Pv Qv Rv hMv_nn hPv_nn hQv_nn hRv_nn
+        hx ha_lt_α hβ_lt_b' hh₀_mem Mv Pv Qv Rv hMv_nn hPv_nn hQv_nn hRv_nn
         hMv_bd hPv_bd hQv_bd le_rfl v t h_t_Icc
       simpa using h)
 
@@ -744,168 +1690,70 @@ theorem linearODESolution_dist_le
     ‖linearODESolution A a b' h₀ Z₀ x₁ t - linearODESolution A a b' h₀ Z₀ x₂ t‖
       ≤ gronwallBound ‖Z₀ x₁ - Z₀ x₂‖ K η |t - h₀| := by
   set Z : F → ℝ → G := linearODESolution A a b' h₀ Z₀ with hZ_def
-  have hZ_deriv₁ : ∀ s ∈ Set.Ioo a b', HasDerivAt (Z x₁) (A x₁ s (Z x₁ s)) s :=
-    fun s hs => linearODESolution_hasDerivAt h₀_mem hA_cont hx₁ hs
-  have hZ_deriv₂ : ∀ s ∈ Set.Ioo a b', HasDerivAt (Z x₂) (A x₂ s (Z x₂ s)) s :=
-    fun s hs => linearODESolution_hasDerivAt h₀_mem hA_cont hx₂ hs
-  have hZ_initial₁ : Z x₁ h₀ = Z₀ x₁ := linearODESolution_initial A a b' h₀ Z₀ x₁
-  have hZ_initial₂ : Z x₂ h₀ = Z₀ x₂ := linearODESolution_initial A a b' h₀ Z₀ x₂
   have hIcc_sub_Ioo : Set.Icc α β ⊆ Set.Ioo a b' := fun s hs =>
     ⟨lt_of_lt_of_le hα_lt hs.1, lt_of_le_of_lt hs.2 hβ_lt⟩
-  have hZ_cont₁ : ContinuousOn (Z x₁) (Set.Icc α β) := fun s hs =>
-    ((hZ_deriv₁ s (hIcc_sub_Ioo hs)).continuousAt).continuousWithinAt
-  have hZ_cont₂ : ContinuousOn (Z x₂) (Set.Icc α β) := fun s hs =>
-    ((hZ_deriv₂ s (hIcc_sub_Ioo hs)).continuousAt).continuousWithinAt
-  have hα_le_h₀ : α ≤ h₀ := hh₀_mem.1
-  have hh₀_le_β : h₀ ≤ β := hh₀_mem.2
-  rcases le_total h₀ t with hht | hth
-  · have hIcc_fwd_sub : Set.Icc h₀ β ⊆ Set.Icc α β := fun s hs =>
-      ⟨le_trans hα_le_h₀ hs.1, hs.2⟩
-    have hZ₁_cont_fwd : ContinuousOn (Z x₁) (Set.Icc h₀ β) := hZ_cont₁.mono hIcc_fwd_sub
-    have hZ₂_cont_fwd : ContinuousOn (Z x₂) (Set.Icc h₀ β) := hZ_cont₂.mono hIcc_fwd_sub
-    have hZ₁_deriv_fwd : ∀ s ∈ Set.Icc h₀ β, HasDerivAt (Z x₁) (A x₁ s (Z x₁ s)) s :=
-      fun s hs => hZ_deriv₁ s (hIcc_sub_Ioo (hIcc_fwd_sub hs))
-    have hZ₂_deriv_fwd : ∀ s ∈ Set.Icc h₀ β, HasDerivAt (Z x₂) (A x₂ s (Z x₂ s)) s :=
-      fun s hs => hZ_deriv₂ s (hIcc_sub_Ioo (hIcc_fwd_sub hs))
-    have hA₁_bd_fwd : ∀ s ∈ Set.Icc h₀ β, ‖A x₁ s‖ ≤ K := fun s hs =>
-      hA₁_bd s (hIcc_fwd_sub hs)
-    have hdiff_bd_fwd : ∀ s ∈ Set.Icc h₀ β,
-        ‖(A x₂ s - A x₁ s) (Z x₂ s)‖ ≤ η := fun s hs =>
-      hdiff_bd s (hIcc_fwd_sub hs)
-    have hres := linearODE_gronwall_forward (A₁ := A x₁) (A₂ := A x₂)
-      (Z₁ := Z x₁) (Z₂ := Z x₂) (h₀ := h₀) (β := β) (K := K) (η := η)
-      hK_nn hZ₁_cont_fwd hZ₂_cont_fwd hZ₁_deriv_fwd hZ₂_deriv_fwd
-      hA₁_bd_fwd hdiff_bd_fwd t ⟨hht, ht.2⟩
-    have h_initial_eq : ‖Z x₁ h₀ - Z x₂ h₀‖ = ‖Z₀ x₁ - Z₀ x₂‖ := by
-      rw [hZ_initial₁, hZ_initial₂]
-    rw [h_initial_eq] at hres
-    have h_abs : |t - h₀| = t - h₀ := abs_of_nonneg (by linarith)
-    rw [h_abs]
-    exact hres
-  · have hIcc_bwd_sub : Set.Icc α h₀ ⊆ Set.Icc α β := fun s hs =>
-      ⟨hs.1, le_trans hs.2 hh₀_le_β⟩
-    have hZ₁_cont_bwd : ContinuousOn (Z x₁) (Set.Icc α h₀) := hZ_cont₁.mono hIcc_bwd_sub
-    have hZ₂_cont_bwd : ContinuousOn (Z x₂) (Set.Icc α h₀) := hZ_cont₂.mono hIcc_bwd_sub
-    have hZ₁_deriv_bwd : ∀ s ∈ Set.Icc α h₀, HasDerivAt (Z x₁) (A x₁ s (Z x₁ s)) s :=
-      fun s hs => hZ_deriv₁ s (hIcc_sub_Ioo (hIcc_bwd_sub hs))
-    have hZ₂_deriv_bwd : ∀ s ∈ Set.Icc α h₀, HasDerivAt (Z x₂) (A x₂ s (Z x₂ s)) s :=
-      fun s hs => hZ_deriv₂ s (hIcc_sub_Ioo (hIcc_bwd_sub hs))
-    have hA₁_bd_bwd : ∀ s ∈ Set.Icc α h₀, ‖A x₁ s‖ ≤ K := fun s hs =>
-      hA₁_bd s (hIcc_bwd_sub hs)
-    have hdiff_bd_bwd : ∀ s ∈ Set.Icc α h₀,
-        ‖(A x₂ s - A x₁ s) (Z x₂ s)‖ ≤ η := fun s hs =>
-      hdiff_bd s (hIcc_bwd_sub hs)
-    have hres := linearODE_gronwall_backward (A₁ := A x₁) (A₂ := A x₂)
-      (Z₁ := Z x₁) (Z₂ := Z x₂) (α := α) (h₀ := h₀) (K := K) (η := η)
-      hα_le_h₀ hK_nn hZ₁_cont_bwd hZ₂_cont_bwd hZ₁_deriv_bwd hZ₂_deriv_bwd
-      hA₁_bd_bwd hdiff_bd_bwd t ⟨ht.1, hth⟩
-    have h_initial_eq : ‖Z x₁ h₀ - Z x₂ h₀‖ = ‖Z₀ x₁ - Z₀ x₂‖ := by
-      rw [hZ_initial₁, hZ_initial₂]
-    rw [h_initial_eq] at hres
-    have h_abs : |t - h₀| = h₀ - t := by
-      rw [abs_of_nonpos (by linarith)]; ring
-    rw [h_abs]
-    exact hres
-
-omit [CompleteSpace G] in
-theorem norm_le_gronwallBound_on_Icc
-    {R R' : ℝ → G} {α β h₀ t r₀ K η : ℝ}
-    (hh₀_mem : h₀ ∈ Set.Icc α β) (ht_mem : t ∈ Set.Icc α β)
-    (hr₀_nn : 0 ≤ r₀) (hK_nn : 0 ≤ K) (hη_nn : 0 ≤ η)
-    (hR_cont : ContinuousOn R (Set.Icc α β))
-    (hR_deriv : ∀ s ∈ Set.Icc α β, HasDerivAt R (R' s) s)
-    (hR_initial : ‖R h₀‖ ≤ r₀)
-    (hR_bd : ∀ s ∈ Set.Icc α β, ‖R' s‖ ≤ K * ‖R s‖ + η) :
-    ‖R t‖ ≤ gronwallBound r₀ K η (β - α) := by
-  have h_α_le_h₀ : α ≤ h₀ := hh₀_mem.1
-  have h_h₀_le_β : h₀ ≤ β := hh₀_mem.2
-  rcases le_total h₀ t with hht | hth
-  · have ht_fwd : t ∈ Set.Icc h₀ β := ⟨hht, ht_mem.2⟩
-    have hIcc_fwd_sub : Set.Icc h₀ β ⊆ Set.Icc α β := fun s hs =>
-      ⟨le_trans h_α_le_h₀ hs.1, hs.2⟩
-    have hR_cont_fwd : ContinuousOn R (Set.Icc h₀ β) :=
-      hR_cont.mono hIcc_fwd_sub
-    have hR_deriv_within_right : ∀ s ∈ Set.Ico h₀ β,
-        HasDerivWithinAt R (R' s) (Set.Ici s) s := fun s hs =>
-      (hR_deriv s (hIcc_fwd_sub (Set.Ico_subset_Icc_self hs))).hasDerivWithinAt
-    have h_bound_fwd : ∀ s ∈ Set.Ico h₀ β,
-        ‖R' s‖ ≤ K * ‖R s‖ + η := fun s hs =>
-      hR_bd s (hIcc_fwd_sub (Set.Ico_subset_Icc_self hs))
-    have hgw := norm_le_gronwallBound_of_norm_deriv_right_le
-      hR_cont_fwd hR_deriv_within_right hR_initial h_bound_fwd t ht_fwd
-    have h_t_sub_le : t - h₀ ≤ β - α := by
-      linarith [ht_mem.2, h_α_le_h₀]
-    have h_mono :
-        gronwallBound r₀ K η (t - h₀) ≤
-          gronwallBound r₀ K η (β - α) :=
-      gronwallBound_mono hr₀_nn hη_nn hK_nn h_t_sub_le
-    exact hgw.trans h_mono
-  · have ht_bwd : t ∈ Set.Icc α h₀ := ⟨ht_mem.1, hth⟩
-    have hIcc_bwd_sub : Set.Icc α h₀ ⊆ Set.Icc α β := fun s hs =>
-      ⟨hs.1, le_trans hs.2 h_h₀_le_β⟩
-    let Rb : ℝ → G := fun s => R (2 * h₀ - s)
-    have h_h₀_le_2h₀_t : h₀ ≤ 2 * h₀ - t := by linarith
-    have h_dom_swap :
-        ∀ s ∈ Set.Icc h₀ (2 * h₀ - t), 2 * h₀ - s ∈ Set.Icc α h₀ := by
-      intro s hs
-      refine ⟨?_, ?_⟩ <;> linarith [hs.1, hs.2, ht_bwd.1]
-    have hRb_cont : ContinuousOn Rb (Set.Icc h₀ (2 * h₀ - t)) := by
-      apply ContinuousOn.comp (hR_cont.mono hIcc_bwd_sub)
-        (s := Set.Icc h₀ (2 * h₀ - t)) (t := Set.Icc α h₀)
-        (f := fun s => 2 * h₀ - s)
-      · exact (continuous_const.sub continuous_id).continuousOn
-      · exact h_dom_swap
-    have hRb_deriv : ∀ s ∈ Set.Icc h₀ (2 * h₀ - t),
-        HasDerivAt Rb (-(R' (2 * h₀ - s))) s := by
-      intro s hs
-      have hd := hR_deriv (2 * h₀ - s)
-        (hIcc_bwd_sub (h_dom_swap s hs))
-      have hchain : HasDerivAt (fun r : ℝ => 2 * h₀ - r) (-1 : ℝ) s := by
-        refine (((hasDerivAt_const s (2 * h₀)).sub (hasDerivAt_id s)).congr_of_eventuallyEq
-          ?_).congr_deriv ?_
-        · exact Filter.Eventually.of_forall fun r => by
-            change 2 * h₀ - r = 2 * h₀ - r
-            rfl
-        · norm_num
-      have hd' := hd.scomp s hchain
-      rw [show ((-1 : ℝ) • R' (2 * h₀ - s) : G) =
-        -(R' (2 * h₀ - s)) by exact neg_one_smul ℝ _] at hd'
-      exact hd'
-    have hRb_deriv_within_right : ∀ s ∈ Set.Ico h₀ (2 * h₀ - t),
-        HasDerivWithinAt Rb (-(R' (2 * h₀ - s))) (Set.Ici s) s :=
-      fun s hs => (hRb_deriv s (Set.Ico_subset_Icc_self hs)).hasDerivWithinAt
-    have hRb_initial : Rb h₀ = R h₀ := by
-      change R (2 * h₀ - h₀) = R h₀
-      congr 1
+  have hZ_deriv₁ : ∀ s ∈ Set.Icc α β, HasDerivAt (Z x₁) (A x₁ s (Z x₁ s)) s :=
+    fun s hs => linearODESolution_hasDerivAt h₀_mem hA_cont hx₁ (hIcc_sub_Ioo hs)
+  have hZ_deriv₂ : ∀ s ∈ Set.Icc α β, HasDerivAt (Z x₂) (A x₂ s (Z x₂ s)) s :=
+    fun s hs => linearODESolution_hasDerivAt h₀_mem hA_cont hx₂ (hIcc_sub_Ioo hs)
+  set R : ℝ → G := fun s => Z x₁ s - Z x₂ s with hR_def
+  have hR_deriv : ∀ s ∈ Set.Icc α β,
+      HasDerivAt R (A x₁ s (R s) + (A x₁ s - A x₂ s) (Z x₂ s)) s := by
+    intro s hs
+    have hsub := (hZ_deriv₁ s hs).sub (hZ_deriv₂ s hs)
+    have h_eq : A x₁ s (Z x₁ s) - A x₂ s (Z x₂ s)
+        = A x₁ s (R s) + (A x₁ s - A x₂ s) (Z x₂ s) := by
+      simp only [hR_def, ContinuousLinearMap.map_sub, sub_apply]
+      abel
+    rw [h_eq] at hsub
+    exact hsub
+  have hR_cont : ContinuousOn R (Set.Icc α β) := fun s hs =>
+    ((hR_deriv s hs).continuousAt).continuousWithinAt
+  have hη_nn : 0 ≤ η := (norm_nonneg _).trans (hdiff_bd h₀ hh₀_mem)
+  have hR_bd : ∀ s ∈ Set.Icc α β,
+      ‖A x₁ s (R s) + (A x₁ s - A x₂ s) (Z x₂ s)‖ ≤ K * ‖R s‖ + η := by
+    intro s hs
+    have h1 : ‖A x₁ s (R s)‖ ≤ K * ‖R s‖ := by
+      have hle : ‖A x₁ s (R s)‖ ≤ ‖A x₁ s‖ * ‖R s‖ := (A x₁ s).le_opNorm _
+      exact hle.trans (mul_le_mul_of_nonneg_right (hA₁_bd s hs) (norm_nonneg _))
+    have h2 : ‖(A x₁ s - A x₂ s) (Z x₂ s)‖ ≤ η := by
+      have h := hdiff_bd s hs
+      have hneg : A x₁ s - A x₂ s = -(A x₂ s - A x₁ s) := by abel
+      rw [hneg, neg_apply, norm_neg]
+      exact h
+    calc
+      ‖A x₁ s (R s) + (A x₁ s - A x₂ s) (Z x₂ s)‖
+          ≤ ‖A x₁ s (R s)‖ + ‖(A x₁ s - A x₂ s) (Z x₂ s)‖ := norm_add_le _ _
+      _ ≤ K * ‖R s‖ + η := add_le_add h1 h2
+  have hR_initial : ‖R h₀‖ ≤ ‖Z₀ x₁ - Z₀ x₂‖ := by
+    change ‖linearODESolution A a b' h₀ Z₀ x₁ h₀ -
+      linearODESolution A a b' h₀ Z₀ x₂ h₀‖ ≤ ‖Z₀ x₁ - Z₀ x₂‖
+    rw [linearODESolution_initial A a b' h₀ Z₀ x₁,
+      linearODESolution_initial A a b' h₀ Z₀ x₂]
+  set α' := min h₀ t with hα'_def
+  set β' := max h₀ t with hβ'_def
+  have hα'_le : α ≤ α' := le_min hh₀_mem.1 ht.1
+  have hβ'_le : β' ≤ β := max_le hh₀_mem.2 ht.2
+  have hsub' : Set.Icc α' β' ⊆ Set.Icc α β := fun s hs =>
+    ⟨le_trans hα'_le hs.1, le_trans hs.2 hβ'_le⟩
+  have hh₀_mem' : h₀ ∈ Set.Icc α' β' :=
+    ⟨min_le_left _ _, le_max_left _ _⟩
+  have ht_mem' : t ∈ Set.Icc α' β' :=
+    ⟨min_le_right _ _, le_max_right _ _⟩
+  have h := norm_le_gronwallBound_on_Icc (R := R)
+    (R' := fun s => A x₁ s (R s) + (A x₁ s - A x₂ s) (Z x₂ s))
+    hh₀_mem' ht_mem' (norm_nonneg _) hK_nn hη_nn
+    (hR_cont.mono hsub') (fun s hs => hR_deriv s (hsub' hs)) hR_initial
+    (fun s hs => hR_bd s (hsub' hs))
+  have hlen : β' - α' = |t - h₀| := by
+    rcases le_total h₀ t with hle | hle
+    · rw [hβ'_def, hα'_def, max_eq_right hle, min_eq_left hle,
+        abs_of_nonneg (by linarith)]
+    · rw [hβ'_def, hα'_def, max_eq_left hle, min_eq_right hle,
+        abs_of_nonpos (by linarith)]
       ring
-    have hRb_initial_bd : ‖Rb h₀‖ ≤ r₀ := by
-      rw [hRb_initial]
-      exact hR_initial
-    have hRb_bd : ∀ s ∈ Set.Ico h₀ (2 * h₀ - t),
-        ‖-(R' (2 * h₀ - s))‖ ≤ K * ‖Rb s‖ + η := by
-      intro s hs
-      have hin : 2 * h₀ - s ∈ Set.Icc α β :=
-        hIcc_bwd_sub (h_dom_swap s (Set.Ico_subset_Icc_self hs))
-      have hbound := hR_bd (2 * h₀ - s) hin
-      rw [norm_neg]
-      exact hbound
-    have hgw_bwd := norm_le_gronwallBound_of_norm_deriv_right_le
-      hRb_cont hRb_deriv_within_right hRb_initial_bd hRb_bd (2 * h₀ - t)
-      (right_mem_Icc.mpr h_h₀_le_2h₀_t)
-    have hRb_t : Rb (2 * h₀ - t) = R t := by
-      change R (2 * h₀ - (2 * h₀ - t)) = R t
-      congr 1
-      ring
-    rw [hRb_t] at hgw_bwd
-    have h_time : 2 * h₀ - t - h₀ = h₀ - t := by ring
-    rw [h_time] at hgw_bwd
-    have h_h₀_sub_t_le : h₀ - t ≤ β - α := by
-      linarith [ht_bwd.1, h_h₀_le_β]
-    have h_mono :
-        gronwallBound r₀ K η (h₀ - t) ≤
-          gronwallBound r₀ K η (β - α) :=
-      gronwallBound_mono hr₀_nn hη_nn hK_nn h_h₀_sub_t_le
-    exact hgw_bwd.trans h_mono
+  rw [hlen] at h
+  exact h
 
 theorem linearODESolution_local_lipschitz_on_Icc
     {A : F → ℝ → (G →L[ℝ] G)} {Z₀ : F → G}
@@ -990,40 +1838,48 @@ theorem linearODESolution_local_lipschitz_on_Icc
               ‖linearODESolution A a b' h₀ Z₀ (x + h) s'‖ := h1
       _ ≤ (P * ‖h‖) * Q := h2
       _ = P * Q * ‖h‖ := by ring
-  have hgw := linearODESolution_dist_le (A := A) (Z₀ := Z₀)
-    h₀_mem hA_cont hx hxh_U ha_lt_α hβ_lt_b' hh₀_mem
-    hM_nn hAx_bd h_force hs
-  have h_initial_bd : ‖Z₀ x - Z₀ (x + h)‖ ≤ L * ‖h‖ := by
-    rw [show Z₀ x - Z₀ (x + h) = -(Z₀ (x + h) - Z₀ x) by abel, norm_neg]
+  set Z : F → ℝ → G := linearODESolution A a b' h₀ Z₀ with hZ_def
+  set R : ℝ → G := fun s' => Z (x + h) s' - Z x s' with hR_def
+  have hR_deriv : ∀ s' ∈ Set.Icc α β,
+      HasDerivAt R (A x s' (R s') + (A (x + h) s' - A x s') (Z (x + h) s')) s' := by
+    intro s' hs'
+    have h1 := linearODESolution_hasDerivAt (Z₀ := Z₀) h₀_mem hA_cont hxh_U
+      (show s' ∈ Set.Ioo a b' from
+        ⟨lt_of_lt_of_le ha_lt_α hs'.1, lt_of_le_of_lt hs'.2 hβ_lt_b'⟩)
+    have h2 := linearODESolution_hasDerivAt (Z₀ := Z₀) h₀_mem hA_cont hx (hIcc_sub hs')
+    have hsub := h1.sub h2
+    have h_eq : A (x + h) s' (Z (x + h) s') - A x s' (Z x s')
+        = A x s' (R s') + (A (x + h) s' - A x s') (Z (x + h) s') := by
+      simp only [hR_def, ContinuousLinearMap.map_sub, sub_apply]
+      abel
+    rw [h_eq] at hsub
+    exact hsub
+  have hR_cont : ContinuousOn R (Set.Icc α β) := fun s' hs' =>
+    ((hR_deriv s' hs').continuousAt).continuousWithinAt
+  have hR_bd : ∀ s' ∈ Set.Icc α β,
+      ‖A x s' (R s') + (A (x + h) s' - A x s') (Z (x + h) s')‖
+        ≤ M * ‖R s'‖ + P * Q * ‖h‖ := by
+    intro s' hs'
+    have h1 : ‖A x s' (R s')‖ ≤ M * ‖R s'‖ := by
+      have hle : ‖A x s' (R s')‖ ≤ ‖A x s'‖ * ‖R s'‖ := (A x s').le_opNorm _
+      exact hle.trans (mul_le_mul_of_nonneg_right (hAx_bd s' hs') (norm_nonneg _))
+    have h2 := h_force s' hs'
+    calc
+      ‖A x s' (R s') + (A (x + h) s' - A x s') (Z (x + h) s')‖
+          ≤ ‖A x s' (R s')‖ + ‖(A (x + h) s' - A x s') (Z (x + h) s')‖ := norm_add_le _ _
+      _ ≤ M * ‖R s'‖ + P * Q * ‖h‖ := add_le_add h1 h2
+  have hR_initial : ‖R h₀‖ ≤ L * ‖h‖ := by
+    change ‖linearODESolution A a b' h₀ Z₀ (x + h) h₀ -
+      linearODESolution A a b' h₀ Z₀ x h₀‖ ≤ L * ‖h‖
+    rw [linearODESolution_initial A a b' h₀ Z₀ (x + h),
+      linearODESolution_initial A a b' h₀ Z₀ x]
     exact hZ₀_lip
-  have h_abs_le : |s - h₀| ≤ β - α := by
-    rcases le_total h₀ s with hle | hle
-    · rw [abs_of_nonneg (by linarith)]
-      linarith [hh₀_mem.1, hs.2]
-    · rw [abs_of_nonpos (by linarith)]
-      linarith [hs.1, hh₀_mem.2]
-  rw [show linearODESolution A a b' h₀ Z₀ x s -
-      linearODESolution A a b' h₀ Z₀ (x + h) s =
-      -(linearODESolution A a b' h₀ Z₀ (x + h) s -
-        linearODESolution A a b' h₀ Z₀ x s) by abel, norm_neg] at hgw
-  have h_gb_mono_δ :
-      gronwallBound ‖Z₀ x - Z₀ (x + h)‖ M (P * Q * ‖h‖) |s - h₀| ≤
-        gronwallBound (L * ‖h‖) M (P * Q * ‖h‖) |s - h₀| := by
-    by_cases hMeq : M = 0
-    · simp only [gronwallBound_K0, hMeq]
-      linarith
-    · simp only [gronwallBound_of_K_ne_0 hMeq]
-      have hexp_nn : 0 ≤ Real.exp (M * |s - h₀|) := (Real.exp_pos _).le
-      have hmul : ‖Z₀ x - Z₀ (x + h)‖ * Real.exp (M * |s - h₀|) ≤
-          (L * ‖h‖) * Real.exp (M * |s - h₀|) :=
-        mul_le_mul_of_nonneg_right h_initial_bd hexp_nn
-      linarith
-  have h_gb_mono_x :
-      gronwallBound (L * ‖h‖) M (P * Q * ‖h‖) |s - h₀| ≤
-        gronwallBound (L * ‖h‖) M (P * Q * ‖h‖) (β - α) :=
-    gronwallBound_mono (mul_nonneg hL_nn (norm_nonneg _))
-      (mul_nonneg (mul_nonneg hP_nn hQ_nn) (norm_nonneg _))
-      hM_nn h_abs_le
+  have hη_nn : 0 ≤ P * Q * ‖h‖ :=
+    mul_nonneg (mul_nonneg hP_nn hQ_nn) (norm_nonneg _)
+  have hgw := norm_le_gronwallBound_on_Icc (R := R)
+    (R' := fun s' => A x s' (R s') + (A (x + h) s' - A x s') (Z (x + h) s'))
+    hh₀_mem hs (mul_nonneg hL_nn (norm_nonneg _)) hM_nn hη_nn
+    hR_cont hR_deriv hR_initial hR_bd
   have h_gb_scale :
       gronwallBound (L * ‖h‖) M (P * Q * ‖h‖) (β - α) =
         ‖h‖ * gronwallBound L M (P * Q) (β - α) := by
@@ -1036,10 +1892,8 @@ theorem linearODESolution_local_lipschitz_on_Icc
   calc
     ‖linearODESolution A a b' h₀ Z₀ (x + h) s -
         linearODESolution A a b' h₀ Z₀ x s‖
-        ≤ gronwallBound ‖Z₀ x - Z₀ (x + h)‖ M
-            (P * Q * ‖h‖) |s - h₀| := hgw
-    _ ≤ gronwallBound (L * ‖h‖) M (P * Q * ‖h‖) |s - h₀| := h_gb_mono_δ
-    _ ≤ gronwallBound (L * ‖h‖) M (P * Q * ‖h‖) (β - α) := h_gb_mono_x
+        = ‖R s‖ := by rw [hR_def]
+    _ ≤ gronwallBound (L * ‖h‖) M (P * Q * ‖h‖) (β - α) := hgw
     _ = ‖h‖ * gronwallBound L M (P * Q) (β - α) := h_gb_scale
     _ = gronwallBound L M (P * Q) (β - α) * ‖h‖ := mul_comm _ _
 
@@ -1070,11 +1924,12 @@ theorem linearODESolution_hasFDerivAt_param
   have hmin_le_h₀ : min t h₀ ≤ h₀ := min_le_right _ _
   have ht_le_max : t ≤ max t h₀ := le_max_left _ _
   have hh₀_le_max : h₀ ≤ max t h₀ := le_max_right _ _
-  have hα_lt_min : α < min t h₀ := by rw [hα_def]; linarith
-  have ha_lt_α : a < α := by rw [hα_def]; linarith
-  have hmax_lt_β : max t h₀ < β := by rw [hβ_def]; linarith
-  have hβ_lt_b' : β < b' := by rw [hβ_def]; linarith
-  have hα_le_β : α ≤ β := by linarith
+  have hα_lt_min : α < min t h₀ := by rw [hα_def]; linarith only [hmin_lt_a]
+  have ha_lt_α : a < α := by rw [hα_def]; linarith only [hmin_lt_a]
+  have hmax_lt_β : max t h₀ < β := by rw [hβ_def]; linarith only [hmax_lt_b']
+  have hβ_lt_b' : β < b' := by rw [hβ_def]; linarith only [hmax_lt_b']
+  have hα_le_β : α ≤ β :=
+    (hα_lt_min.le.trans hmin_le_t).trans (ht_le_max.trans hmax_lt_β.le)
   have hh₀_mem_Icc : h₀ ∈ Set.Icc α β :=
     ⟨le_of_lt (lt_of_lt_of_le hα_lt_min hmin_le_h₀),
      le_of_lt (lt_of_le_of_lt hh₀_le_max hmax_lt_β)⟩
@@ -1088,8 +1943,8 @@ theorem linearODESolution_hasFDerivAt_param
   obtain ⟨ε_open, hε_open_pos, hball_sub⟩ :=
     Metric.mem_nhds_iff.mp (hU.mem_nhds hx)
   set δ₀ : ℝ := ε_open / 2 with hδ₀_def
-  have hδ₀_pos : 0 < δ₀ := by positivity
-  have hδ₀_lt : δ₀ < ε_open := by rw [hδ₀_def]; linarith
+  have hδ₀_pos : 0 < δ₀ := div_pos hε_open_pos (by norm_num)
+  have hδ₀_lt : δ₀ < ε_open := by rw [hδ₀_def]; linarith only [hε_open_pos]
   have hclosedBall_sub : Metric.closedBall x δ₀ ⊆ U := fun y hy =>
     hball_sub (Metric.closedBall_subset_ball hδ₀_lt hy)
   have hclosedBall_compact : IsCompact (Metric.closedBall x δ₀) :=
@@ -1150,13 +2005,14 @@ theorem linearODESolution_hasFDerivAt_param
   have hZ₀x_bd : ‖fderiv ℝ Z₀ x‖ ≤ L := hL_bd' x hx_ball
   set C_stab : ℝ := gronwallBound L M (P * Q) (β - α) with hC_stab_def
   have hPQ_nn : 0 ≤ P * Q := mul_nonneg hP_nn hQ_nn
-  have hβα_nn : 0 ≤ β - α := by linarith
+  have hβα_nn : 0 ≤ β - α := sub_nonneg.mpr hα_le_β
   have hC_stab_nn : 0 ≤ C_stab := by
     rw [hC_stab_def]
     have h0 : gronwallBound L M (P * Q) 0 = L := gronwallBound_x0 _ _ _
     have hmono : gronwallBound L M (P * Q) 0 ≤ gronwallBound L M (P * Q) (β - α) :=
       gronwallBound_mono hL_nn hPQ_nn hM_nn hβα_nn
-    linarith
+    rw [h0] at hmono
+    exact hL_nn.trans hmono
   have h_stab : ∀ h : F, ‖h‖ ≤ δ₀ → ∀ s ∈ Set.Icc α β,
       ‖Z (x + h) s - Z x s‖ ≤ C_stab * ‖h‖ := by
     simpa only [hZ_def, hC_stab_def] using
@@ -1245,17 +2101,17 @@ theorem linearODESolution_hasFDerivAt_param
       have hET_val : E_T = (Real.exp (M * (β - α)) - 1) / M := by
         rw [hET_def, ite_eq_right hMeq]
       rw [hEδ_val, hET_val, gronwallBound_of_K_ne_0 hMeq]
-      field_simp
+      ring
   have hET_nn : 0 ≤ E_T := by
     by_cases hMeq : M = 0
     · have : E_T = β - α := by rw [hET_def, ite_eq_left hMeq]
-      rw [this]; linarith
+      rw [this]; exact hβα_nn
     · have : E_T = (Real.exp (M * (β - α)) - 1) / M := by
         rw [hET_def, ite_eq_right hMeq]
       rw [this]
       have hexp_ge : 1 ≤ Real.exp (M * (β - α)) :=
         Real.one_le_exp (mul_nonneg hM_nn hβα_nn)
-      have : 0 ≤ Real.exp (M * (β - α)) - 1 := by linarith
+      have : 0 ≤ Real.exp (M * (β - α)) - 1 := sub_nonneg.mpr hexp_ge
       exact div_nonneg this hM_nn
   have hEδ_pos : 0 < E_δ := by
     by_cases hMeq : M = 0
@@ -1266,11 +2122,11 @@ theorem linearODESolution_hasFDerivAt_param
   have hEδ_nn : 0 ≤ E_δ := hEδ_pos.le
   set c₁ : ℝ := c / (2 * E_δ) with hc₁_def
   have hc₁_pos : 0 < c₁ := by
-    rw [hc₁_def]; positivity
+    exact div_pos hc (mul_pos (by norm_num) hEδ_pos)
   set c₂ : ℝ := c / (2 * (E_T + 1)) with hc₂_def
-  have hET_inc : 0 < E_T + 1 := by linarith
+  have hET_inc : 0 < E_T + 1 := add_pos_of_nonneg_of_pos hET_nn zero_lt_one
   have hc₂_pos : 0 < c₂ := by
-    rw [hc₂_def]; positivity
+    exact div_pos hc (mul_pos (by norm_num) hET_inc)
   have hEδ_ne : E_δ ≠ 0 := ne_of_gt hEδ_pos
   have hET_inc_ne : (E_T + 1 : ℝ) ≠ 0 := ne_of_gt hET_inc
   have h_bound_compose : c₁ * E_δ + c₂ * E_T ≤ c := by
@@ -1281,16 +2137,16 @@ theorem linearODESolution_hasFDerivAt_param
       rw [this]; ring
     have h2 : c₂ * E_T ≤ c / 2 := by
       rw [hc₂_def]
-      have hET_le : E_T ≤ E_T + 1 := by linarith
+      have hET_le : E_T ≤ E_T + 1 := le_add_of_nonneg_right zero_le_one
       have hstep : c / (2 * (E_T + 1)) * E_T ≤ c / (2 * (E_T + 1)) * (E_T + 1) :=
-        mul_le_mul_of_nonneg_left hET_le (by positivity)
+        mul_le_mul_of_nonneg_left hET_le hc₂_pos.le
       have hfinal : c / (2 * (E_T + 1)) * (E_T + 1) = c / 2 := by
         rw [div_mul_eq_mul_div, mul_div_assoc]
         have : (E_T + 1) / (2 * (E_T + 1)) = 1 / 2 := by
           rw [div_eq_iff (by positivity)]; ring
         rw [this]; ring
-      linarith
-    linarith
+      exact hstep.trans hfinal.le
+    linarith only [h1, h2]
   have hZ₀_at : HasFDerivAt Z₀ (fderiv ℝ Z₀ x) x := hZ₀_diff x hx
   have hZ₀_lit : (fun h : F => Z₀ (x + h) - Z₀ x - (fderiv ℝ Z₀ x) h) =o[𝓝 0]
       (fun h : F => h) :=
@@ -1299,14 +2155,14 @@ theorem linearODESolution_hasFDerivAt_param
       ‖Z₀ (x + h) - Z₀ x - (fderiv ℝ Z₀ x) h‖ ≤ c₁ * ‖h‖ :=
     (Asymptotics.isLittleO_iff.mp hZ₀_lit) hc₁_pos
   set ε₁ : ℝ := c₂ / (2 * (Q + 1)) with hε₁_def
-  have hQ_inc : 0 < Q + 1 := by linarith
-  have hε₁_pos : 0 < ε₁ := by rw [hε₁_def]; positivity
+  have hQ_inc : 0 < Q + 1 := add_pos_of_nonneg_of_pos hQ_nn zero_lt_one
+  have hε₁_pos : 0 < ε₁ := div_pos hc₂_pos (mul_pos (by norm_num) hQ_inc)
   obtain ⟨δ_tay, hδ_tay_pos, hδ_tay_le_δ₀, h_tay_bd⟩ := h_taylor ε₁ hε₁_pos
   set δ_pcs : ℝ := c₂ / (2 * (P * C_stab + 1)) with hδ_pcs_def
   have hPCS_inc : 0 < P * C_stab + 1 := by
     have : 0 ≤ P * C_stab := mul_nonneg hP_nn hC_stab_nn
-    linarith
-  have hδ_pcs_pos : 0 < δ_pcs := by rw [hδ_pcs_def]; positivity
+    exact add_pos_of_nonneg_of_pos this zero_lt_one
+  have hδ_pcs_pos : 0 < δ_pcs := div_pos hc₂_pos (mul_pos (by norm_num) hPCS_inc)
   set δ_force : ℝ := min δ_tay δ_pcs with hδ_force_def
   have hδ_force_pos : 0 < δ_force :=
     lt_min hδ_tay_pos hδ_pcs_pos
@@ -1317,14 +2173,14 @@ theorem linearODESolution_hasFDerivAt_param
     intro h hh_le
     have h1 : ε₁ * Q ≤ c₂ / 2 := by
       rw [hε₁_def]
-      have hQ_le : Q ≤ Q + 1 := by linarith
+      have hQ_le : Q ≤ Q + 1 := le_add_of_nonneg_right zero_le_one
       have hQ1_pos : (0 : ℝ) < Q + 1 := hQ_inc
       have hstep : c₂ / (2 * (Q + 1)) * Q ≤ c₂ / (2 * (Q + 1)) * (Q + 1) :=
-        mul_le_mul_of_nonneg_left hQ_le (by positivity)
+        mul_le_mul_of_nonneg_left hQ_le hε₁_pos.le
       have hfinal : c₂ / (2 * (Q + 1)) * (Q + 1) = c₂ / 2 := by
         rw [div_mul_eq_mul_div, mul_div_assoc]
         field_simp
-      linarith
+      exact hstep.trans hfinal.le
     have h2 : P * C_stab * ‖h‖ ≤ c₂ / 2 := by
       have hh_le_δ_pcs : ‖h‖ ≤ δ_pcs := le_trans hh_le hδ_force_le_δ_pcs
       have hpcs_nn : 0 ≤ P * C_stab := mul_nonneg hP_nn hC_stab_nn
@@ -1332,18 +2188,18 @@ theorem linearODESolution_hasFDerivAt_param
         mul_le_mul_of_nonneg_left hh_le_δ_pcs hpcs_nn
       have h_step2 : P * C_stab * δ_pcs ≤ c₂ / 2 := by
         rw [hδ_pcs_def]
-        have hPCS_le : P * C_stab ≤ P * C_stab + 1 := by linarith
+        have hPCS_le : P * C_stab ≤ P * C_stab + 1 := le_add_of_nonneg_right zero_le_one
         have hPCS_pos : (0 : ℝ) < P * C_stab + 1 := hPCS_inc
         have hPCS_ne : (P * C_stab + 1 : ℝ) ≠ 0 := ne_of_gt hPCS_inc
         have hstep1 : P * C_stab * (c₂ / (2 * (P * C_stab + 1)))
             ≤ (P * C_stab + 1) * (c₂ / (2 * (P * C_stab + 1))) :=
-          mul_le_mul_of_nonneg_right hPCS_le (by positivity)
+          mul_le_mul_of_nonneg_right hPCS_le hδ_pcs_pos.le
         have hfinal : (P * C_stab + 1) * (c₂ / (2 * (P * C_stab + 1))) = c₂ / 2 := by
           rw [mul_div_assoc']
           field_simp
-        linarith
-      linarith
-    linarith
+        exact hstep1.trans hfinal.le
+      exact this.trans h_step2
+    linarith only [h1, h2]
   rw [Metric.eventually_nhds_iff]
   rw [Metric.eventually_nhds_iff] at hZ₀_bd_event
   obtain ⟨δ_initial, hδ_initial_pos, hδ_initial_bd⟩ := hZ₀_bd_event
@@ -1417,7 +2273,7 @@ theorem linearODESolution_hasFDerivAt_param
       change ‖diffA (Z (x + h) s)‖ ≤ _
       have hop : ‖diffA (Z (x + h) s)‖ ≤ ‖diffA‖ * ‖Z (x + h) s‖ := diffA.le_opNorm _
       have hbd : ‖diffA‖ * ‖Z (x + h) s‖ ≤ (ε₁ * ‖h‖) * Q :=
-        mul_le_mul h_tay hZxh_bd (norm_nonneg _) (by positivity)
+        mul_le_mul h_tay hZxh_bd (norm_nonneg _) (mul_nonneg hε₁_pos.le (norm_nonneg _))
       calc ‖diffA (Z (x + h) s)‖
           ≤ ‖diffA‖ * ‖Z (x + h) s‖ := hop
         _ ≤ (ε₁ * ‖h‖) * Q := hbd
@@ -1446,7 +2302,7 @@ theorem linearODESolution_hasFDerivAt_param
     have h1 : 0 ≤ ε₁ * Q := mul_nonneg hε₁_pos.le hQ_nn
     have h2 : 0 ≤ P * C_stab * ‖h‖ :=
       mul_nonneg (mul_nonneg hP_nn hC_stab_nn) (norm_nonneg _)
-    linarith
+    exact add_nonneg h1 h2
   have hε_total_le_c₂ : ε_total ≤ c₂ := h_force_total h hh_le_force
   have hR_deriv_norm_bd : ∀ s ∈ Set.Icc α β,
       ‖Rderiv s‖ ≤ M * ‖R s‖ + ε_total * ‖h‖ := by
@@ -1455,13 +2311,13 @@ theorem linearODESolution_hasFDerivAt_param
       have h1 : ‖A x s (R s)‖ ≤ ‖A x s‖ * ‖R s‖ := (A x s).le_opNorm _
       have h2 : ‖A x s‖ * ‖R s‖ ≤ M * ‖R s‖ :=
         mul_le_mul_of_nonneg_right (hAx_bd s hs) (norm_nonneg _)
-      linarith
+      exact h1.trans h2
     have hFB : ‖Force s‖ ≤ ε_total * ‖h‖ := h_force_bd s hs
     have hR_val : Rderiv s = A x s (R s) + Force s := rfl
     rw [hR_val]
     calc ‖A x s (R s) + Force s‖
         ≤ ‖A x s (R s)‖ + ‖Force s‖ := norm_add_le _ _
-      _ ≤ M * ‖R s‖ + ε_total * ‖h‖ := by linarith
+      _ ≤ M * ‖R s‖ + ε_total * ‖h‖ := add_le_add hAR hFB
   have hR_cont : ContinuousOn R (Set.Icc α β) := fun s hs =>
     ((hR_deriv s (hIcc_sub hs)).continuousAt).continuousWithinAt
   have hRt_bd :

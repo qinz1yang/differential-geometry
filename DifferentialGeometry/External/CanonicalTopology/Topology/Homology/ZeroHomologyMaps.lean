@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroChainClasses
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroChainClasses
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
+
+@[expose] public section
 
 /-! # Actual H0 maps depend only on the original path components -/
 

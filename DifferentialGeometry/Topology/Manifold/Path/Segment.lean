@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.Path.Reparametrization
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import DifferentialGeometry.Topology.Manifold.Path.Reparametrization
+
+public section
 
 noncomputable section
 

@@ -1,10 +1,99 @@
-import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapDerivative
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeTest
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeTest
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+
+@[expose] public section
+
+section
+
+open Filter Set
+open scoped Topology
+
+namespace ContinuousLinearMap
+
+variable {X Y S : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+
+theorem norm_sub_le_of_hasDerivAt_of_denseRange
+    {e : S → X} (he : DenseRange e) {A B : ℝ → X →L[ℝ] Y}
+    {J : Set ℝ} (hJ : Convex ℝ J) {C : ℝ} (hC : 0 ≤ C)
+    (hd : ∀ t ∈ J, ∀ v, HasDerivAt (fun s => A s (e v)) (B t (e v)) t)
+    (hb : ∀ t ∈ J, ‖B t‖ ≤ C) {s t : ℝ} (hs : s ∈ J) (ht : t ∈ J) :
+    ‖A t - A s‖ ≤ C * ‖t - s‖ := by
+  apply opNorm_le_bound _ (mul_nonneg hC (norm_nonneg _))
+  intro x
+  refine he.induction_on x
+    (isClosed_le (A t - A s).continuous.norm (continuous_const.mul continuous_norm)) ?_
+  intro v
+  have hd' (r : ℝ) (hr : r ∈ J) := (hd r hr v).hasDerivWithinAt (s := J)
+  have hb' (r : ℝ) (hr : r ∈ J) : ‖B r (e v)‖ ≤ C * ‖e v‖ :=
+    (B r).le_opNorm (e v) |>.trans (mul_le_mul_of_nonneg_right (hb r hr) (norm_nonneg _))
+  have h := hJ.norm_image_sub_le_of_norm_hasDerivWithin_le hd' hb' hs ht
+  simpa only [sub_apply, mul_right_comm] using h
+
+theorem hasDerivAt_of_hasDerivAt_apply_of_denseRange
+    {e : S → X} (he : DenseRange e) {A B : ℝ → X →L[ℝ] Y} {t : ℝ}
+    (hB : ContinuousAt B t)
+    (hd : ∀ᶠ s in 𝓝 t, ∀ v, HasDerivAt (fun r => A r (e v)) (B s (e v)) s) :
+    HasDerivAt A (B t) t := by
+  rw [hasDerivAt_iff_isLittleO, Asymptotics.isLittleO_iff]
+  intro ε hε
+  have hg : ∀ᶠ s in 𝓝 t, dist (B s) (B t) < ε :=
+    hB.tendsto.eventually (Metric.ball_mem_nhds (B t) hε)
+  obtain ⟨δ, hδ, hb⟩ := Metric.eventually_nhds_iff.mp (hd.and hg)
+  filter_upwards [Metric.ball_mem_nhds t hδ] with s hs
+  apply opNorm_le_bound _ (mul_nonneg hε.le (norm_nonneg _))
+  intro x
+  refine he.induction_on x
+    (isClosed_le (A s - A t - (s - t) • B t).continuous.norm
+      (continuous_const.mul continuous_norm)) ?_
+  intro v
+  have hder (r : ℝ) (hr : r ∈ Metric.ball t δ) :
+      HasDerivWithinAt (fun r => A r (e v) - (r - t) • B t (e v))
+        ((B r - B t) (e v)) (Metric.ball t δ) r := by
+    simpa only [one_smul, sub_apply, id_eq] using
+      ((hb hr).1 v |>.fun_sub
+        (((hasDerivAt_id r).sub_const t).smul_const (B t (e v)))).hasDerivWithinAt
+  have hbound (r : ℝ) (hr : r ∈ Metric.ball t δ) :
+      ‖(B r - B t) (e v)‖ ≤ ε * ‖e v‖ := by
+    exact ((B r - B t).le_opNorm _).trans
+      (mul_le_mul_of_nonneg_right (by simpa only [dist_eq_norm] using (hb hr).2.le)
+        (norm_nonneg _))
+  have h := (convex_ball t δ).norm_image_sub_le_of_norm_hasDerivWithin_le
+    hder hbound (Metric.mem_ball_self hδ) hs
+  simpa only [sub_self, zero_smul, sub_zero, sub_apply, smul_apply,
+    sub_right_comm, mul_right_comm] using h
+
+theorem continuousAt_of_hasDerivAt_apply_of_denseRange
+    {e : S → X} (he : DenseRange e) {A B : ℝ → X →L[ℝ] Y} {t : ℝ}
+    {r C : ℝ} (hr : 0 < r) (hC : 0 ≤ C)
+    (hd : ∀ s ∈ Metric.ball t r, ∀ v,
+      HasDerivAt (fun z => A z (e v)) (B s (e v)) s)
+    (hb : ∀ s ∈ Metric.ball t r, ‖B s‖ ≤ C) : ContinuousAt A t := by
+  rw [Metric.continuousAt_iff]
+  intro ε hε
+  refine ⟨min r (ε / (C + 1)), lt_min hr (div_pos hε (by linarith)), ?_⟩
+  intro s hs
+  have hsball : s ∈ Metric.ball t r := lt_of_lt_of_le hs (min_le_left _ _)
+  have hn := norm_sub_le_of_hasDerivAt_of_denseRange he (convex_ball t r) hC
+    hd hb (Metric.mem_ball_self hr) hsball
+  rw [dist_eq_norm]
+  refine hn.trans_lt ?_
+  have hsε : ‖s - t‖ < ε / (C + 1) := by
+    rw [← dist_eq_norm]
+    exact lt_of_lt_of_le hs (min_le_right _ _)
+  have he : (C + 1) * ‖s - t‖ < ε := by
+    simpa only [mul_comm] using (lt_div_iff₀ (by linarith : 0 < C + 1)).mp hsε
+  nlinarith [norm_nonneg (s - t)]
+
+end ContinuousLinearMap
+
+end
 
 open Filter Set
 open scoped Topology
@@ -16,13 +105,12 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -59,7 +147,7 @@ private theorem smoothMulH1ComplDirichlet_hasDerivAt_on_smooth
     exact (hd s hs x).mul_const (v.toFun x)
   have hwK : ∀ s ∈ J, tsupport (w' s).toFun ⊆ tsupport v.toFun :=
     fun _ _ => tsupport_mul_subset_right
-  have h := hasDerivAt_smoothToH1ComplDirichlet q w w' hJ hw hw' hwd
+  have h := DifferentialGeometry.Analysis.Sobolev.Chart.hasDerivAt_smoothToH1ComplDirichlet q w w' hJ hw hw' hwd
     (isClosed_tsupport v.toFun) v.interior_support hwK ht
   simpa only [w, w', smoothMulH1ComplDirichlet_smoothToH1ComplDirichlet] using h
 
@@ -247,8 +335,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_timeH1_smoothMulH1ComplDirichlet_volumeDensity_swap
     (q : SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (u : timeH1 (H1ComplDirichlet q) T) :
     ∃ w : timeH1 (H1ComplDirichlet q) T,
@@ -257,8 +345,8 @@ theorem exists_timeH1_smoothMulH1ComplDirichlet_volumeDensity_swap
       (∀ t ∈ Icc (0 : ℝ) T, w.toFun t = smoothMulH1ComplDirichlet q
         (riemannianVolumeDensitySmoothMap (G.metric t) q) (u.toFun t)) ∧
       (∀ᵐ t ∂timeMeasure T,
-        H1ComplDirichletToLp q (w.deriv t) =ᵐ[riemannianVolumeMeasure (I := I_hs) (M := M) q]
-          (fun x => -(1 / 2) * traceTimeDerivMetric (I := I_hs) G.metric t x *
+        H1ComplDirichletToLp q (w.deriv t) =ᵐ[Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q]
+          (fun x => -(1 / 2) * Family.traceTimeDerivMetric (I := I_hs) G.metric t x *
             riemannianVolumeDensity (G.metric t) q x * H1ComplDirichletToLp q (u.toFun t) x +
             riemannianVolumeDensity (G.metric t) q x * H1ComplDirichletToLp q (u.deriv t) x)) := by
   let ρ : ℝ → C^∞⟮I_hs, M; ℝ⟯ := fun t => riemannianVolumeDensitySmoothMap (G.metric t) q

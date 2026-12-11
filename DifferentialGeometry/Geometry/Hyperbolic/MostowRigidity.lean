@@ -1,19 +1,21 @@
-import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
-import DifferentialGeometry.Geometry.Hyperbolic.IsometryDescent
-import DifferentialGeometry.Geometry.Hyperbolic.HomotopyIsometryLift
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Centralizer
-import DifferentialGeometry.Geometry.Metric.Isometry.Covering
-import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverMetric
-import DifferentialGeometry.Geometry.Hyperbolic.ThickPart
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryNonElementary
-import DifferentialGeometry.Geometry.Hyperbolic.Rigidity.MostowPrasad
-import Mathlib.Topology.DiscreteSubset
+module
+
+public import Mathlib.Topology.DiscreteSubset
+public import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
+public import DifferentialGeometry.Geometry.Hyperbolic.HomotopyIsometryLift
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryNonElementary
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Centralizer
+public import DifferentialGeometry.Geometry.Hyperbolic.IsometryDescent
+public import DifferentialGeometry.Geometry.Hyperbolic.Rigidity.MostowPrasad
+public import DifferentialGeometry.Geometry.Hyperbolic.ThickPart
+public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverMetric
+
+public section
 
 noncomputable section
 
 open scoped Manifold ContDiff Bundle ENNReal
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open MeasureTheory
 
 namespace DifferentialGeometry.Hyperboloid
@@ -38,7 +40,7 @@ private theorem exists_equivariant_isometry_of_projective_lattice_isomorphism
   let a : G ≃* ρ'.range := MonoidHom.ofInjective (f := ρ') ((projectiveOrthogonalGroupEquiv 2).toMulEquiv.injective.comp hρ)
   let b : K ≃* σ'.range := MonoidHom.ofInjective (f := σ') ((projectiveOrthogonalGroupEquiv 2).toMulEquiv.injective.comp hσ)
   let f : ρ'.range ≃* σ'.range := a.symm.trans (φ.trans b)
-  obtain ⟨g, hg⟩ := DifferentialGeometry.ProjectiveOrthogonalGroup.mostow_rigidity 3 (by norm_num) ρ'.range σ'.range
+  obtain ⟨g, hg⟩ := DifferentialGeometry.Geometry.Hyperbolic.Rigidity.mostow_rigidity 3 (by norm_num) ρ'.range σ'.range
     hdiscρ hdiscσ hvolρ hvolσ f
   let e : H3 ≃ᵢ H3 := (projectiveOrthogonalGroupEquiv 2).toMulEquiv.symm g
   have hconj (γ : G) : σ (φ γ) = e * ρ γ * e⁻¹ := by
@@ -55,7 +57,7 @@ private theorem exists_equivariant_isometry_of_projective_lattice_isomorphism
 
 end DifferentialGeometry.Hyperboloid
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -158,12 +160,12 @@ private theorem isometry_eq_of_homotopic_of_compact_thick_part
   exact hfa.symm.trans ((congrArg
     (fun k : Hyperboloid E ≃ᵢ Hyperboloid F => @proj Y _ ⟨u x₀⟩ (eY (k z))) hfg).trans hgb)
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover
 
 namespace DifferentialGeometry
 
 open Geometry.Hyperbolic
-open Geometry.Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -254,14 +256,152 @@ private theorem isDiscrete_projective_range
   rw [MonoidHom.range_comp]
   exact h.image (Hyperboloid.projectiveOrthogonalGroupEquiv 2).toHomeomorph.isInducing
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+private theorem existsUnique_isometry_of_normalized_cover_data
+    (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
+    (κ : ℝ) (hκ : κ < 0) (u : C(M, N)) (x₀ : M)
+    (eM : H₃ ≃ₜ @UniversalCover M _ ⟨x₀⟩)
+    (eN : H₃ ≃ₜ @UniversalCover N _ ⟨u x₀⟩)
+    (ρ : FundamentalGroup M x₀ →* (H₃ ≃ᵢ H₃))
+    (σ : FundamentalGroup N (u x₀) →* (H₃ ≃ᵢ H₃))
+    (p : MulAction.orbitRel.Quotient ρ.range H₃ ≃ₜ M)
+    (q : MulAction.orbitRel.Quotient σ.range H₃ ≃ₜ N)
+    (e : H₃ ≃ᵢ H₃) (φR : ρ.range ≃* σ.range)
+    (heR : ∀ (γ : ρ.range) (z : H₃), e (γ • z) = φR γ • e z)
+    (U : C(H₃, H₃))
+    (hUR : ∀ (γ : ρ.range) (z : H₃), U (γ • z) = φR γ • U z)
+    (hUproj : ∀ z : H₃, q (Quotient.mk (MulAction.orbitRel σ.range H₃) (U z)) =
+      u (p (Quotient.mk (MulAction.orbitRel ρ.range H₃) z)))
+    (hp : ∀ z : H₃, p (Quotient.mk (MulAction.orbitRel ρ.range H₃) z) =
+      @UniversalCover.proj M _ ⟨x₀⟩ (eM z))
+    (hq : ∀ z : H₃, q (Quotient.mk (MulAction.orbitRel σ.range H₃) z) =
+      @UniversalCover.proj N _ ⟨u x₀⟩ (eN z))
+    (hpball : ∀ (x : H₃) (r : ℝ),
+      (fun z => @UniversalCover.proj M _ ⟨x₀⟩ (eM z)) '' Metric.ball x r =
+        riemannianBallOf (scaleMetric (-κ) (neg_pos.mpr hκ) g)
+          (@UniversalCover.proj M _ ⟨x₀⟩ (eM x)) r)
+    (hqball : ∀ (x : H₃) (r : ℝ),
+      (fun z => @UniversalCover.proj N _ ⟨u x₀⟩ (eN z)) '' Metric.ball x r =
+        riemannianBallOf (scaleMetric (-κ) (neg_pos.mpr hκ) h)
+          (@UniversalCover.proj N _ ⟨u x₀⟩ (eN x)) r)
+    (heM : ∀ (γ : FundamentalGroup M x₀) (z : H₃),
+      eM (ρ γ z) = @UniversalCover.deckAct M _ ⟨x₀⟩ γ (eM z))
+    (hthick : ∀ (δ : ℝ), 0 < δ →
+      IsCompact ((Quotient.mk (MulAction.orbitRel ρ.range H₃)) ''
+        {z : H₃ | ∀ γ : ρ.range, γ ≠ 1 → δ ≤ dist z ((γ : H₃ ≃ᵢ H₃) z)}))
+    (hno : ¬ ∃ ξ : Metric.sphere (0 : E₃) 1,
+      ∀ γ : ρ.range, Hyperboloid.boundaryHomeomorph (γ : H₃ ≃ᵢ H₃) ξ = ξ) :
+    letI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace (𝓡 3) M
+    letI : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace (𝓡 3) N
+    letI : PseudoMetricSpace M := g.toPseudoMetricSpace
+    letI : MetricSpace M := MetricSpace.ofT0PseudoMetricSpace M
+    letI : PseudoMetricSpace N := h.toPseudoMetricSpace
+    letI : MetricSpace N := MetricSpace.ofT0PseudoMetricSpace N
+    ∃! a : M ≃ᵢ N, ContinuousMap.Homotopic u (a : C(M, N)) := by
+  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace (𝓡 3) M
+  let _ : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace (𝓡 3) N
+  let _ : PseudoMetricSpace M := g.toPseudoMetricSpace
+  let _ : MetricSpace M := MetricSpace.ofT0PseudoMetricSpace M
+  let _ : PseudoMetricSpace N := h.toPseudoMetricSpace
+  let _ : MetricSpace N := MetricSpace.ofT0PseudoMetricSpace N
+  change ∃! a : M ≃ᵢ N, ContinuousMap.Homotopic u (a : C(M, N))
+  let _ : Inhabited M := ⟨x₀⟩
+  let _ : Inhabited N := ⟨u x₀⟩
+  let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace E₃ M
+  let _ : LocallyPathConnectedSpace N := ChartedSpace.locallyPathConnectedSpace E₃ N
+  let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := 𝓡 3)
+  let _ : SemilocallySimplyConnectedSpace N := manifold_semilocallySimplyConnectedSpace (I := 𝓡 3)
+  let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
+  let hN := scaleMetric (-κ) (neg_pos.mpr hκ) h
+  let projM : H₃ → M := fun z => UniversalCover.proj (eM z)
+  let projN : H₃ → N := fun z => UniversalCover.proj (eN z)
+  change ∀ (x : H₃) (r : ℝ),
+    projM '' Metric.ball x r = riemannianBallOf gN (projM x) r at hpball
+  change ∀ (x : H₃) (r : ℝ),
+    projN '' Metric.ball x r = riemannianBallOf hN (projN x) r at hqball
+  let _ : IsIsometricSMul σ.range H₃ := ⟨fun γ => γ.val.isometry⟩
+  have hex : ∃ d : M ≃ₜ N,
+      (∀ x y, riemannianEDistOf h (d x) (d y) = riemannianEDistOf g x y) ∧
+        ContinuousMap.Homotopic u (d : C(M, N)) := by
+    let _ : PseudoMetricSpace M := gN.toPseudoMetricSpace
+    let _ : MetricSpace M := MetricSpace.ofT0PseudoMetricSpace M
+    let _ : PseudoMetricSpace N := hN.toPseudoMetricSpace
+    let _ : MetricSpace N := MetricSpace.ofT0PseudoMetricSpace N
+    have hgball (x : M) (r : ℝ) : riemannianBallOf gN x r = Metric.ball x r := by
+      ext y
+      change riemannianEDistOf gN x y < ENNReal.ofReal r ↔ dist y x < r
+      simp only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist gN, edist_lt_ofReal, dist_comm]
+    have hhball (x : N) (r : ℝ) : riemannianBallOf hN x r = Metric.ball x r := by
+      ext y
+      change riemannianEDistOf hN x y < ENNReal.ofReal r ↔ dist y x < r
+      simp only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist hN, edist_lt_ofReal, dist_comm]
+    obtain ⟨a, _, ha⟩ := Hyperboloid.exists_isometryEquiv_homotopic_of_equivariant_isometry
+      φR φR.surjective e heR p q
+      (fun x r _ => by simpa only [hp, hgball] using hpball x r)
+      (fun x r _ => by simpa only [hq, hhball] using hqball x r)
+      U hUR u hUproj
+    refine ⟨a.toHomeomorph, ?_, ha⟩
+    intro x y
+    apply (edistOf_scale_eq_iff g h (-κ) (neg_pos.mpr hκ) a x y).mp
+    change edist (a x) (a y) = edist x y
+    exact a.edist_eq x y
+  obtain ⟨d, hd, hu⟩ := hex
+  let a : M ≃ᵢ N :=
+    { d.toEquiv with
+      isometry_toFun := fun x y => by
+        change riemannianEDistOf h (d x) (d y) = riemannianEDistOf g x y
+        exact hd x y }
+  refine ⟨a, hu, ?_⟩
+  intro b hb
+  let aa : M ≃ N := a.toEquiv
+  let bb : M ≃ N := b.toEquiv
+  have haa (x y : M) : riemannianEDistOf h (aa x) (aa y) = riemannianEDistOf g x y :=
+    a.edist_eq x y
+  have hbb (x y : M) : riemannianEDistOf h (bb x) (bb y) = riemannianEDistOf g x y :=
+    b.edist_eq x y
+  have hb' : ContinuousMap.Homotopic u ⟨bb, b.continuous⟩ := hb
+  have hfun : (bb : M → N) = (aa : M → N) := by
+    let _ : PseudoMetricSpace M := gN.toPseudoMetricSpace
+    let _ : MetricSpace M := MetricSpace.ofT0PseudoMetricSpace M
+    let _ : PseudoMetricSpace N := hN.toPseudoMetricSpace
+    let _ : MetricSpace N := MetricSpace.ofT0PseudoMetricSpace N
+    let aNorm : M ≃ᵢ N :=
+      { aa with
+        isometry_toFun := fun x y => by
+          change riemannianEDistOf hN (aa x) (aa y) = riemannianEDistOf gN x y
+          exact (edistOf_scale_eq_iff g h (-κ) (neg_pos.mpr hκ) aa x y).mpr (haa x y) }
+    let bNorm : M ≃ᵢ N :=
+      { bb with
+        isometry_toFun := fun x y => by
+          change riemannianEDistOf hN (bb x) (bb y) = riemannianEDistOf gN x y
+          exact (edistOf_scale_eq_iff g h (-κ) (neg_pos.mpr hκ) bb x y).mpr (hbb x y) }
+    have hgball (x : M) (r : ℝ) : riemannianBallOf gN x r = Metric.eball x (ENNReal.ofReal r) := by
+      ext y
+      change riemannianEDistOf gN x y < ENNReal.ofReal r ↔ edist y x < ENNReal.ofReal r
+      simp only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist gN, edist_comm]
+    have hhball (x : N) (r : ℝ) : riemannianBallOf hN x r = Metric.eball x (ENNReal.ofReal r) := by
+      ext y
+      change riemannianEDistOf hN x y < ENNReal.ofReal r ↔ edist y x < ENNReal.ofReal r
+      simp only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist hN, edist_comm]
+    have hba : bNorm = aNorm :=
+      DifferentialGeometry.Topology.Covering.UniversalCover.isometry_eq_of_homotopic_of_compact_thick_part
+        u x₀ eM eN
+        (fun x r _ => by simpa only [projM, hgball, IsometryEquiv.coe_toHomeomorph] using hpball x r)
+        (fun x r _ => by simpa only [projN, hhball, IsometryEquiv.coe_toHomeomorph] using hqball x r)
+        ρ heM hthick hno bNorm aNorm hb' hu
+    exact funext fun x => congrArg (fun f : M ≃ᵢ N => f x) hba
+  apply IsometryEquiv.ext
+  exact congrFun hfun
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem mostow_prasad_rigidity
     (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
     (κ : ℝ) (u : ContinuousMap.HomotopyEquiv M N)
     (hκ : κ < 0) (hg : RiemannianMetricComplete g) (hh : RiemannianMetricComplete h)
-    (hvolg : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g Set.univ < (⊤ : ℝ≥0∞))
-    (hvolh : Integral.Measure.riemannianVolumeMeasure (𝓡 3) N h Set.univ < (⊤ : ℝ≥0∞))
+    (hvolg : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) M g Set.univ < (⊤ : ℝ≥0∞))
+    (hvolh : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) N h Set.univ < (⊤ : ℝ≥0∞))
     (hsecg : ∀ (p : M) (v w : TangentSpace (𝓡 3) p),
       Geometry.Curvature.metricRm04StandardAt g p v w w v =
         κ * (g.inner p v v * g.inner p w w - g.inner p v w * g.inner p v w))
@@ -306,9 +446,9 @@ theorem mostow_prasad_rigidity
     ⟨ĝ.toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E₃ (TangentSpace (𝓡 3) : UniversalCover M → Type _) :=
     ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover M)
-  let _ : PseudoEMetricSpace (UniversalCover M) :=
-    (EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover M)).toPseudoEMetricSpace
+  let emM : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover M)
+  let _ : EMetricSpace (UniversalCover M) := emM
+  let _ : PseudoEMetricSpace (UniversalCover M) := emM.toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
   let _ : IsManifold (𝓡 3) 1 (UniversalCover N) :=
     IsManifold.of_le (I := 𝓡 3) (M := UniversalCover N) (n := ∞) (by decide)
@@ -319,9 +459,9 @@ theorem mostow_prasad_rigidity
     ⟨ĥ.toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E₃ (TangentSpace (𝓡 3) : UniversalCover N → Type _) :=
     ⟨⟨ĥ.inner, ĥ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover N) := EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover N)
-  let _ : PseudoEMetricSpace (UniversalCover N) :=
-    (EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover N)).toPseudoEMetricSpace
+  let emN : EMetricSpace (UniversalCover N) := EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover N)
+  let _ : EMetricSpace (UniversalCover N) := emN
+  let _ : PseudoEMetricSpace (UniversalCover N) := emN.toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover N) := hĥ.complete
   let bM : OrthonormalBasis (Fin 3) ℝ
       (TangentSpace (𝓡 3) (UniversalCover.basePoint (X := M))) :=
@@ -352,12 +492,10 @@ theorem mostow_prasad_rigidity
     change FundamentalGroup.mapOfEq u.toFun rfl γ = FundamentalGroup.map u.toFun x₀ γ
     rw [FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl]
     rfl
-  obtain ⟨hfdρ, hcvρ⟩ :=
+  obtain ⟨_hfdρ, hcvρ⟩ :=
     hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover g hg κ hκ x₀ hsecg hvolg iM
-  obtain ⟨hfdσ, hcvσ⟩ :=
+  obtain ⟨_hfdσ, hcvσ⟩ :=
     hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover h hh κ hκ (u x₀) hsech hvolh iN
-  let _ := hfdρ
-  let _ := hfdσ
   obtain ⟨e, _, he⟩ := Hyperboloid.exists_equivariant_isometry_of_projective_lattice_isomorphism
     ρ σ hρ hσ φ (isDiscrete_projective_range ρ) (isDiscrete_projective_range σ) hcvρ hcvσ
   let p := normalizedUniversalCoverQuotientHomeomorph g hg κ hκ x₀ hsecg iM
@@ -415,76 +553,8 @@ theorem mostow_prasad_rigidity
       ∀ γ : ρ.range, Hyperboloid.boundaryHomeomorph (γ : H₃ ≃ᵢ H₃) ξ = ξ :=
     Hyperboloid.not_exists_common_boundary_fixed_of_isCompact_thick_part
       ρ.range hfree 1 (hthick 1 zero_lt_one)
-  have hex : ∃ d : M ≃ₜ N,
-      (∀ x y, riemannianEDistOf h (d x) (d y) = riemannianEDistOf g x y) ∧
-        ContinuousMap.Homotopic u.toFun (d : C(M, N)) := by
-    let _ : PseudoMetricSpace M := gN.toPseudoMetricSpace
-    let _ : MetricSpace M := MetricSpace.ofT0PseudoMetricSpace M
-    let _ : PseudoMetricSpace N := hN.toPseudoMetricSpace
-    let _ : MetricSpace N := MetricSpace.ofT0PseudoMetricSpace N
-    have hgball (x : M) (r : ℝ) : riemannianBallOf gN x r = Metric.ball x r := by
-      ext y
-      change riemannianEDistOf gN x y < ENNReal.ofReal r ↔ dist y x < r
-      rw [← SmoothRiemannianMetric.toPseudoMetricSpace_edist gN, edist_lt_ofReal, dist_comm]
-    have hhball (x : N) (r : ℝ) : riemannianBallOf hN x r = Metric.ball x r := by
-      ext y
-      change riemannianEDistOf hN x y < ENNReal.ofReal r ↔ dist y x < r
-      rw [← SmoothRiemannianMetric.toPseudoMetricSpace_edist hN, edist_lt_ofReal, dist_comm]
-    obtain ⟨a, _, ha⟩ := Hyperboloid.exists_isometryEquiv_homotopic_of_equivariant_isometry
-      φR φR.surjective e heR p q
-      (fun x r _ => by simpa only [hp, hgball] using hpball x r)
-      (fun x r _ => by simpa only [hq, hhball] using hqball x r)
-      U hUR u.toFun hUproj
-    refine ⟨a.toHomeomorph, ?_, ha⟩
-    intro x y
-    apply (edistOf_scale_eq_iff g h (-κ) (neg_pos.mpr hκ) a x y).mp
-    change edist (a x) (a y) = edist x y
-    exact a.edist_eq x y
-  obtain ⟨d, hd, hu⟩ := hex
-  let a : M ≃ᵢ N :=
-    { d.toEquiv with
-      isometry_toFun := fun x y => by
-        change riemannianEDistOf h (d x) (d y) = riemannianEDistOf g x y
-        exact hd x y }
-  refine ⟨a, hu, ?_⟩
-  intro b hb
-  let aa : M ≃ N := a.toEquiv
-  let bb : M ≃ N := b.toEquiv
-  have haa (x y : M) : riemannianEDistOf h (aa x) (aa y) = riemannianEDistOf g x y :=
-    a.edist_eq x y
-  have hbb (x y : M) : riemannianEDistOf h (bb x) (bb y) = riemannianEDistOf g x y :=
-    b.edist_eq x y
-  have hfun : (bb : M → N) = (aa : M → N) := by
-    let _ : PseudoMetricSpace M := gN.toPseudoMetricSpace
-    let _ : MetricSpace M := MetricSpace.ofT0PseudoMetricSpace M
-    let _ : PseudoMetricSpace N := hN.toPseudoMetricSpace
-    let _ : MetricSpace N := MetricSpace.ofT0PseudoMetricSpace N
-    let aNorm : M ≃ᵢ N :=
-      { aa with
-        isometry_toFun := fun x y => by
-          change riemannianEDistOf hN (aa x) (aa y) = riemannianEDistOf gN x y
-          exact (edistOf_scale_eq_iff g h (-κ) (neg_pos.mpr hκ) aa x y).mpr (haa x y) }
-    let bNorm : M ≃ᵢ N :=
-      { bb with
-        isometry_toFun := fun x y => by
-          change riemannianEDistOf hN (bb x) (bb y) = riemannianEDistOf gN x y
-          exact (edistOf_scale_eq_iff g h (-κ) (neg_pos.mpr hκ) bb x y).mpr (hbb x y) }
-    have hgball (x : M) (r : ℝ) : riemannianBallOf gN x r = Metric.eball x (ENNReal.ofReal r) := by
-      ext y
-      change riemannianEDistOf gN x y < ENNReal.ofReal r ↔ edist y x < ENNReal.ofReal r
-      rw [← SmoothRiemannianMetric.toPseudoMetricSpace_edist gN, edist_comm]
-    have hhball (x : N) (r : ℝ) : riemannianBallOf hN x r = Metric.eball x (ENNReal.ofReal r) := by
-      ext y
-      change riemannianEDistOf hN x y < ENNReal.ofReal r ↔ edist y x < ENNReal.ofReal r
-      rw [← SmoothRiemannianMetric.toPseudoMetricSpace_edist hN, edist_comm]
-    have hba : bNorm = aNorm :=
-      Geometry.Riemannian.Topology.UniversalCover.isometry_eq_of_homotopic_of_compact_thick_part
-        u.toFun x₀ eM.toHomeomorph eN.toHomeomorph
-        (fun x r _ => by simpa only [projM, hgball, IsometryEquiv.coe_toHomeomorph] using hpball x r)
-        (fun x r _ => by simpa only [projN, hhball, IsometryEquiv.coe_toHomeomorph] using hqball x r)
-        ρ heM hthick hno bNorm aNorm hb hu
-    exact funext fun x => congrArg (fun f : M ≃ᵢ N => f x) hba
-  apply IsometryEquiv.ext
-  exact congrFun hfun
+  exact existsUnique_isometry_of_normalized_cover_data g h κ hκ u.toFun x₀
+    eM.toHomeomorph eN.toHomeomorph ρ σ p q e φR heR U hUR hUproj
+    hp hq hpball hqball heM hthick hno
 
 end DifferentialGeometry

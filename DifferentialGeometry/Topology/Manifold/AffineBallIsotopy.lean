@@ -1,13 +1,19 @@
-import DifferentialGeometry.Topology.Manifold.AffineBallTransport
-import DifferentialGeometry.Topology.Manifold.EmbeddedBallContraction
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.LinearGermRealization
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LinearGermRealization
+public import DifferentialGeometry.Topology.Manifold.EmbeddedBallContraction
+
+open DifferentialGeometry.Analysis
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric Filter Topology
 open scoped ContDiff Manifold Matrix
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Manifold
 
 private abbrev Euc (n : ℕ) := EuclideanSpace ℝ (Fin n)
 
@@ -204,14 +210,14 @@ theorem exists_compact_isotopy_translate_of_tube {E : Type*} [NormedAddCommGroup
   rw [div_lt_iff₀ hpos] at hN
   linarith [hN]
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev Euc (n : ℕ) := EuclideanSpace ℝ (Fin n)
+abbrev AffineBallIsotopy.Euc (n : ℕ) := EuclideanSpace ℝ (Fin n)
 
 private def modelScaleDiffeomorph (n : ℕ) (s : ℝ) (hs : s ≠ 0) :
-    Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞ where
+    Diffeomorph 𝓘(ℝ, AffineBallIsotopy.Euc n) 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞ where
   toEquiv :=
     { toFun := fun x => s • x
       invFun := fun x => s⁻¹ • x
@@ -220,28 +226,28 @@ private def modelScaleDiffeomorph (n : ℕ) (s : ℝ) (hs : s ≠ 0) :
   contMDiff_toFun := (contDiff_const_smul s).contMDiff
   contMDiff_invFun := (contDiff_const_smul s⁻¹).contMDiff
 
-private theorem modelScaleDiffeomorph_apply (n : ℕ) (s : ℝ) (hs : s ≠ 0) (x : Euc n) :
+private theorem modelScaleDiffeomorph_apply (n : ℕ) (s : ℝ) (hs : s ≠ 0) (x : AffineBallIsotopy.Euc n) :
     modelScaleDiffeomorph n s hs x = s • x := rfl
 
 theorem exists_compact_isotopy_eqOn_closedBall_of_matEnd {n : ℕ}
     (M : Matrix (Fin n) (Fin n) ℝ) (hM : 0 < M.det) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ (σ : ℝ) (Ψ : ℝ → Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞),
+    ∃ (σ : ℝ) (Ψ : ℝ → Diffeomorph 𝓘(ℝ, AffineBallIsotopy.Euc n) 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞),
       0 < σ ∧
-      ContDiff ℝ ∞ (fun q : ℝ × Euc n => Ψ q.1 q.2) ∧
-      ContDiff ℝ ∞ (fun q : ℝ × Euc n => (Ψ q.1).symm q.2) ∧
-      Ψ 0 = Diffeomorph.refl 𝓘(ℝ, Euc n) (Euc n) ∞ ∧
+      ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => Ψ q.1 q.2) ∧
+      ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (Ψ q.1).symm q.2) ∧
+      Ψ 0 = Diffeomorph.refl 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞ ∧
       (∀ z, ‖z‖ ≤ σ → Ψ 1 z = DifferentialGeometry.Analysis.matEnd M z) ∧
-      (∀ t y, y ∉ closedBall (0 : Euc n) δ → Ψ t y = y ∧ (Ψ t).symm y = y) := by
+      (∀ t y, y ∉ closedBall (0 : AffineBallIsotopy.Euc n) δ → Ψ t y = y ∧ (Ψ t).symm y = y) := by
   obtain ⟨-, -, D, hDc, hDic, hD0, hDg, hDfix⟩ :=
     DifferentialGeometry.Analysis.realizesGerm_matEnd_of_det_pos M hM
   obtain ⟨ρ₁, hρ₁pos, hρ₁⟩ := Metric.nhds_basis_closedBall.mem_iff.mp hDg
-  have hρ₁' : ∀ z : Euc n, ‖z‖ ≤ ρ₁ → D 1 z = DifferentialGeometry.Analysis.matEnd M z :=
+  have hρ₁' : ∀ z : AffineBallIsotopy.Euc n, ‖z‖ ≤ ρ₁ → D 1 z = DifferentialGeometry.Analysis.matEnd M z :=
     fun z hz => hρ₁ (mem_closedBall_zero_iff.mpr hz)
   set s : ℝ := δ / 2 with hsdef
   have hspos : 0 < s := by rw [hsdef]; linarith
   have hsne : s ≠ 0 := ne_of_gt hspos
   have h2s : 2 * s = δ := by rw [hsdef]; ring
-  let Ψ : ℝ → Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞ := fun t =>
+  let Ψ : ℝ → Diffeomorph 𝓘(ℝ, AffineBallIsotopy.Euc n) 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞ := fun t =>
     (modelScaleDiffeomorph n s⁻¹ (inv_ne_zero hsne)).trans
       ((D t).trans (modelScaleDiffeomorph n s hsne))
   have hΨapply : ∀ t y, Ψ t y = s • D t (s⁻¹ • y) := by
@@ -257,9 +263,9 @@ theorem exists_compact_isotopy_eqOn_closedBall_of_matEnd {n : ℕ}
     have hs2 := Diffeomorph.symm_apply_apply (Ψ t) (s • (D t).symm (s⁻¹ • y))
     rw [h] at hs2
     exact hs2
-  have hΨfix : ∀ t y, y ∉ closedBall (0 : Euc n) δ → Ψ t y = y ∧ (Ψ t).symm y = y := by
+  have hΨfix : ∀ t y, y ∉ closedBall (0 : AffineBallIsotopy.Euc n) δ → Ψ t y = y ∧ (Ψ t).symm y = y := by
     intro t y hy
-    have hy2 : y ∉ closedBall (0 : Euc n) (2 * s) := by rw [h2s]; exact hy
+    have hy2 : y ∉ closedBall (0 : AffineBallIsotopy.Euc n) (2 * s) := by rw [h2s]; exact hy
     have h2 : 2 * s < ‖y‖ := not_le.mp (by simpa [mem_closedBall_zero_iff] using hy2)
     have hnorm : 2 < ‖s⁻¹ • y‖ := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hspos)]
@@ -272,40 +278,40 @@ theorem exists_compact_isotopy_eqOn_closedBall_of_matEnd {n : ℕ}
     have hs2 := Diffeomorph.symm_apply_apply (Ψ t) y
     rw [hval] at hs2
     exact hs2
-  have hΨc : ContDiff ℝ ∞ (fun q : ℝ × Euc n => Ψ q.1 q.2) := by
-    have hbody : ContDiff ℝ ∞ (fun q : ℝ × Euc n => s • D q.1 (s⁻¹ • q.2)) := by
-      have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, s⁻¹ • q.2)) := by fun_prop
-      have h1 : ContDiff ℝ ∞ (fun q : ℝ × Euc n => D q.1 (s⁻¹ • q.2)) := by
+  have hΨc : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => Ψ q.1 q.2) := by
+    have hbody : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => s • D q.1 (s⁻¹ • q.2)) := by
+      have hmap : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (q.1, s⁻¹ • q.2)) := by fun_prop
+      have h1 : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => D q.1 (s⁻¹ • q.2)) := by
         have h := hDc.comp hmap
         simpa only [Function.comp_def] using h
       exact h1.const_smul s
-    have he : (fun q : ℝ × Euc n => Ψ q.1 q.2)
-        = fun q : ℝ × Euc n => s • D q.1 (s⁻¹ • q.2) := by
+    have he : (fun q : ℝ × AffineBallIsotopy.Euc n => Ψ q.1 q.2)
+        = fun q : ℝ × AffineBallIsotopy.Euc n => s • D q.1 (s⁻¹ • q.2) := by
       funext q
       exact hΨapply q.1 q.2
     rw [he]
     exact hbody
-  have hΨi : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (Ψ q.1).symm q.2) := by
-    have hbody : ContDiff ℝ ∞ (fun q : ℝ × Euc n => s • (D q.1).symm (s⁻¹ • q.2)) := by
-      have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, s⁻¹ • q.2)) := by fun_prop
-      have h1 : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (D q.1).symm (s⁻¹ • q.2)) := by
+  have hΨi : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (Ψ q.1).symm q.2) := by
+    have hbody : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => s • (D q.1).symm (s⁻¹ • q.2)) := by
+      have hmap : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (q.1, s⁻¹ • q.2)) := by fun_prop
+      have h1 : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (D q.1).symm (s⁻¹ • q.2)) := by
         have h := hDic.comp hmap
         simpa only [Function.comp_def] using h
       exact h1.const_smul s
-    have he : (fun q : ℝ × Euc n => (Ψ q.1).symm q.2)
-        = fun q : ℝ × Euc n => s • (D q.1).symm (s⁻¹ • q.2) := by
+    have he : (fun q : ℝ × AffineBallIsotopy.Euc n => (Ψ q.1).symm q.2)
+        = fun q : ℝ × AffineBallIsotopy.Euc n => s • (D q.1).symm (s⁻¹ • q.2) := by
       funext q
       exact hΨsymm q.1 q.2
     rw [he]
     exact hbody
-  have hΨ0 : Ψ 0 = Diffeomorph.refl 𝓘(ℝ, Euc n) (Euc n) ∞ := by
+  have hΨ0 : Ψ 0 = Diffeomorph.refl 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞ := by
     apply Diffeomorph.ext
     intro y
     rw [hΨapply]
     have h1 : D 0 (s⁻¹ • y) = s⁻¹ • y := by rw [hD0]; rfl
     rw [h1, smul_inv_smul₀ hsne]
     simp only [Diffeomorph.coe_refl, id_eq]
-  have hΨgerm : ∀ z : Euc n, ‖z‖ ≤ s * ρ₁ → Ψ 1 z =
+  have hΨgerm : ∀ z : AffineBallIsotopy.Euc n, ‖z‖ ≤ s * ρ₁ → Ψ 1 z =
       DifferentialGeometry.Analysis.matEnd M z := by
     intro z hz
     have hnorm : ‖s⁻¹ • z‖ ≤ ρ₁ := by
@@ -315,12 +321,12 @@ theorem exists_compact_isotopy_eqOn_closedBall_of_matEnd {n : ℕ}
   exact ⟨s * ρ₁, Ψ, mul_pos hspos hρ₁pos, hΨc, hΨi, hΨ0, hΨgerm, hΨfix⟩
 
 theorem exists_realizesGerm_of_det_pos_closedBall {n : ℕ}
-    {f : Euc n → Euc n} {U : Set (Euc n)} (hU : IsOpen U) (h0U : (0 : Euc n) ∈ U)
+    {f : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n} {U : Set (AffineBallIsotopy.Euc n)} (hU : IsOpen U) (h0U : (0 : AffineBallIsotopy.Euc n) ∈ U)
     (hf : ContDiffOn ℝ ∞ f U) (hf0 : f 0 = 0) (hdet : 0 < (fderiv ℝ f 0).det)
     {ρ : ℝ} (hρ : 0 < ρ) :
-    ∃ K : Set (Euc n), IsCompact K ∧ K ⊆ closedBall (0 : Euc n) ρ ∧
+    ∃ K : Set (AffineBallIsotopy.Euc n), IsCompact K ∧ K ⊆ closedBall (0 : AffineBallIsotopy.Euc n) ρ ∧
       DifferentialGeometry.Analysis.RealizesGerm f K := by
-  let A : Euc n →L[ℝ] Euc n := fderiv ℝ f 0
+  let A : AffineBallIsotopy.Euc n →L[ℝ] AffineBallIsotopy.Euc n := fderiv ℝ f 0
   let M : Matrix (Fin n) (Fin n) ℝ :=
     (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).symm A
   have hA : A = fderiv ℝ f 0 := rfl
@@ -342,11 +348,11 @@ theorem exists_realizesGerm_of_det_pos_closedBall {n : ℕ}
       (DifferentialGeometry.Analysis.matEnd M⁻¹ (f x)) = f x := by
     intro x
     rw [← mul_apply_eq_comp, hmul, one_apply_eq_self]
-  let g : Euc n → Euc n := fun x => DifferentialGeometry.Analysis.matEnd M⁻¹ (f x)
+  let g : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n := fun x => DifferentialGeometry.Analysis.matEnd M⁻¹ (f x)
   have hg : ContDiffOn ℝ ∞ g U :=
     (DifferentialGeometry.Analysis.matEnd M⁻¹).contDiff.comp_contDiffOn hf
   have hg0 : g 0 = 0 := by simp only [g, hf0, map_zero]
-  have hgderiv : HasFDerivAt g (1 : Euc n →L[ℝ] Euc n) 0 := by
+  have hgderiv : HasFDerivAt g (1 : AffineBallIsotopy.Euc n →L[ℝ] AffineBallIsotopy.Euc n) 0 := by
     have hfat : HasFDerivAt f A 0 := by
       have hd : DifferentiableAt ℝ f 0 :=
         (hf.contDiffAt (hU.mem_nhds h0U)).differentiableAt (by simp)
@@ -362,36 +368,36 @@ theorem exists_realizesGerm_of_det_pos_closedBall {n : ℕ}
         DifferentialGeometry.Analysis.matEnd_one, one_apply_eq_self]
     rw [← hderiv]
     exact hcomp
-  have hU' : IsOpen (U ∩ Metric.ball (0 : Euc n) ρ) := hU.inter Metric.isOpen_ball
-  have h0U' : (0 : Euc n) ∈ U ∩ Metric.ball (0 : Euc n) ρ := ⟨h0U, mem_ball_self hρ⟩
-  have hgU' : ContDiffOn ℝ ∞ g (U ∩ Metric.ball (0 : Euc n) ρ) := hg.mono inter_subset_left
+  have hU' : IsOpen (U ∩ Metric.ball (0 : AffineBallIsotopy.Euc n) ρ) := hU.inter Metric.isOpen_ball
+  have h0U' : (0 : AffineBallIsotopy.Euc n) ∈ U ∩ Metric.ball (0 : AffineBallIsotopy.Euc n) ρ := ⟨h0U, mem_ball_self hρ⟩
+  have hgU' : ContDiffOn ℝ ∞ g (U ∩ Metric.ball (0 : AffineBallIsotopy.Euc n) ρ) := hg.mono inter_subset_left
   obtain ⟨Kg, hKgU', hKg⟩ :=
     DifferentialGeometry.Analysis.exists_realizesGerm_of_identity_tangent hU' h0U'
       hgU' hg0 hgderiv
   obtain ⟨σ, Ψ, hσpos, hΨc, hΨi, hΨ0, hΨgerm, hΨfix⟩ :=
     exists_compact_isotopy_eqOn_closedBall_of_matEnd M hMdet (by linarith : 0 < ρ / 2)
-  have hev : (Ψ 1 : Euc n → Euc n) =ᶠ[𝓝 0] DifferentialGeometry.Analysis.matEnd M :=
-    Filter.mem_of_superset (Metric.closedBall_mem_nhds (0 : Euc n) hσpos)
+  have hev : (Ψ 1 : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) =ᶠ[𝓝 0] DifferentialGeometry.Analysis.matEnd M :=
+    Filter.mem_of_superset (Metric.closedBall_mem_nhds (0 : AffineBallIsotopy.Euc n) hσpos)
       (fun z hz => hΨgerm z (by simpa [mem_closedBall_zero_iff] using hz))
   have hMreal : DifferentialGeometry.Analysis.RealizesGerm
       (fun x => DifferentialGeometry.Analysis.matEnd M x)
-      (Metric.closedBall (0 : Euc n) (ρ / 2)) :=
+      (Metric.closedBall (0 : AffineBallIsotopy.Euc n) (ρ / 2)) :=
     ⟨by simp, isCompact_closedBall _ _, Ψ, hΨc, hΨi, hΨ0, hev, hΨfix⟩
   have hcomp : DifferentialGeometry.Analysis.RealizesGerm
       (fun x => DifferentialGeometry.Analysis.matEnd M (g x))
-      (Metric.closedBall (0 : Euc n) (ρ / 2) ∪ Kg) := hMreal.comp hKg
+      (Metric.closedBall (0 : AffineBallIsotopy.Euc n) (ρ / 2) ∪ Kg) := hMreal.comp hKg
   have hfun : (fun x => DifferentialGeometry.Analysis.matEnd M (g x)) = f := by
     funext x
     exact hfix x
-  refine ⟨Metric.closedBall (0 : Euc n) (ρ / 2) ∪ Kg,
+  refine ⟨Metric.closedBall (0 : AffineBallIsotopy.Euc n) (ρ / 2) ∪ Kg,
     (isCompact_closedBall _ _).union hKg.2.1, ?_, ?_⟩
   · refine union_subset (Metric.closedBall_subset_closedBall (by linarith)) ?_
     intro x hx
     exact Metric.ball_subset_closedBall (hKgU' hx).2
   · exact DifferentialGeometry.Analysis.RealizesGerm.congr hfun hcomp
 
-private def modelTranslateDiffeomorph (n : ℕ) (t : Euc n) :
-    Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞ where
+private def modelTranslateDiffeomorph (n : ℕ) (t : AffineBallIsotopy.Euc n) :
+    Diffeomorph 𝓘(ℝ, AffineBallIsotopy.Euc n) 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞ where
   toEquiv :=
     { toFun := fun x => x + t
       invFun := fun x => x - t
@@ -400,73 +406,63 @@ private def modelTranslateDiffeomorph (n : ℕ) (t : Euc n) :
   contMDiff_toFun := (contDiff_id.add contDiff_const).contMDiff
   contMDiff_invFun := (contDiff_id.sub contDiff_const).contMDiff
 
-private theorem modelTranslateDiffeomorph_apply (n : ℕ) (t x : Euc n) :
+private theorem modelTranslateDiffeomorph_apply (n : ℕ) (t x : AffineBallIsotopy.Euc n) :
     modelTranslateDiffeomorph n t x = x + t := rfl
 
-private theorem det_comp_clm {n : ℕ} (f g : Euc n →L[ℝ] Euc n) :
+private theorem det_comp_clm {n : ℕ} (f g : AffineBallIsotopy.Euc n →L[ℝ] AffineBallIsotopy.Euc n) :
     (f.comp g).det = f.det * g.det := by
-  have hcoe : (((f.comp g : Euc n →L[ℝ] Euc n)) : Euc n →ₗ[ℝ] Euc n)
-      = ((f : Euc n →ₗ[ℝ] Euc n)).comp (g : Euc n →ₗ[ℝ] Euc n) :=
+  have hcoe : (((f.comp g : AffineBallIsotopy.Euc n →L[ℝ] AffineBallIsotopy.Euc n)) : AffineBallIsotopy.Euc n →ₗ[ℝ] AffineBallIsotopy.Euc n)
+      = ((f : AffineBallIsotopy.Euc n →ₗ[ℝ] AffineBallIsotopy.Euc n)).comp (g : AffineBallIsotopy.Euc n →ₗ[ℝ] AffineBallIsotopy.Euc n) :=
     LinearMap.ext fun x => rfl
-  change LinearMap.det ((f.comp g : Euc n →L[ℝ] Euc n) : Euc n →ₗ[ℝ] Euc n)
-      = LinearMap.det (f : Euc n →ₗ[ℝ] Euc n) * LinearMap.det (g : Euc n →ₗ[ℝ] Euc n)
+  change LinearMap.det ((f.comp g : AffineBallIsotopy.Euc n →L[ℝ] AffineBallIsotopy.Euc n) : AffineBallIsotopy.Euc n →ₗ[ℝ] AffineBallIsotopy.Euc n)
+      = LinearMap.det (f : AffineBallIsotopy.Euc n →ₗ[ℝ] AffineBallIsotopy.Euc n) * LinearMap.det (g : AffineBallIsotopy.Euc n →ₗ[ℝ] AffineBallIsotopy.Euc n)
   rw [hcoe, LinearMap.det_comp]
 
-private theorem det_one_clm {n : ℕ} : (1 : Euc n →L[ℝ] Euc n).det = 1 := by
-  change LinearMap.det (1 : Euc n →ₗ[ℝ] Euc n) = 1
-  exact map_one _
+private theorem contDiff_of_contMDiff_prod {n : ℕ} {f : ℝ × AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n}
+    (hf : ContMDiff ((𝓘(ℝ, ℝ)).prod (𝓘(ℝ, AffineBallIsotopy.Euc n))) (𝓘(ℝ, AffineBallIsotopy.Euc n)) ∞ f) :
+    ContDiff ℝ ∞ f := by
+  have h : ContMDiff (𝓘(ℝ, ℝ × AffineBallIsotopy.Euc n)) (𝓘(ℝ, AffineBallIsotopy.Euc n)) ∞ f := by
+    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+    exact hf
+  exact contMDiff_iff_contDiff.mp h
 
 theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ}
-    (φ₀ φ₁ : PartialDiffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞)
-    (h₀ : closedBall (0 : Euc n) 2 ⊆ φ₀.source)
-    (h₁ : closedBall (0 : Euc n) 2 ⊆ φ₁.source)
-    {V : Set (Euc n)} (hV : IsOpen V)
-    (hV₀ : φ₀ '' closedBall (0 : Euc n) 2 ⊆ V)
-    (hV₁ : φ₁ '' closedBall (0 : Euc n) 2 ⊆ V)
+    (φ₀ φ₁ : PartialDiffeomorph 𝓘(ℝ, AffineBallIsotopy.Euc n) 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞)
+    (h₀ : closedBall (0 : AffineBallIsotopy.Euc n) 2 ⊆ φ₀.source)
+    (h₁ : closedBall (0 : AffineBallIsotopy.Euc n) 2 ⊆ φ₁.source)
+    {V : Set (AffineBallIsotopy.Euc n)} (hV : IsOpen V)
+    (hV₀ : φ₀ '' closedBall (0 : AffineBallIsotopy.Euc n) 2 ⊆ V)
+    (hV₁ : φ₁ '' closedBall (0 : AffineBallIsotopy.Euc n) 2 ⊆ V)
     (hseg : ∀ t ∈ Icc (0 : ℝ) 1, (1 - t) • φ₀ 0 + t • φ₁ 0 ∈ V)
-    (hori : 0 < (fderiv ℝ (φ₀ : Euc n → Euc n) 0).det *
-      (fderiv ℝ (φ₁ : Euc n → Euc n) 0).det) :
-    ∃ J : ℝ → Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞,
-      ContDiff ℝ ∞ (fun q : ℝ × Euc n => J q.1 q.2) ∧
-      ContDiff ℝ ∞ (fun q : ℝ × Euc n => (J q.1).symm q.2) ∧
-      J 0 = Diffeomorph.refl 𝓘(ℝ, Euc n) (Euc n) ∞ ∧
-      (∀ x ∈ closedBall (0 : Euc n) 2, J 1 (φ₀ x) = φ₁ x) ∧
-      ∃ K : Set (Euc n), IsCompact K ∧ K ⊆ V ∧
+    (hori : 0 < (fderiv ℝ (φ₀ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) 0).det *
+      (fderiv ℝ (φ₁ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) 0).det) :
+    ∃ J : ℝ → Diffeomorph 𝓘(ℝ, AffineBallIsotopy.Euc n) 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞,
+      ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => J q.1 q.2) ∧
+      ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (J q.1).symm q.2) ∧
+      J 0 = Diffeomorph.refl 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞ ∧
+      (∀ x ∈ closedBall (0 : AffineBallIsotopy.Euc n) 2, J 1 (φ₀ x) = φ₁ x) ∧
+      ∃ K : Set (AffineBallIsotopy.Euc n), IsCompact K ∧ K ⊆ V ∧
         ∀ t y, y ∉ K → J t y = y ∧ (J t).symm y = y := by
-  let c : Euc n := φ₀ 0
-  let d : Euc n := φ₁ 0
+  let c : AffineBallIsotopy.Euc n := φ₀ 0
+  let d : AffineBallIsotopy.Euc n := φ₁ 0
   obtain ⟨C₀, hC₀c, hC₀i, hC₀0, hC₀rad, K₀, hK₀c, hK₀V, -, hK₀fix⟩ :=
     exists_diffeomorphs_contracting_embedded_closedBall φ₀ (r := 2) (by norm_num) h₀ hV hV₀
   obtain ⟨C₁, hC₁c, hC₁i, hC₁0, hC₁rad, K₁, hK₁c, hK₁V, -, hK₁fix⟩ :=
     exists_diffeomorphs_contracting_embedded_closedBall φ₁ (r := 2) (by norm_num) h₁ hV hV₁
-  have hC₀cd : ContDiff ℝ ∞ (fun q : ℝ × Euc n => C₀ q.1 q.2) := by
-    have h : ContMDiff (𝓘(ℝ, ℝ × Euc n)) (𝓘(ℝ, Euc n)) ∞
-        (fun q : ℝ × Euc n => C₀ q.1 q.2) := by
-      rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-      exact hC₀c
-    exact contMDiff_iff_contDiff.mp h
-  have hC₀id : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (C₀ q.1).symm q.2) := by
-    have h : ContMDiff (𝓘(ℝ, ℝ × Euc n)) (𝓘(ℝ, Euc n)) ∞
-        (fun q : ℝ × Euc n => (C₀ q.1).symm q.2) := by
-      rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-      exact hC₀i
-    exact contMDiff_iff_contDiff.mp h
-  have hC₁cd : ContDiff ℝ ∞ (fun q : ℝ × Euc n => C₁ q.1 q.2) := by
-    have h : ContMDiff (𝓘(ℝ, ℝ × Euc n)) (𝓘(ℝ, Euc n)) ∞
-        (fun q : ℝ × Euc n => C₁ q.1 q.2) := by
-      rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-      exact hC₁c
-    exact contMDiff_iff_contDiff.mp h
-  have hC₁id : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (C₁ q.1).symm q.2) := by
-    have h : ContMDiff (𝓘(ℝ, ℝ × Euc n)) (𝓘(ℝ, Euc n)) ∞
-        (fun q : ℝ × Euc n => (C₁ q.1).symm q.2) := by
-      rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-      exact hC₁i
-    exact contMDiff_iff_contDiff.mp h
+  have hC₀cd : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => C₀ q.1 q.2) :=
+    contDiff_of_contMDiff_prod hC₀c
+  have hC₀id : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (C₀ q.1).symm q.2) :=
+    contDiff_of_contMDiff_prod hC₀i
+  have hC₁cd : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => C₁ q.1 q.2) :=
+    contDiff_of_contMDiff_prod hC₁c
+  have hC₁id : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (C₁ q.1).symm q.2) :=
+    contDiff_of_contMDiff_prod hC₁i
   have hsegV : (fun t : ℝ => (1 - t) • φ₀ 0 + t • φ₁ 0) '' Icc (0 : ℝ) 1 ⊆ V := by
     rintro y ⟨t, ht, rfl⟩
     exact hseg t ht
-  have hγcont : Continuous fun t : ℝ => (1 - t) • φ₀ 0 + t • φ₁ 0 := by fun_prop
+  have hγcont : Continuous fun t : ℝ => (1 - t) • φ₀ 0 + t • φ₁ 0 :=
+    ((continuous_const.sub continuous_id).smul continuous_const).add
+      (continuous_id.smul continuous_const)
   obtain ⟨δ, hδpos, hδsub⟩ := (isCompact_Icc.image hγcont).exists_cthickening_subset_open hV hsegV
   have htube : ∀ t ∈ Icc (0 : ℝ) 1, closedBall (c + t • (d - c)) δ ⊆ V := by
     intro t ht
@@ -477,55 +473,54 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     intro z hz
     exact hδsub (mem_cthickening_of_dist_le z _ δ _ ⟨t, ht, rfl⟩ (by simpa using hz))
   obtain ⟨T, hTc, hTi, hT0, hT1, KT, hKTc, hKTV, hKTfix⟩ :=
-    DifferentialGeometry.Analysis.exists_compact_isotopy_translate_of_tube
+    DifferentialGeometry.Topology.Manifold.exists_compact_isotopy_translate_of_tube
       (p := c) (q := d) (ρ := δ / 2)
-      (by linarith : (0 : ℝ) ≤ δ / 2) (by linarith : δ / 2 < δ) htube
-  have h0src : (0 : Euc n) ∈ φ₀.source := h₀ (mem_closedBall_self (by norm_num))
-  have h1src : (0 : Euc n) ∈ φ₁.source := h₁ (mem_closedBall_self (by norm_num))
-  have hsymmc : (φ₀.symm : Euc n → Euc n) c = 0 := φ₀.left_inv h0src
-  have hφ₁zero : (φ₁ : Euc n → Euc n) 0 = d := rfl
-  let χ : Euc n → Euc n := fun z => (T 1).symm (φ₁ ((φ₀.symm : Euc n → Euc n) z))
-  let χtilde : Euc n → Euc n := fun y => χ (c + y) - c
+      (half_pos hδpos).le (half_lt_self hδpos) htube
+  have h0src : (0 : AffineBallIsotopy.Euc n) ∈ φ₀.source := h₀ (mem_closedBall_self (by norm_num))
+  have h1src : (0 : AffineBallIsotopy.Euc n) ∈ φ₁.source := h₁ (mem_closedBall_self (by norm_num))
+  have hsymmc : (φ₀.symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) c = 0 := φ₀.left_inv h0src
+  have hφ₁zero : (φ₁ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) 0 = d := rfl
+  let χ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n := fun z => (T 1).symm (φ₁ ((φ₀.symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) z))
+  let χtilde : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n := fun y => χ (c + y) - c
   have hcsrc : c ∈ (φ₀.symm).source := φ₀.map_source h0src
-  have hcsym : (φ₀.symm : Euc n → Euc n) c ∈ φ₁.source := by
+  have hcsym : (φ₀.symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) c ∈ φ₁.source := by
     rw [hsymmc]; exact h1src
-  let S : Set (Euc n) := (φ₀.symm).source ∩ ((φ₀.symm : Euc n → Euc n) ⁻¹' φ₁.source)
+  let S : Set (AffineBallIsotopy.Euc n) := (φ₀.symm).source ∩ ((φ₀.symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) ⁻¹' φ₁.source)
   have hSopen : IsOpen S := (φ₀.symm).toOpenPartialHomeomorph.isOpen_inter_preimage φ₁.open_source
   have hcS : c ∈ S := ⟨hcsrc, hcsym⟩
-  let U' : Set (Euc n) := (fun y : Euc n => c + y) ⁻¹' S
-  have hU'open : IsOpen U' := hSopen.preimage (by fun_prop : Continuous fun y : Euc n => c + y)
-  have h0U' : (0 : Euc n) ∈ U' := by
+  let U' : Set (AffineBallIsotopy.Euc n) := (fun y : AffineBallIsotopy.Euc n => c + y) ⁻¹' S
+  have hU'open : IsOpen U' := hSopen.preimage (continuous_const.add continuous_id)
+  have h0U' : (0 : AffineBallIsotopy.Euc n) ∈ U' := by
     change c + 0 ∈ S
     simpa using hcS
-  have hφ₀diff : DifferentiableAt ℝ (φ₀ : Euc n → Euc n) 0 :=
+  have hφ₀diff : DifferentiableAt ℝ (φ₀ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) 0 :=
     (φ₀.contMDiffOn_toFun.contDiffOn.contDiffAt (φ₀.open_source.mem_nhds h0src)).differentiableAt
       (by simp)
-  have hφ₁diff : DifferentiableAt ℝ (φ₁ : Euc n → Euc n) 0 :=
+  have hφ₁diff : DifferentiableAt ℝ (φ₁ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) 0 :=
     (φ₁.contMDiffOn_toFun.contDiffOn.contDiffAt (φ₁.open_source.mem_nhds h1src)).differentiableAt
       (by simp)
-  have hsymmdiff : DifferentiableAt ℝ ((φ₀.symm) : Euc n → Euc n) c :=
+  have hsymmdiff : DifferentiableAt ℝ ((φ₀.symm) : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) c :=
     ((φ₀.symm).contMDiffOn_toFun.contDiffOn.contDiffAt
       ((φ₀.symm).open_source.mem_nhds hcsrc)).differentiableAt (by simp)
-  have hφ₁diff' : DifferentiableAt ℝ (φ₁ : Euc n → Euc n) ((φ₀.symm) c) := by
+  have hφ₁diff' : DifferentiableAt ℝ (φ₁ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) ((φ₀.symm) c) := by
     rw [hsymmc]
     exact hφ₁diff
   have hχsmooth : ContDiffOn ℝ ∞ χtilde U' := by
-    have hsymmcont : ContDiffOn ℝ ∞ ((φ₀.symm) : Euc n → Euc n) S :=
+    have hsymmcont : ContDiffOn ℝ ∞ ((φ₀.symm) : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) S :=
       ((φ₀.symm).contMDiffOn_toFun.contDiffOn).mono inter_subset_left
-    have hφ₁cont : ContDiffOn ℝ ∞ (φ₁ : Euc n → Euc n) φ₁.source :=
+    have hφ₁cont : ContDiffOn ℝ ∞ (φ₁ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) φ₁.source :=
       φ₁.contMDiffOn_toFun.contDiffOn
-    have h1 : ContDiffOn ℝ ∞ (fun y : Euc n => c + y) U' := by fun_prop
-    have h2 : ContDiffOn ℝ ∞ (fun y : Euc n => (φ₀.symm) (c + y)) U' :=
+    have h1 : ContDiffOn ℝ ∞ (fun y : AffineBallIsotopy.Euc n => c + y) U' :=
+      (contDiff_const.add contDiff_id).contDiffOn
+    have h2 : ContDiffOn ℝ ∞ (fun y : AffineBallIsotopy.Euc n => (φ₀.symm) (c + y)) U' :=
       hsymmcont.comp h1 (fun y hy => hy)
-    have h3 : MapsTo (fun y : Euc n => (φ₀.symm) (c + y)) U' φ₁.source := fun y hy => hy.2
-    have h4 : ContDiffOn ℝ ∞ (fun y : Euc n => φ₁ ((φ₀.symm) (c + y))) U' :=
+    have h3 : MapsTo (fun y : AffineBallIsotopy.Euc n => (φ₀.symm) (c + y)) U' φ₁.source := fun y hy => hy.2
+    have h4 : ContDiffOn ℝ ∞ (fun y : AffineBallIsotopy.Euc n => φ₁ ((φ₀.symm) (c + y))) U' :=
       hφ₁cont.comp h2 h3
-    have h5 : ContDiffOn ℝ ∞ (fun y : Euc n => (T 1).symm (φ₁ ((φ₀.symm) (c + y)))) U' :=
+    have h5 : ContDiffOn ℝ ∞ (fun y : AffineBallIsotopy.Euc n => (T 1).symm (φ₁ ((φ₀.symm) (c + y)))) U' :=
       ((T 1).symm.contDiff.contDiffOn).comp h4 (fun y _ => mem_univ _)
-    have h6 : ContDiffOn ℝ ∞ (fun y : Euc n => (T 1).symm (φ₁ ((φ₀.symm) (c + y))) - c) U' :=
-      h5.sub (contDiffOn_const : ContDiffOn ℝ ∞ (fun _ : Euc n => c) U')
-    have he : (fun y : Euc n => (T 1).symm (φ₁ ((φ₀.symm) (c + y))) - c) = χtilde := rfl
-    rw [← he]
+    have h6 : ContDiffOn ℝ ∞ (fun y : AffineBallIsotopy.Euc n => (T 1).symm (φ₁ ((φ₀.symm) (c + y))) - c) U' :=
+      h5.sub (contDiffOn_const : ContDiffOn ℝ ∞ (fun _ : AffineBallIsotopy.Euc n => c) U')
     exact h6
   have hTinv_ball : ∀ y ∈ closedBall d (δ / 2), (T 1).symm y = y - (d - c) := by
     intro y hy
@@ -540,112 +535,88 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     have hs := Diffeomorph.symm_apply_apply (T 1) (y - (d - c))
     rw [hTy] at hs
     exact hs
-  have hTinv_eq : ((T 1).symm : Euc n → Euc n) =ᶠ[𝓝 d] (fun y : Euc n => y - (d - c)) :=
-    Filter.mem_of_superset (Metric.closedBall_mem_nhds d (by linarith : (0:ℝ) < δ/2)) hTinv_ball
+  have hTinv_eq : ((T 1).symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) =ᶠ[𝓝 d] (fun y : AffineBallIsotopy.Euc n => y - (d - c)) :=
+    Filter.mem_of_superset (Metric.closedBall_mem_nhds d (half_pos hδpos)) hTinv_ball
   have hχtilde0 : χtilde 0 = 0 := by
     have hχc : χ c = c := by
       change (T 1).symm (φ₁ ((φ₀.symm) c)) = c
-      rw [hsymmc, hφ₁zero, hTinv_ball d (mem_closedBall_self (by linarith : (0:ℝ) ≤ δ/2))]
+      rw [hsymmc, hφ₁zero, hTinv_ball d (mem_closedBall_self (half_pos hδpos).le)]
       abel
     change χ (c + 0) - c = 0
     rw [add_zero, hχc, sub_self]
-  have hCdet : (fderiv ℝ ((T 1).symm : Euc n → Euc n) d).det = 1 := by
+  have hCdet : (fderiv ℝ ((T 1).symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) d).det = 1 := by
     rw [Filter.EventuallyEq.fderiv_eq hTinv_eq]
-    have hlin : fderiv ℝ (fun y : Euc n => y - (d - c)) d = 1 :=
+    have hlin : fderiv ℝ (fun y : AffineBallIsotopy.Euc n => y - (d - c)) d = 1 :=
       ((hasFDerivAt_id (𝕜 := ℝ) d).sub_const (d - c)).fderiv
     rw [hlin]
-    exact det_one_clm
-  have hchain : (fderiv ℝ ((φ₀.symm) : Euc n → Euc n) c).comp
-      (fderiv ℝ (φ₀ : Euc n → Euc n) 0) = 1 := by
-    have hev : ((φ₀.symm : Euc n → Euc n) ∘ (φ₀ : Euc n → Euc n)) =ᶠ[𝓝 0] id := by
+    exact show (1 : AffineBallIsotopy.Euc n →L[ℝ] AffineBallIsotopy.Euc n).det = 1 from by
+      change LinearMap.det (1 : AffineBallIsotopy.Euc n →ₗ[ℝ] AffineBallIsotopy.Euc n) = 1
+      exact map_one _
+  have hchain : (fderiv ℝ ((φ₀.symm) : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) c).comp
+      (fderiv ℝ (φ₀ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) 0) = 1 := by
+    have hev : ((φ₀.symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) ∘ (φ₀ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n)) =ᶠ[𝓝 0] id := by
       refine Filter.mem_of_superset
-        (Metric.closedBall_mem_nhds (0 : Euc n) (ε := 2) (by norm_num)) ?_
+        (Metric.closedBall_mem_nhds (0 : AffineBallIsotopy.Euc n) (ε := 2) (by norm_num)) ?_
       intro x hx
       exact φ₀.left_inv (h₀ hx)
-    have h2 : fderiv ℝ ((φ₀.symm : Euc n → Euc n) ∘ (φ₀ : Euc n → Euc n)) 0 = 1 := by
+    have h2 : fderiv ℝ ((φ₀.symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) ∘ (φ₀ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n)) 0 = 1 := by
       rw [Filter.EventuallyEq.fderiv_eq hev, fderiv_id]
       exact ContinuousLinearMap.ext fun x => rfl
-    have h := fderiv_comp (f := (φ₀ : Euc n → Euc n)) (g := (φ₀.symm : Euc n → Euc n))
+    have h := fderiv_comp (f := (φ₀ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n)) (g := (φ₀.symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n))
       (x := 0) hsymmdiff hφ₀diff
     rw [h2] at h
     simpa only [Function.comp_def] using h.symm
-  have hBdet : (fderiv ℝ ((φ₀.symm) : Euc n → Euc n) c).det =
-      ((fderiv ℝ (φ₀ : Euc n → Euc n) 0).det)⁻¹ := by
+  have hBdet : (fderiv ℝ ((φ₀.symm) : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) c).det =
+      ((fderiv ℝ (φ₀ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) 0).det)⁻¹ := by
     have := congrArg ContinuousLinearMap.det hchain
-    rw [det_comp_clm, det_one_clm] at this
+    rw [det_comp_clm, show (1 : AffineBallIsotopy.Euc n →L[ℝ] AffineBallIsotopy.Euc n).det = 1 from by
+      change LinearMap.det (1 : AffineBallIsotopy.Euc n →ₗ[ℝ] AffineBallIsotopy.Euc n) = 1
+      exact map_one _] at this
     exact eq_inv_of_mul_eq_one_left this
-  have hTinv_diff : DifferentiableAt ℝ ((T 1).symm : Euc n → Euc n) d :=
+  have hTinv_diff : DifferentiableAt ℝ ((T 1).symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) d :=
     ((T 1).symm.contDiff.differentiable (by simp)).differentiableAt
-  have hφ₁symm_diff : DifferentiableAt ℝ ((T 1).symm : Euc n → Euc n) (φ₁ ((φ₀.symm) c)) := by
+  have hφ₁symm_diff : DifferentiableAt ℝ ((T 1).symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) (φ₁ ((φ₀.symm) c)) := by
     rw [hsymmc, hφ₁zero]
     exact hTinv_diff
-  have hχfderiv : fderiv ℝ χ c = (fderiv ℝ ((T 1).symm : Euc n → Euc n) d).comp
-      ((fderiv ℝ (φ₁ : Euc n → Euc n) 0).comp
-        (fderiv ℝ ((φ₀.symm) : Euc n → Euc n) c)) := by
-    have hinner : DifferentiableAt ℝ (fun z : Euc n => φ₁ ((φ₀.symm) z)) c :=
-      hφ₁diff'.comp c hsymmdiff
-    have hcomp1 : fderiv ℝ (fun z : Euc n => φ₁ ((φ₀.symm) z)) c =
-        (fderiv ℝ (φ₁ : Euc n → Euc n) 0).comp
-          (fderiv ℝ ((φ₀.symm) : Euc n → Euc n) c) := by
-      have h := fderiv_comp (f := ((φ₀.symm) : Euc n → Euc n)) (g := (φ₁ : Euc n → Euc n))
-        (x := c) hφ₁diff' hsymmdiff
-      rw [hsymmc] at h
-      simpa only [Function.comp_def] using h
-    have h := fderiv_comp (f := (fun z : Euc n => φ₁ ((φ₀.symm) z)))
-      (g := ((T 1).symm : Euc n → Euc n)) (x := c) hφ₁symm_diff hinner
-    rw [hsymmc, hφ₁zero, hcomp1] at h
+  have hχfderiv : fderiv ℝ χ c = (fderiv ℝ ((T 1).symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) d).comp
+      ((fderiv ℝ (φ₁ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) 0).comp
+        (fderiv ℝ ((φ₀.symm) : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) c)) := by
+    have hinner := hφ₁diff'.hasFDerivAt.comp c hsymmdiff.hasFDerivAt
+    have houter := hφ₁symm_diff.hasFDerivAt.comp c hinner
+    have h := houter.fderiv
+    rw [hsymmc, hφ₁zero] at h
     simpa only [Function.comp_def, χ] using h
   have hχtilde_fderiv : fderiv ℝ χtilde 0 = fderiv ℝ χ c := by
     have hinner : DifferentiableAt ℝ χ c :=
       hφ₁symm_diff.comp c (hφ₁diff'.comp c hsymmdiff)
-    have hshift : HasFDerivAt (fun y : Euc n => c + y) (1 : Euc n →L[ℝ] Euc n) 0 :=
+    have hshift : HasFDerivAt (fun y : AffineBallIsotopy.Euc n => c + y) (1 : AffineBallIsotopy.Euc n →L[ℝ] AffineBallIsotopy.Euc n) 0 :=
       (hasFDerivAt_id (𝕜 := ℝ) 0).const_add c
-    have hχshift : HasFDerivAt (fun y : Euc n => χ (c + y))
-        ((fderiv ℝ χ c).comp (1 : Euc n →L[ℝ] Euc n)) 0 :=
-      by
-        have hinner' : DifferentiableAt ℝ χ (c + 0) := by
-          rw [add_zero]
-          exact hinner
-        have h := HasFDerivAt.comp (x := (0 : Euc n)) (f := fun y : Euc n => c + y)
-          (g := χ) hinner'.hasFDerivAt hshift
-        rw [add_zero] at h
-        simpa only [Function.comp_def] using h
-    have h2 : HasFDerivAt (fun y : Euc n => χ (c + y) - c)
-        ((fderiv ℝ χ c).comp (1 : Euc n →L[ℝ] Euc n)) 0 := hχshift.sub_const c
-    have he : χtilde = fun y : Euc n => χ (c + y) - c := rfl
-    rw [he, h2.fderiv]
-    ext x
-    simp
+    have hinner' : DifferentiableAt ℝ χ (c + 0) := by
+      rw [add_zero]
+      exact hinner
+    have hχshift := hinner'.hasFDerivAt.comp (0 : AffineBallIsotopy.Euc n) hshift
+    have h := (hχshift.sub_const c).fderiv
+    rw [add_zero] at h
+    exact h.trans (ContinuousLinearMap.ext fun x => rfl)
   have hdetχ : (fderiv ℝ χtilde 0).det =
-      (fderiv ℝ (φ₁ : Euc n → Euc n) 0).det *
-        ((fderiv ℝ (φ₀ : Euc n → Euc n) 0).det)⁻¹ := by
+      (fderiv ℝ (φ₁ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) 0).det *
+        ((fderiv ℝ (φ₀ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) 0).det)⁻¹ := by
     rw [hχtilde_fderiv, hχfderiv, det_comp_clm, det_comp_clm, hCdet, hBdet, one_mul]
   have hpos : 0 < (fderiv ℝ χtilde 0).det := by
-    rw [hdetχ]
-    have hA0ne : (fderiv ℝ (φ₀ : Euc n → Euc n) 0).det ≠ 0 := by
-      intro h0
-      rw [h0, zero_mul] at hori
-      exact lt_irrefl 0 hori
-    have hsq : 0 < ((fderiv ℝ (φ₀ : Euc n → Euc n) 0).det) ^ 2 := by
-      rw [sq]
-      exact mul_self_pos.mpr hA0ne
-    have hmain : (fderiv ℝ (φ₁ : Euc n → Euc n) 0).det *
-        ((fderiv ℝ (φ₀ : Euc n → Euc n) 0).det)⁻¹ =
-        ((fderiv ℝ (φ₀ : Euc n → Euc n) 0).det *
-          (fderiv ℝ (φ₁ : Euc n → Euc n) 0).det) /
-          ((fderiv ℝ (φ₀ : Euc n → Euc n) 0).det) ^ 2 := by
-      field_simp
-    rw [hmain]
-    exact div_pos hori hsq
+    rw [hdetχ, ← div_eq_mul_inv]
+    rcases mul_pos_iff.mp hori with h | h
+    · exact div_pos h.2 h.1
+    · exact div_pos_of_neg_of_neg h.2 h.1
   obtain ⟨ρ', hρ'pos, hρ'V⟩ : ∃ ρ' : ℝ, 0 < ρ' ∧ closedBall c ρ' ⊆ V := by
     have hcV : c ∈ V := hV₀ ⟨0, mem_closedBall_self (by norm_num), rfl⟩
     obtain ⟨ρ₀, hρ₀pos, hρ₀V⟩ := Metric.mem_nhds_iff.mp (hV.mem_nhds hcV)
-    exact ⟨ρ₀ / 2, by linarith, fun z hz => hρ₀V (Metric.closedBall_subset_ball (by linarith) hz)⟩
+    exact ⟨ρ₀ / 2, half_pos hρ₀pos,
+      fun z hz => hρ₀V (Metric.closedBall_subset_ball (half_lt_self hρ₀pos) hz)⟩
   obtain ⟨Kg, hKgc, hKgsub, hKgerm⟩ :=
     exists_realizesGerm_of_det_pos_closedBall hU'open h0U' hχsmooth hχtilde0 hpos hρ'pos
   obtain ⟨-, -, E, hEc, hEi, hE0, hEgerm, hEfix⟩ := hKgerm
   obtain ⟨εg, hεgpos, hεgeq⟩ := Metric.eventually_nhds_iff.mp hEgerm
-  let Dτ : ℝ → Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞ := fun t =>
+  let Dτ : ℝ → Diffeomorph 𝓘(ℝ, AffineBallIsotopy.Euc n) 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞ := fun t =>
     (modelTranslateDiffeomorph n (-c)).trans ((E t).trans (modelTranslateDiffeomorph n c))
   have hDτapply : ∀ t z, Dτ t z = c + E t (z - c) := by
     intro t z
@@ -661,33 +632,35 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     have hs := Diffeomorph.symm_apply_apply (Dτ t) (c + (E t).symm (z - c))
     rw [h] at hs
     exact hs
-  have hDτc : ContDiff ℝ ∞ (fun q : ℝ × Euc n => Dτ q.1 q.2) := by
-    have hbody : ContDiff ℝ ∞ (fun q : ℝ × Euc n => c + E q.1 (q.2 - c)) := by
-      have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, q.2 - c)) := by fun_prop
-      have h1 : ContDiff ℝ ∞ (fun q : ℝ × Euc n => E q.1 (q.2 - c)) := by
+  have hDτc : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => Dτ q.1 q.2) := by
+    have hbody : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => c + E q.1 (q.2 - c)) := by
+      have hmap : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (q.1, q.2 - c)) :=
+        contDiff_fst.prodMk (contDiff_snd.sub contDiff_const)
+      have h1 : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => E q.1 (q.2 - c)) := by
         have h := hEc.comp hmap
         simpa only [Function.comp_def] using h
-      exact (contDiff_const : ContDiff ℝ ∞ (fun _ : ℝ × Euc n => c)).add h1
-    have he : (fun q : ℝ × Euc n => Dτ q.1 q.2) =
-        fun q : ℝ × Euc n => c + E q.1 (q.2 - c) := by
+      exact (contDiff_const : ContDiff ℝ ∞ (fun _ : ℝ × AffineBallIsotopy.Euc n => c)).add h1
+    have he : (fun q : ℝ × AffineBallIsotopy.Euc n => Dτ q.1 q.2) =
+        fun q : ℝ × AffineBallIsotopy.Euc n => c + E q.1 (q.2 - c) := by
       funext q
       exact hDτapply q.1 q.2
     rw [he]
     exact hbody
-  have hDτi : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (Dτ q.1).symm q.2) := by
-    have hbody : ContDiff ℝ ∞ (fun q : ℝ × Euc n => c + (E q.1).symm (q.2 - c)) := by
-      have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, q.2 - c)) := by fun_prop
-      have h1 : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (E q.1).symm (q.2 - c)) := by
+  have hDτi : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (Dτ q.1).symm q.2) := by
+    have hbody : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => c + (E q.1).symm (q.2 - c)) := by
+      have hmap : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (q.1, q.2 - c)) :=
+        contDiff_fst.prodMk (contDiff_snd.sub contDiff_const)
+      have h1 : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (E q.1).symm (q.2 - c)) := by
         have h := hEi.comp hmap
         simpa only [Function.comp_def] using h
-      exact (contDiff_const : ContDiff ℝ ∞ (fun _ : ℝ × Euc n => c)).add h1
-    have he : (fun q : ℝ × Euc n => (Dτ q.1).symm q.2) =
-        fun q : ℝ × Euc n => c + (E q.1).symm (q.2 - c) := by
+      exact (contDiff_const : ContDiff ℝ ∞ (fun _ : ℝ × AffineBallIsotopy.Euc n => c)).add h1
+    have he : (fun q : ℝ × AffineBallIsotopy.Euc n => (Dτ q.1).symm q.2) =
+        fun q : ℝ × AffineBallIsotopy.Euc n => c + (E q.1).symm (q.2 - c) := by
       funext q
       exact hDτsymm q.1 q.2
     rw [he]
     exact hbody
-  have hDτ0 : Dτ 0 = Diffeomorph.refl 𝓘(ℝ, Euc n) (Euc n) ∞ := by
+  have hDτ0 : Dτ 0 = Diffeomorph.refl 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞ := by
     apply Diffeomorph.ext
     intro z
     rw [hDτapply]
@@ -696,7 +669,7 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     abel
   have hDτfix : ∀ t z, z ∉ closedBall c ρ' → Dτ t z = z ∧ (Dτ t).symm z = z := by
     intro t z hz
-    have hzc : z - c ∉ Metric.closedBall (0 : Euc n) ρ' := fun h =>
+    have hzc : z - c ∉ Metric.closedBall (0 : AffineBallIsotopy.Euc n) ρ' := fun h =>
       hz (by simpa [Metric.mem_closedBall, dist_eq_norm] using h)
     have hK : z - c ∉ Kg := fun h => hzc (hKgsub h)
     have h1 := (hEfix t (z - c) hK).1
@@ -708,12 +681,12 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
       abel
   have hDτgerm : ∀ z, dist z c < εg → Dτ 1 z = χ z := by
     intro z hz
-    have hzc : dist (z - c) (0 : Euc n) < εg := by simpa [dist_eq_norm] using hz
+    have hzc : dist (z - c) (0 : AffineBallIsotopy.Euc n) < εg := by simpa [dist_eq_norm] using hz
     rw [hDτapply, hεgeq hzc]
     change c + (χ (c + (z - c)) - c) = χ z
     rw [show c + (z - c) = z from by abel]
     abel
-  let G : ℝ → Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞ :=
+  let G : ℝ → Diffeomorph 𝓘(ℝ, AffineBallIsotopy.Euc n) 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞ :=
     fun t => (Dτ t).trans (T t)
   have hGapply : ∀ t x, G t x = T t (Dτ t x) := fun t x => rfl
   have hGsymm : ∀ t x, (G t).symm x = (Dτ t).symm ((T t).symm x) := by
@@ -721,7 +694,7 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     change ((Dτ t).trans (T t)).symm x = (Dτ t).symm ((T t).symm x)
     rw [Diffeomorph.symm_trans']
     rfl
-  have hG0 : G 0 = Diffeomorph.refl 𝓘(ℝ, Euc n) (Euc n) ∞ := by
+  have hG0 : G 0 = Diffeomorph.refl 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞ := by
     apply Diffeomorph.ext
     intro x
     rw [hGapply]
@@ -729,22 +702,22 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     have h2 : T 0 x = x := by rw [hT0]; rfl
     rw [h1, h2]
     simp only [Diffeomorph.coe_refl, id_eq]
-  have hGc : ContDiff ℝ ∞ (fun q : ℝ × Euc n => G q.1 q.2) := by
-    have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, Dτ q.1 q.2)) :=
+  have hGc : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => G q.1 q.2) := by
+    have hmap : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (q.1, Dτ q.1 q.2)) :=
       contDiff_fst.prodMk hDτc
     have h := hTc.comp hmap
-    have he : (fun q : ℝ × Euc n => G q.1 q.2) =
-        fun q : ℝ × Euc n => T q.1 (Dτ q.1 q.2) := by
+    have he : (fun q : ℝ × AffineBallIsotopy.Euc n => G q.1 q.2) =
+        fun q : ℝ × AffineBallIsotopy.Euc n => T q.1 (Dτ q.1 q.2) := by
       funext q
       exact hGapply q.1 q.2
     rw [he]
     simpa only [Function.comp_def] using h
-  have hGi : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (G q.1).symm q.2) := by
-    have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, (T q.1).symm q.2)) :=
+  have hGi : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (G q.1).symm q.2) := by
+    have hmap : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (q.1, (T q.1).symm q.2)) :=
       contDiff_fst.prodMk hTi
     have h := hDτi.comp hmap
-    have he : (fun q : ℝ × Euc n => (G q.1).symm q.2) =
-        fun q : ℝ × Euc n => (Dτ q.1).symm ((T q.1).symm q.2) := by
+    have he : (fun q : ℝ × AffineBallIsotopy.Euc n => (G q.1).symm q.2) =
+        fun q : ℝ × AffineBallIsotopy.Euc n => (Dτ q.1).symm ((T q.1).symm q.2) := by
       funext q
       exact hGsymm q.1 q.2
     rw [he]
@@ -763,7 +736,7 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     rw [hGapply, hDτgerm z hz]
     change T 1 ((T 1).symm (φ₁ ((φ₀.symm) z))) = φ₁ ((φ₀.symm) z)
     rw [Diffeomorph.apply_symm_apply]
-  have hφ₀cont : ContinuousAt (φ₀ : Euc n → Euc n) 0 :=
+  have hφ₀cont : ContinuousAt (φ₀ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) 0 :=
     φ₀.contMDiffOn_toFun.continuousOn.continuousAt (φ₀.open_source.mem_nhds h0src)
   obtain ⟨η, hηpos, hηsub⟩ := Metric.mem_nhds_iff.mp (hφ₀cont (Metric.ball_mem_nhds c hεgpos))
   let s : ℝ := max 0 (Real.log (4 / η))
@@ -771,22 +744,26 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
   have hexp_le : Real.exp (-s) ≤ η / 4 := by
     have h1 : Real.log (4 / η) ≤ s := le_max_right _ _
     have h2 : Real.exp (-s) ≤ Real.exp (-(Real.log (4 / η))) :=
-      Real.exp_le_exp.mpr (by linarith)
+      Real.exp_le_exp.mpr (neg_le_neg h1)
     have h3 : Real.exp (-(Real.log (4 / η))) = η / 4 := by
       have h4 : -(Real.log (4 / η)) = Real.log (η / 4) := by
         rw [Real.log_div (by norm_num : (4 : ℝ) ≠ 0) hηpos.ne',
           Real.log_div hηpos.ne' (by norm_num : (4 : ℝ) ≠ 0)]
         ring
       rw [h4, Real.exp_log (by positivity : (0 : ℝ) < η / 4)]
-    linarith [h2, h3.le, h3.ge]
-  have hmemN : ∀ x ∈ closedBall (0 : Euc n) 2, φ₀ (Real.exp (-s) • x) ∈ Metric.ball c εg := by
+    exact h2.trans_eq h3
+  have hmemN : ∀ x ∈ closedBall (0 : AffineBallIsotopy.Euc n) 2, φ₀ (Real.exp (-s) • x) ∈ Metric.ball c εg := by
     intro x hx
     refine hηsub ?_
     rw [Metric.mem_ball, dist_zero_right]
     have hxn : ‖x‖ ≤ 2 := by simpa [mem_closedBall_zero_iff] using hx
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos (-s))]
-    nlinarith [hexp_le, hxn, Real.exp_pos (-s), hηpos]
-  let J : ℝ → Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞ := fun t =>
+    calc
+      Real.exp (-s) * ‖x‖ ≤ (η / 4) * 2 :=
+        mul_le_mul hexp_le hxn (norm_nonneg x) (div_nonneg hηpos.le (by norm_num))
+      _ = η / 2 := by ring
+      _ < η := half_lt_self hηpos
+  let J : ℝ → Diffeomorph 𝓘(ℝ, AffineBallIsotopy.Euc n) 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞ := fun t =>
     (C₀ (s * t)).trans ((G t).trans ((C₁ (s * t)).symm))
   have hJapply : ∀ t x, J t x = (C₁ (s * t)).symm (G t (C₀ (s * t) x)) := fun t x => rfl
   have hJsymm : ∀ t y, (J t).symm y = (C₀ (s * t)).symm ((G t).symm (C₁ (s * t) y)) := by
@@ -798,7 +775,7 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
       ((C₀ (s * t)).symm ((G t).symm (C₁ (s * t) y)))
     rw [h] at hs
     exact hs
-  have hJ0 : J 0 = Diffeomorph.refl 𝓘(ℝ, Euc n) (Euc n) ∞ := by
+  have hJ0 : J 0 = Diffeomorph.refl 𝓘(ℝ, AffineBallIsotopy.Euc n) (AffineBallIsotopy.Euc n) ∞ := by
     apply Diffeomorph.ext
     intro x
     rw [hJapply]
@@ -807,7 +784,7 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     have h3 : (C₁ (s * 0)).symm x = x := by rw [mul_zero, hC₁0]; rfl
     rw [h1, h2, h3]
     simp only [Diffeomorph.coe_refl, id_eq]
-  have hJ1 : ∀ x ∈ closedBall (0 : Euc n) 2, J 1 (φ₀ x) = φ₁ x := by
+  have hJ1 : ∀ x ∈ closedBall (0 : AffineBallIsotopy.Euc n) 2, J 1 (φ₀ x) = φ₁ x := by
     intro x hx
     rw [hJapply, mul_one]
     have hC0x : C₀ s (φ₀ x) = φ₀ (Real.exp (-s) • x) := by
@@ -819,52 +796,50 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
       have hxn : ‖x‖ ≤ 2 := by simpa [mem_closedBall_zero_iff] using hx
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos (-s))]
       have hexp1 : Real.exp (-s) ≤ 1 := Real.exp_le_one_iff.mpr (neg_nonpos.mpr hs_nonneg)
-      nlinarith [hexp1, hxn, norm_nonneg x, Real.exp_pos (-s)]
-    have hsymm_apply : (φ₀.symm.toPartialEquiv : Euc n → Euc n)
+      exact (mul_le_of_le_one_left (norm_nonneg x) hexp1).trans hxn
+    have hsymm_apply : (φ₀.symm.toPartialEquiv : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n)
         (φ₀.toPartialEquiv (Real.exp (-s) • x)) = Real.exp (-s) • x := φ₀.left_inv hsrc
     rw [hsymm_apply, ← hC₁rad s x hs_nonneg hx, Diffeomorph.symm_apply_apply]
-  have hC₀cs : ContDiff ℝ ∞ (fun q : ℝ × Euc n => C₀ (s * q.1) q.2) := by
-    have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (s * q.1, q.2)) := by fun_prop
-    have h := hC₀cd.comp hmap
+  have htimeMap : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (s * q.1, q.2)) :=
+    (contDiff_const.mul contDiff_fst).prodMk contDiff_snd
+  have hC₀cs : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => C₀ (s * q.1) q.2) := by
+    have h := hC₀cd.comp htimeMap
     simpa only [Function.comp_def] using h
-  have hC₀is : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (C₀ (s * q.1)).symm q.2) := by
-    have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (s * q.1, q.2)) := by fun_prop
-    have h := hC₀id.comp hmap
+  have hC₀is : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (C₀ (s * q.1)).symm q.2) := by
+    have h := hC₀id.comp htimeMap
     simpa only [Function.comp_def] using h
-  have hC₁cs : ContDiff ℝ ∞ (fun q : ℝ × Euc n => C₁ (s * q.1) q.2) := by
-    have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (s * q.1, q.2)) := by fun_prop
-    have h := hC₁cd.comp hmap
+  have hC₁cs : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => C₁ (s * q.1) q.2) := by
+    have h := hC₁cd.comp htimeMap
     simpa only [Function.comp_def] using h
-  have hC₁is : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (C₁ (s * q.1)).symm q.2) := by
-    have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (s * q.1, q.2)) := by fun_prop
-    have h := hC₁id.comp hmap
+  have hC₁is : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (C₁ (s * q.1)).symm q.2) := by
+    have h := hC₁id.comp htimeMap
     simpa only [Function.comp_def] using h
-  have hJc : ContDiff ℝ ∞ (fun q : ℝ × Euc n => J q.1 q.2) := by
-    have hm1 : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, C₀ (s * q.1) q.2)) :=
+  have hJc : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => J q.1 q.2) := by
+    have hm1 : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (q.1, C₀ (s * q.1) q.2)) :=
       contDiff_fst.prodMk hC₀cs
-    have hinner : ContDiff ℝ ∞ (fun q : ℝ × Euc n => G q.1 (C₀ (s * q.1) q.2)) := by
+    have hinner : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => G q.1 (C₀ (s * q.1) q.2)) := by
       have h := hGc.comp hm1
       simpa only [Function.comp_def] using h
-    have hm2 : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, G q.1 (C₀ (s * q.1) q.2))) :=
+    have hm2 : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (q.1, G q.1 (C₀ (s * q.1) q.2))) :=
       contDiff_fst.prodMk hinner
     have h := hC₁is.comp hm2
-    have he : (fun q : ℝ × Euc n => J q.1 q.2) =
-        fun q : ℝ × Euc n => (C₁ (s * q.1)).symm (G q.1 (C₀ (s * q.1) q.2)) := by
+    have he : (fun q : ℝ × AffineBallIsotopy.Euc n => J q.1 q.2) =
+        fun q : ℝ × AffineBallIsotopy.Euc n => (C₁ (s * q.1)).symm (G q.1 (C₀ (s * q.1) q.2)) := by
       funext q
       exact hJapply q.1 q.2
     rw [he]
     simpa only [Function.comp_def] using h
-  have hJi : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (J q.1).symm q.2) := by
-    have hm1 : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, C₁ (s * q.1) q.2)) :=
+  have hJi : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (J q.1).symm q.2) := by
+    have hm1 : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (q.1, C₁ (s * q.1) q.2)) :=
       contDiff_fst.prodMk hC₁cs
-    have hinner : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (G q.1).symm (C₁ (s * q.1) q.2)) := by
+    have hinner : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (G q.1).symm (C₁ (s * q.1) q.2)) := by
       have h := hGi.comp hm1
       simpa only [Function.comp_def] using h
-    have hm2 : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, (G q.1).symm (C₁ (s * q.1) q.2))) :=
+    have hm2 : ContDiff ℝ ∞ (fun q : ℝ × AffineBallIsotopy.Euc n => (q.1, (G q.1).symm (C₁ (s * q.1) q.2))) :=
       contDiff_fst.prodMk hinner
     have h := hC₀is.comp hm2
-    have he : (fun q : ℝ × Euc n => (J q.1).symm q.2) =
-        fun q : ℝ × Euc n => (C₀ (s * q.1)).symm ((G q.1).symm (C₁ (s * q.1) q.2)) := by
+    have he : (fun q : ℝ × AffineBallIsotopy.Euc n => (J q.1).symm q.2) =
+        fun q : ℝ × AffineBallIsotopy.Euc n => (C₀ (s * q.1)).symm ((G q.1).symm (C₁ (s * q.1) q.2)) := by
       funext q
       exact hJsymm q.1 q.2
     rw [he]

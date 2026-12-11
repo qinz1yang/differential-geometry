@@ -1,23 +1,75 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.DynamicProgramming
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMinimizerInterior
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import DifferentialGeometry.Analysis.Integration.IntervalIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMinimizerInterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.DynamicProgramming
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.LeftRight
+import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 universe u uE uH
@@ -25,32 +77,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+local instance ReducedLengthHamiltonJacobi.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance ReducedLengthHamiltonJacobi.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance ReducedLengthHamiltonJacobi.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
-
-private theorem deriv_le_of_eventually_integral_upper_bound
-    {f L : ℝ → ℝ} {b d : ℝ} (hf : HasDerivAt f d b)
-    (hL : Continuous L)
-    (hbound : ∀ᶠ a in 𝓝[<] b, f b ≤ f a + ∫ s in a..b, L s) :
-    d ≤ L b := by
-  have hI : HasDerivAt (fun a ↦ ∫ s in a..b, L s) (-L b) b :=
-    intervalIntegral.integral_hasDerivAt_left
-      (by simp) hL.stronglyMeasurable.stronglyMeasurableAtFilter hL.continuousAt
-  have hG := hf.add hI
-  have hlim := hG.tendsto_slope.mono_left (nhdsLT_le_nhdsNE b)
-  have hnonpos : d + -L b ≤ 0 := by
-    apply le_of_tendsto hlim
-    filter_upwards [hbound, self_mem_nhdsWithin] with a ha hab
-    rw [slope_def_field]
-    apply div_nonpos_of_nonneg_of_nonpos
-    · simpa only [Pi.add_apply, intervalIntegral.integral_same, add_zero, sub_nonneg] using ha
-    · exact sub_nonpos.mpr hab.le
-  linarith
 
 theorem ancient_lCost_terminal_le_add_lRegularizedAction
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -80,7 +112,7 @@ private theorem ancient_lCost_terminal_upper_test_deriv_le
     have h := lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha
     exact h.comp_continuous (continuous_const.prodMk continuous_id)
       (fun a ↦ by change 0 - a ^ 2 ≤ 0; nlinarith [sq_nonneg a])
-  apply deriv_le_of_eventually_integral_upper_bound hphi hlag
+  apply DifferentialGeometry.Analysis.Integration.hasDerivAt_le_of_eventually_le_add_intervalIntegral hphi hlag
   filter_upwards [hupper.filter_mono nhdsWithin_le_nhds,
     (eventually_gt_nhds hb).filter_mono nhdsWithin_le_nhds,
     self_mem_nhdsWithin] with a haupper ha hab
@@ -97,14 +129,14 @@ theorem ancient_lCost_hamilton_jacobi_upper_test_terminal
     (hupper : ∀ᶠ z : ℝ × F.M in 𝓝 (b, q),
       lCost F.S 0 p z.2 (z.1 ^ 2) ≤ phi z.1 z.2) :
     deriv (fun a ↦ phi a q) b +
-        (1 / 2 : ℝ) * (F.S.base.metric (-(b ^ 2))).inner q
-          (gradientFun (F.S.base.metric (-(b ^ 2))) (phi b) q)
-          (gradientFun (F.S.base.metric (-(b ^ 2))) (phi b) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-(b ^ 2))).inner q
+          (gradientFun (F.S.metric (-(b ^ 2))) (phi b) q)
+          (gradientFun (F.S.metric (-(b ^ 2))) (phi b) q) -
         2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q ≤ 0 := by
-  let g := F.S.base.metric (-(b ^ 2))
+  let g := F.S.metric (-(b ^ 2))
   let v := gradientFun g (phi b) q
   obtain ⟨eta, heta, _, heta0, hetav⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.exists_smooth_curve
+    DifferentialGeometry.Geometry.Comparison.Variation.Curve.exists_smooth_curve
       q v Set.univ isOpen_univ (Set.mem_univ q)
   let alpha : ℝ → F.M := fun a ↦ eta (a - b)
   have hshift : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun a : ℝ ↦ a - b) :=
@@ -135,7 +167,7 @@ theorem ancient_lCost_hamilton_jacobi_upper_test_terminal
   have hbound := ancient_lCost_terminal_upper_test_deriv_le F hF hb p alpha
     (halpha.of_le (by simp)) (fun a ↦ phi a (alpha a)) hcurve
     (by simpa only [halphab] using heq) (htend.eventually hupper)
-  simp only [lRegularizedLagrangian, lVelocity, zero_sub] at hbound
+  simp only [lRegularizedLagrangian, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, zero_sub] at hbound
   erw [halphav, halphab] at hbound
   change deriv (fun a ↦ phi a q) b + (1 / 2 : ℝ) * g.inner q v v -
     2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q ≤ 0
@@ -152,14 +184,14 @@ theorem ancient_lCost_hamilton_jacobi_lower_test_terminal
     (hlower : ∀ᶠ z : ℝ × F.M in 𝓝 (b, q),
       phi z.1 z.2 ≤ lCost F.S 0 p z.2 (z.1 ^ 2)) :
     0 ≤ deriv (fun a ↦ phi a q) b +
-        (1 / 2 : ℝ) * (F.S.base.metric (-(b ^ 2))).inner q
-          (gradientFun (F.S.base.metric (-(b ^ 2))) (phi b) q)
-          (gradientFun (F.S.base.metric (-(b ^ 2))) (phi b) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-(b ^ 2))).inner q
+          (gradientFun (F.S.metric (-(b ^ 2))) (phi b) q)
+          (gradientFun (F.S.metric (-(b ^ 2))) (phi b) q) -
         2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q := by
   obtain ⟨alpha, halpha, _, hstart, hend, hcost, _⟩ :=
     exists_lRegularizedMin_contMDiff_one_regularizedGeodesicOn_of_ancient F hF p q (sq_pos_of_pos hb)
   rw [Real.sqrt_sq hb.le] at hend hcost
-  let g := F.S.base.metric (-(b ^ 2))
+  let g := F.S.metric (-(b ^ 2))
   have hlag : Continuous (fun a ↦ lRegularizedLagrangian F.S 0 alpha a) := by
     have h := lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha
     exact h.comp_continuous (continuous_const.prodMk continuous_id)
@@ -195,7 +227,7 @@ theorem ancient_lCost_hamilton_jacobi_lower_test_terminal
   have hsq := metric_inner_self_nonneg g (alpha b) (v - w)
   simp only [map_sub, sub_apply] at hsq
   have hsym := g.symm (alpha b) v w
-  simp only [lRegularizedLagrangian, lVelocity, zero_sub] at heqderiv
+  simp only [lRegularizedLagrangian, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, zero_sub] at heqderiv
   change deriv (fun a ↦ phi a q) b + g.inner (alpha b) w v -
     ((1 / 2 : ℝ) * g.inner (alpha b) v v +
       2 * b ^ 2 * F.S.scalar (-(b ^ 2)) (alpha b)) = 0 at heqderiv
@@ -216,14 +248,14 @@ private theorem hamiltonian_square_root_rescaling
     let b := Real.sqrt tau
     let psi : ℝ → F.M → ℝ := fun a y ↦ 2 * a * phi (a ^ 2) y
     deriv (fun a ↦ psi a q) b +
-        (1 / 2 : ℝ) * (F.S.base.metric (-(b ^ 2))).inner q
-          (gradientFun (F.S.base.metric (-(b ^ 2))) (psi b) q)
-          (gradientFun (F.S.base.metric (-(b ^ 2))) (psi b) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-(b ^ 2))).inner q
+          (gradientFun (F.S.metric (-(b ^ 2))) (psi b) q)
+          (gradientFun (F.S.metric (-(b ^ 2))) (psi b) q) -
         2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q =
       4 * tau * (deriv (fun a ↦ phi a q) tau +
-        (1 / 2 : ℝ) * (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-tau)).inner q
+          (gradientFun (F.S.metric (-tau)) (phi tau) q)
+          (gradientFun (F.S.metric (-tau)) (phi tau) q) -
         (1 / 2 : ℝ) * F.S.scalar (-tau) q + phi tau q / (2 * tau)) := by
   let b := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.mpr htau
@@ -249,10 +281,10 @@ private theorem hamiltonian_square_root_rescaling
       _ = _ := by rw [hb2]
   have hspace : MDifferentiableAt I 𝓘(ℝ, ℝ) (phi tau) q :=
     hphi.comp q (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
-  have hgrad : gradientFun (F.S.base.metric (-(b ^ 2))) (psi b) q =
-      (2 * b) • gradientFun (F.S.base.metric (-tau)) (phi tau) q := by
+  have hgrad : gradientFun (F.S.metric (-(b ^ 2))) (psi b) q =
+      (2 * b) • gradientFun (F.S.metric (-tau)) (phi tau) q := by
     rw [hb2]
-    change gradientFun (F.S.base.metric (-tau)) ((2 * b) • phi (b ^ 2)) q = _
+    change gradientFun (F.S.metric (-tau)) ((2 * b) • phi (b ^ 2)) q = _
     rw [hb2, gradientFun_const_smul _ _ hspace]
   change deriv (fun a ↦ psi a q) b + _ - _ = _
   rw [hpsitime.deriv, hgrad, hb2,
@@ -271,9 +303,9 @@ theorem ancient_redLength_hamilton_jacobi_upper_test_terminal
     (hupper : ∀ᶠ z : ℝ × F.M in 𝓝 (tau, q),
       redLength F.S 0 p z.2 z.1 ≤ phi z.1 z.2) :
     deriv (fun a ↦ phi a q) tau +
-        (1 / 2 : ℝ) * (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-tau)).inner q
+          (gradientFun (F.S.metric (-tau)) (phi tau) q)
+          (gradientFun (F.S.metric (-tau)) (phi tau) q) -
         (1 / 2 : ℝ) * F.S.scalar (-tau) q + phi tau q / (2 * tau) ≤ 0 := by
   let b := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.mpr htau
@@ -319,9 +351,9 @@ theorem ancient_redLength_hamilton_jacobi_lower_test_terminal
     (hlower : ∀ᶠ z : ℝ × F.M in 𝓝 (tau, q),
       phi z.1 z.2 ≤ redLength F.S 0 p z.2 z.1) :
     0 ≤ deriv (fun a ↦ phi a q) tau +
-        (1 / 2 : ℝ) * (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-tau)).inner q
+          (gradientFun (F.S.metric (-tau)) (phi tau) q)
+          (gradientFun (F.S.metric (-tau)) (phi tau) q) -
         (1 / 2 : ℝ) * F.S.scalar (-tau) q + phi tau q / (2 * tau) := by
   let b := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.mpr htau
@@ -364,9 +396,9 @@ theorem ancient_redLength_hamilton_jacobi_of_mdifferentiableAt_terminal
     (h : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ)
       (fun z : ℝ × F.M ↦ redLength F.S 0 p z.2 z.1) (tau, q)) :
     2 * deriv (fun a ↦ redLength F.S 0 p q a) tau +
-        (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (fun y => redLength F.S 0 p y tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (fun y => redLength F.S 0 p y tau) q) -
+        (F.S.metric (-tau)).inner q
+          (gradientFun (F.S.metric (-tau)) (fun y => redLength F.S 0 p y tau) q)
+          (gradientFun (F.S.metric (-tau)) (fun y => redLength F.S 0 p y tau) q) -
         F.S.scalar (-tau) q + redLength F.S 0 p q tau / tau = 0 := by
   have hu := ancient_redLength_hamilton_jacobi_upper_test_terminal F hF htau p q
     (fun a y => redLength F.S 0 p y a) h rfl (Eventually.of_forall (fun _ => le_rfl))
@@ -376,4 +408,4 @@ theorem ancient_redLength_hamilton_jacobi_of_mdifferentiableAt_terminal
   simp only [div_eq_mul_inv, mul_inv_rev] at heq ⊢
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

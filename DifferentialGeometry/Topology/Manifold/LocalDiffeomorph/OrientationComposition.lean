@@ -1,4 +1,22 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -36,7 +54,7 @@ theorem local_orientation_of_comp_eq_at
     rw [← mfderiv_comp_apply x (hg.mdifferentiable (by simp) _) (hf.mdifferentiable (by simp) _) v]
     exact congrArg (fun k : A → C => mfderiv (𝓡 n) (𝓡 n) k x v) heq
   rw [← hfo]
-  erw [DifferentialGeometry.VectorBundle.map_orientation_trans_between, hlin]
+  erw [DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between, hlin]
   have hp : g (f x) = h x := congrFun heq x
   rw [hp]
   exact hho
@@ -65,7 +83,7 @@ theorem local_orientation_of_comp
     change mfderiv (𝓡 n) (𝓡 n) g (f x) (mfderiv (𝓡 n) (𝓡 n) f x v) = mfderiv (𝓡 n) (𝓡 n) h x v
     rw [← mfderiv_comp_apply x (hg.mdifferentiable (by simp) _) (hf.mdifferentiable (by simp) _) v]
     exact congrArg (fun k : A → C => mfderiv (𝓡 n) (𝓡 n) k x v) heq
-  erw [DifferentialGeometry.VectorBundle.map_orientation_trans_between, hlin, hho, hgo]
+  erw [DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between, hlin, hho, hgo]
   congr 1
   exact (congrFun heq x).symm
 

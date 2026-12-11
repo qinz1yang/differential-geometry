@@ -1,5 +1,14 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Semicontinuity.Basic
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Calculus.Deriv.CompMul
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+
+public section
 
 namespace DifferentialGeometry
 
@@ -192,7 +201,6 @@ theorem le_initial_of_lowerSemicontinuousOn_of_liminf_slope_right_nonpos
   dsimp only [B] at hh
   linarith
 
-
 theorem le_initial_of_lowerSemicontinuousOn_of_upper_support
     {f : ℝ → ℝ} {a b c : ℝ}
     (hf : LowerSemicontinuousOn f (Icc a b)) (ha : f a < c)
@@ -214,3 +222,154 @@ theorem le_initial_of_lowerSemicontinuousOn_of_upper_support
   exact hle.trans_lt hzs
 
 end DifferentialGeometry
+
+section Growth
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Filter Set
+open scoped Topology
+
+namespace DifferentialGeometry.Analysis.Calculus
+
+theorem growth_of_upper_support {f : ℝ → ℝ} {a b c : ℝ}
+    (hab : a ≤ b) (hf : ContinuousOn f (Icc a b))
+    (hsupp : ∀ t ∈ Ioc a b, ∃ φ : ℝ → ℝ, ∃ d : ℝ,
+      HasDerivAt φ d t ∧ φ t = f t ∧ (∀ᶠ s in 𝓝 t, f s ≤ φ s) ∧ c ≤ d) :
+    c * (b - a) ≤ f b - f a := by
+  rcases eq_or_lt_of_le hab with rfl | hab
+  · simp
+  by_contra h
+  have hquot : (f b - f a) / (b - a) < c :=
+    (div_lt_iff₀ (sub_pos.mpr hab)).mpr (lt_of_not_ge h)
+  obtain ⟨k, hk, hkc⟩ := exists_between hquot
+  let F : ℝ → ℝ := fun t => f t - k * t
+  have hFab : F b < F a := by
+    have hh := (div_lt_iff₀ (sub_pos.mpr hab)).mp hk
+    dsimp only [F]
+    nlinarith
+  obtain ⟨m, hm, hmin⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr hab.le)
+    (hf.sub (continuousOn_const.mul continuousOn_id) : ContinuousOn F (Icc a b))
+  have ham : a < m := by
+    by_contra hma
+    have hma : m = a := le_antisymm (le_of_not_gt hma) hm.1
+    have hh := hmin (right_mem_Icc.mpr hab.le)
+    rw [hma] at hh
+    exact (not_lt_of_ge hh) hFab
+  obtain ⟨φ, d, hφ, hcontact, hupper, hcd⟩ := hsupp m ⟨ham, hm.2⟩
+  let ψ : ℝ → ℝ := fun s => φ s - k * s
+  have hψ : HasDerivAt ψ (d - k) m := by
+    convert! hφ.sub ((hasDerivAt_id m).const_mul k) using 1
+    simp only [mul_one]
+  have hsl : ∀ᶠ s in 𝓝[<] m, 0 < slope ψ m s :=
+    (hψ.tendsto_slope.mono_left (nhdsLT_le_nhdsNE m)).eventually
+      (lt_mem_nhds (by linarith : 0 < d - k))
+  have hfalse : ∀ᶠ s in 𝓝[<] m, False := by
+    filter_upwards [hsl, Ioo_mem_nhdsLT ham, nhdsWithin_le_nhds hupper] with s hs hsm hu
+    rw [slope_def_field] at hs
+    have hlt := (lt_div_iff_of_neg (sub_neg.mpr hsm.2)).mp hs
+    have hms := hmin (show s ∈ Icc a b from ⟨hsm.1.le, hsm.2.le.trans hm.2⟩)
+    change f m - k * m ≤ f s - k * s at hms
+    dsimp only [ψ, F] at hlt hms
+    rw [hcontact] at hlt
+    nlinarith
+  exact hfalse.exists.elim (fun _ h => h)
+
+theorem escape_of_growth {f : ℝ → ℝ} {R c : ℝ}
+    (hf : Continuous f) (hstart : R < f 0) (hc : 0 ≤ c)
+    (hg : ∀ a b : ℝ, a ≤ b → (∀ t ∈ Ioc a b, R ≤ f t) →
+      c * (b - a) ≤ f b - f a) :
+    ∀ t : ℝ, 0 ≤ t → R < f t ∧ c * t ≤ f t - f 0 := by
+  have hstay (t : ℝ) (ht : 0 ≤ t) : R < f t := by
+    by_contra h
+    have hft : f t ≤ R := le_of_not_gt h
+    let A : Set ℝ := Icc 0 t ∩ {s | f s = R}
+    have hAc : IsCompact A := isCompact_Icc.inter_right (isClosed_eq hf continuous_const)
+    have hAne : A.Nonempty := by
+      obtain ⟨s, hs, hfs⟩ := intermediate_value_Icc' ht hf.continuousOn ⟨hft, hstart.le⟩
+      exact ⟨s, hs, hfs⟩
+    obtain ⟨m, hm, hleast⟩ := hAc.exists_isLeast hAne
+    have hm0 : 0 ≤ m := hm.1.1
+    have hmR : f m = R := hm.2
+    have hfar : ∀ s ∈ Ioc 0 m, R ≤ f s := by
+      intro s hs
+      by_contra hRs
+      have hsR : f s < R := lt_of_not_ge hRs
+      obtain ⟨z, hz, hfz⟩ := intermediate_value_Icc' hs.1.le hf.continuousOn ⟨hsR.le, hstart.le⟩
+      have hzs : z < s := lt_of_le_of_ne hz.2 (by intro hzs; rw [hzs] at hfz; linarith)
+      have hmz := hleast (show z ∈ A from ⟨⟨hz.1, hz.2.trans (hs.2.trans hm.1.2)⟩, hfz⟩)
+      linarith [hs.2]
+    have hh := hg 0 m hm0 hfar
+    rw [sub_zero, hmR] at hh
+    have := mul_nonneg hc hm0
+    linarith
+  intro t ht
+  refine ⟨hstay t ht, ?_⟩
+  simpa only [sub_zero] using hg 0 t ht (fun s hs => (hstay s hs.1.le).le)
+
+end DifferentialGeometry.Analysis.Calculus
+
+end
+
+end Growth
+
+section UnitDirections
+
+noncomputable section
+
+open Filter
+open scoped Topology
+
+namespace DifferentialGeometry.Analysis
+
+theorem deriv_deriv_comp_mul_left (φ : ℝ → ℝ) (c r : ℝ) :
+    deriv (deriv (fun s => φ (c * s))) r = c ^ 2 * deriv (deriv φ) (c * r) := by
+  have hfirst : deriv (fun s => φ (c * s)) = fun s => c * deriv φ (c * s) := by
+    funext s
+    simpa only [smul_eq_mul] using deriv_comp_mul_left c φ s
+  rw [hfirst, deriv_const_mul_field, deriv_comp_mul_left, smul_eq_mul]
+  ring
+
+theorem exists_affine_upper_support_of_unit_directions
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {f : E → ℝ} {v : E} {D : ℝ}
+    (hunit : ∀ u : E, ‖u‖ = 1 → ∃ φ : ℝ → ℝ,
+      ContDiffAt ℝ 2 φ 0 ∧ φ 0 = f v ∧
+      (fun r => f (v + r • u)) ≤ᶠ[𝓝 (0 : ℝ)] φ ∧
+      deriv (deriv φ) 0 ≤ D) (w : E) :
+    ∃ ψ : ℝ → ℝ, ContDiffAt ℝ 2 ψ 0 ∧ ψ 0 = f v ∧
+      (fun r => f (v + r • w)) ≤ᶠ[𝓝 (0 : ℝ)] ψ ∧
+      deriv (deriv ψ) 0 ≤ D * ‖w‖ ^ 2 := by
+  by_cases hw : w = 0
+  · refine ⟨fun _ => f v, contDiffAt_const, rfl, ?_, ?_⟩
+    · exact Eventually.of_forall fun r => by simp only [hw, smul_zero, add_zero, le_refl]
+    · simp [hw]
+  have hwpos : 0 < ‖w‖ := norm_pos_iff.mpr hw
+  let u : E := ‖w‖⁻¹ • w
+  have hu : ‖u‖ = 1 := by simp [u, norm_smul, hwpos.ne']
+  obtain ⟨φ, hφ, hzero, hupper, hsecond⟩ := hunit u hu
+  have hc : ContDiffAt ℝ 2 (fun r : ℝ => ‖w‖ * r) 0 :=
+    by simpa only [id_eq] using contDiffAt_const.mul contDiffAt_id
+  have htendsto : Tendsto (fun r : ℝ => ‖w‖ * r) (𝓝 0) (𝓝 0) := by
+    simpa only [mul_zero] using hc.continuousAt.tendsto
+  refine ⟨fun r => φ (‖w‖ * r), ?_, ?_, ?_, ?_⟩
+  · have hφc : ContDiffAt ℝ 2 φ (‖w‖ * 0) := by simpa only [mul_zero] using hφ
+    exact hφc.comp 0 hc
+  · simpa only [mul_zero] using hzero
+  · filter_upwards [htendsto.eventually hupper] with r hr
+    have hline : (‖w‖ * r) • u = r • w := by
+      dsimp only [u]
+      rw [smul_smul]
+      congr 1
+      field_simp [hwpos.ne']
+    simpa only [hline] using hr
+  · rw [deriv_deriv_comp_mul_left, mul_zero]
+    nlinarith only [mul_le_mul_of_nonneg_left hsecond (sq_nonneg ‖w‖)]
+
+end DifferentialGeometry.Analysis
+
+end
+
+end UnitDirections

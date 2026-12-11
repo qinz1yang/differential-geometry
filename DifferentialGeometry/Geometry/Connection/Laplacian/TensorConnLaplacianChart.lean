@@ -1,15 +1,17 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
-open DifferentialGeometry.Geometry.Curvature
+module
 
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
-
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -22,8 +24,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 private noncomputable def smoothOrthoFrameAsSection
     (g : SmoothRiemannianMetric I M) (y : M) (i : Fin (Module.finrank ℝ E)) :
@@ -39,7 +39,7 @@ private lemma smoothOrthoFrameAsSection_toFun
       smoothOrthoFrame (I := I) g y i := rfl
 
 omit [CompleteSpace E] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem rawTensorConnLap_eq_chart
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T :
@@ -56,13 +56,13 @@ theorem rawTensorConnLap_eq_chart
     rawTensorConnLap (I := I) g r s T.toFun y =
       ∑ i : Fin (Module.finrank ℝ E),
         (chartTensorRSCovariantDerivative (I := I) r s g α
-            (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g))
+            (covApply (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+              (leviCivitaConnection (I := I) g))
               (smoothOrthoFrame (I := I) g y i) T.toFun)
             (smoothOrthoFrame (I := I) g y i) y -
-          (TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun T.toFun y
-            ((LeviCivita (I := I) g).toFun
+          (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+              (leviCivitaConnection (I := I) g)).toFun T.toFun y
+            ((leviCivitaConnection (I := I) g).toFun
               (smoothOrthoFrame (I := I) g y i) y
               (smoothOrthoFrame (I := I) g y i y))) := by
   classical
@@ -73,7 +73,7 @@ theorem rawTensorConnLap_eq_chart
   let _h_fib : FiberBundle (TensorRSModel r s ℝ E)
       (fun x : M => TensorRSSpace r s I x) :=
     tensorRSBundleFiber r s
-  rw [rawTensorConnLap_frame_trace (I := I) g r s T.toFun y]
+  rw [rawTensorConnLap_def (I := I) g r s T.toFun y]
   refine Finset.sum_congr rfl ?_
   intro i _
   set Bi : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=

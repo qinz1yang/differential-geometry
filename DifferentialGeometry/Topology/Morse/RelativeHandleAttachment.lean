@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+module
+
+public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse
 
 open Manifold Set
 open DifferentialGeometry.Topology.Handle
-open ManifoldCellAttachment CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 open scoped _root_.Topology Manifold ContDiff
 
 noncomputable section
@@ -189,7 +193,6 @@ private theorem exists_morseHandleAdjunction_homeomorph_on_set {m k : ℕ} (hk :
   · intro x hx
     rw [hlower]
     simp only [morseCapRoundedLowerRound, dite_eq_right hx]
-
 
 theorem exists_morseHandleAdjunction_homeomorph_roundedSublevel_on_set
     {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ θ R₀ R₀' R₁' : ℝ)

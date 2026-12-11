@@ -1,16 +1,24 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveConcavityApplications
+module
 
-/-!
-# DROP: one shaving step of the flag (CMS3-REL, G3)
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveConcavityApplications
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-Lane CMS3-REL, frozen interface DROP of `build-logs/scratch/D-CMS3/FiniteSoulThreeInterfaces.lean`
-(`maxSliceDimOfOrder_argmax_lt`; templates CMS-B B5.1/B5.3/B5.4, `ShaveMaximalSet.lean`). For a compact
-totally convex `C` with nonempty relative boundary `B`, the argmax set `C₁` of `d(·, B)` on `C` is
-nonempty, compact, totally convex (superlevel set of the concave `d(·, B)`, REL binding), contained in
-the relative interior `Z` (its value is `> 0`), and of strictly smaller relative dimension: a slice of
-`C₁` of the relative dimension of `C` would agree with `C` near one of its points
-(`maxSlice_eq_near_finite`), while the segment to a nearest point of `B` decreases `d(·, B)` at rate one.
--/
+public section
 
 set_option autoImplicit false
 
@@ -19,7 +27,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -27,13 +35,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- **DROP** (`3 ≤ r`, `sec ≥ 0`): one shaving step of the flag. The frozen D-CMS3 statement,
-verbatim. -/
 theorem maxSliceDimOfOrder_argmax_lt [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -107,6 +113,59 @@ theorem maxSliceDimOfOrder_argmax_lt [NeZero (Module.finrank ℝ E)]
     rw [hf] at hle
     linarith
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold Set Filter Metric
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
+variable {r : ℕ∞}
+
+theorem one_le_maxSliceDimOfOrder_of_relBoundary_nonempty [NeZero (Module.finrank ℝ E)]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 3 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    {C : Set M} (hCc : IsCompact C) (hconv : IsTotallyConvexFinite g C)
+    (hB : (relBoundaryOfOrder I (r : ℕ∞ω) C).Nonempty) :
+    1 ≤ maxSliceDimOfOrder I (r : ℕ∞ω) C := by
+  obtain ⟨-, -, -, -, hlt⟩ := maxSliceDimOfOrder_argmax_lt g hr hnorm hsec hCc hconv hB
+  omega
+
+theorem maxSliceDimOfOrder_argmax_add_one_le_finrank [NeZero (Module.finrank ℝ E)]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 3 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    {C : Set M} (hCc : IsCompact C) (hconv : IsTotallyConvexFinite g C)
+    (hB : (relBoundaryOfOrder I (r : ℕ∞ω) C).Nonempty) :
+    maxSliceDimOfOrder I (r : ℕ∞ω)
+        {x ∈ C | ∀ y ∈ C, infDist y (relBoundaryOfOrder I (r : ℕ∞ω) C) ≤
+          infDist x (relBoundaryOfOrder I (r : ℕ∞ω) C)} + 1 ≤ Module.finrank ℝ E := by
+  obtain ⟨-, -, -, -, hlt⟩ := maxSliceDimOfOrder_argmax_lt g hr hnorm hsec hCc hconv hB
+  have hle : maxSliceDimOfOrder I (r : ℕ∞ω) C ≤ Module.finrank ℝ E := maxSliceDimOfOrder_le C
+  omega
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+end
 
 end

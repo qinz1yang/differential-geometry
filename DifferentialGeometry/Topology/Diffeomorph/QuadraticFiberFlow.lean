@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Analysis.Calculus.Deriv.Prod
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold
@@ -47,7 +51,8 @@ theorem continuous_fst_comp_quadraticLevelScaling
     (A : (E × ℝ) ≃ₘ[ℝ] (E × ℝ)) (a c : ℝ) :
     Continuous (fun p : ℝ × E => (A (quadraticLevelScaling a c p.2 p.1, p.1)).1) :=
   (A.contMDiff.continuous.comp
-    ((continuous_quadraticLevelScaling a c).prodMk continuous_fst)).fst
+    (((Real.continuous_sqrt.comp ((continuous_fst.sub continuous_const).div_const (a - c))).smul
+      continuous_snd).prodMk continuous_fst)).fst
 
 theorem contDiffOn_fst_comp_quadraticLevelScaling
     (A : (E × ℝ) ≃ₘ[ℝ] (E × ℝ)) (a c : ℝ) :
@@ -73,7 +78,8 @@ theorem hasDerivAt_fst_comp_of_quadratic_transport
       (A.quadraticFiberVectorField c (t, (e (γ t)).1)) t := by
   have hsmooth := A.hasDerivAt_fst_comp_quadraticLevelScaling hA u c x hpos
   have hcont : Continuous (quadraticLevelScaling u c x) :=
-    (continuous_quadraticLevelScaling u c).comp (continuous_id.prodMk continuous_const)
+    ((Real.continuous_sqrt.comp ((continuous_fst.sub continuous_const).div_const (u - c))).smul
+      continuous_snd).comp (continuous_id.prodMk continuous_const)
   have hposopen : IsOpen {s : ℝ | 0 < (s - c) / (u - c)} :=
     isOpen_lt continuous_const ((continuous_id.sub continuous_const).div_const _)
   have heq : (fun s => (e (γ s)).1) =ᶠ[𝓝 t]

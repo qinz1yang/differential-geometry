@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Barrier.ChartAnnulusComparison
-import Mathlib.Analysis.Normed.Module.RCLike.Real
+module
+
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import DifferentialGeometry.Analysis.Elliptic.Barrier.ChartAnnulusComparison
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,13 +21,11 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 theorem exists_compact_neighborhood_strict_subharmonic
     (g : SmoothRiemannianMetric I M) (x : M) :
     ∃ K : Set M, IsCompact K ∧ x ∈ interior K ∧
       ∃ q : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ q ∧
-        ∀ y ∈ K, 0 < laplacian (LeviCivita g) g q y := by
+        ∀ y ∈ K, 0 < laplacian (leviCivitaConnection g) g q y := by
   let b : SmoothBumpFunction I x := Classical.choice inferInstance
   let a : E := extChartAt I x x
   let A : ℝ := ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖

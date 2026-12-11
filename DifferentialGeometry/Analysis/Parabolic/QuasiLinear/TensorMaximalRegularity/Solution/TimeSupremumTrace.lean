@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.PointwiseSpectralCoordinates
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Endpoint
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Interpolation.TimeL2Limit
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Interpolation.TimeL2Limit
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Endpoint
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.PointwiseSpectralCoordinates
+
+@[expose] public section
+
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -22,9 +25,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -71,7 +72,7 @@ private theorem integral_sq_Icc_le_norm_sq (f : timeL2 ℝ T) {t : ℝ}
     _ ≤ ∫ s in Set.Icc (0 : ℝ) T, (f s) ^ 2 := by
         refine setIntegral_mono_set hintT
           (Eventually.of_forall fun s => sq_nonneg _) ?_
-        exact LE.le.eventuallyLE hsub
+        exact LE.le.eventuallySubset hsub
     _ = ‖f‖ ^ 2 := hnorm'.symm
 
 private theorem perModeConvolution_endpoint_sq_le_timeL2 (lam : ℝ) (f : timeL2 ℝ T)
@@ -155,46 +156,46 @@ variable {g₀ : SmoothRiemannianMetric I M}
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem weighted_perModeConvolution_forcing_sq_le
-    (F : timeL2 (TensorHs (I := I) (M := M) g₀ r s a) T)
+    (F : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g₀ r s)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
-    tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+    Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
         (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
           (fun u => (timeModeCoeff (I := I) (M := M) F i) u) t) ^ 2 ≤
-      (1 + T) * (tensorSobolevWeight (I := I) (M := M) i a *
+      (1 + T) * (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
         ‖timeModeCoeff (I := I) (M := M) F i‖ ^ 2) := by
   set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
   have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
   have hbase_pos : (0 : ℝ) < 1 + lam := lt_of_lt_of_le one_pos (by linarith)
   have hweight_split :
-      tensorSobolevWeight (I := I) (M := M) i (a + 1) =
-        tensorSobolevWeight (I := I) (M := M) i a * (1 + lam) := by
-    rw [tensorSobolevWeight, tensorSobolevWeight, hlam_def, Real.rpow_add hbase_pos,
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) =
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a * (1 + lam) := by
+    rw [Tensor.SobolevScale.tensorSobolevWeight, Tensor.SobolevScale.tensorSobolevWeight, hlam_def, Real.rpow_add hbase_pos,
       Real.rpow_one]
-  have hwa_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i a :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i a
+  have hwa_nn : 0 ≤ Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a :=
+    Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i a
   have hperMode := one_add_lambda_mul_perModeConvolution_sq_le_timeL2 (T := T) lam hlam_nn
     (timeModeCoeff (I := I) (M := M) F i) ht
-  calc tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+  calc Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
           (perModeConvolution lam (fun u => (timeModeCoeff (I := I) (M := M) F i) u) t) ^ 2
-      = tensorSobolevWeight (I := I) (M := M) i a *
+      = Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
           ((1 + lam) *
             (perModeConvolution lam (fun u => (timeModeCoeff (I := I) (M := M) F i) u) t) ^ 2) := by
         rw [hweight_split]; ring
-    _ ≤ tensorSobolevWeight (I := I) (M := M) i a *
+    _ ≤ Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
           ((1 + T) * ‖timeModeCoeff (I := I) (M := M) F i‖ ^ 2) :=
         mul_le_mul_of_nonneg_left hperMode hwa_nn
-    _ = (1 + T) * (tensorSobolevWeight (I := I) (M := M) i a *
+    _ = (1 + T) * (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
           ‖timeModeCoeff (I := I) (M := M) F i‖ ^ 2) := by ring
 
 theorem maximalRegularityDuhamelSolutionField_inclusion_Ha1_ae_pointwise_le
     {a : ℝ} {T : ℝ} (hT : 0 < T)
-    (F : timeL2 (TensorHs (I := I) (M := M) g₀ r s a) T) :
+    (F : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s a) T) :
     ∀ᵐ t ∂(timeMeasure T),
       ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
           (show a + 1 ≤ a + 2 by linarith)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT
-            (0 : TensorHs (I := I) (M := M) g₀ r s (a + 2)) F)) t‖ ≤
+            (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s (a + 2)) F)) t‖ ≤
         Real.sqrt (1 + T) * ‖F‖ := by
   classical
   have h_compact :=
@@ -203,14 +204,14 @@ theorem maximalRegularityDuhamelSolutionField_inclusion_Ha1_ae_pointwise_le
   have := countable_tensorEigenIdx (I := I) (M := M)
     (g := g₀) (r := r) (s := s) h_compact
   set field := maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT
-    (0 : TensorHs (I := I) (M := M) g₀ r s (a + 2)) F with hfield_def
+    (0 : Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ r s (a + 2)) F with hfield_def
   set inclField := timeL2Inclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
     (show a + 1 ≤ a + 2 by linarith) field with hinclField_def
   have hincl_coeFn :
       ⇑inclField =ᵐ[timeMeasure T]
-        fun t => tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
+        fun t => Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
           (show a + 1 ≤ a + 2 by linarith) (field t) :=
-    (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
       (show a + 1 ≤ a + 2 by linarith)).coeFn_compLpL
       (p := 2) (μ := timeMeasure T) field
   have hcoeff_ae : ∀ i : TensorEigenIdx (I := I) (M := M) g₀ r s,
@@ -230,28 +231,28 @@ theorem maximalRegularityDuhamelSolutionField_inclusion_Ha1_ae_pointwise_le
   have htmem' : t ∈ Set.Icc (0 : ℝ) T := htmem
   have hnormsq : ‖inclField t‖ ^ 2 =
       ∑' i : TensorEigenIdx (I := I) (M := M) g₀ r s,
-        tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
           (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
             (fun u => (timeModeCoeff (I := I) (M := M) F i) u) t) ^ 2 := by
-    rw [htincl, TensorHs.norm_sq_eq_tsum (I := I) (M := M)]
+    rw [htincl, Tensor.SobolevScale.TensorHs.norm_sq_eq_tsum (I := I) (M := M)]
     refine tsum_congr (fun i => ?_)
-    rw [tensorHsInclusion_coeff_apply (I := I) (M := M), htcoeff i]
+    rw [Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply (I := I) (M := M), htcoeff i]
   have hsummable_rhs : Summable (fun i : TensorEigenIdx (I := I) (M := M) g₀ r s =>
-      (1 + T) * (tensorSobolevWeight (I := I) (M := M) i a *
+      (1 + T) * (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
         ‖timeModeCoeff (I := I) (M := M) F i‖ ^ 2)) :=
     (summable_weight_mul_norm_timeModeCoeff_sq (I := I) (M := M) h_compact (f := F)).mul_left _
   have hsummable_lhs : Summable (fun i : TensorEigenIdx (I := I) (M := M) g₀ r s =>
-      tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (a + 1) *
         (perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
           (fun u => (timeModeCoeff (I := I) (M := M) F i) u) t) ^ 2) := by
     refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hsummable_rhs
-    · exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 1))
+    · exact mul_nonneg (Tensor.SobolevScale.tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 1))
         (sq_nonneg _)
     · exact weighted_perModeConvolution_forcing_sq_le (I := I) (M := M) F i htmem'
   have hsq_le : ‖inclField t‖ ^ 2 ≤ (1 + T) * ‖F‖ ^ 2 := by
     rw [hnormsq]
     have hmass : ∑' i : TensorEigenIdx (I := I) (M := M) g₀ r s,
-        (1 + T) * (tensorSobolevWeight (I := I) (M := M) i a *
+        (1 + T) * (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i a *
           ‖timeModeCoeff (I := I) (M := M) F i‖ ^ 2) = (1 + T) * ‖F‖ ^ 2 := by
       rw [tsum_mul_left,
         ← norm_sq_eq_tsum_timeModeCoeff (I := I) (M := M) h_compact (f := F)]
@@ -260,7 +261,7 @@ theorem maximalRegularityDuhamelSolutionField_inclusion_Ha1_ae_pointwise_le
       (fun i => weighted_perModeConvolution_forcing_sq_le (I := I) (M := M) F i htmem')
       hsummable_lhs hsummable_rhs
   have hF_nn : (0 : ℝ) ≤ ‖F‖ := norm_nonneg _
-  have hrhs_nn : 0 ≤ Real.sqrt (1 + T) * ‖F‖ :=
+  have : 0 ≤ Real.sqrt (1 + T) * ‖F‖ :=
     mul_nonneg (Real.sqrt_nonneg _) hF_nn
   have hsqrt : Real.sqrt (‖inclField t‖ ^ 2) ≤ Real.sqrt ((1 + T) * ‖F‖ ^ 2) :=
     Real.sqrt_le_sqrt hsq_le

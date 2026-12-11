@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+
+public section
 
 set_option autoImplicit false
 
@@ -11,7 +15,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w
 
@@ -171,4 +175,4 @@ theorem exists_isometryEquiv_subsequence_of_pointed_approximations
   rw [hg (φ i) x] at hh
   exact hh.trans hiη
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

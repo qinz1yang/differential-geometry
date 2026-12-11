@@ -1,29 +1,23 @@
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
+public import DifferentialGeometry.Analysis.ODE.HyperbolicMidpoint
+
+public section
 
 open Set Filter
 open scoped Topology
 
 namespace DifferentialGeometry.Analysis.ODE
-
-private theorem second_deriv_nonneg_of_isLocalMin {f : ℝ → ℝ} {x : ℝ}
-    (hmin : IsLocalMin f x) (hc : ContinuousAt f x) : 0 ≤ deriv (deriv f) x := by
-  by_contra h
-  have hneg : deriv (deriv f) x < 0 := lt_of_not_ge h
-  have hmax : IsLocalMax f x := isLocalMax_of_deriv_deriv_neg hneg hmin.deriv_eq_zero hc
-  have heq : f =ᶠ[𝓝 x] fun _ => f x := by
-    filter_upwards [hmax, hmin] with y h1 h2
-    exact le_antisymm h1 h2
-  have hzero : deriv (deriv f) x = 0 := by
-    simpa only [deriv_const', deriv_const] using heq.deriv.deriv_eq
-  exact (ne_of_lt hneg) hzero
 
 theorem le_of_second_deriv_upper_support {f h : ℝ → ℝ} {a b c : ℝ}
     (hc : 0 < c) (hf : ContinuousOn f (Icc a b))
@@ -136,11 +130,6 @@ theorem hyperbolic_quotient_mono_of_second_deriv_upper_support
     (Real.cosh (k * a) * f 0 - f a) / Real.sinh (k * a) ≤
       (Real.cosh (k * A) * f 0 - f A) / Real.sinh (k * A) := by
   have h := hyperbolic_chord_le_of_second_deriv_upper_support hk hA hf hsupport ⟨ha.le, haA⟩
-  have hsa : 0 < Real.sinh (k * a) := Real.sinh_pos_iff.mpr (mul_pos hk ha)
-  have hsA : 0 < Real.sinh (k * A) := Real.sinh_pos_iff.mpr (mul_pos hk hA)
-  rw [div_le_div_iff₀ hsa hsA]
-  have hmul := mul_le_mul_of_nonneg_right h hsA.le
-  field_simp at hmul
-  nlinarith
+  exact hyperbolic_quotient_le_of_chord hk hA ha h
 
 end DifferentialGeometry.Analysis.ODE

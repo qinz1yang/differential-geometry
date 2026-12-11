@@ -1,23 +1,26 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Area
-import DifferentialGeometry.Topology.Manifold.SphereDirection
-import DifferentialGeometry.Geometry.Metric.LinearAlgebra.NormalFixedVector
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.NormalFixedVector
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Area
+public import DifferentialGeometry.Topology.Manifold.SphereDirection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Metric Set Module MeasureTheory
-open DifferentialGeometry.Integral.Measure (paramDensity paramGramMatrix paramGramMatrix_apply
-  modelHaar riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric (paramDensity paramGramMatrix paramGramMatrix_apply)
+open DifferentialGeometry.Analysis.Integration.Measure.Chart (modelHaar)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 open scoped Manifold ContDiff RealInnerProductSpace ENNReal Topology Matrix
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
-private instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private instance : Fact (Module.finrank ℝ E2 = 1 + 1) := ⟨by simp⟩
 
 private local instance : MeasurableSpace E2 := borel E2
 private local instance : BorelSpace E2 := ⟨rfl⟩
@@ -27,12 +30,6 @@ private local instance : BorelSpace (sphere (0 : E3) 1) := ⟨rfl⟩
 local notation "sphereVolume" =>
   riemannianVolumeMeasure (I := 𝓡 2) (M := sphere (0 : E3) 1)
     (roundMetric (E := E3) (n := 2))
-
-private theorem coe_ne_zero_of_isometryEquiv {base : sphere (0 : E3) 1}
-    (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ (base : E3))ᗮ) {y : E2} (hy : y ≠ 0) : (R y : E3) ≠ 0 := by
-  intro h
-  have hzero : R y = 0 := Subtype.ext h
-  exact hy (R.injective (by simpa using hzero))
 
 private def equatorialDirection (base : sphere (0 : E3) 1)
     (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ (base : E3))ᗮ) : E2 → sphere (0 : E3) 1 :=
@@ -46,13 +43,14 @@ private theorem contMDiffOn_equatorialDirection (base : sphere (0 : E3) 1)
   have hsd := DifferentialGeometry.Topology.Manifold.contMDiffOn_sphereDirection
     (E := E3) (n := 2) base
   have hmaps : ({0}ᶜ : Set E2) ⊆ (fun y : E2 => (R y : E3)) ⁻¹' ({0}ᶜ : Set E3) :=
-    fun y hy => coe_ne_zero_of_isometryEquiv R (Set.mem_compl_singleton_iff.mp hy)
+    fun y hy h => (Set.mem_compl_singleton_iff.mp hy)
+      ((R.map_eq_zero_iff).mp (Subtype.ext h))
   exact (hsd.comp hR hmaps).congr (fun y _ => rfl)
 
 private theorem equatorialDirection_smul (base : sphere (0 : E3) 1)
     (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ (base : E3))ᗮ) {y : E2} (hy : y ≠ 0) {s : ℝ} (hs : 0 < s) :
     equatorialDirection base R (s • y) = equatorialDirection base R y := by
-  have hRy : (R y : E3) ≠ 0 := coe_ne_zero_of_isometryEquiv R hy
+  have hRy : (R y : E3) ≠ 0 := fun h => hy ((R.map_eq_zero_iff).mp (Subtype.ext h))
   have h1 : (R (s • y) : E3) =
       (s * ‖(R y : E3)‖) •
         ((DifferentialGeometry.Topology.Manifold.sphereDirection base (R y : E3) : E3)) := by
@@ -105,7 +103,7 @@ private theorem paramDensity_equatorialDirection_eq_zero (base : sphere (0 : E3)
     (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ (base : E3))ᗮ) {y : E2} (hy : y ≠ 0) :
     paramDensity (I := 𝓡 2) (roundMetric (E := E3) (n := 2))
       (equatorialDirection base R) y = 0 := by
-  let B := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2
+  let B := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2
   let t : Fin (Module.finrank ℝ E2) → ℝ := B.repr y
   let A : Fin (Module.finrank ℝ E2) → E3 := fun i =>
     dIncl (n := 2) (equatorialDirection base R y)
@@ -172,7 +170,7 @@ private theorem equatorialDirection_image_eq (base : sphere (0 : E3) 1)
   · rintro ⟨y, hy, rfl⟩
     have hn : ‖y‖ = 1 := mem_sphere_zero_iff_norm.mp hy
     have hyne : y ≠ 0 := by intro h; rw [h, norm_zero] at hn; norm_num at hn
-    have hRy : (R y : E3) ≠ 0 := coe_ne_zero_of_isometryEquiv R hyne
+    have hRy : (R y : E3) ≠ 0 := fun h => hyne ((R.map_eq_zero_iff).mp (Subtype.ext h))
     change ⟪(DifferentialGeometry.Topology.Manifold.sphereDirection base (R y : E3) : E3),
       (base : E3)⟫ = 0
     rw [DifferentialGeometry.Topology.Manifold.coe_sphereDirection base hRy,
@@ -223,7 +221,7 @@ theorem riemannianVolumeMeasure_roundMetric_equator_eq_zero (base : sphere (0 : 
         ENNReal.ofReal (paramDensity (I := 𝓡 2) (roundMetric (E := E3) (n := 2))
           (equatorialDirection base R) y) ∂modelHaar (E := E2) :=
     le_trans (measure_mono hsub)
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_image_le (I := 𝓡 2)
+      (DifferentialGeometry.Analysis.Integration.Measure.Parametric.riemannianVolumeMeasure_image_le (I := 𝓡 2)
         (M := sphere (0 : E3) 1) (roundMetric (E := E3) (n := 2))
         (f := equatorialDirection base R) (U := {0}ᶜ) (K := sphere (0 : E2) 1)
         isOpen_compl_singleton isClosed_sphere.measurableSet hKU hf hmeas)
@@ -240,53 +238,6 @@ theorem riemannianVolumeMeasure_roundMetric_equator_eq_zero (base : sphere (0 : 
     rw [setLIntegral_congr_fun isClosed_sphere.measurableSet hpt]
     simp
   exact le_antisymm (hbound.trans_eq hzero) zero_le
-
-theorem sphereGraphParametrization_image_eq_openHemisphere {v : E3} (hv : ‖v‖ = 1)
-    (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ) :
-    sphereGraphParametrization hv R '' ball (0 : E2) 1 =
-      {x : sphere (0 : E3) 1 | 0 < ⟪(x : E3), v⟫} := by
-  refine Set.Subset.antisymm ?_ ?_
-  · rintro x ⟨y, hy, rfl⟩
-    change 0 < ⟪(sphereGraphParametrization hv R y : E3), v⟫
-    rw [coe_sphereGraphParametrization hv R hy, sphereGraphMap_inner_base hv R y]
-    exact Real.sqrt_pos.mpr (by
-      have := mem_ball_zero_iff.mp hy
-      nlinarith [norm_nonneg y])
-  · intro x hx
-    have hxnorm : ‖(x : E3)‖ = 1 := mem_sphere_zero_iff_norm.mp x.property
-    set p : E3 := (x : E3) - ⟪(x : E3), v⟫ • v with hp
-    have hpv : ⟪p, v⟫ = 0 := by
-      rw [hp, inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_mul_norm, hv, mul_one]
-      ring
-    have hpmem : p ∈ (ℝ ∙ v)ᗮ := Submodule.mem_orthogonal_singleton_iff_inner_left.mpr hpv
-    set y : E2 := R.symm ⟨p, hpmem⟩ with hy
-    have hRy : (R y : E3) = p := by
-      have h1 : R y = (⟨p, hpmem⟩ : (ℝ ∙ v)ᗮ) := R.apply_symm_apply ⟨p, hpmem⟩
-      exact congrArg Subtype.val h1
-    have hynorm : ‖y‖ = ‖p‖ := by
-      rw [← R.norm_map y]
-      exact congrArg (fun z : E3 => ‖z‖) hRy
-    have hdecomp : (x : E3) = p + ⟪(x : E3), v⟫ • v := by
-      rw [hp]; abel
-    have hinner : ⟪p, ⟪(x : E3), v⟫ • v⟫ = 0 := by
-      rw [real_inner_smul_right, hpv, mul_zero]
-    have hsq : 1 = ‖y‖ ^ 2 + ⟪(x : E3), v⟫ ^ 2 := by
-      have h := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
-        p (⟪(x : E3), v⟫ • v) hinner
-      rw [← hdecomp] at h
-      rw [← hynorm] at h
-      rw [norm_smul, Real.norm_eq_abs, hv, mul_one, abs_of_pos hx] at h
-      nlinarith [h, hxnorm]
-    have hlt : ‖y‖ < 1 := by
-      have hpos : 0 < ⟪(x : E3), v⟫ ^ 2 := pow_pos hx 2
-      nlinarith [norm_nonneg y]
-    have hsqrt : Real.sqrt (1 - ‖y‖ ^ 2) = ⟪(x : E3), v⟫ := by
-      have h1 : 1 - ‖y‖ ^ 2 = ⟪(x : E3), v⟫ ^ 2 := by linarith [hsq]
-      rw [h1, Real.sqrt_sq hx.le]
-    refine ⟨y, mem_ball_zero_iff.mpr hlt, ?_⟩
-    refine Subtype.ext ?_
-    rw [coe_sphereGraphParametrization hv R (mem_ball_zero_iff.mpr hlt), sphereGraphMap, hRy, hsqrt]
-    exact hdecomp.symm
 
 private noncomputable def roundSphereBasis : OrthonormalBasis (Fin 3) ℝ E3 :=
   (stdOrthonormalBasis ℝ E3).reindex
@@ -306,11 +257,11 @@ private theorem riemannianVolumeMeasure_roundMetric_sphere_univ_eq_of_frame {v :
     sphereVolume (univ : Set (sphere (0 : E3) 1)) = ENNReal.ofReal (4 * Real.pi) := by
   have hAeq : sphereVolume {x : sphere (0 : E3) 1 | 0 < ⟪(x : E3), v⟫} =
       ENNReal.ofReal (2 * Real.pi) := by
-    rw [← sphereGraphParametrization_image_eq_openHemisphere hv R]
+    rw [← sphereGraphParametrization_image_eq hv R]
     exact riemannianVolumeMeasure_roundMetric_sphereGraphParametrization_image_eq_two_pi hv R
   have hBeq : sphereVolume {x : sphere (0 : E3) 1 | 0 < ⟪(x : E3), (-v : E3)⟫} =
       ENNReal.ofReal (2 * Real.pi) := by
-    rw [← sphereGraphParametrization_image_eq_openHemisphere hv' R']
+    rw [← sphereGraphParametrization_image_eq hv' R']
     exact riemannianVolumeMeasure_roundMetric_sphereGraphParametrization_image_neg_eq_two_pi hv' R'
   have hCeq : sphereVolume {x : sphere (0 : E3) 1 | ⟪(x : E3), v⟫ = 0} = 0 :=
     riemannianVolumeMeasure_roundMetric_equator_eq_zero

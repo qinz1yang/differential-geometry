@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Morse.CriticalPoints
+module
+
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Morse.CriticalPoints
+
+public section
 
 open Set Filter Manifold
 open scoped ContDiff Manifold Topology

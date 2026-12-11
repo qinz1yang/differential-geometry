@@ -1,25 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleInitialFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhasePhysicalFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonBirthPhase
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPoleContinuity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseRadialFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseBirthDensity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthGramDensity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngularContinuation
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthTangentMap
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.VariationPairing
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
 
-/-!
-Actual original unit inward directions produce one physical native geodesic and angular frame.
-Real phase velocity and covariant transport derive all unit, perpendicular and Wronskian data.
--/
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrame
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhasePhysicalFrame
+
+public section
 
 set_option autoImplicit false
 
@@ -27,14 +11,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Boundary.Model
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -43,15 +26,12 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-
-private theorem unitPhysical_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem exists_boundary_unit_physical_frame (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      unitPhysical_infty_ne_zero (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+    let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    let _ := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∃ G : SmoothRiemannianMetric 𝓘(ℝ, E) E, RiemannianMetricComplete G ∧
       ∃ O : Opens E, extChartAt I p p ∈ O ∧
@@ -79,7 +59,7 @@ theorem exists_boundary_unit_physical_frame (g : SmoothRiemannianMetric I M) (p 
                   (𝓝[>] (0 : ℝ)) (𝓝 p) ∧
                 (∀ e : Fin 2 → E,
                   (∀ i j, G.inner (extChartAt I p p) (e i) (e j) = if i = j then 1 else 0) →
-                  Tendsto (fun t : ℝ => curveDensity k
+                  Tendsto (fun t : ℝ => Variation.Jacobi.Gram.curveDensity k
                     (fun r => boundaryPhasePoint k σ v (r - a))
                     (fun i r => boundaryPhaseJacobiLinear k σ v (r - a) (e i)) t / t ^ 2)
                     (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ))) ∧
@@ -102,20 +82,20 @@ theorem exists_boundary_unit_physical_frame (g : SmoothRiemannianMetric I M) (p 
                         (fun r => boundaryPhaseJacobiLinear k σ v (r - a) w) t)
                       (curveVelocity (I := 𝓘(ℝ, E))
                         (fun r => boundaryPhasePoint k σ v (r - a)) t) = 0) ∧
-                  (∀ w z : E, jacobiWronskian k
+                  (∀ w z : E, Variation.Jacobi.jacobiWronskian k
                     (fun r => boundaryPhasePoint k σ v (r - a))
                     (fun r => boundaryPhaseJacobiLinear k σ v (r - a) w)
                     (fun r => boundaryPhaseJacobiLinear k σ v (r - a) z) t = 0) ∧
-                  ∀ w : E, IsJacobiAt k (fun r => boundaryPhasePoint k σ v (r - a))
+                  ∀ w : E, Variation.Jacobi.IsJacobiAt k (fun r => boundaryPhasePoint k σ v (r - a))
                       (fun r => boundaryPhaseJacobiLinear k σ v (r - a) w) t ∧
                     ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
                       (fun r => (⟨boundaryPhasePoint k σ v (r - a),
                         boundaryPhaseJacobiLinear k σ v (r - a) w⟩ :
                         TangentBundle 𝓘(ℝ, E) U)) t := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    unitPhysical_infty_ne_zero (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+  let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let _ := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   obtain ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, hlaunch⟩ :=
@@ -153,4 +133,4 @@ theorem exists_boundary_unit_physical_frame (g : SmoothRiemannianMetric I M) (p 
     exact ⟨(boundaryPhase_physical_jacobi k W σ hσ v hv a w t ht).1,
       (boundaryPhase_physical_jacobi k W σ hσ v hv a w t ht).2.1⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

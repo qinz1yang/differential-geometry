@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.UniformConvergence.ApproximateInverse
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
-import Mathlib.Topology.MetricSpace.Bounded
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
+public import DifferentialGeometry.Topology.UniformConvergence.ApproximateInverse
+
+public section
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 open Filter Set
 open scoped Topology
@@ -48,4 +52,4 @@ theorem tendstoUniformlyOn_coordinate_pullback
     rw [(f i).extendToWholeSpace_apply x hx.1]
     exact hi ⟨x, hx.1⟩ hx.2
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -3,41 +3,21 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitEndpointDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDerivedNeighborhoodDisk
+
+public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-
-omit [FiniteDimensional ℝ E] in
-open Classical in
-theorem mem_derivedNeighborhood_faces_iff_of_mem_secondDerived_subcomplex
-    (K A B : Geometry.SimplicialComplex ℝ E) (hBK : B.faces ⊆ K.faces)
-    {u : Finset E} (hu : u ∈ (secondDerived B).faces) :
-    u ∈ (derivedNeighborhood K A).faces ↔ u ∈ (derivedNeighborhood B A).faces := by
-  classical
-  obtain ⟨D, hD, hDne, rfl⟩ := hu
-  have hDBK : IsFlag (barycentricSubdivision K) D :=
-    hD.of_le (barycentricSubdivision_faces_subset hBK)
-  constructor
-  · intro hu
-    apply (mem_derivedNeighborhood_faces_iff B A).mpr
-    refine ⟨D, hD, hDne, ?_, rfl⟩
-    intro e he
-    have heK : e ∈ (barycentricSubdivision K).faces := hDBK.mem_faces he
-    have hvK : {e.centroid ℝ id} ∈ (derivedNeighborhood K A).faces :=
-      (derivedNeighborhood K A).down_closed hu
-        (Finset.singleton_subset_iff.mpr (Finset.mem_image_of_mem _ he))
-        (Finset.singleton_nonempty _)
-    exact (singleton_centroid_mem_derivedNeighborhood_iff K A heK).mp hvK
-  · rintro ⟨D', hD', hD'ne, hD'A, hD'u⟩
-    exact ⟨D', hD'.of_le (barycentricSubdivision_faces_subset hBK), hD'ne,
-      hD'A, hD'u⟩
 
 open Classical in
 theorem space_inter_closure_sdiff_derivedNeighborhood_eq
@@ -183,7 +163,7 @@ theorem exists_isSubdivision_disk_pair_with_derivedNeighborhood_boundary_trace
     (hΔ : IsPLBall 2 Δ) (hD₁ : IsPLBall 2 D₁)
     {r₂ : (Fin 3 → ℝ) → E}
     (hr₂ : IsPLHomeomorphOn r₂ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₂)
-    (hΔintD₂ : Δ ⊆ r₂ '' openSimplex (stdVertices 1))
+    (hΔintD₂ : Δ ⊆ r₂ '' Analysis.Convex.openSimplex (stdVertices 1))
     (hΔD₁ : Δ ⊆ D₁) (hΔD₂ : Δ ⊆ D₂) (hD₁D₂ : D₁ ∩ D₂ = Δ)
     (hD₁K : D₁ ⊆ K.space) (hD₂K : D₂ ⊆ K.space) (hU : U ∈ 𝓝ˢ[K.space] Δ)
     (hUdis : Disjoint U (boundaryComplex 3 K).space) :
@@ -221,7 +201,7 @@ theorem exists_isSubdivision_disk_pair_with_derivedNeighborhood_boundary_trace
   obtain ⟨R, A, A₁, A₂, L, φ, ψ, hR, hRfin, hAR, hAfin, hAΔ,
       hA₁R, hA₁fin, hA₁D₁, hA₂R, hA₂fin, hA₂D₂, hAA₁, hAA₂, hmeet,
       hLfin, hL, hIso, hNball, hcontains, hNK, hNV, hnhds, hBball⟩ :=
-    hK.exists_isSubdivision_disk_pair_with_derivedNeighborhood_endpoint_disk
+    hK.exists_isSubdivision_disk_pair_with_derivedNeighborhood_inter_disk
       hΔ hD₁ hD₂ hΔD₁ hΔD₂ hD₁D₂ hD₁K hD₂K hV
   let _ : Finite R.faces := hRfin.to_subtype
   let _ : Finite A.faces := hAfin.to_subtype
@@ -269,7 +249,7 @@ theorem
     (hΔ : IsPLBall 2 Δ) (hD₁ : IsPLBall 2 D₁)
     {r₂ : (Fin 3 → ℝ) → E}
     (hr₂ : IsPLHomeomorphOn r₂ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₂)
-    (hΔintD₂ : Δ ⊆ r₂ '' openSimplex (stdVertices 1))
+    (hΔintD₂ : Δ ⊆ r₂ '' Analysis.Convex.openSimplex (stdVertices 1))
     (hΔD₁ : Δ ⊆ D₁) (hΔD₂ : Δ ⊆ D₂) (hD₁D₂ : D₁ ∩ D₂ = Δ)
     (hD₁K : D₁ ⊆ K.space) (hD₂K : D₂ ⊆ K.space) (hU : U ∈ 𝓝ˢ[K.space] Δ) :
     ∃ (R A A₁ A₂ : Geometry.SimplicialComplex ℝ E)

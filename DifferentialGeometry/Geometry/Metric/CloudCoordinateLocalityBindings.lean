@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalSpectralSection
-import Mathlib.Analysis.Normed.Module.Convex
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalSpectralSection
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
 open scoped BigOperators
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem spectral_zero_coordinate_of_nearest_value_bound
     {H I : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -58,4 +62,4 @@ theorem spectral_zero_coordinate_of_nearest_value_bound
   intro hz ψ
   simp only [map_add, map_smul, map_sub, hv, hz, sub_zero, smul_zero, add_zero]
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

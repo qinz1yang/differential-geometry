@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.TriangleGenLoop
-import DifferentialGeometry.Topology.Simplex.CubeParametrization
-import DifferentialGeometry.Topology.Simplex.TetrahedronConeHomotopy
-import DifferentialGeometry.Topology.Homotopy.CoordinateSwap
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import DifferentialGeometry.Topology.Homotopy.CoordinateSwap
+public import DifferentialGeometry.Topology.Simplex.TetrahedronConeHomotopy
+
+@[expose] public section
 
 noncomputable section
 open ContinuousMap
@@ -31,7 +34,6 @@ def tetrahedronGenLoop (g : C(coordinateSet ℝ (Fin 4), X)) (x : X)
 @[simp] theorem tetrahedronGenLoop_apply (g : C(coordinateSet ℝ (Fin 4), X)) (x : X)
     (hg : ∀ p ∈ boundary (Fin 4), g p = x) (v : Fin 3 → unitInterval) :
     tetrahedronGenLoop g x hg v = g (Simplex.tetrahedronJoin (v 2, v 1, v 0)) := rfl
-
 
 def tetrahedronConeGenLoop (g : C(coordinateSet ℝ (Fin 4), X)) (x : X)
     (hg : ∀ p ∈ boundary (Fin 4), g p = x) : GenLoop (Fin 3) X x :=

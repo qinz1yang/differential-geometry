@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
-import Mathlib.Topology.Maps.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem fourPointComparison_image_iff_of_dist_eq
     {X Y : Type*} [MetricSpace X] [MetricSpace Y] {κ : ℝ}
@@ -45,7 +48,7 @@ theorem exists_local_fourPointComparison_image
   refine ⟨f '' (Ω ∩ ball p r), hf.isOpenMap _ (hΩ.inter isOpen_ball), ?_,
     ⟨p, ⟨hp, by simpa only [mem_ball, dist_self] using hr⟩, rfl⟩⟩
   apply (fourPointComparison_image_iff_of_dist_eq
-    (fun a ha b hb => hdist a ha.2 b hb.2)).mpr
+    (fun a ha b hb => by exact hdist a ha.2 b hb.2)).mpr
   exact hcomp.mono inter_subset_left
 
 theorem germComparisonAngle_comp_of_eventually_dist_eq
@@ -69,4 +72,4 @@ theorem germComparisonAngle_comp_of_dist_eq_on
   have heS : ∀ᶠ t in 𝓝[>] (0 : ℝ), t ∈ Ioc (0 : ℝ) S := Ioc_mem_nhdsGT hS
   filter_upwards [heR.prod_inl _, heS.prod_inr _] with z hs ht using hdist z.1 hs z.2 ht
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

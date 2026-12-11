@@ -1,14 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open Filter Set
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -23,7 +28,7 @@ theorem MetricCPConvergenceOn.eventually_quadratic_bounds
     ∀ᶠ k in atTop, ∀ x ∈ K, ∀ v : TangentSpace I x,
       (1 - ε) * gInf.inner x v v ≤ (gSeq k).inner x v v ∧
       (gSeq k).inner x v v ≤ (1 + ε) * gInf.inner x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let n : ℝ := Module.finrank ℝ E
   have hn : 0 ≤ n := Nat.cast_nonneg _
   obtain ⟨C, hC, hcompare⟩ := equivOn_compact hK gInf gRef
@@ -32,7 +37,7 @@ theorem MetricCPConvergenceOn.eventually_quadratic_bounds
   obtain ⟨k₀, hk₀⟩ := hconv (ε / (n * C + 1)) (by positivity)
   filter_upwards [eventually_ge_atTop k₀] with k hk
   intro x hx v
-  have hpoint := (derivNorm_le_sup hK (le_refl 0) (gSeq k) gInf gRef hx).trans_lt
+  have hpoint := (Convergence.CovariantDerivative.derivNorm_le_sup hK (le_refl 0) (gSeq k) gInf gRef hx).trans_lt
     (hk₀ k hk)
   have hbound := metricQuadFormDiff_le_metricDerivNorm (gSeq k) gInf gRef x v
   change |(gSeq k).inner x v v - gInf.inner x v v| ≤
@@ -66,4 +71,4 @@ theorem MetricCInfConvergenceOnCompacts.eventually_quadratic_bounds
       (gSeq k).inner x v v ≤ (1 + ε) * gInf.inner x v v :=
   (hconv K hK 0).eventually_quadratic_bounds hK hε
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

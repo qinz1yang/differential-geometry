@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
+module
+
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+
+@[expose] public section
 
 noncomputable section
 
@@ -55,7 +59,7 @@ theorem supKernel_sub {η : V → ℝ} (hη : Integrable η)
   rw [← integral_sub (supKernel_int hη u x) (supKernel_int hη v x)]
   apply integral_congr_ae
   filter_upwards with y
-  simp only [BoundedContinuousFunction.sub_apply, smul_sub]
+  simp only [sub_apply, smul_sub]
 
 omit [CompleteSpace F] in
 theorem supKernel_contract {η : V → ℝ} (hη : Integrable η)
@@ -114,7 +118,7 @@ theorem heatD1Sup_norm {t : ℝ} (ht : 0 < t) (v : V)
     ‖heatD1Sup t v u x‖ ≤
       (‖v‖ * (heatScale t)⁻¹ * heatC1 V) * ‖u‖ := by
   refine (supKernel_norm (heatD1_int ht v) u x).trans ?_
-  exact mul_le_mul_of_nonneg_right (integral_norm_D1 ht v) (norm_nonneg _)
+  exact mul_le_mul_of_nonneg_right (integral_norm ht v) (norm_nonneg _)
 
 omit [CompleteSpace F] in
 theorem heatD2Sup_norm {t : ℝ} (ht : 0 < t) (v w : V)
@@ -122,7 +126,7 @@ theorem heatD2Sup_norm {t : ℝ} (ht : 0 < t) (v w : V)
     ‖heatD2Sup t v w u x‖ ≤
       (‖v‖ * ‖w‖ * t⁻¹ * heatC2 V) * ‖u‖ := by
   refine (supKernel_norm (heatD2_int ht v w) u x).trans ?_
-  exact mul_le_mul_of_nonneg_right (integral_norm_D2 ht v w) (norm_nonneg _)
+  exact mul_le_mul_of_nonneg_right (integral_norm_heatD2_le ht v w) (norm_nonneg _)
 
 end HeatSup
 

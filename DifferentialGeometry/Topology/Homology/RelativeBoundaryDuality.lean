@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.Homology.BoundaryEuler
-import DifferentialGeometry.Topology.Homology.BoundaryPartition
+module
+
+public import DifferentialGeometry.Topology.Homology.BoundaryEuler
+public import DifferentialGeometry.Topology.Homology.BoundaryPartition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 namespace DifferentialGeometry.Homology
 
 private def boundarySubsetHomeomorph {n : ℕ} {M : Type} [TopologicalSpace M]

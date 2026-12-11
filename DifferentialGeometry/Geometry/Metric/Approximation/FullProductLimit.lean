@@ -1,12 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductLimitEvaluation
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateFactorCompactness
+public import DifferentialGeometry.Geometry.Metric.Approximation.CommonSourceControl
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductLimitEvaluation
+
+public section
 
 set_option autoImplicit false
 
 open Set Filter Metric
 open scoped Topology
 
-
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w z
 variable {T : ℕ → Type u} {E : Type v} {Z : ℕ → Type w} {Y : Type z}
@@ -17,7 +22,7 @@ variable {o : ∀ i, T i} {a : E} {q : Y} {b : ∀ i, Z i} {δ R ε : ℕ → �
 theorem exists_full_product_limit_of_approximate_products_with_given_maps
     (f : ∀ i, PointedBallApprox (o i) q (R i) (ε i))
     (hR : Tendsto R atTop atTop) (hε : Tendsto ε atTop (𝓝 0))
-    (Φ : ∀ i, KleinerLottApprox (o i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (Φ : ∀ i, KleinerLottApproximation.KleinerLottApprox (o i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) :
     ∃ (W : Type) (m : MetricSpace W), letI := m
       ∃ (w : W) (χ : ℕ → ℕ), StrictMono χ ∧ ProperSpace W ∧ CompleteSpace W ∧
@@ -126,4 +131,4 @@ theorem exists_full_product_limit_of_approximate_products_with_given_maps
   have hh := hi x' hxS
   rwa [hA, hB] at hh
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

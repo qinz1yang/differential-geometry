@@ -1,21 +1,25 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
+module
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
-  riemannianFiberNormSq_eq_tensorInnerPointwise tensorInnerPointwise_nonneg)
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+
+public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise)
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise_nonneg)
 
 noncomputable section
 
 open Bundle Manifold MeasureTheory
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Analysis.Integration.L2.Tensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -39,8 +43,8 @@ theorem tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
   refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
   exact (riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (T x)).symm
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.L2.Tensor
 
 end

@@ -1,13 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.OpenTarget
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+module
 
+public import DifferentialGeometry.Geometry.Connection.OpenTarget
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 
-
-
-
-
-
+public section
 
 open Bundle Manifold DifferentialGeometry Set
 open DifferentialGeometry.Topology
@@ -27,7 +25,6 @@ theorem diskMapPartial_open_inclusion (N : TopologicalSpace.Opens M)
     (I := 𝓘(ℝ, ℂ)) (J := 𝓘(ℝ, E)) N U z
   exact DFunLike.congr_fun h v
 
-
 theorem diskMapConformalAt_restrictOpen (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (N : TopologicalSpace.Opens M) [T2Space N] (U : ℂ → N) (z : ℂ) :
     DiskMapConformalAt (g.restrictOpen N) U z ↔
@@ -36,7 +33,6 @@ theorem diskMapConformalAt_restrictOpen (g : SmoothRiemannianMetric 𝓘(ℝ, E)
   simp only [diskMapPartial_open_inclusion, SmoothRiemannianMetric.restrictOpen_inner]
   rfl
 
-
 theorem diskMapEnergyDensity_restrictOpen (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (N : TopologicalSpace.Opens M) [T2Space N] (U : ℂ → N) (z : ℂ) :
     diskMapEnergyDensity (g.restrictOpen N) U z =
@@ -44,8 +40,6 @@ theorem diskMapEnergyDensity_restrictOpen (g : SmoothRiemannianMetric 𝓘(ℝ, 
   unfold diskMapEnergyDensity
   simp only [diskMapPartial_open_inclusion, SmoothRiemannianMetric.restrictOpen_inner]
   rfl
-
-
 
 theorem diskMapCovariantPartial_restrictOpen (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (N : TopologicalSpace.Opens M) [T2Space N] (U : ℂ → N) (z v w : ℂ)
@@ -58,8 +52,6 @@ theorem diskMapCovariantPartial_restrictOpen (g : SmoothRiemannianMetric 𝓘(�
   unfold diskMapCovariantPartial
   simp only [diskMapPartial_open_inclusion]
   exact covDerivAlong_restrictOpen g N _ _ 0 hc
-
-
 
 theorem diskMapTension_restrictOpen (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (N : TopologicalSpace.Opens M) [T2Space N] (U : ℂ → N) (z : ℂ)

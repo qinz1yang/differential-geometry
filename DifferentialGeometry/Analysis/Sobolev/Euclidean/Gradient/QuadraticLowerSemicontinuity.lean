@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Topology.Order.LiminfSum
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
+public import DifferentialGeometry.Topology.Order.LiminfSum
+
+public section
+
+section
 
 open Filter MeasureTheory Set
 open scoped NNReal ENNReal Topology

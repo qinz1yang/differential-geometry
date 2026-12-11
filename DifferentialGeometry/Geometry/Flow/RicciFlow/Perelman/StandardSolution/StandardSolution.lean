@@ -1,32 +1,32 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.LifetimeInterval
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Metric
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LifetimeInterval
+
+@[expose] public section
+
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open Set Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+namespace DifferentialGeometry.RicciFlow
+abbrev StandardSolution.E3 := EuclideanSpace ℝ (Fin 3)
 
 structure PartialStandardSolution where
   lifetime : ℝ≥0∞
   lifetime_pos : 0 < lifetime
-  metric : ℝ → SmoothRiemannianMetric (𝓡 3) E3
-  smooth : ContDiffOn ℝ ∞ (F := E3 →L[ℝ] E3 →L[ℝ] ℝ)
-    (fun p : ℝ × E3 => by exact (metric p.1).inner p.2)
-    ((lifetimeInterval lifetime lifetime_pos).carrier ×ˢ (univ : Set E3))
+  metric : ℝ → SmoothRiemannianMetric (𝓡 3) StandardSolution.E3
+  smooth : ContDiffOn ℝ ∞ (F := StandardSolution.E3 →L[ℝ] StandardSolution.E3 →L[ℝ] ℝ)
+    (fun p : ℝ × StandardSolution.E3 => by exact (metric p.1).inner p.2)
+    ((lifetimeInterval lifetime lifetime_pos).carrier ×ˢ (univ : Set StandardSolution.E3))
   equation : ∀ t ∈ (lifetimeInterval lifetime lifetime_pos).carrier,
-    ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+    ∀ (x : StandardSolution.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (metric s).inner x v w)
         (-2 * ricciTensor (metric t) x v w) (Ici 0) t
-  initial : metric 0 = DifferentialGeometry.PDE.RicciFlow.StandardCap.metric
+  initial : metric 0 = DifferentialGeometry.Geometry.Neck.metric
   complete : ∀ t ∈ (lifetimeInterval lifetime lifetime_pos).carrier,
     RiemannianMetricComplete (metric t)
   curvature_bound : ∀ θ : ℝ, 0 ≤ θ → ENNReal.ofReal θ < lifetime →
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc 0 θ, ∀ x : E3,
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc 0 θ, ∀ x : StandardSolution.E3,
       Real.sqrt (normSq0S (metric t) x 4 (metricRm04 (metric t) x)) ≤ K
 
 namespace PartialStandardSolution
@@ -95,14 +95,14 @@ theorem not_isMaximal_restrict (S : PartialStandardSolution) (T : ℝ≥0∞) (h
   intro hmax
   exact (not_le_of_gt hTS) (hmax S (S.restrict_isExtendedBy T hT hTS.le)).1
 
-theorem initial_equation (S : PartialStandardSolution) (x : E3)
+theorem initial_equation (S : PartialStandardSolution) (x : StandardSolution.E3)
     (v w : TangentSpace (𝓡 3) x) :
     HasDerivWithinAt (fun t => (S.metric t).inner x v w)
-      (-2 * ricciTensor DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x v w) (Ici 0) 0 := by
+      (-2 * ricciTensor DifferentialGeometry.Geometry.Neck.metric x v w) (Ici 0) 0 := by
   have h := S.equation 0 ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos 0).mpr
     ⟨le_rfl, by simpa using S.lifetime_pos⟩) x v w
   simpa only [S.initial] using h
 end PartialStandardSolution
 
 def StandardSolution := {S : PartialStandardSolution // S.IsMaximal}
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

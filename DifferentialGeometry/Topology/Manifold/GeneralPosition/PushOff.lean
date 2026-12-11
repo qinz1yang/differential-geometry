@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.GeneralPosition
+module
+
+public import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
+public import DifferentialGeometry.Topology.Manifold.GeneralPosition.GeneralPosition
+
+public section
 
 namespace DifferentialGeometry.Topology
 
@@ -210,7 +215,7 @@ theorem exists_chartBall_retraction [T2Space M]
         hne x hx.1 (hcl' x hx.2).1
       have hρc : ContinuousOn ρ ({φ.symm c}ᶜ ∩ closure S) := by
         have hφc : ContinuousOn (fun x => φ x - c) ({φ.symm c}ᶜ ∩ closure S) :=
-          (φ.continuousOn.mono fun x hx => (hcl' x hx.2).1).sub continuousOn_const
+          (φ.continuousOn.mono fun x hx => by exact (hcl' x hx.2).1).sub continuousOn_const
         have : ContinuousOn (fun x => radialProj (φ x - c)) ({φ.symm c}ᶜ ∩ closure S) := by
           simp only [radialProj]
           exact (hφc.norm.inv₀ fun x hx => norm_ne_zero_iff.2 (hne' x hx)).smul hφc

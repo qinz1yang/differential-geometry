@@ -1,26 +1,25 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveDrop
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ExhaustionConsumers
+module
 
-/-!
-# SOUL3: the finite soul with strict outward directions, any dimension (CMS3-REL, G4)
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveDrop
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-Lane CMS3-REL, frozen interface SOUL3 of `build-logs/scratch/D-CMS3/FiniteSoulThreeInterfaces.lean`
-(`exists_finite_soul_strict_outward`, LFR45 first clause; design §0 decision 5, §3 SOUL3, review §8).
-
-* `exists_soul_flag_of_isCompact` (the flag): every nonempty compact totally convex `C` contains a
-  nonempty compact totally convex `S` with empty relative boundary such that every `q ∈ C \ S` has a unit
-  vector with negative pairing against all minimizing directions to `S`. Strong induction on the
-  relative dimension: if `B = relBoundary C ≠ ∅`, DROP gives the argmax set `C₁` of `h = d(·, B)` of
-  strictly smaller relative dimension; points of `C \ C₁` are handled by S-SEP (kernel K2
-  `exists_unit_strict_outward_of_lt`) with `φ = -h`, convex along the arcs of `C` by the REL binding —
-  no boundary exception (review §3).
-* `exists_finite_soul_strict_outward` (SOUL3, verbatim): the flag started at
-  `C₀ = {rayExhaustion o ≤ 0}` (compact, totally convex, CMS-A); points off `C₀` are handled by K2 with
-  `C = M`, `φ = rayExhaustion o`. The terminal set is a compact connected totally convex totally geodesic
-  `C^r` slice without relative boundary, of dimension `< dim` (a full-dimensional one would be open and
-  closed in the connected noncompact `M`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -29,9 +28,9 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Geometry.Topology (rayExhaustion lipschitzWith_rayExhaustion
+open DifferentialGeometry.Geometry.Comparison.Soul (rayExhaustion lipschitzWith_rayExhaustion
   rayExhaustion_self)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -40,12 +39,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- **The flag** (`3 ≤ r`, `sec ≥ 0`, any dimension). -/
 theorem exists_soul_flag_of_isCompact [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 3 ≤ r)
@@ -87,7 +85,6 @@ theorem exists_soul_flag_of_isCompact [NeZero (Module.finrank ℝ E)]
     · refine ⟨C, subset_rfl, hCne, hCc, hconv, not_nonempty_iff_eq_empty.1 hB,
         fun q hq hqS => absurd hq hqS⟩
 
-/-- **SOUL3** (`3 ≤ r`, i.e. `m ≥ 4`; LFR45 asks `m ≥ 8`). The frozen D-CMS3 statement, verbatim. -/
 theorem exists_finite_soul_strict_outward [NeZero (Module.finrank ℝ E)] [NoncompactSpace M]
     [ConnectedSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -141,6 +138,64 @@ theorem exists_finite_soul_strict_outward [NeZero (Module.finrank ℝ E)] [Nonco
     push Not at hq0
     linarith
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+end
+
+section SoulFlagApplications
+
+public section
+
+noncomputable section
+
+open Bundle Manifold Set Filter Metric
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
+variable {r : ℕ∞}
+
+theorem exists_finite_soul_strict_outward_dim_three [NoncompactSpace M] [ConnectedSpace M]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 3 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (hdim : Module.finrank ℝ E = 3) :
+    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ IsConnected S ∧ IsTotallyConvexFinite g S ∧
+      IsEmbeddedSliceOfOrder I (r : ℕ∞ω) (maxSliceDimOfOrder I (r : ℕ∞ω) S) S ∧
+      relBoundaryOfOrder I (r : ℕ∞ω) S = ∅ ∧ maxSliceDimOfOrder I (r : ℕ∞ω) S ≤ 2 ∧
+      IsTotallyGeodesicFinite g S ∧
+      ∀ q ∉ S, ∃ v : E, g.inner q v v = 1 ∧
+        ∀ u ∈ g.finiteMinimizingDirectionsTo S q, g.inner q v u < 0 := by
+  have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
+  obtain ⟨S, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := exists_finite_soul_strict_outward g hr hnorm hsec
+  exact ⟨S, h1, h2, h3, h4, h5, h6, by omega, h8, h9⟩
+
+theorem exists_finite_soul_strict_outward_dim_le_one [NoncompactSpace M] [ConnectedSpace M]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 3 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (hdim : Module.finrank ℝ E = 2) :
+    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ IsTotallyConvexFinite g S ∧
+      relBoundaryOfOrder I (r : ℕ∞ω) S = ∅ ∧ maxSliceDimOfOrder I (r : ℕ∞ω) S ≤ 1 ∧
+      ∀ q ∉ S, ∃ v : E, g.inner q v v = 1 ∧
+        ∀ u ∈ g.finiteMinimizingDirectionsTo S q, g.inner q v u < 0 := by
+  have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
+  obtain ⟨S, h1, h2, -, h4, -, h6, h7, -, h9⟩ := exists_finite_soul_strict_outward g hr hnorm hsec
+  exact ⟨S, h1, h2, h4, h6, by omega, h9⟩
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+end
 
 end

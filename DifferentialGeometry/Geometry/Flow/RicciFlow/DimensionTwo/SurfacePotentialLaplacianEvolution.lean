@@ -1,0 +1,70 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Operator.Laplacian.TimeDerivative
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciHessianLaplacian
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.RicciFlow
+open Bundle Filter Topology Set
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Geometry
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  [CompactSpace M]
+  {T : ℝ} {hT : 0 < T}
+
+theorem surfaceFlow_ΔG_hasDerivAt (hdim : Module.finrank ℝ E = 2)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
+    (u : ℝ → C^∞⟮I, M; ℝ⟯)
+    (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => u q.1 q.2) (Ioo 0 T ×ˢ univ))
+    (ut : C^∞⟮I, M; ℝ⟯) {t : ℝ} (ht : t ∈ Ioo 0 T)
+    (hd : ∀ y, HasDerivAt (fun s => u s y) (ut y) t) (x : M) :
+    HasDerivAt (fun s => ΔG (S.metric s) (u s) x)
+      (ΔG (S.metric t) ut x + S.scalar t x * ΔG (S.metric t) (u t) x) t := by
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : SigmaCompactSpace M := inferInstance
+  have hreg : t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular := ht
+  have hregN : (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular ∈ 𝓝 t :=
+    (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular_isOpen.mem_nhds hreg
+  have hg : ∀ y (a b : TangentSpace I y), HasDerivAt (fun r => (S.metric r).inner y a b)
+      ((-2 : ℝ) * metricRicci (S.metric t) y (vec2 a b)) t := fun y a b =>
+    metricDerivAt S hS ⟨t, hreg⟩ y a b
+  have hgs : ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ y,
+      ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
+        (fun p : ℝ × M => (S.metric p.1).inner p.2 (Y p.2) (Z p.2)) (t, y) := by
+    intro Y Z y
+    exact (hS.smoothMetric.pairSmoothAt (x := y) hregN ![Y, Z]).of_le (by decide)
+  have huj : ∀ y, ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+      (fun p : ℝ × M => u p.1 p.2) (t, y) := fun y =>
+    hu.contMDiffAt ((isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨ht, mem_univ y⟩)
+  have h := laplacian_leviCivita_hasDerivAt_of_ricci_deriv S.metric (-2) t hg hgs
+    (fun s y => u s y) (fun r => (u r).contMDiff) ut ut.contMDiff huj hd x
+  have heq : ∀ r, laplacian (leviCivitaConnection (S.metric r)) (S.metric r)
+      (fun y => u r y) x = ΔG (S.metric r) (u r) x := fun r =>
+    laplacian_levi_eq (S.metric r) (u r).contMDiff x
+  simp only [heq] at h
+  have hcontract := inner_metricRicci_hessianSec_of_finrank_eq_two hdim
+    (S.metric t) (u t) x
+  rw [hcontract] at h
+  refine h.congr_deriv ?_
+  change _ - _ * (metricScalarAt (S.metric t) x / 2 * _) = _
+  have hR : metricScalarAt (S.metric t) x = S.scalar t x := rfl
+  have hl : laplacian (leviCivitaConnection (S.metric t)) (S.metric t) ut x =
+      ΔG (S.metric t) ut x := laplacian_levi_eq (S.metric t) ut.contMDiff x
+  rw [hR, hl]
+  ring
+
+end DifferentialGeometry.Geometry
+
+end

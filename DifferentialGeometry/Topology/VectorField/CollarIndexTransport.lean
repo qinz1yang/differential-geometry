@@ -1,7 +1,27 @@
-import DifferentialGeometry.Topology.VectorField.CollarIndexCoordinates
-import DifferentialGeometry.Topology.VectorField.CollarIndexZeros
-import DifferentialGeometry.Topology.VectorField.InteriorIndexTransport
-import DifferentialGeometry.Topology.VectorField.Pushforward
+module
+
+public import DifferentialGeometry.Topology.VectorField.CollarIndexCoordinates
+public import DifferentialGeometry.Topology.VectorField.CollarIndexZeros
+public import DifferentialGeometry.Topology.VectorField.IndexTransport
+public import DifferentialGeometry.Topology.VectorField.InteriorIndex
+public import DifferentialGeometry.Topology.VectorField.Pushforward
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 set_option autoImplicit false
 open Bundle Filter Set
@@ -85,7 +105,6 @@ theorem localDegree_mpullback_collarParametrization
     (mpullback_collarExtension_collarParametrization_germ I f T b collarTransition hx t)
   exact he.trans ((euclideanLocalDegree_collarExtension hi hb' hb0 hz').trans
     (interiorIndex_eq_localDegree I f hx hT).symm)
-
 
 theorem isolatedZero_mpullback_collarInteriorChart
     {T : ∀ x : M, TangentSpace I x} {b : M → ℝ} {x : M} {t : ℝ}

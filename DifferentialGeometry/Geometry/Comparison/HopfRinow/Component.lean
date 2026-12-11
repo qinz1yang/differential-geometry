@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+
+public section
 
 section
 
 set_option autoImplicit false
 
-noncomputable section
 
-open Bundle
-open scoped Bundle Manifold ContDiff
+open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
@@ -16,8 +19,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem RiemannianMetricComplete.isCompact_intrinsicClosedBall_connectedComponent
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g)
@@ -41,6 +44,5 @@ theorem RiemannianMetricComplete.isCompact_intrinsicClosedBall_connectedComponen
 
 end DifferentialGeometry.Geometry
 
-end
 
 end

@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Tensor.Multilinear.Bundle.DomainPermutation
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality
 
 
 open scoped Manifold ContDiff BigOperators
-open Bundle
+open _root_.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -44,11 +47,11 @@ theorem nabla0SFun_domDomCongr [T2Space M] [IsManifold I 1 M] [IsManifold I 2 M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (e : Fin s ≃ Fin s')
-    (Z : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Z : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) (slots : Fin s' -> TangentSpace I x) :
     (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s' cov X
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z) x) slots
+        (TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z) x) slots
       = (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s cov X Z x)
           (slots ∘ e) := by
   classical
@@ -62,9 +65,9 @@ theorem nabla0SFun_domDomCongr [T2Space M] [IsManifold I 1 M] [IsManifold I 2 M]
     (ContMDiffSection.exists_eq_at
       (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
       x (slots a)).choose_spec
-  have h1 := nabla0SFun_eval_smooth_slots (I := I) cov X V
-    (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z) x
-  have h2 := nabla0SFun_eval_smooth_slots (I := I) cov X (fun a : Fin s => V (e a)) Z x
+  have h1 := Regularity.nabla0SFun_eval_smooth_slots (I := I) cov X V
+    (TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z) x
+  have h2 := Regularity.nabla0SFun_eval_smooth_slots (I := I) cov X (fun a : Fin s => V (e a)) Z x
   rw [show slots = (fun a : Fin s' => V a x) from (funext hV).symm, h1,
     show ((fun a : Fin s' => V a x) ∘ e) = (fun a : Fin s => V (e a) x) from rfl, h2]
   refine congrArg₂ (· - ·) ?_ ?_
@@ -72,9 +75,9 @@ theorem nabla0SFun_domDomCongr [T2Space M] [IsManifold I 1 M] [IsManifold I 2 M]
   · refine Fintype.sum_equiv e.symm _ _ ?_
     intro a
     change (ContinuousMultilinearMap.domDomCongr e
-      (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x (Z x))) _ = _
+      (TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x (Z x))) _ = _
     rw [ContinuousMultilinearMap.domDomCongr_apply]
-    simp only [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
+    simp only [TensorField.tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
     congr 1
     funext i
     simp only [Function.update_apply, Equiv.apply_symm_apply,
@@ -85,23 +88,23 @@ theorem totalNabla0SFun_domDomCongr [T2Space M] [IsManifold I 1 M] [IsManifold I
     {s s' : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (e : Fin s ≃ Fin s')
-    (Z : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Z : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) :
-    totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s' cov
-        (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z) x
-      = (totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s' cov
+        (TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z) x
+      = (Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           s cov Z x).domDomCongr (frontExtendEquiv e) := by
   classical
-  let Z' : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let Z' : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s' :=
-    Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z
-  change totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z
+  change Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s' cov Z' x = _
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply TensorField.Coordinates.ext0S_basis (I := I) basis
   intro idx
   let X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     (ContMDiffSection.exists_eq_at
@@ -118,8 +121,8 @@ theorem totalNabla0SFun_domDomCongr [T2Space M] [IsManifold I 1 M] [IsManifold I
     induction a using Fin.cases with
     | zero => rw [Fin.cons_zero]; exact hX.symm
     | succ j => rw [Fin.cons_succ]
-  rw [component0S_apply, component0S_apply, hcons,
-    totalNabla0SFun_apply_section]
+  rw [TensorField.Coordinates.component0S_apply, TensorField.Coordinates.component0S_apply, hcons,
+    Iterated.totalNabla0SFun_apply_section]
   have hperm :
       nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           s' cov X Z' x (fun a : Fin s' => basis (idx a.succ)) =
@@ -127,44 +130,53 @@ theorem totalNabla0SFun_domDomCongr [T2Space M] [IsManifold I 1 M] [IsManifold I
           s cov X Z x ((fun a : Fin s' => basis (idx a.succ)) ∘ e) := by
     exact nabla0SFun_domDomCongr (I := I) cov X e Z x
       (fun a : Fin s' => basis (idx a.succ))
-  rw [hperm, Tensor0SSpace.domDomCongr_apply]
+  rw [hperm, TensorField.Tensor0SSpace.domDomCongr_apply]
   simp only [cons_apply_frontExtendEquiv]
-  rw [totalNabla0SFun_apply_section]
+  rw [Iterated.totalNabla0SFun_apply_section]
 
 omit [CompleteSpace E] in
 theorem totalNabla0SRealizes_domDomCongr [T2Space M] [IsManifold I 1 M] [IsManifold I 2 M]
     {s s' : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (e : Fin s ≃ Fin s')
-    (Z : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Z : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
-    (nablaZ : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (nablaZ : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1))
-    (hZ : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (hZ : Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s cov Z nablaZ) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s' cov
-      (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z)
-      (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (frontExtendEquiv e) nablaZ) := by
+      (TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Z)
+      (TensorField.Coordinates.Field.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (frontExtendEquiv e) nablaZ) := by
   intro X x slots
   change (nablaZ x).domDomCongr (frontExtendEquiv e) (Fin.cons (X x) slots) = _
-  rw [Tensor0SSpace.domDomCongr_apply]
+  rw [TensorField.Tensor0SSpace.domDomCongr_apply]
   simp only [cons_apply_frontExtendEquiv]
-  exact (hZ X x (slots ∘ e)).trans
-    (nabla0SFun_domDomCongr (I := I) cov X e Z x slots).symm
+  have h := congrArg
+    (fun T => T (Fin.cons (X x) slots : Fin (s' + 1) → TangentSpace I x))
+    (totalNabla0SFun_domDomCongr (I := I) cov e Z x)
+  rw [TensorField.Tensor0SSpace.domDomCongr_apply] at h
+  have harg : (fun i : Fin (s + 1) =>
+      (Fin.cons (X x) slots : Fin (s' + 1) → TangentSpace I x) (frontExtendEquiv e i)) =
+      (Fin.cons (X x) (slots ∘ e) : Fin (s + 1) → TangentSpace I x) := by
+    funext i
+    exact cons_apply_frontExtendEquiv e (X x) slots i
+  rw [harg, Iterated.totalNabla0SFun_apply_section, Iterated.totalNabla0SFun_apply_section] at h
+  exact (hZ X x (slots ∘ e)).trans h.symm
 
 omit [CompleteSpace E] in
 theorem totalNabla0SRealizes_unique [T2Space M] {s : ℕ}
     {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}
-    {α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    {α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s}
-    {n1 n2 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    {n1 n2 : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1)}
-    (h1 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s cov α n1)
-    (h2 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s cov α n2) :
+    (h1 : Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s cov α n1)
+    (h2 : Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s cov α n2) :
     n1 = n2 := by
   refine DFunLike.ext _ _ (fun x => ?_)
-  refine tensor0SSpace_ext (I := I) (s + 1) x (fun v => ?_)
+  refine TensorField.tensor0SSpace_ext (I := I) (s + 1) x (fun v => ?_)
   obtain ⟨X, hX⟩ :
       ∃ X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _),
         X x = v 0 :=
@@ -179,5 +191,5 @@ theorem totalNabla0SRealizes_unique [T2Space M] {s : ℕ}
   rw [hcons] at e1 e2
   exact e1.trans e2.symm
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality

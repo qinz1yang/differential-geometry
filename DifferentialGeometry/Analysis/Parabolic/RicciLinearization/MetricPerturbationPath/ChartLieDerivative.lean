@@ -1,28 +1,37 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartRicciDerivative
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivative.RemainderOrderSplit
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivative.RemainderOrderSplit
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartRicciDerivative
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Set Function MeasureTheory Bundle
 open scoped Topology Manifold BigOperators ContDiff
 
-namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
-namespace RicciLinearization
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivative
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,9 +45,9 @@ omit [SigmaCompactSpace M] in
 theorem hasDerivAt_metricPerturbationPath_chartLieDeTurckComp (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ}
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ}
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) (x : M) (i j : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I x).target) {s₀ : ℝ}
     (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :
@@ -53,7 +62,7 @@ theorem hasDerivAt_metricPerturbationPath_chartLieDeTurckComp (g₀ : SmoothRiem
       (fun r : ℝ × E =>
         chartLieDeTurckComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) g_bg x i j r.2)
       (s₀, y) :=
-    chartLieDeTurckComp_joint_contDiffAt (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ') x hG g_bg i j hs₀
+    DeTurckLinearization.MetricFamily.chartLieDeTurckComp_joint_contDiffAt (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ') x hG g_bg i j hs₀
       hy
   have hcomp : (fun s : ℝ =>
         chartLieDeTurckComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j y) =
@@ -64,201 +73,81 @@ theorem hasDerivAt_metricPerturbationPath_chartLieDeTurckComp (g₀ : SmoothRiem
   exact ((hjoint.comp s₀ ((contDiffAt_id).prodMk contDiffAt_const)).differentiableAt
     (by simp)).hasDerivAt
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma hasDerivAt_fderiv_comm_at' (Φ : ℝ × E → ℝ) (s₀ : ℝ) (y₀ : E) (v : E)
-    (hΦ : ContDiffAt ℝ ∞ Φ (s₀, y₀)) :
-    HasDerivAt
-      (fun s => fderiv ℝ (fun y => Φ (s, y)) y₀ v)
-      (fderiv ℝ (fun y => deriv (fun s => Φ (s, y)) s₀) y₀ v)
-      s₀ := by
-  have hΦ_dfderiv : ContDiffAt ℝ ∞ (fderiv ℝ Φ) (s₀, y₀) := hΦ.fderiv_right (by simp)
-  have get_diff_nhd : ∀ (p₀ : ℝ × E), ContDiffAt ℝ ∞ Φ p₀ →
-      ∀ᶠ p : ℝ × E in nhds p₀, DifferentiableAt ℝ Φ p := fun p₀ hp => by
-    obtain ⟨f', u, hu, _, hfu⟩ :=
-      contDiffAt_one_iff.mp (hp.of_le (by exact_mod_cast le_top : (1 : WithTop ℕ∞) ≤ ∞))
-    exact Filter.eventually_of_mem hu fun p hp => (hfu p hp).differentiableAt
-  have hΦ_s : ∀ᶠ s in nhds s₀, DifferentiableAt ℝ Φ (s, y₀) :=
-    (continuous_id.prodMk (continuous_const (y := y₀))).continuousAt (get_diff_nhd _ hΦ)
-  have hΦ_y : ∀ᶠ y : E in nhds y₀, DifferentiableAt ℝ Φ (s₀, y) :=
-    (continuous_const (y := s₀) |>.prodMk continuous_id).continuousAt (get_diff_nhd _ hΦ)
-  have lhs_eq : (fun s => fderiv ℝ (fun y => Φ (s, y)) y₀ v) =ᶠ[nhds s₀]
-      (fun s => fderiv ℝ Φ (s, y₀) (0, v)) := by
-    filter_upwards [hΦ_s] with s hs
-    have h : HasFDerivAt (fun y => Φ (s, y))
-        ((fderiv ℝ Φ (s, y₀)).comp (ContinuousLinearMap.inr ℝ ℝ E)) y₀ :=
-      hs.hasFDerivAt.comp y₀ (hasFDerivAt_prodMk_right s y₀)
-    rw [h.fderiv]
-    simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply]
-  have h_fderiv_s : HasFDerivAt (fun s : ℝ => fderiv ℝ Φ (s, y₀))
-      ((fderiv ℝ (fderiv ℝ Φ) (s₀, y₀)).comp (ContinuousLinearMap.inl ℝ ℝ E)) s₀ :=
-    (hΦ_dfderiv.differentiableAt (by norm_num)).hasFDerivAt.comp s₀
-      (hasFDerivAt_prodMk_left s₀ y₀)
-  have h_sv : HasDerivAt (fun s => fderiv ℝ Φ (s, y₀) (0, v))
-      (fderiv ℝ (fderiv ℝ Φ) (s₀, y₀) (1, 0) (0, v)) s₀ := by
-    have h_d : HasDerivAt (fun s : ℝ => fderiv ℝ Φ (s, y₀))
-        (fderiv ℝ (fderiv ℝ Φ) (s₀, y₀) (1, 0)) s₀ := by
-      simpa [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply]
-        using h_fderiv_s.hasDerivAt
-    simpa [map_zero] using h_d.clm_apply (hasDerivAt_const s₀ ((0 : ℝ), v))
-  have hsymm : IsSymmSndFDerivAt ℝ Φ (s₀, y₀) :=
-    hΦ.isSymmSndFDerivAt (by
-      rw [minSmoothness_of_isRCLikeNormedField]
-      exact WithTop.coe_le_coe.mpr le_top)
-  have h_sv' : HasDerivAt (fun s => fderiv ℝ Φ (s, y₀) (0, v))
-      (fderiv ℝ (fderiv ℝ Φ) (s₀, y₀) (0, v) (1, 0)) s₀ := by
-    rwa [hsymm ((1 : ℝ), (0 : E)) ((0 : ℝ), v)] at h_sv
-  have rhs_eq : fderiv ℝ (fun y => deriv (fun s => Φ (s, y)) s₀) y₀ v =
-      fderiv ℝ (fderiv ℝ Φ) (s₀, y₀) (0, v) (1, 0) := by
-    have h_eq : (fun y => deriv (fun s => Φ (s, y)) s₀) =ᶠ[nhds y₀]
-        (fun y => fderiv ℝ Φ (s₀, y) (1, 0)) := by
-      filter_upwards [hΦ_y] with y hy
-      have := hy.hasFDerivAt.comp_hasDerivAt (s₀ : ℝ)
-        (hasFDerivAt_prodMk_left s₀ y).hasDerivAt
-      exact this.deriv
-    rw [Filter.EventuallyEq.fderiv_eq h_eq]
-    have h_chain : HasFDerivAt (fun y => fderiv ℝ Φ (s₀, y) ((1 : ℝ), (0 : E)))
-        ((ContinuousLinearMap.apply ℝ ℝ ((1 : ℝ), (0 : E))).comp
-          ((fderiv ℝ (fderiv ℝ Φ) (s₀, y₀)).comp (ContinuousLinearMap.inr ℝ ℝ E))) y₀ :=
-      (ContinuousLinearMap.apply ℝ ℝ ((1 : ℝ), (0 : E))).hasFDerivAt.comp y₀
-        ((hΦ_dfderiv.differentiableAt (by norm_num)).hasFDerivAt.comp y₀
-          (hasFDerivAt_prodMk_right s₀ y₀))
-    simp [h_chain.fderiv, ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply,
-          ContinuousLinearMap.inr_apply]
-  rw [rhs_eq]
-  exact h_sv'.congr_of_eventuallyEq lhs_eq
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma hasDerivAt_partialDeriv_comm_at'
-    (Φ : ℝ × E → ℝ) (p : Fin (Module.finrank ℝ E)) (s₀ : ℝ) (y₀ : E)
-    (hΦ : ContDiffAt ℝ ∞ Φ (s₀, y₀)) :
-    HasDerivAt
-      (fun s => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (fun y => Φ (s, y)) y₀)
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (fun y => deriv (fun s => Φ (s, y)) s₀) y₀) s₀ := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  exact hasDerivAt_fderiv_comm_at' Φ s₀ y₀ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) hΦ
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem hasDerivAt_metricPerturbationPath_chartDeTurckVFComp (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) (x : M) (k : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I x).target) {s₀ : ℝ}
     (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :
     HasDerivAt
       (fun s : ℝ =>
-        chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y)
+        DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y)
       (deTurckVFDerivRaw (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x
         (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) k y) s₀ := by
-  classical
-  have heq : (fun s : ℝ =>
-        chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y) =
-      (fun s : ℝ => ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b y *
-          (chartChristoffel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b k y -
-            chartChristoffel (I := I) g_bg x a b k y)) := by
-    funext s; rw [chartDeTurckVFComp_def]
-  rw [heq]
-  have hd : HasDerivAt
-      (fun s : ℝ => ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b y *
-          (chartChristoffel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b k y -
-            chartChristoffel (I := I) g_bg x a b k y))
-      (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        ((-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-              chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x a p y *
-                realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q y *
-                chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x q b y)) *
-            (chartChristoffel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x a b k y -
-              chartChristoffel (I := I) g_bg x a b k y) +
-          chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x a b y *
-            ((1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-              ((-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-                    chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x k p y *
-                      realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q y *
-                      chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x q l y)) *
-                  chartChristoffelBracket (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x a b l y +
-                chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x k l y *
-                  (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-                      (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l b) y +
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
-                      (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l a) y -
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
-                      (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b) y)))))
-      s₀ := by
-    refine HasDerivAt.fun_sum (fun a _ => ?_)
-    refine HasDerivAt.fun_sum (fun b _ => ?_)
-    have hG := hasDerivAt_metricPerturbationPath_chartInvGramOnE (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
-      x a b hy hs₀
-    have hΓ := hasDerivAt_metricPerturbationPath_chartChristoffel (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
-      x a b k hy hs₀
-    have hΓbg : HasDerivAt (fun _ : ℝ => chartChristoffel (I := I) g_bg x a b k y) 0 s₀ :=
-      hasDerivAt_const s₀ _
-    have hprod := hG.mul (hΓ.sub hΓbg)
-    refine hprod.congr_deriv ?_
-    simp only [Pi.sub_apply]
-    ring
-  refine hd.congr_deriv ?_
-  rw [deTurckVFDerivRaw, chartLinearizedDeTurckVFPrincipalRaw, deTurckVFFirstOrderCorrectionRaw,
-    ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl (fun a _ => ?_)
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl (fun b _ => ?_)
-  rw [chartLinearizedChristoffelPrincipalRaw, christoffelFirstOrderCorrectionRaw,
-    Finset.sum_add_distrib]
-  ring
+  have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' x
+  have h := DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.MetricFamily.hasDerivAt_chartDeTurckVFComp
+    (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ') g_bg x
+    (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) s₀
+    (fun p q z hz => hasDerivAt_metricPerturbationPath_chartGramOnE (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+      x p q z hs₀)
+    (fun p q z hz => hG p q hs₀ hz) k hy
+  convert h using 1
+  simp only [deTurckVFDerivRaw, chartLinearizedDeTurckVFPrincipalRaw, deTurckVFFirstOrderCorrectionRaw,
+    chartLinearizedChristoffelPrincipalRaw, christoffelFirstOrderCorrectionRaw]
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem hasDerivAt_metricPerturbationPath_partial_chartDeTurckVFComp (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) (x : M) (m k : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I x).target) {s₀ : ℝ}
     (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :
     HasDerivAt
-      (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (fun y' => chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y')
+      (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (fun y' => DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y')
           y)
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
         (deTurckVFDerivRaw (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x
           (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) k) y) s₀ := by
   have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' x
-  have hjoint := chartDeTurckVFComp_joint_contDiffAt (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ')
+  have hjoint := DeTurckLinearization.MetricFamily.chartDeTurckVFComp_joint_contDiffAt (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ')
     x hG g_bg k hs₀ hy
-  have hcomm := hasDerivAt_partialDeriv_comm_at'
+  have hcomm := DifferentialGeometry.Analysis.hasDerivAt_partialDeriv_comm_of_contDiffAt
     (fun r : ℝ × E =>
-      chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) g_bg x k r.2)
+      DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) g_bg x k r.2)
     m s₀ y hjoint
   have hderiv_eq : (fun y' => deriv (fun s : ℝ =>
-        chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y') s₀)
+        DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y') s₀)
       =ᶠ[nhds y]
       (deTurckVFDerivRaw (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x
         (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) k) := by
     filter_upwards [isOpen_interior.mem_nhds hy] with y' hy'
     exact (hasDerivAt_metricPerturbationPath_chartDeTurckVFComp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
       g_bg x k hy' hs₀).deriv
-  have hval : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+  have hval : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
       (fun y' => deriv (fun s : ℝ =>
-        chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y') s₀) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y') s₀) y =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
         (deTurckVFDerivRaw (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x
           (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) k) y := by
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     rw [Filter.EventuallyEq.fderiv_eq hderiv_eq]
   exact hcomm.congr_deriv hval
 
 def lieDeTurckChartSlope (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) (x : M) (i j : Fin (Module.finrank ℝ E))
     (s₀ : ℝ) (y : E) : ℝ :=
   lieDeTurckSlopeExprRaw (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x
@@ -269,9 +158,9 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem hasDerivAt_metricPerturbationPath_chartLieDeTurckComp_chartSlope (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) (x : M) (i j : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I x).target) {s₀ : ℝ}
     (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :
@@ -284,35 +173,35 @@ theorem hasDerivAt_metricPerturbationPath_chartLieDeTurckComp_chartSlope (g₀ :
         chartLieDeTurckComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j y) =
       (fun s : ℝ =>
         (∑ k : Fin (Module.finrank ℝ E),
-            chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-                (chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j) y)
+            DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+                (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j) y)
         + (∑ k : Fin (Module.finrank ℝ E),
-            chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k j y *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k j y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
                 (fun y' =>
-                  chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y')
+                  DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y')
                     y)
         + (∑ k : Fin (Module.finrank ℝ E),
-            chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i k y *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i k y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
                 (fun y' =>
-                  chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y')
+                  DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y')
                     y)) := by
     funext s; rw [chartLieDeTurckComp_def]
   rw [heq]
   have hT1 : HasDerivAt
       (fun s : ℝ => ∑ k : Fin (Module.finrank ℝ E),
-        chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-            (chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j) y)
+        DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j) y)
       (∑ k : Fin (Module.finrank ℝ E),
         (deTurckVFDerivRaw (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) k y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-              (chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x i j) y +
-          chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x k y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x i j) y +
+          DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x k y *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
               (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i j) y)) s₀ := by
     refine HasDerivAt.fun_sum (fun k _ => ?_)
     have hW := hasDerivAt_metricPerturbationPath_chartDeTurckVFComp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
@@ -322,18 +211,18 @@ theorem hasDerivAt_metricPerturbationPath_chartLieDeTurckComp_chartSlope (g₀ :
     exact hW.mul hGr
   have hT2 : HasDerivAt
       (fun s : ℝ => ∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k j y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k j y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
             (fun y' =>
-              chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y') y)
+              DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y') y)
       (∑ k : Fin (Module.finrank ℝ E),
         (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x k j y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
               (fun y' =>
-                chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x k y') y
+                DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x k y') y
                   +
-          chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x k j y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x k j y *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
               (deTurckVFDerivRaw (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x
                 (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) k) y)) s₀ := by
     refine HasDerivAt.fun_sum (fun k _ => ?_)
@@ -344,18 +233,18 @@ theorem hasDerivAt_metricPerturbationPath_chartLieDeTurckComp_chartSlope (g₀ :
     exact hGr.mul hW
   have hT3 : HasDerivAt
       (fun s : ℝ => ∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i k y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
             (fun y' =>
-              chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y') y)
+              DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y') y)
       (∑ k : Fin (Module.finrank ℝ E),
         (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i k y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
               (fun y' =>
-                chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x k y') y
+                DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x k y') y
                   +
-          chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x i k y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x i k y *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
               (deTurckVFDerivRaw (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) g_bg x
                 (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) k) y)) s₀ := by
     refine HasDerivAt.fun_sum (fun k _ => ?_)
@@ -373,9 +262,9 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem deriv_metricPerturbationPath_chartLieDeTurckComp_eq_chartSlope (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) (x : M) (i j : Fin (Module.finrank ℝ E)) {s₀ : ℝ}
     (hs₀ : s₀ ∈ Set.Ioo (0 : ℝ) 1) :
     deriv (fun s : ℝ =>
@@ -396,20 +285,20 @@ omit [SigmaCompactSpace M] in
 private lemma realizedGramDeriv_differentiableAt' (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (x : M) (p q : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I x).target) :
     DifferentiableAt ℝ (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q) y := by
   have h1 : DifferentiableAt ℝ
-      (chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ) x p q) y :=
-    (((chartGramOnE_contDiffOn (I := I)
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ) x p q) y :=
+    (((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ) x p q).mono
       interior_subset).contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
   have h2 : DifferentiableAt ℝ
-      (chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ') x p q) y :=
-    (((chartGramOnE_contDiffOn (I := I)
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ') x p q) y :=
+    (((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ') x p q).mono
       interior_subset).contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
   unfold realizedGramDeriv
@@ -421,20 +310,20 @@ omit [SigmaCompactSpace M] in
 private lemma partial_realizedGramDeriv_differentiableAt' (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (x : M) (m p q : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I x).target) :
     DifferentiableAt ℝ
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E)
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E)
         m (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q)) y := by
   have hcd : ContDiffOn ℝ ∞ (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q)
       (extChartAt I x).target := by
     unfold realizedGramDeriv
-    exact (chartGramOnE_contDiffOn (I := I)
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ) x p q).sub
-      (chartGramOnE_contDiffOn (I := I)
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ') x p q)
   have hcd_int : ContDiffOn ℝ ∞ (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q)
       (interior (extChartAt I x).target) := hcd.mono interior_subset
@@ -443,9 +332,9 @@ private lemma partial_realizedGramDeriv_differentiableAt' (g₀ : SmoothRiemanni
       (interior (extChartAt I x).target) :=
     hcd_int.fderiv_of_isOpen isOpen_interior (by rw [ENat.coe_top_add_one])
   have hpd : ContDiffOn ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q))
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q))
       (interior (extChartAt I x).target) := by
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     exact hfderiv.clm_apply contDiffOn_const
   exact (hpd.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
 
@@ -455,9 +344,9 @@ omit [SigmaCompactSpace M] in
 theorem lieDeTurckChartSlope_eq_orderSplit (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) (x : M) (i j : Fin (Module.finrank ℝ E))
     (s₀ : ℝ) {y : E} (hy : y ∈ interior (extChartAt I x).target) :
     lieDeTurckChartSlope (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g_bg x i j s₀ y =
@@ -477,9 +366,8 @@ theorem lieDeTurckChartSlope_eq_orderSplit (g₀ : SmoothRiemannianMetric I M)
     (fun m p q => partial_realizedGramDeriv_differentiableAt' (I := I) g₀ T T'
       hδ_lt hδ hδ'_lt hδ' x m p q hy)
 
-end RicciLinearization
-end DeTurck
-end PDE
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
 
 end

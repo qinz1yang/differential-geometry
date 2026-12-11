@@ -1,9 +1,10 @@
-import DifferentialGeometry.Topology.Handle.Extension
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import Mathlib.Analysis.Normed.Operator.Banach
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
-import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
+module
+
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
+public import DifferentialGeometry.Topology.Handle.Extension
+
+public section
 
 section
 

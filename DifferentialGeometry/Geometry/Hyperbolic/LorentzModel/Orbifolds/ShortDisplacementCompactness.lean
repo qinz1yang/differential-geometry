@@ -2,18 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Properness
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Properness
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.OrbifoldCompactness
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicTransitive
-open LatticeCompactness
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices
 
 variable {n : ℕ}
 
@@ -91,9 +95,9 @@ theorem exists_nhds_thick_boundedShort (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     {ε : ℝ} (hε : 0 < ε) (N : ℕ) :
     ∃ U : Set (PO n 1), U ∈ 𝓝 1 ∧ ∀ g : PO n 1,
       (poMulAction hn).smul g basepointH ∈ boundedShortLocus hn Γ ε N →
-        g ∈ thickSet Γ U := by
+        g ∈ Analysis.Integration.Measure.GroupQuotient.thickSet Γ U := by
   obtain ⟨U₀, hU₀, htors⟩ := BoundedTorsion.exists_po_nhds_no_bounded_torsion hn N
-  obtain ⟨V, hV, hsmall⟩ := EquivariantProperness.exists_nhds_small_powers hn N hε
+  obtain ⟨V, hV, hsmall⟩ := EquivariantMaps.exists_nhds_small_powers hn N hε
   refine ⟨U₀ ∩ V, inter_mem hU₀ hV, fun g hg γ hγ => ?_⟩
   let a : PO n 1 := g⁻¹ * (γ : PO n 1) * g
   have ha : a ∈ U₀ ∩ V := hγ
@@ -152,10 +156,10 @@ theorem exists_compact_boundedShort_core (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
 theorem isCompact_quotient_boundedShortLocus (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) [HasFundamentalDomain Γ (PO n 1)]
     (hcov : covolume Γ (PO n 1) ≠ ⊤) {ε : ℝ} (hε : 0 < ε) (N : ℕ) :
-    letI := EquivariantMap.subAction hn Γ
+    letI := EquivariantMaps.subAction hn Γ
     IsCompact ((Quotient.mk (MulAction.orbitRel Γ (HUpper n))) ''
       boundedShortLocus hn Γ ε N) := by
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   obtain ⟨K, hK, hKB, hcover⟩ := exists_compact_boundedShort_core hn Γ disc hcov hε N
   have he : (Quotient.mk (MulAction.orbitRel Γ (HUpper n))) '' K =
       (Quotient.mk (MulAction.orbitRel Γ (HUpper n))) '' boundedShortLocus hn Γ ε N := by
@@ -168,9 +172,9 @@ theorem isCompact_quotient_boundedShortLocus (hn : 1 ≤ n) (Γ : Subgroup (PO n
 
 theorem properlyDiscontinuous_subAction (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) :
-    letI := EquivariantMap.subAction hn Γ
+    letI := EquivariantMaps.subAction hn Γ
     ProperlyDiscontinuousSMul Γ (HUpper n) := by
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   refine ⟨fun {K L} hK hL => ?_⟩
   apply (DirichletDomain.finite_exists_smul_inter hn Γ disc (hK.union hL)).subset
   rintro γ ⟨y, ⟨x, hx, rfl⟩, hy⟩
@@ -178,9 +182,9 @@ theorem properlyDiscontinuous_subAction (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
 
 theorem t2Space_hyperbolic_quotient (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) :
-    letI := EquivariantMap.subAction hn Γ
+    letI := EquivariantMaps.subAction hn Γ
     T2Space (Quotient (MulAction.orbitRel Γ (HUpper n))) := by
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   let := properlyDiscontinuous_subAction hn Γ disc
   let : ContinuousConstSMul Γ (HUpper n) :=
     ⟨fun γ => (ContinuousAction.continuous_po_smul hn).comp
@@ -191,9 +195,9 @@ theorem isCompact_closure_quotient_of_compact_cover (hn : 1 ≤ n)
     (Γ : Subgroup (PO n 1)) (disc : IsDiscrete (SetLike.coe Γ))
     {A K : Set (HUpper n)} (hK : IsCompact K)
     (hcover : ∀ x ∈ A, ∃ γ : Γ, (poMulAction hn).smul (γ : PO n 1) x ∈ K) :
-    letI := EquivariantMap.subAction hn Γ
+    letI := EquivariantMaps.subAction hn Γ
     IsCompact (closure ((Quotient.mk (MulAction.orbitRel Γ (HUpper n))) '' A)) := by
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   let := t2Space_hyperbolic_quotient hn Γ disc
   let q := Quotient.mk (MulAction.orbitRel Γ (HUpper n))
   have hqK : IsCompact (q '' K) := hK.image continuous_quotient_mk'
@@ -203,4 +207,4 @@ theorem isCompact_closure_quotient_of_compact_cover (hn : 1 ≤ n)
     exact ⟨(poMulAction hn).smul (γ : PO n 1) x, hγ, Quotient.sound ⟨γ, rfl⟩⟩
   exact hqK.of_isClosed_subset isClosed_closure (hqK.isClosed.closure_subset_iff.mpr hsub)
 
-end DifferentialGeometry.OrbifoldCompactness
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

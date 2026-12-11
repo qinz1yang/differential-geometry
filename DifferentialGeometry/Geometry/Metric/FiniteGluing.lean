@@ -1,5 +1,9 @@
-import DifferentialGeometry.Tensor.BilinearForm.Coordinates
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -47,7 +51,6 @@ private theorem tangentCoordChange_opens_finite {V : Opens M} (p q x : V)
   exact hev.fderivWithin_eq
     (hev.eq_of_nhdsWithin ⟨(chartAt H (p : M)) (x : M), rfl⟩)
 
-
 private theorem symmL_opens_eq {V : Opens M} (p x : V)
     (hx : (x : M) ∈ (chartAt H (p : M)).source) :
     (trivializationAt E (TangentSpace I : V → Type _) p).symmL ℝ x =
@@ -91,10 +94,10 @@ private theorem contMDiffAt_bilinear_of_restrict
       (fun y : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun z : M => TangentSpace I z →L[ℝ] TangentSpace I z →L[ℝ] ℝ)
         y (b y)) (x : M) := by
-  have hb' := (contMDiffAt_section (IB := I) (F := E →L[ℝ] E →L[ℝ] ℝ)
+  have hb' := (contMDiffAt_section_iff (IB := I) (F := E →L[ℝ] E →L[ℝ] ℝ)
     (E := fun y : V => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
     (s := fun y => b (y : M)) x).mp hb
-  apply (contMDiffAt_section (IB := I) (F := E →L[ℝ] E →L[ℝ] ℝ)
+  apply (contMDiffAt_section_iff (IB := I) (F := E →L[ℝ] E →L[ℝ] ℝ)
     (E := fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
     (s := b) (x : M)).mpr
   apply (contMDiffAt_subtype_iff (U := V) (x := x)).mp
@@ -104,7 +107,6 @@ private theorem contMDiffAt_bilinear_of_restrict
     rw [Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source] at hy
     exact hy
   exact (bilinear_trivialization_opens b x y hya).symm
-
 
 theorem exists_unique_contMDiffMetric_of_open_cover
     {n : ℕ∞ω} {ι : Type*} (U : ι → Opens M)

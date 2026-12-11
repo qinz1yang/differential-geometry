@@ -1,10 +1,36 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Fine.Reconstruction
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Fine.Reconstruction
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
+
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -12,9 +38,8 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,7 +51,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 local notation "EuclN" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
@@ -50,7 +74,8 @@ private theorem memWkp_sum
   classical
   induction t using Finset.induction with
   | empty =>
-      simpa using MemWkp_zero_fun (d := Module.finrank ℝ E) hp hU
+      simp only [Finset.sum_empty]
+      exact MemWkp_zero_fun (d := Module.finrank ℝ E) hp hU
   | @insert a t ha ih =>
       have hsplit : (fun y => ∑ b ∈ insert a t, f b y) =
           (fun y => f a y + ∑ b ∈ t, f b y) := by
@@ -74,32 +99,17 @@ theorem fineBlock_comp_mem
         (fineBlock (I := I) (M := M) rFine hr r s z u) α P.1 P.2)
       (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  let v : TensorCompIdx (E := E) r s → EuclN → ℝ :=
-    fun Q => canonicalCutMul (I := I) (M := M) rFine hr z (u Q)
-  have hv : ∀ Q, MemWkp (d := Module.finrank ℝ E) k p (v Q) Set.univ := by
-    intro Q
-    exact ((canonicalCut_joint (I := I) (M := M) rFine hr z k hp hp_top).choose_spec.2
+  let v := fun Q => canonicalCutMul (I := I) (M := M) rFine hr z (u Q)
+  have hv := fun Q => ((canonicalCut_joint (I := I) (M := M) rFine hr z k hp).choose_spec.2
       (hu Q)).1
-  have hv_source : ∀ Q, MemWkp (d := Module.finrank ℝ E) k p (v Q)
-      (Chart.chartTargetEuclid (I := I) (M := M)
-        (canonicalFlatBase (I := I) (M := M) rFine hr z)) := by
-    intro Q
-    exact MemWkp.mono_set (d := Module.finrank ℝ E) hp
+  have hv_source := fun Q => MemWkp.mono_set (d := Module.finrank ℝ E) hp
       (Chart.chartTargetEuclid_isOpen (I := I) (M := M)
         (canonicalFlatBase (I := I) (M := M) rFine hr z))
       (Set.subset_univ _) (hv Q)
-  have hterm : ∀ Q, MemWkp (d := Module.finrank ℝ E) k p
-      (fineSecTerm (I := I) (M := M) rFine hr r s z α P Q (v Q))
-      (Chart.chartTargetEuclid (I := I) (M := M) α) := by
-    intro Q
-    exact ((fineTerm_joint (I := I) (M := M) rFine hr r s k hp hp_top
+  have hterm := fun Q => ((fineTerm_joint (I := I) (M := M) rFine hr r s k hp hp_top
       z α P Q).choose_spec.2 (hv_source Q)
         (canonicalCutMul_support (I := I) (M := M) rFine hr z (u Q))).1
-  have hsum : MemWkp (d := Module.finrank ℝ E) k p
-      (fun y => ∑ Q : TensorCompIdx (E := E) r s,
-        fineSecTerm (I := I) (M := M) rFine hr r s z α P Q (v Q) y)
-      (Chart.chartTargetEuclid (I := I) (M := M) α) := by
-    exact memWkp_sum (E := E) hp
+  have hsum := memWkp_sum (E := E) hp
       (Chart.chartTargetEuclid_isOpen (I := I) (M := M) α)
       Finset.univ
       (fun Q => fineSecTerm (I := I) (M := M)
@@ -142,53 +152,28 @@ theorem fineBlock_bound
               iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p (u Q) Set.univ := by
   classical
   obtain ⟨Kc, hKc, hcut⟩ :=
-    canonicalCut_joint (I := I) (M := M) rFine hr z k hp hp_top
+    canonicalCut_joint (I := I) (M := M) rFine hr z k hp
   choose Kt hKt hterm using fun Q : TensorCompIdx (E := E) r s =>
     fineTerm_joint (I := I) (M := M) rFine hr r s k hp hp_top z α P Q
   refine ⟨fun Q => Kt Q * Kc, fun Q => mul_pos (hKt Q) hKc, ?_⟩
   intro u hu
-  let v : TensorCompIdx (E := E) r s → EuclN → ℝ :=
-    fun Q => canonicalCutMul (I := I) (M := M) rFine hr z (u Q)
-  have hv : ∀ Q, MemWkp (d := Module.finrank ℝ E) k p (v Q) Set.univ := by
-    intro Q
-    exact (hcut (hu Q)).1
-  have hv_source : ∀ Q, MemWkp (d := Module.finrank ℝ E) k p (v Q)
-      (Chart.chartTargetEuclid (I := I) (M := M)
-        (canonicalFlatBase (I := I) (M := M) rFine hr z)) := by
-    intro Q
-    exact MemWkp.mono_set (d := Module.finrank ℝ E) hp
+  let v := fun Q => canonicalCutMul (I := I) (M := M) rFine hr z (u Q)
+  have hv := fun Q => (hcut (hu Q)).1
+  have hv_source := fun Q => MemWkp.mono_set (d := Module.finrank ℝ E) hp
       (Chart.chartTargetEuclid_isOpen (I := I) (M := M)
         (canonicalFlatBase (I := I) (M := M) rFine hr z))
       (Set.subset_univ _) (hv Q)
-  have hterm_mem : ∀ Q, MemWkp (d := Module.finrank ℝ E) k p
-      (fineSecTerm (I := I) (M := M) rFine hr r s z α P Q (v Q))
-      (Chart.chartTargetEuclid (I := I) (M := M) α) := by
-    intro Q
-    exact ((hterm Q) (hv_source Q)
-      (canonicalCutMul_support (I := I) (M := M) rFine hr z (u Q))).1
   have hsum := wkpNorm_sum_le (d := Module.finrank ℝ E) hp
     (Chart.chartTargetEuclid_isOpen (I := I) (M := M) α)
     Finset.univ
     (fun Q => fineSecTerm (I := I) (M := M)
       rFine hr r s z α P Q (v Q))
-    (fun Q _ => hterm_mem Q)
-  have hsum' :
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-          (fun y => ∑ Q : TensorCompIdx (E := E) r s,
-            fineSecTerm (I := I) (M := M)
-              rFine hr r s z α P Q (v Q) y)
-          (Chart.chartTargetEuclid (I := I) (M := M) α) ≤
-        ∑ Q : TensorCompIdx (E := E) r s,
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-            (fineSecTerm (I := I) (M := M)
-              rFine hr r s z α P Q (v Q))
-            (Chart.chartTargetEuclid (I := I) (M := M) α) := by
-    exact hsum
+    (fun Q _ => ((hterm Q) (hv_source Q)
+      (canonicalCutMul_support (I := I) (M := M) rFine hr z (u Q))).1)
   have heq := finePullEq (I := I) (M := M) rFine hr r s z v
     (fun Q => canonicalCutMul_support (I := I) (M := M) rFine hr z (u Q)) α P
-  rw [fineBlock, wkpNorm_congr_ae (d := Module.finrank ℝ E) hp
-    (Chart.chartTargetEuclid_isOpen (I := I) (M := M) α) heq]
-  refine hsum'.trans ?_
+  refine ((wkpNorm_congr_ae (d := Module.finrank ℝ E) hp
+    (Chart.chartTargetEuclid_isOpen (I := I) (M := M) α) heq).trans_le hsum).trans ?_
   refine Finset.sum_le_sum ?_
   intro Q _
   have hQ := (hterm Q) (hv_source Q)

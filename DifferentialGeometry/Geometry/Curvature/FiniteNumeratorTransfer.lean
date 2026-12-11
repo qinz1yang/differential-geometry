@@ -1,24 +1,24 @@
-import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+module
 
-/-!
-# Native finite metric differences and the smooth perturbation sub-tier
+public import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+import all DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
 
-The difference tensor is defined for every finite metric order. For smooth metrics its
-raw covariant norms equal the existing perturbation norms, without a comparison premise.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Connection
+open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
+
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -26,7 +26,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def finiteMetricDifference {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
-    (G : SmoothRiemannianMetric I M) (x : M) : Tensor0SSpace 2 I x :=
+    (G : SmoothRiemannianMetric I M) (x : M) : TensorField.Tensor0SSpace 2 I x :=
   ((continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ).symm.toContinuousLinearMap.comp
     (g.inner x - G.inner x)).uncurryLeft
 
@@ -59,34 +59,34 @@ theorem finiteMetricDifference_iterated (g G : SmoothRiemannianMetric I M) (k : 
 
 theorem finiteMetricDifference_norm_eq (g G : SmoothRiemannianMetric I M)
     (k : ℕ) (x : M) :
-    tensor0SFiberNorm G x (2 + k)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm G x (2 + k)
       (iteratedMetricCovariantDerivative G 2 (finiteMetricDifference g G) k x) =
-      metricDerivNorm k g G G x := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis G x
-  have hinv : MetricInverseInBasis G x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have h := metricInverseInBasis_of_orthonormal G basis hON
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm k g G G x := by
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis G x
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis G x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal G basis hON
     intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
-  rw [metricDerivNorm_eq_iterCov g G G k basis hinv,
-    tensor0SFiberNorm, finiteMetricDifference_iterated]
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNorm_eq_iterCov g G G k basis hinv,
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm, finiteMetricDifference_iterated]
 
 variable [I.Boundaryless]
 
 theorem abs_numerator_sub_le_of_smooth_metric
     (g G : SmoothRiemannianMetric I M) (x : M) {ε K : ℝ} (hε : ε ≤ 1 / 2)
-    (hsmall : ∀ k : ℕ, k ≤ 2 → tensor0SFiberNorm G x (2 + k)
+    (hsmall : ∀ k : ℕ, k ≤ 2 → DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm G x (2 + k)
       (iteratedMetricCovariantDerivative G 2 (finiteMetricDifference g G) k x) ≤ ε)
     (hmodel : ∀ u v w : TangentSpace I x,
-      let r := riemannOp (LeviCivita G) x u v w
+      let r := riemannOp (leviCivitaConnection G) x u v w
       Real.sqrt (G.inner x r r) ≤
         K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
           Real.sqrt (G.inner x w w))
     (v w : TangentSpace I x) :
     |metricRm04StandardAt g x v w w v - metricRm04StandardAt G x v w w v| ≤
       ε * (360 + K) * G.inner x v v * G.inner x w w := by
-  have hsmall' (k : ℕ) (hk : k ≤ 2) : metricDerivNorm k g G G x ≤ ε := by
+  have hsmall' (k : ℕ) (hk : k ≤ 2) : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm k g G G x ≤ ε := by
     rw [← finiteMetricDifference_norm_eq]
     exact hsmall k hk
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall' 0 (by norm_num))
@@ -97,8 +97,8 @@ theorem abs_numerator_sub_le_of_smooth_metric
   calc
     ε * (360 * Real.sqrt (G.inner x v v) * Real.sqrt (G.inner x w w) *
         Real.sqrt (G.inner x w w) +
-        Real.sqrt (G.inner x (riemannOp (LeviCivita G) x v w w)
-          (riemannOp (LeviCivita G) x v w w))) * Real.sqrt (G.inner x v v)
+        Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x v w w)
+          (riemannOp (leviCivitaConnection G) x v w w))) * Real.sqrt (G.inner x v v)
       ≤ ε * (360 * Real.sqrt (G.inner x v v) * Real.sqrt (G.inner x w w) *
         Real.sqrt (G.inner x w w) +
         K * Real.sqrt (G.inner x v v) * Real.sqrt (G.inner x w w) *

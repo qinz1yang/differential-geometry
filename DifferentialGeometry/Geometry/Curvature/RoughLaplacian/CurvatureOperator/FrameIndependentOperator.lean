@@ -1,4 +1,14 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator
+module
+
+public import DifferentialGeometry.Geometry.Operator.Tensor.PointwiseLocality
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+import all DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator
+
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+
+@[expose] public section
+
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 
@@ -6,17 +16,15 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -25,27 +33,27 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
-private local instance tensorRSRiemannianNormedAddCommGroup
+local instance RoughLaplacian.CurvatureOperator.FrameIndependentOperator.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-private noncomputable def pureRSlot0BilinAt
+noncomputable def pureRSlot0BilinAt
     (g : SmoothRiemannianMetric I M) (m : ℕ)
     (W : Π b : M, TensorRSSpace 0 (m + 1) I b) (y : M) (v : TangentSpace I y) :
     TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] TensorRSSpace 0 m I y :=
   haveI : T2Space (TangentSpace I y) := inferInstanceAs (T2Space E)
   haveI : FiniteDimensional ℝ (TangentSpace I y) := inferInstanceAs (FiniteDimensional ℝ E)
   letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 m I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 m
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g 0 m
   letI : NormedAddCommGroup (TensorRSSpace 0 m I y) :=
-    tensorRSRiemannianNormedAddCommGroup 0 m y
+    RoughLaplacian.CurvatureOperator.FrameIndependentOperator.tensorRSRiemannianNormedAddCommGroup 0 m y
   LinearMap.toContinuousLinearMap
     { toFun := fun X => (riemannOp (tensorCov (I := I) g 0 m) y X v).comp
-        ((covGradBundleEquiv (I := I) (M := M) 0 m y).symm (W y))
+        ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m y).symm (W y))
       map_add' := fun X X' => by
         ext Y
         simp only [ContinuousLinearMap.comp_apply, add_apply,
@@ -55,28 +63,7 @@ private noncomputable def pureRSlot0BilinAt
         simp only [ContinuousLinearMap.comp_apply, smul_apply,
           RingHom.id_apply, (riemannOp (tensorCov (I := I) g 0 m) y).map_smul c X] }
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma pureRSlot0BilinAt_apply
-    (g : SmoothRiemannianMetric I M) (m : ℕ)
-    (W : Π b : M, TensorRSSpace 0 (m + 1) I b) (y : M) (v X Y : TangentSpace I y) :
-    pureRSlot0BilinAt (I := I) (M := M) g m W y v X Y =
-      riemannOp (tensorCov (I := I) g 0 m) y X v
-        ((covGradBundleEquiv (I := I) (M := M) 0 m y).symm (W y) Y) := rfl
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma pureRSlot0BilinAt_frame_summand
-    (g : SmoothRiemannianMetric I M) (m : ℕ)
-    (W : SmoothCcTensor g 0 (m + 1))
-    (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
-    (i : Fin (Module.finrank ℝ E)) (y : M) (v : TangentSpace I y) :
-    riemannOp (tensorCov (I := I) g 0 m) y (B i y) v
-        ((covGradBundleEquiv (I := I) (M := M) 0 m y).symm (W.toSection y) (B i y)) =
-      pureRSlot0BilinAt (I := I) (M := M) g m (fun b : M => W.toSection b) y v (B i y) (B i y) :=
-        rfl
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -101,79 +88,44 @@ private theorem pureRFrozenDirCLM_frame_independent
     inferInstanceAs (T2Space (Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y))
   have : FiniteDimensional ℝ (TensorRSSpace 0 m I y) :=
     inferInstanceAs (FiniteDimensional ℝ (Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y))
-  set scalarize : TensorRSSpace 0 m I y →L[ℝ] ℝ :=
+  let scalarize : TensorRSSpace 0 m I y →L[ℝ] ℝ :=
     LinearMap.toContinuousLinearMap
       { toFun := fun T => Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from T) D) mtail
         map_add' := fun T T' => by
           change Tensor0SSpace.toModel ((T + T') D) mtail =
             Tensor0SSpace.toModel (T D) mtail + Tensor0SSpace.toModel (T' D) mtail
-          rw [add_apply, Tensor0SSpace.toModel_add,
-            add_apply]
+          rw [add_apply, Tensor0SSpace.toModel_add, add_apply]
         map_smul' := fun c T => by
           change Tensor0SSpace.toModel ((c • T) D) mtail = c • Tensor0SSpace.toModel (T D) mtail
-          rw [smul_apply, Tensor0SSpace.toModel_smul,
-            smul_apply] }
-    with hscalarize_def
-  have hscalarize_apply : ∀ T : TensorRSSpace 0 m I y,
-      scalarize T = Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from T) D) mtail := by
-    intro T
-    rw [hscalarize_def, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
-  set Hb : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
+          rw [smul_apply, Tensor0SSpace.toModel_smul, smul_apply] }
+  let R := pureRSlot0BilinAt (I := I) (M := M) g m (fun b : M => W.toSection b) y v
+  let Hb : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
     LinearMap.toContinuousLinearMap
-      { toFun := fun X => scalarize.comp
-          (pureRSlot0BilinAt (I := I) (M := M) g m (fun b : M => W.toSection b) y v X)
+      { toFun := fun X => scalarize.comp (R X)
         map_add' := fun X X' => by
-          ext Y
-          change scalarize (pureRSlot0BilinAt (I := I) (M := M) g m
-              (fun b : M => W.toSection b) y v (X + X') Y) =
-            scalarize (pureRSlot0BilinAt (I := I) (M := M) g m
-                (fun b : M => W.toSection b) y v X Y) +
-              scalarize (pureRSlot0BilinAt (I := I) (M := M) g m
-                (fun b : M => W.toSection b) y v X' Y)
-          rw [map_add (pureRSlot0BilinAt (I := I) (M := M) g m
-            (fun b : M => W.toSection b) y v) X X',
-            add_apply, map_add scalarize]
+          refine ContinuousLinearMap.ext (fun Y => ?_)
+          change scalarize (R (X + X') Y) = scalarize (R X Y) + scalarize (R X' Y)
+          rw [map_add R, add_apply, map_add scalarize]
         map_smul' := fun c X => by
-          ext Y
-          change scalarize (pureRSlot0BilinAt (I := I) (M := M) g m
-              (fun b : M => W.toSection b) y v (c • X) Y) =
-            c • scalarize (pureRSlot0BilinAt (I := I) (M := M) g m
-              (fun b : M => W.toSection b) y v X Y)
-          rw [map_smul (pureRSlot0BilinAt (I := I) (M := M) g m
-            (fun b : M => W.toSection b) y v) c X,
-            smul_apply, map_smul scalarize] }
-    with hHb_def
-  have hHb_apply : ∀ X Y : TangentSpace I y,
-      Hb X Y = Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from
-          pureRSlot0BilinAt (I := I) (M := M) g m (fun b : M => W.toSection b) y v X Y) D)
-            mtail := by
-    intro X Y
-    rw [hHb_def, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-      ContinuousLinearMap.comp_apply, hscalarize_apply]
-  have hframe : ∀ (F : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b),
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from
-          pureRFrozenDirCLM (I := I) (M := M) g m F (fun b : M => W.toSection b) y v) D) mtail =
+          refine ContinuousLinearMap.ext (fun Y => ?_)
+          change scalarize (R (c • X) Y) = c • scalarize (R X Y)
+          rw [map_smul R, smul_apply, map_smul scalarize] }
+  have hframe (F : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) :
+      scalarize (pureRFrozenDirCLM (I := I) (M := M) g m F
+        (fun b : M => W.toSection b) y v) =
       ∑ i : Fin (Module.finrank ℝ E), Hb (F i y) (F i y) := by
-    intro F
-    have hsum_apply :
-        (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from
-          pureRFrozenDirCLM (I := I) (M := M) g m F (fun b : M => W.toSection b) y v) D =
-        ∑ i : Fin (Module.finrank ℝ E),
-          (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from
-            riemannOp (tensorCov (I := I) g 0 m) y (F i y) v
-              ((covGradBundleEquiv (I := I) (M := M) 0 m y).symm (W.toSection y) (F i y))) D := by
-      rw [pureRFrozenDirCLM_apply, sum_apply]
-    rw [hsum_apply, ← Tensor0SSpace.toModelL_apply, map_sum, sum_apply]
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [Tensor0SSpace.toModelL_apply, hHb_apply (F i y) (F i y),
-      pureRSlot0BilinAt_frame_summand (I := I) (M := M) g m W F i y v]
+    rw [pureRFrozenDirCLM_apply, map_sum]
+    exact Finset.sum_congr rfl (fun i _ => rfl)
+  change scalarize (pureRFrozenDirCLM (I := I) (M := M) g m B
+      (fun b : M => W.toSection b) y v) =
+    scalarize (pureRFrozenDirCLM (I := I) (M := M) g m C
+      (fun b : M => W.toSection b) y v)
   rw [hframe B, hframe C]
-  rw [orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb (fun i => B i y) hB_orth,
-    orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb (fun i => C i y) hC_orth]
+  exact (orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb
+    (fun i => B i y) hB_orth).trans
+      (orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb
+        (fun i => C i y) hC_orth).symm
 
 noncomputable def pureRGenuineEndoFib
     (g : SmoothRiemannianMetric I M) (m : ℕ)
@@ -189,7 +141,7 @@ private lemma pureRGenuineEndoFib_eq_frozen_on_neighborhood
     pureRGenuineEndoFib (I := I) (M := M) g m W y =
       pureRFrozenEndoFib (I := I) (M := M) g m (smoothOrthoFrame (I := I) g x₀) W y := by
   rw [pureRGenuineEndoFib, pureRFrozenEndoFib, pureRFrozenEndoFib]
-  refine congrArg (covGradBundleEquiv (I := I) (M := M) 0 m y) ?_
+  refine congrArg (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m y) ?_
   exact pureRFrozenDirCLM_frame_independent (I := I) (M := M) g m W y
     (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g y i j)
     (fun i j => smoothOrthoFrame_orthonormal (I := I) g x₀ hy i j)
@@ -215,7 +167,7 @@ theorem pureRGenuineEndoFib_contMDiff
     (E := fun z : M => TensorRSSpace 0 (m + 1) I z) y)
     (pureRGenuineEndoFib_eq_frozen_on_neighborhood (I := I) (M := M) g m W x₀ hy)
 
-private noncomputable def pureRGenuineEndoSucc
+noncomputable def pureRGenuineEndoSucc
     (g : SmoothRiemannianMetric I M) (m : ℕ) (W : SmoothCcTensor g 0 (m + 1)) :
     SmoothCcTensor g 0 (m + 1) where
   toSection :=
@@ -246,6 +198,7 @@ noncomputable def pureRGenuineDiffOp
           (pureRGenuineDiffOp g p (r + 1) (covGrad (I := I) (M := M) g 0 r W))
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem covGrad_pureRGenuineDiffOp_eq
     (g : SmoothRiemannianMetric I M) (p r : ℕ) (W : SmoothCcTensor g 0 r) :
     covGrad (I := I) (M := M) g 0 (r + p) (pureRGenuineDiffOp (I := I) (M := M) g p r W) =
@@ -272,10 +225,10 @@ private lemma pureRGenuineEndoFib_linear
   classical
   rw [pureRGenuineEndoFib, pureRGenuineEndoFib, pureRGenuineEndoFib]
   rw [pureRFrozenEndoFib, pureRFrozenEndoFib, pureRFrozenEndoFib]
-  rw [← map_smul (covGradBundleEquiv (I := I) (M := M) 0 m x) c₁,
-    ← map_smul (covGradBundleEquiv (I := I) (M := M) 0 m x) c₂,
-    ← map_add (covGradBundleEquiv (I := I) (M := M) 0 m x)]
-  refine congrArg (covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
+  rw [← map_smul (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x) c₁,
+    ← map_smul (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x) c₂,
+    ← map_add (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x)]
+  refine congrArg (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
   refine ContinuousLinearMap.ext (fun v => ?_)
   rw [add_apply, smul_apply,
     smul_apply,
@@ -301,15 +254,16 @@ private lemma pureRGenuineEndoFib_local
       pureRGenuineEndoFib (I := I) (M := M) g m W₂ x := by
   classical
   rw [pureRGenuineEndoFib, pureRGenuineEndoFib, pureRFrozenEndoFib, pureRFrozenEndoFib]
-  refine congrArg (covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
+  refine congrArg (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 m x) ?_
   refine ContinuousLinearMap.ext (fun v => ?_)
   rw [pureRFrozenDirCLM_apply, pureRFrozenDirCLM_apply]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [hx]
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private theorem pureRGenuineDiffOp_isOrderZeroCurvFactor (g : SmoothRiemannianMetric I M) :
-    IsPointwiseLinearLocalOperator (I := I) (M := M) g
+    Operator.Tensor.IsPointwiseLinearLocalOperator (I := I) (M := M) g
       (pureRGenuineDiffOp (I := I) (M := M) g) where
   linear := by
     intro r c₁ c₂ W₁ W₂ x

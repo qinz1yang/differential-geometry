@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerModel
-import DifferentialGeometry.Topology.Engulfing.Local.Buffers.StaticProtectedSubcomplex
-import DifferentialGeometry.Topology.Engulfing.Local.Buffers.NewmanStableBuffers
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Buffers.NewmanStableBuffers
+public import DifferentialGeometry.Topology.Engulfing.Local.Buffers.StaticProtectedSubcomplex
+public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerModel
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -9,14 +13,12 @@ open scoped ContinuousMap
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-
 variable {E M : Type*} [DecidableEq E] [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MetricSpace M] {n p : ℕ}
 
 structure NewmanInnerGeometry (K L : SimplicialComplex ℝ E) (F : C(K.space, M))
     (X : Set M) (raw : E → EuclideanSpace ℝ (Fin n)) (Y : Set E) (p : ℕ) where
-  gp : FiniteGPFaceModel K raw
+  gp : FiniteGeneralPositionFaceModel K raw
   affine : ∀ s ∈ K.faces, ∃ A : E →ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
     EqOn raw A (convexHull ℝ (s : Set E))
   injective : ∀ s ∈ K.faces, InjOn raw (convexHull ℝ (s : Set E))
@@ -40,7 +42,7 @@ structure NewmanInnerGeometry (K L : SimplicialComplex ℝ E) (F : C(K.space, M)
         (((gp.face s).val : Set (EuclideanSpace ℝ (Fin gp.jointDimension))) ∩ t)))
       (chart.chart.symm ⁻¹' X)
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem exists_newmanInnerModel_of_static_data
     (K L H D Y : SimplicialComplex ℝ E) (hK : K.faces.Finite)
     (hLK : L.faces ⊆ K.faces) (hHK : H.faces ⊆ K.faces)
@@ -67,7 +69,7 @@ theorem exists_newmanInnerModel_of_static_data
     Nonempty (NewmanInnerModel K L H F X raw Y.space p) := by
   classical
   let : CompactSpace K.space :=
-    isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
+    isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   have h₀Cut : r₀ < rCut := (h₀B.trans hBU).trans hUC
   have h₀R : r₀ < a.chart.outerRadius := h₀Cut.trans (hCA.trans hAR)
   have hUR : rU < a.chart.outerRadius := hUC.trans (hCA.trans hAR)
@@ -123,7 +125,7 @@ theorem exists_newmanInnerModel_of_static_data
     chart := a.chart
     localComplex := C
     local_subcomplex := hCK
-    block_local := subcomplex_space_subset C Y hYC
+    block_local := DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := C) (L := Y) hYC
     local_covered := hCs
     coordinates := hcoords
     fixed_affine := a.fixed_affine
@@ -184,7 +186,7 @@ theorem exists_newmanInnerModel_of_static_data
     exact ⟨hsource, hrange, fun x hx => ⟨(hblend x hx).1, hcut_lower (hblend x hx).2⟩,
       (preimage_mono (image_mono hYraw)).trans hpre⟩
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem exists_newmanInnerModel_of_gap
     (K L H D Y : SimplicialComplex ℝ E) (hK : K.faces.Finite)
     (hLK : L.faces ⊆ K.faces) (hHK : H.faces ⊆ K.faces)

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.ClosedInterval
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.InverseFamily
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.ClosedInterval
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InverseFamily
+
+public section
+
+section
 open Set Function Bundle
 open scoped Manifold Topology ContDiff
 

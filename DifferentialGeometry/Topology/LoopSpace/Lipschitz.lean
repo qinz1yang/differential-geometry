@@ -1,7 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import Mathlib.Analysis.Normed.Group.AddCircle
+module
 
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
+public section
 
 noncomputable section
 
@@ -34,16 +36,11 @@ theorem exists_short_circle_lifts (x y : loopCircle) :
 
 variable {Q : Type*} [PseudoEMetricSpace Q]
 
-
-
 theorem loopCircle_projection_lipschitz : LipschitzWith 1 (fun t : ℝ => (t : loopCircle)) := by
   apply LipschitzWith.of_dist_le_mul
   intro x y
   simpa only [NNReal.coe_one, one_mul, dist_eq_norm, ← QuotientAddGroup.mk_sub] using
     (QuotientAddGroup.norm_mk_le_norm (S := AddSubgroup.zmultiples (1 : ℝ)) (m := x - y))
-
-
-
 
 theorem loop_lipschitz_of_lift {γ : loopCircle → Q} {C : ℝ≥0}
     (hγ : LipschitzWith C (fun t : ℝ => γ (t : loopCircle))) : LipschitzWith C γ := by

@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
+public import DifferentialGeometry.Analysis.Calculus.Sqrt
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 
 variable {E H M : Type*}
@@ -15,14 +19,14 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem lVelocity_comp_of_hasDerivAt
     (alpha : ℝ → M) {f : ℝ → ℝ} {c s : ℝ}
     (halpha : MDifferentiableAt 𝓘(ℝ, ℝ) I alpha (f s))
     (hf : HasDerivAt f c s) :
-    lVelocity (I := I) (alpha ∘ f) s =
-      c • lVelocity (I := I) alpha (f s) := by
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha ∘ f) s =
+      c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (f s) := by
   have hfm : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) f s :=
     mdifferentiableAt_iff_differentiableAt.mpr hf.differentiableAt
   have hchain := mfderiv_comp (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (I'' := I)
@@ -38,21 +42,21 @@ private theorem lVelocity_comp_of_hasDerivAt
     with_unfolding_all
       exact congrArg (mfderiv 𝓘(ℝ, ℝ) I alpha (f s)) hfval
   have hlin : (mfderiv 𝓘(ℝ, ℝ) I alpha (f s)) c =
-      c • lVelocity (I := I) alpha (f s) := by
+      c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha (f s) := by
     have h := (tangentLinearMapToModel (mfderiv 𝓘(ℝ, ℝ) I alpha (f s))).map_smul c (1 : ℝ)
     apply (tangentSpaceModelContinuousLinearEquiv (I := I) (alpha (f s))).injective
-    simpa only [smul_eq_mul, mul_one, lVelocity, tangentLinearMapToModel_apply,
+    simpa only [smul_eq_mul, mul_one, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, tangentLinearMapToModel_apply,
       tangentSpaceModelContinuousLinearEquiv_apply,
       tangentSpaceModelContinuousLinearEquiv_symm_apply, map_smul] using h
   with_unfolding_all exact (hchain1.trans hcompval).trans hlin
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem lRegularizedLagrangian_sqrt_sub_sq_mul
-    (S : SolutionOn (I := I) (M := M) D) {d r : ℝ} (hd : 0 ≤ d) (hr : 0 < r)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {d r : ℝ} (hd : 0 ≤ d) (hr : 0 < r)
     (alpha : ℝ → M) (halpha : MDifferentiableAt 𝓘(ℝ, ℝ) I alpha r) :
     lRegularizedLagrangian S 0 (fun s => alpha (Real.sqrt (s ^ 2 - d)))
         (Real.sqrt (r ^ 2 + d)) * (r / Real.sqrt (r ^ 2 + d)) =
@@ -82,13 +86,13 @@ theorem lRegularizedLagrangian_sqrt_sub_sq_mul
   simp_rw [hinverse, htime]
   simp only [map_smul, smul_apply, smul_eq_mul]
   have hkin := congrArg
-    (fun u : ℝ => (S.base.metric (-d - r ^ 2)).inner (alpha u)
-      (lVelocity (I := I) alpha u) (lVelocity (I := I) alpha u)) hinverse
+    (fun u : ℝ => (S.metric (-d - r ^ 2)).inner (alpha u)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha u) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha u)) hinverse
   field_simp [hr.ne', hspos.ne']
   nlinarith only [hkin]
 
 theorem lRegularizedAction_sqrt_sub_sq
-    (S : SolutionOn (I := I) (M := M) D) {d a c : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {d a c : ℝ}
     (hd : 0 ≤ d) (ha : 0 < a) (hac : a ≤ c)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) :
     lRegularizedAction S 0 (fun s => alpha (Real.sqrt (s ^ 2 - d)))
@@ -122,25 +126,10 @@ theorem lRegularizedAction_sqrt_sub_sq
   simpa only [Function.comp_def] using lRegularizedLagrangian_sqrt_sub_sq_mul S hd hrpos
     alpha ((halpha.mdifferentiable (by simp)).mdifferentiableAt)
 
-private theorem sqrt_add_sq_div_le {d a r : ℝ} (hd : 0 ≤ d) (ha : 0 < a) (har : a ≤ r) :
-    Real.sqrt (r ^ 2 + d) / r ≤ Real.sqrt (a ^ 2 + d) / a := by
-  have hr : 0 < r := ha.trans_le har
-  have hradR : 0 ≤ r ^ 2 + d := add_nonneg (sq_nonneg r) hd
-  have hradA : 0 ≤ a ^ 2 + d := add_nonneg (sq_nonneg a) hd
-  have hsqR := Real.sq_sqrt hradR
-  have hsqA := Real.sq_sqrt hradA
-  have hasq : a ^ 2 ≤ r ^ 2 := (sq_le_sq₀ ha.le hr.le).mpr har
-  have hprod := mul_le_mul_of_nonneg_left hasq hd
-  apply (div_le_div_iff₀ hr ha).mpr
-  apply (sq_le_sq₀ (mul_nonneg (Real.sqrt_nonneg _) ha.le)
-    (mul_nonneg (Real.sqrt_nonneg _) hr.le)).mp
-  rw [mul_pow, mul_pow, hsqR, hsqA]
-  nlinarith
-
 variable [T2Space M]
 
 theorem lRegularizedAction_sqrt_sub_sq_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) {d a c : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D) {d a c : ℝ}
     (hd : 0 ≤ d) (ha : 0 < a) (hac : a ≤ c)
     (hcarrier : ∀ r ∈ Icc a c, -d - r ^ 2 ∈ D.carrier)
     (hscalar : ∀ r ∈ Icc a c, ∀ x : M, 0 ≤ S.scalar (-d - r ^ 2) x)
@@ -160,12 +149,97 @@ theorem lRegularizedAction_sqrt_sub_sq_le
   have hint := intervalIntegral.integral_mono_on (μ := volume) hac
     ((hweight.mul hlag).intervalIntegrable_of_Icc hac)
     ((hlag.intervalIntegrable_of_Icc hac).const_mul (Real.sqrt (a ^ 2 + d) / a))
-    (fun r hr => mul_le_mul_of_nonneg_right (sqrt_add_sq_div_le hd ha hr.1) (by
+    (fun r hr => mul_le_mul_of_nonneg_right (Real.sqrt_sq_add_div_le hd ha hr.1) (by
       dsimp only [lRegularizedLagrangian]
       exact add_nonneg
-        (mul_nonneg (by norm_num) (metric_inner_self_nonneg _ _ _))
+        (mul_nonneg (by norm_num) (DifferentialGeometry.metric_inner_self_nonneg _ _ _))
         (mul_nonneg (by positivity) (hscalar r hr (alpha r)))))
   rw [intervalIntegral.integral_const_mul] at hint
   exact hint
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
+
+section SquareRootShift
+
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Perelman
+
+open Set MeasureTheory
+open scoped _root_.Manifold ContDiff
+
+variable {E H M : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  {D : Analysis.TimeInterval.RealTimeInterval}
+
+theorem lRegularizedAction_sqrt_add_sq_le
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    {d a c : ℝ} (hd : 0 < d) (ha : 0 < a) (hac : a ≤ c)
+    (hcarrier : ∀ r ∈ Icc a c, -d - r ^ 2 ∈ D.carrier)
+    (hscalar : ∀ r ∈ Icc a c, ∀ x : M, 0 ≤ S.scalar (-d - r ^ 2) x)
+    (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) :
+    lRegularizedAction S (-d) (fun r => alpha (Real.sqrt (r ^ 2 + d))) a c ≤
+      lRegularizedAction S 0 alpha
+        (Real.sqrt (a ^ 2 + d)) (Real.sqrt (c ^ 2 + d)) := by
+  let beta : ℝ → M := fun r => alpha (Real.sqrt (r ^ 2 + d))
+  have hclock : ContDiff ℝ 1 (fun r : ℝ => Real.sqrt (r ^ 2 + d)) :=
+    ((contDiff_id.pow 2).add contDiff_const).sqrt (fun r => by positivity)
+  have hbeta : ContMDiff 𝓘(ℝ, ℝ) I 1 beta := halpha.comp hclock.contMDiff
+  have hsqrtOrder : Real.sqrt (a ^ 2 + d) ≤ Real.sqrt (c ^ 2 + d) := by
+    apply Real.sqrt_le_sqrt
+    exact add_le_add_left (pow_le_pow_left₀ ha.le hac 2) d
+  have hinverse : Set.EqOn
+      (fun s => beta (Real.sqrt (s ^ 2 - d))) alpha
+      (uIoo (Real.sqrt (a ^ 2 + d)) (Real.sqrt (c ^ 2 + d))) := by
+    intro s hs
+    have hs0 : Real.sqrt (a ^ 2 + d) < s := by
+      simpa only [min_eq_left hsqrtOrder] using hs.1
+    have hspos : 0 < s := lt_of_le_of_lt (Real.sqrt_nonneg _) hs0
+    have hsquare : a ^ 2 + d ≤ s ^ 2 := by
+      calc
+        a ^ 2 + d = (Real.sqrt (a ^ 2 + d)) ^ 2 :=
+          (Real.sq_sqrt (add_nonneg (sq_nonneg a) hd.le)).symm
+        _ ≤ s ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hs0.le 2
+    have hrad : 0 ≤ s ^ 2 - d := by nlinarith [sq_nonneg a]
+    dsimp only [beta]
+    rw [Real.sq_sqrt hrad, sub_add_cancel, Real.sqrt_sq hspos.le]
+  have haction :
+      lRegularizedAction S 0 (fun s => beta (Real.sqrt (s ^ 2 - d)))
+        (Real.sqrt (a ^ 2 + d)) (Real.sqrt (c ^ 2 + d)) =
+      lRegularizedAction S 0 alpha
+        (Real.sqrt (a ^ 2 + d)) (Real.sqrt (c ^ 2 + d)) :=
+    lRegularizedAction_congr S 0 _ _ _ _ hinverse
+  have hid := lRegularizedAction_sqrt_sub_sq S hd.le ha hac beta hbeta
+  have hlag : ContinuousOn (lRegularizedLagrangian S (-d) beta) (Icc a c) := by
+    have h := lRegularizedLagrangian_continuousOn_carrier S hS beta hbeta
+    simpa only [Function.comp_def, id_eq] using
+      h.comp (continuous_const.prodMk continuous_id).continuousOn hcarrier
+  have hweight : ContinuousOn (fun r : ℝ => Real.sqrt (r ^ 2 + d) / r) (Icc a c) := by
+    have hnum : Continuous (fun r : ℝ => Real.sqrt (r ^ 2 + d)) := by fun_prop
+    exact hnum.continuousOn.div continuousOn_id
+      (fun r hr => (ha.trans_le hr.1).ne')
+  have hint := intervalIntegral.integral_mono_on (μ := volume) hac
+    (hlag.intervalIntegrable_of_Icc hac)
+    ((hweight.mul hlag).intervalIntegrable_of_Icc hac) (fun r hr => by
+      have hrpos : 0 < r := ha.trans_le hr.1
+      have hratio : 1 ≤ Real.sqrt (r ^ 2 + d) / r := by
+        apply (le_div_iff₀ hrpos).mpr
+        simpa only [one_mul] using
+          (Real.le_sqrt_of_sq_le (le_add_of_nonneg_right hd.le) :
+            r ≤ Real.sqrt (r ^ 2 + d))
+      have hnonneg : 0 ≤ lRegularizedLagrangian S (-d) beta r := by
+        dsimp only [lRegularizedLagrangian]
+        exact add_nonneg
+          (mul_nonneg (by norm_num) (metric_inner_self_nonneg _ _ _))
+          (mul_nonneg (by positivity) (hscalar r hr (beta r)))
+      simpa only [one_mul, Pi.mul_apply] using mul_le_mul_of_nonneg_right hratio hnonneg)
+  change lRegularizedAction S (-d) beta a c ≤ _
+  exact hint.trans_eq (hid.symm.trans haction)
+
+end DifferentialGeometry.RicciFlow.Perelman
+
+end
+
+end SquareRootShift

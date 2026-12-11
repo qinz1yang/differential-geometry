@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.FiniteLedger.Coefficient
+module
+
+public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Coefficient
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,7 +11,7 @@ noncomputable section
 open Set
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 def coefficientPullback {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (c : E → E →L[ℝ] E →L[ℝ] ℝ) (Φ : E → E) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
@@ -155,4 +159,4 @@ theorem linearIndependent_pair_fderiv {E : Type*} [NormedAddCommGroup E] [Normed
   rw [map_add, map_smul, map_smul, map_zero]
   exact hst
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet

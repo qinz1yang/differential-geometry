@@ -1,6 +1,12 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalStarConvex
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
-import Mathlib.Tactic.Abel
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalStarConvex
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,7 +23,7 @@ private theorem closedBall_complement_subset_point_complement {r : ℝ} (hr : 0 
     (closedBall (0 : E) r)ᶜ ⊆ ({0}ᶜ : Set E) :=
   compl_subset_compl.mpr (singleton_subset_iff.mpr (mem_closedBall_self hr))
 
-private def integralClosedBallToLocalHomologyIso (n : ℕ) (r : ℝ) (hr : 0 ≤ r) :
+def integralClosedBallToLocalHomologyIso (n : ℕ) (r : ℝ) (hr : 0 ≤ r) :
     integralRelativeHomology n ((closedBall (0 : E) r)ᶜ) ≅ integralLocalHomology n (0 : E) :=
   integralBoundedStarConvexLocalHomologyIso n (mem_closedBall_self hr)
     ((convex_closedBall (0 : E) r).starConvex (mem_closedBall_self hr)) isBounded_closedBall
@@ -36,7 +42,7 @@ namespace DifferentialGeometry.Topology
 
 variable {E : Type u} [NormedAddCommGroup E]
 
-private theorem closedBall_shift_complement_mapsTo (c : E) (r : ℝ) :
+theorem closedBall_shift_complement_mapsTo (c : E) (r : ℝ) :
     MapsTo (Homeomorph.subRight c) ((closedBall c r)ᶜ) ((closedBall (0 : E) r)ᶜ) := by
   intro x hx hball
   change x - c ∈ closedBall (0 : E) r at hball
@@ -44,21 +50,21 @@ private theorem closedBall_shift_complement_mapsTo (c : E) (r : ℝ) :
   apply hx
   simpa only [mem_closedBall, dist_eq_norm] using hball
 
-private theorem closedBall_shift_symm_complement_mapsTo (c : E) (r : ℝ) :
+theorem closedBall_shift_symm_complement_mapsTo (c : E) (r : ℝ) :
     MapsTo (Homeomorph.subRight c).symm ((closedBall (0 : E) r)ᶜ) ((closedBall c r)ᶜ) := by
   intro x hx hball
   change x + c ∈ closedBall c r at hball
   apply hx
   simpa only [mem_closedBall, dist_eq_norm, add_sub_cancel_right, sub_zero] using hball
 
-private def integralClosedBallTranslateIso (n : ℕ) (c : E) (r : ℝ) :
+def integralClosedBallTranslateIso (n : ℕ) (c : E) (r : ℝ) :
     integralRelativeHomology n ((closedBall c r)ᶜ) ≅
       integralRelativeHomology n ((closedBall (0 : E) r)ᶜ) :=
   integralRelativeHomologyHomeomorphIso n (Homeomorph.subRight c)
     ((closedBall c r)ᶜ) ((closedBall (0 : E) r)ᶜ)
     (closedBall_shift_complement_mapsTo c r) (closedBall_shift_symm_complement_mapsTo c r)
 
-private def integralLocalTranslateToZeroIso (n : ℕ) (c : E) :
+def integralLocalTranslateToZeroIso (n : ℕ) (c : E) :
     integralLocalHomology n c ≅ integralLocalHomology n (0 : E) :=
   integralRelativeHomologyHomeomorphIso n (Homeomorph.subRight c) ({c}ᶜ) ({0}ᶜ)
     (fun _ hx => sub_ne_zero.mpr hx)
@@ -83,9 +89,9 @@ theorem integralClosedBallLocalHomologyIso_hom (n : ℕ) (c : E) (r : ℝ) (hr :
   let L := integralLocalTranslateToZeroIso (E := E) n c
   have hcenter : MapsTo (ContinuousMap.id E) ((closedBall c r)ᶜ) ({c}ᶜ : Set E) :=
     fun _ hx h => hx (h.symm ▸ mem_closedBall_self hr)
-  have hB : MapsTo (toContinuousMap (Homeomorph.subRight c))
+  have hB : MapsTo (ContinuousMap.ofClass (Homeomorph.subRight c))
       ((closedBall c r)ᶜ) ((closedBall (0 : E) r)ᶜ) := closedBall_shift_complement_mapsTo c r
-  have hL : MapsTo (toContinuousMap (Homeomorph.subRight c)) ({c}ᶜ : Set E) ({0}ᶜ : Set E) :=
+  have hL : MapsTo (ContinuousMap.ofClass (Homeomorph.subRight c)) ({c}ᶜ : Set E) ({0}ᶜ : Set E) :=
     fun _ hx => sub_ne_zero.mpr hx
   have hI : MapsTo (ContinuousMap.id E) ((closedBall (0 : E) r)ᶜ) ({0}ᶜ : Set E) :=
     closedBall_complement_subset_point_complement hr
@@ -94,8 +100,8 @@ theorem integralClosedBallLocalHomologyIso_hom (n : ℕ) (c : E) (r : ℝ) (hr :
   have hcomm : I.hom.hom.comp B.hom.hom =
       L.hom.hom.comp (integralRelativeHomologyMap n (ContinuousMap.id E) hcenter) := by
     change (integralRelativeHomologyMap n (ContinuousMap.id E) hI).comp
-        (integralRelativeHomologyMap n (toContinuousMap (Homeomorph.subRight c)) hB) =
-      (integralRelativeHomologyMap n (toContinuousMap (Homeomorph.subRight c)) hL).comp
+        (integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.subRight c)) hB) =
+      (integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.subRight c)) hL).comp
         (integralRelativeHomologyMap n (ContinuousMap.id E) hcenter)
     rw [← integralRelativeHomologyMap_comp, ← integralRelativeHomologyMap_comp]
     rfl
@@ -132,14 +138,14 @@ namespace DifferentialGeometry.Topology
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [NormedSpace ℝ E] in
-private theorem closedBall_complement_subset_point_complement_at
+theorem closedBall_complement_subset_point_complement_at
     {c y : E} {r : ℝ} (hy : y ∈ closedBall c r) :
     (closedBall c r)ᶜ ⊆ ({y}ᶜ : Set E) := by
   intro x hx h
   exact hx (h.symm ▸ hy)
 
 omit [NormedSpace ℝ E] in
-private theorem point_complement_center_translation_mapsTo (c y : E) :
+theorem point_complement_center_translation_mapsTo (c y : E) :
     MapsTo (Homeomorph.addRight (c - y)) ({y}ᶜ : Set E) ({c}ᶜ : Set E) := by
   intro x hx h
   apply hx
@@ -152,7 +158,7 @@ private theorem point_complement_center_translation_mapsTo (c y : E) :
 omit [NormedSpace ℝ E] in
 private theorem closedBall_center_translation_mapsTo
     {c y : E} {r : ℝ} (hy : y ∈ closedBall c r) :
-    MapsTo (toContinuousMap (Homeomorph.addRight (c - y)))
+    MapsTo (ContinuousMap.ofClass (Homeomorph.addRight (c - y)))
       ((closedBall c r)ᶜ) ({c}ᶜ : Set E) :=
   fun _ hx => point_complement_center_translation_mapsTo c y
     (closedBall_complement_subset_point_complement_at hy hx)
@@ -181,7 +187,7 @@ private def closedBallCenterTranslationHomotopy
     (c : E) (r : ℝ) (hr : 0 ≤ r) (y : E) (hy : y ∈ closedBall c r) :
     (singularPairRestriction (ContinuousMap.id E)
       (closedBall_complement_subset_point_complement_at (mem_closedBall_self hr))).Homotopy
-      (singularPairRestriction (toContinuousMap (Homeomorph.addRight (c - y)))
+      (singularPairRestriction (ContinuousMap.ofClass (Homeomorph.addRight (c - y)))
         (closedBall_center_translation_mapsTo hy)) where
   toFun p := ⟨p.2.val + p.1.val • (c - y),
     closedBall_center_translation_homotopy_ne_center hy p.1 p.2⟩
@@ -197,7 +203,7 @@ private def closedBallCenterTranslationHomotopy
 
 private theorem integralClosedBall_center_translation_map_eq
     (n : ℕ) (c : E) (r : ℝ) (hr : 0 ≤ r) (y : E) (hy : y ∈ closedBall c r) :
-    integralRelativeHomologyMap n (toContinuousMap (Homeomorph.addRight (c - y)))
+    integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.addRight (c - y)))
         (closedBall_center_translation_mapsTo hy) =
       integralRelativeHomologyMap n (ContinuousMap.id E)
         (closedBall_complement_subset_point_complement_at (mem_closedBall_self hr)) := by
@@ -208,13 +214,13 @@ private theorem integralClosedBall_center_translation_map_eq
   | succ n =>
     let := integralSingularHomology_subsingleton_of_contractible (n + 1) (Nat.succ_ne_zero n) E
     exact (integralRelativeHomologyMap_eq_of_restriction_homotopic n
-      (ContinuousMap.id E) (toContinuousMap (Homeomorph.addRight (c - y)))
+      (ContinuousMap.id E) (ContinuousMap.ofClass (Homeomorph.addRight (c - y)))
       ((closedBall c r)ᶜ) ({c}ᶜ : Set E) _ _
       ⟨closedBallCenterTranslationHomotopy c r hr y hy⟩).symm
 
 theorem integralRelativeHomologyMap_closedBall_translation
     (n : ℕ) (c : E) (r : ℝ) (y : E) (hy : y ∈ closedBall c r) :
-    (integralRelativeHomologyMap n (toContinuousMap (Homeomorph.addRight (c - y)))
+    (integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.addRight (c - y)))
         (point_complement_center_translation_mapsTo c y)).comp
         (integralRelativeHomologyMap n (ContinuousMap.id E)
           (closedBall_complement_subset_point_complement_at hy)) =
@@ -222,11 +228,11 @@ theorem integralRelativeHomologyMap_closedBall_translation
         (closedBall_complement_subset_point_complement_at
           (mem_closedBall_self (dist_nonneg.trans (mem_closedBall.mp hy)))) := by
   have hr : 0 ≤ r := dist_nonneg.trans (mem_closedBall.mp hy)
-  have hT : MapsTo (toContinuousMap (Homeomorph.addRight (c - y)))
+  have hT : MapsTo (ContinuousMap.ofClass (Homeomorph.addRight (c - y)))
       ({y}ᶜ : Set E) ({c}ᶜ : Set E) := point_complement_center_translation_mapsTo c y
   have hR : MapsTo (ContinuousMap.id E) ((closedBall c r)ᶜ) ({y}ᶜ : Set E) :=
     closedBall_complement_subset_point_complement_at hy
-  change (integralRelativeHomologyMap n (toContinuousMap (Homeomorph.addRight (c - y))) hT).comp
+  change (integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.addRight (c - y))) hT).comp
     (integralRelativeHomologyMap n (ContinuousMap.id E) hR) = _
   rw [← integralRelativeHomologyMap_comp]
   exact integralClosedBall_center_translation_map_eq n c r hr y hy
@@ -235,7 +241,7 @@ theorem existsUnique_closedBall_class_with_normalized_local_maps
     (n : ℕ) (c : E) (r : ℝ) (hr : 0 ≤ r) (ζ : integralLocalHomology n c) :
     ∃! a : integralRelativeHomology n ((closedBall c r)ᶜ),
       ∀ (y : E) (hy : y ∈ closedBall c r),
-        integralRelativeHomologyMap n (toContinuousMap (Homeomorph.addRight (c - y)))
+        integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.addRight (c - y)))
           (point_complement_center_translation_mapsTo c y)
           (integralRelativeHomologyMap n (ContinuousMap.id E)
             (closedBall_complement_subset_point_complement_at hy) a) = ζ := by
@@ -244,7 +250,7 @@ theorem existsUnique_closedBall_class_with_normalized_local_maps
       (closedBall_complement_subset_point_complement_at (mem_closedBall_self hr)) :=
     integralClosedBallLocalHomologyIso_hom n c r hr
   have ha : ∀ (y : E) (hy : y ∈ closedBall c r),
-      integralRelativeHomologyMap n (toContinuousMap (Homeomorph.addRight (c - y)))
+      integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.addRight (c - y)))
         (point_complement_center_translation_mapsTo c y)
         (integralRelativeHomologyMap n (ContinuousMap.id E)
           (closedBall_complement_subset_point_complement_at hy) (e.inv.hom ζ)) = ζ := by
@@ -255,7 +261,7 @@ theorem existsUnique_closedBall_class_with_normalized_local_maps
       (congrArg (fun f => f.hom ζ) e.inv_hom_id))
   refine ⟨e.inv.hom ζ, ha, ?_⟩
   intro b hb
-  have hmapcenter : (toContinuousMap (Homeomorph.addRight (c - c)) : C(E, E)) =
+  have hmapcenter : (ContinuousMap.ofClass (Homeomorph.addRight (c - c)) : C(E, E)) =
       ContinuousMap.id E := by
     ext x
     simp

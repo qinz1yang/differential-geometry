@@ -1,10 +1,25 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+
+public section
 
 noncomputable section
 
@@ -35,7 +50,7 @@ theorem isCompact_riemannianClosedBallOf_localPullMetric
   have hclosed : IsClosed (riemannianClosedBallOf (localPullMetric g f hf) p r) :=
     isClosed_le (by
       unfold riemannianEDistOf
-      exact Riemannian.continuous_riemannianEDist _ p) continuous_const
+      exact Comparison.Distance.continuous_riemannianEDist _ p) continuous_const
   apply hK.of_isClosed_subset hclosed
   intro x hx
   have hambient := edistOf_le_of_quad_of_localDiffeomorph
@@ -67,7 +82,7 @@ theorem exists_lift_isCompact_riemannianClosedBallOf_localPullMetric
   have hclosed : IsClosed (riemannianClosedBallOf g x r) :=
     isClosed_le (by
       unfold riemannianEDistOf
-      exact Riemannian.continuous_riemannianEDist g x) continuous_const
+      exact Comparison.Distance.continuous_riemannianEDist g x) continuous_const
   apply isCompact_riemannianClosedBallOf_localPullMetric g f hf hinj p r
   · rw [hp]
     exact hcompact.of_isClosed_subset hclosed (riemannianClosedBallOf_mono g x hr.le)
@@ -106,7 +121,7 @@ theorem image_riemannianBallOf_localPullMetric
     ext x
     change (x ∈ (univ : Set M) ∧ e x ∈ (univ : Set V)) ↔ x ∈ (univ : Set M)
     simp only [mem_univ, and_self]
-  exact DifferentialGeometry.PartialDiffeomorph.image_riemannianBall_eq_of_isometric_on_compact_ball
+  exact DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.image_riemannianBall_eq_of_isometric_on_compact_ball
     (localPullMetric g f hf) g Φ p hr hrR hcpt
     (by rw [hsource]; exact subset_univ _)
     (fun x _ v => (localPullMetric_inner g f hf x v v).symm)
@@ -125,7 +140,7 @@ theorem image_riemannianClosedBallOf_localPullMetric
     ext x
     change (x ∈ (univ : Set M) ∧ e x ∈ (univ : Set V)) ↔ x ∈ (univ : Set M)
     simp only [mem_univ, and_self]
-  exact DifferentialGeometry.PartialDiffeomorph.image_riemannianClosedBall_eq_of_isometric_on_compact_ball
+  exact DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.image_riemannianClosedBall_eq_of_isometric_on_compact_ball
     (localPullMetric g f hf) g Φ p hr hrR hcpt
     (by rw [hsource]; exact subset_univ _)
     (fun x _ v => (localPullMetric_inner g f hf x v v).symm)

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Laplacian
-import DifferentialGeometry.Tensor.Coordinates.PartialDerivative
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.Laplacian
+
+public section
 
 noncomputable section
 
@@ -9,10 +12,10 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Operator.WithBoundary
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -67,7 +70,7 @@ theorem voss_weyl_laplacian_with_boundary_formula
   congr 1
   refine Finset.sum_congr rfl fun i _ => ?_
   have hnhds : interior (extChartAt I α).target ∈ 𝓝 (extChartAt I α x) :=
-    isOpen_interior.mem_nhds
+    _root_.isOpen_interior.mem_nhds
       (extChartAt_mem_interior_target_of_isInteriorPoint (I := I) α hx hx_int)
   have heq : (fun y : E => chartCoeffOnE (I := I) α
       (gradGWithBoundarySection (I := I) g hf hf_int) i y * chartDensityOnE (I := I) g α y)

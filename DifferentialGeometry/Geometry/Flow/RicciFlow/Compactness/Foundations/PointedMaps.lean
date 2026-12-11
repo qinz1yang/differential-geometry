@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Topology.Exhaustion
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+public import DifferentialGeometry.Topology.Exhaustion
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,12 +13,12 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 attribute [local instance] Fintype.ofFinite
-namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology
+
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -23,7 +27,7 @@ variable {I : ModelWithCorners Real E H}
 
 structure PointedCGHMaps
     (X : PointedFlowSeq (I := I))
-    (P : PointedRiemannianManifold (I := I))
+    (P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I))
     (subseq : Nat -> Nat) where
   partialDiffeomorph :
     forall k : Nat,
@@ -37,7 +41,7 @@ structure PointedCGHMaps
   source_exhausts :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
-    ExhaustsByOpen (fun k =>
+    DifferentialGeometry.Topology.ExhaustsByOpen (fun k =>
       letI : TopologicalSpace (X.term (subseq k)).M :=
         (X.term (subseq k)).topology
       letI : ChartedSpace H (X.term (subseq k)).M :=
@@ -66,7 +70,7 @@ namespace PointedCGHMaps
 
 def compSubseq
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (φ : Nat -> Nat) (hφ : StrictMono φ) :
@@ -81,7 +85,7 @@ def compSubseq
 
 def source
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) : Set P.M := by
   letI : TopologicalSpace P.M := P.topology
@@ -94,7 +98,7 @@ def source
 
 def target
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     Set ((X.term (subseq k)).M) := by
@@ -108,7 +112,7 @@ def target
 
 def map
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     P.M -> (X.term (subseq k)).M := by
@@ -122,7 +126,7 @@ def map
 
 @[simp] theorem compSubseq_source
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (φ : Nat -> Nat) (hφ : StrictMono φ) (k : Nat) :
@@ -131,7 +135,7 @@ def map
 
 @[simp] theorem compSubseq_target
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (φ : Nat -> Nat) (hφ : StrictMono φ) (k : Nat) :
@@ -140,7 +144,7 @@ def map
 
 @[simp] theorem compSubseq_map
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (φ : Nat -> Nat) (hφ : StrictMono φ) (k : Nat) :
@@ -149,7 +153,7 @@ def map
 
 theorem source_open
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     letI : TopologicalSpace P.M := P.topology
@@ -164,7 +168,7 @@ theorem source_open
 
 theorem target_open
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     letI : TopologicalSpace (X.term (subseq k)).M :=
@@ -180,7 +184,7 @@ theorem target_open
 
 theorem source_mono
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     letI : TopologicalSpace P.M := P.topology
@@ -190,7 +194,7 @@ theorem source_mono
 
 theorem source_subset
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq)
     {K : Set P.M}
@@ -205,7 +209,7 @@ end PointedCGHMaps
 
 def sourceOpen
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     letI : TopologicalSpace P.M := P.topology
@@ -215,7 +219,7 @@ def sourceOpen
 
 def targetOpen
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     letI : TopologicalSpace (X.term (subseq k)).M :=
@@ -227,7 +231,7 @@ def targetOpen
 
 abbrev SourceDomain
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :=
   letI : TopologicalSpace P.M := P.topology
@@ -235,7 +239,7 @@ abbrev SourceDomain
 
 abbrev TargetDomain
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :=
   letI : TopologicalSpace (X.term (subseq k)).M :=
@@ -245,7 +249,7 @@ abbrev TargetDomain
 @[implicit_reducible]
 noncomputable def sourceDomTop
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     TopologicalSpace (SourceDomain (I := I) Φ k) := by
@@ -256,7 +260,7 @@ noncomputable def sourceDomTop
 @[implicit_reducible]
 noncomputable def sourceDomCharted
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
@@ -270,7 +274,7 @@ noncomputable def sourceDomCharted
 
 theorem sourceDomT2
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
@@ -283,7 +287,7 @@ theorem sourceDomT2
 
 theorem sourceDomSmooth
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
@@ -299,7 +303,7 @@ theorem sourceDomSmooth
 
 theorem sourceDomSigmaOf
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat)
     (hσ : letI : TopologicalSpace P.M := P.topology; IsSigmaCompact (Φ.source k)) :
@@ -313,7 +317,7 @@ theorem sourceDomSigmaOf
 @[implicit_reducible]
 noncomputable def targetDomTop
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     TopologicalSpace (TargetDomain (I := I) Φ k) := by
@@ -325,7 +329,7 @@ noncomputable def targetDomTop
 @[implicit_reducible]
 noncomputable def targetDomCharted
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     letI : TopologicalSpace (TargetDomain (I := I) Φ k) := targetDomTop (I := I) Φ k
@@ -341,7 +345,7 @@ noncomputable def targetDomCharted
 
 theorem targetDomT2
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     letI : TopologicalSpace (TargetDomain (I := I) Φ k) := targetDomTop (I := I) Φ k
@@ -356,7 +360,7 @@ theorem targetDomT2
 
 theorem targetDomSmooth
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     letI : TopologicalSpace (TargetDomain (I := I) Φ k) := targetDomTop (I := I) Φ k
@@ -375,7 +379,7 @@ theorem targetDomSmooth
 
 theorem targetDomSigmaOf
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat)
     (hσ :
@@ -390,28 +394,9 @@ theorem targetDomSigmaOf
   change SigmaCompactSpace {x : (X.term (subseq k)).M // x ∈ Φ.target k}
   exact isSigmaCompact_iff_sigmaCompactSpace.mp hσ
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem contMDiff_openCod
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [TopologicalSpace N] [ChartedSpace H N]
-    [IsManifold I ∞ M] [IsManifold I ∞ N]
-    {U : TopologicalSpace.Opens N}
-    {f : M -> U}
-    (hf : ContMDiff I I (∞ : WithTop ℕ∞) (fun x : M => (f x : N))) :
-    ContMDiff I I (∞ : WithTop ℕ∞) f := by
-  have : IsManifold I ∞ U :=
-    { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
-  rw [contMDiff_iff_target] at hf ⊢
-  constructor
-  · exact Continuous.subtype_mk hf.1 (fun x => (f x).2)
-  · intro y
-    have hy := hf.2 (y : N)
-    simpa [Function.comp_def, extChartAt, TopologicalSpace.Opens.chartAt_eq,
-      Set.preimage_preimage] using hy
-
 noncomputable def sourceTargetDiff
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) :
     letI : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
@@ -435,43 +420,12 @@ noncomputable def sourceTargetDiff
   letI : TopologicalSpace (TargetDomain (I := I) Φ k) := targetDomTop (I := I) Φ k
   letI : ChartedSpace H (TargetDomain (I := I) Φ k) := targetDomCharted (I := I) Φ k
   letI : IsManifold I ∞ (TargetDomain (I := I) Φ k) := targetDomSmooth (I := I) Φ k
-  let e := Φ.partialDiffeomorph k
-  refine
-    { toEquiv := e.toPartialEquiv.toEquiv
-      contMDiff_toFun := ?_
-      contMDiff_invFun := ?_ }
-  · have hbase :
-        ContMDiff I I (∞ : WithTop ℕ∞)
-          (fun x : SourceDomain (I := I) Φ k => e (x : P.M)) := by
-      intro x
-      have hx : (x : P.M) ∈ e.source := x.2
-      have hAt :
-          ContMDiffAt I I (∞ : WithTop ℕ∞) (fun y : P.M => e y) (x : P.M) :=
-        e.contMDiffOn_toFun.contMDiffAt (e.open_source.mem_nhds hx)
-      exact (contMDiffAt_subtype_iff
-        (U := sourceOpen (I := I) Φ k)
-        (f := fun y : P.M => e y) (x := x)).2 hAt
-    exact contMDiff_openCod (I := I) (U := targetOpen (I := I) Φ k) hbase
-  · have hbase :
-        ContMDiff I I (∞ : WithTop ℕ∞)
-          (fun y : TargetDomain (I := I) Φ k => e.toPartialEquiv.symm
-            (y : (X.term (subseq k)).M)) := by
-      intro y
-      have hy : (y : (X.term (subseq k)).M) ∈ e.target := y.2
-      have hAt :
-          ContMDiffAt I I (∞ : WithTop ℕ∞)
-            (fun z : (X.term (subseq k)).M => e.toPartialEquiv.symm z)
-            (y : (X.term (subseq k)).M) :=
-        e.contMDiffOn_invFun.contMDiffAt (e.open_target.mem_nhds hy)
-      exact (contMDiffAt_subtype_iff
-        (U := targetOpen (I := I) Φ k)
-            (f := fun z : (X.term (subseq k)).M => e.toPartialEquiv.symm z) (x := y)).2 hAt
-    exact contMDiff_openCod (I := I) (U := sourceOpen (I := I) Φ k) hbase
+  exact _root_.PartialDiffeomorph.sourceTargetDiffeomorph (Φ.partialDiffeomorph k)
 
 @[simp]
 theorem sourceTargetDiff_apply
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat)
     (x : SourceDomain (I := I) Φ k) :
@@ -489,7 +443,7 @@ theorem sourceTargetDiff_apply
 @[simp]
 theorem sourceTargetDiff_symm_apply
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat)
     (y : TargetDomain (I := I) Φ k) :
@@ -507,7 +461,7 @@ theorem sourceTargetDiff_symm_apply
 
 def sourceCompactSet
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat)
     (K : Set P.M) : Set (SourceDomain (I := I) Φ k) :=
@@ -515,7 +469,7 @@ def sourceCompactSet
 
 def targetCompactSet
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat)
     (K : Set (X.term (subseq k)).M) : Set (TargetDomain (I := I) Φ k) :=
@@ -523,7 +477,7 @@ def targetCompactSet
 
 theorem sourceCompactSet_isCompact
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat)
     {K : Set P.M}
@@ -547,7 +501,7 @@ theorem sourceCompactSet_isCompact
 
 theorem targetCompactSet_isCompact
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat)
     {K : Set (X.term (subseq k)).M}
@@ -566,22 +520,12 @@ theorem targetCompactSet_isCompact
     (X.term (subseq k)).topology
   change IsCompact ((Subtype.val : TargetDomain (I := I) Φ k ->
       (X.term (subseq k)).M) ⁻¹' K)
-  rw [Subtype.isCompact_iff]
-  have hImage :
-      Subtype.val '' ((Subtype.val : TargetDomain (I := I) Φ k ->
-        (X.term (subseq k)).M) ⁻¹' K) = K := by
-    ext x
-    constructor
-    · rintro ⟨y, hyK, rfl⟩
-      exact hyK
-    · intro hxK
-      exact ⟨⟨x, hKtgt hxK⟩, hxK, rfl⟩
-  rw [hImage]
-  exact hK
+  exact Topology.IsInducing.subtypeVal.isCompact_preimage' hK
+    (by rintro x hx; exact ⟨⟨x, hKtgt hx⟩, rfl⟩)
 
 structure SourceDomainMetricData
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) (k : Nat) where
   topology : TopologicalSpace (SourceDomain (I := I) Φ k)
@@ -657,7 +601,7 @@ structure SourceDomainMetricData
     forall (t : Real) (x : SourceDomain (I := I) Φ k)
       (v w : TangentSpace I x),
         (pullbackMetric t).inner x v w =
-          ((X.term (subseq k)).S.family.metric t).inner
+          ((X.term (subseq k)).S.metric t).inner
             (Φ.map k (x : P.M))
             ((mfderiv I I
               (fun y : SourceDomain (I := I) Φ k => Φ.map k (y : P.M)) x) v)
@@ -668,7 +612,7 @@ namespace SourceDomainMetricData
 
 noncomputable def ofCanonical
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     {Φ : PointedCGHMaps (I := I) X P subseq}
     {k : Nat}
@@ -742,7 +686,7 @@ noncomputable def ofCanonical
       forall (t : Real) (x : SourceDomain (I := I) Φ k)
         (v w : TangentSpace I x),
           (pullbackMetric t).inner x v w =
-            ((X.term (subseq k)).S.family.metric t).inner
+            ((X.term (subseq k)).S.metric t).inner
               (Φ.map k (x : P.M))
               ((mfderiv I I
                 (fun y : SourceDomain (I := I) Φ k => Φ.map k (y : P.M)) x) v)
@@ -766,7 +710,7 @@ noncomputable def ofCanonical
 
 noncomputable def ofRestrictPullback
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     {Φ : PointedCGHMaps (I := I) X P subseq}
     {k : Nat}
@@ -834,10 +778,10 @@ noncomputable def ofRestrictPullback
         @SmoothRiemannianMetric.restrictOpen E inferInstance inferInstance H inferInstance I
           (X.term (subseq k)).M (X.term (subseq k)).topology
           (X.term (subseq k)).charted (X.term (subseq k)).smooth inferInstance
-          ((X.term (subseq k)).S.family.metric t) (targetOpen (I := I) Φ k)
+          ((X.term (subseq k)).S.metric t) (targetOpen (I := I) Φ k)
           targetT2
       exact
-        @Diffeomorph.pullbackMetric E inferInstance inferInstance inferInstance H inferInstance I
+        @DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric E inferInstance inferInstance inferInstance H inferInstance I
           (SourceDomain (I := I) Φ k) (sourceDomTop (I := I) Φ k)
           (sourceDomCharted (I := I) Φ k) (sourceDomSmooth (I := I) Φ k)
           (TargetDomain (I := I) Φ k) (targetDomTop (I := I) Φ k)
@@ -861,13 +805,13 @@ noncomputable def ofRestrictPullback
         mfderiv_subtype_val_apply (I := I) (sourceOpen (I := I) Φ k) x w
     rw [hvinc, hwinc]
   · intro t x v w
-    rw [Diffeomorph.pullbackMetric_inner]
-    change ((X.term (subseq k)).S.family.metric t).inner
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
+    change ((X.term (subseq k)).S.metric t).inner
         ((sourceTargetDiff (I := I) Φ k x : TargetDomain (I := I) Φ k) :
           (X.term (subseq k)).M)
         ((mfderiv I I (sourceTargetDiff (I := I) Φ k) x) v)
         ((mfderiv I I (sourceTargetDiff (I := I) Φ k) x) w) =
-      ((X.term (subseq k)).S.family.metric t).inner
+      ((X.term (subseq k)).S.metric t).inner
         (Φ.map k (x : P.M))
         ((mfderiv I I
           (fun y : SourceDomain (I := I) Φ k => Φ.map k (y : P.M)) x) v)
@@ -949,7 +893,7 @@ noncomputable def ofRestrictPullback
 
 noncomputable def derivNormSupOn
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     {k : Nat}
     {Φ : PointedCGHMaps (I := I) X P subseq}
@@ -964,7 +908,7 @@ noncomputable def derivNormSupOn
     change IsManifold I ∞ (SourceDomain (I := I) Φ k)
     infer_instance
   letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) := D.sigmaCompact
-  exact metricDerivNormSupOn (I := I)
+  exact DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
     (sourceCompactSet (I := I) Φ k K) p
     (D.pullbackMetric t) (D.limitMetric t) (D.referenceMetric t)
 
@@ -972,7 +916,7 @@ end SourceDomainMetricData
 
 def SourceMetricCPConvergenceOn
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (D : forall k : Nat, SourceDomainMetricData (I := I) Φ k)
@@ -985,7 +929,7 @@ def SourceMetricCPConvergenceOn
 
 def SourceMetricCPConvergenceOnWindow
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (D : forall k : Nat, SourceDomainMetricData (I := I) Φ k)
@@ -1000,7 +944,7 @@ def SourceMetricCPConvergenceOnWindow
 
 theorem SourceMetricCPConvergenceOnWindow.of_derivNormSupOn
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     {Φ : PointedCGHMaps (I := I) X P subseq}
     {D : forall k : Nat, SourceDomainMetricData (I := I) Φ k}
@@ -1021,7 +965,7 @@ theorem SourceMetricCPConvergenceOnWindow.of_derivNormSupOn
 
 structure SourceMetricConvergenceData
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq) where
   domain : forall k : Nat, SourceDomainMetricData (I := I) Φ k
@@ -1036,7 +980,7 @@ namespace SourceMetricConvergenceData
 
 noncomputable def ofDerivNormSupOn
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     {Φ : PointedCGHMaps (I := I) X P subseq}
     {D : forall k : Nat, SourceDomainMetricData (I := I) Φ k}
@@ -1059,7 +1003,7 @@ noncomputable def ofDerivNormSupOn
 
 noncomputable def ofRestrictPullback
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     {Φ : PointedCGHMaps (I := I) X P subseq}
     (hσsource : forall k : Nat,
@@ -1094,7 +1038,7 @@ end SourceMetricConvergenceData
 
 structure SourceSpacetimeConvergenceData
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (D : forall k : Nat, SourceDomainMetricData (I := I) Φ k) where
@@ -1109,7 +1053,7 @@ namespace SourceSpacetimeConvergenceData
 
 noncomputable def toSpatial
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     {Φ : PointedCGHMaps (I := I) X P subseq}
     {D : forall k : Nat, SourceDomainMetricData (I := I) Φ k}
@@ -1129,7 +1073,7 @@ noncomputable def toSpatial
 
 theorem of_derivNormSupOn
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     {Φ : PointedCGHMaps (I := I) X P subseq}
     {D : forall k : Nat, SourceDomainMetricData (I := I) Φ k}
@@ -1149,7 +1093,7 @@ theorem of_derivNormSupOn
 
 theorem ofRestrictPullback
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     {Φ : PointedCGHMaps (I := I) X P subseq}
     (hσsource : forall k : Nat,
@@ -1184,7 +1128,7 @@ end SourceSpacetimeConvergenceData
 
 def FunctionPullbackTendsto
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Phi : PointedCGHMaps (I := I) X P subseq)
     (uSeq : forall k : Nat, Real -> (X.term (subseq k)).M -> Real)
@@ -1195,7 +1139,7 @@ def FunctionPullbackTendsto
 
 theorem FunctionPullbackTendsto.le_of_bound0
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     {Phi : PointedCGHMaps (I := I) X P subseq}
     {uSeq : forall k : Nat, Real -> (X.term (subseq k)).M -> Real}
@@ -1249,7 +1193,7 @@ def ScalarPullbackTendsto
 
 def MetricInnerPullbackTendsto
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Phi : PointedCGHMaps (I := I) X P subseq)
     (gInf : letI : TopologicalSpace P.M := P.topology
@@ -1272,7 +1216,7 @@ def MetricInnerPullbackTendsto
           (X.term (subseq k)).smooth
         letI : T2Space (TangentBundle I (X.term (subseq k)).M) :=
           (X.term (subseq k)).t2TangentBundle
-        ((X.term (subseq k)).S.family.metric t).inner (Phi.map k x)
+        ((X.term (subseq k)).S.metric t).inner (Phi.map k x)
           (mfderiv I I (Phi.map k) x v)
           (mfderiv I I (Phi.map k) x w))
       Filter.atTop (nhds ((gInf t).inner x v w))
@@ -1288,11 +1232,11 @@ def MetricPullbackTendsto
   letI : TopologicalSpace (L.atTime 0).M := L.topology
   letI : ChartedSpace H (L.atTime 0).M := L.charted
   letI : IsManifold I ∞ (L.atTime 0).M := L.smooth
-  MetricInnerPullbackTendsto (I := I) Phi L.S.family.metric
+  MetricInnerPullbackTendsto (I := I) Phi L.S.metric
 
 theorem MetricInnerPullbackTendsto.congr_metric
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     {Phi : PointedCGHMaps (I := I) X P subseq}
     {g₁ g₂ : letI : TopologicalSpace P.M := P.topology
@@ -1308,7 +1252,7 @@ theorem MetricInnerPullbackTendsto.congr_metric
 
 def MetricRicciPullbackTendsto
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) X P subseq)
     (gInf : letI : TopologicalSpace P.M := P.topology
@@ -1331,7 +1275,7 @@ def MetricRicciPullbackTendsto
         letI : T2Space (X.term (subseq k)).M :=
           (X.term (subseq k)).t2
         Geometry.Curvature.metricRicciAt (I := I)
-          ((X.term (subseq k)).S.family.metric t) (Φ.map k x)
+          ((X.term (subseq k)).S.metric t) (Φ.map k x)
           (Geometry.Curvature.vec2
             (mfderiv I I (Φ.map k) x v)
             (mfderiv I I (Φ.map k) x w)))
@@ -1341,7 +1285,7 @@ def MetricRicciPullbackTendsto
 
 theorem MetricRicciPullbackTendsto.congr_metric
     {X : PointedFlowSeq (I := I)}
-    {P : PointedRiemannianManifold (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
     {subseq : Nat -> Nat}
     {Φ : PointedCGHMaps (I := I) X P subseq}
     {g₁ g₂ : letI : TopologicalSpace P.M := P.topology
@@ -1366,7 +1310,7 @@ def RicciPullbackTendsto
   letI : TopologicalSpace (L.atTime 0).M := L.topology
   letI : ChartedSpace H (L.atTime 0).M := L.charted
   letI : IsManifold I ∞ (L.atTime 0).M := L.smooth
-  MetricRicciPullbackTendsto (I := I) Φ L.S.family.metric
+  MetricRicciPullbackTendsto (I := I) Φ L.S.metric
 
 def RicNormPullback
     {X : PointedFlowSeq (I := I)}
@@ -1389,7 +1333,7 @@ def RicNormPullback
         (X.term (subseq k)).sigmaCompact
       letI : T2Space (X.term (subseq k)).M :=
         (X.term (subseq k)).t2
-      PDE.RicciFlow.ricciNorm (I := I) (X.term (subseq k)).S t x)
+      DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) (X.term (subseq k)).S t x)
     (fun t x =>
       letI : TopologicalSpace L.M := L.topology
       letI : ChartedSpace H L.M := L.charted
@@ -1399,7 +1343,7 @@ def RicNormPullback
         infer_instance
       letI : SigmaCompactSpace L.M := L.sigmaCompact
       letI : T2Space L.M := L.t2
-      PDE.RicciFlow.ricciNorm (I := I) L.S t x)
+      DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) L.S t x)
 
 structure PointedCGConverges
     (X : PointedFlowSeq (I := I))
@@ -1483,5 +1427,5 @@ noncomputable def ofRestrictPullback
 
 end SmoothCGHConverges
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations

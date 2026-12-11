@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+public section
 
 set_option autoImplicit false
 
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 private theorem le_of_deriv_nonpos_Icc {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hd : ∀ x ∈ Ioo a b, ∃ d ≤ 0, HasDerivAt f d x)
@@ -56,14 +60,14 @@ theorem le_of_hasDerivAt_nonpos_off_finite {f : ℝ → ℝ} {S : Set ℝ} (hS :
     have hfin : (S ∩ Ioo a b).Finite := hS.subset inter_subset_left
     have hcard : ∀ c d, Ioo c d ⊆ Ioo a b → s ∉ Ioo c d → (S ∩ Ioo c d).ncard ≤ N := by
       intro c d hsub hsn
-      have hlt : (S ∩ Ioo c d).ncard < (S ∩ Ioo a b).ncard :=
+      have : (S ∩ Ioo c d).ncard < (S ∩ Ioo a b).ncard :=
         Set.ncard_lt_ncard ⟨fun x hx => ⟨hx.1, hsub hx.2⟩, fun h => hsn (h ⟨hsS, hs⟩).2⟩ hfin
       omega
     have hSs : ∀ᶠ x in 𝓝 s, x ≠ s → x ∉ S := by
       have hcl : IsClosed (S \ {s}) := (hS.subset sdiff_subset).isClosed
       filter_upwards [hcl.isOpen_compl.mem_nhds (by simp)] with x hx hxs hxS
       exact hx ⟨hxS, hxs⟩
-    have hleft : L ≤ f a := by
+    have : L ≤ f a := by
       refine le_of_tendsto hL₁ ?_
       filter_upwards [nhdsWithin_le_nhds hSs, Ioo_mem_nhdsLT hs.1, self_mem_nhdsWithin]
         with x hxS hx hxs
@@ -74,7 +78,7 @@ theorem le_of_hasDerivAt_nonpos_off_finite {f : ℝ → ℝ} {S : Set ℝ} (hS :
         (fun y hy hyS => hd y ⟨hy.1, hy.2.trans (hx.2.trans hs.2)⟩ hyS)
         (fun y hy hyS => hlim y ⟨hy.1, hy.2.trans (hx.2.trans hs.2)⟩ hyS) ha
         hdx.continuousAt.continuousWithinAt
-    have hright : f b ≤ L := by
+    have : f b ≤ L := by
       refine ge_of_tendsto hL₂ ?_
       filter_upwards [nhdsWithin_le_nhds hSs, Ioo_mem_nhdsGT hs.2, self_mem_nhdsWithin]
         with y hyS hy hys
@@ -87,4 +91,4 @@ theorem le_of_hasDerivAt_nonpos_off_finite {f : ℝ → ℝ} {S : Set ℝ} (hS :
         hdy.continuousAt.continuousWithinAt hb
     linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

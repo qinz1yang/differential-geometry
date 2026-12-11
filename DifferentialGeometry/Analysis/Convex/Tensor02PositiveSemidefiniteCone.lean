@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.ProperConeFace
-import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Nullspace
+module
+
+public import DifferentialGeometry.Analysis.Convex.ProperConeFace
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Nullspace
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,9 +11,8 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Analysis.Convex
-open DifferentialGeometry.Analysis.InnerProductSpace
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -33,7 +35,7 @@ theorem mem_tensor02SymmetricCone {x : M}
     {A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x} :
     A ∈ tensor02SymmetricCone (I := I) (M := M) ↔
       ∀ v w : TangentSpace I x,
-        eval02 (I := I) (M := M) A v w = eval02 (I := I) (M := M) A w v := by
+        tensorBilinearEval (I := I) (M := M) A v w = tensorBilinearEval (I := I) (M := M) A w v := by
   simp [tensor02SymmetricCone, sub_eq_zero]
 
 noncomputable def tensor02QuadraticNonnegativeCone {x : M} :
@@ -46,7 +48,7 @@ noncomputable def tensor02QuadraticNonnegativeCone {x : M} :
 theorem mem_tensor02QuadraticNonnegativeCone {x : M}
     {A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x} :
     A ∈ tensor02QuadraticNonnegativeCone (I := I) (M := M) ↔
-      ∀ v : TangentSpace I x, 0 ≤ quad02 (I := I) (M := M) A v := by
+      ∀ v : TangentSpace I x, 0 ≤ tensorQuadraticForm (I := I) (M := M) A v := by
   simp [tensor02QuadraticNonnegativeCone]
 
 noncomputable def tensor02PositiveSemidefiniteCone {x : M} :
@@ -60,8 +62,8 @@ theorem mem_tensor02PositiveSemidefiniteCone {x : M}
     {A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x} :
     A ∈ tensor02PositiveSemidefiniteCone (I := I) (M := M) ↔
       (∀ v w : TangentSpace I x,
-        eval02 (I := I) (M := M) A v w = eval02 (I := I) (M := M) A w v) ∧
-      ∀ v : TangentSpace I x, 0 ≤ quad02 (I := I) (M := M) A v := by
+        tensorBilinearEval (I := I) (M := M) A v w = tensorBilinearEval (I := I) (M := M) A w v) ∧
+      ∀ v : TangentSpace I x, 0 ≤ tensorQuadraticForm (I := I) (M := M) A v := by
   simp [tensor02PositiveSemidefiniteCone]
 
 theorem tensor02EvalSelfCLM_isDualElement {x : M} (v : TangentSpace I x) :
@@ -86,41 +88,16 @@ theorem mem_tensor02PositiveSemidefinite_dualZeroFace {x : M}
   constructor
   · rintro ⟨hA, hv⟩
     refine ⟨hA, ?_⟩
-    exact (quad02_eq_zero_iff_mem_twoTensorLeftKernel
+    exact (eq_zero_iff_mem_twoTensorLeftKernel
       (I := I) (M := M) A
       (mem_tensor02PositiveSemidefiniteCone.mp hA).1
       (mem_tensor02PositiveSemidefiniteCone.mp hA).2).mp hv
   · rintro ⟨hA, hv⟩
     refine ⟨hA, ?_⟩
-    exact (quad02_eq_zero_iff_mem_twoTensorLeftKernel
+    exact (eq_zero_iff_mem_twoTensorLeftKernel
       (I := I) (M := M) A
       (mem_tensor02PositiveSemidefiniteCone.mp hA).1
       (mem_tensor02PositiveSemidefiniteCone.mp hA).2).mpr hv
-
-theorem tensor02PullbackCLE_mem_positiveSemidefiniteCone_iff {x y : M}
-    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) (A : Tensor0SSpace 2 I y) :
-    tensor02PullbackCLE (I := I) (M := M) e A ∈
-        tensor02PositiveSemidefiniteCone (I := I) (M := M) ↔
-      A ∈ tensor02PositiveSemidefiniteCone (I := I) (M := M) := by
-  constructor
-  · intro hA
-    obtain ⟨hsym, hnonneg⟩ := mem_tensor02PositiveSemidefiniteCone.mp hA
-    apply mem_tensor02PositiveSemidefiniteCone.mpr
-    constructor
-    · intro v w
-      have h := hsym (e.symm v) (e.symm w)
-      simpa using h
-    · intro v
-      have h := hnonneg (e.symm v)
-      simpa using h
-  · intro hA
-    obtain ⟨hsym, hnonneg⟩ := mem_tensor02PositiveSemidefiniteCone.mp hA
-    apply mem_tensor02PositiveSemidefiniteCone.mpr
-    constructor
-    · intro v w
-      simpa using hsym (e v) (e w)
-    · intro v
-      simpa using hnonneg (e v)
 
 theorem tensor02PositiveSemidefiniteCone_map_pullback {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) :
@@ -132,8 +109,36 @@ theorem tensor02PositiveSemidefiniteCone_map_pullback {x y : M}
   apply ProperCone.ext
   intro A
   rw [ProperCone.mem_map_continuousLinearEquiv_iff]
-  simpa using tensor02PullbackCLE_mem_positiveSemidefiniteCone_iff
-    (I := I) (M := M) e.symm A
+  constructor
+  · intro hA
+    obtain ⟨hsym, hnonneg⟩ := mem_tensor02PositiveSemidefiniteCone.mp hA
+    apply mem_tensor02PositiveSemidefiniteCone.mpr
+    constructor
+    · intro v w
+      have h := hsym (e v) (e w)
+      simpa using h
+    · intro v
+      have h := hnonneg (e v)
+      simpa using h
+  · intro hA
+    obtain ⟨hsym, hnonneg⟩ := mem_tensor02PositiveSemidefiniteCone.mp hA
+    apply mem_tensor02PositiveSemidefiniteCone.mpr
+    constructor
+    · intro v w
+      have h := hsym (e.symm v) (e.symm w)
+      simpa using h
+    · intro v
+      have h := hnonneg (e.symm v)
+      simpa using h
+
+theorem tensor02PullbackCLE_mem_positiveSemidefiniteCone_iff {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) (A : Tensor0SSpace 2 I y) :
+    tensor02PullbackCLE (I := I) (M := M) e A ∈
+        tensor02PositiveSemidefiniteCone (I := I) (M := M) ↔
+      A ∈ tensor02PositiveSemidefiniteCone (I := I) (M := M) := by
+  rw [← tensor02PositiveSemidefiniteCone_map_pullback (I := I) (M := M) e]
+  rw [ProperCone.mem_map_continuousLinearEquiv_iff]
+  simp
 
 theorem tensor02PositiveSemidefinite_dualZeroFace_map_pullback {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) (v : TangentSpace I x) :

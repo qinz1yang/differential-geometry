@@ -1,21 +1,58 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartitionOfUnitySobolev.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Approximation
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.WeightedLpBound
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartialLpLimitBounds
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
+
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -23,24 +60,19 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Analysis.Sobolev.Chart
   hiding chartTargetEuclid chartTargetEuclid_isOpen
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+open DifferentialGeometry.Analysis.Elliptic
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [CompleteSpace E] in
-private lemma mu_mul_inv_pow_le_inv_pow
+lemma mul_inv_pow_le_inv_pow_of_pos_of_le_one
     {μ : ℝ} (hμ_pos : 0 < μ) (hμ_le_one : μ ≤ 1) (eN : ℕ) :
     μ * μ⁻¹ ^ eN ≤ μ⁻¹ ^ eN := by
   have hμ_inv_nn : 0 ≤ μ⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
@@ -51,47 +83,18 @@ private lemma mu_mul_inv_pow_le_inv_pow
 
 section MainResults
 
-
 omit [CompleteSpace E] in
-private lemma vec_norm_eq_one_local
+lemma eigenvalue_le_one
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    ‖tensorResolventEigenbasisVec (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          g r s) i‖ = 1 :=
-  (tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
-    (g := g) (r := r) (s := s)
-    (tensorResolventL2_isCompactOperator (I := I) (M := M)
-      g r s)).norm_eq_one i
-
-omit [CompleteSpace E] in
-private lemma eigenval_pos_local
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    0 < i.fst.val :=
-  (tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
-    (tensorResolventEigenbasisVec_mem (I := I) (M := M)
-      (tensorResolventL2_isCompactOperator (I := I) (M := M)
-        g r s) i)
-    (by
-      intro h_zero
-      have h_norm := vec_norm_eq_one_local
-        (I := I) (M := M) g r s i
-      rw [h_zero, norm_zero] at h_norm
-      exact one_ne_zero h_norm.symm)).1
-
-omit [CompleteSpace E] in
-private lemma eigenval_le_one_local
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     i.fst.val ≤ 1 :=
-  (tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
-    (tensorResolventEigenbasisVec_mem (I := I) (M := M)
+  (Spectrum.tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
+    (Spectrum.tensorResolventEigenbasisVec_mem (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M)
         g r s) i)
     (by
       intro h_zero
-      have h_norm := vec_norm_eq_one_local
+      have h_norm := norm_tensorResolventEigenbasisVec_eq_one
         (I := I) (M := M) g r s i
       rw [h_zero, norm_zero] at h_norm
       exact one_ne_zero h_norm.symm)).2
@@ -101,103 +104,89 @@ theorem eigenvector_chartComponent_perK_from_uniform_β
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (N : ℕ)
     (CN : ℝ) (eN : ℕ)
-    (hCN_bd : ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s)
-        (i : TensorEigenIdx (I := I) (M := M) g r s),
+    (hCN_bd : ∀ (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
+        (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s),
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) N 2
-          (eigenvectorChartComponentFun (I := I) (M := M)
+          (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
             g r s i α P₀)
           (chartTargetEuclid (I := I) (M := M) α)
         ≤ ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
           ENNReal.ofReal
-            ‖tensorResolventEigenbasisVec (I := I) (M := M)
+            ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i‖)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) :
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ∀ (K' : ℕ), K' ≤ N →
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g r s),
+      ∀ (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s),
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K' 2
-            (eigenvectorChartComponentFun (I := I) (M := M)
+            (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
               g r s i α P₀)
             (chartTargetEuclid (I := I) (M := M) α)
           ≤ ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
             ENNReal.ofReal
-              ‖tensorResolventEigenbasisVec (I := I) (M := M)
+              ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M)
                   g r s) i‖ := by
   intro K' hK' i
   have h_mono : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K' 2
-        (eigenvectorChartComponentFun (I := I) (M := M)
+        (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
           g r s i α P₀)
         (chartTargetEuclid (I := I) (M := M) α)
       ≤ iteratedWeakSobolevNorm (d := Module.finrank ℝ E) N 2
-        (eigenvectorChartComponentFun (I := I) (M := M)
+        (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
           g r s i α P₀)
         (chartTargetEuclid (I := I) (M := M) α) :=
     wkpNorm_mono_order (d := Module.finrank ℝ E) hK'
-      (eigenvectorChartComponentFun (I := I) (M := M)
+      (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
         g r s i α P₀)
       (chartTargetEuclid (I := I) (M := M) α)
   exact h_mono.trans (hCN_bd α P₀ i)
 
 omit [CompleteSpace E] in
-private lemma resolvent_eq_mul_eigenvector
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-        (eigenvectorResolvent (I := I) (M := M) g r s i) =
-      i.fst.val •
-        tensorResolventEigenbasisVec (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M)
-            g r s) i := by
-  have hμ_ne : i.fst.val ≠ 0 := i.fst.val_ne_zero
-  rw [eigenvector_eq_resolvent_smul (I := I) (M := M) g r s i,
-    smul_smul, mul_inv_cancel₀ hμ_ne, one_smul]
-
-omit [CompleteSpace E] in
 private lemma resolvent_chartComponent_eq_smul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (β : M) (Q : TensorCompIdx (E := E) r s) :
-    tensorL2ChartComponent (I := I) (M := M) g r s
-        (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (eigenvectorResolvent (I := I) (M := M) g r s i)) β Q =
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
+    Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+        (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+          (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i)) β Q =
       i.fst.val •
-        tensorL2ChartComponent (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
+        Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M)
               g r s) i) β Q := by
-  rw [resolvent_eq_mul_eigenvector (I := I) (M := M) g r s i]
-  exact tensorL2ChartComponent_smul (I := I) (M := M) g r s i.fst.val
-    (tensorResolventEigenbasisVec (I := I) (M := M)
+  rw [ChartPartial.resolventL2_eq_smul_eigenvector (I := I) (M := M) g r s i]
+  exact Integration.L2.Tensor.tensorL2ChartComponent_smul (I := I) (M := M) g r s i.fst.val
+    (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M)
         g r s) i) β Q
 
 omit [CompleteSpace E] in
 private lemma resolvent_chartComponent_coe_ae_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (β : M) (Q : TensorCompIdx (E := E) r s) :
-    (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-            (eigenvectorResolvent (I := I) (M := M) g r s i))
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
+    (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+            (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
           β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
       =ᵐ[(volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) β)]
       (fun y => i.fst.val *
-        eigenvectorChartComponentFun (I := I) (M := M)
+        RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
           g r s i β Q y) := by
   have h_smul := Lp.coeFn_smul i.fst.val
-    (tensorL2ChartComponent (I := I) (M := M) g r s
-      (tensorResolventEigenbasisVec (I := I) (M := M)
+    (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+      (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M)
           g r s) i) β Q)
-  have h_eq : (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-            (eigenvectorResolvent (I := I) (M := M) g r s i))
+  have h_eq : (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+            (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
           β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) β]
       (fun y => i.fst.val •
-        eigenvectorChartComponentFun (I := I) (M := M)
+        RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
           g r s i β Q y) := by
     rw [resolvent_chartComponent_eq_smul
       (I := I) (M := M) g r s i β Q]
@@ -208,16 +197,16 @@ private lemma resolvent_chartComponent_coe_ae_eq
 omit [CompleteSpace E] in
 private lemma eigenvectorChartComponentFun_memWkp_of_resolv
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (β : M) (Q : TensorCompIdx (E := E) r s) (K' : ℕ)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (K' : ℕ)
     (h_resolv : MemWkp (d := Module.finrank ℝ E) K' 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K' 2
-      (eigenvectorChartComponentFun (I := I) (M := M)
+      (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
         g r s i β Q)
       (chartTargetEuclid (I := I) (M := M) β) := by
   classical
@@ -225,21 +214,21 @@ private lemma eigenvectorChartComponentFun_memWkp_of_resolv
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) β
   have h_scaled : MemWkp (d := Module.finrank ℝ E) K' 2
       (fun y => (i.fst.val)⁻¹ *
-        ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
             EuclN → ℝ) y) Ω :=
     MemWkp.const_smul (d := Module.finrank ℝ E)
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_resolv (i.fst.val)⁻¹
   have h_ae : (fun y => (i.fst.val)⁻¹ *
-        ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
             EuclN → ℝ) y)
       =ᵐ[(volume : Measure EuclN).restrict Ω]
-      (fun y => eigenvectorChartComponentFun (I := I) (M := M)
+      (fun y => RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
         g r s i β Q y) := by
     have h_resc := resolvent_chartComponent_coe_ae_eq
       (I := I) (M := M) g r s i β Q
@@ -255,107 +244,107 @@ theorem eigenvector_resolventHigh_perK_from_uniform_β
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (N : ℕ)
     (CN : ℝ) (hCN_nn : 0 ≤ CN) (eN : ℕ)
-    (hCN_bd : ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s)
-        (i : TensorEigenIdx (I := I) (M := M) g r s),
+    (hCN_bd : ∀ (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
+        (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s),
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) N 2
-          (eigenvectorChartComponentFun (I := I) (M := M)
+          (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
             g r s i α P₀)
           (chartTargetEuclid (I := I) (M := M) α)
         ≤ ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
           ENNReal.ofReal
-            ‖tensorResolventEigenbasisVec (I := I) (M := M)
+            ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i‖)
-    (resolventComponentRegularity : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s) (K' : ℕ)
-        (β : M) (Q : TensorCompIdx (E := E) r s),
+    (resolventComponentRegularity : ∀ (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) (K' : ℕ)
+        (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       K' + 1 ≤ N →
       MemWkp (d := Module.finrank ℝ E) (K' + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     ∀ (K' : ℕ), K' + 1 ≤ N →
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
-        (β : M) (Q : TensorCompIdx (E := E) r s),
+      ∀ (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+        (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K' + 1) 2
-            (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                  (eigenvectorResolvent (I := I) (M := M) g r s i))
+            (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+                (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+                  (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
                 β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
                 EuclN → ℝ) y)
             (chartTargetEuclid (I := I) (M := M) β)
           ≤ ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
             ENNReal.ofReal
-              ‖tensorResolventEigenbasisVec (I := I) (M := M)
+              ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M)
                   g r s) i‖ := by
   classical
   intro K' hK' i β Q
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) β with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) β
-  have hμ_pos : 0 < i.fst.val := eigenval_pos_local
+  have hμ_pos : 0 < i.fst.val := eigenvalue_pos
     (I := I) (M := M) g r s i
-  have hμ_le_one : i.fst.val ≤ 1 := eigenval_le_one_local
+  have hμ_le_one : i.fst.val ≤ 1 := eigenvalue_le_one
     (I := I) (M := M) g r s i
   have h_resolv_mem : MemWkp (d := Module.finrank ℝ E) (K' + 1) 2
-      (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-            (eigenvectorResolvent (I := I) (M := M) g r s i))
+      (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+            (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
           β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
       Ω :=
     resolventComponentRegularity i K' β Q hK'
   have h_eig_mem : MemWkp (d := Module.finrank ℝ E) (K' + 1) 2
-      (eigenvectorChartComponentFun (I := I) (M := M)
+      (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
         g r s i β Q) Ω :=
     eigenvectorChartComponentFun_memWkp_of_resolv
       (I := I) (M := M) g r s i β Q (K' + 1) h_resolv_mem
   have h_ae := resolvent_chartComponent_coe_ae_eq
     (I := I) (M := M) g r s i β Q
   have h_norm_eq : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K' + 1) 2
-      (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-            (eigenvectorResolvent (I := I) (M := M) g r s i))
+      (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+            (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
           β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y) Ω
       = iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K' + 1) 2
         (fun y => i.fst.val *
-          eigenvectorChartComponentFun (I := I) (M := M)
+          RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
             g r s i β Q y) Ω :=
     wkpNorm_congr_ae (d := Module.finrank ℝ E)
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ae
   have h_smul_eq : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K' + 1) 2
       (fun y => i.fst.val *
-        eigenvectorChartComponentFun (I := I) (M := M)
+        RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
           g r s i β Q y) Ω
       = ‖i.fst.val‖ₑ *
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K' + 1) 2
-          (eigenvectorChartComponentFun (I := I) (M := M)
+          (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
             g r s i β Q) Ω :=
     wkpNorm_const_smul (d := Module.finrank ℝ E)
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_eig_mem i.fst.val
   have h_eig_bd : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K' + 1) 2
-      (eigenvectorChartComponentFun (I := I) (M := M)
+      (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
         g r s i β Q) Ω
       ≤ ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
         ENNReal.ofReal
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
+          ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M)
               g r s) i‖ :=
     eigenvector_chartComponent_perK_from_uniform_β
       (I := I) (M := M) g r s N CN eN hCN_bd β Q (K' + 1) hK' i
   rw [h_norm_eq, h_smul_eq]
   have h_norm_eq_val : ‖i.fst.val‖ₑ = ENNReal.ofReal i.fst.val := by
-    rw [Real.enorm_eq_ofReal hμ_pos.le]
+    rw [Real.eNorm_eq_ofReal hμ_pos.le]
   rw [h_norm_eq_val]
   have h_step1 :
       ENNReal.ofReal i.fst.val *
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K' + 1) 2
-          (eigenvectorChartComponentFun (I := I) (M := M)
+          (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
             g r s i β Q) Ω
       ≤ ENNReal.ofReal i.fst.val *
           (ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
             ENNReal.ofReal
-              ‖tensorResolventEigenbasisVec (I := I) (M := M)
+              ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M)
                   g r s) i‖) :=
     mul_le_mul_of_nonneg_left h_eig_bd (zero_le)
@@ -363,24 +352,24 @@ theorem eigenvector_resolventHigh_perK_from_uniform_β
       ENNReal.ofReal i.fst.val *
         (ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
           ENNReal.ofReal
-            ‖tensorResolventEigenbasisVec (I := I) (M := M)
+            ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i‖) =
       ENNReal.ofReal (i.fst.val * (CN * (i.fst.val)⁻¹ ^ eN)) *
         ENNReal.ofReal
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
+          ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M)
               g r s) i‖ := by
     rw [← mul_assoc, ← ENNReal.ofReal_mul hμ_pos.le]
   have h_step2 :
       ENNReal.ofReal (i.fst.val * (CN * (i.fst.val)⁻¹ ^ eN)) *
         ENNReal.ofReal
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
+          ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M)
               g r s) i‖
       ≤ ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
         ENNReal.ofReal
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
+          ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M)
               g r s) i‖ := by
     refine mul_le_mul_of_nonneg_right ?_ (zero_le)
@@ -388,29 +377,29 @@ theorem eigenvector_resolventHigh_perK_from_uniform_β
     have h_reorder : i.fst.val * (CN * (i.fst.val)⁻¹ ^ eN)
         = CN * (i.fst.val * (i.fst.val)⁻¹ ^ eN) := by ring
     rw [h_reorder]
-    have h_mu_bd := mu_mul_inv_pow_le_inv_pow hμ_pos hμ_le_one eN
+    have h_mu_bd := mul_inv_pow_le_inv_pow_of_pos_of_le_one hμ_pos hμ_le_one eN
     exact mul_le_mul_of_nonneg_left h_mu_bd hCN_nn
   calc
     ENNReal.ofReal i.fst.val *
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K' + 1) 2
-          (eigenvectorChartComponentFun (I := I) (M := M)
+          (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
             g r s i β Q) Ω
         ≤ ENNReal.ofReal i.fst.val *
             (ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
               ENNReal.ofReal
-                ‖tensorResolventEigenbasisVec (I := I) (M := M)
+                ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
                   (tensorResolventL2_isCompactOperator
                     (I := I) (M := M) g r s) i‖) :=
       h_step1
     _ = ENNReal.ofReal (i.fst.val * (CN * (i.fst.val)⁻¹ ^ eN)) *
           ENNReal.ofReal
-            ‖tensorResolventEigenbasisVec (I := I) (M := M)
+            ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i‖ :=
       h_mul_assoc
     _ ≤ ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
           ENNReal.ofReal
-            ‖tensorResolventEigenbasisVec (I := I) (M := M)
+            ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i‖ :=
       h_step2
@@ -420,107 +409,107 @@ theorem eigenvector_resolventLow_perK_from_uniform_β
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (N : ℕ)
     (CN : ℝ) (hCN_nn : 0 ≤ CN) (eN : ℕ)
-    (hCN_bd : ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s)
-        (i : TensorEigenIdx (I := I) (M := M) g r s),
+    (hCN_bd : ∀ (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
+        (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s),
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) N 2
-          (eigenvectorChartComponentFun (I := I) (M := M)
+          (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
             g r s i α P₀)
           (chartTargetEuclid (I := I) (M := M) α)
         ≤ ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
           ENNReal.ofReal
-            ‖tensorResolventEigenbasisVec (I := I) (M := M)
+            ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i‖)
-    (resolventComponentRegularity : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s) (K' : ℕ)
-        (β : M) (Q : TensorCompIdx (E := E) r s),
+    (resolventComponentRegularity : ∀ (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) (K' : ℕ)
+        (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       K' ≤ N →
       MemWkp (d := Module.finrank ℝ E) K' 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     ∀ (K' : ℕ), K' ≤ N →
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
-        (β : M) (Q : TensorCompIdx (E := E) r s),
+      ∀ (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+        (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K' 2
-            (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                  (eigenvectorResolvent (I := I) (M := M) g r s i))
+            (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+                (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+                  (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
                 β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
                 EuclN → ℝ) y)
             (chartTargetEuclid (I := I) (M := M) β)
           ≤ ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
             ENNReal.ofReal
-              ‖tensorResolventEigenbasisVec (I := I) (M := M)
+              ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M)
                   g r s) i‖ := by
   classical
   intro K' hK' i β Q
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) β with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) β
-  have hμ_pos : 0 < i.fst.val := eigenval_pos_local
+  have hμ_pos : 0 < i.fst.val := eigenvalue_pos
     (I := I) (M := M) g r s i
-  have hμ_le_one : i.fst.val ≤ 1 := eigenval_le_one_local
+  have hμ_le_one : i.fst.val ≤ 1 := eigenvalue_le_one
     (I := I) (M := M) g r s i
   have h_resolv_mem : MemWkp (d := Module.finrank ℝ E) K' 2
-      (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-            (eigenvectorResolvent (I := I) (M := M) g r s i))
+      (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+            (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
           β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
       Ω :=
     resolventComponentRegularity i K' β Q hK'
   have h_eig_mem : MemWkp (d := Module.finrank ℝ E) K' 2
-      (eigenvectorChartComponentFun (I := I) (M := M)
+      (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
         g r s i β Q) Ω :=
     eigenvectorChartComponentFun_memWkp_of_resolv
       (I := I) (M := M) g r s i β Q K' h_resolv_mem
   have h_ae := resolvent_chartComponent_coe_ae_eq
     (I := I) (M := M) g r s i β Q
   have h_norm_eq : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K' 2
-      (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-            (eigenvectorResolvent (I := I) (M := M) g r s i))
+      (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+            (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
           β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y) Ω
       = iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K' 2
         (fun y => i.fst.val *
-          eigenvectorChartComponentFun (I := I) (M := M)
+          RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
             g r s i β Q y) Ω :=
     wkpNorm_congr_ae (d := Module.finrank ℝ E)
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ae
   have h_smul_eq : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K' 2
       (fun y => i.fst.val *
-        eigenvectorChartComponentFun (I := I) (M := M)
+        RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
           g r s i β Q y) Ω
       = ‖i.fst.val‖ₑ *
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K' 2
-          (eigenvectorChartComponentFun (I := I) (M := M)
+          (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
             g r s i β Q) Ω :=
     wkpNorm_const_smul (d := Module.finrank ℝ E)
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_eig_mem i.fst.val
   have h_eig_bd : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K' 2
-      (eigenvectorChartComponentFun (I := I) (M := M)
+      (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
         g r s i β Q) Ω
       ≤ ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
         ENNReal.ofReal
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
+          ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M)
               g r s) i‖ :=
     eigenvector_chartComponent_perK_from_uniform_β
       (I := I) (M := M) g r s N CN eN hCN_bd β Q K' hK' i
   rw [h_norm_eq, h_smul_eq]
   have h_norm_eq_val : ‖i.fst.val‖ₑ = ENNReal.ofReal i.fst.val := by
-    rw [Real.enorm_eq_ofReal hμ_pos.le]
+    rw [Real.eNorm_eq_ofReal hμ_pos.le]
   rw [h_norm_eq_val]
   have h_step1 :
       ENNReal.ofReal i.fst.val *
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K' 2
-          (eigenvectorChartComponentFun (I := I) (M := M)
+          (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
             g r s i β Q) Ω
       ≤ ENNReal.ofReal i.fst.val *
           (ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
             ENNReal.ofReal
-              ‖tensorResolventEigenbasisVec (I := I) (M := M)
+              ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M)
                   g r s) i‖) :=
     mul_le_mul_of_nonneg_left h_eig_bd (zero_le)
@@ -528,24 +517,24 @@ theorem eigenvector_resolventLow_perK_from_uniform_β
       ENNReal.ofReal i.fst.val *
         (ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
           ENNReal.ofReal
-            ‖tensorResolventEigenbasisVec (I := I) (M := M)
+            ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i‖) =
       ENNReal.ofReal (i.fst.val * (CN * (i.fst.val)⁻¹ ^ eN)) *
         ENNReal.ofReal
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
+          ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M)
               g r s) i‖ := by
     rw [← mul_assoc, ← ENNReal.ofReal_mul hμ_pos.le]
   have h_step2 :
       ENNReal.ofReal (i.fst.val * (CN * (i.fst.val)⁻¹ ^ eN)) *
         ENNReal.ofReal
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
+          ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M)
               g r s) i‖
       ≤ ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
         ENNReal.ofReal
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
+          ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M)
               g r s) i‖ := by
     refine mul_le_mul_of_nonneg_right ?_ (zero_le)
@@ -553,38 +542,38 @@ theorem eigenvector_resolventLow_perK_from_uniform_β
     have h_reorder : i.fst.val * (CN * (i.fst.val)⁻¹ ^ eN)
         = CN * (i.fst.val * (i.fst.val)⁻¹ ^ eN) := by ring
     rw [h_reorder]
-    have h_mu_bd := mu_mul_inv_pow_le_inv_pow hμ_pos hμ_le_one eN
+    have h_mu_bd := mul_inv_pow_le_inv_pow_of_pos_of_le_one hμ_pos hμ_le_one eN
     exact mul_le_mul_of_nonneg_left h_mu_bd hCN_nn
   calc
     ENNReal.ofReal i.fst.val *
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K' 2
-          (eigenvectorChartComponentFun (I := I) (M := M)
+          (RightHandSide.Chart.eigenvectorChartComponentFun (I := I) (M := M)
             g r s i β Q) Ω
         ≤ ENNReal.ofReal i.fst.val *
             (ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
               ENNReal.ofReal
-                ‖tensorResolventEigenbasisVec (I := I) (M := M)
+                ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
                   (tensorResolventL2_isCompactOperator
                     (I := I) (M := M) g r s) i‖) :=
       h_step1
     _ = ENNReal.ofReal (i.fst.val * (CN * (i.fst.val)⁻¹ ^ eN)) *
           ENNReal.ofReal
-            ‖tensorResolventEigenbasisVec (I := I) (M := M)
+            ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i‖ :=
       h_mul_assoc
     _ ≤ ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
           ENNReal.ofReal
-            ‖tensorResolventEigenbasisVec (I := I) (M := M)
+            ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i‖ :=
       h_step2
 
 end MainResults
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound
 
 end

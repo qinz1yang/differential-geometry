@@ -1,10 +1,65 @@
-import Mathlib.Algebra.Homology.DerivedCategory.KProjective
-import Mathlib.Algebra.Homology.HomotopyCofiber
-import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
-import Mathlib.Algebra.Category.ModuleCat.Projective
-import Mathlib.Algebra.Category.ModuleCat.Products
-import DifferentialGeometry.Topology.SphereSeparation.CircleComparison
-import DifferentialGeometry.Topology.SphereSeparation.TopologicalRelativeUnion
+module
+
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.HomotopyCofiber
+public import Mathlib.Algebra.Homology.Embedding.ExtendHomotopy
+public import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import DifferentialGeometry.Topology.SphereSeparation.CircleComparison
+public import DifferentialGeometry.Topology.SphereSeparation.SmallChainsPrism
+public import DifferentialGeometry.Topology.Homotopy.PuncturedSphere
+public import DifferentialGeometry.Topology.Homotopy.PuncturedSpace
+import all DifferentialGeometry.Topology.SphereSeparation.SphereComparison
+import all Mathlib.Algebra.Category.ModuleCat.Projective
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Projective
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Convex.Contractible
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.UnivLE
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Int.Order.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,14 +71,9 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 
 universe u v
 
-
-
-
 abbrev EuclideanLine := EuclideanSpace ℝ (Fin 1)
 
-
-abbrev CircleZero := Metric.sphere (0 : EuclideanLine) 1
-
+noncomputable abbrev CircleZero := Metric.sphere (0 : EuclideanLine) 1
 
 abbrev PuncturedLine := ({0}ᶜ : Set EuclideanLine)
 
@@ -38,7 +88,6 @@ private theorem circleZero_coord_eq_one_or_neg_one (x : CircleZero) :
     simpa only [mem_sphere_zero_iff_norm] using x.2
   rw [euclideanLine_norm_eq_abs_coord] at hx
   exact (abs_eq (by norm_num)).mp hx
-
 
 noncomputable def boolToCircleZero : Bool → CircleZero
   | false => ⟨EuclideanSpace.single 0 (-1), by
@@ -83,19 +132,17 @@ private theorem isClopen_circleZero_positive :
     exact isOpen_lt hcoord continuous_const
   · exact isOpen_lt continuous_const hcoord
 
-private theorem continuous_circleZeroEquivBool :
+theorem continuous_circleZeroEquivBool :
     Continuous circleZeroEquivBool := by
   rw [continuous_bool_rng true]
   convert isClopen_circleZero_positive using 1
   ext x
   simp [circleZeroEquivBool]
 
-
 noncomputable def circleZeroHomeomorphBool : CircleZero ≃ₜ Bool where
   toEquiv := circleZeroEquivBool
   continuous_toFun := continuous_circleZeroEquivBool
   continuous_invFun := continuous_of_discreteTopology
-
 
 noncomputable def puncturedLineRadialProjection : C(PuncturedLine, CircleZero) where
   toFun x := ⟨NormedSpace.normalize x.1, by
@@ -105,7 +152,6 @@ noncomputable def puncturedLineRadialProjection : C(PuncturedLine, CircleZero) w
     apply Continuous.subtype_mk
     exact ((continuous_norm.comp continuous_subtype_val).inv₀
       (fun x ↦ norm_ne_zero_iff.mpr x.2)).smul continuous_subtype_val
-
 
 def circleZeroInclusionPuncturedLine : C(CircleZero, PuncturedLine) where
   toFun x := ⟨x.1, by
@@ -172,19 +218,9 @@ noncomputable def puncturedLineRadialHomotopy :
     apply Subtype.ext
     simp
 
-
 noncomputable def puncturedLineHomotopyEquivCircleZero :
-    ContinuousMap.HomotopyEquiv PuncturedLine CircleZero where
-  toFun := puncturedLineRadialProjection
-  invFun := circleZeroInclusionPuncturedLine
-  left_inv := ⟨puncturedLineRadialHomotopy⟩
-  right_inv := by
-    rw [show puncturedLineRadialProjection.comp circleZeroInclusionPuncturedLine =
-      ContinuousMap.id CircleZero by
-        apply ContinuousMap.ext
-        exact puncturedLineRadialProjection_circleZeroInclusion]
-
-
+    ContinuousMap.HomotopyEquiv PuncturedLine CircleZero :=
+  puncturedSpaceHomotopyEquivSphere (E := EuclideanLine)
 
 noncomputable def circleOnePunctureHomeomorph (p : CircleOne) :
     ({p}ᶜ : Set CircleOne) ≃ₜ EuclideanLine := by
@@ -195,7 +231,6 @@ noncomputable def circleOnePunctureHomeomorph (p : CircleOne) :
       ((stereographic' 1 p).toHomeomorphSourceTarget.trans
         ((Homeomorph.setCongr (stereographic'_target (n := 1) p)).trans
           (Homeomorph.Set.univ _)))
-
 
 theorem circleOnePuncture_contractible (p : CircleOne) :
     ContractibleSpace ({p}ᶜ : Set CircleOne) :=
@@ -208,26 +243,12 @@ noncomputable def euclideanLinePunctureHomotopyEquivCircleZero
     intro x
     simp only [Set.mem_compl_iff, Set.mem_singleton_iff,
       Homeomorph.coe_subRight, sub_ne_zero])).toHomotopyEquiv.trans
-    puncturedLineHomotopyEquivCircleZero
+    (puncturedSpaceHomotopyEquivSphere (E := EuclideanLine))
 
 noncomputable def circleOneTwoPointComplHomotopyEquivCircleZero
     (p q : CircleOne) (hpq : p ≠ q) :
-    ContinuousMap.HomotopyEquiv ({p, q}ᶜ : Set CircleOne) CircleZero := by
-  let qp : ({p}ᶜ : Set CircleOne) := ⟨q, by simp [hpq.symm]⟩
-  let e := circleOnePunctureHomeomorph p
-  let a : EuclideanLine := e qp
-  let er : ({qp}ᶜ : Set ({p}ᶜ : Set CircleOne)) ≃ₜ
-      ({a}ᶜ : Set EuclideanLine) :=
-    e.subtype (by
-      intro x
-      simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
-      constructor
-      · intro hx h
-        exact hx (e.injective h)
-      · intro hx h
-        exact hx (congr_arg e h))
-  exact ((twoPointComplHomeomorphNestedCompl p q hpq).trans er).toHomotopyEquiv.trans
-    (euclideanLinePunctureHomotopyEquivCircleZero a)
+    ContinuousMap.HomotopyEquiv ({p, q}ᶜ : Set CircleOne) CircleZero :=
+  twoPointComplSphereHomotopyEquivSphere 1 p q hpq
 
 noncomputable def singularChainsCircleOneTwoPointComplHomotopyEquivCircleZero
     (p q : CircleOne) (hpq : p ≠ q) :
@@ -236,7 +257,6 @@ noncomputable def singularChainsCircleOneTwoPointComplHomotopyEquivCircleZero
       (integerSingularChains (TopCat.of CircleZero)) :=
   singularChainHomotopyEquivOfHomotopyEquiv
     (circleOneTwoPointComplHomotopyEquivCircleZero p q hpq)
-
 
 theorem circleOnePunctureCover {p q : CircleOne} (hpq : p ≠ q) :
     ({p}ᶜ : Set CircleOne) ∪ {q}ᶜ = Set.univ := by
@@ -252,18 +272,9 @@ theorem circleOnePuncture_inter (p q : CircleOne) :
   ext x
   simp
 
-
-theorem isOpen_circleOnePuncture (p : CircleOne) :
-    IsOpen ({p}ᶜ : Set CircleOne) :=
-  isClosed_singleton.isOpen_compl
-
-
-
-
 noncomputable abbrev circleSingleZero : ChainComplex (ModuleCat ℤ) ℕ :=
   (HomologicalComplex.single (ModuleCat ℤ) (ComplexShape.down ℕ) 0).obj
     (ModuleCat.of ℤ ℤ)
-
 
 noncomputable abbrev circleSingleOne : ChainComplex (ModuleCat ℤ) ℕ :=
   (HomologicalComplex.single (ModuleCat ℤ) (ComplexShape.down ℕ) 1).obj
@@ -276,7 +287,6 @@ noncomputable def circleCellularChainComplex :
 noncomputable abbrev circleTwoSingleZero :
     ChainComplex (ModuleCat ℤ) ℕ :=
   circleSingleZero ⊞ circleSingleZero
-
 
 noncomputable def circleTwoSingleZeroFold :
     circleTwoSingleZero ⟶ circleSingleZero :=
@@ -344,10 +354,8 @@ noncomputable def singularChainsBoolHomotopyEquivTwoSingleZero :
 
 section FiniteComparisonFormula
 
-local instance singleZeroPreservesBinaryBiproducts :
-    PreservesBinaryBiproducts
-      (HomologicalComplex.single (ModuleCat ℤ) (ComplexShape.down ℕ) 0) :=
-  preservesBinaryBiproducts_of_preservesBinaryProducts _
+attribute [local instance]
+  preservesBinaryBiproducts_of_preservesBinaryProducts
 
 set_option backward.isDefEq.respectTransparency false in
 lemma singularChainsBoolHomotopyEquivTwoSingleZero_hom_f_zero_ι
@@ -472,8 +480,6 @@ noncomputable def singularChainsCircleOneTwoPointComplHomotopyEquivTwoSingleZero
   (singularChainsCircleOneTwoPointComplHomotopyEquivCircleZero p q hpq).trans
     singularChainsCircleZeroHomotopyEquivTwoSingleZero
 
-
-
 def circleOneArcOverlapHomeomorphTwoPointCompl (p q : CircleOne) :
     ({p}ᶜ ∩ {q}ᶜ : Set CircleOne) ≃ₜ
       ({p, q}ᶜ : Set CircleOne) :=
@@ -487,7 +493,6 @@ noncomputable def circleOneArcOverlapHomotopyEquivBool
     ((circleOneTwoPointComplHomotopyEquivCircleZero p q hpq).trans
       circleZeroHomeomorphBool.toHomotopyEquiv)
 
-
 noncomputable def circleOnePunctureHomotopyEquivPUnit (p : CircleOne) :
     ContinuousMap.HomotopyEquiv ({p}ᶜ : Set CircleOne) PUnit.{1} := by
   let _ := circleOnePuncture_contractible p
@@ -495,18 +500,15 @@ noncomputable def circleOnePunctureHomotopyEquivPUnit (p : CircleOne) :
       (ContractibleSpace.hequiv_unit ({p}ᶜ : Set CircleOne))).trans
     (Homeomorph.homeomorphOfUnique Unit PUnit.{1}).toHomotopyEquiv
 
-
 def circleOneArcOverlapToLeft (p q : CircleOne) :
     C(({p}ᶜ ∩ {q}ᶜ : Set CircleOne), ({p}ᶜ : Set CircleOne)) where
   toFun x := ⟨x.1, x.2.1⟩
   continuous_toFun := by fun_prop
 
-
 def circleOneArcOverlapToRight (p q : CircleOne) :
     C(({p}ᶜ ∩ {q}ᶜ : Set CircleOne), ({q}ᶜ : Set CircleOne)) where
   toFun x := ⟨x.1, x.2.2⟩
   continuous_toFun := by fun_prop
-
 
 def boolToPUnit : C(Bool, PUnit.{1}) :=
   ⟨fun _ ↦ PUnit.unit, continuous_of_discreteTopology⟩
@@ -520,7 +522,6 @@ theorem circleOneArcOverlap_collapse_left
   apply ContinuousMap.ext
   intro x
   exact Subsingleton.elim _ _
-
 
 theorem circleOneArcOverlap_collapse_right
     (p q : CircleOne) (hpq : p ≠ q) :
@@ -585,7 +586,6 @@ lemma singularChainsBoolCollapse_compatible :
       apply (HomologicalComplex.isZero_single_obj_X
         (ComplexShape.down ℕ) 0 (ModuleCat.of ℤ ℤ) (n + 1) (by omega)).eq_of_tgt
 
-
 noncomputable def circleArcOverlapChainsHomotopyEquivBool
     (p q : CircleOne) (hpq : p ≠ q) :
     HomotopyEquiv
@@ -594,7 +594,6 @@ noncomputable def circleArcOverlapChainsHomotopyEquivBool
       (integerSingularChains (TopCat.of Bool)) :=
   singularChainHomotopyEquivOfHomotopyEquiv
     (circleOneArcOverlapHomotopyEquivBool p q hpq)
-
 
 noncomputable def circleArcPairChainsComparisonMap
     (p q : CircleOne) :
@@ -663,8 +662,6 @@ noncomputable def circleArcAttachingArrowHom
         twoPointsToTwoPointsAttachingMap] using
         congrArg Neg.neg (circleArcOverlap_chain_collapse_right p q hpq)
 
-
-
 private theorem projective_coprod_integer (ι : Type) :
     Projective (∐ fun _ : ι ↦ ModuleCat.of ℤ ℤ) := by
   classical
@@ -725,11 +722,8 @@ noncomputable def circleArcSmallChainsHomotopyEquiv
       (integerSingularChains (TopCat.of CircleOne)) :=
   smallSingularChainsHomotopyEquivOfOpenCover
     (TopCat.of CircleOne) ({p}ᶜ : Set CircleOne) {q}ᶜ
-    (isOpen_circleOnePuncture p) (isOpen_circleOnePuncture q)
+    (isClosed_singleton.isOpen_compl) (isClosed_singleton.isOpen_compl)
     (circleOnePunctureCover hpq)
-
-
-
 
 noncomputable def homotopyEquivBiprod
     {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
@@ -746,7 +740,6 @@ noncomputable def homotopyEquivBiprod
       (Homotopy.ofEq ?_)
     · apply biprod.hom_ext <;> simp
     · simp only [Category.comp_id, biprod.total]
-
   homotopyInvHomId := by
     refine ((Homotopy.ofEq ?_).trans
       (((e₁.homotopyInvHomId.compLeft biprod.fst).compRight biprod.inl).add
@@ -822,7 +815,7 @@ noncomputable def cochainMappingConeHomotopyEquivOfHomotopyEquivs
   exact HomotopyCategory.homotopyEquivOfIso
     (@asIso _ _ _ _ τ.hom₃ hCone)
 
-private noncomputable def isoBiprodOfIsZeroLeft
+noncomputable def isoBiprodOfIsZeroLeft
     {C : Type u} [Category.{v} C] [Preadditive C]
     {X Y : C} [HasBinaryBiproduct X Y] (hX : IsZero X) :
     Y ≅ X ⊞ Y where
@@ -1432,15 +1425,22 @@ noncomputable def twoPointsHomotopyCofiberHomotopyEquivCellularAttaching :
   let eL := DifferentialGeometry.Topology.SphereSeparation.HomotopyEquiv.extend
     singularChainsPUnitPairHomotopyEquivTwoSingleZero
     ComplexShape.embeddingDownNat
-  let eCone := cochainMappingConeHomotopyEquivOfHomotopyEquivs eK eL
-    (Homotopy.ofEq (by
-      dsimp [eK, eL, HomotopyEquiv.extend]
-      rw [← HomologicalComplex.extendMap_comp,
-        ← HomologicalComplex.extendMap_comp]
-      exact congrArg
-        (fun f ↦ HomologicalComplex.extendMap f
-          ComplexShape.embeddingDownNat)
-        twoPointsAttachingMap_cellular_square))
+  let eCone : HomotopyEquiv
+      (CochainComplex.mappingCone
+        (HomologicalComplex.extendMap twoPointsToTwoPointsAttachingMap
+          ComplexShape.embeddingDownNat))
+      (CochainComplex.mappingCone
+        (HomologicalComplex.extendMap circleTwoPointCellularAttachingMap
+          ComplexShape.embeddingDownNat)) := by
+    apply cochainMappingConeHomotopyEquivOfHomotopyEquivs eK eL
+    apply Homotopy.ofEq
+    dsimp [eK, eL, HomotopyEquiv.extend]
+    rw [← HomologicalComplex.extendMap_comp,
+      ← HomologicalComplex.extendMap_comp]
+    exact congrArg
+      (fun f ↦ HomologicalComplex.extendMap f
+        ComplexShape.embeddingDownNat)
+      twoPointsAttachingMap_cellular_square
   let e := DifferentialGeometry.Topology.SphereSeparation.HomotopyEquiv.restrictionDownNat
     eCone
     (extendedHomotopyCofiberIsZeroOne

@@ -1,23 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
+module
 
-/-!
-# Smooth approximation of `C^k` maps from a compact manifold to a normed space (W1a)
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 
-`exists_smooth_seq_chart_tendsto_of_contMDiff_normedSpace`: on a compact Hausdorff manifold `A`
-with a boundaryless model, every `C^k` map `f : A → F` into a finite-dimensional normed space is
-the uniform limit of smooth maps `fs j`, and in every extended chart of `A` the coordinate
-expressions converge in `C^k` (`MapCPConvergenceOn … k`) on every compact subset of the chart
-target.
-
-Route (no partition of unity): a Whitney embedding `e : A → ℝ^N` with a smooth retraction `r`
-on an open neighbourhood `U` of `e(A)`; `f ∘ r` is `C^k` on `U`; a cutoff equal to `1` near
-`e(A)` and one mollification on `ℝ^N` give smooth `g j → χ • (f ∘ r)` in `C^k` uniformly; then
-`fs j = g j ∘ e`, and in a chart `f ∘ φ⁻¹ = (χ • (f ∘ r)) ∘ (e ∘ φ⁻¹)`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -28,16 +17,13 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {A : Type*} [TopologicalSpace A] [ChartedSpace H A] [IsManifold I ∞ A]
   [T2Space A] [CompactSpace A]
 
-/-- **W1a.** A `C^k` map from a compact boundaryless manifold to a finite-dimensional normed
-space is the uniform limit of smooth maps whose coordinate expressions in every extended chart
-converge in `C^k` on every compact subset of the chart target. -/
 theorem exists_smooth_seq_chart_tendsto_of_contMDiff_normedSpace
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (k : ℕ) {f : A → F} (hf : ContMDiff I 𝓘(ℝ, F) k f) :

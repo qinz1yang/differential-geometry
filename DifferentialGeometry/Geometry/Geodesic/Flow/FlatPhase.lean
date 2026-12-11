@@ -1,13 +1,18 @@
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Variational
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Variational
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Flow
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 
@@ -18,7 +23,6 @@ def flatPhaseCLM : (E × E) →L[Real] (E × E) :=
 theorem flatPhaseCLM_apply (z : E × E) :
     flatPhaseCLM (E := E) z = (z.2, 0) := by
   simp [flatPhaseCLM]
-
 
 def flatPhaseFlowCLM (t : Real) : (E × E) →L[Real] (E × E) :=
   (ContinuousLinearMap.fst Real E E +
@@ -34,7 +38,6 @@ theorem flatPhaseFlowCLM_apply (t : Real) (z : E × E) :
 theorem flatPhaseFlowCLM_zero :
     flatPhaseFlowCLM (E := E) 0 = ContinuousLinearMap.id Real (E × E) := by
   ext z <;> simp
-
 
 theorem flatPhaseFlow_hasDerivAt (z : E × E) (t : Real) :
     HasDerivAt (fun s : Real => flatPhaseFlowCLM (E := E) s z)
@@ -56,7 +59,7 @@ theorem flatPhase_is_var
     rw [hfd t]
     exact flatPhaseFlow_hasDerivAt δ t
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Flow

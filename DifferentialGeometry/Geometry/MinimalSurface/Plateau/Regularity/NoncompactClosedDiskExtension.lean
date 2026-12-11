@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundedProbeEnergy
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformTruncatedCampanato
-import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
-import Mathlib.Topology.UniformSpace.UniformEmbedding
-import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.TargetBoundaryIdentity
+module
+
+public import Mathlib.Topology.UniformSpace.UniformEmbedding
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformTruncatedCampanato
+public import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundedProbeEnergy
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.TargetBoundaryIdentity
+
+public section
 
 section
 
@@ -20,8 +23,8 @@ variable {E M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [MetricSpace X]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem uniformContinuousOn_minimizing_target_representative
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hregular : HomogeneouslyRegularMetric g)
     (ι : X → M) (hι : ∀ x y, edist x y = riemannianEDistOf g (ι x) (ι y))
@@ -186,8 +189,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_closed_disk_component_limit_of_minimizing_sequence
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g)
     (hregular : HomogeneouslyRegularMetric g) (γ : freeLoop M)
@@ -220,7 +223,7 @@ theorem exists_closed_disk_component_limit_of_minimizing_sequence
   let : EMetricSpace C := eC
   let : CompleteSpace C := hg.restrict_connectedComponent g (γ 0)
   let mC : MetricSpace C := EMetricSpace.toMetricSpace
-    (fun x y : C => DifferentialGeometry.Analysis.edist_ne_top_of_preconnected x y)
+    (fun x y : C => DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected x y)
   let : MetricSpace C := mC
   have hdist (x y : C) : edist x y = riemannianEDistOf g (x : M) (y : M) :=
     Metric.edistOf_restrictOpen_connCompOpen g (γ 0) x y
@@ -248,8 +251,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_closed_disk_component_limit_with_trace_of_minimizing_sequence
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g)
     (hregular : HomogeneouslyRegularMetric g) (γ : freeLoop M)
@@ -285,7 +288,7 @@ theorem exists_closed_disk_component_limit_with_trace_of_minimizing_sequence
   let : EMetricSpace C := eC
   let : CompleteSpace C := hg.restrict_connectedComponent g (γ 0)
   let mC : MetricSpace C := EMetricSpace.toMetricSpace
-    (fun x y : C => DifferentialGeometry.Analysis.edist_ne_top_of_preconnected x y)
+    (fun x y : C => DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected x y)
   let : MetricSpace C := mC
   have hdist (x y : C) : edist x y = riemannianEDistOf g (x : M) (y : M) :=
     Metric.edistOf_restrictOpen_connCompOpen g (γ 0) x y

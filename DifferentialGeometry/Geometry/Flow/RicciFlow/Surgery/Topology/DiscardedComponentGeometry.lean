@@ -1,16 +1,21 @@
-import DifferentialGeometry.Geometry.Thurston.NonemptyGeometricPresentation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
-namespace GC.Surgery
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+public import DifferentialGeometry.Geometry.Thurston.NonemptyGeometricPresentation
+
+public section
+
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open GC.Geometry
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry
 set_option autoImplicit false
 noncomputable section
 universe u
 
 theorem metric_event_discarded_geometry
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : MetricCutCapEvent P Q a s) (h : E.poincareStandardDiscarded)
+    {P Q : ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) (h : E.poincareStandardDiscarded)
     (C : ConnectedComponents E.discarded.Carrier) :
     Nonempty (StandardGeometricPresentation
       (E.discarded.toClosedOrientedManifold.component C).toClosedOrientedManifold) := by
@@ -30,7 +35,7 @@ theorem spherical_event_discarded_geometry
   exact ⟨G⟩
 
 theorem observed_history_discarded_geometry
-    (H : ObservedHistory.{u})
+    (H : EventData.ObservedHistory.{u})
     (h : ∀ i : Fin H.eventCount, (H.event i).poincareStandardDiscarded) :
     ∀ (i : Fin H.eventCount)
       (C : ConnectedComponents (H.event i).discarded.Carrier),
@@ -39,7 +44,7 @@ theorem observed_history_discarded_geometry
   fun i C => metric_event_discarded_geometry (H.event i) (h i) C
 
 theorem tower_observation_discarded_geometry
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : RetainedCoreObservationTower P g) (h : T.hasPoincareStandardDiscarded)
     (b : ℝ) (hb : 0 ≤ b) :
     ∀ (i : Fin (T.toObservationTower.observe b hb).eventCount)
@@ -50,4 +55,4 @@ theorem tower_observation_discarded_geometry
     (T.poincareStandardDiscarded_toObservationTower h b hb)
 
 end
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

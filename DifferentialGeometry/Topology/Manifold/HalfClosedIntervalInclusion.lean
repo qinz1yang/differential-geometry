@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalSmoothMaps
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalSmoothMaps
+
+public section
 
 set_option autoImplicit false
 noncomputable section

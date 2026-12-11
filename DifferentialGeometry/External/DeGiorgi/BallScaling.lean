@@ -1,7 +1,13 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+unused instance arguments removed; the statements so generalized are listed in this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation
+
+@[expose] public section
 
 /-!
 # Chapter 04: Scaling
@@ -60,7 +66,7 @@ private lemma affine_map_volume
   rw [Measure.map_smul _ (measurable_const_add x₀).aemeasurable, (measurePreserving_add_left volume x₀).map_eq, abs_inv]
 
 omit [NeZero d] in
-private lemma affine_map_restrict_unitBall
+lemma affine_map_restrict_unitBall
     {x₀ : E} {R : ℝ} (hR : 0 < R) :
     Measure.map (fun z : E => x₀ + R • z) (volume.restrict (Metric.ball (0 : E) 1)) =
       ENNReal.ofReal (|R ^ Module.finrank ℝ E|⁻¹) •
@@ -252,7 +258,7 @@ private lemma inverse_affine_map_restrict_ball
             rw [Measure.restrict_smul]
 
 omit [NeZero d] in
-private lemma transportFromUnitBall_memLp
+lemma transportFromUnitBall_memLp
     {p : ENNReal} {x₀ : E} {R : ℝ} {u : E → ℝ}
     (hR : 0 < R)
     (hu : MemLp u p (volume.restrict (Metric.ball (0 : E) 1))) :
@@ -599,6 +605,7 @@ private theorem MemW01p.transportFromUnitBall
         (Or.inr ENNReal.coe_ne_top)
     simpa [mul_assoc] using hscaled
 
+omit [NeZero d] in
 private lemma bilinForm_rescaleToUnitBall
     {x₀ : E} {R : ℝ} (hR : 0 < R)
     (A : EllipticCoeff d (Metric.ball x₀ R))

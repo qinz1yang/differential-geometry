@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
+public import DifferentialGeometry.Analysis.Estimates.Telescoping
+public import DifferentialGeometry.Analysis.Calculus.FiniteTelescope
+
+public section
 
 set_option autoImplicit false
 
@@ -9,11 +13,13 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem stageAt_nonempty_of_lt_last (H : ObservedHistory.{u}) {u : ℝ} (hu0 : 0 ≤ u)
     (hu : u < H.time (Fin.last H.eventCount)) :
@@ -41,33 +47,11 @@ theorem time_last_le_of_nonemptySliceBounded (H : ObservedHistory.{u}) {B : ℝ}
   have : B < (B + H.time (Fin.last H.eventCount)) / 2 := by linarith
   linarith
 
-theorem mul_le_of_step {N : ℕ} (f : Fin (N + 1) → ℝ) (δ : ℝ)
-    (hnonneg : ∀ i : Fin (N + 1), 0 ≤ f i)
-    (hstep : ∀ i : Fin N, f i.succ + δ ≤ f i.castSucc) : N * δ ≤ f 0 := by
-  have key : ∀ n : ℕ, ∀ g : Fin (n + 1) → ℝ, (∀ i : Fin (n + 1), 0 ≤ g i) →
-      (∀ i : Fin n, g i.succ + δ ≤ g i.castSucc) → n * δ + g (Fin.last n) ≤ g 0 := by
-    intro n
-    induction n with
-    | zero => intro g _ _; simp
-    | succ n ih =>
-      intro g hg hgs
-      have hih := ih (fun j => g j.castSucc) (fun i => hg i.castSucc) (fun i => hgs i.castSucc)
-      have hlast := hgs (Fin.last n)
-      have hz : (Fin.castSucc (0 : Fin (n + 1)) : Fin (n + 1 + 1)) = 0 := rfl
-      have hl : ((Fin.last n).succ : Fin (n + 1 + 1)) = Fin.last (n + 1) := rfl
-      rw [hz] at hih
-      rw [hl] at hlast
-      have hnat : ((n + 1 : ℕ) : ℝ) * δ = (n : ℝ) * δ + δ := by push_cast; ring
-      rw [hnat]
-      linarith [hg (Fin.last (n + 1)), hih, hlast]
-  linarith [key N f hnonneg hstep, hnonneg (Fin.last N)]
-
 theorem eventCount_mul_le_of_debit (H : ObservedHistory.{u}) {δ : ℝ}
     (vol : Fin (H.eventCount + 1) → ℝ) (hvol : ∀ i, 0 ≤ vol i)
     (hdebit : ∀ i : Fin H.eventCount, vol i.succ + δ ≤ vol i.castSucc) :
     (H.eventCount : ℝ) * δ ≤ vol 0 :=
-  mul_le_of_step vol δ hvol hdebit
-
+  DifferentialGeometry.Analysis.Estimates.mul_le_of_step vol δ hvol hdebit
 
 theorem mul_le_time_of_gap (H : ObservedHistory.{u}) {η : ℝ}
     (hgap : ∀ i : Fin H.eventCount, H.time i.castSucc + η ≤ H.time i.succ) :
@@ -106,7 +90,7 @@ theorem exists_extinct_finiteHistory_bounds (H : ObservedHistory.{u}) {δ B : �
     (hdebit : ∀ i : Fin H.eventCount, vol i.succ + δ ≤ vol i.castSucc) (hδ : 0 < δ)
     (hB0 : 0 ≤ B)
     (hb : ∀ t : Icc (0 : ℝ) H.horizon, Nonempty (H.stageAt t).Carrier → t.1 ≤ B) :
-    ∃ F : FiniteSurgeryHistory.{u},
+    ∃ F : Surgery.Topology.FiniteSurgeryHistory.{u},
       F.1 = H.restrict (H.stageTime (Fin.last H.eventCount)) ∧
       F.1.eventCount = H.eventCount ∧ F.1.horizon = H.time (Fin.last H.eventCount) ∧
       0 < F.1.horizon ∧ F.1.horizon ≤ B ∧
@@ -116,6 +100,6 @@ theorem exists_extinct_finiteHistory_bounds (H : ObservedHistory.{u}) {δ B : �
   exact ⟨F, hF, hcount, hhor, hpos, hhor.trans_le (H.time_last_le_of_nonemptySliceBounded hB0 hb),
     hempty, H.eventCount_mul_le_of_debit_div hvol hdebit hδ⟩
 
-end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

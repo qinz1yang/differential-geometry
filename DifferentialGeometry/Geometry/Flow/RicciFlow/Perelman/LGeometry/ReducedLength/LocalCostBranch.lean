@@ -1,31 +1,30 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.EndpointVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ConjugatePoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Uniqueness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ConjugatePoint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Uniqueness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.TerminalVariation
+public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Barrier
+public import DifferentialGeometry.Geometry.Comparison.Variation.CutLocus
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Filter Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -36,62 +35,23 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 section Barrier
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace Real X]
-
-theorem upper_deriv_eq
-    {f F G : X → Real} {x : X}
-    (hf : DifferentiableAt Real f x)
-    (hF : DifferentiableAt Real F x) (hG : DifferentiableAt Real G x)
-    (hFup : f ≤ᶠ[nhds x] F) (hGup : f ≤ᶠ[nhds x] G)
-    (hFx : F x = f x) (hGx : G x = f x) :
-    fderiv Real F x = fderiv Real G x := by
-  have hFmin : IsLocalMin (fun y ↦ F y - f y) x := by
-    change ∀ᶠ y in nhds x, F x - f x ≤ F y - f y
-    filter_upwards [hFup] with y hy
-    rw [hFx, sub_self]
-    exact sub_nonneg.mpr hy
-  have hGmin : IsLocalMin (fun y ↦ G y - f y) x := by
-    change ∀ᶠ y in nhds x, G x - f x ≤ G y - f y
-    filter_upwards [hGup] with y hy
-    rw [hGx, sub_self]
-    exact sub_nonneg.mpr hy
-  have hFzero := hFmin.fderiv_eq_zero
-  have hGzero := hGmin.fderiv_eq_zero
-  change fderiv Real (F - f) x = 0 at hFzero
-  change fderiv Real (G - f) x = 0 at hGzero
-  rw [fderiv_sub hF hf] at hFzero
-  rw [fderiv_sub hG hf] at hGzero
-  have hFzero' : fderiv Real F x - fderiv Real f x = 0 := by
-    exact hFzero
-  have hGzero' : fderiv Real G x - fderiv Real f x = 0 := by
-    exact hGzero
-  exact sub_eq_zero.mp hFzero' |>.trans (sub_eq_zero.mp hGzero').symm
-
-theorem not_diff_two_upper
-    {f F G : X → Real} {x : X}
-    (hF : DifferentiableAt Real F x) (hG : DifferentiableAt Real G x)
-    (hFup : f ≤ᶠ[nhds x] F) (hGup : f ≤ᶠ[nhds x] G)
-    (hFx : F x = f x) (hGx : G x = f x)
-    (hne : fderiv Real F x ≠ fderiv Real G x) :
-    ¬ DifferentiableAt Real f x := by
-  intro hf
-  exact hne (upper_deriv_eq hf hF hG hFup hGup hFx hGx)
 
 end Barrier
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lRayAct_smooth
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (b : Real)
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z) :
+    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
     ∃ U : Set E, IsOpen U ∧ Z ∈ U ∧
       ContDiffOn Real ∞
-        (fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S T x W) 0 b) U := by
+        (fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S D T x W) 0 b) U := by
   obtain ⟨J, hJopen, hJconn, h0J, hbJ, hchosen⟩ :=
     lRegularizedChosen_spec S T x Z hb
   obtain ⟨V, hVopen, hZV, K, hKopen, hKconn, h0K, hbK,
@@ -119,14 +79,14 @@ private theorem lRayAct_smooth
     rw [Metric.mem_ball] at hw ⊢
     change dist (z + bump.radial (W - z)) z < eps
     simpa only [dist_eq_norm, add_sub_cancel_left, sub_zero] using hw
-  have hVK : V ×ˢ K ⊆ lRegularizedJointDom S T x := by
+  have hVK : V ×ˢ K ⊆ lRegularizedJointDom S D T x := by
     intro q hq
-    change q.2 ∈ lRegularizedDomain S T x q.1
+    change q.2 ∈ lRegularizedDomain S D T x q.1
     exact ⟨fun s ↦ alpha (q.1, s), K, hKopen, hKconn, h0K, hq.2,
       hcurves q.1 hq.1⟩
   have hlag := (contDiffOn_lRegularizedLagrangian_lRegularizedCurve S hS T x).mono hVK
   let G : E → Real → Real := fun W u ↦
-    b * lRegularizedLagrangian S T (lRegularizedCurve S T x (phi W)) (rho (b * u))
+    b * lRegularizedLagrangian S T (lRegularizedCurve S D T x (phi W)) (rho (b * u))
   have hG : ContDiffOn Real ∞
       (fun q : E × Real ↦ G q.1 q.2) Set.univ := by
     intro q _hq
@@ -142,7 +102,7 @@ private theorem lRayAct_smooth
       ((hVopen.prod hKopen).mem_nhds hmem)).comp q hpair
     change ContDiffWithinAt Real ∞
       (fun r : E × Real ↦
-        b * lRegularizedLagrangian S T (lRegularizedCurve S T x (phi r.1)) (rho (b * r.2)))
+        b * lRegularizedLagrangian S T (lRegularizedCurve S D T x (phi r.1)) (rho (b * r.2)))
       Set.univ q
     exact (contDiffAt_const.mul hcomp).contDiffWithinAt
   let A : E → Real := fun W ↦ ∫ u in (0 : Real)..1, G W u
@@ -155,7 +115,7 @@ private theorem lRayAct_smooth
     change z ∈ Metric.ball z (eps / 2)
     simpa only [Metric.mem_ball, dist_self] using half_pos heps
   have hEq : Set.EqOn A
-      (fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S T x W) 0 b) U := by
+      (fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S D T x W) 0 b) U := by
     intro W hWU
     have hrad : bump.radial (W - z) = W - z := by
       apply bump.radial_eq_self
@@ -173,7 +133,7 @@ private theorem lRayAct_smooth
       exact ⟨ha0.le.trans (mul_nonneg hb0.le hu.1),
         (mul_le_of_le_one_right hb0.le hu.2).trans hbd.le⟩
     have hcongr : A W = ∫ u in (0 : Real)..1,
-        b * lRegularizedLagrangian S T (lRegularizedCurve S T x W) (b * u) := by
+        b * lRegularizedLagrangian S T (lRegularizedCurve S D T x W) (b * u) := by
       apply intervalIntegral.integral_congr
       intro u hu
       have hu' : u ∈ Set.Icc (0 : Real) 1 := by
@@ -185,28 +145,28 @@ private theorem lRayAct_smooth
       intervalIntegral.integral_const_mul] using
       (intervalIntegral.smul_integral_comp_mul_left
         (a := (0 : Real)) (b := (1 : Real))
-        (fun s : Real ↦ lRegularizedLagrangian S T (lRegularizedCurve S T x W) s) b)
+        (fun s : Real ↦ lRegularizedLagrangian S T (lRegularizedCurve S D T x W) s) b)
   refine ⟨U, hUopen, hZU, ?_⟩
   exact (hA.mono (Set.subset_univ U)).congr fun W hW ↦ (hEq hW).symm
 
 omit [SigmaCompactSpace M] in
 def lActBranch
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) (y : M) : Real :=
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) (y : M) : Real :=
   let hloc := lExp_localDiffeo S hS T x Z tau hdom hconj
   lRegularizedAction S T
-    (lRegularizedCurve S T x (hloc.localInverse y)) 0 (Real.sqrt tau)
+    (lRegularizedCurve S D T x (hloc.localInverse y)) 0 (Real.sqrt tau)
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lActBranch_smooth
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) :
-    ∃ U : Set M, IsOpen U ∧ lExp S T x Z tau ∈ U ∧
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) :
+    ∃ U : Set M, IsOpen U ∧ lExp S D T x Z tau ∈ U ∧
       ContMDiffOn I (modelWithCornersSelf Real Real) ∞
         (lActBranch S hS T x Z tau hdom hconj) U := by
   rcases (mem_lExpPosDom S T x Z tau).1 hdom with
@@ -219,16 +179,16 @@ theorem lActBranch_smooth
   have hUopen : IsOpen U :=
     hloc.contMDiffOn_localInverse.continuousOn.isOpen_inter_preimage
       hloc.localInverse_open_source hVopen
-  have hinv : hloc.localInverse (lExp S T x Z tau) = Z :=
+  have hinv : hloc.localInverse (lExp S D T x Z tau) = Z :=
     hloc.localInverse_left_inv hloc.localInverse_mem_target
-  have hyU : lExp S T x Z tau ∈ U := by
+  have hyU : lExp S D T x Z tau ∈ U := by
     refine ⟨hloc.localInverse_mem_source, ?_⟩
-    change hloc.localInverse (lExp S T x Z tau) ∈ V
+    change hloc.localInverse (lExp S D T x Z tau) ∈ V
     rw [hinv]
     exact hZV
   have hray : ContMDiffOn (modelWithCornersSelf Real E)
       (modelWithCornersSelf Real Real) ∞
-      (fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S T x W) 0
+      (fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S D T x W) 0
         (Real.sqrt tau)) V :=
     contMDiffOn_iff_contDiffOn.mpr hact
   have hinvMD := hloc.contMDiffOn_localInverse.mono
@@ -237,19 +197,19 @@ theorem lActBranch_smooth
     (fun y hy ↦ hy.2)
   refine ⟨U, hUopen, hyU, ?_⟩
   change ContMDiffOn I (modelWithCornersSelf Real Real) ∞
-    ((fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S T x W) 0
+    ((fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S D T x W) 0
       (Real.sqrt tau)) ∘ hloc.localInverse) U
   exact hcomp
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lActBranch_cont
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) :
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) :
     ContinuousAt (lActBranch S hS T x Z tau hdom hconj)
-      (lExp S T x Z tau) := by
+      (lExp S D T x Z tau) := by
   let hloc := lExp_localDiffeo S hS T x Z tau hdom hconj
   rcases (mem_lExpPosDom S T x Z tau).1 hdom with
     ⟨htau, _hTtau, hb⟩
@@ -257,51 +217,51 @@ theorem lActBranch_cont
     (Real.sqrt_pos.2 htau) hb
   have hact : ContinuousAt
       (fun W : E ↦
-        lRegularizedAction S T (lRegularizedCurve S T x W) 0 (Real.sqrt tau)) Z := by
+        lRegularizedAction S T (lRegularizedCurve S D T x W) 0 (Real.sqrt tau)) Z := by
     change ContinuousAt
       ((fun p : E × Real ↦
-        lRegularizedAction S T (lRegularizedCurve S T x p.1) 0 p.2) ∘
+        lRegularizedAction S T (lRegularizedCurve S D T x p.1) 0 p.2) ∘
           fun W : E ↦ (W, Real.sqrt tau)) Z
     exact ContinuousAt.comp (f := fun W : E ↦ (W, Real.sqrt tau))
       hactJoint (continuousAt_id.prodMk continuousAt_const)
   have hinv := hloc.contMDiffAt_localInverse.continuousAt
-  have hinvZ : hloc.localInverse (lExp S T x Z tau) = Z :=
+  have hinvZ : hloc.localInverse (lExp S D T x Z tau) = Z :=
     hloc.localInverse_left_inv hloc.localInverse_mem_target
   have hcomp := hact.comp_of_eq hinv hinvZ
   change ContinuousAt
-    ((fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S T x W) 0
-      (Real.sqrt tau)) ∘ hloc.localInverse) (lExp S T x Z tau)
+    ((fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S D T x W) 0
+      (Real.sqrt tau)) ∘ hloc.localInverse) (lExp S D T x Z tau)
   exact hcomp
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem lActBranch_hasMFD
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+theorem lActBranch_hasMFDerivAt
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) :
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) :
     HasMFDerivAt I (modelWithCornersSelf Real Real)
       (lActBranch S hS T x Z tau hdom hconj)
-      (lExp S T x Z tau)
+      (lExp S D T x Z tau)
       (LinearMap.toContinuousLinearMap
-        (metricFlatMap (I := I) (S.base.metric (T - tau))
-          (lExp S T x Z tau)
-          (lVelocity (I := I) (lRegularizedCurve S T x Z)
+        (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) (S.metric (T - tau))
+          (lExp S D T x Z tau)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z)
             (Real.sqrt tau)))) := by
   let hloc := lExp_localDiffeo S hS T x Z tau hdom hconj
-  let y : M := lExp S T x Z tau
+  let y : M := lExp S D T x Z tau
   let z : E := Z
   let rayAct : E → Real := fun W ↦
-    lRegularizedAction S T (lRegularizedCurve S T x W) 0 (Real.sqrt tau)
+    lRegularizedAction S T (lRegularizedCurve S D T x W) 0 (Real.sqrt tau)
   let alpha : TangentSpace I y →L[Real] Real :=
-    (S.base.metric (T - tau)).inner y
-      (lVelocity (I := I) (lRegularizedCurve S T x Z) (Real.sqrt tau))
+    (S.metric (T - tau)).inner y
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau))
   have hinvZ : hloc.localInverse y = z :=
     hloc.localInverse_left_inv hloc.localInverse_mem_target
   have hRay : HasFDerivAt rayAct
       (alpha.comp
         (mfderiv (modelWithCornersSelf Real E) I
-          (fun W : E ↦ lExp S T x W tau) z)) z := by
+          (fun W : E ↦ lExp S D T x W tau) z)) z := by
     simpa only [rayAct, alpha, y, z] using
       hasFDerivAt_lRegularizedAction_lRegularizedCurve S hS T x Z hdom
   have hRayM := hRay.hasMFDerivAt
@@ -309,35 +269,35 @@ theorem lActBranch_hasMFD
       (modelWithCornersSelf Real Real) rayAct (hloc.localInverse y)
       (alpha.comp
         (mfderiv (modelWithCornersSelf Real E) I
-          (fun W : E ↦ lExp S T x W tau) z)) := by
+          (fun W : E ↦ lExp S D T x W tau) z)) := by
     rw [hinvZ]
     exact hRayM
   have hInv : MDifferentiableAt I (modelWithCornersSelf Real E)
       hloc.localInverse y :=
     hloc.mdifferentiableAt_localInverse (by simp)
   have hdomE := hdom
-  change (show E from Z, tau) ∈ lExpPosDom S T x at hdomE
+  change (show E from Z, tau) ∈ lExpPosDom S D T x at hdomE
   have hExp : MDifferentiableAt (modelWithCornersSelf Real E) I
-      (fun W : E ↦ lExp S T x W tau) z := by
+      (fun W : E ↦ lExp S D T x W tau) z := by
     have hJoint := (lExp_smoothOn S hS T x (z, tau) (by
       exact hdomE)).contMDiffAt
       ((lExpPosDom_open S hS T x).mem_nhds hdomE)
     exact (hJoint.comp z (contMDiffAt_id.prodMk contMDiffAt_const)).mdifferentiableAt
       (by simp)
   have hcomp := hRayInv.comp y hInv.hasMFDerivAt
-  have hEq : ((fun W : E ↦ lExp S T x W tau) ∘ hloc.localInverse) =ᶠ[nhds y]
+  have hEq : ((fun W : E ↦ lExp S D T x W tau) ∘ hloc.localInverse) =ᶠ[nhds y]
       id := by
     exact Filter.eventuallyEq_of_mem
       (hloc.localInverse_open_source.mem_nhds hloc.localInverse_mem_source)
       (fun q hq ↦ hloc.localInverse_right_inv hq)
   have hExpInv : MDifferentiableAt (modelWithCornersSelf Real E) I
-      (fun W : E ↦ lExp S T x W tau) (hloc.localInverse y) := by
+      (fun W : E ↦ lExp S D T x W tau) (hloc.localInverse y) := by
     rw [hinvZ]
     exact hExp
   have hchain := mfderiv_comp y hExpInv hInv
   have hcancel :
       (mfderiv (modelWithCornersSelf Real E) I
-        (fun W : E ↦ lExp S T x W tau) z).comp
+        (fun W : E ↦ lExp S D T x W tau) z).comp
           (mfderiv I (modelWithCornersSelf Real E) hloc.localInverse y) =
         ContinuousLinearMap.id Real (TangentSpace I y) := by
     have hd := hEq.mfderiv_eq (I := I) (I' := I)
@@ -347,7 +307,7 @@ theorem lActBranch_hasMFD
   have hderiv :
       (alpha.comp
         (mfderiv (modelWithCornersSelf Real E) I
-          (fun W : E ↦ lExp S T x W tau) z)).comp
+          (fun W : E ↦ lExp S D T x W tau) z)).comp
         (mfderiv I (modelWithCornersSelf Real E)
           hloc.localInverse y) = alpha := by
     ext Y
@@ -355,14 +315,14 @@ theorem lActBranch_hasMFD
       (fun L : TangentSpace I y →L[Real] TangentSpace I y ↦ L Y) hcancel
     change alpha
         (mfderiv (modelWithCornersSelf Real E) I
-          (fun W : E ↦ lExp S T x W tau) z
+          (fun W : E ↦ lExp S D T x W tau) z
           (mfderiv I (modelWithCornersSelf Real E)
             hloc.localInverse y Y)) = alpha Y
     exact congrArg alpha hright
   have hcomp' := hcomp.congr_mfderiv hderiv
   have halpha : alpha = LinearMap.toContinuousLinearMap
-      (metricFlatMap (I := I) (S.base.metric (T - tau)) y
-        (lVelocity (I := I) (lRegularizedCurve S T x Z) (Real.sqrt tau))) := by
+      (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) (S.metric (T - tau)) y
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) (Real.sqrt tau))) := by
     ext V
     rfl
   exact hcomp'.congr_mfderiv halpha
@@ -370,32 +330,32 @@ theorem lActBranch_hasMFD
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lActBranch_mfd_at
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) (y : M)
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) (y : M)
     (hy : y ∈ (lExp_localDiffeo S hS T x Z tau hdom hconj).localInverse.source)
     (hyDom : ((lExp_localDiffeo S hS T x Z tau hdom hconj).localInverse y,
-      tau) ∈ lExpPosDom S T x) :
+      tau) ∈ lExpPosDom S D T x) :
     HasMFDerivAt I (modelWithCornersSelf Real Real)
       (lActBranch S hS T x Z tau hdom hconj) y
       (LinearMap.toContinuousLinearMap
-        (metricFlatMap (I := I) (S.base.metric (T - tau)) y
-          (lVelocity (I := I)
-            (lRegularizedCurve S T x
+        (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) (S.metric (T - tau)) y
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
+            (lRegularizedCurve S D T x
               ((lExp_localDiffeo S hS T x Z tau hdom hconj).localInverse y))
             (Real.sqrt tau)))) := by
   let hloc := lExp_localDiffeo S hS T x Z tau hdom hconj
   let W : E := hloc.localInverse y
   let rayAct : E → Real := fun Q ↦
-    lRegularizedAction S T (lRegularizedCurve S T x Q) 0 (Real.sqrt tau)
-  let alpha : TangentSpace I (lExp S T x W tau) →L[Real] Real :=
-    (S.base.metric (T - tau)).inner (lExp S T x W tau)
-      (lVelocity (I := I) (lRegularizedCurve S T x W) (Real.sqrt tau))
-  have hright : lExp S T x W tau = y := hloc.localInverse_right_inv hy
+    lRegularizedAction S T (lRegularizedCurve S D T x Q) 0 (Real.sqrt tau)
+  let alpha : TangentSpace I (lExp S D T x W tau) →L[Real] Real :=
+    (S.metric (T - tau)).inner (lExp S D T x W tau)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x W) (Real.sqrt tau))
+  have hright : lExp S D T x W tau = y := hloc.localInverse_right_inv hy
   have hRay : HasFDerivAt rayAct
       (alpha.comp (mfderiv (modelWithCornersSelf Real E) I
-        (fun Q : E ↦ lExp S T x Q tau) W)) W := by
+        (fun Q : E ↦ lExp S D T x Q tau) W)) W := by
     simpa only [rayAct, alpha, W] using
       hasFDerivAt_lRegularizedAction_lRegularizedCurve S hS T x W hyDom
   have hInv : MDifferentiableAt I (modelWithCornersSelf Real E)
@@ -403,13 +363,13 @@ private theorem lActBranch_mfd_at
     (hloc.contMDiffOn_localInverse y hy).contMDiffAt
       (hloc.localInverse_open_source.mem_nhds hy) |>.mdifferentiableAt (by simp)
   have hExp : MDifferentiableAt (modelWithCornersSelf Real E) I
-      (fun Q : E ↦ lExp S T x Q tau) W := by
+      (fun Q : E ↦ lExp S D T x Q tau) W := by
     have hJoint := (lExp_smoothOn S hS T x (W, tau) hyDom).contMDiffAt
       ((lExpPosDom_open S hS T x).mem_nhds hyDom)
     exact (hJoint.comp W (contMDiffAt_id.prodMk contMDiffAt_const)).mdifferentiableAt
       (by simp)
   have hcomp := hRay.hasMFDerivAt.comp y hInv.hasMFDerivAt
-  have hEq : ((fun Q : E ↦ lExp S T x Q tau) ∘ hloc.localInverse) =ᶠ[nhds y]
+  have hEq : ((fun Q : E ↦ lExp S D T x Q tau) ∘ hloc.localInverse) =ᶠ[nhds y]
       id := by
     exact Filter.eventuallyEq_of_mem
       (hloc.localInverse_open_source.mem_nhds hy)
@@ -417,27 +377,27 @@ private theorem lActBranch_mfd_at
   have hchain := mfderiv_comp y hExp hInv
   have hcancel :
       (mfderiv (modelWithCornersSelf Real E) I
-        (fun Q : E ↦ lExp S T x Q tau) W).comp
+        (fun Q : E ↦ lExp S D T x Q tau) W).comp
           (mfderiv I (modelWithCornersSelf Real E) hloc.localInverse y) =
         ContinuousLinearMap.id Real (TangentSpace I y) := by
     have hd := hEq.mfderiv_eq (I := I) (I' := I)
     have hc := hchain.symm.trans hd
     change (mfderiv (modelWithCornersSelf Real E) I
-      (fun Q : E ↦ lExp S T x Q tau) W).comp
+      (fun Q : E ↦ lExp S D T x Q tau) W).comp
         (mfderiv I (modelWithCornersSelf Real E) hloc.localInverse y) =
       mfderiv I I id y at hc
     rw [mfderiv_id] at hc
     exact hc
   have hderiv :
       (alpha.comp (mfderiv (modelWithCornersSelf Real E) I
-        (fun Q : E ↦ lExp S T x Q tau) W)).comp
+        (fun Q : E ↦ lExp S D T x Q tau) W)).comp
           (mfderiv I (modelWithCornersSelf Real E) hloc.localInverse y) = alpha := by
     ext V
     have hc := congrArg (fun L : TangentSpace I y →L[Real] TangentSpace I y ↦ L V)
       hcancel
     change alpha
       (mfderiv (modelWithCornersSelf Real E) I
-        (fun Q : E ↦ lExp S T x Q tau) W
+        (fun Q : E ↦ lExp S D T x Q tau) W
         (mfderiv I (modelWithCornersSelf Real E) hloc.localInverse y V)) =
       alpha V
     exact congrArg alpha hc
@@ -449,33 +409,33 @@ private theorem lActBranch_mfd_at
     exact hout
   apply hout'.congr_mfderiv
   ext V
-  change (S.base.metric (T - tau)).inner (lExp S T x W tau)
-      (lVelocity (I := I) (lRegularizedCurve S T x W) (Real.sqrt tau)) V =
-    (S.base.metric (T - tau)).inner y
-      (lVelocity (I := I) (lRegularizedCurve S T x W) (Real.sqrt tau)) V
+  change (S.metric (T - tau)).inner (lExp S D T x W tau)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x W) (Real.sqrt tau)) V =
+    (S.metric (T - tau)).inner y
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x W) (Real.sqrt tau)) V
   rw [hright]
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lActBranch_grad_on
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) :
-    ∃ U : Set M, IsOpen U ∧ lExp S T x Z tau ∈ U ∧
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) :
+    ∃ U : Set M, IsOpen U ∧ lExp S D T x Z tau ∈ U ∧
       ContMDiffOn I (modelWithCornersSelf Real Real) ∞
         (lActBranch S hS T x Z tau hdom hconj) U ∧
       ∀ y ∈ U,
-        gradientFun (I := I) (S.base.metric (T - tau))
+        gradientFun (I := I) (S.metric (T - tau))
             (lActBranch S hS T x Z tau hdom hconj) y =
-          lVelocity (I := I)
-            (lRegularizedCurve S T x
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
+            (lRegularizedCurve S D T x
               ((lExp_localDiffeo S hS T x Z tau hdom hconj).localInverse y))
             (Real.sqrt tau) := by
   obtain ⟨U₀, hU₀open, hyU₀, hsmooth⟩ :=
     lActBranch_smooth S hS T x Z tau hdom hconj
   let hloc := lExp_localDiffeo S hS T x Z tau hdom hconj
-  let P : Set E := {W : E | (W, tau) ∈ lExpPosDom S T x}
+  let P : Set E := {W : E | (W, tau) ∈ lExpPosDom S D T x}
   have hPopen : IsOpen P := by
     exact (lExpPosDom_open S hS T x).preimage
       (continuous_id.prodMk continuous_const)
@@ -486,11 +446,11 @@ private theorem lActBranch_grad_on
   let U : Set M := U₀ ∩
     (hloc.localInverse.source ∩ hloc.localInverse ⁻¹' P)
   have hUopen : IsOpen U := hU₀open.inter hpreOpen
-  have hinv : hloc.localInverse (lExp S T x Z tau) = Z :=
+  have hinv : hloc.localInverse (lExp S D T x Z tau) = Z :=
     hloc.localInverse_left_inv hloc.localInverse_mem_target
-  have hyU : lExp S T x Z tau ∈ U := by
+  have hyU : lExp S D T x Z tau ∈ U := by
     refine ⟨hyU₀, hloc.localInverse_mem_source, ?_⟩
-    change hloc.localInverse (lExp S T x Z tau) ∈ P
+    change hloc.localInverse (lExp S D T x Z tau) ∈ P
     rw [hinv]
     exact hdom
   refine ⟨U, hUopen, hyU, hsmooth.mono Set.inter_subset_left, ?_⟩
@@ -509,57 +469,57 @@ private theorem lActBranch_grad_on
       (lActBranch S hS T x Z tau hdom hconj y)) hd
   have hcast :
       (LinearMap.toContinuousLinearMap
-        (metricFlatMap (I := I) (S.base.metric (T - tau)) y
-          (lVelocity (I := I)
-            (lRegularizedCurve S T x (hloc.localInverse y)) (Real.sqrt tau)))) V =
+        (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) (S.metric (T - tau)) y
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
+            (lRegularizedCurve S D T x (hloc.localInverse y)) (Real.sqrt tau)))) V =
         (NormedSpace.fromTangentSpace (𝕜 := Real)
           (lActBranch S hS T x Z tau hdom hconj y)).symm
-            (metricFlatEquiv (I := I) (S.base.metric (T - tau)) y
-              (lVelocity (I := I)
-                (lRegularizedCurve S T x (hloc.localInverse y)) (Real.sqrt tau)) V) := by
+            (metricFlatEquiv (I := I) (S.metric (T - tau)) y
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
+                (lRegularizedCurve S D T x (hloc.localInverse y)) (Real.sqrt tau)) V) := by
     rfl
   calc
     _ = (NormedSpace.fromTangentSpace (𝕜 := Real)
         (lActBranch S hS T x Z tau hdom hconj y))
           ((LinearMap.toContinuousLinearMap
-            (metricFlatMap (I := I) (S.base.metric (T - tau)) y
-              (lVelocity (I := I)
-                (lRegularizedCurve S T x (hloc.localInverse y)) (Real.sqrt tau)))) V) := hd'
+            (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) (S.metric (T - tau)) y
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
+                (lRegularizedCurve S D T x (hloc.localInverse y)) (Real.sqrt tau)))) V) := hd'
     _ = (NormedSpace.fromTangentSpace (𝕜 := Real)
         (lActBranch S hS T x Z tau hdom hconj y))
           ((NormedSpace.fromTangentSpace (𝕜 := Real)
             (lActBranch S hS T x Z tau hdom hconj y)).symm
-              (metricFlatEquiv (I := I) (S.base.metric (T - tau)) y
-                (lVelocity (I := I)
-                  (lRegularizedCurve S T x (hloc.localInverse y)) (Real.sqrt tau)) V)) :=
+              (metricFlatEquiv (I := I) (S.metric (T - tau)) y
+                (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
+                  (lRegularizedCurve S D T x (hloc.localInverse y)) (Real.sqrt tau)) V)) :=
       congrArg (NormedSpace.fromTangentSpace (𝕜 := Real)
         (lActBranch S hS T x Z tau hdom hconj y)) hcast
     _ = _ := ContinuousLinearEquiv.apply_symm_apply _ _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem lEndVelocity_cov
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) (Y : TangentSpace I
-      (lExp S T x Z tau)) :
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) (Y : TangentSpace I
+      (lExp S D T x Z tau)) :
     let hloc := lExp_localDiffeo S hS T x Z tau hdom hconj
     let W := mfderiv I (modelWithCornersSelf Real E) hloc.localInverse
-      (lExp S T x Z tau) Y
-    (LeviCivita (I := I) (S.base.metric (T - tau))).toFun
-        (fun y ↦ gradientFun (I := I) (S.base.metric (T - tau))
+      (lExp S D T x Z tau) Y
+    (leviCivitaConnection (I := I) (S.metric (T - tau))).toFun
+        (fun y ↦ gradientFun (I := I) (S.metric (T - tau))
           (lActBranch S hS T x Z tau hdom hconj) y)
-        (lExp S T x Z tau) Y =
-      covDerivAlong (I := I) (S.base.metric (T - tau))
-        (lRegularizedCurve S T x Z) (lRegularizedJacobiField S T x Z W)
+        (lExp S D T x Z tau) Y =
+      covDerivAlong (I := I) (S.metric (T - tau))
+        (lRegularizedCurve S D T x Z) (lRegularizedJacobiField S D T x Z W)
         (Real.sqrt tau) := by
   dsimp only
   let b : Real := Real.sqrt tau
-  let y : M := lExp S T x Z tau
-  let g := S.base.metric (T - tau)
+  let y : M := lExp S D T x Z tau
+  let g := S.metric (T - tau)
   let hloc := lExp_localDiffeo S hS T x Z tau hdom hconj
   let W : E := mfderiv I (modelWithCornersSelf Real E)
     hloc.localInverse y Y
@@ -593,7 +553,7 @@ private theorem lEndVelocity_cov
     rw [hinvZ]
     exact hZV
   obtain ⟨eta, heta, hetaU, heta0, hetaVelocity⟩ :=
-    exists_smooth_curve y Y U hUopen hyU
+    DifferentialGeometry.Geometry.Comparison.Variation.Curve.exists_smooth_curve y Y U hUopen hyU
   let zeta : Real → E := fun s ↦ hloc.localInverse (eta s)
   have hzeta : ContMDiff (modelWithCornersSelf Real Real)
       (modelWithCornersSelf Real E) ∞ zeta := by
@@ -657,7 +617,7 @@ private theorem lEndVelocity_cov
   have hrho0 : rho 0 = 0 := hrho_id h0ad
   have hrhob : rho b = b := hrho_id hbad
   have hcanon : ∀ s : Real, Set.EqOn
-      (lRegularizedCurve S T x (zeta s))
+      (lRegularizedCurve S D T x (zeta s))
       (fun t : Real ↦ alpha (zeta s, t)) K := by
     intro s
     exact lRegularizedCurve_eqOn S hS T hKopen hKconn h0K
@@ -668,12 +628,12 @@ private theorem lEndVelocity_cov
     change alpha (zeta s, rho b) = eta s
     rw [hrhob]
     calc
-      alpha (zeta s, b) = lRegularizedCurve S T x (zeta s) b :=
+      alpha (zeta s, b) = lRegularizedCurve S D T x (zeta s) b :=
         (hcanon s hbK).symm
       _ = eta s := by
         simpa only [lExp, Real.sq_sqrt htau.le, zeta, b] using hright
   let Vterm : ∀ s, TangentSpace I (eta s) := fun s ↦
-    lVelocity (I := I) (lRegularizedCurve S T x (zeta s)) b
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x (zeta s)) b
   have hgradEv :
       (fun s ↦ gradientFun (I := I) g
         (lActBranch S hS T x Z tau hdom hconj) (eta s)) =ᶠ[nhds 0]
@@ -681,15 +641,15 @@ private theorem lEndVelocity_cov
     exact Filter.Eventually.of_forall fun s ↦ by
       change (show E from gradientFun (I := I) g
         (lActBranch S hS T x Z tau hdom hconj) (eta s)) =
-        (show E from lVelocity (I := I)
-          (lRegularizedCurve S T x (zeta s)) b)
+        (show E from DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
+          (lRegularizedCurve S D T x (zeta s)) b)
       have hs := hgrad (eta s) (hetaU s).1
       change (show E from gradientFun (I := I) g
         (lActBranch S hS T x Z tau hdom hconj) (eta s)) =
-        (show E from lVelocity (I := I)
-          (lRegularizedCurve S T x (hloc.localInverse (eta s))) (Real.sqrt tau)) at hs
+        (show E from DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
+          (lRegularizedCurve S D T x (hloc.localInverse (eta s))) (Real.sqrt tau)) at hs
       simpa only [zeta, b] using hs
-  have hcovGrad := covDerivAlong_congr_of_eventuallyEq
+  have hcovGrad := ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq
     (I := I) g eta hgradEv
   obtain ⟨f₀, hf₀, hf₀eq⟩ :=
     DifferentialGeometry.exists_smooth_germ (I := I) hU₀open hyU₀ hsmooth
@@ -736,7 +696,7 @@ private theorem lEndVelocity_cov
       rfl
     exact congrArg
       (fun L : TangentSpace I q →ₗ[Real] Real ↦
-        TotalSpace.mk' E q (metricSharp (I := I) g q L)) hmv
+        TotalSpace.mk' E q (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g q L)) hmv
   have hgradAt : MDifferentiableAt I
       (I.prod (modelWithCornersSelf Real E))
       (fun q ↦ TotalSpace.mk' E q
@@ -745,7 +705,7 @@ private theorem lEndVelocity_cov
     have hs := gradientFun_smooth (I := I) g hf₀
     have hsAt := hs.contMDiffAt.congr_of_eventuallyEq hgradEq.symm
     exact hsAt.mdifferentiableAt (by simp)
-  have hchain := covDerivAlong_restrict_eq_leviCivita
+  have hchain := DifferentialGeometry.Geometry.Comparison.Variation.Covariant.covDerivAlong_restrict_eq_leviCivita
     (I := I) g eta
       (fun q ↦ gradientFun (I := I) g
         (lActBranch S hS T x Z tau hdom hconj) q) 0 heta
@@ -754,21 +714,21 @@ private theorem lEndVelocity_cov
       covDerivAlong (I := I) g eta
           (fun s ↦ gradientFun (I := I) g
             (lActBranch S hS T x Z tau hdom hconj) (eta s)) 0 =
-        (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun
           (fun q ↦ gradientFun (I := I) g
             (lActBranch S hS T x Z tau hdom hconj) q) y Y := by
     rw [heta0] at hchain
     exact hchain.trans (congrArg
       (fun Q : TangentSpace I y ↦
-        (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun
           (fun q ↦ gradientFun (I := I) g
             (lActBranch S hS T x Z tau hdom hconj) q) y Q) hetaVelocity)
-  have hcomm := commute_ds_dt_intrinsic (I := I) g F hF b
+  have hcomm := DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.commute_ds_dt_intrinsic (I := I) g F hF b
   have hbase : (fun t : Real ↦ F 0 t) =ᶠ[nhds b]
-      lRegularizedCurve S T x Z := by
+      lRegularizedCurve S D T x Z := by
     filter_upwards [isOpen_Ioo.mem_nhds
       ⟨ha0.trans hb0, hbd⟩] with t ht
-    change alpha (zeta 0, rho t) = lRegularizedCurve S T x Z t
+    change alpha (zeta 0, rho t) = lRegularizedCurve S D T x Z t
     have hrt : rho t = t := hrho_id ⟨ht.1.le, ht.2.le⟩
     have htK : t ∈ K := by simpa only [hrt] using hrhoK t
     rw [hrt]
@@ -777,14 +737,14 @@ private theorem lEndVelocity_cov
   have hfield : (fun t : Real ↦
       mfderiv (modelWithCornersSelf Real Real) I (fun s ↦ F s t) 0
         (1 : Real)) =ᶠ[nhds b]
-      lRegularizedJacobiField S T x Z W := by
+      lRegularizedJacobiField S D T x Z W := by
     filter_upwards [isOpen_Ioo.mem_nhds
       ⟨ha0.trans hb0, hbd⟩] with t ht
     have hrt : rho t = t := hrho_id ⟨ht.1.le, ht.2.le⟩
     have htK : t ∈ K := by simpa only [hrt] using hrhoK t
     let z₀ : E := Z
     have hparamEq : (fun Q : E ↦ alpha (Q, t)) =ᶠ[nhds z₀]
-        (fun Q : E ↦ lRegularizedCurve S T x Q t) := by
+        (fun Q : E ↦ lRegularizedCurve S D T x Q t) := by
       filter_upwards [hVopen.mem_nhds (by simpa only [z₀] using hZVE)] with Q hQ
       exact (lRegularizedCurve_eqOn S hS T hKopen hKconn h0K
         (hcurves Q hQ) htK).symm
@@ -818,75 +778,75 @@ private theorem lEndVelocity_cov
         (hparamEq.mfderiv_eq
           (I := modelWithCornersSelf Real E) (I' := I))
   have hcomm' : covDerivAlong (I := I) g eta Vterm 0 =
-      covDerivAlong (I := I) g (lRegularizedCurve S T x Z)
-        (lRegularizedJacobiField S T x Z W) b := by
+      covDerivAlong (I := I) g (lRegularizedCurve S D T x Z)
+        (lRegularizedJacobiField S D T x Z W) b := by
     have hendVelocity : (fun s : Real ↦
-        lVelocity (I := I) (fun t ↦ F s t) b) = Vterm := by
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun t ↦ F s t) b) = Vterm := by
       funext s
       have heq : (fun t ↦ F s t) =ᶠ[nhds b]
-          lRegularizedCurve S T x (zeta s) := by
+          lRegularizedCurve S D T x (zeta s) := by
         filter_upwards [isOpen_Ioo.mem_nhds
           ⟨ha0.trans hb0, hbd⟩] with t ht
-        change alpha (zeta s, rho t) = lRegularizedCurve S T x (zeta s) t
+        change alpha (zeta s, rho t) = lRegularizedCurve S D T x (zeta s) t
         have hrt : rho t = t := hrho_id ⟨ht.1.le, ht.2.le⟩
         have htK : t ∈ K := by simpa only [hrt] using hrhoK t
         rw [hrt]
         exact (hcanon s htK).symm
-      unfold lVelocity
+      unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
       exact congrArg (fun L ↦ L (1 : Real))
         (heq.mfderiv_eq (I := modelWithCornersSelf Real Real) (I' := I))
     change covDerivAlong (I := I) g (fun s ↦ F s b)
-        (fun s ↦ lVelocity (I := I) (fun t ↦ F s t) b) 0 = _ at hcomm
+        (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun t ↦ F s t) b) 0 = _ at hcomm
     rw [hend, hendVelocity] at hcomm
-    have hc := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+    have hc := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
       (I := I) g _ _ hbase hfield
     exact hcomm.trans (by simpa using hc)
   exact hchain'.symm.trans (hcovGrad.trans hcomm')
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lActBranch_hess
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau)
-    (Y V : TangentSpace I (lExp S T x Z tau)) :
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau)
+    (Y V : TangentSpace I (lExp S D T x Z tau)) :
     let hloc := lExp_localDiffeo S hS T x Z tau hdom hconj
     let W := mfderiv I (modelWithCornersSelf Real E) hloc.localInverse
-      (lExp S T x Z tau) Y
-    hessFun (I := I) (S.base.metric (T - tau))
+      (lExp S D T x Z tau) Y
+    hessFun (I := I) (S.metric (T - tau))
         (lActBranch S hS T x Z tau hdom hconj)
-        (lExp S T x Z tau) Y V =
-      (S.base.metric (T - tau)).inner (lExp S T x Z tau)
-        (covDerivAlong (I := I) (S.base.metric (T - tau))
-          (lRegularizedCurve S T x Z) (lRegularizedJacobiField S T x Z W)
+        (lExp S D T x Z tau) Y V =
+      (S.metric (T - tau)).inner (lExp S D T x Z tau)
+        (covDerivAlong (I := I) (S.metric (T - tau))
+          (lRegularizedCurve S D T x Z) (lRegularizedJacobiField S D T x Z W)
           (Real.sqrt tau)) V := by
   dsimp only
   obtain ⟨U, hUopen, hyU, hsmooth, _hgrad⟩ :=
     lActBranch_grad_on S hS T x Z tau hdom hconj
   have hhess := hessFun_eq_cov_local (I := I)
-    (S.base.metric (T - tau)) hUopen hsmooth hyU Y V
+    (S.metric (T - tau)) hUopen hsmooth hyU Y V
   have hcov := lEndVelocity_cov S hS T x Z tau hdom hconj Y
   simp only [gradient_eq_gradFun] at hcov
   exact hhess.trans (congrArg
-    (fun Q : TangentSpace I (lExp S T x Z tau) ↦
-      (S.base.metric (T - tau)).inner (lExp S T x Z tau) Q V) hcov)
+    (fun Q : TangentSpace I (lExp S D T x Z tau) ↦
+      (S.metric (T - tau)).inner (lExp S D T x Z tau) Q V) hcov)
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lActBranch_upper
     [CompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) :
-    (fun y ↦ lCost S T x y tau) ≤ᶠ[nhds (lExp S T x Z tau)]
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) :
+    (fun y ↦ lCost S T x y tau) ≤ᶠ[nhds (lExp S D T x Z tau)]
       lActBranch S hS T x Z tau hdom hconj := by
   let hloc := lExp_localDiffeo S hS T x Z tau hdom hconj
-  let z : M := lExp S T x Z tau
-  let U : Set E := {W : E | (W, tau) ∈ lExpPosDom S T x}
+  let z : M := lExp S D T x Z tau
+  let U : Set E := {W : E | (W, tau) ∈ lExpPosDom S D T x}
   have hUopen : IsOpen U := by
     have hpair : Continuous (fun W : E ↦ (W, tau)) :=
       continuous_id.prodMk continuous_const
@@ -902,23 +862,23 @@ theorem lActBranch_upper
     exact hUopen.mem_nhds hZU
   filter_upwards [hsrc, hpre] with y hySource hyU
   let W : E := hloc.localInverse y
-  have hWpos : (W, tau) ∈ lExpPosDom S T x := hyU
+  have hWpos : (W, tau) ∈ lExpPosDom S D T x := hyU
   rcases (mem_lExpPosDom S T x W tau).1 hWpos with
     ⟨htau, _hTtau, hWdom⟩
-  have hright : lExp S T x W tau = y :=
+  have hright : lExp S D T x W tau = y :=
     hloc.localInverse_right_inv hySource
-  have hleft : hloc.localInverse (lExp S T x W tau) = W := by
+  have hleft : hloc.localInverse (lExp S D T x W tau) = W := by
     apply hloc.localInverse_left_inv
     exact hloc.localInverse.map_source hySource
   have hle := lCost_le_ray (I := I) S hS T x W (Real.sqrt tau)
     (Real.sqrt_pos.2 htau) hWdom
-  have hle' : lCost S T x (lExp S T x W tau) tau ≤
-      lRegularizedAction S T (lRegularizedCurve S T x W) 0 (Real.sqrt tau) := by
+  have hle' : lCost S T x (lExp S D T x W tau) tau ≤
+      lRegularizedAction S T (lRegularizedCurve S D T x W) 0 (Real.sqrt tau) := by
     simpa only [lExp, Real.sq_sqrt htau.le] using hle
   rw [← hright]
-  change lCost S T x (lExp S T x W tau) tau ≤
+  change lCost S T x (lExp S D T x W tau) tau ≤
     lRegularizedAction S T
-      (lRegularizedCurve S T x (hloc.localInverse (lExp S T x W tau)))
+      (lRegularizedCurve S D T x (hloc.localInverse (lExp S D T x W tau)))
       0 (Real.sqrt tau)
   rw [hleft]
   exact hle'
@@ -926,21 +886,21 @@ theorem lActBranch_upper
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_branch_deriv
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hdom : (Z, tau) ∈ lExpPosDom S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) :
-    ∃ U : Set M, IsOpen U ∧ lExp S T x Z tau ∈ U ∧
+    (hdom : (Z, tau) ∈ lExpPosDom S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) :
+    ∃ U : Set M, IsOpen U ∧ lExp S D T x Z tau ∈ U ∧
       ∀ (eta : Real → M),
         ContMDiff (modelWithCornersSelf Real Real) I (8 : Nat) eta →
         (∀ u : Real, eta u ∈ U) →
-        eta 0 = lExp S T x Z tau →
+        eta 0 = lExp S D T x Z tau →
         HasDerivAt
           (fun u : Real ↦
             lActBranch S hS T x Z tau hdom hconj (eta u))
-          ((S.base.metric (T - tau)).inner (lExp S T x Z tau)
-            (lVelocity (I := I) eta 0)
-            (lVelocity (I := I) (lRegularizedCurve S T x Z)
+          ((S.metric (T - tau)).inner (lExp S D T x Z tau)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta 0)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z)
               (Real.sqrt tau))) 0 := by
   let b : Real := Real.sqrt tau
   rcases (mem_lExpPosDom S T x Z tau).1 hdom with
@@ -960,11 +920,11 @@ theorem exists_branch_deriv
   have hUopen : IsOpen U := by
     exact hloc.contMDiffOn_localInverse.continuousOn.isOpen_inter_preimage
       hloc.localInverse_open_source hVopen
-  have hinvZ : hloc.localInverse (lExp S T x Z tau) = Z :=
+  have hinvZ : hloc.localInverse (lExp S D T x Z tau) = Z :=
     hloc.localInverse_left_inv hloc.localInverse_mem_target
-  have hyU : lExp S T x Z tau ∈ U := by
+  have hyU : lExp S D T x Z tau ∈ U := by
     refine ⟨hloc.localInverse_mem_source, ?_⟩
-    change hloc.localInverse (lExp S T x Z tau) ∈ V
+    change hloc.localInverse (lExp S D T x Z tau) ∈ V
     rw [hinvZ]
     exact hZV
   refine ⟨U, hUopen, hyU, ?_⟩
@@ -1026,7 +986,7 @@ theorem exists_branch_deriv
     by
       simpa only [b, Set.uIcc_of_le hb0.le] using
         hKconn.ordConnected.uIcc_subset h0K hbK
-  have hcenter : IsLRegularizedCurveOn S T (f 0)
+  have hcenter : IsLRegularizedCurveOn S D T (f 0)
       (Set.uIcc (0 : Real) b) x Z := by
     refine ⟨hf0 0, ?_, ?_⟩
     · have heq : (f 0) =ᶠ[nhds (0 : Real)]
@@ -1036,7 +996,7 @@ theorem exists_branch_deriv
         rw [hzeta0]
         simpa only [id_eq] using congrArg (fun r ↦ alpha (Z, r))
           (hrho_id ⟨hs.1.le, hs.2.le⟩)
-      unfold lVelocity
+      unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
       rw [heq.mfderiv_eq (I := modelWithCornersSelf Real Real) (I' := I)]
       exact (hcurves Z hZV).2.1
     · intro s hs
@@ -1054,15 +1014,15 @@ theorem exists_branch_deriv
       exact lRegularizedData_congr S T s heq
         ((hcurves Z hZV).2.2 s (hseg hsI))
   have hcanon : ∀ u : Real, Set.EqOn
-      (lRegularizedCurve S T x (zeta u))
+      (lRegularizedCurve S D T x (zeta u))
       (fun s : Real ↦ alpha (zeta u, s)) K := by
     intro u
     exact lRegularizedCurve_eqOn S hS T hKopen hKconn h0K
       (hcurves (zeta u) (hzetaV u))
   have hfu : ∀ u : Real, Set.EqOn (f u)
-      (lRegularizedCurve S T x (zeta u)) (Set.Icc (0 : Real) b) := by
+      (lRegularizedCurve S D T x (zeta u)) (Set.Icc (0 : Real) b) := by
     intro u s hs
-    change alpha (zeta u, rho s) = lRegularizedCurve S T x (zeta u) s
+    change alpha (zeta u, rho s) = lRegularizedCurve S D T x (zeta u) s
     have hrhos : rho s = s := by
       simpa only [id_eq] using
         hrho_id ⟨(ha0.trans_le hs.1).le, hs.2.trans hbd.le⟩
@@ -1073,7 +1033,7 @@ theorem exists_branch_deriv
         lActBranch S hS T x Z tau hdom hconj (eta u) := by
     funext u
     have heq := lRegularizedAction_congr (I := I) S T (f u)
-      (lRegularizedCurve S T x (zeta u)) 0 b (by
+      (lRegularizedCurve S D T x (zeta u)) 0 b (by
         intro s hs
         apply hfu u
         simpa only [Set.uIcc_of_le hb0.le] using
@@ -1085,16 +1045,16 @@ theorem exists_branch_deriv
     change alpha (zeta u, rho b) = eta u
     rw [hrhob]
     calc
-      alpha (zeta u, b) = lRegularizedCurve S T x (zeta u) b :=
+      alpha (zeta u, b) = lRegularizedCurve S D T x (zeta u) b :=
         (hcanon u (by simpa only [b] using hbK)).symm
       _ = eta u := by
         simpa only [lExp, Real.sq_sqrt htau.le, zeta, b] using hright
-  have hcentVelocity : lVelocity (I := I) (f 0) b =
-      lVelocity (I := I) (lRegularizedCurve S T x Z) b := by
-    have heq : (f 0) =ᶠ[nhds b] lRegularizedCurve S T x Z := by
+  have hcentVelocity : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f 0) b =
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b := by
+    have heq : (f 0) =ᶠ[nhds b] lRegularizedCurve S D T x Z := by
       filter_upwards [isOpen_Ioo.mem_nhds
         ⟨ha0.trans hb0, hbd⟩] with s hs
-      change alpha (zeta 0, rho s) = lRegularizedCurve S T x Z s
+      change alpha (zeta 0, rho s) = lRegularizedCurve S D T x Z s
       have hrhos : rho s = s := by
         simpa only [id_eq] using hrho_id ⟨hs.1.le, hs.2.le⟩
       have hsK : s ∈ K := by
@@ -1104,43 +1064,43 @@ theorem exists_branch_deriv
       have hc := hcanon 0 hsK
       rw [hzeta0] at hc
       exact hc.symm
-    unfold lVelocity
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     exact congrArg (fun L ↦ L (1 : Real))
       (heq.mfderiv_eq (I := modelWithCornersSelf Real Real) (I' := I))
   have hfirst := hasDerivAt_lRegularizedAction_eq_endpoint_inner S hS T f hf b x Z hcenter hfix
   rw [hact] at hfirst
   rw [show T - b ^ 2 = T - tau by simp only [b, Real.sq_sqrt htau.le],
-    show f 0 b = lExp S T x Z tau by
+    show f 0 b = lExp S D T x Z tau by
       rw [show f 0 b = eta 0 by exact congrFun hend 0, heta0],
-    show lVelocity (I := I) (fun u : Real ↦ f u b) 0 =
-        lVelocity (I := I) eta 0 by rw [hend],
+    show DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ f u b) 0 =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) eta 0 by rw [hend],
     hcentVelocity] at hfirst
   exact hfirst
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lActBranch_touch
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
-    (hmin : (Z, tau) ∈ lMinDomain S T x)
-    (hconj : ¬ IsLConjugate S T x Z tau) :
+    (hmin : (Z, tau) ∈ lMinDomain S D T x)
+    (hconj : ¬ IsLConjugate S D T x Z tau) :
     lActBranch S hS T x Z tau
         ((mem_lMinDomain S T x Z tau).1 hmin).1 hconj
-        (lExp S T x Z tau) =
-      lCost S T x (lExp S T x Z tau) tau := by
+        (lExp S D T x Z tau) =
+      lCost S T x (lExp S D T x Z tau) tau := by
   let hdom := ((mem_lMinDomain S T x Z tau).1 hmin).1
   let hloc := lExp_localDiffeo S hS T x Z tau hdom hconj
-  have hinv : hloc.localInverse (lExp S T x Z tau) = Z :=
+  have hinv : hloc.localInverse (lExp S D T x Z tau) = Z :=
     hloc.localInverse_left_inv hloc.localInverse_mem_target
   have htau : 0 ≤ tau := (lMinDomain_pos S T x Z tau hmin).le
   have hlen :
-      lLength S T (fun r : Real ↦ lExp S T x Z r) 0 tau =
-        lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau) := by
-    change lLength S T (squareRootReparametrization (lRegularizedCurve S T x Z)) 0 tau =
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau)
-    exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S T x Z) tau htau
+      lLength S T (fun r : Real ↦ lExp S D T x Z r) 0 tau =
+        lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau) := by
+    change lLength S T (squareRootReparametrization (lRegularizedCurve S D T x Z)) 0 tau =
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau)
+    exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S D T x Z) tau htau
   change lRegularizedAction S T
-      (lRegularizedCurve S T x (hloc.localInverse (lExp S T x Z tau)))
+      (lRegularizedCurve S D T x (hloc.localInverse (lExp S D T x Z tau)))
         0 (Real.sqrt tau) = _
   rw [hinv, ← hlen]
   exact ((mem_lMinDomain S T x Z tau).1 hmin).2
@@ -1149,138 +1109,69 @@ omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lCost_nondiff_two
     [CompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z W : TangentSpace I x} {tau : Real}
-    (hZmin : (Z, tau) ∈ lMinDomain S T x)
-    (hWmin : (W, tau) ∈ lMinDomain S T x)
-    (hZconj : ¬ IsLConjugate S T x Z tau)
-    (hWconj : ¬ IsLConjugate S T x W tau)
+    (hZmin : (Z, tau) ∈ lMinDomain S D T x)
+    (hWmin : (W, tau) ∈ lMinDomain S D T x)
+    (hZconj : ¬ IsLConjugate S D T x Z tau)
+    (hWconj : ¬ IsLConjugate S D T x W tau)
     (hZW : Z ≠ W)
-    (hpos : lExp S T x Z tau = lExp S T x W tau) :
+    (hpos : lExp S D T x Z tau = lExp S D T x W tau) :
     ¬ MDifferentiableAt I (modelWithCornersSelf Real Real)
-      (fun y : M ↦ lCost S T x y tau) (lExp S T x Z tau) := by
+      (fun y : M ↦ lCost S T x y tau) (lExp S D T x Z tau) := by
   let hZdom := ((mem_lMinDomain S T x Z tau).1 hZmin).1
   let hWdom := ((mem_lMinDomain S T x W tau).1 hWmin).1
   let b : Real := Real.sqrt tau
-  let y : M := lExp S T x Z tau
-  let vZ : TangentSpace I y :=
-    lVelocity (I := I) (lRegularizedCurve S T x Z) b
-  let vW : TangentSpace I y :=
-    lVelocity (I := I) (lRegularizedCurve S T x W) b
-  let V : TangentSpace I y := vZ - vW
-  obtain ⟨UZ, hUZopen, hyUZ, hZder⟩ :=
-    exists_branch_deriv S hS T x Z tau hZdom hZconj
-  obtain ⟨UW, hUWopen, hyWU, hWder⟩ :=
-    exists_branch_deriv S hS T x W tau hWdom hWconj
-  have hyUW : y ∈ UW := by
-    dsimp only [y]
-    rw [hpos]
-    exact hyWU
-  obtain ⟨eta, heta, hetaU, heta0, hetaVelocity⟩ :=
-    exists_smooth_curve y V (UZ ∩ UW) (hUZopen.inter hUWopen)
-      ⟨by simpa only [y] using hyUZ, hyUW⟩
-  have hetaZ : ∀ u : Real, eta u ∈ UZ :=
-    fun u ↦ (hetaU u).1
-  have hetaW : ∀ u : Real, eta u ∈ UW :=
-    fun u ↦ (hetaU u).2
-  have heta0Z : eta 0 = lExp S T x Z tau := by
-    simpa only [y] using heta0
-  have heta0W : eta 0 = lExp S T x W tau := heta0Z.trans hpos
-  have hetaVelocity' : lVelocity (I := I) eta 0 = V := by
-    simpa only [lVelocity] using hetaVelocity
-  let F : Real → Real := fun u ↦
-    lActBranch S hS T x Z tau hZdom hZconj (eta u)
-  let G : Real → Real := fun u ↦
-    lActBranch S hS T x W tau hWdom hWconj (eta u)
-  let c : Real → Real := fun u ↦ lCost S T x (eta u) tau
-  have heta8 : ContMDiff (modelWithCornersSelf Real Real) I (8 : Nat) eta :=
-    heta.of_le (by
-      change (↑(8 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat)
-      exact WithTop.coe_le_coe.mpr le_top)
-  have hFd : HasDerivAt F
-      ((S.base.metric (T - tau)).inner y V vZ) 0 := by
-    simpa only [F, y, b, vZ, hetaVelocity'] using
-      hZder eta heta8 hetaZ heta0Z
-  have hGd : HasDerivAt G
-      ((S.base.metric (T - tau)).inner y V vW) 0 := by
-    have hraw := hWder eta heta8 hetaW heta0W
-    rw [← hpos] at hraw
-    simpa only [G, y, b, vW, hetaVelocity'] using hraw
-  have hZup : c ≤ᶠ[nhds (0 : Real)] F := by
-    have htend : Tendsto eta (nhds (0 : Real)) (nhds y) := by
-      have hcont : ContinuousAt eta (0 : Real) :=
-        heta.continuous.continuousAt
-      change Tendsto eta (nhds (0 : Real)) (nhds (eta 0)) at hcont
-      rw [heta0] at hcont
-      exact hcont
-    have hup := htend.eventually
-      (lActBranch_upper S hS T x Z tau hZdom hZconj)
-    change ∀ᶠ u in nhds (0 : Real),
-      lCost S T x (eta u) tau ≤
-        lActBranch S hS T x Z tau hZdom hZconj (eta u)
-    exact hup
-  have hWup : c ≤ᶠ[nhds (0 : Real)] G := by
-    have htend : Tendsto eta (nhds (0 : Real))
-        (nhds (lExp S T x W tau)) := by
-      have hcont : ContinuousAt eta (0 : Real) :=
-        heta.continuous.continuousAt
-      change Tendsto eta (nhds (0 : Real)) (nhds (eta 0)) at hcont
-      rw [heta0W] at hcont
-      exact hcont
-    have hup := htend.eventually
-      (lActBranch_upper S hS T x W tau hWdom hWconj)
-    change ∀ᶠ u in nhds (0 : Real),
-      lCost S T x (eta u) tau ≤
-        lActBranch S hS T x W tau hWdom hWconj (eta u)
-    exact hup
-  have hFtouch : F 0 = c 0 := by
-    simpa only [F, c, heta0Z] using
-      lActBranch_touch S hS T x Z tau hZmin hZconj
-  have hGtouch : G 0 = c 0 := by
-    simpa only [G, c, heta0W] using
-      lActBranch_touch S hS T x W tau hWmin hWconj
-  rcases (mem_lExpPosDom S T x Z tau).1 hZdom with
-    ⟨htau, _hZtau, hZb⟩
-  rcases (mem_lExpPosDom S T x W tau).1 hWdom with
-    ⟨_hWtau, _hWtau0, hWb⟩
-  have hvelNe : vZ ≠ vW := by
+  let y : M := lExp S D T x Z tau
+  let hZbranch : IsMinimizingBranch (I := I) (S.metric (T - tau))
+      (fun q : M => lCost S T x q tau) y :=
+    { branch := lActBranch S hS T x Z tau hZdom hZconj
+      differentiableAt := (lActBranch_hasMFDerivAt S hS T x Z tau hZdom hZconj).mdifferentiableAt
+      upper := by
+        simpa only [y] using lActBranch_upper S hS T x Z tau hZdom hZconj
+      touch := by
+        simpa only [y, hZdom] using lActBranch_touch S hS T x Z tau hZmin hZconj
+      velocity := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b
+      mfderiv_branch := (lActBranch_hasMFDerivAt S hS T x Z tau hZdom hZconj).mfderiv }
+  let hWbranch : IsMinimizingBranch (I := I) (S.metric (T - tau))
+      (fun q : M => lCost S T x q tau) y :=
+    { branch := lActBranch S hS T x W tau hWdom hWconj
+      differentiableAt := by
+        change MDifferentiableAt I (modelWithCornersSelf Real Real)
+          (lActBranch S hS T x W tau hWdom hWconj) (lExp S D T x Z tau)
+        rw [hpos]
+        exact (lActBranch_hasMFDerivAt S hS T x W tau hWdom hWconj).mdifferentiableAt
+      upper := by
+        change (fun q : M => lCost S T x q tau) ≤ᶠ[nhds (lExp S D T x Z tau)]
+          lActBranch S hS T x W tau hWdom hWconj
+        rw [hpos]
+        exact lActBranch_upper S hS T x W tau hWdom hWconj
+      touch := by
+        change lActBranch S hS T x W tau hWdom hWconj (lExp S D T x Z tau) =
+          lCost S T x (lExp S D T x Z tau) tau
+        rw [hpos]
+        simpa only [hWdom] using lActBranch_touch S hS T x W tau hWmin hWconj
+      velocity := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x W) b
+      mfderiv_branch := by
+        change mfderiv I (modelWithCornersSelf Real Real)
+          (lActBranch S hS T x W tau hWdom hWconj) (lExp S D T x Z tau) =
+          LinearMap.toContinuousLinearMap
+            (DifferentialGeometry.Geometry.Metric.metricFlatMap (S.metric (T - tau))
+              (lExp S D T x Z tau)
+              (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x W) (Real.sqrt tau)))
+        rw [hpos]
+        exact (lActBranch_hasMFDerivAt S hS T x W tau hWdom hWconj).mfderiv }
+  have hvelNe : hZbranch.velocity ≠ hWbranch.velocity := by
+    dsimp only [hZbranch, hWbranch]
+    rcases (mem_lExpPosDom S T x Z tau).1 hZdom with ⟨_htau, _hZtau, hZb⟩
+    rcases (mem_lExpPosDom S T x W tau).1 hWdom with ⟨_hWtau, _hWtau0, hWb⟩
+    change DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) b ≠
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x W) b
     apply lRegularizedCurve_endpoint_velocity_ne_of_initialVector_ne_of_endpoint_eq
       S hS T x hZb hWb hZW
-    simpa only [vZ, vW, y, b, lExp] using hpos
-  have hVne : V ≠ 0 := sub_ne_zero.mpr hvelNe
-  have hvalNe :
-      (S.base.metric (T - tau)).inner y V vZ ≠
-        (S.base.metric (T - tau)).inner y V vW := by
-    intro heq
-    have hzero : (S.base.metric (T - tau)).inner y V V = 0 := by
-      dsimp only [V]
-      rw [((S.base.metric (T - tau)).inner y (vZ - vW)).map_sub,
-        heq, sub_self]
-    exact (ne_of_gt ((S.base.metric (T - tau)).pos y V hVne)) hzero
-  have hderNe : fderiv Real F 0 ≠ fderiv Real G 0 := by
-    intro heq
-    have happ := congrArg (fun L : Real →L[Real] Real ↦ L (1 : Real)) heq
-    rw [hFd.hasFDerivAt.fderiv, hGd.hasFDerivAt.fderiv] at happ
-    exact hvalNe (by simpa using happ)
-  have hcnot : ¬ DifferentiableAt Real c 0 :=
-    not_diff_two_upper hFd.differentiableAt hGd.differentiableAt
-      hZup hWup hFtouch hGtouch hderNe
-  intro hcost
-  have hetaMd : MDifferentiableAt (modelWithCornersSelf Real Real) I eta 0 :=
-    heta.mdifferentiableAt (by norm_num)
-  have hcomp : MDifferentiableAt (modelWithCornersSelf Real Real)
-      (modelWithCornersSelf Real Real)
-      ((fun q : M ↦ lCost S T x q tau) ∘ eta) 0 :=
-    MDifferentiableAt.comp_of_eq (x := (0 : Real)) (f := eta)
-      hcost hetaMd heta0Z
-  apply hcnot
-  exact mdifferentiableAt_iff_differentiableAt.mp
-    (by
-      change MDifferentiableAt (modelWithCornersSelf Real Real)
-        (modelWithCornersSelf Real Real)
-        (fun u : Real ↦ lCost S T x (eta u) tau) 0 at hcomp
-      exact hcomp)
+    simpa only [b, lExp] using hpos
+  exact not_differentiableAt_value_of_two_minimizing_branches hZbranch hWbranch hvelNe
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

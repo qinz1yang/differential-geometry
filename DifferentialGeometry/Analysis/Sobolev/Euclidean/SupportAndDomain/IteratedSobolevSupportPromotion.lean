@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+
+public section
 
 noncomputable section
 
@@ -16,17 +20,16 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-theorem MemWkp_of_memWkp_precompact_of_ae_zero_off_compact
+theorem MemWkp.extend_of_ae_zero_off_compact
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω Ω' K : Set E} {u : E → ℝ}
     (hΩ_open : IsOpen Ω) (hΩ'_open : IsOpen Ω')
     (hK_compact : IsCompact K) (hKΩ' : K ⊆ Ω')
-    (hΩ'_cl : closure Ω' ⊆ Ω)
+    (hΩ'Ω : Ω' ⊆ Ω)
     (hu_ae_zero : u =ᵐ[(volume : Measure E).restrict (Ω \ K)] 0)
     (hu_precompact : MemWkp (d := d) k p u Ω') :
     MemWkp (d := d) k p u Ω := by
   classical
-  have hΩ'Ω : Ω' ⊆ Ω := subset_closure.trans hΩ'_cl
   obtain ⟨δ, χ, hδ_pos, _hδ_sub, hχ_smooth, hχ_compact, _hχ_range,
       hχ_one, hχ_support⟩ :=
     exists_smooth_cutoff_with_neighborhood (d := d) hK_compact hΩ'_open hKΩ'

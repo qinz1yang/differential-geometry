@@ -1,31 +1,25 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Polar
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.BoundedVariation
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Polar
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+public section
+
+section
 
 open Set MeasureTheory Filter
-open DifferentialGeometry.Topology
 open scoped NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Analysis
 
-private theorem integral_Icc_comp_circle_parameter (g : ℝ → ℝ) :
-    (∫ θ in Icc (-Real.pi) Real.pi, g θ) =
-      (2 * Real.pi) * ∫ t in Icc (0 : ℝ) 1, g (2 * Real.pi * t - Real.pi) := by
-  have h := intervalIntegral.smul_integral_comp_mul_sub (a := 0) (b := 1)
-    g (2 * Real.pi) Real.pi
-  have hπ : 2 * Real.pi * 1 - Real.pi = Real.pi := by ring
-  simp only [mul_zero, zero_sub, hπ, smul_eq_mul] at h
-  rw [intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 1),
-    intervalIntegral.integral_of_le (by linarith [Real.pi_pos] : -Real.pi ≤ Real.pi),
-    ← integral_Icc_eq_integral_Ioc, ← integral_Icc_eq_integral_Ioc] at h
-  exact h.symm
-
-private theorem integral_unitDisk_eq_polar (f : ℂ → ℝ) :
+theorem integral_unitDisk_eq_polar (f : ℂ → ℝ) :
     (∫ z in Metric.closedBall (0 : ℂ) 1, f z) =
       ∫ p in Icc (0 : ℝ) 1 ×ˢ Icc (-Real.pi) Real.pi, p.1 * f (Complex.polarCoord.symm p) := by
   let A := Metric.closedBall (0 : ℂ) 1
@@ -57,7 +51,7 @@ private theorem integral_unitDisk_eq_polar (f : ℂ → ℝ) :
   rw [hset]
   exact setIntegral_congr_set (Measure.set_prod_ae_eq Ioc_ae_eq_Icc Ioo_ae_eq_Icc)
 
-private theorem integral_unitDisk_eq_normalized_polar_of_bounded
+theorem integral_unitDisk_eq_normalized_polar_of_bounded
     {f : ℂ → ℝ} (hf : Measurable f) {B : ℝ}
     (hbound : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ‖f z‖ ≤ B) :
     (∫ z in Metric.closedBall (0 : ℂ) 1, f z) =
@@ -97,16 +91,16 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
 theorem integral_energy_periodicLoopCone_le
     (p : F) {a : ℝ → F} {K : ℝ≥0} (ha : Function.Periodic a 1) (hLip : LipschitzWith K a) :
     (∫ z in Metric.closedBall (0 : ℂ) 1,
-      (‖fderiv ℝ (periodicLoopCone p ha) z 1‖ ^ 2 +
-        ‖fderiv ℝ (periodicLoopCone p ha) z Complex.I‖ ^ 2) / 2) ≤
+      (‖fderiv ℝ (Calculus.Interpolation.periodicLoopCone p ha) z 1‖ ^ 2 +
+        ‖fderiv ℝ (Calculus.Interpolation.periodicLoopCone p ha) z Complex.I‖ ^ 2) / 2) ≤
       (Real.pi / 2) * (∫ t in Icc (0 : ℝ) 1, ‖a t - p‖ ^ 2) +
         (1 / (8 * Real.pi)) * (∫ t in Icc (0 : ℝ) 1, ‖deriv a t‖ ^ 2) := by
   borelize F
-  let g := periodicLoopCone p ha
+  let g := Calculus.Interpolation.periodicLoopCone p ha
   let e (z : ℂ) := (‖fderiv ℝ g z 1‖ ^ 2 + ‖fderiv ℝ g z Complex.I‖ ^ 2) / 2
   let q (t : ℝ) := (‖a t - p‖ ^ 2 + ‖deriv a t‖ ^ 2 / (2 * Real.pi) ^ 2) / 2
   let μ : Measure ℝ := volume.restrict (Icc (0 : ℝ) 1)
-  obtain ⟨C, hC⟩ := exists_lipschitzWith_periodicLoopCone p ha hLip
+  obtain ⟨C, hC⟩ := Calculus.Interpolation.exists_lipschitzWith_periodicLoopCone p ha hLip
   have hemeas : Measurable e :=
     (((measurable_fderiv_apply_const ℝ g 1).norm.pow_const 2).add
       ((measurable_fderiv_apply_const ℝ g Complex.I).norm.pow_const 2)).div_const 2
@@ -155,7 +149,7 @@ theorem integral_energy_periodicLoopCone_le
   have hbound : ∀ᵐ z ∂μ.prod μ, w z ≤ z.1 * q z.2 := by
     filter_upwards [hrad, had] with z hz hza
     have hp := normalized_polar_fderiv_energy_le g hz
-    have hc := fderiv_periodicLoopCone_normalized_polar p ha hz hza
+    have hc := Calculus.Interpolation.fderiv_periodicLoopCone_normalized_polar p ha hz hza
     rw [hc.1, hc.2, norm_smul, Real.norm_eq_abs, abs_of_pos hz, mul_pow] at hp
     change z.1 * e _ ≤ z.1 * q z.2
     dsimp only [e, q]

@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Geometry.Metric.DerivativeENorm
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
+public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function DifferentialGeometry
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.Convergence DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -25,8 +29,8 @@ theorem metricDerivNorm_pullbackMetricOfInjectiveLocalDiffeomorph
       (pullbackMetricOfInjectiveLocalDiffeomorph h f hf hinj)
       (pullbackMetricOfInjectiveLocalDiffeomorph R f hf hinj) x =
       metricDerivNorm j g h R (f x) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let _ : SigmaCompactSpace hf.image := by
     apply isSigmaCompact_univ_iff.mp
     have hs := isSigmaCompact_range (diffeomorphOntoImage f hf hinj).contMDiff.continuous
@@ -35,7 +39,7 @@ theorem metricDerivNorm_pullbackMetricOfInjectiveLocalDiffeomorph
     rw [heq] at hs
     exact hs
   unfold pullbackMetricOfInjectiveLocalDiffeomorph
-  rw [metricDerivNorm_pullbackCross, metricDerivNorm_restrictOpen]
+  rw [Naturality.metricDerivNorm_pullbackCross, DerivativeNorm.Restriction.metricDerivNorm_restrictOpen]
   rw [diffeomorphOntoImage_apply]
 
 theorem metricDerivENormSupOn_pullbackMetricOfInjectiveLocalDiffeomorph

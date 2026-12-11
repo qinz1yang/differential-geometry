@@ -1,4 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local.Defs
+public import DifferentialGeometry.Analysis.Parabolic.Nemytskii
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
+
+@[expose] public section
 
 noncomputable section
 
@@ -147,7 +153,7 @@ theorem timeNemyTameL2_sub_norm_le
       _ ≤ (A : ℝ) * R * ‖(f - g) t‖ + ‖B t‖ * P +
           (C : ℝ) * (‖f t‖ + ‖g t‖) * P := by gcongr
       _ = _ := by ring
-  have hmain := timeL2_norm_le_four (F - G) (f - g) B f g
+  have hmain := DifferentialGeometry.Analysis.Parabolic.timeL2_norm_le_of_ae_four_bound (F - G) (f - g) B f g
     (mul_nonneg A.coe_nonneg hR) hP
     (mul_nonneg C.coe_nonneg hP) (mul_nonneg C.coe_nonneg hP) hbound
   change ‖F - G‖ ≤ _

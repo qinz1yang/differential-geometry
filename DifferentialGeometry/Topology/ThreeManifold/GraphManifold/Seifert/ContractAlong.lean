@@ -1,24 +1,18 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
-import Mathlib.Topology.LocalAtTarget
+module
 
-/-!
-# Selected-seam contraction foundations
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
+public import DifferentialGeometry.Topology.Quotient.OpenEmbedding
 
-The selected pairing on the pieces of S glues exactly K. Its compact Hausdorff quotient
-retains both sides of every omitted seam, including internal seams. The ambient fold is
-continuous but need not be injective. This module constructs the compact Hausdorff quotient
-foundations used by the boundary atlas and the final selected contraction presentation.
--/
-
-set_option autoImplicit false
+@[expose] public section
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -64,7 +58,7 @@ def restrictAlongGluing
 
 def restrictAlongPairing
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S) :
-    TorusPairing (T.subCarrier S) where
+    Geometrization.GraphPresentation.TorusPairing (T.subCarrier S) where
   count := K.card
   gluing := T.restrictAlongGluing S K hK
   leftParam j := (T.restrictPairing S).leftParam (T.alongKeptIndex S K hK j)
@@ -84,16 +78,6 @@ theorem restrictAlong_rel_closed
     IsClosed {p : (T.subCarrier S).Carrier × (T.subCarrier S).Carrier |
       (T.restrictAlongGluing S K hK).rel p.1 p.2} :=
   (T.restrictAlongGluing S K hK).isClosed_setOf_rel
-
-theorem restrictAlong_t2Space
-    (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S) :
-    T2Space (T.restrictAlongPairing S K hK).QuotientSpace :=
-  DifferentialGeometry.Topology.t2Space_quotient_of_isClosed_rel
-    (T.restrictAlong_rel_closed S K hK)
-
-theorem restrictAlong_compactSpace
-    (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S) :
-    CompactSpace (T.restrictAlongPairing S K hK).QuotientSpace := inferInstance
 
 theorem restrictAlongPairing_count
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S) :
@@ -243,7 +227,7 @@ abbrev AlongBoundarySide :=
     | .inr (.inl k) => k ∉ K
     | .inr (.inr i) => i ∈ Finset.univ}
 
-instance alongBoundarySide_fintype : Fintype (T.AlongBoundarySide S K) := by
+instance alongBoundarySideFintype : Fintype (T.AlongBoundarySide S K) := by
   classical
   exact Fintype.ofFinite (T.AlongBoundarySide S K)
 
@@ -251,7 +235,7 @@ def alongBoundarySide (j : Fin (Fintype.card (T.AlongBoundarySide S K))) :
     T.AlongBoundarySide S K := (Fintype.equivFin (T.AlongBoundarySide S K)).symm j
 
 def restrictAlongBoundaryTori :
-    BoundaryTori (T.subCarrier S) (Fintype.card (T.AlongBoundarySide S K)) where
+    Geometrization.GraphPresentation.BoundaryTori (T.subCarrier S) (Fintype.card (T.AlongBoundarySide S K)) where
   collar j := T.subCollar S (T.alongBoundarySide S K j).val
     (T.alongBoundarySide S K j).property.1
   source_eq j := T.subCollar_source S (T.alongBoundarySide S K j).val
@@ -326,7 +310,7 @@ theorem restrictAlongMap_injective_iff_all
     exact T.restrictAlongMap_not_injective_of_omitted_internal S K hK hk hInt.1 hInt.2 hinj
   · exact T.restrictAlongMap_injective_of_all S K hK
 
-def restrictAlongHomeomorph_of_all
+def restrictAlongHomeomorphOfAll
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S)
     (hAll : ∀ k, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S → k ∈ K) :
     (T.restrictAlongPairing S K hK).QuotientSpace ≃ₜ Set.range (T.restrictMap S) :=
@@ -406,31 +390,26 @@ theorem isOpenEmbedding_restrictAlong_quotientMap
     (hU : ∀ x ∈ U, ∀ j, x ∉ (T.restrictAlongGluing S K hK).block j) :
     _root_.Topology.IsOpenEmbedding
       (fun x : U => (T.restrictAlongPairing S K hK).quotientMap x.val) := by
-  apply _root_.Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap
-  · exact (T.restrictAlongPairing S K hK).quotientMap.continuous.comp continuous_subtype_val
-  · intro x y hxy
-    apply Subtype.ext
-    exact (T.restrictAlongGluing S K hK).eq_of_rel_of_notMem
-      (hU x.val x.property) (Quotient.exact hxy)
-  · intro A hA
-    have ho : IsOpen (Subtype.val '' A : Set (T.subCarrier S).Carrier) :=
-      U.isOpen.isOpenMap_subtype_val A hA
-    have hsat : ∀ x y, (T.restrictAlongGluing S K hK).setoid x y →
-        (x ∈ Subtype.val '' A ↔ y ∈ Subtype.val '' A) := by
-      intro x y hxy
-      constructor
-      · rintro ⟨z, hz, rfl⟩
-        have he := (T.restrictAlongGluing S K hK).eq_of_rel_of_notMem
-          (hU z.val z.property) hxy
-        exact ⟨z, hz, he⟩
-      · rintro ⟨z, hz, rfl⟩
-        have he := (T.restrictAlongGluing S K hK).eq_of_rel_of_notMem
-          (hU z.val z.property) ((T.restrictAlongGluing S K hK).setoid.symm hxy)
-        exact ⟨z, hz, he⟩
-    have hopen := isOpen_quotient_mk_image_of_saturated hsat ho
-    change IsOpen ((fun x : U =>
-      @Quotient.mk' _ (T.restrictAlongGluing S K hK).setoid x.val) '' A)
-    simpa only [Set.image_image, Function.comp_def] using hopen
+  let q : (T.subCarrier S).Carrier → (T.restrictAlongPairing S K hK).QuotientSpace :=
+    fun x => (T.restrictAlongPairing S K hK).quotientMap x
+  have hq : _root_.Topology.IsQuotientMap q := by
+    rw [show q = (Quotient.mk' (s := (T.restrictAlongGluing S K hK).setoid) :
+        (T.subCarrier S).Carrier → (T.restrictAlongPairing S K hK).QuotientSpace) from rfl]
+    exact isQuotientMap_quotient_mk'
+  have hqrel : ∀ x y, q x = q y ↔ (T.restrictAlongGluing S K hK).setoid x y := by
+    intro x y
+    exact Quotient.eq''
+  have hblock : ∀ x y, (T.restrictAlongGluing S K hK).setoid x y →
+      x = y ∨ ∃ j, x ∈ (T.restrictAlongGluing S K hK).block j ∧
+        y ∈ (T.restrictAlongGluing S K hK).block j := by
+    intro x y hxy
+    change (T.restrictAlongGluing S K hK).rel x y at hxy
+    rcases hxy with rfl | ⟨j, hx, hy⟩
+    · exact Or.inl rfl
+    · exact Or.inr ⟨j, hx,
+        hy ▸ (T.restrictAlongGluing S K hK).flip_mem_block hx⟩
+  exact DifferentialGeometry.Topology.isOpenEmbedding_quotientMap_restrict_of_notMem_blocks
+    q hq hqrel hblock U.isOpen hU
 
 private theorem alongCutMap_mem_seamSurface {k : Fin T.pairing.count}
     {x : T.cutCarrier.Carrier} (hx : x ∈ T.pairing.gluing.block k) :
@@ -621,4 +600,4 @@ theorem crossingSurface_subset_alongOmittedSurface
     · exact hl (hK k hmem).1
   exact Set.mem_iUnion₂.mpr ⟨k, Finset.mem_compl.mpr hnot, hs⟩
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

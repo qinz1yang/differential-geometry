@@ -1,0 +1,81 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceLocalChart
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+def pathBudget (B r t v : ℝ) : ℝ := 3 * r * Real.exp (9 * B * (t - v))
+
+theorem pathBudget_pos (B t v : ℝ) {r : ℝ} (hr : 0 < r) :
+    0 < pathBudget B r t v := by unfold pathBudget; positivity
+
+theorem pathBudget_comp (B r t b v : ℝ) :
+    Real.exp (9 * B * (b - v)) * pathBudget B r t b = pathBudget B r t v := by
+  unfold pathBudget
+  rw [show Real.exp (9 * B * (b - v)) * (3 * r * Real.exp (9 * B * (t - b))) =
+    3 * r * (Real.exp (9 * B * (b - v)) * Real.exp (9 * B * (t - b))) by ring,
+    ← Real.exp_add]
+  congr 2
+  ring
+
+theorem pathBudget_antitone {B r t v w : ℝ} (hB : 0 ≤ B) (hr : 0 ≤ r) (hvw : v ≤ w) :
+    pathBudget B r t w ≤ pathBudget B r t v := by
+  apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity)
+  nlinarith [mul_nonneg hB (sub_nonneg.mpr hvw)]
+
+theorem activeStage_on_event (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
+    (v : Icc (0 : ℝ) H.horizon) (hv : v.val ∈ Ico (H.time i.castSucc) (H.time i.succ)) :
+    H.activeStage v = i.castSucc := by
+  apply H.activeStage_eq_of_maximal v i.castSucc hv.1
+  intro j hj
+  by_contra hn
+  have hij : i.succ ≤ j := Fin.castSucc_lt_iff_succ_le.mp (lt_of_not_ge hn)
+  exact (not_le_of_gt hv.2) ((H.time_strictMono.monotone hij).trans hj)
+
+theorem time_lt_of_activeStage_lt (H : EventData.ObservedHistory.{u})
+    (v : Icc (0 : ℝ) H.horizon) (j : Fin (H.eventCount + 1)) (hj : H.activeStage v < j) :
+    v.val < H.time j := by
+  by_contra h
+  exact (not_le_of_gt hj) (H.le_activeStage v j (le_of_not_gt h))
+
+theorem prepend_point_tail (H : EventData.ObservedHistory.{u}) {i : Fin H.eventCount}
+    {last : Fin (H.eventCount + 1)} {hle : i.succ ≤ last} {x : (H.stage last).Carrier}
+    (A : BackwardPointTrace H i.succ last hle x) (p : (H.stage i.castSucc).Carrier)
+    (hc : (H.event i).RegularCrossing p (A.point i.succ le_rfl hle))
+    (j : Fin (H.eventCount + 1)) (hj : i.succ ≤ j) (hl : j ≤ last) :
+    (A.prepend p hc).point j (i.castSucc_lt_succ.le.trans hj) hl = A.point j hj hl := by
+  have hne : j ≠ i.castSucc := ne_of_gt (i.castSucc_lt_succ.trans_le hj)
+  simp only [BackwardPointTrace.prepend, dite_eq_right hne]
+
+theorem seed_ball_bound_at_stage (H : EventData.ObservedHistory.{u})
+    {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t} {y : (H.stageAt t).Carrier}
+    (Y : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y)
+    {r B : ℝ}
+    (hbound : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
+      ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
+        (Y.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) (20 * r),
+      Real.sqrt (normSq0S (H.stageMetric (H.activeStage v) v) q 4
+        (metricRm04At (H.stageMetric (H.activeStage v) v) q)) ≤ B)
+    (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
+    (j : Fin (H.eventCount + 1)) (hj : H.activeStage v = j)
+    (hf : H.activeStage a ≤ j) (hl : j ≤ H.activeStage t)
+    (q : (H.stage j).Carrier)
+    (hq : q ∈ riemannianBallOf (H.stageMetric j v) (Y.point j hf hl) (20 * r)) :
+    Real.sqrt (normSq0S (H.stageMetric j v) q 4 (metricRm04At (H.stageMetric j v) q)) ≤ B := by
+  subst j
+  exact hbound v hav hvt q hq
+
+end DifferentialGeometry.RicciFlow.LongTime

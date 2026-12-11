@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.SphereSeparation.GlobalBicollarAssembly
-import DifferentialGeometry.Topology.SphereSeparation.RadialExtensionDerivative
-import DifferentialGeometry.Topology.SphereSeparation.SphereH1
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarSeparation
+public import DifferentialGeometry.Topology.SphereSeparation.GlobalBicollar
+public import DifferentialGeometry.Topology.SphereSeparation.RadialExtensionDerivative
+public import DifferentialGeometry.Topology.SphereSeparation.SphereH1
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -34,7 +39,6 @@ noncomputable def smoothSphereSidesOpenThreeSpace
     (embeddedSphere_hasAlexanderDualityH0Certificate
       (ψ ∘ e) (he.postcomp_diffeomorph ψ))
 
-
 noncomputable def compactSideOpenThreeSpace
     {N : Type*} [TopologicalSpace N] [ChartedSpace EuclideanThree N]
     [IsManifold (modelWithCornersSelf ℝ EuclideanThree) ∞ N]
@@ -44,7 +48,6 @@ noncomputable def compactSideOpenThreeSpace
     (ψ : Diffeomorph (𝓘(ℝ, EuclideanThree)) (𝓘(ℝ, EuclideanThree))
       N EuclideanThree ∞) : Set N :=
   (smoothSphereSidesOpenThreeSpace e he ψ).compactSide
-
 
 noncomputable def endSideOpenThreeSpace
     {N : Type*} [TopologicalSpace N] [ChartedSpace EuclideanThree N]
@@ -65,17 +68,16 @@ theorem jordanBrouwer_openThreeSpace_unique
     (ψ : Diffeomorph (𝓘(ℝ, EuclideanThree)) (𝓘(ℝ, EuclideanThree))
       N EuclideanThree ∞)
     (B E : Set N) (hBopen : IsOpen B) (hEopen : IsOpen E)
-    (hBconnected : IsConnected B) (hEconnected : IsConnected E)
+    (hBconnected : IsConnected B)
     (hdisjoint : Disjoint B E)
     (hunion : B ∪ E = (Set.range e)ᶜ)
-    (hBcompact : IsCompact (closure B))
-    (hEnoncompact : ¬ IsCompact (closure E)) :
+    (hBcompact : IsCompact (closure B)) :
     B = compactSideOpenThreeSpace e he ψ ∧
       E = endSideOpenThreeSpace e he ψ := by
   exact SphereSides.side_sets_unique_of_core_properties
     (smoothSphereSidesOpenThreeSpace e he ψ).toSphereSides B E
-    hBopen hEopen hBconnected hEconnected hdisjoint hunion
-    hBcompact hEnoncompact
+    hBopen hEopen hBconnected hdisjoint hunion
+    hBcompact
 
 noncomputable def connectedComponentsComplEquivFinTwoOpenThreeSpace
     {N : Type*} [TopologicalSpace N] [ChartedSpace EuclideanThree N]

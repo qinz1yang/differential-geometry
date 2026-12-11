@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Operator.GradientPullback
+module
 
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
+public section
 
 namespace DifferentialGeometry.Geometry.Operator
 

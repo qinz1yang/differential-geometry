@@ -1,0 +1,160 @@
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.OpenConnection
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ComponentSmoothDisk
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+
+public section
+
+noncomputable section
+
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Measure
+
+open Bundle Manifold Set Filter TopologicalSpace
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
+section Germ
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem diskLocalTension_congr_germ (g : SmoothRiemannianMetric I M)
+    (F G : ℂ → M) (z : ℂ) (h : F =ᶠ[𝓝 z] G) :
+    (diskLocalTension g F z : E) = (diskLocalTension g G z : E) := by
+  have hline (v : ℂ) : Tendsto (fun t : ℝ => z + t • v) (𝓝 0) (𝓝 z) := by
+    have hc : Continuous (fun t : ℝ => z + t • v) :=
+      continuous_const.add (continuous_id.smul continuous_const)
+    simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)
+  have hd (v : ℂ) : (fun y : ℂ => (mfderiv 𝓘(ℝ, ℂ) I F y v : E)) =ᶠ[𝓝 z]
+      (fun y : ℂ => (mfderiv 𝓘(ℝ, ℂ) I G y v : E)) := by
+    filter_upwards [h.eventuallyEq_nhds] with y hy
+    exact DFunLike.congr_fun (hy.mfderiv_eq (I := 𝓘(ℝ, ℂ)) (I' := I)) v
+  have heq (v : ℂ) :
+      (covDerivAlong g (fun t : ℝ => F (z + t • v))
+        (fun t => mfderiv 𝓘(ℝ, ℂ) I F (z + t • v) v) 0 : E) =
+      (covDerivAlong g (fun t : ℝ => G (z + t • v))
+        (fun t => mfderiv 𝓘(ℝ, ℂ) I G (z + t • v) v) 0 : E) := by
+    apply covDerivAlong_congr_curve
+    · exact h.comp_tendsto (hline v)
+    · exact (hd v).comp_tendsto (hline v)
+  change _ + _ = _ + _
+  exact congrArg₂ (fun x y : E => x + y) (heq 1) (heq Complex.I)
+
+theorem diskLocalTension_congr_of_eqOn (g : SmoothRiemannianMetric I M)
+    {F G : ℂ → M} {U : Set ℂ} (hU : IsOpen U) (h : EqOn F G U) {z : ℂ} (hz : z ∈ U) :
+    (diskLocalTension g F z : E) = (diskLocalTension g G z : E) :=
+  diskLocalTension_congr_germ g F G z (eventuallyEq_of_mem (hU.mem_nhds hz) h)
+end Germ
+
+section OpenTarget
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q] [T2Space Q]
+
+theorem tension_subtypeVal (g : SmoothRiemannianMetric I Q)
+    (U : TopologicalSpace.Opens Q) (F : ℂ → U) (z : ℂ) (hF : ContinuousAt F z) :
+    letI : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
+    (diskLocalTension (g.restrictOpen U) F z : E) =
+      (diskLocalTension g (Subtype.val ∘ F) z : E) := by
+  let : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
+  have hd := DifferentialGeometry.Topology.mfderiv_subtypeVal_comp (I := 𝓘(ℝ, ℂ)) (J := I) U F
+  have heq (v : ℂ) :
+      (covDerivAlong (g.restrictOpen U) (fun t : ℝ => F (z + t • v))
+        (fun t => mfderiv 𝓘(ℝ, ℂ) I F (z + t • v) v) 0 : E) =
+      (covDerivAlong g (fun t : ℝ => (F (z + t • v) : Q))
+        (fun t => mfderiv 𝓘(ℝ, ℂ) I (Subtype.val ∘ F) (z + t • v) v) 0 : E) := by
+    have hc : ContinuousAt (fun t : ℝ => F (z + t • v)) 0 := by
+      have hline : ContinuousAt (fun t : ℝ => z + t • v) 0 :=
+        (continuous_const.add (continuous_id.smul continuous_const)).continuousAt
+      have hF0 : ContinuousAt F (z + (0 : ℝ) • v) := by
+        simpa only [zero_smul, add_zero] using hF
+      exact hF0.comp (f := fun t : ℝ => z + t • v) hline
+    have hh := Connection.covDerivAlong_restrictOpen g U (fun t : ℝ => F (z + t • v))
+      (fun t => mfderiv 𝓘(ℝ, ℂ) I F (z + t • v) v) 0 hc
+    change @Eq E _ _ at hh
+    change @Eq E _ _
+    simpa only [hd] using! hh
+  change _ + _ = _ + _
+  exact congrArg₂ (fun x y : E => x + y) (heq 1) (heq Complex.I)
+
+theorem harmonic_subtypeVal (g : SmoothRiemannianMetric I Q)
+    (U : TopologicalSpace.Opens Q)
+    (v : SmoothDisk (I := I) (Q := U)) (u : SmoothDisk (I := I) (Q := Q))
+    (hmap : ∀ z, u.map z = (v.map z : Q)) :
+    letI : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
+    v.IsHarmonic (g.restrictOpen U) ↔ u.IsHarmonic g := by
+  classical
+  let : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
+  have hext : DifferentialGeometry.Geometry.Measure.diskExtension u.map = Subtype.val ∘ DifferentialGeometry.Geometry.Measure.diskExtension v.map := by
+    rw [show (u.map : Disk → Q) = (fun z => (v.map z : Q)) from funext hmap]
+    exact DifferentialGeometry.Geometry.diskExtension_subtypeVal U v.map
+  constructor
+  · intro hv z F
+    let S := F.domain ∩ F.map ⁻¹' (U : Set Q)
+    have hS : IsOpen S := F.smooth.continuousOn.isOpen_inter_preimage F.isOpen_domain U.isOpen
+    have hFz : F.map z = (v.map z : Q) := by
+      calc
+        F.map z = DifferentialGeometry.Geometry.Measure.diskExtension u.map z := F.agrees ⟨F.mem_domain, z.property⟩
+        _ = u.map z := DifferentialGeometry.Geometry.Measure.diskExtension_coe u.map z
+        _ = (v.map z : Q) := hmap z
+    have hzS : (z : ℂ) ∈ S := ⟨F.mem_domain, by
+      change F.map (z : ℂ) ∈ U
+      rw [hFz]
+      exact (v.map z).property⟩
+    let F0 : ℂ → U := fun y => if h : F.map y ∈ U then ⟨F.map y, h⟩ else v.map diskCenter
+    have hF0 : EqOn (Subtype.val ∘ F0) F.map S := by
+      intro y hy
+      have hyU : F.map y ∈ U := hy.2
+      simp only [Function.comp_apply, F0, dite_eq_left hyU]
+    have hF0smooth : ContMDiffOn 𝓘(ℝ, ℂ) I ∞ F0 S := by
+      have hcompose : ContMDiffOn 𝓘(ℝ, ℂ) I ∞ (Subtype.val ∘ F0) S :=
+        (F.smooth.mono inter_subset_left).congr hF0
+      intro y hy
+      exact (ContMDiffWithinAt.subtypeVal_comp_iff U F0 S y).mp (hcompose y hy)
+    let G : DiskLocalExtension (I := I) v.map z := {
+      map := F0
+      domain := S
+      isOpen_domain := hS
+      mem_domain := hzS
+      smooth := hF0smooth
+      agrees := by
+        intro y hy
+        apply Subtype.ext
+        have hyF : F.map y = DifferentialGeometry.Geometry.Measure.diskExtension u.map y := F.agrees ⟨hy.1.1, hy.2⟩
+        have hy0 : (F0 y : Q) = F.map y := hF0 hy.1
+        rw [hy0, hyF, hext]
+        rfl }
+    have hzero := hv z G
+    change (diskLocalTension (g.restrictOpen U) F0 z : E) = 0 at hzero
+    have hn := tension_subtypeVal g U F0 z
+      ((hF0smooth z hzS).contMDiffAt (hS.mem_nhds hzS)).continuousAt
+    have hgerm : Subtype.val ∘ F0 =ᶠ[𝓝 (z : ℂ)] F.map :=
+      Filter.eventuallyEq_of_mem (hS.mem_nhds hzS) hF0
+    have ht := diskLocalTension_congr_germ g (Subtype.val ∘ F0) F.map z hgerm
+    exact ht.symm.trans (hn.symm.trans hzero)
+  · intro hu z G
+    let F : DiskLocalExtension (I := I) u.map z := {
+      map := Subtype.val ∘ G.map
+      domain := G.domain
+      isOpen_domain := G.isOpen_domain
+      mem_domain := G.mem_domain
+      smooth := (contMDiff_subtype_val (I := I) (U := U)).comp_contMDiffOn G.smooth
+      agrees := by
+        intro y hy
+        have hh := congrArg (fun q : U => (q : Q)) (G.agrees hy)
+        rw [hext]
+        exact hh }
+    have hzero := hu z F
+    change (diskLocalTension g (Subtype.val ∘ G.map) z : E) = 0 at hzero
+    have hn := tension_subtypeVal g U G.map z
+      ((G.smooth z G.mem_domain).contMDiffAt
+        (G.isOpen_domain.mem_nhds G.mem_domain)).continuousAt
+    exact hn.trans hzero
+end OpenTarget
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

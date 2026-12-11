@@ -1,15 +1,15 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Integrability
+module
 
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Integrability
 
+public section
 
-noncomputable section
+section
 
 open MeasureTheory Filter
 open scoped Topology
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem tendsto_integral_regularizedConformalWeight_comp_of_zero
     {X : Type*} [MeasurableSpace X] {μ : Measure X} {c : X → ℂ} {a f : ℂ → ℝ} {b : X → ℝ}
@@ -25,9 +25,6 @@ theorem tendsto_integral_regularizedConformalWeight_comp_of_zero
     · exact (hz hza).symm
     · rfl
   rwa [integral_congr_ae heq] at h
-
-
-
 
 theorem tendsto_integral_one_sub_regularizedConformalWeight_comp
     {X : Type*} [MeasurableSpace X] {μ : Measure X} {c : X → ℂ} {a f : ℂ → ℝ} {b : X → ℝ}

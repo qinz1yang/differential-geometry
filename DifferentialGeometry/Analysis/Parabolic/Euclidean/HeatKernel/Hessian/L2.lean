@@ -1,6 +1,71 @@
-import Mathlib.Analysis.Fourier.LpSpace
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+module
+
+public import Mathlib.Analysis.Fourier.LpSpace
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
+
+section
+
+noncomputable section
+
+open MeasureTheory
+
+namespace DifferentialGeometry.Analysis
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+
+theorem memLp_mul_of_bound (m : E → ℂ) (hm : Measurable m) {M : ℝ}
+    (hM : ∀ ξ, ‖m ξ‖ ≤ M) (g : Lp ℂ 2 (volume : Measure E)) :
+    MemLp (fun ξ => m ξ * g ξ) 2 (volume : Measure E) :=
+  MemLp.of_le_mul (Lp.memLp g) (hm.aestronglyMeasurable.mul (Lp.aestronglyMeasurable g))
+    (Filter.Eventually.of_forall fun ξ => by
+      rw [norm_mul]
+      exact mul_le_mul_of_nonneg_right (hM ξ) (norm_nonneg _))
+
+def mulLp (m : E → ℂ) (hm : Measurable m) {M : ℝ} (hM : ∀ ξ, ‖m ξ‖ ≤ M)
+    (g : Lp ℂ 2 (volume : Measure E)) : Lp ℂ 2 (volume : Measure E) :=
+  (memLp_mul_of_bound m hm hM g).toLp (fun ξ => m ξ * g ξ)
+
+theorem mulLp_ae (m : E → ℂ) (hm : Measurable m) {M : ℝ}
+    (hM : ∀ ξ, ‖m ξ‖ ≤ M) (g : Lp ℂ 2 (volume : Measure E)) :
+    mulLp m hm hM g =ᵐ[volume] fun ξ => m ξ * g ξ := by
+  unfold mulLp
+  exact MemLp.coeFn_toLp _
+
+theorem norm_mulLp_le (m : E → ℂ) (hm : Measurable m) {M : ℝ}
+    (hM : ∀ ξ, ‖m ξ‖ ≤ M) (g : Lp ℂ 2 (volume : Measure E)) :
+    ‖mulLp m hm hM g‖ ≤ M * ‖g‖ := by
+  unfold mulLp
+  apply Lp.norm_le_mul_norm_of_ae_le_mul
+  filter_upwards [MemLp.coeFn_toLp (memLp_mul_of_bound m hm hM g)] with ξ hξ
+  rw [hξ, norm_mul]
+  exact mul_le_mul_of_nonneg_right (hM ξ) (norm_nonneg _)
+
+def fourierMultiplier (m : E → ℂ) (hm : Measurable m) {M : ℝ}
+    (hM : ∀ ξ, ‖m ξ‖ ≤ M) (f : Lp ℂ 2 (volume : Measure E)) :
+    Lp ℂ 2 (volume : Measure E) :=
+  (Lp.fourierTransformₗᵢ E ℂ).symm (mulLp m hm hM (Lp.fourierTransformₗᵢ E ℂ f))
+
+theorem norm_fourierMultiplier_le (m : E → ℂ) (hm : Measurable m) {M : ℝ}
+    (hM : ∀ ξ, ‖m ξ‖ ≤ M) (f : Lp ℂ 2 (volume : Measure E)) :
+    ‖fourierMultiplier m hm hM f‖ ≤ M * ‖f‖ := by
+  unfold fourierMultiplier
+  rw [LinearIsometryEquiv.norm_map]
+  calc
+    ‖mulLp m hm hM (Lp.fourierTransformₗᵢ E ℂ f)‖ ≤
+        M * ‖Lp.fourierTransformₗᵢ E ℂ f‖ := norm_mulLp_le m hm hM _
+    _ = M * ‖f‖ := by rw [LinearIsometryEquiv.norm_map]
+
+end DifferentialGeometry.Analysis
+
+end
+
+end
 
 noncomputable section
 
@@ -51,15 +116,16 @@ theorem heatHessSym_norm (v w : V) (z : WithLp 2 (ℝ × V)) :
     ‖-((k * inner ℝ v z.snd * inner ℝ w z.snd : ℝ) : ℂ)‖
         = k * |inner ℝ v z.snd| * |inner ℝ w z.snd| := by
             simp only [norm_neg, Complex.norm_real, Real.norm_eq_abs, abs_mul, abs_of_pos hk]
-    _ ≤ k * (‖v‖ * ‖z.snd‖) * (‖w‖ * ‖z.snd‖) := by
-      gcongr
+    _ ≤ k * (‖v‖ * ‖z.snd‖) * (‖w‖ * ‖z.snd‖) :=
+      mul_le_mul (mul_le_mul_of_nonneg_left hv' hk.le) hw' (abs_nonneg _)
+        (mul_nonneg hk.le (mul_nonneg (norm_nonneg _) (norm_nonneg _)))
     _ = (‖v‖ * ‖w‖) * (k * ‖z.snd‖ ^ 2) := by ring
     _ ≤ (‖v‖ * ‖w‖) * ‖d‖ :=
       mul_le_mul_of_nonneg_left hd_lower (mul_nonneg (norm_nonneg _) (norm_nonneg _))
 
 theorem heatHessSym_meas (v w : V) : Measurable (heatHessSym v w) := by
   unfold heatHessSym
-  measurability
+  fun_prop
 
 theorem heatHessSym_memLp (v w : V) :
     MemLp (heatHessSym v w) ⊤ (volume : Measure (WithLp 2 (ℝ × V))) :=
@@ -82,13 +148,20 @@ theorem heatHessFreq_ae (v w : V)
   unfold heatHessFreq
   apply MemLp.coeFn_toLp
 
+private theorem heatHessFreq_eq_mulLp (v w : V)
+    (g : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
+    heatHessFreq v w g =
+      DifferentialGeometry.Analysis.mulLp (heatHessSym v w) (heatHessSym_meas v w)
+        (M := ‖v‖ * ‖w‖) (heatHessSym_norm v w) g :=
+  Lp.ext ((heatHessFreq_ae v w g).trans
+    (DifferentialGeometry.Analysis.mulLp_ae (heatHessSym v w) (heatHessSym_meas v w)
+      (M := ‖v‖ * ‖w‖) (heatHessSym_norm v w) g).symm)
+
 theorem heatHessFreq_norm (v w : V)
     (f : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
     ‖heatHessFreq v w f‖ ≤ (‖v‖ * ‖w‖) * ‖f‖ := by
-  apply Lp.norm_le_mul_norm_of_ae_le_mul
-  filter_upwards [heatHessFreq_ae v w f] with z hz
-  rw [hz, norm_mul]
-  exact mul_le_mul_of_nonneg_right (heatHessSym_norm v w z) (norm_nonneg _)
+  rw [heatHessFreq_eq_mulLp]
+  exact DifferentialGeometry.Analysis.norm_mulLp_le _ _ _ _
 
 def heatHessL2 (v w : V)
     (f : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
@@ -96,17 +169,25 @@ def heatHessL2 (v w : V)
   (Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ).symm
     (heatHessFreq v w (Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ f))
 
+private theorem heatHessL2_eq_fourierMultiplier (v w : V)
+    (f : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
+    heatHessL2 v w f =
+      DifferentialGeometry.Analysis.fourierMultiplier (heatHessSym v w) (heatHessSym_meas v w)
+        (M := ‖v‖ * ‖w‖) (heatHessSym_norm v w) f := by
+  rw [heatHessL2, DifferentialGeometry.Analysis.fourierMultiplier, heatHessFreq_eq_mulLp]
+
 theorem heatHessL2_fourier (v w : V)
     (f : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
     Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ (heatHessL2 v w f) =
       heatHessFreq v w (Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ f) := by
-  unfold heatHessL2
-  exact (Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ).apply_symm_apply _
+  rw [heatHessL2_eq_fourierMultiplier, DifferentialGeometry.Analysis.fourierMultiplier,
+    LinearIsometryEquiv.apply_symm_apply]
+  exact (heatHessFreq_eq_mulLp v w _).symm
 
 theorem heatHessL2_norm (v w : V)
     (f : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
     ‖heatHessL2 v w f‖ ≤ (‖v‖ * ‖w‖) * ‖f‖ := by
-  rw [heatHessL2, LinearIsometryEquiv.norm_map]
-  exact (heatHessFreq_norm v w _).trans_eq (by rw [LinearIsometryEquiv.norm_map])
+  rw [heatHessL2_eq_fourierMultiplier]
+  exact DifferentialGeometry.Analysis.norm_fourierMultiplier_le _ _ _ _
 
 end DifferentialGeometry.Analysis.Parabolic.Euclidean

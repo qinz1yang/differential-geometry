@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.Topology.Connected.PathConnected
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.Topology.Connected.PathConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -71,7 +75,7 @@ theorem normalizedHom_heq_hom_of_not_mem {x : C} (hx : x ∉ D) :
 
 end RepresentativeChoice
 
-theorem Functor.map_heq {C : Type u} [Category.{v} C] {E : Type*} [Category E]
+theorem map_heq {C : Type u} [Category.{v} C] {E : Type*} [Category E]
     (F : C ⥤ E) {x y x' y' : C} {f : x ⟶ y} {g : x' ⟶ y'}
     (hx : x = x') (hy : y = y') (h : f ≍ g) :
     F.map f ≍ F.map g := by
@@ -79,7 +83,7 @@ theorem Functor.map_heq {C : Type u} [Category.{v} C] {E : Type*} [Category E]
   subst y'
   exact heq_of_eq (congrArg F.map (eq_of_heq h))
 
-theorem Groupoid.inv_heq {C : Type u} [Groupoid.{v} C]
+theorem inv_heq {C : Type u} [Groupoid.{v} C]
     {x y x' y' : C} {f : x ⟶ y} {g : x' ⟶ y'}
     (hx : x = x') (hy : y = y') (h : f ≍ g) :
     Groupoid.inv f ≍ Groupoid.inv g := by

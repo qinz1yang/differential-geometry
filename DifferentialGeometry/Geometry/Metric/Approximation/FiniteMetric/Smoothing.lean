@@ -1,28 +1,16 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
 
-/-!
-# Gluing chartwise bilinear fields into a smooth metric (LFR50, part A1, first half)
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+public import DifferentialGeometry.Geometry.Bundle.Hom
+public import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.Defs
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 
-For a finite-regularity Riemannian metric `g` (a `Bundle.ContMDiffRiemannianMetric I n`) on a
-manifold with a boundaryless model, `chartCoeff g p` is the coefficient field of `g` in the
-extended chart at `p`: `y ↦ g((φ_p)⁻¹ y)(D(φ_p)⁻¹ ·, D(φ_p)⁻¹ ·)`. This file proves
-
-* the chart calculus used below (chain rule for chart transitions, frames in charts);
-* `chartCoeff_transition`: the transformation law of chart coefficients under a transition;
-* `contDiffOn_chartCoeff`: the coefficients of a `C^n` metric, `2 ≤ n`, are `C²` on the chart
-  target;
-* `exists_smoothMetric_glued`: smooth symmetric positive bilinear fields `G i` on the model
-  space, pulled back by the charts at finitely many points `c i` and glued by a smooth
-  partition of unity subordinate to the chart sources, form a smooth Riemannian metric;
-* `chartCoeff_glued` and `chartCoeff_eq_sum_transition`: the chart coefficients of the glued
-  metric and of `g` in any chart, as partition-of-unity sums over the transitions.
--/
+public section
 
 set_option autoImplicit false
 
@@ -31,9 +19,9 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.MetricSmoothing
+namespace DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric
 
-open DifferentialGeometry.CheegerGromovCompactness (pullbackForm pullbackForm_apply)
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (pullbackForm pullbackForm_apply)
 
 section ChartCalculus
 
@@ -47,23 +35,16 @@ theorem mdifferentiableAt_extChartAt_symm_of_mem (q : M) {y : E}
   ((contMDiffOn_extChartAt_symm (n := ∞) q).contMDiffAt
     ((isOpen_extChartAt_target q).mem_nhds hy)).mdifferentiableAt (by simp)
 
-/-- The transition between the extended charts at `q` and `p`, as a map of the model space. -/
-def chartTransition (p q : M) : E → E := (extChartAt I p) ∘ (extChartAt I q).symm
-
-/-- The open set of the chart at `q` on which the transition to the chart at `p` is defined. -/
-def transitionDomain (p q : M) : Set E :=
-  (extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' (extChartAt I p).source
-
 omit [IsManifold I ∞ M] in
-theorem isOpen_transitionDomain (p q : M) : IsOpen (transitionDomain (I := I) p q) :=
+theorem isOpen_transitionDomain (p q : M) : IsOpen (Smoothing.transitionDomain (I := I) p q) :=
   (continuousOn_extChartAt_symm q).isOpen_inter_preimage (isOpen_extChartAt_target q)
     (isOpen_extChartAt_source p)
 
 omit [I.Boundaryless] in
 theorem contDiffOn_chartTransition (p q : M) :
-    ContDiffOn ℝ ∞ (chartTransition (I := I) p q) (transitionDomain (I := I) p q) := by
-  have h : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (chartTransition (I := I) p q)
-      (transitionDomain (I := I) p q) :=
+    ContDiffOn ℝ ∞ (Smoothing.chartTransition (I := I) p q) (Smoothing.transitionDomain (I := I) p q) := by
+  have h : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (Smoothing.chartTransition (I := I) p q)
+      (Smoothing.transitionDomain (I := I) p q) :=
     (contMDiffOn_extChartAt (n := ∞) (x := p)).comp
       ((contMDiffOn_extChartAt_symm (n := ∞) q).mono inter_subset_left)
       (fun y hy => by simpa only [extChartAt_source] using hy.2)
@@ -71,15 +52,15 @@ theorem contDiffOn_chartTransition (p q : M) :
 
 omit [I.Boundaryless] [IsManifold I ∞ M] in
 theorem chartTransition_mapsTo (p q : M) :
-    MapsTo (chartTransition (I := I) p q) (transitionDomain (I := I) p q)
+    MapsTo (Smoothing.chartTransition (I := I) p q) (Smoothing.transitionDomain (I := I) p q)
       (extChartAt I p).target :=
   fun _ hy => (extChartAt I p).map_source hy.2
 
 theorem mfderiv_extChartAt_comp_symm (p q : M) {y : E}
-    (hy : y ∈ transitionDomain (I := I) p q) :
+    (hy : y ∈ Smoothing.transitionDomain (I := I) p q) :
     (mfderiv I 𝓘(ℝ, E) (extChartAt I p) ((extChartAt I q).symm y) : E →L[ℝ] E).comp
         (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y : E →L[ℝ] E) =
-      fderiv ℝ (chartTransition (I := I) p q) y := by
+      fderiv ℝ (Smoothing.chartTransition (I := I) p q) y := by
   have h1 : MDifferentiableAt I 𝓘(ℝ, E) (extChartAt I p) ((extChartAt I q).symm y) :=
     mdifferentiableAt_extChartAt (by
       have h := hy.2
@@ -92,17 +73,17 @@ theorem mfderiv_extChartAt_comp_symm (p q : M) {y : E}
   exact congrArg (fun L => L v) hc
 
 theorem mfderiv_extChartAt_symm_comp_fderiv (p q : M) {y : E}
-    (hy : y ∈ transitionDomain (I := I) p q) :
-    ((mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm (chartTransition (I := I) p q y) :
-        E →L[ℝ] E).comp (fderiv ℝ (chartTransition (I := I) p q) y) : E →L[ℝ] E) =
+    (hy : y ∈ Smoothing.transitionDomain (I := I) p q) :
+    ((mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm (Smoothing.chartTransition (I := I) p q y) :
+        E →L[ℝ] E).comp (fderiv ℝ (Smoothing.chartTransition (I := I) p q) y) : E →L[ℝ] E) =
       (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y : E →L[ℝ] E) := by
-  have hT : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) (chartTransition (I := I) p q) y :=
+  have hT : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) (Smoothing.chartTransition (I := I) p q) y :=
     ((contDiffOn_chartTransition (I := I) p q).contDiffAt
       ((isOpen_transitionDomain (I := I) p q).mem_nhds hy)).contMDiffAt.mdifferentiableAt
       (by simp)
   have hs := mdifferentiableAt_extChartAt_symm_of_mem (I := I) p
     (chartTransition_mapsTo (I := I) p q hy)
-  have heq : (extChartAt I p).symm ∘ chartTransition (I := I) p q =ᶠ[𝓝 y]
+  have heq : (extChartAt I p).symm ∘ Smoothing.chartTransition (I := I) p q =ᶠ[𝓝 y]
       (extChartAt I q).symm := by
     filter_upwards [(isOpen_transitionDomain (I := I) p q).mem_nhds hy] with z hz
     exact (extChartAt I p).left_inv hz.2
@@ -126,13 +107,13 @@ theorem frameVec_eq_mfderiv (x₀ : M) (k : Fin (Module.finrank ℝ E)) {x : M}
 omit [FiniteDimensional ℝ E] in
 theorem injective_mfderiv_extChartAt (p : M) {x : M} (hx : x ∈ (extChartAt I p).source) :
     Function.Injective (mfderiv I 𝓘(ℝ, E) (extChartAt I p) x) :=
-  ((DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ p).isLocalDiffeomorphAt _ _ _ hx
+  ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ p).isLocalDiffeomorphAt _ _ _ hx
     |>.mfderivToContinuousLinearEquiv (by simp)).injective
 
 omit [FiniteDimensional ℝ E] in
 theorem injective_mfderiv_extChartAt_symm (p : M) {y : E} (hy : y ∈ (extChartAt I p).target) :
     Function.Injective (mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm y) :=
-  ((DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ p).symm.isLocalDiffeomorphAt _ _ _
+  ((DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ p).symm.isLocalDiffeomorphAt _ _ _
     hy |>.mfderivToContinuousLinearEquiv (by simp)).injective
 
 end ChartCalculus
@@ -143,17 +124,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The coefficient field of a finite-regularity metric in the extended chart at `p`. -/
-def chartCoeff {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
-    (p : M) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  let D : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm y
-  let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner ((extChartAt I p).symm y)
-  B.bilinearComp D D
-
 omit [I.Boundaryless] in
 theorem chartCoeff_apply {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : M) (y v w : E) :
-    chartCoeff g p y v w = g.inner ((extChartAt I p).symm y)
+    Smoothing.chartCoeff g p y v w = g.inner ((extChartAt I p).symm y)
       (mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm y v)
       (mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm y w) :=
   rfl
@@ -161,34 +135,33 @@ theorem chartCoeff_apply {n : ℕ∞ω}
 omit [I.Boundaryless] in
 theorem chartCoeff_symm {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : M) (y v w : E) :
-    chartCoeff g p y v w = chartCoeff g p y w v := by
+    Smoothing.chartCoeff g p y v w = Smoothing.chartCoeff g p y w v := by
   rw [chartCoeff_apply, chartCoeff_apply]
   exact g.symm _ _ _
 
 theorem chartCoeff_pos {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : M) {y : E}
     (hy : y ∈ (extChartAt I p).target) {v : E} (hv : v ≠ 0) :
-    0 < chartCoeff g p y v v := by
-  apply g.pos
-  intro h0
-  exact hv (injective_mfderiv_extChartAt_symm (I := I) p hy (h0.trans (map_zero _).symm))
+    0 < Smoothing.chartCoeff g p y v v := by
+  rw [chartCoeff_apply]
+  exact g.pos _ _ fun h0 =>
+    hv (injective_mfderiv_extChartAt_symm (I := I) p hy (h0.trans (map_zero _).symm))
 
-/-- **Transformation law** of chart coefficients under a chart transition. -/
 theorem chartCoeff_transition {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p q : M) {y : E}
-    (hy : y ∈ transitionDomain (I := I) p q) :
-    chartCoeff g q y = pullbackForm (chartCoeff g p (chartTransition (I := I) p q y),
-      fderiv ℝ (chartTransition (I := I) p q) y) := by
+    (hy : y ∈ Smoothing.transitionDomain (I := I) p q) :
+    Smoothing.chartCoeff g q y = pullbackForm (Smoothing.chartCoeff g p (Smoothing.chartTransition (I := I) p q y),
+      fderiv ℝ (Smoothing.chartTransition (I := I) p q) y) := by
   have hd := mfderiv_extChartAt_symm_comp_fderiv (I := I) p q hy
-  have hr : (extChartAt I p).symm (chartTransition (I := I) p q y) =
+  have hr : (extChartAt I p).symm (Smoothing.chartTransition (I := I) p q y) =
       (extChartAt I q).symm y := (extChartAt I p).left_inv hy.2
   ext v w
-  have hv : (mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm (chartTransition (I := I) p q y) :
-      E →L[ℝ] E) (fderiv ℝ (chartTransition (I := I) p q) y v) =
+  have hv : (mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm (Smoothing.chartTransition (I := I) p q y) :
+      E →L[ℝ] E) (fderiv ℝ (Smoothing.chartTransition (I := I) p q) y v) =
       (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y : E →L[ℝ] E) v :=
     congrArg (fun L : E →L[ℝ] E => L v) hd
-  have hw : (mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm (chartTransition (I := I) p q y) :
-      E →L[ℝ] E) (fderiv ℝ (chartTransition (I := I) p q) y w) =
+  have hw : (mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm (Smoothing.chartTransition (I := I) p q y) :
+      E →L[ℝ] E) (fderiv ℝ (Smoothing.chartTransition (I := I) p q) y w) =
       (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y : E →L[ℝ] E) w :=
     congrArg (fun L : E →L[ℝ] E => L w) hd
   rw [pullbackForm_apply, chartCoeff_apply, chartCoeff_apply, hv, hw, hr]
@@ -218,10 +191,9 @@ private theorem source_mfderiv_contMDiffAt {f : E → M} {x : E}
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.one_def]
   rfl
 
-/-- The chart coefficients of a `C^n` metric, `2 ≤ n`, are `C²` on the chart target. -/
 theorem contDiffOn_chartCoeff {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
-    (p : M) : ContDiffOn ℝ 2 (chartCoeff g p) (extChartAt I p).target := by
+    (p : M) : ContDiffOn ℝ 2 (Smoothing.chartCoeff g p) (extChartAt I p).target := by
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro x hx
   have hfx : ContMDiffAt 𝓘(ℝ, E) I 3 (extChartAt I p).symm x :=
@@ -233,7 +205,7 @@ theorem contDiffOn_chartCoeff {n : ℕ∞ω}
   have hB := hG.clm_bundle_bilinearComp
     (U₁ := TangentSpace I) (U₂ := TangentSpace I) (U₃ := Bundle.Trivial M ℝ)
     (U₄ := Bundle.Trivial M E) (U₅ := Bundle.Trivial M E) hD hD
-  have h := (contMDiffAt_totalSpace.mp hB).2.contDiffAt
+  have h := (contMDiffAt_totalSpace_iff.mp hB).2.contDiffAt
   refine (h.congr_of_eventuallyEq ?_).contDiffWithinAt
   filter_upwards [] with y
   ext v w
@@ -249,85 +221,92 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The pullback by the extended chart at `p` of a bilinear field on the model space. -/
-def chartPullbackForm (p : M) (G : E → E →L[ℝ] E →L[ℝ] ℝ) (x : M) : E →L[ℝ] E →L[ℝ] ℝ :=
-  let D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I p) x
-  let B : E →L[ℝ] E →L[ℝ] ℝ := G (extChartAt I p x)
-  B.bilinearComp D D
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
 theorem chartPullbackForm_apply (p : M) (G : E → E →L[ℝ] E →L[ℝ] ℝ) (x : M)
     (v w : E) :
-    chartPullbackForm (I := I) p G x v w = G (extChartAt I p x)
+    Smoothing.chartPullbackForm (I := I) p G x v w = G (extChartAt I p x)
       (mfderiv I 𝓘(ℝ, E) (extChartAt I p) x v) (mfderiv I 𝓘(ℝ, E) (extChartAt I p) x w) :=
   rfl
 
-/-- The coefficients of a chart pullback, cut off by a smooth function supported in the chart,
-against the local frames are smooth. -/
+private theorem contMDiffAt_chartPullbackForm_coeff_of_mem (p : M)
+    {G : E → E →L[ℝ] E →L[ℝ] ℝ} (hG : ContDiff ℝ ∞ G) (x₀ : M)
+    (k l : Fin (Module.finrank ℝ E)) {x : M}
+    (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
+    (hxs : x ∈ (extChartAt I p).source) :
+    ContMDiffAt I 𝓘(ℝ, ℝ) ∞
+      (fun z => Smoothing.chartPullbackForm (I := I) p G z
+        (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k z)
+        (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l z)) x := by
+  set b := Module.finBasis ℝ E with hb
+  let T := Smoothing.chartTransition (I := I) p x₀
+  let W := Smoothing.transitionDomain (I := I) p x₀
+  have hWo : IsOpen W := isOpen_transitionDomain (I := I) p x₀
+  have hT : ContDiffOn ℝ ∞ T W := contDiffOn_chartTransition (I := I) p x₀
+  have hDT : ContDiffOn ℝ ∞ (fun y => fderiv ℝ T y) W :=
+    hT.fderiv_of_isOpen hWo (by simp)
+  let Q : E → ℝ := fun y => G (T y) (fderiv ℝ T y (b k)) (fderiv ℝ T y (b l))
+  have hGT : ContDiffOn ℝ ∞ (fun y => G (T y)) W := hG.comp_contDiffOn hT
+  have hDk : ContDiffOn ℝ ∞ (fun y => fderiv ℝ T y (b k)) W :=
+    hDT.clm_apply contDiffOn_const
+  have hDl : ContDiffOn ℝ ∞ (fun y => fderiv ℝ T y (b l)) W :=
+    hDT.clm_apply contDiffOn_const
+  have hQ : ContDiffOn ℝ ∞ Q W := (hGT.clm_apply hDk).clm_apply hDl
+  have hsrc : ∀ z ∈ (trivializationAt E (TangentSpace I) x₀).baseSet,
+      z ∈ (extChartAt I x₀).source := by
+    intro z hz
+    simpa [extChartAt_source] using hz
+  have hmemW : ∀ z ∈ (trivializationAt E (TangentSpace I) x₀).baseSet,
+      z ∈ (extChartAt I p).source → extChartAt I x₀ z ∈ W := by
+    intro z hz hzp
+    refine ⟨(extChartAt I x₀).map_source (hsrc z hz), ?_⟩
+    rw [mem_preimage, (extChartAt I x₀).left_inv (hsrc z hz)]
+    exact hzp
+  have heq : (fun x => Smoothing.chartPullbackForm (I := I) p G x
+      (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k x)
+      (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l x)) =ᶠ[𝓝 x]
+      fun z => Q (extChartAt I x₀ z) := by
+    filter_upwards [(trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds hx,
+      (isOpen_extChartAt_source p).mem_nhds hxs] with z hz hzp
+    have hc := mfderiv_extChartAt_comp_symm (I := I) p x₀ (hmemW z hz hzp)
+    rw [(extChartAt I x₀).left_inv (hsrc z hz)] at hc
+    have hTz : T (extChartAt I x₀ z) = extChartAt I p z := by
+      change extChartAt I p ((extChartAt I x₀).symm (extChartAt I x₀ z)) = _
+      rw [(extChartAt I x₀).left_inv (hsrc z hz)]
+    have hv (j : Fin (Module.finrank ℝ E)) :
+        mfderiv I 𝓘(ℝ, E) (extChartAt I p) z
+            (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm (extChartAt I x₀ z) (b j)) =
+          fderiv ℝ T (extChartAt I x₀ z) (b j) :=
+      congrArg (fun L : E →L[ℝ] E => L (b j)) hc
+    change G (extChartAt I p z)
+        (mfderiv I 𝓘(ℝ, E) (extChartAt I p) z
+          (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k z))
+        (mfderiv I 𝓘(ℝ, E) (extChartAt I p) z
+          (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l z)) = _
+    rw [frameVec_eq_mfderiv (I := I) x₀ k hz,
+      frameVec_eq_mfderiv (I := I) x₀ l hz, hv k, hv l]
+    exact congrArg (fun y : E => G y
+      (fderiv ℝ T (extChartAt I x₀ z) (b k))
+      (fderiv ℝ T (extChartAt I x₀ z) (b l))) hTz.symm
+  have hx' : x ∈ (chartAt H x₀).source := by simpa using hx
+  have hQx : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun z => Q (extChartAt I x₀ z)) x :=
+    (hQ.contDiffAt (hWo.mem_nhds (hmemW x hx hxs))).comp_contMDiffAt
+      (contMDiffAt_extChartAt' hx')
+  exact hQx.congr_of_eventuallyEq heq
+
 theorem contMDiffOn_chartPullbackForm_coeff (p : M) {G : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hG : ContDiff ℝ ∞ G) {χ : M → ℝ} (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ)
     (hχs : tsupport χ ⊆ (extChartAt I p).source) (x₀ : M) (k l : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun x => χ x * chartPullbackForm (I := I) p G x
+      (fun x => χ x * Smoothing.chartPullbackForm (I := I) p G x
         (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k x)
         (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l x))
       (trivializationAt E (TangentSpace I) x₀).baseSet := by
   intro x hx
   by_cases hxs : x ∈ (extChartAt I p).source
-  · set b := Module.finBasis ℝ E with hb
-    let T := chartTransition (I := I) p x₀
-    let W := transitionDomain (I := I) p x₀
-    have hWo : IsOpen W := isOpen_transitionDomain (I := I) p x₀
-    have hT : ContDiffOn ℝ ∞ T W := contDiffOn_chartTransition (I := I) p x₀
-    have hDT : ContDiffOn ℝ ∞ (fun y => fderiv ℝ T y) W :=
-      hT.fderiv_of_isOpen hWo (by simp)
-    let Q : E → ℝ := fun y => G (T y) (fderiv ℝ T y (b k)) (fderiv ℝ T y (b l))
-    have hQ : ContDiffOn ℝ ∞ Q W :=
-      ((hG.comp_contDiffOn hT).clm_apply (hDT.clm_apply contDiffOn_const)).clm_apply
-        (hDT.clm_apply contDiffOn_const)
-    have hsrc : ∀ z ∈ (trivializationAt E (TangentSpace I) x₀).baseSet,
-        z ∈ (extChartAt I x₀).source := by
-      intro z hz
-      simpa [extChartAt_source] using hz
-    have hmemW : ∀ z ∈ (trivializationAt E (TangentSpace I) x₀).baseSet,
-        z ∈ (extChartAt I p).source → extChartAt I x₀ z ∈ W := by
-      intro z hz hzp
-      refine ⟨(extChartAt I x₀).map_source (hsrc z hz), ?_⟩
-      rw [mem_preimage, (extChartAt I x₀).left_inv (hsrc z hz)]
-      exact hzp
-    have heq : (fun x => χ x * chartPullbackForm (I := I) p G x
-        (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k x)
-        (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l x)) =ᶠ[𝓝 x]
-        fun z => χ z * Q (extChartAt I x₀ z) := by
-      filter_upwards [(trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds hx,
-        (isOpen_extChartAt_source p).mem_nhds hxs] with z hz hzp
-      have hc := mfderiv_extChartAt_comp_symm (I := I) p x₀ (hmemW z hz hzp)
-      rw [(extChartAt I x₀).left_inv (hsrc z hz)] at hc
-      have hTz : T (extChartAt I x₀ z) = extChartAt I p z := by
-        change extChartAt I p ((extChartAt I x₀).symm (extChartAt I x₀ z)) = _
-        rw [(extChartAt I x₀).left_inv (hsrc z hz)]
-      change χ z * G (extChartAt I p z)
-          (mfderiv I 𝓘(ℝ, E) (extChartAt I p) z
-            (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k z))
-          (mfderiv I 𝓘(ℝ, E) (extChartAt I p) z
-            (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l z)) = _
-      rw [frameVec_eq_mfderiv (I := I) x₀ k hz, frameVec_eq_mfderiv (I := I) x₀ l hz]
-      change χ z * G (extChartAt I p z)
-          (((mfderiv I 𝓘(ℝ, E) (extChartAt I p) z : E →L[ℝ] E).comp
-            (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm (extChartAt I x₀ z) : E →L[ℝ] E)) (b k))
-          (((mfderiv I 𝓘(ℝ, E) (extChartAt I p) z : E →L[ℝ] E).comp
-            (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm (extChartAt I x₀ z) : E →L[ℝ] E)) (b l))
-        = χ z * Q (extChartAt I x₀ z)
-      rw [hc]
-      simp only [Q, hTz]
-      rfl
-    have hx' : x ∈ (chartAt H x₀).source := by simpa using hx
-    have hQx : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun z => Q (extChartAt I x₀ z)) x :=
-      (hQ.contDiffAt (hWo.mem_nhds (hmemW x hx hxs))).comp_contMDiffAt
-        (contMDiffAt_extChartAt' hx')
-    exact ((hχ.contMDiffAt.mul hQx).congr_of_eventuallyEq heq).contMDiffWithinAt
+  · exact (hχ.contMDiffAt.mul
+      (contMDiffAt_chartPullbackForm_coeff_of_mem p hG x₀ k l hx hxs)).contMDiffWithinAt
   · have hxt : x ∉ tsupport χ := fun h => hxs (hχs h)
-    have h0 : (fun x => χ x * chartPullbackForm (I := I) p G x
+    have h0 : (fun x => χ x * Smoothing.chartPullbackForm (I := I) p G x
         (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k x)
         (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l x)) =ᶠ[𝓝 x]
         fun _ => (0 : ℝ) := by
@@ -337,18 +316,13 @@ theorem contMDiffOn_chartPullbackForm_coeff (p : M) {G : E → E →L[ℝ] E →
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The glued bilinear form `∑ᵢ ρᵢ · (φ_{cᵢ})^* Gᵢ`. -/
-def gluedForm (c : ι → M) (ρ : ι → M → ℝ) (G : ι → E → E →L[ℝ] E →L[ℝ] ℝ) (x : M) :
-    TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ := by
-  exact (∑ i, ρ i x • chartPullbackForm (I := I) (c i) (G i) x : E →L[ℝ] E →L[ℝ] ℝ)
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
 theorem gluedForm_apply (c : ι → M) (ρ : ι → M → ℝ) (G : ι → E → E →L[ℝ] E →L[ℝ] ℝ)
     (x : M) (v w : E) :
-    gluedForm (I := I) c ρ G x v w = ∑ i, ρ i x * G i (extChartAt I (c i) x)
+    Smoothing.gluedForm (I := I) c ρ G x v w = ∑ i, ρ i x * G i (extChartAt I (c i) x)
       (mfderiv I 𝓘(ℝ, E) (extChartAt I (c i)) x v)
       (mfderiv I 𝓘(ℝ, E) (extChartAt I (c i)) x w) := by
-  change (∑ i, ρ i x • chartPullbackForm (I := I) (c i) (G i) x : E →L[ℝ] E →L[ℝ] ℝ) v w = _
+  change (∑ i, ρ i x • Smoothing.chartPullbackForm (I := I) (c i) (G i) x : E →L[ℝ] E →L[ℝ] ℝ) v w = _
   simp only [_root_.sum_apply, _root_.smul_apply, smul_eq_mul]
   rfl
 
@@ -358,9 +332,6 @@ theorem sum_partition_eq_one {s : Set M} (ρ : SmoothPartitionOfUnity ι I M s) 
   rw [← finsum_eq_sum_of_fintype]
   exact ρ.sum_eq_one hx
 
-/-- **Gluing.** Smooth symmetric positive bilinear fields on the model space, pulled back by the
-charts at the points `c i` and glued by a smooth partition of unity subordinate to the chart
-sources, form a smooth Riemannian metric. -/
 theorem exists_smoothMetric_glued (c : ι → M) (ρ : SmoothPartitionOfUnity ι I M univ)
     (hρ : ρ.IsSubordinate fun i => (extChartAt I (c i)).source)
     (G : ι → E → E →L[ℝ] E →L[ℝ] ℝ) (hG : ∀ i, ContDiff ℝ ∞ (G i))
@@ -375,13 +346,13 @@ theorem exists_smoothMetric_glued (c : ι → M) (ρ : SmoothPartitionOfUnity ι
     · simp [hv]
     · exact (hpos i y v hv).le
   have hgsymm : ∀ (x : M) (v w : TangentSpace I x),
-      gluedForm (I := I) c (fun i => ρ i) G x v w = gluedForm (I := I) c (fun i => ρ i) G x w v := by
+      Smoothing.gluedForm (I := I) c (fun i => ρ i) G x v w = Smoothing.gluedForm (I := I) c (fun i => ρ i) G x w v := by
     intro x v w
     exact (gluedForm_apply (I := I) c (fun i => ρ i) G x v w).trans
       ((Finset.sum_congr rfl fun i _ => congrArg (ρ i x * ·) (hsymm i _ _ _)).trans
         (gluedForm_apply (I := I) c (fun i => ρ i) G x w v).symm)
   have hgpos : ∀ (x : M) (v : TangentSpace I x), v ≠ 0 →
-      0 < gluedForm (I := I) c (fun i => ρ i) G x v v := by
+      0 < Smoothing.gluedForm (I := I) c (fun i => ρ i) G x v v := by
     intro x v hv
     refine lt_of_lt_of_eq ?_ (gluedForm_apply (I := I) c (fun i => ρ i) G x v v).symm
     have hsum := sum_partition_eq_one ρ (mem_univ x)
@@ -399,15 +370,15 @@ theorem exists_smoothMetric_glued (c : ι → M) (ρ : SmoothPartitionOfUnity ι
     exact hv (injective_mfderiv_extChartAt (I := I) (c i) hxs (h0.trans (map_zero _).symm))
   have hcoeff : ∀ x₀ : M, ∀ k l : Fin (Module.finrank ℝ E),
       ContMDiffOn I 𝓘(ℝ) ∞
-        (fun x => gluedForm (I := I) c (fun i => ρ i) G x
+        (fun x => Smoothing.gluedForm (I := I) c (fun i => ρ i) G x
           (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k x)
           (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l x))
         (trivializationAt E (TangentSpace I) x₀).baseSet := by
     intro x₀ k l
-    have hsum : (fun x => gluedForm (I := I) c (fun i => ρ i) G x
+    have hsum : (fun x => Smoothing.gluedForm (I := I) c (fun i => ρ i) G x
           (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k x)
           (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l x)) =
-        fun x => ∑ i, ρ i x * chartPullbackForm (I := I) (c i) (G i) x
+        fun x => ∑ i, ρ i x * Smoothing.chartPullbackForm (I := I) (c i) (G i) x
           (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k x)
           (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l x) := by
       funext x
@@ -416,7 +387,7 @@ theorem exists_smoothMetric_glued (c : ι → M) (ρ : SmoothPartitionOfUnity ι
     exact contMDiffOn_finsetSum fun i _ =>
       contMDiffOn_chartPullbackForm_coeff (c i) (hG i) (ρ i).contMDiff (hρ i) x₀ k l
   obtain ⟨h, hh⟩ := DifferentialGeometry.Geometry.smoothMetric_of_localCoeff
-    (gluedForm (I := I) c (fun i => ρ i) G) hgsymm hgpos hcoeff
+    (Smoothing.gluedForm (I := I) c (fun i => ρ i) G) hgsymm hgpos hcoeff
   exact ⟨h, fun x v w => (hh x v w).trans (gluedForm_apply (I := I) c (fun i => ρ i) G x v w)⟩
 
 end Gluing
@@ -428,7 +399,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {ι : Type*} [Fintype ι]
 
-/-- The chart coefficients of a glued metric, as a sum over the chart transitions. -/
 theorem chartCoeff_glued (c : ι → M) (ρ : ι → M → ℝ)
     (hρ : ∀ i, tsupport (ρ i) ⊆ (extChartAt I (c i)).source)
     (G : ι → E → E →L[ℝ] E →L[ℝ] ℝ) (h : SmoothRiemannianMetric I M)
@@ -436,9 +406,9 @@ theorem chartCoeff_glued (c : ι → M) (ρ : ι → M → ℝ)
         (mfderiv I 𝓘(ℝ, E) (extChartAt I (c i)) x v)
         (mfderiv I 𝓘(ℝ, E) (extChartAt I (c i)) x w))
     (q : M) {y : E} (hy : y ∈ (extChartAt I q).target) :
-    chartCoeff h q y = ∑ i, ρ i ((extChartAt I q).symm y) •
-      pullbackForm (G i (chartTransition (I := I) (c i) q y),
-        fderiv ℝ (chartTransition (I := I) (c i) q) y) := by
+    Smoothing.chartCoeff h q y = ∑ i, ρ i ((extChartAt I q).symm y) •
+      pullbackForm (G i (Smoothing.chartTransition (I := I) (c i) q y),
+        fderiv ℝ (Smoothing.chartTransition (I := I) (c i) q) y) := by
   ext v w
   rw [chartCoeff_apply, hh, _root_.sum_apply, _root_.sum_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -450,28 +420,26 @@ theorem chartCoeff_glued (c : ι → M) (ρ : ι → M → ℝ)
     have hc := mfderiv_extChartAt_comp_symm (I := I) (c i) q ⟨hy, hxs⟩
     have hv : (mfderiv I 𝓘(ℝ, E) (extChartAt I (c i)) ((extChartAt I q).symm y) : E →L[ℝ] E)
         ((mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y : E →L[ℝ] E) v) =
-        fderiv ℝ (chartTransition (I := I) (c i) q) y v := congrArg (fun L => L v) hc
+        fderiv ℝ (Smoothing.chartTransition (I := I) (c i) q) y v := congrArg (fun L => L v) hc
     have hw : (mfderiv I 𝓘(ℝ, E) (extChartAt I (c i)) ((extChartAt I q).symm y) : E →L[ℝ] E)
         ((mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y : E →L[ℝ] E) w) =
-        fderiv ℝ (chartTransition (I := I) (c i) q) y w := congrArg (fun L => L w) hc
+        fderiv ℝ (Smoothing.chartTransition (I := I) (c i) q) y w := congrArg (fun L => L w) hc
     rw [hv, hw]
     rfl
 
-/-- The chart coefficients of a finite-regularity metric, as the partition-of-unity sum of the
-transformed coefficients in the other charts. -/
 theorem chartCoeff_eq_sum_transition {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (c : ι → M)
     (ρ : ι → M → ℝ) (hρ : ∀ i, tsupport (ρ i) ⊆ (extChartAt I (c i)).source)
     (hsum : ∀ x, ∑ i, ρ i x = 1) (q : M) {y : E} (hy : y ∈ (extChartAt I q).target) :
-    chartCoeff g q y = ∑ i, ρ i ((extChartAt I q).symm y) •
-      pullbackForm (chartCoeff g (c i) (chartTransition (I := I) (c i) q y),
-        fderiv ℝ (chartTransition (I := I) (c i) q) y) := by
+    Smoothing.chartCoeff g q y = ∑ i, ρ i ((extChartAt I q).symm y) •
+      pullbackForm (Smoothing.chartCoeff g (c i) (Smoothing.chartTransition (I := I) (c i) q y),
+        fderiv ℝ (Smoothing.chartTransition (I := I) (c i) q) y) := by
   ext v w
   rw [_root_.sum_apply, _root_.sum_apply]
   simp only [_root_.smul_apply, smul_eq_mul]
-  calc chartCoeff g q y v w = (∑ i, ρ i ((extChartAt I q).symm y)) * chartCoeff g q y v w := by
+  calc Smoothing.chartCoeff g q y v w = (∑ i, ρ i ((extChartAt I q).symm y)) * Smoothing.chartCoeff g q y v w := by
         rw [hsum, one_mul]
-    _ = ∑ i, ρ i ((extChartAt I q).symm y) * chartCoeff g q y v w := Finset.sum_mul _ _ _
+    _ = ∑ i, ρ i ((extChartAt I q).symm y) * Smoothing.chartCoeff g q y v w := Finset.sum_mul _ _ _
     _ = _ := by
       refine Finset.sum_congr rfl fun i _ => ?_
       by_cases hi : ρ i ((extChartAt I q).symm y) = 0
@@ -482,4 +450,4 @@ theorem chartCoeff_eq_sum_transition {n : ℕ∞ω}
 
 end ChartSums
 
-end DifferentialGeometry.Geometry.MetricSmoothing
+end DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric

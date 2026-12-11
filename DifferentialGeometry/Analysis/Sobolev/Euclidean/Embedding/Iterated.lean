@@ -1,20 +1,20 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+module
 
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+
+public section
 
 noncomputable section
 
 open MeasureTheory Set Filter Topology Metric Function
 open scoped ENNReal NNReal ContDiff
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace EuclideanIteratedEmbedding
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding
 
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+
+
 
 variable {d : ℕ} [NeZero d]
 
@@ -67,59 +67,10 @@ private theorem exists_cutoff_ball
   · intro x hx
     exact (hχ_one_iff x).1 hx
 
-omit [NeZero d] in
-private lemma exists_uniform_iteratedFDeriv_bound
-    {χ : EuN → ℝ} (hχ : ContDiff ℝ (⊤ : ℕ∞) χ) (hχ_compact : HasCompactSupport χ)
-    (m : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ j ≤ m, ∀ x : EuN, ‖iteratedFDeriv ℝ j χ x‖ ≤ C := by
-  classical
-  have h_per_j : ∀ j, ∃ Cj : ℝ, 0 ≤ Cj ∧
-      ∀ x : EuN, ‖iteratedFDeriv ℝ j χ x‖ ≤ Cj := by
-    intro j
-    have h_cont : Continuous (fun x : EuN => iteratedFDeriv ℝ j χ x) :=
-      hχ.continuous_iteratedFDeriv (by exact_mod_cast le_top)
-    have h_support : HasCompactSupport (fun x : EuN => iteratedFDeriv ℝ j χ x) :=
-      hχ_compact.iteratedFDeriv (𝕜 := ℝ) j
-    obtain ⟨Mj, hMj⟩ := h_support.exists_bound_of_continuous h_cont
-    exact ⟨max 0 Mj, le_max_left _ _, fun x => (hMj x).trans (le_max_right _ _)⟩
-  let Cj : ℕ → ℝ := fun j => Classical.choose (h_per_j j)
-  have hCj_nn : ∀ j, 0 ≤ Cj j := fun j => (Classical.choose_spec (h_per_j j)).1
-  have hCj_bound : ∀ j, ∀ x : EuN, ‖iteratedFDeriv ℝ j χ x‖ ≤ Cj j := fun j =>
-    (Classical.choose_spec (h_per_j j)).2
-  have h_nonempty : (Finset.range (m + 1)).Nonempty :=
-    ⟨0, Finset.mem_range.mpr (Nat.zero_lt_succ _)⟩
-  let C : ℝ := (Finset.range (m + 1)).sup' h_nonempty Cj
-  have hC_ge : ∀ j ∈ Finset.range (m + 1), Cj j ≤ C := fun j hj =>
-    Finset.le_sup' Cj hj
-  refine ⟨C, le_trans (hCj_nn 0)
-    (hC_ge 0 (Finset.mem_range.mpr (Nat.zero_lt_succ _))), ?_⟩
-  intro j hj x
-  exact le_trans (hCj_bound j x)
-    (hC_ge j (Finset.mem_range.mpr (Nat.lt_succ_of_le hj)))
-
-omit [NeZero d] in
-private lemma cutoff_memWkp_two
-    {x₀ : EuN} {R : ℝ} (hR : 0 < R)
-    {χ : EuN → ℝ} (hχ : ContDiff ℝ (⊤ : ℕ∞) χ) (hχ_compact : HasCompactSupport χ)
-    {u : EuN → ℝ} {Ω : Set EuN}
-    (hball : Metric.ball x₀ (2 * R) ⊆ Ω)
-    (hu : ∀ k : ℕ, MemWkp (d := d) k 2 u Ω) (k : ℕ) :
-    MemWkp (d := d) k 2 (fun x => χ x * u x) (Metric.ball x₀ (2 * R)) := by
-  have h2R_pos : (0 : ℝ) < 2 * R := by linarith
-  have hball_open : IsOpen (Metric.ball x₀ (2 * R)) := Metric.isOpen_ball
-  have hp_one : (1 : ℝ≥0∞) ≤ 2 := by norm_num
-  have hu_ball : MemWkp (d := d) k 2 u (Metric.ball x₀ (2 * R)) :=
-    MemWkp.mono_set (d := d) hp_one hball_open hball (hu k)
-  obtain ⟨C, _hC_nn, hC_bound⟩ :=
-    exists_uniform_iteratedFDeriv_bound (d := d) hχ hχ_compact k
-  have hχ_bound : ∀ j ≤ k, ∀ x ∈ Metric.ball x₀ (2 * R),
-      ‖iteratedFDeriv ℝ j χ x‖ ≤ C := fun j hj x _ => hC_bound j hj x
-  exact MemWkp.smul_smooth_bounded (d := d) k hp_one hball_open hχ hχ_bound hu_ball
-
 private theorem tower_to_supercritical
     {Ω : Set EuN} (hΩ_open : IsOpen Ω) (m : ℕ) :
     ∀ (s : ℕ) {p : ℝ}, 1 ≤ p →
-      RegularExponent.IsRegular (d : ℝ) p (s + 1) →
+      Sobolev.Manifold.Embedding.IsRegular (d : ℝ) p (s + 1) →
       (d : ℝ) < ((s + 1 : ℕ) : ℝ) * p →
       ∀ {f : EuN → ℝ}, HasCompactSupport f → tsupport f ⊆ Ω →
         MemWkp (d := d) (m + 1 + s) (ENNReal.ofReal p) f Ω →
@@ -144,7 +95,7 @@ private theorem tower_to_supercritical
           rw [h_idx] at hf
           exact hf
         obtain ⟨h_mem_p1, _h_norm_p1⟩ :=
-          TowerStep.MemWkp_subcritical_iterated (d := d) (m + 1 + s)
+          Sobolev.Manifold.Embedding.MemWkp_subcritical_iterated (d := d) (m + 1 + s)
             hp_one hp_lt hΩ_open hf_compact hf_support hf'
         set p_1 : ℝ := (d : ℝ) * p / ((d : ℝ) - p) with hp_1_def
         have hd_pos : 0 < (d : ℝ) := by exact_mod_cast NeZero.pos d
@@ -160,10 +111,10 @@ private theorem tower_to_supercritical
             rw [hkp_cast] at hkp
             exact hkp
           have h_id :=
-            IterationCalc.kp1_real_gt_d_of_kp1p_gt_d d (s + 1) p hp_pos hp_lt h_form
+            DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.kp1_real_gt_d_of_kp1p_gt_d d (s + 1) p hp_pos hp_lt h_form
           rw [hp_1_def]
           exact h_id
-        have hreg_p_1 : RegularExponent.IsRegular (d : ℝ) p_1 (s + 1) := by
+        have hreg_p_1 : Sobolev.Manifold.Embedding.IsRegular (d : ℝ) p_1 (s + 1) := by
           rw [hp_1_def]
           exact hreg.tower_step hp_one hp_lt
         have h_mem_p1' : MemWkp (d := d) (m + 1 + s) (ENNReal.ofReal p_1) f Ω := by
@@ -188,8 +139,15 @@ private theorem exists_contDiff_m_rep_ball
     exists_cutoff_ball (d := d) hR
   set v : EuN → ℝ := fun x => χ x * u x with hv_def
   have hv_memWkp : ∀ k : ℕ,
-      MemWkp (d := d) k 2 v (Metric.ball x₀ (2 * R)) := fun k =>
-    cutoff_memWkp_two (d := d) hR hχ_smooth hχ_compact hball hu k
+      MemWkp (d := d) k 2 v (Metric.ball x₀ (2 * R)) := fun k => by
+    have hp_one : (1 : ℝ≥0∞) ≤ 2 := by norm_num
+    have hu_ball : MemWkp (d := d) k 2 u (Metric.ball x₀ (2 * R)) :=
+      MemWkp.mono_set (d := d) hp_one hball_open hball (hu k)
+    obtain ⟨C, _hC_nn, hC_bound⟩ :=
+      exists_iter_deriv_bound_of_smooth_compactSupport (d := d) hχ_smooth hχ_compact k
+    have hχ_bound : ∀ j ≤ k, ∀ x ∈ Metric.ball x₀ (2 * R),
+        ‖iteratedFDeriv ℝ j χ x‖ ≤ C := fun j hj x _ => hC_bound j hj x
+    exact MemWkp.smul_smooth_bounded (d := d) k hp_one hball_open hχ_smooth hχ_bound hu_ball
   have h_support_subset : Function.support v ⊆ Function.support χ := by
     intro x hx
     have hvx : v x ≠ 0 := hx
@@ -220,7 +178,7 @@ private theorem exists_contDiff_m_rep_ball
       push_cast; linarith [show (0 : ℝ) ≤ (d : ℝ) from Nat.cast_nonneg d]
     exact this
   obtain ⟨p₀, hp₀_one, hp₀_lt, h_d_lt_kp₀, hp₀_regularity⟩ :=
-    RegularExponent.exists_regular_exponent_below
+    Sobolev.Manifold.Embedding.exists_regular_exponent_below
       (d : ℝ) (d + 1) hs_max_succ_pos hp_2_strict h_d_lt_kp_2
   have hv_mem_two : MemWkp (d := d) (m + 1 + d) 2 v
       (Metric.ball x₀ (2 * R)) := hv_memWkp (m + 1 + d)
@@ -233,7 +191,7 @@ private theorem exists_contDiff_m_rep_ball
     exact ENNReal.ofReal_le_ofReal hp₀_one
   have hv_mem_p₀ : MemWkp (d := d) (m + 1 + d) (ENNReal.ofReal p₀) v
       (Metric.ball x₀ (2 * R)) :=
-    EuclideanIteratedMonoExp.memWkp_mono_exponent_of_tsupport_subset (d := d)
+    Sobolev.Manifold.Embedding.memWkp_mono_exponent_of_tsupport_subset (d := d)
       (m + 1 + d) hball_open Metric.isClosed_closedBall
       ((measure_closedBall_lt_top (x := x₀) (r := 3 * R / 2)).ne)
       hp₀_one_enn hp₀_le_two_enn hv_support_closed hv_mem_two
@@ -241,7 +199,7 @@ private theorem exists_contDiff_m_rep_ball
     tower_to_supercritical (d := d) hball_open m d hp₀_one hp₀_regularity
       h_d_lt_kp₀ hv_compact hv_support_ball hv_mem_p₀
   obtain ⟨f, hf_cdiff, hf_ae⟩ :=
-    EuclideanMorrey.morrey_iteratedFDeriv_representative (d := d) (p := q)
+    Morrey.morrey_iteratedFDeriv_representative (d := d) (p := q)
       (x₀ := x₀) (R := 2 * R) (u := v) hq_dim h2R_pos m hv_mem_q
   refine ⟨f, hf_cdiff, ?_⟩
   have h_ball_eq : Metric.ball x₀ (2 * R / 4) = Metric.ball x₀ (R / 2) := by
@@ -406,7 +364,7 @@ theorem contDiffOn_of_continuousOn_of_forall_memWkp_two
   obtain ⟨v, hv, huv⟩ := exists_contDiffOn_ae_eq_of_forall_memWkp_two hΩ hu
   exact hv.congr (Measure.eqOn_open_of_ae_eq huv hΩ hu_cont hv.continuousOn)
 
-end EuclideanIteratedEmbedding
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding

@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.BallCapture
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BallCapture
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+
+public section
 
 open Manifold Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -27,7 +31,7 @@ theorem image_riemannianBall_subset_of_metric_upper
   have hR : 0 < R := hr.trans hbuffer
   have hxR := hx.trans ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hbuffer)
   have hdist :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
       g h Φ p x hR ha hsource hupper hxR
   change riemannianEDistOf h (Φ p) (Φ x) < ENNReal.ofReal (a * r)
   calc
@@ -61,9 +65,9 @@ theorem riemannianBall_subset_image_of_metric_lower
     change riemannianEDistOf h (Φ p) y ≤ ENNReal.ofReal d
     rw [hdeq]
   have hbdbr : b * d < b * r := mul_lt_mul_of_pos_left hdr hb
-  obtain ⟨hyt, hx⟩ := symm_mem_riemannianClosedBall_of_metric_lower g h Φ p
+  obtain ⟨hyt, hx⟩ := Comparison.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower g h Φ p
     hd hb (hbdbr.trans hbuffer) hcpt hsource hlower y hyclosed
   refine ⟨Φ.symm y, ?_, Φ.right_inv' hyt⟩
   exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (mul_pos hb hr)).mpr hbdbr)
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph

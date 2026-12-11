@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.Support
-import DifferentialGeometry.Topology.Homology.Subdivision.Naturality
-import DifferentialGeometry.Topology.Homology.SmallChains.Subspace
+module
+
+public import DifferentialGeometry.Topology.Homology.Subdivision.Naturality
+public import DifferentialGeometry.Topology.Homology.Subdivision.Support
+
+public section
 
 set_option autoImplicit false
 
@@ -33,19 +36,16 @@ private theorem smallSubdivision_comm (n : ℕ) :
   rw [← Category.assoc ((KA).d (n + 1) n), ← (I).comm]
   simp only [Category.assoc]
 
-
-def smallAffineSubdivision : (KA) ⟶ (KA) where
+@[expose] def smallAffineSubdivision : (KA) ⟶ (KA) where
   f := smallAffineSubdivisionMap hs R
   comm' i j hij := by
     have h : j + 1 = i := hij
     subst i
     exact smallSubdivision_comm hs R j
 
-
 @[simp]
 theorem smallAffineSubdivision_f (n : ℕ) :
     (smallAffineSubdivision hs R).f n = smallAffineSubdivisionMap hs R n := rfl
-
 
 theorem smallAffineSubdivision_inclusion :
     smallAffineSubdivision hs R ≫ (I) = (I) ≫ affineSubdivision R := by
@@ -80,7 +80,6 @@ private theorem smallStraightening_zero : (SA).f 0 = 𝟙 _ := by
   simpa only [HomologicalComplex.comp_f, affineStraightening_f_zero,
     Category.id_comp, Category.comp_id] using h
 
-
 def smallAffineSubdivisionHomotopy : Homotopy (smallAffineSubdivision hs R) (SA) where
   hom i j := if h : i + 1 = j then
     smallAffineSubdivisionHomotopyMap hs R i ≫ eqToHom (congrArg (KA).X h) else 0
@@ -98,7 +97,6 @@ def smallAffineSubdivisionHomotopy : Homotopy (smallAffineSubdivision hs R) (SA)
       rw [Homotopy.dNext_succ_chainComplex, Homotopy.prevD_chainComplex]
       simp only [dite_eq_left rfl, eqToHom_refl, Category.comp_id]
       exact sub_eq_iff_eq_add.mp (smallHomotopy_comm hs R n)
-
 
 @[simp]
 theorem smallAffineSubdivisionHomotopy_hom (n : ℕ) :
@@ -132,7 +130,6 @@ private theorem supported_linear_inclusion (n : ℕ) :
     rw [← Functor.map_comp, ← Functor.map_comp, smallSingularSimplicesMap_ι]
   exact HomologicalComplex.congr_hom h n
 
-
 theorem smallAffineSubdivisionMap_naturality_linear (n : ℕ) :
     smallAffineSubdivisionMap hs R n ≫ (Tₛ).f n =
       (Tₛ).f n ≫ smallAffineSubdivisionMap ht R n := by
@@ -144,7 +141,6 @@ theorem smallAffineSubdivisionMap_naturality_linear (n : ℕ) :
     affineSubdivisionMap_naturality_linear]
   rw [← Category.assoc ((Tₛ).f n), supported_linear_inclusion R f hf]
   simp only [Category.assoc]
-
 
 theorem smallAffineSubdivisionHomotopyMap_naturality_linear (n : ℕ) :
     smallAffineSubdivisionHomotopyMap hs R n ≫ (Tₛ).f (n + 1) =

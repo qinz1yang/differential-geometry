@@ -1,17 +1,18 @@
-import DifferentialGeometry.Topology.Manifold.RegularZero.Tangent
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
 
-/-!
-# Finite regular-zero atlases on manifolds
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 
-A regular zero fibre of a finite differentiable map receives charts from actual ambient
-extended charts and finite regular-zero coordinates. The topology is the original subtype topology.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Function Manifold
+open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Manifold.RegularZero
 
@@ -116,25 +117,13 @@ def manifoldFiberChart (t : M → F) (Φ : PartialDiffeomorph I 𝓘(ℝ, F × P
     exact congrArg Prod.snd (Φ.right_inv hz)
   · exact (Φ.toOpenPartialHomeomorph.continuousOn.comp continuous_subtype_val.continuousOn
       (fun x hx => hx)).snd
-  · apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+  · apply Topology.IsEmbedding.subtypeVal.isInducing.continuousOn_iff.mpr
     apply (Φ.symm.toOpenPartialHomeomorph.continuousOn.comp
       (continuous_const.prodMk continuous_id).continuousOn (fun z hz => hz)).congr
     intro z hz
     change (0, z) ∈ Φ.target at hz
     simp only [comp_apply, inv, dite_eq_left hz]
     rfl
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I m M]
-  [FiniteDimensional ℝ F] in
-theorem manifoldFiberChart_symm_apply (t : M → F)
-    (Φ : PartialDiffeomorph I 𝓘(ℝ, F × P) M (F × P) m)
-    (hΦ : ∀ x ∈ Φ.source, (Φ x).1 = t x) (a : {x : M // t x = 0})
-    {z : P} (hz : z ∈ (manifoldFiberChart t Φ hΦ a).target) :
-    ((manifoldFiberChart t Φ hΦ a).symm z).val = Φ.symm (0, z) := by
-  classical
-  change ((if hz' : (0, z) ∈ Φ.target then ⟨Φ.symm (0, z), _⟩ else a) :
-    {x : M // t x = 0}).val = _
-  rw [dite_eq_left (show (0, z) ∈ Φ.target from hz)]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I m M]
   [FiniteDimensional ℝ F] in
@@ -146,7 +135,11 @@ theorem contMDiffOn_manifoldFiberChart_symm (t : M → F)
   apply (Φ.symm.contMDiffOn.comp
     (contDiff_const.prodMk contDiff_id).contMDiff.contMDiffOn (fun z hz => hz)).congr
   intro z hz
-  exact manifoldFiberChart_symm_apply t Φ hΦ a hz
+  classical
+  change ((if hz' : (0, z) ∈ Φ.target then ⟨Φ.symm (0, z), _⟩ else a) :
+    {x // t x = 0}).val = _
+  rw [dite_eq_left (show (0, z) ∈ Φ.target from hz)]
+  rfl
 
 end NativeSlice
 
@@ -270,7 +263,8 @@ theorem contMDiffWithinAt_manifold_lift_of_le {n : ℕ∞ω} (hn : n ≤ m)
   let Φ := manifoldCoordinates hm t ht hreg z
   have hz : f x ∈ Φ.source := (manifoldCoordinates_spec hm t ht hreg z).1
   rw [contMDiffWithinAt_iff_target]
-  refine ⟨(Topology.IsInducing.subtypeVal.continuousWithinAt_iff).mpr hf.continuousWithinAt, ?_⟩
+  refine ⟨(Topology.IsEmbedding.subtypeVal.isInducing.continuousWithinAt_iff).mpr
+    hf.continuousWithinAt, ?_⟩
   change ContMDiffWithinAt J
     𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) n
     (fun y => (Φ (f y)).2) s x
@@ -288,5 +282,107 @@ theorem contMDiff_manifold_lift_of_le {n : ℕ∞ω} (hn : n ≤ m) (hm : m ≠ 
   let _ := manifoldChartedSpace hm t ht hreg
   intro x
   exact contMDiffWithinAt_manifold_lift_of_le hn hm t ht hreg f (hf x) hzero
+
+section RegularLevelInclusion
+
+variable {M₀ : Type*} [TopologicalSpace M₀] [ChartedSpace H M₀] [IsManifold I ∞ M₀]
+
+theorem regularLevel_open_inclusion (V : TopologicalSpace.Opens M₀) (f : V → F) (a : F)
+    (hf : ContMDiff I 𝓘(ℝ, F) ∞ f)
+    (hreg : ∀ x, f x = a → Surjective (mfderiv I 𝓘(ℝ, F) f x)) :
+    let _ := regularFiberChartedSpace f a hf hreg
+    ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I ∞
+        ((Subtype.val : V → M₀) ∘ (Subtype.val : {x // f x = a} → V)) ∧
+      Topology.IsEmbedding ((Subtype.val : V → M₀) ∘ (Subtype.val : {x // f x = a} → V)) ∧
+      ∀ y, Injective (mfderiv 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I
+        ((Subtype.val : V → M₀) ∘ (Subtype.val : {x // f x = a} → V)) y) := by
+  have h : PLift (letI := regularFiberChartedSpace f a hf hreg
+      ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I ∞
+          ((Subtype.val : V → M₀) ∘ (Subtype.val : {x // f x = a} → V)) ∧
+        Topology.IsEmbedding ((Subtype.val : V → M₀) ∘
+          (Subtype.val : {x // f x = a} → V)) ∧
+        ∀ y, Injective (mfderiv 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I
+          ((Subtype.val : V → M₀) ∘ (Subtype.val : {x // f x = a} → V)) y)) := by
+    letI := regularFiberChartedSpace f a hf hreg
+    letI : IsManifold 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) ∞
+        {x // f x = a} := regularFiberIsManifold f a hf hreg
+    have hemb := isSmoothEmbedding_regularFiberInclusion V f a hf hreg
+    exact ⟨hemb.contMDiff, hemb.isEmbedding,
+      fun y => hemb.isImmersion.mfderiv_injective (by simp) y⟩
+  exact h.down
+
+end RegularLevelInclusion
+
+
+section CircleEmbeddingLevel
+
+variable {M₁ : Type*} [TopologicalSpace M₁] [ChartedSpace E M₁]
+  [IsManifold 𝓘(ℝ, E) ∞ M₁] [T2Space M₁]
+
+theorem exists_circle_embedding_level {U : Set M₁} (hU : IsOpen U) {f : M₁ → F}
+    (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f) {a : F}
+    (hreg : ∀ x ∈ U, f x = a → Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f x))
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ F + 1)
+    (hcpt : IsCompact {x | x ∈ U ∧ f x = a}) (hconn : IsConnected {x | x ∈ U ∧ f x = a}) :
+    ∃ γ : Circle → M₁, IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, E) ∞ γ ∧
+      range γ = {x | x ∈ U ∧ f x = a} := by
+  let W : TopologicalSpace.Opens M₁ := ⟨U, hU⟩
+  let G : W → F := fun y => f y.1
+  have hG : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ G := hf.comp (contMDiff_subtype_val (I := 𝓘(ℝ, E)))
+  have hregG : ∀ y : W, G y = a → Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) G y) := by
+    intro y hy
+    rw [show G = fun z : W => f z from rfl, DifferentialGeometry.mfderiv_restrict_open f W y]
+    exact hreg y.1 y.2 hy
+  have himg : (Subtype.val : W → M₁) '' {y | G y = a} = {x | x ∈ U ∧ f x = a} := by
+    ext x
+    constructor
+    · rintro ⟨y, hy, rfl⟩
+      exact ⟨y.2, hy⟩
+    · rintro ⟨hx, hxa⟩
+      exact ⟨⟨x, hx⟩, hxa, rfl⟩
+  have hcptG : IsCompact {y : W | G y = a} := by
+    rw [Topology.IsEmbedding.subtypeVal.isCompact_iff, himg]
+    exact hcpt
+  have hconnG : IsConnected {y : W | G y = a} := by
+    have h2 : IsConnected ((Subtype.val : W → M₁) '' {y : W | G y = a}) := by
+      rw [himg]
+      exact hconn
+    refine ⟨?_, ?_⟩
+    · obtain ⟨x, hx⟩ := h2.nonempty
+      obtain ⟨y, hy, -⟩ := hx
+      exact ⟨y, hy⟩
+    · exact Topology.IsInducing.subtypeVal.isPreconnected_image.mp h2.isPreconnected
+  obtain ⟨d⟩ := OneManifold.nonempty_circle_diffeomorph_regularFiber G a hG hregG hdim hcptG
+    hconnG
+  let _ := regularFiberChartedSpace G a hG hregG
+  have hinc := contMDiff_regularFiberInclusion G a hG hregG
+  let ι := (Subtype.val : W → M₁) ∘ (Subtype.val : {y // G y = a} → W)
+  have hι : ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) 𝓘(ℝ, E) ∞ ι :=
+    (contMDiff_subtype_val (I := 𝓘(ℝ, E))).comp hinc
+  have hemb : Topology.IsEmbedding ι :=
+    Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal
+  have hinj : ∀ y : {y // G y = a}, Injective (mfderiv
+      𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) 𝓘(ℝ, E) ι y) := by
+    intro y
+    have hFd := (hinc y).mdifferentiableAt (by simp)
+    have h2 := (DifferentialGeometry.hasMFDerivAt_subtype_val (I := 𝓘(ℝ, E)) _ y.1).comp y
+      hFd.hasMFDerivAt
+    rw [h2.mfderiv]
+    have hi := mfderiv_regularFiberInclusion_injective G a hG hregG y
+    intro u v huv
+    exact hi huv
+  have hrange : range ι = {x | x ∈ U ∧ f x = a} := by
+    rw [← himg]
+    ext x
+    constructor
+    · rintro ⟨y, rfl⟩
+      exact ⟨y.1, y.2, rfl⟩
+    · rintro ⟨y, hy, rfl⟩
+      exact ⟨⟨y, hy⟩, rfl⟩
+  obtain ⟨h1, h2⟩ := IsSmoothEmbedding.comp_diffeomorph_symm _ hι hemb hinj d.symm
+  exact ⟨_, h1, h2.trans hrange⟩
+
+end CircleEmbeddingLevel
+
 
 end DifferentialGeometry.Manifold.RegularZero

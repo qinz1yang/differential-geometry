@@ -1,16 +1,17 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SChartChristoffel
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChartDerivative
+
+public section
 
 
 noncomputable section
 
-
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Tensor0SBundle
-
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -23,36 +24,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SNabla
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
-    [BoundarylessManifold I M] in
-private lemma tensor0Iso_symm_apply_empty (x : M) (a : ℝ) :
-    (show ContinuousMultilinearMap ℝ (fun _ : Fin 0 => TangentSpace I x) ℝ from
-        ((tensor0Iso (I := I) (M := M) x).symm a))
-      (fun i => Fin.elim0 i) = a := by
-  classical
-  let T₀ : Π y : M, Tensor0SSpace 0 I y :=
-    fun y => if h : y = x then h ▸ ((tensor0Iso (I := I) (M := M) x).symm a) else 0
-  have hT0x : T₀ x = (tensor0Iso (I := I) (M := M) x).symm a := by
-    simp [T₀]
-  have hscalarFn :
-      (show ContinuousMultilinearMap ℝ (fun _ : Fin 0 => TangentSpace I x) ℝ from
-          T₀ x) (0 : Fin 0 → TangentSpace I x) = scalarFn I M T₀ x :=
-    (scalarFn_eq_apply_zero (I := I) (M := M) T₀ x).symm
-  have hscalar :
-      scalarFn I M T₀ x = a := by
-    change (tensor0Iso (I := I) (M := M) x) (T₀ x) = a
-    rw [hT0x]
-    exact (tensor0Iso (I := I) (M := M) x).apply_symm_apply a
-  have h_inputs : (fun i : Fin 0 => Fin.elim0 i) =
-      (0 : Fin 0 → TangentSpace I x) :=
-    Subsingleton.elim _ _
-  rw [h_inputs]
-  rw [← hT0x]
-  rw [hscalarFn, hscalar]
+open DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
     [T2Space M] [BoundarylessManifold I M] in
@@ -60,8 +32,7 @@ private lemma mvfderiv_apply_scalar (f : M → ℝ) (x : M) (v : TangentSpace I 
     mvfderiv (I := I) f x v =
       tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ)) (f x)
         (mfderiv I 𝓘(ℝ) f x v) := by
-  simp only [mvfderiv, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
-  simp only [NormedSpace.fromTangentSpace]
+  rw [DifferentialGeometry.Analysis.Calculus.Manifold.mvfderiv_apply_scalar (I := I) f v]
   rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
@@ -82,7 +53,7 @@ private lemma mfderiv_section_zero_eq_scalarFn
         scalarFn I M T := by
     funext b'
     rw [Tensor0SSpace.eval_eq]
-    rw [scalarFn_eq_apply_zero (I := I) (M := M) T b']
+    rw [Connection.Realization.scalarFn_eq_apply_zero (I := I) (M := M) T b']
     congr 1
     funext i
     exact i.elim0
@@ -91,28 +62,36 @@ private lemma mfderiv_section_zero_eq_scalarFn
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem chartTensor0SCovariantDerivative_eq_abstract_zero
     (g : SmoothRiemannianMetric I M) (α : M)
     (T : Π b : M, Tensor0SSpace 0 I b) (X : Π b : M, TangentSpace I b)
     {b : M} :
     chartTensor0SCovariantDerivative (I := I) 0 g α T X b =
-      Tensor0SNabla.tensor0SCovariantDerivative I M 0
-          (LeviCivita (I := I) g) T b (X b) := by
+      TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0
+          (leviCivitaConnection (I := I) g) T b (X b) := by
   classical
   apply tensor0SSpace_ext
   intro m
   change Tensor0SSpace.eval
       (chartTensor0SCovariantDerivative (I := I) 0 g α T X b) m =
     Tensor0SSpace.eval
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 0
-        (LeviCivita (I := I) g) T b (X b)) m
+      (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0
+        (leviCivitaConnection (I := I) g) T b (X b)) m
   have hm : m = (fun i : Fin 0 => Fin.elim0 i) := by
     funext i; exact i.elim0
   subst hm
   rw [chartTensor0SCovariantDerivative_zero_apply
       (I := I) g α T X b (fun i : Fin 0 => Fin.elim0 i)]
-  rw [tensor0SCovariantDerivative_apply_zero
-      (I := I) (M := M) (LeviCivita (I := I) g) T b (X b)]
+  rw [TensorNabla.Tensor0S.tensor0SCovariantDerivative_apply_zero
+      (I := I) (M := M) (leviCivitaConnection (I := I) g) T b (X b)]
+  have hsymm : ∀ a : ℝ,
+      (show ContinuousMultilinearMap ℝ (fun _ : Fin 0 => TangentSpace I b) ℝ from
+          ((tensor0Iso (I := I) (M := M) b).symm a))
+        (fun i : Fin 0 => Fin.elim0 i) = a := by
+    intro a
+    change (continuousMultilinearCurryFin0 ℝ E ℝ).symm a (fun i : Fin 0 => Fin.elim0 i) = a
+    exact continuousMultilinearCurryFin0_symm_apply_apply a (fun i : Fin 0 => Fin.elim0 i)
   calc
     tangentSpaceModelContinuousLinearEquiv
         (I := 𝓘(ℝ)) (Tensor0SSpace.eval (T b) (fun i => Fin.elim0 i))
@@ -129,8 +108,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_zero
           (mvfderiv (I := I) (scalarFn I M T) b (X b)))
         (fun i : Fin 0 => Fin.elim0 i) :=
       ((Tensor0SSpace.eval_eq _ _).trans
-        (tensor0Iso_symm_apply_empty (I := I) (M := M) b
-          (mvfderiv (I := I) (scalarFn I M T) b (X b)))).symm
+        (hsymm (mvfderiv (I := I) (scalarFn I M T) b (X b)))).symm
 
 end Connection
 end Geometry

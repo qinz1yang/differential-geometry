@@ -1,30 +1,18 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
+module
 
-/-!
-# The frozen output of the cone-fold packet (interface of tiers T3 and T5)
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
 
-`ConeShape.FoldData σ` packages the two-dimensional reflection fold of the triangle
-`σ.triangle` onto `σ.basePlus`, the upper half of the base of the filled block: an open
-`U ⊇ σ.triangle` inside the upper half-plane, a map `f` smooth on `U` with positive Jacobian off
-the apices, reflection-stable open neighbourhoods `V i` of the walls on which `f ∘ σ.refl i =
-conj ∘ f`, the bijection `σ.triangle → σ.basePlus`, the branched apex germs `coneApexOne` and
-`coneApexTwo`, and the cusp control used by the descent: the modulus `‖f z‖` equals the outer
-profile `outerProfile σ.constK Y₁ Y₂ (Im z)` high in the cusp `∞`, and `‖f z + 3/2‖` equals
-`coneProfile σ.constK (cuspZeroHeight z)` deep in the cusp at `0` (one-cone shapes). The walls
-are `foldWall i = {z ∈ σ.triangle | σ.wallSide i z = 0}`. Consequences recorded here: the walls
-map into the real axis, every real value of `basePlus` is attained only on a wall, and
-`√σ.constK ≤ 1/2`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
 open scoped ContDiff ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -60,18 +48,8 @@ structure FoldData where
     ‖f z‖ = outerProfile σ.constK outerY₁ outerY₂ z.im
   cuspZeroBound : ℝ
   cuspZeroBound_pos : 0 < cuspZeroBound
-  norm_f_cuspZero : σ.θ₂ = 0 → ∀ z ∈ U, cuspZeroHeight z < cuspZeroBound →
-    ‖f z + 3 / 2‖ = coneProfile σ.constK (cuspZeroHeight z)
-
-theorem sqrt_constK_le : Real.sqrt σ.constK ≤ 1 / 2 := by
-  rw [Real.sqrt_le_left (by norm_num)]
-  have h1 := Real.cos_le_one σ.θ₁
-  have h2 := Real.cos_le_one σ.θ₂
-  have h3 := σ.cos_θ₁_nonneg
-  have h4 := σ.cos_θ₂_nonneg
-  unfold constK
-  nlinarith [mul_le_mul (by linarith : 1 + Real.cos σ.θ₁ ≤ 2) (by linarith : 1 + Real.cos σ.θ₂ ≤ 2)
-    (by linarith) (by norm_num)]
+  norm_f_cuspZero : σ.θ₂ = 0 → ∀ z ∈ U, Geometry.Hyperbolic.cuspZeroHeight z < cuspZeroBound →
+    ‖f z + 3 / 2‖ = coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z)
 
 theorem foldWall_subset_triangle (i : Fin 3) : σ.foldWall i ⊆ σ.triangle := fun _ hz => hz.1
 
@@ -124,6 +102,6 @@ theorem f_real_of_mem_foldWall {i : Fin 3} {z : ℂ} (hz : z ∈ σ.foldWall i) 
 
 end FoldData
 
-end ConeShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

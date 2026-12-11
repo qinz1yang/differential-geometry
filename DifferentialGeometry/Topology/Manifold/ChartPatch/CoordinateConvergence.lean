@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.ChartPatch.ProtectedGerms
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.SupportedProduct
+module
 
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.ChartTransition
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLocality
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
+public import DifferentialGeometry.Topology.Manifold.ChartPatch.ProtectedGerms
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.CompactLocalization
+
+public section
 
 set_option autoImplicit false
 
@@ -14,7 +16,7 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 theorem exists_fixed_cutoff_chart_patch_with_coordinate_convergence
     {E F H G X α : Type*}
@@ -111,53 +113,10 @@ theorem exists_fixed_cutoff_chart_patch_with_coordinate_convergence
 
 end DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.CheegerGromovCompactness
-
-private theorem eventually_mapsTo_and_mapCPConvergenceOn_of_open_cover
-    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {Y : ℕ → Type*} {U V K : Set E} {p : ℕ}
-    (hU : IsOpen U) (hV : IsOpen V) (hK : IsCompact K) (hKUV : K ⊆ U ∪ V)
-    (f : ∀ i, E → Y i) (d : ∀ i, Y i → F) (T : ∀ i, Set (Y i)) (fInf : E → F)
-    (hleft : ∀ L : Set E, IsCompact L → L ⊆ U →
-      (∀ᶠ i in atTop, MapsTo (f i) L (T i)) ∧
-      MapCPConvergenceOn L p (fun i x ↦ d i (f i x)) fInf)
-    (hright : ∀ L : Set E, IsCompact L → L ⊆ V →
-      (∀ᶠ i in atTop, MapsTo (f i) L (T i)) ∧
-      MapCPConvergenceOn L p (fun i x ↦ d i (f i x)) fInf) :
-    (∀ᶠ i in atTop, MapsTo (f i) K (T i)) ∧
-      MapCPConvergenceOn K p (fun i x ↦ d i (f i x)) fInf := by
-  have hlocal : ∀ x ∈ K, ∃ N ∈ 𝓝 x,
-      (∀ᶠ i in atTop, MapsTo (f i) (K ∩ N) (T i)) ∧
-      MapCPConvergenceOn (K ∩ N) p (fun i x ↦ d i (f i x)) fInf := by
-    intro x hx
-    rcases hKUV hx with hxU | hxV
-    · obtain ⟨N, hN, hclosed, hNU⟩ := exists_mem_nhds_isClosed_subset (hU.mem_nhds hxU)
-      exact ⟨N, hN, hleft (K ∩ N) (hK.inter_right hclosed)
-        (inter_subset_right.trans hNU)⟩
-    · obtain ⟨N, hN, hclosed, hNV⟩ := exists_mem_nhds_isClosed_subset (hV.mem_nhds hxV)
-      exact ⟨N, hN, hright (K ∩ N) (hK.inter_right hclosed)
-        (inter_subset_right.trans hNV)⟩
-  refine ⟨?_, MapCPConvergenceOn.of_nhds hK ?_⟩
-  · apply hK.induction_on (p := fun L ↦ ∀ᶠ i in atTop, MapsTo (f i) L (T i))
-    · exact Eventually.of_forall fun _ _ hx ↦ hx.elim
-    · intro s t hst ht
-      exact ht.mono fun _ hi _ hx ↦ hi (hst hx)
-    · intro s t hs ht
-      filter_upwards [hs, ht] with i hiS hiT x hx
-      exact hx.elim (fun hs ↦ hiS hs) (fun ht ↦ hiT ht)
-    · intro x hx
-      obtain ⟨N, hN, hmem, _⟩ := hlocal x hx
-      exact ⟨K ∩ N, inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds hN), hmem⟩
-  · intro x hx
-    obtain ⟨N, hN, _, hconv⟩ := hlocal x hx
-    exact ⟨N, hN, hconv⟩
-
-end DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 theorem exists_fixed_cutoff_chart_patch_preserving_chart_convergence
     {E X α : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -249,7 +208,7 @@ theorem exists_fixed_cutoff_chart_patch_preserving_chart_convergence
     by_cases hxT : σ a x ∈ T
     · exact Or.inl ⟨(hKW hx).1, (hKW hx).2, hxT⟩
     · exact Or.inr ⟨(hKW hx).1, (hKW hx).2, fun hs ↦ hxT (hχT ⟨(hKW hx).2, hs⟩)⟩
-  apply eventually_mapsTo_and_mapCPConvergenceOn_of_open_cover hU hV hK hKUV
+  apply DifferentialGeometry.Analysis.Calculus.MapConvergence.of_open_cover_compact hU hV hK hKUV
     (fun i ↦ g i ∘ σ a) (fun i ↦ (d a i).symm) (fun i ↦ (d a i).target) id
   · intro L hL hLU
     apply mapCPConvergenceOn_chart_inverse_comp_of_partialDiffeomorph_transitions

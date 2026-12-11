@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.SecondDerivative
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Higher
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Higher
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.SecondDerivative
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,21 +19,36 @@ variable {V : Type*}
 def baseD3Holder (alpha : NNReal) (x : V) : Real :=
   ‖x‖ ^ (alpha : Real) * baseD3Maj x
 
-omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
-omit [FiniteDimensional ℝ V] in
-theorem baseD3Holder_nonneg (alpha : NNReal) (x : V) :
-    0 ≤ baseD3Holder alpha x :=
-  mul_nonneg (Real.rpow_nonneg (norm_nonneg x) _) (baseD3Maj_nonneg x)
-
 theorem baseD3Holder_int {alpha : NNReal} (halpha : alpha ≤ 1) :
     Integrable (baseD3Holder alpha : V → Real) := by
+  have hdim : 0 < Module.finrank ℝ V := Module.finrank_pos
   have hfirst : Integrable (fun x : V => ‖x‖ * baseD3Maj x) := by
-    have h4 := (gaussMoment_int (V := V) 4
-      (by positivity : (0 : Real) < (4 : Real)⁻¹)).const_mul
+    have h4 := (MeasureTheory.integrable_norm_rpow_mul_exp_neg_mul_sq_norm
+      (V := V) (a := (4 : Real)⁻¹) (p := 4) (by positivity) (by norm_num)).const_mul
         ((8 : Real)⁻¹ * (baseHeatMass V)⁻¹)
-    have h2 := (gaussMoment_int (V := V) 2
-      (by positivity : (0 : Real) < (4 : Real)⁻¹)).const_mul
+    have h2 := (MeasureTheory.integrable_norm_rpow_mul_exp_neg_mul_sq_norm
+      (V := V) (a := (4 : Real)⁻¹) (p := 2) (by positivity) (by norm_num)).const_mul
         ((3 / 4 : Real) * (baseHeatMass V)⁻¹)
+    have h4' : Integrable (fun x : V =>
+        ((8 : Real)⁻¹ * (baseHeatMass V)⁻¹) *
+          (‖x‖ ^ 4 * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2))) := by
+      convert h4 using 1
+      funext x
+      change ((8 : Real)⁻¹ * (baseHeatMass V)⁻¹) *
+          (‖x‖ ^ 4 * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2)) =
+        ((8 : Real)⁻¹ * (baseHeatMass V)⁻¹) *
+          (‖x‖ ^ (4 : Real) * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2))
+      rw [Real.rpow_ofNat]
+    have h2' : Integrable (fun x : V =>
+        ((3 / 4 : Real) * (baseHeatMass V)⁻¹) *
+          (‖x‖ ^ 2 * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2))) := by
+      convert h2 using 1
+      funext x
+      change ((3 / 4 : Real) * (baseHeatMass V)⁻¹) *
+          (‖x‖ ^ 2 * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2)) =
+        ((3 / 4 : Real) * (baseHeatMass V)⁻¹) *
+          (‖x‖ ^ (2 : Real) * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2))
+      rw [Real.rpow_ofNat]
     have heq : (fun x : V => ‖x‖ * baseD3Maj x) = fun x : V =>
         ((8 : Real)⁻¹ * (baseHeatMass V)⁻¹) *
             (‖x‖ ^ 4 * Real.exp (-(4 : Real)⁻¹ * ‖x‖ ^ 2)) +
@@ -39,7 +58,7 @@ theorem baseD3Holder_int {alpha : NNReal} (halpha : alpha ≤ 1) :
       unfold baseD3Maj baseHeat
       ring
     rw [heq]
-    exact h4.add h2
+    exact h4'.add h2'
   have hmajor : Integrable (fun x : V => (1 + ‖x‖) * baseD3Maj x) := by
     have h := (baseD3Maj_int (V := V)).add hfirst
     have heq : (fun x : V => (1 + ‖x‖) * baseD3Maj x) =
@@ -56,7 +75,8 @@ theorem baseD3Holder_int {alpha : NNReal} (halpha : alpha ≤ 1) :
       fun_prop
     exact (hpow.mul hmaj).aestronglyMeasurable
   filter_upwards with x
-  rw [Real.norm_eq_abs, abs_of_nonneg (baseD3Holder_nonneg alpha x)]
+  rw [Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ baseD3Holder alpha x from
+    mul_nonneg (Real.rpow_nonneg (norm_nonneg x) _) (baseD3Maj_nonneg x))]
   have hrpow : ‖x‖ ^ (alpha : Real) ≤ 1 + ‖x‖ := by
     by_cases hx : ‖x‖ ≤ 1
     · exact (Real.rpow_le_one (norm_nonneg x) hx alpha.coe_nonneg).trans
@@ -71,7 +91,7 @@ def heatC3Holder (alpha : NNReal) : Real :=
 
 omit [Nontrivial V] in
 theorem heatC3Holder_nonneg (alpha : NNReal) : 0 ≤ heatC3Holder (V := V) alpha :=
-  integral_nonneg (baseD3Holder_nonneg alpha)
+  integral_nonneg (fun x => mul_nonneg (Real.rpow_nonneg (norm_nonneg x) _) (baseD3Maj_nonneg x))
 
 def heatD3Holder (alpha : NNReal) (t : Real) (x : V) : Real :=
   ((heatScale t) ^ Module.finrank Real V)⁻¹ * (heatScale t)⁻¹ *
@@ -94,7 +114,7 @@ theorem heatD3Holder_nonneg (alpha : NNReal) {t : Real} (ht : 0 < t) (x : V) :
           (inv_nonneg.mpr (heatScale_pos ht).le))
         (inv_nonneg.mpr (heatScale_pos ht).le))
       (Real.rpow_nonneg (heatScale_pos ht).le _))
-    (baseD3Holder_nonneg alpha _)
+    (mul_nonneg (Real.rpow_nonneg (norm_nonneg _) _) (baseD3Maj_nonneg _))
 
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 omit [FiniteDimensional ℝ V] in
@@ -185,7 +205,7 @@ theorem heatD3_holder_bound (alpha : NNReal) {t : Real} (ht : 0 < t)
     _ = ‖u‖ * ‖v‖ * ‖w‖ *
         (‖x‖ ^ (alpha : Real) * heatD3Maj t x) := by ring
 
-theorem integral_holderD3 {alpha : NNReal} (halpha : alpha ≤ 1)
+theorem integral_thirdDerivative_holderBound {alpha : NNReal} (halpha : alpha ≤ 1)
     {t : Real} (ht : 0 < t) (u v w : V) :
     (∫ x : V, ‖heatD3 t u v w x‖ * ‖x‖ ^ (alpha : Real)) ≤
       ‖u‖ * ‖v‖ * ‖w‖ * holderThirdHeatScale alpha t *
@@ -259,20 +279,6 @@ def heatD3Cancel (t : Real) (u v w : V) (f : V → F) (x : V) : F :=
 def heatD3Convolution (t : Real) (u v w : V) (f : V → F) (x : V) : F :=
   ∫ y : V, heatD3 t u v w y • f (x - y)
 
-omit [InnerProductSpace Real V] [FiniteDimensional Real V]
-  [MeasurableSpace V] [BorelSpace V] [Nontrivial V]
-  [NormedSpace Real F] [CompleteSpace F] in
-private theorem holder_shift_bound_d3 {alpha K : NNReal} {f : V → F}
-    (hf : HolderWith K alpha f) (x y : V) :
-    ‖f (x - y) - f x‖ ≤ (K : Real) * ‖y‖ ^ (alpha : Real) := by
-  have hxy : dist (x - y) x = ‖y‖ := by
-    rw [dist_eq_norm]
-    have : (x - y) - x = -y := by abel
-    rw [this, norm_neg]
-  have h := hf.dist_le (x - y) x
-  rw [dist_eq_norm, hxy] at h
-  exact h
-
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] [CompleteSpace F] in
 omit [FiniteDimensional ℝ V] in
 private theorem d3_cancel_bound_of_holder {alpha K : NNReal}
@@ -285,7 +291,7 @@ private theorem d3_cancel_bound_of_holder {alpha K : NNReal}
         ‖heatD3 t u v w y‖ * ‖f (x - y) - f x‖ := by
       rw [norm_smul, Real.norm_eq_abs]
     _ ≤ ‖heatD3 t u v w y‖ * ((K : Real) * ‖y‖ ^ (alpha : Real)) :=
-      mul_le_mul_of_nonneg_left (holder_shift_bound_d3 hf x y) (norm_nonneg _)
+      mul_le_mul_of_nonneg_left (holderWith_norm_sub_le hf x y) (norm_nonneg _)
     _ ≤ (‖u‖ * ‖v‖ * ‖w‖ * heatD3Maj t y) *
         ((K : Real) * ‖y‖ ^ (alpha : Real)) := by
       gcongr
@@ -328,20 +334,10 @@ theorem heatD3Convolution_eq_cancel_of_holder {alpha K : NNReal}
     {t : Real} (ht : 0 < t) {f : V → F} (hf : HolderWith K alpha f)
     (u v w x : V) :
     heatD3Convolution t u v w f x = heatD3Cancel t u v w f x := by
-  have hcancel := heatD3Cancel_int_of_holder halpha0 halpha1 ht hf u v w x
-  have hconst := (heatD3_int (V := V) ht u v w).smul_const (f x)
-  unfold heatD3Convolution heatD3Cancel
-  calc
-    (∫ y : V, heatD3 t u v w y • f (x - y)) =
-        ∫ y : V, heatD3 t u v w y • (f (x - y) - f x) +
-          heatD3 t u v w y • f x := by
-      apply integral_congr_ae
-      filter_upwards with y
-      simp only [smul_sub, sub_add_cancel]
-    _ = (∫ y : V, heatD3 t u v w y • (f (x - y) - f x)) +
-          ∫ y : V, heatD3 t u v w y • f x := integral_add hcancel hconst
-    _ = ∫ y : V, heatD3 t u v w y • (f (x - y) - f x) := by
-      rw [integral_smul_const, integral_heatD3_zero, zero_smul, add_zero]
+  exact MeasureTheory.integral_kernel_smul_eq_centered_of_integral_eq_zero
+    (K := fun y : V => heatD3 t u v w y) (f := f)
+    (heatD3_int ht u v w) (integral_heatD3_zero t u v w) x
+    (heatD3Convolution_int_of_holder halpha0 halpha1 ht hf u v w x)
 
 omit [CompleteSpace F] in
 theorem heatD3Cancel_norm_of_holder {alpha K : NNReal}
@@ -350,22 +346,36 @@ theorem heatD3Cancel_norm_of_holder {alpha K : NNReal}
     ‖heatD3Cancel t u v w f x‖ ≤
       ‖u‖ * ‖v‖ * ‖w‖ * (K : Real) * holderThirdHeatScale alpha t *
         heatC3Holder (V := V) alpha := by
+  have hmajor : Integrable
+      (fun y : V => (‖u‖ * ‖v‖ * ‖w‖) * heatD3Holder alpha t y) :=
+    (heatD3Holder_int (V := V) halpha ht).const_mul _
+  have hK : Integrable
+      (fun y : V => ‖heatD3 t u v w y‖ * ‖y‖ ^ (alpha : Real)) := by
+    refine hmajor.mono' ?_ ?_
+    · apply Continuous.aestronglyMeasurable
+      have hpow : Continuous (fun y : V => ‖y‖ ^ (alpha : Real)) :=
+        continuous_norm.rpow_const (fun _ => Or.inr alpha.coe_nonneg)
+      have hd3 : Continuous (fun y : V => heatD3 t u v w y) := by
+        unfold heatD3 baseD3 baseHeat baseHeatMass heatScale
+        fun_prop
+      exact hd3.norm.mul hpow
+    filter_upwards with y
+    rw [Real.norm_of_nonneg
+      (mul_nonneg (norm_nonneg _) (Real.rpow_nonneg (norm_nonneg y) _))]
+    exact heatD3_holder_bound alpha ht u v w y
   unfold heatD3Cancel
   calc
     ‖∫ y : V, heatD3 t u v w y • (f (x - y) - f x)‖ ≤
-        ∫ y : V, (‖u‖ * ‖v‖ * ‖w‖ * (K : Real)) *
-          heatD3Holder alpha t y :=
-      norm_integral_le_of_norm_le
-        ((heatD3Holder_int (V := V) halpha ht).const_mul _)
-        (Filter.Eventually.of_forall fun y =>
-          d3_cancel_bound_of_holder ht hf u v w x y)
-    _ = (‖u‖ * ‖v‖ * ‖w‖ * (K : Real)) *
-        (t⁻¹ * (heatScale t)⁻¹ * (heatScale t) ^ (alpha : Real) *
-          heatC3Holder (V := V) alpha) := by
-      rw [integral_const_mul, integral_heatD3Holder alpha ht]
+        (K : Real) * ∫ y : V, ‖heatD3 t u v w y‖ * ‖y‖ ^ (alpha : Real) :=
+      MeasureTheory.norm_integral_kernel_smul_sub_le_of_holder
+        (K := fun y : V => heatD3 t u v w y) (f := f) (alpha := alpha) (C := K)
+        hK hf x
+    _ ≤ (K : Real) * ∫ y : V, (‖u‖ * ‖v‖ * ‖w‖) * heatD3Holder alpha t y := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity : (0 : Real) ≤ (K : Real))
+      exact integral_mono hK hmajor (fun y => heatD3_holder_bound alpha ht u v w y)
     _ = ‖u‖ * ‖v‖ * ‖w‖ * (K : Real) * holderThirdHeatScale alpha t *
         heatC3Holder (V := V) alpha := by
-      rw [holderThirdHeatScale_eq alpha ht]
+      rw [integral_const_mul, integral_heatD3Holder alpha ht, holderThirdHeatScale_eq alpha ht]
       ring
 
 theorem heatD3Convolution_norm_of_holder {alpha K : NNReal}

@@ -1,14 +1,189 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedBall
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
-import DifferentialGeometry.Analysis.Integration.Lp.Product
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
-import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceMixedRegularity
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationAffine
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationClassical
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzW1
-import DifferentialGeometry.Geometry.Metric.Family.Pullback
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+module
+
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedBall
+public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceMixedRegularity
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquationClassical
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzW1
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
+public import DifferentialGeometry.Geometry.Metric.Family.Pullback
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Determinant
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeAffine
+
+@[expose] public section
+
+section WeakEquationAffineBody
+
+noncomputable section
+
+open MeasureTheory Set
+open scoped ContDiff Matrix
+
+namespace DifferentialGeometry.Analysis.Parabolic
+
+open DifferentialGeometry.Analysis.Sobolev
+
+theorem weak_divergence_comp_spatial_affineEquiv
+    {d m : ℕ} (e : EuclideanSpace ℝ (Fin d) ≃ᴬ[ℝ] EuclideanSpace ℝ (Fin m))
+    {J : Set ℝ} {Ω : Set (EuclideanSpace ℝ (Fin m))}
+    {U R : ℝ × EuclideanSpace ℝ (Fin m) → ℝ}
+    {V : Fin m → ℝ × EuclideanSpace ℝ (Fin m) → ℝ}
+    (hV : ∀ i, LocallyIntegrableOn (V i) (J ×ˢ Ω)
+      ((volume : Measure ℝ).prod (volume : Measure (EuclideanSpace ℝ (Fin m)))))
+    (hweak : ∀ φ : ℝ × EuclideanSpace ℝ (Fin m) → ℝ,
+      ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ J ×ˢ Ω →
+      (∫ p in J ×ˢ Ω, U p * fderiv ℝ φ p (1, 0) ∂volume.prod volume) =
+        (∑ i, ∫ p in J ×ˢ Ω, V i p * fderiv ℝ φ p (0, EuclideanSpace.single i 1)
+          ∂volume.prod volume) - ∫ p in J ×ˢ Ω, R p * φ p ∂volume.prod volume) :
+    ∀ φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ,
+      ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ J ×ˢ (e ⁻¹' Ω) →
+      (∫ p in J ×ˢ (e ⁻¹' Ω), U (p.1, e p.2) * fderiv ℝ φ p (1, 0) ∂volume.prod volume) =
+        (∑ j, ∫ p in J ×ˢ (e ⁻¹' Ω),
+          (∑ i, e.toAffineEquiv.linear.symm (EuclideanSpace.single i 1) j * V i (p.1, e p.2)) *
+            fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂volume.prod volume) -
+        ∫ p in J ×ˢ (e ⁻¹' Ω), R (p.1, e p.2) * φ p ∂volume.prod volume := by
+  let ep := (ContinuousAffineEquiv.refl ℝ ℝ).prodCongr e
+  let μ : Measure (ℝ × EuclideanSpace ℝ (Fin d)) := volume.prod volume
+  let ν : Measure (ℝ × EuclideanSpace ℝ (Fin m)) := volume.prod volume
+  let W := fun i j => e.toAffineEquiv.linear.symm (EuclideanSpace.single i 1) j
+  have hpre : ep ⁻¹' (J ×ˢ Ω) = J ×ˢ (e ⁻¹' Ω) := rfl
+  have htime : ep.toAffineEquiv.linear (1, 0) = (1, 0) := by
+    change ((1 : ℝ), e.toAffineEquiv.linear 0) = (1, 0)
+    rw [map_zero]
+  have hspace (i : Fin m) : ep.toAffineEquiv.linear
+      (0, e.toAffineEquiv.linear.symm (EuclideanSpace.single i 1)) = (0, EuclideanSpace.single i 1) := by
+    change ((0 : ℝ), e.toAffineEquiv.linear
+      (e.toAffineEquiv.linear.symm (EuclideanSpace.single i 1))) = (0, EuclideanSpace.single i 1)
+    rw [LinearEquiv.apply_symm_apply]
+  have ht := weak_divergence_comp_affineEquiv ep (μ := μ) (ν := ν) Finset.univ (1, 0)
+    (fun i : Fin m => (0, e.toAffineEquiv.linear.symm (EuclideanSpace.single i 1)))
+    (U := U) (V := V) (R := R)
+    (fun φ hφ hφc hφs => by simpa only [htime, hspace] using hweak φ hφ hφc hφs)
+  intro φ hφ hφc hφs
+  have hbase := ht φ hφ hφc (hpre.symm ▸ hφs)
+  change (∫ p in J ×ˢ (e ⁻¹' Ω), U (ep p) * fderiv ℝ φ p (1, 0) ∂μ) = _
+  rw [hpre] at hbase
+  rw [hbase]
+  congr 1
+  have hdir (p : ℝ × EuclideanSpace ℝ (Fin d)) (i : Fin m) :
+      fderiv ℝ φ p (0, e.toAffineEquiv.linear.symm (EuclideanSpace.single i 1)) =
+        ∑ j, W i j * fderiv ℝ φ p (0, EuclideanSpace.single j 1) := by
+    have hv : (∑ j, W i j • EuclideanSpace.single j 1) =
+        e.toAffineEquiv.linear.symm (EuclideanSpace.single i 1) := by
+      simpa only [EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply] using
+        (EuclideanSpace.basisFun (Fin d) ℝ).sum_repr
+          (e.toAffineEquiv.linear.symm (EuclideanSpace.single i 1))
+    have hp : (∑ j, W i j • ((0 : ℝ), EuclideanSpace.single j 1)) =
+        (0, e.toAffineEquiv.linear.symm (EuclideanSpace.single i 1)) := by
+      simpa only [map_sum, map_smul, ContinuousLinearMap.inr_apply] using
+        congrArg (ContinuousLinearMap.inr ℝ ℝ (EuclideanSpace ℝ (Fin d))) hv
+    conv_lhs => rw [← hp]
+    simp only [map_sum, map_smul, smul_eq_mul]
+  have hVp (i) : LocallyIntegrableOn (V i ∘ ep) (J ×ˢ (e ⁻¹' Ω)) μ := by
+    simpa only [hpre] using (hV i).comp_affineEquiv ep (μ := μ)
+  have hint (i : Fin m) (j : Fin d) : Integrable
+      (fun p => V i (ep p) * fderiv ℝ φ p (0, EuclideanSpace.single j 1))
+      (μ.restrict (J ×ˢ (e ⁻¹' Ω))) := by
+    let ψ := fun p => fderiv ℝ φ p (0, EuclideanSpace.single j 1)
+    have hψ : Continuous ψ := (hφ.continuous_fderiv (by simp)).clm_apply continuous_const
+    have hψc : HasCompactSupport ψ := hφc.fderiv_apply (𝕜 := ℝ) _
+    have hψs : tsupport ψ ⊆ J ×ˢ (e ⁻¹' Ω) := (tsupport_fderiv_apply_subset ℝ _).trans hφs
+    apply Integrable.mono_measure _ Measure.restrict_le_self
+    apply (integrableOn_iff_integrable_of_support_subset
+      ((subset_tsupport (fun p => V i (ep p) * ψ p)).trans tsupport_mul_subset_right)).mp
+    exact ((hVp i).integrableOn_compact_subset hψs hψc).mul_continuousOn hψ.continuousOn hψc
+  have hl (i j p) : V i (ep p) * (W i j * fderiv ℝ φ p (0, EuclideanSpace.single j 1)) =
+      W i j * (V i (ep p) * fderiv ℝ φ p (0, EuclideanSpace.single j 1)) := by ring
+  simp only [hdir, Finset.mul_sum, hl, Finset.sum_mul, mul_assoc]
+  have hsleft (i) :
+      (∫ p in J ×ˢ (e ⁻¹' Ω), ∑ j, W i j * (V i (ep p) *
+        fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ∂μ) =
+      ∑ j, ∫ p in J ×ˢ (e ⁻¹' Ω), W i j * (V i (ep p) *
+        fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ∂μ :=
+    integral_finsetSum _ (fun j _ => (hint i j).const_mul (W i j))
+  have hsright (j) :
+      (∫ p in J ×ˢ (e ⁻¹' Ω), ∑ i, W i j * (V i (ep p) *
+        fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ∂μ) =
+      ∑ i, ∫ p in J ×ˢ (e ⁻¹' Ω), W i j * (V i (ep p) *
+        fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ∂μ :=
+    integral_finsetSum _ (fun i _ => (hint i j).const_mul (W i j))
+  change (∑ i, ∫ p in J ×ˢ (e ⁻¹' Ω), ∑ j, W i j * (V i (ep p) *
+    fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ∂μ) =
+      ∑ j, ∫ p in J ×ˢ (e ⁻¹' Ω), ∑ i, W i j * (V i (ep p) *
+        fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ∂μ
+  simp only [hsleft, hsright]
+  exact Finset.sum_comm
+
+theorem weighted_divergence_comp_spatial_affineEquiv
+    {d : ℕ} (e : EuclideanSpace ℝ (Fin d) ≃ᴬ[ℝ] EuclideanSpace ℝ (Fin d))
+    {J : Set ℝ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
+    {ρ U R : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    {K : ℝ × EuclideanSpace ℝ (Fin d) → Fin d → ℝ}
+    {A : ℝ × EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ}
+    (hV : ∀ j, LocallyIntegrableOn (fun p => ((A p).transpose *ᵥ K p) j) (J ×ˢ Ω)
+      ((volume : Measure ℝ).prod (volume : Measure (EuclideanSpace ℝ (Fin d)))))
+    (hweak : ∀ φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ,
+      ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ J ×ˢ Ω →
+      (∫ p in J ×ˢ Ω, ρ p * U p * fderiv ℝ φ p (1, 0) ∂volume.prod volume) =
+        (∑ j, ∫ p in J ×ˢ Ω, ((A p).transpose *ᵥ K p) j *
+          fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂volume.prod volume) -
+        ∫ p in J ×ˢ Ω, R p * φ p ∂volume.prod volume) :
+    let C := LinearMap.toMatrix (EuclideanSpace.basisFun (Fin d) ℝ).toBasis
+      (EuclideanSpace.basisFun (Fin d) ℝ).toBasis e.toAffineEquiv.linear.toLinearMap
+    let c := |e.toAffineEquiv.linear.toLinearMap.det|
+    let ρ' := fun p : ℝ × EuclideanSpace ℝ (Fin d) => c * ρ (p.1, e p.2)
+    let K' := fun p : ℝ × EuclideanSpace ℝ (Fin d) => C.transpose *ᵥ K (p.1, e p.2)
+    let A' := fun p : ℝ × EuclideanSpace ℝ (Fin d) => c • (C⁻¹ * A (p.1, e p.2) * C⁻¹.transpose)
+    ∀ φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ,
+      ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ J ×ˢ (e ⁻¹' Ω) →
+      (∫ p in J ×ˢ (e ⁻¹' Ω), ρ' p * U (p.1, e p.2) * fderiv ℝ φ p (1, 0)
+        ∂volume.prod volume) =
+        (∑ j, ∫ p in J ×ˢ (e ⁻¹' Ω), ((A' p).transpose *ᵥ K' p) j *
+          fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂volume.prod volume) -
+        ∫ p in J ×ˢ (e ⁻¹' Ω), c * R (p.1, e p.2) * φ p ∂volume.prod volume := by
+  intro C c ρ' K' A' φ hφ hφc hφs
+  let b := (EuclideanSpace.basisFun (Fin d) ℝ).toBasis
+  have hC : IsUnit C.det := e.toAffineEquiv.linear.isUnit_det b b
+  have hCi : C⁻¹ = LinearMap.toMatrix b b e.toAffineEquiv.linear.symm.toLinearMap := by
+    apply Matrix.inv_eq_left_inv
+    simpa only [LinearEquiv.symm_comp, LinearMap.toMatrix_id] using
+      (LinearMap.toMatrix_comp b b b e.toAffineEquiv.linear.symm.toLinearMap
+        e.toAffineEquiv.linear.toLinearMap).symm
+  have hCi_apply (i j) : C⁻¹ i j =
+      e.toAffineEquiv.linear.symm (EuclideanSpace.single j 1) i := by
+    rw [hCi]
+    simp only [LinearMap.toMatrix_apply, b, OrthonormalBasis.coe_toBasis,
+      OrthonormalBasis.coe_toBasis_repr_apply, EuclideanSpace.basisFun_apply,
+      EuclideanSpace.basisFun_repr, LinearEquiv.coe_coe]
+  have hflux (p : ℝ × EuclideanSpace ℝ (Fin d)) :
+      (A' p).transpose *ᵥ K' p =
+        c • (C⁻¹ *ᵥ ((A (p.1, e p.2)).transpose *ᵥ K (p.1, e p.2))) := by
+    dsimp only [A', K']
+    rw [Matrix.transpose_smul, Matrix.smul_mulVec, Matrix.transpose_mul,
+      Matrix.transpose_mul, Matrix.transpose_transpose]
+    congr 1
+    simp only [Matrix.mulVec_mulVec]
+    congr 1
+    rw [Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.transpose_mul,
+      Matrix.mul_nonsing_inv C hC, Matrix.transpose_one, Matrix.mul_one]
+  have h := weak_divergence_comp_spatial_affineEquiv e (U := fun p => ρ p * U p)
+    (V := fun j p => ((A p).transpose *ᵥ K p) j) (R := R) hV hweak φ hφ hφc hφs
+  have hi (p : ℝ × EuclideanSpace ℝ (Fin d)) (j) :
+      ((A' p).transpose *ᵥ K' p) j =
+        c * ∑ i, e.toAffineEquiv.linear.symm (EuclideanSpace.single i 1) j *
+          ((A (p.1, e p.2)).transpose *ᵥ K (p.1, e p.2)) i := by
+    rw [hflux]
+    simp only [Pi.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct, hCi_apply]
+  simp only [ρ', hi, mul_assoc, integral_const_mul, ← Finset.mul_sum]
+  simpa only [mul_assoc, mul_sub] using congrArg (fun x : ℝ => c * x) h
+
+end DifferentialGeometry.Analysis.Parabolic
+end
+end WeakEquationAffineBody
 
 noncomputable section
 
@@ -19,8 +194,8 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 
@@ -101,8 +276,8 @@ private theorem exists_local_contDiffOn_ae_eq_of_raw_metric_equation
     {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace n) M]
     [IsManifold (𝓡∂ n) ∞ M] [T2Space M] [CompactSpace M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric (𝓡∂ n) M}
-    (hG : MetricFamilySmoothOn D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric (𝓡∂ n) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω Ω₀ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -135,12 +310,12 @@ private theorem exists_local_contDiffOn_ae_eq_of_raw_metric_equation
     filter_upwards [hKw, Measure.ae_ae_of_ae_prod hV,
       Measure.ae_ae_of_ae_prod (hP i)] with t ht hu hk
     exact (ht i).congr_ae (Filter.EventuallyEq.symm hu) (Filter.EventuallyEq.symm hk)
-  let G : MetricConnectionFamilyOn (I := 𝓡∂ n) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := 𝓡∂ n) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hAc (i j) : ContinuousOn (fun p => A p i j) (Icc a b ×ˢ Ω) :=
-    ((weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
+    ((Dirichlet.weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
       (prod_mono hreg (subset_closure.trans hΩs))).continuousOn
   have hAK (i j) : LocallyIntegrableOn (fun p => A p i j * K p i)
       (Icc a b ×ˢ Ω) (volume.prod volume) := by
@@ -323,14 +498,14 @@ theorem weak_metric_divergence_comp_closedCell_chart
   have hρ (p : ℝ × EuStd) (hp : p.2 ∈ f ⁻¹' Ω) :
       densityOnEuclid (h p.1) β p.2 =
         |e.toAffineEquiv.linear.toLinearMap.det| * ρ (p.1, f p.2) := by
-    have hh := densityOnEuclid_closedCell_chart_pullback_eq_abs_det_mul
+    have hh := MetricExtension.ClosedBall.densityOnEuclid_closedCell_chart_pullback_eq_abs_det_mul
       (g p.1) α e he hβ (hΩ p.2 hp)
     simpa only [L, ContinuousLinearEquiv.apply_symm_apply] using hh
   have hA (p : ℝ × EuStd) (hp : p.2 ∈ f ⁻¹' Ω) :
       A' p = |e.toAffineEquiv.linear.toLinearMap.det| • (C⁻¹ * A (p.1, f p.2) * C⁻¹.transpose) := by
     ext i j
     simp only [Matrix.smul_apply, smul_eq_mul]
-    have hh := weightedInvGramOnEuclid_closedCell_chart_pullback_eq_congruence
+    have hh := MetricExtension.ClosedBall.weightedInvGramOnEuclid_closedCell_chart_pullback_eq_congruence
       (g p.1) α e he hβ (hΩ p.2 hp) i j
     simpa only [L, C, A, A', f, Matrix.of_apply, ContinuousLinearEquiv.apply_symm_apply] using hh
   have hz (p : ℝ × EuStd) (hp : p.2 ∉ f ⁻¹' Ω) (v : ℝ × EuStd) : fderiv ℝ φ p v = 0 := by
@@ -364,8 +539,8 @@ private theorem exists_local_contDiffOn_ae_eq_on_closedCell
     {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (m + 1))) H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     (α : M) (e : EuN ≃ᴬ[ℝ] EuN)
     (he : ∀ x : ClosedCell (m + 1), e x.val ∈ interior (extChartAt I α).target)
     {β : ClosedCell (m + 1)} (hβ : ‖β.val‖ < 1)
@@ -399,7 +574,7 @@ private theorem exists_local_contDiffOn_ae_eq_on_closedCell
       (fun x : ClosedCell (m + 1) => (extChartAt I α).symm (e x.val))
       (contMDiff_extChartAt_symm_comp_affine_closedCell α e he)
       (fun x => injective_mfderiv_extChartAt_symm_comp_affine_closedCell α e (he x))
-  have hh : MetricFamilySmoothOn D h := hG.of_pullback h
+  have hh : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D h := hG.of_pullback h
     (fun x : ClosedCell (m + 1) => (extChartAt I α).symm (e x.val))
     (contMDiff_extChartAt_symm_comp_affine_closedCell α e he) (fun _ _ _ _ => rfl)
   have hpre : s ⁻¹' (s '' Ω) = Ω := s.injective.preimage_image Ω
@@ -446,8 +621,8 @@ private theorem exists_local_contDiffOn_ae_eq_on_closedCell
           (fun i => K' p i)) j * fderiv ℝ φ p (0, EuclideanSpace.single j 1)
             ∂μ.prod (volume.restrict Ω) := by
     have hk (p : ℝ × EuStd) : (fun i => K' p i) =
-        (LinearMap.toMatrix (DifferentialGeometry.Tensor.Coordinates.chartModelBasis EuN)
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis EuN)
+        (LinearMap.toMatrix (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis EuN)
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis EuN)
           e.toAffineEquiv.linear.toLinearMap).transpose *ᵥ (fun i => K (p.1, s p.2) i) := by
       have hk := adjoint_apply_eq_mulVec s.toContinuousAffineMap.contLinear (K (p.1, s p.2))
       dsimp only at hk
@@ -466,8 +641,8 @@ private theorem contDiffOn_of_metric_equation_succ
     {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (m + 1))) H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ (toEuclidean : EuN ≃L[ℝ] EuStd) '' interior (extChartAt I α).target) :
@@ -493,7 +668,11 @@ private theorem contDiffOn_of_metric_equation_succ
   obtain ⟨c, ha₁c, hct⟩ := exists_between ha₁t
   obtain ⟨d, htd, hdb₁⟩ := exists_between htb₁
   have htime : Icc a₁ b₁ ⊆ Ioo a b := fun t ht => ⟨haa₁.trans_le ht.1, ht.2.trans_lt hb₁b⟩
-  let L : EuN ≃L[ℝ] EuStd := toEuclidean
+  let L : EuN ≃L[ℝ] EuStd := @_root_.toEuclidean EuN
+    (inferInstance : AddCommGroup EuN) (inferInstance : TopologicalSpace EuN)
+    (inferInstance : IsTopologicalAddGroup EuN) (inferInstance : T2Space EuN)
+    (inferInstance : Module ℝ EuN) (inferInstance : ContinuousSMul ℝ EuN)
+    (inferInstance : FiniteDimensional ℝ EuN)
   have hx : L.symm p.2 ∈ interior (extChartAt I α).target := by
     obtain ⟨y, hy, heq⟩ := hΩs hp.2
     rw [← heq]
@@ -524,59 +703,57 @@ private theorem contDiffOn_of_metric_equation_succ
     ((hW.inter (hΩ.preimage s.continuous)).mem_nhds ⟨hzW, by simpa only [mem_preimage, hsz] using hp.2⟩)
   let V := Metric.ball z r
   let V₀ := Metric.ball z (r / 2)
-  have hVc : IsCompact (closure V) := (isCompact_closedBall z r).of_isClosed_subset isClosed_closure
-    (closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall)
-  have hVs : closure V ⊆ W := (closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall).trans
-    (fun x hx => (hball hx).1)
+  have hVball : closure V ⊆ Metric.closedBall z r :=
+    closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall
+  have hVc : IsCompact (closure V) :=
+    (isCompact_closedBall z r).of_isClosed_subset isClosed_closure hVball
+  have hVs : closure V ⊆ W := hVball.trans (fun x hx => (hball hx).1)
   have hVΩ : s '' V ⊆ Ω := by
     rintro y ⟨x, hx, rfl⟩
     exact (hball (Metric.ball_subset_closedBall hx)).2
   have hV₀V : closure V₀ ⊆ V :=
     (closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall).trans
-      (Metric.closedBall_subset_ball (by linarith : r / 2 < r))
+      (Metric.closedBall_subset_ball (half_lt_self hr))
   have hVopen : IsOpen (s '' V) := s.toHomeomorph.isOpenMap _ Metric.isOpen_ball
   let ν₁ := (volume.restrict (Icc a₁ b₁)).prod (volume.restrict (s '' V))
   let B := Icc a₁ b₁ ×ˢ (s '' closure V)
   have hBc : IsCompact B := isCompact_Icc.prod (hVc.image s.continuous)
   have hBsub : B ⊆ Ioo a b ×ˢ Ω := prod_mono htime (by
     rintro y ⟨x, hx, rfl⟩
-    exact (hball ((closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall) hx)).2)
+    exact (hball (hVball hx)).2)
   have hν₁ : ν₁ ≤ (volume.prod volume).restrict B := by
-    rw [show ν₁ = (volume.prod volume).restrict (Icc a₁ b₁ ×ˢ (s '' V)) from Measure.prod_restrict _ _]
-    exact Measure.restrict_mono (Set.prod_mono Subset.rfl (image_mono subset_closure)) le_rfl
-  let : IsFiniteMeasure ((volume.prod volume).restrict B) :=
-    isFiniteMeasure_restrict.mpr hBc.measure_lt_top.ne
-  have hUm : MemLp U 2 ν₁ :=
-    (((hUc.mono hBsub).memLp_top_of_isCompact hBc hBc.measurableSet).mono_exponent le_top).mono_measure hν₁
+    calc
+      ν₁ ≤ (volume.restrict (Icc a₁ b₁)).prod (volume.restrict (s '' closure V)) :=
+        Measure.prod_mono le_rfl (Measure.restrict_mono (image_mono subset_closure) le_rfl)
+      _ = (volume.prod volume).restrict B := Measure.prod_restrict _ _
+  have hUm : MemLp U 2 ν₁ := by
+    let : IsFiniteMeasure ((volume.prod volume).restrict B) :=
+      isFiniteMeasure_restrict.mpr hBc.measure_lt_top.ne
+    exact (((hUc.mono hBsub).memLp_top_of_isCompact hBc hBc.measurableSet).mono_exponent le_top).mono_measure hν₁
   have hKm : MemLp K 2 ν₁ := (hK B hBc hBsub).mono_measure hν₁
   have hKw₁ : ∀ᵐ t ∂volume.restrict (Icc a₁ b₁),
       DeGiorgi.HasWeakGrad (fun z => K (t, z)) (fun z => U (t, z)) (s '' V) := by
-    filter_upwards [hKw.filter_mono (ae_mono (Measure.restrict_mono htime le_rfl))] with t ht
-    exact fun i => (ht i).restrict hVopen hVΩ
-  let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
+    exact (hKw.filter_mono (ae_mono (Measure.restrict_mono htime le_rfl))).mono
+      (fun t ht i => (ht i).restrict hVopen hVΩ)
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hAc (i j) : ContinuousOn (fun p => A p i j) (Ioo a b ×ˢ Ω) :=
-    ((weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
+    ((Dirichlet.weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
       (prod_mono hreg hΩs)).continuousOn
-  have hAK (i j) : LocallyIntegrableOn (fun p => A p i j * K p i)
-      (Ioo a b ×ˢ Ω) (volume.prod volume) := by
-    apply (locallyIntegrableOn_iff (isOpen_Ioo.prod hΩ).isLocallyClosed).mpr
+  have hlocal : Ioo a₁ b₁ ×ˢ (s '' V) ⊆ Ioo a b ×ˢ Ω :=
+    prod_mono (Ioo_subset_Icc_self.trans htime) hVΩ
+  have hflux (j) : LocallyIntegrableOn (fun p => ((A p).transpose *ᵥ (fun i => K p i)) j)
+      (Ioo a₁ b₁ ×ˢ (s '' V)) (volume.prod volume) := by
+    apply (locallyIntegrableOn_iff (isOpen_Ioo.prod hVopen).isLocallyClosed).mpr
     intro C hC hCc
     let : IsFiniteMeasure ((volume.prod volume).restrict C) :=
       isFiniteMeasure_restrict.mpr hCc.measure_lt_top.ne
-    exact IntegrableOn.continuousOn_mul ((hAc i j).mono hC)
-      (((hK C hCc hC).eval_piLp i).integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)) hCc
-  have hflux (j) : LocallyIntegrableOn (fun p => ((A p).transpose *ᵥ (fun i => K p i)) j)
-      (Ioo a₁ b₁ ×ˢ (s '' V)) (volume.prod volume) := by
-    have hsum (F : Finset (Fin (Module.finrank ℝ EuN))) :
-        LocallyIntegrableOn (fun p => ∑ i ∈ F, A p i j * K p i) (Ioo a b ×ˢ Ω) (volume.prod volume) := by
-      apply (locallyIntegrableOn_iff (isOpen_Ioo.prod hΩ).isLocallyClosed).mpr
-      intro B hB hBc
-      exact integrable_finsetSum F (fun i _ => (hAK i j).integrableOn_compact_subset hB hBc)
-    exact (hsum Finset.univ).mono_set
-      (prod_mono (fun t ht => ⟨haa₁.trans ht.1, ht.2.trans hb₁b⟩) hVΩ)
+    change Integrable (fun p => ∑ i, A p i j * K p i) ((volume.prod volume).restrict C)
+    exact integrable_finsetSum Finset.univ (fun i _ =>
+      IntegrableOn.continuousOn_mul ((hAc i j).mono (hC.trans hlocal))
+        (((hK C hCc (hC.trans hlocal)).eval_piLp i).integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)) hCc)
   have hw₁ (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a₁ b₁ ×ˢ (s '' V)) :
       (∫ q, ρ q * U q * fderiv ℝ φ q (1, 0) ∂ν₁) =
@@ -594,9 +771,15 @@ private theorem contDiffOn_of_metric_equation_succ
             (fun hs => hq ((Set.prod_mono Ioo_subset_Icc_self Subset.rfl)
               (hφs (tsupport_fderiv_apply_subset ℝ v hs)))), mul_zero])
       rwa [hμ₁] at hh
-    have hh := hw φ hφ hφc (hφs.trans
-      (prod_mono (fun t ht => ⟨haa₁.trans ht.1, ht.2.trans hb₁b⟩) hVΩ))
-    simpa only [hint] using hh
+    calc
+      _ = ∫ q, ρ q * U q * fderiv ℝ φ q (1, 0) ∂ν :=
+        (hint (fun q => ρ q * U q) (1, 0)).symm
+      _ = ∑ j, ∫ q, ((A q).transpose *ᵥ (fun i => K q i)) j *
+          fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν :=
+        hw φ hφ hφc (hφs.trans hlocal)
+      _ = _ := Finset.sum_congr rfl (fun j _ =>
+        hint (fun q => ((A q).transpose *ᵥ (fun i => K q i)) j)
+          (0, EuclideanSpace.single j 1))
   obtain ⟨u, hu, heq⟩ := exists_local_contDiffOn_ae_eq_on_closedCell hG α e he hβ
     (ha₁t.trans htb₁) (htime.trans hreg) (Ω := V) Metric.isOpen_ball hVc hVs
     (Ω₀ := V₀) Metric.isOpen_ball hV₀V ha₁c hdb₁ (hct.trans htd)
@@ -604,7 +787,7 @@ private theorem contDiffOn_of_metric_equation_succ
   have hat := contDiffAt_of_affine_ae_eq s isOpen_Ioo Metric.isOpen_ball
     (hUc.mono (prod_mono (fun t ht => ⟨haa₁.trans (ha₁c.trans ht.1), (ht.2.trans hdb₁).trans hb₁b⟩)
       Subset.rfl)) ((image_mono (subset_closure.trans hV₀V)).trans hVΩ) hu heq
-      (t := p.1) (z := z) ⟨hct, htd⟩ (Metric.mem_ball_self (by linarith : 0 < r / 2))
+      (t := p.1) (z := z) ⟨hct, htd⟩ (Metric.mem_ball_self (half_pos hr))
   rw [hsz] at hat
   exact hat.contDiffWithinAt
 
@@ -620,8 +803,8 @@ theorem contDiffOn_of_homogeneous_metric_divergence_equation
     {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ (toEuclidean : EuN ≃L[ℝ] EuStd) '' interior (extChartAt I α).target) :
@@ -643,13 +826,12 @@ theorem contDiffOn_of_homogeneous_metric_divergence_equation
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
   exact contDiffOn_of_metric_equation_succ hG hreg α hΩ hΩs
 
-
 theorem metric_divergence_eq_of_homogeneous_weak_equation
     {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ (toEuclidean : EuN ≃L[ℝ] EuStd) '' interior (extChartAt I α).target) :
@@ -678,15 +860,15 @@ theorem metric_divergence_eq_of_homogeneous_weak_equation
     let : IsFiniteMeasure ((volume.prod volume).restrict B) :=
       isFiniteMeasure_restrict.mpr hBc.measure_lt_top.ne
     exact ((hK B hBc hB).eval_piLp i).integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hρ : ContDiffOn ℝ 1 ρ (Ioo a b ×ˢ Ω) :=
-    ((densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
+    ((Dirichlet.densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
       (prod_mono hreg (hΩs.trans (image_mono interior_subset)))).of_le (by simp)
   have hA (i j) : ContDiffOn ℝ 1 (fun p => A p i j) (Ioo a b ×ˢ Ω) :=
-    ((weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
+    ((Dirichlet.weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
       (prod_mono hreg hΩs)).of_le (by simp)
   have hweak (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a b ×ˢ Ω) :
@@ -716,8 +898,8 @@ theorem contDiffOn_and_metric_divergence_eq_of_locallyLipschitzOn
     {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ (toEuclidean : EuN ≃L[ℝ] EuStd) '' interior (extChartAt I α).target) :

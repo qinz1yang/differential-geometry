@@ -1,24 +1,26 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+module
 
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.MetricSpace.Equicontinuity
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.MetricSpace.Equicontinuity
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness
 
-open Filter Topology
+
+open Filter _root_.Topology
 
 section MapArzelaAscoli
 
@@ -70,80 +72,6 @@ private theorem equicont_iteratedFDeriv
     _ < (max M 0 + 1) * (ε / (max M 0 + 1)) :=
         mul_lt_mul_of_pos_right (lt_add_one _) (by positivity)
     _ = ε := by field_simp
-
-theorem exists_cInf_subseq
-    (Φ : ℕ → E → F) (hΦ : ∀ k, ContDiff ℝ (⊤ : ℕ∞) (Φ k))
-    (hbdd : ∀ r : ℕ, ∀ K : Set E, IsCompact K →
-        ∃ M : ℝ, ∀ k : ℕ, ∀ x ∈ K, ‖iteratedFDeriv ℝ r (Φ k) x‖ ≤ M) :
-    ∃ (φ : ℕ → ℕ) (Φinf : E → F),
-      StrictMono φ ∧ ContDiff ℝ (⊤ : ℕ∞) Φinf ∧
-        MapCInfConvergenceOnCompacts Set.univ (fun k => Φ (φ k)) Φinf := by
-  classical
-  let Fb : (r : ℕ) → ℕ → C(E, ContinuousMultilinearMap ℝ (fun _ : Fin r => E) F) :=
-    fun r k => ⟨iteratedFDeriv ℝ r (Φ k),
-      (contDiff_infty.mp (hΦ k) r).continuous_iteratedFDeriv'⟩
-  have hcpt : ∀ r : ℕ, IsCompact (closure (Set.range (Fb r))) := by
-    intro r
-    have := cmm_finiteDimensional (E := E) (F := F) r
-    refine arzelaAscoli_isCompact_closure (Fb r)
-      (equicont_iteratedFDeriv Φ hΦ hbdd r) (fun x => ?_)
-    obtain ⟨M, hM⟩ := hbdd r {x} isCompact_singleton
-    exact ⟨M, fun k => hM k x rfl⟩
-  have : ∀ r : ℕ, CompactSpace (closure (Set.range (Fb r))) :=
-    fun r => isCompact_iff_compactSpace.mp (hcpt r)
-  set xseq : ℕ → Π r : ℕ, closure (Set.range (Fb r)) :=
-    fun k r => ⟨Fb r k, subset_closure ⟨k, rfl⟩⟩ with hxseq
-  obtain ⟨a, -, φ, hφ, ha⟩ :=
-    (isCompact_univ :
-        IsCompact (Set.univ : Set (Π r : ℕ, closure (Set.range (Fb r))))).tendsto_subseq
-      (x := xseq) (fun k => Set.mem_univ _)
-  set G : (r : ℕ) → C(E, ContinuousMultilinearMap ℝ (fun _ : Fin r => E) F) :=
-    fun r => (a r : C(E, _)) with hG
-  have hGconv : ∀ r : ℕ, Tendsto (fun k => Fb r (φ k)) atTop (𝓝 (G r)) := by
-    intro r
-    have h1 : Tendsto (fun k => xseq (φ k) r) atTop (𝓝 (a r)) :=
-      (tendsto_pi_nhds.mp ha) r
-    have h2 := (continuous_subtype_val.tendsto (a r)).comp h1
-    simpa [hxseq, hG, Function.comp] using! h2
-  have hGuniform : ∀ r : ℕ, ∀ K : Set E, IsCompact K →
-      TendstoUniformlyOn (fun k => ⇑(Fb r (φ k))) (⇑(G r)) atTop K :=
-    fun r => ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp (hGconv r)
-  have hGderiv : ∀ (r : ℕ) (x₀ : E),
-      HasFDerivAt (⇑(G r)) (((G (r + 1)) x₀).curryLeft) x₀ := by
-    intro r x₀
-    have hball : IsCompact (Metric.closedBall x₀ 1) := isCompact_closedBall x₀ 1
-    have hf' : TendstoUniformlyOn (fun k y => ((Fb (r + 1) (φ k)) y).curryLeft)
-        (fun y => ((G (r + 1)) y).curryLeft) atTop (Metric.ball x₀ 1) := by
-      have h2 := ((continuousMultilinearCurryLeftEquiv ℝ
-          (fun _ : Fin (r + 1) => E) F).isometry.uniformContinuous).comp_tendstoUniformlyOn
-        ((hGuniform (r + 1) _ hball).mono Metric.ball_subset_closedBall)
-      simpa [Function.comp_def] using! h2
-    have hfd : ∀ k : ℕ, ∀ y ∈ Metric.ball x₀ 1,
-        HasFDerivAt (⇑(Fb r (φ k))) (((Fb (r + 1) (φ k)) y).curryLeft) y := fun k y _ =>
-      (contDiff_infty.mp (hΦ (φ k)) (r + 1)).ftaylorSeries.fderiv r
-        (by exact_mod_cast lt_add_one r) y
-    have hfg : ∀ y ∈ Metric.ball x₀ 1,
-        Tendsto (fun k => (Fb r (φ k)) y) atTop (𝓝 ((G r) y)) := fun y hy =>
-      (hGuniform r _ hball).tendsto_at (Metric.ball_subset_closedBall hy)
-    exact hasFDerivAt_of_tendstoUniformlyOn Metric.isOpen_ball hf' hfd hfg
-      (Metric.mem_ball_self one_pos)
-  have htaylor : HasFTaylorSeriesUpTo ((⊤ : ℕ∞) : WithTop ℕ∞)
-      (fun y => ((G 0) y).curry0) (fun y r => (G r) y) :=
-    ⟨fun _ => rfl, fun m _ y => hGderiv m y, fun m _ => (G m).continuous⟩
-  have hsmooth : ContDiff ℝ (⊤ : ℕ∞) (fun y => ((G 0) y).curry0) := htaylor.contDiff
-  have hid : ∀ (r : ℕ) (y : E),
-      iteratedFDeriv ℝ r (fun z => ((G 0) z).curry0) y = (G r) y := fun r y =>
-    (htaylor.eq_iteratedFDeriv (by exact_mod_cast le_top) y).symm
-  refine ⟨φ, fun y => ((G 0) y).curry0, hφ, hsmooth, ?_⟩
-  intro K hK _ p
-  refine mapCPConvergenceOn_of_tendstoUniformly
-    (fun k => (hΦ (φ k)).of_le (by exact_mod_cast le_top))
-    (hsmooth.of_le (by exact_mod_cast le_top)) ?_
-  intro r _hr
-  have h := hGuniform r K hK
-  rw [show (⇑(G r)) = fun y => iteratedFDeriv ℝ r (fun z => ((G 0) z).curry0) y from
-    funext fun y => (hid r y).symm] at h
-  exact h
 
 omit [FiniteDimensional ℝ F] in
 private theorem equicontOn_iteratedFDerivWithin
@@ -207,7 +135,7 @@ theorem exists_cInf_subseq_on
         ∃ M : ℝ, ∀ k : ℕ, ∀ x ∈ K, ‖iteratedFDeriv ℝ r (Φ k) x‖ ≤ M) :
     ∃ (φ : ℕ → ℕ) (Φinf : E → F),
       StrictMono φ ∧ ContDiffOn ℝ (⊤ : ℕ∞) Φinf U ∧
-        MapCInfConvergenceOnCompacts U (fun k => Φ (φ k)) Φinf := by
+        MapConvergence.MapCInfConvergenceOnCompacts U (fun k => Φ (φ k)) Φinf := by
   classical
   have : LocallyCompactSpace U := hU.locallyCompactSpace
   have hbddW : ∀ r : ℕ, ∀ K : Set E, IsCompact K → K ⊆ U →
@@ -223,7 +151,7 @@ theorem exists_cInf_subseq_on
   have hcpt : ∀ r : ℕ, IsCompact (closure (Set.range (Fb r))) := by
     intro r
     have := cmm_finiteDimensional (E := E) (F := F) r
-    refine arzelaAscoli_isCompact_closure (Fb r)
+    refine DifferentialGeometry.Analysis.arzela_ascoli_isCompact_closure (Fb r)
       (equicontOn_iteratedFDerivWithin hU Φ hΦ hbddW r) (fun x => ?_)
     obtain ⟨M, hM⟩ := hbddW r {(x : E)} isCompact_singleton
       (Set.singleton_subset_iff.mpr x.2)
@@ -311,7 +239,7 @@ theorem exists_cInf_subseq_on
   refine ⟨φ, Φinf, hφ, hsmooth, ?_⟩
   intro K hK hKU p ε hε
   have key : ∀ r : ℕ, r ≤ p → ∀ᶠ k in atTop, ∀ x ∈ K,
-      mapDerivNorm r (Φ (φ k)) Φinf x ≤ ε := by
+      MapConvergence.mapDerivNorm r (Φ (φ k)) Φinf x ≤ ε := by
     intro r _hr
     have huniform := hGuniformE r K hK hKU
     rw [Metric.tendstoUniformlyOn_iff] at huniform
@@ -326,15 +254,72 @@ theorem exists_cInf_subseq_on
         (((hΦ (φ k)).contDiffWithinAt hxU).of_le (by exact_mod_cast le_top))
         ((hsmooth.contDiffWithinAt hxU).of_le (by exact_mod_cast le_top))
         hU.uniqueDiffOn hxU
-    rw [mapDerivNorm, e1, e2, hid r x hxU, ← dist_eq_norm, dist_comm]
+    rw [MapConvergence.mapDerivNorm, e1, e2, hid r x hxU, ← dist_eq_norm, dist_comm]
     exact le_of_lt (hk x hx)
   have hfin : ∀ᶠ k in atTop, ∀ r ∈ Set.Iic p, ∀ x ∈ K,
-      mapDerivNorm r (Φ (φ k)) Φinf x ≤ ε :=
+      MapConvergence.mapDerivNorm r (Φ (φ k)) Φinf x ≤ ε :=
     (Set.finite_Iic p).eventually_all.2 (fun r hr => key r (Set.mem_Iic.mp hr))
   obtain ⟨k0, hk0⟩ := eventually_atTop.mp hfin
   exact ⟨k0, fun k hk r hr x hx => hk0 k hk r (Set.mem_Iic.mpr hr) x hx⟩
 
+theorem exists_cInf_subseq
+    (Φ : ℕ → E → F) (hΦ : ∀ k, ContDiff ℝ (⊤ : ℕ∞) (Φ k))
+    (hbdd : ∀ r : ℕ, ∀ K : Set E, IsCompact K →
+        ∃ M : ℝ, ∀ k : ℕ, ∀ x ∈ K, ‖iteratedFDeriv ℝ r (Φ k) x‖ ≤ M) :
+    ∃ (φ : ℕ → ℕ) (Φinf : E → F),
+      StrictMono φ ∧ ContDiff ℝ (⊤ : ℕ∞) Φinf ∧
+        MapConvergence.MapCInfConvergenceOnCompacts Set.univ (fun k => Φ (φ k)) Φinf := by
+  obtain ⟨φ, Φinf, hφ, hsmooth, hconv⟩ :=
+    exists_cInf_subseq_on (U := Set.univ) isOpen_univ Φ
+      (fun k => (hΦ k).contDiffOn)
+      (fun r K hK _ => hbdd r K hK)
+  exact ⟨φ, Φinf, hφ, contDiffOn_univ.mp hsmooth, hconv⟩
+
 end MapArzelaAscoli
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Calculus.Compactness
+
+section BilinearForm
+
+set_option autoImplicit false
+
+namespace DifferentialGeometry.Analysis.Calculus.Compactness
+
+
+open Filter _root_.Topology
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+
+theorem exists_smooth_bilinear_form_limit_subsequence_on
+    {U : Set E} (hU : IsOpen U)
+    (g : ℕ → E → (E →L[ℝ] E →L[ℝ] ℝ))
+    (hg : ∀ k, ContDiffOn ℝ (⊤ : ℕ∞) (g k) U)
+    (hbdd : ∀ r : ℕ, ∀ K : Set E, IsCompact K → K ⊆ U →
+      ∃ C : ℝ, ∀ k : ℕ, ∀ x ∈ K, ‖iteratedFDeriv ℝ r (g k) x‖ ≤ C)
+    (a b : ℝ)
+    (hab : ∀ k : ℕ, ∀ z ∈ U, ∀ v : E,
+      a * ‖v‖ ^ 2 ≤ g k z v v ∧ g k z v v ≤ b * ‖v‖ ^ 2) :
+    ∃ (φ : ℕ → ℕ) (gInf : E → (E →L[ℝ] E →L[ℝ] ℝ)),
+      StrictMono φ ∧ ContDiffOn ℝ (⊤ : ℕ∞) gInf U ∧
+        MapConvergence.MapCInfConvergenceOnCompacts U (fun k => g (φ k)) gInf ∧
+        ∀ z ∈ U, ∀ v : E,
+          a * ‖v‖ ^ 2 ≤ gInf z v v ∧ gInf z v v ≤ b * ‖v‖ ^ 2 := by
+  obtain ⟨φ, gInf, hφ, hsmooth, hconv⟩ := exists_cInf_subseq_on hU g hg hbdd
+  refine ⟨φ, gInf, hφ, hsmooth, hconv, fun z hz v => ?_⟩
+  have htend : Tendsto (fun k => g (φ k) z) atTop (𝓝 (gInf z)) :=
+    MapConvergence.tendsto_of_cInf hconv hz
+  have hcont : Continuous (fun c : E →L[ℝ] E →L[ℝ] ℝ => c v v) := by
+    fun_prop
+  have htendv : Tendsto (fun k => g (φ k) z v v) atTop (𝓝 (gInf z v v)) :=
+    (hcont.tendsto (gInf z)).comp htend
+  exact ⟨
+    ge_of_tendsto htendv
+      (Filter.Eventually.of_forall fun k => (hab (φ k) z hz v).1),
+    le_of_tendsto htendv
+      (Filter.Eventually.of_forall fun k => (hab (φ k) z hz v).2)⟩
+
+
+end DifferentialGeometry.Analysis.Calculus.Compactness
+end BilinearForm

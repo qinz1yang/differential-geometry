@@ -1,7 +1,11 @@
-import DifferentialGeometry.Bundle.Principal.Defs
-import DifferentialGeometry.Bundle.TotalSpace
-import DifferentialGeometry.Geometry.LieGroup.Representation
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
+public import DifferentialGeometry.Topology.FiberBundle.TotalSpace
+public import DifferentialGeometry.Geometry.LieGroup.Representation
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,9 +19,8 @@ structure PrincipalConnectionForm
     (G : Type*) [Group G] [TopologicalSpace G] [ChartedSpace H G]
     {EP : Type*} [NormedAddCommGroup EP] [NormedSpace k EP]
     {HP : Type*} [TopologicalSpace HP] (IP : ModelWithCorners k EP HP)
-    {B : Type*} [TopologicalSpace B] (P : B → Type*) [∀ x, Torsor G (P x)]
-    [∀ x, TopologicalSpace (P x)] [TopologicalSpace (TotalSpace G P)]
-    [FiberBundle G P] [IsPrincipalBundle P]
+    {B : Type*} (P : B → Type*) [∀ x, Torsor G (P x)]
+    [TopologicalSpace (TotalSpace G P)]
     [ChartedSpace HP (TotalSpace G P)] [IsManifold IP 1 (TotalSpace G P)] (n : ℕ∞ω) where
   toFun : ∀ p : TotalSpace G P, TangentSpace IP p →L[k] GroupLieAlgebra I G
   contMDiff : ContMDiff (M' := E) IP.tangent 𝓘(k, E) n
@@ -58,30 +61,6 @@ theorem covariantDifferential_eq_mvfderiv_of_horizontal
     ρ.covariantDifferential form f p X = mvfderiv IP f p X := by
   rw [ρ.covariantDifferential_apply, hX, map_zero, zero_apply, sub_zero]
 
-theorem covariantDifferential_add (ρ : ContRepresentation k G W)
-    (form : ∀ p : P, TangentSpace IP p →L[k] GroupLieAlgebra I G)
-    {f g : P → W} {p : P} (hf : MDifferentiableAt IP 𝓘(k, W) f p)
-    (hg : MDifferentiableAt IP 𝓘(k, W) g p) :
-    ρ.covariantDifferential form (f + g) p =
-      ρ.covariantDifferential form f p + ρ.covariantDifferential form g p := by
-  ext X
-  simp only [ρ.covariantDifferential_apply, mvfderiv_add hf hg, add_apply, Pi.add_apply, map_add]
-  abel
-
-theorem covariantDifferential_smul_function (ρ : ContRepresentation k G W)
-    (form : ∀ p : P, TangentSpace IP p →L[k] GroupLieAlgebra I G)
-    {f : P → W} {a : P → k} {p : P} (hf : MDifferentiableAt IP 𝓘(k, W) f p)
-    (ha : MDifferentiableAt IP 𝓘(k, k) a p) :
-    ρ.covariantDifferential form (a • f) p =
-      a p • ρ.covariantDifferential form f p + (mvfderiv IP a p).smulRight (f p) := by
-  ext X
-  simp only [ρ.covariantDifferential_apply, mvfderiv_smul ha hf, smul_apply, add_apply,
-    ContinuousLinearMap.smulRight_apply, smul_sub]
-  change a p • _ + mvfderiv IP a p X • f p -
-    mvfderiv I (fun g => ρ g) 1 (form p X) (a p • f p) = _
-  rw [map_smul]
-  abel
-
 theorem contMDiff_covariantDifferential [IsManifold IP 1 P]
     (ρ : ContRepresentation k G W)
     (form : ∀ p : P, TangentSpace IP p →L[k] GroupLieAlgebra I G)
@@ -101,7 +80,6 @@ theorem contMDiff_covariantDifferential [IsManifold IP 1 P]
   let L : E →L[k] W →L[k] W := mvfderiv I (fun g => ρ g) 1
   have hA := L.contMDiff.comp hω
   exact hdf.sub (hA.clm_apply hfv)
-
 
 variable [MulAction G P] [ContMDiffSMul I IP 1 G P]
 
@@ -145,8 +123,8 @@ private theorem mvfderiv_equivariant_smul (ρ : ContRepresentation k G W)
   have hg : MDifferentiableAt IP IP (fun q : P => g • q) p :=
     ((ContMDiffSMul.contMDiff_const_smul (I := I) (I' := IP) (n := 1) g).contMDiffAt :
       ContMDiffAt IP IP 1 (fun q : P => g • q) p).mdifferentiableAt (by simp)
-  have h := MDifferentiableAt.mvfderiv_comp_apply
-    (f := fun q : P => g • q) (g := f) (x := p) (ρ.mdifferentiableAt_equivariant_smul (I := I) heq hf g) hg X
+  have h := _root_.mvfderiv_comp_apply p
+    (ρ.mdifferentiableAt_equivariant_smul (I := I) heq hf g) hg X
   have hc := congrArg (fun L => L X)
     ((mdifferentiableAt_const (c := ρ g)).mvfderiv_clm_apply hf)
   simp only [mvfderiv_const, ContinuousLinearMap.comp_zero, add_zero,

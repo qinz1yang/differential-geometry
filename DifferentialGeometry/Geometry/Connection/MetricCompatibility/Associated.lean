@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.Associated
-import DifferentialGeometry.Geometry.Metric.Associated
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Connection.Associated
+public import DifferentialGeometry.Geometry.Metric.Associated
+
+public section
 
 noncomputable section
 
 open Set Bundle
 open scoped Manifold ContDiff Bundle
-
 
 namespace ContRepresentation
 

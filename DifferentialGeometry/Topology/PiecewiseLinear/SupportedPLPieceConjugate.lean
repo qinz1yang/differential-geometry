@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CellEnlargements
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedPLCellExtension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellEnlargements
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedHomeomorphism
+
+public section
 
 open Set Topology
 
@@ -47,7 +51,7 @@ theorem PLPieceIn.exists_supported_conjugate {E : Type*} [NormedAddCommGroup E]
     dsimp [F, Function.comp_def]
     rw [hfix ⟨hq hx.1, hqK⟩]
     exact T.bijOn.invOn_invFunOn.2 hx.1
-  obtain ⟨φ, hφ, hφi, hφF, -, hφfix⟩ := exists_supported_isPL_homeomorph_extension
+  obtain ⟨φ, hφ, hφi, hφF, -, hφfix⟩ := exists_isPL_homeomorph_eqOn_of_eqOn_compl
     (hK.image_of_continuousOn (T.continuousOn.mono hKP)).isClosed hKW hF hG hFW hGW
       hGF hFG hFfix
   refine ⟨φ, hφ, hφi, ?_, hφfix⟩

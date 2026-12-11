@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.Trivial.AlongCurve
-import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
+public import DifferentialGeometry.Geometry.Connection.Trivial.AlongCurve
+public import DifferentialGeometry.Geometry.Connection.Hessian
+
+public section
 
 noncomputable section
 
@@ -23,7 +28,7 @@ theorem hessian_trivial_eq_cotangentCov
     {f : M → ℝ} {x : M} (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) :
     (trivial I M ℝ).hessian cov f x = cotangentCov cov (mvfderiv I f) x := by
   have hσ : ContMDiffAt I (I.prod 𝓘(ℝ, ℝ)) 2 (T% f) x :=
-    (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr hf
+    (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr hf
   have hcov : ContMDiffCovariantDerivative (trivial I M ℝ) ∞ := inferInstance
   have hD := (hcov.contMDiffAt (m := 1) hσ (by norm_num)).mdifferentiableAt (by simp)
   ext v w
@@ -39,7 +44,7 @@ end CovariantDerivative
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -55,7 +60,7 @@ theorem abstractHessian_apply_velocity_of_hasGeodesicEquationAt
     let v := mfderiv 𝓘(ℝ, ℝ) I γ t ((NormedSpace.fromTangentSpace t).symm 1)
     abstractHessian g f (γ t) v v = iteratedDeriv 2 (f ∘ γ) t := by
   have hσ : ContMDiffAt I (I.prod 𝓘(ℝ, ℝ)) 2 (T% f) (γ t) :=
-    (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) (γ t)).mpr hf
+    (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) (γ t)).mpr hf
   have hcov : CovariantDerivative.ContMDiffCovariantDerivative (CovariantDerivative.trivial I M ℝ) ∞ := inferInstance
   have h := (CovariantDerivative.trivial I M ℝ).hessian_apply_velocity_of_hasGeodesicEquationAt
     hcov g (J := Set.univ) Filter.univ_mem hγ hσ hint hgeo
@@ -84,12 +89,12 @@ theorem abstractHessian_congr_of_eventuallyEq
   by_cases hdf : MDiffAtCotangent (mvfderiv I f) x
   · have hdh : MDiffAtCotangent (mvfderiv I h) x :=
       hdf.congr_of_eventuallyEq htotal.symm
-    exact (cotangentCov (LeviCivita g)).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+    exact (cotangentCov (leviCivitaConnection g)).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       hdf hdh Filter.univ_mem hdeq
   · have hdh : ¬MDiffAtCotangent (mvfderiv I h) x :=
       fun hh => hdf (hh.congr_of_eventuallyEq htotal)
-    change cotangentCovAt (LeviCivita g) (mvfderiv I f) x =
-      cotangentCovAt (LeviCivita g) (mvfderiv I h) x
+    change cotangentCovAt (leviCivitaConnection g) (mvfderiv I f) x =
+      cotangentCovAt (leviCivitaConnection g) (mvfderiv I h) x
     rw [cotangentCovAt_of_not_diff _ hdf, cotangentCovAt_of_not_diff _ hdh]
 
 end DifferentialGeometry.Geometry.Connection

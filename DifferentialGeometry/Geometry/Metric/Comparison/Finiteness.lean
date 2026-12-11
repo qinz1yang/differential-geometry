@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
-import Mathlib.Geometry.Manifold.Riemannian.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+
+public section
 
 noncomputable section
 
@@ -11,8 +15,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_ne_top_iff
     (g₀ g₁ : SmoothRiemannianMetric I M) (x y : M) :
     riemannianEDistOf g₀ x y ≠ ⊤ ↔ riemannianEDistOf g₁ x y ≠ ⊤ := by
@@ -27,8 +31,8 @@ theorem riemannianEDistOf_ne_top_iff
   have hle := riemannianEDistOf_le_arcLength h (by norm_num : (0 : ℝ) ≤ 1) hγ
   simpa only [hzero, hone] using (hle.trans_lt ENNReal.ofReal_lt_top).ne
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem eventually_riemannianEDistOf_ne_top
     {P : Type*} [TopologicalSpace P] (g : P → SmoothRiemannianMetric I M)
     (g₀ : SmoothRiemannianMetric I M) {τ : P} {O x : M}

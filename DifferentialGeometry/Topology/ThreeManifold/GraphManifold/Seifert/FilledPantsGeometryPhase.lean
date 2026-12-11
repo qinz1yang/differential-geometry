@@ -1,39 +1,23 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometrySeam
+module
 
-/-!
-# The fibre phase on the base of a two-cone block
+public import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Complex.LocalPower
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §3.2,
-replaced after review 21 §5 by a closed formula on the base). For a real centre `c`,
-`phaseArg c u = arg(-i (u - c)) + π/2` is the angle of `u - c` with values in `(-π/2, 3π/2]`;
-it is smooth off the downward ray `{Re u = c, Im u ≤ 0}` (`contDiffAt_phaseArg`) and satisfies the
-exact reflection rules `phaseArg c (conj u) = -phaseArg c u` for `Re u > c` and
-`= 2π - phaseArg c u` for `Re u < c` (`phaseArg_conj_of_lt`, `phaseArg_conj_of_gt`). The base
-phase of the block with cones `(p₁, q₁)` at `3/2` and `(p₂, q₂)` at `-3/2` is
-`basePhase k₁ k₂ u = exp(-i (k₁ phaseArg (3/2) u + k₂ phaseArg (-3/2) u))` with `kᵢ = qᵢ/pᵢ`.
-Its reflection rules on the three real segments `(3/2, 3)`, `(-3/2, 3/2)`, `(-3, -3/2)` carry the
-fibre shifts `c₁ = 0`, `c₂ = k₁`, `c₀ = k₁ + k₂` of the design (`basePhase_conj_of_gt`,
-`basePhase_conj_of_mid`, `basePhase_conj_of_lt`), with no partition of unity: the circle-valued
-phase is single valued on the base minus the two downward rays. At a cone apex
-`u = c + w^p/2` with `p arg w ∈ (-π/2, 3π/2]`, `phaseArg c u = p arg w` (`phaseArg_apex`), so the
-phase is `unit(w)^(-q)` times the smooth factor coming from the other cone.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Complex
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-theorem contDiffAt_arg_slit {z : ℂ} (hz : z ∈ slitPlane) : ContDiffAt ℝ ∞ arg z := by
-  have hlog : ContDiffAt ℝ ∞ log z := (contDiffAt_log hz).restrict_scalars ℝ
-  have him : ContDiffAt ℝ ∞ (fun w : ℂ => (log w).im) z :=
-    (Complex.imCLM.contDiff.contDiffAt).comp z hlog
-  refine him.congr_of_eventuallyEq (Filter.Eventually.of_forall fun w => ?_)
-  exact (log_im w).symm
 
 def phaseArg (c : ℝ) (u : ℂ) : ℝ := arg (-I * (u - c)) + Real.pi / 2
 
@@ -62,7 +46,7 @@ theorem contDiffAt_phaseArg {c : ℝ} {u : ℂ} (hu : u ∈ phaseDomain c) :
     ContDiffAt ℝ ∞ (phaseArg c) u := by
   have h1 : ContDiffAt ℝ ∞ (fun v : ℂ => -I * (v - c)) u :=
     (contDiff_const.mul (contDiff_id.sub contDiff_const)).contDiffAt
-  exact ((contDiffAt_arg_slit hu).comp u h1).add contDiffAt_const
+  exact ((DifferentialGeometry.Topology.contDiffAt_arg_of_mem_slitPlane hu).comp u h1).add contDiffAt_const
 
 theorem phaseArg_conj_of_lt {c : ℝ} {u : ℂ} (h : c < u.re) :
     phaseArg c (conj u) = -phaseArg c u := by
@@ -150,4 +134,4 @@ theorem basePhase_conj_of_lt (k₁ k₂ : ℝ) {u : ℂ} (h : u.re < -(3 / 2)) :
   congr 1
   ring
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

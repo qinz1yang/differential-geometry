@@ -2,18 +2,19 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
 
-namespace DifferentialGeometry.HyperbolicGeometry
+@[expose] public section
+
+
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
 open DifferentialGeometry.Hyperbolic
 open DifferentialGeometry.Hyperbolic.HUpper
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary
-open DifferentialGeometry.BoundaryTopology
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
 
 variable {n : ℕ}
 
@@ -306,4 +307,4 @@ instance properSpaceHUpper : ProperSpace (HUpper n) where
 
 end Properness
 
-end DifferentialGeometry.HyperbolicGeometry
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel

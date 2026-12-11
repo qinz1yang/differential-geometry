@@ -3,9 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusIsotopy
-import DifferentialGeometry.Topology.LoopSpace.CircleLiftOrientation
-import DifferentialGeometry.Topology.LoopSpace.InjectiveLoop
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.CircleLiftOrientation
+public import DifferentialGeometry.Topology.LoopSpace.InjectiveLoop
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusIsotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
+
+@[expose] public section
 
 open Set
 
@@ -72,8 +77,8 @@ theorem exists_loopCircle_param_of_arc_decomposition
     ∃ g : loopCircle → E, Continuous g ∧ BijOn g univ S ∧
       g '' ((fun t : ℝ => (t : loopCircle)) '' Icc 0 ((1 : ℝ) / 2)) = A ∧
         g ((0 : ℝ) : loopCircle) = γ 0 ∧ g (((1 : ℝ) / 2 : ℝ) : loopCircle) = γ 1 := by
-  set pA : Path (γ 0) (γ 1) := arcPathOfParam hγ with hpAdef
-  set pB : Path (γ 1) (γ 0) := arcPathOfParamRev hδ hδ1 hδ0 with hpBdef
+  set pA : Path (γ 0) (γ 1) := arcPathOfParam hγ
+  set pB : Path (γ 1) (γ 0) := arcPathOfParamRev hδ hδ1 hδ0
   set ℓ : Path (γ 0) (γ 0) := pA.trans pB with hℓdef
   have hrangeA : Set.range pA = A := range_arcPathOfParam hγ
   have hrangeB : Set.range pB = B := range_arcPathOfParamRev hδ hδ1 hδ0
@@ -114,18 +119,6 @@ theorem exists_loopCircle_param_of_arc_decomposition
   · have h := hlow ((1 : ℝ) / 2) (by norm_num)
     rw [h]
     norm_num
-
-theorem exists_pair_ne_of_isPLSphere_one {S : Set E}
-    (hS : IsPLSphere 1 S) : ∃ x ∈ S, ∃ y ∈ S, x ≠ y := by
-  obtain ⟨f, hf⟩ := hS
-  have h0 : (Pi.single (0 : Fin 3) (1 : ℝ)) ∈ stdSimplexBoundary 2 :=
-    ⟨Convexity.StdSimplex.single_mem_coordinateSet ℝ _, ⟨1, by simp⟩⟩
-  have h1 : (Pi.single (1 : Fin 3) (1 : ℝ)) ∈ stdSimplexBoundary 2 :=
-    ⟨Convexity.StdSimplex.single_mem_coordinateSet ℝ _, ⟨0, by simp⟩⟩
-  refine ⟨f _, hf.bijOn.mapsTo h0, f _, hf.bijOn.mapsTo h1, fun h => ?_⟩
-  have heq := hf.bijOn.injOn h0 h1 h
-  have hval := congrFun heq (0 : Fin 3)
-  simp at hval
 
 noncomputable def circleConj (g : loopCircle → E) (u : E → E) : loopCircle → loopCircle :=
   Function.invFunOn g Set.univ ∘ (u ∘ g)
@@ -230,7 +223,7 @@ theorem IsPLCirclePositive.forall_param {S : Set E} {u : E → E} (hu : IsPLCirc
 
 theorem exists_loopCircle_param_of_isPLSphere_one [FiniteDimensional ℝ E] {S : Set E}
     (hS : IsPLSphere 1 S) : ∃ g : loopCircle → E, Continuous g ∧ BijOn g univ S := by
-  obtain ⟨p, hp, q, hq, hpq⟩ := exists_pair_ne_of_isPLSphere_one hS
+  obtain ⟨p, hp, q, hq, hpq⟩ := exists_ne_mem_of_isPLSphere_one hS
   obtain ⟨A, B, γ, δ, hγ, hδ, hγ0, hγ1, hδ0, hδ1, hunion, hinter⟩ :=
     exists_arc_decomposition_of_isPLSphere_one hS hp hq hpq
   obtain ⟨g, hgc, hgb, -, -, -⟩ := exists_loopCircle_param_of_arc_decomposition hγ hδ
@@ -330,7 +323,7 @@ theorem image_arc_eq_of_isPLCirclePositive
 theorem isPLPseudoIsotopicToId_of_isPLCirclePositive [FiniteDimensional ℝ E]
     {S : Set E} (hS : IsPLSphere 1 S) {u : E → E} (hu : IsPLHomeomorphOn u S S)
     (hpos : IsPLCirclePositive S u) : IsPLPseudoIsotopicToId u S := by
-  obtain ⟨p, hp, q, hq, hpq⟩ := exists_pair_ne_of_isPLSphere_one hS
+  obtain ⟨p, hp, q, hq, hpq⟩ := exists_ne_mem_of_isPLSphere_one hS
   obtain ⟨r₁, hr₁, hr₁id, hr₁p, hr₁pos⟩ :=
     exists_positive_map_eq_of_isPLSphere_one hS hp (hu.bijOn.mapsTo hp)
   have hw₁ : IsPLHomeomorphOn (r₁ ∘ u) S S := hu.trans hr₁
@@ -633,7 +626,7 @@ theorem exists_not_isPLCirclePositive_of_arc_decomposition [FiniteDimensional �
 
 theorem exists_not_isPLCirclePositive_of_isPLSphere_one [FiniteDimensional ℝ E] {S : Set E}
     (hS : IsPLSphere 1 S) : ∃ u : E → E, IsPLHomeomorphOn u S S ∧ ¬ IsPLCirclePositive S u := by
-  obtain ⟨p, hp, q, hq, hpq⟩ := exists_pair_ne_of_isPLSphere_one hS
+  obtain ⟨p, hp, q, hq, hpq⟩ := exists_ne_mem_of_isPLSphere_one hS
   obtain ⟨A, B, γ, δ, hγ, hδ, hγ0, hγ1, hδ0, hδ1, hunion, hinter⟩ :=
     exists_arc_decomposition_of_isPLSphere_one hS hp hq hpq
   exact exists_not_isPLCirclePositive_of_arc_decomposition hγ hδ (hδ0.trans hγ0.symm)

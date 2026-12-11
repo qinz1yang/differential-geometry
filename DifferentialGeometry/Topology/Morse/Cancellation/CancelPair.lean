@@ -1,12 +1,15 @@
-import DifferentialGeometry.Topology.Morse.Strip.Substrip
-import DifferentialGeometry.Topology.Morse.Cancellation.CancelIndexZero
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.CancelIndexZero
+
+public section
 
 open Set Filter
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
-open DifferentialGeometry DifferentialGeometry.Analysis.ODE
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M]
@@ -17,7 +20,7 @@ namespace GradientLikeStrip
 
 variable [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] {D : GradientLikeStrip I f a b crit}
 
-theorem exists_cancel_pair_index_zero [SigmaCompactSpace M] [DecidableEq M]
+theorem exists_cancel_pair_index_zero [DecidableEq M]
     {a' b' : ℝ} (hf : MorseStrip I f a' b') {p q : M}
     (D : GradientLikeStrip I f a' b' {p, q})
     (hcrit : ∀ x, x ∈ ({p, q} : Finset M) ↔ f x ∈ Ioo a' b' ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x)
@@ -30,7 +33,7 @@ theorem exists_cancel_pair_index_zero [SigmaCompactSpace M] [DecidableEq M]
       ∀ x, g x ∈ Ioo a' b' → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x := by
   exact IndexZeroCancellingPair.main ⟨hf, D, hcrit, hp, hq, ε, hε, hgood, hcst, hlt, hlev⟩
 
-theorem exists_cancel_pair_strip [SigmaCompactSpace M] [DecidableEq M]
+theorem exists_cancel_pair_strip [DecidableEq M]
     (hf : MorseStrip I f a b) {a' b' : ℝ} (ha : a ≤ a') (hb : b' ≤ b)
     (hreg : ∀ x, f x = a' ∨ f x = b' → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x)
     (hf' : MorseStrip I f a' b') {p q : M}

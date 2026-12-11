@@ -2,18 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+
+public section
 
 noncomputable section
 
 open Set Filter
 open scoped Topology commutatorElement
 
-namespace DifferentialGeometry.Zassenhaus
+namespace DifferentialGeometry.Topology.Algebra.Group
 
 section Generators
 
@@ -87,4 +91,4 @@ theorem isNilpotent_of_contraction (d : G → ℝ) (S : Set G)
 
 end Generators
 
-end DifferentialGeometry.Zassenhaus
+end DifferentialGeometry.Topology.Algebra.Group

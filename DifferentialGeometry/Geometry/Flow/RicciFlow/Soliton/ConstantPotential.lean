@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+
+public section
 
 set_option autoImplicit false
 
@@ -7,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator
@@ -36,7 +40,7 @@ theorem canonicalFlowMap_const
     unfold canonicalFlowMap
     exact curveAt_integralCurve _ _ x
   have hregular :=
-    (DifferentialGeometry.Geometry.Connection.gradFun_contMDiff_total_section
+    (DifferentialGeometry.Geometry.Operator.gradFun_contMDiff_total
       g (ContMDiffMap.const (I := I) (I' := 𝓘(Real, Real)) c).contMDiff).of_le
       (by simp : (1 : WithTop ℕ∞) ≤ ∞)
   have hinitial : canonicalFlowMap g (ContMDiffMap.const c) sigma hcomplete hsol 0 x = x :=
@@ -61,6 +65,6 @@ theorem canonicalMetric_const
     {t : Real} (ht : t ∈ canonicalTimeDomain sigma) :
     canonicalMetric g (ContMDiffMap.const c) sigma hcomplete hsol ht =
       scaleMetric (1 - sigma * t) (mem_canonicalTimeDomain_iff.mp ht) g := by
-  rw [canonicalMetric, canonicalFlowDiffeomorph_const, Diffeomorph.pullbackMetric_refl]
+  rw [canonicalMetric, canonicalFlowDiffeomorph_const, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

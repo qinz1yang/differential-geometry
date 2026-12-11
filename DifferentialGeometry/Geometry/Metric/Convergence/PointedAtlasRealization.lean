@@ -1,15 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.AtlasDistance
-import DifferentialGeometry.Geometry.Metric.OpenAtlasGluing
+module
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.AtlasDistance
+public import DifferentialGeometry.Geometry.Metric.OpenAtlasGluing
 
-
-
-
-
-
-
-
-
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -24,12 +18,6 @@ variable {α ι E F H X : Type*} {l : Filter ι} [l.NeBot]
   [TopologicalSpace H] {I : ModelWithCorners ℝ F H}
   {M : ι → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)] [MetricSpace X]
-
-private abbrev realizationBilinearGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private abbrev realizationBilinearSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-attribute [local instance] realizationBilinearGroup realizationBilinearSpace
 
 theorem exists_unique_contMDiffMetric_of_pointed_atlas_limits
     (hX : ∀ x y : X, Metric.intrinsicEDist x y = edist x y) (k : ℕ)
@@ -61,7 +49,7 @@ theorem exists_unique_contMDiffMetric_of_pointed_atlas_limits
         (fderiv ℝ ((e a).symm.trans (e d)) u)
         (fderiv ℝ ((e a).symm.trans (e d)) u))
     (o : ∀ i, M i) (p : X) {r ε : ι → ℝ}
-    (A : ∀ i, GC.MetricGeometry.PointedBallApprox (o i) p (r i) (ε i))
+    (A : ∀ i, DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox (o i) p (r i) (ε i))
     (hε : Tendsto ε l (𝓝 0)) (L : α → E → X)
     (hdom : ∀ a, ∀ᶠ i in l, ∀ w ∈ Metric.closedBall (0 : E) (R a / 4),
       Φ a i w ∈ Metric.closedBall (o i) (r i))

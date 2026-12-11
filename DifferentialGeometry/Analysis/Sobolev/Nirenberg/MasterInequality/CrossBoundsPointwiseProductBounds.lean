@@ -1,17 +1,19 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.Coercivity
+module
 
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.Coercivity
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.SmoothRegularity
+
+public section
 
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitution
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCoercivity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 variable {d : ℕ} [NeZero d]
 
@@ -117,16 +119,6 @@ theorem abs_diffQuot_a_le_of_bound_on_set
   exact hM y (hx hy)
 
 omit [NeZero d] in
-private theorem abs_translate_le_of_bound_on_set
-    {a : E → ℝ} (k : Fin d) (h : ℝ)
-    {K : Set E} {M : ℝ}
-    (hM : ∀ y ∈ K, |a y| ≤ M)
-    {x : E} (hx : x + h • EuclideanSpace.single k 1 ∈ K) :
-    |translate k h a x| ≤ M := by
-  unfold translate
-  exact hM _ hx
-
-omit [NeZero d] in
 private theorem shift_in_omega'
     (η : E → ℝ) (k : Fin d) {h h₀ : ℝ}
     {Ω' : Set E}
@@ -186,10 +178,11 @@ lemma two_abs_mul_le_eps_sq_add (a b ε : ℝ) (hε : 0 < ε) :
     _ ≤ u^2 + v^2 := two_mul_le_add_sq u v
     _ = ε * a^2 + (1/ε) * b^2 := by rw [hu_sq, hv_sq]
 
+omit [NeZero d] in
 theorem translated_coeff_cutoff_gradient_pointwise_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
-    {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
-    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    {u : E → ℝ}
+    {η : E → ℝ}
     (hη_range : Set.range η ⊆ Set.Icc (0 : ℝ) 1)
     {N : ℝ} (h_fderiv_eta : ∀ x : E, ‖fderiv ℝ η x‖ ≤ N)
     {Ω' : Set E} {Λ : ℝ}
@@ -197,7 +190,7 @@ theorem translated_coeff_cutoff_gradient_pointwise_bound
     (i j k : Fin d) {h : ℝ}
     (hh_support_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω')
     {ε : ℝ} (hε : 0 < ε) (x : E) :
-    |2 * translate k h (fun y => B.a y i j) x * (η x) *
+    |2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
         diffQuot k h u x| ≤
@@ -206,15 +199,13 @@ theorem translated_coeff_cutoff_gradient_pointwise_bound
       (1/ε) * Λ^2 * N^2 *
         (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
         (diffQuot k h u x)^2 := by
-  let _ := hu
-  let _ := hη
   by_cases hx : x ∈ tsupport η
   · have h_shift_in : x + h • EuclideanSpace.single k 1 ∈ closure Ω' := by
       have h_shift_in_Ω' : x + h • EuclideanSpace.single k 1 ∈ Ω' :=
         shift_in_omega' (d := d) η k hh_support_in_Ω' (le_refl _) hx
       exact subset_closure h_shift_in_Ω'
-    have h_τa_bound : |translate k h (fun y => B.a y i j) x| ≤ Λ := by
-      unfold translate
+    have h_τa_bound : |Sobolev.translate k h (fun y => B.a y i j) x| ≤ Λ := by
+      unfold Sobolev.translate
       exact h_Λ i j _ h_shift_in
     have h_dη_bound : |(fderiv ℝ η x) (EuclideanSpace.single j 1)| ≤ N := by
       have hsing_norm :
@@ -236,11 +227,11 @@ theorem translated_coeff_cutoff_gradient_pointwise_bound
     have h_η_nn : 0 ≤ η x := (hη_range ⟨x, rfl⟩).1
     set A : ℝ := η x *
       diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x
-    set B' : ℝ := translate k h (fun y => B.a y i j) x *
+    set B' : ℝ := Sobolev.translate k h (fun y => B.a y i j) x *
       ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
       diffQuot k h u x
     have h_eq_lhs :
-        |2 * translate k h (fun y => B.a y i j) x * (η x) *
+        |2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
             ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
             diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
             diffQuot k h u x| =
@@ -249,30 +240,30 @@ theorem translated_coeff_cutoff_gradient_pointwise_bound
           (η x) *
             (diffQuot k h
               (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x) *
-            (translate k h (fun y => B.a y i j) x *
+            (Sobolev.translate k h (fun y => B.a y i j) x *
               ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
               diffQuot k h u x) =
-          translate k h (fun y => B.a y i j) x * (η x) *
+          Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
             ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
             diffQuot k h
               (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
             diffQuot k h u x := by ring
       have h_AB' : A * B' =
-          translate k h (fun y => B.a y i j) x * (η x) *
+          Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
             ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
             diffQuot k h
               (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
             diffQuot k h u x := by
-        change (η x) * _ * (translate k h _ x * _ * diffQuot k h u x) = _
+        change (η x) * _ * (Sobolev.translate k h _ x * _ * diffQuot k h u x) = _
         exact hRHS
       have h_2AB' : 2 * A * B' =
-          2 * translate k h (fun y => B.a y i j) x * (η x) *
+          2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
             ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
             diffQuot k h
               (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
             diffQuot k h u x := by
         have : 2 * (A * B') = 2 *
-            (translate k h (fun y => B.a y i j) x * (η x) *
+            (Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
               ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
               diffQuot k h
                 (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
@@ -297,10 +288,10 @@ theorem translated_coeff_cutoff_gradient_pointwise_bound
       have h_indicator : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 1 := by
         rw [Set.indicator_of_mem hx]
       rw [h_indicator]
-      change (translate k h (fun y => B.a y i j) x *
+      change (Sobolev.translate k h (fun y => B.a y i j) x *
           ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
           diffQuot k h u x)^2 ≤ _
-      have h_τa_sq_le : (translate k h (fun y => B.a y i j) x)^2 ≤ Λ^2 := by
+      have h_τa_sq_le : (Sobolev.translate k h (fun y => B.a y i j) x)^2 ≤ Λ^2 := by
         rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) h_τa_bound 2
       have h_dη_sq_le : ((fderiv ℝ η x) (EuclideanSpace.single j 1))^2 ≤ N^2 := by
         rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) h_dη_bound 2
@@ -313,22 +304,22 @@ theorem translated_coeff_cutoff_gradient_pointwise_bound
       have hΛ_sq_nn : 0 ≤ Λ^2 := sq_nonneg _
       have hN_sq_nn : 0 ≤ N^2 := sq_nonneg _
       have h_dq_sq_nn : 0 ≤ (diffQuot k h u x)^2 := sq_nonneg _
-      have h_τa_sq_nn : 0 ≤ (translate k h (fun y => B.a y i j) x)^2 := sq_nonneg _
+      have h_τa_sq_nn : 0 ≤ (Sobolev.translate k h (fun y => B.a y i j) x)^2 := sq_nonneg _
       have h_dη_sq_nn : 0 ≤ ((fderiv ℝ η x) (EuclideanSpace.single j 1))^2 := sq_nonneg _
-      have h_step1 : (translate k h (fun y => B.a y i j) x)^2 *
+      have h_step1 : (Sobolev.translate k h (fun y => B.a y i j) x)^2 *
             ((fderiv ℝ η x) (EuclideanSpace.single j 1))^2 *
             (diffQuot k h u x)^2 ≤
           Λ^2 * N^2 * (diffQuot k h u x)^2 := by
         have h_first :
-            (translate k h (fun y => B.a y i j) x)^2 *
+            (Sobolev.translate k h (fun y => B.a y i j) x)^2 *
               ((fderiv ℝ η x) (EuclideanSpace.single j 1))^2 ≤ Λ^2 * N^2 := by
           have hac := mul_le_mul h_τa_sq_le h_dη_sq_le h_dη_sq_nn hΛ_sq_nn
           exact hac
         exact mul_le_mul_of_nonneg_right h_first h_dq_sq_nn
-      calc (translate k h (fun y => B.a y i j) x *
+      calc (Sobolev.translate k h (fun y => B.a y i j) x *
               ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
               diffQuot k h u x)^2
-          = (translate k h (fun y => B.a y i j) x)^2 *
+          = (Sobolev.translate k h (fun y => B.a y i j) x)^2 *
               ((fderiv ℝ η x) (EuclideanSpace.single j 1))^2 *
               (diffQuot k h u x)^2 := by ring
         _ ≤ Λ^2 * N^2 * (diffQuot k h u x)^2 := h_step1
@@ -351,7 +342,7 @@ theorem translated_coeff_cutoff_gradient_pointwise_bound
             (diffQuot k h u x)^2 := by
             rw [hA_sq]; ring
   · have h_η_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-    have h_LHS_zero : 2 * translate k h (fun y => B.a y i j) x * (η x) *
+    have h_LHS_zero : 2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h
           (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
@@ -371,7 +362,7 @@ theorem translated_coeff_cutoff_gradient_pointwise_bound
       rw [h_indicator]; ring
     linarith
 
-
+omit [NeZero d] in
 theorem diffQuot_coeff_cutoff_squared_pointwise_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ}
@@ -397,7 +388,7 @@ theorem diffQuot_coeff_cutoff_squared_pointwise_bound
   classical
   by_cases hx : x ∈ tsupport η
   · have h_dq_a_bound : |diffQuot k h (fun y => B.a y i j) x| ≤ M :=
-      abs_diffQuot_a_le_of_bound_on_set (d := d) (B.contDiff_a i j |>.of_le (by norm_cast)) k h
+      abs_diffQuot_a_le_of_bound_on_set (d := d) (B.smooth_a i j |>.of_le (by norm_cast)) k h
         (h_M i j) ((singleton_cthick_subset (d := d) η hh_support_in_Ω' (le_refl _) hx).trans
           subset_closure)
     have h_η_in : η x ∈ Set.Icc (0 : ℝ) 1 := hη_range ⟨x, rfl⟩
@@ -508,6 +499,7 @@ theorem diffQuot_coeff_cutoff_squared_pointwise_bound
         ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 = 0 := by ring
     linarith
 
+omit [NeZero d] in
 theorem diffQuot_coeff_cutoff_gradient_pointwise_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ}
@@ -534,7 +526,7 @@ theorem diffQuot_coeff_cutoff_gradient_pointwise_bound
   by_cases hx : x ∈ tsupport η
   · have h_dq_a_bound : |diffQuot k h (fun y => B.a y i j) x| ≤ M := by
       have hCD : ContDiff ℝ 1 (fun y : E => B.a y i j) :=
-        (B.contDiff_a i j).of_le (by norm_cast)
+        (B.smooth_a i j).of_le (by norm_cast)
       exact abs_diffQuot_a_le_of_bound_on_set (d := d) hCD k h
         (h_M i j) ((singleton_cthick_subset (d := d) η hh_support_in_Ω' (le_refl _) hx).trans
           subset_closure)
@@ -689,7 +681,7 @@ private lemma fderiv_eta_sq_diffQuot_apply
       η x ^ 2 * diffQuot k h
         (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single k 1)) x := by
   have h_apply :=
-    DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.fderiv_eta_sq_times_diffQuot_apply
+    DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.fderiv_eta_sq_times_diffQuot_apply
       (d := d) hη hu k k hh x
   exact h_apply
 
@@ -810,4 +802,4 @@ lemma fderiv_eta_sq_diffQuot_sq_bound
       (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single k 1)) x),
       sq_nonneg (diffQuot k h u x)]
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality

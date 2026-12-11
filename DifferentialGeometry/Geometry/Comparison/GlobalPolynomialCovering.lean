@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalCovering
-import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
-import DifferentialGeometry.Topology.MetricSpace.CeilCoveringBound
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.CeilCoveringBound
+public import DifferentialGeometry.Geometry.Comparison.BoundedCurvatureCovering
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 
@@ -22,9 +25,10 @@ theorem exists_polynomial_net_of_nonnegative_comparison
         ε ^ (-(n : ℝ)) ∧
       (∀ x ∈ T, dist x p ≤ R) ∧
       ∀ x : X, dist x p ≤ R → ∃ y ∈ T, dist x y ≤ ε := by
-  obtain ⟨T, hcard, hT, hnet⟩ := exists_closedBall_net_of_local_comparison_and_dimH
-    hcurves p hR hε hn ((dimH_mono (subset_univ _)).trans hdim)
-    (fun z _ => ⟨univ, isOpen_univ, hcomp.of_zero (by norm_num), mem_univ z⟩)
+  obtain ⟨T, hcard, hT, hnet⟩ := exists_closedBall_net_of_local_curvature_comparison_and_dimH
+    (κ := 0) hcurves p le_rfl zero_le_one hR hε hn
+    ((dimH_mono (subset_univ _)).trans hdim)
+    (fun z _ => ⟨univ, isOpen_univ, hcomp, mem_univ z⟩)
   refine ⟨T, ?_, fun x hx => hT hx, fun x hx => ?_⟩
   · have hB : 0 ≤ 4 * (pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * R) := by positivity
     exact (show (T.card : ℝ) ≤
@@ -49,4 +53,4 @@ theorem polynomial_nets_of_nonnegative_comparison
   intro ε hε hεone
   exact exists_polynomial_net_of_nonnegative_comparison hcurves hcomp hn hdim p hR hε hεone
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

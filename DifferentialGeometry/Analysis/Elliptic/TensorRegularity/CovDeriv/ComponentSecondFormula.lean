@@ -1,28 +1,25 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentFormula
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartFormLowerOrder
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
 
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
+public import DifferentialGeometry.Analysis.Calculus.Coordinates
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv
 
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -35,30 +32,15 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [Com
 private lemma euclidPartial_contDiffOn_chartTarget'
     (α : M) (n : Fin (Module.finrank ℝ E))
     {u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
-    (hu : ContDiffOn ℝ ∞ u (chartTargetEuclid (I := I) (M := M) α)) :
-    ContDiffOn ℝ ∞ (euclidPartial (E := E) n u)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hfderiv : ContDiffOn ℝ ∞ (fun z => fderiv ℝ u z)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-    have hsucc : ContDiffOn ℝ ((∞ : WithTop ℕ∞) + 1) u
-        (chartTargetEuclid (I := I) (M := M) α) := by
-      rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl]; exact hu
-    have hfw : ContDiffOn ℝ ∞ (fderivWithin ℝ u
-        (chartTargetEuclid (I := I) (M := M) α))
-        (chartTargetEuclid (I := I) (M := M) α) :=
-      ((contDiffOn_succ_iff_fderivWithin hopen.uniqueDiffOn).mp hsucc).2.2
-    refine hfw.congr (fun z hz => ?_)
-    exact (fderivWithin_of_isOpen (f := u) (𝕜 := ℝ) hopen hz).symm
-  have hcomp : ContDiffOn ℝ ∞
-      ((fun L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] ℝ =>
-          L (EuclideanSpace.single n 1)) ∘ (fun z => fderiv ℝ u z))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (ContinuousLinearMap.apply ℝ ℝ
-      (EuclideanSpace.single n 1)).contDiff.comp_contDiffOn hfderiv
-  refine hcomp.congr (fun z _ => ?_)
+    (hu : ContDiffOn ℝ ∞ u (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :
+    ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n u)
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
+  have h := ContDiffOn.clm_fderiv
+    (E := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) hu
+    (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α)
+    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single n 1))
+  convert h using 1
+  funext z
   rfl
 
 noncomputable def covDerivComponentEuclid
@@ -74,7 +56,7 @@ noncomputable def covDerivComponentEuclid
           (fun z : M => TensorRSSpace r s I z) α).continuousLinearMapAt ℝ
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
         (chartTensorRSCovariantDerivative (I := I) r s g α S.toSection
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))))
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -92,7 +74,7 @@ lemma covDerivComponentEuclid_def
             (fun z : M => TensorRSSpace r s I z) α).continuousLinearMapAt ℝ
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
           (chartTensorRSCovariantDerivative (I := I) r s g α S.toSection
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m)
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))) := rfl
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
@@ -105,11 +87,11 @@ lemma covDerivComponentEuclid_eqOn
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     EqOn (covDerivComponentEuclid (I := I) (M := M) g r s α S m Idx Jdx)
       (fun y =>
-        euclidPartial (E := E) m
-          (chartPushedRaw I α
+        DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+          (Integration.Measure.Chart.chartPushedRaw I α
             (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)) y
           + covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx y)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   intro y hy
   rw [covDerivComponentEuclid_def]
   exact covDerivComponent_eq_euclidPartial_add_lowerOrder
@@ -125,19 +107,19 @@ theorem covDerivComponentEuclid_contDiffOn
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
       (covDerivComponentEuclid (I := I) (M := M) g r s α S m Idx Jdx)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   have h1 : ContDiffOn ℝ ∞
-      (euclidPartial (E := E) m
-        (chartPushedRaw I α
+      (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+        (Integration.Measure.Chart.chartPushedRaw I α
           (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    euclidPartial_chartPushedRaw_contDiffOn (I := I) (M := M) g r s S α m Idx Jdx
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    WeakSolution.euclidPartial_chartPushedRaw_contDiffOn (I := I) (M := M) g r s S α m Idx Jdx
   have h2 : ContDiffOn ℝ ∞
       (covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     covDerivComponent_lowerOrder_contDiffOn (I := I) (M := M) g r s S α m Idx Jdx
-      (fun Idx' Jdx' => chartPushedRaw_tensorChartComponentRaw_contDiffOn
+      (fun Idx' Jdx' => WeakSolution.chartPushedRaw_tensorChartComponentRaw_contDiffOn
         (I := I) (M := M) g r s S α Idx' Jdx')
   have hsum := h1.add h2
   refine hsum.congr (fun y hy => ?_)
@@ -173,12 +155,12 @@ lemma rawComponentEuclid_eqOn_chartPushed
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     EqOn (rawComponentEuclid (I := I) (M := M) g r s α S Idx Jdx)
-      (chartPushedRaw I α
+      (Integration.Measure.Chart.chartPushedRaw I α
         (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   intro y hy
   rw [rawComponentEuclid_def]
-  exact (chartPushedRaw_apply_of_mem (I := I) (M := M) α
+  exact (Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α
     (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) hy).symm
 
 omit [CompleteSpace E] in
@@ -191,9 +173,9 @@ theorem rawComponentEuclid_contDiffOn
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
       (rawComponentEuclid (I := I) (M := M) g r s α S Idx Jdx)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  have h := chartPushedRaw_tensorChartComponentRaw_contDiffOn
+  have h := WeakSolution.chartPushedRaw_tensorChartComponentRaw_contDiffOn
     (I := I) (M := M) g r s S α Idx Jdx
   refine h.congr (fun y hy => ?_)
   exact rawComponentEuclid_eqOn_chartPushed (I := I) (M := M)
@@ -208,9 +190,9 @@ lemma euclidPartial_rawComponentEuclid_contDiffOn
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
-      (euclidPartial (E := E) n
+      (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
         (rawComponentEuclid (I := I) (M := M) g r s α S Idx Jdx))
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
   euclidPartial_contDiffOn_chartTarget' (I := I) (M := M) α n
     (rawComponentEuclid_contDiffOn (I := I) (M := M) g r s α S Idx Jdx)
 
@@ -222,29 +204,29 @@ lemma euclidPartial_rawComponentEuclid_eqOn
     (n : Fin (Module.finrank ℝ E))
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    EqOn (euclidPartial (E := E) n
+    EqOn (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
         (rawComponentEuclid (I := I) (M := M) g r s α S Idx Jdx))
-      (euclidPartial (E := E) n
-        (chartPushedRaw I α
+      (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
+        (Integration.Measure.Chart.chartPushedRaw I α
           (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)))
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   intro y hy
-  have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hopen : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have heq : EqOn (rawComponentEuclid (I := I) (M := M) g r s α S Idx Jdx)
-      (chartPushedRaw I α
+      (Integration.Measure.Chart.chartPushedRaw I α
         (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     rawComponentEuclid_eqOn_chartPushed (I := I) (M := M) g r s α S Idx Jdx
   have hfderiv : fderiv ℝ
       (rawComponentEuclid (I := I) (M := M) g r s α S Idx Jdx) y =
     fderiv ℝ
-      (chartPushedRaw I α
+      (Integration.Measure.Chart.chartPushedRaw I α
         (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)) y :=
     Filter.EventuallyEq.fderiv_eq
       (heq.eventuallyEq_of_mem (hopen.mem_nhds hy))
-  rw [euclidPartial_def, euclidPartial_def, hfderiv]
+  rw [DifferentialGeometry.Geometry.Coordinates.euclidPartial_def, DifferentialGeometry.Geometry.Coordinates.euclidPartial_def, hfderiv]
 
 noncomputable def lowerOrderSummand
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -286,7 +268,7 @@ lemma lowerOrderSummand_contDiffOn
     (p : (Fin r → Fin (Module.finrank ℝ E)) ×
          (Fin s → Fin (Module.finrank ℝ E))) :
     ContDiffOn ℝ ∞ (lowerOrderSummand (I := I) (M := M) g r s α S m Idx Jdx p)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
   (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α m Idx p.1 Jdx p.2).mul
     (rawComponentEuclid_contDiffOn (I := I) (M := M) g r s α S p.1 p.2)
 
@@ -306,7 +288,7 @@ lemma covDerivLowerOrderTerm_eq_sum_lowerOrderSummand
   rw [covDerivLowerOrderTerm_def]
   rfl
 
-noncomputable def secondCovDerivLOGradCoeff
+noncomputable def secondCovDerivLowerOrderGradCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (m : Fin (Module.finrank ℝ E))
     (Idx Idx' : Fin r → Fin (Module.finrank ℝ E))
@@ -314,37 +296,37 @@ noncomputable def secondCovDerivLOGradCoeff
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
   covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx Idx' Jdx Jdx'
 
-noncomputable def secondCovDerivLOValueCoeff
+noncomputable def secondCovDerivLowerOrderValueCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (m n : Fin (Module.finrank ℝ E))
     (Idx Idx' : Fin r → Fin (Module.finrank ℝ E))
     (Jdx Jdx' : Fin s → Fin (Module.finrank ℝ E)) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-  euclidPartial (E := E) n
+  DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
     (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx Idx' Jdx Jdx')
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem secondCovDerivLO_gradCoeff_contDiffOn
+theorem secondCovDerivLowerOrderGradCoeff_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (m : Fin (Module.finrank ℝ E))
     (Idx Idx' : Fin r → Fin (Module.finrank ℝ E))
     (Jdx Jdx' : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
-      (secondCovDerivLOGradCoeff (I := I) (M := M) g r s α m Idx Idx' Jdx Jdx')
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α m Idx Idx' Jdx Jdx')
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
   covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α m Idx Idx' Jdx Jdx'
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem secondCovDerivLO_valueCoeff_contDiffOn
+theorem secondCovDerivLowerOrderValueCoeff_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (m n : Fin (Module.finrank ℝ E))
     (Idx Idx' : Fin r → Fin (Module.finrank ℝ E))
     (Jdx Jdx' : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
-      (secondCovDerivLOValueCoeff (I := I) (M := M) g r s α m n Idx Idx' Jdx Jdx')
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α m n Idx Idx' Jdx Jdx')
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
   euclidPartial_contDiffOn_chartTarget' (I := I) (M := M) α n
     (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α m Idx Idx' Jdx Jdx')
 
@@ -360,48 +342,48 @@ lemma euclidPartial_lowerOrderSummand_apply
     (p : (Fin r → Fin (Module.finrank ℝ E)) ×
          (Fin s → Fin (Module.finrank ℝ E)))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    euclidPartial (E := E) n
+    (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
         (lowerOrderSummand (I := I) (M := M) g r s α S m Idx Jdx p) y =
-      secondCovDerivLOValueCoeff (I := I) (M := M) g r s α m n
+      secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α m n
           Idx p.1 Jdx p.2 y *
         rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2 y +
-      secondCovDerivLOGradCoeff (I := I) (M := M) g r s α m
+      secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α m
           Idx p.1 Jdx p.2 y *
-        euclidPartial (E := E) n
+        DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
           (rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2) y := by
   classical
-  have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hopen : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hcoeff : ContDiffOn ℝ ∞
       (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α m Idx p.1 Jdx p.2
   have hraw : ContDiffOn ℝ ∞
       (rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     rawComponentEuclid_contDiffOn (I := I) (M := M) g r s α S p.1 p.2
   have hcoeff_diff : DifferentiableAt ℝ
       (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2) y := by
     have h : DifferentiableOn ℝ
         (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2)
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
       hcoeff.differentiableOn (by norm_cast)
     exact (h.differentiableAt (hopen.mem_nhds hy))
   have hraw_diff : DifferentiableAt ℝ
       (rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2) y := by
     have h : DifferentiableOn ℝ
         (rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2)
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
       hraw.differentiableOn (by norm_cast)
     exact (h.differentiableAt (hopen.mem_nhds hy))
-  have hleib := euclidPartial_mul (E := E) n hcoeff_diff hraw_diff
+  have hleib := DirichletForm.euclidPartial_mul (E := E) n hcoeff_diff hraw_diff
   rw [show lowerOrderSummand (I := I) (M := M) g r s α S m Idx Jdx p =
       (fun z =>
         covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2 z *
           rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2 z) from rfl]
   rw [hleib]
-  unfold secondCovDerivLOValueCoeff secondCovDerivLOGradCoeff
+  unfold secondCovDerivLowerOrderValueCoeff secondCovDerivLowerOrderGradCoeff
   ring
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
@@ -413,30 +395,30 @@ private lemma euclidPartial_covDerivComponentEuclid_eq
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    euclidPartial (E := E) n
+    (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
         (covDerivComponentEuclid (I := I) (M := M) g r s α S m Idx Jdx) y =
-      euclidPartial (E := E) n
+      DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
         (fun y' =>
-          euclidPartial (E := E) m
-              (chartPushedRaw I α
+          DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+              (Integration.Measure.Chart.chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)) y'
             + covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx y') y := by
   classical
-  have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hopen : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have heq := covDerivComponentEuclid_eqOn (I := I) (M := M) g r s α S m Idx Jdx
   have hfderiv : fderiv ℝ
       (covDerivComponentEuclid (I := I) (M := M) g r s α S m Idx Jdx) y =
     fderiv ℝ
       (fun y' =>
-        euclidPartial (E := E) m
-            (chartPushedRaw I α
+        DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+            (Integration.Measure.Chart.chartPushedRaw I α
               (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)) y'
           + covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx y') y :=
     Filter.EventuallyEq.fderiv_eq
       (heq.eventuallyEq_of_mem (hopen.mem_nhds hy))
-  rw [euclidPartial_def, euclidPartial_def, hfderiv]
+  rw [DifferentialGeometry.Geometry.Coordinates.euclidPartial_def, DifferentialGeometry.Geometry.Coordinates.euclidPartial_def, hfderiv]
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -447,53 +429,53 @@ private lemma euclidPartial_sum_split
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    euclidPartial (E := E) n
+    (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
         (fun y' =>
-          euclidPartial (E := E) m
-              (chartPushedRaw I α
+          DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+              (Integration.Measure.Chart.chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)) y'
             + covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx y') y =
-      euclidPartial (E := E) n
-          (euclidPartial (E := E) m
-            (chartPushedRaw I α
+      DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
+          (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+            (Integration.Measure.Chart.chartPushedRaw I α
               (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))) y
-        + euclidPartial (E := E) n
+        + DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
             (covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx) y := by
   classical
-  have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hopen : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have h1 : ContDiffOn ℝ ∞
-      (euclidPartial (E := E) m
-        (chartPushedRaw I α
+      (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+        (Integration.Measure.Chart.chartPushedRaw I α
           (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    euclidPartial_chartPushedRaw_contDiffOn (I := I) (M := M) g r s S α m Idx Jdx
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    WeakSolution.euclidPartial_chartPushedRaw_contDiffOn (I := I) (M := M) g r s S α m Idx Jdx
   have h2 : ContDiffOn ℝ ∞
       (covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     covDerivComponent_lowerOrder_contDiffOn (I := I) (M := M) g r s S α m Idx Jdx
-      (fun Idx' Jdx' => chartPushedRaw_tensorChartComponentRaw_contDiffOn
+      (fun Idx' Jdx' => WeakSolution.chartPushedRaw_tensorChartComponentRaw_contDiffOn
         (I := I) (M := M) g r s S α Idx' Jdx')
   have h1_diff : DifferentiableAt ℝ
-      (euclidPartial (E := E) m
-        (chartPushedRaw I α
+      (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+        (Integration.Measure.Chart.chartPushedRaw I α
           (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))) y := by
     have hd : DifferentiableOn ℝ
-        (euclidPartial (E := E) m
-          (chartPushedRaw I α
+        (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+          (Integration.Measure.Chart.chartPushedRaw I α
             (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)))
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
       h1.differentiableOn (by norm_cast)
     exact (hd.differentiableAt (hopen.mem_nhds hy))
   have h2_diff : DifferentiableAt ℝ
       (covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx) y := by
     have hd : DifferentiableOn ℝ
         (covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx)
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
       h2.differentiableOn (by norm_cast)
     exact (hd.differentiableAt (hopen.mem_nhds hy))
-  rw [euclidPartial_def, euclidPartial_def, euclidPartial_def]
+  rw [DifferentialGeometry.Geometry.Coordinates.euclidPartial_def, DifferentialGeometry.Geometry.Coordinates.euclidPartial_def, DifferentialGeometry.Geometry.Coordinates.euclidPartial_def]
   rw [fderiv_fun_add h1_diff h2_diff]
   rw [add_apply]
 
@@ -507,22 +489,22 @@ private lemma euclidPartial_covDerivLowerOrderTerm_eq_sum
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    euclidPartial (E := E) n
+    (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
         (covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx) y =
       ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E)),
-        euclidPartial (E := E) n
+        DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
           (lowerOrderSummand (I := I) (M := M) g r s α S m Idx Jdx p) y := by
   classical
-  have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hopen : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have heq : EqOn (covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx)
       (fun z =>
         ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)),
           lowerOrderSummand (I := I) (M := M) g r s α S m Idx Jdx p z)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
     intro z _
     exact covDerivLowerOrderTerm_eq_sum_lowerOrderSummand
       (I := I) (M := M) g r s α S m Idx Jdx z
@@ -542,7 +524,7 @@ private lemma euclidPartial_covDerivLowerOrderTerm_eq_sum
     have h := lowerOrderSummand_contDiffOn (I := I) (M := M) g r s α S m Idx Jdx p
     have hd : DifferentiableOn ℝ
         (lowerOrderSummand (I := I) (M := M) g r s α S m Idx Jdx p)
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
       h.differentiableOn (by norm_cast)
     exact hd.differentiableAt (hopen.mem_nhds hy)
   have hfsum :
@@ -555,7 +537,7 @@ private lemma euclidPartial_covDerivLowerOrderTerm_eq_sum
               (Fin s → Fin (Module.finrank ℝ E)),
           fderiv ℝ (lowerOrderSummand (I := I) (M := M) g r s α S m Idx Jdx p) y :=
     fderiv_fun_sum (fun p _ => hsummand_diff p)
-  rw [euclidPartial_def, hfderiv, hfsum]
+  rw [DifferentialGeometry.Geometry.Coordinates.euclidPartial_def, hfderiv, hfsum]
   rw [show (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E)),
           fderiv ℝ (lowerOrderSummand (I := I) (M := M) g r s α S m Idx Jdx p) y)
@@ -576,23 +558,23 @@ theorem covDerivComponent_second_eq_iteratedFDeriv_add_lowerOrder
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    euclidPartial (E := E) n
+    (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
         (covDerivComponentEuclid (I := I) (M := M) g r s α S m Idx Jdx) y =
-      euclidPartial (E := E) n
-          (euclidPartial (E := E) m
-            (chartPushedRaw I α
+      DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
+          (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+            (Integration.Measure.Chart.chartPushedRaw I α
               (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))) y
         + (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
                 (Fin s → Fin (Module.finrank ℝ E)),
-            secondCovDerivLOValueCoeff (I := I) (M := M) g r s α m n
+            secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α m n
                 Idx p.1 Jdx p.2 y *
               rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2 y)
         + (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
                 (Fin s → Fin (Module.finrank ℝ E)),
-            secondCovDerivLOGradCoeff (I := I) (M := M) g r s α m
+            secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α m
                 Idx p.1 Jdx p.2 y *
-              euclidPartial (E := E) n
+              DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
                 (rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2) y) := by
   classical
   rw [euclidPartial_covDerivComponentEuclid_eq (I := I) (M := M)
@@ -603,16 +585,16 @@ theorem covDerivComponent_second_eq_iteratedFDeriv_add_lowerOrder
   rw [show
       (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)),
-          euclidPartial (E := E) n
+          DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
             (lowerOrderSummand (I := I) (M := M) g r s α S m Idx Jdx p) y) =
       (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
               (Fin s → Fin (Module.finrank ℝ E)),
-          (secondCovDerivLOValueCoeff (I := I) (M := M) g r s α m n
+          (secondCovDerivLowerOrderValueCoeff (I := I) (M := M) g r s α m n
                 Idx p.1 Jdx p.2 y *
               rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2 y +
-            secondCovDerivLOGradCoeff (I := I) (M := M) g r s α m
+            secondCovDerivLowerOrderGradCoeff (I := I) (M := M) g r s α m
                 Idx p.1 Jdx p.2 y *
-              euclidPartial (E := E) n
+              DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
                 (rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2) y)) by
     refine Finset.sum_congr rfl (fun p _ => ?_)
     exact euclidPartial_lowerOrderSummand_apply (I := I) (M := M)
@@ -633,16 +615,16 @@ theorem covDerivComponent_second_existential
           (Fin s → Fin (Module.finrank ℝ E)) →
         EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ),
       (∀ p, ContDiffOn ℝ ∞ (valueCoeff p)
-              (chartTargetEuclid (I := I) (M := M) α)) ∧
+              (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) ∧
       (∀ p, ContDiffOn ℝ ∞ (gradCoeff p)
-              (chartTargetEuclid (I := I) (M := M) α)) ∧
+              (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) ∧
       (∀ {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))},
-        y ∈ chartTargetEuclid (I := I) (M := M) α →
-          euclidPartial (E := E) n
+        y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α →
+          DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
               (covDerivComponentEuclid (I := I) (M := M) g r s α S m Idx Jdx) y =
-            euclidPartial (E := E) n
-                (euclidPartial (E := E) m
-                  (chartPushedRaw I α
+            DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
+                (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+                  (Integration.Measure.Chart.chartPushedRaw I α
                     (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))) y
               + (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
                       (Fin s → Fin (Module.finrank ℝ E)),
@@ -651,24 +633,24 @@ theorem covDerivComponent_second_existential
               + (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
                       (Fin s → Fin (Module.finrank ℝ E)),
                   gradCoeff p y *
-                    euclidPartial (E := E) n
+                    DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) n
                       (rawComponentEuclid (I := I) (M := M) g r s α S p.1 p.2) y)) := by
   classical
-  refine ⟨fun p => secondCovDerivLOValueCoeff (I := I) (M := M)
+  refine ⟨fun p => secondCovDerivLowerOrderValueCoeff (I := I) (M := M)
             g r s α m n Idx p.1 Jdx p.2,
-          fun p => secondCovDerivLOGradCoeff (I := I) (M := M)
+          fun p => secondCovDerivLowerOrderGradCoeff (I := I) (M := M)
             g r s α m Idx p.1 Jdx p.2, ?_, ?_, ?_⟩
   · intro p
-    exact secondCovDerivLO_valueCoeff_contDiffOn (I := I) (M := M)
+    exact secondCovDerivLowerOrderValueCoeff_contDiffOn (I := I) (M := M)
       g r s α m n Idx p.1 Jdx p.2
   · intro p
-    exact secondCovDerivLO_gradCoeff_contDiffOn (I := I) (M := M)
+    exact secondCovDerivLowerOrderGradCoeff_contDiffOn (I := I) (M := M)
       g r s α m Idx p.1 Jdx p.2
   · intro y hy
     exact covDerivComponent_second_eq_iteratedFDeriv_add_lowerOrder
       (I := I) (M := M) g r s α S m n Idx Jdx hy
 
-end TensorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv

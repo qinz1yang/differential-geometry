@@ -1,31 +1,29 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Regularity.SmoothPaths
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongUniqueness
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Existence.Quasilinear
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.Difference
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Realization.Section
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInjectivity
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.MetricPerturbation
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.MetricDifference
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Existence.Quasilinear
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongUniqueness
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.Difference
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInjectivity
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Regularity.SmoothPaths
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Classical
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
-open Bundle Manifold Set Filter MeasureTheory DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter MeasureTheory DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators NNReal
 
 namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -38,15 +36,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-theorem smoothHs_zero (g : SmoothRiemannianMetric I M) (sigma : ℝ) :
-    smoothCcToTensorHs (I := I) (M := M) g sigma
-        (0 : SmoothCcTensor g 0 2) = 0 := by
-  refine TensorHs.ext ?_
-  funext i
-  rw [smoothCcToTensorHs_coeff,
-    show SmoothCcTensor.toL2 (0 : SmoothCcTensor g 0 2) = 0 from map_zero _,
-    tensorL2Coeff_eq_inner, inner_zero_right, TensorHs.zero_coeff]
 
 theorem exists_pathBall
     (g : SmoothRiemannianMetric I M) (n : ℕ)
@@ -62,13 +51,13 @@ theorem exists_pathBall
     ∃ T : ℝ, 0 < T ∧ Icc (0 : ℝ) T ⊆ S ∧
       ∀ t ∈ Icc (0 : ℝ) T,
         ‖smoothCcToTensorHs (I := I) (M := M) g (n : ℝ) (Phi t)‖ ≤ R := by
-  let F : ℝ → TensorHs (I := I) (M := M) g 0 2 (n : ℝ) := fun t =>
+  let F : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (n : ℝ) := fun t =>
     smoothCcToTensorHs (I := I) (M := M) g (n : ℝ) (Phi t)
   have hFcont : ContinuousAt F 0 :=
     (smoothHs_path_cd (I := I) (M := M) g n Phi hS hPhi).continuousOn.continuousAt
       (hS.mem_nhds h0S)
   have hF0 : F 0 = 0 := by
-    simp only [F, hPhi0, smoothHs_zero]
+    simp only [F, hPhi0, smoothCcToTensorHs_zero]
   obtain ⟨rF, hrF, hclose⟩ := Metric.continuousAt_iff.mp hFcont R hR
   obtain ⟨rS, hrS, hballS⟩ := Metric.isOpen_iff.mp hS 0 h0S
   set T : ℝ := min rF rS / 2 with hTdef
@@ -99,130 +88,123 @@ omit [NeZero (Module.finrank ℝ E)]
   [BoundarylessManifold I M] in
 theorem smoothPath_strong
     (g : SmoothRiemannianMetric I M) (a : ℝ) {L : ℝ≥0}
-    {Nfun : TensorHs (I := I) (M := M) g 0 2 (a + 2) →
-      TensorHs (I := I) (M := M) g 0 2 a}
+    {Nfun : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2) →
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a}
     (hLip : LipschitzWith L Nfun) {T : ℝ}
-    (Fhi : ℝ → TensorHs (I := I) (M := M) g 0 2 (a + 2))
-    (Flow D : ℝ → TensorHs (I := I) (M := M) g 0 2 a)
+    (Fhi : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2))
+    (Flow D : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a)
     (hhi : ContinuousOn Fhi (Icc (0 : ℝ) T))
     (hD : ContinuousOn D (Icc (0 : ℝ) T))
     (hincl : ∀ t ∈ Icc (0 : ℝ) T,
-      tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show a ≤ a + 2 by linarith) (Fhi t) = Flow t)
     (hderiv : ∀ t ∈ Icc (0 : ℝ) T, HasDerivAt Flow (D t) t)
     (hzero : Flow 0 = 0)
     (hpde : ∀ t ∈ Icc (0 : ℝ) T,
       D t = tensorScaleLaplacian (I := I) (M := M) a (Fhi t) + Nfun (Fhi t)) :
-    ∃ force : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T,
-      ∃ u : timeH1 (TensorHs (I := I) (M := M) g 0 2 a) T,
-        ∃ field : timeL2 (TensorHs (I := I) (M := M) g 0 2 (a + 2)) T,
+    ∃ force : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T,
+      ∃ u : timeH1 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T,
+        ∃ field : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2)) T,
           timeH1.trace0 _ T u = 0 ∧
           timeL2Inclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
               (show a ≤ a + 2 by linarith) field =
-            timeH1.toTimeL2 (TensorHs (I := I) (M := M) g 0 2 a) T u ∧
+            timeH1.toTimeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T u ∧
           timeH1.timeDeriv _ T u =
             timeScaleLaplacian (I := I) (M := M) a field + force ∧
           force = nemytskii (I := I) (M := M) hLip field ∧
-          (field : ℝ → TensorHs (I := I) (M := M) g 0 2 (a + 2))
+          (field : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2))
             =ᵐ[timeMeasure T] Fhi ∧
-          (force : ℝ → TensorHs (I := I) (M := M) g 0 2 a)
+          (force : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a)
             =ᵐ[timeMeasure T] (fun t => Nfun (Fhi t)) ∧
           ∀ t ∈ Icc (0 : ℝ) T, u.toFun t = Flow t := by
-  have hNcont : ContinuousOn (fun t => Nfun (Fhi t)) (Icc (0 : ℝ) T) :=
-    hLip.continuous.comp_continuousOn hhi
-  let field : timeL2 (TensorHs (I := I) (M := M) g 0 2 (a + 2)) T :=
-    DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ofContinuousOn hhi
-  let force : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T :=
-    DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ofContinuousOn hNcont
-  let derivL2 : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T :=
-    DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ofContinuousOn hD
-  let u : timeH1 (TensorHs (I := I) (M := M) g 0 2 a) T :=
-    timeH1.mk (Flow 0) derivL2
-  have htoFun : ∀ t ∈ Icc (0 : ℝ) T, u.toFun t = Flow t := by
-    intro t ht
-    have hzeroMem : (0 : ℝ) ∈ Icc (0 : ℝ) T :=
-      ⟨le_rfl, le_trans ht.1 ht.2⟩
-    have hrep : (derivL2 : ℝ → TensorHs (I := I) (M := M) g 0 2 a)
-        =ᵐ[timeMeasure T] D := by
-      simpa only [derivL2] using
-        DifferentialGeometry.Analysis.Parabolic.TimeSobolev.coeFn_ofContinuousOn hD
-    have hrepVol : ∀ᵐ s ∂volume, s ∈ Icc (0 : ℝ) T → derivL2 s = D s :=
-      (ae_restrict_iff' measurableSet_Icc).1 hrep
-    have hintEq : (∫ s in (0 : ℝ)..t, derivL2 s) = ∫ s in (0 : ℝ)..t, D s := by
-      refine intervalIntegral.integral_congr_ae ?_
-      filter_upwards [hrepVol] with s hs hsI
-      exact hs ((Set.uIoc_subset_uIcc).trans
-        (uIcc_subset_Icc hzeroMem ht) hsI)
-    have hDint : IntegrableOn D (Icc (0 : ℝ) T) volume :=
-      (DifferentialGeometry.Analysis.Parabolic.TimeSobolev.memLp_of_continuousOn
-        hD).integrable (by norm_num)
-    have hint : IntervalIntegrable D volume 0 t :=
-      MeasureTheory.IntegrableOn.intervalIntegrable
-        (hDint.mono_set (uIcc_subset_Icc hzeroMem ht))
-    have hFTC : (∫ s in (0 : ℝ)..t, D s) = Flow t - Flow 0 :=
-      intervalIntegral.integral_eq_sub_of_hasDerivAt
-        (fun s hs => hderiv s ((uIcc_subset_Icc hzeroMem ht) hs)) hint
-    simp only [u, timeH1.toFun_apply, timeH1.initial_mk, timeH1.deriv_mk]
-    rw [hintEq, hFTC]
-    abel
-  have hfieldRep : (field : ℝ → TensorHs (I := I) (M := M) g 0 2 (a + 2))
-      =ᵐ[timeMeasure T] Fhi := by
-    simpa only [field] using
-      DifferentialGeometry.Analysis.Parabolic.TimeSobolev.coeFn_ofContinuousOn hhi
-  have hforceRep : (force : ℝ → TensorHs (I := I) (M := M) g 0 2 a)
-      =ᵐ[timeMeasure T] fun t => Nfun (Fhi t) := by
-    simpa only [force] using
-      DifferentialGeometry.Analysis.Parabolic.TimeSobolev.coeFn_ofContinuousOn hNcont
-  refine ⟨force, u, field, ?_, ?_, ?_, ?_, hfieldRep, hforceRep, htoFun⟩
-  · simpa only [u, timeH1.trace0_mk] using hzero
-  · refine Lp.ext ?_
-    have hinclAE :
-        ⇑(timeL2Inclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-            (show a ≤ a + 2 by linarith) field) =ᵐ[timeMeasure T]
-          fun t => tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-            (show a ≤ a + 2 by linarith) (field t) :=
-      (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
-        (show a ≤ a + 2 by linarith)).coeFn_compLpL
-          (p := 2) (μ := timeMeasure T) field
-    have huAE :
-        ⇑(timeH1.toTimeL2 (TensorHs (I := I) (M := M) g 0 2 a) T u)
-            =ᵐ[timeMeasure T] u.toFun := by
-      rw [timeH1.toTimeL2_apply, timeH1.toFunL2]
-      exact DifferentialGeometry.Analysis.Parabolic.TimeSobolev.coeFn_ofContinuousOn
-        u.continuousOn_toFun
-    have hmem : ∀ᵐ t ∂(timeMeasure T), t ∈ Icc (0 : ℝ) T :=
-      ae_restrict_mem measurableSet_Icc
-    filter_upwards [hinclAE, hfieldRep, huAE, hmem] with t hit hft hut ht
-    rw [hit, hft, hut, hincl t ht, htoFun t ht]
-  · refine Lp.ext ?_
-    have hderivAE :
-        ⇑(timeH1.timeDeriv (TensorHs (I := I) (M := M) g 0 2 a) T u)
-            =ᵐ[timeMeasure T] D := by
-      simpa only [u, derivL2, timeH1.timeDeriv_mk] using
-        DifferentialGeometry.Analysis.Parabolic.TimeSobolev.coeFn_ofContinuousOn hD
-    have hLap := timeScaleLaplacian_coeFn (I := I) (M := M) (τ := a) field
-    have hadd := Lp.coeFn_add
-      (timeScaleLaplacian (I := I) (M := M) a field) force
-    have hmem : ∀ᵐ t ∂(timeMeasure T), t ∈ Icc (0 : ℝ) T :=
-      ae_restrict_mem measurableSet_Icc
-    filter_upwards [hderivAE, hfieldRep, hforceRep, hLap, hadd, hmem]
-      with t hdt hft hnft hLapt haddt ht
-    rw [hdt, haddt, Pi.add_apply, hLapt, hft, hnft, hpde t ht]
-  · refine Lp.ext ?_
-    have hNemy := nemytskii_coeFn (I := I) (M := M) hLip field
-    filter_upwards [hforceRep, hfieldRep, hNemy] with t hft hhit hNt
-    rw [hft, hNt, hhit]
-
-def deTurckRHSBase (g₀ g_bg : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ T) δ) : SmoothCcTensor g₀ 0 2 where
-  toSection :=
-    (deTurckRHSSection (I := I) g_bg
-      (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ)).toSection
-  hasCompactSupport :=
-    (deTurckRHSSection (I := I) g_bg
-      (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ)).hasCompactSupport
+  by_cases hT : 0 < T
+  · let P : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2) →L[ℝ]
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a :=
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        (show a ≤ a + 2 by linarith)
+    let L : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2) →L[ℝ]
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a :=
+      tensorScaleLaplacian (I := I) (M := M) (r := 0) (s := 2) a
+    let J : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
+        (I := I) (M := M) g 0 2 →
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a →L[ℝ] ℝ :=
+      fun i =>
+        (lp.evalCLM ℝ (fun _ : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
+          (I := I) (M := M) g 0 2 => ℝ) 2 i).comp
+          (Tensor.SobolevScale.TensorHs.rescaleEquivL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
+            (σ := a)).toContinuousLinearEquiv.toContinuousLinearMap
+    have hJ : Function.Injective
+        (fun x : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a => fun i => J i x) := by
+      intro x y hxy
+      apply (Tensor.SobolevScale.TensorHs.rescaleEquivL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        (σ := a)).injective
+      apply lp.ext
+      funext i
+      exact congr_fun hxy i
+    have hderivJ : ∀ i t, t ∈ Icc (0 : ℝ) T →
+        HasDerivWithinAt (fun s => J i (P (Fhi s))) (J i (D t)) (Icc (0 : ℝ) T) t := by
+      intro i t ht
+      have h : HasDerivWithinAt (fun s => J i (Flow s)) (J i (D t))
+          (Icc (0 : ℝ) T) t :=
+        (J i).hasFDerivAt.comp_hasDerivWithinAt t (hderiv t ht).hasDerivWithinAt
+      refine h.congr (fun s hs => ?_) ?_
+      · simp only [P]
+        rw [hincl s hs]
+      · simpa only [P] using congrArg (J i) (hincl t ht)
+    obtain ⟨u, field, force, htrace, hrep, hfield, hforce, hlink, htime⟩ :=
+      exists_timeH1_lift_of_hasDerivWithinAt_separating
+        (X := Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) (Y := ℝ)
+        P L J hJ hT Fhi D hhi hD hderivJ
+    refine ⟨force, u, field, ?_, ?_, ?_, ?_, hfield, ?_, ?_⟩
+    · rw [htrace]
+      exact (hincl 0 ⟨le_rfl, hT.le⟩).trans hzero
+    · simpa only [P, timeL2Inclusion, timeH1.toTimeL2_apply] using hlink
+    · change timeH1.timeDeriv (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T u =
+        L.compLpL 2 (timeMeasure T) field + force
+      exact htime
+    · refine Lp.ext ?_
+      have hNemy := nemytskii_coeFn (I := I) (M := M) hLip field
+      filter_upwards [hforce, hfield, hNemy, ae_restrict_mem measurableSet_Icc]
+        with t hft hwt hnt ht
+      rw [hft, hnt, hwt, hpde t ht]
+      simp only [L]
+      abel
+    · filter_upwards [hforce, ae_restrict_mem measurableSet_Icc] with t hft ht
+      rw [hft, hpde t ht]
+      simp only [L]
+      abel
+    · intro t ht
+      exact (hrep ht).trans (hincl t ht)
+  · have hTnonpos : T ≤ 0 := le_of_not_gt hT
+    have hzeroM : timeMeasure T = 0 := timeMeasure_eq_zero_of_nonpos hTnonpos
+    let u : timeH1 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T := 0
+    let field : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2)) T := 0
+    let force : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T := 0
+    refine ⟨force, u, field, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · simp [u]
+    · apply Lp.ext
+      change ∀ᵐ t ∂(timeMeasure T), (timeL2Inclusion (I := I) (M := M) (g := g)
+        (r := 0) (s := 2) (show a ≤ a + 2 by linarith) field : ℝ → _) t =
+          (timeH1.toTimeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T u : ℝ → _) t
+      rw [MeasureTheory.ae_eq_bot.mpr hzeroM]
+      exact Filter.eventually_bot
+    · apply Lp.ext
+      change ∀ᵐ t ∂(timeMeasure T), (timeH1.timeDeriv (Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a) T u : ℝ → _) t =
+          (timeScaleLaplacian (I := I) (M := M) (r := 0) (s := 2) a field + force : ℝ → _) t
+      rw [MeasureTheory.ae_eq_bot.mpr hzeroM]
+      exact Filter.eventually_bot
+    · apply Lp.ext
+      change ∀ᵐ t ∂(timeMeasure T), (force : ℝ → _) t =
+          (nemytskii (I := I) (M := M) hLip field : ℝ → _) t
+      rw [MeasureTheory.ae_eq_bot.mpr hzeroM]
+      exact Filter.eventually_bot
+    · rw [MeasureTheory.ae_eq_bot.mpr hzeroM]
+      exact Filter.eventually_bot
+    · rw [MeasureTheory.ae_eq_bot.mpr hzeroM]
+      exact Filter.eventually_bot
+    · intro t ht
+      have ht0 : t = 0 := le_antisymm (le_trans ht.2 hTnonpos) ht.1
+      simp [u, ht0, hzero]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -230,35 +212,35 @@ theorem metricDifference_pde
     (q g_bg : SmoothRiemannianMetric I M)
     (G : ℝ → SmoothRiemannianMetric I M) {T δ : ℝ} (hδ_lt : δ < 1)
     (hsmall : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := I) (M := M) q
-        (ccTensorBilinSymm (I := I) q
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) q
+        (TensorHilbertSobolev.ccTensorBilinSymm (I := I) q
           (metricDifferenceCcTensor (I := I) (M := M) q (G t))) δ)
     (hPDE : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       ∀ v w : TangentSpace I x,
         HasDerivAt (fun tau => (G tau).inner x v w)
-          (deTurckRicciRHS (I := I) g_bg (G t) x v w) t) :
+          (Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (G t) x v w) t) :
     ∀ (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T), ∀ x : M, ∀ slots : Fin 2 → E,
       HasDerivAt
-        (fun tau => unitModel (I := I) (M := M) q 2
+        (fun tau => Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) q 2
           (metricDifferenceCcTensor (I := I) (M := M) q (G tau)) x slots)
-        (unitModel (I := I) (M := M) q 2
-          (deTurckRHSBase (I := I) (M := M) q g_bg
+        (Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) q 2
+          (deTurckRHSTerm (I := I) (M := M) q g_bg
             (metricDifferenceCcTensor (I := I) (M := M) q (G t)) hδ_lt
             (hsmall t ht)) x slots) t := by
   intro t ht x slots
   have hder := (hPDE t ht x (slots 0) (slots 1)).sub_const
     (q.inner x (slots 0) (slots 1))
   have hrhs :
-      unitModel (I := I) (M := M) q 2
-          (deTurckRHSBase (I := I) (M := M) q g_bg
+      Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) q 2
+          (deTurckRHSTerm (I := I) (M := M) q g_bg
             (metricDifferenceCcTensor (I := I) (M := M) q (G t)) hδ_lt
             (hsmall t ht)) x slots =
-        deTurckRicciRHS (I := I) g_bg (G t) x (slots 0) (slots 1) := by
+        Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (G t) x (slots 0) (slots 1) := by
     have hunit := unitModel_of_deTurckRHSSection_realize
       (I := I) (M := M) q g_bg
       (metricDifferenceCcTensor (I := I) (M := M) q (G t)) hδ_lt
       (hsmall t ht)
-      (deTurckRHSBase (I := I) (M := M) q g_bg
+      (deTurckRHSTerm (I := I) (M := M) q g_bg
         (metricDifferenceCcTensor (I := I) (M := M) q (G t)) hδ_lt
         (hsmall t ht)) rfl x slots
     rw [realize_metricDifference (I := I) (M := M) q (G t) hδ_lt
@@ -268,23 +250,25 @@ theorem metricDifference_pde
   simpa only [metricDifference_unit] using hder
 
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem rhsBase_eq_lap_rem (g₀ g_bg : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ T) δ) :
-    deTurckRHSBase (I := I) (M := M) g₀ g_bg T hδ_lt hδ =
-      rawTensorConnLapSmooth (I := I) g₀ 0 2 T +
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
+      (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ) :
+    deTurckRHSTerm (I := I) (M := M) g₀ g_bg T hδ_lt hδ =
+      DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T +
         deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ := by
-  unfold deTurckRHSBase deTurckSmoothRemainder
+  unfold deTurckRHSTerm deTurckSmoothRemainder
   abel
 
+omit [BoundarylessManifold I M] in
 theorem smoothLap_coeff (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 2)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2) :
     (smoothCcToTensorHs (I := I) (M := M) g₀ σ
-        (rawTensorConnLapSmooth (I := I) g₀ 0 2 T)).coeff i =
-      -(DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T)).coeff i =
+      -(Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda
         (I := I) (M := M) i) *
         (smoothCcToTensorHs (I := I) (M := M) g₀ σ T).coeff i := by
   classical
@@ -297,35 +281,37 @@ theorem smoothLap_coeff (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
       oneMinusConnLapSmoothIter_zero]
   have hsub : SmoothCcTensor.toL2 (oneMinusConnLapSmooth (I := I) g₀ 0 2 T) =
       SmoothCcTensor.toL2 T -
-        SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g₀ 0 2 T) := by
+        SmoothCcTensor.toL2 (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T) := by
     unfold oneMinusConnLapSmooth
     exact map_sub _ _ _
   rw [hiter1, hsub] at hdiag
-  rw [tensorL2Coeff_eq_inner, inner_sub_right, ← tensorL2Coeff_eq_inner,
-    ← tensorL2Coeff_eq_inner] at hdiag
+  rw [Tensor.SobolevScale.tensorL2Coeff_eq_inner, inner_sub_right, ← Tensor.SobolevScale.tensorL2Coeff_eq_inner,
+    ← Tensor.SobolevScale.tensorL2Coeff_eq_inner] at hdiag
   rw [smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff]
   rw [pow_one] at hdiag
   linear_combination -hdiag
 
+omit [BoundarylessManifold I M] in
 theorem smoothLap_eq_scale (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 2) :
     tensorScaleLaplacian (I := I) (M := M) σ
         (smoothCcToTensorHs (I := I) (M := M) g₀ (σ + 2) T) =
       smoothCcToTensorHs (I := I) (M := M) g₀ σ
-        (rawTensorConnLapSmooth (I := I) g₀ 0 2 T) := by
-  refine TensorHs.ext ?_
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T) := by
+  refine Tensor.SobolevScale.TensorHs.ext ?_
   funext i
   rw [tensorScaleLaplacian_coeff, smoothLap_coeff]
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem smoothRem_eq_N (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ T) δ) :
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
+      (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ) :
     smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
         (deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ) =
       deTurckSmoothRemainderTensorHs (I := I) (M := M) g₀ g_bg a T hδ_lt hδ := by
-  refine TensorHs.ext ?_
+  refine Tensor.SobolevScale.TensorHs.ext ?_
   funext i
   rfl
 
@@ -344,8 +330,8 @@ theorem smoothGeom_strong
       ((Set.univ : Set M) ×ˢ S))
     (hPhi0 : Phi 0 = 0) {δ : ℝ} (hδ_lt : δ < 1)
     (hsmall : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := I) (M := M) g₀
-        (ccTensorBilinSymm (I := I) g₀ (Phi t)) δ)
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
+        (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ (Phi t)) δ)
     (hsymm : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       ∀ v w : TangentSpace I x,
         smoothCcTensorBilinForm (I := I) g₀ (Phi t) x v w =
@@ -357,26 +343,26 @@ theorem smoothGeom_strong
     (hPDE : ∀ (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T), ∀ x : M,
       ∀ slots : Fin 2 → E,
         HasDerivAt
-          (fun tau => unitModel (I := I) (M := M) g₀ 2 (Phi tau) x slots)
-          (unitModel (I := I) (M := M) g₀ 2
-            (deTurckRHSBase (I := I) (M := M) g₀ g_bg (Phi t) hδ_lt
+          (fun tau => Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2 (Phi tau) x slots)
+          (Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2
+            (deTurckRHSTerm (I := I) (M := M) g₀ g_bg (Phi t) hδ_lt
               (hsmall t ht)) x slots) t) :
-    ∃ force : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T,
-      ∃ u : timeH1 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T,
+    ∃ force : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T,
+      ∃ u : timeH1 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T,
         ∃ field : timeL2
-            (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T,
+            (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T,
           timeH1.trace0 _ T u = 0 ∧
           timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith) field =
             timeH1.toTimeL2
-              (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T u ∧
+              (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T u ∧
           timeH1.timeDeriv _ T u =
             timeScaleLaplacian (I := I) (M := M) (a : ℝ) field + force ∧
           force = nemytskii (I := I) (M := M) hLip field ∧
-          (field : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
+          (field : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
             =ᵐ[timeMeasure T] (fun t => smoothCcToTensorHs (I := I) (M := M)
               g₀ ((a : ℝ) + 2) (Phi t)) ∧
-          (force : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
+          (force : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
             =ᵐ[timeMeasure T] (fun t =>
               deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
                 (smoothCcToTensorHs (I := I) (M := M) g₀
@@ -387,17 +373,17 @@ theorem smoothGeom_strong
   obtain ⟨dPhi, hdPhi, hcomp, hHs⟩ :=
     smoothHs_deriv (I := I) (M := M) g₀ Phi hS hPhi
   have hdPhi_eq : ∀ (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T),
-      dPhi t = deTurckRHSBase (I := I) (M := M) g₀ g_bg (Phi t)
+      dPhi t = deTurckRHSTerm (I := I) (M := M) g₀ g_bg (Phi t)
         hδ_lt (hsmall t ht) := by
     intro t ht
-    refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀ (fun x => ?_)
+    refine Tensor.CovGrad.RicciDeTurck.smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀ (fun x => ?_)
     apply ContinuousMultilinearMap.ext
     intro slots
-    change unitModel (I := I) (M := M) g₀ 2 (dPhi t) x slots =
-      unitModel (I := I) (M := M) g₀ 2
-        (deTurckRHSBase (I := I) (M := M) g₀ g_bg (Phi t) hδ_lt
+    change Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2 (dPhi t) x slots =
+      Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (deTurckRHSTerm (I := I) (M := M) g₀ g_bg (Phi t) hδ_lt
           (hsmall t ht)) x slots
-    exact (hcomp t (hIcc ht) x (unitTensor (I := I) (M := M) x) slots).unique
+    exact (hcomp t (hIcc ht) x (Tensor.CovGrad.UnitModel.unitTensor (I := I) (M := M) x) slots).unique
       (hPDE t ht x slots)
   have hhi : ContinuousOn
       (fun t => smoothCcToTensorHs (I := I) (M := M) g₀
@@ -411,7 +397,7 @@ theorem smoothGeom_strong
       (Icc (0 : ℝ) T) :=
     (smoothHs_path_cd (I := I) (M := M) g₀ a dPhi hS hdPhi).continuousOn.mono hIcc
   have hincl : ∀ t ∈ Icc (0 : ℝ) T,
-      tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
           (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith)
           (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (Phi t)) =
         smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Phi t) := by
@@ -426,11 +412,11 @@ theorem smoothGeom_strong
     exact hHs a t (hIcc ht)
   have hzero : smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Phi 0) = 0 := by
     rw [hPhi0]
-    refine TensorHs.ext ?_
+    refine Tensor.SobolevScale.TensorHs.ext ?_
     funext i
     rw [smoothCcToTensorHs_coeff,
       show SmoothCcTensor.toL2 (0 : SmoothCcTensor g₀ 0 2) = 0 from map_zero _,
-      tensorL2Coeff_eq_inner, inner_zero_right, TensorHs.zero_coeff]
+      Tensor.SobolevScale.tensorL2Coeff_eq_inner, inner_zero_right, Tensor.SobolevScale.TensorHs.zero_coeff]
   have hpde : ∀ t ∈ Icc (0 : ℝ) T,
       smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (dPhi t) =
         tensorScaleLaplacian (I := I) (M := M) (a : ℝ)
@@ -446,14 +432,14 @@ theorem smoothGeom_strong
     calc
       smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (dPhi t) =
           smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
-            (deTurckRHSBase (I := I) (M := M) g₀ g_bg (Phi t)
+            (deTurckRHSTerm (I := I) (M := M) g₀ g_bg (Phi t)
               hδ_lt (hsmall t ht)) := by rw [hdPhi_eq t ht]
       _ = smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
-            (rawTensorConnLapSmooth (I := I) g₀ 0 2 (Phi t) +
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 (Phi t) +
               deTurckSmoothRemainder (I := I) g₀ g_bg (Phi t)
                 hδ_lt (hsmall t ht)) := by rw [rhsBase_eq_lap_rem]
       _ = smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
-            (rawTensorConnLapSmooth (I := I) g₀ 0 2 (Phi t)) +
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 (Phi t)) +
           smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
             (deTurckSmoothRemainder (I := I) g₀ g_bg (Phi t)
               hδ_lt (hsmall t ht)) :=
@@ -480,10 +466,10 @@ omit [NeZero (Module.finrank ℝ E)]
   [BoundarylessManifold I M] in
 theorem exists_pathNBound
     (g : SmoothRiemannianMetric I M) (a : ℝ) {L : ℝ≥0}
-    {Nfun : TensorHs (I := I) (M := M) g 0 2 (a + 2) →
-      TensorHs (I := I) (M := M) g 0 2 a}
+    {Nfun : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2) →
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 a}
     (hLip : LipschitzWith L Nfun) {T : ℝ} (hT : 0 ≤ T)
-    (Fhi : ℝ → TensorHs (I := I) (M := M) g 0 2 (a + 2))
+    (Fhi : ℝ → Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (a + 2))
     (hFhi : ContinuousOn Fhi (Icc (0 : ℝ) T)) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ Icc (0 : ℝ) T, ‖Nfun (Fhi t)‖ ≤ B := by
   have hcont : ContinuousOn (fun t => ‖Nfun (Fhi t)‖) (Icc (0 : ℝ) T) :=
@@ -590,16 +576,16 @@ theorem smoothGeom_unique
     (hLip : LipschitzWith L
       (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a))
     (hsingle : ∀ (v v' :
-      TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
       ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a v -
           deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a v'‖ ≤
         (C₁ : ℝ) * max
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) v‖
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) v'‖ * ‖v - v'‖ +
           (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (v - v')‖)
     {T ρ B : ℝ} (hT : 0 < T) (hT1 : T ≤ 1) (hρ : 0 ≤ ρ)
     (hB : 0 ≤ B) (hforceBudget : Real.sqrt T * B ≤ ρ)
@@ -623,11 +609,11 @@ theorem smoothGeom_unique
     (hPhi₁0 : Phi₁ 0 = 0) (hPhi₂0 : Phi₂ 0 = 0)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hsmall₁ : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := I) (M := M) g₀
-        (ccTensorBilinSymm (I := I) g₀ (Phi₁ t)) δ)
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
+        (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ (Phi₁ t)) δ)
     (hsmall₂ : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := I) (M := M) g₀
-        (ccTensorBilinSymm (I := I) g₀ (Phi₂ t)) δ)
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀
+        (TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ (Phi₂ t)) δ)
     (hsymm₁ : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       ∀ v w : TangentSpace I x,
         smoothCcTensorBilinForm (I := I) g₀ (Phi₁ t) x v w =
@@ -647,16 +633,16 @@ theorem smoothGeom_unique
     (hPDE₁ : ∀ (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T), ∀ x : M,
       ∀ slots : Fin 2 → E,
         HasDerivAt
-          (fun tau => unitModel (I := I) (M := M) g₀ 2 (Phi₁ tau) x slots)
-          (unitModel (I := I) (M := M) g₀ 2
-            (deTurckRHSBase (I := I) (M := M) g₀ g_bg (Phi₁ t) hδ_lt
+          (fun tau => Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2 (Phi₁ tau) x slots)
+          (Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2
+            (deTurckRHSTerm (I := I) (M := M) g₀ g_bg (Phi₁ t) hδ_lt
               (hsmall₁ t ht)) x slots) t)
     (hPDE₂ : ∀ (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T), ∀ x : M,
       ∀ slots : Fin 2 → E,
         HasDerivAt
-          (fun tau => unitModel (I := I) (M := M) g₀ 2 (Phi₂ tau) x slots)
-          (unitModel (I := I) (M := M) g₀ 2
-            (deTurckRHSBase (I := I) (M := M) g₀ g_bg (Phi₂ t) hδ_lt
+          (fun tau => Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2 (Phi₂ tau) x slots)
+          (Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2
+            (deTurckRHSTerm (I := I) (M := M) g₀ g_bg (Phi₂ t) hδ_lt
               (hsmall₂ t ht)) x slots) t)
     (hNbound₁ : ∀ t ∈ Icc (0 : ℝ) T,
       ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
@@ -693,34 +679,34 @@ theorem smoothGeom_unique
     hforceBall₁ hforceBall₂
   intro t ht
   have hu := congrArg
-    (fun v : timeH1 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T =>
+    (fun v : timeH1 (Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T =>
       v.toFun t) huniq.2.2
   change u₁.toFun t = u₂.toFun t at hu
   rw [hpath₁ t ht, hpath₂ t ht] at hu
   apply ccToHs_injective (I := I) (M := M) g₀ 2 (a : ℝ)
   simpa only [ccHs_eq_smoothHs] using hu
 
-theorem metricRD_unique
-    {D : RealTimeInterval}
+theorem ricciDeTurckFlow_unique
+    {D : TimeInterval.RealTimeInterval}
     (G₁ G₂ : ℝ → SmoothRiemannianMetric I M)
-    (hG₁ : MetricFamilySmoothOn (I := I) (M := M) D G₁)
-    (hG₂ : MetricFamilySmoothOn (I := I) (M := M) D G₂)
+    (hG₁ : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G₁)
+    (hG₂ : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G₂)
     (q g_bg : SmoothRiemannianMetric I M) (c : ℝ)
     (a : ℕ) (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
     {L C₁ C₂ : ℝ≥0}
     (hLip : LipschitzWith L
       (deTurckSobolevNonlinearitySymm (I := I) (M := M) q g_bg a))
     (hsingle : ∀ (v v' :
-      TensorHs (I := I) (M := M) q 0 2 ((a : ℝ) + 2)),
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 2 ((a : ℝ) + 2)),
       ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) q g_bg a v -
           deTurckSobolevNonlinearitySymm (I := I) (M := M) q g_bg a v'‖ ≤
         (C₁ : ℝ) * max
-            ‖tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) v‖
-            ‖tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) v'‖ * ‖v - v'‖ +
           (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 2)
+            ‖Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (v - v')‖)
     {T ρ B : ℝ} (hT : 0 < T) (hT1 : T ≤ 1) (hρ : 0 ≤ ρ)
     (hB : 0 ≤ B) (hforceBudget : Real.sqrt T * B ≤ ρ)
@@ -733,13 +719,13 @@ theorem metricRD_unique
     (hG₁0 : G₁ c = q) (hG₂0 : G₂ c = q)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hsmall₁ : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := I) (M := M) q
-        (ccTensorBilinSymm (I := I) q
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) q
+        (TensorHilbertSobolev.ccTensorBilinSymm (I := I) q
           (metricDifferenceCcTensor (I := I) (M := M) q
             (G₁ (c + t)))) δ)
     (hsmall₂ : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := I) (M := M) q
-        (ccTensorBilinSymm (I := I) q
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) q
+        (TensorHilbertSobolev.ccTensorBilinSymm (I := I) q
           (metricDifferenceCcTensor (I := I) (M := M) q
             (G₂ (c + t)))) δ)
     (hball₁ : ∀ t ∈ Icc (0 : ℝ) T,
@@ -757,11 +743,11 @@ theorem metricRD_unique
     (hPDE₁ : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       ∀ v w : TangentSpace I x,
         HasDerivAt (fun tau => (G₁ (c + tau)).inner x v w)
-          (deTurckRicciRHS (I := I) g_bg (G₁ (c + t)) x v w) t)
+          (Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (G₁ (c + t)) x v w) t)
     (hPDE₂ : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       ∀ v w : TangentSpace I x,
         HasDerivAt (fun tau => (G₂ (c + tau)).inner x v w)
-          (deTurckRicciRHS (I := I) g_bg (G₂ (c + t)) x v w) t)
+          (Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (G₂ (c + t)) x v w) t)
     (hNbound₁ : ∀ t ∈ Icc (0 : ℝ) T,
       ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) q g_bg a
         (smoothCcToTensorHs (I := I) (M := M) q ((a : ℝ) + 2)
@@ -804,30 +790,31 @@ theorem metricRD_unique
     hPhi₁ hPhi₂ hPhi₁0 hPhi₂0 hδ_lt hsmall₁ hsmall₂ hsymm₁ hsymm₂
     hball₁ hball₂ hunit₁ hunit₂ hNbound₁ hNbound₂
   intro t ht
-  apply metric_ext_inner
+  apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have h := congrArg
     (fun T : SmoothCcTensor q 0 2 =>
       smoothCcTensorBilinForm (I := I) q T x v w)
     (hPhiEq t ht)
   dsimp only [Phi₁, Phi₂] at h
-  rw [smoothCcTensorBilinForm_metricDifferenceCcTensor, smoothCcTensorBilinForm_metricDifferenceCcTensor] at h
+  rw [DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilin,
+    DifferentialGeometry.Analysis.Calculus.MetricPerturbation.metricDifference_ccBilin] at h
   linarith
-theorem metricRD_local
-    {D : RealTimeInterval}
+theorem ricciDeTurckFlow_local_unique
+    {D : TimeInterval.RealTimeInterval}
     (G₁ G₂ : ℝ → SmoothRiemannianMetric I M)
-    (hG₁ : MetricFamilySmoothOn (I := I) (M := M) D G₁)
-    (hG₂ : MetricFamilySmoothOn (I := I) (M := M) D G₂)
+    (hG₁ : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G₁)
+    (hG₂ : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G₂)
     (q g_bg : SmoothRiemannianMetric I M) (c : ℝ)
     {S : Set ℝ} (hS : IsOpen S) (h0S : (0 : ℝ) ∈ S)
     (hmap : ∀ t ∈ S, c + t ∈ D.regular)
     (hG₁0 : G₁ c = q) (hG₂0 : G₂ c = q)
     (hPDE₁ : ∀ t ∈ S, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivAt (fun tau => (G₁ (c + tau)).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg (G₁ (c + t)) x v w) t)
+        (Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (G₁ (c + t)) x v w) t)
     (hPDE₂ : ∀ t ∈ S, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivAt (fun tau => (G₂ (c + tau)).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg (G₂ (c + t)) x v w) t) :
+        (Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (G₂ (c + t)) x v w) t) :
     ∃ T : ℝ, 0 < T ∧
       ∀ t ∈ Icc (0 : ℝ) T, G₁ (c + t) = G₂ (c + t) := by
   classical
@@ -883,13 +870,13 @@ theorem metricRD_local
     rw [hcast] at h
     simpa only [R₀, hex] using h
   have hsmall₁pre : ∀ t ∈ Icc (0 : ℝ) Tpre,
-      metricCauchySchwarzBound (I := I) (M := M) q
-        (ccTensorBilinSymm (I := I) q (Phi₁ t)) δ₀ := by
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) q
+        (TensorHilbertSobolev.ccTensorBilinSymm (I := I) q (Phi₁ t)) δ₀ := by
     intro t ht
     exact (Classical.choose_spec hex).2.2 _ (hball₁pre t ht)
   have hsmall₂pre : ∀ t ∈ Icc (0 : ℝ) Tpre,
-      metricCauchySchwarzBound (I := I) (M := M) q
-        (ccTensorBilinSymm (I := I) q (Phi₂ t)) δ₀ := by
+      DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) q
+        (TensorHilbertSobolev.ccTensorBilinSymm (I := I) q (Phi₂ t)) δ₀ := by
     intro t ht
     exact (Classical.choose_spec hex).2.2 _ (hball₂pre t ht)
   let L := deTurckLipConstSymm
@@ -942,7 +929,7 @@ theorem metricRD_local
   have hIcc : Icc (0 : ℝ) T ⊆ S := fun _ ht => hIccpre (hsub ht)
   obtain ⟨hT1, hforce, hcontract⟩ := hbudget hT hTmix'
   refine ⟨T, hT, ?_⟩
-  exact metricRD_unique (I := I) (M := M) G₁ G₂ hG₁ hG₂ q g_bg c a ha
+  exact ricciDeTurckFlow_unique (I := I) (M := M) G₁ G₂ hG₁ hG₂ q g_bg c a ha
     hLip hmix hT hT1 hrho.le hB hforce hcontract hS hIcc hmap hmap
     hG₁0 hG₂0 hδ₀_lt
     (fun t ht => hsmall₁pre t (hsub ht))

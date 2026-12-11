@@ -3,17 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFaces
-import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.NontrivialKernelInSolidTorus
-import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCircleParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.NontrivialKernelInSolidTorus
+public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCircleParametrization
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusGeneralPosition
+
+public section
 
 open Set Topology
 
@@ -23,12 +22,12 @@ section General
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem IsPolyhedron.frontier {P : Set E} (hP : IsPolyhedron P) : IsPolyhedron (frontier P) := by
+protected theorem IsPolyhedron.frontier {P : Set E} (hP : IsPolyhedron P) : IsPolyhedron (_root_.frontier P) := by
   obtain ⟨T, hT, hTcard, hPT⟩ := exists_affineIndependent_openSimplex_superset
     (Module.finrank ℝ E) rfl hP.isCompact.isBounded
   have hΔ : IsPolyhedron (convexHull ℝ (T : Set E)) :=
     (isPLBall_convexHull_of_affineIndependent T hT hTcard).isPolyhedron
-  have hint : interior (convexHull ℝ (T : Set E)) = openSimplex T :=
+  have hint : interior (convexHull ℝ (T : Set E)) = Analysis.Convex.openSimplex T :=
     interior_convexHull_eq_openSimplex hT hTcard
   have heq : _root_.frontier P = P ∩ closure (convexHull ℝ (T : Set E) \ P) := by
     apply Subset.antisymm
@@ -44,7 +43,7 @@ theorem IsPolyhedron.frontier {P : Set E} (hP : IsPolyhedron P) : IsPolyhedron (
       exact ⟨y, hyO, interior_subset hyint, hyP⟩
     · rintro x ⟨hxP, hxc⟩
       rw [frontier_eq_closure_inter_closure]
-      exact ⟨subset_closure hxP, closure_mono (fun y hy => hy.2) hxc⟩
+      exact ⟨subset_closure hxP, closure_mono (fun y hy => by exact hy.2) hxc⟩
   rw [heq]
   exact hP.inter (hΔ.closure_sdiff hP)
 
@@ -128,8 +127,8 @@ theorem exists_isPLSphere_cover_inter_of_transverse_faces (hdim : Module.finrank
     rw [hspace] at hxspace
     obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex K hxspace.1
     obtain ⟨t, ht, hxt⟩ := exists_face_mem_openSimplex L hxspace.2
-    have hst := htrans s hs t ht ⟨x, openSimplex_subset_convexHull _ hxs,
-      openSimplex_subset_convexHull _ hxt⟩
+    have hst := htrans s hs t ht ⟨x, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs,
+      DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxt⟩
     refine neighbors_eq_pair_of_transverse_face K L G hKb hLb hdim
       (fun s hs => hGb.card_le G hs) hspace hcarrier hs ht hxs hxt hxG hst ?_ ?_
     · rw [Geometry.SimplicialComplex.space, hK.boundaryComplex_faces_eq_empty]
@@ -327,7 +326,7 @@ end Torus
 theorem exists_generalPosition_solidTorus_relative {A U S₀ : Set (EuclideanSpace ℝ (Fin 3))}
     {m : ℕ} (hA : IsCompact A) (hU : IsOpen U) (h₀ : Fits A U S₀)
     (F : Fin m → Set (EuclideanSpace ℝ (Fin 3))) (hF : ∀ i, IsCombinatorialSolidTorus (F i)) :
-    ∃ S, Fits A U S ∧ ∀ i, PairGP S (F i) := by
+    ∃ S, Fits A U S ∧ ∀ i, FrontiersInPLGeneralPosition S (F i) := by
   obtain ⟨hS₀, hAS₀, hS₀U⟩ := h₀
   obtain ⟨K, hKfin, hKspace⟩ := hS₀.isPLTorus_frontier.1.exists_simplicialComplex
   let _ : Finite K.faces := hKfin.to_subtype

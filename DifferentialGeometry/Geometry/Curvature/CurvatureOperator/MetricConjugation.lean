@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.BundlePullback
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
+public import DifferentialGeometry.Geometry.Metric.BundlePullback
+
+public section
 
 set_option autoImplicit false
 
@@ -8,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

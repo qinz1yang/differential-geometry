@@ -1,20 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
+module
 
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.TensorInnerNorm
+
+@[expose] public section
 
 noncomputable section
-
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.TensorRSRiemannianBundle
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -26,7 +25,7 @@ noncomputable def riemannianFiberNormedAddCommGroup
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) := by
   letI : Bundle.RiemannianBundle (fun x : M => TensorRSSpace r s I x) :=
-    tensorRSRiemannianBundle (I := I) (M := M) g r s
+    TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   let h : Bundle.RiemannianBundle (fun x : M => TensorRSSpace r s I x) := inferInstance
   exact (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
@@ -38,19 +37,12 @@ noncomputable def riemannianFiberNorm
     riemannianFiberNormedAddCommGroup g r s b
   ‖T‖
 
-theorem riemannianFiberNorm_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
-    (T : TensorRSSpace r s I b) :
-    0 ≤ riemannianFiberNorm g r s b T := by
-  let : NormedAddCommGroup (TensorRSSpace r s I b) :=
-    riemannianFiberNormedAddCommGroup g r s b
-  exact norm_nonneg T
-
 theorem riemannianFiberNorm_eq_sqrt (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
     (T : TensorRSSpace r s I b) :
     riemannianFiberNorm g r s b T =
       Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g r s b T) := by
   let : Bundle.RiemannianBundle (fun x : M => TensorRSSpace r s I x) :=
-    tensorRSRiemannianBundle (I := I) (M := M) g r s
+    TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   let : NormedAddCommGroup (TensorRSSpace r s I b) :=
     riemannianFiberNormedAddCommGroup g r s b
   rw [riemannianFiberNorm, norm_eq_sqrt_tensorInnerPointwise]
@@ -62,26 +54,11 @@ theorem riemannianFiberNorm_sq (g : SmoothRiemannianMetric I M) (r s : ℕ) (b :
   rw [riemannianFiberNorm_eq_sqrt]
   exact Real.sq_sqrt (riemannianFiberNormSq_nonneg (I := I) (M := M) g r s b T)
 
-theorem riemannianFiberNorm_eq_zero (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
-    (T : TensorRSSpace r s I b) :
-    riemannianFiberNorm g r s b T = 0 ↔ T = 0 := by
-  let : NormedAddCommGroup (TensorRSSpace r s I b) :=
-    riemannianFiberNormedAddCommGroup g r s b
-  exact norm_eq_zero
-
-theorem riemannianFiberNorm_add_le (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
-    (S T : TensorRSSpace r s I b) :
-    riemannianFiberNorm g r s b (S + T) ≤
-      riemannianFiberNorm g r s b S + riemannianFiberNorm g r s b T := by
-  let : NormedAddCommGroup (TensorRSSpace r s I b) :=
-    riemannianFiberNormedAddCommGroup g r s b
-  exact norm_add_le S T
-
 theorem riemannianFiberNorm_smul (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
     (c : ℝ) (T : TensorRSSpace r s I b) :
     riemannianFiberNorm g r s b (c • T) = |c| * riemannianFiberNorm g r s b T := by
   let : Bundle.RiemannianBundle (fun x : M => TensorRSSpace r s I x) :=
-    tensorRSRiemannianBundle (I := I) (M := M) g r s
+    TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   let h : Bundle.RiemannianBundle (fun x : M => TensorRSSpace r s I x) := inferInstance
   let : NormedAddCommGroup (TensorRSSpace r s I b) :=
     (h.g.toCore b).toNormedAddCommGroupOfTopology
@@ -98,5 +75,5 @@ theorem riemannianFiberNormSq_smul (g : SmoothRiemannianMetric I M) (r s : ℕ) 
   rw [← riemannianFiberNorm_sq, ← riemannianFiberNorm_sq, riemannianFiberNorm_smul,
     mul_pow, sq_abs]
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm

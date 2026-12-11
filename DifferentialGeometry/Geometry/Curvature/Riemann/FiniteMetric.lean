@@ -1,10 +1,44 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalTransition
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
-import DifferentialGeometry.Bundle.Hom
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric.Defs
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalTransition
+public import DifferentialGeometry.Geometry.Curvature.Surface.GeodesicParallelCoordinates
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.VectorBundle.Hom
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.VectorBundle.Constructions
+
+public section
 
 set_option autoImplicit false
 
@@ -21,13 +55,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   {n : ℕ∞ω}
-
-private def pullbackCoefficients
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
-    (f : E → M) (x : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  let D : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I f x
-  let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner (f x)
-  B.bilinearComp D D
 
 private theorem source_mfderiv_contMDiffAt {f : E → M} {x : E}
     (hf : ContMDiffAt 𝓘(ℝ, E) I 3 f x) :
@@ -59,7 +86,7 @@ private theorem contDiffOn_pullbackCoefficients
   have hB := hG.clm_bundle_bilinearComp
     (U₁ := TangentSpace I) (U₂ := TangentSpace I) (U₃ := Bundle.Trivial M ℝ)
     (U₄ := Bundle.Trivial M E) (U₅ := Bundle.Trivial M E) hD hD
-  have h := (contMDiffAt_totalSpace.mp hB).2.contDiffAt
+  have h := (contMDiffAt_totalSpace_iff.mp hB).2.contDiffAt
   refine (h.congr_of_eventuallyEq ?_).contDiffWithinAt
   filter_upwards [] with y
   ext v w
@@ -144,17 +171,6 @@ private theorem chartDerivative_transition
   ext v
   exact congrArg (fun L => L v) hc
 
-private theorem coefficientSectional_congr [FiniteDimensional ℝ E]
-    {b c : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (h : b =ᶠ[𝓝 x] c) (v w : E) :
-    DifferentialGeometry.Analysis.coefficientSectional b x v w =
-      DifferentialGeometry.Analysis.coefficientSectional c x v w := by
-  have hG : DifferentialGeometry.Analysis.coefficientGram b =ᶠ[𝓝 x]
-      DifferentialGeometry.Analysis.coefficientGram c :=
-    h.mono fun y hy => congrArg (DifferentialGeometry.Analysis.coefficientGramCLM E) hy
-  unfold DifferentialGeometry.Analysis.coefficientSectional
-    DifferentialGeometry.Analysis.coefficientRm04
-  rw [DifferentialGeometry.Analysis.jet2_congr_of_eventuallyEq hG, h.eq_of_nhds]
-
 private theorem pullbackCoefficients_comp
     {H' N : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E H'}
     [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N] {m : ℕ∞ω}
@@ -217,18 +233,18 @@ private theorem chartSectional_transition [FiniteDimensional ℝ E]
     (hn : (2 : ℕ∞ω) ≤ n)
     (φ ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 3)
     {y : E} (hy : y ∈ (φ.trans ψ.symm).source) (v w : E) :
-    DifferentialGeometry.Analysis.coefficientSectional (pullbackCoefficients g φ) y v w =
-      DifferentialGeometry.Analysis.coefficientSectional (pullbackCoefficients g ψ)
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional (pullbackCoefficients g φ) y v w =
+      DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional (pullbackCoefficients g ψ)
         ((φ.trans ψ.symm) y) (fderiv ℝ (φ.trans ψ.symm) y v)
           (fderiv ℝ (φ.trans ψ.symm) y w) := by
   let T := φ.trans ψ.symm
-  apply DifferentialGeometry.Analysis.coefficientSectional_transition
+  apply DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional_transition
     T.open_source ψ.open_source
     (contDiffOn_pullbackCoefficients g hn ψ.open_source ψ.contMDiffOn)
     (fun z _ => pullbackCoefficients_symm g ψ z)
     (fun _ hz => isCoercive_chartCoefficients g ψ hz)
     T.contMDiffOn.contDiffOn (fun _ hz => ψ.map_target hz.2)
-    (fun _ hz => DifferentialGeometry.Analysis.isInvertible_fderiv_of_contDiffOn
+    (fun _ hz => DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.isInvertible_fderiv_of_contDiffOn
       T.toOpenPartialHomeomorph (by norm_num : (3 : ℕ∞ω) ≠ 0)
       T.contMDiffOn.contDiffOn T.symm.contMDiffOn.contDiffOn hz)
     (fun z hz u t => congrArg (fun B : E →L[ℝ] E →L[ℝ] ℝ => B u t)
@@ -238,9 +254,9 @@ private theorem chartSectional_eq [FiniteDimensional ℝ E]
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (hn : (2 : ℕ∞ω) ≤ n) (e f : PartialDiffeomorph I 𝓘(ℝ, E) M E 3)
     {p : M} (he : p ∈ e.source) (hf : p ∈ f.source) (v w : TangentSpace I p) :
-    DifferentialGeometry.Analysis.coefficientSectional (pullbackCoefficients g e.symm)
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional (pullbackCoefficients g e.symm)
         (e p) (mfderiv I 𝓘(ℝ, E) e p v) (mfderiv I 𝓘(ℝ, E) e p w) =
-      DifferentialGeometry.Analysis.coefficientSectional (pullbackCoefficients g f.symm)
+      DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional (pullbackCoefficients g f.symm)
         (f p) (mfderiv I 𝓘(ℝ, E) f p v) (mfderiv I 𝓘(ℝ, E) f p w) := by
   let T := e.symm.trans f
   have hep : e p ∈ T.source := by
@@ -255,21 +271,14 @@ private theorem chartSectional_eq [FiniteDimensional ℝ E]
       mfderiv I 𝓘(ℝ, E) f p w := congrArg (fun L : E →L[ℝ] E => L w) hd
   have h := chartSectional_transition g hn e.symm f.symm hep
     (mfderiv I 𝓘(ℝ, E) e p v) (mfderiv I 𝓘(ℝ, E) e p w)
-  change DifferentialGeometry.Analysis.coefficientSectional (pullbackCoefficients g e.symm)
+  change DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional (pullbackCoefficients g e.symm)
       (e p) (mfderiv I 𝓘(ℝ, E) e p v) (mfderiv I 𝓘(ℝ, E) e p w) =
-    DifferentialGeometry.Analysis.coefficientSectional (pullbackCoefficients g f.symm)
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional (pullbackCoefficients g f.symm)
       (T (e p)) (fderiv ℝ T (e p) (mfderiv I 𝓘(ℝ, E) e p v))
         (fderiv ℝ T (e p) (mfderiv I 𝓘(ℝ, E) e p w)) at h
-  rw [hr, hv, hw] at h
-  exact h
-
-def sectionalCurvature [FiniteDimensional ℝ E]
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
-    (p : M) (v w : TangentSpace I p) : ℝ :=
-  DifferentialGeometry.Analysis.coefficientSectional
-    (pullbackCoefficients g (extChartAt I p).symm) (extChartAt I p p)
-    (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p v)
-    (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p w)
+  exact h.trans (congr (congr (congrArg
+    (DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional (pullbackCoefficients g f.symm)) hr)
+    hv) hw)
 
 @[simp]
 theorem sectionalCurvature_zero_left [FiniteDimensional ℝ E]
@@ -277,9 +286,10 @@ theorem sectionalCurvature_zero_left [FiniteDimensional ℝ E]
     (p : M) (w : TangentSpace I p) : g.sectionalCurvature p 0 w = 0 := by
   let b := pullbackCoefficients g (extChartAt I p).symm
   let D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I p) p
-  change DifferentialGeometry.Analysis.coefficientSectional b (extChartAt I p p) (D 0) (D w) = 0
+  change DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional b (extChartAt I p p) (D 0) (D w) = 0
   rw [D.map_zero]
-  simp [DifferentialGeometry.Analysis.coefficientSectional]
+  simp only [DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional, map_zero,
+    zero_apply, mul_zero, zero_mul, pow_two, sub_zero, div_zero]
 
 @[simp]
 theorem sectionalCurvature_zero_right [FiniteDimensional ℝ E]
@@ -287,9 +297,10 @@ theorem sectionalCurvature_zero_right [FiniteDimensional ℝ E]
     (p : M) (v : TangentSpace I p) : g.sectionalCurvature p v 0 = 0 := by
   let b := pullbackCoefficients g (extChartAt I p).symm
   let D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I p) p
-  change DifferentialGeometry.Analysis.coefficientSectional b (extChartAt I p p) (D v) (D 0) = 0
+  change DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional b (extChartAt I p p) (D v) (D 0) = 0
   rw [D.map_zero]
-  simp [DifferentialGeometry.Analysis.coefficientSectional]
+  simp only [DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional, map_zero,
+    mul_zero, pow_two, sub_zero, div_zero]
 
 theorem sectionalCurvature_eq_zero_of_not_linearIndependent [FiniteDimensional ℝ E]
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
@@ -305,13 +316,13 @@ theorem sectionalCurvature_eq_zero_of_not_linearIndependent [FiniteDimensional �
     let D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I p) p
     let x := extChartAt I p p
     let u : E := v
-    change DifferentialGeometry.Analysis.coefficientSectional b x (D u) (D (a • u)) = 0
+    change DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional b x (D u) (D (a • u)) = 0
     rw [D.map_smul]
     have hden : b x (D u) (D u) * b x (a • D u) (a • D u) -
         (b x (D u) (a • D u)) ^ 2 = 0 := by
       simp only [map_smul, _root_.smul_apply, smul_eq_mul]
       ring
-    unfold DifferentialGeometry.Analysis.coefficientSectional
+    unfold DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional
     rw [hden, div_zero]
 
 end
@@ -328,23 +339,23 @@ theorem sectionalCurvature_eq_of_span_eq [FiniteDimensional ℝ E] [I.Boundaryle
       Submodule.span ℝ ({v, w} : Set (TangentSpace I p))) :
     g.sectionalCurvature p v' w' = g.sectionalCurvature p v w := by
   by_cases hvw : LinearIndependent ℝ ![v', w']
-  · let φ := DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 p
+  · let φ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 p
     have hp : φ p ∈ φ.symm.source := φ.map_source (mem_extChartAt_source p)
     have hreg := contDiffOn_pullbackCoefficients g hn φ.symm.open_source φ.symm.contMDiffOn
     have hco := isCoercive_chartCoefficients g φ.symm hp
-    have h := DifferentialGeometry.Analysis.coefficientSectional_eq_of_span_eq
+    have h := DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional_eq_of_span_eq
       ((hreg (φ p) hp).contDiffAt (φ.symm.open_source.mem_nhds hp))
       (Filter.Eventually.of_forall (fun y => pullbackCoefficients_symm g φ.symm y))
       hco hvw hspan
     unfold sectionalCurvature
     rw [mfderiv_extChartAt_self]
-    change DifferentialGeometry.Analysis.coefficientSectional
+    change DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional
         (pullbackCoefficients g φ.symm) (φ p) v' w' =
-      DifferentialGeometry.Analysis.coefficientSectional
+      DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional
         (pullbackCoefficients g φ.symm) (φ p) v w
     exact h
   · have hdep : ¬LinearIndependent ℝ ![v, w] := fun h =>
-      hvw (DifferentialGeometry.Analysis.linearIndependent_pair_of_span_eq h hspan.symm)
+      hvw (DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.linearIndependent_pair_of_span_eq h hspan.symm)
     rw [sectionalCurvature_eq_zero_of_not_linearIndependent g p v' w' hvw,
       sectionalCurvature_eq_zero_of_not_linearIndependent g p v w hdep]
 
@@ -353,13 +364,19 @@ theorem sectionalCurvature_eq_coefficientSectional [FiniteDimensional ℝ E] [I.
     (hn : (2 : ℕ∞ω) ≤ n) (e : PartialDiffeomorph I 𝓘(ℝ, E) M E 3)
     {p : M} (hp : p ∈ e.source) (v w : TangentSpace I p) :
     g.sectionalCurvature p v w =
-      DifferentialGeometry.Analysis.coefficientSectional
+      DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional
         (fun y => (g.inner (e.symm y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
           (mfderiv 𝓘(ℝ, E) I e.symm y : E →L[ℝ] E)
           (mfderiv 𝓘(ℝ, E) I e.symm y : E →L[ℝ] E))
         (e p) (mfderiv I 𝓘(ℝ, E) e p v) (mfderiv I 𝓘(ℝ, E) e p w) := by
+  change DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional
+      (pullbackCoefficients g (extChartAt I p).symm) (extChartAt I p p)
+      (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p v)
+      (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p w) =
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional (pullbackCoefficients g e.symm)
+      (e p) (mfderiv I 𝓘(ℝ, E) e p v) (mfderiv I 𝓘(ℝ, E) e p w)
   exact chartSectional_eq g hn
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 p) e
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 p) e
     (mem_extChartAt_source p) hp v w
 
 theorem sectionalCurvature_eq_of_partialDiffeomorph_pullback
@@ -376,7 +393,7 @@ theorem sectionalCurvature_eq_of_partialDiffeomorph_pullback
     {p : M} (hp : p ∈ f.source) (v w : TangentSpace I p) :
     g.sectionalCurvature p v w =
       h.sectionalCurvature (f p) (mfderiv I J f p v) (mfderiv I J f p w) := by
-  let ψ := DifferentialGeometry.PartialDiffeomorph.extChartAt J 3 (f p)
+  let ψ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt J 3 (f p)
   let e := f.trans ψ
   have hψ : f p ∈ ψ.source := mem_extChartAt_source (f p)
   have hep : p ∈ e.source := ⟨hp, hψ⟩
@@ -388,15 +405,15 @@ theorem sectionalCurvature_eq_of_partialDiffeomorph_pullback
       (f.mdifferentiableAt (by norm_num) hp)
   rw [sectionalCurvature_eq_coefficientSectional g hn e hep,
     sectionalCurvature_eq_coefficientSectional h hm ψ hψ]
-  change DifferentialGeometry.Analysis.coefficientSectional
+  change DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional
       (pullbackCoefficients g e.symm) (ψ (f p))
       (mfderiv I 𝓘(ℝ, E) e p v) (mfderiv I 𝓘(ℝ, E) e p w) =
-    DifferentialGeometry.Analysis.coefficientSectional
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional
       (pullbackCoefficients h ψ.symm) (ψ (f p))
       (mfderiv J 𝓘(ℝ, E) ψ (f p) (mfderiv I J f p v))
       (mfderiv J 𝓘(ℝ, E) ψ (f p) (mfderiv I J f p w))
   rw [hd]
-  exact coefficientSectional_congr hcoeff _ _
+  exact DifferentialGeometry.Geometry.Curvature.Surface.coefficientSectional_congr_of_eventuallyEq' hcoeff _ _
 
 theorem sectionalCurvature_eq_of_pullback [FiniteDimensional ℝ E] [I.Boundaryless]
     {H' N : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E H'}

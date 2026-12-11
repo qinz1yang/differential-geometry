@@ -1,13 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.Connection
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal.Connection
+public import DifferentialGeometry.Geometry.Metric.Conformal.Operators
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.Geometry.Metric.Conformal
 
-open Bundle
+open _root_.Bundle
 open Connection
 open scoped Manifold ContDiff
 
@@ -20,25 +25,25 @@ variable [T2Space M] [BoundarylessManifold I M]
 theorem divergence_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     {X : (x : M) → TangentSpace I x} {x : M} (hX : MDiffAt (T% X) x) :
-    divergence (LeviCivita (conformalMetric g u)) X x =
-      divergence (LeviCivita g) X x + (Module.finrank Real E : Real) *
+    Operator.divergence (leviCivitaConnection (conformalMetric g u)) X x =
+      Operator.divergence (leviCivitaConnection g) X x + (Module.finrank Real E : Real) *
         mvfderiv I (u : M → Real) x (X x) := by
-  have heq : (LeviCivita (conformalMetric g u) X x).toLinearMap =
-      (LeviCivita g X x).toLinearMap +
+  have heq : (leviCivitaConnection (conformalMetric g u) X x).toLinearMap =
+      (leviCivitaConnection g X x).toLinearMap +
       (mvfderiv I (u : M → Real) x).toLinearMap.smulRight (X x) +
       mvfderiv I (u : M → Real) x (X x) • LinearMap.id -
-      (g.inner x (X x)).toLinearMap.smulRight (gradientFun g u x) := by
+      (g.inner x (X x)).toLinearMap.smulRight (Operator.gradientFun g u x) := by
     ext v
-    change LeviCivita (conformalMetric g u) X x v = _
-    rw [LeviCivita_conformalMetric g u hX]
+    change leviCivitaConnection (conformalMetric g u) X x v = _
+    rw [leviCivitaConnection_conformalMetric g u hX]
     simp only [LinearMap.sub_apply, LinearMap.add_apply, LinearMap.smulRight_apply,
       LinearMap.smul_apply, LinearMap.id_apply, ContinuousLinearMap.coe_coe]
     rw [g.symm x v (X x)]
-  unfold divergence
+  unfold Operator.divergence
   rw [heq]
   simp only [map_sub, map_add, map_smul, LinearMap.trace_smulRight,
     LinearMap.trace_id, smul_eq_mul, ContinuousLinearMap.coe_coe]
-  rw [g.symm x (X x) (gradientFun g u x), inner_gradientFun]
+  rw [g.symm x (X x) (Operator.gradientFun g u x), Operator.inner_gradientFun]
   change _ = _ + (Module.finrank Real (TangentSpace I x) : Real) * _
   ring
 
@@ -67,35 +72,35 @@ private theorem mvfderiv_exp_neg_two_mul_apply
 theorem laplacian_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     {f : M → Real} {x : M} (hf : ContMDiffAt I 𝓘(Real) 2 f x) :
-    laplacian (LeviCivita (conformalMetric g u)) (conformalMetric g u) f x =
-      Real.exp (-(2 * u x)) * (laplacian (LeviCivita g) g f x +
+    Operator.laplacian (leviCivitaConnection (conformalMetric g u)) (conformalMetric g u) f x =
+      Real.exp (-(2 * u x)) * (Operator.laplacian (leviCivitaConnection g) g f x +
         ((Module.finrank Real E : Real) - 2) *
-          g.inner x (gradientFun g u x) (gradientFun g f x)) := by
-  have hgrad := (gradientFun_contMDiffAt_one (conformalMetric g u) hf).mdifferentiableAt one_ne_zero
-  rw [laplacian, divergence_conformalMetric g u hgrad]
-  have hG : gradientFun (conformalMetric g u) f =
-      (fun y => Real.exp (-(2 * u y))) • gradientFun g f := by
+          g.inner x (Operator.gradientFun g u x) (Operator.gradientFun g f x)) := by
+  have hgrad := (Operator.gradientFun_contMDiffAt_one (conformalMetric g u) hf).mdifferentiableAt one_ne_zero
+  rw [Operator.laplacian, divergence_conformalMetric g u hgrad]
+  have hG : Operator.gradientFun (conformalMetric g u) f =
+      (fun y => Real.exp (-(2 * u y))) • Operator.gradientFun g f := by
     funext y
     exact gradientFun_conformalMetric g u f y
   rw [hG]
   have hc : MDiffAt (fun y : M => Real.exp (-(2 * u y))) x :=
     (Real.contDiff_exp.contMDiff.comp (contMDiff_const.mul u.contMDiff).neg).mdifferentiableAt
       (by simp)
-  rw [divergence_smul (LeviCivita g) inferInstance hc ((gradientFun_contMDiffAt_one g hf).mdifferentiableAt one_ne_zero),
+  rw [Operator.divergence_smul (leviCivitaConnection g) inferInstance hc ((Operator.gradientFun_contMDiffAt_one g hf).mdifferentiableAt one_ne_zero),
     mvfderiv_exp_neg_two_mul_apply]
   change _ + (Module.finrank Real E : Real) *
-    mvfderiv I (u : M → Real) x (Real.exp (-(2 * u x)) • gradientFun g f x) = _
-  rw [map_smul, smul_eq_mul, inner_gradientFun]
-  change _ = Real.exp (-(2 * u x)) * (divergence (LeviCivita g) (gradientFun g f) x + _)
+    mvfderiv I (u : M → Real) x (Real.exp (-(2 * u x)) • Operator.gradientFun g f x) = _
+  rw [map_smul, smul_eq_mul, Operator.inner_gradientFun]
+  change _ = Real.exp (-(2 * u x)) * (Operator.divergence (leviCivitaConnection g) (Operator.gradientFun g f) x + _)
   ring
 
 theorem laplacian_conformalMetric_of_finrank_eq_two
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯)
     (hn : Module.finrank Real E = 2)
     {f : M → Real} {x : M} (hf : ContMDiffAt I 𝓘(Real) 2 f x) :
-    laplacian (LeviCivita (conformalMetric g u)) (conformalMetric g u) f x =
-      Real.exp (-(2 * u x)) * laplacian (LeviCivita g) g f x := by
+    Operator.laplacian (leviCivitaConnection (conformalMetric g u)) (conformalMetric g u) f x =
+      Real.exp (-(2 * u x)) * Operator.laplacian (leviCivitaConnection g) g f x := by
   rw [laplacian_conformalMetric g u hf, hn]
   norm_num
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Geometry.Metric.Conformal

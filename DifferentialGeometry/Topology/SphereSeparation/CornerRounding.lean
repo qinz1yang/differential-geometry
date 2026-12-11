@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
-import DifferentialGeometry.Topology.Manifold.SectorRoundingFrontier
-import DifferentialGeometry.Topology.SphereSeparation.ReconstructionRegions
+module
+
+public import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
+public import DifferentialGeometry.Topology.Manifold.SectorRoundingFrontier
+public import DifferentialGeometry.Topology.SphereSeparation.ReconstructionRegions
+
+public section
 
 open Set Metric
 
@@ -94,6 +98,5 @@ theorem closure_compactSide_smoothAbs_reflex
     · rw [← hfront]
       exact frontier_interior_subset
   rw [← hi, hreg, hHreflex _ hraw]
-
 
 end DifferentialGeometry.Topology.SphereSeparation.SphereSides

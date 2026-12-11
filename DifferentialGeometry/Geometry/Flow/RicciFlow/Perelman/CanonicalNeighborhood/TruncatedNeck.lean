@@ -1,45 +1,47 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapComparisonTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowMetricFields
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapComparisonTransport
+public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonRestriction
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.RicciRestriction
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
-structure TruncatedNeck {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
+structure TruncatedNeck (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)) (D : Analysis.TimeInterval.RealTimeInterval)
     (eps depth : ℝ) (x : M) (t : ℝ) where
   eps_pos : 0 < eps
   eps_small : eps < 1 / 11
   depth_pos : 0 < depth
   depth_le_one : depth ≤ 1
   Q_pos : 0 < S.scalar t x
-  cylinder : CylinderReference
-  map : PartialDiffeomorph IC I3 Cylinder M ∞
+  cylinder : Geometry.Neck.CylinderReference
+  map : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞
   center : Sphere 2
   center_eq : map (center, 0) = x
   domain : univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ ⊆ map.source
   time_domain : Icc (t - depth * (S.scalar t x)⁻¹) t ⊆ D.carrier
-  comparison : MetricComparisonOn cylinder.metric
+  comparison : DifferentialGeometry.Geometry.Neck.MetricComparisonOn cylinder.metric
     (rescaledMetric S t (S.scalar t x) Q_pos) map
     (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) (Icc (-depth) 0) (⌈eps⁻¹⌉₊) eps
 
-variable [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-  {S : SolutionOn (I := I3) (M := M) D} {eps depth t : ℝ}
+variable [T2Space M] [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
+  {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps depth t : ℝ}
 
-def TruncatedNeck.mono {x : M} (neck : TruncatedNeck S eps depth x t) {eps' : ℝ}
-    (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) : TruncatedNeck S eps' depth x t where
+def TruncatedNeck.mono {x : M} (neck : TruncatedNeck S D eps depth x t) {eps' : ℝ}
+    (heps : eps ≤ eps') (hsmall : eps' < 1 / 11) : TruncatedNeck S D eps' depth x t where
   eps_pos := lt_of_lt_of_le neck.eps_pos heps
   eps_small := hsmall
   depth_pos := neck.depth_pos
@@ -56,15 +58,15 @@ def TruncatedNeck.mono {x : M} (neck : TruncatedNeck S eps depth x t) {eps' : �
   time_domain := neck.time_domain
   comparison := by
     have hle : eps'⁻¹ ≤ eps⁻¹ := inv_anti₀ neck.eps_pos heps
-    exact neck.comparison.mono (prod_mono (subset_refl _)
+    exact (neck.comparison).mono (prod_mono (subset_refl _)
       (Ioo_subset_Ioo (neg_le_neg hle) hle)) (Nat.ceil_mono hle) heps
 
 def TruncatedNeck.restrictOpen {U : TopologicalSpace.Opens M}
-    {S' : SolutionOn (I := I3) (M := U) D} {x : U} (nk : TruncatedNeck S eps depth (x : M) t)
-    (hS : ∀ τ, S'.base.metric τ = (S.base.metric τ).restrictOpen U)
+    {S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := U)} {x : U} (nk : TruncatedNeck S D eps depth (x : M) t)
+    (hS : ∀ τ, S'.metric τ = (S.metric τ).restrictOpen U)
     (hmap : nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ U) :
-    TruncatedNeck S' eps depth x t := by
-  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) U ⟨x⟩
+    TruncatedNeck S' D eps depth x t := by
+  let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U ⟨x⟩
   have hitarget : i.target = (U : Set M) := U.openPartialHomeomorphSubtypeCoe_target ⟨x⟩
   let F := nk.map.trans i.symm
   have hdom : univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ ⊆ F.source := by
@@ -75,29 +77,29 @@ def TruncatedNeck.restrictOpen {U : TopologicalSpace.Opens M}
     change nk.map y ∈ i.target
     rw [hitarget]
     exact hmap ⟨y, hy, rfl⟩
-  have hval (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
+  have hval (y : Geometry.Neck.Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
       (F y : M) = nk.map y := by
     change (((nk.map.trans i.symm) y) : M) = nk.map y
     rw [PartialDiffeomorph.trans_apply]
     apply i.right_inv'
     rw [hitarget]
     exact hmap ⟨y, hy, rfl⟩
-  have hdf (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
-      mfderiv IC I3 F y = mfderiv IC I3 nk.map y := by
+  have hdf (y : Geometry.Neck.Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
+      mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y = mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map y := by
     have hlocal : (fun z => (F z : M)) =ᶠ[𝓝 y] nk.map :=
       Filter.eventuallyEq_of_mem ((isOpen_univ.prod isOpen_Ioo).mem_nhds hy) hval
     have hFd := (F.contMDiffOn_toFun.contMDiffAt
       (F.open_source.mem_nhds (hdom hy))).mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
-    have hcomp := mfderiv_comp y (hasMFDerivAt_subtype_val (I := I3) U (F y)).mdifferentiableAt hFd
+    have hcomp := mfderiv_comp y (hasMFDerivAt_subtype_val (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) U (F y)).mdifferentiableAt hFd
     rw [mfderiv_subtype_val] at hcomp
-    have heq : mfderiv IC I3 (fun z => (F z : M)) y = mfderiv IC I3 nk.map y :=
+    have heq : mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun z => (F z : M)) y = mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map y :=
       hlocal.mfderiv_eq
     ext v
-    have hc : mfderiv IC I3 (fun z => (F z : M)) y v = mfderiv IC I3 F y v :=
+    have hc : mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun z => (F z : M)) y v = mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F y v :=
       DFunLike.congr_fun hcomp v
     exact hc.symm.trans (DFunLike.congr_fun heq v)
   have hR : S'.scalar t x = S.scalar t (x : M) := by
-    change metricScalarAt (S'.base.metric t) x = metricScalarAt (S.base.metric t) (x : M)
+    change metricScalarAt (S'.metric t) x = metricScalarAt (S.metric t) (x : M)
     rw [hS t]
     exact metricScalarAt_restrictOpen _ U x
   have hQ : 0 < S'.scalar t x := hR.symm ▸ nk.Q_pos
@@ -129,32 +131,30 @@ def TruncatedNeck.restrictOpen {U : TopologicalSpace.Opens M}
     rw [nk.comparison.pullback_eq τ y hy v]
     simp only [rescaledMetric, scaleMetric_inner, hS, SmoothRiemannianMetric.restrictOpen_inner,
       hR, hdf y hy]
-    exact congrArg (fun w => S.scalar t (x : M) * ((S.base.metric (parabolicTime t
+    exact congrArg (fun w => S.scalar t (x : M) * ((S.metric (parabolicTime t
       (S.scalar t (x : M)) τ)).inner w) _ _) (hval y hy).symm
 
-private local instance truncatedNeckC1 : IsManifold I3 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 theorem StrongNeck.comparison_jet_differentiableWithinAt_of_lt_one {x : M}
-    (hS : IsSolutionOn S) (nk : StrongNeck S eps x t) {d : ℝ} (hd : d < 1)
+    (hS : IsSolutionOn S D) (nk : StrongNeck S D eps x t) {d : ℝ} (hd : d < 1)
     (hreg : Ioo (t - (S.scalar t x)⁻¹) t ⊆ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Icc (-d) 0)
-    (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
-    (v : Fin 2 → TangentSpace IC y) :
+    (y : Geometry.Neck.Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
+    (v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y) :
     DifferentiableWithinAt ℝ (fun r => nk.comparison.jet q r y v) (Icc (-1 : ℝ) 0) s := by
   let Q : ℝ := S.scalar t x
   have hQ : 0 < Q := nk.Q_pos
-  have hd0 : 0 ≤ d := by linarith [hs.1, hs.2]
+  have hd0 : 0 ≤ d := neg_nonpos.mp (hs.1.trans hs.2)
   set e : ℝ := (1 + d) / 2 with he
-  have hde : d < e := by rw [he]; linarith
-  have he1 : e < 1 := by rw [he]; linarith
-  have he0 : 0 < e := by rw [he]; linarith
+  have hde : d < e := by rw [he]; linarith only [hd]
+  have he1 : e < 1 := by rw [he]; linarith only [hd]
+  have he0 : 0 < e := by rw [he]; linarith only [hd0]
   have hQi : 0 < Q⁻¹ := inv_pos.mpr hQ
-  have hac : t - Q⁻¹ < t - e * Q⁻¹ := by nlinarith
-  have hct : t - e * Q⁻¹ < t := by nlinarith
+  have hac : t - Q⁻¹ < t - e * Q⁻¹ :=
+    sub_lt_sub_left (mul_lt_of_lt_one_left hQi he1) t
+  have hct : t - e * Q⁻¹ < t := sub_lt_self t (mul_pos he0 hQi)
   have hslab : Icc (t - Q⁻¹) t ⊆ D.carrier := nk.time_domain
-  let w : Fin 2 → TangentSpace I3 (nk.map y) := fun j => mfderiv IC I3 nk.map y (v j)
-  have hsource0 := (tensor0SEvalCLM (I := I3) (x := nk.map y) w).contDiff.comp_contDiffOn
+  let w : Fin 2 → TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (nk.map y) := fun j => mfderiv Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel nk.map y (v j)
+  have hsource0 := (tensor0SEvalCLM (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (x := nk.map y) w).contDiff.comp_contDiffOn
     (metricTensor_contDiffOn_time S hS hac hct hslab hreg (nk.map y))
   have htime : ContDiff ℝ ∞ (parabolicTime t Q) :=
     contDiff_const.add (contDiff_id.div_const Q)
@@ -165,21 +165,21 @@ theorem StrongNeck.comparison_jet_differentiableWithinAt_of_lt_one {x : M}
     constructor
     · change t - e * Q⁻¹ ≤ t + r / Q
       rw [neg_div, div_eq_mul_inv] at h1
-      linarith
+      linarith only [h1]
     · change t + r / Q ≤ t
-      linarith
+      exact add_le_of_nonpos_right h2
   have hsource : ContDiffOn ℝ ∞
-      (fun r => (S.base.metric (parabolicTime t Q r)).inner (nk.map y) (w 0) (w 1))
+      (fun r => (S.metric (parabolicTime t Q r)).inner (nk.map y) (w 0) (w 1))
       (Icc (-e) 0) := by
     have hh := hsource0.comp htime.contDiffOn hmap
     change ContDiffOn ℝ ∞
-      (fun r => metricTensorField (S.base.metric (parabolicTime t Q r)) (nk.map y) w)
+      (fun r => metricTensorField (S.metric (parabolicTime t Q r)) (nk.map y) w)
       (Icc (-e) 0) at hh
     simpa only [metricTensorField_apply] using hh
   have hscaled : ContDiffOn ℝ ∞
       (fun r => (rescaledMetric S t (S.scalar t x) nk.Q_pos r).inner
         (nk.map y) (w 0) (w 1)) (Icc (-e) 0) := by
-    simpa only [rescaledMetric, scaleMetric_inner, SolutionOn.family,
+    simpa only [rescaledMetric, scaleMetric_inner, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family,
       Function.comp_def, smul_eq_mul, Q] using hsource.const_smul Q
   have hpull : ContDiffOn ℝ ∞ (fun r => nk.comparison.pullback r y v) (Icc (-e) 0) :=
     hscaled.congr (fun r _ => nk.comparison.pullback_eq r y hy v)
@@ -187,32 +187,35 @@ theorem StrongNeck.comparison_jet_differentiableWithinAt_of_lt_one {x : M}
       (fun r => (nk.cylinder.metric r).inner y (v 0) (v 1)) (Icc (-e) 0) := by
     have hh : ContDiff ℝ ∞ (fun r : ℝ =>
         2 * (1 - r) * inner ℝ
-          (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) y.1 (v 0).1)
-          (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) y.1 (v 1).1) +
-            (v 0).2 * (v 1).2) := by fun_prop
+          (show ThreeSpace from mfderiv DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 (v 0).1)
+          (show ThreeSpace from mfderiv DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) y.1 (v 1).1) +
+            (v 0).2 * (v 1).2) :=
+      ((contDiff_const.mul (contDiff_const.sub contDiff_id)).mul contDiff_const).add
+        contDiff_const
     exact hh.contDiffOn.congr (fun r hr => nk.cylinder.inner_eq r hr.2 y (v 0) (v 1))
   have hzero : ContDiffOn ℝ ∞ (fun r => nk.comparison.jet 0 r y v) (Icc (-e) 0) :=
     (hpull.sub hcylinder).congr (fun r _ => nk.comparison.jet_zero r y v)
-  have hse : s ∈ Icc (-e) 0 := ⟨by linarith [hs.1], hs.2⟩
+  have hse : s ∈ Icc (-e) 0 := ⟨(neg_le_neg hde.le).trans hs.1, hs.2⟩
   have hnhds : Icc (-e) 0 ∈ 𝓝[Icc (-1 : ℝ) 0] s := by
-    refine mem_nhdsWithin.mpr ⟨Ioi (-e), isOpen_Ioi, show -e < s by linarith [hs.1], ?_⟩
+    refine mem_nhdsWithin.mpr
+      ⟨Ioi (-e), isOpen_Ioi, (neg_lt_neg hde).trans_le hs.1, ?_⟩
     rintro r ⟨hr1, hr2⟩
     exact ⟨le_of_lt hr1, hr2.2⟩
   have hzeroAt : ContDiffWithinAt ℝ ∞ (fun r => nk.comparison.jet 0 r y v) (Icc (-1 : ℝ) 0) s := by
     rw [← contDiffWithinAt_inter' hnhds]
     exact (hzero s hse).mono inter_subset_right
-  have hs1 : s ∈ Icc (-1 : ℝ) 0 := ⟨by linarith [hs.1], hs.2⟩
+  have hs1 : s ∈ Icc (-1 : ℝ) 0 := ⟨(neg_le_neg hd.le).trans hs.1, hs.2⟩
   exact (DifferentialGeometry.Analysis.contDiffWithinAt_derivWithin_tower
     (f := fun b r => nk.comparison.jet b r y v)
     (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0)) hs1 hzeroAt
     (fun b r hr => nk.comparison.jet_succ b r hr y hy v) q).differentiableWithinAt (by simp)
 
-def TruncatedNeck.ofStrongNeck {x : M} (nk : StrongNeck S eps x t) (hd : 0 < depth)
+def TruncatedNeck.ofStrongNeck {x : M} (nk : StrongNeck S D eps x t) (hd : 0 < depth)
     (hd1 : depth ≤ 1)
     (hdiff : ∀ b, ∀ s ∈ Icc (-depth) 0, ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹,
-      ∀ v : Fin 2 → TangentSpace IC y,
+      ∀ v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y,
         DifferentiableWithinAt ℝ (fun a => nk.comparison.jet b a y v) (Icc (-1 : ℝ) 0) s) :
-    TruncatedNeck S eps depth x t where
+    TruncatedNeck S D eps depth x t where
   eps_pos := nk.eps_pos
   eps_small := nk.eps_small
   depth_pos := hd
@@ -226,7 +229,8 @@ def TruncatedNeck.ofStrongNeck {x : M} (nk : StrongNeck S eps x t) (hd : 0 < dep
   time_domain := fun _ hr => nk.time_domain
     ⟨le_trans (sub_le_sub_left (mul_le_of_le_one_left (inv_nonneg.mpr nk.Q_pos.le) hd1) t) hr.1,
       hr.2⟩
-  comparison := nk.comparison.restrictTimes (Icc_subset_Icc (neg_le_neg hd1) le_rfl)
+  comparison := DifferentialGeometry.Geometry.Neck.MetricComparisonOn.restrictTimes nk.comparison
+    (Icc_subset_Icc (neg_le_neg hd1) le_rfl)
     (uniqueDiffOn_Icc (neg_lt_zero.mpr hd)) hdiff
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

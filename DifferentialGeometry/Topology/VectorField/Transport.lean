@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+module
+
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+public section
 
 set_option autoImplicit false
 open Bundle Set
@@ -28,7 +32,6 @@ theorem contMDiffAt_mpullback_partialDiffeomorph
   have hTg := contMDiffAt_tangentMap (p := (⟨f x, V (f x)⟩ : TangentBundle J N)) hg hmn
   exact (hTg.comp x (hV.comp x (hf.of_le (le_self_add.trans hmn)))).congr_of_eventuallyEq
     (mpullback_partialDiffeomorph_graph f hn V hx)
-
 
 theorem contMDiffOn_mpullback_partialDiffeomorph
     [IsManifold I 1 M] [IsManifold J 1 N] {m n : ℕ∞ω}
@@ -79,7 +82,6 @@ theorem mpullback_partialDiffeomorph_isolated_iff {n : ℕ∞ω}
     intro hz
     exact f.injOn hys hx
       (hy ((mpullback_partialDiffeomorph_eq_zero_iff f hn V hys).mp hz))
-
 
 theorem mpullback_partialDiffeomorph_congr_germ {n : ℕ∞ω}
     (f : PartialDiffeomorph I J M N n)

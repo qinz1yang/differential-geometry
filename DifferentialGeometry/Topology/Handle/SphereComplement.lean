@@ -1,18 +1,19 @@
-import DifferentialGeometry.Topology.Handle.SphereNormalization
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import DifferentialGeometry.Topology.Manifold.StereographicChart
-import DifferentialGeometry.Topology.Manifold.StereographicClosedBall
+module
+
+public import DifferentialGeometry.Topology.Handle.SphereNormalization
+public import DifferentialGeometry.Topology.Manifold.StereographicChart
+public import DifferentialGeometry.Topology.Manifold.StereographicClosedBall
+
+public section
 
 open scoped ContDiff Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.Handle
 
 open Set Metric
 
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
-
-private local instance (k : ℕ) :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (k + 1))) = k + 1) := ⟨by simp⟩
 
 theorem isSmoothEmbedding_stereographic_symm_closedCell (m : ℕ)
     (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin ((m + 1) + 1))) 1)

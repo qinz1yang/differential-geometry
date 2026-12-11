@@ -1,27 +1,124 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
+module
 
-/-!
-# Wall images and the sign of a compact fold, for every curvature
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
+public import DifferentialGeometry.Analysis.Order.SmallParameter
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
 
-Lane CF, tier 4 (design `docs/geometrization/handoffs/20261004-design-cf-compact-triangle-fold.md`,
-§0 and §7; the generic deliverables of `CompactFoldSpec`, with the statements requested by lane
-B3 for its curved families). For any `σ : CompactShape` and any fold datum `D : σ.FoldData`:
-* `f v₁ = 3/2`, `f v₂ = -3/2` (`f_vertexOne`, `f_vertexTwo`: the vertices lie in their apex
-  discs, where `f` is the apex model, and the rotated disc coordinate vanishes there);
-* `f` is real on the walls minus `v₃ = 0` (`im_f_of_wall`, from the reflection identity and
-  `σ.refl_eq_self`) and has positive imaginary part on the open triangle (`im_f_pos`: the image of
-  the open triangle is open by the inverse function theorem and lies in `Im ≥ 0`), so a point of
-  `T \ {0}` with real image lies on a wall (`wall_of_im_f_eq_zero`);
-* the open walls go to three disjoint real segments: wall `1` into `(3/2, 7/2)`, wall `0` into
-  `(-7/2, -3/2)`, wall `2` into `(-3/2, 3/2)` (`re_f_wallOne`, `re_f_wallZero`,
-  `re_f_wallTwo`). Walls `1` and `0` are the segments `[0, v₁]`, `[0, v₂]`
-  (`CompactFoldGenericShape`); near `0` the fold is the outer germ, real of modulus
-  `7/2 - t^{p₃}/2` on both, so every value between `±3/2` and `±7/2` is attained on them by the
-  intermediate value theorem (`exists_ray_eq`, `exists_real_eq`), and injectivity of `f` on
-  `T \ {0}` together with `f v₁ = 3/2`, `f v₂ = -3/2` and the wall intersections
-  `wall 1 ∩ wall 2 = {v₁}`, `wall 0 ∩ wall 2 = {v₂}` places each wall in its segment.
--/
+public section
 
 set_option autoImplicit false
 
@@ -30,50 +127,9 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-theorem im_pos_of_mem_nhds {u : ℂ} (h : {v : ℂ | 0 ≤ v.im} ∈ 𝓝 u) : 0 < u.im := by
-  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 h
-  by_contra hle
-  push Not at hle
-  have hmem : u - ((ε / 2 : ℝ) : ℂ) * I ∈ Metric.ball u ε := by
-    rw [Metric.mem_ball, dist_eq_norm, sub_sub_cancel_left, norm_neg, norm_mul, Complex.norm_I,
-      mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
-    linarith
-  have := hball hmem
-  change 0 ≤ (u - ((ε / 2 : ℝ) : ℂ) * I).im at this
-  simp only [sub_im, mul_im, ofReal_re, I_im, mul_one, ofReal_im, I_re, mul_zero,
-    add_zero] at this
-  linarith
 
-theorem outerGerm_ray {p : ℕ} {θ : ℝ} (hθ : θ * p = Real.pi) {a : ℝ} (ha : 0 < a) :
-    compactOuterGerm p ((a : ℂ) * exp ((θ : ℂ) * I)) = ((7 / 2 - a ^ p / 2 : ℝ) : ℂ) := by
-  have hn : ‖(a : ℂ) * exp ((θ : ℂ) * I)‖ = a := by
-    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha,
-      Complex.norm_exp_ofReal_mul_I, mul_one]
-  have hc : conj (exp ((θ : ℂ) * I)) = exp (-((θ : ℂ) * I)) := by
-    rw [← Complex.exp_conj]
-    simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, mul_neg]
-  have hq : conj ((a : ℂ) * exp ((θ : ℂ) * I)) / ((a : ℝ) : ℂ) = exp (-((θ : ℂ) * I)) := by
-    rw [map_mul, Complex.conj_ofReal, hc, mul_div_right_comm, div_self (ofReal_ne_zero.2 ha.ne'),
-      one_mul]
-  have hp : exp (-((θ : ℂ) * I)) ^ p = -1 := by
-    rw [← Complex.exp_nat_mul, show (p : ℂ) * -((θ : ℂ) * I) =
-      -(((θ * p : ℝ) : ℂ) * I) by push_cast; ring, hθ, Complex.exp_neg, Complex.exp_pi_mul_I]
-    norm_num
-  rw [compactOuterGerm, hn, hq, hp]
-  ring
-
-theorem outerGerm_real (p : ℕ) {a : ℝ} (ha : 0 < a) :
-    compactOuterGerm p (a : ℂ) = ((-(7 / 2 - a ^ p / 2) : ℝ) : ℂ) := by
-  have hn : ‖(a : ℂ)‖ = a := by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha]
-  have hq : conj (a : ℂ) / ((a : ℝ) : ℂ) = 1 := by
-    rw [Complex.conj_ofReal, div_self (ofReal_ne_zero.2 ha.ne')]
-  rw [compactOuterGerm, hn, hq, one_pow, mul_one]
-  push_cast
-  ring
-
-namespace CompactShape
 
 variable {σ : CompactShape}
 
@@ -157,14 +213,14 @@ theorem im_f_pos {z : ℂ} (hz : z ∈ σ.plane) (h : ∀ i, 0 < σ.wallSide i z
   obtain ⟨h0, h1, h2⟩ := σ.ne_of_mem_openTriangle hO
   have hT : z ∈ σ.triangle \ {0} := ⟨σ.openTriangle_subset hO, h0⟩
   have hzU := D.triangle_diff_subset_U hT
-  have himg := image_mem_nhds_of_det_ne_zero (σ.isOpen_openTriangle.mem_nhds hO)
+  have himg := DifferentialGeometry.Analysis.image_mem_nhds_of_det_fderiv_ne_zero (σ.isOpen_openTriangle.mem_nhds hO)
     (D.contDiffOn_f.contDiffAt (D.isOpen_U.mem_nhds hzU)) (D.det_fderiv_pos z hzU h1 h2).ne'
-  refine im_pos_of_mem_nhds (Filter.mem_of_superset himg ?_)
+  refine DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane.im_pos_of_upperHalf_mem_nhds (Filter.mem_of_superset himg ?_)
   rintro _ ⟨w, hw, rfl⟩
   have hw0 := (σ.ne_of_mem_openTriangle hw).1
   exact (D.bijOn_f.mapsTo ⟨σ.openTriangle_subset hw, hw0⟩).2
 
-theorem wall_of_im_f_eq_zero {z : ℂ} (hz : z ∈ σ.triangle) (_h0 : z ≠ 0)
+theorem wall_of_im_f_eq_zero {z : ℂ} (hz : z ∈ σ.triangle)
     (h : (D.f z).im = 0) : ∃ i, σ.wallSide i z = 0 := by
   by_contra hne
   push Not at hne
@@ -178,21 +234,12 @@ theorem eq_of_f_eq {z w : ℂ} (hz : z ∈ σ.triangle \ {0}) (hw : w ∈ σ.tri
     (h : D.f z = D.f w) : z = w :=
   D.bijOn_f.injOn hz hw h
 
-theorem small_param {R r c : ℝ} (hR : 0 < R) (hr : 0 < r) (hc : 0 < c) (p : ℕ) (hp : 1 ≤ p) :
-    ∃ a : ℝ, 0 < a ∧ a < R ∧ a ≤ r ∧ a ^ p ≤ c := by
-  set a := min (min (R / 2) (1 / 2)) (min c r) with ha
-  have ha0 : 0 < a := lt_min (lt_min (by linarith) (by norm_num)) (lt_min hc hr)
-  have ha1 : a ≤ 1 / 2 := le_trans (min_le_left _ _) (min_le_right _ _)
-  have hpow : a ^ p ≤ a := pow_le_of_le_one ha0.le (by linarith) (by omega)
-  exact ⟨a, ha0, lt_of_le_of_lt (le_trans (min_le_left _ _) (min_le_left _ _)) (by linarith),
-    le_trans (min_le_right _ _) (min_le_right _ _),
-    le_trans hpow (le_trans (min_le_right _ _) (min_le_left _ _))⟩
-
 theorem exists_ray_eq {r u : ℝ} (hr0 : 0 < r) (hr : r ≤ σ.sideTanOne)
     (hu : (D.f ((r : ℂ) * exp ((σ.θ₃ : ℂ) * I))).re ≤ u) (hu7 : u < 7 / 2) :
     ∃ t : ℝ, 0 < t ∧ t ≤ r ∧ (D.f ((t : ℂ) * exp ((σ.θ₃ : ℂ) * I))).re = u := by
-  obtain ⟨a, ha0, haR, har, hap⟩ := small_param (D.apexRadius_pos 2) hr0
-    (by linarith : 0 < 7 - 2 * u) σ.p₃ (by have := σ.two_le_p₃; omega)
+  obtain ⟨a, ha0, haR, har, hap⟩ :=
+    DifferentialGeometry.Analysis.exists_pos_lt_and_pow_le (D.apexRadius_pos 2) hr0
+      (by linarith : 0 < 7 - 2 * u) σ.p₃ (by have := σ.two_le_p₃; omega)
   set γ : ℝ → ℂ := fun t => (t : ℂ) * exp ((σ.θ₃ : ℂ) * I) with hγ
   have hmem : ∀ t ∈ Icc a r, γ t ∈ σ.triangle \ {0} := fun t ht =>
     ⟨σ.ray_mem_triangle (by linarith [ht.1]) (by linarith [ht.2]),
@@ -203,7 +250,7 @@ theorem exists_ray_eq {r u : ℝ} (hr0 : 0 < r) (hr : r ≤ σ.sideTanOne)
   have hga : (D.f (γ a)).re = 7 / 2 - a ^ σ.p₃ / 2 := by
     have hn : ‖γ a‖ = a := σ.norm_ray ha0.le
     rw [(D.f_outer (γ a) (by rw [hn]; exact ha0) (by rw [hn]; exact haR)).2, hγ,
-      outerGerm_ray σ.θ₃_mul ha0, ofReal_re]
+      DifferentialGeometry.Geometry.Euclidean.outerGerm_ray σ.θ₃_mul ha0, ofReal_re]
   obtain ⟨t, ht, htu⟩ := intermediate_value_Icc' har hcont
     (show u ∈ Icc (D.f (γ r)).re (D.f (γ a)).re from ⟨hu, by rw [hga]; linarith⟩)
   exact ⟨t, by linarith [ht.1], ht.2, htu⟩
@@ -211,8 +258,9 @@ theorem exists_ray_eq {r u : ℝ} (hr0 : 0 < r) (hr : r ≤ σ.sideTanOne)
 theorem exists_real_eq {r u : ℝ} (hr0 : 0 < r) (hr : r ≤ σ.sideTanTwo)
     (hu : u ≤ (D.f (r : ℂ)).re) (hu7 : -(7 / 2) < u) :
     ∃ x : ℝ, 0 < x ∧ x ≤ r ∧ (D.f (x : ℂ)).re = u := by
-  obtain ⟨a, ha0, haR, har, hap⟩ := small_param (D.apexRadius_pos 2) hr0
-    (by linarith : 0 < 7 + 2 * u) σ.p₃ (by have := σ.two_le_p₃; omega)
+  obtain ⟨a, ha0, haR, har, hap⟩ :=
+    DifferentialGeometry.Analysis.exists_pos_lt_and_pow_le (D.apexRadius_pos 2) hr0
+      (by linarith : 0 < 7 + 2 * u) σ.p₃ (by have := σ.two_le_p₃; omega)
   have hmem : ∀ x ∈ Icc a r, (x : ℂ) ∈ σ.triangle \ {0} := fun x hx =>
     ⟨σ.real_mem_triangle (by linarith [hx.1]) (by linarith [hx.2]),
       ofReal_ne_zero.2 (by linarith [hx.1])⟩
@@ -222,7 +270,7 @@ theorem exists_real_eq {r u : ℝ} (hr0 : 0 < r) (hr : r ≤ σ.sideTanTwo)
   have hga : (D.f (a : ℂ)).re = -(7 / 2 - a ^ σ.p₃ / 2) := by
     have hn : ‖(a : ℂ)‖ = a := by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha0]
     rw [(D.f_outer (a : ℂ) (by rw [hn]; exact ha0) (by rw [hn]; exact haR)).2,
-      outerGerm_real _ ha0, ofReal_re]
+      DifferentialGeometry.Geometry.Euclidean.outerGerm_real _ ha0, ofReal_re]
   obtain ⟨x, hx, hxu⟩ := intermediate_value_Icc har hcont
     (show u ∈ Icc (D.f (a : ℂ)).re (D.f (r : ℂ)).re from ⟨by rw [hga]; linarith, hu⟩)
   exact ⟨x, by linarith [hx.1], hx.2, hxu⟩
@@ -303,6 +351,6 @@ theorem re_f_wallTwo {z : ℂ} (hz : z ∈ σ.foldWall 2) (h1 : z ≠ σ.vertexO
 
 end FoldData
 
-end CompactShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

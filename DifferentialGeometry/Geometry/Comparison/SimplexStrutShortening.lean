@@ -1,12 +1,16 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.RegularSimplexDirections
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.RegularSimplexDirections
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Topology
 open scoped RealInnerProductSpace
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_common_shortening_strut_of_dense_directions
     {X : Type*} {D : Type*} [MetricSpace X] {m n : ℕ} (hm : 0 < m) (hmn : m ≤ n)
@@ -75,4 +79,4 @@ theorem exists_common_shortening_strut_of_dense_directions
     rw [hradial (d i) s ⟨hs, hsr i⟩, hradial (d j) s ⟨hs, hsr j⟩]
     exact hsa i j hij
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

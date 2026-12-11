@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+
+public section
+
+section
 open Set Filter Topology
 open scoped ContDiff
 

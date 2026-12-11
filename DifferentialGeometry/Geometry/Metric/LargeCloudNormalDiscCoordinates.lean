@@ -1,14 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
-import DifferentialGeometry.Topology.Manifold.NearestNormalGraphConverse
-import DifferentialGeometry.Topology.Manifold.NearestNormalDiscCoordinates
+module
 
-/-! The original cloud nearest map gives a whole buffered normal-disc homeomorphism. -/
+public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
+public import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestNormalDiscCoordinates
+public import DifferentialGeometry.Geometry.Metric.NearestPoint.ZeroSetNearestNormalGraphConverse
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 theorem exists_uniform_large_cloud_nearest_normal_disc_coordinates
@@ -64,12 +66,12 @@ theorem exists_uniform_large_cloud_nearest_normal_disc_coordinates
                    ‖iteratedFDeriv ℝ j
                      (fun y => pAmbient y - ((x : H) + (P x).starProjection (y - x))) z‖ ≤
                        C j * δ * r x * ((r x)⁻¹) ^ j) ∧
-                (∀ y : Z, y ∈ nearestQuarterBase S r Z → ∀ n : H, ‖n‖ ≤ rmin / 4 →
-                  n ∈ (actualZeroSetTangentSpace k Z y)ᗮ →
+                (∀ y : Z, y ∈ NearestPoint.nearestQuarterBase S r Z → ∀ n : H, ‖n‖ ≤ rmin / 4 →
+                  n ∈ (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k Z y)ᗮ →
                   ∃ hz : (y : H) + n ∈ Ω, p ⟨(y : H) + n, hz⟩ = y) ∧
-                (∃ e : nearestDiscDomain Ω Z p (nearestQuarterBase S r Z) (rmin / 4) ≃ₜ
-                    actualNormalDisc k Z (nearestQuarterBase S r Z) (rmin / 4),
-                  ∀ z, (e z : Z × H) = nearestResidualCoordinates Ω Z p z)) ∧
+                (∃ e : NearestPoint.nearestDiscDomain Ω Z p (NearestPoint.nearestQuarterBase S r Z) (rmin / 4) ≃ₜ
+                    NearestPoint.actualNormalDisc k Z (NearestPoint.nearestQuarterBase S r Z) (rmin / 4),
+                  ∀ z, (e z : Z × H) = NearestPoint.nearestResidualCoordinates Ω Z p z)) ∧
           (let N : Set H := ⋃ x ∈ S, ball x (r x);
             IsProperMap (Subtype.val : {z : N | (z : H) ∈ Z} → N)) ∧
           (Z ⊆ ⋃ q ∈ T, ball q (ε * r q)) ∧
@@ -96,7 +98,7 @@ theorem exists_uniform_large_cloud_nearest_normal_disc_coordinates
   classical
   obtain ⟨F, hF, C, hC, δc, hδc, hproduce⟩ :=
     exists_uniform_large_cloud_nearest_all_jets.{u} k B ε hB hε hεsmall
-  obtain ⟨δn, hδn, hconverse⟩ := exists_uniform_actual_normal_graph_nearest_converse.{u} F hF
+  obtain ⟨δn, hδn, hconverse⟩ := NearestPoint.ZeroSetNearestNormalGraphConverse.exists_uniform_normal_graph_nearest_converse.{u} F hF
   refine ⟨F, hF, C, hC, min δc δn, lt_min hδc hδn, ?_⟩
   intro H _ _ _ S T hST hS r P hdim rmin R δ hrmin hlower hupper hδ hδsmall
     hinterior hscale hcloud
@@ -121,8 +123,8 @@ theorem exists_uniform_large_cloud_nearest_normal_disc_coordinates
     ⟨⋃ x, (V x : Set H), isOpen_iUnion (fun x => (V x).isOpen)⟩
   have hε1 : ε ≤ 1 := by linarith
   have hinv : 1 ≤ ε⁻¹ := (one_le_inv₀ hε).mpr hε1
-  have hnormalInverse (y : Z) (hy : y ∈ nearestQuarterBase S r Z) (n : H)
-      (hn : ‖n‖ ≤ rmin / 4) (hnormal : n ∈ (actualZeroSetTangentSpace k Z y)ᗮ) :
+  have hnormalInverse (y : Z) (hy : y ∈ NearestPoint.nearestQuarterBase S r Z) (n : H)
+      (hn : ‖n‖ ≤ rmin / 4) (hnormal : n ∈ (DifferentialGeometry.Geometry.Normal.actualZeroSetTangentSpace k Z y)ᗮ) :
       ∃ hz : (y : H) + n ∈ Ω, p ⟨(y : H) + n, hz⟩ = y := by
     obtain ⟨x, hyx⟩ := mem_iUnion.mp hy
     have hrx : 0 < r x := hrmin.trans_le (hlower x x.property)
@@ -160,21 +162,21 @@ theorem exists_uniform_large_cloud_nearest_normal_disc_coordinates
       (fun z => (hnearest ⟨(z : H), mem_iUnion.mpr ⟨x, z.property⟩⟩).1)
       y hyx n hnx hnormal
     exact ⟨mem_iUnion.mpr ⟨x, hz⟩, heq⟩
-  have himage : nearestResidualCoordinates Ω Z p ''
-      nearestDiscDomain Ω Z p (nearestQuarterBase S r Z) (rmin / 4) =
-        actualNormalDisc k Z (nearestQuarterBase S r Z) (rmin / 4) := by
+  have himage : NearestPoint.nearestResidualCoordinates Ω Z p ''
+      NearestPoint.nearestDiscDomain Ω Z p (NearestPoint.nearestQuarterBase S r Z) (rmin / 4) =
+        NearestPoint.actualNormalDisc k Z (NearestPoint.nearestQuarterBase S r Z) (rmin / 4) := by
     apply Subset.antisymm
-    · exact nearestDiscCoordinatesImage_subset_normalDisc Ω p hemb
-        (fun z => (hnearest z).1) (nearestQuarterBase S r Z) (rmin / 4)
+    · exact NearestPoint.nearestDiscCoordinatesImage_subset_normalDisc Ω p hemb
+        (fun z => (hnearest z).1) (NearestPoint.nearestQuarterBase S r Z) (rmin / 4)
     · rintro yn ⟨hy, hnormal, hn⟩
-      exact mem_nearestDiscCoordinatesImage_iff.mpr ⟨hy, hn,
+      exact NearestPoint.mem_nearestDiscCoordinatesImage_iff.mpr ⟨hy, hn,
         hnormalInverse yn.1 hy yn.2 hn hnormal⟩
-  let e := (nearestDiscCoordinatesHomeomorph Ω Z p p.contMDiff.continuous
-    (nearestQuarterBase S r Z) (rmin / 4)).trans (Homeomorph.setCongr himage)
+  let e := (NearestPoint.nearestDiscCoordinatesHomeomorph Ω Z p p.contMDiff.continuous
+    (NearestPoint.nearestQuarterBase S r Z) (rmin / 4)).trans (Homeomorph.setCongr himage)
   refine ⟨I, hI, hIS, hdisj, hcover, htube,
     ⟨hproper, cs, hcs, hemb, p, hp, hnearest, hbounds, hjets, hnormalInverse, e, ?_⟩,
     hproperCore, hprox, hcoverage, g, hg⟩
   intro z
   rfl
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

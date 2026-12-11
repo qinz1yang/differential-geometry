@@ -1,27 +1,200 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Topology.Morse.Hessian
-import DifferentialGeometry.Topology.Manifold.Orientation.SurfaceFrame
+module
 
-/-!
-# Model slabs for one-saddle slabs with a connected lower level
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signature
+public import DifferentialGeometry.Topology.Compactness.Basic
+public import DifferentialGeometry.Topology.Manifold.Orientation.SurfaceFrame
+public import DifferentialGeometry.Topology.Morse.Hessian
+public import DifferentialGeometry.Topology.Morse.Naturality
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Topology.Manifold.OrientationMap
+public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Group.Subgroup.Actions
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Connected
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Data.Int.Interval
+import all Mathlib.Data.Int.Order.Basic
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.LinearAlgebra.QuadraticForm.Signature
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.CongrExclamation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
 
-Lane MD3 (shared core of the orientable incidence lemma and of T5). The open Möbius band
-`MobiusBand` is the quotient of `ℝ × ℝ` by the group generated by `(θ, y) ↦ (θ + π, -y)`
-(`mobiusTwistPerm`, `mobiusDeckGroup`), a free properly discontinuous smooth action, so it is a
-boundaryless surface modelled on `ℝ × ℝ` and `mobiusProj` is a local diffeomorphism. The model
-function `mobiusHeight [θ, y] = y² + cos 2θ` has a nondegenerate saddle of index one at
-`mobiusSaddle = [0, 0]` (value `1`) and a minimum at `[π / 2, 0]` (value `-1`); on the slab
-`mobiusHeight ⁻¹' [0, 2]` the saddle is the only critical point, the levels `0` and `2` are
-regular and connected, and the slab is compact and connected (`mobiusSlabParam` parametrises it
-by `[0, 2π] × [0, 1]`). Critical points, nondegeneracy and index pass through local
-diffeomorphisms (`isCriticalPointAt_comp_localDiffeomorph_iff`,
-`isNondegenerateCriticalPointAt_comp_localDiffeomorph_iff`,
-`sigNeg_chartHessianAt_comp_localDiffeomorph`). The band is not orientable along the critical
-level: no oriented surface admits a map from `MobiusBand` that is a local diffeomorphism at every
-point of `mobiusHeight ⁻¹' {1}` (`SurfaceOrientation.not_mobius_localDiffeomorph`); the loop
-`t ↦ [t, √2 sin t]`, `t ∈ [0, π]`, carries the coordinate frame to its reflection.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,7 +202,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def mobiusTwistPerm : Equiv.Perm (ℝ × ℝ) where
   toFun p := (p.1 + Real.pi, -p.2)
@@ -116,16 +289,9 @@ instance : IsCancelSMul mobiusDeckGroup (ℝ × ℝ) := by
   change mobiusTwistPerm ^ (0 : ℤ) = 1
   simp
 
-theorem exists_bound_of_isCompact {K : Set (ℝ × ℝ)} (hK : IsCompact K) :
-    ∃ R : ℝ, ∀ p ∈ K, |p.1| ≤ R := by
-  obtain ⟨R, hR⟩ := (hK.image continuous_fst).isBounded.subset_closedBall 0
-  refine ⟨R, fun p hp => ?_⟩
-  have h := hR (mem_image_of_mem Prod.fst hp)
-  rwa [Metric.mem_closedBall, Real.dist_eq, sub_zero] at h
-
 instance : ProperlyDiscontinuousSMul mobiusDeckGroup (ℝ × ℝ) where
   finite_disjoint_inter_image {K L} hK hL := by
-    obtain ⟨R, hR⟩ := exists_bound_of_isCompact (hK.union hL)
+    obtain ⟨R, hR⟩ := exists_coordinate_bound_of_isCompact (hK.union hL)
     obtain ⟨N, hN⟩ := exists_nat_gt (2 * R / Real.pi)
     refine ((Finset.Icc (-(N : ℤ)) N).finite_toSet.image mobiusZ).subset ?_
     intro g hg
@@ -235,69 +401,6 @@ variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommG
   [NormedSpace ℝ F] {H H' : Type} [TopologicalSpace H] [TopologicalSpace H']
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'} [I.Boundaryless] [J.Boundaryless]
   {M N : Type} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
-
-omit [I.Boundaryless] [J.Boundaryless] in
-theorem isCriticalPointAt_comp_localDiffeomorph_iff {φ : M → N} {f : N → ℝ} {x : M}
-    (hφ : IsLocalDiffeomorphAt I J ∞ φ x) (hf : MDifferentiableAt J 𝓘(ℝ, ℝ) f (φ x)) :
-    IsCriticalPointAt I (f ∘ φ) x ↔ IsCriticalPointAt J f (φ x) := by
-  unfold IsCriticalPointAt
-  rw [mfderiv_comp x hf (hφ.mdifferentiableAt (by simp))]
-  set L := hφ.mfderivToContinuousLinearEquiv (by simp)
-  have hL : mfderiv I J φ x = (L : TangentSpace I x →L[ℝ] TangentSpace J (φ x)) := rfl
-  rw [hL]
-  constructor
-  · intro h
-    ext v
-    have h' := congrArg (fun T : TangentSpace I x →L[ℝ] ℝ => T (L.symm v)) h
-    have h'' : mfderiv J 𝓘(ℝ, ℝ) f (φ x) (L (L.symm v)) = 0 := h'
-    rwa [L.apply_symm_apply v] at h''
-  · intro h
-    rw [h]
-    rfl
-
-theorem chartHessianAt_comp_localDiffeomorph {φ : M → N} {f : N → ℝ} {x : M}
-    (hφ : IsLocalDiffeomorphAt I J ∞ φ x) (hf : ContMDiffAt J 𝓘(ℝ, ℝ) 2 f (φ x))
-    (hcrit : IsCriticalPointAt J f (φ x)) :
-    chartHessianAt (fun z => f (φ ((extChartAt I x).symm z))) (extChartAt I x x) =
-      (chartHessianAt (fun z => f ((extChartAt J (φ x)).symm z))
-        (extChartAt J (φ x) (φ x))).comp (mfderiv I J φ x).toLinearMap :=
-  chartHessianAt_comp_mfderiv (hφ.contMDiffAt.of_le (by norm_cast)) hf hcrit
-
-theorem isNondegenerateCriticalPointAt_comp_localDiffeomorph_iff {φ : M → N} {f : N → ℝ}
-    {x : M} (hφ : IsLocalDiffeomorphAt I J ∞ φ x) (hf : ContMDiffAt J 𝓘(ℝ, ℝ) 2 f (φ x)) :
-    IsNondegenerateCriticalPointAt I (f ∘ φ) x ↔ IsNondegenerateCriticalPointAt J f (φ x) := by
-  have hc := isCriticalPointAt_comp_localDiffeomorph_iff hφ (hf.mdifferentiableAt (by norm_num))
-  by_cases hcrit : IsCriticalPointAt J f (φ x)
-  · simp only [IsNondegenerateCriticalPointAt, hc, hcrit, true_and]
-    simp only [Function.comp_apply]
-    rw [chartHessianAt_comp_localDiffeomorph hφ hf hcrit]
-    let L : E ≃ₗ[ℝ] F := (hφ.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
-    let Q := chartHessianAt (fun y => f ((extChartAt J (φ x)).symm y))
-      (extChartAt J (φ x) (φ x))
-    change (QuadraticMap.associated (Q.comp L.toLinearMap)).SeparatingLeft ↔
-      (QuadraticMap.associated Q).SeparatingLeft
-    have hB : QuadraticMap.associated (Q.comp L.toLinearMap) =
-        (L.symm.arrowCongr (L.symm.arrowCongr (LinearEquiv.refl ℝ ℝ)))
-          (QuadraticMap.associated Q) := by
-      ext u v
-      simp [QuadraticMap.associated_apply]
-    rw [hB]
-    exact LinearMap.separatingLeft_congr_iff L.symm L.symm
-  · simp only [IsNondegenerateCriticalPointAt, hc, hcrit, false_and]
-
-theorem sigNeg_chartHessianAt_comp_localDiffeomorph {φ : M → N} {f : N → ℝ} {x : M}
-    (hφ : IsLocalDiffeomorphAt I J ∞ φ x) (hf : ContMDiffAt J 𝓘(ℝ, ℝ) 2 f (φ x))
-    (hcrit : IsCriticalPointAt J f (φ x)) :
-    _root_.sigNeg (chartHessianAt (fun z => f (φ ((extChartAt I x).symm z)))
-      (extChartAt I x x)) =
-      _root_.sigNeg (chartHessianAt (fun z => f ((extChartAt J (φ x)).symm z))
-        (extChartAt J (φ x) (φ x))) := by
-  apply QuadraticMap.Equivalent.sigNeg_eq
-  refine ⟨{ (hφ.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv with
-    map_app' := ?_ }⟩
-  intro v
-  rw [chartHessianAt_comp_localDiffeomorph hφ hf hcrit]
-  rfl
 
 end LocalTransfer
 
@@ -586,23 +689,6 @@ theorem isPreconnected_mobiusHeight_two : IsPreconnected (mobiusHeight ⁻¹' {2
   exact (isPreconnected_Icc.image _ (continuous_id.prodMk
     continuous_mobiusHigh).continuousOn).image _ continuous_mobiusProj.continuousOn
 
-theorem cos_two_mul_nonpos_iff {θ : ℝ} (hθ : θ ∈ Icc 0 Real.pi) :
-    Real.cos (2 * θ) ≤ 0 ↔ θ ∈ Icc (Real.pi / 4) (3 * Real.pi / 4) := by
-  have hπ := Real.pi_pos
-  constructor
-  · intro hc
-    by_contra hn
-    rcases not_and_or.mp hn with h | h
-    · have hpos : 0 < Real.cos (2 * θ) := Real.cos_pos_of_mem_Ioo
-        ⟨by linarith [hθ.1], by linarith [not_le.mp h]⟩
-      linarith
-    · have hpos : 0 < Real.cos (2 * θ - 2 * Real.pi) := Real.cos_pos_of_mem_Ioo
-        ⟨by linarith [not_le.mp h], by linarith [hθ.2]⟩
-      rw [Real.cos_sub_two_pi] at hpos
-      linarith
-  · rintro ⟨h1, h2⟩
-    exact Real.cos_nonpos_of_pi_div_two_le_of_le (by linarith) (by linarith)
-
 theorem mobiusHeight_preimage_zero_eq :
     mobiusHeight ⁻¹' {0} = mobiusProj ''
       ((fun θ => (θ, mobiusLow θ)) '' Icc (Real.pi / 4) (3 * Real.pi / 4) ∪
@@ -617,7 +703,7 @@ theorem mobiusHeight_preimage_zero_eq :
     rw [mem_preimage, ← mobiusProj_smul (mobiusZ n), mobiusHeight_mk, mobiusHeightLift,
       mem_singleton_iff] at hx
     have hc : Real.cos (2 * m₁.1) ≤ 0 := by nlinarith [sq_nonneg m₁.2]
-    have hθ := (cos_two_mul_nonpos_iff ⟨hn.1, hn.2.le⟩).mp hc
+    have hθ := (DifferentialGeometry.Analysis.cos_two_mul_nonpos_iff ⟨hn.1, hn.2.le⟩).mp hc
     have hlow : mobiusLow m₁.1 = |m₁.2| := by
       unfold mobiusLow
       rw [max_eq_right (by linarith), show -Real.cos (2 * m₁.1) = m₁.2 ^ 2 by linarith,
@@ -638,7 +724,7 @@ theorem mobiusHeight_preimage_zero_eq :
     rw [mem_preimage, mobiusHeight_mk, mobiusHeightLift, mem_singleton_iff]
     have key (θ : ℝ) (hθ : θ ∈ Icc (Real.pi / 4) (3 * Real.pi / 4)) :
         mobiusLow θ ^ 2 + Real.cos (2 * θ) = 0 := by
-      have hc := (cos_two_mul_nonpos_iff ⟨by linarith [hθ.1], by linarith [hθ.2]⟩).mpr hθ
+      have hc := (DifferentialGeometry.Analysis.cos_two_mul_nonpos_iff ⟨by linarith [hθ.1], by linarith [hθ.2]⟩).mpr hθ
       unfold mobiusLow
       rw [Real.sq_sqrt (le_max_left _ _), max_eq_right (by linarith)]
       ring
@@ -670,8 +756,8 @@ end MobiusTopology
 
 section NonOrientable
 
-open Bundle Module
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open _root_.Bundle _root_.Module
+open DifferentialGeometry.Topology.Manifold.Orientation
 
 def mobiusLoop (t : ℝ) : ℝ × ℝ := (t, Real.sqrt 2 * Real.sin t)
 
@@ -688,41 +774,11 @@ theorem mobiusLoop_pi : mobiusLoop Real.pi = mobiusZ 1 • mobiusLoop 0 := by
   rw [mobiusZ_smul]
   simp [mobiusLoop]
 
-theorem basis_orientation_ne_of_neg {V : Type*} [AddCommGroup V] [Module ℝ V]
-    (b₀ b₁ : Basis (Fin 2) ℝ V) (hfirst : b₁ 0 = b₀ 0) (hsecond : b₁ 1 = -(b₀ 1)) :
-    b₀.orientation ≠ b₁.orientation := by
-  intro horientation
-  have hdet : b₀.det b₁ = -1 := by
-    rw [Basis.det_apply, Matrix.det_fin_two]
-    simp [Basis.toMatrix_apply, hfirst, hsecond]
-  have hpos := (b₀.orientation_eq_iff_det_pos b₁).mp horientation
-  rw [hdet] at hpos
-  norm_num at hpos
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-theorem continuousAt_tangentMap_of_isLocalDiffeomorphAt {Q : ℝ × ℝ → M} {p : ℝ × ℝ}
-    (hQ : IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) I ∞ Q p) (v : ℝ × ℝ) :
-    ContinuousAt (tangentMap 𝓘(ℝ, ℝ × ℝ) I Q)
-      (TotalSpace.mk' (ℝ × ℝ) (E := TangentSpace 𝓘(ℝ, ℝ × ℝ)) p v) := by
-  obtain ⟨Φ, hp, heq⟩ := hQ
-  have hV : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞ Q Φ.source :=
-    Φ.contMDiffOn.congr fun y hy => heq hy
-  have hT := hV.continuousOn_tangentMapWithin (by norm_cast)
-    Φ.open_source.uniqueMDiffOn
-  have hopen : IsOpen (TotalSpace.proj ⁻¹' Φ.source :
-      Set (TangentBundle 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ))) :=
-    Φ.open_source.preimage (FiberBundle.continuous_proj (ℝ × ℝ) _)
-  have hmem : TotalSpace.mk' (ℝ × ℝ) (E := TangentSpace 𝓘(ℝ, ℝ × ℝ)) p v ∈
-      (TotalSpace.proj ⁻¹' Φ.source : Set (TangentBundle 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ))) := hp
-  refine ((hT.continuousAt (hopen.mem_nhds hmem)).congr ?_)
-  filter_upwards [hopen.mem_nhds hmem] with w hw
-  exact tangentMapWithin_eq_tangentMap (Φ.open_source.uniqueMDiffOn _ hw)
-    ((hV.contMDiffAt (Φ.open_source.mem_nhds hw)).mdifferentiableAt (by simp))
-
-theorem SurfaceOrientation.not_mobius_localDiffeomorph (o : SurfaceOrientation I M)
+theorem not_mobius_localDiffeomorph (o : SurfaceOrientation I M)
     (q : MobiusBand → M)
     (hq : ∀ x, mobiusHeight x = 1 → IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) I ∞ q x) : False := by
   let Q : ℝ × ℝ → M := q ∘ mobiusProj
@@ -748,7 +804,7 @@ theorem SurfaceOrientation.not_mobius_localDiffeomorph (o : SurfaceOrientation I
     exact ContinuousAt.comp (x := t)
       (f := fun t : ℝ => TotalSpace.mk' (ℝ × ℝ) (E := TangentSpace 𝓘(ℝ, ℝ × ℝ))
         (mobiusLoop t) (e i))
-      (continuousAt_tangentMap_of_isLocalDiffeomorphAt (hQ t) (e i)) hlift.continuousAt
+      (DifferentialGeometry.continuousAt_tangentMap_of_isLocalDiffeomorphAt (hQ t) (e i)) hlift.continuousAt
   have hloop : γ 0 = γ Real.pi := by
     change q (mobiusProj (mobiusLoop 0)) = q (mobiusProj (mobiusLoop Real.pi))
     rw [mobiusLoop_pi, mobiusProj_smul]
@@ -790,7 +846,7 @@ theorem SurfaceOrientation.not_mobius_localDiffeomorph (o : SurfaceOrientation I
         (-(ContinuousLinearMap.snd ℝ ℝ ℝ))) (e 1)) := (hB 0 1).trans (hd (e 1)).symm
     rw [h1, h2, he1, L.map_neg]
     exact (neg_neg (L (e 1))).symm
-  exact basis_orientation_ne_of_neg (B 0) (B Real.pi) hfirst hsecond horientation
+  exact DifferentialGeometry.Topology.Manifold.basis_orientation_ne_of_neg (B 0) (B Real.pi) hfirst hsecond horientation
 
 end NonOrientable
 
@@ -810,7 +866,7 @@ theorem negPantsHeight_regular_endpoints :
       mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) negPantsHeight z ≠ 0 := by
   intro z hz hcrit
   refine pantsHeight_regular_endpoints z ?_
-    ((NegDual.isCriticalPointAt_neg_iff 𝓘(ℝ, ℂ) pantsHeight z).mp hcrit)
+    ((Rearrangement.isCriticalPointAt_neg_iff 𝓘(ℝ, ℂ) pantsHeight z).mp hcrit)
   unfold negPantsHeight at hz
   rcases hz with h | h
   · exact Or.inr (by linarith)
@@ -821,28 +877,28 @@ theorem isCriticalPointAt_negPantsHeight_iff {z : ℂ} (hz : negPantsHeight z �
   have hz' : pantsHeight z ∈ Icc 0 1 := by
     unfold negPantsHeight at hz
     exact ⟨by linarith [hz.2], by linarith [hz.1]⟩
-  exact (NegDual.isCriticalPointAt_neg_iff 𝓘(ℝ, ℂ) pantsHeight z).trans
+  exact (Rearrangement.isCriticalPointAt_neg_iff 𝓘(ℝ, ℂ) pantsHeight z).trans
     (isCriticalPointAt_pantsHeight_iff hz')
 
 theorem isNondegenerateCriticalPointAt_negPantsHeight_zero :
     IsNondegenerateCriticalPointAt 𝓘(ℝ, ℂ) negPantsHeight 0 :=
-  (NegDual.isNondegenerateCriticalPointAt_neg_iff 𝓘(ℝ, ℂ) pantsHeight 0).mpr
+  (Rearrangement.isNondegenerateCriticalPointAt_neg_iff 𝓘(ℝ, ℂ) pantsHeight 0).mpr
     isNondegenerateCriticalPointAt_pantsHeight_zero
 
 theorem sigNeg_chartHessianAt_negPantsHeight_zero :
     sigNeg (chartHessianAt (fun y => negPantsHeight ((extChartAt 𝓘(ℝ, ℂ) (0 : ℂ)).symm y))
       (extChartAt 𝓘(ℝ, ℂ) (0 : ℂ) 0)) = 1 := by
   have h := sigNeg_chartHessianAt_pantsHeight_zero
-  have hs := sigPos_add_sigNeg_eq_finrank _ isNondegenerateCriticalPointAt_pantsHeight_zero.2
+  have hs := DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.sigPos_add_sigNeg_eq_finrank _ isNondegenerateCriticalPointAt_pantsHeight_zero.2
   rw [Complex.finrank_real_complex] at hs
   change sigNeg (chartHessianAt (fun y => -pantsHeight ((extChartAt 𝓘(ℝ, ℂ) (0 : ℂ)).symm y))
     (extChartAt 𝓘(ℝ, ℂ) (0 : ℂ) 0)) = 1
-  rw [NegDual.chartHessianAt_neg, sigNeg_neg]
+  rw [Rearrangement.chartHessianAt_neg, sigNeg_neg]
   omega
 
 theorem negPantsHeight_preimage_Icc :
     negPantsHeight ⁻¹' Icc (-1) 0 = pantsHeight ⁻¹' Icc 0 1 := by
-  have h := NegDual.preimage_neg_Icc (f := pantsHeight) (a := 0) (b := 1)
+  have h := Rearrangement.preimage_neg_Icc (f := pantsHeight) (a := 0) (b := 1)
   rw [neg_zero] at h
   exact h
 
@@ -874,4 +930,4 @@ theorem not_isPreconnected_negPantsHeight_zero :
 
 end NegPants
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

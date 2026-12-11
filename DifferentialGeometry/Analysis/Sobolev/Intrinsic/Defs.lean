@@ -1,24 +1,23 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Support
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-open DifferentialGeometry.Geometry.Operator
+module
 
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.Tactic.Cases
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
+public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -34,9 +33,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -44,27 +42,20 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [Module.Finite ℝ E] in
-private lemma continuous_g_inner_smooth_sections
-    (g : SmoothRiemannianMetric I M)
-    (G X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    Continuous (fun b : M => g.inner b (G b) (X b)) :=
-  TangentBundle.continuous_g_inner_of_smooth_sections (I := I) (M := M) g G X
-
-omit [Module.Finite ℝ E] in
 private lemma continuous_g_norm_sq_smooth_section
     (g : SmoothRiemannianMetric I M)
     (G : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Continuous (fun b : M => g.inner b (G b) (G b)) :=
-  continuous_g_inner_smooth_sections g G G
+  TangentBundle.continuous_g_inner_of_smooth_sections g G G
 
 omit [Module.Finite ℝ E] in
-private lemma continuous_g_norm_smooth_section
+lemma continuous_sqrt_inner_smooth_section
     (g : SmoothRiemannianMetric I M)
     (G : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Continuous (fun b : M => Real.sqrt (g.inner b (G b) (G b))) :=
   Real.continuous_sqrt.comp (continuous_g_norm_sq_smooth_section g G)
 
-private lemma exists_bound_continuous_compactSpace
+lemma exists_bound_continuous_compactSpace
     [CompactSpace M] {f : M → ℝ} (hf : Continuous f) :
     ∃ C : ℝ, ∀ x : M, |f x| ≤ C := by
   by_cases hM : Nonempty M
@@ -84,7 +75,7 @@ private lemma exists_bound_continuous_compactSpace
     intro x
     exact (hM ⟨x⟩).elim
 
-private lemma continuous_memLp_of_compactSpace
+lemma continuous_memLp_of_compactSpace
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
     (p : ℝ≥0∞)
@@ -98,7 +89,7 @@ private lemma continuous_memLp_of_compactSpace
   obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace hf
   exact MemLp.of_bound hmeas C (Filter.Eventually.of_forall (fun x => hC x))
 
-private lemma continuous_integrable_of_compactSpace
+lemma integrable_of_continuous_of_compactSpace
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : Continuous f) :
@@ -155,13 +146,13 @@ theorem integral_inner_gradFun_eq_neg_integral_mul_divergence
         ∂(riemannianVolumeMeasure I M g) := by
   have hpointwise : ∀ x : M,
       g.inner x (gradFun (I := I) g u x) (X x) =
-        tangentSectionAction (I := I) X u x := by
+        DirectionalDerivative.tangentSectionAction (I := I) X u x := by
     intro x
     have hsymm := g.symm x (gradFun (I := I) g u x) (X x)
     rw [hsymm]
     exact inner_gradFun_right (I := I) g u x (X x)
   rw [integral_congr_ae (Filter.Eventually.of_forall hpointwise)]
-  exact integral_tangentSectionAction_eq_neg_integral_smul_divergence
+  exact Integration.DivergenceTheorem.Global.integral_tangentSectionAction_eq_neg_integral_smul_divergence
     (I := I) (M := M) g hu X hX
 
 theorem hasWeakRiemannianGrad_grad_g_of_contMDiff
@@ -189,7 +180,7 @@ theorem MemW1pIntrinsic_of_contMDiff
   refine ⟨?_, gradG (I := I) g ⟨_, hu⟩, ?_, ?_⟩
   · exact continuous_memLp_of_compactSpace g p hu.continuous
   · exact hasWeakRiemannianGrad_grad_g_of_contMDiff (I := I) (M := M) g hu
-  · have hcont := continuous_g_norm_smooth_section g (gradG (I := I) g ⟨_, hu⟩)
+  · have hcont := continuous_sqrt_inner_smooth_section g (gradG (I := I) g ⟨_, hu⟩)
     exact continuous_memLp_of_compactSpace g p hcont
 
 theorem HasWeakRiemannianGrad.add
@@ -216,16 +207,16 @@ theorem HasWeakRiemannianGrad.add
   rw [integral_congr_ae (Filter.Eventually.of_forall hpt_add)]
   have h_int_G : Integrable (fun x : M => g.inner x (G x) (X x))
       (riemannianVolumeMeasure I M g) :=
-    continuous_integrable_of_compactSpace g
-      (continuous_g_inner_smooth_sections g G X)
+    integrable_of_continuous_of_compactSpace g
+      (TangentBundle.continuous_g_inner_of_smooth_sections g G X)
   have h_int_G' : Integrable (fun x : M => g.inner x (G' x) (X x))
       (riemannianVolumeMeasure I M g) :=
-    continuous_integrable_of_compactSpace g
-      (continuous_g_inner_smooth_sections g G' X)
+    integrable_of_continuous_of_compactSpace g
+      (TangentBundle.continuous_g_inner_of_smooth_sections g G' X)
   rw [integral_add h_int_G h_int_G']
   rw [h₁.pairing_eq X hX, h₂.pairing_eq X hX]
   have h_div_cont : Continuous (divergenceG (I := I) g X) :=
-    (divergence_g_contMDiff (I := I) g X).continuous
+    (Integration.DivergenceTheorem.Local.divergence_g_contMDiff (I := I) g X).continuous
   have h_int_uX : Integrable (fun x : M => u x * divergenceG (I := I) g X x)
       (riemannianVolumeMeasure I M g) := by
     have hu_one : MemLp u 1 (riemannianVolumeMeasure I M g) :=
@@ -275,7 +266,7 @@ theorem MemW1pIntrinsic.add
   obtain ⟨hv_p, G', hG'_weak, _hG'_p⟩ := hv
   refine ⟨hu_p.add hv_p, G + G', ?_, ?_⟩
   · exact HasWeakRiemannianGrad.add (I := I) (M := M) hp hG_weak hG'_weak hu_p hv_p
-  · have hcont := continuous_g_norm_smooth_section g (G + G')
+  · have hcont := continuous_sqrt_inner_smooth_section g (G + G')
     exact continuous_memLp_of_compactSpace g p hcont
 
 theorem HasWeakRiemannianGrad.zero
@@ -336,7 +327,7 @@ theorem HasWeakRiemannianGrad.const_smul
   rw [integral_const_mul c]
   rw [h.pairing_eq X hX]
   have h_div_cont : Continuous (divergenceG (I := I) g X) :=
-    (divergence_g_contMDiff (I := I) g X).continuous
+    (Integration.DivergenceTheorem.Local.divergence_g_contMDiff (I := I) g X).continuous
   have h_int_uX : Integrable (fun x : M => u x * divergenceG (I := I) g X x)
       (riemannianVolumeMeasure I M g) := by
     have hu_one : MemLp u 1 (riemannianVolumeMeasure I M g) :=
@@ -364,7 +355,7 @@ theorem MemW1pIntrinsic.const_smul
   obtain ⟨hu_p, G, hG_weak, _hG_p⟩ := hu
   refine ⟨hu_p.const_mul c, c • G, ?_, ?_⟩
   · exact HasWeakRiemannianGrad.const_smul (I := I) (M := M) hp c hG_weak hu_p
-  · have hcont := continuous_g_norm_smooth_section g (c • G)
+  · have hcont := continuous_sqrt_inner_smooth_section g (c • G)
     exact continuous_memLp_of_compactSpace g p hcont
 
 theorem HasWeakRiemannianGrad.pairing_inner_eq
@@ -394,12 +385,12 @@ theorem HasWeakRiemannianGrad.pairing_inner_diff_eq_zero
       (I := I) (M := M) g
   have h_int_G : Integrable (fun x : M => g.inner x (G x) (X x))
       (riemannianVolumeMeasure I M g) :=
-    continuous_integrable_of_compactSpace g
-      (continuous_g_inner_smooth_sections g G X)
+    integrable_of_continuous_of_compactSpace g
+      (TangentBundle.continuous_g_inner_of_smooth_sections g G X)
   have h_int_G' : Integrable (fun x : M => g.inner x (G' x) (X x))
       (riemannianVolumeMeasure I M g) :=
-    continuous_integrable_of_compactSpace g
-      (continuous_g_inner_smooth_sections g G' X)
+    integrable_of_continuous_of_compactSpace g
+      (TangentBundle.continuous_g_inner_of_smooth_sections g G' X)
   rw [integral_sub h_int_G h_int_G']
   rw [HasWeakRiemannianGrad.pairing_inner_eq h₁ h₂ X hX, sub_self]
 
@@ -412,7 +403,7 @@ def w1pNormIntrinsic
         eLpNorm (fun x : M => Real.sqrt (g.inner x (G x) (G x))) p
           (riemannianVolumeMeasure I M g)
 
-private def gradInfimum
+def gradInfimum
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (p : ℝ≥0∞) (u : M → ℝ) : ℝ≥0∞ :=
   ⨅ (G : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (_ :
@@ -628,7 +619,7 @@ private lemma gradInfimum_add_le_of_weakGrads
           Real.sqrt (g.inner x (G' x) (G' x))) p
         (riemannianVolumeMeasure I M g) := by
     refine eLpNorm_mono
-      (continuous_g_norm_smooth_section g (G + G')).aestronglyMeasurable ?_
+      (continuous_sqrt_inner_smooth_section g (G + G')).aestronglyMeasurable ?_
     intro x
     rw [Real.norm_eq_abs (Real.sqrt _)]
     rw [Real.norm_eq_abs (Real.sqrt (g.inner x (G x) (G x)) +

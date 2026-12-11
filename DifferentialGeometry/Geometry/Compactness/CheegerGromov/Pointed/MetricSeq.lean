@@ -1,16 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+module
 
-/-!
-# A sequence of metrics on one manifold, as a pointed Riemannian sequence
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 
-`pointedMetricSeq p gSeq` packages a sequence of smooth Riemannian metrics `gSeq n` on one fixed
-manifold `M`, all with the same basepoint `p`, as a `PointedRiemannianSeq` (`Pointed/Defs.lean`):
-the `n`-th object has carrier `M`, its given topology, charts and smooth structure, basepoint `p`
-and metric `gSeq n`. Every instance field is inferred from the context; no hypothesis is added.
-This is the packaging of the merged LFR50 design (§5 item 5, §6) for positive-time slices of
-Ricci flows on a fixed closed manifold.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,8 +11,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+
 
 open scoped Manifold ContDiff
 
@@ -29,8 +22,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-/-- The pointed Riemannian sequence of the metrics `gSeq n` on the fixed manifold `M`, based at
-`p`. -/
 def pointedMetricSeq (p : M) (gSeq : ℕ → SmoothRiemannianMetric I M) :
     PointedRiemannianSeq.{u, uE, uH} (I := I) where
   obj n :=
@@ -74,5 +65,5 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] in
     (f : ℕ → ℕ) : (pointedMetricSeq p gSeq).subseq f = pointedMetricSeq p (gSeq ∘ f) :=
   rfl
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

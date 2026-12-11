@@ -1,20 +1,23 @@
-import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+module
 
+public import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
+
 
 noncomputable section
 
 open Matrix
-open scoped Matrix Manifold ContDiff Topology Matrix.Norms.Operator
+open scoped Matrix Manifold ContDiff Matrix.Norms.Operator
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -37,13 +40,13 @@ def curveCurvGram (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
   Matrix.of fun i j =>
     g.inner (γ t)
       ((DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
-        (V i t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t))
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
+        (V i t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t))
       (V j t)
 
 def curveShape (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (V : ι → ∀ t, TangentSpace I (γ t)) (t : ℝ) : Matrix ι ι ℝ :=
-  (curveGram (I := I) g γ V t)⁻¹ * curveMixedGram (I := I) g γ V t
+  (Gram.curveGram (I := I) g γ V t)⁻¹ * Gram.curveMixedGram (I := I) g γ V t
 
 def curveMean (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (V : ι → ∀ t, TangentSpace I (γ t)) (t : ℝ) : ℝ :=
@@ -56,10 +59,10 @@ theorem mixedDeriv_eq
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (V : ι → ∀ t, TangentSpace I (γ t)) (t : ℝ)
     (hJ : ∀ i, IsJacobiAt (I := I) g γ (V i) t) :
-    curveMixedDeriv (I := I) g γ V t =
+    Gram.curveMixedDeriv (I := I) g γ V t =
       -curveCurvGram (I := I) g γ V t + curveDerivGram (I := I) g γ V t := by
   ext i j
-  rw [curveMixedDeriv, curveCurvGram, curveDerivGram]
+  rw [Gram.curveMixedDeriv, curveCurvGram, curveDerivGram]
   simp only [Matrix.of_apply, Matrix.neg_apply, Matrix.add_apply]
   rw [jacobi_d2_eq (I := I) g γ (V i) (hJ i)]
   simp only [map_neg]
@@ -74,12 +77,12 @@ theorem mixed_eq_gram_mul
     (hDV : ∀ i, covDerivAlong (I := I) g γ (V i) t =
       ∑ k, a i k • V k t)
     (hW : ∀ i j, jacobiWronskian g γ (V i) (V j) t = 0) :
-    curveMixedGram (I := I) g γ V t =
-      curveGram (I := I) g γ V t * aᵀ := by
+    Gram.curveMixedGram (I := I) g γ V t =
+      Gram.curveGram (I := I) g γ V t * aᵀ := by
   classical
   ext i j
   have hw := sub_eq_zero.mp (hW i j)
-  simp only [curveMixedGram, curveGram, Matrix.of_apply,
+  simp only [Gram.curveMixedGram, Gram.curveGram, Matrix.of_apply,
     Matrix.mul_apply, Matrix.transpose_apply]
   rw [hw, hDV j, map_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
@@ -97,7 +100,7 @@ theorem shape_eq_coeff
     (hLI : LinearIndependent ℝ fun i => V i t)
     (hW : ∀ i j, jacobiWronskian g γ (V i) (V j) t = 0) :
     curveShape (I := I) g γ V t = aᵀ := by
-  have hdet : IsUnit (curveGram (I := I) g γ V t).det :=
+  have hdet : IsUnit (Gram.curveGram (I := I) g γ V t).det :=
     isUnit_iff_ne_zero.mpr (ne_of_gt (curveGram_det_pos (I := I) g γ V t hLI))
   rw [curveShape, mixed_eq_gram_mul (I := I) g γ V t a hDV hW]
   exact Matrix.nonsing_inv_mul_cancel_left _ _ hdet
@@ -113,15 +116,15 @@ theorem derivGram_eq_proj
     (hLI : LinearIndependent ℝ fun i => V i t)
     (hW : ∀ i j, jacobiWronskian g γ (V i) (V j) t = 0) :
     curveDerivGram (I := I) g γ V t =
-      curveMixedGram (I := I) g γ V t *
-        (curveGram (I := I) g γ V t)⁻¹ *
-          curveMixedGram (I := I) g γ V t := by
+      Gram.curveMixedGram (I := I) g γ V t *
+        (Gram.curveGram (I := I) g γ V t)⁻¹ *
+          Gram.curveMixedGram (I := I) g γ V t := by
   classical
-  let G := curveGram (I := I) g γ V t
-  let Mx := curveMixedGram (I := I) g γ V t
+  let G := Gram.curveGram (I := I) g γ V t
+  let Mx := Gram.curveMixedGram (I := I) g γ V t
   have hD : curveDerivGram (I := I) g γ V t = Mx * aᵀ := by
     ext i j
-    simp only [curveDerivGram, Mx, curveMixedGram, Matrix.of_apply,
+    simp only [curveDerivGram, Mx, Gram.curveMixedGram, Matrix.of_apply,
       Matrix.mul_apply, Matrix.transpose_apply]
     rw [hDV j, map_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
@@ -233,43 +236,43 @@ theorem hasDerivAt_mean
     (hW : ∀ i j, jacobiWronskian g γ (V i) (V j) t = 0)
     (hJ : ∀ i, IsJacobiAt (I := I) g γ (V i) t)
     (hproj : curveDerivGram (I := I) g γ V t =
-      curveMixedGram (I := I) g γ V t *
-        (curveGram (I := I) g γ V t)⁻¹ *
-          curveMixedGram (I := I) g γ V t) :
+      Gram.curveMixedGram (I := I) g γ V t *
+        (Gram.curveGram (I := I) g γ V t)⁻¹ *
+          Gram.curveMixedGram (I := I) g γ V t) :
     HasDerivAt (curveMean (I := I) g γ V)
-      (-trace ((curveGram (I := I) g γ V t)⁻¹ *
+      (-trace ((Gram.curveGram (I := I) g γ V t)⁻¹ *
           curveCurvGram (I := I) g γ V t) -
         trace ((curveShape (I := I) g γ V t) ^ 2)) t := by
   have hGram :
-      HasDerivAt (fun s => curveGram (I := I) g γ V s)
-        ((2 : ℝ) • curveMixedGram (I := I) g γ V t) t := by
+      HasDerivAt (fun s => Gram.curveGram (I := I) g γ V s)
+        ((2 : ℝ) • Gram.curveMixedGram (I := I) g γ V t) t := by
     refine (DifferentialGeometry.Analysis.hasDerivAt_matrix _ _ t fun i j =>
       hasDerivAt_gram (I := I) hn g γ V t hγ hVdiff i j).congr_deriv ?_
     exact gramDeriv_eq_two (I := I) g γ V t hW
   have hMixed :
-      HasDerivAt (fun s => curveMixedGram (I := I) g γ V s)
+      HasDerivAt (fun s => Gram.curveMixedGram (I := I) g γ V s)
         (-curveCurvGram (I := I) g γ V t +
-          curveMixedGram (I := I) g γ V t *
-            (curveGram (I := I) g γ V t)⁻¹ *
-              curveMixedGram (I := I) g γ V t) t := by
+          Gram.curveMixedGram (I := I) g γ V t *
+            (Gram.curveGram (I := I) g γ V t)⁻¹ *
+              Gram.curveMixedGram (I := I) g γ V t) t := by
     refine (DifferentialGeometry.Analysis.hasDerivAt_matrix _ _ t fun i j =>
       hasDerivAt_mixed (I := I) hn g γ V t hγ hVdiff hDVdiff i j).congr_deriv ?_
     rw [mixedDeriv_eq (I := I) g γ V t hJ, hproj]
-  have hunit : IsUnit (curveGram (I := I) g γ V t) := by
+  have hunit : IsUnit (Gram.curveGram (I := I) g γ V t) := by
     rw [Matrix.isUnit_iff_isUnit_det]
     exact isUnit_iff_ne_zero.mpr
       (ne_of_gt (curveGram_det_pos (I := I) g γ V t hLI))
   have hric := DifferentialGeometry.Analysis.hasDerivAt_riccati
-    (fun s => curveGram (I := I) g γ V s)
-    (fun s => curveMixedGram (I := I) g γ V s)
+    (fun s => Gram.curveGram (I := I) g γ V s)
+    (fun s => Gram.curveMixedGram (I := I) g γ V s)
     (-curveCurvGram (I := I) g γ V t) t hGram hMixed hunit
   change HasDerivAt
-    (fun s => ((curveGram (I := I) g γ V s)⁻¹ *
-      curveMixedGram (I := I) g γ V s).trace)
-    (-((curveGram (I := I) g γ V t)⁻¹ *
+    (fun s => ((Gram.curveGram (I := I) g γ V s)⁻¹ *
+      Gram.curveMixedGram (I := I) g γ V s).trace)
+    (-((Gram.curveGram (I := I) g γ V t)⁻¹ *
         curveCurvGram (I := I) g γ V t).trace -
-      (((curveGram (I := I) g γ V t)⁻¹ *
-        curveMixedGram (I := I) g γ V t) ^ 2).trace) t
+      (((Gram.curveGram (I := I) g γ V t)⁻¹ *
+        Gram.curveMixedGram (I := I) g γ V t) ^ 2).trace) t
   exact hric.congr_deriv (by rw [Matrix.mul_neg, Matrix.trace_neg])
 
 omit [NeZero (Module.finrank ℝ E)]
@@ -295,7 +298,7 @@ theorem hasDerivAt_mean_perp
     (hW : ∀ i j, jacobiWronskian g γ (V i) (V j) t = 0)
     (hJ : ∀ i, IsJacobiAt (I := I) g γ (V i) t) :
     HasDerivAt (curveMean (I := I) g γ V)
-      (-trace ((curveGram (I := I) g γ V t)⁻¹ *
+      (-trace ((Gram.curveGram (I := I) g γ V t)⁻¹ *
           curveCurvGram (I := I) g γ V t) -
         trace ((curveShape (I := I) g γ V t) ^ 2)) t := by
   obtain ⟨a, hDV⟩ := exists_deriv_coeff (I := I) g γ V t u hcard hu
@@ -303,9 +306,9 @@ theorem hasDerivAt_mean_perp
   have hproj := derivGram_eq_proj (I := I) g γ V t a hDV hLI hW
   exact hasDerivAt_mean (I := I) hn g γ V t hγ hVdiff hDVdiff hLI hW hJ hproj
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
 end

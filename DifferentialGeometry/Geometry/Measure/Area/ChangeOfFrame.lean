@@ -1,13 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
-import DifferentialGeometry.Tensor.LinearAlgebra.ComplexDeterminant
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -32,13 +28,12 @@ theorem twoJacobian_changeOfFrame (v w : V) (a b c d : ℝ) :
       ring
     _ = _ := by rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem tangentTwoJacobian_changeOfFrame (g : SmoothRiemannianMetric I M) {x : M}
     (v w : TangentSpace I x) (a b c d : ℝ) :
     tangentTwoJacobian g (a • v + b • w) (c • v + d • w) =
@@ -55,11 +50,10 @@ theorem tangentTwoJacobian_comp_complex (g : SmoothRiemannianMetric I M) {x : M}
     congr 1
     simp [Complex.real_smul, Complex.re_add_im]
   rw [hv (A 1), hv (A Complex.I), tangentTwoJacobian_changeOfFrame,
-    complex_linearMap_det]
+    DifferentialGeometry.Analysis.LinearAlgebra.complex_linearMap_det]
   simp only [ContinuousLinearMap.coe_coe, mul_comm]
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem riemannianAreaDensity_precomp (g : SmoothRiemannianMetric I M)
     {u : ℂ → M} {φ : ℂ → ℂ} {z : ℂ}

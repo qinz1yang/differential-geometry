@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
-import DifferentialGeometry.Analysis.Sobolev.Interval.TraceCompactness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Interval.TraceCompactness
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
+
+public section
 
 section
 

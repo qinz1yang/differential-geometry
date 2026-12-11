@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 open Set Function Manifold Bundle
 open scoped ContDiff
@@ -35,11 +39,9 @@ def tangentCoordinateIcc (z : Icc a b) : TangentSpace (𝓡∂ 1) z ≃L[ℝ] �
   have hi : Injective L := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).mpr hs
   exact (LinearEquiv.ofBijective L.toLinearMap ⟨hi, hs⟩).toContinuousLinearEquiv
 
-
 theorem tangentCoordinateIcc_apply (z : Icc a b) (v : TangentSpace (𝓡∂ 1) z) :
     tangentCoordinateIcc z v = (NormedSpace.fromTangentSpace (z : ℝ))
       (mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (Subtype.val : Icc a b → ℝ) z v) := rfl
-
 
 theorem tangentCoordinateIcc_one (z : Icc a b) : tangentCoordinateIcc z 1 = 1 := by
   rw [tangentCoordinateIcc_apply, mfderiv_subtypeVal_Icc_one]
@@ -50,7 +52,6 @@ theorem tangentCoordinateIcc_symm_apply (z : Icc a b) (r : ℝ) :
   apply (tangentCoordinateIcc z).injective
   rw [ContinuousLinearEquiv.apply_symm_apply, map_smul, tangentCoordinateIcc_one]
   simp
-
 
 theorem contMDiff_tangentCoordinateIcc :
     ContMDiff (𝓡∂ 1).tangent 𝓘(ℝ, ℝ) ∞

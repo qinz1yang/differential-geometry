@@ -1,13 +1,16 @@
-import DifferentialGeometry.Geometry.Comparison.BallCapture
-import Mathlib.Analysis.Normed.Module.Connected
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Geometry.Comparison.BallCapture
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison
 
-open Bundle Filter Manifold MeasureTheory Set
-open DifferentialGeometry.Geometry.Riemannian
-open scoped Topology Manifold ContDiff ENNReal
+open _root_.Bundle Filter _root_.Manifold MeasureTheory Set
+open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
 
 section Maps
 
@@ -18,8 +21,8 @@ variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem metricPathELength_map_le (h : SmoothRiemannianMetric J N)
     (g : SmoothRiemannianMetric I M) (F : N → M)
     {gamma : ℝ → N} {a b L : ℝ} (hL : 0 ≤ L)
@@ -47,8 +50,8 @@ theorem metricPathELength_map_le (h : SmoothRiemannianMetric J N)
       Real.sqrt_le_sqrt (hupper s hs _)
     _ = _ := by rw [Real.sqrt_mul (sq_nonneg L), Real.sqrt_sq hL]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem metricPathELength_map_ge (h : SmoothRiemannianMetric J N)
     (g : SmoothRiemannianMetric I M) (F : N → M)
     {gamma : ℝ → N} {a b L : ℝ} (hL : 0 ≤ L)
@@ -88,29 +91,13 @@ variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem edistOf_triangle (g : SmoothRiemannianMetric I M) (x y z : M) :
-    riemannianEDistOf (I := I) g x z ≤
-      riemannianEDistOf (I := I) g x y + riemannianEDistOf (I := I) g y z := by
-  let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_triangle
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem edistOf_comm (g : SmoothRiemannianMetric I M) (x y : M) :
-    riemannianEDistOf (I := I) g x y = riemannianEDistOf (I := I) g y x := by
-  let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem metricPathELength_congr_curve (g : SmoothRiemannianMetric I M)
     {gamma gamma' : ℝ → M} {a b : ℝ} (heq : EqOn gamma gamma' (Icc a b)) :
     metricPathELength (I := I) g gamma a b = metricPathELength (I := I) g gamma' a b := by
   let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.pathELength_congr heq
-
 
 private theorem edistOf_le_of_mem_closedBall (h : SmoothRiemannianMetric J N) (p : N)
     {rho : ℝ} (hrho : 0 ≤ rho) {a b : N}
@@ -120,14 +107,14 @@ private theorem edistOf_le_of_mem_closedBall (h : SmoothRiemannianMetric J N) (p
   have hb' : riemannianEDistOf (I := J) h p b ≤ ENNReal.ofReal rho := hb
   calc riemannianEDistOf (I := J) h a b
       ≤ riemannianEDistOf (I := J) h a p + riemannianEDistOf (I := J) h p b :=
-        edistOf_triangle h a p b
+        riemannianEDistOf_triangle h a p b
     _ = riemannianEDistOf (I := J) h p a + riemannianEDistOf (I := J) h p b := by
-        rw [edistOf_comm h a p]
+        rw [riemannianEDistOf_comm h a p]
     _ ≤ ENNReal.ofReal rho + ENNReal.ofReal rho := add_le_add ha' hb'
     _ = ENNReal.ofReal (rho + rho) := (ENNReal.ofReal_add hrho hrho).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem crossModel_edist_le_of_metric_upper
     (h : SmoothRiemannianMetric J N) (g : SmoothRiemannianMetric I M)
     (F : PartialDiffeomorph J I N M ∞) (p : N) {R L rho : ℝ}
@@ -157,7 +144,7 @@ theorem crossModel_edist_le_of_metric_upper
       change riemannianEDistOf (I := J) h p (gamma s) ≤ ENNReal.ofReal R
       calc riemannianEDistOf (I := J) h p (gamma s)
           ≤ riemannianEDistOf (I := J) h p a + riemannianEDistOf (I := J) h a (gamma s) :=
-            edistOf_triangle h p a (gamma s)
+            riemannianEDistOf_triangle h p a (gamma s)
         _ ≤ ENNReal.ofReal rho + ENNReal.ofReal r := add_le_add ha' h1
         _ = ENNReal.ofReal (rho + r) := (ENNReal.ofReal_add hrho hr0.le).symm
         _ ≤ ENNReal.ofReal R := ENNReal.ofReal_le_ofReal hrR
@@ -205,8 +192,8 @@ theorem crossModel_edist_le_of_metric_upper
       ≤ ENNReal.ofReal ((eta : ℝ)) := ENNReal.ofReal_le_ofReal hmul
     _ = (eta : ℝ≥0∞) := ENNReal.ofReal_coe_nnreal
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem crossModel_edist_ge_of_metric_equiv [FiniteDimensional ℝ E'] [T2Space M] [T2Space N]
     (h : SmoothRiemannianMetric J N) (g : SmoothRiemannianMetric I M)
     (F : PartialDiffeomorph J I N M ∞) (p : N) {R eps rho : ℝ}
@@ -280,7 +267,7 @@ theorem crossModel_edist_ge_of_metric_equiv [FiniteDimensional ℝ E'] [T2Space 
   have hcapture : riemannianBallOf (I := I) g (F p) (Real.sqrt (1 - eps) * R) ⊆
       (F : N → M) '' riemannianClosedBallOf h p R := by
     have hmain :=
-      _root_.DifferentialGeometry.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower h g F p hR hLinv hcpt hsource hlow
+      _root_.DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower h g F p hR hLinv hcpt hsource hlow
     have hrad : R / (Real.sqrt (1 - eps))⁻¹ = Real.sqrt (1 - eps) * R := by
       rw [div_eq_mul_inv, inv_inv]; ring
     rwa [hrad] at hmain
@@ -305,7 +292,7 @@ theorem crossModel_edist_ge_of_metric_equiv [FiniteDimensional ℝ E'] [T2Space 
       calc riemannianEDistOf (I := I) g (F p) (gamma s)
           ≤ riemannianEDistOf (I := I) g (F p) (F a) +
               riemannianEDistOf (I := I) g (F a) (gamma s) :=
-            edistOf_triangle g (F p) (F a) (gamma s)
+            riemannianEDistOf_triangle g (F p) (F a) (gamma s)
         _ ≤ ENNReal.ofReal (Real.sqrt (1 + eps) * rho) + ENNReal.ofReal r :=
             add_le_add hpa h1
         _ = ENNReal.ofReal (Real.sqrt (1 + eps) * rho + r) :=
@@ -386,8 +373,8 @@ theorem crossModel_edist_ge_of_metric_equiv [FiniteDimensional ℝ E'] [T2Space 
       ≤ ENNReal.ofReal ((eta : ℝ)) := ENNReal.ofReal_le_ofReal (min_le_right _ _)
     _ = (eta : ℝ≥0∞) := ENNReal.ofReal_coe_nnreal
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem crossModel_edist_transfer [FiniteDimensional ℝ E'] [T2Space M] [T2Space N]
     (h : SmoothRiemannianMetric J N) (g : SmoothRiemannianMetric I M)
     (F : PartialDiffeomorph J I N M ∞) (p : N) {R eps rho : ℝ}
@@ -427,8 +414,8 @@ theorem crossModel_edist_transfer [FiniteDimensional ℝ E'] [T2Space M] [T2Spac
       hequiv hroom ha hb,
     crossModel_edist_le_of_metric_upper h g F p hLp hrho h3rho hsource hupper ha hb⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem crossModel_toReal_transfer [FiniteDimensional ℝ E'] [T2Space M] [T2Space N]
     (h : SmoothRiemannianMetric J N) (g : SmoothRiemannianMetric I M)
     (F : PartialDiffeomorph J I N M ∞) (p : N) {R eps rho : ℝ}
@@ -463,4 +450,4 @@ theorem crossModel_toReal_transfer [FiniteDimensional ℝ E'] [T2Space M] [T2Spa
 
 end CrossModel
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison

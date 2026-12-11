@@ -1,20 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOrthogonalShift
+module
 
-/-!
-# General-dimension S-SHAVE, A1: the orthogonal boundary shift from a transverse shift
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOrthogonalShift
 
-Lane CMS3-SHAVE (frozen interface A1 of `build-logs/scratch/D-CMS3/FiniteSoulThreeInterfaces.lean`).
-For a complete metric `g` of class `C^{r+1}` (`2 ≤ r`, `hnorm`) in ANY dimension, a closed totally
-convex set `C` and `x ∈ int C`: if every unit geodesic near any point carries unit normal fields whose
-shifted curves `t ↦ exp_{γ t}(h ξ t)` are `1`-Lipschitz (`hshift`, exactly the output shape of CMS-J's
-`exists_transverse_shift_lipschitz_dim_two` and of the general S3-SHIFT), then the conclusion of CMS-B's
-`exists_orthogonal_boundary_shift_dim_two` holds (`exists_orthogonal_boundary_shift_of_transverseShift`).
-
-The proof is CMS-B's B3 argument (`ShaveOrthogonalShift.lean`) with the 2D supplier replaced by
-`hshift`: the shifted curve starts in `int C`, ends outside `int C` by the supporting half space at the
-foot point (`IsTotallyConvexFinite.expMap_notMem_interior_of_foot`), and its first exit time
-(`exists_mem_frontier_of_lipschitz`) gives a point of `∂C` within `d(y, ∂C)` of the shifted point.
--/
+public section
 
 set_option autoImplicit false
 
@@ -23,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -31,13 +19,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- **A1. Orthogonal boundary shift from a transverse shift** (dimension-free; `2 ≤ r`). The
-conclusion is the conclusion of CMS-B's `exists_orthogonal_boundary_shift_dim_two`. -/
 theorem exists_orthogonal_boundary_shift_of_transverseShift [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -130,6 +116,27 @@ theorem exists_orthogonal_boundary_shift_of_transverseShift [NeZero (Module.finr
     _ = t₀ := by rw [zero_sub, abs_neg, abs_of_nonneg ht₀.1]
     _ ≤ l := ht₀.2
 
-end DifferentialGeometry.Geometry.FiniteSoul
+theorem exists_orthogonal_boundary_shift_at_of_shift [NeZero (Module.finrank ℝ E)]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hshift : ∀ (x : M) (L : ℝ), ∃ ρ > 0, ∀ p : TangentBundle I M, dist x p.proj < ρ →
+      g.inner p.proj p.snd p.snd = 1 → ∀ w : E, g.inner p.proj w w = 1 → g.inner p.proj w p.snd = 0 →
+        ∃ ξ : ℝ → E, ξ 0 = w ∧
+          (∀ t ∈ Icc 0 L, g.inner (g.geodesicFlow p t).proj (ξ t) (ξ t) = 1 ∧
+            g.inner (g.geodesicFlow p t).proj (ξ t) (g.geodesicFlow p t).snd = 0) ∧
+          ∀ h ∈ Ico 0 ρ, ∀ t₁ ∈ Icc 0 L, ∀ t₂ ∈ Icc 0 L,
+            dist (g.expMap (⟨(g.geodesicFlow p t₁).proj, h • ξ t₁⟩ : TangentBundle I M))
+              (g.expMap (⟨(g.geodesicFlow p t₂).proj, h • ξ t₂⟩ : TangentBundle I M)) ≤ |t₁ - t₂|)
+    {C : Set M} (hC : IsTotallyConvexFinite g C) (hCcl : IsClosed C) {x : M} (hx : x ∈ interior C) :
+    ∃ ρ > (0 : ℝ), ∀ u w : E, g.inner x u u = 1 → g.inner x w w = 1 → g.inner x u w = 0 →
+      g.expMap (⟨x, infDist x (frontier C) • u⟩ : TangentBundle I M) ∈ frontier C →
+      ∀ h ∈ Ico 0 ρ, infDist (g.expMap (⟨x, h • w⟩ : TangentBundle I M)) (frontier C) ≤
+        infDist x (frontier C) := by
+  obtain ⟨ρ, hρ, hsh⟩ :=
+    exists_orthogonal_boundary_shift_of_transverseShift g hr hnorm hshift hC hCcl hx
+  exact ⟨ρ, hρ, hsh x (by rw [dist_self]; exact hρ)⟩
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end

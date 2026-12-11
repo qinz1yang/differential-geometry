@@ -1,25 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsProducer
-import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
+module
 
-/-!
-# LFR07's residual bound for the circle charts (TCP01's `|η_i| ≤ 8 ⊂ D_i`)
+public import DifferentialGeometry.Geometry.Collapse.CircleChartExistence
+public import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
+public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 
-Blueprint 207A, LFR07 (`cor:collapse-rank-two-circle-packet`, A:25322: "The actual residual
-coordinate there has distance less than one from `y₀`", value error `< 1/10`) and 207B, TCP01
-(`lem:fibration-first-comparison-list`, B:5250: "Every original point `|η_i| ≤ 8` lies in `D_i`",
-proof B:5300: `d(p_i, q)/R_i < √((8 + 1/10)² + 1) + 1/10 < 10`).
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-`CircleChart` records LC83's two enclosures (`|η| < 100 ⇒ B(q, 102)`, `η = 0 ⇒ B(q, 2)`) but not
-the residual bound itself. Here:
-* `circlePacket_residual_enclosure`: the third enclosure `|η| ≤ 8 ⇒ B(q, 10)` from the same data as
-  `circlePacket_enclosures` (a `β`-approximation `F` by `ℝ² × Y` with `β ≤ 1/200`, residual
-  coordinate within `1` of `a` on `B(q, 200)`, `η` within `1/10` of `F₁`), through the TCP01 kernel
-  `dist_lt_ten_of_circle_coordinate`;
-* `exists_circleChart_with_tests_residual_at_scale_LC87`: the per-centre circle producer
-  `exists_circleChart_with_tests_at_scale_LC87` with the residual enclosure of the produced chart
-  added (thresholds folded with the residual threshold `exists_simultaneous_circle_residual_threshold`
-  of the SAME two-dimensional model data, and `β ≤ 1/200`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -28,10 +15,9 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
 open DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -40,41 +26,20 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
-/-- **LFR07's residual enclosure.** Under the hypotheses of `circlePacket_enclosures`, every point of
-`B(q, 200)` with `|η| ≤ 8` lies in `B(q, 10)`. -/
-theorem circlePacket_residual_enclosure {M Y : Type*} [MetricSpace M] [MetricSpace Y] {q : M}
+theorem circleChart_residual_enclosure {M Y : Type*} [MetricSpace M] [MetricSpace Y] {q : M}
     {a : Y} {β : ℝ} (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β) (hβ : β ≤ 1 / 200)
     (hres : ∀ x ∈ ball q 200, dist (F.toFun x).snd a < 1) {η : M → ℝ²}
     (hclose : ∀ x ∈ ball q 200, ‖η x - (F.toFun x).fst‖ < 1 / 10) :
     ∀ x ∈ ball q 200, ‖η x‖ ≤ 8 → x ∈ ball q 10 := by
   intro x hx h8
-  have hβpos := F.error_pos
-  have h200 : (200 : ℝ) ≤ β⁻¹ := by
-    rw [le_inv_comm₀ (by norm_num) hβpos]
-    linarith
-  have hxβ : x ∈ ball q β⁻¹ := ball_subset_ball h200 hx
-  have hq : q ∈ ball q β⁻¹ := mem_ball_self (inv_pos.mpr hβpos)
-  have hdist := F.distortion x hxβ q hq
-  have hp : (F.toFun q).fst = 0 := by
-    rw [F.basepoint]
-    rfl
-  have hsnd : (F.toFun q).snd = a := by
-    rw [F.basepoint]
-    rfl
-  refine mem_ball.mpr (dist_lt_ten_of_circle_coordinate F.toFun η hp ?_ ?_ (hclose x hx) h8)
-  · exact hdist.trans_lt (by linarith)
-  · rw [hsnd]
-    exact (hres x hx).le
+  exact DifferentialGeometry.Geometry.Metric.dist_lt_ten_of_approx_product F.toFun η F.error_pos hβ F.basepoint
+    (fun y hy => F.distortion y hy q (mem_ball_self (inv_pos.mpr F.error_pos))) hres hclose
+    x hx h8
 
-/-- **The per-centre circle producer with LFR07's residual enclosure.** The statement of
-`exists_circleChart_with_tests_at_scale_LC87` with, in addition, the residual enclosure of the
-produced chart at normalized scale: `|η| ≤ 8` on `B(j, 200)` forces `B(j, 10)`. -/
-theorem exists_circleChart_with_tests_residual_at_scale_LC87 :
+theorem exists_circleChart_with_tests_residual_at_scale :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ (X : Type u) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -82,7 +47,7 @@ theorem exists_circleChart_with_tests_residual_at_scale_LC87 :
         (j : X) (r : ℝ) (hr : 0 < r) {σ β : ℝ}, σ ≤ a₂ → β ≤ β₀ →
       (∃ (C : Type) (mC : MetricSpace C) (c : C), letI := mC
         CompleteSpace C ∧ ProperSpace C ∧ dimH (univ : Set C) ≤ 2 ∧
-        fourPointComparison 0 (univ : Set C) ∧
+        Comparison.fourPointComparison 0 (univ : Set C) ∧
         (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
@@ -91,7 +56,7 @@ theorem exists_circleChart_with_tests_residual_at_scale_LC87 :
         (F : @KleinerLottApprox X (WithLp 2 (EuclideanSpace ℝ (Fin 2) × Y))
           (mX.rescale r⁻¹ (inv_pos.mpr hr)) _ j
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), a)) β),
-      (∀ y ∈ ball j (β⁻¹ * r), SectionalBoundedBelowAt g y (-(β ^ 2 * r⁻¹ ^ 2))) →
+      (∀ y ∈ ball j (β⁻¹ * r), Comparison.SectionalBoundedBelowAt g y (-(β ^ 2 * r⁻¹ ^ 2))) →
       ∃ c : (letI := mX.rescale r⁻¹ (inv_pos.mpr hr); CircleChart 𝓘(ℝ, E3) X), ∃ ζc : X → ℝ,
         (letI := mX.rescale r⁻¹ (inv_pos.mpr hr);
           c.center = j ∧ (∀ x ∈ ball j 200, ‖c.coord x‖ ≤ 8 → ζc x = 1) ∧
@@ -109,7 +74,7 @@ theorem exists_circleChart_with_tests_residual_at_scale_LC87 :
         letI := mX.rescale r⁻¹ (inv_pos.mpr hr)
         letI := radialScaledBundle g r⁻¹ (inv_pos.mpr hr)
         letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous g r⁻¹ (inv_pos.mpr hr)
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
           radialScaledManifold (m := mX) g hmetric r⁻¹ (inv_pos.mpr hr)
         letI : CompleteSpace X := (mX.rescale_completeSpace_iff r⁻¹ (inv_pos.mpr hr)).mpr hMc
@@ -121,8 +86,10 @@ theorem exists_circleChart_with_tests_residual_at_scale_LC87 :
           intrinsicGeodesic gR hnR x w (dist x z) = z →
           ‖mvfderiv (I := 𝓘(ℝ, E3)) c.coord x w -
             (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst)‖ < γ) := by
-  obtain ⟨a₀, ha₀, -, hres⟩ := exists_simultaneous_circle_residual_threshold.{u, 0, 0}
-  obtain ⟨a₂, ha₂, hK⟩ := exists_circleChart_with_tests_at_scale_LC87.{u}
+  obtain ⟨a₀, ha₀, -, hres⟩ :=
+    exists_tested_residual_parameter_of_nonnegative_models.{u, 0, 0} (n := 2) (by norm_num) 201 1
+      zero_lt_one
+  obtain ⟨a₂, ha₂, hK⟩ := exists_circleChart_with_tests_at_scale.{u}
   refine ⟨min a₂ a₀, lt_min ha₂ ha₀, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hK⟩ := hK γ hγ hγ1
   refine ⟨min β₀ (min a₀ (1 / 200)), lt_min hβ₀ (lt_min ha₀ (by norm_num)),
@@ -138,7 +105,7 @@ theorem exists_circleChart_with_tests_residual_at_scale_LC87 :
     hres X j C cC (Metric.arbitrarily_short_curves_of_metric_segments hCseg) hCdim hCcomp Y a σ β
       (hσ.trans (min_le_right _ _)) (hβ.trans ((min_le_right _ _).trans (min_le_left _ _))) f F x
       ((mem_ball.mp hx).le.trans (by norm_num))
-  exact circlePacket_residual_enclosure F
+  exact circleChart_residual_enclosure F
     (hβ.trans ((min_le_right _ _).trans (min_le_right _ _))) hres'
     (fun x hx => (hadapt x hx).trans hγ1)
 

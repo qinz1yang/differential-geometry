@@ -1,37 +1,25 @@
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import Mathlib.LinearAlgebra.Multilinear.Basis
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Data.Fin.Tuple.Basic
+module
 
+public import Mathlib.LinearAlgebra.Multilinear.Basis
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Data.Fin.Tuple.Basic
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
+
+public section
 
 noncomputable section
 
-open Manifold Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open Manifold Set Filter Bundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.PointwiseInner
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private lemma sum_cons_collapse {n s : ℕ}
-    (F : Fin n → (Fin s → Fin n) → ℝ)
-    (G : (Fin (s + 1) → Fin n) → ℝ)
-    (hF : ∀ p i, F p i = G (Fin.cons p i)) :
-    ∑ p : Fin n, ∑ i : Fin s → Fin n, F p i =
-      ∑ I : Fin (s + 1) → Fin n, G I := by
-  rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (s + 1) => Fin n))
-        (fun pi => F pi.1 pi.2) G
-        (fun pi => by
-          change F pi.1 pi.2 = G ((Fin.consEquiv _) pi)
-          rw [hF]; rfl)]
-  rw [Fintype.sum_prod_type]
 
 theorem tensorInnerPointwise_0s_eq_sum
     (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
@@ -41,8 +29,8 @@ theorem tensorInnerPointwise_0s_eq_sum
         ∑ j : Fin s → Fin (Module.finrank ℝ E),
           (∏ a : Fin s,
               (gramMatrixAt (I := I) (M := M) g x)⁻¹ (i a) (j a)) *
-            S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i a)) *
-              T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (j a)) := by
+            S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i a)) *
+              T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (j a)) := by
   classical
   induction s with
   | zero =>
@@ -50,7 +38,7 @@ theorem tensorInnerPointwise_0s_eq_sum
       rw [Finset.sum_eq_single (fun a => Fin.elim0 a)]
       · rw [Finset.sum_eq_single (fun a => Fin.elim0 a)]
         · have hSarg :
-              (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+              (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
                   ((fun a : Fin 0 => Fin.elim0 a) a)) =
                 (fun i : Fin 0 => Fin.elim0 i) :=
             funext fun a => Fin.elim0 a
@@ -71,22 +59,33 @@ theorem tensorInnerPointwise_0s_eq_sum
         exact absurd (Finset.mem_univ _) hb
   | succ s ih =>
       set n := Module.finrank ℝ E with hn_def
+      have hsum_cons {m : ℕ} (F : Fin n → (Fin m → Fin n) → ℝ)
+          (G : (Fin (m + 1) → Fin n) → ℝ)
+          (hF : ∀ p i, F p i = G (Fin.cons p i)) :
+          ∑ p : Fin n, ∑ i : Fin m → Fin n, F p i =
+            ∑ I : Fin (m + 1) → Fin n, G I := by
+        rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (m + 1) => Fin n))
+              (fun pi => F pi.1 pi.2) G
+              (fun pi => by
+                change F pi.1 pi.2 = G ((Fin.consEquiv _) pi)
+                rw [hF]; rfl)]
+        rw [Fintype.sum_prod_type]
       rw [tensorInnerPointwise_0s_succ]
       have hstep :
           ∀ p q : Fin n,
             (gramMatrixAt (I := I) (M := M) g x)⁻¹ p q *
                 covariantTensorInnerPointwise (I := I) (M := M) s g x
-                  (S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p))
-                  (T.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) q))
+                  (S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p))
+                  (T.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) q))
               = ∑ i : Fin s → Fin n,
                   ∑ j : Fin s → Fin n,
                     (∏ a : Fin (s + 1),
                         (gramMatrixAt (I := I) (M := M) g x)⁻¹
                           ((Fin.cons p i : Fin (s + 1) → Fin n) a)
                           ((Fin.cons q j : Fin (s + 1) → Fin n) a)) *
-                      S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+                      S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
                           ((Fin.cons p i : Fin (s + 1) → Fin n) a)) *
-                        T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+                        T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
                             ((Fin.cons q j : Fin (s + 1) → Fin n) a)) := by
         intro p q
         rw [ih, Finset.mul_sum]
@@ -96,9 +95,9 @@ theorem tensorInnerPointwise_0s_eq_sum
         refine Finset.sum_congr rfl ?_
         intro j _
         have hS :
-            (S.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p))
-                (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i a))
-              = S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+            (S.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p))
+                (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i a))
+              = S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
                   ((Fin.cons p i : Fin (s + 1) → Fin n) a)) := by
           rw [ContinuousMultilinearMap.curryLeft_apply]
           congr 1
@@ -107,9 +106,9 @@ theorem tensorInnerPointwise_0s_eq_sum
           · simp
           · intro k; simp
         have hT :
-            (T.curryLeft ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) q))
-                (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (j a))
-              = T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+            (T.curryLeft ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) q))
+                (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (j a))
+              = T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
                   ((Fin.cons q j : Fin (s + 1) → Fin n) a)) := by
           rw [ContinuousMultilinearMap.curryLeft_apply]
           congr 1
@@ -140,27 +139,27 @@ theorem tensorInnerPointwise_0s_eq_sum
                     (gramMatrixAt (I := I) (M := M) g x)⁻¹
                       ((Fin.cons p i : Fin (s + 1) → Fin n) a)
                       ((Fin.cons q j : Fin (s + 1) → Fin n) a)) *
-                  S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+                  S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
                       ((Fin.cons p i : Fin (s + 1) → Fin n) a)) *
-                    T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+                    T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
                         ((Fin.cons q j : Fin (s + 1) → Fin n) a))
               = ∑ J : Fin (s + 1) → Fin n,
                   (∏ a : Fin (s + 1),
                       (gramMatrixAt (I := I) (M := M) g x)⁻¹
                         ((Fin.cons p i : Fin (s + 1) → Fin n) a) (J a)) *
-                    S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+                    S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
                         ((Fin.cons p i : Fin (s + 1) → Fin n) a)) *
-                      T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J a)) := by
+                      T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (J a)) := by
         intro p i
-        refine sum_cons_collapse
+        refine hsum_cons
           (fun q j =>
             (∏ a : Fin (s + 1),
                 (gramMatrixAt (I := I) (M := M) g x)⁻¹
                   ((Fin.cons p i : Fin (s + 1) → Fin n) a)
                   ((Fin.cons q j : Fin (s + 1) → Fin n) a)) *
-              S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+              S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
                   ((Fin.cons p i : Fin (s + 1) → Fin n) a)) *
-                T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+                T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
                     ((Fin.cons q j : Fin (s + 1) → Fin n) a)))
           _ ?_
         intro q j
@@ -174,24 +173,24 @@ theorem tensorInnerPointwise_0s_eq_sum
                 (∏ a : Fin (s + 1),
                     (gramMatrixAt (I := I) (M := M) g x)⁻¹
                       ((Fin.cons p i : Fin (s + 1) → Fin n) a) (J a)) *
-                  S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+                  S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
                       ((Fin.cons p i : Fin (s + 1) → Fin n) a)) *
-                    T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J a))
+                    T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (J a))
               = ∑ K : Fin (s + 1) → Fin n,
                   ∑ J : Fin (s + 1) → Fin n,
                     (∏ a : Fin (s + 1),
                         (gramMatrixAt (I := I) (M := M) g x)⁻¹ (K a) (J a)) *
-                      S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (K a)) *
-                        T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J a)) := by
-        refine sum_cons_collapse
+                      S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (K a)) *
+                        T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (J a)) := by
+        refine hsum_cons
           (fun p i =>
             ∑ J : Fin (s + 1) → Fin n,
               (∏ a : Fin (s + 1),
                   (gramMatrixAt (I := I) (M := M) g x)⁻¹
                     ((Fin.cons p i : Fin (s + 1) → Fin n) a) (J a)) *
-                S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+                S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
                     ((Fin.cons p i : Fin (s + 1) → Fin n) a)) *
-                  T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J a)))
+                  T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (J a)))
           _ ?_
         intro p i
         rfl
@@ -211,13 +210,13 @@ theorem tensorInnerPointwise_0s_domDomCongr
       ∀ i j : Fin s → Fin n,
         (∏ a : Fin s,
             (gramMatrixAt (I := I) (M := M) g x)⁻¹ (i a) (j a)) *
-          (S.domDomCongr σ) (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i a)) *
-            (T.domDomCongr σ) (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (j a))
+          (S.domDomCongr σ) (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i a)) *
+            (T.domDomCongr σ) (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (j a))
           = (∏ a : Fin s,
               (gramMatrixAt (I := I) (M := M) g x)⁻¹
                 ((i ∘ σ) a) ((j ∘ σ) a)) *
-            S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((i ∘ σ) a)) *
-              T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((j ∘ σ) a)) := by
+            S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) ((i ∘ σ) a)) *
+              T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) ((j ∘ σ) a)) := by
     intro i j
     have hprod :
         (∏ a : Fin s,
@@ -229,13 +228,13 @@ theorem tensorInnerPointwise_0s_domDomCongr
       exact Equiv.prod_comp σ
         (fun a => (gramMatrixAt (I := I) (M := M) g x)⁻¹ (i a) (j a))
     have hS :
-        (S.domDomCongr σ) (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i a))
-          = S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((i ∘ σ) a)) := by
+        (S.domDomCongr σ) (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i a))
+          = S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) ((i ∘ σ) a)) := by
       rw [ContinuousMultilinearMap.domDomCongr_apply]
       rfl
     have hT :
-        (T.domDomCongr σ) (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (j a))
-          = T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((j ∘ σ) a)) := by
+        (T.domDomCongr σ) (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (j a))
+          = T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) ((j ∘ σ) a)) := by
       rw [ContinuousMultilinearMap.domDomCongr_apply]
       rfl
     rw [hprod, hS, hT]
@@ -251,29 +250,29 @@ theorem tensorInnerPointwise_0s_domDomCongr
               (∏ a : Fin s,
                   (gramMatrixAt (I := I) (M := M) g x)⁻¹
                     ((i ∘ σ) a) ((j ∘ σ) a)) *
-                S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((i ∘ σ) a)) *
-                  T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((j ∘ σ) a)))
+                S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) ((i ∘ σ) a)) *
+                  T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) ((j ∘ σ) a)))
         = ∑ i : Fin s → Fin n,
             (fun i' => ∑ j : Fin s → Fin n,
                 (∏ a : Fin s,
                     (gramMatrixAt (I := I) (M := M) g x)⁻¹
                       (i' a) ((j ∘ σ) a)) *
-                  S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i' a)) *
-                    T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((j ∘ σ) a)))
+                  S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i' a)) *
+                    T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) ((j ∘ σ) a)))
               (i ∘ σ) from rfl]
   rw [hreindex
         (fun i' => ∑ j : Fin s → Fin n,
             (∏ a : Fin s,
                 (gramMatrixAt (I := I) (M := M) g x)⁻¹
                   (i' a) ((j ∘ σ) a)) *
-              S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i' a)) *
-                T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ((j ∘ σ) a)))]
+              S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i' a)) *
+                T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) ((j ∘ σ) a)))]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   exact hreindex
     (fun j => (∏ a : Fin s,
         (gramMatrixAt (I := I) (M := M) g x)⁻¹ (i a) (j a)) *
-      S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i a)) *
-        T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (j a)))
+      S (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i a)) *
+        T (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (j a)))
 
 theorem tensorInnerPointwise_0s_domDomCongr_swap
     (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ) (a b : Fin s)
@@ -303,7 +302,7 @@ theorem tensorInnerPointwise_0s_domDomCongr_finRotate
   tensorInnerPointwise_0s_domDomCongr (I := I) (M := M) g x s
     (finRotate s) S T
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.PointwiseInner
 
 end

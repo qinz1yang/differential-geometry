@@ -1,21 +1,15 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
+module
 
-/-!
-# The two shapes of a filled pants block with negative orbifold Euler characteristic
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Blocks
+public import Mathlib.Algebra.Order.Star.Rat
 
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §0).
-Seifert data with `k = 3`, at least one port, at least one filling and `orbChi < 0` are either
-the one-cone family (two ports, one cone `(p, q)`) or the two-cone family (one port, two cones
-with `(p₁, p₂) ≠ (2, 2)`); in both there is no normal filling. This is the public form of the case
-split behind `orbChi_eq_zero_iff_of_open` (`Seifert/Data.lean`), stated with the lists themselves so
-that the assembly can rewrite `d` into `oneConeData` or into an explicit two-cone datum.
--/
+public section
 
 set_option autoImplicit false
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData
 
-namespace SeifertData
+
 
 theorem filledPants_cases (d : SeifertData) (hk : d.k = 3) (hport : 0 < d.ports)
     (hχ : d.orbChi < 0) (hfill : 0 < d.fillingCount) :
@@ -54,6 +48,6 @@ theorem filledPants_cases (d : SeifertData) (hk : d.k = 3) (hport : 0 < d.ports)
   · omega
   · omega
 
-end SeifertData
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData

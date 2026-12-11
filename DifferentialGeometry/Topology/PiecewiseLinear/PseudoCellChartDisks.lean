@@ -3,12 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ComplementComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
-import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralDiskRecognition
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeOuterTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellSubdisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralDiskRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellSubdisk
+
+public section
 
 open Set Topology
 
@@ -159,7 +160,7 @@ theorem IsHandleDecompositionOfTube.subset_pseudoCell_of_isPreconnected
   have hfin : {f : Finset E3 | f ∈ K.faces ∧ f.card = 2}.Finite :=
     hd.tube.facesFinite.subset fun f hf => hf.1
   set Oth := ⋃ e' ∈ {e' : Finset E3 | e' ∈ K.faces ∧ e'.card = 2 ∧ e' ≠ e}, Ec e' with hOthdef
-  have hOthc : IsClosed Oth := (hfin.subset fun e' he' => ⟨he'.1, he'.2.1⟩).isClosed_biUnion
+  have hOthc : IsClosed Oth := (hfin.subset fun e' he' => by exact ⟨he'.1, he'.2.1⟩).isClosed_biUnion
     fun e' he' => (hd.pseudoCell e' he'.1 he'.2.1).isClosed
   have hcov : S ⊆ Ec e ∪ Oth := by
     intro y hy

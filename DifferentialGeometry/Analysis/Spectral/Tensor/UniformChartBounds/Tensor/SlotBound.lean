@@ -1,36 +1,32 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.CovNormBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.ChartTwistBound
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChartLeviCivitaParallelCLM
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
-import DifferentialGeometry.Tensor.RSTensor.Norm.Operator
-import Mathlib.Analysis.Normed.Operator.Bilinear
+module
+
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChartLeviCivitaParallelCLM
+public import DifferentialGeometry.Geometry.TensorField.Norm.Operator
+public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Analysis.Matrix.Continuity
+
+@[expose] public section
+
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter Finset DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter Finset DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -38,31 +34,17 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma section_norm_eq_toFun_norm
-    {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (S : SmoothCcTensor g r s) (b : M) :
-    ‖S.toSection b‖ = ‖S.toFun b‖ := rfl
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [CompactSpace M] in
-private lemma tsupport_chartAtlasPOU_subset_chartAt_source (α : M) :
+lemma tsupport_chartAtlasPOU_subset_chartAt_source (α : M) :
     tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
       (chartAt H α).source := by
   intro b hb
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    pouTsupport_subset_baseSet (I := I) (M := M) α hb
+    ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α hb
   rw [trivializationAt_baseSet_eq_chartAt_source (I := I)] at hb_base
   exact hb_base
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private theorem tsupport_chartAtlasPOU_subset_chartAt_source_of_isSubordinate (α : M) :
-    tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
-      (chartAt H α).source :=
-  (chartAtlasPOU_isSubordinate I M) α
 
 private noncomputable def chartModelBasisCoordSup (E : Type*) [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -71,7 +53,7 @@ private noncomputable def chartModelBasisCoordSup (E : Type*) [NormedAddCommGrou
     (by
       refine Finset.univ_nonempty_iff.mpr ?_
       exact ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne _)⟩⟩)
-    (fun i => ‖((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap‖)
+    (fun i => ‖((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap‖)
 
 private noncomputable def chartModelBasisVecSup (E : Type*) [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -80,7 +62,7 @@ private noncomputable def chartModelBasisVecSup (E : Type*) [NormedAddCommGroup 
     (by
       refine Finset.univ_nonempty_iff.mpr ?_
       exact ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne _)⟩⟩)
-    (fun k => ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖)
+    (fun k => ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖)
 
 private lemma chartModelBasisCoordSup_nonneg :
     0 ≤ chartModelBasisCoordSup E := by
@@ -90,10 +72,10 @@ private lemma chartModelBasisCoordSup_nonneg :
     refine Finset.univ_nonempty_iff.mpr ?_
     exact ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne _)⟩⟩
   obtain ⟨i₀, hi₀⟩ := hne
-  have h_nn : (0 : ℝ) ≤ ‖((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i₀).toContinuousLinearMap‖ :=
+  have h_nn : (0 : ℝ) ≤ ‖((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i₀).toContinuousLinearMap‖ :=
     norm_nonneg _
   exact h_nn.trans (Finset.le_sup'
-    (f := fun i => ‖((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap‖) hi₀)
+    (f := fun i => ‖((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap‖) hi₀)
 
 private lemma chartModelBasisVecSup_nonneg :
     0 ≤ chartModelBasisVecSup E := by
@@ -103,27 +85,27 @@ private lemma chartModelBasisVecSup_nonneg :
     refine Finset.univ_nonempty_iff.mpr ?_
     exact ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne _)⟩⟩
   obtain ⟨k₀, hk₀⟩ := hne
-  have h_nn : (0 : ℝ) ≤ ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k₀‖ := norm_nonneg _
+  have h_nn : (0 : ℝ) ≤ ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k₀‖ := norm_nonneg _
   exact h_nn.trans (Finset.le_sup'
-    (f := fun k => ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖) hk₀)
+    (f := fun k => ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖) hk₀)
 
 private lemma norm_coord_le_chartModelBasisCoordSup
     (i : Fin (Module.finrank ℝ E)) :
-    ‖((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap‖ ≤
+    ‖((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap‖ ≤
       chartModelBasisCoordSup E := by
   classical
   unfold chartModelBasisCoordSup
   exact Finset.le_sup'
-    (f := fun i => ‖((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap‖)
+    (f := fun i => ‖((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap‖)
     (Finset.mem_univ _)
 
 private lemma norm_basis_le_chartModelBasisVecSup
     (k : Fin (Module.finrank ℝ E)) :
-    ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ ≤ chartModelBasisVecSup E := by
+    ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ ≤ chartModelBasisVecSup E := by
   classical
   unfold chartModelBasisVecSup
   exact Finset.le_sup'
-    (f := fun k => ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖)
+    (f := fun k => ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖)
     (Finset.mem_univ _)
 
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -132,20 +114,20 @@ private lemma christoffelCorrection_summand_opNorm_le
     (i j k : Fin (Module.finrank ℝ E))
     (C_J : ℝ) (hCJ : ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ≤ C_J)
     (hCJ_nn : 0 ≤ C_J)
-    (C_Γ : ℝ) (hCΓ : |chartChristoffel (I := I) g α i j k (extChartAt I α b)| ≤ C_Γ)
+    (C_Γ : ℝ) (hCΓ : |ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α b)| ≤ C_Γ)
     (hCΓ_nn : 0 ≤ C_Γ) :
-    ‖(((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.comp
+    ‖(((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.comp
           (trivToE (I := I) α b)).smulRight
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j *
-            chartChristoffel (I := I) g α i j k (extChartAt I α b)) •
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)‖ ≤
+        (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j *
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α b)) •
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)‖ ≤
       chartModelBasisCoordSup E * C_J *
         (chartModelBasisCoordSup E * ‖Y‖ * C_Γ) *
         chartModelBasisVecSup E := by
   classical
-  set L_i : E →L[ℝ] ℝ := ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap
-  set L_j : E →L[ℝ] ℝ := ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap
-  set Γijk : ℝ := chartChristoffel (I := I) g α i j k (extChartAt I α b)
+  set L_i : E →L[ℝ] ℝ := ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap
+  set L_j : E →L[ℝ] ℝ := ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap
+  set Γijk : ℝ := ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α b)
   rw [ContinuousLinearMap.norm_smulRight_apply]
   have hcomp_le :
       ‖L_i.comp (trivToE (I := I) α b)‖ ≤
@@ -155,32 +137,32 @@ private lemma christoffelCorrection_summand_opNorm_le
       ‖trivToE (I := I) α b‖ = ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ := rfl
   rw [h_triv_eq_chartJ] at hcomp_le
   have h_scalar_norm :
-      ‖((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j * Γijk) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ =
-        |(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j * Γijk| * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ := by
+      ‖((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j * Γijk) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ =
+        |(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j * Γijk| * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ := by
     rw [norm_smul, Real.norm_eq_abs]
   rw [h_scalar_norm]
-  have h_repr_eq : (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j = L_j Y := rfl
-  have h_repr_bound : |(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j| ≤ ‖L_j‖ * ‖Y‖ := by
+  have h_repr_eq : (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j = L_j Y := rfl
+  have h_repr_bound : |(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j| ≤ ‖L_j‖ * ‖Y‖ := by
     rw [h_repr_eq]
     have := L_j.le_opNorm Y
     have h_abs : ‖L_j Y‖ = |L_j Y| := Real.norm_eq_abs _
     rw [h_abs] at this
     exact this
-  have h_abs_mul : |(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j * Γijk| =
-      |(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j| * |Γijk| := abs_mul _ _
+  have h_abs_mul : |(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j * Γijk| =
+      |(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j| * |Γijk| := abs_mul _ _
   have h_Lj_le : ‖L_j‖ ≤ chartModelBasisCoordSup E :=
     norm_coord_le_chartModelBasisCoordSup (E := E) j
   have h_Lj_nn : 0 ≤ ‖L_j‖ := norm_nonneg _
   have h_Y_nn : 0 ≤ ‖Y‖ := norm_nonneg _
   have h_abs_Γ_nn : 0 ≤ |Γijk| := abs_nonneg _
   have h_scalar_bound :
-      |(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j * Γijk| ≤
+      |(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j * Γijk| ≤
         chartModelBasisCoordSup E * ‖Y‖ * C_Γ := by
     rw [h_abs_mul]
-    have h1 : |(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j| * |Γijk| ≤
+    have h1 : |(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j| * |Γijk| ≤
         (‖L_j‖ * ‖Y‖) * C_Γ := by
       have hpos : 0 ≤ ‖L_j‖ * ‖Y‖ := by positivity
-      have h_mid : |(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j| * |Γijk| ≤
+      have h_mid : |(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j| * |Γijk| ≤
           (‖L_j‖ * ‖Y‖) * |Γijk| :=
         mul_le_mul_of_nonneg_right h_repr_bound h_abs_Γ_nn
       have h_end : (‖L_j‖ * ‖Y‖) * |Γijk| ≤ (‖L_j‖ * ‖Y‖) * C_Γ :=
@@ -195,9 +177,9 @@ private lemma christoffelCorrection_summand_opNorm_le
     have h_eq : (chartModelBasisCoordSup E * ‖Y‖) * C_Γ =
         chartModelBasisCoordSup E * ‖Y‖ * C_Γ := by ring
     linarith
-  have h_ek_le : ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ ≤ chartModelBasisVecSup E :=
+  have h_ek_le : ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ ≤ chartModelBasisVecSup E :=
     norm_basis_le_chartModelBasisVecSup (E := E) k
-  have h_ek_nn : 0 ≤ ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ := norm_nonneg _
+  have h_ek_nn : 0 ≤ ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ := norm_nonneg _
   have h_Li_le : ‖L_i‖ ≤ chartModelBasisCoordSup E :=
     norm_coord_le_chartModelBasisCoordSup (E := E) i
   have h_Li_nn : 0 ≤ ‖L_i‖ := norm_nonneg _
@@ -205,7 +187,7 @@ private lemma christoffelCorrection_summand_opNorm_le
   have h_coord_nn : 0 ≤ chartModelBasisCoordSup E := chartModelBasisCoordSup_nonneg
   have h_vec_nn : 0 ≤ chartModelBasisVecSup E := chartModelBasisVecSup_nonneg
   set A : ℝ := ‖L_i.comp (trivToE (I := I) α b)‖
-  set B : ℝ := |(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j * Γijk| * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖
+  set B : ℝ := |(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j * Γijk| * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖
   have hA_nn : 0 ≤ A := norm_nonneg _
   have hB_nn : 0 ≤ B := by
     refine mul_nonneg ?_ h_ek_nn
@@ -223,12 +205,12 @@ private lemma christoffelCorrection_summand_opNorm_le
   have hB_le : B ≤ (chartModelBasisCoordSup E * ‖Y‖ * C_Γ) *
       chartModelBasisVecSup E := by
     have h_first :
-        |(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j * Γijk| * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ ≤
+        |(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y j * Γijk| * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ ≤
           (chartModelBasisCoordSup E * ‖Y‖ * C_Γ) *
-            ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ :=
+            ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ :=
       mul_le_mul_of_nonneg_right h_scalar_bound h_ek_nn
     have h_second :
-        (chartModelBasisCoordSup E * ‖Y‖ * C_Γ) * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ ≤
+        (chartModelBasisCoordSup E * ‖Y‖ * C_Γ) * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ ≤
           (chartModelBasisCoordSup E * ‖Y‖ * C_Γ) *
             chartModelBasisVecSup E := by
       have h_left_nn : 0 ≤ chartModelBasisCoordSup E * ‖Y‖ * C_Γ := by positivity
@@ -255,9 +237,7 @@ private lemma christoffelCorrection_summand_opNorm_le
         chartModelBasisVecSup E := by ring
   linarith
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-private def pouTsupportSet (α : M) : Set M :=
+def pouTsupportSet (α : M) : Set M :=
   tsupport (fun x : M =>
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
 
@@ -278,7 +258,7 @@ private noncomputable def chartModelBasisVecSup' (E : Type*) [NormedAddCommGroup
     (by
       refine Finset.univ_nonempty_iff.mpr ?_
       exact ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne _)⟩⟩)
-    (fun k => ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖)
+    (fun k => ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖)
 
 private lemma chartModelBasisVecSup'_nonneg :
     0 ≤ chartModelBasisVecSup' E := by
@@ -288,17 +268,17 @@ private lemma chartModelBasisVecSup'_nonneg :
     refine Finset.univ_nonempty_iff.mpr ?_
     exact ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne _)⟩⟩
   obtain ⟨k₀, hk₀⟩ := hne
-  have h_nn : (0 : ℝ) ≤ ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k₀‖ := norm_nonneg _
+  have h_nn : (0 : ℝ) ≤ ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k₀‖ := norm_nonneg _
   exact h_nn.trans (Finset.le_sup'
-    (f := fun k => ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖) hk₀)
+    (f := fun k => ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖) hk₀)
 
 private lemma norm_basis_le_chartModelBasisVecSup'
     (k : Fin (Module.finrank ℝ E)) :
-    ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ ≤ chartModelBasisVecSup' E := by
+    ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖ ≤ chartModelBasisVecSup' E := by
   classical
   unfold chartModelBasisVecSup'
   exact Finset.le_sup'
-    (f := fun k => ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖)
+    (f := fun k => ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k‖)
     (Finset.mem_univ _)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -307,18 +287,18 @@ private lemma chartLeviCivitaParallelCLM_chartBasisVecFiber_opNorm_le_factors
     (g : SmoothRiemannianMetric I M) (α b : M)
     (j : Fin (Module.finrank ℝ E))
     (C_J C_Jinv C_χ : ℝ)
-    (hCJ : ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ≤ C_J) (_hCJ_nn : 0 ≤ C_J)
+    (hCJ : ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ≤ C_J)
     (hCJinv : ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ ≤ C_Jinv)
       (hCJinv_nn : 0 ≤ C_Jinv)
     (hCχ : ∀ Y : E, ‖christoffelCorrection (I := I) g α b Y‖ ≤ C_χ * ‖Y‖)
     (hCχ_nn : 0 ≤ C_χ) :
-    ‖chartLeviCivitaParallelCLM (I := I) g α b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)‖ ≤
-      C_Jinv * C_χ * (C_J * C_Jinv * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖) := by
+    ‖chartLeviCivitaParallelCLM (I := I) g α b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)‖ ≤
+      C_Jinv * C_χ * (C_J * C_Jinv * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖) := by
   classical
   unfold chartLeviCivitaParallelCLM
   set Y : E :=
     trivToE (I := I) α b
-      ((DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b : TangentSpace I b)) with hY_def
+      ((DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b : TangentSpace I b)) with hY_def
   have h_comp_le :
       ‖(trivFromE (I := I) α b).comp
           (christoffelCorrection (I := I) g α b Y)‖ ≤
@@ -332,67 +312,67 @@ private lemma chartLeviCivitaParallelCLM_chartBasisVecFiber_opNorm_le_factors
   have h_trivFromE_le : ‖trivFromE (I := I) α b‖ ≤ C_Jinv := by
     rw [h_trivFromE_norm]; exact hCJinv
   have h_trivFromE_nn : 0 ≤ ‖trivFromE (I := I) α b‖ := norm_nonneg _
-  have h_X_eq : (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b : TangentSpace I b) =
-      trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := rfl
+  have h_X_eq : (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b : TangentSpace I b) =
+      trivFromE (I := I) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) := rfl
   have h_Y_le : ‖Y‖ ≤ ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ *
-      (‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖) := by
+      (‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖) := by
     rw [hY_def, h_X_eq]
     have h1 :
-        ‖trivToE (I := I) α b (trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))‖ ≤
+        ‖trivToE (I := I) α b (trivFromE (I := I) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))‖ ≤
           ‖trivToE (I := I) α b‖ *
-            ‖trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)‖ :=
+            ‖trivFromE (I := I) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)‖ :=
       (trivToE (I := I) α b).le_opNorm _
     have h2 :
-        ‖trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)‖ ≤
-          ‖trivFromE (I := I) α b‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖ :=
+        ‖trivFromE (I := I) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)‖ ≤
+          ‖trivFromE (I := I) α b‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖ :=
       (trivFromE (I := I) α b).le_opNorm _
     have h_triv_J : ‖trivToE (I := I) α b‖ = ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ :=
       rfl
     have h_triv_Jinv : ‖trivFromE (I := I) α b‖ =
         ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ := rfl
     have h_J_nn : 0 ≤ ‖trivToE (I := I) α b‖ := norm_nonneg _
-    calc ‖trivToE (I := I) α b (trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))‖
+    calc ‖trivToE (I := I) α b (trivFromE (I := I) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))‖
         ≤ ‖trivToE (I := I) α b‖ *
-            ‖trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)‖ := h1
+            ‖trivFromE (I := I) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)‖ := h1
       _ ≤ ‖trivToE (I := I) α b‖ *
-            (‖trivFromE (I := I) α b‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖) :=
+            (‖trivFromE (I := I) α b‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖) :=
             mul_le_mul_of_nonneg_left h2 h_J_nn
       _ = ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ *
-            (‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+            (‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
               j‖) := by
             rw [h_triv_J, h_triv_Jinv]
-  have hej_nn : 0 ≤ ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖ := norm_nonneg _
+  have hej_nn : 0 ≤ ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖ := norm_nonneg _
   have h_J_nn : 0 ≤ ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ := norm_nonneg _
   have h_Jinv_nn : 0 ≤ ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ := norm_nonneg _
-  have h_Y_le' : ‖Y‖ ≤ C_J * (C_Jinv * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖) := by
+  have h_Y_le' : ‖Y‖ ≤ C_J * (C_Jinv * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖) := by
     refine h_Y_le.trans ?_
     have h_inner_le :
-        ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖ ≤
-          C_Jinv * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖ :=
+        ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖ ≤
+          C_Jinv * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖ :=
       mul_le_mul_of_nonneg_right hCJinv hej_nn
     have h_inner_nn :
-        0 ≤ ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖ :=
+        0 ≤ ‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖ :=
       mul_nonneg h_Jinv_nn hej_nn
     calc
       ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ *
-          (‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖)
+          (‖chartTrivializationLinearMapSymm (I := I) (M := M) α b‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖)
           ≤ ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ *
-              (C_Jinv * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖) :=
+              (C_Jinv * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖) :=
             mul_le_mul_of_nonneg_left h_inner_le h_J_nn
-      _ ≤ C_J * (C_Jinv * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖) := by
-            have h_rhs_nn : 0 ≤ C_Jinv * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖ :=
+      _ ≤ C_J * (C_Jinv * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖) := by
+            have h_rhs_nn : 0 ≤ C_Jinv * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖ :=
               mul_nonneg hCJinv_nn hej_nn
             exact mul_le_mul_of_nonneg_right hCJ h_rhs_nn
   have h_χ_le' :
       ‖christoffelCorrection (I := I) g α b Y‖ ≤
-        C_χ * (C_J * (C_Jinv * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖)) := by
+        C_χ * (C_J * (C_Jinv * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖)) := by
     refine h_χ_le.trans ?_
     exact mul_le_mul_of_nonneg_left h_Y_le' hCχ_nn
   have h_χ_nn : 0 ≤ ‖christoffelCorrection (I := I) g α b Y‖ := norm_nonneg _
   have h_step1 :
       ‖trivFromE (I := I) α b‖ *
           ‖christoffelCorrection (I := I) g α b Y‖ ≤
-        C_Jinv * (C_χ * (C_J * (C_Jinv * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖))) := by
+        C_Jinv * (C_χ * (C_J * (C_Jinv * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖))) := by
     have h_first :
         ‖trivFromE (I := I) α b‖ *
             ‖christoffelCorrection (I := I) g α b Y‖ ≤
@@ -400,16 +380,16 @@ private lemma chartLeviCivitaParallelCLM_chartBasisVecFiber_opNorm_le_factors
       mul_le_mul_of_nonneg_right h_trivFromE_le h_χ_nn
     have h_second :
         C_Jinv * ‖christoffelCorrection (I := I) g α b Y‖ ≤
-          C_Jinv * (C_χ * (C_J * (C_Jinv * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖))) :=
+          C_Jinv * (C_χ * (C_J * (C_Jinv * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖))) :=
       mul_le_mul_of_nonneg_left h_χ_le' hCJinv_nn
     linarith
   have h_rearrange :
-      C_Jinv * (C_χ * (C_J * (C_Jinv * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖))) =
-        C_Jinv * C_χ * (C_J * C_Jinv * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖) := by ring
+      C_Jinv * (C_χ * (C_J * (C_Jinv * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖))) =
+        C_Jinv * C_χ * (C_J * C_Jinv * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖) := by ring
   linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem chartLeviCivitaParallelCLM_chartBasisVec_opNorm_isBounded_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (α : M) :
     letI cg : Bundle.ContinuousRiemannianMetric E (TangentSpace I : M → Type _) :=
@@ -420,7 +400,7 @@ theorem chartLeviCivitaParallelCLM_chartBasisVec_opNorm_isBounded_on_pouTsupport
       ∀ {b : M}, b ∈ pouTsupportSet (I := I) (M := M) α →
         ∀ (j : Fin (Module.finrank ℝ E)),
           ‖chartLeviCivitaParallelCLM (I := I) g α b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)‖ ≤ C := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)‖ ≤ C := by
   classical
   let cg : Bundle.ContinuousRiemannianMetric E (TangentSpace I : M → Type _) :=
     g.toContinuousRiemannianMetric
@@ -429,7 +409,7 @@ theorem chartLeviCivitaParallelCLM_chartBasisVec_opNorm_isBounded_on_pouTsupport
   set K : Set M := pouTsupportSet (I := I) (M := M) α with hK_def
   have hK_compact : IsCompact K := pouTsupportSet_isCompact (I := I) (M := M) α
   have hK_base : K ⊆ (trivializationAt E (TangentSpace I) α).baseSet :=
-    pouTsupport_subset_baseSet (I := I) (M := M) α
+    ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α
   obtain ⟨C_B, hC_B_nn, hC_B⟩ :=
     chartLeviCivitaParallelCLM_opNorm_isBounded_on_pouTsupport
       (I := I) (M := M) g α
@@ -442,30 +422,30 @@ theorem chartLeviCivitaParallelCLM_chartBasisVec_opNorm_isBounded_on_pouTsupport
   have hC_nn : 0 ≤ C := by positivity
   refine ⟨C, hC_nn, ?_⟩
   intro b hb j
-  have h_X_eq : (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b : TangentSpace I b) =
-      trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := rfl
-  have h_ej_le : ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖ ≤ C_e :=
+  have h_X_eq : (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b : TangentSpace I b) =
+      trivFromE (I := I) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) := rfl
+  have h_ej_le : ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖ ≤ C_e :=
     norm_basis_le_chartModelBasisVecSup' (E := E) j
-  have h_ej_nn : 0 ≤ ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖ := norm_nonneg _
+  have h_ej_nn : 0 ≤ ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖ := norm_nonneg _
   have h_trivFromE_le : ‖trivFromE (I := I) α b‖ ≤ C_Jinv := hCJinv_bound b hb
-  have h_Xb_le : ‖(DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b : TangentSpace I b)‖ ≤
+  have h_Xb_le : ‖(DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b : TangentSpace I b)‖ ≤
       C_Jinv * C_e := by
     rw [h_X_eq]
-    calc ‖trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)‖
-        ≤ ‖trivFromE (I := I) α b‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖ :=
+    calc ‖trivFromE (I := I) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)‖
+        ≤ ‖trivFromE (I := I) α b‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖ :=
           (trivFromE (I := I) α b).le_opNorm _
       _ ≤ C_Jinv * C_e := by
-          have h1 : ‖trivFromE (I := I) α b‖ * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖ ≤
-              C_Jinv * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖ :=
+          have h1 : ‖trivFromE (I := I) α b‖ * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖ ≤
+              C_Jinv * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖ :=
             mul_le_mul_of_nonneg_right h_trivFromE_le h_ej_nn
-          have h2 : C_Jinv * ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j‖ ≤ C_Jinv * C_e :=
+          have h2 : C_Jinv * ‖(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j‖ ≤ C_Jinv * C_e :=
             mul_le_mul_of_nonneg_left h_ej_le hCJinv_nn
           linarith
   have h_clm_le :
-      ‖chartLeviCivitaParallelCLM (I := I) g α b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)‖ ≤
-        C_B * ‖(DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b‖ :=
-    hC_B (b := b) hb (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)
-  have h_chain : C_B * ‖(DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b‖ ≤ C := by
+      ‖chartLeviCivitaParallelCLM (I := I) g α b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)‖ ≤
+        C_B * ‖(DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b‖ :=
+    hC_B (b := b) hb (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)
+  have h_chain : C_B * ‖(DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b‖ ≤ C := by
     rw [hC_def]
     exact mul_le_mul_of_nonneg_left h_Xb_le hC_B_nn
   exact h_clm_le.trans h_chain
@@ -475,11 +455,11 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 private lemma tensorSlotSubstCLM_apply_norm_le (n : ℕ) (b : M)
     (Φ : Fin n → (TangentSpace I b →L[ℝ] TangentSpace I b))
     (x : Tensor0SSpace n I b) :
-    ‖tensorSlotSubstCLM (I := I) n b Φ x‖ ≤
+    ‖SlotSubstitution.tensorSlotSubstCLM (I := I) n b Φ x‖ ≤
       (∏ i : Fin n, ‖Φ i‖) * ‖x‖ := by
   classical
   have hsubst_eq :
-      tensorSlotSubstCLM (I := I) n b Φ x =
+      SlotSubstitution.tensorSlotSubstCLM (I := I) n b Φ x =
         (tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) n b).symm
           ((ContinuousMultilinearMap.compContinuousLinearMapL
               (𝕜 := ℝ) (E := fun _ : Fin n => E) (F := ℝ) Φ)
@@ -487,7 +467,7 @@ private lemma tensorSlotSubstCLM_apply_norm_le (n : ℕ) (b : M)
     change ((tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) n b).symm
           : ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ →L[ℝ]
               Tensor0SSpace n I b).comp
-        ((tangentCompCLMLE (I := I) (M := M) n b Φ).comp
+        ((SlotSubstitution.tangentSlotCompositionContinuousLinearMap (I := I) (M := M) n b Φ).comp
           ((tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) n b)
             : Tensor0SSpace n I b →L[ℝ]
               ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ)) x =
@@ -498,7 +478,7 @@ private lemma tensorSlotSubstCLM_apply_norm_le (n : ℕ) (b : M)
     rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
     rfl
   rw [hsubst_eq]
-  rw [tensor0SSpace_continuousLinearEquiv_symm_norm_apply (𝕜 := ℝ) (E := E)
+  rw [DifferentialGeometry.Geometry.TensorField.Norm.tensor0SSpace_continuousLinearEquiv_symm_norm_apply (𝕜 := ℝ) (E := E)
       (I := I) (M := M) n b _]
   have hopBound :
       ‖ContinuousMultilinearMap.compContinuousLinearMapL
@@ -524,7 +504,7 @@ private lemma tensorSlotSubstCLM_apply_norm_le (n : ℕ) (b : M)
         (∏ i : Fin n, ‖Φ i‖) *
           ‖(tensor0SSpaceContinuousLinearEquiv (I := I) (M := M) n b) x‖ :=
     hCLM_le.trans (mul_le_mul_of_nonneg_right hopBound hCLEx_nn)
-  rw [tensor0SSpace_continuousLinearEquiv_norm_apply (𝕜 := ℝ) (E := E)
+  rw [DifferentialGeometry.Geometry.TensorField.Norm.tensor0SSpace_continuousLinearEquiv_norm_apply (𝕜 := ℝ) (E := E)
       (I := I) (M := M) n b x] at hCLM_le'
   exact hCLM_le'
 
@@ -533,7 +513,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞
 private lemma tangentSlotCLM_factor_norm_le (n : ℕ) (b : M)
     (k : Fin n) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b)
     (i : Fin n) :
-    ‖tangentSlotCLM (I := I) n k Φ i‖ ≤ max ‖Φ‖ 1 := by
+    ‖SlotSubstitution.tangentSlotCLM (I := I) n k Φ i‖ ≤ max ‖Φ‖ 1 := by
   classical
   by_cases hi : i = k
   · rw [hi, tangentSlotCLM_self]
@@ -547,7 +527,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private lemma tangentSlotCLM_prod_norm_le (n : ℕ) (b : M)
     (k : Fin n) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) :
-    (∏ i : Fin n, ‖tangentSlotCLM (I := I) n k Φ i‖) ≤
+    (∏ i : Fin n, ‖SlotSubstitution.tangentSlotCLM (I := I) n k Φ i‖) ≤
       (max ‖Φ‖ 1) ^ n := by
   classical
   have h_pow : (max ‖Φ‖ 1) ^ n = ∏ _i : Fin n, max ‖Φ‖ 1 := by
@@ -557,9 +537,9 @@ private lemma tangentSlotCLM_prod_norm_le (n : ℕ) (b : M)
   · intro i _; exact norm_nonneg _
   · intro i _; exact tangentSlotCLM_factor_norm_le (I := I) n b k Φ i
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds
 
 end

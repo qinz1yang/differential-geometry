@@ -1,20 +1,24 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+
+public section
 
 noncomputable section
 open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
+
 theorem riemannOp_line_eq_zero (g : SmoothRiemannianMetric 𝓘(ℝ) ℝ)
-    (t u v w : ℝ) : riemannOp (LeviCivita g) t u v w = 0 := by
-  let A : ℝ →L[ℝ] ℝ →L[ℝ] ℝ →L[ℝ] ℝ := riemannOp (LeviCivita g) t
-  have he : riemannOp (LeviCivita g) t (1 : ℝ) (1 : ℝ) w = 0 := by
-    have hs := riemannOp_swap (LeviCivita g) t (1 : ℝ) (1 : ℝ) w
-    change (show ℝ from riemannOp (LeviCivita g) t (1 : ℝ) (1 : ℝ) w) =
-      -(show ℝ from riemannOp (LeviCivita g) t (1 : ℝ) (1 : ℝ) w) at hs
-    change (show ℝ from riemannOp (LeviCivita g) t (1 : ℝ) (1 : ℝ) w) = 0
+    (t u v w : ℝ) : riemannOp (leviCivitaConnection g) t u v w = 0 := by
+  let A : ℝ →L[ℝ] ℝ →L[ℝ] ℝ →L[ℝ] ℝ := riemannOp (leviCivitaConnection g) t
+  have he : riemannOp (leviCivitaConnection g) t (1 : ℝ) (1 : ℝ) w = 0 := by
+    have hs := riemannOp_swap (leviCivitaConnection g) t (1 : ℝ) (1 : ℝ) w
+    change (show ℝ from riemannOp (leviCivitaConnection g) t (1 : ℝ) (1 : ℝ) w) =
+      -(show ℝ from riemannOp (leviCivitaConnection g) t (1 : ℝ) (1 : ℝ) w) at hs
+    change (show ℝ from riemannOp (leviCivitaConnection g) t (1 : ℝ) (1 : ℝ) w) = 0
     linarith
   change A 1 1 w = 0 at he
   change A u v w = 0

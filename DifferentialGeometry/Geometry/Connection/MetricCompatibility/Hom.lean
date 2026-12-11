@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.BundleHom
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import Mathlib.Topology.VectorBundle.FiniteDimensional
+module
+
+public import Mathlib.Topology.VectorBundle.FiniteDimensional
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+public import DifferentialGeometry.Geometry.Connection.HomBundle.General
+public import DifferentialGeometry.Geometry.Metric.BundleHom
+
+public section
 
 noncomputable section
 
 open Bundle Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.HomConnectionGen
+namespace DifferentialGeometry.Geometry.Connection.MetricCompatibility
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -40,9 +44,9 @@ theorem mvfderiv_hilbertSchmidtInner
     let _ : ∀ y, FiniteDimensional ℝ (U y) := fun y => VectorBundle.finiteDimensional ℝ FU U y
     mvfderiv I (fun y => ContinuousLinearMap.hilbertSchmidtInner (A y) (C y)) x v =
       ContinuousLinearMap.hilbertSchmidtInner
-        (homBundleCovariantDerivativeGen I M FU U FV V covU covV A x v) (C x) +
+        (HomBundle.General.homBundleCovariantDerivativeGen I M FU U FV V covU covV A x v) (C x) +
       ContinuousLinearMap.hilbertSchmidtInner (A x)
-        (homBundleCovariantDerivativeGen I M FU U FV V covU covV C x v) := by
+        (HomBundle.General.homBundleCovariantDerivativeGen I M FU U FV V covU covV C x v) := by
   classical
   dsimp only
   let _ : ∀ y, FiniteDimensional ℝ (U y) := fun y => VectorBundle.finiteDimensional ℝ FU U y
@@ -76,7 +80,7 @@ theorem mvfderiv_hilbertSchmidtInner
       eventually_of_mem (hS.mem_nhds hxS) hsum
     change mfderiv I 𝓘(ℝ, ℝ) _ x (X x) = _
     rw [hgerm.mfderiv_eq]
-    have h := mvfderiv_finset_sum_apply_at Finset.univ
+    have h := mvfderiv_finset_sum_apply Finset.univ
       (fun i y => inner ℝ (A y (e i y)) (C y (e i y))) (X x)
       (fun i _ => (hAdiff i).inner_bundle (hCdiff i))
     change mfderiv I 𝓘(ℝ, ℝ)
@@ -107,18 +111,18 @@ theorem mvfderiv_hilbertSchmidtInner
     change inner ℝ (K.adjoint (b i)) (b j) = inner ℝ (-(K (b i))) (b j)
     rw [K.adjoint_inner_left, inner_neg_left]
     linear_combination hskew i j
-  let DA := homBundleCovariantDerivativeGen I M FU U FV V covU covV A x (X x)
-  let DC := homBundleCovariantDerivativeGen I M FU U FV V covU covV C x (X x)
+  let DA := HomBundle.General.homBundleCovariantDerivativeGen I M FU U FV V covU covV A x (X x)
+  let DC := HomBundle.General.homBundleCovariantDerivativeGen I M FU U FV V covU covV C x (X x)
   have hDA (i) : covV (fun y => A y (e i y)) x (X x) =
       DA (b i) + A x (K (b i)) := by
-    have h := homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+    have h := HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
       I M FU U FV V covU covV A hA X.mdifferentiableAt (hediff i)
     rw [hex i] at h
     rw [hK]
     exact eq_add_of_sub_eq h.symm
   have hDC (i) : covV (fun y => C y (e i y)) x (X x) =
       DC (b i) + C x (K (b i)) := by
-    have h := homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+    have h := HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
       I M FU U FV V covU covV C hC X.mdifferentiableAt (hediff i)
     rw [hex i] at h
     rw [hK]
@@ -136,7 +140,6 @@ theorem mvfderiv_hilbertSchmidtInner
     ContinuousLinearMap.comp_apply] at hzero ⊢
   linear_combination hzero
 
-
 theorem homBundleCovariantDerivativeGen_isMetricCompatible
     (covU : CovariantDerivative I FU U) (hcovU : covU.IsMetricCompatible)
     (covV : CovariantDerivative I FV V) (hcovV : covV.IsMetricCompatible) :
@@ -152,7 +155,7 @@ theorem homBundleCovariantDerivativeGen_isMetricCompatible
       Bundle.instInnerProductSpaceReal (E := fun y => U y →L[ℝ] V y) y
     CovariantDerivative.IsMetricCompatible (I := I) (F := FU →L[ℝ] FV)
       (V := fun y => U y →L[ℝ] V y)
-      (homBundleCovariantDerivativeGen I M FU U FV V covU covV) := by
+      (HomBundle.General.homBundleCovariantDerivativeGen I M FU U FV V covU covV) := by
   let _ : ∀ y, FiniteDimensional ℝ (U y) := fun y => VectorBundle.finiteDimensional ℝ FU U y
   let g := homContMDiffRiemannianMetric (IB := I) (n := 1) (FU := FU) (FV := FV) U V
   let _ : RiemannianBundle (fun y => U y →L[ℝ] V y) := ⟨g.toRiemannianMetric⟩
@@ -167,9 +170,9 @@ theorem homBundleCovariantDerivativeGen_isMetricCompatible
   intro x X A C _ hA hC
   have hinner (y : M) (a c : U y →L[ℝ] V y) :
       inner ℝ a c = ContinuousLinearMap.hilbertSchmidtInner a c := by
-    change ContinuousLinearMap.hilbertSchmidtInnerSL a c = _
-    exact ContinuousLinearMap.hilbertSchmidtInnerSL_apply a c
+    change ContinuousLinearMap.hilbertSchmidtInnerBilinear a c = _
+    exact ContinuousLinearMap.hilbertSchmidtInnerBilinear_apply a c
   simp only [hinner]
   exact mvfderiv_hilbertSchmidtInner covU hcovU covV hcovV hA hC (X x)
 
-end DifferentialGeometry.HomConnectionGen
+end DifferentialGeometry.Geometry.Connection.MetricCompatibility

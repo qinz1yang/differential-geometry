@@ -1,16 +1,17 @@
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Closure
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Topology.LoopSpace.HomeomorphismLift
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Analysis.Normed.Group.AddCircle
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryCompactness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+module
+
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryCompactness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+public import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
+
+public section
 
 noncomputable section
 
@@ -45,7 +46,7 @@ private theorem DiskWeakJordanTrace.of_forall_of_tendsto
   have hσlim : Tendsto σ l (𝓝 τ) := by
     apply (isEmbedding_postcomp γ hγ).isInducing.tendsto_nhds_iff.mpr
     simpa only [Function.comp_def, ← htrace, ← hτ] using htraceLim
-  exact ⟨τ, IsWeaklyMonotoneOnce.of_tendsto (Eventually.of_forall hσ) hσlim, hτ⟩
+  exact ⟨τ, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce.of_tendsto (Eventually.of_forall hσ) hσlim, hτ⟩
 
 theorem isClosed_diskWeakJordanTrace
     {M : Type*} [TopologicalSpace M] [T2Space M]
@@ -92,13 +93,13 @@ theorem exists_subseq_tendsto_diskTrace_of_normalized_energy_bound
     (hLip : ∀ n, ∃ K : ℝ≥0, ∀ x y,
       riemannianEDistOf g (u n x) (u n y) ≤ (K : ℝ≥0∞) * edist x y)
     {B : ℝ} (henergy : ∀ n, riemannianDiskEnergy g (u n) ≤ B)
-    (σ : ℕ → C(loopCircle, loopCircle)) (hσ : ∀ n, IsWeaklyMonotoneOnce (σ n))
+    (σ : ℕ → C(loopCircle, loopCircle)) (hσ : ∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (σ n))
     (htrace : ∀ n, diskTrace (u n) = γ.comp (σ n))
     (h0 : ∀ n, σ n 0 = 0)
     (h1 : ∀ n, σ n ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (h2 : ∀ n, σ n ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle)) :
     ∃ (τ : C(loopCircle, loopCircle)) (φ : ℕ → ℕ),
-      StrictMono φ ∧ IsWeaklyMonotoneOnce τ ∧
+      StrictMono φ ∧ DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ ∧
       τ 0 = 0 ∧ τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle) ∧
       τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle) ∧
       Tendsto (σ ∘ φ) atTop (𝓝 τ) ∧
@@ -127,13 +128,35 @@ theorem exists_subseq_tendsto_diskTrace_of_normalized_energy_bound
     rw [he, diskExtension_coe]
     exact congrArg Φ (congrArg (fun v : freeLoop M => v (t : loopCircle)) (htrace n))
   obtain ⟨τ, φ, hφ, hτ, ht0, ht1, ht2, hlim, _⟩ :=
-    exists_subseq_tendsto_normalized_boundary_of_energy_bound Γ
+    Analysis.Sobolev.Euclidean.Trace.exists_subseq_tendsto_normalized_boundary_of_energy_bound Γ
       hΦγ f (fun n => C * K n) hf hbound
       σ hσ h0 h1 h2 hboundary
   refine ⟨τ, φ, hφ, hτ, ht0, ht1, ht2, hlim, ?_⟩
   have hlim' := ((continuous_postcomp γ).tendsto τ).comp hlim
   change Tendsto (fun n => γ.comp (σ (φ n))) atTop (𝓝 (γ.comp τ)) at hlim'
   simpa only [htrace] using hlim'
+
+namespace DiskWeakJordanTrace
+
+theorem boundary_eq_zero_of_trace {M : Type*} [TopologicalSpace M] (ρ : M → ℝ)
+    {γ : freeLoop M} {q : C(closedDisk, M)} (htr : DiskWeakJordanTrace γ q)
+    (hbd : ∀ θ : loopCircle, ρ (q (diskBoundary θ)) = 0) (θ : loopCircle) : ρ (γ θ) = 0 := by
+  obtain ⟨σ, hσ, hσtr⟩ := htr
+  obtain ⟨θ₀, rfl⟩ := hσ.surjective θ
+  have h := congrArg (fun γ' : freeLoop M => ρ (γ' θ₀)) hσtr
+  exact h ▸ hbd θ₀
+
+end DiskWeakJordanTrace
+
+theorem interior_disjoint_trace_of_negative {M : Type*} [TopologicalSpace M] (ρ : M → ℝ)
+    {γ : freeLoop M} {q : C(closedDisk, M)} (htr : DiskWeakJordanTrace γ q)
+    (hbd : ∀ θ : loopCircle, ρ (q (diskBoundary θ)) = 0)
+    (hneg : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ρ (q z) < 0) :
+    ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ∀ θ : loopCircle, q z ≠ γ θ := by
+  intro z hz θ h
+  have h1 : ρ (q z) < 0 := hneg z hz
+  rw [h, DifferentialGeometry.Geometry.DiskWeakJordanTrace.boundary_eq_zero_of_trace ρ htr hbd θ] at h1
+  exact lt_irrefl 0 h1
 
 end DifferentialGeometry.Geometry
 

@@ -1,33 +1,16 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
-import DifferentialGeometry.Geometry.Curvature.Components.Lowering
-import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Formula
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Hom
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Geometry.Curvature
+module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
+public import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 
 noncomputable section
 
@@ -36,7 +19,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -45,18 +28,15 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 def gradNormSq (g : SmoothRiemannianMetric I M) (u : M -> Real) : M -> Real :=
   fun x => g.inner x (gradientFun (I := I) g u x) (gradientFun (I := I) g u x)
-
 
 def hessianNormSq
     (g : SmoothRiemannianMetric I M)
     (Hess : (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     M -> Real :=
-  fun x => normSq0S (I := I) g x 2 (Hess x)
-
+  fun x => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 (Hess x)
 
 def ricciGradGrad
     (Ric : Tensor02Section (I := I) (M := M))
@@ -65,39 +45,37 @@ def ricciGradGrad
 
 theorem cotangentSharp_differential1FormFun_eq_gradientFun
     (g : SmoothRiemannianMetric I M) (u : M -> Real) (x : M) :
-    cotangentSharp (I := I) g x (differential1FormFun (I := I) u x) =
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g x (differential1FormFun (I := I) u x) =
       gradientFun (I := I) g u x := by
   apply (metricFlatEquiv (I := I) g x).injective
   ext X
   change
-    g.inner x (cotangentSharp (I := I) g x (differential1FormFun (I := I) u x)) X =
+    g.inner x (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g x (differential1FormFun (I := I) u x)) X =
       g.inner x (gradientFun (I := I) g u x) X
-  rw [cotangentSharp_inner, inner_gradientFun]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp_inner, inner_gradientFun]
   rfl
-
 
 theorem inner0S_differential1FormFun_pair_eq_grad_inner
     (g : SmoothRiemannianMetric I M) (u v : M -> Real) (x : M) :
-    inner0S (I := I) g x 1
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 1
         (differential1FormFun (I := I) u x)
         (differential1FormFun (I := I) v x) =
       g.inner x (gradientFun (I := I) g u x) (gradientFun (I := I) g v x) := by
-  rw [Tensor0SBundle.inner0S_one_eq_cotangent, cotangentInner_eq_sharp]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_one_eq_cotangent, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentInner_eq_sharp]
   rw [cotangentSharp_differential1FormFun_eq_gradientFun,
     cotangentSharp_differential1FormFun_eq_gradientFun]
 
 theorem inner0S_one_eq_eval_sharp_right
     (g : SmoothRiemannianMetric I M) (x : M)
     (α β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    inner0S (I := I) g x 1 α β =
-      cotangentToDual (I := I) α (cotangentSharp (I := I) g x β) := by
-  rw [Tensor0SBundle.inner0S_one_eq_cotangent, cotangentInner_eq_sharp,
-    cotangentSharp_inner]
-
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 1 α β =
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) α (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g x β) := by
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_one_eq_cotangent, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentInner_eq_sharp,
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp_inner]
 
 theorem inner0S_differential1FormFun_eq_gradNormSq
     (g : SmoothRiemannianMetric I M) (u : M -> Real) (x : M) :
-    inner0S (I := I) g x 1
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 1
         (differential1FormFun (I := I) u x)
         (differential1FormFun (I := I) u x) =
       gradNormSq (I := I) g u x := by
@@ -114,9 +92,9 @@ def OneFormNormBochnerAt
     (x : M) : Prop :=
   (1 / 2 : Real) *
       laplacian (I := I) cov g
-        (fun y : M => inner0S (I := I) g y 1 (α y) (α y)) x =
-    inner0S (I := I) g x 1 (roughAlpha x) (α x) +
-      normSq0S (I := I) g x 2 (nablaAlpha x)
+        (fun y : M => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1 (α y) (α y)) x =
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 1 (roughAlpha x) (α x) +
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 (nablaAlpha x)
 
 def DifferentialOneFormCommutatorAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -126,8 +104,8 @@ def DifferentialOneFormCommutatorAt
     (roughDu : (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (x : M) : Prop :=
-  inner0S (I := I) g x 1 (roughDu x) (differential1FormFun (I := I) u x) =
-    inner0S (I := I) g x 1
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 1 (roughDu x) (differential1FormFun (I := I) u x) =
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 1
         (differential1FormFun (I := I) (laplacian (I := I) cov g u) x)
         (differential1FormFun (I := I) u x) +
       ricciGradGrad (I := I) Ric g u x
@@ -154,7 +132,6 @@ def traceNablaHessianForDLap
     (Y : TangentSpace I x) : Real :=
   metricTraceLastTwo0SAt3 (I := I) g nabla2Du Y
 
-
 def traceNablaHessianForDLapInBasis
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -163,7 +140,6 @@ def traceNablaHessianForDLapInBasis
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (Y : TangentSpace I x) : Real :=
   traceNablaOneFormAt (I := I) basis gInv nabla2Du Y
-
 
 def TraceNablaHessianRealizesDLapAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -199,7 +175,7 @@ theorem TraceNablaHessianRealizesDLapAt.toInBasis
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (u : M -> Real)
     (nabla2Du :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
@@ -214,21 +190,14 @@ theorem TraceNablaHessianRealizesDLapAt.toInBasis
 
 private theorem metricTensorField_eq_metricTensor0S
     (g : SmoothRiemannianMetric I M) (x : M) :
-    metricTensorField (I := I) g x = metricTensor0S (I := I) g x := by
+    Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g x = metricTensor0S (I := I) g x := by
   classical
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply Coordinates.ext0S_basis (I := I) basis
   intro slots
-  simp [component0S_apply]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem fin_cons_vec2_eq_vec3_local {x : M}
-    (X Y Z : TangentSpace I x) :
-    Fin.cons X (vec2 (I := I) Y Z) = vec3 (I := I) X Y Z := by
-  funext a
-  fin_cases a <;> rfl
+  simp [Coordinates.component0S_apply]
 
 omit [FiniteDimensional ℝ E] in
 private theorem curry_three_apply_vec2 {x : M}
@@ -241,10 +210,10 @@ private theorem curry_three_apply_vec2 {x : M}
     tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x T X
         (vec2 (I := I) Y Z) =
       T (Fin.cons X (vec2 (I := I) Y Z)) :=
-        TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+        Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
           (T := T) (v0 := X) (vs := vec2 (I := I) Y Z)
     _ = T (vec3 (I := I) X Y Z) := by
-      rw [fin_cons_vec2_eq_vec3_local]
+      rw [Connection.MetricTrace.metricTrace_finCons_vec2_eq_vec3]
 
 private theorem freezeLastTwo0S3_eq_curry {x : M}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
@@ -255,14 +224,14 @@ private theorem freezeLastTwo0S3_eq_curry {x : M}
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply Coordinates.ext0S_basis (I := I) basis
   intro slots
   have hslots :
       (fun a : Fin 2 => basis (slots a)) =
         vec2 (I := I) (basis (slots 0)) (basis (slots 1)) := by
     funext a
     fin_cases a <;> rfl
-  simp only [component0S_apply]
+  simp only [Coordinates.component0S_apply]
   rw [hslots, freezeLastTwo0S3_apply, curry_three_apply_vec2]
 
 theorem extDeriv_metricTrace_eq_traceNabla
@@ -270,12 +239,12 @@ theorem extDeriv_metricTrace_eq_traceNabla
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (nablaA :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
-    (hA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
+    (hA : Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) 2 cov A nablaA)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (x : M) :
@@ -283,58 +252,58 @@ theorem extDeriv_metricTrace_eq_traceNabla
         (fun y : M => metricTracePair0SAt (I := I) g (A y)) x (X x) =
       metricTraceLastTwo0SAt3 (I := I) g (nablaA x) (X x) := by
   classical
-  have hinner := Tensor0SBundle.inner0S_two_nabla
-    (I := I) cov g hmc (metricTensorField (I := I) g) A X x
+  have hinner := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.inner0S_two_nabla
+    (I := I) cov g hmc (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g) A X x
   have hfun :
       (fun y : M =>
-          inner0S (I := I) g y 2 (metricTensorField (I := I) g y) (A y)) =
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 2 (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g y) (A y)) =
         fun y : M => metricTracePair0SAt (I := I) g (A y) := by
     funext y
     rw [metricTracePair0SAt, metricTensorField_eq_metricTensor0S]
   have htrace :
-      inner0S (I := I) g x 2 (metricTensorField (I := I) g x)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2 (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g x)
           (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x (nablaA x) (X x)) =
         metricTraceLastTwo0SAt3 (I := I) g (nablaA x) (X x) := by
     rw [metricTensorField_eq_metricTensor0S, metricTraceLastTwo0SAt3,
       metricTracePair0SAt, freezeLastTwo0S3_eq_curry]
   have hnabla :
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov X A x =
         tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x (nablaA x) (X x) := by
     classical
     let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
         (TangentSpace I x) :=
       Module.finBasis Real (TangentSpace I x)
-    apply ext0S_basis (I := I) basis
+    apply Coordinates.ext0S_basis (I := I) basis
     intro slots
     have hslots :
         (fun a : Fin 2 => basis (slots a)) =
           vec2 (I := I) (basis (slots 0)) (basis (slots 1)) := by
       funext a
       fin_cases a <;> rfl
-    simp only [component0S_apply]
+    simp only [Coordinates.component0S_apply]
     rw [hslots, curry_three_apply_vec2]
-    rw [← fin_cons_vec2_eq_vec3_local]
+    rw [← Connection.MetricTrace.metricTrace_finCons_vec2_eq_vec3]
     exact (hA X x (vec2 (I := I) (basis (slots 0)) (basis (slots 1)))).symm
-  have hmetricZero := nabla_metric_zero (I := I) cov g hmc X x
+  have hmetricZero := Connection.MetricCompatibility.Tensor.nabla_metric_zero (I := I) cov g hmc X x
   rw [hfun] at hinner
   rw [hmetricZero, hnabla] at hinner
   rw [htrace] at hinner
   have hzeroInner :
-      inner0S (I := I) g x 2
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2
           (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 x)
           (A x) = 0 := by
     change
-      (tensor0SMetricData (I := I) g x 2).flat
+      (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2).flat
         (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 x) (A x) = 0
     have hflat :
-        (tensor0SMetricData (I := I) g x 2).flat
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2).flat
           (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 x) = 0 := by
       exact LinearMap.map_zero
-        ((tensor0SMetricData (I := I) g x 2).flat.toLinearMap :
+        ((DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SMetricData (I := I) g x 2).flat.toLinearMap :
           Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 x →ₗ[Real]
           Module.Dual Real
@@ -353,9 +322,9 @@ theorem traceNablaHessianRealizesDLapAt_of_lapTrace
     (u : M -> Real)
     (nablaDuSec : TwoTensorSection (I := I) (M := M))
     (nabla2DuSec :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
-    (hnabla : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
+    (hnabla : Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) 2 cov nablaDuSec nabla2DuSec)
     (hlap : ∀ y : M,
       laplacian (I := I) cov g u y =
@@ -416,9 +385,9 @@ theorem traceNablaHessianRealizesDLapAt_of_traceAt
     (u : M -> Real)
     (nablaDuSec : TwoTensorSection (I := I) (M := M))
     (nabla2DuSec :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 3)
-    (hnabla : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
+    (hnabla : Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) 2 cov nablaDuSec nabla2DuSec)
     (htrace : ∀ y : M,
       ScalarLaplacianRealizesTraceAt (I := I) cov g u (nablaDuSec y))
@@ -446,26 +415,26 @@ def oneFormRicciTraceCommCoordAt
     (Ric : Tensor02Section (I := I) (M := M))
     (u : M -> Real)
     (x₀ : M)
-    (gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real)
+    (gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real)
     (nabla2Du :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x₀) :
     Prop :=
   OneFormRicciTraceCommAt (I := I) g Ric u
-    (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x₀) gInv nabla2Du
+    (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x₀) gInv nabla2Du
 
 theorem oneFormRicciTraceComm_coordAt_iff
     (g : SmoothRiemannianMetric I M)
     (Ric : Tensor02Section (I := I) (M := M))
     (u : M -> Real)
     (x₀ : M)
-    (gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real)
+    (gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real)
     (nabla2Du :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x₀) :
     oneFormRicciTraceCommCoordAt (I := I) g Ric u x₀ gInv nabla2Du ↔
       OneFormRicciTraceCommAt (I := I) g Ric u
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x₀) gInv
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x₀) gInv
           nabla2Du :=
   Iff.rfl
 
@@ -491,17 +460,16 @@ def CurvatureTraceDuEqRicciGradAt
     (differential1FormFun (I := I) u x) basis gInv
     (gradientFun (I := I) g u x)
 
-
 theorem differential1FormFun_eq_metric_dual_gradientFun
     (g : SmoothRiemannianMetric I M) (u : M -> Real) (x : M) :
     differential1FormFun (I := I) u x =
-      dualToCotangent (I := I)
-        ((tangentFlatLinear (I := I) g x) (gradientFun (I := I) g u x)) := by
-  apply cotangentToDualLinear_injective (I := I) (x := x)
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I)
+        ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (gradientFun (I := I) g u x)) := by
+  apply DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_injective (I := I) (x := x)
   ext V
-  simp only [cotangentToDualLinear_apply, cotangentToDual_apply, gradientFun_eq,
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear_apply, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply, gradientFun_eq,
     metricSharp_eq,
-    cotangentToDual_dualToCotangent, tangentFlatLinear_apply]
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_dualToCotangent, DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply]
   exact (inner_gradientFun (I := I) g u x V).symm
 
 theorem curvatureTraceDuEqRicciGradAt_of_metric_dual
@@ -512,7 +480,7 @@ theorem curvatureTraceDuEqRicciGradAt_of_metric_dual
     (u : M -> Real)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (hRic : ricciTensorRealizesRm13Trace (I := I) Ric Rm13)
     (hSkew : Rm13MetricSkewAt (I := I) g x (Rm13 x)) :
     CurvatureTraceDuEqRicciGradAt (I := I) g Ric Rm13 u basis gInv := by
@@ -538,7 +506,6 @@ def curvatureActionOnDuCoord
   curvatureActionOnOneFormCoord (I := I) Rm13
     (differential1FormFun (I := I) u x) basis i k j
 
-
 def ricGradCoord
     {Idx : Type*}
     (g : SmoothRiemannianMetric I M)
@@ -548,7 +515,7 @@ def ricGradCoord
     (k : Idx) : Real :=
   ricciVectorCoord (I := I) Ric basis (gradientFun (I := I) g u x) k
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem nabla2DuTrailingSymmCoord_of_tensor
     {Idx : Type*}
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -586,21 +553,21 @@ theorem oneFormRicciTraceComm_coordAt_of_third_comm
     (Rm13 : Tensor13Section (I := I) (M := M))
     (u : M -> Real)
     (x₀ : M)
-    (gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real)
+    (gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real)
     (nabla2Du :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x₀)
     (hsymm : OneFormLastTwoSymmAt (I := I) nabla2Du)
     (hcomm : OneFormThirdCovDerivCommAt (I := I) Rm13
       (differential1FormFun (I := I) u x₀) nabla2Du)
     (hcurv : CurvatureTraceDuEqRicciGradAt (I := I) g Ric Rm13 u
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x₀) gInv) :
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x₀) gInv) :
     oneFormRicciTraceCommCoordAt (I := I) g Ric u x₀ gInv nabla2Du := by
   rw [oneFormRicciTraceComm_coordAt_iff]
   simpa [OneFormRicciTraceCommAt, CurvatureTraceDuEqRicciGradAt, curvatureTraceDuAt] using
     oneForm_ricci_trace_comm_of_third_comm (I := I) Ric Rm13
       (differential1FormFun (I := I) u x₀)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x₀) gInv
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x₀) gInv
       (gradientFun (I := I) g u x₀) nabla2Du hsymm hcomm
       (by
         intro Y
@@ -624,7 +591,7 @@ theorem oneForm_commutator_pair_of_eval
     (differential1FormFun (I := I) (laplacian (I := I) cov g u) x)
     (differential1FormFun (I := I) u x)]
   rw [cotangentSharp_differential1FormFun_eq_gradientFun]
-  simpa [OneFormCommutatorEvalAt, ricciGradGrad, cotangentToDual_apply] using
+  simpa [OneFormCommutatorEvalAt, ricciGradGrad, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply] using
     hcomm (gradientFun (I := I) g u x)
 
 def HessianNormRealizesNablaDifferentialAt
@@ -632,9 +599,8 @@ def HessianNormRealizesNablaDifferentialAt
     (Hess nablaDu : (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (x : M) : Prop :=
-  normSq0S (I := I) g x 2 (nablaDu x) =
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 (nablaDu x) =
     hessianNormSq (I := I) g Hess x
-
 
 def oneFormRoughInnerCoord
     {Idx : Type*} [Fintype Idx]
@@ -646,7 +612,6 @@ def oneFormRoughInnerCoord
   ∑ i : Idx, ∑ j : Idx,
     gInv i j * roughLap1FormAt (I := I) basis gInv nabla2Alpha (basis i) *
       αx (fun _ : Fin 1 => basis j)
-
 
 def oneFormNablaNormCoord
     {Idx : Type*} [Fintype Idx]
@@ -700,7 +665,7 @@ def MetricTraceInnerProductRuleAt
       (oneFormRoughInnerCoord (I := I) basis gInv alphaX nabla2Alpha +
         oneFormNablaNormCoord (I := I) basis gInv nablaAlphaX)
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem metricTrace_inner_product_rule
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -720,7 +685,7 @@ theorem metricTrace_inner_product_rule
           oneFormNablaNormCoord (I := I) basis gInv nablaAlphaX) :=
   h
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem metricTrace_inner_product_rule_of_second_product
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -783,7 +748,7 @@ def OneFormNormProductRuleInBasis
       3 x) : Prop :=
   (1 / 2 : Real) *
       laplacian (I := I) cov g
-        (fun y : M => inner0S (I := I) g y 1 (α y) (α y)) x =
+        (fun y : M => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1 (α y) (α y)) x =
     oneFormRoughInnerCoord (I := I) basis gInv (α x) nabla2Alpha +
       oneFormNablaNormCoord (I := I) basis gInv (nablaAlpha x)
 
@@ -792,44 +757,44 @@ theorem rough_inner_eq_coord_of_trace
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (αx roughAlphaX :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (nabla2Alpha : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       3 x)
     (hrough : RoughLap0SRealizesMetricTraceInBasis (I := I) basis gInv
       (s := 1) roughAlphaX nabla2Alpha) :
-    inner0S (I := I) g x 1 roughAlphaX αx =
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 1 roughAlphaX αx =
       oneFormRoughInnerCoord (I := I) basis gInv αx nabla2Alpha := by
-  rw [inner0S_one_eq_cotangent,
-    cotangentInner_eq_coord (I := I) g x basis gInv hinv]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_one_eq_cotangent,
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentInner_eq_coord (I := I) g x basis gInv hinv]
   unfold oneFormRoughInnerCoord
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl
   intro j _
   have hrough_i :
-      (cotangentToDual (I := I) roughAlphaX) (basis i) =
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) roughAlphaX) (basis i) =
         roughLap1FormAt (I := I) basis gInv nabla2Alpha (basis i) := by
-    simpa [cotangentToDual_apply] using
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply] using
       roughLap1FormAt_eq_of_realizes (I := I) basis gInv roughAlphaX
         nabla2Alpha hrough (basis i)
   rw [hrough_i]
-  simp [cotangentToDual_apply, mul_assoc]
+  simp [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply, mul_assoc]
 
 theorem nabla_norm_eq_coord
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (nablaAlphaX :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
-    normSq0S (I := I) g x 2 nablaAlphaX =
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 nablaAlphaX =
       oneFormNablaNormCoord (I := I) basis gInv nablaAlphaX := by
-  have h := Tensor0SBundle.normSq0S_two_eq_coord (I := I) (M := M) g x
+  have h := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_two_eq_coord (I := I) (M := M) g x
     basis gInv hinv nablaAlphaX
-  change normSq0S (I := I) g x 2 nablaAlphaX =
+  change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 nablaAlphaX =
     oneFormNablaNormCoord (I := I) basis gInv nablaAlphaX at h
   exact h
 
@@ -848,7 +813,7 @@ theorem oneForm_norm_product_rule_of_trace
     (normSecond :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (hlap : ScalarLaplacianRealizesTraceAtInBasis (I := I) cov g basis gInv
-      (fun y : M => inner0S (I := I) g y 1 (alphaRaw y) (alphaRaw y)) normSecond)
+      (fun y : M => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1 (alphaRaw y) (alphaRaw y)) normSecond)
     (htrace : MetricTraceInnerProductRuleAt (I := I) basis gInv
       (alphaRaw x) (nablaAlpha x) nabla2Alpha normSecond) :
     OneFormNormProductRuleInBasis (I := I) cov g basis gInv
@@ -857,30 +822,7 @@ theorem oneForm_norm_product_rule_of_trace
   rw [hlap, htrace]
   ring
 
-theorem oneForm_norm_product_rule_of_metric_compatible
-    {Idx : Type*} [Fintype Idx]
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (g : SmoothRiemannianMetric I M)
-    {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (alphaRaw : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 y)
-    (nablaAlpha : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
-    (nabla2Alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (normSecond :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (hlap : ScalarLaplacianRealizesTraceAtInBasis (I := I) cov g basis gInv
-      (fun y : M => inner0S (I := I) g y 1 (alphaRaw y) (alphaRaw y)) normSecond)
-    (htrace : MetricTraceInnerProductRuleAt (I := I) basis gInv
-      (alphaRaw x) (nablaAlpha x) nabla2Alpha normSecond) :
-    OneFormNormProductRuleInBasis (I := I) cov g basis gInv
-      alphaRaw nablaAlpha nabla2Alpha :=
-  oneForm_norm_product_rule_of_trace (I := I) cov g basis gInv
-    alphaRaw nablaAlpha nabla2Alpha normSecond hlap htrace
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem oneForm_norm_second_product_of_metric_compatible
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -906,7 +848,7 @@ theorem oneForm_norm_bochner_coord
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (α roughAlpha : (y : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 y)
     (nablaAlpha : (y : M) ->
@@ -924,28 +866,6 @@ theorem oneForm_norm_bochner_coord
     (α x) (roughAlpha x) nabla2Alpha _hrough]
   rw [nabla_norm_eq_coord (I := I) g basis gInv hinv (nablaAlpha x)]
 
-
-theorem oneForm_norm_bochner_at
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (g : SmoothRiemannianMetric I M)
-    {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (α roughAlpha : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 y)
-    (nablaAlpha : (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
-    (nabla2Alpha : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      3 x)
-    (hprod : OneFormNormProductRuleInBasis (I := I) cov g basis gInv
-      α nablaAlpha nabla2Alpha)
-    (hrough : RoughLap0SRealizesMetricTraceInBasis (I := I) basis gInv
-      (s := 1) (roughAlpha x) nabla2Alpha) :
-    OneFormNormBochnerAt (I := I) cov g α roughAlpha nablaAlpha x :=
-  oneForm_norm_bochner_coord (I := I) cov g basis gInv hinv
-    α roughAlpha nablaAlpha nabla2Alpha hprod hrough
-
 theorem hessian_realizes_nabla_du
     (g : SmoothRiemannianMetric I M)
     (Hess nablaDu : (x : M) ->
@@ -962,11 +882,11 @@ theorem hessian_norm_realizes_of_nabla_du
     (Hess nablaDu : (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (hcomp : ∀ slots : Fin 2 -> Idx,
-      component0S (I := I) basis (nablaDu x) slots =
-        component0S (I := I) basis (Hess x) slots) :
+      Coordinates.component0S (I := I) basis (nablaDu x) slots =
+        Coordinates.component0S (I := I) basis (Hess x) slots) :
     HessianNormRealizesNablaDifferentialAt (I := I) g Hess nablaDu x :=
   hessian_realizes_nabla_du (I := I) g Hess nablaDu x
-    (ext0S_basis (I := I) basis hcomp)
+    (Coordinates.ext0S_basis (I := I) basis hcomp)
 
 theorem hessian_components_of_nabla_du
     {Idx : Type*} (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -980,8 +900,8 @@ theorem hessian_components_of_nabla_du
     (hHess : HessianRealizesNablaDuAt (I := I) cov du Hess x)
     (hnabla : NablaOneFormRealizesAt (I := I) cov du nablaDu x) :
     ∀ slots : Fin 2 -> Idx,
-      component0S (I := I) basis (nablaDu x) slots =
-        component0S (I := I) basis (Hess x) slots := by
+      Coordinates.component0S (I := I) basis (nablaDu x) slots =
+        Coordinates.component0S (I := I) basis (Hess x) slots := by
   intro slots
   let X0 := X (slots 0)
   let Y := basis (slots 1)
@@ -998,7 +918,6 @@ theorem hessian_components_of_nabla_du
   rw [hn, hh]
   rfl
 
-
 theorem roughLap_du_eq_d_lap_add_ric_of_comm
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
@@ -1008,8 +927,8 @@ theorem roughLap_du_eq_d_lap_add_ric_of_comm
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (x : M)
     (hcomm : DifferentialOneFormCommutatorAt (I := I) cov g Ric u roughDu x) :
-    inner0S (I := I) g x 1 (roughDu x) (differential1FormFun (I := I) u x) =
-      inner0S (I := I) g x 1
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 1 (roughDu x) (differential1FormFun (I := I) u x) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 1
           (differential1FormFun (I := I) (laplacian (I := I) cov g u) x)
           (differential1FormFun (I := I) u x) +
         ricciGradGrad (I := I) Ric g u x :=
@@ -1027,7 +946,7 @@ theorem oneForm_ricci_identity_components
     (gInv : Idx -> Idx -> Real)
     (nabla2Du :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (_hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (_hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (hrough : RoughLap0SRealizesMetricTrace (I := I) g (s := 1) (roughDu x) nabla2Du)
     (hdlap : TraceNablaHessianRealizesDLapAt (I := I) cov g u nabla2Du)
     (hcomm : OneFormRicciTraceCommAt (I := I) g Ric u basis gInv nabla2Du) :
@@ -1066,7 +985,7 @@ theorem one_form_ricci_trace_comm_of_lc
     (gInv : Idx -> Idx -> Real)
     (nabla2Du :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (_hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (_hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (_hRic : ricciTensorRealizesRm13Trace (I := I) Ric Rm13)
     (hsymm : OneFormLastTwoSymmAt (I := I) nabla2Du)
     (hthird : OneFormThirdCovDerivCommAt (I := I) Rm13
@@ -1096,7 +1015,7 @@ theorem oneForm_commutator_eval_of_lc
     (gInv : Idx -> Idx -> Real)
     (nabla2Du :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (hRic : ricciTensorRealizesRm13Trace (I := I) Ric Rm13)
     (hsymm : OneFormLastTwoSymmAt (I := I) nabla2Du)
     (hthird : OneFormThirdCovDerivCommAt (I := I) Rm13
@@ -1120,8 +1039,8 @@ theorem roughLap_du_eq_d_lap_add_ric
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (x : M)
     (hcomm : OneFormCommutatorEvalAt (I := I) cov g Ric u roughDu x) :
-    inner0S (I := I) g x 1 (roughDu x) (differential1FormFun (I := I) u x) =
-      inner0S (I := I) g x 1
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 1 (roughDu x) (differential1FormFun (I := I) u x) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 1
           (differential1FormFun (I := I) (laplacian (I := I) cov g u) x)
           (differential1FormFun (I := I) u x) +
         ricciGradGrad (I := I) Ric g u x :=
@@ -1149,7 +1068,7 @@ theorem half_laplacian_gradNormSq_eq
           ricciGradGrad (I := I) Ric g u x := by
   have h_norm_fun :
       (fun y : M =>
-          inner0S (I := I) g y 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
             (differential1FormFun (I := I) u y)) =
         gradNormSq (I := I) g u := by
@@ -1172,7 +1091,7 @@ theorem fundamental_bochner
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInvAt)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInvAt)
     (nabla2Du :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (normSecond :
@@ -1180,7 +1099,7 @@ theorem fundamental_bochner
     (hlap :
       laplacian (I := I) cov g
         (fun y : M =>
-          inner0S (I := I) g y 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
             (differential1FormFun (I := I) u y)) x =
         scalarLapTraceAt (I := I) g normSecond)
@@ -1189,8 +1108,8 @@ theorem fundamental_bochner
     (hrough : RoughLap0SRealizesMetricTrace (I := I) g (s := 1) (roughDu x) nabla2Du)
     (hcomm : OneFormCommutatorEvalAt (I := I) cov g Ric u roughDu x)
     (hHessComp : ∀ slots : Fin 2 -> Idx,
-      component0S (I := I) basis (nablaDu x) slots =
-        component0S (I := I) basis (Hess x) slots) :
+      Coordinates.component0S (I := I) basis (nablaDu x) slots =
+        Coordinates.component0S (I := I) basis (Hess x) slots) :
     (1 / 2 : Real) * laplacian (I := I) cov g (gradNormSq (I := I) g u) x =
       g.inner x
           (gradientFun (I := I) g (laplacian (I := I) cov g u) x)
@@ -1199,18 +1118,18 @@ theorem fundamental_bochner
           ricciGradGrad (I := I) Ric g u x := by
   have hlapBasis : ScalarLaplacianRealizesTraceAtInBasis (I := I) cov g basis gInvAt
       (fun y : M =>
-        inner0S (I := I) g y 1
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
           (differential1FormFun (I := I) u y)
           (differential1FormFun (I := I) u y)) normSecond :=
     ScalarLaplacianRealizesTraceAt.toInBasis (I := I) cov g basis gInvAt
       hinv
       (fun y : M =>
-          inner0S (I := I) g y 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
             (differential1FormFun (I := I) u y)) normSecond
           (scalar_laplacian_trace_of_pair (I := I) cov g
             (fun y : M =>
-              inner0S (I := I) g y 1
+              DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
                 (differential1FormFun (I := I) u y)
                 (differential1FormFun (I := I) u y)) normSecond hlap)
   have hroughBasis : RoughLap0SRealizesMetricTraceInBasis (I := I) basis gInvAt
@@ -1218,7 +1137,7 @@ theorem fundamental_bochner
     rough_lap_one_form_realizes_metric_trace (I := I) g basis gInvAt
       nabla2Du (roughDu x) hrough hinv
   refine half_laplacian_gradNormSq_eq (I := I) cov g Ric u Hess nablaDu roughDu x ?_ ?_ ?_
-  · exact oneForm_norm_bochner_at (I := I) cov g basis gInvAt hinv
+  · exact oneForm_norm_bochner_coord (I := I) cov g basis gInvAt hinv
       (differential1FormFun (I := I) u) roughDu nablaDu nabla2Du
       (oneForm_norm_product_rule_of_trace (I := I) cov g basis gInvAt
         (differential1FormFun (I := I) u) nablaDu nabla2Du normSecond hlapBasis htrace)
@@ -1238,7 +1157,7 @@ theorem fundamental_bochner_of_terms
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInvAt)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInvAt)
     (X : Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (duSec : OneFormSection (I := I) (M := M))
@@ -1252,7 +1171,7 @@ theorem fundamental_bochner_of_terms
     (hlapTrace :
       laplacian (I := I) cov g
         (fun y : M =>
-          inner0S (I := I) g y 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
             (differential1FormFun (I := I) u y)) x =
         metricTrace0S2InBasis (I := I) basis gInvAt normSecond Fin.elim0)
@@ -1292,7 +1211,7 @@ theorem fundamental_bochner_of_terms_of_normSecond_realizes
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInvAt)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInvAt)
     (X : Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (duSec normDuSec : OneFormSection (I := I) (M := M))
@@ -1308,14 +1227,14 @@ theorem fundamental_bochner_of_terms_of_normSecond_realizes
     (hnormSecond : normSecondSec x = normSecond)
     (hnormDu : DuFieldRealizes (I := I)
       (fun y : M =>
-        inner0S (I := I) g y 1
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
           (differential1FormFun (I := I) u y)
           (differential1FormFun (I := I) u y)) normDuSec)
     (hnormHess : HessianRealizesNablaDuAt (I := I) cov normDuSec normSecondSec x)
     (hnormGrad : MDiffAt (T% fun y : M =>
       gradientFun (I := I) g
         (fun z : M =>
-          inner0S (I := I) g z 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g z 1
             (differential1FormFun (I := I) u z)
             (differential1FormFun (I := I) u z)) y) x)
     (hsecond : OneFormNormSecondProductInBasis (I := I) basis gInvAt
@@ -1331,7 +1250,7 @@ theorem fundamental_bochner_of_terms_of_normSecond_realizes
   have hlapDirect :
       laplacian (I := I) cov g
       (fun y : M =>
-        inner0S (I := I) g y 1
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
           (differential1FormFun (I := I) u y)
           (differential1FormFun (I := I) u y)) x =
         scalarLapTraceAt (I := I) g normSecond := by
@@ -1339,7 +1258,7 @@ theorem fundamental_bochner_of_terms_of_normSecond_realizes
       scalarLapTraceAt_of_nablaDu (I := I) cov g hmc basis gInvAt
         hinv
         (fun y : M =>
-          inner0S (I := I) g y 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
             (differential1FormFun (I := I) u y))
         normDuSec normSecondSec X hfields hnormDu hnormHess hnormGrad
@@ -1364,7 +1283,7 @@ theorem fundamental_bochner_of_components
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInvAt)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInvAt)
     (nabla2Du :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (normSecond :
@@ -1372,7 +1291,7 @@ theorem fundamental_bochner_of_components
     (hlap :
       laplacian (I := I) cov g
         (fun y : M =>
-          inner0S (I := I) g y 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
             (differential1FormFun (I := I) u y)) x =
         scalarLapTraceAt (I := I) g normSecond)
@@ -1382,8 +1301,8 @@ theorem fundamental_bochner_of_components
     (hdlap : TraceNablaHessianRealizesDLapAt (I := I) cov g u nabla2Du)
     (hricciComm : OneFormRicciTraceCommAt (I := I) g Ric u basis gInvAt nabla2Du)
     (hHessComp : ∀ slots : Fin 2 -> Idx,
-      component0S (I := I) basis (nablaDu x) slots =
-        component0S (I := I) basis (Hess x) slots) :
+      Coordinates.component0S (I := I) basis (nablaDu x) slots =
+        Coordinates.component0S (I := I) basis (Hess x) slots) :
     (1 / 2 : Real) * laplacian (I := I) cov g (gradNormSq (I := I) g u) x =
       g.inner x
           (gradientFun (I := I) g (laplacian (I := I) cov g u) x)
@@ -1409,16 +1328,16 @@ theorem fundamental_bochner_of_lc
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInvAt)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInvAt)
     (nabla2Du :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (normSecond :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (hlap :
       laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (fun y : M =>
-          inner0S (I := I) g y 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
             (differential1FormFun (I := I) u y)) x =
         scalarLapTraceAt (I := I) g normSecond)
@@ -1426,28 +1345,28 @@ theorem fundamental_bochner_of_lc
       (differential1FormFun (I := I) u x) (nablaDu x) nabla2Du normSecond)
     (hrough : RoughLap0SRealizesMetricTrace (I := I) g (s := 1) (roughDu x) nabla2Du)
     (hdlap : TraceNablaHessianRealizesDLapAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g u
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g u
         nabla2Du)
     (hsymm : OneFormLastTwoSymmAt (I := I) nabla2Du)
     (hthird : OneFormThirdCovDerivCommAt (I := I) Rm13
       (differential1FormFun (I := I) u x) nabla2Du)
     (hSkew : Rm13MetricSkewAt (I := I) g x (Rm13 x))
     (hHessComp : ∀ slots : Fin 2 -> Idx,
-      component0S (I := I) basis (nablaDu x) slots =
-        component0S (I := I) basis (Hess x) slots) :
+      Coordinates.component0S (I := I) basis (nablaDu x) slots =
+        Coordinates.component0S (I := I) basis (Hess x) slots) :
     (1 / 2 : Real) * laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (gradNormSq (I := I) g u) x =
       g.inner x
           (gradientFun (I := I) g
             (laplacian (I := I)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
                 u) x)
           (gradientFun (I := I) g u x) +
         hessianNormSq (I := I) g Hess x +
           ricciGradGrad (I := I) Ric g u x := by
   refine fundamental_bochner_of_components (I := I)
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g Ric
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g Ric
     u Hess nablaDu roughDu basis gInvAt hinv nabla2Du normSecond
     hlap htrace hrough hdlap ?_ hHessComp
   exact one_form_ricci_trace_comm_of_lc (I := I)
@@ -1467,7 +1386,7 @@ theorem fundamental_bochner_of_lc_terms
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInvAt)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInvAt)
     (X : Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (duSec : OneFormSection (I := I) (M := M))
@@ -1477,16 +1396,16 @@ theorem fundamental_bochner_of_lc_terms
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (hfields : SmoothBasisFieldsAt (I := I) basis X)
     (hHess : HessianRealizesNablaDuAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) duSec Hess
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) duSec Hess
         x)
     (hnabla : NablaOneFormRealizesAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) duSec
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) duSec
         nablaDu x)
     (hlapTrace :
       laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (fun y : M =>
-          inner0S (I := I) g y 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
             (differential1FormFun (I := I) u y)) x =
         metricTrace0S2InBasis (I := I) basis gInvAt normSecond Fin.elim0)
@@ -1494,19 +1413,19 @@ theorem fundamental_bochner_of_lc_terms
       (differential1FormFun (I := I) u x) (nablaDu x) nabla2Du normSecond)
     (hrough : RoughLap0SRealizesMetricTrace (I := I) g (s := 1) (roughDu x) nabla2Du)
     (hdlap : TraceNablaHessianRealizesDLapAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g u
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g u
         nabla2Du)
     (hsymm : OneFormLastTwoSymmAt (I := I) nabla2Du)
     (hthird : OneFormThirdCovDerivCommAt (I := I) Rm13
       (differential1FormFun (I := I) u x) nabla2Du)
     (hSkew : Rm13MetricSkewAt (I := I) g x (Rm13 x)) :
     (1 / 2 : Real) * laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (gradNormSq (I := I) g u) x =
       g.inner x
           (gradientFun (I := I) g
             (laplacian (I := I)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
                 u) x)
           (gradientFun (I := I) g u x) +
         hessianNormSq (I := I) g Hess x +
@@ -1522,7 +1441,7 @@ theorem fundamental_bochner_of_lc_terms
       basis gInvAt (differential1FormFun (I := I) u) nablaDu
       nabla2Du normSecond hsecond
   · exact hessian_components_of_nabla_du (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) basis X
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) basis X
         duSec Hess
       nablaDu hfields hHess hnabla
 
@@ -1539,7 +1458,7 @@ theorem fundamental_bochner_of_lc_terms_of_normSecond_realizes
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInvAt)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInvAt)
     (X : Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (duSec normDuSec : OneFormSection (I := I) (M := M))
@@ -1551,63 +1470,63 @@ theorem fundamental_bochner_of_lc_terms_of_normSecond_realizes
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
     (hfields : SmoothBasisFieldsAt (I := I) basis X)
     (hHess : HessianRealizesNablaDuAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) duSec Hess
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) duSec Hess
         x)
     (hnabla : NablaOneFormRealizesAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) duSec
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) duSec
         nablaDu x)
     (hnormSecond : normSecondSec x = normSecond)
     (hnormDu : DuFieldRealizes (I := I)
       (fun y : M =>
-        inner0S (I := I) g y 1
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
           (differential1FormFun (I := I) u y)
           (differential1FormFun (I := I) u y)) normDuSec)
     (hnormHess : HessianRealizesNablaDuAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
       normDuSec normSecondSec x)
     (hnormGrad : MDiffAt (T% fun y : M =>
       gradientFun (I := I) g
         (fun z : M =>
-          inner0S (I := I) g z 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g z 1
             (differential1FormFun (I := I) u z)
             (differential1FormFun (I := I) u z)) y) x)
     (hsecond : OneFormNormSecondProductInBasis (I := I) basis gInvAt
       (differential1FormFun (I := I) u x) (nablaDu x) nabla2Du normSecond)
     (hrough : RoughLap0SRealizesMetricTrace (I := I) g (s := 1) (roughDu x) nabla2Du)
     (hdlap : TraceNablaHessianRealizesDLapAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g u
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g u
         nabla2Du)
     (hsymm : OneFormLastTwoSymmAt (I := I) nabla2Du)
     (hthird : OneFormThirdCovDerivCommAt (I := I) Rm13
       (differential1FormFun (I := I) u x) nabla2Du)
     (hSkew : Rm13MetricSkewAt (I := I) g x (Rm13 x)) :
     (1 / 2 : Real) * laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (gradNormSq (I := I) g u) x =
       g.inner x
           (gradientFun (I := I) g
             (laplacian (I := I)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
                 u) x)
           (gradientFun (I := I) g u x) +
         hessianNormSq (I := I) g Hess x +
           ricciGradGrad (I := I) Ric g u x := by
   have hlapDirect :
       laplacian (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
       (fun y : M =>
-        inner0S (I := I) g y 1
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
           (differential1FormFun (I := I) u y)
           (differential1FormFun (I := I) u y)) x =
         scalarLapTraceAt (I := I) g normSecond := by
     simpa [hnormSecond] using
       scalarLapTraceAt_of_nablaDu (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
           (I := I) g)
         basis gInvAt hinv
         (fun y : M =>
-          inner0S (I := I) g y 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
             (differential1FormFun (I := I) u y))
         normDuSec normSecondSec X hfields hnormDu hnormHess hnormGrad
@@ -1618,11 +1537,11 @@ theorem fundamental_bochner_of_lc_terms_of_normSecond_realizes
       basis gInvAt (differential1FormFun (I := I) u) nablaDu
       nabla2Du normSecond hsecond
   · exact hessian_components_of_nabla_du (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) basis X
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) basis X
         duSec Hess
       nablaDu hfields hHess hnabla
 
-theorem fundamental_bochner_of_lc_terms_of_rm04_skew
+theorem fundamental_bochner_of_lc_terms_of_riemannCurvature_output_skew
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     [T2Space M]
     (g : SmoothRiemannianMetric I M)
@@ -1630,9 +1549,9 @@ theorem fundamental_bochner_of_lc_terms_of_rm04_skew
     (Rm13 : Tensor13Section (I := I) (M := M))
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm13 : rm13RealizesConnection (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) Rm13)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Rm13)
     (hRm04 : rm04RealizesConnection (I := I) g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Rm04)
     (hRic13 : ricciTensorRealizesRm13Trace (I := I) Ric Rm13)
     (u : M -> Real)
     (Hess nablaDu : (x : M) ->
@@ -1641,7 +1560,7 @@ theorem fundamental_bochner_of_lc_terms_of_rm04_skew
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInvAt : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInvAt)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInvAt)
     (X : Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (duSec : OneFormSection (I := I) (M := M))
@@ -1651,16 +1570,16 @@ theorem fundamental_bochner_of_lc_terms_of_rm04_skew
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (hfields : SmoothBasisFieldsAt (I := I) basis X)
     (hHess : HessianRealizesNablaDuAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) duSec Hess
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) duSec Hess
         x)
     (hnabla : NablaOneFormRealizesAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) duSec
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) duSec
         nablaDu x)
     (hlapTrace :
       laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (fun y : M =>
-          inner0S (I := I) g y 1
+          DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g y 1
             (differential1FormFun (I := I) u y)
             (differential1FormFun (I := I) u y)) x =
         metricTrace0S2InBasis (I := I) basis gInvAt normSecond Fin.elim0)
@@ -1668,19 +1587,19 @@ theorem fundamental_bochner_of_lc_terms_of_rm04_skew
       (differential1FormFun (I := I) u x) (nablaDu x) nabla2Du normSecond)
     (hrough : RoughLap0SRealizesMetricTrace (I := I) g (s := 1) (roughDu x) nabla2Du)
     (hdlap : TraceNablaHessianRealizesDLapAt (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g u
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g u
         nabla2Du)
     (hsymm : OneFormLastTwoSymmAt (I := I) nabla2Du)
     (hthird : OneFormThirdCovDerivCommAt (I := I) Rm13
       (differential1FormFun (I := I) u x) nabla2Du)
     (hRm04Skew : Rm04OutputSkewAt (I := I) (Rm04 x)) :
     (1 / 2 : Real) * laplacian (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
         (gradNormSq (I := I) g u) x =
       g.inner x
           (gradientFun (I := I) g
             (laplacian (I := I)
-              (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
                 u) x)
           (gradientFun (I := I) g u x) +
         hessianNormSq (I := I) g Hess x +
@@ -1690,7 +1609,7 @@ theorem fundamental_bochner_of_lc_terms_of_rm04_skew
     hfields hHess hnabla hlapTrace hsecond hrough hdlap
     hsymm hthird ?_
   exact rm13MetricSkewAt_of_realizes_outputSkew (I := I) g
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) Rm13 Rm04
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Rm13 Rm04
     hRm13 hRm04 hRm04Skew
 
 end DifferentialGeometry.Geometry.Curvature

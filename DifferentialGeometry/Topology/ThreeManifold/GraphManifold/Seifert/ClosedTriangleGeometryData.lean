@@ -1,47 +1,49 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
-import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+module
 
-/-!
-# Closed triangle blocks: cone data by hole and the model
+public import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleData
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.Rat
+import all Mathlib.Algebra.Star.Rat
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Rat.Cast.Defs
+import all Mathlib.Algebra.Order.Star.Rat
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
 
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§0). Seifert data with no port and three cones have no normal filling, `k = 3` and three fillings
-(`normals_eq_nil_of_closedTriangle`, `k_eq_three_of_closedTriangle`). For charts `C` of such a
-block, `C.closedHoleEquiv` names the fillings by their holes (`port_closedHoleEquiv`): hole `0` is
-the outer circle, holes `1`, `2` are centred at `3/2`, `-3/2`. The hole data `holeOrder`,
-`holeTwist`, `holeA`, `holeB` satisfy `2 ≤ p`, `gcd (p, q) = 1` and the Bézout identity of the
-chart matrix, and `orbChi = ∑ 1/pⱼ - 1`, `euler = -∑ qⱼ/pⱼ` (`orbChi_eq_holes`,
-`euler_eq_holes`). `closedConnectionModel` reads the sign of `orbChi` and whether `euler = 0`;
-its Thurston model is `closedTable` (`closedConnectionModel_thurston`), it is never hyperbolic, and
-its base is flat exactly when `orbChi = 0`, in which case the hole orders give CF's
-`EuclidShape` with the outer cone third (`closedEuclidShape`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open GC.Geometry GC.Endpoint
+open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace SeifertData
+namespace Data.SeifertData
 
 variable (d : SeifertData)
-
-theorem normals_eq_nil_of_closedTriangle (hc : d.ports = 0) (h3 : d.cones.length = 3) :
-    d.normals = [] := by
-  have h := d.ports_add_length_add_length
-  have hk := d.k_le_three
-  exact List.eq_nil_of_length_eq_zero (by omega)
-
-theorem k_eq_three_of_closedTriangle (hc : d.ports = 0) (h3 : d.cones.length = 3) : d.k = 3 := by
-  have h := d.ports_add_length_add_length
-  have hk := d.k_le_three
-  omega
 
 theorem fillingCount_eq_cones_of_closedTriangle (hc : d.ports = 0) (h3 : d.cones.length = 3) :
     d.fillingCount = d.cones.length := by
@@ -86,11 +88,11 @@ theorem closedConnectionModel_of_flat (h0 : d.orbChi = 0) :
     d.closedConnectionModel = if d.euler = 0 then .euclidean else .nil := by
   simp [closedConnectionModel, h0]
 
-end SeifertData
+end Data.SeifertData
 
-namespace SeifertBlockCharts
+namespace BlockCharts.SeifertBlockCharts
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d)
   (hc : d.ports = 0) (h3 : d.cones.length = 3)
 
 def closedHoleEquiv : Fin 3 ≃ Fin d.fillingCount :=
@@ -140,7 +142,7 @@ theorem matrix_closedHoleEquiv (j : Fin 3) :
   rw [C.matrix_eq, C.holeOrder_cast hc h3 j]
   rfl
 
-private theorem sum_cones_eq_holes (f : ℕ × ℤ → ℚ) :
+theorem sum_cones_eq_holes (f : ℕ × ℤ → ℚ) :
     (d.cones.map f).sum = ∑ j : Fin 3, f (d.cones[Fin.cast
       (d.fillingCount_eq_cones_of_closedTriangle hc h3) (C.closedHoleEquiv hc h3 j)]) := by
   rw [← List.ofFn_getElem_eq_map, List.sum_ofFn]
@@ -170,13 +172,13 @@ theorem two_le_holeOrder (j : Fin 3) : 2 ≤ C.holeOrder hc h3 j := by
 
 theorem orbChi_eq_holes :
     d.orbChi = ∑ j : Fin 3, 1 / (C.holeOrder hc h3 j : ℚ) - 1 := by
-  rw [SeifertData.orbChi, hc, C.sum_cones_eq_holes hc h3]
+  rw [Seifert.Data.SeifertData.orbChi, hc, C.sum_cones_eq_holes hc h3]
   simp only [C.cone_eq_hole hc h3, Fin.sum_univ_three, Nat.cast_zero, sub_zero]
   ring
 
 theorem euler_eq_holes :
     d.euler = -∑ j : Fin 3, (C.holeTwist hc h3 j : ℚ) / C.holeOrder hc h3 j := by
-  rw [SeifertData.euler, d.normals_eq_nil_of_closedTriangle hc h3, C.sum_cones_eq_holes hc h3]
+  rw [Seifert.Data.SeifertData.euler, d.normals_eq_nil_of_closedTriangle hc h3, C.sum_cones_eq_holes hc h3]
   simp only [C.cone_eq_hole hc h3, List.map_nil, List.sum_nil, add_zero]
 
 theorem sum_inv_holeOrder_of_flat (h0 : d.orbChi = 0) :
@@ -189,7 +191,7 @@ theorem sum_inv_holeOrder_of_flat (h0 : d.orbChi = 0) :
   push_cast at this
   exact this
 
-def closedEuclidShape (h0 : d.orbChi = 0) : EuclidShape where
+def closedEuclidShape (h0 : d.orbChi = 0) : Euclidean.EuclidShape where
   p₁ := C.holeOrder hc h3 1
   p₂ := C.holeOrder hc h3 2
   p₃ := C.holeOrder hc h3 0
@@ -198,6 +200,6 @@ def closedEuclidShape (h0 : d.orbChi = 0) : EuclidShape where
   two_le_p₃ := C.two_le_holeOrder hc h3 0
   sum_inv := C.sum_inv_holeOrder_of_flat hc h3 h0
 
-end SeifertBlockCharts
+end BlockCharts.SeifertBlockCharts
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

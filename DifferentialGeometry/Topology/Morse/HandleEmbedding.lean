@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
-import DifferentialGeometry.Topology.Handle.Embedding
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import DifferentialGeometry.Topology.Handle.Embedding
+public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+
+@[expose] public section
 
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+namespace DifferentialGeometry.Topology.Morse
 
-open CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 open DifferentialGeometry.Topology.Handle
 
 noncomputable section
@@ -47,12 +51,12 @@ private theorem morseNormalForm_cocoreParametrization {n k : ℕ} (hk : k ≤ n)
 private theorem cocoreCoordinates_cocoreModelPoint {n k : ℕ} (hk : k ≤ n)
     (ε r : ℝ) (hε : 0 < ε) (hr : r ≠ 0)
     (p : AttachingRegion k (n - k)) :
-    cocoreCoordinates hk ε r (cocoreModelPoint hk ε r p) = (p.1.val, p.2.val) := by
+    cocoreCoordinates hk ε r (Attachment.ManifoldHandle.cocoreModelPoint hk ε r p) = (p.1.val, p.2.val) := by
   have hs : ‖r • p.2.val‖ ^ 2 = r ^ 2 * ‖p.2.val‖ ^ 2 := by
     rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
   have hpos : 0 < Real.sqrt (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2) := by positivity
-  simp only [cocoreCoordinates, cocoreModelPoint, posPart_recombine, negPart_recombine,
-    negPart_cellMap_smul, hs, smul_smul, inv_mul_cancel₀ hpos.ne', inv_mul_cancel₀ hr,
+  simp only [cocoreCoordinates, Attachment.ManifoldHandle.cocoreModelPoint, posPart_recombine, negPart_recombine,
+    Attachment.negPart_cellMap_smul, hs, smul_smul, inv_mul_cancel₀ hpos.ne', inv_mul_cancel₀ hr,
     one_smul]
 
 private theorem cocoreCoordinates_norm_fst {n k : ℕ} (hk : k ≤ n)
@@ -106,6 +110,32 @@ private theorem contDiff_cocoreCoordinates {n k : ℕ} (hk : k ≤ n)
   exact (hsqrt.inv (fun y => by positivity) |>.smul hneg).prodMk
     ((contDiff_const (c := r⁻¹)).smul hpos)
 
+private theorem contDiffOn_stereographicValue {E : Type} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] (d : ℕ)
+    [Fact (Module.finrank ℝ E = d + 1)] (u : Metric.sphere (0 : E) 1) :
+    ContDiffOn ℝ ∞
+      ((OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) d
+        (ne_zero_of_mem_unit_sphere u)).repr ∘ stereoToFun u.val)
+      {v : E | inner ℝ u.val v ≠ 1} := by
+  exact (OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) d
+    (ne_zero_of_mem_unit_sphere u)).repr.contDiff.comp_contDiffOn
+    contDiffOn_stereoToFun
+
+private theorem mem_sphereChart_source {E : Type} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] (d : ℕ)
+    [Fact (Module.finrank ℝ E = d + 1)]
+    {X : Type} [TopologicalSpace X]
+    (h : X ≃ₜ Metric.sphere (0 : E) 1) (u v : X) :
+    v ∈ (h.toOpenPartialHomeomorph ≫ₕ stereographic' d (h u)).source ↔ v ≠ u := by
+  simp only [OpenPartialHomeomorph.trans_source,
+    Homeomorph.toOpenPartialHomeomorph_source, Set.univ_inter, Set.mem_preimage,
+    stereographic'_source, Set.mem_compl_iff, Set.mem_singleton_iff]
+  constructor
+  · intro hne heq
+    exact hne (congrArg h heq)
+  · intro hne heq
+    exact hne (h.injective heq)
+
 private def cellBoundaryChartValue (k : ℕ) [NeZero k] (u : CellBoundary k) :
     EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin (k - 1)) :=
   (OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) (k - 1)
@@ -120,9 +150,7 @@ private theorem contDiffOn_cellBoundaryChartValue (k : ℕ) [NeZero k]
     (u : CellBoundary k) :
     ContDiffOn ℝ ∞ (cellBoundaryChartValue k u)
       {v : EuclideanSpace ℝ (Fin k) | inner ℝ u.val v ≠ 1} := by
-  exact (OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) (k - 1)
-    (ne_zero_of_mem_unit_sphere (cellBoundarySphereHomeomorph k u))).repr.contDiff.comp_contDiffOn
-    contDiffOn_stereoToFun
+  exact contDiffOn_stereographicValue (k - 1) (cellBoundarySphereHomeomorph k u)
 
 private theorem cellBoundaryChart_target (k : ℕ) [NeZero k] (u : CellBoundary k) :
     (cellBoundaryChart k u).target = Set.univ := by
@@ -131,21 +159,16 @@ private theorem cellBoundaryChart_target (k : ℕ) [NeZero k] (u : CellBoundary 
 private theorem cellBoundaryChart_source_iff (k : ℕ) [NeZero k]
     (u v : CellBoundary k) :
     v ∈ (cellBoundaryChart k u).source ↔ inner ℝ u.val v.val ≠ 1 := by
-  have hu : ‖u.val‖ = 1 := u.property
-  have hv : ‖v.val‖ = 1 := v.property
-  simp only [cellBoundaryChart, OpenPartialHomeomorph.trans_source,
-    Homeomorph.toOpenPartialHomeomorph_source, Set.univ_inter, Set.mem_preimage,
-    stereographic'_source, Set.mem_compl_iff, Set.mem_singleton_iff]
-  have hval : cellBoundarySphereHomeomorph k v = cellBoundarySphereHomeomorph k u ↔
-      u.val = v.val := by
+  have hsrc : v ∈ (cellBoundaryChart k u).source ↔ v ≠ u :=
+    mem_sphereChart_source (k - 1) (cellBoundarySphereHomeomorph k) u v
+  have hval : v = u ↔ u.val = v.val := by
     constructor
     · intro h
       exact (congrArg Subtype.val h).symm
     · intro h
       exact Subtype.ext h.symm
-  change ¬cellBoundarySphereHomeomorph k v = cellBoundarySphereHomeomorph k u ↔ _
-  rw [hval]
-  exact (not_congr (inner_eq_one_iff_of_norm_eq_one (𝕜 := ℝ) hu hv)).symm
+  exact hsrc.trans ((not_congr hval).trans
+    (not_congr (inner_eq_one_iff_of_norm_eq_one (𝕜 := ℝ) u.property v.property)).symm)
 
 private theorem contDiff_cellBoundaryChart_symm_val (k : ℕ) [NeZero k]
     (u : CellBoundary k) :
@@ -189,11 +212,11 @@ private theorem contDiff_cocoreParametrization {n k : ℕ} (hk : k ≤ n)
     (ε r : ℝ) (hε : 0 < ε) :
     ContDiff ℝ ∞ (fun z : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
       cocoreParametrization hk ε r z.1 z.2) := by
-  simpa only [cocoreParametrization, negPart_cellMap_smul] using
-    recombine_contDiff_cocore hk r ε hε
+  simpa only [cocoreParametrization, Attachment.negPart_cellMap_smul] using
+    Attachment.recombine_contDiff_cocore hk r ε hε
 
 private theorem continuous_cocoreModelPoint {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) :
-    Continuous (cocoreModelPoint hk ε r) := by
+    Continuous (Attachment.ManifoldHandle.cocoreModelPoint hk ε r) := by
   have hu : Continuous (fun p : AttachingRegion k (n - k) => p.1.val) :=
     continuous_subtype_val.comp continuous_fst
   have hv : Continuous (fun p : AttachingRegion k (n - k) => p.2.val) :=
@@ -205,16 +228,16 @@ private theorem continuous_cocoreModelPoint {n k : ℕ} (hk : k ≤ n) (ε r : �
   have hp : Continuous (fun p : AttachingRegion k (n - k) =>
       (Real.sqrt (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2) • p.1.val, r • p.2.val)) :=
     (hs.smul hu).prodMk ((continuous_const (y := r)).smul hv)
-  unfold cocoreModelPoint
-  simp only [negPart_cellMap_smul]
-  exact (continuous_recombine hk).comp hp
+  unfold Attachment.ManifoldHandle.cocoreModelPoint
+  simp only [Attachment.negPart_cellMap_smul]
+  exact (Attachment.continuous_recombine hk).comp hp
 
 private theorem isEmbedding_cocoreModelPoint {n k : ℕ} (hk : k ≤ n)
     (ε r : ℝ) (hε : 0 < ε) (hr : r ≠ 0) :
-    Topology.IsEmbedding (cocoreModelPoint hk ε r) := by
+    Topology.IsEmbedding (Attachment.ManifoldHandle.cocoreModelPoint hk ε r) := by
   apply Topology.IsEmbedding.of_comp (continuous_cocoreModelPoint hk ε r)
     (contDiff_cocoreCoordinates hk ε r hε).continuous
-  have heq : cocoreCoordinates hk ε r ∘ cocoreModelPoint hk ε r =
+  have heq : cocoreCoordinates hk ε r ∘ Attachment.ManifoldHandle.cocoreModelPoint hk ε r =
       fun p : AttachingRegion k (n - k) => (p.1.val, p.2.val) :=
     funext (cocoreCoordinates_cocoreModelPoint hk ε r hε hr)
   rw [heq]
@@ -223,12 +246,12 @@ private theorem isEmbedding_cocoreModelPoint {n k : ℕ} (hk : k ≤ n)
 theorem isEmbedding_cocoreAttachingEmbedding {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ)
     {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ (MorseModel n) H} {f : M → ℝ}
-    (data : MorseChart n k hk c I f) (hε : 0 < ε) (hr : r ≠ 0)
+    (data : Attachment.ManifoldHandle.MorseChart n k hk c I f) (hε : 0 < ε) (hr : r ≠ 0)
     (hεr : Real.sqrt (2 * ε + 2 * r ^ 2) ≤ data.R) :
-    Topology.IsEmbedding (cocoreAttachingEmbedding hk c ε r data hε hεr) := by
+    Topology.IsEmbedding (Attachment.ManifoldHandle.cocoreAttachingEmbedding hk c ε r data hε hεr) := by
   let g : AttachingRegion k (n - k) → data.χ.source := fun p =>
-    ⟨cocoreModelPoint hk ε r p,
-      data.closedBall_subset_source _ ((cocoreModelPoint_norm_le hk ε r hε.le p).trans hεr)⟩
+    ⟨Attachment.ManifoldHandle.cocoreModelPoint hk ε r p,
+      data.closedBall_subset_source _ ((Attachment.ManifoldHandle.cocoreModelPoint_norm_le hk ε r hε.le p).trans hεr)⟩
   have hg : Topology.IsEmbedding g := Topology.IsEmbedding.subtypeVal.of_comp_iff.mp
     (isEmbedding_cocoreModelPoint hk ε r hε hr)
   apply Topology.IsEmbedding.subtypeVal.of_comp_iff.mp
@@ -239,7 +262,7 @@ section LevelChart
 variable {m k : ℕ} (hk : k ≤ m + 1) (c ε r : ℝ)
   {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} {f : M → ℝ}
-  (data : MorseChart (m + 1) k hk c I f) [NeZero k]
+  (data : Attachment.ManifoldHandle.MorseChart (m + 1) k hk c I f) [NeZero k]
   (pole : CellBoundary k)
   (b : OpenPartialHomeomorph (EuclideanSpace ℝ (Fin (m + 1 - k)))
     (EuclideanSpace ℝ (Fin ((m + 1 - k - 1) + 1))))
@@ -348,13 +371,13 @@ private theorem cocoreLevelChartForward_cocore (hε : 0 < ε) (hr : r ≠ 0)
     (hεr : Real.sqrt (2 * ε + 2 * r ^ 2) ≤ data.R)
     (p : AttachingRegion k (m + 1 - k)) :
     cocoreLevelChartForward hk c ε r data pole b
-      (cocoreAttachingEmbedding hk c ε r data hε hεr p) =
+      (Attachment.ManifoldHandle.cocoreAttachingEmbedding hk c ε r data hε hεr p) =
       (cellBoundaryChart k pole p.1, b p.2.val) := by
-  have hsrc : cocoreModelPoint hk ε r p ∈ data.χ.source :=
-    data.closedBall_subset_source _ ((cocoreModelPoint_norm_le hk ε r hε.le p).trans hεr)
+  have hsrc : Attachment.ManifoldHandle.cocoreModelPoint hk ε r p ∈ data.χ.source :=
+    data.closedBall_subset_source _ ((Attachment.ManifoldHandle.cocoreModelPoint_norm_le hk ε r hε.le p).trans hεr)
   change (cellBoundaryChartValue k pole
-      (cocoreCoordinates hk ε r (data.χ.symm (data.χ (cocoreModelPoint hk ε r p)))).1,
-    b (cocoreCoordinates hk ε r (data.χ.symm (data.χ (cocoreModelPoint hk ε r p)))).2) = _
+      (cocoreCoordinates hk ε r (data.χ.symm (data.χ (Attachment.ManifoldHandle.cocoreModelPoint hk ε r p)))).1,
+    b (cocoreCoordinates hk ε r (data.χ.symm (data.χ (Attachment.ManifoldHandle.cocoreModelPoint hk ε r p)))).2) = _
   rw [data.χ.left_inv hsrc, cocoreCoordinates_cocoreModelPoint hk ε r hε hr p,
     cellBoundaryChartValue_apply]
 
@@ -363,17 +386,17 @@ private theorem cocore_mem_cocoreLevelChartSource (hε : 0 < ε) (hr : r ≠ 0)
     (hεr' : Real.sqrt (2 * ε + 2 * r ^ 2) < data.smoothRadius)
     (p : AttachingRegion k (m + 1 - k))
     (hp₁ : p.1 ∈ (cellBoundaryChart k pole).source) (hp₂ : p.2.val ∈ b.source) :
-    cocoreAttachingEmbedding hk c ε r data hε hεr.le p ∈
+    Attachment.ManifoldHandle.cocoreAttachingEmbedding hk c ε r data hε hεr.le p ∈
       cocoreLevelChartSource hk c ε r data pole b := by
-  have hR := (cocoreModelPoint_norm_le hk ε r hε.le p).trans_lt hεr
-  have hR' := (morseNorm_piNorm_le (cocoreModelPoint hk ε r p)).trans_lt
-    ((cocoreModelPoint_norm_le hk ε r hε.le p).trans_lt hεr')
+  have hR := (Attachment.ManifoldHandle.cocoreModelPoint_norm_le hk ε r hε.le p).trans_lt hεr
+  have hR' := (morseNorm_piNorm_le (Attachment.ManifoldHandle.cocoreModelPoint hk ε r p)).trans_lt
+    ((Attachment.ManifoldHandle.cocoreModelPoint_norm_le hk ε r hε.le p).trans_lt hεr')
   have hsrc := data.closedBall_subset_source _ hR.le
   refine ⟨data.χ.map_source hsrc, ?_⟩
-  change data.χ.symm (data.χ (cocoreModelPoint hk ε r p)) ∈
+  change data.χ.symm (data.χ (Attachment.ManifoldHandle.cocoreModelPoint hk ε r p)) ∈
     cocoreLevelChartModelSet hk c ε r data pole b
   rw [data.χ.left_inv hsrc]
-  change morseNorm (m + 1) (cocoreModelPoint hk ε r p) < data.R ∧ _
+  change morseNorm (m + 1) (Attachment.ManifoldHandle.cocoreModelPoint hk ε r p) < data.R ∧ _
   refine ⟨hR, hR', ?_, ?_⟩
   · rw [cocoreCoordinates_cocoreModelPoint hk ε r hε hr p]
     exact (cellBoundaryChart_source_iff k pole p.1).mp hp₁
@@ -467,7 +490,7 @@ private theorem continuousOn_cocoreLevelChartInverse (hε : 0 < ε)
     (hb : ContDiffOn ℝ ∞ b.symm b.target) (x₀ : LevelSetSpace f (c - ε)) :
     ContinuousOn (cocoreLevelChartInverse hk c ε r data pole b x₀)
       (cocoreLevelChartTarget hk c ε r data pole b) := by
-  apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+  apply Topology.IsEmbedding.subtypeVal.isInducing.continuousOn_iff.mpr
   have hi : ContinuousOn (cocoreLevelChartInvPoint hk ε r pole b)
       (cocoreLevelChartTarget hk c ε r data pole b) :=
     (contDiffOn_cocoreLevelChartInvPoint hk ε r pole b hε hb).continuousOn.mono
@@ -567,12 +590,32 @@ private def cocoreChartEquiv {m k : ℕ} (hk : k ≤ m + 1)
       Module.finrank_pi]
     omega)).toContinuousLinearEquiv
 
+private theorem linearChart_mem_maximalAtlas
+    {E Q : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    {X : Type} [TopologicalSpace X] [ChartedSpace E X]
+    [IsManifold 𝓘(ℝ, E) ∞ X]
+    (e : OpenPartialHomeomorph X Q) (L : Q ≃L[ℝ] E)
+    (he : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, Q) ∞ e e.source)
+    (he' : ContMDiffOn 𝓘(ℝ, Q) 𝓘(ℝ, E) ∞ e.symm e.target) :
+    e.trans L.toHomeomorph.toOpenPartialHomeomorph ∈
+      IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ X := by
+  apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
+  · change ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (L ∘ e) _
+    simpa only [OpenPartialHomeomorph.trans_source,
+      Homeomorph.toOpenPartialHomeomorph_source, Set.preimage_univ, Set.inter_univ] using
+      L.contDiff.contMDiff.comp_contMDiffOn he
+  · change ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (e.symm ∘ L.symm) _
+    apply he'.comp L.symm.contDiff.contMDiff.contMDiffOn
+    intro z hz
+    exact hz.2
+
 theorem isSmoothEmbedding_cocoreAttachingEmbedding {m k : ℕ} (hk : k ≤ m + 1)
     (c ε r : ℝ) {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M]
     [ChartedSpace H M]
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} [I.Boundaryless]
     [IsManifold I (⊤ : WithTop ℕ∞) M] {f : M → ℝ}
-    (data : MorseChart (m + 1) k hk c I f)
+    (data : Attachment.ManifoldHandle.MorseChart (m + 1) k hk c I f)
     (hε : 0 < ε) (hr : r ≠ 0)
     (hεr : Real.sqrt (2 * ε + 2 * r ^ 2) < data.R)
     (hεr' : Real.sqrt (2 * ε + 2 * r ^ 2) < data.smoothRadius)
@@ -583,7 +626,7 @@ theorem isSmoothEmbedding_cocoreAttachingEmbedding {m k : ℕ} (hk : k ≤ m + 1
     letI := manifoldLevelSetChartedSpace I f (c - ε) hf hreg
     Manifold.IsSmoothEmbedding
       ((𝓡 (k - 1)).prod (modelWithCornersEuclideanHalfSpace ((m + 1 - k - 1) + 1)))
-      𝓘(ℝ, MorseModel m) ∞ (cocoreAttachingEmbedding hk c ε r data hε hεr.le) := by
+      𝓘(ℝ, MorseModel m) ∞ (Attachment.ManifoldHandle.cocoreAttachingEmbedding hk c ε r data hε hεr.le) := by
   classical
   let _ := cellBoundaryChartedSpace k
   let _ := cellBoundaryIsManifold k
@@ -596,7 +639,7 @@ theorem isSmoothEmbedding_cocoreAttachingEmbedding {m k : ℕ} (hk : k ≤ m + 1
     (modelWithCornersEuclideanHalfSpace ((m + 1 - k - 1) + 1))
   let Q := EuclideanSpace ℝ (Fin (k - 1)) ×
     EuclideanSpace ℝ (Fin ((m + 1 - k - 1) + 1))
-  let f₀ := cocoreAttachingEmbedding hk c ε r data hε hεr.le
+  let f₀ := Attachment.ManifoldHandle.cocoreAttachingEmbedding hk c ε r data hε hεr.le
   refine ⟨?_, isEmbedding_cocoreAttachingEmbedding hk c ε r data hε hr hεr.le⟩
   apply Manifold.IsImmersionOfComplement.isImmersion (F := PUnit.{1})
   intro p
@@ -606,26 +649,22 @@ theorem isSmoothEmbedding_cocoreAttachingEmbedding {m k : ℕ} (hk : k ≤ m + 1
   let e := cocoreLevelChart hk c ε r data (-p.1) b hε hr hb' (f₀ p)
   let L := cocoreChartEquiv hk
   let ψ := e.trans L.toHomeomorph.toOpenPartialHomeomorph
-  have hsource : ψ.source = e.source := by simp [ψ]
+  have hsource : ψ.source = e.source := by
+    simp only [ψ, OpenPartialHomeomorph.trans_source,
+      Homeomorph.toOpenPartialHomeomorph_source, Set.preimage_univ, Set.inter_univ]
   have hψ : ψ ∈ IsManifold.maximalAtlas 𝓘(ℝ, MorseModel m) ∞
       (LevelSetSpace f (c - ε)) := by
-    apply ψ.mem_maximalAtlas_of_contMDiffOn
-    · change ContMDiffOn 𝓘(ℝ, MorseModel m) 𝓘(ℝ, MorseModel m) ∞ (L ∘ e) ψ.source
-      rw [hsource]
-      exact L.contDiff.contMDiff.comp_contMDiffOn
-        (contMDiffOn_cocoreLevelChartForward hk c ε r data (-p.1) b hf hreg hε hb)
-    · change ContMDiffOn 𝓘(ℝ, MorseModel m) 𝓘(ℝ, MorseModel m) ∞ (e.symm ∘ L.symm) ψ.target
-      apply (contMDiffOn_cocoreLevelChartInverse hk c ε r data (-p.1) b
-        hf hreg hε hb' (f₀ p)).comp L.symm.contDiff.contMDiff.contMDiffOn
-      intro z hz
-      exact hz.2
+    exact linearChart_mem_maximalAtlas e L
+      (contMDiffOn_cocoreLevelChartForward hk c ε r data (-p.1) b hf hreg hε hb)
+      (contMDiffOn_cocoreLevelChartInverse hk c ε r data (-p.1) b
+        hf hreg hε hb' (f₀ p))
   have hvalue : ∀ q : AttachingRegion k (m + 1 - k), ψ (f₀ q) = L ((d.extend Iatt) q) := by
     intro q
     change L (cocoreLevelChartForward hk c ε r data (-p.1) b (f₀ q)) = _
     rw [cocoreLevelChartForward_cocore hk c ε r data (-p.1) b hε hr hεr.le q, hbval]
     rfl
   apply Manifold.IsImmersionAtOfComplement.mk_of_continuousAt
-    (contMDiff_cocoreAttachingEmbedding hk c ε r data hε hεr.le hεr' hf hreg).continuous.continuousAt
+    (Attachment.ManifoldHandle.contMDiff_cocoreAttachingEmbedding hk c ε r data hε hεr.le hεr' hf hreg).continuous.continuousAt
     ((ContinuousLinearEquiv.prodUnique ℝ Q PUnit).trans L) d ψ
     (mem_chart_source _ _) ?_ (IsManifold.chart_mem_maximalAtlas p) hψ
   · intro y hy
@@ -637,4 +676,4 @@ theorem isSmoothEmbedding_cocoreAttachingEmbedding {m k : ℕ} (hk : k ≤ m + 1
 
 end
 
-end DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+end DifferentialGeometry.Topology.Morse

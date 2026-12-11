@@ -3,14 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Algebra.Polynomial.BigOperators
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceTowerExistence
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImage
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceRestrict
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
+module
+
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
+
+@[expose] public section
 
 open Set Topology Filter
 
@@ -436,7 +435,7 @@ theorem mem_levelComplex_faces_of_mem_space (i : ℕ) {v : EuclideanSpace ℝ (F
       (nhdsWithin_mono _ hmaps hW)
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhdsWithin_iff.mp hpre
   have hσne : σ.Nonempty := ⟨v, hvσ⟩
-  have hb : σ.centroid ℝ id ∈ openSimplex σ := centroid_mem_openSimplex hσne
+  have hb : σ.centroid ℝ id ∈ Analysis.Convex.openSimplex σ := centroid_mem_openSimplex hσne
   have hvhull : v ∈ convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin (2 * n + 1)))) :=
     subset_convexHull ℝ _ (Finset.mem_coe.mpr hvσ)
   have hcts : Continuous fun r : ℝ => σ.centroid ℝ id + r • (v - σ.centroid ℝ id) := by
@@ -447,11 +446,11 @@ theorem mem_levelComplex_faces_of_mem_space (i : ℕ) {v : EuclideanSpace ℝ (F
   obtain ⟨r, ⟨hr0, hr1⟩, hr⟩ :=
     ((show ∀ᶠ r in 𝓝[<] (1 : ℝ), r ∈ Ioo (0 : ℝ) 1 from Ioo_mem_nhdsLT one_pos).and
       (hnear.filter_mono nhdsWithin_le_nhds)).exists
-  have hyopen : σ.centroid ℝ id + r • (v - σ.centroid ℝ id) ∈ openSimplex σ :=
+  have hyopen : σ.centroid ℝ id + r • (v - σ.centroid ℝ id) ∈ Analysis.Convex.openSimplex σ :=
     add_smul_sub_mem_openSimplex hb hvhull hr0.le hr1
   have hyj : σ.centroid ℝ id + r • (v - σ.centroid ℝ id) ∈
       (T.levelComplex hcard (max m (i + 2))).space :=
-    (T.levelComplex hcard _).convexHull_subset_space hσj (openSimplex_subset_convexHull σ hyopen)
+    (T.levelComplex hcard _).convexHull_subset_space hσj (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hyopen)
   have hFy : T.limitMap hcard (σ.centroid ℝ id + r • (v - σ.centroid ℝ id)) ∈
       T.limitMap hcard '' (T.levelComplex hcard (i + 2)).space := by
     rw [T.image_limitMap_levelComplex hcard]
@@ -649,7 +648,7 @@ theorem isPiecewiseAffineOn_chart_symm_limitMap : ∀ e ∈ atlas (EuclideanSpac
   have hc : ContinuousWithinAt e.symm (e.target ∩ e.symm ⁻¹' U) y :=
     (e.continuousOn_symm y hy.1).mono inter_subset_left
   have hpre : e.symm ⁻¹' T.coreSpace (i + 2) ∈ 𝓝[e.target ∩ e.symm ⁻¹' U] y :=
-    hc.preimage_mem_nhdsWithin' (nhdsWithin_mono _ (image_subset_iff.mpr fun _ hy' => hy'.2) hW)
+    hc.preimage_mem_nhdsWithin' (nhdsWithin_mono _ (image_subset_iff.mpr fun _ hy' => by exact hy'.2) hW)
   refine ((hP y ⟨hy.1, hiW⟩).congr
     (g := Function.invFunOn (T.limitMap hcard) (T.limitComplex hcard).space ∘ e.symm)
     fun y' hy' => ?_).of_subset_of_mem_nhdsWithin

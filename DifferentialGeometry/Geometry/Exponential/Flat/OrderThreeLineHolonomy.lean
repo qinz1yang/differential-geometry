@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.DihedralThreeTorsion
-import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
+module
 
-/-!
-An actual free oriented lattice deck group preserving a line and containing a nontrivial
-order-three rotation has cyclic holonomy. A reversal and its product with that rotation
-are actual half-turns, which give the excluded dihedral-three affine relation.
--/
+public import DifferentialGeometry.Geometry.Exponential.Flat.DihedralThreeTorsion
+public import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
+public import DifferentialGeometry.Geometry.Exponential.Flat.LineReverseInvolution
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeAxis
+
+public section
 
 set_option autoImplicit false
 
@@ -13,7 +13,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -85,4 +85,4 @@ theorem affineFree_orderThree_normalizerHolonomy_isCyclic (G : Subgroup (E3 ≃�
   exact affineFree_orderThree_lineHolonomy_isCyclic G b hb hfree hpos q hq hline
     g hg3 hgn hfix
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

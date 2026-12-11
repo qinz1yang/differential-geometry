@@ -1,19 +1,23 @@
-import DifferentialGeometry.Geometry.Neck.ControlledCollarPatch
-import DifferentialGeometry.Geometry.Neck.RegularEndpoints
-import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
-import DifferentialGeometry.Topology.Ehresmann.BoundaryAnnulus
+module
+
+public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+public import DifferentialGeometry.Geometry.Neck.ControlledCollarPatch
+public import DifferentialGeometry.Geometry.Neck.RegularEndpoints
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryAnnulus
+
+public section
 
 noncomputable section
 open Set Filter Topology
 open scoped Manifold ContDiff BigOperators
 open DifferentialGeometry DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Geometry.Affine DifferentialGeometry.Geometry.Boundary
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Ehresmann
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 private theorem subset_interior_of_closed_separator

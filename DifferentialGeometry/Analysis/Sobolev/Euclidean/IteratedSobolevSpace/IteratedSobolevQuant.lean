@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevSupportPromotion
-import DifferentialGeometry.Analysis.Estimates.WeightedSums
+module
 
+public import DifferentialGeometry.Analysis.Estimates.WeightedSums
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
+
+public section
 
 noncomputable section
 
@@ -26,15 +31,6 @@ theorem wkpNorm_succ_le
   le_of_eq (wkpNorm_succ_eq_eLpNorm_add_sum_partial (d := d) k p Ω u)
 
 omit [NeZero d] in
-theorem wkpNorm_le_wkpNorm_succ_sum
-    (k : ℕ) (p : ℝ≥0∞) (Ω : Set E) (u : E → ℝ) :
-    eLpNorm u p (volume.restrict Ω) +
-      ∑ i : Fin d,
-        iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i u Ω) Ω ≤
-      iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω :=
-  le_of_eq (wkpNorm_succ_eq_eLpNorm_add_sum_partial (d := d) k p Ω u).symm
-
-omit [NeZero d] in
 theorem wkpNorm_succ_le_wkpNorm_add_sum_partial
     (k : ℕ) (p : ℝ≥0∞) (Ω : Set E) (u : E → ℝ) :
     iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω ≤
@@ -55,31 +51,6 @@ theorem eLpNorm_le_wkpNorm
   have h0 : iteratedWeakSobolevNorm (d := d) 0 p u Ω ≤ iteratedWeakSobolevNorm (d := d) k p u Ω :=
     wkpNorm_mono_order (d := d) (Nat.zero_le k) u Ω
   rwa [wkpNorm_zero (d := d) p u Ω] at h0
-
-omit [NeZero d] in
-theorem wkpNorm_chosenWeakPartial_le
-    (k : ℕ) {p : ℝ≥0∞} {Ω : Set E} (u : E → ℝ) (i : Fin d) :
-    iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i u Ω) Ω ≤
-      iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω :=
-  wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) k u i
-
-omit [NeZero d] in
-theorem MemWkp.finset_sum
-    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
-    {ι : Type*} (s : Finset ι) (f : ι → E → ℝ)
-    (hf : ∀ i ∈ s, MemWkp (d := d) k p (f i) Ω) :
-    MemWkp (d := d) k p (fun x => ∑ i ∈ s, f i x) Ω := by
-  classical
-  induction s using Finset.induction with
-  | empty =>
-      simpa using MemWkp_zero_fun (d := d) hp hΩ
-  | insert a t ha iht =>
-      have h_split : (fun x => ∑ i ∈ insert a t, f i x) =
-          (fun x => f a x + ∑ i ∈ t, f i x) := by
-        funext x; rw [Finset.sum_insert ha]
-      rw [h_split]
-      refine MemWkp.add (d := d) hp hΩ (hf a (Finset.mem_insert_self a t)) ?_
-      exact iht (fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
 omit [NeZero d] in
 theorem wkpNorm_sum_le
@@ -105,7 +76,7 @@ theorem wkpNorm_sum_le
       have hs_mem : ∀ i ∈ s, MemWkp (d := d) k p (f i) Ω :=
         fun i hi => hf i (Finset.mem_insert_of_mem hi)
       have h_sum_mem : MemWkp (d := d) k p (fun x => ∑ i ∈ s, f i x) Ω :=
-        MemWkp.finset_sum (d := d) hp hΩ s f hs_mem
+        DifferentialGeometry.Analysis.Sobolev.Euclidean.memWkp_finset_sum (d := d) hp hΩ s f hs_mem
       have h_triangle :=
         wkpNorm_add_le (d := d) hp hΩ ha_mem h_sum_mem
       exact h_triangle.trans (add_le_add (le_refl _) (ih hs_mem))
@@ -430,13 +401,13 @@ theorem wkpNorm_extend_zero
       h_uWj hu_support hu_compact
   rw [eLpNorm_congr_ae h_iter_ae]
   have h_meas_Ω : MeasurableSet Ω := hΩ.measurableSet
-  rw [eLpNorm_indicator_eq_eLpNorm_restrict h_meas_Ω,
+  rw [eLpNorm_indicator_eq_eLpNorm_restrict h_meas_Ω.nullMeasurableSet,
     Measure.restrict_restrict_of_subset hΩV]
 
 section SupportPromotion
 
 theorem wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact
-    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω Ω' K : Set E} {u : E → ℝ}
     (hΩ_open : IsOpen Ω) (hΩ'_open : IsOpen Ω')
     (hK_compact : IsCompact K) (hKΩ' : K ⊆ Ω')
@@ -460,7 +431,7 @@ theorem wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact
     exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport (d := d)
       hχ_smooth hχ_compact k
   obtain ⟨K_prom, hK_prom_pos, hK_prom_bound⟩ :=
-    wkpNorm_smul_smooth_bounded_le (d := d) k hp hp_top hΩ'_open hχ_smooth hC_nn
+    wkpNorm_smul_smooth_bounded_le (d := d) k hp hΩ'_open hχ_smooth hC_nn
       (fun j hj x hx => hC_bound x j hj)
   refine ⟨K_prom, hK_prom_pos, ?_⟩
   have hv_memWkp_Ω' : MemWkp (d := d) k p v Ω' :=
@@ -498,7 +469,7 @@ theorem wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact
           hK_prom_bound hu_precompact
 
 theorem wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact_uniform
-    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω Ω' K : Set E}
     (hΩ_open : IsOpen Ω) (hΩ'_open : IsOpen Ω')
     (hK_compact : IsCompact K) (hKΩ' : K ⊆ Ω')
@@ -522,7 +493,7 @@ theorem wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact_uniform
     exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport (d := d)
       hχ_smooth hχ_compact k
   obtain ⟨K_prom, hK_prom_pos, hK_prom_bound⟩ :=
-    wkpNorm_smul_smooth_bounded_le (d := d) k hp hp_top hΩ'_open hχ_smooth hC_nn
+    wkpNorm_smul_smooth_bounded_le (d := d) k hp hΩ'_open hχ_smooth hC_nn
       (fun j hj x hx => hC_bound x j hj)
   refine ⟨K_prom, hK_prom_pos, fun u hu_ae_zero hu_precompact => ?_⟩
   set v : E → ℝ := fun x => χ x * u x with hv_def

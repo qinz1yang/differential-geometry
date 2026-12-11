@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.CubicalBoundary
-import DifferentialGeometry.Topology.Homotopy.SquareFilling
+module
+
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import DifferentialGeometry.Topology.Homotopy.SquareFilling
+
+public section
 
 noncomputable section
 open scoped unitInterval

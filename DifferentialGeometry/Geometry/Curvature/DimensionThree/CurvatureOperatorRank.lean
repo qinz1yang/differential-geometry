@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
+public import DifferentialGeometry.Analysis.Matrix.Rank
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,8 +13,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Bundle
-open scoped Manifold ContDiff
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E]
@@ -58,11 +63,11 @@ theorem metricCurvatureOperatorMatrixAt_eq_diagonal_of_ricciDiag
   have hcomp := standardRmComp_eq_diag (I := I) htrace hnegdiag
   ext i j
   change standardRmCompAt (I := I) basis Rm
-      (bivectorIndex3 i).1 (bivectorIndex3 i).2
-      (bivectorIndex3 j).2 (bivectorIndex3 j).1 = _
+      (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+      (Analysis.LinearAlgebra.bivectorIndex3 j).2 (Analysis.LinearAlgebra.bivectorIndex3 j).1 = _
   rw [hcomp]
   fin_cases i <;> fin_cases j <;>
-    simp [curvatureOperatorDiagonal3, bivectorIndex3, Matrix.diagonal,
+    simp [curvatureOperatorDiagonal3, Analysis.LinearAlgebra.bivectorIndex3, Matrix.diagonal,
       standardRmDiag3, ricciDiag3, ricciEigenScalar3, delta3,
       sec12Ric3, sec13Ric3, sec23Ric3] <;> ring
 
@@ -143,24 +148,8 @@ noncomputable def metricCurvatureOperatorRankAt
 
 private theorem matrix_fin3_rank_eq_zero_iff
     (A : Matrix (Fin 3) (Fin 3) Real) :
-    A.rank = 0 ↔ A = 0 := by
-  constructor
-  · intro h
-    have hfin : Module.finrank Real (LinearMap.range A.mulVecLin) = 0 := by
-      simpa only [Matrix.rank] using h
-    have hrange : LinearMap.range A.mulVecLin = ⊥ :=
-      (Submodule.finrank_eq_zero (R := Real)).mp hfin
-    have hlin : A.mulVecLin = 0 := LinearMap.range_eq_bot.mp hrange
-    ext i j
-    have hcol : A.col j = 0 := by
-      have hmul : A.mulVec (Pi.single j (1 : Real)) = 0 := by
-        rw [← Matrix.mulVecLin_apply]
-        exact congrArg (fun L => L (Pi.single j (1 : Real))) hlin
-      simpa only [Matrix.mulVec_single_one] using hmul
-    exact congrFun hcol i
-  · intro h
-    rw [h]
-    exact Matrix.rank_zero
+    A.rank = 0 ↔ A = 0 :=
+  Matrix.rank_eq_zero_iff
 
 omit [SigmaCompactSpace M] in
 theorem metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal
@@ -214,8 +203,8 @@ theorem metricCurvatureOperatorRankAt_eq_zero_iff
       change tensor04StandardAt (I := I) (M := M)
         (metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x :
           Tensor04At (I := I) (M := M) x)
-        (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-        (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1) = _
+        (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+        (basis (Analysis.LinearAlgebra.bivectorIndex3 j).2) (basis (Analysis.LinearAlgebra.bivectorIndex3 j).1) = _
       rw [metricAlgebraicCurvatureTensorAt_coe, hzero]
       simp
     rw [hmat]

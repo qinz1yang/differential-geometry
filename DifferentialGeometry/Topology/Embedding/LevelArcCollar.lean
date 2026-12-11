@@ -1,10 +1,13 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.Calculus.Deriv.Prod
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology
@@ -98,7 +101,7 @@ private theorem exists_partialDiffeomorph_level_rectification
     rw [hbase u hu, hbase v hv] at he
     exact Prod.ext rfl (hβinj hu hv he)
   obtain ⟨C, hKC, hCF⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
     hF hK hne hFi
   have hHid : EqOn (fun p => (f (F p), p.2)) id K := by
     rintro ⟨t, u⟩ ⟨ht, hu⟩
@@ -107,7 +110,7 @@ private theorem exists_partialDiffeomorph_level_rectification
     change (f (F (a, u)), u) = (a, u)
     rw [hbase u hu, hlevel u hu]
   obtain ⟨A, hKA, hAH⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
     hH hK hne (by intro p hp q hq he; simpa only [hHid hp, hHid hq, id_eq] using he)
   have hAK (p : ℝ × ℝ) (hp : p ∈ K) : A p = p := (congrFun hAH p).trans (hHid hp)
   have hAiK (p : ℝ × ℝ) (hp : p ∈ K) : A.symm p = p := by
@@ -134,7 +137,7 @@ private theorem exists_partialDiffeomorph_level_rectification
     subst t
     exact ⟨hKΨ ⟨rfl, hu⟩, by change Ψ (a, u) ∈ O; rw [hΨbase u hu]; exact hβO ⟨u, hu, rfl⟩⟩
   obtain ⟨D, hDs, hDt, hDΨ⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (f := Ψ) (U := W) (fun p => Ψ.isLocalDiffeomorphAt _ _ _ p.property.1) hW
     (hne.mono hKW) (Ψ.toPartialEquiv.injOn.mono inter_subset_left)
   refine ⟨D, hDs ▸ hKW, ?_, ?_, ?_, ?_⟩
@@ -179,7 +182,6 @@ private theorem exists_partialDiffeomorph_level_rectification
     rw [hpA, hCF]
     exact hpF
 
-
 private theorem linear_form_eq_smul_fst
     (L : (ℝ × ℝ) →L[ℝ] ℝ) {c : ℝ} (hfst : L (1, 0) = c) (hsnd : L (0, 1) = 0) :
     L = c • ContinuousLinearMap.fst ℝ ℝ ℝ := by
@@ -210,7 +212,7 @@ private theorem exists_transverse_band_eq_corner_chart
         (fderiv ℝ f (F (a, u))).comp (fderiv ℝ F (a, u)) =
           c • ContinuousLinearMap.fst ℝ ℝ ℝ) ∧
       ∀ u ∈ ({l, r} : Set ℝ), F =ᶠ[𝓝 (a, u)] χ := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let V : Set ℝ := interior {u | β u = χ (a, u)}
   have hVc : ({l, r} : Set ℝ) ⊆ V := by
     intro u hu
@@ -350,8 +352,7 @@ private theorem exists_transverse_band_eq_corner_chart
     filter_upwards [hgerm] with p hp
     simp only [F, hp, Pi.one_apply, sub_self, zero_smul, one_smul, zero_add]
 
-
-theorem exists_partialDiffeomorph_regular_level_arc_eq_corner_chart
+private theorem exists_partialDiffeomorph_regular_level_arc_eq_corner_chart
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (hdim : Module.finrank ℝ E = 2)
     {f : E → ℝ} {O : Set E} (hO : IsOpen O) (hf : ContDiffOn ℝ ∞ f O)
@@ -420,7 +421,6 @@ theorem exists_partialDiffeomorph_regular_level_arc_eq_corner_chart
   exact exists_partialDiffeomorph_level_rectification hlr.le hβinj (fun u _ => hbase u)
     hlevel hO (by rintro y ⟨u, hu, rfl⟩; exact hβO u hu) hFlocal hHlocal χ hχ
     (fun u hu => ⟨(hcorners u hu).1, hgerm u hu⟩)
-
 
 theorem exists_partialDiffeomorph_height_arc_eq_corner_chart
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

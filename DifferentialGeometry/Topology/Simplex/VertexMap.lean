@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.LinearAlgebra.AffineSpace.Independent
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.ContinuousMap.Basic
+module
+
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.LinearAlgebra.AffineSpace.Independent
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.ContinuousMap.Basic
+public import DifferentialGeometry.Topology.Simplex.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,17 +17,14 @@ namespace DifferentialGeometry.Simplex
 variable {ι κ E : Type*} [Fintype ι] [Fintype κ]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
 def vertexMap (v : ι → E) : C(coordinateSet ℝ ι, E) where
   toFun x := ∑ i, x.val i • v i
   continuous_toFun := continuous_finsetSum _ (fun i _ =>
     ((continuous_apply i).comp continuous_subtype_val).smul continuous_const)
 
-
 @[simp]
 theorem vertexMap_apply (v : ι → E) (x : coordinateSet ℝ ι) :
     vertexMap v x = ∑ i, x.val i • v i := rfl
-
 
 theorem vertexMap_mem_convexHull (v : ι → E) (x : coordinateSet ℝ ι) :
     vertexMap v x ∈ convexHull ℝ (Set.range v) :=

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.InterpolationBounds
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+module
 
+public import DifferentialGeometry.Geometry.Metric.CompactDerivative
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+public import DifferentialGeometry.Geometry.Metric.InterpolationBounds
 
+public section
 
 noncomputable section
 
@@ -15,8 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M] [T2Space M] [Nonempty M] [PreconnectedSpace M]
 
 set_option backward.isDefEq.respectTransparency false in
-
-
 
 theorem exists_interpolation_endpoint_speed_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     ∃ ρ C : ℝ≥0, 0 < ρ ∧ 0 < C ∧ ∀ v ∈ Icc (0 : ℝ) 1,

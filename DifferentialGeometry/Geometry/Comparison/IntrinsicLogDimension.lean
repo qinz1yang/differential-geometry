@@ -1,14 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.SegmentLog
-import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
-import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
-import Mathlib.Topology.MetricSpace.HausdorffDimension
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
+public import DifferentialGeometry.Geometry.Metric.SegmentLog
+import all DifferentialGeometry.Geometry.Comparison.EightRadialContraction
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric Filter Topology Real
 open scoped NNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 variable (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
@@ -103,4 +108,4 @@ theorem dimH_closedBall_le_tangent_of_intrinsic_8_buffer
       (isometry_subtype_coe.dimH_image (univ : Set (closedBall p R))).symm
   rwa [heq] at hdim
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

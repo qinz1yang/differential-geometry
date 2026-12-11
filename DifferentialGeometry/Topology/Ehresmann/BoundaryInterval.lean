@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.Ehresmann.CompletionAtlas
-import DifferentialGeometry.Topology.Ehresmann.CompletionProper
-import DifferentialGeometry.Topology.Ehresmann.SmoothIntervalFlow
-import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
-import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
+public import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
+public import DifferentialGeometry.Geometry.Metric.Construction.Existence
+public import DifferentialGeometry.Topology.Ehresmann.CompletionAtlas
+public import DifferentialGeometry.Topology.Ehresmann.CompletionProper
+public import DifferentialGeometry.Topology.Ehresmann.SmoothIntervalFlow
+
+public section
 
 noncomputable section
 open Set Filter Topology Manifold
@@ -13,8 +17,7 @@ open scoped ContDiff
 namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Geometry.Boundary DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -48,7 +51,7 @@ theorem exists_boundary_interval_trivialization_by_flow
             D (a - u y) (intervalCompletionInclusion u a b y)) ∧
           ∀ y, (Θ.symm y).2.1 = u y := by
   let _ : Fact (a < b) := ⟨hab⟩
-  obtain ⟨metric⟩ := DifferentialGeometry.Geometry.nonempty_smoothRiemannianMetric (I := I) (M := M)
+  obtain ⟨metric⟩ := DifferentialGeometry.Geometry.nonempty_contMDiffRiemannianMetric_of_sigmaCompact (I := I) (M := M)
   obtain ⟨C, hm, hi, hj, hf, hr⟩ :=
     exists_smooth_intervalCompletion metric hab hu hreg hboundary ha hb
   let := C

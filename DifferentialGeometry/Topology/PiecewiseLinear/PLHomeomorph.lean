@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
+
+public section
 
 open Set Topology
 
@@ -58,6 +63,19 @@ namespace IsPLHomeomorphOn
 
 variable {f : E → F} {g : F → G} {P : Set E} {Q : Set F} {R : Set G}
 
+theorem preimage_frontier_of_subset [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+    (h : IsPLHomeomorphOn f P Q) (hdim : Module.finrank ℝ E = Module.finrank ℝ F)
+    (hP : IsClosed P) {W : Set F} (hQW : Q ⊆ W) {x : E} (hx : x ∈ P)
+    (hxf : f x ∈ frontier W) : x ∈ frontier P := by
+  have hsub : f '' interior P ⊆ interior Q := by
+    refine interior_maximal (image_subset_iff.mpr (h.1.mapsTo.mono_left interior_subset)) ?_
+    exact invariance_of_domain_isOpen_image_of_finrank_eq hdim isOpen_interior
+      (h.2.1.continuousOn.mono interior_subset)
+      (h.1.injOn.mono interior_subset)
+  refine ⟨by simpa only [hP.closure_eq] using hx, ?_⟩
+  intro hxint
+  exact hxf.2 (interior_mono hQW (hsub ⟨x, hxint, rfl⟩))
+
 theorem bijOn (h : IsPLHomeomorphOn f P Q) : BijOn f P Q := h.1
 
 theorem isPiecewiseAffineOn (h : IsPLHomeomorphOn f P Q) : IsPiecewiseAffineOn f P := h.2.1
@@ -67,7 +85,7 @@ theorem isPiecewiseAffineOn_invFunOn (h : IsPLHomeomorphOn f P Q) :
 
 theorem image_eq (h : IsPLHomeomorphOn f P Q) : f '' P = Q := h.1.image_eq
 
-theorem symm (h : IsPLHomeomorphOn f P Q) : IsPLHomeomorphOn (Function.invFunOn f P) Q P := by
+protected theorem symm (h : IsPLHomeomorphOn f P Q) : IsPLHomeomorphOn (Function.invFunOn f P) Q P := by
   have hinv : InvOn (Function.invFunOn f P) f P Q := h.1.invOn_invFunOn
   have hbij : BijOn (Function.invFunOn f P) Q P :=
     hinv.symm.bijOn h.1.surjOn.mapsTo_invFunOn h.1.mapsTo
@@ -80,7 +98,7 @@ theorem symm (h : IsPLHomeomorphOn f P Q) : IsPLHomeomorphOn (Function.invFunOn 
         (hinv.2 hy).symm
     _ = f x := by rw [hxy]
 
-theorem trans [FiniteDimensional ℝ E] [FiniteDimensional ℝ G]
+protected theorem trans [FiniteDimensional ℝ E] [FiniteDimensional ℝ G]
     (hf : IsPLHomeomorphOn f P Q) (hg : IsPLHomeomorphOn g Q R) :
     IsPLHomeomorphOn (g ∘ f) P R := by
   have hgf : BijOn (g ∘ f) P R := hg.1.comp hf.1

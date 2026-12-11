@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFlow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessProjection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TruncatedNeck
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckTransportDecoupled
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessProjection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TruncatedNeck
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeck.Defs
+
+public section
 
 set_option autoImplicit false
 
@@ -11,93 +13,51 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-def HistoryStrongNeck (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) {s : ℝ}
-    (G : (H.stage k).IncomingSlab (H.time k) s) (eps : ℝ) (y : (H.stage k).Carrier) (t : ℝ) :
-    Prop :=
-  ∃ (first : Fin (H.eventCount + 1)) (hle : first ≤ k) (hts : H.time first < s)
-    (gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hle)),
-    H.time first ≤ t - 1 / 5 * (G.flow.scalar t y)⁻¹ ∧
-    (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ k),
-      ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
-        gflow τ = H.backwardSurvivorSlabMetric first k hle j hf hl τ) ∧
-    (∀ τ ∈ Ico (H.time k) s,
-      gflow τ = (G.flow.base.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle)) ∧
-    IsSolutionOn ({ base := { metric := gflow } } :
-      SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-        (RealTimeInterval.closedOpen (H.time first) s hts)) ∧
-    ∃ z : H.backwardSurvivorDomain first k hle, z.val = y ∧
-      Nonempty (TruncatedNeck ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorDomain first k hle)
-          (RealTimeInterval.closedOpen (H.time first) s hts)) eps (1 / 5) z t)
-
-theorem mem_backwardSurvivorDomain_self (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1))
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.mem_backwardSurvivorDomain_self (H : EventData.ObservedHistory.{u}) (k : Fin (H.eventCount + 1))
     (y : (H.stage k).Carrier) : y ∈ H.backwardSurvivorDomain k k le_rfl :=
   ⟨BackwardPointTrace.singleton H k y⟩
 
-theorem historyStrongNeck_of_strongNeck (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1))
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.historyStrongNeck_of_strongNeck (H : EventData.ObservedHistory.{u}) (k : Fin (H.eventCount + 1))
     {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s) {eps : ℝ} {y : (H.stage k).Carrier}
-    {t : ℝ} (nk : StrongNeck G.flow eps y t) : H.HistoryStrongNeck k G eps y t := by
+    {t : ℝ} (nk : StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps y t) : H.HistoryStrongNeck k G eps y t := by
   let U := H.backwardSurvivorDomain k k le_rfl
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   have hR : 0 ≤ (G.flow.scalar t y)⁻¹ := inv_nonneg.mpr nk.Q_pos.le
-  have hstart := nk.time_domain ⟨le_rfl, sub_le_self _ hR⟩
-  have hend := nk.time_domain ⟨sub_le_self _ hR, le_rfl⟩
+  have hstart : H.time k ≤ t - (G.flow.scalar t y)⁻¹ :=
+    (nk.time_domain ⟨le_rfl, sub_le_self _ hR⟩).1
+  have hend : t < s := (nk.time_domain ⟨sub_le_self _ hR, le_rfl⟩).2
   have hreg : Ioo (t - (G.flow.scalar t y)⁻¹) t ⊆
-      (RealTimeInterval.closedOpen (H.time k) s G.lt).regular :=
-    fun r hr => ⟨hstart.1.trans_lt hr.1, hr.2.trans hend.2⟩
-  let tk : TruncatedNeck G.flow eps (1 / 5) y t := TruncatedNeck.ofStrongNeck nk (by norm_num)
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time k) s G.lt).regular :=
+    fun r hr => ⟨hstart.trans_lt hr.1, hr.2.trans hend⟩
+  let tk : TruncatedNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps (1 / 5) y t := TruncatedNeck.ofStrongNeck nk (by norm_num)
     (by norm_num) fun b r hr z hz v =>
       nk.comparison_jet_differentiableWithinAt_of_lt_one G.equation (by norm_num) hreg b hr z hz v
-  refine ⟨k, le_rfl, G.lt, fun τ => (G.flow.base.metric τ).restrictOpen U,
-    (tk.time_domain ⟨le_rfl, sub_le_self _ (mul_nonneg (by norm_num) hR)⟩).1, ?_, fun _ _ => rfl,
-    DifferentialGeometry.CheegerGromovCompactness.isSolutionOn_restrictOpen G.flow G.equation U,
-    ⟨y, H.mem_backwardSurvivorDomain_self k y⟩, rfl,
-    ⟨tk.restrictOpen (x := ⟨y, H.mem_backwardSurvivorDomain_self k y⟩) (fun _ => rfl)
-      (fun p _ => H.mem_backwardSurvivorDomain_self k p)⟩⟩
-  intro j hf hl
-  exact absurd (hl.trans hf) (not_le.mpr j.castSucc_lt_succ)
+  refine ⟨k, le_rfl, G.lt, fun τ => (G.flow.metric τ).restrictOpen U,
+    ?_, ?_, ?_, ?_, ?_⟩
+  · exact (tk.time_domain ⟨le_rfl, sub_le_self _ (mul_nonneg (by norm_num) hR)⟩).1
+  · intro j hf hl
+    exact absurd (hl.trans hf) (not_le.mpr j.castSucc_lt_succ)
+  · exact fun _ _ => rfl
+  · exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen
+      G.flow G.equation U
+  · refine ⟨⟨y, H.mem_backwardSurvivorDomain_self k y⟩, rfl, ?_⟩
+    exact ⟨tk.restrictOpen (x := ⟨y, H.mem_backwardSurvivorDomain_self k y⟩) (fun _ => rfl)
+      (fun p _ => H.mem_backwardSurvivorDomain_self k p)⟩
 
 end ObservedHistory
 
 namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
-
-def StronglyCanonicalAt (k : Fin (H.eventCount + 1)) {s : ℝ}
-    (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 : ℝ) (y : (H.stage k).Carrier)
-    (t : ℝ) : Prop :=
-  ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C1 C2 y, W.capTubeHasNeckChart ε ∧
-    ((∃ n, W.alternative = .neck n) → H.toHistory.HistoryStrongNeck k G ε₁ y t)
-
-def StronglyCanonicalBefore (k : Fin (H.eventCount + 1)) {s : ℝ}
-    (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 qcan t₀ : ℝ) : Prop :=
-  ∀ (y : (H.stage k).Carrier) (t : ℝ), t ∈ Ioo (H.time k) t₀ → qcan < G.flow.scalar t y →
-    H.StronglyCanonicalAt k G ε ε₁ C1 C2 y t
-
-def StronglyCanonicalOn (k : Fin (H.eventCount + 1)) {s : ℝ}
-    (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 qcan t₀ η : ℝ) : Prop :=
-  ∀ y t, H.time k < t → t₀ ≤ t → t < t₀ + η → t < s → qcan < G.flow.scalar t y →
-    H.StronglyCanonicalAt k G ε ε₁ C1 C2 y t
-
-def StronglyCanonicalWhere (k : Fin (H.eventCount + 1)) {s : ℝ}
-    (G : (H.stage k).IncomingSlab (H.time k) s) (ε ε₁ C1 C2 qcan : ℝ)
-    (S : (H.stage k).Carrier → ℝ → Prop) : Prop :=
-  ∀ y t, t ∈ Ioo (H.time k) s → qcan < G.flow.scalar t y → S y t →
-    H.StronglyCanonicalAt k G ε ε₁ C1 C2 y t
-
-def EventSlabsStronglyCanonical (ε ε₁ C1 C2 qcan : ℝ) (k : Fin (H.eventCount + 1)) : Prop :=
-  ∀ j : Fin H.eventCount, j.castSucc < k →
-    H.StronglyCanonicalBefore j.castSucc (H.toHistory.event j).incoming ε ε₁ C1 C2 qcan
-      (H.time j.succ)
 
 variable {H} {k : Fin (H.eventCount + 1)} {s : ℝ} {G : (H.stage k).IncomingSlab (H.time k) s}
   {ε ε₁ C1 C2 qcan t₀ : ℝ}
@@ -128,7 +88,7 @@ theorem stronglyCanonicalWhere_of_canonicalBefore (k : Fin (H.eventCount + 1)) {
   intro y t ht hR hτ
   obtain ⟨W, hW⟩ := hG y t ht hR hτ
   refine ⟨W.toSpatial, W.capTubeHasNeckChart_toSpatial hW, fun ⟨n, hn⟩ => ?_⟩
-  change W.alternative.toSpatial = SpatialCanonicalAlternative.neck n at hn
+  change W.alternative.toSpatial = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n at hn
   cases halt : W.alternative with
   | neck data =>
     exact H.toHistory.historyStrongNeck_of_strongNeck k G (data.strong.mono hε hε₁)
@@ -150,7 +110,7 @@ theorem StronglyCanonicalWhere.mono_constants {S : (H.stage k).Carrier → ℝ �
   obtain ⟨W, hW, hn⟩ := h y t ht hR hS
   refine ⟨W.enlargeConstants hC1 hC2, hW.enlarge_constants hC1 hC2, fun ⟨n, hn'⟩ => hn ?_⟩
   change W.alternative.monoConstant (zero_lt_one.trans_le W.one_le_comparison_constant) hC2
-    W.Q_pos.le = SpatialCanonicalAlternative.neck n at hn'
+    W.Q_pos.le = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck n at hn'
   cases halt : W.alternative with
   | neck data => exact ⟨data, rfl⟩
   | cap data deep =>
@@ -165,4 +125,4 @@ theorem StronglyCanonicalWhere.mono_constants {S : (H.stage k).Carrier → ℝ �
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

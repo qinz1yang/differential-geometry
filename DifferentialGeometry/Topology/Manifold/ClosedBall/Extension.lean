@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall.BallChart
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Collar
-import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.BallChart
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.Collar
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
+public import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,12 +16,11 @@ namespace DifferentialGeometry.Topology.Manifold
 
 variable {m : ℕ}
 
-private local instance closedCellCharts : ChartedSpace (EuclideanHalfSpace (m + 1))
+local instance ClosedBall.Extension.closedCellCharts : ChartedSpace (EuclideanHalfSpace (m + 1))
     (ClosedCell (m + 1)) := Handle.closedCellChartedSpaceSucc m
 private local instance closedCellSmooth : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m
-private local instance sphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (m + 1))) = m + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 variable {N : Type*} [TopologicalSpace N]
   [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) N]

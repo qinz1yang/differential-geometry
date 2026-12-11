@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -29,15 +33,6 @@ section
 
 variable [SFinite μ] [μ.IsAddLeftInvariant]
 
-omit [CompleteSpace F] in
-private theorem fderiv_smul_convolution
-    {κ : E → ℝ} {f : E → F} (hκ : LocallyIntegrable κ μ)
-    (hc : HasCompactSupport f) (hf : ContDiff ℝ 1 f) (x : E) :
-    fderiv ℝ (κ ⋆[lsmul ℝ ℝ, μ] f) x =
-      (κ ⋆[lsmul ℝ ℝ, μ] fderiv ℝ f) x := by
-  rw [(hc.hasFDerivAt_convolution_right (lsmul ℝ ℝ) hκ hf x).fderiv]
-  congr 1
-
 theorem iteratedFDeriv_smul_convolution
     {κ : E → ℝ} {f : E → F} (hκ : LocallyIntegrable κ μ)
     (hc : HasCompactSupport f) (k : ℕ) (hf : ContDiff ℝ (k : ℕ∞ω) f) (x : E) :
@@ -55,7 +50,8 @@ theorem iteratedFDeriv_smul_convolution
     have hjet : ContDiff ℝ 1 (iteratedFDeriv ℝ k f) :=
       hf.iteratedFDeriv_right (by exact_mod_cast (show 1 + k ≤ k + 1 by omega))
     simp only [iteratedFDeriv_succ_eq_comp_left, Function.comp_apply]
-    rw [heq, fderiv_smul_convolution hκ (hc.iteratedFDeriv k) hjet]
+    rw [heq, (hc.iteratedFDeriv k).hasFDerivAt_convolution_right
+      (lsmul ℝ ℝ) hκ hjet x |>.fderiv]
     exact linearIsometryEquiv_convolution
       (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 1) => E) F).symm
       κ (fderiv ℝ (iteratedFDeriv ℝ k f)) x

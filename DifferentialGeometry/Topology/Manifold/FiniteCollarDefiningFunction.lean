@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.ExponentialProfile
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
-import DifferentialGeometry.Topology.Manifold.CollarStep
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.ExponentialProfile
+public import DifferentialGeometry.Topology.Manifold.CollarStep
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,7 +18,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private theorem common_positive_radius {ι : Type*} [Finite ι]
+theorem exists_pos_lt_all_of_finite {ι : Type*} [Finite ι]
     {R : ℝ} (hR : 0 < R) (f : ι → ℝ) (hf : ∀ i, 0 < f i) :
     ∃ r : ℝ, 0 < r ∧ r < R ∧ ∀ i, r < f i := by
   have hnear : ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ i, r < f i := by
@@ -105,7 +109,7 @@ private theorem finite_outward_band [PreconnectedSpace N]
         (fun i j => i ≠ j) (fun i j hij => by
           rw [hzeroBand, hzeroBand]
           simpa only [f, PartialDiffeomorph.toFun'_toOpenPartialHomeomorph] using hdisjoint hij)
-    obtain ⟨r, hr, hrR, hrall⟩ := common_positive_radius hR
+    obtain ⟨r, hr, hrR, hrall⟩ := exists_pos_lt_all_of_finite hR
       (fun i => min (w i) (min (-a i) (b i)))
       (fun i => lt_min (hw i) (lt_min (neg_pos.mpr (hab i).1) (hab i).2))
     have hrw (i : ι) : r < w i := (hrall i).trans_le (min_le_left _ _)
@@ -189,10 +193,7 @@ private theorem glue_finite_collar_height
     ((e i).contMDiffOn.continuousOn.mono (fun p hp =>
       hsource i ⟨hp.1, (ha.trans_le hp.2.1).le, (hp.2.2.trans_lt hb).le⟩))
 
-
 open scoped Classical in
-/-- Glue the prescribed exponential profile at a radius fixed by the caller.
-The oriented bands are geometric inputs of this construction engine. -/
 theorem exists_smooth_defining_function_of_oriented_finite_collars
     (e : ι → PartialDiffeomorph (J.prod 𝓘(ℝ)) I (N × ℝ) M ∞)
     {L : Set M} (hclosed : IsClosed L)
@@ -282,9 +283,9 @@ theorem exists_smooth_defining_function_of_oriented_finite_collars
   have hρregion : (interior L)ᶜ = {x | ρ x ≤ 0} := by
     ext x
     by_cases hx : x ∈ U
-    · rw [mem_compl_iff, mem_ofPred_eq, hsideInterior x hx, hρU x hx,
+    · rw [mem_compl_iff, mem_ofPred_eq (p := fun y => ρ y ≤ 0), hsideInterior x hx, hρU x hx,
         (flattenedExponentialProfile_sign hr).1, not_lt]
-    · rw [mem_compl_iff, mem_ofPred_eq, hρoff x hx]
+    · rw [mem_compl_iff, mem_ofPred_eq (p := fun y => ρ y ≤ 0), hρoff x hx]
       have hnotfront : x ∉ frontier L := fun h => hx (hfrontU h)
       have hi : x ∈ interior L ↔ x ∈ L := by
         refine ⟨fun hxI => interior_subset hxI, fun h => ?_⟩
@@ -324,10 +325,7 @@ theorem exists_smooth_defining_function_of_oriented_finite_collars
     have hyU : y ∈ U := mem_iUnion.mpr ⟨i, hyi⟩
     rw [hρU y hyU, flattenedExponentialProfile_eq_exp hr ⟨hyc.1.le, hyc.2.le⟩, hqinv i y hyi]
 
-
 open scoped Classical in
-/-- The whole frontier and positive-side exclusion determine outward orientations
-and one common radius before constructing the defining function. -/
 theorem exists_smooth_defining_function_of_finite_collars [PreconnectedSpace N]
     (e : ι → PartialDiffeomorph (J.prod 𝓘(ℝ)) I (N × ℝ) M ∞)
     {L : Set M} (hregular : closure (interior L) = L)

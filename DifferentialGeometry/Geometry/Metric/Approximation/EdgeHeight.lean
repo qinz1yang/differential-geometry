@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneModel
-import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
-import DifferentialGeometry.Geometry.Metric.Scaling.LipschitzScale
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneModel
+public import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
+
+public section
 
 set_option autoImplicit false
 open Set Metric
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 universe u v w
 variable {X : Type u} {Y : Type v} [mX : MetricSpace X] [MetricSpace Y]
@@ -118,4 +121,4 @@ theorem strip_height_lt_of_weak_edge {Δ τ b' s' : ℝ} {Λ : NNReal} {ρ : X �
     (by linarith only [hΔ, hbs1, htΔ]) (by linarith only [hΔ, hbs1, htΔ, hlength])
     (by linarith only [hΔ, hbs1, htΔ]) (by linarith only [herr, hb'error, hs'error, hss', hbs, mul_pos hτ hΔpos]) hz
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

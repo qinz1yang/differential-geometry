@@ -1,25 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
-import DifferentialGeometry.Geometry.Comparison.Soul.ConeSlice
+module
 
-/-!
-# Inverse-function-theorem pieces for finite-order slices (lane CMS3-SLICE, group G2)
+public import DifferentialGeometry.Geometry.Comparison.Soul.ConeSlice
+public import Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrder
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-Ports, at a finite order `k`, of the smooth `ImmersedSlice.lean`, `ConeSlice.lean` and
-`SliceTangent.lean` (`IsEmbeddedSlice.preimage_val_mem_nhds`):
-
-* `IsEmbeddedSliceOfOrder.exists_param`: local `C^k` parametrization of a slice of the model space;
-* `exists_slice_image_ofOrder` (rank-`d` IFT): the image of a small open set under a `C^k` map with
-  injective differential is a `C^k` slice. The tree's finite-order IFT
-  (`Coordinates.exists_partialDiffeomorph_of_contMDiffOn`) needs `k ≠ ∞`; the case `k = ∞` goes
-  through its `_infty` version;
-* `exists_cone_image_ofOrder`: the cone `(x, t) ↦ t • f x` over a transverse `C^k` patch, pushed by a
-  partial diffeomorphism of order `k`, is a `(dim + 1)`-slice;
-* `IsEmbeddedSliceOfOrder.smul_image`: dilations of the model space preserve slices;
-* `IsEmbeddedSliceOfOrder.exists_ball_affine_subset`: a `d`-slice of `E` inside a `d`-dimensional affine
-  subspace `A` contains a relative ball of `A` around each of its points;
-* `IsEmbeddedSliceOfOrder.exists_open_inter_subset` (slice in slice): if `T ⊆ V` are `d`-slices of the
-  carrier then `T` is relatively open in `V` (local uniqueness of slices of equal dimension).
--/
+public section
 
 set_option autoImplicit false
 
@@ -28,7 +14,7 @@ noncomputable section
 open Set Filter Manifold
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Geometry (coneDeriv hasFDerivAt_cone coneDeriv_injective)
 
@@ -37,7 +23,6 @@ section Model
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Local `C^k` parametrization of a slice of the model space** (`k ≠ 0`). -/
 theorem IsEmbeddedSliceOfOrder.exists_param {k : WithTop ℕ∞} (hk : k ≠ 0) {S : Set E} {d : ℕ}
     (hS : IsEmbeddedSliceOfOrder 𝓘(ℝ, E) k d S) {x : E} (hx : x ∈ S) :
     ∃ (L : Submodule ℝ E) (U : Set L) (f : L → E) (W : Set E),
@@ -104,7 +89,6 @@ theorem IsEmbeddedSliceOfOrder.exists_param {k : WithTop ℕ∞} (hk : k ≠ 0) 
   exact ⟨L, U, f, c.source, inferInstance, hdim, hU, h0U, hf, hinj, hfzero,
     c.open_source, hxc, him⟩
 
-/-- **Rank-`d` inverse function theorem, slice form** (`1 ≤ k ≤ ∞`). -/
 theorem exists_slice_image_ofOrder [CompleteSpace E] [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] {k : ℕ∞} (hk : 1 ≤ k) {f : F → E} {U : Set F} {a : F}
     (hU : IsOpen U) (ha : a ∈ U) (hf : ContDiffOn ℝ k f U)
@@ -117,11 +101,11 @@ theorem exists_slice_image_ofOrder [CompleteSpace E] [FiniteDimensional ℝ E]
   let D := fderiv ℝ f a
   let R : Submodule ℝ E := D.range
   obtain ⟨Q, hRQ⟩ := R.exists_isCompl
-  let eD : F ≃L[ℝ] R := D.equivRange hinj R.closed_of_finiteDimensional
+  let eD : F ≃L[ℝ] R := D.equivRange hinj R.isClosed_of_finiteDimensional
   let e : (F × Q) ≃L[ℝ] E :=
     (eD.prodCongr (ContinuousLinearEquiv.refl ℝ Q)).trans
       (R.prodEquivOfIsTopCompl Q (Submodule.IsCompl.isTopCompl_of_isClosed hRQ
-        R.closed_of_finiteDimensional Q.closed_of_finiteDimensional))
+        R.isClosed_of_finiteDimensional Q.isClosed_of_finiteDimensional))
   have he (z : F × Q) : e z = D z.1 + (z.2 : E) := by
     simp only [e, eD, ContinuousLinearEquiv.trans_apply, ContinuousLinearEquiv.prodCongr_apply,
       Submodule.coe_prodEquivOfIsTopCompl, Submodule.coe_prodEquivOfIsCompl']
@@ -142,7 +126,7 @@ theorem exists_slice_image_ofOrder [CompleteSpace E] [FiniteDimensional ℝ E]
   have hW : IsOpen W := (hU.prod isOpen_univ).preimage e.symm.continuous
   have haW : j a ∈ W := by change e.symm (j a) ∈ U ×ˢ univ; rw [hej]; exact ⟨ha, mem_univ _⟩
   have haug : ContDiffOn ℝ k aug (U ×ˢ (univ : Set Q)) :=
-    (hf.comp contDiffOn_fst fun _ hz => hz.1).add
+    (hf.comp contDiffOn_fst fun _ hz => by exact hz.1).add
       (Q.subtypeL.contDiff.comp contDiff_snd).contDiffOn
   have hH : ContDiffOn ℝ k H W :=
     haug.comp e.symm.contDiff.contDiffOn (fun _ hy => hy)
@@ -171,9 +155,9 @@ theorem exists_slice_image_ofOrder [CompleteSpace E] [FiniteDimensional ℝ E]
   obtain ⟨c, hac, hcW', hHc⟩ : ∃ c : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E (k : WithTop ℕ∞),
       j a ∈ c.source ∧ c.source ⊆ W' ∧ EqOn H c c.source := by
     rcases eq_or_ne k ⊤ with rfl | hktop
-    · exact Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+    · exact DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
         (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, E)) hW'open haW' hHW' hinv
-    · exact Coordinates.exists_partialDiffeomorph_of_contMDiffOn
+    · exact DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn
         (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, E)) (by exact_mod_cast hk) (by exact_mod_cast hktop)
         hW'open haW' hHW' (hinv _ haW')
   let V : Set F := j ⁻¹' c.source
@@ -213,7 +197,6 @@ theorem exists_slice_image_ofOrder [CompleteSpace E] [FiniteDimensional ℝ E]
   · rw [Submodule.toAffineSubspace_direction]
     exact eD.finrank_eq.symm
 
-/-- **Cone over a transverse patch** (`1 ≤ k ≤ ∞`), pushed by a partial diffeomorphism of order `k`. -/
 theorem exists_cone_image_ofOrder [CompleteSpace E] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {k : ℕ∞} (hk : 1 ≤ k)
@@ -242,19 +225,17 @@ theorem exists_cone_image_ofOrder [CompleteSpace E] [FiniteDimensional ℝ E] [F
   refine ⟨V, hV, haV, hVW.trans inter_subset_left, hVB, ?_⟩
   simpa only [Module.finrank_prod, Module.finrank_self] using hVS.image B hVB
 
-/-- Dilations of the model space preserve slices of every order `k ≤ ∞`. -/
 theorem IsEmbeddedSliceOfOrder.smul_image {k : ℕ∞} {S : Set E} {d : ℕ}
     (hS : IsEmbeddedSliceOfOrder 𝓘(ℝ, E) (k : WithTop ℕ∞) d S) {t : ℝ} (ht : t ≠ 0) :
     IsEmbeddedSliceOfOrder 𝓘(ℝ, E) (k : WithTop ℕ∞) d ((fun x : E => t • x) '' S) := by
   let e : E ≃L[ℝ] E := ContinuousLinearEquiv.smulLeft (Units.mk0 t ht)
   let P : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E (k : WithTop ℕ∞) :=
-    DifferentialGeometry.PartialDiffeomorph.ofLE e.toDiffeomorph.toPartialDiffeomorph
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE e.toDiffeomorph.toPartialDiffeomorph
       (by exact_mod_cast le_top)
   have him := hS.image P (fun x _ => mem_univ x)
   have heq : (P : E → E) '' S = (fun x : E => t • x) '' S := Set.image_congr' (fun _ => rfl)
   rwa [heq] at him
 
-/-- **A `d`-slice inside a `d`-dimensional affine subspace is relatively open in it** (`k ≠ 0`). -/
 theorem IsEmbeddedSliceOfOrder.exists_ball_affine_subset [FiniteDimensional ℝ E]
     {k : WithTop ℕ∞} (hk : k ≠ 0) {S : Set E} {d : ℕ} (hS : IsEmbeddedSliceOfOrder 𝓘(ℝ, E) k d S)
     {A : AffineSubspace ℝ E} (hSA : S ⊆ (A : Set E)) (hd : Module.finrank ℝ A.direction = d)
@@ -264,7 +245,7 @@ theorem IsEmbeddedSliceOfOrder.exists_ball_affine_subset [FiniteDimensional ℝ 
   have : FiniteDimensional ℝ L' := hL'fin
   set L : Submodule ℝ E := A.direction with hLdef
   have hxA : x ∈ A := hSA hx
-  have hLclosed : IsClosed (L : Set E) := L.closed_of_finiteDimensional
+  have hLclosed : IsClosed (L : Set E) := L.isClosed_of_finiteDimensional
   have hfat : ContDiffAt ℝ k f 0 := hfC.contDiffAt (hUopen.mem_nhds h0U)
   have hfd : HasFDerivAt f (fderiv ℝ f 0) 0 := (hfat.differentiableAt hk).hasFDerivAt
   have hfU : ∀ u ∈ U, f u ∈ S := by
@@ -314,7 +295,7 @@ theorem IsEmbeddedSliceOfOrder.exists_ball_affine_subset [FiniteDimensional ℝ 
   have hGfd : HasFDerivAt G T 0 :=
     HasFDerivAt.comp (0 : L') πc.hasFDerivAt (hfd.sub_const x)
   have hstrict : HasStrictFDerivAt G (e : L' →L[ℝ] L) 0 := by
-    have h := hGC.hasStrictFDerivAt hk
+    have h := hGC.hasStrictFDerivAt_fderiv hk
     rwa [hGfd.fderiv, ← hecoe] at h
   have hmapnhds : Filter.map G (𝓝 0) = 𝓝 (G 0) := hstrict.map_nhds_eq_of_equiv
   have hG0 : G 0 = 0 := by
@@ -351,8 +332,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Slice in slice** (`k ≠ 0`): if `T ⊆ V` are slices of the same dimension, `T` is relatively open
-in `V` near each of its points. -/
 theorem IsEmbeddedSliceOfOrder.exists_open_inter_subset {k : WithTop ℕ∞} (hk : k ≠ 0) {d : ℕ}
     {T V : Set M} (hT : IsEmbeddedSliceOfOrder I k d T) (hV : IsEmbeddedSliceOfOrder I k d V)
     (hTV : T ⊆ V) {x : M} (hx : x ∈ T) :
@@ -379,4 +358,4 @@ theorem IsEmbeddedSliceOfOrder.exists_open_inter_subset {k : WithTop ℕ∞} (hk
 
 end Carrier
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

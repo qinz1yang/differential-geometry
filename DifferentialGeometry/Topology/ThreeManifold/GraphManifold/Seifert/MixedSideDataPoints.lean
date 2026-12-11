@@ -1,26 +1,18 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSideDataStatement
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelInj
+module
 
-/-!
-# Points of the lift in the cut carrier of a mixed stage
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSide
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelInj
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-Lane N2f, tier 2 (mixed form of route A′). The texts of the elementary files
-`MoveSplitCappedSideModelPoints` and `MoveSplitCappedSideModelInj` (lane N2d) with the elementary
-presentation and its chosen split datum replaced by a mixed stage `σ`, a split seam `h` and an
-explicit split datum `SD` (`MixedSplitCharts`): the solid and host points `solidPt`, `hostPt` of
-the cut carrier, the lift `liftPt` of the model solid torus of side `t`, its boundary points
-(seam torus of `V`, port tori), and its injectivity on the side domain (`liftMap_injOn`). Only the
-torus presentation, the two non-frozen pieces of the site and `SD` are read; the generic planar and
-cut-carrier lemmas of the elementary files are used as they are.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -28,9 +20,9 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open GC.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
   discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
   sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary)
 
@@ -64,7 +56,7 @@ theorem solidPt_isInteriorPoint {z : ℂ} (hz : ‖z‖ < 3) (w : Circle) :
   (σ.toTorus.pieceChart_isInteriorPoint _ _ (SD).ΘV clampDisc (q := (z, w))
     (isLocalDiffeomorphAt_clampDisc hz)).1
 
-theorem hostPt_isInteriorPoint {z : ℂ} (hz : z ∈ SplitTube.pantsInterior) (ν : Circle) :
+theorem hostPt_isInteriorPoint {z : ℂ} (hz : z ∈ MoveSplitCappedProfile.pantsInterior) (ν : Circle) :
     σ.toTorus.cutCarrier.model.IsInteriorPoint (σ.hostPt h SD z ν) :=
   (σ.toTorus.pieceChart_isInteriorPoint _ _ (SD).ΘH clampPants (q := (z, ν))
     (isLocalDiffeomorphAt_clampPants hz)).1
@@ -81,7 +73,7 @@ theorem solidPt_three_smul (θ w : Circle) :
   rw [σ.standardPort_seamPiece h] at e2
   rw [← e1, e2]
   change ((SD).ΘV (clampDisc ((3 : ℝ) • (θ : ℂ)), w) : σ.toTorus.cutCarrier.Carrier) =
-    ((SD).ΘV ((discPlanarBase.{u} 1).collar 0 (θ, halfPoint 0 le_rfl), w) :
+    ((SD).ΘV ((discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint 0 le_rfl), w) :
       σ.toTorus.cutCarrier.Carrier)
   rw [discCollar_eq le_rfl zero_lt_one]
   norm_num
@@ -100,7 +92,7 @@ theorem hostPt_collar (l : Fin 3) (θ ν : Circle) :
   rw [← e1, e2]
   change ((SD).ΘH (clampPants (planarCollarFormula 3 l ((θ : ℂ), 0)), ν) :
       σ.toTorus.cutCarrier.Carrier) =
-    ((SD).ΘH (pantsPlanarBase.{u}.collar l (θ, halfPoint 0 le_rfl), ν) :
+    ((SD).ΘH (pantsPlanarBase.{u}.collar l (θ, halfSpacePoint 0 le_rfl), ν) :
       σ.toTorus.cutCarrier.Carrier)
   rw [pantsCollar_eq l le_rfl zero_lt_one]
 
@@ -112,12 +104,12 @@ theorem splitCharts_seam_zero (hlin : σ.IsLinearSeam j) (τ : Torus) :
 
 section Lift
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
 
 variable (hlin : σ.IsLinearSeam j)
 
 def sideDom (t : Bool) (q : ℂ × Circle) : Prop :=
-  ‖q.1‖ ≤ 3 ∧ -3 < sgnR t * stripLevel (σ.hostSide h)
+  ‖q.1‖ ≤ 3 ∧ -3 < MoveSplitCappedCharts.sgnR t * stripLevel (σ.hostSide h)
     ((sideData (σ.hostSide h) t).point (q.2, ‖q.1‖))
 
 def liftFib (q : ℂ × Circle) : Circle :=
@@ -157,10 +149,10 @@ theorem hostChart_point_mem_pantsInterior {t : Bool} {q : ℂ × Circle} (hq : �
     ((le_norm_point_sub _ t (q := (q.2, ‖q.1‖)) (norm_nonneg _) hq.1).2 h3) hq.2
 
 theorem isOpen_sideDom_interior (t : Bool) :
-    IsOpen {q : ℂ × Circle | ‖q.1‖ < 3 ∧ -3 < sgnR t * stripLevel (σ.hostSide h)
+    IsOpen {q : ℂ × Circle | ‖q.1‖ < 3 ∧ -3 < MoveSplitCappedCharts.sgnR t * stripLevel (σ.hostSide h)
       ((sideData (σ.hostSide h) t).point (q.2, ‖q.1‖))} := by
   have hcn : Continuous fun q : ℂ × Circle => ‖q.1‖ := continuous_norm.comp continuous_fst
-  have hc : ContinuousOn (fun q : ℂ × Circle => sgnR t * stripLevel (σ.hostSide h)
+  have hc : ContinuousOn (fun q : ℂ × Circle => MoveSplitCappedCharts.sgnR t * stripLevel (σ.hostSide h)
       ((sideData (σ.hostSide h) t).point (q.2, ‖q.1‖))) {q | ‖q.1‖ < 3} := by
     refine continuousOn_const.mul ((contDiff_stripLevel _).continuous.comp_continuousOn ?_)
     refine (sideData (σ.hostSide h) t).continuousOn_point.comp
@@ -183,7 +175,9 @@ theorem portSide_ne_seamSide_not (t : Bool) : σ.portSide' h t ≠ σ.seamSide j
   have h1 : σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1
       (sidePort (σ.hostSide h) t) =
       σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1 (σ.hostSide h) := by
-    rw [σ.standardPort_hostSide h]
+    rw [show σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1
+        (σ.hostSide h) = ⟨σ.seamSide j !b, σ.sidePiece_seamSide j !b⟩
+      from Equiv.apply_symm_apply _ _]
     exact Subtype.ext he
   exact sidePort_ne (σ.hostSide h) t
     ((σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1).injective h1)
@@ -212,7 +206,7 @@ theorem cutMap_seamSide_ne_portSide (t : Bool) (τ τ' : Torus) :
     rw [he'] at h1
     rw [σ.sidePiece_portSide h] at h2
     rw [σ.sidePiece_seamSide] at h1
-    exact σ.seamPiece_ne_hostPiece h (σ.toTorus.eq_of_mem_piece' h1 h2)
+    exact σ.seamPiece_ne_hostPiece h (σ.toTorus.eq_of_mem_piece h1 h2)
   obtain ⟨k, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩ := σ.toTorus.exists_seam_of_cutMap_sideCollar he hne
   · cases b
     · exact absurd h1 (by simp [seamSide])
@@ -240,7 +234,7 @@ theorem liftPt_of_three (t : Bool) {q : ℂ × Circle} (h3 : ‖q.1‖ = 3) :
   unfold liftPt
   rw [ite_eq_right_of_eq_false _ _ (eq_false (by rw [h3]; norm_num)), h3,
     sideData_point_collar _ t (by norm_num) (by norm_num), hostChart_hostInv]
-  rw [show collarDepth 3 = 0 by simp [collarDepth]]
+  rw [show MoveSplitCappedSideModelFamily.collarDepth 3 = 0 by simp [MoveSplitCappedSideModelFamily.collarDepth]]
   exact σ.hostPt_collar h SD _ _ _
 
 theorem liftPt_isInteriorPoint_of_lt (t : Bool) {q : ℂ × Circle} (h32 : ‖q.1‖ < 3 / 2) :
@@ -264,7 +258,7 @@ end
 
 section
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
   {j : Fin σ.toTorus.pairing.count} {b : Bool} (h : σ.IsSplitSeam j b) (SD : σ.SplitData h)
@@ -293,7 +287,7 @@ theorem solidPt_ne_hostPt (z z' : ℂ) (w ν : Circle) : σ.solidPt h SD z w ≠
   intro he
   have h1 := σ.solidPt_mem h SD z w
   rw [he] at h1
-  exact σ.seamPiece_ne_hostPiece h (σ.toTorus.eq_of_mem_piece' h1 (σ.hostPt_mem h SD z' ν))
+  exact σ.seamPiece_ne_hostPiece h (σ.toTorus.eq_of_mem_piece h1 (σ.hostPt_mem h SD z' ν))
 
 section Lift
 
@@ -311,7 +305,7 @@ theorem liftPt_inj {t : Bool} {q q' : ℂ × Circle} (hq : σ.sideDom h t q) (hq
       linarith
     obtain ⟨e1, e2⟩ := σ.solidPt_inj h SD (hn _ h1) (hn _ h1') he
     refine Prod.ext (smul_right_injective ℂ (by norm_num : (2 : ℝ) ≠ 0) e1) ?_
-    rw [← zpow_zpow_unit he₀ q.2, e2, zpow_zpow_unit he₀]
+    rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀ q.2, e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀]
   · simp only [h1, h1', ↓reduceIte] at he
     exact absurd he (σ.solidPt_ne_hostPt h SD _ _ _ _)
   · simp only [h1, h1', ↓reduceIte] at he
@@ -329,7 +323,7 @@ theorem liftPt_inj {t : Bool} {q q' : ℂ × Circle} (hq : σ.sideDom h t q) (hq
     unfold liftFib at e2
     rw [e5, mul_right_inj] at e2
     have e7 : unitOf q.1 = unitOf q'.1 := by
-      rw [← zpow_zpow_unit he₁ (unitOf q.1), e2, zpow_zpow_unit he₁]
+      rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁ (unitOf q.1), e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁]
     exact Prod.ext (eq_of_norm_eq_of_unitOf_eq e6 e7) e5
 
 theorem liftPt_radius {t : Bool} {q : ℂ × Circle} (hq : σ.sideDom h t q)
@@ -348,16 +342,16 @@ theorem liftMap_injOn (t : Bool) :
   intro q hq q' hq' he
   rw [σ.liftMap_eq_cutMap, σ.liftMap_eq_cutMap] at he
   by_cases hi : σ.toTorus.cutCarrier.model.IsInteriorPoint (σ.liftPt h SD hlin t q)
-  · exact σ.liftPt_inj h SD hlin hq hq' (σ.toTorus.cutMap_eq_of_isInteriorPoint hi he)
+  · exact σ.liftPt_inj h SD hlin hq hq' (σ.toTorus.eq_of_cutMap_eq_of_interior hi he)
   by_cases hi' : σ.toTorus.cutCarrier.model.IsInteriorPoint (σ.liftPt h SD hlin t q')
-  · exact (σ.liftPt_inj h SD hlin hq' hq (σ.toTorus.cutMap_eq_of_isInteriorPoint hi' he.symm)).symm
+  · exact (σ.liftPt_inj h SD hlin hq' hq (σ.toTorus.eq_of_cutMap_eq_of_interior hi' he.symm)).symm
   rcases σ.liftPt_radius h SD hlin hq hi with h1 | h1 <;>
     rcases σ.liftPt_radius h SD hlin hq' hi' with h1' | h1'
   · rw [σ.liftPt_of_three_halves h SD hlin t h1, σ.liftPt_of_three_halves h SD hlin t h1'] at he
     have e := Prod.ext_iff.mp (σ.toTorus.eq_of_cutMap_sideCollar_eq he)
     have e2 : q.2 ^ (σ.splitCharts SD hlin).e₀ = q'.2 ^ (σ.splitCharts SD hlin).e₀ := e.2
     refine Prod.ext (eq_of_norm_eq_of_unitOf_eq (by rw [h1, h1']) e.1) ?_
-    rw [← zpow_zpow_unit he₀ q.2, e2, zpow_zpow_unit he₀]
+    rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀ q.2, e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀]
   · rw [σ.liftPt_of_three_halves h SD hlin t h1, σ.liftPt_of_three h SD hlin t h1'] at he
     exact absurd he (σ.cutMap_seamSide_ne_portSide h t _ _)
   · rw [σ.liftPt_of_three h SD hlin t h1, σ.liftPt_of_three_halves h SD hlin t h1'] at he
@@ -369,11 +363,11 @@ theorem liftMap_injOn (t : Bool) :
     unfold liftFib at e2
     rw [e5, mul_right_inj] at e2
     have e7 : unitOf q.1 = unitOf q'.1 := by
-      rw [← zpow_zpow_unit he₁ (unitOf q.1), e2, zpow_zpow_unit he₁]
+      rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁ (unitOf q.1), e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁]
     exact Prod.ext (eq_of_norm_eq_of_unitOf_eq (by rw [h1, h1']) e7) e5
 
 end Lift
 
 end
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

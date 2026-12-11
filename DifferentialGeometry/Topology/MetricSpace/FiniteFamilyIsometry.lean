@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+
+public section
 
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Topology.MetricSpace
 
 variable {D Y ι : Type*} [MetricSpace D] [ProperSpace D] [MetricSpace Y] [ProperSpace Y]
 variable [Finite ι] {p : D} {q : Y} {ε : ℕ → ℝ}
@@ -96,4 +100,4 @@ theorem exists_isometry_family_subsequence_of_local_distortion
   intro j x hx
   exact (hφP i j x (hx.trans hiS)).trans hiη
 
-end GC.MetricGeometry
+end DifferentialGeometry.Topology.MetricSpace

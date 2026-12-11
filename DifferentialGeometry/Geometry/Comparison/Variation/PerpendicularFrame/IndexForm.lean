@@ -1,12 +1,13 @@
-import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Orthogonality
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+module
 
+public import Mathlib.Algebra.Order.Field.Pi
+public import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthonormalComplement
 
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -15,14 +16,13 @@ open scoped Topology Manifold ContDiff RealInnerProductSpace
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -31,6 +31,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
+
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 private lemma real_inner_mul (a b : ℝ) : inner ℝ a b = b * a := by
@@ -40,8 +41,8 @@ omit [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [Fintype ι] [DecidableEq ι]
   [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private lemma g_inner_contDiff
     (g : SmoothRiemannianMetric I M)
     {γ : ℝ → M} {v w : ∀ t : ℝ, TangentSpace I (γ t)}
@@ -131,7 +132,7 @@ def perpCurvOp (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (fun i j =>
       g.inner (γ t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (γ t))
           (F j t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
@@ -147,15 +148,15 @@ theorem perpCurvOp_apply
     perpCurvOp (I := I) g γ F t y i =
       ∑ j, g.inner (γ t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (γ t))
           (F j t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
         (F i t) * y j := by
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem perpCurv_smooth
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -166,11 +167,13 @@ theorem perpCurv_smooth
         (E := (TangentSpace I : M → Type _)) (γ t) (F i t))) :
     ContDiff ℝ ∞ (perpCurvOp (I := I) g γ F) := by
   classical
+  let V : ∀ t : ℝ, TangentSpace I (γ t) :=
+    fun t => mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)
   have hunit : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
       (fun t : ℝ => TotalSpace.mk' ℝ
         (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) t (1 : ℝ)) := by
     intro t
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_id, ?_⟩
     simpa only [trivializationAt_model_space_apply] using
       (contMDiffAt_const (c := (1 : ℝ)))
@@ -209,10 +212,25 @@ theorem perpCurv_smooth
   let : NormedSpace ℝ
       (E × (E →L[ℝ] E →L[ℝ] E →L[ℝ] E)) :=
     Prod.normedSpace
-  have hR0 :=
+  let R : ∀ t : ℝ, TangentSpace I (γ t) →L[ℝ]
+      TangentSpace I (γ t) →L[ℝ] TangentSpace I (γ t) →L[ℝ]
+      TangentSpace I (γ t) := fun t =>
+    DifferentialGeometry.Geometry.Curvature.riemannOp
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t)
+  have hR0 : ContMDiff 𝓘(ℝ, ℝ)
+      (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] E →L[ℝ] E)) ∞
+      (fun t : ℝ => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] E →L[ℝ] E)
+        (E := fun x : M => TangentSpace I x →L[ℝ]
+          TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
+        (γ t) (R t)) :=
     (DifferentialGeometry.Geometry.Curvature.riemannOp_section_contMDiff
       (I := I) (M := M) g).comp hγ
-  have hR1 (j : ι) :=
+  have hR1 (j : ι) : ContMDiff 𝓘(ℝ, ℝ)
+      (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] E)) ∞
+      (fun t : ℝ => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] E)
+        (E := fun x : M => TangentSpace I x →L[ℝ]
+          TangentSpace I x →L[ℝ] TangentSpace I x)
+        (γ t) ((R t) (F j t))) :=
     ContMDiff.clm_bundle_apply
       (F₁ := E) (F₂ := E →L[ℝ] E →L[ℝ] E)
       (E₁ := fun x : M => TangentSpace I x)
@@ -220,40 +238,40 @@ theorem perpCurv_smooth
         TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
       (b := γ)
       (ϕ := fun t =>
-        DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-          (γ t))
+        R t)
       (v := fun t => F j t) hR0 (hF j)
-  have hR2 (j : ι) :=
+  have hR2 (j : ι) : ContMDiff 𝓘(ℝ, ℝ)
+      (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
+      (fun t : ℝ => TotalSpace.mk' (E →L[ℝ] E)
+        (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
+        (γ t) ((R t) (F j t) (V t))) :=
     ContMDiff.clm_bundle_apply
       (F₁ := E) (F₂ := E →L[ℝ] E)
       (E₁ := fun x : M => TangentSpace I x)
       (E₂ := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
       (b := γ)
       (ϕ := fun t =>
-        (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-          (γ t)) (F j t))
-      (v := fun t => mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
+        (R t) (F j t))
+      (v := fun t => V t)
       (hR1 j) hvel
-  have hR3 (j : ι) :=
+  have hR3 (j : ι) : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
+      (fun t : ℝ => TotalSpace.mk' E
+        (E := (TangentSpace I : M → Type _)) (γ t)
+        ((R t) (F j t) (V t)
+            (V t))) :=
     ContMDiff.clm_bundle_apply
       (F₁ := E) (F₂ := E)
       (E₁ := fun x : M => TangentSpace I x)
       (E₂ := fun x : M => TangentSpace I x)
       (b := γ)
       (ϕ := fun t =>
-        (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-          (γ t)) (F j t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
-      (v := fun t => mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
+        (R t) (F j t) (V t))
+      (v := fun t => V t)
       (hR2 j) hvel
   have hcoeff (i j : ι) : ContDiff ℝ ∞
       (fun t : ℝ => g.inner (γ t)
-        ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-          (γ t)) (F j t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
-            (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
+        ((R t) (F j t) (V t)
+            (V t))
         (F i t)) :=
     g_inner_contDiff (I := I) g (hR3 j) (hF i)
   rw [contDiff_clm_apply_iff]
@@ -301,8 +319,8 @@ theorem perpLift_inner
   rw [PiLp.inner_apply]
   simp [map_sum, map_smul, hON, mul_ite]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem perpFrame_expand
@@ -315,94 +333,18 @@ theorem perpFrame_expand
     (hON : ∀ i j, g.inner x (F i) (F j) =
       if i = j then 1 else 0) :
     Z = ∑ i, g.inner x (F i) Z • F i := by
-  classical
-  let φ : TangentSpace I x →ₗ[ℝ] ℝ := (g.inner x u).toLinearMap
-  let W : Submodule ℝ (TangentSpace I x) := LinearMap.ker φ
-  have hφu : 0 < φ u := hu
-  have hφsurj : Function.Surjective φ := by
-    intro c
-    refine ⟨(c / φ u) • u, ?_⟩
-    calc
-      φ ((c / φ u) • u) = (c / φ u) • φ u := φ.map_smul (c / φ u) u
-      _ = c := by
-        rw [smul_eq_mul]
-        exact div_mul_cancel₀ c hφu.ne'
-  have hrange : LinearMap.range φ = ⊤ := LinearMap.range_eq_top.mpr hφsurj
-  have hfrange : Module.finrank ℝ ↥(LinearMap.range φ) = 1 := by
-    rw [hrange]
-    simp
-  have hfinrankW :
-      Module.finrank ℝ ↥W = Module.finrank ℝ (TangentSpace I x) - 1 := by
-    have hsum := LinearMap.finrank_range_add_finrank_ker φ
-    rw [hfrange] at hsum
-    have : Module.finrank ℝ ↥W =
-        Module.finrank ℝ ↥(LinearMap.ker φ) := rfl
-    rw [this]
-    omega
-  have hFmem : ∀ i, F i ∈ W := by
-    intro i
-    change φ (F i) = 0
-    change g.inner x u (F i) = 0
-    rw [g.symm x u (F i)]
-    exact hFperp i
-  have hZmem : Z ∈ W := by
-    change φ Z = 0
-    change g.inner x u Z = 0
-    rw [g.symm x u Z]
-    exact hZperp
-  have hLI : LinearIndependent ℝ F := by
-    rw [Fintype.linearIndependent_iff]
-    intro c hc i
-    have hpair : g.inner x (∑ j, c j • F j) (F i) = 0 := by
-      rw [hc]
-      simp
-    rw [map_sum, sum_apply] at hpair
-    rw [Finset.sum_eq_single i] at hpair
-    · rw [ContinuousLinearMap.map_smul, smul_apply,
-        hON i i, ite_eq_left rfl, smul_eq_mul, mul_one] at hpair
-      exact hpair
-    · intro j _ hji
-      rw [ContinuousLinearMap.map_smul, smul_apply,
-        hON j i, ite_eq_right hji, smul_zero]
-    · intro hi
-      exact absurd (Finset.mem_univ i) hi
-  let vW : ι → W := fun i => ⟨F i, hFmem i⟩
-  have hLIW : LinearIndependent ℝ vW := by
-    apply LinearIndependent.of_comp W.subtype
-    change LinearIndependent ℝ F
-    exact hLI
-  have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
-  have hcardW : Fintype.card ι = Module.finrank ℝ W := by
-    rw [hcard, ← hdim, hfinrankW]
-  have hspan : Submodule.span ℝ (Set.range vW) = ⊤ :=
-    hLIW.span_eq_top_of_card_eq_finrank' hcardW
-  let bW : Module.Basis ι ℝ W := Module.Basis.mk hLIW hspan.ge
-  have hbW (i : ι) : bW i = vW i := by
-    simp only [bW, Module.Basis.coe_mk]
-  let zW : W := ⟨Z, hZmem⟩
-  let a : ι → ℝ := fun i => bW.repr zW i
-  have hsum := bW.sum_repr zW
-  have hco := congrArg (fun z : W => (z : TangentSpace I x)) hsum
-  have hZsum : Z = ∑ i, a i • F i := by
-    symm at hco
-    simpa only [a, zW, vW, hbW, Submodule.coe_sum,
-      Submodule.coe_smul_of_tower] using hco
-  have ha (i : ι) : a i = g.inner x (F i) Z := by
-    have hsum_inner :
-        g.inner x (F i) (∑ j, a j • F j) = a i := by
-      rw [map_sum, Finset.sum_eq_single i]
-      · rw [map_smul, hON i i, ite_eq_left rfl, smul_eq_mul, mul_one]
-      · intro j _ hji
-        rw [map_smul, hON i j, ite_eq_right (Ne.symm hji), smul_zero]
-      · intro hi
-        exact absurd (Finset.mem_univ i) hi
-    calc
-      a i = g.inner x (F i) (∑ j, a j • F j) := hsum_inner.symm
-      _ = g.inner x (F i) Z := by rw [← hZsum]
-  calc
-    Z = ∑ i, a i • F i := hZsum
-    _ = ∑ i, g.inner x (F i) Z • F i :=
-      Finset.sum_congr rfl fun i _ => by rw [ha i]
+  have hpos : ∀ w : TangentSpace I x, w ≠ 0 → 0 < g.inner x w w :=
+    fun w hw => g.pos x w hw
+  have hsymm : ∀ a b : TangentSpace I x,
+      g.inner x a b = g.inner x b a := fun a b => g.symm x a b
+  have hu_ne : u ≠ 0 := by
+    intro h
+    rw [h] at hu
+    simp at hu
+  simpa using
+    DifferentialGeometry.Analysis.InnerProductSpace.eq_sum_apply_smul_of_orthonormal_of_card_eq_finrank_sub_one
+      (V := TangentSpace I x) (b := (g.inner x).toBilinForm) hsymm hpos
+      u F hu_ne hON hFperp hcard hZperp
 
 omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -411,19 +353,19 @@ theorem perpLift_coeff
     (F : ι → ∀ t : ℝ, TangentSpace I (γ t))
     (Y : ∀ t : ℝ, TangentSpace I (γ t)) (t : ℝ)
     (hcard : Fintype.card ι = Module.finrank ℝ E - 1)
-    (hvel : 0 < g.inner (γ t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t))
+    (hvel : 0 < g.inner (γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t))
     (hFperp : ∀ i, g.inner (γ t) (F i t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hYperp : g.inner (γ t) (Y t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hON : ∀ i j, g.inner (γ t) (F i t) (F j t) =
       if i = j then 1 else 0) :
     perpFrameLift (I := I) F (perpCoeff (I := I) g F Y) t = Y t := by
   symm
   simpa only [perpFrameLift, perpCoeff_apply] using
     perpFrame_expand (I := I) g (fun i => F i t)
-      (curveVelocity (I := I) γ t) (Y t) hcard hvel hFperp hYperp hON
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Y t) hcard hvel hFperp hYperp hON
 
 omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -432,12 +374,12 @@ theorem perpCoeff_ne_zero
     (F : ι → ∀ t : ℝ, TangentSpace I (γ t))
     (Y : ∀ t : ℝ, TangentSpace I (γ t)) (t : ℝ)
     (hcard : Fintype.card ι = Module.finrank ℝ E - 1)
-    (hvel : 0 < g.inner (γ t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t))
+    (hvel : 0 < g.inner (γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t))
     (hFperp : ∀ i, g.inner (γ t) (F i t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hYperp : g.inner (γ t) (Y t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hON : ∀ i j, g.inner (γ t) (F i t) (F j t) =
       if i = j then 1 else 0)
     (hYne : Y t ≠ 0) :
@@ -448,8 +390,8 @@ theorem perpCoeff_ne_zero
     hFperp hYperp hON]
   exact perpLift_zero (I := I) F (perpCoeff (I := I) g F Y) t hcoeff
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
 theorem perpCurv_coeff
@@ -457,21 +399,21 @@ theorem perpCurv_coeff
     (F : ι → ∀ t : ℝ, TangentSpace I (γ t))
     (Y : ∀ t : ℝ, TangentSpace I (γ t)) (t : ℝ)
     (hcard : Fintype.card ι = Module.finrank ℝ E - 1)
-    (hvel : 0 < g.inner (γ t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t))
+    (hvel : 0 < g.inner (γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t))
     (hFperp : ∀ i, g.inner (γ t) (F i t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hYperp : g.inner (γ t) (Y t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hON : ∀ i j, g.inner (γ t) (F i t) (F j t) =
       if i = j then 1 else 0)
     (i : ι) :
     g.inner (γ t) (F i t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (γ t))
-          (Y t) (curveVelocity (I := I) γ t)
-          (curveVelocity (I := I) γ t)) =
+          (Y t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+          (Connection.ParallelTransport.curveVelocity (I := I) γ t)) =
       perpCurvOp (I := I) g γ F t (perpCoeff (I := I) g F Y t) i := by
   classical
   let : NormedAddCommGroup (E →L[ℝ] E) :=
@@ -487,13 +429,13 @@ theorem perpCurv_coeff
   let : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
     ContinuousLinearMap.toNormedSpace
   have hYexp := perpFrame_expand (I := I) g (fun j => F j t)
-    (curveVelocity (I := I) γ t) (Y t) hcard hvel hFperp hYperp hON
+    (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Y t) hcard hvel hFperp hYperp hON
   have hcurv := congrArg
     (fun Z : TangentSpace I (γ t) =>
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (γ t))
-        Z (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t))
+        Z (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t))
     hYexp
   have hpair := congrArg (fun Z : TangentSpace I (γ t) =>
     g.inner (γ t) (F i t) Z) hcurv
@@ -505,11 +447,11 @@ theorem perpCurv_coeff
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [g.symm (γ t) (F i t)
     ((DifferentialGeometry.Geometry.Curvature.riemannOp
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
       (γ t))
-      (F j t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t))]
-  simp only [curveVelocity]
+      (F j t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t))]
+  simp only [Connection.ParallelTransport.curveVelocity]
   ring
 
 omit [NeZero (Module.finrank ℝ E)]
@@ -528,14 +470,14 @@ theorem perpCoeff_ode
       (chartRepAt (I := I) γ
         (fun s => covDerivAlong (I := I) g γ Y s) t) t)
     (hFpar : ∀ i, covDerivAlong (I := I) g γ (F i) t = 0)
-    (hY : IsJacobiAt (I := I) g γ Y t)
+    (hY : Variation.Jacobi.IsJacobiAt (I := I) g γ Y t)
     (hcard : Fintype.card ι = Module.finrank ℝ E - 1)
-    (hvel : 0 < g.inner (γ t) (curveVelocity (I := I) γ t)
-      (curveVelocity (I := I) γ t))
+    (hvel : 0 < g.inner (γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t))
     (hFperp : ∀ i, g.inner (γ t) (F i t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hYperp : g.inner (γ t) (Y t)
-      (curveVelocity (I := I) γ t) = 0)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0)
     (hON : ∀ i j, g.inner (γ t) (F i t) (F j t) =
       if i = j then 1 else 0) :
     HasDerivAt (perpCoeff (I := I) g F Y)
@@ -555,7 +497,7 @@ theorem perpCoeff_ode
         (fun i => g.inner (γ t) (F i t)
           (covDerivAlong (I := I) g γ Y t)) t :=
       hasDerivAt_pi.mpr fun i =>
-        parInner_deriv (I := I) hn g γ (F i) Y t hγ
+        Variation.Jacobi.parInner_deriv (I := I) hn g γ (F i) Y t hγ
           (hFdiff i) hYdiff (hFpar i)
     have hL := L.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t hpi
     change HasDerivAt
@@ -573,7 +515,7 @@ theorem perpCoeff_ode
             (perpCoeff (I := I) g F Y t))) t := by
       rw [hasDerivAt_pi]
       intro i
-      have hi := parInner_d2 (I := I) hn g γ (F i) Y t hγ
+      have hi := Variation.Jacobi.parInner_d2 (I := I) hn g γ (F i) Y t hγ
         (hFdiff i) hDYdiff (hFpar i) hY
       rw [perpCurv_coeff (I := I) g γ F Y t hcard hvel
         hFperp hYperp hON i] at hi
@@ -615,7 +557,7 @@ theorem perpLift_covDeriv
   change covDerivAlong (I := I) g γ
       (fun s => ∑ i, y s i • F i s) t =
     ∑ i, deriv y t i • F i t
-  rw [covDerivAlong_expand (I := I) g γ Finset.univ
+  rw [Connection.ParallelTransport.Derivative.covDerivAlong_expand (I := I) g γ Finset.univ
     (fun i s => y s i) F t (fun i _ => hyi i)
     (fun i _ => hFdiff i) (fun i _ => hpar i)]
   exact Finset.sum_congr rfl fun i _ => by rw [hderiv i]
@@ -636,7 +578,7 @@ theorem perpLift_smooth
           (perpFrameLift (I := I) F y t)) := by
   classical
   intro t₀
-  rw [contMDiffAt_totalSpace]
+  rw [contMDiffAt_totalSpace_iff]
   refine ⟨hγ t₀, ?_⟩
   have hyi : ∀ i, ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
       (fun t => y t i) t₀ := by
@@ -649,7 +591,7 @@ theorem perpLift_smooth
           (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
             (γ t) (F i t))).2) t₀ := by
     intro i
-    exact ((contMDiffAt_totalSpace (f := fun t : ℝ =>
+    exact ((contMDiffAt_totalSpace_iff (f := fun t : ℝ =>
       TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
         (γ t) (F i t))).1 (hF i t₀)).2
   have hsum : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞
@@ -685,7 +627,7 @@ theorem perpCurv_inner
     inner ℝ (perpCurvOp (I := I) g γ F t y) z =
       g.inner (γ t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (γ t))
           (∑ j, y j • F j t)
           (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
@@ -711,13 +653,14 @@ theorem perpCurv_symm
     inner ℝ (perpCurvOp (I := I) g γ F t y) z =
       inner ℝ y (perpCurvOp (I := I) g γ F t z) := by
   rw [perpCurv_inner (I := I) g γ F y z t]
-  rw [DifferentialGeometry.Geometry.Curvature.riemannOp_diag_symm
+  have hsymm := DifferentialGeometry.Geometry.Curvature.riemannOp_diag_symm
     (I := I) g (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
-    (∑ j, y j • F j t) (∑ i, z i • F i t)]
+    (∑ j, y j • F j t) (∑ i, z i • F i t)
+  rw [hsymm]
   rw [g.symm (γ t)
     (∑ j, y j • F j t)
     ((DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (γ t))
       (∑ i, z i • F i t)
       (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
@@ -737,13 +680,13 @@ theorem perpLift_integrand
     (hpar : ∀ i, covDerivAlong (I := I) g γ (F i) t = 0)
     (hON : ∀ i j, g.inner (γ t) (F i t) (F j t) =
       if i = j then 1 else 0) :
-    indexFormIntegrand (I := I) g γ
+    SecondVariation.indexFormIntegrand (I := I) g γ
         (fun s => perpFrameLift (I := I) F y s)
         (fun s => perpFrameLift (I := I) F z s) t =
       DifferentialGeometry.Analysis.ODE.indexIntegrand
         (perpCurvOp (I := I) g γ F) y (deriv y) z (deriv z) t := by
-  simp only [indexFormIntegrand,
-    DifferentialGeometry.Analysis.ODE.indexIntegrand]
+  delta SecondVariation.indexFormIntegrand
+  simp only [DifferentialGeometry.Analysis.ODE.indexIntegrand]
   rw [perpLift_covDeriv (I := I) g γ F y t hy hFdiff hpar,
     perpLift_covDeriv (I := I) g γ F z t hz hFdiff hpar]
   simp only [perpFrameLift]
@@ -764,21 +707,21 @@ theorem perpLift_indexForm
       covDerivAlong (I := I) g γ (F i) t = 0)
     (hON : ∀ t ∈ uIcc a b, ∀ i j,
       g.inner (γ t) (F i t) (F j t) = if i = j then 1 else 0) :
-    indexForm (I := I) g γ a b
+    SecondVariation.indexForm (I := I) g γ a b
         (fun t => perpFrameLift (I := I) F y t)
         (fun t => perpFrameLift (I := I) F z t) =
       DifferentialGeometry.Analysis.ODE.indexForm
         (perpCurvOp (I := I) g γ F) a b y (deriv y) z (deriv z) := by
-  rw [indexForm_eq_intervalIntegral,
+  rw [SecondVariation.indexForm_eq_intervalIntegral,
     DifferentialGeometry.Analysis.ODE.indexForm_def]
   refine intervalIntegral.integral_congr fun t ht => ?_
   exact perpLift_integrand (I := I) g γ F y z t
     (hy t ht) (hz t ht) (fun i => hFdiff i t ht)
     (fun i => hpar i t ht) (hON t ht)
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
 
 end

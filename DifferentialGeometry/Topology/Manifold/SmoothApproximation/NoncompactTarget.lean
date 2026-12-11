@@ -1,14 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
-import DifferentialGeometry.Topology.UniformConvergence
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
+module
 
-/-!
-# Smooth approximation into an arbitrary target
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
+public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
+public import DifferentialGeometry.Topology.UniformConvergence
 
-Compactness is needed only for the source and its image. The target is Hausdorff and
-boundaryless, but need not be compact. The local retraction is used only near that image.
--/
+public section
 
 set_option autoImplicit false
 
@@ -19,7 +16,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -42,7 +39,7 @@ theorem exists_compact_image_retraction {K : Set B}
       ∀ x ∈ N, r (e x) = x
  := by
   obtain ⟨N, n, e, r, U, hKN, he, hc, hi, hd, hU, heU, hr, hid⟩ :=
-    DifferentialGeometry.Geometry.exists_contMDiff_embedding_retraction_near_isCompact
+    DifferentialGeometry.Topology.Manifold.Embedding.exists_contMDiff_embedding_retraction_near_isCompact
       (I := J) hK hne
   let V := U ∩ r ⁻¹' (N : Set B)
   have hV : IsOpen V := hr.continuousOn.isOpen_inter_preimage hU N.isOpen
@@ -55,7 +52,6 @@ theorem exists_compact_image_retraction {K : Set B}
   · intro z hz
     exact hz.2
 
-/-- Compact-source `C^k` approximation in arbitrary Hausdorff boundaryless targets. -/
 theorem exists_smooth_seq_chart_tendsto_noncompact
     (k : ℕ) {h : A → B} (hh : ContMDiff I J k h) :
     ∃ hs : ℕ → A → B, (∀ j, ContMDiff I J ∞ (hs j)) ∧
@@ -149,7 +145,6 @@ theorem exists_smooth_seq_chart_tendsto_noncompact
     exact (hj hy).2
   · simpa only [outer, inner, approx, g, Function.comp_apply, hfix] using hcompose
 
-/-- One smooth map simultaneously approximates a finite collection of chart pieces. -/
 theorem exists_smooth_chart_close_noncompact (k : ℕ) {h : A → B}
     (hh : ContMDiff I J k h) {ι : Type*} (s : Finset ι)
     (p : ι → A) (q : ι → B) (K : ι → Set E)

@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.Prod
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Extension
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.Euclidean
+module
+
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Extension
+public import DifferentialGeometry.Geometry.Metric.Product.Isometry
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,21 +17,6 @@ section
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
   [NormedAddCommGroup W] [NormedSpace Real W]
 
-private theorem prod_linear_snd_zero
-    (L : (V × Real) ≃L[Real] (W × Real))
-    (hsnd : ∀ u v, (L u).2 * (L v).2 = u.2 * v.2) (v : V) :
-    (L (v, 0)).2 = 0 := by
-  have h := hsnd (v, 0) (v, 0)
-  nlinarith
-
-private theorem prod_linear_symm_snd_zero
-    (L : (V × Real) ≃L[Real] (W × Real))
-    (hsnd : ∀ u v, (L u).2 * (L v).2 = u.2 * v.2) (w : W) :
-    (L.symm (w, 0)).2 = 0 := by
-  have h := hsnd (L.symm (w, 0)) (L.symm (w, 0))
-  rw [L.apply_symm_apply] at h
-  nlinarith
-
 private def prodLinearHorizontal
     (L : (V × Real) ≃L[Real] (W × Real))
     (hsnd : ∀ u v, (L u).2 * (L v).2 = u.2 * v.2) : V ≃L[Real] W where
@@ -37,14 +24,19 @@ private def prodLinearHorizontal
   invFun w := (L.symm (w, 0)).1
   left_inv v := by
     have h := L.symm_apply_apply (v, 0)
-    have hz := prod_linear_snd_zero L hsnd v
+    have hz : (L (v, 0)).2 = 0 := by
+      have h := hsnd (v, 0) (v, 0)
+      nlinarith
     have hpair : ((L (v, 0)).1, 0) = L (v, 0) := Prod.ext rfl hz.symm
     dsimp only
     rw [hpair]
     exact congrArg Prod.fst h
   right_inv w := by
     have h := L.apply_symm_apply (w, 0)
-    have hz := prod_linear_symm_snd_zero L hsnd w
+    have hz : (L.symm (w, 0)).2 = 0 := by
+      have h := hsnd (L.symm (w, 0)) (L.symm (w, 0))
+      rw [L.apply_symm_apply] at h
+      nlinarith
     have hpair : ((L.symm (w, 0)).1, 0) = L.symm (w, 0) := Prod.ext rfl hz.symm
     dsimp only
     rw [hpair]
@@ -102,7 +94,10 @@ private theorem prod_linear_isometry_splitting
     · change (L (v, 0)).1 + 0 = A v
       exact add_zero _
     · change (L (v, 0)).2 + ε * s = ε * s
-      rw [prod_linear_snd_zero L hsnd, zero_add]
+      have hz : (L (v, 0)).2 = 0 := by
+        have h := hsnd (v, 0) (v, 0)
+        nlinarith
+      rw [hz, zero_add]
   · intro v w
     have h := hmetric (v, 0) (w, 0)
     rw [hsnd] at h
@@ -110,7 +105,6 @@ private theorem prod_linear_isometry_splitting
     simpa only [mul_zero, add_zero] using h
 
 end
-
 
 private def realAffineIsometryDiffeomorph (ε : Real) (hε : ε = 1 ∨ ε = -1) (a b : Real) :
     Real ≃ₘ⟮𝓘(Real, Real), 𝓘(Real, Real)⟯ Real where
@@ -178,7 +172,7 @@ theorem exists_diffeomorph_of_round_cylinder_tangent_isometry_preserving_vertica
   let g := scaleMetric c hc (roundMetric (E := A) (n := n))
   let L' : (TangentSpace (𝓡 n) x.1 × Real) ≃L[Real]
       (TangentSpace (𝓡 n) y.1 × Real) := L
-  obtain ⟨B, ε, hε, hL, hB⟩ := prod_linear_isometry_splitting
+  obtain ⟨B, ε, hε, hL, hB⟩ := DifferentialGeometry.exists_linearEquiv_prod_isometry_splitting
     (g.inner x.1) (g.inner y.1) (fun w hw => g.pos y.1 w hw) L'
     (by
       intro u v
@@ -196,14 +190,14 @@ theorem exists_diffeomorph_of_round_cylinder_tangent_isometry_preserving_vertica
     exact (mul_left_cancel₀ hc.ne') h
   obtain ⟨e, he, hde⟩ := ambient_iso_of_tan x.1 y.1 B hBround
   let ψ := realAffineIsometryDiffeomorph ε hε x.2 y.2
-  let Φ := (sphereDiffeo (n := n) e).prodCongr ψ
+  let Φ := (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e).prodCongr ψ
   have hΦD (z : Metric.sphere (0 : A) 1 × Real)
       (u : TangentSpace ((𝓡 n).prod 𝓘(Real, Real)) z) :
       mfderiv ((𝓡 n).prod 𝓘(Real, Real)) ((𝓡 n).prod 𝓘(Real, Real)) Φ z u =
-        (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) z.1 u.1, ε * u.2) := by
-    change mfderiv _ _ (Prod.map (sphereDiffeo (n := n) e) ψ) z u = _
+        (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) z.1 u.1, ε * u.2) := by
+    change mfderiv _ _ (Prod.map (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) ψ) z u = _
     rw [mfderiv_prodMap
-      ((sphereDiffeo (n := n) e).contMDiff.mdifferentiableAt (by simp))
+      ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e).contMDiff.mdifferentiableAt (by simp))
       (ψ.contMDiff.mdifferentiableAt (by simp))]
     apply Prod.ext
     · rfl
@@ -219,13 +213,13 @@ theorem exists_diffeomorph_of_round_cylinder_tangent_isometry_preserving_vertica
   · intro z u v
     rw [round_cylinder_inner, round_cylinder_inner, hΦD, hΦD]
     have hround := roundInner_sphereDiffeo e z.1 u.1 v.1
-    change c * (roundMetric (E := A) (n := n)).inner (sphereDiffeo (n := n) e z.1)
-      (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) z.1 u.1)
-      (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) z.1 v.1) +
+    change c * (roundMetric (E := A) (n := n)).inner (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e z.1)
+      (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) z.1 u.1)
+      (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) z.1 v.1) +
       (ε * u.2) * (ε * v.2) = _
-    change c * roundInner (n := n) (sphereDiffeo (n := n) e z.1)
-      (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) z.1 u.1)
-      (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) e) z.1 v.1) +
+    change c * roundInner (n := n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e z.1)
+      (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) z.1 u.1)
+      (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e) z.1 v.1) +
       (ε * u.2) * (ε * v.2) = c * roundInner (n := n) z.1 u.1 v.1 + u.2 * v.2
     erw [hround]
     rcases hε with rfl | rfl <;> ring

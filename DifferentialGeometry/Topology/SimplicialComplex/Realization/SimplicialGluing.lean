@@ -1,12 +1,15 @@
-import Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.Topology.Homeomorph.Quotient
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.LinearAlgebra.StdBasis
+public import Mathlib.Topology.Homeomorph.Quotient
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-set_option linter.unusedSectionVars false
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Realization
+
 
 open Set _root_.Topology _root_.Geometry
 
@@ -268,4 +271,4 @@ end Relabel
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Realization

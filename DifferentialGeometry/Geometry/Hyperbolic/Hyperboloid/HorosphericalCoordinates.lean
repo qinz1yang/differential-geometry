@@ -1,6 +1,12 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereCoordinates
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
-import Mathlib.Geometry.Manifold.Algebra.Structures
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import DifferentialGeometry.Analysis.Calculus.EuclideanCoordinates
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereCoordinates
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusEdgeChart
+
+@[expose] public section
 
 noncomputable section
 
@@ -13,22 +19,22 @@ local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "U" => (TopologicalSpace.Opens.mk (Set.ofPred (fun u : E₃ => 0 < u 0))
   (isOpen_lt continuous_const (PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) 0)))
 
-private theorem northPoleHeight_pos (x : Hyperboloid E₃) : 0 < x.time - x.space 0 := by
+theorem northPoleHeight_pos (x : Hyperboloid E₃) : 0 < x.time - x.space 0 := by
   have hs := x.time_sq_sub_inner_self
   simp only [PiLp.inner_apply, Fin.sum_univ_succ, Fin.sum_univ_zero,
     add_zero, Real.inner_apply] at hs
   nlinarith [x.time_pos, sq_nonneg (x.space 1), sq_nonneg (x.space 2)]
 
-private def horosphericalCoordinate (x : Hyperboloid E₃) : U :=
+def horosphericalCoordinate (x : Hyperboloid E₃) : U :=
   ⟨WithLp.toLp 2 ![x.time - x.space 0,
     2 * x.space 1 / (x.time - x.space 0), 2 * x.space 2 / (x.time - x.space 0)],
     northPoleHeight_pos x⟩
 
-private def horosphericalPoint (u : U) : Hyperboloid E₃ :=
+def horosphericalPoint (u : U) : Hyperboloid E₃ :=
   ((northPoleHorosphereHomeomorph (u.val 0) u.property).symm
     ((u.val 1 : ℂ) + (u.val 2 : ℂ) * Complex.I)).val
 
-private theorem horosphericalPoint_coordinate (x : Hyperboloid E₃) :
+theorem horosphericalPoint_coordinate (x : Hyperboloid E₃) :
     horosphericalPoint (horosphericalCoordinate x) = x := by
   let h := x.time - x.space 0
   let y : {y : Hyperboloid E₃ // y.time - y.space 0 = h} := ⟨x, rfl⟩
@@ -47,7 +53,7 @@ private theorem horosphericalPoint_coordinate (x : Hyperboloid E₃) :
   exact congrArg Subtype.val ((northPoleHorosphereHomeomorph h
     (northPoleHeight_pos x)).symm_apply_apply y)
 
-private theorem horosphericalCoordinate_point (u : U) :
+theorem horosphericalCoordinate_point (u : U) :
     horosphericalCoordinate (horosphericalPoint u) = u := by
   have hp := northPoleHorosphereHomeomorph_symm_coordinates (u.val 0) u.property
     ((u.val 1 : ℂ) + (u.val 2 : ℂ) * Complex.I)
@@ -67,22 +73,17 @@ private theorem horosphericalCoordinate_point (u : U) :
   · field_simp [(show 0 < u.val 0 from u.property).ne']
     ring
 
-private theorem contDiff_euclideanCoordinate (i : Fin 3) :
-    ContDiff ℝ ∞ (fun u : E₃ => u i) :=
-  (contDiff_apply ℝ ℝ i).comp
-    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).contDiff
-
-private theorem contMDiff_horosphericalCoordinate :
+theorem contMDiff_horosphericalCoordinate :
     ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, E₃) ∞ horosphericalCoordinate := by
   apply (ContMDiff.subtypeVal_comp_iff U horosphericalCoordinate).mp
   have hc (i : Fin 3) : ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, ℝ) ∞
       (fun x : Hyperboloid E₃ => x.space i) :=
-    (contDiff_euclideanCoordinate i).contMDiff.comp contMDiff_space
+    (EuclideanSpace.contDiff_apply i).contMDiff.comp contMDiff_space
   have hh := contMDiff_time.sub (hc 0)
   have hf : ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, Fin 3 → ℝ) ∞
       (fun x : Hyperboloid E₃ => ![x.time - x.space 0,
         2 * x.space 1 / (x.time - x.space 0), 2 * x.space 2 / (x.time - x.space 0)]) := by
-    apply contMDiff_pi_space.mpr
+    apply contMDiff_pi_module_iff.mpr
     intro i
     fin_cases i
     · exact hh
@@ -90,16 +91,16 @@ private theorem contMDiff_horosphericalCoordinate :
     · exact (contMDiff_const.mul (hc 2)).div₀ hh (fun x => (northPoleHeight_pos x).ne')
   exact (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm.contDiff.contMDiff.comp hf
 
-private theorem contMDiff_horosphericalPoint :
+theorem contMDiff_horosphericalPoint :
     ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, E₃) ∞ horosphericalPoint := by
   have hc (i : Fin 3) : ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, ℝ) ∞
       (fun u : U => u.val i) :=
-    (contDiff_euclideanCoordinate i).contMDiff.comp contMDiff_subtype_val
+    (EuclideanSpace.contDiff_apply i).contMDiff.comp contMDiff_subtype_val
   have hf : ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, Fin 3 → ℝ) ∞
       (fun u : U => ![-u.val 0 / 2 + 1 / (2 * u.val 0) +
         u.val 0 * ((u.val 1) ^ 2 + (u.val 2) ^ 2) / 8,
         u.val 0 / 2 * u.val 1, u.val 0 / 2 * u.val 2]) := by
-    apply contMDiff_pi_space.mpr
+    apply contMDiff_pi_module_iff.mpr
     intro i
     fin_cases i
     · exact (((hc 0).neg.div_const 2).add

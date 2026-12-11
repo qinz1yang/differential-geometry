@@ -1,22 +1,24 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Metric.Coordinates.FiberExpansion
-import DifferentialGeometry.Analysis.ODE.Existence.SecondOrderLinear
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Analysis.ODE.Existence.SecondOrderLinear
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+public import DifferentialGeometry.Geometry.Metric.Coordinates.FiberExpansion
+
+public section
+
 
 set_option autoImplicit false
 
 open Set Function Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -39,7 +41,7 @@ theorem parInner_deriv
     (hFpar : covDerivAlong (I := I) g γ Fi t = 0) :
     HasDerivAt (fun s : ℝ => g.inner (γ s) (Fi s) (Y s))
       (g.inner (γ t) (Fi t) (covDerivAlong (I := I) g γ Y t)) t := by
-  have h := inner_deriv_at (I := I) hn g γ Fi Y t hγ hFdiff hYdiff
+  have h := FirstVariation.inner_deriv_at (I := I) hn g γ Fi Y t hγ hFdiff hYdiff
   rw [hFpar] at h
   simpa using h
 
@@ -60,17 +62,17 @@ theorem parInner_d2
       (fun s : ℝ => g.inner (γ s) (Fi s) (covDerivAlong (I := I) g γ Y s))
       (- g.inner (γ t) (Fi t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (γ t))
-          (Y t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)))
+          (Y t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)))
       t := by
   have h := parInner_deriv (I := I) hn g γ Fi
     (fun s : ℝ => covDerivAlong (I := I) g γ Y s) t hγ hFdiff hDYdiff hFpar
   rw [jacobi_d2_eq (I := I) g γ Y hY] at h
   simpa using h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
 theorem parInner_curv_expand
@@ -82,24 +84,24 @@ theorem parInner_curv_expand
     (i : ι) :
     g.inner (γ t) (F i t)
       ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (γ t))
-        (Y t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t))
+        (Y t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t))
     = ∑ j, g.inner (γ t) (F j t) (Y t) *
         g.inner (γ t) (F i t)
           ((DifferentialGeometry.Geometry.Curvature.riemannOp
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (γ t))
-            (F j t) (curveVelocity (I := I) γ t)
-            (curveVelocity (I := I) γ t)) := by
+            (F j t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+            (Connection.ParallelTransport.curveVelocity (I := I) γ t)) := by
   classical
-  have hexp := gON_expand (I := I) g (γ t) (fun j => F j t) hON hcard (Y t)
+  have hexp := eq_sum_inner_smul_of_orthonormal (I := I) g (γ t) (fun j => F j t) hON hcard (Y t)
   conv_lhs => rw [hexp]
   simp only [map_sum, map_smul, FunLike.coe_sum, Finset.sum_apply,
     FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
 theorem jacobi_unique
@@ -133,10 +135,10 @@ theorem jacobi_unique
     (hCbound : ∀ t ∈ Icc (0 : ℝ) b, ∀ i j,
       |g.inner (γ t) (F i t)
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             (γ t))
-          (F j t) (curveVelocity (I := I) γ t)
-          (curveVelocity (I := I) γ t))| ≤ C)
+          (F j t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+          (Connection.ParallelTransport.curveVelocity (I := I) γ t))| ≤ C)
     (hb : (0 : ℝ) ≤ b)
     (h0 : Y₁ 0 = Y₂ 0)
     (h0' : covDerivAlong (I := I) g γ Y₁ 0 = covDerivAlong (I := I) g γ Y₂ 0) :
@@ -151,15 +153,15 @@ theorem jacobi_unique
     (w := fun t i =>
       (- g.inner (γ t) (F i t)
           ((DifferentialGeometry.Geometry.Curvature.riemannOp
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
               (γ t))
-            (Y₁ t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)))
+            (Y₁ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)))
         - (- g.inner (γ t) (F i t)
             ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
                 (γ t))
-              (Y₂ t) (curveVelocity (I := I) γ t)
-              (curveVelocity (I := I) γ t))))
+              (Y₂ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+              (Connection.ParallelTransport.curveVelocity (I := I) γ t))))
     (b := b) (C := C) hC
     (fun i => fun t ht =>
       (((parInner_deriv (I := I) hn g γ (F i) Y₁ t (hγ t ht) (hFdiff i t ht)
@@ -195,24 +197,24 @@ theorem jacobi_unique
       have hw :
           (- g.inner (γ t) (F i t)
               ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                  (DifferentialGeometry.Geometry.Connection.LeviCivita
+                  (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
                     (I := I) g) (γ t))
-                (Y₁ t) (curveVelocity (I := I) γ t)
-                (curveVelocity (I := I) γ t)))
+                (Y₁ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+                (Connection.ParallelTransport.curveVelocity (I := I) γ t)))
             - (- g.inner (γ t) (F i t)
                 ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                    (DifferentialGeometry.Geometry.Connection.LeviCivita
+                    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
                       (I := I) g) (γ t))
-                  (Y₂ t) (curveVelocity (I := I) γ t)
-                  (curveVelocity (I := I) γ t)))
+                  (Y₂ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+                  (Connection.ParallelTransport.curveVelocity (I := I) γ t)))
           = ∑ j, (g.inner (γ t) (F j t) (Y₂ t)
                 - g.inner (γ t) (F j t) (Y₁ t))
               * g.inner (γ t) (F i t)
                 ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                    (DifferentialGeometry.Geometry.Connection.LeviCivita
+                    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
                       (I := I) g) (γ t))
-                  (F j t) (curveVelocity (I := I) γ t)
-                  (curveVelocity (I := I) γ t)) := by
+                  (F j t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+                  (Connection.ParallelTransport.curveVelocity (I := I) γ t)) := by
         rw [neg_sub_neg, hexp₁, hexp₂, ← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl fun j _ => ?_
         ring
@@ -221,18 +223,18 @@ theorem jacobi_unique
                 - g.inner (γ t) (F j t) (Y₁ t))
               * g.inner (γ t) (F i t)
                 ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                    (DifferentialGeometry.Geometry.Connection.LeviCivita
+                    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
                       (I := I) g) (γ t))
-                  (F j t) (curveVelocity (I := I) γ t)
-                  (curveVelocity (I := I) γ t))|
+                  (F j t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+                  (Connection.ParallelTransport.curveVelocity (I := I) γ t))|
           ≤ ∑ j, |(g.inner (γ t) (F j t) (Y₂ t)
                 - g.inner (γ t) (F j t) (Y₁ t))
               * g.inner (γ t) (F i t)
                 ((DifferentialGeometry.Geometry.Curvature.riemannOp
-                    (DifferentialGeometry.Geometry.Connection.LeviCivita
+                    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
                       (I := I) g) (γ t))
-                  (F j t) (curveVelocity (I := I) γ t)
-                  (curveVelocity (I := I) γ t))| :=
+                  (F j t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+                  (Connection.ParallelTransport.curveVelocity (I := I) γ t))| :=
             Finset.abs_sum_le_sum_abs _ _
         _ ≤ ∑ j, |g.inner (γ t) (F j t) (Y₂ t)
                 - g.inner (γ t) (F j t) (Y₁ t)| * C := by
@@ -247,9 +249,9 @@ theorem jacobi_unique
     (fun i => by rw [h0, sub_self])
     (fun i => by rw [h0', sub_self])
   intro t ht
-  have hexp₁ := gON_expand (I := I) g (γ t) (fun j => F j t)
+  have hexp₁ := eq_sum_inner_smul_of_orthonormal (I := I) g (γ t) (fun j => F j t)
     (hON t ht) (hcard t ht) (Y₁ t)
-  have hexp₂ := gON_expand (I := I) g (γ t) (fun j => F j t)
+  have hexp₂ := eq_sum_inner_smul_of_orthonormal (I := I) g (γ t) (fun j => F j t)
     (hON t ht) (hcard t ht) (Y₂ t)
   calc Y₁ t = ∑ j, g.inner (γ t) (F j t) (Y₁ t) • F j t := hexp₁
     _ = ∑ j, g.inner (γ t) (F j t) (Y₂ t) • F j t := by
@@ -260,7 +262,230 @@ theorem jacobi_unique
         rw [this]
     _ = Y₂ t := hexp₂.symm
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+section
+
+
+set_option autoImplicit false
+
+open Set Function Manifold Bundle
+open scoped Topology Manifold ContDiff
+
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M]
+
+variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+  [FiniteDimensional ℝ E']
+  [NeZero (Module.finrank ℝ E')]
+variable {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
+  [I'.Boundaryless]
+variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
+  [IsManifold I' ∞ M'] [T2Space M'] [SigmaCompactSpace M']
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)]
+  [SigmaCompactSpace M]
+  [NeZero (Module.finrank ℝ E')]
+  [SigmaCompactSpace M'] in
+theorem jacobi_coord_xfer
+    {n : WithTop ℕ∞} (hn : 1 ≤ n)
+    (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
+    (g' : SmoothRiemannianMetric I' M') (γ' : ℝ → M') {b : ℝ}
+    {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (F : ι → ∀ s : ℝ, TangentSpace I (γ s))
+    (F' : ι → ∀ s : ℝ, TangentSpace I' (γ' s))
+    (Y : ∀ s : ℝ, TangentSpace I (γ s))
+    (Y' : ∀ s : ℝ, TangentSpace I' (γ' s))
+    {C : ℝ} (hC : 0 ≤ C)
+    (hγ : ∀ t ∈ Icc (0 : ℝ) b, ContMDiffAt 𝓘(ℝ, ℝ) I n γ t)
+    (hγ' : ∀ t ∈ Icc (0 : ℝ) b, ContMDiffAt 𝓘(ℝ, ℝ) I' n γ' t)
+    (hFdiff : ∀ i, ∀ t ∈ Icc (0 : ℝ) b,
+      DifferentiableAt ℝ (chartRepAt (I := I) γ (F i) t) t)
+    (hFdiff' : ∀ i, ∀ t ∈ Icc (0 : ℝ) b,
+      DifferentiableAt ℝ (chartRepAt (I := I') γ' (F' i) t) t)
+    (hFpar : ∀ i, ∀ t ∈ Icc (0 : ℝ) b,
+      covDerivAlong (I := I) g γ (F i) t = 0)
+    (hFpar' : ∀ i, ∀ t ∈ Icc (0 : ℝ) b,
+      covDerivAlong (I := I') g' γ' (F' i) t = 0)
+    (hON : ∀ t ∈ Icc (0 : ℝ) b, ∀ i j,
+      g.inner (γ t) (F i t) (F j t) = if i = j then (1 : ℝ) else 0)
+    (hON' : ∀ t ∈ Icc (0 : ℝ) b, ∀ i j,
+      g'.inner (γ' t) (F' i t) (F' j t) = if i = j then (1 : ℝ) else 0)
+    (hcard : ∀ t ∈ Icc (0 : ℝ) b,
+      Fintype.card ι = Module.finrank ℝ (TangentSpace I (γ t)))
+    (hcard' : ∀ t ∈ Icc (0 : ℝ) b,
+      Fintype.card ι = Module.finrank ℝ (TangentSpace I' (γ' t)))
+    (hYdiff : ∀ t ∈ Icc (0 : ℝ) b,
+      DifferentiableAt ℝ (chartRepAt (I := I) γ Y t) t)
+    (hYdiff' : ∀ t ∈ Icc (0 : ℝ) b,
+      DifferentiableAt ℝ (chartRepAt (I := I') γ' Y' t) t)
+    (hDYdiff : ∀ t ∈ Icc (0 : ℝ) b,
+      DifferentiableAt ℝ (chartRepAt (I := I) γ
+        (fun s : ℝ => covDerivAlong (I := I) g γ Y s) t) t)
+    (hDYdiff' : ∀ t ∈ Icc (0 : ℝ) b,
+      DifferentiableAt ℝ (chartRepAt (I := I') γ'
+        (fun s : ℝ => covDerivAlong (I := I') g' γ' Y' s) t) t)
+    (hJ : ∀ t ∈ Icc (0 : ℝ) b, IsJacobiAt (I := I) g γ Y t)
+    (hJ' : ∀ t ∈ Icc (0 : ℝ) b, IsJacobiAt (I := I') g' γ' Y' t)
+    (hmatch : ∀ t ∈ Icc (0 : ℝ) b, ∀ i j,
+      g.inner (γ t) (F i t)
+          ((DifferentialGeometry.Geometry.Curvature.riemannOp
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+              (γ t))
+            (F j t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+            (Connection.ParallelTransport.curveVelocity (I := I) γ t))
+        =
+      g'.inner (γ' t) (F' i t)
+          ((DifferentialGeometry.Geometry.Curvature.riemannOp
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I') g')
+              (γ' t))
+            (F' j t) (Connection.ParallelTransport.curveVelocity (I := I') γ' t)
+            (Connection.ParallelTransport.curveVelocity (I := I') γ' t)))
+    (hCbound : ∀ t ∈ Icc (0 : ℝ) b, ∀ i j,
+      |g.inner (γ t) (F i t)
+        ((DifferentialGeometry.Geometry.Curvature.riemannOp
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+            (γ t))
+          (F j t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+          (Connection.ParallelTransport.curveVelocity (I := I) γ t))| ≤ C)
+    (h0 : ∀ i,
+      g.inner (γ 0) (F i 0) (Y 0) = g'.inner (γ' 0) (F' i 0) (Y' 0))
+    (h0' : ∀ i,
+      g.inner (γ 0) (F i 0) (covDerivAlong (I := I) g γ Y 0) =
+        g'.inner (γ' 0) (F' i 0) (covDerivAlong (I := I') g' γ' Y' 0)) :
+    ∀ t ∈ Icc (0 : ℝ) b, ∀ i,
+      g.inner (γ t) (F i t) (Y t) = g'.inner (γ' t) (F' i t) (Y' t) := by
+  classical
+  have hzero := DifferentialGeometry.Analysis.ODE.ode2_pi_zero
+    (y := fun t i =>
+      g.inner (γ t) (F i t) (Y t) - g'.inner (γ' t) (F' i t) (Y' t))
+    (v := fun t i =>
+      g.inner (γ t) (F i t) (covDerivAlong (I := I) g γ Y t) -
+        g'.inner (γ' t) (F' i t) (covDerivAlong (I := I') g' γ' Y' t))
+    (w := fun t i =>
+      (- g.inner (γ t) (F i t)
+          ((DifferentialGeometry.Geometry.Curvature.riemannOp
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
+                (I := I) g) (γ t))
+            (Y t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)))
+        - (- g'.inner (γ' t) (F' i t)
+            ((DifferentialGeometry.Geometry.Curvature.riemannOp
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
+                  (I := I') g') (γ' t))
+              (Y' t) (Connection.ParallelTransport.curveVelocity (I := I') γ' t)
+              (Connection.ParallelTransport.curveVelocity (I := I') γ' t))))
+    (b := b) (C := C) hC
+    (fun i => fun t ht =>
+      (((parInner_deriv (I := I) hn g γ (F i) Y t (hγ t ht) (hFdiff i t ht)
+          (hYdiff t ht) (hFpar i t ht)).sub
+        (parInner_deriv (I := I') hn g' γ' (F' i) Y' t (hγ' t ht)
+          (hFdiff' i t ht) (hYdiff' t ht) (hFpar' i t ht))).continuousAt).continuousWithinAt)
+    (fun i => fun t ht =>
+      (((parInner_d2 (I := I) hn g γ (F i) Y t (hγ t ht) (hFdiff i t ht)
+          (hDYdiff t ht) (hFpar i t ht) (hJ t ht)).sub
+        (parInner_d2 (I := I') hn g' γ' (F' i) Y' t (hγ' t ht)
+          (hFdiff' i t ht) (hDYdiff' t ht) (hFpar' i t ht)
+          (hJ' t ht))).continuousAt).continuousWithinAt)
+    (fun t ht i => by
+      have hIcc : t ∈ Icc (0 : ℝ) b := ⟨ht.1, le_of_lt ht.2⟩
+      exact ((parInner_deriv (I := I) hn g γ (F i) Y t (hγ t hIcc)
+          (hFdiff i t hIcc) (hYdiff t hIcc) (hFpar i t hIcc)).sub
+        (parInner_deriv (I := I') hn g' γ' (F' i) Y' t (hγ' t hIcc)
+          (hFdiff' i t hIcc) (hYdiff' t hIcc)
+          (hFpar' i t hIcc))).hasDerivWithinAt)
+    (fun t ht i => by
+      have hIcc : t ∈ Icc (0 : ℝ) b := ⟨ht.1, le_of_lt ht.2⟩
+      exact ((parInner_d2 (I := I) hn g γ (F i) Y t (hγ t hIcc)
+          (hFdiff i t hIcc) (hDYdiff t hIcc) (hFpar i t hIcc)
+          (hJ t hIcc)).sub
+        (parInner_d2 (I := I') hn g' γ' (F' i) Y' t (hγ' t hIcc)
+          (hFdiff' i t hIcc) (hDYdiff' t hIcc) (hFpar' i t hIcc)
+          (hJ' t hIcc))).hasDerivWithinAt)
+    (fun t ht i => by
+      have hIcc : t ∈ Icc (0 : ℝ) b := ⟨ht.1, le_of_lt ht.2⟩
+      have hexp := parInner_curv_expand (I := I) g γ t F Y
+        (hON t hIcc) (hcard t hIcc) i
+      have hexp' := parInner_curv_expand (I := I') g' γ' t F' Y'
+        (hON' t hIcc) (hcard' t hIcc) i
+      have hw :
+          (- g.inner (γ t) (F i t)
+              ((DifferentialGeometry.Geometry.Curvature.riemannOp
+                  (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
+                    (I := I) g) (γ t))
+                (Y t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+                (Connection.ParallelTransport.curveVelocity (I := I) γ t)))
+            - (- g'.inner (γ' t) (F' i t)
+                ((DifferentialGeometry.Geometry.Curvature.riemannOp
+                    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
+                      (I := I') g') (γ' t))
+                  (Y' t) (Connection.ParallelTransport.curveVelocity (I := I') γ' t)
+                  (Connection.ParallelTransport.curveVelocity (I := I') γ' t)))
+          = ∑ j, (g'.inner (γ' t) (F' j t) (Y' t) -
+                  g.inner (γ t) (F j t) (Y t)) *
+              g.inner (γ t) (F i t)
+                ((DifferentialGeometry.Geometry.Curvature.riemannOp
+                    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
+                      (I := I) g) (γ t))
+                  (F j t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+                  (Connection.ParallelTransport.curveVelocity (I := I) γ t)) := by
+        rw [neg_sub_neg, hexp, hexp', ← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [← hmatch t hIcc i j]
+        ring
+      rw [hw]
+      calc
+        |∑ j, (g'.inner (γ' t) (F' j t) (Y' t) -
+                  g.inner (γ t) (F j t) (Y t)) *
+              g.inner (γ t) (F i t)
+                ((DifferentialGeometry.Geometry.Curvature.riemannOp
+                    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
+                      (I := I) g) (γ t))
+                  (F j t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+                  (Connection.ParallelTransport.curveVelocity (I := I) γ t))|
+            ≤ ∑ j, |(g'.inner (γ' t) (F' j t) (Y' t) -
+                    g.inner (γ t) (F j t) (Y t)) *
+                g.inner (γ t) (F i t)
+                  ((DifferentialGeometry.Geometry.Curvature.riemannOp
+                      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
+                        (I := I) g) (γ t))
+                    (F j t) (Connection.ParallelTransport.curveVelocity (I := I) γ t)
+                    (Connection.ParallelTransport.curveVelocity (I := I) γ t))| :=
+              Finset.abs_sum_le_sum_abs _ _
+        _ ≤ ∑ j, |g'.inner (γ' t) (F' j t) (Y' t) -
+                g.inner (γ t) (F j t) (Y t)| * C := by
+              refine Finset.sum_le_sum fun j _ => ?_
+              rw [abs_mul]
+              exact mul_le_mul_of_nonneg_left (hCbound t hIcc i j) (abs_nonneg _)
+        _ = C * ∑ j, |g.inner (γ t) (F j t) (Y t) -
+                g'.inner (γ' t) (F' j t) (Y' t)| := by
+              rw [Finset.mul_sum]
+              refine Finset.sum_congr rfl fun j _ => ?_
+              rw [abs_sub_comm]
+              ring)
+    (fun i => by rw [h0 i, sub_self])
+    (fun i => by rw [h0' i, sub_self])
+  intro t ht i
+  exact sub_eq_zero.mp (hzero t ht i)
+
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+end

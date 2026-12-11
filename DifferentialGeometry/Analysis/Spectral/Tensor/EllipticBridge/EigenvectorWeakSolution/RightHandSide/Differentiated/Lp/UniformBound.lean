@@ -1,8 +1,34 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Defs
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.RestrictedVolume
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.AtomEnvelope
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.AtomEnvelope
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.RestrictedVolume
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -10,10 +36,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -21,16 +47,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.Chart
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -45,11 +65,11 @@ section MainBoundUniform
 omit [CompleteSpace E] in
 private lemma eigenvectorChartRHSDiffNumerator_layerA_eLpNorm_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ)
     (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
-    (fChartEffectivePrev : TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ) :
+    (fChartEffectivePrev : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+      ∀ i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (fun y => ∑ a : Fin (Module.finrank ℝ E),
             ∑ b : Fin (Module.finrank ℝ E),
               (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b
@@ -93,7 +113,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerA_eLpNorm_le_uniform
         (fun (L : EuclN →L[ℝ] ℝ) => L (EuclideanSpace.single b 1)) :=
       (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single b (1 : ℝ))).contDiff
     exact h_eval.contDiffOn.comp h_fderiv (mapsTo_univ _ _)
-  have h_atom_le : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
+  have h_atom_le : ∀ (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
       (a : Fin (Module.finrank ℝ E)),
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 2 2
           (eigenvectorChartIteratedPartial (I := I) (M := M)
@@ -112,7 +132,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerA_eLpNorm_le_uniform
     exact le_trans le_self_add (le_trans le_self_add le_self_add)
   refine eLpNorm_sum_le_const_mul_aggregate_uniform
     (μ := μ) (ι := Fin (Module.finrank ℝ E))
-    (ν := TensorEigenIdx (I := I) (M := M) g r s)
+    (ν := ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
     (fun a => fun i => fun y => ∑ b : Fin (Module.finrank ℝ E),
       (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b
             (l (Fin.last m))) y)
@@ -124,7 +144,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerA_eLpNorm_le_uniform
   · intro a
     refine eLpNorm_sum_le_const_mul_aggregate_uniform
       (μ := μ) (ι := Fin (Module.finrank ℝ E))
-      (ν := TensorEigenIdx (I := I) (M := M) g r s)
+      (ν := ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
       (fun b => fun i => fun y =>
         (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b
               (l (Fin.last m))) y)
@@ -146,11 +166,11 @@ private lemma eigenvectorChartRHSDiffNumerator_layerA_eLpNorm_le_uniform
 omit [CompleteSpace E] in
 private lemma eigenvectorChartRHSDiffNumerator_layerB_eLpNorm_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ)
     (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
-    (fChartEffectivePrev : TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ) :
+    (fChartEffectivePrev : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+      ∀ i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (fun y => ∑ a : Fin (Module.finrank ℝ E),
             ∑ b : Fin (Module.finrank ℝ E),
               weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)) y *
@@ -173,7 +193,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerB_eLpNorm_le_uniform
     chartPouKernel_measurableSet (I := I) (M := M) α
   have hK_in : chartPouKernel (I := I) (M := M) α ⊆ Ω :=
     chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-  have h_atom_le : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
+  have h_atom_le : ∀ (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
       (a : Fin (Module.finrank ℝ E)),
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 2 2
           (eigenvectorChartIteratedPartial (I := I) (M := M)
@@ -190,7 +210,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerB_eLpNorm_le_uniform
     exact le_trans le_self_add (le_trans le_self_add le_self_add)
   refine eLpNorm_sum_le_const_mul_aggregate_uniform
     (μ := μ) (ι := Fin (Module.finrank ℝ E))
-    (ν := TensorEigenIdx (I := I) (M := M) g r s)
+    (ν := ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
     (fun a => fun i => fun y => ∑ b : Fin (Module.finrank ℝ E),
       weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)) y *
         chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
@@ -201,7 +221,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerB_eLpNorm_le_uniform
   · intro a
     refine eLpNorm_sum_le_const_mul_aggregate_uniform
       (μ := μ) (ι := Fin (Module.finrank ℝ E))
-      (ν := TensorEigenIdx (I := I) (M := M) g r s)
+      (ν := ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
       (fun b => fun i => fun y =>
         weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)) y *
           chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
@@ -225,11 +245,11 @@ private lemma eigenvectorChartRHSDiffNumerator_layerB_eLpNorm_le_uniform
 omit [CompleteSpace E] in
 private lemma eigenvectorChartRHSDiffNumerator_layerC_eLpNorm_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ)
     (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
-    (fChartEffectivePrev : TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ) :
+    (fChartEffectivePrev : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+      ∀ i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (fun y =>
             densityDerivOnEuclid (I := I) g α (l (Fin.last m)) y *
               eigenvectorChartIteratedPartial (I := I) (M := M)
@@ -249,7 +269,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerC_eLpNorm_le_uniform
   have hK_in : chartPouKernel (I := I) (M := M) α ⊆
       chartTargetEuclid (I := I) (M := M) α :=
     chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-  have h_atom_le : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+  have h_atom_le : ∀ i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 2 2
           (eigenvectorChartIteratedPartial (I := I) (M := M)
             g r s i α P₀ m (Fin.init l))
@@ -272,11 +292,11 @@ private lemma eigenvectorChartRHSDiffNumerator_layerC_eLpNorm_le_uniform
 omit [CompleteSpace E] in
 private lemma eigenvectorChartRHSDiffNumerator_layerD_eLpNorm_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ)
     (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
-    (fChartEffectivePrev : TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ) :
+    (fChartEffectivePrev : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+      ∀ i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (fun y =>
             densityDerivOnEuclid (I := I) g α (l (Fin.last m)) y *
               fChartEffectivePrev i y) 2
@@ -295,7 +315,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerD_eLpNorm_le_uniform
   have hK_in : chartPouKernel (I := I) (M := M) α ⊆
       chartTargetEuclid (I := I) (M := M) α :=
     chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-  have h_atom_le : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+  have h_atom_le : ∀ i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
       eLpNorm (fChartEffectivePrev i) 2 μ ≤
         diffNumeratorAggregate (I := I) (M := M)
           g r s i α P₀ m l (fChartEffectivePrev i) := by
@@ -314,11 +334,11 @@ private lemma eigenvectorChartRHSDiffNumerator_layerD_eLpNorm_le_uniform
 omit [CompleteSpace E] in
 private lemma eigenvectorChartRHSDiffNumerator_layerE_eLpNorm_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ)
     (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
-    (fChartEffectivePrev : TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ) :
+    (fChartEffectivePrev : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+      ∀ i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (fun y =>
             densityOnEuclid (I := I) g α y *
               chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 (l (Fin.last m))
@@ -337,7 +357,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerE_eLpNorm_le_uniform
     chartPouKernel_measurableSet (I := I) (M := M) α
   have hK_in : chartPouKernel (I := I) (M := M) α ⊆ Ω :=
     chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
-  have h_atom_le : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+  have h_atom_le : ∀ i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 1 2 (fChartEffectivePrev i) Ω ≤
         diffNumeratorAggregate (I := I) (M := M)
           g r s i α P₀ m l (fChartEffectivePrev i) := by
@@ -358,28 +378,27 @@ private lemma eigenvectorChartRHSDiffNumerator_layerE_eLpNorm_le_uniform
   rw [h_eq]
   refine le_trans (eLpNorm_mono_measure _ (Measure.restrict_le_self)) ?_
   refine le_trans (eLpNorm_le_wkpNorm (d := Module.finrank ℝ E) 0 2 Ω _) ?_
-  exact le_trans (wkpNorm_chosenWeakPartial_le (d := Module.finrank ℝ E) 0
+  exact le_trans (wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := Module.finrank ℝ E) 0
     _ (l (Fin.last m))) (h_atom_le i)
-
 
 omit [CompleteSpace E] in
 theorem eigenvectorChartRHSDiffNumerator_eLpNorm_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (m : ℕ)
     (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
-    (fChartEffectivePrev : TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ)
-    (h_iter : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
+    (fChartEffectivePrev : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ)
+    (h_iter : ∀ (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
         (j : ℕ) (idx : Fin j → Fin (Module.finrank ℝ E)),
       MemWkp (d := Module.finrank ℝ E) 2 2
         (eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ j idx)
         (chartTargetEuclid (I := I) (M := M) α))
-    (h_prev : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+    (h_prev : ∀ i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
       MemWkp (d := Module.finrank ℝ E) 1 2 (fChartEffectivePrev i)
         (chartTargetEuclid (I := I) (M := M) α))
     :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+      ∀ i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (fun y => eigenvectorChartRHSDiffNumerator (I := I) (M := M)
             g r s i α P₀ m l (fChartEffectivePrev i) y) 2
           ((volume : Measure EuclN).restrict
@@ -590,9 +609,9 @@ theorem eigenvectorChartRHSDiffNumerator_eLpNorm_le_uniform
 
 end MainBoundUniform
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp
 
 end

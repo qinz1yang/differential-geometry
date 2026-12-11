@@ -1,6 +1,44 @@
-import DifferentialGeometry.Topology.VectorField.BoundarySectionExtension
-import DifferentialGeometry.Topology.VectorField.OutwardPoincareHopf
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalSign
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Adhesive.Basic
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.Tactic
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalSign
+public import DifferentialGeometry.Topology.VectorField.BoundarySectionExtension
+public import DifferentialGeometry.Topology.VectorField.BoundarySplice
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -53,7 +91,7 @@ theorem exists_with_prescribed_boundary_components
     obtain ⟨c, hc, hnormal⟩ := DifferentialGeometry.Manifold.BoundaryCollar.collar_normal_eq_pos_mul_proj S Y e hq0 hqb
     have hv := hnormal (W q)
     have hpush : mfderiv (J.prod (𝓡∂ 1)) I e q (W q) = V (e q).val :=
-      (isInvertible_mfderiv_diffeomorph e (by simp) q).self_apply_inverse _
+      (Diffeomorph.isInvertible_mfderiv e (by simp) (x := q)).self_apply_inverse _
     rw [hpush] at hv
     have hu := hnormal (T q.val.1,
       (DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc q.val.2).symm (b q.val.1))
@@ -84,6 +122,6 @@ theorem exists_with_prescribed_boundary_components
     (hGU (e q).val (hzero q hq)).self_of_nhds.trans (hUzero q hq)
   change (mfderiv (J.prod (𝓡∂ 1)) I e q).inverse (G (e q).val) = _
   exact (congrArg (mfderiv (J.prod (𝓡∂ 1)) I e q).inverse hval).trans
-    ((isInvertible_mfderiv_diffeomorph e (by simp) q).inverse_apply_self _)
+    ((Diffeomorph.isInvertible_mfderiv e (by simp) (x := q)).inverse_apply_self _)
 
 end DifferentialGeometry.VectorField

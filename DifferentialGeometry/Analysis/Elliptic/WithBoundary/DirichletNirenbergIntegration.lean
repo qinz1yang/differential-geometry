@@ -1,17 +1,21 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergOperator
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integration
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDensityCutoff
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergOperator
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDensityCutoff
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integration
+
+@[expose] public section
 
 noncomputable section
 
 open Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -23,14 +27,10 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace M := borel _
+local instance instMeasurableSpaceDirichletNirenbergIntegration : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
-
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 open DifferentialGeometry.Analysis.Sobolev.Chart
-
 
 theorem integral_mul_smoothMul_dirichletNirenbergTest_eq_integral_chart
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -46,36 +46,36 @@ theorem integral_mul_smoothMul_dirichletNirenbergTest_eq_integral_chart
     (∫ y, u y *
       H1ComplDirichletToLp q (smoothMulH1ComplDirichlet q φ
         (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hηs v)) y
-        ∂(riemannianVolumeMeasure (I := I_hs) (M := M) q)) =
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) =
       ∫ z, chartDensity (I := I_hs) q α (x z) * u (x z) * φ (x z) *
         nirenbergTestFunction k h η (fun z => H1ComplDirichletToLp q v (x z)) z := by
   intro e x
-  let R := chartRestrictionLp q α hΩ.measurableSet hΩc
+  let R := Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc
     (hΩs.trans (image_mono interior_subset)) 2 (H1ComplDirichletToLp q v)
   let f := nirenbergTestFunction k h η (R : EuStd → ℝ)
   have hf : Measurable f :=
     DifferentialGeometry.Analysis.Sobolev.measurable_diffQuot k (-h)
       ((hη.continuous.measurable.pow_const 2).mul
         (DifferentialGeometry.Analysis.Sobolev.measurable_diffQuot k h (Lp.stronglyMeasurable R).measurable))
-  have hfs : Function.support f ⊆ chartTargetEuclid (I := I_hs) α :=
+  have hfs : Function.support f ⊆ Sobolev.Chart.chartTargetEuclid (I := I_hs) α :=
     (subset_tsupport f).trans ((nirenbergTestFunction_tsupport_subset_cthickening k h η R).trans
       (hηs.trans (subset_closure.trans (hΩs.trans (image_mono interior_subset)))))
   have htest : f =ᵐ[volume]
       nirenbergTestFunction k h η (fun z => H1ComplDirichletToLp q v (x z)) :=
     nirenbergTestFunction_congr_ae_local hΩ.measurableSet k h η hηs
-      (chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
+      (Integration.Measure.chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
         (hΩs.trans (image_mono interior_subset)) 2 (H1ComplDirichletToLp q v))
   have hvalue : (H1ComplDirichletToLp q
       (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hηs v) : M → ℝ) =ᵐ[
-        riemannianVolumeMeasure (I := I_hs) (M := M) q] chartPullback I_hs α f :=
+        Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q] chartPullback I_hs α f :=
     (dirichletNirenbergTest_coeFn q α hΩ hΩc hΩs hη hηc k h hηs v).trans
       (chartPullback_ae_eq_of_ae_eq q α htest.symm)
   rw [H1ComplDirichletToLp_smoothMulH1ComplDirichlet]
   calc
     _ = ∫ y, (u y * φ y) * chartPullback I_hs α f y
-        ∂(riemannianVolumeMeasure (I := I_hs) (M := M) q) := by
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q) := by
       apply integral_congr_ae
-      filter_upwards [hvalue, smoothMulLp_apply_coeFn q φ (H1ComplDirichletToLp q
+      filter_upwards [hvalue, Regularity.SmoothScalar.smoothMulLp_apply_coeFn q φ (H1ComplDirichletToLp q
         (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hηs v))] with y hy hm
       rw [hm, hy]
       ring
@@ -100,7 +100,7 @@ theorem integral_mul_dirichletNirenbergTest_eq_integral_chart
     let x := fun z => (extChartAt I_hs α).symm (e.symm z)
     (∫ y, u y *
       H1ComplDirichletToLp q (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hηs v) y
-        ∂(riemannianVolumeMeasure (I := I_hs) (M := M) q)) =
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) =
       ∫ z, chartDensity (I := I_hs) q α (x z) * u (x z) *
         nirenbergTestFunction k h η (fun z => H1ComplDirichletToLp q v (x z)) z := by
   simpa only [smoothMulH1ComplDirichlet_one, ContinuousLinearMap.id_apply,
@@ -123,7 +123,7 @@ theorem integral_mul_smoothMul_dirichletNirenbergTest_eq_of_mul_chartDensity
     (∫ y, H1ComplDirichletToLp q u y * H1ComplDirichletToLp q
       (smoothMulH1ComplDirichlet q φ
         (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hηs v)) y
-      ∂(riemannianVolumeMeasure (I := I_hs) (M := M) q)) =
+      ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) =
       -∫ z, DifferentialGeometry.Analysis.Sobolev.diffQuot k h
           (fun z => H1ComplDirichletToLp q u (x z)) z *
         (η z ^ 2 * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
@@ -155,8 +155,8 @@ theorem integral_mul_smoothMul_dirichletNirenbergTest_eq_of_mul_chartDensity
       intro z hz
       rw [image_eq_zero_of_notMem_tsupport (fun hs => hz (hηs (hFs hs))), mul_zero]
     _ = _ := integral_mul_nirenbergTestFunction_eq_local hΩ.measurableSet
-      (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
-      (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs v).memLp
+      (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
+      (memWkp_chartInverse q α hΩ hΩc hΩs v).memLp
       hη.continuous hηc k h hηs
 
 theorem exists_smoothMap_integral_mul_dirichletNirenbergTest_eq
@@ -172,7 +172,7 @@ theorem exists_smoothMap_integral_mul_dirichletNirenbergTest_eq
         (smoothMulH1ComplDirichlet q φ
           (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h
             ((Metric.cthickening_mono hh _).trans hηs) v)) y
-        ∂(riemannianVolumeMeasure (I := I_hs) (M := M) q)) =
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) =
         -∫ z, DifferentialGeometry.Analysis.Sobolev.diffQuot k h
           (fun z => H1ComplDirichletToLp q u (x z)) z *
           (η z ^ 2 * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
@@ -248,7 +248,6 @@ theorem dirichletNirenbergTest_symmetric_nonpos_of_mul_chartDensity
     rw [mul_assoc, ← sq]
     exact mul_nonneg (sq_nonneg _) (sq_nonneg _)
 
-
 theorem exists_smoothMap_dirichletNirenbergTest_symmetric_nonpos
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -278,5 +277,4 @@ theorem exists_smoothMap_dirichletNirenbergTest_symmetric_nonpos
     φ k h ((Metric.cthickening_mono hh _).trans hηs)
     (fun z hz => hφ z (Metric.cthickening_mono hh _ hz))
 
-
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

@@ -1,14 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
-import DifferentialGeometry.Topology.MetricSpace.CeilCoveringBound
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
+public import DifferentialGeometry.Topology.MetricSpace.CeilCoveringBound
+
+open DifferentialGeometry.Geometry.Comparison
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric Real Filter
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u
 variable {X : ℕ → Type u} [∀ i, MetricSpace (X i)] [∀ i, CompleteSpace (X i)]
@@ -59,4 +64,4 @@ theorem polynomial_covering_of_growing_local_geometry
   exact eventual_polynomial_nets_of_growing_local_geometry p hn hcurves hκ hκzero hρ
     hdim hlocal hR hε hεone
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

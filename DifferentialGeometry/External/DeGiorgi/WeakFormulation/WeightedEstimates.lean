@@ -1,5 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+unused instance arguments removed; the statements so generalized are listed in this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
+
+@[expose] public section
 
 /-!
 # Weak Formulation: Weighted Estimates
@@ -26,6 +32,7 @@ terms. This is the key tool for the Caccioppoli / Moser absorption argument:
 the bilinear form against a product test function splits into a "principal" term
 (involving `η · ⟪A∇u, ∇w⟫`) and a "cross" term (involving `w · ⟪A∇u, ∇η⟫`). -/
 
+omit [NeZero d] in
 /-- Pointwise expansion of the bilinear-form integrand against a smooth-product
 witness `η · w`.
 
@@ -127,6 +134,7 @@ private theorem sq_le_of_le_rpow_half_mul {a b c : ℝ}
     rw [ha2, hb2]
   linarith
 
+omit [NeZero d] in
 /-- The norm of `matMulE (A.a x) ξ` is a.e. strongly measurable when composed with
 a Sobolev weak gradient. -/
 private theorem aestronglyMeasurable_norm_matMulE_weakGrad
@@ -185,6 +193,7 @@ private theorem aestronglyMeasurable_norm_matMulE_weakGrad
     exact hnorm_sq_meas.sqrt
   exact hmeas_norm.aestronglyMeasurable
 
+omit [NeZero d] in
 /-- MemLp of `|f| * ‖A∇u‖` at exponent 2, given integrability of `f² * ‖A∇u‖²`.
 Extracted as a standalone helper to keep elaboration manageable. -/
 private theorem memLp_abs_mul_norm_matMulE
@@ -212,6 +221,7 @@ private theorem memLp_abs_mul_norm_matMulE
     rfl
   exact (integrable_norm_rpow_iff hg_meas' two_ne_zero ENNReal.ofNat_ne_top).mp hint'
 
+omit [NeZero d] in
 /-- Weighted Cauchy-Schwarz inequality for the bilinear form.
 
 For any `f : E → ℝ` serving as a weight function:
@@ -365,6 +375,8 @@ theorem bilinForm_weighted_cauchySchwarz
         exact mul_nonneg (sq_nonneg _) hbilin_nonneg))
       (mul_nonneg A.Λ_nonneg (integral_nonneg (fun x => by positivity)))
 
+omit [NeZero d] in
+omit [NeZero d] in
 /-- Integrability of a bounded scalar times the bilinear-form integrand.
 
 If `|f(x)| ≤ C` everywhere and the bilinear-form integrand `⟪A∇u,∇u⟫` is

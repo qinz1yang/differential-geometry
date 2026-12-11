@@ -1,14 +1,17 @@
-import DifferentialGeometry.Topology.Handle.HalfBallRounding
-import DifferentialGeometry.Topology.Handle.Embedding
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
-import DifferentialGeometry.Topology.Embedding.FiniteDimension
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Topology.Handle.RoundedHalfBall
-import DifferentialGeometry.Topology.Manifold.SphereLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Handle.Embedding
+public import DifferentialGeometry.Topology.Handle.HalfBallRounding
+public import DifferentialGeometry.Topology.Handle.RoundedHalfBall
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+public import DifferentialGeometry.Topology.Manifold.SphereLocalDiffeomorph
+
+@[expose] public section
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology
@@ -53,7 +56,7 @@ private theorem contDiffOn_halfBallRounding_zero_snd {E : Type*}
   have hnorm : ContDiffOn ℝ ∞ (fun x : E => ‖x‖) {x | x ≠ 0 ∧ 0 < diskRoundingRadiusSq r ε x} :=
     fun x hx => (contDiffAt_norm ℝ hx.1).contDiffWithinAt
   have h := ((((contDiff_diskRoundingRadiusSq (E := E) r ε).contDiffOn.sqrt
-    (fun x hx => hx.2.ne')).div hnorm (fun x hx => norm_ne_zero_iff.mpr hx.1)).smul
+    (fun x hx => by exact hx.2.ne')).div hnorm (fun x hx => norm_ne_zero_iff.mpr hx.1)).smul
       contDiffOn_id).prodMk (contDiff_diskRoundingHeight r ε).contDiffOn
   exact h.congr (fun x hx => halfBallRounding_zero_snd_eq r ε hx.1)
 
@@ -220,7 +223,6 @@ private theorem halfBallRounding_zero_snd_mem_level_of_pos {E : Type*}
       -((Real.smoothAbs ε (r ^ 2 - ‖x‖ ^ 2) - (r ^ 2 - ‖x‖ ^ 2)) / 2) =
       -(r ^ 2 - ‖x‖ ^ 2) by ring, Real.smoothAbs.neg hε.ne']
   ring
-
 
 theorem halfBallRounding_disk_mem_level {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {r ε : ℝ}
@@ -409,7 +411,7 @@ theorem exists_partialDiffeomorph_roundedHalfBall_disk (n : ℕ) {ε : ℝ}
     exact (hgeq x hx).symm.trans ((congrArg Subtype.val hxy).trans (hgeq y hy))
   have hzero : (0 : E) ∈ U := hball (by change ‖(0 : E)‖ ^ 2 ≤ (1 : ℝ) ^ 2; simp)
   obtain ⟨ψ, hψs, _, hψ⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hg hU ⟨0, hzero⟩ hginj
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hg hU ⟨0, hzero⟩ hginj
   refine ⟨D, ψ, hDb, hDs, ?_, ?_⟩
   · rw [hψs]
     intro x hx

@@ -1,24 +1,35 @@
-import DifferentialGeometry.Geometry.Neck.SpatialIsotopy
-import DifferentialGeometry.Topology.Manifold.GraphBand
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialIsotopy
+
+public section
+open DifferentialGeometry.Geometry.Neck
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
-private theorem SpatialNeck.axial_map
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_map
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) {z : Cylinder}
     (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
     nk.cylindricalChart.axial (nk.map z) =
       (Real.sqrt (metricScalarAt g p))⁻¹ * z.2 :=
   nk.cylindricalChart.axial_chart ⟨z, hz⟩
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -26,12 +37,12 @@ theorem exists_spatial_neck_frontier_step_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u : Sphere 2), nk₀.map (u, 1) = p₁ →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧
             (∀ q, (1 / 2 : ℝ) < h q ∧ h q < 3 / 2) ∧
             (∀ q, (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) ∧
             ∀ q, nk₀.map (q, h q) = nk₁.map (η q, 0) := by
@@ -58,33 +69,33 @@ theorem exists_spatial_neck_frontier_step_tolerance :
   obtain ⟨η, h, hh, hmem, heq⟩ := hgraph eps heps₁ M g p₁ p₀ nk₁ nk₀ ⟨p₁, h₁, h₀⟩
   obtain ⟨σ, hσ, hest⟩ := hbound eps heps₀ M g p₁ p₀ nk₁ nk₀ p₁ h₁ h₀
   have hax₁ : nk₁.cylindricalChart.axial p₁ = 0 := by
-    have hh := nk₁.axial_map (hunit (show (nk₁.center, (0 : ℝ)) ∈ univ ×ˢ Icc (-1 : ℝ) 1 from
+    have hh := (DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_map nk₁) (hunit (show (nk₁.center, (0 : ℝ)) ∈ univ ×ˢ Icc (-1 : ℝ) 1 from
       ⟨mem_univ _, by norm_num⟩))
     simpa only [nk₁.center_eq, mul_zero] using hh
   have hax₀ : nk₀.cylindricalChart.axial p₁ = (Real.sqrt (metricScalarAt g p₀))⁻¹ := by
-    rw [← hcenter, nk₀.axial_map (hunit ⟨mem_univ _, by norm_num⟩), mul_one]
+    rw [← hcenter, (DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_map nk₀) (hunit ⟨mem_univ _, by norm_num⟩), mul_one]
   have hratio := nk₀.scalar_ratio_of_common_point nk₁ (heps₀.trans_lt hsmall₀)
     ((image_mono hunit) h₀) ((image_mono hunit) h₁)
   have hQ : metricScalarAt g p₀ ≤ 4 * metricScalarAt g p₁ := by
     apply (div_le_iff₀ nk₁.Q_pos).mp
     have hh := (abs_le.mp hratio).2
-    linarith [heps₀.trans_lt hsmall₀]
+    linarith only [hh, heps₀.trans_lt hsmall₀]
   have hsqrt : Real.sqrt (metricScalarAt g p₀) ≤ 2 * Real.sqrt (metricScalarAt g p₁) := by
-    nlinarith [Real.sq_sqrt nk₀.Q_pos.le, Real.sq_sqrt nk₁.Q_pos.le,
+    nlinarith only [hQ, Real.sq_sqrt nk₀.Q_pos.le, Real.sq_sqrt nk₁.Q_pos.le,
       Real.sqrt_nonneg (metricScalarAt g p₀), Real.sqrt_nonneg (metricScalarAt g p₁)]
   have hepspos := nk₀.eps_pos
   have hCeps : C * eps ≤ 1 / 8 := by
     have hh := (le_div_iff₀ (by positivity : 0 < 8 * C)).mp hepsC
-    nlinarith
+    nlinarith only [hh]
   refine ⟨η, h, hh, ?_, hmem, heq⟩
   intro q
   have hv := (hest (nk₁.map (η q, 0))
     (Or.inl ⟨(η q, 0), ⟨mem_univ _, by norm_num⟩, rfl⟩)).1
   have hqfull : (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     have hx := hmem q
-    exact ⟨hx.1, by constructor <;> linarith [hx.2.1, hx.2.2]⟩
-  rw [nk₁.axial_map (hunit ⟨mem_univ _, by norm_num⟩), mul_zero,
-    hax₁, hax₀, ← heq q, nk₀.axial_map hqfull] at hv
+    exact ⟨hx.1, by constructor <;> linarith only [hx.2.1, hx.2.2]⟩
+  rw [(DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_map nk₁) (hunit ⟨mem_univ _, by norm_num⟩), mul_zero,
+    hax₁, hax₀, ← heq q, (DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_map nk₀) hqfull] at hv
   have habs : |(Real.sqrt (metricScalarAt g p₀))⁻¹ * (h q - 1)| ≤
       C * eps / Real.sqrt (metricScalarAt g p₁) := by
     have he : 0 - σ * ((Real.sqrt (metricScalarAt g p₀))⁻¹ * h q) -
@@ -107,21 +118,21 @@ theorem exists_spatial_neck_frontier_step_tolerance :
       (C * eps / Real.sqrt (metricScalarAt g p₁)) ≤ 2 * C * eps := by
     rw [← mul_div_assoc]
     apply (div_le_iff₀ hpos₁).mpr
-    nlinarith [mul_le_mul_of_nonneg_right hsqrt (show 0 ≤ C * eps by positivity)]
+    nlinarith only [mul_le_mul_of_nonneg_right hsqrt (show 0 ≤ C * eps by positivity)]
   have hfinal := hmul.trans hupper
-  constructor <;> linarith [(abs_le.mp hfinal).1, (abs_le.mp hfinal).2]
+  constructor <;> linarith only [hCeps, (abs_le.mp hfinal).1, (abs_le.mp hfinal).2]
 
 theorem exists_spatial_neck_frontier_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (u : Sphere 2), nk₀.map (u, 1) = p₁ →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ)
-            (A : PartialDiffeomorph IC I3 Cylinder M ∞),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧ (∀ q, 1 / 2 < h q ∧ h q < 3 / 2) ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ)
+            (A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, 1 / 2 < h q ∧ h q < 3 / 2) ∧
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q s, A (q, s) = nk₀.map (q, h q * s)) ∧
             (∀ q, A (q, 0) = nk₀.map (q, 0)) ∧
@@ -173,4 +184,4 @@ theorem exists_spatial_neck_frontier_annulus_tolerance :
     rw [uIcc_of_le (by linarith [(hpos x.1).1] : (0 : ℝ) ≤ h x.1)]
     exact ⟨hx.2.1, hx.2.2.trans (hpos x.1).1.le⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

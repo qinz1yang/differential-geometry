@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
+module
 
+public import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
+
+public section
 
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph
 
 theorem edist_map_le_mul_of_quad_le_on_closedEBall
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -60,4 +63,4 @@ theorem edist_map_le_mul_of_quad_le_on_closedEBall
   simpa only [ENNReal.ofReal_mul (Real.sqrt_nonneg C), ENNReal.ofReal_toReal hfinite]
     using hle
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph

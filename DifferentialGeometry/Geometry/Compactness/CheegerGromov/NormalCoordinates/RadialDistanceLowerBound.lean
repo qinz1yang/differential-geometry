@@ -1,7 +1,15 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DistanceComparison
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Framed
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
+module
+
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Framed
+import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+
+public section
 
 set_option autoImplicit false
 
@@ -9,17 +17,17 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates
 
-open Bundle
-open scoped Manifold ContDiff Topology
+
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 section PathBridge
 
-open Set Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open Set _root_.Manifold
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 section General
 variable {F : Type uE} [NormedAddCommGroup F] [NormedSpace Real F]
@@ -28,12 +36,12 @@ variable [NeZero (Module.finrank Real F)] [CompleteSpace F]
 variable {G : Type uH} [TopologicalSpace G]
 variable {J' : ModelWithCorners Real F G} [J'.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ F)] in
-theorem edistLeOfEquivOn (Y : PointedRiemannianManifold.{u, uE, uH} (I := J')) (x : Y.M)
+theorem edistLeOfEquivOn (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := J')) (x : Y.M)
     {U : Set F} {v : F}
-    (heq : NormalCoordMetricEquivOn (I := J') Y x U)
+    (heq : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := J') Y x U)
     (hseg : ∀ t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 → t • v ∈ U)
     (γ : ℝ → Y.M)
     (hγ :
@@ -49,7 +57,7 @@ theorem edistLeOfEquivOn (Y : PointedRiemannianManifold.{u, uE, uH} (I := J')) (
       letI : RiemannianBundle (fun y : Y.M => TangentSpace J' y) :=
         ⟨Y.metric.toRiemannianMetric⟩
       ‖mfderiv 𝓘(ℝ, ℝ) J' γ t 1‖ₑ
-        = ENNReal.ofReal (Real.sqrt (normalCoordMetric (I := J') Y x (t • v) v v))) :
+        = ENNReal.ofReal (Real.sqrt (NormalCoordinates.Metric.normalCoordMetric (I := J') Y x (t • v) v v))) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace G Y.M := Y.charted
     letI : IsManifold J' ∞ Y.M := Y.smooth
@@ -74,7 +82,7 @@ theorem edistLeOfEquivOn (Y : PointedRiemannianManifold.{u, uE, uH} (I := J')) (
     rw [hderiv t ht]
     refine ENNReal.ofReal_le_ofReal ?_
     have hub := (heq (t • v) (hseg t ht) v).2
-    calc Real.sqrt (normalCoordMetric (I := J') Y x (t • v) v v)
+    calc Real.sqrt (NormalCoordinates.Metric.normalCoordMetric (I := J') Y x (t • v) v v)
         ≤ Real.sqrt (2 * ‖v‖ ^ 2) := Real.sqrt_le_sqrt hub
       _ = Real.sqrt 2 * ‖v‖ := by
           rw [Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 2), Real.sqrt_sq (norm_nonneg v)]
@@ -87,12 +95,12 @@ theorem edistLeOfEquivOn (Y : PointedRiemannianManifold.{u, uE, uH} (I := J')) (
         rw [Real.volume_Icc]
         norm_num
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ F)] in
-theorem normLowerOfSep (Y : PointedRiemannianManifold.{u, uE, uH} (I := J')) (x : Y.M)
+theorem normLowerOfSep (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := J')) (x : Y.M)
     {U : Set F} {v : F}
-    (heq : NormalCoordMetricEquivOn (I := J') Y x U)
+    (heq : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := J') Y x U)
     (hseg : ∀ t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 → t • v ∈ U)
     (γ : ℝ → Y.M)
     (hγ :
@@ -108,7 +116,7 @@ theorem normLowerOfSep (Y : PointedRiemannianManifold.{u, uE, uH} (I := J')) (x 
       letI : RiemannianBundle (fun y : Y.M => TangentSpace J' y) :=
         ⟨Y.metric.toRiemannianMetric⟩
       ‖mfderiv 𝓘(ℝ, ℝ) J' γ t 1‖ₑ
-        = ENNReal.ofReal (Real.sqrt (normalCoordMetric (I := J') Y x (t • v) v v)))
+        = ENNReal.ofReal (Real.sqrt (NormalCoordinates.Metric.normalCoordMetric (I := J') Y x (t • v) v v)))
     {lam : ℝ}
     (hlam :
       letI : TopologicalSpace Y.M := Y.topology
@@ -132,13 +140,13 @@ theorem normLowerOfSep (Y : PointedRiemannianManifold.{u, uE, uH} (I := J')) (x 
   rw [div_le_iff₀ (by positivity : (0 : ℝ) < Real.sqrt 2)]
   linarith [hle]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real F)] in
 theorem normLowerOfSepExp
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := J')) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := J')) (x : Y.M)
     {U : Set F} {v : F}
-    (heq : NormalCoordMetricEquivOn (I := J') Y x U)
+    (heq : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := J') Y x U)
     (hseg : ∀ t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 → t • v ∈ U) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace G Y.M := Y.charted
@@ -146,7 +154,7 @@ theorem normLowerOfSepExp
     letI : T2Space (TangentBundle J' Y.M) := Y.t2TangentBundle
     letI : RiemannianBundle (fun y : Y.M => TangentSpace J' y) :=
       ⟨Y.metric.toRiemannianMetric⟩
-    U ⊆ Metric.ball (0 : F) (expMapC2Radius (I := J') Y.metric x) →
+    U ⊆ Metric.ball (0 : F) (GaussLemma.expMapC2Radius (I := J') Y.metric x) →
     ∀ {lam : ℝ},
       ENNReal.ofReal lam ≤ Manifold.riemannianEDist J' x
         (expMap (I := J') Y.metric x (show TangentSpace J' x from v)) →
@@ -159,14 +167,14 @@ theorem normLowerOfSepExp
     ⟨Y.metric.toRiemannianMetric⟩
   intro hsub lam hlam
   have hsmall : ∀ t ∈ Set.Icc (0 : ℝ) 1,
-      ‖t • v‖ < expMapC2Radius (I := J') Y.metric x := by
+      ‖t • v‖ < GaussLemma.expMapC2Radius (I := J') Y.metric x := by
     intro t ht
     simpa only [Metric.mem_ball, dist_zero_right] using hsub (hseg t ht)
   have hcurve : ContMDiffOn 𝓘(ℝ, ℝ) J' 1
       (fun t : ℝ => (expMap (I := J') Y.metric x
         (show TangentSpace J' x from (t • v)) : Y.M)) (Set.Icc (0 : ℝ) 1) := by
     intro t ht
-    exact (radialCurve_contMDiffAt2 (I := J') Y.metric x v t
+    exact (GaussLemma.radialCurve_contMDiffAt2 (I := J') Y.metric x v t
       (hsmall t ht)).contMDiffWithinAt.of_le (by norm_num)
   have hend :
       (expMap (I := J') Y.metric x
@@ -178,9 +186,9 @@ theorem normLowerOfSepExp
         (fun s : ℝ => (expMap (I := J') Y.metric x
           (show TangentSpace J' x from (s • v)) : Y.M)) t 1‖ₑ =
         ENNReal.ofReal (Real.sqrt
-          (normalCoordMetric (I := J') Y x (t • v) v v)) := by
+          (NormalCoordinates.Metric.normalCoordMetric (I := J') Y x (t • v) v v)) := by
     intro t ht
-    exact radial_enorm_normal (I := J') Y x v t (hsmall t ht)
+    exact NormalCoordinates.Metric.radial_enorm_normal (I := J') Y x v t (hsmall t ht)
   apply normLowerOfSep (J' := J') Y x heq hseg _ hcurve hend hderiv
   simpa only [one_smul] using hlam
 
@@ -194,15 +202,15 @@ variable [NeZero (Module.finrank Real F)] [CompleteSpace F]
 variable {G : Type uH} [TopologicalSpace G]
 variable {J' : ModelWithCorners Real F G} [J'.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem seqChartNorm_ge
-    {Z : PointedRiemannianSeq.{u, uE, uH} (I := J')}
-    (hd : InjectivityRadiusDecay (I := J') Z) {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := J') (Z.obj k)) (k : Nat) {α : Nat}
+    {Z : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := J')}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := J') Z) {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := J') (Z.obj k)) (k : Nat) {α : Nat}
     (hα : α ≠ 0) {c : (Z.obj k).M}
-    (hc : seqCenter (I := J') (X := Z) hd D P k α = some c)
-    {U : Set F} (heq : NormalCoordMetricEquivOn (I := J') (Z.obj k) c U) :
+    (hc : Covering.GoodCovering.Sequence.seqCenter (I := J') (X := Z) hd D P k α = some c)
+    {U : Set F} (heq : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := J') (Z.obj k) c U) :
     letI : TopologicalSpace (Z.obj k).M := (Z.obj k).topology
     letI : ChartedSpace G (Z.obj k).M := (Z.obj k).charted
     letI : IsManifold J' ∞ (Z.obj k).M := (Z.obj k).smooth
@@ -212,15 +220,15 @@ theorem seqChartNorm_ge
         (fun y : (Z.obj k).M => TangentSpace J' y) :=
       ⟨(Z.obj k).metric.toRiemannianMetric⟩
     (Z.obj k).basepoint ∈
-        (NormalCoordinates.normalChartAt (I := J')
+        (Comparison.NormalCoordinates.normalChartAt (I := J')
           (Z.obj k).metric c).source →
     (∀ t : Real, t ∈ Set.Icc (0 : Real) 1 →
-      t • NormalCoordinates.normalChartAt (I := J') (Z.obj k).metric c
+      t • Comparison.NormalCoordinates.normalChartAt (I := J') (Z.obj k).metric c
         (Z.obj k).basepoint ∈ U) →
     U ⊆ Metric.ball (0 : F)
-      (expMapC2Radius (I := J') (Z.obj k).metric c) →
+      (GaussLemma.expMapC2Radius (I := J') (Z.obj k).metric c) →
     hd.lambda D 0 / Real.sqrt 2 ≤
-      ‖NormalCoordinates.normalChartAt (I := J') (Z.obj k).metric c
+      ‖Comparison.NormalCoordinates.normalChartAt (I := J') (Z.obj k).metric c
         (Z.obj k).basepoint‖ := by
   let : TopologicalSpace (Z.obj k).M := (Z.obj k).topology
   let : ChartedSpace G (Z.obj k).M := (Z.obj k).charted
@@ -232,25 +240,25 @@ theorem seqChartNorm_ge
     ⟨(Z.obj k).metric.toRiemannianMetric⟩
   intro hbase hseg hsub
   have hvsrc :
-      NormalCoordinates.normalChartAt (I := J') (Z.obj k).metric c
+      Comparison.NormalCoordinates.normalChartAt (I := J') (Z.obj k).metric c
           (Z.obj k).basepoint ∈
-        (NormalCoordinates.expMapDiffeo (I := J')
+        (Comparison.NormalCoordinates.expMapDiffeo (I := J')
           (Z.obj k).metric c).source :=
-    (NormalCoordinates.normalChartAt (I := J')
+    (Comparison.NormalCoordinates.normalChartAt (I := J')
       (Z.obj k).metric c).map_source hbase
   have hexp :
       (expMap (I := J') (Z.obj k).metric c
         (show TangentSpace J' c from
-          NormalCoordinates.normalChartAt (I := J') (Z.obj k).metric c
+          Comparison.NormalCoordinates.normalChartAt (I := J') (Z.obj k).metric c
             (Z.obj k).basepoint) : (Z.obj k).M) =
           (Z.obj k).basepoint := by
-    rw [← NormalCoordinates.expMapDiffeo_apply_eq
+    rw [← Comparison.NormalCoordinates.expMapDiffeo_apply_eq
       (I := J') (Z.obj k).metric c hvsrc]
-    exact NormalCoordinates.normalChartAt_left_inv
+    exact Comparison.NormalCoordinates.normalChartAt_left_inv
       (I := J') (Z.obj k).metric c hbase
   have hsep : ENNReal.ofReal (hd.lambda D 0) ≤
       Manifold.riemannianEDist J' c (Z.obj k).basepoint := by
-    have h := seqCenter_edist_ge (I := J') (X := Z) hd hD P k hα hc
+    have h := Covering.GoodCovering.seqCenter_edist_ge (I := J') (X := Z) hd hD P k hα hc
     change ENNReal.ofReal (hd.lambda D 0) ≤
       (letI : EMetricSpace (Z.obj k).M := (Z.obj k).emetricSpace
        edist c (Z.obj k).basepoint)
@@ -266,13 +274,13 @@ variable [NeZero (Module.finrank Real F)] [CompleteSpace F]
 variable {G : Type uH} [TopologicalSpace G]
 variable {J' : ModelWithCorners Real F G} [J'.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ F)] in
 theorem normLowerOfSepFramed
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := J')) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := J')) (x : Y.M)
     {U : Set F} {v : F}
-    (heq : FramedCoordMetricEquivOn (I := J') Y x U)
+    (heq : NormalCoordinates.Metric.FramedCoordMetricEquivOn (I := J') Y x U)
     (hseg : ∀ t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 → t • v ∈ U)
     (γ : ℝ → Y.M)
     (hγ :
@@ -289,7 +297,7 @@ theorem normLowerOfSepFramed
         ⟨Y.metric.toRiemannianMetric⟩
       ‖mfderiv 𝓘(ℝ, ℝ) J' γ t 1‖ₑ =
         ENNReal.ofReal
-          (Real.sqrt (framedCoordMetric (I := J') Y x (t • v) v v)))
+          (Real.sqrt (NormalCoordinates.Metric.framedCoordMetric (I := J') Y x (t • v) v v)))
     {lam : ℝ}
     (hlam :
       letI : TopologicalSpace Y.M := Y.topology
@@ -321,7 +329,7 @@ theorem normLowerOfSepFramed
       refine ENNReal.ofReal_le_ofReal ?_
       have hub := (heq (t • v) (hseg t ht) v).2
       calc
-        Real.sqrt (framedCoordMetric (I := J') Y x (t • v) v v) ≤
+        Real.sqrt (NormalCoordinates.Metric.framedCoordMetric (I := J') Y x (t • v) v v) ≤
             Real.sqrt (2 * ‖v‖ ^ 2) := Real.sqrt_le_sqrt hub
         _ = Real.sqrt 2 * ‖v‖ := by
           rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2),
@@ -344,12 +352,12 @@ theorem normLowerOfSepFramed
   rw [div_le_iff₀ (by positivity : (0 : ℝ) < Real.sqrt 2)]
   linarith [hle]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normLowerOfSepFramedExp
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := J')) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := J')) (x : Y.M)
     {U : Set F} {v : F}
-    (heq : FramedCoordMetricEquivOn (I := J') Y x U)
+    (heq : NormalCoordinates.Metric.FramedCoordMetricEquivOn (I := J') Y x U)
     (hseg : ∀ t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 → t • v ∈ U) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace G Y.M := Y.charted
@@ -357,7 +365,7 @@ theorem normLowerOfSepFramedExp
     letI : T2Space (TangentBundle J' Y.M) := Y.t2TangentBundle
     letI : RiemannianBundle (fun y : Y.M => TangentSpace J' y) :=
       ⟨Y.metric.toRiemannianMetric⟩
-    U ⊆ Metric.ball (0 : F) (metricCoerciveExpRadius (I := J') Y.metric x) →
+    U ⊆ Metric.ball (0 : F) (GaussLemma.metricCoerciveExpRadius (I := J') Y.metric x) →
     ∀ {lam : ℝ},
       ENNReal.ofReal lam ≤ Manifold.riemannianEDist J' x
         (expMap (I := J') Y.metric x
@@ -372,15 +380,15 @@ theorem normLowerOfSepFramedExp
     ⟨Y.metric.toRiemannianMetric⟩
   intro hsub lam hlam
   have hsmall : ∀ t ∈ Set.Icc (0 : ℝ) 1,
-      ‖t • v‖ < metricCoerciveExpRadius (I := J') Y.metric x := by
+      ‖t • v‖ < GaussLemma.metricCoerciveExpRadius (I := J') Y.metric x := by
     intro t ht
     simpa only [Metric.mem_ball, dist_zero_right] using hsub (hseg t ht)
   have hraw : ∀ t ∈ Set.Icc (0 : ℝ) 1,
       ‖t • (show F from
         NormalCoordinates.normalFrame (I := J') Y.metric x v)‖ <
-          expMapC2Radius (I := J') Y.metric x := by
+          GaussLemma.expMapC2Radius (I := J') Y.metric x := by
     intro t ht
-    apply norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := J') Y.metric x
+    apply GaussLemma.norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := J') Y.metric x
     have hframe : t • (show F from
         NormalCoordinates.normalFrame (I := J') Y.metric x v) =
         (show F from
@@ -396,7 +404,7 @@ theorem normLowerOfSepFramedExp
             NormalCoordinates.normalFrame (I := J') Y.metric x v)) : Y.M))
         (Set.Icc (0 : ℝ) 1) := by
     intro t ht
-    exact (radialCurve_contMDiffAt2 (I := J') Y.metric x
+    exact (GaussLemma.radialCurve_contMDiffAt2 (I := J') Y.metric x
       (show F from NormalCoordinates.normalFrame (I := J') Y.metric x v)
       t (hraw t ht)).contMDiffWithinAt.of_le
       (by norm_num)
@@ -414,22 +422,22 @@ theorem normLowerOfSepFramedExp
             s • (show F from
               NormalCoordinates.normalFrame (I := J') Y.metric x v)) : Y.M)) t 1‖ₑ =
         ENNReal.ofReal
-          (Real.sqrt (framedCoordMetric (I := J') Y x (t • v) v v)) := by
+          (Real.sqrt (NormalCoordinates.Metric.framedCoordMetric (I := J') Y x (t • v) v v)) := by
     intro t ht
-    exact radialEnorm_framed (I := J') Y x v t (hsmall t ht)
+    exact NormalCoordinates.Metric.radialEnorm_framed (I := J') Y x v t (hsmall t ht)
   apply normLowerOfSepFramed (J' := J') Y x heq hseg _ hcurve hend hderiv
   rw [one_smul]
   exact hlam
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem seqFramedChartNorm_ge
-    {Z : PointedRiemannianSeq.{u, uE, uH} (I := J')}
-    (hd : InjectivityRadiusDecay (I := J') Z) {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := J') (Z.obj k)) (k : Nat) {α : Nat}
+    {Z : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := J')}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := J') Z) {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := J') (Z.obj k)) (k : Nat) {α : Nat}
     (hα : α ≠ 0) {c : (Z.obj k).M}
-    (hc : seqCenter (I := J') (X := Z) hd D P k α = some c)
-    {U : Set F} (heq : FramedCoordMetricEquivOn (I := J') (Z.obj k) c U) :
+    (hc : Covering.GoodCovering.Sequence.seqCenter (I := J') (X := Z) hd D P k α = some c)
+    {U : Set F} (heq : NormalCoordinates.Metric.FramedCoordMetricEquivOn (I := J') (Z.obj k) c U) :
     letI : TopologicalSpace (Z.obj k).M := (Z.obj k).topology
     letI : ChartedSpace G (Z.obj k).M := (Z.obj k).charted
     letI : IsManifold J' ∞ (Z.obj k).M := (Z.obj k).smooth
@@ -441,7 +449,7 @@ theorem seqFramedChartNorm_ge
     (∀ t : Real, t ∈ Set.Icc (0 : Real) 1 →
       t • NormalCoordinates.framedChartAt (I := J') (Z.obj k).metric c
         (Z.obj k).basepoint ∈ U) →
-    U ⊆ Metric.ball (0 : F) (metricCoerciveExpRadius (I := J') (Z.obj k).metric c) →
+    U ⊆ Metric.ball (0 : F) (GaussLemma.metricCoerciveExpRadius (I := J') (Z.obj k).metric c) →
     hd.lambda D 0 / Real.sqrt 2 ≤
       ‖NormalCoordinates.framedChartAt (I := J') (Z.obj k).metric c
         (Z.obj k).basepoint‖ := by
@@ -473,7 +481,7 @@ theorem seqFramedChartNorm_ge
       (Z.obj k).metric c).right_inv hbase
   have hsep : ENNReal.ofReal (hd.lambda D 0) ≤
       Manifold.riemannianEDist J' c (Z.obj k).basepoint := by
-    have h := seqCenter_edist_ge (I := J') (X := Z) hd hD P k hα hc
+    have h := Covering.GoodCovering.seqCenter_edist_ge (I := J') (X := Z) hd hD P k hα hc
     change ENNReal.ofReal (hd.lambda D 0) ≤
       (letI : EMetricSpace (Z.obj k).M := (Z.obj k).emetricSpace
        edist c (Z.obj k).basepoint)
@@ -483,5 +491,5 @@ theorem seqFramedChartNorm_ge
 
 end PathBridge
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates

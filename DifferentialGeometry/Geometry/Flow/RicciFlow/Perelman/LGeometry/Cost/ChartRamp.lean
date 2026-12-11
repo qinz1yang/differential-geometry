@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.RampBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.LocalMinimality
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
+public import DifferentialGeometry.Analysis.Calculus.Variation.AffinePathAction
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter MeasureTheory Set
-open scoped ContDiff Manifold Topology NNReal
+open _root_.Bundle Filter MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology NNReal
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -21,7 +24,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 noncomputable def lChartRamp (y z : E) {L : Real} (hL : 0 ≤ L) : timeH1 E L :=
   timeH1.ofContDiffOn hL
@@ -86,7 +89,7 @@ theorem lRamp_mapsTo {K : Set E} (hK : Convex Real K) {y z : E}
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [CompactSpace M] in
 theorem lRampAct_bound
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a : Real) (p : M) {y z : E} {L : Real} (hL : 0 < L)
     (hreg : ∀ r ∈ Icc (0 : Real) L,
       T - (a + r) ^ 2 ∈ D.regular)
@@ -94,27 +97,23 @@ theorem lRampAct_bound
       (Icc (0 : Real) L) (interior (extChartAt I p).target))
     (Cg Cs : Real)
     (hgram : ∀ r ∈ Icc (0 : Real) L,
-      ‖chartGramOp (I := I) S.family p
+      ‖DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p
         (T - (a + r) ^ 2, (lChartRamp y z hL.le).toFun r)‖ ≤ Cg)
     (hscalar : ∀ r ∈ Icc (0 : Real) L,
       |2 * (a + r) ^ 2 * S.scalar (T - (a + r) ^ 2)
         ((extChartAt I p).symm ((lChartRamp y z hL.le).toFun r))| ≤ Cs) :
-    lChartAction S T a p (lChartRamp y z hL.le) ≤
+    lChartAction S D T a p (lChartRamp y z hL.le) ≤
       (Cg / 2) * (‖z - y‖ ^ 2 / L) + Cs * L := by
   let u : timeH1 E L := lChartRamp y z hL.le
   let v : E := (1 / L) • (z - y)
   let τ : Real → Real := fun r ↦ T - (a + r) ^ 2
   let A : Real → E →L[Real] E := fun r ↦
-    chartGramOp (I := I) S.family p (τ r, u.toFun r)
+    DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p (τ r, u.toFun r)
   let kin : Real → Real := fun r ↦
     (1 / 2 : Real) * inner Real (A r v) v
   let pot : Real → Real := fun r ↦
     2 * (a + r) ^ 2 * S.scalar (τ r)
       ((extChartAt I p).symm (u.toFun r))
-  have hvnorm : ‖v‖ = ‖z - y‖ / L := by
-    rw [show v = (1 / L) • (z - y) by rfl, norm_smul,
-      Real.norm_eq_abs, abs_of_pos (one_div_pos.mpr hL)]
-    rw [one_div, inv_mul_eq_div]
   have huDer : u.deriv =ᵐ[timeMeasure L] fun _ ↦ v := by
     simpa only [u, v] using lRamp_deriv (y := y) (z := z) hL
   have hτc : ContinuousOn τ (Icc (0 : Real) L) := by
@@ -131,14 +130,9 @@ theorem lRampAct_bound
   have hpair : ContinuousOn (fun r ↦ (τ r, u.toFun r))
       (Icc (0 : Real) L) := hτc.prodMk u.continuousOn_toFun
   have hAcont : ContinuousOn A (Icc (0 : Real) L) := by
-    exact (chartGramOp_cont (I := I) hS.smoothMetric hJreg p hKchart).comp
+    exact (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_cont (I := I) hS.smoothMetric hJreg p hKchart).comp
       hpair (fun r hr ↦ ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩)
-  have hkinCont : ContinuousOn kin (Icc (0 : Real) L) := by
-    exact continuousOn_const.mul
-      ((hAcont.clm_apply continuousOn_const).inner continuousOn_const)
-  have hkinInt : IntervalIntegrable kin volume 0 L :=
-    ContinuousOn.intervalIntegrable_of_Icc hL.le hkinCont
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hinv : ContinuousOn
       (fun r ↦ (extChartAt I p).symm (u.toFun r)) (Icc (0 : Real) L) :=
     (continuousOn_extChartAt_symm (I := I) p).comp
@@ -160,82 +154,32 @@ theorem lRampAct_bound
   have hpotCont : ContinuousOn pot (Icc (0 : Real) L) := by
     exact (continuous_const.mul
       ((continuous_const.add continuous_id).pow 2)).continuousOn.mul hscalarCont
-  have hpotInt : IntervalIntegrable pot volume 0 L :=
-    ContinuousOn.intervalIntegrable_of_Icc hL.le hpotCont
   have huDer' : u.deriv =ᵐ[volume.restrict (uIoc (0 : Real) L)]
       fun _ ↦ v := by
     have hm := huDer.filter_mono
       (ae_mono (Measure.restrict_mono Ioc_subset_Icc_self le_rfl))
     simpa only [timeMeasure, uIoc_of_le hL.le,
       restrict_Ioc_eq_restrict_Icc] using hm
-  have hact : lChartAction S T a p u =
-      (∫ r in (0 : Real)..L, kin r) + ∫ r in (0 : Real)..L, pot r := by
+  have hact : lChartAction S D T a p u =
+      ∫ r in (0 : Real)..L, (kin r + pot r) := by
     unfold lChartAction lChartLagrangian
-    rw [intervalIntegral.integral_add]
-    · congr 1
-      · apply intervalIntegral.integral_congr_ae_restrict
-        filter_upwards [huDer'] with r hr
-        rw [hr]
-        simp only [kin, A, τ, smul_apply,
-          real_inner_smul_left]
-    · exact hkinInt.congr_ae (by
-        filter_upwards [huDer'] with r hr
-        rw [hr]
-        simp only [kin, A, τ, smul_apply,
-          real_inner_smul_left])
-    · exact hpotInt
-  have hkinLe : ∀ r ∈ Icc (0 : Real) L,
-      kin r ≤ Cg / 2 * (‖z - y‖ / L) ^ 2 := by
-    intro r hr
-    have hA := hgram r hr
-    have hinner : inner Real (A r v) v ≤
-        Cg * (‖z - y‖ / L) ^ 2 := by
-      calc
-        inner Real (A r v) v ≤ ‖A r v‖ * ‖v‖ := real_inner_le_norm _ _
-        _ ≤ (‖A r‖ * ‖v‖) * ‖v‖ := by
-          gcongr
-          exact (A r).le_opNorm v
-        _ ≤ Cg * (‖z - y‖ / L) ^ 2 := by
-          rw [hvnorm]
-          have hnorm : 0 ≤ ‖z - y‖ / L :=
-            div_nonneg (norm_nonneg _) hL.le
-          calc
-            ‖A r‖ * (‖z - y‖ / L) * (‖z - y‖ / L) ≤
-                Cg * (‖z - y‖ / L) * (‖z - y‖ / L) := by
-              gcongr
-            _ = Cg * (‖z - y‖ / L) ^ 2 := by ring
-    dsimp only [kin]
-    nlinarith
-  have hpotLe : ∀ r ∈ Icc (0 : Real) L, pot r ≤ Cs := by
-    intro r hr
-    exact (le_abs_self (pot r)).trans
-      (by simpa only [pot, τ, u] using hscalar r hr)
-  have hkinBound : (∫ r in (0 : Real)..L, kin r) ≤
-      (Cg / 2 * (‖z - y‖ / L) ^ 2) * L := by
-    have hconst : IntervalIntegrable
-        (fun _ : Real ↦ Cg / 2 * (‖z - y‖ / L) ^ 2) volume 0 L :=
-      intervalIntegrable_const
-    have hm := intervalIntegral.integral_mono_on hL.le hkinInt hconst hkinLe
-    simpa only [intervalIntegral.integral_const, sub_zero, smul_eq_mul,
-      mul_comm L] using hm
-  have hpotBound : (∫ r in (0 : Real)..L, pot r) ≤ Cs * L := by
-    have hconst : IntervalIntegrable (fun _ : Real ↦ Cs) volume 0 L :=
-      intervalIntegrable_const
-    have hm := intervalIntegral.integral_mono_on hL.le hpotInt hconst hpotLe
-    simpa only [intervalIntegral.integral_const, sub_zero, smul_eq_mul,
-      mul_comm L] using hm
-  rw [show lChartAction S T a p (lChartRamp y z hL.le) = lChartAction S T a p u by rfl,
-    hact]
-  calc
-    (∫ r in (0 : Real)..L, kin r) + ∫ r in (0 : Real)..L, pot r ≤
-        (Cg / 2 * (‖z - y‖ / L) ^ 2) * L + Cs * L :=
-      add_le_add hkinBound hpotBound
-    _ = (Cg / 2) * (‖z - y‖ ^ 2 / L) + Cs * L := by
-      field_simp
+    apply intervalIntegral.integral_congr_ae_restrict
+    filter_upwards [huDer'] with r hr
+    rw [hr]
+    simp only [kin, pot, A, τ, smul_apply, real_inner_smul_left]
+  have hcombined : lChartAction S D T a p (lChartRamp y z hL.le) =
+      ∫ r in (0 : Real)..L,
+        ((1 / 2 : Real) * inner Real
+          (A r ((1 / L) • (z - y))) ((1 / L) • (z - y)) + pot r) := by
+    simpa only [u, v, kin] using hact
+  rw [hcombined]
+  simpa only [mul_div_assoc] using
+    (DifferentialGeometry.Analysis.Calculus.action_lineMap_le A pot hL hAcont hgram
+      hpotCont hscalar y z)
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [CompactSpace M] in
 theorem lRampAct_linear
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a : Real) (p : M) {y z : E} {L : Real} (hL : 0 < L)
     (hreg : ∀ r ∈ Icc (0 : Real) L,
       T - (a + r) ^ 2 ∈ D.regular)
@@ -244,12 +188,12 @@ theorem lRampAct_linear
     (Cg Cs V : Real) (hCg : 0 ≤ Cg) (hV : 0 ≤ V)
     (hdisp : ‖z - y‖ ≤ V * L)
     (hgram : ∀ r ∈ Icc (0 : Real) L,
-      ‖chartGramOp (I := I) S.family p
+      ‖DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) p
         (T - (a + r) ^ 2, (lChartRamp y z hL.le).toFun r)‖ ≤ Cg)
     (hscalar : ∀ r ∈ Icc (0 : Real) L,
       |2 * (a + r) ^ 2 * S.scalar (T - (a + r) ^ 2)
         ((extChartAt I p).symm ((lChartRamp y z hL.le).toFun r))| ≤ Cs) :
-    lChartAction S T a p (lChartRamp y z hL.le) ≤
+    lChartAction S D T a p (lChartRamp y z hL.le) ≤
       (Cg / 2 * V ^ 2 + Cs) * L := by
   have hbase := lRampAct_bound (I := I) S hS T a p hL hreg htar Cg Cs
     hgram hscalar
@@ -260,7 +204,7 @@ theorem lRampAct_linear
   have hsq : (‖z - y‖ / L) ^ 2 ≤ V ^ 2 :=
     (sq_le_sq₀ hratio0 hV).2 hratio
   calc
-    lChartAction S T a p (lChartRamp y z hL.le) ≤
+    lChartAction S D T a p (lChartRamp y z hL.le) ≤
         Cg / 2 * (‖z - y‖ ^ 2 / L) + Cs * L := hbase
     _ = (Cg / 2 * (‖z - y‖ / L) ^ 2 + Cs) * L := by
       field_simp
@@ -269,7 +213,7 @@ theorem lRampAct_linear
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem lRampAct_slab
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (p : M) {A B : Real}
     (hreg : ∀ s ∈ Icc A B, T - s ^ 2 ∈ D.regular)
     {K : Set E} (hKc : IsCompact K)
@@ -278,7 +222,7 @@ theorem lRampAct_slab
       ∀ {a L : Real} {y z : E} (hL : 0 < L),
         (∀ r ∈ Icc (0 : Real) L, a + r ∈ Icc A B) →
         MapsTo (lChartRamp y z hL.le).toFun (Icc (0 : Real) L) K →
-        lChartAction S T a p (lChartRamp y z hL.le) ≤
+        lChartAction S D T a p (lChartRamp y z hL.le) ≤
           (Cg / 2) * (‖z - y‖ ^ 2 / L) + Cs * L := by
   let τ : Real → Real := fun s ↦ T - s ^ 2
   let J : Set Real := τ '' Icc A B
@@ -288,7 +232,7 @@ theorem lRampAct_slab
   have hJreg : J ⊆ D.regular := by
     rintro _ ⟨s, hs, rfl⟩
     exact hreg s hs
-  obtain ⟨Cg, hCg⟩ := chartGramOp_bound (I := I) hS.smoothMetric hJreg hJc p
+  obtain ⟨Cg, hCg⟩ := DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp_bound (I := I) hS.smoothMetric hJreg hJc p
     hKchart hKc
   let P : Real → M → Real := fun s x ↦
     2 * s ^ 2 * S.scalar (T - s ^ 2) x
@@ -302,7 +246,7 @@ theorem lRampAct_slab
       (Icc A B ×ˢ (univ : Set M)) (D.carrier ×ˢ (univ : Set M)) := by
     intro q hq
     exact ⟨D.regular_subset (hreg q.1 hq.1), mem_univ _⟩
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hscalar : ContinuousOn
       (fun q : Real × M ↦ S.scalar (T - q.1 ^ 2) q.2)
       (Icc A B ×ˢ (univ : Set M)) := by
@@ -331,6 +275,6 @@ theorem lRampAct_slab
     rw [Real.norm_eq_abs] at hb
     exact hb.trans (le_max_left Cs0 0)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

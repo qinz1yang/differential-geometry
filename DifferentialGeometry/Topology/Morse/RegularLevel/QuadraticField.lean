@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.Transport
-import DifferentialGeometry.Topology.Morse.RegularLevel.RelativeVectorField
-import Mathlib.Analysis.InnerProductSpace.Calculus
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.Morse.RegularLevel.RelativeVectorField
+
+public section
 
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology RealInnerProductSpace
@@ -143,6 +146,5 @@ theorem exists_unitSpeedVectorField_radial_nhds_on_compact
       (C := fun _ => C) (by simpa only [iUnion_const] using hC)
       (fun _ => hCχ) hdisjoint
   exact ⟨V, hV, hsupp, hdf, hrate, hcoords Unit.unit⟩
-
 
 end DifferentialGeometry.Topology.Morse

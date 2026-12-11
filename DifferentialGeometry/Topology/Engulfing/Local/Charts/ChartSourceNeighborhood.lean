@@ -1,4 +1,18 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Radon
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Tactic
+public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -17,7 +31,7 @@ theorem exists_chart_source_neighborhood
     ∃ A U : Set E, IsCompact A ∧ A ⊆ K.space ∧ IsOpen U ∧ A ⊆ U ∧
       (∀ x : K.space, x.val ∈ A ↔ f x ∈ e.symm '' closedBall c r) ∧
       (∀ x : K.space, x.val ∈ U ↔ f x ∈ e.source ∧ e (f x) ∈ ball c R) := by
-  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
+  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   have hr : closedBall c r ⊆ e.target := (closedBall_subset_closedBall hrR.le).trans hR
   have hcompact : IsCompact (e.symm '' closedBall c r) :=
     (isCompact_closedBall c r).image_of_continuousOn (e.continuousOn_symm.mono hr)

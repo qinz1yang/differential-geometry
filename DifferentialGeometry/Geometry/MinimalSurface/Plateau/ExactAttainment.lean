@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceAnnulus
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.LeastArea
+public import DifferentialGeometry.Geometry.MinimalSurface.Approximation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceAnnulus
 
-
-
-
-
+public section
 
 noncomputable section
 
@@ -18,8 +17,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M] [CompactSpace M]
-
-
 
 theorem IsConformalMinimizingDisk.area_eq_leastSpanningArea
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : lipschitzContractibleLoop g}
@@ -34,7 +31,7 @@ theorem IsConformalMinimizingDisk.area_eq_leastSpanningArea
   apply le_antisymm
   · apply le_csInf (show (spanningDiskAreas g γ).Nonempty from ⟨_, v, hv, rfl⟩)
     rintro _ ⟨w, hw, rfl⟩
-    obtain ⟨wj, hwj, ht⟩ := exists_smooth_spanning_disks_tendsto_area g hγ hw
+    obtain ⟨wj, hwj, ht⟩ := exists_smoothDisk_tendsto_area g hγ hw
     exact ge_of_tendsto ht (Eventually.of_forall fun j =>
       h.minimizesSmooth (wj j) (hwj j).1 (hwj j).2)
   · exact harea ▸ leastSpanningArea_le_competitor g γ hv

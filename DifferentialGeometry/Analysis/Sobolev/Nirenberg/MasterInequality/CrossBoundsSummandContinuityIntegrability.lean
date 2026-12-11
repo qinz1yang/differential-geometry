@@ -1,17 +1,21 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.Coercivity
+module
 
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.Coercivity
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.SmoothRegularity
+
+public section
 
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitution
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCoercivity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 variable {d : ℕ} [NeZero d]
 
@@ -24,25 +28,20 @@ lemma continuous_diffQuot_smooth
   (contDiff_diffQuot_of_contDiff (d := d) hv k hh).continuous
 
 omit [NeZero d] in
-private lemma continuous_diffQuot_sq_smooth
-    {v : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v) (k : Fin d) {h : ℝ} (hh : h ≠ 0) :
-    Continuous (fun x : E => (diffQuot k h v x)^2) :=
-  (continuous_diffQuot_smooth (d := d) hv k hh).pow 2
-
 private lemma cross_1_summand_continuous
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (i j k : Fin d) {h : ℝ} (hh : h ≠ 0) :
     Continuous (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x) *
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
         diffQuot k h u x) := by
   have h_a_cont : Continuous (fun x : E => B.a x i j) := B.continuous_a i j
   have h_translate_a : Continuous
-      (translate k h (fun y => B.a y i j)) := by
-    unfold translate
+      (Sobolev.translate k h (fun y => B.a y i j)) := by
+    unfold Sobolev.translate
     exact h_a_cont.comp (continuous_id.add continuous_const)
   have h_diffQuot_partial_u : Continuous
       (diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1))) := by
@@ -65,24 +64,25 @@ private lemma cross_1_summand_continuous
   refine (((((continuous_const.mul h_translate_a).mul hη.continuous).mul
     h_partial_η).mul h_diffQuot_partial_u).mul h_diffQuot_u)
 
+omit [NeZero d] in
 private lemma cross_1_summand_compactSupport
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (u : E → ℝ)
     {η : E → ℝ} (hη_support : HasCompactSupport η)
     (i j k : Fin d) (h : ℝ) :
     HasCompactSupport (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x) *
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
         diffQuot k h u x) := by
   have h_step1 : HasCompactSupport (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x)) :=
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x)) :=
     hη_support.mul_left
   have h_step2 : HasCompactSupport (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x) *
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1))) := h_step1.mul_right
   have h_step3 : HasCompactSupport (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x) *
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x) :=
     h_step2.mul_right
@@ -104,13 +104,6 @@ private lemma continuous_diffQuot_partial_u
         (EuclideanSpace.single i (1 : ℝ))).contDiff
     exact h_apply_smooth.comp h_fderiv_smooth
   exact continuous_diffQuot_smooth (d := d) h_smooth k hh
-
-omit [NeZero d] in
-lemma continuous_partial_u
-    {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (i : Fin d) :
-    Continuous (fun x : E => (fderiv ℝ u x) (EuclideanSpace.single i 1)) := by
-  have hu_C1 : ContDiff ℝ 1 u := hu.of_le (by norm_cast)
-  exact (hu_C1.continuous_fderiv (by norm_num)).clm_apply continuous_const
 
 omit [NeZero d] in
 lemma integrable_eta_sq_diffQuot_sum
@@ -144,13 +137,14 @@ lemma integrable_eta_sq_diffQuot_sum
     h_eta_sq_support.mul_right
   exact h_prod_cont.integrable_of_hasCompactSupport h_prod_support
 
+omit [NeZero d] in
 lemma integrable_cross_1_summand
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
     (i j k : Fin d) {h : ℝ} (hh : h ≠ 0) :
     Integrable (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x) *
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
         diffQuot k h u x) volume := by
@@ -233,6 +227,7 @@ lemma integrable_const_indicator_diffQuot_sq
     h_inner_cont.continuousOn).integrable_indicator
     h_tsupp_meas
 
+omit [NeZero d] in
 private lemma cross_2_summand_continuous
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -245,17 +240,18 @@ private lemma cross_2_summand_continuous
           (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x) := by
   have h_dq_a : Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h
       (fun y : E => B.a y i j)) :=
-    continuous_diffQuot_smooth (d := d) (B.contDiff_a i j) k hh
+    continuous_diffQuot_smooth (d := d) (B.smooth_a i j) k hh
   have h_eta_sq_cont : Continuous (fun x : E => (η x)^2) := hη.continuous.pow 2
   have h_partial_u : Continuous
       (fun x : E => (fderiv ℝ u x) (EuclideanSpace.single i 1)) :=
-    continuous_partial_u (d := d) hu i
+    ((show ContDiff ℝ 1 u from hu.of_le (by norm_cast)).continuous_fderiv (by norm_num)).clm_apply continuous_const
   have h_dq_partial_u : Continuous
       (DifferentialGeometry.Analysis.Sobolev.diffQuot k h
         (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1))) :=
     continuous_diffQuot_partial_u (d := d) hu j k hh
   exact (((h_dq_a.mul h_eta_sq_cont).mul h_partial_u).mul h_dq_partial_u)
 
+omit [NeZero d] in
 private lemma cross_2_summand_compactSupport
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (u : E → ℝ) {η : E → ℝ} (hη_support : HasCompactSupport η)
@@ -278,6 +274,7 @@ private lemma cross_2_summand_compactSupport
     h1.mul_right
   exact h2.mul_right
 
+omit [NeZero d] in
 lemma integrable_cross_2_summand
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -303,7 +300,7 @@ lemma integrable_const_eta_sq_indicator_partial_sq
       (volume : Measure E) := by
   have h_partial_cont : Continuous
       (fun x : E => (fderiv ℝ u x) (EuclideanSpace.single i 1)) :=
-    continuous_partial_u (d := d) hu i
+    ((show ContDiff ℝ 1 u from hu.of_le (by norm_cast)).continuous_fderiv (by norm_num)).clm_apply continuous_const
   have h_eta_sq_cont : Continuous (fun x : E => (η x)^2) := hη.continuous.pow 2
   have h_eta_sq_support : HasCompactSupport (fun y : E => η y ^ 2) := by
     have heq : (fun y : E => η y ^ 2) = (fun y : E => η y * η y) := by
@@ -331,6 +328,7 @@ lemma integrable_const_eta_sq_indicator_partial_sq
     h_step1.mul_right
   exact h_cont.integrable_of_hasCompactSupport h_step2
 
+omit [NeZero d] in
 private lemma cross_3_summand_continuous
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -343,19 +341,20 @@ private lemma cross_3_summand_continuous
         diffQuot k h u x) := by
   have h_dq_a : Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h
       (fun y : E => B.a y i j)) :=
-    continuous_diffQuot_smooth (d := d) (B.contDiff_a i j) k hh
+    continuous_diffQuot_smooth (d := d) (B.smooth_a i j) k hh
   have hη_C1 : ContDiff ℝ 1 η := hη.of_le (by norm_cast)
   have h_partial_η : Continuous
       (fun x : E => (fderiv ℝ η x) (EuclideanSpace.single j 1)) :=
     ((hη_C1.continuous_fderiv (by norm_num)).clm_apply continuous_const)
   have h_partial_u : Continuous
       (fun x : E => (fderiv ℝ u x) (EuclideanSpace.single i 1)) :=
-    continuous_partial_u (d := d) hu i
+    ((show ContDiff ℝ 1 u from hu.of_le (by norm_cast)).continuous_fderiv (by norm_num)).clm_apply continuous_const
   have h_dq_u : Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h u) :=
     continuous_diffQuot_smooth (d := d) hu k hh
   exact (((((continuous_const.mul h_dq_a).mul hη.continuous).mul h_partial_η).mul
     h_partial_u).mul h_dq_u)
 
+omit [NeZero d] in
 private lemma cross_3_summand_compactSupport
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (u : E → ℝ) {η : E → ℝ} (hη_support : HasCompactSupport η)
@@ -379,6 +378,7 @@ private lemma cross_3_summand_compactSupport
     h2.mul_right
   exact h3.mul_right
 
+omit [NeZero d] in
 lemma integrable_cross_3_summand
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -401,29 +401,19 @@ lemma nirenbergTestFunction_tsupport_subset_of_thickening
     (hh_support_in_Ω' : ∀ {h : ℝ}, |h| ≤ R₀ →
       Metric.cthickening |h| (tsupport η) ⊆ Ω')
     (k : Fin d) {h : ℝ} (hh_le : |h| ≤ R₀) :
-    tsupport (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+    tsupport (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
       k h η u) ⊆ Ω' :=
-  (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.tsupport_nirenbergTestFunction_subset
+  (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.tsupport_nirenbergTestFunction_subset
     (d := d) η u k h).trans (hh_support_in_Ω' hh_le)
-
-omit [NeZero d] in
-lemma continuous_v_test
-    {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
-    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
-    (k : Fin d) {h : ℝ} (hh : h ≠ 0) :
-    Continuous (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
-      k h η u) :=
-  (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.contDiff_nirenbergTestFunction
-    hη hu k hh).continuous
 
 omit [NeZero d] in
 lemma hasCompactSupport_v_test
     {u : E → ℝ} {η : E → ℝ} (hη_support : HasCompactSupport η)
     (k : Fin d) (h : ℝ) :
     HasCompactSupport
-      (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
       k h η u) :=
   hasCompactSupport_nirenbergTestFunction
     hη_support k h
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,7 +14,6 @@ open scoped ENNReal Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Toponogov
 
-open DifferentialGeometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -47,6 +50,6 @@ theorem riemannianComparisonAngle_scale_sq
   rw [riemannianDistance_scale_sq (I := I) g hscale o x,
     riemannianDistance_scale_sq (I := I) g hscale o y,
     riemannianDistance_scale_sq (I := I) g hscale x y]
-  exact comparisonAngle_scale hscale
+  exact DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngle_scale _ _ _ hscale
 
 end DifferentialGeometry.Toponogov

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Embedding.RelativeAmbientIsotopy
-import DifferentialGeometry.Topology.Diffeomorph.SaddleFiberFlow
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticFiberFlow
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.Diffeomorph.QuadraticFiberFlow
+public import DifferentialGeometry.Topology.Diffeomorph.SaddleFiberFlow
+public import DifferentialGeometry.Topology.Embedding.RelativeAmbientIsotopy
+
+public section
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology
@@ -22,7 +26,7 @@ private theorem isOpen_saddle_curve_domain (a : ℝ) :
     apply continuousOn_const.add
     apply ContinuousOn.div
     · exact ((continuousOn_const.mul ((continuousOn_const.sub
-        (continuousOn_snd.fst.pow 2)).inv₀ (fun _ hp => hp.1))).mul
+        (continuousOn_snd.fst.pow 2)).inv₀ (fun _ (hp : _ ∈ D) => hp.1))).mul
         (continuousOn_fst.sub continuousOn_const))
     · exact continuousOn_snd.snd.pow 2
     · exact fun _ hp => pow_ne_zero 2 hp.2
@@ -39,7 +43,9 @@ private theorem continuousOn_saddle_curve_shift
         0 < 1 + 2 * (1 - p.2.1 ^ 2)⁻¹ * (p.1 - a) / p.2.2 ^ 2} := by
   have hshift : ContDiff ℝ ∞ (fun p : ℝ × (ℝ × ℝ) => (p.1 - a, p.2)) :=
     (contDiff_fst.sub contDiff_const).prodMk contDiff_snd
-  have hcurve := B.contDiffOn_comp_saddleBandCurve.comp hshift.contDiffOn (fun _ hp => hp)
+  have hcurve := B.contDiffOn_comp_saddleBandCurve.comp hshift.contDiffOn
+    (s := {p | 1 - p.2.1 ^ 2 ≠ 0 ∧ p.2.2 ≠ 0 ∧
+      0 < 1 + 2 * (1 - p.2.1 ^ 2)⁻¹ * (p.1 - a) / p.2.2 ^ 2}) (fun _ hp => hp)
   exact continuousOn_fst.prodMk hcurve.continuousOn
 
 private theorem exists_saddle_curve_neighborhood

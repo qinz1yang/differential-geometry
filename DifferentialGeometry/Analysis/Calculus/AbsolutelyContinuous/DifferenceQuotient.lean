@@ -2,16 +2,20 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
 open scoped Topology NNReal ENNReal
 
-namespace DifferentialGeometry.CurveAbsoluteContinuity
+namespace DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
@@ -49,8 +53,8 @@ theorem tendsto_integral_differenceQuotient {g : ℝ → E} (hg : Continuous g) 
 
 theorem le_mul_sq_add_inv (q : ℝ) {κ : ℝ} (hκ : 0 < κ) :
     q ≤ κ * q ^ 2 + κ⁻¹ := by
-  have hs := sq_nonneg (κ * q - 1)
-  have hi : κ * κ⁻¹ = 1 := mul_inv_cancel₀ hκ.ne'
+  have := sq_nonneg (κ * q - 1)
+  have : κ * κ⁻¹ = 1 := mul_inv_cancel₀ hκ.ne'
   nlinarith [sq_nonneg (κ * q)]
 
 omit [CompleteSpace E] in
@@ -106,8 +110,8 @@ theorem absolutelyContinuousOnInterval_of_differenceQuotient_bound
   intro ε hε
   let κ := ε / (4 * (C + 1))
   have hκ : 0 < κ := div_pos hε (by positivity)
-  have hκC : κ * C < ε / 2 := by
-    have hval : κ * (4 * (C + 1)) = ε := div_mul_cancel₀ _ (by positivity)
+  have : κ * C < ε / 2 := by
+    have : κ * (4 * (C + 1)) = ε := div_mul_cancel₀ _ (by positivity)
     nlinarith
   refine ⟨κ * ε / 2, by positivity, fun J hJ hlen => ?_⟩
   have hlim : Tendsto
@@ -117,14 +121,14 @@ theorem absolutelyContinuousOnInterval_of_differenceQuotient_bound
     convert tendsto_finsetSum (Finset.range J.1)
       (fun i _ => (tendsto_integral_differenceQuotient hg (J.2 i).1 (J.2 i).2).norm) using 1
     simp only [dist_eq_norm, norm_sub_rev]
-  have hb :
+  have :
       (∑ i ∈ Finset.range J.1, dist (g (J.2 i).1) (g (J.2 i).2)) ≤
         κ * C + κ⁻¹ * (∑ i ∈ Finset.range J.1, dist (J.2 i).1 (J.2 i).2) := by
     apply le_of_tendsto hlim
     filter_upwards [hbound] with h hh
     exact (sum_norm_integral_le_energy (continuous_differenceQuotient hg h) hκ hJ).trans
       (add_le_add (mul_le_mul_of_nonneg_left hh hκ.le) le_rfl)
-  have hsmall :
+  have :
       κ⁻¹ * (∑ i ∈ Finset.range J.1, dist (J.2 i).1 (J.2 i).2) < ε / 2 := by
     calc
       _ < κ⁻¹ * (κ * ε / 2) := mul_lt_mul_of_pos_left hlen (inv_pos.mpr hκ)
@@ -219,7 +223,7 @@ theorem dist_pow_le_lintegral_derivative_pow {g g' : ℝ → E} {a b : ℝ}
     ENNReal.ofReal (dist (g a) (g b) ^ m) ≤
       ENNReal.ofReal (|b - a| ^ (m - 1)) *
         ∫⁻ t in uIoc a b, ENNReal.ofReal (‖g' t‖ ^ m) := by
-  have hi := dist_le_lintegral_derivative hg hd
+  have := dist_le_lintegral_derivative hg hd
   have hh := lintegral_pow_le (volume.restrict (uIoc a b))
     hmderiv.ennreal_ofReal.aemeasurable hm
   rw [ENNReal.ofReal_pow dist_nonneg]
@@ -229,4 +233,4 @@ theorem dist_pow_le_lintegral_derivative_pow {g g' : ℝ → E} {a b : ℝ}
       simpa only [← ENNReal.ofReal_pow (norm_nonneg _), Measure.restrict_apply_univ,
         Real.volume_uIoc, ← ENNReal.ofReal_pow (abs_nonneg _), mul_comm] using hh
 
-end DifferentialGeometry.CurveAbsoluteContinuity
+end DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous

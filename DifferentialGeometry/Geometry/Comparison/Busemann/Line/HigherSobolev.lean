@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
-import DifferentialGeometry.Geometry.Comparison.Busemann.Line.WeakSolution
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.WeakSolution
+
+public section
 
 set_option autoImplicit false
 
@@ -9,11 +13,11 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Metric Set Topology
 open scoped ENNReal Manifold NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Line
 
-open Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open Analysis.Sobolev
-open BonnetMyers
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -26,20 +30,20 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem IsMinimizingLine.exists_busemann_chartPushedRaw_memWkp_on_ball
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem _root_.DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine.exists_busemann_chartPushedRaw_memWkp_on_ball
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
-    (hγ : IsMinimizingLine (I := I) g γ)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hγ : Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) (α : M) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ k : ℕ,
       Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) k 2
-        (Chart.chartPushedRaw (I := I) (M := M) α
+        (Analysis.Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (busemann (I := I) γ))
         (Metric.ball
           (toEuclidean (E := E) (extChartAt I α α)) ρ) := by
@@ -47,7 +51,7 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_memWkp_on_ball
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   let c : EuclN := toEuclidean (E := E) (extChartAt I α α)
   let u : EuclN → ℝ :=
-    Chart.chartPushedRaw (I := I) (M := M) α (busemann (I := I) γ)
+    Analysis.Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α (busemann (I := I) γ)
   obtain ⟨r, hr, A, s, hs, hA, hsol⟩ :=
     hγ.exists_busemann_chartPushedRaw_isSolution_on_ball_with_metric_coefficient
       (I := I) hEnorm hd hRic α
@@ -86,7 +90,7 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_memWkp_on_ball
   have houter_K : Metric.closedBall c (δ / 2) ⊆ K := by
     intro x hx
     rw [hK_eq]
-    exact Metric.closedBall_subset_closedBall (by linarith) hx
+    exact _root_.Metric.closedBall_subset_closedBall (by linarith) hx
   have houter_original :
       Metric.closedBall c (δ / 2) ⊆ Metric.ball c r :=
     houter_K.trans hK_ball
@@ -120,20 +124,20 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_memWkp_on_ball
   refine ⟨δ / 4, hδ_fourth, ?_⟩
   simpa only [u, c] using hall
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem IsMinimizingLine.exists_busemann_chartPushedRaw_memWkp_two_on_ball
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem _root_.DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine.exists_busemann_chartPushedRaw_memWkp_two_on_ball
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
-    (hγ : IsMinimizingLine (I := I) g γ)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hγ : Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) (α : M) :
     ∃ ρ : ℝ, 0 < ρ ∧
       Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) 2 2
-        (Chart.chartPushedRaw (I := I) (M := M) α
+        (Analysis.Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
           (busemann (I := I) γ))
         (Metric.ball
           (toEuclidean (E := E) (extChartAt I α α)) ρ) := by
@@ -141,4 +145,4 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_memWkp_two_on_ball
     hγ.exists_busemann_chartPushedRaw_memWkp_on_ball (I := I) hEnorm hd hRic α
   exact ⟨ρ, hρ, hreg 2⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Busemann.Line

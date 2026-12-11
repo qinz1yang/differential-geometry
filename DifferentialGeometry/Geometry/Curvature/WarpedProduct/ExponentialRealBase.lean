@@ -1,10 +1,16 @@
-import DifferentialGeometry.Geometry.Connection.Product
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.Curvature
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct
-import DifferentialGeometry.Geometry.Curvature.Line
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import DifferentialGeometry.Geometry.Curvature.Line
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
 
 set_option autoImplicit false
 noncomputable section
@@ -33,15 +39,15 @@ private theorem mlieBracket_realConst (a b r : ℝ) :
   simp
 
 private theorem leviCivita_realConst (a r v : ℝ) :
-    (LeviCivita (euclideanMetric (E := ℝ))) (realConst a) r v = 0 := by
+    (leviCivitaConnection (euclideanMetric (E := ℝ))) (realConst a) r v = 0 := by
   dsimp only [TangentSpace] at *
-  have hk := leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+  have hk := leviCivitaConnection_inner_eq_koszulScalar
     (euclideanMetric (E := ℝ)) (realConst v) (realConst a) (realConst 1) r
     (realConst v).mdifferentiableAt (realConst a).mdifferentiableAt
     (realConst 1).mdifferentiableAt
-  simp only [koszulScalar, directionalDerivAlong, mlieBracket_realConst,
+  simp only [koszulScalar, mlieBracket_realConst,
     map_zero, sub_zero, add_zero] at hk
-  change (1 : ℝ) * (show ℝ from (LeviCivita (euclideanMetric (E := ℝ))) (realConst a) r v) =
+  change (1 : ℝ) * (show ℝ from (leviCivitaConnection (euclideanMetric (E := ℝ))) (realConst a) r v) =
     (1 / 2 : ℝ) *
       ((show ℝ from mvfderiv 𝓘(ℝ, ℝ) (fun _ : ℝ => 1 * a) r v) +
         (show ℝ from mvfderiv 𝓘(ℝ, ℝ) (fun _ : ℝ => v * 1) r a) -
@@ -144,7 +150,18 @@ private theorem koszulScalar_exponential (a b c : ℝ)
         a * h.inner p.2 (Y p.2) (Z p.2) -
         b * h.inner p.2 (Z p.2) (X p.2) +
         c * h.inner p.2 (X p.2) (Y p.2)) := by
-  simp only [koszulScalar, directionalDerivAlong]
+  let : IsManifold (𝓘(ℝ, ℝ).prod I) ∞ (ℝ × M) := inferInstance
+  let : FiniteDimensional ℝ (ℝ × E) := inferInstance
+  let : TopologicalSpace (TotalSpace (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _)) := inferInstance
+  let : FiberBundle (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : VectorBundle ℝ (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : VectorBundle ℝ E (TangentSpace I : M → Type _) := inferInstance
+  let : FiberBundle E (TangentSpace I : M → Type _) := inferInstance
+  let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
+  simp only [koszulScalar]
   rw [exponential_inner_deriv G h hG, exponential_inner_deriv G h hG,
     exponential_inner_deriv G h hG]
   simp only [mlieBracket_realBaseField, realBaseField_apply, hG,
@@ -155,13 +172,25 @@ set_option backward.isDefEq.respectTransparency false in
 private theorem leviCivita_exponential_realBaseField (b : ℝ)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (p : ℝ × M)
     (v : TangentSpace (𝓘(ℝ, ℝ).prod I) p) :
-    (LeviCivita G) (realBaseField b Y) p v =
+    (leviCivitaConnection G) (realBaseField b Y) p v =
       (Real.exp (-p.1) / 2 * h.inner p.2 v.2 (Y p.2),
-        (show E from (LeviCivita h) Y p.2 v.2) -
+        (show E from (leviCivitaConnection h) Y p.2 v.2) -
           (1 / 2 : ℝ) • (v.1 • (show E from Y p.2) + b • (show E from v.2))) := by
   dsimp only [TangentSpace] at *
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  apply SmoothRiemannianMetric.eq_of_inner_eq G
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : IsManifold (𝓘(ℝ, ℝ).prod I) ∞ (ℝ × M) := inferInstance
+  let : FiniteDimensional ℝ (ℝ × E) := inferInstance
+  let : TopologicalSpace (TotalSpace (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _)) := inferInstance
+  let : FiberBundle (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : VectorBundle ℝ (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : VectorBundle ℝ E (TangentSpace I : M → Type _) := inferInstance
+  let : FiberBundle E (TangentSpace I : M → Type _) := inferInstance
+  let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
+  let : ContMDiffVectorBundle (⊤ : ℕ∞) E (TangentSpace I : M → Type _) I := inferInstance
+  apply LeviCivita.Koszul.eq_of_inner_eq (x := p) G
   intro w
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) p.2 v.2
@@ -169,18 +198,18 @@ private theorem leviCivita_exponential_realBaseField (b : ℝ)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) p.2 w.2
   have hv : realBaseField v.1 X p = v := Prod.ext rfl hX
   have hw : realBaseField w.1 Z p = w := Prod.ext rfl hZ
-  have hk := leviCivitaConnectionOfMetric_inner_eq_koszulScalar G
+  have hk := leviCivitaConnection_inner_eq_koszulScalar G
     (realBaseField v.1 X) (realBaseField b Y) (realBaseField w.1 Z) p
     (realBaseField v.1 X).mdifferentiableAt
     (realBaseField b Y).mdifferentiableAt (realBaseField w.1 Z).mdifferentiableAt
   rw [hv, hw] at hk
-  change G.inner p ((LeviCivita G) (realBaseField b Y) p v) w = _ at hk
+  change G.inner p ((leviCivitaConnection G) (realBaseField b Y) p v) w = _ at hk
   refine hk.trans ?_
   rw [koszulScalar_exponential G h hG]
-  have hb := leviCivitaConnectionOfMetric_inner_eq_koszulScalar h X Y Z p.2
+  have hb := leviCivitaConnection_inner_eq_koszulScalar h X Y Z p.2
     X.mdifferentiableAt Y.mdifferentiableAt Z.mdifferentiableAt
   rw [hX, hZ] at hb
-  change h.inner p.2 ((LeviCivita h) Y p.2 v.2) w.2 = _ at hb
+  change h.inner p.2 ((leviCivitaConnection h) Y p.2 v.2) w.2 = _ at hb
   rw [hX, hZ]
   erw [hG]
   have hexp : ∀ A B C : E, h.inner p.2 (A - (1 / 2 : ℝ) • (v.1 • B + b • C)) w.2 =
@@ -196,29 +225,53 @@ omit G hG in
 private theorem leviCivita_product_realBaseField (b : ℝ)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (p : ℝ × M)
     (v : TangentSpace (𝓘(ℝ, ℝ).prod I) p) :
-    (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) (realBaseField b Y) p v =
-      (0, (LeviCivita h) Y p.2 v.2) := by
+    (leviCivitaConnection ((euclideanMetric (E := ℝ)).prod h)) (realBaseField b Y) p v =
+      (0, (leviCivitaConnection h) Y p.2 v.2) := by
   dsimp only [TangentSpace] at *
+  let : IsManifold (𝓘(ℝ, ℝ).prod I) ∞ (ℝ × M) := inferInstance
+  let : FiniteDimensional ℝ (ℝ × E) := inferInstance
+  let : TopologicalSpace (TotalSpace (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _)) := inferInstance
+  let : FiberBundle (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : VectorBundle ℝ (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : VectorBundle ℝ E (TangentSpace I : M → Type _) := inferInstance
+  let : FiberBundle E (TangentSpace I : M → Type _) := inferInstance
+  let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
   have he := leviCivita_productVectorField_apply (euclideanMetric (E := ℝ)) h
     (realConst b) Y p v
-  change (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) (realBaseField b Y) p v =
-    ((LeviCivita (euclideanMetric (E := ℝ))) (realConst b) p.1 v.1,
-      (LeviCivita h) Y p.2 v.2) at he
+  change (leviCivitaConnection ((euclideanMetric (E := ℝ)).prod h)) (realBaseField b Y) p v =
+    ((leviCivitaConnection (euclideanMetric (E := ℝ))) (realConst b) p.1 v.1,
+      (leviCivitaConnection h) Y p.2 v.2) at he
   refine he.trans ?_
   exact Prod.ext (leviCivita_realConst b p.1 v.1) rfl
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem connectionDifference_exponential (p : ℝ × M)
+theorem connectionDifference_exponentialRealBase (p : ℝ × M)
     (v w : TangentSpace (𝓘(ℝ, ℝ).prod I) p) :
-    CovariantDerivative.difference (LeviCivita G)
-        (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) p w v =
+    CovariantDerivative.difference (leviCivitaConnection G)
+        (leviCivitaConnection ((euclideanMetric (E := ℝ)).prod h)) p w v =
       (Real.exp (-p.1) / 2 * h.inner p.2 v.2 w.2,
         -(1 / 2 : ℝ) • (v.1 • w.2 + w.1 • v.2)) := by
   dsimp only [TangentSpace] at *
+  let : IsManifold (𝓘(ℝ, ℝ).prod I) ∞ (ℝ × M) := inferInstance
+  let : FiniteDimensional ℝ (ℝ × E) := inferInstance
+  let : TopologicalSpace (TotalSpace (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _)) := inferInstance
+  let : FiberBundle (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : VectorBundle ℝ (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : VectorBundle ℝ E (TangentSpace I : M → Type _) := inferInstance
+  let : FiberBundle E (TangentSpace I : M → Type _) := inferInstance
+  let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : ContMDiffVectorBundle (⊤ : ℕ∞) E (TangentSpace I : M → Type _) I := inferInstance
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) p.2 w.2
   have hw : realBaseField w.1 Y p = w := Prod.ext rfl hY
-  have he := diff_eval (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) (LeviCivita G)
+  have he := diff_eval (leviCivitaConnection ((euclideanMetric (E := ℝ)).prod h)) (leviCivitaConnection G)
     (realBaseField w.1 Y).mdifferentiableAt v
   rw [hw, leviCivita_exponential_realBaseField G h hG,
     leviCivita_product_realBaseField h, hY] at he
@@ -231,11 +284,23 @@ private theorem connectionDifference_exponential (p : ℝ × M)
 set_option backward.isDefEq.respectTransparency false in
 private theorem covDerivDiff_exponential (a b c : ℝ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (p : ℝ × M) :
-    covDerivDiff (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) (LeviCivita G)
+    covDerivDiff (leviCivitaConnection ((euclideanMetric (E := ℝ)).prod h)) (leviCivitaConnection G)
         (realBaseField a X) (realBaseField b Y) (realBaseField c Z) p =
       (-Real.exp (-p.1) / 2 * a * h.inner p.2 (Y p.2) (Z p.2), 0) := by
   dsimp only [TangentSpace] at *
-  let C := LeviCivita ((euclideanMetric (E := ℝ)).prod h)
+  let : IsManifold (𝓘(ℝ, ℝ).prod I) ∞ (ℝ × M) := inferInstance
+  let : FiniteDimensional ℝ (ℝ × E) := inferInstance
+  let : TopologicalSpace (TotalSpace (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _)) :=
+    inferInstance
+  let : FiberBundle (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : VectorBundle ℝ (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : VectorBundle ℝ E (TangentSpace I : M → Type _) := inferInstance
+  let : FiberBundle E (TangentSpace I : M → Type _) := inferInstance
+  let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
+  let C := leviCivitaConnection ((euclideanMetric (E := ℝ)).prod h)
   let A := realBaseField (I := I) (M := M) 1 0
   let Y₀ := realBaseField 0 Y
   let Z₀ := realBaseField 0 Z
@@ -243,18 +308,17 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
   have hF : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) F p := by
     exact (((Real.contDiff_exp.contMDiff.comp contMDiff_fst.neg).mul contMDiff_const).mul
       ((contMDiff_metric_inner h Y Z).comp contMDiff_snd)).mdifferentiableAt (by simp)
-  have hd : diffSec C (LeviCivita G) (realBaseField b Y) (realBaseField c Z) =
+  have hd : diffSec C (leviCivitaConnection G) (realBaseField b Y) (realBaseField c Z) =
       F • (A : (q : ℝ × M) → TangentSpace (𝓘(ℝ, ℝ).prod I) q) +
         (fun _ : ℝ × M => -(b / 2)) • Z₀ +
         (fun _ : ℝ × M => -(c / 2)) • Y₀ := by
     funext q
-    change CovariantDerivative.difference (LeviCivita G)
-      (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) q _ _ = _
-    rw [connectionDifference_exponential G h hG]
+    dsimp only [diffSec]
+    rw [connectionDifference_exponentialRealBase G h hG]
     apply Prod.ext
     · change Real.exp (-q.1) / 2 * h.inner q.2 (Y q.2) (Z q.2) =
         F q * 1 + (-(b / 2)) * 0 + (-(c / 2)) * 0
-      simp [F]
+      simp only [F, mul_one, mul_zero, add_zero]
     · change -(1 / 2 : ℝ) • (b • Z q.2 + c • Y q.2) =
         F q • (0 : TangentSpace I q.2) + (-(b / 2)) • Z q.2 + (-(c / 2)) • Y q.2
       module
@@ -275,8 +339,8 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
     (hb.smul_section hZ)
   have hFval : mvfderiv (𝓘(ℝ, ℝ).prod I) F p (realBaseField a X p) =
       Real.exp (-p.1) / 2 *
-        (h.inner p.2 ((LeviCivita h) Y p.2 (X p.2)) (Z p.2) +
-          h.inner p.2 (Y p.2) ((LeviCivita h) Z p.2 (X p.2)) -
+        (h.inner p.2 ((leviCivitaConnection h) Y p.2 (X p.2)) (Z p.2) +
+          h.inner p.2 (Y p.2) ((leviCivitaConnection h) Z p.2 (X p.2)) -
           a * h.inner p.2 (Y p.2) (Z p.2)) := by
     have heq : F = fun q : ℝ × M =>
         (1 / 2 : ℝ) * (Real.exp (-q.1) * h.inner q.2 (Y q.2) (Z q.2)) := by
@@ -293,9 +357,8 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
         p (realBaseField a X p) = _
     rw [mvfderiv_exp_mul_snd _ p
       ((contMDiff_metric_inner h Y Z).mdifferentiableAt (by simp))]
-    have hmc : IsMetricCompatible (LeviCivita h) h := by
-      simpa only [LeviCivita_eq_leviCivitaConnectionOfMetric] using
-        leviCivitaConnectionOfMetric_isMetricCompatible h
+    have hmc : IsMetricCompatible (leviCivitaConnection h) h := by
+      exact leviCivitaConnection_isMetricCompatible h
     have hm := hmc.apply
       Y.mdifferentiableAt Z.mdifferentiableAt (X p.2)
     change mvfderiv I (fun q => h.inner q (Y q) (Z q)) p.2 (X p.2) = _ at hm
@@ -307,16 +370,12 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
   change C _ p _ - _ - _ = _
   rw [hd, hsum, hsum', hDA, hDZ, hDY]
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
-    mvfderiv_const, ContinuousLinearMap.zero_apply, zero_smul, add_zero]
+    mvfderiv_const, zero_apply, zero_smul, add_zero]
   rw [hFval]
-  change _ - CovariantDerivative.difference (LeviCivita G)
-      (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) p _ _ -
-      CovariantDerivative.difference (LeviCivita G)
-      (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) p _ _ = _
   simp only [C, A, Y₀, Z₀, covApply, leviCivita_product_realBaseField,
-    connectionDifference_exponential G h hG, realBaseField_apply]
-  have hz := (LeviCivita h).zero
-  have hz0 : ((LeviCivita h) (⇑(0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)) p.2) (X p.2) =
+    connectionDifference_exponentialRealBase G h hG, realBaseField_apply]
+  have hz := (leviCivitaConnection h).zero
+  have hz0 : ((leviCivitaConnection h) (⇑(0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)) p.2) (X p.2) =
       0 := by
     rw [show (⇑(0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)) = 0 from rfl, hz]
     rfl
@@ -325,35 +384,35 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
     ring_nf
     rfl
   · rw [hz0]
-    let u2 : E := (LeviCivita h) Y p.2 (X p.2)
-    let u3 : E := (LeviCivita h) Z p.2 (X p.2)
+    let u2 : E := (leviCivitaConnection h) Y p.2 (X p.2)
+    let u3 : E := (leviCivitaConnection h) Z p.2 (X p.2)
     change (F p • (0 : E) + (_ : ℝ) • (0 : E) + (-(b / 2)) • u3 + (-(c / 2)) • u2) -
       (-(1 / 2 : ℝ)) • ((0 : ℝ) • (show E from Z p.2) + c • u2) -
       (-(1 / 2 : ℝ)) • (b • u3 + (0 : ℝ) • (show E from Y p.2)) = 0
     module
 
-/-- The actual Levi-Civita connection difference for `dr² + exp(-r) h`.
-The formula retains the supplied metric and requires no fiber curvature premise. -/
-theorem connectionDifference_of_exponentialRealBase_inner (p : ℝ × M)
-    (v w : TangentSpace (𝓘(ℝ, ℝ).prod I) p) :
-    CovariantDerivative.difference (LeviCivita G)
-        (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) p w v =
-      (Real.exp (-p.1) / 2 * h.inner p.2 v.2 w.2,
-        -(1 / 2 : ℝ) • (v.1 • w.2 + w.1 • v.2)) :=
-  connectionDifference_exponential G h hG p v w
-
 variable [I.Boundaryless] [BoundarylessManifold I M]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The actual curvature numerator of `dr² + exp(-r) h`, with no flatness
-assumption on the fiber. The fiber term keeps the same metric and point. -/
 theorem metricRm04StandardAt_of_exponentialRealBase_inner
     (p : ℝ × M) (v w : TangentSpace (𝓘(ℝ, ℝ).prod I) p) :
     metricRm04StandardAt G p v w w v =
       Real.exp (-p.1) * metricRm04StandardAt h p.2 v.2 w.2 w.2 v.2 -
         (1 / 4 : ℝ) * (G.inner p v v * G.inner p w w - G.inner p v w ^ 2) := by
   dsimp only [TangentSpace] at *
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : IsManifold (𝓘(ℝ, ℝ).prod I) ∞ (ℝ × M) := inferInstance
+  let : FiniteDimensional ℝ (ℝ × E) := inferInstance
+  let : TopologicalSpace (TotalSpace (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _)) := inferInstance
+  let : FiberBundle (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : VectorBundle ℝ (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : VectorBundle ℝ E (TangentSpace I : M → Type _) := inferInstance
+  let : FiberBundle E (TangentSpace I : M → Type _) := inferInstance
+  let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
+  let : ContMDiffVectorBundle (⊤ : ℕ∞) E (TangentSpace I : M → Type _) I := inferInstance
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) p.2 v.2
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
@@ -363,24 +422,34 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
   let B := (euclideanMetric (E := ℝ)).prod h
   have hv : V p = v := Prod.ext rfl hX
   have hw : W p = w := Prod.ext rfl hY
-  have hr := riemannSec_difference (LeviCivita B) (LeviCivita G)
-    V.contMDiff W.contMDiff W.contMDiff (LeviCivita_torsion_eq_zero B) p
-  change riemannSec (LeviCivita G) V W W p =
-    riemannSec (LeviCivita B) V W W p +
-      (covDerivDiff (LeviCivita B) (LeviCivita G) V W W p -
-        covDerivDiff (LeviCivita B) (LeviCivita G) W V W p) + _ at hr
-  rw [show V = realBaseField v.1 X from rfl,
-    show W = realBaseField w.1 Y from rfl,
-    covDerivDiff_exponential G h hG, covDerivDiff_exponential G h hG] at hr
-  change riemannSec (LeviCivita G) V W W p = _ at hr
-  rw [← riemannOp_apply_smooth (cov := LeviCivita G) V.contMDiff W.contMDiff W.contMDiff,
-    ← riemannOp_apply_smooth (cov := LeviCivita B) V.contMDiff W.contMDiff W.contMDiff,
-    hv, hw, hX, hY] at hr
-  simp only [diffSec, B, connectionDifference_exponential G h hG,
-    realBaseField_apply, hX, hY] at hr
-  rw [riemannOp_productMetric, riemannOp_line_eq_zero] at hr
-  set R : E := (riemannOp (LeviCivita h) p.2) v.2 w.2 w.2 with hR
-  have hr1 : ((riemannOp (LeviCivita G) p) v w w).1 =
+  have hr := riemannSec_difference (leviCivitaConnection B) (leviCivitaConnection G)
+    V.contMDiff W.contMDiff W.contMDiff (leviCivitaConnection_torsion_eq_zero B) p
+  have hcovVWW : covDerivDiff (leviCivitaConnection B) (leviCivitaConnection G) V W W p =
+      (-Real.exp (-p.1) / 2 * v.1 * h.inner p.2 w.2 w.2, 0) := by
+    have h := covDerivDiff_exponential G h hG v.1 w.1 w.1 X Y Y p
+    simpa only [hX, hY] using h
+  have hcovWVW : covDerivDiff (leviCivitaConnection B) (leviCivitaConnection G) W V W p =
+      (-Real.exp (-p.1) / 2 * w.1 * h.inner p.2 v.2 w.2, 0) := by
+    have h := covDerivDiff_exponential G h hG w.1 v.1 w.1 Y X Y p
+    simpa only [hX, hY] using h
+  have hGop : riemannSec (leviCivitaConnection G) V W W p =
+      riemannOp (leviCivitaConnection G) p v w w := by
+    rw [← riemannOp_apply_smooth (cov := leviCivitaConnection G) V.contMDiff W.contMDiff W.contMDiff,
+      hv, hw]
+  have hBop : riemannSec (leviCivitaConnection B) V W W p =
+      riemannOp (leviCivitaConnection B) p v w w := by
+    rw [← riemannOp_apply_smooth (cov := leviCivitaConnection B) V.contMDiff W.contMDiff W.contMDiff,
+      hv, hw]
+  rw [hGop, hBop, hcovVWW, hcovWVW] at hr
+  simp only [diffSec, B, connectionDifference_exponentialRealBase G h hG,
+    hv, hw] at hr
+  set R : E := (riemannOp (leviCivitaConnection h) p.2) v.2 w.2 w.2 with hR
+  have hB : riemannOp (leviCivitaConnection ((euclideanMetric (E := ℝ)).prod h)) p v w w = (0, R) := by
+    have hprod := riemannOp_productMetric (euclideanMetric (E := ℝ)) h p v w w
+    rw [riemannOp_line_eq_zero] at hprod
+    exact hprod
+  rw [hB] at hr
+  have hr1 : ((riemannOp (leviCivitaConnection G) p) v w w).1 =
       0 + (-Real.exp (-p.1) / 2 * v.1 * h.inner p.2 w.2 w.2 -
         -Real.exp (-p.1) / 2 * w.1 * h.inner p.2 v.2 w.2) +
       (Real.exp (-p.1) / 2 * h.inner p.2 v.2 (-(1 / 2 : ℝ) • (w.1 • w.2 + w.1 • w.2)) -
@@ -390,7 +459,7 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
         (Real.exp (-p.1) / 2 * h.inner p.2 w.2 w.2) • v.2) -
         (-(1 / 2 : ℝ)) • (w.1 • (-(1 / 2 : ℝ)) • (v.1 • w.2 + w.1 • v.2) +
         (Real.exp (-p.1) / 2 * h.inner p.2 v.2 w.2) • w.2) := ⟨_, rfl⟩
-  have hr2 : ((riemannOp (LeviCivita G) p) v w w).2 = R + S := by
+  have hr2 : ((riemannOp (leviCivitaConnection G) p) v w w).2 = R + S := by
     rw [hr, hSdef]
     change (R + ((0 : E) - 0)) + _ = _
     rw [sub_self, add_zero]
@@ -412,18 +481,20 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
     simp only [hadd, hsub, hsm]
     ring
   have hRS : h.inner p.2 v.2 (R + S) = h.inner p.2 v.2 R + h.inner p.2 v.2 S := hadd _ _ _
-  rw [rm04_eq_inner_riem]
-  erw [hG p v ((riemannOp (LeviCivita G) p) v w w), hr1, hr2]
-  rw [rm04_eq_inner_riem]
-  erw [hG, hG, hG]
-  erw [hRS, hS]
+  rw [eq_inner_riem]
+  rw [show G.inner p v ((riemannOp (leviCivitaConnection G) p) v w w) =
+      v.1 * ((riemannOp (leviCivitaConnection G) p) v w w).1 +
+        Real.exp (-p.1) * h.inner p.2 v.2 ((riemannOp (leviCivitaConnection G) p) v w w).2
+      from hG p v _, hr1, hr2]
+  rw [eq_inner_riem]
+  simp only [hG]
+  rw [hRS, hS]
   simp only [hadd, hsm]
   rw [h.symm p.2 w.2 v.2, ← hR]
   ring_nf
   rw [mul_right_comm (Real.exp (-p.1) ^ 2) (h.inner p.2 w.2 w.2) (h.inner p.2 v.2 v.2)]
   rfl
 
-/-- The flat-fiber exponential metric has sectional curvature `-1/4`. -/
 theorem metricRm04StandardAt_of_exponentialRealBase_inner_of_flat
     (hflat : ∀ (x : M) (u v : TangentSpace I x),
       metricRm04StandardAt h x u v v u = 0)

@@ -1,17 +1,173 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityWeakEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TensorNormFinrankNeZero
-import DifferentialGeometry.Analysis.Parabolic.ClosedCell.ChartRegularity
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ChartCoefficients
-import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ChartRegularity
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ChartCoefficients
+public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.ChartRegularity
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianDensity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineTimeReversal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityLipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTimeChartRegularity
+public import DifferentialGeometry.Topology.MetricSpace.LocallyLipschitzOperations
+
+@[expose] public section
 
 noncomputable section
 
 open Filter Manifold MeasureTheory Set
 open scoped ContDiff Manifold Matrix Topology
 
-namespace DifferentialGeometry.Analysis.Parabolic
+section
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
+
+open _root_.Bundle Filter _root_.Manifold MeasureTheory Set
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open CanonicalNeighborhood
+open DifferentialGeometry.Analysis.Sobolev.Euclidean
+  (spatial_fderiv_exp_gaussian_normalization_ae_of_locallyLipschitzOn)
+open DifferentialGeometry.Analysis.Parabolic
+  (exists_lp_weak_equation_exp_gaussian_of_chartResidual_eq_zero)
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
+  (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
+  (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
+  (hsigma : ∀ i, 0 < tau i + b)
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+
+attribute [local instance] Compactness.Foundations.PointedFlowData.topology Compactness.Foundations.PointedFlowData.charted Compactness.Foundations.PointedFlowData.smooth
+  Compactness.Foundations.PointedFlowData.t2 Compactness.Foundations.PointedFlowData.sigmaCompact
+
+private local instance : TopologicalSpace F.M := F.topology
+private local instance : ChartedSpace H F.M := F.charted
+private local instance : IsManifold I ∞ F.M := F.smooth
+private local instance : SigmaCompactSpace F.M := F.sigmaCompact
+private local instance : T2Space F.M := F.t2
+
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
+
+local instance instMeasurableSpacePoleEndpointDensityWeakEquation : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+
+local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
+local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
+
+namespace HalfLineMetricConvergenceData
+
+local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.exists_lp_weak_equation_poleEndpoint_redDensity_limit_of_chartResidual_eq_zero
+    [ConnectedSpace P.M]
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    (hR : RiemannianMetricComplete R)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
+    (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
+    (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 < a)
+    (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
+      (q (phi (co.φ k))) 1 ≤ A)
+    (rho : ℕ → ℕ) (hrho : Tendsto rho atTop atTop)
+    (ell : P.M × ℝ → ℝ)
+    (hconv : ∀ y ∈ J, ∀ t ∈ Icc a c,
+      Tendsto (fun k => redLength ((U).term (phi (co.φ (rho k)))).S 0 p
+        (Phi.map (co.φ (rho k)) y) t) atTop (𝓝 (ell (y, t))))
+    (x : P.M) {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
+    (hΩt : (toEuclidean (E := E)).symm '' closure Ω ⊆ (extChartAt I x).target)
+    (hΩJ : MapsTo (extChartAt I x).symm ((toEuclidean (E := E)).symm '' closure Ω) J) :
+    let ν := (volume.restrict (Icc a c)).prod (volume.restrict Ω)
+    let f := fun z : ℝ × E => ell ((extChartAt I x).symm z.2, z.1)
+    let u := fun z : ℝ × E => Real.exp (-f z -
+      (Module.finrank ℝ E : ℝ) / 2 * Real.log z.1 -
+      (Module.finrank ℝ E : ℝ) / 2 * Real.log (4 * Real.pi))
+    let uV := fun v : ℝ × EuStd => u (v.1, (toEuclidean (E := E)).symm v.2)
+    (∀ ψ : ℝ × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ Ioo a c ×ˢ ((toEuclidean (E := E)) ⁻¹' Ω) →
+      (∫ z, chartDensity (co.gInf (1 - z.1)) x ((extChartAt I x).symm z.2) * u z *
+        (deriv (fun t => ψ (t, z.2)) z.1 +
+          chartGradientBilin (co.gInf (1 - z.1)) x ((extChartAt I x).symm z.2)
+            (fderiv ℝ (fun y => f (z.1, y)) z.2)
+            (fderiv ℝ (fun y => ψ (z.1, y)) z.2))
+        ∂(volume.restrict (Ioc a c)).prod
+          ((modelHaar (E := E)).restrict ((toEuclidean (E := E)) ⁻¹' Ω))) = 0) →
+    ∃ V : Lp ℝ 2 ν, ∃ K : Fin (Module.finrank ℝ E) → Lp ℝ 2 ν,
+      (V =ᵐ[ν] uV) ∧
+      (∀ i, K i =ᵐ[ν] fun v =>
+        fderiv ℝ (fun y => uV (v.1, y)) v.2 (EuclideanSpace.single i 1)) ∧
+      (∀ i, K i =ᵐ[ν] fun v => -uV v *
+        fderiv ℝ (fun y => f (v.1, (toEuclidean (E := E)).symm y)) v.2
+          (EuclideanSpace.single i 1)) ∧
+      (∀ i, ∀ᵐ t ∂volume.restrict (Icc a c), DeGiorgi.HasWeakPartialDeriv i
+        (fun y => K i (t, y)) (fun y => V (t, y)) Ω) ∧
+      ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+        tsupport φ ⊆ Ioo a c ×ˢ Ω →
+        (∫ v, densityOnEuclid (co.gInf (1 - v.1)) x v.2 * V v *
+          fderiv ℝ φ v (1, 0) ∂ν) =
+            ∑ j, ∫ v, (∑ i, weightedInvGramOnEuclid
+              (co.gInf (1 - v.1)) x i j v.2 * K i v) *
+                fderiv ℝ φ v (0, EuclideanSpace.single j 1) ∂ν := by
+  intro ν f u uV hresidual
+  let W := (toEuclidean (E := E)).symm '' closure Ω
+  have hfchart : LocallyLipschitzOn (Icc a c ×ˢ W) f :=
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
+      F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha.le hbase
+        rho hrho ell hconv x hΩt hΩJ
+  let T : ℝ × EuStd → ℝ × E := fun v => (v.1, (toEuclidean (E := E)).symm v.2)
+  have hT : LipschitzWith (max 1 ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖₊) T :=
+    by
+      simpa only [mul_one, T, Function.comp_def] using
+        (LipschitzWith.prod_fst : LipschitzWith 1 (Prod.fst : ℝ × EuStd → ℝ)).prodMk
+          ((toEuclidean (E := E)).symm.lipschitzWith.comp
+            (LipschitzWith.prod_snd : LipschitzWith 1 (Prod.snd : ℝ × EuStd → EuStd)))
+  have hmaps : MapsTo T (Icc a c ×ˢ closure Ω) (Icc a c ×ˢ W) :=
+    fun v hv => ⟨hv.1, ⟨v.2, hv.2, rfl⟩⟩
+  have hf : LocallyLipschitzOn (Icc a c ×ˢ closure Ω)
+      (fun v : ℝ × EuStd => f (v.1, (toEuclidean (E := E)).symm v.2)) := by
+    exact LocallyLipschitzOn.comp (f := f) (g := T) hfchart
+      (hT.locallyLipschitz.locallyLipschitzOn (s := Icc a c ×ˢ closure Ω)) hmaps
+  let Dτ := Analysis.TimeInterval.RealTimeInterval.openInfinite 1 a ha
+  have hYreg : Iio 0 ⊆ (Y).D.regular := by
+    change Iio 0 ⊆ Neck.ancientTimeInterval.regular
+    rw [Neck.ancientTimeInterval_regular]
+  have hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) Dτ (fun t => co.gInf (1 - t)) :=
+    co.metric_smooth_time_sub (htgt := htgt) (Φ := Phi) hYreg 1 (fun _ ht => ht)
+  have hinterval : Icc a c ⊆ Dτ.regular := fun _ ht => ha.trans_le ht.1
+  have hΩtV : closure Ω ⊆ chartTargetEuclid (I := I) x := by
+    intro v hv
+    exact ⟨(toEuclidean (E := E)).symm v, hΩt ⟨v, hv, rfl⟩,
+      (toEuclidean (E := E)).apply_symm_apply v⟩
+  obtain ⟨V, K, hV, hK, hspatial, hweak⟩ :=
+    exists_lp_weak_equation_exp_gaussian_of_chartResidual_eq_zero Dτ
+      (fun t => co.gInf (1 - t)) hg x (zero_lt_one.trans ha) hinterval
+      hΩ hΩc hΩtV f (Module.finrank ℝ E) hf hresidual
+  refine ⟨V, K, hV, hK, ?_, hspatial, hweak⟩
+  intro i
+  exact (hK i).trans
+    (spatial_fderiv_exp_gaussian_normalization_ae_of_locallyLipschitzOn
+      (zero_lt_one.trans ha) hΩ hΩc hf (Module.finrank ℝ E) i)
+
+end HalfLineMetricConvergenceData
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
+
+end
+
+section
+
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
+
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -21,6 +177,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 local notation "Z" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
+omit [T2Space M] in
 private theorem pullback_metric_weak_equation_of_ae_chart_representatives
     (g : ℝ → SmoothRiemannianMetric I M) (α : M)
     {Ω : Set Z} (hΩ : IsOpen Ω)
@@ -61,14 +218,14 @@ private theorem pullback_metric_weak_equation_of_ae_chart_representatives
   have hdensity : ∀ᵐ q ∂ν, densityOnEuclid (g q.1) α q.2 =
       Real.sqrt (Q q).det := by
     filter_upwards [hmem] with q hq
-    exact densityOnEuclid_eq_sqrt_det_pullbackMetricCoefficients
+    exact MetricExtension.densityOnEuclid_eq_sqrt_det_pullbackMetricCoefficients
       (g q.1) α (hinterior hq.2)
   have hcoefficient : ∀ᵐ q ∂ν, ∀ i j,
       weightedInvGramOnEuclid (g q.1) α i j q.2 =
         Real.sqrt (Q q).det * (Q q)⁻¹ i j := by
     filter_upwards [hmem] with q hq
     intro i j
-    exact weightedInvGramOnEuclid_eq_sqrt_det_mul_inv_pullbackMetricCoefficients
+    exact MetricExtension.weightedInvGramOnEuclid_eq_sqrt_det_mul_inv_pullbackMetricCoefficients
       (g q.1) α (hinterior hq.2) i j
   have hleft :
       (∫ q, densityOnEuclid (g q.1) α q.2 * V q * fderiv ℝ φ q (1, 0) ∂ν) =
@@ -102,9 +259,9 @@ private theorem pullback_metric_weak_equation_of_ae_chart_representatives
       intro j _
       exact hright j
 
-end DifferentialGeometry.Analysis.Parabolic
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.Analysis.Sobolev.Chart
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 variable {P E F H M : Type*}
   [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -177,7 +334,7 @@ private theorem contMDiffAt_of_contDiffAt_toEuclidean_product_chart_of_mem_sourc
   contMDiffAt_of_contDiffAt_productChartPushedRaw_of_mem_source (I := I) hx t
     (toEuclidean (E := E)) hf
 
-end DifferentialGeometry.Analysis.Sobolev.Chart
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 section
 
@@ -238,7 +395,7 @@ private theorem exists_compact_euclidean_chart_ball (x : M) :
 
 end
 
-namespace DifferentialGeometry.Analysis.Sobolev.Chart
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M]
@@ -256,55 +413,32 @@ private theorem contMDiffAt_of_contDiffOn_compact_chart
           f (q.1, (extChartAt I x).symm ((toEuclidean (E := E)).symm q.2)))
         (Ioo a c ×ˢ Ω)) :
     ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ f (t, x) := by
-  obtain ⟨r, _, hΩ, hyΩ, hΩc, hΩt, hJ, _, _, _, _⟩ :=
-    exists_compact_euclidean_chart_ball (I := I) x
-  let y := toEuclidean (E := E) (extChartAt I x x)
-  let Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) := Metric.ball y r
-  let J := (extChartAt I x).symm '' ((toEuclidean (E := E)).symm '' closure Ω)
-  have hΩJ : MapsTo (extChartAt I x).symm
-      ((toEuclidean (E := E)).symm '' closure Ω) J :=
-    fun z hz => ⟨z, hz, rfl⟩
-  have hs : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun q : ℝ × EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-        f (q.1, (extChartAt I x).symm ((toEuclidean (E := E)).symm q.2)))
-      (Ioo a c ×ˢ Ω) :=
-    hlocal Ω hΩ hΩc hΩt J hJ hΩJ
-  have hsAt : ContDiffAt ℝ (⊤ : ℕ∞)
-      (fun q : ℝ × EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-        f (q.1, (extChartAt I x).symm ((toEuclidean (E := E)).symm q.2))) (t, y) :=
-    hs.contDiffAt ((isOpen_Ioo.prod hΩ).mem_nhds ⟨ht, hyΩ⟩)
-  exact contMDiffAt_of_contDiffAt_toEuclidean_product_chart_of_mem_source
-    (I := I) (n := ∞) (f := f) (mem_extChartAt_source x) t hsAt
+  exact DifferentialGeometry.Analysis.contMDiffAt_of_contDiffOn_compact_product_chart
+    (I := I) (f := f) (t := t) (x := x) (s := Ioo a c) isOpen_Ioo ht
+    (fun Ω hΩ hΩc hΩt =>
+      hlocal Ω hΩ hΩc hΩt
+        ((extChartAt I x).symm '' ((toEuclidean (E := E)).symm '' closure Ω))
+        ((hΩc.image (toEuclidean (E := E)).symm.continuous).image_of_continuousOn
+          ((continuousOn_extChartAt_symm x).mono hΩt))
+        (fun z hz => ⟨z, hz, rfl⟩))
 
-end DifferentialGeometry.Analysis.Sobolev.Chart
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
-private theorem locallyLipschitzOn_comp_lipschitzWith
-    {X Y Z : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y] [PseudoEMetricSpace Z]
-    {S : Set X} {T : Set Y} {f : Y → Z} {g : X → Y} {C : NNReal}
-    (hf : LocallyLipschitzOn T f) (hg : LipschitzWith C g) (hmap : Set.MapsTo g S T) :
-    LocallyLipschitzOn S (f ∘ g) := by
-  apply locallyLipschitzOn_iff_restrict.mpr
-  exact hf.restrict.comp (hg.lipschitzOnWith.mapsToRestrict hmap).locallyLipschitz
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.CheegerGromovCompactness
-
-open Bundle Filter _root_.Manifold MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open _root_.Bundle Filter _root_.Manifold MeasureTheory Set
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
   (spatial_fderiv_exp_gaussian_normalization_ae_of_locallyLipschitzOn)
-open DifferentialGeometry.Analysis.Parabolic
-  (exists_lp_weak_equation_exp_gaussian_of_chartResidual_eq_zero
-    contDiffOn_of_locallyLipschitzOn_inverse_chart_metric_weak_equation
-    pullback_metric_weak_equation_of_ae_chart_representatives)
-open DifferentialGeometry.Analysis.Sobolev.Chart
+open DifferentialGeometry.Analysis.Parabolic (exists_lp_weak_equation_exp_gaussian_of_chartResidual_eq_zero contDiffOn_of_locallyLipschitzOn_inverse_chart_metric_weak_equation)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions (pullback_metric_weak_equation_of_ae_chart_representatives)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
   (contMDiffAt_of_contDiffOn_compact_chart)
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -312,24 +446,24 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance instTopologicalSpacePoleEndpointDensityRegularity : TopologicalSpace F.M := F.topology
+local instance instChartedSpacePoleEndpointDensityRegularity : ChartedSpace H F.M := F.charted
+local instance instIsManifoldPoleEndpointDensityRegularity : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpacePoleEndpointDensityRegularity : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
@@ -339,15 +473,12 @@ namespace HalfLineMetricConvergenceData
 
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ E)) → ℝ)
-
-theorem contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_zero
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_zero
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {A a c : ℝ} (ha : 1 < a)
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -377,7 +508,7 @@ theorem contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_
     ContDiffOn ℝ (⊤ : ℕ∞) uV (Ioo a c ×ˢ Ω) := by
   intro f u uV hresidual
   obtain ⟨V, K, hV, hK, _, _, hweak⟩ :=
-    exists_lp_weak_equation_poleEndpoint_redDensity_limit_of_chartResidual_eq_zero
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.exists_lp_weak_equation_poleEndpoint_redDensity_limit_of_chartResidual_eq_zero (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
       rho hrho ell hconv x hΩ hΩc hΩt hΩJ hresidual
   have hΩtV : closure Ω ⊆ chartTargetEuclid (I := I) x := by
@@ -387,7 +518,7 @@ theorem contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_
   have hweakActual :=
     pullback_metric_weak_equation_of_ae_chart_representatives
       (fun t => co.gInf (1 - t)) x hΩ hΩtV a c uV V K hV hK hweak
-  have hchart := locallyLipschitzOn_poleEndpoint_redDensity_limit_time_chart
+  have hchart := Compactness.Fields.Open.HalfLineMetricConvergenceData.locallyLipschitzOn_poleEndpoint_redDensity_limit_time_chart (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha.le hbase
       rho hrho ell hconv x hΩt hΩJ
   let T : ℝ × EuStd → ℝ × E := fun v => (v.1, (toEuclidean (E := E)).symm v.2)
@@ -400,35 +531,36 @@ theorem contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_
       (Icc a c ×ˢ ((toEuclidean (E := E)).symm '' closure Ω)) :=
     fun v hv => ⟨hv.1, ⟨v.2, hv.2, rfl⟩⟩
   have huClosure : LocallyLipschitzOn (Icc a c ×ˢ closure Ω) uV := by
-    simpa only [Function.comp_def, T, f, u, uV] using
-      locallyLipschitzOn_comp_lipschitzWith hchart hT hmaps
+    change LocallyLipschitzOn (Icc a c ×ˢ closure Ω) (u ∘ T)
+    exact LocallyLipschitzOn.comp (f := u) (g := T) hchart
+      (hT.locallyLipschitz.locallyLipschitzOn (s := Icc a c ×ˢ closure Ω)) hmaps
   have hu : LocallyLipschitzOn (Icc a c ×ˢ Ω) uV :=
-    huClosure.mono (prod_mono Subset.rfl subset_closure)
-  let Dτ := RealTimeInterval.openInfinite 1 a ha
+    huClosure.mono (_root_.Set.prod_mono Subset.rfl subset_closure)
+  let Dτ := Analysis.TimeInterval.RealTimeInterval.openInfinite 1 a ha
   have hYreg : Iio 0 ⊆ (Y).D.regular := by
-    change Iio 0 ⊆ ancientTimeInterval.regular
-    rw [ancientTimeInterval_regular]
-  have hg : MetricFamilySmoothOn (I := I) Dτ (fun t => co.gInf (1 - t)) :=
-    co.metric_smooth_time_sub (Φ := Phi) hYreg 1 (fun _ ht => ht)
+    change Iio 0 ⊆ Neck.ancientTimeInterval.regular
+    rw [Neck.ancientTimeInterval_regular]
+  have hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) Dτ (fun t => co.gInf (1 - t)) :=
+    co.metric_smooth_time_sub (htgt := htgt) (Φ := Phi) hYreg 1 (fun _ ht => ht)
   have hinterval : Icc a c ⊆ Dτ.regular := fun _ ht => ha.trans_le ht.1
   have hΩtarget : ∀ y ∈ Ω,
       (toEuclidean (E := E)).symm y ∈ (extChartAt I x).target :=
     fun y hy => hΩt ⟨y, subset_closure hy, rfl⟩
   have hdim0 : Module.finrank ℝ E ≠ 0 := by
     obtain ⟨t, ht, y, hy⟩ := (hancient 0).notFlat
-    exact DifferentialGeometry.Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (((U).term 0).S.base.metric t) y (by norm_num : 0 < 4)
-      (((U).term 0).S.base.rm04 t y) hy
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
+      (((U).term 0).S.metric t) y (by norm_num : 0 < 4)
+      (((U).term 0).S.rm04 t y) hy
   have hdim : Module.finrank ℝ E = (Module.finrank ℝ E - 1) + 1 := by omega
   exact contDiffOn_of_locallyLipschitzOn_inverse_chart_metric_weak_equation
       hdim Dτ (fun t => co.gInf (1 - t)) hg x Ω hΩ hΩtarget hinterval uV hu hweakActual
 
-private theorem contMDiffOn_poleEndpoint_redDensity_limit_of_tendsto_at_chartResidual_eq_zero
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.contMDiffOn_poleEndpoint_redDensity_limit_of_tendsto_at_chartResidual_eq_zero
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -478,17 +610,17 @@ private theorem contMDiffOn_poleEndpoint_redDensity_limit_of_tendsto_at_chartRes
       Tendsto (fun k => redLength ((U).term (phi (co.φ (rho k)))).S 0 p
         (Phi.map (co.φ (rho k)) x) t) atTop (𝓝 (ell (x, t))) :=
     fun x _ t ht => hconv x t (ha.le.trans ht.1)
-  exact contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_zero
+  exact Compactness.Fields.Open.HalfLineMetricConvergenceData.contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_zero (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
     rho hrho ell hconvLocal z.2 hΩ hΩc hΩt hΩJ
     (hchartResidual z.2 Ω hΩ hΩc hΩt a c ha (ht.1.trans ht.2))
 
-theorem contMDiffOn_poleEndpoint_redDensity_limit_of_chartResidual_eq_zero
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.contMDiffOn_poleEndpoint_redDensity_limit_of_chartResidual_eq_zero
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {A : ℝ}
     (hbase : ∀ᶠ k in atTop, redLength ((U).term (phi (co.φ k))).S 0 p
@@ -530,12 +662,14 @@ theorem contMDiffOn_poleEndpoint_redDensity_limit_of_chartResidual_eq_zero
       (mem_univ (y, (⟨t, ht⟩ : Ici (1 : ℝ))))
     rw [hagree y t ht]
     exact hpt
-  exact contMDiffOn_poleEndpoint_redDensity_limit_of_tendsto_at_chartResidual_eq_zero
+  exact Compactness.Fields.Open.HalfLineMetricConvergenceData.contMDiffOn_poleEndpoint_redDensity_limit_of_tendsto_at_chartResidual_eq_zero (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hbase
     rho hrho.tendsto_atTop ell hconvPointwise hchartResidual
 
 end HalfLineMetricConvergenceData
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
+
+end
 
 end

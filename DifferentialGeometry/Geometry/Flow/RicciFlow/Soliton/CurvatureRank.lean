@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankScaling
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
+
+public section
 
 noncomputable section
 
@@ -16,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
@@ -33,27 +36,27 @@ theorem canonicalMetric_metricCurvatureOperatorRankAt
       metricCurvatureOperatorRankAt g
         (canonicalFlowDiffeomorph g f sigma hcomplete hsol
           (canonicalFlowParameter sigma t) x) hdim := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Φ := canonicalFlowDiffeomorph g f sigma hcomplete hsol
     (canonicalFlowParameter sigma t)
   have hdim' (y : M) : Module.finrank ℝ (TangentSpace I y) = 3 := by
     rw [show Module.finrank ℝ (TangentSpace I y) = Module.finrank ℝ E from rfl]
     exact hdim
-  rw [canonicalMetric, ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-    Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+  rw [canonicalMetric, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
     metricCurvatureOperatorRankAt_localPull _ _ _ _ (hdim' x) (hdim' (Φ x)),
     metricCurvatureOperatorRankAt_scaleMetric _ _ _ _ (hdim' (Φ x))]
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton
 
 namespace DifferentialGeometry.Geometry
 
 open Curvature Curvature.DimensionThree
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
   (IsSolutionOn curvatureOperator_nonnegative_of_complete_ancient
     curvatureOperatorImageAt_finrank_eq_at_later_time
     curvatureOperatorImageAt_finrank_trichotomy_at_later_time)
-open DifferentialGeometry.PDE.RicciFlow.Soliton
+open DifferentialGeometry.RicciFlow.Soliton
   (canonicalTimeDomain canonicalSolutionOn canonicalSolutionOn_metric_zero
     canonicalSolutionOn_isSolutionOn canonicalSolutionOn_complete)
 
@@ -75,22 +78,22 @@ theorem gradientRicciSoliton_curvatureOperatorImageAt_finrank_eq
       rw [div_eq_mul_inv]
     rw [hdiv]
     exact (div_lt_iff₀ hden).2 (by linarith)
-  let D := RealTimeInterval.infiniteOpen b 0 hb
+  let D := Analysis.TimeInterval.RealTimeInterval.infiniteOpen b 0 hb
   have hD : D.carrier ⊆ canonicalTimeDomain σ := by
     intro t ht
     change 0 < 1 - σ * t
     have ht' : t < b := ht
     have hmul : σ * t ≤ σ * b := mul_le_mul_of_nonneg_left ht'.le hσ
     linarith
-  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol D
-  have hS : IsSolutionOn S := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
+  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol
+  have hS : IsSolutionOn S _ := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
   have hreg : Icc (-1 : ℝ) 0 ⊆ D.regular := by
     intro t ht
     change t < b
     exact ht.2.trans_lt hb
   have hR : ∀ r ∈ Icc (-1 : ℝ) 0, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
     intro r hr x
@@ -101,8 +104,8 @@ theorem gradientRicciSoliton_curvatureOperatorImageAt_finrank_eq
         (ht.trans_lt (hr.2.trans_lt hb))) hdim x
   have heq := curvatureOperatorImageAt_finrank_eq_at_later_time S hS hdim
     (show (-1 : ℝ) < 0 by norm_num) hreg hR x y
-  have hzero : S.family.metric 0 = g := by
-    exact canonicalSolutionOn_metric_zero g f σ hcomplete hsol D
+  have hzero : S.metric 0 = g := by
+    exact canonicalSolutionOn_metric_zero g f σ hcomplete hsol
   rw [hzero] at heq
   exact heq
 
@@ -133,22 +136,22 @@ theorem gradientRicciSoliton_curvatureOperatorImageAt_finrank_trichotomy
       rw [div_eq_mul_inv]
     rw [hdiv]
     exact (div_lt_iff₀ hden).2 (by linarith)
-  let D := RealTimeInterval.infiniteOpen b 0 hb
+  let D := Analysis.TimeInterval.RealTimeInterval.infiniteOpen b 0 hb
   have hD : D.carrier ⊆ canonicalTimeDomain σ := by
     intro t ht
     change 0 < 1 - σ * t
     have ht' : t < b := ht
     have hmul : σ * t ≤ σ * b := mul_le_mul_of_nonneg_left ht'.le hσ
     linarith
-  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol D
-  have hS : IsSolutionOn S := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
+  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol
+  have hS : IsSolutionOn S _ := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
   have hreg : Icc (-1 : ℝ) 0 ⊆ D.regular := by
     intro t ht
     change t < b
     exact ht.2.trans_lt hb
   have hR : ∀ r ∈ Icc (-1 : ℝ) 0, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
     intro r hr x
@@ -159,11 +162,10 @@ theorem gradientRicciSoliton_curvatureOperatorImageAt_finrank_trichotomy
         (ht.trans_lt (hr.2.trans_lt hb))) hdim x
   have heq := curvatureOperatorImageAt_finrank_trichotomy_at_later_time S hS hdim
     (show (-1 : ℝ) < 0 by norm_num) hreg hR x
-  have hzero : S.family.metric 0 = g := by
-    exact canonicalSolutionOn_metric_zero g f σ hcomplete hsol D
+  have hzero : S.metric 0 = g := by
+    exact canonicalSolutionOn_metric_zero g f σ hcomplete hsol
   rw [hzero] at heq
   exact heq
-
 
 theorem gradientRicciSoliton_metricCurvatureOperatorRankAt_trichotomy
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) {σ : ℝ} (hσ : 0 ≤ σ)
@@ -176,10 +178,9 @@ theorem gradientRicciSoliton_metricCurvatureOperatorRankAt_trichotomy
   rw [metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank g x hdim]
   exact gradientRicciSoliton_curvatureOperatorImageAt_finrank_trichotomy g f hσ hcomplete hsol hdim x
 
-
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
@@ -210,4 +211,4 @@ theorem canonicalMetric_curvatureOperatorImageAt_finrank_eq_one_of_rank_one
   exact canonicalMetric_metricCurvatureOperatorRankAt_eq_one_of_rank_one
     g f hσ hcomplete hsol hdim hrank ht x
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

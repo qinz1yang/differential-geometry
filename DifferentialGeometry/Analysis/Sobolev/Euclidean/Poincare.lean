@@ -1,9 +1,12 @@
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
-import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
-import DifferentialGeometry.Analysis.Integration.LpNorm
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximationCore.Rescaling
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+module
+
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+public import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
+
+public section
 
 noncomputable section
 
@@ -170,7 +173,7 @@ theorem integral_sub_average_sq_le_radius_sq_mul_weakGrad
     simp_rw [norm_smul, Real.norm_of_nonneg hR.le, mul_pow]
     rw [integral_const_mul, integral_rescale_ball (x₀ := c) hR (fun x => ‖hu.weakGrad x‖ ^ 2)]
   rw [hgrad] at hp
-  have hpos : 0 < (R ^ d)⁻¹ := inv_pos.mpr (pow_pos hR d)
+  have : 0 < (R ^ d)⁻¹ := inv_pos.mpr (pow_pos hR d)
   nlinarith
 
 theorem integral_norm_sub_average_sq_le_radius_sq_mul_weakGrad

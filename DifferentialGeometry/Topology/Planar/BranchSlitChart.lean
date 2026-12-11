@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.Linarith
+
+public section
 
 noncomputable section
 set_option autoImplicit false
@@ -10,8 +14,6 @@ open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Planar
 
-/-- The punctured chart for the already selected radial straightening of an
-original branch coordinate. Both total maps and both domains remain literal. -/
 theorem exists_branch_slit_chart
     (e S : OpenPartialHomeomorph ℂ ℂ) {a : ℂ} {R : ℝ}
     (hea : e a = 0)

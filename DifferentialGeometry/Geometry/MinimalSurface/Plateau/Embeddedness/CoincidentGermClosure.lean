@@ -1,21 +1,24 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularCollisionNodalArcs
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
-import DifferentialGeometry.Topology.Maps.CollisionPairs
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularCollisionNodalArcs
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
+public import DifferentialGeometry.Topology.Maps.CollisionPairs
+public import DifferentialGeometry.Analysis.Calculus.Inverse.GermClosure
+public import DifferentialGeometry.Analysis.Elliptic.Planar.ZeroGerm
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
-namespace CuspIncompressibility.ConsumerAudit
+namespace CuspIncompressibility
 
--- Internal receiving mechanics for the actual collision closure theorem below.
--- These do not constitute a separate public supplier packet.
 private theorem range_fderiv_le_of_coincident_germ_limit
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {X : ℂ → E} {s : Set ℂ} (hs : IsOpen s) (hX : ContDiffOn ℝ ∞ X s)
@@ -25,44 +28,7 @@ private theorem range_fderiv_le_of_coincident_germ_limit
     (hgerm : ∀ᶠ n in atTop, Filter.map X (𝓝 (α n)) = Filter.map X (𝓝 (β n))) :
     LinearMap.range (fderiv ℝ X a).toLinearMap ≤
       LinearMap.range (fderiv ℝ X b).toLinearMap := by
-  obtain ⟨r, U, V, hU, hUb, hV, hbV, _hVs, hr, hleft, hrb⟩ :=
-    Analysis.exists_smooth_local_leftInverse hs hX hb hDb
-  have hra : r (X a) = b := by rw [hvalue]; exact hrb
-  have hXa : ContDiffAt ℝ ∞ X a := hX.contDiffAt (hs.mem_nhds ha)
-  have hXb : ContDiffAt ℝ ∞ X b := hX.contDiffAt (hs.mem_nhds hb)
-  have hraSmooth : ContDiffAt ℝ ∞ r (X a) := by
-    rw [hvalue]
-    exact hr.contDiffAt (hU.mem_nhds hUb)
-  have hXr : ContDiffAt ℝ ∞ X (r (X a)) := by rwa [hra]
-  let G : ℂ → E := X ∘ r ∘ X
-  have hG : ContDiffAt ℝ ∞ G a := hXr.comp a (hraSmooth.comp a hXa)
-  have hevent : ∀ᶠ n in atTop, fderiv ℝ G (α n) = fderiv ℝ X (α n) := by
-    filter_upwards [hβ.eventually (hV.mem_nhds hbV), hgerm] with n hn hgn
-    have hfix : {y : E | X (r y) = y} ∈ Filter.map X (𝓝 (β n)) := by
-      apply Filter.mem_map.mpr
-      apply Filter.mem_of_superset (hV.mem_nhds hn)
-      intro z hz
-      change X (r (X z)) = X z
-      rw [hleft z hz]
-    rw [← hgn] at hfix
-    have heq : G =ᶠ[𝓝 (α n)] X := Filter.mem_map.mp hfix
-    exact heq.fderiv_eq
-  have hDGa : ContinuousAt (fderiv ℝ G) a :=
-    (hG.fderiv_right (m := 0) (by simp)).continuousAt
-  have hDXa : ContinuousAt (fderiv ℝ X) a :=
-    (hXa.fderiv_right (m := 0) (by simp)).continuousAt
-  have hD : fderiv ℝ G a = fderiv ℝ X a :=
-    tendsto_nhds_unique (hDGa.tendsto.comp hα)
-      ((hDXa.tendsto.comp hα).congr' (Filter.EventuallyEq.symm hevent))
-  have hchain := (hXr.differentiableAt (by simp)).hasFDerivAt.comp a
-    ((hraSmooth.differentiableAt (by simp)).hasFDerivAt.comp a
-      (hXa.differentiableAt (by simp)).hasFDerivAt)
-  have hfactor : fderiv ℝ X a = (fderiv ℝ X b).comp
-      ((fderiv ℝ r (X a)).comp (fderiv ℝ X a)) := by
-    exact hD.symm.trans (by simpa only [G, hra] using hchain.fderiv)
-  rintro v ⟨z, rfl⟩
-  refine ⟨fderiv ℝ r (X a) (fderiv ℝ X a z), ?_⟩
-  exact (congrArg (fun L : ℂ →L[ℝ] E => L z) hfactor).symm
+  exact DifferentialGeometry.Analysis.range_fderiv_le_of_coincident_germ_limit hs hX ha hb hvalue hDb hα hβ hgerm
 
 private theorem fixed_graphs_eventuallyEq_of_coincident_germs
     {E : Type*} {X : ℂ → E} (P : E → ℂ)
@@ -102,15 +68,7 @@ private theorem zero_germ_of_closure_interior_zero_of_nodal_alternative
         z ≠ 0 → fderiv ℝ v z ≠ 0)
     (hcl : (0 : ℂ) ∈ closure (interior (v ⁻¹' ({0} : Set ℝ)))) :
     ∀ᶠ z in 𝓝 (0 : ℂ), v z = 0 := by
-  rcases halt with hzero | ⟨ρ, hρ, hregular⟩
-  · exact hzero
-  · obtain ⟨z, hz, hdist⟩ := Metric.mem_closure_iff.mp hcl ρ hρ
-    have hzero : v =ᶠ[𝓝 z] fun _ => (0 : ℝ) := mem_interior_iff_mem_nhds.mp hz
-    by_cases hz0 : z = 0
-    · exact hz0 ▸ hzero
-    · have hdz : fderiv ℝ v z = 0 := by
-        simpa only [fderiv_const_apply] using hzero.fderiv_eq (𝕜 := ℝ)
-      exact (hregular z (Metric.mem_ball.mpr (by simpa only [dist_comm] using hdist)) hz0 hdz).elim
+  exact DifferentialGeometry.Analysis.zero_germ_of_closure_interior_zero_set halt hcl
 
 private theorem fixed_isothermal_zero_germ_of_coincident_pair_limit
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -133,7 +91,7 @@ private theorem fixed_isothermal_zero_germ_of_coincident_pair_limit
     (P.continuous.continuousAt.comp hXa).tendsto.comp hα
   have htheta : Tendsto (fun n => e (P (X (α n)))) atTop (𝓝 (0 : ℂ)) := by
     simpa only [he0, Function.comp_def] using (e.continuousAt he).tendsto.comp hF
-  apply zero_germ_of_closure_interior_zero_of_nodal_alternative halt
+  apply DifferentialGeometry.Analysis.zero_germ_of_closure_interior_zero_set halt
   apply mem_closure_of_tendsto htheta
   filter_upwards [hα.eventually (e₁.open_source.mem_nhds ha),
     hβ.eventually (e₂.open_source.mem_nhds hb),
@@ -148,11 +106,6 @@ private theorem fixed_isothermal_zero_germ_of_coincident_pair_limit
     rw [e.symm_map_nhds_eq hnE]
   exact mem_interior_iff_mem_nhds.mpr (hi.eventually hw)
 
-/-- Coincident image germs of the actual disk persist at a distinct regular
-interior collision limit. Limit nontransversality is derived from a smooth
-local left inverse; the single nodal supplier application then retains its
-fixed original graph and isothermal witnesses. This is a local closure result,
-not exclusion of all collisions or global embeddedness. -/
 theorem morrey_image_germs_eq_of_regular_interior_collision_limit
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
@@ -251,29 +204,41 @@ theorem morrey_image_germs_eq_of_regular_interior_collision_limit
   let Q := chartGramBilin g p p
   let proj := chartLeadingPlaneProjection g p p ξ
   let F : ℂ → ℂ := fun z => proj (X z)
-  let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+  let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
     (fun i => (2 : ℝ) * (w * ξ i).re)
   with_reducible
-    obtain ⟨N, e₁, e₂, O, _hNN, _hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-      _hdisj, he₁, he₂, _hOo, _haO, _hOsub, _hw0, _hDw0, _hrecon,
-      A, beta, c, e, lam, _hpdeOriginal, hep, _heO, he0, _he, _hei,
-      _hlam, _hlampos, _hv0, _hDv0, _hv, _hB, _hq, _hpde, hmap, _hzeros,
-      _hZ0, _hZ, _hlinear, _hconjugate, _hsystem, _hzero,
-      T, Cbound, _hTo, _h0T, _hTe, _hCbound, _hbound, R, _hR, _hRT, _hk,
-      K, _hKmeas, _hKeq, _hKbound, _hKzero, P, _hnear, _hunit,
-      _hH0, _hrep, _hPunit, _hweak, _hcontinuous, _hintegral, _hanalytic, halt⟩ :=
+    obtain ⟨N, e₁, e₂, O, hN⟩ :=
       morrey_regular_collision_zero_germ_or_smooth_nodal_arcs hu hd3 ha hb hab hvalue hDa hDb hnot
+  have hsplit : ∀ z : E, z = lift (proj z) + (Q N z) • N := hN.2.2.1
+  have hae₁ : a ∈ e₁.source := hN.2.2.2.1
+  have hbe₂ : b ∈ e₂.source := hN.2.2.2.2.1
+  have he₁s : e₁.source ⊆ s := hN.2.2.2.2.2.1
+  have he₂s : e₂.source ⊆ s := hN.2.2.2.2.2.2.1
+  have he₁ : (e₁ : ℂ → ℂ) = F := hN.2.2.2.2.2.2.2.2.1
+  have he₂ : (e₂ : ℂ → ℂ) = F := hN.2.2.2.2.2.2.2.2.2.1
+  with_reducible
+    obtain ⟨A, beta, c, e, lam, hE⟩ := hN.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hep : F a ∈ e.source := hE.2.1
+  have he0 : e (F a) = 0 := hE.2.2.2.1
+  with_reducible
+    obtain ⟨T, Cbound, hT⟩ := hE.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  obtain ⟨R, hR⟩ := hT.2.2.2.2.2
+  obtain ⟨K, hK⟩ := hR.2.2.2
+  obtain ⟨P, hP⟩ := hK.2.2.2.2
   change (e₁ : ℂ → ℂ) = F at he₁
   change (e₂ : ℂ → ℂ) = F at he₂
   let height : E → ℝ := fun v => Q N (v - X a)
   let w : ℂ → ℝ := fun y => height (X (e₁.symm y)) - height (X (e₂.symm y))
   let v : ℂ → ℝ := w ∘ e.symm
+  have hmap : ∀ y ∈ e.source, v (e y) = w y := hE.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have halt' : (∀ᶠ z in 𝓝 (0 : ℂ), v z = 0) ∨
       ∃ ρ : ℝ, 0 < ρ ∧ ∀ z ∈ Metric.ball (0 : ℂ) ρ,
         z ≠ 0 → fderiv ℝ v z ≠ 0 := by
+    have halt := hP.2.2.2.2.2.2.2.2.2
     rcases halt with hz | ⟨ρ, hρ, _hsub, hreg, _harcs⟩
     · exact Or.inl hz
     · exact Or.inr ⟨ρ, hρ, hreg⟩
+  clear hN hE hT hR hK hP O A beta c lam T Cbound R K P
   have hvzero : ∀ᶠ z in 𝓝 (0 : ℂ), v z = 0 :=
     fixed_isothermal_zero_germ_of_coincident_pair_limit proj height e₁ e₂ e
       he₁ he₂ hae₁ hbe₂ hep he0 (hX.continuousOn.continuousAt (hs.mem_nhds has))
@@ -323,15 +288,11 @@ theorem morrey_image_germs_eq_of_regular_interior_collision_limit
   rw [← hmap₁, ← hmap₂, Filter.map_map, Filter.map_map]
   exact Filter.map_congr hgraphs
 
-end CuspIncompressibility.ConsumerAudit
+end CuspIncompressibility
 
-namespace IMS03Embeddedness
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness
 
-/-- Relative closedness of the actual coincident-germ relation inside the
-ordered collision space. Full rank belongs to this global receiving layer;
-the analytic limit argument does not assume all collisions nontransverse.
-Boundary singleton fibers are supplied by the original trace and extension. -/
-theorem actual_morrey_coincident_germ_pairs_isClosed
+theorem morrey_coincident_germ_pairs_isClosed
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -419,9 +380,9 @@ theorem actual_morrey_coincident_germ_pairs_isClosed
     simpa only [diskExtension_coe] using p.2.2
   have hne : (p.1.1 : ℂ) ≠ (p.1.2 : ℂ) := fun h => p.2.1 (Subtype.ext h)
   have hgerm :=
-    CuspIncompressibility.ConsumerAudit.morrey_image_germs_eq_of_regular_interior_collision_limit
+    CuspIncompressibility.morrey_image_germs_eq_of_regular_interior_collision_limit
       hq hd3 ha hb hne hvalue
       (hrankInterior _ ha) (hrankInterior _ hb) hα hβ hgerms
   exact (hdisk _ ha).trans (hgerm.trans (hdisk _ hb).symm)
 
-end IMS03Embeddedness
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness

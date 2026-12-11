@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalEnergy
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MinimalDiskAreaDensityFrontier
+
+@[expose] public section
 
 noncomputable section
 
@@ -40,7 +43,7 @@ theorem diskMapCovariantPartial_const (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
     funext t
     exact diskMapPartial_const q (z + t • v) w
   rw [h]
-  exact DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong_zero
+  exact DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_zero
     (I := 𝓘(ℝ, E)) g (fun _ : ℝ => q) 0
 
 theorem diskMapTension_const (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : M) (z : ℂ) :
@@ -107,7 +110,7 @@ def SmoothDisksAreAreaDenseAt (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
 
 def SmoothDisksAreAreaDenseForWeakTracesAt (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : freeLoop M) : Prop :=
-  ∀ (σ : C(loopCircle, loopCircle)), IsWeaklyMonotoneOnce σ →
+  ∀ (σ : C(loopCircle, loopCircle)), DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ →
     ∀ v ∈ spanningDiskCompetitors g (γ.comp σ),
       ∃ vj : ℕ → C(closedDisk, M),
         (∀ j, DiskSmoothUpToBoundary (E := E) (vj j) ∧ diskTrace (vj j) = γ) ∧
@@ -229,5 +232,22 @@ theorem exists_isMorreyDisk_of_exists_conformalMinimizingDisk_of_areaDenseForWea
     ∃ u : C(closedDisk, M), IsMorreyDisk g γ u := by
   obtain ⟨u, σ, U, hconf⟩ := h
   exact ⟨u, isMorreyDisk_of_conformalMinimizingDisk_of_areaDenseForWeakTraces g hdensity hconf⟩
+
+
+omit [FiniteDimensional ℝ E] in
+theorem smoothDiskAreaDensity_of_subsingleton [Subsingleton M] [Nonempty M]
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M) :
+    SmoothDiskAreaDensity (E := E) g γ := by
+  intro v hv
+  let q : M := Classical.arbitrary M
+  have hvconst : v = ContinuousMap.const closedDisk q := by
+    ext z
+    exact Subsingleton.elim _ _
+  have htr : diskTrace (ContinuousMap.const closedDisk q) = γ := by
+    ext θ
+    exact Subsingleton.elim _ _
+  rw [hvconst]
+  exact diskAreaDensityAt_of_smoothDiskExtension g (smoothDiskExtension_const q) htr
+
 
 end DifferentialGeometry.Geometry

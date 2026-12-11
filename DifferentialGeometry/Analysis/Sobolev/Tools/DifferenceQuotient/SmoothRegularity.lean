@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+
+public section
 
 noncomputable section
 
@@ -47,13 +51,6 @@ theorem contDiff_diffQuot_of_contDiff
   exact h_div
 
 omit [NeZero d] in
-private lemma hasFDerivAt_translate (k : Fin d) (h : ℝ) (x : E) :
-    HasFDerivAt
-      (fun y : E => y + h • EuclideanSpace.single k 1)
-      (ContinuousLinearMap.id ℝ E) x := by
-  exact (hasFDerivAt_id x).add_const _
-
-omit [NeZero d] in
 theorem fderiv_diffQuot_apply_eq_diffQuot_partial
     {g : E → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g)
     (k j : Fin d) {h : ℝ} (hh : h ≠ 0) (x : E) :
@@ -69,7 +66,7 @@ theorem fderiv_diffQuot_apply_eq_diffQuot_partial
       HasFDerivAt
         (fun z : E => z + h • EuclideanSpace.single k 1)
         (ContinuousLinearMap.id ℝ E) y :=
-    fun y => hasFDerivAt_translate (d := d) k h y
+    fun y => (hasFDerivAt_id y).add_const (c := h • EuclideanSpace.single k 1)
   have h_comp_at : ∀ y : E,
       HasFDerivAt (fun z : E => g (z + h • EuclideanSpace.single k 1))
         (fderiv ℝ g (y + h • EuclideanSpace.single k 1)) y := by
@@ -135,8 +132,8 @@ theorem fderiv_diffQuot_apply_eq_diffQuot_partial
 
 omit [NeZero d] in
 theorem contDiff_translate (k : Fin d) (h : ℝ) {φ : E → ℝ}
-    (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) : ContDiff ℝ (⊤ : ℕ∞) (translate k h φ) := by
-  unfold translate
+    (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) : ContDiff ℝ (⊤ : ℕ∞) (Sobolev.translate k h φ) := by
+  unfold Sobolev.translate
   have htrans_smooth : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : E => y + h • EuclideanSpace.single k 1) :=
     contDiff_id.add contDiff_const
@@ -145,7 +142,7 @@ theorem contDiff_translate (k : Fin d) (h : ℝ) {φ : E → ℝ}
 omit [NeZero d] in
 theorem fderiv_translate_apply (k j : Fin d) (h : ℝ) {φ : E → ℝ}
     (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (x : E) :
-    (fderiv ℝ (translate k h φ) x) (EuclideanSpace.single j 1) =
+    (fderiv ℝ (Sobolev.translate k h φ) x) (EuclideanSpace.single j 1) =
       (fderiv ℝ φ (x + h • EuclideanSpace.single k 1))
         (EuclideanSpace.single j 1) := by
   have hφ_diff : Differentiable ℝ φ := hφ.differentiable (by simp)
@@ -169,7 +166,7 @@ theorem fderiv_translate_apply (k j : Fin d) (h : ℝ) {φ : E → ℝ}
       rfl
     rw [heq] at hcomp
     exact hcomp
-  have h_at : HasFDerivAt (translate k h φ)
+  have h_at : HasFDerivAt (Sobolev.translate k h φ)
       (fderiv ℝ φ (x + h • EuclideanSpace.single k 1)) x := h_comp_at
   rw [h_at.fderiv]
 

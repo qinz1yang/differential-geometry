@@ -1,23 +1,13 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesics
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegularity
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
+module
 
-/-!
-# `C²` convergence of metric coefficients gives `C¹` convergence of Christoffel fields (LFR09)
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegularity
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesics
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientPullback
 
-Adapter (1) of LFR09 (lane CM-L3): for chart metric coefficients `b i → b∞` in `C²` on the compact
-subsets of an open set `U` (all coercive on `U`), the Christoffel fields
-`x ↦ raisedKoszulOp (b x) (fderiv b x)` (the second component of the tree's `metricSpray b`)
-converge in `C¹` on compact subsets of `U`.
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-* `mapCPConvergenceOn_raisedKoszulOp_of_C2`: the adapter (composition of the `C¹` map
-  `(B, D) ↦ raisedKoszulOp B D`, on the open set of coercive `B`, with the `C¹`-convergent jets
-  `x ↦ (b x, Db x)`; tree `MapCPConvergenceOn.comp_finite`).
-* `exists_short_geodesics_of_metric_C2`: the LFR09 chart kernel in coefficient form — `C²`
-  metrics `b i → b∞` in `C²`: uniform short joining geodesics of the `b i` (no `C³` anywhere).
--/
+public section
 
 set_option autoImplicit false
 
@@ -28,14 +18,65 @@ open scoped Topology NNReal
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.MetricKoszul
+open DifferentialGeometry.Analysis.Calculus.MapConvergence DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ContinuousDualEquiv E]
 
 omit [FiniteDimensional ℝ E] [ContinuousDualEquiv E] in
-/-- Order-one convergence of the first jets `x ↦ (b x, Db x)` from order-two convergence. -/
-theorem mapCPConvergenceOn_jet_of_C2 {U : Set E} (hU : IsOpen U)
+private theorem mapCPConvergenceOn_one_prodMk
+    {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    {K : Set E} {f : ℕ → E → F} {fInf : E → F}
+    {g : ℕ → E → G} {gInf : E → G}
+    (hf : ∀ i, ∀ x ∈ K, DifferentiableAt ℝ (f i) x)
+    (hfInf : ∀ x ∈ K, DifferentiableAt ℝ fInf x)
+    (hg : ∀ i, ∀ x ∈ K, DifferentiableAt ℝ (g i) x)
+    (hgInf : ∀ x ∈ K, DifferentiableAt ℝ gInf x)
+    (hconvf : MapCPConvergenceOn K 1 f fInf)
+    (hconvg : MapCPConvergenceOn K 1 g gInf) :
+    MapCPConvergenceOn K 1 (fun i x => (f i x, g i x))
+      (fun x => (fInf x, gInf x)) := by
+  have h0 := forall_norm_sub_le_of_mapCPConvergenceOn_one hconvf hf hfInf
+  have h1 := forall_norm_sub_le_of_mapCPConvergenceOn_one hconvg hg hgInf
+  have hpair : ∀ {c : E → F} {d : E → G} {x : E},
+      DifferentiableAt ℝ c x → DifferentiableAt ℝ d x →
+      HasFDerivAt (fun y => (c y, d y))
+        ((fderiv ℝ c x).prod (fderiv ℝ d x)) x := fun hc hd =>
+    hc.hasFDerivAt.prodMk hd.hasFDerivAt
+  refine mapCPConvergenceOn_one_of_forall_norm_sub_le
+    (Eventually.of_forall fun i x hx =>
+      (hpair (hf i x hx) (hg i x hx)).differentiableAt)
+    (fun x hx => (hpair (hfInf x hx) (hgInf x hx)).differentiableAt) ?_ ?_
+  · intro ε hε
+    filter_upwards [h0 ε hε, h1 ε hε] with i hi0 hi1 x hx
+    rw [Prod.mk_sub_mk, Prod.norm_mk]
+    exact max_le (hi0 x hx).1 (hi1 x hx).1
+  · intro ε hε
+    filter_upwards [h0 ε hε, h1 ε hε] with i hi0 hi1 x hx
+    rw [(hpair (hf i x hx) (hg i x hx)).fderiv,
+      (hpair (hfInf x hx) (hgInf x hx)).fderiv]
+    refine ContinuousLinearMap.opNorm_le_bound _ hε.le fun v => ?_
+    have e1 := (fderiv ℝ (f i) x - fderiv ℝ fInf x).le_opNorm v
+    have e2 := (fderiv ℝ (g i) x - fderiv ℝ gInf x).le_opNorm v
+    rw [sub_apply] at e1 e2
+    rw [sub_apply, ContinuousLinearMap.prod_apply,
+      ContinuousLinearMap.prod_apply, Prod.mk_sub_mk, Prod.norm_mk]
+    exact max_le (e1.trans (mul_le_mul_of_nonneg_right (hi0 x hx).2 (norm_nonneg _)))
+      (e2.trans (mul_le_mul_of_nonneg_right (hi1 x hx).2 (norm_nonneg _)))
+
+private theorem mapCPConvergenceOn_const_family
+    {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (K : Set F) (p : ℕ) (f : F → G) :
+    MapCPConvergenceOn K p (fun (_ : ℕ) x => f x) f := by
+  intro ε hε
+  refine ⟨0, fun k _ r _ x _ => ?_⟩
+  simp only [mapDerivNorm, sub_self, iteratedFDeriv_fun_zero, Pi.zero_apply]
+  exact (le_of_eq ContinuousMultilinearMap.opNorm_zero).trans hε.le
+
+omit [FiniteDimensional ℝ E] [ContinuousDualEquiv E] in
+theorem mapCPConvergenceOn_jet_of_contDiffOn_two {U : Set E} (hU : IsOpen U)
     {b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {bInf : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hb : ∀ i, ContDiffOn ℝ 2 (b i) U) (hbInf : ContDiffOn ℝ 2 bInf U)
     {K : Set E} (hKU : K ⊆ U) (hconv : MapCPConvergenceOn K 2 b bInf) :
@@ -46,37 +87,12 @@ theorem mapCPConvergenceOn_jet_of_C2 {U : Set E} (hU : IsOpen U)
     ⟨(hc.contDiffAt (hU.mem_nhds (hKU hx))).differentiableAt (by norm_num),
       ((hc.fderiv_of_isOpen hU (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)).contDiffAt
         (hU.mem_nhds (hKU hx))).differentiableAt one_ne_zero⟩
-  have h0 := forall_norm_sub_le_of_mapCPConvergenceOn_one (hconv.mono_order (by norm_num))
+  exact mapCPConvergenceOn_one_prodMk
     (fun i x hx => (hd (hb i) x hx).1) (fun x hx => (hd hbInf x hx).1)
-  have h1 := forall_norm_sub_le_of_mapCPConvergenceOn_one
-    (finite_fderiv_convergence hU hKU 1 hb hbInf hconv)
     (fun i x hx => (hd (hb i) x hx).2) (fun x hx => (hd hbInf x hx).2)
-  have hpair : ∀ {c : E → E →L[ℝ] E →L[ℝ] ℝ}, ContDiffOn ℝ 2 c U → ∀ x ∈ K,
-      HasFDerivAt (fun y => (c y, fderiv ℝ c y))
-        ((fderiv ℝ c x).prod (fderiv ℝ (fderiv ℝ c) x)) x := fun hc x hx =>
-    (hd hc x hx).1.hasFDerivAt.prodMk (hd hc x hx).2.hasFDerivAt
-  refine mapCPConvergenceOn_one_of_forall_norm_sub_le
-    (Eventually.of_forall fun i x hx => (hpair (hb i) x hx).differentiableAt)
-    (fun x hx => (hpair hbInf x hx).differentiableAt) ?_ ?_
-  · intro ε hε
-    filter_upwards [h0 ε hε, h1 ε hε] with i hi0 hi1 x hx
-    rw [Prod.mk_sub_mk, Prod.norm_mk]
-    exact max_le (hi0 x hx).1 (hi1 x hx).1
-  · intro ε hε
-    filter_upwards [h0 ε hε, h1 ε hε] with i hi0 hi1 x hx
-    rw [(hpair (hb i) x hx).fderiv, (hpair hbInf x hx).fderiv]
-    refine ContinuousLinearMap.opNorm_le_bound _ hε.le fun v => ?_
-    have e1 := (fderiv ℝ (b i) x - fderiv ℝ bInf x).le_opNorm v
-    have e2 := (fderiv ℝ (fderiv ℝ (b i)) x - fderiv ℝ (fderiv ℝ bInf) x).le_opNorm v
-    rw [sub_apply] at e1 e2
-    rw [sub_apply, ContinuousLinearMap.prod_apply,
-      ContinuousLinearMap.prod_apply, Prod.mk_sub_mk, Prod.norm_mk]
-    exact max_le (e1.trans (mul_le_mul_of_nonneg_right (hi0 x hx).2 (norm_nonneg _)))
-      (e2.trans (mul_le_mul_of_nonneg_right (hi1 x hx).2 (norm_nonneg _)))
+    (hconv.mono_order (by norm_num)) (finite_fderiv_convergence hU hKU 1 hb hbInf hconv)
 
 omit [FiniteDimensional ℝ E] in
-/-- `raisedKoszulOp` along `C^n` families of coercive forms and `3`-tensors, over an arbitrary
-normed domain `F` (the tree's `raisedKoszulOp_contDiffOn` has domain `E` itself). -/
 theorem raisedKoszulOp_contDiffOn_of_domain [FiniteDimensional ℝ E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {n : WithTop ℕ∞} {U : Set F}
@@ -116,9 +132,7 @@ theorem raisedKoszulOp_contDiffOn_of_domain [FiniteDimensional ℝ E]
   change ContDiffOn ℝ n (fun x => post (Ring.inverse (gram (g x))) (riesz (D x))) U
   exact post.isBoundedBilinearMap.contDiff.comp₂_contDiffOn hinv hriesz
 
-/-- **Adapter (1) of LFR09.** `C²` convergence of coercive chart metric coefficients gives `C¹`
-convergence of their Christoffel fields on compact subsets. -/
-theorem mapCPConvergenceOn_raisedKoszulOp_of_C2 {U : Set E} (hU : IsOpen U)
+theorem mapCPConvergenceOn_raisedKoszulOp_of_contDiffOn_two {U : Set E} (hU : IsOpen U)
     {b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {bInf : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hb : ∀ i, ContDiffOn ℝ 2 (b i) U) (hbInf : ContDiffOn ℝ 2 bInf U)
     (hbco : ∀ i, ∀ x ∈ U, IsCoercive (b i x)) (hco : ∀ x ∈ U, IsCoercive (bInf x))
@@ -128,7 +142,7 @@ theorem mapCPConvergenceOn_raisedKoszulOp_of_C2 {U : Set E} (hU : IsOpen U)
   set V : Set ((E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)) :=
     {p | IsCoercive p.1} with hV_def
   have hV : IsOpen V := isOpen_iff_mem_nhds.mpr fun p hp =>
-    eventually_isCoercive_of_continuousAt continuous_fst.continuousAt hp
+    DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.eventually_isCoercive_of_continuousAt continuous_fst.continuousAt hp
   have hΦ : ContDiffOn ℝ ((1 : ℕ) : ℕ∞)
       (fun p : (E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) => raisedKoszulOp p.1 p.2) V :=
     raisedKoszulOp_contDiffOn_of_domain contDiffOn_fst contDiffOn_snd fun p hp => hp
@@ -140,24 +154,18 @@ theorem mapCPConvergenceOn_raisedKoszulOp_of_C2 {U : Set E} (hU : IsOpen U)
   have hconst : ∀ S, IsCompact S → S ⊆ V → MapCPConvergenceOn S 1
       (fun (_ : ℕ) (p : (E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)) =>
         raisedKoszulOp p.1 p.2)
-      (fun p => raisedKoszulOp p.1 p.2) := fun S _ _ ε hε =>
-    ⟨0, fun k _ r _ x _ => by
-      simp only [mapDerivNorm, sub_self, iteratedFDeriv_fun_zero, Pi.zero_apply]
-      exact (le_of_eq ContinuousMultilinearMap.opNorm_zero).trans hε.le⟩
+      (fun p => raisedKoszulOp p.1 p.2) := fun S _ _ =>
+    mapCPConvergenceOn_const_family S 1 (fun p => raisedKoszulOp p.1 p.2)
   have hmap : MapsTo (fun x => (bInf x, fderiv ℝ bInf x)) U V := fun x hx => hco x hx
   have hmapk : ∀ i, MapsTo (fun x => (b i x, fderiv ℝ (b i) x)) U V := fun i x hx => hbco i x hx
-  have hjetconv := mapCPConvergenceOn_jet_of_C2 hU hb hbInf hKU hconv
+  have hjetconv := mapCPConvergenceOn_jet_of_contDiffOn_two hU hb hbInf hKU hconv
   have hP : ProperSpace ((E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)) :=
     FiniteDimensional.proper ℝ _
   have h := MapCPConvergenceOn.comp_finite (p := 1) hU hV hK hKU hjetconv hconst
     (fun i => hjet (hb i)) (hjet hbInf) (fun _ => hΦ) hΦ hmap hmapk
   exact h
 
-/-- **LFR09, chart kernel in coefficient form.** Coercive `C²` chart metrics `b i → b∞` in `C²` on
-the compact subsets of `U`, `C ⊆ U` compact: there are `τ, L > 0` such that, for a tail of `i`, any
-`x ∈ C` and `y` with `‖y - x‖ ≤ τ` are joined by a `b i`-geodesic `γ : [0, 1] → U` (chart geodesic
-equation of `metricSpray (b i)`) with `‖γ'‖ ≤ L ‖y - x‖`. -/
-theorem exists_short_geodesics_of_metric_C2 {U : Set E} (hU : IsOpen U)
+theorem exists_short_geodesics_of_contDiff_two {U : Set E} (hU : IsOpen U)
     {b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {bInf : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hb : ∀ i, ContDiffOn ℝ 2 (b i) U) (hbInf : ContDiffOn ℝ 2 bInf U)
     (hbco : ∀ i, ∀ x ∈ U, IsCoercive (b i x)) (hco : ∀ x ∈ U, IsCoercive (bInf x))
@@ -173,7 +181,7 @@ theorem exists_short_geodesics_of_metric_C2 {U : Set E} (hU : IsOpen U)
     raisedKoszulOp_contDiffOn (hc.of_le (by norm_num))
       (hc.fderiv_of_isOpen hU (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)) hcco
   exact exists_short_geodesics_of_isCompact hU (fun i => hΓ (hb i) (hbco i)) (hΓ hbInf hco)
-    (fun K hK hKU => mapCPConvergenceOn_raisedKoszulOp_of_C2 hU hb hbInf hbco hco hK hKU
+    (fun K hK hKU => mapCPConvergenceOn_raisedKoszulOp_of_contDiffOn_two hU hb hbInf hbco hco hK hKU
       (hconv K hK hKU)) hC hCU
 
 end DifferentialGeometry.Analysis.ODE.GeodesicLimits

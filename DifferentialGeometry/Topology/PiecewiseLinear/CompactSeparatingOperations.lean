@@ -1,0 +1,94 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactInnermostReturn
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSeparatingReturn
+
+public section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+variable {C V : Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {K K' : Geometry.SimplicialComplex ℝ E3}
+  {src srcBd : CompactLabelOf K K' → Set E3}
+  {H : Finset E3 → Set E3}
+  {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+
+theorem exists_admissible_operation_of_separating_trace
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hinv : CompactFaceBallInvariants K K' h H
+      (compactVertexBallImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fbl fblBd)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (hJcomp : J ∈ compactTraceComponents
+      (compactVertexBallImage src f₁) fblBd s)
+    (hsep : ¬ IsPreconnected
+      (frontier (compactFaceTorus (compactVertexBallImage src f₁) s) \ J)) :
+    ∃ t : CompactSimplexIndex K 3,
+      CompactCompression K K' (compactVertexBallImage srcBd f₁)
+        (compactSplitDiskImage src f₁) fbl fblBd t ∨
+      CompactBigonSlide K K' (compactVertexBallImage src f₁)
+        (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+        (compactSplitDiskImage srcBd f₁) fblBd t := by
+  classical
+  by_cases hcomp : ∃ t, CompactCompression K K'
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁) fbl fblBd t
+  · obtain ⟨t, ht⟩ := hcomp
+    exact ⟨t, Or.inl ht⟩
+  have hnc : ∀ t, ¬ CompactCompression K K'
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t :=
+    fun t ht => hcomp ⟨t, ht⟩
+  have hJT : J ⊆ fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w) := by
+    obtain ⟨x, _, hxJ⟩ := hJcomp
+    rw [← hxJ]
+    exact connectedComponentIn_subset _ _
+  have hJΘ : J ⊆ frontier
+      (compactFaceTorus (compactVertexBallImage src f₁) s) :=
+    fun x hx => ((hinv.inter_frontier_faceTorus_eq hcut hgraph.2.1 s).symm.subset (hJT hx)).2
+  obtain ⟨_, _, _, _, _, _, _, _, hnest, _⟩ := id hgraph
+  obtain ⟨_, _, _, _, hT, _⟩ := hnest s
+  obtain ⟨Δ, q, hq, hΔT, hqJ⟩ :=
+    hT.isPLTorus_frontier.exists_isPLHomeomorphOn_disk_of_not_isPreconnected_sdiff hJ hJΘ hsep
+  have hΔ : IsPLCellOn 2 Δ J := by
+    rw [hqJ]
+    exact isPLCellOn_id_of_isPLBall hq
+  obtain ⟨w, e, B, η, hη, hBJ, hBS, hends, hmeet⟩ :=
+    exists_compact_vertex_return_arc_of_torus_disk hcut hgraph hinv hnc s hJ hJcomp hΔ hΔT
+  obtain ⟨t, ht⟩ := exists_admissible_bigon_of_returning_arc hinv hcut hgraph hnc s w e hη
+    (fun x hx => (hJT (hBJ hx)).1) hBS hends hmeet
+  exact ⟨t, Or.inr ht⟩
+
+theorem CompactFaceBallInvariants.trace_circle_nonseparating_of_no_operation
+    (hinv : CompactFaceBallInvariants K K' h H
+      (compactVertexBallImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fbl fblBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hnc : ∀ t, ¬ CompactCompression K K'
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd t)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (hJcomp : J ∈ compactTraceComponents
+      (compactVertexBallImage src f₁) fblBd s) :
+    IsPreconnected
+      (frontier (compactFaceTorus (compactVertexBallImage src f₁) s) \ J) := by
+  by_contra hsep
+  obtain ⟨t, ht | ht⟩ :=
+    exists_admissible_operation_of_separating_trace hcut hgraph hinv s hJ hJcomp hsep
+  · exact hnc t ht
+  · exact hnb t ht
+
+end DifferentialGeometry.Topology.PiecewiseLinear

@@ -1,11 +1,53 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Potential.Basic
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.Measurability
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nonautonomous.Basic
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.FieldIdentification
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nonautonomous.Basic
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.FieldIdentification
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.Measurability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Potential.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.InnerProductSpace.Completion
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -13,14 +55,11 @@ noncomputable section
 open Bundle Filter MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
-
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
@@ -33,88 +72,112 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M]
   [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
 
-
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-noncomputable def conjA2MR
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+noncomputable def conjugateHeatLaplacianDifferenceCoefficient
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : D.RegularTime) (t : Real) :
-    TensorHs (I := I) (M := M) (S.family.metric (T : Real))
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real))
         0 0 ((0 : Real) + 2) →L[Real]
-      TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0 :=
-  (lapDiffA20 (I := I) (M := M) S.family.metric T t).comp
-    (tensorHsInclusion (I := I) (M := M)
-      (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 0 :=
+  (lapDiff (I := I) (M := M) S.metric T t).comp
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
+      (g := S.metric (T : Real)) (r := 0) (s := 0)
       (show (2 : Real) ≤ 0 + 2 by norm_num))
 
-noncomputable def conjA1MR
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+noncomputable def conjugateHeatPotentialCoefficient
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : D.RegularTime) (t : Real) :
-    TensorHs (I := I) (M := M) (S.family.metric (T : Real))
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real))
         0 0 ((0 : Real) + 1) →L[Real]
-      TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0 :=
-  (conjA1 (I := I) (M := M) S T t).comp
-    (tensorHsInclusion (I := I) (M := M)
-      (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+      Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 0 :=
+  (conjugateHeatPotentialOperator (I := I) (M := M) S T t).comp
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
+      (g := S.metric (T : Real)) (r := 0) (s := 0)
       (show (1 : Real) ≤ 0 + 1 by norm_num))
 
+private theorem coefficient_comp_control
+    {F G K : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
+    [NormedAddCommGroup G] [NormedSpace Real G]
+    [NormedAddCommGroup K] [NormedSpace Real K]
+    {a b C : Real} {A : Real → G →L[Real] K}
+    (hcont : ContinuousOn A (Set.Icc 0 b))
+    (hbound : ∀ s ∈ Set.Icc (0 : Real) b, ‖A s‖ ≤ C)
+    (inc : F →L[Real] G) (hinc : ‖inc‖ ≤ 1) (hab : a ≤ b) :
+    AEStronglyMeasurable (fun s => (A s).comp inc) (timeMeasure a) ∧
+      ∀ᵐ s ∂timeMeasure a, ‖(A s).comp inc‖ ≤ C := by
+  let : SecondCountableTopologyEither Real (F →L[Real] K) :=
+    ⟨Or.inl inferInstance⟩
+  have hsub : Set.Icc (0 : Real) a ⊆ Set.Icc 0 b :=
+    fun _ hs => ⟨hs.1, hs.2.trans hab⟩
+  have hc := (hcont.mono hsub).clm_comp
+    (continuousOn_const : ContinuousOn (fun _ : Real => inc) (Set.Icc 0 a))
+  unfold timeMeasure
+  refine ⟨hc.aestronglyMeasurable measurableSet_Icc, ?_⟩
+  apply (ae_restrict_iff' measurableSet_Icc).2
+  exact Eventually.of_forall fun s hs =>
+    (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      ((calc
+        ‖A s‖ * ‖inc‖ ≤ ‖A s‖ * 1 :=
+          mul_le_mul_of_nonneg_left hinc (norm_nonneg (A s))
+        _ = ‖A s‖ := mul_one _).trans (hbound s (hsub hs)))
+
 theorem exists_conjugate_heat_coefficient_control
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime) :
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime) :
     ∃ (tau : Real) (C2 C1 : NNReal),
       0 < tau ∧ tau ≤ 1 ∧
       AEStronglyMeasurable
-        (fun s : Real => conjA2MR (I := I) (M := M) S T s)
+        (fun s : Real => conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T s)
         (timeMeasure tau) ∧
       (∀ᵐ s ∂timeMeasure tau,
-        ‖conjA2MR (I := I) (M := M) S T s‖ ≤ (C2 : Real)) ∧
+        ‖conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T s‖ ≤ (C2 : Real)) ∧
       AEStronglyMeasurable
-        (fun s : Real => conjA1MR (I := I) (M := M) S T s)
+        (fun s : Real => conjugateHeatPotentialCoefficient (I := I) (M := M) S T s)
         (timeMeasure tau) ∧
       (∀ᵐ s ∂timeMeasure tau,
-        ‖conjA1MR (I := I) (M := M) S T s‖ ≤ (C1 : Real)) ∧
+        ‖conjugateHeatPotentialCoefficient (I := I) (M := M) S T s‖ ≤ (C1 : Real)) ∧
       (C2 : Real) * (1 + tau) +
           (C1 : Real) * (2 * Real.sqrt tau) < 1 ∧
       ∀ᵐ s ∂timeMeasure tau,
-        ∀ u : TensorHs (I := I) (M := M)
-            (S.family.metric (T : Real)) 0 0 2,
+        ∀ u : Tensor.SobolevScale.TensorHs (I := I) (M := M)
+            (S.metric (T : Real)) 0 0 2,
           (u,
-              tensorHsZeroEquivL2 (I := I) (M := M)
+              Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator
-                  (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-                (lapDiffA20 (I := I) (M := M) S.family.metric T s u)) ∈
+                  (I := I) (M := M) (S.metric (T : Real)) 0 0)
+                (lapDiff (I := I) (M := M) S.metric T s u)) ∈
             closure
               (Set.range fun
                 v : ScalarH2Core (I := I) (M := M)
-                    (S.family.metric (T : Real)) =>
-                  ((v.1 : TensorHs (I := I) (M := M)
-                      (S.family.metric (T : Real)) 0 0 2),
+                    (S.metric (T : Real)) =>
+                  ((v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M)
+                      (S.metric (T : Real)) 0 0 2),
                     lapDiffCore (I := I) (M := M)
-                      (S.family.metric (T : Real))
-                      (S.family.metric ((T : Real) - s)) v)) := by
+                      (S.metric (T : Real))
+                      (S.metric ((T : Real) - s)) v)) := by
   let _ : SeminormedAddCommGroup
-      (TensorHs (I := I) (M := M) (S.family.metric (T : Real))
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real))
           0 0 (0 + 2) →L[Real]
-        TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0) :=
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 0) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
   let _ : SeminormedAddCommGroup
-      (TensorHs (I := I) (M := M) (S.family.metric (T : Real))
+      (Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real))
           0 0 (0 + 1) →L[Real]
-        TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0) :=
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) (S.metric (T : Real)) 0 0 0) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
   let C2 : NNReal := ⟨(1 / 4 : Real), by norm_num⟩
   have hC2pos : 0 < (C2 : Real) := by
     change 0 < (1 / 4 : Real)
     norm_num
   obtain ⟨tau2, htau2, htau2one, hcont2, _hmeas2, hbound2, _hboundAE2⟩ :=
-    lapDiffA20_short (I := I) (M := M) S.family.metric hS.smoothMetric T
+    lapDiff_short_time_continuous_bound (I := I) (M := M) S.metric hS.smoothMetric T
       (epsilon := (C2 : Real)) hC2pos
   obtain ⟨tau1, htau1, htau1one, C1, hcont1, _hmeas1, hbound1, _hboundAE1⟩ :=
-    conjA1_short (I := I) (M := M) S hS T
+    exists_conjugateHeatPotentialOperator_bound_on_small_interval (I := I) (M := M) S hS T
   let f : Real → Real := fun t =>
     (C2 : Real) * (1 + t) + (C1 : Real) * (2 * Real.sqrt t)
   have hfcont : ContinuousAt f 0 := by
@@ -125,29 +188,8 @@ theorem exists_conjugate_heat_coefficient_control
     norm_num
   have hfsmall : {t : Real | f t < 1} ∈ 𝓝 0 := by
     exact hfcont.eventually_lt_const hfzero
-  let graphGood : Set Real := {s |
-    ∀ u : TensorHs (I := I) (M := M)
-        (S.family.metric (T : Real)) 0 0 2,
-      (u,
-          tensorHsZeroEquivL2 (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator
-              (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) S.family.metric T s u)) ∈
-        closure
-          (Set.range fun
-            v : ScalarH2Core (I := I) (M := M)
-                (S.family.metric (T : Real)) =>
-              ((v.1 : TensorHs (I := I) (M := M)
-                  (S.family.metric (T : Real)) 0 0 2),
-                lapDiffCore (I := I) (M := M)
-                  (S.family.metric (T : Real))
-                  (S.family.metric ((T : Real) - s)) v))}
-  have hgraphNhds : graphGood ∈ 𝓝 (0 : Real) := by
-    change ∀ᶠ s in 𝓝 (0 : Real), s ∈ graphGood
-    simpa only [graphGood, Set.mem_ofPred_eq] using
-      (lapDiffA20_graph (I := I) (M := M) S.family.metric hS.smoothMetric T)
-  have hsafe : {t : Real | f t < 1} ∩ graphGood ∈ 𝓝 (0 : Real) :=
-    inter_mem hfsmall hgraphNhds
+  have hsafe := inter_mem hfsmall
+    (lapDiff_graph_mem_closure (I := I) (M := M) S.metric hS.smoothMetric T)
   obtain ⟨delta, hdelta, hball⟩ := Metric.mem_nhds_iff.mp hsafe
   let tau : Real := min (min tau1 tau2) (delta / 2)
   have htau : 0 < tau := by
@@ -158,80 +200,20 @@ theorem exists_conjugate_heat_coefficient_control
   have htau_tau2 : tau ≤ tau2 :=
     (min_le_left (min tau1 tau2) (delta / 2)).trans (min_le_right tau1 tau2)
   have htauone : tau ≤ 1 := htau_tau1.trans htau1one
-  have hIcc1 : Set.Icc (0 : Real) tau ⊆ Set.Icc 0 tau1 := by
-    intro s hs
-    exact ⟨hs.1, hs.2.trans htau_tau1⟩
-  have hIcc2 : Set.Icc (0 : Real) tau ⊆ Set.Icc 0 tau2 := by
-    intro s hs
-    exact ⟨hs.1, hs.2.trans htau_tau2⟩
-  let inc2 := tensorHsInclusion (I := I) (M := M)
-    (g := S.family.metric (T : Real)) (r := 0) (s := 0)
-    (show (2 : Real) ≤ 0 + 2 by norm_num)
-  let inc1 := tensorHsInclusion (I := I) (M := M)
-    (g := S.family.metric (T : Real)) (r := 0) (s := 0)
-    (show (1 : Real) ≤ 0 + 1 by norm_num)
-  have hcont2' : ContinuousOn
-      (fun s : Real => conjA2MR (I := I) (M := M) S T s)
-      (Set.Icc 0 tau) := by
-    have h := (hcont2.mono hIcc2).clm_comp
-      (continuousOn_const : ContinuousOn (fun _ : Real => inc2) (Set.Icc 0 tau))
-    simpa only [conjA2MR, inc2] using h
-  have hcont1' : ContinuousOn
-      (fun s : Real => conjA1MR (I := I) (M := M) S T s)
-      (Set.Icc 0 tau) := by
-    have h := (hcont1.mono hIcc1).clm_comp
-      (continuousOn_const : ContinuousOn (fun _ : Real => inc1) (Set.Icc 0 tau))
-    simpa only [conjA1MR, inc1] using h
-  have hmeas1' : AEStronglyMeasurable
-      (fun s : Real => conjA1MR (I := I) (M := M) S T s)
-      (timeMeasure tau) := by
-    unfold timeMeasure
-    exact hcont1'.aestronglyMeasurable measurableSet_Icc
-  have hmeas2' : AEStronglyMeasurable
-      (fun s : Real => conjA2MR (I := I) (M := M) S T s)
-      (timeMeasure tau) := by
-    unfold timeMeasure
-    exact hcont2'.aestronglyMeasurable measurableSet_Icc
-  have hbound1On : ∀ s ∈ Set.Icc (0 : Real) tau,
-      ‖conjA1MR (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
-    intro s hs
-    calc
-      ‖conjA1MR (I := I) (M := M) S T s‖
-          ≤ ‖conjA1 (I := I) (M := M) S T s‖ * ‖inc1‖ :=
-        ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ ‖conjA1 (I := I) (M := M) S T s‖ * 1 :=
-        mul_le_mul_of_nonneg_left
-          (tensorHsInclusion_opNorm_le_one (I := I) (M := M)
-            (g := S.family.metric (T : Real)) (r := 0) (s := 0)
-            (show (1 : Real) ≤ 0 + 1 by norm_num))
-          (norm_nonneg (conjA1 (I := I) (M := M) S T s))
-      _ = ‖conjA1 (I := I) (M := M) S T s‖ := mul_one _
-      _ ≤ (C1 : Real) := hbound1 s (hIcc1 hs)
-  have hbound2On : ∀ s ∈ Set.Icc (0 : Real) tau,
-      ‖conjA2MR (I := I) (M := M) S T s‖ ≤ (C2 : Real) := by
-    intro s hs
-    calc
-      ‖conjA2MR (I := I) (M := M) S T s‖
-          ≤ ‖lapDiffA20 (I := I) (M := M) S.family.metric T s‖ * ‖inc2‖ :=
-        ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ ‖lapDiffA20 (I := I) (M := M) S.family.metric T s‖ * 1 :=
-        mul_le_mul_of_nonneg_left
-          (tensorHsInclusion_opNorm_le_one (I := I) (M := M)
-            (g := S.family.metric (T : Real)) (r := 0) (s := 0)
-            (show (2 : Real) ≤ 0 + 2 by norm_num))
-          (norm_nonneg (lapDiffA20 (I := I) (M := M) S.family.metric T s))
-      _ = ‖lapDiffA20 (I := I) (M := M) S.family.metric T s‖ := mul_one _
-      _ ≤ (C2 : Real) := hbound2 s (hIcc2 hs)
-  have hbound1' : ∀ᵐ s ∂timeMeasure tau,
-      ‖conjA1MR (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
-    unfold timeMeasure
-    exact (ae_restrict_iff' measurableSet_Icc).2
-      (Eventually.of_forall hbound1On)
-  have hbound2' : ∀ᵐ s ∂timeMeasure tau,
-      ‖conjA2MR (I := I) (M := M) S T s‖ ≤ (C2 : Real) := by
-    unfold timeMeasure
-    exact (ae_restrict_iff' measurableSet_Icc).2
-      (Eventually.of_forall hbound2On)
+  obtain ⟨hmeas2', hbound2'⟩ := coefficient_comp_control hcont2 hbound2
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
+      (g := S.metric (T : Real)) (r := 0) (s := 0)
+      (show (2 : Real) ≤ 0 + 2 by norm_num))
+    (Tensor.SobolevScale.Embedding.tensorHsInclusion_opNorm_le_one (I := I) (M := M)
+      (g := S.metric (T : Real)) (r := 0) (s := 0)
+      (show (2 : Real) ≤ 0 + 2 by norm_num)) htau_tau2
+  obtain ⟨hmeas1', hbound1'⟩ := coefficient_comp_control hcont1 hbound1
+    (Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
+      (g := S.metric (T : Real)) (r := 0) (s := 0)
+      (show (1 : Real) ≤ 0 + 1 by norm_num))
+    (Tensor.SobolevScale.Embedding.tensorHsInclusion_opNorm_le_one (I := I) (M := M)
+      (g := S.metric (T : Real)) (r := 0) (s := 0)
+      (show (1 : Real) ≤ 0 + 1 by norm_num)) htau_tau1
   have htaudelta : tau < delta :=
     (min_le_right (min tau1 tau2) (delta / 2)).trans_lt (half_lt_self hdelta)
   have hf_tau : f tau < 1 := by
@@ -239,31 +221,32 @@ theorem exists_conjugate_heat_coefficient_control
       rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg htau.le]
       exact htaudelta
     exact (hball htauBall).1
-  have hgraphOn : ∀ s ∈ Set.Icc (0 : Real) tau, s ∈ graphGood := by
+  have hballOn : ∀ s ∈ Set.Icc (0 : Real) tau,
+      s ∈ Metric.ball (0 : Real) delta := by
     intro s hs
-    have hsBall : s ∈ Metric.ball (0 : Real) delta := by
-      rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg hs.1]
-      exact hs.2.trans_lt htaudelta
-    exact (hball hsBall).2
-  have hgraphAE : ∀ᵐ s ∂timeMeasure tau, s ∈ graphGood := by
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg hs.1]
+    exact hs.2.trans_lt htaudelta
+  have hballAE : ∀ᵐ s ∂timeMeasure tau,
+      s ∈ Metric.ball (0 : Real) delta := by
     unfold timeMeasure
     exact (ae_restrict_iff' measurableSet_Icc).2
-      (Eventually.of_forall hgraphOn)
+      (Eventually.of_forall hballOn)
+  have hgraphAE := hballAE.mono (fun s hs => (hball hs).2)
   exact ⟨tau, C2, C1, htau, htauone, hmeas2', hbound2', hmeas1',
     hbound1', hf_tau, hgraphAE⟩
 
 theorem exists_strong_conjugate_heat_solution
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
-    (u0 : TensorHs (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 ((0 : Real) + 2)) :
-    let q := S.family.metric (T : Real)
-    let A2 : Real → TensorHs (I := I) (M := M) q 0 0 (0 + 2) →L[Real]
-        TensorHs (I := I) (M := M) q 0 0 0 :=
-      fun t => conjA2MR (I := I) (M := M) S T t
-    let A1 : Real → TensorHs (I := I) (M := M) q 0 0 (0 + 1) →L[Real]
-        TensorHs (I := I) (M := M) q 0 0 0 :=
-      fun t => conjA1MR (I := I) (M := M) S T t
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
+    (u0 : Tensor.SobolevScale.TensorHs (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 ((0 : Real) + 2)) :
+    let q := S.metric (T : Real)
+    let A2 : Real → Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 (0 + 2) →L[Real]
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 0 :=
+      fun t => conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T t
+    let A1 : Real → Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 (0 + 1) →L[Real]
+        Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 0 :=
+      fun t => conjugateHeatPotentialCoefficient (I := I) (M := M) S T t
     ∃ (tau : Real) (htau : 0 < tau) (_htau1 : tau ≤ 1)
       (C2 C1 : NNReal)
       (hA2 : AEStronglyMeasurable A2 (timeMeasure tau))
@@ -272,7 +255,7 @@ theorem exists_strong_conjugate_heat_solution
       (hC1 : ∀ᵐ t ∂timeMeasure tau, ‖A1 t‖ ≤ (C1 : Real))
       (u : MaximalRegularitySolutionSpace (I := I) (M := M)
         (g := q) (r := 0) (s := 0) 0 tau)
-      (force : timeL2 (TensorHs (I := I) (M := M) q 0 0 0) tau),
+      (force : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 0) tau),
       u = maximalRegularityDuhamelMap (I := I) (M := M) 0 htau u0 force ∧
       force =
         timeOp A2 hA2 C2 hC2
@@ -282,7 +265,7 @@ theorem exists_strong_conjugate_heat_solution
             (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M)
               0 htau u0 force) ∧
       timeH1.trace0 _ tau u =
-        tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
           (show (0 : Real) ≤ 0 + 2 by norm_num) u0 ∧
       timeH1.timeDeriv _ tau u =
         timeScaleLaplacian (I := I) (M := M) 0
@@ -295,26 +278,26 @@ theorem exists_strong_conjugate_heat_solution
               (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M)
                 0 htau u0 force)) ∧
       (∀ᵐ s ∂timeMeasure tau,
-          ∀ w : TensorHs (I := I) (M := M) q 0 0 2,
+          ∀ w : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 2,
             (w,
-                tensorHsZeroEquivL2 (I := I) (M := M)
+                Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
                   (tensorResolventL2_isCompactOperator
                     (I := I) (M := M) q 0 0)
-                  (lapDiffA20 (I := I) (M := M) S.family.metric T s w)) ∈
+                  (lapDiff (I := I) (M := M) S.metric T s w)) ∈
               closure
                 (Set.range fun v : ScalarH2Core (I := I) (M := M) q =>
-                  ((v.1 : TensorHs (I := I) (M := M) q 0 0 2),
+                  ((v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 2),
                     lapDiffCore (I := I) (M := M) q
-                      (S.family.metric ((T : Real) - s)) v))) ∧
+                      (S.metric ((T : Real) - s)) v))) ∧
       (fun s =>
-          tensorHsInclusion (I := I) (M := M)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
             (g := q) (r := 0) (s := 0)
             (show (0 : Real) ≤ 0 + 2 by norm_num)
             (maximalRegularityDuhamelSolutionField (I := I) (M := M)
               0 htau u0 force s))
         =ᵐ[timeMeasure tau] u.toFun ∧
       (fun s =>
-          tensorHsInclusion (I := I) (M := M)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
             (g := q) (r := 0) (s := 0)
             (show (0 : Real) ≤ 0 + 1 by norm_num)
             (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M)
@@ -324,16 +307,16 @@ theorem exists_strong_conjugate_heat_solution
   obtain ⟨tau, C2, C1, htau, htau1, hA2, hC2, hA1, hC1, hsmall,
       hgraph⟩ :=
     exists_conjugate_heat_coefficient_control (I := I) (M := M) S hS T
-  let A2 : Real → TensorHs (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 (0 + 2) →L[Real]
-        TensorHs (I := I) (M := M)
-          (S.family.metric (T : Real)) 0 0 0 :=
-    fun t => conjA2MR (I := I) (M := M) S T t
-  let A1 : Real → TensorHs (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 (0 + 1) →L[Real]
-        TensorHs (I := I) (M := M)
-          (S.family.metric (T : Real)) 0 0 0 :=
-    fun t => conjA1MR (I := I) (M := M) S T t
+  let A2 : Real → Tensor.SobolevScale.TensorHs (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 (0 + 2) →L[Real]
+        Tensor.SobolevScale.TensorHs (I := I) (M := M)
+          (S.metric (T : Real)) 0 0 0 :=
+    fun t => conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T t
+  let A1 : Real → Tensor.SobolevScale.TensorHs (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 (0 + 1) →L[Real]
+        Tensor.SobolevScale.TensorHs (I := I) (M := M)
+          (S.metric (T : Real)) 0 0 0 :=
+    fun t => conjugateHeatPotentialCoefficient (I := I) (M := M) S T t
   have hA2' : AEStronglyMeasurable A2 (timeMeasure tau) := by
     simpa only [A2] using hA2
   have hC2' : ∀ᵐ t ∂timeMeasure tau, ‖A2 t‖ ≤ (C2 : Real) := by
@@ -344,35 +327,35 @@ theorem exists_strong_conjugate_heat_solution
     simpa only [A1] using hC1
   obtain ⟨u, force, hu, hforce, htrace, hderiv⟩ :=
     exists_nonautonomous_strong_solution (I := I) (M := M)
-      (g := S.family.metric (T : Real)) (r := 0) (s := 0) (a := 0)
+      (g := S.metric (T : Real)) (r := 0) (s := 0) (a := 0)
       (tensorResolventL2_isCompactOperator (I := I) (M := M)
-        (S.family.metric (T : Real)) 0 0)
+        (S.metric (T : Real)) 0 0)
       htau htau1 u0 A2 hA2' C2 hC2' A1 hA1' C1 hC1' hsmall
   have hfield2 := solutionField_toFun_ae (I := I) (M := M)
-    (g := S.family.metric (T : Real)) (r := 0) (s := 0) (a := 0)
+    (g := S.metric (T : Real)) (r := 0) (s := 0) (a := 0)
     htau
     (tensorResolventL2_isCompactOperator (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0)
+      (S.metric (T : Real)) 0 0)
     u0 force
   have hfield2' :
       (fun s =>
-          tensorHsInclusion (I := I) (M := M)
-            (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
+            (g := S.metric (T : Real)) (r := 0) (s := 0)
             (show (0 : Real) ≤ 0 + 2 by norm_num)
             (maximalRegularityDuhamelSolutionField (I := I) (M := M)
               0 htau u0 force s))
         =ᵐ[timeMeasure tau] u.toFun := by
     simpa only [hu] using hfield2
   have hfield1 := solutionFieldHa1_toFun_ae (I := I) (M := M)
-    (g := S.family.metric (T : Real)) (r := 0) (s := 0) (a := 0)
+    (g := S.metric (T : Real)) (r := 0) (s := 0) (a := 0)
     htau htau1
     (tensorResolventL2_isCompactOperator (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0)
+      (S.metric (T : Real)) 0 0)
     u0 force
   have hfield1' :
       (fun s =>
-          tensorHsInclusion (I := I) (M := M)
-            (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
+            (g := S.metric (T : Real)) (r := 0) (s := 0)
             (show (0 : Real) ≤ 0 + 1 by norm_num)
             (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M)
               0 htau u0 force s))
@@ -382,35 +365,35 @@ theorem exists_strong_conjugate_heat_solution
     force, hu, hforce, htrace, hderiv, hgraph, hfield2', hfield1'⟩
 
 theorem conj_weak_ae
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
-    (u0 : TensorHs (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 ((0 : Real) + 2)) :
-    let q := S.family.metric (T : Real)
-    let J := tensorHsZeroEquivL2 (I := I) (M := M)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
+    (u0 : Tensor.SobolevScale.TensorHs (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 ((0 : Real) + 2)) :
+    let q := S.metric (T : Real)
+    let J := Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0)
     ∃ (tau : Real) (htau : 0 < tau) (_htau1 : tau ≤ 1)
       (u : MaximalRegularitySolutionSpace (I := I) (M := M)
         (g := q) (r := 0) (s := 0) 0 tau)
-      (force : timeL2 (TensorHs (I := I) (M := M) q 0 0 0) tau),
+      (force : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 0) tau),
       timeH1.trace0 _ tau u =
-          tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
             (show (0 : Real) ≤ 0 + 2 by norm_num) u0 ∧
       ∀ᵐ t ∂timeMeasure tau,
         let U2 := maximalRegularityDuhamelSolutionField (I := I) (M := M)
           0 htau u0 force t
         let U1 := maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M)
           0 htau u0 force t
-        let V2 := tensorHsInclusion (I := I) (M := M)
+        let V2 := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
           (g := q) (r := 0) (s := 0)
           (show (2 : Real) ≤ 0 + 2 by norm_num) U2
-        let V1 := tensorHsInclusion (I := I) (M := M)
+        let V1 := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
           (g := q) (r := 0) (s := 0)
           (show (1 : Real) ≤ 0 + 1 by norm_num) U1
-        tensorHsInclusion (I := I) (M := M)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
             (g := q) (r := 0) (s := 0)
             (show (0 : Real) ≤ 0 + 2 by norm_num) U2 = u.toFun t ∧
-        tensorHsInclusion (I := I) (M := M)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
             (g := q) (r := 0) (s := 0)
             (show (0 : Real) ≤ 0 + 1 by norm_num) U1 = u.toFun t ∧
         (∀ w : ScalarH2Core (I := I) (M := M) q,
@@ -426,26 +409,26 @@ theorem conj_weak_ae
               inner Real
                 (J (u.deriv t -
                   tensorScaleLaplacian (I := I) (M := M) 0 U2 -
-                  conjA1MR (I := I) (M := M) S T t U1))
+                  conjugateHeatPotentialCoefficient (I := I) (M := M) S T t U1))
                 (SmoothCcTensor.toL2
                   (tensorHsSmoothRepr (I := I) (M := M) w.1 w.2))) ∈
             closure
               (Set.range fun v : ScalarH2Core (I := I) (M := M) q =>
-                ((v.1 : TensorHs (I := I) (M := M) q 0 0 2),
-                  ∫ x, (ΔG (I := I) (S.family.metric ((T : Real) - t))
+                ((v.1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 2),
+                  ∫ x, (ΔG (I := I) (S.metric ((T : Real) - t))
                           ⟨reprScalar0 (I := I) (M := M) v.1 v.2,
                             reprScalar0_smooth (I := I) (M := M) v.1 v.2⟩ x -
                         ΔG (I := I) q ⟨_, (reprScalar0_smooth (I := I) (M := M) v.1 v.2)⟩ x) *
                       reprScalar0 (I := I) (M := M) w.1 w.2 x
                     ∂(riemannianVolumeMeasure (I := I) (M := M) q)))) ∧
         (∀ v : ScalarH1Core (I := I) (M := M) q,
-          inner Real (J (conjA1MR (I := I) (M := M) S T t U1))
-              (tensorHsToL2 (I := I) (M := M)
+          inner Real (J (conjugateHeatPotentialCoefficient (I := I) (M := M) S T t U1))
+              (Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator
                   (I := I) (M := M) q 0 0)
                 (show (0 : Real) ≤ 1 by norm_num) v.1) =
             inner Real
-              (tensorHsToL2 (I := I) (M := M)
+              (Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator
                   (I := I) (M := M) q 0 0)
                 (show (0 : Real) ≤ 1 by norm_num) V1)
@@ -455,38 +438,38 @@ theorem conj_weak_ae
   obtain ⟨tau, htau, htau1, C2, C1, hA2, hC2, hA1, hC1, u,
       force, _hu, _hforce, htrace, hderiv, hgraph, hfield2, hfield1⟩ :=
     exists_strong_conjugate_heat_solution (I := I) (M := M) S hS T u0
-  let U2 : timeL2 (TensorHs (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 (0 + 2)) tau :=
+  let U2 : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 (0 + 2)) tau :=
     maximalRegularityDuhamelSolutionField (I := I) (M := M)
       0 htau u0 force
-  let U1 : timeL2 (TensorHs (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 (0 + 1)) tau :=
+  let U1 : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 (0 + 1)) tau :=
     maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M)
       0 htau u0 force
-  let base : timeL2 (TensorHs (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 0) tau :=
+  let base : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 0) tau :=
     timeScaleLaplacian (I := I) (M := M) 0 U2
-  let rhs2 : timeL2 (TensorHs (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 0) tau :=
-    timeOp (fun t => conjA2MR (I := I) (M := M) S T t)
+  let rhs2 : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 0) tau :=
+    timeOp (fun t => conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T t)
       hA2 C2 hC2 U2
-  let rhs1 : timeL2 (TensorHs (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 0) tau :=
-    timeOp (fun t => conjA1MR (I := I) (M := M) S T t)
+  let rhs1 : timeL2 (Tensor.SobolevScale.TensorHs (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 0) tau :=
+    timeOp (fun t => conjugateHeatPotentialCoefficient (I := I) (M := M) S T t)
       hA1 C1 hC1 U1
   have hderiv' : u.deriv = base + (rhs2 + rhs1) := by
     simpa only [timeH1.timeDeriv_apply, base, rhs2, rhs1, U2, U1] using hderiv
   have hdu : u.deriv =ᵐ[timeMeasure tau] fun t =>
       tensorScaleLaplacian (I := I) (M := M) 0 (U2 t) +
-        (conjA2MR (I := I) (M := M) S T t (U2 t) +
-          conjA1MR (I := I) (M := M) S T t (U1 t)) := by
+        (conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T t (U2 t) +
+          conjugateHeatPotentialCoefficient (I := I) (M := M) S T t (U1 t)) := by
     rw [hderiv']
     filter_upwards [Lp.coeFn_add base (rhs2 + rhs1),
       Lp.coeFn_add rhs2 rhs1,
       timeScaleLaplacian_coeFn (I := I) (M := M) (τ := 0) U2,
-      timeOp_apply_ae (fun t => conjA2MR (I := I) (M := M) S T t)
+      timeOp_apply_ae (fun t => conjugateHeatLaplacianDifferenceCoefficient (I := I) (M := M) S T t)
         hA2 C2 hC2 U2,
-      timeOp_apply_ae (fun t => conjA1MR (I := I) (M := M) S T t)
+      timeOp_apply_ae (fun t => conjugateHeatPotentialCoefficient (I := I) (M := M) S T t)
         hA1 C1 hC1 U1] with t houter hinner hbase h2 h1
     change (base t : _) = _ at hbase
     change (rhs2 t : _) = _ at h2
@@ -499,26 +482,26 @@ theorem conj_weak_ae
   · simpa only [U2] using htfield2
   · simpa only [U1] using htfield1
   · intro w
-    let J := tensorHsZeroEquivL2 (I := I) (M := M)
+    let J := Tensor.SobolevScale.tensorHsZeroEquivL2 (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M)
-        (S.family.metric (T : Real)) 0 0)
-    let test : TensorL2 0 0 (S.family.metric (T : Real)) :=
+        (S.metric (T : Real)) 0 0)
+    let test : Analysis.Integration.L2.Hilbert.TensorL2 0 0 (S.metric (T : Real)) :=
       SmoothCcTensor.toL2
         (tensorHsSmoothRepr (I := I) (M := M) w.1 w.2)
-    let L : TensorHs (I := I) (M := M)
-        (S.family.metric (T : Real)) 0 0 0 →L[Real] Real :=
+    let L : Tensor.SobolevScale.TensorHs (I := I) (M := M)
+        (S.metric (T : Real)) 0 0 0 →L[Real] Real :=
       ((innerSL Real).flip test).comp
         J.toLinearIsometry.toContinuousLinearMap
-    let V2 : TensorHs (I := I) (M := M)
-        (S.family.metric (T : Real)) 0 0 2 :=
-      tensorHsInclusion (I := I) (M := M)
-        (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+    let V2 : Tensor.SobolevScale.TensorHs (I := I) (M := M)
+        (S.metric (T : Real)) 0 0 2 :=
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
+        (g := S.metric (T : Real)) (r := 0) (s := 0)
         (show (2 : Real) ≤ 0 + 2 by norm_num) (U2 t)
-    have hJ_apply (v : TensorHs (I := I) (M := M)
-        (S.family.metric (T : Real)) 0 0 0) :
+    have hJ_apply (v : Tensor.SobolevScale.TensorHs (I := I) (M := M)
+        (S.metric (T : Real)) 0 0 0) :
         J.toLinearIsometry.toContinuousLinearMap v = J v := rfl
-    have hL_apply (v : TensorHs (I := I) (M := M)
-        (S.family.metric (T : Real)) 0 0 0) :
+    have hL_apply (v : Tensor.SobolevScale.TensorHs (I := I) (M := M)
+        (S.metric (T : Real)) 0 0 0) :
         L v = inner Real (J v) test := by
       simp only [L, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply,
         innerSL_apply_apply, hJ_apply]
@@ -529,27 +512,27 @@ theorem conj_weak_ae
       simpa only [hL_apply, J, test] using hsder
     · have hres :
           u.deriv t - tensorScaleLaplacian (I := I) (M := M) 0 (U2 t) -
-              conjA1MR (I := I) (M := M) S T t (U1 t) =
-            lapDiffA20 (I := I) (M := M) S.family.metric T t V2 := by
+              conjugateHeatPotentialCoefficient (I := I) (M := M) S T t (U1 t) =
+            lapDiff (I := I) (M := M) S.metric T t V2 := by
         rw [htdu]
-        change _ + (lapDiffA20 (I := I) (M := M) S.family.metric T t V2 + _) -
+        change _ + (lapDiff (I := I) (M := M) S.metric T t V2 + _) -
             _ - _ = _
         abel
       rw [hres]
       simpa only [V2, U2] using
-        (lapDiffA20_pairing_mem_closure (I := I) (M := M) S.family.metric T t V2 w
+        (lapDiff_pairing_mem_closure (I := I) (M := M) S.metric T t V2 w
           (htgraph V2))
   · intro v
-    let V1 : TensorHs (I := I) (M := M)
-        (S.family.metric (T : Real)) 0 0 1 :=
-      tensorHsInclusion (I := I) (M := M)
-        (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+    let V1 : Tensor.SobolevScale.TensorHs (I := I) (M := M)
+        (S.metric (T : Real)) 0 0 1 :=
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
+        (g := S.metric (T : Real)) (r := 0) (s := 0)
         (show (1 : Real) ≤ 0 + 1 by norm_num) (U1 t)
-    simpa only [conjA1MR, conjA1, ContinuousLinearMap.comp_apply, V1, U1] using
+    simpa only [conjugateHeatPotentialCoefficient, conjugateHeatPotentialOperator, ContinuousLinearMap.comp_apply, V1, U1] using
       (scalarPotH0_inner_eq_smoothCore (I := I) (M := M)
-        (S.family.metric (T : Real))
+        (S.metric (T : Real))
         (conjCoeff (I := I) (M := M) S ((T : Real) - t)) V1 v)
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy
 
 end

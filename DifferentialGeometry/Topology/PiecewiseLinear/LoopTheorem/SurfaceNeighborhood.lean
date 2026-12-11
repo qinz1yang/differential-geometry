@@ -3,12 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.LevelPolygons
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
-import Mathlib.Topology.Connected.PathConnected
+module
+
+public import Mathlib.Topology.Connected.PathConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.LevelPolygons
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
+
+@[expose] public section
 
 open Set Topology
 
@@ -85,7 +88,7 @@ theorem exists_isPLBall_disjoint_of_isPLSphere_two_of_isCombinatorialManifold_on
     cases b with
     | false => rfl
     | true =>
-        exact (hstarU (mem_closedStar_self R hxR) (by simp)).elim
+        exact (hstarU (mem_closedStar_of_singleton_mem R hxR) (by simp)).elim
   have hstarG : closedStar R x ⊆ G.spaceᶜ := by
     rw [hbfalse] at hstarU
     change closedStar R x ⊆ G.spaceᶜ at hstarU

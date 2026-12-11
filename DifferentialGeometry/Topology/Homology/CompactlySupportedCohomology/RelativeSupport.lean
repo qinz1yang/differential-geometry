@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.OpenEmbedding
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.OpenEmbedding
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,7 +14,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-private def compactSupportIn (U : Set X) (K : Compacts X) (hKU : (K : Set X) ⊆ U) : Compacts U :=
+def compactSupportIn (U : Set X) (K : Compacts X) (hKU : (K : Set X) ⊆ U) : Compacts U :=
   ⟨Subtype.val ⁻¹' (K : Set X),
     _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' K.isCompact
       (by simpa only [Subtype.range_coe] using hKU)⟩

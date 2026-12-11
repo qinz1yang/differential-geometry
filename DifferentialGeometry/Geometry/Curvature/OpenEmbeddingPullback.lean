@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
-import DifferentialGeometry.Geometry.Curvature.ScalarPullback
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ScalarPullback
+public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+
+public section
 
 set_option autoImplicit false
 noncomputable section
-open Function DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 

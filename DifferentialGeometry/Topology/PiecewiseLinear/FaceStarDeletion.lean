@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarFreeFace
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarFreeFace
+
+public section
 
 open Set
 
@@ -41,13 +45,13 @@ theorem exists_isPLHomeomorphOn_eraseTriangleComplex_faceStarComplex
   have hne : P.space ≠ convexHull ℝ (t : Set _) := by
     intro heq
     let x := s.centroid ℝ id
-    have hx : x ∈ openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
+    have hx : x ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
     have hxint := openSimplex_subset_interior_of_frontier_inter_eq P htP hst
       (by simpa only [Finset.coe_erase] using hPtrace) hx
     have hxfront : x ∈ frontier (convexHull ℝ (t : Set _)) := by
       rw [frontier_convexHull_eq_simplexBoundary (K.indep ht) (by simpa using htcard)]
       apply (simplexBoundary t (K.indep ht)).convexHull_subset_space
-        ⟨hst, K.nonempty_of_mem_faces hs, ?_⟩ (openSimplex_subset_convexHull s hx)
+        ⟨hst, K.nonempty_of_mem_faces hs, ?_⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
       intro hst'
       have hcard := congrArg Finset.card hst'
       rcases hscard with hscard | hscard <;> omega

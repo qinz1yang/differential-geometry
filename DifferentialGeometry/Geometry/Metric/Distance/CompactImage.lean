@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.EMetricSpace.CompactImage
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import Mathlib.Geometry.Manifold.Riemannian.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Topology.EMetricSpace.CompactImage
+
+public section
 
 section
 

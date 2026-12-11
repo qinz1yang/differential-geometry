@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.ClosedCell.SmoothRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.SmoothRegularity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,15 +12,13 @@ open scoped ContDiff ENNReal Manifold Matrix Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
   (exists_lp_spatial_weak_derivatives_of_locallyLipschitzOn)
 
-private local instance (m : ℕ) :
+local instance ClosedCell.LipschitzRegularity.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 
@@ -32,14 +34,11 @@ variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "V" => EuclideanSpace ℝ (Fin (m + 1))
 local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
-private local instance : T2Space V := inferInstance
-
-private local instance : MeasurableSpace W :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ V)) → ℝ)
+attribute [local instance] DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellCoefficients.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry
 
 theorem contDiffOn_affineImage_of_locallyLipschitzOn_weighted_weak_equation
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g)
     (Φ : PartialDiffeomorph (𝓡 (m + 1)) I V M ∞)
     (c : V) {r : ℝ} (hr : 0 < r)
     (hsource : Metric.closedBall c r ⊆ Φ.source)
@@ -74,27 +73,18 @@ theorem contDiffOn_affineImage_of_locallyLipschitzOn_weighted_weak_equation
     exists_lp_spatial_weak_derivatives_of_locallyLipschitzOn hΩ hΩc hu 2
   have hucont : ContinuousOn u (Ioo a b ×ˢ Ω) := hu.continuousOn.mono <|
     fun _ hq => ⟨⟨hq.1.1.le, hq.1.2.le⟩, subset_closure hq.2⟩
-  have hweakLp (φ : ℝ × W → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
-      (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a b ×ˢ Ω) :
-      (∫ q, Real.sqrt (Q q).det * U q * fderiv ℝ φ q (1, 0) ∂ν) =
-        ∑ j, ∫ q, (∑ i, (Real.sqrt (Q q).det * (Q q)⁻¹ i j) * K i q) *
-          fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν := by
-    calc
-      _ = ∫ q, Real.sqrt (Q q).det * u q * fderiv ℝ φ q (1, 0) ∂ν := by
-        apply integral_congr_ae
-        filter_upwards [hU] with q hq
-        rw [hq]
-      _ = ∑ j, ∫ q, (∑ i, (Real.sqrt (Q q).det * (Q q)⁻¹ i j) *
-          fderiv ℝ (fun y => u (q.1, y)) q.2 (EuclideanSpace.single i 1)) *
-            fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν := hweak φ hφ hφc hφs
-      _ = _ := by
-        apply Finset.sum_congr rfl
-        intro j _
-        apply integral_congr_ae
-        filter_upwards [ae_all_iff.mpr hK] with q hq
-        simp only [hq]
-  exact contDiffOn_affineImage_of_continuousOn_weighted_weak_equation
+  refine contDiffOn_affineImage_of_continuousOn_weighted_weak_equation
     D g hg Φ c hr hsource α hα hab hreg Ω hΩ hΩhc hΩhs U K u hU hucont
-    hspatial hweakLp haa hbb hΩ₀ hΩ₀Ω
+    hspatial ?_ haa hbb hΩ₀ hΩ₀Ω
+  intro φ hφ hφc hφs
+  refine (integral_congr_ae ?_).trans ((hweak φ hφ hφc hφs).trans ?_)
+  · filter_upwards [hU] with q hq
+    rw [hq]
+  · apply Finset.sum_congr rfl
+    intro j _
+    apply integral_congr_ae
+    filter_upwards [ae_all_iff.mpr hK] with q hq
+    simp only [hq]
+    rfl
 
 end DifferentialGeometry.Analysis.Parabolic

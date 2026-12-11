@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.HalfLine
+module
+
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+
+public section
 
 noncomputable section
 open Set Topology Manifold

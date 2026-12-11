@@ -3,7 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolution
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTube.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.DoublePointFibreAgreement
+
+@[expose] public section
 
 open Set
 
@@ -22,49 +27,7 @@ theorem doublePointSet_congr {X Y : Type*} {f g : X → Y} {P : Set X} (h : EqOn
 
 theorem doublePointSet_comp_of_bijOn {X Y Z : Type*} {e : X → Y} {f : Y → Z} {P : Set X}
     {Q : Set Y} (he : BijOn e P Q) : doublePointSet (f ∘ e) P = doublePointSet f Q := by
-  apply Subset.antisymm
-  · rintro y ⟨x, hx, z, hz, hxz, hfx, hfz⟩
-    exact ⟨e x, he.mapsTo hx, e z, he.mapsTo hz, fun h => hxz (he.injOn hx hz h), hfx, hfz⟩
-  · rintro y ⟨a, ha, b, hb, hab, hfa, hfb⟩
-    obtain ⟨x, hx, rfl⟩ := he.surjOn ha
-    obtain ⟨z, hz, rfl⟩ := he.surjOn hb
-    exact ⟨x, hx, z, hz, fun h => hab (congrArg e h), hfa, hfb⟩
-
-theorem image_doublePointSet_of_injOn {X Y Z : Type*} {f : X → Y} {g : Y → Z} {P : Set X}
-    (hg : InjOn g (f '' P)) : doublePointSet (g ∘ f) P = g '' doublePointSet f P := by
-  apply Subset.antisymm
-  · rintro y ⟨x, hx, z, hz, hxz, hfx, hfz⟩
-    have h : f x = f z := hg ⟨x, hx, rfl⟩ ⟨z, hz, rfl⟩ (hfx.trans hfz.symm)
-    exact ⟨f x, ⟨x, hx, z, hz, hxz, rfl, h.symm⟩, hfx⟩
-  · rintro _ ⟨w, ⟨x, hx, z, hz, hxz, hfx, hfz⟩, rfl⟩
-    exact ⟨x, hx, z, hz, hxz, congrArg g hfx, congrArg g hfz⟩
-
-theorem spliceCore_subset_spliceCylinder : spliceCore ⊆ spliceCylinder := by
-  intro p hp
-  refine ⟨?_, hp.2⟩
-  have h : p.1 = ((0 : ℝ), (0 : ℝ)) := hp.1
-  rw [h, mem_spliceSquare]
-  norm_num
-
-theorem crossingFigure_subset_spliceCylinder : crossingFigure ⊆ spliceCylinder := by
-  rintro p ⟨h | h, ht⟩
-  · exact ⟨h.1, ht⟩
-  · exact ⟨h.1, ht⟩
-
-theorem spliceFigure_subset_spliceCylinder : spliceFigure ⊆ spliceCylinder := by
-  rintro p ⟨h | h, ht⟩
-  · exact ⟨h.1, ht⟩
-  · exact ⟨h.1, ht⟩
-
-theorem bentFigure_subset_spliceCylinder : bentFigure ⊆ spliceCylinder := by
-  rintro p ⟨h | h, ht⟩
-  · exact ⟨bentArcPos_subset_spliceSquare h, ht⟩
-  · exact ⟨bentArcNeg_subset_spliceSquare h, ht⟩
-
-theorem spliceSquareBoundary_prod_subset_spliceCylinder :
-    spliceSquareBoundary ×ˢ Icc (0 : ℝ) 1 ⊆ spliceCylinder := by
-  rintro p ⟨h, ht⟩
-  exact ⟨h.1, ht⟩
+  exact DoublePointSet.doublePointSet_comp_of_bijOn he
 
 def spliceEndDisks : Set ((ℝ × ℝ) × ℝ) := spliceSquare ×ˢ ({0, 1} : Set ℝ)
 
@@ -93,16 +56,6 @@ theorem crossSeamResolve_mem_spliceEndDisks {q : Bool × ((ℝ × ℝ) × ℝ)} 
   rcases hend with h | h
   · exact Or.inl h
   · exact Or.inr (Set.mem_singleton_iff.mpr h)
-
-structure CrossSeamTubeCore {M : Type u} [TopologicalSpace M] (chart : (ℝ × ℝ) × ℝ → M)
-    (figure double branch tube : Set M) : Prop where
-  isOpen_tube : IsOpen tube
-  continuousOn_chart : ContinuousOn chart spliceCylinder
-  injOn_chart : InjOn chart spliceCylinder
-  image_subset_tube : chart '' spliceCylinder ⊆ tube
-  image_spliceCore : chart '' spliceCore = branch
-  image_crossingFigure : chart '' crossingFigure = figure ∩ chart '' spliceCylinder
-  double_inter_tube : double ∩ tube = branch
 
 noncomputable def spliceEmbedding : ((ℝ × ℝ) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 3) :=
   ContinuousLinearEquiv.ofFinrankEq (by simp)
@@ -273,24 +226,30 @@ theorem spliceEmbedding_image_spliceCore_eq_inter :
   rw [← tubeWitnessSheetX_inter_crossingSheetY,
     Set.InjOn.image_inter spliceEmbedding.injective.injOn (subset_univ _) (subset_univ _)]
 
+theorem isOpen_spliceEmbedding_image_tubeWitnessTube :
+    IsOpen (⇑spliceEmbedding '' tubeWitnessTube) :=
+  spliceEmbedding.toHomeomorph.isOpenMap _ isOpen_tubeWitnessTube
+
+theorem spliceEmbedding_image_crossingFigure :
+    ⇑spliceEmbedding '' crossingFigure =
+      ⇑spliceEmbedding '' tubeWitnessSurface ∩ ⇑spliceEmbedding '' spliceCylinder := by
+  rw [← Set.InjOn.image_inter spliceEmbedding.injective.injOn (subset_univ _)
+    (subset_univ _), tubeWitnessSurface_inter_spliceCylinder]
+
+theorem spliceEmbedding_image_tubeWitnessDouble_inter_image_tubeWitnessTube :
+    ⇑spliceEmbedding '' tubeWitnessDouble ∩ ⇑spliceEmbedding '' tubeWitnessTube =
+      ⇑spliceEmbedding '' spliceCore := by
+  rw [← Set.InjOn.image_inter spliceEmbedding.injective.injOn (subset_univ _)
+    (subset_univ _), tubeWitnessDouble_inter_tubeWitnessTube]
+
 theorem crossSeamTubeCore_spliceEmbedding :
     CrossSeamTubeCore (M := EuclideanSpace ℝ (Fin 3)) ⇑spliceEmbedding
       (⇑spliceEmbedding '' tubeWitnessSurface) (⇑spliceEmbedding '' tubeWitnessDouble)
-      (⇑spliceEmbedding '' spliceCore) (⇑spliceEmbedding '' tubeWitnessTube) where
-  isOpen_tube := by
-    have h : IsOpen (⇑spliceEmbedding.toHomeomorph '' tubeWitnessTube) :=
-      spliceEmbedding.toHomeomorph.isOpenMap _ isOpen_tubeWitnessTube
-    exact h
-  continuousOn_chart := spliceEmbedding.continuous.continuousOn
-  injOn_chart := spliceEmbedding.injective.injOn
-  image_subset_tube := Set.image_mono spliceCylinder_subset_tubeWitnessTube
-  image_spliceCore := rfl
-  image_crossingFigure := by
-    rw [← Set.InjOn.image_inter spliceEmbedding.injective.injOn (subset_univ _)
-      (subset_univ _), tubeWitnessSurface_inter_spliceCylinder]
-  double_inter_tube := by
-    rw [← Set.InjOn.image_inter spliceEmbedding.injective.injOn (subset_univ _)
-      (subset_univ _), tubeWitnessDouble_inter_tubeWitnessTube]
+      (⇑spliceEmbedding '' spliceCore) (⇑spliceEmbedding '' tubeWitnessTube) :=
+  ⟨isOpen_spliceEmbedding_image_tubeWitnessTube, spliceEmbedding.continuous.continuousOn,
+    spliceEmbedding.injective.injOn, image_mono spliceCylinder_subset_tubeWitnessTube, rfl,
+    spliceEmbedding_image_crossingFigure,
+    spliceEmbedding_image_tubeWitnessDouble_inter_image_tubeWitnessTube⟩
 
 theorem spliceEmbedding_image_crossingFigure_ssubset_surface :
     ⇑spliceEmbedding '' crossingFigure ⊂ ⇑spliceEmbedding '' tubeWitnessSurface :=
@@ -345,25 +304,13 @@ theorem isCompact_image_spliceCylinder (T : CrossSeamTubeData hD c U) :
 theorem doublePointSet_sdiff_branchCarrier (T : CrossSeamTubeData hD c U) :
     doublePointSet D D.domain \ hD.singularSet.branchCarrier c =
       doublePointSet D D.domain \ U := by
-  apply Subset.antisymm
-  · rintro y ⟨hy, hyb⟩
-    refine ⟨hy, fun hyU => hyb ?_⟩
-    rw [← T.isTube.double_inter_tube]
-    exact ⟨hy, hyU⟩
-  · rintro y ⟨hy, hyU⟩
-    exact ⟨hy, fun hyb => hyU (T.branchCarrier_subset_tube hyb)⟩
+  rw [← T.isTube.double_inter_tube, Set.sdiff_self_inter]
 
 theorem doublePointSet_inter_image_spliceCylinder (T : CrossSeamTubeData hD c U) :
     doublePointSet D D.domain ∩ T.chart '' spliceCylinder =
-      hD.singularSet.branchCarrier c := by
-  apply Subset.antisymm
-  · rintro y ⟨hy, hcyl⟩
-    rw [← T.isTube.double_inter_tube]
-    exact ⟨hy, T.isTube.image_subset_tube hcyl⟩
-  · intro y hy
-    refine ⟨?_, T.branchCarrier_subset_image_spliceCylinder hy⟩
-    rw [← T.isTube.double_inter_tube] at hy
-    exact hy.1
+      hD.singularSet.branchCarrier c :=
+  inter_image_spliceCylinder_eq_of_inter_tube_eq T.isTube.image_subset_tube
+    T.isTube.image_spliceCore T.isTube.double_inter_tube
 
 theorem doublePointSet_sdiff_image_spliceCylinder (T : CrossSeamTubeData hD c U) :
     doublePointSet D D.domain \ hD.singularSet.branchCarrier c =
@@ -415,22 +362,9 @@ theorem mapsTo_cell_tube (R : CrossSeamRegluedData T G) :
   exact Set.image_mono spliceFigure_subset_spliceCylinder h
 
 theorem injOn_cell_tube (R : CrossSeamRegluedData T G) :
-    InjOn R.cell (G.domain ∩ ⇑G ⁻¹' (T.chart '' spliceCylinder)) := by
-  intro x hx z hz hxz
-  have hxm : R.coord x ∈ bentSource := R.bijOn_coord.mapsTo hx
-  have hzm : R.coord z ∈ bentSource := R.bijOn_coord.mapsTo hz
-  have hxs : crossSeamResolve (R.coord x) ∈ spliceFigure := by
-    rw [← image_crossSeamResolve]
-    exact ⟨_, hxm, rfl⟩
-  have hzs : crossSeamResolve (R.coord z) ∈ spliceFigure := by
-    rw [← image_crossSeamResolve]
-    exact ⟨_, hzm, rfl⟩
-  rw [R.resolved_eq hx, R.resolved_eq hz] at hxz
-  simp only [Function.comp_apply] at hxz
-  have hmodel : crossSeamResolve (R.coord x) = crossSeamResolve (R.coord z) :=
-    T.isTube.injOn_chart (spliceFigure_subset_spliceCylinder hxs)
-      (spliceFigure_subset_spliceCylinder hzs) hxz
-  exact R.bijOn_coord.injOn hx hz (injOn_crossSeamResolve hxm hzm hmodel)
+    InjOn R.cell (G.domain ∩ ⇑G ⁻¹' (T.chart '' spliceCylinder)) :=
+  ((injOn_comp_crossSeamResolve T.isTube.injOn_chart).comp R.bijOn_coord.injOn
+    R.bijOn_coord.mapsTo).congr R.resolved_eq.symm
 
 theorem doublePointSet_cell_tube (R : CrossSeamRegluedData T G) :
     doublePointSet R.cell (G.domain ∩ ⇑G ⁻¹' (T.chart '' spliceCylinder)) = ∅ :=
@@ -439,16 +373,12 @@ theorem doublePointSet_cell_tube (R : CrossSeamRegluedData T G) :
 theorem doublePointSet_reglued_tube (R : CrossSeamRegluedData T G) :
     doublePointSet G (G.domain ∩ ⇑G ⁻¹' (T.chart '' spliceCylinder)) =
       hD.singularSet.branchCarrier c := by
-  have hinj : InjOn T.chart (crossSeamInclude '' bentSource) := by
-    rw [image_crossSeamInclude]
-    exact T.isTube.injOn_chart.mono bentFigure_subset_spliceCylinder
   have hcongr : doublePointSet G (G.domain ∩ ⇑G ⁻¹' (T.chart '' spliceCylinder))
       = doublePointSet ((T.chart ∘ crossSeamInclude) ∘ R.coord)
         (G.domain ∩ ⇑G ⁻¹' (T.chart '' spliceCylinder)) :=
     doublePointSet_congr R.reglued_eq
   rw [hcongr, doublePointSet_comp_of_bijOn R.bijOn_coord,
-    image_doublePointSet_of_injOn hinj, doublePointSet_crossSeamInclude,
-    T.isTube.image_spliceCore]
+    doublePointSet_comp_crossSeamInclude T.isTube.injOn_chart, T.isTube.image_spliceCore]
 
 theorem cell_notMem_tube (R : CrossSeamRegluedData T G) {x : EuclideanSpace ℝ (Fin 2)}
     (hx : x ∈ G.domain \ ⇑G ⁻¹' (T.chart '' spliceCylinder)) :
@@ -468,33 +398,50 @@ theorem doublePointSet_cell_eq (R : CrossSeamRegluedData T G)
       doublePointSet D D.domain \ T.chart '' spliceCylinder) :
     doublePointSet R.cell R.cell.domain =
       doublePointSet D D.domain \ hD.singularSet.branchCarrier c := by
-  rw [T.doublePointSet_sdiff_image_spliceCylinder, ← hGD, R.domain_eq]
-  apply Subset.antisymm
-  · rintro y ⟨x, hx, z, hz, hxz, hyx, hyz⟩
-    rcases mem_tube_or_notMem_tube G (T.chart '' spliceCylinder) hx with hxV | hxW <;>
-      rcases mem_tube_or_notMem_tube G (T.chart '' spliceCylinder) hz with hzV | hzW
-    · exact absurd (R.injOn_cell_tube hxV hzV (hyx.trans hyz.symm)) hxz
-    · exfalso
-      have h1 : y ∈ T.chart '' spliceCylinder := by
-        rw [← hyx]; exact R.mapsTo_cell_tube hxV
-      have h2 : y ∉ T.chart '' spliceCylinder := by
-        rw [← hyz]; exact R.cell_notMem_tube hzW
-      exact h2 h1
-    · exfalso
-      have h1 : y ∈ T.chart '' spliceCylinder := by
-        rw [← hyz]; exact R.mapsTo_cell_tube hzV
-      have h2 : y ∉ T.chart '' spliceCylinder := by
-        rw [← hyx]; exact R.cell_notMem_tube hxW
-      exact h2 h1
-    · refine ⟨⟨x, hx, z, hz, hxz, ?_, ?_⟩, ?_⟩
-      · rw [← R.eqOn_compl hxW]; exact hyx
-      · rw [← R.eqOn_compl hzW]; exact hyz
-      · rw [← hyx]; exact R.cell_notMem_tube hxW
-  · rintro y ⟨⟨x, hx, z, hz, hxz, hyx, hyz⟩, hyU⟩
-    have hxU : G x ∉ T.chart '' spliceCylinder := by rw [hyx]; exact hyU
-    have hzU : G z ∉ T.chart '' spliceCylinder := by rw [hyz]; exact hyU
-    exact ⟨x, hx, z, hz, hxz, (R.eqOn_compl ⟨hx, hxU⟩).trans hyx,
-      (R.eqOn_compl ⟨hz, hzU⟩).trans hyz⟩
+  let V := T.chart '' spliceCylinder
+  have hpre : ∀ y ∉ V, G.domain ∩ ⇑R.cell ⁻¹' {y} = G.domain ∩ ⇑G ⁻¹' {y} := by
+    intro y hy
+    ext x
+    constructor
+    · rintro ⟨hx, hxy⟩
+      by_cases hxV : G x ∈ V
+      · have hxcellV : R.cell x ∈ V := R.mapsTo_cell_tube ⟨hx, hxV⟩
+        exact (hy (hxy ▸ hxcellV)).elim
+      · exact ⟨hx, (R.eqOn_compl ⟨hx, hxV⟩).symm.trans hxy⟩
+    · rintro ⟨hx, hgx⟩
+      have hgxy : G x = y := by simpa using hgx
+      have hxV : G x ∉ V := by simpa [hgxy] using hy
+      exact ⟨hx, (R.eqOn_compl ⟨hx, hxV⟩).trans hgxy⟩
+  have hdiff : doublePointSet R.cell G.domain \ V = doublePointSet G G.domain \ V :=
+    doublePointSet_sdiff_eq_of_inter_preimage_singleton_eq_off hpre
+  apply Set.Subset.antisymm
+  · intro y hy
+    have hyV : y ∉ V := by
+      intro hyV
+      have hmem : y ∈ doublePointSet R.cell (G.domain ∩ ⇑G ⁻¹' V) := by
+        rcases hy with ⟨x, hx, z, hz, hxz, hxy, hzy⟩
+        have hxG : x ∈ G.domain := by rwa [R.domain_eq] at hx
+        have hzG : z ∈ G.domain := by rwa [R.domain_eq] at hz
+        have hxV : G x ∈ V := by
+          by_contra hxnot
+          exact hxnot ((R.eqOn_compl ⟨hxG, hxnot⟩).symm.trans hxy ▸ hyV)
+        have hzV : G z ∈ V := by
+          by_contra hznot
+          exact hznot ((R.eqOn_compl ⟨hzG, hznot⟩).symm.trans hzy ▸ hyV)
+        exact ⟨x, ⟨hxG, hxV⟩, z, ⟨hzG, hzV⟩, hxz, hxy, hzy⟩
+      rw [R.doublePointSet_cell_tube] at hmem
+      exact hmem
+    have hyG : y ∈ doublePointSet G G.domain \ V := by
+      rw [← hdiff]
+      exact ⟨by rwa [R.domain_eq] at hy, hyV⟩
+    rw [hGD] at hyG
+    rwa [← T.doublePointSet_sdiff_image_spliceCylinder] at hyG
+  · rintro y hy
+    rw [T.doublePointSet_sdiff_image_spliceCylinder] at hy
+    rw [← hGD] at hy
+    rw [← hdiff] at hy
+    have hycell : y ∈ doublePointSet R.cell G.domain := hy.1
+    rwa [← R.domain_eq] at hycell
 
 theorem image_cell_subset (R : CrossSeamRegluedData T G)
     (hGim : G '' G.domain ⊆ D '' D.domain) :
@@ -524,15 +471,8 @@ theorem image_cell_inter_lateral (R : CrossSeamRegluedData T G) :
       rw [← R.image_cell_tube] at hy1
       obtain ⟨x, hx, rfl⟩ := hy1
       exact ⟨⟨x, by rw [R.domain_eq]; exact hx.1, rfl⟩, hy2⟩
-  have hright : D '' D.domain ∩ T.chart '' (spliceSquareBoundary ×ˢ Icc (0 : ℝ) 1)
-      = T.chart '' crossingFigure ∩ T.chart '' (spliceSquareBoundary ×ˢ Icc (0 : ℝ) 1) := by
-    rw [T.isTube.image_crossingFigure, Set.inter_assoc, Set.inter_eq_right.mpr hlat]
-  rw [hleft, hright,
-    ← Set.InjOn.image_inter T.isTube.injOn_chart spliceFigure_subset_spliceCylinder
-      spliceSquareBoundary_prod_subset_spliceCylinder,
-    ← Set.InjOn.image_inter T.isTube.injOn_chart crossingFigure_subset_spliceCylinder
-      spliceSquareBoundary_prod_subset_spliceCylinder,
-    crossingFigure_inter_lateral_eq_spliceFigure_inter_lateral]
+  rw [hleft, inter_image_lateral_eq_image_spliceFigure_inter_image_lateral T.isTube.injOn_chart
+    T.isTube.image_crossingFigure]
 
 end CrossSeamRegluedData
 
@@ -578,7 +518,7 @@ theorem complexity_lt_of_tube (R : CrossSeamRegluedData T G)
     hnormal.singularSet.complexity < hD.singularSet.complexity :=
   (crossSeamResolutionDataOfTube R hnormal hGim hGD e he).complexity_lt
 
-def IsCrossSeamTubeProducer (M : Type u) [TopologicalSpace M]
+def HasCrossSeamTube (M : Type u) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] : Prop :=
   ∀ (D : SingularTwoCell M) (BdM B : Set M) (hD : NormalSingularCellData D BdM B)
     (c : hD.singularSet.Branch), hD.singularSet.IsBoundaryBranch c →

@@ -1,17 +1,18 @@
-import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
-import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceRadius
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChart
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+module
 
-/-!
-# Native plane coordinates and actual coarse-chart anchor consumers
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.Complemented
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Topology.UniformSpace.Dini
+public import DifferentialGeometry.Geometry.Comparison.RiemannianOutwardPoint
+public import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
+public import DifferentialGeometry.Geometry.Comparison.GradientLipschitz
+public import DifferentialGeometry.Geometry.Metric.TangentNorm
+public import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceRadius
 
-The exact plane isometry transports the original comparison map. All four
-prescribed anchors lie in the actual approximation source, not merely in the
-coarse chart's larger ball.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,17 +20,16 @@ noncomputable section
 
 open Set Metric Bundle Manifold DifferentialGeometry.Analysis
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-namespace GC.MetricGeometry
-
+namespace DifferentialGeometry.Geometry.Collapse
 
 def planeReferenceIsometry : WithLp 2 (ℝ × ℝ) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) where
   toLinearEquiv := (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).toLinearEquiv.trans
@@ -52,7 +52,6 @@ def planeReferenceIsometry : WithLp 2 (ℝ × ℝ) ≃ₗᵢ[ℝ] EuclideanSpace
     planeReferenceIsometry z 1 = z.snd := by
   simp [planeReferenceIsometry, euclideanPlaneProdEquiv_symm_apply]
 
-
 def planeReferenceProductIsometry :
     WithLp 2 (ℝ × ℝ) ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin 2) × PUnit.{1}) :=
   planeReferenceIsometry.toIsometryEquiv.trans
@@ -71,7 +70,7 @@ theorem exists_planeReference_rankTwo_source (hΔ : 0 < Δ) (hν : 0 < ν) (hν1
       z.snd ∈ Icc 0 (100 * Δ) → ∃ y ∈ ball p (200 * Δ), dist (Q y) z ≤ τ * Δ)
     (hx : x ∈ ball p (15 * Δ)) (hlow : 8 / 100 * Δ ≤ (Q x).snd)
     (hhigh : (Q x).snd ≤ 102 / 10 * Δ) :
-    ∃ F : KleinerLottApprox x
+    ∃ F : KleinerLottApproximation.KleinerLottApprox x
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), (PUnit.unit : PUnit.{1}))) ν,
       (∀ y, (F.toFun y).fst = planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y)) ∧
       ∃ A B : Fin 2 → X,
@@ -108,7 +107,7 @@ theorem exists_planeReference_rankTwo_source (hΔ : 0 < Δ) (hν : 0 < ν) (hν1
       hΔ zero_lt_one hτ (by simpa only [one_mul] using hanchors)
       hQp hdist hcover hx hlow hhigh hv
     have has : a ∈ ball x ν⁻¹ := by simpa only [Metric.mem_ball, inv_one, one_mul] using hs
-    have ha200 := ball_subset_ball (by linarith : 20 * Δ ≤ 200 * Δ) ha
+    have ha200 := _root_.Metric.ball_subset_ball (by linarith : 20 * Δ ≤ 200 * Δ) ha
     have hfa : F.toFun a = e (Q a - Q x) := by
       change e (F₀.toFun a) = e (Q a - Q x)
       rw [hF₀ a, planeComparisonMap_of_mem ha200, inv_one, one_smul]
@@ -131,7 +130,7 @@ theorem exists_planeReference_rankTwo_source (hΔ : 0 < Δ) (hν : 0 < ν) (hν1
   exact ⟨F, hfst, A, B, fun j => ⟨hAp j, hAx j, hAQ j, hAF j⟩,
     fun j => ⟨hBp j, hBx j, hBQ j, hBF j⟩⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -148,7 +147,7 @@ theorem exists_coarse_edge_reference_parameters {β ε R : ℝ}
         [SigmaCompactSpace M] [CompleteSpace M]
         [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-        (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+        (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
         (Q : M → WithLp 2 (ℝ × ℝ)) (p : M) (A : Set M),
       (∀ y ∈ ball p (10000 * Δ), SectionalBoundedBelowAt g y (-κ ^ 2)) →
       Q p = 0 →
@@ -186,11 +185,11 @@ theorem exists_coarse_edge_reference_parameters {β ε R : ℝ}
             (if i = j then 1 else 0)| < ε ^ 2 / 40 + 2 * ε + ε ^ 2) ∧
         ∀ q : ℝ, (hq : 99 / 100 ≤ q) → q ≤ 101 / 100 →
           (letI := mM.rescale q⁻¹ (inv_pos.mpr (lt_of_lt_of_le (by norm_num) hq));
-            ∃ Φ : KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
+            ∃ Φ : KleinerLottApproximation.KleinerLottApprox x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β,
               ∀ y, Φ.toFun y = @planeComparisonMap M mM Q p x Δ q y)
     := by
   obtain ⟨s₀, hs₀, ν₀, hν₀, hparams⟩ :=
-    exists_smooth_long_reference_parameters.{uE, uH, uM, 0} (b := 305) (ρ := 400)
+    Comparison.Toponogov.exists_smooth_long_reference_parameters.{uE, uH, uM, 0} (b := 305) (ρ := 400)
       (by norm_num) (by norm_num) (by norm_num) hR hε hε1
   obtain ⟨Δ₀, hΔ₀⟩ := exists_gt (max (max (40 * s₀) (100000 / β))
     (max (max (30 / ν₀) (R + 4)) 1000))
@@ -253,7 +252,7 @@ theorem exists_coarse_edge_reference_parameters {β ε R : ℝ}
     hborder hbordercover x hx hxA hxA'
   have hb := coarseBorder_abs_infDist_sub_height_le hΔpos
     (hτbound.trans (by norm_num)) hQp hdist hheight hpA hborder hbordercover
-    (ball_subset_ball (by linarith) hx)
+    (_root_.Metric.ball_subset_ball (by linarith) hx)
   have hτΔ : τ * Δ ≤ Δ / 10000 := by nlinarith
   have hlow : 8 / 100 * Δ ≤ (Q x).snd := by linarith [(abs_le.mp hb).2]
   have hhigh : (Q x).snd ≤ 102 / 10 * Δ := by linarith [(abs_le.mp hb).1]
@@ -282,118 +281,4 @@ theorem exists_coarse_edge_reference_parameters {β ε R : ℝ}
     exact (exists_planeComparison_of_infDist hΔ1 hβ hβsmall hβΔ hτbound hτβ
       hQp hdist hheight hcover hpA hborder hbordercover hx hxA hxA' hq hq').1
 
-
-section BufferedLipschitz
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [SigmaCompactSpace M] [CompleteSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-theorem edgeReferenceCoordinates_lipschitz
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {f : Fin 2 → M → ℝ} {x : M} {a c : ℝ} (hc : 0 ≤ c)
-    (hf : ∀ j, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (f j) (ball x (3 * a)))
-    (hgram : ∀ y ∈ ball x (3 * a), ∀ i j,
-      |g.inner y (gradFun g (f i) y) (gradFun g (f j) y) -
-        (if i = j then 1 else 0)| ≤ c)
-    {y z : M} (hy : y ∈ ball x a) (hz : z ∈ ball x a) :
-    ‖edgeReferenceCoordinates f y - edgeReferenceCoordinates f z‖ ≤
-      Real.sqrt (1 + 4 * c) * dist y z := by
-  have hχ := edgeReferenceCoordinates_smooth hf
-  have hfAt (y : M) (hy : y ∈ ball x (3 * a)) (j : Fin 2) :=
-    ((hf j).contMDiffAt (Metric.isOpen_ball.mem_nhds hy))
-  apply norm_sub_le_of_gradFun_inner_le_on_ball g hEnorm ?_ ?_ hy hz
-  · intro e he y hy
-    exact ((innerSL ℝ e).contDiff.contMDiff.comp_contMDiffOn hχ).contMDiffAt
-      (Metric.isOpen_ball.mem_nhds hy) |>.mdifferentiableAt (by simp)
-  · intro e he y hy
-    rw [← norm_tangent_eq_sqrt_gInner hEnorm,
-      edgeReferenceCoordinates_covector_gradient g hEnorm (hfAt y hy)]
-    calc
-      _ ≤ ‖(mvfderiv (I := I) (edgeReferenceCoordinates f) y).adjoint‖ * ‖e‖ :=
-        ContinuousLinearMap.le_opNorm _ _
-      _ = ‖mvfderiv (I := I) (edgeReferenceCoordinates f) y‖ := by
-        rw [LinearIsometryEquiv.norm_map, he, mul_one]
-      _ ≤ Real.sqrt (1 + 4 * c) :=
-        edgeReferenceCoordinates_operator_bound g hEnorm hc (hfAt y hy) (hgram y hy)
-
-end BufferedLipschitz
-
-theorem edgeReference_image_clauses {X : Type*} [MetricSpace X] {x : X} {β γ : ℝ}
-    (hβ : 0 < β) (hβγ : β < γ / 1000) (hγ : 0 < γ) (hγ1 : γ < 1 / 100)
-    (F : KleinerLottApprox x (0 : EuclideanSpace ℝ (Fin 2)) β)
-    (χ : X → EuclideanSpace ℝ (Fin 2)) (hχ0 : χ x = 0)
-    (hclose : ∀ y ∈ ball x 100, ‖χ y - F.toFun y‖ < γ)
-    (hLip : ∀ y ∈ ball x 100, ∀ z ∈ ball x 100,
-      ‖χ y - χ z‖ ≤ (1 + γ / 4) * dist y z) :
-    (∀ y ∈ ball x 100, infDist (χ y) (ball (0 : EuclideanSpace ℝ (Fin 2)) 100) < 25 * γ) ∧
-      ∀ v ∈ ball (0 : EuclideanSpace ℝ (Fin 2)) 100,
-        ∃ y ∈ ball x 100, ‖χ y - v‖ < 25 * γ
-    := by
-  have hβ1 : β < 1 / 1000 := by linarith
-  have hbudget : (200 : ℝ) < β⁻¹ - β := by
-    have hi : (1000 : ℝ) < β⁻¹ := (lt_inv_comm₀ (by norm_num) hβ).mpr (by linarith)
-    linarith
-  have hx : x ∈ ball x 100 := mem_ball_self (by norm_num)
-  refine ⟨?_, ?_⟩
-  · intro y hy
-    let v := (1 + γ / 4)⁻¹ • χ y
-    have hv : v ∈ ball (0 : EuclideanSpace ℝ (Fin 2)) 100 := by
-      rw [Metric.mem_ball, dist_zero_right, norm_smul, Real.norm_eq_abs,
-        abs_of_pos (inv_pos.mpr (by linarith : 0 < 1 + γ / 4))]
-      have hh := hLip y hy x hx
-      rw [hχ0, sub_zero] at hh
-      rw [← div_eq_inv_mul]
-      apply (div_lt_iff₀ (by linarith : 0 < 1 + γ / 4)).mpr
-      nlinarith [Metric.mem_ball.mp hy]
-    have he : ‖χ y - v‖ < 25 * γ := by
-      have hid : χ y - v = (γ / 4) • v := by
-        calc
-          χ y - v = (1 - (1 + γ / 4)⁻¹) • χ y := by dsimp [v]; module
-          _ = (γ / 4) • v := by
-            dsimp [v]
-            rw [smul_smul]
-            congr 1
-            field_simp
-            ring
-      rw [hid, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity : 0 < γ / 4)]
-      have hn : ‖v‖ < 100 := by simpa only [Metric.mem_ball, dist_zero_right] using hv
-      nlinarith
-    exact (infDist_le_dist_of_mem hv).trans_lt (by simpa only [dist_eq_norm] using he)
-  · intro v hv
-    have hvnorm : ‖v‖ < 100 := by simpa only [Metric.mem_ball, dist_zero_right] using hv
-    let w := (1 - γ / 8) • v
-    have hw0 : 0 < 1 - γ / 8 := by linarith
-    have hwnorm : ‖w‖ < 100 * (1 - γ / 8) := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hw0]
-      nlinarith
-    obtain ⟨y, hy, he⟩ := F.coverage_witness w (by
-      rw [dist_zero_right]
-      linarith)
-    have hyr := (abs_le.mp (F.radial_error y hy)).1
-    rw [dist_zero_right] at hyr
-    have hnorm := norm_le_norm_sub_add (F.toFun y) w
-    have hdist : ‖F.toFun y - w‖ < 2 * β := by
-      rw [norm_sub_rev]
-      simpa only [dist_eq_norm] using he
-    have hy100 : y ∈ ball x 100 := by
-      change dist y x < 100
-      nlinarith
-    refine ⟨y, hy100, ?_⟩
-    have hshift : ‖w - v‖ < 25 * γ / 2 := by
-      have hid : w - v = -(γ / 8) • v := by dsimp [w]; module
-      rw [hid, norm_smul, Real.norm_eq_abs, abs_neg,
-        abs_of_pos (by positivity : 0 < γ / 8)]
-      nlinarith
-    have htri := dist_triangle (χ y) (F.toFun y) v
-    simp only [dist_eq_norm] at htri
-    have htri' := dist_triangle (F.toFun y) w v
-    simp only [dist_eq_norm] at htri'
-    linarith [hclose y hy100]
-
 end DifferentialGeometry.Geometry.Collapse
-

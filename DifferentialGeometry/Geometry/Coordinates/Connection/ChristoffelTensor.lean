@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
-import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Basic
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
+public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+public import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Basic
+
+public section
+
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.Connection
 
 noncomputable section
 
-open Bundle Module DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Module DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
 open scoped BigOperators Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -29,15 +33,15 @@ theorem tensor12Comp_connectionDifferenceTensorAt
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     {x : M} (hx : x ∈ u) (i j k : Idx) :
-    tensor12CompInFrame (I := I)
+    Fields.tensor12CompInFrame (I := I)
         (fun y : M => connectionDifferenceTensorAt (I := I) cov cov' y)
         frame hframe x hx k i j =
       christoffelSymbolDifferenceInFrame cov cov' frame hframe x i j k := by
   classical
-  unfold tensor12CompInFrame tensorRSComponentInFrame
+  unfold Fields.tensor12CompInFrame Fields.tensorRSComponentInFrame
     christoffelSymbolDifferenceInFrame
   change
-    componentRSField (I := I) (hframe.toBasisAt hx)
+    TensorField.Coordinates.componentRSField (I := I) (hframe.toBasisAt hx)
         (connectionDifferenceTensorAt (I := I) cov cov' x)
         (fun _ : Fin 1 => k)
         (fun q : Fin 2 => if q = 0 then i else j) =
@@ -56,13 +60,13 @@ theorem normSqRS_connectionDifferenceTensorAt_eq_christoffel_sum
     (hframe : IsLocalFrameOn I E 1 frame u)
     {x : M} (hx : x ∈ u)
     (hinv :
-      MetricInverseInBasis (I := I) g x (hframe.toBasisAt hx)
-        (identityInvMetric (Idx := Idx))) :
-    normSqRS (I := I) (g := g) (x := x) 1 2
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x (hframe.toBasisAt hx)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Idx))) :
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSqRS (I := I) (g := g) (x := x) 1 2
         (connectionDifferenceTensorAt (I := I) cov cov' x) =
       ∑ k : Idx, ∑ i : Idx, ∑ j : Idx,
         (christoffelSymbolDifferenceInFrame cov cov' frame hframe x i j k) ^ 2 := by
-  rw [normSqRS_one_two_identity_eq_sum (I := I) g x
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.normSqRS_one_two_identity_eq_sum (I := I) g x
     (hframe.toBasisAt hx) hinv
     (connectionDifferenceTensorAt (I := I) cov cov' x)]
   apply Finset.sum_congr rfl
@@ -78,4 +82,4 @@ theorem normSqRS_connectionDifferenceTensorAt_eq_christoffel_sum
 
 end
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.Connection

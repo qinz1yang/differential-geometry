@@ -1,14 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension.DensityBounds
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.DataBounds
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.UniformDifferenceQuotient
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.ChartBilinearVariationalIdentity
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.SubstitutionNonSmooth
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.Coercivity
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.Cutoff
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.SolutionDifferenceQuotient
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.TestFunction
+module
 
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension.DensityBounds
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.Coercivity
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.DataBounds
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.SolutionDifferenceQuotient
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.TestFunction
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.UniformDifferenceQuotient
+public import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,30 +16,22 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartBilinearH1Compl
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
+open DifferentialGeometry.Analysis.Elliptic.MetricExtension
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTranslatedCutoffDiffQuot
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeSmoothApprox
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionDischargeAssembly
-open DifferentialGeometry.Analysis.Sobolev.SubstitutionNonSmoothChartBilinear
-open DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitutionNonSmooth
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -85,14 +77,8 @@ private lemma extendedDensity_contDiff
     exact contDiffOn_const.congr (fun y hy => hf_eq_const y hy)
   exact contDiff_of_contDiffOn_union_of_isOpen hf_on_s hf_on_t hcov hs_open ht_open
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma extendedDensity_eq_density_of_chi_one
-    (g : SmoothRiemannianMetric I M) (α : M) {χ : EuclN → ℝ} {y : EuclN}
-    (hχ_one : χ y = 1) :
-    extendedDensity (I := I) g α χ y = densityOnEuclid (I := I) g α y := by
-  unfold extendedDensity
-  rw [hχ_one]; ring
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem exists_smooth_metric_extension_with_density
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -106,97 +92,27 @@ private theorem exists_smooth_metric_extension_with_density
   classical
   have hO : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
-  obtain ⟨δ, δ_pos, hδ_subset⟩ := hK.exists_cthickening_subset_open hO hK_target
-  set Ω' : Set EuclN := Metric.thickening δ K with hΩ'_def
-  set K' : Set EuclN := Metric.cthickening δ K with hK'_def
-  have hΩ'_open : IsOpen Ω' := Metric.isOpen_thickening
-  have hK'_compact : IsCompact K' := hK.cthickening (r := δ)
-  have h_K_in_Ω' : K ⊆ Ω' := Metric.self_subset_thickening δ_pos K
-  have h_Ω'_in_K' : Ω' ⊆ K' := Metric.thickening_subset_cthickening δ K
-  have h_K'_in_chart : K' ⊆ chartTargetEuclid (I := I) (M := M) α := hδ_subset
-  obtain ⟨χ, hχ_smooth, hχ_support, hχ_one_nhds, hχ_tsupp, hχ_range⟩ :=
-    DifferentialGeometry.Analysis.exists_bump_compact
-      (K := K) (U := Ω') hK hΩ'_open h_K_in_Ω'
-  have hχ_one : ∀ x ∈ K, χ x = 1 := fun _ hx =>
-    hχ_one_nhds.self_of_nhdsSet hx
-  have hχ_tsupp_chart : tsupport χ ⊆ chartTargetEuclid (I := I) (M := M) α := by
-    intro y hy
-    have h1 : y ∈ Ω' := hχ_tsupp hy
-    exact (h_Ω'_in_K'.trans h_K'_in_chart) h1
-  have hχ_tsupp_compact : IsCompact (tsupport χ) := hχ_support
-  obtain ⟨lamK0, hlamK0_pos, hlamK0_bound⟩ :=
-    exists_uniform_lower_bound_on_compact (I := I) g α hχ_tsupp_compact hχ_tsupp_chart
-  set lamK : ℝ := min 1 lamK0 with hlamK_def
-  have hlamK_pos : 0 < lamK := lt_min one_pos hlamK0_pos
-  have hlamK_le_one : lamK ≤ 1 := min_le_left _ _
-  have hlamK_le_lamK0 : lamK ≤ lamK0 := min_le_right _ _
-  have hlamK0_bound_for_lamK : ∀ y ∈ tsupport χ, ∀ ξ : EuclN,
-      lamK * ‖ξ‖ ^ 2 ≤
-        ⟪ξ, DeGiorgi.matMulE
-          (Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
-            weightedInvGramOnEuclid (I := I) g α i j y)) ξ⟫_ℝ := by
-    intro y hy ξ
-    have h0 := hlamK0_bound y hy ξ
-    have h_norm_sq_nn : 0 ≤ ‖ξ‖ ^ 2 := sq_nonneg _
-    have h_le : lamK * ‖ξ‖ ^ 2 ≤ lamK0 * ‖ξ‖ ^ 2 :=
-      mul_le_mul_of_nonneg_right hlamK_le_lamK0 h_norm_sq_nn
-    linarith
-  let aFun : EuclN → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun y => Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
-      extendedMatrix (I := I) g α χ i j y)
-  have h_a_smooth : ∀ i j : Fin (Module.finrank ℝ E),
-      ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN => aFun y i j) := by
-    intro i j
-    change ContDiff ℝ (⊤ : ℕ∞) (extendedMatrix (I := I) g α χ i j)
-    exact extendedMatrix_contDiff (I := I) g α
-      (χ := χ) hχ_smooth hχ_tsupp_chart i j
-  have h_a_symm : ∀ y i j, aFun y i j = aFun y j i := by
-    intro y i j
-    change extendedMatrix (I := I) g α χ i j y =
-      extendedMatrix (I := I) g α χ j i y
-    exact extendedMatrix_symm (I := I) g α
-      (χ := χ) hχ_tsupp_chart i j y
-  have h_a_coercive : ∀ y ∈ (Set.univ : Set EuclN), ∀ ξ : EuclN,
-      lamK * ‖ξ‖ ^ 2 ≤ ⟪ξ, DeGiorgi.matMulE (aFun y) ξ⟫_ℝ := by
-    intro y _ ξ
-    change lamK * ‖ξ‖ ^ 2 ≤
-      ⟪ξ, DeGiorgi.matMulE
-        (Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
-          extendedMatrix (I := I) g α χ i j y)) ξ⟫_ℝ
-    exact extendedMatrix_coercive (I := I) g α
-      (χ := χ) hχ_range hχ_tsupp_chart hlamK_le_one
-      hlamK0_bound_for_lamK y ξ
-  let cFun : EuclN → ℝ := extendedDensity (I := I) g α χ
-  have h_c_smooth : ContDiff ℝ (⊤ : ℕ∞) cFun :=
-    extendedDensity_contDiff (I := I) g α hχ_smooth hχ_tsupp_chart
-  let B : SmoothEllipticBilinearForm (Module.finrank ℝ E) (Set.univ : Set EuclN) :=
-    { a := aFun
-      c := cFun
-      symm := h_a_symm
-      smooth_a := h_a_smooth
-      smooth_c := h_c_smooth
-      lam := lamK
-      capLam := max lamK 1
-      ellipticity_pos := hlamK_pos
-      ellipticity_le_upper := le_max_left _ _
-      coercive := h_a_coercive }
-  have h_agree_a : ∀ y ∈ K, ∀ i j : Fin (Module.finrank ℝ E),
-      B.a y i j = weightedInvGramOnEuclid (I := I) g α i j y := by
-    intro y hy i j
-    change extendedMatrix (I := I) g α χ i j y =
-      weightedInvGramOnEuclid (I := I) g α i j y
-    have hχ_y : χ y = 1 := hχ_one y hy
-    unfold extendedMatrix
-    rw [hχ_y]; ring
-  have h_agree_c : ∀ y ∈ K, B.c y = densityOnEuclid (I := I) g α y := by
-    intro y hy
-    change extendedDensity (I := I) g α χ y = densityOnEuclid (I := I) g α y
-    exact extendedDensity_eq_density_of_chi_one (I := I) g α (hχ_one y hy)
-  exact ⟨B, h_agree_a, h_agree_c⟩
-
+  obtain ⟨B, hBa, hBc, _⟩ :=
+    DifferentialGeometry.Analysis.exists_smoothEllipticBilinearForm_extension_of_compact_density
+      (d := Module.finrank ℝ E)
+      (Ω := chartTargetEuclid (I := I) (M := M) α) (K := K)
+      hO hK hK_target
+      (A := fun y => Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
+        weightedInvGramOnEuclid (I := I) g α i j y))
+      (c := densityOnEuclid (I := I) g α)
+      (fun i j => weightedInvGramOnEuclid_contDiffOn (I := I) g α i j)
+      (densityOnEuclid_contDiffOn (I := I) g α)
+      (fun y hy i j => weightedInvGramOnEuclid_symm_of_mem (I := I) g α i j hy)
+      (fun y hy => weightedInvGramOnEuclid_posDef (I := I) g α hy)
+      (fun y hy => densityOnEuclid_pos (I := I) g α hy)
+  refine ⟨B, ?_, ?_⟩
+  · intro y hy i j
+    exact congrFun (congrFun (hBa y hy) i) j
+  · intro y hy
+    exact hBc y hy
 
 theorem uniform_diffQuot_weakPartial_bound_quantitative
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hη_support : HasCompactSupport η)
@@ -213,7 +129,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
     (hΩ''_meas : MeasurableSet Ω'') :
     ∃ C_geom : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ,
       (∀ i k, 0 ≤ C_geom i k) ∧
-      ∀ (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
+      ∀ (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α)
         ⦃i k : Fin (Module.finrank ℝ E)⦄ ⦃h : ℝ⦄,
         0 < |h| → |h| ≤ R₀ →
           eLpNorm
@@ -248,8 +164,8 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
   obtain ⟨δ, hδ_pos, hδ_in_chart⟩ :=
     hΩ'_compact.exists_cthickening_subset_open h_chart_open hΩ'_chart
   set K_χ : Set EuclN := Metric.cthickening (δ / 2) (closure Ω') with hK_χ_def
-  have hδ_half_pos : 0 < δ / 2 := by linarith
-  have hδ_half_lt_δ : δ / 2 < δ := by linarith
+  have hδ_half_pos : 0 < δ / 2 := half_pos hδ_pos
+  have hδ_half_lt_δ : δ / 2 < δ := half_lt_self hδ_pos
   have hK_χ_compact : IsCompact K_χ := hΩ'_compact.cthickening
   have hK_χ_in_thick_δ : K_χ ⊆ Metric.thickening δ (closure Ω') := by
     intro x hx
@@ -443,8 +359,12 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
       have h1 : |χ x| ≤ M_χ := hM_χ_bd x
       have h2 : |densityOnEuclid (I := I) g α x| ≤ M_d := hM_d_bd x hx
       have h3 : 0 ≤ |D.fChart x| := abs_nonneg _
-      nlinarith [abs_nonneg (χ x), abs_nonneg (densityOnEuclid (I := I) g α x),
-        mul_le_mul h1 h2 (abs_nonneg _) hM_χ_nn]
+      calc
+        |χ x| * (|densityOnEuclid (I := I) g α x| * |D.fChart x|)
+            ≤ M_χ * (M_d * |D.fChart x|) :=
+          mul_le_mul h1 (mul_le_mul_of_nonneg_right h2 h3)
+            (mul_nonneg (abs_nonneg _) h3) hM_χ_nn
+        _ = (M_χ * M_d) * |D.fChart x| := (mul_assoc _ _ _).symm
     have h_const_lp : MemLp (fun x => (M_χ * M_d) * D.fChart x) 2
         ((volume : Measure EuclN).restrict (tsupport χ)) :=
       hf_l2_support.const_mul (M_χ * M_d)
@@ -461,7 +381,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
         rw [this, hχx, zero_mul]
     have h_indicator_lp :
         MemLp ((tsupport χ).indicator f_g) 2 (volume : Measure EuclN) :=
-      (MeasureTheory.memLp_indicator_iff_restrict h_support_meas).mpr h_restrict_lp
+      (MeasureTheory.memLp_indicator_iff_restrict h_support_meas.nullMeasurableSet).mpr h_restrict_lp
     rw [h_indicator_eq] at h_indicator_lp
     exact h_indicator_lp
   have hf_g_l2_local : ∀ {Ω'_in : Set EuclN}, IsCompact (closure Ω'_in) →
@@ -608,9 +528,9 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
       ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
       ∀ (k : Fin (Module.finrank ℝ E)),
         ∀ x : EuclN,
-          DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             (d := Module.finrank ℝ E) k h η u_g x =
-          DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+          DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
             (d := Module.finrank ℝ E) k h η D.uChart x := by
     intro h hh hh_le k x
     have hnh : (-h) ≠ 0 := neg_ne_zero.mpr hh
@@ -621,7 +541,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
           (d := Module.finrank ℝ E) k h D.uChart y := by
       intro y
       by_cases hη_y : η y = 0
-      · rw [hη_y]; ring
+      · simp only [hη_y, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul]
       · have hy_in_support : y ∈ tsupport η :=
           subset_tsupport η (Function.mem_support.mpr hη_y)
         rw [h_diffQuot_u_g_eq_on_tsupport hh hh_le k y hy_in_support]
@@ -643,7 +563,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
   have h_v_test_sq :
       ∀ (k : Fin (Module.finrank ℝ E)),
       ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
-        ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x)^2 ∂(volume : Measure EuclN) ≤
           8 * N^2 *
             ∫ x in tsupport η,
@@ -654,16 +574,16 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
             ∂(volume : Measure EuclN) := by
     intro k h hh hh_le
     have h_LHS_eq :
-        ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x)^2 ∂(volume : Measure EuclN) =
-        ∫ x, (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        ∫ x, (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η D.uChart x)^2 ∂(volume : Measure EuclN) := by
       refine integral_congr_ae ?_
       refine Filter.Eventually.of_forall ?_
       intro x
-      change (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+      change (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x)^2 =
-        (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+        (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η D.uChart x)^2
       rw [h_nirenberg_eq hh hh_le k x]
     have h_RHS_1_eq :
@@ -691,7 +611,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
         (η x)^2 *
           (DifferentialGeometry.Analysis.Sobolev.diffQuot k h (D.weakPartial k) x)^2
       by_cases hη_x : η x = 0
-      · rw [hη_x]; ring
+      · simp only [hη_x, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul]
       · have hx_in_support : x ∈ tsupport η :=
           subset_tsupport η (Function.mem_support.mpr hη_x)
         rw [h_diffQuot_g_g_eq_on_tsupport hh hh_le k k x hx_in_support]
@@ -728,10 +648,10 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h u_g x
             ∂(volume : Measure EuclN)| +
         |∫ x in (Set.univ : Set EuclN), f_g x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x| +
         |∫ x in (Set.univ : Set EuclN), B.c x * u_g x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x ∂(volume : Measure EuclN)| := by
     intro k h hh hh_le
     have h_LHS_eq :
@@ -753,7 +673,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
             ∑ l : Fin (Module.finrank ℝ E),
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h (D.weakPartial l) x ^ 2
       by_cases hη_x : η x = 0
-      · rw [hη_x]; ring
+      · simp only [hη_x, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul]
       · have hx_in_support : x ∈ tsupport η :=
           subset_tsupport η (Function.mem_support.mpr hη_x)
         congr 1
@@ -789,7 +709,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h (D.weakPartial i) x *
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h D.uChart x
       by_cases hη_x : η x = 0
-      · rw [hη_x]; ring
+      · simp only [hη_x, mul_zero, zero_mul]
       · have hx_in_support : x ∈ tsupport η :=
           subset_tsupport η (Function.mem_support.mpr hη_x)
         rw [h_diffQuot_g_g_eq_on_tsupport hh hh_le k i x hx_in_support,
@@ -819,7 +739,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
             ((D.weakPartial i) x) *
             DifferentialGeometry.Analysis.Sobolev.diffQuot k h (D.weakPartial j) x
       by_cases hη_x : η x = 0
-      · rw [hη_x]; ring
+      · simp only [hη_x, zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero, zero_mul]
       · have hx_in_support : x ∈ tsupport η :=
           subset_tsupport η (Function.mem_support.mpr hη_x)
         have hx_in_closure : x ∈ closure Ω' := h_tsupp_subset_closure hx_in_support
@@ -854,7 +774,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
             ((D.weakPartial i) x) *
             DifferentialGeometry.Analysis.Sobolev.diffQuot k h D.uChart x
       by_cases hη_x : η x = 0
-      · rw [hη_x]; ring
+      · simp only [hη_x, mul_zero, zero_mul]
       · have hx_in_support : x ∈ tsupport η :=
           subset_tsupport η (Function.mem_support.mpr hη_x)
         have hx_in_closure : x ∈ closure Ω' := h_tsupp_subset_closure hx_in_support
@@ -862,117 +782,29 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
             h_diffQuot_u_g_eq_on_tsupport hh hh_le k x hx_in_support]
     have h_f_term_eq :
         ∫ x in (Set.univ : Set EuclN), f_g x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x =
         ∫ x in (Set.univ : Set EuclN),
             (densityOnEuclid (I := I) g α x * D.fChart x) *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η D.uChart x := by
       refine setIntegral_congr_ae MeasurableSet.univ ?_
       refine Filter.Eventually.of_forall ?_
       intro x _
       have h_support_subset :
           Function.support
-            (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η D.uChart) ⊆
             Metric.cthickening |h| (tsupport η) := by
-        intro y hy
-        rw [Function.mem_support] at hy
-        have hnh : (-h) ≠ 0 := neg_ne_zero.mpr hh
-        change DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k (-h)
-            (fun y₁ => (η y₁)^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h D.uChart y₁) y ≠ 0 at hy
-        rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_apply_of_ne
-            (d := Module.finrank ℝ E) k hnh] at hy
-        have h_num_ne :
-            (η (y + (-h) • EuclideanSpace.single k 1))^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h D.uChart
-                  (y + (-h) • EuclideanSpace.single k 1) -
-            (η y)^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h D.uChart y ≠ 0 := by
-          intro h_zero
-          apply hy
-          rw [h_zero, zero_div]
-        by_cases hη_y : η y = 0
-        · have h_first_zero : (η y)^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h D.uChart y = 0 := by
-            rw [hη_y]; ring
-          rw [h_first_zero, sub_zero] at h_num_ne
-          have h_eta_shift_ne : η (y + (-h) • EuclideanSpace.single k 1) ≠ 0 := by
-            intro h_zero
-            apply h_num_ne
-            rw [show (η (y + (-h) • EuclideanSpace.single k 1))^2 = 0 from by
-              rw [h_zero]; ring, zero_mul]
-          have h_shift_in_support :
-              y + (-h) • EuclideanSpace.single k 1 ∈ tsupport η :=
-            subset_tsupport η (Function.mem_support.mpr h_eta_shift_ne)
-          refine Metric.mem_cthickening_of_dist_le _ _ |h| (tsupport η)
-            h_shift_in_support ?_
-          rw [dist_eq_norm]
-          have h_diff_eq : y - (y + (-h) • EuclideanSpace.single k 1) =
-              h • EuclideanSpace.single k 1 := by
-            rw [sub_add_eq_sub_sub, sub_self, zero_sub, neg_smul, neg_neg]
-          rw [h_diff_eq, norm_smul]
-          have hsing : ‖(EuclideanSpace.single k (1 : ℝ) : EuclN)‖ = 1 := by simp
-          rw [hsing, mul_one, Real.norm_eq_abs]
-        · exact Metric.self_subset_cthickening _
-            (subset_tsupport η (Function.mem_support.mpr hη_y))
+        exact (subset_tsupport _).trans
+          (tsupport_nirenbergTestFunction_subset η D.uChart k h)
       have h_support_subset_u_g :
           Function.support
-            (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g) ⊆
             Metric.cthickening |h| (tsupport η) := by
-        intro y hy
-        rw [Function.mem_support] at hy
-        have hnh : (-h) ≠ 0 := neg_ne_zero.mpr hh
-        change DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k (-h)
-            (fun y₁ => (η y₁)^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h u_g y₁) y ≠ 0 at hy
-        rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_apply_of_ne
-            (d := Module.finrank ℝ E) k hnh] at hy
-        have h_num_ne :
-            (η (y + (-h) • EuclideanSpace.single k 1))^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h u_g
-                  (y + (-h) • EuclideanSpace.single k 1) -
-            (η y)^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h u_g y ≠ 0 := by
-          intro h_zero
-          apply hy
-          rw [h_zero, zero_div]
-        by_cases hη_y : η y = 0
-        · have h_first_zero : (η y)^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h u_g y = 0 := by
-            rw [hη_y]; ring
-          rw [h_first_zero, sub_zero] at h_num_ne
-          have h_eta_shift_ne : η (y + (-h) • EuclideanSpace.single k 1) ≠ 0 := by
-            intro h_zero
-            apply h_num_ne
-            rw [show (η (y + (-h) • EuclideanSpace.single k 1))^2 = 0 from by
-              rw [h_zero]; ring, zero_mul]
-          have h_shift_in_support :
-              y + (-h) • EuclideanSpace.single k 1 ∈ tsupport η :=
-            subset_tsupport η (Function.mem_support.mpr h_eta_shift_ne)
-          refine Metric.mem_cthickening_of_dist_le _ _ |h| (tsupport η)
-            h_shift_in_support ?_
-          rw [dist_eq_norm]
-          have h_diff_eq : y - (y + (-h) • EuclideanSpace.single k 1) =
-              h • EuclideanSpace.single k 1 := by
-            rw [sub_add_eq_sub_sub, sub_self, zero_sub, neg_smul, neg_neg]
-          rw [h_diff_eq, norm_smul]
-          have hsing : ‖(EuclideanSpace.single k (1 : ℝ) : EuclN)‖ = 1 := by simp
-          rw [hsing, mul_one, Real.norm_eq_abs]
-        · exact Metric.self_subset_cthickening _
-            (subset_tsupport η (Function.mem_support.mpr hη_y))
+        exact (subset_tsupport _).trans
+          (tsupport_nirenbergTestFunction_subset η u_g k h)
       by_cases hx_in : x ∈ Metric.cthickening |h| (tsupport η)
       · have hx_in_closure : x ∈ closure Ω' :=
           h_cthick_h_subset_closure hh_le hx_in
@@ -983,136 +815,52 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
           rw [hχx, one_mul]
         rw [hf_g_eq, h_nirenberg_eq hh hh_le k x]
       · have h_test_u_g_zero :
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x = 0 := by
           by_contra h_ne
           exact hx_in (h_support_subset_u_g (Function.mem_support.mpr h_ne))
         have h_test_D_zero :
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η D.uChart x = 0 := by
           by_contra h_ne
           exact hx_in (h_support_subset (Function.mem_support.mpr h_ne))
         rw [h_test_u_g_zero, h_test_D_zero, mul_zero, mul_zero]
     have h_c_term_eq :
         ∫ x in (Set.univ : Set EuclN), B.c x * u_g x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x ∂(volume : Measure EuclN) =
         ∫ x in (Set.univ : Set EuclN), B.c x * D.uChart x *
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η D.uChart x ∂(volume : Measure EuclN) := by
       refine setIntegral_congr_ae MeasurableSet.univ ?_
       refine Filter.Eventually.of_forall ?_
       intro x _
       have h_support_subset_D :
           Function.support
-            (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η D.uChart) ⊆
             Metric.cthickening |h| (tsupport η) := by
-        intro y hy
-        rw [Function.mem_support] at hy
-        have hnh : (-h) ≠ 0 := neg_ne_zero.mpr hh
-        change DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k (-h)
-            (fun y₁ => (η y₁)^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h D.uChart y₁) y ≠ 0 at hy
-        rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_apply_of_ne
-            (d := Module.finrank ℝ E) k hnh] at hy
-        have h_num_ne :
-            (η (y + (-h) • EuclideanSpace.single k 1))^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h D.uChart
-                  (y + (-h) • EuclideanSpace.single k 1) -
-            (η y)^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h D.uChart y ≠ 0 := by
-          intro h_zero; apply hy; rw [h_zero, zero_div]
-        by_cases hη_y : η y = 0
-        · have h_first_zero : (η y)^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h D.uChart y = 0 := by
-            rw [hη_y]; ring
-          rw [h_first_zero, sub_zero] at h_num_ne
-          have h_eta_shift_ne : η (y + (-h) • EuclideanSpace.single k 1) ≠ 0 := by
-            intro h_zero
-            apply h_num_ne
-            rw [show (η (y + (-h) • EuclideanSpace.single k 1))^2 = 0 from by
-              rw [h_zero]; ring, zero_mul]
-          have h_shift_in_support :
-              y + (-h) • EuclideanSpace.single k 1 ∈ tsupport η :=
-            subset_tsupport η (Function.mem_support.mpr h_eta_shift_ne)
-          refine Metric.mem_cthickening_of_dist_le _ _ |h| (tsupport η)
-            h_shift_in_support ?_
-          rw [dist_eq_norm]
-          have h_diff_eq : y - (y + (-h) • EuclideanSpace.single k 1) =
-              h • EuclideanSpace.single k 1 := by
-            rw [sub_add_eq_sub_sub, sub_self, zero_sub, neg_smul, neg_neg]
-          rw [h_diff_eq, norm_smul]
-          have hsing : ‖(EuclideanSpace.single k (1 : ℝ) : EuclN)‖ = 1 := by simp
-          rw [hsing, mul_one, Real.norm_eq_abs]
-        · exact Metric.self_subset_cthickening _
-            (subset_tsupport η (Function.mem_support.mpr hη_y))
+        exact (subset_tsupport _).trans
+          (tsupport_nirenbergTestFunction_subset η D.uChart k h)
       have h_support_subset_u :
           Function.support
-            (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            (DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g) ⊆
             Metric.cthickening |h| (tsupport η) := by
-        intro y hy
-        rw [Function.mem_support] at hy
-        have hnh : (-h) ≠ 0 := neg_ne_zero.mpr hh
-        change DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k (-h)
-            (fun y₁ => (η y₁)^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h u_g y₁) y ≠ 0 at hy
-        rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_apply_of_ne
-            (d := Module.finrank ℝ E) k hnh] at hy
-        have h_num_ne :
-            (η (y + (-h) • EuclideanSpace.single k 1))^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h u_g
-                  (y + (-h) • EuclideanSpace.single k 1) -
-            (η y)^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h u_g y ≠ 0 := by
-          intro h_zero; apply hy; rw [h_zero, zero_div]
-        by_cases hη_y : η y = 0
-        · have h_first_zero : (η y)^2 *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h u_g y = 0 := by
-            rw [hη_y]; ring
-          rw [h_first_zero, sub_zero] at h_num_ne
-          have h_eta_shift_ne : η (y + (-h) • EuclideanSpace.single k 1) ≠ 0 := by
-            intro h_zero
-            apply h_num_ne
-            rw [show (η (y + (-h) • EuclideanSpace.single k 1))^2 = 0 from by
-              rw [h_zero]; ring, zero_mul]
-          have h_shift_in_support :
-              y + (-h) • EuclideanSpace.single k 1 ∈ tsupport η :=
-            subset_tsupport η (Function.mem_support.mpr h_eta_shift_ne)
-          refine Metric.mem_cthickening_of_dist_le _ _ |h| (tsupport η)
-            h_shift_in_support ?_
-          rw [dist_eq_norm]
-          have h_diff_eq : y - (y + (-h) • EuclideanSpace.single k 1) =
-              h • EuclideanSpace.single k 1 := by
-            rw [sub_add_eq_sub_sub, sub_self, zero_sub, neg_smul, neg_neg]
-          rw [h_diff_eq, norm_smul]
-          have hsing : ‖(EuclideanSpace.single k (1 : ℝ) : EuclN)‖ = 1 := by simp
-          rw [hsing, mul_one, Real.norm_eq_abs]
-        · exact Metric.self_subset_cthickening _
-            (subset_tsupport η (Function.mem_support.mpr hη_y))
+        exact (subset_tsupport _).trans
+          (tsupport_nirenbergTestFunction_subset η u_g k h)
       by_cases hx_in : x ∈ Metric.cthickening |h| (tsupport η)
       · have hx_in_closure : x ∈ closure Ω' :=
           h_cthick_h_subset_closure hh_le hx_in
         have hu_eq : u_g x = D.uChart x := hu_g_eq_on_closure x hx_in_closure
         rw [hu_eq, h_nirenberg_eq hh hh_le k x]
       · have h_test_u_g_zero :
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η u_g x = 0 := by
           by_contra h_ne
           exact hx_in (h_support_subset_u (Function.mem_support.mpr h_ne))
         have h_test_D_zero :
-            DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
+            DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.nirenbergTestFunction
               k h η D.uChart x = 0 := by
           by_contra h_ne
           exact hx_in (h_support_subset_D (Function.mem_support.mpr h_ne))
@@ -1257,7 +1005,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
       hχ_smooth hM_χ_bd hM_dχ_bd hΩ'_compact hΩ'_chart hfSource_l2_closure D
     rw [hG_total_def, hCχ_def, hSw_def, hSu_def]
     simp only [hg_g_def, hu_g_def, hf_g_def, hfSource_def] at h ⊢
-    convert h using 2
+    exact h
   set Mden2 : ℝ := max 1 ((densityOnEuclidClosureSup (I := I) (M := M) g α Ω') ^ 2)
     with hMden2_def
   have hMden2_one_le : (1 : ℝ) ≤ Mden2 := le_max_left _ _
@@ -1282,15 +1030,16 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
             Mden2 * Sf := by
         refine le_trans h_Sf'_le ?_
         exact mul_le_mul_of_nonneg_right hMden2_dens_le hSf_nn
-      have h_expand : Mden2 * (Sw + Su + Sf) =
-          Mden2 * Sw + Mden2 * Su + Mden2 * Sf := by ring
-      linarith [h_w, h_u, h_f, h_expand]
+      calc
+        _ ≤ Mden2 * Sw + Mden2 * Su + Mden2 * Sf :=
+          add_le_add (add_le_add h_w h_u) h_f
+        _ = Mden2 * (Sw + Su + Sf) := by rw [mul_add, mul_add]
     calc Cχ * (Sw + Su +
             (eLpNorm fSource 2
               ((volume : Measure EuclN).restrict (closure Ω'))).toReal ^ 2)
         ≤ Cχ * (Mden2 * (Sw + Su + Sf)) :=
           mul_le_mul_of_nonneg_left h_inner hCχ_nn
-      _ = Cχ * Mden2 * (Sw + Su + Sf) := by ring
+      _ = Cχ * Mden2 * (Sw + Su + Sf) := (mul_assoc _ _ _).symm
   have ellipticity_pos : 0 < B.lam := B.ellipticity_pos
   have h_two_lam_nn : (0 : ℝ) ≤ 2 / B.lam := by positivity
   have hC_young_nn : 0 ≤ nirenbergMasterYoungConstant B N hΩ'_compact k :=
@@ -1310,11 +1059,11 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
             (Cχ * Mden2 * (Sw + Su + Sf)) :=
           mul_le_mul_of_nonneg_left h_gTotal_max h_pre_nn
       _ = ((2 / B.lam) * nirenbergMasterYoungConstant B N hΩ'_compact k *
-            Cχ * Mden2) * (Sw + Su + Sf) := by ring
+            Cχ * Mden2) * (Sw + Su + Sf) := by simp only [mul_assoc]
   have hC_geom_eq : C_geom i k =
       Real.sqrt ((2 / B.lam) *
         nirenbergMasterYoungConstant B N hΩ'_compact k * Cχ * Mden2) := by
-    simp only [hC_geom_def, hCχ_def, hMden2_def]
+    rfl
   have h_sqrt_le :
       Real.sqrt ((2 / B.lam) *
         nirenbergMasterYoungConstant B N hΩ'_compact k * G_total) ≤
@@ -1378,11 +1127,10 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
       = Sw + Su + Sf from by rw [hSw_def, hSu_def, hSf_def]]
   exact h_g_g_bd
 
-
 theorem uniform_diffQuot_weakPartial_bound
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
+    (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α)
     {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hη_support : HasCompactSupport η)
     (hη_range : Set.range η ⊆ Set.Icc (0 : ℝ) 1)
@@ -1422,8 +1170,8 @@ theorem uniform_diffQuot_weakPartial_bound
     fun i k => mul_nonneg (hC_geom_nn i k) (Real.sqrt_nonneg _),
     fun i k h hpos hle => hC_geom D hpos hle⟩
 
-end ChartBilinearH1Compl
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain

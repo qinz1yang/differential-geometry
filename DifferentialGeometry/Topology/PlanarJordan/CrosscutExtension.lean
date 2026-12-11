@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.Crosscut
-import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
+public import DifferentialGeometry.Topology.PlanarJordan.Crosscut
+
+public section
 
 open Set
 
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Topology.PlanarJordan
 
 open Schoenflies
 
-theorem exists_homeomorph_closed_disk_extending_crosscut
+theorem exists_homeomorph_closed_disk_extending_crosscut_aux
     {C P Q : Set Plane} {p q : Plane}
     (hC : IsJordanCurve C) (hP : IsArcBetween P p q) (hQ : IsArcBetween Q p q)
     (hp : p ∈ C) (hq : q ∈ C)
@@ -62,10 +66,10 @@ theorem exists_homeomorph_closed_disk_extending_crosscut
   let T₂ := closure (inside (A₂ ∪ Q))
   have he₁image : e₁ '' D₁ = T₁ := by
     dsimp [D₁, T₁]
-    rw [e₁.image_closure, image_inside, he₁curve]
+    rw [e₁.image_closure, image_inside_homeomorph, he₁curve]
   have he₂image : e₂ '' D₂ = T₂ := by
     dsimp [D₂, T₂]
-    rw [e₂.image_closure, image_inside, he₂curve]
+    rw [e₂.image_closure, image_inside_homeomorph, he₂curve]
   have hsep₁ := jordan_curve_theorem (isJordanCurve_cut_arc_union hP hcut hPC)
   have hsep₂ := jordan_curve_theorem (isJordanCurve_cut_arc_union hP hcut.symm hPC)
   have hA₁sub : A₁ ⊆ D₁ := fun _ hx =>
@@ -109,7 +113,7 @@ theorem exists_homeomorph_extending_crosscut
     ∃ e : Plane ≃ₜ Plane, EqOn e f.toFun P ∧ EqOn e id (inside C)ᶜ ∧
       ∀ x, dist (e x) x ≤ Metric.diam (C ∪ inside C) := by
   obtain ⟨d, hdP, hdC⟩ :=
-    exists_homeomorph_closed_disk_extending_crosscut hC hP hQ hp hq hPC hQC f
+    exists_homeomorph_closed_disk_extending_crosscut_aux hC hP hQ hp hq hPC hQC f
   have hsep := jordan_curve_theorem hC
   have hclosed := isClosed_union_inside hsep
   have hfrontier : frontier (C ∪ inside C) ⊆ C := by

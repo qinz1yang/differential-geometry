@@ -1,11 +1,19 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors.Examples
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology
 
@@ -53,13 +61,13 @@ theorem componentwiseStandardFactor_of_isEmpty (D : ClosedOrientedManifold.{u} 3
 namespace SphericalSpaceFormGroup
 
 private theorem sphereDiffeo_one :
-    DifferentialGeometry.Geometry.sphereDiffeo (n := 3)
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3)
         (1 : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)) =
       Diffeomorph.refl (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞ := by
   ext x
-  simp [DifferentialGeometry.Geometry.sphereDiffeo_coe]
+  simp [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
 
-def trivial : SphericalSpaceFormGroup where
+protected def trivial : SphericalSpaceFormGroup where
   group := ⊥
   finite := inferInstance
   positive := fun γ => by
@@ -69,7 +77,7 @@ def trivial : SphericalSpaceFormGroup where
     exact Diffeomorph.preservesOrientation_refl _
   free := fun γ _ _ => Subsingleton.elim γ 1
 
-theorem subsingleton_trivial : Subsingleton ↥(trivial.group) := by
+theorem subsingleton_trivial : Subsingleton ↥(SphericalSpaceFormGroup.trivial.group) := by
   change Subsingleton ↥(⊥ : Subgroup (EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)))
   infer_instance
 

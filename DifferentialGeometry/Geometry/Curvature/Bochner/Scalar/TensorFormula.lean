@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+
+public section
 
 set_option autoImplicit false
 
@@ -11,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -66,6 +70,8 @@ theorem laplacian_gradient_norm_sq_eq
   change laplacian (metricCov g) g (normGradSqFun g f) x = _ at hLap
   rw [hLap]
   rw [hHess, hRic, gradient_eq_gradFun, gradient_eq_gradFun]
-  exact bochner_pointwise_concrete_metric g hf x
+  have h := bochner_identity (I := I) g hf x
+  rw [frobeniusSq_grad_vector_eq_chartHessFrobeniusSq (I := I) g hf x] at h
+  linarith [h]
 
 end DifferentialGeometry.Geometry.Curvature

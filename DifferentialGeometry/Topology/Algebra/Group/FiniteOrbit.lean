@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.Index
+module
+
+public import Mathlib.GroupTheory.Index
+
+public section
 
 namespace MulAction
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.RelativeOpenEmbedding
+module
+
+public import DifferentialGeometry.Topology.Homology.RelativeOpenEmbedding
+
+public section
 
 noncomputable section
 

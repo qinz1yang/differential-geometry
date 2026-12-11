@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SphereSeparation.FlatCapAttachment
-import DifferentialGeometry.Topology.SphereSeparation.FlatCapBall
-import DifferentialGeometry.Topology.Handle.HalfBallAbsorption
+module
+
+public import DifferentialGeometry.Topology.Handle.HalfBallAbsorption
+public import DifferentialGeometry.Topology.SphereSeparation.FlatCapAttachment
+public import DifferentialGeometry.Topology.SphereSeparation.FlatCapBall
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -26,7 +30,7 @@ private theorem corner_chart_pullback
 
 variable (m : ℕ)
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (m + 1))) = m + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_diffeomorph_flat_cap_absorption
     (hm : 0 < m) {X : Type*}
@@ -142,7 +146,7 @@ theorem exists_diffeomorph_flat_cap_absorption
       Ψ p ∈ e '' (S 1)ᶜ ↔ ‖p.1‖ = 1 ∧ 0 < -σ * p.2 := by
     intro p hp
     simpa only [show (1 : Fin 2) ≠ 0 by decide, ite_false] using
-      hret 1 p ⟨ball_subset_ball hR'R.le hp.1, hp.2⟩
+      hret 1 p ⟨_root_.Metric.ball_subset_ball hR'R.le hp.1, hp.2⟩
   have hcap₁ : ∀ x ∈ closedBall (0 : E) 1,
       f 1 (χ 1 x) = Ψ (EuclideanGeometry.cylinderCap (-σ * a 1) x) := by
     simpa only [show (1 : Fin 2) ≠ 0 by decide, ite_false] using hcap 1
@@ -171,7 +175,7 @@ theorem exists_diffeomorph_flat_cap_absorption
         0 ≤ q.2.1 ∧ 0 ≤ q.2.2 := by
       intro q hq
       obtain ⟨p, hp, hqp, hqcoord⟩ := corner_chart_pullback Ψ c.toOpenPartialHomeomorph hcs hcoord' hq
-      rw [hqp, hside₁ p ⟨ball_subset_ball hR'R.le hp.1, hp.2⟩, hqcoord]
+      rw [hqp, hside₁ p ⟨_root_.Metric.ball_subset_ball hR'R.le hp.1, hp.2⟩, hqcoord]
       apply and_congr_left
       intro _
       constructor <;> intro hh <;> nlinarith [norm_nonneg p.1]
@@ -216,7 +220,7 @@ theorem exists_diffeomorph_flat_cap_absorption
         q.2.1 ≤ 0 ∨ q.2.2 ≤ 0 := by
       intro q hq
       obtain ⟨p, hp, hqp, hqcoord⟩ := corner_chart_pullback Ψ c.toOpenPartialHomeomorph hcs hcoord' hq
-      rw [hqp, hside₁ p ⟨ball_subset_ball hR'R.le hp.1, hp.2⟩, hqcoord]
+      rw [hqp, hside₁ p ⟨_root_.Metric.ball_subset_ball hR'R.le hp.1, hp.2⟩, hqcoord]
       apply or_congr_left
       constructor <;> intro hh <;> nlinarith [norm_nonneg p.1]
     obtain ⟨k, hPk, hkA, hkK, _, hkapply⟩ := exists_halfBall_attachment_chart_of_nested_flat_caps

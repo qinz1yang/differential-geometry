@@ -1,6 +1,10 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
+module
+
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace
+public import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
+
+@[expose] public section
 
 /-!
 # Ball Extension Core

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.FamilyGluing
-import DifferentialGeometry.Geometry.Metric.Quotient
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Metric.FamilyGluing
+public import DifferentialGeometry.Geometry.Metric.Quotient
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+
+@[expose] public section
 
 section
 
@@ -91,14 +95,14 @@ private def metricOnImage
     (g : SmoothRiemannianMetric I P) (f : P → Q)
     (hf : IsLocalDiffeomorph I I ∞ f) (hinj : Function.Injective f) :
     SmoothRiemannianMetric I hf.image :=
-  Diffeomorph.pullbackMetricCross g (diffeomorphOntoImage f hf hinj).symm
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g (diffeomorphOntoImage f hf hinj).symm
 
 private theorem metricOnImage_pullback
     (g : SmoothRiemannianMetric I P) (f : P → Q)
     (hf : IsLocalDiffeomorph I I ∞ f) (hinj : Function.Injective f) :
-    Diffeomorph.pullbackMetricCross (metricOnImage g f hf hinj)
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (metricOnImage g f hf hinj)
       (diffeomorphOntoImage f hf hinj) = g :=
-  Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr rfl
+  DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr rfl
 
 private theorem metricOnImage_inner
     (g : SmoothRiemannianMetric I P) (f : P → Q)
@@ -106,12 +110,12 @@ private theorem metricOnImage_inner
     (x : P) (v w : TangentSpace I (f x)) :
     (metricOnImage g f hf hinj).inner (diffeomorphOntoImage f hf hinj x) v w =
       localPushInner g f hf x v w := by
-  let A := hf.mfderivToContinuousLinearEquiv infty_ne_zero x
+  let A := hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hcoe : (A : TangentSpace I x →L[ℝ] TangentSpace I (f x)) = mfderiv I I f x :=
-    hf.mfderivToContinuousLinearEquiv_coe infty_ne_zero x
+    hf.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hpull := congrArg (fun k : SmoothRiemannianMetric I P => k.inner x (A.symm v) (A.symm w))
     (metricOnImage_pullback g f hf hinj)
-  rw [Diffeomorph.pullbackMetricCross_inner, mfderiv_diffeomorphOntoImage, ← hcoe] at hpull
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, mfderiv_diffeomorphOntoImage, ← hcoe] at hpull
   change (metricOnImage g f hf hinj).inner (diffeomorphOntoImage f hf hinj x)
     (A (A.symm v)) (A (A.symm w)) = g.inner x (A.symm v) (A.symm w) at hpull
   simpa only [ContinuousLinearEquiv.apply_symm_apply, localPushInner_apply] using hpull
@@ -124,13 +128,6 @@ private theorem metricOnImage_inner_of_eq
       localPushInner g f hf x v w := by
   cases hxy
   exact metricOnImage_inner g f hf hinj x v w
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [T2Space Q] in
-private theorem cast_bilinear_eq {x y : Q} (hxy : x = y)
-    (b : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :
-    (hxy ▸ b : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) = b := by
-  cases hxy
-  rfl
 
 end DifferentialGeometry.Geometry.Metric
 
@@ -167,20 +164,26 @@ theorem exists_unique_metric_of_localDiffeomorph_cover
       metricOnImage_inner_of_eq (g i) (f i) (hf i) (hinj i) xi y hxi v w
     have hj : (gU j).inner ⟨y, ⟨xj, hxj⟩⟩ v w = localPushInner (g j) (f j) (hf j) xj v w :=
       metricOnImage_inner_of_eq (g j) (f j) (hf j) (hinj j) xj y hxj v w
+    have hcast : ∀ {x y : Q} (hxy : x = y)
+        (b : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ),
+        (hxy ▸ b : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) = b := by
+      intro x y hxy b
+      cases hxy
+      rfl
     have hh : localPushInner (g i) (f i) (hf i) xi = localPushInner (g j) (f j) (hf j) xj := by
-      exact (cast_bilinear_eq (hxi.trans hxj.symm) _).symm.trans
+      exact (hcast (hxi.trans hxj.symm) _).symm.trans
         (hcompat i j xi xj (hxi.trans hxj.symm))
     exact hi.trans ((congrArg (fun b => b v w) hh).trans hj.symm)
   obtain ⟨G, hG, _⟩ := exists_unique_metric_of_open_cover U gU hcoverU heq
   have hpull : ∀ i, localPullMetric G (f i) (hf i) = g i := by
     intro i
     have hi := congrArg (fun k : SmoothRiemannianMetric I (U i) =>
-      Diffeomorph.pullbackMetricCross k (diffeomorphOntoImage (f i) (hf i) (hinj i))) (hG i)
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross k (diffeomorphOntoImage (f i) (hf i) (hinj i))) (hG i)
     rw [metricOnImage_pullback] at hi
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     have he := congrArg (fun k : SmoothRiemannianMetric I (P i) => k.inner x v w) hi
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
       mfderiv_diffeomorphOntoImage] at he
     exact he
   refine ⟨G, hpull, ?_⟩
@@ -188,9 +191,9 @@ theorem exists_unique_metric_of_localDiffeomorph_cover
   apply SmoothRiemannianMetric.ext_inner
   intro y v w
   obtain ⟨i, x, rfl⟩ := hcover y
-  let A := (hf i).mfderivToContinuousLinearEquiv infty_ne_zero x
+  let A := (hf i).mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hcoe : (A : TangentSpace I x →L[ℝ] TangentSpace I (f i x)) = mfderiv I I (f i) x :=
-    (hf i).mfderivToContinuousLinearEquiv_coe infty_ne_zero x
+    (hf i).mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have he := congrArg (fun k : SmoothRiemannianMetric I (P i) => k.inner x (A.symm v) (A.symm w))
     ((hG' i).trans (hpull i).symm)
   rw [localPullMetric_inner, localPullMetric_inner, ← hcoe] at he
@@ -234,12 +237,12 @@ theorem localPushInner_eq_of_derivative_factorization
     cases h
     rfl
   rw [hcast]
-  let A := hf.mfderivToContinuousLinearEquiv infty_ne_zero x
-  let B := hg.mfderivToContinuousLinearEquiv infty_ne_zero y
+  let A := hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
+  let B := hg.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y
   have hA : (A : TangentSpace I x →L[ℝ] TangentSpace I (f x)) = mfderiv I I f x :=
-    hf.mfderivToContinuousLinearEquiv_coe infty_ne_zero x
+    hf.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hB : (B : TangentSpace I y →L[ℝ] TangentSpace I (g y)) = mfderiv I I g y :=
-    hg.mfderivToContinuousLinearEquiv_coe infty_ne_zero y
+    hg.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y
   have hL (v : TangentSpace I (f x)) : L (A.symm v) = B.symm v := by
     apply B.injective
     have hv := congrArg (fun T : TangentSpace I x →L[ℝ] E => T (A.symm v)) hD

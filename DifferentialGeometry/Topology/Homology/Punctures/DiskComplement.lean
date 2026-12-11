@@ -1,15 +1,16 @@
-import DifferentialGeometry.Topology.Homology.Punctures.ChartDiskRetract
-import DifferentialGeometry.Topology.Homology.Punctures.DiskExcision
-import DifferentialGeometry.Topology.Homology.Punctures.PuncturedAcyclic
-import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClass
-import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
+module
+
+public import DifferentialGeometry.Topology.Homology.Punctures.DiskExcision
+public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClass
+
+public section
 
 open CategoryTheory Limits Set
 open scoped ContinuousMap
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Punctures
 
 section chartDisks
 
@@ -29,13 +30,13 @@ theorem contractibleSpace_preimage_val_range (h₀ : isChartDisk e₀)
 
 variable [CompactSpace M]
 
-theorem acyclic_compl_image_diskInterior_integerCoefficients (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n)
+theorem acyclic_compl_image_diskInterior_integerCoefficients (hn : 2 ≤ n) (e : M ≃ₕ Spheres.unitSphere n)
     (h₁ : isChartDisk e₁) :
     acyclic integerCoefficients.{u} (TopCat.of ((e₁ '' diskInterior n)ᶜ : Set M)) :=
   acyclic_of_homotopyEquivInclusion integerCoefficients h₁.isHomotopyEquivInclusion_compl_diskInterior
     (acyclic_compl_singleton_integerCoefficients hn e (e₁ (diskCenter n)))
 
-theorem isZero_relativeHomology_compl_image_diskInterior_range (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n)
+theorem isZero_relativeHomology_compl_image_diskInterior_range (hn : 2 ≤ n) (e : M ≃ₕ Spheres.unitSphere n)
     (h₀ : isChartDisk e₀) (h₁ : isChartDisk e₁) (hdisj : Disjoint (range e₀) (range e₁))
     (k : ℕ) :
     IsZero (relativeHomology integerCoefficients.{u} (TopCat.of ((e₁ '' diskInterior n)ᶜ : Set M))
@@ -43,7 +44,7 @@ theorem isZero_relativeHomology_compl_image_diskInterior_range (hn : 2 ≤ n) (e
   have := contractibleSpace_preimage_val_range h₀ hdisj
   isZero_relativeHomology_of_contractible_of_acyclic' integerCoefficients (acyclic_compl_image_diskInterior_integerCoefficients hn e h₁) k
 
-theorem isZero_relativeHomology_compl_chartDisks (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n)
+theorem isZero_relativeHomology_compl_chartDisks (hn : 2 ≤ n) (e : M ≃ₕ Spheres.unitSphere n)
     (h₀ : isChartDisk e₀) (h₁ : isChartDisk e₁) (hdisj : Disjoint (range e₀) (range e₁))
     (k : ℕ) :
     IsZero (relativeHomology integerCoefficients.{u} (TopCat.of ((e₀ '' diskInterior n ∪ e₁ '' diskInterior n)ᶜ : Set M))
@@ -51,7 +52,7 @@ theorem isZero_relativeHomology_compl_chartDisks (hn : 2 ≤ n) (e : M ≃ₕ un
   (isZero_relativeHomology_compl_image_diskInterior_range hn e h₀ h₁ hdisj k).of_iso
     (relativeHomologyTwoDiskComplementIso integerCoefficients h₀ hdisj k)
 
-theorem relHomologyVanishes_compl_chartDisks (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n)
+theorem relHomologyVanishes_compl_chartDisks (hn : 2 ≤ n) (e : M ≃ₕ Spheres.unitSphere n)
     (h₀ : isChartDisk e₀) (h₁ : isChartDisk e₁) (hdisj : Disjoint (range e₀) (range e₁)) :
     relHomologyVanishes ((e₀ '' diskInterior n ∪ e₁ '' diskInterior n)ᶜ : Set M)
       (Subtype.val ⁻¹' (e₀ '' diskSphere n)) :=
@@ -59,4 +60,4 @@ theorem relHomologyVanishes_compl_chartDisks (hn : 2 ≤ n) (e : M ≃ₕ unitSp
 
 end chartDisks
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Punctures

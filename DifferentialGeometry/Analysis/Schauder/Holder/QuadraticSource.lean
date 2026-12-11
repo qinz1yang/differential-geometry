@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Cutoff
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
+public import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+
+public section
+
+section
 open Set
 open scoped NNReal ENNReal
 

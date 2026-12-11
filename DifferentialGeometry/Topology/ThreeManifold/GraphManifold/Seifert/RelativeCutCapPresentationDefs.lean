@@ -1,28 +1,25 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
+module
 
-/-!
-# The actual output ledger of a controlled cut and cap
+public import DifferentialGeometry.Topology.Manifold.Components
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-All presentations live on components of the actual capped carrier. Original seam maps are
-recorded only on their source. Piece origins need not be injective and are constrained only
-where the new piece meets the retained core. Uncut compact maps record orientation separately.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure CappedMixedRefinement {M : ConnectedClosedOrientedManifold.{u} 3}
     {Q : ClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier M))
+    (T : TorusPresentation (Geometrization.carrier M))
     (X : SphericalCutCapTransition M.toClosedOrientedManifold Q)
     (graphPieces : Finset (Fin T.components.count)) where
   presentation : ∀ c : ConnectedComponents X.capped.Carrier,
-    TorusPresentation (NoCuts.carrier (X.capped.component c))
+    TorusPresentation (Geometrization.carrier (X.capped.component c))
   pieces : ∀ c (i : Fin (presentation c).components.count),
     (∃ g : ((presentation c).cutCarrier).InteriorGeometry ((presentation c).components.piece i),
       letI := Manifold.interiorChartedSpace ((presentation c).cutCarrier).model ∞
@@ -30,7 +27,7 @@ structure CappedMixedRefinement {M : ConnectedClosedOrientedManifold.{u} 3}
       letI := Manifold.interiorIsManifold ((presentation c).cutCarrier).model ∞
         (M := ((presentation c).cutCarrier).pieceInterior ((presentation c).components.piece i))
       g.model = .hyperbolic) ∨
-      Nonempty (RawGraphPresentation
+      Nonempty (Geometrization.GraphPresentation.RawGraphPresentation
         (componentCarrier (presentation c).cutCarrier (presentation c).components i))
   marked : Fin T.pairing.count → Σ c, Fin (presentation c).pairing.count
   marked_injective : Function.Injective marked
@@ -39,7 +36,6 @@ structure CappedMixedRefinement {M : ConnectedClosedOrientedManifold.{u} 3}
   marked_collar : ∀ j p, p ∈ signedCollarSource → ∃ x : X.tubes.core,
     x.val = T.seam j p ∧ X.capping.coreInclusion x =
       ((presentation (marked j).1).seam (marked j).2 p).val
-
   origin : ∀ c, Fin (presentation c).components.count → Fin T.components.count
   retained_origin : ∀ c k (z : (presentation c).components.piece k) (x : X.tubes.core),
     ((presentation c).cutMap z).val = X.capping.coreInclusion x →
@@ -63,5 +59,4 @@ structure CappedMixedRefinement {M : ConnectedClosedOrientedManifold.{u} 3}
     ∃ y : X.tubes.core, y.val = T.cutMap x.val ∧ X.capping.coreInclusion y =
       ((presentation (uncut i).1).cutMap (uncutDiffeomorph i x).val).val
 
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

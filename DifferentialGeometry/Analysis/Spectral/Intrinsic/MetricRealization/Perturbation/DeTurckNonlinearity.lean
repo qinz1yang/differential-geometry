@@ -1,33 +1,66 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.FaithfulH1Embedding
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.PDE.RicciFlow
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotLeibniz
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.EigenCombination
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.InnerProductSpace.Completion
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Finite.Prod
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace MetricRealization
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation
 
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -42,48 +75,46 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 def isRealizableMetricPerturbationAt (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
-    (u : TensorHs (I := I) (M := M) g_bg 0 2 σ) : Prop :=
+    (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ) : Prop :=
   ∃ (hu_fs : (Function.support u.coeff).Finite) (δ' : ℝ), δ' < 1 ∧
-    metricCauchySchwarzBound (I := I) (M := M) g_bg
-      (tensorHsBilinFormSymm (I := I) g_bg u hu_fs) δ'
+    DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g_bg
+      (Reconstruction.tensorHsBilinFormSymm (I := I) g_bg u hu_fs) δ'
 
 open scoped Classical in
 def realizeMetricAt (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
-    (u : TensorHs (I := I) (M := M) g_bg 0 2 σ) :
+    (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ) :
     SmoothRiemannianMetric I M :=
   if h : isRealizableMetricPerturbationAt (I := I) g_bg u then
-    tensorSectionRealizeMetric (I := I) g_bg
-      (Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
+    Reconstruction.TensorHilbertSobolev.tensorSectionRealizeMetric (I := I) g_bg
+      (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr
         (I := I) (M := M) u h.choose)
       h.choose_spec.choose_spec.1 h.choose_spec.choose_spec.2
   else
     g_bg
 
-
 omit [BoundarylessManifold I M] in
 theorem realizeMetricAt_inner_of_realizable (g_bg : SmoothRiemannianMetric I M)
-    {σ : ℝ} (u : TensorHs (I := I) (M := M) g_bg 0 2 σ)
+    {σ : ℝ} (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ)
     (hu_fs : (Function.support u.coeff).Finite)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g_bg
-      (tensorHsBilinFormSymm (I := I) g_bg u hu_fs) δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g_bg
+      (Reconstruction.tensorHsBilinFormSymm (I := I) g_bg u hu_fs) δ')
     (x : M) (v w : TangentSpace I x) :
     (realizeMetricAt (I := I) g_bg u).inner x v w =
-      g_bg.inner x v w + tensorHsBilinFormSymm (I := I) g_bg u hu_fs x v w := by
+      g_bg.inner x v w + Reconstruction.tensorHsBilinFormSymm (I := I) g_bg u hu_fs x v w := by
   classical
   have hex : isRealizableMetricPerturbationAt (I := I) g_bg u := ⟨hu_fs, δ', hδ'_lt, hδ'⟩
   rw [realizeMetricAt, dite_eq_left hex]
-  unfold tensorSectionRealizeMetric
+  unfold Reconstruction.TensorHilbertSobolev.tensorSectionRealizeMetric
   change g_bg.inner x v w +
-      ccTensorBilinSymm (I := I) g_bg
-        (Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
+      Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g_bg
+        (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr
           (I := I) (M := M) u hu_fs) x v w = _
   rfl
 
-
 omit [BoundarylessManifold I M] in
 theorem realizeMetricAt_of_not_realizable (g_bg : SmoothRiemannianMetric I M)
-    {σ : ℝ} (u : TensorHs (I := I) (M := M) g_bg 0 2 σ)
+    {σ : ℝ} (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ)
     (hu : ¬ isRealizableMetricPerturbationAt (I := I) g_bg u) :
     realizeMetricAt (I := I) g_bg u = g_bg := by
   classical
@@ -91,75 +122,70 @@ theorem realizeMetricAt_of_not_realizable (g_bg : SmoothRiemannianMetric I M)
 
 open scoped Classical in
 def deTurckRemainderSection (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
-    (u : TensorHs (I := I) (M := M) g_bg 0 2 σ) :
+    (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ) :
     SmoothCcTensor g_bg 0 2 :=
   if h : isRealizableMetricPerturbationAt (I := I) g_bg u then
     { toSection :=
         (deTurckRHSSection (I := I) g_bg (realizeMetricAt (I := I) g_bg u)).toSection
       hasCompactSupport :=
         (deTurckRHSSection (I := I) g_bg (realizeMetricAt (I := I) g_bg u)).hasCompactSupport }
-      - rawTensorConnLapSmooth (I := I) g_bg 0 2
-          (Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
+      - DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g_bg 0 2
+          (Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.tensorHsSmoothRepr
             (I := I) (M := M) u h.choose)
   else
     0
 
-omit [BoundarylessManifold I M] in
-private lemma hCompact (g_bg : SmoothRiemannianMetric I M) :
-    IsCompactOperator (tensorResolventL2 (I := I) (M := M) g_bg 0 2) :=
-  tensorResolventL2_isCompactOperator (I := I) (M := M) g_bg 0 2
-
 def deTurckGeometricN (g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (u : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1)) :
-    TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ) where
+    (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1)) :
+    Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ) where
   coeff i :=
-    tensorL2Coeff (I := I) (M := M) (hCompact (I := I) g_bg)
+    Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) (hCompact (I := I) g_bg)
       (SmoothCcTensor.toL2 (deTurckRemainderSection (I := I) g_bg u)) i
   weighted_summable :=
     smoothCcTensor_tensorL2Coeff_weighted_summable (I := I) (M := M) g_bg
       (a : ℝ) (deTurckRemainderSection (I := I) g_bg u) (hCompact (I := I) g_bg)
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem deTurckGeometricN_coeff (g_bg : SmoothRiemannianMetric I M)
-    (a : ℕ) (u : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (a : ℕ) (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx
       (I := I) (M := M) g_bg 0 2) :
     (deTurckGeometricN (I := I) g_bg a u).coeff i =
-      tensorL2Coeff (I := I) (M := M) (hCompact (I := I) g_bg)
+      Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) (hCompact (I := I) g_bg)
         (SmoothCcTensor.toL2 (deTurckRemainderSection (I := I) g_bg u)) i :=
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem deTurckGeometricN_of_not_realizable (g_bg : SmoothRiemannianMetric I M)
-    (a : ℕ) (u : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
+    (a : ℕ) (u : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
     (hu : ¬ isRealizableMetricPerturbationAt (I := I) g_bg u) :
     deTurckGeometricN (I := I) g_bg a u = 0 := by
   classical
   have hsec : deTurckRemainderSection (I := I) g_bg u = 0 := by
     rw [deTurckRemainderSection, dite_eq_right hu]
-  apply TensorHs.ext (I := I) (M := M)
+  apply Tensor.SobolevScale.TensorHs.ext (I := I) (M := M)
   funext i
   rw [deTurckGeometricN_coeff, hsec,
     show SmoothCcTensor.toL2 (g := g_bg) (r := 0) (s := 2)
         (0 : SmoothCcTensor g_bg 0 2) = 0 from map_zero _,
-    tensorL2Coeff_eq_inner, inner_zero_right]
+    Tensor.SobolevScale.tensorL2Coeff_eq_inner, inner_zero_right]
   rfl
 
 section JointSmoothness
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.TensorMultilinear DifferentialGeometry.Tensor0SBundle
-
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart
+open DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.MetricFamily
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle DifferentialGeometry.Geometry.TensorField
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma chartFrameVec_eq_chartBasisVecFiber_helper (α : M)
     (i : Fin (Module.finrank ℝ E)) (x : M) :
-    (trivializationAt E (TangentSpace I) α).symmL ℝ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-      = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x := by
-  rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber]
-
+    (trivializationAt E (TangentSpace I) α).symmL ℝ x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+      = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x := by
+  rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber]
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
@@ -167,8 +193,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem metricPerturbationPath_chartDeTurckRicciRHS_jointContMDiffOn
     (g_bg g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
+    {δ : ℝ} (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    {δ' : ℝ} (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T')
       δ')
     (α : M) (i k : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
@@ -206,17 +232,17 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem deTurckRHSField_realizeMetric_jointContMDiffOn
     (g_bg g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
+    {δ : ℝ} (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    {δ' : ℝ} (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T')
       δ') :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) p.1
+    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I z) p.1
         (deTurckRHSField (I := I) g_bg
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
   classical
-  let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
+  let := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
   refine contMDiffOn_of_locally_contMDiffOn ?_
   rintro ⟨x₀, s₀⟩ ⟨_, hs₀⟩
   refine ⟨(chartAt H x₀).source ×ˢ (Set.univ : Set ℝ),
@@ -230,12 +256,12 @@ theorem deTurckRHSField_realizeMetric_jointContMDiffOn
     tauto
   rw [hinter]
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set α : M := p₀.1 with hα
-  set Bb := continuousMultilinearMapBasis (𝕜 := ℝ) (F := E) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) 2 with hBb
-  set e := trivializationAt (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-    (fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) α with he
+  set Bb := continuousMultilinearMapBasis (𝕜 := ℝ) (F := E) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) 2 with hBb
+  set e := trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+    (fun z : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I z) α with he
   have hcoord : ∀ σ : Fin 2 → Fin (Module.finrank ℝ E),
       ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
         (fun p : M × ℝ => Bb.repr
@@ -271,7 +297,7 @@ theorem deTurckRHSField_realizeMetric_jointContMDiffOn
       change Tensor0SSpace.eval
           (deTurckRHSField (I := I) g_bg (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1)
           (fun i => (trivializationAt E (TangentSpace I) α).symmL ℝ p.1
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (σ i))) = _
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (σ i))) = _
       rw [deTurckRHSField_eval]
       rw [chartFrameVec_eq_chartBasisVecFiber_helper,
         chartFrameVec_eq_chartBasisVecFiber_helper]
@@ -286,7 +312,7 @@ theorem deTurckRHSField_realizeMetric_jointContMDiffOn
       change Tensor0SSpace.eval
           (deTurckRHSField (I := I) g_bg (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p₀.2) p₀.1)
           (fun i => (trivializationAt E (TangentSpace I) α).symmL ℝ p₀.1
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (σ i))) = _
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (σ i))) = _
       rw [deTurckRHSField_eval]
       rw [chartFrameVec_eq_chartBasisVecFiber_helper,
         chartFrameVec_eq_chartBasisVecFiber_helper]
@@ -299,9 +325,9 @@ theorem deTurckRHSField_realizeMetric_jointContMDiffOn
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1⟩).2 :
           (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ))
       ((chartAt H x₀).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) p₀ :=
-    contMDiffWithinAt_pi_space.2 (fun σ => hcoord σ)
+    contMDiffWithinAt_pi_module_iff.2 (fun σ => hcoord σ)
   have hsymm : ContMDiff 𝓘(ℝ, (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ)
-      𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E) ∞
+      𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E) ∞
       (fun c : (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ => Bb.equivFun.symm c) :=
     (Bb.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap).contMDiff
   refine (hsymm.contMDiffAt.comp_contMDiffWithinAt p₀ hpi).congr_of_eventuallyEq ?_ ?_
@@ -323,71 +349,69 @@ theorem deTurckRHSField_realizeMetric_jointContMDiffOn
         (Bb.equivFun_apply _).symm]
     exact (Bb.equivFun.symm_apply_apply _).symm
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem smoothCcChartRepr_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
     (S : Set ℝ) (α : M)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
+    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
         ((F p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
       (fun p : M × ℝ => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) 0 2 α (fun z : M => (F p.2).toSection z) p.1)
-      (((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-          (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) := by
+      (((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) := by
   have hrepr :
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
         (fun p : M × ℝ =>
-          ((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-              (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α)
+          ((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+              (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α)
             ⟨p.1, (F p.2).toSection p.1⟩).2)
-        (((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-            (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) := by
+        (((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+            (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) := by
     intro p hp
     obtain ⟨hx, hs⟩ := hp
-    have hsub : (((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-          (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) ⊆
+    have hsub : (((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) ⊆
         ((Set.univ : Set M) ×ˢ S) := by
       intro q hq; exact ⟨Set.mem_univ _, hq.2⟩
     have hFwithin : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
-        (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
+        (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
         (fun p : M × ℝ => (⟨p.1, (F p.2).toSection p.1⟩ :
-          TotalSpace (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-            (fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z)))
-        (((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-            (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) p :=
+          TotalSpace (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+            (fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z)))
+        (((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+            (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) p :=
       (hF p (hsub ⟨hx, hs⟩)).mono hsub
     have hsource : (⟨p.1, (F p.2).toSection p.1⟩ :
-        TotalSpace (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-          (fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z)) ∈
-        (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-          (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).source := by
+        TotalSpace (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z)) ∈
+        (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).source := by
       rw [Bundle.Trivialization.mem_source]
       exact hx
     exact ((Bundle.Trivialization.contMDiffWithinAt_iff
       (IM := I.prod 𝓘(ℝ, ℝ)) (n := ∞)
       (f := fun p : M × ℝ => (⟨p.1, (F p.2).toSection p.1⟩ :
-        TotalSpace (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-          (fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z)))
-      (s := ((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S)
+        TotalSpace (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z)))
+      (s := ((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S)
       (x₀ := p)
-      (e := trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α) hsource).mp hFwithin).2
+      (e := trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α) hsource).mp hFwithin).2
   refine hrepr.congr ?_
   intro p hp
   obtain ⟨hx, _hs⟩ := hp
   rw [DifferentialGeometry.Geometry.Connection.tensorRSChartE_section_repr_apply]
-  change (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-      (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).linearMapAt ℝ p.1
+  change (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).linearMapAt ℝ p.1
       ((F p.2).toSection p.1) = _
   rw [Bundle.Trivialization.coe_linearMapAt_of_mem _ hx]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -395,9 +419,9 @@ private theorem smoothCcChartRepr_euclid_jointContDiffWithinAt
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
     (S : Set ℝ) (α : M)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
+    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
         ((F p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S))
     {t₀ : ℝ} {y₀ : E} (ht₀ : t₀ ∈ S)
@@ -409,13 +433,13 @@ private theorem smoothCcChartRepr_euclid_jointContDiffWithinAt
   classical
   have hbase := smoothCcChartRepr_jointContMDiffOn (I := I) g₀ F S α hF
   have hbaseSet_eq :
-      (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-          (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet =
+      (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet =
         (chartAt H α).source := by
-    change ((trivializationAt (Tensor0SBundle.Tensor0SModel 0 ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace 0 I y) α).baseSet) ∩
-        ((trivializationAt (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-          (fun y : M => Tensor0SBundle.Tensor0SSpace 2 I y) α).baseSet) =
+    change ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 0 ℝ E)
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 0 I y) α).baseSet) ∩
+        ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I y) α).baseSet) =
           (chartAt H α).source
     change (trivializationAt E (TangentSpace I) α).baseSet ∩
           (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
@@ -436,7 +460,7 @@ private theorem smoothCcChartRepr_euclid_jointContDiffWithinAt
     · have hsymm_w : ContMDiffWithinAt 𝓘(ℝ, E) I ∞ φ.symm φ.target y₀ := hsymm_on y₀ hy₀
       exact hsymm_w.comp (t₀, y₀) contMDiffWithinAt_snd (fun q hq => hq.2)
     · exact contMDiffWithinAt_fst
-  have hbase_w : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+  have hbase_w : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
       (fun p : M × ℝ => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) 0 2 α (fun z : M => (F p.2).toSection z) p.1)
       ((chartAt H α).source ×ˢ S) ((φ.symm y₀ : M), t₀) :=
@@ -449,12 +473,12 @@ private theorem smoothCcChartRepr_euclid_jointContDiffWithinAt
     have := φ.map_target hqtgt
     rwa [extChartAt_source] at this
   have hcomp : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E))
-      𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+      𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
       (fun q : ℝ × E => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) 0 2 α (fun z : M => (F q.1).toSection z) (φ.symm q.2))
       (S ×ˢ φ.target) (t₀, y₀) :=
     hbase_w.comp (t₀, y₀) hmove hmaps
-  have hself : ContMDiffWithinAt 𝓘(ℝ, ℝ × E) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+  have hself : ContMDiffWithinAt 𝓘(ℝ, ℝ × E) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
       (fun q : ℝ × E => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) 0 2 α (fun z : M => (F q.1).toSection z) (φ.symm q.2))
       (S ×ˢ φ.target) (t₀, y₀) := by
@@ -463,18 +487,17 @@ private theorem smoothCcChartRepr_euclid_jointContDiffWithinAt
   rw [contMDiffWithinAt_iff_contDiffWithinAt] at hself
   exact hself
 
-
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem smoothCcCovApplyChartRepr_euclid_jointContDiffWithinAt
     [modelBoundaryless : I.Boundaryless]
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
     (S : Set ℝ) (α : M)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
+    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
         ((F p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S))
     {t₀ : ℝ} {b : M} (ht₀ : t₀ ∈ S)
@@ -482,13 +505,16 @@ private theorem smoothCcCovApplyChartRepr_euclid_jointContDiffWithinAt
     ContDiffWithinAt ℝ ∞
       (fun q : ℝ × E =>
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+          (covApply ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+            let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+              exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+            exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
             B.toFun (fun z : M => (F q.1).toSection z)) ((extChartAt I α).symm q.2))
       (S ×ˢ (extChartAt I α).target) (t₀, extChartAt I α b) := by
   let _ := modelBoundaryless
   classical
   set φ := extChartAt I α with hφ
-  set chartRep : ℝ → E → Tensor0SBundle.TensorRSModel 0 2 ℝ E :=
+  set chartRep : ℝ → E → DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E :=
     fun t y => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
       (fun z : M => (F t).toSection z) (φ.symm y) with hchartRep
   set U : Set E := φ '' chartLeviCivitaGoodSet (I := I) α with hU_def
@@ -553,119 +579,112 @@ private theorem smoothCcCovApplyChartRepr_euclid_jointContDiffWithinAt
     exact hfd_eq.clm_apply hvec_q
   have hchartRep_q : ContDiffWithinAt ℝ ∞ (fun q : ℝ × E => chartRep q.1 q.2)
       (S ×ˢ φ.target) (t₀, φ b) := hchartRep_w (φ b) hyb_target
+  let Ker : Fin 2 → E → (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E →L[ℝ]
+      DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) :=
+    fun l y => outputSlotChartKernel (I := I) g₀ 0 2 α B.toFun l (φ.symm y)
   have h_output : ∀ l : Fin 2, ContDiffWithinAt ℝ ∞
-      (fun q : ℝ × E =>
-        (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-            (fun y' : M => Tensor0SBundle.TensorRSSpace 0 2 I y') α).continuousLinearMapAt ℝ
-          (φ.symm q.2)
-          (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) 0 2
-            g₀ α
-            (fun z : M => (F q.1).toSection z) B.toFun (φ.symm q.2) l))
+      (fun q : ℝ × E => Ker l q.2 (chartRep q.1 q.2))
       (S ×ˢ φ.target) (t₀, φ b) := by
     intro l
-    obtain ⟨Ker, hKer, hK_at⟩ :
-        ∃ Ker : E → (Tensor0SBundle.TensorRSModel 0 2 ℝ E →L[ℝ]
-            Tensor0SBundle.TensorRSModel 0 2 ℝ E),
-          (Ker = fun y : E => DifferentialGeometry.Analysis.Elliptic.outputSlotChartKernel
-            (I := I) g₀ 0 2 α B.toFun l (φ.symm y)) ∧
-          ContDiffAt ℝ ∞ Ker (φ b) :=
-      ⟨_, rfl, outputSlotChartKernel_contDiffAt_chart_pulled (I := I) (M := M) g₀ 0 2 α B l hb_good⟩
-    have hK_q : ContDiffWithinAt ℝ ∞ (fun q : ℝ × E => Ker q.2) (S ×ˢ φ.target) (t₀, φ b) :=
-      (ContDiffAt.comp (t₀, φ b) hK_at contDiffAt_snd).contDiffWithinAt
-    have h_apply : ContDiffWithinAt ℝ ∞
-        (fun q : ℝ × E => Ker q.2 (chartRep q.1 q.2)) (S ×ˢ φ.target) (t₀, φ b) :=
-      hK_q.clm_apply hchartRep_q
-    refine h_apply.congr_of_eventuallyEq ?_ ?_
-    · have hUprod : (Set.univ : Set ℝ) ×ˢ U ∈ nhds (t₀, φ b) :=
-        (isOpen_univ.prod hU_open).mem_nhds ⟨Set.mem_univ _, hx_mem⟩
-      refine Filter.eventually_of_mem (nhdsWithin_le_nhds hUprod) ?_
-      rintro ⟨t, y⟩ hq
-      have hy : y ∈ U := hq.2
-      obtain ⟨x', hx'_good, hx'y⟩ := hy
-      have hx'_source : x' ∈ (chartAt H α).source :=
-        chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hx'_good
-      have hx'_extsrc : x' ∈ φ.source := by rw [hφ, extChartAt_source]; exact hx'_source
-      have hx'_inv : φ.symm y = x' := by rw [← hx'y]; exact φ.left_inv hx'_extsrc
-      change _ = Ker y (chartRep t y)
-      rw [hKer, hchartRep]
-      simp only []
-      exact (chartTensorRSOutputSlotCorrection_chart_kernel_factorization (I := I) (M := M) g₀ 0 2 α
-        (fun b' : M => (F t).toSection b') B.toFun
-        (b := φ.symm y) (by rw [hx'_inv]; exact hx'_source) l)
-    · have hgood_inv : φ.symm (φ b) = b := φ.left_inv (by rw [hφ, extChartAt_source]; exact hb_source)
-      change _ = Ker (φ b) (chartRep t₀ (φ b))
-      rw [hKer, hchartRep]
-      simp only []
-      exact (chartTensorRSOutputSlotCorrection_chart_kernel_factorization (I := I) (M := M) g₀ 0 2 α
-        (fun b' : M => (F t₀).toSection b') B.toFun
-        (b := φ.symm (φ b)) (by rw [hgood_inv]; exact hb_source) l)
+    have hK_at : ContDiffAt ℝ ∞ (Ker l) (φ b) :=
+      outputSlotChartKernel_contDiffAt_chart_pulled (I := I) (M := M) g₀ 0 2 α B l hb_good
+    have hK_q : ContDiffWithinAt ℝ ∞ (fun q : ℝ × E => Ker l q.2)
+        (S ×ˢ φ.target) (t₀, φ b) :=
+      (hK_at.comp (t₀, φ b) contDiffAt_snd).contDiffWithinAt
+    exact hK_q.clm_apply hchartRep_q
   have h_sum : ContDiffWithinAt ℝ ∞
       (fun q : ℝ × E =>
         fderiv ℝ (fun y' : E => chartRep q.1 y') q.2
           (DifferentialGeometry.Geometry.Connection.chartESectionRepr (I := I) α B.toFun
             (φ.symm q.2))
-        + (∑ k : Fin 0,
-            (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-                (fun y' : M => Tensor0SBundle.TensorRSSpace 0 2 I y') α).continuousLinearMapAt ℝ
-              (φ.symm q.2)
-              (DifferentialGeometry.Geometry.Connection.chartTensorRSInputSlotCorrection (I := I) 0
-                2 g₀ α
-                (fun z : M => (F q.1).toSection z) B.toFun (φ.symm q.2) k))
-        - (∑ l : Fin 2,
-            (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-                (fun y' : M => Tensor0SBundle.TensorRSSpace 0 2 I y') α).continuousLinearMapAt ℝ
-              (φ.symm q.2)
-              (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) 0
-                2 g₀ α
-                (fun z : M => (F q.1).toSection z) B.toFun (φ.symm q.2) l)))
-      (S ×ˢ φ.target) (t₀, φ b) := by
-    refine (h_intrinsic.add (ContDiffWithinAt.sum (fun k _ => Fin.elim0 k))).sub
-      (ContDiffWithinAt.sum (fun l _ => h_output l))
+        - ∑ l : Fin 2, Ker l q.2 (chartRep q.1 q.2))
+      (S ×ˢ φ.target) (t₀, φ b) :=
+    h_intrinsic.sub (ContDiffWithinAt.sum (fun l _ => h_output l))
+  let covRep : ℝ × E → DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E :=
+    fun q => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
+      (covApply ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+        let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+          exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+        exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
+        B.toFun (fun z : M => (F q.1).toSection z)) (φ.symm q.2)
+  have h_formula (t : ℝ) (y : E) (hy : y ∈ U) :
+      covRep (t, y) =
+        fderiv ℝ (fun y' : E => chartRep t y') y
+          (DifferentialGeometry.Geometry.Connection.chartESectionRepr (I := I) α B.toFun
+            (φ.symm y))
+        - ∑ l : Fin 2, Ker l y (chartRep t y) := by
+    obtain ⟨x', hx'_good, hx'y⟩ := hy
+    have hx'_extsrc : x' ∈ φ.source := by
+      rw [hφ, extChartAt_source]
+      exact chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hx'_good
+    have hy_target : y ∈ φ.target := hx'y ▸ φ.map_source hx'_extsrc
+    have hy_good : φ.symm y ∈ chartLeviCivitaGoodSet (I := I) α := by
+      rw [← hx'y, φ.left_inv hx'_extsrc]
+      exact hx'_good
+    have hy_source : φ.symm y ∈ (chartAt H α).source :=
+      chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hy_good
+    have h_output_eq (l : Fin 2) :
+        (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+            (fun y' : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y') α).continuousLinearMapAt ℝ
+          (φ.symm y)
+          (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) 0 2
+            g₀ α (fun z : M => (F t).toSection z) B.toFun (φ.symm y) l) =
+        Ker l y (chartRep t y) :=
+      chartTensorRSOutputSlotCorrection_chart_kernel_factorization (I := I) (M := M) g₀ 0 2 α
+        (fun z : M => (F t).toSection z) B.toFun hy_source l
+    have hsum_eq :
+        (∑ l : Fin 2,
+          (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+              (fun y' : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y') α).continuousLinearMapAt ℝ
+            (φ.symm y)
+            (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) 0 2
+              g₀ α (fun z : M => (F t).toSection z) B.toFun (φ.symm y) l)) =
+        ∑ l : Fin 2, Ker l y (chartRep t y) :=
+      Finset.sum_congr rfl (fun l _ => h_output_eq l)
+    let d : DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E :=
+      fderiv ℝ (fun y' : E => chartRep t y') y
+        (DifferentialGeometry.Geometry.Connection.chartESectionRepr (I := I) α B.toFun (φ.symm y))
+    have hform := chart_pulled_covApply_explicit_formula_target_smoothCc (I := I) (M := M)
+      g₀ 0 2 α (F t) B hy_target hy_good
+    have hform' : covRep (t, y) = d -
+        (∑ l : Fin 2,
+          (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+              (fun y' : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y') α).continuousLinearMapAt ℝ
+            (φ.symm y)
+            (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) 0 2
+              g₀ α (fun z : M => (F t).toSection z) B.toFun (φ.symm y) l)) := by
+      simpa only [covRep, d, hchartRep, hφ,
+        DifferentialGeometry.Geometry.Connection.chartESectionRepr, Function.comp_def,
+        Finset.univ_eq_empty, Finset.sum_empty, add_zero] using hform
+    exact hform'.trans (congrArg (fun z : DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E => d - z) hsum_eq)
+  change ContDiffWithinAt ℝ ∞ covRep (S ×ˢ φ.target) (t₀, φ b)
   refine h_sum.congr_of_eventuallyEq ?_ ?_
   · have hUprod : (Set.univ : Set ℝ) ×ˢ U ∈ nhds (t₀, φ b) :=
       (isOpen_univ.prod hU_open).mem_nhds ⟨Set.mem_univ _, hx_mem⟩
     refine Filter.eventually_of_mem (nhdsWithin_le_nhds hUprod) ?_
-    rintro ⟨t, y⟩ hq
-    have hy : y ∈ U := hq.2
-    obtain ⟨x', hx'_good, hx'y⟩ := hy
-    have hx'_extsrc : x' ∈ φ.source := by
-      rw [hφ, extChartAt_source]; exact chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hx'_good
-    have hy_target : y ∈ φ.target := hx'y ▸ φ.map_source hx'_extsrc
-    have hy_good : φ.symm y ∈ chartLeviCivitaGoodSet (I := I) α := by
-      rw [← hx'y, φ.left_inv hx'_extsrc]; exact hx'_good
-    have hform := chart_pulled_covApply_explicit_formula_target_smoothCc (I := I) (M := M)
-      g₀ 0 2 α (F t) B hy_target hy_good
-    change DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
-          B.toFun (fun z : M => (F t).toSection z)) (φ.symm y) = _
-    rw [hchartRep]
-    exact hform
-  · have hgood_inv : φ.symm (φ b) = b := φ.left_inv (by rw [hφ, extChartAt_source]; exact hb_source)
-    have hform := chart_pulled_covApply_explicit_formula_target_smoothCc (I := I) (M := M)
-      g₀ 0 2 α (F t₀) B hyb_target (by rw [hgood_inv]; exact hb_good)
-    change DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
-          B.toFun (fun z : M => (F t₀).toSection z)) (φ.symm (φ b)) = _
-    rw [hchartRep]
-    exact hform
-
+    intro q hq
+    exact h_formula q.1 q.2 hq.2
+  · exact h_formula t₀ (φ b) hx_mem
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem smoothCcCovApplyChartRepr_manifold_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
     (S : Set ℝ) (α : M)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
+    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
         ((F p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
       (fun p : M × ℝ =>
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+          (covApply ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+            let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+              exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+            exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
             B.toFun (fun z : M => (F p.2).toSection z)) p.1)
       ((chartAt H α).source ×ˢ S) := by
   classical
@@ -687,10 +706,13 @@ private theorem smoothCcCovApplyChartRepr_manifold_jointContMDiffOn
     have hm := hmoveOn p ⟨hpx, hps⟩
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hm
     exact hm
-  have hEuM : ContMDiffWithinAt 𝓘(ℝ, ℝ × E) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+  have hEuM : ContMDiffWithinAt 𝓘(ℝ, ℝ × E) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
       (fun q : ℝ × E =>
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+          (covApply ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+            let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+              exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+            exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
             B.toFun (fun z : M => (F q.1).toSection z)) (φ.symm q.2))
       (S ×ˢ φ.target) (p.2, φ p.1) := by
     rw [contMDiffWithinAt_iff_contDiffWithinAt]
@@ -712,26 +734,35 @@ private theorem smoothCcCovApplyChartRepr_manifold_jointContMDiffOn
     have hpsrc : p.1 ∈ φ.source := by rw [hφ, extChartAt_source]; exact hpx
     rw [φ.left_inv hpsrc]
 
-
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem smoothCcCovApplySection_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
     (S : Set ℝ)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
+    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
         ((F p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
+        (covApply ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+          let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+            exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+          exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
           B.toFun (fun z : M => (F p.2).toSection z) p.1))
       ((Set.univ : Set M) ×ˢ S) := by
   classical
+  generalize hcovRS :
+      (show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+        let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+          exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+        exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2
+          (leviCivitaConnection (I := I) g₀)) = covRS
   refine contMDiffOn_of_locally_contMDiffOn ?_
   rintro ⟨x₀, s₀⟩ ⟨-, hs₀⟩
   refine ⟨(chartAt H x₀).source ×ˢ (Set.univ : Set ℝ),
@@ -744,52 +775,54 @@ private theorem smoothCcCovApplySection_jointContMDiffOn
     simp only [Set.mem_inter_iff, Set.mem_prod, Set.mem_univ, true_and, and_true]
     tauto
   rw [hsub_eq]
-  have hCR : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+  have hCR : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
       (fun p : M × ℝ =>
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+          (covApply covRS
             B.toFun (fun z : M => (F p.2).toSection z)) p.1)
-      ((chartAt H α).source ×ˢ S) :=
-    smoothCcCovApplyChartRepr_manifold_jointContMDiffOn (I := I) g₀ F S α B hF
+      ((chartAt H α).source ×ˢ S) := by
+    have h := smoothCcCovApplyChartRepr_manifold_jointContMDiffOn (I := I) g₀ F S α B hF
+    rw [hcovRS] at h
+    exact h
   intro p₀ hp₀
   obtain ⟨hx₀source, hs₀'⟩ := hp₀
-  have hbaseSet : p₀.1 ∈ (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-      (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet := by
-    change p₀.1 ∈ ((trivializationAt (Tensor0SBundle.Tensor0SModel 0 ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace 0 I y) α).baseSet) ∩
-        ((trivializationAt (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-          (fun y : M => Tensor0SBundle.Tensor0SSpace 2 I y) α).baseSet)
+  have hbaseSet : p₀.1 ∈ (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet := by
+    change p₀.1 ∈ ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 0 ℝ E)
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 0 I y) α).baseSet) ∩
+        ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I y) α).baseSet)
     refine ⟨?_, ?_⟩ <;>
       · change p₀.1 ∈ (trivializationAt E (TangentSpace I) α).baseSet
         rw [show (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source from
           TangentBundle.trivializationAt_baseSet (I := I) α]
         rw [hα]; exact hx₀source
   have hsource : (⟨p₀.1,
-      covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+      covApply covRS
         B.toFun (fun z : M => (F p₀.2).toSection z) p₀.1⟩ :
-      TotalSpace (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z)) ∈
-      (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).source := by
+      TotalSpace (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z)) ∈
+      (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).source := by
     rw [Bundle.Trivialization.mem_source]; exact hbaseSet
   have hfib : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
-      𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+      𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
       (fun p : M × ℝ =>
-        ((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-            (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α)
+        ((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+            (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α)
           ⟨p.1,
-            covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+            covApply covRS
               B.toFun (fun z : M => (F p.2).toSection z) p.1⟩).2)
       ((chartAt H α).source ×ˢ S) p₀ := by
     refine (hCR p₀ ⟨hx₀source, hs₀'⟩).congr_of_eventuallyEq ?_ ?_
     · filter_upwards [self_mem_nhdsWithin] with p hp
       obtain ⟨hpx, _⟩ := hp
-      have hpbase : p.1 ∈ (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-          (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet := by
-        change p.1 ∈ ((trivializationAt (Tensor0SBundle.Tensor0SModel 0 ℝ E)
-            (fun y : M => Tensor0SBundle.Tensor0SSpace 0 I y) α).baseSet) ∩
-            ((trivializationAt (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-              (fun y : M => Tensor0SBundle.Tensor0SSpace 2 I y) α).baseSet)
+      have hpbase : p.1 ∈ (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet := by
+        change p.1 ∈ ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 0 ℝ E)
+            (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 0 I y) α).baseSet) ∩
+            ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+              (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I y) α).baseSet)
         refine ⟨?_, ?_⟩ <;>
           · change p.1 ∈ (trivializationAt E (TangentSpace I) α).baseSet
             rw [show (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source from
@@ -804,70 +837,69 @@ private theorem smoothCcCovApplySection_jointContMDiffOn
   refine ((Bundle.Trivialization.contMDiffWithinAt_iff
     (IM := I.prod 𝓘(ℝ, ℝ)) (n := ∞)
     (f := fun p : M × ℝ => (⟨p.1,
-      covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+      covApply covRS
         B.toFun (fun z : M => (F p.2).toSection z) p.1⟩ :
-      TotalSpace (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z)))
+      TotalSpace (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z)))
     (s := (chartAt H α).source ×ˢ S) (x₀ := p₀)
-    (e := trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-      (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α) hsource).mpr
+    (e := trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α) hsource).mpr
     ⟨contMDiffWithinAt_fst, hfib⟩)
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem genChartRepr_jointContMDiffOn
     (S : Set ℝ) (α : M)
-    (Tfam : ℝ → Cₛ^∞⟮I; Tensor0SBundle.TensorRSModel 0 2 ℝ E,
-      fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z⟯)
-    (hT : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
+    (Tfam : ℝ → Cₛ^∞⟮I; DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E,
+      fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z⟯)
+    (hT : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
         (Tfam p.2 p.1))
       ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
       (fun p : M × ℝ => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) 0 2 α (fun z : M => Tfam p.2 z) p.1)
-      (((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-          (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) := by
+      (((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) := by
   have hrepr :
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
         (fun p : M × ℝ =>
-          ((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-              (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α)
+          ((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+              (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α)
             ⟨p.1, Tfam p.2 p.1⟩).2)
-        (((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-            (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) := by
+        (((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+            (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) := by
     intro p hp
     obtain ⟨hx, hs⟩ := hp
-    have hsub : (((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-          (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) ⊆
+    have hsub : (((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) ⊆
         ((Set.univ : Set M) ×ˢ S) := by
       intro q hq; exact ⟨Set.mem_univ _, hq.2⟩
     have hTwithin : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
-        (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
+        (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
         (fun p : M × ℝ => (⟨p.1, Tfam p.2 p.1⟩ :
-          TotalSpace (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-            (fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z)))
-        (((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-            (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) p :=
+          TotalSpace (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+            (fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z)))
+        (((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+            (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S) p :=
       (hT p (hsub ⟨hx, hs⟩)).mono hsub
     have hsource : (⟨p.1, Tfam p.2 p.1⟩ :
-        TotalSpace (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-          (fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z)) ∈
-        (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-          (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).source := by
+        TotalSpace (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z)) ∈
+        (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).source := by
       rw [Bundle.Trivialization.mem_source]; exact hx
     exact ((Bundle.Trivialization.contMDiffWithinAt_iff
       (IM := I.prod 𝓘(ℝ, ℝ)) (n := ∞)
       (f := fun p : M × ℝ => (⟨p.1, Tfam p.2 p.1⟩ :
-        TotalSpace (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-          (fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z)))
-      (s := ((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S)
+        TotalSpace (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z)))
+      (s := ((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet) ×ˢ S)
       (x₀ := p)
-      (e := trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α) hsource).mp hTwithin).2
+      (e := trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α) hsource).mp hTwithin).2
   refine hrepr.congr ?_
   intro p hp
   obtain ⟨hx, _hs⟩ := hp
@@ -877,8 +909,8 @@ private theorem genChartRepr_jointContMDiffOn
 
 private def toSmoothCcTensor
     (g₀ : SmoothRiemannianMetric I M)
-    (σ : Cₛ^∞⟮I; Tensor0SBundle.TensorRSModel 0 2 ℝ E,
-      fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z⟯) :
+    (σ : Cₛ^∞⟮I; DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E,
+      fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z⟯) :
     SmoothCcTensor g₀ 0 2 where
   toSection := σ
   hasCompactSupport :=
@@ -888,27 +920,29 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 @[simp] private lemma toSmoothCcTensor_toSection
     (g₀ : SmoothRiemannianMetric I M)
-    (σ : Cₛ^∞⟮I; Tensor0SBundle.TensorRSModel 0 2 ℝ E,
-      fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z⟯) :
+    (σ : Cₛ^∞⟮I; DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E,
+      fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z⟯) :
     (toSmoothCcTensor (I := I) g₀ σ).toSection = σ := rfl
 
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem covApplyFamily_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (S : Set ℝ)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (Tfam : ℝ → Cₛ^∞⟮I; Tensor0SBundle.TensorRSModel 0 2 ℝ E,
-      fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z⟯)
-    (hT : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
+    (Tfam : ℝ → Cₛ^∞⟮I; DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E,
+      fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z⟯)
+    (hT : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
         (Tfam p.2 p.1))
       ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
+        (covApply ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+          let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+            exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+          exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
           B.toFun (fun z : M => Tfam p.2 z) p.1))
       ((Set.univ : Set M) ×ˢ S) := by
   exact smoothCcCovApplySection_jointContMDiffOn (I := I) g₀
@@ -918,22 +952,29 @@ private def covApplySection
     (g₀ : SmoothRiemannianMetric I M)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (T : SmoothCcTensor g₀ 0 2) :
-    Cₛ^∞⟮I; Tensor0SBundle.TensorRSModel 0 2 ℝ E,
-      fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z⟯ where
+    Cₛ^∞⟮I; DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E,
+      fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z⟯ where
   toFun := fun y : M =>
-    covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+    covApply ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+      let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+        exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+      exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
       B.toFun (fun z : M => T.toSection z) y
   contMDiff_toFun :=
     covApplyRS_contMDiff (I := I) g₀ 0 2 T.toSection.contMDiff_toFun B.contMDiff
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 @[simp] private lemma covApplySection_apply
     (g₀ : SmoothRiemannianMetric I M)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (T : SmoothCcTensor g₀ 0 2) (y : M) :
     covApplySection (I := I) g₀ B T y =
-      covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+      covApply ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+        let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+          exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+        exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
         B.toFun (fun z : M => T.toSection z) y := rfl
 
 private def christoffelSelfField
@@ -941,40 +982,48 @@ private def christoffelSelfField
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ where
   toFun := fun y : M =>
-    covApply (LeviCivita (I := I) g₀) B.toFun B.toFun y
+    covApply (leviCivitaConnection (I := I) g₀) B.toFun B.toFun y
   contMDiff_toFun := by
     have hBplus : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% B.toFun) := by
       rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ from rfl]; exact B.contMDiff
-    have hOn := covApply_contMDiffOn (cov := LeviCivita (I := I) g₀) B.contMDiff hBplus
+    let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+      exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+    have hOn := covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g₀) B.contMDiff hBplus
     intro b
     exact hOn.contMDiffAt (Filter.univ_mem)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [T2Space M] in
 @[simp] private lemma christoffelSelfField_apply
     (g₀ : SmoothRiemannianMetric I M)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (y : M) :
     christoffelSelfField (I := I) g₀ B y =
-      covApply (LeviCivita (I := I) g₀) B.toFun B.toFun y := rfl
+      covApply (leviCivitaConnection (I := I) g₀) B.toFun B.toFun y := rfl
 
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem traceTerm1_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
     (S : Set ℝ)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
+    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
         ((F p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
-        ((TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀)).toFun
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
+        (((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+          let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+            exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+          exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
+          (covApply ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+            let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+              exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+            exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
             B.toFun (fun z : M => (F p.2).toSection z)) p.1 (B.toFun p.1)))
       ((Set.univ : Set M) ×ˢ S) := by
   have hInner := smoothCcCovApplySection_jointContMDiffOn (I := I) g₀ F S B hF
@@ -982,25 +1031,27 @@ private theorem traceTerm1_jointContMDiffOn
     (fun t => covApplySection (I := I) g₀ B (F t)) hInner
   exact hStep
 
-
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem traceTerm2_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
     (S : Set ℝ)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
+    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
         ((F p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
-        ((TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀)).toFun
+    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
+        (((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+          let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+            exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+          exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
           (fun z : M => (F p.2).toSection z) p.1
-          ((LeviCivita (I := I) g₀).toFun B.toFun p.1 (B.toFun p.1))))
+          ((leviCivitaConnection (I := I) g₀).toFun B.toFun p.1 (B.toFun p.1))))
       ((Set.univ : Set M) ×ˢ S) := by
   have hStep := smoothCcCovApplySection_jointContMDiffOn (I := I) g₀ F S
     (christoffelSelfField (I := I) g₀ B) hF
@@ -1010,61 +1061,81 @@ private def iteratedCovApplySection
     (g₀ : SmoothRiemannianMetric I M)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (T : SmoothCcTensor g₀ 0 2) :
-    Cₛ^∞⟮I; Tensor0SBundle.TensorRSModel 0 2 ℝ E,
-      fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z⟯ where
+    Cₛ^∞⟮I; DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E,
+      fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z⟯ where
   toFun := fun y : M =>
-    (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀)).toFun
-      (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+    ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+      let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+        exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+      exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
+      (covApply ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+        let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+          exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+        exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
         B.toFun (fun z : M => T.toSection z)) y (B.toFun y)
   contMDiff_toFun :=
     covApply_covApply_section_contMDiff (I := I) g₀ 0 2 T.toSection.contMDiff_toFun B.contMDiff
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 @[simp] private lemma iteratedCovApplySection_apply
     (g₀ : SmoothRiemannianMetric I M)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (T : SmoothCcTensor g₀ 0 2) (y : M) :
     iteratedCovApplySection (I := I) g₀ B T y =
-      (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀)).toFun
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+      ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+        let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+          exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+        exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
+        (covApply ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+          let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+            exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+          exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
           B.toFun (fun z : M => T.toSection z)) y (B.toFun y) := rfl
 
 private def covApplyChristoffelSection
     (g₀ : SmoothRiemannianMetric I M)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (T : SmoothCcTensor g₀ 0 2) :
-    Cₛ^∞⟮I; Tensor0SBundle.TensorRSModel 0 2 ℝ E,
-      fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z⟯ where
+    Cₛ^∞⟮I; DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E,
+      fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z⟯ where
   toFun := fun y : M =>
-    (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀)).toFun
+    ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+      let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+        exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+      exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
       (fun z : M => T.toSection z) y
-      ((LeviCivita (I := I) g₀).toFun B.toFun y (B.toFun y))
+      ((leviCivitaConnection (I := I) g₀).toFun B.toFun y (B.toFun y))
   contMDiff_toFun :=
     covApply_christoffel_section_contMDiff (I := I) g₀ 0 2 T.toSection.contMDiff_toFun B.contMDiff
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 @[simp] private lemma covApplyChristoffelSection_apply
     (g₀ : SmoothRiemannianMetric I M)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (T : SmoothCcTensor g₀ 0 2) (y : M) :
     covApplyChristoffelSection (I := I) g₀ B T y =
-      (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀)).toFun
+      ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+        let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+          exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+        exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
         (fun z : M => T.toSection z) y
-        ((LeviCivita (I := I) g₀).toFun B.toFun y (B.toFun y)) := rfl
+        ((leviCivitaConnection (I := I) g₀).toFun B.toFun y (B.toFun y)) := rfl
 
-
+omit [BoundarylessManifold I M] in
 private theorem fixedFrameTrace_chartRepr_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
     (S : Set ℝ) (α : M)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
+    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
         ((F p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
       (fun p : M × ℝ => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) 0 2 α
         (fun z : M => rawTensorConnLapFixedFrame (I := I) g₀ 0 2
@@ -1075,20 +1146,20 @@ private theorem fixedFrameTrace_chartRepr_jointContMDiffOn
   classical
   set Bf : Fin (Module.finrank ℝ E) → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     fun i => chartFrameNormGlobalSmooth (I := I) (M := M) g₀ α i with hBf
-  set baseSet := (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-    (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet with hbaseSet
+  set baseSet := (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+    (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet with hbaseSet
   have hbaseSet_eq : baseSet = (chartAt H α).source := by
     rw [hbaseSet]
-    change ((trivializationAt (Tensor0SBundle.Tensor0SModel 0 ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace 0 I y) α).baseSet) ∩
-        ((trivializationAt (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-          (fun y : M => Tensor0SBundle.Tensor0SSpace 2 I y) α).baseSet) =
+    change ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 0 ℝ E)
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 0 I y) α).baseSet) ∩
+        ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I y) α).baseSet) =
           (chartAt H α).source
     change (trivializationAt E (TangentSpace I) α).baseSet ∩
           (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
     rw [Set.inter_self]; rfl
   have hterm1 : ∀ i : Fin (Module.finrank ℝ E),
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
         (fun p : M × ℝ => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
           (I := I) 0 2 α (fun z : M => iteratedCovApplySection (I := I) g₀ (Bf i) (F p.2) z) p.1)
         (baseSet ×ˢ S) := by
@@ -1098,7 +1169,7 @@ private theorem fixedFrameTrace_chartRepr_jointContMDiffOn
     have := traceTerm1_jointContMDiffOn (I := I) g₀ F S (Bf i) hF
     exact this
   have hterm2 : ∀ i : Fin (Module.finrank ℝ E),
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
         (fun p : M × ℝ => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
           (I := I) 0 2 α (fun z : M => covApplyChristoffelSection (I := I) g₀ (Bf i) (F p.2) z) p.1)
         (baseSet ×ˢ S) := by
@@ -1107,7 +1178,7 @@ private theorem fixedFrameTrace_chartRepr_jointContMDiffOn
       (fun t => covApplyChristoffelSection (I := I) g₀ (Bf i) (F t)) ?_
     have := traceTerm2_jointContMDiffOn (I := I) g₀ F S (Bf i) hF
     exact this
-  have hsum : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+  have hsum : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
       (fun p : M × ℝ => ∑ i : Fin (Module.finrank ℝ E),
         (DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
             (I := I) 0 2 α (fun z : M => iteratedCovApplySection (I := I) g₀ (Bf i) (F p.2) z) p.1 -
@@ -1120,19 +1191,27 @@ private theorem fixedFrameTrace_chartRepr_jointContMDiffOn
   rw [hbaseSet_eq] at hsum
   refine hsum.congr ?_
   intro p _hp
-  let L : TensorRSSpace 0 2 I p.1 →L[ℝ] Tensor0SBundle.TensorRSModel 0 2 ℝ E :=
-    (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
+  let L : TensorRSSpace 0 2 I p.1 →L[ℝ] DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E :=
+    (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
       (fun y : M => TensorRSSpace 0 2 I y) α).continuousLinearMapAt ℝ p.1
   let f : Fin (Module.finrank ℝ E) → TensorRSSpace 0 2 I p.1 := fun i =>
-    (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀)).toFun
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2
-          (LeviCivita (I := I) g₀))
+    ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+      let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+        exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+      exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
+        (covApply ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+          let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+            exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+          exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀)))
           (chartFrameNormGlobalSmooth (I := I) (M := M) g₀ α i).toFun
           (fun y : M => (F p.2).toSection y)) p.1
         ((chartFrameNormGlobalSmooth (I := I) (M := M) g₀ α i).toFun p.1) -
-      (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀)).toFun
+      ((show CovariantDerivative I (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) (fun x : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I x) from by
+        let : (leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
+          exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
+        exact TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g₀))).toFun
         (fun y : M => (F p.2).toSection y) p.1
-        ((LeviCivita (I := I) g₀).toFun
+        ((leviCivitaConnection (I := I) g₀).toFun
           (chartFrameNormGlobalSmooth (I := I) (M := M) g₀ α i).toFun p.1
           ((chartFrameNormGlobalSmooth (I := I) (M := M) g₀ α i).toFun p.1))
   rw [DifferentialGeometry.Geometry.Connection.tensorRSChartE_section_repr_apply,
@@ -1155,20 +1234,20 @@ private theorem fixedFrameTrace_chartRepr_jointContMDiffOn
       change L (_ - _) = L _ - L _
       exact ContinuousLinearMap.map_sub L _ _
 
-
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLapSmooth_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
     (S : Set ℝ)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
+    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
         ((F p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
-        ((rawTensorConnLapSmooth (I := I) g₀ 0 2 (F p.2)).toSection p.1))
+    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z) p.1
+        ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 (F p.2)).toSection p.1))
       ((Set.univ : Set M) ×ˢ S) := by
   classical
   refine contMDiffOn_of_locally_contMDiffOn ?_
@@ -1196,7 +1275,7 @@ theorem rawTensorConnLapSmooth_jointContMDiffOn
   rw [hinter]
   have hCR0 := fixedFrameTrace_chartRepr_jointContMDiffOn (I := I) g₀ F S α hF
   have hU_sub_source : U ⊆ (chartAt H α).source := fun x hx => htsupp_sub_source (hU_sub_tsupp hx)
-  have hCR : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+  have hCR : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
       (fun p : M × ℝ => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) 0 2 α
         (fun z : M => rawTensorConnLapFixedFrame (I := I) g₀ 0 2
@@ -1207,42 +1286,42 @@ theorem rawTensorConnLapSmooth_jointContMDiffOn
     hCR0.mono (fun q hq => ⟨hU_sub_source hq.1, hq.2⟩)
   intro p₀ hp₀
   obtain ⟨hx₀source, hs₀'⟩ := hp₀
-  have hbaseSet : p₀.1 ∈ (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-      (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet := by
-    change p₀.1 ∈ ((trivializationAt (Tensor0SBundle.Tensor0SModel 0 ℝ E)
-        (fun y : M => Tensor0SBundle.Tensor0SSpace 0 I y) α).baseSet) ∩
-        ((trivializationAt (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-          (fun y : M => Tensor0SBundle.Tensor0SSpace 2 I y) α).baseSet)
+  have hbaseSet : p₀.1 ∈ (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet := by
+    change p₀.1 ∈ ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 0 ℝ E)
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 0 I y) α).baseSet) ∩
+        ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I y) α).baseSet)
     refine ⟨?_, ?_⟩ <;>
       · change p₀.1 ∈ (trivializationAt E (TangentSpace I) α).baseSet
         rw [show (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source from
           TangentBundle.trivializationAt_baseSet (I := I) α]
         exact hU_sub_source hx₀source
   have hsource : (⟨p₀.1,
-      (rawTensorConnLapSmooth (I := I) g₀ 0 2 (F p₀.2)).toSection p₀.1⟩ :
-      TotalSpace (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z)) ∈
-      (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).source := by
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 (F p₀.2)).toSection p₀.1⟩ :
+      TotalSpace (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z)) ∈
+      (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).source := by
     rw [Bundle.Trivialization.mem_source]; exact hbaseSet
   have hfib : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
-      𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E) ∞
+      𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E) ∞
       (fun p : M × ℝ =>
-        ((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-            (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α)
-          ⟨p.1, (rawTensorConnLapSmooth (I := I) g₀ 0 2 (F p.2)).toSection p.1⟩).2)
+        ((trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+            (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α)
+          ⟨p.1, (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 (F p.2)).toSection p.1⟩).2)
       (U ×ˢ S) p₀ := by
     refine (hCR p₀ ⟨hx₀source, hs₀'⟩).congr_of_eventuallyEq ?_ ?_
     · filter_upwards [self_mem_nhdsWithin] with p hp
       obtain ⟨hpx, _⟩ := hp
       have hpgood : p.1 ∈ tsupport pou ∩ chartLeviCivitaGoodSet (I := I) α :=
         ⟨hU_sub_tsupp hpx, hU_sub_good hpx⟩
-      have hpbase : p.1 ∈ (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-          (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).baseSet := by
-        change p.1 ∈ ((trivializationAt (Tensor0SBundle.Tensor0SModel 0 ℝ E)
-            (fun y : M => Tensor0SBundle.Tensor0SSpace 0 I y) α).baseSet) ∩
-            ((trivializationAt (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-              (fun y : M => Tensor0SBundle.Tensor0SSpace 2 I y) α).baseSet)
+      have hpbase : p.1 ∈ (trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+          (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α).baseSet := by
+        change p.1 ∈ ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 0 ℝ E)
+            (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 0 I y) α).baseSet) ∩
+            ((trivializationAt (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+              (fun y : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I y) α).baseSet)
         refine ⟨?_, ?_⟩ <;>
           · change p.1 ∈ (trivializationAt E (TangentSpace I) α).baseSet
             rw [show (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source from
@@ -1251,31 +1330,31 @@ theorem rawTensorConnLapSmooth_jointContMDiffOn
       rw [DifferentialGeometry.Geometry.Connection.tensorRSChartE_section_repr_apply,
         Bundle.Trivialization.continuousLinearMapAt_apply,
         Bundle.Trivialization.coe_linearMapAt_of_mem _ hpbase,
-        rawTensorConnLapSmooth_toSection_apply,
+        DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply,
         rawTensorConnLap_eq_rawTensorConnLapFixedFrame (I := I) g₀ 0 2 (F p.2) α hpgood]
     · have hp₀good : p₀.1 ∈ tsupport pou ∩ chartLeviCivitaGoodSet (I := I) α :=
         ⟨hU_sub_tsupp hx₀source, hU_sub_good hx₀source⟩
       rw [DifferentialGeometry.Geometry.Connection.tensorRSChartE_section_repr_apply,
         Bundle.Trivialization.continuousLinearMapAt_apply,
         Bundle.Trivialization.coe_linearMapAt_of_mem _ hbaseSet,
-        rawTensorConnLapSmooth_toSection_apply,
+        DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply,
         rawTensorConnLap_eq_rawTensorConnLapFixedFrame (I := I) g₀ 0 2 (F p₀.2) α hp₀good]
   refine ((Bundle.Trivialization.contMDiffWithinAt_iff
     (IM := I.prod 𝓘(ℝ, ℝ)) (n := ∞)
     (f := fun p : M × ℝ => (⟨p.1,
-      (rawTensorConnLapSmooth (I := I) g₀ 0 2 (F p.2)).toSection p.1⟩ :
-      TotalSpace (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z)))
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 (F p.2)).toSection p.1⟩ :
+      TotalSpace (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+        (fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I z)))
     (s := U ×ˢ S) (x₀ := p₀)
-    (e := trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-      (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α) hsource).mpr
+    (e := trivializationAt (DifferentialGeometry.Geometry.TensorField.TensorRSModel 0 2 ℝ E)
+      (fun y : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace 0 2 I y) α) hsource).mpr
     ⟨contMDiffWithinAt_fst, hfib⟩)
 
 end JointSmoothness
 
-end MetricRealization
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation
 
 end

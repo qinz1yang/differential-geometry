@@ -1,25 +1,28 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalFromJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalFromJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 structure ParabolicCurvatureBoundsAtBase {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) : Prop where
@@ -28,15 +31,15 @@ structure ParabolicCurvatureBoundsAtBase {eps kappa sigma : ℝ} {Phi : ℝ → 
     (∀ i, Set.Icc start 0 ⊆ (X.interval i).carrier) ∧
     (∀ i, Set.Ico start 0 ⊆ (X.interval i).regular) ∧
     (∀ i, IsCompact {y : (X.term i).M |
-      riemannianEDistOf (I := I3) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / Real.sqrt curvature)}) ∧
     (∀ i, ∀ t ∈ Set.Icc start 0, ∀ y : (X.term i).M,
-      riemannianEDistOf (I := I3) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / Real.sqrt curvature) →
-      curvDerivNormSq (I := I3) 0 ((X.term i).S.base.metric t) y ≤ curvature ^ 2) ∧
+      CurvatureOperator.Derivatives.curvDerivNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ curvature ^ 2) ∧
     (∀ i, ∀ y : (X.term i).M,
-      metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
-      riemannianEDistOf (I := I3) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
+      riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / (2 * Real.sqrt curvature)))
 
 theorem boundedAtDistance_of_parabolicCurvatureBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -46,29 +49,25 @@ theorem boundedAtDistance_of_parabolicCurvatureBounds {eps kappa sigma : ℝ} {P
   obtain ⟨start, curvature, radius, hstart, hK, hR, hcarrier, hregular, hball, hcurv, hcover⟩ :=
     h.exists_window rho hrho
   refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (curvature ^ 2), fun i y hy => ?_⟩
-  have hzero : curvCovDeriv (I := I3) (M := (X.term i).M) ((X.term i).S.base.metric 0) 0 =
-      metricRm04 (I := I3) (M := (X.term i).M) ((X.term i).S.base.metric 0) := rfl
-  have hrm : Tensor0SBundle.normSq0S (I := I3) ((X.term i).S.base.metric 0) y 4
-      (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y) ≤ curvature ^ 2 := by
+  have hrm : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0) y 4
+      (metricRm04At (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0) y) ≤ curvature ^ 2 := by
     have hpos : 0 < Real.sqrt curvature := Real.sqrt_pos.mpr hK
     have hle : radius / (2 * Real.sqrt curvature) ≤ radius / Real.sqrt curvature :=
-      div_le_div_of_nonneg_left hR.le hpos (by linarith)
-    have hcover' : riemannianEDistOf (I := I3) ((X.term i).S.base.metric start)
+      div_le_div_of_nonneg_left hR.le hpos (by linarith only [hpos])
+    have hcover' : riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric start)
         (X.term i).basepoint y ≤ ENNReal.ofReal (radius / Real.sqrt curvature) :=
       (hcover i y hy).trans (ENNReal.ofReal_le_ofReal hle)
     have hz := hcurv i 0 ⟨hstart.le, le_rfl⟩ y hcover'
-    rwa [curvDerivNormSq, hzero, metricRm04_apply] at hz
-  have hdim : Module.finrank ℝ (TangentSpace I3 y) = Module.finrank ℝ ThreeSpace := rfl
+    exact hz
   have hscalar := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm
-    (I := I3) (M := (X.term i).M) ((X.term i).S.base.metric 0) y
-  rw [hdim] at hscalar
-  calc metricScalarAt (I := I3) ((X.term i).S.base.metric 0) y
-      ≤ |metricScalarAt (I := I3) ((X.term i).S.base.metric 0) y| := le_abs_self _
+    (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := (X.term i).M) ((X.term i).S.metric 0) y
+  calc metricScalarAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0) y
+      ≤ |metricScalarAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0) y| := le_abs_self _
     _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I3) ((X.term i).S.base.metric 0) y 4
-            (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y)) := hscalar
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0) y 4
+            (metricRm04At (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric 0) y)) := hscalar
     _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (curvature ^ 2) :=
-        mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)
+        mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (sq_nonneg _)
 
 theorem terminalDerivativeBounds_of_parabolicCurvatureBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (h : ParabolicCurvatureBoundsAtBase X) :
@@ -84,7 +83,7 @@ theorem terminalDerivativeBounds_of_parabolicCurvatureBounds {eps kappa sigma : 
     rw [h3]
     norm_num
   have ht : (0 : ℝ) ∈ Set.Ioc start 0 := ⟨hstart, le_rfl⟩
-  exact KappaSolutions.shi_local_curvDerivNorm_terminal_of_solution_jets (X.term i).S
+  exact Estimates.Shi.Derivatives.shi_local_curvDerivNorm_terminal_of_solution_jets (X.term i).S
     (X.term i).isSolution hdim hstart hK hR (hcarrier i) (hregular i) (X.term i).basepoint
     (hball i) (hcurv i) m 0 ht y (hcover i y hy)
 
@@ -116,15 +115,15 @@ def TerminalParabolicCurvatureControl {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (start : ℝ) : Prop :=
   ∀ rho : ℝ, 0 < rho → ∃ curvature radius : ℝ, 0 < curvature ∧ 0 < radius ∧
     (∀ i, IsCompact {y : (X.term i).M |
-      riemannianEDistOf (I := I3) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / Real.sqrt curvature)}) ∧
     (∀ i, ∀ t ∈ Set.Icc start 0, ∀ y : (X.term i).M,
-      riemannianEDistOf (I := I3) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / Real.sqrt curvature) →
-      curvDerivNormSq (I := I3) 0 ((X.term i).S.base.metric t) y ≤ curvature ^ 2) ∧
+      CurvatureOperator.Derivatives.curvDerivNormSq (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) 0 ((X.term i).S.metric t) y ≤ curvature ^ 2) ∧
     (∀ i, ∀ y : (X.term i).M,
-      metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
-      riemannianEDistOf (I := I3) ((X.term i).S.base.metric start) (X.term i).basepoint y ≤
+      DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint y ≤ rho →
+      riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) ((X.term i).S.metric start) (X.term i).basepoint y ≤
         ENNReal.ofReal (radius / (2 * Real.sqrt curvature)))
 
 theorem parabolicCurvatureBoundsAtBase_of_terminalParabolicCurvatureControl
@@ -141,5 +140,4 @@ theorem parabolicCurvatureBoundsAtBase_of_terminalParabolicCurvatureControl
     fun i => (normalizedSequence_modelDepth_window X heps i).2,
     hball, hcurv, hcover⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

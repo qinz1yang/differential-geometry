@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.HalfSpacePerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HalfSpacePerturbation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+
+public section
 
 open Set Topology Metric
 
@@ -306,8 +310,8 @@ theorem exists_small_homeomorphs_generalPosition_in_halfSpace_with_lipschitz_dis
         ∀ s ∈ C.faces, 2 ≤ s.card → (∀ v ∈ s, ℓ v = 0) → s ∈ (boundaryComplex 2 C).faces := by
     intro C hC s hs _ hs0
     let x := s.centroid ℝ id
-    have hx : x ∈ openSimplex s := centroid_mem_openSimplex (C.nonempty_of_mem_faces hs)
-    have hxHull := openSimplex_subset_convexHull s hx
+    have hx : x ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (C.nonempty_of_mem_faces hs)
+    have hxHull := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx
     have hkerHull : convexHull ℝ (s : Set E) ⊆ LinearMap.ker ℓ :=
       convexHull_min (fun v hv => hs0 v hv) (LinearMap.ker ℓ).convex
     have hxB := hC x (C.convexHull_subset_space hs hxHull) (hkerHull hxHull)
@@ -644,7 +648,7 @@ theorem exists_small_homeomorph_generalPosition_off_polyhedron_in_halfSpace
     have hvK : v ∈ K.space := hTspace ▸ T.subset_space hv (Finset.mem_singleton_self v)
     have hvBspace : v ∈ B.space := hBspace.symm ▸ ⟨hvK, hKzero ⟨hvK, hvzero⟩⟩
     obtain ⟨t, ht, hvt⟩ := B.mem_space_iff.mp hvBspace
-    have hvt' := mem_of_mem_convexHull_of_singleton_mem T hv (hBT ht) hvt
+    have hvt' := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := T) hv (hBT ht)).mp hvt
     have hvB : v ∈ B.vertices := B.down_closed ht
       (Finset.singleton_subset_iff.mpr hvt') (Finset.singleton_nonempty v)
     rw [hφfix hvB]
@@ -709,7 +713,7 @@ theorem exists_small_homeomorph_generalPosition_off_polyhedron_in_halfSpace
       rcases (hgood s hs).2 t ht with htop | hsub
       · exact htop
       · exact False.elim (hxQ (hfixedHull s hs (hsub
-          ⟨openSimplex_subset_convexHull _ hxu, openSimplex_subset_convexHull _ hxt⟩)))
+          ⟨DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxt⟩)))
     have hcross := hasPLCrossingAt_of_transverse_face M L hMman hL hdimE hu ht hxu hxt htrans
     rwa [hMspace] at hcross
 

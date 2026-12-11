@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Algebra.Module.PrimitiveSlope
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Algebra.Module.PrimitiveSlope
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -50,7 +54,7 @@ theorem matrixMap_one (z : Circle × Circle) : matrixMap 1 z = z := by
 theorem matrixMap_mul (A B : Matrix (Fin 2) (Fin 2) ℤ) (z : Circle × Circle) :
     matrixMap (A * B) z = matrixMap A (matrixMap B z) := by
   ext <;> simp only [matrixMap, Matrix.mul_apply, Fin.sum_univ_two,
-    zpow_add, mul_zpow, ← zpow_mul]
+    _root_.zpow_add, mul_zpow, ← _root_.zpow_mul]
   all_goals simp only [mul_comm, mul_left_comm, mul_assoc]
 
 def matrixDiffeomorph (A : Matrix.GeneralLinearGroup (Fin 2) ℤ) :
@@ -65,9 +69,8 @@ def matrixDiffeomorph (A : Matrix.GeneralLinearGroup (Fin 2) ℤ) :
 theorem matrixMap_slopeMap (A : Matrix (Fin 2) (Fin 2) ℤ) (v : Fin 2 → ℤ) (z : Circle) :
     matrixMap A (slopeMap v z) = slopeMap (A *ᵥ v) z := by
   ext <;> simp only [matrixMap, slopeMap, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
-    zpow_add, ← zpow_mul]
+    _root_.zpow_add, ← _root_.zpow_mul]
   all_goals simp only [mul_comm]
-
 
 theorem slopeMap_range_neg (v : Fin 2 → ℤ) :
     Set.range (slopeMap (-v)) = Set.range (slopeMap v) := by
@@ -117,7 +120,6 @@ theorem exists_slopeMap_smooth_retraction (v : Fin 2 → ℤ) (hv : IsCoprime (v
   rw [← hA z]
   exact congrArg Prod.fst (e.symm_apply_apply (z, 1))
 
-
 theorem zpow_eq_one_forall_iff (n : ℤ) : (∀ z : Circle, z ^ n = 1) ↔ n = 0 := by
   constructor
   · intro h
@@ -137,7 +139,7 @@ theorem det_eq_zero_of_slopeMap_range_subset (v w : Fin 2 → ℤ)
   obtain ⟨y, hy⟩ := h ⟨z, rfl⟩
   have h₀ : z ^ v 0 = y ^ w 0 := (congrArg Prod.fst hy).symm
   have h₁ : z ^ v 1 = y ^ w 1 := (congrArg Prod.snd hy).symm
-  rw [zpow_sub, zpow_mul, zpow_mul, h₀, h₁, ← zpow_mul, ← zpow_mul,
+  rw [_root_.zpow_sub, _root_.zpow_mul, _root_.zpow_mul, h₀, h₁, ← _root_.zpow_mul, ← _root_.zpow_mul,
     mul_comm (w 0) (w 1), mul_inv_cancel]
 
 theorem slopeSet_injective : Function.Injective slopeSet := by

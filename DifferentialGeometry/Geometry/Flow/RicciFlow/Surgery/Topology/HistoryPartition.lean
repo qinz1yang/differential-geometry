@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+
+public section
 
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -43,12 +48,6 @@ theorem mem_stageDomain_iff (t : Icc (0 : ℝ) H.horizon)
     rw [← he]
     exact H.activeStage_mem t
 
-theorem iUnion_stageDomain : (⋃ j, H.stageDomain j) = Icc 0 H.horizon := by
-  apply Subset.antisymm
-  · exact iUnion_subset fun j => H.stageDomain_subset j
-  · intro t ht
-    exact mem_iUnion.mpr ⟨H.activeStage ⟨t, ht⟩, H.activeStage_mem ⟨t, ht⟩⟩
-
 theorem pairwise_disjoint_stageDomain :
     Pairwise (fun i j => Disjoint (H.stageDomain i) (H.stageDomain j)) := by
   intro i j hij
@@ -58,4 +57,13 @@ theorem pairwise_disjoint_stageDomain :
   exact hij (((H.mem_stageDomain_iff a i).mp hti).symm.trans
     ((H.mem_stageDomain_iff a j).mp htj))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+theorem activeStage_eq_castSucc (e : Fin H.eventCount)
+    (τ : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ τ) (h2 : (τ : ℝ) < H.time e.succ) :
+    H.activeStage τ = e.castSucc := by
+  refine H.activeStage_eq_of_maximal τ e.castSucc h1 fun k hk => ?_
+  by_contra hlt
+  have hs : e.succ ≤ k := Fin.castSucc_lt_iff_succ_le.mp (not_le.mp hlt)
+  have := H.time_strictMono.monotone hs
+  linarith
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

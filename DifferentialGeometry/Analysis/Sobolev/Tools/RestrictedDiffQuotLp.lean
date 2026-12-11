@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
+
+public section
 
 noncomputable section
 
@@ -9,12 +13,6 @@ namespace DifferentialGeometry.Analysis.Sobolev
 
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-private theorem indicator_one_memLp_top {K : Set E} (hK : MeasurableSet K) :
-    MemLp (K.indicator (fun _ => (1 : ℝ))) ∞ volume := by
-  apply memLp_top_of_bound (measurable_const.indicator hK).aestronglyMeasurable 1
-  exact Eventually.of_forall fun x => by
-    by_cases hx : x ∈ K <;> simp [hx]
 
 private theorem tsupport_indicator_one_subset (K : Set E) :
     tsupport (K.indicator (fun _ => (1 : ℝ))) ⊆ closure K := by
@@ -30,7 +28,10 @@ theorem integrable_integral_sq_diffQuot_on_comp
     (A : Y →L[ℝ] Lp ℝ 2 (volume.restrict Ω)) {u : Z → Y} (hu : MemLp u 2 μ) :
     Integrable (fun t => ∫ x in K, (diffQuot k h (A (u t)) x)^2) μ := by
   let χ := K.indicator (fun _ => (1 : ℝ))
-  have hχ : MemLp χ ∞ volume := indicator_one_memLp_top hK
+  have hχ : MemLp χ ∞ volume := by
+    apply memLp_top_of_bound (measurable_const.indicator hK).aestronglyMeasurable 1
+    exact Eventually.of_forall fun x => by
+      by_cases hx : x ∈ K <;> simp [hx]
   have hχroom : cthickening |h| (tsupport χ) ⊆ Ω :=
     (cthickening_subset_of_subset |h| (tsupport_indicator_one_subset K)).trans
       (by simpa only [cthickening_closure] using hroom)

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.SubdivisionBoundary
-import Mathlib.Analysis.Convex.Contractible
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.SphereSeparation.SubdivisionAlternative
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,7 +14,7 @@ open scoped Simplicial
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-private noncomputable abbrev PrismChains (X : TopCat) :
+noncomputable abbrev PrismChains (X : TopCat) :
     ChainComplex (ModuleCat ℤ) ℕ :=
   ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
     (ModuleCat.of ℤ ℤ)).obj X
@@ -18,9 +22,9 @@ private noncomputable abbrev PrismChains (X : TopCat) :
 noncomputable def signedBarycentricSubdivisionChainEndomorphism (X : TopCat) :
     PrismChains X ⟶ PrismChains X :=
   barycentricSubdivisionChainEndomorphism X
-    (barycentricSubdivisionBoundaryCompatible X)
+    (DifferentialGeometry.Topology.SphereSeparation.barycentricSubdivisionBoundaryCompatible_all X)
 
-private noncomputable def prismChainHomotopyEquivOfHomotopyEquiv
+noncomputable def singularChainHomotopyEquivOfHomotopyEquiv
     {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (e : ContinuousMap.HomotopyEquiv X Y) :
     HomotopyEquiv (PrismChains (TopCat.of X))
@@ -52,7 +56,7 @@ private noncomputable def prismChainHomotopyEquivOfHomotopyEquiv
           ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
             (ModuleCat.of ℤ ℤ)) (TopCat.of Y)))
 
-private noncomputable def prismChainsPUnitHomotopyEquivSingleZero :
+noncomputable def prismChainsPUnitHomotopyEquivSingleZero :
     HomotopyEquiv (PrismChains (TopCat.of PUnit))
       ((HomologicalComplex.single (ModuleCat ℤ) (ComplexShape.down ℕ) 0).obj
         (ModuleCat.of ℤ ℤ)) :=
@@ -73,7 +77,7 @@ noncomputable def standardSimplexChainsHomotopyEquivSingleZero (n : ℕ) :
     (Classical.choice
       (ContractibleSpace.hequiv_unit (Convexity.StdSimplex ℝ (Fin (n + 1))))).trans
       (Homeomorph.homeomorphOfUnique Unit PUnit).toHomotopyEquiv
-  exact (prismChainHomotopyEquivOfHomotopyEquiv e).trans
+  exact (singularChainHomotopyEquivOfHomotopyEquiv e).trans
     prismChainsPUnitHomotopyEquivSingleZero
 
 noncomputable def standardSimplexPositiveContraction (n : ℕ) :
@@ -113,13 +117,10 @@ theorem standardSimplexPositiveContraction_fillsCycle
   rw [← Category.assoc, hz, zero_comp, zero_add] at h
   simpa only [Category.assoc, Nat.add_comm] using h.symm
 
-
-
 noncomputable def standardSimplexIdentitySingularSimplex (n : ℕ) :
     (TopCat.toSSet.obj (TopCat.of (Convexity.StdSimplex ℝ (Fin (n + 1))))) _⦋n⦌ :=
   ((TopCat.of (Convexity.StdSimplex ℝ (Fin (n + 1)))).toSSetObjEquiv _).symm
     (ContinuousMap.id _)
-
 
 noncomputable def singularSimplexRealizationMap
     (X : TopCat) {n : ℕ} (s : (TopCat.toSSet.obj X) _⦋n⦌) :
@@ -174,7 +175,6 @@ theorem ι_standardSimplex_comp_singularSimplexRealizationMap
   rw [SSet.ι_chainComplexMap_f,
     toSSet_map_standardSimplexIdentitySingularSimplex]
 
-
 noncomputable def signedBarycentricSubdivisionDifference (X : TopCat) :
     PrismChains X ⟶ PrismChains X :=
   signedBarycentricSubdivisionChainEndomorphism X - 𝟙 _
@@ -193,10 +193,10 @@ theorem signedBarycentricSubdivisionDifference_naturality
     Category.id_comp, Category.comp_id]
   congr 1
   exact barycentricSubdivisionChainEndomorphism_naturality f
-    (barycentricSubdivisionBoundaryCompatible X)
-    (barycentricSubdivisionBoundaryCompatible Y)
+    (DifferentialGeometry.Topology.SphereSeparation.barycentricSubdivisionBoundaryCompatible_all X)
+    (DifferentialGeometry.Topology.SphereSeparation.barycentricSubdivisionBoundaryCompatible_all Y)
 
-private noncomputable def successorPrismModelError
+noncomputable def successorPrismModelError
     (k : ℕ)
     (previous : ∀ X : TopCat, (PrismChains X).X k ⟶
       (PrismChains X).X (k + 1)) :
@@ -288,7 +288,7 @@ theorem ι_map_barycentricSubdivisionPrismComponent
   simp only [Category.assoc]
   rw [← barycentricSubdivisionPrismComponent_naturality n f]
 
-private noncomputable def barycentricSubdivisionPrismHomOfRel
+noncomputable def barycentricSubdivisionPrismHomOfRel
     (X : TopCat) (i j : ℕ) (hji : (ComplexShape.down ℕ).Rel j i) :
     (PrismChains X).X i ⟶ (PrismChains X).X j := by
   have h : i + 1 = j := by simpa using hji

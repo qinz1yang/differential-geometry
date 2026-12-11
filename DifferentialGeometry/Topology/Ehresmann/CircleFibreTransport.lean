@@ -1,24 +1,12 @@
-import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Embedding.Lift
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+module
 
-/-!
-# Fibre bundles over the circle: cutting along one fibre
+public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+public import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
+public import DifferentialGeometry.Topology.Embedding.Lift
+public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 
-Chapter-14 assembly, lane ASM-L3 (design `docs/geometrization/chapter14/design-fc39-fc42-assembly-20261004.md`,
-§3 L3). For a smooth submersion `p : M → S¹` of a compact boundaryless manifold the vector field
-`∂θ` of the unit circle (`AddCircle.parameterTangent`) lifts to a compactly supported field on `M`
-(`exists_compactlySupported_relatedFlow_of_surjective`); its flow `Φ` covers the rotation,
-`p (Φ t x) = p x + t` (`exists_addCircle_flow`). Cutting along the fibre `f : F → M` over `0` gives
-the cut map `cutMap Φ f (z, s) = Φ s (f z)`, the monodromy `f (monodromy z) = Φ 1 (f z)`
-(`cutMap_add_one`), the fibre coordinate through the embedding (`fibreCoord`), and the strip
-charts: on `F × (α, α + 1)` the cut map is a partial diffeomorphism onto `p⁻¹ (S¹ ∖ {α})` with
-inverse (fibre coordinate, angle) (`exists_stripChart`), hence a local diffeomorphism with bijective
-differential everywhere. `exists_circleCut` packages the circle-valued form used by the L3
-statements (fibre over `1 : Circle`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -27,7 +15,7 @@ noncomputable section
 open Set Function Filter Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Ehresmann.CircleFibre
+namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Analysis.ODE
 
@@ -35,7 +23,7 @@ theorem isCompact_tsupport_parameterTangent :
     IsCompact (tsupport AddCircle.parameterTangent) :=
   (isClosed_tsupport _).isCompact
 
-theorem parameterTangentFlow_apply (t : ℝ) (y : AddCircle (1 : ℝ)) :
+private theorem parameterTangentFlow_apply (t : ℝ) (y : AddCircle (1 : ℝ)) :
     compactSupportFlowDiffeomorph AddCircle.parameterTangent AddCircle.contMDiff_parameterTangent
       isCompact_tsupport_parameterTangent t y = y + t := by
   obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective y
@@ -68,11 +56,7 @@ theorem parameterTangentFlow_apply (t : ℝ) (y : AddCircle (1 : ℝ)) :
   rw [heq]
   simp [γ]
 
-
-/-! ### The angle lift off one point of the circle -/
-
-/-- The representative in `[α, α + 1)` of a point of the unit circle. -/
-def angleLift (α : ℝ) (y : AddCircle (1 : ℝ)) : ℝ := (AddCircle.equivIco 1 α y : ℝ)
+@[expose] def angleLift (α : ℝ) (y : AddCircle (1 : ℝ)) : ℝ := (AddCircle.equivIco 1 α y : ℝ)
 
 theorem coe_angleLift (α : ℝ) (y : AddCircle (1 : ℝ)) :
     ((angleLift α y : ℝ) : AddCircle (1 : ℝ)) = y :=
@@ -123,9 +107,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 
-/-- **Circle flow.** A smooth submersion `p : M → AddCircle 1` of a compact boundaryless manifold
-has a smooth flow by diffeomorphisms covering the unit-speed rotation: `p (Φ t x) = p x + t`. -/
-theorem exists_addCircle_flow (p : M → AddCircle (1 : ℝ)) (hp : ContMDiff I 𝓘(ℝ, ℝ) ∞ p)
+private theorem exists_addCircle_flow (p : M → AddCircle (1 : ℝ)) (hp : ContMDiff I 𝓘(ℝ, ℝ) ∞ p)
     (hsub : ∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ) p x)) :
     ∃ Φ : ℝ → M ≃ₘ⟮I, I⟯ M,
       ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2) ∧
@@ -144,7 +126,6 @@ theorem exists_addCircle_flow (p : M → AddCircle (1 : ℝ)) (hp : ContMDiff I 
 
 end Flow
 
-
 theorem coe_ne_of_mem_Ioo {α x : ℝ} (hx : x ∈ Ioo α (α + 1)) :
     (x : AddCircle (1 : ℝ)) ≠ (α : AddCircle (1 : ℝ)) := by
   intro h
@@ -152,7 +133,7 @@ theorem coe_ne_of_mem_Ioo {α x : ℝ} (hx : x ∈ Ioo α (α + 1)) :
   rw [h, angleLift_coe ⟨le_rfl, lt_add_one α⟩] at h₁
   exact hx.1.ne h₁
 
-theorem eq_of_coe_eq_of_mem_Ico {α x y : ℝ} (hx : x ∈ Ico α (α + 1)) (hy : y ∈ Ico α (α + 1))
+private theorem eq_of_coe_eq_of_mem_Ico {α x y : ℝ} (hx : x ∈ Ico α (α + 1)) (hy : y ∈ Ico α (α + 1))
     (h : (x : AddCircle (1 : ℝ)) = y) : x = y := by
   rw [← angleLift_coe hx, ← angleLift_coe hy, h]
 
@@ -161,16 +142,13 @@ theorem p_of_mem_range {M F : Type*} {p : M → AddCircle (1 : ℝ)} {f : F → 
   have h : f z ∈ p ⁻¹' {0} := hr ▸ mem_range_self z
   exact h
 
-/-! ### Cutting a circle flow along one fibre -/
-
 section Fibre
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] {F : Type*}
 
-/-- The cut map of a flow along a fibre parametrization: `(z, s) ↦ Φ s (f z)`. -/
-def cutMap (Φ : ℝ → M ≃ₘ⟮I, I⟯ M) (f : F → M) (q : F × ℝ) : M := Φ q.2 (f q.1)
+@[expose] def cutMap (Φ : ℝ → M ≃ₘ⟮I, I⟯ M) (f : F → M) (q : F × ℝ) : M := Φ q.2 (f q.1)
 
 theorem cutMap_apply (Φ : ℝ → M ≃ₘ⟮I, I⟯ M) (f : F → M) (z : F) (s : ℝ) :
     cutMap Φ f (z, s) = Φ s (f z) := rfl
@@ -199,15 +177,14 @@ theorem p_cutMap (hΦp : ∀ t x, p (Φ t x) = p x + t) (hr : range f = p ⁻¹'
     p (cutMap Φ f q) = q.2 := by
   rw [cutMap, hΦp, p_of_mem_range hr, zero_add]
 
-/-- The return of a point to the fibre over `0` along the flow, by its angle in `[α, α + 1)`. -/
 def fibreReturn (Φ : ℝ → M ≃ₘ⟮I, I⟯ M) (p : M → AddCircle (1 : ℝ)) (α : ℝ) (x : M) : M :=
   Φ (-angleLift α (p x)) x
 
-theorem p_fibreReturn (hΦp : ∀ t x, p (Φ t x) = p x + t) (α : ℝ) (x : M) :
+private theorem p_fibreReturn (hΦp : ∀ t x, p (Φ t x) = p x + t) (α : ℝ) (x : M) :
     p (fibreReturn Φ p α x) = 0 := by
   rw [fibreReturn, hΦp, AddCircle.coe_neg, coe_angleLift, add_neg_cancel]
 
-theorem range_fibreReturn_subset (hΦp : ∀ t x, p (Φ t x) = p x + t)
+private theorem range_fibreReturn_subset (hΦp : ∀ t x, p (Φ t x) = p x + t)
     (hr : range f = p ⁻¹' {0}) (α : ℝ) : range (fibreReturn Φ p α) ⊆ range f := by
   rintro _ ⟨x, rfl⟩
   rw [hr]
@@ -230,7 +207,6 @@ theorem contMDiff_cutMap (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q :
     (hf : ContMDiff IF I ∞ f) : ContMDiff (IF.prod 𝓘(ℝ, ℝ)) I ∞ (cutMap Φ f) :=
   hΦ.comp (contMDiff_snd.prodMk (hf.comp contMDiff_fst))
 
-/-- The fibre coordinate of a point: its return to the fibre, read through `f`. -/
 def fibreCoord (hf : IsSmoothEmbedding IF I ∞ f) (hΦp : ∀ t x, p (Φ t x) = p x + t)
     (hr : range f = p ⁻¹' {0}) (α : ℝ) : M → F :=
   hf.lift (fibreReturn Φ p α) (range_fibreReturn_subset hΦp hr α)
@@ -240,7 +216,7 @@ theorem f_fibreCoord (hf : IsSmoothEmbedding IF I ∞ f) (hΦp : ∀ t x, p (Φ 
     f (fibreCoord hf hΦp hr α x) = fibreReturn Φ p α x :=
   hf.comp_lift _ x
 
-theorem fibreCoord_eq_iff (hf : IsSmoothEmbedding IF I ∞ f) (hΦp : ∀ t x, p (Φ t x) = p x + t)
+private theorem fibreCoord_eq_iff (hf : IsSmoothEmbedding IF I ∞ f) (hΦp : ∀ t x, p (Φ t x) = p x + t)
     (hr : range f = p ⁻¹' {0}) {α : ℝ} {x : M} {z : F} :
     fibreCoord hf hΦp hr α x = z ↔ f z = fibreReturn Φ p α x := by
   constructor
@@ -249,7 +225,7 @@ theorem fibreCoord_eq_iff (hf : IsSmoothEmbedding IF I ∞ f) (hΦp : ∀ t x, p
   · intro h
     exact hf.isEmbedding.injective ((f_fibreCoord hf hΦp hr α x).trans h.symm)
 
-theorem contMDiffAt_fibreCoord (hf : IsSmoothEmbedding IF I ∞ f)
+private theorem contMDiffAt_fibreCoord (hf : IsSmoothEmbedding IF I ∞ f)
     (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2))
     (hp : ContMDiff I 𝓘(ℝ, ℝ) ∞ p) (hΦp : ∀ t x, p (Φ t x) = p x + t)
     (hr : range f = p ⁻¹' {0}) {α : ℝ} {x : M} (hx : p x ≠ (α : AddCircle (1 : ℝ))) :
@@ -265,8 +241,6 @@ theorem contMDiffAt_fibreCoord (hf : IsSmoothEmbedding IF I ∞ f)
   · rw [hcomp]
     exact hret
 
-/-- The monodromy of the fibre parametrization `f` along the flow:
-`f (monodromy z) = Φ 1 (f z)`. -/
 def monodromy (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Diffeomorph.refl I M ∞)
     (hΦadd : ∀ s t, (Φ s).trans (Φ t) = Φ (s + t)) (hΦp : ∀ t x, p (Φ t x) = p x + t)
     (hr : range f = p ⁻¹' {0}) : F ≃ₘ⟮IF, IF⟯ F where
@@ -283,7 +257,7 @@ def monodromy (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Diffeomorph.ref
     ((Φ (-1)).contMDiff.comp hf.isImmersion.contMDiff)
     (range_flow_fibre_subset hΦp hr coe_neg_one_addCircle)
 
-theorem f_monodromy (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Diffeomorph.refl I M ∞)
+private theorem f_monodromy (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Diffeomorph.refl I M ∞)
     (hΦadd : ∀ s t, (Φ s).trans (Φ t) = Φ (s + t)) (hΦp : ∀ t x, p (Φ t x) = p x + t)
     (hr : range f = p ⁻¹' {0}) (z : F) :
     f (monodromy hf hΦ0 hΦadd hΦp hr z) = Φ 1 (f z) :=
@@ -297,9 +271,7 @@ theorem f_monodromy_symm (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Diff
   hf.comp_lift (g := fun z => Φ (-1) (f z))
     (range_flow_fibre_subset hΦp hr coe_neg_one_addCircle) z
 
-/-- Endpoint matching: the end `s + 1` of the cut map is the start `s`, twisted by the
-monodromy. -/
-theorem cutMap_add_one (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Diffeomorph.refl I M ∞)
+private theorem cutMap_add_one (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Diffeomorph.refl I M ∞)
     (hΦadd : ∀ s t, (Φ s).trans (Φ t) = Φ (s + t)) (hΦp : ∀ t x, p (Φ t x) = p x + t)
     (hr : range f = p ⁻¹' {0}) (z : F) (s : ℝ) :
     cutMap Φ f (z, s + 1) = cutMap Φ f (monodromy hf hΦ0 hΦadd hΦp hr z, s) := by
@@ -321,7 +293,7 @@ theorem cutMap_injOn (hf : IsSmoothEmbedding IF I ∞ f) (hΦp : ∀ t x, p (Φ 
   rw [cutMap_apply, cutMap_apply] at h
   rw [hf.isEmbedding.injective ((Φ s).injective h)]
 
-theorem fibreCoord_cutMap (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Diffeomorph.refl I M ∞)
+private theorem fibreCoord_cutMap (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Diffeomorph.refl I M ∞)
     (hΦadd : ∀ s t, (Φ s).trans (Φ t) = Φ (s + t)) (hΦp : ∀ t x, p (Φ t x) = p x + t)
     (hr : range f = p ⁻¹' {0}) {α : ℝ} {q : F × ℝ} (hq : q.2 ∈ Ico α (α + 1)) :
     fibreCoord hf hΦp hr α (cutMap Φ f q) = q.1 ∧ angleLift α (p (cutMap Φ f q)) = q.2 := by
@@ -330,10 +302,7 @@ theorem fibreCoord_cutMap (hf : IsSmoothEmbedding IF I ∞ f) (hΦ0 : Φ 0 = Dif
   refine ⟨(fibreCoord_eq_iff hf hΦp hr).mpr ?_, hθ⟩
   rw [fibreReturn, hθ, cutMap, flow_neg_apply hΦ0 hΦadd]
 
-/-- **Strip chart (interval trivialization with endpoints, open form).** On the strip
-`F × (α, α + 1)` the cut map is a diffeomorphism onto the complement of the fibre over `α`; its
-inverse is (fibre coordinate, angle). -/
-theorem exists_stripChart (hf : IsSmoothEmbedding IF I ∞ f)
+private theorem exists_stripChart (hf : IsSmoothEmbedding IF I ∞ f)
     (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2))
     (hΦ0 : Φ 0 = Diffeomorph.refl I M ∞) (hΦadd : ∀ s t, (Φ s).trans (Φ t) = Φ (s + t))
     (hp : ContMDiff I 𝓘(ℝ, ℝ) ∞ p) (hΦp : ∀ t x, p (Φ t x) = p x + t)
@@ -394,9 +363,7 @@ theorem bijective_mfderiv_cutMap (hf : IsSmoothEmbedding IF I ∞ f)
   rw [← he]
   exact e.bijective
 
-/-- **Affine strip chart.** Any affine reparametrization `s ↦ a + b s` (`b > 0`) of the cut map
-is a partial diffeomorphism on a strip `F × (u, v)` of `b`-length at most one. -/
-theorem exists_affineStripChart [Nonempty F]
+private theorem exists_affineStripChart [Nonempty F]
     (hf : IsSmoothEmbedding IF I ∞ f)
     (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2))
     (hΦ0 : Φ 0 = Diffeomorph.refl I M ∞) (hΦadd : ∀ s t, (Φ s).trans (Φ t) = Φ (s + t))
@@ -428,17 +395,8 @@ theorem exists_affineStripChart [Nonempty F]
 
 end Fibre
 
-/-! ### Circle-valued submersions -/
-
-theorem diffeomorphCircle_coe (t : ℝ) :
-    AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ)) = Circle.exp (2 * Real.pi * t) := by
-  change AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero (t : AddCircle (1 : ℝ)) = _
-  rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
-  congr 1
-  ring
-
-theorem diffeomorphCircle_zero : AddCircle.diffeomorphCircle (0 : AddCircle (1 : ℝ)) = 1 := by
-  have h := diffeomorphCircle_coe 0
+private theorem diffeomorphCircle_zero : AddCircle.diffeomorphCircle (0 : AddCircle (1 : ℝ)) = 1 := by
+  have h := AddCircle.diffeomorphCircle_apply_coe 0
   rw [mul_zero, Circle.exp_zero] at h
   exact h
 
@@ -451,13 +409,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF}
   [TopologicalSpace F] [ChartedSpace HF F] [Nonempty F]
 
-/-- **Cut of a fibre bundle over the circle along one fibre (interval trivialization with
-endpoints).** For a smooth submersion `p : M → S¹` of a compact boundaryless manifold and a
-smooth embedding `f` onto the fibre over `1`, there are a smooth cut map `Ψ : F × ℝ → M` and a
-monodromy diffeomorphism `φ` of `F` such that `Ψ (·, 0) = f`, `p ∘ Ψ` is the angle,
-the ends match through `φ` (`Ψ (z, s + 1) = Ψ (φ z, s)`), `Ψ` is injective on every half-open
-strip of length one and maps each such strip onto `M`, and every affine reparametrization on a strip of length at most one
-is a partial diffeomorphism. -/
 theorem exists_circleCut (p : M → Circle) (hp : ContMDiff I (𝓡 1) ∞ p)
     (hsub : ∀ x, Surjective (mfderiv I (𝓡 1) p x)) (f : F → M)
     (hf : IsSmoothEmbedding IF I ∞ f) (hr : range f = p ⁻¹' {1}) :
@@ -498,7 +449,7 @@ theorem exists_circleCut (p : M → Circle) (hp : ContMDiff I (𝓡 1) ∞ p)
   obtain ⟨Φ, hΦ, hΦ0, hΦadd, hΦp⟩ := exists_addCircle_flow p' hp' hsub'
   have hpΨ : ∀ q, p (cutMap Φ f q) = Circle.exp (2 * Real.pi * q.2) := by
     intro q
-    rw [← diffeomorphCircle_coe, ← p_cutMap hΦp hr' q]
+    rw [← AddCircle.diffeomorphCircle_apply_coe, ← p_cutMap hΦp hr' q]
     exact (e.apply_symm_apply _).symm
   refine ⟨cutMap Φ f, monodromy hf hΦ0 hΦadd hΦp hr',
     contMDiff_cutMap hΦ hf.isImmersion.contMDiff, fun z => ?_, hpΨ,
@@ -510,4 +461,4 @@ theorem exists_circleCut (p : M → Circle) (hp : ContMDiff I (𝓡 1) ∞ p)
 
 end CircleCut
 
-end DifferentialGeometry.Topology.Ehresmann.CircleFibre
+end DifferentialGeometry.Topology.Ehresmann

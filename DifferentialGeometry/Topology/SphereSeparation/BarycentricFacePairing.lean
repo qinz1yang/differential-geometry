@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SphereSeparation.SingularSubdivision
-import DifferentialGeometry.Topology.SphereSeparation.PermutationDeletion
-import Mathlib.Data.Fin.SuccPredOrder
+module
+
+public import Mathlib.Order.SuccPred.Fin
+public import DifferentialGeometry.Topology.SphereSeparation.PermutationDeletion
+public import DifferentialGeometry.Topology.SphereSeparation.SingularSubdivision
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,7 +14,6 @@ open scoped Simplicial
 open Convexity.StdSimplex
 
 namespace DifferentialGeometry.Topology.SphereSeparation
-
 
 def adjacentPositionSwap {n : ℕ}
     (σ : Equiv.Perm (Fin (n + 2))) (i : Fin (n + 1)) :
@@ -93,7 +96,6 @@ theorem barycentricPrefix_castSucc_eq_image_eraseLast {n : ℕ}
       simp
     rw [heq]
     simpa using hb
-
 
 theorem sign_adjacentPositionSwap {n : ℕ}
     (σ : Equiv.Perm (Fin (n + 2))) (i : Fin (n + 1)) :

@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismSphere
+
+public section
 
 open Set
 
@@ -21,7 +24,7 @@ theorem IsPLHomeomorphOn.image_stdSimplexBoundary_prism_bottom_union_side
   let J := r '' stdSimplexBoundary 2
   let S := D ×ˢ {a, b} ∪ J ×ˢ Icc a b
   let A := D ×ˢ {a} ∪ J ×ˢ Icc a b
-  have hJD : J ⊆ D := (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+  have hJD : J ⊆ D := (image_mono (fun _ hx => by exact hx.1)).trans hr.image_eq.subset
   have hS : IsPLSphere 2 S := hr.isPLSphere_prism_boundary hab
   have hAS : A ⊆ S := union_subset
     (fun _ hx => Or.inl ⟨hx.1, Or.inl hx.2⟩) subset_union_right

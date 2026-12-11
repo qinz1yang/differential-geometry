@@ -1,146 +1,148 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveSquare
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonDescent
+module
 
-/-!
-# Torus curves: the second circle relative to the first
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
+public import DifferentialGeometry.Topology.Planar.SquareArcIsotopy
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveCrossing
+public import DifferentialGeometry.Analysis.Calculus.Crossing.IntegerLevel
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonIsotopy
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+import all DifferentialGeometry.Topology.Planar.SquareArcIsotopy
 
-Chapter 6, packet K08, lane MC4 of the `TorusMappingClassLinear` programme, stage (iii)
-(review 12, §4.6). Let `φ` have matrix `1` and be the identity on an open neighbourhood of `α`.
-Its lift `Φ` normalised at the origin is the identity on a band `|y| < ε`, so the arc
-`c y = Φ (0, y)`, `y ∈ [0, 1]`, of the lifted second circle is the vertical segment near both
-ends and stays in the strip `0 < y < 1` in between.
-
-If `φ (β)` misses a vertical circle `β_θ`, `0 < θ < 1`, the arc stays in the open box
-`(θ - 1, θ) × (0, 1)`. A shifted square chart (`sqShift`) sends the vertical middle line of the
-unit square onto `{0} × (0, 1)`, so the arc read in that chart is the standard segment near its
-ends, and the square-arc isotopy of MC3 (transported by `exists_square_transport`) moves `β` onto
-`φ (β)` with support in a compact subset of the box. Composing `φ` with the inverse gives a map
-that is still the identity near `α` and maps `β` into `β`; the relative normal form of MC1
-finishes (`exists_isotopic_eqOn_nhds_axes_of_forall_ne`).
-
-In general, a regular `θ` is chosen; while `φ (β)` has a same-side arc against `β_θ` (in the
-lift, two consecutive crossings of the arc at the same vertical line) a relative empty-bigon push
-removes two crossings (hypothesis `hrel` of `exists_isotopic_eqOn_nhds_axes_of_push`, the
-relative proper-arc push of lane MC2). Without same-side arcs all crossings of the arc have the
-same sign and its two ends lie on the same side, so there are no crossings at all
-(`forall_ne_int_of_eq_endpoint`): twist zero alone does not give disjointness.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open AnnulusStraightening
+
+theorem exists_square_transport {M : ℂ → ℝ × ℝ} {N : ℝ × ℝ → ℂ} {B : Set (ℝ × ℝ)}
+    (hB : IsOpen B) (hBinj : InjOn torusCover B)
+    (hM : ContDiffOn ℝ ∞ M Planar.openSquare) (hN : ContDiffOn ℝ ∞ N B)
+    (hMB : MapsTo M Planar.openSquare B) (hNB : MapsTo N B Planar.openSquare)
+    (hNM : ∀ z ∈ Planar.openSquare, N (M z) = z) (hMN : ∀ p ∈ B, M (N p) = p)
+    {γ : ℝ → ℂ} (hγ : ContDiff ℝ ∞ γ) (hinj : InjOn γ (Icc 0 1)) (himm : ∀ t, deriv γ t ≠ 0)
+    {δ : ℝ} (hδ : 0 < δ)
+    (hend : ∀ t, t ≤ δ ∨ 1 - δ ≤ t → γ t = (1 / 2 : ℂ) + (t : ℂ) * Complex.I)
+    (hin : ∀ t ∈ Ioo (0 : ℝ) 1, γ t ∈ Planar.openSquare) :
+    ∃ Q : TDiff, IsotopicDiffeomorph torusRefl Q ∧
+      ∃ C : Set Torus, IsCompact C ∧ C ⊆ torusCover '' B ∧ (∀ z, z ∉ C → Q z = z) ∧
+      ∀ t ∈ Ioo (0 : ℝ) 1, Q (torusCover (M ((1 / 2 : ℂ) + (t : ℂ) * Complex.I))) =
+        torusCover (M (γ t)) := by
+  obtain ⟨H, hH, hH', hH0, ⟨K, hK, hKsq, hKfix⟩, hH1⟩ :=
+    Planar.exists_isotopy_square_arc hγ hinj himm hδ hend hin
+  set E : ℂ → Torus := torusCover ∘ M with hE
+  let e : OpenPartialHomeomorph ℂ (ℝ × ℝ) :=
+    { toFun := M
+      invFun := N
+      source := Planar.openSquare
+      target := B
+      map_source' := hMB
+      map_target' := hNB
+      left_inv' := hNM
+      right_inv' := hMN
+      open_source := Planar.isOpen_openSquare
+      open_target := hB
+      continuousOn_toFun := hM.continuousOn
+      continuousOn_invFun := hN.continuousOn }
+  have hloc : IsLocalDiffeomorphOn 𝓘(ℝ, ℂ) torusModel ∞ E Planar.openSquare := by
+    intro z
+    have hMz : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ × ℝ) ∞ M z :=
+      DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn (e := e)
+        (contMDiffOn_iff_contDiffOn.mpr hM) (contMDiffOn_iff_contDiffOn.mpr hN) z.2
+    exact _root_.IsLocalDiffeomorphAt.comp (hf := hMz) (hg := isLocalDiffeomorph_torusCover (M z))
+  have hinjE : InjOn E Planar.openSquare := by
+    intro z hz w hw hzw
+    have h1 : M z = M w := hBinj (hMB hz) (hMB hw) hzw
+    rw [← hNM z hz, ← hNM w hw, h1]
+  have hne : Planar.openSquare.Nonempty :=
+    ⟨_, Planar.half_add_mul_I_mem_openSquare (t := 1 / 2) ⟨by norm_num, by norm_num⟩⟩
+  obtain ⟨P, hPs, -, hPf⟩ :=
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hloc Planar.isOpen_openSquare hne hinjE
+  have hPapp (z : ℂ) : P.symm.symm z = E z := congrFun hPf z
+  have hDm : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ) ∞ (fun z : ℝ × ℂ => H z.1 z.2) :=
+    hH.contMDiff.comp (contMDiff_fst.prodMk_space contMDiff_snd)
+  have hDim : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ) ∞
+      (fun z : ℝ × ℂ => (H z.1).symm z.2) :=
+    hH'.contMDiff.comp (contMDiff_fst.prodMk_space contMDiff_snd)
+  have hKt : K ⊆ P.symm.target := by
+    rw [show P.symm.target = Planar.openSquare from hPs]
+    exact hKsq
+  obtain ⟨Θ, hΘ, hΘi, -, hΘf, -, hΘ0, hCc, -, hΘs⟩ :=
+    PartialDiffeomorph.exists_isotopy_extension_of_isCompact P.symm H hDm hDim hK hKt
+      (fun p x hx => hKfix p x hx)
+  refine ⟨Θ 1, ⟨Θ, hΘ, hΘi, hΘ0 0 hH0, rfl⟩, P.symm.symm '' K, hCc, ?_,
+    fun z hz => (hΘs 1 z hz).1, fun t ht => ?_⟩
+  · rintro _ ⟨k, hk, rfl⟩
+    rw [hPapp]
+    exact ⟨M k, hMB (hKsq hk), rfl⟩
+  · have hw := Planar.half_add_mul_I_mem_openSquare ht
+    have h := hΘf 1 _ (show (1 / 2 : ℂ) + (t : ℂ) * Complex.I ∈ P.symm.target by
+      rw [show P.symm.target = Planar.openSquare from hPs]
+      exact hw)
+    rw [hPapp, hPapp, hH1 t (Ioo_subset_Icc_self ht)] at h
+    exact h
 
 section SquareShift
 
-theorem sqCoordInv_mem_Ioo (y : ℝ) : sqCoordInv y ∈ Ioo (0 : ℝ) 1 := by
-  have h1 := Real.arctan_lt_pi_div_two y
-  have h2 := Real.neg_pi_div_two_lt_arctan y
-  have hpi := Real.pi_pos
-  constructor
-  · unfold sqCoordInv
-    have : -(1 / 2) < Real.arctan y / Real.pi := by
-      rw [lt_div_iff₀ hpi]; linarith
-    linarith
-  · unfold sqCoordInv
-    have : Real.arctan y / Real.pi < 1 / 2 := by
-      rw [div_lt_iff₀ hpi]; linarith
-    linarith
+def sqShift (b c u : ℝ) : ℝ := b + Planar.sqCoordInv (Planar.sqCoord u + Planar.sqCoord (c - b))
 
-theorem contDiffOn_sqCoord_Ioo : ContDiffOn ℝ ∞ sqCoord (Ioo 0 1) := by
-  intro X hX
-  apply ContDiffAt.contDiffWithinAt
-  have hpi := Real.pi_pos
-  have harg : Real.pi * (X - 1 / 2) ∈ Ioo (-(Real.pi / 2)) (Real.pi / 2) := by
-    constructor <;> nlinarith [hX.1, hX.2]
-  have h1 : ContDiff ℝ ∞ (fun X : ℝ => Real.pi * (X - 1 / 2)) :=
-    contDiff_const.mul (contDiff_id.sub contDiff_const)
-  exact (Real.contDiffAt_tan.mpr (Real.cos_pos_of_mem_Ioo harg).ne').comp X h1.contDiffAt
-
-theorem contDiff_sqCoordInv' : ContDiff ℝ ∞ sqCoordInv :=
-  contDiff_const.add (Real.contDiff_arctan.div_const _)
-
-theorem sqCoord_half' : sqCoord (1 / 2) = 0 := by
-  simp [sqCoord]
-
-theorem sqCoordInv_zero : sqCoordInv 0 = 1 / 2 := by
-  simp [sqCoordInv]
-
-def sqShift (b c u : ℝ) : ℝ := b + sqCoordInv (sqCoord u + sqCoord (c - b))
-
-def sqShiftInv (b c y : ℝ) : ℝ := sqCoordInv (sqCoord (y - b) - sqCoord (c - b))
+def sqShiftInv (b c y : ℝ) : ℝ := Planar.sqCoordInv (Planar.sqCoord (y - b) - Planar.sqCoord (c - b))
 
 variable {b c : ℝ}
 
 theorem sqShift_mem (u : ℝ) : sqShift b c u ∈ Ioo b (b + 1) := by
-  have := sqCoordInv_mem_Ioo (sqCoord u + sqCoord (c - b))
+  have := Planar.sqCoordInv_mem (Planar.sqCoord u + Planar.sqCoord (c - b))
   exact ⟨by unfold sqShift; linarith [this.1], by unfold sqShift; linarith [this.2]⟩
 
 theorem sqShiftInv_mem (y : ℝ) : sqShiftInv b c y ∈ Ioo (0 : ℝ) 1 :=
-  sqCoordInv_mem_Ioo _
-
-theorem sub_mem_Ioo_of_mem {y : ℝ} (hy : y ∈ Ioo b (b + 1)) : y - b ∈ Ioo (0 : ℝ) 1 :=
-  ⟨by linarith [hy.1], by linarith [hy.2]⟩
+  Planar.sqCoordInv_mem _
 
 theorem sqShift_half (hc : c ∈ Ioo b (b + 1)) : sqShift b c (1 / 2) = c := by
   unfold sqShift
-  rw [sqCoord_half', zero_add, sqCoordInv_sqCoord (sub_mem_Ioo_of_mem hc)]
+  rw [Planar.sqCoord_half, zero_add, Planar.sqCoordInv_sqCoord (Set.sub_mem_Ioo_zero_one_of_mem hc)]
   ring
 
 theorem sqShiftInv_self : sqShiftInv b c c = 1 / 2 := by
   unfold sqShiftInv
-  rw [sub_self, sqCoordInv_zero]
+  rw [sub_self, Planar.sqCoordInv_zero]
 
 theorem sqShiftInv_sqShift {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) :
     sqShiftInv b c (sqShift b c u) = u := by
   unfold sqShiftInv sqShift
-  rw [add_sub_cancel_left, sqCoord_sqCoordInv, add_sub_cancel_right, sqCoordInv_sqCoord hu]
+  rw [add_sub_cancel_left, Planar.sqCoord_sqCoordInv, add_sub_cancel_right, Planar.sqCoordInv_sqCoord hu]
 
 theorem sqShift_sqShiftInv {y : ℝ} (hy : y ∈ Ioo b (b + 1)) :
     sqShift b c (sqShiftInv b c y) = y := by
   unfold sqShiftInv sqShift
-  rw [sqCoord_sqCoordInv, sub_add_cancel, sqCoordInv_sqCoord (sub_mem_Ioo_of_mem hy)]
+  rw [Planar.sqCoord_sqCoordInv, sub_add_cancel, Planar.sqCoordInv_sqCoord (Set.sub_mem_Ioo_zero_one_of_mem hy)]
   ring
 
-theorem contDiffOn_sqShift (b c : ℝ) : ContDiffOn ℝ ∞ (sqShift b c) (Ioo 0 1) :=
-  contDiffOn_const.add (contDiff_sqCoordInv'.comp_contDiffOn
-    (contDiffOn_sqCoord_Ioo.add contDiffOn_const))
+private theorem contDiffOn_sqShift (b c : ℝ) : ContDiffOn ℝ ∞ (sqShift b c) (Ioo 0 1) :=
+  contDiffOn_const.add (Planar.contDiff_sqCoordInv.comp_contDiffOn
+    (Planar.contDiffOn_sqCoord.add contDiffOn_const))
 
-theorem contDiffOn_sqShiftInv (b c : ℝ) :
+private theorem contDiffOn_sqShiftInv (b c : ℝ) :
     ContDiffOn ℝ ∞ (sqShiftInv b c) (Ioo b (b + 1)) := by
-  refine contDiff_sqCoordInv'.comp_contDiffOn (ContDiffOn.sub ?_ contDiffOn_const)
-  exact contDiffOn_sqCoord_Ioo.comp (contDiff_id.sub contDiff_const).contDiffOn
-    (fun y hy => sub_mem_Ioo_of_mem hy)
+  refine Planar.contDiff_sqCoordInv.comp_contDiffOn (ContDiffOn.sub ?_ contDiffOn_const)
+  exact Planar.contDiffOn_sqCoord.comp (contDiff_id.sub contDiff_const).contDiffOn
+    (fun y hy => Set.sub_mem_Ioo_zero_one_of_mem hy)
 
 end SquareShift
 
-theorem mem_Ioo_of_forall_ne {f : ℝ → ℝ} {I : Set ℝ} (hI : IsPreconnected I)
-    (hf : ContinuousOn f I) {a b : ℝ} (hne : ∀ y ∈ I, f y ≠ a ∧ f y ≠ b) {y₀ : ℝ}
-    (hy₀ : y₀ ∈ I) (hab : f y₀ ∈ Ioo a b) : ∀ y ∈ I, f y ∈ Ioo a b := by
-  have himg : IsPreconnected (f '' I) := hI.image f hf
-  intro y hy
-  by_contra hn
-  rw [mem_Ioo, not_and_or, not_lt, not_lt] at hn
-  rcases hn with hn | hn
-  · obtain ⟨x, hx, hxa⟩ := himg.Icc_subset (mem_image_of_mem f hy) (mem_image_of_mem f hy₀)
-      ⟨hn, hab.1.le⟩
-    exact (hne x hx).1 hxa
-  · obtain ⟨x, hx, hxb⟩ := himg.Icc_subset (mem_image_of_mem f hy₀) (mem_image_of_mem f hy)
-      ⟨hab.2.le, hn⟩
-    exact (hne x hx).2 hxb
-
-theorem lift_add_int_of_eq_one {φ : TDiff} (h : torusMatrix φ = 1) {Φ : ℝ × ℝ → ℝ × ℝ}
+theorem lift_add_int_of_eq_one {φ : TDiff} (h : DehnFilling.torusMatrix φ = 1) {Φ : ℝ × ℝ → ℝ × ℝ}
     (hdeck : ∀ (p : ℝ × ℝ) (m n : ℤ),
       (Φ (p.1 + m, p.2 + n)).1 =
-        (Φ p).1 + ((torusMatrix φ 0 0 * m + torusMatrix φ 0 1 * n : ℤ) : ℝ) ∧
+        (Φ p).1 + ((DehnFilling.torusMatrix φ 0 0 * m + DehnFilling.torusMatrix φ 0 1 * n : ℤ) : ℝ) ∧
       (Φ (p.1 + m, p.2 + n)).2 =
-        (Φ p).2 + ((torusMatrix φ 1 0 * m + torusMatrix φ 1 1 * n : ℤ) : ℝ))
+        (Φ p).2 + ((DehnFilling.torusMatrix φ 1 0 * m + DehnFilling.torusMatrix φ 1 1 * n : ℤ) : ℝ))
     (p : ℝ × ℝ) (m n : ℤ) : Φ (p.1 + m, p.2 + n) = ((Φ p).1 + m, (Φ p).2 + n) := by
   obtain ⟨h1, h2⟩ := hdeck p m n
   rw [h] at h1 h2
@@ -155,9 +157,9 @@ theorem exists_torusLiftDiffeomorph_band (φ : TDiff) {U : Set Torus} (hU : IsOp
         (∀ p, φ (torusCover p) = torusCover (Φ p)) ∧
         (∀ (p : ℝ × ℝ) (m n : ℤ),
           (Φ (p.1 + m, p.2 + n)).1 =
-            (Φ p).1 + ((torusMatrix φ 0 0 * m + torusMatrix φ 0 1 * n : ℤ) : ℝ) ∧
+            (Φ p).1 + ((DehnFilling.torusMatrix φ 0 0 * m + DehnFilling.torusMatrix φ 0 1 * n : ℤ) : ℝ) ∧
           (Φ (p.1 + m, p.2 + n)).2 =
-            (Φ p).2 + ((torusMatrix φ 1 0 * m + torusMatrix φ 1 1 * n : ℤ) : ℝ)) ∧
+            (Φ p).2 + ((DehnFilling.torusMatrix φ 1 0 * m + DehnFilling.torusMatrix φ 1 1 * n : ℤ) : ℝ)) ∧
         ∀ p : ℝ × ℝ, |p.2| < ε → Φ p = p := by
   obtain ⟨ε, hε, hεU⟩ := torusCover_mem_of_band hU hαU
   have h₀ : φ (torusCover 0) = torusCover 0 := hφU _ (hεU 0 (by simpa using hε))
@@ -169,10 +171,6 @@ theorem exists_torusLiftDiffeomorph_band (φ : TDiff) {U : Set Torus} (hU : IsOp
     (fun q hq => hφU _ (hεU q ((hmem q).mp hq))) ((hmem 0).mpr (by simpa using hε)) hΦ0
   exact ⟨ε, hε, hεU, Φ, hlift, hdeck, fun p hp => h p ((hmem p).mpr hp)⟩
 
-theorem betaCircle_cexp' (y : ℝ) : betaCircle (cexp y) = torusCover (0, y) := by
-  rw [torusCover_eq]
-  exact Prod.ext cexp_zero.symm rfl
-
 theorem torusCover_not_mem_image_of_int {B : Set (ℝ × ℝ)}
     (hB : ∀ q ∈ B, ∀ k : ℤ, q.2 ≠ k) {p : ℝ × ℝ} {k : ℤ} (hp : p.2 = k) :
     torusCover p ∉ torusCover '' B := by
@@ -183,7 +181,7 @@ theorem torusCover_not_mem_image_of_int {B : Set (ℝ × ℝ)}
   push_cast
   rw [hp]
 
-theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatrix φ = 1)
+private theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     {U : Set Torus} (hU : IsOpen U) (hαU : range alphaCircle ⊆ U) (hφU : ∀ p ∈ U, φ p = p)
     {θ : ℝ} (hθ : θ ∈ Ioo (0 : ℝ) 1) (hne : ∀ w, (φ (betaCircle w)).1 ≠ cexp θ) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ ∃ V : Set Torus, IsOpen V ∧
@@ -228,7 +226,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
       have h2' : k < 1 := by exact_mod_cast h2
       omega
     have hy₀ : ε' / 2 ∈ Ioo (0 : ℝ) 1 := ⟨by linarith, by linarith⟩
-    refine mem_Ioo_of_forall_ne isPreconnected_Ioo
+    refine IsPreconnected.forall_mem_Ioo_of_forall_ne isPreconnected_Ioo
       (continuous_snd.comp hcd.continuous).continuousOn
       (fun y hy => ⟨by exact_mod_cast hni y hy 0, by exact_mod_cast hni y hy 1⟩) hy₀ ?_
     change (c (ε' / 2)).2 ∈ _
@@ -238,10 +236,10 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
     have hni : ∀ y, ∀ k : ℤ, (c y).1 ≠ θ + k := by
       intro y k hk
       apply hne (cexp y)
-      rw [betaCircle_cexp', hlift, torusCover_eq]
+      rw [betaCircle_cexp, hlift, torusCover_eq]
       change cexp (c y).1 = cexp θ
       rw [hk, cexp_add_int]
-    have hall := mem_Ioo_of_forall_ne (f := fun y => (c y).1) (a := θ - 1) (b := θ)
+    have hall := IsPreconnected.forall_mem_Ioo_of_forall_ne (f := fun y => (c y).1) (a := θ - 1) (b := θ)
       isPreconnected_univ (continuous_fst.comp hcd.continuous).continuousOn
       (fun y _ => ⟨by have := hni y (-1); push_cast at this; rwa [← sub_eq_add_neg] at this,
         by simpa using hni y 0⟩) (mem_univ 0) (by
@@ -260,23 +258,23 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
   have hBinj : InjOn torusCover B := by
     have := injOn_torusCover_box a 0
     rwa [zero_add] at this
-  have hMd : ContDiffOn ℝ ∞ M openSquare := by
+  have hMd : ContDiffOn ℝ ∞ M Planar.openSquare := by
     refine ContDiffOn.prodMk ?_ Complex.imCLM.contDiff.contDiffOn
     exact (contDiffOn_sqShift a 0).comp Complex.reCLM.contDiff.contDiffOn
-      (fun z hz => (mem_openSquare.mp hz).1)
+      (fun z hz => (Planar.mem_openSquare.mp hz).1)
   have hNd : ContDiffOn ℝ ∞ N B := by
     refine ContDiffOn.add ?_ ?_
     · exact Complex.ofRealCLM.contDiff.comp_contDiffOn
         ((contDiffOn_sqShiftInv a 0).comp contDiff_fst.contDiffOn (fun p hp => hp.1))
     · exact (Complex.ofRealCLM.contDiff.comp contDiff_snd).contDiffOn.mul contDiffOn_const
-  have hMB : MapsTo M openSquare B := fun z hz => ⟨sqShift_mem _, (mem_openSquare.mp hz).2⟩
-  have hNB : MapsTo N B openSquare := fun p hp => by
-    rw [mem_openSquare, hNre, hNim]
+  have hMB : MapsTo M Planar.openSquare B := fun z hz => ⟨sqShift_mem _, (Planar.mem_openSquare.mp hz).2⟩
+  have hNB : MapsTo N B Planar.openSquare := fun p hp => by
+    rw [Planar.mem_openSquare, hNre, hNim]
     exact ⟨sqShiftInv_mem _, hp.2⟩
-  have hNM : ∀ z ∈ openSquare, N (M z) = z := by
+  have hNM : ∀ z ∈ Planar.openSquare, N (M z) = z := by
     intro z hz
     apply Complex.ext
-    · rw [hNre]; exact sqShiftInv_sqShift (mem_openSquare.mp hz).1
+    · rw [hNre]; exact sqShiftInv_sqShift (Planar.mem_openSquare.mp hz).1
     · rw [hNim]
   have hMN : ∀ p ∈ B, M (N p) = p := by
     intro p hp
@@ -377,11 +375,11 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
       rw [hLder.deriv]
       exact Complex.I_ne_zero
     · intro h0
-      have hγt : γ t ∈ openSquare := by
+      have hγt : γ t ∈ Planar.openSquare := by
         rw [hγc t (Ioo_subset_Icc_self ht)]
         exact hNB (hcB t ht)
       have hMt : DifferentiableAt ℝ M (γ t) :=
-        (hMd.contDiffAt (isOpen_openSquare.mem_nhds hγt)).differentiableAt (by simp)
+        (hMd.contDiffAt (Planar.isOpen_openSquare.mem_nhds hγt)).differentiableAt (by simp)
       have hγt' : HasDerivAt γ 0 t := by
         rw [← h0]
         exact (hγd.differentiable (by simp) t).hasDerivAt
@@ -400,7 +398,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
           (hasDerivAt_const t (0 : ℝ)).prodMk (hasDerivAt_id t)
         exact hΦd.hasFDerivAt.comp_hasDerivAt t hl
       have h4 := h2.unique h3
-      have h5 := injective_fderiv_of_diffeomorph Φ (0, t)
+      have h5 := DifferentialGeometry.Topology.Manifold.Diffeomorph.injective_fderiv Φ (0, t)
         (show fderiv ℝ Φ (0, t) (0, 1) = fderiv ℝ Φ (0, t) 0 by rw [← h4, map_zero])
       exact one_ne_zero (congrArg Prod.snd h5)
   have hend : ∀ t, t ≤ ε' / 2 ∨ 1 - ε' / 2 ≤ t → γ t = L t := by
@@ -409,7 +407,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
     rcases ht with ht | ht
     · exact Or.inl (by change t < ε'; linarith)
     · exact Or.inr (by change 1 - ε' < t; linarith)
-  have hin : ∀ t ∈ Ioo (0 : ℝ) 1, γ t ∈ openSquare := by
+  have hin : ∀ t ∈ Ioo (0 : ℝ) 1, γ t ∈ Planar.openSquare := by
     intro t ht
     rw [hγc t (Ioo_subset_Icc_self ht)]
     exact hNB (hcB t ht)
@@ -439,13 +437,13 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
     rwa [hrefl] at this
   set ψ : TDiff := φ.trans Q.symm with hψ
   have hφψ : IsotopicDiffeomorph φ ψ := isotopicDiffeomorph_trans_of_refl φ hQi
-  have hψm : torusMatrix ψ = 1 := by rw [← torusMatrix_eq_of_isotopic hφψ, h]
+  have hψm : DehnFilling.torusMatrix ψ = 1 := by rw [← torusMatrix_eq_of_isotopic hφψ, h]
   have hψβ : ∀ w, (ψ (betaCircle w)).1 = 1 := by
     intro w
     set t : ℝ := Int.fract (rep w) with ht
     have hw : w = cexp t := by
       rw [ht, Int.fract, sub_eq_add_neg, ← Int.cast_neg, cexp_add_int, cexp_rep]
-    rw [hw, betaCircle_cexp']
+    rw [hw, betaCircle_cexp]
     change (Q.symm (φ (torusCover (0, t)))).1 = 1
     rcases eq_or_lt_of_le (Int.fract_nonneg (rep w)) with h0 | h0
     · rw [← ht] at h0
@@ -472,7 +470,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
     exists_isotopic_eqOn_nhds_axes_of_beta ψ hψm hV₀o hαV₀ hψV₀ hψβ
   exact ⟨χ, hφψ.trans hχ, V, hV, hαβV, hχV⟩
 
-theorem contMDiff_betaCircle : ContMDiff (𝓡 1) torusModel ∞ betaCircle :=
+private theorem contMDiff_betaCircle : ContMDiff (𝓡 1) torusModel ∞ betaCircle :=
   contMDiff_const.prodMk contMDiff_id
 
 theorem contMDiff_betaHeight (φ : TDiff) :
@@ -482,7 +480,7 @@ theorem contMDiff_betaHeight (φ : TDiff) :
 theorem cexp_fract_rep (w : Circle) : cexp (Int.fract (rep w)) = w := by
   rw [Int.fract, sub_eq_add_neg, ← Int.cast_neg, cexp_add_int, cexp_rep]
 
-theorem forall_betaHeight_ne_of_not_hasSameSideArc (φ : TDiff) (h : torusMatrix φ = 1)
+private theorem forall_betaHeight_ne_of_not_hasSameSideArc (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     {U : Set Torus} (hU : IsOpen U) (hαU : range alphaCircle ⊆ U) (hφU : ∀ p ∈ U, φ p = p)
     {s : Circle} (hs1 : s ≠ 1)
     (hs : ∀ w, (φ (betaCircle w)).1 = s →
@@ -494,7 +492,7 @@ theorem forall_betaHeight_ne_of_not_hasSameSideArc (φ : TDiff) (h : torusMatrix
   set g : ℝ → ℝ := fun y => (Φ (0, y)).1 with hgdef
   have hg : ContDiff ℝ ∞ g := Φ.contDiff.fst.comp (contDiff_const.prodMk contDiff_id)
   have hfg (t : ℝ) : (φ (betaCircle (cexp t))).1 = cexp (g t) := by
-    rw [betaCircle_cexp', hlift, torusCover_eq]
+    rw [betaCircle_cexp, hlift, torusCover_eq]
   set θ : ℝ := Int.fract (rep s) with hθ
   have hσ : cexp θ = s := cexp_fract_rep s
   have hθ0 : θ ≠ 0 := fun h0 => hs1 (by rw [← hσ, h0, cexp_zero])
@@ -509,7 +507,7 @@ theorem forall_betaHeight_ne_of_not_hasSameSideArc (φ : TDiff) (h : torusMatrix
     have h1 := hper (0, 0) 0 1
     simp only [Int.cast_zero, add_zero, Int.cast_one, zero_add] at h1
     rw [h1, hband (0, 0) (by simpa using hε)]
-  have hall := forall_ne_int_of_eq_endpoint hh hreg (a := 0) (b := 1)
+  have hall := _root_.DifferentialGeometry.Analysis.forall_ne_int_of_eq_endpoint hh hreg (a := 0) (b := 1)
     (by simp only [hg0, hg1]) (fun k hk => by
       simp only [hg0, zero_sub] at hk
       have h1 : (-1 : ℝ) < k := by rw [← hk]; linarith [hθ1.2]
@@ -523,7 +521,7 @@ theorem forall_betaHeight_ne_of_not_hasSameSideArc (φ : TDiff) (h : torusMatrix
   obtain ⟨k, hk⟩ := (hcross (Int.fract (rep w))).mp (by rw [cexp_fract_rep]; exact hw)
   exact hall _ ht k hk
 
-theorem cexp_half_ne_one : cexp (1 / 2) ≠ 1 := by
+private theorem cexp_half_ne_one : cexp (1 / 2) ≠ 1 := by
   intro h1
   rw [← cexp_zero] at h1
   obtain ⟨n, hn⟩ := cexp_eq_cexp_iff.mp h1
@@ -532,7 +530,7 @@ theorem cexp_half_ne_one : cexp (1 / 2) ≠ 1 := by
   omega
 
 theorem exists_isotopic_eqOn_nhds_axes_of_push
-    (hrel : ∀ φ : TDiff, torusMatrix φ = 1 → ∀ U : Set Torus, IsOpen U →
+    (hrel : ∀ φ : TDiff, DehnFilling.torusMatrix φ = 1 → ∀ U : Set Torus, IsOpen U →
       range alphaCircle ⊆ U → (∀ p ∈ U, φ p = p) → ∀ s : Circle,
       (∀ w, (φ (betaCircle w)).1 = s →
         mfderiv (𝓡 1) (𝓡 1) (fun w => (φ (betaCircle w)).1) w ≠ 0) →
@@ -542,7 +540,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_push
         (∀ w, (ψ (betaCircle w)).1 = s →
           mfderiv (𝓡 1) (𝓡 1) (fun w => (ψ (betaCircle w)).1) w ≠ 0) ∧
         {w | (ψ (betaCircle w)).1 = s}.ncard < {w | (φ (betaCircle w)).1 = s}.ncard)
-    (φ : TDiff) (h : torusMatrix φ = 1) {U : Set Torus} (hU : IsOpen U)
+    (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1) {U : Set Torus} (hU : IsOpen U)
     (hαU : range alphaCircle ⊆ U) (hφU : ∀ p ∈ U, φ p = p) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ ∃ V : Set Torus, IsOpen V ∧
       range alphaCircle ∪ range betaCircle ⊆ V ∧ ∀ p ∈ V, ψ p = p := by
@@ -552,7 +550,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_push
   have hθ1 : Int.fract (rep s) ∈ Ioo (0 : ℝ) 1 := by
     refine ⟨lt_of_le_of_ne (Int.fract_nonneg _) (fun h0 => hs1' ?_), Int.fract_lt_one _⟩
     rw [← cexp_fract_rep s, ← h0, cexp_zero]
-  have key : ∀ n : ℕ, ∀ φ : TDiff, torusMatrix φ = 1 →
+  have key : ∀ n : ℕ, ∀ φ : TDiff, DehnFilling.torusMatrix φ = 1 →
       (∃ U : Set Torus, IsOpen U ∧ range alphaCircle ⊆ U ∧ ∀ p ∈ U, φ p = p) →
       (∀ w, (φ (betaCircle w)).1 = s →
         mfderiv (𝓡 1) (𝓡 1) (fun w => (φ (betaCircle w)).1) w ≠ 0) →
@@ -573,4 +571,4 @@ theorem exists_isotopic_eqOn_nhds_axes_of_push
         exact forall_betaHeight_ne_of_not_hasSameSideArc φ h hU hαU hφU hs1' hreg hss
   exact key _ φ h ⟨U, hU, hαU, hφU⟩ hreg rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

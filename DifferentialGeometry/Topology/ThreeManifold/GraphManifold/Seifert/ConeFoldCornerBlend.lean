@@ -1,29 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInfMap
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSeparation
+module
 
-/-!
-# The corner at `∞` with the separating blend weight
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInfMap
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSeparation
+public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
-Lane A4, tier 2 after review 15 (design
-`docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5 and errata). The corner map
-at the cusp `∞` is `R∞(y) e^{iA}` with `A = (1 - ν) angleZeroInf + ν angleOneInf` for a weight `ν`
-with values in `[0, 1]`; its Jacobian is `-R∞ R∞' ∂ₓA` and
-`∂ₓA = (1 - ν) ∂ₓα + ν ∂ₓΘ₁ + ∂ₓν (Θ₁ - α) > 0` as soon as `∂ₓν ≥ 0`
-(`exists_hasDerivAt_angleInfW`, `det_fderiv_cornerInfW_ne_zero`): any monotone weight works.
-
-The weight of the layout is `blendWeight = coneStep (-1/2) (1/2) ∘ blendFn`
-(`SF/ConeFoldSeparation`):
-* `blendFn` increases along horizontal lines in the strip `0 ≤ x ≤ W` off the vertices
-  (`exists_hasDerivAt_blendFn`), because `η₁` decreases and `η₂` increases there
-  (`exists_hasDerivAt_coneHeight_nonpos`, `exists_hasDerivAt_coneHeight_nonneg`,
-  `exists_hasDerivAt_etaTwo_nonneg`), so `blendWeight` has nonnegative horizontal derivative there
-  (`exists_hasDerivAt_blendWeight`);
-* `blendWeight = 0` on the closed cone disc at `v₂` and near wall 0, `= 1` on the closed cone disc
-  at `v₁` and near wall 1 (from the separation lemmas), so the corner equals the bridges there
-  (`cornerInfW_eq_bridgeZero`, `cornerInfW_eq_bridgeOne`) and is equivariant for the wall
-  reflections where the weight is `0` resp. `1` at both points (`cornerInfW_refl_zero`,
-  `cornerInfW_refl_one`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -32,56 +16,9 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-theorem coneDisc_ne_zero {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
-    coneDisc v z ≠ 0 :=
-  div_ne_zero (sub_ne_zero.2 hzv) (sub_conj_ne_zero hv hz)
 
-theorem contDiffAt_coneHeight {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
-    ContDiffAt ℝ ∞ (coneHeight v) z := by
-  have hd : ContDiffAt ℝ ∞ (coneDisc v) z := (contDiffAt_coneDisc hv hz).restrict_scalars ℝ
-  have h := hd.norm ℝ (coneDisc_ne_zero hv hz hzv)
-  have h1 : 1 - ‖coneDisc v z‖ ≠ 0 := (sub_pos.2 (norm_coneDisc_lt_one hv hz)).ne'
-  exact (contDiffAt_const.mul (contDiffAt_const.add h)).div (contDiffAt_const.sub h) h1
-
-theorem coneHeight_deriv_factor_neg {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
-    -(4 * z.im * v.im) / ((1 - ‖coneDisc v z‖) ^ 2 * ‖coneDisc v z‖ * normSq (z - conj v)) < 0 := by
-  have hr1 := norm_coneDisc_lt_one hv hz
-  have hr0 : 0 < ‖coneDisc v z‖ := norm_pos_iff.2 (coneDisc_ne_zero hv hz hzv)
-  have hN := normSq_sub_conj_pos hv hz
-  have h1 : 0 < 1 - ‖coneDisc v z‖ := by linarith
-  apply div_neg_of_neg_of_pos (by nlinarith)
-  positivity
-
-theorem exists_hasDerivAt_coneHeight_nonpos {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im)
-    (hzv : z ≠ v) (hx : z.re ≤ v.re) :
-    ∃ d : ℝ, d ≤ 0 ∧ HasDerivAt (fun t : ℝ => coneHeight v (z + t)) d 0 := by
-  refine ⟨_, ?_, hasDerivAt_coneHeight_horizontal hv hz hzv⟩
-  have hf := coneHeight_deriv_factor_neg hv hz hzv
-  have hN := normSq_sub_conj_pos hv hz
-  have hI : 0 ≤ (coneDisc v z).im := by
-    have e := im_coneDisc_mul v z
-    by_contra hc
-    have : (coneDisc v z).im * normSq (z - conj v) < 0 :=
-      mul_neg_of_neg_of_pos (not_le.1 hc) hN
-    nlinarith
-  exact mul_nonpos_of_nonneg_of_nonpos hI hf.le
-
-theorem exists_hasDerivAt_coneHeight_nonneg {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im)
-    (hzv : z ≠ v) (hx : v.re ≤ z.re) :
-    ∃ d : ℝ, 0 ≤ d ∧ HasDerivAt (fun t : ℝ => coneHeight v (z + t)) d 0 := by
-  refine ⟨_, ?_, hasDerivAt_coneHeight_horizontal hv hz hzv⟩
-  have hf := coneHeight_deriv_factor_neg hv hz hzv
-  have hN := normSq_sub_conj_pos hv hz
-  have hI : (coneDisc v z).im ≤ 0 := by
-    have e := im_coneDisc_mul v z
-    by_contra hc
-    have : 0 < (coneDisc v z).im * normSq (z - conj v) := mul_pos (not_le.1 hc) hN
-    nlinarith
-  exact mul_nonneg_of_nonpos_of_nonpos hI hf.le
-
-namespace ConeShape
 
 variable (σ : ConeShape)
 
@@ -91,7 +28,7 @@ def angleInfW (ν : ℂ → ℝ) (z : ℂ) : ℝ :=
 def cornerInfW (ν : ℂ → ℝ) (Y₁ Y₂ : ℝ) (z : ℂ) : ℂ :=
   (outerProfile σ.constK Y₁ Y₂ z.im : ℂ) * exp ((σ.angleInfW ν z : ℂ) * I)
 
-def blendWeight (z : ℂ) : ℝ := coneStep (-1 / 2) (1 / 2) (σ.blendFn z)
+def blendWeight (z : ℂ) : ℝ := Analysis.Parabolic.Energy.timeCutoff (-1 / 2) (1 / 2) (σ.blendFn z)
 
 theorem contDiffAt_angleInfW {ν : ℂ → ℝ} {z : ℂ} (hz : z ∈ σ.domOne)
     (hν : ContDiffAt ℝ ∞ ν z) : ContDiffAt ℝ ∞ (σ.angleInfW ν) z :=
@@ -109,7 +46,7 @@ theorem exists_hasDerivAt_angleInfW {ν : ℂ → ℝ} {ν' : ℝ} {z : ℂ} (hz
   have hm1 := σ.angleZeroInf_mem hz.1
   have hm2 := σ.angleOneInf_mem hz
   simp only [Pi.sub_apply, ofReal_zero, add_zero]
-  have hc := convex_comb_pos h0 h1 ha hb
+  have hc := Analysis.Real.convex_comb_pos h0 h1 ha hb
   have hd : 0 ≤ ν' * (σ.angleOneInf z - σ.angleZeroInf z) :=
     mul_nonneg hν' (by linarith [hm1.2, hm2.1])
   nlinarith
@@ -153,20 +90,18 @@ theorem det_fderiv_cornerInfW_ne_zero {ν : ℂ → ℝ} {ν' Y₁ Y₂ : ℝ} (
     have hF' : HasFDerivAt (σ.angleInfW ν) (fderiv ℝ (σ.angleInfW ν) z)
         (z + ((0 : ℝ) : ℂ) * I) := by simpa using hΘd.hasFDerivAt
     exact hF'.comp_hasDerivAt 0 hl
-  have hdet := det_fderiv_polar (c := 0) (S := outerProfile σ.constK Y₁ Y₂)
-    (ρ := fun u : ℂ => u.im) (Θ := σ.angleInfW ν) (V := 1) (N := I) hSd hρd hΘd hγ
-    (by simp) hργ had hρN hΘN'
   have hfun : (fun u => (0 : ℂ) + ((outerProfile σ.constK Y₁ Y₂ u.im : ℝ) : ℂ) *
       exp ((σ.angleInfW ν u : ℂ) * I)) = σ.cornerInfW ν Y₁ Y₂ := by
     funext u
     simp [cornerInfW]
-  rw [hfun] at hdet
-  simp only [I_re, one_im, one_re, I_im, mul_zero, mul_one, zero_sub] at hdet
-  intro h0'
-  rw [h0', zero_mul] at hdet
-  have := two_lt_outerProfile σ.constK_pos hK (by linarith) hY₂ (Y₁ := Y₁) hz.1
-  have : 0 < outerProfile σ.constK Y₁ Y₂ z.im * S' * a * 1 := by positivity
-  linarith
+  have hprod_pos : 0 < outerProfile σ.constK Y₁ Y₂ z.im * S' * a * 1 := by
+    have := two_lt_outerProfile σ.constK_pos hK (by linarith) hY₂ (Y₁ := Y₁) hz.1
+    positivity
+  have hdet := DifferentialGeometry.Analysis.det_fderiv_polar_ne_zero (c := 0)
+    (S := outerProfile σ.constK Y₁ Y₂) (ρ := fun u : ℂ => u.im)
+    (Θ := σ.angleInfW ν) (V := 1) (N := I) hSd hρd hΘd hγ (by simp) hργ had hρN hΘN'
+    (ne_of_gt hprod_pos)
+  rwa [hfun] at hdet
 
 theorem cornerInfW_eq_bridgeZero {ν : ℂ → ℝ} {Y₁ Y₂ : ℝ} (hY : Y₁ < Y₂) {z : ℂ}
     (hz : 0 < z.im) (hν : ν z = 0) (hy : z.im ≤ Y₁) : σ.cornerInfW ν Y₁ Y₂ z = σ.bridgeZero z := by
@@ -182,7 +117,7 @@ theorem cornerInfW_eq_bridgeOne {ν : ℂ → ℝ} {Y₁ Y₂ : ℝ} (hY : Y₁ 
 theorem cornerInfW_refl_zero {ν : ℂ → ℝ} (Y₁ Y₂ : ℝ) {z : ℂ} (hν : ν z = 0)
     (hν' : ν (σ.refl 0 z) = 0) :
     σ.cornerInfW ν Y₁ Y₂ (σ.refl 0 z) = conj (σ.cornerInfW ν Y₁ Y₂ z) := by
-  have e2 : (σ.refl 0 z).im = z.im := by simp [refl]
+  have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
   rw [cornerInfW, cornerInfW, angleInfW, angleInfW, e2, hν, hν', angleZeroInf_refl_zero]
   simp only [sub_zero, one_mul, zero_mul, add_zero, map_mul, Complex.conj_ofReal]
   rw [← Complex.exp_conj]
@@ -194,37 +129,37 @@ theorem cornerInfW_refl_one {ν : ℂ → ℝ} (Y₁ Y₂ : ℝ) {z : ℂ} (hν 
     σ.cornerInfW ν Y₁ Y₂ (σ.refl 1 z) = conj (σ.cornerInfW ν Y₁ Y₂ z) := by
   rw [cornerInfW, cornerInfW, angleInfW, angleInfW, σ.refl_one_im, hν, hν', angleOneInf_refl_one]
   simp only [sub_self, zero_mul, zero_add, one_mul, map_mul, Complex.conj_ofReal]
-  rw [exp_two_pi_sub_mul_I]
+  rw [Complex.exp_two_pi_sub_mul_I]
 
-theorem blendWeight_nonneg (z : ℂ) : 0 ≤ σ.blendWeight z := coneStep_nonneg _ _ _
+theorem blendWeight_nonneg (z : ℂ) : 0 ≤ σ.blendWeight z := (timeCutoff_mem_Icc _ _ _).1
 
-theorem blendWeight_le_one (z : ℂ) : σ.blendWeight z ≤ 1 := coneStep_le_one _ _ _
+theorem blendWeight_le_one (z : ℂ) : σ.blendWeight z ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
 
 theorem blendWeight_eq_zero {z : ℂ} (h : σ.blendFn z ≤ -1 / 2) : σ.blendWeight z = 0 :=
-  coneStep_eq_zero (by norm_num) h
+  timeCutoff_eq_zero_of_le (by norm_num) h
 
 theorem blendWeight_eq_one {z : ℂ} (h : 1 / 2 ≤ σ.blendFn z) : σ.blendWeight z = 1 :=
-  coneStep_eq_one (by norm_num) h
+  timeCutoff_eq_one_of_le (by norm_num) h
 
 theorem exists_hasDerivAt_etaTwo_nonneg {z : ℂ} (hz : 0 < z.im)
     (h2 : σ.θ₂ ≠ 0 → z ≠ σ.vertexTwo) (hx : 0 ≤ z.re) :
     ∃ d : ℝ, 0 ≤ d ∧ HasDerivAt (fun t : ℝ => σ.etaTwo (z + t)) d 0 := by
   by_cases hθ : σ.θ₂ = 0
   · refine ⟨2 * z.re / z.im, by positivity, ?_⟩
-    have := hasDerivAt_cuspZeroHeight_horizontal z
+    have := Geometry.Hyperbolic.hasDerivAt_cuspZeroHeight_horizontal z
     simpa [etaTwo, hθ] using this
   · have hθ' : 0 < σ.θ₂ := lt_of_le_of_ne σ.θ₂_nonneg (Ne.symm hθ)
-    obtain ⟨d, hd, hdd⟩ := exists_hasDerivAt_coneHeight_nonneg (σ.vertexTwo_im_pos hθ') hz
+    obtain ⟨d, hd, hdd⟩ := DifferentialGeometry.Geometry.Hyperbolic.exists_hasDerivAt_coneHeight_horizontal_nonneg (σ.vertexTwo_im_pos hθ') hz
       (h2 hθ) (by rw [vertexTwo_re]; exact hx)
     exact ⟨d, hd, by simpa [etaTwo, hθ] using hdd⟩
 
 theorem exists_hasDerivAt_blendFn {z : ℂ} (hz : 0 < z.im) (h1 : z ≠ σ.vertexOne)
     (h2 : σ.θ₂ ≠ 0 → z ≠ σ.vertexTwo) (hx0 : 0 ≤ z.re) (hxW : z.re ≤ σ.width) :
     ∃ D : ℝ, 0 < D ∧ HasDerivAt (fun t : ℝ => σ.blendFn (z + t)) D 0 := by
-  obtain ⟨d₁, hd₁, h₁⟩ := exists_hasDerivAt_coneHeight_nonpos σ.vertexOne_im_pos hz h1
+  obtain ⟨d₁, hd₁, h₁⟩ := DifferentialGeometry.Geometry.Hyperbolic.exists_hasDerivAt_coneHeight_horizontal_nonpos σ.vertexOne_im_pos hz h1
     (by rw [vertexOne_re]; exact hxW)
   obtain ⟨d₂, hd₂, h₂⟩ := σ.exists_hasDerivAt_etaTwo_nonneg hz h2 hx0
-  have e1 := coneHeight_pos σ.vertexOne_im_pos hz
+  have e1 := Geometry.Hyperbolic.coneHeight_pos σ.vertexOne_im_pos hz
   have e2 := σ.etaTwo_pos hz
   have hW := σ.width_pos
   have hlin : HasDerivAt (fun t : ℝ => 2 * (z + t).re / σ.width - 1) (2 / σ.width) 0 := by
@@ -236,27 +171,27 @@ theorem exists_hasDerivAt_blendFn {z : ℂ} (hz : 0 < z.im) (h1 : z ≠ σ.verte
     rw [this]
     simpa using ((hasDerivAt_id' (0 : ℝ)).const_mul (2 / σ.width)).add_const
       (2 * z.re / σ.width - 1)
-  have hne : σ.etaTwo (z + ((0 : ℝ) : ℂ)) + coneHeight σ.vertexOne (z + ((0 : ℝ) : ℂ)) ≠ 0 := by
+  have hne : σ.etaTwo (z + ((0 : ℝ) : ℂ)) + Geometry.Hyperbolic.coneHeight σ.vertexOne (z + ((0 : ℝ) : ℂ)) ≠ 0 := by
     simp only [ofReal_zero, add_zero]
     linarith
   have hq := ((h₂.sub h₁).div (h₂.add h₁) hne).const_mul 42
   have h := hlin.add hq
   have h' : HasDerivAt (fun t : ℝ => σ.blendFn (z + t)) (2 / σ.width + 42 *
-      (((d₂ - d₁) * (σ.etaTwo z + coneHeight σ.vertexOne z) -
-        (σ.etaTwo z - coneHeight σ.vertexOne z) * (d₂ + d₁)) /
-        (σ.etaTwo z + coneHeight σ.vertexOne z) ^ 2)) 0 := by
+      (((d₂ - d₁) * (σ.etaTwo z + Geometry.Hyperbolic.coneHeight σ.vertexOne z) -
+        (σ.etaTwo z - Geometry.Hyperbolic.coneHeight σ.vertexOne z) * (d₂ + d₁)) /
+        (σ.etaTwo z + Geometry.Hyperbolic.coneHeight σ.vertexOne z) ^ 2)) 0 := by
     convert h using 1
     · funext t
       simp only [blendFn, Pi.add_apply, Pi.sub_apply, Pi.div_apply]
       ring
     · simp
   refine ⟨_, ?_, h'⟩
-  have hnum : 0 ≤ (d₂ - d₁) * (σ.etaTwo z + coneHeight σ.vertexOne z) -
-      (σ.etaTwo z - coneHeight σ.vertexOne z) * (d₂ + d₁) := by
+  have hnum : 0 ≤ (d₂ - d₁) * (σ.etaTwo z + Geometry.Hyperbolic.coneHeight σ.vertexOne z) -
+      (σ.etaTwo z - Geometry.Hyperbolic.coneHeight σ.vertexOne z) * (d₂ + d₁) := by
     nlinarith [mul_nonneg e1.le hd₂, mul_nonneg e2.le (neg_nonneg.2 hd₁)]
-  have : 0 ≤ 42 * (((d₂ - d₁) * (σ.etaTwo z + coneHeight σ.vertexOne z) -
-      (σ.etaTwo z - coneHeight σ.vertexOne z) * (d₂ + d₁)) /
-      (σ.etaTwo z + coneHeight σ.vertexOne z) ^ 2) := by positivity
+  have : 0 ≤ 42 * (((d₂ - d₁) * (σ.etaTwo z + Geometry.Hyperbolic.coneHeight σ.vertexOne z) -
+      (σ.etaTwo z - Geometry.Hyperbolic.coneHeight σ.vertexOne z) * (d₂ + d₁)) /
+      (σ.etaTwo z + Geometry.Hyperbolic.coneHeight σ.vertexOne z) ^ 2) := by positivity
   have : 0 < 2 / σ.width := by positivity
   linarith
 
@@ -264,12 +199,12 @@ theorem exists_hasDerivAt_blendWeight {z : ℂ} (hz : 0 < z.im) (h1 : z ≠ σ.v
     (h2 : σ.θ₂ ≠ 0 → z ≠ σ.vertexTwo) (hx0 : 0 ≤ z.re) (hxW : z.re ≤ σ.width) :
     ∃ d : ℝ, 0 ≤ d ∧ HasDerivAt (fun t : ℝ => σ.blendWeight (z + t)) d 0 := by
   obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_blendFn hz h1 h2 hx0 hxW
-  have hs := hasDerivAt_coneStep (-1 / 2) (1 / 2) (σ.blendFn z)
+  have hs := Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv (-1 / 2) (1 / 2) (σ.blendFn z)
   have hc := hs.comp_of_eq (0 : ℝ) hDd (by simp)
-  have hn : 0 ≤ deriv (coneStep (-1 / 2) (1 / 2)) (σ.blendFn z) :=
-    deriv_coneStep_nonneg (a := -1 / 2) (b := 1 / 2) (by norm_num) _
+  have hn : 0 ≤ deriv (Analysis.Parabolic.Energy.timeCutoff (-1 / 2) (1 / 2)) (σ.blendFn z) :=
+    Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg (a := -1 / 2) (b := 1 / 2) (by norm_num) _
   exact ⟨_, mul_nonneg hn hD.le, hc⟩
 
-end ConeShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

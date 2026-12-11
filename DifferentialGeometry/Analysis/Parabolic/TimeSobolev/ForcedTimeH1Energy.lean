@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.SteklovEnergy
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeOperatorH1
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.SteklovEnergy
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeOperatorH1
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
+public import DifferentialGeometry.Analysis.Integration.Lp.BilinearForm
+
+public section
 
 noncomputable section
 
@@ -8,22 +13,6 @@ open Filter MeasureTheory Set
 open scoped ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-
-private theorem measurePreserving_add_timeMeasure (a b : ℝ) :
-    MeasurePreserving (fun s : ℝ => a + s) (timeMeasure (b - a))
-      (volume.restrict (Icc a b)) := by
-  have h := (measurePreserving_add_right volume a).restrict_image_emb
-    (Homeomorph.addRight a).isClosedEmbedding.measurableEmbedding (Icc (0 : ℝ) (b - a))
-  simpa only [timeMeasure, image_add_const_Icc, zero_add, sub_add_cancel, add_comm a] using h
-
-private theorem measurePreserving_sub_timeMeasure (a b : ℝ) :
-    MeasurePreserving (fun t : ℝ => t - a) (volume.restrict (Icc a b))
-      (timeMeasure (b - a)) := by
-  have h := (measurePreserving_add_right volume (-a)).restrict_image_emb
-    (Homeomorph.addRight (-a)).isClosedEmbedding.measurableEmbedding (Icc a b)
-  simpa only [timeMeasure, image_add_const_Icc, add_neg_cancel, sub_eq_add_neg] using h
-
-
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
@@ -47,14 +36,14 @@ theorem timeL2.integral_mul_bilinear_le_of_forced_timeH1_test_identity
     ℓ hζsmooth hζ hζpos hζlip
   intro s hs
   let U : ℝ → X := (Icc (0 : ℝ) T).indicator u
-  let W : ℝ → X := fun t => DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage s U t
+  let W : ℝ → X := fun t => DifferentialGeometry.Analysis.Integration.Lp.steklovAverage s U t
   let Q : ℝ → X := fun t => s⁻¹ • (U (t + s) - U t)
   obtain ⟨w, hwi, hw, hwd, hwT⟩ :=
     exists_timeH1_cutoff_steklovAverage_timeL2 hT u s hζsmooth.contDiffOn hζ0 hζT
   have hW : MemLp W 2 (timeMeasure T) :=
     (memLp_congr_ae (timeL2.coeFn_steklovAverage s u)).mp (Lp.memLp (u.steklovAverage s))
   have hU : MemLp U 2 volume :=
-    (memLp_indicator_iff_restrict measurableSet_Icc).mpr (Lp.memLp u)
+    (memLp_indicator_iff_restrict measurableSet_Icc.nullMeasurableSet).mpr (Lp.memLp u)
   have hQ : MemLp Q 2 (timeMeasure T) :=
     (((hU.comp_measurePreserving (measurePreserving_add_right volume s)).sub hU).const_smul s⁻¹).restrict _
   have hintB (v : ℝ → X) (hv : MemLp v 2 (timeMeasure T)) :
@@ -191,8 +180,6 @@ theorem timeL2.integral_mul_bilinear_le_of_timeH1_mass_dual_integral
   rw [hm, hd] at h
   linarith only [h]
 
-
-
 theorem integral_mul_bilinear_le_of_timeH1_mass_dual_integral_on
     {a b : ℝ} (hab : a ≤ b) (μ : Measure ℝ) (hμ : μ = volume.restrict (Icc a b))
     (F : ℝ → X →L[ℝ] X →L[ℝ] ℝ)
@@ -214,8 +201,16 @@ theorem integral_mul_bilinear_le_of_timeH1_mass_dual_integral_on
       (3 * (K : ℝ) / 2) * ∫ s, B (u (a + s)) (u (a + s)) ∂timeMeasure (b - a) +
         ∫ s, ζ s * β (a + s) (u (a + s)) ∂timeMeasure (b - a) := by
   subst μ
-  let hf := measurePreserving_add_timeMeasure a b
-  let hb := measurePreserving_sub_timeMeasure a b
+  have hf : MeasurePreserving (fun s : ℝ => a + s) (timeMeasure (b - a))
+      (volume.restrict (Icc a b)) := by
+    have h := (measurePreserving_add_right volume a).restrict_image_emb
+      (Homeomorph.addRight a).isClosedEmbedding.measurableEmbedding (Icc (0 : ℝ) (b - a))
+    simpa only [timeMeasure, image_add_const_Icc, zero_add, sub_add_cancel, add_comm a] using h
+  have hb : MeasurePreserving (fun t : ℝ => t - a) (volume.restrict (Icc a b))
+      (timeMeasure (b - a)) := by
+    have h := (measurePreserving_add_right volume (-a)).restrict_image_emb
+      (Homeomorph.addRight (-a)).isClosedEmbedding.measurableEmbedding (Icc a b)
+    simpa only [timeMeasure, image_add_const_Icc, add_neg_cancel, sub_eq_add_neg] using h
   let U : timeL2 X (b - a) := Lp.compMeasurePreserving (fun s => a + s) hf u
   let P : timeL2 (X →L[ℝ] ℝ) (b - a) := Lp.compMeasurePreserving (fun s => a + s) hf β
   have hU : (U : ℝ → X) =ᵐ[timeMeasure (b - a)] fun s => u (a + s) :=
@@ -273,7 +268,63 @@ theorem integral_mul_bilinear_le_of_timeH1_mass_dual_integral_on
   rw [hleft, hmass, hsource] at h
   exact h
 
-
+theorem integral_coercive_form_energy_le
+    {X Y Z ι : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [Fintype ι]
+    {a b : ℝ} (hab : a ≤ b) (μ : Measure ℝ) (hμ : μ = volume.restrict (Icc a b))
+    (F : ℝ → X →L[ℝ] X →L[ℝ] ℝ)
+    (hF : ∀ x y, AEStronglyMeasurable (fun t => F t x y) μ)
+    {CF : ℝ} (hCF : ∀ᵐ t ∂μ, ‖F t‖ ≤ CF)
+    (J : X →L[ℝ] Y) (D : ι → X →L[ℝ] Z)
+    (c : ℝ) (hc : ∀ t ∈ Icc a b, ∀ x, c * ∑ i, ‖D i x‖ ^ 2 ≤ F t x x)
+    (v : Lp X 2 μ) (ℓ β : Lp (X →L[ℝ] ℝ) 2 μ)
+    (w : timeH1 (X →L[ℝ] ℝ) (b - a))
+    (hmass : ∀ᵐ s ∂timeMeasure (b - a), ∀ z,
+      w.toFun s z = inner ℝ (J (v (a + s))) (J z))
+    (hderiv : w.deriv =ᵐ[timeMeasure (b - a)] fun s => ℓ (a + s))
+    (hpair : ∀ z : Lp X 2 μ,
+      (∫ t, ℓ t (z t) ∂μ) = (∫ t, β t (z t) ∂μ) -
+        ∫ t, F t (v t) (z t) ∂μ)
+    {ζ : ℝ → ℝ} (hζsmooth : ContDiff ℝ 1 ζ)
+    (hζ : MemLp ζ ∞ volume) (hζpos : ∀ᵐ t ∂volume, 0 ≤ ζ t)
+    {K : ℝ≥0} (hζlip : LipschitzWith K ζ) (hζ0 : ζ 0 = 0) (hζb : ζ (b - a) = 0) :
+    c * (∫ s, ζ s * ∑ i, ‖D i (v (a + s))‖ ^ 2 ∂timeMeasure (b - a)) ≤
+      (3 * (K : ℝ) / 2) * ∫ s, ‖J (v (a + s))‖ ^ 2 ∂timeMeasure (b - a) +
+        ∫ s, ζ s * β (a + s) (v (a + s)) ∂timeMeasure (b - a) := by
+  let B : X →L[ℝ] X →L[ℝ] ℝ := (innerSL ℝ).bilinearComp J J
+  have hB (x y : X) : B x y = inner ℝ (J x) (J y) := rfl
+  have hBsymm : B.flip = B := by
+    ext x y
+    exact real_inner_comm _ _
+  have hBpos (x : X) : 0 ≤ B x x := real_inner_self_nonneg
+  have hwmass : w.toFun =ᵐ[timeMeasure (b - a)] fun s => B (v (a + s)) := by
+    filter_upwards [hmass] with s hs
+    ext z
+    exact hs z
+  have henergy := integral_mul_bilinear_le_of_timeH1_mass_dual_integral_on hab μ hμ F hF hCF
+    B hBsymm hBpos v ℓ β w hwmass hderiv hpair
+    hζsmooth hζ hζpos hζlip hζ0 hζb
+  have hmassnorm : (∫ s, B (v (a + s)) (v (a + s)) ∂timeMeasure (b - a)) =
+      ∫ s, ‖J (v (a + s))‖ ^ 2 ∂timeMeasure (b - a) := by
+    simp only [hB, real_inner_self_eq_norm_sq]
+  rw [hmassnorm] at henergy
+  have hshift : MeasurePreserving (fun s : ℝ => a + s) (timeMeasure (b - a)) μ := by
+    rw [hμ]
+    have h := (measurePreserving_add_right volume a).restrict_image_emb
+      (Homeomorph.addRight a).isClosedEmbedding.measurableEmbedding (Icc (0 : ℝ) (b - a))
+    simpa only [timeMeasure, image_add_const_Icc, zero_add, sub_add_cancel, add_comm a] using h
+  have hv : MemLp (fun s => v (a + s)) 2 (timeMeasure (b - a)) :=
+    (Lp.memLp v).comp_measurePreserving hshift
+  have hcoerc : ∀ᵐ s ∂timeMeasure (b - a),
+      c * ∑ i, ‖D i (v (a + s))‖ ^ 2 ≤ F (a + s) (v (a + s)) (v (a + s)) := by
+    filter_upwards [ae_restrict_mem measurableSet_Icc] with s hs
+    have htime : a + s ∈ Icc a b := by constructor <;> linarith [hs.1, hs.2]
+    exact hc (a + s) htime (v (a + s))
+  have hle := MeasureTheory.integral_mul_sum_norm_sq_le_bilinear D (fun s => F (a + s))
+    (fun x y => (hF x y).comp_quasiMeasurePreserving hshift.quasiMeasurePreserving)
+    (hshift.quasiMeasurePreserving.ae hCF) hv hcoerc (hζ.restrict _) (ae_restrict_of_ae hζpos)
+  exact hle.trans henergy
 
 theorem timeL2.integral_mul_bilinear_comp_le_of_forced_timeH1_test_identity
     {T : ℝ} (hT : 0 ≤ T) (F : ℝ → X →L[ℝ] X →L[ℝ] ℝ)
@@ -363,7 +414,6 @@ theorem timeL2.integral_mul_bilinear_comp_le_of_forced_timeH1_test_identity
     rfl
   rw [hsource] at henergy
   exact henergy
-
 
 theorem integral_neg_bilinear_comp_le_of_timeH1_mass_dual_integral_on
     {a b : ℝ} (hab : a ≤ b) (μ : Measure ℝ) (hμ : μ = volume.restrict (Icc a b))
@@ -455,7 +505,6 @@ theorem integral_neg_bilinear_comp_le_of_timeH1_mass_dual_integral_on
     rfl
   rw [hsource] at h
   exact h
-
 
 theorem timeL2.integral_mul_bilinear_comp_le_of_timeH1_mass_dual
     {T : ℝ} (hT : 0 ≤ T) (F : ℝ → X →L[ℝ] X →L[ℝ] ℝ)

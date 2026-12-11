@@ -1,15 +1,18 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.PrincipalFaces
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Data.Set.Card
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Order.Preorder.Finite
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.PrincipalFaces
+
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Refinement
 
 open Set _root_.Geometry
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -18,7 +21,7 @@ def geometricComplexesCompatible (K L : SimplicialComplex ℝ E) : Prop :=
     convexHull ℝ (s : Set E) ∩ convexHull ℝ (t : Set E) ⊆
       convexHull ℝ ((s : Set E) ∩ (t : Set E))
 
-theorem geometricComplexesCompatible.symm {K L : SimplicialComplex ℝ E}
+protected theorem geometricComplexesCompatible.symm {K L : SimplicialComplex ℝ E}
     (h : geometricComplexesCompatible K L) : geometricComplexesCompatible L K := by
   intro s hs t ht
   simpa only [inter_comm] using h t ht s hs
@@ -41,14 +44,6 @@ def geometricComplexUnion (K L : SimplicialComplex ℝ E)
     · exact h s hs t ht
     · exact h.symm s hs t ht
     · exact L.inter_subset_convexHull hs ht
-
-theorem geometricComplexUnion_left (K L : SimplicialComplex ℝ E)
-    (h : geometricComplexesCompatible K L) :
-    K.faces ⊆ (geometricComplexUnion K L h).faces := subset_union_left
-
-theorem geometricComplexUnion_right (K L : SimplicialComplex ℝ E)
-    (h : geometricComplexesCompatible K L) :
-    L.faces ⊆ (geometricComplexUnion K L h).faces := subset_union_right
 
 theorem geometricComplexUnion_space (K L : SimplicialComplex ℝ E)
     (h : geometricComplexesCompatible K L) :
@@ -79,8 +74,8 @@ theorem geometricComplexUnion_card_le (K L : SimplicialComplex ℝ E)
 
 theorem geometricComplexUnion_refines (K L Q : SimplicialComplex ℝ E)
     (h : geometricComplexesCompatible K L)
-    (hK : simplicialRefines K Q) (hL : simplicialRefines L Q) :
-    simplicialRefines (geometricComplexUnion K L h) Q := by
+    (hK : Barycentric.Subdivision.simplicialRefines K Q) (hL : Barycentric.Subdivision.simplicialRefines L Q) :
+    Barycentric.Subdivision.simplicialRefines (geometricComplexUnion K L h) Q := by
   intro s hs
   exact hs.elim (hK s) (hL s)
 
@@ -128,7 +123,7 @@ omit [DecidableEq E] in
 theorem exists_principalSimplex_outside_subcomplex
     (K L : SimplicialComplex ℝ E) (hK : K.faces.Finite)
     (hLK : L.faces ⊆ K.faces) (hne : K ≠ L) :
-    ∃ s : Finset E, isPrincipalSimplex K s ∧ s ∉ L.faces := by
+    ∃ s : Finset E, Expansion.isPrincipalSimplex K s ∧ s ∉ L.faces := by
   classical
   have hnonempty : (K.faces \ L.faces).Nonempty := by
     by_contra hn
@@ -150,29 +145,29 @@ theorem finite_complex_relative_induction
     (K L : SimplicialComplex ℝ E) (hK : K.faces.Finite) (hLK : L.faces ⊆ K.faces)
     (P : SimplicialComplex ℝ E → Prop) (hbase : P L)
     (hstep : ∀ Q : SimplicialComplex ℝ E, Q.faces ⊆ K.faces → L.faces ⊆ Q.faces →
-      ∀ (s : Finset E) (hs : isPrincipalSimplex Q s), s ∉ L.faces →
-        P (erasePrincipalSimplex Q s hs) → P Q) : P K := by
+      ∀ (s : Finset E) (hs : Expansion.isPrincipalSimplex Q s), s ∉ L.faces →
+        P (Expansion.erasePrincipalSimplex Q s hs) → P Q) : P K := by
   classical
   have hrec : ∀ m : ℕ, ∀ Q : SimplicialComplex ℝ E,
       Q.faces ⊆ K.faces → L.faces ⊆ Q.faces → Q.faces.ncard = m → P Q := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro Q hQK hLQ hm
       by_cases hQL : Q = L
       · exact hQL ▸ hbase
       · obtain ⟨s, hs, hsL⟩ :=
           exists_principalSimplex_outside_subcomplex Q L (hK.subset hQK) hLQ hQL
-        have hdel : (erasePrincipalSimplex Q s hs).faces ⊂ Q.faces := by
-          refine ⟨erasePrincipalSimplex_faces_subset Q s hs, ?_⟩
+        have hdel : (Expansion.erasePrincipalSimplex Q s hs).faces ⊂ Q.faces := by
+          refine ⟨Expansion.erasePrincipalSimplex_faces_subset Q s hs, ?_⟩
           intro hreverse
           exact (hreverse hs.1).2 rfl
-        have hlt : (erasePrincipalSimplex Q s hs).faces.ncard < m := by
+        have hlt : (Expansion.erasePrincipalSimplex Q s hs).faces.ncard < m := by
           rw [← hm]
           exact Set.ncard_lt_ncard hdel (hK.subset hQK)
         apply hstep Q hQK hLQ s hs hsL
         apply ih _ hlt _
-          ((erasePrincipalSimplex_faces_subset Q s hs).trans hQK) ?_ rfl
+          ((Expansion.erasePrincipalSimplex_faces_subset Q s hs).trans hQK) ?_ rfl
         intro t ht
         refine ⟨hLQ ht, ?_⟩
         intro hts
@@ -181,4 +176,4 @@ theorem finite_complex_relative_induction
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Refinement

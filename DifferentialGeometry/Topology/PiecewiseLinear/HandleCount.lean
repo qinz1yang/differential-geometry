@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryEuler
-import DifferentialGeometry.Topology.PiecewiseLinear.BettiPolyhedra
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryHomology
+public import DifferentialGeometry.Topology.Homology.BettiNumber
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
+
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -18,7 +21,7 @@ open Classical in
 theorem IsOrientable.derivedNeighborhood {n : ℕ}
     (hK : IsCombinatorialManifoldWithBoundary (n + 1) K)
     (h : IsOrientable (n + 1) K) :
-    IsOrientable (n + 1) (derivedNeighborhood K L) := by
+    IsOrientable (n + 1) (PiecewiseLinear.derivedNeighborhood K L) := by
   have hK'' := hK.secondDerived
   have hN := hK.derivedNeighborhood L
   exact IsOrientable.of_le (secondDerived K)

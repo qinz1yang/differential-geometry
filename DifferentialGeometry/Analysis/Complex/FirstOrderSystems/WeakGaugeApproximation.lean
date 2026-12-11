@@ -1,12 +1,67 @@
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeCalculus
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.GaugeMollifierBounds
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.GaugeCutoff
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.BoundedMollification
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Mollification
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.GaugeCutoff
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeCalculus
+public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.BoundedMollification
+public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Mollification
+
+@[expose] public section
+
+section
+
+set_option autoImplicit false
+noncomputable section
+open Set Filter Metric MeasureTheory Function
+open scoped Topology ContDiff Convolution
+namespace DifferentialGeometry.Analysis
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
+
+theorem isUnit_and_norm_inverse_le_of_norm_sub_one_le
+    (T : V →L[ℂ] V) {δ : ℝ} (hδ : δ < 1) (hnear : ‖T - 1‖ ≤ δ) :
+    IsUnit T ∧ ‖Ring.inverse T‖ ≤ 1 / (1 - δ) := by
+  have hu : IsUnit T := by
+    have hn : ‖1 - T‖ < 1 := by rw [norm_sub_rev]; exact hnear.trans_lt hδ
+    simpa only [sub_sub_cancel] using isUnit_one_sub_of_norm_lt_one hn
+  have hid : Ring.inverse T = 1 + Ring.inverse T * (1 - T) := by
+    rw [mul_sub, mul_one, Ring.inverse_mul_cancel _ hu]
+    abel
+  have hn : ‖Ring.inverse T‖ ≤ 1 + ‖Ring.inverse T‖ * δ := by
+    calc
+      _ = ‖1 + Ring.inverse T * (1 - T)‖ := congrArg norm hid
+      _ ≤ ‖(1 : V →L[ℂ] V)‖ + ‖Ring.inverse T * (1 - T)‖ := norm_add_le _ _
+      _ ≤ 1 + ‖Ring.inverse T‖ * δ := by
+        apply add_le_add ContinuousLinearMap.norm_id_le
+        exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left
+          (by simpa only [norm_sub_rev] using hnear) (norm_nonneg _))
+  refine ⟨hu, (le_div_iff₀ (by linarith : 0 < 1 - δ)).mpr ?_⟩
+  nlinarith
+
+theorem normed_bump_gauge_near_identity
+    {P : ℂ → V →L[ℂ] V} (hP : AEStronglyMeasurable P volume)
+    {a : ℂ} {R r δ : ℝ} (hδ : 0 ≤ δ)
+    (hnear : ∀ z ∈ closedBall a R, ‖P z - 1‖ ≤ δ)
+    (ρ : ContDiffBump (0 : ℂ)) (hbuffer : r + ρ.rOut ≤ R)
+    {z : ℂ} (hz : z ∈ closedBall a r) :
+    ‖(ρ.normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] P) z - 1‖ ≤ δ := by
+  have hlocal : ∀ y ∈ ball z ρ.rOut, dist (P y) 1 ≤ δ := by
+    intro y hy
+    have hyR : y ∈ closedBall a R := by
+      change dist y a ≤ R
+      have hyz : dist y z < ρ.rOut := hy
+      have hza : dist z a ≤ r := hz
+      exact (dist_triangle y z a).trans (by linarith)
+    simpa only [dist_eq_norm] using hnear y hyR
+  simpa only [dist_eq_norm] using
+    dist_convolution_le hδ ρ.support_normed_eq.subset ρ.nonneg_normed
+      ρ.integral_normed hP hlocal
+
+end DifferentialGeometry.Analysis
+end
+end
 
 set_option autoImplicit false
 
@@ -19,8 +74,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
 
-/-- A fixed positive mollifier sequence whose support fits in a quarter of the
-original disk, with no dependence on values or zeros of the section. -/
 def bufferedGaugeBump (R : ℝ) (hR : 0 < R) (n : ℕ) : ContDiffBump (0 : ℂ) where
   rIn := ((R / 4) * (1 / ((n : ℝ) + 1))) / 2
   rOut := (R / 4) * (1 / ((n : ℝ) + 1))
@@ -29,15 +82,12 @@ def bufferedGaugeBump (R : ℝ) (hR : 0 < R) (n : ℕ) : ContDiffBump (0 : ℂ) 
     have : 0 < (R / 4) * (1 / ((n : ℝ) + 1)) := by positivity
     linarith
 
-/-- The chosen mollifiers shrink to the original point. -/
 theorem bufferedGaugeBump_rOut_tendsto (R : ℝ) (hR : 0 < R) :
     Tendsto (fun n => (bufferedGaugeBump R hR n).rOut) atTop (𝓝 0) := by
   simpa only [bufferedGaugeBump, mul_zero] using
     (tendsto_const_nhds (x := R / 4)).mul tendsto_one_div_add_atTop_nhds_zero_nat
 
 omit [CompleteSpace V] in
-/-- The coefficient residual separates into the error of the original gauge
-approximation and the error in its weak derivative. -/
 theorem norm_gauge_residual_le (A P Q D : V →L[ℂ] V) {C : ℝ} (hA : ‖A‖ ≤ C) :
     ‖A * Q - D‖ ≤ C * ‖Q - P‖ + ‖A * P - D‖ := by
   have heq : A * Q - D = A * (Q - P) + (A * P - D) := by
@@ -48,8 +98,6 @@ theorem norm_gauge_residual_le (A P Q D : V →L[ℂ] V) {C : ℝ} (hA : ‖A‖
     ((norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right hA (norm_nonneg _))) le_rfl)
 
 omit [CompleteSpace V] in
-/-- The inverse-section error is controlled by the original gauge error and
-uniform bounds on the two inverses, including at zeros of the section. -/
 theorem norm_inverse_gauge_sub_le (P Q : V →L[ℂ] V) (ξ : V)
     (hP : IsUnit P) (hQ : IsUnit Q) {L M : ℝ} (hL : 0 ≤ L)
     (hPi : ‖Ring.inverse P‖ ≤ L) (hQi : ‖Ring.inverse Q‖ ≤ L)
@@ -76,8 +124,6 @@ theorem norm_inverse_gauge_sub_le (P Q : V →L[ℂ] V) (ξ : V)
     _ = L ^ 2 * M * ‖Q - P‖ := by rw [norm_sub_rev]; ring
 
 omit [CompleteSpace V] in
-/-- Bounded coefficients convert the two genuine approximation errors into the
-weighted local `L¹` residual required by the weak inverse-gauge theorem. -/
 theorem weighted_gauge_residual_tendsto_zero
     {X : Type*} [MeasurableSpace X] (μ : Measure X)
     (A P : X → V →L[ℂ] V) (Q D : ℕ → X → V →L[ℂ] V) (ψ : X → ℝ)
@@ -118,8 +164,6 @@ theorem weighted_gauge_residual_tendsto_zero
   · simpa only [mul_zero, add_zero] using (tendsto_const_nhds.mul hPQlim).add hPDlim
 
 omit [CompleteSpace V] in
-/-- A weighted local `L¹` approximation of the original gauges also approximates
-the literal inverse-gauged section under the already constructed inverse bounds. -/
 theorem weighted_inverse_gauge_tendsto_zero
     {X : Type*} [MeasurableSpace X] (μ : Measure X)
     (P : X → V →L[ℂ] V) (Q : ℕ → X → V →L[ℂ] V) (ξ : X → V) (ψ : X → ℝ)
@@ -163,9 +207,6 @@ theorem weighted_inverse_gauge_tendsto_zero
       (integral_const_mul _ _)
   · simpa only [mul_zero] using tendsto_const_nhds.mul hPQlim
 
-/-- The same disk gauge supplies literal smooth mollifications with every-point
-inverse control and vanishing weighted coefficient residuals. The weak equation
-is that of the original bundled disk gauge, with its original comap measure. -/
 theorem disk_gauge_has_controlled_mollifications
     (a : ℂ) (R : ℝ) (hR : 0 < R)
     (P : C(closedBall a R, V →L[ℂ] V)) (P₀ A : ℂ → V →L[ℂ] V)
@@ -295,7 +336,7 @@ theorem disk_gauge_has_controlled_mollifications
       (Eventually.of_forall hψ0) hPQi hGDi hresMeas hPQlim hGDlim
     exact ⟨hPQi, hPQlim, hresi, hreslim⟩
 
-private theorem continuousOn_inverse_apply_of_isUnit
+theorem continuousOn_inverse_apply_of_isUnit
     {Ω : Set ℂ} {P : ℂ → V →L[ℂ] V} {ξ : ℂ → V}
     (hP : ContinuousOn P Ω) (hξ : ContinuousOn ξ Ω)
     (hunit : ∀ z ∈ Ω, IsUnit (P z)) :
@@ -309,9 +350,6 @@ private theorem continuousOn_inverse_apply_of_isUnit
     exact hinv.comp_continuousWithinAt (hP z hz)
   exact hi.clm_apply hξ
 
-/-- The original bounded integral gauge cancels the full same-coefficient system
-in the weak sense. Only the bundled disk gauge is continuous; the proof obtains
-smooth inverses by mollification and never differentiates the limiting gauge. -/
 theorem disk_gauge_inverse_section_weak_equation
     (a : ℂ) (R : ℝ) (hR : 0 < R)
     (P : C(closedBall a R, V →L[ℂ] V)) (P₀ A : ℂ → V →L[ℂ] V)

@@ -1,25 +1,28 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
-import Mathlib.Topology.Algebra.ConstMulAction
+module
+
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.HorosphereProjection
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open HyperbolicAction (poMulAction)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open BusemannCocycle (poConfFactor)
-open AsymptoticRays (rayTo rayTo_zero)
-open Busemann (busemann horosphere horoball)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (poMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann (poConfFactor)
+open DifferentialGeometry.AsymptoticRays (rayTo rayTo_zero)
+open DifferentialGeometry.Busemann (busemann horosphere horoball)
 
 variable {n : ℕ} (hn : 1 ≤ n)
 
 variable (P : Subgroup (PO n 1)) (ξ : BoundaryH n)
 
-local notation "Q" => @MulAction.orbitRel.Quotient P (HUpper n) _ (EquivariantMap.subAction hn P)
-local notation "π" => Quotient.mk (@MulAction.orbitRel P (HUpper n) _ (EquivariantMap.subAction hn P))
+local notation "Q" => @MulAction.orbitRel.Quotient P (HUpper n) _ (EquivariantMaps.subAction hn P)
+local notation "π" => Quotient.mk (@MulAction.orbitRel P (HUpper n) _ (EquivariantMaps.subAction hn P))
 
 def quotientRay (hfix : ∀ γ : P, (poBoundaryMulAction hn).smul (γ : PO n 1) ξ = ξ)
     (t : ℝ) : Q → Q :=
@@ -27,7 +30,7 @@ def quotientRay (hfix : ∀ γ : P, (poBoundaryMulAction hn).smul (γ : PO n 1) 
     obtain ⟨γ, hγ⟩ := hpq
     refine ⟨γ, ?_⟩
     change (poMulAction hn).smul (γ : PO n 1) (rayTo q ξ t) = rayTo p ξ t
-    have he := BoundaryExtension.po_smul_rayTo hn (γ : PO n 1) q ξ t
+    have he := LorentzModel.Boundary.po_smul_rayTo hn (γ : PO n 1) q ξ t
     change (poMulAction hn).smul (γ : PO n 1) (rayTo q ξ t) =
       rayTo ((poMulAction hn).smul (γ : PO n 1) q)
         ((poBoundaryMulAction hn).smul (γ : PO n 1) ξ) t at he
@@ -44,7 +47,7 @@ theorem continuous_quotientRay
     (hfix : ∀ γ : P, (poBoundaryMulAction hn).smul (γ : PO n 1) ξ = ξ) :
     Continuous (fun z : ℝ × Q =>
       quotientRay hn P ξ hfix z.1 z.2) := by
-  let := EquivariantMap.subAction hn P
+  let := EquivariantMaps.subAction hn P
   let : ContinuousConstSMul P (HUpper n) :=
     ⟨fun γ => (ContinuousAction.continuous_po_smul hn).comp
       (continuous_const.prodMk continuous_id)⟩
@@ -58,7 +61,7 @@ private theorem busemann_smul
     (hhor : ∀ γ : P, (poBoundaryMulAction hn).smul (γ : PO n 1) ξ = ξ ∧
       poConfFactor hn (γ : PO n 1) ξ = 1) (γ : P) (p : HUpper n) :
     busemann ξ ((poMulAction hn).smul (γ : PO n 1) p) = busemann ξ p := by
-  have h := BusemannCocycle.po_busemann_smul hn (γ : PO n 1) ξ p
+  have h := Busemann.po_busemann_smul hn (γ : PO n 1) ξ p
   simpa only [(hhor γ).1, (hhor γ).2, Real.log_one, sub_zero] using h
 
 def quotientBusemann
@@ -200,7 +203,7 @@ def quotientHoroballHomeomorph
 
 theorem isConnected_image_quotient_horosphere (c : ℝ) :
     IsConnected (π '' horosphere ξ c) := by
-  let : PathConnectedSpace (HUpper n) := HyperbolicGeodesic.pathConnectedSpace hn
+  let : PathConnectedSpace (HUpper n) := Geodesic.pathConnectedSpace hn
   have heq : π '' horosphere ξ c =
       Set.range (fun p => π (retract ξ c p)) := by
     ext q
@@ -212,4 +215,4 @@ theorem isConnected_image_quotient_horosphere (c : ℝ) :
   rw [heq]
   exact isConnected_range (continuous_quotient_mk'.comp (continuous_retract ξ c))
 
-end DifferentialGeometry.HorosphereProjection
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere

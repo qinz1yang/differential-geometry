@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartMetricFlow
-import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFirstExit
+module
 
-/-!
-# Actual metric-flow convergence without approximating chart confinement
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.BilinearCoefficients
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
 
-Native covariant metric convergence gives the actual chart phase fields. The first-exit kernel
-then derives confinement and position/velocity convergence for the original geodesic flows.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,12 +12,11 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients)
-open DifferentialGeometry.Analysis.ODE.GeodesicLimits
-open DifferentialGeometry.MetricKoszul
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -44,44 +40,6 @@ private local instance phaseGammaGroup : NormedAddCommGroup (E →L[ℝ] E →L[
 private local instance phaseGammaSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E) :=
   ContinuousLinearMap.toNormedSpace
 
-private theorem metricPhase_uniform_on_compact
-    {U : Set E} (hU : IsOpen U)
-    (b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ) (bInf : E → E →L[ℝ] E →L[ℝ] ℝ)
-    (hb : ∀ i, ContDiffOn ℝ 1 (b i) U) (hbInf : ContDiffOn ℝ 1 bInf U)
-    (hco : ∀ x ∈ U, IsCoercive (bInf x))
-    (hconv : ∀ C : Set E, IsCompact C → C ⊆ U → MapCPConvergenceOn C 1 b bInf)
-    {C : Set (E × E)} (hC : IsCompact C) (hCU : C ⊆ U ×ˢ univ) :
-    TendstoUniformlyOn (fun i => metricSpray (b i)) (metricSpray bInf) atTop C := by
-  let Gamma (B : E → E →L[ℝ] E →L[ℝ] ℝ) (x : E) :=
-    raisedKoszulOp (B x) (fderiv ℝ B x)
-  have hfstC : IsCompact (Prod.fst '' C) := hC.image continuous_fst
-  have hfstU : Prod.fst '' C ⊆ U := by
-    rintro x ⟨y, hy, rfl⟩
-    exact (hCU hy).1
-  have hGamma := tendstoUniformlyOn_raisedKoszulOp_of_mapCPConvergenceOn hU hfstC hfstU
-    b bInf hb hbInf (fun x hx => hco x (hfstU hx)) (hconv _ hfstC hfstU)
-  have hGammaC : TendstoUniformlyOn (fun (i : ℕ) (y : E × E) => Gamma (b i) y.1)
-      (fun y => Gamma bInf y.1) atTop C := by
-    rw [Metric.tendstoUniformlyOn_iff] at hGamma ⊢
-    intro epsilon hepsilon
-    filter_upwards [hGamma epsilon hepsilon] with i hi y hy
-    exact hi y.1 (mem_image_of_mem Prod.fst hy)
-  have hsnd : TendstoUniformlyOn (fun _i : ℕ => fun y : E × E => y.2)
-      Prod.snd atTop C := by
-    rw [Metric.tendstoUniformlyOn_iff]
-    intro epsilon hepsilon
-    exact Eventually.of_forall (fun _i _y _hy => by simpa using hepsilon)
-  have hGammaCont := continuousOn_raisedKoszulOp_fderiv hU hfstU hbInf
-    (fun x hx => hco x (hfstU hx))
-  have hK : IsCompact ((Gamma bInf '' (Prod.fst '' C)) ×ˢ (Prod.snd '' C)) :=
-    (hfstC.image_of_continuousOn hGammaCont).prod (hC.image continuous_snd)
-  let Psi : (E →L[ℝ] E →L[ℝ] E) × E → E × E := fun y => (y.2, -(y.1 y.2 y.2))
-  have hPsi : Continuous Psi :=
-    continuous_snd.prodMk ((continuous_fst.clm_apply continuous_snd).clm_apply continuous_snd).neg
-  exact (tendstoUniformlyOn_prodMk hGammaC hsnd).comp_continuousAt_of_isCompact hK
-    (fun y hy => ⟨mem_image_of_mem (Gamma bInf) (mem_image_of_mem Prod.fst hy),
-      mem_image_of_mem Prod.snd hy⟩) (fun y _hy => hPsi.continuousAt)
-
 theorem geodesicFlow_chart_confinement_of_metricCP
     (g : ℕ → SmoothRiemannianMetric I M) (gInf gRef : SmoothRiemannianMetric I M)
     (hconv : ∀ C : Set M, IsCompact C → MetricCPConvergenceOn C 1 g gInf gRef)
@@ -100,24 +58,24 @@ theorem geodesicFlow_chart_confinement_of_metricCP
   let U := (extChartAt I q.proj).target
   have hU : IsOpen U := isOpen_extChartAt_target q.proj
   let e :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
   let coeff (G : SmoothRiemannianMetric I M) :=
     pullbackMetricCoefficients G (extChartAt I q.proj).symm
   have hb (G : SmoothRiemannianMetric I M) : ContDiffOn ℝ ∞ (coeff G) U :=
     contDiffOn_pullback_metric_coefficients G hU (contMDiffOn_extChartAt_symm q.proj)
   have hco : ∀ x ∈ U, IsCoercive (coeff gInf x) := by
     intro x hx
-    apply DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal
+    apply ContinuousLinearMap.isCoercive_of_posDef
     intro v hv
     apply pullbackMetricCoefficients_pos gInf
-    · let Phi := (DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ q.proj).symm
+    · let Phi := (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ q.proj).symm
       exact (Phi.isLocalDiffeomorphAt _ _ _ hx
         |>.mfderivToContinuousLinearEquiv (by simp)).injective
     · exact hv
-  have hc : ∀ C : Set E, IsCompact C → C ⊆ U → MapCPConvergenceOn C 1
+  have hc : ∀ C : Set E, IsCompact C → C ⊆ U → Analysis.Calculus.MapConvergence.MapCPConvergenceOn C 1
       (fun i => coeff (g i)) (coeff gInf) := by
     intro C hC hCU
-    apply mapCPConvergence_chartBilinear_of_metricCP g gInf gRef q.proj hC hCU 1
+    apply Coordinates.mapCPConvergence_chartBilinear_of_metricCP g gInf gRef q.proj hC hCU 1
     exact hconv _ (hC.image_of_continuousOn
       ((continuousOn_extChartAt_symm q.proj).mono hCU))
   have heTarget : e.target ⊆ U ×ˢ univ := by
@@ -143,25 +101,25 @@ theorem geodesicFlow_chart_confinement_of_metricCP
     (G.hasDerivAt_geodesicFlow_chart (r := ⊤) le_top ht q
       ((heSource _).mp hsource)).hasDerivWithinAt
   have hfield : ContDiffOn ℝ 1 (metricSpray (coeff gInf)) e.target :=
-    ((metricSpray_contDiffOn hU (hb gInf) hco).of_le (by simp)).mono heTarget
+    ((Equation.metricSpray_contDiffOn hU (hb gInf) hco).of_le (by simp)).mono heTarget
   have hfieldConv : ∀ C : Set (E × E), IsCompact C → C ⊆ e.target →
       TendstoUniformlyOn (fun i => metricSpray (coeff (g i)))
         (metricSpray (coeff gInf)) atTop C := by
     intro C hC hCe
-    exact metricPhase_uniform_on_compact hU (fun i => coeff (g i)) (coeff gInf)
+    exact tendstoUniformlyOn_metricSpray_of_mapCPConvergenceOn hU
+      (fun i => coeff (g i)) (coeff gInf)
       (fun i => (hb (g i)).of_le (by simp)) ((hb gInf).of_le (by simp)) hco hc hC
       (hCe.trans heTarget)
   have hstageODE := fun i t ht hs => hderiv (g i) (p i) t (hdom i t ht) hs
   have hlimitODE := fun t ht => hderiv gInf pInf t (hdomInf t ht) (hsourceInf ht)
-  have hstay := eventually_mapsTo_chart_of_coordinate_ODE e hab gamma gammaInf
+  have hstay := eventually_mapsTo_chart_of_coordinate_integralCurve e hab gamma gammaInf
     (fun i => metricSpray (coeff (g i))) (metricSpray (coeff gInf)) hcontinuous
     hsourceInf hstageODE hlimitODE hfield hfieldConv hinit
-  refine ⟨?_, tendstoUniformlyOn_chart_of_coordinate_ODE e hab gamma gammaInf
+  refine ⟨?_, tendstoUniformlyOn_chart_of_coordinate_integralCurve e hab gamma gammaInf
     (fun i => metricSpray (coeff (g i))) (metricSpray (coeff gInf)) hcontinuous
       hsourceInf hstageODE hlimitODE hfield hfieldConv hinit⟩
   filter_upwards [hstay] with i hi t ht
   exact (heSource _).mp (hi ht)
-
 
 theorem realZero_geodesicFlow_chart_confinement {T : ℝ} (hT : 0 ≤ T) :
     let g := euclideanMetric (E := ℝ)
@@ -179,8 +137,8 @@ theorem realZero_geodesicFlow_chart_confinement {T : ℝ} (hT : 0 ≤ T) :
     simp
   exact geodesicFlow_chart_confinement_of_metricCP (fun _i : ℕ => g) g g
     (fun C _hC epsilon hepsilon => ⟨0, fun _i _hi => by
-      rw [metricDerivNormSupOn_self]; exact hepsilon⟩) p (fun _i : ℕ => p) p hT
+      rw [DerivativeNorm.metricDerivNormSupOn_self]; exact hepsilon⟩) p (fun _i : ℕ => p) p hT
     (fun _i t _ht => hdom t) (fun t _ht => hdom t)
     (fun t _ht => hchart t) tendsto_const_nhds
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

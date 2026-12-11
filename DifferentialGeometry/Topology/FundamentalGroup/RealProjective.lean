@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Analysis.Normed.Module.Ball.Action
-import DifferentialGeometry.Topology.Algebra.Group.TwoElementFreeProduct
-import DifferentialGeometry.Topology.FundamentalGroup.SphericalQuotient
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Action
+public import DifferentialGeometry.Topology.Algebra.Group.TwoElementFreeProduct
+public import DifferentialGeometry.Topology.FundamentalGroup.SphericalQuotient
+
+public section
 
 set_option autoImplicit false
 
@@ -15,13 +19,11 @@ namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Algebra.Group
 
-
-noncomputable def antipodalScalar : sphere (0 : ℝ) 1 :=
+@[expose] noncomputable def antipodalScalar : sphere (0 : ℝ) 1 :=
   ⟨-1, by simp⟩
 
 @[simp]
 theorem antipodalScalar_coe : (antipodalScalar : ℝ) = -1 := rfl
-
 
 noncomputable def twoElementAntipodalScalarHom :
     TwoElementGroup →* sphere (0 : ℝ) 1 :=
@@ -42,8 +44,7 @@ theorem twoElementAntipodalScalarHom_generator :
     ZMod.lift_castAddHom]
   simp [zmultiplesHom_apply]
 
-
-theorem twoElementAntipodalScalarHom_injective :
+private theorem twoElementAntipodalScalarHom_injective :
     Function.Injective twoElementAntipodalScalarHom := by
   have hzmod : ∀ z : ZMod 2, z = 0 ∨ z = 1 := by
     intro z
@@ -74,10 +75,8 @@ theorem twoElementAntipodalScalarHom_injective :
     norm_num [antipodalScalar] at this
   · simpa using congrArg Multiplicative.ofAdd (hg.trans hh.symm)
 
-
 noncomputable instance twoElementAntipodalMulAction : MulAction TwoElementGroup SphereThree :=
   MulAction.compHom SphereThree twoElementAntipodalScalarHom
-
 
 @[simp]
 theorem twoElementAntipodal_generator_smul (x : SphereThree) :
@@ -91,7 +90,6 @@ theorem twoElementAntipodal_generator_smul (x : SphereThree) :
 noncomputable instance twoElementAntipodalContinuousConstSMul :
     ContinuousConstSMul TwoElementGroup SphereThree :=
   ⟨fun g ↦ continuous_const_smul (twoElementAntipodalScalarHom g)⟩
-
 
 noncomputable instance twoElementAntipodalIsCancelSMul :
     IsCancelSMul TwoElementGroup SphereThree where
@@ -110,13 +108,10 @@ noncomputable instance twoElementAntipodalIsCancelSMul :
       exact congrArg Subtype.val hsmul
     exact sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_right hx0)
 
-
 abbrev RealProjectiveThree := MulActionOrbitQuotient TwoElementGroup SphereThree
-
 
 noncomputable def realProjectiveThreeBasepoint : RealProjectiveThree :=
   Quotient.mk (MulAction.orbitRel TwoElementGroup SphereThree) sphereThreeNorth
-
 
 noncomputable def fundamentalGroupRealProjectiveThreeEquivTwoElement :
     FundamentalGroup RealProjectiveThree realProjectiveThreeBasepoint ≃* TwoElementGroup :=

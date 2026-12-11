@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Analysis.Normed.Group.Bounded
-import DifferentialGeometry.Topology.Manifold.BumpFunction.Nested
-import Mathlib.Topology.Algebra.Support
+module
+
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Topology.Manifold.BumpFunction.Nested
+public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+
+public section
 
 section
 

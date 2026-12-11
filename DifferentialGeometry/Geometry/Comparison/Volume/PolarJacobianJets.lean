@@ -1,23 +1,37 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
-import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
+public import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.FirstJet
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle Manifold Matrix
-open scoped Topology Manifold ContDiff BigOperators
+open scoped Topology Manifold ContDiff BigOperators Matrix.Norms.Elementwise
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
+
+theorem iteratedDeriv_two_eq_of_hasDerivAt
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {G B : ℝ → V} {C : V} {x : ℝ}
+    (hG : ∀ t, HasDerivAt G (B t) t) (hB : HasDerivAt B C x) :
+    iteratedDeriv 2 G x = C := by
+  have hderiv : deriv G = B := funext fun t ↦ (hG t).deriv
+  rw [show 2 = 1 + 1 by omega, iteratedDeriv_succ, iteratedDeriv_one, hderiv]
+  exact hB.deriv
 
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
 theorem matrixCurve_det_sqrt_jets_at_identity
     {n : ℕ}
@@ -33,14 +47,23 @@ theorem matrixCurve_det_sqrt_jets_at_identity
       iteratedDeriv 2 (fun t ↦ Real.sqrt (G t).det) 0 =
         (1 / 2 : ℝ) * Matrix.trace C := by
   classical
+  have hGBmat : ∀ t, HasDerivAt G (B t) t := by
+    intro t
+    apply hasDerivAt_pi.mpr
+    intro i
+    apply hasDerivAt_pi.mpr
+    intro j
+    exact hGB t i j
+  have hBCmat : HasDerivAt B C 0 := by
+    apply hasDerivAt_pi.mpr
+    intro i
+    apply hasDerivAt_pi.mpr
+    intro j
+    exact hBC i j
   have hdet (t : ℝ) : HasDerivAt (fun s ↦ (G s).det)
       (Matrix.trace ((G t).adjugate * B t)) t :=
-    DifferentialGeometry.Integral.Measure.hasDerivAt_det_eq_trace_adjugate_mul
+    DifferentialGeometry.Analysis.Integration.Measure.Jacobian.hasDerivAt_det_eq_trace_adjugate_mul
       G (B t) t (hGB t)
-  have hdet_deriv : deriv (fun t ↦ (G t).det) =
-      fun t ↦ Matrix.trace ((G t).adjugate * B t) := by
-    funext t
-    exact (hdet t).deriv
   have hadj : ∀ i j, DifferentiableAt ℝ (fun t ↦ (G t).adjugate i j) 0 := by
     intro i j
     exact (DifferentialGeometry.Analysis.contDiff_adjugate_of_entries G hG i j).differentiable
@@ -61,17 +84,17 @@ theorem matrixCurve_det_sqrt_jets_at_identity
         rw [hG0, hB0] at hmul
         simpa only [Matrix.adjugate_one, Matrix.zero_apply, mul_zero,
           zero_add] using hmul
-      have hsum := HasDerivAt.fun_sum hinner
-      simpa [Matrix.one_apply] using hsum
+      have hsum : HasDerivAt
+          (fun t ↦ ∑ j, (G t).adjugate i j * B t j i)
+          (((1 : Matrix (Fin n) (Fin n) ℝ) * C) i i) 0 :=
+        HasDerivAt.fun_sum hinner
+      simpa only [Matrix.one_mul] using hsum
     exact HasDerivAt.fun_sum houter
   have hdetTwo : iteratedDeriv 2 (fun t ↦ (G t).det) 0 =
-      Matrix.trace C := by
-    rw [show 2 = 1 + 1 by omega, iteratedDeriv_succ, iteratedDeriv_one,
-      hdet_deriv]
-    exact htrace.deriv
+      Matrix.trace C :=
+    iteratedDeriv_two_eq_of_hasDerivAt hdet htrace
   have hdetOneDeriv : deriv (fun t ↦ (G t).det) 0 = 0 := by
-    rw [hdet_deriv]
-    change Matrix.trace ((G 0).adjugate * B 0) = 0
+    rw [(hdet 0).deriv]
     rw [hG0, hB0]
     simp
   have hdetOne : iteratedDeriv 1 (fun t ↦ (G t).det) 0 = 0 := by
@@ -83,7 +106,7 @@ theorem matrixCurve_det_sqrt_jets_at_identity
     rw [hdetZero]
     norm_num
   have hsqrtOneHas :=
-    DifferentialGeometry.Integral.Measure.hasDerivAt_sqrt_det_eq_half_trace_inv_mul
+    DifferentialGeometry.Analysis.Integration.Measure.Jacobian.hasDerivAt_sqrt_det_eq_half_trace_inv_mul
       G (B 0) 0 (hGB 0) hpos
   have hsqrtOne : iteratedDeriv 1
       (fun t ↦ Real.sqrt (G t).det) 0 = 0 := by
@@ -93,24 +116,24 @@ theorem matrixCurve_det_sqrt_jets_at_identity
       simpa only [Matrix.mul_zero, Matrix.trace_zero, mul_zero, zero_mul]
         using hsqrtOneHas
     exact this.deriv
-  have hdetCont : ContDiff ℝ ∞ (fun t ↦ (G t).det) :=
-    DifferentialGeometry.Analysis.contDiff_det_of_entries G hG
-  have hsqrt : ContDiffAt ℝ 2 Real.sqrt ((G 0).det) := by
-    rw [hdetZero]
-    exact Real.contDiffAt_sqrt one_ne_zero
-  have hcomp := iteratedDeriv_comp_two (g := Real.sqrt)
-    (f := fun t ↦ (G t).det) (x := (0 : ℝ)) hsqrt
-    (hdetCont.contDiffAt.of_le (by decide : (2 : WithTop ℕ∞) ≤ ∞))
-  change iteratedDeriv 2 (Real.sqrt ∘ fun t ↦ (G t).det) 0 = _ at hcomp
-  rw [hdetZero, hdetOneDeriv, zero_pow (by norm_num : (2 : ℕ) ≠ 0),
-    mul_zero, zero_add, hdetTwo] at hcomp
-  have hsqrtDeriv : deriv Real.sqrt 1 = (1 / 2 : ℝ) := by
-    simpa using (Real.hasDerivAt_sqrt one_ne_zero).deriv
-  rw [hsqrtDeriv] at hcomp
+  have hG2 : ContDiffAt ℝ 2 G 0 := by
+    have hpi : ContDiffAt ℝ 2
+        (fun t : ℝ => fun i : Fin n => fun j : Fin n => G t i j) 0 := by
+      rw [contDiffAt_pi]
+      intro i
+      rw [contDiffAt_pi]
+      intro j
+      exact (hG i j).contDiffAt.of_le (by norm_num : (2 : WithTop ℕ∞) ≤ ∞)
+    exact hpi
+  have hzero : deriv G 0 = 0 :=
+    (hGBmat 0).deriv.trans (by rw [hB0])
+  have hCeq : iteratedDeriv 2 G 0 = C :=
+    iteratedDeriv_two_eq_of_hasDerivAt hGBmat hBCmat
   have hsqrtTwo : iteratedDeriv 2
       (fun t ↦ Real.sqrt (G t).det) 0 = (1 / 2 : ℝ) * Matrix.trace C := by
-    change iteratedDeriv 2 (Real.sqrt ∘ fun t ↦ (G t).det) 0 = _
-    exact hcomp
+    have hmain :=
+      Matrix.iteratedDeriv_two_sqrt_det_of_deriv_eq_zero hG2 hzero hpos
+    simpa [hG0, hCeq] using hmain
   exact ⟨hdetOne, hdetTwo, hsqrtOne, hsqrtTwo⟩
 
 variable {E : Type*} [NormedAddCommGroup E]
@@ -123,8 +146,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsicFrameMetric_first_jet_swap_last
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -132,39 +155,34 @@ theorem intrinsicFrameMetric_first_jet_swap_last
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     (a b c : E) :
-    iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+    iteratedFDeriv ℝ 1 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
         (fun _ ↦ a) b c =
-      iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+      iteratedFDeriv ℝ 1 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
         (fun _ ↦ a) c b := by
-  have hfun : (fun z : E ↦ intrinsicFrameMetric (I := I) g hEnorm p z b c) =
-      (fun z : E ↦ intrinsicFrameMetric (I := I) g hEnorm p z c b) := by
-    funext z
-    exact g.symm _ _ _
-  have h := congrArg (fun f : E → ℝ ↦
-      iteratedFDeriv ℝ 1 f 0 (fun _ ↦ a)) hfun
   have hmetric := intrinsicFrameMetric_contDiff (I := I) g hEnorm p
-  have hmetric_b := hmetric.clm_apply
-    (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ b))
-  have hmetric_c := hmetric.clm_apply
-    (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ c))
-  have hb :
-      iteratedFDeriv ℝ 1 (fun z : E ↦
-          intrinsicFrameMetric (I := I) g hEnorm p z b c) 0 (fun _ ↦ a) =
-        iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hEnorm p) 0
-          (fun _ ↦ a) b c := by
-    rw [iteratedFDeriv_clm_apply_const_apply hmetric_b (by simp),
-      iteratedFDeriv_clm_apply_const_apply hmetric (by simp)]
-  have hc :
-      iteratedFDeriv ℝ 1 (fun z : E ↦
-          intrinsicFrameMetric (I := I) g hEnorm p z c b) 0 (fun _ ↦ a) =
-        iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hEnorm p) 0
-          (fun _ ↦ a) c b := by
-    rw [iteratedFDeriv_clm_apply_const_apply hmetric_c (by simp),
-      iteratedFDeriv_clm_apply_const_apply hmetric (by simp)]
-  exact hb.symm.trans (h.trans hc)
+  have hsym : ∀ z b c,
+      Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z b c =
+        Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z c b := by
+    intro z b c
+    let hNorm : ∀ x : M, ∀ v : TangentSpace I x,
+        ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) :=
+      fun x v ↦ hEnorm x v
+    change Coordinates.intrinsicFrameMetric (I := I) g hNorm p z b c =
+      Coordinates.intrinsicFrameMetric (I := I) g hNorm p z c b
+    rw [intrinsicFrameMetric_apply]
+    exact g.symm _ _ _
+  have hbc :=
+    DifferentialGeometry.Geometry.Exponential.GaussLemma.iteratedFDeriv_one_eq_zero_of_apply_self_eq_inner
+      (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) (hmetric.of_le (by simp)) hsym
+      (fun z w ↦ intrinsicFrameMetric_radial (I := I) g hEnorm p z w) a b c
+  have hcb :=
+    DifferentialGeometry.Geometry.Exponential.GaussLemma.iteratedFDeriv_one_eq_zero_of_apply_self_eq_inner
+      (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) (hmetric.of_le (by simp)) hsym
+      (fun z w ↦ intrinsicFrameMetric_radial (I := I) g hEnorm p z w) a c b
+  exact hbc.trans hcb.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsicFrameMetric_first_jet_diag_first
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -172,74 +190,27 @@ theorem intrinsicFrameMetric_first_jet_diag_first
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     (a c : E) :
-    iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+    iteratedFDeriv ℝ 1 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
         (fun _ ↦ a) a c = 0 := by
-  have hline : (fun t : ℝ ↦
-      intrinsicFrameMetric (I := I) g hEnorm p (t • a) a c) =
-      (fun _ : ℝ ↦ Inner.inner ℝ a c) := by
-    funext t
-    by_cases ht : t = 0
-    · subst t
-      rw [zero_smul]
-      change intrinsicFrameMetric (I := I) g (fun x v ↦ hEnorm x v) p 0 a c =
-        Inner.inner ℝ a c
-      have hz := intrinsicFrameMetric_zero (I := I) g
-        (fun x v ↦ hEnorm x v) p
-      calc
-        intrinsicFrameMetric (I := I) g (fun x v ↦ hEnorm x v) p 0 a c =
-            (innerSL ℝ : E →L[ℝ] E →L[ℝ] ℝ) a c :=
-          congrArg (fun A : E →L[ℝ] E →L[ℝ] ℝ ↦ A a c) hz
-        _ = Inner.inner ℝ a c := rfl
-    · have hrad := intrinsicFrameMetric_radial (I := I) g hEnorm p (t • a) c
-      have hmul : t * intrinsicFrameMetric (I := I) g hEnorm p (t • a) a c =
-          t * Inner.inner ℝ a c := by
-        simpa only [map_smul, _root_.smul_apply, smul_eq_mul,
-          real_inner_smul_left] using hrad
-      exact (mul_left_cancel₀ ht hmul)
-  have h := congrArg (fun f : ℝ → ℝ ↦
-      iteratedFDeriv ℝ 1 f 0 (fun _ ↦ (1 : ℝ))) hline
   have hmetric := intrinsicFrameMetric_contDiff (I := I) g hEnorm p
-  have hmetric_a := hmetric.clm_apply
-    (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ a))
-  have hbridge :
-      iteratedFDeriv ℝ 1 (fun z : E ↦
-          intrinsicFrameMetric (I := I) g hEnorm p z a c) 0 (fun _ ↦ a) =
-        iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hEnorm p) 0
-          (fun _ ↦ a) a c := by
-    rw [iteratedFDeriv_clm_apply_const_apply hmetric_a (by simp),
-      iteratedFDeriv_clm_apply_const_apply hmetric (by simp)]
-  let L : ℝ →L[ℝ] E := ContinuousLinearMap.toSpanSingleton ℝ a
-  have hscalar :
-      iteratedFDeriv ℝ 1 (fun t : ℝ ↦
-          intrinsicFrameMetric (I := I) g hEnorm p (t • a) a c) 0
-          (fun _ ↦ (1 : ℝ)) =
-        iteratedFDeriv ℝ 1 (fun z : E ↦
-          intrinsicFrameMetric (I := I) g hEnorm p z a c) 0 (fun _ ↦ a) := by
-    have hscalarCont : ContDiff ℝ ∞ (fun z : E ↦
-        intrinsicFrameMetric (I := I) g hEnorm p z a c) :=
-      (hmetric.clm_apply
-        (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ a))).clm_apply
-        (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ c))
-    have hcomp := L.iteratedFDeriv_comp_right hscalarCont 0
-      (i := 1) (by simp)
-    have happ := congrArg (fun A ↦ A (fun _ ↦ (1 : ℝ))) hcomp
-    have hL :
-        (fun z : E ↦ intrinsicFrameMetric (I := I) g hEnorm p z a c) ∘ L =
-          (fun t : ℝ ↦ intrinsicFrameMetric (I := I) g hEnorm p (t • a) a c) := by
-      funext t
-      simp only [Function.comp_apply, L,
-        ContinuousLinearMap.toSpanSingleton_apply]
-    rw [hL] at happ
-    simpa only [L, ContinuousLinearMap.toSpanSingleton_apply, zero_smul,
-      ContinuousMultilinearMap.compContinuousLinearMap_apply, one_smul]
-      using happ
-  rw [← hbridge, ← hscalar]
-  rw [iteratedFDeriv_const_of_ne (by norm_num)
-    (Inner.inner ℝ a c)] at h
-  simpa using h
+  have hsym : ∀ z b c,
+      Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z b c =
+        Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z c b := by
+    intro z b c
+    let hNorm : ∀ x : M, ∀ v : TangentSpace I x,
+        ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) :=
+      fun x v ↦ hEnorm x v
+    change Coordinates.intrinsicFrameMetric (I := I) g hNorm p z b c =
+      Coordinates.intrinsicFrameMetric (I := I) g hNorm p z c b
+    rw [intrinsicFrameMetric_apply]
+    exact g.symm _ _ _
+  exact
+    DifferentialGeometry.Geometry.Exponential.GaussLemma.iteratedFDeriv_one_eq_zero_of_apply_self_eq_inner
+      (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) (hmetric.of_le (by simp)) hsym
+      (fun z w ↦ intrinsicFrameMetric_radial (I := I) g hEnorm p z w) a a c
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsicFrameMetric_first_jet_zero
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -247,72 +218,27 @@ theorem intrinsicFrameMetric_first_jet_zero
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
     (a b c : E) :
-    iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+    iteratedFDeriv ℝ 1 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
         (fun _ ↦ a) b c = 0 := by
-  let hNorm : ∀ x : M, ∀ v : TangentSpace I x,
-      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) :=
-    fun x v ↦ hEnorm x v
-  change iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0
-    (fun _ ↦ a) b c = 0
-  let T : E → E → E → ℝ := fun x y z ↦
-    iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0
-      (fun _ ↦ x) y z
-  have hanti : ∀ x y z : E, T x y z + T y x z = 0 := by
-    intro x y z
-    have hdiag := intrinsicFrameMetric_first_jet_diag_first
-      (I := I) g hNorm p (x + y) z
-    change T (x + y) (x + y) z = 0 at hdiag
-    have htuple : (fun _ : Fin 1 ↦ x + y) =
-        (fun _ : Fin 1 ↦ x) + (fun _ : Fin 1 ↦ y) := by
-      funext i
-      rfl
-    dsimp only [T] at hdiag ⊢
-    rw [htuple] at hdiag
-    have hmap :
-        iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0
-            ((fun _ : Fin 1 ↦ x) + (fun _ : Fin 1 ↦ y)) =
-          iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0
-              (fun _ : Fin 1 ↦ x) +
-            iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0
-              (fun _ : Fin 1 ↦ y) := by
-      let F := iteratedFDeriv ℝ 1
-        (intrinsicFrameMetric (I := I) g hNorm p) 0
-      have hmap' := F.map_update_add (fun _ : Fin 1 ↦ (0 : E)) (0 : Fin 1) x y
-      have hconst (z : E) : Function.update (fun _ : Fin 1 ↦ (0 : E)) 0 z =
-          (fun _ : Fin 1 ↦ z) := by
-        funext i
-        have hi : i = 0 := Fin.eq_zero i
-        subst i
-        simp
-      rw [hconst (x + y), hconst x, hconst y] at hmap'
-      exact hmap'
-    rw [hmap] at hdiag
-    simp only [_root_.add_apply] at hdiag
-    have hxmap :=
-      ((iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0)
-        (fun _ : Fin 1 ↦ x)).map_add x y
-    have hymap :=
-      ((iteratedFDeriv ℝ 1 (intrinsicFrameMetric (I := I) g hNorm p) 0)
-        (fun _ : Fin 1 ↦ y)).map_add x y
-    rw [hxmap, hymap] at hdiag
-    simp only [_root_.add_apply] at hdiag
-    rw [intrinsicFrameMetric_first_jet_diag_first (I := I) g hNorm p x z,
-      intrinsicFrameMetric_first_jet_diag_first (I := I) g hNorm p y z] at hdiag
-    linarith
-  have hsab : T a b c = T a c b :=
-    intrinsicFrameMetric_first_jet_swap_last (I := I) g hNorm p a b c
-  have hsca : T c a b = T c b a :=
-    intrinsicFrameMetric_first_jet_swap_last (I := I) g hNorm p c a b
-  have hsba : T b a c = T b c a :=
-    intrinsicFrameMetric_first_jet_swap_last (I := I) g hNorm p b a c
-  have hac := hanti a c b
-  have hcb := hanti c b a
-  have hba := hanti b a c
-  change T a b c = 0
-  linarith
+  have hmetric := intrinsicFrameMetric_contDiff (I := I) g hEnorm p
+  have hsym : ∀ z b c,
+      Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z b c =
+        Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z c b := by
+    intro z b c
+    let hNorm : ∀ x : M, ∀ v : TangentSpace I x,
+        ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) :=
+      fun x v ↦ hEnorm x v
+    change Coordinates.intrinsicFrameMetric (I := I) g hNorm p z b c =
+      Coordinates.intrinsicFrameMetric (I := I) g hNorm p z c b
+    rw [intrinsicFrameMetric_apply]
+    exact g.symm _ _ _
+  exact
+    DifferentialGeometry.Geometry.Exponential.GaussLemma.iteratedFDeriv_one_eq_zero_of_apply_self_eq_inner
+      (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) (hmetric.of_le (by simp)) hsym
+      (fun z w ↦ intrinsicFrameMetric_radial (I := I) g hEnorm p z w) a b c
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsicFrameGram_radial_first_jet_zero
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -324,19 +250,33 @@ theorem intrinsicFrameGram_radial_first_jet_zero
       intrinsicFrameGram (I := I) g hEnorm p (t • u) i j) 0 = 0 := by
   let ei : E := (stdOrthonormalBasis ℝ E) i
   let ej : E := (stdOrthonormalBasis ℝ E) j
-  let F : E → ℝ := fun z ↦ intrinsicFrameMetric (I := I) g hEnorm p z ei ej
+  let F : E → ℝ := fun z ↦ Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z ei ej
   have hmetric := intrinsicFrameMetric_contDiff (I := I) g hEnorm p
   have hF : ContDiff ℝ ∞ F :=
     (hmetric.clm_apply
       (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ ei))).clm_apply
       (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ ej))
+  have hsym : ∀ z b c,
+      Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z b c =
+        Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z c b := by
+    intro z b c
+    let hNorm : ∀ x : M, ∀ v : TangentSpace I x,
+        ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) :=
+      fun x v ↦ hEnorm x v
+    change Coordinates.intrinsicFrameMetric (I := I) g hNorm p z b c =
+      Coordinates.intrinsicFrameMetric (I := I) g hNorm p z c b
+    rw [intrinsicFrameMetric_apply]
+    exact g.symm _ _ _
   have hambient : iteratedFDeriv ℝ 1 F 0 (fun _ ↦ u) = 0 := by
     dsimp only [F]
     rw [iteratedFDeriv_clm_apply_const_apply
         (hmetric.clm_apply
           (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ ei))) (by simp),
       iteratedFDeriv_clm_apply_const_apply hmetric (by simp)]
-    exact intrinsicFrameMetric_first_jet_zero (I := I) g hEnorm p u ei ej
+    exact
+      DifferentialGeometry.Geometry.Exponential.GaussLemma.iteratedFDeriv_one_eq_zero_of_apply_self_eq_inner
+        (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) (hmetric.of_le (by simp)) hsym
+        (fun z w ↦ intrinsicFrameMetric_radial (I := I) g hEnorm p z w) u ei ej
   let L : ℝ →L[ℝ] E := ContinuousLinearMap.toSpanSingleton ℝ u
   have hcomp := L.iteratedFDeriv_comp_right hF 0 (i := 1) (by simp)
   have happ := congrArg (fun A ↦ A (fun _ ↦ (1 : ℝ))) hcomp
@@ -356,8 +296,8 @@ theorem intrinsicFrameGram_radial_first_jet_zero
   rw [iteratedDeriv_eq_iteratedFDeriv]
   exact happ.trans (hrhs.trans hambient)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsicLaunch3_pole
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -368,14 +308,14 @@ theorem intrinsicLaunch3_pole
     intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1) = p := by
   simp only [intrinsicLaunch3, zero_smul, add_zero]
   calc
-    intrinsicGeodesic (I := I) g hEnorm p (0 : TangentSpace I p) 1 =
-        intrinsicGeodesic (I := I) g hEnorm p (0 : TangentSpace I p) 0 := by
-      simpa using intrinsicGeodesic_smul (I := I) g hEnorm p
+    Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p (0 : TangentSpace I p) 1 =
+        Exponential.Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm p (0 : TangentSpace I p) 0 := by
+      simpa using Exponential.Intrinsic.Geodesic.intrinsicGeodesic_smul (I := I) g hEnorm p
         (0 : TangentSpace I p) 0
-    _ = p := intrinsicGeodesic_zero (I := I) g hEnorm p 0
+    _ = p := Exponential.Intrinsic.Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm p 0
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsicLaunchJ_pole_one
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -400,8 +340,8 @@ theorem intrinsicLaunchJ_pole_one
   change (intrinsicLaunchJ (I := I) g hEnorm p 0 a b (0, 1) : E) = b
   exact hJ.trans (hframe.symm.trans (hframe0.trans hc))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsicMetricJet_two_zero_of_launch_jets
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -412,13 +352,13 @@ theorem intrinsicMetricJet_two_zero_of_launch_jets
     (hone : (intrinsicLaunchJet (I := I) g hEnorm p 0 u b 1 (0, 1) : E) = 0)
     (htwo : (intrinsicLaunchJet (I := I) g hEnorm p 0 u b 2 (0, 1) : E) =
       -(1 / 3 : ℝ) •
-        (riemannOp (LeviCivita (I := I) g) p
+        (riemannOp (leviCivitaConnection (I := I) g) p
           (show TangentSpace I p from b)
           (show TangentSpace I p from u)
           (show TangentSpace I p from u) : E)) :
     intrinsicMetricJet (I := I) g hEnorm p 0 u b 2 0 =
       -(2 / 3 : ℝ) * g.inner p
-        (riemannOp (LeviCivita (I := I) g) p
+        (riemannOp (leviCivitaConnection (I := I) g) p
           (show TangentSpace I p from b)
           (show TangentSpace I p from u)
           (show TangentSpace I p from u))
@@ -443,14 +383,14 @@ theorem intrinsicMetricJet_two_zero_of_launch_jets
           (intrinsicLaunchJet (I := I) g hEnorm p 0 u b 2 (0, 1) : E))
         (show TangentSpace I p from b) =
       -(2 / 3 : ℝ) * g.inner p
-        (riemannOp (LeviCivita (I := I) g) p
+        (riemannOp (leviCivitaConnection (I := I) g) p
           (show TangentSpace I p from b)
           (show TangentSpace I p from u)
           (show TangentSpace I p from u))
         (show TangentSpace I p from b)
   rw [hone, htwo]
   let R : TangentSpace I p :=
-    riemannOp (LeviCivita (I := I) g) p
+    riemannOp (leviCivitaConnection (I := I) g) p
       (show TangentSpace I p from b)
       (show TangentSpace I p from u)
       (show TangentSpace I p from u)
@@ -470,8 +410,8 @@ theorem intrinsicMetricJet_two_zero_of_launch_jets
   rw [hsmul]
   ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsicFrameGram_radial_second_diag_of_launch_jets
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -484,14 +424,14 @@ theorem intrinsicFrameGram_radial_second_diag_of_launch_jets
     (htwo : ∀ a b : E,
       (intrinsicLaunchJet (I := I) g hEnorm p 0 a b 2 (0, 1) : E) =
         -(1 / 3 : ℝ) •
-          (riemannOp (LeviCivita (I := I) g) p
+          (riemannOp (leviCivitaConnection (I := I) g) p
             (show TangentSpace I p from b)
             (show TangentSpace I p from a)
             (show TangentSpace I p from a) : E)) :
     iteratedDeriv 2 (fun t : ℝ ↦
       intrinsicFrameGram (I := I) g hEnorm p (t • u) i i) 0 =
       -(2 / 3 : ℝ) * g.inner p
-        (riemannOp (LeviCivita (I := I) g) p
+        (riemannOp (leviCivitaConnection (I := I) g) p
           (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i))
           (normalFrame (I := I) g p u)
           (normalFrame (I := I) g p u))
@@ -501,7 +441,7 @@ theorem intrinsicFrameGram_radial_second_diag_of_launch_jets
     (normalFrame (I := I) g p u)
   let b : E := tangentSpaceModelContinuousLinearEquiv (I := I) p
     (normalFrame (I := I) g p e)
-  let F : E → ℝ := fun z ↦ intrinsicFrameMetric (I := I) g hEnorm p z e e
+  let F : E → ℝ := fun z ↦ Coordinates.intrinsicFrameMetric (I := I) g hEnorm p z e e
   have hmetric := intrinsicFrameMetric_contDiff (I := I) g hEnorm p
   have hF : ContDiff ℝ ∞ F :=
     (hmetric.clm_apply
@@ -509,7 +449,7 @@ theorem intrinsicFrameGram_radial_second_diag_of_launch_jets
       (contDiff_const : ContDiff ℝ ∞ (fun _ : E ↦ e))
   have hambient :
       iteratedFDeriv ℝ 2 F 0 (fun _ ↦ u) =
-        iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+        iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
           (fun _ ↦ u) e e := by
     dsimp only [F]
     rw [iteratedFDeriv_clm_apply_const_apply
@@ -519,49 +459,37 @@ theorem intrinsicFrameGram_radial_second_diag_of_launch_jets
   have hmetricJet := intrinsicFrameMetric_diag_jet
     (I := I) g hEnorm p 0 u e 2
   simp only [map_zero] at hmetricJet
-  change iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+  change iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
       (fun _ ↦ u) e e =
     intrinsicMetricJet (I := I) g hEnorm p 0 a b 2 0 at hmetricJet
   have hexpand := intrinsicMetricJet_two_zero_of_launch_jets
     (I := I) g hEnorm p a b (hone a b) (htwo a b)
-  let L : ℝ →L[ℝ] E := ContinuousLinearMap.toSpanSingleton ℝ u
-  have hcomp := L.iteratedFDeriv_comp_right hF 0 (i := 2) (by norm_cast)
-  have happ := congrArg (fun A ↦ A (fun _ ↦ (1 : ℝ))) hcomp
-  have hFL : F ∘ L = (fun t : ℝ ↦
-      intrinsicFrameGram (I := I) g hEnorm p (t • u) i i) := by
-    funext t
-    simp only [Function.comp_apply, F, L,
-      ContinuousLinearMap.toSpanSingleton_apply, intrinsicFrameGram, e]
-  rw [hFL] at happ
-  have hrhs :
-      ((iteratedFDeriv ℝ 2 F (L 0)).compContinuousLinearMap
-          (fun _ ↦ L)) (fun _ ↦ (1 : ℝ)) =
-        iteratedFDeriv ℝ 2 F 0 (fun _ ↦ u) := by
-    simp only [L, map_zero,
-      ContinuousMultilinearMap.compContinuousLinearMap_apply,
-      ContinuousLinearMap.toSpanSingleton_apply, one_smul]
-  rw [iteratedDeriv_eq_iteratedFDeriv]
+  have hline :=
+    DifferentialGeometry.iteratedDeriv_line_eq_iteratedFDeriv
+      (F := F) (U := Set.univ) (n := 2) isOpen_univ
+      (hF.of_le (by norm_num : (2 : WithTop ℕ∞) ≤ ∞)).contDiffOn
+      (u := u) (t := 0) (by simp)
   calc
-    iteratedFDeriv ℝ 2
-        (fun t : ℝ ↦ intrinsicFrameGram (I := I) g hEnorm p (t • u) i i) 0
-        (fun _ ↦ (1 : ℝ)) = iteratedFDeriv ℝ 2 F 0 (fun _ ↦ u) :=
-      happ.trans hrhs
-    _ = iteratedFDeriv ℝ 2
-        (intrinsicFrameMetric (I := I) g hEnorm p) 0 (fun _ ↦ u) e e := hambient
+    iteratedDeriv 2 (fun t : ℝ ↦
+        intrinsicFrameGram (I := I) g hEnorm p (t • u) i i) 0 =
+        iteratedDeriv 2 (fun s : ℝ ↦ F (s • u)) 0 := rfl
+    _ = iteratedFDeriv ℝ 2 F 0 (fun _ ↦ u) := by
+      simpa only [zero_smul] using hline
+    _ = iteratedFDeriv ℝ 2 (Coordinates.intrinsicFrameMetric (I := I) g hEnorm p) 0
+        (fun _ ↦ u) e e := hambient
     _ = intrinsicMetricJet (I := I) g hEnorm p 0 a b 2 0 := hmetricJet
     _ = -(2 / 3 : ℝ) * g.inner p
-        (riemannOp (LeviCivita (I := I) g) p
+        (riemannOp (leviCivitaConnection (I := I) g) p
           (show TangentSpace I p from b)
           (show TangentSpace I p from a)
           (show TangentSpace I p from a))
         (show TangentSpace I p from b) := hexpand
     _ = -(2 / 3 : ℝ) * g.inner p
-        (riemannOp (LeviCivita (I := I) g) p
+        (riemannOp (leviCivitaConnection (I := I) g) p
           (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i))
           (normalFrame (I := I) g p u)
           (normalFrame (I := I) g p u))
-        (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i)) := by
-      rfl
+        (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i)) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -570,7 +498,7 @@ theorem normalFrame_curvature_trace_eq_ricci
     (g : SmoothRiemannianMetric I M) (p : M) (u : E) :
     ∑ i : Fin (Module.finrank ℝ E),
         g.inner p
-          (riemannOp (LeviCivita (I := I) g) p
+          (riemannOp (leviCivitaConnection (I := I) g) p
             (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i))
             (normalFrame (I := I) g p u)
             (normalFrame (I := I) g p u))
@@ -586,8 +514,8 @@ theorem normalFrame_curvature_trace_eq_ricci
   rw [normalFrame_inner]
   exact (stdOrthonormalBasis ℝ E).inner_eq_ite i j
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsicFrameGram_radial_second_trace_of_launch_jets
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -600,7 +528,7 @@ theorem intrinsicFrameGram_radial_second_trace_of_launch_jets
     (htwo : ∀ a b : E,
       (intrinsicLaunchJet (I := I) g hEnorm p 0 a b 2 (0, 1) : E) =
         -(1 / 3 : ℝ) •
-          (riemannOp (LeviCivita (I := I) g) p
+          (riemannOp (leviCivitaConnection (I := I) g) p
             (show TangentSpace I p from b)
             (show TangentSpace I p from a)
             (show TangentSpace I p from a) : E)) :
@@ -617,8 +545,8 @@ theorem intrinsicFrameGram_radial_second_trace_of_launch_jets
   exact intrinsicFrameGram_radial_second_diag_of_launch_jets
     (I := I) g hEnorm p u i hone htwo
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem intrinsicFrameMetric_radial_second_trace_of_launch_jets
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -631,13 +559,13 @@ theorem intrinsicFrameMetric_radial_second_trace_of_launch_jets
     (htwo : ∀ a b : E,
       (intrinsicLaunchJet (I := I) g hEnorm p 0 a b 2 (0, 1) : E) =
         -(1 / 3 : ℝ) •
-          (riemannOp (LeviCivita (I := I) g) p
+          (riemannOp (leviCivitaConnection (I := I) g) p
             (show TangentSpace I p from b)
             (show TangentSpace I p from a)
             (show TangentSpace I p from a) : E)) :
     ∑ i : Fin (Module.finrank ℝ E),
         iteratedDeriv 2
-          (fun t : ℝ ↦ intrinsicFrameMetric (I := I) g hEnorm p (t • u)
+          (fun t : ℝ ↦ Coordinates.intrinsicFrameMetric (I := I) g hEnorm p (t • u)
             ((stdOrthonormalBasis ℝ E) i) ((stdOrthonormalBasis ℝ E) i)) 0 =
       -(2 / 3 : ℝ) * ricciTensor (I := I) g p
         (normalFrame (I := I) g p u)
@@ -646,10 +574,10 @@ theorem intrinsicFrameMetric_radial_second_trace_of_launch_jets
     intrinsicFrameGram_radial_second_trace_of_launch_jets
       (I := I) g hEnorm p u hone htwo
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
-theorem normalExpJacobian_radial_jets_of_launch_jets
+private theorem normalExpJacobian_radial_jets_of_launch_jets
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
@@ -660,7 +588,7 @@ theorem normalExpJacobian_radial_jets_of_launch_jets
     (htwo : ∀ a b : E,
       (intrinsicLaunchJet (I := I) g hEnorm p 0 a b 2 (0, 1) : E) =
         -(1 / 3 : ℝ) •
-          (riemannOp (LeviCivita (I := I) g) p
+          (riemannOp (leviCivitaConnection (I := I) g) p
             (show TangentSpace I p from b)
             (show TangentSpace I p from a)
             (show TangentSpace I p from a) : E)) :
@@ -731,10 +659,10 @@ theorem normalExpJacobian_radial_jets_of_launch_jets
   · rw [hJfun, hmatrix.2.2.2, htrace]
     ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
-theorem normalExpJacobian_radial_jets_of_intrLaunchJet_two_zero
+private theorem normalExpJacobian_radial_jets_of_intrLaunchJet_two_zero
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
@@ -743,7 +671,7 @@ theorem normalExpJacobian_radial_jets_of_intrLaunchJet_two_zero
     (htwo : ∀ a b : E,
       (intrinsicLaunchJet (I := I) g hEnorm p 0 a b 2 (0, 1) : E) =
         -(1 / 3 : ℝ) •
-          (riemannOp (LeviCivita (I := I) g) p
+          (riemannOp (leviCivitaConnection (I := I) g) p
             (show TangentSpace I p from b)
             (show TangentSpace I p from a)
             (show TangentSpace I p from a) : E)) :
@@ -759,6 +687,362 @@ theorem normalExpJacobian_radial_jets_of_intrLaunchJet_two_zero
   exact congrArg (fun v ↦ (v : E))
     (intrinsicLaunchJet_one_zero (I := I) g hEnorm p a b)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [T2Space (TangentBundle I M)] in
+theorem normalExpJacobian_radial_jets
+    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun y : M ↦ TangentSpace I y)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M) (u : E) :
+    iteratedDeriv 1
+        (fun t : ℝ ↦ normalExpJacobian (I := I) g hEnorm p (t • u)) 0 = 0 ∧
+      iteratedDeriv 2
+        (fun t : ℝ ↦ normalExpJacobian (I := I) g hEnorm p (t • u)) 0 =
+        -(1 / 3 : ℝ) * ricciTensor (I := I) g p
+          (normalFrame (I := I) g p u)
+          (normalFrame (I := I) g p u) := by
+  exact normalExpJacobian_radial_jets_of_intrLaunchJet_two_zero
+    (I := I) g hEnorm p u
+    (fun a b ↦ intrinsicLaunchJet_two_zero (I := I) g hEnorm p a b)
+
+end DifferentialGeometry.Geometry.Comparison.Volume
+
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Bundle Manifold
+open scoped Topology Manifold ContDiff
+
+namespace DifferentialGeometry.Geometry.Comparison.Volume
+
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain
+
+variable {E : Type*} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+
+omit [FiniteDimensional ℝ E] in
+theorem iteratedDeriv_radial_eq_iteratedFDeriv_apply
+    {F : E → ℝ} {U : Set E} (hU : IsOpen U)
+    {n : ℕ} (hF : ContDiffOn ℝ n F U)
+    {u : E} {t : ℝ} (ht : t • u ∈ U) :
+    iteratedDeriv n (fun s : ℝ ↦ F (s • u)) t =
+      iteratedFDeriv ℝ n F (t • u) (fun _ ↦ u) :=
+  DifferentialGeometry.iteratedDeriv_line_eq_iteratedFDeriv hU hF ht
+
+theorem exists_uniform_radial_taylor_remainder
+    {F : E → ℝ} {U : Set E} (hU : IsOpen U) (h0U : (0 : E) ∈ U)
+    (hF : ContDiffOn ℝ 3 F U)
+    (a : ℝ) (q : E → ℝ)
+    (hzero : F 0 = a)
+    (hfirst : ∀ u : Metric.sphere (0 : E) 1,
+      iteratedDeriv 1 (fun t : ℝ ↦ F (t • (u : E))) 0 = 0)
+    (hsecond : ∀ u : Metric.sphere (0 : E) 1,
+      iteratedDeriv 2 (fun t : ℝ ↦ F (t • (u : E))) 0 = q u) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (u : Metric.sphere (0 : E) 1) (t : ℝ),
+        t ∈ Set.Icc 0 ρ →
+          |F (t • (u : E)) - (a + (q u / 2) * t ^ 2)| ≤ C * t ^ 3 := by
+  obtain ⟨ε, hε, hεU⟩ := Metric.isOpen_iff.mp hU 0 h0U
+  let ρ : ℝ := ε / 2
+  have hρ : 0 < ρ := by dsimp only [ρ]; positivity
+  have hclosedU : Metric.closedBall (0 : E) ρ ⊆ U :=
+    (Metric.closedBall_subset_ball (by dsimp only [ρ]; linarith)).trans hεU
+  have hD3cont : ContinuousOn (fun z : E ↦ ‖iteratedFDeriv ℝ 3 F z‖)
+      (Metric.closedBall (0 : E) ρ) :=
+    ((ContinuousOn.continuousOn_iteratedFDeriv hF hU le_rfl).norm).mono hclosedU
+  have hD3bdd : BddAbove
+      ((fun z : E ↦ ‖iteratedFDeriv ℝ 3 F z‖) ''
+        Metric.closedBall (0 : E) ρ) :=
+    (isCompact_closedBall (0 : E) ρ).bddAbove_image hD3cont
+  obtain ⟨B, hB⟩ := bddAbove_def.mp hD3bdd
+  let B0 : ℝ := max 0 B
+  have hB0 : 0 ≤ B0 := le_max_left 0 B
+  have hD3le : ∀ z ∈ Metric.closedBall (0 : E) ρ,
+      ‖iteratedFDeriv ℝ 3 F z‖ ≤ B0 := by
+    intro z hz
+    exact (hB _ ⟨z, hz, rfl⟩).trans (le_max_right 0 B)
+  refine ⟨ρ, hρ, B0 / 2, div_nonneg hB0 (by norm_num), ?_⟩
+  intro u t ht
+  let L : ℝ →L[ℝ] E := ContinuousLinearMap.toSpanSingleton ℝ (u : E)
+  have hu_norm : ‖(u : E)‖ = 1 := by
+    have hu := u.property
+    rw [Metric.mem_sphere, dist_zero_right] at hu
+    exact hu
+  have hmaps : Set.Icc 0 ρ ⊆ L ⁻¹' U := by
+    intro s hs
+    apply hclosedU
+    rw [Metric.mem_closedBall, dist_zero_right]
+    change ‖s • (u : E)‖ ≤ ρ
+    rw [norm_smul, Real.norm_eq_abs, hu_norm, mul_one, abs_of_nonneg hs.1]
+    exact hs.2
+  have hradial : ContDiffOn ℝ 3 (fun s : ℝ ↦ F (s • (u : E)))
+      (Set.Icc 0 ρ) := by
+    have hcomp : ContDiffOn ℝ 3 (F ∘ L) (L ⁻¹' U) :=
+      hF.comp_continuousLinearMap L
+    exact (hcomp.mono hmaps).congr fun s _ ↦ by
+      simp only [Function.comp_apply, L,
+        ContinuousLinearMap.toSpanSingleton_apply]
+  have hthird : ∀ s ∈ Set.Icc 0 ρ,
+      ‖iteratedDerivWithin 3 (fun x : ℝ ↦ F (x • (u : E)))
+        (Set.Icc 0 ρ) s‖ ≤ B0 := by
+    intro s hs
+    have hsU : s • (u : E) ∈ U := hmaps hs
+    have hsCont : ContDiffAt ℝ 3 (fun x : ℝ ↦ F (x • (u : E))) s := by
+      have hpreopen : IsOpen (L ⁻¹' U) := hU.preimage L.continuous
+      have hsPre : s ∈ L ⁻¹' U := hmaps hs
+      have hcomp : ContDiffOn ℝ 3 (F ∘ L) (L ⁻¹' U) :=
+        hF.comp_continuousLinearMap L
+      have := hcomp.contDiffAt (hpreopen.mem_nhds hsPre)
+      exact this.congr_of_eventuallyEq
+        (Filter.Eventually.of_forall fun x ↦ by
+          simp only [Function.comp_apply, L,
+            ContinuousLinearMap.toSpanSingleton_apply])
+    rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc hρ) hsCont hs]
+    rw [iteratedDeriv_radial_eq_iteratedFDeriv_apply hU hF hsU]
+    refine (iteratedFDeriv ℝ 3 F (s • (u : E))).le_opNorm
+      (fun _ ↦ (u : E)) |>.trans ?_
+    rw [Finset.prod_const, Finset.card_fin, hu_norm, one_pow, mul_one]
+    apply hD3le
+    rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
+      hu_norm, mul_one, abs_of_nonneg hs.1]
+    exact hs.2
+  have htaylor := taylor_mean_remainder_bound (n := 2) hradial ht hthird
+  have hpreopen : IsOpen (L ⁻¹' U) := hU.preimage L.continuous
+  have hzeroPre : (0 : ℝ) ∈ L ⁻¹' U := by
+    simpa only [Set.mem_preimage, map_zero] using h0U
+  have hcomp : ContDiffOn ℝ 3 (F ∘ L) (L ⁻¹' U) :=
+    hF.comp_continuousLinearMap L
+  have hzeroCont3 : ContDiffAt ℝ 3
+      (fun x : ℝ ↦ F (x • (u : E))) 0 := by
+    have hz := hcomp.contDiffAt (hpreopen.mem_nhds hzeroPre)
+    exact hz.congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun x ↦ by
+        simp only [Function.comp_apply, L,
+          ContinuousLinearMap.toSpanSingleton_apply])
+  have hzeroCont : ContDiffAt ℝ 2 (fun x : ℝ ↦ F (x • (u : E))) 0 :=
+    hzeroCont3.of_le (by norm_num)
+  have hfirstWithin : iteratedDerivWithin 1
+      (fun x : ℝ ↦ F (x • (u : E))) (Set.Icc 0 ρ) 0 = 0 := by
+    rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc hρ)
+      (hzeroCont.of_le (by norm_num)) (show (0 : ℝ) ∈ Set.Icc 0 ρ from
+        ⟨le_rfl, hρ.le⟩)]
+    exact hfirst u
+  have hsecondWithin : iteratedDerivWithin 2
+      (fun x : ℝ ↦ F (x • (u : E))) (Set.Icc 0 ρ) 0 = q u := by
+    rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc hρ)
+      hzeroCont (show (0 : ℝ) ∈ Set.Icc 0 ρ from ⟨le_rfl, hρ.le⟩)]
+    exact hsecond u
+  have hpoly : taylorWithinEval (fun x : ℝ ↦ F (x • (u : E))) 2
+      (Set.Icc 0 ρ) 0 t = a + (q u / 2) * t ^ 2 := by
+    norm_num [taylorWithinEval_succ, hzero, hfirstWithin, hsecondWithin]
+    ring
+  rw [hpoly, Real.norm_eq_abs] at htaylor
+  convert htaylor using 1
+  ring
+
+variable [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
+  [SigmaCompactSpace M]
+variable [RiemannianBundle (fun x : M => TangentSpace I x)]
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [T2Space (TangentBundle I M)] in
+theorem normalExpJacobian_uniform_taylor_remainder_of_radial_jets
+    [ConnectedSpace M] [PseudoEMetricSpace M]
+    [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
+    (hjets : ∀ u : Metric.sphere (0 : E) 1,
+      iteratedDeriv 1
+          (fun t : ℝ ↦ normalExpJacobian (I := I) g hEnorm p
+            (t • (u : E))) 0 = 0 ∧
+      iteratedDeriv 2
+          (fun t : ℝ ↦ normalExpJacobian (I := I) g hEnorm p
+            (t • (u : E))) 0 =
+        -(1 / 3 : ℝ) * ricciTensor (I := I) g p
+          (normalFrame (I := I) g p (u : E))
+          (normalFrame (I := I) g p (u : E))) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (u : Metric.sphere (0 : E) 1) (t : ℝ),
+        t ∈ Set.Icc 0 ρ →
+          |normalExpJacobian (I := I) g hEnorm p (t • (u : E)) -
+            (1 - (1 / 6 : ℝ) * ricciTensor (I := I) g p
+              (normalFrame (I := I) g p (u : E))
+              (normalFrame (I := I) g p (u : E)) * t ^ 2)| ≤
+            C * t ^ 3 := by
+  let U : Set E := {z : E | normalFrame (I := I) g p z ∈
+    SegmentInt (I := I) g hEnorm p}
+  have hU : IsOpen U := by
+    exact (isOpen_segInt (I := I) g hEnorm p).preimage
+      (normalFrame (I := I) (E := E) g p).continuous
+  have h0U : (0 : E) ∈ U := by
+    change normalFrame (I := I) g p (0 : E) ∈
+      SegmentInt (I := I) g hEnorm p
+    refine ⟨2, by norm_num, ?_⟩
+    simpa only [map_zero, smul_zero] using
+      (segmentDom_zero (I := I) g hEnorm p)
+  have hJ : ContDiffOn ℝ 3
+      (normalExpJacobian (I := I) g hEnorm p) U :=
+    (normalExpJacobian_contDiffOn_segInt
+      (I := I) g hEnorm p).of_le (by norm_cast)
+  let q : E → ℝ := fun u ↦ -(1 / 3 : ℝ) * ricciTensor (I := I) g p
+    (normalFrame (I := I) g p u) (normalFrame (I := I) g p u)
+  obtain ⟨ρ, hρ, C, hC, hrem⟩ := exists_uniform_radial_taylor_remainder
+    hU h0U hJ 1 q (normalExpJacobian_zero (I := I) g hEnorm p)
+    (fun u ↦ (hjets u).1) (fun u ↦ by simpa only [q] using (hjets u).2)
+  refine ⟨ρ, hρ, C, hC, fun u t ht ↦ ?_⟩
+  have hcoeff : 1 + (q (u : E) / 2) * t ^ 2 =
+      1 - (1 / 6 : ℝ) * ricciTensor (I := I) g p
+        (normalFrame (I := I) g p (u : E))
+        (normalFrame (I := I) g p (u : E)) * t ^ 2 := by
+    dsimp only [q]
+    ring
+  rw [← hcoeff]
+  exact hrem u t ht
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [T2Space (TangentBundle I M)] in
+theorem normalPolarJacobian_uniform_taylor_remainder_of_radial_jets
+    [ConnectedSpace M] [PseudoEMetricSpace M]
+    [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M)
+    (hjets : ∀ u : Metric.sphere (0 : E) 1,
+      iteratedDeriv 1
+          (fun t : ℝ ↦ normalExpJacobian (I := I) g hEnorm p
+            (t • (u : E))) 0 = 0 ∧
+      iteratedDeriv 2
+          (fun t : ℝ ↦ normalExpJacobian (I := I) g hEnorm p
+            (t • (u : E))) 0 =
+        -(1 / 3 : ℝ) * ricciTensor (I := I) g p
+          (normalFrame (I := I) g p (u : E))
+          (normalFrame (I := I) g p (u : E))) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (u : Metric.sphere (0 : E) 1) (t : ℝ),
+        t ∈ Set.Icc 0 ρ →
+          |normalPolarJacobian (I := I) g hEnorm p t u -
+            t ^ (Module.finrank ℝ E - 1) *
+              (1 - (1 / 6 : ℝ) * ricciTensor (I := I) g p
+                (normalFrame (I := I) g p (u : E))
+                (normalFrame (I := I) g p (u : E)) * t ^ 2)| ≤
+            C * t ^ (Module.finrank ℝ E - 1) * t ^ 3 := by
+  obtain ⟨ρ, hρ, C, hC, hrem⟩ :=
+    normalExpJacobian_uniform_taylor_remainder_of_radial_jets
+      (I := I) g hEnorm p hjets
+  refine ⟨ρ, hρ, C, hC, fun u t ht ↦ ?_⟩
+  let A : ℝ := 1 - (1 / 6 : ℝ) * ricciTensor (I := I) g p
+    (normalFrame (I := I) g p (u : E))
+    (normalFrame (I := I) g p (u : E)) * t ^ 2
+  have hpow : 0 ≤ t ^ (Module.finrank ℝ E - 1) := pow_nonneg ht.1 _
+  calc
+    |normalPolarJacobian (I := I) g hEnorm p t u -
+        t ^ (Module.finrank ℝ E - 1) * A| =
+        t ^ (Module.finrank ℝ E - 1) *
+          |normalExpJacobian (I := I) g hEnorm p (t • (u : E)) - A| := by
+            rw [normalPolarJacobian_eq, ← mul_sub, abs_mul,
+              abs_of_nonneg hpow]
+    _ ≤ t ^ (Module.finrank ℝ E - 1) * (C * t ^ 3) :=
+      mul_le_mul_of_nonneg_left (hrem u t ht) hpow
+    _ = C * t ^ (Module.finrank ℝ E - 1) * t ^ 3 := by ring
+
+end DifferentialGeometry.Geometry.Comparison.Volume
+
+end
+
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Filter Bundle Manifold
+open scoped Topology Manifold ContDiff
+
+namespace DifferentialGeometry.Geometry.Comparison.Volume
+
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+
+variable {E : Type*} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
+  [SigmaCompactSpace M]
+variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [T2Space (TangentBundle I M)] in
+theorem normalExpJacobian_uniform_taylor_remainder
+    [ConnectedSpace M] [PseudoEMetricSpace M]
+    [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun y : M ↦ TangentSpace I y)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (u : Metric.sphere (0 : E) 1) (t : ℝ),
+        t ∈ Set.Icc 0 ρ →
+          |normalExpJacobian (I := I) g hEnorm p (t • (u : E)) -
+            (1 - (1 / 6 : ℝ) * ricciTensor (I := I) g p
+              (normalFrame (I := I) g p (u : E))
+              (normalFrame (I := I) g p (u : E)) * t ^ 2)| ≤
+            C * t ^ 3 := by
+  apply normalExpJacobian_uniform_taylor_remainder_of_radial_jets
+    (I := I) g hEnorm p
+  intro u
+  exact normalExpJacobian_radial_jets (I := I) g hEnorm p (u : E)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [T2Space (TangentBundle I M)] in
+theorem normalPolarJacobian_uniform_taylor_remainder
+    [ConnectedSpace M] [PseudoEMetricSpace M]
+    [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun y : M ↦ TangentSpace I y)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (u : Metric.sphere (0 : E) 1) (t : ℝ),
+        t ∈ Set.Icc 0 ρ →
+          |normalPolarJacobian (I := I) g hEnorm p t u -
+            t ^ (Module.finrank ℝ E - 1) *
+              (1 - (1 / 6 : ℝ) * ricciTensor (I := I) g p
+                (normalFrame (I := I) g p (u : E))
+                (normalFrame (I := I) g p (u : E)) * t ^ 2)| ≤
+            C * t ^ (Module.finrank ℝ E - 1) * t ^ 3 := by
+  apply normalPolarJacobian_uniform_taylor_remainder_of_radial_jets
+    (I := I) g hEnorm p
+  intro u
+  exact normalExpJacobian_radial_jets (I := I) g hEnorm p (u : E)
+
+end DifferentialGeometry.Geometry.Comparison.Volume
+
+end
 
 end

@@ -1,14 +1,18 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Order.LeftRightNhds
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Data.Nat.Find
-import Mathlib.Tactic.Choose
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Order.LeftRightNhds
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Tactic.Choose
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set Filter
 open scoped Topology
 namespace DifferentialGeometry.Analysis
@@ -73,7 +77,7 @@ theorem exists_target_modulus (P : ℝ → ℕ → Prop)
       simpa only [modulus, dite_eq_left hδ.1] using hinv.trans_lt hN'
   · intro δ hδ hle
     let n := index δ hδ - 1
-    have hi := hindex δ hδ 0 hle
+    have := hindex δ hδ 0 hle
     have hn : n + 1 = index δ hδ := by dsimp only [n]; omega
     have hlt : n < index δ hδ := by dsimp only [n]; omega
     have hmin : δ ≤ τ n := le_of_not_gt

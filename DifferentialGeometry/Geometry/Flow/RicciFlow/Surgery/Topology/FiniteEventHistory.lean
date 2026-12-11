@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCapPreservation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCapPreservation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryAbsorption
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,15 +12,15 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
 variable {n : ℕ} (time : Fin (n + 1) → ℝ) (htime : StrictMono time) (hzero : time 0 = 0)
-  (stage : Fin (n + 1) → OrientedThreeStage.{u}) (metric : (j : Fin (n + 1)) → (stage j).Metric)
-  (event : (j : Fin n) → MetricCutCapEvent (stage j.castSucc) (stage j.succ)
+  (stage : Fin (n + 1) → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (metric : (j : Fin (n + 1)) → (stage j).Metric)
+  (event : (j : Fin n) → EventData.MetricCutCapEvent (stage j.castSucc) (stage j.succ)
     (time j.castSucc) (time j.succ))
-  (hinitial : ∀ j, (event j).incoming.flow.base.metric (time j.castSucc) = metric j.castSucc)
+  (hinitial : ∀ j, (event j).incoming.flow.metric (time j.castSucc) = metric j.castSucc)
   (houtput : ∀ j, (event j).outputMetric = metric j.succ)
   (hOld : ∀ j, (event j).old = (event j).transition.trace.retainedCore)
 
@@ -33,7 +38,7 @@ def ofEvents : RetainedCoreHistory.{u} where
   event_initial := hinitial
   event_output := houtput
   finalSlab h := False.elim (lt_irrefl _ h)
-  final_initial h := False.elim (lt_irrefl _ h)
+  horizon_slab_initial_metric h := False.elim (lt_irrefl _ h)
 
 def ofEventsInitialIdentification :
     InitialIdentification (stage 0) (metric 0)
@@ -60,7 +65,7 @@ def ofEventsInitialIdentification :
 
 theorem ofEvents_regularCrossing_iff (j : Fin n)
     (p : (stage j.castSucc).Carrier) (q : (stage j.succ).Carrier) :
-    MetricCutCapEvent.RegularCrossing
+    EventData.MetricCutCapEvent.RegularCrossing
       ((ofEvents time htime hzero stage metric event hinitial houtput hOld).toHistory.event j)
       p q ↔ (event j).RegularCrossing p q :=
   (event j).regularCrossing_toRetainedCoreEvent_iff (hOld j) p q
@@ -147,11 +152,11 @@ theorem ofEvents_exists_restart {c b B : ℝ}
 
 theorem ofEvents_append_samePresentation
     (time : Fin (n + 2) → ℝ) (htime : StrictMono time) (hzero : time 0 = 0)
-    (stage : Fin (n + 2) → OrientedThreeStage.{u})
+    (stage : Fin (n + 2) → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     (metric : (j : Fin (n + 2)) → (stage j).Metric)
-    (event : (j : Fin (n + 1)) → MetricCutCapEvent (stage j.castSucc) (stage j.succ)
+    (event : (j : Fin (n + 1)) → EventData.MetricCutCapEvent (stage j.castSucc) (stage j.succ)
       (time j.castSucc) (time j.succ))
-    (hinitial : ∀ j, (event j).incoming.flow.base.metric (time j.castSucc) = metric j.castSucc)
+    (hinitial : ∀ j, (event j).incoming.flow.metric (time j.castSucc) = metric j.castSucc)
     (houtput : ∀ j, (event j).outputMetric = metric j.succ)
     (hOld : ∀ j, (event j).old = (event j).transition.trace.retainedCore) :
     let H := ofEvents (fun k => time k.castSucc) (htime.comp Fin.strictMono_castSucc)
@@ -201,23 +206,23 @@ theorem ofEvents_append_samePresentation
   · intro hj
     have hKend : K.time (Fin.last (n + 1)) = K.horizon := H.appendEvent_time_last _ E _
     have hFend : F.time (Fin.last (n + 1)) = F.horizon := rfl
-    exact (heq_of_eq (ObservedHistory.stageMetric_last_of_le
+    exact (heq_of_eq (EventData.ObservedHistory.stageMetric_last_of_le
       (H := K.toHistory) (le_of_eq hKend.symm) t)).trans
-        ((hg (Fin.last (n + 1))).trans (heq_of_eq (ObservedHistory.stageMetric_last_of_le
+        ((hg (Fin.last (n + 1))).trans (heq_of_eq (EventData.ObservedHistory.stageMetric_last_of_le
           (H := F.toHistory) (le_of_eq hFend.symm) t)).symm)
   · intro hj
-    exact (heq_of_eq (ObservedHistory.stageMetric_castSucc_apply (H := K.toHistory) k t)).trans
+    exact (heq_of_eq (EventData.ObservedHistory.stageMetric_castSucc_apply (H := K.toHistory) k t)).trans
       (((hevent k).incomingMetric_heq t (by
-        simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hj)).trans
-        (heq_of_eq (ObservedHistory.stageMetric_castSucc_apply (H := F.toHistory) k t)).symm)
+        simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hj)).trans
+        (heq_of_eq (EventData.ObservedHistory.stageMetric_castSucc_apply (H := F.toHistory) k t)).symm)
 
 theorem ofEvents_prefix
     (time : Fin (n + 2) → ℝ) (htime : StrictMono time) (hzero : time 0 = 0)
-    (stage : Fin (n + 2) → OrientedThreeStage.{u})
+    (stage : Fin (n + 2) → DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     (metric : (j : Fin (n + 2)) → (stage j).Metric)
-    (event : (j : Fin (n + 1)) → MetricCutCapEvent (stage j.castSucc) (stage j.succ)
+    (event : (j : Fin (n + 1)) → EventData.MetricCutCapEvent (stage j.castSucc) (stage j.succ)
       (time j.castSucc) (time j.succ))
-    (hinitial : ∀ j, (event j).incoming.flow.base.metric (time j.castSucc) = metric j.castSucc)
+    (hinitial : ∀ j, (event j).incoming.flow.metric (time j.castSucc) = metric j.castSucc)
     (houtput : ∀ j, (event j).outputMetric = metric j.succ)
     (hOld : ∀ j, (event j).old = (event j).transition.trace.retainedCore) :
     let H := ofEvents (fun k => time k.castSucc) (htime.comp Fin.strictMono_castSucc)
@@ -244,4 +249,37 @@ theorem ofEvents_prefix
     exact F.toHistory.restrict_self.trans hsame.symm
   exact hprefix.trans hKF
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+theorem finiteEvents_absorbingTower
+    [hempty : IsEmpty (stage (Fin.last n)).Carrier] :
+    let H := ofEvents time htime hzero stage metric event hinitial houtput hOld
+    let hHempty : IsEmpty (H.stage (Fin.last H.eventCount)).Carrier := by
+      simpa [H] using hempty
+    ∃ T : RetainedCoreObservationTower (stage 0) (metric 0),
+      Extinction.Families.towerExtinct T.toObservationTower ∧
+      ∃ N : ℕ, 0 < N ∧ H.horizon ≤ (N : ℝ) ∧
+        ∃ hN : H.horizon ≤ (N : ℝ),
+          T.history N = @RetainedCoreHistory.emptyExtension H (by exact hHempty) (N : ℝ) hN
+ := by
+  dsimp
+  let H := ofEvents time htime hzero stage metric event hinitial houtput hOld
+  let A := ofEventsInitialIdentification time htime hzero stage metric event hinitial houtput hOld
+  have hstage : H.stage (Fin.last H.eventCount) = stage (Fin.last n) := by
+    simp [H]
+  let hE : IsEmpty (H.stage (Fin.last H.eventCount)).Carrier := hstage ▸ hempty
+  let T : RetainedCoreObservationTower (stage 0) (metric 0) :=
+    @RetainedCoreHistory.absorbingTower _ _ H hE A
+  refine ⟨T, ?_, ?_⟩
+  · exact RetainedCoreHistory.towerExtinct_of_absorbingTower H A
+  · let N : ℕ := Nat.ceil H.horizon + 1
+    have hN : H.horizon ≤ (N : ℝ) := by
+      dsimp [N]
+      exact (Nat.le_ceil H.horizon).trans (by
+        exact_mod_cast Nat.le_succ (Nat.ceil H.horizon))
+    have hNpos : 0 < N := by
+      dsimp [N]
+      exact Nat.succ_pos _
+    have hNhist : T.history N = @RetainedCoreHistory.emptyExtension H hE (N : ℝ) hN := by
+      exact @RetainedCoreHistory.absorbingHistory_eq_emptyExtension H hE N hN
+    exact ⟨N, hNpos, hN, hN, hNhist⟩
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

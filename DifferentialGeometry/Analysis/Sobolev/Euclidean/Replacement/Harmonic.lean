@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakMaximumPrinciple
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.HarmonicMinimizer
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenRegularity
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.HarmonicMinimizer
+
+public section
 
 noncomputable section
 open Set Filter MeasureTheory
@@ -40,7 +43,7 @@ theorem exists_harmonic_replacement_with_coordinate_bounds
     intro φ hφ
     simpa only [DeGiorgi.bilinFormOfCoeff_identity, DeGiorgi.smoothTestWitness] using heuler i φ hφ
   have hbound (i : ι) : ∀ᵐ x ∂volume.restrict Ω, |h x i| ≤ C i :=
-    (hsol i).ae_abs_le_of_memH01_sub hd hΩ hΩb (hu i) (htrace i) (hC.mono fun x hx => hx i)
+    (hsol i).ae_abs_le_of_memH01_sub hd hΩ hΩb (htrace i) (hC.mono fun x hx => hx i)
   exact ⟨h, hh, htrace, ae_all_iff.mpr hbound, heuler, hmin⟩
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
@@ -108,7 +111,6 @@ local notation "F" => EuclideanSpace ℝ ι
 theorem ae_norm_sub_le_of_weakly_harmonic_of_memW01p_sub
     {Ω : Set V} (hd : 2 ≤ d) (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
     {u h : V → F}
-    (hu : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => u x i) Ω)
     (hh : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => h x i) Ω)
     (htrace : ∀ i, DeGiorgi.MemW01p 2 (fun x => h x i - u x i) Ω)
     (hEuler : ∀ i (φ : V → ℝ), DeGiorgi.IsSmoothTestOn Ω φ →
@@ -125,7 +127,7 @@ theorem ae_norm_sub_le_of_weakly_harmonic_of_memW01p_sub
     intro φ hφ
     simpa only [DeGiorgi.bilinFormOfCoeff_identity, DeGiorgi.smoothTestWitness] using hEuler i φ hφ
   have hcomp (i : ι) : ∀ᵐ x ∂volume.restrict Ω, |h x i - c i| ≤ K :=
-    (hsol i).ae_abs_sub_le_of_memH01_sub hd hΩ hΩb (hu i) (htrace i) (c i)
+    (hsol i).ae_abs_sub_le_of_memH01_sub hd hΩ hΩb (htrace i) (c i)
       (hK.mono fun x hx => by
         have hc : |u x i - c i| ≤ ‖u x - c‖ := by
           simpa only [Real.norm_eq_abs, PiLp.sub_apply] using PiLp.norm_apply_le (u x - c) i
@@ -137,7 +139,7 @@ theorem ae_norm_sub_le_of_weakly_harmonic_of_memW01p_sub
     _ ≤ ∑ i, ‖EuclideanSpace.single i ((h x - c) i)‖ := norm_sum_le _ _
     _ ≤ ∑ _i : ι, K := by
       apply Finset.sum_le_sum
-      intro i hi
+      intro i _
       simpa only [PiLp.norm_single, Real.norm_eq_abs, PiLp.sub_apply] using hx i
     _ = Fintype.card ι * K := by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 

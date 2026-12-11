@@ -1,9 +1,10 @@
-import DifferentialGeometry.Topology.Covering.Separation
-import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImage
+module
+
+public import DifferentialGeometry.Topology.Covering.Separation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+@[expose] public section
 
 noncomputable section
 
@@ -625,8 +626,8 @@ open Classical in
 theorem coveringBaseMap_mem_openSimplex {s : Finset (coveringVertex K p)}
     (d : CoveringFaceData K p s)
     {z : EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))}
-    (hz : z ∈ openSimplex (s.image (coveringVertexPoint K p))) :
-    coveringBaseMap K p z ∈ openSimplex (s.image coveringVertex.base) := by
+    (hz : z ∈ Analysis.Convex.openSimplex (s.image (coveringVertexPoint K p))) :
+    coveringBaseMap K p z ∈ Analysis.Convex.openSimplex (s.image coveringVertex.base) := by
   have hq : s.image (coveringVertexPoint K p) ∈ (coveringComplex K p).faces :=
     ⟨s, ⟨d⟩, rfl⟩
   rw [← coveringBaseVertex_image K p s,
@@ -859,21 +860,21 @@ theorem injective_coveringSpaceMap [FiniteDimensional ℝ E]
   have hr : r ∈ (coveringComplex K p).faces := carrierFace_mem w.2
   let d := chosenCoveringGeometricFaceData K p hq
   let e := chosenCoveringGeometricFaceData K p hr
-  have hzopen : z.1 ∈ openSimplex q := mem_openSimplex_carrierFace z.2
-  have hwopen : w.1 ∈ openSimplex r := mem_openSimplex_carrierFace w.2
-  have hzsource : z.1 ∈ openSimplex (d.source.image (coveringVertexPoint K p)) := by
+  have hzopen : z.1 ∈ Analysis.Convex.openSimplex q := mem_openSimplex_carrierFace z.2
+  have hwopen : w.1 ∈ Analysis.Convex.openSimplex r := mem_openSimplex_carrierFace w.2
+  have hzsource : z.1 ∈ Analysis.Convex.openSimplex (d.source.image (coveringVertexPoint K p)) := by
     rw [d.image_eq]
     exact hzopen
-  have hwsource : w.1 ∈ openSimplex (e.source.image (coveringVertexPoint K p)) := by
+  have hwsource : w.1 ∈ Analysis.Convex.openSimplex (e.source.image (coveringVertexPoint K p)) := by
     rw [e.image_eq]
     exact hwopen
-  have hyz : coveringBaseMap K p z ∈ openSimplex
+  have hyz : coveringBaseMap K p z ∈ Analysis.Convex.openSimplex
       (d.source.image coveringVertex.base) :=
     coveringBaseMap_mem_openSimplex K p d.data hzsource
-  have hyw : coveringBaseMap K p w ∈ openSimplex
+  have hyw : coveringBaseMap K p w ∈ Analysis.Convex.openSimplex
       (e.source.image coveringVertex.base) :=
     coveringBaseMap_mem_openSimplex K p e.data hwsource
-  have hyw' : coveringBaseMap K p z ∈ openSimplex
+  have hyw' : coveringBaseMap K p z ∈ Analysis.Convex.openSimplex
       (e.source.image coveringVertex.base) := by
     rw [hbase]
     exact hyw
@@ -881,9 +882,9 @@ theorem injective_coveringSpaceMap [FiniteDimensional ℝ E]
       e.source.image coveringVertex.base :=
     face_eq_of_mem_openSimplex K d.data.face e.data.face hyz hyw'
   have hzconv : z.1 ∈ convexHull ℝ (q : Set _) :=
-    openSimplex_subset_convexHull q hzopen
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull q hzopen
   have hwconv : w.1 ∈ convexHull ℝ (r : Set _) :=
-    openSimplex_subset_convexHull r hwopen
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull r hwopen
   let zz : convexHull ℝ (q : Set _) := ⟨z.1, hzconv⟩
   let ww : convexHull ℝ (r : Set _) := ⟨w.1, hwconv⟩
   have hzd : coveringSpaceMap K p z = d.map K p zz := by
@@ -893,9 +894,9 @@ theorem injective_coveringSpaceMap [FiniteDimensional ℝ E]
   have hde : d.map K p zz = e.map K p ww :=
     hzd.symm.trans (hzw.trans hwe)
   let yd : convexHull ℝ ((d.source.image coveringVertex.base : Finset E) : Set E) :=
-    ⟨coveringBaseMap K p z, openSimplex_subset_convexHull _ hyz⟩
+    ⟨coveringBaseMap K p z, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hyz⟩
   let ye : convexHull ℝ ((e.source.image coveringVertex.base : Finset E) : Set E) :=
-    ⟨coveringBaseMap K p z, hbaseFaces ▸ openSimplex_subset_convexHull _ hyz⟩
+    ⟨coveringBaseMap K p z, hbaseFaces ▸ DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hyz⟩
   have hdm : d.map K p zz = d.data.lift yd := by
     simpa only [yd] using d.map_eq_lift K p zz
   have hem₀ := e.map_eq_lift K p ww
@@ -906,13 +907,13 @@ theorem injective_coveringSpaceMap [FiniteDimensional ℝ E]
   have hem : e.map K p ww = e.data.lift ye := hem₀.trans (congrArg e.data.lift hearg)
   have hlift : d.data.lift yd = e.data.lift ye := hdm.symm.trans (hde.trans hem)
   have hsources := d.data.eq_of_base_image_eq_of_lift_eq hp e.data hbaseFaces
-    (openSimplex_subset_convexHull _ hyz) hlift
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hyz) hlift
   have hwsource' : w.1 ∈ convexHull ℝ
       ((d.source.image (coveringVertexPoint K p) : Finset _) : Set _) := by
     rw [hsources, e.image_eq]
     exact hwconv
   have hzinj := coveringBaseMap_injective_on_face K p d.data
-    (openSimplex_subset_convexHull _ hzsource) hwsource' hbase
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hzsource) hwsource' hbase
   exact Subtype.ext hzinj
 
 open Classical in

@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
-import DifferentialGeometry.Analysis.Integration.Holder.Weighted
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import Mathlib.MeasureTheory.Integral.MeanInequalities
+module
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+public import DifferentialGeometry.Analysis.Integration.Holder.Weighted
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
 
 noncomputable section
@@ -12,8 +15,8 @@ noncomputable section
 open Manifold MeasureTheory Set Filter Bundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Integral
+namespace DifferentialGeometry.Analysis.Integration
+namespace Tensor
 section ScalarHolder
 
 variable {α ι : Type*} [MeasurableSpace α] {μ : MeasureTheory.Measure α}
@@ -102,7 +105,7 @@ theorem lyapunov_pow_le (F : α → ℝ) (hF_nn : ∀ᵐ x ∂μ, 0 ≤ F x)
       simpa [hf] using Real.rpow_nonneg hx a
     · filter_upwards [hF_nn] with x hx
       simpa [hf] using Real.rpow_nonneg hx b
-  have key := holder_integral_prod_rpow_le_prod_integral_rpow
+  have key := Holder.holder_integral_prod_rpow_le_prod_integral_rpow
     (Finset.univ : Finset (Fin 2)) f θ hf_int hf_nn hθ_nn hθ1
   have hpt : ∀ᵐ x ∂μ,
       F x ^ c = ∏ i ∈ (Finset.univ : Finset (Fin 2)), f i x ^ θ i := by
@@ -121,10 +124,10 @@ theorem lyapunov_pow_le (F : α → ℝ) (hF_nn : ∀ᵐ x ∂μ, 0 ≤ F x)
 
 end ScalarHolder
 
-namespace Connection
+namespace L2
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -134,7 +137,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -142,7 +144,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem holder_integral_prod_riemannianFiberNormSq_le
+theorem _root_.DifferentialGeometry.Analysis.Integration.L2.Tensor.holder_integral_prod_riemannianFiberNormSq_le
     (g : SmoothRiemannianMetric I M) {ι : Type*} (t : Finset ι)
     (r s : ι → ℕ) (S : ∀ m, SmoothCcTensor g (r m) (s m)) (θ : ι → ℝ)
     (hθ : ∀ m ∈ t, 0 < θ m) (hθ1 : ∑ m ∈ t, θ m = 1) :
@@ -160,11 +162,11 @@ theorem holder_integral_prod_riemannianFiberNormSq_le
   have hcont : ∀ m : ι, Continuous (fun x : M =>
       riemannianFiberNormSq (I := I) (M := M) g (r m) (s m) x ((S m).toSection x)) := by
     intro m
-    have hc := Integral.L2.SmoothCcTensor.continuous_inner_self (I := I) (M := M) (S m)
+    have hc := Integration.L2.SmoothSections.SmoothCcTensor.continuous_inner_self (I := I) (M := M) (S m)
     refine hc.congr fun x => ?_
     rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g (r m) (s m) x
         ((S m).toSection x),
-      ← Integral.L2.SmoothCcTensor.toFun_apply (I := I) (M := M) (S m) x]
+      ← Integration.L2.SmoothSections.SmoothCcTensor.toFun_apply (I := I) (M := M) (S m) x]
   have hnn : ∀ (m : ι) (x : M), 0 ≤
       riemannianFiberNormSq (I := I) (M := M) g (r m) (s m) x ((S m).toSection x) :=
     fun m x => riemannianFiberNormSq_nonneg (I := I) (M := M) g (r m) (s m) x _
@@ -198,14 +200,14 @@ theorem holder_integral_prod_riemannianFiberNormSq_le
     _ ≤ ∏ m ∈ t,
           (∫ x, riemannianFiberNormSq (I := I) (M := M) g (r m) (s m) x ((S m).toSection x)
               ^ (1 / θ m) ∂μ) ^ θ m :=
-        holder_integral_prod_rpow_le_prod_integral_rpow t
+        Holder.holder_integral_prod_rpow_le_prod_integral_rpow t
           (fun m x =>
             riemannianFiberNormSq (I := I) (M := M) g (r m) (s m) x ((S m).toSection x)
               ^ (1 / θ m))
           θ hF_int hF_nn (fun m hm => (hθ m hm).le) hθ1
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound
+theorem _root_.DifferentialGeometry.Analysis.Integration.L2.Tensor.holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound
     (g : SmoothRiemannianMetric I M) {ι : Type*} [DecidableEq ι]
     (t t₀ : Finset ι) (ht₀ : t₀ ⊆ t)
     (r s : ι → ℕ) (S : ∀ m, SmoothCcTensor g (r m) (s m))
@@ -228,11 +230,11 @@ theorem holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound
   have hcont : ∀ m : ι, Continuous (fun x : M =>
       riemannianFiberNormSq (I := I) (M := M) g (r m) (s m) x ((S m).toSection x)) := by
     intro m
-    have hc := Integral.L2.SmoothCcTensor.continuous_inner_self (I := I) (M := M) (S m)
+    have hc := Integration.L2.SmoothSections.SmoothCcTensor.continuous_inner_self (I := I) (M := M) (S m)
     refine hc.congr fun x => ?_
     rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g (r m) (s m) x
         ((S m).toSection x),
-      ← Integral.L2.SmoothCcTensor.toFun_apply (I := I) (M := M) (S m) x]
+      ← Integration.L2.SmoothSections.SmoothCcTensor.toFun_apply (I := I) (M := M) (S m) x]
   have hnn : ∀ (m : ι) (x : M), 0 ≤
       riemannianFiberNormSq (I := I) (M := M) g (r m) (s m) x ((S m).toSection x) :=
     fun m x => riemannianFiberNormSq_nonneg (I := I) (M := M) g (r m) (s m) x _
@@ -263,11 +265,11 @@ theorem holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound
   refine h1.trans ?_
   rw [MeasureTheory.integral_const_mul]
   exact mul_le_mul_of_nonneg_left
-    (holder_integral_prod_riemannianFiberNormSq_le (I := I) (M := M) g (t \ t₀) r s S θ hθ hθ1)
+    (Integration.L2.Tensor.holder_integral_prod_riemannianFiberNormSq_le (I := I) (M := M) g (t \ t₀) r s S θ hθ hθ1)
     (Finset.prod_nonneg hΛ_nn)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem holder_integral_prod_riemannianFiberNormSq_natWeight_le_of_sup_bound
+theorem _root_.DifferentialGeometry.Analysis.Integration.L2.Tensor.holder_integral_prod_riemannianFiberNormSq_natWeight_le_of_sup_bound
     (g : SmoothRiemannianMetric I M) {ι : Type*} (t : Finset ι)
     (r s : ι → ℕ) (S : ∀ m, SmoothCcTensor g (r m) (s m))
     (e : ι → ℕ) (k : ℕ) (hk : 0 < k) (he : ∑ m ∈ t, e m = k)
@@ -312,26 +314,15 @@ theorem holder_integral_prod_riemannianFiberNormSq_natWeight_le_of_sup_bound
     intro m hm
     rw [ht₀_def, Finset.mem_filter] at hm
     exact hΛ m hm.1 hm.2
-  have hmain := holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound (I := I) (M := M)
+  have hmain := Integration.L2.Tensor.holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound (I := I) (M := M)
     g t t₀ ht₀ r s S Λ hΛ_nn' hΛ' (fun m => (e m : ℝ) / (k : ℝ)) hθ hθ1
   refine hmain.trans (le_of_eq ?_)
   rw [hsdiff]
   refine congrArg _ (Finset.prod_congr rfl fun m hm => ?_)
   rw [one_div_div]
 
-end Connection
-
-namespace L2
-
-alias holder_integral_prod_riemannianFiberNormSq_le :=
-  Connection.holder_integral_prod_riemannianFiberNormSq_le
-alias holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound :=
-  Connection.holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound
-alias holder_integral_prod_riemannianFiberNormSq_natWeight_le_of_sup_bound :=
-  Connection.holder_integral_prod_riemannianFiberNormSq_natWeight_le_of_sup_bound
-
 end L2
-end Integral
-end DifferentialGeometry
+end Tensor
+end DifferentialGeometry.Analysis.Integration
 
 end

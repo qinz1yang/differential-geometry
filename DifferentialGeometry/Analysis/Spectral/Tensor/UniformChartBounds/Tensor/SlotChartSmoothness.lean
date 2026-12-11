@@ -1,33 +1,28 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotBound
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BasisEvaluation
-import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartLeviCivitaParallelExtend
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.BasisEvaluation
+
+public section
+
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
-
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 
 noncomputable section
-
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds
 
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
+open DifferentialGeometry.Geometry.TensorField
 
 section ParallelGeneral
 
@@ -36,9 +31,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-
-private local instance parallelGeneral_complete_E : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [I.Boundaryless] in
@@ -52,7 +44,7 @@ private lemma chartE_section_repr_contMDiffOn_chartSource
   intro b hb_source
   have hbase_eq :
       (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source α
+    DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source α
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     rw [hbase_eq]; exact hb_source
   have hX_at : ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞ (T% X) b :=
@@ -67,23 +59,23 @@ private lemma chartE_section_repr_basis_component_contMDiffOn_chartSource
     (j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M =>
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (chartESectionRepr (I := I) α X b)) j)
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (chartESectionRepr (I := I) α X b)) j)
       ((chartAt H α).source) := by
   classical
   have hbase :=
     chartE_section_repr_contMDiffOn_chartSource (I := I) (M := M) α (X := X) hX
   have hcoord_clm : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
-    (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).contMDiff
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
+    (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).contMDiff
   intro b hb
   exact (hcoord_clm.contMDiffAt).comp_contMDiffWithinAt b (hbase b hb)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
-private lemma chartChristoffel_contMDiffOn_chartSource
+lemma chartChristoffel_contMDiffOn_chartSource
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j k : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
-      (fun b : M => chartChristoffel (I := I) g α i j k (extChartAt I α b))
+      (fun b : M => ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α b))
       ((chartAt H α).source) := by
   classical
   intro b hb_source
@@ -100,10 +92,10 @@ private lemma chartChristoffel_contMDiffOn_chartSource
   have hxφ_int : extChartAt I α b ∈
       interior ((extChartAt I α).target : Set E) := by
     rw [h_int_eq]; exact hxφ_target
-  have hΓ_on : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α i j k)
+  have hΓ_on : ContDiffOn ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k)
       (interior (extChartAt I α).target) :=
     chartChristoffel_contDiffOn_interior (I := I) g α i j k
-  have hΓ_chart : ContDiffAt ℝ ∞ (chartChristoffel (I := I) g α i j k)
+  have hΓ_chart : ContDiffAt ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k)
       (extChartAt I α b) :=
     hΓ_on.contDiffAt (isOpen_interior.mem_nhds hxφ_int)
   exact (hΓ_chart.comp_contMDiffAt hφ_at).contMDiffWithinAt
@@ -128,8 +120,8 @@ private lemma christoffelCorrectionCLM_contMDiffOn_chartSource
     chartChristoffel_contMDiffOn_chartSource (I := I) (M := M) g α i j k
   have hscalar : ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M =>
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (chartESectionRepr (I := I) α X b)) j *
-        chartChristoffel (I := I) g α i j k (extChartAt I α b))
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (chartESectionRepr (I := I) α X b)) j *
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α b))
       ((chartAt H α).source) :=
     hrepr_smooth.mul hΓ_smooth
   have hblock_const : ContMDiffOn I 𝓘(ℝ, E →L[ℝ] E) ∞
@@ -150,7 +142,7 @@ private lemma chartLeviCivitaParallelCLM_trivImage_eq_christoffelCorrectionCLM
   classical
   have hbase_eq :
       (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source α
+    DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source α
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     rw [hbase_eq]; exact hb
   have htriv :
@@ -169,7 +161,7 @@ private lemma chartLeviCivitaParallelCLM_trivImage_eq_christoffelCorrectionCLM
     rfl
   rw [hLHS_unfold]
   rw [chartLeviCivitaParallelCLM_apply (I := I) g α b X (trivFromE (I := I) α b w)]
-  rw [trivToE_trivFromE (I := I) α hb_base]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base]
   have hY :
       trivToE (I := I) α b (X b) =
         chartESectionRepr (I := I) α X b := rfl
@@ -208,28 +200,25 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
-private local instance parallelChartBasis_complete_E : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 private lemma chartE_section_repr_chartBasisVec_eq_const_on_chart_source
     (α : M) (j : Fin (Module.finrank ℝ E)) :
     ∀ b ∈ (chartAt H α).source,
-      chartESectionRepr (I := I) α (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j := by
+      chartESectionRepr (I := I) α (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j := by
   intro b hb
   have hbase_eq :
       (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source α
+    DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source α
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     rw [hbase_eq]; exact hb
   have h1 :
-      chartESectionRepr (I := I) α (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b =
-        trivToE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) := rfl
+      chartESectionRepr (I := I) α (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b =
+        trivToE (I := I) α b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) := rfl
   rw [h1]
-  have h2 := DifferentialGeometry.Tensor.Coordinates.trivializationAt_chartBasisVec_snd (I := I) α j (x := b) hb_base
+  have h2 := DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_chartBasisVec_snd (I := I) α j (x := b) hb_base
   change (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) = (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j
   rw [Bundle.Trivialization.continuousLinearMapAt_apply
     (R := ℝ) (trivializationAt E (TangentSpace I) α) b]
   rw [(trivializationAt E (TangentSpace I) α).coe_linearMapAt_of_mem
@@ -242,29 +231,29 @@ private lemma chartE_section_repr_chartBasisVec_basis_component_contMDiffOn_char
     (j' : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M =>
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (chartESectionRepr (I := I) α
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b)) j')
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b)) j')
       ((chartAt H α).source) := by
   classical
   have h_const_on :
       ∀ b ∈ (chartAt H α).source,
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (chartESectionRepr (I := I) α
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b)) j' =
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b)) j' =
           (if j' = j then (1 : ℝ) else 0) := by
     intro b hb
     have h_repr_eq :
         chartESectionRepr (I := I) α
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b =
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j :=
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b =
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j :=
       chartE_section_repr_chartBasisVec_eq_const_on_chart_source
         (I := I) (M := M) α j b hb
     rw [h_repr_eq]
     have h_repr_self :
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) =
           Finsupp.single j (1 : ℝ) :=
-      Module.Basis.repr_self (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j
+      Module.Basis.repr_self (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j
     rw [h_repr_self]
     by_cases hj' : j' = j
     · simp [hj']
@@ -275,42 +264,12 @@ private lemma chartE_section_repr_chartBasisVec_basis_component_contMDiffOn_char
   exact h_const_on b hb
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
-private lemma chartChristoffel_contMDiffOn_chartSource'
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j' k : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn I 𝓘(ℝ) ∞
-      (fun b : M => chartChristoffel (I := I) g α i j' k (extChartAt I α b))
-      ((chartAt H α).source) := by
-  classical
-  intro b hb_source
-  have hφ_at : ContMDiffAt I 𝓘(ℝ, E) ∞ (extChartAt I α) b :=
-    contMDiffAt_extChartAt' (I := I) (n := ∞) hb_source
-  have h_target_open : IsOpen ((extChartAt I α).target : Set E) :=
-    isOpen_extChartAt_target α
-  have h_int_eq : interior ((extChartAt I α).target : Set E) =
-      (extChartAt I α).target := h_target_open.interior_eq
-  have hb_ext_source : b ∈ (extChartAt I α).source := by
-    rw [extChartAt_source]; exact hb_source
-  have hxφ_target : extChartAt I α b ∈ (extChartAt I α).target :=
-    (extChartAt I α).map_source hb_ext_source
-  have hxφ_int : extChartAt I α b ∈
-      interior ((extChartAt I α).target : Set E) := by
-    rw [h_int_eq]; exact hxφ_target
-  have hΓ_on : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α i j' k)
-      (interior (extChartAt I α).target) :=
-    chartChristoffel_contDiffOn_interior (I := I) g α i j' k
-  have hΓ_chart : ContDiffAt ℝ ∞ (chartChristoffel (I := I) g α i j' k)
-      (extChartAt I α b) :=
-    hΓ_on.contDiffAt (isOpen_interior.mem_nhds hxφ_int)
-  exact (hΓ_chart.comp_contMDiffAt hφ_at).contMDiffWithinAt
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 private lemma christoffelCorrectionCLM_chartBasisVec_contMDiffOn_chartSource
     (g : SmoothRiemannianMetric I M) (α : M)
     (j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ, E →L[ℝ] E) ∞
       (christoffelCorrectionCLM (I := I) g α
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))
       ((chartAt H α).source) := by
   classical
   unfold christoffelCorrectionCLM
@@ -321,13 +280,13 @@ private lemma christoffelCorrectionCLM_chartBasisVec_contMDiffOn_chartSource
     chartE_section_repr_chartBasisVec_basis_component_contMDiffOn_chartSource
       (I := I) (M := M) α j j'
   have hΓ_smooth :=
-    chartChristoffel_contMDiffOn_chartSource' (I := I) (M := M) g α i j' k
+    chartChristoffel_contMDiffOn_chartSource (I := I) (M := M) g α i j' k
   have hscalar : ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M =>
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (chartESectionRepr (I := I) α
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b)) j' *
-        chartChristoffel (I := I) g α i j' k (extChartAt I α b))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b)) j' *
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j' k (extChartAt I α b))
       ((chartAt H α).source) :=
     hrepr_smooth.mul hΓ_smooth
   have hblock_const : ContMDiffOn I 𝓘(ℝ, E →L[ℝ] E) ∞
@@ -345,12 +304,12 @@ theorem chartLeviCivitaParallelCLM_chartBasisVec_trivImage_contMDiffOn_chartSour
         (trivializationAt (E →L[ℝ] E)
           (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
           ⟨b, chartLeviCivitaParallelCLM (I := I) g α b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)⟩).2)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)⟩).2)
       ((chartAt H α).source) := by
   classical
   have h_χ : ContMDiffOn I 𝓘(ℝ, E →L[ℝ] E) ∞
       (christoffelCorrectionCLM (I := I) g α
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))
       ((chartAt H α).source) :=
     christoffelCorrectionCLM_chartBasisVec_contMDiffOn_chartSource
       (I := I) (M := M) g α j
@@ -359,7 +318,7 @@ theorem chartLeviCivitaParallelCLM_chartBasisVec_trivImage_contMDiffOn_chartSour
   classical
   have hbase_eq :
       (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source α
+    DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source α
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     rw [hbase_eq]; exact hb
   ext w
@@ -367,32 +326,32 @@ theorem chartLeviCivitaParallelCLM_chartBasisVec_trivImage_contMDiffOn_chartSour
       (trivializationAt (E →L[ℝ] E)
           (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
           ⟨b, chartLeviCivitaParallelCLM (I := I) g α b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)⟩).2 w =
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)⟩).2 w =
         ContinuousLinearMap.inCoordinates E (TangentSpace I) E (TangentSpace I)
           α b α b
           (chartLeviCivitaParallelCLM (I := I) g α b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)) w := rfl
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)) w := rfl
   rw [hLHS_unfold]
   have hLHS_unfold' :
       ContinuousLinearMap.inCoordinates E (TangentSpace I) E (TangentSpace I)
           α b α b
           (chartLeviCivitaParallelCLM (I := I) g α b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)) w =
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)) w =
         trivToE (I := I) α b
           ((chartLeviCivitaParallelCLM (I := I) g α b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))
             (trivFromE (I := I) α b w)) := rfl
   rw [hLHS_unfold']
   rw [chartLeviCivitaParallelCLM_apply (I := I) g α b
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) (trivFromE (I := I) α b w)]
-  rw [trivToE_trivFromE (I := I) α hb_base]
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) (trivFromE (I := I) α b w)]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base]
   have hY :
-      trivToE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) =
+      trivToE (I := I) α b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) =
         chartESectionRepr (I := I) α
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b := rfl
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b := rfl
   rw [hY]
   exact christoffelCorrection_eq_christoffelCorrectionCLM
-    (I := I) g α (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) hb_base w
+    (I := I) g α (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) hb_base w
 
 end ParallelChartBasis
 
@@ -404,9 +363,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [CompactSpace M]
 
-private local instance slotSubst_complete_E : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [CompactSpace M] in
 private lemma chartLeviCivitaParallelCLM_chartBasisVec_matrixEntry_contMDiffOn_chartSource
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -414,12 +370,12 @@ private lemma chartLeviCivitaParallelCLM_chartBasisVec_matrixEntry_contMDiffOn_c
     (i_out j_in : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M =>
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           ((trivializationAt (E →L[ℝ] E)
             (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
             ⟨b, chartLeviCivitaParallelCLM (I := I) g α b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)⟩).2
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j_in))) i_out)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)⟩).2
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j_in))) i_out)
       ((chartAt H α).source) := by
   classical
   have hΦ_smooth :
@@ -428,39 +384,39 @@ private lemma chartLeviCivitaParallelCLM_chartBasisVec_matrixEntry_contMDiffOn_c
           (trivializationAt (E →L[ℝ] E)
             (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
             ⟨b, chartLeviCivitaParallelCLM (I := I) g α b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)⟩).2)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)⟩).2)
         ((chartAt H α).source) :=
     chartLeviCivitaParallelCLM_chartBasisVec_trivImage_contMDiffOn_chartSource
       (I := I) (M := M) g α j
   have hbasis_smooth : ContMDiffOn I 𝓘(ℝ, E) ∞
-      (fun (_ : M) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j_in)
+      (fun (_ : M) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j_in)
       ((chartAt H α).source) := contMDiffOn_const
   have hΦv_smooth : ContMDiffOn I 𝓘(ℝ, E) ∞
       (fun b : M =>
         ((trivializationAt (E →L[ℝ] E)
           (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
           ⟨b, chartLeviCivitaParallelCLM (I := I) g α b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)⟩).2)
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j_in))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)⟩).2)
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j_in))
       ((chartAt H α).source) :=
     hΦ_smooth.clm_apply hbasis_smooth
   have hcoord_smooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      (fun v : E => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) i_out) := by
-    have h1 : Continuous fun v : E => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) i_out :=
+      (fun v : E => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr v) i_out) := by
+    have h1 : Continuous fun v : E => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr v) i_out :=
       ((Finsupp.lapply (R := ℝ) (M := ℝ) (α := Fin (Module.finrank ℝ E)) i_out).comp
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr.toLinearMap).continuous_of_finiteDimensional
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr.toLinearMap).continuous_of_finiteDimensional
     let L : E →L[ℝ] ℝ :=
       ((Finsupp.lapply (R := ℝ) (M := ℝ) (α := Fin (Module.finrank ℝ E)) i_out).comp
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr.toLinearMap).toContinuousLinearMap
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr.toLinearMap).toContinuousLinearMap
     exact L.contMDiff
   have hfinal : ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M =>
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           ((trivializationAt (E →L[ℝ] E)
             (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
             ⟨b, chartLeviCivitaParallelCLM (I := I) g α b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)⟩).2
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j_in))) i_out)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)⟩).2
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j_in))) i_out)
       ((chartAt H α).source) :=
     hcoord_smooth.comp_contMDiffOn hΦv_smooth
   exact hfinal
@@ -473,7 +429,7 @@ private lemma chartJ_chartJinv_on_chartSource
         (chartTrivializationLinearMapSymm (I := I) (M := M) α b v) = v := by
   classical
   have hbase : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := hb
-  exact chartJ_chartJinv (I := I) (M := M) α hbase v
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.chartJ_chartJinv (I := I) (M := M) α hbase v
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [I.Boundaryless] [CompactSpace M] in
@@ -483,21 +439,21 @@ private lemma chartJinv_chartJ_self_on_chartSource
         (chartTrivializationLinearMap (I := I) (M := M) α b v) = v := by
   classical
   have hbase : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := hb
-  exact chartJinv_chartJ (I := I) (M := M) α hbase v
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.chartJinv_chartJ (I := I) (M := M) α hbase v
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma eval0SCLE_symm_pi_single_at_basis_tuple
     (r : ℕ) (Idx : Fin r → Fin (Module.finrank ℝ E))
     (φ : Fin r → Fin (Module.finrank ℝ E)) :
-    ((eval0SCLE (E := E) r).symm
+    ((eval0SContinuousLinearEquiv (E := E) r).symm
         (Pi.single Idx (1 : ℝ)))
-        (fun k : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)) =
+        (fun k : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (φ k)) =
       Pi.single (M := fun _ => ℝ) Idx (1 : ℝ) φ := by
   classical
-  have h := (eval0SCLE (E := E) r).apply_symm_apply
+  have h := (eval0SContinuousLinearEquiv (E := E) r).apply_symm_apply
     (Pi.single Idx (1 : ℝ))
   have h' := congr_fun h φ
-  simpa [eval0SCLE_apply] using h'
+  simpa [eval0SContinuousLinearEquiv_apply] using h'
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
     [CompactSpace M] in
@@ -509,86 +465,86 @@ private lemma slotSubst_trivProj_entry_closedForm
     evalAtBasisCLETensorRSModel (E := E) r r
       ((trivializationAt (TensorRSModel r r ℝ E)
         (fun y : M => TensorRSSpace r r I y) α).continuousLinearMapAt ℝ b
-        ((tensorSlotSubstCLM (I := I) r b
-            (tangentSlotCLM (I := I) r k
+        ((SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+            (SlotSubstitution.tangentSlotCLM (I := I) r k
               (chartLeviCivitaParallelCLM (I := I) g α b X))) : TensorRSSpace r r I b))
       (Idx, Jdx) =
       (if ∀ i : Fin r, i ≠ k → Idx i = Jdx i then
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (((trivializationAt (E →L[ℝ] E)
             (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
             ⟨b, chartLeviCivitaParallelCLM (I := I) g α b X⟩).2)
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx k)))) (Idx k))
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx k)))) (Idx k))
       else 0) := by
   classical
-  have hbridge := triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
+  have hbridge := TrivProj.triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
     (I := I) (M := M) r r α (b := b) hb
-    (T := ((tensorSlotSubstCLM (I := I) r b
-        (tangentSlotCLM (I := I) r k
+    (T := ((SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+        (SlotSubstitution.tangentSlotCLM (I := I) r k
           (chartLeviCivitaParallelCLM (I := I) g α b X))) : TensorRSSpace r r I b))
   rw [hbridge]
   rw [evalAtBasisCLE_TensorRSModel_apply]
-  rw [chartRSTwistInv_apply]
+  rw [ChartTensor.InnerBounds.chartRSTwistInv_apply]
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
   have hslot_apply :
       ∀ (m : Fin r → TangentSpace I b),
         Tensor0SSpace.eval
-          ((tensorSlotSubstCLM (I := I) r b
-              (tangentSlotCLM (I := I) r k
+          ((SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+              (SlotSubstitution.tangentSlotCLM (I := I) r k
                 (chartLeviCivitaParallelCLM (I := I) g α b X)))
             (Tensor0SSpace.ofModel (I := I)
-              (((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
+              (((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
                 (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b)))) m =
         Tensor0SSpace.eval
           (Tensor0SSpace.ofModel (I := I)
-            (((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
+            (((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
               (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b)))
           (fun i =>
-            (tangentSlotCLM (I := I) r k
+            (SlotSubstitution.tangentSlotCLM (I := I) r k
               (chartLeviCivitaParallelCLM (I := I) g α b X) i) (m i)) := by
     intro m
     exact tensorSlotSubstCLM_apply (I := I) r b
-      (tangentSlotCLM (I := I) r k
+      (SlotSubstitution.tangentSlotCLM (I := I) r k
         (chartLeviCivitaParallelCLM (I := I) g α b X))
       _ m
   change Tensor0SSpace.eval
-      ((tensorSlotSubstCLM (I := I) r b
-          (tangentSlotCLM (I := I) r k
+      ((SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+          (SlotSubstitution.tangentSlotCLM (I := I) r k
             (chartLeviCivitaParallelCLM (I := I) g α b X)))
         (Tensor0SSpace.ofModel (I := I)
-          (((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
+          (((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
             (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b))))
       (fun i : Fin r =>
         (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm
           (chartTrivializationLinearMapSymm (I := I) (M := M) α b
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i)))) = _
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx i)))) = _
   rw [hslot_apply]
-  change (((eval0SCLE (E := E) r).symm
+  change (((eval0SContinuousLinearEquiv (E := E) r).symm
       (Pi.single Idx (1 : ℝ))).compContinuousLinearMap
         (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b))
     (fun i : Fin r =>
       tangentSpaceModelContinuousLinearEquiv (I := I) b
-        ((tangentSlotCLM (I := I) r k
+        ((SlotSubstitution.tangentSlotCLM (I := I) r k
           (chartLeviCivitaParallelCLM (I := I) g α b X) i)
           ((tangentSpaceModelContinuousLinearEquiv (I := I) b).symm
             (chartTrivializationLinearMapSymm (I := I) (M := M) α b
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i)))))) = _
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx i)))))) = _
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
   set Ri : Fin r → E :=
     (fun i : Fin r =>
       chartTrivializationLinearMap (I := I) (M := M) α b
         (tangentSpaceModelContinuousLinearEquiv (I := I) b
-          ((tangentSlotCLM (I := I) r k
+          ((SlotSubstitution.tangentSlotCLM (I := I) r k
             (chartLeviCivitaParallelCLM (I := I) g α b X) i)
             ((tangentSpaceModelContinuousLinearEquiv (I := I) b).symm
               (chartTrivializationLinearMapSymm (I := I) (M := M) α b
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i)))))))
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx i)))))))
     with hRi_def
-  change ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))) Ri = _
+  change ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))) Ri = _
   by_cases hagree : ∀ i : Fin r, i ≠ k → Idx i = Jdx i
   · rw [ite_eq_left hagree]
     have hRi_other : ∀ i, i ≠ k →
-        Ri i = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Idx i) := by
+        Ri i = (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Idx i) := by
       intro i hi
       have hother := tangentSlotCLM_other (I := I) r k
         (chartLeviCivitaParallelCLM (I := I) g α b X) (i := i) hi
@@ -600,72 +556,72 @@ private lemma slotSubst_trivProj_entry_closedForm
         Ri k = ((trivializationAt (E →L[ℝ] E)
           (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
           ⟨b, chartLeviCivitaParallelCLM (I := I) g α b X⟩).2)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx k)) := by
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx k)) := by
       have hself := tangentSlotCLM_self (I := I) r k
         (chartLeviCivitaParallelCLM (I := I) g α b X)
       simp only [Ri, hself]
       rfl
     set M_mat : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-      fun a c => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      fun a c => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         ((trivializationAt (E →L[ℝ] E)
           (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
           ⟨b, chartLeviCivitaParallelCLM (I := I) g α b X⟩).2
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) c))) a
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) c))) a
       with hM_mat_def
     have hRi_k_decomp :
-        Ri k = ∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a := by
+        Ri k = ∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a := by
       rw [hRi_at_k]
       simp only [hM_mat_def]
-      exact ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr
+      exact ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr
         ((trivializationAt (E →L[ℝ] E)
           (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
           ⟨b, chartLeviCivitaParallelCLM (I := I) g α b X⟩).2
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx k)))).symm
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx k)))).symm
     have hsigma_eq :
-        ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))) Ri =
+        ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))) Ri =
         ∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) *
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-            (fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
-                      else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Idx i)) := by
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+            (fun i => if i = k then (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a
+                      else (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Idx i)) := by
       have hupdate :
           Ri = Function.update Ri k (Ri k) := by
         funext i; simp
       have hRi_update : Ri = Function.update Ri k
-          (∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a) := by
+          (∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a) := by
         rw [← hRi_k_decomp]
         funext i; by_cases hi : i = k
         · subst hi; simp
         · simp [hi]
       rw [hRi_update]
-      have hsum := ((eval0SCLE (E := E) r).symm
+      have hsum := ((eval0SContinuousLinearEquiv (E := E) r).symm
         (Pi.single Idx (1 : ℝ))).toMultilinearMap.map_update_sum
         (t := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) (i := k)
-        (g := fun a : Fin (Module.finrank ℝ E) => M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)
+        (g := fun a : Fin (Module.finrank ℝ E) => M_mat a (Jdx k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a)
         (m := Ri)
       have hsum' :
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
             (Function.update Ri k
-              (∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) =
+              (∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a)) =
           ∑ a : Fin (Module.finrank ℝ E),
-            ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-              (Function.update Ri k (M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) := hsum
+            ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+              (Function.update Ri k (M_mat a (Jdx k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a)) := hsum
       rw [hsum']
       refine Finset.sum_congr rfl ?_
       intro a _
-      have hsmul := ((eval0SCLE (E := E) r).symm
+      have hsmul := ((eval0SContinuousLinearEquiv (E := E) r).symm
         (Pi.single Idx (1 : ℝ))).toMultilinearMap.map_update_smul
-          (m := Ri) (i := k) (c := M_mat a (Jdx k)) (x := (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)
+          (m := Ri) (i := k) (c := M_mat a (Jdx k)) (x := (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a)
       have hsmul' :
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-            (Function.update Ri k (M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) =
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+            (Function.update Ri k (M_mat a (Jdx k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a)) =
           M_mat a (Jdx k) •
-            ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-              (Function.update Ri k ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) := hsmul
+            ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+              (Function.update Ri k ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a)) := hsmul
       rw [hsmul']
       have hupd_eq :
-          Function.update Ri k ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a) =
-            fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
-                     else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Idx i) := by
+          Function.update Ri k ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a) =
+            fun i => if i = k then (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a
+                     else (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Idx i) := by
         funext i
         by_cases hi : i = k
         · subst hi; simp
@@ -675,16 +631,16 @@ private lemma slotSubst_trivProj_entry_closedForm
     rw [hsigma_eq]
     have hphi_form :
         ∀ a : Fin (Module.finrank ℝ E),
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-            (fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
-                      else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Idx i)) =
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+            (fun i => if i = k then (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a
+                      else (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Idx i)) =
             Pi.single (M := fun _ => ℝ) Idx (1 : ℝ)
               (fun i => if i = k then a else Idx i) := by
       intro a
       have hfeq :
-          (fun i : Fin r => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
-                            else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Idx i)) =
-          (fun i : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+          (fun i : Fin r => if i = k then (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a
+                            else (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Idx i)) =
+          (fun i : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
             ((fun i' => if i' = k then a else Idx i') i)) := by
         funext i
         by_cases hi : i = k
@@ -694,15 +650,15 @@ private lemma slotSubst_trivProj_entry_closedForm
       have := eval0SCLE_symm_pi_single_at_basis_tuple (E := E) r Idx
         (fun i' => if i' = k then a else Idx i')
       change (show ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ from
-        (eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-        (fun k_0 : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (
+        (eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+        (fun k_0 : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (
           (fun i' => if i' = k then a else Idx i') k_0)) = _
       exact this
     have hsum_simp :
         ∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) *
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-            (fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
-                      else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Idx i)) =
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+            (fun i => if i = k then (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a
+                      else (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Idx i)) =
         ∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) *
           Pi.single (M := fun _ => ℝ) Idx (1 : ℝ)
             (fun i => if i = k then a else Idx i) := by
@@ -765,7 +721,7 @@ private lemma slotSubst_trivProj_entry_closedForm
       exact hall ⟨i, hi, hne⟩
     obtain ⟨i₀, hi₀_ne_k, hi₀_disagree⟩ := hagree'
     have hRi_other : ∀ i, i ≠ k →
-        Ri i = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i) := by
+        Ri i = (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx i) := by
       intro i hi
       have hother := tangentSlotCLM_other (I := I) r k
         (chartLeviCivitaParallelCLM (I := I) g α b X) (i := i) hi
@@ -773,72 +729,72 @@ private lemma slotSubst_trivProj_entry_closedForm
       rw [(tangentSpaceModelContinuousLinearEquiv (I := I) b).apply_symm_apply]
       rw [chartJ_chartJinv_on_chartSource (I := I) (M := M) α hb]
     set M_mat : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-      fun a c => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      fun a c => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         ((trivializationAt (E →L[ℝ] E)
           (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
           ⟨b, chartLeviCivitaParallelCLM (I := I) g α b X⟩).2
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) c))) a
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) c))) a
       with hM_mat_def
     have hRi_at_k :
         Ri k = ((trivializationAt (E →L[ℝ] E)
           (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
           ⟨b, chartLeviCivitaParallelCLM (I := I) g α b X⟩).2)
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx k)) := by
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx k)) := by
       have hself := tangentSlotCLM_self (I := I) r k
         (chartLeviCivitaParallelCLM (I := I) g α b X)
       simp only [Ri, hself]
       rfl
     have hRi_k_decomp :
-        Ri k = ∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a := by
+        Ri k = ∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a := by
       rw [hRi_at_k]
       simp only [hM_mat_def]
-      exact ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr
+      exact ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr
         ((trivializationAt (E →L[ℝ] E)
           (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
           ⟨b, chartLeviCivitaParallelCLM (I := I) g α b X⟩).2
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx k)))).symm
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx k)))).symm
     have hRi_update : Ri = Function.update Ri k
-        (∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a) := by
+        (∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a) := by
       rw [← hRi_k_decomp]
       funext i; by_cases hi : i = k
       · subst hi; simp
       · simp [hi]
     have hsigma_eq :
-        ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ))) Ri =
+        ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ))) Ri =
         ∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) *
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-            (fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
-                      else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i)) := by
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+            (fun i => if i = k then (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a
+                      else (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx i)) := by
       rw [hRi_update]
-      have hsum := ((eval0SCLE (E := E) r).symm
+      have hsum := ((eval0SContinuousLinearEquiv (E := E) r).symm
         (Pi.single Idx (1 : ℝ))).toMultilinearMap.map_update_sum
         (t := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) (i := k)
-        (g := fun a : Fin (Module.finrank ℝ E) => M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)
+        (g := fun a : Fin (Module.finrank ℝ E) => M_mat a (Jdx k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a)
         (m := Ri)
       have hsum' :
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
             (Function.update Ri k
-              (∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) =
+              (∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a)) =
           ∑ a : Fin (Module.finrank ℝ E),
-            ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-              (Function.update Ri k (M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) := hsum
+            ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+              (Function.update Ri k (M_mat a (Jdx k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a)) := hsum
       rw [hsum']
       refine Finset.sum_congr rfl ?_
       intro a _
-      have hsmul := ((eval0SCLE (E := E) r).symm
+      have hsmul := ((eval0SContinuousLinearEquiv (E := E) r).symm
         (Pi.single Idx (1 : ℝ))).toMultilinearMap.map_update_smul
-          (m := Ri) (i := k) (c := M_mat a (Jdx k)) (x := (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)
+          (m := Ri) (i := k) (c := M_mat a (Jdx k)) (x := (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a)
       have hsmul' :
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-            (Function.update Ri k (M_mat a (Jdx k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) =
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+            (Function.update Ri k (M_mat a (Jdx k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a)) =
           M_mat a (Jdx k) •
-            ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-              (Function.update Ri k ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) := hsmul
+            ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+              (Function.update Ri k ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a)) := hsmul
       rw [hsmul']
       have hupd_eq :
-          Function.update Ri k ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a) =
-            fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
-                     else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i) := by
+          Function.update Ri k ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a) =
+            fun i => if i = k then (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a
+                     else (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx i) := by
         funext i
         by_cases hi : i = k
         · subst hi; simp
@@ -848,14 +804,14 @@ private lemma slotSubst_trivProj_entry_closedForm
     rw [hsigma_eq]
     have hphi_zero :
         ∀ a : Fin (Module.finrank ℝ E),
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-            (fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
-                      else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i)) = 0 := by
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+            (fun i => if i = k then (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a
+                      else (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx i)) = 0 := by
       intro a
       have hfeq :
-          (fun i : Fin r => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
-                            else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i)) =
-          (fun i : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+          (fun i : Fin r => if i = k then (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a
+                            else (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx i)) =
+          (fun i : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
             ((fun i' => if i' = k then a else Jdx i') i)) := by
         funext i
         by_cases hi : i = k
@@ -865,8 +821,8 @@ private lemma slotSubst_trivProj_entry_closedForm
       have hwell := eval0SCLE_symm_pi_single_at_basis_tuple (E := E) r Idx
         (fun i' => if i' = k then a else Jdx i')
       change (show ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ from
-        (eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-        (fun k_0 : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (
+        (eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+        (fun k_0 : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (
           (fun i' => if i' = k then a else Jdx i') k_0)) = 0
       rw [hwell]
       have hne : (fun i : Fin r => if i = k then a else Jdx i) ≠ Idx := by
@@ -876,9 +832,9 @@ private lemma slotSubst_trivProj_entry_closedForm
         exact hi₀_disagree hi₀_val.symm
       rw [Pi.single_eq_of_ne hne]
     rw [show (∑ a : Fin (Module.finrank ℝ E), M_mat a (Jdx k) *
-          ((eval0SCLE (E := E) r).symm (Pi.single Idx (1 : ℝ)))
-            (fun i => if i = k then (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a
-                      else (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i))) = 0 from ?_]
+          ((eval0SContinuousLinearEquiv (E := E) r).symm (Pi.single Idx (1 : ℝ)))
+            (fun i => if i = k then (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) a
+                      else (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx i))) = 0 from ?_]
     rw [Finset.sum_eq_zero]
     intro a _
     rw [hphi_zero a]
@@ -892,10 +848,10 @@ theorem tensorSlotSubstCLM_chartLeviCivita_chartBasisVec_trivImage_contMDiffOn_c
       (fun b : M =>
         (trivializationAt (TensorRSModel r r ℝ E)
           (fun y : M => TensorRSSpace r r I y) α
-          ⟨b, ((tensorSlotSubstCLM (I := I) r b
-              (tangentSlotCLM (I := I) r k
+          ⟨b, ((SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+              (SlotSubstitution.tangentSlotCLM (I := I) r k
                 (chartLeviCivitaParallelCLM (I := I) g α b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)))) : TensorRSSpace r r I b)⟩).2)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)))) : TensorRSSpace r r I b)⟩).2)
       ((chartAt H α).source) := by
   classical
   change ContMDiffOn I
@@ -905,10 +861,10 @@ theorem tensorSlotSubstCLM_chartLeviCivita_chartBasisVec_trivImage_contMDiffOn_c
       (trivializationAt (TensorRSModel r r ℝ E)
         (fun y : M => TensorRSSpace r r I y) α
         ⟨b, TensorRSSpace.ofCLM (𝕜 := ℝ) (I := I)
-          (tensorSlotSubstCLM (I := I) r b
-            (tangentSlotCLM (I := I) r k
+          (SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+            (SlotSubstitution.tangentSlotCLM (I := I) r k
               (chartLeviCivitaParallelCLM (I := I) g α b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))))⟩).2)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))))⟩).2)
     ((chartAt H α).source)
   rw [contMDiffOn_into_tensorRSModel_of_eval_basis (E := E) (r := r) (s := r) (I := I)]
   intro Idx Jdx
@@ -918,18 +874,18 @@ theorem tensorSlotSubstCLM_chartLeviCivita_chartBasisVec_trivImage_contMDiffOn_c
           ((trivializationAt (TensorRSModel r r ℝ E)
             (fun y : M => TensorRSSpace r r I y) α
             ⟨b, TensorRSSpace.ofCLM (𝕜 := ℝ) (I := I)
-              (tensorSlotSubstCLM (I := I) r b
-                (tangentSlotCLM (I := I) r k
+              (SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+                (SlotSubstitution.tangentSlotCLM (I := I) r k
                   (chartLeviCivitaParallelCLM (I := I) g α b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))))⟩).2)
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))))⟩).2)
           (Idx, Jdx) =
         (if ∀ i : Fin r, i ≠ k → Idx i = Jdx i then
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (((trivializationAt (E →L[ℝ] E)
               (fun b' : M => TangentSpace I b' →L[ℝ] TangentSpace I b') α
               ⟨b, chartLeviCivitaParallelCLM (I := I) g α b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)⟩).2)
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx k)))) (Idx k))
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)⟩).2)
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (Jdx k)))) (Idx k))
         else 0) := by
     intro b hb
     have hbaseHom : b ∈ (trivializationAt (TensorRSModel r r ℝ E)
@@ -945,7 +901,7 @@ theorem tensorSlotSubstCLM_chartLeviCivita_chartBasisVec_trivImage_contMDiffOn_c
         exact hb
     have hkey := slotSubst_trivProj_entry_closedForm
       (I := I) (M := M) g r α k
-      (X := (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j)) (b := b) hb Idx Jdx
+      (X := (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j)) (b := b) hb Idx Jdx
     have hbridge_clmat :
         ∀ T : TensorRSSpace r r I b,
           (trivializationAt (TensorRSModel r r ℝ E)
@@ -988,9 +944,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [CompactSpace M]
-
-private local instance slotCorrection_complete_E : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
     [CompactSpace M] in
@@ -1085,22 +1038,22 @@ private lemma triv_compInput_eq_trivT_compL_trivS
     exact (congrFun hcoeRR _).symm
   rw [hLHS_coe, hT_coe, hS_coe]
   have hbridge_LHS :=
-    triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
+    TrivProj.triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
       (I := I) (M := M) r s α (b := b) hb
       (T := (((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from Tb).comp
               (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace r I b from Sb)
             : TensorRSSpace r s I b)))
   have hbridge_T :=
-    triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
+    TrivProj.triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
       (I := I) (M := M) r s α (b := b) hb (T := Tb)
   have hbridge_S :=
-    triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
+    TrivProj.triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
       (I := I) (M := M) r r α (b := b) hb (T := Sb)
   rw [hbridge_LHS, hbridge_T, hbridge_S]
   refine ContinuousLinearMap.ext ?_
   intro α'
-  rw [chartRSTwistInv_apply]
-  rw [ContinuousLinearMap.comp_apply, chartRSTwistInv_apply, chartRSTwistInv_apply]
+  rw [ChartTensor.InnerBounds.chartRSTwistInv_apply]
+  rw [ContinuousLinearMap.comp_apply, ChartTensor.InnerBounds.chartRSTwistInv_apply, ChartTensor.InnerBounds.chartRSTwistInv_apply]
   refine ContinuousMultilinearMap.ext ?_
   intro w
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
@@ -1122,7 +1075,7 @@ private lemma triv_compInput_eq_trivT_compL_trivS
         ContinuousMultilinearMap.compContinuousLinearMap_apply]
     congr 1
     funext kk
-    exact chartJinv_chartJ (I := I) (M := M) α hb_base (u kk)
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.chartJinv_chartJ (I := I) (M := M) α hb_base (u kk)
   change (((TensorRSSpace.toModel
       (((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from Tb).comp
         (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace r I b from Sb) :
@@ -1250,22 +1203,22 @@ private lemma triv_compOutput_eq_trivS_compL_trivT
     exact (congrFun hcoeRR _).symm
   rw [hLHS_coe, hT_coe, hS_coe]
   have hbridge_LHS :=
-    triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
+    TrivProj.triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
       (I := I) (M := M) r s α (b := b) hb
       (T := (((show Tensor0SSpace s I b →L[ℝ] Tensor0SSpace s I b from Sb).comp
               (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from Tb)
             : TensorRSSpace r s I b)))
   have hbridge_T :=
-    triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
+    TrivProj.triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
       (I := I) (M := M) r s α (b := b) hb (T := Tb)
   have hbridge_S :=
-    triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
+    TrivProj.triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
       (I := I) (M := M) s s α (b := b) hb (T := Sb)
   rw [hbridge_LHS, hbridge_T, hbridge_S]
   refine ContinuousLinearMap.ext ?_
   intro α'
-  rw [chartRSTwistInv_apply]
-  rw [ContinuousLinearMap.comp_apply, chartRSTwistInv_apply, chartRSTwistInv_apply]
+  rw [ChartTensor.InnerBounds.chartRSTwistInv_apply]
+  rw [ContinuousLinearMap.comp_apply, ChartTensor.InnerBounds.chartRSTwistInv_apply, ChartTensor.InnerBounds.chartRSTwistInv_apply]
   refine ContinuousMultilinearMap.ext ?_
   intro w
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
@@ -1287,7 +1240,7 @@ private lemma triv_compOutput_eq_trivS_compL_trivT
         ContinuousMultilinearMap.compContinuousLinearMap_apply]
     congr 1
     funext kk
-    exact chartJinv_chartJ (I := I) (M := M) α hb_base (u kk)
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.chartJinv_chartJ (I := I) (M := M) α hb_base (u kk)
   change (((TensorRSSpace.toModel
       (((show Tensor0SSpace s I b →L[ℝ] Tensor0SSpace s I b from Sb).comp
         (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from Tb) :
@@ -1338,7 +1291,7 @@ theorem chartTensorRSInputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_cha
           (fun y : M => TensorRSSpace r s I y) α
           ⟨b, chartTensorRSInputSlotCorrection (I := I) r s g α
                 (fun b' => T b')
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b k⟩).2)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b k⟩).2)
       ((chartAt H α).source) := by
   classical
   have hbase_rs : (trivializationAt (TensorRSModel r s ℝ E)
@@ -1354,7 +1307,7 @@ theorem chartTensorRSInputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_cha
         (fun y : M => Tensor0SSpace s I y) α).baseSet =
           (trivializationAt E (TangentSpace I) α).baseSet := rfl
     rw [h_r, h_s, Set.inter_self]
-    exact DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source α
+    exact DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source α
   have hT_proj : ContMDiffOn I 𝓘(ℝ, TensorRSModel r s ℝ E) ∞
       (fun b : M =>
         (trivializationAt (TensorRSModel r s ℝ E)
@@ -1374,10 +1327,10 @@ theorem chartTensorRSInputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_cha
       (fun b : M =>
         (trivializationAt (TensorRSModel r r ℝ E)
           (fun y : M => TensorRSSpace r r I y) α
-          ⟨b, ((tensorSlotSubstCLM (I := I) r b
-              (tangentSlotCLM (I := I) r k
+          ⟨b, ((SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+              (SlotSubstitution.tangentSlotCLM (I := I) r k
                 (chartLeviCivitaParallelCLM (I := I) g α b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))))
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))))
               : TensorRSSpace r r I b)⟩).2)
       ((chartAt H α).source) :=
     tensorSlotSubstCLM_chartLeviCivita_chartBasisVec_trivImage_contMDiffOn_chartSource
@@ -1387,28 +1340,28 @@ theorem chartTensorRSInputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_cha
           (fun y : M => TensorRSSpace r s I y) α
           ⟨b, chartTensorRSInputSlotCorrection (I := I) r s g α
                 (fun b' => T b')
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b k⟩).2 =
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b k⟩).2 =
         ((trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α
             ⟨b, T b⟩).2).comp
           ((trivializationAt (TensorRSModel r r ℝ E)
             (fun y : M => TensorRSSpace r r I y) α
-            ⟨b, ((tensorSlotSubstCLM (I := I) r b
-                (tangentSlotCLM (I := I) r k
+            ⟨b, ((SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+                (SlotSubstitution.tangentSlotCLM (I := I) r k
                   (chartLeviCivitaParallelCLM (I := I) g α b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))))
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))))
                 : TensorRSSpace r r I b)⟩).2) := by
     intro b hb
     have hunfold :
         chartTensorRSInputSlotCorrection (I := I) r s g α
           (fun b' => T b')
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b k =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b k =
         ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b).comp
           (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace r I b from
-            ((tensorSlotSubstCLM (I := I) r b
-              (tangentSlotCLM (I := I) r k
+            ((SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+              (SlotSubstitution.tangentSlotCLM (I := I) r k
                 (chartLeviCivitaParallelCLM (I := I) g α b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))))
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))))
               : TensorRSSpace r r I b))
           : TensorRSSpace r s I b) := by
       unfold chartTensorRSInputSlotCorrection
@@ -1416,10 +1369,10 @@ theorem chartTensorRSInputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_cha
     rw [hunfold]
     exact triv_compInput_eq_trivT_compL_trivS
       (I := I) (M := M) r s α (b := b) hb (Tb := T b)
-      (Sb := ((tensorSlotSubstCLM (I := I) r b
-        (tangentSlotCLM (I := I) r k
+      (Sb := ((SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+        (SlotSubstitution.tangentSlotCLM (I := I) r k
           (chartLeviCivitaParallelCLM (I := I) g α b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))))
         : TensorRSSpace r r I b))
   have hcomp : ContMDiffOn I 𝓘(ℝ, TensorRSModel r s ℝ E) ∞
       (fun b : M =>
@@ -1428,10 +1381,10 @@ theorem chartTensorRSInputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_cha
             ⟨b, T b⟩).2).comp
           ((trivializationAt (TensorRSModel r r ℝ E)
             (fun y : M => TensorRSSpace r r I y) α
-            ⟨b, ((tensorSlotSubstCLM (I := I) r b
-                (tangentSlotCLM (I := I) r k
+            ⟨b, ((SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+                (SlotSubstitution.tangentSlotCLM (I := I) r k
                   (chartLeviCivitaParallelCLM (I := I) g α b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))))
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))))
                 : TensorRSSpace r r I b)⟩).2))
       ((chartAt H α).source) := hT_proj.clm_comp hSubst_proj
   refine hcomp.congr ?_
@@ -1452,7 +1405,7 @@ theorem chartTensorRSOutputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_ch
           (fun y : M => TensorRSSpace r s I y) α
           ⟨b, chartTensorRSOutputSlotCorrection (I := I) r s g α
                 (fun b' => T b')
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b l⟩).2)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b l⟩).2)
       ((chartAt H α).source) := by
   classical
   have hbase_rs : (trivializationAt (TensorRSModel r s ℝ E)
@@ -1468,7 +1421,7 @@ theorem chartTensorRSOutputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_ch
         (fun y : M => Tensor0SSpace s I y) α).baseSet =
           (trivializationAt E (TangentSpace I) α).baseSet := rfl
     rw [h_r, h_s, Set.inter_self]
-    exact DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source α
+    exact DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source α
   have hT_proj : ContMDiffOn I 𝓘(ℝ, TensorRSModel r s ℝ E) ∞
       (fun b : M =>
         (trivializationAt (TensorRSModel r s ℝ E)
@@ -1488,10 +1441,10 @@ theorem chartTensorRSOutputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_ch
       (fun b : M =>
         (trivializationAt (TensorRSModel s s ℝ E)
           (fun y : M => TensorRSSpace s s I y) α
-          ⟨b, ((tensorSlotSubstCLM (I := I) s b
-              (tangentSlotCLM (I := I) s l
+          ⟨b, ((SlotSubstitution.tensorSlotSubstCLM (I := I) s b
+              (SlotSubstitution.tangentSlotCLM (I := I) s l
                 (chartLeviCivitaParallelCLM (I := I) g α b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))))
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))))
               : TensorRSSpace s s I b)⟩).2)
       ((chartAt H α).source) :=
     tensorSlotSubstCLM_chartLeviCivita_chartBasisVec_trivImage_contMDiffOn_chartSource
@@ -1501,13 +1454,13 @@ theorem chartTensorRSOutputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_ch
           (fun y : M => TensorRSSpace r s I y) α
           ⟨b, chartTensorRSOutputSlotCorrection (I := I) r s g α
                 (fun b' => T b')
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b l⟩).2 =
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b l⟩).2 =
         ((trivializationAt (TensorRSModel s s ℝ E)
             (fun y : M => TensorRSSpace s s I y) α
-            ⟨b, ((tensorSlotSubstCLM (I := I) s b
-                (tangentSlotCLM (I := I) s l
+            ⟨b, ((SlotSubstitution.tensorSlotSubstCLM (I := I) s b
+                (SlotSubstitution.tangentSlotCLM (I := I) s l
                   (chartLeviCivitaParallelCLM (I := I) g α b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))))
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))))
                 : TensorRSSpace s s I b)⟩).2).comp
           ((trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α
@@ -1516,12 +1469,12 @@ theorem chartTensorRSOutputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_ch
     have hunfold :
         chartTensorRSOutputSlotCorrection (I := I) r s g α
           (fun b' => T b')
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b l =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b l =
         ((show Tensor0SSpace s I b →L[ℝ] Tensor0SSpace s I b from
-            ((tensorSlotSubstCLM (I := I) s b
-              (tangentSlotCLM (I := I) s l
+            ((SlotSubstitution.tensorSlotSubstCLM (I := I) s b
+              (SlotSubstitution.tangentSlotCLM (I := I) s l
                 (chartLeviCivitaParallelCLM (I := I) g α b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))))
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))))
               : TensorRSSpace s s I b)).comp
           (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
           : TensorRSSpace r s I b) := by
@@ -1530,19 +1483,19 @@ theorem chartTensorRSOutputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_ch
     rw [hunfold]
     exact triv_compOutput_eq_trivS_compL_trivT
       (I := I) (M := M) r s α (b := b) hb (Tb := T b)
-      (Sb := ((tensorSlotSubstCLM (I := I) s b
-        (tangentSlotCLM (I := I) s l
+      (Sb := ((SlotSubstitution.tensorSlotSubstCLM (I := I) s b
+        (SlotSubstitution.tangentSlotCLM (I := I) s l
           (chartLeviCivitaParallelCLM (I := I) g α b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))))
         : TensorRSSpace s s I b))
   have hcomp : ContMDiffOn I 𝓘(ℝ, TensorRSModel r s ℝ E) ∞
       (fun b : M =>
         ((trivializationAt (TensorRSModel s s ℝ E)
             (fun y : M => TensorRSSpace s s I y) α
-            ⟨b, ((tensorSlotSubstCLM (I := I) s b
-                (tangentSlotCLM (I := I) s l
+            ⟨b, ((SlotSubstitution.tensorSlotSubstCLM (I := I) s b
+                (SlotSubstitution.tangentSlotCLM (I := I) s l
                   (chartLeviCivitaParallelCLM (I := I) g α b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j))))
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j))))
                 : TensorRSSpace s s I b)⟩).2).comp
           ((trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α
@@ -1554,9 +1507,9 @@ theorem chartTensorRSOutputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_ch
 
 end SlotCorrection
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds
 
 end

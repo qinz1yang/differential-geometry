@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarSlices
-import DifferentialGeometry.Topology.SphereSeparation.BicollarBandExtension
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarBandExtension
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarSlices
+
+public section
 
 set_option autoImplicit false
 
@@ -7,7 +11,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 section SliceComponents
 
@@ -323,4 +327,4 @@ theorem bicollar_upper_noncompact_of_homotopic_disjoint [NoncompactSpace M]
 
 end HomotopicDisjoint
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation

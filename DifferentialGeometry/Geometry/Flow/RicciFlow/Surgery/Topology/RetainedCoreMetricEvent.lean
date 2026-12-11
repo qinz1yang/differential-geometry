@@ -1,26 +1,42 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedMaps
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 noncomputable section
 
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private def retainedToOld (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+
+def retainedToOld (E : MetricCutCapEvent P Q a s)
     (hOld : E.old = E.transition.trace.retainedCore) :
     C((E.transition.retainedCoreOpens : Type u), E.old) where
   toFun x := ⟨x.1, hOld ▸ x.2⟩
   continuous_toFun := continuous_subtype_val.subtype_mk _
 
-private theorem contMDiff_retainedToOld (E : MetricCutCapEvent P Q a s)
+theorem contMDiff_retainedToOld (E : MetricCutCapEvent P Q a s)
     (hOld : E.old = E.transition.trace.retainedCore) :
     letI := E.transition.coreOpensCharts E.transition.retainedCoreOpens
     letI := E.oldCharts
@@ -30,7 +46,7 @@ private theorem contMDiff_retainedToOld (E : MetricCutCapEvent P Q a s)
   let := E.transition.coreCharts
   let := E.transition.coreSmooth
   have hinc := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_restrictOpen
-    (𝓡∂ 3) ThreeModel _ E.transition.core_induced E.transition.retainedCoreOpens
+    (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel _ E.transition.core_induced E.transition.retainedCoreOpens
   change ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ (E.retainedToOld hOld)
   intro x
   rw [ContMDiffAt.iff_comp_isImmersionAt
@@ -55,14 +71,14 @@ def retainedOldDiffeomorph (E : MetricCutCapEvent P Q a s)
   let := E.transition.coreCharts
   let := E.transition.coreSmooth
   have hinc := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_restrictOpen
-    (𝓡∂ 3) ThreeModel _ E.transition.core_induced E.transition.retainedCoreOpens
+    (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel _ E.transition.core_induced E.transition.retainedCoreOpens
   change ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ back
   intro x
   rw [ContMDiffAt.iff_comp_isImmersionAt (hinc.isImmersion.isImmersionAt (back x))]
   exact ⟨back.continuous.continuousAt, E.old_induced.contMDiff.contMDiffAt⟩
 
 def toRetainedCoreEvent (E : MetricCutCapEvent P Q a s)
-    (hOld : E.old = E.transition.trace.retainedCore) : RetainedCoreEvent P Q a s where
+    (hOld : E.old = E.transition.trace.retainedCore) : Surgery.Topology.RetainedCoreEvent P Q a s where
   discarded := E.discarded
   capped := E.capped
   transition := E.transition
@@ -81,11 +97,11 @@ def toRetainedCoreEvent (E : MetricCutCapEvent P Q a s)
     have houtput := E.contMDiff_oldOutput.mdifferentiable (by simp)
     have hmap := (E.contMDiff_retainedToOld hOld).mdifferentiable (by simp)
     change E.terminal.metric.inner _
-        (mfderiv (𝓡∂ 3) ThreeModel (E.oldTerminal ∘ E.retainedToOld hOld) x v)
-        (mfderiv (𝓡∂ 3) ThreeModel (E.oldTerminal ∘ E.retainedToOld hOld) x w) =
+        (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.oldTerminal ∘ E.retainedToOld hOld) x v)
+        (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.oldTerminal ∘ E.retainedToOld hOld) x w) =
       E.outputMetric.inner _
-        (mfderiv (𝓡∂ 3) ThreeModel (E.oldOutput ∘ E.retainedToOld hOld) x v)
-        (mfderiv (𝓡∂ 3) ThreeModel (E.oldOutput ∘ E.retainedToOld hOld) x w)
+        (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.oldOutput ∘ E.retainedToOld hOld) x v)
+        (mfderiv (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (E.oldOutput ∘ E.retainedToOld hOld) x w)
     rw [mfderiv_comp x (hterminal _) (hmap _), mfderiv_comp x (houtput _) (hmap _)]
     exact E.old_metric_eq (E.retainedToOld hOld x) _ _
   every_child_meets_old := by
@@ -132,6 +148,6 @@ theorem regularCrossing_toRetainedCoreEvent_iff (E : MetricCutCapEvent P Q a s)
       convert hq using 1
       rfl
 
-end MetricCutCapEvent
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
-import DifferentialGeometry.Topology.Simplex.VertexMap
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+module
+
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+public import DifferentialGeometry.Topology.Simplex.VertexMap
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +15,6 @@ namespace DifferentialGeometry.Topology.SimplicialComplex
 universe u
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [LinearOrder E]
   (K : Geometry.SimplicialComplex ℝ E)
-
 
 theorem geometricVertexSum_mem_space {n : SimplexCategoryᵒᵖ}
     (s : (orderedSimplicialSet K.toPreAbstractSimplicialComplex).obj n)
@@ -25,20 +27,17 @@ theorem geometricVertexSum_mem_space {n : SimplexCategoryᵒᵖ}
       DifferentialGeometry.Simplex.vertexMap_mem_convexHull s.val.obj x
   exact Geometry.SimplicialComplex.convexHull_subset_space (K := K) hs hh
 
-
 def geometricSimplexMap {n : SimplexCategoryᵒᵖ}
     (s : (orderedSimplicialSet K.toPreAbstractSimplicialComplex).obj n) :
     C(coordinateSet ℝ (Fin (n.unop.len + 1)), K.space) where
   toFun x := ⟨DifferentialGeometry.Simplex.vertexMap s.val.obj x, geometricVertexSum_mem_space K s x⟩
   continuous_toFun := (DifferentialGeometry.Simplex.vertexMap s.val.obj).continuous.subtype_mk _
 
-
 @[simp]
 theorem geometricSimplexMap_apply {n : SimplexCategoryᵒᵖ}
     (s : (orderedSimplicialSet K.toPreAbstractSimplicialComplex).obj n)
     (x : coordinateSet ℝ (Fin (n.unop.len + 1))) :
     (geometricSimplexMap K s x : E) = ∑ i, x.val i • s.val.obj i := rfl
-
 
 theorem geometricSimplexMap_naturality {m n : SimplexCategoryᵒᵖ} (f : m ⟶ n)
     (s : (orderedSimplicialSet K.toPreAbstractSimplicialComplex).obj m)
@@ -52,7 +51,7 @@ def geometricSingularMap : orderedSimplicialSet K.toPreAbstractSimplicialComplex
     TopCat.toSSet.obj (TopCat.of K.space) where
   app n := ↾fun s => (TopCat.toSSetObjEquiv (TopCat.of K.space) n).symm
     ((geometricSimplexMap K s).comp
-      (toContinuousMap (coordinateHomeomorph ℝ (Fin (n.unop.len + 1)))))
+      (ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n.unop.len + 1)))))
   naturality {m n} f := by
     ext s
     apply (TopCat.toSSetObjEquiv (TopCat.of K.space) n).injective

@@ -1,50 +1,36 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTowerInduction
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+  (metricBall_heq ballVolume_heq)
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private def cast_point {P Q : OrientedThreeStage.{u}} (h : P = Q) (p : P.Carrier) :
+private def cast_point {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : P = Q) (p : P.Carrier) :
     Q.Carrier := h ▸ p
 
-private theorem cast_point_heq {P Q : OrientedThreeStage.{u}} (h : P = Q) (p : P.Carrier) :
+private theorem cast_point_heq {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (h : P = Q) (p : P.Carrier) :
     HEq (cast_point h p) p := by
   cases h
   exact HEq.rfl
 
-private theorem ball_mem_iff_of_metric_heq
-    {P Q : OrientedThreeStage.{u}} (hP : P = Q) (g : P.Metric) (h : Q.Metric)
-    (hg : HEq g h) {p x : P.Carrier} {p' x' : Q.Carrier}
-    (hp : HEq p p') (hx : HEq x x') (r : ℝ) :
-    x ∈ riemannianBallOf g p r ↔ x' ∈ riemannianBallOf h p' r := by
-  cases hP
-  cases eq_of_heq hg
-  cases eq_of_heq hp
-  cases eq_of_heq hx
-  rfl
-
-private theorem ball_volume_eq_of_metric_heq
-    {P Q : OrientedThreeStage.{u}} (hP : P = Q) (g : P.Metric) (h : Q.Metric)
-    (hg : HEq g h) {p : P.Carrier} {p' : Q.Carrier} (hp : HEq p p') (r : ℝ) :
-    riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g p r) =
-      riemannianVolumeMeasure ThreeModel Q.Carrier h (riemannianBallOf h p' r) := by
-  cases hP
-  cases eq_of_heq hg
-  cases eq_of_heq hp
-  rfl
-
-private theorem curvature_sq_eq_of_metric_heq
-    {P Q : OrientedThreeStage.{u}} (hP : P = Q) (g : P.Metric) (h : Q.Metric)
+theorem curvature_normSq_eq_of_metric_heq
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (hP : P = Q) (g : P.Metric) (h : Q.Metric)
     (hg : HEq g h) {x : P.Carrier} {x' : Q.Carrier} (hx : HEq x x') :
     normSq0S g x 4 (metricRm04At g x) =
       normSq0S h x' 4 (metricRm04At h x') := by
@@ -53,20 +39,11 @@ private theorem curvature_sq_eq_of_metric_heq
   cases eq_of_heq hx
   rfl
 
-private theorem trace_point_heq_of_index_eq
-    {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
-    {p : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle p)
-    {j k : Fin (H.eventCount + 1)} (hjk : j = k)
-    (hjf : first ≤ j) (hjl : j ≤ last) (hkf : first ≤ k) (hkl : k ≤ last) :
-    HEq (A.point j hjf hjl) (A.point k hkf hkl) := by
-  cases hjk
-  exact HEq.rfl
-
-private def lift_restricted_time (H : ObservedHistory.{u})
+private def lift_restricted_time (H : EventData.ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon) (t : Icc (0 : ℝ) (H.restrict a).horizon) :
     Icc (0 : ℝ) H.horizon := ⟨t.1, t.2.1, t.2.2.trans a.2.2⟩
 
-private def restrict_trace (H : ObservedHistory.{u}) (a : Icc (0 : ℝ) H.horizon)
+private def restrict_trace (H : EventData.ObservedHistory.{u}) (a : Icc (0 : ℝ) H.horizon)
     (s t : Icc (0 : ℝ) (H.restrict a).horizon) (hst : s ≤ t)
     {x : ((H.restrict a).stageAt t).Carrier}
     {x' : (H.stageAt (lift_restricted_time H a t)).Carrier} (hx : HEq x x')
@@ -94,7 +71,7 @@ private def restrict_trace (H : ObservedHistory.{u}) (a : Icc (0 : ℝ) H.horizo
     point := fun j hf hl => A.point (cast j) (hfirst j hf) (hlast j hl)
     endpoint_eq := ?_
     crossing := ?_ }
-  · exact eq_of_heq ((trace_point_heq_of_index_eq A ht
+  · exact eq_of_heq ((BackwardPointTrace.point_heq A ht
       (hfirst _ ((H.restrict a).activeStage_mono hst)) (hlast _ le_rfl)
       (H.activeStage_mono (by exact hst)) le_rfl).trans
       ((heq_of_eq A.endpoint_eq).trans hx.symm))
@@ -102,7 +79,7 @@ private def restrict_trace (H : ObservedHistory.{u}) (a : Icc (0 : ℝ) H.horizo
     exact A.crossing (Fin.castLE (Nat.le_of_lt_succ (H.activeStage a).isLt) i)
       (hfirst i.castSucc hf) (hlast i.succ hl)
 
-private theorem restrict_trace_controlled (H : ObservedHistory.{u})
+private theorem restrict_trace_controlled (H : EventData.ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon) (s t : Icc (0 : ℝ) (H.restrict a).horizon) (hst : s ≤ t)
     {x : ((H.restrict a).stageAt t).Carrier}
     {x' : (H.stageAt (lift_restricted_time H a t)).Carrier} (hx : HEq x x')
@@ -122,11 +99,11 @@ private theorem restrict_trace_controlled (H : ObservedHistory.{u})
           ((H.restrict a).activeStage_mono hsv) ((H.restrict a).activeStage_mono hvt))
         (A.point (H.activeStage (lift_restricted_time H a v))
           (H.activeStage_mono (by exact hsv)) (H.activeStage_mono (by exact hvt))) :=
-      trace_point_heq_of_index_eq A (H.restrict_activeStage a v)
+      BackwardPointTrace.point_heq A (H.restrict_activeStage a v)
         (by rw [H.restrict_activeStage a v]; exact H.activeStage_mono (by exact hsv))
         (by rw [H.restrict_activeStage a v]; exact H.activeStage_mono (by exact hvt))
         (H.activeStage_mono (by exact hsv)) (H.activeStage_mono (by exact hvt))
-    have hm := curvature_sq_eq_of_metric_heq (H.restrict_stageAt a v)
+    have hm := curvature_normSq_eq_of_metric_heq (H.restrict_stageAt a v)
       ((H.restrict a).stageMetric ((H.restrict a).activeStage v) v)
       (H.stageMetric (H.activeStage (lift_restricted_time H a v)) v)
       (H.restrict_sliceMetric a v) hp
@@ -151,7 +128,7 @@ private theorem restrict_trace_controlled (H : ObservedHistory.{u})
       exact hl
     exact hA.2 (Fin.castLE (Nat.le_of_lt_succ (H.activeStage a).isLt) i) hf' hl'
 
-private theorem restricted_controlled_ball (H : ObservedHistory.{u})
+private theorem restricted_controlled_ball (H : EventData.ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon) (t : Icc (0 : ℝ) (H.restrict a).horizon)
     (p : ((H.restrict a).stageAt t).Carrier)
     (p' : (H.stageAt (lift_restricted_time H a t)).Carrier) (hp : HEq p p')
@@ -167,9 +144,7 @@ private theorem restricted_controlled_ball (H : ObservedHistory.{u})
   have hxx' : HEq x x' := (cast_point_heq (H.restrict_stageAt a t) x).symm
   have hx' : x' ∈ riemannianBallOf
       (H.stageMetric (H.activeStage (lift_restricted_time H a t)) t) p' r :=
-    (ball_mem_iff_of_metric_heq (H.restrict_stageAt a t)
-      ((H.restrict a).stageMetric ((H.restrict a).activeStage t) t)
-      (H.stageMetric (H.activeStage (lift_restricted_time H a t)) t)
+    (metricBall_heq (H.restrict_stageAt a t)
       (H.restrict_sliceMetric a t) hp hxx' r).mp hx
   obtain ⟨A, hA⟩ := htraces x' hx'
   exact ⟨restrict_trace H a s' t hs't hxx' A,
@@ -177,9 +152,6 @@ private theorem restricted_controlled_ball (H : ObservedHistory.{u})
 
 namespace RetainedCoreHistory
 
-/-- Noncollapse on an actual prefix controls all the same earlier balls in an
-extension. Restriction retains both active-stage and crossed-terminal curvature
-control, including observations at surgery times. -/
 theorem noncollapsedBefore_of_isPrefixOf
     {H J : RetainedCoreHistory.{u}} (hp : H.toHistory.IsPrefixOf J.toHistory)
     {κ ρ t₀ : ℝ} (ht : t₀ ≤ H.horizon) (hnc : H.NoncollapsedBefore κ ρ t₀) :
@@ -198,10 +170,8 @@ theorem noncollapsedBefore_of_isPrefixOf
   have hballR : R.toHistory.isParabolicallyRmControlledBall tR pR r :=
     restricted_controlled_ball J.toHistory a tR pR p hpR hball
   have hv := hncR tR pR r htt hr hballR
-  exact hv.trans_eq (ball_volume_eq_of_metric_heq hstage
-    (R.toHistory.stageMetric (R.toHistory.activeStage tR) tR)
-    (J.toHistory.stageMetric (J.toHistory.activeStage t) t)
+  exact hv.trans_eq (ballVolume_heq hstage
     (J.toHistory.restrict_sliceMetric a tR) hpR r)
 
 end RetainedCoreHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

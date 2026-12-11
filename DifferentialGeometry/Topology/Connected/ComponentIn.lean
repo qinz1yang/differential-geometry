@@ -1,8 +1,16 @@
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 open Set
+
+universe u
 
 section
 
@@ -123,7 +131,7 @@ theorem IsPreconnected.subset_connectedComponentIn_pair_of_mem_closure
     ⟨v, hcover.subset ⟨hvN, connectedComponentIn_subset U q hvq⟩, hvq⟩ hne
 
 theorem IsClosed.connectedComponentIn {X : Type*} [TopologicalSpace X]
-    {U : Set X} (hU : IsClosed U) (x : X) : IsClosed (connectedComponentIn U x) := by
+    {U : Set X} (hU : IsClosed U) (x : X) : IsClosed (_root_.connectedComponentIn U x) := by
   by_cases hx : x ∈ U
   · apply isClosed_of_closure_subset
     exact isPreconnected_connectedComponentIn.closure.subset_connectedComponentIn
@@ -151,3 +159,81 @@ theorem ContinuousOn.mem_closure_connectedComponentIn_inter
     exact ⟨le_rfl, hab.le⟩
   exact ((hγ a ⟨le_rfl, hab.le⟩).mono Ioo_subset_Icc_self).mem_closure ha
     (fun t ht => ⟨hsub (mem_image_of_mem γ ⟨ht.1, ht.2.le⟩), hW ht⟩)
+
+namespace DifferentialGeometry.Topology
+
+variable {X : Type*} [TopologicalSpace X]
+
+theorem eq_connectedComponentIn_of_closed_split {H Q F : Set X} (hHc : IsClosed H)
+    (hQc : IsClosed Q) (hHQ : Disjoint H Q) (hH : IsPreconnected H) (hHF : H ⊆ F)
+    (hF : F ⊆ H ∪ Q) {p : X} (hp : p ∈ H) : H = connectedComponentIn F p := by
+  refine Subset.antisymm (hH.subset_connectedComponentIn hp hHF) ?_
+  have hpc : IsPreconnected (connectedComponentIn F p) := isPreconnected_connectedComponentIn
+  have hpF : p ∈ connectedComponentIn F p := mem_connectedComponentIn (hHF hp)
+  have hsub : connectedComponentIn F p ⊆ F := connectedComponentIn_subset F p
+  rcases isPreconnected_iff_subset_of_disjoint_closed.mp hpc H Q hHc hQc (hsub.trans hF)
+    (by rw [hHQ.inter_eq, inter_empty]) with h | h
+  · exact h
+  · exact absurd (h hpF) (Set.disjoint_left.mp hHQ hp)
+
+theorem connectedComponentIn_eq_of_closed_pair {Y : Type*} [TopologicalSpace Y]
+    {A U V : Set Y} (hA : A = U ∪ V) (hUc : IsClosed U) (hVc : IsClosed V) (hd : Disjoint U V)
+    (hU : IsConnected U) {x : Y} (hx : x ∈ U) : connectedComponentIn A x = U := by
+  refine Subset.antisymm ?_
+    (hU.isPreconnected.subset_connectedComponentIn hx (hA ▸ subset_union_left))
+  have hxA : x ∈ A := hA ▸ Or.inl hx
+  have hC := isPreconnected_connectedComponentIn (F := A) (x := x)
+  have hsub : connectedComponentIn A x ⊆ U ∪ V := hA ▸ connectedComponentIn_subset A x
+  have hdisj : connectedComponentIn A x ∩ (U ∩ V) = ∅ := by
+    rw [Set.disjoint_iff_inter_eq_empty.mp hd]
+    simp
+  rcases (isPreconnected_iff_subset_of_disjoint_closed.mp hC) U V hUc hVc hsub hdisj with h | h
+  · exact h
+  · exact absurd (h (mem_connectedComponentIn hxA)) (Set.disjoint_left.mp hd hx)
+
+theorem isPreconnected_of_homeomorph {Y : Type*} [TopologicalSpace Y] [PreconnectedSpace Y]
+    {s : Set X} (e : s ≃ₜ Y) : IsPreconnected s := by
+  have h := isPreconnected_range (f := fun y : Y => ((e.symm y : s) : X))
+    (continuous_subtype_val.comp e.symm.continuous)
+  have hr : range (fun y : Y => ((e.symm y : s) : X)) = s := by
+    ext x
+    refine ⟨fun ⟨y, hy⟩ => hy ▸ (e.symm y).2, fun hx => ⟨e ⟨x, hx⟩, ?_⟩⟩
+    simp
+  rwa [hr] at h
+
+theorem disjoint_pathComponentIn {M : Type u} [TopologicalSpace M] {O : Set M} {x y : M}
+    (h : y ∉ pathComponentIn O x) : Disjoint (pathComponentIn O y) (pathComponentIn O x) := by
+  rw [Set.disjoint_left]
+  intro z hzy hzx
+  have hy : y ∈ O := pathComponentIn_nonempty_iff.mp ⟨z, hzy⟩
+  apply h
+  rw [← pathComponentIn_congr hzx, pathComponentIn_congr hzy]
+  exact mem_pathComponentIn_self hy
+
+theorem isOpen_diff_pathComponentIn {M : Type u} [TopologicalSpace M] [LocallyPathConnectedSpace M]
+    {O : Set M} (hO : IsOpen O) (x : M) : IsOpen (O \ pathComponentIn O x) := by
+  refine isOpen_iff_forall_mem_open.mpr fun y hy => ?_
+  refine ⟨pathComponentIn O y, fun z hz => ⟨pathComponentIn_subset hz, fun hzx => ?_⟩,
+    hO.pathComponentIn y, mem_pathComponentIn_self hy.1⟩
+  exact (disjoint_pathComponentIn hy.2).le_bot ⟨hz, hzx⟩
+
+theorem isClopen_preimage_pathComponentIn {M : Type u} [TopologicalSpace M]
+    [LocallyPathConnectedSpace M] {O : Set M} (hO : IsOpen O) (x : M) :
+    IsClopen (Subtype.val ⁻¹' pathComponentIn O x : Set O) := by
+  by_cases hx : x ∈ O
+  · let _ : LocallyPathConnectedSpace O := hO.locallyPathConnectedSpace
+    let xO : O := ⟨x, hx⟩
+    have hpre : (Subtype.val ⁻¹' pathComponentIn O x : Set O) = pathComponent xO := by
+      ext y
+      change JoinedIn O x (y : M) ↔ Joined xO y
+      exact joinedIn_iff_joined hx y.2
+    rw [hpre]
+    exact IsClopen.pathComponent xO
+  · have hpre : (Subtype.val ⁻¹' pathComponentIn O x : Set O) = ∅ := by
+      ext y
+      change JoinedIn O x (y : M) ↔ False
+      exact ⟨fun hy => hx hy.source_mem, False.elim⟩
+    rw [hpre]
+    exact isClopen_empty
+
+end DifferentialGeometry.Topology

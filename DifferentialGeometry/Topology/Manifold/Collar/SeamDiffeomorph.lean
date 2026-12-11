@@ -1,15 +1,19 @@
-import DifferentialGeometry.Topology.Manifold.Collar.AttachmentSeam
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Preimage
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Collar.AttachmentSeam
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Preimage
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+
+@[expose] public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.Collar
-
-local instance : Fact ((-1 : ℝ) < 1) := ⟨by norm_num⟩
 
 private def seamParameterDiffeomorph
     {E H B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

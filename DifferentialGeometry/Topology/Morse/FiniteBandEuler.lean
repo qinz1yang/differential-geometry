@@ -1,7 +1,44 @@
-import DifferentialGeometry.Topology.Morse.InteriorCellAttachment
-import DifferentialGeometry.Topology.Morse.InteriorSublevelDeformation
-import DifferentialGeometry.Topology.Cell.AttachmentEuler
-import Mathlib.Data.Finset.Max
+module
+
+public import Mathlib.Data.Finset.Max
+public import DifferentialGeometry.Topology.Attachment.AttachmentEuler
+public import DifferentialGeometry.Topology.Morse.InteriorCellAttachment
+public import DifferentialGeometry.Topology.Morse.InteriorSublevelDeformation
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.LinearAlgebra.QuadraticForm.Signature
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -142,14 +179,14 @@ private theorem finiteBandEulerAux (K : Type) [Field K]
   obtain ⟨hfinlo, heulerlo⟩ := ih (s.erase p) (Finset.erase_ssubset hp) haε.le hclo hulo hslo
     ha hreglo (fun x hx => hnd x (Finset.mem_of_mem_erase hx))
     (hinj.mono (Finset.coe_subset.mpr (Finset.erase_subset _ _))) hfin
-  have hfinadj := DifferentialGeometry.Cell.finiteHomologyType_cellAdjunction d φ K hfinlo
+  have hfinadj := DifferentialGeometry.Topology.Attachment.finiteHomologyType_cellAdjunction d φ K hfinlo
   have hfinmid := (DifferentialGeometry.Homology.finiteHomologyType_iff_of_homotopyEquiv K
     (X := TopCat.of (SublevelSpace f (f p + ε)))
     (Y := TopCat.of (CellAdjunctionSpace d φ)) hφ.toHomotopyEquiv).mpr hfinadj
   have heulermid : DifferentialGeometry.Homology.eulerChar K (TopCat.of (SublevelSpace f (f p + ε))) =
       DifferentialGeometry.Homology.eulerChar K (TopCat.of (SublevelSpace f (f p - ε))) + (-1 : ℤ)^d :=
     (DifferentialGeometry.Homology.eulerChar_eq_of_homotopyEquiv K hφ.toHomotopyEquiv).trans
-      (DifferentialGeometry.Cell.eulerChar_cellAdjunction d φ K hfinlo)
+      (DifferentialGeometry.Topology.Attachment.eulerChar_cellAdjunction d φ K hfinlo)
   have hcup : IsCompact (f ⁻¹' Icc (f p + ε) b) :=
     hcompact.of_isClosed_subset (isClosed_Icc.preimage hf.continuous)
       (fun _ hx => ⟨by linarith [hx.1], hx.2⟩)

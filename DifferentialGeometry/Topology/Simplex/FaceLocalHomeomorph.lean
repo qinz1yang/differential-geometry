@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.Face
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+public import DifferentialGeometry.Topology.Simplex.Face
+
+@[expose] public section
 
 noncomputable section
 
@@ -34,7 +37,7 @@ theorem faceToBoundary_injective (i : Fin (n + 2)) :
   exact (map_succAbove_apply_image i p j).symm.trans
     (hj.trans (map_succAbove_apply_image i q j))
 
-private def faceInterior (i : Fin (n + 2)) : Set (boundary (Fin (n + 2))) :=
+def faceInterior (i : Fin (n + 2)) : Set (boundary (Fin (n + 2))) :=
   {p | ∀ j : Fin (n + 1), 0 < p.val.val (i.succAbove j)}
 
 private theorem faceInterior_pivot_eq_zero (i : Fin (n + 2))
@@ -45,7 +48,7 @@ private theorem faceInterior_pivot_eq_zero (i : Fin (n + 2))
   · obtain ⟨k, rfl⟩ := Fin.exists_succAbove_eq hji
     exact False.elim ((ne_of_gt (hp k)) hj)
 
-private def faceFromBoundary (i : Fin (n + 2))
+def faceFromBoundary (i : Fin (n + 2))
     (p : boundary (Fin (n + 2))) : coordinateSet ℝ (Fin (n + 1)) :=
   if hp : p.val.val i = 0 then faceDelete i ⟨p.val, hp⟩ else coordinateBarycenter
 
@@ -54,7 +57,7 @@ private theorem faceFromBoundary_apply (i : Fin (n + 2))
     faceFromBoundary i p = faceDelete i ⟨p.val, hp⟩ := by
   simp [faceFromBoundary, hp]
 
-private theorem faceFromBoundary_faceToBoundary (i : Fin (n + 2))
+theorem faceFromBoundary_faceToBoundary (i : Fin (n + 2))
     (p : coordinateSet ℝ (Fin (n + 1))) :
     faceFromBoundary i (faceToBoundary i p) = p := by
   rw [faceFromBoundary_apply i (map_succAbove_apply_pivot i p)]
@@ -118,7 +121,6 @@ theorem faceOpenPartialHomeomorph_source (i : Fin (n + 2)) :
 theorem faceOpenPartialHomeomorph_target (i : Fin (n + 2)) :
     (faceOpenPartialHomeomorph i).target =
       {p | ∀ j : Fin (n + 1), 0 < p.val.val (i.succAbove j)} := rfl
-
 
 def liftedFaceToBoundary (i : Fin (n + 2)) :
     C(ULift.{u} (coordinateSet ℝ (Fin (n + 1))), ULift.{u} (boundary (Fin (n + 2)))) :=

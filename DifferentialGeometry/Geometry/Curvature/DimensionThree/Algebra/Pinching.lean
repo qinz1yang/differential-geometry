@@ -1,27 +1,27 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
 variable {R : Type*}
 
-
 def ricciEigenScalar3 [CommRing R] (l1 l2 l3 : R) : R :=
   l1 + l2 + l3
 
-
 def ricciEigenNormSq3 [CommRing R] (l1 l2 l3 : R) : R :=
   l1 ^ 2 + l2 ^ 2 + l3 ^ 2
-
 
 theorem ricciEigenNormSq3_nonneg
     [Field R] [LinearOrder R] [IsStrictOrderedRing R] (l1 l2 l3 : R) :
     0 <= ricciEigenNormSq3 l1 l2 l3 := by
   unfold ricciEigenNormSq3
   positivity
-
 
 theorem ricciEigenNormSq3_le_scalar_sq_of_nonnegative
     [Field R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -30,10 +30,8 @@ theorem ricciEigenNormSq3_le_scalar_sq_of_nonnegative
   unfold ricciEigenNormSq3 ricciEigenScalar3
   nlinarith
 
-
 def ricciEigenTraceCube3 [CommRing R] (l1 l2 l3 : R) : R :=
   l1 ^ 3 + l2 ^ 3 + l3 ^ 3
-
 
 noncomputable def curvatureReactionPolynomial3 (lambda mu nu : Real) : Real :=
   ricciEigenNormSq3 ((mu + nu) / 2) ((lambda + nu) / 2) ((lambda + mu) / 2) ^ 2 -
@@ -42,12 +40,10 @@ noncomputable def curvatureReactionPolynomial3 (lambda mu nu : Real) : Real :=
         mu * ((mu + nu) / 2) * ((lambda + mu) / 2) +
         nu * ((mu + nu) / 2) * ((lambda + nu) / 2))
 
-
 noncomputable def curvatureReactionSumSquares3 (lambda mu nu : Real) : Real :=
   (lambda ^ 2 * (mu - nu) ^ 2 +
     mu ^ 2 * (lambda - nu) ^ 2 +
     nu ^ 2 * (lambda - mu) ^ 2) / 8
-
 
 theorem curvatureReactionPolynomial3_eq_sum_squares
     (lambda mu nu : Real) :
@@ -57,13 +53,11 @@ theorem curvatureReactionPolynomial3_eq_sum_squares
     ricciEigenNormSq3 ricciEigenScalar3
   ring
 
-
 theorem curvatureReactionSumSquares3_nonneg
     (lambda mu nu : Real) :
     0 ≤ curvatureReactionSumSquares3 lambda mu nu := by
   unfold curvatureReactionSumSquares3
   positivity
-
 
 theorem four_mul_curvatureReactionSumSquares3
     (lambda mu nu : Real) :
@@ -75,13 +69,11 @@ theorem four_mul_curvatureReactionSumSquares3
   unfold curvatureReactionSumSquares3
   ring
 
-
 theorem curvatureReactionPolynomial3_nonneg
     (lambda mu nu : Real) :
     0 ≤ curvatureReactionPolynomial3 lambda mu nu := by
   rw [curvatureReactionPolynomial3_eq_sum_squares]
   exact curvatureReactionSumSquares3_nonneg lambda mu nu
-
 
 theorem curvatureReactionSumSquares3_eq_zero_iff
     (lambda mu nu : Real) (hlambda : 0 < lambda) (hnu : 0 < nu) :
@@ -111,7 +103,6 @@ theorem curvatureReactionSumSquares3_eq_zero_iff
     subst nu
     simp [curvatureReactionSumSquares3]
 
-
 theorem curvatureReactionPolynomial3_eq_zero_iff
     (lambda mu nu : Real) (hlambda : 0 < lambda) (hnu : 0 < nu) :
     curvatureReactionPolynomial3 lambda mu nu = 0 ↔
@@ -119,42 +110,35 @@ theorem curvatureReactionPolynomial3_eq_zero_iff
   rw [curvatureReactionPolynomial3_eq_sum_squares]
   exact curvatureReactionSumSquares3_eq_zero_iff lambda mu nu hlambda hnu
 
-
-def hamiltonCubicQ3 [CommRing R] (l1 l2 l3 : R) : R :=
+def hamiltonCubicQ [CommRing R] (l1 l2 l3 : R) : R :=
   2 * ricciEigenNormSq3 l1 l2 l3 ^ 2 +
     ricciEigenScalar3 l1 l2 l3 ^ 4 -
     5 * ricciEigenScalar3 l1 l2 l3 ^ 2 * ricciEigenNormSq3 l1 l2 l3 +
     4 * ricciEigenScalar3 l1 l2 l3 * ricciEigenTraceCube3 l1 l2 l3
-
 
 def hamiltonCubicQFactorized3 [CommRing R] (l1 l2 l3 : R) : R :=
   (l1 - l2) ^ 2 * (ricciEigenScalar3 l1 l2 l3 - 2 * l3) ^ 2 +
     (l1 - l3) ^ 2 * (ricciEigenScalar3 l1 l2 l3 - 2 * l2) ^ 2 +
     (l2 - l3) ^ 2 * (ricciEigenScalar3 l1 l2 l3 - 2 * l1) ^ 2
 
-
-theorem hamiltonCubicQ3_factorized [CommRing R] (l1 l2 l3 : R) :
-    hamiltonCubicQ3 l1 l2 l3 = hamiltonCubicQFactorized3 l1 l2 l3 := by
-  unfold hamiltonCubicQ3 hamiltonCubicQFactorized3 ricciEigenScalar3 ricciEigenNormSq3
+theorem hamiltonCubicQ_factorized [CommRing R] (l1 l2 l3 : R) :
+    hamiltonCubicQ l1 l2 l3 = hamiltonCubicQFactorized3 l1 l2 l3 := by
+  unfold hamiltonCubicQ hamiltonCubicQFactorized3 ricciEigenScalar3 ricciEigenNormSq3
     ricciEigenTraceCube3
   ring
 
-
-theorem hamiltonCubicQ3_nonneg
+theorem hamiltonCubicQ_nonneg
     [Field R] [LinearOrder R] [IsStrictOrderedRing R] (l1 l2 l3 : R) :
-    0 <= hamiltonCubicQ3 l1 l2 l3 := by
-  rw [hamiltonCubicQ3_factorized]
+    0 <= hamiltonCubicQ l1 l2 l3 := by
+  rw [hamiltonCubicQ_factorized]
   unfold hamiltonCubicQFactorized3
   positivity
-
 
 def ricciEigenPairwiseGapSq3 [CommRing R] (l1 l2 l3 : R) : R :=
   (l1 - l2) ^ 2 + (l1 - l3) ^ 2 + (l2 - l3) ^ 2
 
-
 def tracefreeRicciEigenNormSq3 [Field R] (l1 l2 l3 : R) : R :=
   ricciEigenPairwiseGapSq3 l1 l2 l3 / 3
-
 
 theorem tracefreeRicciEigenNormSq3_nonneg
     [Field R] [LinearOrder R] [IsStrictOrderedRing R] (l1 l2 l3 : R) :
@@ -195,14 +179,13 @@ def hamiltonCubicQOrderedGaps3 [CommRing R] (a b z : R) : R :=
     (a + b) ^ 2 * (z + a) ^ 2 +
     b ^ 2 * (z - a) ^ 2
 
-
 def orderedEigenPairwiseGapSq3 [CommRing R] (a b : R) : R :=
   a ^ 2 + (a + b) ^ 2 + b ^ 2
 
-theorem hamiltonCubicQ3_ordered_gaps [CommRing R] (a b z : R) :
-    hamiltonCubicQ3 (z + b + a) (z + b) z =
+theorem hamiltonCubicQ_ordered_gaps [CommRing R] (a b z : R) :
+    hamiltonCubicQ (z + b + a) (z + b) z =
       hamiltonCubicQOrderedGaps3 a b z := by
-  rw [hamiltonCubicQ3_factorized]
+  rw [hamiltonCubicQ_factorized]
   unfold hamiltonCubicQFactorized3 hamiltonCubicQOrderedGaps3 ricciEigenScalar3
   ring
 
@@ -262,7 +245,7 @@ theorem hamiltonCubicQOrderedGaps3_lower_bound
   rw [hthree] at hscaled
   exact le_trans hscaled hgap_ge
 
-theorem hamiltonCubicQ3_lower_bound_ordered_eigenvalues
+theorem hamiltonCubicQ_lower_bound_ordered_eigenvalues
     [Field R] [LinearOrder R] [IsStrictOrderedRing R]
     (l1 l2 l3 delta : R)
     (h12 : l2 <= l1) (h23 : l3 <= l2)
@@ -272,7 +255,7 @@ theorem hamiltonCubicQ3_lower_bound_ordered_eigenvalues
     (hnorm : ricciEigenNormSq3 l1 l2 l3 <= ricciEigenScalar3 l1 l2 l3 ^ 2) :
     2 * delta ^ 2 * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 <=
-      hamiltonCubicQ3 l1 l2 l3 := by
+      hamiltonCubicQ l1 l2 l3 := by
   let a := l1 - l2
   let b := l2 - l3
   let z := l3
@@ -294,9 +277,9 @@ theorem hamiltonCubicQ3_lower_bound_ordered_eigenvalues
     hamiltonCubicQOrderedGaps3_lower_bound a b z delta
       (ricciEigenScalar3 l1 l2 l3) (ricciEigenNormSq3 l1 l2 l3)
       ha hb hz hdelta hscalar hpinch hnorm
-  have hQ_gap : hamiltonCubicQ3 l1 l2 l3 = hamiltonCubicQOrderedGaps3 a b z := by
+  have hQ_gap : hamiltonCubicQ l1 l2 l3 = hamiltonCubicQOrderedGaps3 a b z := by
     dsimp [a, b, z]
-    unfold hamiltonCubicQ3 hamiltonCubicQOrderedGaps3 ricciEigenScalar3 ricciEigenNormSq3
+    unfold hamiltonCubicQ hamiltonCubicQOrderedGaps3 ricciEigenScalar3 ricciEigenNormSq3
       ricciEigenTraceCube3
     ring
   have htf_gap :
@@ -307,7 +290,7 @@ theorem hamiltonCubicQ3_lower_bound_ordered_eigenvalues
   rw [htf_gap, hQ_gap]
   exact hgap_lower
 
-theorem hamiltonCubicQ3_lower_bound_ordered_nonnegative_eigenvalues
+theorem hamiltonCubicQ_lower_bound_ordered_nonnegative_eigenvalues
     [Field R] [LinearOrder R] [IsStrictOrderedRing R]
     (l1 l2 l3 delta : R)
     (h12 : l2 <= l1) (h23 : l3 <= l2)
@@ -316,15 +299,15 @@ theorem hamiltonCubicQ3_lower_bound_ordered_nonnegative_eigenvalues
     (hpinch : delta * ricciEigenScalar3 l1 l2 l3 <= l3) :
     2 * delta ^ 2 * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 <=
-      hamiltonCubicQ3 l1 l2 l3 := by
-  exact hamiltonCubicQ3_lower_bound_ordered_eigenvalues l1 l2 l3 delta h12 h23 hdelta
+      hamiltonCubicQ l1 l2 l3 := by
+  exact hamiltonCubicQ_lower_bound_ordered_eigenvalues l1 l2 l3 delta h12 h23 hdelta
     (by
       unfold ricciEigenScalar3
       nlinarith)
     hpinch
     (ricciEigenNormSq3_le_scalar_sq_of_nonnegative l1 l2 l3 h1 h2 h3)
 
-theorem hamQ3_sub_nonneg
+theorem hamiltonCubicQ_sub_nonneg
     (l1 l2 l3 delta epsilon : Real)
     (h12 : l2 <= l1) (h23 : l3 <= l2)
     (hdelta : 0 <= delta)
@@ -332,14 +315,14 @@ theorem hamQ3_sub_nonneg
     (hscalar : 0 <= ricciEigenScalar3 l1 l2 l3)
     (hpinch : delta * ricciEigenScalar3 l1 l2 l3 <= l3)
     (hnorm : ricciEigenNormSq3 l1 l2 l3 <= ricciEigenScalar3 l1 l2 l3 ^ 2) :
-    0 <= hamiltonCubicQ3 l1 l2 l3 -
+    0 <= hamiltonCubicQ l1 l2 l3 -
       epsilon * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 := by
   have hq :
       2 * delta ^ 2 * ricciEigenNormSq3 l1 l2 l3 *
           tracefreeRicciEigenNormSq3 l1 l2 l3 <=
-        hamiltonCubicQ3 l1 l2 l3 :=
-    hamiltonCubicQ3_lower_bound_ordered_eigenvalues
+        hamiltonCubicQ l1 l2 l3 :=
+    hamiltonCubicQ_lower_bound_ordered_eigenvalues
       l1 l2 l3 delta h12 h23 hdelta hscalar hpinch hnorm
   have hprod :
       0 <= ricciEigenNormSq3 l1 l2 l3 *
@@ -372,8 +355,8 @@ theorem hamQ3_sub_nonneg
   nlinarith
 
 structure PinchEigen3 (l1 l2 l3 delta : Real) : Prop where
-  ord12 : l2 <= l1
-  ord23 : l3 <= l2
+  l2_le_l1 : l2 <= l1
+  l3_le_l2 : l3 <= l2
   nonneg1 : 0 <= l1
   nonneg2 : 0 <= l2
   nonneg3 : 0 <= l3
@@ -394,24 +377,22 @@ theorem norm_le_scalar_sq {l1 l2 l3 delta : Real}
   ricciEigenNormSq3_le_scalar_sq_of_nonnegative
     l1 l2 l3 h.nonneg1 h.nonneg2 h.nonneg3
 
-
 theorem q_lower {l1 l2 l3 delta : Real}
     (h : PinchEigen3 l1 l2 l3 delta) :
     2 * delta ^ 2 * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 <=
-      hamiltonCubicQ3 l1 l2 l3 :=
-  hamiltonCubicQ3_lower_bound_ordered_nonnegative_eigenvalues
-    l1 l2 l3 delta h.ord12 h.ord23 h.nonneg1 h.nonneg2 h.nonneg3
+      hamiltonCubicQ l1 l2 l3 :=
+  hamiltonCubicQ_lower_bound_ordered_nonnegative_eigenvalues
+    l1 l2 l3 delta h.l2_le_l1 h.l3_le_l2 h.nonneg1 h.nonneg2 h.nonneg3
     h.delta_nonneg h.lower
-
 
 theorem q_sub_nonneg {l1 l2 l3 delta epsilon : Real}
     (h : PinchEigen3 l1 l2 l3 delta)
     (hepsilon : epsilon <= 2 * delta ^ 2) :
-    0 <= hamiltonCubicQ3 l1 l2 l3 -
+    0 <= hamiltonCubicQ l1 l2 l3 -
       epsilon * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 :=
-  hamQ3_sub_nonneg l1 l2 l3 delta epsilon h.ord12 h.ord23
+  hamiltonCubicQ_sub_nonneg l1 l2 l3 delta epsilon h.l2_le_l1 h.l3_le_l2
     h.delta_nonneg hepsilon h.scalar_nonneg h.lower h.norm_le_scalar_sq
 
 end PinchEigen3
@@ -435,19 +416,19 @@ private theorem q_sub_nonneg_ordered_perm
     (ha : 0 <= a) (hb : 0 <= b) (hc : 0 <= c)
     (hlower : delta * ricciEigenScalar3 a b c <= c)
     (hperm :
-      hamiltonCubicQ3 l1 l2 l3 -
+      hamiltonCubicQ l1 l2 l3 -
           epsilon * ricciEigenNormSq3 l1 l2 l3 *
             tracefreeRicciEigenNormSq3 l1 l2 l3 =
-        hamiltonCubicQ3 a b c -
+        hamiltonCubicQ a b c -
           epsilon * ricciEigenNormSq3 a b c *
             tracefreeRicciEigenNormSq3 a b c) :
-    0 <= hamiltonCubicQ3 l1 l2 l3 -
+    0 <= hamiltonCubicQ l1 l2 l3 -
       epsilon * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 := by
   rw [hperm]
   exact PinchEigen3.q_sub_nonneg
-    ({ ord12 := hba
-       ord23 := hcb
+    ({ l2_le_l1 := hba
+       l3_le_l2 := hcb
        nonneg1 := ha
        nonneg2 := hb
        nonneg3 := hc
@@ -457,69 +438,68 @@ private theorem q_sub_nonneg_ordered_perm
 
 private theorem q_expr_perm_123_132
     (l1 l2 l3 epsilon : Real) :
-    hamiltonCubicQ3 l1 l2 l3 -
+    hamiltonCubicQ l1 l2 l3 -
         epsilon * ricciEigenNormSq3 l1 l2 l3 *
           tracefreeRicciEigenNormSq3 l1 l2 l3 =
-      hamiltonCubicQ3 l1 l3 l2 -
+      hamiltonCubicQ l1 l3 l2 -
         epsilon * ricciEigenNormSq3 l1 l3 l2 *
           tracefreeRicciEigenNormSq3 l1 l3 l2 := by
-  unfold hamiltonCubicQ3 ricciEigenNormSq3 tracefreeRicciEigenNormSq3
+  unfold hamiltonCubicQ ricciEigenNormSq3 tracefreeRicciEigenNormSq3
     ricciEigenPairwiseGapSq3 ricciEigenScalar3 ricciEigenTraceCube3
   ring
 
 private theorem q_expr_perm_123_312
     (l1 l2 l3 epsilon : Real) :
-    hamiltonCubicQ3 l1 l2 l3 -
+    hamiltonCubicQ l1 l2 l3 -
         epsilon * ricciEigenNormSq3 l1 l2 l3 *
           tracefreeRicciEigenNormSq3 l1 l2 l3 =
-      hamiltonCubicQ3 l3 l1 l2 -
+      hamiltonCubicQ l3 l1 l2 -
         epsilon * ricciEigenNormSq3 l3 l1 l2 *
           tracefreeRicciEigenNormSq3 l3 l1 l2 := by
-  unfold hamiltonCubicQ3 ricciEigenNormSq3 tracefreeRicciEigenNormSq3
+  unfold hamiltonCubicQ ricciEigenNormSq3 tracefreeRicciEigenNormSq3
     ricciEigenPairwiseGapSq3 ricciEigenScalar3 ricciEigenTraceCube3
   ring
 
 private theorem q_expr_perm_123_213
     (l1 l2 l3 epsilon : Real) :
-    hamiltonCubicQ3 l1 l2 l3 -
+    hamiltonCubicQ l1 l2 l3 -
         epsilon * ricciEigenNormSq3 l1 l2 l3 *
           tracefreeRicciEigenNormSq3 l1 l2 l3 =
-      hamiltonCubicQ3 l2 l1 l3 -
+      hamiltonCubicQ l2 l1 l3 -
         epsilon * ricciEigenNormSq3 l2 l1 l3 *
           tracefreeRicciEigenNormSq3 l2 l1 l3 := by
-  unfold hamiltonCubicQ3 ricciEigenNormSq3 tracefreeRicciEigenNormSq3
+  unfold hamiltonCubicQ ricciEigenNormSq3 tracefreeRicciEigenNormSq3
     ricciEigenPairwiseGapSq3 ricciEigenScalar3 ricciEigenTraceCube3
   ring
 
 private theorem q_expr_perm_123_231
     (l1 l2 l3 epsilon : Real) :
-    hamiltonCubicQ3 l1 l2 l3 -
+    hamiltonCubicQ l1 l2 l3 -
         epsilon * ricciEigenNormSq3 l1 l2 l3 *
           tracefreeRicciEigenNormSq3 l1 l2 l3 =
-      hamiltonCubicQ3 l2 l3 l1 -
+      hamiltonCubicQ l2 l3 l1 -
         epsilon * ricciEigenNormSq3 l2 l3 l1 *
           tracefreeRicciEigenNormSq3 l2 l3 l1 := by
-  unfold hamiltonCubicQ3 ricciEigenNormSq3 tracefreeRicciEigenNormSq3
+  unfold hamiltonCubicQ ricciEigenNormSq3 tracefreeRicciEigenNormSq3
     ricciEigenPairwiseGapSq3 ricciEigenScalar3 ricciEigenTraceCube3
   ring
 
 private theorem q_expr_perm_123_321
     (l1 l2 l3 epsilon : Real) :
-    hamiltonCubicQ3 l1 l2 l3 -
+    hamiltonCubicQ l1 l2 l3 -
         epsilon * ricciEigenNormSq3 l1 l2 l3 *
           tracefreeRicciEigenNormSq3 l1 l2 l3 =
-      hamiltonCubicQ3 l3 l2 l1 -
+      hamiltonCubicQ l3 l2 l1 -
         epsilon * ricciEigenNormSq3 l3 l2 l1 *
           tracefreeRicciEigenNormSq3 l3 l2 l1 := by
-  unfold hamiltonCubicQ3 ricciEigenNormSq3 tracefreeRicciEigenNormSq3
+  unfold hamiltonCubicQ ricciEigenNormSq3 tracefreeRicciEigenNormSq3
     ricciEigenPairwiseGapSq3 ricciEigenScalar3 ricciEigenTraceCube3
   ring
-
 
 theorem q_sub_nonneg {l1 l2 l3 delta epsilon : Real}
     (h : PinchEigen3Unordered l1 l2 l3 delta)
     (hepsilon : epsilon <= 2 * delta ^ 2) :
-    0 <= hamiltonCubicQ3 l1 l2 l3 -
+    0 <= hamiltonCubicQ l1 l2 l3 -
       epsilon * ricciEigenNormSq3 l1 l2 l3 *
         tracefreeRicciEigenNormSq3 l1 l2 l3 := by
   by_cases h12 : l2 <= l1
@@ -591,5 +571,90 @@ theorem q_sub_nonneg {l1 l2 l3 delta epsilon : Real}
           (q_expr_perm_123_321 l1 l2 l3 epsilon)
 
 end PinchEigen3Unordered
+
+theorem curvatureReactionSumSquares3_eq_zero_iff_of_const_or_two_zero
+    (lambda mu nu : ℝ) :
+    curvatureReactionSumSquares3 lambda mu nu = 0 ↔
+      (lambda = mu ∧ mu = nu) ∨
+        (lambda = 0 ∧ mu = 0) ∨ (lambda = 0 ∧ nu = 0) ∨ (mu = 0 ∧ nu = 0) := by
+  unfold curvatureReactionSumSquares3
+  constructor
+  · intro h
+    have hsum : lambda ^ 2 * (mu - nu) ^ 2 + mu ^ 2 * (lambda - nu) ^ 2 +
+        nu ^ 2 * (lambda - mu) ^ 2 = 0 := by linarith
+    have h12 : lambda * (mu - nu) = 0 := by
+      have hterm : lambda ^ 2 * (mu - nu) ^ 2 = 0 := by
+        nlinarith [sq_nonneg (mu * (lambda - nu)), sq_nonneg (nu * (lambda - mu))]
+      have hself : (lambda * (mu - nu)) * (lambda * (mu - nu)) = 0 := by nlinarith
+      exact mul_self_eq_zero.mp hself
+    have h23 : mu * (lambda - nu) = 0 := by
+      have hterm : mu ^ 2 * (lambda - nu) ^ 2 = 0 := by
+        nlinarith [sq_nonneg (lambda * (mu - nu)), sq_nonneg (nu * (lambda - mu))]
+      have hself : (mu * (lambda - nu)) * (mu * (lambda - nu)) = 0 := by nlinarith
+      exact mul_self_eq_zero.mp hself
+    have h31 : nu * (lambda - mu) = 0 := by
+      have hterm : nu ^ 2 * (lambda - mu) ^ 2 = 0 := by
+        nlinarith [sq_nonneg (lambda * (mu - nu)), sq_nonneg (mu * (lambda - nu))]
+      have hself : (nu * (lambda - mu)) * (nu * (lambda - mu)) = 0 := by nlinarith
+      exact mul_self_eq_zero.mp hself
+    have h1 : lambda = 0 ∨ mu = nu := by
+      rcases mul_eq_zero.mp h12 with h | h
+      · exact Or.inl h
+      · exact Or.inr (sub_eq_zero.mp h)
+    have h2 : mu = 0 ∨ lambda = nu := by
+      rcases mul_eq_zero.mp h23 with h | h
+      · exact Or.inl h
+      · exact Or.inr (sub_eq_zero.mp h)
+    have h3 : nu = 0 ∨ lambda = mu := by
+      rcases mul_eq_zero.mp h31 with h | h
+      · exact Or.inl h
+      · exact Or.inr (sub_eq_zero.mp h)
+    rcases h1 with hlam | hmunu
+    · rcases h3 with hnu | hlamu
+      · exact Or.inr (Or.inr (Or.inl ⟨hlam, hnu⟩))
+      · exact Or.inr (Or.inl ⟨hlam, by linarith⟩)
+    · rcases h2 with hmu | hlamnu
+      · rcases h3 with hnu | hlamu
+        · exact Or.inr (Or.inr (Or.inr ⟨hmu, hnu⟩))
+        · exact Or.inr (Or.inr (Or.inr ⟨hmu, by linarith⟩))
+      · exact Or.inl ⟨by linarith, hmunu⟩
+  · rintro (⟨hlm, hmn⟩ | ⟨hl, hm⟩ | ⟨hl, hn⟩ | ⟨hm, hn⟩)
+    · subst hlm
+      subst hmn
+      ring
+    · subst hl
+      subst hm
+      ring
+    · subst hl
+      subst hn
+      ring
+    · subst hm
+      subst hn
+      ring
+
+theorem curvatureReactionSumSquares3_one_zero_zero :
+    curvatureReactionSumSquares3 1 0 0 = 0 := by
+  norm_num [curvatureReactionSumSquares3]
+
+theorem curvatureReactionSumSquares3_one_one_zero :
+    curvatureReactionSumSquares3 1 1 0 = 1 / 4 := by
+  norm_num [curvatureReactionSumSquares3]
+
+theorem curvatureReactionSumSquares3_three_two_one :
+    curvatureReactionSumSquares3 3 2 1 = 13 / 4 := by
+  norm_num [curvatureReactionSumSquares3]
+
+theorem exists_nonnegative_curvatureEigenvalues_defect_zero_not_einstein :
+    ∃ lambda mu nu : ℝ, 0 ≤ lambda ∧ 0 ≤ mu ∧ 0 ≤ nu ∧
+      curvatureReactionSumSquares3 lambda mu nu = 0 ∧ ¬ (lambda = mu ∧ mu = nu) :=
+  ⟨1, 0, 0, by norm_num, by norm_num, by norm_num,
+    curvatureReactionSumSquares3_one_zero_zero, by norm_num⟩
+
+theorem exists_nonnegative_curvatureEigenvalues_defect_ne_zero :
+    ∃ lambda mu nu : ℝ, 0 ≤ lambda ∧ 0 ≤ mu ∧ 0 ≤ nu ∧
+      curvatureReactionSumSquares3 lambda mu nu ≠ 0 :=
+  ⟨1, 1, 0, by norm_num, by norm_num, by norm_num, by
+    rw [curvatureReactionSumSquares3_one_one_zero]
+    norm_num⟩
 
 end DifferentialGeometry.Geometry.Curvature

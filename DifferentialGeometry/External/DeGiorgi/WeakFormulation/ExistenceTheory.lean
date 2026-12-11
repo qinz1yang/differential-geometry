@@ -1,9 +1,13 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
 -- Modified 2026-08-20: made the weak-identity inner-product substitution explicit
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Analysis.Normed.Operator.Extend
+module
+
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.Normed.Operator.Extend
+
+@[expose] public section
 
 /-!
 # Weak Formulation: Existence Theory

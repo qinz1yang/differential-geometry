@@ -1,12 +1,38 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarComposition
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.MetricSpace.Pseudo.Pi
+
+public section
 
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -23,7 +49,7 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_affine_le_of_isCompact
     (hu : ∀ t ∈ Set.Icc a b, ∀ x,
       (fun i => TensorRSField.scalar0 (u0 i + t • u1 i).toSection x) ∈ K) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (t : ℝ) (ht : t ∈ Set.Icc a b),
-      ‖ccTensorToHs g 0 1
+      ‖Sobolev.TensorHilbert.CovariantJet.ccTensorToHs g 0 1
         (SmoothCcTensor.scalarCompOn (fun i => u0 i + t • u1 i) F hF
           (fun x => hKU (hu t ht x)))‖ ≤ C := by
   classical
@@ -38,7 +64,10 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_affine_le_of_isCompact
     have hB : 0 ≤ B := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
     obtain ⟨A, hA, hbound⟩ :=
       exists_norm_ccTensorToHs_scalarCompOn_sub_le_of_isCompact g F hF hU hK hKU
-    refine ⟨‖L P‖ + A * ((b - a) * N + Metric.diam K * B), by positivity, ?_⟩
+    refine ⟨‖L P‖ + A * ((b - a) * N + Metric.diam K * B),
+      add_nonneg (norm_nonneg _)
+        (mul_nonneg hA (add_nonneg (mul_nonneg (sub_nonneg.mpr hab) hN)
+          (mul_nonneg Metric.diam_nonneg hB))), ?_⟩
     intro t ht
     have hta : |t - a| ≤ b - a := by
       rw [abs_of_nonneg (sub_nonneg.mpr ht.1)]
@@ -55,8 +84,10 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_affine_le_of_isCompact
         dsimp [w]
         rw [sub_smul]
         abel
-      simp_rw [heq, map_smul, norm_smul, Real.norm_eq_abs]
-      rw [← Finset.mul_sum]
+      have hsum : (∑ i, ‖L (w t i - w a i)‖) = ∑ i, |t - a| * ‖L (u1 i)‖ :=
+        Finset.sum_congr rfl (fun i _ => by
+          rw [heq i, map_smul, norm_smul, Real.norm_eq_abs])
+      rw [hsum, ← Finset.mul_sum]
       exact mul_le_mul_of_nonneg_right hta hN
     let Q := SmoothCcTensor.scalarCompOn (w t) F hF (fun x => hKU (hu t ht x))
     change ‖L Q‖ ≤ _

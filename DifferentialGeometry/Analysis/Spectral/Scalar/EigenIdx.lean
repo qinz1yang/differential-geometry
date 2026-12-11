@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
+public import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -6,12 +11,11 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace Spectral
+namespace DifferentialGeometry.Analysis.Spectral.Scalar
 
-open DifferentialGeometry.Integral.Measure
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,24 +30,16 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 abbrev EigenIdx (g : SmoothRiemannianMetric I M) : Type _ :=
   Σ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
-    Fin (Module.finrank ℝ (resolventEigenspace (I := I) (M := M) g μ.val))
+    Fin (Module.finrank ℝ (Spectrum.resolventEigenspace (I := I) (M := M) g μ.val))
 
 noncomputable abbrev EigenIdx.lambda
     {g : SmoothRiemannianMetric I M}
     (i : EigenIdx (I := I) (M := M) g) : ℝ :=
-  laplacianEigenvalueOf i.fst.val
+  Spectrum.laplacianEigenvalueOf i.fst.val
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem EigenIdx.lambda_nonneg
-    {g : SmoothRiemannianMetric I M}
-    (i : EigenIdx (I := I) (M := M) g) :
-    0 ≤ EigenIdx.lambda (I := I) (M := M) i :=
-  laplacianEigenvalueOf_nonneg (I := I) (M := M) i.fst
 
-end Spectral
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Scalar
 
 end

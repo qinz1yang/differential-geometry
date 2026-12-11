@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BranchBoundarySweep
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismArc
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BranchBoundarySweep
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismHomotopy
+
+@[expose] public section
 
 open Set Topology
 
@@ -20,30 +25,9 @@ theorem isPLBall_one_image_chart_of_isPLOn
     (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
     (hec : ec ∈ (plGroupoid 3).maximalAtlas M) (hmap : MapsTo q J ec.source) :
     IsPLBall 1 ((ec ∘ q) '' J) := by
-  obtain ⟨θ, hθ⟩ := exists_isPLHomeomorphOn_Icc_of_isPLBall_one hJ
-  have hpa : IsPiecewiseAffineOn (ec ∘ q) J :=
-    (isPLOn_iff_isPiecewiseAffineOn_comp_chart ec hec hmap).mp hq
-  have hmapθ : MapsTo θ (Icc (0 : ℝ) 1) J := hθ.bijOn.mapsTo
-  have hcomp : IsPiecewiseAffineOn ((ec ∘ q) ∘ θ) (Icc (0 : ℝ) 1) := by
-    have h := hpa.comp hθ.isPiecewiseAffineOn
-    have hset : Icc (0 : ℝ) 1 ∩ θ ⁻¹' J = Icc (0 : ℝ) 1 := inter_eq_left.mpr hmapθ
-    rwa [hset] at h
-  have hinjc : InjOn ((ec ∘ q) ∘ θ) (Icc (0 : ℝ) 1) :=
-    (ec.injOn.comp hinj hmap).comp hθ.bijOn.injOn hmapθ
-  have himg : ((ec ∘ q) ∘ θ) '' Icc (0 : ℝ) 1 = (ec ∘ q) '' J := by
-    rw [image_comp, hθ.image_eq]
-  have h := isPLBall_image_Icc_of_isPiecewiseAffineOn (by norm_num : (0 : ℝ) < 1) hcomp hinjc
-  rwa [himg] at h
-
-theorem exists_isPLHomeomorphOn_Icc_image_chart_of_isPLOn
-    {q : EuclideanSpace ℝ (Fin 2) → M} {J : Set (EuclideanSpace ℝ (Fin 2))}
-    (hJ : IsPLBall 1 J) (hq : IsPLOn 2 3 q J) (hinj : InjOn q J)
-    (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
-    (hec : ec ∈ (plGroupoid 3).maximalAtlas M) (hmap : MapsTo q J ec.source) :
-    ∃ γ : ℝ → EuclideanSpace ℝ (Fin 3),
-      IsPLHomeomorphOn γ (Icc (0 : ℝ) 1) ((ec ∘ q) '' J) :=
-  exists_isPLHomeomorphOn_Icc_of_isPLBall_one
-    (isPLBall_one_image_chart_of_isPLOn hJ hq hinj ec hec hmap)
+  exact isPLBall_image_of_isPiecewiseAffineOn_injOn hJ
+    ((isPLOn_iff_isPiecewiseAffineOn_comp_chart ec hec hmap).mp hq)
+    (ec.injOn.comp hinj hmap)
 
 theorem exists_isPiecewiseAffineOn_prism_arc_landing
     {J : Set (EuclideanSpace ℝ (Fin 2))} {θ : ℝ → EuclideanSpace ℝ (Fin 2)}

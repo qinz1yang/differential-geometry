@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.Data.Set.Card
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.Perm.Cycle.Basic
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
+public import DifferentialGeometry.Topology.FundamentalGroup.Circle
+
+public section
 
 set_option autoImplicit false
 
@@ -14,8 +18,6 @@ open Set Metric
 
 namespace DifferentialGeometry.Topology.Covering
 
-/-- A connected finite covering of a punctured complex ball has a generator
-whose monodromy is a single cycle, with period equal to the fiber cardinality. -/
 theorem exists_cyclic_monodromy_puncturedBall
     {T : Type*} [TopologicalSpace T] [PathConnectedSpace T]
     {c : ℂ} {δ : ℝ}
@@ -92,10 +94,10 @@ theorem exists_cyclic_monodromy_puncturedBall
   let σ := hp.monodromyPerm y γ
   have horbit (v : p ⁻¹' {y}) : σ.SameCycle e₀ v := by
     obtain ⟨η, hη⟩ :=
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.action_eval_surjective
+      DifferentialGeometry.Topology.Covering.UniversalCover.action_eval_surjective
         hp y e₀ v
-    obtain ⟨k, hk⟩ := hγ η
-    change γ ^ k = η at hk
+    obtain ⟨k, hk⟩ := hγ (FundamentalGroup.fromPath η)
+    change γ ^ k = FundamentalGroup.fromPath η at hk
     refine ⟨k, ?_⟩
     change ((hp.monodromyPerm y γ) ^ k) e₀ = v
     rw [← map_zpow, hk]

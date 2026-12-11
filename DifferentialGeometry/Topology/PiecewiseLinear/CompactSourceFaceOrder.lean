@@ -1,0 +1,117 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactBoundaryIncidence
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSourceFacets
+
+public section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
+  {src srcBd : CompactLabelOf K K' → Set E3}
+
+
+
+private theorem cutStep_iff_source_subset_outerFace
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {m : CompactLabelOf K K'} (o : CompactOuterVertexIndex K K')
+    (hd : boundedDim m = 1) :
+    CompactCutStep m (.outerFace o) ↔ src m ⊆ src (.outerFace o) := by
+  cases m with
+  | faceArc a => exact (hcut.faceArc_subset_outerFace_iff a o).symm
+  | edgeArc i => exact ⟨False.elim, hcut.not_edgeArc_subset_outerFace i o⟩
+  | outerArc q => exact (hcut.outerArc_subset_outerFace_iff q o).symm
+  | _ => simp [boundedDim] at hd
+
+private theorem cutStep_iff_source_subset_outerArc
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {m : CompactLabelOf K K'} (q : CompactOuterEdgeIndex K K')
+    (hd : boundedDim m = 0) :
+    CompactCutStep m (.outerArc q) ↔ src m ⊆ src (.outerArc q) := by
+  cases m with
+  | markedPoint p => exact (hcut.markedPoint_subset_outerArc_iff p q).symm
+  | _ => simp [boundedDim] at hd
+
+theorem cut_step_iff_codimension_one_source_subset
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {m l : CompactLabelOf K K'}
+    (hd : boundedDim l = boundedDim m + 1) :
+    CompactCutStep m l ↔ src m ⊆ src l := by
+  cases l with
+  | vertexBall w =>
+    exact hcut.cutStep_iff_source_subset_vertexBall w
+      (by change 3 = boundedDim m + 1 at hd; omega)
+  | tetraBall t =>
+    exact hcut.cutStep_iff_source_subset_tetraBall t
+      (by change 3 = boundedDim m + 1 at hd; omega)
+  | splitDisk e =>
+    exact hcut.cutStep_iff_source_subset_splitDisk e
+      (by change 2 = boundedDim m + 1 at hd; omega)
+  | faceDisk s =>
+    exact hcut.cutStep_iff_source_subset_faceDisk s
+      (by change 2 = boundedDim m + 1 at hd; omega)
+  | patch x =>
+    exact hcut.cutStep_iff_source_subset_patch x
+      (by change 2 = boundedDim m + 1 at hd; omega)
+  | outerFace o =>
+    exact cutStep_iff_source_subset_outerFace hcut o
+      (by change 2 = boundedDim m + 1 at hd; omega)
+  | faceArc a =>
+    exact hcut.cutStep_iff_source_subset_faceArc a
+      (by change 1 = boundedDim m + 1 at hd; omega)
+  | edgeArc i =>
+    exact hcut.cutStep_iff_source_subset_edgeArc i
+      (by change 1 = boundedDim m + 1 at hd; omega)
+  | outerArc q =>
+    exact cutStep_iff_source_subset_outerArc hcut q
+      (by change 1 = boundedDim m + 1 at hd; omega)
+  | markedPoint p => simp [boundedDim] at hd
+
+theorem cut_order_of_source_subset
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {m l : CompactLabelOf K K'} (hml : src m ⊆ src l) :
+    CompactCutLe m l := by
+  have aux : ∀ d, ∀ l : CompactLabelOf K K',
+      boundedDim l = d → ∀ m, src m ⊆ src l → CompactCutLe m l := by
+    intro d
+    induction d using Nat.strong_induction_on with
+    | ind d ih =>
+        intro l hld m hml
+        by_cases h : m = l
+        · subst m
+          exact Relation.ReflTransGen.refl
+        obtain ⟨k, hkd, hmk, hkl⟩ := exists_facet_above_of_source_subset hcut hml h
+        have hklt : boundedDim k < d := by omega
+        have hstep : CompactCutStep k l :=
+          (cut_step_iff_codimension_one_source_subset hcut (by omega)).2 hkl
+        exact Relation.ReflTransGen.tail (ih _ hklt k rfl m hmk) hstep
+  exact aux _ l rfl m hml
+
+theorem source_subset_of_cut_order
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {m l : CompactLabelOf K K'} (hml : CompactCutLe m l) :
+    src m ⊆ src l := by
+  induction hml using Relation.ReflTransGen.head_induction_on with
+  | refl => exact subset_rfl
+  | @head b c hab hbc ih =>
+      exact ((cut_step_iff_codimension_one_source_subset hcut
+        (CompactCutStep.dim_succ hab)).1 hab).trans ih
+
+
+
+theorem compactSourceFace_iff_cutLe (hcut : CompactCutFrame C K K' src srcBd) :
+    ∀ l m : CompactLabelOf K K', src m ⊆ src l ↔ CompactCutLe m l := by
+  intro l m
+  exact ⟨PiecewiseLinear.cut_order_of_source_subset hcut,
+    PiecewiseLinear.source_subset_of_cut_order hcut⟩
+
+end DifferentialGeometry.Topology.PiecewiseLinear

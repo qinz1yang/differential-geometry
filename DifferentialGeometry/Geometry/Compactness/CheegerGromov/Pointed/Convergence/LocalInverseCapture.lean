@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
-import DifferentialGeometry.Geometry.Comparison.BallCapture
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+public import DifferentialGeometry.Geometry.Comparison.BallCapture
+
+public section
 
 noncomputable section
 open Filter Set Bundle TopologicalSpace
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -19,8 +22,8 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private theorem exists_isCompact_riemannianClosedBall
     (P : PointedRiemannianManifold.{u, uE, uH} I) (p : P.M) :
@@ -35,7 +38,7 @@ private theorem exists_isCompact_riemannianClosedBall
   obtain ⟨c, hc, hball⟩ := setOfPred_riemannianEDist_lt_subset_nhds I hpK
   have hcR : (0 : ℝ) < (c : ℝ) := hc
   refine ⟨(c : ℝ) / 2, half_pos hcR, hK.of_isClosed_subset ?_ ?_⟩
-  · exact isClosed_le (Geometry.Riemannian.continuous_riemannianEDist P.metric p) continuous_const
+  · exact isClosed_le (Comparison.Distance.continuous_riemannianEDist P.metric p) continuous_const
   · intro y hy
     apply hball
     change riemannianEDistOf P.metric p y < (c : ℝ≥0∞)
@@ -43,8 +46,8 @@ private theorem exists_isCompact_riemannianClosedBall
       rw [← ENNReal.ofReal_coe_nnreal]
       exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity) |>.2 (by linarith))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem PointedRiemannianConvergenceMaps.exists_local_inverse_compact_capture
     {X : PointedRiemannianSeq.{u, uE, uH} I}
     {P : PointedRiemannianManifold.{u, uE, uH} I} {subseq : ℕ → ℕ}
@@ -59,13 +62,13 @@ theorem PointedRiemannianConvergenceMaps.exists_local_inverse_compact_capture
   obtain ⟨R, hR, hK⟩ := exists_isCompact_riemannianClosedBall P p
   let K := riemannianClosedBallOf P.metric p R
   obtain ⟨N, hN⟩ :=
-    PDE.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control C href K hK
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control C href K hK
     (1 / 2) (by norm_num)
   refine ⟨R / 4, by positivity, K, hK, ?_⟩
   filter_upwards [eventually_ge_atTop N] with i hi
   have hsource := (hN i hi).1
   have hcapture :=
-    DifferentialGeometry.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
+    DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
       P.metric (X.obj (subseq i)).metric (F.partialDiffeomorph i) p
       (R := R) (L := 2) (r := R / 4) hR (by norm_num) (by linarith) hK hsource ?_
   · refine ⟨hsource, ?_⟩
@@ -86,4 +89,4 @@ theorem PointedRiemannianConvergenceMaps.exists_local_inverse_compact_capture
     have hnonneg := metric_inner_self_nonneg P.metric x v
     nlinarith
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

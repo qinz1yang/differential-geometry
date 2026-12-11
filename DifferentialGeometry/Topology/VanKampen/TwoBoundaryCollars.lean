@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
-import DifferentialGeometry.Topology.Compactness.FiniteSeparation
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
+
+public section
 
 noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 theorem exists_outward_collar_of_two_components
     {B C X : Type*} [TopologicalSpace B] [CompactSpace B] [ConnectedSpace B]
@@ -34,4 +38,4 @@ theorem exists_outward_collar_of_two_components
   · exact hcside (b, t)
   · exact hdside (b, t)
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

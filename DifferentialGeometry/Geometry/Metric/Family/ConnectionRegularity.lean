@@ -1,17 +1,22 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.FamilyRegularity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldComponents
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricJointSmoothness
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 open scoped Manifold ContDiff Topology BigOperators
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric
 section ChartGram
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -22,12 +27,12 @@ theorem chartGramOnE_set
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (i j : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
       (fun p : ℝ × E =>
-        DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g p.1) α i j p.2)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) α i j p.2)
       (J ×ˢ interior ((extChartAt I α).target)) := by
   classical
   have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ (extChartAt I α).symm (extChartAt I α).target :=
@@ -58,7 +63,7 @@ theorem chartGramOnE_set
     hσ1.prodMk hσ2
   have hcomp : ContMDiffOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ) ∞
       (fun p : ℝ × E =>
-        DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g p.1) α i j p.2)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) α i j p.2)
           (J ×ˢ interior ((extChartAt I α).target)) := by
     refine ((hsmooth α i j).comp hσ (fun p hp => ⟨hp.1, hsubset (interior_subset hp.2)⟩)).congr ?_
     intro p _
@@ -74,7 +79,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 variable (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ)
   (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
       (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
 
 include hgram in
@@ -82,38 +87,8 @@ theorem metricFlatModel_contDiffOn (x₀ : M) :
     ContDiffOn ℝ ∞ (fun p : ℝ × E =>
       DifferentialGeometry.Geometry.Connection.metricFlatModelInChart (g p.1) x₀ p.2)
       (J ×ˢ interior (extChartAt I x₀).target) := by
-  apply contDiffOn_clm_apply.mpr
-  intro v
-  apply contDiffOn_clm_apply.mpr
-  intro w
-  let B := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
-  have hs : ContDiffOn ℝ ∞ (fun p : ℝ × E =>
-      ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        (B.repr v i * B.repr w j) * chartGramOnE (g p.1) x₀ i j p.2)
-      (J ×ˢ interior (extChartAt I x₀).target) :=
-    ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ =>
-      contDiffOn_const.mul (chartGramOnE_set g J x₀ hgram i j)
-  apply hs.congr
-  intro p hp
-  let A := DifferentialGeometry.Geometry.Connection.metricFlatModelInChart (g p.1) x₀ p.2
-  have hbase (i j : Fin (Module.finrank ℝ E)) : A (B i) (B j) =
-      chartGramOnE (g p.1) x₀ i j p.2 := by
-    rw [DifferentialGeometry.Geometry.Connection.metricFlatModelInChart_apply_of_target
-      (g p.1) x₀ (interior_subset hp.2)]
-    rfl
-  change A v w = _
-  calc
-    A v w = A (∑ i, B.repr v i • B i) (∑ j, B.repr w j • B j) := by
-      rw [B.sum_repr, B.sum_repr]
-    _ = ∑ i, ∑ j, (B.repr v i * B.repr w j) * chartGramOnE (g p.1) x₀ i j p.2 := by
-      simp only [map_sum, map_smul, sum_apply, smul_apply,
-        smul_eq_mul, Finset.mul_sum, hbase]
-      rw [Finset.sum_comm]
-      apply Finset.sum_congr rfl
-      intro i _
-      apply Finset.sum_congr rfl
-      intro j _
-      ring
+  exact DifferentialGeometry.Geometry.Connection.contDiffOn_metricFlatModelInChart_of_chartGramSmoothOn
+    g J hgram x₀
 
 variable [CompleteSpace E]
 include hgram in
@@ -188,27 +163,78 @@ include hgram in
 theorem connectionComponents_contMDiffOn (hJ : UniqueDiffOn ℝ J) (x₀ : M)
     (i j k : CoordinateIdx (𝕜 := ℝ) E) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (g p.1))
+      (fun p : ℝ × M => Connection.christoffelSymbolInFrame (leviCivitaConnection (g p.1))
         (coordinateFrameAt (I := I) x₀) (coordinateFrameAt_isLocalFrame_one (I := I) x₀) p.2 i j k)
       (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
-  have hh := coordinate_model_contMDiffOn J x₀
-    (fun p : ℝ × E => leviCivitaChristoffelModelRHS (g p.1) x₀ i j k p.2)
-    (connectionModel_contDiffOn g J hgram hJ x₀ i j k)
+  have hh := coordinate_model_contMDiffOn (I := I) J x₀
+    (fun p : ℝ × E => leviCivitaChristoffelModelRHS (I := I) (g p.1) x₀ i j k p.2)
+    (DifferentialGeometry.Geometry.Connection.contDiffOn_leviCivitaChristoffelModelRHS_of_chartGramSmoothOn
+      g J hgram hJ x₀ i j k)
   apply hh.congr
   intro p hp
-  exact (leviCivitaChristoffelModelRHS_eq_christoffel_of_mem (g p.1) x₀
+  exact (leviCivitaChristoffelModelRHS_eq_christoffel_of_mem (I := I) (g p.1) x₀
     (chartLeviCivitaGoodSet_mem_baseSet hp.2) i j k).symm
 
 omit [I.Boundaryless] in
 include hgram in
 theorem inverseComponents_contMDiffOn (x₀ : M) (i j : CoordinateIdx (𝕜 := ℝ) E) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => inverseMetricFlatModelInChartComponent (g p.1) x₀ i j (extChartAt I x₀ p.2))
+      (fun p : ℝ × M => MetricCompatibility.inverseMetricFlatModelInChartComponent (g p.1) x₀ i j (extChartAt I x₀ p.2))
       (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
   apply coordinate_model_contMDiffOn (I := I) J x₀
-    (fun p : ℝ × E => inverseMetricFlatModelInChartComponent (g p.1) x₀ i j p.2)
+    (fun p : ℝ × E => MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) (g p.1) x₀ i j p.2)
   exact (LinearMap.toContinuousLinearMap ((Module.finBasis ℝ E).coord i)).contDiff.comp_contDiffOn
-    ((inverseFlatModel_contDiffOn g J hgram x₀).clm_apply
+    ((DifferentialGeometry.Geometry.Connection.contDiffOn_inverseMetricFlatModelInChart_of_chartGramSmoothOn
+      g J hgram x₀).clm_apply
       (contDiffOn_const (c := LinearMap.toContinuousLinearMap ((Module.finBasis ℝ E).coord j))))
 
-end DifferentialGeometry.PDE.RicciFlow
+section ChartGramJoint
+universe u_1 u_2 u_3
+variable {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem chartGramOnE_jointContDiffOn
+    (g : ℝ → SmoothRiemannianMetric I M) (a b : ℝ) (α : M)
+    (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
+      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
+        (fun p : ℝ × M =>
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
+    (i j : Fin (Module.finrank ℝ E)) :
+    ContDiffOn ℝ ∞
+      (fun p : ℝ × E =>
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g p.1) α i j p.2)
+      (Set.Ioo a b ×ˢ interior ((extChartAt I α).target)) :=
+  chartGramOnE_set (I := I) g (Set.Ioo a b) α hsmooth i j
+
+end ChartGramJoint
+
+section ConnectionDifferenceJoint
+
+variable {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E']
+variable {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless]
+variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M'] [T2Space M']
+
+theorem connectionDifferenceSq_jointContMDiffOn {J : Set ℝ}
+    (g₁ g₂ : ℝ → SmoothRiemannianMetric I' M')
+    (hgram₁ : ∀ (x₀ : M') (i j : Fin (Module.finrank ℝ E')),
+      ContMDiffOn (𝓘(ℝ, ℝ).prod I') 𝓘(ℝ, ℝ) ∞
+        (fun p : ℝ × M' => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I') (g₁ p.1) x₀ p.2 i j)
+        (J ×ˢ (trivializationAt E' (TangentSpace I') x₀).baseSet))
+    (hgram₂ : ∀ (x₀ : M') (i j : Fin (Module.finrank ℝ E')),
+      ContMDiffOn (𝓘(ℝ, ℝ).prod I') 𝓘(ℝ, ℝ) ∞
+        (fun p : ℝ × M' => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I') (g₂ p.1) x₀ p.2 i j)
+        (J ×ˢ (trivializationAt E' (TangentSpace I') x₀).baseSet)) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod I') 𝓘(ℝ, ℝ) ∞
+      (fun p : ℝ × M' => connectionDifferenceSq (I := I') (g₁ p.1) (g₂ p.1) p.2)
+      (J ×ˢ (Set.univ : Set M')) := by
+  simp only [connectionDifferenceSq_def]
+  refine DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_jointContMDiffOn (I := I') g₁
+    (fun t x => connectionDifferenceLowAt (I := I') (g₁ t) (g₂ t) x) hgram₁ ?_
+  intro x₀ K t ht
+  exact DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.connectionDifference_chart_jointContMDiffOn (I := I') g₁ g₂ x₀ (hgram₁ x₀) (hgram₂ x₀) K ht
+
+end ConnectionDifferenceJoint
+
+end DifferentialGeometry.Geometry.Metric

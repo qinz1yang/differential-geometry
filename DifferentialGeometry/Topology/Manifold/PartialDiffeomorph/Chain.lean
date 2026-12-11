@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+module
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 
-open scoped Manifold ContDiff
+public section
+
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+
+open scoped _root_.Manifold ContDiff
 
 universe u uE uH
 
@@ -56,7 +60,7 @@ theorem chainComp_shift_eq
       rw [ih]
       exact hcast (Nat.add_assoc N j k) (chainComp Ψ (N + j) k)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 section
 
@@ -64,7 +68,7 @@ set_option autoImplicit false
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -82,6 +86,6 @@ theorem chainComp_one_eq
   cases hpe
   rfl
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 end

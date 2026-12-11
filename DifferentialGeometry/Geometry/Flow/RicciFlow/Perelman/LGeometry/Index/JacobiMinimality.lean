@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Algebra
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Algebra
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -23,7 +27,7 @@ variable {D : RealTimeInterval}
 
 omit [I.Boundaryless] in
 private theorem sub_field_regular
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (J V : ∀ r, TangentSpace I (alpha r)) (a b : Real)
     (hJd : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real (chartRepAt (I := I) alpha J s) s)
     (hV : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real (chartRepAt (I := I) alpha V s) s)
@@ -50,13 +54,13 @@ private theorem sub_field_regular
       (chartRepAt (I := I) alpha N s) s := by
     intro s hs
     simp only [N]
-    rw [chartRepAt_smul]
+    rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRepAt_smul]
     exact (hJd s hs).const_smul _
   have hWd : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha W s) s := by
     intro s hs
     simp only [W]
-    rw [chartRepAt_add]
+    rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRepAt_add]
     exact (hV s hs).add (hNd s hs)
   have hJW : ∀ s ∈ Set.uIcc a b,
       lRegularizedIndexIntegrand S T alpha J W s =
@@ -92,8 +96,8 @@ private theorem sub_field_regular
       ((hVV.sub (hJV.const_mul 2)).add hJJ)
 
 theorem lRegularizedIndex_self_eq_add_boundary_add_sub_of_isLRegularizedJacobi
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (J V : ∀ r, TangentSpace I (alpha r))
     (a b : Real)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.regular)
@@ -101,7 +105,7 @@ theorem lRegularizedIndex_self_eq_add_boundary_add_sub_of_isLRegularizedJacobi
       MDifferentiableAt (modelWithCornersSelf Real Real) I alpha r)
     (hA : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s)
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s)
     (hjac : IsLRegularizedJacobi S T alpha J (Set.uIcc a b))
     (hV : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha V s) s)
@@ -113,11 +117,11 @@ theorem lRegularizedIndex_self_eq_add_boundary_add_sub_of_isLRegularizedJacobi
       MeasureTheory.volume a b) :
     lRegularizedIndex S T alpha V V a b =
       lRegularizedIndex S T alpha J J a b +
-        ((S.base.metric (T - b ^ 2)).inner (alpha b)
-            (covDerivAlong (I := I) (S.base.metric (T - b ^ 2)) alpha J b)
+        ((S.metric (T - b ^ 2)).inner (alpha b)
+            (covDerivAlong (I := I) (S.metric (T - b ^ 2)) alpha J b)
             (V b - J b) -
-          (S.base.metric (T - a ^ 2)).inner (alpha a)
-            (covDerivAlong (I := I) (S.base.metric (T - a ^ 2)) alpha J a)
+          (S.metric (T - a ^ 2)).inner (alpha a)
+            (covDerivAlong (I := I) (S.metric (T - a ^ 2)) alpha J a)
             (V a - J a)) +
         lRegularizedIndex S T alpha (fun s ↦ V s - J s) (fun s ↦ V s - J s) a b := by
   have hJd : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
@@ -136,8 +140,8 @@ theorem lRegularizedIndex_self_eq_add_boundary_add_sub_of_isLRegularizedJacobi
   ring
 
 theorem lRegularizedIndex_self_eq_add_sub_of_isLRegularizedJacobi
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (J V : ∀ r, TangentSpace I (alpha r))
     (a b : Real)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.regular)
@@ -145,7 +149,7 @@ theorem lRegularizedIndex_self_eq_add_sub_of_isLRegularizedJacobi
       MDifferentiableAt (modelWithCornersSelf Real Real) I alpha r)
     (hA : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s)
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s)
     (hjac : IsLRegularizedJacobi S T alpha J (Set.uIcc a b))
     (hV : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha V s) s)
@@ -164,8 +168,8 @@ theorem lRegularizedIndex_self_eq_add_sub_of_isLRegularizedJacobi
   simp only [sub_self, map_zero, add_zero]
 
 theorem lRegularizedIndex_le_of_isLRegularizedJacobi
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M) (J V : ∀ r, TangentSpace I (alpha r))
     (a b : Real)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.regular)
@@ -173,7 +177,7 @@ theorem lRegularizedIndex_le_of_isLRegularizedJacobi
       MDifferentiableAt (modelWithCornersSelf Real Real) I alpha r)
     (hA : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s)
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s)
     (hnonneg : ∀ W : ∀ r, TangentSpace I (alpha r),
       (∀ s ∈ Set.uIcc a b, DifferentiableAt Real (chartRepAt (I := I) alpha W s) s) →
       IntervalIntegrable (lRegularizedIndexIntegrand S T alpha W W) MeasureTheory.volume a b →
@@ -197,4 +201,4 @@ theorem lRegularizedIndex_le_of_isLRegularizedJacobi
     halpha hA hjac hV hJJ hJV hVV hVa hVb]
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

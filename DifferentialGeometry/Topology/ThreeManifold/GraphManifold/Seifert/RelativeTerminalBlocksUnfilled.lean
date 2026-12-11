@@ -1,27 +1,20 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksFrozen
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrime
+module
 
-/-!
-# Actual mixed vertices without solid fillings
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksFrozen
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeTwo
 
-Every nonfrozen product vertex of kind two or three is an actual zero-filling good Seifert
-block on its original compact component, with its original ports. Combined with the frozen
-hyperbolic certificates, a mixed stage containing no solid vertices already satisfies P4 on
-its unchanged torus presentation. This is a classification branch of relative terminal
-theory; stages containing inner solid fillings still require actual grouping.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -74,12 +67,4 @@ theorem without_solid_indecomposableNoncyclic
   · exact σ.frozen_indecomposableNoncyclic hInc hn i hi x
   · exact σ.unfilled_indecomposableNoncyclic i hi (hns i hi) x
 
-theorem without_solid_isPrime
-    (hInc : ∀ k : σ.ProtSeam, ∀ t₀,
-      Function.Injective (FundamentalGroup.map (σ.toTorus.seamTorus k.val) t₀))
-    (hn : 0 < σ.toTorus.pairing.count) (hns : ∀ i, i ∉ σ.frozen → σ.kind i ≠ 1) :
-    IsPrime Q :=
-  isPrime_of_torusPresentation σ.toTorus (σ.without_solid_ports_incompressible hInc hns)
-    (σ.without_solid_indecomposableNoncyclic hInc hn hns)
-
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

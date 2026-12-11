@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+public section
 
 section
 
@@ -61,8 +65,8 @@ theorem le_geometric_of_recurrence_of_lt
   have hmain := le_geometric_of_recurrence hr hrs.ne k hstep
   have hp : r ^ k ≤ s ^ k := pow_le_pow_left₀ hr hrs.le k
   have hden : 0 ≤ B / (s - r) := div_nonneg hB (sub_nonneg.mpr hrs.le)
-  have hprod := mul_nonneg (pow_nonneg hr k) hden
-  have hup := mul_le_mul_of_nonneg_right hp hu0
+  have := mul_nonneg (pow_nonneg hr k) hden
+  have := mul_le_mul_of_nonneg_right hp hu0
   nlinarith
 
 theorem geometric_scale_bound_of_recurrence
@@ -141,9 +145,9 @@ theorem exists_geometric_scale_bound
   have hmain := geometric_scale_bound_of_half_contraction hR hθ hθ1.le hA hB hΦ
     hcontract hstep k
   have hnum : 0 ≤ B * R ^ q := mul_nonneg hB (Real.rpow_nonneg hR.le _)
-  have hc0 := mul_le_mul_of_nonneg_right
+  have := mul_le_mul_of_nonneg_right
     (le_max_left (1 : ℝ) (2 / θ ^ q)) hΦ
-  have hcB := mul_le_mul_of_nonneg_right
+  have := mul_le_mul_of_nonneg_right
     (le_max_right (1 : ℝ) (2 / θ ^ q)) hnum
   have hsum : Φ R + 2 * B * R ^ q / θ ^ q ≤
       max 1 (2 / θ ^ q) * (Φ R + B * R ^ q) := by
@@ -230,7 +234,7 @@ theorem exists_power_bound_of_half_contraction {θ : ℝ} (hθ : 0 ≤ θ) (hθ1
     exact pow_le_pow_left₀ hθ hαθ.le n
   have hrad : (1 / 2 : ℝ) ^ n ≤ 2 * r / δ := by
     rw [pow_succ] at hnlo
-    have hl := (lt_div_iff₀ hδ).mp hnlo
+    have := (lt_div_iff₀ hδ).mp hnlo
     apply (le_div_iff₀ hδ).mpr
     nlinarith
   have hp := Real.rpow_le_rpow (pow_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) n)

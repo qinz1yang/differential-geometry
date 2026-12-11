@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.SelfAdjointSubbundle
-import DifferentialGeometry.Bundle.SmoothSubbundle.VectorBundle
-import DifferentialGeometry.Bundle.Equiv
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
+public import DifferentialGeometry.Geometry.Metric.SelfAdjointSubbundle
+
+@[expose] public section
 
 noncomputable section
 
@@ -40,13 +43,13 @@ def selfAdjointConjugate
     letI := S₂.fiberBundle
     Cₛ^n⟮I; Fin S₂.rank → ℝ, fun x => S₂.fiber x⟯ →
       Cₛ^n⟮I; Fin S₁.rank → ℝ, fun x => S₁.fiber x⟯ := by
-  letI : CompleteSpace F₁ := FiniteDimensional.complete ℝ F₁
+  letI : CompleteSpace F₁ := FiniteDimensional.completeSpace ℝ F₁
   letI : ∀ x, FiniteDimensional ℝ (V₁ x) := fun x =>
     VectorBundle.finiteDimensional ℝ F₁ V₁ x
   letI : ∀ x, FiniteDimensional ℝ (V₂ x) := fun x =>
     VectorBundle.finiteDimensional ℝ F₂ V₂ x
-  letI : ∀ x, CompleteSpace (V₁ x) := fun x => FiniteDimensional.complete ℝ (V₁ x)
-  letI : ∀ x, CompleteSpace (V₂ x) := fun x => FiniteDimensional.complete ℝ (V₂ x)
+  letI : ∀ x, CompleteSpace (V₁ x) := fun x => FiniteDimensional.completeSpace ℝ (V₁ x)
+  letI : ∀ x, CompleteSpace (V₂ x) := fun x => FiniteDimensional.completeSpace ℝ (V₂ x)
   let S₁ := selfAdjointSubbundle (I := I) (F := F₁) (V := V₁) (n := n)
   let S₂ := selfAdjointSubbundle (I := I) (F := F₂) (V := V₂) (n := n)
   letI := S₁.totalSpaceTopology

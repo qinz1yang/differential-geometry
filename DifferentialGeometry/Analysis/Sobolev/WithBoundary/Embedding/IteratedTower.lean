@@ -1,8 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Subcritical
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.Morrey
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Defs
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,23 +15,18 @@ namespace Analysis
 namespace Sobolev
 namespace WithBoundary
 
-namespace EuclideanTowerStep
+namespace Embedding
 
 variable {d : ℕ} [NeZero d]
 
 local notation "EuN" => EuclideanSpace ℝ (Fin d)
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.Chart
 
-abbrev pOne (d : ℕ) (p : ℝ) : ℝ := TowerStep.pOne d p
+abbrev pOne (d : ℕ) (p : ℝ) : ℝ := Sobolev.Manifold.Embedding.pOne d p
 
 abbrev subcriticalConstant (k d : ℕ) [NeZero d] (p : ℝ) : ℝ :=
-  TowerStep.subcriticalConstant k d p
-
-lemma subcriticalConstant_nonneg (k : ℕ) (p : ℝ) :
-    0 ≤ subcriticalConstant k d p :=
-  TowerStep.subcriticalConstant_nonneg k d p
+  Sobolev.Manifold.Embedding.subcriticalConstant k d p
 
 theorem MemWkpHalfSpace_subcritical_iterated
     (k : ℕ) {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : p < (d : ℝ))
@@ -47,7 +43,7 @@ theorem MemWkpHalfSpace_subcritical_iterated
     interiorHalfSpace_isOpen hΩ
   have hf' : MemWkp (d := d) (k + 1) (ENNReal.ofReal p) f
       (interiorHalfSpace Ω) := hf
-  exact TowerStep.MemWkp_subcritical_iterated (d := d) k hp_one hp_dim
+  exact Sobolev.Manifold.Embedding.MemWkp_subcritical_iterated (d := d) k hp_one hp_dim
     hΩ_int_open hf_compact hf_support hf'
 
 theorem MemWkpHalfSpace_succ_subcritical_step
@@ -72,12 +68,12 @@ theorem MemWkpHalfSpace_succ_subcritical_step
   · rw [show (ENNReal.ofReal ((d : ℝ) * p / ((d : ℝ) - p))) =
       ENNReal.ofReal (pOne d p) from by rw [hpOne_eq]]
     exact h_mem
-  · refine ⟨subcriticalConstant k d p, subcriticalConstant_nonneg k p, ?_⟩
+  · refine ⟨subcriticalConstant k d p, DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.subcriticalConstant_nonneg k d p, ?_⟩
     rw [show (ENNReal.ofReal ((d : ℝ) * p / ((d : ℝ) - p))) =
       ENNReal.ofReal (pOne d p) from by rw [hpOne_eq]]
     exact h_norm
 
-end EuclideanTowerStep
+end Embedding
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -92,12 +88,12 @@ theorem wkpNormChart_succ_subcritical_step_withBoundary_perChart
         (∀ α : M,
           HasCompactSupport
             (chartPushed (n := n) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
                 (modelWithCornersEuclideanHalfSpace n) M) α u)) →
         (∀ α : M,
           tsupport
             (chartPushed (n := n) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
                 (modelWithCornersEuclideanHalfSpace n) M) α u) ⊆
           DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
             (chartTargetEuclid (n := n) (M := M) α)) →
@@ -109,46 +105,46 @@ theorem wkpNormChart_succ_subcritical_step_withBoundary_perChart
               ENNReal.ofReal C *
                 wkpNormChart (n := n) (M := M) (k + 1) (ENNReal.ofReal p) u := by
   classical
-  set C : ℝ := EuclideanTowerStep.subcriticalConstant k n p with hC_def
+  set C : ℝ := WithBoundary.Embedding.subcriticalConstant k n p with hC_def
   have hC_nn : 0 ≤ C :=
-    EuclideanTowerStep.subcriticalConstant_nonneg (d := n) k p
+    DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.subcriticalConstant_nonneg (d := n) k p
   refine ⟨C, hC_nn, ?_⟩
   intro u h_compact h_support hu
   have h_per_chart : ∀ α : M,
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
           (d := n) k (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
           (chartPushed (n := n) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
               (modelWithCornersEuclideanHalfSpace n) M) α u)
           (chartTargetEuclid (n := n) (M := M) α) ∧
       DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
           (d := n) k (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
           (chartPushed (n := n) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
               (modelWithCornersEuclideanHalfSpace n) M) α u)
           (chartTargetEuclid (n := n) (M := M) α) ≤
         ENNReal.ofReal C *
           DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
             (d := n) (k + 1) (ENNReal.ofReal p)
             (chartPushed (n := n) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
                 (modelWithCornersEuclideanHalfSpace n) M) α u)
             (chartTargetEuclid (n := n) (M := M) α) := by
     intro α
     have h_iter :=
-      EuclideanTowerStep.MemWkpHalfSpace_subcritical_iterated (d := n) k
+      WithBoundary.Embedding.MemWkpHalfSpace_subcritical_iterated (d := n) k
         hp_one hp_dim
         (chartTargetEuclid_isHalfSpaceRelOpen (n := n) (M := M) α)
         (h_compact α) (h_support α) (hu α)
     obtain ⟨h_mem_p1, h_norm_p1⟩ := h_iter
-    have h_pOne_eq : EuclideanTowerStep.pOne n p =
+    have h_pOne_eq : WithBoundary.Embedding.pOne n p =
         (n : ℝ) * p / ((n : ℝ) - p) := rfl
     refine ⟨?_, ?_⟩
     · rw [show ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)) =
-        ENNReal.ofReal (EuclideanTowerStep.pOne n p) from by rw [h_pOne_eq]]
+        ENNReal.ofReal (WithBoundary.Embedding.pOne n p) from by rw [h_pOne_eq]]
       exact h_mem_p1
     · rw [show ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)) =
-        ENNReal.ofReal (EuclideanTowerStep.pOne n p) from by rw [h_pOne_eq]]
+        ENNReal.ofReal (WithBoundary.Embedding.pOne n p) from by rw [h_pOne_eq]]
       exact h_norm_p1
   refine ⟨fun α => (h_per_chart α).1, ?_⟩
   unfold wkpNormChart
@@ -156,18 +152,18 @@ theorem wkpNormChart_succ_subcritical_step_withBoundary_perChart
         DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
           (d := n) (k + 1) (ENNReal.ofReal p)
           (chartPushed (n := n) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
               (modelWithCornersEuclideanHalfSpace n) M) α u)
           (chartTargetEuclid (n := n) (M := M) α) =
       ∑' α : M, ENNReal.ofReal C *
         DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
           (d := n) (k + 1) (ENNReal.ofReal p)
           (chartPushed (n := n) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
               (modelWithCornersEuclideanHalfSpace n) M) α u)
           (chartTargetEuclid (n := n) (M := M) α) from
     (ENNReal.tsum_mul_left).symm]
-  exact ENNReal.tsum_le_tsum (fun α => (h_per_chart α).2)
+  exact tsum_le_tsum (fun α => (h_per_chart α).2)
 
 theorem wkpNormChart_succ_subcritical_step_withBoundary_perChart_smooth
     [T2Space M] [SigmaCompactSpace M]
@@ -177,17 +173,17 @@ theorem wkpNormChart_succ_subcritical_step_withBoundary_perChart_smooth
         (∀ α : M,
           ContDiff ℝ (⊤ : ℕ∞)
             (chartPushed (n := n) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
                 (modelWithCornersEuclideanHalfSpace n) M) α u)) →
         (∀ α : M,
           HasCompactSupport
             (chartPushed (n := n) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
                 (modelWithCornersEuclideanHalfSpace n) M) α u)) →
         (∀ α : M,
           tsupport
             (chartPushed (n := n) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
                 (modelWithCornersEuclideanHalfSpace n) M) α u) ⊆
           DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
             (chartTargetEuclid (n := n) (M := M) α)) →
@@ -204,13 +200,6 @@ theorem wkpNormChart_succ_subcritical_step_withBoundary_perChart_smooth
   refine ⟨C, hC_nn, ?_⟩
   intro u _hu_smooth h_compact h_support hu
   exact h h_compact h_support hu
-
-theorem dim_lt_mul_sobolevConjugate_of_dim_lt_succ_mul
-    (d : ℕ) (k : ℕ) (p : ℝ) (hp_pos : 0 < p) (hp_dim : p < (d : ℝ))
-    (hkp : (d : ℝ) < (k + 1 : ℝ) * p) :
-    (d : ℝ) < (k : ℝ) * ((d : ℝ) * p / ((d : ℝ) - p)) :=
-  DifferentialGeometry.Analysis.Sobolev.Chart.IterationCalc.kp1_real_gt_d_of_kp1p_gt_d
-    d k p hp_pos hp_dim hkp
 
 end WithBoundary
 end Sobolev

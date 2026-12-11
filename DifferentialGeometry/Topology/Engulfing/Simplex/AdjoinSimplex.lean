@@ -1,4 +1,21 @@
-import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexMembrane
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Tactic
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Topology.MetricSpace.PartitionOfUnity
+public import Mathlib.Topology.Semicontinuity.Michael
+public import Mathlib.Topology.TietzeExtension
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -53,7 +70,7 @@ def adjoinSimplexAlongFace (K : SimplicialComplex ℝ E)
     · simpa only [inter_comm] using inter_adjoined_simplex K V B hV hB hBV hattach ht hs.1
     · exact (AffineIndependent.convexHull_inter (R := ℝ) hV hs.1 ht.1).symm.subset
 
-namespace AdjoinSimplexAlongFace
+namespace Simplex
 
 variable (K : SimplicialComplex ℝ E) (V B : Finset E)
   (hV : AffineIndependent ℝ ((↑) : V → E)) (hB : B ∈ K.faces) (hBV : B ⊆ V)
@@ -103,7 +120,7 @@ theorem face_card_le {d r : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) (hca
   · exact (Finset.card_le_card hs.1).trans
       (hcard.trans (Nat.add_le_add_right (le_max_right _ _) 1))
 
-end AdjoinSimplexAlongFace
+end Simplex
 
 end
 

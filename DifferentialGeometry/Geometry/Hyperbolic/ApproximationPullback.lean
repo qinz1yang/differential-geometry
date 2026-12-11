@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteOrder
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteOrder
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPullback
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+
+public section
 
 noncomputable section
 
@@ -9,13 +14,11 @@ open scoped Manifold ContDiff Bundle ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "I₃" => 𝓘(ℝ, E₃)
-
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 section Pullback
 
@@ -24,7 +27,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 
 omit [IsManifold I ∞ M] [T2Space M] in
-private theorem preimage_source_localDiffeomorph (q : C(Hyperboloid E₃, M))
+theorem preimage_source_localDiffeomorph (q : C(Hyperboloid E₃, M))
     (hq : IsLocalDiffeomorph I₃ I ∞ q) (S : TopologicalSpace.Opens M) :
     let U : TopologicalSpace.Opens (Hyperboloid E₃) := ⟨q ⁻¹' S, S.isOpen.preimage q.continuous⟩
     IsLocalDiffeomorph I₃ I ∞ (fun x : U => (⟨q x, x.property⟩ : S)) := by
@@ -45,10 +48,10 @@ private theorem pullback_error_eq (g : SmoothRiemannianMetric I M)
     let U : TopologicalSpace.Opens (Hyperboloid E₃) := ⟨q ⁻¹' S, S.isOpen.preimage q.continuous⟩
     let qU : U → S := fun x => ⟨q x, x.property⟩
     let hqU := preimage_source_localDiffeomorph q hq S
-    let h := localPullMetric (PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gN) qU hqU
+    let h := localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gN) qU hqU
     let g0 := (scaleMetric 4 (by norm_num) Hyperboloid.riemannianMetric).restrictOpen U
-    CheegerGromovCompactness.metricCkENormOn ((fun x : U => q x) ⁻¹' K) p h g0 g0 =
-      PartialDiffeomorph.metricCkErrorOn Φ K p g gN := by
+    DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn ((fun x : U => q x) ⁻¹' K) p h g0 g0 =
+      DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.metricCkErrorOn Φ K p g gN := by
   let S : TopologicalSpace.Opens M := ⟨Φ.source, Φ.open_source⟩
   let U : TopologicalSpace.Opens (Hyperboloid E₃) := ⟨q ⁻¹' S, S.isOpen.preimage q.continuous⟩
   let qU : U → S := fun x => ⟨q x, x.property⟩
@@ -83,8 +86,8 @@ private theorem pullback_error_eq (g : SmoothRiemannianMetric I M)
       change q y ∈ K
       rwa [hy]
   dsimp only
-  change CheegerGromovCompactness.metricCkENormOn _ p _ _ _ = _
-  rw [← hbase, CheegerGromovCompactness.metricCkENormOn_localPullMetric, himage]
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn _ p _ _ _ = _
+  rw [← hbase, DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricCkENormOn_localPullMetric, himage]
   rfl
 
 end Pullback
@@ -94,8 +97,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem native_projection_surjective
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g) (x₀ : M)
     (hsec : ∀ (x : M) (v w : TangentSpace I x),
@@ -126,15 +129,13 @@ private theorem native_projection_surjective
       let q := (normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i).comp
         (J.symm.toHomeomorph : C(Hyperboloid E₃, DifferentialGeometry.Hyperbolic.HUpper 3))
       Function.Surjective q := by
+  intro gN ĝ hĝ i J q
   let _ : Inhabited M := ⟨x₀⟩
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num)) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -146,11 +147,7 @@ private theorem native_projection_surjective
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i
-  let J := Hyperboloid.hUpperDiffeomorph 3
   let P := normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let q := P.comp (J.symm.toHomeomorph : C(Hyperboloid E₃, DifferentialGeometry.Hyperbolic.HUpper 3))
   let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
   let e := normalizedUniversalCoverIsometryEquiv g hg (-1 / 4) (by norm_num) x₀ hsec i
   have heq (x : Hyperboloid E₃) : q x = UniversalCover.proj (e x) := by
@@ -165,8 +162,8 @@ private theorem native_projection_surjective
   rw [heq, e.apply_symm_apply]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem native_projection_inner
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g) (x₀ : M)
     (hsec : ∀ (x : M) (v w : TangentSpace I x),
@@ -199,59 +196,41 @@ private theorem native_projection_inner
       ∀ (x : Hyperboloid E₃) (v w : TangentSpace I₃ x),
         g.inner (q x) (mfderiv I₃ I q x v) (mfderiv I₃ I q x w) =
           4 * Hyperboloid.riemannianMetric.inner x v w := by
-  let _ : Inhabited M := ⟨x₀⟩
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
-  let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
-  let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num)) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
-  let _ : IsManifold I 1 (UniversalCover M) :=
-    IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
-  let _ : T3Space (UniversalCover M) := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
-    ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric I (UniversalCover M)
-  let _ : PseudoEMetricSpace (UniversalCover M) :=
-    (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
-  let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i
-  let J := Hyperboloid.hUpperDiffeomorph 3
+  intro gN ĝ hĝ i J q x v w
   let P := normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let q := P.comp (J.symm.toHomeomorph : C(Hyperboloid E₃, DifferentialGeometry.Hyperbolic.HUpper 3))
-  intro x v w
+  have hP : IsLocalDiffeomorph I₃ I ∞ P :=
+    normalizedUniversalCoverProjection_isLocalDiffeomorph g hg (-1 / 4)
+      (by norm_num) x₀ hsec i
+  have hJs : MDifferentiableAt I₃ I₃ J (J.symm x) :=
+    J.contMDiff.mdifferentiableAt (by simp)
+  have hJis : MDifferentiableAt I₃ I₃ J.symm x :=
+    J.symm.contMDiff.mdifferentiableAt (by simp)
   have hJ (u : TangentSpace I₃ x) :
       mfderiv I₃ I₃ J (J.symm x) (mfderiv I₃ I₃ J.symm x u) = u := by
-    have ht := mfderiv_comp_apply x
-      (J.contMDiff.mdifferentiableAt (by simp))
-      (J.symm.contMDiff.mdifferentiableAt (by simp)) u
+    have ht := mfderiv_comp_apply x hJs hJis u
     have heq : (fun z => J (J.symm z)) = id := funext J.apply_symm_apply
     change mfderiv I₃ I₃ (fun z => J (J.symm z)) x u = _ at ht
     rw [heq, mfderiv_id] at ht
     exact ht.symm
-  have ht := normalizedUniversalCoverProjection_inner g hg (-1 / 4) (by norm_num) x₀ hsec i
-    (J.symm x) (mfderiv I₃ I₃ J.symm x v) (mfderiv I₃ I₃ J.symm x w)
-  rw [hJ, hJ, J.apply_symm_apply] at ht
+  have hinner : g.inner (P (J.symm x))
+      (mfderiv I₃ I P (J.symm x) (mfderiv I₃ I₃ J.symm x v))
+      (mfderiv I₃ I P (J.symm x) (mfderiv I₃ I₃ J.symm x w)) =
+      4 * Hyperboloid.riemannianMetric.inner (J (J.symm x))
+        (mfderiv I₃ I₃ J (J.symm x) (mfderiv I₃ I₃ J.symm x v))
+        (mfderiv I₃ I₃ J (J.symm x) (mfderiv I₃ I₃ J.symm x w)) := by
+    simpa only [neg_div, neg_neg, one_div, inv_inv] using
+      (normalizedUniversalCoverProjection_inner g hg (-1 / 4) (by norm_num) x₀ hsec i
+        (J.symm x) (mfderiv I₃ I₃ J.symm x v) (mfderiv I₃ I₃ J.symm x w))
+  rw [hJ, hJ, J.apply_symm_apply] at hinner
   have hd (u : TangentSpace I₃ x) : mfderiv I₃ I q x u =
       mfderiv I₃ I P (J.symm x) (mfderiv I₃ I₃ J.symm x u) :=
-    mfderiv_comp_apply x
-      ((normalizedUniversalCoverProjection_isLocalDiffeomorph g hg (-1 / 4)
-        (by norm_num) x₀ hsec i).contMDiff.mdifferentiableAt (by simp))
-      (J.symm.contMDiff.mdifferentiableAt (by simp)) u
-  rw [hd, hd]
+    mfderiv_comp_apply x (hP.contMDiff.mdifferentiableAt (by simp)) hJis u
   change g.inner (P (J.symm x))
-    (mfderiv I₃ I P (J.symm x) (mfderiv I₃ I₃ J.symm x v))
-    (mfderiv I₃ I P (J.symm x) (mfderiv I₃ I₃ J.symm x w)) = _
-  norm_num only [neg_div, neg_neg, one_div, inv_inv] at ht
-  exact ht
+    (mfderiv I₃ I q x v) (mfderiv I₃ I q x w) = _
+  exact (congrArg₂ (fun a b => g.inner (P (J.symm x)) a b) (hd v) (hd w)).trans hinner
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem metricCkENormOn_normalized_universal_cover_pullback
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g) (x₀ : M)
     (hsec : ∀ (x : M) (v w : TangentSpace I x),
@@ -290,46 +269,17 @@ theorem metricCkENormOn_normalized_universal_cover_pullback
       let U : TopologicalSpace.Opens (Hyperboloid E₃) := ⟨q ⁻¹' S, S.isOpen.preimage q.continuous⟩
       let qU : U → S := fun x => ⟨q x, x.property⟩
       let hqU := preimage_source_localDiffeomorph q hq S
-      let h := localPullMetric (PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
+      let h := localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
       let g0 := (scaleMetric 4 (by norm_num) Hyperboloid.riemannianMetric).restrictOpen U
-      CheegerGromovCompactness.metricCkENormOn ((fun x : U => q x) ⁻¹' K) p h g0 g0 =
-        PartialDiffeomorph.metricCkErrorOn Φ K p g gTarget := by
-  let _ : Inhabited M := ⟨x₀⟩
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
-  let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
-  let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num)) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
-  let _ : IsManifold I 1 (UniversalCover M) :=
-    IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
-  let _ : T3Space (UniversalCover M) := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
-    ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric I (UniversalCover M)
-  let _ : PseudoEMetricSpace (UniversalCover M) :=
-    (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
-  let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i
-  let J := Hyperboloid.hUpperDiffeomorph 3
-  let P := normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let q := P.comp (J.symm.toHomeomorph : C(Hyperboloid E₃, DifferentialGeometry.Hyperbolic.HUpper 3))
-  have hq : IsLocalDiffeomorph I₃ I ∞ q := by
-    change IsLocalDiffeomorph I₃ I ∞ ((P : _ → M) ∘ (J.symm : _ → _))
-    exact isLocalDiffeomorph_comp
-      (normalizedUniversalCoverProjection_isLocalDiffeomorph g hg (-1 / 4) (by norm_num) x₀ hsec i)
-      J.symm.isLocalDiffeomorph
+      DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn ((fun x : U => q x) ⁻¹' K) p h g0 g0 =
+        DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.metricCkErrorOn Φ K p g gTarget := by
+  intro gN ĝ hĝ i J q hq S U qU hqU h g0
   have hsurj : Function.Surjective q := native_projection_surjective g hg x₀ hsec i
   have hmetric := native_projection_inner g hg x₀ hsec i
   exact pullback_error_eq g gTarget Φ q hq hsurj hmetric K p
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem metricCkENormOn_normalized_universal_cover_pullback_lt
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g) (x₀ : M)
     (hsec : ∀ (x : M) (v w : TangentSpace I x),
@@ -337,7 +287,7 @@ theorem metricCkENormOn_normalized_universal_cover_pullback_lt
         (-1 / 4 : ℝ) * (g.inner x v v * g.inner x w w - g.inner x v w * g.inner x v w))
     (gTarget : SmoothRiemannianMetric I N) (Φ : PartialDiffeomorph I I M N ∞)
     {K : Set M} {p : ℕ} {ε : ℝ}
-    (hΦ : PartialDiffeomorph.isMetricApproximationOn Φ K p ε g gTarget) :
+    (hΦ : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ K p ε g gTarget) :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
     letI : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
@@ -369,31 +319,10 @@ theorem metricCkENormOn_normalized_universal_cover_pullback_lt
       let U : TopologicalSpace.Opens (Hyperboloid E₃) := ⟨q ⁻¹' S, S.isOpen.preimage q.continuous⟩
       let qU : U → S := fun x => ⟨q x, x.property⟩
       let hqU := preimage_source_localDiffeomorph q hq S
-      let h := localPullMetric (PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
+      let h := localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
       let g0 := (scaleMetric 4 (by norm_num) Hyperboloid.riemannianMetric).restrictOpen U
-      CheegerGromovCompactness.metricCkENormOn ((fun x : U => q x) ⁻¹' K) p h g0 g0 < ENNReal.ofReal ε := by
-  let _ : Inhabited M := ⟨x₀⟩
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
-  let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
-  let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num)) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
-  let _ : IsManifold I 1 (UniversalCover M) :=
-    IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
-  let _ : T3Space (UniversalCover M) := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
-    ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric I (UniversalCover M)
-  let _ : PseudoEMetricSpace (UniversalCover M) :=
-    (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
-  let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i
+      DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn ((fun x : U => q x) ⁻¹' K) p h g0 g0 < ENNReal.ofReal ε := by
+  intro gN ĝ hĝ i J q hq S U qU hqU h g0
   exact (metricCkENormOn_normalized_universal_cover_pullback
     g hg x₀ hsec gTarget Φ K p i).trans_lt hΦ.2
 

@@ -1,21 +1,16 @@
-import DifferentialGeometry.Geometry.Exponential.Defs
-import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Derivative
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
-import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Basic
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.SmallVelocity
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformExistence
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.SmallVelocity
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
+public import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -23,13 +18,12 @@ noncomputable section
 open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Exponential.GaussLemma
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+
+open DifferentialGeometry.Geometry.Exponential.Smoothness
+open DifferentialGeometry.Geometry.Geodesic.Maximal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -46,11 +40,11 @@ theorem radial_maximalGeodesic_hasGeodesicEquationAt_of_small
     ∃ ρ : ℝ, 0 < ρ ∧
       ∀ {v : TangentSpace I p}, ‖(v : E)‖ < ρ →
         ∀ t ∈ Set.Ioo (-1 : ℝ) 2,
-          DifferentialGeometry.Geometry.Riemannian.Geodesic.HasGeodesicEquationAt
+          DifferentialGeometry.Geometry.Geodesic.Equation.HasGeodesicEquationAt
             (I := I) g (fun s : ℝ => maximalGeodesic (I := I) g p v s) t := by
   classical
   obtain ⟨ρ₀, T, Φ, hρ₀_pos, hT_pos, hΦ_initial, hΦ_target, hΦ_phase, _hF⟩ :=
-    Exponential.exists_uniform_existence_interval (I := I) (g := g) (p := p)
+    ChartFlow.Orbit.exists_uniform_existence_interval (I := I) (g := g) (p := p)
   set t' : ℝ := T / 2 with ht'_def
   have ht'_pos : 0 < t' := by rw [ht'_def]; linarith
   have ht'_lt_T : t' < T := by rw [ht'_def]; linarith
@@ -77,18 +71,18 @@ theorem radial_maximalGeodesic_hasGeodesicEquationAt_of_small
   have ht_J : t ∈ J := hIcc_sub_J ht
   have h0_J : (0 : ℝ) ∈ J := hIcc_sub_J ⟨by norm_num, by norm_num⟩
   set F : ℝ → TangentBundle I M :=
-    Exponential.chartFlowOrbitLiftRescaled (I := I) Φ p t' vb with hF_def
+    ChartFlow.Rescaling.chartFlowOrbitLiftRescaled (I := I) Φ p t' vb with hF_def
   have hF0 : F 0 = (⟨p, t' • vb⟩ : TangentBundle I M) :=
-    Exponential.chartFlowOrbitLiftRescaled_zero (I := I) p vb t' (hΦ_initial vb hvb_ball)
+    ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_zero (I := I) p vb t' (hΦ_initial vb hvb_ball)
   have hF_int :
       IsMIntegralCurveOn F
-        (Geodesic.geodesicVectorFieldChart (I := I) g p) J :=
-    Exponential.chartFlowOrbitLiftRescaled_isMIntegralCurveOn_Ioo (I := I) g p vb
+        (Geodesic.Equation.geodesicVectorFieldChart (I := I) g p) J :=
+    ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_isMIntegralCurveOn_Ioo (I := I) g p vb
       ht'_pos (hΦ_target vb hvb_ball) (hΦ_phase vb hvb_ball)
   have hF_proj : ∀ s ∈ J,
       (F s).proj = maximalGeodesic (I := I) g p v s := by
     intro s hs
-    have h := Exponential.chartFlowOrbitLiftRescaled_proj_eq_maximalGeodesic_on_Ioo
+    have h := ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_proj_eq_maximalGeodesic_on_Ioo
       (I := I) (g := g) (p := p) (v := vb) (T := T) (t' := t') ht'_pos
       (hΦ_initial vb hvb_ball) (hΦ_target vb hvb_ball) (hΦ_phase vb hvb_ball) (s := s) hs
     rw [show (t' • vb : TangentSpace I p) = v from hvb_resc] at h
@@ -101,20 +95,20 @@ theorem radial_maximalGeodesic_hasGeodesicEquationAt_of_small
       · nlinarith [ht'_lt_T.le, ht'_pos.le]
     have hΦ_target_tt := hΦ_target vb hvb_ball (t' * t) hts_Icc
     have hsrc' :=
-      Exponential.chartFlowOrbitLiftRescaled_proj_mem_chartAt_source (I := I) p vb t' t
+      ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_proj_mem_chartAt_source (I := I) p vb t' t
         hΦ_target_tt
     rw [hF_def]; exact hsrc'
   have hgeoAt :
-      Geodesic.IsGeodesicAt (I := I) g (fun s : ℝ => (F s).proj) t :=
+      Geodesic.Equation.IsGeodesicAt (I := I) g (fun s : ℝ => (F s).proj) t :=
     ⟨p, F, fun _ => rfl, hF_source, hF_int.isMIntegralCurveAt (hJ_open.mem_nhds ht_J)⟩
   have hgeoEqF :
-      Geodesic.HasGeodesicEquationAt (I := I) g (fun s : ℝ => (F s).proj) t :=
+      Geodesic.Equation.HasGeodesicEquationAt (I := I) g (fun s : ℝ => (F s).proj) t :=
     hgeoAt.hasGeodesicEquationAt g
   have hEvEq : (fun s : ℝ => maximalGeodesic (I := I) g p v s)
       =ᶠ[nhds t] (fun s : ℝ => (F s).proj) := by
     filter_upwards [hJ_open.mem_nhds ht_J] with s hs
     exact (hF_proj s hs).symm
-  exact Geodesic.HasGeodesicEquationAt.congr_of_eventuallyEq_at
+  exact Geodesic.Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at
     (γ := fun s : ℝ => maximalGeodesic (I := I) g p v s)
     (γ' := fun s : ℝ => (F s).proj) (t₀ := t)
     (hF_proj t ht_J).symm hEvEq hgeoEqF
@@ -129,7 +123,7 @@ theorem radial_maximalGeodesic_cont_and_foot_in_source_of_small
           maximalGeodesic (I := I) g p v t ∈ (chartAt H p).source := by
   classical
   obtain ⟨ρ₀, T, Φ, hρ₀_pos, hT_pos, hΦ_initial, hΦ_target, hΦ_phase, _hF⟩ :=
-    Exponential.exists_uniform_existence_interval (I := I) (g := g) (p := p)
+    ChartFlow.Orbit.exists_uniform_existence_interval (I := I) (g := g) (p := p)
   set t' : ℝ := T / 2 with ht'_def
   have ht'_pos : 0 < t' := by rw [ht'_def]; linarith
   have ht'_lt_T : t' < T := by rw [ht'_def]; linarith
@@ -150,19 +144,19 @@ theorem radial_maximalGeodesic_cont_and_foot_in_source_of_small
   have hT_div : T / t' = 2 := by rw [ht'_def]; field_simp
   have h12_sub_J : Set.Ioo (-1 : ℝ) 2 ⊆ Set.Ioo (-T / t') (T / t') := by
     rw [neg_div, hT_div]; intro x hx; obtain ⟨hx0, hx1⟩ := hx; exact ⟨by linarith, by linarith⟩
-  have hF_int := Exponential.chartFlowOrbitLiftRescaled_isMIntegralCurveOn_Ioo
+  have hF_int := ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_isMIntegralCurveOn_Ioo
     (I := I) g p vb ht'_pos (hΦ_target vb hvb_ball) (hΦ_phase vb hvb_ball)
   have hπ_cont : Continuous (Bundle.TotalSpace.proj : TangentBundle I M → M) :=
     FiberBundle.continuous_proj E (TangentSpace I)
   have hproj_cont : ContinuousOn
-      (fun r => (Exponential.chartFlowOrbitLiftRescaled (I := I) Φ p t' vb r).proj)
+      (fun r => (ChartFlow.Rescaling.chartFlowOrbitLiftRescaled (I := I) Φ p t' vb r).proj)
       (Set.Ioo (-T / t') (T / t')) :=
     hπ_cont.comp_continuousOn hF_int.continuousOn
   have hEqOn : Set.EqOn (fun r => maximalGeodesic (I := I) g p v r)
-      (fun r => (Exponential.chartFlowOrbitLiftRescaled (I := I) Φ p t' vb r).proj)
+      (fun r => (ChartFlow.Rescaling.chartFlowOrbitLiftRescaled (I := I) Φ p t' vb r).proj)
       (Set.Ioo (-T / t') (T / t')) := by
     intro r hr
-    have h := Exponential.chartFlowOrbitLiftRescaled_proj_eq_maximalGeodesic_on_Ioo
+    have h := ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_proj_eq_maximalGeodesic_on_Ioo
       (I := I) (g := g) (p := p) (v := vb) (T := T) (t' := t') ht'_pos
       (hΦ_initial vb hvb_ball) (hΦ_target vb hvb_ball) (hΦ_phase vb hvb_ball) (s := r) hr
     rw [show (t' • vb : TangentSpace I p) = v from hvb_resc] at h
@@ -177,25 +171,25 @@ theorem radial_maximalGeodesic_cont_and_foot_in_source_of_small
       · nlinarith [ht'_lt_T.le, ht'_pos.le]
     have hΦ_target_tt := hΦ_target vb hvb_ball (t' * t) hts_Icc
     have hsrc' :=
-      Exponential.chartFlowOrbitLiftRescaled_proj_mem_chartAt_source (I := I) p vb t' t
+      ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_proj_mem_chartAt_source (I := I) p vb t' t
         hΦ_target_tt
     have ht_J : t ∈ Set.Ioo (-T / t') (T / t') := h12_sub_J ht
-    have hEq := Exponential.chartFlowOrbitLiftRescaled_proj_eq_maximalGeodesic_on_Ioo
+    have hEq := ChartFlow.Rescaling.chartFlowOrbitLiftRescaled_proj_eq_maximalGeodesic_on_Ioo
       (I := I) (g := g) (p := p) (v := vb) (T := T) (t' := t') ht'_pos
       (hΦ_initial vb hvb_ball) (hΦ_target vb hvb_ball) (hΦ_phase vb hvb_ball) (s := t) ht_J
     rw [show (t' • vb : TangentSpace I p) = v from hvb_resc] at hEq
     rw [← hEq]; exact hsrc'
 
 def expMapC2Radius (g : SmoothRiemannianMetric I M) (p : M) : ℝ :=
-  min (Classical.choose (Exponential.expMap_contMDiffAt_infty_of_norm_lt (I := I) g p))
+  min (Classical.choose (AwayFromZero.expMap_contMDiffAt_infty_of_norm_lt (I := I) g p))
     (min
       (Classical.choose
         (radial_maximalGeodesic_hasGeodesicEquationAt_of_small (I := I) g p))
       (min
         (Classical.choose
-          (Exponential.maximalGeodesic_rescale_at_one_of_small (I := I) g p))
+          (ChartFlow.Rescaling.maximalGeodesic_rescale_at_one_of_small (I := I) g p))
         (Classical.choose
-          (exists_metric_ball_subset_expMapDiffeo_source (I := I) g p))))
+          (Comparison.InjectivityRadius.exists_metric_ball_subset_expMapDiffeo_source (I := I) g p))))
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma expMapC2Radius_pos (g : SmoothRiemannianMetric I M) (p : M) :
@@ -203,13 +197,13 @@ lemma expMapC2Radius_pos (g : SmoothRiemannianMetric I M) (p : M) :
   rw [expMapC2Radius, lt_min_iff, lt_min_iff, lt_min_iff]
   refine ⟨?_, ?_, ?_, ?_⟩
   · exact (Classical.choose_spec
-      (Exponential.expMap_contMDiffAt_infty_of_norm_lt (I := I) g p)).1
+      (AwayFromZero.expMap_contMDiffAt_infty_of_norm_lt (I := I) g p)).1
   · exact (Classical.choose_spec
       (radial_maximalGeodesic_hasGeodesicEquationAt_of_small (I := I) g p)).1
   · exact (Classical.choose_spec
-      (Exponential.maximalGeodesic_rescale_at_one_of_small (I := I) g p)).1
+      (ChartFlow.Rescaling.maximalGeodesic_rescale_at_one_of_small (I := I) g p)).1
   · exact (Classical.choose_spec
-      (exists_metric_ball_subset_expMapDiffeo_source (I := I) g p)).1
+      (Comparison.InjectivityRadius.exists_metric_ball_subset_expMapDiffeo_source (I := I) g p)).1
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem expMap_contMDiffAt_infty_of_norm_lt_radius
@@ -219,11 +213,11 @@ theorem expMap_contMDiffAt_infty_of_norm_lt_radius
       (fun u : E => (expMap (I := I) g p (show TangentSpace I p from u) : M)) w := by
   have hle : expMapC2Radius (I := I) g p ≤
       Classical.choose
-        (Exponential.expMap_contMDiffAt_infty_of_norm_lt (I := I) g p) := by
+        (AwayFromZero.expMap_contMDiffAt_infty_of_norm_lt (I := I) g p) := by
     rw [expMapC2Radius]
     exact min_le_left _ _
   exact (Classical.choose_spec
-    (Exponential.expMap_contMDiffAt_infty_of_norm_lt (I := I) g p)).2 w
+    (AwayFromZero.expMap_contMDiffAt_infty_of_norm_lt (I := I) g p)).2 w
       (lt_of_lt_of_le hw hle)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -239,7 +233,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma radial_hasGeodesicEquationAt_of_norm_lt_radius
     (g : SmoothRiemannianMetric I M) (p : M) {v : TangentSpace I p}
     (hv : ‖(v : E)‖ < expMapC2Radius (I := I) g p) (t : ℝ) (ht : t ∈ Set.Ioo (-1 : ℝ) 2) :
-    Geodesic.HasGeodesicEquationAt (I := I) g
+    Geodesic.Equation.HasGeodesicEquationAt (I := I) g
       (fun s : ℝ => maximalGeodesic (I := I) g p v s) t := by
   have hle : expMapC2Radius (I := I) g p ≤
       Classical.choose
@@ -257,21 +251,21 @@ lemma maximalGeodesic_rescale_of_norm_lt_radius
     maximalGeodesic (I := I) g p (t • v) 1 = maximalGeodesic (I := I) g p v t := by
   have hle : expMapC2Radius (I := I) g p ≤
       Classical.choose
-        (Exponential.maximalGeodesic_rescale_at_one_of_small (I := I) g p) := by
+        (ChartFlow.Rescaling.maximalGeodesic_rescale_at_one_of_small (I := I) g p) := by
     rw [expMapC2Radius]
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   exact (Classical.choose_spec
-    (Exponential.maximalGeodesic_rescale_at_one_of_small (I := I) g p)).2
+    (ChartFlow.Rescaling.maximalGeodesic_rescale_at_one_of_small (I := I) g p)).2
       (lt_of_lt_of_le hv hle) t ht
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma ball_subset_normalChartAt_target
     (g : SmoothRiemannianMetric I M) (p : M) {x : E}
     (hx : ‖x‖ < expMapC2Radius (I := I) g p) :
-    x ∈ (NormalCoordinates.normalChartAt (I := I) g p).target := by
-  rw [NormalCoordinates.normalChartAt_target_eq]
+    x ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).target := by
+  rw [Comparison.NormalCoordinates.normalChartAt_target_eq]
   refine (Classical.choose_spec
-    (exists_metric_ball_subset_expMapDiffeo_source (I := I) g p)).2 ?_
+    (Comparison.InjectivityRadius.exists_metric_ball_subset_expMapDiffeo_source (I := I) g p)).2 ?_
   rw [Metric.mem_ball, dist_zero_right]
   apply lt_of_lt_of_le hx
   rw [expMapC2Radius]
@@ -281,9 +275,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma mem_expMapDiffeo_source_of_norm_lt_radius
     (g : SmoothRiemannianMetric I M) (p : M) {x : E}
     (hx : ‖x‖ < expMapC2Radius (I := I) g p) :
-    x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source := by
+    x ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) g p).source := by
   have := ball_subset_normalChartAt_target (I := I) g p hx
-  rwa [NormalCoordinates.normalChartAt_target_eq] at this
+  rwa [Comparison.NormalCoordinates.normalChartAt_target_eq] at this
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma mem_expDomain_of_norm_lt_radius
@@ -291,91 +285,36 @@ lemma mem_expDomain_of_norm_lt_radius
     (hx : ‖x‖ < expMapC2Radius (I := I) g p) :
     (show TangentSpace I p from x) ∈ expDomain (I := I) g p := by
   classical
-  have hsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
+  have hsrc : x ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) g p).source :=
     mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p hx
   by_cases hx0 : x = 0
   · subst hx0; exact zero_mem_expDomain (I := I) g p
   · by_contra hcon
     have hjunk : expMap (I := I) g p (show TangentSpace I p from x) = p :=
       expMap_of_not_mem_expDomain (I := I) hcon
-    have hΦx : NormalCoordinates.expMapDiffeo (I := I) g p x = p := by
-      rw [NormalCoordinates.expMapDiffeo_apply_eq (I := I) g p hsrc]; exact hjunk
-    have hΦ0 : NormalCoordinates.expMapDiffeo (I := I) g p (0 : E) = p :=
-      NormalCoordinates.expMapDiffeo_zero (I := I) g p
-    have h0src : (0 : E) ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
-      NormalCoordinates.zero_mem_expMapDiffeo_source (I := I) g p
-    have hinj : Set.InjOn (NormalCoordinates.expMapDiffeo (I := I) g p)
-        (NormalCoordinates.expMapDiffeo (I := I) g p).source :=
-      (NormalCoordinates.expMapDiffeo (I := I) g p).toPartialEquiv.injOn
+    have hΦx : Comparison.NormalCoordinates.expMapDiffeo (I := I) g p x = p := by
+      rw [Comparison.NormalCoordinates.expMapDiffeo_apply_eq (I := I) g p hsrc]; exact hjunk
+    have hΦ0 : Comparison.NormalCoordinates.expMapDiffeo (I := I) g p (0 : E) = p :=
+      Comparison.NormalCoordinates.expMapDiffeo_zero (I := I) g p
+    have h0src : (0 : E) ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) g p).source :=
+      Comparison.NormalCoordinates.zero_mem_expMapDiffeo_source (I := I) g p
+    have hinj : Set.InjOn (Comparison.NormalCoordinates.expMapDiffeo (I := I) g p)
+        (Comparison.NormalCoordinates.expMapDiffeo (I := I) g p).source :=
+      (Comparison.NormalCoordinates.expMapDiffeo (I := I) g p).toPartialEquiv.injOn
     exact hx0 (hinj hsrc h0src (by rw [hΦx, hΦ0]))
 
 omit [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)] in
-private lemma exists_metricCoerciveConst (g : SmoothRiemannianMetric I M) (p : M) :
+lemma exists_metricCoerciveConst (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ c : ℝ, 0 < c ∧
       (∀ x : E, c * ‖x‖ ^ 2 ≤ g.inner p x x) ∧
       ∀ {d : ℝ}, (∀ x : E, d * ‖x‖ ^ 2 ≤ g.inner p x x) → d ≤ c := by
-  classical
-  have hfin_pos : 0 < Module.finrank ℝ E := Nat.pos_of_ne_zero (NeZero.ne _)
-  let : Nontrivial E := Module.nontrivial_of_finrank_pos hfin_pos
-  have : ProperSpace E := FiniteDimensional.proper_rclike (K := ℝ) (E := E)
-  set B : E →L[ℝ] E →L[ℝ] ℝ := g.inner p with hB_def
-  set Q : E → ℝ := fun x => B x x with hQ
-  have hQcont : Continuous Q := by
-    have : Continuous (fun x : E => B x x) :=
-      (B.continuous₂).comp (continuous_id.prodMk continuous_id)
-    simpa [hQ] using this
-  have hsphere : IsCompact (Metric.sphere (0 : E) 1) := isCompact_sphere 0 1
-  have hsphere_ne : (Metric.sphere (0 : E) 1).Nonempty :=
-    NormedSpace.sphere_nonempty.mpr zero_le_one
-  have hQpos : ∀ x ∈ Metric.sphere (0 : E) 1, (0 : ℝ) < Q x := by
-    intro x hx
-    have hxne : x ≠ 0 := by
-      intro h; rw [h] at hx
-      simp only [mem_sphere_zero_iff_norm, norm_zero] at hx
-      exact (zero_ne_one hx)
-    exact g.pos p x hxne
-  obtain ⟨u₀, hu₀_sphere, hu₀_min⟩ :=
-    hsphere.exists_isMinOn hsphere_ne hQcont.continuousOn
-  set c : ℝ := Q u₀ with hc_def
-  have hc_pos : 0 < c := by
-    rw [hc_def]
-    exact hQpos u₀ hu₀_sphere
-  refine ⟨c, hc_pos, ?_, ?_⟩
-  · intro x
-    change c * ‖x‖ ^ 2 ≤ B x x
-    rcases eq_or_ne x 0 with hx0 | hx0
-    · subst hx0
-      rw [ContinuousLinearMap.map_zero₂, norm_zero]
-      simp
-    · have hnx_pos : 0 < ‖x‖ := norm_pos_iff.mpr hx0
-      set u : E := ‖x‖⁻¹ • x with hu_def
-      have hu_sphere : u ∈ Metric.sphere (0 : E) 1 := by
-        rw [mem_sphere_zero_iff_norm, hu_def, norm_smul]
-        simp only [norm_inv, Real.norm_eq_abs, abs_of_pos hnx_pos]
-        exact inv_mul_cancel₀ (ne_of_gt hnx_pos)
-      have hcuQ : Q u₀ ≤ Q u := hu₀_min hu_sphere
-      have hcu : c ≤ B u u := by
-        simpa only [hc_def, hQ] using hcuQ
-      have hx_eq : x = ‖x‖ • u := by
-        rw [hu_def, smul_smul, mul_inv_cancel₀ (ne_of_gt hnx_pos), one_smul]
-      have hQscale : B x x = ‖x‖ ^ 2 * B u u := by
-        nth_rewrite 1 [hx_eq]
-        nth_rewrite 2 [hx_eq]
-        rw [ContinuousLinearMap.map_smul₂, ContinuousLinearMap.map_smul, smul_eq_mul,
-          smul_eq_mul]
-        ring
-      rw [hQscale]
-      have hsq_nn : 0 ≤ ‖x‖ ^ 2 := sq_nonneg _
-      calc c * ‖x‖ ^ 2 = ‖x‖ ^ 2 * c := by ring
-        _ ≤ ‖x‖ ^ 2 * B u u := mul_le_mul_of_nonneg_left hcu hsq_nn
-  · intro d hd
-    have hu₀_norm : ‖u₀‖ = 1 := by
-      simpa only [mem_sphere_zero_iff_norm] using hu₀_sphere
-    have hdu₀ : d ≤ B u₀ u₀ := by
-      have hdu := hd u₀
-      rw [hu₀_norm, one_pow, mul_one] at hdu
-      exact hdu
-    simpa only [hc_def, hQ] using hdu₀
+  obtain ⟨c, hc, hle, hmax⟩ :=
+    DifferentialGeometry.Analysis.exists_pos_forall_norm_sq_le_quadratic
+      (E := E) (B := g.inner p)
+      (fun x hx => g.pos p x hx)
+  refine ⟨c, hc, hle, ?_⟩
+  intro d hd
+  exact hmax d hd
 
 def metricCoerciveConst (g : SmoothRiemannianMetric I M) (p : M) : ℝ :=
   Classical.choose (exists_metricCoerciveConst (I := I) g p)
@@ -456,11 +395,11 @@ lemma norm_lt_exp_div
 
 section GaussVariation
 
-open Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open _root_.Topology
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [ChartedSpace H M] [CompleteSpace E] in
 lemma gauss_t2Space_base (I : ModelWithCorners ℝ E H) [ChartedSpace H M]
@@ -474,10 +413,6 @@ lemma gauss_t2Space_base (I : ModelWithCorners ℝ E H) [ChartedSpace H M]
       (Bundle.zeroSection E (TangentSpace I)) := fun _ => rfl
   exact (IsEmbedding.of_leftInverse hinv hproj hzero).t2Space
 
-private def gaussVariation (g : SmoothRiemannianMetric I M) (p : M) (v w : E) :
-    ℝ → ℝ → M :=
-  fun s t => expMap (I := I) g p (show TangentSpace I p from (t • (v + s • w)))
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
     [T2Space (TangentBundle I M)] in
 private lemma velocityChartRep_differentiableAt_of_contMDiffAt2
@@ -485,13 +420,13 @@ private lemma velocityChartRep_differentiableAt_of_contMDiffAt2
     DifferentiableAt ℝ
       (chartRepAt (I := I) γ (fun u : ℝ => mfderiv 𝓘(ℝ, ℝ) I γ u (1 : ℝ)) t₀) t₀ := by
   unfold chartRepAt
-  exact MFDerivAlongCurve.velocity_coord_diff (I := I) γ t₀ hγC2
+  exact ParallelTransport.Derivative.velocity_coord_diff (I := I) γ t₀ hγC2
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [T2Space (TangentBundle I M)] in
 private lemma speedSq_hasDerivAt_zero_of_geodesic
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (t₀ : ℝ)
     (hγC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t₀)
-    (hgeo : HasGeodesicEquationAt (I := I) g γ t₀) :
+    (hgeo : Geodesic.Equation.HasGeodesicEquationAt (I := I) g γ t₀) :
     HasDerivAt (fun t : ℝ => g.inner (γ t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))) 0 t₀ := by
   set V : ∀ u, TangentSpace I (γ u) := fun u : ℝ => mfderiv 𝓘(ℝ, ℝ) I γ u (1 : ℝ) with hV
@@ -503,7 +438,7 @@ private lemma speedSq_hasDerivAt_zero_of_geodesic
   have hmc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I) g γ V V t₀
     hγC2.continuousAt hchartDeriv hVdiff hVdiff
   have hzero : covDerivAlong (I := I) g γ V t₀ = 0 :=
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t₀ hγC2 hgeo
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t₀ hγC2 hgeo
   have hval : g.inner (γ t₀) (covDerivAlong (I := I) g γ V t₀) (V t₀)
         + g.inner (γ t₀) (V t₀) (covDerivAlong (I := I) g γ V t₀) = 0 := by
     rw [hzero]; simp
@@ -542,10 +477,10 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma radial_geo_at
     (g : SmoothRiemannianMetric I M) (p : M) (a : E)
     (ha : ‖a‖ < expMapC2Radius (I := I) g p) (t₀ : ℝ) (ht₀ : t₀ ∈ Set.Ioo (0 : ℝ) 1) :
-    HasGeodesicEquationAt (I := I) g
+    Geodesic.Equation.HasGeodesicEquationAt (I := I) g
       (fun u : ℝ => (expMap (I := I) g p (show TangentSpace I p from (u • a)) : M)) t₀ := by
   have htmem : t₀ ∈ Set.Ioo (-1 : ℝ) 2 := ⟨by linarith [ht₀.1], by linarith [ht₀.2]⟩
-  have hgeo : HasGeodesicEquationAt (I := I) g
+  have hgeo : Geodesic.Equation.HasGeodesicEquationAt (I := I) g
       (fun s : ℝ => maximalGeodesic (I := I) g p a s) t₀ :=
     radial_hasGeodesicEquationAt_of_norm_lt_radius (I := I) g p ha t₀ htmem
   have hEvEq : (fun u : ℝ => (expMap (I := I) g p (show TangentSpace I p from (u • a)) : M))
@@ -556,7 +491,7 @@ lemma radial_geo_at
         = maximalGeodesic (I := I) g p a u
     rw [expMap]
     exact maximalGeodesic_rescale_of_norm_lt_radius (I := I) g p ha u hu01
-  exact HasGeodesicEquationAt.congr_of_eventuallyEq_at hEvEq.eq_of_nhds hEvEq hgeo
+  exact Geodesic.Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at hEvEq.eq_of_nhds hEvEq hgeo
 
 private def expMapModel (g : SmoothRiemannianMetric I M) (p : M) (b : E) : M :=
   expMap (I := I) g p ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm b)
@@ -597,7 +532,7 @@ lemma radialCurve_launch_velocity
   have hexp0 : mfderiv 𝓘(ℝ, E) I (expMapModel (I := I) g p) 0 =
       ContinuousLinearMap.id ℝ E := by
     rw [hexpModel]
-    exact mfderiv_expMap_at_zero (I := I) g p
+    exact AtZero.mfderiv_expMap_at_zero (I := I) g p
   have hexpModel0 : expMapModel (I := I) g p 0 = p := by
     change expMap (I := I) g p
       ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm 0) = p
@@ -607,7 +542,7 @@ lemma radialCurve_launch_velocity
   change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun u : ℝ => u • a) 0 (1 : ℝ) = a
   exact hlaunch
 
-private def radialSpeedSq (g : SmoothRiemannianMetric I M) (p : M) (a : E) (t : ℝ) : ℝ :=
+def radialSpeedSq (g : SmoothRiemannianMetric I M) (p : M) (a : E) (t : ℝ) : ℝ :=
   g.inner
     (expMap (I := I) g p (show TangentSpace I p from (t • a)))
     (mfderiv 𝓘(ℝ, ℝ) I
@@ -680,7 +615,7 @@ private lemma radialSpeedSq_eq_inner_of_mem_expDomain
         (fun t ht => (hC2on t ht).continuousAt.continuousWithinAt)
         (fun t ht => velocityChartRep_differentiableAt_of_contMDiffAt2 (I := I) γ t (hC2on t ht))
     have hinner : ContinuousOn (fun t : ℝ => g.inner (γ t) (V t) (V t)) (Set.Icc (0 : ℝ) 1) :=
-      Variation.continuousOn_g_inner_along_curve (I := I) g hsec hsec
+      Comparison.Variation.SecondVariation.continuousOn_g_inner_along_curve (I := I) g hsec hsec
     exact (hinner 0 ⟨le_refl 0, by norm_num⟩)
   have h0val : radialSpeedSq (I := I) g p a 0 = radialSpeedSq (I := I) g p a t₀ := by
     have h1 : Filter.Tendsto (radialSpeedSq (I := I) g p a)
@@ -801,7 +736,7 @@ private lemma longitVelocityChartRep_differentiableAt_of_contDiffAt2
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
     [T2Space (TangentBundle I M)] in
-private lemma launchSpeedSq_s_hasDerivAt
+lemma hasDerivAt_inner_add_smul_zero
     (g : SmoothRiemannianMetric I M) (p : M) (v w : E) :
     HasDerivAt (fun s : ℝ => g.inner p (v + s • w) (v + s • w))
       (2 * g.inner p v w) 0 := by
@@ -918,24 +853,6 @@ private lemma gauss_phi_hasDerivAt
       exact (contMDiffAt_expMap (I := I) g p
         (hTube 0 t₀ ⟨ht₀.1.le, ht₀.2.le⟩)).of_le (by decide)
     exact hexp.comp (0, t₀) hbase
-  have hF2 : ContDiffAt ℝ 2 (fun q : ℝ × ℝ => extChartAt I (F 0 t₀) (F q.1 q.2)) (0, t₀) := by
-    have hext : ContMDiffAt I 𝓘(ℝ, E) 2 (extChartAt I (F 0 t₀)) (F 0 t₀) :=
-      contMDiffAt_extChartAt (I := I) (x := F 0 t₀)
-    have hcomp : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) 2
-        (fun q : ℝ × ℝ => extChartAt I (F 0 t₀) (F q.1 q.2)) (0, t₀) :=
-      hext.comp (0, t₀) hFjoint
-    rw [← contMDiffAt_iff_contDiffAt, modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-    exact hcomp
-  have htransverse_cont : ContinuousAt (fun s : ℝ => F s t₀) 0 := by
-    have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 2 (fun s : ℝ => (s, t₀)) 0 :=
-      (contMDiff_id.prodMk contMDiff_const).contMDiffAt
-    exact (hFjoint.comp 0 hincl).continuousAt
-  have hcentral_cont : ContinuousAt (fun u : ℝ => F 0 u) t₀ := by
-    have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 2 (fun u : ℝ => ((0 : ℝ), u)) t₀ :=
-      (contMDiff_const.prodMk contMDiff_id).contMDiffAt
-    exact (hFjoint.comp t₀ hincl).continuousAt
-  have hslice_u_ev : ∀ᶠ s in nhds (0 : ℝ), ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun u : ℝ => F s u) t₀ :=
-    Filter.Eventually.of_forall hslice_u_all
   have hslice_v_ev : ∀ᶠ v' in nhds t₀, ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun u : ℝ => F u v') 0 := by
     have ht₀dom : (show TangentSpace I p from t₀ • v) ∈
         expDomain (I := I) g p := by
@@ -965,53 +882,15 @@ private lemma gauss_phi_hasDerivAt
       rw [hval]
       exact (contMDiffAt_expMap (I := I) g p hv').of_le (by decide)
     exact hexp.comp 0 hbase
-  have hcommute :
-      covDerivAlong (I := I) g (fun s : ℝ => F s t₀)
-          (fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ)) 0
-        = covDerivAlong (I := I) g (fun u : ℝ => F 0 u)
-          (fun u : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => F s u) 0 (1 : ℝ)) t₀ :=
-    covDerivAlong_commute_transverse_longitudinal_of_variation (I := I) g F t₀ hF2 hslice_u_ev
-      hslice_v_ev
-      htransverse_cont hcentral_cont
-  set γ : ℝ → M := fun t : ℝ => F 0 t with hγ
-  set V : ∀ t, TangentSpace I (γ t) :=
-    fun t : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F 0 u) t (1 : ℝ) with hVdef
-  set W : ∀ t, TangentSpace I (γ t) :=
-    fun t : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F u t) 0 (1 : ℝ) with hWdef
-  have hγC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t₀ := hslice_u_all 0
-  have hγgeo : HasGeodesicEquationAt (I := I) g γ t₀ := by
-    rw [show γ = (fun t : ℝ => (expMap (I := I) g p
+  have hγgeo : Geodesic.Equation.HasGeodesicEquationAt (I := I) g (fun t : ℝ => F 0 t) t₀ := by
+    rw [show (fun t : ℝ => F 0 t) = (fun t : ℝ => (expMap (I := I) g p
       (show TangentSpace I p from (t • v)) : M)) from hcentral_eq]
     exact hasGeodesicEquationAt_expMap_smul (I := I) g p (show TangentSpace I p from v)
       (by simpa only [hclamp0, zero_smul, add_zero] using!
         hTube 0 t₀ ⟨ht₀.1.le, ht₀.2.le⟩)
-  have hVdiff : DifferentiableAt ℝ (chartRepAt (I := I) γ V t₀) t₀ :=
-    velocityChartRep_differentiableAt_of_contMDiffAt2 (I := I) γ t₀ hγC2
-  have hWdiff : DifferentiableAt ℝ (chartRepAt (I := I) γ W t₀) t₀ := by
-    have hslice_v_md : ∀ᶠ v' in nhds t₀,
-        MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u : ℝ => F u v') 0 := by
-      filter_upwards [hslice_v_ev] with v' hv' using hv'.mdifferentiableAt (by decide)
-    exact variationFieldChartRep_differentiableAt_of_contDiffAt2 (I := I) F t₀ hF2
-      hcentral_cont hslice_v_md
-  have hchartDeriv : DifferentiableAt ℝ (chartCurve (I := I) (γ t₀) γ) t₀ := by
-    have hmdiff : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 2 ((extChartAt I (γ t₀)) ∘ γ) t₀ :=
-      (contMDiffAt_extChartAt (I := I) (x := γ t₀) (n := 2)).comp t₀ hγC2
-    exact (contMDiffAt_iff_contDiffAt.mp hmdiff).differentiableAt (by norm_num)
-  have hφ_mc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I) g γ V W t₀
-    hγC2.continuousAt hchartDeriv hVdiff hWdiff
-  have hV_velocity : V = fun t : ℝ => (mfderiv 𝓘(ℝ, ℝ) I γ t : ℝ →L[ℝ] _) (1 : ℝ) := rfl
-  have hVcov0 : covDerivAlong (I := I) g γ V t₀ = 0 := by
-    rw [hV_velocity]
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t₀ hγC2 hγgeo
-  have hWcov_eq : covDerivAlong (I := I) g γ W t₀
-      = covDerivAlong (I := I) g (fun s : ℝ => F s t₀)
-          (fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ)) 0 := by
-    rw [hγ, hWdef]; exact hcommute.symm
-  set σ : ℝ → M := fun s : ℝ => F s t₀ with hσ
-  set U : ∀ s, TangentSpace I (σ s) :=
-    fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ) with hUdef
-  have hU0_eq_Vt₀ : U 0 = V t₀ := rfl
-  have hspeed_eq : (fun s : ℝ => g.inner (σ s) (U s) (U s))
+  have hspeed_eq : (fun s : ℝ => g.inner (F s t₀)
+      (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ))
+      (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ)))
       =ᶠ[nhds (0 : ℝ)] (fun s : ℝ => g.inner p (v + (gaussClamp δ s) • w)
         (v + (gaussClamp δ s) • w)) := by
     filter_upwards with s
@@ -1029,81 +908,27 @@ private lemma gauss_phi_hasDerivAt
     rw [hcomp]
     have hbase : HasDerivAt (fun r : ℝ => g.inner p (v + r • w) (v + r • w))
         (2 * g.inner p v w) (gaussClamp δ 0) := by
-      rw [gaussClamp_zero δ]; exact launchSpeedSq_s_hasDerivAt (I := I) g p v w
-    have hchain := hbase.scomp 0 hclamp_deriv
-    simpa using hchain
-  have hσC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 σ 0 := by
-    have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 2 (fun s : ℝ => (s, t₀)) 0 :=
-      (contMDiff_id.prodMk contMDiff_const).contMDiffAt
-    exact hFjoint.comp 0 hincl
-  have hσchartDeriv : DifferentiableAt ℝ (chartCurve (I := I) (σ 0) σ) 0 := by
-    have hmdiff : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 2 ((extChartAt I (σ 0)) ∘ σ) 0 :=
-      (contMDiffAt_extChartAt (I := I) (x := σ 0) (n := 2)).comp 0 hσC2
-    exact (contMDiffAt_iff_contDiffAt.mp hmdiff).differentiableAt (by norm_num)
-  have hslice_u_md : ∀ᶠ s in nhds (0 : ℝ),
-      MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ := by
-    filter_upwards [hslice_u_ev] with s hs using hs.mdifferentiableAt (by decide)
-  have hUdiff : DifferentiableAt ℝ (chartRepAt (I := I) σ U 0) 0 :=
-    longitVelocityChartRep_differentiableAt_of_contDiffAt2 (I := I) F t₀ hF2
-      htransverse_cont hslice_u_md
-  have hσ_mc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I) g σ U U 0
-    hσC2.continuousAt hσchartDeriv hUdiff hUdiff
-  have hspeed_hasDerivAt :
-      HasDerivAt (fun s : ℝ => g.inner (σ s) (U s) (U s)) (2 * g.inner p v w) 0 :=
+      rw [gaussClamp_zero δ]; exact hasDerivAt_inner_add_smul_zero (I := I) g p v w
+    have hchain := hbase.comp 0 hclamp_deriv
+    simpa only [mul_one] using hchain
+  have hspeed_hasDerivAt : HasDerivAt
+      (fun s : ℝ => g.inner (F s t₀)
+        (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ))
+        (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ)))
+      (2 * g.inner p v w) 0 :=
     hlaunch_sq_deriv.congr_of_eventuallyEq hspeed_eq
-  have hcov_val :
-      g.inner (σ 0) (covDerivAlong (I := I) g σ U 0) (U 0)
-        + g.inner (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0)
-      = 2 * g.inner p v w :=
-    hσ_mc.unique hspeed_hasDerivAt
-  have hσ0 : σ 0 = γ t₀ := rfl
-  have hcov_symm :
-      g.inner (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0)
-        = g.inner (σ 0) (covDerivAlong (I := I) g σ U 0) (U 0) :=
-    g.symm (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0)
-  have hcov_single :
-      g.inner (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0) = g.inner p v w := by
-    have h2 : 2 * g.inner (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0)
-        = 2 * g.inner p v w := by
-      rw [two_mul]
-      nth_rewrite 1 [hcov_symm]
-      exact hcov_val
-    linarith [h2]
-  have hsecond_term :
-      g.inner (γ t₀) (V t₀) (covDerivAlong (I := I) g γ W t₀) = g.inner p v w := by
-    rw [hWcov_eq]
-    rw [show V t₀ = U 0 from hU0_eq_Vt₀.symm, ← hσ0]
-    exact hcov_single
-  have hfirst_term :
-      g.inner (γ t₀) (covDerivAlong (I := I) g γ V t₀) (W t₀) = 0 := by
-    rw [hVcov0]; simp
-  have hφ_value :
-      g.inner (γ t₀) (covDerivAlong (I := I) g γ V t₀) (W t₀)
-        + g.inner (γ t₀) (V t₀) (covDerivAlong (I := I) g γ W t₀)
-      = g.inner p v w := by
-    rw [hfirst_term, hsecond_term, zero_add]
-  have hφ_fun : (fun t : ℝ => g.inner (γ t) (V t) (W t))
-      = (fun t : ℝ => g.inner
-          (expMap (I := I) g p (show TangentSpace I p from (t • (v + (gaussClamp δ 0) • w))))
-          (mfderiv 𝓘(ℝ, ℝ) I
-            (fun u : ℝ => (expMap (I := I) g p
-              (show TangentSpace I p from (u • (v + (gaussClamp δ 0) • w))) : M)) t (1 : ℝ))
-          (mfderiv 𝓘(ℝ, ℝ) I
-            (fun u : ℝ => (expMap (I := I) g p
-              (show TangentSpace I p from (t • (v + (gaussClamp δ u) • w))) : M)) 0 (1 : ℝ))) :=
-    rfl
-  rw [← hφ_fun, ← hφ_value]
-  exact hφ_mc
+  exact hasDerivAt_inner_velocity_variationField (I := I) g F t₀ (g.inner p v w)
+    hFjoint hslice_u_all hslice_v_ev hγgeo hspeed_hasDerivAt
 
 end GaussVariation
 
 section GaussAssembly
 
-open Topology
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open _root_.Topology
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem mfderiv_exp_radial
@@ -1216,7 +1041,7 @@ private lemma gauss_phi_continuousOn
       (fun t : ℝ => (TotalSpace.mk' E (γ t) (W t) : TangentBundle I M)) (Set.Icc (0 : ℝ) 1) :=
     sectionAlongCurve_continuousOn_totalSpace (I := I) γ W
       (fun t ht => (hγC2 t ht).continuousAt.continuousWithinAt) hWdiff
-  exact Variation.continuousOn_g_inner_along_curve (I := I) g hsecV hsecW
+  exact Comparison.Variation.SecondVariation.continuousOn_g_inner_along_curve (I := I) g hsecV hsecW
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 private lemma exists_gauss_tube
@@ -1275,7 +1100,7 @@ theorem gauss_lemma
           (fun u : E => expMap (I := I) g p (show TangentSpace I p from u)) v
           (show TangentSpace I p from w)) =
       g.inner p v w := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hdom : ∀ t ∈ Set.Icc (0 : ℝ) 1,
       (show TangentSpace I p from t • v) ∈ expDomain (I := I) g p :=
     fun _ ht => smul_mem_expDomain hv ht
@@ -1469,7 +1294,7 @@ theorem gauss_lemma_smul
     have hA : A = ContinuousLinearMap.id ℝ E := by
       dsimp only [A]
       rw [zero_smul]
-      exact mfderiv_expMap_at_zero (I := I) g p
+      exact AtZero.mfderiv_expMap_at_zero (I := I) g p
     have hp : expMap (I := I) g p (show TangentSpace I p from (0 : ℝ) • x) = p :=
       (congrArg (fun v : E => expMap (I := I) g p (show TangentSpace I p from v))
         (zero_smul ℝ x)).trans (expMap_zero (I := I) g p)
@@ -1492,7 +1317,7 @@ theorem inner_curveVelocity_expMap_smul
     (g : SmoothRiemannianMetric I M) (p : M) (x : E) {t : ℝ}
     (ht : (show TangentSpace I p from t • x) ∈ expDomain (I := I) g p) :
     let γ : ℝ → M := fun r => expMap (I := I) g p (show TangentSpace I p from r • x)
-    g.inner (γ t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t) =
+    g.inner (γ t) (ParallelTransport.curveVelocity (I := I) γ t) (ParallelTransport.curveVelocity (I := I) γ t) =
       g.inner p x x := by
   have hv := mfderiv_expMap_smul (I := I) g p x t ht
   exact (congrArg₂ (fun v w : E => g.inner
@@ -1527,17 +1352,16 @@ end GaussAssembly
 
 section RadialLengthEngine
 
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem expMap_normalChartAt (g : SmoothRiemannianMetric I M) (p : M) {x : M}
-    (hx : x ∈ (NormalCoordinates.normalChartAt (I := I) g p).source) :
+    (hx : x ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).source) :
     (expMap (I := I) g p
-      (show TangentSpace I p from (NormalCoordinates.normalChartAt (I := I) g p x))) = x := by
-  have hmem := (NormalCoordinates.normalChartAt (I := I) g p).map_source hx
-  have h2 := NormalCoordinates.normalChartAt_symm_apply (I := I) g p
-    (v := NormalCoordinates.normalChartAt (I := I) g p x) hmem
-  have h1 := NormalCoordinates.normalChartAt_left_inv (I := I) g p hx
+      (show TangentSpace I p from (Comparison.NormalCoordinates.normalChartAt (I := I) g p x))) = x := by
+  have hmem := (Comparison.NormalCoordinates.normalChartAt (I := I) g p).map_source hx
+  have h2 := Comparison.NormalCoordinates.normalChartAt_symm_apply (I := I) g p
+    (v := Comparison.NormalCoordinates.normalChartAt (I := I) g p x) hmem
+  have h1 := Comparison.NormalCoordinates.normalChartAt_left_inv (I := I) g p hx
   rw [← h2, h1]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1570,8 +1394,8 @@ private theorem gauss_radial_lower_bound
     have key : B u β + α * B u u = B u ζ := by
       calc B u β + α * B u u = B u (β + α • u) := by rw [map_add, map_smul, smul_eq_mul]
         _ = B u ζ := by rw [← hdecomp]
-    have hb : B u β = B u ζ - α * B u u := by linarith [key]
-    rw [hb, hα]; field_simp; ring
+    have hb : B u β = B u ζ - α * B u u := eq_sub_of_add_eq key
+    rw [hb, hα, div_mul_cancel₀ _ hune', sub_self]
   have hDζ : D ζ = D β + α • D u := by
     rw [show ζ = β + α • u from hdecomp, map_add, map_smul]
   change B u ζ ^ 2 / B u u ≤ Bq (D ζ) (D ζ)
@@ -1590,9 +1414,12 @@ private theorem gauss_radial_lower_bound
     rcases eq_or_ne (D β) 0 with h | h
     · rw [h]; simp
     · exact (g.pos q (D β) h).le
-  have hlhs : B u ζ ^ 2 / B u u = α^2 * B u u := by rw [hα]; field_simp
+  have hlhs : B u ζ ^ 2 / B u u = α^2 * B u u := by
+    rw [hα]
+    field_simp [hune']
   rw [hlhs]
-  nlinarith [hββ_nn, mul_nonneg (sq_nonneg α) hupos.le]
+  simp only [mul_zero, add_zero]
+  exact le_add_of_nonneg_left hββ_nn
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem gauss_radial_lower_bound_eq_iff
@@ -1628,8 +1455,8 @@ theorem gauss_radial_lower_bound_eq_iff
     have key : B u β + α * B u u = B u ζ := by
       calc B u β + α * B u u = B u (β + α • u) := by rw [map_add, map_smul, smul_eq_mul]
         _ = B u ζ := by rw [← hdecomp]
-    have hb : B u β = B u ζ - α * B u u := by linarith [key]
-    rw [hb, hα]; field_simp; ring
+    have hb : B u β = B u ζ - α * B u u := eq_sub_of_add_eq key
+    rw [hb, hα, div_mul_cancel₀ _ hune', sub_self]
   have hDζ : D ζ = D β + α • D u := by
     rw [show ζ = β + α • u from hdecomp, map_add, map_smul]
   have hexpand : Bq (D ζ) (D ζ)
@@ -1641,13 +1468,17 @@ theorem gauss_radial_lower_bound_eq_iff
     have hdiag' : Bq (D u) (D u) = B u u := hdiag
     have hcross' : Bq (D u) (D β) = 0 := hcross hβ_orth
     rw [hsym, hdiag', hcross']; ring
-  have hlhs : B u ζ ^ 2 / B u u = α^2 * B u u := by rw [hα]; field_simp
+  have hlhs : B u ζ ^ 2 / B u u = α^2 * B u u := by
+    rw [hα]
+    field_simp [hune']
   have hiff_seminorm :
       (B u ζ ^ 2 / B u u = Bq (D ζ) (D ζ)) ↔ Bq (D β) (D β) = 0 := by
     rw [hlhs, hexpand]
     constructor
-    · intro h; linarith
-    · intro h; rw [h]; ring
+    · intro h
+      exact add_right_cancel (h.symm.trans (zero_add _).symm)
+    · intro h
+      rw [h, zero_add]
   have hiff_zero : Bq (D β) (D β) = 0 ↔ D β = 0 := by
     constructor
     · intro h
@@ -1661,17 +1492,17 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem radial_chain_mfderiv
     (g : SmoothRiemannianMetric I M) (p : M) {γ : ℝ → M} {t : ℝ}
     (hγdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
-    (hsrc : γ t ∈ (NormalCoordinates.normalChartAt (I := I) g p).source)
-    (hball : ‖NormalCoordinates.normalChartAt (I := I) g p (γ t)‖ <
+    (hsrc : γ t ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).source)
+    (hball : ‖Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t)‖ <
       expMapC2Radius (I := I) g p)
-    (hev : ∀ᶠ s in nhds t, γ s ∈ (NormalCoordinates.normalChartAt (I := I) g p).source) :
+    (hev : ∀ᶠ s in nhds t, γ s ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).source) :
     mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)
     = mfderiv 𝓘(ℝ, E) I (fun y : E => (expMap (I := I) g p (show TangentSpace I p from y) : M))
-        (NormalCoordinates.normalChartAt (I := I) g p (γ t))
+        (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t))
         (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-          (fun s => NormalCoordinates.normalChartAt (I := I) g p (γ s)) t (1:ℝ)) := by
+          (fun s => Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ s)) t (1:ℝ)) := by
   classical
-  set c := NormalCoordinates.normalChartAt (I := I) g p with hc
+  set c := Comparison.NormalCoordinates.normalChartAt (I := I) g p with hc
   set ψ : ℝ → E := fun s => c (γ s) with hψ
   have hγeq : γ =ᶠ[nhds t] (fun s => expMap (I := I) g p (show TangentSpace I p from ψ s)) := by
     filter_upwards [hev] with s hs
@@ -1682,9 +1513,9 @@ theorem radial_chain_mfderiv
     (expMap_contMDiffAt2_of_norm_lt_radius (I := I) g p hball).mdifferentiableAt (by decide)
   have hψ_diff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ψ t := by
     have hc_diff : MDifferentiableAt I 𝓘(ℝ, E) c (γ t) :=
-      ((NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).mdifferentiableOn one_ne_zero
+      (((Comparison.NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn one_ne_zero
         (γ t) hsrc).mdifferentiableAt
-        ((NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds hsrc)
+        ((Comparison.NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds hsrc)
     exact hc_diff.comp t hγdiff
   rw [show (fun s => expMap (I := I) g p (show TangentSpace I p from ψ s))
       = (fun y : E => (expMap (I := I) g p (show TangentSpace I p from y) : M)) ∘ ψ from rfl,
@@ -1711,24 +1542,24 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem gauss_pointwise_speed_lower_bound
     (g : SmoothRiemannianMetric I M) (p : M) {γ : ℝ → M} {t : ℝ}
     (hγdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
-    (hsrc : γ t ∈ (NormalCoordinates.normalChartAt (I := I) g p).source)
-    (hball : ‖NormalCoordinates.normalChartAt (I := I) g p (γ t)‖ <
+    (hsrc : γ t ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).source)
+    (hball : ‖Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t)‖ <
       expMapC2Radius (I := I) g p)
-    (hune : NormalCoordinates.normalChartAt (I := I) g p (γ t) ≠ 0)
-    (hev : ∀ᶠ s in nhds t, γ s ∈ (NormalCoordinates.normalChartAt (I := I) g p).source) :
-    (g.inner p (NormalCoordinates.normalChartAt (I := I) g p (γ t))
+    (hune : Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t) ≠ 0)
+    (hev : ∀ᶠ s in nhds t, γ s ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) g p).source) :
+    (g.inner p (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t))
         (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-          (fun s => NormalCoordinates.normalChartAt (I := I) g p (γ s)) t (1:ℝ)))^2
-      / g.inner p (NormalCoordinates.normalChartAt (I := I) g p (γ t))
-          (NormalCoordinates.normalChartAt (I := I) g p (γ t))
+          (fun s => Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ s)) t (1:ℝ)))^2
+      / g.inner p (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t))
+          (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t))
     ≤ g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) := by
   have hchain := radial_chain_mfderiv (I := I) g p hγdiff hsrc hball hev
   have hbase : γ t = expMap (I := I) g p
-      (show TangentSpace I p from (NormalCoordinates.normalChartAt (I := I) g p (γ t))) :=
+      (show TangentSpace I p from (Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ t))) :=
     (expMap_normalChartAt (I := I) g p hsrc).symm
   have hkernel := gauss_radial_lower_bound (I := I) g p hball hune
     (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-      (fun s => NormalCoordinates.normalChartAt (I := I) g p (γ s)) t (1:ℝ))
+      (fun s => Comparison.NormalCoordinates.normalChartAt (I := I) g p (γ s)) t (1:ℝ))
   rw [← hbase] at hkernel
   rw [hchain]
   exact hkernel
@@ -1737,6 +1568,6 @@ end RadialLengthEngine
 
 end GaussLemma
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Exponential.GaussLemma

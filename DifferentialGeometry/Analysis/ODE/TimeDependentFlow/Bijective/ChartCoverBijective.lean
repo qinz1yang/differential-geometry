@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.Selection
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
+module
 
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
+
+public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

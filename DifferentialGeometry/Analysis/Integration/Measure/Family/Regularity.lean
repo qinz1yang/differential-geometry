@@ -1,12 +1,18 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Defs
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Defs
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+
+public section
 
 /-!
 # A chart-local constructor for `MetricFamilyRegularAt`
 
 `MetricFamilyRegularAt` is the regularity hypothesis of
-`Integral.Measure.volume_variation_formula`. Its only constructor,
+`Analysis.Integration.Measure.Family.volume_variation_formula`. Its only constructor,
 `MetricFamilyRegularAt.of_chartGram_timeDeriv`, asks for continuity of the chart Gram
 entries and of their time derivative as functions on `ℝ × M`, restricted to
 `Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet`.
@@ -16,7 +22,7 @@ That shape is awkward to verify, because the data one actually has is usually a 
 by transporting along `extChartAt I x₀`:
 
 * the chart Gram entries are read on `ℝ × E` through the library's own
-  `Geometry.Operator.chartGramOnE`, at the metric of each time;
+  `Geometry.Metric.Coordinates.chartGramOnE`, at the metric of each time;
 * `MetricFamilyRegularAt.of_chartGramOnE` builds `MetricFamilyRegularAt` from the
   derivative property together with continuity *on the chart target*, where ordinary
   Fréchet calculus applies.
@@ -38,9 +44,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -51,18 +57,18 @@ lemma chartGramOnE_extChartAt
     (g_fam : ℝ → SmoothRiemannianMetric I M) (x₀ : M)
     (i j : Fin (Module.finrank ℝ E)) (t : ℝ) {x : M}
     (hx : x ∈ (extChartAt I x₀).source) :
-    DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_fam t) x₀ i j
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_fam t) x₀ i j
       (extChartAt I x₀ x) =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam t) x₀ x i j := by
-  rw [DifferentialGeometry.Geometry.Operator.chartGramOnE, (extChartAt I x₀).left_inv hx]
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam t) x₀ x i j := by
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE, (extChartAt I x₀).left_inv hx]
 
 omit [Module.Finite ℝ E] in
 /-- The trivialization base set is contained in the source of the extended chart. -/
 lemma baseSet_subset_extChartAt_source (x₀ : M) :
     (trivializationAt E (TangentSpace I) x₀).baseSet ⊆ (extChartAt I x₀).source := by
-  rw [DifferentialGeometry.Tensor.Coordinates.extChartAt_source_eq_chartAt_source (I := I)]
+  rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
   exact subset_of_eq
-    (DifferentialGeometry.Tensor.Coordinates.trivializationAt_baseSet_eq_chartAt_source
+    (DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source
       (I := I) x₀)
 
 /-- **Chart-local constructor for `MetricFamilyRegularAt`.**
@@ -71,22 +77,22 @@ The time derivative is supplied as a function `D` of a time and a point of the m
 and the two continuity conditions are imposed on the chart target, where they are ordinary
 statements about functions on `ℝ × E`. -/
 theorem MetricFamilyRegularAt.of_chartGramOnE
-    {g_fam : ℝ → SmoothRiemannianMetric I M} {t₀ : ℝ}
+    {g_fam : ℝ → SmoothRiemannianMetric I M}
     (D : M → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ → E → ℝ)
     (hderiv : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)) (t : ℝ) {x : M},
       x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet →
       HasDerivAt
         (fun s : ℝ ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) x₀ x i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam s) x₀ x i j)
         (D x₀ i j t (extChartAt I x₀ x)) t)
     (hcontG : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn (fun p : ℝ × E ↦
-        DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_fam p.1) x₀ i j p.2)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_fam p.1) x₀ i j p.2)
         (univ ×ˢ (extChartAt I x₀).target))
     (hcontD : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn (fun p : ℝ × E ↦ D x₀ i j p.1 p.2)
         (univ ×ˢ (extChartAt I x₀).target)) :
-    MetricFamilyRegularAt (I := I) g_fam t₀ := by
+    MetricFamilyRegularAt (I := I) g_fam := by
   refine MetricFamilyRegularAt.of_chartGram_timeDeriv (I := I) ?_
   intro x₀ i j
   refine ⟨fun t x ↦ D x₀ i j t (extChartAt I x₀ x), ?_, ?_, ?_⟩
@@ -135,8 +141,8 @@ integrand agree near that time with one that *is* globally regular. -/
 theorem volume_variation_formula_of_eventuallyEq
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g_fam : ℝ → SmoothRiemannianMetric I M} {f f' : ℝ → M → ℝ} {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g_fam t₀)
-    (hf' : FunctionRegularAt (M := M) f' t₀)
+    (hg : MetricFamilyRegularAt (I := I) g_fam)
+    (hf' : FunctionRegularAt f')
     (hff : ∀ᶠ s in nhds t₀, f s = f' s) :
     HasDerivAt
       (fun s : ℝ ↦ ∫ x, f s x ∂(riemannianMeasureFamily (I := I) (M := M) g_fam s))
@@ -166,4 +172,4 @@ theorem volume_variation_formula_of_eventuallyEq
   filter_upwards [hff] with s hs
   rw [hs]
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Family

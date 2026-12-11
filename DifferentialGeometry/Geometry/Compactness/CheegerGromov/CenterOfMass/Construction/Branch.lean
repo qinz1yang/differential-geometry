@@ -1,14 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.Branch
+module
 
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.BranchScale
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CageScale
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Construction.ChartSolution
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Construction.Extension
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Smoothness
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Construction.ChartSolution
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Construction.Extension
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.CageScale
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -16,18 +14,18 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace CenterOfMass.Construction
 
-open Bundle Manifold Set TopologicalSpace
-open scoped ContDiff Manifold Topology
+open _root_.Bundle _root_.Manifold Set TopologicalSpace
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Exponential.NormalBall
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -36,29 +34,26 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 def HasControlledLiveNormalBranches
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
-    (hcomplete : SeqMetricComplete (I := I) X)
-    (hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M)
-    (aMin : Real) (q : LiveSlot L pb r → NNReal)
-    (δ : LiveSlot L pb r → Real) : Prop :=
-  ∀ gamma : LiveSlot L pb r,
-    HasControlledNormalBranch (I := I) (X.obj (L.φ n))
-      (hcomplete.complete (L.φ n)) (hconn (L.φ n))
-      (seqCenterD hd P L n (gamma.1 : Nat)) (q gamma) (δ gamma)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
+    (aMin : Real) (q : Gluing.CenterMap.LiveSlot L pb r → NNReal)
+    (δ : Gluing.CenterMap.LiveSlot L pb r → Real) : Prop :=
+  ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
+    NormalCoordinates.DiagonalInverse.HasControlledNormalBranch (I := I) (X.obj (L.φ n))
+      (hcomplete.complete (L.φ n))
+      (Gluing.CenterMap.seqCenterD hd P L n (gamma.1 : Nat)) (q gamma) (δ gamma)
       (aMin * hd.mu (L.rInf (gamma.1 : Nat) + 1))
 
 theorem exists_slot_min
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb)
     (hre : hd.RealizesDistance)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M) :
@@ -67,32 +62,32 @@ theorem exists_slot_min
         (E × E) →L[Real] (E × E))‖₊
     let T : NNReal := N⁻¹
     ∃ aMin : Real, 0 < aMin ∧
-      ∀ {D : Real} (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-        (L : NetLimitData hd D P)
+      ∀ {D : Real} (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+        (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
         (pb : hd.PackingBound D) (r : Real),
-        ∃ q : LiveSlot L pb r → NNReal,
-          ∃ δ : LiveSlot L pb r → Real,
-            (∀ gamma : LiveSlot L pb r,
+        ∃ q : Gluing.CenterMap.LiveSlot L pb r → NNReal,
+          ∃ δ : Gluing.CenterMap.LiveSlot L pb r → Real,
+            (∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
               let Rgamma := L.rInf (gamma.1 : Nat) + 1
               let rho := aMin * hd.mu Rgamma
               0 < q gamma ∧ 0 < δ gamma ∧ 0 < rho ∧
                 2 * rho < (q gamma : Real)) ∧
-            (∀ gamma : LiveSlot L pb r,
+            (∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
               6 * (q gamma : Real) <
                 h.phaseRadius (L.rInf (gamma.1 : Nat) + 1)) ∧
-            (∀ gamma : LiveSlot L pb r,
+            (∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
               3 * hb.metricC 1 * (2 * (q gamma : Real)) ^ 2 ≤
                 (2 / 3 : Real) * (q gamma : Real)) ∧
-            (∀ gamma : LiveSlot L pb r,
-              PhaseFlow.phaseErr (normalPhaseK hb (2 * q gamma)) < T) ∧
-            (∀ gamma : LiveSlot L pb r,
+            (∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
+              PhaseFlow.phaseErr (NormalCoordinates.Phase.normalPhaseK hb (2 * q gamma)) < T) ∧
+            (∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
               N * (T - PhaseFlow.phaseErr
-                    (normalPhaseK hb (2 * q gamma)))⁻¹ *
-                  PhaseFlow.phaseErr (normalPhaseK hb (2 * q gamma)) < 1 / 24) ∧
-            (∀ᶠ k in Filter.atTop, ∀ gamma : LiveSlot L pb r,
+                    (NormalCoordinates.Phase.normalPhaseK hb (2 * q gamma)))⁻¹ *
+                  PhaseFlow.phaseErr (NormalCoordinates.Phase.normalPhaseK hb (2 * q gamma)) < 1 / 24) ∧
+            (∀ᶠ k in Filter.atTop, ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
               let Rgamma := L.rInf (gamma.1 : Nat) + 1
               let rho := aMin * hd.mu Rgamma
-              let x := seqCenterD hd P L k (gamma.1 : Nat)
+              let x := Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)
               letI : TopologicalSpace (X.obj (L.φ k)).M :=
                 (X.obj (L.φ k)).topology
               letI : ChartedSpace H (X.obj (L.φ k)).M :=
@@ -102,11 +97,11 @@ theorem exists_slot_min
               letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
                 (X.obj (L.φ k)).t2TangentBundle
               Metric.ball (0 : E) rho ⊆
-                normalQuarter (I := I) (X.obj (L.φ k)) x) ∧
-            ∀ᶠ k in Filter.atTop, ∀ gamma : LiveSlot L pb r,
+                NormalCoordinates.Metric.normalQuarter (I := I) (X.obj (L.φ k)) x) ∧
+            ∀ᶠ k in Filter.atTop, ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
               let Rgamma := L.rInf (gamma.1 : Nat) + 1
               let rho := aMin * hd.mu Rgamma
-              let x := seqCenterD hd P L k (gamma.1 : Nat)
+              let x := Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)
               letI : TopologicalSpace (X.obj (L.φ k)).M :=
                 (X.obj (L.φ k)).topology
               letI : ChartedSpace H (X.obj (L.φ k)).M :=
@@ -115,11 +110,11 @@ theorem exists_slot_min
                 (X.obj (L.φ k)).smooth
               letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
                 (X.obj (L.φ k)).t2TangentBundle
-              HasControlledNormalBranch (I := I) (X.obj (L.φ k))
-                  (hcomplete.complete (L.φ k)) (hconn (L.φ k)) x
+              NormalCoordinates.DiagonalInverse.HasControlledNormalBranch (I := I) (X.obj (L.φ k))
+                  (hcomplete.complete (L.φ k)) x
                   (q gamma) (δ gamma) rho ∧
                 rho ≤ hb.radius (L.φ k) x ∧
-                rho / 2 ≤ Geometry.Riemannian.metricCoerciveExpRadius
+                rho / 2 ≤ Exponential.GaussLemma.metricCoerciveExpRadius
                   (I := I) (X.obj (L.φ k)).metric x := by
   classical
   let N : NNReal :=
@@ -127,10 +122,10 @@ theorem exists_slot_min
       (E × E) →L[Real] (E × E))‖₊
   let T : NNReal := N⁻¹
   obtain ⟨aq, aδ, aMin, haq, haδ, haMin, hscale⟩ :=
-    normalMinScale (I := I) h hcomplete hconn
+    NormalCoordinates.DiagonalInverse.normalMinScale (I := I) h hcomplete hconn
   refine ⟨aMin, haMin, ?_⟩
   intro D P L pb r
-  have hslot : ∀ gamma : LiveSlot L pb r,
+  have hslot : ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
       ∃ (q : NNReal) (δ : Real),
         0 < q ∧ 0 < δ ∧
         (q : Real) = aq * hd.mu (L.rInf (gamma.1 : Nat) + 1) ∧
@@ -138,9 +133,9 @@ theorem exists_slot_min
         6 * (q : Real) < h.phaseRadius (L.rInf (gamma.1 : Nat) + 1) ∧
         3 * hb.metricC 1 * (2 * (q : Real)) ^ 2 ≤
           (2 / 3 : Real) * (q : Real) ∧
-        PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) < T ∧
-        N * (T - PhaseFlow.phaseErr (normalPhaseK hb (2 * q)))⁻¹ *
-            PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) < 1 / 24 ∧
+        PhaseFlow.phaseErr (NormalCoordinates.Phase.normalPhaseK hb (2 * q)) < T ∧
+        N * (T - PhaseFlow.phaseErr (NormalCoordinates.Phase.normalPhaseK hb (2 * q)))⁻¹ *
+            PhaseFlow.phaseErr (NormalCoordinates.Phase.normalPhaseK hb (2 * q)) < 1 / 24 ∧
         2 * (aMin * hd.mu (L.rInf (gamma.1 : Nat) + 1)) < (q : Real) ∧
         ∀ k (x : (X.obj k).M),
           hd.dist k x (X.obj k).basepoint ≤ L.rInf (gamma.1 : Nat) + 1 →
@@ -149,11 +144,11 @@ theorem exists_slot_min
           letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
           letI : T2Space (TangentBundle I (X.obj k).M) :=
             (X.obj k).t2TangentBundle
-          HasControlledNormalBranch (I := I) (X.obj k) (hcomplete.complete k)
-              (hconn k) x q δ (aMin * hd.mu (L.rInf (gamma.1 : Nat) + 1)) ∧
+          NormalCoordinates.DiagonalInverse.HasControlledNormalBranch (I := I) (X.obj k) (hcomplete.complete k)
+              x q δ (aMin * hd.mu (L.rInf (gamma.1 : Nat) + 1)) ∧
             aMin * hd.mu (L.rInf (gamma.1 : Nat) + 1) ≤ hb.radius k x ∧
             (aMin * hd.mu (L.rInf (gamma.1 : Nat) + 1)) / 2 ≤
-              Geometry.Riemannian.metricCoerciveExpRadius (I := I) (X.obj k).metric x := by
+              Exponential.GaussLemma.metricCoerciveExpRadius (I := I) (X.obj k).metric x := by
     intro gamma
     apply hscale
     nlinarith [(L.rInf_mem (gamma.1 : Nat)).1]
@@ -185,7 +180,7 @@ theorem exists_slot_min
       ⟨_hq, _hδ, _hqeq, _hδlower, _hqWide, _hqAcc, _herr, hinvErr, _hqMin,
         _hcentres⟩
     exact hinvErr
-  · filter_upwards [liveCenters_rInf hd P hre L pb r] with k hk
+  · filter_upwards [Gluing.Source.liveCenters_rInf hd P hre L pb r] with k hk
     intro gamma
     rcases hdata gamma with
       ⟨_hq, _hδ, _hqeq, _hδlower, hqWide, _hqAcc, _herr, _hinvErr, hqMin,
@@ -202,15 +197,15 @@ theorem exists_slot_min
     have hρphase : aMin * hd.mu (L.rInf (gamma.1 : Nat) + 1) <
         h.phaseRadius (L.rInf (gamma.1 : Nat) + 1) := by
       nlinarith
-    apply (Metric.ball_subset_ball hρphase.le).trans
+    apply (_root_.Metric.ball_subset_ball hρphase.le).trans
     change Metric.ball (0 : E)
         (h.phaseRadius (L.rInf (gamma.1 : Nat) + 1)) ⊆
       Metric.ball (0 : E)
-        (Geometry.Riemannian.expMapC2Radius (I := I)
+        (Exponential.GaussLemma.expMapC2Radius (I := I)
           (X.obj (L.φ k)).metric
-          (seqCenterD hd P L k (gamma.1 : Nat)) / 4)
+          (Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)) / 4)
     exact h.phaseRadius_exp (hk gamma).le
-  · filter_upwards [liveCenters_rInf hd P hre L pb r] with k hk
+  · filter_upwards [Gluing.Source.liveCenters_rInf hd P hre L pb r] with k hk
     intro gamma
     rcases hdata gamma with
       ⟨_hq, _hδ, _hqeq, _hδlower, _hqWide, _hqAcc, _herr, _hinvErr, _hqMin,
@@ -223,46 +218,46 @@ theorem exists_slot_min
       (X.obj (L.φ k)).smooth
     let : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
       (X.obj (L.φ k)).t2TangentBundle
-    exact hcentres (L.φ k) (seqCenterD hd P L k (gamma.1 : Nat)) (hk gamma).le
+    exact hcentres (L.φ k) (Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)) (hk gamma).le
 
 theorem exists_live_dom
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (hre : hd.RealizesDistance) (L : NetLimitData hd D P)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real)
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M) :
     ∃ aρ : Real, 0 < aρ ∧ ∃ (q : NNReal) (δ : Real),
-      ∀ᶠ k in Filter.atTop, ∀ gamma : LiveSlot L pb r,
-        HasNormalBranchDom (I := I) (X.obj (L.φ k))
-          (hcomplete.complete (L.φ k)) (hconn (L.φ k))
-          (seqCenterD hd P L k (gamma.1 : Nat)) q δ
+      ∀ᶠ k in Filter.atTop, ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
+        NormalCoordinates.DiagonalInverse.HasNormalBranchDom (I := I) (X.obj (L.φ k))
+          (hcomplete.complete (L.φ k))
+          (Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)) q δ
           (aρ * hd.mu (2 * hd.lambda D 0 * (pb.A r : Real))) := by
   obtain ⟨aq, aδ, aρ, haq, haδ, haρ, hscale⟩ :=
-    exists_normal_branch_domain_scales (I := I) h hcomplete hconn
+    NormalCoordinates.DiagonalInverse.exists_normal_branch_domain_scales (I := I) h hcomplete hconn
   have hR : 0 ≤ 2 * hd.lambda D 0 * (pb.A r : Real) := by
     exact mul_nonneg
       (mul_nonneg (by norm_num) (hd.lambda_pos hD 0).le) (by positivity)
   obtain ⟨q, δ, hq, hδ, hqeq, hδlower, hqWide, hdom⟩ :=
     hscale (2 * hd.lambda D 0 * (pb.A r : Real)) hR
   refine ⟨aρ, haρ, q, δ, ?_⟩
-  filter_upwards [liveCenters_cage hd hD P hre L pb r] with k hk
-  exact fun gamma => hdom (L.φ k) (seqCenterD hd P L k (gamma.1 : Nat)) (hk gamma)
+  filter_upwards [Gluing.Source.liveCenters_cage hd hD P hre L pb r] with k hk
+  exact fun gamma => hdom (L.φ k) (Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)) (hk gamma)
 
 theorem exists_live_min
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (hre : hd.RealizesDistance) (L : NetLimitData hd D P)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real)
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M) :
@@ -270,7 +265,7 @@ theorem exists_live_min
       let Rlive := 2 * hd.lambda D 0 * (pb.A r : Real)
       let ρ := aMin * hd.mu Rlive
       0 < q ∧ 0 < δ ∧ 0 < ρ ∧ 2 * ρ < (q : Real) ∧
-      ∀ᶠ k in Filter.atTop, ∀ gamma : LiveSlot L pb r,
+      ∀ᶠ k in Filter.atTop, ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
         letI : TopologicalSpace (X.obj (L.φ k)).M :=
           (X.obj (L.φ k)).topology
         letI : ChartedSpace H (X.obj (L.φ k)).M :=
@@ -279,14 +274,14 @@ theorem exists_live_min
           (X.obj (L.φ k)).smooth
         letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
           (X.obj (L.φ k)).t2TangentBundle
-        let x := seqCenterD hd P L k (gamma.1 : Nat)
-        HasControlledNormalBranch (I := I) (X.obj (L.φ k))
-            (hcomplete.complete (L.φ k)) (hconn (L.φ k)) x q δ ρ ∧
+        let x := Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)
+        NormalCoordinates.DiagonalInverse.HasControlledNormalBranch (I := I) (X.obj (L.φ k))
+            (hcomplete.complete (L.φ k)) x q δ ρ ∧
           ρ ≤ hb.radius (L.φ k) x ∧
-          ρ / 2 ≤ Geometry.Riemannian.metricCoerciveExpRadius
+          ρ / 2 ≤ Exponential.GaussLemma.metricCoerciveExpRadius
             (I := I) (X.obj (L.φ k)).metric x := by
   obtain ⟨aq, aδ, aMin, haq, haδ, haMin, hscale⟩ :=
-    normalMinScale (I := I) h hcomplete hconn
+    NormalCoordinates.DiagonalInverse.normalMinScale (I := I) h hcomplete hconn
   let Rlive : Real := 2 * hd.lambda D 0 * (pb.A r : Real)
   have hRlive : 0 ≤ Rlive := by
     dsimp only [Rlive]
@@ -303,7 +298,7 @@ theorem exists_live_min
   refine ⟨aMin, haMin, q, δ, ?_⟩
   dsimp only
   refine ⟨hq, hδ, hρ, h2ρ, ?_⟩
-  filter_upwards [liveCenters_cage hd hD P hre L pb r] with k hk
+  filter_upwards [Gluing.Source.liveCenters_cage hd hD P hre L pb r] with k hk
   intro gamma
   let : TopologicalSpace (X.obj (L.φ k)).M :=
     (X.obj (L.φ k)).topology
@@ -314,16 +309,16 @@ theorem exists_live_min
   let : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
     (X.obj (L.φ k)).t2TangentBundle
   simpa only [Rlive, ρ] using
-    hcentres (L.φ k) (seqCenterD hd P L k (gamma.1 : Nat)) (hk gamma)
+    hcentres (L.φ k) (Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)) (hk gamma)
 
-theorem HasControlledNormalBranch.exists_centerOfMass_equation
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.HasControlledNormalBranch.exists_centerOfMass_equation
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) (k : Nat)
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
-    (hfull : HasControlledNormalBranch (I := I) (X.obj k) hcomplete hconn x q δ ρ)
+    (hfull : NormalCoordinates.DiagonalInverse.HasControlledNormalBranch (I := I) (X.obj k) hcomplete x q δ ρ)
     {ι : Type} [Fintype ι] (mu : ι → Real) (points : ι → (X.obj k).M)
     (join : (X.obj k).M → (X.obj k).M → Real → (X.obj k).M)
     (p : (X.obj k).M) (r R : Real) :
@@ -349,7 +344,7 @@ theorem HasControlledNormalBranch.exists_centerOfMass_equation
       (X.obj k).riemBundle_cont (I := I)
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     ∀ h : CenterOfMassConditions (I := I) (X.obj k).metric mu points join p r,
@@ -358,17 +353,17 @@ theorem HasControlledNormalBranch.exists_centerOfMass_equation
       0 < ρ →
       2 * ρ < (q : Real) →
       ρ ≤ hb.radius k x →
-      ρ / 2 ≤ metricCoerciveExpRadius (I := I) (X.obj k).metric x →
+      ρ / 2 ≤ GaussLemma.metricCoerciveExpRadius (I := I) (X.obj k).metric x →
       ∃ (hq : 0 < q) (e : OpenPartialHomeomorph (E × E) (E × E))
-          (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e),
-        NormalDiagFence (I := I) (X.obj k) x q e ∧
-          let B := IsNormalDiag.toBranch
-            (I := I) (X.obj k) hcomplete hconn x hq he
+          (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e),
+        NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e ∧
+          let B := NormalCoordinates.Phase.IsNormalDiag.toBranch
+            (I := I) (X.obj k) hcomplete x hq he
           let c := centerOfMass (I := I) (X.obj k).metric mu points join p r h
           let xi : ι → E := fun i =>
             NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x (points i)
           normalChartCenterOfMassEquationWithBranch (I := I) (X.obj k).metric
-            (normal_enorm (I := I) (X.obj k)) x B
+            (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x B
             (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x c)
             (mu, xi) = 0 := by
   classical
@@ -394,7 +389,7 @@ theorem HasControlledNormalBranch.exists_centerOfMass_equation
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   intro h hpq hscale hρ hρq hρmetric hρexp
@@ -414,7 +409,7 @@ theorem HasControlledNormalBranch.exists_centerOfMass_equation
       ne_of_lt (hiLt.trans ENNReal.ofReal_lt_top)
     have hiReal : (riemannianEDist I x (points i)).toReal < ρ / 2 :=
       (ENNReal.lt_ofReal_iff_toReal_lt hiFin).mp hiLt
-    exact (NormalCoordMetricBounds.chart_mem_norm_le (I := I) k x (points i)
+    exact (NormalCoordinates.Metric.NormalCoordMetricBounds.chart_mem_norm_le (I := I) k x (points i)
       ⟨hiFin, hiReal.trans_le hρexp⟩).1
   let xi : ι → E := fun i =>
     NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x (points i)
@@ -429,7 +424,7 @@ theorem HasControlledNormalBranch.exists_centerOfMass_equation
         (I := I) (X.obj k).metric x).symm (xi i)) join p r := by
     rw [hdecode]
     exact h
-  dsimp only [HasControlledNormalBranch] at hfull
+  dsimp only [NormalCoordinates.DiagonalInverse.HasControlledNormalBranch] at hfull
   rcases hfull with ⟨hq, e, he, hf, _hclosed, _hδdom, _htransport⟩
   refine ⟨hq, e, he, hf, ?_⟩
   have hpairs' := centerPairs_lt_le (I := I) (X.obj k).metric mu
@@ -446,18 +441,18 @@ theorem HasControlledNormalBranch.exists_centerOfMass_equation
             (I := I) (X.obj k).metric x).symm (xi i))) <
         ENNReal.ofReal (ρ / 2) := by
     simpa only [riemannianEDist_comm] using hpairs'
-  have hz := centerOfMass_normalChartCenterOfMassEquationWithBranch_eq_zero_of_normalBounds (I := I) hb k hcomplete hconn x hq he hf
+  have hz := Gluing.CenterMap.Construction.centerOfMass_normalChartCenterOfMassEquationWithBranch_eq_zero_of_normalBounds (I := I) hb k hcomplete hconn x hq he hf
     mu xi join p r h' hρ hρq hρmetric hρexp hpairs''
   simpa only [xi, hdecode] using hz
 
-theorem HasControlledNormalBranch.exists_centerOfMass_derivative
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.HasControlledNormalBranch.exists_centerOfMass_derivative
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) (k : Nat)
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
-    (hfull : HasControlledNormalBranch (I := I) (X.obj k) hcomplete hconn x q δ ρ)
+    (hfull : NormalCoordinates.DiagonalInverse.HasControlledNormalBranch (I := I) (X.obj k) hcomplete x q δ ρ)
     {ι : Type} [Fintype ι] (mu : ι → Real) (points : ι → (X.obj k).M)
     (join : (X.obj k).M → (X.obj k).M → Real → (X.obj k).M)
     (p : (X.obj k).M) (r R : Real) (hsum : ∑ i, mu i = 1) :
@@ -483,7 +478,7 @@ theorem HasControlledNormalBranch.exists_centerOfMass_derivative
       (X.obj k).riemBundle_cont (I := I)
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     ∀ h : CenterOfMassConditions (I := I) (X.obj k).metric mu points join p r,
@@ -492,12 +487,12 @@ theorem HasControlledNormalBranch.exists_centerOfMass_derivative
       0 < ρ →
       2 * ρ < (q : Real) →
       ρ ≤ hb.radius k x →
-      ρ / 2 ≤ metricCoerciveExpRadius (I := I) (X.obj k).metric x →
+      ρ / 2 ≤ GaussLemma.metricCoerciveExpRadius (I := I) (X.obj k).metric x →
       ∃ (hq : 0 < q) (e : OpenPartialHomeomorph (E × E) (E × E))
-          (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn x q δ e),
-        NormalDiagFence (I := I) (X.obj k) x q e ∧
-          let B := IsNormalDiag.toBranch
-            (I := I) (X.obj k) hcomplete hconn x hq he
+          (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete x q δ e),
+        NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e ∧
+          let B := NormalCoordinates.Phase.IsNormalDiag.toBranch
+            (I := I) (X.obj k) hcomplete x hq he
           let c := centerOfMass (I := I) (X.obj k).metric mu points join p r h
           let z := NormalCoordinates.normalChartAt
             (I := I) (X.obj k).metric x c
@@ -506,24 +501,24 @@ theorem HasControlledNormalBranch.exists_centerOfMass_derivative
           c ∈ (NormalCoordinates.normalChartAt
               (I := I) (X.obj k).metric x).source ∧
             (∀ i, (z, xi i) ∈ e.target) ∧
-              z ∈ normalBall (I := I) (X.obj k) x ∧
+              z ∈ NormalCoordinates.Metric.normalBall (I := I) (X.obj k) x ∧
               normalChartCenterOfMassEquationWithBranch (I := I) (X.obj k).metric
-                  (normal_enorm (I := I) (X.obj k)) x B z (mu, xi) = 0 ∧
+                  (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x B z (mu, xi) = 0 ∧
                 ∃ L : E ≃L[Real] E,
                   HasFDerivAt
                     (fun u : E => normalChartCenterOfMassEquationWithBranch (I := I) (X.obj k).metric
-                      (normal_enorm (I := I) (X.obj k)) x B u (mu, xi))
+                      (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x B u (mu, xi))
                     (L : E →L[Real] E) z ∧
                     ∃ (f : ((ι → Real) × (ι → E)) → E)
                         (Df : ((ι → Real) × (ι → E)) →L[Real] E),
                       f (mu, xi) = z ∧ HasStrictFDerivAt f Df (mu, xi) ∧
                         (∀ᶠ params in nhds (mu, xi),
                           normalChartCenterOfMassEquationWithBranch (I := I) (X.obj k).metric
-                            (normal_enorm (I := I) (X.obj k)) x B
+                            (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x B
                             (f params) params = 0) ∧
                         (∀ᶠ zp in nhds (z, (mu, xi)),
                           normalChartCenterOfMassEquationWithBranch (I := I) (X.obj k).metric
-                              (normal_enorm (I := I) (X.obj k)) x B
+                              (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x B
                               zp.1 zp.2 = 0 →
                             zp.1 = f zp.2) := by
   classical
@@ -549,7 +544,7 @@ theorem HasControlledNormalBranch.exists_centerOfMass_derivative
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   intro h hpq hscale hρ hρq hρmetric hρexp
@@ -569,7 +564,7 @@ theorem HasControlledNormalBranch.exists_centerOfMass_derivative
       ne_of_lt (hiLt.trans ENNReal.ofReal_lt_top)
     have hiReal : (riemannianEDist I x (points i)).toReal < ρ / 2 :=
       (ENNReal.lt_ofReal_iff_toReal_lt hiFin).mp hiLt
-    exact (NormalCoordMetricBounds.chart_mem_norm_le (I := I) k x (points i)
+    exact (NormalCoordinates.Metric.NormalCoordMetricBounds.chart_mem_norm_le (I := I) k x (points i)
       ⟨hiFin, hiReal.trans_le hρexp⟩).1
   let xi : ι → E := fun i =>
     NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x (points i)
@@ -584,7 +579,7 @@ theorem HasControlledNormalBranch.exists_centerOfMass_derivative
         (I := I) (X.obj k).metric x).symm (xi i)) join p r := by
     rw [hdecode]
     exact h
-  dsimp only [HasControlledNormalBranch] at hfull
+  dsimp only [NormalCoordinates.DiagonalInverse.HasControlledNormalBranch] at hfull
   rcases hfull with
     ⟨hq, e, he, hf, _hclosed, _hδdom, _hhom, _hpair, _hinv,
       _hδinv, eta, heta, happrox⟩
@@ -603,11 +598,11 @@ theorem HasControlledNormalBranch.exists_centerOfMass_derivative
             (I := I) (X.obj k).metric x).symm (xi i))) <
         ENNReal.ofReal (ρ / 2) := by
     simpa only [riemannianEDist_comm] using hpairs'
-  have hzero' := centerOfMass_normalChartCenterOfMassEquationWithBranch_eq_zero_of_normalBounds (I := I) hb k hcomplete hconn x hq he hf
+  have hzero' := Gluing.CenterMap.Construction.centerOfMass_normalChartCenterOfMassEquationWithBranch_eq_zero_of_normalBounds (I := I) hb k hcomplete hconn x hq he hf
     mu xi join p r h' hρ hρq hρmetric hρexp hpairs''
   have hzero : normalChartCenterOfMassEquationWithBranch (I := I) (X.obj k).metric
-      (normal_enorm (I := I) (X.obj k)) x
-      (IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete hconn x hq he)
+      (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x
+      (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete x hq he)
       (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x c)
       (mu, xi) = 0 := by
     simpa only [c, xi, hdecode] using hzero'
@@ -620,19 +615,19 @@ theorem HasControlledNormalBranch.exists_centerOfMass_derivative
     (ENNReal.lt_ofReal_iff_toReal_lt hcFin).mp hcLt
   have hcSource : c ∈ (NormalCoordinates.normalChartAt
       (I := I) (X.obj k).metric x).source :=
-    (NormalCoordMetricBounds.chart_mem_norm_le (I := I) k x c
+    (NormalCoordinates.Metric.NormalCoordMetricBounds.chart_mem_norm_le (I := I) k x c
       ⟨hcFin, hcReal.trans_le hρexp⟩).1
   have htgt (i : ι) :
       (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x c,
         xi i) ∈ e.target := by
-    have hdom := (IsNormalDiag.inv_is_min (I := I) hb k hcomplete hconn x
+    have hdom := (NormalCoordinates.Phase.IsNormalDiag.inv_is_min (I := I) hb k hcomplete hconn x
       hq he hf hρ hρq hρmetric hρexp (hpairs i)).choose_spec.1
     simpa only [xi] using
-      IsNormalDiag.target_of_chart_dom (I := I) (X.obj k) hcomplete hconn x
+      NormalCoordinates.Phase.IsNormalDiag.target_of_chart_dom (I := I) (X.obj k) hcomplete hconn x
         hq he hf hcSource (hsrc i) hdom
   have hzNormal :
       NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x c ∈
-        normalBall (I := I) (X.obj k) x := by
+        NormalCoordinates.Metric.normalBall (I := I) (X.obj k) x := by
     have hpre : e.symm
         (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x c,
           xi i0) ∈ Metric.ball (0 : E × E) q := by
@@ -645,24 +640,24 @@ theorem HasControlledNormalBranch.exists_centerOfMass_derivative
     change NormalCoordinates.normalChartAt
       (I := I) (X.obj k).metric x c ∈
         Metric.ball (0 : E)
-          (expMapC2Radius (I := I) (X.obj k).metric x)
+          (GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x)
     with_unfolding_all
       exact hout
   have heta_one : eta < 1 := heta.trans (by norm_num)
-  have hsol := IsNormalDiag.normalChartCenterOfMassEquationWithBranch_has_strict_solution (I := I) (X.obj k) hcomplete hconn x
+  have hsol := NormalCoordinates.Phase.IsNormalDiag.normalChartCenterOfMassEquationWithBranch_has_strict_solution (I := I) (X.obj k) hcomplete hconn x
     hq he hf happrox heta_one
     (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x c)
     mu xi htgt h.μ_nonneg hsum hzero
   simpa only [c, xi] using ⟨hcSource, htgt, hzNormal, hzero, hsol⟩
 
-theorem HasControlledNormalBranch.exists_centerOfMass_solution
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.HasControlledNormalBranch.exists_centerOfMass_solution
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) (k : Nat)
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
-    (hfull : HasControlledNormalBranch (I := I) (X.obj k) hcomplete hconn x q δ ρ)
+    (hfull : NormalCoordinates.DiagonalInverse.HasControlledNormalBranch (I := I) (X.obj k) hcomplete x q δ ρ)
     {ι : Type} [Fintype ι] (mu : ι → Real) (points : ι → (X.obj k).M)
     (join : (X.obj k).M → (X.obj k).M → Real → (X.obj k).M)
     (p : (X.obj k).M) (r R : Real) (hsum : ∑ i, mu i = 1) :
@@ -688,7 +683,7 @@ theorem HasControlledNormalBranch.exists_centerOfMass_solution
       (X.obj k).riemBundle_cont (I := I)
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     ∀ h : CenterOfMassConditions (I := I) (X.obj k).metric mu points join p r,
@@ -697,9 +692,9 @@ theorem HasControlledNormalBranch.exists_centerOfMass_solution
       0 < ρ →
       2 * ρ < (q : Real) →
       ρ ≤ hb.radius k x →
-      ρ / 2 ≤ metricCoerciveExpRadius (I := I) (X.obj k).metric x →
-      HasChartCenterOfMassSolution (I := I) (X.obj k) hcomplete hconn x
-        (c2RadiusNormalBallChart (I := I) (X.obj k) x)
+      ρ / 2 ≤ GaussLemma.metricCoerciveExpRadius (I := I) (X.obj k).metric x →
+      Gluing.CenterMap.Construction.HasChartCenterOfMassSolution (I := I) (X.obj k) hcomplete hconn x
+        (NormalCoordinates.c2RadiusNormalBallChart (I := I) (X.obj k) x)
         (q := q) (delta := δ) mu points join p r h := by
   classical
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -724,7 +719,7 @@ theorem HasControlledNormalBranch.exists_centerOfMass_solution
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   intro h hpq hscale hρ hρq hρmetric hρexp
@@ -744,7 +739,7 @@ theorem HasControlledNormalBranch.exists_centerOfMass_solution
       ne_of_lt (hiLt.trans ENNReal.ofReal_lt_top)
     have hiReal : (riemannianEDist I x (points i)).toReal < ρ / 2 :=
       (ENNReal.lt_ofReal_iff_toReal_lt hiFin).mp hiLt
-    exact (NormalCoordMetricBounds.chart_mem_norm_le (I := I) k x (points i)
+    exact (NormalCoordinates.Metric.NormalCoordMetricBounds.chart_mem_norm_le (I := I) k x (points i)
       ⟨hiFin, hiReal.trans_le hρexp⟩).1
   let xi : ι → E := fun i =>
     NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x (points i)
@@ -759,7 +754,7 @@ theorem HasControlledNormalBranch.exists_centerOfMass_solution
         (I := I) (X.obj k).metric x).symm (xi i)) join p r := by
     rw [hdecode]
     exact h
-  dsimp only [HasControlledNormalBranch] at hfull
+  dsimp only [NormalCoordinates.DiagonalInverse.HasControlledNormalBranch] at hfull
   rcases hfull with
     ⟨hq, e, he, hf, _hclosed, _hδdom, _hhom, _hpair, _hinv,
       _hδinv, eta, heta, happrox⟩
@@ -778,14 +773,14 @@ theorem HasControlledNormalBranch.exists_centerOfMass_solution
             (I := I) (X.obj k).metric x).symm (xi i))) <
         ENNReal.ofReal (ρ / 2) := by
     simpa only [riemannianEDist_comm] using hpairs'
-  have hzero' := centerOfMass_normalChartCenterOfMassEquationWithBranch_eq_zero_of_normalBounds (I := I) hb k hcomplete hconn x
+  have hzero' := Gluing.CenterMap.Construction.centerOfMass_normalChartCenterOfMassEquationWithBranch_eq_zero_of_normalBounds (I := I) hb k hcomplete hconn x
     hq he hf
     mu xi join p r h' hρ hρq hρmetric hρexp hpairs''
   have hzeroB₀ :
       normalChartCenterOfMassEquationWithBranch (I := I) (X.obj k).metric
-        (normal_enorm (I := I) (X.obj k)) x
-        (IsNormalDiag.toBranch (I := I) (X.obj k)
-          hcomplete hconn x hq he)
+        (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x
+        (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) (X.obj k)
+          hcomplete x hq he)
         (NormalCoordinates.normalChartAt
           (I := I) (X.obj k).metric x y) (mu, xi) = 0 := by
     simpa only [y, xi, hdecode] using hzero'
@@ -798,20 +793,20 @@ theorem HasControlledNormalBranch.exists_centerOfMass_solution
     (ENNReal.lt_ofReal_iff_toReal_lt hyFin).mp hyLt
   have hySource : y ∈ (NormalCoordinates.normalChartAt
       (I := I) (X.obj k).metric x).source :=
-    (NormalCoordMetricBounds.chart_mem_norm_le (I := I) k x y
+    (NormalCoordinates.Metric.NormalCoordMetricBounds.chart_mem_norm_le (I := I) k x y
       ⟨hyFin, hyReal.trans_le hρexp⟩).1
   have htgt (i : ι) :
       (NormalCoordinates.normalChartAt
           (I := I) (X.obj k).metric x y,
         xi i) ∈ e.target := by
-    have hdom := (IsNormalDiag.inv_is_min (I := I) hb k hcomplete hconn x
+    have hdom := (NormalCoordinates.Phase.IsNormalDiag.inv_is_min (I := I) hb k hcomplete hconn x
       hq he hf hρ hρq hρmetric hρexp (hpairs i)).choose_spec.1
     simpa only [xi] using
-      IsNormalDiag.target_of_chart_dom (I := I) (X.obj k)
+      NormalCoordinates.Phase.IsNormalDiag.target_of_chart_dom (I := I) (X.obj k)
         hcomplete hconn x hq he hf hySource (hsrc i) hdom
   have hzNormal :
       NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x y ∈
-        normalBall (I := I) (X.obj k) x := by
+        NormalCoordinates.Metric.normalBall (I := I) (X.obj k) x := by
     have hpre : e.symm
         (NormalCoordinates.normalChartAt
           (I := I) (X.obj k).metric x y, xi i₀) ∈
@@ -826,29 +821,29 @@ theorem HasControlledNormalBranch.exists_centerOfMass_solution
     change NormalCoordinates.normalChartAt
       (I := I) (X.obj k).metric x y ∈
         Metric.ball (0 : E)
-          (expMapC2Radius (I := I) (X.obj k).metric x)
+          (GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x)
     with_unfolding_all
       exact hout
-  let c := c2RadiusNormalBallChart (I := I) (X.obj k) x
+  let c := NormalCoordinates.c2RadiusNormalBallChart (I := I) (X.obj k) x
   let z := NormalCoordinates.normalChartAt
     (I := I) (X.obj k).metric x y
   have htgtZ (i : ι) : (z, xi i) ∈ e.target := by
     simpa only [z] using htgt i
-  have hzNormalZ : z ∈ normalBall (I := I) (X.obj k) x := by
+  have hzNormalZ : z ∈ NormalCoordinates.Metric.normalBall (I := I) (X.obj k) x := by
     simpa only [z] using hzNormal
   have hzeroB :
       normalChartCenterOfMassEquationWithBranch (I := I) (X.obj k).metric
-        (normal_enorm (I := I) (X.obj k)) x
-        (IsNormalDiag.toBranch (I := I) (X.obj k)
-          hcomplete hconn x hq he) z (mu, xi) = 0 := by
+        (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x
+        (NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) (X.obj k)
+          hcomplete x hq he) z (mu, xi) = 0 := by
     simpa only [z] using hzeroB₀
   have hzBall : z ∈ Metric.ball (0 : E) c.radius := by
     change z ∈ Metric.ball (0 : E)
-      (expMapC2Radius (I := I) (X.obj k).metric x) at hzNormalZ
+      (GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x) at hzNormalZ
     with_unfolding_all
       exact hzNormalZ
   have hxiBall (i : ι) : xi i ∈ Metric.ball (0 : E) c.radius :=
-    (IsNormalDiag.target_mem_ball (I := I) (X.obj k)
+    (NormalCoordinates.Phase.IsNormalDiag.target_mem_ball (I := I) (X.obj k)
       hcomplete hconn x he hf (htgtZ i)).2
   have hyDecode : c.hom z = y := by
     have hzExpSource : z ∈ (NormalCoordinates.expMapDiffeo
@@ -859,14 +854,14 @@ theorem HasControlledNormalBranch.exists_centerOfMass_solution
     calc
       c.hom z = NormalCoordinates.expMapDiffeo
           (I := I) (X.obj k).metric x z := by
-        simpa only [c] using c2_radius_normal_ball_chart_apply
+        simpa only [c] using NormalCoordinates.c2_radius_normal_ball_chart_apply
           (I := I) (X.obj k) x z
       _ = expMap (I := I) (X.obj k).metric x
           (show TangentSpace I x from z) :=
         NormalCoordinates.expMapDiffeo_apply_eq
           (I := I) (X.obj k).metric x hzExpSource
       _ = y := by
-        simpa only [z] using expMap_normalChartAt
+        simpa only [z] using GaussLemma.expMap_normalChartAt
           (I := I) (X.obj k).metric x hySource
   have hzTarget : c.hom z ∈ c.restrictBall.target := by
     have hmap := c.restrictBall.map_source hzBall
@@ -875,57 +870,57 @@ theorem HasControlledNormalBranch.exists_centerOfMass_solution
   have hyTarget : y ∈ c.restrictBall.target := by
     rw [← hyDecode]
     exact hzTarget
-  let B := IsNormalDiag.toBranch
-    (I := I) (X.obj k) hcomplete hconn x hq he
+  let B := NormalCoordinates.Phase.IsNormalDiag.toBranch
+    (I := I) (X.obj k) hcomplete x hq he
   have hdom (i : ι) :
       (c.hom z, c.hom (xi i)) ∈ B.chartCoordinateDomain c := by
     have hpair :
-        normalPair (I := I) (X.obj k) x (z, xi i) (c := c) ∈ B.dom := by
-      rw [← (IsNormalDiag.branch_coordinate_transport (I := I) (X.obj k)
+        NormalCoordinates.Phase.normalPair (I := I) (X.obj k) x (z, xi i) (c := c) ∈ B.dom := by
+      rw [← (NormalCoordinates.Phase.IsNormalDiag.branch_coordinate_transport (I := I) (X.obj k)
         hcomplete hconn x hq he hf).2.1]
       refine ⟨(z, xi i), htgtZ i, ?_⟩
       exact c.pairHome_apply (z, xi i)
     refine ⟨?_, hzTarget⟩
-    simpa only [normalPair, NormalBallChart.pair] using hpair
-  have hvel : invVelocitySum e mu xi z = 0 :=
-    (IsNormalDiag.normalChartCenterOfMass_zero_iff (I := I) (X.obj k)
+    simpa only [NormalCoordinates.Phase.normalPair, NormalBallChart.pair] using hpair
+  have hvel : NormalCoordinates.invVelocitySum e mu xi z = 0 :=
+    (NormalCoordinates.Phase.IsNormalDiag.normalChartCenterOfMass_zero_iff (I := I) (X.obj k)
       hcomplete hconn x hq he hf z mu xi htgtZ hzNormalZ).mp hzeroB
   have hzeroC :
-      chartCenterOfMassEquation (I := I) (X.obj k).metric
-        (normal_enorm (I := I) (X.obj k)) x c B z (mu, xi) = 0 :=
-    (IsNormalDiag.chartCenterOfMassEquation_zero_iff (I := I) (X.obj k)
+      NormalCoordinates.chartCenterOfMassEquation (I := I) (X.obj k).metric
+        (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x c B z (mu, xi) = 0 :=
+    (NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_zero_iff (I := I) (X.obj k)
       hcomplete hconn x hq he hf z mu xi htgtZ).mpr hvel
-  have hsol := IsNormalDiag.chartCenterOfMassEquation_has_strict_solution (I := I) (X.obj k)
+  have hsol := NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_has_strict_solution (I := I) (X.obj k)
     hcomplete hconn x hq he hf happrox heta_one z mu xi
     htgtZ h.μ_nonneg hsum ⟨hzBall, hxiBall, hdom, hzeroC⟩
-  dsimp only [HasChartCenterOfMassSolution]
+  dsimp only [Gluing.CenterMap.Construction.HasChartCenterOfMassSolution]
   refine ⟨hq, e, he, hf, ?_⟩
   change y ∈ c.restrictBall.target ∧
-    HasCenterOfMassChartSolution (I := I) (X.obj k).metric
-      (normal_enorm (I := I) (X.obj k)) x c B z (mu, xi)
+    NormalCoordinates.HasCenterOfMassChartSolution (I := I) (X.obj k).metric
+      (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x c B z (mu, xi)
   exact ⟨hyTarget, hzBall, hxiBall, hdom, hzeroC, hsol⟩
 
 theorem exists_hat_center_of_mass_equation_at
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D aMin : Real}
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (hre : hd.RealizesDistance) (L : NetLimitData hd D P)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D aMin : Real}
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat)
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (hcomplete : SeqMetricComplete (I := I) X)
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
-    (q : LiveSlot L pb r → NNReal) (δ : LiveSlot L pb r → Real)
-    (hqdata : ∀ gamma : LiveSlot L pb r,
+    (q : Gluing.CenterMap.LiveSlot L pb r → NNReal) (δ : Gluing.CenterMap.LiveSlot L pb r → Real)
+    (hqdata : ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
       let Rgamma := L.rInf (gamma.1 : Nat) + 1
       let rho := aMin * hd.mu Rgamma
       0 < q gamma ∧ 0 < δ gamma ∧ 0 < rho ∧
         2 * rho < (q gamma : Real))
-    (hbranch : ∀ gamma : LiveSlot L pb r,
+    (hbranch : ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
       let Rgamma := L.rInf (gamma.1 : Nat) + 1
       let rho := aMin * hd.mu Rgamma
-      let x0 := seqCenterD hd P L k (gamma.1 : Nat)
+      let x0 := Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)
       letI : TopologicalSpace (X.obj (L.φ k)).M :=
         (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M :=
@@ -934,12 +929,12 @@ theorem exists_hat_center_of_mass_equation_at
         (X.obj (L.φ k)).smooth
       letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
         (X.obj (L.φ k)).t2TangentBundle
-      HasControlledNormalBranch (I := I) (X.obj (L.φ k))
-          (hcomplete.complete (L.φ k)) (hconn (L.φ k)) x0
+      NormalCoordinates.DiagonalInverse.HasControlledNormalBranch (I := I) (X.obj (L.φ k))
+          (hcomplete.complete (L.φ k)) x0
           (q gamma) (δ gamma) rho ∧
         rho ≤ hb.radius (L.φ k) x0 ∧
-        rho / 2 ≤ metricCoerciveExpRadius (I := I) (X.obj (L.φ k)).metric x0)
-    (alpha : LiveSlot L pb r)
+        rho / 2 ≤ GaussLemma.metricCoerciveExpRadius (I := I) (X.obj (L.φ k)).metric x0)
+    (alpha : Gluing.CenterMap.LiveSlot L pb r)
     :
     letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
     letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -967,7 +962,7 @@ theorem exists_hat_center_of_mass_equation_at
     letI : EMetricSpace (X.obj (L.φ k)).M :=
       (X.obj (L.φ k)).emetricSpace (I := I)
     letI : CompleteSpace (X.obj (L.φ k)).M :=
-      MetricComplete.complete (I := I) (X.obj (L.φ k))
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ k))
         (hcomplete.complete (L.φ k))
     letI : MetricSpace (X.obj (L.φ k)).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ k)).M)
@@ -977,29 +972,29 @@ theorem exists_hat_center_of_mass_equation_at
           (X.obj (L.φ k)).M)
         (x : (X.obj (L.φ k)).M) (rad : Real),
       ∀ h : CenterOfMassConditions (I := I) (X.obj (L.φ k)).metric mu points join x rad,
-        x ∈ NetLimitData.hatBall (I := I) (X := X) hd D P L pb r k alpha.1 →
+        x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatBall (I := I) (X := X) hd D P L pb r k alpha.1 →
         ENNReal.ofReal
             (4 * L.lamInf (alpha.1 : Nat) + 2 * rad) <
           ENNReal.ofReal
             ((aMin * hd.mu (L.rInf (alpha.1 : Nat) + 1)) / 2) →
           ∃ (hq : 0 < q alpha)
               (e : OpenPartialHomeomorph (E × E) (E × E))
-              (he : IsNormalDiag (I := I) (X.obj (L.φ k))
-                (hcomplete.complete (L.φ k)) (hconn (L.φ k))
-                (seqCenterD hd P L k (alpha.1 : Nat))
+              (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj (L.φ k))
+                (hcomplete.complete (L.φ k))
+                (Gluing.CenterMap.seqCenterD hd P L k (alpha.1 : Nat))
                 (q alpha) (δ alpha) e),
-            NormalDiagFence (I := I) (X.obj (L.φ k))
-                (seqCenterD hd P L k (alpha.1 : Nat)) (q alpha) e ∧
-              let x0 := seqCenterD hd P L k (alpha.1 : Nat)
-              let B := IsNormalDiag.toBranch (I := I) (X.obj (L.φ k))
-                (hcomplete.complete (L.φ k)) (hconn (L.φ k)) x0 hq he
+            NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj (L.φ k))
+                (Gluing.CenterMap.seqCenterD hd P L k (alpha.1 : Nat)) (q alpha) e ∧
+              let x0 := Gluing.CenterMap.seqCenterD hd P L k (alpha.1 : Nat)
+              let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) (X.obj (L.φ k))
+                (hcomplete.complete (L.φ k)) x0 hq he
               let c := centerOfMass (I := I) (X.obj (L.φ k)).metric
                 mu points join x rad h
               let xi : Fin (pb.A r) → E := fun i =>
                 NormalCoordinates.normalChartAt
                   (I := I) (X.obj (L.φ k)).metric x0 (points i)
               normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ k)).metric
-                (normal_enorm (I := I) (X.obj (L.φ k))) x0 B
+                (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj (L.φ k))) x0 B
                 (NormalCoordinates.normalChartAt
                   (I := I) (X.obj (L.φ k)).metric x0 c)
                 (mu, xi) = 0 := by
@@ -1030,21 +1025,21 @@ theorem exists_hat_center_of_mass_equation_at
   let : EMetricSpace (X.obj (L.φ k)).M :=
     (X.obj (L.φ k)).emetricSpace (I := I)
   let : CompleteSpace (X.obj (L.φ k)).M :=
-    MetricComplete.complete (I := I) (X.obj (L.φ k))
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ k))
       (hcomplete.complete (L.φ k))
   let : MetricSpace (X.obj (L.φ k)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ k)).M)
   intro mu points join x rad h hxhat hradCage
-  let x0 := seqCenterD hd P L k (alpha.1 : Nat)
+  let x0 := Gluing.CenterMap.seqCenterD hd P L k (alpha.1 : Nat)
   let rho0 := aMin * hd.mu (L.rInf (alpha.1 : Nat) + 1)
   rcases hqdata alpha with ⟨hq, _hδ, hρ, hρq⟩
   rcases hbranch alpha with ⟨hfull, hρmetric, hρexp⟩
   have hproper :
       (letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
        dist x x0) < 4 * L.lamInf (alpha.1 : Nat) := by
-    simpa only [x0] using hat_dist_centerD hd P L pb r hxhat
+    simpa only [x0] using Gluing.Source.hat_dist_centerD hd P L pb r hxhat
   have hhd : hd.dist (L.φ k) x x0 < 4 * L.lamInf (alpha.1 : Nat) := by
-    rw [← ProperMetricOn.dist_eq hd hre P (L.φ k) x x0]
+    rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq hd hre P (L.φ k) x x0]
     exact hproper
   have hed : riemannianEDist I x x0 =
       ENNReal.ofReal (hd.dist (L.φ k) x x0) := by
@@ -1053,38 +1048,38 @@ theorem exists_hat_center_of_mass_equation_at
       riemannianEDist I x x0 = edist x x0 :=
         (IsRiemannianManifold.out (I := I) x x0).symm
       _ = ENNReal.ofReal (hd.dist (L.φ k) x x0) := by
-        simpa [PointedRiemannianManifold.emetricSpace] using hrealize
+        simpa [CheegerGromov.Pointed.PointedRiemannianManifold.emetricSpace] using hrealize
   have hpq : dist x x0 ≤ 4 * L.lamInf (alpha.1 : Nat) := by
     rw [HopfRinow.riemMetric_dist_eq, hed,
       ENNReal.toReal_ofReal (hre.dist_nonneg (L.φ k) x x0)]
     exact hhd.le
-  have hresult := HasControlledNormalBranch.exists_centerOfMass_equation (I := I) hb (L.φ k)
+  have hresult := NormalCoordinates.DiagonalInverse.HasControlledNormalBranch.exists_centerOfMass_equation (I := I) hb (L.φ k)
     (hcomplete.complete (L.φ k)) (hconn (L.φ k)) x0 hfull
     mu points join x rad (4 * L.lamInf (alpha.1 : Nat)) h hpq
     hradCage hρ hρq hρmetric hρexp
   simpa only [x0, rho0] using hresult
 
 theorem exists_hat_center_of_mass_solution_at
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D aMin : Real}
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (hre : hd.RealizesDistance) (L : NetLimitData hd D P)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D aMin : Real}
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat)
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (hcomplete : SeqMetricComplete (I := I) X)
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
-    (q : LiveSlot L pb r → NNReal) (δ : LiveSlot L pb r → Real)
-    (hqdata : ∀ gamma : LiveSlot L pb r,
+    (q : Gluing.CenterMap.LiveSlot L pb r → NNReal) (δ : Gluing.CenterMap.LiveSlot L pb r → Real)
+    (hqdata : ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
       let Rgamma := L.rInf (gamma.1 : Nat) + 1
       let rho := aMin * hd.mu Rgamma
       0 < q gamma ∧ 0 < δ gamma ∧ 0 < rho ∧
         2 * rho < (q gamma : Real))
-    (hbranch : ∀ gamma : LiveSlot L pb r,
+    (hbranch : ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
       let Rgamma := L.rInf (gamma.1 : Nat) + 1
       let rho := aMin * hd.mu Rgamma
-      let x0 := seqCenterD hd P L k (gamma.1 : Nat)
+      let x0 := Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)
       letI : TopologicalSpace (X.obj (L.φ k)).M :=
         (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M :=
@@ -1093,12 +1088,12 @@ theorem exists_hat_center_of_mass_solution_at
         (X.obj (L.φ k)).smooth
       letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
         (X.obj (L.φ k)).t2TangentBundle
-      HasControlledNormalBranch (I := I) (X.obj (L.φ k))
-          (hcomplete.complete (L.φ k)) (hconn (L.φ k)) x0
+      NormalCoordinates.DiagonalInverse.HasControlledNormalBranch (I := I) (X.obj (L.φ k))
+          (hcomplete.complete (L.φ k)) x0
           (q gamma) (δ gamma) rho ∧
         rho ≤ hb.radius (L.φ k) x0 ∧
-        rho / 2 ≤ metricCoerciveExpRadius (I := I) (X.obj (L.φ k)).metric x0)
-    (alpha : LiveSlot L pb r) :
+        rho / 2 ≤ GaussLemma.metricCoerciveExpRadius (I := I) (X.obj (L.φ k)).metric x0)
+    (alpha : Gluing.CenterMap.LiveSlot L pb r) :
     letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
     letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
     letI : IsManifold I ∞ (X.obj (L.φ k)).M := (X.obj (L.φ k)).smooth
@@ -1125,7 +1120,7 @@ theorem exists_hat_center_of_mass_solution_at
     letI : EMetricSpace (X.obj (L.φ k)).M :=
       (X.obj (L.φ k)).emetricSpace (I := I)
     letI : CompleteSpace (X.obj (L.φ k)).M :=
-      MetricComplete.complete (I := I) (X.obj (L.φ k))
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ k))
         (hcomplete.complete (L.φ k))
     letI : MetricSpace (X.obj (L.φ k)).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ k)).M)
@@ -1136,22 +1131,22 @@ theorem exists_hat_center_of_mass_solution_at
         (x : (X.obj (L.φ k)).M) (rad : Real),
       ∀ h : CenterOfMassConditions (I := I) (X.obj (L.φ k)).metric mu points join x rad,
         ∑ i, mu i = 1 →
-        x ∈ NetLimitData.hatBall (I := I) (X := X) hd D P L pb r k alpha.1 →
+        x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatBall (I := I) (X := X) hd D P L pb r k alpha.1 →
         ENNReal.ofReal
             (4 * L.lamInf (alpha.1 : Nat) + 2 * rad) <
           ENNReal.ofReal
             ((aMin * hd.mu (L.rInf (alpha.1 : Nat) + 1)) / 2) →
           ∃ (hq : 0 < q alpha)
               (e : OpenPartialHomeomorph (E × E) (E × E))
-              (he : IsNormalDiag (I := I) (X.obj (L.φ k))
-                (hcomplete.complete (L.φ k)) (hconn (L.φ k))
-                (seqCenterD hd P L k (alpha.1 : Nat))
+              (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj (L.φ k))
+                (hcomplete.complete (L.φ k))
+                (Gluing.CenterMap.seqCenterD hd P L k (alpha.1 : Nat))
                 (q alpha) (δ alpha) e),
-            NormalDiagFence (I := I) (X.obj (L.φ k))
-                (seqCenterD hd P L k (alpha.1 : Nat)) (q alpha) e ∧
-              let x0 := seqCenterD hd P L k (alpha.1 : Nat)
-              let B := IsNormalDiag.toBranch (I := I) (X.obj (L.φ k))
-                (hcomplete.complete (L.φ k)) (hconn (L.φ k)) x0 hq he
+            NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj (L.φ k))
+                (Gluing.CenterMap.seqCenterD hd P L k (alpha.1 : Nat)) (q alpha) e ∧
+              let x0 := Gluing.CenterMap.seqCenterD hd P L k (alpha.1 : Nat)
+              let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) (X.obj (L.φ k))
+                (hcomplete.complete (L.φ k)) x0 hq he
               let c := centerOfMass (I := I) (X.obj (L.φ k)).metric
                 mu points join x rad h
               let z := NormalCoordinates.normalChartAt
@@ -1162,15 +1157,15 @@ theorem exists_hat_center_of_mass_solution_at
               c ∈ (NormalCoordinates.normalChartAt
                   (I := I) (X.obj (L.φ k)).metric x0).source ∧
                 (∀ i, (z, xi i) ∈ e.target) ∧
-                  z ∈ normalBall (I := I) (X.obj (L.φ k)) x0 ∧
+                  z ∈ NormalCoordinates.Metric.normalBall (I := I) (X.obj (L.φ k)) x0 ∧
                   normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ k)).metric
-                      (normal_enorm (I := I) (X.obj (L.φ k))) x0 B
+                      (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj (L.φ k))) x0 B
                       z (mu, xi) = 0 ∧
                     ∃ Lcm : E ≃L[Real] E,
                       HasFDerivAt
                           (fun u : E => normalChartCenterOfMassEquationWithBranch (I := I)
                             (X.obj (L.φ k)).metric
-                            (normal_enorm (I := I) (X.obj (L.φ k))) x0 B
+                            (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj (L.φ k))) x0 B
                             u (mu, xi))
                           (Lcm : E →L[Real] E) z ∧
                         ∃ (f : ((Fin (pb.A r) → Real) ×
@@ -1180,11 +1175,11 @@ theorem exists_hat_center_of_mass_solution_at
                           f (mu, xi) = z ∧ HasStrictFDerivAt f Df (mu, xi) ∧
                             (∀ᶠ params in nhds (mu, xi),
                               normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ k)).metric
-                                (normal_enorm (I := I) (X.obj (L.φ k))) x0 B
+                                (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj (L.φ k))) x0 B
                                 (f params) params = 0) ∧
                             (∀ᶠ zp in nhds (z, (mu, xi)),
                               normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ k)).metric
-                                  (normal_enorm (I := I) (X.obj (L.φ k))) x0 B
+                                  (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj (L.φ k))) x0 B
                                   zp.1 zp.2 = 0 →
                                 zp.1 = f zp.2) := by
   classical
@@ -1214,21 +1209,21 @@ theorem exists_hat_center_of_mass_solution_at
   let : EMetricSpace (X.obj (L.φ k)).M :=
     (X.obj (L.φ k)).emetricSpace (I := I)
   let : CompleteSpace (X.obj (L.φ k)).M :=
-    MetricComplete.complete (I := I) (X.obj (L.φ k))
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ k))
       (hcomplete.complete (L.φ k))
   let : MetricSpace (X.obj (L.φ k)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ k)).M)
   intro mu points join x rad h hsum hxhat hradCage
-  let x0 := seqCenterD hd P L k (alpha.1 : Nat)
+  let x0 := Gluing.CenterMap.seqCenterD hd P L k (alpha.1 : Nat)
   let rho0 := aMin * hd.mu (L.rInf (alpha.1 : Nat) + 1)
   rcases hqdata alpha with ⟨hq, _hδ, hρ, hρq⟩
   rcases hbranch alpha with ⟨hfull, hρmetric, hρexp⟩
   have hproper :
       (letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
        dist x x0) < 4 * L.lamInf (alpha.1 : Nat) := by
-    simpa only [x0] using hat_dist_centerD hd P L pb r hxhat
+    simpa only [x0] using Gluing.Source.hat_dist_centerD hd P L pb r hxhat
   have hhd : hd.dist (L.φ k) x x0 < 4 * L.lamInf (alpha.1 : Nat) := by
-    rw [← ProperMetricOn.dist_eq hd hre P (L.φ k) x x0]
+    rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq hd hre P (L.φ k) x x0]
     exact hproper
   have hed : riemannianEDist I x x0 =
       ENNReal.ofReal (hd.dist (L.φ k) x x0) := by
@@ -1237,38 +1232,38 @@ theorem exists_hat_center_of_mass_solution_at
       riemannianEDist I x x0 = edist x x0 :=
         (IsRiemannianManifold.out (I := I) x x0).symm
       _ = ENNReal.ofReal (hd.dist (L.φ k) x x0) := by
-        simpa [PointedRiemannianManifold.emetricSpace] using hrealize
+        simpa [CheegerGromov.Pointed.PointedRiemannianManifold.emetricSpace] using hrealize
   have hpq : dist x x0 ≤ 4 * L.lamInf (alpha.1 : Nat) := by
     rw [HopfRinow.riemMetric_dist_eq, hed,
       ENNReal.toReal_ofReal (hre.dist_nonneg (L.φ k) x x0)]
     exact hhd.le
-  have hresult := HasControlledNormalBranch.exists_centerOfMass_derivative (I := I) hb (L.φ k)
+  have hresult := NormalCoordinates.DiagonalInverse.HasControlledNormalBranch.exists_centerOfMass_derivative (I := I) hb (L.φ k)
     (hcomplete.complete (L.φ k)) (hconn (L.φ k)) x0 hfull
     mu points join x rad (4 * L.lamInf (alpha.1 : Nat)) hsum h hpq
     hradCage hρ hρq hρmetric hρexp
   simpa only [x0, rho0] using hresult
 
 theorem exists_hat_center_of_massC_at
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D aMin : Real}
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (hre : hd.RealizesDistance) (L : NetLimitData hd D P)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D aMin : Real}
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat)
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (hcomplete : SeqMetricComplete (I := I) X)
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
-    (q : LiveSlot L pb r → NNReal) (δ : LiveSlot L pb r → Real)
-    (hqdata : ∀ gamma : LiveSlot L pb r,
+    (q : Gluing.CenterMap.LiveSlot L pb r → NNReal) (δ : Gluing.CenterMap.LiveSlot L pb r → Real)
+    (hqdata : ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
       let Rgamma := L.rInf (gamma.1 : Nat) + 1
       let rho := aMin * hd.mu Rgamma
       0 < q gamma ∧ 0 < δ gamma ∧ 0 < rho ∧
         2 * rho < (q gamma : Real))
-    (hbranch : ∀ gamma : LiveSlot L pb r,
+    (hbranch : ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
       let Rgamma := L.rInf (gamma.1 : Nat) + 1
       let rho := aMin * hd.mu Rgamma
-      let x0 := seqCenterD hd P L k (gamma.1 : Nat)
+      let x0 := Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)
       letI : TopologicalSpace (X.obj (L.φ k)).M :=
         (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M :=
@@ -1277,12 +1272,12 @@ theorem exists_hat_center_of_massC_at
         (X.obj (L.φ k)).smooth
       letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
         (X.obj (L.φ k)).t2TangentBundle
-      HasControlledNormalBranch (I := I) (X.obj (L.φ k))
-          (hcomplete.complete (L.φ k)) (hconn (L.φ k)) x0
+      NormalCoordinates.DiagonalInverse.HasControlledNormalBranch (I := I) (X.obj (L.φ k))
+          (hcomplete.complete (L.φ k)) x0
           (q gamma) (δ gamma) rho ∧
         rho ≤ hb.radius (L.φ k) x0 ∧
-        rho / 2 ≤ metricCoerciveExpRadius (I := I) (X.obj (L.φ k)).metric x0)
-    (alpha : LiveSlot L pb r) :
+        rho / 2 ≤ GaussLemma.metricCoerciveExpRadius (I := I) (X.obj (L.φ k)).metric x0)
+    (alpha : Gluing.CenterMap.LiveSlot L pb r) :
     letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
     letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
     letI : IsManifold I ∞ (X.obj (L.φ k)).M := (X.obj (L.φ k)).smooth
@@ -1309,7 +1304,7 @@ theorem exists_hat_center_of_massC_at
     letI : EMetricSpace (X.obj (L.φ k)).M :=
       (X.obj (L.φ k)).emetricSpace (I := I)
     letI : CompleteSpace (X.obj (L.φ k)).M :=
-      MetricComplete.complete (I := I) (X.obj (L.φ k))
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ k))
         (hcomplete.complete (L.φ k))
     letI : MetricSpace (X.obj (L.φ k)).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ k)).M)
@@ -1320,16 +1315,16 @@ theorem exists_hat_center_of_massC_at
         (x : (X.obj (L.φ k)).M) (rad : Real),
       ∀ h : CenterOfMassConditions (I := I) (X.obj (L.φ k)).metric mu points join x rad,
         ∑ i, mu i = 1 →
-        x ∈ NetLimitData.hatBall (I := I) (X := X) hd D P L pb r k alpha.1 →
+        x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatBall (I := I) (X := X) hd D P L pb r k alpha.1 →
         ENNReal.ofReal
             (4 * L.lamInf (alpha.1 : Nat) + 2 * rad) <
           ENNReal.ofReal
             ((aMin * hd.mu (L.rInf (alpha.1 : Nat) + 1)) / 2) →
-          HasChartCenterOfMassSolution (I := I) (X.obj (L.φ k))
+          Gluing.CenterMap.Construction.HasChartCenterOfMassSolution (I := I) (X.obj (L.φ k))
             (hcomplete.complete (L.φ k)) (hconn (L.φ k))
-            (seqCenterD hd P L k (alpha.1 : Nat))
-            (c2RadiusNormalBallChart (I := I) (X.obj (L.φ k))
-              (seqCenterD hd P L k (alpha.1 : Nat)))
+            (Gluing.CenterMap.seqCenterD hd P L k (alpha.1 : Nat))
+            (NormalCoordinates.c2RadiusNormalBallChart (I := I) (X.obj (L.φ k))
+              (Gluing.CenterMap.seqCenterD hd P L k (alpha.1 : Nat)))
             (q := q alpha) (delta := δ alpha) mu points join x rad h := by
   classical
   let : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
@@ -1358,21 +1353,21 @@ theorem exists_hat_center_of_massC_at
   let : EMetricSpace (X.obj (L.φ k)).M :=
     (X.obj (L.φ k)).emetricSpace (I := I)
   let : CompleteSpace (X.obj (L.φ k)).M :=
-    MetricComplete.complete (I := I) (X.obj (L.φ k))
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ k))
       (hcomplete.complete (L.φ k))
   let : MetricSpace (X.obj (L.φ k)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ k)).M)
   intro mu points join x rad h hsum hxhat hradCage
-  let x0 := seqCenterD hd P L k (alpha.1 : Nat)
+  let x0 := Gluing.CenterMap.seqCenterD hd P L k (alpha.1 : Nat)
   let rho0 := aMin * hd.mu (L.rInf (alpha.1 : Nat) + 1)
   rcases hqdata alpha with ⟨_hq, _hδ, hρ, hρq⟩
   rcases hbranch alpha with ⟨hfull, hρmetric, hρexp⟩
   have hproper :
       (letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
        dist x x0) < 4 * L.lamInf (alpha.1 : Nat) := by
-    simpa only [x0] using hat_dist_centerD hd P L pb r hxhat
+    simpa only [x0] using Gluing.Source.hat_dist_centerD hd P L pb r hxhat
   have hhd : hd.dist (L.φ k) x x0 < 4 * L.lamInf (alpha.1 : Nat) := by
-    rw [← ProperMetricOn.dist_eq hd hre P (L.φ k) x x0]
+    rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq hd hre P (L.φ k) x x0]
     exact hproper
   have hed : riemannianEDist I x x0 =
       ENNReal.ofReal (hd.dist (L.φ k) x x0) := by
@@ -1381,41 +1376,41 @@ theorem exists_hat_center_of_massC_at
       riemannianEDist I x x0 = edist x x0 :=
         (IsRiemannianManifold.out (I := I) x x0).symm
       _ = ENNReal.ofReal (hd.dist (L.φ k) x x0) := by
-        simpa [PointedRiemannianManifold.emetricSpace] using hrealize
+        simpa [CheegerGromov.Pointed.PointedRiemannianManifold.emetricSpace] using hrealize
   have hpq : dist x x0 ≤ 4 * L.lamInf (alpha.1 : Nat) := by
     rw [HopfRinow.riemMetric_dist_eq, hed,
       ENNReal.toReal_ofReal (hre.dist_nonneg (L.φ k) x x0)]
     exact hhd.le
-  have hresult := HasControlledNormalBranch.exists_centerOfMass_solution (I := I) hb (L.φ k)
+  have hresult := NormalCoordinates.DiagonalInverse.HasControlledNormalBranch.exists_centerOfMass_solution (I := I) hb (L.φ k)
     (hcomplete.complete (L.φ k)) (hconn (L.φ k)) x0 hfull
     mu points join x rad (4 * L.lamInf (alpha.1 : Nat)) hsum h hpq
     hradCage hρ hρq hρmetric hρexp
   simpa only [x0, rho0] using hresult
 
 theorem exists_hat_center_of_mass_equation
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D aMin : Real}
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (hre : hd.RealizesDistance) (L : NetLimitData hd D P)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D aMin : Real}
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat)
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (hcomplete : SeqMetricComplete (I := I) X)
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
-    (q : LiveSlot L pb r → NNReal) (δ : LiveSlot L pb r → Real)
+    (q : Gluing.CenterMap.LiveSlot L pb r → NNReal) (δ : Gluing.CenterMap.LiveSlot L pb r → Real)
     (hstable : ∀ gamma : Fin (pb.A r),
-      (seqCenter hd D P (L.φ k) (gamma : Nat)).isSome =
+      (Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ k) (gamma : Nat)).isSome =
         L.alive (gamma : Nat))
-    (hqdata : ∀ gamma : LiveSlot L pb r,
+    (hqdata : ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
       let Rgamma := L.rInf (gamma.1 : Nat) + 1
       let rho := aMin * hd.mu Rgamma
       0 < q gamma ∧ 0 < δ gamma ∧ 0 < rho ∧
         2 * rho < (q gamma : Real))
-    (hbranch : ∀ gamma : LiveSlot L pb r,
+    (hbranch : ∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
       let Rgamma := L.rInf (gamma.1 : Nat) + 1
       let rho := aMin * hd.mu Rgamma
-      let x0 := seqCenterD hd P L k (gamma.1 : Nat)
+      let x0 := Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)
       letI : TopologicalSpace (X.obj (L.φ k)).M :=
         (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M :=
@@ -1424,11 +1419,11 @@ theorem exists_hat_center_of_mass_equation
         (X.obj (L.φ k)).smooth
       letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
         (X.obj (L.φ k)).t2TangentBundle
-      HasControlledNormalBranch (I := I) (X.obj (L.φ k))
-          (hcomplete.complete (L.φ k)) (hconn (L.φ k)) x0
+      NormalCoordinates.DiagonalInverse.HasControlledNormalBranch (I := I) (X.obj (L.φ k))
+          (hcomplete.complete (L.φ k)) x0
           (q gamma) (δ gamma) rho ∧
         rho ≤ hb.radius (L.φ k) x0 ∧
-        rho / 2 ≤ metricCoerciveExpRadius (I := I) (X.obj (L.φ k)).metric x0)
+        rho / 2 ≤ GaussLemma.metricCoerciveExpRadius (I := I) (X.obj (L.φ k)).metric x0)
     :
     letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
     letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -1456,7 +1451,7 @@ theorem exists_hat_center_of_mass_equation
     letI : EMetricSpace (X.obj (L.φ k)).M :=
       (X.obj (L.φ k)).emetricSpace (I := I)
     letI : CompleteSpace (X.obj (L.φ k)).M :=
-      MetricComplete.complete (I := I) (X.obj (L.φ k))
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ k))
         (hcomplete.complete (L.φ k))
     letI : MetricSpace (X.obj (L.φ k)).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ k)).M)
@@ -1467,31 +1462,31 @@ theorem exists_hat_center_of_mass_equation
         (x : (X.obj (L.φ k)).M) (rad : Real),
       ∀ h : CenterOfMassConditions (I := I) (X.obj (L.φ k)).metric mu points join x rad,
         (∀ gamma, mu gamma ≠ 0 →
-          x ∈ NetLimitData.hatBall (I := I) (X := X) hd D P L pb r k gamma) →
-        (∀ gamma : LiveSlot L pb r,
+          x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatBall (I := I) (X := X) hd D P L pb r k gamma) →
+        (∀ gamma : Gluing.CenterMap.LiveSlot L pb r,
           ENNReal.ofReal
               (4 * L.lamInf (gamma.1 : Nat) + 2 * rad) <
             ENNReal.ofReal
               ((aMin * hd.mu (L.rInf (gamma.1 : Nat) + 1)) / 2)) →
-        ∃ gamma : LiveSlot L pb r,
+        ∃ gamma : Gluing.CenterMap.LiveSlot L pb r,
           ∃ (hq : 0 < q gamma)
               (e : OpenPartialHomeomorph (E × E) (E × E))
-              (he : IsNormalDiag (I := I) (X.obj (L.φ k))
-                (hcomplete.complete (L.φ k)) (hconn (L.φ k))
-                (seqCenterD hd P L k (gamma.1 : Nat))
+              (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj (L.φ k))
+                (hcomplete.complete (L.φ k))
+                (Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat))
                 (q gamma) (δ gamma) e),
-            NormalDiagFence (I := I) (X.obj (L.φ k))
-                (seqCenterD hd P L k (gamma.1 : Nat)) (q gamma) e ∧
-              let x0 := seqCenterD hd P L k (gamma.1 : Nat)
-              let B := IsNormalDiag.toBranch (I := I) (X.obj (L.φ k))
-                (hcomplete.complete (L.φ k)) (hconn (L.φ k)) x0 hq he
+            NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj (L.φ k))
+                (Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)) (q gamma) e ∧
+              let x0 := Gluing.CenterMap.seqCenterD hd P L k (gamma.1 : Nat)
+              let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) (X.obj (L.φ k))
+                (hcomplete.complete (L.φ k)) x0 hq he
               let c := centerOfMass (I := I) (X.obj (L.φ k)).metric
                 mu points join x rad h
               let xi : Fin (pb.A r) → E := fun i ↦
                 NormalCoordinates.normalChartAt
                   (I := I) (X.obj (L.φ k)).metric x0 (points i)
               normalChartCenterOfMassEquationWithBranch (I := I) (X.obj (L.φ k)).metric
-                (normal_enorm (I := I) (X.obj (L.φ k))) x0 B
+                (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj (L.φ k))) x0 B
                 (NormalCoordinates.normalChartAt
                   (I := I) (X.obj (L.φ k)).metric x0 c)
                 (mu, xi) = 0 := by
@@ -1522,7 +1517,7 @@ theorem exists_hat_center_of_mass_equation
   let : EMetricSpace (X.obj (L.φ k)).M :=
     (X.obj (L.φ k)).emetricSpace (I := I)
   let : CompleteSpace (X.obj (L.φ k)).M :=
-    MetricComplete.complete (I := I) (X.obj (L.φ k))
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj (L.φ k))
       (hcomplete.complete (L.φ k))
   let : MetricSpace (X.obj (L.φ k)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ k)).M)
@@ -1530,20 +1525,20 @@ theorem exists_hat_center_of_mass_equation
   obtain ⟨gamma, hgamma⟩ := h.μ_pos
   have hxhat := hhat gamma (ne_of_gt hgamma)
   have halive : L.alive (gamma : Nat) = true :=
-    hat_mem_live hd P L pb r (hstable gamma) hxhat
-  let gammaLive : LiveSlot L pb r := ⟨gamma, halive⟩
+    Gluing.Source.hat_mem_live hd P L pb r (hstable gamma) hxhat
+  let gammaLive : Gluing.CenterMap.LiveSlot L pb r := ⟨gamma, halive⟩
   refine ⟨gammaLive, ?_⟩
   exact exists_hat_center_of_mass_equation_at (I := I) hd P hre L pb r k hcomplete hconn
     q δ hqdata hbranch gammaLive mu points join x rad h hxhat (hradCage gammaLive)
 
 theorem exists_center_of_mass_branch
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) (k : Nat)
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
-    (hdom : HasNormalBranchDom (I := I) (X.obj k) hcomplete hconn x q δ ρ)
+    (hdom : NormalCoordinates.DiagonalInverse.HasNormalBranchDom (I := I) (X.obj k) hcomplete x q δ ρ)
     {ι : Type} [Fintype ι] (μ : ι → Real) (points : ι → (X.obj k).M)
     (join : (X.obj k).M → (X.obj k).M → Real → (X.obj k).M)
     (p : (X.obj k).M) (r R : Real) :
@@ -1570,15 +1565,15 @@ theorem exists_center_of_mass_branch
       (X.obj k).riemBundle_cont (I := I)
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     ∀ h : CenterOfMassConditions (I := I) (X.obj k).metric μ points join p r,
       (letI : MetricSpace (X.obj k).M :=
           HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M);
         dist p x ≤ R) →
       ENNReal.ofReal (R + 2 * r) < ENNReal.ofReal (ρ / 2) →
-      ρ / 2 < metricCoerciveExpRadius (I := I) (X.obj k).metric x →
-      ∃ B : DiagonalInverseBranch (I := I) (X.obj k).metric
-          (normal_enorm (I := I) (X.obj k)) x,
+      ρ / 2 < GaussLemma.metricCoerciveExpRadius (I := I) (X.obj k).metric x →
+      ∃ B : DiagonalExponential.DiagonalInverseBranch (I := I) (X.obj k).metric
+          (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x,
         ∀ i, (centerOfMass (I := I) (ι := ι) (X.obj k).metric μ points join p r h,
           points i) ∈ B.coordinateDomain := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -1603,7 +1598,7 @@ theorem exists_center_of_mass_branch
     (X.obj k).riemBundle_cont (I := I)
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   intro h hpq hscale hρExp
   have hpairs : ∀ i,
       max
@@ -1611,9 +1606,9 @@ theorem exists_center_of_mass_branch
           (centerOfMass (I := I) (ι := ι) (X.obj k).metric μ points join p r h) x)
         (riemannianEDist I (points i) x) < ENNReal.ofReal (ρ / 2) :=
     centerPairs_lt_le (I := I) (X.obj k).metric μ points join p r h x R hpq hscale
-  exact HasNormalBranchDom.exists_branch_containing_pairs (I := I) hb k hcomplete hconn x hdom
+  exact NormalCoordinates.DiagonalInverse.HasNormalBranchDom.exists_branch_containing_pairs (I := I) hb k hcomplete hconn x hdom
     (fun _ ↦ centerOfMass (I := I) (ι := ι) (X.obj k).metric μ points join p r h) points
     hρExp (by simpa [riemannianEDist_comm] using hpairs)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end CenterOfMass.Construction
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

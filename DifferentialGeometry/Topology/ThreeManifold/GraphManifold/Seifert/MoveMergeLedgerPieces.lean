@@ -1,11 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKept
+module
 
-/-!
-# Native selected component and port cardinalities
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKept
 
-The selected quotient is the actual last native component of contraction. The native port
-bijections give the exact numbers of owned sides for this component and every kept component.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,13 +10,13 @@ set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
-open Set Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -33,8 +30,7 @@ local instance restrictedAlongCharts :
       (T.restrictAlongCarrier S K hK hext).Carrier :=
   (T.restrictAlongCarrier S K hK hext).charts
 
-
-private def contractAlongLastGeometryDiffeomorph (a : Fin Sᶜ.card ⊕ Unit)
+def contractAlongLastGeometryDiffeomorph (a : Fin Sᶜ.card ⊕ Unit)
     (ha : a = Sum.inr ()) :
     (T.restrictAlongCarrier S K hK hext).Carrier ≃ₘ⟮
       (T.restrictAlongCarrier S K hK hext).model, CarrierModel.withBoundary.model⟯
@@ -90,4 +86,4 @@ theorem card_contractAlong_ownedSide_last :
     (T.alongGeometryIndexEquiv S).symm_apply_eq.mpr rfl]
   rfl
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

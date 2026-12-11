@@ -1,25 +1,29 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.ForwardTransfer
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+module
 
-/-!
-# Uniform diameter and volume bounds from a bilipschitz comparison on a closed manifold
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
+public import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+public import DifferentialGeometry.Geometry.Measure.MetricComparison
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
 
-On a compact connected manifold, every smooth metric has finite diameter and positive total volume.
-If metrics `g` are uniformly bilipschitz to ONE fixed reference metric `gRef`
-(`Λ⁻¹ gRef ≤ g ≤ Λ gRef` as quadratic forms, written `g ≤ Λ gRef` and `gRef ≤ Λ g`), then they have
-a common diameter bound and a common positive lower bound for the total volume, depending only on
-`gRef`, `Λ` and the dimension (`exists_uniform_diam_volume_of_bilipschitz`). This is the form in
-which part A of the merged LFR50 design delivers the initial data (dispositions, LFR50 item 3).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff ENNReal
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry
 
@@ -31,9 +35,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private local instance compactBilipschitzMeasurableM : MeasurableSpace M := borel M
 private local instance compactBilipschitzBorelM : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-/-- On a compact connected manifold every smooth metric has finite diameter. -/
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_riemannianEDistOf_le_of_compact [CompactSpace M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) :
     ∃ d : ℝ, ∀ x y : M, riemannianEDistOf g x y ≤ ENNReal.ofReal d := by
@@ -45,7 +48,6 @@ theorem exists_riemannianEDistOf_le_of_compact [CompactSpace M] [ConnectedSpace 
   rw [inducedMetricSpace_hmetric g x y]
   exact ENNReal.ofReal_le_ofReal (hC (mem_univ x) (mem_univ y))
 
-/-- On a nonempty manifold every smooth metric has positive total volume. -/
 theorem exists_pos_ofReal_le_riemannianVolumeMeasure_univ [Nonempty M]
     (g : SmoothRiemannianMetric I M) :
     ∃ v : ℝ, 0 < v ∧ ENNReal.ofReal v ≤ riemannianVolumeMeasure I M g Set.univ := by
@@ -58,12 +60,11 @@ theorem exists_pos_ofReal_le_riemannianVolumeMeasure_univ [Nonempty M]
   exact hr.le
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-/-- A quadratic comparison `h ≤ Q g` transports a diameter bound from `g` to `h`. -/
 theorem riemannianEDistOf_le_of_inner_le_mul (g h : SmoothRiemannianMetric I M) {Q d : ℝ}
     (hQ : 0 < Q) (hcomp : ∀ (x : M) (v : TangentSpace I x), h.inner x v v ≤ Q * g.inner x v v)
     (hd : ∀ x y : M, riemannianEDistOf g x y ≤ ENNReal.ofReal d) (x y : M) :
     riemannianEDistOf h x y ≤ ENNReal.ofReal (Real.sqrt Q * (max d 0 + 1)) := by
-  have hsub := riemannianBallOf_subset_of_inner_le_mul g h x (r := max d 0 + 1) hQ
+  have hsub := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul g h x (r := max d 0 + 1) hQ
     (fun q _ w => hcomp q w)
   have hy : y ∈ riemannianBallOf g x (max d 0 + 1) := by
     change riemannianEDistOf g x y < ENNReal.ofReal (max d 0 + 1)
@@ -71,7 +72,6 @@ theorem riemannianEDistOf_le_of_inner_le_mul (g h : SmoothRiemannianMetric I M) 
     linarith [le_max_left d 0]
   exact (hsub hy).le
 
-/-- A quadratic comparison `g ≤ Q h` transports a total-volume lower bound from `g` to `h`. -/
 theorem ofReal_le_riemannianVolumeMeasure_univ_of_inner_le_mul (g h : SmoothRiemannianMetric I M)
     {Q v : ℝ} (hQ : 0 < Q)
     (hcomp : ∀ (x : M) (w : TangentSpace I x), g.inner x w w ≤ Q * h.inner x w w)
@@ -87,9 +87,6 @@ theorem ofReal_le_riemannianVolumeMeasure_univ_of_inner_le_mul (g h : SmoothRiem
   apply ENNReal.ofReal_le_ofReal
   rw [mul_div_cancel₀ _ hs.ne']
 
-/-- **Uniform initial bounds from one reference metric.** Metrics uniformly bilipschitz to a
-fixed `gRef` on a closed connected manifold have a common diameter bound and a common positive
-lower bound for the total volume. -/
 theorem exists_uniform_diam_volume_of_bilipschitz [CompactSpace M] [ConnectedSpace M]
     (gRef : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 0 < Λ) :
     ∃ d v : ℝ, 0 < v ∧ ∀ g : SmoothRiemannianMetric I M,
@@ -105,5 +102,37 @@ theorem exists_uniform_diam_volume_of_bilipschitz [CompactSpace M] [ConnectedSpa
   · exact riemannianEDistOf_le_of_inner_le_mul gRef g hΛ (fun z w => (hg z w).1) hd x y
   · exact ofReal_le_riemannianVolumeMeasure_univ_of_inner_le_mul gRef g hΛ
       (fun z w => (hg z w).2) hvol
+
+
+section Diffeomorph
+
+variable [CompactSpace M]
+
+omit [SigmaCompactSpace M] in
+theorem exists_riemannianEDistOf_diffeomorph_le
+    (g : SmoothRiemannianMetric I M) (Phi : M ≃ₘ⟮I, I⟯ M) :
+    ∃ L : ℝ≥0, ∀ x y : M,
+      riemannianEDistOf g (Phi x) (Phi y) ≤ (L : ℝ≥0∞) * riemannianEDistOf g x y := by
+  obtain ⟨c, hc, hlow⟩ := DifferentialGeometry.metric_lower_on (I := I) (M := M)
+    (K := Set.univ) isCompact_univ g (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi)
+  have hquad : ∀ x (v : TangentSpace I x),
+      g.inner (Phi x) (mfderiv I I Phi x v) (mfderiv I I Phi x v) ≤
+        c⁻¹ * g.inner x v v := by
+    intro x v
+    have h1 : c * g.inner (Phi x) (mfderiv I I Phi x v) (mfderiv I I Phi x v) ≤
+        g.inner x v v := by
+      have h := hlow x (Set.mem_univ x) v
+      rwa [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner] at h
+    calc g.inner (Phi x) (mfderiv I I Phi x v) (mfderiv I I Phi x v)
+        = c⁻¹ * (c * g.inner (Phi x) (mfderiv I I Phi x v) (mfderiv I I Phi x v)) := by
+          field_simp
+      _ ≤ c⁻¹ * g.inner x v v := mul_le_mul_of_nonneg_left h1 (inv_nonneg.mpr hc.le)
+  refine ⟨Real.toNNReal (Real.sqrt c⁻¹), fun x y => ?_⟩
+  have h := DifferentialGeometry.Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph g g Phi Phi.isLocalDiffeomorph
+    (inv_pos.mpr hc) hquad x y
+  rw [← ENNReal.ofNNReal_toNNReal (Real.sqrt c⁻¹)] at h
+  exact h
+
+end Diffeomorph
 
 end DifferentialGeometry

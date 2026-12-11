@@ -1,56 +1,23 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Transport
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+module
 
-/-!
-# Seifert refinement and the conditional geometrization of prime graph manifolds
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 
-Chapter 6, packets D6 and K07 (`20261003-chapter6-design-v2.md`, §1 (a), §2 "(S⁺) in words").
-
-A `BlockedPresentation W` is a torus presentation `base` of `W` with a Seifert block
-`block i : SeifertBlock (componentCarrier base.cutCarrier base.components i) (data i)` on every
-piece. The free ports of the block are the boundary tori of the piece in `base`: `port i` matches
-the external tori of the block with the sides owned by the piece, and the collars agree on the
-collar source (`collar_eq`, an equality as `marked_collar`). The two families are not compared as
-`BoundaryTori` values, whose counts `externalCount` and `Fintype.card (OwnedSide i)` are different
-terms; the torus maps, the collar targets and the images agree (`torusMap_eq`,
-`collar_target_eq`, `external_image_eq`). `IsGood` asks every block to be good. Matchings are
-arbitrary, so self-seams and seams that do not match fibres are allowed. A presentation whose
-pieces are all product fibred over `P₂` is blocked by `T² × I` blocks (`ofT2Intervals`, through
-`ProductFibredPiece.ofPiece`, which lifts a product piece to the one-piece presentation
-`ofPiece`), for instance `annulusCircleBlockedPresentation`.
-
-A `SeifertFactor` is a standard factor, a closed triangle block (no free port, three cones) or a
-closed union of good blocks. `SeifertRefinement` is (S⁺): every closed oriented `P` with a raw
-graph presentation is orientedly diffeomorphic to a finite connected sum of Seifert factors, in the
-shape of `GraphPrimeStructure`. Standard factors carry geometric decompositions
-(`geometricDecomposition_of_isStandardFactor`, the single factor of `standardFactorCertificate`);
-for the other two kinds the geometry is a named input, `ClosedTriangleBlockGeometry` and
-`GoodBlockUnionGeometry`.
-
-K07 (`exists_geometric_decomposition_of_prime_rawGraphPresentation_of_inputs`): by (S⁺) a prime
-`P` with a raw presentation is a connected sum `# L` of Seifert factors. By primality the first
-summand is either a sphere, which is dropped (`connectedSum_sphere_left`), or orientedly
-diffeomorphic to `P`, and then its geometric decomposition is transported
-(`GeometricDecomposition.transport`); the empty sum is the standard sphere, a standard factor.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure BlockedPresentation (W : CompactCarrier.{u}) where
   base : TorusPresentation.{u} W
-  data : Fin base.components.count → SeifertData
+  data : Fin base.components.count → Seifert.Data.SeifertData
   block : (i : Fin base.components.count) →
     SeifertBlock (componentCarrier base.cutCarrier base.components i) (data i)
   port : (i : Fin base.components.count) →
@@ -126,7 +93,7 @@ def ofPiece (P : ProductFibredPiece G i k) :
   base := P.base
   port := P.port.trans (G.ofPieceOwnedSide i)
   trivialization := P.trivialization.trans
-    (topOpensDiffeomorph (I := G.cutCarrier.model) (G.components.piece i)).symm
+    (Manifold.topOpensDiffeomorph (I := G.cutCarrier.model) (G.components.piece i)).symm
   collar_eq j p hp := by
     apply Subtype.ext
     rw [TorusPresentation.pieceCollar_apply _ _ _ hp]
@@ -173,17 +140,17 @@ theorem isGood_ofT2Intervals (G : TorusPresentation.{u} W)
 end BlockedPresentation
 
 def ClosedTriangleBlock (Q : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
-  ∃ d : SeifertData, d.ports = 0 ∧ d.cones.length = 3 ∧
-    Nonempty (SeifertBlock (NoCuts.carrier Q) d)
+  ∃ d : Seifert.Data.SeifertData, d.ports = 0 ∧ d.cones.length = 3 ∧
+    Nonempty (SeifertBlock (Geometrization.carrier Q) d)
 
 def GoodBlockUnion (Q : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
-  ∃ B : BlockedPresentation (NoCuts.carrier Q), B.IsGood
+  ∃ B : BlockedPresentation (Geometrization.carrier Q), B.IsGood
 
 def SeifertFactor (Q : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
   isStandardFactor Q ∨ ClosedTriangleBlock Q ∨ GoodBlockUnion Q
 
 def SeifertRefinement : Prop :=
-  ∀ (P : ConnectedClosedOrientedManifold.{u} 3), RawGraphPresentation (NoCuts.carrier P) →
+  ∀ (P : ConnectedClosedOrientedManifold.{u} 3), Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier P) →
     ∃ L : List (ConnectedClosedOrientedManifold.{u} 3), (∀ Q ∈ L, SeifertFactor Q) ∧
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
         (finiteConnectedSum L).toClosedOrientedManifold P.toClosedOrientedManifold)
@@ -196,65 +163,9 @@ def GoodBlockUnionGeometry : Prop :=
   ∀ Q : ConnectedClosedOrientedManifold.{u} 3, GoodBlockUnion Q →
     Nonempty (GeometricDecomposition Q)
 
-theorem geometricDecomposition_of_isStandardFactor {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (hQ : isStandardFactor Q) : Nonempty (GeometricDecomposition Q) :=
-  ⟨(standardFactorCertificate Q hQ).geometricFactors ⟨0, Nat.one_pos⟩⟩
-
-theorem geometricDecomposition_of_seifertFactor (hT : ClosedTriangleBlockGeometry.{u})
-    (hU : GoodBlockUnionGeometry.{u}) {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (hQ : SeifertFactor Q) : Nonempty (GeometricDecomposition Q) := by
-  rcases hQ with h | h | h
-  · exact geometricDecomposition_of_isStandardFactor h
-  · exact hT Q h
-  · exact hU Q h
-
-theorem geometricDecomposition_of_finiteConnectedSum_of_isPrime
-    (hT : ClosedTriangleBlockGeometry.{u}) (hU : GoodBlockUnionGeometry.{u})
-    {P : ConnectedClosedOrientedManifold.{u} 3} (hP : IsPrime P)
-    (L : List (ConnectedClosedOrientedManifold.{u} 3)) (hL : ∀ Q ∈ L, SeifertFactor Q)
-    (e : ClosedOrientedManifold.OrientedDiffeomorph
-      (finiteConnectedSum L).toClosedOrientedManifold P.toClosedOrientedManifold) :
-    Nonempty (GeometricDecomposition P) := by
-  induction L with
-  | nil =>
-    exact (geometricDecomposition_of_isStandardFactor
-      isStandardFactor_standardThreeSphereLift).map fun D => D.transport e
-  | cons Q L ih =>
-    rcases diffeomorph_sphere_or_orientedDiffeomorph_of_finiteConnectedSum_of_isPrime hP e
-      ⟨0, Nat.succ_pos _⟩ with ⟨⟨f⟩⟩ | ⟨⟨f⟩⟩
-    · obtain ⟨s⟩ := nonempty_orientedDiffeomorph_standardThreeSphereLift_of_diffeomorph Q f
-      obtain ⟨a⟩ : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-          (finiteConnectedSum (Q :: L)).toClosedOrientedManifold
-          (connectedSum Q (finiteConnectedSum L)).toClosedOrientedManifold) :=
-        finiteConnectedSum_append [Q] L
-      obtain ⟨c⟩ := nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph s
-        (ClosedOrientedManifold.OrientedDiffeomorph.refl
-          (finiteConnectedSum L).toClosedOrientedManifold)
-      obtain ⟨l⟩ := connectedSum_sphere_left (finiteConnectedSum L)
-      exact ih (fun R hR => hL R (List.mem_cons_of_mem Q hR)) ((a.trans (c.trans l)).symm.trans e)
-    · exact (geometricDecomposition_of_seifertFactor hT hU
-        (hL Q List.mem_cons_self)).map fun D => D.transport f
-
-theorem exists_geometric_decomposition_of_prime_rawGraphPresentation_of_inputs
-    (hS : SeifertRefinement.{u}) (hT : ClosedTriangleBlockGeometry.{u})
-    (hU : GoodBlockUnionGeometry.{u}) (P : ConnectedClosedOrientedManifold.{u} 3)
-    (hP : IsPrime P) (G : RawGraphPresentation (NoCuts.carrier P)) :
-    Nonempty (GeometricDecomposition P) := by
-  obtain ⟨L, hL, ⟨e⟩⟩ := hS P G
-  exact geometricDecomposition_of_finiteConnectedSum_of_isPrime hT hU hP L hL e
-
-example : SeifertFactor standardThreeSphereLift.{u} :=
-  Or.inl isStandardFactor_standardThreeSphereLift
-
-example : SeifertFactor sphereTwoTimesCircleLift :=
-  Or.inl isStandardFactor_sphereTwoTimesCircleLift
-
 def annulusCircleBlockedPresentation : BlockedPresentation annulusCircleCarrier.{u} :=
   BlockedPresentation.ofT2Intervals annulusCirclePresentation fun i => by
     obtain rfl : i = ⟨0, Nat.one_pos⟩ := Fin.ext (Nat.lt_one_iff.mp i.isLt)
     exact annulusCirclePiece
 
-example : annulusCircleBlockedPresentation.{u}.IsGood :=
-  BlockedPresentation.isGood_ofT2Intervals _ _
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

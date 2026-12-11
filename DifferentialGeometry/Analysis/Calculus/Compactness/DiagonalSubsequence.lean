@@ -1,14 +1,16 @@
-import Mathlib.Topology.Order.Compact
+module
 
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UniformSpace.Real
+public import Lean.Elab.Tactic.Omega
 
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.UniformSpace.Real
-import Lean.Elab.Tactic.Omega
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness
+
 
 open Filter Topology
 
@@ -64,5 +66,25 @@ theorem exists_strictMono_ge (T : ℕ → ℕ) :
     change T j ≤ j + Finset.sup (Finset.range (j + 1)) T
     exact le_trans (Finset.le_sup (Finset.self_mem_range_succ j)) (Nat.le_add_left _ j)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+theorem exists_strictMono_forall_le_of_eventually {P : ℕ → ℕ → Prop}
+    (h : ∀ m, ∀ᶠ n in atTop, P m n) :
+    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ n m : ℕ, m ≤ n → P m (ψ n) := by
+  classical
+  choose N hN using fun m => eventually_atTop.mp (h m)
+  obtain ⟨ψ, hψ, hψN⟩ := exists_strictMono_ge N
+  refine ⟨ψ, hψ, ?_⟩
+  intro n m hmn
+  exact hN m (ψ n) ((hψN m).trans (hψ.monotone hmn))
+
+theorem exists_strictMono_ge_of_le (N : ℕ → ℕ) :
+    ∃ η : ℕ → ℕ, StrictMono η ∧ ∀ m n, m ≤ n → N m ≤ η n := by
+  obtain ⟨η, hη, hηN⟩ := exists_strictMono_ge N
+  exact ⟨η, hη, fun m n hmn => (hηN m).trans (hη.monotone hmn)⟩
+
+theorem exists_strictMono_le_comp_of_tendsto_atTop {Tno : ℕ → ℝ}
+    (h : Tendsto Tno atTop atTop) (Θ : ℕ → ℝ) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, Θ n ≤ Tno (φ n) :=
+  Filter.extraction_forall_of_eventually (fun n => h.eventually_ge_atTop (Θ n))
+
+
+end DifferentialGeometry.Analysis.Calculus.Compactness

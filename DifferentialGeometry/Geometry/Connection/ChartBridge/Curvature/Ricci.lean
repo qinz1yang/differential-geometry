@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Riemann
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Riemann
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -8,7 +11,6 @@ noncomputable section
 
 open Bundle Manifold Set FiberBundle
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -21,46 +23,14 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-noncomputable local instance tangentEndomorphismNormedAddCommGroup (x : M) :
-    NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tangentEndomorphismNormedSpace (x : M) :
-    NormedSpace ℝ (TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance tangentBilinearEndomorphismNormedAddCommGroup (x : M) :
-    NormedAddCommGroup
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tangentBilinearEndomorphismNormedSpace (x : M) :
-    NormedSpace ℝ
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance tangentTrilinearEndomorphismNormedAddCommGroup (x : M) :
-    NormedAddCommGroup
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
-        TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tangentTrilinearEndomorphismNormedSpace (x : M) :
-    NormedSpace ℝ
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
-        TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedSpace
-
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 def chartRiemannBasisIdentity (g : SmoothRiemannianMetric I M) (x : M) : Prop :=
   ∀ i j k l : Fin (Module.finrank ℝ E),
-    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-        (riemannOp (cov := LeviCivita (I := I) g) x
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))) l =
+    ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+        (riemannOp (cov := leviCivitaConnection (I := I) g) x
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i))) l =
       chartRiemannTensor (I := I) g x i j k l (extChartAt I x x)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -68,18 +38,18 @@ omit [SigmaCompactSpace M] in
 theorem chartRiemannBasisIdentity_iff (g : SmoothRiemannianMetric I M) (x : M) :
     chartRiemannBasisIdentity (I := I) g x ↔
       ∀ i j k : Fin (Module.finrank ℝ E),
-        riemannOp (cov := LeviCivita (I := I) g) x
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) =
+        riemannOp (cov := leviCivitaConnection (I := I) g) x
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) =
           chartRiemannCLM (I := I) g x
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) := by
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x k)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) := by
   classical
   constructor
   · intro h i j k
-    apply (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr.injective
+    apply (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr.injective
     ext l
     rw [h i j k]
     rw [chartRiemannCLM_repr_basis (I := I) g x i j k l]
@@ -93,11 +63,11 @@ theorem riemannOp_eq_chartRiemannCLM_apply_of_basis_identity
     (g : SmoothRiemannianMetric I M) (x : M)
     (h : chartRiemannBasisIdentity (I := I) g x)
     (v w u : TangentSpace I x) :
-    riemannOp (cov := LeviCivita (I := I) g) x v w u =
+    riemannOp (cov := leviCivitaConnection (I := I) g) x v w u =
       chartRiemannCLM (I := I) g x v w u := by
   classical
   set b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x with hb_def
+    DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x with hb_def
   have hbasis := (chartRiemannBasisIdentity_iff (I := I) g x).mp h
   have hv : v = ∑ j : Fin (Module.finrank ℝ E), b.repr v j • b j :=
     (Module.Basis.sum_repr b v).symm
@@ -105,38 +75,38 @@ theorem riemannOp_eq_chartRiemannCLM_apply_of_basis_identity
     (Module.Basis.sum_repr b w).symm
   have hu : u = ∑ i : Fin (Module.finrank ℝ E), b.repr u i • b i :=
     (Module.Basis.sum_repr b u).symm
-  have hLHS : riemannOp (cov := LeviCivita (I := I) g) x v w u =
+  have hLHS : riemannOp (cov := leviCivitaConnection (I := I) g) x v w u =
       ∑ j : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
         ∑ i : Fin (Module.finrank ℝ E),
           (b.repr v j * b.repr w k * b.repr u i) •
-            riemannOp (cov := LeviCivita (I := I) g) x (b j) (b k) (b i) := by
-    have h1 : riemannOp (cov := LeviCivita (I := I) g) x v =
+            riemannOp (cov := leviCivitaConnection (I := I) g) x (b j) (b k) (b i) := by
+    have h1 : riemannOp (cov := leviCivitaConnection (I := I) g) x v =
         ∑ j : Fin (Module.finrank ℝ E),
-          b.repr v j • riemannOp (cov := LeviCivita (I := I) g) x (b j) := by
+          b.repr v j • riemannOp (cov := leviCivitaConnection (I := I) g) x (b j) := by
       conv_lhs => rw [hv]
       set f : TangentSpace I x →L[ℝ]
         TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
-          riemannOp (cov := LeviCivita (I := I) g) x with hf_def
+          riemannOp (cov := leviCivitaConnection (I := I) g) x with hf_def
       change f (∑ j : Fin (Module.finrank ℝ E), b.repr v j • b j) =
           ∑ j : Fin (Module.finrank ℝ E), b.repr v j • f (b j)
       rw [map_sum f]
       refine Finset.sum_congr rfl fun j _ => ?_
       exact f.map_smul (b.repr v j) (b j)
-    have h2 : riemannOp (cov := LeviCivita (I := I) g) x v w =
+    have h2 : riemannOp (cov := leviCivitaConnection (I := I) g) x v w =
         ∑ j : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
           (b.repr v j * b.repr w k) •
-            riemannOp (cov := LeviCivita (I := I) g) x (b j) (b k) := by
+            riemannOp (cov := leviCivitaConnection (I := I) g) x (b j) (b k) := by
       rw [h1, sum_apply]
       refine Finset.sum_congr rfl fun j _ => ?_
-      have h_smul : (b.repr v j • riemannOp (cov := LeviCivita (I := I) g) x (b j)) w =
-          b.repr v j • riemannOp (cov := LeviCivita (I := I) g) x (b j) w := rfl
+      have h_smul : (b.repr v j • riemannOp (cov := leviCivitaConnection (I := I) g) x (b j)) w =
+          b.repr v j • riemannOp (cov := leviCivitaConnection (I := I) g) x (b j) w := rfl
       rw [h_smul]
-      have h_inner : riemannOp (cov := LeviCivita (I := I) g) x (b j) w =
+      have h_inner : riemannOp (cov := leviCivitaConnection (I := I) g) x (b j) w =
           ∑ k : Fin (Module.finrank ℝ E),
-            b.repr w k • riemannOp (cov := LeviCivita (I := I) g) x (b j) (b k) := by
+            b.repr w k • riemannOp (cov := leviCivitaConnection (I := I) g) x (b j) (b k) := by
         conv_lhs => rw [hw]
         set f : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
-          riemannOp (cov := LeviCivita (I := I) g) x (b j) with hf_def
+          riemannOp (cov := leviCivitaConnection (I := I) g) x (b j) with hf_def
         change f (∑ k : Fin (Module.finrank ℝ E), b.repr w k • b k) =
             ∑ k : Fin (Module.finrank ℝ E), b.repr w k • f (b k)
         rw [map_sum f]
@@ -152,16 +122,16 @@ theorem riemannOp_eq_chartRiemannCLM_apply_of_basis_identity
     refine Finset.sum_congr rfl fun k _ => ?_
     have h_smul :
         ((b.repr v j * b.repr w k) •
-            riemannOp (cov := LeviCivita (I := I) g) x (b j) (b k)) u =
+            riemannOp (cov := leviCivitaConnection (I := I) g) x (b j) (b k)) u =
         (b.repr v j * b.repr w k) •
-            riemannOp (cov := LeviCivita (I := I) g) x (b j) (b k) u := rfl
+            riemannOp (cov := leviCivitaConnection (I := I) g) x (b j) (b k) u := rfl
     rw [h_smul]
-    have h_inner : riemannOp (cov := LeviCivita (I := I) g) x (b j) (b k) u =
+    have h_inner : riemannOp (cov := leviCivitaConnection (I := I) g) x (b j) (b k) u =
         ∑ i : Fin (Module.finrank ℝ E),
-          b.repr u i • riemannOp (cov := LeviCivita (I := I) g) x (b j) (b k) (b i) := by
+          b.repr u i • riemannOp (cov := leviCivitaConnection (I := I) g) x (b j) (b k) (b i) := by
       conv_lhs => rw [hu]
       set f : TangentSpace I x →L[ℝ] TangentSpace I x :=
-        riemannOp (cov := LeviCivita (I := I) g) x (b j) (b k) with hf_def
+        riemannOp (cov := leviCivitaConnection (I := I) g) x (b j) (b k) with hf_def
       change f (∑ i : Fin (Module.finrank ℝ E), b.repr u i • b i) =
           ∑ i : Fin (Module.finrank ℝ E), b.repr u i • f (b i)
       rw [map_sum f]
@@ -245,15 +215,15 @@ theorem ricciTensor_eq_chartRicciSwap_of_basis_identity
     ricciTensor (I := I) g x v w =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ k : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) k *
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr w) i *
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr v) k *
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr w) i *
             chartRicciTensor (I := I) g x i k (extChartAt I x x) := by
   classical
   set b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x with hb_def
+    DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x with hb_def
   rw [ricciTensor_apply_basisSum]
   have hrewrite_term : ∀ t : Fin (Module.finrank ℝ E),
-      (b.repr (riemannOp (cov := LeviCivita (I := I) g) x (b t) v w)) t =
+      (b.repr (riemannOp (cov := leviCivitaConnection (I := I) g) x (b t) v w)) t =
         (b.repr (chartRiemannCLM (I := I) g x (b t) v w)) t := by
     intro t
     rw [riemannOp_eq_chartRiemannCLM_apply_of_basis_identity (I := I) g x h (b t) v w]
@@ -304,7 +274,7 @@ theorem ricciTensor_eq_chartRicciSwap_of_basis_identity
     · intro hj
       exact absurd (Finset.mem_univ t) hj
   have h_combined : ∀ t : Fin (Module.finrank ℝ E),
-      (b.repr (riemannOp (cov := LeviCivita (I := I) g) x (b t) v w)) t =
+      (b.repr (riemannOp (cov := leviCivitaConnection (I := I) g) x (b t) v w)) t =
         ∑ i : Fin (Module.finrank ℝ E),
           ∑ k : Fin (Module.finrank ℝ E),
             (b.repr w) i * (b.repr v) k *

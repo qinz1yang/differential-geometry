@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Directional
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Directional
+
+public section
 
 noncomputable section
 
@@ -70,7 +74,6 @@ theorem integrable_diskMapEnergyDensity
   let : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
     isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
   exact integrableOn_diskMapEnergyDensity_of_lipschitz g (diskExtension_riemannian_lipschitz g hu) _
-
 
 theorem integral_diskMapEnergyDensity_le_of_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : ℂ → M} {C : ℝ≥0}

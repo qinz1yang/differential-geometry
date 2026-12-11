@@ -1,0 +1,40 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLastSlabClosedness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabLateHamiltonIvey
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthHamiltonIveyExtension
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Function
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open scoped Manifold NNReal Topology ContDiff
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
+
+namespace ObservedHistory
+
+attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
+  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
+  PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
+
+end ObservedHistory
+
+end Topology
+
+end Surgery
+
+end RicciFlow
+
+end DifferentialGeometry

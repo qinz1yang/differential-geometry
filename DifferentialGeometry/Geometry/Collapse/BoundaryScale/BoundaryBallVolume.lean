@@ -1,142 +1,41 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartMeasure
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartDistance
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryHalfBallMeasure
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInterior
+module
 
-/-!
-# Small boundary balls on an actual compact carrier
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+public import DifferentialGeometry.Geometry.Metric.EuclideanChart
+public import DifferentialGeometry.Geometry.Metric.ChartDensity
+public import DifferentialGeometry.Geometry.Metric.ChartDistance
+public import DifferentialGeometry.Analysis.Integration.Measure.HalfSpaceBall
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
-Metric-normalized half-space slices in a genuine boundary chart give the boundary
-half-ball lower coefficient. Chart paths and chart density are controlled locally.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry GC.Endpoint
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Collapse.BoundaryScale
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
-theorem exists_boundary_chart_control (g : SmoothRiemannianMetric I M) (p : M)
-    {K a : ℝ} (hK : 1 < K) (ha : a < 1) :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ y : E, ‖y - extChartAt I p p‖ < δ → y ∈ range I →
-      y ∈ (extChartAt I p).target ∧
-      a * chartDensity g p p ≤ chartDensity g p ((extChartAt I p).symm y) ∧
-      ∀ v : TangentSpace I p,
-        let e := trivializationAt E (TangentSpace I) p
-        let x := (extChartAt I p).symm y
-        Real.sqrt (g.inner x (e.symmL ℝ x (e.continuousLinearMapAt ℝ p v))
-          (e.symmL ℝ x (e.continuousLinearMapAt ℝ p v))) ≤
-            K * Real.sqrt (g.inner p v v) := by
-  let e := extChartAt I p
-  have hdp : 0 < chartDensity g p p :=
-    chartDensity_pos g p (mem_baseSet_trivializationAt E (TangentSpace I) p)
-  have hdc : ContinuousAt (chartDensity g p) p :=
-    (chartDensity_continuousOn g p).continuousAt
-      (show (trivializationAt E (TangentSpace I) p).baseSet ∈ 𝓝 p from
-        chart_source_mem_nhds H p)
-  have hdnear : ∀ᶠ x in 𝓝 p, a * chartDensity g p p < chartDensity g p x :=
-    hdc.eventually (Ioi_mem_nhds (mul_lt_of_lt_one_left hdp ha))
-  have hp : e p ∈ e.target := e.map_source (mem_extChartAt_source p)
-  have hinv : Tendsto e.symm (𝓝[range I] (e p)) (𝓝 p) := by
-    rw [← nhdsWithin_extChartAt_target_eq (I := I) p]
-    have hh := continuousOn_extChartAt_symm (I := I) p (e p) hp
-    change Tendsto e.symm (𝓝[e.target] (e p)) (𝓝 (e.symm (e p))) at hh
-    rw [e.left_inv (mem_extChartAt_source p)] at hh
-    exact hh
-  have htnear : ∀ᶠ y in 𝓝[range I] (e p), y ∈ e.target := by
-    rw [← nhdsWithin_extChartAt_target_eq (I := I) p]
-    exact self_mem_nhdsWithin
-  have hnear := htnear.and (hinv.eventually (hdnear.and
-    (eventually_tangent_transport_le g p hK)))
-  obtain ⟨δ, hδ, hsub⟩ := Metric.mem_nhdsWithin_iff.mp hnear
-  refine ⟨δ, hδ, ?_⟩
-  intro y hy hyr
-  have h := hsub ⟨by simpa only [Metric.mem_ball, dist_eq_norm] using hy, hyr⟩
-  exact ⟨h.1, h.2.1.le, h.2.2.2.2⟩
-
-theorem normalizedChart_compact_volume_lower [T2Space M] [CompactSpace M]
-    (g : SmoothRiemannianMetric I M) (p : M)
-    {S : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hS : IsCompact S)
-    {a : ℝ} (ha : 0 ≤ a)
-    (hSt : ∀ v ∈ S, extChartAt I p p + (metricChartEuclideanEquiv g p).symm v ∈
-      (extChartAt I p).target)
-    (hdens : ∀ v ∈ S, a * chartDensity g p p ≤ chartDensity g p
-      ((extChartAt I p).symm (extChartAt I p p +
-        (metricChartEuclideanEquiv g p).symm v))) :
-    ENNReal.ofReal a * (volume : Measure
-      (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) S ≤
-        riemannianVolumeMeasure (I := I) (M := M) g
-          ((fun v => (extChartAt I p).symm (extChartAt I p p +
-            (metricChartEuclideanEquiv g p).symm v)) '' S) := by
-  let A := metricChartEuclideanEquiv g p
-  let cp := extChartAt I p p
-  let f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → E := fun v => cp + A.symm v
-  let T := f '' S
-  have hT : IsCompact T := hS.image (continuous_const.add A.symm.continuous)
-  have hTt : T ⊆ (extChartAt I p).target := by
-    rintro y ⟨v, hv, rfl⟩
-    exact hSt v hv
-  have hμ : ENNReal.ofReal (chartDensity g p p) * modelHaar (E := E) T = volume S := by
-    have hm := congrArg (fun μ : Measure
-      (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => μ S)
-        (map_metricChartEuclideanEquiv_density_haar g p)
-    rw [Measure.map_apply A.continuous.measurable hS.measurableSet,
-      Measure.smul_apply, smul_eq_mul] at hm
-    have hpre : A ⁻¹' S = A.symm '' S := by
-      ext y
-      constructor
-      · intro hy
-        exact ⟨A y, hy, A.symm_apply_apply y⟩
-      · rintro ⟨v, hv, rfl⟩
-        simpa only [mem_preimage, A.apply_symm_apply] using hv
-    have ht : T = (fun y : E => -cp + y) ⁻¹' (A.symm '' S) := by
-      ext y
-      constructor
-      · rintro ⟨v, hv, rfl⟩
-        exact ⟨v, hv, by simp only [f, neg_add_cancel_left]⟩
-      · rintro ⟨v, hv, heq⟩
-        refine ⟨v, hv, ?_⟩
-        change cp + A.symm v = y
-        rw [heq]
-        simp only [add_neg_cancel_left]
-    rw [ht, measure_preimage_add, ← hpre]
-    exact hm
-  have hlow : ENNReal.ofReal (a * chartDensity g p p) * modelHaar (E := E) T ≤
-      ∫⁻ y in T, ENNReal.ofReal (chartDensity g p ((extChartAt I p).symm y))
-        ∂modelHaar (E := E) := by
-    rw [← setLIntegral_const]
-    apply lintegral_mono_ae
-    filter_upwards [ae_restrict_mem hT.measurableSet] with y hy
-    rcases hy with ⟨v, hv, rfl⟩
-    exact ENNReal.ofReal_le_ofReal (hdens v hv)
-  rw [ENNReal.ofReal_mul ha, mul_assoc, hμ] at hlow
-  have himage : ((extChartAt I p).symm '' T) =
-      (fun v => (extChartAt I p).symm (cp + A.symm v)) '' S := by
-    ext x
-    constructor
-    · rintro ⟨y, ⟨v, hv, rfl⟩, rfl⟩
-      exact ⟨v, hv, rfl⟩
-    · rintro ⟨v, hv, rfl⟩
-      exact ⟨f v, ⟨v, hv, rfl⟩, rfl⟩
-  rw [← volume_inverseChart_compact_image g p hT hTt, himage] at hlow
-  exact hlow
-
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Collapse.BoundaryScale
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -168,15 +67,15 @@ section HalfSpace
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
   [IsManifold (𝓡∂ 3) ∞ M] [T2Space M] [CompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 private theorem halfSpace_chart_ratio
     (g : SmoothRiemannianMetric (𝓡∂ 3) M) (p : M)
     (hp : (𝓡∂ 3).IsBoundaryPoint p) (ε : ℝ) (hε : 0 < ε) (hε1 : ε < 1) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ r : ℝ, 0 < r → r < ρ →
-      ENNReal.ofReal ((1 - ε) * (euclideanThreeUnitBallVolume / 2) * r ^ 3) ≤
-        ballVolume g p r := by
+      ENNReal.ofReal ((1 - ε) * (Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 2) * r ^ 3) ≤
+        DifferentialGeometry.Geometry.Measure.ballVolume g p r := by
   let A := metricChartEuclideanEquiv g p
   let cp := extChartAt (𝓡∂ 3) p p
   let ell := ((ContinuousLinearMap.proj (0 : Fin 3)).comp
@@ -199,7 +98,7 @@ private theorem halfSpace_chart_ratio
   have hKL : K < L := by dsimp only [K]; linarith
   have hL0 : 0 < L := zero_lt_one.trans hL
   have hK0 : 0 < K := zero_lt_one.trans hK
-  obtain ⟨δ, hδ, hcontrol⟩ := exists_boundary_chart_control g p hK ha1
+  obtain ⟨δ, hδ, hcontrol⟩ := exists_chart_control g p hK ha1
   let B := ‖A.symm.toContinuousLinearMap‖
   let ρ := δ / (B + 1)
   have hB : 0 ≤ B := norm_nonneg _
@@ -265,44 +164,44 @@ private theorem halfSpace_chart_ratio
     exact (ENNReal.ofReal_lt_ofReal_iff hr).mpr hKr
   have hvlow := normalizedChart_compact_volume_lower g p hQ ha.le hSt hdens
   have hballlow := hvlow.trans (measure_mono hsub)
-  change ENNReal.ofReal a * volume Q ≤ ballVolume g p r at hballlow
+  change ENNReal.ofReal a * volume Q ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p r at hballlow
   have hhalf : (volume : Measure BoundaryEuStd)
       (Metric.ball 0 R ∩ {v | 0 ≤ ell v}) =
-        ENNReal.ofReal ((euclideanThreeUnitBallVolume / 2) * R ^ 3) := by
-    rw [Geometry.Measure.measure_ball_inter_nonnegative_halfspace volume ell hell,
+        ENNReal.ofReal ((Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 2) * R ^ 3) := by
+    rw [Measure.measure_ball_inter_nonnegative_halfspace volume ell hell,
       Measure.addHaar_ball volume 0 hR.le]
-    simp only [finrank_euclideanSpace_fin] at *
+    simp only [finrank_euclideanSpace_fin]
     have hunit : (volume : Measure BoundaryEuStd) (Metric.ball 0 1) =
         ENNReal.ofReal (euclideanUnitBallVolume 3) := by
       rw [InnerProductSpace.volume_ball]
       simp [euclideanUnitBallVolume, BoundaryEuStd]
     rw [hunit]
-    rw [euclideanUnitBallVolume_three_eq]
+    rw [Comparison.Volume.euclideanUnitBallVolume_three_eq]
     rw [← ENNReal.ofReal_mul (pow_nonneg hR.le 3)]
     have htwo : (2 : ENNReal) = ENNReal.ofReal (2 : ℝ) := by norm_num
     rw [htwo]
     rw [← ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 2)]
     congr 1
-    rw [euclideanThreeUnitBallVolume]
+    rw [Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume]
     ring
   have hhalfQ : (volume : Measure BoundaryEuStd)
       (Metric.ball 0 R ∩ {v | 0 ≤ ell v}) ≤ volume Q :=
     measure_mono (inter_subset_inter Metric.ball_subset_closedBall Subset.rfl)
-  have hω : 0 < euclideanThreeUnitBallVolume := by
+  have hω : 0 < Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume := by
     change 0 < 4 * Real.pi / 3
     positivity
   calc
-    ENNReal.ofReal ((1 - ε) * (euclideanThreeUnitBallVolume / 2) * r ^ 3) ≤
-        ENNReal.ofReal (a * ((euclideanThreeUnitBallVolume / 2) * R ^ 3)) := by
+    ENNReal.ofReal ((1 - ε) * (Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 2) * r ^ 3) ≤
+        ENNReal.ofReal (a * ((Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 2) * R ^ 3)) := by
       apply ENNReal.ofReal_le_ofReal
       have hc := mul_le_mul_of_nonneg_right hcoeff.le
         (mul_nonneg (half_pos hω).le (pow_pos hr 3).le)
       dsimp only [R]
       convert hc using 1 <;> field_simp
     _ = ENNReal.ofReal a * ENNReal.ofReal
-        ((euclideanThreeUnitBallVolume / 2) * R ^ 3) := ENNReal.ofReal_mul ha.le
+        ((Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 2) * R ^ 3) := ENNReal.ofReal_mul ha.le
     _ ≤ ENNReal.ofReal a * volume Q := by rw [← hhalf]; exact mul_le_mul_right hhalfQ _
-    _ ≤ ballVolume g p r := hballlow
+    _ ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p r := hballlow
 
 end HalfSpace
 
@@ -311,8 +210,8 @@ theorem exists_ballVolume_boundary_ratio
     (p : W.Carrier) (hp : p ∈ W.model.boundary W.Carrier)
     (ε : ℝ) (hε : 0 < ε) (hε1 : ε < 1) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ r : ℝ, 0 < r → r < ρ →
-      ENNReal.ofReal ((1 - ε) * (euclideanThreeUnitBallVolume / 2) * r ^ 3) ≤
-        ballVolume g p r := by
+      ENNReal.ofReal ((1 - ε) * (Curvature.CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume / 2) * r ^ 3) ≤
+        DifferentialGeometry.Geometry.Measure.ballVolume g p r := by
   cases W with
   | mk k M orientation =>
     cases k with

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.Index
-import DifferentialGeometry.Topology.LocalDegree.Determinant
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.Determinant
+public import DifferentialGeometry.Topology.VectorField.Index
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle Filter Set

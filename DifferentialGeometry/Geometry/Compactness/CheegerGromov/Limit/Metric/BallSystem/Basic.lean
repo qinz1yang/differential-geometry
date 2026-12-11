@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.DirectLimit.Defs
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
-import DifferentialGeometry.Topology.DirectLimit.PartialDiffeomorph
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.DirectLimit.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Topology.DirectLimit.PartialDiffeomorph
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -12,11 +16,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem
 
-open scoped Manifold ContDiff
-open Set Topology TopologicalSpace
+
+open scoped _root_.Manifold ContDiff
+open Set _root_.Topology TopologicalSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -58,7 +62,7 @@ noncomputable def tailMetric
     (n : ℕ) : SmoothRiemannianMetric I (tailBallOpen b j₀ n) := by
   letI : SigmaCompactSpace (tailBallOpen b j₀ n) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (tailBallOpen b j₀ n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (tailBallOpen b j₀ n).isOpen)
   exact (gInf n).restrictOpenOfSubset (I := I) (tail_ball_le_large b j₀ n)
 
 def coreRadius (n : ℕ) : ℝ := (2 : ℝ) ^ n / 2
@@ -104,7 +108,7 @@ theorem tail_core_compact (b : ∀ j, M j) (j₀ n : ℕ)
   exact isCompact_closedBall _ _
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E]
-  [∀ j, SigmaCompactSpace (M j)] in
+  [∀ j, SigmaCompactSpace (M j)] [∀ j, IsManifold I ∞ (M j)] in
 theorem limit_core_closed (b : ∀ j, M j) (j₀ n : ℕ)
     [ProperSpace (M (j₀ + n))]
     [∀ m, Nonempty (tailBallOpen b j₀ m)]
@@ -114,7 +118,7 @@ theorem limit_core_closed (b : ∀ j, M j) (j₀ n : ℕ)
     (S.toSeqSystem.continuous_incl n)).isClosed
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E]
-  [∀ j, SigmaCompactSpace (M j)] [∀ j, T2Space (M j)] in
+  [∀ j, SigmaCompactSpace (M j)] [∀ j, T2Space (M j)] [∀ j, IsManifold I ∞ (M j)] in
 theorem incl_mem_core_interior (b : ∀ j, M j) (j₀ n : ℕ)
     [∀ m, Nonempty (tailBallOpen b j₀ m)]
     (S : SmoothSeqSystem I (fun m => tailBallOpen b j₀ m))
@@ -139,7 +143,7 @@ theorem incl_mem_core_interior (b : ∀ j, M j) (j₀ n : ℕ)
       (Set.mem_image_of_mem _ hxW)) hWsub
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E]
-  [∀ j, SigmaCompactSpace (M j)] [∀ j, T2Space (M j)] in
+  [∀ j, SigmaCompactSpace (M j)] [∀ j, T2Space (M j)] [∀ j, IsManifold I ∞ (M j)] in
 theorem center_mem_core_interior (b : ∀ j, M j) (j₀ n : ℕ)
     [∀ m, Nonempty (tailBallOpen b j₀ m)]
     (S : SmoothSeqSystem I (fun m => tailBallOpen b j₀ m)) :
@@ -149,7 +153,7 @@ theorem center_mem_core_interior (b : ∀ j, M j) (j₀ n : ℕ)
   positivity
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E]
-  [∀ j, SigmaCompactSpace (M j)] in
+  [∀ j, SigmaCompactSpace (M j)] [∀ j, IsManifold I ∞ (M j)] in
 theorem frontier_core_radius (b : ∀ j, M j) (j₀ n : ℕ)
     [ProperSpace (M (j₀ + n))]
     [∀ m, Nonempty (tailBallOpen b j₀ m)]
@@ -178,7 +182,7 @@ def ballStep
     (hmap : ∀ j, (Ψ j : M j → M (j + 1)) '' (ballOpen b r j : Set (M j)) ⊆
       (ballOpen b r (j + 1) : Set (M (j + 1))))
     (j : ℕ) : ballOpen b r j → ballOpen b r (j + 1) :=
-  PartialDiffeomorph.opensMap (I := I) (M := M j) (N := M (j + 1))
+  DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap (I := I) (M := M j) (N := M (j + 1))
     (Ψ j) (hmap j)
 
 variable [I.Boundaryless]
@@ -193,11 +197,11 @@ def ballSystem
     SmoothSeqSystem I (fun j => ballOpen b r j) := by
   letI : ∀ j, Nonempty (ballOpen b r j) := fun j => ball_open_nonempty b r j (hr j)
   exact SmoothSeqSystem.ofSucc (fun j => ballStep b r Ψ hmap j)
-    (fun j => PartialDiffeomorph.opensMap_isOpenEmb (I := I) (M := M j) (N := M (j + 1))
+    (fun j => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap_isOpenEmb (I := I) (M := M j) (N := M (j + 1))
       (Ψ j) (hsrc j) (hmap j))
-    (fun j => PartialDiffeomorph.opensMap_contMDiff (I := I) (M := M j) (N := M (j + 1))
+    (fun j => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap_contMDiff (I := I) (M := M j) (N := M (j + 1))
       (Ψ j) (hsrc j) (hmap j))
-    (fun j => PartialDiffeomorph.opensMap_invFun_contMDiffOn
+    (fun j => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap_invFun_contMDiffOn
       (I := I) (M := M j) (N := M (j + 1))
       (Ψ j) (hsrc j) (hmap j))
 
@@ -208,7 +212,7 @@ private theorem pullback_metric_on_cast {j l m : ℕ} (h : l = m)
     (g : ∀ n, SmoothRiemannianMetric I (M n))
     (U : Opens (M j)) (hU : (U : Set (M j)) ⊆ Φ.source)
     (hU' : (U : Set (M j)) ⊆ (h ▸ Φ).source) :
-    PartialDiffeomorph.pullbackMetricOn (h ▸ Φ) U hU' (g m) = PartialDiffeomorph.pullbackMetricOn Φ U hU (g l) := by
+    DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (h ▸ Φ) U hU' (g m) = DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ U hU (g l) := by
   subst h
   rfl
 
@@ -218,23 +222,23 @@ theorem chain_pullback_assoc
     (Ψ : ∀ j, PartialDiffeomorph I I (M j) (M (j + 1)) (∞ : WithTop ℕ∞))
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     {j a b : ℕ} (U : Opens (M j))
-    (hA : (U : Set (M j)) ⊆ (chainCompAssoc (I := I) (Mf := M) Ψ j a b).source)
-    (hU : (U : Set (M j)) ⊆ (chainComp (I := I) (Mf := M) Ψ j (a + b)).source) :
-    PartialDiffeomorph.pullbackMetricOn (chainCompAssoc (I := I) (Mf := M) Ψ j a b) U hA
+    (hA : (U : Set (M j)) ⊆ (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainCompAssoc (I := I) (Mf := M) Ψ j a b).source)
+    (hU : (U : Set (M j)) ⊆ (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j (a + b)).source) :
+    DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainCompAssoc (I := I) (Mf := M) Ψ j a b) U hA
         (g ((j + a) + b)) =
-      PartialDiffeomorph.pullbackMetricOn (chainComp (I := I) (Mf := M) Ψ j (a + b)) U hU
+      DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j (a + b)) U hU
         (g (j + (a + b))) := by
-  simpa only [chainCompAssoc] using
+  simpa only [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainCompAssoc] using
     pullback_metric_on_cast (I := I) (M := M) (Nat.add_assoc j a b).symm
-      (chainComp (I := I) (Mf := M) Ψ j (a + b)) g U hU hA
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j (a + b)) g U hU hA
 
 noncomputable def chainPullbackSeq
     (Ψ : ∀ j, PartialDiffeomorph I I (M j) (M (j + 1)) (∞ : WithTop ℕ∞))
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     {j : ℕ} (U : Opens (M j))
-    (hU : ∀ k : ℕ, (U : Set (M j)) ⊆ (chainComp (I := I) (Mf := M) Ψ j k).source)
+    (hU : ∀ k : ℕ, (U : Set (M j)) ⊆ (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j k).source)
     (k : ℕ) : SmoothRiemannianMetric I U :=
-  PartialDiffeomorph.pullbackMetricOn (chainComp (I := I) (Mf := M) Ψ j k) U (hU k) (g (j + k))
+  DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j k) U (hU k) (g (j + k))
 
 omit [CompleteSpace E] [I.Boundaryless] in
 omit [∀ (j : ℕ), SigmaCompactSpace (M j)] in
@@ -243,14 +247,14 @@ theorem chain_pullback_zero
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     {j : ℕ} (U : Opens (M j))
     (hU : ∀ k : ℕ, (U : Set (M j)) ⊆
-      (chainComp (I := I) (Mf := M) Ψ j k).source) :
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j k).source) :
     chainPullbackSeq (I := I) Ψ g U hU 0 =
       (g j).restrictOpen (I := I) U := by
   let hU0 : (U : Set (M j)) ⊆
-      (PartialDiffeomorph.refl (I := I) (M j)).source := hU 0
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := I) (M j)).source := hU 0
   with_unfolding_all
-    change PartialDiffeomorph.pullbackMetricOn (I := I)
-      (PartialDiffeomorph.refl (I := I) (M j)) U hU0 (g j) =
+    change DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (I := I)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := I) (M j)) U hU0 (g j) =
         (g j).restrictOpen (I := I) U
   have metric_ext : ∀ (g₁ g₂ : SmoothRiemannianMetric I U),
       (∀ (x : U) (v w : TangentSpace I x), g₁.inner x v w = g₂.inner x v w) →
@@ -265,9 +269,9 @@ theorem chain_pullback_zero
   apply metric_ext
   intro x v w
   with_unfolding_all
-    rw [PartialDiffeomorph.pullbackMetricOn_inner, SmoothRiemannianMetric.restrictOpen_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner, SmoothRiemannianMetric.restrictOpen_inner]
   have hmfd : mfderiv I I
-      (PartialDiffeomorph.refl (I := I) (M j) : M j → M j) (x : M j) =
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := I) (M j) : M j → M j) (x : M j) =
         ContinuousLinearMap.id ℝ (TangentSpace I (x : M j)) := mfderiv_id
   rw [hmfd]
   rfl
@@ -278,59 +282,59 @@ theorem chain_pullback_step
     (Ψ : ∀ j, PartialDiffeomorph I I (M j) (M (j + 1)) (∞ : WithTop ℕ∞))
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     {j : ℕ} (U : Opens (M j)) (V : Opens (M (j + 1)))
-    (hU : ∀ k, (U : Set (M j)) ⊆ (chainComp (I := I) (Mf := M) Ψ j k).source)
+    (hU : ∀ k, (U : Set (M j)) ⊆ (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j k).source)
     (hV : ∀ k, (V : Set (M (j + 1))) ⊆
-      (chainComp (I := I) (Mf := M) Ψ (j + 1) k).source)
-    (hmap : (chainComp (I := I) (Mf := M) Ψ j 1 : M j → M (j + 1)) ''
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j + 1) k).source)
+    (hmap : (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j 1 : M j → M (j + 1)) ''
       (U : Set (M j)) ⊆ (V : Set (M (j + 1))))
     (b : ℕ) (x : U) (v w : TangentSpace I x) :
     (chainPullbackSeq (I := I) Ψ g U hU (1 + b)).inner x v w =
       (chainPullbackSeq (I := I) Ψ g V hV b).inner
-        (PartialDiffeomorph.opensMap
-          (chainComp (I := I) (Mf := M) Ψ j 1) hmap x)
-        (mfderiv I I (PartialDiffeomorph.opensMap
-          (chainComp (I := I) (Mf := M) Ψ j 1) hmap) x v)
-        (mfderiv I I (PartialDiffeomorph.opensMap
-          (chainComp (I := I) (Mf := M) Ψ j 1) hmap) x w) := by
-  let Φ := chainComp (I := I) (Mf := M) Ψ j 1
-  let Θ := chainComp (I := I) (Mf := M) Ψ (j + 1) b
-  let F : U → V := PartialDiffeomorph.opensMap Φ hmap
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j 1) hmap x)
+        (mfderiv I I (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j 1) hmap) x v)
+        (mfderiv I I (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j 1) hmap) x w) := by
+  let Φ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ j 1
+  let Θ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j + 1) b
+  let F : U → V := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap Φ hmap
   have hnext : (Φ : M j → M (j + 1)) '' (U : Set (M j)) ⊆ Θ.source :=
     hmap.trans (hV b)
   have hA : (U : Set (M j)) ⊆
-      (chainCompAssoc (I := I) (Mf := M) Ψ j 1 b).source := by
-    rw [chainAssoc_source (I := I) (Mf := M) Ψ j 1 b]
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainCompAssoc (I := I) (Mf := M) Ψ j 1 b).source := by
+    rw [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainAssoc_source (I := I) (Mf := M) Ψ j 1 b]
     exact hU (1 + b)
   have htrans : (U : Set (M j)) ⊆
       (_root_.PartialDiffeomorph.trans (I := I) Φ Θ).source :=
-    PartialDiffeomorph.subset_trans_source Φ Θ U (hU 1) hnext
+    DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.subset_trans_source Φ Θ U (hU 1) hnext
   have hassoc := chain_pullback_assoc (I := I) Ψ g U hA (hU (1 + b))
-  have hcongr := PartialDiffeomorph.pullbackMetricOn_congr (I := I)
-    (chainCompAssoc (I := I) (Mf := M) Ψ j 1 b)
+  have hcongr := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_congr (I := I)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainCompAssoc (I := I) (Mf := M) Ψ j 1 b)
     (_root_.PartialDiffeomorph.trans (I := I) Φ Θ) U hA htrans (g ((j + 1) + b))
-    (fun x _ => congrFun (chainCompAssoc_eq (I := I) (Mf := M) Ψ j 1 b) x)
-  have htransMetric := PartialDiffeomorph.pullbackMetricOn_trans (I := I) Φ Θ U (hU 1) hnext (g ((j + 1) + b))
+    (fun x _ => congrFun (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainCompAssoc_eq (I := I) (Mf := M) Ψ j 1 b) x)
+  have htransMetric := DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_trans (I := I) Φ Θ U (hU 1) hnext (g ((j + 1) + b))
   calc
     (chainPullbackSeq (I := I) Ψ g U hU (1 + b)).inner x v w =
-        (PartialDiffeomorph.pullbackMetricOn (chainCompAssoc (I := I) (Mf := M) Ψ j 1 b)
+        (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainCompAssoc (I := I) (Mf := M) Ψ j 1 b)
           U hA (g ((j + 1) + b))).inner x v w := by
       simpa only [chainPullbackSeq] using congrArg (fun h => h.inner x v w) hassoc.symm
-    _ = (PartialDiffeomorph.pullbackMetricOn (_root_.PartialDiffeomorph.trans (I := I) Φ Θ)
+    _ = (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (_root_.PartialDiffeomorph.trans (I := I) Φ Θ)
           U htrans (g ((j + 1) + b))).inner x v w :=
       congrArg (fun h => h.inner x v w) hcongr
-    _ = (PartialDiffeomorph.nestedPullbackMetricOn Φ Θ U (hU 1) hnext (g ((j + 1) + b))).inner x v w :=
+    _ = (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.nestedPullbackMetricOn Φ Θ U (hU 1) hnext (g ((j + 1) + b))).inner x v w :=
       congrArg (fun h => h.inner x v w) htransMetric
     _ = (chainPullbackSeq (I := I) Ψ g V hV b).inner (F x)
           (mfderiv I I F x v) (mfderiv I I F x w) := by
-      change (PartialDiffeomorph.nestedPullbackMetricOn Φ Θ U (hU 1) hnext (g ((j + 1) + b))).inner x v w =
-        (PartialDiffeomorph.pullbackMetricOn Θ V (hV b) (g ((j + 1) + b))).inner (F x)
+      change (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.nestedPullbackMetricOn Φ Θ U (hU 1) hnext (g ((j + 1) + b))).inner x v w =
+        (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Θ V (hV b) (g ((j + 1) + b))).inner (F x)
           (mfderiv I I F x v) (mfderiv I I F x w)
-      unfold PartialDiffeomorph.nestedPullbackMetricOn
-      rw [Diffeomorph.pullbackMetric_inner, PartialDiffeomorph.pullbackMetricOn_inner, PartialDiffeomorph.pullbackMetricOn_inner,
-        PartialDiffeomorph.mfderiv_toOpensDiffeo,
-        PartialDiffeomorph.mfderiv_toOpensDiffeo,
-        PartialDiffeomorph.opensMap_mfderiv (hU := hU 1),
-        PartialDiffeomorph.opensMap_mfderiv (hU := hU 1)]
+      unfold DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.nestedPullbackMetricOn
+      rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner, DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner,
+        DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo,
+        DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo,
+        DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap_mfderiv (hU := hU 1),
+        DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap_mfderiv (hU := hU 1)]
       rfl
     _ = _ := rfl
 
@@ -338,14 +342,14 @@ noncomputable def chainBallSystem
     (j₀ : ℕ) (U : ∀ n, Opens (M (j₀ + n))) [∀ n, Nonempty (U n)]
     (Ψ : ∀ j, PartialDiffeomorph I I (M j) (M (j + 1)) (∞ : WithTop ℕ∞))
     (hU : ∀ n k, (U n : Set (M (j₀ + n))) ⊆
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source)
     (hmap : ∀ n,
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
         M (j₀ + n) → M (j₀ + (n + 1))) '' (U n : Set (M (j₀ + n))) ⊆
         (U (n + 1) : Set (M (j₀ + (n + 1))))) :
     SmoothSeqSystem I (fun n => U n) :=
   SmoothSeqSystem.ofPartialDiffeomorphs U
-    (fun n => chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
+    (fun n => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
     (fun n => hU n 1) hmap
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [∀ (j : ℕ), SigmaCompactSpace (M j)]
@@ -354,15 +358,15 @@ theorem chain_metric_cocycle
     (j₀ : ℕ) (U : ∀ n, Opens (M (j₀ + n))) [∀ n, Nonempty (U n)]
     (Ψ : ∀ j, PartialDiffeomorph I I (M j) (M (j + 1)) (∞ : WithTop ℕ∞))
     (hU : ∀ n k, (U n : Set (M (j₀ + n))) ⊆
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source)
     (hmap : ∀ n,
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
         M (j₀ + n) → M (j₀ + (n + 1))) '' (U n : Set (M (j₀ + n))) ⊆
         (U (n + 1) : Set (M (j₀ + (n + 1)))))
     (gInf : ∀ n, SmoothRiemannianMetric I (U n))
     (hstep : ∀ n,
-      let F : U n → U (n + 1) := PartialDiffeomorph.opensMap
-        (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n)
+      let F : U n → U (n + 1) := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n)
       ∀ (x : U n) (v w : TangentSpace I x),
         (gInf n).inner x v w =
           (gInf (n + 1)).inner (F x)
@@ -371,8 +375,8 @@ theorem chain_metric_cocycle
   apply SmoothSeqSystem.MetricCocycle.ofSucc
   intro n x v w
   have hF : (chainBallSystem (I := I) j₀ U Ψ hU hmap).toSeqSystem.map
-      (Nat.le_succ n) = PartialDiffeomorph.opensMap
-        (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n) := by
+      (Nat.le_succ n) = DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n) := by
     unfold chainBallSystem
     apply SmoothSeqSystem.ofSucc_map_succ
   rw [hF]
@@ -382,7 +386,7 @@ def chainAmbientSeq
     (j₀ : ℕ) (U : ∀ n, Opens (M (j₀ + n))) [∀ n, Nonempty (U n)]
     (S : SmoothSeqSystem I (fun n => U n)) (O₀ : U 0)
     (g : ∀ j, SmoothRiemannianMetric I (M j)) :
-    PointedRiemannianSeq (I := I) where
+    CheegerGromov.Pointed.PointedRiemannianSeq (I := I) where
   obj n :=
     { M := M (j₀ + n)
       basepoint := (S.toSeqSystem.map (Nat.zero_le n) O₀ : M (j₀ + n))
@@ -395,14 +399,14 @@ noncomputable def chainAmbientMaps
     (g : ∀ j, SmoothRiemannianMetric I (M j))
     (gInf : ∀ n, SmoothRiemannianMetric I (U n))
     (hgInf : S.MetricCocycle gInf) :
-    PointedRiemannianConvergenceMaps (I := I)
+    CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps (I := I)
       (chainAmbientSeq (I := I) j₀ U S O₀ g)
-      (pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf) id where
+      (CheegerGromov.Limit.DirectLimit.pointedDirectLimitOfMetricCocycle S O₀ gInf hgInf) id where
   partialDiffeomorph n := by
     change PartialDiffeomorph I I S.toSeqSystem.Lim (M (j₀ + n))
       (∞ : WithTop ℕ∞)
-    exact PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl
-  source_exhausts := range_exhausts S
+    exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen (S.inclPartialDiffeo n) rfl
+  source_exhausts := CheegerGromov.Limit.DirectLimit.range_exhausts S
   base_mem n := by
     change S.toSeqSystem.incl 0 O₀ ∈ Set.range (S.toSeqSystem.incl n)
     exact
@@ -413,14 +417,14 @@ noncomputable def chainAmbientMaps
 
 section ApproxData
 
-open Bundle
+open _root_.Bundle
 
 variable [∀ j, RiemannianBundle (fun x : M j => TangentSpace I x)]
 variable [∀ j, IsRiemannianManifold I (M j)]
 variable [NeZero (Module.finrank ℝ E)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 include I in
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [∀ (j : ℕ), IsManifold I ∞ (M j)]
     [∀ (j : ℕ), SigmaCompactSpace (M j)] [∀ (j : ℕ), T2Space (M j)] [I.Boundaryless]
@@ -460,5 +464,5 @@ theorem tail_ball_preconnected (b : ∀ j, M j) (j₀ n : ℕ) :
 
 end ApproxData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem

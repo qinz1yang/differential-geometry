@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Window
 
 open Set Filter
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -24,7 +28,7 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual
         ∀ q ≤ p, ∀ x ∈ K,
           metricDerivNorm q (gSeq i s) (gSeq i t) gRef x ≤ L * |s - t|)
     (hcov : ∀ t ∈ Icc a b, ∀ q : ℕ, ∀ K : Set M, IsCompact K →
-      ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ K, metricCovDerivNorm q (gSeq i t) gRef x ≤ C)
+      ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ K, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (gSeq i t) gRef x ≤ C)
     (hlower : ∀ t ∈ Icc a b, ∀ x : M, ∃ c : ℝ, 0 < c ∧
       ∀ᶠ i in atTop, ∀ v : TangentSpace I x,
         c * gRef.inner x v v ≤ (gSeq i t).inner x v v) :
@@ -38,7 +42,7 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual
     refine ⟨id, strictMono_id, fun _ => gRef, fun K _ p epsilon hepsilon =>
       ⟨0, fun i _ t _ => ?_⟩⟩
     simpa [metricDerivNormSupOn] using hepsilon
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
   let _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
   have hfull : ∀ K : Set M, IsCompact K → ∀ p : ℕ,
@@ -72,11 +76,11 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual
         (mul_le_mul_of_nonneg_right (le_max_right _ _) (abs_nonneg _))
   have hbounded : ∀ rho : ℕ → ℕ, StrictMono rho → ∀ t ∈ Icc a b,
       ∀ q : ℕ, ∀ K : Set M, IsCompact K → ∃ C : ℝ,
-        ∀ i, ∀ x ∈ K, metricCovDerivNorm q (gSeq (rho i) t) gRef x ≤ C := by
+        ∀ i, ∀ x ∈ K, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (gSeq (rho i) t) gRef x ≤ C := by
     intro rho _hrho t ht q K hK
     obtain ⟨C, hc⟩ := hcov t ht q K hK
     obtain ⟨N, hN⟩ := eventually_atTop.mp hc
-    obtain ⟨C', hC'⟩ := cov_bdd_of_eventual hK q (fun i => gSeq i t) gRef ⟨N, C, hN⟩
+    obtain ⟨C', hC'⟩ := Convergence.CovariantDerivative.cov_bdd_of_eventual hK q (fun i => gSeq i t) gRef ⟨N, C, hN⟩
     exact ⟨C', fun i x hx => hC' (rho i) x hx⟩
   let T := {t : ℝ // t ∈ Icc a b}
   let _ : Nonempty T := ⟨⟨a, le_rfl, hab⟩⟩
@@ -105,7 +109,7 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual
         ∀ q ≤ p, ∀ x ∈ K,
           metricDerivNorm q (gSeq i s) (gSeq i t) gRef x ≤ L * |s - t|)
     (hcov : ∀ t ∈ Icc a b, ∀ q : ℕ, ∀ K : Set M, IsCompact K →
-      ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ K, metricCovDerivNorm q (gSeq i t) gRef x ≤ C)
+      ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ K, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (gSeq i t) gRef x ≤ C)
     (hlower : ∀ t ∈ Icc a b, ∀ K : Set M, IsCompact K →
       ∃ c : ℝ, 0 < c ∧ ∀ᶠ i in atTop, ∀ x ∈ K, ∀ v : TangentSpace I x,
         c * gRef.inner x v v ≤ (gSeq i t).inner x v v) :
@@ -131,7 +135,7 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual
         ∀ q ≤ p, ∀ x ∈ K,
           metricDerivNorm q (gSeq i s) (gSeq i t) gRef x ≤ L * |s - t|)
     (hcov : ∀ t ∈ Icc a b, ∀ q : ℕ, ∀ K : Set M, IsCompact K →
-      ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ K, metricCovDerivNorm q (gSeq i t) gRef x ≤ C)
+      ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ K, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm q (gSeq i t) gRef x ≤ C)
     (hlower : ∀ t ∈ Icc a b, ∃ c : ℝ, 0 < c ∧
       ∀ i, ∀ x : M, ∀ v : TangentSpace I x,
         c * gRef.inner x v v ≤ (gSeq i t).inner x v v) :
@@ -145,4 +149,4 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_eventual
   obtain ⟨c, hc, hbound⟩ := hlower t ht
   exact ⟨c, hc, Filter.Eventually.of_forall fun i v => hbound i x v⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Window

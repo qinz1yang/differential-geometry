@@ -1,24 +1,24 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.Tensor02
-import Mathlib.Logic.Equiv.Fin.Basic
+module
 
-open DifferentialGeometry.TensorMetric
-  (coframeS
-    coframeS_apply
-    exists_tangent_orthonormalBasis_with_norm_sum
-    fiberNormSqComponent
-    riemannianFiberNormSq
-    riemannianFiberNormSq_eq_sum_component_sq_of_basis)
-open DifferentialGeometry.Geometry.Curvature
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum riemannianFiberNormSq_eq_sum_component_sq_of_basis)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 
 noncomputable section
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,12 +27,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 omit [FiniteDimensional ℝ E] in
-private lemma fiberComponent_slotInsertEndoFib_eq_two
+lemma fiberNormSqComponent_slotInsertEndoFib_eq_inner_mul_ite
     (g₀ : SmoothRiemannianMetric I M) (x : M)
     (Λ : TangentSpace I x →L[ℝ] TangentSpace I x)
     {n : ℕ} (e : Fin n → TangentSpace I x)
@@ -80,7 +80,7 @@ lemma riemannianFiberNormSq_slotInsertEndoFib_le_card_mul_two
           TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) 2 0 x Λ)) n e K J) ^ 2 =
         (g₀.inner x (e (K 0)) (Λ (e (J 0)))) ^ 2 * (if K 1 = J 1 then (1 : ℝ) else 0) := by
     intro K J
-    rw [fiberComponent_slotInsertEndoFib_eq_two (I := I) g₀ x Λ e horth K J]
+    rw [fiberNormSqComponent_slotInsertEndoFib_eq_inner_mul_ite (I := I) g₀ x Λ e horth K J]
     rw [g₀.symm x (Λ (e (J 0))) (e (K 0))]
     by_cases hkj : K 1 = J 1
     · simp only [hkj, ite_true, mul_one]
@@ -281,8 +281,8 @@ lemma riemannianFiberNormSq_slotInsertEndoFib_le_card_mul
           Fintype.card_fin, nsmul_eq_mul, ← hnE]
         push_cast; ring
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds
 
 end

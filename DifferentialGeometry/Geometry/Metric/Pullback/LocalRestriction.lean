@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -56,5 +60,18 @@ theorem localPullMetric_restrictOpenOfSubset_eq_of_comp_eq
     localPullMetric_restrictOpenOfSubset_eq g hWV f' hf' _
     (isLocalDiffeomorph_comp hf' hincV) rfl]
   congr 1
+
+omit [FiniteDimensional ℝ F] in
+theorem localPullMetric_restrict_inner
+    (g : SmoothRiemannianMetric J N) (Φ : PartialDiffeomorph I J M N ∞)
+    (V : Opens M)
+    (hf : IsLocalDiffeomorph I J ∞ (fun z : V => Φ z.val))
+    (z : V) (v w : TangentSpace I z) :
+    (localPullMetric g (fun z : V => Φ z.val) hf).inner z v w =
+      g.inner (Φ z) (mfderiv I J Φ z v) (mfderiv I J Φ z w) := by
+  rw [localPullMetric_inner]
+  have hd := DifferentialGeometry.mfderiv_restrict_open (I := I) (J := J) Φ V z
+  rw [hd]
+  rfl
 
 end DifferentialGeometry

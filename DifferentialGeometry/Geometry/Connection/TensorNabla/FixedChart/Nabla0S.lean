@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
-import DifferentialGeometry.Bundle.TangentSpace
+module
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Smoothness
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
+
+@[expose] public section
+
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart
+
 
 noncomputable section
 
-
-open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
-    DifferentialGeometry.Tensor0SBundle Function
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap VectorField Filter
+    DifferentialGeometry.Geometry.TensorField.Coordinates.Field Function
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -31,7 +35,7 @@ noncomputable def fixedChartNabla0SModel (s : ℕ)
     (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := n) s)
     (x₀ : M) [IsManifold I 2 M] (y : E) :
-    Tensor0SModel (𝕜 := 𝕜) (E := E) s :=
+    TensorField.Tensor0SModel (𝕜 := 𝕜) (E := E) s :=
   covariantDerivTensor0SModelWithin (𝕜 := 𝕜) (E := E) s
     (fun z => tangentSpaceModelContinuousLinearEquiv z
       (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm X (range I) z))
@@ -63,7 +67,7 @@ theorem fixedChartNabla0SModel_apply_slots (s : ℕ)
             ((connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov
               (fun x => X x) x₀ y) (slots a))) := by
   unfold fixedChartNabla0SModel
-  rw [covariantDeriv_tensor0SModelWithin_apply_slots]
+  rw [TensorNabla.Model.covariantDeriv_tensor0SModelWithin_apply_slots]
 
 omit [IsManifold I n M] [IsManifold I (n + 1) M] in
 theorem fixedChartNabla0SModel_apply_slots_of_mem (s : ℕ)
@@ -92,7 +96,7 @@ theorem fixedChartNabla0SModel_apply_slots_of_mem (s : ℕ)
                 ((extChartAt I x₀).symm y))
                 (X ((extChartAt I x₀).symm y))))) := by
   unfold fixedChartNabla0SModel
-  rw [covariantDeriv_tensor0SModelWithin_apply_slots]
+  rw [TensorNabla.Model.covariantDeriv_tensor0SModelWithin_apply_slots]
   congr 1
   refine Finset.sum_congr rfl fun a _ => ?_
   congr 2
@@ -126,7 +130,7 @@ theorem fixedChartNabla0SModel_contDiffWithinAt (s : ℕ)
         (fun y => tangentSpaceModelContinuousLinearEquiv y
           (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm X (range I) y))
         (range I) (extChartAt I x₀ x₀) := by
-    have : CompleteSpace E := FiniteDimensional.complete 𝕜 E
+    have : CompleteSpace E := FiniteDimensional.completeSpace 𝕜 E
     let z₀ : E := extChartAt I x₀ x₀
     let Wraw : (y : E) → TangentSpace 𝓘(𝕜, E) y :=
       mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm X (range I)
@@ -190,11 +194,11 @@ theorem fixedChartNabla0SModel_contDiffWithinAt (s : ℕ)
   have hx : extChartAt I x₀ x₀ ∈ range I :=
     extChartAt_target_subset_range x₀ (mem_extChartAt_target (I := I) x₀)
   unfold fixedChartNabla0SModel
-  exact contDiffWithinAt_covariantDeriv_tensor0SModelWithin
+  exact TensorNabla.Model.contDiffWithinAt_covariantDeriv_tensor0SModelWithin
     (𝕜 := 𝕜) (E := E) s hα hX hΓ I.uniqueDiffOn hmn hx
 end SmoothVectorFieldRSNabla
 
 end
 
-end TensorLieDeriv
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart

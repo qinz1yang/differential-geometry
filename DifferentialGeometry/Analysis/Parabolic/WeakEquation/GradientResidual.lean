@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.SpacetimeQuadraticForm
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
-import Mathlib.MeasureTheory.Integral.Prod
+module
 
-noncomputable section
+public import Mathlib.MeasureTheory.Integral.Prod
+public import DifferentialGeometry.Geometry.Operator.Gradient.SpacetimeQuadraticForm
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 
-namespace DifferentialGeometry.Geometry.Operator
+public section
+
+section
+
+namespace DifferentialGeometry.Analysis.Parabolic.WeakEquation
 
 open Filter Set MeasureTheory
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -20,16 +24,16 @@ omit [I.Boundaryless] in
 theorem chartGradientBilin_eq_sum_inverse_gram_transpose
     (g : SmoothRiemannianMetric I M) (alpha : M) (z : E)
     (u v : E →L[ℝ] ℝ) :
-    chartGradientBilin g alpha ((extChartAt I alpha).symm z) u v =
+    DifferentialGeometry.Geometry.Operator.chartGradientBilin g alpha ((extChartAt I alpha).symm z) u v =
       ∑ ij : Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E),
-        chartInvGramOnE g alpha ij.1 ij.2 z *
+        DifferentialGeometry.Geometry.Operator.chartInvGramOnE g alpha ij.1 ij.2 z *
           u (chartModelBasis E ij.1) * v (chartModelBasis E ij.2) := by
-  rw [chartGradientBilin_apply, Fintype.sum_prod_type, Finset.sum_comm]
+  rw [DifferentialGeometry.Geometry.Operator.chartGradientBilin_apply, Fintype.sum_prod_type, Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl
   intro j _
-  rw [← chartInvGramOnE_def, chartInvGramOnE_symm g alpha j i z]
+  rw [← DifferentialGeometry.Geometry.Operator.chartInvGramOnE_def, DifferentialGeometry.Geometry.Operator.chartInvGramOnE_symm g alpha j i z]
 
 theorem chart_laplacian_residual_eq_gradient
     (g : SmoothRiemannianMetric I M) (alpha : M)
@@ -44,27 +48,27 @@ theorem chart_laplacian_residual_eq_gradient
     let e := (fderiv ℝ (fun v : E × ℝ => test v.swap) z).comp
       (ContinuousLinearMap.inl ℝ E ℝ)
     chartDensityOnE g alpha z.1 *
-        (c * normGradSqFun g (fun y => f y z.2) ((extChartAt I alpha).symm z.1) + r) *
+        (c * DifferentialGeometry.Geometry.Operator.normGradSqFun g (fun y => f y z.2) ((extChartAt I alpha).symm z.1) + r) *
           test z.swap +
       (∑ ij : Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E),
-        (chartDensityOnE g alpha z.1 * chartInvGramOnE g alpha ij.1 ij.2 z.1) *
-          fderiv ℝ (scalarOnE (I := I) alpha (fun y => f y z.2)) z.1
+        (chartDensityOnE g alpha z.1 * DifferentialGeometry.Geometry.Operator.chartInvGramOnE g alpha ij.1 ij.2 z.1) *
+          fderiv ℝ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) alpha (fun y => f y z.2)) z.1
             (chartModelBasis E ij.1) *
           fderiv ℝ test z.swap (0, chartModelBasis E ij.2)) =
       chartDensityOnE g alpha z.1 *
-        ((c * chartGradientBilin g alpha ((extChartAt I alpha).symm z.1) d d + r) *
-          test z.swap + chartGradientBilin g alpha ((extChartAt I alpha).symm z.1) d e) := by
+        ((c * DifferentialGeometry.Geometry.Operator.chartGradientBilin g alpha ((extChartAt I alpha).symm z.1) d d + r) *
+          test z.swap + DifferentialGeometry.Geometry.Operator.chartGradientBilin g alpha ((extChartAt I alpha).symm z.1) d e) := by
   dsimp only
   have hsource : (extChartAt I alpha).symm z.1 ∈ (chartAt H alpha).source := by
     simpa only [extChartAt_source] using (extChartAt I alpha).map_target hz
   have hchart : extChartAt I alpha ((extChartAt I alpha).symm z.1) = z.1 :=
     (extChartAt I alpha).right_inv hz
-  have hnorm := normGradSqFun_eq_chartGradientBilin_comp_inl
+  have hnorm := DifferentialGeometry.Geometry.Operator.normGradSqFun_eq_chartGradientBilin_comp_inl
     (g := g) (f := f) (alpha := alpha) (x := (extChartAt I alpha).symm z.1)
     (t := z.2) hsource (by simpa only [hchart, Prod.eta] using hf)
   have hslice := hf.hasFDerivAt.comp z.1
     (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2)
-  have hdf : fderiv ℝ (scalarOnE (I := I) alpha (fun y => f y z.2)) z.1 =
+  have hdf : fderiv ℝ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) alpha (fun y => f y z.2)) z.1 =
       (fderiv ℝ (fun v : E × ℝ => f ((extChartAt I alpha).symm v.1) v.2) z).comp
         (ContinuousLinearMap.inl ℝ E ℝ) := hslice.fderiv
   have hswap : DifferentiableAt ℝ (fun v : E × ℝ => test v.swap) z :=
@@ -108,29 +112,29 @@ theorem integral_chart_laplacian_residual_eq_setIntegral_gradient
         (ContinuousLinearMap.inl ℝ E ℝ)
     (∫ p : ℝ × E,
       chartDensityOnE (g p.1) alpha p.2 *
-          (c * normGradSqFun (g p.1) (fun y => f y p.1)
+          (c * DifferentialGeometry.Geometry.Operator.normGradSqFun (g p.1) (fun y => f y p.1)
             ((extChartAt I alpha).symm p.2) + r p) * test p +
         (∑ ij : Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E),
           (chartDensityOnE (g p.1) alpha p.2 *
-            chartInvGramOnE (g p.1) alpha ij.1 ij.2 p.2) *
-            fderiv ℝ (scalarOnE (I := I) alpha (fun y => f y p.1)) p.2
+            DifferentialGeometry.Geometry.Operator.chartInvGramOnE (g p.1) alpha ij.1 ij.2 p.2) *
+            fderiv ℝ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) alpha (fun y => f y p.1)) p.2
               (chartModelBasis E ij.1) *
             fderiv ℝ test p (0, chartModelBasis E ij.2)) ∂volume.prod μ) =
       ∫ z in K ×ˢ T,
         chartDensityOnE (g z.2) alpha z.1 *
-          ((c * chartGradientBilin (g z.2) alpha ((extChartAt I alpha).symm z.1)
+          ((c * DifferentialGeometry.Geometry.Operator.chartGradientBilin (g z.2) alpha ((extChartAt I alpha).symm z.1)
               (d z) (d z) + r z.swap) * test z.swap +
-            chartGradientBilin (g z.2) alpha ((extChartAt I alpha).symm z.1)
+            DifferentialGeometry.Geometry.Operator.chartGradientBilin (g z.2) alpha ((extChartAt I alpha).symm z.1)
               (d z) (e z)) ∂μ.prod volume := by
   dsimp only
   let S : ℝ × E → ℝ := fun p =>
     chartDensityOnE (g p.1) alpha p.2 *
-        (c * normGradSqFun (g p.1) (fun y => f y p.1)
+        (c * DifferentialGeometry.Geometry.Operator.normGradSqFun (g p.1) (fun y => f y p.1)
           ((extChartAt I alpha).symm p.2) + r p) * test p +
       ∑ ij : Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E),
         (chartDensityOnE (g p.1) alpha p.2 *
-          chartInvGramOnE (g p.1) alpha ij.1 ij.2 p.2) *
-          fderiv ℝ (scalarOnE (I := I) alpha (fun y => f y p.1)) p.2
+          DifferentialGeometry.Geometry.Operator.chartInvGramOnE (g p.1) alpha ij.1 ij.2 p.2) *
+          fderiv ℝ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) alpha (fun y => f y p.1)) p.2
             (chartModelBasis E ij.1) *
           fderiv ℝ test p (0, chartModelBasis E ij.2)
   have hzero : ∀ p, p ∉ T ×ˢ K → S p = 0 := by
@@ -152,4 +156,4 @@ theorem integral_chart_laplacian_residual_eq_setIntegral_gradient
       exact chart_laplacian_residual_eq_gradient (g z.2) alpha f test z
         (hKt hmem.1) (hz hmem) (htest z.swap) c (r z.swap)
 
-end DifferentialGeometry.Geometry.Operator
+end DifferentialGeometry.Analysis.Parabolic.WeakEquation

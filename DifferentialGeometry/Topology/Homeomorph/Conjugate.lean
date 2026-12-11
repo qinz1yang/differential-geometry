@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import DifferentialGeometry.Analysis.Calculus.Compactness.Superposition
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Superposition
+
+public section
 
 open Set Topology
 
@@ -60,7 +64,7 @@ theorem continuous_conjugateMap [T2Space X]
     filter_upwards [hclosed.isOpen_compl.mem_nhds hxC] with z hz
     exact e.conjugateMap_eqOn_compl hfix hz
 
-noncomputable def conjugateHomeomorph [T2Space X]
+@[expose] noncomputable def conjugateHomeomorph [T2Space X]
     (e : _root_.OpenPartialHomeomorph X Y) (h : Y ≃ₜ Y)
     {C : Set Y} (hC : IsCompact C) (hCt : C ⊆ e.target) (hfix : EqOn h id Cᶜ) : X ≃ₜ X := by
   have hmaps : ∀ k : Y ≃ₜ Y, EqOn k id Cᶜ → MapsTo k e.target e.target := by

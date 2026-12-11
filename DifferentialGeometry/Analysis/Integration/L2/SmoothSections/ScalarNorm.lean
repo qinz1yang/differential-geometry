@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import DifferentialGeometry.Tensor.RSTensor.RankZero
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.Field
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
-import Mathlib.MeasureTheory.Function.L2Space
+module
 
-open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply separableFormAt
+public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+public import DifferentialGeometry.Geometry.TensorField.RankZero
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (lowerAllUpperIndices_apply separableFormAt
   separableFormAt_apply tensorInnerPointwise tensorInnerPointwise_0s_zero_arity)
 
 noncomputable section
@@ -13,10 +17,10 @@ noncomputable section
 open MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Integral.L2.SmoothCcTensor
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -59,7 +63,7 @@ theorem inner_eq_integral_scalar0_mul
     inner ℝ S T = ∫ x, TensorRSField.scalar0 S.toSection x *
       TensorRSField.scalar0 T.toSection x ∂riemannianVolumeMeasure I M g := by
   rw [SmoothCcTensor.inner_def]
-  unfold tensorL2Inner
+  unfold Pairing.tensorL2Inner
   apply integral_congr_ae
   exact Filter.Eventually.of_forall (tensor_inner_scalar0 g S T)
 
@@ -96,7 +100,7 @@ theorem norm_eq_scalar0_eLpNorm (g : SmoothRiemannianMetric I M)
   rw [hx]
   rw [real_inner_self_eq_norm_sq, Real.norm_eq_abs, sq_abs, pow_two]
 
-end DifferentialGeometry.Integral.L2.SmoothCcTensor
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor
 
 end
 
@@ -105,10 +109,10 @@ noncomputable section
 open MeasureTheory
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Integral.L2.SmoothCcTensor
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -160,6 +164,46 @@ theorem exists_norm_le_mul_of_scalar0_bound [CompactSpace M]
   intro S K hK hS
   simpa only [mul_comm] using norm_le_mul_sqrt_volume_of_scalar0_bound g S hK hS
 
-end DifferentialGeometry.Integral.L2.SmoothCcTensor
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor
+
+end
+
+section
+
+noncomputable section
+
+open MeasureTheory
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {ι : Type*} [Fintype ι]
+
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+theorem integral_norm_sq_scalar0_piLp
+    (g : SmoothRiemannianMetric I M) (S : ι → SmoothCcTensor g 0 0) :
+    (∫ x, ‖WithLp.toLp 2 (fun i => TensorRSField.scalar0 (S i).toSection x)‖ ^ 2
+      ∂riemannianVolumeMeasure (I := I) (M := M) g) =
+      ‖WithLp.toLp 2 S‖ ^ 2 := by
+  simp_rw [PiLp.norm_sq_eq_of_L2, Real.norm_eq_abs, sq_abs]
+  rw [integral_finsetSum _ (fun i _ => (memLp_scalar0 g (S i) 2).integrable_sq)]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [← real_inner_self_eq_norm_sq, inner_eq_integral_scalar0_mul]
+  simp only [pow_two]
+
+end DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor
+
+end
 
 end

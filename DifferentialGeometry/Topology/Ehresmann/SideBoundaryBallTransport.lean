@@ -1,12 +1,11 @@
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryVectorFlow
-import DifferentialGeometry.Analysis.ODE.Uniqueness
-import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
+module
 
-/-!
-Proper side fibres over a compact closed base set have a uniform ambient rank and compactness
-margin. The argument uses the actual base map in arbitrary finite dimension, together with
-its joint boundary derivative, to prepare the parameterized radial transport over balls.
--/
+public import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
+public import DifferentialGeometry.Analysis.ODE.Uniqueness
+public import DifferentialGeometry.Topology.FiberBundle.BallTrivialization
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryVectorFlow
+
+public section
 
 set_option autoImplicit false
 
@@ -53,8 +52,8 @@ theorem exists_sideBoundary_compactBase_margin {P : M → G} {B : M → ℝ} {K 
     · exact Or.inr hp
   obtain ⟨U, ho, hcontains, hclosure, hcompact⟩ :=
     exists_open_between_and_isCompact_closure hc (hR.inter (hS.union hpos)) hinside
-  obtain ⟨ε, hε, hband⟩ := exists_norm_margin_of_compact_level hcompact hB.continuous
-    (0 : ℝ) hS (by
+  obtain ⟨ε, hε, hband⟩ := IsCompact.exists_pos_forall_norm_sub_lt_imp_mem hcompact hB.continuous
+    (a := 0) hS (by
       intro x hx he
       rcases (hclosure hx).2 with hs | hp
       · exact hs
@@ -109,14 +108,14 @@ open DifferentialGeometry.Analysis.ODE
 variable {F : Type*} [normF : NormedAddCommGroup F] [spaceF : NormedSpace ℝ F]
   [finiteF : FiniteDimensional ℝ F]
 
-theorem compactSupportFlowDiffeomorph_eq_line (V : F → F) (hV : ContDiff ℝ ∞ V)
+private theorem compactSupportFlowDiffeomorph_eq_line (V : F → F) (hV : ContDiff ℝ ∞ V)
     (hc : HasCompactSupport V) (x v : F) (t : ℝ)
     (hpath : ∀ s ∈ uIcc (0 : ℝ) t, V (x + s • v) = v) :
-    compactSupportFlowDiffeomorph V (contMDiff_modelTangentSection_of_contDiff hV) hc t x =
+    compactSupportFlowDiffeomorph V (DifferentialGeometry.Topology.FiberBundle.contMDiff_modelTangentSection_of_contDiff hV) hc t x =
       x + t • v := by
-  let completeF : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let completeF : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let hg := exists_globalIntegralCurve_of_compactSupport V
-    (contMDiff_modelTangentSection_of_contDiff hV) hc
+    (DifferentialGeometry.Topology.FiberBundle.contMDiff_modelTangentSection_of_contDiff hV) hc
   have hcurve := (curveAt_integralCurve V hg x).isMIntegralCurveOn (uIcc (0 : ℝ) t)
   have hordinary := isMIntegralCurveOn_iff_isIntegralCurveOn.mp hcurve
   have hline : IsIntegralCurveOn (fun s : ℝ => x + s • v) (fun s => V) (uIcc (0 : ℝ) t) := by
@@ -166,7 +165,7 @@ theorem sideBoundaryRadialField_flow (b : ContDiffBump (0 : F)) (w p : F) (c t :
     (hw : w ∈ Metric.closedBall 0 b.rIn) (hp : p ∈ Metric.closedBall 0 b.rIn)
     (hc : c ∈ Icc (0 : ℝ) (1 / 2)) (hpt : p + t • w ∈ Metric.closedBall 0 b.rIn) :
     compactSupportFlowDiffeomorph (sideBoundaryProfileField (sideBoundaryRadialField b))
-      (contMDiff_modelTangentSection_of_contDiff
+      (DifferentialGeometry.Topology.FiberBundle.contMDiff_modelTangentSection_of_contDiff
         (sideBoundaryProfileField_contDiff (sideBoundaryRadialField_contDiff b)))
       (sideBoundaryProfileField_compact (sideBoundaryRadialField_compact b)) t ((w, p), c) =
         ((w, p + t • w), c) := by

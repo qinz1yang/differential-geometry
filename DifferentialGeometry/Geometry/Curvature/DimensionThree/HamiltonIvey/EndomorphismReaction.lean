@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
+
+public section
 
 noncomputable section
 open scoped BigOperators InnerProductSpace
@@ -31,9 +35,9 @@ theorem hamilton_ivey_reaction_inner_ge_at_logarithmic_boundary
     curvatureOperatorReactionEndomorphism3_apply_of_eigenvalues_last hdim A.toLinearMap hA heigen]
   simp only [real_inner_smul_left, real_inner_self_eq_norm_sq, hunit, one_pow, mul_one]
   dsimp only [reactionSectionalSum3, reactionPinchHeight3,
-    DifferentialGeometry.Dim3Reaction.sectionalReaction12,
-    DifferentialGeometry.Dim3Reaction.sectionalReaction13,
-    DifferentialGeometry.Dim3Reaction.sectionalReaction23] at hcore
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction12,
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction13,
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23] at hcore
   nlinarith only [hcore]
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

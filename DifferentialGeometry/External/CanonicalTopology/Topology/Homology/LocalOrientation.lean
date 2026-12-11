@@ -1,8 +1,14 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Manifold.TangentOrientation
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalDerivativeComparison
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCompactHomology
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Manifold.TangentOrientation
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalDerivativeComparison
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCompactHomology
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+
+@[expose] public section
 
 noncomputable section
 
@@ -66,13 +72,13 @@ theorem integralLocalHomology_chart_maps_eq_det_sign
     (SignType.sign (LinearMap.det
       (fderiv ℝ ((chartAt E y) ∘ (chartAt E x).symm) (chartAt E x p)).toLinearMap) : ℤ) •
       (integralRelativeHomologyMap (Module.finrank ℝ E)
-        (toContinuousMap (Homeomorph.subRight (chartAt E x p)))
+        (ContinuousMap.ofClass (Homeomorph.subRight (chartAt E x p)))
         (show MapsTo (Homeomorph.subRight (chartAt E x p))
           ({chartAt E x p}ᶜ : Set E) ({0}ᶜ : Set E) from fun _ hz => sub_ne_zero.mpr hz)).comp
         (integralLocalHomologyOpenPartialHomeomorphIso (Module.finrank ℝ E)
           (chartAt E x) p hx).hom.hom =
       (integralRelativeHomologyMap (Module.finrank ℝ E)
-        (toContinuousMap (Homeomorph.subRight (chartAt E y p)))
+        (ContinuousMap.ofClass (Homeomorph.subRight (chartAt E y p)))
         (show MapsTo (Homeomorph.subRight (chartAt E y p))
           ({chartAt E y p}ᶜ : Set E) ({0}ᶜ : Set E) from fun _ hz => sub_ne_zero.mpr hz)).comp
         (integralLocalHomologyOpenPartialHomeomorphIso (Module.finrank ℝ E)
@@ -138,9 +144,9 @@ theorem integralLocalHomology_chart_maps_eq_det_sign
   have hG : MapsTo G ({(⟨e p, hga⟩ : g.source)}ᶜ : Set g.source)
       ({g (e p)}ᶜ : Set E) :=
     fun z hz heq => hz (Subtype.ext (g.injOn z.property hga heq))
-  let Te := toContinuousMap (Homeomorph.subRight (e p))
-  let Tf := toContinuousMap (Homeomorph.subRight (f p))
-  let Tg := toContinuousMap (Homeomorph.subRight (g (e p)))
+  let Te := ContinuousMap.ofClass (Homeomorph.subRight (e p))
+  let Tf := ContinuousMap.ofClass (Homeomorph.subRight (f p))
+  let Tg := ContinuousMap.ofClass (Homeomorph.subRight (g (e p)))
   have hTe : MapsTo Te ({e p}ᶜ : Set E) ({0}ᶜ : Set E) := fun _ hz => sub_ne_zero.mpr hz
   have hTf : MapsTo Tf ({f p}ᶜ : Set E) ({0}ᶜ : Set E) := fun _ hz => sub_ne_zero.mpr hz
   have hTg : MapsTo Tg ({g (e p)}ᶜ : Set E) ({0}ᶜ : Set E) := fun _ hz => sub_ne_zero.mpr hz
@@ -207,14 +213,14 @@ theorem oriented_local_homology_chart_maps_eq
         ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) y).continuousLinearEquivAt ℝ p
           (by simpa only [TangentBundle.trivializationAt_baseSet] using hy)).toLinearEquiv o) :
     (integralRelativeHomologyMap (Module.finrank ℝ E)
-        (toContinuousMap (Homeomorph.subRight (chartAt E x p)))
+        (ContinuousMap.ofClass (Homeomorph.subRight (chartAt E x p)))
         (show MapsTo (Homeomorph.subRight (chartAt E x p))
           ({chartAt E x p}ᶜ : Set E) ({0}ᶜ : Set E)
           from fun _ hz => sub_ne_zero.mpr hz)).comp
         (integralLocalHomologyOpenPartialHomeomorphIso (Module.finrank ℝ E)
           (chartAt E x) p hx).hom.hom =
       (integralRelativeHomologyMap (Module.finrank ℝ E)
-        (toContinuousMap (Homeomorph.subRight (chartAt E y p)))
+        (ContinuousMap.ofClass (Homeomorph.subRight (chartAt E y p)))
         (show MapsTo (Homeomorph.subRight (chartAt E y p))
           ({chartAt E y p}ᶜ : Set E) ({0}ᶜ : Set E)
           from fun _ hz => sub_ne_zero.mpr hz)).comp
@@ -251,7 +257,7 @@ theorem exists_compact_neighborhood_class_with_oriented_chart_maps
               ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) y).continuousLinearEquivAt ℝ x
                 (by simpa only [TangentBundle.trivializationAt_baseSet] using hy)).toLinearEquiv o →
           integralRelativeHomologyMap (Module.finrank ℝ E)
-            (toContinuousMap (Homeomorph.subRight (chartAt E y x)))
+            (ContinuousMap.ofClass (Homeomorph.subRight (chartAt E y x)))
             (show MapsTo (Homeomorph.subRight (chartAt E y x))
               ({chartAt E y x}ᶜ : Set E) ({0}ᶜ : Set E)
               from fun _ hz => sub_ne_zero.mpr hz)
@@ -410,7 +416,7 @@ theorem exists_locally_realized_family_of_tangent_orientation_locality
     ∃! μ : ∀ x : M, integralLocalHomology (Module.finrank ℝ E) x,
       (∀ (p x : M) (hx : x ∈ (chartAt E p).source),
         ((integralRelativeHomologyMap (Module.finrank ℝ E)
-          (toContinuousMap (Homeomorph.subRight (chartAt E p x)))
+          (ContinuousMap.ofClass (Homeomorph.subRight (chartAt E p x)))
           (show MapsTo (Homeomorph.subRight (chartAt E p x))
             ({chartAt E p x}ᶜ : Set E) ({0}ᶜ : Set E) from
               fun _ hz => sub_ne_zero.mpr hz)).comp
@@ -496,7 +502,7 @@ theorem exists_locally_realized_family_of_tangent_local_frames
     ∃! μ : ∀ x : M, integralLocalHomology (Module.finrank ℝ E) x,
       (∀ (p x : M) (hx : x ∈ (chartAt E p).source),
         ((integralRelativeHomologyMap (Module.finrank ℝ E)
-          (toContinuousMap (Homeomorph.subRight (chartAt E p x)))
+          (ContinuousMap.ofClass (Homeomorph.subRight (chartAt E p x)))
           (show MapsTo (Homeomorph.subRight (chartAt E p x))
             ({chartAt E p x}ᶜ : Set E) ({0}ᶜ : Set E) from
               fun _ hz => sub_ne_zero.mpr hz)).comp

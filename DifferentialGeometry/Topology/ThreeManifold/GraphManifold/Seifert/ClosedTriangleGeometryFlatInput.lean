@@ -1,16 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
+module
 
-/-!
-# CF's fold datum on a flat triangle, read in the flat chart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
 
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§6, with review 27: the fold input is CF's `CompactShape.FoldData`, here for
-`σ.toCompactShape` of a flat `EuclidShape σ`). The fields of a fold datum `D` are restated with the
-explicit flat triangle, reflections, rotated disc coordinates and vertices of `σ`
-(`D.triangle_diff_subset_U'`, `D.foldWall_diff_subset_V'`, `D.f_refl'`, `D.refl_mapsTo_V'`,
-`D.bijOn_f'`, `D.f_apexOne'`, `D.f_apexTwo'`, `D.det_fderiv_pos'`): the apex germs hold on the
-full Euclidean discs `‖z - vⱼ‖ < apexRadius`, the outer germ on the punctured disc about `0`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -18,13 +10,13 @@ noncomputable section
 open Set Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-variable {σ : EuclidShape} (D : σ.toCompactShape.FoldData)
 
-theorem toCompactShape_toEuclidShape (σ : EuclidShape) :
+variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
+
+theorem toCompactShape_toEuclidShape (σ : Geometry.Euclidean.EuclidShape) :
     σ.toCompactShape.toEuclidShape rfl = σ := rfl
 
 theorem triangle_diff_subset_U' : σ.triangle \ {0} ⊆ D.U := by
@@ -76,12 +68,9 @@ theorem f_apexTwo' {z : ℂ} (hz : ‖z - σ.vertexTwo‖ < D.apexRadius 1) :
   rfl
 
 theorem f_outer' {z : ℂ} (h0 : 0 < ‖z‖) (hz : ‖z‖ < D.apexRadius 2) :
-    z ∈ D.U ∧ D.f z = compactOuterGerm σ.p₃ z :=
+    z ∈ D.U ∧ D.f z = DifferentialGeometry.Geometry.Euclidean.compactOuterGerm σ.p₃ z :=
   D.f_outer z h0 hz
 
-theorem continuousAt_f {z : ℂ} (hz : z ∈ D.U) : ContinuousAt D.f z :=
-  (D.contDiffOn_f.continuousOn.continuousAt (D.isOpen_U.mem_nhds hz))
 
-end ClosedTriangle
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -1,0 +1,36 @@
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
+public import DifferentialGeometry.Analysis.Pinching.Admissible
+
+public section
+
+set_option autoImplicit false
+noncomputable section
+
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+
+open _root_.Bundle Filter Set
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M]
+
+theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
+    (G : ℕ → SmoothRiemannianMetric I M) (g r : SmoothRiemannianMetric I M)
+    (hconv : MetricCInfConvergenceOnCompacts G g r)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
+    (Q : ℕ → ℝ) (hQ : Tendsto Q atTop atTop)
+    (hpinching : ∀ᶠ i in atTop, ∀ x : M, curvatureOperatorLowerBoundAt (G i) x
+      (metricAlgebraicCurvatureTensorAt (G i) x)
+      (DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi (metricScalarAt (G i) x))) :
+    ∀ x : M, metricAlgebraicCurvatureTensorAt g x ∈
+      algebraicCurvatureOperatorNonnegativeCone (I := I) := by
+  exact DifferentialGeometry.Geometry.Compactness.CheegerGromov.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
+    G g (hconv.change_reference g) hPhi hQ hpinching
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

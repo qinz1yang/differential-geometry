@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+
+@[expose] public section
 
 noncomputable section
 
@@ -39,17 +43,9 @@ theorem kochLammP_ne_zero : kochLammP V ≠ 0 := by
   simp [kochLammP]
 
 omit [FiniteDimensional ℝ V] in
-theorem kochLammP_ne_top : kochLammP V ≠ ∞ := by
-  simp [kochLammP]
-
-omit [FiniteDimensional ℝ V] in
 theorem kochLammQ_ne_zero : kochLammQ V ≠ 0 := by
   simp [kochLammQ, kochLammP]
 
-omit [FiniteDimensional ℝ V] in
-theorem kochLammQ_ne_top : kochLammQ V ≠ ∞ := by
-  unfold kochLammQ
-  exact ENNReal.div_ne_top (kochLammP_ne_top (V := V)) (by norm_num)
 
 def kochLammL2ScaleR (R : ℝ) : ℝ :=
   R ^ (-kochLammDim V / 2)

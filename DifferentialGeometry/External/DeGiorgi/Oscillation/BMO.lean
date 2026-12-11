@@ -1,6 +1,16 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.Common
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Common
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+public import Mathlib.MeasureTheory.Covering.Vitali
+public import Mathlib.MeasureTheory.Integral.Average
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 /-!
 # Chapter 02: Oscillation BMO Prelude

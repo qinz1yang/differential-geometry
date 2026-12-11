@@ -1,4 +1,16 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+
+public section
 
 open scoped ContDiff
 
@@ -17,9 +29,7 @@ lemma IsImmersion.continuousLinearEquiv_comp
     (hf : IsImmersion I 𝓘(𝕜, E') n f) (e : E' ≃L[𝕜] E'') :
     IsImmersion I 𝓘(𝕜, E'') n (e ∘ f) := by
   classical
-  obtain ⟨F, hFadd, hFspace, hF⟩ := hf
-  let _ := hFadd
-  let _ := hFspace
+  obtain ⟨F, _hFadd, _hFspace, hF⟩ := hf
   apply IsImmersionOfComplement.isImmersion (F := F)
   intro x
   let h := hF x

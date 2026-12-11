@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Cutoff
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Cutoff
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_smul_self)
 
@@ -11,9 +15,8 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 def bombieriGiustiInvScale (k : ℕ) : ℝ :=
   1 / (k + 1 : ℝ)
@@ -47,10 +50,6 @@ theorem bombieriGiustiInvScale_sub_succ (k : ℕ) :
   field_simp
   push_cast
   ring
-
-theorem bombieriGiustiInvScale_strictAnti :
-    StrictAnti bombieriGiustiInvScale := by
-  exact strictAnti_nat_of_succ_lt bombieriGiustiInvScale_succ_lt
 
 def bombieriGiustiDescendingLevel (lower upper : ℝ) (k : ℕ) : ℝ :=
   lower + (upper - lower) * bombieriGiustiInvScale k
@@ -347,9 +346,9 @@ theorem spatialMoserCutoffGradientConstant_reciprocalLocalizer_le
         spatialMoserCutoffGradientConstant (I := I) g rho := by
   unfold spatialMoserCutoffGradientConstant
   calc
-    16 * CutoffProfile.derivBound ^ 2 *
+    16 * Calculus.Cutoff.Profile.derivBound ^ 2 *
           (bombieriGiustiReciprocalLocalizer rho lower upper k).gradientSqSup ≤
-        16 * CutoffProfile.derivBound ^ 2 *
+        16 * Calculus.Cutoff.Profile.derivBound ^ 2 *
           ((bombieriGiustiDescendingLevel lower upper (2 * k + 1) -
               bombieriGiustiDescendingLevel lower upper (2 * k + 2))⁻¹ ^ 2 *
             rho.gradientSqSup) :=
@@ -358,7 +357,7 @@ theorem spatialMoserCutoffGradientConstant_reciprocalLocalizer_le
         (mul_nonneg (by norm_num) (sq_nonneg _))
     _ = (bombieriGiustiDescendingLevel lower upper (2 * k + 1) -
             bombieriGiustiDescendingLevel lower upper (2 * k + 2))⁻¹ ^ 2 *
-          (16 * CutoffProfile.derivBound ^ 2 * rho.gradientSqSup) := by
+          (16 * Calculus.Cutoff.Profile.derivBound ^ 2 * rho.gradientSqSup) := by
       ring
 
 omit [Module.Finite ℝ E] in

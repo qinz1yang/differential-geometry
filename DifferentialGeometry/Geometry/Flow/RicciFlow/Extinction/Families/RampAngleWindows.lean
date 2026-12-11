@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampWindowData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularityFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSliceRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductCurveRegularityInput
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampProductLengthEvolution
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularityFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampProductLengthEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampWindowData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureDerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductSliceRegularity
+
+public section
 
 noncomputable section
 
 open Manifold Set MeasureTheory
 open scoped ContDiff
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
 open CurveShortening
 
@@ -28,7 +32,7 @@ theorem rfs_ramp_window_data_of_length_evolution_of_radius_le
     (L₀ Theta₀ ell eta threshold : ℝ)
     (K : CurveShorteningRegularityInput B L₀ Theta₀)
     (hev : RampLengthEvolution (I := I) (Q := Q) (D := D) (a := a) (b := b) B)
-    (hslice : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    (hslice : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.length B.family.metric lambda a ≤ L₀ →
       ∀ t ∈ Icc a b, c.SliceRegularity B.family.metric lambda t)
@@ -37,7 +41,7 @@ theorem rfs_ramp_window_data_of_length_evolution_of_radius_le
     (hlength : r ≤ Real.exp (-(B.B₀ * (b - a))) * ell / 2)
     (henergy : r ≤ K.delta ^ 2 / threshold) :
     ∃ lambda₀ : ℝ, 0 < lambda₀ ∧ lambda₀ ≤ 1 ∧
-      (∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : ProductCurve Q,
+      (∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
         c.length B.family.metric lambda a ≤ L₀ →
@@ -63,7 +67,7 @@ theorem exists_ramp_window_data_of_length_evolution
     (L₀ Theta₀ ell eta threshold : ℝ)
     (K : CurveShorteningRegularityInput B L₀ Theta₀)
     (hev : RampLengthEvolution (I := I) (Q := Q) (D := D) (a := a) (b := b) B)
-    (hslice : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    (hslice : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.length B.family.metric lambda a ≤ L₀ →
       ∀ t ∈ Icc a b, c.SliceRegularity B.family.metric lambda t)
@@ -71,7 +75,7 @@ theorem exists_ramp_window_data_of_length_evolution
     (epsilon : ℝ) (hepsilon : 0 < epsilon) :
     ∃ d : ℝ, 0 < d ∧ d < epsilon ∧
     ∃ lambda₀ : ℝ, 0 < lambda₀ ∧ lambda₀ ≤ 1 ∧
-      (∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : ProductCurve Q,
+      (∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
         c.length B.family.metric lambda a ≤ L₀ →
@@ -111,7 +115,7 @@ theorem exists_ramp_angle_windows_of_length_evolution
     (L₀ Theta₀ ell eta : ℝ)
     (K : CurveShorteningRegularityInput B L₀ Theta₀)
     (hev : RampLengthEvolution (I := I) (Q := Q) (D := D) (a := a) (b := b) B)
-    (hslice : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    (hslice : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.length B.family.metric lambda a ≤ L₀ →
       ∀ t ∈ Icc a b, c.SliceRegularity B.family.metric lambda t)
@@ -119,7 +123,7 @@ theorem exists_ramp_angle_windows_of_length_evolution
     (epsilon : ℝ) (hepsilon : 0 < epsilon) :
     ∃ d : ℝ, 0 < d ∧ d < epsilon ∧
     ∃ lambda₀ : ℝ, 0 < lambda₀ ∧ lambda₀ ≤ 1 ∧
-      (∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : ProductCurve Q,
+      (∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
         c.length B.family.metric lambda a ≤ L₀ →
@@ -169,7 +173,7 @@ theorem exists_ramp_window_data
     (epsilon : ℝ) (hepsilon : 0 < epsilon) :
     ∃ d : ℝ, 0 < d ∧ d < epsilon ∧
     ∃ lambda₀ : ℝ, 0 < lambda₀ ∧ lambda₀ ≤ 1 ∧
-      (∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : ProductCurve Q,
+      (∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
         c.length B.family.metric lambda a ≤ L₀ →
@@ -196,7 +200,7 @@ theorem exists_ramp_angle_windows
     (epsilon : ℝ) (hepsilon : 0 < epsilon) :
     ∃ d : ℝ, 0 < d ∧ d < epsilon ∧
     ∃ lambda₀ : ℝ, 0 < lambda₀ ∧ lambda₀ ≤ 1 ∧
-      (∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : ProductCurve Q,
+      (∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
         c.length B.family.metric lambda a ≤ L₀ →
@@ -218,4 +222,4 @@ theorem exists_ramp_angle_windows
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

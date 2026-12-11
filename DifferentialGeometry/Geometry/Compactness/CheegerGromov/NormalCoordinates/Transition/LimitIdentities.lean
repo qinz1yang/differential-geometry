@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.LimitIdentities
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLimitIdentities
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+
+public section
 
 section
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 open scoped Manifold
 
@@ -21,16 +25,15 @@ theorem transition_comp {p q r : M}
   change e.inv (d.hom (c.transition d z)) = e.inv (c.hom z)
   rw [hovl.map_eq hz]
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
-
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
 section
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
-open Filter Topology
+open Filter _root_.Topology
 open scoped Manifold
 
 universe u uE uH
@@ -46,23 +49,22 @@ theorem transition_limit_comp
     (e : ∀ k, NormalBallChart (I := I) (r k))
     {U V : Set E} (hV : IsOpen V)
     {Jcd Jde Jce : E → E}
-    (hcd : CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    (hcd : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => (c k).transition (d k)) Jcd)
-    (hde : CheegerGromovCompactness.MapCInfConvergenceOnCompacts V
+    (hde : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun k => (d k).transition (e k)) Jde)
-    (hce : CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    (hce : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => (c k).transition (e k)) Jce)
     (hcont : ContinuousOn Jde V)
     (hovl : ∀ᶠ k in atTop, (c k).OverlapOn (d k) U)
     {z : E} (hz : z ∈ U) (hJcd : Jcd z ∈ V) :
     Jde (Jcd z) = Jce z := by
-  apply CheegerGromovCompactness.comp_eq_of_mapCInfConvergenceOnCompacts_on
+  apply Analysis.Calculus.MapConvergence.comp_eq_of_mapCInfConvergenceOnCompacts_on
     hV hde hcont hcd hce ?_ hz hJcd
   filter_upwards [hovl] with k hk
   exact fun x hx => (c k).transition_comp (d k) (e k) hk hx
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
-
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
@@ -70,7 +72,7 @@ section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 open Filter
 open scoped Manifold
@@ -88,9 +90,9 @@ theorem eventually_not_disjoint_image_of_transition_limits
     (e : ∀ k, NormalBallChart (I := I) (r k))
     {U V A B : Set E} (hV : IsOpen V) (hB : IsOpen B)
     {Jcd Jde : E → E}
-    (hcd : CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    (hcd : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => (c k).transition (d k)) Jcd)
-    (hde : CheegerGromovCompactness.MapCInfConvergenceOnCompacts V
+    (hde : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun k => (d k).transition (e k)) Jde)
     (hcont : ContinuousOn Jde V)
     (hovl : ∀ᶠ k in atTop, (c k).OverlapOn (d k) U)
@@ -98,7 +100,7 @@ theorem eventually_not_disjoint_image_of_transition_limits
     {z : E} (hz : z ∈ U) (hzA : z ∈ A)
     (hJcd : Jcd z ∈ V) (hcomp : Jde (Jcd z) ∈ B) :
     ∀ᶠ k in atTop, ¬ Disjoint ((c k).hom '' A) ((e k).hom '' B) := by
-  have hlimcd := CheegerGromovCompactness.tendsto_of_cInf hcd hz
+  have hlimcd := Analysis.Calculus.MapConvergence.tendsto_of_cInf hcd hz
   have hlim := hde.tendsto_comp hV hlimcd hJcd (hcont _ hJcd)
   filter_upwards [hovl, hovl', hlimcd.eventually_mem (hV.mem_nhds hJcd),
     hlim.eventually_mem (hB.mem_nhds hcomp)] with k hk hk' hmem hcompmem
@@ -113,7 +115,7 @@ theorem near_of_composable_transition_limits
     (near : ι → ι → Bool) {U A : Set E} (hU : IsOpen U) (hA : IsOpen A)
     (hAU : A ⊆ U)
     (J : {a : ι × ι // near a.1 a.2 = true} → E → E)
-    (hconv : ∀ a, CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    (hconv : ∀ a, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => (c a.1.1 k).transition (c a.1.2 k)) (J a))
     (hcont : ∀ a, ContinuousOn (J a) U)
     (hovl : ∀ a : {a : ι × ι // near a.1 a.2 = true},
@@ -141,7 +143,7 @@ theorem transition_limit_comp_of_near
     (c : ∀ i k, NormalBallChart (I := I) (p i k))
     (near : ι → ι → Bool) {U : Set E} (hU : IsOpen U)
     (J : {a : ι × ι // near a.1 a.2 = true} → E → E)
-    (hconv : ∀ a, CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    (hconv : ∀ a, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => (c a.1.1 k).transition (c a.1.2 k)) (J a))
     (hcont : ∀ a, ContinuousOn (J a) U)
     (hovl : ∀ a : {a : ι × ι // near a.1 a.2 = true},
@@ -154,8 +156,7 @@ theorem transition_limit_comp_of_near
     (hconv ⟨(i, j), hij⟩) (hconv ⟨(j, l), hjl⟩) (hconv ⟨(i, l), hil⟩)
     (hcont ⟨(j, l), hjl⟩) (hovl ⟨(i, j), hij⟩) hz hJij
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
-
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
@@ -163,7 +164,7 @@ section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 open Filter
 open scoped Manifold
@@ -177,12 +178,12 @@ variable {M : Nat → Type u} [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpa
 theorem transition_limit_self
     {p : ∀ k, M k} (c : ∀ k, NormalBallChart (I := I) (p k))
     {U : Set E} {J : E → E}
-    (hconv : CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    (hconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => (c k).transition (c k)) J)
     (hsource : ∀ z ∈ U, ∀ᶠ k in atTop, z ∈ (c k).hom.source) :
     Set.EqOn J id U := by
   intro z hz
-  apply tendsto_nhds_unique (CheegerGromovCompactness.tendsto_of_cInf hconv hz)
+  apply tendsto_nhds_unique (Analysis.Calculus.MapConvergence.tendsto_of_cInf hconv hz)
   apply tendsto_const_nhds.congr'
   filter_upwards [hsource z hz] with k hk
   exact ((c k).hom.left_inv hk).symm
@@ -192,9 +193,9 @@ theorem transition_limit_inverse_eq_reverse
     (c : ∀ i k, NormalBallChart (I := I) (p i k))
     (near : ι → ι → Bool) (hsymm : ∀ i j, near i j = near j i)
     {U : Set E} {J Jbar : {a : ι × ι // near a.1 a.2 = true} → E → E}
-    (hconv : ∀ a, CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    (hconv : ∀ a, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => (c a.1.1 k).transition (c a.1.2 k)) (J a))
-    (hconvbar : ∀ a, CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    (hconvbar : ∀ a, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => (c a.1.2 k).transition (c a.1.1 k)) (Jbar a)) :
     ∀ i j (hij : near i j = true),
       Set.EqOn (Jbar ⟨(i,j),hij⟩) (J ⟨(j,i),hsymm i j ▸ hij⟩) U := by
@@ -207,15 +208,15 @@ theorem transition_limit_cancel
     (c : ∀ k, NormalBallChart (I := I) (p k))
     (d : ∀ k, NormalBallChart (I := I) (q k))
     {U V : Set E} (hV : IsOpen V) {J K : E → E}
-    (hJ : CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    (hJ : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => (c k).transition (d k)) J)
-    (hK : CheegerGromovCompactness.MapCInfConvergenceOnCompacts V
+    (hK : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun k => (d k).transition (c k)) K)
     (hcont : ContinuousOn K V)
     (hovl : ∀ᶠ k in atTop, (c k).OverlapOn (d k) U)
     {z : E} (hz : z ∈ U) (hJz : J z ∈ V) : K (J z) = z := by
   have hlim := hK.tendsto_comp hV
-    (CheegerGromovCompactness.tendsto_of_cInf hJ hz) hJz (hcont _ hJz)
+    (Analysis.Calculus.MapConvergence.tendsto_of_cInf hJ hz) hJz (hcont _ hJz)
   apply tendsto_nhds_unique hlim
   apply tendsto_const_nhds.congr'
   filter_upwards [hovl] with k hk
@@ -227,9 +228,9 @@ theorem transition_limit_invOn
     (d : ∀ k, NormalBallChart (I := I) (q k))
     {U V A B : Set E} (hU : IsOpen U) (hV : IsOpen V)
     (hAU : A ⊆ U) (hBV : B ⊆ V) {J K : E → E}
-    (hJ : CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    (hJ : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => (c k).transition (d k)) J)
-    (hK : CheegerGromovCompactness.MapCInfConvergenceOnCompacts V
+    (hK : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun k => (d k).transition (c k)) K)
     (hcontJ : ContinuousOn J U) (hcontK : ContinuousOn K V)
     (hovl : ∀ᶠ k in atTop, (c k).OverlapOn (d k) U)
@@ -247,9 +248,9 @@ theorem transition_limit_image_inter_preimage
     (d : ∀ k, NormalBallChart (I := I) (q k))
     {U V A B : Set E} (hU : IsOpen U) (hV : IsOpen V)
     (hAU : A ⊆ U) (hBV : B ⊆ V) {J K : E → E}
-    (hJ : CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    (hJ : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => (c k).transition (d k)) J)
-    (hK : CheegerGromovCompactness.MapCInfConvergenceOnCompacts V
+    (hK : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun k => (d k).transition (c k)) K)
     (hcontJ : ContinuousOn J U) (hcontK : ContinuousOn K V)
     (hovl : ∀ᶠ k in atTop, (c k).OverlapOn (d k) U)
@@ -267,7 +268,6 @@ theorem transition_limit_image_inter_preimage
     rw [hinv.2 hy]
     exact hy.1
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
-
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end

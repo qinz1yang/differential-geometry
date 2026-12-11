@@ -1,6 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,9 +25,6 @@ variable {v : E3}
 
 noncomputable def sphereGraphMap (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ) (y : E2) : E3 :=
   (R y : E3) + Real.sqrt (1 - ‖y‖ ^ 2) • v
-
-noncomputable def sphereGraphCLM (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ) : E2 →L[ℝ] E3 :=
-  (Submodule.subtypeL (ℝ ∙ v)ᗮ).comp R.toContinuousLinearMap
 
 theorem sphereGraphMap_inner_base (hv : ‖v‖ = 1) (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ) (y : E2) :
     ⟪sphereGraphMap R y, v⟫ = Real.sqrt (1 - ‖y‖ ^ 2) := by
@@ -49,7 +54,7 @@ theorem sphereGraphMap_norm_sq (hv : ‖v‖ = 1) (R : E2 ≃ₗᵢ[ℝ] (ℝ �
 theorem hasFDerivAt_sphereGraphMap (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ)
     {y : E2} (hy : ‖y‖ < 1) :
     HasFDerivAt (sphereGraphMap (v := v) R)
-      (sphereGraphCLM (v := v) R +
+      (((Submodule.subtypeL (ℝ ∙ v)ᗮ).comp R.toContinuousLinearMap) +
         (((1 / (2 * Real.sqrt (1 - ‖y‖ ^ 2))) • (-(2 • innerSL ℝ y))).smulRight v)) y := by
   have h1 : ‖y‖ ^ 2 < 1 := by nlinarith [hy, norm_nonneg y]
   have hne : 1 - ‖y‖ ^ 2 ≠ 0 := by nlinarith
@@ -59,7 +64,8 @@ theorem hasFDerivAt_sphereGraphMap (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ)
   have hsmul : HasFDerivAt (fun y : E2 => Real.sqrt (1 - ‖y‖ ^ 2) • v)
       (((1 / (2 * Real.sqrt (1 - ‖y‖ ^ 2))) • (-(2 • innerSL ℝ y))).smulRight v) y :=
     hsqrt.smul_const v
-  exact (ContinuousLinearMap.hasFDerivAt (sphereGraphCLM (v := v) R)).add hsmul
+  exact (ContinuousLinearMap.hasFDerivAt
+    ((Submodule.subtypeL (ℝ ∙ v)ᗮ).comp R.toContinuousLinearMap)).add hsmul
 
 theorem fderiv_sphereGraphMap_apply (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ)
     {y : E2} (hy : ‖y‖ < 1) (z : E2) :
@@ -74,17 +80,15 @@ theorem fderiv_sphereGraphMap_apply (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ)
     field_simp
     ring
   simp only [add_apply, ContinuousLinearMap.smulRight_apply, smul_apply, neg_apply,
-    sphereGraphCLM, ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply,
-    innerSL_apply_apply]
+    ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply, innerSL_apply_apply]
   change (R z : E3) + ((1 / (2 * Real.sqrt (1 - ‖y‖ ^ 2))) • (-(2 • ⟪y, z⟫))) • v =
     (R z : E3) + (-(⟪y, z⟫ / Real.sqrt (1 - ‖y‖ ^ 2))) • v
   rw [hscalar]
 
-
 section GraphGram
 
 noncomputable def chartModelBasisTwo : Module.Basis (Fin 2) ℝ E2 :=
-  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E2).reindex
+  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E2).reindex
     (finCongr (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 2)))
 
 noncomputable def sphereGraphGram : Matrix (Fin 2) (Fin 2) ℝ :=

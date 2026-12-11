@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.AlongCurve
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurve
-import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
-import DifferentialGeometry.Bundle.PartialMfderiv.TimeDerivative
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurve
+
+public section
 
 noncomputable section
 
@@ -135,7 +138,7 @@ private theorem exists_parallel_transport_in_trivialization_on_Icc_of_lt
     have hval : ContMDiffOn ((𝓘(ℝ, ℝ).prod IP).prod 𝓘(ℝ, F)) 𝓘(ℝ, F) ∞
         (fun q : (ℝ × P) × F => B q.1.1 q.1.2 q.2) ((Icc a b ×ˢ univ) ×ˢ univ) :=
       (hB.comp (f := fun q : (ℝ × P) × F => q.1)
-      contMDiffOn_fst (fun _ hq => hq.1)).clm_apply contMDiffOn_snd
+      contMDiffOn_fst Set.mapsTo_fst_prod).clm_apply contMDiffOn_snd
     have h := e.contMDiffOn_symm.comp (hbase.prodMk hval)
       (fun q hq => e.mem_target.mpr (heδ q.1.1 hq.1.1 q.1.2))
     apply h.congr
@@ -259,7 +262,6 @@ private theorem exists_parallel_transport_in_trivialization_on_closed_interval
 
 end CovariantDerivative
 
-
 namespace CovariantDerivative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -326,7 +328,7 @@ theorem exists_parallel_section_in_trivialization_on_Icc
       simp only [Icc_self, mem_singleton_iff] at ht
       subst t
       simpa only [Icc_self] using cov.derivAlongWithin_singleton γ Z a
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let A : ℝ → F →L[ℝ] F := fun t => -cov.connectionForm e (γ t)
     (mfderivWithin 𝓘(ℝ, ℝ) I γ (Icc a b) t ((NormedSpace.fromTangentSpace t).symm 1))
   have hA : ContinuousOn A (Icc a b) :=
@@ -752,7 +754,6 @@ private theorem exists_contMDiffOn_parallel_section_in_trivialization
     (fun p : U => hZ p) (fun p : U => hZpar p) hinitU
   exact ⟨U, hp₀U, hreg⟩
 
-
 private theorem exists_contMDiffOn_parallel_section_endpoint
     (cov : CovariantDerivative I F V) (hcov : ContMDiffCovariantDerivative cov ∞)
     (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M))
@@ -874,7 +875,6 @@ private theorem exists_contMDiffOn_parallel_section_slice
   rcases le_total t t₀ with htt₀ | ht₀t
   · exact (hpair htt₀ ht ht₀).mp hinit
   · exact (hpair ht₀t ht₀ ht).mpr hinit
-
 
 theorem contMDiffOn_parallel_section
     (cov : CovariantDerivative I F V) (hcov : ContMDiffCovariantDerivative cov ∞)
@@ -1019,9 +1019,12 @@ private theorem exists_differentiable_parallel_transport_on_interval
     obtain ⟨u, hu, husub⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hKnhds
     have hdom : J =ᶠ[𝓝 t] Icc a b := by
       filter_upwards [hu] with s hs
-      exact propext ⟨fun hsJ => husub ⟨hs, hsJ⟩, fun hsK => hKsub hsK⟩
-    rw [cov.derivAlongWithin_congr_set hdom,
-      cov.derivAlongWithin_congr heq (heq t htK)]
+      exact ⟨fun hsJ => husub ⟨hs, hsJ⟩, fun hsK => hKsub hsK⟩
+    have hdom' : cov.derivAlongWithin γ (fun s => T s v) J t =
+        cov.derivAlongWithin γ (fun s => T s v) (Icc a b) t := by
+      dsimp only [CovariantDerivative.derivAlongWithin]
+      rw [derivWithin_congr_set hdom, mfderivWithin_congr_set hdom]
+    rw [hdom', cov.derivAlongWithin_congr heq (heq t htK)]
     exact hRpar v t htK
   refine ⟨T, ?_, fun v t ht => (hTd v t ht).1, fun v t ht => (hTd v t ht).2⟩
   intro v

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
-import DifferentialGeometry.Analysis.Calculus.Periodic.MonotoneLiftApproximation
-import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
+module
 
+public import DifferentialGeometry.Analysis.Calculus.Periodic.MonotoneLiftApproximation
+public import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
+public import DifferentialGeometry.Topology.LoopSpace.AffineLift
 
+public section
 
 noncomputable section
 
@@ -10,9 +12,6 @@ open Function
 open scoped ContDiff NNReal
 
 namespace DifferentialGeometry.Topology
-
-
-
 
 theorem exists_affineCircleHomeomorph_approximation {ψ : ℝ → ℝ}
     (hc : Continuous ψ) (hm : Monotone ψ) (hp : ∀ t, ψ (t + 1) = ψ t + 1)
@@ -24,7 +23,7 @@ theorem exists_affineCircleHomeomorph_approximation {ψ : ℝ → ℝ}
       (∀ θ, dist (affineCircleHomeomorph F hpF θ) (affineCircleMap ψ hc hp θ) < ε) := by
   obtain ⟨f, τ, K, hfc, hfp, hτ, hl, hK, herr⟩ :=
     DifferentialGeometry.Analysis.exists_smooth_affinePeriodic_approximation hc hm hp hε
-  obtain ⟨F, L, hF, hL⟩ := DifferentialGeometry.Analysis.exists_homeomorph_affinePeriodic_of_lowerSlope
+  obtain ⟨F, L, hF, hL⟩ := DifferentialGeometry.Topology.Homeomorph.exists_homeomorph_affinePeriodic_of_lowerSlope
     hfc.continuous hfp hτ hl
   have heq : (F : ℝ → ℝ) = f := funext hF
   have hpF (t : ℝ) : F (t + 1) = F t + 1 := by simpa only [hF] using hfp t

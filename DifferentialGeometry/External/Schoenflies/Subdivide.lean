@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.SegmentCut
-import DifferentialGeometry.External.Schoenflies.SegmentOrder
+module
+
+public import DifferentialGeometry.External.Schoenflies.SegmentCut
+public import DifferentialGeometry.External.Schoenflies.SegmentOrder
+
+@[expose] public section
 
 /-!
 # Subdividing a list of segments

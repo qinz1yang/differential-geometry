@@ -1,19 +1,16 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPowerEndomorphismPullback
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPowerEndomorphismPullback
+
+public section
 
 noncomputable section
 
 open CovariantDerivative
-open DifferentialGeometry.HomConnectionGen
+open DifferentialGeometry.Geometry.Connection.HomBundle.General
 open DifferentialGeometry.Geometry.Curvature (covApply)
 open scoped Bundle Manifold ContDiff
-
-private theorem comp_sub_of_comp_eq {U V : Type*}
-    [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (e : U →L[ℝ] V) {A B : U →L[ℝ] U} {C D : V →L[ℝ] V}
-    (hA : e.comp A = C.comp e) (hB : e.comp B = D.comp e) :
-    e.comp (A - B) = (C - D).comp e := by
-  rw [ContinuousLinearMap.comp_sub, hA, hB, ContinuousLinearMap.sub_comp]
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -62,8 +59,7 @@ private theorem secondCovDeriv_hom_conjugate_of_first
     exact (ContinuousLinearEquiv.eq_toContinuousLinearMap_symm_comp _ _).mpr (hfirst A y (Y y))
   have hleft := congrArg (fun s => (Q x).toContinuousLinearMap.comp
     (DE s x X - DE B x (base Y x X))) hDB
-  exact hleft.trans (comp_sub_of_comp_eq (Q x).toContinuousLinearMap
-    (hfirst T x X) (hfirst A x (base Y x X)))
+  exact hleft.trans (by rw [ContinuousLinearMap.comp_sub, hfirst T x X, hfirst A x (base Y x X), ContinuousLinearMap.sub_comp]; rfl)
 
 theorem map_secondCovDeriv_hom_exteriorPower_conjugate
     (φ : ∀ x, V₁ x ≃L[ℝ] V₂ x)
@@ -76,11 +72,11 @@ theorem map_secondCovDeriv_hom_exteriorPower_conjugate
     letI : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
     letI := Bundle.ExteriorPower.totalSpaceTopology F₁ V₁ k
     letI := Bundle.ExteriorPower.fiberBundle F₁ V₁ k
-    letI := Bundle.ExteriorPower.vector_bundle F₁ V₁ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₁ V₁ k
     letI := Bundle.ExteriorPower.totalSpaceTopology F₂ V₂ k
     letI := Bundle.ExteriorPower.fiberBundle F₂ V₂ k
-    letI := Bundle.ExteriorPower.vector_bundle F₂ V₂ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₂ V₂ k
     ∀ (A : ContMDiffSection I ((⋀[ℝ]^k F₂) →L[ℝ] ⋀[ℝ]^k F₂) ∞
         (fun y => (⋀[ℝ]^k (V₂ y)) →L[ℝ] ⋀[ℝ]^k (V₂ y)))
@@ -99,11 +95,11 @@ theorem map_secondCovDeriv_hom_exteriorPower_conjugate
   let : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
   let := Bundle.ExteriorPower.totalSpaceTopology F₁ V₁ k
   let := Bundle.ExteriorPower.fiberBundle F₁ V₁ k
-  let := Bundle.ExteriorPower.vector_bundle F₁ V₁ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₁ V₁ k
   let := Bundle.ExteriorPower.totalSpaceTopology F₂ V₂ k
   let := Bundle.ExteriorPower.fiberBundle F₂ V₂ k
-  let := Bundle.ExteriorPower.vector_bundle F₂ V₂ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₂ V₂ k
   let := cov.exteriorPower_contMDiff k
   intro A Y x X
@@ -111,7 +107,7 @@ theorem map_secondCovDeriv_hom_exteriorPower_conjugate
     (fun y => _root_.exteriorPower.mapContinuousLinearEquiv k (φ y))
     ((pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov).exteriorPower k)
     (cov.exteriorPower k)
-    (fun S y v => map_homBundleCovariantDerivativeGen_exteriorPower_conjugate
+    (fun S y v => TensorNabla.map_homBundleCovariantDerivativeGen_exteriorPower_conjugate
       φ hφ cov k S y S.mdifferentiableAt v) base A Y x X
 
 theorem map_rawBundleConnLap_hom_exteriorPower_conjugate
@@ -125,11 +121,11 @@ theorem map_rawBundleConnLap_hom_exteriorPower_conjugate
     letI : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
     letI := Bundle.ExteriorPower.totalSpaceTopology F₁ V₁ k
     letI := Bundle.ExteriorPower.fiberBundle F₁ V₁ k
-    letI := Bundle.ExteriorPower.vector_bundle F₁ V₁ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₁ V₁ k
     letI := Bundle.ExteriorPower.totalSpaceTopology F₂ V₂ k
     letI := Bundle.ExteriorPower.fiberBundle F₂ V₂ k
-    letI := Bundle.ExteriorPower.vector_bundle F₂ V₂ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₂ V₂ k
     ∀ (A : ContMDiffSection I ((⋀[ℝ]^k F₂) →L[ℝ] ⋀[ℝ]^k F₂) ∞
         (fun y => (⋀[ℝ]^k (V₂ y)) →L[ℝ] ⋀[ℝ]^k (V₂ y))) (x : M),
@@ -145,11 +141,11 @@ theorem map_rawBundleConnLap_hom_exteriorPower_conjugate
   let : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
   let := Bundle.ExteriorPower.totalSpaceTopology F₁ V₁ k
   let := Bundle.ExteriorPower.fiberBundle F₁ V₁ k
-  let := Bundle.ExteriorPower.vector_bundle F₁ V₁ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₁ V₁ k
   let := Bundle.ExteriorPower.totalSpaceTopology F₂ V₂ k
   let := Bundle.ExteriorPower.fiberBundle F₂ V₂ k
-  let := Bundle.ExteriorPower.vector_bundle F₂ V₂ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₂ V₂ k
   intro A x
   apply ContinuousLinearMap.ext
@@ -160,7 +156,7 @@ theorem map_rawBundleConnLap_hom_exteriorPower_conjugate
   intro i _
   let : NeZero (Module.finrank ℝ E) :=
     ⟨Nat.ne_of_gt ((Nat.zero_le i.val).trans_lt i.isLt)⟩
-  have h := map_secondCovDeriv_hom_exteriorPower_conjugate φ hφ cov (LeviCivita g) k A
+  have h := map_secondCovDeriv_hom_exteriorPower_conjugate φ hφ cov (leviCivitaConnection g) k A
     ⟨smoothOrthoFrame g x i, smoothOrthoFrame_smooth g x i⟩ x (smoothOrthoFrame g x i x)
   simpa only [ContMDiffSection.coeFn_mk, ContinuousLinearMap.comp_apply, sub_apply, map_sub] using
     congrArg (fun L => L a) h

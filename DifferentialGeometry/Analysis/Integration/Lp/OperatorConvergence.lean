@@ -1,8 +1,13 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
-import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
-import Mathlib.Analysis.Normed.Operator.Bilinear
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
+public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Analysis.Integration.Lp.Operator
+
+public section
 
 noncomputable section
 
@@ -20,13 +25,8 @@ theorem MemLp.clm_apply_of_ae_norm_le
     (hA : AEStronglyMeasurable A μ)
     {C : ℝ} (hC : ∀ᵐ t ∂μ, ‖A t‖ ≤ C)
     {v : P → X} (hv : MemLp v p μ) :
-    MemLp (fun t => A t (v t)) p μ := by
-  apply hv.of_le_mul (c := C)
-    ((ContinuousLinearMap.apply ℝ Y).aestronglyMeasurable_comp₂
-      hv.aestronglyMeasurable hA)
-  filter_upwards [hC] with t ht
-  exact (A t).le_opNorm (v t) |>.trans
-    (mul_le_mul_of_nonneg_right ht (norm_nonneg _))
+    MemLp (fun t => A t (v t)) p μ :=
+  hv.clm_apply_of_bound A (fun x => hA.apply_continuousLinearMap x) hC
 
 theorem tendsto_eLpNorm_clm_apply_sub_of_ae_tendsto
     {p : ℝ≥0∞} (hp : p ≠ ∞)
@@ -57,7 +57,7 @@ theorem tendsto_eLpNorm_clm_apply_sub_of_ae_tendsto
   have hb : MemLp b p μ := hv.const_smul D
   have hbound (n : ℕ) : ∀ᵐ t ∂μ, ‖f n t‖ₑ ≤ ‖b t‖ₑ := by
     filter_upwards [hC n, hC₀] with t ht ht₀
-    apply enorm_le_iff_norm_le.mpr
+    apply eNorm_le_iff_norm_le.mpr
     have hnorm : ‖A n t - A₀ t‖ ≤ D := by
       calc
         _ ≤ ‖A n t‖ + ‖A₀ t‖ := norm_sub_le _ _
@@ -79,7 +79,7 @@ theorem tendsto_eLpNorm_clm_apply_sub_of_ae_tendsto
       Tendsto (fun n => ‖f n t‖ₑ ^ p.toReal) atTop (𝓝 0) := by
     filter_upwards [hlim] with t ht
     have hnormlim : Tendsto (fun n => ‖f n t‖ₑ) atTop (𝓝 (0 : ℝ≥0∞)) := by
-      simpa only [enorm_zero] using ht.enorm
+      simpa only [eNorm_zero] using ht.eNorm
     simpa only [Function.comp_def, ENNReal.zero_rpow_of_pos hpr] using
       (ENNReal.continuous_rpow_const (y := p.toReal)).continuousAt.tendsto.comp hnormlim
   have hlin : Tendsto (fun n => ∫⁻ t, ‖f n t‖ₑ ^ p.toReal ∂μ)
@@ -87,13 +87,12 @@ theorem tendsto_eLpNorm_clm_apply_sub_of_ae_tendsto
     simpa only [lintegral_zero] using
       tendsto_lintegral_of_dominated_convergence'
         (fun t => ‖b t‖ₑ ^ p.toReal)
-        (fun n => (hf n).enorm.pow_const p.toReal)
+        (fun n => (hf n).eNorm.pow_const p.toReal)
         (fun n => (hbound n).mono fun t ht => ENNReal.rpow_le_rpow ht hpr.le)
-        (lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top hp₀ hp hb.eLpNorm_lt_top).ne
+        (lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp₀ hp hb.eLpNorm_lt_top).ne
         hpowlim
-  simp only [eLpNorm_eq_lintegral_rpow_enorm_toReal hp₀ hp (hf _)]
+  simp only [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp (hf _)]
   simpa only [Function.comp_def, ENNReal.zero_rpow_of_pos (one_div_pos.mpr hpr)] using
     (ENNReal.continuous_rpow_const (y := 1 / p.toReal)).continuousAt.tendsto.comp hlin
-
 
 end MeasureTheory

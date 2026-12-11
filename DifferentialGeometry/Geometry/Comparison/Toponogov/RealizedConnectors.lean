@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,9 +14,9 @@ open scoped ENNReal Manifold ContDiff Topology
 namespace DifferentialGeometry.Toponogov
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -55,14 +59,6 @@ def RealizedConnectors (g : SmoothRiemannianMetric I M) (p : M)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-theorem RealizedConnectors.exists_connector
-    {g : SmoothRiemannianMetric I M} {p : M} {β : ℝ → M} {J : Set ℝ}
-    (h : RealizedConnectors (I := I) g p β J) {r : ℝ} (hr : r ∈ J) :
-    Nonempty (RealizedMinimizingConnector (I := I) g p (β r)) :=
-  h r hr
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem RealizedConnectors.mono
     {g : SmoothRiemannianMetric I M} {p : M} {β : ℝ → M} {J K : Set ℝ}
     (h : RealizedConnectors (I := I) g p β J) (hKJ : K ⊆ J) :
@@ -70,8 +66,8 @@ theorem RealizedConnectors.mono
   intro r hr
   exact h r (hKJ hr)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem nonempty_realizedMinimizingConnector_of_complete
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M)

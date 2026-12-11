@@ -1,17 +1,18 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Defs
-import DifferentialGeometry.Geometry.Exponential.Radial
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
+module
+
+public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Defs
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
 
-open VolumeComparison (radialCurve)
+open DifferentialGeometry.Geometry.Exponential (radialCurve)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -130,11 +131,11 @@ theorem smul_mem_extendibleMinimizingDomain_of_le
   · exact smul_mem_extendibleMinimizingDomain_of_pos_of_le (I := I) g p ha hab hv
 
 theorem extendibleMinimizingDomain_subset_minimizingDomain
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     extendibleMinimizingDomain (I := I) g p ⊆ minimizingDomain (I := I) g p := by
   intro v hv
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨c, hc, hcraw⟩ := hv
   have hcpos : 0 < c := one_pos.trans hc
   have hcdom : (show TangentSpace I p from c • v) ∈ expDomain (I := I) g p :=
@@ -158,7 +159,7 @@ theorem extendibleMinimizingDomain_subset_minimizingDomain
     have hline : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ((⊤ : ℕ∞) : WithTop ℕ∞)
         (fun s : ℝ => s • v) t :=
       (contMDiff_id.smul contMDiff_const).contMDiffAt
-    have hexp := contMDiffAt_expMap (I := I) g p (hdom t ht)
+    have hexp := Smoothness.contMDiffAt_expMap (I := I) g p (hdom t ht)
     have hcurve : radialCurve (I := I) g p v =
         fun s : ℝ => expMap (I := I) g p
           (show TangentSpace I p from s • v) := by
@@ -174,17 +175,17 @@ theorem extendibleMinimizingDomain_subset_minimizingDomain
     rw [hEnorm]
     change ENNReal.ofReal (Real.sqrt
       (g.inner (radialCurve (I := I) g p v t)
-        (Variation.curveVelocity (I := I) (radialCurve (I := I) g p v) t)
-        (Variation.curveVelocity (I := I) (radialCurve (I := I) g p v) t))) ≤
+        (Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p v) t)
+        (Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p v) t))) ≤
       ENNReal.ofReal L
     have hspeed : g.inner (radialCurve (I := I) g p v t)
-        (Variation.curveVelocity (I := I) (radialCurve (I := I) g p v) t)
-        (Variation.curveVelocity (I := I) (radialCurve (I := I) g p v) t) =
+        (Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p v) t)
+        (Connection.ParallelTransport.curveVelocity (I := I) (radialCurve (I := I) g p v) t) =
         g.inner p v v := by
       simpa only [radialCurve] using!
-        inner_curveVelocity_expMap_smul (I := I) g p v (hdom t ht)
+        GaussLemma.inner_curveVelocity_expMap_smul (I := I) g p v (hdom t ht)
     rw [hspeed]
-  have h01 := HopfRinow.curve_edist_le_speed_mul_time (I := I)
+  have h01 := Comparison.HopfRinow.curve_edist_le_speed_mul_time (I := I)
     (γ := γ) (s := (0 : ℝ)) (t := (1 : ℝ)) (c := L)
     hLnn zero_le_one
     (hγsmooth.mono (Icc_subset_Icc le_rfl hc.le))
@@ -200,7 +201,7 @@ theorem extendibleMinimizingDomain_subset_minimizingDomain
     rw [show expMap (I := I) g p (show TangentSpace I p from (0 : E)) = p from
       expMap_zero (I := I) g p] at h01
     simpa only [sub_zero, mul_one] using h01
-  have h1c := HopfRinow.curve_edist_le_speed_mul_time (I := I)
+  have h1c := Comparison.HopfRinow.curve_edist_le_speed_mul_time (I := I)
     (γ := γ) (s := (1 : ℝ)) (t := c) (c := L)
     hLnn hc.le
     (hγsmooth.mono (Icc_subset_Icc zero_le_one le_rfl))
@@ -260,4 +261,4 @@ theorem extendibleMinimizingDomain_subset_minimizingDomain
     (expMap (I := I) g p (show TangentSpace I p from v))
   exact le_antisymm hlow hupper
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic

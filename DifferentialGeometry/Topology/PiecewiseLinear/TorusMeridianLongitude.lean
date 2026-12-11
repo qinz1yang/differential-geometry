@@ -3,11 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.CyclicProductMap
-import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHomologyCarrying
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitAnnulus
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.CyclicProductMap
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.Simplex.NormedBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereHomologyTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHomologyCarrying
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusTracePrimitiveHomology
+
+public section
 
 open Set Topology
 open scoped ContinuousMap

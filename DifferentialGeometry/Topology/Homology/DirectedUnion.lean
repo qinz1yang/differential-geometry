@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.ChainSupportCompact
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+public import DifferentialGeometry.Topology.Homology.ChainSupportCompact
+
+public section
 
 noncomputable section
 
@@ -99,6 +103,5 @@ theorem exists_integralSingularHomologyMap_inclusion_eq_zero_of_directed_open_co
       singularSubspaceInclusion (U i) := rfl
   rw [← hcomp, integralSingularChainMap_comp]
   rfl
-
 
 end DifferentialGeometry.Topology

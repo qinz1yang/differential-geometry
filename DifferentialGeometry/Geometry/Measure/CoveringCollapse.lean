@@ -1,12 +1,42 @@
-import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
-import DifferentialGeometry.Geometry.Measure.CoveringBall
-import Mathlib.GroupTheory.OrderOfElement
+module
+
+public import Mathlib.GroupTheory.OrderOfElement
+public import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
+public import DifferentialGeometry.Geometry.Metric.Covering.BallImage
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 noncomputable section
 
 open Set Function MeasureTheory
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 namespace DifferentialGeometry.Geometry.Measure
 
@@ -21,7 +51,7 @@ variable {E F H H' X Y : Type*}
   [TopologicalSpace Y] [ChartedSpace H' Y] [IsManifold J ∞ Y]
   [T2Space Y] [SigmaCompactSpace Y]
 
-private local instance : MeasurableSpace X := borel X
+local instance instMeasurableSpaceCoveringCollapse : MeasurableSpace X := borel X
 private local instance : BorelSpace X := ⟨rfl⟩
 private local instance : MeasurableSpace Y := borel Y
 private local instance : BorelSpace Y := ⟨rfl⟩
@@ -41,7 +71,7 @@ theorem nat_mul_volume_ball_le_of_short_deck_displacement
     (N : ℝ≥0∞) * riemannianVolumeMeasure J Y h (riemannianBallOf h (p x) R) ≤
       riemannianVolumeMeasure I X g (riemannianBallOf g x (R + ((N - 1 : ℕ) : ℝ) * δ)) := by
   let V : TopologicalSpace.Opens X := ⟨riemannianBallOf g x R,
-    isOpen_lt (Riemannian.continuous_riemannianEDist g x) continuous_const⟩
+    isOpen_lt (Comparison.Distance.continuous_riemannianEDist g x) continuous_const⟩
   have hmetric (y : X) (v w : TangentSpace I y) :
       g.inner y v w = h.inner (p y) (mfderiv I J p y v) (mfderiv I J p y w) := by
     rw [← hpull, localPullMetric_inner]

@@ -1,14 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
-import DifferentialGeometry.Geometry.Operator.CovariantTensor
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -31,20 +32,20 @@ theorem curvatureDerivativeNorm_nonneg (g : SmoothRiemannianMetric I M) (k : ℕ
     0 ≤ curvatureDerivativeNorm g k x := Real.sqrt_nonneg _
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem curvatureDerivativeNorm_sq_eq_normSq0S (g : SmoothRiemannianMetric I M) (k : ℕ) (x : M) :
+theorem curvatureDerivativeNorm_sq_eq_normSq (g : SmoothRiemannianMetric I M) (k : ℕ) (x : M) :
     curvatureDerivativeNorm g k x ^ 2 = normSq0S g x (4 + k)
       (iteratedMetricCovariantDerivative g 4 (metricRm04At g) k x) :=
   tensor0SFiberNorm_sq_eq_normSq0S g x _ _
 
 def iteratedCurvatureTensor (g : SmoothRiemannianMetric I M) :
-    (k : ℕ) → Tensor0SField (I := I) (M := M) (n := ∞) (4 + k)
+    (k : ℕ) → TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) (4 + k)
   | 0 => metricRm04 g
-  | k + 1 => totalNabla0S (4 + k) (metricCov g) (iteratedCurvatureTensor g k)
-      (totalNabla0S_regularity (4 + k) (metricCov g) (metricCov_smooth g)
+  | k + 1 => TensorNabla.Iterated.totalNabla0S (4 + k) (metricCov g) (iteratedCurvatureTensor g k)
+      (TensorNabla.Regularity.totalNabla0S_regularity (4 + k) (metricCov g) (metricCov_smooth g)
         (iteratedCurvatureTensor g k))
 
 omit [SigmaCompactSpace M] in
-theorem iteratedMetricCovariantDerivative_rm04_eq (g : SmoothRiemannianMetric I M)
+theorem iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor (g : SmoothRiemannianMetric I M)
     (k : ℕ) (x : M) :
     iteratedMetricCovariantDerivative g 4 (metricRm04At g) k x = iteratedCurvatureTensor g k x := by
   induction k generalizing x with
@@ -65,8 +66,7 @@ theorem continuous_curvatureDerivativeNorm (g : SmoothRiemannianMetric I M) (k :
   have h := Real.continuous_sqrt.comp (normSq0S_cont g (iteratedCurvatureTensor g k))
   change Continuous (fun x => Real.sqrt (normSq0S g x (4 + k)
     (iteratedMetricCovariantDerivative g 4 (metricRm04At g) k x)))
-  simpa only [Function.comp_def, iteratedMetricCovariantDerivative_rm04_eq] using h
-
+  simpa only [Function.comp_def, iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor] using h
 
 omit [SigmaCompactSpace M] in
 theorem exists_bound_curvatureDerivativeNorm_of_compactSpace [CompactSpace M]

@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.GraphBand
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphRange
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+module
+
+public import DifferentialGeometry.Topology.Manifold.GraphBand
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphRange
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+
+public section
 
 noncomputable section
 

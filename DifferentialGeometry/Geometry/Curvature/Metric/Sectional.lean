@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -11,7 +15,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -191,15 +195,17 @@ theorem riemannOp_of_rm
         c * (g.inner x Y Z * g.inner x X W -
           g.inner x X Z * g.inner x Y W)) :
     ∀ X Y Z : TangentSpace I x,
-      riemannOp (LeviCivita (I := I) g) x X Y Z =
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z =
         c • (g.inner x Y Z • X - g.inner x X Z • Y) := by
   intro X Y Z
   apply tangentFlatLinear_injective (I := I) g x
   ext W
   rw [tangentFlatLinear_apply, tangentFlatLinear_apply,
-    g.symm x (riemannOp (LeviCivita (I := I) g) x X Y Z) W,
-    riemannOp_eq_chartRiemannCLM_apply,
-    ← metricRm04StandardAt_eq_chartRiemannCLM, hRm]
+    g.symm x (riemannOp (leviCivitaConnection (I := I) g) x X Y Z) W]
+  have hchart : riemannOp (leviCivitaConnection (I := I) g) x X Y Z =
+      chartRiemannCLM (I := I) g x X Y Z :=
+    riemannOp_eq_chartRiemannCLM_apply (I := I) g x X Y Z
+  rw [hchart, ← metricRm04StandardAt_eq_chartRiemannCLM, hRm]
   simp only [map_smul, map_sub, smul_apply,
     sub_apply, smul_eq_mul]
 
@@ -226,7 +232,7 @@ theorem metricRm_scale_one
             (scaleMetric (I := I) c hc g).inner x X Y *
               (scaleMetric (I := I) c hc g).inner x X Y) := by
     intro X Y
-    rw [metricRmStandard_scale (I := I) c hc g x X Y Y X, hsec X Y]
+    rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := I) c hc g x X Y Y X, hsec X Y]
     simp only [scaleMetric_inner, one_mul]
     ring
   simpa only [one_mul] using

@@ -1,157 +1,218 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
-import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+module
 
-/-!
-# Lifted collar flows and test instances of the fibre-coordinate gluing
+public import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
+public import DifferentialGeometry.Topology.Diffeomorph.Partial
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Geometry.Manifold.Submersion.VectorFieldLift
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.NatCast
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.CompleteLattice.Basic
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
 
-Chapter 6, lane MD4 (second file; `SF/FibreCoordinate.lean` is frozen).
-
-`CircleFibration.exists_liftFlow` builds a `LiftedBicollar F c` for every bicollar `c` with
-`S¹ × [-R, R]` in its source (width `R / 8`, reach `R`). The base field is `(0, bump(s))` on
-`S¹ × ℝ` (`collarField`), supported in `|s| ≤ R / 2`; its flow (`collarFlowZ`) is the
-translation `(θ, s) ↦ (θ, s + t)` while `|s|, |s + t| < R / 8` (`collarFlowZ_apply`, uniqueness of
-integral curves). The total space over `c.target` consists of interior points
-(`isInteriorPoint_of_mem_target`, `FibreCoordinate.isInteriorPoint`), so it is a boundaryless
-manifold for the interior atlas (`CollarTotal`, `collarTotalEquiv`). There `c.symm ∘ π` is a
-submersion (`surjective_mfderiv_collarMap`, from `CircleFibration.surjective_mfderiv_projection`),
-the field lifts with compact support (`exists_smoothDerivativeLift_of_surjective`,
-`isCompact_collarMap_preimage`), the lifted and base flows are related
-(`compactSupportFlowDiffeomorph_map_of_mfderiv_eq`), and the lifted flow, extended by the identity
-outside `π⁻¹ (c.target)` (`collarLift`), is jointly smooth (`contMDiff_collarLift`), a group in
-the time (`collarLift_zero`, `collarLift_add`), covers the base flow (`projection_collarLift`) and
-is the identity off `π⁻¹ (c (S¹ × [-R, R]))`. The two compactly supported flows of the tree agree
-by definition (`compactSupportFlowDiffeomorph_eq_compactSupportFlow`, `rfl`).
-
-Test instances of `FibreCoordinate.glue`: one simply connected overlap
-(`glue_of_isSimplyConnected`) and two trivialisation charts of `F` made positive
-(`exists_glue_trivializationCharts`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
 section LiftFlow
 
-theorem FibreCoordinate.isInteriorPoint {F : CircleFibration C U}
-    {V : TopologicalSpace.Opens F.base.Carrier} (τ : FibreCoordinate F V)
-    (x : TopologicalSpace.Opens.comap F.projection V)
-    (hx : (SurfaceModel.model F.base.kind).IsInteriorPoint (F.projection x.val)) :
-    C.model.IsInteriorPoint x.val := by
-  have hfst : (SurfaceModel.model F.base.kind).IsInteriorPoint (τ.toDiffeo x).1 := by
-    rw [ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val, τ.fst_eq]
-    exact hx
-  have h1 : ((SurfaceModel.model F.base.kind).prod (𝓡 1)).IsInteriorPoint (τ.toDiffeo x) := by
-    have hmem : τ.toDiffeo x ∈ ((SurfaceModel.model F.base.kind).prod (𝓡 1)).interior
-        (V × Circle) := by
-      rw [ModelWithCorners.interior_prod]
-      exact ⟨hfst, BoundarylessManifold.isInteriorPoint⟩
-    exact hmem
-  exact ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val.mp
-    (((τ.toDiffeo.isLocalDiffeomorph x).isInteriorPoint_iff (by simp)).mpr h1)
-
-theorem CircleFibration.isInteriorPoint_of_projection (F : CircleFibration C U) {x : U}
-    (hx : (SurfaceModel.model F.base.kind).IsInteriorPoint (F.projection x)) :
-    C.model.IsInteriorPoint x :=
-  (FibreCoordinate.ofTrivialization F (F.projection x)).isInteriorPoint
-    ⟨x, F.mem_neighborhood (F.projection x)⟩ hx
-
-theorem CircleFibration.surjective_mfderiv_projection (F : CircleFibration C U) (x : U) :
-    Function.Surjective (mfderiv C.model (SurfaceModel.model F.base.kind) F.projection x) := by
-  set τ := FibreCoordinate.ofTrivialization F (F.projection x)
-  set N := F.neighborhood (F.projection x)
-  set x' : TopologicalSpace.Opens.comap F.projection N := ⟨x, F.mem_neighborhood _⟩
-  intro w
-  obtain ⟨v, hv⟩ := (τ.toDiffeo.mfderivToContinuousLinearEquiv (by simp) x').surjective
-    ((w, 0) : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1))
-  refine ⟨v, ?_⟩
-  have hπ : MDifferentiableAt C.model (SurfaceModel.model F.base.kind) F.projection x :=
-    F.smooth.mdifferentiableAt (by simp)
-  have hval : MDifferentiableAt C.model C.model
-      (Subtype.val : TopologicalSpace.Opens.comap F.projection N → U) x' :=
-    ((contMDiff_subtype_val (n := ∞)).mdifferentiable (by simp)) x'
-  have h1 := mfderiv_comp_apply x' hπ hval v
-  rw [mfderiv_subtype_val_apply] at h1
-  have hvf : MDifferentiableAt ((SurfaceModel.model F.base.kind).prod (𝓡 1))
-      (SurfaceModel.model F.base.kind) (Subtype.val ∘ Prod.fst : N × Circle → F.base.Carrier)
-      (τ.toDiffeo x') :=
-    (((contMDiff_subtype_val (n := ∞)).comp contMDiff_fst).mdifferentiable (by simp)) _
-  have hτ : MDifferentiableAt C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1))
-      τ.toDiffeo x' := (τ.toDiffeo.contMDiff.mdifferentiable (by simp)) x'
-  have h2 := mfderiv_comp_apply x' hvf hτ v
-  have hcomp : (Subtype.val ∘ Prod.fst) ∘ τ.toDiffeo =
-      (F.projection ∘ Subtype.val : TopologicalSpace.Opens.comap F.projection N →
-        F.base.Carrier) := funext fun y => τ.fst_eq y
-  have hv' : mfderiv C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1)) τ.toDiffeo x' v =
-      ((w, 0) : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) := hv
-  have h3 : mfderiv ((SurfaceModel.model F.base.kind).prod (𝓡 1))
-      (SurfaceModel.model F.base.kind) (Subtype.val ∘ Prod.fst : N × Circle → F.base.Carrier)
-      (τ.toDiffeo x') ((w, 0) : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) = w := by
-    have h4 := mfderiv_comp_apply (τ.toDiffeo x')
-      (((contMDiff_subtype_val (n := ∞) (I := SurfaceModel.model F.base.kind)
-        (U := N)).mdifferentiable (by simp)) (τ.toDiffeo x').1)
-      (mdifferentiableAt_fst (I := SurfaceModel.model F.base.kind) (I' := 𝓡 1))
-      ((w, 0) : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1))
-    refine h4.trans ?_
-    rw [mfderiv_fst, mfderiv_subtype_val_apply]
-    rfl
-  rw [hcomp, hv', h3] at h2
-  rw [← h1]
-  exact h2
-
-
-variable {F : CircleFibration C U}
-  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+variable {F : Geometrization.GraphPresentation.CircleFibration C U}
+  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞}
 
-theorem isInteriorPoint_of_mem_target {b : F.base.Carrier} (hb : b ∈ c.target) :
-    (SurfaceModel.model F.base.kind).IsInteriorPoint b := by
-  have hs : c.symm b ∈ c.source := c.toPartialEquiv.map_target hb
-  have h := ((PartialDiffeomorph.isLocalDiffeomorphAt (I := (𝓡 1).prod 𝓘(ℝ, ℝ))
-    (J := SurfaceModel.model F.base.kind) (n := ∞) c hs).isInteriorPoint_iff (by simp)).mp
-    BoundarylessManifold.isInteriorPoint
-  have e : c (c.symm b) = b := c.toPartialEquiv.right_inv hb
-  change (SurfaceModel.model F.base.kind).IsInteriorPoint (c (c.symm b)) at h
-  rwa [e] at h
-
-def collarOpens (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+def collarOpens (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞) : TopologicalSpace.Opens F.base.Carrier :=
   ⟨c.target, c.open_target⟩
 
 instance boundarylessManifold_collar :
     BoundarylessManifold C.model (TopologicalSpace.Opens.comap F.projection (collarOpens c)) where
   isInteriorPoint' x := ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val.mpr
-    (CircleFibration.isInteriorPoint_of_projection F (isInteriorPoint_of_mem_target x.2))
+    (Geometrization.GraphPresentation.CircleFibration.isInteriorPoint_of_projection F
+      (DifferentialGeometry.Topology.Diffeomorph.PartialDiffeomorph.isInteriorPoint_of_mem_target c x.2))
 
-variable (F c) in
-def CollarTotal : Type u := TopologicalSpace.Opens.comap F.projection (collarOpens c)
-
-instance : TopologicalSpace (CollarTotal F c) :=
+instance : TopologicalSpace ((TopologicalSpace.Opens.comap F.projection (collarOpens c))) :=
   inferInstanceAs (TopologicalSpace (TopologicalSpace.Opens.comap F.projection (collarOpens c)))
 
-instance : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (CollarTotal F c) :=
+instance : ChartedSpace (EuclideanSpace ℝ (Fin 3)) ((TopologicalSpace.Opens.comap F.projection (collarOpens c))) :=
   DifferentialGeometry.Manifold.interiorChartedSpace C.model ∞
     (M := TopologicalSpace.Opens.comap F.projection (collarOpens c))
 
-instance : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (CollarTotal F c) :=
+instance : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ ((TopologicalSpace.Opens.comap F.projection (collarOpens c))) :=
   DifferentialGeometry.Manifold.interiorIsManifold C.model ∞
     (M := TopologicalSpace.Opens.comap F.projection (collarOpens c))
 
-instance : T2Space (CollarTotal F c) :=
+instance : T2Space ((TopologicalSpace.Opens.comap F.projection (collarOpens c))) :=
   inferInstanceAs (T2Space (TopologicalSpace.Opens.comap F.projection (collarOpens c)))
 
-instance : SigmaCompactSpace (CollarTotal F c) := by
+instance : SigmaCompactSpace ((TopologicalSpace.Opens.comap F.projection (collarOpens c))) := by
   have : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
   have : LocallyCompactSpace (TopologicalSpace.Opens.comap F.projection (collarOpens c)) :=
     (TopologicalSpace.Opens.comap F.projection (collarOpens c)).isOpen.locallyCompactSpace
@@ -160,14 +221,14 @@ instance : SigmaCompactSpace (CollarTotal F c) := by
 
 variable (F c) in
 def collarTotalEquiv : TopologicalSpace.Opens.comap F.projection (collarOpens c)
-    ≃ₘ⟮C.model, 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ CollarTotal F c :=
+    ≃ₘ⟮C.model, 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ (TopologicalSpace.Opens.comap F.projection (collarOpens c)) :=
   DifferentialGeometry.Manifold.interiorAtlasDiffeomorph C.model ∞
 
 variable (F c) in
-def collarMap (y : CollarTotal F c) : Circle × ℝ :=
+def collarMap (y : (TopologicalSpace.Opens.comap F.projection (collarOpens c))) : Circle × ℝ :=
   c.symm (F.projection ((collarTotalEquiv F c).symm y).val)
 
-theorem collarMap_eq (y : CollarTotal F c) :
+theorem collarMap_eq (y : (TopologicalSpace.Opens.comap F.projection (collarOpens c))) :
     c (collarMap F c y) = F.projection ((collarTotalEquiv F c).symm y).val :=
   c.toPartialEquiv.right_inv ((collarTotalEquiv F c).symm y).2
 
@@ -181,18 +242,18 @@ theorem contMDiff_collarMap :
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ (collarMap F c) :=
   contMDiff_collarBase.comp (collarTotalEquiv F c).symm.contMDiff
 
-theorem surjective_mfderiv_collarMap (y : CollarTotal F c) :
+theorem surjective_mfderiv_collarMap (y : (TopologicalSpace.Opens.comap F.projection (collarOpens c))) :
     Function.Surjective (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ((𝓡 1).prod 𝓘(ℝ, ℝ))
       (collarMap F c) y) := by
   set x := (collarTotalEquiv F c).symm y
   have hb : F.projection x.val ∈ c.target := x.2
-  have hloc : IsLocalDiffeomorphAt (SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
+  have hloc : IsLocalDiffeomorphAt (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
       c.symm (F.projection x.val) :=
-    PartialDiffeomorph.isLocalDiffeomorphAt (I := SurfaceModel.model F.base.kind)
+    PartialDiffeomorph.isLocalDiffeomorphAt (I := Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
       (J := (𝓡 1).prod 𝓘(ℝ, ℝ)) (n := ∞) c.symm hb
-  have hcs : MDifferentiableAt (SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ))
+  have hcs : MDifferentiableAt (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ))
       c.symm (F.projection x.val) := hloc.mdifferentiableAt (by simp)
-  have hπ : MDifferentiableAt C.model (SurfaceModel.model F.base.kind) F.projection x.val :=
+  have hπ : MDifferentiableAt C.model (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) F.projection x.val :=
     F.smooth.mdifferentiableAt (by simp)
   have hval : MDifferentiableAt C.model C.model
       (Subtype.val : TopologicalSpace.Opens.comap F.projection (collarOpens c) → U) x :=
@@ -202,17 +263,17 @@ theorem surjective_mfderiv_collarMap (y : CollarTotal F c) :
     ((collarTotalEquiv F c).symm.contMDiff.mdifferentiable (by simp)) y
   intro w
   obtain ⟨w₁, hw₁⟩ := (hloc.mfderivToContinuousLinearEquiv (by simp)).surjective w
-  obtain ⟨w₂, hw₂⟩ := CircleFibration.surjective_mfderiv_projection F x.val w₁
+  obtain ⟨w₂, hw₂⟩ := Geometrization.GraphPresentation.CircleFibration.surjective_mfderiv_projection F x.val w₁
   obtain ⟨w₃, hw₃⟩ := ((collarTotalEquiv F c).symm.mfderivToContinuousLinearEquiv
     (by simp) y).surjective w₂
   refine ⟨w₃, ?_⟩
   have hw₃' : mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) C.model (collarTotalEquiv F c).symm y w₃
       = w₂ := hw₃
-  have hw₁' : mfderiv (SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) c.symm
+  have hw₁' : mfderiv (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) c.symm
       (F.projection x.val) w₁ = w := hw₁
   have key : ∀ v, mfderiv C.model ((𝓡 1).prod 𝓘(ℝ, ℝ)) ((c.symm ∘ F.projection) ∘ Subtype.val)
-      x v = mfderiv (SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) c.symm
-        (F.projection x.val) (mfderiv C.model (SurfaceModel.model F.base.kind) F.projection
+      x v = mfderiv (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) c.symm
+        (F.projection x.val) (mfderiv C.model (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) F.projection
           x.val v) := fun v => by
     rw [mfderiv_comp_apply x (hcs.comp x.val hπ) hval, mfderiv_subtype_val_apply]
     exact mfderiv_comp_apply x.val hcs hπ v
@@ -221,25 +282,32 @@ theorem surjective_mfderiv_collarMap (y : CollarTotal F c) :
   rw [mfderiv_comp_apply y ((hcs.comp x.val hπ).comp x hval) he, hw₃']
   exact (key w₂).trans (by rw [hw₂, hw₁'])
 
-open AnnulusStraightening in
 theorem contDiff_collarBump (ε : ℝ) : ContDiff ℝ ∞ (collarBump ε) :=
   (contDiff_cutoff _ _).mul ((contDiff_cutoff _ _).comp contDiff_neg)
 
-open AnnulusStraightening in
 theorem collarBump_of_abs_le {ε s : ℝ} (hε : 0 < ε) (hs : |s| ≤ ε / 4) : collarBump ε s = 1 := by
+  have hlt : -(ε / 2) < -(ε / 4) := by
+    refine neg_lt_neg ?_
+    have h4 : (0 : ℝ) < ε / 4 := div_pos hε (by norm_num)
+    have hε2 : ε / 2 = ε / 4 + ε / 4 := by ring
+    rw [hε2]
+    exact lt_add_of_pos_right _ h4
   have h1 : cutoff (-(ε / 2)) (-(ε / 4)) s = 1 :=
-    cutoff_of_ge (by linarith) (by linarith [neg_abs_le s])
+    cutoff_of_ge hlt ((neg_le_neg hs).trans (neg_abs_le s))
   have h2 : cutoff (-(ε / 2)) (-(ε / 4)) (-s) = 1 :=
-    cutoff_of_ge (by linarith) (by linarith [le_abs_self s])
+    cutoff_of_ge hlt ((neg_le_neg hs).trans (neg_le_neg (le_abs_self s)))
   rw [collarBump, h1, h2, mul_one]
 
-open AnnulusStraightening in
 theorem collarBump_of_le_abs {ε s : ℝ} (hε : 0 < ε) (hs : ε / 2 ≤ |s|) : collarBump ε s = 0 := by
+  have hlt : -(ε / 2) < -(ε / 4) := by
+    refine neg_lt_neg ?_
+    have h4 : (0 : ℝ) < ε / 4 := div_pos hε (by norm_num)
+    have hε2 : ε / 2 = ε / 4 + ε / 4 := by ring
+    rw [hε2]
+    exact lt_add_of_pos_right _ h4
   rcases le_abs.mp hs with h | h
-  · rw [collarBump,
-      cutoff_of_le (s₁ := -(ε / 2)) (by linarith) (show -s ≤ -(ε / 2) by linarith), mul_zero]
-  · rw [collarBump, cutoff_of_le (s₁ := -(ε / 2)) (by linarith)
-      (show s ≤ -(ε / 2) by linarith), zero_mul]
+  · rw [collarBump, cutoff_of_le (s₁ := -(ε / 2)) hlt (neg_le_neg h), mul_zero]
+  · rw [collarBump, cutoff_of_le (s₁ := -(ε / 2)) hlt (by simpa using neg_le_neg h), zero_mul]
 
 def collarField (R : ℝ) (p : Circle × ℝ) : TangentSpace ((𝓡 1).prod 𝓘(ℝ, ℝ)) p :=
   ((0 : EuclideanSpace ℝ (Fin 1)), collarBump R p.2)
@@ -252,7 +320,7 @@ theorem contMDiff_collarField (R : ℝ) :
   have hR : ContMDiff ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ).tangent ∞
       (fun p : Circle × ℝ => (⟨p.2, collarBump R p.2⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro p
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨contMDiff_snd p, ?_⟩
     convert hρ p using 1
     simp
@@ -275,10 +343,10 @@ theorem tsupport_collarField {R : ℝ} (hR : 0 < R) :
   have h' : R / 2 ≤ |p.2| := by
     rw [mem_Icc, not_and_or, not_le, not_le] at h
     rcases h with h | h
-    · rw [abs_of_neg (by linarith)]
-      linarith
-    · rw [abs_of_pos (by linarith)]
-      linarith
+    · rw [abs_of_neg (h.trans_le (neg_nonpos.mpr (div_nonneg hR.le (by norm_num))))]
+      simpa using (neg_lt_neg h).le
+    · rw [abs_of_pos ((div_pos hR (by norm_num)).trans h)]
+      exact h.le
   exact hp (collarField_eq_zero hR h')
 
 theorem isCompact_tsupport_collarField {R : ℝ} (hR : 0 < R) :
@@ -295,21 +363,42 @@ theorem collarFlowZ_eq_self {R : ℝ} (hR : 0 < R) {p : Circle × ℝ} (hp : R /
     (t : ℝ) : collarFlowZ hR t p = p := by
   rw [collarFlowZ, DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph_apply]
   exact DifferentialGeometry.Analysis.ODE.curveAt_eq_self_of_eq_zero _
-    ((contMDiff_collarField R).of_le (by norm_num)) _ (collarField_eq_zero hR hp) t
+    ((contMDiff_collarField R).of_le (WithTop.coe_le_coe.mpr le_top)) _ (collarField_eq_zero hR hp) t
 
 theorem collarFlowZ_apply {R : ℝ} (hR : 0 < R) {θ : Circle} {s t : ℝ} (hs : |s| < R / 8)
     (hst : |s + t| < R / 8) : collarFlowZ hR t (θ, s) = (θ, s + t) := by
+  have hRQ : R / 8 ≤ R / 4 := by
+    have h8 : (0 : ℝ) < R / 8 := div_pos hR (by norm_num)
+    have h : R / 4 = R / 8 + R / 8 := by ring
+    rw [h]
+    exact le_add_of_nonneg_right h8.le
   have hab : ∀ u ∈ Ioo (-(R / 8) - s) (R / 8 - s), |s + u| < R / 8 := fun u hu => by
     have h1 := hu.1
     have h2 := hu.2
     rw [abs_lt]
-    constructor <;> linarith
+    constructor
+    · rw [add_comm s u]
+      simpa only [sub_add_cancel] using add_lt_add_of_lt_of_le h1 (le_refl s)
+    · rw [add_comm s u]
+      simpa only [sub_add_cancel] using add_lt_add_of_lt_of_le h2 (le_refl s)
   have h0 : (0 : ℝ) ∈ Ioo (-(R / 8) - s) (R / 8 - s) := by
     have h1 := abs_lt.mp hs
-    constructor <;> linarith [h1.1, h1.2]
+    constructor
+    · have h : -(R / 8) + -s < s + -s := add_lt_add_of_lt_of_le h1.1 (le_refl (-s))
+      rw [add_neg_cancel, ← sub_eq_add_neg] at h
+      exact h
+    · have h : s + -s < R / 8 + -s := add_lt_add_of_lt_of_le h1.2 (le_refl (-s))
+      rw [add_neg_cancel, ← sub_eq_add_neg] at h
+      exact h
   have ht : t ∈ Ioo (-(R / 8) - s) (R / 8 - s) := by
     have h1 := abs_lt.mp hst
-    constructor <;> linarith [h1.1, h1.2]
+    constructor
+    · have h : -(R / 8) + -s < (s + t) + -s := add_lt_add_of_lt_of_le h1.1 (le_refl (-s))
+      rw [add_comm s t, add_assoc, add_neg_cancel, add_zero, ← sub_eq_add_neg] at h
+      exact h
+    · have h : (s + t) + -s < R / 8 + -s := add_lt_add_of_lt_of_le h1.2 (le_refl (-s))
+      rw [add_comm s t, add_assoc, add_neg_cancel, add_zero, ← sub_eq_add_neg] at h
+      exact h
   have hγ : IsMIntegralCurveOn (fun u : ℝ => ((θ, s + u) : Circle × ℝ)) (collarField R)
       (Ioo (-(R / 8) - s) (R / 8 - s)) := by
     intro u hu
@@ -319,7 +408,7 @@ theorem collarFlowZ_apply {R : ℝ} (hR : 0 < R) {θ : Circle} {s t : ℝ} (hs :
       (hasMFDerivAt_const θ u).prodMk
         (((hasDerivAt_id u).const_add s).hasFDerivAt.hasMFDerivAt)
     refine (hd.congr_mfderiv ?_).hasMFDerivWithinAt
-    have hb : collarBump R (s + u) = 1 := collarBump_of_abs_le hR (by linarith [hab u hu])
+    have hb : collarBump R (s + u) = 1 := collarBump_of_abs_le hR (((hab u hu).le).trans hRQ)
     refine ContinuousLinearMap.ext_ring ?_
     change ((0 : EuclideanSpace ℝ (Fin 1)), (1 : ℝ) • (1 : ℝ)) =
       (1 : ℝ) • (((0 : EuclideanSpace ℝ (Fin 1)), collarBump R (s + u)) :
@@ -329,21 +418,11 @@ theorem collarFlowZ_apply {R : ℝ} (hR : 0 < R) {θ : Circle} {s t : ℝ} (hs :
       (Ioo (-(R / 8) - s) (R / 8 - s)) :=
     (DifferentialGeometry.Analysis.ODE.curveAt_integralCurve _ _ _).isMIntegralCurveOn _
   have heq := isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless h0
-    ((contMDiff_collarField R).of_le (by norm_num)) hγ hγ' (by
+    ((contMDiff_collarField R).of_le (WithTop.coe_le_coe.mpr le_top)) hγ hγ' (by
       rw [add_zero, collarFlowZ,
         DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph_zero]
       rfl)
   exact (heq ht).symm
-
-theorem compactSupportFlowDiffeomorph_eq_compactSupportFlow {E H M : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] (v : (x : M) → TangentSpace I x)
-    (hv : ContMDiff I I.tangent ∞ (fun x : M ↦ (⟨x, v x⟩ : TangentBundle I M)))
-    (hsupp : IsCompact (tsupport v)) (t : ℝ) (x : M) :
-    DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph v hv hsupp t x =
-      Diffeomorph.compactSupportFlow v hv hsupp t x :=
-  rfl
 
 theorem isCompact_collarMap_preimage {R : ℝ} (hsrc : ∀ θ s, |s| ≤ R → (θ, s) ∈ c.source) :
     IsCompact (collarMap F c ⁻¹' (univ ×ˢ Icc (-(R / 2)) (R / 2))) := by
@@ -351,12 +430,16 @@ theorem isCompact_collarMap_preimage {R : ℝ} (hsrc : ∀ θ s, |s| ≤ R → (
     rintro ⟨θ, s⟩ ⟨-, hs⟩
     refine hsrc θ s ?_
     have h := abs_le.mpr ⟨hs.1, hs.2⟩
-    have hR : 0 ≤ R := by linarith [abs_nonneg s, hs.1, hs.2]
-    linarith
+    have hR : 0 ≤ R := by
+      have h2 : (0 : ℝ) ≤ R / 2 := (abs_nonneg s).trans h
+      have h3 : R = 2 * (R / 2) := by ring
+      rw [h3]
+      exact mul_nonneg zero_le_two h2
+    exact h.trans (div_le_self hR (by norm_num))
   have hK : IsCompact (c '' (univ ×ˢ Icc (-(R / 2)) (R / 2))) :=
     (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
       (c.contMDiffOn.continuousOn.mono hA)
-  have hKu := CircleFibration.isCompact_preimage F hK.isClosed
+  have hKu := Geometrization.GraphPresentation.CircleFibration.isCompact_preimage F hK.isClosed
   have hsub : F.projection ⁻¹' (c '' (univ ×ˢ Icc (-(R / 2)) (R / 2))) ⊆
       range (Subtype.val : TopologicalSpace.Opens.comap F.projection (collarOpens c) → U) := by
     rintro x ⟨q, hq, hqx⟩
@@ -378,9 +461,9 @@ theorem isCompact_collarMap_preimage {R : ℝ} (hsrc : ∀ θ s, |s| ≤ R → (
 
 section CollarLift
 
-variable {X : (y : CollarTotal F c) → TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) y}
+variable {X : (y : (TopologicalSpace.Opens.comap F.projection (collarOpens c))) → TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) y}
   (hX : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)).tangent ∞
-    (fun y ↦ (⟨y, X y⟩ : TangentBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (CollarTotal F c))))
+    (fun y ↦ (⟨y, X y⟩ : TangentBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ((TopologicalSpace.Opens.comap F.projection (collarOpens c))))))
   (hXc : IsCompact (tsupport X))
 
 variable (X) in
@@ -402,7 +485,7 @@ theorem collarLift_of_not_mem {r : ℝ} {x : U} (hx : F.projection x ∉ c.targe
     collarLift X hX hXc r x = x :=
   dite_eq_right hx
 
-theorem flowX_eq_self {y : CollarTotal F c} (hy : y ∉ tsupport X) (r : ℝ) :
+theorem flowX_eq_self {y : (TopologicalSpace.Opens.comap F.projection (collarOpens c))} (hy : y ∉ tsupport X) (r : ℝ) :
     DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph X hX hXc r y = y := by
   rw [DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph_apply]
   exact DifferentialGeometry.Analysis.ODE.curveAt_eq_self_of_not_mem_tsupport X hX _ hy r
@@ -416,8 +499,7 @@ theorem collarLift_zero (x : U) : collarLift X hX hXc 0 x = x := by
   by_cases hx : F.projection x ∈ c.target
   · rw [collarLift_of_mem hX hXc hx,
       DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph_zero]
-    change ((collarTotalEquiv F c).symm (collarTotalEquiv F c ⟨x, hx⟩)).val = x
-    rw [Diffeomorph.symm_apply_apply]
+    exact congrArg Subtype.val (Diffeomorph.symm_apply_apply (collarTotalEquiv F c) ⟨x, hx⟩)
   · exact collarLift_of_not_mem hX hXc hx
 
 theorem collarLift_add (s t : ℝ) (x : U) :
@@ -453,7 +535,8 @@ theorem collarLift_eq_self {x : U} (hx : x ∉ collarLiftCore (F := F) (c := c) 
   by_cases hπ : F.projection x ∈ c.target
   · have hy : collarTotalEquiv F c ⟨x, hπ⟩ ∉ tsupport X := fun h =>
       hx ⟨⟨x, hπ⟩, ⟨_, h, (collarTotalEquiv F c).symm_apply_apply _⟩, rfl⟩
-    rw [collarLift_of_mem hX hXc hπ, flowX_eq_self hX hXc hy, Diffeomorph.symm_apply_apply]
+    rw [collarLift_of_mem hX hXc hπ, flowX_eq_self hX hXc hy]
+    exact congrArg Subtype.val (Diffeomorph.symm_apply_apply (collarTotalEquiv F c) ⟨x, hπ⟩)
   · exact collarLift_of_not_mem hX hXc hπ
 
 theorem contMDiff_collarLift :
@@ -464,7 +547,7 @@ theorem contMDiff_collarLift :
   · let O := TopologicalSpace.Opens.comap F.projection (collarOpens c)
     let W : TopologicalSpace.Opens (ℝ × U) := ⟨univ ×ˢ (O : Set U), isOpen_univ.prod O.isOpen⟩
     have hjoint : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))
-        𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (fun p : ℝ × CollarTotal F c =>
+        𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (fun p : ℝ × (TopologicalSpace.Opens.comap F.projection (collarOpens c)) =>
           DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph X hX hXc p.1
             p.2) :=
       DifferentialGeometry.Analysis.ODE.contMDiff_globalFlow_joint_of_compactSupport X hX hXc
@@ -502,22 +585,24 @@ theorem projection_collarLift {R : ℝ} (hR : 0 < R)
     F.projection (collarLift X hX hXc r x) = collarBase (c := c) hR r (F.projection x) := by
   by_cases hx : F.projection x ∈ c.target
   · rw [collarLift_of_mem hX hXc hx, ← collarMap_eq, hrel, collarBase, ite_eq_left hx]
-    have e : collarMap F c (collarTotalEquiv F c ⟨x, hx⟩) = c.symm (F.projection x) := by
-      change c.symm (F.projection ((collarTotalEquiv F c).symm
-        (collarTotalEquiv F c ⟨x, hx⟩)).val) = c.symm (F.projection x)
-      rw [Diffeomorph.symm_apply_apply]
+    have e : collarMap F c (collarTotalEquiv F c ⟨x, hx⟩) = c.symm (F.projection x) :=
+      congrArg (fun y : TopologicalSpace.Opens.comap F.projection (collarOpens c) =>
+          c.symm (F.projection y.val))
+        (Diffeomorph.symm_apply_apply (collarTotalEquiv F c) ⟨x, hx⟩)
     rw [e]
   · rw [collarLift_of_not_mem hX hXc hx, collarBase, ite_eq_right hx]
 
 end CollarLift
 
-theorem CircleFibration.exists_liftFlow (F : CircleFibration C U)
-    (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
+theorem exists_liftFlow (F : Geometrization.GraphPresentation.CircleFibration C U)
+    (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
       (Circle × ℝ) F.base.Carrier ∞) {R : ℝ} (hR : 0 < R)
     (hsrc : ∀ θ s, |s| ≤ R → (θ, s) ∈ c.source) :
     ∃ L : LiftedBicollar F c, L.width = R / 8 ∧ L.reach = R := by
+  have hwidth : R / 8 < R := div_lt_self hR (by norm_num)
+  have hhalf : R / 2 ≤ R := div_le_self hR.le (by norm_num)
   obtain ⟨X, hrel, hsupp⟩ :=
-    DifferentialGeometry.Topology.Ehresmann.exists_smoothDerivativeLift_of_surjective
+    DifferentialGeometry.Geometry.Manifold.Submersion.exists_vector_field_lift_of_surjective
       (collarMap F c) contMDiff_collarMap surjective_mfderiv_collarMap (collarField R)
       (contMDiff_collarField R)
   have hXc : IsCompact (tsupport X) :=
@@ -527,17 +612,21 @@ theorem CircleFibration.exists_liftFlow (F : CircleFibration C U)
       (DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph X X.contMDiff hXc t
         y) = collarFlowZ hR t (collarMap F c y) := fun t y =>
     DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph_map_of_mfderiv_eq
-      (collarMap F c) (contMDiff_collarMap.of_le (by norm_num)) X X.contMDiff hXc (collarField R)
+      (collarMap F c) (contMDiff_collarMap.of_le (WithTop.coe_le_coe.mpr le_top)) X X.contMDiff hXc (collarField R)
       (contMDiff_collarField R) (isCompact_tsupport_collarField hR) hrel t y
   have hsm := contMDiff_collarLift X.contMDiff hXc
   have hsm1 : ∀ r : ℝ, ContMDiff C.model C.model ∞ (collarLift X X.contMDiff hXc r) :=
     fun r => hsm.comp (contMDiff_const.prodMk contMDiff_id)
   have hinv : ∀ r x, collarLift X X.contMDiff hXc (-r) (collarLift X X.contMDiff hXc r x) = x :=
-    fun r x => by rw [← collarLift_add, neg_add_cancel, collarLift_zero]
+    fun r x => (collarLift_add X.contMDiff hXc (-r) r x).symm.trans
+      ((congrArg (fun t => collarLift X X.contMDiff hXc t x) (neg_add_cancel r)).trans
+        (collarLift_zero X.contMDiff hXc x))
   have hinv' : ∀ r x, collarLift X X.contMDiff hXc r (collarLift X X.contMDiff hXc (-r) x) = x :=
-    fun r x => by rw [← collarLift_add, add_neg_cancel, collarLift_zero]
+    fun r x => (collarLift_add X.contMDiff hXc r (-r) x).symm.trans
+      ((congrArg (fun t => collarLift X X.contMDiff hXc t x) (add_neg_cancel r)).trans
+        (collarLift_zero X.contMDiff hXc x))
   have hsrc' : ∀ θ s, |s| < R / 8 → (θ, s) ∈ c.source := fun θ s hs =>
-    hsrc θ s (by linarith)
+    hsrc θ s (hs.le.trans hwidth.le)
   let Φ : ℝ → (U ≃ₘ⟮C.model, C.model⟯ U) := fun r =>
     { toFun := collarLift X X.contMDiff hXc r
       invFun := collarLift X X.contMDiff hXc (-r)
@@ -552,9 +641,9 @@ theorem CircleFibration.exists_liftFlow (F : CircleFibration C U)
             baseFlow := collarBase hR
             projection_flow := projection_collarLift X.contMDiff hXc hR hflow
             width := R / 8
-            width_pos := by positivity
+            width_pos := div_pos hR (by norm_num)
             reach := R
-            width_lt_reach := by linarith
+            width_lt_reach := hwidth
             mem_source := hsrc
             baseFlow_apply := fun θ s r hs hsr => ?_
             baseFlow_eq_self := fun r b hb => ?_
@@ -568,7 +657,7 @@ theorem CircleFibration.exists_liftFlow (F : CircleFibration C U)
     · have hb' : R < |(c.symm b).2| := by
         by_contra h
         exact hb (c.symm b).1 (c.symm b).2 (not_lt.mp h) (c.toPartialEquiv.right_inv hbt).symm
-      rw [collarBase, ite_eq_left hbt, collarFlowZ_eq_self hR (by linarith) r]
+      rw [collarBase, ite_eq_left hbt, collarFlowZ_eq_self hR (hhalf.trans hb'.le) r]
       exact c.toPartialEquiv.right_inv hbt
     · rw [collarBase, ite_eq_right hbt]
   · refine collarLift_eq_self X.contMDiff hXc ?_ r
@@ -578,19 +667,19 @@ theorem CircleFibration.exists_liftFlow (F : CircleFibration C U)
     have he : c (collarMap F c y) = F.projection ((collarTotalEquiv F c).symm y).val :=
       collarMap_eq y
     exact hx (collarMap F c y).1 (collarMap F c y).2
-      (abs_le.mpr ⟨by linarith [hyA.2.1], by linarith [hyA.2.2]⟩) he.symm
+      (abs_le.mpr ⟨(neg_le_neg hhalf).trans hyA.2.1, hyA.2.2.trans hhalf⟩) he.symm
 
 end LiftFlow
 
 section GlueInstances
 
-variable {F : CircleFibration C U} {V₁ V₂ : TopologicalSpace.Opens F.base.Carrier}
+variable {F : Geometrization.GraphPresentation.CircleFibration C U} {V₁ V₂ : TopologicalSpace.Opens F.base.Carrier}
 
-theorem FibreCoordinate.glue_of_isSimplyConnected (τ₁ : FibreCoordinate F V₁)
+private theorem FibreCoordinate.glue_of_isSimplyConnected (τ₁ : FibreCoordinate F V₁)
     (τ₂ : FibreCoordinate F V₂)
-    (o : ManifoldOrientation (SurfaceModel.model F.base.kind) F.base.Carrier 2)
+    (o : ManifoldOrientation (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) F.base.Carrier 2)
     (h₁ : τ₁.IsPositive (o.restrictOpen V₁)) (h₂ : τ₂.IsPositive (o.restrictOpen V₂))
-    (ℓ : F.base.Carrier → ℝ) (hℓ : ContMDiff (SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) ∞ ℓ)
+    (ℓ : F.base.Carrier → ℝ) (hℓ : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) ∞ ℓ)
     (hℓ01 : ∀ b, 0 ≤ ℓ b ∧ ℓ b ≤ 1)
     (h₀ : ∀ b ∈ V₁, b ∉ V₂ → ℓ =ᶠ[𝓝 b] 0) (h₁' : ∀ b ∈ V₂, b ∉ V₁ → ℓ =ᶠ[𝓝 b] 1)
     (hsc : IsSimplyConnected ((V₁ ⊓ V₂ : TopologicalSpace.Opens F.base.Carrier) :
@@ -604,10 +693,10 @@ theorem FibreCoordinate.glue_of_isSimplyConnected (τ₁ : FibreCoordinate F V�
   exact ⟨τ, hτ, hz, ho⟩
 
 theorem FibreCoordinate.exists_glue_trivializationCharts
-    (o : ManifoldOrientation (SurfaceModel.model F.base.kind) F.base.Carrier 2)
+    (o : ManifoldOrientation (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) F.base.Carrier 2)
     (b₁ b₂ : F.base.Carrier) (hV₁ : V₁ ≤ F.neighborhood b₁) (hV₂ : V₂ ≤ F.neighborhood b₂)
     [ConnectedSpace V₁] [ConnectedSpace V₂]
-    (ℓ : F.base.Carrier → ℝ) (hℓ : ContMDiff (SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) ∞ ℓ)
+    (ℓ : F.base.Carrier → ℝ) (hℓ : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) ∞ ℓ)
     (hℓ01 : ∀ b, 0 ≤ ℓ b ∧ ℓ b ≤ 1)
     (h₀ : ∀ b ∈ V₁, b ∉ V₂ → ℓ =ᶠ[𝓝 b] 0) (h₁' : ∀ b ∈ V₂, b ∉ V₁ → ℓ =ᶠ[𝓝 b] 1)
     (hsc : IsSimplyConnected ((V₁ ⊓ V₂ : TopologicalSpace.Opens F.base.Carrier) :
@@ -643,4 +732,4 @@ theorem FibreCoordinate.exists_glue_trivializationCharts
 
 end GlueInstances
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

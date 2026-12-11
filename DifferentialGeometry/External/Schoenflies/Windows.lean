@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.SquareMesh
-import DifferentialGeometry.External.Schoenflies.JordanClosed
+module
+
+public import DifferentialGeometry.External.Schoenflies.SquareMesh
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+
+@[expose] public section
 
 /-!
 # The local windows `W_n(p)` of the stage recursion

@@ -2,17 +2,21 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.VisualMetric
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.VisualMetric
+
+@[expose] public section
 
 noncomputable section
 
 open Filter
 
-namespace DifferentialGeometry.BoundaryDistortion
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open Hyperbolic HyperbolicFaithful HyperbolicBoundary BoundaryTopology AsymptoticRays
-open GromovBoundary MorseDivergence BoundaryExtension BoundaryHomeomorph
-open PseudoIsometry BoundaryVisual
+open DifferentialGeometry.Hyperbolic AsymptoticRays
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
+open PseudoIsometry
 
 variable {n : ℕ}
 
@@ -265,4 +269,4 @@ theorem HasCrossRatioControl.small_crossRatios {φ : BoundaryH n → BoundaryH n
   simpa only [Metric.mem_ball, Real.dist_eq, sub_zero,
     abs_of_nonneg (crossRatioSq_nonneg a b c d)] using hsmall
 
-end DifferentialGeometry.BoundaryDistortion
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

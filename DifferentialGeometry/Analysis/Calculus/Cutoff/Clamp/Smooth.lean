@@ -1,8 +1,12 @@
-import Batteries.Tactic.Alias
-import Mathlib.Analysis.Calculus.BumpFunction.Basic
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Analysis.Calculus.BumpFunction.Basic
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+public section
 
 set_option autoImplicit false
 
@@ -93,7 +97,7 @@ private theorem exists_smooth_clamp_aux (a b : ℝ) (ha : a < 0) (hb : 0 < b) :
     rw [hψ]
     simp only
     rw [intervalIntegral.integral_symm]
-    have h0 : 0 ≤ ∫ u in t..(0 : ℝ), χ u :=
+    have : 0 ≤ ∫ u in t..(0 : ℝ), χ u :=
       intervalIntegral.integral_nonneg ht (fun u _ => hχ_nonneg u)
     linarith
   have hψ_ge_neg : ∀ t : ℝ, t ≤ 0 → t ≤ ψ t := by
@@ -104,7 +108,7 @@ private theorem exists_smooth_clamp_aux (a b : ℝ) (ha : a < 0) (hb : 0 < b) :
     rw [hψ]
     simp only
     rw [intervalIntegral.integral_symm]
-    have h2 : (∫ u in t..(0 : ℝ), χ u) ≤ -t := by rw [← h1]; exact hmono
+    have : (∫ u in t..(0 : ℝ), χ u) ≤ -t := by rw [← h1]; exact hmono
     linarith
   have hψ_ub : ∀ t : ℝ, ψ t ≤ b + 1 := by
     intro t
@@ -422,7 +426,5 @@ theorem exists_smooth_bounded_eventuallyEq_id {ε : ℝ} (hε : 0 < ε) :
 end DifferentialGeometry
 
 namespace DifferentialGeometry.Analysis
-
-alias exists_smooth_bounded_eventuallyEq_id := DifferentialGeometry.exists_smooth_bounded_eventuallyEq_id
 
 end DifferentialGeometry.Analysis

@@ -3,8 +3,19 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAdaptation
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchNestedCell
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDouble
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolvedCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCrossing
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalModels
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryHalfSpace
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchInjection
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchNestedCell
+
+public section
 
 open Set Topology
 
@@ -99,23 +110,19 @@ theorem branchCarrier_subset_or_disjoint_doublePointSet_sdiff_interior [T2Space 
         ((hsubcc x).trans hpreD) hPD (hcomponent x e₁ he₁) hx')
 
 open Classical in
-theorem exists_descendingSurgery_of_adaptedCleanCap [T2Space M]
+theorem exists_descendingSurgery_of_adaptedCap [T2Space M]
     (hD : NormalSingularCellData D BdM B)
-    {c : hD.singularSet.Branch} (hc : ¬hD.singularSet.IsBoundaryBranch c)
+    {c : hD.singularSet.Branch}
     {J T Q E E' : Set (EuclideanSpace ℝ (Fin 2))}
-    {k : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)}
-    (hJ : IsPLSphere 1 J) (hT : IsPLSphere 1 T) (hJT : Disjoint J T)
     (hpre : hD.branchPreimage c = J ∪ T)
-    (hQ : IsPLBall 2 Q) (hQsub : Q ⊆ interior D.domain) (hfrontQ : frontier Q = J)
-    (hclean : doublePointPreimage (⇑D) D.domain ∩ Q = J) (hinj : InjOn (⇑D) Q)
+    (hQ : IsPLBall 2 Q) (hfrontQ : frontier Q = J)
+    (hinj : InjOn (⇑D) Q)
     (hE : IsPLBall 2 E) (hfrontE : frontier E = T)
-    (hk : IsPLHomeomorphOn k E Q) (hkT : k '' T = J) (hkcompat : EqOn (⇑D) (⇑D ∘ k) T)
-    (hdisjoint : Disjoint Q E)
     {C : Set M} (hside : IsPLBoundarySide D C BdM)
     (hbuffer : ∀ z ∈ Set.range D.boundary, B ∈ 𝓝[BdM] z)
     (Δ : SingularTwoCell M)
     (hE' : IsPLBall 2 E') (hEE' : E ⊆ interior E') (hE'int : E' ⊆ interior D.domain)
-    (hQE' : Disjoint Q E') (hE'clean : (E' \ E) ∩ doublePointPreimage (⇑D) D.domain = ∅)
+    (hE'clean : (E' \ E) ∩ doublePointPreimage (⇑D) D.domain = ∅)
     (hΔdom : Δ.domain = E') (hΔinj : InjOn (⇑Δ) E')
     (hΔside : ⇑Δ '' E' ⊆ interior (C \ BdM)) (hΔbd : EqOn (⇑Δ) (⇑D) (frontier E'))
     (hΔmeet : ⇑Δ '' E' ∩ ⇑D '' D.domain = ⇑D '' frontier E')
@@ -124,17 +131,6 @@ theorem exists_descendingSurgery_of_adaptedCleanCap [T2Space M]
     ∃ Sg : hD.DescendingSurgery, MapsTo (⇑Sg.cell) Sg.cell.domain C ∧
       (∀ z ∈ Set.range Sg.cell.boundary, B ∈ 𝓝[BdM] z) ∧
         ∃ e' : Θ ≃ₜ frontier Sg.cell.domain, ∀ θ, ρ (⇑Sg.cell (e' θ)) = γ θ := by
-  let _ := hc
-  let _ := hJ
-  let _ := hT
-  let _ := hJT
-  let _ := hQsub
-  let _ := hclean
-  let _ := hk
-  let _ := hkT
-  let _ := hkcompat
-  let _ := hdisjoint
-  let _ := hQE'
   have hDclosed : IsClosed D.domain := D.isPLBall_domain.isPolyhedron.isCompact.isClosed
   have hQclosed : IsClosed Q := hQ.isPolyhedron.isCompact.isClosed
   have hEclosed : IsClosed E := hE.isPolyhedron.isCompact.isClosed
@@ -157,7 +153,7 @@ theorem exists_descendingSurgery_of_adaptedCleanCap [T2Space M]
     rw [hE'clean] at hmem
     exact hmem
   have hOpoly : IsPolyhedron (D.domain \ interior E') :=
-    D.isPLBall_domain.isPolyhedron.sdiff_interior_of_isPLBall hE'
+    D.isPLBall_domain.isPolyhedron.sdiff_interior_of_isPLBall_of_finrank (n := 1) (by simp) hE'
   have hOclosed : IsClosed (D.domain \ interior E') := hDclosed.sdiff isOpen_interior
   have hseam : E' ∩ (D.domain \ interior E') = frontier E' := by
     refine Subset.antisymm (fun x hx => hfrontE' x hx.1 hx.2.2) fun x hx => ?_

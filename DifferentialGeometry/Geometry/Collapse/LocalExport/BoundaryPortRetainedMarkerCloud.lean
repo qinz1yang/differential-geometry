@@ -1,29 +1,12 @@
-import DifferentialGeometry.Geometry.Fibration.ActualRetainedMarkerCloud
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyEdgeApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitativeApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupportPacket
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeSupportLink
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
+module
 
-/-!
-# Boundary port (lane B-PORT-A): ActualRetainedMarkerCloud (circle-stage closure)
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
+public import DifferentialGeometry.Geometry.Collapse.Fibration.RetainedMarkerCloud
+public import DifferentialGeometry.Geometry.Metric.BlockMap
+public import DifferentialGeometry.Topology.Support.Invariant
 
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualRetainedMarkerCloud.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -31,18 +14,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-
-attribute [local instance] nezero_finrank_euclideanThree_LC87
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Marker
 
@@ -59,68 +38,60 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The retained constant-radius markers of `𝓔⁰` used by FC26/CFS07: circle, slim and edge
-centres (the zero blocks, of radius `≥ Tρ`, are not among them). -/
-abbrev CGPMarkerIndex_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+abbrev MarkerIndex (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
     Type :=
   L.circle.finite_centres.toFinset ⊕ L.slim.finite_centres.toFinset ⊕
     L.edgeB.finite_centres.toFinset
 
-/-- The tag of a retained marker in `𝓔⁰`. -/
-def cgpMarkerTag_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
+def markerTag (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) :
-    CGPMarkerIndex_BAUGP L → CGPTag_BAUGP L Z
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) :
+    MarkerIndex L → BlockTag L Z
   | .inl j => .inl j
   | .inr (.inl j) => .inr (.inl j)
   | .inr (.inr j) => .inr (.inr (.inl j))
 
-/-- The centre of a retained marker. -/
-def cgpMarkerCentre_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def markerCentre (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
-    CGPMarkerIndex_BAUGP L → X
+    MarkerIndex L → X
   | .inl j => j.1
   | .inr (.inl j) => j.1
   | .inr (.inr j) => j.1
 
-/-- The normalized smooth-domain radius of a retained marker (`200`, `10⁶Δ`, `100Δ`). -/
-def cgpMarkerDomain_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def markerDomain (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
-    CGPMarkerIndex_BAUGP L → ℝ
+    MarkerIndex L → ℝ
   | .inl _ => 200
   | .inr (.inl _) => 1000000 * Δ
   | .inr (.inr _) => 100 * Δ
 
-/-- The actual cutoff of a retained marker. -/
-def cgpMarkerCutoff_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def markerCutoff (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
-    CGPMarkerIndex_BAUGP L → X → ℝ
+    MarkerIndex L → X → ℝ
   | .inl j => L.circle.cutoff j
-  | .inr (.inl j) => L.slim.cutoff_BCNT j
-  | .inr (.inr j) => L.edgeB.cutoff_BAUGA j
+  | .inr (.inl j) => L.slim.cutoff j
+  | .inr (.inr j) => L.edgeB.cutoff j
 
-/-- The retained marker `y ↦ (y_i).snd` of the block space of `𝓔⁰`. -/
-def cgpMarker_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ
+def markerValue (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ
     γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : CGPMarkerIndex_BAUGP L)
-    (y : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) : ℝ :=
-  (y (cgpMarkerTag_BAUGP L Z i)).snd
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : MarkerIndex L)
+    (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) : ℝ :=
+  (y (markerTag L Z i)).snd
 
-theorem lipschitzWith_cgpMarker_BAUGP
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem lipschitzWith_markerValue
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : CGPMarkerIndex_BAUGP L)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : MarkerIndex L)
         :
-    LipschitzWith 1 (cgpMarker_BAUGP L Z i) :=
-  lipschitzWith_blockSnd_KA2 (cgpMarkerTag_BAUGP L Z i)
+    LipschitzWith 1 (markerValue L Z i) :=
+  DifferentialGeometry.Geometry.Metric.lipschitzWith_blockSpace_snd (markerTag L Z i)
 
-/-- Every actual retained cutoff vanishes off its smooth domain `B(c_i, D_i ρ(c_i))`. -/
-theorem cgpMarkerCutoff_ne_zero_BAUGP
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem mem_marker_ball_of_markerCutoff_ne_zero
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ)
-    (i : CGPMarkerIndex_BAUGP L) (p : X) (hp : cgpMarkerCutoff_BAUGP L i p ≠ 0) :
-    p ∈ ball (cgpMarkerCentre_BAUGP L i) (cgpMarkerDomain_BAUGP L i * ρ (cgpMarkerCentre_BAUGP L
+    (i : MarkerIndex L) (p : X) (hp : markerCutoff L i p ≠ 0) :
+    p ∈ ball (markerCentre L i) (markerDomain L i * ρ (markerCentre L
         i)) := by
   rcases i with j | j | j
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
@@ -129,29 +100,26 @@ theorem cgpMarkerCutoff_ne_zero_BAUGP
     change dist p j.1 < 200 * ρ j.1
     linarith
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
-    obtain ⟨h1, h2, h3, -⟩ := fc18_slim_row_BAUGP L hΔ hj
+    obtain ⟨h1, h2, h3, -⟩ := slim_support L hΔ hj
     have h := h3 (h2 (h1 (subset_tsupport _ hp)))
     change p ∈ ball j.1 (1000000 * Δ * ρ j.1)
     convert h using 2
     norm_num
-  · obtain ⟨-, hball, -, -⟩ := L.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ hp
+  · obtain ⟨-, hball, -, -⟩ := L.edgeB.mem_of_cutoff_ne_zero hΔ hp
     rw [inv_mul_lt_iff₀ (hρ j.1)] at hball
     change dist p j.1 < 100 * Δ * ρ j.1
     linarith
 
-/-- **The retained markers of `𝓔⁰`**: `marker_i(𝓔⁰ p) = ρ(c_i) ζ_i(p)`, `ζ_i` the zero extension of
-the actual cutoff's restriction to the smooth domain. -/
-theorem cgpMarker_globalMap_BAUGP
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem markerValue_globalBlockMap
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ)
-    (i : CGPMarkerIndex_BAUGP L) (p : X) :
-    cgpMarker_BAUGP L Z i (cgpGlobalMap_BAUGP L Z p) = ρ (cgpMarkerCentre_BAUGP L i) *
-      (Subtype.val : ball (cgpMarkerCentre_BAUGP L i)
-        (cgpMarkerDomain_BAUGP L i * ρ (cgpMarkerCentre_BAUGP L i)) → X).extend
-        (fun z => cgpMarkerCutoff_BAUGP L i z.1) 0 p := by
-  rw [extend_val_restrict_eq_KA2 (cgpMarkerCutoff_ne_zero_BAUGP L hΔ i) p]
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΔ : 0 < Δ)
+    (i : MarkerIndex L) (p : X) :
+    markerValue L Z i (globalBlockMap L Z p) = ρ (markerCentre L i) *
+      (Subtype.val : ball (markerCentre L i)
+        (markerDomain L i * ρ (markerCentre L i)) → X).extend
+        (fun z => markerCutoff L i z.1) 0 p := by
+  rw [DifferentialGeometry.Topology.extend_val_restrict_eq (mem_marker_ball_of_markerCutoff_ne_zero L hΔ i) p]
   rcases i with j | j | j <;> rfl
-
 
 end DifferentialGeometry.Geometry.Collapse

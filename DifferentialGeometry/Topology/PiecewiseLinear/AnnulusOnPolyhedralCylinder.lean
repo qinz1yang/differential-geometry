@@ -3,15 +3,19 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Frame
-import DifferentialGeometry.Topology.Simplex.NormedBall
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+public import DifferentialGeometry.Topology.Simplex.NormedBall
+
+public section
 
 open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem IsAnnulusOn.symm {X : Type*} [TopologicalSpace X] {A A₀ A₁ : Set X}
+protected theorem IsAnnulusOn.symm {X : Type*} [TopologicalSpace X] {A A₀ A₁ : Set X}
     (h : IsAnnulusOn A A₀ A₁) : IsAnnulusOn A A₁ A₀ := by
   obtain ⟨φ, h₀, h₁⟩ := h
   let e := (Homeomorph.refl (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1)).prodCongr

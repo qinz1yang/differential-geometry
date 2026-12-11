@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import Mathlib.Topology.MetricSpace.Sequences
-import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormMollification
+module
 
-/-!
-# First variation of the distance to a closed set for a metric of finite order (CM3.c)
--/
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
+public import Mathlib.Topology.MetricSpace.Sequences
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+
+public section
 
 set_option autoImplicit false
 
@@ -12,7 +12,7 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Analysis.Calculus
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing DifferentialGeometry.Analysis.Calculus
 
 namespace Bundle.ContMDiffRiemannianMetric
 
@@ -21,11 +21,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-/-- A curve with velocity `X` at `0`, read in the chart at `γ 0`. -/
 theorem hasDerivAt_extChartAt_comp_of_hasMFDerivAt {γ : ℝ → M} {X : E}
     (hγ : HasMFDerivAt 𝓘(ℝ, ℝ) I γ 0 ((1 : ℝ →L[ℝ] ℝ).smulRight X)) :
     HasDerivAt (fun t => extChartAt I (γ 0) (γ t)) X 0 := by
@@ -42,8 +41,6 @@ theorem hasDerivAt_extChartAt_comp_of_hasMFDerivAt {γ : ℝ → M} {X : E}
   rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-/-- The chord estimate: `N_x(w + δ X) ≤ 1 + η/2 + δ b + δ² g_x(X, X)/2` when `g_x(w, w) ≤ 1 + η`
-and `g_x(w, X) ≤ b`. -/
 theorem finiteMetricSeminormAt_add_smul_le {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x : M) {w X : E}
     {δ η b : ℝ} (hw : g.inner x w w ≤ 1 + η) (hwX : g.inner x w X ≤ b) (hδ : 0 ≤ δ) :
@@ -55,9 +52,9 @@ theorem finiteMetricSeminormAt_add_smul_le {n : ℕ∞ω}
     simp only [map_add, map_smul, add_apply, smul_apply,
       smul_eq_mul, hs]
     ring
-  have hXX : 0 ≤ g.inner x X X := finite_inner_self_nonneg g x X
+  have hXX : 0 ≤ g.inner x X X := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x X
   have hpos : 0 ≤ finiteMetricFormAt g x (w + δ • X) (w + δ • X) :=
-    finite_inner_self_nonneg g x _
+    DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x _
   change Real.sqrt (finiteMetricFormAt g x (w + δ • X) (w + δ • X)) ≤ _
   have hw' : finiteMetricFormAt g x w w ≤ 1 + η := hw
   have hwX' : finiteMetricFormAt g x w X ≤ b := hwX
@@ -71,7 +68,6 @@ theorem finiteMetricSeminormAt_add_smul_le {n : ℕ∞ω}
   · nlinarith
   · nlinarith [sq_nonneg (η / 2 + δ * b + δ ^ 2 * g.inner x X X / 2)]
 
-/-- The arithmetic of the chord estimate (upper half of the first variation). -/
 theorem firstVariation_upper_arith {κ s t δ a NX CN e₁ e₂ Nv c m : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hδ : 0 < δ) (hsδ : s * δ = t) (hNv : s * Nv ≤ s - t * a + t * (δ * NX) / 2)
     (hκ1 : 1 < κ) (hκ2 : κ ≤ 2) (hκa : (κ - 1) * (1 + |a| * δ) ≤ m * δ / 4)
@@ -115,7 +111,6 @@ theorem firstVariation_upper_arith {κ s t δ a NX CN e₁ e₂ Nv c m : ℝ} (h
   have hc : t * c = t * m - t * a := by rw [hm]; ring
   linarith
 
-/-- The arithmetic of the chord estimate (lower half of the first variation). -/
 theorem firstVariation_lower_arith {κ s t δ a η NX CN e₁ e₂ Nv m : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hδ : 0 < δ) (hsδ : s * δ = t)
     (hNv : s * Nv ≤ s * (1 + η / 2) + t * (a + η) + t * (δ * NX) / 2)
@@ -169,7 +164,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifol
 variable {r : ℕ∞}
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- **CM3.c, upper half** (first variation, Dini form), at a named base point `x = γ 0`. -/
 theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -186,13 +180,12 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
   set m := c + a with hm
   have hmpos : 0 < m := by rw [hm]; linarith
   set NX := g.inner x X X with hNX
-  have hNX0 : 0 ≤ NX := finite_inner_self_nonneg g x X
+  have hNX0 : 0 ≤ NX := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x X
   set φ := extChartAt I x with hφ
   set N := finiteMetricSeminormAt g x with hN
   set CN := Real.sqrt ‖finiteMetricFormAt g x‖ with hCN
   have hCN0 : 0 ≤ CN := Real.sqrt_nonneg _
   have hNle : ∀ w : E, N w ≤ CN * ‖w‖ := finiteMetricSeminormAt_le_mul_norm g x
-  -- parameters
   set δ : ℝ := m / (4 * (NX + 1)) with hδ
   have hδpos : 0 < δ := by positivity
   have hδNX : δ * NX ≤ m / 4 := by
@@ -222,7 +215,6 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
     rw [h2]
     have h3 : CN / (CN + 1) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
     nlinarith
-  -- the chart kernels
   obtain ⟨ρ, hρ, hρt, hK1⟩ := exists_ball_dist_chart_symm_le_finite g hnorm x hκ1
   obtain ⟨W, hW, δ₂, hδ₂, hexp⟩ :=
     exists_nhds_chart_geodesicFlow_expansion g hr1 (⟨x, u⟩ : TangentBundle I M) hε₂pos
@@ -233,7 +225,6 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
     hux.trans huE.symm
   have hγd := hasDerivAt_extChartAt_comp_of_hasMFDerivAt hγ
   rw [hγ0] at hγd
-  -- eventual facts for `t`
   have hlo := (hasDerivAt_iff_isLittleO.mp hγd).def hε₁pos
   have hsrc : ∀ᶠ t in 𝓝 (0 : ℝ), γ t ∈ (chartAt H x).source :=
     hγ.continuousAt.preimage_mem_nhds
@@ -258,14 +249,12 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
     htlt.trans_le (min_le_right _ _)
   obtain ⟨hdom, -, hexps⟩ := hexp _ (mem_of_mem_nhds hW) s ⟨hspos.le, hsδ₂⟩
   rw [hux'] at hexps
-  -- the geodesic point
   set cs := g.expMap (⟨x, s • u⟩ : TangentBundle I M) with hcs
   have hcs' : cs = (g.geodesicFlow (⟨x, u⟩ : TangentBundle I M) s).proj :=
     g.expMap_smul_eq_proj_geodesicFlow hr1 x u s hdom
   have hcsrc : cs ∈ (chartAt H x).source := by
     rw [hcs']
     exact (hexp _ (mem_of_mem_nhds hW) s ⟨hspos.le, hsδ₂⟩).2.1
-  -- positions in the chart
   have hγt : ‖φ (γ t) - φ x - t • X‖ ≤ ε₁ * t := by
     have := hlot
     rw [hγ0] at this
@@ -304,7 +293,6 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
     have h := hK1 _ hball1 _ hball2
     rwa [φ.left_inv (by rw [hφ, extChartAt_source]; exact hsrct),
       φ.left_inv (by rw [hφ, extChartAt_source]; exact hcsrc)] at h
-  -- the chord
   have hchord : N (uE + δ • (-X)) ≤ 1 + 0 / 2 + δ * (-a) + δ ^ 2 * NX / 2 := by
     have h := finiteMetricSeminormAt_add_smul_le g x (w := uE) (X := -X) (η := 0) (b := -a)
       (by rw [huE, hu.1]; norm_num) (by
@@ -329,7 +317,6 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
     have h1 := Metric.infDist_le_infDist_add_dist (x := γ t) (y := cs) (s := S)
     have h2 := (infDist_expMap_smul_le_finite g hr hnorm hu ⟨hspos.le, hsd⟩).1
     linarith
-  -- arithmetic
   have hA : s * N (uE + δ • (-X)) ≤ s - t * a + t * (δ * NX) / 2 := by
     have := mul_le_mul_of_nonneg_left hchord hspos.le
     have e1 : s * (1 + 0 / 2 + δ * -a + δ ^ 2 * NX / 2) =
@@ -342,10 +329,6 @@ theorem eventually_infDist_sub_le_finite_of_eq [CompleteSpace M]
   have h5 := mul_le_mul_of_nonneg_left hNdiff hκ0
   linarith
 
-
-/-- **CM3.c, lower half** (first variation, Dini form), at a named base point `x = γ 0`: if
-`c < -g(u, X)` for EVERY minimizing direction `u` at `x`, then eventually
-`t c ≤ d_S(γ t) - d_S(x)` for `t → 0⁺`. -/
 theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -422,25 +405,24 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
   have huInf : uInf ∈ finiteMinimizingDirectionsTo g S x :=
     mem_finiteMinimizingDirectionsTo_of_tendsto g hr hnorm hS
       (p := fun n => (⟨y n, u (ψ n)⟩ : TangentBundle I M)) (fun n => hu (ψ n)) hplim
-  -- parameters
   set a := g.inner x uInf X with ha
   set m := -a - c with hm
-  have hmpos : 0 < m := by have := hc uInf huInf; rw [hm]; linarith
+  have hmpos : 0 < m := sub_pos.mpr (hc uInf huInf)
   set NX := g.inner x X X with hNX
-  have hNX0 : 0 ≤ NX := finite_inner_self_nonneg g x X
+  have hNX0 : 0 ≤ NX := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x X
   set δ : ℝ := m / (4 * (NX + 1)) with hδ
   have hδpos : 0 < δ := by positivity
   have hδNX : δ * NX ≤ m / 4 := by
     rw [hδ, div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
-    nlinarith
+    nlinarith only [hmpos]
   set κ : ℝ := 1 + min 1 (m * δ / (4 * (1 + |a| * δ))) with hκ
   have hκ1 : 1 < κ := by
     rw [hκ]; have : 0 < min 1 (m * δ / (4 * (1 + |a| * δ))) := lt_min one_pos (by positivity)
-    linarith
-  have hκ2 : κ ≤ 2 := by rw [hκ]; linarith [min_le_left 1 (m * δ / (4 * (1 + |a| * δ)))]
+    linarith only [this]
+  have hκ2 : κ ≤ 2 := by rw [hκ]; linarith only [min_le_left 1 (m * δ / (4 * (1 + |a| * δ)))]
   have hκa : (κ - 1) * (1 + |a| * δ) ≤ m * δ / 4 := by
     have h1 : κ - 1 ≤ m * δ / (4 * (1 + |a| * δ)) := by
-      rw [hκ]; linarith [min_le_right 1 (m * δ / (4 * (1 + |a| * δ)))]
+      rw [hκ]; linarith only [min_le_right 1 (m * δ / (4 * (1 + |a| * δ)))]
     have h2 : 0 < 1 + |a| * δ := by positivity
     calc (κ - 1) * (1 + |a| * δ) ≤ m * δ / (4 * (1 + |a| * δ)) * (1 + |a| * δ) :=
           mul_le_mul_of_nonneg_right h1 h2.le
@@ -458,8 +440,8 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
     have h2 : CN * (m / (16 * (CN + 1)) + m / (16 * (CN + 1))) = m / 8 * (CN / (CN + 1)) := by
       field_simp; ring
     rw [h2]
-    have h3 : CN / (CN + 1) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
-    nlinarith
+    have h3 : CN / (CN + 1) ≤ 1 := by rw [div_le_one (by positivity)]; linarith only
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left h3 (by positivity : 0 ≤ m / 8)
   obtain ⟨ρ, hρ, hρt, hK1⟩ := exists_ball_dist_chart_symm_le_finite g hnorm x hκ1
   obtain ⟨W, hW, δ₂, hδ₂, hexp⟩ :=
     exists_nhds_chart_geodesicFlow_expansion g hr1 (⟨x, uInf⟩ : TangentBundle I M) hε₂pos
@@ -467,7 +449,6 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
   have hLpos : 0 < L := by positivity
   set t₀ : ℝ := min (δ * min δ₂ (min (d / 2) (ρ / (2 * L)))) (ρ / (2 * L)) with ht₀
   have ht₀pos : 0 < t₀ := by positivity
-  -- eventual facts along the subsequence
   have hlo := (hasDerivAt_iff_isLittleO.mp hγd).def hε₁pos
   have hdlim : Tendsto (fun n => Metric.infDist (y n) S) atTop (𝓝 d) :=
     ((Metric.continuous_infDist_pt S).tendsto x).comp hylim
@@ -484,26 +465,26 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
       g.inner x (ũ (ψ n)) (ũ (ψ n)) < 1 + η ∧ g.inner x (ũ (ψ n)) X < a + η ∧
       ‖ũ (ψ n)‖ < ‖uInf‖ + 1 := by
     refine (ht'ψ.eventually hlo).and ((ht'ψ.eventually (Iio_mem_nhds ht₀pos)).and
-      ((hdlim.eventually (Ioi_mem_nhds (show d / 2 < d by linarith))).and
+      ((hdlim.eventually (Ioi_mem_nhds (show d / 2 < d by linarith only [hdpos]))).and
       ((hplim.eventually hW).and
-      ((hin1.eventually (Iio_mem_nhds (show g.inner x uInf uInf < 1 + η by rw [hu1]; linarith))).and
-      ((hin2.eventually (Iio_mem_nhds (show a < a + η by linarith))).and
-      (hnm.eventually (Iio_mem_nhds (show ‖uInf‖ < ‖uInf‖ + 1 by linarith))))))))
+      ((hin1.eventually (Iio_mem_nhds (show g.inner x uInf uInf < 1 + η by rw [hu1]; linarith only [hηpos]))).and
+      ((hin2.eventually (Iio_mem_nhds (show a < a + η by linarith only [hηpos]))).and
+      (hnm.eventually (Iio_mem_nhds (show ‖uInf‖ < ‖uInf‖ + 1 by linarith only))))))))
   obtain ⟨n, hlon, htn, hdn, hWn, hg1, hg2, hun⟩ := hev.exists
   rw [hγ0] at hlon
   simp only [sub_zero] at hlon
-  -- the point and the chord
   set τ := t' (ψ n) with hτ
   have hτpos : 0 < τ := (ht'good (ψ n)).1
   set s := τ / δ with hs
   have hspos : 0 < s := by positivity
   have hsδ : s * δ = τ := by rw [hs]; field_simp
   have hsle : s < min δ₂ (min (d / 2) (ρ / (2 * L))) := by
-    rw [hs, div_lt_iff₀ hδpos]; linarith [min_le_left (δ * min δ₂ (min (d / 2) (ρ / (2 * L))))
-      (ρ / (2 * L))]
+    rw [hs, div_lt_iff₀ hδpos]
+    calc τ < δ * min δ₂ (min (d / 2) (ρ / (2 * L))) := htn.trans_le (min_le_left _ _)
+      _ = min δ₂ (min (d / 2) (ρ / (2 * L))) * δ := mul_comm _ _
   have hsδ₂ : s ≤ δ₂ := (hsle.trans_le (min_le_left _ _)).le
-  have hsd : s ≤ Metric.infDist (y n) S := by
-    have := hsle.trans_le ((min_le_right _ _).trans (min_le_left _ _)); linarith
+  have hsd : s ≤ Metric.infDist (y n) S :=
+    (hsle.trans_le ((min_le_right _ _).trans (min_le_left _ _))).le.trans hdn.le
   have hsρ : s < ρ / (2 * L) := hsle.trans_le ((min_le_right _ _).trans (min_le_right _ _))
   have hτρ : τ < ρ / (2 * L) := htn.trans_le (min_le_right _ _)
   obtain ⟨hdom, hcsrc0, hexps⟩ := hexp _ hWn s ⟨hspos.le, hsδ₂⟩
@@ -536,16 +517,16 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
           s * (‖X‖ + ε₁ + 1) + τ * (‖uInf‖ + 1 + ε₂ + 1) := by rw [hL]; ring
       have p1 : 0 ≤ s * (‖X‖ + ε₁ + 1) := by positivity
       have p2 : 0 ≤ τ * (‖uInf‖ + 1 + ε₂ + 1) := by positivity
-      linarith
+      linarith only [e, p1, p2]
     have h5 : s * L < ρ / 2 := by
       have := mul_lt_mul_of_pos_right hsρ hLpos
       have e : ρ / (2 * L) * L = ρ / 2 := by field_simp
-      linarith
+      rwa [e] at this
     have h6 : τ * L < ρ / 2 := by
       have := mul_lt_mul_of_pos_right hτρ hLpos
       have e : ρ / (2 * L) * L = ρ / 2 := by field_simp
-      linarith
-    linarith
+      rwa [e] at this
+    linarith only [h3, h4, h5, h6]
   have hdist : dist x cs ≤ κ * N (φ x - φ cs) := by
     have h := hK1 _ hball0 _ hball2
     rwa [φ.left_inv (by rw [hφ, extChartAt_source]; exact mem_chart_source H x),
@@ -570,7 +551,7 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
     exact this
   have key := firstVariation_lower_arith hspos hτpos hδpos hsδ hA hκ1 hκ2 hκa hδNX hNX0
     hηpos.le hηδ hCNε hmpos (e₁ := ε₁) (e₂ := ε₂)
-  have hκ0 : 0 ≤ κ := by linarith
+  have hκ0 : 0 ≤ κ := zero_le_one.trans hκ1.le
   have h5 := mul_le_mul_of_nonneg_left hNdiff hκ0
   have hcsS := (infDist_expMap_smul_le_finite g hr hnorm (hu (ψ n)) ⟨hspos.le, hsd⟩).1
   have htri := Metric.infDist_le_infDist_add_dist (x := x) (y := cs) (s := S)
@@ -581,12 +562,10 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
   have hcm : τ * c = -(τ * (a + m)) := by rw [hm]; ring
   change τ * c ≤ Metric.infDist (y n) S - d
   rw [hcm]
-  linarith
+  linarith only [key, h5, hdist, hcsS, htri]
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- **CM3.c, upper half** (first variation, Dini form). For every minimizing direction `u` at
-`γ 0 ∉ S` and every `c > -g(u, X)`, eventually `d_S(γ t) - d_S(γ 0) ≤ t c` for `t → 0⁺`. -/
-theorem eventually_infDist_sub_le_finite [CompleteSpace M]
+private theorem eventually_infDist_sub_le_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -597,7 +576,6 @@ theorem eventually_infDist_sub_le_finite [CompleteSpace M]
     ∀ᶠ t in 𝓝[>] (0 : ℝ), Metric.infDist (γ t) S - Metric.infDist (γ 0) S ≤ t * c :=
   eventually_infDist_sub_le_finite_of_eq g hr hnorm hS hSne rfl hγ hx hu hc
 
-/-- **CM3.c** at a named base point `x = γ 0`. -/
 theorem hasDerivWithinAt_infDist_finite_of_eq [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -633,9 +611,7 @@ theorem hasDerivWithinAt_infDist_finite_of_eq [CompleteSpace M]
     rw [slope_def_field, sub_zero, hF0, div_lt_iff₀ htp]
     nlinarith
 
-/-- **CM3.c** (frozen form): the right derivative of `t ↦ d_S(γ t)` at `0` is
-`-max_{u ∈ V_{γ 0}(S)} g(u, X)`. -/
-theorem hasDerivWithinAt_infDist_finite [CompleteSpace M]
+private theorem hasDerivWithinAt_infDist_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -648,7 +624,6 @@ theorem hasDerivWithinAt_infDist_finite [CompleteSpace M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] in
-/-- A curve run backwards: velocity `-X`. -/
 theorem hasMFDerivAt_comp_neg {γ : ℝ → M} {X : E}
     (hγ : HasMFDerivAt 𝓘(ℝ, ℝ) I γ 0 ((1 : ℝ →L[ℝ] ℝ).smulRight X)) :
     HasMFDerivAt 𝓘(ℝ, ℝ) I (fun t => γ (-t)) 0 ((1 : ℝ →L[ℝ] ℝ).smulRight (-X)) := by
@@ -662,8 +637,7 @@ theorem hasMFDerivAt_comp_neg {γ : ℝ → M} {X : E}
     ext; simp
   exact h.congr_mfderiv e
 
-/-- **CM3.c, left derivative**: the left derivative of `t ↦ d_S(γ t)` at `0` is
-`-min_{u ∈ V_{γ 0}(S)} g(u, X)`. -/
+open scoped Pointwise in
 theorem hasDerivWithinAt_Iic_infDist_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -702,8 +676,6 @@ theorem hasDerivWithinAt_Iic_infDist_finite [CompleteSpace M]
   · simp
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- **CM3.c, integrated upper bound**: if along `γ` (with velocity `X t`) some minimizing direction
-satisfies `-g(u, X t) ≤ B` at every time of `[a, b)`, then `d_S(γ b) - d_S(γ a) ≤ B (b - a)`. -/
 theorem infDist_sub_le_of_forall_exists_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -739,8 +711,6 @@ theorem infDist_sub_le_of_forall_exists_finite [CompleteSpace M]
   change Metric.infDist (γ s) S - Metric.infDist (γ t) S ≤ c * (s - t)
   linarith
 
-/-- **CM3.c, integrated lower bound**: if `B ≤ -g(u, X t)` for EVERY minimizing direction at every
-time of `[a, b)`, then `B (b - a) ≤ d_S(γ b) - d_S(γ a)`. -/
 theorem le_infDist_sub_of_forall_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -777,3 +747,136 @@ theorem le_infDist_sub_of_forall_finite [CompleteSpace M]
   linarith
 
 end Bundle.ContMDiffRiemannianMetric
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Filter Manifold Set Metric
+open scoped Topology ContDiff Manifold NNReal ENNReal
+
+namespace DifferentialGeometry.Geometry.Comparison
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)]
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+open Bundle.ContMDiffRiemannianMetric
+open DifferentialGeometry.Analysis.Calculus
+
+theorem abs_mvfderiv_add_inner_le_of_lipschitz_infDist
+    [I.Boundaryless] [IsRiemannianManifold I M] [CompleteSpace M]
+    {r : ℕ∞} (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    {Y : Set M} (hY : IsClosed Y) {F : M → ℝ} {x : M} (hx : x ∉ Y)
+    (hF : MDifferentiableAt I 𝓘(ℝ, ℝ) F x) {L : ℝ} (hL : 0 ≤ L)
+    (hlip : ∀ y, |(F y - Metric.infDist y Y) - (F x - Metric.infDist x Y)| ≤ L * dist y x)
+    {v : TangentSpace I x} (hv : v ∈ finiteMinimizingDirectionsTo g Y x)
+    (w : TangentSpace I x) :
+    |mvfderiv I F x w + g.inner x v w| ≤ L * Real.sqrt (g.inner x w w) := by
+  have hYne : Y.Nonempty := ⟨_, hv.2⟩
+  have hdpos : 0 < Metric.infDist x Y := (hY.notMem_iff_infDist_pos hYne).1 hx
+  have hdom : g.geodesicFlowDomain = univ := geodesicFlowDomain_eq_univ g hr hnorm
+  have hone : ∀ w : TangentSpace I x,
+      mvfderiv I F x w + g.inner x v w ≤ L * Real.sqrt (g.inner x w w) := by
+    intro w
+    set wE : E := w with hwE
+    set γ : ℝ → M := fun t => g.expMap (⟨x, t • wE⟩ : TangentBundle I M) with hγdef
+    have hγ0 : γ 0 = x := by
+      simp only [hγdef, zero_smul]
+      exact g.expMap_zero (one_le_two.trans hr) x
+    have hlin : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => t • wE) 0
+        ((1 : ℝ →L[ℝ] ℝ).smulRight wE) := by
+      have h := ((hasDerivAt_id (0 : ℝ)).smul_const wE).hasFDerivAt
+      simp only [one_smul] at h
+      exact h.hasMFDerivAt
+    have hexp : HasMFDerivAt 𝓘(ℝ, E) I (fun v : E => g.expMap (⟨x, v⟩ : TangentBundle I M))
+        ((0 : ℝ) • wE) (ContinuousLinearMap.id ℝ E) := by
+      rw [zero_smul]
+      exact g.hasMFDerivAt_expMap_zero (one_le_two.trans hr) x
+    have hγ : HasMFDerivAt 𝓘(ℝ, ℝ) I γ 0 ((1 : ℝ →L[ℝ] ℝ).smulRight wE) := by
+      have h := hexp.comp 0 hlin
+      erw [ContinuousLinearMap.id_comp] at h
+      exact h
+    have hderiv : HasDerivAt (fun t => F (γ t)) (mvfderiv I F x w) 0 := by
+      have hFx : MDifferentiableAt I 𝓘(ℝ, ℝ) F (γ 0) := by rwa [hγ0]
+      have hone : realTangentOne (0 : ℝ) = 1 := by
+        apply (NormedSpace.fromTangentSpace (𝕜 := ℝ) (0 : ℝ)).injective
+        rw [fromTangentSpace_realTangentOne]
+        rfl
+      have hvel : (mfderiv 𝓘(ℝ, ℝ) I γ 0 (realTangentOne 0) : E) = (w : E) := by
+        rw [hγ.mfderiv, hone]
+        change (1 : ℝ) • wE = (w : E)
+        rw [one_smul, hwE]
+      have h := hasDerivAt_comp_mfderiv_along I F γ 0 (by rwa [hγ0]) hγ.mdifferentiableAt
+      change HasDerivAt (fun t => F (γ t)) (mvfderiv I F (γ 0)
+        (mfderiv 𝓘(ℝ, ℝ) I γ 0 (realTangentOne 0))) 0 at h
+      rw [hvel, hγ0] at h
+      exact h
+    have hdist : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+        dist (γ t) x ≤ t * Real.sqrt (g.inner x w w) := by
+      filter_upwards [self_mem_nhdsWithin] with t ht
+      have hd := dist_expMap_le g (one_le_two.trans hr) hnorm x (t • w)
+        (fun s hs => by rw [hdom]; exact mem_univ _)
+      have hsm : g.inner x (t • w) (t • w) = t ^ 2 * g.inner x w w := by
+        simp only [map_smul, smul_apply, smul_eq_mul]
+        ring
+      rw [hsm, Real.sqrt_mul (sq_nonneg t), Real.sqrt_sq_eq_abs, abs_of_nonneg ht.le]
+        at hd
+      calc dist (γ t) x = dist x (g.expMap (⟨x, t • w⟩ : TangentBundle I M)) := by
+            rw [hγdef]; exact dist_comm _ _
+        _ ≤ t * Real.sqrt (g.inner x w w) := hd
+    refine le_of_forall_pos_le_add fun ε hε => ?_
+    have hε4 : 0 < ε / 4 := by positivity
+    have hup := eventually_infDist_sub_le_finite_of_eq (g := g) (r := r) hr hnorm hY hYne
+      hγ0 hγ hx hv (c := -g.inner x v w + ε / 4) (by linarith)
+    have hlo : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+        ‖F (γ t) - F (γ 0) - t • mvfderiv I F x w‖ ≤ ε / 4 * ‖t‖ := by
+      have h := (hasDerivAt_iff_isLittleO.mp hderiv).def hε4
+      filter_upwards [nhdsWithin_le_nhds h] with t ht
+      simpa using ht
+    have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t ∧
+        Metric.infDist (γ t) Y - Metric.infDist x Y ≤ t * (-g.inner x v w + ε / 4) ∧
+        ‖F (γ t) - F (γ 0) - t • mvfderiv I F x w‖ ≤ ε / 4 * ‖t‖ ∧
+        dist (γ t) x ≤ t * Real.sqrt (g.inner x w w) := by
+      filter_upwards [hup, hlo, hdist, self_mem_nhdsWithin] with t h1 h2 h3 h4
+      exact ⟨h4, h1, h2, h3⟩
+    obtain ⟨t, htpos, hup_t, hlo_t, hdist_t⟩ := hev.exists
+    have ht0 : 0 < t := htpos
+    have hlip_t := (abs_le.mp (hlip (γ t))).2
+    have hd_t : Metric.infDist (γ t) Y - Metric.infDist x Y ≤
+        t * (-g.inner x v w + ε / 4) := hup_t
+    have hcomb : F (γ t) - F x ≤
+        t * (L * Real.sqrt (g.inner x w w) + (-g.inner x v w + ε / 4)) := by
+      have hdistL : L * dist (γ t) x ≤ L * (t * Real.sqrt (g.inner x w w)) :=
+        mul_le_mul_of_nonneg_left hdist_t hL
+      have hsplit : F (γ t) - F x =
+          ((F (γ t) - Metric.infDist (γ t) Y) - (F x - Metric.infDist x Y)) +
+            (Metric.infDist (γ t) Y - Metric.infDist x Y) := by ring
+      rw [hsplit]
+      nlinarith
+    have hlo_t' : -(ε / 4 * t) ≤ F (γ t) - F x - t * mvfderiv I F x w := by
+      have h := (abs_le.mp hlo_t).1
+      rw [Real.norm_eq_abs, abs_of_pos ht0] at h
+      simpa only [hγ0, smul_eq_mul] using h
+    have hkey : t * (mvfderiv I F x w + g.inner x v w - L * Real.sqrt (g.inner x w w)) ≤
+        t * (ε / 2) := by
+      nlinarith
+    have hkey' := le_of_mul_le_mul_left hkey ht0
+    linarith
+  have h1 := hone w
+  have h2 := hone (-w)
+  rw [map_neg, map_neg, show g.inner x (-w) (-w) = g.inner x w w from by simp] at h2
+  rw [abs_le]
+  constructor <;> linarith
+
+end DifferentialGeometry.Geometry.Comparison
+end
+end

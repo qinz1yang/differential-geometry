@@ -2,17 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.CocompactActions
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.QuasigeodesicDivergence
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.CocompactActions
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.QuasigeodesicDivergence
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
-namespace DifferentialGeometry.BoundaryHomeomorph
+@[expose] public section
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicFaithful DifferentialGeometry.HyperbolicBoundary
-open DifferentialGeometry.BoundaryTopology DifferentialGeometry.HyperbolicConvexity DifferentialGeometry.GromovBoundary
-open DifferentialGeometry.AsymptoticRays DifferentialGeometry.GeodesicProjection DifferentialGeometry.BoundaryExtension
-open DifferentialGeometry.MorseStability DifferentialGeometry.HyperbolicAction DifferentialGeometry.MorseDivergence
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal Filter
+
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
+open DifferentialGeometry.AsymptoticRays DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
+open DifferentialGeometry.MorseStability DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 
@@ -164,14 +169,6 @@ theorem boundary_eq_of_bratioB_eq_zero {ξ η : BoundaryH n} (h : bratioB ξ η 
     change tc ξ.val = tc η.val
     rw [ξ.tc_eq, η.tc_eq]
 
-theorem continuous_lorB_pair :
-    Continuous (fun p : LorVec n × LorVec n => lorB p.1 p.2) := by
-  have heq : (fun p : LorVec n × LorVec n => lorB p.1 p.2)
-      = fun p => (∑ i : Fin n, p.1 (Sum.inl i) * p.2 (Sum.inl i))
-        - p.1 (Sum.inr 0) * p.2 (Sum.inr 0) := rfl
-  rw [heq]
-  fun_prop
-
 theorem gromovProduct_cross_tendsto_atTop {x y : ℕ → HUpper n} {ξ : BoundaryH n}
     (hx : ConvergesToBoundary x ξ) (hy : ConvergesToBoundary y ξ) :
     ∀ R : ℝ, ∃ N : ℕ, ∀ m ≥ N, ∀ k ≥ N, R ≤ gromovProduct basepointH (x m) (y k) := by
@@ -183,7 +180,9 @@ theorem gromovProduct_cross_tendsto_atTop {x y : ℕ → HUpper n} {ξ : Boundar
     exact hxr.prodMap hyr
   have hL : Tendsto (fun p : ℕ × ℕ => lorB (radial (x p.1)) (radial (y p.2)))
       (atTop ×ˢ atTop) (nhds (lorB ξ.val ξ.val)) :=
-    (continuous_lorB_pair.tendsto _).comp hprod
+    Filter.Tendsto.comp
+      (f := fun p : ℕ × ℕ => (radial (x p.1), radial (y p.2)))
+      (ContinuousAction.continuous_lorB_pair.tendsto (ξ.val, ξ.val)) hprod
   rw [ξ.is_null] at hL
   have hρ0 : Tendsto (fun p : ℕ × ℕ => bratio (x p.1) (y p.2)) (atTop ×ˢ atTop) (nhds 0) := by
     have heq : (fun p : ℕ × ℕ => bratio (x p.1) (y p.2))
@@ -223,40 +222,50 @@ theorem eq_of_gromovProduct_cross_tendsto {x y : ℕ → HUpper n} {ξ η : Boun
     exact hxr.prodMap hyr
   have hconv : Tendsto (fun p : ℕ × ℕ => lorB (radial (x p.1)) (radial (y p.2)))
       (atTop ×ˢ atTop) (nhds (lorB ξ.val η.val)) :=
-    (continuous_lorB_pair.tendsto _).comp hprod
+    Filter.Tendsto.comp
+      (f := fun p : ℕ × ℕ => (radial (x p.1), radial (y p.2)))
+      (ContinuousAction.continuous_lorB_pair.tendsto (ξ.val, η.val)) hprod
   have hzero : Tendsto (fun p : ℕ × ℕ => lorB (radial (x p.1)) (radial (y p.2)))
       (atTop ×ˢ atTop) (nhds 0) := by
-    rw [Metric.tendsto_nhds]
-    intro ε hε
-    set R := Real.log (4 / ε) / 2 + 1 with hRdef
-    obtain ⟨N, hN⟩ := hcross R
-    have hbig : 4 * Real.exp (-(2 * R)) < ε := by
-      have hε0 : (0:ℝ) < 4 / ε := by positivity
-      have h1 : Real.exp (-(2 * R)) = Real.exp (-2) * (ε / 4) := by
-        have e1 : -(2 * R) = (-2) + (- Real.log (4 / ε)) := by rw [hRdef]; ring
-        rw [e1, Real.exp_add, Real.exp_neg (Real.log (4 / ε)), Real.exp_log hε0, inv_div]
-      rw [h1]
-      have h4 : Real.exp (-2 : ℝ) < 1 := by
-        rw [← Real.exp_zero]
-        exact Real.exp_strictMono (by norm_num)
-      calc 4 * (Real.exp (-2) * (ε / 4)) = Real.exp (-2) * ε := by ring
-        _ = ε * Real.exp (-2) := by ring
-        _ < ε * 1 := mul_lt_mul_of_pos_left h4 hε
-        _ = ε := mul_one ε
-    rw [Filter.prod_atTop_atTop_eq]
-    refine Filter.eventually_atTop.mpr ⟨(N, N), fun p hp => ?_⟩
-    obtain ⟨hp1, hp2⟩ := Prod.le_def.mp hp
-    have hR := hN p.1 hp1 p.2 hp2
-    have hbr := bratio_le (x p.1) (y p.2)
-    have hnn := bratio_nonneg (x p.1) (y p.2)
-    have hle : 4 * Real.exp (-(2 * gromovProduct basepointH (x p.1) (y p.2)))
-        ≤ 4 * Real.exp (-(2 * R)) :=
-      mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by linarith [hR])) (by norm_num)
-    rw [Real.dist_eq, sub_zero]
-    have heq2 : lorB (radial (x p.1)) (radial (y p.2)) = - bratio (x p.1) (y p.2) :=
-      lorB_radial_eq_neg_bratio _ _
-    rw [heq2, abs_neg, abs_of_nonneg hnn]
-    linarith [hbr, hle, hbig]
+    have hg : Tendsto (fun p : ℕ × ℕ => gromovProduct basepointH (x p.1) (y p.2))
+        (atTop ×ˢ atTop) atTop := by
+      rw [Filter.prod_atTop_atTop_eq]
+      refine Filter.tendsto_atTop.2 fun R => ?_
+      obtain ⟨N, hN⟩ := hcross R
+      exact Filter.eventually_atTop.2 ⟨(N, N), fun p hp => by
+        obtain ⟨hp1, hp2⟩ := Prod.le_def.mp hp
+        exact hN p.1 hp1 p.2 hp2⟩
+    have hexp : Tendsto
+        (fun p : ℕ × ℕ => Real.exp (2 * gromovProduct basepointH (x p.1) (y p.2)))
+        (atTop ×ˢ atTop) atTop :=
+      Real.tendsto_exp_atTop.comp (hg.const_mul_atTop (by norm_num))
+    have hexpneg : Tendsto
+        (fun p : ℕ × ℕ => Real.exp (-(2 * gromovProduct basepointH (x p.1) (y p.2))))
+        (atTop ×ˢ atTop) (nhds 0) := by
+      have h : Tendsto
+          (fun p : ℕ × ℕ => (Real.exp (2 * gromovProduct basepointH (x p.1) (y p.2)))⁻¹)
+          (atTop ×ˢ atTop) (nhds 0) :=
+        tendsto_inv_atTop_zero.comp hexp
+      simpa only [Real.exp_neg] using h
+    have hfour : Tendsto
+        (fun p : ℕ × ℕ => 4 * Real.exp (-(2 * gromovProduct basepointH (x p.1) (y p.2))))
+        (atTop ×ˢ atTop) (nhds 0) := by
+      have hconst : Tendsto (fun _ : ℕ × ℕ => (4:ℝ)) (atTop ×ˢ atTop) (nhds 4) :=
+        tendsto_const_nhds
+      simpa using hconst.mul hexpneg
+    have hbr : Tendsto (fun p : ℕ × ℕ => bratio (x p.1) (y p.2))
+        (atTop ×ˢ atTop) (nhds 0) :=
+      squeeze_zero (fun p => bratio_nonneg _ _) (fun p => bratio_le _ _) hfour
+    have hneg : Tendsto (fun p : ℕ × ℕ => - bratio (x p.1) (y p.2))
+        (atTop ×ˢ atTop) (nhds 0) := by
+      have hconst : Tendsto (fun _ : ℕ × ℕ => (-1:ℝ)) (atTop ×ˢ atTop) (nhds (-1)) :=
+        tendsto_const_nhds
+      simpa using hconst.mul hbr
+    have hfun : (fun p : ℕ × ℕ => lorB (radial (x p.1)) (radial (y p.2)))
+        = fun p => - bratio (x p.1) (y p.2) :=
+      funext fun p => lorB_radial_eq_neg_bratio _ _
+    rw [hfun]
+    exact hneg
   have h0 : lorB ξ.val η.val = 0 := tendsto_nhds_unique hconv hzero
   exact boundary_eq_of_bratioB_eq_zero (by change - lorB ξ.val η.val = 0; rw [h0, neg_zero])
 
@@ -325,7 +334,7 @@ theorem bExt_eq_of_bounded {Φ₁ Φ₂ : HUpper n → HUpper n}
   have hesc : Tendsto (fun m : ℕ => dist basepointH (Φ₂ (rayTo basepointH ξ (m : ℝ))))
       atTop atTop := (hGC₂ basepointH ξ).1
   have hyx : ConvergesToBoundary (fun m : ℕ => Φ₂ (rayTo basepointH ξ (m : ℝ)))
-      (bExt hGC₁ ξ) := ConvergesToBoundary.of_bounded_dist hx (fun m => hB _) hesc
+      (bExt hGC₁ ξ) := LorentzModel.Boundary.of_bounded_dist hx (fun m => hB _) hesc
   exact convergesToBoundary_unique hyx hy
 
 theorem gromovCauchy_rayTo (o : HUpper n) (ξ : BoundaryH n) :
@@ -415,9 +424,9 @@ theorem exp_neg_gromov_geodesicRay_le (ξ η : BoundaryH n) (m : ℕ) :
   set bm := geodesicRay η (m : ℝ) with hbmdef
   have hρ0 : 0 ≤ bratioB ξ η := bratioB_nonneg ξ η
   have hdam : dist basepointH am = (m : ℝ) := by
-    rw [hamdef, HyperbolicGeometry.dist_basepoint_geodesicRay, abs_of_nonneg hm0]
+    rw [hamdef, LorentzModel.dist_basepoint_geodesicRay, abs_of_nonneg hm0]
   have hdbm : dist basepointH bm = (m : ℝ) := by
-    rw [hbmdef, HyperbolicGeometry.dist_basepoint_geodesicRay, abs_of_nonneg hm0]
+    rw [hbmdef, LorentzModel.dist_basepoint_geodesicRay, abs_of_nonneg hm0]
   have hgrom : -(2 * gromovProduct basepointH am bm) = dist am bm + (-(2 * (m : ℝ))) := by
     unfold gromovProduct
     rw [hdam, hdbm]
@@ -439,7 +448,7 @@ theorem exp_neg_gromov_geodesicRay_le (ξ η : BoundaryH n) (m : ℕ) :
     nlinarith [hc]
   have hsinh : Real.sinh (m : ℝ) ^ 2 ≤ Real.exp (2 * (m : ℝ)) / 4 := by
     have h1 := sinh_le_exp_div_two (m : ℝ)
-    have h2 := sinh_nonneg_of_nonneg hm0
+    have h2 := Mathlib.Meta.Positivity.sinh_nonneg_of_nonneg hm0
     have h3 : Real.sinh (m : ℝ) ^ 2 ≤ (Real.exp (m : ℝ) / 2) ^ 2 :=
       pow_le_pow_left₀ h2 h1 2
     have h4 : (Real.exp (m : ℝ) / 2) ^ 2 = Real.exp (2 * (m : ℝ)) / 4 := by
@@ -551,7 +560,8 @@ theorem bratioB_bExt_le {K C : ℝ} {Φ : HUpper n → HUpper n}
           radial (Φ (geodesicRay η (m : ℝ))))) atTop (nhds ((φ ξ).val, (φ η).val)) := by
         rw [nhds_prod_eq]
         exact hξ.prodMk hη
-      exact (continuous_lorB_pair.tendsto _).comp hprod
+      have hcomp := (ContinuousAction.continuous_lorB_pair.tendsto ((φ ξ).val, (φ η).val)).comp hprod
+      exact hcomp
     have hneg := hL.neg
     change Tendsto (fun m : ℕ => - lorB (radial (Φ (geodesicRay ξ (m : ℝ))))
         (radial (Φ (geodesicRay η (m : ℝ))))) atTop (nhds (bratioB (φ ξ) (φ η)))
@@ -755,8 +765,8 @@ theorem bratioB_bExtHomeomorph_symm_le {K C K' C' E E' : ℝ} {Φ Ψ : HUpper n 
 theorem exists_equivariant_homeomorph_boundaryExtension
     (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))
     (disc_Γ : IsDiscrete (SetLike.coe Γ)) (disc_Λ : IsDiscrete (SetLike.coe Λ))
-    (hcoΓ : UniformPseudoIsometry.ActsCocompactly hn Γ)
-    (hcoΛ : UniformPseudoIsometry.ActsCocompactly hn Λ) (f : Γ ≃* Λ) :
+    (hcoΓ : CoarseGeometry.ActsCocompactly hn Γ)
+    (hcoΛ : CoarseGeometry.ActsCocompactly hn Λ) (f : Γ ≃* Λ) :
     ∃ (Φ : HUpper n → HUpper n) (K C : ℝ) (φ : BoundaryH n ≃ₜ BoundaryH n),
       PseudoIsometry.IsPseudoIsometry K C Φ
       ∧ PseudoIsometry.IsFEquivariant f hn Φ
@@ -767,7 +777,7 @@ theorem exists_equivariant_homeomorph_boundaryExtension
           ConvergesToBoundary (fun m : ℕ => Φ (geodesicRay ξ (m : ℝ))) (φ ξ)) := by
   let := poMulAction hn
   obtain ⟨Φ, Ψ, K, C, K', C', E, E', hΦ, hΦeq, hΨ, hΨeq, hdispl, hdispl'⟩ :=
-    UniformPseudoIsometry.exists_twoSided_pseudoIsometry_of_actsCocompactly hn Γ Λ disc_Γ disc_Λ
+    CoarseGeometry.exists_twoSided_pseudoIsometry_of_actsCocompactly hn Γ Λ disc_Γ disc_Λ
       hcoΓ hcoΛ f
   refine ⟨Φ, K, C, bExtHomeomorph hΦ hΨ hdispl hdispl' hn, hΦ, hΦeq, ?_, ?_⟩
   · intro γ ξ
@@ -782,4 +792,4 @@ theorem exists_equivariant_homeomorph_boundaryExtension
       rw [rayTo_basepointH_eq_geodesicRay]
     rwa [h2] at h
 
-end DifferentialGeometry.BoundaryHomeomorph
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

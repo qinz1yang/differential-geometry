@@ -1,25 +1,26 @@
-import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionMap
-import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionJacobian
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionJacobian
+public import DifferentialGeometry.Analysis.Matrix.InverseCongruence
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -27,35 +28,26 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [Module.Finite ℝ E] in
-private lemma fderivWithin_range_I_eq_fderiv' [I.Boundaryless]
-    (f : E → E) (y : E) :
-    fderivWithin ℝ f (Set.range I) y = fderiv ℝ f y := by
-  have h : (Set.range I : Set E) = Set.univ :=
-    ModelWithCorners.Boundaryless.range_eq_univ (I := I)
-  rw [h, fderivWithin_univ]
-
-omit [Module.Finite ℝ E] in
 private lemma tangentCoordChange_eq_chartTransitionAt' [I.Boundaryless]
     (α β : M) (p : M) :
     tangentCoordChange I α β p =
-      chartTransitionAt (I := I) α β (extChartAt I α p) := by
+      Geodesic.Chart.chartTransitionAt (I := I) α β (extChartAt I α p) := by
   rw [tangentCoordChange_def]
-  rw [chartTransitionAt_def]
-  rw [chartTransitionMap_def]
-  exact fderivWithin_range_I_eq_fderiv' (I := I)
-    (extChartAt I β ∘ (extChartAt I α).symm) (extChartAt I α p)
+  rw [Geodesic.Chart.chartTransitionAt_def]
+  rw [Geodesic.Chart.chartTransitionMap_def]
+  rw [ModelWithCorners.Boundaryless.range_eq_univ, fderivWithin_univ]
 
 private theorem chartGramOnE_eq_sum_chartTransition' [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α β : M) (x : E)
     (hx : x ∈ (extChartAt I α) ''
               ((chartAt H α).source ∩ (chartAt H β).source))
     (i j : Fin (Module.finrank ℝ E)) :
-    chartGramOnE (I := I) g α i j x =
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j x =
       ∑ a : Fin (Module.finrank ℝ E),
       ∑ b : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) α β x a i *
-        chartTransitionJacobianEntry (I := I) α β x b j *
-        chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β x) := by
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a i *
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x b j *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β x) := by
   classical
   obtain ⟨p, ⟨hp_α_source, hp_β_source⟩, hp_eq⟩ := hx
   have hp_ext_α : p ∈ (extChartAt I α).source := by
@@ -65,7 +57,7 @@ private theorem chartGramOnE_eq_sum_chartTransition' [I.Boundaryless]
   have hx_eq : extChartAt I α p = x := hp_eq
   have hp_symm : (extChartAt I α).symm x = p := by
     rw [← hx_eq, (extChartAt I α).left_inv hp_ext_α]
-  have h_tβ : chartTransitionMap (I := I) α β x = extChartAt I β p := by
+  have h_tβ : Geodesic.Chart.chartTransitionMap (I := I) α β x = extChartAt I β p := by
     change extChartAt I β ((extChartAt I α).symm x) = extChartAt I β p
     rw [hp_symm]
   have hp_triv_α : p ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
@@ -73,19 +65,19 @@ private theorem chartGramOnE_eq_sum_chartTransition' [I.Boundaryless]
   have hp_triv_β : p ∈ (trivializationAt E (TangentSpace I) β).baseSet := by
     change p ∈ (chartAt H β).source; exact hp_β_source
   have h_lhs :
-      chartGramOnE (I := I) g α i j x =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α p i j := by
-    change DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α ((extChartAt I α).symm x) i j =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α p i j
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j x =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α p i j := by
+    change DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α ((extChartAt I α).symm x) i j =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g α p i j
     rw [hp_symm]
   have h_rhs_inner : ∀ a b : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g β a b
-        (chartTransitionMap (I := I) α β x) =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g β p a b := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b
+        (Geodesic.Chart.chartTransitionMap (I := I) α β x) =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g β p a b := by
     intro a b
-    change DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g β
-        ((extChartAt I β).symm (chartTransitionMap (I := I) α β x)) a b =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g β p a b
+    change DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g β
+        ((extChartAt I β).symm (Geodesic.Chart.chartTransitionMap (I := I) α β x)) a b =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g β p a b
     rw [h_tβ, (extChartAt I β).left_inv hp_ext_β]
   rw [h_lhs]
   rw [chartGramMatrix_pullback_eq_sum (I := I) g β α
@@ -99,10 +91,10 @@ private theorem chartGramOnE_eq_sum_chartTransition' [I.Boundaryless]
   congr 1
   · rw [transitionMatrix_apply]
     rw [tangentCoordChange_eq_chartTransitionAt' (I := I) α β p]
-    simp only [chartTransitionJacobianEntry_def, hx_eq]
+    simp only [Geodesic.Naturality.chartTransitionAtEntry_def, hx_eq]
   · rw [transitionMatrix_apply]
     rw [tangentCoordChange_eq_chartTransitionAt' (I := I) α β p]
-    simp only [chartTransitionJacobianEntry_def, hx_eq]
+    simp only [Geodesic.Naturality.chartTransitionAtEntry_def, hx_eq]
 
 private def invGramPullback
     (g : SmoothRiemannianMetric I M) (α β : M) (p : M) :
@@ -110,35 +102,59 @@ private def invGramPullback
   Matrix.of fun i j =>
     ∑ a : Fin (Module.finrank ℝ E),
     ∑ b : Fin (Module.finrank ℝ E),
-      chartTransitionJacobianEntry (I := I) β α
-        (chartTransitionMap (I := I) α β (extChartAt I α p)) i a *
-      chartTransitionJacobianEntry (I := I) β α
-        (chartTransitionMap (I := I) α β (extChartAt I α p)) j b *
+      Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+        (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) i a *
+      Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+        (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) j b *
       chartInvGramMatrix (I := I) g β p a b
 
-private theorem chartGramMatrix_mul_invGramPullback [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M) (α β : M) {p : M}
+private lemma invGramPullback_eq_mul_chartInvGramMatrix_mul_transpose
+    (g : SmoothRiemannianMetric I M) (α β : M) (p : M) :
+    invGramPullback (I := I) g α β p =
+      (Matrix.of fun i a =>
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+          (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) i a) *
+      (chartInvGramMatrix (I := I) g β p *
+        (Matrix.of fun i a =>
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+            (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) i a).transpose) := by
+  ext i j
+  simp only [invGramPullback, Matrix.mul_apply, Matrix.transpose_apply,
+    Matrix.of_apply, Finset.mul_sum]
+  refine Finset.sum_congr rfl ?_
+  intro a _
+  refine Finset.sum_congr rfl ?_
+  intro b _
+  ring
+
+private lemma chartGramMatrix_transition_identities
+    [I.Boundaryless] (g : SmoothRiemannianMetric I M) (α β : M) {p : M}
     (hp_α : p ∈ (chartAt H α).source) (hp_β : p ∈ (chartAt H β).source) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p *
-        invGramPullback (I := I) g α β p = 1 := by
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α p =
+        (Matrix.of fun a i =>
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) α β (extChartAt I α p) a i).transpose *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g β p *
+          (Matrix.of fun a i =>
+            Geodesic.Naturality.chartTransitionAtEntry (I := I) α β (extChartAt I α p) a i) ∧
+      (Matrix.of fun i a =>
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+            (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) i a) *
+        (Matrix.of fun a i =>
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) α β (extChartAt I α p) a i) = 1 := by
   classical
   set x := extChartAt I α p with hx_def
-  set Tx := chartTransitionMap (I := I) α β x with hTx_def
-  have hp_triv_β : p ∈ (trivializationAt E (TangentSpace I) β).baseSet := by
-    change p ∈ (chartAt H β).source; exact hp_β
+  set Tx := Geodesic.Chart.chartTransitionMap (I := I) α β x with hTx_def
   set J : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun a i => chartTransitionJacobianEntry (I := I) α β x a i with hJ_def
+    fun a i => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a i with hJ_def
   set K : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun i a => chartTransitionJacobianEntry (I := I) β α Tx i a with hK_def
-  set Gβinv : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun a b => chartInvGramMatrix (I := I) g β p a b with hGβinv_def
+    fun i a => Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx i a with hK_def
   have hx_mem : x ∈ (extChartAt I α) ''
       ((chartAt H α).source ∩ (chartAt H β).source) := by
     refine ⟨p, ⟨hp_α, hp_β⟩, rfl⟩
   have hGram : ∀ k m : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p k m =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α p k m =
         ∑ a, ∑ b, J a k * J b m *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b := by
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g β p a b := by
     intro k m
     have h := chartGramOnE_eq_sum_chartTransition' (I := I) g α β x hx_mem k m
     have hp_ext_α : p ∈ (extChartAt I α).source := by
@@ -151,139 +167,67 @@ private theorem chartGramMatrix_mul_invGramPullback [I.Boundaryless]
       rw [hTx_def, hx_def]
       change extChartAt I β ((extChartAt I α).symm (extChartAt I α p)) = _
       rw [(extChartAt I α).left_inv hp_ext_α]
-    have hLHS : chartGramOnE (I := I) g α k m x = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p k m := by
-      rw [chartGramOnE_def (I := I) g α k m x, hsymm]
+    have hLHS : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k m x = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α p k m := by
+      rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def (I := I) g α k m x, hsymm]
     rw [hLHS] at h
     rw [h]
     refine Finset.sum_congr rfl ?_
     intro a _
     refine Finset.sum_congr rfl ?_
     intro b _
-    have hGβ : chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β x) =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b := by
-      rw [chartGramOnE_def (I := I) g β a b (chartTransitionMap (I := I) α β x),
+    have hGβ : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β x) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g β p a b := by
+      rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β x),
         ← hTx_def, hTx_eq, (extChartAt I β).left_inv hp_ext_β]
     rw [hGβ]
-  have hx_source : x ∈ chartTransitionSource (I := I) α β :=
-    extChartAt_mem_chartTransitionSource (I := I) α β hp_α hp_β
+  have hx_source : x ∈ Geodesic.Chart.chartTransitionSource (I := I) α β :=
+    Geodesic.Chart.extChartAt_mem_chartTransitionSource (I := I) α β hp_α hp_β
   have hMut : ∀ c i : Fin (Module.finrank ℝ E),
       ∑ a, J a i * K c a = (if c = i then (1 : ℝ) else 0) := by
     intro c i
-    have h := chartTransitionJacobianEntry_mul_sum (I := I) α β hx_source c i
+    have h := Geodesic.Chart.chartTransitionJacobianEntry_mul_sum (I := I) α β hx_source c i
     rw [← hTx_def] at h
     exact h
-  have hGβinvR : ∀ a d : Fin (Module.finrank ℝ E),
-      ∑ b, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b * Gβinv b d =
-        (if a = d then (1 : ℝ) else 0) := by
-    intro a d
-    have hmul := chartGramMatrix_mul_chartInvGramMatrix (I := I) g β hp_triv_β
-    have := congrFun (congrFun hmul a) d
-    rw [Matrix.mul_apply] at this
-    rw [hGβinv_def]
-    rw [show (∑ b, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b *
-        chartInvGramMatrix (I := I) g β p b d) =
-        (1 : Matrix _ _ ℝ) a d from this]
-    rw [Matrix.one_apply]
-  have hMut' : ∀ b i : Fin (Module.finrank ℝ E),
-      ∑ m, J b m * K m i = (if b = i then (1 : ℝ) else 0) := by
-    intro b i
-    have h := chartTransitionJacobianEntry_reverse_mul_sum (I := I) α β hx_source b i
-    rw [← hTx_def] at h
-    exact h
-  ext k l
-  rw [Matrix.mul_apply, Matrix.one_apply]
-  have hH : ∀ m : Fin (Module.finrank ℝ E),
-      invGramPullback (I := I) g α β p m l =
-        ∑ i, ∑ j, K m i * K l j * Gβinv i j := by
-    intro m
-    rfl
-  set Φ : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
-      Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
-      Fin (Module.finrank ℝ E) → ℝ :=
-    fun a b i j m =>
-      (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) * (K l j * Gβinv i j) *
-        (J b m * K m i) with hΦ_def
-  calc ∑ m, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α p k m *
-          invGramPullback (I := I) g α β p m l
-      = ∑ m, (∑ a, ∑ b, J a k * J b m *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) *
-          (∑ i, ∑ j, K m i * K l j * Gβinv i j) := by
-        refine Finset.sum_congr rfl ?_
-        intro m _
-        rw [hGram k m, hH m]
-    _ = ∑ m, ∑ a, ∑ b, ∑ i, ∑ j, Φ a b i j m := by
-        refine Finset.sum_congr rfl ?_
-        intro m _
-        rw [Fintype.sum_mul_sum]
-        rw [Finset.sum_congr rfl (fun a _ =>
-          Finset.sum_congr rfl (fun i _ => by
-            rw [Finset.sum_mul_sum]))]
-        refine Finset.sum_congr rfl ?_; intro a _
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl ?_; intro b _
-        refine Finset.sum_congr rfl ?_; intro i _
-        refine Finset.sum_congr rfl ?_; intro j _
-        rw [hΦ_def]; ring
-    _ = ∑ a, ∑ b, ∑ i, ∑ j, ∑ m, Φ a b i j m := by
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl ?_; intro a _
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl ?_; intro b _
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl ?_; intro i _
-        rw [Finset.sum_comm]
-    _ = ∑ a, ∑ b, ∑ i, ∑ j,
-          (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) * (K l j * Gβinv i j) *
-            (if b = i then (1 : ℝ) else 0) := by
-        refine Finset.sum_congr rfl ?_; intro a _
-        refine Finset.sum_congr rfl ?_; intro b _
-        refine Finset.sum_congr rfl ?_; intro i _
-        refine Finset.sum_congr rfl ?_; intro j _
-        rw [hΦ_def, ← Finset.mul_sum, hMut' b i]
-    _ = ∑ a, ∑ b, ∑ j,
-          (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) * (K l j * Gβinv b j) := by
-        refine Finset.sum_congr rfl ?_; intro a _
-        refine Finset.sum_congr rfl ?_; intro b _
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl ?_; intro j _
-        rw [show (∑ i, (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) *
-                (K l j * Gβinv i j) * (if b = i then (1 : ℝ) else 0)) =
-              ∑ i, (if b = i then
-                (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) * (K l j * Gβinv i j)
-                else 0) from by
-          refine Finset.sum_congr rfl ?_; intro i _
-          by_cases h : b = i
-          · rw [ite_eq_left h, ite_eq_left h, mul_one]
-          · rw [ite_eq_right h, ite_eq_right h, mul_zero]]
-        rw [Finset.sum_ite_eq Finset.univ b
-          (fun i => (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) * (K l j * Gβinv i j))]
-        rw [ite_eq_left (Finset.mem_univ b)]
-    _ = ∑ a, J a k * K l a := by
-        refine Finset.sum_congr rfl ?_; intro a _
-        rw [Finset.sum_comm]
-        have hstep : ∀ j : Fin (Module.finrank ℝ E),
-            (∑ b, (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) * (K l j * Gβinv b j)) =
-              (if a = j then J a k * K l j else 0) := by
-          intro j
-          have : (∑ b, (J a k * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b) *
-                (K l j * Gβinv b j)) =
-              J a k * K l j *
-                (∑ b, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p a b * Gβinv b j) := by
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl ?_; intro b _
-            ring
-          rw [this, hGβinvR a j]
-          by_cases h : a = j
-          · rw [ite_eq_left h, ite_eq_left h, mul_one]
-          · rw [ite_eq_right h, ite_eq_right h, mul_zero]
-        rw [Finset.sum_congr rfl (fun j (_ : j ∈ Finset.univ) => hstep j)]
-        rw [Finset.sum_ite_eq Finset.univ a (fun j => J a k * K l j)]
-        rw [ite_eq_left (Finset.mem_univ a)]
-    _ = (if k = l then (1 : ℝ) else 0) := by
-        rw [hMut l k]
-        by_cases h : k = l
-        · rw [ite_eq_left h, ite_eq_left h.symm]
-        · rw [ite_eq_right h, ite_eq_right (fun hh : l = k => h hh.symm)]
+  constructor
+  · rw [Matrix.mul_assoc]
+    ext k m
+    rw [hGram k m]
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Finset.mul_sum]
+    refine Finset.sum_congr rfl ?_
+    intro a _
+    refine Finset.sum_congr rfl ?_
+    intro b _
+    ring
+  · ext c i
+    rw [Matrix.mul_apply, Matrix.one_apply]
+    simp only [Matrix.of_apply]
+    rw [Finset.sum_congr rfl (fun a _ => mul_comm (K c a) (J a i))]
+    exact hMut c i
+
+private theorem chartGramMatrix_mul_invGramPullback [I.Boundaryless]
+    (g : SmoothRiemannianMetric I M) (α β : M) {p : M}
+    (hp_α : p ∈ (chartAt H α).source) (hp_β : p ∈ (chartAt H β).source) :
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α p *
+        invGramPullback (I := I) g α β p = 1 := by
+  obtain ⟨hG, hK⟩ :=
+    chartGramMatrix_transition_identities (I := I) g α β hp_α hp_β
+  have hp_triv_α : p ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
+    change p ∈ (chartAt H α).source; exact hp_α
+  have hinv : (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α p)⁻¹ =
+      invGramPullback (I := I) g α β p := by
+    rw [Matrix.inv_eq_mul_inv_mul_transpose_of_eq_transpose_mul_mul hG hK,
+      Matrix.mul_assoc,
+      invGramPullback_eq_mul_chartInvGramMatrix_mul_transpose]
+    simp [chartInvGramMatrix]
+  calc
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α p *
+        invGramPullback (I := I) g α β p =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α p *
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α p)⁻¹ := by
+      rw [← hinv]
+    _ = 1 := by
+      simpa [chartInvGramMatrix] using
+        chartGramMatrix_mul_chartInvGramMatrix (I := I) g α hp_triv_α
 
 theorem chartInvGramMatrix_eq_sum_chartTransition [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α β : M) {p : M}
@@ -292,23 +236,27 @@ theorem chartInvGramMatrix_eq_sum_chartTransition [I.Boundaryless]
     chartInvGramMatrix (I := I) g α p i j =
       ∑ a : Fin (Module.finrank ℝ E),
       ∑ b : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) β α
-          (chartTransitionMap (I := I) α β (extChartAt I α p)) i a *
-        chartTransitionJacobianEntry (I := I) β α
-          (chartTransitionMap (I := I) α β (extChartAt I α p)) j b *
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+          (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) i a *
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+          (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) j b *
         chartInvGramMatrix (I := I) g β p a b := by
-  have hright := chartGramMatrix_mul_invGramPullback (I := I) g α β hp_α hp_β
+  obtain ⟨hG, hK⟩ :=
+    chartGramMatrix_transition_identities (I := I) g α β hp_α hp_β
   have hinv : chartInvGramMatrix (I := I) g α p =
       invGramPullback (I := I) g α β p := by
     unfold chartInvGramMatrix
-    exact Matrix.inv_eq_right_inv hright
+    rw [Matrix.inv_eq_mul_inv_mul_transpose_of_eq_transpose_mul_mul hG hK,
+      Matrix.mul_assoc,
+      invGramPullback_eq_mul_chartInvGramMatrix_mul_transpose]
+    simp [chartInvGramMatrix]
   have hentry := congrFun (congrFun hinv i) j
   rw [hentry]
   rfl
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 lemma mem_overlap_image_of_mem_chartTransitionSource
-    (α β : M) {y : E} (hy : y ∈ chartTransitionSource (I := I) α β) :
+    (α β : M) {y : E} (hy : y ∈ Geodesic.Chart.chartTransitionSource (I := I) α β) :
     y ∈ (extChartAt I α) ''
       ((chartAt H α).source ∩ (chartAt H β).source) := by
   obtain ⟨hy_target, hy_pre⟩ := hy
@@ -326,57 +274,57 @@ lemma mem_overlap_image_of_mem_chartTransitionSource
 
 lemma chartGramOnE_eq_sum_chartTransition_on_source [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α β : M) {y : E}
-    (hy : y ∈ chartTransitionSource (I := I) α β)
+    (hy : y ∈ Geodesic.Chart.chartTransitionSource (I := I) α β)
     (i j : Fin (Module.finrank ℝ E)) :
-    chartGramOnE (I := I) g α i j y =
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j y =
       ∑ a : Fin (Module.finrank ℝ E),
       ∑ b : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) α β y a i *
-        chartTransitionJacobianEntry (I := I) α β y b j *
-        chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β y) :=
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y a i *
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y b j *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β y) :=
   chartGramOnE_eq_sum_chartTransition' (I := I) g α β y
     (mem_overlap_image_of_mem_chartTransitionSource (I := I) α β hy) i j
 
 lemma chartTransitionJacobianEntry_contDiffOn [I.Boundaryless]
     (α β : M) (a i : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
-      (fun y => chartTransitionJacobianEntry (I := I) α β y a i)
-      (chartTransitionSource (I := I) α β) := by
+      (fun y => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y a i)
+      (Geodesic.Chart.chartTransitionSource (I := I) α β) := by
   set coordCLM : E →L[ℝ] ℝ :=
-    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord a) with hcoordCLM
+    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord a) with hcoordCLM
   set evalCoord : (E →L[ℝ] E) →L[ℝ] ℝ :=
     coordCLM.comp
-      (ContinuousLinearMap.apply ℝ E ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) with hevalCoord
-  have hfun : (fun y => chartTransitionJacobianEntry (I := I) α β y a i) =
-      evalCoord ∘ (fun y => (chartTransitionAt (I := I) α β y : E →L[ℝ] E)) := by
+      (ContinuousLinearMap.apply ℝ E ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) with hevalCoord
+  have hfun : (fun y => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y a i) =
+      evalCoord ∘ (fun y => (Geodesic.Chart.chartTransitionAt (I := I) α β y : E →L[ℝ] E)) := by
     funext y
-    rw [chartTransitionJacobianEntry_def, hevalCoord, hcoordCLM]
+    rw [Geodesic.Naturality.chartTransitionAtEntry_def, hevalCoord, hcoordCLM]
     simp only [Function.comp_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.apply_apply,
       LinearMap.coe_toContinuousLinearMap', Module.Basis.coord_apply]
   rw [hfun]
-  exact evalCoord.contDiff.comp_contDiffOn (chartTransitionAt_smooth (I := I) α β)
+  exact evalCoord.contDiff.comp_contDiffOn (Geodesic.Chart.chartTransitionAt_smooth (I := I) α β)
 
 lemma chartTransitionJacobianEntry_differentiableAt [I.Boundaryless]
     (α β : M) (a i : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ chartTransitionSource (I := I) α β) :
+    (hy : y ∈ Geodesic.Chart.chartTransitionSource (I := I) α β) :
     DifferentiableAt ℝ
-      (fun z => chartTransitionJacobianEntry (I := I) α β z a i) y := by
-  have h_open : IsOpen (chartTransitionSource (I := I) α β) :=
-    chartTransitionSource_isOpen (I := I) α β
+      (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i) y := by
+  have h_open : IsOpen (Geodesic.Chart.chartTransitionSource (I := I) α β) :=
+    Geodesic.Chart.chartTransitionSource_isOpen (I := I) α β
   have hcd : ContDiffOn ℝ ∞
-      (fun z => chartTransitionJacobianEntry (I := I) α β z a i)
-      (chartTransitionSource (I := I) α β) :=
+      (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i)
+      (Geodesic.Chart.chartTransitionSource (I := I) α β) :=
     chartTransitionJacobianEntry_contDiffOn (I := I) α β a i
   exact (hcd.contDiffAt (h_open.mem_nhds hy)).differentiableAt (by simp)
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 lemma chartTransitionMap_mem_interior_target [I.Boundaryless]
-    (α β : M) {y : E} (hy : y ∈ chartTransitionSource (I := I) α β) :
-    chartTransitionMap (I := I) α β y ∈ interior (extChartAt I β).target := by
-  have hTy : chartTransitionMap (I := I) α β y ∈ chartTransitionSource (I := I) β α :=
-    chartTransitionMap_mapsTo_source (I := I) α β hy
-  have hTy_target : chartTransitionMap (I := I) α β y ∈ (extChartAt I β).target :=
+    (α β : M) {y : E} (hy : y ∈ Geodesic.Chart.chartTransitionSource (I := I) α β) :
+    Geodesic.Chart.chartTransitionMap (I := I) α β y ∈ interior (extChartAt I β).target := by
+  have hTy : Geodesic.Chart.chartTransitionMap (I := I) α β y ∈ Geodesic.Chart.chartTransitionSource (I := I) β α :=
+    Geodesic.Chart.chartTransitionMap_mapsTo_source (I := I) α β hy
+  have hTy_target : Geodesic.Chart.chartTransitionMap (I := I) α β y ∈ (extChartAt I β).target :=
     hTy.1
   rw [(isOpen_extChartAt_target (I := I) β).interior_eq]
   exact hTy_target
@@ -384,46 +332,46 @@ lemma chartTransitionMap_mem_interior_target [I.Boundaryless]
 lemma partialDeriv_chartGramOnE_comp_chartTransitionMap [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α β : M)
     (a b k : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ chartTransitionSource (I := I) α β) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-        (fun z => chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β z)) y =
+    (hy : y ∈ Geodesic.Chart.chartTransitionSource (I := I) α β) :
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+        (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β z)) y =
       ∑ c : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) α β y c k *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c (chartGramOnE (I := I) g β a b)
-            (chartTransitionMap (I := I) α β y) := by
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y c k *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b)
+            (Geodesic.Chart.chartTransitionMap (I := I) α β y) := by
   classical
-  set T := chartTransitionMap (I := I) α β with hT_def
+  set T := Geodesic.Chart.chartTransitionMap (I := I) α β with hT_def
   set Ty := T y with hTy_def
   have hTy_int : Ty ∈ interior (extChartAt I β).target := by
     rw [hTy_def, hT_def]
     exact chartTransitionMap_mem_interior_target (I := I) α β hy
-  have hGβ_diff : DifferentiableAt ℝ (chartGramOnE (I := I) g β a b) Ty := by
-    have hcd : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g β a b)
-        (extChartAt I β).target := chartGramOnE_contDiffOn (I := I) g β a b
-    have hcd_int : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g β a b)
+  have hGβ_diff : DifferentiableAt ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b) Ty := by
+    have hcd : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b)
+        (extChartAt I β).target := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) g β a b
+    have hcd_int : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b)
         (interior (extChartAt I β).target) := hcd.mono interior_subset
     exact (hcd_int.contDiffAt
       (isOpen_interior.mem_nhds hTy_int)).differentiableAt (by simp)
   have hT_diff : DifferentiableAt ℝ T y := by
-    rw [hT_def]; exact chartTransitionMap_differentiableAt (I := I) α β hy
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    rw [hT_def]; exact Geodesic.Chart.chartTransitionMap_differentiableAt (I := I) α β hy
+  unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
   have hcomp_eq :
-      (fun z => chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β z)) =
-        (chartGramOnE (I := I) g β a b) ∘ T := by
+      (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β z)) =
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b) ∘ T := by
     funext z; rw [hT_def]; rfl
   rw [hcomp_eq]
   rw [fderiv_comp y hGβ_diff hT_diff]
   rw [ContinuousLinearMap.comp_apply]
-  have hTk : fderiv ℝ T y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) =
+  have hTk : fderiv ℝ T y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) =
       ∑ c : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) α β y c k • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) c := by
-    have hexp : chartTransitionAt (I := I) α β y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) =
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y c k • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) c := by
+    have hexp : Geodesic.Chart.chartTransitionAt (I := I) α β y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) =
         ∑ c : Fin (Module.finrank ℝ E),
-          chartTransitionJacobianEntry (I := I) α β y c k • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) c := by
-      conv_lhs => rw [← (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr
-        (chartTransitionAt (I := I) α β y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))]
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y c k • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) c := by
+      conv_lhs => rw [← (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr
+        (Geodesic.Chart.chartTransitionAt (I := I) α β y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k))]
       rfl
-    rw [chartTransitionAt_def] at hexp
+    rw [Geodesic.Chart.chartTransitionAt_def] at hexp
     rw [hT_def]
     exact hexp
   rw [hTk]
@@ -436,9 +384,9 @@ lemma partialDeriv_chartGramOnE_comp_chartTransitionMap [I.Boundaryless]
 omit [IsManifold I ∞ M] in
 lemma partialDeriv_mul (k : Fin (Module.finrank ℝ E)) (u v : E → ℝ) {y : E}
     (hu : DifferentiableAt ℝ u y) (hv : DifferentiableAt ℝ v y) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z => u z * v z) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k u y * v y + u y * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k v y := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun z => u z * v z) y =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k u y * v y + u y * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k v y := by
+  unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
   have hmul : fderiv ℝ (fun z => u z * v z) y =
       u y • fderiv ℝ v y + v y • fderiv ℝ u y := fderiv_mul hu hv
   rw [hmul]
@@ -449,50 +397,50 @@ lemma partialDeriv_mul (k : Fin (Module.finrank ℝ E)) (u v : E → ℝ) {y : E
 lemma partialDeriv_chartTransition_pullback_summand [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α β : M)
     (a b i j k : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ chartTransitionSource (I := I) α β) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-        (fun z => chartTransitionJacobianEntry (I := I) α β z a i *
-          chartTransitionJacobianEntry (I := I) α β z b j *
-          chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β z)) y =
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-          (fun z => chartTransitionJacobianEntry (I := I) α β z a i) y) *
-        chartTransitionJacobianEntry (I := I) α β y b j *
-        chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β y) +
-      chartTransitionJacobianEntry (I := I) α β y a i *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-          (fun z => chartTransitionJacobianEntry (I := I) α β z b j) y) *
-        chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β y) +
-      chartTransitionJacobianEntry (I := I) α β y a i *
-        chartTransitionJacobianEntry (I := I) α β y b j *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-          (fun z => chartGramOnE (I := I) g β a b
-            (chartTransitionMap (I := I) α β z)) y) := by
+    (hy : y ∈ Geodesic.Chart.chartTransitionSource (I := I) α β) :
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+        (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i *
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β z)) y =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+          (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i) y) *
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y b j *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β y) +
+      Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y a i *
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+          (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) y) *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β y) +
+      Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y a i *
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y b j *
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+          (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b
+            (Geodesic.Chart.chartTransitionMap (I := I) α β z)) y) := by
   classical
   have hJa : DifferentiableAt ℝ
-      (fun z => chartTransitionJacobianEntry (I := I) α β z a i) y :=
+      (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i) y :=
     chartTransitionJacobianEntry_differentiableAt (I := I) α β a i hy
   have hJb : DifferentiableAt ℝ
-      (fun z => chartTransitionJacobianEntry (I := I) α β z b j) y :=
+      (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) y :=
     chartTransitionJacobianEntry_differentiableAt (I := I) α β b j hy
   have hG : DifferentiableAt ℝ
-      (fun z => chartGramOnE (I := I) g β a b
-        (chartTransitionMap (I := I) α β z)) y := by
-    set T := chartTransitionMap (I := I) α β with hT_def
+      (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b
+        (Geodesic.Chart.chartTransitionMap (I := I) α β z)) y := by
+    set T := Geodesic.Chart.chartTransitionMap (I := I) α β with hT_def
     have hTy_int : T y ∈ interior (extChartAt I β).target := by
       rw [hT_def]; exact chartTransitionMap_mem_interior_target (I := I) α β hy
-    have hGβ_diff : DifferentiableAt ℝ (chartGramOnE (I := I) g β a b) (T y) := by
-      have hcd : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g β a b)
-          (extChartAt I β).target := chartGramOnE_contDiffOn (I := I) g β a b
-      have hcd_int : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g β a b)
+    have hGβ_diff : DifferentiableAt ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b) (T y) := by
+      have hcd : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b)
+          (extChartAt I β).target := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) g β a b
+      have hcd_int : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b)
           (interior (extChartAt I β).target) := hcd.mono interior_subset
       exact (hcd_int.contDiffAt
         (isOpen_interior.mem_nhds hTy_int)).differentiableAt (by simp)
     have hT_diff : DifferentiableAt ℝ T y := by
-      rw [hT_def]; exact chartTransitionMap_differentiableAt (I := I) α β hy
+      rw [hT_def]; exact Geodesic.Chart.chartTransitionMap_differentiableAt (I := I) α β hy
     exact hGβ_diff.comp y hT_diff
   have hJab : DifferentiableAt ℝ
-      (fun z => chartTransitionJacobianEntry (I := I) α β z a i *
-        chartTransitionJacobianEntry (I := I) α β z b j) y := hJa.mul hJb
+      (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i *
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) y := hJa.mul hJb
   rw [partialDeriv_mul k _ _ hJab hG]
   rw [partialDeriv_mul k _ _ hJa hJb]
   ring
@@ -501,9 +449,9 @@ omit [IsManifold I ∞ M] in
 lemma partialDeriv_finset_sum {ι : Type*} (s : Finset ι)
     (k : Fin (Module.finrank ℝ E)) (f : ι → E → ℝ) {y : E}
     (hf : ∀ i ∈ s, DifferentiableAt ℝ (f i) y) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z => ∑ i ∈ s, f i z) y =
-      ∑ i ∈ s, DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (f i) y := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun z => ∑ i ∈ s, f i z) y =
+      ∑ i ∈ s, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (f i) y := by
+  unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
   rw [fderiv_fun_sum hf]
   rw [sum_apply]
 
@@ -511,8 +459,8 @@ omit [IsManifold I ∞ M] in
 lemma partialDeriv_double_finset_sum {ι κ : Type*} (s : Finset ι) (t : Finset κ)
     (k : Fin (Module.finrank ℝ E)) (f : ι → κ → E → ℝ) {y : E}
     (hf : ∀ a ∈ s, ∀ b ∈ t, DifferentiableAt ℝ (f a b) y) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z => ∑ a ∈ s, ∑ b ∈ t, f a b z) y =
-      ∑ a ∈ s, ∑ b ∈ t, DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (f a b) y := by
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun z => ∑ a ∈ s, ∑ b ∈ t, f a b z) y =
+      ∑ a ∈ s, ∑ b ∈ t, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (f a b) y := by
   rw [partialDeriv_finset_sum s k (fun a z => ∑ b ∈ t, f a b z)
     (fun a ha => DifferentiableAt.fun_sum (fun b hb => hf a ha b hb))]
   refine Finset.sum_congr rfl ?_
@@ -522,81 +470,81 @@ lemma partialDeriv_double_finset_sum {ι κ : Type*} (s : Finset ι) (t : Finset
 theorem partialDeriv_chartGramOnE_eq_sum_chartTransition [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α β : M)
     (i j k : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ chartTransitionSource (I := I) α β) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) y =
+    (hy : y ∈ Geodesic.Chart.chartTransitionSource (I := I) α β) :
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) y =
       ∑ a : Fin (Module.finrank ℝ E),
       ∑ b : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-            (fun z => chartTransitionJacobianEntry (I := I) α β z a i) y) *
-          chartTransitionJacobianEntry (I := I) α β y b j *
-          chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β y) +
-        chartTransitionJacobianEntry (I := I) α β y a i *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-            (fun z => chartTransitionJacobianEntry (I := I) α β z b j) y) *
-          chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β y) +
-        chartTransitionJacobianEntry (I := I) α β y a i *
-          chartTransitionJacobianEntry (I := I) α β y b j *
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+            (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i) y) *
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y b j *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β y) +
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y a i *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+            (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) y) *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β y) +
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y a i *
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y b j *
           (∑ c : Fin (Module.finrank ℝ E),
-            chartTransitionJacobianEntry (I := I) α β y c k *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c (chartGramOnE (I := I) g β a b)
-                (chartTransitionMap (I := I) α β y))) := by
+            Geodesic.Naturality.chartTransitionAtEntry (I := I) α β y c k *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b)
+                (Geodesic.Chart.chartTransitionMap (I := I) α β y))) := by
   classical
-  have h_open : IsOpen (chartTransitionSource (I := I) α β) :=
-    chartTransitionSource_isOpen (I := I) α β
-  have h_nhds : chartTransitionSource (I := I) α β ∈ nhds y := h_open.mem_nhds hy
+  have h_open : IsOpen (Geodesic.Chart.chartTransitionSource (I := I) α β) :=
+    Geodesic.Chart.chartTransitionSource_isOpen (I := I) α β
+  have h_nhds : Geodesic.Chart.chartTransitionSource (I := I) α β ∈ nhds y := h_open.mem_nhds hy
   have h_eventually :
-      chartGramOnE (I := I) g α i j =ᶠ[nhds y]
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j =ᶠ[nhds y]
         (fun z => ∑ a : Fin (Module.finrank ℝ E),
           ∑ b : Fin (Module.finrank ℝ E),
-            chartTransitionJacobianEntry (I := I) α β z a i *
-            chartTransitionJacobianEntry (I := I) α β z b j *
-            chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β z)) := by
+            Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i *
+            Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β z)) := by
     filter_upwards [h_nhds] with z hz
     exact chartGramOnE_eq_sum_chartTransition_on_source (I := I) g α β hz i j
-  have h_pd_eq : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
+  have h_pd_eq : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) y =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
         (fun z => ∑ a : Fin (Module.finrank ℝ E),
           ∑ b : Fin (Module.finrank ℝ E),
-            chartTransitionJacobianEntry (I := I) α β z a i *
-            chartTransitionJacobianEntry (I := I) α β z b j *
-            chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β z)) y := by
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+            Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i *
+            Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β z)) y := by
+    unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     rw [h_eventually.fderiv_eq]
   rw [h_pd_eq]
   have hdiff : ∀ a ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E))),
       ∀ b ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E))),
       DifferentiableAt ℝ
-        (fun z => chartTransitionJacobianEntry (I := I) α β z a i *
-          chartTransitionJacobianEntry (I := I) α β z b j *
-          chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β z)) y := by
+        (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i *
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β z)) y := by
     intro a _ b _
     have hJa : DifferentiableAt ℝ
-        (fun z => chartTransitionJacobianEntry (I := I) α β z a i) y :=
+        (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i) y :=
       chartTransitionJacobianEntry_differentiableAt (I := I) α β a i hy
     have hJb : DifferentiableAt ℝ
-        (fun z => chartTransitionJacobianEntry (I := I) α β z b j) y :=
+        (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) y :=
       chartTransitionJacobianEntry_differentiableAt (I := I) α β b j hy
     have hG : DifferentiableAt ℝ
-        (fun z => chartGramOnE (I := I) g β a b
-          (chartTransitionMap (I := I) α β z)) y := by
-      set T := chartTransitionMap (I := I) α β with hT_def
+        (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b
+          (Geodesic.Chart.chartTransitionMap (I := I) α β z)) y := by
+      set T := Geodesic.Chart.chartTransitionMap (I := I) α β with hT_def
       have hTy_int : T y ∈ interior (extChartAt I β).target := by
         rw [hT_def]; exact chartTransitionMap_mem_interior_target (I := I) α β hy
-      have hGβ_diff : DifferentiableAt ℝ (chartGramOnE (I := I) g β a b) (T y) := by
-        have hcd : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g β a b)
-            (extChartAt I β).target := chartGramOnE_contDiffOn (I := I) g β a b
-        have hcd_int : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g β a b)
+      have hGβ_diff : DifferentiableAt ℝ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b) (T y) := by
+        have hcd : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b)
+            (extChartAt I β).target := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) g β a b
+        have hcd_int : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b)
             (interior (extChartAt I β).target) := hcd.mono interior_subset
         exact (hcd_int.contDiffAt
           (isOpen_interior.mem_nhds hTy_int)).differentiableAt (by simp)
       have hT_diff : DifferentiableAt ℝ T y := by
-        rw [hT_def]; exact chartTransitionMap_differentiableAt (I := I) α β hy
+        rw [hT_def]; exact Geodesic.Chart.chartTransitionMap_differentiableAt (I := I) α β hy
       exact hGβ_diff.comp y hT_diff
     exact (hJa.mul hJb).mul hG
   rw [partialDeriv_double_finset_sum Finset.univ Finset.univ k
-    (fun a b z => chartTransitionJacobianEntry (I := I) α β z a i *
-      chartTransitionJacobianEntry (I := I) α β z b j *
-      chartGramOnE (I := I) g β a b (chartTransitionMap (I := I) α β z)) hdiff]
+    (fun a b z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i *
+      Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j *
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b (Geodesic.Chart.chartTransitionMap (I := I) α β z)) hdiff]
   refine Finset.sum_congr rfl ?_
   intro a _
   refine Finset.sum_congr rfl ?_
@@ -607,16 +555,16 @@ theorem partialDeriv_chartGramOnE_eq_sum_chartTransition [I.Boundaryless]
 omit [IsManifold I ∞ M] in
 lemma chartCoord_chartTransitionAt (α β : M) (x : E) (v : E)
     (a : Fin (Module.finrank ℝ E)) :
-    chartCoord (E := E) a (chartTransitionAt (I := I) α β x v) =
+    Geodesic.Equation.chartCoord (E := E) a (Geodesic.Chart.chartTransitionAt (I := I) α β x v) =
       ∑ i : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) α β x a i * chartCoord (E := E) i v := by
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a i * Geodesic.Equation.chartCoord (E := E) i v := by
   classical
-  unfold chartCoord chartTransitionJacobianEntry
-  have hexp : chartTransitionAt (I := I) α β x v =
+  unfold Geodesic.Equation.chartCoord Geodesic.Naturality.chartTransitionAtEntry
+  have hexp : Geodesic.Chart.chartTransitionAt (I := I) α β x v =
       ∑ i : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v i •
-          chartTransitionAt (I := I) α β x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := by
-    conv_lhs => rw [← (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr v]
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr v i •
+          Geodesic.Chart.chartTransitionAt (I := I) α β x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) := by
+    conv_lhs => rw [← (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr v]
     rw [map_sum]
     refine Finset.sum_congr rfl ?_
     intro i _
@@ -631,12 +579,12 @@ lemma chartCoord_chartTransitionAt (α β : M) (x : E) (v : E)
 def chartTransitionSecondDerivCorrection (α β : M) (v w : E) (x : E) : E :=
   ∑ k : Fin (Module.finrank ℝ E),
     (∑ c : Fin (Module.finrank ℝ E),
-      chartTransitionJacobianEntry (I := I) β α (chartTransitionMap (I := I) α β x) k c *
+      Geodesic.Naturality.chartTransitionAtEntry (I := I) β α (Geodesic.Chart.chartTransitionMap (I := I) α β x) k c *
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-            (fun z => chartTransitionJacobianEntry (I := I) α β z c j) x *
-            chartCoord (E := E) i v * chartCoord (E := E) j w)) •
-      DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+            (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z c j) x *
+            Geodesic.Equation.chartCoord (E := E) i v * Geodesic.Equation.chartCoord (E := E) j w)) •
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k
 
 omit [IsManifold I ∞ M] in
 @[simp] lemma chartTransitionSecondDerivCorrection_def
@@ -644,69 +592,69 @@ omit [IsManifold I ∞ M] in
     chartTransitionSecondDerivCorrection (I := I) α β v w x =
       ∑ k : Fin (Module.finrank ℝ E),
         (∑ c : Fin (Module.finrank ℝ E),
-          chartTransitionJacobianEntry (I := I) β α
-            (chartTransitionMap (I := I) α β x) k c *
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+            (Geodesic.Chart.chartTransitionMap (I := I) α β x) k c *
             (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-                (fun z => chartTransitionJacobianEntry (I := I) α β z c j) x *
-                chartCoord (E := E) i v * chartCoord (E := E) j w)) •
-          DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := rfl
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+                (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z c j) x *
+                Geodesic.Equation.chartCoord (E := E) i v * Geodesic.Equation.chartCoord (E := E) j w)) •
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k := rfl
 
 lemma partialDeriv_chartTransitionJacobianEntry_swap [I.Boundaryless]
     (α β : M) (a i l : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ chartTransitionSource (I := I) α β) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-        (fun z => chartTransitionJacobianEntry (I := I) α β z a l) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
-        (fun z => chartTransitionJacobianEntry (I := I) α β z a i) y := by
+    (hy : y ∈ Geodesic.Chart.chartTransitionSource (I := I) α β) :
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+        (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a l) y =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
+        (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i) y := by
   classical
-  set T := chartTransitionMap (I := I) α β with hT_def
+  set T := Geodesic.Chart.chartTransitionMap (I := I) α β with hT_def
   set coordCLM : E →L[ℝ] ℝ :=
-    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord a) with hcoordCLM
-  have h_open : IsOpen (chartTransitionSource (I := I) α β) :=
-    chartTransitionSource_isOpen (I := I) α β
+    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord a) with hcoordCLM
+  have h_open : IsOpen (Geodesic.Chart.chartTransitionSource (I := I) α β) :=
+    Geodesic.Chart.chartTransitionSource_isOpen (I := I) α β
   have hcontDiffAt : ContDiffAt ℝ ∞ T y := by
-    rw [hT_def]; exact chartTransitionMap_contDiffAt (I := I) α β hy
+    rw [hT_def]; exact Geodesic.Chart.chartTransitionMap_contDiffAt (I := I) α β hy
   have hsymm : IsSymmSndFDerivAt ℝ T y := by
     refine ContDiffAt.isSymmSndFDerivAt hcontDiffAt ?_
     rw [minSmoothness_of_isRCLikeNormedField]
     decide
-  have hsmooth_on : ContDiffOn ℝ ∞ T (chartTransitionSource (I := I) α β) := by
-    rw [hT_def]; exact chartTransitionMap_contDiffOn (I := I) α β
+  have hsmooth_on : ContDiffOn ℝ ∞ T (Geodesic.Chart.chartTransitionSource (I := I) α β) := by
+    rw [hT_def]; exact Geodesic.Chart.chartTransitionMap_contDiffOn (I := I) α β
   have hT_diff : DifferentiableAt ℝ (fderiv ℝ T) y := by
     have hfderiv_smooth : ContDiffOn ℝ ∞ (fderiv ℝ T)
-        (chartTransitionSource (I := I) α β) :=
+        (Geodesic.Chart.chartTransitionSource (I := I) α β) :=
       hsmooth_on.fderiv_of_isOpen h_open (by rw [ENat.coe_top_add_one])
     exact (hfderiv_smooth.contDiffAt (h_open.mem_nhds hy)).differentiableAt (by simp)
   have hkey : ∀ p q : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
-          (fun z => chartTransitionJacobianEntry (I := I) α β z a q) y =
-        coordCLM ((fderiv ℝ (fderiv ℝ T) y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p))
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) q)) := by
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p
+          (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a q) y =
+        coordCLM ((fderiv ℝ (fderiv ℝ T) y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p))
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) q)) := by
     intro p q
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     set L : (E →L[ℝ] E) →L[ℝ] ℝ :=
-      coordCLM.comp (ContinuousLinearMap.apply ℝ E ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) q)) with hL
+      coordCLM.comp (ContinuousLinearMap.apply ℝ E ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) q)) with hL
     have hcomp_eq : (fun z : E =>
-          chartTransitionJacobianEntry (I := I) α β z a q) = L ∘ (fderiv ℝ T) := by
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a q) = L ∘ (fderiv ℝ T) := by
       funext z
-      rw [chartTransitionJacobianEntry_def, hL, hcoordCLM]
+      rw [Geodesic.Naturality.chartTransitionAtEntry_def, hL, hcoordCLM]
       simp only [Function.comp_apply, ContinuousLinearMap.comp_apply,
         ContinuousLinearMap.apply_apply, LinearMap.coe_toContinuousLinearMap',
-        Module.Basis.coord_apply, chartTransitionAt_def, hT_def]
+        Module.Basis.coord_apply, Geodesic.Chart.chartTransitionAt_def, hT_def]
     rw [hcomp_eq, fderiv_comp y L.differentiableAt hT_diff]
     rw [ContinuousLinearMap.comp_apply, L.fderiv]
     rw [hL, ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply]
   rw [hkey i l, hkey l i]
-  rw [hsymm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l)]
+  rw [hsymm ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l)]
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 lemma chartTransitionMap_extChartAt_symm
     (α β : M) {p : M}
     (hp_α : p ∈ (chartAt H α).source) (hp_β : p ∈ (chartAt H β).source) :
     (extChartAt I β).symm
-        (chartTransitionMap (I := I) α β (extChartAt I α p)) = p := by
-  rw [chartTransitionMap_apply_extChartAt (I := I) α β hp_α]
+        (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) = p := by
+  rw [Geodesic.Chart.chartTransitionMap_apply_extChartAt (I := I) α β hp_α]
   have hp_β_source : p ∈ (extChartAt I β).source := by
     rw [extChartAt_source (I := I)]; exact hp_β
   exact (extChartAt I β).left_inv hp_β_source
@@ -717,21 +665,21 @@ lemma chartInvGramBeta_mul_chartGramOnE_diag
     (c b : Fin (Module.finrank ℝ E)) :
     ∑ d : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g β p c d *
-        chartGramOnE (I := I) g β d b
-          (chartTransitionMap (I := I) α β (extChartAt I α p)) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β d b
+          (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) =
       (if c = b then (1 : ℝ) else 0) := by
   classical
   have hp_triv_β : p ∈ (trivializationAt E (TangentSpace I) β).baseSet := by
     change p ∈ (chartAt H β).source; exact hp_β
   have hsymm : (extChartAt I β).symm
-      (chartTransitionMap (I := I) α β (extChartAt I α p)) = p :=
+      (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) = p :=
     chartTransitionMap_extChartAt_symm (I := I) α β hp_α hp_β
   have hG : ∀ d : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g β d b
-          (chartTransitionMap (I := I) α β (extChartAt I α p)) =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g β p d b := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β d b
+          (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g β p d b := by
     intro d
-    rw [chartGramOnE_def, hsymm]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, hsymm]
   rw [Finset.sum_congr rfl (fun d (_ : d ∈ Finset.univ) =>
     congrArg (fun t => chartInvGramMatrix (I := I) g β p c d * t) (hG d))]
   have hmul := chartInvGramMatrix_mul_chartGramMatrix (I := I) g β hp_triv_β
@@ -744,63 +692,63 @@ lemma chartChristoffelNumerator_transitionIdentity [I.Boundaryless]
     (hp_α : p ∈ (chartAt H α).source) (hp_β : p ∈ (chartAt H β).source)
     (i j d : Fin (Module.finrank ℝ E)) :
     ∑ l : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) β α
-            (chartTransitionMap (I := I) α β (extChartAt I α p)) l d *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-              (chartGramOnE (I := I) g α l j) (extChartAt I α p) +
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-              (chartGramOnE (I := I) g α l i) (extChartAt I α p) -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
-              (chartGramOnE (I := I) g α i j) (extChartAt I α p)) =
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+            (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) l d *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) (extChartAt I α p) +
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) (extChartAt I α p) -
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) (extChartAt I α p)) =
       (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-              (chartGramOnE (I := I) g β d b)
-              (chartTransitionMap (I := I) α β (extChartAt I α p)) +
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
-              (chartGramOnE (I := I) g β d a)
-              (chartTransitionMap (I := I) α β (extChartAt I α p)) -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-              (chartGramOnE (I := I) g β a b)
-              (chartTransitionMap (I := I) α β (extChartAt I α p))) *
-            chartTransitionJacobianEntry (I := I) α β (extChartAt I α p) a i *
-            chartTransitionJacobianEntry (I := I) α β (extChartAt I α p) b j) +
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β d b)
+              (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) +
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β d a)
+              (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) -
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b)
+              (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p))) *
+            Geodesic.Naturality.chartTransitionAtEntry (I := I) α β (extChartAt I α p) a i *
+            Geodesic.Naturality.chartTransitionAtEntry (I := I) α β (extChartAt I α p) b j) +
       2 * ∑ b : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g β d b
-            (chartTransitionMap (I := I) α β (extChartAt I α p)) *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-              (fun z => chartTransitionJacobianEntry (I := I) α β z b j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β d b
+            (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+              (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j)
               (extChartAt I α p) := by
   classical
   set x := extChartAt I α p with hx_def
-  set Tx := chartTransitionMap (I := I) α β x with hTx_def
-  have hx_source : x ∈ chartTransitionSource (I := I) α β :=
-    extChartAt_mem_chartTransitionSource (I := I) α β hp_α hp_β
+  set Tx := Geodesic.Chart.chartTransitionMap (I := I) α β x with hTx_def
+  have hx_source : x ∈ Geodesic.Chart.chartTransitionSource (I := I) α β :=
+    Geodesic.Chart.extChartAt_mem_chartTransitionSource (I := I) α β hp_α hp_β
   set J : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun a r => chartTransitionJacobianEntry (I := I) α β x a r with hJ
+    fun a r => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a r with hJ
   set K : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun l c => chartTransitionJacobianEntry (I := I) β α Tx l c with hK
+    fun l c => Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l c with hK
   set dJ : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Fin (Module.finrank ℝ E) → ℝ :=
-    fun t a r => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) t
-      (fun z => chartTransitionJacobianEntry (I := I) α β z a r) x with hdJ
+    fun t a r => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) t
+      (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a r) x with hdJ
   set Gb : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun a b => chartGramOnE (I := I) g β a b Tx with hGb
+    fun a b => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b Tx with hGb
   set dGb : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Fin (Module.finrank ℝ E) → ℝ :=
-    fun t a b => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) t (chartGramOnE (I := I) g β a b) Tx with hdGb
+    fun t a b => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) t (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b) Tx with hdGb
   have hFR : ∀ a d : Fin (Module.finrank ℝ E),
       ∑ l, J a l * K l d = (if a = d then (1 : ℝ) else 0) := by
     intro a d
-    have h := chartTransitionJacobianEntry_forward_reverse_collapse (I := I) α β hp_α hp_β a d
+    have h := Geodesic.Chart.chartTransitionJacobianEntry_forward_reverse_collapse (I := I) α β hp_α hp_β a d
     simpa [hJ, hK, hx_def, hTx_def] using h
   have hGbsymm : ∀ a b : Fin (Module.finrank ℝ E), Gb a b = Gb b a := by
-    intro a b; rw [hGb]; exact chartGramOnE_symm (I := I) g β a b Tx
+    intro a b; rw [hGb]; exact DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm (I := I) g β a b Tx
   have hSchwarz : ∀ t a r : Fin (Module.finrank ℝ E), dJ t a r = dJ r a t := by
     intro t a r
     rw [hdJ]
     exact partialDeriv_chartTransitionJacobianEntry_swap (I := I) α β a t r hx_source
   have hDG : ∀ t r s : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) t (chartGramOnE (I := I) g α r s) x =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) t (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α r s) x =
         ∑ a, ∑ b, (dJ t a r * J b s * Gb a b
           + J a r * dJ t b s * Gb a b
           + J a r * J b s * (∑ c, J c t * dGb c a b)) := by
@@ -843,9 +791,9 @@ lemma chartChristoffelNumerator_transitionIdentity [I.Boundaryless]
   set C2 : ℝ := ∑ a, ∑ b, J a i * J b j * dGb b d a with hC2
   set C3 : ℝ := ∑ a, ∑ b, J a i * J b j * dGb d a b with hC3
   have hTerm1 :
-      (∑ l, K l d * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) x) =
+      (∑ l, K l d * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) x) =
         A1 + BB + C1 := by
-    have hstep : ∀ l, K l d * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) x =
+    have hstep : ∀ l, K l d * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) x =
         (∑ a, ∑ b, K l d * (dJ i a l * J b j * Gb a b))
           + (∑ a, ∑ b, (K l d * J a l) * (dJ i b j * Gb a b))
           + (∑ a, ∑ b, (K l d * J a l) * (J b j * (∑ c, J c i * dGb c a b))) := by
@@ -884,9 +832,9 @@ lemma chartChristoffelNumerator_transitionIdentity [I.Boundaryless]
         ring]
       rw [Finset.sum_comm]
   have hTerm2 :
-      (∑ l, K l d * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) x) =
+      (∑ l, K l d * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) x) =
         A2 + BB + C2 := by
-    have hstep : ∀ l, K l d * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) x =
+    have hstep : ∀ l, K l d * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) x =
         (∑ a, ∑ b, K l d * (dJ j a l * J b i * Gb a b))
           + (∑ a, ∑ b, (K l d * J a l) * (dJ j b i * Gb a b))
           + (∑ a, ∑ b, (K l d * J a l) * (J b i * (∑ c, J c j * dGb c a b))) := by
@@ -923,9 +871,9 @@ lemma chartChristoffelNumerator_transitionIdentity [I.Boundaryless]
       refine Finset.sum_congr rfl ?_; intro b _
       ring
   have hTerm3 :
-      (∑ l, K l d * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) g α i j) x) =
+      (∑ l, K l d * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) x) =
         A1 + A2 + C3 := by
-    have hstep : ∀ l, K l d * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) g α i j) x =
+    have hstep : ∀ l, K l d * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) x =
         (∑ a, ∑ b, K l d * (dJ l a i * J b j * Gb a b))
           + (∑ a, ∑ b, K l d * (J a i * dJ l b j * Gb a b))
           + (∑ a, ∑ b, J a i * J b j * (∑ c, (K l d * J c l) * dGb c a b)) := by
@@ -992,29 +940,29 @@ lemma chartChristoffelNumerator_transitionIdentity [I.Boundaryless]
       · intro hd; exact absurd (Finset.mem_univ d) hd
   have hSigma :
       (∑ l, K l d *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) x +
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) x -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) g α i j) x)) =
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) x +
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) x -
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) x)) =
         2 * BB + (C1 + C2 - C3) := by
     rw [show (∑ l, K l d *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) x +
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) x -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) g α i j) x)) =
-        (∑ l, K l d * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) x)
-          + (∑ l, K l d * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) x)
-          - (∑ l, K l d * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) g α i j) x) from by
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) x +
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) x -
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) x)) =
+        (∑ l, K l d * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) x)
+          + (∑ l, K l d * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) x)
+          - (∑ l, K l d * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) x) from by
       rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl ?_; intro l _; ring]
     rw [hTerm1, hTerm2, hTerm3]
     ring
-  rw [show (∑ l, chartTransitionJacobianEntry (I := I) β α Tx l d *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) x +
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) x -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) g α i j) x)) =
+  rw [show (∑ l, Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l d *
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) x +
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) x -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) x)) =
       (∑ l, K l d *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) x +
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) x -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) g α i j) x)) from rfl]
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) x +
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) x -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) x)) from rfl]
   rw [hSigma]
   have hRHS_S :
       (∑ a, ∑ b, (dGb a d b + dGb b d a - dGb d a b) * J a i * J b j) =
@@ -1026,16 +974,16 @@ lemma chartChristoffelNumerator_transitionIdentity [I.Boundaryless]
     refine Finset.sum_congr rfl ?_; intro b _
     ring
   rw [show (∑ a, ∑ b,
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartGramOnE (I := I) g β d b) Tx +
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (chartGramOnE (I := I) g β d a) Tx -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartGramOnE (I := I) g β a b) Tx) *
-          chartTransitionJacobianEntry (I := I) α β x a i *
-          chartTransitionJacobianEntry (I := I) α β x b j) =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β d b) Tx +
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β d a) Tx -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b) Tx) *
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a i *
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x b j) =
       (∑ a, ∑ b, (dGb a d b + dGb b d a - dGb d a b) * J a i * J b j) from rfl]
   rw [hRHS_S]
-  rw [show (2 * ∑ b, chartGramOnE (I := I) g β d b Tx *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-          (fun z => chartTransitionJacobianEntry (I := I) α β z b j) x) =
+  rw [show (2 * ∑ b, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β d b Tx *
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+          (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) x) =
       2 * BB from rfl]
   ring
 
@@ -1043,24 +991,24 @@ theorem chartChristoffel_transform [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α β : M) {p : M}
     (hp_α : p ∈ (chartAt H α).source) (hp_β : p ∈ (chartAt H β).source)
     (i j k : Fin (Module.finrank ℝ E)) :
-    chartChristoffel (I := I) g α i j k (extChartAt I α p) =
+    ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α p) =
       (∑ c : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) β α
-            (chartTransitionMap (I := I) α β (extChartAt I α p)) k c *
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+            (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) k c *
           (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g β a b c
-                (chartTransitionMap (I := I) α β (extChartAt I α p)) *
-              chartTransitionJacobianEntry (I := I) α β (extChartAt I α p) a i *
-              chartTransitionJacobianEntry (I := I) α β (extChartAt I α p) b j)) +
+            ChartBridge.Christoffel.chartChristoffel (I := I) g β a b c
+                (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) *
+              Geodesic.Naturality.chartTransitionAtEntry (I := I) α β (extChartAt I α p) a i *
+              Geodesic.Naturality.chartTransitionAtEntry (I := I) α β (extChartAt I α p) b j)) +
       (∑ c : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) β α
-            (chartTransitionMap (I := I) α β (extChartAt I α p)) k c *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-            (fun z => chartTransitionJacobianEntry (I := I) α β z c j)
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+            (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) k c *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+            (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z c j)
             (extChartAt I α p)) := by
   classical
   set x := extChartAt I α p with hx_def
-  set Tx := chartTransitionMap (I := I) α β x with hTx_def
+  set Tx := Geodesic.Chart.chartTransitionMap (I := I) α β x with hTx_def
   have hsymm_α : (extChartAt I α).symm x = p := by
     rw [hx_def]
     have hp_ext_α : p ∈ (extChartAt I α).source := by
@@ -1070,30 +1018,30 @@ theorem chartChristoffel_transform [I.Boundaryless]
     rw [hTx_def, hx_def]
     exact chartTransitionMap_extChartAt_symm (I := I) α β hp_α hp_β
   set K : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun l c => chartTransitionJacobianEntry (I := I) β α Tx l c with hK
+    fun l c => Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l c with hK
   set J : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun a r => chartTransitionJacobianEntry (I := I) α β x a r with hJ
+    fun a r => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a r with hJ
   set Gbinv : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun c d => chartInvGramMatrix (I := I) g β p c d with hGbinv
   set Gb : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun a b => chartGramOnE (I := I) g β a b Tx with hGb
+    fun a b => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b Tx with hGb
   set S : Fin (Module.finrank ℝ E) → ℝ :=
-    fun l => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) x +
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) x -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) g α i j) x with hS
+    fun l => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) x +
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) x -
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) x with hS
   set Sbar : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Fin (Module.finrank ℝ E) → ℝ :=
-    fun a b d => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartGramOnE (I := I) g β d b) Tx +
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (chartGramOnE (I := I) g β d a) Tx -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartGramOnE (I := I) g β a b) Tx with hSbar
+    fun a b d => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β d b) Tx +
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β d a) Tx -
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g β a b) Tx with hSbar
   set dJ : Fin (Module.finrank ℝ E) → ℝ :=
-    fun c => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-      (fun z => chartTransitionJacobianEntry (I := I) α β z c j) x with hdJ
+    fun c => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+      (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z c j) x with hdJ
   have hGammaBar : ∀ a b c : Fin (Module.finrank ℝ E),
-      chartChristoffel (I := I) g β a b c Tx =
+      ChartBridge.Christoffel.chartChristoffel (I := I) g β a b c Tx =
         (1 / 2 : ℝ) * ∑ d, Gbinv c d * Sbar a b d := by
     intro a b c
-    rw [chartChristoffel_def, hsymm_β]
+    rw [ChartBridge.chartChristoffel_def, hsymm_β]
   have hDiag : ∀ c b : Fin (Module.finrank ℝ E),
       ∑ d, Gbinv c d * Gb d b = (if c = b then (1 : ℝ) else 0) := by
     intro c b
@@ -1103,39 +1051,39 @@ theorem chartChristoffel_transform [I.Boundaryless]
       ∑ l, K l d * S l =
         (∑ a, ∑ b, Sbar a b d * J a i * J b j)
           + 2 * ∑ b, Gb d b *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-                (fun z => chartTransitionJacobianEntry (I := I) α β z b j) x := by
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+                (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) x := by
     intro d
     have h := chartChristoffelNumerator_transitionIdentity (I := I) g α β hp_α hp_β i j d
     rw [hK, hS]
-    rw [show (∑ l, chartTransitionJacobianEntry (I := I) β α Tx l d *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) x +
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) x -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) g α i j) x)) =
-        ∑ l, chartTransitionJacobianEntry (I := I) β α
-            (chartTransitionMap (I := I) α β (extChartAt I α p)) l d *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-              (chartGramOnE (I := I) g α l j) (extChartAt I α p) +
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-              (chartGramOnE (I := I) g α l i) (extChartAt I α p) -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
-              (chartGramOnE (I := I) g α i j) (extChartAt I α p)) from rfl]
+    rw [show (∑ l, Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l d *
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) x +
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) x -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) x)) =
+        ∑ l, Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+            (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)) l d *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) (extChartAt I α p) +
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) (extChartAt I α p) -
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
+              (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) (extChartAt I α p)) from rfl]
     rw [h, hSbar, hGb]
   have hMaster : ∀ c : Fin (Module.finrank ℝ E),
       (1 / 2 : ℝ) * ∑ d, Gbinv c d * (∑ l, K l d * S l) =
-        (∑ a, ∑ b, chartChristoffel (I := I) g β a b c Tx * J a i * J b j)
+        (∑ a, ∑ b, ChartBridge.Christoffel.chartChristoffel (I := I) g β a b c Tx * J a i * J b j)
           + dJ c := by
     intro c
     rw [Finset.sum_congr rfl (fun d (_ : d ∈ Finset.univ) =>
       congrArg (fun t => Gbinv c d * t) (hRaw d))]
     rw [show (∑ d, Gbinv c d * ((∑ a, ∑ b, Sbar a b d * J a i * J b j)
           + 2 * ∑ b, Gb d b *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-                (fun z => chartTransitionJacobianEntry (I := I) α β z b j) x)) =
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+                (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) x)) =
         (∑ d, Gbinv c d * (∑ a, ∑ b, Sbar a b d * J a i * J b j))
           + (∑ d, Gbinv c d * (2 * ∑ b, Gb d b *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-                (fun z => chartTransitionJacobianEntry (I := I) α β z b j) x)) from by
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+                (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) x)) from by
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl ?_; intro d _; ring]
     rw [mul_add]
@@ -1147,7 +1095,7 @@ theorem chartChristoffel_transform [I.Boundaryless]
         refine Finset.sum_congr rfl ?_; intro a _
         refine Finset.sum_congr rfl ?_; intro b _
         ring
-      have hRHS : (∑ a, ∑ b, chartChristoffel (I := I) g β a b c Tx * J a i * J b j) =
+      have hRHS : (∑ a, ∑ b, ChartBridge.Christoffel.chartChristoffel (I := I) g β a b c Tx * J a i * J b j) =
           ∑ a, ∑ b, ∑ d, (1 / 2 : ℝ) * (Gbinv c d * Sbar a b d * J a i * J b j) := by
         refine Finset.sum_congr rfl ?_; intro a _
         refine Finset.sum_congr rfl ?_; intro b _
@@ -1161,35 +1109,35 @@ theorem chartChristoffel_transform [I.Boundaryless]
       rw [Finset.sum_comm]
     · rw [hdJ]
       rw [show (∑ d, Gbinv c d * (2 * ∑ b, Gb d b *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-              (fun z => chartTransitionJacobianEntry (I := I) α β z b j) x)) =
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+              (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) x)) =
           2 * ∑ b, (∑ d, Gbinv c d * Gb d b) *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-              (fun z => chartTransitionJacobianEntry (I := I) α β z b j) x from by
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+              (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) x from by
         simp only [Finset.mul_sum, Finset.sum_mul]
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl ?_; intro b _
         refine Finset.sum_congr rfl ?_; intro d _
         ring]
       rw [Finset.sum_congr rfl (fun b (_ : b ∈ Finset.univ) =>
-        show (∑ d, Gbinv c d * Gb d b) * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-            (fun z => chartTransitionJacobianEntry (I := I) α β z b j) x =
-          (if c = b then DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-            (fun z => chartTransitionJacobianEntry (I := I) α β z b j) x else 0) from by
+        show (∑ d, Gbinv c d * Gb d b) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+            (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) x =
+          (if c = b then DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+            (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) x else 0) from by
           rw [hDiag c b]
           by_cases h : c = b
           · rw [ite_eq_left h, ite_eq_left h, one_mul]
           · rw [ite_eq_right h, ite_eq_right h, zero_mul])]
       rw [Finset.sum_ite_eq Finset.univ c
-        (fun b => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-          (fun z => chartTransitionJacobianEntry (I := I) α β z b j) x)]
+        (fun b => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+          (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z b j) x)]
       rw [ite_eq_left (Finset.mem_univ c)]
       ring
-  rw [chartChristoffel_def, hsymm_α]
+  rw [ChartBridge.chartChristoffel_def, hsymm_α]
   rw [show ((1 / 2 : ℝ) * ∑ l, chartInvGramMatrix (I := I) g α p k l *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) x +
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) x -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) g α i j) x)) =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) x +
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) x -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) x)) =
       ∑ c, K k c * ((1 / 2 : ℝ) * ∑ d, Gbinv c d * (∑ l, K l d * S l)) from by
     rw [Finset.mul_sum]
     have hExpand : ∀ l, (1 / 2 : ℝ) * (chartInvGramMatrix (I := I) g α p k l * S l) =
@@ -1203,15 +1151,15 @@ theorem chartChristoffel_transform [I.Boundaryless]
       rw [hK, hGbinv]
       ring
     rw [show (∑ l, (1 / 2 : ℝ) * (chartInvGramMatrix (I := I) g α p k l *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) x +
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) x -
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) g α i j) x))) =
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) x +
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) x -
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) x))) =
           ∑ l, ∑ c, ∑ d, (1 / 2 : ℝ) * (K k c * (K l d * Gbinv c d)) * S l from by
       refine Finset.sum_congr rfl ?_; intro l _
       rw [show chartInvGramMatrix (I := I) g α p k l *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) x +
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) x -
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) g α i j) x) =
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j) x +
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i) x -
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) x) =
           chartInvGramMatrix (I := I) g α p k l * S l from rfl]
       rw [hExpand l]]
     rw [show (∑ c, K k c * ((1 / 2 : ℝ) * ∑ d, Gbinv c d * (∑ l, K l d * S l))) =
@@ -1227,44 +1175,11 @@ theorem chartChristoffel_transform [I.Boundaryless]
   rw [Finset.sum_congr rfl (fun c (_ : c ∈ Finset.univ) =>
     congrArg (fun t => K k c * t) (hMaster c))]
   rw [show (∑ c, K k c *
-        ((∑ a, ∑ b, chartChristoffel (I := I) g β a b c Tx * J a i * J b j) + dJ c)) =
-      (∑ c, K k c * (∑ a, ∑ b, chartChristoffel (I := I) g β a b c Tx * J a i * J b j))
+        ((∑ a, ∑ b, ChartBridge.Christoffel.chartChristoffel (I := I) g β a b c Tx * J a i * J b j) + dJ c)) =
+      (∑ c, K k c * (∑ a, ∑ b, ChartBridge.Christoffel.chartChristoffel (I := I) g β a b c Tx * J a i * J b j))
         + (∑ c, K k c * dJ c) from by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl ?_; intro c _; ring]
-
-lemma chartCoord_chartChristoffelContraction
-    (g : SmoothRiemannianMetric I M) (α : M) (v w y : E)
-    (l : Fin (Module.finrank ℝ E)) :
-    chartCoord (E := E) l
-        (chartChristoffelContraction (I := I) g α v w y) =
-      ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j l y *
-          chartCoord (E := E) i v * chartCoord (E := E) j w := by
-  classical
-  rw [chartChristoffelContraction_def, chartCoord, map_sum, Finsupp.finsetSum_apply]
-  have hbasis : ∀ k : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) l = if k = l then 1 else 0 :=
-    fun k => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr_self_apply k l
-  calc
-    ∑ k : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          ((∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
-            chartCoord (E := E) i v * chartCoord (E := E) j w) •
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) l
-      = ∑ k : Fin (Module.finrank ℝ E),
-          (∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
-            chartCoord (E := E) i v * chartCoord (E := E) j w) *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k) l) := by
-        refine Finset.sum_congr rfl (fun k _ => ?_)
-        rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
-    _ = ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j l y *
-            chartCoord (E := E) i v * chartCoord (E := E) j w := by
-        rw [Finset.sum_eq_single l]
-        · rw [hbasis l]; simp
-        · intro k _ hkl; rw [hbasis k, ite_eq_right hkl]; ring
-        · intro hl; exact absurd (Finset.mem_univ l) hl
 
 private lemma sum5_reorder {n : ℕ}
     (F : Fin n → Fin n → Fin n → Fin n → Fin n → ℝ) :
@@ -1380,122 +1295,122 @@ theorem chartChristoffelContraction_transform [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α β : M) {p : M}
     (hp_α : p ∈ (chartAt H α).source) (hp_β : p ∈ (chartAt H β).source)
     (v w : E) :
-    chartChristoffelContraction (I := I) g α v w (extChartAt I α p) =
-      chartTransitionAt (I := I) β α
-          (chartTransitionMap (I := I) α β (extChartAt I α p))
-          (chartChristoffelContraction (I := I) g β
-            (chartTransitionAt (I := I) α β (extChartAt I α p) v)
-            (chartTransitionAt (I := I) α β (extChartAt I α p) w)
-            (chartTransitionMap (I := I) α β (extChartAt I α p)))
+    Geodesic.Equation.chartChristoffelContraction (I := I) g α v w (extChartAt I α p) =
+      Geodesic.Chart.chartTransitionAt (I := I) β α
+          (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p))
+          (Geodesic.Equation.chartChristoffelContraction (I := I) g β
+            (Geodesic.Chart.chartTransitionAt (I := I) α β (extChartAt I α p) v)
+            (Geodesic.Chart.chartTransitionAt (I := I) α β (extChartAt I α p) w)
+            (Geodesic.Chart.chartTransitionMap (I := I) α β (extChartAt I α p)))
         + chartTransitionSecondDerivCorrection (I := I) α β v w
             (extChartAt I α p) := by
   classical
   set x := extChartAt I α p with hx_def
-  set Tx := chartTransitionMap (I := I) α β x with hTx_def
-  set Jv := chartTransitionAt (I := I) α β x v with hJv
-  set Jw := chartTransitionAt (I := I) α β x w with hJw
-  refine (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).ext_elem (fun l => ?_)
-  change chartCoord (E := E) l
-      (chartChristoffelContraction (I := I) g α v w x) =
-    chartCoord (E := E) l
-      (chartTransitionAt (I := I) β α Tx
-          (chartChristoffelContraction (I := I) g β Jv Jw Tx)
+  set Tx := Geodesic.Chart.chartTransitionMap (I := I) α β x with hTx_def
+  set Jv := Geodesic.Chart.chartTransitionAt (I := I) α β x v with hJv
+  set Jw := Geodesic.Chart.chartTransitionAt (I := I) α β x w with hJw
+  refine (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).ext_elem (fun l => ?_)
+  change Geodesic.Equation.chartCoord (E := E) l
+      (Geodesic.Equation.chartChristoffelContraction (I := I) g α v w x) =
+    Geodesic.Equation.chartCoord (E := E) l
+      (Geodesic.Chart.chartTransitionAt (I := I) β α Tx
+          (Geodesic.Equation.chartChristoffelContraction (I := I) g β Jv Jw Tx)
         + chartTransitionSecondDerivCorrection (I := I) α β v w x)
-  rw [chartCoord_chartChristoffelContraction (I := I) g α v w x l]
+  rw [ParallelTransport.chartCoord_chartChristoffelContraction (I := I) g α v w x l]
   have hcoord_add : ∀ a b : E,
-      chartCoord (E := E) l (a + b) =
-        chartCoord (E := E) l a + chartCoord (E := E) l b := by
-    intro a b; simp [chartCoord, map_add]
+      Geodesic.Equation.chartCoord (E := E) l (a + b) =
+        Geodesic.Equation.chartCoord (E := E) l a + Geodesic.Equation.chartCoord (E := E) l b := by
+    intro a b; simp [Geodesic.Equation.chartCoord, map_add]
   rw [hcoord_add]
   rw [chartCoord_chartTransitionAt (I := I) β α Tx
-    (chartChristoffelContraction (I := I) g β Jv Jw Tx) l]
-  have hcorr : chartCoord (E := E) l
+    (Geodesic.Equation.chartChristoffelContraction (I := I) g β Jv Jw Tx) l]
+  have hcorr : Geodesic.Equation.chartCoord (E := E) l
       (chartTransitionSecondDerivCorrection (I := I) α β v w x) =
       ∑ c : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) β α Tx l c *
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l c *
           (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-              (fun z => chartTransitionJacobianEntry (I := I) α β z c j) x *
-              chartCoord (E := E) i v * chartCoord (E := E) j w) := by
-    rw [chartTransitionSecondDerivCorrection_def, chartCoord, map_sum,
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+              (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z c j) x *
+              Geodesic.Equation.chartCoord (E := E) i v * Geodesic.Equation.chartCoord (E := E) j w) := by
+    rw [chartTransitionSecondDerivCorrection_def, Geodesic.Equation.chartCoord, map_sum,
       Finsupp.finsetSum_apply]
     rw [← hTx_def]
     rw [Finset.sum_eq_single_of_mem l (Finset.mem_univ l)]
     · rw [map_smul, Finsupp.smul_apply, smul_eq_mul,
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr_self_apply l l, ite_eq_left rfl, mul_one]
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr_self_apply l l, ite_eq_left rfl, mul_one]
     · intro k _ hkl
       rw [map_smul, Finsupp.smul_apply, smul_eq_mul,
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr_self_apply k l, ite_eq_right hkl, mul_zero]
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr_self_apply k l, ite_eq_right hkl, mul_zero]
   rw [hcorr]
   have hinner : ∀ c : Fin (Module.finrank ℝ E),
-      chartCoord (E := E) c
-          (chartChristoffelContraction (I := I) g β Jv Jw Tx) =
+      Geodesic.Equation.chartCoord (E := E) c
+          (Geodesic.Equation.chartChristoffelContraction (I := I) g β Jv Jw Tx) =
         ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g β a b c Tx *
-            (∑ i, chartTransitionJacobianEntry (I := I) α β x a i *
-              chartCoord (E := E) i v) *
-            (∑ j, chartTransitionJacobianEntry (I := I) α β x b j *
-              chartCoord (E := E) j w) := by
+          ChartBridge.Christoffel.chartChristoffel (I := I) g β a b c Tx *
+            (∑ i, Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a i *
+              Geodesic.Equation.chartCoord (E := E) i v) *
+            (∑ j, Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x b j *
+              Geodesic.Equation.chartCoord (E := E) j w) := by
     intro c
-    rw [chartCoord_chartChristoffelContraction (I := I) g β Jv Jw Tx c]
+    rw [ParallelTransport.chartCoord_chartChristoffelContraction (I := I) g β Jv Jw Tx c]
     refine Finset.sum_congr rfl (fun a _ => ?_)
     refine Finset.sum_congr rfl (fun b _ => ?_)
     rw [hJv, hJw,
       chartCoord_chartTransitionAt (I := I) α β x v a,
       chartCoord_chartTransitionAt (I := I) α β x w b]
   rw [Finset.sum_congr rfl (fun c (_ : c ∈ Finset.univ) =>
-    congrArg (fun t => chartTransitionJacobianEntry (I := I) β α Tx l c * t)
+    congrArg (fun t => Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l c * t)
       (hinner c))]
   have htrans : ∀ i j : Fin (Module.finrank ℝ E),
-      chartChristoffel (I := I) g α i j l x =
-        (∑ c, chartTransitionJacobianEntry (I := I) β α Tx l c *
-          (∑ a, ∑ b, chartChristoffel (I := I) g β a b c Tx *
-            chartTransitionJacobianEntry (I := I) α β x a i *
-            chartTransitionJacobianEntry (I := I) α β x b j)) +
-        (∑ c, chartTransitionJacobianEntry (I := I) β α Tx l c *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-            (fun z => chartTransitionJacobianEntry (I := I) α β z c j) x) := by
+      ChartBridge.Christoffel.chartChristoffel (I := I) g α i j l x =
+        (∑ c, Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l c *
+          (∑ a, ∑ b, ChartBridge.Christoffel.chartChristoffel (I := I) g β a b c Tx *
+            Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a i *
+            Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x b j)) +
+        (∑ c, Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l c *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+            (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z c j) x) := by
     intro i j
     rw [hx_def, hTx_def]
     exact chartChristoffel_transform (I := I) g α β hp_α hp_β i j l
   calc
-    (∑ i, ∑ j, chartChristoffel (I := I) g α i j l x *
-        chartCoord (E := E) i v * chartCoord (E := E) j w)
+    (∑ i, ∑ j, ChartBridge.Christoffel.chartChristoffel (I := I) g α i j l x *
+        Geodesic.Equation.chartCoord (E := E) i v * Geodesic.Equation.chartCoord (E := E) j w)
       = ∑ i, ∑ j,
-          (((∑ c, chartTransitionJacobianEntry (I := I) β α Tx l c *
-            (∑ a, ∑ b, chartChristoffel (I := I) g β a b c Tx *
-              chartTransitionJacobianEntry (I := I) α β x a i *
-              chartTransitionJacobianEntry (I := I) α β x b j)) +
-          (∑ c, chartTransitionJacobianEntry (I := I) β α Tx l c *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-              (fun z => chartTransitionJacobianEntry (I := I) α β z c j) x))
-            * chartCoord (E := E) i v * chartCoord (E := E) j w) := by
+          (((∑ c, Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l c *
+            (∑ a, ∑ b, ChartBridge.Christoffel.chartChristoffel (I := I) g β a b c Tx *
+              Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a i *
+              Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x b j)) +
+          (∑ c, Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l c *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+              (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z c j) x))
+            * Geodesic.Equation.chartCoord (E := E) i v * Geodesic.Equation.chartCoord (E := E) j w) := by
         refine Finset.sum_congr rfl (fun i _ => ?_)
         refine Finset.sum_congr rfl (fun j _ => ?_)
         rw [htrans i j]
-    _ = (∑ c, chartTransitionJacobianEntry (I := I) β α Tx l c *
-            (∑ a, ∑ b, chartChristoffel (I := I) g β a b c Tx *
-              (∑ i, chartTransitionJacobianEntry (I := I) α β x a i *
-                chartCoord (E := E) i v) *
-              (∑ j, chartTransitionJacobianEntry (I := I) α β x b j *
-                chartCoord (E := E) j w)))
-        + (∑ c, chartTransitionJacobianEntry (I := I) β α Tx l c *
+    _ = (∑ c, Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l c *
+            (∑ a, ∑ b, ChartBridge.Christoffel.chartChristoffel (I := I) g β a b c Tx *
+              (∑ i, Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a i *
+                Geodesic.Equation.chartCoord (E := E) i v) *
+              (∑ j, Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x b j *
+                Geodesic.Equation.chartCoord (E := E) j w)))
+        + (∑ c, Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l c *
             (∑ i, ∑ j,
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-                (fun z => chartTransitionJacobianEntry (I := I) α β z c j) x *
-                chartCoord (E := E) i v * chartCoord (E := E) j w)) := by
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+                (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z c j) x *
+                Geodesic.Equation.chartCoord (E := E) i v * Geodesic.Equation.chartCoord (E := E) j w)) := by
         rw [chartTransitionContractionReorderMain
-              (fun c => chartTransitionJacobianEntry (I := I) β α Tx l c)
-              (fun a b c => chartChristoffel (I := I) g β a b c Tx)
-              (fun a i => chartTransitionJacobianEntry (I := I) α β x a i)
-              (fun i => chartCoord (E := E) i v)
-              (fun j => chartCoord (E := E) j w)]
+              (fun c => Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l c)
+              (fun a b c => ChartBridge.Christoffel.chartChristoffel (I := I) g β a b c Tx)
+              (fun a i => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a i)
+              (fun i => Geodesic.Equation.chartCoord (E := E) i v)
+              (fun j => Geodesic.Equation.chartCoord (E := E) j w)]
         rw [chartTransitionContractionReorderCorrection
-              (fun c => chartTransitionJacobianEntry (I := I) β α Tx l c)
-              (fun c i j => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-                (fun z => chartTransitionJacobianEntry (I := I) α β z c j) x)
-              (fun i => chartCoord (E := E) i v)
-              (fun j => chartCoord (E := E) j w)]
+              (fun c => Geodesic.Naturality.chartTransitionAtEntry (I := I) β α Tx l c)
+              (fun c i j => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+                (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z c j) x)
+              (fun i => Geodesic.Equation.chartCoord (E := E) i v)
+              (fun j => Geodesic.Equation.chartCoord (E := E) j w)]
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl (fun i _ => ?_)
         rw [← Finset.sum_add_distrib]
@@ -1505,15 +1420,15 @@ theorem chartChristoffelContraction_transform [I.Boundaryless]
 omit [IsManifold I ∞ M] in
 lemma fderiv_chartTransitionJacobianEntry_eq_sum_partialDeriv
     (α β : M) (a i : Fin (Module.finrank ℝ E)) (y v : E) :
-    fderiv ℝ (fun z => chartTransitionJacobianEntry (I := I) α β z a i) y v =
+    fderiv ℝ (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i) y v =
       ∑ k : Fin (Module.finrank ℝ E),
-        chartCoord (E := E) k v *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-            (fun z => chartTransitionJacobianEntry (I := I) α β z a i) y := by
+        Geodesic.Equation.chartCoord (E := E) k v *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+            (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i) y := by
   classical
   have hv : v = ∑ k : Fin (Module.finrank ℝ E),
-      chartCoord (E := E) k v • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
-    conv_lhs => rw [← (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr v]
+      Geodesic.Equation.chartCoord (E := E) k v • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k := by
+    conv_lhs => rw [← (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr v]
     rfl
   conv_lhs => rw [hv]
   rw [map_sum]
@@ -1525,19 +1440,19 @@ theorem chartTransitionJacobianEntry_comp_hasDerivAt [I.Boundaryless]
     (α β : M) (a i : Fin (Module.finrank ℝ E))
     {cE : ℝ → E} {cE' : ℝ → E} {t : ℝ}
     (hc : HasDerivAt cE (cE' t) t)
-    (hmem : cE t ∈ chartTransitionSource (I := I) α β) :
-    HasDerivAt (fun s => chartTransitionJacobianEntry (I := I) α β (cE s) a i)
+    (hmem : cE t ∈ Geodesic.Chart.chartTransitionSource (I := I) α β) :
+    HasDerivAt (fun s => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β (cE s) a i)
       (∑ k : Fin (Module.finrank ℝ E),
-        chartCoord (E := E) k (cE' t) *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-            (fun z => chartTransitionJacobianEntry (I := I) α β z a i) (cE t)) t := by
+        Geodesic.Equation.chartCoord (E := E) k (cE' t) *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+            (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i) (cE t)) t := by
   classical
   have hdiff : DifferentiableAt ℝ
-      (fun z => chartTransitionJacobianEntry (I := I) α β z a i) (cE t) :=
+      (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i) (cE t) :=
     chartTransitionJacobianEntry_differentiableAt (I := I) α β a i hmem
   have hchain : HasDerivAt
-      (fun s => chartTransitionJacobianEntry (I := I) α β (cE s) a i)
-      (fderiv ℝ (fun z => chartTransitionJacobianEntry (I := I) α β z a i) (cE t)
+      (fun s => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β (cE s) a i)
+      (fderiv ℝ (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i) (cE t)
         (cE' t)) t :=
     hdiff.hasFDerivAt.comp_hasDerivAt t hc
   rw [fderiv_chartTransitionJacobianEntry_eq_sum_partialDeriv (I := I) α β a i] at hchain
@@ -1547,58 +1462,58 @@ theorem chartCoord_chartTransitionAt_comp_hasDerivAt [I.Boundaryless]
     (α β : M) (a : Fin (Module.finrank ℝ E)) (v : E)
     {cE : ℝ → E} {cE' : ℝ → E} {t : ℝ}
     (hc : HasDerivAt cE (cE' t) t)
-    (hmem : cE t ∈ chartTransitionSource (I := I) α β) :
+    (hmem : cE t ∈ Geodesic.Chart.chartTransitionSource (I := I) α β) :
     HasDerivAt
-      (fun s => chartCoord (E := E) a (chartTransitionAt (I := I) α β (cE s) v))
+      (fun s => Geodesic.Equation.chartCoord (E := E) a (Geodesic.Chart.chartTransitionAt (I := I) α β (cE s) v))
       (∑ i : Fin (Module.finrank ℝ E),
         (∑ k : Fin (Module.finrank ℝ E),
-          chartCoord (E := E) k (cE' t) *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-              (fun z => chartTransitionJacobianEntry (I := I) α β z a i) (cE t)) *
-          chartCoord (E := E) i v) t := by
+          Geodesic.Equation.chartCoord (E := E) k (cE' t) *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+              (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i) (cE t)) *
+          Geodesic.Equation.chartCoord (E := E) i v) t := by
   classical
-  have hfun : (fun s => chartCoord (E := E) a
-        (chartTransitionAt (I := I) α β (cE s) v)) =
+  have hfun : (fun s => Geodesic.Equation.chartCoord (E := E) a
+        (Geodesic.Chart.chartTransitionAt (I := I) α β (cE s) v)) =
       (fun s => ∑ i : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) α β (cE s) a i *
-          chartCoord (E := E) i v) := by
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β (cE s) a i *
+          Geodesic.Equation.chartCoord (E := E) i v) := by
     funext s
     rw [chartCoord_chartTransitionAt (I := I) α β (cE s) v a]
   rw [hfun]
   refine HasDerivAt.fun_sum (fun i _ => ?_)
-  have hJ : HasDerivAt (fun s => chartTransitionJacobianEntry (I := I) α β (cE s) a i)
+  have hJ : HasDerivAt (fun s => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β (cE s) a i)
       (∑ k : Fin (Module.finrank ℝ E),
-        chartCoord (E := E) k (cE' t) *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-            (fun z => chartTransitionJacobianEntry (I := I) α β z a i) (cE t)) t :=
+        Geodesic.Equation.chartCoord (E := E) k (cE' t) *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+            (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a i) (cE t)) t :=
     chartTransitionJacobianEntry_comp_hasDerivAt (I := I) α β a i hc hmem
-  simpa using hJ.mul_const (chartCoord (E := E) i v)
+  simpa using hJ.mul_const (Geodesic.Equation.chartCoord (E := E) i v)
 
 lemma chartCoord_fderiv_chartTransitionAt [I.Boundaryless]
-    (α β : M) {x : E} (hx : x ∈ chartTransitionSource (I := I) α β)
+    (α β : M) {x : E} (hx : x ∈ Geodesic.Chart.chartTransitionSource (I := I) α β)
     (a : Fin (Module.finrank ℝ E)) (v w : E) :
-    chartCoord (E := E) a
-        ((fderiv ℝ (fun z => chartTransitionAt (I := I) α β z) x v) w) =
+    Geodesic.Equation.chartCoord (E := E) a
+        ((fderiv ℝ (fun z => Geodesic.Chart.chartTransitionAt (I := I) α β z) x v) w) =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-          (fun z => chartTransitionJacobianEntry (I := I) α β z a j) x *
-          chartCoord (E := E) i v * chartCoord (E := E) j w := by
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+          (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a j) x *
+          Geodesic.Equation.chartCoord (E := E) i v * Geodesic.Equation.chartCoord (E := E) j w := by
   classical
-  set A : E → (E →L[ℝ] E) := fun z => chartTransitionAt (I := I) α β z with hA
+  set A : E → (E →L[ℝ] E) := fun z => Geodesic.Chart.chartTransitionAt (I := I) α β z with hA
   have hcA : DifferentiableAt ℝ A x := by
-    have h_open : IsOpen (chartTransitionSource (I := I) α β) :=
-      chartTransitionSource_isOpen (I := I) α β
+    have h_open : IsOpen (Geodesic.Chart.chartTransitionSource (I := I) α β) :=
+      Geodesic.Chart.chartTransitionSource_isOpen (I := I) α β
     have hcd : ContDiffOn ℝ ∞
-        (fun z => (chartTransitionAt (I := I) α β z : E →L[ℝ] E))
-        (chartTransitionSource (I := I) α β) :=
-      chartTransitionAt_smooth (I := I) α β
+        (fun z => (Geodesic.Chart.chartTransitionAt (I := I) α β z : E →L[ℝ] E))
+        (Geodesic.Chart.chartTransitionSource (I := I) α β) :=
+      Geodesic.Chart.chartTransitionAt_smooth (I := I) α β
     exact (hcd.contDiffAt (h_open.mem_nhds hx)).differentiableAt (by simp)
   set coordCLM : E →L[ℝ] ℝ :=
-    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord a) with hcoordCLM
+    LinearMap.toContinuousLinearMap ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord a) with hcoordCLM
   set eval : (E →L[ℝ] E) →L[ℝ] ℝ :=
     coordCLM.comp (ContinuousLinearMap.apply ℝ E w) with heval
   have hstep1 :
-      chartCoord (E := E) a ((fderiv ℝ A x v) w) = eval (fderiv ℝ A x v) := by
+      Geodesic.Equation.chartCoord (E := E) a ((fderiv ℝ A x v) w) = eval (fderiv ℝ A x v) := by
     rw [heval, ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply,
       hcoordCLM]
     simp only [LinearMap.coe_toContinuousLinearMap', Module.Basis.coord_apply]
@@ -1611,23 +1526,23 @@ lemma chartCoord_fderiv_chartTransitionAt [I.Boundaryless]
     rfl
   have heval_eq : (fun z => eval (A z)) =
       (fun z => ∑ j : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) α β z a j * chartCoord (E := E) j w) := by
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a j * Geodesic.Equation.chartCoord (E := E) j w) := by
     funext z
     rw [heval, ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply, hA,
       hcoordCLM]
     simp only [LinearMap.coe_toContinuousLinearMap', Module.Basis.coord_apply]
-    change chartCoord (E := E) a (chartTransitionAt (I := I) α β z w) = _
+    change Geodesic.Equation.chartCoord (E := E) a (Geodesic.Chart.chartTransitionAt (I := I) α β z w) = _
     exact chartCoord_chartTransitionAt (I := I) α β z w a
   rw [hstep1, hstep2, heval_eq]
   have hsum_fderiv :
       fderiv ℝ (fun z => ∑ j : Fin (Module.finrank ℝ E),
-          chartTransitionJacobianEntry (I := I) α β z a j * chartCoord (E := E) j w) x v =
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a j * Geodesic.Equation.chartCoord (E := E) j w) x v =
         ∑ j : Fin (Module.finrank ℝ E),
-          fderiv ℝ (fun z => chartTransitionJacobianEntry (I := I) α β z a j *
-            chartCoord (E := E) j w) x v := by
+          fderiv ℝ (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a j *
+            Geodesic.Equation.chartCoord (E := E) j w) x v := by
     have hdiff : ∀ j : Fin (Module.finrank ℝ E),
-        DifferentiableAt ℝ (fun z => chartTransitionJacobianEntry (I := I) α β z a j *
-          chartCoord (E := E) j w) x := by
+        DifferentiableAt ℝ (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a j *
+          Geodesic.Equation.chartCoord (E := E) j w) x := by
       intro j
       exact (chartTransitionJacobianEntry_differentiableAt (I := I) α β a j hx).mul_const _
     rw [fderiv_fun_sum (fun j _ => hdiff j)]
@@ -1635,12 +1550,12 @@ lemma chartCoord_fderiv_chartTransitionAt [I.Boundaryless]
   rw [hsum_fderiv]
   have hLHS_expand :
       (∑ j : Fin (Module.finrank ℝ E),
-          fderiv ℝ (fun z => chartTransitionJacobianEntry (I := I) α β z a j *
-            chartCoord (E := E) j w) x v) =
+          fderiv ℝ (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a j *
+            Geodesic.Equation.chartCoord (E := E) j w) x v) =
         ∑ j : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-            (fun z => chartTransitionJacobianEntry (I := I) α β z a j) x *
-            chartCoord (E := E) i v * chartCoord (E := E) j w := by
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+            (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z a j) x *
+            Geodesic.Equation.chartCoord (E := E) i v * Geodesic.Equation.chartCoord (E := E) j w := by
     refine Finset.sum_congr rfl (fun j _ => ?_)
     rw [fderiv_mul_const (chartTransitionJacobianEntry_differentiableAt (I := I) α β a j hx) _]
     rw [smul_apply, smul_eq_mul]
@@ -1652,67 +1567,67 @@ lemma chartCoord_fderiv_chartTransitionAt [I.Boundaryless]
   rw [Finset.sum_comm]
 
 lemma fderiv_chartTransitionAt_apply_eq_pushCorrection [I.Boundaryless]
-    (α β : M) {x : E} (hx : x ∈ chartTransitionSource (I := I) α β) (v w : E) :
-    (fderiv ℝ (fun z => chartTransitionAt (I := I) α β z) x v) w =
-      chartTransitionAt (I := I) α β x
+    (α β : M) {x : E} (hx : x ∈ Geodesic.Chart.chartTransitionSource (I := I) α β) (v w : E) :
+    (fderiv ℝ (fun z => Geodesic.Chart.chartTransitionAt (I := I) α β z) x v) w =
+      Geodesic.Chart.chartTransitionAt (I := I) α β x
         (chartTransitionSecondDerivCorrection (I := I) α β v w x) := by
   classical
-  refine (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).ext_elem (fun a => ?_)
-  change chartCoord (E := E) a
-      ((fderiv ℝ (fun z => chartTransitionAt (I := I) α β z) x v) w) =
-    chartCoord (E := E) a
-      (chartTransitionAt (I := I) α β x
+  refine (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).ext_elem (fun a => ?_)
+  change Geodesic.Equation.chartCoord (E := E) a
+      ((fderiv ℝ (fun z => Geodesic.Chart.chartTransitionAt (I := I) α β z) x v) w) =
+    Geodesic.Equation.chartCoord (E := E) a
+      (Geodesic.Chart.chartTransitionAt (I := I) α β x
         (chartTransitionSecondDerivCorrection (I := I) α β v w x))
   rw [chartCoord_fderiv_chartTransitionAt (I := I) α β hx a v w]
   rw [chartCoord_chartTransitionAt (I := I) α β x
     (chartTransitionSecondDerivCorrection (I := I) α β v w x) a]
   have hcorrCoord : ∀ c : Fin (Module.finrank ℝ E),
-      chartCoord (E := E) c
+      Geodesic.Equation.chartCoord (E := E) c
           (chartTransitionSecondDerivCorrection (I := I) α β v w x) =
         ∑ d : Fin (Module.finrank ℝ E),
-          chartTransitionJacobianEntry (I := I) β α
-            (chartTransitionMap (I := I) α β x) c d *
+          Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+            (Geodesic.Chart.chartTransitionMap (I := I) α β x) c d *
             (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-                (fun z => chartTransitionJacobianEntry (I := I) α β z d j) x *
-                chartCoord (E := E) i v * chartCoord (E := E) j w) := by
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+                (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z d j) x *
+                Geodesic.Equation.chartCoord (E := E) i v * Geodesic.Equation.chartCoord (E := E) j w) := by
     intro c
-    rw [chartTransitionSecondDerivCorrection_def, chartCoord, map_sum,
+    rw [chartTransitionSecondDerivCorrection_def, Geodesic.Equation.chartCoord, map_sum,
       Finsupp.finsetSum_apply]
     rw [Finset.sum_eq_single_of_mem c (Finset.mem_univ c)]
     · rw [map_smul, Finsupp.smul_apply, smul_eq_mul,
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr_self_apply c c, ite_eq_left rfl, mul_one]
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr_self_apply c c, ite_eq_left rfl, mul_one]
     · intro k _ hkc
       rw [map_smul, Finsupp.smul_apply, smul_eq_mul,
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr_self_apply k c, ite_eq_right hkc, mul_zero]
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr_self_apply k c, ite_eq_right hkc, mul_zero]
   rw [Finset.sum_congr rfl (fun c (_ : c ∈ Finset.univ) =>
-    congrArg (fun t => chartTransitionJacobianEntry (I := I) α β x a c * t) (hcorrCoord c))]
+    congrArg (fun t => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a c * t) (hcorrCoord c))]
   set D : Fin (Module.finrank ℝ E) → ℝ := fun d =>
     ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-        (fun z => chartTransitionJacobianEntry (I := I) α β z d j) x *
-        chartCoord (E := E) i v * chartCoord (E := E) j w with hD_def
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
+        (fun z => Geodesic.Naturality.chartTransitionAtEntry (I := I) α β z d j) x *
+        Geodesic.Equation.chartCoord (E := E) i v * Geodesic.Equation.chartCoord (E := E) j w with hD_def
   symm
   calc
     (∑ c : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) α β x a c *
+        Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a c *
           (∑ d : Fin (Module.finrank ℝ E),
-            chartTransitionJacobianEntry (I := I) β α
-              (chartTransitionMap (I := I) α β x) c d * D d))
+            Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+              (Geodesic.Chart.chartTransitionMap (I := I) α β x) c d * D d))
         = ∑ d : Fin (Module.finrank ℝ E),
             (∑ c : Fin (Module.finrank ℝ E),
-              chartTransitionJacobianEntry (I := I) α β x a c *
-                chartTransitionJacobianEntry (I := I) β α
-                  (chartTransitionMap (I := I) α β x) c d) * D d := by
+              Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a c *
+                Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+                  (Geodesic.Chart.chartTransitionMap (I := I) α β x) c d) * D d := by
           rw [show (∑ c : Fin (Module.finrank ℝ E),
-                chartTransitionJacobianEntry (I := I) α β x a c *
+                Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a c *
                   (∑ d : Fin (Module.finrank ℝ E),
-                    chartTransitionJacobianEntry (I := I) β α
-                      (chartTransitionMap (I := I) α β x) c d * D d)) =
+                    Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+                      (Geodesic.Chart.chartTransitionMap (I := I) α β x) c d * D d)) =
               ∑ c : Fin (Module.finrank ℝ E), ∑ d : Fin (Module.finrank ℝ E),
-                chartTransitionJacobianEntry (I := I) α β x a c *
-                  (chartTransitionJacobianEntry (I := I) β α
-                    (chartTransitionMap (I := I) α β x) c d * D d) from by
+                Geodesic.Naturality.chartTransitionAtEntry (I := I) α β x a c *
+                  (Geodesic.Naturality.chartTransitionAtEntry (I := I) β α
+                    (Geodesic.Chart.chartTransitionMap (I := I) α β x) c d * D d) from by
             refine Finset.sum_congr rfl (fun c _ => ?_)
             rw [Finset.mul_sum]]
           rw [Finset.sum_comm]
@@ -1723,14 +1638,14 @@ lemma fderiv_chartTransitionAt_apply_eq_pushCorrection [I.Boundaryless]
     _ = ∑ d : Fin (Module.finrank ℝ E),
             (if a = d then (1 : ℝ) else 0) * D d := by
           refine Finset.sum_congr rfl (fun d _ => ?_)
-          rw [chartTransitionJacobianEntry_reverse_mul_sum (I := I) α β hx a d]
+          rw [Geodesic.Chart.chartTransitionJacobianEntry_reverse_mul_sum (I := I) α β hx a d]
     _ = D a := by
           rw [Finset.sum_eq_single_of_mem a (Finset.mem_univ a)]
           · rw [ite_eq_left rfl, one_mul]
           · intro k _ hka
             rw [ite_eq_right (fun h => hka h.symm), zero_mul]
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart

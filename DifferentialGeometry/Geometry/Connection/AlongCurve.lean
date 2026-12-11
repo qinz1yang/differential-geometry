@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ConnectionForm
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm
+
+@[expose] public section
 
 noncomputable section
 
@@ -55,6 +59,14 @@ def derivAlongWithin (cov : CovariantDerivative I F V)
       cov.connectionForm e (γ t)
       (mfderivWithin 𝓘(ℝ, ℝ) I γ J t ((NormedSpace.fromTangentSpace t).symm 1))
         (e.continuousLinearMapAt ℝ (γ t) (Z t)))
+
+theorem derivAlongWithin_connection_congr
+    (D C : CovariantDerivative I F V)
+    (γ : ℝ → M) (Z : ∀ t : ℝ, V (γ t)) (J : Set ℝ) (t : ℝ)
+    (hDC : ∀ σ : (y : M) → V y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) (γ t) → D σ (γ t) = C σ (γ t)) :
+    D.derivAlongWithin γ Z J t = C.derivAlongWithin γ Z J t := by
+  simp only [derivAlongWithin, connectionForm_congr D C hDC]
 
 theorem derivAlongWithin_eq_zero_of_not_uniqueDiffWithinAt
     (cov : CovariantDerivative I F V)
@@ -260,13 +272,6 @@ theorem derivAlongWithin_mono (cov : CovariantDerivative I F V)
     hγ.mfderivWithin_mono hK.uniqueMDiffWithinAt hKJ,
     (hcoord.hasDerivWithinAt.mono hKJ).derivWithin hK]
 
-theorem derivAlongWithin_congr_set (cov : CovariantDerivative I F V)
-    {γ : ℝ → M} {Z : ∀ t : ℝ, V (γ t)} {J K : Set ℝ} {t : ℝ}
-    (hJK : J =ᶠ[𝓝 t] K) :
-    cov.derivAlongWithin γ Z J t = cov.derivAlongWithin γ Z K t := by
-  dsimp only [derivAlongWithin]
-  rw [derivWithin_congr_set hJK, mfderivWithin_congr_set hJK]
-
 theorem derivAlongWithin_eq_zero_mono (cov : CovariantDerivative I F V)
     {γ : ℝ → M} {Z : ∀ t : ℝ, V (γ t)} {J K : Set ℝ} {t : ℝ}
     (hZ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
@@ -412,7 +417,7 @@ theorem parallel_piecewise_on_Icc
   · have hts : t ∈ Icc a c := ⟨ht.1, htc.le⟩
     have hdom : Icc a c =ᶠ[𝓝 t] Icc a b := by
       filter_upwards [Iio_mem_nhds htc] with s hs
-      exact propext ⟨fun h => ⟨h.1, h.2.trans hc.2⟩, fun h => ⟨h.1, hs.le⟩⟩
+      exact ⟨fun h => ⟨h.1, h.2.trans hc.2⟩, fun h => ⟨h.1, hs.le⟩⟩
     have hZfull : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
         (fun s => (⟨γ s, Z s⟩ : TotalSpace F V)) (Icc a b) t :=
       (mdifferentiableWithinAt_congr_set hdom).mp (hZ t hts)
@@ -423,8 +428,11 @@ theorem parallel_piecewise_on_Icc
     refine ⟨hZfull.congr_of_eventuallyEq ?_ ?_, ?_⟩
     · exact hUZ.mono fun s hs => congrArg (fun v => (⟨γ s, v⟩ : TotalSpace F V)) hs
     · exact congrArg (fun v => (⟨γ t, v⟩ : TotalSpace F V)) hUZt
-    · rw [cov.derivAlongWithin_congr_of_eventuallyEq hUZ hUZt,
-        ← cov.derivAlongWithin_congr_set (γ := γ) (Z := Z) hdom]
+    · have hdom' : cov.derivAlongWithin γ Z (Icc a c) t =
+          cov.derivAlongWithin γ Z (Icc a b) t := by
+        dsimp only [CovariantDerivative.derivAlongWithin]
+        rw [derivWithin_congr_set hdom, mfderivWithin_congr_set hdom]
+      rw [cov.derivAlongWithin_congr_of_eventuallyEq hUZ hUZt, ← hdom']
       exact hZpar t hts
   · subst t
     exact parallel_piecewise_at cov hac' hcb' (hγ c hc)
@@ -433,7 +441,7 @@ theorem parallel_piecewise_on_Icc
   · have hts : t ∈ Icc c b := ⟨hct.le, ht.2⟩
     have hdom : Icc c b =ᶠ[𝓝 t] Icc a b := by
       filter_upwards [Ioi_mem_nhds hct] with s hs
-      exact propext ⟨fun h => ⟨hc.1.trans h.1, h.2⟩, fun h => ⟨hs.le, h.2⟩⟩
+      exact ⟨fun h => ⟨hc.1.trans h.1, h.2⟩, fun h => ⟨hs.le, h.2⟩⟩
     have hWfull : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
         (fun s => (⟨γ s, W s⟩ : TotalSpace F V)) (Icc a b) t :=
       (mdifferentiableWithinAt_congr_set hdom).mp (hW t hts)
@@ -444,8 +452,11 @@ theorem parallel_piecewise_on_Icc
     refine ⟨hWfull.congr_of_eventuallyEq ?_ ?_, ?_⟩
     · exact hUW.mono fun s hs => congrArg (fun v => (⟨γ s, v⟩ : TotalSpace F V)) hs
     · exact congrArg (fun v => (⟨γ t, v⟩ : TotalSpace F V)) hUWt
-    · rw [cov.derivAlongWithin_congr_of_eventuallyEq hUW hUWt,
-        ← cov.derivAlongWithin_congr_set (γ := γ) (Z := W) hdom]
+    · have hdom' : cov.derivAlongWithin γ W (Icc c b) t =
+          cov.derivAlongWithin γ W (Icc a b) t := by
+        dsimp only [CovariantDerivative.derivAlongWithin]
+        rw [derivWithin_congr_set hdom, mfderivWithin_congr_set hdom]
+      rw [cov.derivAlongWithin_congr_of_eventuallyEq hUW hUWt, ← hdom']
       exact hWpar t hts
 
 end CovariantDerivative

@@ -1,29 +1,76 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
+module
 
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.AnnulusLongCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.Fintype.Sigma
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
 
-/-!
-# Concrete systems and trivial product refinements
-
-Product pieces retain their full external collars under the trivial piece refinement.
-The examples distinguish the general closed-base cut system from planar elementary pieces.
-A radial annulus fold gives an actual old self-seam on three circles, with two distinct ports.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
 
@@ -36,7 +83,7 @@ def elementaryTrivialPieceSystem (i : Fin E.toTorus.components.count) :
   base j := (E.piece i).base
   map j := (E.piece i).trivialization
   smooth j := (E.piece i).trivialization.contMDiff
-  mfderiv_bijective j q := bijective_mfderiv_of_isLocalDiffeomorphAt
+  mfderiv_bijective j q := DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv
     ((E.piece i).trivialization.isLocalDiffeomorph q)
   covers := eq_univ_of_forall fun q =>
     mem_iUnion.2 ⟨⟨0, Nat.one_pos⟩, (E.piece i).trivialization.surjective q⟩
@@ -91,7 +138,6 @@ theorem elementaryTrivialPieceRefinement_collar (m : Fin E.toTorus.externalCount
   (elementaryTrivialPieceRefinement E).toProductRefinement.toElementaryPresentation_external_collar
     m hp
 
-
 theorem elementaryTrivialPieceRefinement_counts :
     (elementaryTrivialPresentation E).toTorus.components.count = E.toTorus.components.count ∧
       (elementaryTrivialPresentation E).toTorus.pairing.count = E.toTorus.pairing.count ∧
@@ -117,11 +163,10 @@ theorem elementarySubCollar_pieceRefinement :
 theorem elementaryTrivialPieceRefinement_zero (m : Fin E.toTorus.externalCount) (t : Torus) :
     (elementaryTrivialPresentation E).toTorus.external.collar m (t, halfZero) =
       E.toTorus.external.collar m (t, halfZero) :=
-  elementaryTrivialPieceRefinement_collar E m (zero_mem_halfCollarSource t)
+  @elementaryTrivialPieceRefinement_collar W E m (t, halfZero)
+    (zero_mem_halfCollarSource t)
 
-namespace ElementarizeSelfSeam
 
-abbrev Target := Torus × Circle
 
 abbrev targetModel := torusModel.prod (𝓡 1)
 
@@ -142,10 +187,10 @@ def targetCoordinates :
     (productCoordinates 2 1)
 
 abbrev targetCopy :=
-  DifferentialGeometry.Geometry.Topology.standardModelCopy (I := targetModel) (M := Target)
+  DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := targetModel) (M := ((Circle × Circle) × Circle))
     targetCoordinates
 
-def targetOrientation : ManifoldOrientation targetModel Target 3 :=
+def targetOrientation : ManifoldOrientation targetModel ((Circle × Circle) × Circle) 3 :=
   productOrientation torusModel (𝓡 1) (by norm_num) le_rfl
     productTorusOrientation circleOrientation
 
@@ -164,11 +209,11 @@ abbrev carrier : CompactCarrier where
 
 def radialPhase (z : ℂ) : ℝ := (‖z‖ - 1 / 2) / (5 / 2)
 
-def fold (q : planarSet.{u} 2 × Circle) : Target :=
-  ((unitOf q.1.val.down, q.2), AnnulusStraightening.cexp (radialPhase q.1.val.down))
+def fold (q : planarSet.{u} 2 × Circle) : ((Circle × Circle) × Circle) :=
+  ((unitOf q.1.val.down, q.2), Seifert.cexp (radialPhase q.1.val.down))
 
-def seamMap (p : Torus × ℝ) : Target :=
-  (p.1, AnnulusStraightening.cexp (p.2 / 10))
+def seamMap (p : Torus × ℝ) : ((Circle × Circle) × Circle) :=
+  (p.1, Seifert.cexp (p.2 / 10))
 
 def collar (j : Fin 2) (p : Torus × EuclideanHalfSpace 1) :
     planarSet.{u} 2 × Circle :=
@@ -177,36 +222,36 @@ def collar (j : Fin 2) (p : Torus × EuclideanHalfSpace 1) :
 def matching : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus := torusInvFirst
 
 theorem fold_collar_outer (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    fold.{u} (collar 0 (t, halfPoint s hs)) =
-      (t, AnnulusStraightening.cexp (-s / 10)) := by
+    fold.{u} (collar 0 (t, halfSpacePoint s hs)) =
+      (t, Seifert.cexp (-s / 10)) := by
   have hv := planarCollarMap_val.{u} (Or.inl rfl) (0 : Fin 2)
-    (p := (t.1, halfPoint s hs)) (by exact hs1)
-  change (planarCollar.{u} 2 (Or.inl rfl) 0 (t.1, halfPoint s hs)).val.down = _ at hv
-  simp only [halfPoint_val_zero] at hv
+    (p := (t.1, halfSpacePoint s hs)) (by exact hs1)
+  change (planarCollar.{u} 2 (Or.inl rfl) 0 (t.1, halfSpacePoint s hs)).val.down = _ at hv
+  simp only [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero] at hv
   have hr : 0 < (3 : ℝ) - s / 4 := by linarith
-  have hz : (planarCollar.{u} 2 (Or.inl rfl) 0 (t.1, halfPoint s hs)).val.down =
+  have hz : (planarCollar.{u} 2 (Or.inl rfl) 0 (t.1, halfSpacePoint s hs)).val.down =
       (3 - s / 4) • (t.1 : ℂ) := by
     simpa [planarCollarFormula, planarCenter, planarRadius, planarSign, planarTwist,
       sub_eq_add_neg, neg_div] using hv
   dsimp only [fold, collar, matching, torusInvFirst_apply]
-  change ((unitOf _, t.2), AnnulusStraightening.cexp (radialPhase _)) = _
+  change ((unitOf _, t.2), Seifert.cexp (radialPhase _)) = _
   rw [hz, unitOf_smul hr]
   congr 1
   rw [radialPhase, norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr.le]
   have he : ((3 - s / 4) - 1 / 2) / (5 / 2) = -s / 10 + (1 : ℤ) := by
     push_cast
     ring
-  rw [he, AnnulusStraightening.cexp_add_int]
+  rw [he, Seifert.cexp_add_int]
 
 theorem fold_collar_inner (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    fold.{u} (collar 1 (matching t, halfPoint s hs)) =
-      (t, AnnulusStraightening.cexp (s / 10)) := by
+    fold.{u} (collar 1 (matching t, halfSpacePoint s hs)) =
+      (t, Seifert.cexp (s / 10)) := by
   have hv := planarCollarMap_val.{u} (Or.inl rfl) (1 : Fin 2)
-    (p := (t.1⁻¹, halfPoint s hs)) (by exact hs1)
-  change (planarCollar.{u} 2 (Or.inl rfl) 1 (t.1⁻¹, halfPoint s hs)).val.down = _ at hv
-  simp only [halfPoint_val_zero] at hv
+    (p := (t.1⁻¹, halfSpacePoint s hs)) (by exact hs1)
+  change (planarCollar.{u} 2 (Or.inl rfl) 1 (t.1⁻¹, halfSpacePoint s hs)).val.down = _ at hv
+  simp only [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero] at hv
   have hr : 0 < (1 / 2 : ℝ) + s / 4 := by linarith
-  have hz : (planarCollar.{u} 2 (Or.inl rfl) 1 (t.1⁻¹, halfPoint s hs)).val.down =
+  have hz : (planarCollar.{u} 2 (Or.inl rfl) 1 (t.1⁻¹, halfSpacePoint s hs)).val.down =
       (1 / 2 + s / 4) • (t.1 : ℂ) := by
     simp only [planarCollarFormula, planarCenter_two, Complex.ofReal_zero, zero_add,
       planarRadius, planarSign, planarTwist, Fin.val_one, one_ne_zero, ↓reduceIte,
@@ -214,7 +259,7 @@ theorem fold_collar_inner (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
     rw [Circle.coe_inv_eq_conj, Complex.conj_conj] at hv
     exact hv
   dsimp only [fold, collar, matching, torusInvFirst_apply]
-  change ((unitOf _, t.2), AnnulusStraightening.cexp (radialPhase _)) = _
+  change ((unitOf _, t.2), Seifert.cexp (radialPhase _)) = _
   rw [hz, unitOf_smul hr]
   congr 1
   rw [radialPhase, norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr.le]
@@ -222,17 +267,17 @@ theorem fold_collar_inner (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
   ring
 
 theorem seam_negative (t : Torus) {s : ℝ} (hs : s ≤ 0) (hs1 : -1 < s) :
-    seamMap (t, s) = fold.{u} (collar 0 (t, halfPoint (-s) (neg_nonneg.mpr hs))) := by
+    seamMap (t, s) = fold.{u} (collar 0 (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))) := by
   rw [fold_collar_outer t (neg_nonneg.mpr hs) (by linarith)]
   simp [seamMap]
 
 theorem seam_positive (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    seamMap (t, s) = fold.{u} (collar 1 (matching t, halfPoint s hs)) := by
+    seamMap (t, s) = fold.{u} (collar 1 (matching t, halfSpacePoint s hs)) := by
   rw [fold_collar_inner t hs hs1]
   rfl
 
 theorem seam_zero (t : Torus) : seamMap (t, 0) = (t, 1) := by
-  simp [seamMap, AnnulusStraightening.cexp_zero]
+  simp [seamMap, Seifert.cexp_zero]
 
 theorem fold_smooth :
     ContMDiff ((𝓡∂ 2).prod (𝓡 1)) targetModel ∞ fold.{u} := by
@@ -250,7 +295,7 @@ theorem fold_smooth :
       (fun q : planarSet.{u} 2 × Circle => radialPhase q.1.val.down) q :=
     (hn.sub contMDiffAt_const).div_const (5 / 2 : ℝ)
   exact (hu.prodMk contMDiffAt_snd).prodMk
-    ((AnnulusStraightening.isLocalDiffeomorph_cexp _).contMDiffAt.comp q hp)
+    ((Seifert.isLocalDiffeomorph_cexp _).contMDiffAt.comp q hp)
 
 def phaseDiffeomorph : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
   toFun s := (s + 1) / 5
@@ -260,19 +305,19 @@ def phaseDiffeomorph : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
   contMDiff_toFun := ((contDiff_id.add contDiff_const).div_const 5).contMDiff
   contMDiff_invFun := ((contDiff_const.mul contDiff_id).sub contDiff_const).contMDiff
 
-def phaseMap (p : Torus × ℝ) : Target :=
-  (p.1, AnnulusStraightening.cexp ((p.2 + 1) / 5))
+def phaseMap (p : Torus × ℝ) : ((Circle × Circle) × Circle) :=
+  (p.1, Seifert.cexp ((p.2 + 1) / 5))
 
 theorem phaseMap_local : IsLocalDiffeomorph signedCollarModel targetModel ∞ phaseMap :=
   (Diffeomorph.refl torusModel Torus ∞).isLocalDiffeomorph.prodMap
     (DifferentialGeometry.isLocalDiffeomorph_comp
-      AnnulusStraightening.isLocalDiffeomorph_cexp phaseDiffeomorph.isLocalDiffeomorph)
+      Seifert.isLocalDiffeomorph_cexp phaseDiffeomorph.isLocalDiffeomorph)
 
-def ambientFold (q : ℂ × Circle) : Target := phaseMap (chartPolar 1 q)
+def ambientFold (q : ℂ × Circle) : ((Circle × Circle) × Circle) := phaseMap (BlockCharts.chartPolar 1 q)
 
 theorem ambientFold_eq (q : planarSet.{u} 2 × Circle) :
     ambientFold (q.1.val.down, q.2) = fold q := by
-  dsimp [ambientFold, phaseMap, chartPolar, fold, radialPhase, seamDepth]
+  dsimp [ambientFold, phaseMap, BlockCharts.chartPolar, fold, radialPhase, seamDepth]
   rw [norm_mul, Complex.norm_ofNat]
   congr 2
   simp only [pow_one, ULift.norm_def]
@@ -280,9 +325,9 @@ theorem ambientFold_eq (q : planarSet.{u} 2 × Circle) :
 
 theorem ambientFold_local {q : ℂ × Circle} (hne : q.1 ≠ 0) :
     IsLocalDiffeomorphAt PlaneCircleModel targetModel ∞ ambientFold q :=
-  _root_.IsLocalDiffeomorphAt.comp targetModel Target
-    ((chartPolar 1).isLocalDiffeomorphAt PlaneCircleModel signedCollarModel ∞ hne)
-    (phaseMap_local (chartPolar 1 q))
+  _root_.IsLocalDiffeomorphAt.comp targetModel ((Circle × Circle) × Circle)
+    ((BlockCharts.chartPolar 1).isLocalDiffeomorphAt PlaneCircleModel signedCollarModel ∞ hne)
+    (phaseMap_local (BlockCharts.chartPolar 1 q))
 
 def planeDown (z : planarSet.{u} 2) : ℂ := z.val.down
 
@@ -329,10 +374,10 @@ theorem radialPhase_bounds (z : planarSet.{u} 2) :
 theorem fold_overlap (q q' : planarSet.{u} 2 × Circle) (he : fold q = fold q') :
     q = q' ∨ ∃ t : Torus, fold q = seamMap (t, 0) := by
   have hu : unitOf q.1.val.down = unitOf q'.1.val.down :=
-    congrArg (fun p : Target => p.1.1) he
-  have hf : q.2 = q'.2 := congrArg (fun p : Target => p.1.2) he
-  have ht : AnnulusStraightening.cexp (radialPhase q.1.val.down) =
-      AnnulusStraightening.cexp (radialPhase q'.1.val.down) := congrArg Prod.snd he
+    congrArg (fun p : ((Circle × Circle) × Circle) => p.1.1) he
+  have hf : q.2 = q'.2 := congrArg (fun p : ((Circle × Circle) × Circle) => p.1.2) he
+  have ht : Seifert.cexp (radialPhase q.1.val.down) =
+      Seifert.cexp (radialPhase q'.1.val.down) := congrArg Prod.snd he
   by_cases hp : radialPhase q.1.val.down = radialPhase q'.1.val.down
   · left
     have hn : ‖q.1.val.down‖ = ‖q'.1.val.down‖ := by
@@ -346,7 +391,7 @@ theorem fold_overlap (q q' : planarSet.{u} 2 × Circle) (he : fold q = fold q') 
         (norm_smul_unitOf q.1.val.down).symm
       _ = ‖q'.1.val.down‖ • (unitOf q'.1.val.down : ℂ) := by rw [hu, hn]
       _ = q'.1.val.down := norm_smul_unitOf q'.1.val.down
-  · obtain ⟨n, hn⟩ := AnnulusStraightening.cexp_eq_cexp_iff.mp ht
+  · obtain ⟨n, hn⟩ := Seifert.cexp_eq_cexp_iff.mp ht
     have hb := radialPhase_bounds q.1
     have hb' := radialPhase_bounds q'.1
     have hlo : (-1 : ℝ) ≤ n := by linarith
@@ -372,16 +417,16 @@ theorem fold_overlap (q q' : planarSet.{u} 2 × Circle) (he : fold q = fold q') 
     refine ⟨(unitOf q.1.val.down, q.2), ?_⟩
     rw [seam_zero]
     change ((unitOf q.1.val.down, q.2),
-      AnnulusStraightening.cexp (radialPhase q.1.val.down)) = _
+      Seifert.cexp (radialPhase q.1.val.down)) = _
     congr 1
     rcases hp' with hzero | hone
-    · rw [hzero, AnnulusStraightening.cexp_zero]
+    · rw [hzero, Seifert.cexp_zero]
     · rw [hone]
-      simpa only [Int.cast_one] using AnnulusStraightening.cexp_int 1
+      simpa only [Int.cast_one] using Seifert.cexp_int 1
 
 theorem fold_surjective : Function.Surjective fold.{u} := by
   rintro ⟨t, w⟩
-  obtain ⟨v, hv⟩ := AnnulusStraightening.cexp_surjective w
+  obtain ⟨v, hv⟩ := Seifert.cexp_surjective w
   let r : ℝ := 1 / 2 + (5 / 2) * Int.fract v
   have hr : 0 < r := by
     dsimp only [r]
@@ -396,7 +441,7 @@ theorem fold_surjective : Function.Surjective fold.{u} := by
     ⟨ULift.up (r • (t.1 : ℂ)), (mem_planarSet_iff (Or.inl rfl) _).mpr hmem⟩
   refine ⟨(z, t.2), ?_⟩
   change ((unitOf (r • (t.1 : ℂ)), t.2),
-    AnnulusStraightening.cexp (radialPhase (r • (t.1 : ℂ)))) = (t, w)
+    Seifert.cexp (radialPhase (r • (t.1 : ℂ)))) = (t, w)
   rw [unitOf_smul hr]
   congr 1
   have hphase : radialPhase (r • (t.1 : ℂ)) = Int.fract v := by
@@ -406,7 +451,7 @@ theorem fold_surjective : Function.Surjective fold.{u} := by
   rw [hphase]
   have he : Int.fract v = v + ((-⌊v⌋ : ℤ) : ℝ) := by
     simp [Int.fract, sub_eq_add_neg]
-  rw [he, AnnulusStraightening.cexp_add_int, hv]
+  rw [he, Seifert.cexp_add_int, hv]
 
 def side (c : Fin 1) (b : Bool) : Σ _j : Fin 1, Fin 2 :=
   ⟨c, if b then 0 else 1⟩
@@ -424,14 +469,14 @@ def seamPhaseDiffeomorph : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ wh
 theorem seamMap_local : IsLocalDiffeomorph signedCollarModel targetModel ∞ seamMap :=
   (Diffeomorph.refl torusModel Torus ∞).isLocalDiffeomorph.prodMap
     (DifferentialGeometry.isLocalDiffeomorph_comp
-      AnnulusStraightening.isLocalDiffeomorph_cexp seamPhaseDiffeomorph.isLocalDiffeomorph)
+      Seifert.isLocalDiffeomorph_cexp seamPhaseDiffeomorph.isLocalDiffeomorph)
 
 theorem seamMap_injOn : Set.InjOn seamMap signedCollarSource := by
   rintro ⟨t, s⟩ hs ⟨t', s'⟩ hs' he
   have htt : t = t' := congrArg Prod.fst he
-  have hphase : AnnulusStraightening.cexp (s / 10) =
-      AnnulusStraightening.cexp (s' / 10) := congrArg Prod.snd he
-  obtain ⟨n, hn⟩ := AnnulusStraightening.cexp_eq_cexp_iff.mp hphase
+  have hphase : Seifert.cexp (s / 10) =
+      Seifert.cexp (s' / 10) := congrArg Prod.snd he
+  obtain ⟨n, hn⟩ := Seifert.cexp_eq_cexp_iff.mp hphase
   have hlo : (-1 : ℝ) < n := by
     change -1 < s ∧ s < 1 at hs
     change -1 < s' ∧ s' < 1 at hs'
@@ -461,9 +506,9 @@ theorem exists_actualSeam : ∃ Φ : PartialDiffeomorph signedCollarModel carrie
     (Torus × ℝ) carrier.Carrier ∞,
     Φ.source = signedCollarSource ∧ Φ.target = actualSeamMap '' signedCollarSource ∧
       Φ.toFun = actualSeamMap := by
-  apply IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (actualSeamMap_local.isLocalDiffeomorphOn signedCollarSource)
-    isOpen_signedCollarSource'
+    ThreeManifold.isOpen_signedCollarSource
   · exact ⟨((1, 1), 0), by constructor <;> norm_num⟩
   · exact actualSeamMap_injOn
 
@@ -490,12 +535,12 @@ theorem actualFold_mfderiv_bijective (q : planarSet 2 × Circle) :
     (by simp)).bijective.comp (fold_mfderiv_bijective q)
 
 theorem actualSeam_neg (t : Torus) {s : ℝ} (hs : s ≤ 0) (hs1 : -1 < s) :
-    actualSeam (t, s) = actualFold (collar.{0} 0 (t, halfPoint (-s) (neg_nonneg.mpr hs))) := by
+    actualSeam (t, s) = actualFold (collar.{0} 0 (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))) := by
   rw [actualSeam_apply]
   exact congrArg targetCopy.equiv (seam_negative t hs hs1)
 
 theorem actualSeam_pos (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    actualSeam (t, s) = actualFold (collar.{0} 1 (matching t, halfPoint s hs)) := by
+    actualSeam (t, s) = actualFold (collar.{0} 1 (matching t, halfSpacePoint s hs)) := by
   rw [actualSeam_apply]
   exact congrArg targetCopy.equiv (seam_positive t hs hs1)
 
@@ -553,12 +598,12 @@ def system : EmbeddedPieceSystem carrier where
       refine ⟨⟨0, Nat.one_pos⟩, t, ?_⟩
       exact ht
 
-end ElementarizeSelfSeam
 
-def acceptanceSelfSeamSystem : EmbeddedPieceSystem ElementarizeSelfSeam.carrier :=
-  ElementarizeSelfSeam.system
 
-def acceptanceSelfSeam : ElementaryPresentation ElementarizeSelfSeam.carrier :=
+def acceptanceSelfSeamSystem : EmbeddedPieceSystem Seifert.carrier :=
+  Seifert.system
+
+def acceptanceSelfSeam : ElementaryPresentation Seifert.carrier :=
   acceptanceSelfSeamSystem.toElementaryPresentation
 
 def acceptanceSelfSeamRefinement : acceptanceSelfSeam.toTorus.PieceRefinement :=
@@ -580,19 +625,19 @@ theorem acceptanceSelfSeam_matching (c : Fin 1) :
     acceptanceSelfSeam.toTorus.pairing.matching c = torusInvFirst := rfl
 
 theorem acceptanceSelfSeam_seam (c : Fin 1) :
-    acceptanceSelfSeam.toTorus.seam c = ElementarizeSelfSeam.actualSeam := rfl
+    acceptanceSelfSeam.toTorus.seam c = Seifert.actualSeam := rfl
 
 theorem acceptanceSelfSeam_negative (c : Fin 1) (t : Torus) {s : ℝ}
     (hs : s ≤ 0) (hs1 : -1 < s) :
-    acceptanceSelfSeam.toTorus.seam c (t, s) = ElementarizeSelfSeam.actualFold
-      (ElementarizeSelfSeam.collar 0 (t, halfPoint (-s) (neg_nonneg.mpr hs))) :=
-  ElementarizeSelfSeam.actualSeam_neg t hs hs1
+    acceptanceSelfSeam.toTorus.seam c (t, s) = Seifert.actualFold
+      (Seifert.collar 0 (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))) :=
+  Seifert.actualSeam_neg t hs hs1
 
 theorem acceptanceSelfSeam_positive (c : Fin 1) (t : Torus) {s : ℝ}
     (hs : 0 ≤ s) (hs1 : s < 1) :
-    acceptanceSelfSeam.toTorus.seam c (t, s) = ElementarizeSelfSeam.actualFold
-      (ElementarizeSelfSeam.collar 1 (torusInvFirst t, halfPoint s hs)) :=
-  ElementarizeSelfSeam.actualSeam_pos t hs hs1
+    acceptanceSelfSeam.toTorus.seam c (t, s) = Seifert.actualFold
+      (Seifert.collar 1 (torusInvFirst t, halfSpacePoint s hs)) :=
+  Seifert.actualSeam_pos t hs hs1
 
 theorem acceptanceSelfSeam_zero_fibre (c : Fin 1) (t : Torus) :
     acceptanceSelfSeamSystem.toCutSystem.fold
@@ -610,7 +655,7 @@ theorem acceptanceSelfSeam_refinement_counts :
 
 theorem acceptanceSelfSeam_refinement_seam (c : Fin 1) :
     (elementaryTrivialPresentation acceptanceSelfSeam).toTorus.seam
-      (finSumFinEquiv (.inr c)) = ElementarizeSelfSeam.actualSeam :=
+      (finSumFinEquiv (.inr c)) = Seifert.actualSeam :=
   elementaryTrivialPieceRefinement_seam acceptanceSelfSeam c
 
 theorem acceptanceSelfSeam_refinement_matching (c : Fin 1) :
@@ -624,7 +669,7 @@ theorem acceptanceSelfSeam_refinement_piece_counts
       (acceptanceSelfSeamRefinement.system i).seamCount = 0 ∧
       (acceptanceSelfSeamRefinement.system i).externalCount = 2 := ⟨rfl, rfl, rfl⟩
 
-def acceptanceClifford : ElementaryPresentation (NoCuts.carrier standardThreeSphereLift.{u}) where
+def acceptanceClifford : ElementaryPresentation (Geometrization.carrier standardThreeSphereLift.{u}) where
   toTorus := cliffordTorusPresentation
   kind i := 1
   kind_mem i := by decide
@@ -720,12 +765,6 @@ theorem acceptanceClifford_two_piece_seam (c : Fin 1) :
   change (0 : Fin 2) ≠ 1
   decide
 
-theorem acceptanceMobius_two_piece_seam (c : Fin 2) :
-    acceptanceMobiusSystem.{u}.toElementaryPresentation.toTorus.leftPiece c ≠
-      acceptanceMobiusSystem.{u}.toElementaryPresentation.toTorus.rightPiece c := by
-  change c.succ ≠ (0 : Fin 3)
-  exact Fin.succ_ne_zero c
-
 theorem acceptanceMobius_seam (c : Fin 2) :
     acceptanceMobiusSystem.{u}.toElementaryPresentation.toTorus.seam c =
       mobiusPresentation.{u}.seam c := rfl
@@ -801,4 +840,4 @@ theorem acceptanceClosedBase_noProductCertificate :
   change (0 : ℕ) ∈ ({1, 2, 3} : Finset ℕ) at hk
   norm_num at hk
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

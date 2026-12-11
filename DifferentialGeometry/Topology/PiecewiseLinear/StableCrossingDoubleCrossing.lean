@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlock
-import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingNormalizer
-import DifferentialGeometry.Topology.PiecewiseLinear.NormalCrossingTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+public import DifferentialGeometry.Topology.PiecewiseLinear.NormalCrossingTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlock
+public import DifferentialGeometry.Topology.ThreeManifold.PL.StableCrossing
+
+public section
 
 open Set Topology
 
@@ -344,7 +348,7 @@ theorem hasPLNormalDoubleCrossingAt_chart_of_isStableCrossingBlock [T2Space M]
         simp only [hGBdef]
         rw [← A.symm_apply_apply z, ← hq]⟩⟩
   obtain ⟨Hn, hHpl, hHt, hHa, hHb⟩ :=
-    exists_pl_homeomorph_two_graphs_to_coordinate_planes_of_lipschitz hpa hpb hη hLa hLb hmar
+    ThreeManifold.PL.exists_isPLHomeomorphOn_two_graphs_to_coordinate_planes_of_lipschitz hpa hpb hη hLa hLb hmar
       hLipa hLipb
   have hya : A (ec y) ∈ range (fun q : ℝ × ℝ => (a q, q.1, q.2)) := by
     rw [← hrA, ← hfxa, ← hgraphA xa hxaA]
@@ -435,7 +439,7 @@ theorem hasPLNormalDoubleCrossingAt_chart_of_isStableCrossingBlock [T2Space M]
 theorem hasPLNormalDoubleCrossingAt_of_isStableCrossingBlock [T2Space M] (D : SingularTwoCell M)
     {BdM : Set M} (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
     (ℓ : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ) (hec : ec ∈ (plGroupoid 3).maximalAtlas M)
-    (hℓ : ℓ ≠ 0) (hBdchart : ∀ x ∈ ec.source, x ∈ BdM ↔ ℓ (ec x) = 0)
+    (hBdchart : ∀ x ∈ ec.source, x ∈ BdM ↔ ℓ (ec x) = 0)
     {A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ} {r tlo : ℝ}
     {SA SB : Set (EuclideanSpace ℝ (Fin 2))} {a b : ℝ × ℝ → ℝ} {La Lb η : ℝ}
     (h : IsStableCrossingBlock (⇑D) D.domain ec ℓ BdM A r tlo SA SB a b La Lb η) {y : M}
@@ -444,7 +448,6 @@ theorem hasPLNormalDoubleCrossingAt_of_isStableCrossingBlock [T2Space M] (D : Si
     ∃ e ∈ atlas (EuclideanSpace ℝ (Fin 3)) M, y ∈ e.source ∧
       HasPLNormalDoubleCrossingAt (⇑e ∘ ⇑D) (D.domain ∩ ⇑D ⁻¹' e.source)
         (⇑e '' (e.source ∩ BdM)) (e y) := by
-  let _ := hℓ
   exact exists_crossing_chart_mem_atlas
     (hasPLNormalDoubleCrossingAt_chart_of_isStableCrossingBlock D ec ℓ hBdchart h hy hyB)
     D.continuousOn hec hyB.1

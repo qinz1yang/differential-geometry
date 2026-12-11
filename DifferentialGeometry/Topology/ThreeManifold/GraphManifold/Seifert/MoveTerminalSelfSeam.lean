@@ -1,26 +1,21 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+module
 
-/-!
-# The centre with a self-seam
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Data.List.Sort
 
-The three sides of a pants with one solid arm and one self-seam exhaust its ports. Connectedness
-then forces these two pieces to exhaust the closed presentation. Selected contraction glues the
-arm while preserving the two sides of the self-seam. The cone order is at least two, and the
-corresponding annulus with one cone is good by filled-block detection.
--/
-
-set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
+@[expose] public section
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -89,7 +84,7 @@ theorem selectedLocal_seamPatch_apply {k : Fin T.pairing.count} (hk : k ∈ K)
   rw [TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target]
   exact hqs
 
-def selectedLocal_seamPatchDiffeomorph {k : Fin T.pairing.count} (hk : k ∈ K) :
+def selectedLocalSeamPatchDiffeomorph {k : Fin T.pairing.count} (hk : k ∈ K) :
     letI := T.restrictAlongChartedSpace S K hK hext
     PartialDiffeomorph (modelWithCornersEuclideanHalfSpace 3) W.model
       (T.restrictAlongPairing S K hK).QuotientSpace W.Carrier ∞ := by
@@ -110,16 +105,16 @@ def selectedLocal_seamPatchDiffeomorph {k : Fin T.pairing.count} (hk : k ∈ K) 
     rw [← T.selectedLocal_seamPatch_apply S K hK hk (e.map_target hy)]
     exact e.right_inv hy
 
-def selectedLocal_seam {k : Fin T.pairing.count} (hk : k ∈ K) :
+def selectedLocalSeam {k : Fin T.pairing.count} (hk : k ∈ K) :
     letI := T.restrictAlongChartedSpace S K hK hext
     PartialDiffeomorph signedCollarModel (modelWithCornersEuclideanHalfSpace 3)
       (Torus × ℝ) (T.restrictAlongPairing S K hK).QuotientSpace ∞ := by
   let := T.restrictAlongChartedSpace S K hK hext
-  exact (T.seam k).trans (T.selectedLocal_seamPatchDiffeomorph S K hK hext hk).symm
+  exact (T.seam k).trans (T.selectedLocalSeamPatchDiffeomorph S K hK hext hk).symm
 
-theorem selectedLocal_seam_source {k : Fin T.pairing.count} (hk : k ∈ K) :
+theorem selectedLocalSeam_source {k : Fin T.pairing.count} (hk : k ∈ K) :
     letI := T.restrictAlongChartedSpace S K hK hext
-    (T.selectedLocal_seam S K hK hext hk).source = signedCollarSource := by
+    (T.selectedLocalSeam S K hK hext hk).source = signedCollarSource := by
   let := T.restrictAlongChartedSpace S K hK hext
   change (T.seam k).source ∩ (T.seam k) ⁻¹'
     (T.restrictAlongSeamPatch S K hK hk).target = signedCollarSource
@@ -132,10 +127,10 @@ theorem selectedLocal_seam_source {k : Fin T.pairing.count} (hk : k ∈ K) :
     have hs : p ∈ (T.seam k).source := (T.seam_source k).symm ▸ hp
     exact ⟨hs, (T.seam k).map_source hs⟩
 
-theorem selectedLocal_seam_ambient {k : Fin T.pairing.count} (hk : k ∈ K)
+theorem selectedLocalSeam_ambient {k : Fin T.pairing.count} (hk : k ∈ K)
     {p : Torus × ℝ} (hp : p ∈ signedCollarSource) :
     letI := T.restrictAlongChartedSpace S K hK hext
-    T.restrictAlongMap S K hK (T.selectedLocal_seam S K hK hext hk p) =
+    T.restrictAlongMap S K hK (T.selectedLocalSeam S K hK hext hk p) =
       T.seam k p := by
   let := T.restrictAlongChartedSpace S K hK hext
   let e := T.restrictAlongSeamPatch S K hK hk
@@ -185,7 +180,7 @@ theorem selectedLocal_quotient_oriented :
     exact (congrArg (fun L => L v) hc).symm.trans (hM v).symm
   refine ⟨D, fun v => rfl, ?_⟩
   apply (Orientation.map (Fin 3) N).injective
-  have h1 := orientation_map_trans_fin_three D N ((T.subCarrier S).orientation.orientation x)
+  have h1 := DifferentialGeometry.Topology.orientation_map_trans D N ((T.subCarrier S).orientation.orientation x)
   exact h1.symm.trans ((congrArg
     (fun L => Orientation.map (Fin 3) L ((T.subCarrier S).orientation.orientation x))
     hDM).trans (hoM.trans hN.symm))
@@ -198,27 +193,27 @@ theorem selectedLocal_interior_local {x : (T.subCarrier S).Carrier}
       (T.restrictAlongPairing S K hK).quotientMap x := by
   let := T.restrictAlongChartedSpace S K hK hext
   let := T.restrictAlong_isManifold S K hK hext
-  exact isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective
+  exact DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective
     (T.selectedLocal_quotient_smooth S K hK hext) hx
     (T.selectedLocal_quotient_mfderiv_bijective S K hK hext x)
 
-def selectedLocal_interiorImage :
+def selectedLocalInteriorImage :
     TopologicalSpace.Opens (T.restrictAlongPairing S K hK).QuotientSpace := by
   let := T.restrictAlongChartedSpace S K hK hext
   let := T.restrictAlong_isManifold S K hK hext
   exact ⟨(T.restrictAlongPairing S K hK).quotientMap '' (T.subCarrier S).interior,
-    isOpen_image_of_isLocalDiffeomorphAt (T.subCarrier S).interior.isOpen
+    DifferentialGeometry.Topology.Manifold.isOpen_image_of_isLocalDiffeomorphAt (T.subCarrier S).interior.isOpen
       (fun x hx => T.selectedLocal_interior_local S K hK hext hx)⟩
 
-def selectedLocal_interiorMap (x : (T.subCarrier S).interior) :
-    T.selectedLocal_interiorImage S K hK hext :=
+def selectedLocalInteriorMap (x : (T.subCarrier S).interior) :
+    T.selectedLocalInteriorImage S K hK hext :=
   ⟨(T.restrictAlongPairing S K hK).quotientMap x.val, x.val, x.property, rfl⟩
 
-theorem selectedLocal_interiorMap_local :
+theorem selectedLocalInteriorMap_local :
     letI := T.restrictAlongChartedSpace S K hK hext
     letI := T.restrictAlong_isManifold S K hK hext
     IsLocalDiffeomorph (T.subCarrier S).model (modelWithCornersEuclideanHalfSpace 3) ∞
-      (T.selectedLocal_interiorMap S K hK hext) := by
+      (T.selectedLocalInteriorMap S K hK hext) := by
   let := T.restrictAlongChartedSpace S K hK hext
   let := T.restrictAlong_isManifold S K hK hext
   intro x
@@ -228,13 +223,13 @@ theorem selectedLocal_interiorMap_local :
     (T.restrictAlongPairing S K hK).QuotientSpace
     (T.selectedLocal_interior_local S K hK hext x.property)
   exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict
-    (V := T.selectedLocal_interiorImage S K hK hext)
+    (V := T.selectedLocalInteriorImage S K hK hext)
     (f := (T.restrictAlongPairing S K hK).quotientMap ∘
       (Subtype.val : (T.subCarrier S).interior → (T.subCarrier S).Carrier))
     (fun y => ⟨y.val, y.property, rfl⟩) h
 
-theorem selectedLocal_interiorMap_bijective :
-    Function.Bijective (T.selectedLocal_interiorMap S K hK hext) := by
+theorem selectedLocalInteriorMap_bijective :
+    Function.Bijective (T.selectedLocalInteriorMap S K hK hext) := by
   constructor
   · intro x y h
     apply Subtype.ext
@@ -248,42 +243,42 @@ theorem selectedLocal_interiorMap_bijective :
   · rintro ⟨q, x, hx, rfl⟩
     exact ⟨⟨x, hx⟩, rfl⟩
 
-def selectedLocal_interiorDiffeomorph :
+def selectedLocalInteriorDiffeomorph :
     letI := T.restrictAlongChartedSpace S K hK hext
     letI := T.restrictAlong_isManifold S K hK hext
     (T.subCarrier S).interior ≃ₘ⟮(T.subCarrier S).model,
-      (modelWithCornersEuclideanHalfSpace 3)⟯ T.selectedLocal_interiorImage S K hK hext := by
+      (modelWithCornersEuclideanHalfSpace 3)⟯ T.selectedLocalInteriorImage S K hK hext := by
   let := T.restrictAlongChartedSpace S K hK hext
   let := T.restrictAlong_isManifold S K hK hext
-  exact (T.selectedLocal_interiorMap_local S K hK hext).diffeomorphOfBijective
-    (T.selectedLocal_interiorMap_bijective S K hK hext)
+  exact (T.selectedLocalInteriorMap_local S K hK hext).diffeomorphOfBijective
+    (T.selectedLocalInteriorMap_bijective S K hK hext)
 
-theorem selectedLocal_seam_target_ambient {k : Fin T.pairing.count} (hk : k ∈ K)
+theorem selectedLocalSeam_target_ambient {k : Fin T.pairing.count} (hk : k ∈ K)
     {q : (T.restrictAlongPairing S K hK).QuotientSpace}
-    (hq : q ∈ (T.selectedLocal_seam S K hK hext hk).target) :
+    (hq : q ∈ (T.selectedLocalSeam S K hK hext hk).target) :
     letI := T.restrictAlongChartedSpace S K hK hext
     T.restrictAlongMap S K hK q ∈ (T.seam k).target := by
   let := T.restrictAlongChartedSpace S K hK hext
-  let e := T.selectedLocal_seam S K hK hext hk
+  let e := T.selectedLocalSeam S K hK hext hk
   have hp : e.symm q ∈ signedCollarSource :=
-    (T.selectedLocal_seam_source S K hK hext hk) ▸ e.map_target hq
-  have ha := T.selectedLocal_seam_ambient S K hK hext hk hp
+    (T.selectedLocalSeam_source S K hK hext hk) ▸ e.map_target hq
+  have ha := T.selectedLocalSeam_ambient S K hK hext hk hp
   change T.restrictAlongMap S K hK (e (e.symm q)) = T.seam k (e.symm q) at ha
   have ha2 : T.restrictAlongMap S K hK q = T.seam k (e.symm q) :=
     (congrArg (T.restrictAlongMap S K hK) (e.toPartialEquiv.right_inv hq)).symm.trans ha
   exact ha2.symm ▸ (T.seam k).map_source ((T.seam_source k).symm ▸ hp)
 
-theorem selectedLocal_seam_interior {k : Fin T.pairing.count} (hk : k ∈ K) :
+theorem selectedLocalSeam_interior {k : Fin T.pairing.count} (hk : k ∈ K) :
     letI := T.restrictAlongChartedSpace S K hK hext
     letI := T.restrictAlong_isManifold S K hK hext
-    (T.selectedLocal_seam S K hK hext hk).target ⊆
+    (T.selectedLocalSeam S K hK hext hk).target ⊆
       (T.restrictAlongCarrier S K hK hext).interior := by
   let := T.restrictAlongChartedSpace S K hK hext
   let := T.restrictAlong_isManifold S K hK hext
   intro q hq
   apply T.isInteriorPoint_restrictAlong_of_mem S K hK hext q
   refine ⟨T.seamCollar_subset_region_of_internal S (hK k hk).1 (hK k hk).2
-    (T.selectedLocal_seam_target_ambient S K hK hext hk hq), ?_⟩
+    (T.selectedLocalSeam_target_ambient S K hK hext hk hq), ?_⟩
   · intro ho
     obtain ⟨l, hl, hsurf⟩ := Set.mem_iUnion₂.mp ho
     have hne : l ≠ k := by
@@ -291,26 +286,26 @@ theorem selectedLocal_seam_interior {k : Fin T.pairing.count} (hk : k ∈ K) :
       exact (Finset.mem_compl.mp hl) (he.symm ▸ hk)
     exact (T.seam_disjoint hne).le_bot
       ⟨T.seamSurface_subset_seamCollar l hsurf,
-        T.selectedLocal_seam_target_ambient S K hK hext hk hq⟩
+        T.selectedLocalSeam_target_ambient S K hK hext hk hq⟩
 
-theorem selectedLocal_seam_eq_quotient {k : Fin T.pairing.count} (hk : k ∈ K)
+theorem selectedLocalSeam_eq_quotient {k : Fin T.pairing.count} (hk : k ∈ K)
     {p : Torus × ℝ} (hp : p ∈ signedCollarSource) (x : (T.subCarrier S).Carrier)
     (hx : T.cutMap x.val = T.seam k p) :
     letI := T.restrictAlongChartedSpace S K hK hext
-    T.selectedLocal_seam S K hK hext hk p =
+    T.selectedLocalSeam S K hK hext hk p =
       (T.restrictAlongPairing S K hK).quotientMap x := by
   let := T.restrictAlongChartedSpace S K hK hext
   have ht := (T.seam k).map_source ((T.seam_source k).symm ▸ hp)
   apply T.restrictAlongMap_injOn_seamCollar S K hK hk
   · change T.restrictAlongMap S K hK
-      (T.selectedLocal_seam S K hK hext hk p) ∈ (T.seam k).target
-    rw [T.selectedLocal_seam_ambient S K hK hext hk hp]
+      (T.selectedLocalSeam S K hK hext hk p) ∈ (T.seam k).target
+    rw [T.selectedLocalSeam_ambient S K hK hext hk hp]
     exact ht
   · change T.restrictAlongMap S K hK
       ((T.restrictAlongPairing S K hK).quotientMap x) ∈ (T.seam k).target
     rw [T.restrictAlongMap_quotientMap S K hK, hx]
     exact ht
-  · rw [T.selectedLocal_seam_ambient S K hK hext hk hp,
+  · rw [T.selectedLocalSeam_ambient S K hK hext hk hp,
       T.restrictAlongMap_quotientMap S K hK, hx]
 
 theorem selectedLocal_boundaryCollar_ambient (a : T.AlongBoundarySide S K)
@@ -327,7 +322,7 @@ theorem selectedLocal_external_seam_disjoint (a : T.AlongBoundarySide S K)
     {k : Fin T.pairing.count} (hk : k ∈ K) :
     letI := T.restrictAlongChartedSpace S K hK hext
     Disjoint (T.restrictAlongBoundaryCollar S K hK hext a).target
-      (T.selectedLocal_seam S K hK hext hk).target := by
+      (T.selectedLocalSeam S K hK hext hk).target := by
   let := T.restrictAlongChartedSpace S K hK hext
   rw [Set.disjoint_left]
   intro q ha hq
@@ -340,7 +335,7 @@ theorem selectedLocal_external_seam_disjoint (a : T.AlongBoundarySide S K)
       (T.selectedLocal_boundaryCollar_ambient S K hK hext a hp)
   have hside := T.cutMap_mem_sideRegion a.val
     ((T.sideCollar a.val).map_source ((T.sideCollar_source a.val).symm ▸ hp))
-  have hseam := T.selectedLocal_seam_target_ambient S K hK hext hk hq
+  have hseam := T.selectedLocalSeam_target_ambient S K hK hext hk hq
   rw [ham] at hseam
   rcases a with ⟨l | l | e, hs, hn⟩
   · exact (T.seam_disjoint (fun h : l = k => hn (h.symm ▸ hk))).le_bot ⟨hside, hseam⟩
@@ -353,7 +348,7 @@ theorem selectedLocal_external_disjoint :
   rw [T.restrictAlongBoundaryTori_image_eq_boundary_sdiff S K hK]
   exact Set.disjoint_sdiff_right
 
-def selectedLocal_presentation (hS : S.Nonempty) :
+def selectedLocalPresentation (hS : S.Nonempty) :
     TorusPresentation (T.restrictAlongCarrier S K hK hext) := by
   let := T.restrictAlongChartedSpace S K hK hext
   let := T.restrictAlong_isManifold S K hK hext
@@ -370,16 +365,16 @@ def selectedLocal_presentation (hS : S.Nonempty) :
     reconstruction := Homeomorph.refl _
     quotient_smooth := T.selectedLocal_quotient_smooth S K hK hext
     quotient_oriented := T.selectedLocal_quotient_oriented S K hK hext
-    interiorImage := T.selectedLocal_interiorImage S K hK hext
-    interiorDiffeomorph := T.selectedLocal_interiorDiffeomorph S K hK hext
-    interior_map := fun x => rfl
-    seam := fun j => T.selectedLocal_seam S K hK hext (T.alongSeam K j).property
-    seam_source := fun j => T.selectedLocal_seam_source S K hK hext
+    interiorImage := T.selectedLocalInteriorImage S K hK hext
+    interiorDiffeomorph := T.selectedLocalInteriorDiffeomorph S K hK hext
+    interior_map := fun x => by rfl
+    seam := fun j => T.selectedLocalSeam S K hK hext (T.alongSeam K j).property
+    seam_source := fun j => T.selectedLocalSeam_source S K hK hext
       (T.alongSeam K j).property
     seam_zero := ?_
     seam_positive := ?_
     seam_negative := ?_
-    seam_interior := fun j => T.selectedLocal_seam_interior S K hK hext
+    seam_interior := fun j => T.selectedLocalSeam_interior S K hK hext
       (T.alongSeam K j).property
     seam_disjoint := ?_
     marked_collar := ?_
@@ -396,34 +391,37 @@ def selectedLocal_presentation (hS : S.Nonempty) :
     ext q
     exact T.restrictAlong_isBoundaryPoint_iff S K hK hext q
   · intro j t
-    apply T.selectedLocal_seam_eq_quotient S K hK hext (T.alongSeam K j).property
+    change Fin K.card at j
+    apply T.selectedLocalSeam_eq_quotient S K hK hext (T.alongSeam K j).property
       (show (t, (0 : ℝ)) ∈ signedCollarSource by constructor <;> norm_num)
     change T.cutMap (T.pairing.leftParam
       (T.keptSeam S (T.alongKeptIndex S K hK j)).val t) = _
     rw [T.keptSeam_alongKeptIndex S K hK]
     exact (T.seam_zero (T.alongSeam K j).val t).symm
   · intro j t a ha h1
-    apply T.selectedLocal_seam_eq_quotient S K hK hext (T.alongSeam K j).property
+    change Fin K.card at j
+    apply T.selectedLocalSeam_eq_quotient S K hK hext (T.alongSeam K j).property
       (show (t, a) ∈ signedCollarSource by exact ⟨by linarith, h1⟩)
     change T.cutMap (((T.restrictPairing S).rightCollar
       (T.alongKeptIndex S K hK j)
-      ((T.restrictAlongPairing S K hK).matching j t, halfPoint a ha)).val) = _
+      ((T.restrictAlongPairing S K hK).matching j t, halfSpacePoint a ha)).val) = _
     rw [T.restrictPairing_rightCollar_apply S (T.alongKeptIndex S K hK j)
-      (show ((T.restrictAlongPairing S K hK).matching j t, halfPoint a ha) ∈
+      (show ((T.restrictAlongPairing S K hK).matching j t, halfSpacePoint a ha) ∈
         halfCollarSource from h1)]
     change T.cutMap (T.pairing.rightCollar
       (T.keptSeam S (T.alongKeptIndex S K hK j)).val
       (T.pairing.matching (T.keptSeam S (T.alongKeptIndex S K hK j)).val t,
-        halfPoint a ha)) = _
+        halfSpacePoint a ha)) = _
     rw [T.keptSeam_alongKeptIndex S K hK]
     exact (T.seam_positive (T.alongSeam K j).val t a ha h1).symm
   · intro j t a ha h1
-    apply T.selectedLocal_seam_eq_quotient S K hK hext (T.alongSeam K j).property
+    change Fin K.card at j
+    apply T.selectedLocalSeam_eq_quotient S K hK hext (T.alongSeam K j).property
       (show (t, a) ∈ signedCollarSource by exact ⟨h1, by linarith⟩)
     change T.cutMap (((T.restrictPairing S).leftCollar
-      (T.alongKeptIndex S K hK j) (t, halfPoint (-a) (neg_nonneg.mpr ha))).val) = _
+      (T.alongKeptIndex S K hK j) (t, halfSpacePoint (-a) (neg_nonneg.mpr ha))).val) = _
     rw [T.restrictPairing_leftCollar_apply S (T.alongKeptIndex S K hK j)
-      (show (t, halfPoint (-a) (neg_nonneg.mpr ha)) ∈ halfCollarSource by
+      (show (t, halfSpacePoint (-a) (neg_nonneg.mpr ha)) ∈ halfCollarSource by
         change -a < 1
         linarith)]
     rw [T.keptSeam_alongKeptIndex S K hK]
@@ -433,8 +431,8 @@ def selectedLocal_presentation (hS : S.Nonempty) :
     intro q hi hj
     apply (T.seam_disjoint (fun h => hij
       (T.alongSeam_injective K (Subtype.ext h)))).le_bot
-    exact ⟨T.selectedLocal_seam_target_ambient S K hK hext (T.alongSeam K i).property hi,
-      T.selectedLocal_seam_target_ambient S K hK hext (T.alongSeam K j).property hj⟩
+    exact ⟨T.selectedLocalSeam_target_ambient S K hK hext (T.alongSeam K i).property hi,
+      T.selectedLocalSeam_target_ambient S K hK hext (T.alongSeam K j).property hj⟩
   · intro i p hp
     exact (T.restrictAlongHalfCollar_apply S K hK (T.alongBoundarySide S K i) hp).symm
   · intro i q hq
@@ -454,40 +452,40 @@ theorem selectedLocal_alongSeam_index {k : Fin T.pairing.count} (hk : k ∈ K) :
     T.alongSeam K ((K.orderIsoOfFin rfl).symm ⟨k, hk⟩) = ⟨k, hk⟩ :=
   (K.orderIsoOfFin rfl).apply_symm_apply ⟨k, hk⟩
 
-def selectedLocal_liftSide : (T.selectedLocal_presentation S K hK hext hS).Side → T.Side
+def selectedLocalLiftSide : (T.selectedLocalPresentation S K hK hext hS).Side → T.Side
   | .inl j => .inl (T.alongSeam K j).val
   | .inr (.inl j) => .inr (.inl (T.alongSeam K j).val)
   | .inr (.inr a) => (T.alongBoundarySide S K a).val
 
-theorem selectedLocal_liftSide_mem (s : (T.selectedLocal_presentation S K hK hext hS).Side) :
-    T.sidePiece (T.selectedLocal_liftSide S K hK hext hS s) ∈ S := by
+theorem selectedLocalLiftSide_mem (s : (T.selectedLocalPresentation S K hK hext hS).Side) :
+    T.sidePiece (T.selectedLocalLiftSide S K hK hext hS s) ∈ S := by
   rcases s with j | j | a
   · exact (hK (T.alongSeam K j).val (T.alongSeam K j).property).1
   · exact (hK (T.alongSeam K j).val (T.alongSeam K j).property).2
   · exact (T.alongBoundarySide S K a).property.1
 
-theorem selectedLocal_sidePiece (s : (T.selectedLocal_presentation S K hK hext hS).Side) :
-    (T.selectedLocal_presentation S K hK hext hS).sidePiece s = T.subIndexOf S
-      (T.selectedLocal_liftSide_mem S K hK hext hS s) := by
+theorem selectedLocal_sidePiece (s : (T.selectedLocalPresentation S K hK hext hS).Side) :
+    (T.selectedLocalPresentation S K hK hext hS).sidePiece s = T.subIndexOf S
+      (T.selectedLocalLiftSide_mem S K hK hext hS s) := by
   rcases s with j | j | a
-  · apply (T.subIndexOf_eq_iff _ (T.selectedLocal_liftSide_mem S K hK hext hS (.inl j))).mpr
+  · apply (T.subIndexOf_eq_iff _ (T.selectedLocalLiftSide_mem S K hK hext hS (.inl j))).mpr
     exact congrArg T.leftPiece (T.keptSeam_alongKeptIndex S K hK j)
   · apply (T.subIndexOf_eq_iff _
-      (T.selectedLocal_liftSide_mem S K hK hext hS (.inr (.inl j)))).mpr
+      (T.selectedLocalLiftSide_mem S K hK hext hS (.inr (.inl j)))).mpr
     exact congrArg T.rightPiece (T.keptSeam_alongKeptIndex S K hK j)
   · rfl
 
-theorem selectedLocal_liftSide_injective : Function.Injective (T.selectedLocal_liftSide S K hK
+theorem selectedLocalLiftSide_injective : Function.Injective (T.selectedLocalLiftSide S K hK
   hext hS) := by
   rintro (j | j | a) (j' | j' | a') h
   · have h' : (T.alongSeam K j).val = (T.alongSeam K j').val := Sum.inl_injective h
     exact congrArg Sum.inl (T.alongSeam_injective K (Subtype.ext h'))
-  · exact absurd h (by simp [selectedLocal_liftSide])
+  · exact absurd h (by simp [selectedLocalLiftSide])
   · have ha := (T.alongBoundarySide S K a').property.2
     change Sum.inl (T.alongSeam K j).val = (T.alongBoundarySide S K a').val at h
     rw [← h] at ha
     exact (ha (T.alongSeam K j).property).elim
-  · exact absurd h (by simp [selectedLocal_liftSide])
+  · exact absurd h (by simp [selectedLocalLiftSide])
   · have h' : (T.alongSeam K j).val = (T.alongSeam K j').val :=
       Sum.inl_injective (Sum.inr_injective h)
     exact congrArg (fun x => Sum.inr (Sum.inl x))
@@ -508,7 +506,7 @@ theorem selectedLocal_liftSide_injective : Function.Injective (T.selectedLocal_l
     exact congrArg (fun x => Sum.inr (Sum.inr x)) ((Fintype.equivFin _).symm.injective h')
 
 theorem exists_selectedLocal_liftSide_eq (s : T.Side) (hs : T.sidePiece s ∈ S) :
-    ∃ s', T.selectedLocal_liftSide S K hK hext hS s' = s := by
+    ∃ s', T.selectedLocalLiftSide S K hK hext hS s' = s := by
   by_cases hk : (fun s : T.Side => match s with
     | .inl k => k ∈ K
     | .inr (.inl k) => k ∈ K
@@ -533,10 +531,10 @@ theorem exists_selectedLocal_liftSide_eq (s : T.Side) (hs : T.sidePiece s ∈ S)
     change (T.alongBoundarySide S K (Fintype.equivFin _ ⟨s, hs, hn⟩)).val = _
     rw [alongBoundarySide_equivFin]
 
-theorem selectedLocal_sideCollar_val (s : (T.selectedLocal_presentation S K hK hext hS).Side)
+theorem selectedLocal_sideCollar_val (s : (T.selectedLocalPresentation S K hK hext hS).Side)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
-    ((T.selectedLocal_presentation S K hK hext hS).sideCollar s p).val =
-      T.sideCollar (T.selectedLocal_liftSide S K hK hext hS s) p := by
+    ((T.selectedLocalPresentation S K hK hext hS).sideCollar s p).val =
+      T.sideCollar (T.selectedLocalLiftSide S K hK hext hS s) p := by
   rcases s with j | j | a
   · change (((T.restrictPairing S).leftCollar (T.alongKeptIndex S K hK j)) p).val = _
     rw [T.restrictPairing_leftCollar_apply S (T.alongKeptIndex S K hK j) hp,
@@ -550,17 +548,17 @@ theorem selectedLocal_sideCollar_val (s : (T.selectedLocal_presentation S K hK h
 
 variable {i : Fin T.components.count} (hi : i ∈ S)
 
-def selectedLocal_ownedSideMap (s : (T.selectedLocal_presentation S K hK hext hS).OwnedSide
+def selectedLocalOwnedSideMap (s : (T.selectedLocalPresentation S K hK hext hS).OwnedSide
   (T.subIndexOf S hi)) :
     T.OwnedSide i :=
-  ⟨T.selectedLocal_liftSide S K hK hext hS s.val, by
+  ⟨T.selectedLocalLiftSide S K hK hext hS s.val, by
     have h := s.property
     rw [selectedLocal_sidePiece] at h
     exact (T.subIndexOf_eq_iff _ hi).mp h⟩
 
-theorem selectedLocal_ownedSideMap_bijective :
-    Function.Bijective (T.selectedLocal_ownedSideMap S K hK hext hS hi) := by
-  refine ⟨fun a b h => Subtype.ext (T.selectedLocal_liftSide_injective S K hK hext hS
+theorem selectedLocalOwnedSideMap_bijective :
+    Function.Bijective (T.selectedLocalOwnedSideMap S K hK hext hS hi) := by
+  refine ⟨fun a b h => Subtype.ext (T.selectedLocalLiftSide_injective S K hK hext hS
     (congrArg Subtype.val h)), fun s => ?_⟩
   have hsS : T.sidePiece s.val ∈ S := by rw [s.property]; exact hi
   obtain ⟨s', hs'⟩ := T.exists_selectedLocal_liftSide_eq S K hK hext hS s.val hsS
@@ -570,25 +568,25 @@ theorem selectedLocal_ownedSideMap_bijective :
   rw [hs']
   exact s.property
 
-def selectedLocal_ownedSideEquiv :
-    (T.selectedLocal_presentation S K hK hext hS).OwnedSide (T.subIndexOf S hi) ≃ T.OwnedSide i :=
-  Equiv.ofBijective _ (T.selectedLocal_ownedSideMap_bijective S K hK hext hS hi)
+def selectedLocalOwnedSideEquiv :
+    (T.selectedLocalPresentation S K hK hext hS).OwnedSide (T.subIndexOf S hi) ≃ T.OwnedSide i :=
+  Equiv.ofBijective _ (T.selectedLocalOwnedSideMap_bijective S K hK hext hS hi)
 
-theorem selectedLocal_liftSide_selectedLocal_ownedSideEquiv_symm (s : T.OwnedSide i) :
-    T.selectedLocal_liftSide S K hK hext hS ((T.selectedLocal_ownedSideEquiv S K hK hext hS
+theorem selectedLocalLiftSide_selectedLocalOwnedSideEquiv_symm (s : T.OwnedSide i) :
+    T.selectedLocalLiftSide S K hK hext hS ((T.selectedLocalOwnedSideEquiv S K hK hext hS
       hi).symm s).val = s.val :=
-  congrArg Subtype.val ((T.selectedLocal_ownedSideEquiv S K hK hext hS hi).apply_symm_apply s)
+  congrArg Subtype.val ((T.selectedLocalOwnedSideEquiv S K hK hext hS hi).apply_symm_apply s)
 
 theorem selectedLocal_memPiece_iff (x : (T.subCarrier S).Carrier) :
-    x ∈ (T.selectedLocal_presentation S K hK hext hS).components.piece (T.subIndexOf S hi) ↔
+    x ∈ (T.selectedLocalPresentation S K hK hext hS).components.piece (T.subIndexOf S hi) ↔
       x.val ∈ T.components.piece i := by
   change x.val ∈ T.components.piece (T.subIndex S (T.subIndexOf S hi)) ↔ _
   rw [subIndex_subIndexOf]
 
-def selectedLocal_pieceDiffeomorph :
-    T.components.piece i ≃ₘ⟮T.cutCarrier.model, (T.selectedLocal_presentation S K hK hext
+def selectedLocalPieceDiffeomorph :
+    T.components.piece i ≃ₘ⟮T.cutCarrier.model, (T.selectedLocalPresentation S K hK hext
       hS).cutCarrier.model⟯
-      (T.selectedLocal_presentation S K hK hext hS).components.piece (T.subIndexOf S hi) where
+      (T.selectedLocalPresentation S K hK hext hS).components.piece (T.subIndexOf S hi) where
   toFun x := ⟨⟨x.val, T.piece_subset_subPiece S hi x.property⟩,
     (T.selectedLocal_memPiece_iff S K hK hext hS hi _).mpr x.property⟩
   invFun y := ⟨y.val.val, (T.selectedLocal_memPiece_iff S K hK hext hS hi _).mp y.property⟩
@@ -601,41 +599,40 @@ def selectedLocal_pieceDiffeomorph :
   contMDiff_invFun := by
     refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
     exact (contMDiff_subtype_val (I := T.cutCarrier.model) (U := T.subPiece S)).comp
-      (contMDiff_subtype_val (I := (T.selectedLocal_presentation S K hK hext hS).cutCarrier.model)
-        (U := (T.selectedLocal_presentation S K hK hext hS).components.piece (T.subIndexOf S hi)))
+      (contMDiff_subtype_val (I := (T.selectedLocalPresentation S K hK hext hS).cutCarrier.model)
+        (U := (T.selectedLocalPresentation S K hK hext hS).components.piece (T.subIndexOf S hi)))
 
-theorem selectedLocal_pieceDiffeomorph_val (x : T.components.piece i) :
-    (T.selectedLocal_pieceDiffeomorph S K hK hext hS hi x).val.val = x.val := rfl
+theorem selectedLocalPieceDiffeomorph_val (x : T.components.piece i) :
+    (T.selectedLocalPieceDiffeomorph S K hK hext hS hi x).val.val = x.val := rfl
 
-def selectedLocal_transfer :
-    PieceTransfer T i (T.selectedLocal_presentation S K hK hext hS) (T.subIndexOf S hi) where
-  map := T.selectedLocal_pieceDiffeomorph S K hK hext hS hi
-  side := (T.selectedLocal_ownedSideEquiv S K hK hext hS hi).symm
+def selectedLocalTransfer :
+    PieceTransfer T i (T.selectedLocalPresentation S K hK hext hS) (T.subIndexOf S hi) where
+  map := T.selectedLocalPieceDiffeomorph S K hK hext hS hi
+  side := (T.selectedLocalOwnedSideEquiv S K hK hext hS hi).symm
   collar_eq s p hp := by
     apply Subtype.ext
     apply Subtype.ext
-    rw [selectedLocal_pieceDiffeomorph_val, T.pieceCollar_apply i _ hp]
-    have h1 := TorusPresentation.pieceCollar_apply (T.selectedLocal_presentation S K hK hext hS)
+    rw [selectedLocalPieceDiffeomorph_val, T.pieceCollar_apply i _ hp]
+    have h1 := TorusPresentation.pieceCollar_apply (T.selectedLocalPresentation S K hK hext hS)
       (T.subIndexOf S hi)
-      ((T.selectedLocal_ownedSideEquiv S K hK hext hS hi).symm s) hp
+      ((T.selectedLocalOwnedSideEquiv S K hK hext hS hi).symm s) hp
     rw [h1, T.selectedLocal_sideCollar_val S K hK hext hS _ hp,
-      selectedLocal_liftSide_selectedLocal_ownedSideEquiv_symm]
+      selectedLocalLiftSide_selectedLocalOwnedSideEquiv_symm]
 
-
-theorem selectedLocal_ownedSideEquiv_symm_val (s : T.OwnedSide i)
-    (s' : (T.selectedLocal_presentation S K hK hext hS).Side)
-    (hs : T.selectedLocal_liftSide S K hK hext hS s' = s.val) :
-    ((T.selectedLocal_ownedSideEquiv S K hK hext hS hi).symm s).val = s' := by
-  apply T.selectedLocal_liftSide_injective S K hK hext hS
-  exact (T.selectedLocal_liftSide_selectedLocal_ownedSideEquiv_symm
+theorem selectedLocalOwnedSideEquiv_symm_val (s : T.OwnedSide i)
+    (s' : (T.selectedLocalPresentation S K hK hext hS).Side)
+    (hs : T.selectedLocalLiftSide S K hK hext hS s' = s.val) :
+    ((T.selectedLocalOwnedSideEquiv S K hK hext hS hi).symm s).val = s' := by
+  apply T.selectedLocalLiftSide_injective S K hK hext hS
+  exact (T.selectedLocalLiftSide_selectedLocalOwnedSideEquiv_symm
     S K hK hext hS hi s).trans hs.symm
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure SelectedStarGroup {W : CompactCarrier.{u}} (T : TorusPresentation W)
-    (d : SeifertData) where
+    (d : Seifert.Data.SeifertData) where
   center : Fin T.components.count
   product : ProductFibredPiece T center d.k
   arm : Fin d.fillingCount → Fin T.pairing.count
@@ -644,11 +641,11 @@ structure SelectedStarGroup {W : CompactCarrier.{u}} (T : TorusPresentation W)
   arm_injective : Function.Injective arm
   solid_ne_center : ∀ l, T.leftPiece (arm l) ≠ center
   slope : ∀ l, torusUnit (T.pairing.matching (arm l)) • meridianSlope =
-    PrimitiveSlope.mk (d.fillingSlope l) (d.isPrimitive_fillingSlope l)
+    DehnFilling.PrimitiveSlope.mk (d.fillingSlope l) (d.isPrimitive_fillingSlope l)
 
 namespace SelectedStarGroup
 
-variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {d : Seifert.Data.SeifertData}
   (G : SelectedStarGroup T d)
 
 def set : Finset (Fin T.components.count) :=
@@ -803,39 +800,39 @@ variable (hext : ∀ i, T.externalPiece i ∉ G.set)
 
 def restrictBlock : SeifertBlock (T.restrictAlongCarrier G.set G.selected G.selected_internal
   hext) d where
-  presentation := T.selectedLocal_presentation G.set G.selected G.selected_internal hext
+  presentation := T.selectedLocalPresentation G.set G.selected G.selected_internal hext
     G.set_nonempty
   piece := Equiv.ofBijective G.starIndex G.starIndex_bijective
-  product := G.product.transfer (T.selectedLocal_transfer G.set G.selected G.selected_internal
+  product := G.product.transfer (T.selectedLocalTransfer G.set G.selected G.selected_internal
     hext G.set_nonempty G.center_mem)
-  solid l := (G.solid l).transfer (T.selectedLocal_transfer G.set G.selected G.selected_internal
+  solid l := (G.solid l).transfer (T.selectedLocalTransfer G.set G.selected G.selected_internal
     hext G.set_nonempty (G.solid_mem l))
   port := G.portEquiv
   seam := G.armSeam
   free := finCongr G.card_boundarySide.symm
   free_port r := by
-    change ((T.selectedLocal_ownedSideEquiv G.set G.selected G.selected_internal hext
+    change ((T.selectedLocalOwnedSideEquiv G.set G.selected G.selected_internal hext
       G.set_nonempty G.center_mem).symm
       (G.product.port (G.product.port.symm (G.centerSideMap (.inr (G.extSide r)))))).val = _
     rw [Equiv.apply_symm_apply]
-    refine T.selectedLocal_ownedSideEquiv_symm_val G.set G.selected G.selected_internal hext
+    refine T.selectedLocalOwnedSideEquiv_symm_val G.set G.selected G.selected_internal hext
       G.set_nonempty G.center_mem _ _ ?_
     rfl
   filled_port l := by
-    change ((T.selectedLocal_ownedSideEquiv G.set G.selected G.selected_internal hext
+    change ((T.selectedLocalOwnedSideEquiv G.set G.selected G.selected_internal hext
       G.set_nonempty G.center_mem).symm
       (G.product.port (G.product.port.symm (G.centerSideMap (.inl l))))).val = _
     rw [Equiv.apply_symm_apply]
-    refine T.selectedLocal_ownedSideEquiv_symm_val G.set G.selected G.selected_internal hext
+    refine T.selectedLocalOwnedSideEquiv_symm_val G.set G.selected G.selected_internal hext
       G.set_nonempty G.center_mem _ _ ?_
     change Sum.inr (Sum.inl (T.alongSeam G.selected (G.armSeam l)).val) = _
     rw [G.alongSeam_armSeam]
     rfl
   solid_port l := by
-    change ((T.selectedLocal_ownedSideEquiv G.set G.selected G.selected_internal hext
+    change ((T.selectedLocalOwnedSideEquiv G.set G.selected G.selected_internal hext
       G.set_nonempty (G.solid_mem l)).symm
       ((G.solid l).port 0)).val = _
-    refine T.selectedLocal_ownedSideEquiv_symm_val G.set G.selected G.selected_internal hext
+    refine T.selectedLocalOwnedSideEquiv_symm_val G.set G.selected G.selected_internal hext
       G.set_nonempty (G.solid_mem l) _ _ ?_
     change Sum.inl (T.alongSeam G.selected (G.armSeam l)).val = _
     rw [G.alongSeam_armSeam, G.side_eq_of_solid l _ ((G.solid l).port 0).property]
@@ -887,7 +884,7 @@ def centreSelectedGroup (hc3 : E.kind c = 3) :
     rw [he, hc3] at h1
     omega
   slope l := by
-    refine (E.armCone_spec hE hR c _).2.2.trans ((PrimitiveSlope.mk_eq_mk_iff _ _).mpr
+    refine (E.armCone_spec hE hR c _).2.2.trans ((DehnFilling.PrimitiveSlope.mk_eq_mk_iff _ _).mpr
       (Or.inl ?_))
     exact coneData_fillingSlope _ _ _ _ _ l
 
@@ -977,12 +974,12 @@ theorem exists_centreSingleArmBlock (hc3 : E.kind c = 3)
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
-  (E : ElementaryPresentation (NoCuts.carrier Q))
+  (E : ElementaryPresentation (Geometrization.carrier Q))
   {c : Fin E.toTorus.components.count} {j k : Fin E.toTorus.pairing.count}
 
 theorem selfSeam_arm_ne (hj : E.IsArm c j) (hc3 : E.kind c = 3)
@@ -1133,7 +1130,6 @@ theorem selfSeam_centreData_good (hE : E.IsMoveFree)
   · change ¬ (3 - E.armCount c = 1 ∧ _)
     omega
 
-
 def selfSeamSet (c : Fin E.toTorus.components.count) (j : Fin E.toTorus.pairing.count) :
     Finset (Fin E.toTorus.components.count) := {c, E.toTorus.leftPiece j}
 
@@ -1239,8 +1235,7 @@ theorem selfSeam_selected_interior_connected (hj : E.IsArm c j) :
   exact ⟨Manifold.dense_manifold_interior.nonempty,
     Manifold.isPreconnected_manifold_interior⟩
 
-
-def selfSeamContracted (hj : E.IsArm c j) : TorusPresentation (NoCuts.carrier Q) :=
+def selfSeamContracted (hj : E.IsArm c j) : TorusPresentation (Geometrization.carrier Q) :=
   E.toTorus.contractAlong (E.selfSeamSet c j) (E.selfSeamSelected j)
     (E.selfSeam_selected_internal hj)
     (Grouping.hext_of_externalCount E.toTorus.externalCount_eq_zero (E.selfSeamSet c j))
@@ -1271,14 +1266,14 @@ theorem selfSeamContracted_self_seam (hj : E.IsArm c j) (hc3 : E.kind c = 3)
     (Subsingleton.elim ((E.selfSeamContracted hj).leftPiece a |>.cast hn)
       ((E.selfSeamContracted hj).rightPiece a |>.cast hn))
 
-def selfSeam_surviving_seam (hj : E.IsArm c j) (hc3 : E.kind c = 3)
+def selfSeamSurvivingSeam (hj : E.IsArm c j) (hc3 : E.kind c = 3)
     (hl : E.toTorus.leftPiece k = c) : Fin (E.selfSeamContracted hj).pairing.count :=
   Fintype.equivFin (E.toTorus.AlongUnpairedSeam (E.selfSeamSelected j))
     ⟨k, by simpa [selfSeamSelected] using Ne.symm (E.selfSeam_arm_ne hj hc3 hl)⟩
 
 theorem selfSeam_surviving_matching (hj : E.IsArm c j) (hc3 : E.kind c = 3)
     (hl : E.toTorus.leftPiece k = c) :
-    (E.selfSeamContracted hj).pairing.matching (E.selfSeam_surviving_seam hj hc3 hl) =
+    (E.selfSeamContracted hj).pairing.matching (E.selfSeamSurvivingSeam hj hc3 hl) =
       E.toTorus.pairing.matching k := by
   change E.toTorus.pairing.matching
     ((Fintype.equivFin (E.toTorus.AlongUnpairedSeam (E.selfSeamSelected j))).symm
@@ -1325,7 +1320,6 @@ theorem selfSeamBoundarySide_card (hj : E.IsArm c j) (hc3 : E.kind c = 3)
       (E.selfSeamSelected j)) = 2 :=
   (Fintype.card_congr (E.selfSeamBoundarySideEquiv hj hc3 hl hr)).symm
 
-
 theorem selfSeam_good_blockedPresentation (hE : E.IsMoveFree)
     (hR : ∀ a, E.kind (E.toTorus.rightPiece a) ≠ 1) (hc : 0 < E.armCount c)
     (hj : E.IsArm c j) (hc3 : E.kind c = 3)
@@ -1349,17 +1343,17 @@ theorem selfSeam_good_blockedPresentation (hE : E.IsMoveFree)
   subst i
   exact hg
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
-  (E : ElementaryPresentation (NoCuts.carrier Q))
+  (E : ElementaryPresentation (Geometrization.carrier Q))
   {c : Fin E.toTorus.components.count} {j k : Fin E.toTorus.pairing.count}
   (hj : E.IsArm c j) (hc3 : E.kind c = 3)
   (hl : E.toTorus.leftPiece k = c) (hr : E.toTorus.rightPiece k = c)
 
-def selfSeamRegionGeometry : TorusPresentation.AlongPieceGeometry (NoCuts.carrier Q) :=
+def selfSeamRegionGeometry : TorusPresentation.AlongPieceGeometry (Geometrization.carrier Q) :=
   E.toTorus.alongRegionGeometry (E.selfSeamSet c j) (E.selfSeamSelected j)
     (E.selfSeam_selected_internal hj)
     (Grouping.hext_of_externalCount E.toTorus.externalCount_eq_zero (E.selfSeamSet c j))
@@ -1395,13 +1389,13 @@ theorem selfSeamRegionSides_bijective :
     · exact a'.elim0
     · exact a.elim0
     · exact a.elim0
-  · simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_sigma,
-      Fintype.card_fin, Fintype.card_bool, selfSeamRegionTorusCount]
+  · rw [Fintype.card_sum, Fintype.card_prod, Fintype.card_sigma]
+    simp only [Fintype.card_fin, Fintype.card_bool]
     change 1 * 2 + 0 = ∑ i : Fin 1, Fintype.card (E.toTorus.AlongBoundarySide
       (E.selfSeamSet c j) (E.selfSeamSelected j))
     simp [E.selfSeamBoundarySide_card hj hc3 hl hr]
 
-def selfSeamOneCutSystem : EmbeddedCutSystem (NoCuts.carrier Q) .withBoundary := by
+def selfSeamOneCutSystem : EmbeddedCutSystem (Geometrization.carrier Q) .withBoundary := by
   let G := E.selfSeamRegionGeometry hj
   let S := E.selfSeamSet c j
   let K := E.selfSeamSelected j
@@ -1457,26 +1451,26 @@ def selfSeamOneCutSystem : EmbeddedCutSystem (NoCuts.carrier Q) .withBoundary :=
     exact Set.mem_iUnion.mpr ⟨0, ⟨(E.toTorus.restrictAlongPairing S K hK).quotientMap
       ⟨x, hxS⟩, hy⟩⟩
   · intro a t s hs h1
-    have hp : (t, halfPoint (-s) (neg_nonneg.mpr hs)) ∈ halfCollarSource := by
+    have hp : (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)) ∈ halfCollarSource := by
       change -s < 1
       linarith
     change E.toTorus.seam k (t, s) = E.toTorus.restrictAlongMap S K hK
       (E.toTorus.restrictAlongHalfCollar S K hK
         (E.toTorus.alongBoundarySide S K
           (Fintype.equivFin _ (E.selfSeamBoundarySide hj hc3 hl hr true)))
-            (t, halfPoint (-s) (neg_nonneg.mpr hs)))
+            (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)))
     rw [E.toTorus.alongBoundarySide_equivFin,
       E.toTorus.restrictAlongHalfCollar_apply S K hK _ hp,
       E.toTorus.restrictAlongMap_quotientMap,
       E.toTorus.subCollar_apply S _ _ hp]
     exact E.toTorus.seam_negative k t s hs h1
   · intro a t s hs h1
-    have hp : (E.toTorus.pairing.matching k t, halfPoint s hs) ∈ halfCollarSource := h1
+    have hp : (E.toTorus.pairing.matching k t, halfSpacePoint s hs) ∈ halfCollarSource := h1
     change E.toTorus.seam k (t, s) = E.toTorus.restrictAlongMap S K hK
       (E.toTorus.restrictAlongHalfCollar S K hK
         (E.toTorus.alongBoundarySide S K
           (Fintype.equivFin _ (E.selfSeamBoundarySide hj hc3 hl hr false)))
-            (E.toTorus.pairing.matching k t, halfPoint s hs))
+            (E.toTorus.pairing.matching k t, halfSpacePoint s hs))
     rw [E.toTorus.alongBoundarySide_equivFin,
       E.toTorus.restrictAlongHalfCollar_apply S K hK _ hp,
       E.toTorus.restrictAlongMap_quotientMap,
@@ -1497,7 +1491,6 @@ def selfSeamOneCutSystem : EmbeddedCutSystem (NoCuts.carrier Q) .withBoundary :=
         · exact (r.property (hj' ▸ Finset.mem_singleton_self j)).elim
         · exact hk'
       exact Or.inr ⟨0, t, hrk ▸ hrt⟩
-
 
 def selfSeamOneIndex : Fin (E.selfSeamOneCutSystem hj hc3 hl hr).count :=
   ⟨0, by change 0 < 1; omega⟩
@@ -1522,7 +1515,7 @@ local instance selfSeamOnePieceSmooth :
     IsManifold (E.selfSeamOneCutSystem hj hc3 hl hr).cutCarrier.model ∞
       ((E.selfSeamOneCutSystem hj hc3 hl hr).components.piece
         (E.selfSeamOneIndex hj hc3 hl hr)) :=
-  (GC.Topology.componentCarrier (E.selfSeamOneCutSystem hj hc3 hl hr).cutCarrier
+  (DifferentialGeometry.Topology.componentCarrier (E.selfSeamOneCutSystem hj hc3 hl hr).cutCarrier
     (E.selfSeamOneCutSystem hj hc3 hl hr).components
     (E.selfSeamOneIndex hj hc3 hl hr)).smooth
 
@@ -1533,7 +1526,7 @@ theorem selfSeamOnePieceDiffeomorph_preservesOrientation :
         (E.selfSeam_selected_internal hj)
         (Grouping.hext_of_externalCount E.toTorus.externalCount_eq_zero
           (E.selfSeamSet c j))).orientation
-      (GC.Topology.componentCarrier (E.selfSeamOneCutSystem hj hc3 hl hr).cutCarrier
+      (DifferentialGeometry.Topology.componentCarrier (E.selfSeamOneCutSystem hj hc3 hl hr).cutCarrier
         (E.selfSeamOneCutSystem hj hc3 hl hr).components
         (E.selfSeamOneIndex hj hc3 hl hr)).orientation := by
   let := E.selfSeamOnePieceSmooth hj hc3 hl hr
@@ -1546,22 +1539,22 @@ theorem selfSeamOnePieceDiffeomorph_preservesOrientation :
   let C := E.toTorus.restrictAlongCarrier S K hK hext
   let : ChartedSpace (EuclideanHalfSpace 3) C.Carrier := C.charts
   let : IsManifold C.model ∞ C.Carrier := C.smooth
-  have hG : IsOrientedFold (W := NoCuts.carrier Q) (C := C) G.map := by
+  have hG : IsOrientedFold (W := Geometrization.carrier Q) (C := C) G.map := by
     intro q
-    refine ⟨(Manifold.differentialEquivOfBijective C.model (NoCuts.carrier Q).model
+    refine ⟨(Manifold.differentialEquivOfBijective C.model (Geometrization.carrier Q).model
       G.map G.mfderiv_bijective q).toLinearEquiv, fun v => rfl, ?_⟩
-    exact Manifold.orientation_map_manifoldOrientationPullback C.model (NoCuts.carrier Q).model
+    exact Manifold.orientation_map_manifoldOrientationPullback C.model (Geometrization.carrier Q).model
       finrank_euclideanSpace_fin G.map G.smooth G.mfderiv_bijective
-      (NoCuts.carrier Q).orientation q
-  have hA : IsOrientedFold (W := NoCuts.carrier Q) (C := A.cutCarrier) A.fold := by
+      (Geometrization.carrier Q).orientation q
+  have hA : IsOrientedFold (W := Geometrization.carrier Q) (C := A.cutCarrier) A.fold := by
     intro q
     exact ⟨(Manifold.differentialEquivOfBijective CarrierModel.withBoundary.model
-      (NoCuts.carrier Q).model A.fold A.mfderiv_fold_bijective q).toLinearEquiv,
+      (Geometrization.carrier Q).model A.fold A.mfderiv_fold_bijective q).toLinearEquiv,
       fun v => rfl, A.orientation_map_cutOrientation q⟩
-  exact preservesOrientation_of_comp (E.selfSeamOnePieceDiffeomorph hj hc3 hl hr)
+  exact DifferentialGeometry.Topology.Manifold.preservesOrientation_of_comp (E.selfSeamOnePieceDiffeomorph hj hc3 hl hr)
     G.map (A.fold ∘ Subtype.val)
     (fun q => (A.contMDiff_fold.comp contMDiff_subtype_val).mdifferentiableAt (by simp))
-    (fun q => rfl) _ _ (NoCuts.carrier Q).orientation hG (hA.restrict A.contMDiff_fold _)
+    (fun q => rfl) _ _ (Geometrization.carrier Q).orientation hG (hA.restrict A.contMDiff_fold _)
 
 theorem selfSeamOnePieceDiffeomorph_collar
     (r : Fin (E.selfSeamRegionGeometry hj).torusCount)
@@ -1573,11 +1566,15 @@ theorem selfSeamOnePieceDiffeomorph_collar
           (E.selfSeamOneIndex hj hc3 hl hr) r) p := by
   let A := E.selfSeamOneCutSystem hj hc3 hl hr
   apply Subtype.ext
-  rw [TorusPresentation.pieceCollar_apply _ _ _ hp]
-  rw [A.sideCollar_eq, A.sideOf_port, A.sideCollar_apply]
+  rw [TorusPresentation.pieceCollar_apply A.toTorusPresentation
+    (E.selfSeamOneIndex hj hc3 hl hr)
+    (A.port (E.selfSeamOneIndex hj hc3 hl hr) r) hp]
+  rw [A.sideCollar_eq (A.port (E.selfSeamOneIndex hj hc3 hl hr) r).val,
+    A.sideOf_port (E.selfSeamOneIndex hj hc3 hl hr) r,
+    A.sideCollar_apply ⟨E.selfSeamOneIndex hj hc3 hl hr, r⟩ p]
   rfl
 
-def selfSeamOnePieceBlock {d : SeifertData}
+def selfSeamOnePieceBlock {d : Seifert.Data.SeifertData}
     (B : SeifertBlock
       (E.toTorus.restrictAlongCarrier (E.selfSeamSet c j) (E.selfSeamSelected j)
         (E.selfSeam_selected_internal hj)
@@ -1597,12 +1594,12 @@ def selfSeamOnePieceBlock {d : SeifertData}
     rw [he r p hp]
     exact E.selfSeamOnePieceDiffeomorph_collar hj hc3 hl hr (e r) p hp
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-theorem seifertFactor_of_centre_selfSeam_proved {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q)) (hE : E.IsMoveFree)
+theorem seifertFactor_of_centre_selfSeam {Q : ConnectedClosedOrientedManifold.{u} 3}
+    (E : ElementaryPresentation (Geometrization.carrier Q)) (hE : E.IsMoveFree)
     (hR : ∀ j, E.kind (E.toTorus.rightPiece j) ≠ 1) {c : Fin E.toTorus.components.count}
     (hc : 0 < E.armCount c) {k : Fin E.toTorus.pairing.count}
     (hl : E.toTorus.leftPiece k = c) (hr : E.toTorus.rightPiece k = c) : SeifertFactor Q := by
@@ -1625,4 +1622,4 @@ theorem seifertFactor_of_centre_selfSeam_proved {Q : ConnectedClosedOrientedMani
   subst i
   exact hP
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

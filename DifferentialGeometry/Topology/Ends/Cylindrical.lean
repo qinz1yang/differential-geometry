@@ -1,13 +1,17 @@
-import DifferentialGeometry.Topology.Ends.Count
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.SetTheory.Cardinal.NatCard
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.SetTheory.Cardinal.NatCard
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.Ends.Count
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Topology.Ends
 
 open Set
 
@@ -202,4 +206,4 @@ theorem endCount_eq_card_of_finite_cylindrical_ends
   (endCount_eq_natCast_iff _).mpr
     (hasExactlyEnds_of_finite_cylindrical_ends C e he hopen hdisjoint hcore)
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Topology.Ends

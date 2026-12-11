@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.External.Schoenflies.Plane
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
+public import DifferentialGeometry.External.Schoenflies.Plane
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+
+public section
 
 open Set Metric Filter Manifold
 open scoped Topology ContDiff Manifold
@@ -72,7 +76,7 @@ theorem exists_diffeomorph_affine_near {e : Plane → Plane} {V : Set Plane} (hV
       id_eq, (hfd y hy).fderiv]
     exact hinv (y + p) hy
   obtain ⟨Φ, h0Φ, hΦU, hΦf⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty hU h0U hfm
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty hU h0U hfm
       hinvf
   have hΦ0 : Φ 0 = e p := by
     rw [← hΦf h0Φ]

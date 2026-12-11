@@ -1,11 +1,14 @@
-import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
-import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
-import DifferentialGeometry.Topology.FiberwiseHomeomorph
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.FiberwiseHomeomorph
+public import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
+public import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+
+public section
 
 open Set Metric
 
 namespace DifferentialGeometry.Topology.PlanarJordan
-
 
 theorem image_closedBall_eq_of_image_quadratic_level_eq
     {M : Type*} (f : M → Schoenflies.Plane × ℝ)

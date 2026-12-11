@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Order.DenselyOrdered
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Order.DenselyOrdered
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 

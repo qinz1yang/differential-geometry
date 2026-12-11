@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
-import DifferentialGeometry.Topology.Homology.IntegralReducedCoefficientBridge
+module
+
+public import DifferentialGeometry.Topology.Homology.IntegralHomologyCoefficients
+public import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeHomology
+
+@[expose] public section
 
 noncomputable section
 

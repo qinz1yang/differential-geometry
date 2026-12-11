@@ -1,0 +1,97 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceNonseparating
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusTracePrimitiveHomology
+
+public section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+
+namespace CompactFaceBallInvariants
+
+theorem trace_circle_carriesFirstHomologyOnto_of_no_operation
+    (hinv : CompactFaceBallInvariants K K' h H
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
+      fbl fblBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hnc : ∀ t, ¬ CompactCompression K K'
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd t)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w)) :
+    CarriesFirstHomologyOnto J
+      (compactFaceTorus (compactVertexBallImage src f₁) s) := by
+  have hnonsep :=
+    hinv.trace_circle_nonseparating_of_subset_of_no_operation hcut hgraph hnc hnb s hJ hJT
+  obtain ⟨n, F, -, hF, hdis, hFN, hFΘ, hcarry, -⟩ :=
+    exists_positive_finite_compact_trace_circles hcut hgraph hinv s
+  have hpair : (range F).PairwiseDisjoint id := by
+    rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ hne
+    exact hdis (fun hij => hne (congrArg F hij))
+  have hJrange : J ∈ range F :=
+    (setOf_isPLSphere_one_subset_sUnion_eq (finite_range F)
+      (by rintro _ ⟨i, rfl⟩; exact hF i) hpair).subset
+        ⟨hJ, by simpa only [sUnion_range] using hJT.trans hFN.subset⟩
+  obtain ⟨i, rfl⟩ := hJrange
+  obtain ⟨-, -, -, -, -, -, -, -, hnest, -⟩ := id hgraph
+  obtain ⟨-, -, -, -, hT, -⟩ := hnest s
+  have hFsub : ∀ k, F k ⊆
+      frontier (compactFaceTorus (compactVertexBallImage src f₁) s) := by
+    intro k x hx
+    exact (hFΘ.symm.subset (mem_iUnion.mpr ⟨k, hx⟩)).2
+  exact carriesFirstHomologyOnto_trace_circle_of_isPreconnected
+    hT hF hFsub hdis hcarry i hnonsep
+
+theorem trace_circle_exists_primitive_homology_coordinates_of_no_operation
+    (hinv : CompactFaceBallInvariants K K' h H
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
+      fbl fblBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (hnc : ∀ t, ¬ CompactCompression K K'
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd t)
+    (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w)) :
+    ∃ (hsub : J ⊆ compactFaceTorus (compactVertexBallImage src f₁) s)
+      (eJ : integralSingularHomology 1 J ≃ₗ[ℤ] ℤ)
+      (eT : integralSingularHomology 1
+        (compactFaceTorus (compactVertexBallImage src f₁) s) ≃ₗ[ℤ] ℤ),
+      eT (integralSingularHomologyMap 1
+          (⟨inclusion hsub, continuous_inclusion hsub⟩ :
+            C(J, compactFaceTorus (compactVertexBallImage src f₁) s))
+          (eJ.symm 1)) = 1 ∨
+        eT (integralSingularHomologyMap 1
+          (⟨inclusion hsub, continuous_inclusion hsub⟩ :
+            C(J, compactFaceTorus (compactVertexBallImage src f₁) s))
+          (eJ.symm 1)) = -1 := by
+  have hcarry :=
+    hinv.trace_circle_carriesFirstHomologyOnto_of_no_operation hcut hgraph hnc hnb s hJ hJT
+  obtain ⟨-, -, -, -, -, -, -, -, hnest, -⟩ := id hgraph
+  obtain ⟨-, -, -, -, hT, -⟩ := hnest s
+  obtain ⟨eJ, eT, hdegree⟩ := hJ.exists_primitive_homology_coordinates hT.1 hcarry
+  exact ⟨hcarry.1, eJ, eT, hdegree⟩
+
+end CompactFaceBallInvariants
+
+end DifferentialGeometry.Topology.PiecewiseLinear

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.LocalSides
-import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
-import DifferentialGeometry.Topology.ClosedBall.ClosedAnnulus
+module
+
+public import DifferentialGeometry.Topology.ClosedBall.ClosedAnnulus
+public import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
+
+public section
 
 open Set Metric TopologicalSpace
 
@@ -29,7 +32,7 @@ theorem radial_sides_of_cylinder_chart {S : Set X} (d : SphereSides S)
     ((convex_ball (0 : E) r).isConnected ⟨0, mem_ball_self hr⟩).prod
       (isConnected_Ioo htime) |>.image Ψ Ψ.continuous.continuousOn
   have hannulus : IsConnected ((norm : E → ℝ) ⁻¹' Ioo r R) :=
-    DifferentialGeometry.Analysis.isConnected_preimage_norm hrank (isConnected_Ioo hR)
+    DifferentialGeometry.Topology.ClosedBall.isConnected_preimage_norm hrank (isConnected_Ioo hR)
       (fun _ hx => hr.le.trans hx.1.le)
   have hV : IsConnected V :=
     (hannulus.prod (isConnected_Ioo htime)).image Ψ Ψ.continuous.continuousOn
@@ -122,7 +125,7 @@ theorem sides_of_cylinder {B X : Type*} [TopologicalSpace B] [ConnectedSpace B]
   let D : Set X := f '' (univ ×ˢ {t : T | 0 < t.val})
   have hnegative : IsConnected {t : T | t.val < 0} := by
     refine ⟨⟨⟨-ε / 2, by constructor <;> linarith⟩, by dsimp; linarith⟩, ?_⟩
-    apply (Topology.IsInducing.subtypeVal :
+    apply (Topology.IsEmbedding.subtypeVal.isInducing :
       _root_.Topology.IsInducing (Subtype.val : T → ℝ)).isPreconnected_image.mp
     have himage : Subtype.val '' {t : T | t.val < 0} = Ioo (-ε) 0 := by
       ext t
@@ -134,7 +137,7 @@ theorem sides_of_cylinder {B X : Type*} [TopologicalSpace B] [ConnectedSpace B]
     exact himage.symm ▸ isPreconnected_Ioo
   have hpositive : IsConnected {t : T | 0 < t.val} := by
     refine ⟨⟨⟨ε / 2, by constructor <;> linarith⟩, by dsimp; linarith⟩, ?_⟩
-    apply (Topology.IsInducing.subtypeVal :
+    apply (Topology.IsEmbedding.subtypeVal.isInducing :
       _root_.Topology.IsInducing (Subtype.val : T → ℝ)).isPreconnected_image.mp
     have himage : Subtype.val '' {t : T | 0 < t.val} = Ioo 0 ε := by
       ext t

@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexEvaluation
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LiftedFaces
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexEvaluation
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LiftedFaces
+
+@[expose] public section
 
 /-! # Exact ordered-face compatibility for original simplex chain evaluation -/
 

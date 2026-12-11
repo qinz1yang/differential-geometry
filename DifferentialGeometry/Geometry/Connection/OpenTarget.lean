@@ -1,17 +1,12 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+module
 
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Connection.GermInvariance
 
-
-
-
-
-
-
+public section
 
 open Bundle Manifold DifferentialGeometry Set Filter
-open DifferentialGeometry.Geometry.Riemannian
-open AlongCurve CovariantDerivativeAlong Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong DifferentialGeometry.Geometry.Geodesic.Naturality
 open scoped Bundle Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
@@ -19,32 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-private theorem tangent_trivialization_open
-    (U : TopologicalSpace.Opens M) (a x : U)
-    (hx : (x : M) ∈ (chartAt H (a : M)).source) :
-    (trivializationAt E (TangentSpace I (M := U)) a).continuousLinearMapAt ℝ x =
-      (trivializationAt E (TangentSpace I (M := M)) (a : M)).continuousLinearMapAt
-        ℝ (x : M) := by
-  have hxU : x ∈ (chartAt H a).source := by
-    rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source]
-    exact hx
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core hxU,
-    TangentBundle.continuousLinearMapAt_trivializationAt_eq_core hx,
-    tangentCoordChange_opens x a x (mem_chart_source H (x : M))]
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-private theorem tangent_symm_trivialization_open
-    (U : TopologicalSpace.Opens M) (a : U) :
-    (trivializationAt E (TangentSpace I (M := U)) a).symmL ℝ a =
-      (trivializationAt E (TangentSpace I (M := M)) (a : M)).symmL ℝ (a : M) := by
-  rw [TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H a),
-    TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H (a : M)),
-    tangentCoordChange_opens a a a (mem_chart_source H (a : M))]
-
-
-
 
 theorem covDerivAlong_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U]
@@ -58,9 +27,11 @@ theorem covDerivAlong_restrictOpen
       (continuous_subtype_val.continuousAt.comp hγ).eventually
         ((chartAt H (γ t : M)).open_source.mem_nhds (mem_chart_source H (γ t : M)))
     filter_upwards [hn] with s hs
-    exact congrArg (fun L => L (V s)) (tangent_trivialization_open U (γ t) (γ s) hs)
+    exact congrArg (fun L => L (V s)) (DifferentialGeometry.Geometry.Connection.tangent_trivialization_open U (γ t) (γ s) hs)
   unfold covDerivAlong
-  erw [tangent_symm_trivialization_open]
+  erw [TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H (γ t)),
+    TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H ((γ t : U) : M)),
+    tangentCoordChange_opens (γ t) (γ t) (γ t) (mem_chart_source H ((γ t : U) : M))]
   congr 1
   unfold chartCovDerivAlong
   erw [heq.deriv_eq, heq.eq_of_nhds]

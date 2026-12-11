@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.MeasureTheory.Function.UniformIntegrable
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
+
+public section
 
 open MeasureTheory Set
 open scoped ENNReal NNReal
@@ -25,8 +29,8 @@ private theorem exists_pos_eLpNorm_two_Icc_lt {E : Type*} [NormedAddCommGroup E]
       _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal
         (hlength.trans (min_le_left _ _))
       _ ≤ η := by simpa only [ENNReal.ofReal_coe_nnreal] using hrη.le
-  have hnorm := hsmall (Icc s t) measurableSet_Icc hmeasure
-  rw [eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Icc,
+  have hnorm := hsmall (Icc s t) measurableSet_Icc.nullMeasurableSet hmeasure
+  rw [eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Icc.nullMeasurableSet,
     Measure.restrict_restrict_of_subset hsub] at hnorm
   exact hnorm.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hε).2 (half_lt_self hε))
 
@@ -62,9 +66,9 @@ theorem exists_pos_l2_slice_contraction_lt {X : Type*} [NormedAddCommGroup X]
     hdδ.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hCd : (C : ℝ) * (b - a) ≤ ε := by
     have hden : 0 < 4 * ((C : ℝ) + 1) := by positivity
-    have hprod := (le_div_iff₀ hden).mp hdC
+    have := (le_div_iff₀ hden).mp hdC
     have hCnonneg : 0 ≤ (C : ℝ) := C.coe_nonneg
-    have hmulnonneg : 0 ≤ (C : ℝ) * (b - a) := mul_nonneg hCnonneg hd
+    have : 0 ≤ (C : ℝ) * (b - a) := mul_nonneg hCnonneg hd
     dsimp only [ε]
     nlinarith
   have hsqrt : Real.sqrt (1 + (b - a)) ≤ 2 := by
@@ -93,7 +97,7 @@ theorem exists_pos_l2_slice_contraction_lt_of_norm_sub_lt
   let q := (3 + (C : ℝ)) / 4
   have hε : 0 < ε := by dsimp only [ε]; linarith
   have hq : q ∈ Ico (0 : ℝ) 1 := by
-    have hC0 := C.coe_nonneg
+    have := C.coe_nonneg
     dsimp only [q]
     constructor <;> linarith
   refine ⟨δ, lt_min hη zero_lt_one, (min_le_left _ _).trans hηT,

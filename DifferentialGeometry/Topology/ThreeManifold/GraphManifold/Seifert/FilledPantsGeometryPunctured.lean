@@ -1,42 +1,71 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometrySeam
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryRegressions
+module
 
-/-!
-# The punctured block chart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryRegressions
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometrySeam
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
 
-Lane A5 (design `docs/geometrization/handoffs/20261004-design-a5-filled-pants-assembly.md`, §1,
-§3.1 and §3.3 step 1, with review 21 §1.3 and §4.1). Let `C` be charts of a block with `d.k = 3`
-whose fillings all sit at inner holes, with positive first slope coordinate. For a filling `m` with
-centre `c = C.tubeCentre m` (`± 3/2`), X13's seam model is `seamFwd` (`seamModel_eq_seamFwd`), so
-on the collar `1/2 < |ζ - c| < C.collarRadius m` the tube composed with the seam inverse
-`C.seamInv m = seamBwd` is the product chart (`tubeMap_seamInv`). The punctured chart
-`C.puncturedChart hk : ℂ × S¹ → W.pieceInterior ⊤` is the product chart over `planarOpen d.k` and
-`tube m ∘ seamInv m` over the punctured collar `0 < |ζ - c| < C.collarRadius m`
-(`puncturedChart_of_mem_planarOpen`, `puncturedChart_of_collar`), a local diffeomorphism at every
-point of `C.puncturedDomain` (`isLocalDiffeomorphAt_puncturedChart`), injective there
-(`puncturedChart_injOn`), never on a central fibre `tube m (0, w)`
-(`puncturedChart_ne_tubeMap_zero`),
-and every point of the interior is in its image or on a central fibre (`exists_puncturedChart_eq`).
-The collar radius is capped at `3/2`, so distinct collars are disjoint.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
-def SeifertData.fillingOrder (d : SeifertData) (m : Fin d.fillingCount) : ℕ :=
+def Data.SeifertData.fillingOrder (d : SeifertData) (m : Fin d.fillingCount) : ℕ :=
   (d.fillingSlope m).1.natAbs
 
-namespace SeifertBlockCharts
+namespace BlockCharts.SeifertBlockCharts
 
 variable (C : SeifertBlockCharts W d)
 
@@ -91,7 +120,7 @@ theorem isLocalDiffeomorphAt_tubeMap {m : Fin d.fillingCount} {y : ℂ × Circle
     isOpen_lt (continuous_norm.comp continuous_fst) continuous_const
   have hclamp : IsLocalDiffeomorphAt PlaneCircleModel W.model ∞
       (fun y => C.tube m (C.tubeClamp y)) y := by
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
       ((C.tube m).isLocalDiffeomorphAt PlaneCircleModel W.model ∞ hsrc)
     filter_upwards [hopen.mem_nhds hy] with z hz
     rw [tubeClamp, ite_eq_left hz]
@@ -142,12 +171,12 @@ variable {m : Fin d.fillingCount} (hk : d.k = 3) (hj : (C.port (.inr m)).val ≠
 
 include hp in
 theorem fillingOrder_pos : 0 < d.fillingOrder m := by
-  unfold SeifertData.fillingOrder
+  unfold Seifert.Data.SeifertData.fillingOrder
   omega
 
 include hp in
 theorem fillingSlope_eq_fillingOrder : (d.fillingSlope m).1 = (d.fillingOrder m : ℤ) := by
-  unfold SeifertData.fillingOrder
+  unfold Seifert.Data.SeifertData.fillingOrder
   omega
 
 include hk hj in
@@ -184,7 +213,7 @@ theorem seamModel_eq_seamDir :
   have hrad : planarRadius (C.port (.inr m)) = 1 / 2 := by simp [planarRadius, hj]
   apply Prod.ext
   · simp only [seamModel, linearTorusMap, h00, h01, hrad, hj, ite_false, seamDir, seamFwd,
-      tubeCentre, SeifertData.fillingOrder]
+      tubeCentre, Seifert.Data.SeifertData.fillingOrder]
     rw [← Circle.coe_inv_eq_conj]
     simp only [mul_inv, ← zpow_neg, neg_neg]
     push_cast
@@ -359,7 +388,9 @@ theorem mem_puncturedDomain {y : ℂ × Circle} : y ∈ C.puncturedDomain ↔ y.
 
 theorem isOpen_puncturedDomain : IsOpen C.puncturedDomain := by
   apply IsOpen.union ((planarOpen d.k).isOpen.preimage continuous_fst)
-  refine isOpen_iUnion fun m => IsOpen.inter ?_ ?_
+  refine isOpen_iUnion fun m => IsOpen.inter
+    (s := {y : ℂ × Circle | ‖y.1 - C.tubeCentre m‖ < C.collarRadius m})
+    (t := {y : ℂ × Circle | y.1 ≠ C.tubeCentre m}) ?_ ?_
   · exact isOpen_lt (continuous_norm.comp (continuous_fst.sub continuous_const)) continuous_const
   · exact isOpen_ne.preimage continuous_fst
 
@@ -407,7 +438,7 @@ theorem isLocalDiffeomorphAt_puncturedChart {y : ℂ × Circle} (hy : y ∈ C.pu
       (p := (d.fillingSlope m).1) (q := (d.fillingSlope m).2) (a := C.a m) (b := C.b m)
       (fillingOrder_pos (hp m)).ne' (C.bezout m) hne
     have ht := C.isLocalDiffeomorphAt_tubeMap (m := m) (C.norm_seamInv_lt_of_collar (hp m) hm)
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
     filter_upwards [hopen.mem_nhds ⟨hm, hne⟩] with z hz
     exact C.puncturedChart_of_collar hk hj hp hz.1
 
@@ -515,6 +546,6 @@ theorem exists_puncturedChart_eq (x : W.pieceInterior ⊤) :
 
 end Punctured
 
-end SeifertBlockCharts
+end BlockCharts.SeifertBlockCharts
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

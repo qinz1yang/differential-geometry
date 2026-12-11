@@ -1,16 +1,20 @@
-import DifferentialGeometry.Topology.Ends.FiniteEnds
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.Ends.FiniteEnds
+
+public section
 
 set_option autoImplicit false
 
 open Set Function
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Topology.Ends
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -245,4 +249,4 @@ theorem hasExactlyEnds_prod_real_of_compact [T2Space X] [ConnectedSpace X]
       exact ⟨(z, min R 0 - 1), ⟨trivial, by change min R 0 - 1 < 0; linarith [min_le_right R 0]⟩,
         by dsimp; linarith [min_le_left R 0]⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Topology.Ends

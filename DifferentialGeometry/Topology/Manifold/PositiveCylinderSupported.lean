@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.TruncatedCylinderAnnulus
-import DifferentialGeometry.Topology.Manifold.CylinderAnnulusSupported
+module
+
+public import DifferentialGeometry.Topology.Manifold.CylinderAnnulusSupported
+public import DifferentialGeometry.Topology.Manifold.TruncatedCylinderAnnulus
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,21 +12,18 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-private abbrev Pos : TopologicalSpace.Opens SphereCylinder :=
-  ⟨univ ×ˢ Ioi (0 : ℝ),isOpen_univ.prod isOpen_Ioi⟩
 
 theorem exists_supported_diffeomorph_matching_positive_cylinder_sphere
-    (σ : S2 → Pos) (hσ : IsSmoothEmbedding (𝓡 2) SphereCylinderModel ∞ σ)
+    (σ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → TruncatedCylinderAnnulus.Pos) (hσ : IsSmoothEmbedding (𝓡 2) SphereCylinderModel ∞ σ)
     (p : SphereSeparation.ComplementPair (range σ))
     (hleft : range σ ⊆ closure p.left) (hright : range σ ⊆ closure p.right)
-    (hK : IsCompact (closure ((Subtype.val : Pos → SphereCylinder) '' p.left)))
+    (hK : IsCompact (closure ((Subtype.val : TruncatedCylinderAnnulus.Pos → SphereCylinder) '' p.left)))
     {ρ a b : ℝ} (ha : 0 < a) (hρa : ρ < a) (hab : a < b)
-    (hlow : ∀ q : Pos, q.val.2 < b → q ∈ p.left)
-    (hdepth : ∀ q : S2, b < (σ q).val.2) :
+    (hlow : ∀ q : TruncatedCylinderAnnulus.Pos, q.val.2 < b → q ∈ p.left)
+    (hdepth : ∀ q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), b < (σ q).val.2) :
     ∃ (F : SphereCylinder ≃ₘ⟮SphereCylinderModel,SphereCylinderModel⟯ SphereCylinder)
-      (η : Diffeomorph (𝓡 2) (𝓡 2) S2 S2 ∞),
-      (∀ q : S2, F (η q,a) = (σ q).val) ∧
+      (η : Diffeomorph (𝓡 2) (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞),
+      (∀ q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), F (η q,a) = (σ q).val) ∧
       ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioi ρ ∧
         EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
   obtain ⟨e,η,hes,het,he,hei,h₀,h₁⟩ :=

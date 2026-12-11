@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
-import DifferentialGeometry.Topology.Morse.CellAttachment
-import DifferentialGeometry.Topology.Morse.ModelTransport
-import DifferentialGeometry.Topology.Morse.SublevelRestriction
+module
+
+public import DifferentialGeometry.Topology.Morse.CellAttachment
+public import DifferentialGeometry.Topology.Morse.InteriorRestriction
+public import DifferentialGeometry.Topology.Morse.ModelTransport
+public import DifferentialGeometry.Topology.Morse.SublevelRestriction
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +17,6 @@ namespace DifferentialGeometry.Morse
 variable {m : ℕ} {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   (I : ModelWithCorners ℝ E H) [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-
 
 theorem one_critical_point_cell_attachment_of_interiorSublevel
     (e : E ≃L[ℝ] MorseModel (m + 1))

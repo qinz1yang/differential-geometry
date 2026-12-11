@@ -6,7 +6,11 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Square
+module
+
+public import DifferentialGeometry.External.Schoenflies.Square
+
+@[expose] public section
 
 /-!
 # Moving an interior point of the square

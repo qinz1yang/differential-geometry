@@ -1,20 +1,48 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Product
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Sphere
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Gaussian
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.ConstantPotential
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Gaussian
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Product
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Convex.Contractible
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Connected
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 open DifferentialGeometry.Geometry
 
 variable {k d : Nat}
-private instance sphereFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin (k + 1))) = k + 1) := ⟨by simp⟩
 
 theorem canonicalMetric_roundCylinder (hk : 2 ≤ k)
     (x : Real) (hx : x < 1) :
@@ -28,7 +56,7 @@ theorem canonicalMetric_roundCylinder (hk : 2 ≤ k)
     canonicalMetric (g.prod h) u 1
       (RiemannianMetricComplete.prod (roundSphereShrinkerMetric_complete hk) euclideanMetric_complete)
       (gradientRicciSoliton_prod (gradientRicciSoliton_roundSphere hk) gradientRicciSoliton_gaussian)
-      (by change 0 < 1 - 1 * x; simpa only [one_mul] using sub_pos.mpr hx) =
+      (show x ∈ canonicalTimeDomain 1 from by change 0 < 1 - 1 * x; simpa only [one_mul] using sub_pos.mpr hx) =
       (scaleMetric (1 - x) (sub_pos.mpr hx) g).prod h := by
   let _ : ConnectedSpace (Metric.sphere (0 : EuclideanSpace Real (Fin (k + 1))) 1) :=
     Subtype.connectedSpace (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank
@@ -46,4 +74,4 @@ theorem canonicalMetric_roundCylinder (hk : 2 ≤ k)
   simp only [one_mul] at hs
   exact congrArg (fun q => q.prod (euclideanMetric (E := EuclideanSpace Real (Fin d)))) hs
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

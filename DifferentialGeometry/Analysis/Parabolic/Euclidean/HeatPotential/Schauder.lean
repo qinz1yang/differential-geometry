@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.TimeDerivative
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Realization
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.ThirdDerivative
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.TimeDerivative
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Realization
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ variable {V : Type*}
 
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 omit [FiniteDimensional ℝ V] in
-theorem heatD2_space_sub_eq_integral_heatD3 {t : Real} (h v w z : V) :
+theorem heatSecondDerivative_sub_eq_integral_heatThirdDerivative {t : Real} (h v w z : V) :
     heatD2 t v w (z - h) - heatD2 t v w z =
       ∫ s : Real in 0..1, -heatD3 t h v w (z + s • (-h)) := by
   let gamma : Real → V := fun s => z + s • (-h)
@@ -125,20 +129,6 @@ theorem integral_heatD3_path_eq_neg_heatD3Convolution
       rw [integral_neg]
       rfl
 
-omit [InnerProductSpace Real V] [FiniteDimensional Real V]
-  [MeasurableSpace V] [BorelSpace V] [Nontrivial V]
-  [NormedSpace Real F] [CompleteSpace F] in
-private theorem holder_shift_bound_heatPotential {alpha K : NNReal}
-    {f : V → F} (hf : HolderWith K alpha f) (x y : V) :
-    ‖f (x - y) - f x‖ ≤ (K : Real) * ‖y‖ ^ (alpha : Real) := by
-  have hxy : dist (x - y) x = ‖y‖ := by
-    rw [dist_eq_norm]
-    have : (x - y) - x = -y := by abel
-    rw [this, norm_neg]
-  have h := hf.dist_le (x - y) x
-  rw [dist_eq_norm, hxy] at h
-  exact h
-
 omit [CompleteSpace F] in
 private theorem heatD3_path_integrable_of_holder {alpha K : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha ≤ 1)
@@ -187,7 +177,7 @@ private theorem heatD3_path_integrable_of_holder {alpha K : NNReal}
         _ ≤ (K : Real) * ‖y‖ ^ (alpha : Real) +
               ‖f (x - s • h)‖ := by
           gcongr
-          exact holder_shift_bound_heatPotential hf (x - s • h) y
+          exact holderWith_norm_sub_le hf (x - s • h) y
     rw [norm_smul]
     have hd3 := heatD3_bound ht h v w y
     have hd3holder := heatD3_holder_bound alpha ht h v w y
@@ -294,7 +284,7 @@ theorem heatD2Convolution_space_sub_eq_integral_heatD3Convolution_of_holder
           -heatD3 t h v w (z + s • (-h))) • f (x - z) := by
       apply integral_congr_ae
       filter_upwards with z
-      rw [heatD2_space_sub_eq_integral_heatD3]
+      rw [heatSecondDerivative_sub_eq_integral_heatThirdDerivative]
     _ = ∫ z : V, ∫ s : Real in 0..1,
         (-heatD3 t h v w (z + s • (-h))) • f (x - z) := by
       apply integral_congr_ae
@@ -405,15 +395,6 @@ theorem heatD2Convolution_space_sub_norm_le_recent_of_holder
         heatC2Holder (V := V) alpha) := by ring
 
 omit [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F] in
-private theorem holderHeatScale_intervalIntegrable {alpha : NNReal}
-    (halpha0 : 0 < alpha) (a b : Real) :
-    IntervalIntegrable (holderHeatScale alpha) volume a b := by
-  unfold holderHeatScale
-  apply intervalIntegral.intervalIntegrable_rpow'
-  have ha : 0 < (alpha : Real) := by exact_mod_cast halpha0
-  linarith
-
-omit [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F] in
 private theorem holderHeatScale_terminal_interval_int {alpha : NNReal}
     (halpha0 : 0 < alpha) {a b : Real} :
     ∫ s : Real in a..b, holderHeatScale alpha (b - s) =
@@ -422,15 +403,6 @@ private theorem holderHeatScale_terminal_interval_int {alpha : NNReal}
   have h := timeHolderHeatScale_int (t := b - a) halpha0
   rw [intervalIntegral.integral_comp_sub_left] at h
   simpa only [sub_self, sub_zero] using h
-
-omit [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F] in
-private theorem holderHeatScale_add_le {alpha : NNReal}
-    (halpha1 : alpha ≤ 1) {u d : Real} (hu : 0 < u) (hd : 0 ≤ d) :
-    holderHeatScale alpha (u + d) ≤ holderHeatScale alpha u := by
-  unfold holderHeatScale
-  apply Real.rpow_le_rpow_of_nonpos hu (le_add_of_nonneg_right hd)
-  have halpha_real : (alpha : Real) ≤ 1 := by exact_mod_cast halpha1
-  linarith
 
 omit [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F] in
 private theorem holderThirdHeatScale_intervalIntegrable_of_pos
@@ -547,7 +519,12 @@ theorem heatD2Duhamel_space_sub_norm_le_of_holder {alpha K : NNReal}
     have hscale2 : IntervalIntegrable
         (fun s : Real ↦ holderHeatScale alpha (t - s)) volume c t := by
       have hs :=
-        (holderHeatScale_intervalIntegrable halpha0 0 (‖h‖ ^ 2)).comp_sub_left t
+        (by
+          unfold holderHeatScale
+          apply intervalIntegral.intervalIntegrable_rpow'
+          have ha : 0 < (alpha : Real) := by exact_mod_cast halpha0
+          linarith :
+            IntervalIntegrable (holderHeatScale alpha) volume 0 (‖h‖ ^ 2)).comp_sub_left t
       simpa only [c, sub_zero, sub_sub_cancel] using hs.symm
     have hscale3 : IntervalIntegrable
         (fun s : Real ↦ holderThirdHeatScale alpha (t - s)) volume 0 c := by
@@ -777,7 +754,7 @@ theorem heatD2Convolution_time_add_sub_norm_le_of_holder
       apply norm_integral_le_of_norm_le hmajor
       filter_upwards with y
       rw [norm_smul, Real.norm_eq_abs]
-      have hshift := holder_shift_bound_heatPotential hf x y
+      have hshift := holderWith_norm_sub_le hf x y
       rw [← Real.norm_eq_abs]
       calc
         ‖heatD2 (t + d) v w y - heatD2 t v w y‖ *
@@ -988,7 +965,12 @@ private theorem heatD2Duhamel_time_add_new_norm_le
       (fun s : Real ↦ holderHeatScale alpha (tau + d - s))
       volume tau (tau + d) := by
     have hs :=
-      (holderHeatScale_intervalIntegrable halpha0 0 d).comp_sub_left (tau + d)
+      (by
+        unfold holderHeatScale
+        apply intervalIntegral.intervalIntegrable_rpow'
+        have ha : 0 < (alpha : Real) := by exact_mod_cast halpha0
+        linarith :
+          IntervalIntegrable (holderHeatScale alpha) volume 0 d).comp_sub_left (tau + d)
     simpa only [sub_zero, add_sub_cancel_right] using hs.symm
   calc
     ‖∫ s : Real in tau..tau + d,
@@ -1098,7 +1080,12 @@ private theorem heatD2Duhamel_time_add_near_norm_le
       (fun s : Real ↦ holderHeatScale alpha (tau - s))
       volume (tau - d) tau := by
     have hs :=
-      (holderHeatScale_intervalIntegrable halpha0 0 d).comp_sub_left tau
+      (by
+        unfold holderHeatScale
+        apply intervalIntegral.intervalIntegrable_rpow'
+        have ha : 0 < (alpha : Real) := by exact_mod_cast halpha0
+        linarith :
+          IntervalIntegrable (holderHeatScale alpha) volume 0 d).comp_sub_left tau
     simpa only [sub_zero] using hs.symm
   have hC : 0 ≤ d2DuhamelHolderConst alpha v w K := by
     unfold d2DuhamelHolderConst
@@ -1139,7 +1126,11 @@ private theorem heatD2Duhamel_time_add_near_norm_le
         refine (heatD2Cancel_norm_of_holder halpha1 htime hfs v w x).trans_eq ?_
         unfold d2DuhamelHolderConst
         ring
-      have hscaleAdd := holderHeatScale_add_le halpha1 htime hd.le
+      have hscaleAdd : holderHeatScale alpha ((tau - s) + d) ≤ holderHeatScale alpha (tau - s) := by
+        unfold holderHeatScale
+        apply Real.rpow_le_rpow_of_nonpos htime (le_add_of_nonneg_right hd.le)
+        have halpha_real : (alpha : Real) ≤ 1 := by exact_mod_cast halpha1
+        linarith
       calc
         ‖heatD2Convolution ((tau - s) + d) v w (f s) x -
             heatD2Convolution (tau - s) v w (f s) x‖ ≤
@@ -1615,15 +1606,6 @@ private theorem lapDuhamelNormConst_term_nonneg
     (mul_nonneg (div_nonneg (by norm_num) halphaReal.le)
       (Real.rpow_nonneg hT _))
 
-omit [Nontrivial V] [NormedAddCommGroup F] [NormedSpace Real F]
-  [CompleteSpace F] in
-theorem lapDuhamelParabolicHolderConst_nonneg {alpha : NNReal}
-    (halpha : alpha ≤ 1) (K : NNReal) :
-    0 ≤ lapDuhamelParabolicHolderConst (V := V) alpha K := by
-  unfold lapDuhamelParabolicHolderConst
-  exact Finset.sum_nonneg fun i _ ↦
-    d2DuhamelParabolicHolderConst_nonneg halpha _ _ K
-
 theorem heatLapDuhamel_norm_le_of_holder
     {alpha K : NNReal} (halpha0 : 0 < alpha) (halpha1 : alpha ≤ 1)
     {T : Real} (hT : 0 ≤ T) (f : Real → V → F)
@@ -1766,7 +1748,7 @@ theorem heatLapDuhamelField_holderOnWith_of_holder
   rw [edist_dist, edist_dist, hdist, ENNReal.ofNNReal_toNNReal,
     ENNReal.ofReal_rpow_of_nonneg (by positivity) alpha.coe_nonneg,
     ← ENNReal.ofReal_mul
-      (lapDuhamelParabolicHolderConst_nonneg (V := V) halpha1.le K)]
+      (by unfold lapDuhamelParabolicHolderConst; exact Finset.sum_nonneg fun i _ ↦ d2DuhamelParabolicHolderConst_nonneg halpha1.le _ _ K)]
   simpa only [dist_eq_norm] using ENNReal.ofReal_le_ofReal hreal
 
 def heatDuhamelTimeDerivative (t : Real) (f : Real → V → F) (x : V) : F :=

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.RelativePerturbation
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+public import DifferentialGeometry.Topology.Morse.RelativePerturbation
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -29,7 +33,7 @@ theorem span_gradientFun_eq_top (g : SmoothRiemannianMetric I M)
       (show TangentSpace I x →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) (φ i) x))) = ⊤) :
     Submodule.span ℝ (range (fun i => gradientFun g (φ i) x)) = ⊤ := by
   let e : (TangentSpace I x →L[ℝ] ℝ) ≃ₗ[ℝ] TangentSpace I x :=
-    LinearMap.toContinuousLinearMap.symm.trans (metricFlatMap g x).symm
+    LinearMap.toContinuousLinearMap.symm.trans (DifferentialGeometry.Geometry.Metric.metricFlatMap g x).symm
   have he (i : ι) : e (mfderiv I 𝓘(ℝ, ℝ) (φ i) x) = gradientFun g (φ i) x := rfl
   have hh := congrArg (Submodule.map e.toLinearMap) hspan
   rw [Submodule.map_span, Submodule.map_top, e.range] at hh

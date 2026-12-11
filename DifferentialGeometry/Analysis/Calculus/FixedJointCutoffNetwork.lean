@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
-import DifferentialGeometry.Analysis.Calculus.JointCutoffNetwork
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+public import DifferentialGeometry.Analysis.Calculus.JointCutoffNetwork
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set
@@ -54,8 +58,8 @@ theorem fixedJointCutoffNetwork_c1_comp_sub_le {Δ : ℝ} (hΔ : 1 ≤ Δ)
     let W := fixedJointCutoffNetwork Δ s u v
     max ‖W (U x) - W (V x)‖ ‖fderiv ℝ (W ∘ U) x - fderiv ℝ (W ∘ V) x‖ ≤
       (Real.sqrt N * (2 + 20 * K) + (24 * Real.sqrt N * K / Δ) * L₀) * ε := by
-  have hP0 : 0 ≤ edgeProfileDerivativeBound := le_trans (by norm_num) edgeProfileDerivativeBound_ge_one
-  have hΔ0 : 0 ≤ Δ := le_trans (by norm_num) hΔ
+  have : 0 ≤ edgeProfileDerivativeBound := le_trans (by norm_num) edgeProfileDerivativeBound_ge_one
+  have : 0 ≤ Δ := le_trans (by norm_num) hΔ
   have hW : ContDiff ℝ 2 (fixedJointCutoffNetwork Δ s u v) :=
     (contDiff_fixedJointCutoffNetwork Δ s u v).of_le (by simp)
   have hDW : Differentiable ℝ (fderiv ℝ (fixedJointCutoffNetwork Δ s u v)) :=

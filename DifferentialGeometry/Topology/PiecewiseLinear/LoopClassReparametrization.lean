@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.LoopSpace.HomeomorphismOrientation
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.HomeomorphismOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+
+@[expose] public section
 
 open Set Topology
 
@@ -64,9 +68,9 @@ theorem circleToPath_comp_negLoopCircle {X : Type u} [TopologicalSpace X] (γ : 
 
 theorem conjugacyClass_comp_negLoopCircle {X : Type u} [TopologicalSpace X]
     [PathConnectedSpace X] (γ : freeLoop X) {x : X} (q : Path x (γ 0)) :
-    FreeLoop.conjugacyClass (γ.comp negLoopCircle) x =
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass (γ.comp negLoopCircle) x =
       ConjClasses.mk (loopRepresentativeAlong q (⟨γ, rfl⟩ : basedCircleLoop (γ 0)))⁻¹ := by
-  have hmk := FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong q
+  have hmk := DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong q
     (⟨γ.comp negLoopCircle, comp_negLoopCircle_zero γ⟩ : basedCircleLoop (γ 0))
   rw [hmk]
   congr 1
@@ -97,7 +101,7 @@ theorem loopClassMeets_comp_negLoopCircle_iff {X : Type u} [TopologicalSpace X]
     loopClassMeets (γ.comp negLoopCircle) x N ↔ loopClassMeets γ x N := by
   have hq : Path x (γ 0) := PathConnectedSpace.somePath x (γ 0)
   have hneg := conjugacyClass_comp_negLoopCircle γ hq
-  have hpos := FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong hq
+  have hpos := DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong hq
     (⟨γ, rfl⟩ : basedCircleLoop (γ 0))
   unfold loopClassMeets
   rw [hneg, hpos]
@@ -112,7 +116,7 @@ theorem loopClassMeets_comp_circleHomeomorph_iff {X : Type u} [TopologicalSpace 
       ext θ
       exact congrArg γ (hψ θ)
     unfold loopClassMeets
-    rw [heq, FreeLoop.conjugacyClass_eq_of_homotopic
+    rw [heq, DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_of_homotopic
       (freeLoop_comp_affineCircleMap_homotopic γ F F.continuous hp) x]
   · have heq : γ.comp ⟨ψ, ψ.continuous⟩ =
         (γ.comp negLoopCircle).comp (affineCircleMap F F.continuous hp) := by
@@ -122,7 +126,7 @@ theorem loopClassMeets_comp_circleHomeomorph_iff {X : Type u} [TopologicalSpace 
     rw [show loopClassMeets ((γ.comp negLoopCircle).comp (affineCircleMap F F.continuous hp))
         x N = loopClassMeets (γ.comp negLoopCircle) x N from by
       unfold loopClassMeets
-      rw [FreeLoop.conjugacyClass_eq_of_homotopic
+      rw [DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_of_homotopic
         (freeLoop_comp_affineCircleMap_homotopic (γ.comp negLoopCircle) F F.continuous hp) x]]
     exact loopClassMeets_comp_negLoopCircle_iff γ x N
 

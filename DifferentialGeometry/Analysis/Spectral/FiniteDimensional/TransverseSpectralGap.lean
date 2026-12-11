@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.LeastEigenvector
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+
+public section
 
 noncomputable section
 open scoped InnerProductSpace

@@ -1,16 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SequentialCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SequentialCompactness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
+public import DifferentialGeometry.Geometry.Neck.StaticCap
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology (standardCapWindow)
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Neck.StaticCap (standardCapWindow)
 open scoped Manifold
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 theorem StandardSolution.exists_subseq_tendsto_on_compact {Θ : ℝ} (hΘ : Θ < 1)
     (Q : ℕ → StandardSolution) :
@@ -18,7 +20,7 @@ theorem StandardSolution.exists_subseq_tendsto_on_compact {Θ : ℝ} (hΘ : Θ <
       ∀ K : Set (EuclideanSpace ℝ (Fin 3)), IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc 0 Θ,
           metricDerivNormSupOn K p ((Q (ρ i)).val.metric t) (Q'.val.metric t)
-            StandardCap.metric < e := by
+            DifferentialGeometry.Geometry.Neck.metric < e := by
   set T : ℝ := (max Θ 0 + 1) / 2
   have hT : 0 < T := by positivity
   have hΘT : Θ < T := by
@@ -46,18 +48,13 @@ theorem StandardSolution.exists_subseq_tendsto_restrictOpen {Θ : ℝ} (hΘ : Θ
         ∀ K : Set U, IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc 0 Θ,
           metricDerivNormSupOn K p (((Q (ρ i)).val.metric t).restrictOpen U)
-            ((Q'.val.metric t).restrictOpen U) (StandardCap.metric.restrictOpen U) < e := by
+            ((Q'.val.metric t).restrictOpen U) (DifferentialGeometry.Geometry.Neck.metric.restrictOpen U) < e := by
   obtain ⟨ρ, hρ, Q', hconv⟩ := StandardSolution.exists_subseq_tendsto_on_compact hΘ Q
   refine ⟨ρ, hρ, Q', fun U _ K hK p e he => ?_⟩
   obtain ⟨j, hj⟩ := hconv (Subtype.val '' K) (hK.image continuous_subtype_val) p e he
   refine ⟨j, fun i hi t ht => ?_⟩
-  rw [metricDerivNormSupOn_restrictOpen]
+  rw [DerivativeNorm.Restriction.metricDerivNormSupOn_restrictOpen]
   exact hj i hi t ht
-
-private local instance (V : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3))) :
-    SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) V.isOpen)
 
 theorem StandardSolution.exists_subseq_tendsto {Θ : ℝ} (hΘ : Θ < 1)
     (Q : ℕ → StandardSolution) :
@@ -67,8 +64,8 @@ theorem StandardSolution.exists_subseq_tendsto {Θ : ℝ} (hΘ : Θ < 1)
           metricDerivNormSupOn K p
             (((Q (ρ i)).val.metric t).restrictOpen (standardCapWindow D))
             ((Q'.val.metric t).restrictOpen (standardCapWindow D))
-            (StandardCap.metric.restrictOpen (standardCapWindow D)) < e := by
+            (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (standardCapWindow D)) < e := by
   obtain ⟨ρ, hρ, Q', hconv⟩ := StandardSolution.exists_subseq_tendsto_restrictOpen hΘ Q
   exact ⟨ρ, hρ, Q', fun D => hconv (standardCapWindow D)⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

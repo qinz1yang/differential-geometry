@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.ModelChange
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Metric.ModelChange
+
+public section
 
 namespace DifferentialGeometry.SmoothRiemannianMetric
 
@@ -12,29 +15,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem transContinuousLinearEquiv_restrictOpen
-    (g : SmoothRiemannianMetric I M) (e : E ≃L[ℝ] F)
-    (U : TopologicalSpace.Opens M) :
-    (g.transContinuousLinearEquiv e).restrictOpen U =
-      (g.restrictOpen U).transContinuousLinearEquiv e := by
-  exact g.restrictOpen_transContinuousLinearEquiv e U
-
 theorem transContinuousLinearEquiv_pullbackMetric
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
     (g : SmoothRiemannianMetric I N) (e : E ≃L[ℝ] F)
     (d : M ≃ₘ⟮I, I⟯ N)
     (dJ : M ≃ₘ⟮I.transContinuousLinearEquiv e, I.transContinuousLinearEquiv e⟯ N)
     (hd : (dJ : M → N) = (d : M → N)) :
-    (Diffeomorph.pullbackMetric g d).transContinuousLinearEquiv e =
-      Diffeomorph.pullbackMetric (g.transContinuousLinearEquiv e) dJ := by
+    (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g d).transContinuousLinearEquiv e =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g.transContinuousLinearEquiv e) dJ := by
   let aM := (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e).symm
   let aN := (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I N e).symm
-  change Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetric g d) aM =
-    Diffeomorph.pullbackMetric (Diffeomorph.pullbackMetricCross g aN) dJ
-  rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric g d,
-    ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric
-      (Diffeomorph.pullbackMetricCross g aN) dJ,
-    Diffeomorph.pullbackMetricCross_trans, Diffeomorph.pullbackMetricCross_trans]
+  change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g d) aM =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g aN) dJ
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric g d,
+    ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g aN) dJ,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans]
   congr 1
   ext x
   exact (congrFun hd x).symm

@@ -1,15 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.RegularBaseTime
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.RegularBaseTime
+public import DifferentialGeometry.Geometry.Neck.ModelWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
-open CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -30,7 +35,7 @@ omit [FiniteDimensional ℝ E] in
 theorem terminal_iccSlab_not_subset_regular {tau : ℝ} (htau : 0 ≤ tau) :
     ¬ Set.Icc (0 - tau) 0 ⊆ ancientTimeInterval.regular := by
   intro h
-  have h0 : (0 : ℝ) ∈ Set.Icc (0 - tau) 0 := ⟨by linarith, le_rfl⟩
+  have h0 : (0 : ℝ) ∈ Set.Icc (0 - tau) 0 := ⟨sub_nonpos.mpr htau, le_rfl⟩
   have hlt : (0 : ℝ) < 0 := by
     simpa only [ancientTimeInterval_regular, Set.mem_Iio] using h h0
   exact absurd hlt (lt_irrefl 0)
@@ -51,17 +56,17 @@ local instance terminalBaseTimeT2 : T2Space F.M := F.t2
 local instance terminalBaseTimeSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 theorem lExpPosDom_terminal_eq_empty (x : F.M) :
-    lExpPosDom F.S 0 x = ∅ :=
+    lExpPosDom F.S ancientTimeInterval 0 x = ∅ :=
   lExpPosDom_eq_empty_of_notMem_regular F.S 0 x (by simp)
 
 theorem lMinDomain_terminal_eq_empty (x : F.M) :
-    lMinDomain F.S 0 x = ∅ :=
+    lMinDomain F.S ancientTimeInterval 0 x = ∅ :=
   lMinDomain_eq_empty_of_notMem_regular F.S 0 x (by simp)
 
 theorem lInjDomain_terminal_eq_empty (x : F.M) (tau : ℝ) :
-    lInjDomain F.S 0 x tau = ∅ :=
+    lInjDomain F.S ancientTimeInterval 0 x tau = ∅ :=
   lInjDomain_eq_empty_of_notMem_regular F.S 0 x tau (by simp)
 
 end Terminal
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.Scalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.Scalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -22,80 +25,61 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [T2Space M]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
-theorem scalar_pos_of_ricci
-    (g0 : SmoothRiemannianMetric I M)
-    (hdim : Module.finrank Real E = 3)
-    (hpos : ∀ x : M, ∀ v : TangentSpace I x, v ≠ 0 →
-      0 < metricRicciAt (I := I) (M := M) g0 x
-        (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)) :
-    ∀ x : M, 0 < metricScalarAt (I := I) (M := M) g0 x := by
-  intro x
-  have hdimx : Module.finrank Real (TangentSpace I x) = 3 := by
-    change Module.finrank Real E = 3
-    exact hdim
-  simpa [metricScalarAt, DifferentialGeometry.Geometry.Curvature.metricScalarAt] using
-    (DifferentialGeometry.Geometry.Curvature.metricTrace_pos_of_posDef
-      (I := I) (M := M) g0 (metricRicciAt (I := I) (M := M) g0 x)
-      hdimx (hpos x))
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 private theorem initialMin_of_start
-    {T c0 : Real} {hT : 0 < T}
+    {c0 : Real}
     (g0 : SmoothRiemannianMetric I M)
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT))
-    (hstart : S.family.metric 0 = g0)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hstart : S.metric 0 = g0)
     (hmin : InitialScalarMinimum (M := M)
       (fun _t x => metricScalarAt (I := I) (M := M) g0 x) c0) :
     InitialScalarMinimum (M := M) S.scalar c0 := by
-  have hstart_base : S.base.metric 0 = g0 := by
+  have hstart_base : S.metric 0 = g0 := by
     simpa using hstart
   rcases hmin with ⟨x0, hx0, hlower⟩
   refine ⟨x0, ?_, ?_⟩
-  · simpa [SolutionOn.scalar, SolutionFamily.scalar, hstart_base] using hx0
+  · simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, hstart_base] using hx0
   · intro x
-    simpa [SolutionOn.scalar, SolutionFamily.scalar, hstart_base] using hlower x
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, hstart_base] using hlower x
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem scalar_sq_le_ric
     (hdim : Module.finrank Real E = 3)
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M) :
-    (1 / 3 : Real) * (S.scalar t x) ^ 2 ≤ ricciNorm (I := I) S t x := by
+    (1 / 3 : Real) * (S.scalar t x) ^ 2 ≤ DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S t x := by
   classical
-  let : Nonempty (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :=
+  let : Nonempty (DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :=
     ⟨⟨0, by simp [hdim]⟩⟩
   let basis : Module.Basis
-      (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) Real
+      (DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) Real
       (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
+    DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
   let gInv :
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-        DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+        DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
     fun k l =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
-        (I := I) (S.family.metric t) x k l (extChartAt I x x)
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
+        (I := I) (S.metric t) x k l (extChartAt I x x)
   have hinv :
-      Tensor0SBundle.MetricInverseInBasis (I := I) (S.family.metric t) x
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x
         basis gInv := by
     simpa [basis, gInv] using
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
-        (I := I) (S.family.metric t) x
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
+        (I := I) (S.metric t) x
   have h :=
-    DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_sq_div_rank_le_normSq0S
-      (I := I) (g := S.family.metric t) (basis := basis)
+    DifferentialGeometry.Geometry.Operator.metricTracePair_sq_div_finrank_le_normSq
+      (I := I) (g := S.metric t) (basis := basis)
       (gInv := gInv) hinv (S.ricciAt t x)
   have hcard :
       (1 / (Fintype.card
-        (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) : Real)) =
+        (DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) : Real)) =
         (1 / 3 : Real) := by
-    simp [DifferentialGeometry.Tensor.Coordinates.CoordinateIdx, hdim]
+    simp [DifferentialGeometry.Geometry.Coordinates.CoordinateIdx, hdim]
   have hcoef : ((Module.finrank Real E : Real)⁻¹) = (3⁻¹ : Real) := by
     simp [hdim]
-  rw [SolutionOn.scalar_eq_metricTrace]
-  simpa [SolutionOn.scalar, SolutionFamily.scalar, ricciNorm,
-    DifferentialGeometry.Tensor.Coordinates.CoordinateIdx, hcard, hcoef] using h
+  rw [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_apply]
+  simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.Family.ricciNorm,
+    DifferentialGeometry.Geometry.Coordinates.CoordinateIdx, hcard, hcoef] using h
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -108,24 +92,23 @@ theorem flow_end_le
     {c0 T : Real} (hT : 0 < T)
     (hmin : InitialScalarMinimum (M := M)
       (fun _t x => metricScalarAt (I := I) (M := M) g0 x) c0)
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn (I := I) S)
-    (hstart : S.family.metric 0 = g0) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT))
+    (hstart : S.metric 0 = g0) :
     T ≤ 3 / (2 * c0) := by
   classical
-  let G := flowG (I := I) S
+  let G := DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S
   let scalarLap : Real → M → Real := fun t x =>
-    DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t (S.scalar t) x
-  have hSmooth : IsSmoothSolutionOn (I := I) (M := M) S :=
+    DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t (S.scalar t) x
+  have hSmooth : IsSmoothSolutionOn (I := I) (M := M) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) :=
     smoothOfSolution (I := I) S hS
   have hinit_min : InitialScalarMinimum (M := M) S.scalar c0 :=
     initialMin_of_start (I := I) (M := M) g0 S hstart hmin
-  have hstart_base : S.base.metric 0 = g0 := by
+  have hstart_base : S.metric 0 = g0 := by
     simpa using hstart
   have hinit_pos : ∀ x : M, 0 < S.scalar 0 x := by
     intro x
-    simpa [SolutionOn.scalar, SolutionFamily.scalar, hstart_base] using
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, hstart_base] using
       hscalar_pos x
   have hc0 : 0 < c0 :=
     InitialScalarMinimum.pos_of_forall_pos (M := M) hinit_min hinit_pos
@@ -133,21 +116,21 @@ theorem flow_end_le
       ContinuousOn (fun p : Real × M => S.scalar p.1 p.2)
         (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) U) := by
     intro U _hU hUT
-    convert! SolutionOn.scalar_continuousOn (I := I) (M := M) S hSmooth.scalarSTCont U
+    convert! DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar_continuousOn (I := I) (M := M) S hSmooth.scalarContinuousOn U
       (fun t ht => ⟨ht.1, lt_of_le_of_lt ht.2 hUT⟩) using 1
   have hevol : ScalarEvolutionEquationOn
-      (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT)
-      S.scalar scalarLap (ricciNorm (I := I) S) := by
-    have hricci : ricciNorm (I := I) S = fun t x =>
-        Tensor0SBundle.inner0S (I := I) (S.base.metric t) x 2
-          (S.base.ricciAt t x) (S.base.ricciAt t x) := by
+      (D := DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT)
+      S.scalar scalarLap (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S) := by
+    have hricci : DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S = fun t x =>
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (S.metric t) x 2
+          (S.ricciAt t x) (S.ricciAt t x) := by
       funext t x
-      rw [ricciNorm, Tensor0SBundle.normSq0S_eq_inner]
+      rw [DifferentialGeometry.Geometry.Metric.Family.ricciNorm, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_inner]
       rfl
     rw [hricci]
     simpa [G, scalarLap] using
       (scalar_evolution_of_smooth_solution (I := I) (M := M) S hSmooth
-        (flowG (I := I) S)
+        (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
         (by intro t; rfl) (by intro t; rfl))
   have hKExists : ∀ U : Real, 0 < U → U < T →
       U < scalarBlowupTime 3 c0 →
@@ -183,7 +166,7 @@ theorem flow_end_le
       ScalarLowerBoundWeakMaximumPrincipleRegularity (I := I) G U 3 c0 S.scalar (K U) := by
     intro U hU hUT hPole
     have hsubset : ∀ t : Real, t ∈ Set.Icc 0 U →
-        t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT).carrier := by
+        t ∈ (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).carrier := by
       intro t ht
       exact ⟨ht.1, lt_of_le_of_lt ht.2 hUT⟩
     have hden : ∀ t : Real, t ∈ Set.Icc 0 U →
@@ -202,7 +185,7 @@ theorem flow_end_le
   have hricci : ∀ U : Real, 0 < U → U < T →
       U < scalarBlowupTime 3 c0 →
       ∀ t : Real, t ∈ Set.Icc 0 U → ∀ x : M,
-        (1 / 3 : Real) * (S.scalar t x) ^ 2 ≤ ricciNorm (I := I) S t x := by
+        (1 / 3 : Real) * (S.scalar t x) ^ 2 ≤ DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S t x := by
     intro _U _hU _hUT _hPole t _ht x
     exact scalar_sq_le_ric (I := I) (M := M) hdim S t x
   have hF_lip : ∀ U : Real, 0 < U → U < T →
@@ -216,7 +199,7 @@ theorem flow_end_le
     rw [dite_eq_left ⟨hU, hUT, hPole⟩]
     exact Classical.choose_spec (hKExists U hU hUT hPole) t ht
   exact (finiteTime3D (I := I) (M := M) hT G c0 S.scalar scalarLap
-    (ricciNorm (I := I) S) K hinit_min hinit_pos hscalar_cont hreg hevol hlap
+    (DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S) K hinit_min hinit_pos hscalar_cont hreg hevol hlap
     hricci hF_lip).2
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

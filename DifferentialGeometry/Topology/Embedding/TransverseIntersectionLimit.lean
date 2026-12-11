@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.TransverseIntersection
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.TransverseIntersection
+
+public section
 
 set_option autoImplicit false
 
@@ -11,15 +15,8 @@ noncomputable section
 open Filter Function Manifold Set Topology
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.Embedding
 
-/-- Local convergence in one fixed target chart transports the persistence of
-transverse intersections to manifold-valued maps. The chart containment and
-first-derivative convergence are required on compact subsets of the chart
-preimage; the approximating maps themselves are injective on the source.
-
-This does not construct a sequence of embedded maps or a convergent subsequence.
-Its conclusion applies to the literal limit map. -/
 theorem not_surjective_coprod_mfderiv_of_injective_c1_limit
     {E F M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -123,4 +120,4 @@ theorem not_surjective_coprod_mfderiv_of_injective_c1_limit
   rw [hchain a haT, hchain b hbT, hCb, ← map_neg, ← map_add]
   exact (congrArg (C a) hv).trans hw
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.Embedding

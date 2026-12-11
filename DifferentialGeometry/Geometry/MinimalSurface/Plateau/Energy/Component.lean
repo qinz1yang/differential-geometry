@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.OpenTarget
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+module
+
+public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.OpenTarget
+
+public section
 
 noncomputable section
 

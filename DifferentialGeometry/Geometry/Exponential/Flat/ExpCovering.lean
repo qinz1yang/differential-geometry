@@ -1,14 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.RadialFlat
+module
 
-/-!
-# SF4(a): the exponential map of a complete flat metric (clause (FC), smooth metrics)
+public import DifferentialGeometry.Geometry.Exponential.RadialFlat
 
-For a complete smooth Riemannian metric with vanishing curvature, `exp_p : T_pM → M` is a local
-diffeomorphism whose differential is a linear isometry from `(T_pM, g_p)` at every point, a covering
-map, and onto (`flat_expMapIntrinsic_isLocalIsometry_isCoveringMap`). These are the tree's
-`RadialFlat` results, collected in the form of W4-F7c's clause (FC). We add the metric form:
-`exp_p` is `1`-Lipschitz from `(T_pM, g_p)` (`edist_expMapIntrinsic_le_of_flat`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -17,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set Function MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 open Connection Curvature
 
@@ -27,32 +21,30 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- SF4(a) = clause (FC) for a smooth complete flat metric: `exp_p` is a local diffeomorphism, its
-differential is an isometry from `g_p` at every point, and it is a surjective covering map. -/
 theorem flat_expMapIntrinsic_isLocalIsometry_isCoveringMap [ConnectedSpace M]
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) :
     IsLocalDiffeomorph 𝓘(ℝ, E) I ∞
-        (fun z : E => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)) ∧
+        (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)) ∧
       (∀ u v w : E,
-        g.inner (expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from u))
+        g.inner (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from u))
           (mfderiv 𝓘(ℝ, E) I
-            (fun z : E => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)) u v)
+            (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)) u v)
           (mfderiv 𝓘(ℝ, E) I
-            (fun z : E => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)) u w) =
+            (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)) u w) =
           inner ℝ (show TangentSpace I p from v) (show TangentSpace I p from w)) ∧
       IsCoveringMap
-        (fun z : E => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)) ∧
+        (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)) ∧
       Surjective
-        (fun z : E => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)) := by
+        (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)) := by
   refine ⟨expMapIntrinsic_isLocalDiffeomorph_of_riemannOp_eq_zero (I := I) g hEnorm hR p,
     fun u v w => (expMapIntrinsic_mfderiv_inner_of_riemannOp_eq_zero (I := I) g hEnorm hR p
       u v w).symm,
@@ -60,26 +52,70 @@ theorem flat_expMapIntrinsic_isLocalIsometry_isCoveringMap [ConnectedSpace M]
   obtain ⟨v, hv, -⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing (I := I) g hEnorm p q
   exact ⟨v, hv⟩
 
-/-- The differential of a flat `exp_p` preserves the extended norm of `g`. -/
+section Connected
+
+variable [ConnectedSpace M]
+
+theorem exists_flat_cover_metric {n : ℕ} (hn : Module.finrank ℝ E = n)
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0) :
+    ∃ p : EuclideanSpace ℝ (Fin n) → M,
+      IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ p ∧ IsCoveringMap p ∧
+      Function.Surjective p ∧
+      ∀ (x v w : EuclideanSpace ℝ (Fin n)), g.inner (p x) (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x v)
+        (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x w) = inner ℝ v w := by
+  classical
+  obtain ⟨a⟩ := (inferInstance : Nonempty M)
+  let F : E → M := fun x => Intrinsic.Geodesic.expMapIntrinsic g hEnorm a (show TangentSpace I a from x)
+  obtain ⟨hF, hmetricF, hcovF, hsurjF⟩ :=
+    flat_expMapIntrinsic_isLocalIsometry_isCoveringMap g hEnorm hR a
+  let o := ((stdOrthonormalBasis ℝ (TangentSpace I a)).reindex (finCongr hn)).repr
+  let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
+    (show (E ≃ₗ[ℝ] EuclideanSpace ℝ (Fin n)) → E ≃L[ℝ] EuclideanSpace ℝ (Fin n)
+      from LinearEquiv.toContinuousLinearEquiv) o.toLinearEquiv
+  let p : EuclideanSpace ℝ (Fin n) → M := F ∘ e.symm
+  have hl : IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ p := by
+    intro x
+    exact (e.symm.toDiffeomorph.isLocalDiffeomorph x).comp I M (hF (e.symm x))
+  have hmetric : ∀ (x v w : EuclideanSpace ℝ (Fin n)), g.inner (p x)
+      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x v)
+      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x w) = inner ℝ v w := by
+    intro x v w
+    have hD (z : EuclideanSpace ℝ (Fin n)) :
+        mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x z =
+        mfderiv 𝓘(ℝ, E) I F (e.symm x) (e.symm z) := by
+      have hc := mfderiv_comp x ((hF.contMDiff (e.symm x)).mdifferentiableAt (by simp))
+        ((e.symm.toDiffeomorph.contMDiff x).mdifferentiableAt (by simp))
+      rw [e.symm.mfderiv_eq] at hc
+      exact congrArg (fun D => D z) hc
+    change g.inner (F (e.symm x)) (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x v)
+      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x w) = inner ℝ v w
+    rw [hD v, hD w, hmetricF]
+    exact o.symm.inner_map_map v w
+  exact ⟨p, hl, hcovF.comp_homeomorph e.symm.toHomeomorph,
+    hsurjF.comp e.symm.surjective, hmetric⟩
+
+end Connected
+
 theorem enorm_mfderiv_expMapIntrinsic_of_flat
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (u w : E) :
     ‖(mfderiv 𝓘(ℝ, E) I
-        (fun z : E => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)) u w :
-          TangentSpace I (expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from u)))‖ₑ =
+        (fun z : E => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)) u w :
+          TangentSpace I (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from u)))‖ₑ =
       ‖(show TangentSpace I p from w)‖ₑ := by
   rw [hEnorm, ← expMapIntrinsic_mfderiv_inner_of_riemannOp_eq_zero (I := I) g hEnorm hR p u w w,
     real_inner_self_eq_norm_sq, Real.sqrt_sq (norm_nonneg _), ofReal_norm]
 
-/-- SF4(a), metric form: a flat `exp_p` is `1`-Lipschitz from `(T_pM, g_p)`. -/
 theorem edist_expMapIntrinsic_le_of_flat
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection (I := I) g) x X Y Z = 0)
     (p : M) (u v : TangentSpace I p) :
-    edist (expMapIntrinsic (I := I) g hEnorm p u) (expMapIntrinsic (I := I) g hEnorm p v) ≤
+    edist (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p u) (Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p v) ≤
       ‖u - v‖ₑ := by
-  let F : E → M := fun z => expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
+  let F : E → M := fun z => Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p (show TangentSpace I p from z)
   have hF : ContMDiff 𝓘(ℝ, E) I ∞ F :=
     (expMapIntrinsic_isLocalDiffeomorph_of_riemannOp_eq_zero (I := I) g hEnorm hR p).contMDiff
   let ℓ : ℝ → E := fun t => (u : E) + t • ((v : E) - u)
@@ -106,14 +142,14 @@ theorem edist_expMapIntrinsic_le_of_flat
       exact enorm_mfderiv_expMapIntrinsic_of_flat (I := I) g hEnorm hR p (ℓ t) ((v : E) - u)
     simp only [hconst, lintegral_const, MeasurableSet.univ, Measure.restrict_apply, univ_inter,
       Real.volume_Icc, sub_zero, ENNReal.ofReal_one, mul_one]
-  have hc0 : c 0 = expMapIntrinsic (I := I) g hEnorm p u := by
+  have hc0 : c 0 = Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p u := by
     change F ((u : E) + (0 : ℝ) • ((v : E) - u)) = _
     rw [zero_smul, add_zero]
-  have hc1 : c 1 = expMapIntrinsic (I := I) g hEnorm p v := by
+  have hc1 : c 1 = Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm p v := by
     change F ((u : E) + (1 : ℝ) • ((v : E) - u)) = _
     rw [one_smul, add_sub_cancel]
-  rw [IsRiemannianManifold.out (I := I), enorm_sub_rev, ← hlen]
+  rw [IsRiemannianManifold.out (I := I), eNorm_sub_rev, ← hlen]
   exact Manifold.riemannianEDist_le_pathELength ((hc.of_le (by simp)).contMDiffOn) hc0 hc1
     zero_le_one
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.Flat

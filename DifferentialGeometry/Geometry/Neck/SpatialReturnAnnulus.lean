@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
-import DifferentialGeometry.Topology.Manifold.GraphBandComplement
-import DifferentialGeometry.Topology.Order.DisjointGraphs
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
+public import DifferentialGeometry.Topology.Manifold.GraphBandComplement
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -18,10 +21,10 @@ theorem exists_spatial_neck_return_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
-          (g : SmoothRiemannianMetric I3 M) (p p' : M)
-          (nk : SpatialNeck g eps p) (nk' : SpatialNeck g eps p')
-          (f : Sphere 2 → ℝ), ContMDiff I2 𝓘(ℝ) ∞ f →
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p p' : M)
+          (nk : Geometry.Neck.SpatialNeck g eps p) (nk' : Geometry.Neck.SpatialNeck g eps p')
+          (f : Sphere 2 → ℝ), ContMDiff SphereModel 𝓘(ℝ) ∞ f →
           (∀ q, |f q| < 1 / 10) → f nk.center = 0 →
           ∀ (W : Set M) (a : ℝ), |a| ≤ 4 → closure (interior W) = W →
           frontier W = range (fun q => nk.map (q, f q)) ∪
@@ -31,9 +34,9 @@ theorem exists_spatial_neck_return_annulus_tolerance :
           (∃ δ : ℝ, 0 < δ ∧ ∀ t, 0 < t → t < δ → nk.map (nk.center, t) ∉ W) →
           ∀ (v u : Sphere 2) (b : ℝ), f v < b → b ≤ 3 →
           nk.map (v, b) = nk'.map (u, a) →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ)
-            (A : PartialDiffeomorph IC I3 Cylinder M ∞),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧ (∀ q, f q < h q) ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ)
+            (A : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder M ∞),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, f q < h q) ∧
             (∀ q, |h q - b| < 1 / 10) ∧ h v = b ∧
             (univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) ∧
             (∀ q t, A (q, t) = nk.map (q, f q + (h q - f q) * t)) ∧
@@ -43,7 +46,7 @@ theorem exists_spatial_neck_return_annulus_tolerance :
             frontier (A '' (univ ×ˢ Icc (0 : ℝ) 1)) = frontier W ∧
             (A '' (univ ×ˢ Icc (0 : ℝ) 1)) ∩ W = frontier W ∧
             W ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1) = univ := by
-  obtain ⟨eta, heta, hgraph⟩ := exists_spatial_neck_level_graph_tolerance.{u}
+  obtain ⟨eta, heta, hgraph⟩ := Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ _ g p p' nk nk' f hf hfsmall hfzero
     W a ha hregular hfront hdis hout v u b hfb hb hmeet
@@ -81,13 +84,13 @@ theorem exists_spatial_neck_return_annulus_tolerance :
   have hfmem (q : Sphere 2) : (q, f q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ :=
     ⟨mem_univ _, by constructor <;> linarith [(abs_lt.mp (hfsmall q)).1,
       (abs_lt.mp (hfsmall q)).2]⟩
-  have hsource : {z : Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ h z.1} ⊆ nk.map.source := by
+  have hsource : {z : Geometry.Neck.Cylinder | f z.1 ≤ z.2 ∧ z.2 ≤ h z.1} ⊆ nk.map.source := by
     intro z hz
     exact nk.domain ⟨mem_univ _, (hfmem z.1).2.1.trans_le hz.1,
       hz.2.trans_lt (hmem z.1).2.2⟩
   have hfront' : frontier W = range (fun q => nk.map (q, f q)) ∪
       range (fun q => nk.map (q, h q)) := by rw [hgraph_range]; exact hfront
-  have houtside : (nk.map '' {z : Cylinder | f z.1 < z.2 ∧ z.2 < h z.1} \ W).Nonempty := by
+  have houtside : (nk.map '' {z : Geometry.Neck.Cylinder | f z.1 < z.2 ∧ z.2 < h z.1} \ W).Nonempty := by
     obtain ⟨δ, hδ, houtside⟩ := hout
     have hhpos : 0 < h nk.center := hfzero ▸ horder nk.center
     let t := min δ (h nk.center) / 2
@@ -103,4 +106,4 @@ theorem exists_spatial_neck_return_annulus_tolerance :
     fun q t => hformula (q, t), hzero, fun q => (hone q).trans (heq q),
     hcompact, hfrontA, hinter, hcover⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

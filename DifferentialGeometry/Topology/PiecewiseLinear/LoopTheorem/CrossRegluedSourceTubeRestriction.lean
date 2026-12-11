@@ -3,8 +3,32 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolvedCell
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolvedCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.CategoryTheory.Adhesive.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
+
+public section
 
 open Set
 
@@ -12,27 +36,32 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
-theorem CrossSeamTubeCore.precomp
+theorem crossSeamTubeCore_precomp
     {M : Type u} [TopologicalSpace M] {chart : (ℝ × ℝ) × ℝ → M}
-    {D S Γ U : Set M} (T : CrossSeamTubeCore chart D S Γ U)
+    {D S Γ U : Set M}
+    (hopen : IsOpen U) (hcont : ContinuousOn chart spliceCylinder)
+    (hcinj : InjOn chart spliceCylinder) (hsub : chart '' spliceCylinder ⊆ U)
+    (himage : chart '' spliceCore = Γ)
+    (hfigure : chart '' crossingFigure = D ∩ chart '' spliceCylinder)
+    (hdouble : S ∩ U = Γ)
     {f : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ}
     (hf : ContinuousOn f spliceCylinder) (hinj : InjOn f spliceCylinder)
     (hcyl : MapsTo f spliceCylinder spliceCylinder)
     (hcore : f '' spliceCore = spliceCore)
     (hfig : f '' crossingFigure = crossingFigure ∩ f '' spliceCylinder) :
     CrossSeamTubeCore (chart ∘ f) D S Γ U := by
-  have hsub : (chart ∘ f) '' spliceCylinder ⊆ chart '' spliceCylinder := by
+  have hsubf : (chart ∘ f) '' spliceCylinder ⊆ chart '' spliceCylinder := by
     rw [image_comp]
     exact image_mono hcyl.image_subset
-  refine ⟨T.isOpen_tube, T.continuousOn_chart.comp hf hcyl, T.injOn_chart.comp hinj hcyl,
-    hsub.trans T.image_subset_tube, ?_, ?_, T.double_inter_tube⟩
-  · rw [image_comp, hcore, T.image_spliceCore]
+  refine ⟨hopen, hcont.comp hf hcyl, hcinj.comp hinj hcyl,
+    hsubf.trans hsub, ?_, ?_, hdouble⟩
+  · rw [image_comp, hcore, himage]
   · rw [image_comp, hfig]
     have hcross : crossingFigure ⊆ spliceCylinder := by
       intro p hp
       exact ⟨hp.1.elim And.left And.left, hp.2⟩
-    rw [T.injOn_chart.image_inter hcross hcyl.image_subset]
-    rw [T.image_crossingFigure, image_comp]
+    rw [hcinj.image_inter hcross hcyl.image_subset]
+    rw [hfigure, image_comp]
     exact inter_assoc D (chart '' spliceCylinder) (chart '' (f '' spliceCylinder)) |>.trans
       (congrArg (D ∩ ·) (inter_eq_right.mpr (image_mono hcyl.image_subset)))
 

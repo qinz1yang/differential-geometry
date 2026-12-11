@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.SubcriticalSmallTime
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.Forcing
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.SubcriticalSmallTime
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -9,10 +14,7 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
@@ -40,11 +42,6 @@ theorem mixedHorizon_pos {L2 L1 : NNReal}
   refine lt_min one_pos (sq_pos_of_pos ?_)
   exact div_pos (by linarith) (by positivity)
 
-theorem mixedHorizon_le_one (L2 L1 : NNReal) :
-    mixedHorizon L2 L1 ≤ 1 := by
-  rw [mixedHorizon]
-  exact min_le_left _ _
-
 theorem mixedHorizon_small {L2 L1 : NNReal}
     (hL2 : 2 * (L2 : Real) < 1) {T : Real}
     (hTL : T ≤ mixedHorizon L2 L1) :
@@ -54,7 +51,7 @@ theorem mixedHorizon_small {L2 L1 : NNReal}
   have hgap : 0 < gap := by dsimp [gap]; linarith
   have hq : 0 < q := div_pos hgap (by positivity)
   have hT1 : T ≤ 1 :=
-    hTL.trans (mixedHorizon_le_one L2 L1)
+    hTL.trans (by rw [mixedHorizon]; exact min_le_left _ _)
   have hTq : T ≤ q ^ 2 := by
     exact hTL.trans (by
       rw [mixedHorizon]
@@ -83,17 +80,17 @@ theorem mixedHorizon_small {L2 L1 : NNReal}
   nlinarith
 
 def mixedMap (a : Real) {T : Real} (hT : 0 < T)
-    (u0 : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     {L2 : NNReal}
-    (N2 : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a)
+    (N2 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hN2 : LipschitzWith L2 N2)
     {L1 : NNReal}
-    (N1 : TensorHs (I := I) (M := M) g r s (a + 1) →
-      TensorHs (I := I) (M := M) g r s a)
+    (N1 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hN1 : LipschitzWith L1 N1) :
-    timeL2 (TensorHs (I := I) (M := M) g r s a) T →
-      timeL2 (TensorHs (I := I) (M := M) g r s a) T :=
+    timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T →
+      timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T :=
   fun force =>
     nemytskii (I := I) (M := M) hN2
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u0 force) +
@@ -102,16 +99,16 @@ def mixedMap (a : Real) {T : Real} (hT : 0 < T)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem mixedMap_apply (hT : 0 < T)
-    (u0 : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     {L2 : NNReal}
-    (N2 : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a)
+    (N2 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hN2 : LipschitzWith L2 N2)
     {L1 : NNReal}
-    (N1 : TensorHs (I := I) (M := M) g r s (a + 1) →
-      TensorHs (I := I) (M := M) g r s a)
+    (N1 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hN1 : LipschitzWith L1 N1)
-    (force : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (force : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     mixedMap (I := I) (M := M) a hT u0 N2 hN2 N1 hN1 force =
       nemytskii (I := I) (M := M) hN2
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u0 force) +
@@ -124,16 +121,16 @@ theorem mixedMap_dist_le
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (u0 : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     {L2 : NNReal}
-    (N2 : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a)
+    (N2 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hN2 : LipschitzWith L2 N2)
     {L1 : NNReal}
-    (N1 : TensorHs (I := I) (M := M) g r s (a + 1) →
-      TensorHs (I := I) (M := M) g r s a)
+    (N1 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hN1 : LipschitzWith L1 N1)
-    (force force' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (force force' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     dist (mixedMap (I := I) (M := M) a hT u0 N2 hN2 N1 hN1 force)
         (mixedMap (I := I) (M := M) a hT u0 N2 hN2 N1 hN1 force') ≤
       ((L2 : Real) * (1 + T) + (L1 : Real) * (2 * Real.sqrt T)) *
@@ -207,14 +204,14 @@ theorem mixedMap_contract
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (u0 : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     {L2 : NNReal}
-    (N2 : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a)
+    (N2 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hN2 : LipschitzWith L2 N2)
     {L1 : NNReal}
-    (N1 : TensorHs (I := I) (M := M) g r s (a + 1) →
-      TensorHs (I := I) (M := M) g r s a)
+    (N1 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hN1 : LipschitzWith L1 N1)
     (hsmall :
       (L2 : Real) * (1 + T) + (L1 : Real) * (2 * Real.sqrt T) < 1) :
@@ -238,19 +235,19 @@ theorem exists_mixed_strong_solution
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (u0 : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     {L2 : NNReal}
-    (N2 : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a)
+    (N2 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hN2 : LipschitzWith L2 N2)
     {L1 : NNReal}
-    (N1 : TensorHs (I := I) (M := M) g r s (a + 1) →
-      TensorHs (I := I) (M := M) g r s a)
+    (N1 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hN1 : LipschitzWith L1 N1)
     (hsmall :
       (L2 : Real) * (1 + T) + (L1 : Real) * (2 * Real.sqrt T) < 1) :
     ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) a T)
-      (force : timeL2 (TensorHs (I := I) (M := M) g r s a) T),
+      (force : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T),
       u = maximalRegularityDuhamelMap (I := I) (M := M) a hT u0 force ∧
         force =
           nemytskii (I := I) (M := M) hN2
@@ -258,7 +255,7 @@ theorem exists_mixed_strong_solution
             nemytskiiHa1 (I := I) (M := M) hN1
               (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u0 force) ∧
         TimeSobolev.timeH1.trace0 _ T u =
-          tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+          Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
             (show a ≤ a + 2 by linarith) u0 ∧
         TimeSobolev.timeH1.timeDeriv _ T u =
           timeScaleLaplacian (I := I) (M := M) a
@@ -297,18 +294,18 @@ theorem mixed_strong_unique
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (u0 : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     {L2 : NNReal}
-    (N2 : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a)
+    (N2 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hN2 : LipschitzWith L2 N2)
     {L1 : NNReal}
-    (N1 : TensorHs (I := I) (M := M) g r s (a + 1) →
-      TensorHs (I := I) (M := M) g r s a)
+    (N1 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 1) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a)
     (hN1 : LipschitzWith L1 N1)
     (hsmall :
       (L2 : Real) * (1 + T) + (L1 : Real) * (2 * Real.sqrt T) < 1)
-    {force₁ force₂ : timeL2 (TensorHs (I := I) (M := M) g r s a) T}
+    {force₁ force₂ : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T}
     (hfix₁ : force₁ =
       nemytskii (I := I) (M := M) hN2
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u0 force₁) +

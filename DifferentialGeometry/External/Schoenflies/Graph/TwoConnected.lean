@@ -6,9 +6,18 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Data.Set.Card
-import DifferentialGeometry.External.Schoenflies.Graph.Walk
+module
+
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.External.Schoenflies.Graph.Walk
+import all Mathlib.Combinatorics.Graph.Delete
+import all Mathlib.Combinatorics.Graph.Subgraph
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Tactic.Push
+
+@[expose] public section
 
 /-!
 # Vertex deletion and 2-connectivity

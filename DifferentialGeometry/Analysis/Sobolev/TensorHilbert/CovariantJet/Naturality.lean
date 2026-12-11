@@ -1,27 +1,51 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.SlotIdentities
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotCoefficient
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.CoefficientReindexing
+module
 
-open DifferentialGeometry.TensorMetric
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.SlotIdentities
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
+
+public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory
 open scoped BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -31,77 +55,77 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
+omit [I.Boundaryless] in
 theorem iteratedCovGrad_slotExtend_norm_sq_le
     (g : SmoothRiemannianMetric I M) (r s i : ℕ)
     (Φ : SmoothCcTensor g r s) :
-    ‖iteratedCovGrad (I := I) g (r + 1) (s + 1) i
-        (slotExtend (I := I) (M := M) g r s Φ)‖ ^ 2 ≤
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (r + 1) (s + 1) i
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)‖ ^ 2 ≤
       (Module.finrank ℝ E : ℝ) *
-        ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
   let F : M → ℝ := fun x => (Module.finrank ℝ E : ℝ) *
     riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-      ((iteratedCovGrad (I := I) g r s i Φ).toSection x)
+      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ).toSection x)
   have hF : Integrable F (riemannianVolumeMeasure (I := I) (M := M) g) := by
     dsimp only [F]
-    exact (integrable_riemannianFiberNormSq_toSection
+    exact (Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection
       (I := I) (M := M) g r (s + i)
-      (iteratedCovGrad (I := I) g r s i Φ)).const_mul _
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ)).const_mul _
+  have hsq := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs
     (I := I) (M := M) g (r + 1) ((s + 1) + i)
-    (iteratedCovGrad (I := I) g (r + 1) (s + 1) i
-      (slotExtend (I := I) (M := M) g r s Φ))
+    (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (r + 1) (s + 1) i
+      (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ))
     F hF (fun x =>
       riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
         (I := I) (M := M) g r s Φ i x)
   have hint : (∫ x,
       riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-        ((iteratedCovGrad (I := I) g r s i Φ).toSection x)
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ).toSection x)
       ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
     rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
+      Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
         (I := I) (M := M) g r (s + i)]
   dsimp only [F] at hsq
   rw [integral_const_mul, hint] at hsq
   exact hsq
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_slotExtend_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) {m : ℕ}
     (Φ : SmoothCcTensor g r s) :
     covariantJetNormSq (I := I) (M := M) g m
-        (slotExtend (I := I) (M := M) g r s Φ) ≤
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ) ≤
       (Module.finrank ℝ E : ℝ) *
         covariantJetNormSq (I := I) (M := M) g m Φ := by
   unfold covariantJetNormSq
   calc
     ∑ i ∈ Finset.range (m + 1),
-        ‖iteratedCovGrad (I := I) g (r + 1) (s + 1) i
-          (slotExtend (I := I) (M := M) g r s Φ)‖ ^ 2 ≤
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g (r + 1) (s + 1) i
+          (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ)‖ ^ 2 ≤
       ∑ i ∈ Finset.range (m + 1), (Module.finrank ℝ E : ℝ) *
-        ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 :=
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 :=
       Finset.sum_le_sum fun i _ =>
         iteratedCovGrad_slotExtend_norm_sq_le (I := I) (M := M) g r s i Φ
     _ = (Module.finrank ℝ E : ℝ) *
         ∑ i ∈ Finset.range (m + 1),
-          ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
       rw [Finset.mul_sum]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem covariantJetNormSq_reindexCoefficientInputSlots
     (g : SmoothRiemannianMetric I M) {r s m : ℕ}
     (R : SmoothCcTensor g r s) (σ : Equiv.Perm (Fin r)) :
     covariantJetNormSq (I := I) (M := M) g m
-        (reindexCoefficientInputSlots (I := I) (M := M) g r s R σ) =
+        (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g r s R σ) =
       covariantJetNormSq (I := I) (M := M) g m R := by
   unfold covariantJetNormSq
   apply Finset.sum_congr rfl
   intro q _
   rw [SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
+    Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
     SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+    Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
   apply integral_congr_ae
   exact Filter.Eventually.of_forall fun x =>
     riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
@@ -112,45 +136,47 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 theorem reindexCoefficientInputSlots_sub
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (A B : SmoothCcTensor g r s) (σ : Equiv.Perm (Fin r)) :
-    reindexCoefficientInputSlots (I := I) (M := M) g r s (A - B) σ =
-      reindexCoefficientInputSlots (I := I) (M := M) g r s A σ -
-        reindexCoefficientInputSlots (I := I) (M := M) g r s B σ := by
+    DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g r s (A - B) σ =
+      DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g r s A σ -
+        DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g r s B σ := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
   rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlots_toSection,
-    reindexCoefficientInputSlots_toSection,
+    DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots_toSection, DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots_toSection,
+    DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots_toSection,
     SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
   apply ContinuousLinearMap.ext
   intro D
-  rw [sub_apply, reindexCoefficientInputSlotsFiber_apply,
-    reindexCoefficientInputSlotsFiber_apply, reindexCoefficientInputSlotsFiber_apply,
+  rw [sub_apply, DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber_apply,
+    DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber_apply, DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlotsFiber_apply,
     sub_apply]
 
+omit [I.Boundaryless] in
 theorem iteratedCovGrad_rsDomDomCongrSection_norm_sq
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g r s) (i : ℕ) :
-    ‖iteratedCovGrad (I := I) g r s i
-        (rsDomDomCongrSection (I := I) (M := M) g r s σ S)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g r s i S‖ ^ 2 := by
+    ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i
+        (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s σ S)‖ ^ 2 =
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i S‖ ^ 2 := by
   rw [SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
+    Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
     SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+    Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
     (I := I) (M := M) g r s σ S
-      (rsDomDomCongrSection (I := I) (M := M) g r s σ S)
+      (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s σ S)
       (fun y d => by
-        rw [rsDomDomCongrSection_toSection,
+        rw [DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection_toSection,
           toModel_rsDomDomCongr_apply]) i x
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_rsDomDomCongrSection
     (g : SmoothRiemannianMetric I M) {r s m : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g r s) :
     covariantJetNormSq (I := I) (M := M) g m
-        (rsDomDomCongrSection (I := I) (M := M) g r s σ S) =
+        (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s σ S) =
       covariantJetNormSq (I := I) (M := M) g m S := by
   unfold covariantJetNormSq
   apply Finset.sum_congr rfl
@@ -158,23 +184,7 @@ theorem covariantJetNormSq_rsDomDomCongrSection
   exact iteratedCovGrad_rsDomDomCongrSection_norm_sq
     (I := I) (M := M) g σ S i
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem rsDomDomCongrSection_sub
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (σ : Equiv.Perm (Fin s)) (A B : SmoothCcTensor g r s) :
-    rsDomDomCongrSection (I := I) (M := M) g r s σ (A - B) =
-      rsDomDomCongrSection (I := I) (M := M) g r s σ A -
-        rsDomDomCongrSection (I := I) (M := M) g r s σ B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  change rsDomDomCongr σ ((A - B).toSection x) =
-    rsDomDomCongr σ (A.toSection x) - rsDomDomCongr σ (B.toSection x)
-  rw [SmoothCcTensor.toSection_sub]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem covariantJetNormSq_domDomCongrSection
     (g : SmoothRiemannianMetric I M) {s m : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g 0 s) :
@@ -185,9 +195,9 @@ theorem covariantJetNormSq_domDomCongrSection
   apply Finset.sum_congr rfl
   intro q _
   rw [SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
+    Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
     SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
+    Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
   apply integral_congr_ae
   exact Filter.Eventually.of_forall fun x =>
     riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
@@ -204,11 +214,11 @@ theorem domDomCongrSection_sub
   apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
   intro x
   have hsub : ∀ (P Q : SmoothCcTensor g 0 s),
-      unitModel (I := I) (M := M) g s (P - Q) x =
-        unitModel (I := I) (M := M) g s P x -
-          unitModel (I := I) (M := M) g s Q x := by
+      Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g s (P - Q) x =
+        Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g s P x -
+          Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g s Q x := by
     intro P Q
-    simp only [unitModel]
+    simp only [Tensor.CovGrad.UnitModel.unitModel]
     rw [SmoothCcTensor.toSection_sub]
     rfl
   rw [domDomCongrSection_unitModel, hsub A B]
@@ -221,6 +231,7 @@ theorem domDomCongrSection_sub
   simp only [sub_apply,
     ContinuousMultilinearMap.domDomCongr_apply]
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_bilinearSlotInsertionCoefficient_succ_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) {m : ℕ}
     (A : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
@@ -237,6 +248,7 @@ theorem covariantJetNormSq_bilinearSlotInsertionCoefficient_succ_le
   exact covariantJetNormSq_slotExtend_le
     (I := I) (M := M) g (s + 1) (s + 1 + 1) _
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_bilinearSlotInsertionCoefficient_two_le
     (g : SmoothRiemannianMetric I M) {m : ℕ}
     (A : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞

@@ -1,5 +1,19 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -59,11 +73,11 @@ theorem metricAlgebraicCurvatureTensorAt_localPullMetric_mem_nonnegativeCone_iff
 
 theorem metricAlgebraicCurvatureTensorAt_pullbackMetricCross_mem_nonnegativeCone_iff
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x : M) :
-    metricAlgebraicCurvatureTensorAt (Diffeomorph.pullbackMetricCross g Φ) x ∈
+    metricAlgebraicCurvatureTensorAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x ∈
         algebraicCurvatureOperatorNonnegativeCone ↔
       metricAlgebraicCurvatureTensorAt g (Φ x) ∈
         algebraicCurvatureOperatorNonnegativeCone := by
-  rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
     metricAlgebraicCurvatureTensorAt_localPullMetric_mem_nonnegativeCone_iff]
 
 end DifferentialGeometry.Geometry.Curvature

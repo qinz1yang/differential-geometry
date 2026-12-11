@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.WeightedRicci
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.WeightedRicci
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,8 +19,8 @@ open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -22,15 +28,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
-    [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [IsManifold I ∞ M] in
-private theorem contMDiff_rpow_of_pos
-    {u : C^∞⟮I, M; Real⟯} {p : Real} (hpos : ∀ y : M, 0 < u y) :
-    ContMDiff I 𝓘(Real, Real) ∞ (fun y : M => u y ^ p) := by
-  intro y
-  exact (Real.contDiffAt_rpow_const_of_ne (p := p) (hpos y).ne').comp_contMDiffAt
-    u.contMDiff.contMDiffAt
 
 noncomputable def ricciNormSqScalarRatio
     (g : SmoothRiemannianMetric I M)
@@ -42,7 +39,7 @@ noncomputable def ricciNormSqScalarRatio
       metricScalar_smooth (I := I) (M := M) g⟩
   ⟨fun y : M => normSq0S (I := I) g y 2 (Ric y) * R y ^ (-2 : Real),
     (normSq0S_smooth (I := I) g Ric).mul
-      (contMDiff_rpow_of_pos (I := I) hscalar)⟩
+      (contMDiff_rpow_const_of_pos (I := I) hscalar)⟩
 
 noncomputable def ricciAnisotropy
     (g : SmoothRiemannianMetric I M)
@@ -53,17 +50,17 @@ noncomputable def ricciAnisotropy
 
 noncomputable def ricciGradientCouplingAt
     (g : SmoothRiemannianMetric I M) (x : M) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) 3 x :=
-  let cov := LeviCivita (I := I) g
+    TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) 3 x :=
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    simpa [cov, leviCivitaConnection] using
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Ric := metricRicci (I := I) (M := M) g
-  let nablaRic := totalNabla0S (I := I) 2 cov Ric
-    (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+  let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
   metricScalarAt (I := I) g x • nablaRic x -
-    Tensor0SSpace.product
+    TensorField.Tensor0SSpace.product
       (differential1FormFun (I := I)
         (fun y : M => metricScalarAt (I := I) g y) x)
       (Ric x)
@@ -71,14 +68,14 @@ noncomputable def ricciGradientCouplingAt
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem two_mul_inner_nablaRic_product_dscalar_eq_gradient_inner
     (g : SmoothRiemannianMetric I M) (x : M) :
-    let cov := LeviCivita (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-      simpa [cov, LeviCivita] using
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      simpa [cov, leviCivitaConnection] using
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)
     let Ric := metricRicci (I := I) (M := M) g
-    let nablaRic := totalNabla0S (I := I) 2 cov Ric
-      (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+    let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
     let R : C^∞⟮I, M; Real⟯ :=
       ⟨fun y : M => metricScalarAt (I := I) g y,
         metricScalar_smooth (I := I) (M := M) g⟩
@@ -86,17 +83,17 @@ private theorem two_mul_inner_nablaRic_product_dscalar_eq_gradient_inner
       ⟨fun y : M => normSq0S (I := I) g y 2 (Ric y),
         normSq0S_smooth (I := I) g Ric⟩
     2 * inner0S (I := I) g x 3 (nablaRic x)
-        (Tensor0SSpace.product
+        (TensorField.Tensor0SSpace.product
           (differential1FormFun (I := I) R x) (Ric x)) =
       g.inner x (gradFun (I := I) g S x) (gradFun (I := I) g R x) := by
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    simpa [cov, leviCivitaConnection] using
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Ric := metricRicci (I := I) (M := M) g
-  let nablaRic := totalNabla0S (I := I) 2 cov Ric
-    (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+  let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
   let R : C^∞⟮I, M; Real⟯ :=
     ⟨fun y : M => metricScalarAt (I := I) g y,
       metricScalar_smooth (I := I) (M := M) g⟩
@@ -110,28 +107,28 @@ private theorem two_mul_inner_nablaRic_product_dscalar_eq_gradient_inner
       (by intro v; simp)
   have hcontract :
       inner0S (I := I) g x 3 (nablaRic x)
-          (Tensor0SSpace.product
+          (TensorField.Tensor0SSpace.product
             (differential1FormFun (I := I) R x) (Ric x)) =
         inner0S (I := I) g x 2
-          ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
+          ((TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
             (nablaRic x)) W) (Ric x) := by
-    rw [inner0S_three_product_right (I := I) g x basis identityInvMetric hinv]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.inner0S_three_product_right (I := I) g x basis identityInvMetric hinv]
     rw [cotangentSharp_differential1FormFun_eq_gradientFun,
       Connection.gradient_eq_gradFun]
   have hmc : IsMetricCompatible (I := I) cov g := by
-    simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
-  have hRic : TotalNabla0SRealizes (I := I) 2 cov Ric nablaRic :=
-    totalNabla0S_realizes (I := I) 2 cov Ric _
+    simpa [cov, leviCivitaConnection] using
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
+  have hRic : TensorNabla.Iterated.TotalNabla0SRealizes (I := I) 2 cov Ric nablaRic :=
+    TensorNabla.Iterated.totalNabla0S_realizes (I := I) 2 cov Ric _
   have hdu : DuFieldRealizes (I := I) S duS :=
     duSec_realizes (I := I) S S.contMDiff
-  have hnorm := du_norm0S (I := I) cov g hmc Ric nablaRic hRic duS hdu W
+  have hnorm := Bochner.Tensor.Norm.du_normSq_apply (I := I) cov g hmc Ric nablaRic hRic duS hdu W
   calc
     2 * inner0S (I := I) g x 3 (nablaRic x)
-          (Tensor0SSpace.product
+          (TensorField.Tensor0SSpace.product
             (differential1FormFun (I := I) R x) (Ric x)) =
         2 * inner0S (I := I) g x 2
-          ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
+          ((TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
             (nablaRic x)) W) (Ric x) := by rw [hcontract]
     _ = duS x (fun _ : Fin 1 => W) := hnorm.symm
     _ = g.inner x (gradFun (I := I) g S x) W := by
@@ -157,14 +154,14 @@ theorem gradientRicciSoliton_ricci_norm_sq_scalar_ratio_identity
       2 * R x ^ (-4 : Real) *
           normSq0S (I := I) g x 3 (ricciGradientCouplingAt (I := I) g x) +
         4 * R x ^ (-3 : Real) * ricciReactionDefectAt (I := I) g x := by
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    simpa [cov, leviCivitaConnection] using
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Ric := metricRicci (I := I) (M := M) g
-  let nablaRic := totalNabla0S (I := I) 2 cov Ric
-    (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+  let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
   let R : C^∞⟮I, M; Real⟯ :=
     ⟨fun y : M => metricScalarAt (I := I) g y,
       metricScalar_smooth (I := I) (M := M) g⟩
@@ -173,7 +170,7 @@ theorem gradientRicciSoliton_ricci_norm_sq_scalar_ratio_identity
       normSq0S_smooth (I := I) g Ric⟩
   let RInvSq : C^∞⟮I, M; Real⟯ :=
     ⟨fun y : M => R y ^ (-2 : Real),
-      contMDiff_rpow_of_pos (I := I) hscalar⟩
+      contMDiff_rpow_const_of_pos (I := I) hscalar⟩
   let Q : C^∞⟮I, M; Real⟯ := S * RInvSq
   have hRpos : 0 < R x := by
     simpa [R] using hscalar x
@@ -189,7 +186,7 @@ theorem gradientRicciSoliton_ricci_norm_sq_scalar_ratio_identity
       2 * R x ^ (-4 : Real) *
           normSq0S (I := I) g x 3
             (R x • nablaRic x -
-              Tensor0SSpace.product
+              TensorField.Tensor0SSpace.product
                 (differential1FormFun (I := I) R x) (Ric x)) +
         4 * R x ^ (-3 : Real) *
           (S x ^ 2 - R x *
@@ -273,7 +270,7 @@ theorem gradientRicciSoliton_ricci_norm_sq_scalar_ratio_identity
   obtain ⟨mu, basis, hinv, _, _, _⟩ :=
     exists_diagInv_of_equiv (I := I) g g x (C := 1) (by norm_num)
       (by intro v; simp)
-  have hsquareExpansion := normSq0S_smul_sub_product_one_two
+  have hsquareExpansion := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.normSq0S_smul_sub_product_one_two
     (I := I) g x basis identityInvMetric hinv (R x) (nablaRic x)
       (differential1FormFun (I := I) R x) (Ric x)
   have hmixed := two_mul_inner_nablaRic_product_dscalar_eq_gradient_inner
@@ -288,7 +285,7 @@ theorem gradientRicciSoliton_ricci_norm_sq_scalar_ratio_identity
   have hsquare :
       normSq0S (I := I) g x 3
           (R x • nablaRic x -
-            Tensor0SSpace.product
+            TensorField.Tensor0SSpace.product
               (differential1FormFun (I := I) R x) (Ric x)) =
         R x ^ 2 * normSq0S (I := I) g x 3 (nablaRic x) -
           R x * g.inner x (gradFun (I := I) g S x) (gradFun (I := I) g R x) +
@@ -297,7 +294,7 @@ theorem gradientRicciSoliton_ricci_norm_sq_scalar_ratio_identity
     rw [hsquareExpansion, hgradNorm, hSval]
     rw [show 2 * R x *
         inner0S (I := I) g x 3 (nablaRic x)
-          (Tensor0SSpace.product
+          (TensorField.Tensor0SSpace.product
             (differential1FormFun (I := I) R x) (Ric x)) =
         R x * g.inner x (gradFun (I := I) g S x)
           (gradFun (I := I) g R x) by rw [← hmixed]; ring]

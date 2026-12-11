@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas
+module
 
-namespace GC.Geometry
+public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
+
+public section
+
+namespace DifferentialGeometry.Geometry
 open DifferentialGeometry
 open scoped Manifold ContDiff
-set_option autoImplicit false
 noncomputable section
 variable {E F G H H' H'' M N P : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -16,7 +19,7 @@ variable {E F G H H' H'' M N P : Type*}
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [TopologicalSpace P] [ChartedSpace H'' P] [IsManifold K ∞ P]
 
-theorem ModelAtlas.trans
+protected theorem ModelAtlas.trans
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric J N}
     {k : SmoothRiemannianMetric K P} (hg : ModelAtlas g h) (hh : ModelAtlas h k) :
     ModelAtlas g k := by
@@ -34,11 +37,11 @@ theorem ModelAtlas.trans
       (hder v) (hder w)).trans
     ((he (d z) hz.2 _ _).trans (hd z hz.1 v w))
 
-theorem CompleteModelAtlas.trans [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M]
+protected theorem CompleteModelAtlas.trans [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric J N}
     {k : SmoothRiemannianMetric K P} (hg : CompleteModelAtlas g h)
     (hh : ModelAtlas h k) : CompleteModelAtlas g k :=
   ⟨hg.1, hg.2.trans hh⟩
 
 end
-end GC.Geometry
+end DifferentialGeometry.Geometry

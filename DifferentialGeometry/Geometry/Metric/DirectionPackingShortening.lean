@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TangentCone
+module
+
+public import DifferentialGeometry.Geometry.Metric.ConeDirectionControl
+public import DifferentialGeometry.Geometry.Metric.TangentCone
+
+public section
 
 set_option autoImplicit false
 

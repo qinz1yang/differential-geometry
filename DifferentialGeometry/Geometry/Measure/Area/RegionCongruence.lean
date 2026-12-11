@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.Manifold
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.Manifold
 
+public section
 
 noncomputable section
 
@@ -13,15 +15,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
-
 theorem riemannianArea_congr_on_open (g : SmoothRiemannianMetric I M)
     {u v : ℂ → M} {s : Set ℂ} (hs : IsOpen s) (huv : EqOn u v s) :
     riemannianArea g u s = riemannianArea g v s := by
   apply integral_congr_ae
   filter_upwards [ae_restrict_mem hs.measurableSet] with z hz
   exact riemannianAreaDensity_congr g (huv.eventuallyEq_of_mem (hs.mem_nhds hz))
-
 
 theorem riemannianArea_closedBall_eq_ball (g : SmoothRiemannianMetric I M)
     (u : ℂ → M) (z : ℂ) (r : ℝ) :
@@ -35,11 +34,9 @@ theorem riemannianArea_closedBall_eq_ball (g : SmoothRiemannianMetric I M)
     ext w
     simp
   filter_upwards [hs] with w hw
-  exact propext (by
+  exact (by
     change dist w z ≤ r ↔ dist w z < r
     exact ⟨fun h => lt_of_le_of_ne h hw, le_of_lt⟩)
-
-
 
 theorem riemannianArea_congr_on_closedBall (g : SmoothRiemannianMetric I M)
     {u v : ℂ → M} {z : ℂ} {r : ℝ} (huv : EqOn u v (closedBall z r)) :

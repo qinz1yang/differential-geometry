@@ -1,17 +1,38 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
+module
 
-/-!
-# S-CH11-SHIM shim for `LongTime.RegularSlice.Defs` (not a copy of the astra file)
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
 
-Jui-Hui's chapter-11 branch (`gc/juihuichung/chapter11-astra-20261005`) split this
-module out of the fat W8 module(s) below.  In this tree the host module(s) still
-contain every public declaration of the astra file with the same signature, so this
-shim only re-exports them: the import lines are those of the astra file verbatim,
-plus an import of the host.  Modules copied verbatim from astra that import this
-path then compile unchanged, without duplicate declarations.
-No `set_option` and no new public declaration here.
+public section
 
-Host module(s) (prefix `DifferentialGeometry.Geometry.Flow.RicciFlow.` omitted):
-  `LongTime.RegularSlice`
--/
+noncomputable section
+open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set Filter
+namespace DifferentialGeometry.RicciFlow.LongTime
+universe u
+
+structure RegularSlice {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (T : ObservationTower P g) where
+  time : ℝ
+  positive : 0 < time
+  regular : time ∉ T.eventTimes
+  preceding : (T.observe time positive.le).time
+    (Fin.last (T.observe time positive.le).eventCount) < time
+
+namespace RegularSlice
+variable {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {T : ObservationTower P g}
+
+abbrev history (s : RegularSlice T) : EventData.ObservedHistory := T.observe s.time s.positive.le
+
+abbrev stage (s : RegularSlice T) : ThreeManifold.EventData.OrientedThreeStage :=
+  s.history.stage (Fin.last s.history.eventCount)
+
+@[expose] def metric (s : RegularSlice T) : s.stage.Metric :=
+  s.history.stageMetric (Fin.last s.history.eventCount) s.time
+
+@[expose] def normalizedMetric (s : RegularSlice T) : s.stage.Metric :=
+  scaleMetric s.time⁻¹ (inv_pos.mpr s.positive) s.metric
+
+end RegularSlice
+
+end DifferentialGeometry.RicciFlow.LongTime

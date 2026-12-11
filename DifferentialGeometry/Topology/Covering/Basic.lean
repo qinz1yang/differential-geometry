@@ -1,34 +1,41 @@
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Topology.Homotopy.Path
-import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
+module
+
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.Homotopy.Path
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+
+@[expose] public section
 
 open Set Function Filter
 open scoped Topology ContDiff
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
+namespace DifferentialGeometry.Topology.Covering
+
+
+
 namespace UniversalCover
 
 variable {X : Type*} [TopologicalSpace X] [Inhabited X]
 
-def _root_.DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+def _root_.DifferentialGeometry.Topology.Covering.UniversalCover
     (X : Type*) [TopologicalSpace X] [Inhabited X] : Type _ :=
   (x : X) × _root_.Path.Homotopic.Quotient (default : X) x
 
 def proj :
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X :=
+    DifferentialGeometry.Topology.Covering.UniversalCover X → X :=
   Sigma.fst
 
 def basicOpen
-    (p : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X)
+    (p : DifferentialGeometry.Topology.Covering.UniversalCover X)
     (U : Set X) :
-    Set (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X) :=
+    Set (DifferentialGeometry.Topology.Covering.UniversalCover X) :=
   { q | ∃ η : _root_.Path p.1 q.1,
           (∀ t, η t ∈ U) ∧
             q.2 =
@@ -38,14 +45,14 @@ def basicOpen
 
 instance topology :
     TopologicalSpace
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X) :=
+      (DifferentialGeometry.Topology.Covering.UniversalCover X) :=
   TopologicalSpace.generateFrom
-    { S | ∃ (p : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X)
+    { S | ∃ (p : DifferentialGeometry.Topology.Covering.UniversalCover X)
             (U : Set X) (_hU : IsOpen U) (_hp : p.1 ∈ U),
               S = basicOpen p U }
 
 theorem basis_trans_shift
-    {p q r : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X}
+    {p q r : DifferentialGeometry.Topology.Covering.UniversalCover X}
     {U U' : Set X} (hsub : U' ⊆ U)
     (hqp : q ∈ basicOpen p U)
     (hrq : r ∈ basicOpen q U') :
@@ -78,7 +85,7 @@ theorem basis_trans_shift
 
 theorem basis_intersection
     [LocallyPathConnectedSpace X]
-    {p₁ p₂ r : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X}
+    {p₁ p₂ r : DifferentialGeometry.Topology.Covering.UniversalCover X}
     {U₁ U₂ : Set X} (hU₁ : IsOpen U₁)
     (hU₂ : IsOpen U₂)
     (hr : r ∈ basicOpen p₁ U₁ ∩ basicOpen p₂ U₂) :
@@ -143,8 +150,8 @@ theorem basis_intersection
         (_root_.Path.Homotopic.Quotient.mk ζ))
 
 theorem basis_covers
-    (q : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X) :
-    ∃ (p : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X)
+    (q : DifferentialGeometry.Topology.Covering.UniversalCover X) :
+    ∃ (p : DifferentialGeometry.Topology.Covering.UniversalCover X)
       (U : Set X) (_hU : IsOpen U) (_hp : p.1 ∈ U),
         q ∈ basicOpen p U := by
   refine ⟨q, Set.univ, isOpen_univ, Set.mem_univ _, ?_⟩
@@ -160,8 +167,8 @@ theorem basis_covers
 theorem basis_assemble
     [LocallyPathConnectedSpace X] :
     TopologicalSpace.IsTopologicalBasis
-      { S : Set (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X) |
-          ∃ (p : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X)
+      { S : Set (DifferentialGeometry.Topology.Covering.UniversalCover X) |
+          ∃ (p : DifferentialGeometry.Topology.Covering.UniversalCover X)
             (U : Set X) (_hU : IsOpen U) (_hp : p.1 ∈ U),
               S = basicOpen p U } := by
   refine
@@ -189,7 +196,7 @@ theorem basis_assemble
 theorem proj_continuous :
     Continuous
       (proj :
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X) := by
+        DifferentialGeometry.Topology.Covering.UniversalCover X → X) := by
   refine continuous_iff_continuousAt.mpr fun q => ?_
   rw [ContinuousAt, Filter.tendsto_def]
   intro U hU
@@ -215,9 +222,9 @@ theorem proj_continuous :
   exact Filter.mem_of_superset (hbasic_open.mem_nhds hqmem) hsub
 
 end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Topology.Covering
 
 end

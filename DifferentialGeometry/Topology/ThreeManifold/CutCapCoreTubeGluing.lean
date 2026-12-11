@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraphBridge
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCollaredQuotientGluing
+module
+
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraph
+public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStepQuotient
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,8 +19,6 @@ universe u
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "Tube" => S2 × Set.Icc (-2 : ℝ) 2
-
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 namespace SphericalTubeSystem
 
@@ -102,14 +105,10 @@ theorem boundaryLevel_mem_band (b : Bool) :
       ((SphericalTubeSystem.boundaryLevel b : Set.Icc (-2 : ℝ) 2) : ℝ) ≤ 1 := by
   cases b <;> norm_num [SphericalTubeSystem.boundaryLevel]
 
-theorem boundarySphere_mem_tubeImage (b : T.Boundary) (z : S2) :
-    T.boundarySphere b z ∈ T.tubeImage b.1 :=
-  mem_range_self _
-
 theorem boundarySphere_subset_core_tubeImage (b : T.Boundary) :
     range (T.boundarySphere b) ⊆ T.core ∩ T.tubeImage b.1 := by
   rintro x ⟨z, rfl⟩
-  exact ⟨T.boundarySphere_mem_core b z, T.boundarySphere_mem_tubeImage b z⟩
+  exact ⟨T.boundarySphere_mem_core b z, mem_range_self _⟩
 
 def band (a : T.Index) : Set M.Carrier :=
   T.tube a '' {z : Tube | -1 ≤ (z.2 : ℝ) ∧ (z.2 : ℝ) ≤ 1}
@@ -482,7 +481,7 @@ structure CutCapTubeGluingStep (K : E.CutCapNeighborhoodFamily)
   step : ∀ (S : Finset (ULift.{u, 0} E.tubes.Index))
     (P : PartialRealization (E.cutCapMarkedGraph K) S) (e : ULift.{u, 0} E.tubes.Index),
     e ∉ S → P.IsBlockInvariant Z →
-      ∃ D : PartialRealization.StepAssemblyData (E.cutCapMarkedGraph K) S e,
+      ∃ D : PartialRealization.StepData (E.cutCapMarkedGraph K) S e,
         (D.partialRealization).FlagCovered e ∧
           (D.partialRealization).componentCorrespondence ∧
           (D.partialRealization).HasBlockPresentation Z

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.LowerKyFan
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
-import DifferentialGeometry.Bundle.OrthonormalFrame
-import Mathlib.Analysis.Matrix.Hermitian
+module
+
+public import Mathlib.Analysis.Matrix.Hermitian
+public import DifferentialGeometry.Analysis.InnerProductSpace.LowerKyFan
+public import DifferentialGeometry.Geometry.Bundle.OrthonormalFrame
+
+@[expose] public section
 
 noncomputable section
 open Bundle Filter Set
@@ -24,15 +27,6 @@ private theorem continuousWithinAt_lowerKyFanSum
       (⟨A y, hsymm y⟩ : {T : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) //
         T.IsSymmetric})) s z := tendsto_subtype_rng.mpr hA
   exact (LinearMap.IsSymmetric.continuous_lowerKyFanSum k hk).continuousAt.comp_continuousWithinAt hsub
-
-private theorem toEuclideanLin_toMatrix_repr
-    {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
-    {n : ℕ} (basis : OrthonormalBasis (Fin n) ℝ W) (A : W →ₗ[ℝ] W) (x : W) :
-    Matrix.toEuclideanLin (LinearMap.toMatrix basis.toBasis basis.toBasis A)
-      (basis.repr x) = basis.repr (A x) := by
-  apply PiLp.ext
-  intro i
-  exact congrFun (LinearMap.toMatrix_mulVec_repr basis.toBasis basis.toBasis A x) i
 
 variable {M : Type*} [TopologicalSpace M]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -106,7 +100,7 @@ theorem ContinuousWithinAt.lowerKyFanSum_bundle
       intro x
       change Matrix.toEuclideanLin (C z) (basis.repr x) = basis.repr (A z x)
       rw [hmat]
-      exact toEuclideanLin_toMatrix_repr basis (A z).toLinearMap x
+      exact (by apply PiLp.ext; intro i; exact congrFun (LinearMap.toMatrix_mulVec_repr basis.toBasis basis.toBasis (A z).toLinearMap x) i)
     exact (hsymm z).lowerKyFanSum_eq_of_intertwining (hBsymm z) basis.repr hcomm
       (hk.trans_eq hdim.symm)
   apply hspec.congr_of_eventuallyEq
@@ -187,7 +181,7 @@ theorem ContinuousWithinAt.iInf_rayleighQuotient_bundle
       intro x
       change Matrix.toEuclideanLin (C z) (basis.repr x) = basis.repr (A z x)
       rw [hmat]
-      exact toEuclideanLin_toMatrix_repr basis (A z).toLinearMap x
+      exact (by apply PiLp.ext; intro i; exact congrFun (LinearMap.toMatrix_mulVec_repr basis.toBasis basis.toBasis (A z).toLinearMap x) i)
     let en : {v : V (b z) // v ≠ 0} ≃
         {v : EuclideanSpace ℝ (Fin n) // v ≠ 0} :=
       basis.repr.toEquiv.subtypeEquiv (fun v => by
@@ -212,6 +206,5 @@ theorem ContinuousOn.iInf_rayleighQuotient_bundle
     ContinuousOn (fun z => ⨅ v : {v : V (b z) // v ≠ 0},
       (A z).rayleighQuotient v) s :=
   fun z hz => (hA z hz).iInf_rayleighQuotient_bundle
-
 
 end

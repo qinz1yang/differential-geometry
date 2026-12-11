@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Connected.Frontier
+module
+
+public import DifferentialGeometry.Topology.Connected.Frontier
+
+public section
 
 open Set
 

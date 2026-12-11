@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.CollarExtension
-import DifferentialGeometry.Topology.LocalDegree.Real
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.Real
+public import DifferentialGeometry.Topology.VectorField.CollarExtension
+
+public section
 
 set_option autoImplicit false
 open Set
@@ -10,7 +14,6 @@ open DifferentialGeometry.LocalDegree
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-
 
 theorem realIsolatedZero_collarExtension_normal {T : ∀ x : M, TangentSpace I x}
     {b : M → ℝ} {x : M} {t : ℝ} (hb : b x ≠ 0)

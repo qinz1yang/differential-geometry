@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Topology.MetricSpace.Ball
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) :
     IsClosed (riemannianClosedBallOf g p r) :=
-  isClosed_le (Riemannian.continuous_riemannianEDist g p) continuous_const
+  isClosed_le (Comparison.Distance.continuous_riemannianEDist g p) continuous_const
 
 theorem riemannianBallOf_subset_interior_riemannianClosedBallOf
     (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) :
@@ -23,7 +28,7 @@ theorem riemannianBallOf_subset_interior_riemannianClosedBallOf
   · intro q hq
     change riemannianEDistOf g p q < ENNReal.ofReal r at hq
     exact hq.le
-  · exact isOpen_lt (Riemannian.continuous_riemannianEDist g p) continuous_const
+  · exact isOpen_lt (Comparison.Distance.continuous_riemannianEDist g p) continuous_const
 
 theorem mem_interior_riemannianClosedBallOf (g : SmoothRiemannianMetric I M) (p : M)
     {r : ℝ} (hr : 0 < r) : p ∈ interior (riemannianClosedBallOf g p r) := by
@@ -44,8 +49,8 @@ theorem riemannianEDistOf_eq_of_mem_frontier_riemannianClosedBallOf
   intro hlt
   exact hq.2 (riemannianBallOf_subset_interior_riemannianClosedBallOf g p r hlt)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_pos_riemannianClosedBallOf_subset_of_mem_nhds
     (g : SmoothRiemannianMetric I M) (p : M) {U : Set M} (hU : U ∈ 𝓝 p) :
     ∃ r : ℝ, 0 < r ∧ riemannianClosedBallOf g p r ⊆ U := by
@@ -96,16 +101,30 @@ theorem ofReal_sub_le_riemannianEDistOf_of_mem_closedBall_of_mem_frontier
     {y z : M} (hy : y ∈ riemannianClosedBallOf g p r)
     (hz : z ∈ frontier (riemannianClosedBallOf g p R)) :
     ENNReal.ofReal (R - r) ≤ riemannianEDistOf g z y := by
-  have hfar := riemannianEDistOf_eq_of_mem_frontier_riemannianClosedBallOf g p hz
-  change riemannianEDistOf g p y ≤ ENNReal.ofReal r at hy
-  have hfinite : riemannianEDistOf g p y ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hy
-  by_contra hnot
-  have hlt : riemannianEDistOf g z y < ENNReal.ofReal (R - r) := lt_of_not_ge hnot
-  have htriangle := riemannianEDistOf_triangle g p y z
-  rw [riemannianEDistOf_comm g y z, hfar] at htriangle
-  have hsum := ENNReal.add_lt_add_of_le_of_lt hfinite hy hlt
-  rw [← ENNReal.ofReal_add hr (sub_nonneg.mpr hrR), add_sub_cancel] at hsum
-  exact (not_lt_of_ge htriangle) hsum
+  let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let : ∀ x : M, NormedAddCommGroup (TangentSpace I x) := fun x =>
+    (g.toRiemannianMetric.toCore x).toNormedAddCommGroupOfTopology
+      (g.toRiemannianMetric.continuousAt x) (g.toRiemannianMetric.isVonNBounded x)
+  let : ∀ x : M, InnerProductSpace ℝ (TangentSpace I x) := fun x =>
+    InnerProductSpace.ofCoreOfTopology (g.toRiemannianMetric.toCore x)
+      (g.toRiemannianMetric.continuousAt x) (g.toRiemannianMetric.isVonNBounded x)
+  let : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
+    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
+  let : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) I
+  let : T3Space M := inferInstance
+  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
+  have hy' : y ∈ Metric.closedEBall p (ENNReal.ofReal r) := by
+    change riemannianEDistOf g y p ≤ ENNReal.ofReal r
+    rw [riemannianEDistOf_comm g y p]
+    exact hy
+  have hz' : z ∈ frontier (Metric.closedEBall p (ENNReal.ofReal R)) := by
+    have hclosed : Metric.closedEBall p (ENNReal.ofReal R) = riemannianClosedBallOf g p R := by
+      ext w
+      change riemannianEDistOf g w p ≤ ENNReal.ofReal R ↔
+        riemannianEDistOf g p w ≤ ENNReal.ofReal R
+      rw [riemannianEDistOf_comm g w p]
+    rwa [hclosed]
+  exact Metric.ofReal_sub_le_edist_of_mem_closedEBall_of_mem_frontier hr hrR hy' hz'
 
 theorem ofReal_half_le_riemannianEDistOf_of_mem_ball_of_mem_frontier
     (g : SmoothRiemannianMetric I M) (p : M) {R : ℝ} (hR : 0 < R)

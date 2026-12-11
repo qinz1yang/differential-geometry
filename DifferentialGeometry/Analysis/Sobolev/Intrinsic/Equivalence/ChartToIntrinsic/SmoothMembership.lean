@@ -1,15 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.FirstOrder
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.Basic
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -29,16 +26,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance _root_.DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.SmoothMembership.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Intrinsic
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp
 
-private lemma exists_bound_continuous_compactSpace
+lemma exists_abs_le_of_continuous_of_compactSpace
     [CompactSpace M] {f : M → ℝ} (hf : Continuous f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x : M, |f x| ≤ C := by
   by_cases hM : Nonempty M
@@ -73,7 +68,7 @@ private lemma continuous_memLp_of_compactSpace
       (I := I) (M := M) g
   have hmeas : AEStronglyMeasurable f (riemannianVolumeMeasure I M g) :=
     hf.aestronglyMeasurable
-  obtain ⟨C, _hC_nn, hC⟩ := exists_bound_continuous_compactSpace hf
+  obtain ⟨C, _hC_nn, hC⟩ := exists_abs_le_of_continuous_of_compactSpace hf
   exact MemLp.of_bound hmeas C (Filter.Eventually.of_forall (fun x => hC x))
 
 lemma memLp_g_norm_gradFun_smooth
@@ -112,7 +107,7 @@ lemma hasWeakRiemannianGradLp_gradFun
       (gradG (I := I) g ⟨_, hu⟩) :=
     Intrinsic.hasWeakRiemannianGrad_grad_g_of_contMDiff
       (I := I) (M := M) g hu
-  have h_lp := IntrinsicLp.hasWeakRiemannianGradLp_of_smooth (I := I) (M := M)
+  have h_lp := Intrinsic.Lp.hasWeakRiemannianGradLp_of_smooth (I := I) (M := M)
     h_smooth_gw
   have h_eq : (fun x : M => ((gradG (I := I) g ⟨_, hu⟩ :
       Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x : E)) =
@@ -129,7 +124,7 @@ theorem MemW1pIntrinsicLp_of_MemWkpChart_smooth
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (p : ℝ≥0∞)
     {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.MemW1pIntrinsicLp
+    DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.MemW1pIntrinsicLp
       (I := I) (M := M) g p u := by
   let : MeasurableSpace E := borel E
   have : BorelSpace E := ⟨rfl⟩
@@ -147,38 +142,21 @@ theorem w1pNormIntrinsicLp_lt_top_of_MemWkpChart_smooth
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (p : ℝ≥0∞)
     {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.w1pNormIntrinsicLp
+    DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.w1pNormIntrinsicLp
       (I := I) (M := M) g p u < ⊤ := by
   let : MeasurableSpace E := borel E
   have : BorelSpace E := ⟨rfl⟩
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
-  have hsmooth_mem : DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.MemW1pIntrinsicLp
+  have hsmooth_mem : DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.MemW1pIntrinsicLp
     (I := I) (M := M) g p u :=
     MemW1pIntrinsicLp_of_MemWkpChart_smooth (I := I) (M := M) g p hu_smooth
   obtain ⟨hu_p, G, hG_weak, hG_p⟩ := hsmooth_mem
-  unfold DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.w1pNormIntrinsicLp
+  unfold DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.w1pNormIntrinsicLp
   rw [ENNReal.add_lt_top]
   refine ⟨hu_p, ?_⟩
   refine lt_of_le_of_lt (iInf_le_of_le G (iInf_le _ hG_weak)) ?_
   exact hG_p
-
-theorem MemW1pIntrinsicLp_of_MemWkpChart
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ⊤)
-    {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
-    (hu_meas : Measurable u)
-    :
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.MemW1pIntrinsicLp
-      (I := I) (M := M) g p u := by
-  let _ := hp_one
-  let _ := hp_top
-  let _ := hu_meas
-  exact MemW1pIntrinsicLp_of_MemWkpChart_smooth (I := I) (M := M) g p hu_smooth
 
 theorem w1pNormIntrinsicLp_le_const_mul_wkpNormChart_smooth
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -191,7 +169,7 @@ theorem w1pNormIntrinsicLp_le_const_mul_wkpNormChart_smooth
     (hu : MemWkpChart (I := I) (M := M) 1 p u)
     (h_chart_pos : wkpNormChart (I := I) (M := M) 1 p u ≠ 0) :
     ∃ C : ℝ, 0 ≤ C ∧
-      DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.w1pNormIntrinsicLp
+      DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.w1pNormIntrinsicLp
         (I := I) (M := M) g p u
         ≤ ENNReal.ofReal C *
           wkpNormChart (I := I) (M := M) 1 p u := by
@@ -199,16 +177,16 @@ theorem w1pNormIntrinsicLp_le_const_mul_wkpNormChart_smooth
   have : BorelSpace E := ⟨rfl⟩
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
-  have h_intrinsic_lt_top : DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.w1pNormIntrinsicLp
+  have h_intrinsic_lt_top : DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.w1pNormIntrinsicLp
       (I := I) (M := M) g p u < ⊤ :=
     w1pNormIntrinsicLp_lt_top_of_MemWkpChart_smooth
       (I := I) (M := M) g p hu_smooth
   have h_chart_lt_top : wkpNormChart (I := I) (M := M) 1 p u < ⊤ :=
     wkpNormChart_lt_top_of_memWkpChart (I := I) (M := M) hp_one hu
   have h_chart_ne_top : wkpNormChart (I := I) (M := M) 1 p u ≠ ⊤ := h_chart_lt_top.ne
-  have h_intrinsic_ne_top : DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.w1pNormIntrinsicLp
+  have h_intrinsic_ne_top : DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.w1pNormIntrinsicLp
       (I := I) (M := M) g p u ≠ ⊤ := h_intrinsic_lt_top.ne
-  set a : ℝ := (DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.w1pNormIntrinsicLp
+  set a : ℝ := (DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.w1pNormIntrinsicLp
     (I := I) (M := M) g p u).toReal with ha_def
   set b : ℝ := (wkpNormChart (I := I) (M := M) 1 p u).toReal with hb_def
   have hb_pos : 0 < b := by
@@ -220,7 +198,7 @@ theorem w1pNormIntrinsicLp_le_const_mul_wkpNormChart_smooth
     rw [hC_def]
     exact add_nonneg (div_nonneg ha_nn (le_of_lt hb_pos)) (le_of_lt one_pos)
   refine ⟨C, hC_nn, ?_⟩
-  rw [show DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.w1pNormIntrinsicLp
+  rw [show DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.w1pNormIntrinsicLp
       (I := I) (M := M) g p u = ENNReal.ofReal a from
     (ENNReal.ofReal_toReal h_intrinsic_ne_top).symm]
   rw [show wkpNormChart (I := I) (M := M) 1 p u = ENNReal.ofReal b from
@@ -232,25 +210,6 @@ theorem w1pNormIntrinsicLp_le_const_mul_wkpNormChart_smooth
     field_simp
   rw [hCb_eq]
   linarith
-
-theorem w1pNormIntrinsicLp_le_const_mul_wkpNormChart
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) :
-    ∀ {u : M → ℝ}, ContMDiff I 𝓘(ℝ, ℝ) ∞ u →
-      MemWkpChart (I := I) (M := M) 1 p u →
-      wkpNormChart (I := I) (M := M) 1 p u ≠ 0 →
-      ∃ C : ℝ, 0 ≤ C ∧
-        DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.w1pNormIntrinsicLp
-          (I := I) (M := M) g p u
-          ≤ ENNReal.ofReal C *
-            wkpNormChart (I := I) (M := M) 1 p u := by
-  intro u hu_smooth hu_chart h_chart_pos
-  exact w1pNormIntrinsicLp_le_const_mul_wkpNormChart_smooth
-    (I := I) (M := M) g hp_one hu_smooth hu_chart h_chart_pos
 
 lemma continuous_g_norm_gradFun
     [I.Boundaryless]
@@ -299,7 +258,7 @@ private lemma exists_bound_g_norm_gradFun
           (DifferentialGeometry.Geometry.Operator.gradFun
             (I := I) g u x)) ≤ C := by
   have hcont := continuous_g_norm_gradFun (I := I) (M := M) g hu
-  obtain ⟨C, hC_nn, hC_bound⟩ := exists_bound_continuous_compactSpace
+  obtain ⟨C, hC_nn, hC_bound⟩ := exists_abs_le_of_continuous_of_compactSpace
     (M := M) (f := fun x : M => Real.sqrt
         (g.inner x
           (DifferentialGeometry.Geometry.Operator.gradFun
@@ -314,7 +273,7 @@ private lemma exists_bound_g_norm_gradFun
 private lemma eLpNorm_g_norm_gradFun_chart_local_lt_top_smooth
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {p : ℝ≥0∞} (_hp_one : 1 ≤ p) (α : M)
+    {p : ℝ≥0∞} (α : M)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
     eLpNorm (Set.indicator (chartAt H α).source
         (fun x : M => Real.sqrt
@@ -323,8 +282,8 @@ private lemma eLpNorm_g_norm_gradFun_chart_local_lt_top_smooth
               (I := I) g u x)
             (DifferentialGeometry.Geometry.Operator.gradFun
               (I := I) g u x)))) p
-        (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)) < ⊤ := by
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I) g
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)) < ⊤ := by
   classical
   let : MeasurableSpace E := borel E
   have : BorelSpace E := ⟨rfl⟩
@@ -334,14 +293,14 @@ private lemma eLpNorm_g_norm_gradFun_chart_local_lt_top_smooth
   obtain ⟨C, hC_nn, hC_bound⟩ :=
     exists_bound_g_norm_gradFun (I := I) (M := M) g hu
   have hRiemMeas_finite : IsFiniteMeasure
-      (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)) :=
-    DifferentialGeometry.Integral.Measure.riemannianMeasure_isFiniteMeasure_of_compactSpace
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I) g
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)) :=
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) g
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M)
-  have h_ae_bound : ∀ᵐ x ∂(DifferentialGeometry.Integral.Measure.riemannianMeasure
-        (I := I) g (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)),
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M)
+  have h_ae_bound : ∀ᵐ x ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure
+        (I := I) g (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)),
         ‖Set.indicator (chartAt H α).source
             (fun x : M => Real.sqrt
               (g.inner x
@@ -385,8 +344,8 @@ theorem eLpNorm_g_norm_gradFun_chart_local_le_const_mul_wkpNormChart_smooth
                 (I := I) g u x)
               (DifferentialGeometry.Geometry.Operator.gradFun
                 (I := I) g u x)))) p
-        (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M))
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I) g
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M))
       ≤ ENNReal.ofReal C *
           wkpNormChart (I := I) (M := M) 1 p u := by
   classical
@@ -395,10 +354,10 @@ theorem eLpNorm_g_norm_gradFun_chart_local_le_const_mul_wkpNormChart_smooth
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
   have h_lt_top := eLpNorm_g_norm_gradFun_chart_local_lt_top_smooth
-    (I := I) (M := M) g hp_one α hu_smooth
+    (I := I) (M := M) (p := p) g α hu_smooth
   have hu_chart : MemWkpChart (I := I) (M := M) 1 p u :=
     DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
-      (I := I) (M := M) hp_one hu_smooth
+      (I := I) (M := M) hu_smooth
   have h_chart_lt_top : wkpNormChart (I := I) (M := M) 1 p u < ⊤ :=
     wkpNormChart_lt_top_of_memWkpChart (I := I) (M := M) hp_one hu_chart
   have h_chart_ne_top : wkpNormChart (I := I) (M := M) 1 p u ≠ ⊤ := h_chart_lt_top.ne
@@ -409,8 +368,8 @@ theorem eLpNorm_g_norm_gradFun_chart_local_le_const_mul_wkpNormChart_smooth
               (I := I) g u x)
             (DifferentialGeometry.Geometry.Operator.gradFun
               (I := I) g u x)))) p
-      (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M))).toReal with ha_def
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I) g
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M))).toReal with ha_def
   set b : ℝ := (wkpNormChart (I := I) (M := M) 1 p u).toReal with hb_def
   have hb_pos : 0 < b := by
     rw [hb_def]
@@ -423,8 +382,8 @@ theorem eLpNorm_g_norm_gradFun_chart_local_le_const_mul_wkpNormChart_smooth
             (I := I) g u x)
           (DifferentialGeometry.Geometry.Operator.gradFun
             (I := I) g u x)))) p
-      (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)) ≠ ⊤ := h_lt_top.ne
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I) g
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)) ≠ ⊤ := h_lt_top.ne
   set C : ℝ := a / b + 1 with hC_def
   have hC_nn : 0 ≤ C := by
     rw [hC_def]
@@ -437,8 +396,8 @@ theorem eLpNorm_g_norm_gradFun_chart_local_le_const_mul_wkpNormChart_smooth
               (I := I) g u x)
             (DifferentialGeometry.Geometry.Operator.gradFun
               (I := I) g u x)))) p
-      (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M))
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I) g
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M))
         = ENNReal.ofReal a from
     (ENNReal.ofReal_toReal h_LHS_ne_top).symm]
   rw [show wkpNormChart (I := I) (M := M) 1 p u = ENNReal.ofReal b from

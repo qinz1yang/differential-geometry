@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.CategoryTheory.SingleObj
-import DifferentialGeometry.Topology.VanKampen.FullGroupoid
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.CategoryTheory.SingleObj
+public import DifferentialGeometry.Topology.VanKampen.FullGroupoid
+
+@[expose] public section
 
 set_option autoImplicit false
 

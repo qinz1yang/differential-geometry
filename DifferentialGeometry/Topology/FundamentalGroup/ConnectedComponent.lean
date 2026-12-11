@@ -1,7 +1,10 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Topology.Connected.ComponentIn
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+
+public section
 
 set_option autoImplicit false
 
@@ -18,12 +21,12 @@ theorem simplyConnectedSpace_connectedComponentIn_iff
   (ContinuousMap.HomotopyEquiv.simplyConnectedSpace_iff
     (connectedComponentHomeomorphConnectedComponentIn hx).toHomotopyEquiv).symm
 
-theorem surjective_fundamentalGroup_connectedComponent
+private theorem surjective_fundamentalGroup_connectedComponent
     {X : Type u} [TopologicalSpace X] (x : X) :
     Function.Surjective (FundamentalGroup.map
       (⟨Subtype.val, continuous_subtype_val⟩ : C(connectedComponent x, X))
       (⟨x, mem_connectedComponent⟩ : connectedComponent x)) := by
-  intro p
+  rintro ⟨p⟩
   induction p using Path.Homotopic.Quotient.ind with
   | mk γ =>
     have hγ (t) : γ t ∈ connectedComponent x :=
@@ -35,7 +38,8 @@ theorem surjective_fundamentalGroup_connectedComponent
         continuous_toFun := γ.continuous.subtype_mk hγ
         source' := Subtype.ext γ.source
         target' := Subtype.ext γ.target }
-    refine ⟨Path.Homotopic.Quotient.mk δ, ?_⟩
+    refine ⟨FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk δ), ?_⟩
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk (δ.map continuous_subtype_val) =
       Path.Homotopic.Quotient.mk γ
     congr 1

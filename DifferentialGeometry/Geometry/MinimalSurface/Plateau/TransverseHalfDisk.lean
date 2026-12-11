@@ -1,15 +1,19 @@
-import DifferentialGeometry.Topology.Manifold.PairedHalfDiskCharts
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvatureReparametrization
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvatureReparametrization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+public import DifferentialGeometry.Topology.Manifold.PairedHalfDiskCharts
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle _root_.Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology (closedDisk freeLoop)
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology ContDiff _root_.Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -54,7 +58,7 @@ private theorem sheet_flux_from_harmonic_reparametrization
     rw [← mfderivWithin_of_mem_nhds hS]
     exact hiF z (mem_of_mem_nhds hS)
   have hmean (z : openHalfDisk p r) :
-      DifferentialGeometry.Geometry.ImmersedDiskDivergence.inducedMeanTrace (openHalfDisk p r) g F
+      DifferentialGeometry.Geometry.MinimalSurface.Variation.inducedMeanTrace (openHalfDisk p r) g F
         hFinterior hiFinterior z = 0 := by
     let II : ℂ →L[ℝ] ℂ →L[ℝ] E :=
       secondFundamentalFormAmbientAt
@@ -71,11 +75,10 @@ private theorem sheet_flux_from_harmonic_reparametrization
     exact DifferentialGeometry.Geometry.inverseGram_secondFundamental_trace_eq_zero_of_harmonic_reparametrization
       (openHalfDisk p r) g U F ψ hU hψ hmaps hbij hFinterior hiFinterior
       heq hconf htension z
-  exact integral_actual_halfdisk_ambient_divergence_eq_outward_conormal_flux g F p hr
+  exact integral_halfdisk_ambient_divergence_eq_outward_conormal_flux g F p hr
     hF hiF hFinterior hmean Y hY havoid
 
-
-private theorem uniqueMDiffOn_closed_halfdisk {r : ℝ} (hr : 0 < r) :
+theorem uniqueMDiffOn_closedHalfDisk_zero {r : ℝ} (hr : 0 < r) :
     UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 r) := by
   apply UniqueDiffOn.uniqueMDiffOn
   apply uniqueDiffOn_convex
@@ -163,13 +166,10 @@ private theorem sheet_data_from_buffered_chart
   refine ⟨hψsm, hψism, hψbij, hF, hFinj, hψsub, hmaps, hbij,
     (hF.mono hHs).of_le (by simp), ?_⟩
   intro z hz
-  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closed_halfdisk hr z hz)
+  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero hr z hz)
     ((hF.contMDiffAt (Metric.isOpen_ball.mem_nhds (hHs hz))).mdifferentiableAt (by simp))]
   exact hi z hz
 
-/-- The same regular transverse double point of the original Morrey disk
-has paired source charts with a common closed buffer, and both actual
-reparameterized sheets satisfy the outward conormal flux identity. -/
 theorem morrey_transverse_paired_halfdisk_flux
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

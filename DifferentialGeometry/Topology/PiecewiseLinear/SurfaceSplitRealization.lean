@@ -3,7 +3,17 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCapping
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Order.SuccPred.Fin
+public import Mathlib.Topology.Instances.ENat
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitEuler
+
+public section
 
 open Set
 
@@ -167,7 +177,7 @@ theorem exists_surface_split_along_polygon_of_annulus_complement
     · intro hs
       have hxs := centroid_mem_openSimplex_of_mem_faces T s hs.1
       have hxK : s.centroid ℝ id ∈ K.space :=
-        hs.2 (openSimplex_subset_convexHull s hxs)
+        hs.2 (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
       rcases hcover.symm.subset hxK with hxW | hxR
       · exact Or.inr (mem_faces_of_mem_openSimplex_of_mem_space
           (restrict_faces_subset T W) hs.1 hxs (hcollarspace.symm.subset hxW))
@@ -184,10 +194,10 @@ theorem exists_surface_split_along_polygon_of_annulus_complement
       have hxs := centroid_mem_openSimplex_of_mem_faces T s hsR.1
       have hxR : s.centroid ℝ id ∈ R.space :=
         hcorespace.subset (core.convexHull_subset_space hsR
-          (openSimplex_subset_convexHull s hxs))
+          (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs))
       have hxW : s.centroid ℝ id ∈ W :=
         hcollarspace.subset (collar.convexHull_subset_space hsW
-          (openSimplex_subset_convexHull s hxs))
+          (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs))
       rcases htrace'.subset ⟨hxW, hxR⟩ with hx₀ | hx₁
       · exact Or.inl (mem_faces_of_mem_openSimplex_of_mem_space
           (restrict_faces_subset T C₀) hsR.1 hxs (hboundary₀space.symm.subset hx₀))
@@ -202,9 +212,9 @@ theorem exists_surface_split_along_polygon_of_annulus_complement
     have hxs := centroid_mem_openSimplex_of_mem_faces T s hs₀.1
     exact Set.disjoint_left.mp hCdis
       (hboundary₀space.subset (boundary₀.convexHull_subset_space hs₀
-        (openSimplex_subset_convexHull s hxs)))
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)))
       (hboundary₁space.subset (boundary₁.convexHull_subset_space hs₁
-        (openSimplex_subset_convexHull s hxs)))
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)))
   have hdata : SurfaceSplitAlongPolygon source split := by
     refine
       { core := core

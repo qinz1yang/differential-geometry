@@ -1,14 +1,19 @@
-import DifferentialGeometry.Geometry.Comparison.EightChartCovering
-import DifferentialGeometry.Geometry.Comparison.RescaleComparison
-import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
+public import DifferentialGeometry.Geometry.Comparison.RescaleComparison
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison.EightChartCovering
 
 theorem exists_closedBall_net_of_positive_curvature_scale_and_chart
     {X : Type*} [m : MetricSpace X] [CompleteSpace X]
@@ -86,4 +91,4 @@ theorem exists_closedBall_net_of_positive_curvature_scale_and_chart
     obtain ⟨y, hy, hxy⟩ := hnet x hx'
     exact ⟨y, hy, (mul_lt_mul_iff_right₀ hc).mp hxy⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison.EightChartCovering

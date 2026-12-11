@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.TriangleSphereHomologyPairing
-import DifferentialGeometry.Topology.Homology.TriangleSphereHurewicz
+module
+
+public import DifferentialGeometry.Topology.Homology.TriangleSphereHomologyPairing
+public import DifferentialGeometry.Topology.Homology.TriangleSphereHurewicz
+
+@[expose] public section
 
 noncomputable section
 
@@ -43,6 +47,5 @@ theorem sphereHurewicz_integralSingularTriangleSphereHomologyPairing
   obtain ⟨z, rfl⟩ := integralSingularCycleClass_surjective 1 X y
   rw [integralSingularTriangleSphereHomologyPairing_cycle,
     sphereHurewicz_integralSingularTriangleSpherePairing, integralSingularTwoCycleProjection_cycle]
-
 
 end DifferentialGeometry.Topology

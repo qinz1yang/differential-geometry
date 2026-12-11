@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.ClosedBallImage
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration
+module
+
+public import DifferentialGeometry.Topology.ClosedBall.ClosedBallImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration
+
+public section
 
 open Set Topology Metric
 
@@ -20,7 +24,7 @@ theorem IsTopologicalCellWithInterior.interior_eq
   ext q
   simp only [mem_preimage, mem_ball, dist_zero_right, mem_ofPred_eq]
 
-theorem IsTopologicalCellWithInterior.interior_mono
+protected theorem IsTopologicalCellWithInterior.interior_mono
     {n : ℕ} {X : Type*} [TopologicalSpace X] {C I D J : Set X}
     (hC : IsTopologicalCellWithInterior n C I)
     (hD : IsTopologicalCellWithInterior n D J) (hCD : C ⊆ D) : I ⊆ J := by

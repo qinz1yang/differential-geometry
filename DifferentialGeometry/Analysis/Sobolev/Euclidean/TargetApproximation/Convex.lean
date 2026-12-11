@@ -1,10 +1,93 @@
-import DifferentialGeometry.Analysis.Integration.Convolution.ConvexRange
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Integration.PlaneScaling
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
+public import DifferentialGeometry.Analysis.Integration.Lp.Compact
+public import DifferentialGeometry.Analysis.Integration.Measure.BoundedDensity
+public import DifferentialGeometry.Analysis.Integration.PlaneScaling
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
+
+public section
+
+section
+
+noncomputable section
+
+open Filter MeasureTheory Set ContinuousLinearMap
+open scoped Convolution ENNReal
+
+namespace Convex
+
+variable {X F : Type*} [MeasurableSpace X] {μ : Measure X}
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+
+theorem integral_smul_mem_of_nonneg_of_integral_eq_one
+    {K : Set F} (hK : Convex ℝ K) (hKclosed : IsClosed K)
+    {k : X → ℝ} (hk : AEMeasurable k μ) (hk0 : 0 ≤ᵐ[μ] k)
+    (hk1 : ∫ x, k x ∂μ = 1) {f : X → F}
+    (hfK : ∀ᵐ x ∂μ, f x ∈ K) (hfi : Integrable (fun x => k x • f x) μ) :
+    (∫ x, k x • f x ∂μ) ∈ K := by
+  let ν : Measure X := μ.withDensity (fun x => ENNReal.ofReal (k x))
+  let : IsProbabilityMeasure ν := isProbabilityMeasure_withDensity_ofReal hk0 hk1
+  have hfν : ∀ᵐ x ∂ν, f x ∈ K := (withDensity_absolutelyContinuous μ _).ae_le hfK
+  have hiν : Integrable f ν := by
+    apply (integrable_withDensity_iff_integrable_smul₀' hk.ennreal_ofReal
+      (Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)).mpr
+    apply hfi.congr
+    filter_upwards [hk0] with x hx
+    rw [ENNReal.toReal_ofReal hx]
+  have hm := hK.integral_mem hKclosed hfν hiν
+  have heq : (∫ x, f x ∂ν) = ∫ x, k x • f x ∂μ := by
+    rw [integral_withDensity_eq_integral_toReal_smul₀ hk.ennreal_ofReal
+      (Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
+    apply integral_congr_ae
+    filter_upwards [hk0] with x hx
+    rw [ENNReal.toReal_ofReal hx]
+  rwa [heq] at hm
+
+end Convex
+
+namespace ContDiffBump
+
+variable {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+
+local notation "V" => EuclideanSpace ℝ (Fin d)
+
+theorem normed_convolution_mem_of_ae_mem_closed_convex
+    (φ : ContDiffBump (0 : V)) {f : V → F} (hf : LocallyIntegrable f volume)
+    {K : Set F} (hK : Convex ℝ K) (hKclosed : IsClosed K)
+    (hfK : ∀ᵐ x ∂volume, f x ∈ K) (x : V) :
+    (φ.normed volume ⋆[lsmul ℝ ℝ, volume] f) x ∈ K := by
+  rw [convolution_def]
+  apply hK.integral_smul_mem_of_nonneg_of_integral_eq_one hKclosed
+    φ.continuous_normed.measurable.aemeasurable
+    (Eventually.of_forall φ.nonneg_normed) φ.integral_normed
+  · exact (Measure.measurePreserving_sub_left (volume : Measure V) x).quasiMeasurePreserving.ae hfK
+  · exact φ.hasCompactSupport_normed.convolutionExists_left (lsmul ℝ ℝ)
+      φ.continuous_normed hf x
+
+theorem normed_convolution_indicator_mem_of_ae_mem_closed_convex
+    (φ : ContDiffBump (0 : V)) {Ω : Set V} (hΩ : MeasurableSet Ω) {f : V → F}
+    (hf : LocallyIntegrable (Ω.indicator f) volume)
+    {K : Set F} (hK : Convex ℝ K) (hKclosed : IsClosed K) (h0 : (0 : F) ∈ K)
+    (hfK : ∀ᵐ x ∂volume.restrict Ω, f x ∈ K) (x : V) :
+    (φ.normed volume ⋆[lsmul ℝ ℝ, volume] (Ω.indicator f)) x ∈ K := by
+  apply φ.normed_convolution_mem_of_ae_mem_closed_convex hf hK hKclosed
+  filter_upwards [(ae_restrict_iff' hΩ).mp hfK] with y hy
+  by_cases hyΩ : y ∈ Ω
+  · rw [indicator_of_mem hyΩ]
+    exact hy hyΩ
+  · rw [indicator_of_notMem hyΩ]
+    exact h0
+
+end ContDiffBump
+
+end
 
 section
 
@@ -54,7 +137,7 @@ theorem exists_smooth_lipschitz_convex_approximation_tendsto_energy_on_closedBal
   let U (n : ℕ) := (φ n).normed volume ⋆[lsmul ℝ ℝ, volume] (Ω.indicator f)
   have hfm : MemLp f 2 (volume.restrict Ω) := MemLp.of_eval_piLp fun i => (hf i).memLp
   have hglobal : LocallyIntegrable (Ω.indicator f) volume :=
-    ((memLp_indicator_iff_restrict hΩ.measurableSet).mpr hfm).locallyIntegrable (by norm_num)
+    ((memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hfm).locallyIntegrable (by norm_num)
   have hUsmooth (n : ℕ) : ContDiff ℝ ∞ (U n) :=
     (φ n).hasCompactSupport_normed.contDiff_convolution_left (lsmul ℝ ℝ)
       (φ n).contDiff_normed hglobal
@@ -117,7 +200,7 @@ theorem exists_smooth_lipschitz_convex_approximation_tendsto_energy_on_closedBal
     fun n => hL (σ n), fun n => hwK (σ n), hval.comp hσ.tendsto_atTop,
     fun j => (hder j).comp hσ.tendsto_atTop, hpoint, ?_⟩
   intro A hA
-  exact tendsto_integral_target_metric_energy_of_strong_approximation
+  exact Integration.Integral.tendsto_integral_target_metric_energy_of_strong_approximation
     measurableSet_closedBall Subset.rfl hK A hA f (w ∘ σ)
     (fun n => (hwsmooth (σ n)).contDiffOn.of_le (by simp))
     (fun n x _ => hwK (σ n) x)
@@ -140,7 +223,7 @@ open scoped ContDiff Topology ENNReal NNReal InnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-private theorem norm_plane_map_sq_le_columns
+theorem norm_sq_le_two_mul_sum_norm_apply_single_sq
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] F) :
     ‖A‖ ^ 2 ≤ 2 * (‖A (EuclideanSpace.single 0 1)‖ ^ 2 +
@@ -236,7 +319,7 @@ theorem exists_smooth_lipschitz_convex_approximation_tendsto_energy_on_subsets
       _ ≤ ∫ x, 2 * (‖fderiv ℝ (v n) x (EuclideanSpace.single 0 1)‖ ^ 2 +
           ‖fderiv ℝ (v n) x (EuclideanSpace.single 1 1)‖ ^ 2) ∂μ :=
         integral_mono hdLp.integrable_sq ((hj0.add hj1).const_mul 2)
-          (fun x => norm_plane_map_sq_le_columns _)
+          (fun x => norm_sq_le_two_mul_sum_norm_apply_single_sq _)
       _ = 2 * (∑ j : Fin 2, ∫ x in closedBall c a,
           ‖fderiv ℝ (v n) x (EuclideanSpace.single j 1)‖ ^ 2) := by
         rw [integral_const_mul, integral_add hj0 hj1, Fin.sum_univ_two]
@@ -259,7 +342,7 @@ theorem exists_smooth_lipschitz_convex_approximation_tendsto_energy_on_subsets
       2 (volume.restrict S) :=
     MemLp.of_eval_piLp fun i => ((hf i).weakGrad_component_memLp j).mono_measure
       (Measure.restrict_mono_set volume (hSsub.trans hball))
-  exact tendsto_integral_target_metric_energy_of_strong_approximation
+  exact Integration.Integral.tendsto_integral_target_metric_energy_of_strong_approximation
     hS hSsub hK A hA f v (fun n => (hv n).contDiffOn.of_le (by simp))
     (fun n x _ => hvK n x)
     (ae_mono (Measure.restrict_mono_set volume (hSsub.trans hball)) hfK) haeS

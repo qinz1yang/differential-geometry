@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
-import DifferentialGeometry.Topology.Connected.InteriorUnion
+module
+
+public import DifferentialGeometry.Topology.Connected.InteriorUnion
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
+
+public section
 
 open Set
 

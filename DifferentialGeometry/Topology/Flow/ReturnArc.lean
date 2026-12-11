@@ -1,4 +1,10 @@
-import DifferentialGeometry.Topology.Flow.TransverseReturns
+module
+
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+
+public section
 
 open Set
 

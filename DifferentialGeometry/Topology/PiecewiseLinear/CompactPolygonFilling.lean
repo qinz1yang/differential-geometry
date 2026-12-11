@@ -1,0 +1,66 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDiskLocalization
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusDisjointCircleFilling
+
+public section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
+  {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
+  {H : Finset E3 → Set E3} {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
+
+theorem exists_vertex_disk_of_disjoint_face_trace
+    (hinv : CompactFaceBallInvariants K K' h H
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
+      fbl fblBd)
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (hgraph : CompactGraphFrame V h ε K K' src H f₁)
+    (t : CompactSimplexIndex K 3) (w : CompactVertexIndex K K')
+    (hwt : Incident w.1 t.1) {J : Set E3} (hJ : IsPLSphere 1 J)
+    (hJV : J ⊆ compactVertexBallImage src f₁ w)
+    (hJN : J ⊆ frontier (⋃ v, compactVertexBallImage src f₁ v))
+    (hJP : Disjoint J (fblBd t))
+    (hJγ : ∀ e : CompactEdgeIndex K K', Incident e.1 t.1 →
+      Disjoint J (compactSplitDiskImage srcBd f₁ e)) :
+    ∃ (D : Set E3) (q : (Fin 3 → ℝ) → E3),
+      IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D ∧ q '' stdSimplexBoundary 2 = J ∧
+        D ⊆ compactVertexBallImage srcBd f₁ w ∧
+        ∀ e : CompactEdgeIndex K K', Incident e.1 t.1 →
+          Disjoint D (compactSplitDiskImage src f₁ e) := by
+  let T := compactFaceTorus (compactVertexBallImage src f₁) t
+  have hVT : compactVertexBallImage src f₁ w ⊆ T :=
+    fun x hx => mem_iUnion₂.mpr ⟨⟨(t, w), hwt⟩, rfl, hx⟩
+  have hTN : T ⊆ ⋃ v, compactVertexBallImage src f₁ v := by
+    intro x hx
+    obtain ⟨a, -, hxa⟩ := mem_iUnion₂.mp hx
+    exact mem_iUnion.mpr ⟨a.1.2, hxa⟩
+  have hJΘ : J ⊆ frontier T := fun x hx =>
+    ⟨subset_closure (hVT (hJV hx)), fun hi => (hJN hx).2 (interior_mono hTN hi)⟩
+  obtain ⟨-, hf₁, -, -, -, -, -, -, hnest, -⟩ := id hgraph
+  obtain ⟨-, -, -, -, hT, -⟩ := hnest t
+  obtain ⟨n, F, -, hF, hdis, -, htrace, hcarry, -⟩ :=
+    exists_positive_finite_compact_trace_circles hcut hgraph hinv t
+  have hFT : ∀ i, F i ⊆ frontier T := fun i x hx =>
+    (htrace.symm.subset (mem_iUnion.mpr ⟨i, hx⟩)).2
+  have hJF : ∀ i, Disjoint J (F i) := fun i => hJP.mono_right fun x hx =>
+    (htrace.symm.subset (mem_iUnion.mpr ⟨i, hx⟩)).1
+  have hnull := (hcut.isPLCellOn_vertexBallImage hf₁ w).isPLBall_three.nullhomotopic_inclusion
+    hJV hVT
+  obtain ⟨D, q, hq, hDT, hqJ⟩ := exists_disk_of_nullhomotopic_circle_disjoint_carrier
+    hT hF hFT hdis hcarry hJ hJΘ hJF hnull
+  obtain ⟨hDS, hDE⟩ := hcut.disk_subset_vertexBall_of_boundary_subset hgraph t w hwt hq hDT
+    (by rwa [← hqJ]) (by simpa only [← hqJ] using hJγ)
+  exact ⟨D, q, hq, hqJ.symm, hDS, hDE⟩
+
+end DifferentialGeometry.Topology.PiecewiseLinear

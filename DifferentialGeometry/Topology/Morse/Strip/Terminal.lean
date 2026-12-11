@@ -1,10 +1,16 @@
-import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.StripConnected
+public import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
+public import DifferentialGeometry.Analysis.ODE.Comparison
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
-open Set Filter DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm
+open scoped _root_.Manifold ContDiff _root_.Topology
+open Set Filter DifferentialGeometry
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm
   morseNorm_piNorm_le negPart posPart morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split)
 
 noncomputable section
@@ -15,44 +21,43 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] {f : M → ℝ} {a b : ℝ}
   {crit : Finset M}
 
-namespace ModelField
+namespace Morse.Strip
 
 variable {k : ℕ} (hk : k ≤ n)
 
 theorem normSq_posPart_mul_le {r₀ θ₀ : ℝ} (hr₀ : 0 < r₀) {γ : ℝ → Fin n → ℝ}
-    {T : ℝ} (hT : 0 ≤ T) (hγ : ∀ t ∈ Icc 0 T, HasDerivAt γ (modelField k r₀ (γ t)) t)
-    (hθ : ∀ t ∈ Icc 0 T, θ₀ ≤ theta r₀ (γ t)) :
+    {T : ℝ} (hT : 0 ≤ T) (hγ : ∀ t ∈ Icc 0 T, HasDerivAt γ (Foundations.modelField k r₀ (γ t)) t)
+    (hθ : ∀ t ∈ Icc 0 T, θ₀ ≤ Foundations.theta r₀ (γ t)) :
     ‖posPart hk (γ T)‖ ^ 2 * (1 + 2 * θ₀ * T) ≤ ‖posPart hk (γ 0)‖ ^ 2 := by
-  have hanti := normSq_posPart_antitoneOn hk hr₀ hγ
-  have hc0 : 0 ≤ ‖posPart hk (γ T)‖ ^ 2 := sq_nonneg _
-  have hd : ∀ t ∈ Icc 0 T, HasDerivAt
-      (fun s => ‖posPart hk (γ s)‖ ^ 2 + 2 * θ₀ * ‖posPart hk (γ T)‖ ^ 2 * s)
-      (-(2 * theta r₀ (γ t) * ‖posPart hk (γ t)‖ ^ 2) + 2 * θ₀ * ‖posPart hk (γ T)‖ ^ 2) t := by
-    intro t ht
-    have := (hasDerivAt_normSq_posPart_curve hk hγ ht).add
-      ((hasDerivAt_id' (x := t)).const_mul (2 * θ₀ * ‖posPart hk (γ T)‖ ^ 2))
-    rw [mul_one] at this
-    exact this
-  have hm : AntitoneOn
-      (fun s => ‖posPart hk (γ s)‖ ^ 2 + 2 * θ₀ * ‖posPart hk (γ T)‖ ^ 2 * s) (Icc 0 T) := by
-    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc 0 T)
-      (f' := fun t => -(2 * theta r₀ (γ t) * ‖posPart hk (γ t)‖ ^ 2) +
-        2 * θ₀ * ‖posPart hk (γ T)‖ ^ 2)
-      (HasDerivAt.continuousOn hd) (fun t ht => ?_) (fun t ht => ?_)
-    · rw [interior_Icc] at ht
-      exact (hd t (Ioo_subset_Icc_self ht)).hasDerivWithinAt
-    · rw [interior_Icc] at ht
-      have ht' := Ioo_subset_Icc_self ht
-      have h1 := hθ t ht'
-      have h2 : ‖posPart hk (γ T)‖ ^ 2 ≤ ‖posPart hk (γ t)‖ ^ 2 :=
-        hanti ht' (right_mem_Icc.2 hT) ht'.2
-      have h4 : 0 ≤ theta r₀ (γ t) := (theta_pos hr₀ _).le
-      nlinarith [mul_le_mul h1 h2 hc0 h4]
-  have := hm (left_mem_Icc.2 hT) (right_mem_Icc.2 hT) hT
-  simp only [mul_zero, add_zero] at this
-  linarith
+  by_cases hθ₀ : 0 ≤ θ₀
+  · refine DifferentialGeometry.Analysis.ODE.mul_one_add_le_of_hasDerivAt_le
+      (B := fun t => ‖posPart hk (γ t)‖ ^ 2)
+      (B' := fun t => -(2 * Foundations.theta r₀ (γ t) * ‖posPart hk (γ t)‖ ^ 2))
+      (c := 2 * θ₀) (T := T) ?_ hT ?_ ?_ ?_ ?_
+    · linarith
+    · exact HasDerivAt.continuousOn fun t ht =>
+        Foundations.hasDerivAt_normSq_posPart_curve hk hγ ht
+    · intro t ht
+      exact Foundations.hasDerivAt_normSq_posPart_curve hk hγ (Ioo_subset_Icc_self ht)
+    · intro t ht
+      have hθt := hθ t (Ioo_subset_Icc_self ht)
+      have hB : 0 ≤ ‖posPart hk (γ t)‖ ^ 2 := sq_nonneg _
+      nlinarith [mul_le_mul_of_nonneg_right hθt hB]
+    · intro t ht
+      exact sq_nonneg _
+  · have hanti := Foundations.normSq_posPart_antitoneOn hk hr₀ hγ
+    have hBT : ‖posPart hk (γ T)‖ ^ 2 ≤ ‖posPart hk (γ 0)‖ ^ 2 :=
+      hanti (left_mem_Icc.2 hT) (right_mem_Icc.2 hT) hT
+    have hfac_le : 1 + 2 * θ₀ * T ≤ 1 := by nlinarith
+    by_cases hfac : 0 ≤ 1 + 2 * θ₀ * T
+    · have hB0 : 0 ≤ ‖posPart hk (γ 0)‖ ^ 2 := sq_nonneg _
+      have := mul_le_mul_of_nonneg_right hBT hfac
+      nlinarith
+    · have hnonpos : ‖posPart hk (γ T)‖ ^ 2 * (1 + 2 * θ₀ * T) ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) (le_of_not_ge hfac)
+      linarith [sq_nonneg (‖posPart hk (γ 0)‖ : ℝ)]
 
-end ModelField
+end Morse.Strip
 
 namespace GradientLikeStrip
 
@@ -142,7 +147,7 @@ theorem mem_captured_of_mem_stable {r : M} {hr : r ∈ crit} {x : M}
 
 theorem crit_mem_captured (r : M) (hr : r ∈ crit) : r ∈ D.captured r hr :=
   mem_captured_of_mem_stable ⟨0, ⟨by rw [morseNorm_zero]; exact D.rm_pos r hr,
-    (ModelField.negPartL (D.chart r hr).hk).map_zero⟩, (D.chart r hr).hχ0⟩
+    (Morse.Strip.Foundations.negPartL (D.chart r hr).hk).map_zero⟩, (D.chart r hr).hχ0⟩
 
 theorem mem_captured_iff_eventually {r : M} {hr : r ∈ crit} {x : M} :
     x ∈ D.captured r hr ↔ ∃ T, ∀ t, T ≤ t → D.flow t x ∈ (D.chart r hr).χ ''
@@ -167,14 +172,16 @@ theorem modelBall_forward_invariant_of_index_zero {p : M} {hp : p ∈ crit}
     ext i
     have := i.isLt
     omega
-  exact image_mono (fun z hz => hz.1) (flow_mem_of_negPart_eq_zero hp hy hu ht)
+  exact image_mono (fun z hz => by exact hz.1) (flow_mem_of_negPart_eq_zero hp hy hu ht)
 
 theorem flow_mem_modelBall_of_index_zero {p : M} {hp : p ∈ crit}
     (hk : (D.chart p hp).k = 0) {x : M}
     (hx : x ∈ (D.chart p hp).χ '' {y | morseNorm n y < D.rm p hp}) {t : ℝ} (ht : 0 ≤ t) :
     D.flow t x ∈ (D.chart p hp).χ '' {y | morseNorm n y < D.rm p hp} := by
   obtain ⟨y, hy, rfl⟩ := hx
-  exact image_mono (fun z (hz : morseNorm n z ≤ morseNorm n y) => lt_of_le_of_lt hz hy)
+  exact image_mono (fun z hz => by
+      exact lt_of_le_of_lt (show morseNorm n z ≤ morseNorm n y from hz)
+        (show morseNorm n y < D.rm p hp from hy))
     (modelBall_forward_invariant_of_index_zero hk hy ht)
 
 theorem flow_mem_basin_of_mem {p : M} {hp : p ∈ crit} (hk : (D.chart p hp).k = 0) {x : M}
@@ -200,7 +207,7 @@ theorem captured_index_zero_eq_basin {p : M} {hp : p ∈ crit} (hk : (D.chart p 
   constructor
   · rintro ⟨T, hT⟩
     have hT' : D.flow T x ∈ (D.chart p hp).χ '' {y | morseNorm n y < D.rm p hp} :=
-      image_mono (fun z hz => hz.1) hT
+      image_mono (fun z hz => by exact hz.1) hT
     rcases le_or_gt 0 T with h | h
     · exact ⟨T, h, hT'⟩
     · refine ⟨0, le_rfl, ?_⟩
@@ -234,22 +241,6 @@ theorem disjoint_basin_basin {p q : M} {hp : p ∈ crit} {hq : q ∈ crit}
   exact Set.disjoint_left.1 (D.disjoint p hp q hq hpq) (D.modelBall_subset_image_ball p hp hmemp)
     (D.modelBall_subset_image_ball q hq hmemq)
 
-theorem eventually_f_flow_lt (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M}
-    (hx : dfV I f D.V x = -1) : ∀ᶠ t in 𝓝[>] (0 : ℝ), f (D.flow t x) < f x := by
-  have hd : HasDerivAt (fun s => f (D.flow s x)) (-1) 0 := by
-    have := hasDerivAt_f_flow (D := D) hf x 0
-    rwa [flow_zero, hx] at this
-  rw [hasDerivAt_iff_tendsto_slope] at hd
-  have h1 : ∀ᶠ t in 𝓝[≠] (0 : ℝ), slope (fun s => f (D.flow s x)) 0 t < 0 :=
-    (tendsto_order.1 hd).2 0 (by norm_num)
-  have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), slope (fun s => f (D.flow s x)) 0 t < 0 :=
-    h1.filter_mono (nhdsWithin_mono _ fun t (ht : 0 < t) => ht.ne')
-  filter_upwards [h2, self_mem_nhdsWithin] with t ht ht0
-  have ht0' : (0 : ℝ) < t := ht0
-  rw [slope_def_field, sub_zero, flow_zero] at ht
-  have := (div_lt_iff₀ ht0').1 ht
-  linarith
-
 theorem mem_bottom_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hab : a ≤ b) {x : M} (hx : f x ≤ a) :
     x ∈ D.bottom := by
   rcases hx.lt_or_eq with h | h
@@ -257,7 +248,7 @@ theorem mem_bottom_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hab : a ≤ b)
   have hunit : dfV I f D.V x = -1 :=
     D.unit x ⟨h.ge, h.le.trans hab⟩ fun p hp hmem =>
       (D.inStrip p hp (D.smallBall_subset_image_ball p hp hmem)).1.ne' h
-  obtain ⟨t, ht, ht0⟩ := ((eventually_f_flow_lt hf hunit).and self_mem_nhdsWithin).exists
+  obtain ⟨t, ht, ht0⟩ := ((eventually_f_flow_lt_of_dfV_eq_neg_one hf hunit).and self_mem_nhdsWithin).exists
   exact ⟨t, le_of_lt ht0, ht.trans_eq h⟩
 
 theorem exists_exit_mem_leftTube (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {q : M} (hq : q ∈ crit)
@@ -289,7 +280,7 @@ theorem exists_exit_mem_leftTube (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {q : M}
   have hyR : morseNorm n y ≤ d.R := hyrm.le.trans (D.hrm q hq).2
   have hγ0 : d.χ.symm (D.flow 0 (d.χ y)) = y := by
     rw [flow_zero, d.χ.left_inv (d.hsrc y hyR)]
-  have hprod := ModelField.normSq_negPart_mul_posPart_const d.hk hγ t (right_mem_Icc.2 ht0)
+  have hprod := Morse.Strip.Foundations.normSq_negPart_mul_posPart_const d.hk hγ t (right_mem_Icc.2 ht0)
   rw [hγ0] at hprod
   have heO : D.flow t (d.χ y) ∈ d.χ '' {z | morseNorm n z < D.rm q hq} :=
     hODE t (right_mem_Icc.2 ht0)
@@ -313,7 +304,7 @@ theorem exists_exit_mem_leftTube_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {
       D.flow t ((D.chart q hq).χ y) ∈ (D.chart q hq).χ '' (D.chart q hq).leftTube ε ρ := by
   refine exists_exit_mem_leftTube hf hq hε hball hu hlevel ?_
   have h2 := prod_le_morseNorm_pow_four (D.chart q hq) y
-  have h3 : morseNorm n y ^ 4 ≤ ρ ^ 4 := pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) hρ 4
+  have h3 : morseNorm n y ^ 4 ≤ ρ ^ 4 := pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y) hρ 4
   linarith
 
 theorem trichotomy (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε : ℝ} (hε : 0 < ε)
@@ -343,7 +334,7 @@ theorem trichotomy (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε : ℝ} (hε : 0 <
       set d := D.chart r hr with hd
       have hy' : morseNorm n y < Real.sqrt (2 * ε) := hy
       have hysq : morseNorm n y ^ 2 < 2 * ε :=
-        (Real.lt_sqrt (ModelField.morseNorm_nonneg y)).1 hy'
+        (Real.lt_sqrt (Morse.Strip.Foundations.morseNorm_nonneg y)).1 hy'
       have hsq := morseNorm_sq_eq_negPart_add_posPart d.hk y
       have hrm0 := D.rm_pos r hr
       have hrm8 := (hεr r hr).2
@@ -402,7 +393,7 @@ theorem trichotomy (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {ε : ℝ} (hε : 0 <
         D.unit x hx fun p hp hmem =>
           (D.inStrip p hp (D.smallBall_subset_image_ball p hp hmem)).2.ne heq'
       obtain ⟨t, ht, ht0⟩ :=
-        ((eventually_f_flow_lt hf hunit).and (Ioo_mem_nhdsGT (sub_pos.2 hlt))).exists
+        ((eventually_f_flow_lt_of_dfV_eq_neg_one hf hunit).and (Ioo_mem_nhdsGT (sub_pos.2 hlt))).exists
       have hx' : f (D.flow t x) ∈ Ioo a b :=
         ⟨by linarith [sub_le_f_flow (D := D) hf x ht0.1.le, ht0.2], ht.trans_eq heq'⟩
       rcases key _ _ hx' rfl with hb | ⟨r, hr, hc⟩
@@ -496,11 +487,11 @@ theorem exists_uniform_exit (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (r : M) (hr 
   have hy1 : morseNorm n y < δ := hy.trans_le (min_le_left _ _)
   have hy2 : morseNorm n y < Real.sqrt (2 * ε) := hy.trans_le (min_le_right _ _)
   have hysq : morseNorm n y ^ 2 < 2 * ε :=
-    (Real.lt_sqrt (ModelField.morseNorm_nonneg y)).1 hy2
+    (Real.lt_sqrt (Morse.Strip.Foundations.morseNorm_nonneg y)).1 hy2
   refine hδU y hysq ?_ hu
   have hsq := morseNorm_sq_eq_negPart_add_posPart (D.chart r hr).hk y
   have h1 : ‖negPart (D.chart r hr).hk y‖ ≤ morseNorm n y :=
-    (pow_le_pow_iff_left₀ (norm_nonneg _) (ModelField.morseNorm_nonneg y) two_ne_zero).1
+    (pow_le_pow_iff_left₀ (norm_nonneg _) (Morse.Strip.Foundations.morseNorm_nonneg y) two_ne_zero).1
       (by nlinarith [sq_nonneg ‖posPart (D.chart r hr).hk y‖])
   exact h1.trans_lt hy1
 
@@ -536,10 +527,10 @@ theorem captured_eventually_small {r : M} {hr : r ∈ crit} {x : M} (hx : x ∈ 
   refine ⟨z, ⟨?_, hz2⟩, hzx⟩
   have hγ := hasDerivAt_symm_flow_Icc hr (hODE (t - T₀))
   have hθ : ∀ s ∈ Icc 0 (t - T₀),
-      θ₀ ≤ ModelField.theta d.r₀ (d.χ.symm (D.flow s (D.flow T₀ x))) := fun s hs' => by
+      θ₀ ≤ Morse.Strip.Foundations.theta d.r₀ (d.χ.symm (D.flow s (D.flow T₀ x))) := fun s hs' => by
     have hmem := d.symm_mem (hsub.trans (d.lt_subset_ball (D.rm_lt_R' r hr).le)) (hstay s hs'.1)
-    exact ModelField.theta_ge_of_le hr₀ hmem.1
-  have hdecay := ModelField.normSq_posPart_mul_le d.hk hr₀ hs hγ hθ
+    exact Morse.Strip.Foundations.theta_ge_of_le hr₀ hmem.1
+  have hdecay := Morse.Strip.normSq_posPart_mul_le d.hk hr₀ hs hγ hθ
   have hγ0 : d.χ.symm (D.flow 0 (D.flow T₀ x)) = y₀ := by
     rw [flow_zero, ← hyx, d.χ.left_inv (d.hsrc y₀ hy₀R)]
   have hγt : d.χ.symm (D.flow (t - T₀) (D.flow T₀ x)) = z := by

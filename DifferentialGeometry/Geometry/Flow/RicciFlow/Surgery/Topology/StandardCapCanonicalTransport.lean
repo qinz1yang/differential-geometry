@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolutionRealization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolutionRealization
+
+public section
 
 set_option autoImplicit false
 
@@ -9,23 +12,23 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
-  {S : SolutionOn (I := I3) (M := M) D} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
+  {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps C1 C2 : ℝ} {x : M} {t : ℝ}
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem StrongNeck.sub_inv_scalar_mem_carrier (nk : StrongNeck S eps x t) :
+theorem StrongNeck.sub_inv_scalar_mem_carrier (nk : StrongNeck S D eps x t) :
     t - (S.scalar t x)⁻¹ ∈ D.carrier :=
   nk.time_domain ⟨le_rfl, sub_le_self _ (inv_nonneg.mpr nk.Q_pos.le)⟩
 
 theorem CanonicalWitness.exists_backward_window_or_isCompact_connectedComponent
-    (K : CanonicalWitness S eps C1 C2 x t) :
+    (K : CanonicalWitness S D eps C1 C2 x t) :
     (∃ y, 0 < S.scalar t y ∧ t - (S.scalar t y)⁻¹ ∈ D.carrier) ∨
       IsCompact (connectedComponent x) := by
   cases K.alternative with
@@ -39,45 +42,44 @@ theorem CanonicalWitness.exists_backward_window_or_isCompact_connectedComponent
     rw [← whole]
     cases data with
     | sphere F hs ht =>
-      have hc : IsCompact (F.toPartialEquiv '' F.source) := by
-        rw [hs]
-        exact isCompact_univ.image_of_continuousOn (hs ▸ F.contMDiffOn_toFun.continuousOn)
-      rwa [F.toPartialEquiv.image_source_eq_target, ht] at hc
+      have hsource : IsCompact F.source := hs.symm ▸ isCompact_univ
+      have hc : IsCompact (F.toPartialEquiv '' F.source) :=
+        hsource.image_of_continuousOn F.toOpenPartialHomeomorph.continuousOn
+      exact ht ▸ F.toPartialEquiv.image_source_eq_target ▸ hc
     | projective Z _ F hs ht =>
-      have hc : IsCompact (F.toPartialEquiv '' F.source) := by
-        rw [hs]
-        exact isCompact_univ.image_of_continuousOn (hs ▸ F.contMDiffOn_toFun.continuousOn)
-      rwa [F.toPartialEquiv.image_source_eq_target, ht] at hc
+      have hsource : IsCompact F.source := hs.symm ▸ isCompact_univ
+      have hc : IsCompact (F.toPartialEquiv '' F.source) :=
+        hsource.image_of_continuousOn F.toOpenPartialHomeomorph.continuousOn
+      exact ht ▸ F.toPartialEquiv.image_source_eq_target ▸ hc
   | round whole data =>
     right
     rw [← whole]
     let _ := data.topology
     let _ := data.charted
     let _ := data.compact
-    have hc : IsCompact (data.map.toPartialEquiv '' data.map.source) := by
-      rw [data.source_eq]
-      exact isCompact_univ.image_of_continuousOn
-        (data.source_eq ▸ data.map.contMDiffOn_toFun.continuousOn)
-    rwa [data.map.toPartialEquiv.image_source_eq_target, data.target_eq] at hc
+    have hsource : IsCompact data.map.source := data.source_eq.symm ▸ isCompact_univ
+    have hc : IsCompact (data.map.toPartialEquiv '' data.map.source) :=
+      hsource.image_of_continuousOn data.map.toOpenPartialHomeomorph.continuousOn
+    exact data.target_eq ▸ data.map.toPartialEquiv.image_source_eq_target ▸ hc
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 theorem PartialStandardSolution.isEmpty_canonicalWitness_of_time_mul_scalar_lt
     (S : PartialStandardSolution) {eps C1 C2 t : ℝ} (x : EuclideanSpace ℝ (Fin 3))
     (h : ∀ y, t * S.toSolutionOn.scalar t y < 1) :
-    IsEmpty (CanonicalWitness S.toSolutionOn eps C1 C2 x t) := by
+    IsEmpty (CanonicalWitness S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) eps C1 C2 x t) := by
   refine ⟨fun K => ?_⟩
   rcases K.exists_backward_window_or_isCompact_connectedComponent with ⟨y, hy, hmem⟩ | hc
   · have h0 := ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos _).mp hmem).1
-    have hinv : (S.toSolutionOn.scalar t y)⁻¹ ≤ t := by linarith
+    have hinv : (S.toSolutionOn.scalar t y)⁻¹ ≤ t := by linarith only [h0]
     have hmul := mul_le_mul_of_nonneg_right hinv hy.le
     rw [inv_mul_cancel₀ hy.ne'] at hmul
-    linarith [h y]
+    linarith only [h y, hmul]
   · have hsub : (univ : Set (EuclideanSpace ℝ (Fin 3))) ⊆ connectedComponent x :=
       isPreconnected_univ.subset_connectedComponent (mem_univ x)
     exact noncompact_univ (EuclideanSpace ℝ (Fin 3))
@@ -85,16 +87,16 @@ theorem PartialStandardSolution.isEmpty_canonicalWitness_of_time_mul_scalar_lt
 
 theorem PartialStandardSolution.isEmpty_canonicalWitness_at_zero
     (S : PartialStandardSolution) {eps C1 C2 : ℝ} (x : EuclideanSpace ℝ (Fin 3)) :
-    IsEmpty (CanonicalWitness S.toSolutionOn eps C1 C2 x 0) :=
+    IsEmpty (CanonicalWitness S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) eps C1 C2 x 0) :=
   S.isEmpty_canonicalWitness_of_time_mul_scalar_lt x (fun y => by simp)
 
 theorem PartialStandardSolution.exists_pos_time_isEmpty_canonicalWitness
     (S : PartialStandardSolution) :
     ∃ θ : ℝ, 0 < θ ∧ ∀ t ∈ Icc 0 θ, ∀ (x : EuclideanSpace ℝ (Fin 3)) (eps C1 C2 : ℝ),
-      IsEmpty (CanonicalWitness S.toSolutionOn eps C1 C2 x t) := by
+      IsEmpty (CanonicalWitness S.toSolutionOn (lifetimeInterval S.lifetime S.lifetime_pos) eps C1 C2 x t) := by
   obtain ⟨b, hb, hbT⟩ := exists_finite_lifetime_window S.lifetime S.lifetime_pos
   obtain ⟨K, hK, hcurv⟩ := S.curvature_bound b hb.le hbT
-  refine ⟨min b (1 / (9 * K + 1)), lt_min hb (by positivity), ?_⟩
+  refine ⟨min b (1 / (9 * K + 1)), lt_min hb (div_pos one_pos (by linarith)), ?_⟩
   intro t ht x eps C1 C2
   apply S.isEmpty_canonicalWitness_of_time_mul_scalar_lt x
   intro y
@@ -112,12 +114,12 @@ theorem PartialStandardSolution.exists_pos_time_isEmpty_canonicalWitness
     change metricScalarAt (S.metric t) y ≤ 9 * K
     have hle : (3 : ℝ) ^ 2 *
         Real.sqrt (normSq0S (S.metric t) y 4 (metricRm04At (S.metric t) y)) ≤ 9 * K := by
-      nlinarith
+      nlinarith only [hrm, hK]
     exact (le_abs_self _).trans (habs.trans hle)
   have htθ : t * (9 * K + 1) ≤ 1 := by
     have h1 := ht.2.trans (min_le_right _ _)
-    rwa [le_div_iff₀ (by positivity)] at h1
+    rwa [le_div_iff₀ (show (0 : ℝ) < 9 * K + 1 by linarith)] at h1
   have htR := mul_le_mul_of_nonneg_left hR hpos.le
-  nlinarith
+  nlinarith only [htR, htθ, hpos]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

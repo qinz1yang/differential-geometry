@@ -1,19 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+public section
 
 noncomputable section
 
 open Set Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private slabMetric_restrict_eq_localPull from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (slabMetric_restrict_eq_localPull)
 
 theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -24,11 +27,11 @@ theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint
     ∃ (J : (H.stage j.castSucc).IncomingSlab (H.time j.castSucc) τ)
       (L : J.TerminalLimitMetric)
       (Ψ : H.backwardSurvivorIncomingFootprint first last hle G K → J.terminalRegularOpen)
-      (hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ),
-      (∀ t, J.flow.base.metric t = (H.event j).incoming.flow.base.metric t) ∧
-      J.flow.base.metric (H.time j.castSucc) = H.initialMetric j.castSucc ∧
+      (hΨ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ψ),
+      (∀ t, J.flow.metric t = (H.event j).incoming.flow.metric t) ∧
+      J.flow.metric (H.time j.castSucc) = H.initialMetric j.castSucc ∧
       J.terminalRegularRegion = univ ∧
-      L.metric = ((H.event j).incoming.flow.base.metric τ).restrictOpen J.terminalRegularOpen ∧
+      L.metric = ((H.event j).incoming.flow.metric τ).restrictOpen J.terminalRegularOpen ∧
       Function.Injective Ψ ∧
       (∀ z, (Ψ z).val = H.backwardSurvivorIncomingFootprintStageMap
         first last hle G K j.castSucc hf (j.castSucc_lt_succ.le.trans hl) z) ∧
@@ -43,7 +46,7 @@ theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint
   have hregular : J.terminalRegularRegion = univ := S.terminalRegularRegion_eq_univ P
   let f := H.backwardSurvivorIncomingFootprintStageMap
     first last hle G K j.castSucc hf (j.castSucc_lt_succ.le.trans hl)
-  have hfLocal : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f :=
+  have hfLocal : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f :=
     H.backwardSurvivorIncomingFootprintStageMap_isLocalDiffeomorph
       first last hle G K j.castSucc hf (j.castSucc_lt_succ.le.trans hl)
   have hfmem (z : H.backwardSurvivorIncomingFootprint first last hle G K) :
@@ -53,7 +56,7 @@ theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint
     trivial
   let Ψ : H.backwardSurvivorIncomingFootprint first last hle G K → J.terminalRegularOpen :=
     fun z => ⟨f z, hfmem z⟩
-  have hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ :=
+  have hΨ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ψ :=
     fun z => DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hfmem (hfLocal z)
   refine ⟨J, L, Ψ, hΨ, fun _ => rfl, H.event_initial j, hregular, rfl, ?_,
     fun _ => rfl, ?_⟩
@@ -63,22 +66,21 @@ theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint
         (j.castSucc_lt_succ.le.trans hl) (congrArg Subtype.val hzw)
     exact Subtype.ext (Subtype.ext hz)
   · have hpull : localPullMetric L.metric Ψ hΨ =
-        localPullMetric ((H.event j).incoming.flow.base.metric τ) f hfLocal := by
+        localPullMetric ((H.event j).incoming.flow.metric τ) f hfLocal := by
       apply SmoothRiemannianMetric.ext_inner
       intro z v w
       rw [localPullMetric_inner, localPullMetric_inner]
-      change ((H.event j).incoming.flow.base.metric τ).inner (f z)
-        (mfderiv ThreeModel ThreeModel Ψ z v) (mfderiv ThreeModel ThreeModel Ψ z w) = _
-      have hd : mfderiv ThreeModel ThreeModel Ψ z = mfderiv ThreeModel ThreeModel f z :=
+      change ((H.event j).incoming.flow.metric τ).inner (f z)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Ψ z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Ψ z w) = _
+      have hd : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Ψ z = mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z :=
         (DifferentialGeometry.mfderiv_subtypeVal_comp Ψ z).symm
       rw [hd]
       rfl
     exact hpull.trans (slabMetric_restrict_eq_localPull H first last hle G K j hf hl hτ.2).symm
 
-open private incomingMetric_restrict_eq_localPull from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingAction
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (incomingMetric_restrict_eq_localPull)
 
-theorem exists_backwardSurvivorIncomingFootprint_final_interior_endpoint
+theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint_at_last_stage
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s)
     (K : Set G.terminalRegularOpen)
@@ -86,10 +88,10 @@ theorem exists_backwardSurvivorIncomingFootprint_final_interior_endpoint
     ∃ (J : (H.stage last).IncomingSlab (H.time last) τ)
       (L : J.TerminalLimitMetric)
       (Ψ : H.backwardSurvivorIncomingFootprint first last hle G K → J.terminalRegularOpen)
-      (hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ),
-      (∀ t, J.flow.base.metric t = G.flow.base.metric t) ∧
+      (hΨ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ψ),
+      (∀ t, J.flow.metric t = G.flow.metric t) ∧
       J.terminalRegularRegion = univ ∧
-      L.metric = (G.flow.base.metric τ).restrictOpen J.terminalRegularOpen ∧
+      L.metric = (G.flow.metric τ).restrictOpen J.terminalRegularOpen ∧
       Function.Injective Ψ ∧
       (∀ z, (Ψ z).val = (H.backwardSurvivorIncomingFootprintMap first last hle G K z).val) ∧
       ∀ L₀ : G.TerminalLimitMetric, localPullMetric L.metric Ψ hΨ =
@@ -101,7 +103,7 @@ theorem exists_backwardSurvivorIncomingFootprint_final_interior_endpoint
   let L := S.endpointTerminalLimitMetric P
   have hregular : J.terminalRegularRegion = univ := S.terminalRegularRegion_eq_univ P
   let f := H.backwardSurvivorIncomingFootprintStageMap first last hle G K last hle le_rfl
-  have hfLocal : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f :=
+  have hfLocal : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f :=
     H.backwardSurvivorIncomingFootprintStageMap_isLocalDiffeomorph first last hle G K last hle le_rfl
   have hfmem (z : H.backwardSurvivorIncomingFootprint first last hle G K) :
       f z ∈ J.terminalRegularOpen := by
@@ -110,7 +112,7 @@ theorem exists_backwardSurvivorIncomingFootprint_final_interior_endpoint
     trivial
   let Ψ : H.backwardSurvivorIncomingFootprint first last hle G K → J.terminalRegularOpen :=
     fun z => ⟨f z, hfmem z⟩
-  have hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ :=
+  have hΨ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ψ :=
     fun z => DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hfmem (hfLocal z)
   have hmap (z : H.backwardSurvivorIncomingFootprint first last hle G K) :
       (Ψ z).val = (H.backwardSurvivorIncomingFootprintMap first last hle G K z).val :=
@@ -122,18 +124,17 @@ theorem exists_backwardSurvivorIncomingFootprint_final_interior_endpoint
     exact (hmap z).symm.trans ((congrArg Subtype.val hzw).trans (hmap w))
   · intro L₀
     have hpull : localPullMetric L.metric Ψ hΨ =
-        localPullMetric (G.flow.base.metric τ) f hfLocal := by
+        localPullMetric (G.flow.metric τ) f hfLocal := by
       apply SmoothRiemannianMetric.ext_inner
       intro z v w
       rw [localPullMetric_inner, localPullMetric_inner]
-      change (G.flow.base.metric τ).inner (f z)
-        (mfderiv ThreeModel ThreeModel Ψ z v) (mfderiv ThreeModel ThreeModel Ψ z w) = _
-      have hd : mfderiv ThreeModel ThreeModel Ψ z = mfderiv ThreeModel ThreeModel f z :=
+      change (G.flow.metric τ).inner (f z)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Ψ z v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Ψ z w) = _
+      have hd : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Ψ z = mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z :=
         (DifferentialGeometry.mfderiv_subtypeVal_comp Ψ z).symm
       rw [hd]
       rfl
     exact hpull.trans (incomingMetric_restrict_eq_localPull H first last hle G L₀ K hτ.2).symm
-
 
 theorem exists_incoming_prefix (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
     (s : Icc (0 : ℝ) H.horizon) (hfirst : H.time first < s.val) :
@@ -142,9 +143,9 @@ theorem exists_incoming_prefix (H : ObservedHistory.{u}) (first : Fin (H.eventCo
       (G : (H.stage last).IncomingSlab (H.time last) s.val),
       Nonempty G.TerminalLimitMetric ∧
       s.val ≤ H.stageEndTime last ∧
-      (∀ t : ℝ, G.flow.base.metric t = H.stageMetric last t) ∧
+      (∀ t : ℝ, G.flow.metric t = H.stageMetric last t) ∧
       ∀ (x : (H.stage (H.activeStage s)).Carrier)
-        (A : BackwardPointTrace H first (H.activeStage s) (hfl.trans hla) x),
+        (A : Surgery.Topology.BackwardPointTrace H first (H.activeStage s) (hfl.trans hla) x),
         A.point last hfl hla ∈ G.terminalRegularRegion := by
   by_cases hstrict : H.time (H.activeStage s) < s.val
   · let C := H.closedPrefixAt s hstrict
@@ -181,5 +182,4 @@ theorem exists_incoming_prefix (H : ObservedHistory.{u}) (first : Fin (H.eventCo
       have hcross := A.crossing i hfi (show i.succ ≤ H.activeStage ⟨H.time i.succ, hs⟩ by rw [hi])
       exact hcross.mem_terminalRegularRegion (H.event i)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -3,9 +3,14 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
-import Mathlib.CategoryTheory.ComposableArrows.Basic
-import DifferentialGeometry.Topology.VanKampen.CoveredPath
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
+public import Mathlib.CategoryTheory.ComposableArrows.Basic
+public import DifferentialGeometry.Topology.VanKampen.CoveredPath
+public import DifferentialGeometry.Topology.VanKampen.Evaluation.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,40 +20,10 @@ universe u v
 
 namespace DifferentialGeometry.Topology.VanKampen
 
-def interToLeft {X : Type u} [TopologicalSpace X] (U V : Set X) : C(↥(U ∩ V), ↥U) where
-  toFun x := ⟨x.1, x.2.1⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
-
-def interToRight {X : Type u} [TopologicalSpace X] (U V : Set X) : C(↥(U ∩ V), ↥V) where
-  toFun x := ⟨x.1, x.2.2⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
-
-structure LocalFunctorData {X : Type u} [TopologicalSpace X] (U V : Set X)
-    (G : Type v) [Groupoid G] where
-  left : FundamentalGroupoid U ⥤ G
-  right : FundamentalGroupoid V ⥤ G
-  compatibility :
-    FundamentalGroupoid.map (interToLeft U V) ⋙ left =
-      FundamentalGroupoid.map (interToRight U V) ⋙ right
-
 namespace LocalFunctorData
 
 variable {X : Type u} [TopologicalSpace X] {U V : Set X}
   {G : Type v} [Groupoid G] (F : LocalFunctorData U V G)
-
-noncomputable def gluedObj (hcover : U ∪ V = univ) (x : X) : G := by
-  classical
-  by_cases hx : x ∈ U
-  · exact F.left.obj ⟨⟨x, hx⟩⟩
-  · have hxV : x ∈ V := by
-      have : x ∈ U ∪ V := by rw [hcover]; trivial
-      exact this.resolve_left hx
-    exact F.right.obj ⟨⟨x, hxV⟩⟩
-
-theorem gluedObj_eq_left (hcover : U ∪ V = univ) {x : X} (hx : x ∈ U) :
-    F.gluedObj hcover x = F.left.obj ⟨⟨x, hx⟩⟩ := by
-  classical
-  simp [gluedObj, hx]
 
 theorem gluedObj_eq_right (hcover : U ∪ V = univ) {x : X} (hx : x ∈ V) :
     F.gluedObj hcover x = F.right.obj ⟨⟨x, hx⟩⟩ := by
@@ -66,87 +41,72 @@ theorem gluedObj_eq_right (hcover : U ∪ V = univ) {x : X} (hx : x ∈ V) :
       rfl
   · simp [gluedObj, hxU]
 
-def normalizeHom {a a' b b' : G} (ha : a = a') (hb : b = b') (f : a' ⟶ b') : a ⟶ b :=
-  eqToHom ha ≫ f ≫ eqToHom hb.symm
-
 @[simp]
 theorem normalizeHom_id {a a' : G} (ha : a = a') :
-    normalizeHom ha ha (𝟙 a') = 𝟙 a := by
+    LocalFunctorData.normalizeHom ha ha (𝟙 a') = 𝟙 a := by
   subst ha
-  simp [normalizeHom]
+  simp [LocalFunctorData.normalizeHom]
 
 theorem normalizeHom_comp {a a' b b' c c' : G}
     (ha : a = a') (hb : b = b') (hc : c = c')
     (f : a' ⟶ b') (g : b' ⟶ c') :
-    normalizeHom ha hc (f ≫ g) = normalizeHom ha hb f ≫ normalizeHom hb hc g := by
+    LocalFunctorData.normalizeHom ha hc (f ≫ g) = LocalFunctorData.normalizeHom ha hb f ≫ LocalFunctorData.normalizeHom hb hc g := by
   subst ha
   subst hb
   subst hc
-  simp [normalizeHom]
+  simp [LocalFunctorData.normalizeHom]
 
 theorem normalizeHom_heq {a a' b b' : G} (ha : a = a') (hb : b = b')
-    (f : a' ⟶ b') : normalizeHom ha hb f ≍ f :=
+    (f : a' ⟶ b') : LocalFunctorData.normalizeHom ha hb f ≍ f :=
   (CategoryTheory.conj_eqToHom_iff_heq _ _ ha hb).1 rfl
 
 theorem normalizeHom_normalizeHom {a a' a'' b b' b'' : G}
     (ha : a = a') (ha' : a' = a'') (hb : b = b') (hb' : b' = b'')
     (f : a'' ⟶ b'') :
-    normalizeHom ha hb (normalizeHom ha' hb' f) =
-      normalizeHom (ha.trans ha') (hb.trans hb') f := by
+    LocalFunctorData.normalizeHom ha hb (LocalFunctorData.normalizeHom ha' hb' f) =
+      LocalFunctorData.normalizeHom (ha.trans ha') (hb.trans hb') f := by
   subst a'
   subst a''
   subst b'
   subst b''
-  simp [normalizeHom]
+  simp [LocalFunctorData.normalizeHom]
 
 theorem normalizeHom_eq_of_heq {a a' a'' b b' b'' : G}
     (ha' : a = a') (ha'' : a = a'') (hb' : b = b') (hb'' : b = b'')
     (f : a' ⟶ b') (g : a'' ⟶ b'') (hfg : f ≍ g) :
-    normalizeHom ha' hb' f = normalizeHom ha'' hb'' g := by
+    LocalFunctorData.normalizeHom ha' hb' f = LocalFunctorData.normalizeHom ha'' hb'' g := by
   subst a'
   subst a''
   subst b'
   subst b''
   cases hfg
-  simp [normalizeHom]
-
-noncomputable def normalizedChain {n : ℕ} (obj localObj : Fin (n + 1) → G)
-    (hObj : ∀ i, obj i = localObj i)
-    (mapSucc : ∀ i : Fin n, localObj i.castSucc ⟶ localObj i.succ) :
-    ComposableArrows G n :=
-  ComposableArrows.mkOfObjOfMapSucc obj
-    (fun i => normalizeHom (hObj i.castSucc) (hObj i.succ) (mapSucc i))
-
-noncomputable def normalizedChainOf {n : ℕ} (obj : Fin (n + 1) → G)
-    (L : ComposableArrows G n) (hObj : ∀ i, obj i = L.obj i) : ComposableArrows G n :=
-  ComposableArrows.mkOfObjOfMapSucc obj
-    (fun i => normalizeHom (hObj i.castSucc) (hObj i.succ) (L.map' i (i + 1)))
+  simp [LocalFunctorData.normalizeHom]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem normalizedChainOf_hom {n : ℕ} (obj : Fin (n + 1) → G)
     (L : ComposableArrows G n) (hObj : ∀ i, obj i = L.obj i) :
     (normalizedChainOf obj L hObj).hom =
-      normalizeHom (hObj 0) (hObj (Fin.last n)) L.hom := by
+      LocalFunctorData.normalizeHom (hObj 0) (hObj (Fin.last n)) L.hom := by
   let N := normalizedChainOf obj L hObj
   let α : N ⟶ L := ComposableArrows.homMk
     (fun i => eqToHom (hObj i)) (by
       intro i hi
       dsimp only [N, normalizedChainOf]
       rw [ComposableArrows.mkOfObjOfMapSucc_map_succ _ _ i hi]
-      simp [normalizeHom])
+      simp [LocalFunctorData.normalizeHom])
   have hnat := ComposableArrows.naturality' α 0 n (Nat.zero_le n) le_rfl
   change N.hom ≫ eqToHom (hObj (Fin.last n)) = eqToHom (hObj 0) ≫ L.hom at hnat
-  change N.hom = normalizeHom (hObj 0) (hObj (Fin.last n)) L.hom
+  change N.hom = LocalFunctorData.normalizeHom (hObj 0) (hObj (Fin.last n)) L.hom
   apply (cancel_mono (eqToHom (hObj (Fin.last n)))).1
   rw [hnat]
-  simp [normalizeHom]
+  simp [LocalFunctorData.normalizeHom]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem normalizedChain_hom {n : ℕ} (obj localObj : Fin (n + 1) → G)
     (hObj : ∀ i, obj i = localObj i)
     (mapSucc : ∀ i : Fin n, localObj i.castSucc ⟶ localObj i.succ) :
     (normalizedChain obj localObj hObj mapSucc).hom =
-      normalizeHom (hObj 0) (hObj (Fin.last n))
+      LocalFunctorData.normalizeHom (hObj 0) (hObj (Fin.last n))
         (ComposableArrows.mkOfObjOfMapSucc localObj mapSucc).hom := by
   let N := normalizedChain obj localObj hObj mapSucc
   let L := ComposableArrows.mkOfObjOfMapSucc localObj mapSucc
@@ -156,30 +116,15 @@ theorem normalizedChain_hom {n : ℕ} (obj localObj : Fin (n + 1) → G)
       dsimp only [N, L, normalizedChain]
       rw [ComposableArrows.mkOfObjOfMapSucc_map_succ _ _ i hi,
         ComposableArrows.mkOfObjOfMapSucc_map_succ _ _ i hi]
-      simp [normalizeHom])
+      simp [LocalFunctorData.normalizeHom])
   have hnat := ComposableArrows.naturality' α 0 n (Nat.zero_le n) le_rfl
   change N.hom ≫ eqToHom (hObj (Fin.last n)) = eqToHom (hObj 0) ≫ L.hom at hnat
-  change N.hom = normalizeHom (hObj 0) (hObj (Fin.last n)) L.hom
+  change N.hom = LocalFunctorData.normalizeHom (hObj 0) (hObj (Fin.last n)) L.hom
   apply (cancel_mono (eqToHom (hObj (Fin.last n)))).1
   rw [hnat]
-  simp [normalizeHom]
+  simp [LocalFunctorData.normalizeHom]
 
 end LocalFunctorData
-
-def pathIn {X : Type u} [TopologicalSpace X] {x y : X} (A : Set X)
-    (p : _root_.Path x y) (hp : range p ⊆ A) :
-    _root_.Path (⟨x, hp ⟨0, p.source⟩⟩ : A) (⟨y, hp ⟨1, p.target⟩⟩ : A) where
-  toFun t := ⟨p t, hp ⟨t, rfl⟩⟩
-  continuous_toFun := p.continuous.subtype_mk _
-  source' := Subtype.ext p.source
-  target' := Subtype.ext p.target
-
-theorem range_standardSubpath_subset {X : Type u} [TopologicalSpace X] {x y : X}
-    {A : Set X} (p : _root_.Path x y) (hp : range p ⊆ A) {n : ℕ} (i : Fin n) :
-    range (standardSubpath p i) ⊆ A := by
-  rintro z ⟨t, rfl⟩
-  exact hp ⟨Set.Icc.convexComb (standardTime n i.castSucc)
-    (standardTime n i.succ) t, rfl⟩
 
 theorem pathIn_standardSubpath {X : Type u} [TopologicalSpace X] {x y : X}
     {A : Set X} (p : _root_.Path x y) (hp : range p ⊆ A) {n : ℕ} (i : Fin n) :
@@ -206,28 +151,6 @@ theorem pathIn_map_interToRight {X : Type u} [TopologicalSpace X] {x y : X}
   apply _root_.Path.ext
   rfl
 
-noncomputable def standardPathChain {X : Type u} [TopologicalSpace X] {x y : X}
-    (p : _root_.Path x y) (n : ℕ) : ComposableArrows (FundamentalGroupoid X) n where
-  obj i := ⟨p (standardTime n i)⟩
-  map {i j} _ := Path.Homotopic.Quotient.mk
-    (p.subpath (standardTime n i) (standardTime n j))
-  map_id i := by
-    change Path.Homotopic.Quotient.mk
-      (p.subpath (standardTime n i) (standardTime n i)) =
-        Path.Homotopic.Quotient.mk (_root_.Path.refl (p (standardTime n i)))
-    rw [_root_.Path.subpath_self]
-  map_comp f g := by
-    change Path.Homotopic.Quotient.mk
-      (p.subpath (standardTime n _) (standardTime n _)) =
-        Path.Homotopic.Quotient.trans
-          (Path.Homotopic.Quotient.mk
-            (p.subpath (standardTime n _) (standardTime n _)))
-          (Path.Homotopic.Quotient.mk
-            (p.subpath (standardTime n _) (standardTime n _)))
-    rw [← Path.Homotopic.Quotient.mk_trans]
-    exact Path.Homotopic.Quotient.eq.mpr
-      ⟨(_root_.Path.Homotopy.subpathTransSubpath p _ _ _).symm⟩
-
 theorem standardPathChain_hom_heq {X : Type u} [TopologicalSpace X] {x y : X}
     (p : _root_.Path x y) {n : ℕ} (hn : 0 < n) :
     (standardPathChain p n).hom ≍ Path.Homotopic.Quotient.mk p := by
@@ -237,48 +160,6 @@ theorem standardPathChain_hom_heq {X : Type u} [TopologicalSpace X] {x y : X}
   apply _root_.Path.Homotopic.hpath_hext
   intro t
   simp [_root_.Path.subpath, standardTime_last hn]
-
-inductive CoverSide
-  | left
-  | right
-  deriving DecidableEq
-
-def CoverSide.set {X : Type u} (U V : Set X) : CoverSide → Set X
-  | .left => U
-  | .right => V
-
-def blockEndpointFunctor (n k : ℕ) : Fin (n + 1) ⥤ Fin (n * k + 1) where
-  obj i := ⟨i * k, Nat.lt_succ_of_le
-    (Nat.mul_le_mul_right k (Nat.le_of_lt_succ i.isLt))⟩
-  map {i j} hij := homOfLE (by
-    apply Fin.mk_le_mk.mpr
-    exact Nat.mul_le_mul_right k (Fin.mk_le_mk.mp (leOfHom hij)))
-  map_id _ := Subsingleton.elim _ _
-  map_comp _ _ := Subsingleton.elim _ _
-
-def refinedBlockFunctor {n k : ℕ} (i : Fin n) : Fin (k + 1) ⥤ Fin (n * k + 1) where
-  obj r := refinedVertex i r
-  map {r s} hrs := homOfLE (by
-    apply Fin.mk_le_mk.mpr
-    exact Nat.add_le_add_left (Fin.mk_le_mk.mp (leOfHom hrs)) (i * k))
-  map_id _ := Subsingleton.elim _ _
-  map_comp _ _ := Subsingleton.elim _ _
-
-def firstHalfVertexFunctor {n : ℕ} (hn : 0 < n) : Fin (n + 1) ⥤ Fin (2 * n + 1) where
-  obj i := firstHalfVertex hn i
-  map {i j} hij := homOfLE (by
-    apply Fin.mk_le_mk.mpr
-    exact Fin.mk_le_mk.mp (leOfHom hij))
-  map_id _ := Subsingleton.elim _ _
-  map_comp _ _ := Subsingleton.elim _ _
-
-def secondHalfVertexFunctor (n : ℕ) : Fin (n + 1) ⥤ Fin (2 * n + 1) where
-  obj i := secondHalfVertex i
-  map {i j} hij := homOfLE (by
-    apply Fin.mk_le_mk.mpr
-    exact Nat.add_le_add_left (Fin.mk_le_mk.mp (leOfHom hij)) n)
-  map_id _ := Subsingleton.elim _ _
-  map_comp _ _ := Subsingleton.elim _ _
 
 theorem standardTime_blockEndpoint {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
     (i : Fin (n + 1)) :
@@ -329,27 +210,6 @@ theorem blockEndpoint_hom_heq {C : Type u} [Category.{v} C]
   rw [hfg, R.map_comp, R.map_comp]
   simp only [CategoryTheory.eqToHom_map]
 
-theorem firstHalf_hom_heq_map_middle {C : Type u} [Category.{v} C]
-    {n : ℕ} (hn : 0 < n) (R : ComposableArrows C (2 * n)) :
-    (R.whiskerLeft (firstHalfVertexFunctor hn)).hom ≍
-      R.map' 0 n (hjn := by omega) := by
-  let A := firstHalfVertexFunctor hn
-  let m : Fin (2 * n + 1) := ⟨n, by omega⟩
-  let f : A.obj 0 ⟶ A.obj (Fin.last n) := A.map (homOfLE (Fin.zero_le _))
-  let g : (0 : Fin (2 * n + 1)) ⟶ m := homOfLE (Fin.zero_le _)
-  have h0 : A.obj 0 = (0 : Fin (2 * n + 1)) := by
-    apply Fin.ext
-    rfl
-  have h1 : A.obj (Fin.last n) = m := by
-    apply Fin.ext
-    rfl
-  have hfg : f = eqToHom h0 ≫ g ≫ eqToHom h1.symm := Subsingleton.elim _ _
-  change R.map f ≍ R.map g
-  apply (CategoryTheory.conj_eqToHom_iff_heq _ _
-    (congrArg R.obj h0) (congrArg R.obj h1)).mp
-  rw [hfg, R.map_comp, R.map_comp]
-  simp only [CategoryTheory.eqToHom_map]
-
 theorem secondHalf_hom_heq_map_middle {C : Type u} [Category.{v} C]
     {n : ℕ} (hn : 0 < n) (R : ComposableArrows C (2 * n)) :
     (R.whiskerLeft (secondHalfVertexFunctor n)).hom ≍
@@ -374,11 +234,6 @@ theorem secondHalf_hom_heq_map_middle {C : Type u} [Category.{v} C]
   rw [hfg, R.map_comp, R.map_comp]
   simp only [CategoryTheory.eqToHom_map]
 
-structure CoverAssignment {X : Type u} [TopologicalSpace X] {x y : X}
-    (p : _root_.Path x y) (U V : Set X) (n : ℕ) where
-  side : Fin n → CoverSide
-  range_subset : ∀ i, range (standardSubpath p i) ⊆ (side i).set U V
-
 theorem CoverAssignment.isCovered {X : Type u} [TopologicalSpace X] {x y : X}
     {p : _root_.Path x y} {U V : Set X} {n : ℕ} (σ : CoverAssignment p U V n) :
     Path.IsCovered p U V n := by
@@ -387,94 +242,17 @@ theorem CoverAssignment.isCovered {X : Type u} [TopologicalSpace X] {x y : X}
   · exact Or.inl (by simpa [CoverSide.set, h] using σ.range_subset i)
   · exact Or.inr (by simpa [CoverSide.set, h] using σ.range_subset i)
 
-noncomputable def CoverAssignment.ofIsCovered {X : Type u} [TopologicalSpace X] {x y : X}
-    {p : _root_.Path x y} {U V : Set X} {n : ℕ} (h : Path.IsCovered p U V n) :
-    CoverAssignment p U V n := by
-  classical
-  refine ⟨fun i => if range (standardSubpath p i) ⊆ U then .left else .right, ?_⟩
-  intro i
-  by_cases hU : range (standardSubpath p i) ⊆ U
-  · simp only [ite_eq_left hU, CoverSide.set]
-    exact hU
-  · simp only [ite_eq_right hU, CoverSide.set]
-    exact (h i).resolve_left hU
-
-def CoverAssignment.constant {X : Type u} [TopologicalSpace X] {x y : X}
-    {p : _root_.Path x y} {U V : Set X} (n : ℕ) (side : CoverSide)
-    (hp : range p ⊆ side.set U V) : CoverAssignment p U V n where
-  side _ := side
-  range_subset i := range_standardSubpath_subset p hp i
-
-def CoverAssignment.refine {X : Type u} [TopologicalSpace X] {x y : X}
-    {p : _root_.Path x y} {U V : Set X} {n : ℕ} (σ : CoverAssignment p U V n)
-    {k : ℕ} (hn : 0 < n) (hk : 0 < k) : CoverAssignment p U V (n * k) where
-  side j := σ.side ⟨j / k, (Nat.div_lt_iff_lt_mul hk).mpr j.isLt⟩
-  range_subset j := by
-    let i : Fin n := ⟨j / k, (Nat.div_lt_iff_lt_mul hk).mpr j.isLt⟩
-    let r : Fin k := ⟨j % k, Nat.mod_lt j hk⟩
-    have hj : refinedIndex i r = j := by
-      apply Fin.ext
-      simpa [refinedIndex, i, r, Nat.mul_comm] using Nat.div_add_mod j k
-    rw [← hj]
-    have hidx :
-        (⟨(refinedIndex i r : ℕ) / k,
-          (Nat.div_lt_iff_lt_mul hk).mpr (refinedIndex i r).isLt⟩ : Fin n) = i := by
-      apply Fin.ext
-      change (i * k + r) / k = i
-      rw [Nat.mul_comm]
-      simpa [Nat.div_eq_of_lt r.isLt] using Nat.mul_add_div hk i r
-    rw [hidx]
-    exact (range_standardSubpath_refined_subset p hn hk i r).trans (σ.range_subset i)
-
-def CoverAssignment.trans {X : Type u} [TopologicalSpace X] {x y z : X}
-    {p : _root_.Path x y} {q : _root_.Path y z} {U V : Set X} {n : ℕ}
-    (hn : 0 < n) (σ : CoverAssignment p U V n) (τ : CoverAssignment q U V n) :
-    CoverAssignment (p.trans q) U V (2 * n) where
-  side j := if hj : (j : ℕ) < n then σ.side ⟨j, hj⟩ else
-    τ.side ⟨j - n, by omega⟩
-  range_subset j := by
-    split_ifs with hj
-    · let i : Fin n := ⟨j, hj⟩
-      have hji : firstHalfIndex hn i = j := by
-        apply Fin.ext
-        rfl
-      rintro w ⟨s, rfl⟩
-      have hpath : standardSubpath (p.trans q) j s = standardSubpath p i s := by
-        rw [← hji]
-        exact standardSubpath_trans_first_apply p q hn i s
-      rw [hpath]
-      exact σ.range_subset ⟨j, hj⟩ ⟨s, rfl⟩
-    · let i : Fin n := ⟨j - n, by omega⟩
-      rintro w ⟨s, rfl⟩
-      have hji : secondHalfIndex hn i = j := by
-        apply Fin.ext
-        simp [secondHalfIndex, i]
-        omega
-      have hpath : standardSubpath (p.trans q) j s = standardSubpath q i s := by
-        rw [← hji]
-        exact standardSubpath_trans_second_apply p q hn i s
-      rw [hpath]
-      exact τ.range_subset i ⟨s, rfl⟩
-
 namespace LocalFunctorData
 
 variable {X : Type u} [TopologicalSpace X] {U V : Set X}
   {G : Type v} [Groupoid G] (F : LocalFunctorData U V G)
-
-noncomputable def leftPathMap (hcover : U ∪ V = univ) {x y : X}
-    (p : _root_.Path x y) (hp : range p ⊆ U) :
-    F.gluedObj hcover x ⟶ F.gluedObj hcover y :=
-  let px : x ∈ U := hp ⟨0, p.source⟩
-  let py : y ∈ U := hp ⟨1, p.target⟩
-  normalizeHom (F.gluedObj_eq_left hcover px) (F.gluedObj_eq_left hcover py)
-    (F.left.map (Path.Homotopic.Quotient.mk (pathIn U p hp)))
 
 noncomputable def rightPathMap (hcover : U ∪ V = univ) {x y : X}
     (p : _root_.Path x y) (hp : range p ⊆ V) :
     F.gluedObj hcover x ⟶ F.gluedObj hcover y :=
   let px : x ∈ V := hp ⟨0, p.source⟩
   let py : y ∈ V := hp ⟨1, p.target⟩
-  normalizeHom (F.gluedObj_eq_right hcover px) (F.gluedObj_eq_right hcover py)
+  LocalFunctorData.normalizeHom (F.gluedObj_eq_right hcover px) (F.gluedObj_eq_right hcover py)
     (F.right.map (Path.Homotopic.Quotient.mk (pathIn V p hp)))
 
 theorem leftPathMap_refl (hcover : U ∪ V = univ) {x : X}
@@ -486,7 +264,7 @@ theorem leftPathMap_refl (hcover : U ∪ V = univ) {x : X}
     rfl
   unfold leftPathMap
   rw [hq]
-  change normalizeHom _ _ (F.left.map (𝟙 _)) = _
+  change LocalFunctorData.normalizeHom _ _ (F.left.map (𝟙 _)) = _
   rw [F.left.map_id]
   apply normalizeHom_id
 
@@ -499,17 +277,9 @@ theorem rightPathMap_refl (hcover : U ∪ V = univ) {x : X}
     rfl
   unfold rightPathMap
   rw [hq]
-  change normalizeHom _ _ (F.right.map (𝟙 _)) = _
+  change LocalFunctorData.normalizeHom _ _ (F.right.map (𝟙 _)) = _
   rw [F.right.map_id]
   apply normalizeHom_id
-
-noncomputable def leftPathChain {x y : X} (p : _root_.Path x y)
-    (hp : range p ⊆ U) (n : ℕ) : ComposableArrows G n :=
-  (F.left.mapComposableArrows n).obj (standardPathChain (pathIn U p hp) n)
-
-noncomputable def rightPathChain {x y : X} (p : _root_.Path x y)
-    (hp : range p ⊆ V) (n : ℕ) : ComposableArrows G n :=
-  (F.right.mapComposableArrows n).obj (standardPathChain (pathIn V p hp) n)
 
 theorem leftPathChain_hom_heq {x y : X} (p : _root_.Path x y)
     (hp : range p ⊆ U) {n : ℕ} (hn : 0 < n) :
@@ -697,11 +467,11 @@ theorem assignedChain_firstHalf_map_succ (hcover : U ∪ V = univ)
 set_option backward.isDefEq.respectTransparency false in
 theorem assignedChain_secondHalf_map_succ (hcover : U ∪ V = univ)
     {x y z : X} (p : _root_.Path x y) (q : _root_.Path y z) {n : ℕ}
-    (hn : 0 < n) (τ : CoverAssignment (p.trans q) U V (2 * n))
+    (τ : CoverAssignment (p.trans q) U V (2 * n))
     (r : ℕ) (hr : r < n) :
     ((F.assignedChain hcover (p.trans q) τ).whiskerLeft
       (secondHalfVertexFunctor n)).map' r (r + 1) =
-      F.assignedSegment hcover (p.trans q) τ (secondHalfIndex hn ⟨r, hr⟩) := by
+      F.assignedSegment hcover (p.trans q) τ (secondHalfIndex ⟨r, hr⟩) := by
   have hbound : n + r + 1 ≤ 2 * n := by omega
   unfold assignedChain
   change (ComposableArrows.mkOfObjOfMapSucc
@@ -709,7 +479,7 @@ theorem assignedChain_secondHalf_map_succ (hcover : U ∪ V = univ)
       (fun j => F.assignedSegment hcover (p.trans q) τ j)).map'
         (n + r) (n + r + 1) (hjn := hbound) = _
   exact ComposableArrows.mkOfObjOfMapSucc_map_succ _ _ (n + r)
-    (secondHalfIndex hn ⟨r, hr⟩).isLt
+    (secondHalfIndex ⟨r, hr⟩).isLt
 
 set_option backward.isDefEq.respectTransparency false in
 theorem assignedChain_eq_trans_first (hcover : U ∪ V = univ)
@@ -757,7 +527,7 @@ theorem assignedChain_eq_trans_second (hcover : U ∪ V = univ)
   intro r hr
   apply (CategoryTheory.conj_eqToHom_iff_heq _ _ (hObj _) (hObj _)).2
   rw [F.assignedChain_map_succ hcover q τ r hr,
-    F.assignedChain_secondHalf_map_succ hcover p q hn ξ r hr]
+    F.assignedChain_secondHalf_map_succ hcover p q ξ r hr]
   unfold assignedSegment
   apply F.sidePathMap_heq_of_pointwise
   intro s
@@ -840,7 +610,7 @@ theorem assignedChain_eq (hcover : U ∪ V = univ) {x y : X}
 noncomputable def assignedEvaluation (hcover : U ∪ V = univ) {x y : X}
     (p : _root_.Path x y) {n : ℕ} (hn : 0 < n) (σ : CoverAssignment p U V n) :
     F.gluedObj hcover x ⟶ F.gluedObj hcover y :=
-  normalizeHom
+  LocalFunctorData.normalizeHom
     (by simp [assignedChain, standardTime_zero])
     (by
       change F.gluedObj hcover y = F.gluedObj hcover (p (standardTime n (Fin.last n)))
@@ -979,7 +749,7 @@ theorem assignedEvaluation_trans (hcover : U ∪ V = univ)
     have h₁ : (F.assignedChain hcover p σ).hom ≍
         (R.whiskerLeft (firstHalfVertexFunctor hn)).hom := by
       apply Functor.hcongr_hom hpChain
-    exact h₁.trans (firstHalf_hom_heq_map_middle hn R)
+    exact h₁.trans HEq.rfl
   have hqHom : (F.assignedChain hcover q τ).hom ≍ R.map' n (2 * n) := by
     have h₁ : (F.assignedChain hcover q τ).hom ≍
         (R.whiskerLeft (secondHalfVertexFunctor n)).hom := by
@@ -1003,11 +773,11 @@ theorem assignedEvaluation_trans (hcover : U ∪ V = univ)
       F.gluedObj hcover ((p.trans q) (standardTime (2 * n) (Fin.last (2 * n))))
     rw [standardTime_last (Nat.mul_pos (by omega) hn), (p.trans q).target]
   have hpEval : F.assignedEvaluation hcover p hn σ =
-      normalizeHom h0 hmid (R.map' 0 n (hjn := by omega)) := by
+      LocalFunctorData.normalizeHom h0 hmid (R.map' 0 n (hjn := by omega)) := by
     unfold assignedEvaluation
     apply normalizeHom_eq_of_heq _ _ _ _ _ _ hpHom
   have hqEval : F.assignedEvaluation hcover q hn τ =
-      normalizeHom hmid h2 (R.map' n (2 * n)) := by
+      LocalFunctorData.normalizeHom hmid h2 (R.map' n (2 * n)) := by
     unfold assignedEvaluation
     apply normalizeHom_eq_of_heq _ _ _ _ _ _ hqHom
   rw [hpEval, hqEval, ← normalizeHom_comp]
@@ -1053,12 +823,6 @@ theorem coveredEvaluation_eq_of_isCovered (hcover : U ∪ V = univ) {x y : X}
     _ = F.coveredEvaluation hcover p hm hmCovered := by
       symm
       simpa [Nat.mul_comm] using F.coveredEvaluation_mul hcover p hm hn hmCovered
-
-noncomputable def Path.coveredSubdivision {x y : X} (p : _root_.Path x y)
-    (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ) :
-    {n : ℕ // 0 < n ∧ Path.IsCovered p U V n} :=
-  ⟨(Path.exists_isCovered p hU hV hcover).choose,
-    (Path.exists_isCovered p hU hV hcover).choose_spec⟩
 
 noncomputable def rawEvaluation (hU : IsOpen U) (hV : IsOpen V)
     (hcover : U ∪ V = univ) {x y : X} (p : _root_.Path x y) :

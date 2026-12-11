@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.Topology.UnitInterval
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Topology.Separation.Regular
+
+public section
 
 set_option autoImplicit false
 
@@ -9,8 +13,8 @@ noncomputable section
 open Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry
-namespace Geometry
+namespace DifferentialGeometry.Topology.Manifold.CurveChart
+
 
 variable {H M : Type*} [TopologicalSpace H] [TopologicalSpace M]
   [ChartedSpace H M]
@@ -83,7 +87,7 @@ theorem exists_compact_chart_subdivision
     exists_compact_closed_between hImage (chartAt H p).open_source hImageSource
   exact ⟨p, K, hKc, hKsrc, mapsTo_iff_image_subset.mpr hImageK⟩
 
-end Geometry
-end DifferentialGeometry
+
+end DifferentialGeometry.Topology.Manifold.CurveChart
 
 end

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Isometry.Topology
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.MetricSpace.Equicontinuity
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.UniformSpace.Ascoli
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.MetricSpace.Equicontinuity
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Metric.Isometry.Topology
+
+public section
 
 namespace ContinuousMap
 

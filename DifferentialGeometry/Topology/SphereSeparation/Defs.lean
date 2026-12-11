@@ -1,4 +1,8 @@
-import Mathlib.Topology.Connected.Basic
+module
+
+public import Mathlib.Topology.Connected.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

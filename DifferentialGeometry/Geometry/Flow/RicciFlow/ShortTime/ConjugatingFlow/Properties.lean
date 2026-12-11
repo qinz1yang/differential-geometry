@@ -1,23 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciContinuityInMetricTime
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.CutoffExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Variation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.PullbackEvaluationChainRule
+public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DiagonalChainRule
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RicciTimeContinuity
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.FlowRegularity
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+import all DifferentialGeometry.Geometry.Comparison.Variation.MetricFlow
+
+public section
+
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry (spatial_pushforward_chartCoord_contMDiffAt)
+
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle
-open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
-open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.PDE.DeTurck
-open DifferentialGeometry.PDE.RicciFlow.Pullback
-
+open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
+open DifferentialGeometry.Geometry.Metric.DeTurck
+open DifferentialGeometry.Geometry.Metric.Pullback.Evaluation
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -44,106 +47,27 @@ theorem conjugating_flow_jointContMDiffOn
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
       (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
       (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) := by
-  set Y : ℝ → ∀ x : M, TangentSpace I x :=
-    fun s x => -(deTurckVF (I := I) (g_DT s) g_bg x) with hY_def
-  have hint_Y : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (Y q.1 q.2) : TangentBundle I M))
+  let X : ℝ → ∀ x : M, TangentSpace I x :=
+    fun t x => -(deTurckVF (I := I) (g_DT t) g_bg x)
+  have hX : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
+      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (X q.1 q.2) : TangentBundle I M))
       (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) := by
-    have hYeq : (fun q : ℝ × M => (TotalSpace.mk' E q.2 (Y q.1 q.2) : TangentBundle I M))
-        = (fun q : ℝ × M => (TotalSpace.mk' E q.2
-            ((-1 : ℝ) • deTurckVF (I := I) (g_DT q.1) g_bg q.2) : TangentBundle I M)) := by
-      funext q; simp only [hY_def, neg_one_smul]
-    rw [hYeq]
     intro q hq
-    exact CutoffExtension.smul_tangentMap_cmdwa
-      (fun s x => (deTurckVF (I := I) (g_DT s) g_bg x : TangentSpace I x)) (fun _ => (-1 : ℝ))
-      contMDiffWithinAt_const (hfield_regularity q hq)
-  intro q₀ hq₀
-  obtain ⟨ht₀_lo, ht₀_hi⟩ := hq₀.1
-  obtain ⟨a, ha0, hat₀⟩ := exists_between ht₀_lo
-  obtain ⟨b, ht₀b, hbT⟩ := exists_between ht₀_hi
-  obtain ⟨Xt, δ, hδ, hXt_eq, hXt_cont, hXt_auto⟩ :=
-    interior_field_global_cutoff_extension Y T hint_Y ha0 hbT
-  obtain ⟨T', hT', Φ, hΦ_initial, hΦ_smooth, hΦ_bare⟩ :=
-    global_flow_jointContMDiffOn_on_closed_manifold Xt hXt_cont q₀.1
-  set c : ℝ := max (max (a - δ) (q₀.1 - T')) 0 with hc_def
-  set d : ℝ := min (min (b + δ) (q₀.1 + T')) T with hd_def
-  have hc_lt : c < q₀.1 := by
-    rw [hc_def]
-    refine max_lt (max_lt ?_ (by linarith)) ht₀_lo
-    have : a - δ < a := by linarith
-    linarith [hat₀]
-  have hlt_d : q₀.1 < d := by
-    rw [hd_def]
-    refine lt_min (lt_min ?_ (by linarith)) ht₀_hi
-    have : b < b + δ := by linarith
-    linarith [ht₀b]
-  have ht₀_cd : q₀.1 ∈ Set.Ioo c d := ⟨hc_lt, hlt_d⟩
-  have hc_ge0 : 0 ≤ c := le_max_right _ _
-  have hcd_aδ : Set.Ioo c d ⊆ Set.Ioo (a - δ) (b + δ) :=
-    Set.Ioo_subset_Ioo (le_trans (le_max_left _ _) (le_max_left _ _))
-      (le_trans (min_le_left _ _) (min_le_left _ _))
-  have hcd_T' : Set.Ioo c d ⊆ Set.Ioo (q₀.1 - T') (q₀.1 + T') :=
-    Set.Ioo_subset_Ioo (le_trans (le_max_right _ _) (le_max_left _ _))
-      (le_trans (min_le_left _ _) (min_le_right _ _))
-  have hcd_0T : Set.Ioo c d ⊆ Set.Ioo (0 : ℝ) T :=
-    Set.Ioo_subset_Ioo (le_max_right _ _) (min_le_right _ _)
-  have hcd_Ici : Set.Ioo c d ⊆ Set.Ici (0 : ℝ) := fun s hs => le_of_lt (lt_of_le_of_lt hc_ge0 hs.1)
-  have hident : ∀ y : M, ∀ s ∈ Set.Ioo c d,
-      (Φ_fam s : M → M) y = Φ ((Φ_fam q₀.1 : M → M) y) s := by
-    intro y
-    have hflow : ∀ s ∈ Set.Ioo c d,
-        HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => (Φ_fam u : M → M) y) (Set.Ioo c d) s
-          ((1 : ℝ →L[ℝ] ℝ).smulRight (Xt s ((Φ_fam s : M → M) y))) := by
-      intro s hs
-      have heq : Xt s ((Φ_fam s : M → M) y) = -(deTurckVF (I := I) (g_DT s) g_bg
-          ((Φ_fam s : M → M) y)) := by
-        rw [hXt_eq s (hcd_aδ hs) ((Φ_fam s : M → M) y)]
-      rw [heq]
-      exact (hΦode y s (hcd_0T hs)).mono hcd_Ici
-    have hflow' : ∀ s ∈ Set.Ioo c d,
-        HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => Φ ((Φ_fam q₀.1 : M → M) y) u)
-          (Set.Ioo c d) s
-          ((1 : ℝ →L[ℝ] ℝ).smulRight (Xt s (Φ ((Φ_fam q₀.1 : M → M) y) s))) := fun s hs =>
-      (hΦ_bare ((Φ_fam q₀.1 : M → M) y) s (hcd_T' hs)).hasMFDerivWithinAt.mono (subset_refl _)
-    have hstart : (fun u : ℝ => (Φ_fam u : M → M) y) q₀.1
-        = (fun u : ℝ => Φ ((Φ_fam q₀.1 : M → M) y) u) q₀.1 := by
-      simp only [hΦ_initial]
-    exact integral_curves_eqOn_of_jointC1 (a := c) (b := d) (t₀ := q₀.1)
-      Xt hXt_auto (fun u : ℝ => (Φ_fam u : M → M))
-      (fun u : ℝ => fun p : M => Φ p u) y ((Φ_fam q₀.1 : M → M) y) ht₀_cd hflow hflow' hstart
-  set W : Set (ℝ × M) := Set.Ioo c d ×ˢ (Set.univ : Set M) with hW_def
-  have hW_open : IsOpen W := isOpen_Ioo.prod isOpen_univ
-  have hq₀_W : q₀ ∈ W := ⟨ht₀_cd, Set.mem_univ _⟩
-  have hΦfam_t₀ : ContMDiff I I ∞ (Φ_fam q₀.1 : M → M) := Diffeomorph.mfderiv_contMDiff _
-  have hF : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
-      (fun q : ℝ × M => (q.1, (Φ_fam q₀.1 : M → M) q.2)) :=
-    contMDiff_fst.prodMk (hΦfam_t₀.comp contMDiff_snd)
-  have ht₀_T' : q₀.1 ∈ Set.Ioo (q₀.1 - T') (q₀.1 + T') := ⟨by linarith, by linarith⟩
-  have hG_at : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M => Φ p.2 p.1)
-      (Set.Ioo (q₀.1 - T') (q₀.1 + T') ×ˢ (Set.univ : Set M))
-      ((fun q : ℝ × M => (q.1, (Φ_fam q₀.1 : M → M) q.2)) q₀) :=
-    hΦ_smooth _ ⟨ht₀_T', Set.mem_univ _⟩
-  have hmaps : Set.MapsTo (fun q : ℝ × M => (q.1, (Φ_fam q₀.1 : M → M) q.2))
-      W (Set.Ioo (q₀.1 - T') (q₀.1 + T') ×ˢ (Set.univ : Set M)) := by
-    rintro ⟨s, y⟩ ⟨hs, -⟩
-    exact ⟨hcd_T' hs, Set.mem_univ _⟩
-  have hcomp : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => Φ ((Φ_fam q₀.1 : M → M) q.2) q.1) W q₀ :=
-    (hG_at.comp q₀ (hF.contMDiffAt.contMDiffWithinAt) hmaps)
-  have hcongr_W : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) W q₀ := by
-    refine hcomp.congr_of_eventuallyEq ?_ ?_
-    · filter_upwards [self_mem_nhdsWithin] with q hq
-      exact hident q.2 q.1 hq.1
-    · exact hident q₀.2 q₀.1 ht₀_cd
-  have hW_nhds : W ∈ 𝓝[Set.Ioo (0 : ℝ) T ×ˢ Set.univ] q₀ :=
-    mem_nhdsWithin_of_mem_nhds (hW_open.mem_nhds hq₀_W)
-  exact hcongr_W.mono_of_mem_nhdsWithin hW_nhds
+    simpa only [X, neg_one_smul] using
+      DifferentialGeometry.Analysis.ODE.smul_tangentBundleSection_contMDiffWithinAt
+        (fun s x => (deTurckVF (I := I) (g_DT s) g_bg x : TangentSpace I x)) (fun _ => (-1 : ℝ))
+        contMDiffWithinAt_const (hfield_regularity q hq)
+  have hΦode' : ∀ x : M, ∀ t ∈ Set.Ioo (0 : ℝ) T,
+      HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ_fam s : M → M) x) t
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (X t ((Φ_fam t : M → M) x))) := by
+    intro x t ht
+    simpa only [X] using (hΦode x t ht).hasMFDerivAt (Ici_mem_nhds ht.1)
+  exact DifferentialGeometry.Analysis.ODE.TimeDependentFlow.contMDiffOn_flow_of_contMDiffOn_vectorField
+    (J := Set.Ioo (0 : ℝ) T) isOpen_Ioo X hX Φ_fam hΦode'
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem spatial_pushforward_chartCoord_contMDiffAt
+private nonrec theorem spatial_pushforward_chartCoord_contMDiffAt
     (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
     (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
       (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
@@ -152,394 +76,10 @@ private theorem spatial_pushforward_chartCoord_contMDiffAt
       (fun p : ℝ × ℝ =>
         (trivializationAt E (TangentSpace I) ((Φ_fam t : M → M) x)).continuousLinearMapAt ℝ
           ((Φ_fam p.2 : M → M) x) (mfderiv I I (Φ_fam p.2 : M → M) x v)) (t, t) := by
-  classical
-  have h8le : ((8 : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
-    exact WithTop.coe_le_coe.mpr (le_top : ((8 : ℕ) : ℕ∞) ≤ ⊤)
-  set α : M := (Φ_fam t : M → M) x with hα
-  have hflow_at : ContMDiffAt ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) I (8 : ℕ)
-      (Function.uncurry (fun q : ℝ × ℝ => fun y : M => (Φ_fam q.2 : M → M) y)) ((t, t), x) := by
-    have hcompfun : (Function.uncurry (fun q : ℝ × ℝ => fun y : M => (Φ_fam q.2 : M → M) y))
-        = (fun r : ((ℝ × ℝ) × M) => (Φ_fam r.1.2 : M → M) r.2) := rfl
-    rw [hcompfun]
-    have hmaps : (fun r : ((ℝ × ℝ) × M) => (r.1.2, r.2)) ((t, t), x)
-        ∈ Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M) := ⟨ht, Set.mem_univ _⟩
-    have hmem_nhds : Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M)
-        ∈ nhds ((fun r : ((ℝ × ℝ) × M) => (r.1.2, r.2)) ((t, t), x)) :=
-      (isOpen_Ioo.prod isOpen_univ).mem_nhds hmaps
-    have hjoint_at : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I (8 : ℕ)
-        (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
-        ((fun r : ((ℝ × ℝ) × M) => (r.1.2, r.2)) ((t, t), x)) :=
-      ((hjoint.of_le h8le).contMDiffAt hmem_nhds)
-    have hinner : ContMDiffAt ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) (𝓘(ℝ, ℝ).prod I) (8 : ℕ)
-        (fun r : ((ℝ × ℝ) × M) => (r.1.2, r.2)) ((t, t), x) :=
-      (contMDiffAt_fst.snd).prodMk contMDiffAt_snd
-    exact hjoint_at.comp ((t, t), x) hinner
-  have h_smooth_mfd := ContMDiffAt.mfderiv_apply
-    (I := I) (I' := I)
-    (f := fun q : ℝ × ℝ => fun y : M => (Φ_fam q.2 : M → M) y)
-    (g := fun _ : ℝ × ℝ => x)
-    (g₁ := id) (g₂ := fun _ : ℝ × ℝ => v)
-    (x₀ := (t, t)) (n := (8 : ℕ)) (m := (5 : ℕ))
-    (by simpa using hflow_at) contMDiffAt_const contMDiffAt_id contMDiffAt_const
-    (by exact_mod_cast (by norm_num : (5 : ℕ) + 1 ≤ 8))
-  refine h_smooth_mfd.congr_of_eventuallyEq ?_
-  have hcontAt : ContinuousAt (fun p : ℝ × ℝ => (Φ_fam p.2 : M → M) x) (t, t) := by
-    have hflowAt : ContinuousAt (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (t, x) := by
-      have hmem : Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M) ∈ nhds (t, x) :=
-        (isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨ht, Set.mem_univ _⟩
-      exact (hjoint.continuousOn.continuousAt hmem)
-    have hcomp : ContinuousAt (fun p : ℝ × ℝ => ((p.2, x) : ℝ × M)) (t, t) :=
-      (continuous_snd.prodMk continuous_const).continuousAt
-    exact ContinuousAt.comp (g := fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
-      (x := (t, t)) (by simpa using hflowAt) hcomp
-  have hαsource : α ∈ (chartAt H α).source := mem_chart_source H α
-  have hpre : (fun p : ℝ × ℝ => (Φ_fam p.2 : M → M) x) ⁻¹' (chartAt H α).source ∈ nhds (t, t) :=
-    hcontAt.preimage_mem_nhds ((chartAt H α).open_source.mem_nhds (by rw [hα]; exact hαsource))
-  filter_upwards [hpre] with p hp
-  have hxsrc : (id ((fun _ : ℝ × ℝ => x) p)) ∈
-    (chartAt H ((fun _ : ℝ × ℝ => x) (t, t))).source := by
-    simp [mem_chart_source]
-  have hysrc : ((fun q : ℝ × ℝ => (Φ_fam q.2 : M → M) x) p)
-      ∈ (chartAt H ((fun q : ℝ × ℝ => (Φ_fam q.2 : M → M) x) (t, t))).source := by
-    simpa [hα] using hp
-  symm
-  simp only [id_eq]
-  rw [inTangentCoordinates_eq (I := I) (I' := I)
-        (f := fun _ : ℝ × ℝ => x) (g := fun q : ℝ × ℝ => (Φ_fam q.2 : M → M) x)
-        (ϕ := fun q : ℝ × ℝ => mfderiv I I (fun y : M => (Φ_fam q.2 : M → M) y) x) hxsrc hysrc]
-  have htarget_eq : (tangentBundleCore I M).coordChange
-        (achart H ((fun q : ℝ × ℝ => (Φ_fam q.2 : M → M) x) p))
-        (achart H ((fun q : ℝ × ℝ => (Φ_fam q.2 : M → M) x) (t, t)))
-        ((fun q : ℝ × ℝ => (Φ_fam q.2 : M → M) x) p)
-      = (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
-        ((Φ_fam p.2 : M → M) x) := by
-    change (tangentBundleCore I M).coordChange (achart H ((Φ_fam p.2 : M → M) x)) (achart H α)
-        ((Φ_fam p.2 : M → M) x)
-      = (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
-    have hsrcα : (Φ_fam p.2 : M → M) x ∈ (chartAt H α).source := hp
-    exact (TangentBundle.continuousLinearMapAt_trivializationAt_eq_core
-      (b₀ := α) (b := (Φ_fam p.2 : M → M) x) hsrcα).symm
-  rw [htarget_eq]
-  change (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
-      ((Φ_fam p.2 : M → M) x)
-        (mfderiv I I (Φ_fam p.2 : M → M) x
-          ((tangentBundleCore I M).coordChange (achart H x) (achart H x) x v)) =
-    (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
-      ((Φ_fam p.2 : M → M) x) (mfderiv I I (Φ_fam p.2 : M → M) x v)
-  rw [show ((tangentBundleCore I M).coordChange (achart H x) (achart H x) x) v = v from
-    (tangentBundleCore I M).coordChange_self (achart H x) x (mem_chart_source H x) v]
+  exact spatial_pushforward_chartCoord_contMDiffAt T Φ_fam hjoint t ht x v
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-  [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem flow_chartGram_contMDiffAt
-    (g_DT : ℝ → SmoothRiemannianMetric I M)
-    (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
-    (hgram_DT : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
-        (Set.Ioo (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) (x : M) (i j : Fin (Module.finrank ℝ E)) :
-    ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) (5 : ℕ)
-      (fun p : ℝ × ℝ =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1)
-          ((Φ_fam t : M → M) x) ((Φ_fam p.2 : M → M) x) i j) (t, t) := by
-  classical
-  set α : M := (Φ_fam t : M → M) x with hα
-  have h8le : ((8 : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
-    exact WithTop.coe_le_coe.mpr (le_top : ((8 : ℕ) : ℕ∞) ≤ ⊤)
-  have hbase0 : α ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    rw [hα]; exact FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) α
-  have hpair : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod I) (5 : ℕ)
-      (fun p : ℝ × ℝ => (p.1, (Φ_fam p.2 : M → M) x)) (t, t) := by
-    have hflowAt : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I (5 : ℕ)
-        (fun p : ℝ × ℝ => (Φ_fam p.2 : M → M) x) (t, t) := by
-      have hmem : Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M) ∈ nhds (t, x) :=
-        (isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨ht, Set.mem_univ _⟩
-      have hflow_tx : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I (5 : ℕ)
-          (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (t, x) :=
-        (hjoint.of_le h8le).contMDiffAt hmem |>.of_le
-          (by exact_mod_cast (by norm_num : (5 : ℕ) ≤ (8 : ℕ)) : (5 : WithTop ℕ∞) ≤ (8 : ℕ))
-      have hcomp : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod I) (5 : ℕ)
-          (fun p : ℝ × ℝ => ((p.2, x) : ℝ × M)) (t, t) :=
-        contMDiffAt_snd.prodMk contMDiffAt_const
-      exact ContMDiffAt.comp (g := fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
-        (x := (t, t)) (by simpa using hflow_tx) hcomp
-    exact contMDiffAt_fst.prodMk hflowAt
-  have hmem_dom : ((t : ℝ), α) ∈ Set.Ioo (0 : ℝ) T ×ˢ
-    (trivializationAt E (TangentSpace I) α).baseSet :=
-    ⟨ht, hbase0⟩
-  have hdom_nhds : Set.Ioo (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) α).baseSet
-      ∈ nhds ((t : ℝ), α) :=
-    (isOpen_Ioo.prod (trivializationAt E (TangentSpace I) α).open_baseSet).mem_nhds hmem_dom
-  have hgramAt : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) (5 : ℕ)
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α p.2 i j) (t, α) :=
-    ((hgram_DT α i j).of_le h8le).contMDiffAt hdom_nhds |>.of_le
-      (by exact_mod_cast (by norm_num : (5 : ℕ) ≤ (8 : ℕ)) : (5 : WithTop ℕ∞) ≤ (8 : ℕ))
-  exact ContMDiffAt.comp (x := (t, t))
-    (g := fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α p.2 i j)
-    (by simpa [hα] using hgramAt) hpair
-
-omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M]
-  [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem evalForm_joint
-    (g_DT : ℝ → SmoothRiemannianMetric I M)
-    (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
-    (hgram_DT : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
-        (Set.Ioo (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) (x : M) (v w : TangentSpace I x) :
-    ∃ Q' : (ℝ × ℝ) →L[ℝ] ℝ,
-      HasFDerivWithinAt (evalFormTwoVar (I := I) g_DT Φ_fam x v w) Q'
-        ((Set.Ici (0 : ℝ)) ×ˢ (Set.univ : Set ℝ)) (t, t) := by
-  classical
-  set α : M := (Φ_fam t : M → M) x with hα
-  set e := trivializationAt E (TangentSpace I) α with he
-  have hsummand : ∀ i j : Fin (Module.finrank ℝ E),
-      ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) (5 : ℕ)
-        (fun p : ℝ × ℝ =>
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-            (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
-              (mfderiv I I (Φ_fam p.2 : M → M) x v))) i *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-            (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
-              (mfderiv I I (Φ_fam p.2 : M → M) x w))) j *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α ((Φ_fam p.2 : M → M) x) i j)
-        (t, t) := by
-    intro i j
-    have hV := spatial_pushforward_chartCoord_contMDiffAt (I := I) T Φ_fam hjoint t ht x v
-    have hW := spatial_pushforward_chartCoord_contMDiffAt (I := I) T Φ_fam hjoint t ht x w
-    have hlinCLM : ∀ p : Fin (Module.finrank ℝ E),
-        ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) (5 : ℕ)
-          (fun y : E => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr y) p) := by
-      intro p
-      set L : E →ₗ[ℝ] ℝ :=
-        (Finsupp.lapply (R := ℝ) (M := ℝ) (α := Fin (Module.finrank ℝ E)) p).comp
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr.toLinearMap with hL
-      set Lclm : E →L[ℝ] ℝ := LinearMap.toContinuousLinearMap L with hLclm
-      have hfun : (fun y : E => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr y) p)
-          = fun y : E => Lclm y := by funext y; rfl
-      rw [hfun, contMDiff_iff_contDiff]
-      exact Lclm.contDiff.of_le le_top
-    have hVrepr : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) (5 : ℕ)
-        (fun p : ℝ × ℝ => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
-            (mfderiv I I (Φ_fam p.2 : M → M) x v))) i) (t, t) :=
-      (hlinCLM i).contMDiffAt.comp (t, t) hV
-    have hWrepr : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) (5 : ℕ)
-        (fun p : ℝ × ℝ => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
-            (mfderiv I I (Φ_fam p.2 : M → M) x w))) j) (t, t) :=
-      (hlinCLM j).contMDiffAt.comp (t, t) hW
-    have hG := flow_chartGram_contMDiffAt (I := I) g_DT T Φ_fam hjoint hgram_DT t ht x i j
-    exact (hVrepr.mul hWrepr).mul (by simpa [hα] using hG)
-  have hsum : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) (5 : ℕ)
-      (fun p : ℝ × ℝ => ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
-            (mfderiv I I (Φ_fam p.2 : M → M) x v))) i *
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
-            (mfderiv I I (Φ_fam p.2 : M → M) x w))) j *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α ((Φ_fam p.2 : M → M) x) i j)
-      (t, t) :=
-    ContMDiffAt.sum (fun i _ => ContMDiffAt.sum (fun j _ => hsummand i j))
-  have hcontAt : ContinuousAt (fun p : ℝ × ℝ => (Φ_fam p.2 : M → M) x) (t, t) := by
-    have hflowAt : ContinuousAt (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (t, x) := by
-      have hmem : Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M) ∈ nhds (t, x) :=
-        (isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨ht, Set.mem_univ _⟩
-      exact (hjoint.continuousOn.continuousAt hmem)
-    exact ContinuousAt.comp (g := fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
-      (x := (t, t)) (by simpa using hflowAt) ((continuous_snd.prodMk continuous_const).continuousAt)
-  have hbase0 : α ∈ e.baseSet := by
-    rw [he, hα]; exact FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) α
-  have hsrc0 : α ∈ (extChartAt I α).source := mem_extChartAt_source (I := I) α
-  have hpre : (fun p : ℝ × ℝ => (Φ_fam p.2 : M → M) x) ⁻¹' (e.baseSet ∩ (extChartAt I α).source)
-      ∈ nhds (t, t) := by
-    refine hcontAt.preimage_mem_nhds ((IsOpen.inter e.open_baseSet
-      (isOpen_extChartAt_source (I := I) α)).mem_nhds ?_)
-    exact ⟨by rw [← hα]; exact hbase0, by rw [← hα]; exact hsrc0⟩
-  have heq : (evalFormTwoVar (I := I) g_DT Φ_fam x v w) =ᶠ[nhds (t, t)]
-      (fun p : ℝ × ℝ => ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
-            (mfderiv I I (Φ_fam p.2 : M → M) x v))) i *
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          (e.continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
-            (mfderiv I I (Φ_fam p.2 : M → M) x w))) j *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α ((Φ_fam p.2 : M → M) x) i j) := by
-    filter_upwards [hpre] with p hp
-    obtain ⟨hb, hsr⟩ := hp
-    have hbE : (Φ_fam p.2 : M → M) x ∈ e.baseSet := hb
-    have hexpand := g_inner_eq_chart_sum (I := I) (g_DT p.1) α (by rw [he] at hbE; exact hbE) hsr
-      (mfderiv I I (Φ_fam p.2 : M → M) x v) (mfderiv I I (Φ_fam p.2 : M → M) x w)
-    change evalFormTwoVar (I := I) g_DT Φ_fam x v w p = _
-    unfold evalFormTwoVar
-    rw [hexpand]
-    refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-    have hgramEq : DifferentialGeometry.Geometry.Operator.chartGramOnE
-          (I := I) (g_DT p.1) α i j (extChartAt I α ((Φ_fam p.2 : M → M) x))
-        = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α ((Φ_fam p.2 : M → M) x) i j := by
-      unfold DifferentialGeometry.Geometry.Operator.chartGramOnE
-      rw [(extChartAt I α).left_inv hsr]
-    rw [hgramEq]
-  have hevalAt : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) (5 : ℕ)
-      (evalFormTwoVar (I := I) g_DT Φ_fam x v w) (t, t) :=
-    hsum.congr_of_eventuallyEq heq
-  have hdiff : DifferentiableAt ℝ (evalFormTwoVar (I := I) g_DT Φ_fam x v w) (t, t) := by
-    have hcd : ContDiffAt ℝ (5 : ℕ) (evalFormTwoVar (I := I) g_DT Φ_fam x v w) (t, t) := by
-      rw [← contMDiffAt_iff_contDiffAt, modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-      exact hevalAt
-    exact hcd.differentiableAt (by norm_num)
-  exact ⟨fderiv ℝ (evalFormTwoVar (I := I) g_DT Φ_fam x v w) (t, t),
-    hdiff.hasFDerivAt.hasFDerivWithinAt⟩
-
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-omit [SigmaCompactSpace M] in
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem flow_slot_deriv
-    (g : SmoothRiemannianMetric I M)
-    (X : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hΦode : ∀ x : M, ∀ t ∈ Set.Ioo (0 : ℝ) T,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ_fam s : M → M) x)
-        (Set.Ici (0 : ℝ)) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (-(X t ((Φ_fam t : M → M) x)))))
-    (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
-    (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) (x : M) (v w : TangentSpace I x) :
-    HasDerivWithinAt
-      (fun s : ℝ => g.inner ((Φ_fam s : M → M) x)
-        (mfderiv I I (Φ_fam s : M → M) x v) (mfderiv I I (Φ_fam s : M → M) x w))
-      (- lieDerivMetric (I := I) g (X t) ((Φ_fam t : M → M) x)
-          (mfderiv I I (Φ_fam t : M → M) x v)
-          (mfderiv I I (Φ_fam t : M → M) x w)) (Set.Ici 0) t := by
-  classical
-  set γ : ℝ → M := fun s : ℝ => (Φ_fam s : M → M) x with hγ
-  set V : ∀ s : ℝ, TangentSpace I (γ s) := fun s : ℝ => mfderiv I I (Φ_fam s : M → M) x v with hV
-  set W : ∀ s : ℝ, TangentSpace I (γ s) := fun s : ℝ => mfderiv I I (Φ_fam s : M → M) x w with hW
-  have h8le : ((8 : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
-    exact WithTop.coe_le_coe.mpr (le_top : ((8 : ℕ) : ℕ∞) ≤ ⊤)
-  have hchartRepDiff : ∀ u : TangentSpace I x,
-      DifferentiableAt ℝ (chartRepAt (I := I) γ
-        (fun s : ℝ => mfderiv I I (Φ_fam s : M → M) x u) t) t := by
-    intro u
-    have hlin := spatial_pushforward_chartCoord_contMDiffAt (I := I) T Φ_fam hjoint t ht x u
-    have hrestr : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (5 : ℕ)
-        (fun s : ℝ =>
-          (trivializationAt E (TangentSpace I) ((Φ_fam t : M → M) x)).continuousLinearMapAt ℝ
-            ((Φ_fam s : M → M) x) (mfderiv I I (Φ_fam s : M → M) x u)) t := by
-      have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (5 : ℕ)
-          (fun s : ℝ => (t, s)) t := contMDiffAt_const.prodMk contMDiffAt_id
-      exact hlin.comp t hincl
-    have hcd : ContDiffAt ℝ (5 : ℕ)
-        (fun s : ℝ =>
-          (trivializationAt E (TangentSpace I) ((Φ_fam t : M → M) x)).continuousLinearMapAt ℝ
-            ((Φ_fam s : M → M) x) (mfderiv I I (Φ_fam s : M → M) x u)) t := by
-      rw [← contMDiffAt_iff_contDiffAt]; exact hrestr
-    have hdiffAt : DifferentiableAt ℝ
-        (fun s : ℝ =>
-          (trivializationAt E (TangentSpace I) ((Φ_fam t : M → M) x)).continuousLinearMapAt ℝ
-            ((Φ_fam s : M → M) x) (mfderiv I I (Φ_fam s : M → M) x u)) t :=
-      hcd.differentiableAt (by norm_num)
-    have hfun : chartRepAt (I := I) γ (fun s : ℝ => mfderiv I I (Φ_fam s : M → M) x u) t
-        = (fun s : ℝ =>
-          (trivializationAt E (TangentSpace I) ((Φ_fam t : M → M) x)).continuousLinearMapAt ℝ
-            ((Φ_fam s : M → M) x) (mfderiv I I (Φ_fam s : M → M) x u)) := by
-      funext s; rw [chartRepAt_apply]
-    rw [hfun]; exact hdiffAt
-  have hγ_at : ContMDiffAt 𝓘(ℝ, ℝ) I (8 : ℕ) γ t := by
-    have hmem : Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M) ∈ nhds (t, x) :=
-      (isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨ht, Set.mem_univ _⟩
-    have hflow_tx : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I (8 : ℕ)
-        (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (t, x) :=
-      (hjoint.of_le h8le).contMDiffAt hmem
-    have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) (8 : ℕ)
-        (fun s : ℝ => ((s, x) : ℝ × M)) t := contMDiffAt_id.prodMk contMDiffAt_const
-    exact ContMDiffAt.comp (g := fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (x := t)
-      (by simpa using hflow_tx) hincl
-  have hchartDeriv : DifferentiableAt ℝ (chartCurve (I := I) (γ t) γ) t := by
-    have hmdiff : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (8 : ℕ) ((extChartAt I (γ t)) ∘ γ) t := by
-      have hφ : ContMDiffAt I 𝓘(ℝ, E) (8 : ℕ) (extChartAt I (γ t)) (γ t) :=
-        (contMDiffAt_extChartAt (I := I) (x := γ t)).of_le h8le
-      exact hφ.comp t hγ_at
-    exact (contMDiffAt_iff_contDiffAt.mp hmdiff).differentiableAt (by norm_num)
-  have hmc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I)
-    g γ V W t hγ_at.continuousAt hchartDeriv (hchartRepDiff v) (hchartRepDiff w)
-  have hG2v := flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x v
-  have hG2w := flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x w
-  have hAval : g.inner (γ t) (covDerivAlong (I := I) g γ V t) (W t)
-      = -g.inner ((Φ_fam t : M → M) x)
-          ((LeviCivita (I := I) g) (X t : ∀ y : M, TangentSpace I y)
-            ((Φ_fam t : M → M) x)
-            (mfderiv I I (Φ_fam t : M → M) x v))
-          (mfderiv I I (Φ_fam t : M → M) x w) := by
-    rw [hV, hG2v, map_neg]; rfl
-  have hBval : g.inner (γ t) (V t) (covDerivAlong (I := I) g γ W t)
-      = -g.inner ((Φ_fam t : M → M) x)
-          (mfderiv I I (Φ_fam t : M → M) x v)
-          ((LeviCivita (I := I) g) (X t : ∀ y : M, TangentSpace I y)
-            ((Φ_fam t : M → M) x)
-            (mfderiv I I (Φ_fam t : M → M) x w)) := by
-    rw [hW, hG2w, map_neg]
-  have hsumval : g.inner (γ t) (covDerivAlong (I := I) g γ V t) (W t)
-        + g.inner (γ t) (V t) (covDerivAlong (I := I) g γ W t)
-      = -lieDerivMetric (I := I) g (X t) ((Φ_fam t : M → M) x)
-          (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w) := by
-    rw [hAval, hBval]
-    exact lie_deriv_metric_neg_eq_pushforward_variation_sum (I := I) g (X t)
-      ((Φ_fam t : M → M) x)
-      (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w) _ _ rfl rfl
-  have hmc' : HasDerivAt (fun s : ℝ => g.inner (γ s) (V s) (W s))
-      (-lieDerivMetric (I := I) g (X t) ((Φ_fam t : M → M) x)
-          (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w)) t := by
-    rw [← hsumval]; exact hmc
-  exact hmc'.hasDerivWithinAt
-
-omit [NeZero (Module.finrank ℝ E)]
-  [CompactSpace M] in
-omit [SigmaCompactSpace M] in
-theorem flow_slot_pos
-    (g : SmoothRiemannianMetric I M)
-    (Y : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hΦode : ∀ x : M, ∀ t ∈ Set.Ioo (0 : ℝ) T,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ_fam s : M → M) x)
-        (Set.Ici (0 : ℝ)) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (Y t ((Φ_fam t : M → M) x))))
-    (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
-      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
-    (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) (x : M) (v w : TangentSpace I x) :
-    HasDerivWithinAt
-      (fun s : ℝ => g.inner ((Φ_fam s : M → M) x)
-        (mfderiv I I (Φ_fam s : M → M) x v)
-        (mfderiv I I (Φ_fam s : M → M) x w))
-      (lieDerivMetric (I := I) g (Y t) ((Φ_fam t : M → M) x)
-        (mfderiv I I (Φ_fam t : M → M) x v)
-        (mfderiv I I (Φ_fam t : M → M) x w)) (Set.Ici 0) t := by
-  have hneg : ∀ z : M, ∀ s ∈ Set.Ioo (0 : ℝ) T,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => (Φ_fam u : M → M) z)
-        (Set.Ici (0 : ℝ)) s
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (-((-Y s) ((Φ_fam s : M → M) z)))) := by
-    intro z s hs
-    simpa using hΦode z s hs
-  have h := flow_slot_deriv (I := I) g (fun s => -Y s) T Φ_fam hneg hjoint
-    t ht x v w
-  convert h using 1
-  rw [show -Y t = (-1 : ℝ) • Y t by simp,
-    lieDerivMetric_smul_vectorField]
-  ring
+open DifferentialGeometry.Geometry.Metric.LieDerivative
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -548,7 +88,7 @@ theorem conjugating_flow_pullback_metric_hasDerivWithinAt
     (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
     (hDT_deriv : ∀ s ∈ Set.Ico (0 : ℝ) T, ∀ y : M, ∀ a b : TangentSpace I y,
       HasDerivWithinAt (fun u : ℝ => (g_DT u).inner y a b)
-        (deTurckRicciRHS (I := I) g_bg (g_DT s) y a b) (Set.Ici 0) s)
+        (Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS (I := I) g_bg (g_DT s) y a b) (Set.Ici 0) s)
     (hΦode : ∀ x : M, ∀ t ∈ Set.Ioo (0 : ℝ) T,
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ_fam s : M → M) x)
         (Set.Ici (0 : ℝ)) t
@@ -561,14 +101,14 @@ theorem conjugating_flow_pullback_metric_hasDerivWithinAt
     (hgram_DT : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
         (Set.Ioo (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt
         (fun s : ℝ =>
-          (Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)).inner x v w)
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)).inner x v w)
         ((-2) * ricciTensor (I := I)
-          (Diffeomorph.pullbackMetric (g_DT t) (Φ_fam t)) x v w) (Set.Ici 0) t := by
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT t) (Φ_fam t)) x v w) (Set.Ici 0) t := by
   have hjoint := conjugating_flow_jointContMDiffOn (I := I) g_DT g_bg T Φ_fam hΦode hfield_regularity
   intro t ht x v w
   have ht_Ico : t ∈ Set.Ico (0 : ℝ) T := ⟨le_of_lt ht.1, ht.2⟩
@@ -583,10 +123,10 @@ theorem conjugating_flow_pullback_metric_hasDerivWithinAt
             (mfderiv I I (Φ_fam t : M → M) x w)) (Set.Ici 0) t := by
     have h := hDT_deriv t ht_Ico ((Φ_fam t : M → M) x)
       (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w)
-    rwa [deTurckRicciRHS_apply] at h
-  have h_push := flow_slot_deriv (I := I) (g_DT t)
+    rwa [Analysis.Parabolic.DeTurckRicci.RHS.deTurckRicciRHS_apply] at h
+  have h_push := hasDerivWithinAt_metric_pairing_eq_neg_lieDerivMetric_of_flow_neg_velocity (I := I) (g_DT t)
     (fun s => deTurckVF (I := I) (g_DT s) g_bg) T Φ_fam hΦode hjoint t ht x v w
-  obtain ⟨Q', hQ'⟩ := evalForm_joint (I := I) g_DT T Φ_fam hjoint hgram_DT
+  obtain ⟨Q', hQ'⟩ := evalFormTwoVar_jointFDeriv (I := I) g_DT T Φ_fam hjoint hgram_DT
     t ht x v w
   have h_total := deTurck_evalForm_chain_hasDerivWithinAt (I := I) g_DT Φ_fam
     t (le_of_lt ht.1) x v w _ _ h_metric h_push hQ'
@@ -670,7 +210,7 @@ theorem conjugating_flow_orbit_pushforward_continuousOn
               ((Φ_fam s : M → M) y) (mfderiv I I (Φ_fam s : M → M) y u)) := by
         funext s; rw [chartRepAt_apply]
       rw [hfun]; exact hcd.differentiableAt (by norm_num)
-    exact sectionAlongCurve_continuousWithinAt_totalSpace (I := I)
+    exact ParallelTransport.Derivative.sectionAlongCurve_continuousWithinAt_totalSpace (I := I)
       (fun s : ℝ => (Φ_fam s : M → M) y) (fun s : ℝ => mfderiv I I (Φ_fam s : M → M) y u)
       ⟨hs₀.1, hs₀.2⟩ (horbit y |>.continuousWithinAt hs₀) hchartRepDiff
 
@@ -681,13 +221,13 @@ theorem conjugating_flow_pullback_metric_continuousOn_and_ricci_continuousWithin
     (hg_joint : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun q : ℝ × M =>
-          DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) α i j
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT q.1) α i j
             (extChartAt I α q.2))
         (Set.Icc 0 T ×ˢ (chartAt H α).source))
     (hC2 : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)) (k : ℕ), k ≤ 2 →
       ContinuousOn
         (fun q : ℝ × M => iteratedFDeriv ℝ k
-          (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) α i j)
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT q.1) α i j)
           (extChartAt I α q.2))
         (Set.Icc 0 T ×ˢ chartLeviCivitaGoodSet (I := I) α))
     (hΦ_orbit : ∀ y : M,
@@ -699,24 +239,24 @@ theorem conjugating_flow_pullback_metric_continuousOn_and_ricci_continuousWithin
     (x : M) (v w : TangentSpace I x) :
     ContinuousOn
         (fun s : ℝ =>
-          (Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)).inner x v w) (Set.Ico 0 T) ∧
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)).inner x v w) (Set.Ico 0 T) ∧
       ContinuousWithinAt
         (fun s : ℝ => (-2 : ℝ) *
           DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I)
-            (Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) x v w) (Set.Ioi 0) 0 := by
-  refine ⟨gfam_inner_continuous_on (I := I) g_DT T Φ_fam x v w hg_joint hΦ_orbit hΦ_total, ?_⟩
+            (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) x v w) (Set.Ioi 0) 0 := by
+  refine ⟨Analysis.Parabolic.DeTurckRicci.gfam_inner_continuous_on (I := I) g_DT T Φ_fam x v w hg_joint hΦ_orbit hΦ_total, ?_⟩
   have hric : ContinuousOn
       (fun s : ℝ => ricciTensor (I := I)
-        (Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) x v w) (Set.Ico 0 T) :=
-    ricci_gfam_continuous_on (I := I) g_DT T Φ_fam x v w hC2 hΦ_orbit hΦ_total
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) x v w) (Set.Ico 0 T) :=
+    Analysis.Parabolic.DeTurckRicci.ricci_gfam_continuous_on (I := I) g_DT T Φ_fam x v w hC2 hΦ_orbit hΦ_total
   have h0mem : (0 : ℝ) ∈ Set.Ico (0 : ℝ) T := ⟨le_rfl, hT⟩
   have hcwa_Ioo : ContinuousWithinAt
       (fun s : ℝ => ricciTensor (I := I)
-        (Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) x v w) (Set.Ioo 0 T) 0 :=
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) x v w) (Set.Ioo 0 T) 0 :=
     (hric.continuousWithinAt h0mem).mono Set.Ioo_subset_Ico_self
   have hcwa_Ioi : ContinuousWithinAt
       (fun s : ℝ => ricciTensor (I := I)
-        (Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) x v w) (Set.Ioi 0) 0 :=
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) x v w) (Set.Ioi 0) 0 :=
     hcwa_Ioo.mono_of_mem_nhdsWithin (Ioo_mem_nhdsGT hT)
   exact hcwa_Ioi.const_mul (-2 : ℝ)
 
@@ -733,7 +273,7 @@ private theorem flow_pushforward_chartBasisVec_section_cmwa
       (fun p : ℝ × M =>
         (TotalSpace.mk' E ((Φ_fam p.1 : M → M) p.2)
           (mfderiv I I (Φ_fam p.1 : M → M) p.2
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i p.2))
           : TangentBundle I M))
       (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) (t₀, b₀) := by
   classical
@@ -774,12 +314,12 @@ private theorem flow_pushforward_chartBasisVec_section_cmwa
     (x₀ := (t₀, b₀))
     hf hg ht₀b₀ hu le_rfl uniqueMDiffOn_univ
   have hv : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) (m : ℕ)
-      (fun q : ℝ × M => (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) x₀ i q.2 : TangentBundle I M))
+      (fun q : ℝ × M => (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := I) x₀ i q.2 : TangentBundle I M))
       S (t₀, b₀) := by
     have hcb : ContMDiffWithinAt I (I.prod 𝓘(ℝ, E)) (m : ℕ)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) x₀ i)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec (I := I) x₀ i)
         (trivializationAt E (TangentSpace I) x₀).baseSet b₀ :=
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) x₀ i b₀ hb₀).of_le hmtop
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) x₀ i b₀ hb₀).of_le hmtop
     have hsnd : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) I (m : ℕ)
         (fun q : ℝ × M => q.2) S (t₀, b₀) := contMDiffWithinAt_snd
     have hmaps2 : Set.MapsTo (fun q : ℝ × M => q.2) S
@@ -793,7 +333,7 @@ private theorem flow_pushforward_chartBasisVec_section_cmwa
     (E₁ := TangentSpace I (M := M)) (E₂ := TangentSpace I (M := M))
     (b₁ := fun q : ℝ × M => q.2) (b₂ := fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
     (ϕ := fun q : ℝ × M => mfderiv I I (Φ_fam q.1 : M → M) q.2)
-    (v := fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i q.2)
+    (v := fun q : ℝ × M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i q.2)
     (m₀ := (t₀, b₀)) (s := S) (n := (m : ℕ))
     ?_ hv hb₂
   · convert hkey using 2
@@ -829,7 +369,7 @@ private theorem flow_pushforward_chartCoord_cmwa
         (trivializationAt E (TangentSpace I) ((Φ_fam t₀ : M → M) b₀)).continuousLinearMapAt ℝ
           ((Φ_fam p.1 : M → M) p.2)
           (mfderiv I I (Φ_fam p.1 : M → M) p.2
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2)))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i p.2)))
       (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) (t₀, b₀) := by
   classical
   set α : M := (Φ_fam t₀ : M → M) b₀ with hα
@@ -838,11 +378,11 @@ private theorem flow_pushforward_chartCoord_cmwa
     with hS
   set F : (ℝ × M) → TangentBundle I M := fun p : ℝ × M =>
     (TotalSpace.mk' E ((Φ_fam p.1 : M → M) p.2)
-      (mfderiv I I (Φ_fam p.1 : M → M) p.2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2))
+      (mfderiv I I (Φ_fam p.1 : M → M) p.2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i p.2))
       : TangentBundle I M) with hF
   have hsection := flow_pushforward_chartBasisVec_section_cmwa
     (I := I) J Φ_fam hjoint x₀ i m t₀ ht₀ b₀ hb₀
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hsection
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hsection
   obtain ⟨hsec_proj, hsec_fib⟩ := hsection
   have hbase0 : α ∈ e.baseSet := by
     rw [he, hα]; exact FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) α
@@ -858,12 +398,12 @@ private theorem flow_pushforward_chartCoord_cmwa
   · filter_upwards [hpb] with p hp
     change e.continuousLinearMapAt ℝ ((Φ_fam p.1 : M → M) p.2)
         (mfderiv I I (Φ_fam p.1 : M → M) p.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i p.2))
       = (e (F p)).2
     rw [hF, e.apply_eq_prod_continuousLinearEquivAt ℝ _ hp,
       e.coe_continuousLinearEquivAt_eq (R := ℝ) hp]
   · change e.continuousLinearMapAt ℝ ((Φ_fam t₀ : M → M) b₀)
-        (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i b₀))
+        (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i b₀))
       = (e (F (t₀, b₀))).2
     have hb0 : (Φ_fam t₀ : M → M) b₀ ∈ e.baseSet := by rw [← hα]; exact hbase0
     rw [hF, e.apply_eq_prod_continuousLinearEquivAt ℝ _ hb0,
@@ -876,10 +416,10 @@ private theorem chartModelBasis_repr_cmwa {n : ℕ}
     (hf : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) (n : ℕ) f S p₀)
     (p : Fin (Module.finrank ℝ E)) :
     ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) (n : ℕ)
-      (fun q : ℝ × M => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (f q)) p) S p₀ := by
+      (fun q : ℝ × M => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (f q)) p) S p₀ := by
   set L : E →ₗ[ℝ] ℝ :=
     (Finsupp.lapply (R := ℝ) (M := ℝ) (α := Fin (Module.finrank ℝ E)) p).comp
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr.toLinearMap with hL
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr.toLinearMap with hL
   set Lclm : E →L[ℝ] ℝ := LinearMap.toContinuousLinearMap L with hLclm
   have hlin : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) (n : ℕ) (fun y : E => Lclm y) := by
     rw [contMDiff_iff_contDiff]; exact Lclm.contDiff.of_le le_top
@@ -895,7 +435,7 @@ private theorem flow_chartGramMatrix_alpha_cmwa
     (hgram_DT : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
         (J_g ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (α : M) (p q : Fin (Module.finrank ℝ E)) (n : ℕ)
     (t₀ : ℝ) (ht₀ : t₀ ∈ J) (b₀ : M) (x₀ : M)
@@ -903,7 +443,7 @@ private theorem flow_chartGramMatrix_alpha_cmwa
     (hαbase : (Φ_fam t₀ : M → M) b₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) (n : ℕ)
       (fun r : ℝ × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
       (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) (t₀, b₀) := by
   classical
   set S : Set (ℝ × M) := J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet
@@ -935,12 +475,12 @@ private theorem flow_chartGramMatrix_alpha_cmwa
     rintro r ⟨hrS, hrpre⟩
     exact ⟨hJJ (hS_sub hrS).1, hrpre⟩
   have hgramAt : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) (n : ℕ)
-      (fun s : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT s.1) α s.2 p q)
+      (fun s : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT s.1) α s.2 p q)
       (J_g ×ˢ eα.baseSet) (t₀, (Φ_fam t₀ : M → M) b₀) :=
     ((hgram_DT α p q).of_le hntop) _ ⟨hJJ ht₀, hαbase⟩
   have hcompS' : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) (n : ℕ)
       (fun r : ℝ × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
       S' (t₀, b₀) :=
     hgramAt.comp (t₀, b₀) hpair hmaps
   exact hcompS'.mono_of_mem_nhdsWithin hS'_mem
@@ -952,7 +492,7 @@ private theorem flow_pushforward_chartCoord_continuousWithinAt
     (hΦsection_joint : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E ((Φ_fam p.1 : M → M) p.2)
         (mfderiv I I (Φ_fam p.1 : M → M) p.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i p.2))
         : TangentBundle I M))
       (Set.Ico 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hΦorbit_joint : ContinuousOn (fun p : ℝ × M => (Φ_fam p.1 : M → M) p.2)
@@ -964,14 +504,14 @@ private theorem flow_pushforward_chartCoord_continuousWithinAt
         (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
           ((Φ_fam p.1 : M → M) p.2)
           (mfderiv I I (Φ_fam p.1 : M → M) p.2
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2)))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i p.2)))
       (Set.Ico 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) (t₀, b₀) := by
   classical
   set e := trivializationAt E (TangentSpace I) α with he
   set S : Set (ℝ × M) := Set.Ico 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet with hS
   set F : (ℝ × M) → TangentBundle I M := fun p : ℝ × M =>
     (TotalSpace.mk' E ((Φ_fam p.1 : M → M) p.2)
-      (mfderiv I I (Φ_fam p.1 : M → M) p.2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2))
+      (mfderiv I I (Φ_fam p.1 : M → M) p.2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i p.2))
       : TangentBundle I M) with hF
   have ht₀b₀ : (t₀, b₀) ∈ S := ⟨ht₀, hb₀⟩
   have hsec_cwa : ContinuousWithinAt F S (t₀, b₀) := hΦsection_joint.continuousWithinAt ht₀b₀
@@ -995,12 +535,12 @@ private theorem flow_pushforward_chartCoord_continuousWithinAt
     filter_upwards [hpb] with p hp
     change e.continuousLinearMapAt ℝ ((Φ_fam p.1 : M → M) p.2)
         (mfderiv I I (Φ_fam p.1 : M → M) p.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i p.2))
       = (e (F p)).2
     rw [hF, e.apply_eq_prod_continuousLinearEquivAt ℝ _ hp,
       e.coe_continuousLinearEquivAt_eq (R := ℝ) hp]
   · change e.continuousLinearMapAt ℝ ((Φ_fam t₀ : M → M) b₀)
-        (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i b₀))
+        (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i b₀))
       = (e (F (t₀, b₀))).2
     rw [hF, e.apply_eq_prod_continuousLinearEquivAt ℝ _ hαbase,
       e.coe_continuousLinearEquivAt_eq (R := ℝ) hαbase]
@@ -1010,26 +550,12 @@ omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [Boun
 private theorem chartModelBasis_repr_continuousWithinAt
     {S : Set (ℝ × M)} {p₀ : ℝ × M} {f : (ℝ × M) → E}
     (hf : ContinuousWithinAt f S p₀) (p : Fin (Module.finrank ℝ E)) :
-    ContinuousWithinAt (fun q : ℝ × M => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (f q)) p)
+    ContinuousWithinAt (fun q : ℝ × M => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (f q)) p)
       S p₀ := by
-  have hlin : Continuous (fun y : E => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr y) p) :=
+  have hlin : Continuous (fun y : E => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr y) p) :=
     ((Finsupp.lapply (R := ℝ) (M := ℝ) (α := Fin (Module.finrank ℝ E)) p).comp
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr.toLinearMap).continuous_of_finiteDimensional
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr.toLinearMap).continuous_of_finiteDimensional
   exact hlin.continuousWithinAt.comp hf (Set.mapsTo_univ _ _)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-  [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem cwa_finset_sum {ι : Type*} {N : Type*} [AddCommMonoid N] [TopologicalSpace N]
-    [ContinuousAdd N] {f : ι → (ℝ × M) → N} (s : Finset ι) {t : Set (ℝ × M)} {x : ℝ × M}
-    (h : ∀ i ∈ s, ContinuousWithinAt (f i) t x) :
-    ContinuousWithinAt (fun a : ℝ × M => ∑ i ∈ s, f i a) t x := by
-  classical
-  induction s using Finset.induction with
-  | empty => simpa using continuousWithinAt_const
-  | insert i s hi ih =>
-      simp only [Finset.sum_insert hi]
-      exact (h i (Finset.mem_insert_self i s)).add
-        (ih (fun j hj => h j (Finset.mem_insert_of_mem hj)))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
@@ -1041,7 +567,7 @@ private theorem flow_chartGramMatrix_alpha_continuousWithinAt
     (hgram0_DT : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
         (Set.Ico (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (α : M) (p q : Fin (Module.finrank ℝ E))
     (t₀ : ℝ) (ht₀ : t₀ ∈ Set.Ico 0 T) (b₀ : M) (x₀ : M)
@@ -1049,7 +575,7 @@ private theorem flow_chartGramMatrix_alpha_continuousWithinAt
     (hαbase : (Φ_fam t₀ : M → M) b₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     ContinuousWithinAt
       (fun r : ℝ × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
       (Set.Ico (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) (t₀, b₀) := by
   classical
   set S : Set (ℝ × M) := Set.Ico (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet
@@ -1078,20 +604,54 @@ private theorem flow_chartGramMatrix_alpha_continuousWithinAt
     rintro r ⟨hrS, hrpre⟩
     exact ⟨(hS_sub hrS).1, hrpre⟩
   have hgramAt : ContinuousWithinAt
-      (fun s : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT s.1) α s.2 p q)
+      (fun s : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT s.1) α s.2 p q)
       (Set.Ico (0 : ℝ) T ×ˢ eα.baseSet) (t₀, (Φ_fam t₀ : M → M) b₀) :=
     (hgram0_DT α p q).continuousWithinAt ⟨ht₀, hαbase⟩
   have hcompS' :
       ContinuousWithinAt ((fun s : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT s.1) α s.2 p q) ∘
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT s.1) α s.2 p q) ∘
         (fun r : ℝ × M => (r.1, (Φ_fam r.1 : M → M) r.2))) S' (t₀, b₀) :=
     ContinuousWithinAt.comp_of_eq hgramAt hpair hmaps rfl
   have hcompS'' : ContinuousWithinAt
       (fun r : ℝ × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
       S' (t₀, b₀) := by
     simpa only [Function.comp_def] using hcompS'
   exact hcompS''.mono_of_mem_nhdsWithin hS'_mem
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
+private theorem pullback_chartGram_eq_chart_sum
+    (g_DT : ℝ → SmoothRiemannianMetric I M)
+    (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M)) (t : ℝ)
+    (x₀ α b : M) (i j : Fin (Module.finrank ℝ E))
+    (hb : (Φ_fam t : M → M) b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
+    (hsr : (Φ_fam t : M → M) b ∈ (extChartAt I α).source) :
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT t) (Φ_fam t)) x₀ b i j =
+      ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+          ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ ((Φ_fam t : M → M) b)
+            (mfderiv I I (Φ_fam t : M → M) b
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i b)))) p *
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+          ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ ((Φ_fam t : M → M) b)
+            (mfderiv I I (Φ_fam t : M → M) b
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j b)))) q *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT t) α ((Φ_fam t : M → M) b) p q := by
+  classical
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, Geometry.Metric.Pullback.pullbackMetric_inner_eq_inner_mfderiv]
+  rw [g_inner_eq_chart_sum (I := I) (g_DT t) α hb hsr
+    (mfderiv I I (Φ_fam t : M → M) b
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i b))
+    (mfderiv I I (Φ_fam t : M → M) b
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j b))]
+  refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
+  have hgramEq : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT t) α p q
+        (extChartAt I α ((Φ_fam t : M → M) b))
+      = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT t) α ((Φ_fam t : M → M) b) p q := by
+    unfold DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE
+    rw [(extChartAt I α).left_inv hsr]
+  rw [hgramEq]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1110,12 +670,12 @@ theorem conjugating_flow_pullback_chartGram_joint_regular
     (hgram_DT : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
         (Set.Ioo (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hgram0_DT : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
         (Set.Ico (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hΦorbit_joint : ContinuousOn (fun p : ℝ × M => (Φ_fam p.1 : M → M) p.2)
       (Set.Ico 0 T ×ˢ Set.univ))
@@ -1123,19 +683,19 @@ theorem conjugating_flow_pullback_chartGram_joint_regular
       ContinuousOn (fun p : ℝ × M =>
         (TotalSpace.mk' E ((Φ_fam p.1 : M → M) p.2)
           (mfderiv I I (Φ_fam p.1 : M → M) p.2
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2)) : TangentBundle I M))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i p.2)) : TangentBundle I M))
         (Set.Ico 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (Diffeomorph.pullbackMetric (g_DT p.1) (Φ_fam p.1)) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
+            (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT p.1) (Φ_fam p.1)) x₀ p.2 i j)
         (Set.Ioo (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
     (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (Diffeomorph.pullbackMetric (g_DT p.1) (Φ_fam p.1)) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
+            (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT p.1) (Φ_fam p.1)) x₀ p.2 i j)
         (Set.Ico (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) := by
   classical
   have hjoint := conjugating_flow_jointContMDiffOn (I := I) g_DT g_bg T Φ_fam hΦode hfield_regularity
@@ -1160,15 +720,15 @@ theorem conjugating_flow_pullback_chartGram_joint_regular
     have hsummand : ∀ p q : Fin (Module.finrank ℝ E),
         ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) (n : ℕ)
           (fun r : ℝ × M =>
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
                 (mfderiv I I (Φ_fam r.1 : M → M) r.2
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
                 (mfderiv I I (Φ_fam r.1 : M → M) r.2
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
           S (t₀, b₀) := by
       intro p q
       have hVi := flow_pushforward_chartCoord_cmwa (I := I) (Set.Ioo (0 : ℝ) T) Φ_fam hjoint
@@ -1183,15 +743,15 @@ theorem conjugating_flow_pullback_chartGram_joint_regular
       exact (hri.mul hrj).mul hG
     have hsum : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) (n : ℕ)
         (fun r : ℝ × M => ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
               (mfderiv I I (Φ_fam r.1 : M → M) r.2
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
               (mfderiv I I (Φ_fam r.1 : M → M) r.2
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
         S (t₀, b₀) :=
       ContMDiffWithinAt.sum (fun p _ => ContMDiffWithinAt.sum (fun q _ => hsummand p q))
     have horbit_cwa : ContinuousWithinAt (fun r : ℝ × M => (Φ_fam r.1 : M → M) r.2) S (t₀, b₀) :=
@@ -1204,36 +764,10 @@ theorem conjugating_flow_pullback_chartGram_joint_regular
       exact ⟨hαbase', by rw [← hα]; exact hsrc0⟩
     refine hsum.congr_of_eventuallyEq ?_ ?_
     · filter_upwards [hpre] with r hr
-      obtain ⟨hbE, hsr⟩ := hr
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
-      have hexpand := g_inner_eq_chart_sum (I := I) (g_DT r.1) α hbE hsr
-        (mfderiv I I (Φ_fam r.1 : M → M) r.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2))
-        (mfderiv I I (Φ_fam r.1 : M → M) r.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2))
-      rw [hexpand]
-      refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-      have hgramEq : DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT r.1) α p q
-            (extChartAt I α ((Φ_fam r.1 : M → M) r.2))
-          = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p
-            q := by
-        unfold DifferentialGeometry.Geometry.Operator.chartGramOnE
-        rw [(extChartAt I α).left_inv hsr]
-      rw [hgramEq]
-    · obtain ⟨hbE0, hsr0⟩ : (Φ_fam t₀ : M → M) b₀ ∈ e.baseSet ∧
-          (Φ_fam t₀ : M → M) b₀ ∈ (extChartAt I α).source := ⟨hαbase', by rw [← hα]; exact hsrc0⟩
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
-      have hexpand := g_inner_eq_chart_sum (I := I) (g_DT t₀) α hbE0 hsr0
-        (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i b₀))
-        (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j b₀))
-      rw [hexpand]
-      refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-      have hgramEq : DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT t₀) α p q
-            (extChartAt I α ((Φ_fam t₀ : M → M) b₀))
-          = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT t₀) α ((Φ_fam t₀ : M → M) b₀) p q := by
-        unfold DifferentialGeometry.Geometry.Operator.chartGramOnE
-        rw [(extChartAt I α).left_inv hsr0]
-      rw [hgramEq]
+      exact pullback_chartGram_eq_chart_sum (I := I) g_DT Φ_fam r.1
+        x₀ α r.2 i j hr.1 hr.2
+    · exact pullback_chartGram_eq_chart_sum (I := I) g_DT Φ_fam t₀
+        x₀ α b₀ i j hαbase' (by rw [← hα]; exact hsrc0)
   · intro x₀ i j p₀ hp₀
     obtain ⟨ht₀, hb₀⟩ := hp₀
     set t₀ : ℝ := p₀.1
@@ -1251,15 +785,15 @@ theorem conjugating_flow_pullback_chartGram_joint_regular
     have hsummand : ∀ p q : Fin (Module.finrank ℝ E),
         ContinuousWithinAt
           (fun r : ℝ × M =>
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
                 (mfderiv I I (Φ_fam r.1 : M → M) r.2
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
               (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
                 (mfderiv I I (Φ_fam r.1 : M → M) r.2
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
           S (t₀, b₀) := by
       intro p q
       have hVi := flow_pushforward_chartCoord_continuousWithinAt (I := I) T Φ_fam x₀ i
@@ -1273,18 +807,54 @@ theorem conjugating_flow_pullback_chartGram_joint_regular
       exact (hri.mul hrj).mul hG
     have hsum : ContinuousWithinAt
         (fun r : ℝ × M => ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
               (mfderiv I I (Φ_fam r.1 : M → M) r.2
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
               (mfderiv I I (Φ_fam r.1 : M → M) r.2
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
         S (t₀, b₀) := by
-      refine cwa_finset_sum _ (fun p _ => ?_)
-      exact cwa_finset_sum _ (fun q _ => hsummand p q)
+      have hinner : ∀ p : Fin (Module.finrank ℝ E),
+          ContinuousWithinAt
+            (fun r : ℝ × M => ∑ q : Fin (Module.finrank ℝ E),
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+                (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
+                  (mfderiv I I (Φ_fam r.1 : M → M) r.2
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+                (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
+                  (mfderiv I I (Φ_fam r.1 : M → M) r.2
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+            S (t₀, b₀) := by
+        intro p
+        classical
+        induction (Finset.univ : Finset (Fin (Module.finrank ℝ E))) using Finset.induction with
+        | empty => simpa using continuousWithinAt_const
+        | insert q s hq ih =>
+            simp only [Finset.sum_insert hq]
+            exact (hsummand p q).add ih
+      classical
+      refine Finset.induction (motive := fun s : Finset (Fin (Module.finrank ℝ E)) =>
+        ContinuousWithinAt
+          (fun r : ℝ × M => ∑ p ∈ s, ∑ q : Fin (Module.finrank ℝ E),
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+              (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
+                (mfderiv I I (Φ_fam r.1 : M → M) r.2
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+              (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
+                (mfderiv I I (Φ_fam r.1 : M → M) r.2
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+          S (t₀, b₀)) ?_ ?_ Finset.univ
+      · simpa using continuousWithinAt_const
+      · intro p s hp ih
+        simp only [Finset.sum_insert hp]
+        exact (hinner p).add ih
     have horbit_cwa : ContinuousWithinAt (fun r : ℝ × M => (Φ_fam r.1 : M → M) r.2) S (t₀, b₀) :=
       (hΦorbit_joint.mono hS_sub).continuousWithinAt ht₀b₀
     have hsrc0 : α ∈ (extChartAt I α).source := mem_extChartAt_source (I := I) α
@@ -1295,36 +865,10 @@ theorem conjugating_flow_pullback_chartGram_joint_regular
       exact ⟨hαbase', by rw [← hα]; exact hsrc0⟩
     refine hsum.congr_of_eventuallyEq ?_ ?_
     · filter_upwards [hpre] with r hr
-      obtain ⟨hbE, hsr⟩ := hr
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
-      have hexpand := g_inner_eq_chart_sum (I := I) (g_DT r.1) α hbE hsr
-        (mfderiv I I (Φ_fam r.1 : M → M) r.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2))
-        (mfderiv I I (Φ_fam r.1 : M → M) r.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2))
-      rw [hexpand]
-      refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-      have hgramEq : DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT r.1) α p q
-            (extChartAt I α ((Φ_fam r.1 : M → M) r.2))
-          = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p
-            q := by
-        unfold DifferentialGeometry.Geometry.Operator.chartGramOnE
-        rw [(extChartAt I α).left_inv hsr]
-      rw [hgramEq]
-    · obtain ⟨hbE0, hsr0⟩ : (Φ_fam t₀ : M → M) b₀ ∈ e.baseSet ∧
-          (Φ_fam t₀ : M → M) b₀ ∈ (extChartAt I α).source := ⟨hαbase', by rw [← hα]; exact hsrc0⟩
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
-      have hexpand := g_inner_eq_chart_sum (I := I) (g_DT t₀) α hbE0 hsr0
-        (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i b₀))
-        (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j b₀))
-      rw [hexpand]
-      refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-      have hgramEq : DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT t₀) α p q
-            (extChartAt I α ((Φ_fam t₀ : M → M) b₀))
-          = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT t₀) α ((Φ_fam t₀ : M → M) b₀) p q := by
-        unfold DifferentialGeometry.Geometry.Operator.chartGramOnE
-        rw [(extChartAt I α).left_inv hsr0]
-      rw [hgramEq]
+      exact pullback_chartGram_eq_chart_sum (I := I) g_DT Φ_fam r.1
+        x₀ α r.2 i j hr.1 hr.2
+    · exact pullback_chartGram_eq_chart_sum (I := I) g_DT Φ_fam t₀
+        x₀ α b₀ i j hαbase' (by rw [← hα]; exact hsrc0)
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1337,13 +881,13 @@ theorem conjugating_flow_pullback_jointGram_onesided
     (hgram_DT : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT p.1) x₀ p.2 i j)
         (Set.Icc (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (Diffeomorph.pullbackMetric (g_DT p.1) (Φ_fam p.1)) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
+            (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (g_DT p.1) (Φ_fam p.1)) x₀ p.2 i j)
         (Set.Ico (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   classical
   intro x₀ i j
@@ -1365,15 +909,15 @@ theorem conjugating_flow_pullback_jointGram_onesided
   have hsummand : ∀ p q : Fin (Module.finrank ℝ E),
       ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) (n : ℕ)
         (fun r : ℝ × M =>
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
               (mfderiv I I (Φ_fam r.1 : M → M) r.2
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
             (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
               (mfderiv I I (Φ_fam r.1 : M → M) r.2
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
         S (t₀, b₀) := by
     intro p q
     have hVi := flow_pushforward_chartCoord_cmwa (I := I) (Set.Ico (0 : ℝ) T) Φ_fam hjoint
@@ -1388,15 +932,15 @@ theorem conjugating_flow_pullback_jointGram_onesided
     exact (hri.mul hrj).mul hG
   have hsum : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) (n : ℕ)
       (fun r : ℝ × M => ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
             (mfderiv I I (Φ_fam r.1 : M → M) r.2
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
             (mfderiv I I (Φ_fam r.1 : M → M) r.2
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
       S (t₀, b₀) :=
     ContMDiffWithinAt.sum (fun p _ => ContMDiffWithinAt.sum (fun q _ => hsummand p q))
   have horbit_cwa : ContinuousWithinAt (fun r : ℝ × M => (Φ_fam r.1 : M → M) r.2) S (t₀, b₀) :=
@@ -1410,31 +954,31 @@ theorem conjugating_flow_pullback_jointGram_onesided
   refine hsum.congr_of_eventuallyEq ?_ ?_
   · filter_upwards [hpre] with r hr
     obtain ⟨hbE, hsr⟩ := hr
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, Geometry.Metric.Pullback.pullbackMetric_inner_eq_inner_mfderiv]
     have hexpand := g_inner_eq_chart_sum (I := I) (g_DT r.1) α hbE hsr
-      (mfderiv I I (Φ_fam r.1 : M → M) r.2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2))
-      (mfderiv I I (Φ_fam r.1 : M → M) r.2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2))
+      (mfderiv I I (Φ_fam r.1 : M → M) r.2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i r.2))
+      (mfderiv I I (Φ_fam r.1 : M → M) r.2 (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j r.2))
     rw [hexpand]
     refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-    have hgramEq : DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT r.1) α p q
+    have hgramEq : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT r.1) α p q
           (extChartAt I α ((Φ_fam r.1 : M → M) r.2))
-        = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q := by
-      unfold DifferentialGeometry.Geometry.Operator.chartGramOnE
+        = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q := by
+      unfold DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE
       rw [(extChartAt I α).left_inv hsr]
     rw [hgramEq]
   · obtain ⟨hbE0, hsr0⟩ : (Φ_fam t₀ : M → M) b₀ ∈ e.baseSet ∧
         (Φ_fam t₀ : M → M) b₀ ∈ (extChartAt I α).source := ⟨hαbase', by rw [← hα]; exact hsrc0⟩
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, Geometry.Metric.Pullback.pullbackMetric_inner_eq_inner_mfderiv]
     have hexpand := g_inner_eq_chart_sum (I := I) (g_DT t₀) α hbE0 hsr0
-      (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i b₀))
-      (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j b₀))
+      (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i b₀))
+      (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j b₀))
     rw [hexpand]
     refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-    have hgramEq : DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT t₀) α p q
+    have hgramEq : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (g_DT t₀) α p q
           (extChartAt I α ((Φ_fam t₀ : M → M) b₀))
-        = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT t₀) α ((Φ_fam t₀ : M → M) b₀) p q := by
-      unfold DifferentialGeometry.Geometry.Operator.chartGramOnE
+        = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_DT t₀) α ((Φ_fam t₀ : M → M) b₀) p q := by
+      unfold DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE
       rw [(extChartAt I α).left_inv hsr0]
     rw [hgramEq]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

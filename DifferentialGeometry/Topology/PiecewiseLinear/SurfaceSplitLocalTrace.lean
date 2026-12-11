@@ -3,9 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitPrismChart
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitAnnulus
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitAnnulus
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitPrismChart
+
+public section
 
 open Set Topology
 
@@ -17,7 +20,7 @@ open Classical in
 theorem IsPLHomeomorphOn.isPathConnected_sdiff_of_isPLBall_subset_openSimplex
     {P D : Set E} {p : (Fin 3 → ℝ) → E}
     (hp : IsPLHomeomorphOn p (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) P)
-    (hD : IsPLBall 2 D) (hDP : D ⊆ p '' openSimplex (stdVertices 1)) :
+    (hD : IsPLBall 2 D) (hDP : D ⊆ p '' Analysis.Convex.openSimplex (stdVertices 1)) :
     IsPathConnected (P \ D) := by
   classical
   have hP : IsPLBall 2 P := ⟨p, hp⟩
@@ -112,8 +115,8 @@ theorem IsCombinatorialManifoldWithBoundary.exists_surface_split_local_traces_wi
     {r₁ r₂ : (Fin 3 → ℝ) → E}
     (hr₁ : IsPLHomeomorphOn r₁ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₁)
     (hr₂ : IsPLHomeomorphOn r₂ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₂)
-    (hΔintD₁ : Δ ⊆ r₁ '' openSimplex (stdVertices 1))
-    (hΔintD₂ : Δ ⊆ r₂ '' openSimplex (stdVertices 1))
+    (hΔintD₁ : Δ ⊆ r₁ '' Analysis.Convex.openSimplex (stdVertices 1))
+    (hΔintD₂ : Δ ⊆ r₂ '' Analysis.Convex.openSimplex (stdVertices 1))
     (hΔD₁ : Δ ⊆ D₁) (hΔD₂ : Δ ⊆ D₂) (hD₁D₂ : D₁ ∩ D₂ = Δ)
     (hD₁K : D₁ ⊆ K.space) (hD₂K : D₂ ⊆ K.space)
     (hD₁C : D₁ ⊆ C) (hD₂C : D₂ ⊆ C)
@@ -239,7 +242,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_surface_split_local_traces_wi
     exact disjoint_left.mp hNJ₁ hxinner.2 ⟨y, hy, rfl⟩
   have hq₁inner : IsPLHomeomorphOn q₁ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (D₁ ∩ N.space) := by
     rwa [hQ₁space]
-  have hΔopenQ₁ : Δ ⊆ q₁ '' openSimplex (stdVertices 1) := by
+  have hΔopenQ₁ : Δ ⊆ q₁ '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rw [hq₁.image_openSimplex_stdVertices,
       hq₁.image_stdSimplexBoundary_eq_boundaryComplex Q₁ rfl]
     intro x hxΔ
@@ -481,8 +484,8 @@ theorem IsCombinatorialManifoldWithBoundary.exists_surface_split_local_traces_wi
     {r₁ r₂ : (Fin 3 → ℝ) → E}
     (hr₁ : IsPLHomeomorphOn r₁ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₁)
     (hr₂ : IsPLHomeomorphOn r₂ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₂)
-    (hΔintD₁ : Δ ⊆ r₁ '' openSimplex (stdVertices 1))
-    (hΔintD₂ : Δ ⊆ r₂ '' openSimplex (stdVertices 1))
+    (hΔintD₁ : Δ ⊆ r₁ '' Analysis.Convex.openSimplex (stdVertices 1))
+    (hΔintD₂ : Δ ⊆ r₂ '' Analysis.Convex.openSimplex (stdVertices 1))
     (hΔD₁ : Δ ⊆ D₁) (hΔD₂ : Δ ⊆ D₂) (hD₁D₂ : D₁ ∩ D₂ = Δ)
     (hD₁K : D₁ ⊆ K.space) (hD₂K : D₂ ⊆ K.space)
     (hD₁C : D₁ ⊆ C) (hD₂C : D₂ ⊆ C)
@@ -528,8 +531,8 @@ theorem IsCombinatorialManifoldWithBoundary.exists_surface_split_local_traces
     {r₁ r₂ : (Fin 3 → ℝ) → E}
     (hr₁ : IsPLHomeomorphOn r₁ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₁)
     (hr₂ : IsPLHomeomorphOn r₂ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₂)
-    (hΔintD₁ : Δ ⊆ r₁ '' openSimplex (stdVertices 1))
-    (hΔintD₂ : Δ ⊆ r₂ '' openSimplex (stdVertices 1))
+    (hΔintD₁ : Δ ⊆ r₁ '' Analysis.Convex.openSimplex (stdVertices 1))
+    (hΔintD₂ : Δ ⊆ r₂ '' Analysis.Convex.openSimplex (stdVertices 1))
     (hΔD₁ : Δ ⊆ D₁) (hΔD₂ : Δ ⊆ D₂) (hD₁D₂ : D₁ ∩ D₂ = Δ)
     (hD₁K : D₁ ⊆ K.space) (hD₂K : D₂ ⊆ K.space)
     (hD₁C : D₁ ⊆ C) (hD₂C : D₂ ⊆ C)
@@ -567,8 +570,8 @@ theorem IsCombinatorialManifold.exists_surface_split_local_traces
     {r₁ r₂ : (Fin 3 → ℝ) → E}
     (hr₁ : IsPLHomeomorphOn r₁ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₁)
     (hr₂ : IsPLHomeomorphOn r₂ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₂)
-    (hΔintD₁ : Δ ⊆ r₁ '' openSimplex (stdVertices 1))
-    (hΔintD₂ : Δ ⊆ r₂ '' openSimplex (stdVertices 1))
+    (hΔintD₁ : Δ ⊆ r₁ '' Analysis.Convex.openSimplex (stdVertices 1))
+    (hΔintD₂ : Δ ⊆ r₂ '' Analysis.Convex.openSimplex (stdVertices 1))
     (hΔD₁ : Δ ⊆ D₁) (hΔD₂ : Δ ⊆ D₂) (hD₁D₂ : D₁ ∩ D₂ = Δ)
     (hD₁K : D₁ ⊆ K.space) (hD₂K : D₂ ⊆ K.space)
     (hD₁C : D₁ ⊆ C) (hD₂C : D₂ ⊆ C)

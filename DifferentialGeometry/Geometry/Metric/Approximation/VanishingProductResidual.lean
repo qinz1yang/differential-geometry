@@ -1,14 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductResidualBound
-import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProductLimit
-import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
+public import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
+public import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProductLimit
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductResidualBound
+public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric Filter
 open scoped Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w z
 
@@ -16,7 +21,7 @@ theorem eventually_residual_lt_of_coordinate_control
     {X : ℕ → Type u} {A : ℕ → Type v} {Y : Type w} {E : Type z}
     [∀ i, MetricSpace (X i)] [∀ i, MetricSpace (A i)] [MetricSpace Y] [MetricSpace E]
     {p : ∀ i, X i} {b : ∀ i, A i} {q : Y} {a : E} {β R ε : ℕ → ℝ}
-    (F : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (β i))
+    (F : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (β i))
     (g : ∀ i, PointedBallApprox (p i) q (R i) (ε i))
     (e : Y ≃ᵢ E) (he : e q = a)
     (hβ : Tendsto β atTop (𝓝 0)) (hε : Tendsto ε atTop (𝓝 0))
@@ -58,12 +63,12 @@ theorem PointedGHConverges.exists_subsequence_with_vanishing_tested_residual
     [∀ i, MetricSpace (X i)] [∀ i, MetricSpace (A i)] [MetricSpace Y]
     [CompleteSpace Y] [ProperSpace Y] {p : ∀ i, X i} {b : ∀ i, A i} {q : Y}
     {β : ℕ → ℝ} {n : ℕ} (hn : 1 ≤ n) (h : PointedGHConverges p q)
-    (F : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), b i)) (β i))
+    (F : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin n)), b i)) (β i))
     (hβ : Tendsto β atTop (𝓝 0))
     (hsegments : ∀ x y : Y, ∃ f : unitInterval → Y,
       Continuous f ∧ f 0 = x ∧ f 1 = y ∧
       ∀ s t, dist (f s) (f t) = dist x y * dist s t)
-    (hcomp : fourPointComparison 0 (univ : Set Y))
+    (hcomp : Comparison.fourPointComparison 0 (univ : Set Y))
     (hdim : dimH (univ : Set Y) ≤ n) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ S r : ℝ, 0 < r →
       ∀ᶠ i in atTop, ∀ x : X (φ i), dist x (p (φ i)) ≤ S →
@@ -74,7 +79,7 @@ theorem PointedGHConverges.exists_subsequence_with_vanishing_tested_residual
   let := hpW
   let := hcW
   let : Subsingleton W := e.subsingleton_euclidean_factor_of_polynomial_nets q w he hsegments
-    (polynomial_nets_of_nonnegative_comparison
+    (Comparison.polynomial_nets_of_nonnegative_comparison
       (arbitrarily_short_curves_of_metric_segments hsegments) hcomp hn hdim q)
   let : Unique W := ⟨⟨w⟩, fun y => Subsingleton.elim y w⟩
   let f := e.trans (IsometryEquiv.withLpProdUnique 2 (EuclideanSpace ℝ (Fin n)) W)
@@ -82,4 +87,4 @@ theorem PointedGHConverges.exists_subsequence_with_vanishing_tested_residual
   exact ⟨φ, hφ, eventually_residual_lt_of_coordinate_control
     (fun i => F (φ i)) g f hf (hβ.comp hφ.tendsto_atTop) hε hR hcontrol⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -3,8 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import DifferentialGeometry.External.Schoenflies.CrosscutCells
+
+public section
 
 open Set
 
@@ -37,13 +44,5 @@ private theorem mapsTo_inside (e : Plane ≃ₜ Plane) (C : Set Plane) :
   · rw [← e.image_compl, ← e.image_connectedComponentIn hx.1]
     exact ((Metric.isCompact_of_isClosed_isBounded isClosed_closure hx.2.closure).image
       e.continuous).isBounded.subset (image_mono subset_closure)
-
-theorem image_inside (e : Plane ≃ₜ Plane) (C : Set Plane) :
-    e '' inside C = inside (e '' C) := by
-  apply Subset.antisymm (mapsTo_inside e C).image_subset
-  intro y hy
-  have hx := mapsTo_inside e.symm (e '' C) hy
-  simp only [image_image, e.symm_apply_apply, image_id'] at hx
-  exact ⟨e.symm y, hx, e.apply_symm_apply y⟩
 
 end DifferentialGeometry.Topology.PlanarJordan

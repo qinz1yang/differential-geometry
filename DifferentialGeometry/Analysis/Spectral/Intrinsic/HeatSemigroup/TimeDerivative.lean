@@ -1,13 +1,17 @@
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupContinuity
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.Calculus.Deriv.Slope
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
+public import DifferentialGeometry.Analysis.Calculus.ExpBounds
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 
@@ -16,38 +20,21 @@ open scoped RealInnerProductSpace InnerProductSpace BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
-namespace Parabolic
+namespace Spectral.Intrinsic.HeatSemigroup
 
 variable {ι : Type*} {X : Type*} [NormedAddCommGroup X]
   [InnerProductSpace ℝ X] [CompleteSpace X]
 
 theorem expFactorDeriv_le {a t : ℝ} (ht : 0 < t) :
     a * Real.exp (-a * t) ≤ 1 / (Real.exp 1 * t) := by
-  have hbound : Real.exp 1 * (a * t) ≤ Real.exp (a * t) := Real.exp_one_mul_le_exp
-  have hexp_pos : (0 : ℝ) < Real.exp (a * t) := Real.exp_pos _
-  have het_pos : (0 : ℝ) < Real.exp 1 * t := mul_pos (Real.exp_pos 1) ht
-  rw [le_div_iff₀ het_pos]
-  have hexp_neg : Real.exp (-a * t) = (Real.exp (a * t))⁻¹ := by
-    rw [← Real.exp_neg]; ring_nf
-  rw [hexp_neg]
-  rw [mul_comm (Real.exp 1) t]
-  have hkey : a * (Real.exp (a * t))⁻¹ * (t * Real.exp 1) =
-      (Real.exp 1 * (a * t)) * (Real.exp (a * t))⁻¹ := by ring
-  rw [hkey]
-  rw [mul_inv_le_iff₀ hexp_pos, one_mul]
-  exact hbound
-
-theorem abs_expFactorDeriv_le_of_ge {a τ s : ℝ} (ha : 0 ≤ a) (hτ : 0 < τ)
-    (hs : τ ≤ s) :
-    |a * Real.exp (-a * s)| ≤ 1 / (Real.exp 1 * τ) := by
-  have hs_pos : 0 < s := lt_of_lt_of_le hτ hs
-  have hnn : 0 ≤ a * Real.exp (-a * s) := mul_nonneg ha (Real.exp_pos _).le
-  rw [abs_of_nonneg hnn]
-  refine le_trans (expFactorDeriv_le hs_pos) ?_
-  have heτ_pos : (0 : ℝ) < Real.exp 1 * τ := mul_pos (Real.exp_pos 1) hτ
-  have hmono : Real.exp 1 * τ ≤ Real.exp 1 * s :=
-    mul_le_mul_of_nonneg_left hs (Real.exp_pos 1).le
-  exact one_div_le_one_div_of_le heτ_pos hmono
+  by_cases ha : 0 ≤ a
+  · exact (abs_le.mp
+      ((DifferentialGeometry.Analysis.Calculus.abs_exp_neg_mul_le_and_lipschitzOn
+        ha ht).1 t le_rfl)).2
+  · have hneg : a * Real.exp (-a * t) < 0 :=
+      mul_neg_of_neg_of_pos (lt_of_not_ge ha) (Real.exp_pos _)
+    have hpos : 0 < 1 / (Real.exp 1 * t) := by positivity
+    linarith
 
 theorem expFactor_hasDerivAt (a t : ℝ) :
     HasDerivAt (fun s : ℝ => Real.exp (-a * s)) (-a * Real.exp (-a * t)) t := by
@@ -64,27 +51,12 @@ theorem expFactor_differentiable (a : ℝ) :
 theorem abs_expFactor_sub_le {a τ u w : ℝ} (ha : 0 ≤ a) (hτ : 0 < τ)
     (hu : τ ≤ u) (hw : τ ≤ w) :
     |Real.exp (-a * w) - Real.exp (-a * u)| ≤
-      (1 / (Real.exp 1 * τ)) * |w - u| := by
-  have hconv : Convex ℝ (Ici τ) := convex_Ici τ
-  have hdiff : ∀ x ∈ Ici τ, DifferentiableAt ℝ (fun s : ℝ => Real.exp (-a * s)) x :=
-    fun x _ => (expFactor_hasDerivAt a x).differentiableAt
-  have hbound : ∀ x ∈ Ici τ,
-      ‖deriv (fun s : ℝ => Real.exp (-a * s)) x‖ ≤ 1 / (Real.exp 1 * τ) := by
-    intro x hx
-    rw [(expFactor_hasDerivAt a x).deriv]
-    have hxτ : τ ≤ x := hx
-    have := abs_expFactorDeriv_le_of_ge ha hτ hxτ
-    rw [Real.norm_eq_abs]
-    rw [show (-a * Real.exp (-a * x)) = -(a * Real.exp (-a * x)) by ring, abs_neg]
-    exact this
-  have hmvt := Convex.norm_image_sub_le_of_norm_deriv_le
-    (f := fun s : ℝ => Real.exp (-a * s)) hdiff hbound hconv
-    (mem_Ici.mpr hu) (mem_Ici.mpr hw)
-  rw [Real.norm_eq_abs, Real.norm_eq_abs] at hmvt
-  exact hmvt
+      (1 / (Real.exp 1 * τ)) * |w - u| :=
+  (DifferentialGeometry.Analysis.Calculus.abs_exp_neg_mul_le_and_lipschitzOn
+    ha hτ).2 u w hu hw
 
 def heatDerivCoeff (lam : ι → ℝ) (t : ℝ) (i : ι) : ℝ :=
-  -(lam i) * heatCoeff lam t i
+  -(lam i) * Parabolic.heatCoeff lam t i
 
 lemma heatDerivCoeff_def (lam : ι → ℝ) (t : ℝ) (i : ι) :
     heatDerivCoeff lam t i = -(lam i) * Real.exp (-(lam i) * t) := rfl
@@ -94,7 +66,8 @@ lemma abs_heatDerivCoeff_le {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
     |heatDerivCoeff lam t i| ≤ 1 / (Real.exp 1 * t) := by
   rw [heatDerivCoeff_def, show (-(lam i) * Real.exp (-(lam i) * t)) =
     -((lam i) * Real.exp (-(lam i) * t)) by ring, abs_neg]
-  exact abs_expFactorDeriv_le_of_ge (hlam i) ht (le_refl t)
+  exact (DifferentialGeometry.Analysis.Calculus.abs_exp_neg_mul_le_and_lipschitzOn
+    (hlam i) ht).1 t le_rfl
 
 lemma summable_heatDerivTerm (b : HilbertBasis ι ℝ X) {lam : ι → ℝ}
     (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 < t) (v : X) :
@@ -110,7 +83,7 @@ lemma summable_heatDerivTerm (b : HilbertBasis ι ℝ X) {lam : ι → ℝ}
   have h_sq_summable : Summable
       (fun i : ι => (heatDerivCoeff lam t i * ⟪b i, v⟫_ℝ) ^ 2) := by
     refine Summable.of_nonneg_of_le ?_ ?_
-      ((summable_basis_real_inner_sq b v).mul_left (C ^ 2))
+      ((Parabolic.summable_basis_real_inner_sq b v).mul_left (C ^ 2))
     · intro i; positivity
     · intro i
       have h_coeff_le : |heatDerivCoeff lam t i| ≤ C := abs_heatDerivCoeff_le hlam ht i
@@ -171,7 +144,7 @@ theorem abstractSpectralSemigroupDeriv_repr_apply (b : HilbertBasis ι ℝ X)
     · simp [hji, Ne.symm hji]
   rw [heq, tsum_ite_eq]
 
-private theorem abstractSpectralSemigroupDeriv_map_add (b : HilbertBasis ι ℝ X)
+theorem abstractSpectralSemigroupDeriv_map_add (b : HilbertBasis ι ℝ X)
     {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 < t)
     (v w : X) :
     abstractSpectralSemigroupDeriv b lam t (v + w) =
@@ -199,7 +172,7 @@ private theorem abstractSpectralSemigroupDeriv_map_add (b : HilbertBasis ι ℝ 
         abstractSpectralSemigroupDeriv_repr_apply b hlam ht,
         abstractSpectralSemigroupDeriv_repr_apply b hlam ht]
 
-private theorem abstractSpectralSemigroupDeriv_map_smul (b : HilbertBasis ι ℝ X)
+theorem abstractSpectralSemigroupDeriv_map_smul (b : HilbertBasis ι ℝ X)
     {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 < t)
     (c : ℝ) (v : X) :
     abstractSpectralSemigroupDeriv b lam t (c • v) =
@@ -230,7 +203,7 @@ theorem norm_abstractSpectralSemigroupDeriv_le (b : HilbertBasis ι ℝ X)
   have hcoeff_summable : Summable
       (fun i : ι => (heatDerivCoeff lam t i * ⟪b i, v⟫_ℝ) ^ 2) := by
     refine Summable.of_nonneg_of_le (fun i => sq_nonneg _) (fun i => ?_)
-      ((summable_basis_real_inner_sq b v).mul_left (C ^ 2))
+      ((Parabolic.summable_basis_real_inner_sq b v).mul_left (C ^ 2))
     have hcoeff := abs_heatDerivCoeff_le hlam ht i
     have hcoeff_sq : (heatDerivCoeff lam t i) ^ 2 ≤ C ^ 2 := by
       have := sq_le_sq' (neg_le_of_abs_le hcoeff) (le_of_abs_le hcoeff)
@@ -246,7 +219,7 @@ theorem norm_abstractSpectralSemigroupDeriv_le (b : HilbertBasis ι ℝ X)
       funext i
       rw [mul_smul]
     rw [heq]
-    exact orthonormal_norm_sq_eq_tsum_sq b _ hcoeff_summable
+    exact Parabolic.orthonormal_norm_sq_eq_tsum_sq b _ hcoeff_summable
   have hv_sq : ‖v‖ ^ 2 = ∑' i : ι, (⟪b i, v⟫_ℝ) ^ 2 := by
     have hparseval := b.tsum_inner_mul_inner v v
     have hinner : ⟪v, v⟫_ℝ = ‖v‖ ^ 2 := real_inner_self_eq_norm_sq v
@@ -260,7 +233,7 @@ theorem norm_abstractSpectralSemigroupDeriv_le (b : HilbertBasis ι ℝ X)
       ∑' i : ι, (heatDerivCoeff lam t i * ⟪b i, v⟫_ℝ) ^ 2 ≤
         ∑' i : ι, C ^ 2 * (⟪b i, v⟫_ℝ) ^ 2 := by
     refine Summable.tsum_le_tsum (fun i => ?_) hcoeff_summable
-      ((summable_basis_real_inner_sq b v).mul_left (C ^ 2))
+      ((Parabolic.summable_basis_real_inner_sq b v).mul_left (C ^ 2))
     have hcoeff := abs_heatDerivCoeff_le hlam ht i
     have hcoeff_sq : (heatDerivCoeff lam t i) ^ 2 ≤ C ^ 2 := by
       have := sq_le_sq' (neg_le_of_abs_le hcoeff) (le_of_abs_le hcoeff)
@@ -291,26 +264,18 @@ def abstractSpectralSemigroupDerivCLM (b : HilbertBasis ι ℝ X)
       abstractSpectralSemigroupDeriv b lam t v :=
   rfl
 
-theorem abstractSpectralSemigroupDerivCLM_opNorm_le
-    (b : HilbertBasis ι ℝ X) {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
-    (t : ℝ) (ht : 0 < t) :
-    ‖abstractSpectralSemigroupDerivCLM b hlam t ht‖ ≤
-      1 / (Real.exp 1 * t) := by
-  refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) (fun v => ?_)
-  exact norm_abstractSpectralSemigroupDeriv_le b hlam ht v
-
 theorem abstractSpectralSemigroupDeriv_add (b : HilbertBasis ι ℝ X)
     {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t s : ℝ}
     (ht : 0 < t) (hs : 0 ≤ s) (v : X) :
     abstractSpectralSemigroupDeriv b lam (t + s) v =
-      abstractSpectralSemigroup b hlam s
+      Parabolic.abstractSpectralSemigroup b hlam s
         (abstractSpectralSemigroupDeriv b lam t v) := by
   apply b.repr.injective
   ext i
   rw [abstractSpectralSemigroupDeriv_repr_apply b hlam (add_pos_of_pos_of_nonneg ht hs),
-    abstractSpectralSemigroup_repr_apply b hlam hs,
+    Parabolic.abstractSpectralSemigroup_repr_apply b hlam hs,
     abstractSpectralSemigroupDeriv_repr_apply b hlam ht]
-  simp only [heatDerivCoeff_def, heatCoeff_def]
+  simp only [heatDerivCoeff_def, Parabolic.heatCoeff_def]
   rw [show -(lam i) * (t + s) = -(lam i) * t + -(lam i) * s by ring,
     Real.exp_add]
   ring
@@ -327,26 +292,26 @@ theorem abstractSpectralSemigroupDeriv_continuousOn (b : HilbertBasis ι ℝ X)
   have hta : 0 < t - a := sub_pos.mpr hat
   set w : X := abstractSpectralSemigroupDeriv b lam a v with hw_def
   have hsemigroup : ContinuousAt
-      (fun q : ℝ => abstractSpectralSemigroup b hlam q w) (t - a) :=
-    (abstractSpectralSemigroup_continuousOn b hlam w).continuousAt
+      (fun q : ℝ => Parabolic.abstractSpectralSemigroup b hlam q w) (t - a) :=
+    (Parabolic.abstractSpectralSemigroup_continuousOn b hlam w).continuousAt
       (Ici_mem_nhds hta)
   have hcomp : ContinuousAt
-      (fun q : ℝ => abstractSpectralSemigroup b hlam (q - a) w) t := by
+      (fun q : ℝ => Parabolic.abstractSpectralSemigroup b hlam (q - a) w) t := by
     have hsub : ContinuousAt (fun q : ℝ => q - a) t :=
       continuousAt_id.sub continuousAt_const
     exact hsemigroup.comp_of_eq hsub rfl
   have heq : (fun q : ℝ => abstractSpectralSemigroupDeriv b lam q v) =ᶠ[𝓝 t]
-      (fun q : ℝ => abstractSpectralSemigroup b hlam (q - a) w) := by
+      (fun q : ℝ => Parabolic.abstractSpectralSemigroup b hlam (q - a) w) := by
     filter_upwards [Ioi_mem_nhds hat] with q hq
     calc
       abstractSpectralSemigroupDeriv b lam q v =
           abstractSpectralSemigroupDeriv b lam (a + (q - a)) v := by
             congr 2
             ring
-      _ = abstractSpectralSemigroup b hlam (q - a)
+      _ = Parabolic.abstractSpectralSemigroup b hlam (q - a)
           (abstractSpectralSemigroupDeriv b lam a v) :=
         abstractSpectralSemigroupDeriv_add b hlam ha (sub_nonneg.mpr hq.le) v
-      _ = abstractSpectralSemigroup b hlam (q - a) w := by rw [hw_def]
+      _ = Parabolic.abstractSpectralSemigroup b hlam (q - a) w := by rw [hw_def]
   exact (hcomp.congr_of_eventuallyEq heq).continuousWithinAt
 
 theorem abstractSpectralSemigroupDeriv_continuousOn_uncurry
@@ -361,13 +326,13 @@ theorem abstractSpectralSemigroupDeriv_continuousOn_uncurry
   have hat : a < t := by rw [ha_def]; linarith
   have hta : 0 < t - a := sub_pos.mpr hat
   let D := abstractSpectralSemigroupDerivCLM b hlam a ha
-  let S : QuasiLinear.BoundedC0Semigroup X :=
-    { toFun := abstractSpectralSemigroup b hlam
-      apply_zero := abstractSpectralSemigroup_apply_zero b hlam
+  let S : Parabolic.QuasiLinear.BoundedC0Semigroup X :=
+    { toFun := Parabolic.abstractSpectralSemigroup b hlam
+      apply_zero := Parabolic.abstractSpectralSemigroup_apply_zero b hlam
       apply_add := fun _ _ hq hs =>
-        abstractSpectralSemigroup_apply_add b hlam hq hs
-      opNorm_le_one := fun q _ => abstractSpectralSemigroup_opNorm_le_one b hlam q
-      continuousOn_apply := abstractSpectralSemigroup_continuousOn b hlam }
+        Parabolic.abstractSpectralSemigroup_apply_add b hlam hq hs
+      opNorm_le_one := fun q _ => Parabolic.abstractSpectralSemigroup_opNorm_le_one b hlam q
+      continuousOn_apply := Parabolic.abstractSpectralSemigroup_continuousOn b hlam }
   have hS : ContinuousAt (fun p : ℝ × X => S p.1 p.2) (t - a, D v) :=
     S.continuousOn_uncurry.continuousAt
       (prod_mem_nhds (Ici_mem_nhds hta) univ_mem)
@@ -382,36 +347,36 @@ theorem abstractSpectralSemigroupDeriv_continuousOn_uncurry
         𝓝 (t, v)] fun p => S (p.1 - a) (D p.2) := by
     filter_upwards [prod_mem_nhds (Ioi_mem_nhds hat) univ_mem] with p hp
     change abstractSpectralSemigroupDeriv b lam p.1 p.2 =
-      abstractSpectralSemigroup b hlam (p.1 - a)
+      Parabolic.abstractSpectralSemigroup b hlam (p.1 - a)
         (abstractSpectralSemigroupDeriv b lam a p.2)
     calc
       abstractSpectralSemigroupDeriv b lam p.1 p.2 =
           abstractSpectralSemigroupDeriv b lam (a + (p.1 - a)) p.2 := by
         congr 2
         ring
-      _ = abstractSpectralSemigroup b hlam (p.1 - a)
+      _ = Parabolic.abstractSpectralSemigroup b hlam (p.1 - a)
           (abstractSpectralSemigroupDeriv b lam a p.2) :=
         abstractSpectralSemigroupDeriv_add b hlam ha (sub_nonneg.mpr hp.1.le) p.2
   exact (hcomp.congr_of_eventuallyEq heq).continuousWithinAt
 
 private def slopeMinusDerivCoeff (lam : ι → ℝ) (t s : ℝ) (i : ι) : ℝ :=
-  (s - t)⁻¹ * (heatCoeff lam s i - heatCoeff lam t i) - heatDerivCoeff lam t i
+  (s - t)⁻¹ * (Parabolic.heatCoeff lam s i - Parabolic.heatCoeff lam t i) - heatDerivCoeff lam t i
 
 private lemma slopeMinusDeriv_eq_tsum (b : HilbertBasis ι ℝ X) {lam : ι → ℝ}
     (hlam : ∀ i, 0 ≤ lam i) {t s : ℝ} (ht : 0 < t) (hs : 0 ≤ s) (v : X) :
-    (s - t)⁻¹ • (abstractSpectralSemigroup b hlam s v -
-        abstractSpectralSemigroup b hlam t v) -
+    (s - t)⁻¹ • (Parabolic.abstractSpectralSemigroup b hlam s v -
+        Parabolic.abstractSpectralSemigroup b hlam t v) -
         abstractSpectralSemigroupDeriv b lam t v =
       ∑' i : ι, slopeMinusDerivCoeff lam t s i • ⟪b i, v⟫_ℝ • b i := by
-  rw [abstractSpectralSemigroup_apply_of_nonneg b hlam hs,
-    abstractSpectralSemigroup_apply_of_nonneg b hlam ht.le,
+  rw [Parabolic.abstractSpectralSemigroup_apply_of_nonneg b hlam hs,
+    Parabolic.abstractSpectralSemigroup_apply_of_nonneg b hlam ht.le,
     abstractSpectralSemigroupDeriv_def]
-  have hSs := summable_heatTerm b hlam hs v
-  have hSt := summable_heatTerm b hlam ht.le v
+  have hSs := Parabolic.summable_heatTerm b hlam hs v
+  have hSt := Parabolic.summable_heatTerm b hlam ht.le v
   have hSd := summable_heatDerivTerm b hlam ht v
-  have hslope : (s - t)⁻¹ • ((∑' i : ι, heatCoeff lam s i • ⟪b i, v⟫_ℝ • b i) -
-        ∑' i : ι, heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i) =
-      ∑' i : ι, ((s - t)⁻¹ * (heatCoeff lam s i - heatCoeff lam t i)) •
+  have hslope : (s - t)⁻¹ • ((∑' i : ι, Parabolic.heatCoeff lam s i • ⟪b i, v⟫_ℝ • b i) -
+        ∑' i : ι, Parabolic.heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i) =
+      ∑' i : ι, ((s - t)⁻¹ * (Parabolic.heatCoeff lam s i - Parabolic.heatCoeff lam t i)) •
         ⟪b i, v⟫_ℝ • b i := by
     rw [← hSs.tsum_sub hSt, ← (hSs.sub hSt).tsum_const_smul ((s - t)⁻¹)]
     apply tsum_congr
@@ -420,7 +385,7 @@ private lemma slopeMinusDeriv_eq_tsum (b : HilbertBasis ι ℝ X) {lam : ι → 
     module
   rw [hslope]
   have hSslope : Summable (fun i : ι =>
-      ((s - t)⁻¹ * (heatCoeff lam s i - heatCoeff lam t i)) • ⟪b i, v⟫_ℝ • b i) := by
+      ((s - t)⁻¹ * (Parabolic.heatCoeff lam s i - Parabolic.heatCoeff lam t i)) • ⟪b i, v⟫_ℝ • b i) := by
     refine ((hSs.sub hSt).const_smul ((s - t)⁻¹)).congr ?_
     intro i
     rw [smul_sub]
@@ -433,11 +398,11 @@ private lemma slopeMinusDeriv_eq_tsum (b : HilbertBasis ι ℝ X) {lam : ι → 
 
 private lemma slopeMinusDerivCoeff_tendsto (lam : ι → ℝ) (t : ℝ) (i : ι) :
     Tendsto (fun s : ℝ => slopeMinusDerivCoeff lam t s i) (𝓝[≠] t) (𝓝 0) := by
-  have hderiv : HasDerivAt (fun s : ℝ => heatCoeff lam s i) (heatDerivCoeff lam t i) t := by
+  have hderiv : HasDerivAt (fun s : ℝ => Parabolic.heatCoeff lam s i) (heatDerivCoeff lam t i) t := by
     have := expFactor_hasDerivAt (lam i) t
     exact this
   have hslope := hderiv.tendsto_slope
-  have hslope' : Tendsto (fun s : ℝ => (s - t)⁻¹ * (heatCoeff lam s i - heatCoeff lam t i))
+  have hslope' : Tendsto (fun s : ℝ => (s - t)⁻¹ * (Parabolic.heatCoeff lam s i - Parabolic.heatCoeff lam t i))
       (𝓝[≠] t) (𝓝 (heatDerivCoeff lam t i)) := by
     refine hslope.congr ?_
     intro s
@@ -451,18 +416,18 @@ private lemma abs_slopeMinusDerivCoeff_le {lam : ι → ℝ} (hlam : ∀ i, 0 �
   have hτ_pos : 0 < t / 2 := by linarith
   have ht_lo : t / 2 ≤ t := by linarith
   have hslope_bound :
-      |(s - t)⁻¹ * (heatCoeff lam s i - heatCoeff lam t i)| ≤ 1 / (Real.exp 1 * (t / 2)) := by
+      |(s - t)⁻¹ * (Parabolic.heatCoeff lam s i - Parabolic.heatCoeff lam t i)| ≤ 1 / (Real.exp 1 * (t / 2)) := by
     rw [abs_mul, abs_inv]
     have hmvt := abs_expFactor_sub_le (a := lam i) (τ := t / 2) (u := t) (w := s)
       (hlam i) hτ_pos ht_lo hs_lo
     have hcoeff_diff :
-        |heatCoeff lam s i - heatCoeff lam t i| ≤
+        |Parabolic.heatCoeff lam s i - Parabolic.heatCoeff lam t i| ≤
           (1 / (Real.exp 1 * (t / 2))) * |s - t| := by
-      simpa only [heatCoeff_def] using hmvt
+      simpa only [Parabolic.heatCoeff_def] using hmvt
     have hne' : |s - t| ≠ 0 := by
       rw [abs_ne_zero]; exact sub_ne_zero.mpr hsne
     rw [inv_mul_le_iff₀ (abs_pos.mpr (sub_ne_zero.mpr hsne))]
-    calc |heatCoeff lam s i - heatCoeff lam t i|
+    calc |Parabolic.heatCoeff lam s i - Parabolic.heatCoeff lam t i|
         ≤ (1 / (Real.exp 1 * (t / 2))) * |s - t| := hcoeff_diff
       _ = |s - t| * (1 / (Real.exp 1 * (t / 2))) := by ring
   have hderiv_bound : |heatDerivCoeff lam t i| ≤ 1 / (Real.exp 1 * (t / 2)) := by
@@ -472,9 +437,9 @@ private lemma abs_slopeMinusDerivCoeff_le {lam : ι → ℝ} (hlam : ∀ i, 0 �
       mul_le_mul_of_nonneg_left (by linarith) (Real.exp_pos 1).le
     exact one_div_le_one_div_of_le het_pos hmono
   calc |slopeMinusDerivCoeff lam t s i|
-      = |(s - t)⁻¹ * (heatCoeff lam s i - heatCoeff lam t i) - heatDerivCoeff lam t i| := by
+      = |(s - t)⁻¹ * (Parabolic.heatCoeff lam s i - Parabolic.heatCoeff lam t i) - heatDerivCoeff lam t i| := by
         rw [slopeMinusDerivCoeff]
-    _ ≤ |(s - t)⁻¹ * (heatCoeff lam s i - heatCoeff lam t i)| + |heatDerivCoeff lam t i| :=
+    _ ≤ |(s - t)⁻¹ * (Parabolic.heatCoeff lam s i - Parabolic.heatCoeff lam t i)| + |heatDerivCoeff lam t i| :=
         abs_sub _ _
     _ ≤ 1 / (Real.exp 1 * (t / 2)) + 1 / (Real.exp 1 * (t / 2)) :=
         add_le_add hslope_bound hderiv_bound
@@ -483,8 +448,8 @@ private lemma abs_slopeMinusDerivCoeff_le {lam : ι → ℝ} (hlam : ∀ i, 0 �
 private theorem slopeMinusDeriv_normSq_tendsto_zero (b : HilbertBasis ι ℝ X)
     {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 < t) (v : X) :
     Tendsto (fun s : ℝ =>
-        ‖(s - t)⁻¹ • (abstractSpectralSemigroup b hlam s v -
-            abstractSpectralSemigroup b hlam t v) -
+        ‖(s - t)⁻¹ • (Parabolic.abstractSpectralSemigroup b hlam s v -
+            Parabolic.abstractSpectralSemigroup b hlam t v) -
             abstractSpectralSemigroupDeriv b lam t v‖ ^ 2)
       (𝓝[≠] t) (𝓝 0) := by
   set Cb : ℝ := (2 / (Real.exp 1 * (t / 2))) ^ 2 with hCb_def
@@ -492,7 +457,7 @@ private theorem slopeMinusDeriv_normSq_tendsto_zero (b : HilbertBasis ι ℝ X)
   set fmode : ℝ → ι → ℝ := fun s i =>
     (slopeMinusDerivCoeff lam t s i * ⟪b i, v⟫_ℝ) ^ 2 with hfmode_def
   have hbound_summable : Summable bound := by
-    rw [hbound_def]; exact (summable_basis_real_inner_sq b v).mul_left Cb
+    rw [hbound_def]; exact (Parabolic.summable_basis_real_inner_sq b v).mul_left Cb
   have hpermode : ∀ i : ι, Tendsto (fun s : ℝ => fmode s i) (𝓝[≠] t) (𝓝 0) := by
     intro i
     rw [hfmode_def]
@@ -504,8 +469,8 @@ private theorem slopeMinusDeriv_normSq_tendsto_zero (b : HilbertBasis ι ℝ X)
     have hsq := this.pow 2
     simpa using hsq
   have h_event : ∀ᶠ s : ℝ in 𝓝[≠] t,
-      (‖(s - t)⁻¹ • (abstractSpectralSemigroup b hlam s v -
-          abstractSpectralSemigroup b hlam t v) -
+      (‖(s - t)⁻¹ • (Parabolic.abstractSpectralSemigroup b hlam s v -
+          Parabolic.abstractSpectralSemigroup b hlam t v) -
           abstractSpectralSemigroupDeriv b lam t v‖ ^ 2 = ∑' i, fmode s i) ∧
       (∀ i, ‖fmode s i‖ ≤ bound i) := by
     have h_Ioo : Ioo (t / 2) (3 * t / 2) ∈ 𝓝 t := by
@@ -535,7 +500,7 @@ private theorem slopeMinusDeriv_normSq_tendsto_zero (b : HilbertBasis ι ℝ X)
             = (slopeMinusDerivCoeff lam t s i) ^ 2 * (⟪b i, v⟫_ℝ) ^ 2 := by ring
           _ ≤ Cb * (⟪b i, v⟫_ℝ) ^ 2 :=
               mul_le_mul_of_nonneg_right hc_sq (sq_nonneg _)
-      rw [orthonormal_norm_sq_eq_tsum_sq b _ hf_sq_summable]
+      rw [Parabolic.orthonormal_norm_sq_eq_tsum_sq b _ hf_sq_summable]
     · intro i
       rw [hfmode_def, hbound_def]
       rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
@@ -558,13 +523,13 @@ private theorem slopeMinusDeriv_normSq_tendsto_zero (b : HilbertBasis ι ℝ X)
 
 theorem abstractSpectralSemigroup_hasDerivAt (b : HilbertBasis ι ℝ X)
     {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 < t) (v : X) :
-    HasDerivAt (fun u : ℝ => abstractSpectralSemigroup b hlam u v)
+    HasDerivAt (fun u : ℝ => Parabolic.abstractSpectralSemigroup b hlam u v)
       (abstractSpectralSemigroupDeriv b lam t v) t := by
   rw [hasDerivAt_iff_tendsto_slope]
   have hsq := slopeMinusDeriv_normSq_tendsto_zero b hlam ht v
   have hnorm : Tendsto (fun s : ℝ =>
-      ‖(s - t)⁻¹ • (abstractSpectralSemigroup b hlam s v -
-          abstractSpectralSemigroup b hlam t v) -
+      ‖(s - t)⁻¹ • (Parabolic.abstractSpectralSemigroup b hlam s v -
+          Parabolic.abstractSpectralSemigroup b hlam t v) -
           abstractSpectralSemigroupDeriv b lam t v‖) (𝓝[≠] t) (𝓝 0) := by
     have hsqrt := (Real.continuous_sqrt.tendsto 0).comp hsq
     rw [Real.sqrt_zero] at hsqrt
@@ -572,8 +537,8 @@ theorem abstractSpectralSemigroup_hasDerivAt (b : HilbertBasis ι ℝ X)
     intro s
     rw [Function.comp_apply, Real.sqrt_sq (norm_nonneg _)]
   have hX : Tendsto (fun s : ℝ =>
-      (s - t)⁻¹ • (abstractSpectralSemigroup b hlam s v -
-          abstractSpectralSemigroup b hlam t v) -
+      (s - t)⁻¹ • (Parabolic.abstractSpectralSemigroup b hlam s v -
+          Parabolic.abstractSpectralSemigroup b hlam t v) -
           abstractSpectralSemigroupDeriv b lam t v) (𝓝[≠] t) (𝓝 0) :=
     (tendsto_zero_iff_norm_tendsto_zero).mpr hnorm
   have hX' := hX.add (tendsto_const_nhds
@@ -583,18 +548,17 @@ theorem abstractSpectralSemigroup_hasDerivAt (b : HilbertBasis ι ℝ X)
   intro s
   rw [slope_def_module, sub_add_cancel]
 
-end Parabolic
+end Spectral.Intrinsic.HeatSemigroup
 end Analysis
 
 namespace Analysis
 namespace Spectral
 
-open Bundle Manifold MeasureTheory
-open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open Bundle _root_.Manifold MeasureTheory
+open scoped _root_.Manifold _root_.Topology ContDiff
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -613,11 +577,11 @@ theorem tensorHeatSemigroup_hasDerivAt
     {t : ℝ} (ht : 0 < t) (u₀ : TensorL2 r s g) :
     HasDerivAt
       (fun u : ℝ => tensorHeatSemigroup (I := I) (M := M) g r s u u₀)
-      (DifferentialGeometry.Analysis.Parabolic.abstractSpectralSemigroupDeriv
+      (DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.abstractSpectralSemigroupDeriv
         (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s))
-        (TensorEigenIdx.lambda (I := I) (M := M)) t u₀) t :=
-  DifferentialGeometry.Analysis.Parabolic.abstractSpectralSemigroup_hasDerivAt
+        (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M)) t u₀) t :=
+  DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.abstractSpectralSemigroup_hasDerivAt
     (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s))
     (fun i => tensor_lambda_nonneg (I := I) (M := M) i) ht u₀

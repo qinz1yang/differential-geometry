@@ -1,18 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.UhlenbeckTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
-import DifferentialGeometry.Geometry.Operator.HessianPullback
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.UhlenbeckTrace
+public import DifferentialGeometry.Geometry.Operator.HessianPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval laplacianAt ricciSharp)
+open _root_.Bundle
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Geometry.Operator.Family (laplacianAt)
+open DifferentialGeometry.Geometry.Curvature (ricciSharp)
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -22,29 +30,32 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
 theorem scalarHessSec_metricTrace_tensor0SPullbackCLE_eq_laplacianAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real)
     (gSource : SmoothRiemannianMetric I M) {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
-    (hiso : ∀ u v, (S.family.metric t).inner y (e u) (e v) = gSource.inner x u v) :
+    (hiso : ∀ u v, (S.metric t).inner y (e u) (e v) = gSource.inner x u v) :
     metricTracePair0SAt gSource
         (tensor0SPullbackCLE 2 e (scalarHessSec S t y)) =
-      laplacianAt (flowG (I := I) S) t (S.scalar t) y := by
+      laplacianAt (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) y := by
   exact metricTracePair0SAt_tensor0SPullbackCLE_hessianSec
-    (S.base.connection t) (ricciCovInf S t) gSource (S.family.metric t)
-    (ricciMetricComp S t) (fun z => S.scalar t z) (scalarSmoothSec S t) e hiso
+    (S.connection t) (S.connection_contMDiffLocally t) gSource (S.metric t)
+    (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t) (fun z => S.scalar t z)
+    (by
+      simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
+        DifferentialGeometry.Geometry.Curvature.metricScalar_smooth (I := I) (M := M) (S.metric t)) e hiso
 
 theorem hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq_scalarHessian_trace
     [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    (clock : HarnackClock) (ht : clock.time ∈ D.regular)
+    {D : RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) (ht : clock.time ∈ D.regular)
     (gSource : SmoothRiemannianMetric I M) {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
     (hiso : ∀ u v,
-      (S.family.metric clock.time).inner y (e u) (e v) = gSource.inner x u v) :
+      (S.metric clock.time).inner y (e u) (e v) = gSource.inner x u v) :
     metricTracePair0SAt gSource
         (tensor0SPullbackCLE 2 e
-          (hamiltonMAt clock (S.family.metric clock.time) y)) =
+          (hamiltonMAt clock (S.metric clock.time) y)) =
       (1 / 2 : Real) * metricTracePair0SAt gSource
           (tensor0SPullbackCLE 2 e (scalarHessSec S clock.time y)) +
         normSq0S gSource x 2 (tensor0SPullbackCLE 2 e (S.ricci clock.time y)) +
@@ -56,8 +67,8 @@ theorem hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq_scalarHessian_trace
 
 theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian_on_interval
     [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {J : Set Real} {s : Real} (hJ : J.OrdConnected) (hs : s ∈ J)
     (hJD : J ⊆ D.regular) :
     ∃ (ι : Real → ∀ x : M, TangentSpace I x ≃L[Real] TangentSpace I x)
@@ -77,16 +88,16 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian_on_interval
             (fun x => TangentSpace I x →L[Real] TangentSpace I x)))
         (J ×ˢ (Set.univ : Set M)) ∧
       (∀ x v, ∀ t ∈ J, HasDerivWithinAt (fun r => ι r x v)
-        (ricciSharp (I := I) (S.family.metric t) x (ι t x v)) J t) ∧
+        (ricciSharp (I := I) (S.metric t) x (ι t x v)) J t) ∧
       (∀ t ∈ J, ∀ x v w,
-        (S.family.metric t).inner x (ι t x v) (ι t x w) =
-          (S.family.metric s).inner x v w) ∧
-      ∀ (clock : HarnackClock) (ht : clock.time ∈ J),
+        (S.metric t).inner x (ι t x v) (ι t x w) =
+          (S.metric s).inner x v w) ∧
+      ∀ (clock : Analysis.Multilinear.Alternating.HarnackClock) (ht : clock.time ∈ J),
         let φ := ι clock.time
         let D := CovariantDerivative.pullbackFiberwiseLinearEquiv
           (fun y => (φ y).toLinearEquiv)
           ((hι clock.time ht).of_le (by norm_num)).clm_bundle_map
-          (S.base.connection clock.time)
+          (S.connection clock.time)
         let fixedDu := fun x => tensor0SPullbackCLE 1 (φ x).toLinearEquiv
           (scalarDuSec S clock.time x)
         let fixedHess := fun x => tensor0SPullbackCLE 2 (φ x).toLinearEquiv
@@ -97,14 +108,14 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian_on_interval
           D.multilinear 1 fixedDu x (φ x X) tail = fixedHess x (Fin.cons X tail)) ∧
         ∀ x : M,
           let fixedM := tensor0SPullbackCLE 2 (φ x).toLinearEquiv
-            (hamiltonMAt clock (S.family.metric clock.time) x)
+            (hamiltonMAt clock (S.metric clock.time) x)
           let fixedRic := tensor0SPullbackCLE 2 (φ x).toLinearEquiv
             (S.ricci clock.time x)
-          metricTracePair0SAt (S.family.metric s) fixedM =
-              (1 / 2 : Real) * metricTracePair0SAt (S.family.metric s) (fixedHess x) +
-                normSq0S (S.family.metric s) x 2 fixedRic +
+          metricTracePair0SAt (S.metric s) fixedM =
+              (1 / 2 : Real) * metricTracePair0SAt (S.metric s) (fixedHess x) +
+                normSq0S (S.metric s) x 2 fixedRic +
                 S.scalar clock.time x / (2 * clock.elapsed) ∧
-            metricTracePair0SAt (S.family.metric s) fixedM =
+            metricTracePair0SAt (S.metric s) fixedM =
               (1 / 2 : Real) *
                 (deriv (fun t : Real => S.scalar t x) clock.time +
                   S.scalar clock.time x / clock.elapsed) := by
@@ -115,7 +126,7 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian_on_interval
     contMDiff_id.clm_bundle_id
   obtain ⟨ι, hinit, hjoint, hinv, hderiv, hiso⟩ :=
     exists_uhlenbeck_isometry_on_interval S hS hJ hs hJD
-      (S.family.metric s).toRiemannianMetric
+      (S.metric s).toRiemannianMetric
       (fun x => ContinuousLinearEquiv.refl Real (TangentSpace I x)) hid
       (fun _ _ _ => rfl)
   have hι : ∀ t ∈ J, ContMDiff I (I.prod 𝓘(Real, E →L[Real] E)) ∞
@@ -129,27 +140,33 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian_on_interval
   intro clock ht
   refine ⟨?_, ?_, ?_⟩
   · intro x X
-    exact tensor0SPullbackCLE_duSec_apply _ (scalarSmoothSec S clock.time)
+    exact tensor0SPullbackCLE_duSec_apply _
+      (by
+        simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
+          DifferentialGeometry.Geometry.Curvature.metricScalar_smooth (I := I) (M := M) (S.metric clock.time))
       (ι clock.time x).toLinearEquiv X
   · intro x X tail
     exact multilinear_pullback_eq_hessianSec (ι clock.time)
       ((hι clock.time ht).of_le (by norm_num))
-      (S.base.connection clock.time) (ricciCovInf S clock.time)
-      (fun z => S.scalar clock.time z) (scalarSmoothSec S clock.time) x X tail
+      (S.connection clock.time) (S.connection_contMDiffLocally clock.time)
+      (fun z => S.scalar clock.time z)
+      (by
+        simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using
+          DifferentialGeometry.Geometry.Curvature.metricScalar_smooth (I := I) (M := M) (S.metric clock.time)) x X tail
   · intro x
     exact ⟨hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq_scalarHessian_trace
-        S hS clock (hJD ht) (S.family.metric s) (ι clock.time x).toLinearEquiv
+        S hS clock (hJD ht) (S.metric s) (ι clock.time x).toLinearEquiv
         (hiso clock.time ht x),
       hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq
-        S hS clock (hJD ht) (S.family.metric s) (ι clock.time x).toLinearEquiv
+        S hS clock (hJD ht) (S.metric s) (ι clock.time x).toLinearEquiv
         (hiso clock.time ht x)⟩
 
 theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian
     [I.Boundaryless]
     {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
-    (clock : HarnackClock) {s : Real}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
+    (clock : Analysis.Multilinear.Alternating.HarnackClock) {s : Real}
     (hs : 0 < s) (hst : s < clock.time) (htT : clock.time < T) :
     ∃ (φ : ∀ x : M, TangentSpace I x ≃L[Real] TangentSpace I x)
       (hφ : ContMDiff I (I.prod 𝓘(Real, E →L[Real] E)) ∞
@@ -157,11 +174,11 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian
           TotalSpace (E →L[Real] E)
             (fun x => TangentSpace I x →L[Real] TangentSpace I x)))),
       (∀ x : M, ∀ v w : TangentSpace I x,
-        (S.family.metric clock.time).inner x (φ x v) (φ x w) =
-          (S.family.metric s).inner x v w) ∧
+        (S.metric clock.time).inner x (φ x v) (φ x w) =
+          (S.metric s).inner x v w) ∧
       let D := CovariantDerivative.pullbackFiberwiseLinearEquiv
         (fun y => (φ y).toLinearEquiv) (hφ.of_le (by norm_num)).clm_bundle_map
-        (S.base.connection clock.time)
+        (S.connection clock.time)
       let fixedDu := fun x => tensor0SPullbackCLE 1 (φ x).toLinearEquiv
         (scalarDuSec S clock.time x)
       let fixedHess := fun x => tensor0SPullbackCLE 2 (φ x).toLinearEquiv
@@ -172,14 +189,14 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian
         D.multilinear 1 fixedDu x (φ x X) tail = fixedHess x (Fin.cons X tail)) ∧
       ∀ x : M,
         let fixedM := tensor0SPullbackCLE 2 (φ x).toLinearEquiv
-          (hamiltonMAt clock (S.family.metric clock.time) x)
+          (hamiltonMAt clock (S.metric clock.time) x)
         let fixedRic := tensor0SPullbackCLE 2 (φ x).toLinearEquiv
           (S.ricci clock.time x)
-        metricTracePair0SAt (S.family.metric s) fixedM =
-            (1 / 2 : Real) * metricTracePair0SAt (S.family.metric s) (fixedHess x) +
-              normSq0S (S.family.metric s) x 2 fixedRic +
+        metricTracePair0SAt (S.metric s) fixedM =
+            (1 / 2 : Real) * metricTracePair0SAt (S.metric s) (fixedHess x) +
+              normSq0S (S.metric s) x 2 fixedRic +
               S.scalar clock.time x / (2 * clock.elapsed) ∧
-          metricTracePair0SAt (S.family.metric s) fixedM =
+          metricTracePair0SAt (S.metric s) fixedM =
             (1 / 2 : Real) *
               (deriv (fun t : Real => S.scalar t x) clock.time +
                 S.scalar clock.time x / clock.elapsed) := by
@@ -191,4 +208,4 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian
       S hS Set.ordConnected_Ioo hsJ (fun _ hr => hr)
   exact ⟨ι clock.time, hι clock.time ht, hiso clock.time ht, htrace clock ht⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

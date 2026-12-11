@@ -1,18 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.LocalMinimality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.VelocityRegularity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.LocalMinimality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.VelocityRegularity
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -22,12 +25,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_chart_piece_contDiffOn_one
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (ht : StrictMono t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -46,7 +49,7 @@ theorem lRegularizedAction_minimizer_chart_piece_contDiffOn_one
     ∀ i, ContDiffOn Real 1 (u i).toFun
       (Icc (0 : Real) (partitionIntervalLength t i)) := by
   classical
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   intro i
   have hpos : t i.castSucc < t i.succ :=
     ht Fin.castSucc_lt_succ
@@ -77,13 +80,13 @@ theorem lRegularizedAction_minimizer_chart_piece_contDiffOn_one
     exact (extChartAt I (p i)).map_source (by
       simpa only [extChartAt_source] using hsrc i (hshift hr))
   have hlocal : IsLocalMinOn
-      (lChartAction S T (t i.castSucc) (p i))
-      (sameTimeEnds (u i)) (u i) :=
+      (lChartAction S D T (t i.castSucc) (p i))
+      (Analysis.Calculus.Variation.EulerLagrange.sameTimeEnds (u i)) (u i) :=
     lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer S hS.smoothMetric hSc T a b t ht.monotone
       ht0 htlast p gamma hgamma u hsrc hrep hreg hmin i hpos
   exact (lChartAction_minimizer_contDiffOn_one S hS T (t i.castSucc) (p i) hL
     (u i) hregi hchart hlocal).choose_spec.2.2.1
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

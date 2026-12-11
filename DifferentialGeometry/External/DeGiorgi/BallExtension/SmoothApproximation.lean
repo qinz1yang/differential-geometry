@@ -1,6 +1,13 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.BallExtension.ApproximationControl
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.BallExtension.ApproximationControl
+public import Mathlib.MeasureTheory.Function.UnifTight
+
+@[expose] public section
 
 /-!
 # Ball Extension Smooth Approximation
@@ -88,7 +95,7 @@ private theorem tendsto_eLpNorm_smoothUnitBallExtensionApprox_sub_unitBallExtens
     unfold H K
     rw [MeasureTheory.memLp_indicator_iff_restrict (μ := volume)
       (s := Metric.closedBall (0 : E) (9 / 4 : ℝ))
-      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet]
+      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet.nullMeasurableSet]
     let : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : E) (9 / 4 : ℝ))) := by
       refine ⟨by simpa using (measure_closedBall_lt_top (x := (0 : E)) (r := (9 / 4 : ℝ)))⟩
     simpa using (memLp_const C : MemLp (fun _ : E => C) (ENNReal.ofReal p)
@@ -743,7 +750,7 @@ private theorem tendsto_eLpNorm_fderiv_smoothUnitBallExtensionApprox_sub_exactGr
     unfold H K
     rw [MeasureTheory.memLp_indicator_iff_restrict (μ := volume)
       (s := Metric.closedBall (0 : E) (9 / 4 : ℝ))
-      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet]
+      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet.nullMeasurableSet]
     let : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : E) (9 / 4 : ℝ))) := by
       refine ⟨by simpa using measure_closedBall_lt_top (x := (0 : E)) (r := (9 / 4 : ℝ))⟩
     simpa using (memLp_const C : MemLp (fun _ : E => C) (ENNReal.ofReal p)
@@ -888,7 +895,7 @@ private theorem memLp_smoothUnitBallExtensionApprox_sub_unitBallExtension
     unfold H K
     rw [MeasureTheory.memLp_indicator_iff_restrict (μ := volume)
       (s := Metric.closedBall (0 : E) (9 / 4 : ℝ))
-      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet]
+      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet.nullMeasurableSet]
     let : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : E) (9 / 4 : ℝ))) := by
       refine ⟨by
         simpa using (measure_closedBall_lt_top (x := (0 : E)) (r := (9 / 4 : ℝ)))⟩
@@ -969,7 +976,7 @@ private theorem memLp_fderiv_smoothUnitBallExtensionApprox_sub_exactGradApply
     unfold H K
     rw [MeasureTheory.memLp_indicator_iff_restrict (μ := volume)
       (s := Metric.closedBall (0 : E) (9 / 4 : ℝ))
-      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet]
+      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet.nullMeasurableSet]
     let : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : E) (9 / 4 : ℝ))) := by
       refine ⟨by
         simpa using (measure_closedBall_lt_top (x := (0 : E)) (r := (9 / 4 : ℝ)))⟩

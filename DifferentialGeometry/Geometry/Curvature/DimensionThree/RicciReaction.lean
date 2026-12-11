@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -47,7 +51,7 @@ theorem metricRiemannFromRicci3DTraceDataAt
         (metricRm04At (I := I) (M := M) g x) := by
     exact rm04LowersRm13At_of_realizes
       (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g)
+      (leviCivitaConnection (I := I) g)
       (metricRm13 (I := I) (M := M) g)
       (metricRm04 (I := I) (M := M) g)
       K.rm13Realizes K.rm04Realizes x
@@ -61,7 +65,7 @@ theorem metricRiemannFromRicci3DTraceDataAt
       RicciRealizesRm04FirstTraceAt (I := I)
         (metricRicciAt (I := I) (M := M) g x)
         (metricRm04At (I := I) (M := M) g x) delta3 basis := by
-    have hinv : MetricInverseInBasis (I := I) g x basis delta3 :=
+    have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta3 :=
       orthonormal_invBasis3 (I := I) g basis horth
     exact ricciFirstTraceAt_of_rm13 (I := I) g basis delta3 hinv
       (metricRicciAt (I := I) (M := M) g x)
@@ -72,7 +76,7 @@ theorem metricRiemannFromRicci3DTraceDataAt
       ScalarRealizesRicciTraceAt (I := I)
         (metricScalarAt (I := I) (M := M) g x)
         (metricRicciAt (I := I) (M := M) g x) delta3 basis := by
-    have hinv : MetricInverseInBasis (I := I) g x basis delta3 :=
+    have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta3 :=
       orthonormal_invBasis3 (I := I) g basis horth
     unfold ScalarRealizesRicciTraceAt
     rw [metricScalarAt_def]
@@ -95,7 +99,7 @@ theorem metricRm04StdAt_eq_ricci3
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x hdim
   have htrace := metricRiemannFromRicci3DTraceDataAt
     (I := I) (M := M) g x basis horth
-  have hformula := rm04_kn_gform (I := I) htrace X Y Z W
+  have hformula := kn_gform (I := I) htrace X Y Z W
   rw [metricRm04StandardAt_apply]
   change metricRm04At (I := I) (M := M) g x (vec4 X Y Z W) = _
   rw [hformula]
@@ -122,7 +126,7 @@ private theorem inner_curvatureRicciContraction_metricRicci_eq_ricciReaction3
   classical
   let Ric := metricRicciAt (I := I) (M := M) g x
   let Rm := metricRm04At (I := I) (M := M) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis delta3 :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta3 :=
     orthonormal_invBasis3 (I := I) g basis horth
   have htrace := metricRiemannFromRicci3DTraceDataAt
     (I := I) (M := M) g x basis horth
@@ -164,7 +168,7 @@ private theorem inner_curvatureRicciContraction_metricRicci_eq_ricciReaction3
     rw [curvatureRicciContractionAt_eq_neg_rm04RicciContractionAt
       (I := I) (M := M) g x basis horth i j]
     unfold rm04RicciContractionAt raised02CompAt
-    simp only [identityInvMetric, diagonalInvMetric]
+    simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric]
     simp_rw [hRmRaw]
     simp_rw [hRicRaw]
     simp [Fin.sum_univ_three]
@@ -194,7 +198,7 @@ theorem normSq0S_metricRicciAt_eq_ricciEigenNormSq3_of_ricciDiag
         (metricRicciAt (I := I) (M := M) g x) =
       ricciEigenNormSq3 l1 l2 l3 := by
   classical
-  have hinv : MetricInverseInBasis (I := I) g x basis delta3 :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta3 :=
     orthonormal_invBasis3 (I := I) g basis horth
   rw [normSq0S_two_eq_coord (I := I) g x basis delta3 hinv]
   have hvec (i j : Fin 3) :
@@ -363,37 +367,23 @@ theorem exists_orthonormal_curvature_eigenframe
   classical
   have hsymm :
       RicciSymAt (I := I) (metricRicciAt (I := I) (M := M) g x) := by
-    intro U V
-    let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis
-      (I := I) x
-    let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-        DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
-      fun i j =>
-        DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
-          (I := I) g x i j (extChartAt I x x)
-    have hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv := by
-      simpa [basis, gInv] using
-        (DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
-          (I := I) g x)
-    have hcomp :
-        ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          metricRicciAt (I := I) (M := M) g x
-              (fun q : Fin 2 => if q = 0 then basis i else basis j) =
-            metricRicciAt (I := I) (M := M) g x
-              (fun q : Fin 2 => if q = 0 then basis j else basis i) := by
-      intro i j
-      change metricRicciAt (I := I) (M := M) g x
-          (vec2 (I := I) (basis i) (basis j)) =
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x hdim
+    have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta3 :=
+      orthonormal_invBasis3 (I := I) g basis horth
+    have hcomp : ∀ i j : Fin 3,
         metricRicciAt (I := I) (M := M) g x
-          (vec2 (I := I) (basis j) (basis i))
-      exact metricRicciSymm (I := I) (M := M) g basis gInv hinv i j
+            (fun q : Fin 2 => if q = 0 then basis i else basis j) =
+          metricRicciAt (I := I) (M := M) g x
+            (fun q : Fin 2 => if q = 0 then basis j else basis i) := by
+      intro i j
+      exact metricRicciSymm (I := I) (M := M) g basis delta3 hinv i j
     exact
-      DifferentialGeometry.Tensor.Coordinates.tensor0S_two_symm_of_coordFrame
-        (I := I) basis (metricRicciAt (I := I) (M := M) g x) hcomp U V
+      DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_two_symm_of_coordFrame
+        (I := I) basis (metricRicciAt (I := I) (M := M) g x) hcomp
   obtain ⟨basis, l1, l2, l3, horth, hdiag⟩ :=
     ricciEigen3 (I := I) g
       (metricRicciAt (I := I) (M := M) g x) hdim hsymm
-  have hinv : MetricInverseInBasis (I := I) g x basis delta3 :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta3 :=
     orthonormal_invBasis3 (I := I) g basis horth
   have hcomp (i j : Fin 3) :
       metricRicciAt (I := I) (M := M) g x
@@ -411,16 +401,18 @@ theorem exists_orthonormal_curvature_eigenframe
   let lambda := l2 + l3 - l1
   let mu := l1 + l3 - l2
   let nu := l1 + l2 - l3
-  refine ⟨basis, lambda, mu, nu, horth, ?_⟩
-  constructor
-  · rw [hscalar]
-    unfold ricciEigenScalar3
-    dsimp [lambda, mu, nu]
+  have hl1 : (mu + nu) / 2 = l1 := by
+    dsimp [mu, nu]
     ring
-  · intro i j
-    rw [hdiag.2 i j]
-    fin_cases i <;> fin_cases j <;>
-      simp [ricciDiag3, lambda, mu, nu] <;> ring
+  have hl2 : (lambda + nu) / 2 = l2 := by
+    dsimp [lambda, nu]
+    ring
+  have hl3 : (lambda + mu) / 2 = l3 := by
+    dsimp [lambda, mu]
+    ring
+  refine ⟨basis, lambda, mu, nu, horth, ?_⟩
+  rw [hl1, hl2, hl3]
+  exact ⟨hscalar, hdiag.2⟩
 
 theorem ricciReactionDefectAt_nonneg_of_finrank_eq_three
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -472,9 +464,9 @@ theorem metricRicciAt_eq_scalar_div_three_of_ricciReactionDefectAt_eq_zero_of_se
       metricRicciAt (I := I) (M := M) g x =
         (metricScalarAt (I := I) (M := M) g x / 3) •
           metricTensor0S (I := I) g x := by
-    apply ext0S_basis (I := I) basis
+    apply TensorField.Coordinates.ext0S_basis (I := I) basis
     intro slots
-    simp only [component0S_apply, Tensor0SSpace.smul_apply, metricTensor0S_apply]
+    simp only [TensorField.Coordinates.component0S_apply, TensorField.Tensor0SSpace.smul_apply, metricTensor0S_apply]
     have hslots :
         (fun a : Fin 2 => basis (slots a)) =
           vec2 (I := I) (basis (slots 0)) (basis (slots 1)) := by
@@ -494,7 +486,7 @@ theorem metricRicciAt_eq_scalar_div_three_of_ricciReactionDefectAt_eq_zero_of_se
   intro v w
   have happly := congrArg
     (fun A : Tensor02At (I := I) (M := M) x => A (vec2 (I := I) v w)) htensor
-  simpa [Tensor0SSpace.smul_apply, metricTensor0S_apply, vec2, smul_eq_mul] using happly
+  simpa [TensorField.Tensor0SSpace.smul_apply, metricTensor0S_apply, vec2, smul_eq_mul] using happly
 
 omit [I.Boundaryless] in
 theorem metricRm04StdAt_eq_scalar_div_six_of_finrank_eq_three_of_einstein
@@ -517,7 +509,7 @@ theorem metricRm04StdAt_eq_scalar_div_six_of_finrank_eq_three_of_einstein
           (metricRm04At (I := I) (M := M) g x)) :=
     algebraicCurvatureSymmetries3_standardRmCompAt_of_leviCivita_realizes
       (I := I) g (metricRm04 (I := I) (M := M) g) K.rm04Realizes basis
-  have hinv : MetricInverseInBasis (I := I) g x basis delta3 :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta3 :=
     orthonormal_invBasis3 (I := I) g basis horth
   have hLower :
       Rm04LowersRm13At (I := I) g x
@@ -525,7 +517,7 @@ theorem metricRm04StdAt_eq_scalar_div_six_of_finrank_eq_three_of_einstein
         (metricRm04At (I := I) (M := M) g x) := by
     exact rm04LowersRm13At_of_realizes
       (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g)
+      (leviCivitaConnection (I := I) g)
       (metricRm13 (I := I) (M := M) g)
       (metricRm04 (I := I) (M := M) g)
       K.rm13Realizes K.rm04Realizes x
@@ -555,11 +547,25 @@ theorem metricRm04StdAt_eq_scalar_div_six_of_finrank_eq_three_of_einstein
   intro X Y
   exact rm04Standard_ein3_at (I := I) horth hcurv hRic hScalar hEinComp X Y
 
+theorem _root_.DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction.ricciReactionDefectAt_eq_curvatureReactionSumSquares3
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
+    (horth : OrthonormalBasisAt (I := I) g x basis)
+    (lambda mu nu : Real)
+    (hdiag : RicciDiagAt (I := I)
+      (metricRicciAt (I := I) (M := M) g x)
+      (metricScalarAt (I := I) (M := M) g x)
+      ((mu + nu) / 2) ((lambda + nu) / 2) ((lambda + mu) / 2) basis) :
+    ricciReactionDefectAt (I := I) g x =
+      curvatureReactionSumSquares3 lambda mu nu := by
+  rw [ricciReactionDefectAt_eq_curvatureReactionPolynomial3 (I := I) (M := M) g x basis horth
+    lambda mu nu hdiag, curvatureReactionPolynomial3_eq_sum_squares]
+
 end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open DifferentialGeometry.Dim3Reaction
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra
 open scoped RealInnerProductSpace
 
 private theorem trace_reaction_matrix (A : Matrix (Fin 3) (Fin 3) ℝ) :
@@ -576,15 +582,15 @@ private theorem trace_normalized_reaction_matrix
   rw [trace_reaction_matrix]
   simp [traceNormalizedCurvatureOperatorMatrix3, curvatureOperatorMatrixOfRicci,
     Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_three,
-    bivectorIndex3, rm, kd, sc, normSq, hR 1 0, hR 2 0, hR 2 1]
+    Analysis.LinearAlgebra.bivectorIndex3, rm, kd, sc, normSq, hR 1 0, hR 2 0, hR 2 1]
   ring
 
 private theorem trace_reaction_curvature_matrix
     (R : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
     (hR : AlgebraicCurvatureSymmetries3 R) :
     (curvatureOperatorReaction3 (fun i j =>
-      2 * R (bivectorIndex3 i).1 (bivectorIndex3 i).2
-        (bivectorIndex3 j).2 (bivectorIndex3 j).1)).trace =
+      2 * R (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+        (Analysis.LinearAlgebra.bivectorIndex3 j).2 (Analysis.LinearAlgebra.bivectorIndex3 j).1)).trace =
       2 * normSq (standardRicci3 R) := by
   let Ric := fun i j => -standardRicci3 R i j
   have hRic : ∀ i j, Ric i j = Ric j i := by
@@ -598,14 +604,14 @@ private theorem trace_reaction_curvature_matrix
     ring
   have h := trace_normalized_reaction_matrix Ric hRic
   change (curvatureOperatorReaction3 (fun i j =>
-    2 * rm Ric (bivectorIndex3 i).1 (bivectorIndex3 i).2
-      (bivectorIndex3 j).2 (bivectorIndex3 j).1)).trace = _ at h
+    2 * rm Ric (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+      (Analysis.LinearAlgebra.bivectorIndex3 j).2 (Analysis.LinearAlgebra.bivectorIndex3 j).1)).trace = _ at h
   rw [← hrep] at h
   simpa [Ric, normSq] using h
 
 section Metric
 
-open _root_.DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

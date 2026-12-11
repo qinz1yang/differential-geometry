@@ -1,27 +1,30 @@
-import DifferentialGeometry.Topology.MetricSpace.RealBallCharts
-import DifferentialGeometry.Geometry.Metric.ProductBallIsometry
-import DifferentialGeometry.Geometry.Metric.Approximation.TargetBallIsometry
-import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
+module
+
+public import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
+public import DifferentialGeometry.Geometry.Metric.Approximation.TargetBallIsometry
+public import DifferentialGeometry.Geometry.Metric.ProductBallIsometry
+public import DifferentialGeometry.Topology.MetricSpace.RealBallCharts
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y] [CompleteSpace Y]
 variable {p : X} {q : Y} {ε β Δ : ℝ}
 
-theorem exists_nearby_endpoint_of_no_plane_approximation
-    (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) ε)
+theorem exists_interval_or_ray_of_no_plane_approximation
+    (f : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) ε)
     (hβ : 0 < β) (hβsmall : β < 1 / 100) (hΔ : 100 / β < Δ)
     (hε : ε < β / 100)
-    (hno : ¬ Nonempty (KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β))
+    (hno : ¬ Nonempty (KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) β))
     (hcurves : ∀ a b : Y, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → Y, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
         eVariationOn c univ < ENNReal.ofReal (dist a b + η))
-    (hcomp : fourPointComparison 0 (univ : Set Y))
+    (hcomp : Comparison.fourPointComparison 0 (univ : Set Y))
     (hdim : dimH (univ : Set Y) ≤ 1)
     (hlarge : ∃ a b : Y, 500 * Δ < dist a b) :
     (∃ L : ℝ, 500 * Δ < L ∧ ∃ e : Y ≃ᵢ Icc (0 : ℝ) L, (e q).val < Δ / 2) ∨
@@ -51,7 +54,7 @@ theorem exists_nearby_endpoint_of_no_plane_approximation
     apply hnochart c
     change (e q).val - (e q).val = 0
     exact sub_self _
-  rcases exists_pointed_one_dimensional_model hcurves hcomp hdim q with
+  rcases Comparison.exists_pointed_one_dimensional_model hcurves hcomp hdim q with
     ⟨e, _⟩ | ⟨e, he⟩ | ⟨a, _, e, _⟩ | ⟨L, hL, a, _, e, _⟩ | ⟨L, hL, e, he⟩
   · obtain ⟨a, b, hab⟩ := hlarge
     have hd := e.dist_eq a b
@@ -115,4 +118,4 @@ theorem exists_nearby_endpoint_of_no_plane_approximation
     change (ec.symm (c ⟨q, mem_ball_self hR⟩)).val = 0
     rw [hc0, ← hzero, ec.symm_apply_apply]
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

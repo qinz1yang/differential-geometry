@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -16,14 +20,11 @@ noncomputable abbrev comparisonCosine (a b c : ℝ) : ℝ :=
 noncomputable def comparisonAngle (a b c : ℝ) : ℝ :=
   Real.arccos (comparisonCosine a b c)
 
-
 noncomputable def metricComparisonAngle {X : Type*} [PseudoMetricSpace X] (x o y : X) : ℝ :=
   comparisonAngle (dist o x) (dist o y) (dist x y)
 
-
 theorem comparisonAngle_mem_Icc (a b c : ℝ) : comparisonAngle a b c ∈ Icc 0 Real.pi :=
   ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩
-
 
 theorem comparison_cosine_mem_Icc {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hlower : |a - b| ≤ c) (hupper : c ≤ a + b) :
@@ -37,7 +38,6 @@ theorem comparison_cosine_mem_Icc {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
     nlinarith
   · rw [div_le_iff₀ hden]
     nlinarith [sq_abs (a - b)]
-
 
 theorem cos_comparisonAngle {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hlower : |a - b| ≤ c) (hupper : c ≤ a + b) :
@@ -63,7 +63,7 @@ theorem comparisonCosine_comm (a b c : ℝ) :
   ring
 
 theorem comparisonAngle_comm (a b c : ℝ) : comparisonAngle a b c = comparisonAngle b a c :=
-  congrArg Real.arccos (comparisonCosine_comm a b c)
+  congrArg Real.arccos (DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonCosine_comm a b c)
 
 theorem tendsto_comparisonAngle {A : Type*} {l : Filter A} {a b c : A → ℝ}
     {a0 b0 c0 : ℝ} (ha : Tendsto a l (𝓝 a0)) (hb : Tendsto b l (𝓝 b0))
@@ -81,7 +81,6 @@ theorem comparison_triangle_limits {A : Type*} {l : Filter A} [l.NeBot]
   ⟨le_of_tendsto_of_tendsto (ha.sub hb).abs hc (htri.mono fun _ h => h.1),
     le_of_tendsto_of_tendsto hc (ha.add hb) (htri.mono fun _ h => h.2)⟩
 
-
 theorem comparisonAngle_abs_sub {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     comparisonAngle a b |a - b| = 0 := by
   have hden : 2 * a * b ≠ 0 := by positivity
@@ -89,7 +88,6 @@ theorem comparisonAngle_abs_sub {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     apply (div_eq_iff hden).2
     nlinarith [sq_abs (a - b)]
   rw [comparisonAngle, comparisonCosine, hval, Real.arccos_one]
-
 
 theorem comparisonAngle_add {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     comparisonAngle a b (a + b) = Real.pi := by

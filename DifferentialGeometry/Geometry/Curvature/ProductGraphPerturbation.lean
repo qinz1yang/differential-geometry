@@ -1,21 +1,21 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.GraphBandChart
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
-import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
-import DifferentialGeometry.Topology.GraphBand
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Metric.Construction.Immersion
-import DifferentialGeometry.Topology.Manifold.TransverseGraph
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+public import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
+public import DifferentialGeometry.Geometry.Metric.Construction.Immersion
+public import DifferentialGeometry.Geometry.Metric.Construction.OpenExtension
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
+public import DifferentialGeometry.Topology.GraphBand.GraphBandChart
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+public import DifferentialGeometry.Topology.Manifold.TransverseGraph
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -24,7 +24,7 @@ open scoped _root_.Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -115,9 +115,9 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_of_small_metri
     DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners I
   let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
   exact DifferentialGeometry.Topology.Manifold.exists_diffeomorph_graph_of_transverse_embedding
-    e he.contMDiff he.isEmbedding.injective (fun p => DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.immersionAt_mfderiv_injective (he.isImmersion.isImmersionAt p)) hdim
+    e he.contMDiff he.isEmbedding.injective (fun p => Metric.immersionAt_mfderiv_injective (he.isImmersion.isImmersionAt p)) hdim
     (fun p => vertical_not_mem_range_of_tangent_sectional_lower_bound_of_small_metric_derivatives
-      h g e p ((fun p => DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.immersionAt_mfderiv_injective (he.isImmersion.isImmersionAt p)) p) hdim2 hε hc (hsmall p) (hsec p))
+      h g e p ((fun p => Metric.immersionAt_mfderiv_injective (he.isImmersion.isImmersionAt p)) p) hdim2 hε hc (hsmall p) (hsec p))
 
 theorem interior_eq_empty_of_frontier_sectional_lower_bound_of_small_metric_derivatives
     [CompactSpace M] [ConnectedSpace M] [ConnectedSpace N]
@@ -156,7 +156,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -186,9 +186,9 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_open_produc
           (mfderiv I (J.prod 𝓘(ℝ)) e p v)) :
     ∃ (η : N ≃ₘ⟮J, I⟯ M) (f : N → ℝ), ContMDiff J 𝓘(ℝ) ∞ f ∧
       ∀ p, (e (η p)).val = (p, f p) := by
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen (J.prod 𝓘(ℝ)) O.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (J.prod 𝓘(ℝ)) O.isOpen)
   let R := h.prod (euclideanMetric (E := ℝ))
   let e' : M → N × ℝ := Subtype.val ∘ e
   have he' : Manifold.IsSmoothEmbedding I (J.prod 𝓘(ℝ)) ∞ e' :=
@@ -211,8 +211,8 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_open_produc
     DifferentialGeometry.mfderiv_subtypeVal_comp e p
   have hnorm (p : M) (m : ℕ) : metricDerivNorm m G R R (e' p) =
       metricDerivNorm m g (R.restrictOpen O) (R.restrictOpen O) (e p) := by
-    erw [← metricDerivNorm_restrictOpen G R R O m (e p)]
-    exact metricDerivNorm_eq_of_metric_eventuallyEq m (G.restrictOpen O) g
+    erw [← DerivativeNorm.Restriction.metricDerivNorm_restrictOpen G R R O m (e p)]
+    exact DerivativeNorm.metricDerivNorm_eq_of_metric_eventuallyEq m (G.restrictOpen O) g
       (R.restrictOpen O) (R.restrictOpen O) (e p) (hgerm p)
   have hRm (p : M) (u v w z : TangentSpace (J.prod 𝓘(ℝ)) (e p)) :
       metricRm04StandardAt G (e' p) u v w z = metricRm04StandardAt g (e p) u v w z := by
@@ -259,7 +259,7 @@ end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 open _root_.Manifold (IsSmoothEmbedding)
-open CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 variable {E₀ H₀ M : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀]
   [FiniteDimensional ℝ E₀] [TopologicalSpace H₀] {I₀ : ModelWithCorners ℝ E₀ H₀}
   [TopologicalSpace M] [ChartedSpace H₀ M]
@@ -282,7 +282,7 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_product_cha
     (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), I₀⟯ V) (himage : ∀ q : A, f q ∈ V)
     {η c : ℝ} (hη : η ≤ 1 / 4) (hsmallη : 720 * η < c)
     (hsmall : ∀ y : V, y.val ∈ range f → ∀ m : ℕ, m ≤ 2 →
-      metricDerivNorm m (Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
+      metricDerivNorm m (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm y) ≤ η)
     (hsec : ∀ (q : A) (u v : TangentSpace I q),
@@ -298,17 +298,7 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_product_cha
   have hfV : IsSmoothEmbedding I I₀ ∞ fV :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen I I₀ V fV hf
   let e : A → O := Φ.symm ∘ fV
-  have he : IsSmoothEmbedding I (J.prod 𝓘(ℝ)) ∞ e := by
-    have hec : ContMDiff I (J.prod 𝓘(ℝ)) ∞ e := Φ.symm.contMDiff.comp hfV.contMDiff
-    refine ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv
-      (by decide) hec ?_,
-      (hec.continuous.isClosedEmbedding (Φ.symm.injective.comp hfV.isEmbedding.injective)).isEmbedding⟩
-    intro q
-    rw [mfderiv_comp q (Φ.symm.contMDiff.mdifferentiableAt (by decide))
-      (hfV.contMDiff.mdifferentiableAt (by decide))]
-    exact (Φ.symm.mfderivToContinuousLinearEquiv (by decide) (fV q)).injective.comp
-      ((hfV.isImmersion.isImmersionAt q).mfderiv_injective (by simp))
-  let G := Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ
+  have hec : ContMDiff I (J.prod 𝓘(ℝ)) ∞ e := Φ.symm.contMDiff.comp hfV.contMDiff
   have hpoint (q : A) : Φ (e q) = fV q := Φ.apply_symm_apply (fV q)
   have hdf (q : A) : mfderiv I I₀ fV q = mfderiv I I₀ f q := by
     exact (DifferentialGeometry.mfderiv_subtypeVal_comp fV q).symm
@@ -317,15 +307,25 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_product_cha
         mfderiv I I₀ f q v := by
     have hc := mfderiv_comp_apply q
       (Φ.contMDiff.mdifferentiableAt (by decide))
-      (he.contMDiff.mdifferentiableAt (by decide)) v
+      (hec.mdifferentiableAt (by decide)) v
     have heq : (Φ : O → V) ∘ e = fV := funext hpoint
     rw [heq, hdf] at hc
     exact hc.symm
+  have he : IsSmoothEmbedding I (J.prod 𝓘(ℝ)) ∞ e := by
+    refine ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv
+      (by decide) hec ?_,
+      (Φ.symm.toHomeomorph.isEmbedding.comp hfV.isEmbedding)⟩
+    intro q u v huv
+    apply (hf.isImmersion.isImmersionAt q).mfderiv_injective (by simp)
+    exact (hcomp q u).symm.trans
+      ((congrArg (mfderiv (J.prod 𝓘(ℝ)) I₀ Φ (e q)) huv).trans (hcomp q v))
+  let G := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ
   have hinner (q : A) (v w : TangentSpace I q) :
       G.inner (e q) (mfderiv I (J.prod 𝓘(ℝ)) e q v)
         (mfderiv I (J.prod 𝓘(ℝ)) e q w) =
       g.inner (f q) (mfderiv I I₀ f q v) (mfderiv I I₀ f q w) := by
-    rw [Diffeomorph.pullbackMetricCross_inner, hcomp, hcomp]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g.restrictOpen V) Φ (e q)
+      (mfderiv I (J.prod 𝓘(ℝ)) e q v) (mfderiv I (J.prod 𝓘(ℝ)) e q w), hcomp, hcomp]
     change g.inner ((Φ (e q)).val) _ _ = _
     rw [hpoint]
   have hRm (q : A) (u v : TangentSpace I q) :
@@ -335,26 +335,28 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_product_cha
       metricRm04StandardAt g (f q)
         (mfderiv I I₀ f q u) (mfderiv I I₀ f q v)
         (mfderiv I I₀ f q v) (mfderiv I I₀ f q u) := by
-    have hp := metricRm04Standard_pullbackCross (g.restrictOpen V) Φ (e q)
+    rw [metricRm04Standard_pullbackCross (g.restrictOpen V) Φ (e q)
       (mfderiv I (J.prod 𝓘(ℝ)) e q u) (mfderiv I (J.prod 𝓘(ℝ)) e q v)
-      (mfderiv I (J.prod 𝓘(ℝ)) e q v) (mfderiv I (J.prod 𝓘(ℝ)) e q u)
-    have hr := metricRm04StandardAt_restrictOpen g V (Φ (e q))
-      (mfderiv (J.prod 𝓘(ℝ)) I₀ Φ (e q) (mfderiv I (J.prod 𝓘(ℝ)) e q u))
-      (mfderiv (J.prod 𝓘(ℝ)) I₀ Φ (e q) (mfderiv I (J.prod 𝓘(ℝ)) e q v))
-      (mfderiv (J.prod 𝓘(ℝ)) I₀ Φ (e q) (mfderiv I (J.prod 𝓘(ℝ)) e q v))
-      (mfderiv (J.prod 𝓘(ℝ)) I₀ Φ (e q) (mfderiv I (J.prod 𝓘(ℝ)) e q u))
+      (mfderiv I (J.prod 𝓘(ℝ)) e q v) (mfderiv I (J.prod 𝓘(ℝ)) e q u), hcomp, hcomp]
+    let u' : TangentSpace I₀ (Φ (e q)) := mfderiv I I₀ f q u
+    let v' : TangentSpace I₀ (Φ (e q)) := mfderiv I I₀ f q v
+    have hr := metricRm04StandardAt_restrictOpen g V (Φ (e q)) u' v' v' u'
     simp only [mfderiv_subtype_val_apply] at hr
-    have hh := hp.trans hr
-    erw [hcomp, hcomp, hpoint] at hh
-    exact hh
-  obtain ⟨ψ, a, ha, hgraph⟩ :=
-    exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_open_product
-      h O G e he hdim hdim2 hη hsmallη
-      (fun q m hm => hsmall (fV q) (mem_range_self q) m hm) (by
-        intro q u v
-        rw [hinner, hinner, hinner, hRm]
-        exact hsec q u v)
-  exact ⟨ψ, a, ha, hgraph⟩
+    refine hr.trans ?_
+    exact congrArg (fun p : M => metricRm04StandardAt g p
+      (mfderiv I I₀ f q u) (mfderiv I I₀ f q v)
+      (mfderiv I I₀ f q v) (mfderiv I I₀ f q u))
+      (congrArg Subtype.val (hpoint q))
+  exact exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_open_product
+    h O G e he hdim hdim2 hη hsmallη
+    (fun q m hm => hsmall (fV q) (mem_range_self q) m hm) (by
+      intro q u v
+      exact (congrArg₂ (fun x y : ℝ => x ≤ y)
+        (congrArg (fun x : ℝ => c * x)
+          (congrArg₂ (fun x y : ℝ => x - y)
+            (congrArg₂ (fun x y : ℝ => x * y) (hinner q u u) (hinner q v v))
+            (congrArg (fun x : ℝ => x ^ 2) (hinner q u v))))
+        (hRm q u v)).mpr (hsec q u v))
 
 theorem interior_eq_empty_of_frontier_sectional_lower_bound_in_product_chart
     (f : A → M) (hf : IsSmoothEmbedding I I₀ ∞ f)
@@ -365,7 +367,7 @@ theorem interior_eq_empty_of_frontier_sectional_lower_bound_in_product_chart
     {K : Set M} (hK : IsCompact K) (hKV : K ⊆ V) (hfront : frontier K = range f)
     {η c : ℝ} (hη : η ≤ 1 / 4) (hsmallη : 720 * η < c)
     (hsmall : ∀ y : V, y.val ∈ frontier K → ∀ m : ℕ, m ≤ 2 →
-      metricDerivNorm m (Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
+      metricDerivNorm m (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O)
         ((h.prod (euclideanMetric (E := ℝ))).restrictOpen O) (Φ.symm y) ≤ η)
     (hsec : ∀ (q : A) (u v : TangentSpace I q),

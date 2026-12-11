@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 

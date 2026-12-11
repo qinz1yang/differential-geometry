@@ -1,4 +1,14 @@
-import DifferentialGeometry.Topology.Covering.SmoothLift
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 noncomputable section
 

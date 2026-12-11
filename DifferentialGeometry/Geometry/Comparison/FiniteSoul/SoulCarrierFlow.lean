@@ -1,27 +1,19 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrier
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
+module
 
-/-!
-# LFR47: the same soul flow is a smooth `Flow` in the new carrier; the radius shift
-(lane CMS3-CARRIER2, group G4c)
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEuler
+public import DifferentialGeometry.Topology.Manifold.TransportedCarrier
+public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 
-Blueprint master207A, LFR47: "The soul, its normal bundle with induced fiber norm, the actual
-normal-flow map and its bounded field `V` are smooth in this carrier ... Its complete flow, norm
-bound and point-direction inequalities are the same ones as before." Review dispositions D6/D9:
-the SAME `φ` as a smooth `Flow` (ODE uniqueness for `Xhat`, TauCeti's maximal flow), and the radius
-shift `du(W) = 1` through NB-INST's generic lemmas.
-
-* `contMDiff_uncurry_of_isMIntegralCurve`: global integral curves of a smooth field on a
-  finite-dimensional boundaryless Hausdorff manifold form a jointly smooth map (they are the
-  maximal flow, TauCeti `contMDiffOn_maximalIntegralCurve`);
-* `mfderiv_symm_apply_of_lift`, `isMIntegralCurve_conj`: if `de ∘ Xhat = X ∘ e`, the conjugate
-  `e⁻¹ ∘ φ_t ∘ e` of a flow of `X` has integral curves of `Xhat`;
-* `exists_smooth_carrierFlow`: for LFR46's `(X, φ, e)` the flow `y ↦ φ_t y` on the points of the
-  transported carrier is a `Flow` that is jointly SMOOTH there. Its generator `W` is a smooth field
-  that reads as `X` through the identity transition. The ray identity holds for
-  `TransportedCarrier.diffeomorph`, and the fibre radius has `du(W) = 1` beyond `ℓ`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -30,7 +22,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Topology (TransportedCarrier)
 
@@ -41,8 +33,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
-/-- **Global integral curves of a smooth field form a jointly smooth map** (they are the maximal
-flow of the field). -/
 theorem contMDiff_uncurry_of_isMIntegralCurve {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent ∞ (fun y => (⟨y, v y⟩ : TangentBundle I M)))
     (ψ : ℝ → M → M) (hψ0 : ∀ x, ψ 0 x = x) (hψ : ∀ x, IsMIntegralCurve (fun t => ψ t x) v) :
@@ -76,8 +66,6 @@ variable {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- If `de ∘ Xhat = X ∘ e` for a differentiable diffeomorphism `e`, then
-`d(e⁻¹) ∘ X = Xhat ∘ e⁻¹`. -/
 theorem mfderiv_symm_apply_of_lift {k : ℕ∞ω} (e : P ≃ₘ^k⟮IP, I⟯ M) (hk : k ≠ 0)
     {Xhat : (z : P) → TangentSpace IP z} {X : (x : M) → TangentSpace I x}
     (hlift : ∀ z, mfderiv IP I e z (Xhat z) = X (e z)) (y : M) :
@@ -89,7 +77,6 @@ theorem mfderiv_symm_apply_of_lift {k : ℕ∞ω} (e : P ≃ₘ^k⟮IP, I⟯ M) 
   have hid : (⇑e.symm ∘ ⇑e) = id := funext e.symm_apply_apply
   rw [hid, mfderiv_id, ContinuousLinearMap.id_apply, e.symm_apply_apply]
 
-/-- **The conjugate of a flow of `X` has integral curves of the lift `Xhat`.** -/
 theorem isMIntegralCurve_conj {k : ℕ∞ω} (e : P ≃ₘ^k⟮IP, I⟯ M) (hk : k ≠ 0)
     {Xhat : (z : P) → TangentSpace IP z} {X : (x : M) → TangentSpace I x}
     (hlift : ∀ z, mfderiv IP I e z (Xhat z) = X (e z)) (φ : ℝ → M → M)
@@ -113,19 +100,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
 
-/-- `3 ≤ r` makes the `C^{r−2}` order nonzero. -/
 theorem sub_two_ne_zero_of_three_le {r : ℕ∞} (hr : 3 ≤ r) : ((r - 2 : ℕ∞) : ℕ∞ω) ≠ 0 := by
   intro h0
   rw [WithTop.coe_eq_zero, tsub_eq_zero_iff_le] at h0
   exact absurd (hr.trans h0) (by decide)
 
-/-- **LFR47, the same soul flow in the new carrier.** For LFR46's field `X` (ray identification
-with profile `prof`, `X = 0` on the zero section), its complete flow `φ` and the `C^{r−2}`
-diffeomorphism `e` with the ray identity, the flow `y ↦ φ_t y` on the points of the carrier
-transported along `e` is a `Flow` that is jointly smooth there. Its generator `W` is a smooth field
-which reads as `X` through the identity transition. The ray identity holds for the smooth
-diffeomorphism `TransportedCarrier.diffeomorph`, and the fibre radius `u` has `du(W) = 1` on
-`{u > ℓ}`. -/
 theorem exists_smooth_carrierFlow {r : ℕ∞}
     {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
     {B : Type*} [TopologicalSpace B] [ChartedSpace EB B] [IsManifold 𝓘(ℝ, EB) ∞ B]
@@ -253,9 +232,62 @@ theorem exists_smooth_carrierFlow {r : ℕ∞}
       intro x
       have h := hgen 0 x
       rwa [Flow.map_zero_apply] at h
-    exact DifferentialGeometry.Geometry.Collapse.mvfderiv_discCoreRadius_eq_one_of_ray D hℓ hrayD
+    exact DifferentialGeometry.Geometry.Comparison.Soul.mvfderiv_discCoreRadius_eq_one_of_ray D hℓ hrayD
       W hW0 hy
 
 end Carrier
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+section CarrierFlowApplications
+
+open Bundle Manifold Set
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+open DifferentialGeometry.Topology (TransportedCarrier)
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+theorem exists_smooth_carrierFlow_inner_le {r : ℕ∞}
+    {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
+    {B : Type*} [TopologicalSpace B] [ChartedSpace EB B] [IsManifold 𝓘(ℝ, EB) ∞ B]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {V : B → Type*} [TopologicalSpace (TotalSpace F V)] [∀ s, NormedAddCommGroup (V s)]
+    [∀ s, InnerProductSpace ℝ (V s)] [FiberBundle F V] [VectorBundle ℝ F V]
+    [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]
+    {n m' : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
+    (hr : 3 ≤ r)
+    (e : TotalSpace F V ≃ₘ^((r - 2 : ℕ∞) : ℕ∞ω)⟮𝓘(ℝ, EB).prod 𝓘(ℝ, F), I⟯ M)
+    (hmn : m' ≤ n) (hmr : m' + 1 ≤ ((r - 2 : ℕ∞) : ℕ∞ω))
+    (X : (x : M) → TangentSpace I x) {A : ℝ} (hXb : ∀ x, g.inner x (X x) (X x) ≤ A)
+    {δ : ℝ} (hδ : 0 < δ) (prof : ℝ → ℝ)
+    (hprof : ContDiff ℝ ∞ prof) (hprof0 : ∀ τ ≤ δ, prof τ = 0) (hXS : ∀ s : B, X (e ⟨s, 0⟩) = 0)
+    (hXray : ∀ (s : B) (w : V s), ‖w‖ = 1 → ∀ τ : ℝ, 0 < τ → ∃ Y : TangentSpace I (e ⟨s, τ • w⟩),
+      HasMFDerivAt 𝓘(ℝ, ℝ) I (fun t : ℝ => e ⟨s, t • w⟩) τ ((1 : ℝ →L[ℝ] ℝ).smulRight Y) ∧
+        X (e ⟨s, τ • w⟩) = prof τ • Y)
+    (φ : ℝ → M → M) (hφ0 : ∀ x, φ 0 x = x) (hφadd : ∀ s t x, φ (s + t) x = φ s (φ t x))
+    (hφX : ∀ t x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => φ s x) t
+      ((1 : ℝ →L[ℝ] ℝ).smulRight (X (φ t x))))
+    {ℓ : ℝ} (hℓ : 0 ≤ ℓ)
+    (hray : ∀ (s : B) (w : V s), ‖w‖ = 1 → ∀ t : ℝ, ℓ < t →
+      e ⟨s, t • w⟩ = φ (t - ℓ) (e ⟨s, ℓ • w⟩)) :
+    ∃ (ϕ : Flow ℝ (TransportedCarrier e.toHomeomorph))
+      (W : (y : TransportedCarrier e.toHomeomorph) → TangentSpace (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) y),
+      (∀ t y, (ϕ t y).point = φ t y.point) ∧
+      ContMDiff (𝓘(ℝ, ℝ).prod (𝓘(ℝ, EB).prod 𝓘(ℝ, F))) (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) ∞
+        (fun q : ℝ × TransportedCarrier e.toHomeomorph => ϕ q.1 q.2) ∧
+      (∀ t y, HasMFDerivAt 𝓘(ℝ, ℝ) (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (fun s => ϕ s y) t
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (W (ϕ t y)))) ∧
+      ∀ y, (DifferentialGeometry.Geometry.Metric.Pullback.metric e g hmn hmr).inner y (W y) (W y) ≤ A := by
+  obtain ⟨ϕ, W, hpt, hsm, -, hWX, hgen, -, -⟩ :=
+    exists_smooth_carrierFlow hr e X hδ prof hprof hprof0 hXS hXray φ hφ0 hφadd hφX hℓ hray
+  refine ⟨ϕ, W, hpt, hsm, hgen, fun y => ?_⟩
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.metric_inner, hWX y]
+  exact hXb y.point
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+end CarrierFlowApplications

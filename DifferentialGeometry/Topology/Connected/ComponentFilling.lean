@@ -1,11 +1,14 @@
-import DifferentialGeometry.Topology.Connected.CoverBySides
-import DifferentialGeometry.Topology.Connected.ClosedAttachments
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import DifferentialGeometry.Topology.Connected.ComponentIn
-import Mathlib.Topology.Connected.LocallyConnected
-import DifferentialGeometry.Topology.Compactness.ProductChartThickening
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
+public import DifferentialGeometry.Topology.Connected.ClosedAttachments
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+
+public section
 
 open Set
 
@@ -58,7 +61,6 @@ theorem isClosed_iUnion_connectedComponentIn
   rw [← heq]
   exact hS.isClosedMap_subtype_val _ hpre
 
-
 theorem frontier_union_iUnion_closed_exterior_components
     {ι : Type*} [LocallyConnectedSpace ↥((interior W)ᶜ)] (point : ι → X) :
     frontier (W ∪ ⋃ i, connectedComponentIn (interior W)ᶜ (point i)) =
@@ -86,7 +88,6 @@ theorem frontier_union_iUnion_closed_exterior_components
       intro z hz
       exact (interior_subset hz.1).resolve_right hz.2
     exact hyW.2 (interior_maximal hsub (isOpen_interior.inter hC.isOpen_compl) ⟨hyint, hyC⟩)
-
 
 theorem closure_interior_union_iUnion_closed_exterior_components
     {ι : Type*} [LocallyConnectedSpace ↥((interior W)ᶜ)] (hW : closure (interior W) = W)
@@ -134,7 +135,6 @@ theorem frontier_union_iUnion_closed_exterior_components_eq_iUnion
     exact ⟨hfront.symm ▸ mem_iUnion.mpr ⟨j, hyF⟩,
       fun hyC => disjoint_left.mp hj hyF hyC⟩
 
-
 theorem frontier_union_connectedComponentIn_closed_exterior
     [LocallyConnectedSpace ↥((interior W)ᶜ)] (x : X) :
     frontier (W ∪ connectedComponentIn (interior W)ᶜ x) =
@@ -174,7 +174,6 @@ theorem connectedComponentIn_union_eq_of_connected_component_inter_nonempty
     rw [connectedComponentIn_eq hpa]
     exact hCa hbC
   exact (connectedComponentIn_eq habp).trans (connectedComponentIn_eq hqa).symm
-
 
 theorem exists_collar_agreement_union_of_isClosed
     {N : Type*} [TopologicalSpace N] [CompactSpace N]
@@ -453,8 +452,6 @@ theorem connectedComponentIn_closed_exterior_eq_of_disjoint_frontier_union
   by_contra hyint
   exact disjoint_left.mp hfront hy ⟨subset_closure (Or.inr hy), hyint⟩
 
-
-
 section
 
 variable {S : Set X}
@@ -596,7 +593,6 @@ theorem exists_compact_connected_union_of_finite_closed_cover
         exact ⟨y, Or.inl hyW⟩
   exact ⟨s, hs, hK, ⟨hKne, hpre⟩⟩
 
-
 theorem exists_compact_connected_union_closed_exterior_components
     [LocallyConnectedSpace ↥((interior W)ᶜ)] (hW : IsCompact W) (hne : W.Nonempty)
     (hregular : closure (interior W) = W)
@@ -709,7 +705,6 @@ theorem isCompact_closed_exterior_component_of_connected_intersections
       exact hba
     exact (hne ((connectedComponentIn_eq hbp).trans (connectedComponentIn_eq hbq).symm)).elim
 
-
 theorem subset_compl_interior_of_frontier_subset_of_components_meet_compl
     {B : Set X} (hW : W ⊆ closure (interior W)) (hfront : frontier B ⊆ frontier W)
     (hmeet : ∀ x ∈ interior W,
@@ -728,6 +723,5 @@ theorem subset_compl_interior_of_frontier_subset_of_components_meet_compl
   apply hW.trans
   rw [← closure_compl]
   exact closure_mono hsub
-
 
 end DifferentialGeometry.Topology

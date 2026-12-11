@@ -1,46 +1,55 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
+module
 
-/-!
-# Torus presentations
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
 
-Chapter 6, S2. A `TorusPresentation W` has every field of `RawGraphPresentation W` except
-`fibration`, under the same names. No other raw field mentions the fibration, so nothing else is
-dropped. `RawGraphPresentation.toTorusPresentation` forgets the fibration. A raw presentation is
-its torus presentation together with a circle fibration of every piece (`withFibration`,
-`toTorusPresentation_injective_on_fibration`). The forgetful map is not required to be
-invertible: the pieces of a torus presentation (the filled Seifert blocks of S4) need not carry a
-circle fibration, and raw certificates are recovered by flattening (K21), not by inverting it.
-
-The raw constructors read the fibration (`ofPiece` restricts it to the piece, `transport` and
-`opposite` carry it along), so they are re-implemented here with the same signatures and proofs,
-together with the sides, collars and boundary tori of a piece used by `ofPiece`; the raw
-constructors are unchanged. The ports commute with the forgetful map definitionally
-(`toTorusPresentation_ofPiece`, `toTorusPresentation_transport`, `toTorusPresentation_opposite`)
-and the side maps by cases on the side. The raw side maps are definitions by `match`, which the
-elaborator does not unfold, so `toTorusPresentation_ofPiece` is checked with `smartUnfolding` off.
-`torusPresentation_of_diffeomorph` mirrors `rawGraphPresentation_of_diffeomorph`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure TorusPresentation (W : CompactCarrier.{u}) where
   cutCarrier : CompactCarrier.{u}
   components : cutCarrier.Components
-  pairing : TorusPairing cutCarrier
+  pairing : Geometrization.GraphPresentation.TorusPairing cutCarrier
   externalCount : ℕ
-  external : BoundaryTori W externalCount
-  cutExternal : BoundaryTori cutCarrier externalCount
+  external : Geometrization.GraphPresentation.BoundaryTori W externalCount
+  cutExternal : Geometrization.GraphPresentation.BoundaryTori cutCarrier externalCount
   external_exhausted : W.model.boundary W.Carrier = external.image
   cut_boundary_exhausted : cutCarrier.model.boundary cutCarrier.Carrier =
     (⋃ i, pairing.gluing.block i) ∪ cutExternal.image
@@ -66,10 +75,10 @@ structure TorusPresentation (W : CompactCarrier.{u}) where
     reconstruction (pairing.quotientMap (pairing.leftParam i t))
   seam_positive : ∀ i t s (hs : 0 ≤ s), s < 1 → seam i (t, s) =
     reconstruction (pairing.quotientMap (pairing.rightCollar i
-      (pairing.matching i t, halfPoint s hs)))
+      (pairing.matching i t, halfSpacePoint s hs)))
   seam_negative : ∀ i t s (hs : s ≤ 0), -1 < s → seam i (t, s) =
     reconstruction (pairing.quotientMap (pairing.leftCollar i
-      (t, halfPoint (-s) (neg_nonneg.mpr hs))))
+      (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))))
   seam_interior : ∀ i, (seam i).target ⊆ W.interior
   seam_disjoint : Pairwise (fun i j => Disjoint (seam i).target (seam j).target)
   marked_collar : ∀ i p, p ∈ halfCollarSource →
@@ -87,9 +96,9 @@ namespace TorusPresentation
 variable {W : CompactCarrier.{u}}
 
 abbrev Fibration (G : TorusPresentation W) :=
-  (i : Fin G.components.count) → CircleFibration G.cutCarrier (G.components.piece i)
+  (i : Fin G.components.count) → Geometrization.GraphPresentation.CircleFibration G.cutCarrier (G.components.piece i)
 
-def withFibration (G : TorusPresentation W) (F : G.Fibration) : RawGraphPresentation W where
+def withFibration (G : TorusPresentation W) (F : G.Fibration) : Geometrization.GraphPresentation.RawGraphPresentation W where
   cutCarrier := G.cutCarrier
   components := G.components
   fibration := F
@@ -183,7 +192,7 @@ theorem cutMap_leftCollar (G : TorusPresentation W) (k : Fin G.pairing.count)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
     G.cutMap (G.pairing.leftCollar k p) = G.seam k (p.1, -(p.2.val 0)) := by
   rw [G.seam_negative k p.1 _ (neg_nonpos.mpr p.2.property) (neg_lt_neg hp),
-    halfPoint_eq_self p.2 _ (neg_neg _)]
+    ← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 (neg_neg _)]
   rfl
 
 theorem cutMap_rightCollar (G : TorusPresentation W) (k : Fin G.pairing.count)
@@ -191,16 +200,8 @@ theorem cutMap_rightCollar (G : TorusPresentation W) (k : Fin G.pairing.count)
     G.cutMap (G.pairing.rightCollar k p) =
       G.seam k ((G.pairing.matching k).symm p.1, p.2.val 0) := by
   rw [G.seam_positive k _ _ p.2.property hp, Diffeomorph.apply_symm_apply,
-    halfPoint_eq_self p.2 _ rfl]
+    ← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 rfl]
   rfl
-
-private theorem neg_mem_signedCollarSource {a : ℝ} (t : Torus) (h0 : 0 ≤ a) (h1 : a < 1) :
-    (t, -a) ∈ signedCollarSource :=
-  ⟨neg_lt_neg h1, lt_of_le_of_lt (neg_nonpos.mpr h0) one_pos⟩
-
-private theorem mem_signedCollarSource {a : ℝ} (t : Torus) (h0 : 0 ≤ a) (h1 : a < 1) :
-    (t, a) ∈ signedCollarSource :=
-  ⟨lt_of_lt_of_le (neg_lt_zero.mpr one_pos) h0, h1⟩
 
 def sideIndex (G : TorusPresentation W) : G.Side → Fin G.pairing.count ⊕ Fin G.externalCount
   | .inl k => .inl k
@@ -227,13 +228,13 @@ theorem cutMap_mem_sideRegion (G : TorusPresentation W) :
       exists_eq_of_mem_target_of_source_eq _ (G.pairing.left_source k) hx
     change G.cutMap (G.pairing.leftCollar k p) ∈ (G.seam k).target
     rw [G.cutMap_leftCollar k hp]
-    exact (G.seam k).map_source' (G.seam_source k ▸ neg_mem_signedCollarSource _ p.2.2 hp)
+    exact (G.seam k).map_source' (G.seam_source k ▸ Geometrization.GraphPresentation.RawGraphPresentation.neg_mem_signedCollarSource _ p.2.2 hp)
   | .inr (.inl k), x, hx => by
     obtain ⟨p, hp, rfl⟩ :=
       exists_eq_of_mem_target_of_source_eq _ (G.pairing.right_source k) hx
     change G.cutMap (G.pairing.rightCollar k p) ∈ (G.seam k).target
     rw [G.cutMap_rightCollar k hp]
-    exact (G.seam k).map_source' (G.seam_source k ▸ mem_signedCollarSource _ p.2.2 hp)
+    exact (G.seam k).map_source' (G.seam_source k ▸ Geometrization.GraphPresentation.RawGraphPresentation.mem_signedCollarSource _ p.2.2 hp)
   | .inr (.inr k), x, hx => by
     obtain ⟨p, hp, rfl⟩ :=
       exists_eq_of_mem_target_of_source_eq _ (G.cutExternal.source_eq k) hx
@@ -252,8 +253,8 @@ theorem disjoint_leftCollar_rightCollar (G : TorusPresentation W) (k : Fin G.pai
   have he : G.seam k (t, -(a.val 0)) = G.seam k ((G.pairing.matching k).symm t', a'.val 0) := by
     rw [← G.cutMap_leftCollar k hp, ← G.cutMap_rightCollar k hq, hpq]
   have h2 := congrArg Prod.snd ((G.seam k).toPartialEquiv.injOn
-    (G.seam_source k ▸ neg_mem_signedCollarSource t a.2 hp)
-    (G.seam_source k ▸ mem_signedCollarSource _ a'.2 hq) he)
+    (G.seam_source k ▸ Geometrization.GraphPresentation.RawGraphPresentation.neg_mem_signedCollarSource t a.2 hp)
+    (G.seam_source k ▸ Geometrization.GraphPresentation.RawGraphPresentation.mem_signedCollarSource _ a'.2 hq) he)
   have h0 : a.val 0 = 0 := by
     have := a.2
     have := a'.2
@@ -262,8 +263,10 @@ theorem disjoint_leftCollar_rightCollar (G : TorusPresentation W) (k : Fin G.pai
   have h0' : a'.val 0 = 0 := by
     simp only at h2
     linarith
-  have ha : a = halfZero := (halfPoint_eq_self a le_rfl h0.symm).symm
-  have ha' : a' = halfZero := (halfPoint_eq_self a' le_rfl h0'.symm).symm
+  have ha : a = halfZero :=
+    (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq a h0.symm).symm.trans (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg 0 le_rfl)
+  have ha' : a' = halfZero :=
+    (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq a' h0'.symm).symm.trans (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg 0 le_rfl)
   subst ha ha'
   rw [G.pairing.left_zero] at hpq
   rw [G.pairing.right_zero] at hpq
@@ -321,7 +324,7 @@ theorem pieceCollar_apply (G : TorusPresentation W) (i : Fin G.components.count)
     ((G.sideCollar s.val).map_source' ((G.sideCollar_source s.val).symm ▸ hp)))
 
 def pieceBoundaryTori (G : TorusPresentation W) (i : Fin G.components.count) :
-    BoundaryTori (componentCarrier G.cutCarrier G.components i)
+    Geometrization.GraphPresentation.BoundaryTori (componentCarrier G.cutCarrier G.components i)
       (Fintype.card (G.OwnedSide i)) where
   collar j := G.pieceCollar i ((Fintype.equivFin _).symm j)
   source_eq j := G.pieceCollar_source i _
@@ -443,7 +446,7 @@ theorem ofPiece_externalCount (G : TorusPresentation W) (i : Fin G.components.co
 theorem ofPiece_external (G : TorusPresentation W) (i : Fin G.components.count) :
     (G.ofPiece i).external = G.pieceBoundaryTori i := rfl
 
-private def openImageDiffeomorph {W W' : CompactCarrier.{u}}
+def openImageDiffeomorph {W W' : CompactCarrier.{u}}
     (e : W.Carrier ≃ₘ⟮W.model, W'.model⟯ W'.Carrier) (U : TopologicalSpace.Opens W.Carrier) :
     U ≃ₘ⟮W.model, W'.model⟯
       (⟨e '' U, e.toHomeomorph.isOpenMap _ U.isOpen⟩ : TopologicalSpace.Opens W'.Carrier) where
@@ -471,7 +474,7 @@ def transport {W W' : CompactCarrier.{u}}
   external_exhausted := by
     rw [← e.image_boundary (by simp), G.external_exhausted]
     ext x
-    simp only [BoundaryTori.image, Set.mem_image, Set.mem_iUnion, Set.mem_range]
+    simp only [Geometrization.GraphPresentation.BoundaryTori.image, Set.mem_image, Set.mem_iUnion, Set.mem_range]
     constructor
     · rintro ⟨_, ⟨i, y, rfl⟩, rfl⟩
       exact ⟨i, y, rfl⟩
@@ -508,9 +511,18 @@ def transport {W W' : CompactCarrier.{u}}
   seam_source i := by
     change (G.seam i).source ∩ (G.seam i) ⁻¹' Set.univ = signedCollarSource
     simpa using G.seam_source i
-  seam_zero i t := congrArg e (G.seam_zero i t)
-  seam_positive i t s hs h := congrArg e (G.seam_positive i t s hs h)
-  seam_negative i t s hs h := congrArg e (G.seam_negative i t s hs h)
+  seam_zero i t := by
+    rw [PartialDiffeomorph.trans_toPartialEquiv]
+    simp only [Homeomorph.trans_apply, Diffeomorph.coe_toHomeomorph]
+    exact congrArg e (G.seam_zero i t)
+  seam_positive i t s hs h := by
+    rw [PartialDiffeomorph.trans_toPartialEquiv]
+    simp only [Homeomorph.trans_apply, Diffeomorph.coe_toHomeomorph]
+    exact congrArg e (G.seam_positive i t s hs h)
+  seam_negative i t s hs h := by
+    rw [PartialDiffeomorph.trans_toPartialEquiv]
+    simp only [Homeomorph.trans_apply, Diffeomorph.coe_toHomeomorph]
+    exact congrArg e (G.seam_negative i t s hs h)
   seam_interior := by
     intro i x hx
     have hi : e.symm x ∈ (G.seam i).target := hx.2
@@ -528,7 +540,13 @@ def transport {W W' : CompactCarrier.{u}}
       simp only [Set.mem_univ, true_and]
     rw [ht, ht]
     exact (G.seam_disjoint hij).preimage _
-  marked_collar i p hp := congrArg e (G.marked_collar i p hp)
+  marked_collar i p hp := by
+    change (G.reconstruction.trans e.toHomeomorph)
+        (G.pairing.quotientMap ((G.cutExternal.collar i).toPartialEquiv p)) =
+      ((G.external.collar i).trans e.toPartialDiffeomorph).toPartialEquiv p
+    rw [PartialDiffeomorph.trans_toPartialEquiv]
+    simp only [Homeomorph.trans_apply, Diffeomorph.coe_toHomeomorph]
+    exact congrArg e (G.marked_collar i p hp)
   external_seam_disjoint := by
     intro i j
     change Disjoint ((G.external.collar i).trans e.toPartialDiffeomorph).target
@@ -620,24 +638,23 @@ end Opposite
 end TorusPresentation
 
 theorem torusPresentation_of_diffeomorph {M N : ConnectedClosedOrientedManifold.{u} 3}
-    (G : TorusPresentation (NoCuts.carrier M))
+    (G : TorusPresentation (Geometrization.carrier M))
     (f : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ N.Carrier) :
-    Nonempty (TorusPresentation (NoCuts.carrier N)) := by
+    Nonempty (TorusPresentation (Geometrization.carrier N)) := by
   rcases f.preservesOrientation_or_preservesOrientation_opposite
     M.orientation N.orientation with hf | hf
   · exact ⟨G.transport f hf⟩
   · have hp : f.preservesOrientation M.orientation.opposite N.orientation := by
       simpa only [ManifoldOrientation.opposite_opposite] using
         Diffeomorph.preservesOrientation_opposite hf
-    exact ⟨G.opposite.transport (W' := NoCuts.carrier N) f hp⟩
+    exact ⟨G.opposite.transport (W' := Geometrization.carrier N) f hp⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.GraphManifold.RawGraphPresentation
-open GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 variable {W : CompactCarrier.{u}}
 
-def toTorusPresentation (G : RawGraphPresentation W) : TorusPresentation W where
+def toTorusPresentation (G : RawGraphPresentation W) : Seifert.TorusPresentation W where
   cutCarrier := G.cutCarrier
   components := G.components
   pairing := G.pairing
@@ -710,9 +727,9 @@ variable (G : RawGraphPresentation W)
 
 theorem toTorusPresentation_injective_on_fibration :
     Function.Injective (fun G : RawGraphPresentation W =>
-      (⟨G.toTorusPresentation, G.fibration⟩ : Σ T : TorusPresentation W, T.Fibration)) :=
+      (⟨G.toTorusPresentation, G.fibration⟩ : Σ T : Seifert.TorusPresentation W, T.Fibration)) :=
   fun _ _ h =>
-    congrArg (fun p : Σ T : TorusPresentation W, T.Fibration => p.1.withFibration p.2) h
+    congrArg (fun p : Σ T : Seifert.TorusPresentation W, T.Fibration => p.1.withFibration p.2) h
 
 theorem toTorusPresentation_side : G.toTorusPresentation.Side = G.Side := rfl
 
@@ -754,12 +771,56 @@ theorem toTorusPresentation_opposite :
 
 end Forget
 
-end GC.GraphManifold.RawGraphPresentation
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 variable {W : CompactCarrier.{u}}
 
 @[simp] theorem toTorusPresentation_withFibration (G : TorusPresentation W) (F : G.Fibration) :
     (G.withFibration F).toTorusPresentation = G := rfl
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+
+open Set Function
+
+theorem cutMap_injOn_piece {W : CompactCarrier.{u}} (T : Seifert.TorusPresentation W)
+    (hn : T.pairing.count = 1) {j : Fin T.pairing.count}
+    (hne : T.leftPiece j ≠ T.rightPiece j) (i : Fin T.components.count) :
+    InjOn T.cutMap (T.components.piece i) := by
+  intro x hx y hy hxy
+  have hq : T.pairing.quotientMap x = T.pairing.quotientMap y :=
+    T.reconstruction.injective hxy
+  rcases (Quotient.exact hq : T.pairing.gluing.rel x y) with rfl | ⟨k, hxk, hyk⟩
+  · rfl
+  · have hkj : k = j := by
+      apply Fin.ext
+      have hk := k.isLt
+      have hj := j.isLt
+      omega
+    subst hkj
+    change x ∈ T.pairing.gluing.left k ∪ T.pairing.gluing.right k at hxk
+    rcases hxk with hxL | hxR
+    · have hyR : y ∈ T.pairing.gluing.right k := by
+        rw [hyk, T.pairing.gluing.flip_of_mem_left hxL]
+        exact (T.pairing.gluing.attaching k ⟨x, hxL⟩).property
+      have hLi : T.leftPiece k = i := by
+        by_contra h
+        exact (T.components.disjoint h).le_bot ⟨T.left_owned k hxL, hx⟩
+      have hRi : T.rightPiece k = i := by
+        by_contra h
+        exact (T.components.disjoint h).le_bot ⟨T.right_owned k hyR, hy⟩
+      exact (hne (hLi.trans hRi.symm)).elim
+    · have hyL : y ∈ T.pairing.gluing.left k := by
+        rw [hyk, T.pairing.gluing.flip_of_mem_right hxR]
+        exact ((T.pairing.gluing.attaching k).symm ⟨x, hxR⟩).property
+      have hRi : T.rightPiece k = i := by
+        by_contra h
+        exact (T.components.disjoint h).le_bot ⟨T.right_owned k hxR, hx⟩
+      have hLi : T.leftPiece k = i := by
+        by_contra h
+        exact (T.components.disjoint h).le_bot ⟨T.left_owned k hyL, hy⟩
+      exact (hne (hLi.trans hRi.symm)).elim
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

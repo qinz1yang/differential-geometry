@@ -1,20 +1,19 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.Calculus
 
-open scoped InnerProductSpace
+open scoped InnerProductSpace NNReal
 
 section Normed
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 noncomputable def ballRetraction (R : ℝ) (x : X) : X := (min 1 (R / ‖x‖)) • x
-
-omit [NormedSpace ℝ X] in
-private theorem ballRetraction_factor_nonneg {R : ℝ} (hR : 0 ≤ R) (x : X) :
-    0 ≤ min 1 (R / ‖x‖) :=
-  le_min zero_le_one (div_nonneg hR (norm_nonneg x))
 
 omit [NormedSpace ℝ X] in
 private theorem ballRetraction_factor_mul_norm {R : ℝ} (hR : 0 ≤ R) (x : X) :
@@ -27,7 +26,8 @@ private theorem ballRetraction_factor_mul_norm {R : ℝ} (hR : 0 ≤ R) (x : X) 
 theorem ballRetraction_mem_closedBall {R : ℝ} (hR : 0 ≤ R) (x : X) :
     ‖ballRetraction R x‖ ≤ R := by
   rw [ballRetraction, norm_smul, Real.norm_eq_abs,
-    abs_of_nonneg (ballRetraction_factor_nonneg hR x), ballRetraction_factor_mul_norm hR]
+    abs_of_nonneg (le_min zero_le_one (div_nonneg hR (norm_nonneg x))),
+    ballRetraction_factor_mul_norm hR]
   exact min_le_right _ _
 
 theorem ballRetraction_eq_self_of_mem {R : ℝ} {x : X} (hx : ‖x‖ ≤ R) :
@@ -148,8 +148,12 @@ theorem lipschitzWith_one_ballRetraction {R : ℝ} (hR : 0 ≤ R) :
   refine Real.sqrt_le_sqrt ?_
   set a : ℝ := min 1 (R / ‖x‖) with ha
   set b : ℝ := min 1 (R / ‖y‖) with hb
-  have ha0 : 0 ≤ a := ballRetraction_factor_nonneg hR x
-  have hb0 : 0 ≤ b := ballRetraction_factor_nonneg hR y
+  have ha0 : 0 ≤ a := by
+    rw [ha]
+    exact le_min zero_le_one (div_nonneg hR (norm_nonneg x))
+  have hb0 : 0 ≤ b := by
+    rw [hb]
+    exact le_min zero_le_one (div_nonneg hR (norm_nonneg y))
   have ha1 : a ≤ 1 := min_le_left _ _
   have hb1 : b ≤ 1 := min_le_left _ _
   have hax : a * ‖x‖ = min ‖x‖ R := ballRetraction_factor_mul_norm hR x
@@ -172,6 +176,56 @@ theorem lipschitzWith_one_ballRetraction {R : ℝ} (hR : 0 ≤ R) :
       mul_self_le_mul_self (abs_nonneg (min ‖x‖ R - min ‖y‖ R)) h1]
   nlinarith [hmin, hab, hcs, mul_nonneg hp0 hq0,
     mul_nonneg hab (sub_nonneg.2 hcs)]
+
+
+theorem lipschitzWith_comp_ballRetraction {Y : Type*} [NormedAddCommGroup Y]
+    {N : X → Y} {c : X} {R : ℝ} {L : ℝ≥0} (hR : 0 ≤ R)
+    (hN : LipschitzOnWith L N (Metric.closedBall c R)) :
+    LipschitzWith L (fun x : X ↦ N (c + ballRetraction R (x - c))) := by
+  have hshift : LipschitzWith 1 (fun x : X ↦ x - c) :=
+    LipschitzWith.of_dist_le_mul fun x y ↦ by
+      rw [NNReal.coe_one, one_mul, dist_sub_right]
+  have hadd : LipschitzWith 1 (fun x : X ↦ c + x) :=
+    LipschitzWith.of_dist_le_mul fun x y ↦ by
+      rw [NNReal.coe_one, one_mul, dist_add_left]
+  have hretr : LipschitzWith 1 (fun x : X ↦ c + ballRetraction R (x - c)) := by
+    have hcomp := hadd.comp ((lipschitzWith_one_ballRetraction (X := X) hR).comp hshift)
+    have hfun : ((fun x : X ↦ c + x) ∘ ballRetraction R ∘ fun x : X ↦ x - c) =
+        (fun x : X ↦ c + ballRetraction R (x - c)) := by
+      funext x
+      rfl
+    rw [hfun] at hcomp
+    simpa only [one_mul, mul_one] using hcomp
+  have hretrOn : LipschitzOnWith 1
+      (fun x : X ↦ c + ballRetraction R (x - c)) Set.univ :=
+    lipschitzOnWith_univ.mpr hretr
+  have hmaps : Set.MapsTo (fun x : X ↦ c + ballRetraction R (x - c))
+      Set.univ (Metric.closedBall c R) := by
+    intro x _
+    rw [Metric.mem_closedBall, dist_eq_norm]
+    simpa only [add_sub_cancel_left] using ballRetraction_mem_closedBall hR (x - c)
+  have hcomp : LipschitzOnWith (L * 1)
+      (N ∘ fun x : X ↦ c + ballRetraction R (x - c)) Set.univ :=
+    hN.comp hretrOn hmaps
+  rw [mul_one] at hcomp
+  exact lipschitzOnWith_univ.mp hcomp
+
+theorem comp_ballRetraction_eqOn_closedBall {Y : Type*}
+    {N : X → Y} {c : X} {R : ℝ} :
+    Set.EqOn (fun x : X ↦ N (c + ballRetraction R (x - c))) N
+      (Metric.closedBall c R) := by
+  intro x hx
+  rw [Metric.mem_closedBall, dist_eq_norm] at hx
+  change N (c + ballRetraction R (x - c)) = N x
+  rw [ballRetraction_eq_self_of_mem hx, add_sub_cancel]
+
+theorem exists_lipschitzWith_eqOn_closedBall {Y : Type*} [NormedAddCommGroup Y]
+    {N : X → Y} {c : X} {R : ℝ} {L : ℝ≥0} (hR : 0 ≤ R)
+    (hN : LipschitzOnWith L N (Metric.closedBall c R)) :
+    ∃ N' : X → Y, LipschitzWith L N' ∧ Set.EqOn N' N (Metric.closedBall c R) :=
+  ⟨fun x ↦ N (c + ballRetraction R (x - c)),
+    lipschitzWith_comp_ballRetraction hR hN,
+    comp_ballRetraction_eqOn_closedBall⟩
 
 end Hilbert
 

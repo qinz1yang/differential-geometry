@@ -1,26 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.LocalSliceManifold
+module
 
-/-!
-# Embedded submanifolds in chart form: linear left inverses of local parametrizations
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.Submersion
 
-Lane C14-REG-CHAIN (by C14-REG-CHAINc), G11 kernel for draft 74's D74-2 row "actual smooth bases
-of dimensions `2, 1, 1`". A subset `W` of a normed space `H` is given in the chart form of lane
-C14-BASES (`Gaf02Bases.*.spec.base_chart`, `cover`): open sets `O i` cover `W`, and on each piece
-`W ∩ O i` a continuous linear map `κ i : H →L[ℝ] E` is a bijection onto the ball `B(0, r)` with
-inverse a smooth parametrization `φ i : E → H` (smooth on the ball, landing in `W ∩ O i`).
-
-* `linearChart_R74`: the chart `y ↦ κ (y : H)` of the subtype `W`, source `W ∩ O`, target the
-  ball, inverse `φ`.
-* `linearChartedSpace_R74`: the charted space structure of `W` with model `E` (one chart per
-  point, at a covering piece chosen once).
-* `linearIsManifold_R74`: the transition maps `κ i' ∘ φ i` are smooth, so `W` is a smooth
-  manifold (`IsManifold 𝓘(ℝ, E) ∞`).
-* `contMDiff_linearInclusion_R74`, `mfderiv_linearInclusion_injective_R74`: the inclusion
-  `W → H` is smooth with injective differential (an immersion; with the subspace topology, a
-  smooth embedding).
-* `linearChart_R74_apply`, `linearChart_R74_symm_val`: the chart is `κ` and its inverse is `φ`
-  on the ball.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -34,9 +19,7 @@ namespace DifferentialGeometry.Topology.Manifold
 variable {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
   [NormedSpace ℝ E]
 
-/-- **The linear chart of a subset in chart form**: on the piece `W ∩ O`, the continuous linear
-map `κ` is a bijection onto `B(0, r)` with continuous inverse `φ`; `y₀` is a default point. -/
-def linearChart_R74 (W : Set H) (κ : H →L[ℝ] E) (φ : E → H) (O : Set H) (r : ℝ)
+def continuousLinearChart (W : Set H) (κ : H →L[ℝ] E) (φ : E → H) (O : Set H) (r : ℝ)
     (hO : IsOpen O) (hφc : ContinuousOn φ (ball 0 r))
     (hφ : ∀ b ∈ ball (0 : E) r, φ b ∈ W ∩ O ∧ κ (φ b) = b)
     (hκ : ∀ y ∈ W ∩ O, κ y ∈ ball (0 : E) r ∧ φ (κ y) = y) (y₀ : W) :
@@ -84,126 +67,117 @@ variable (W : Set H) (κ : H →L[ℝ] E) (φ : E → H) (O : Set H) (r : ℝ) (
   (hφc : ContinuousOn φ (ball 0 r)) (hφ : ∀ b ∈ ball (0 : E) r, φ b ∈ W ∩ O ∧ κ (φ b) = b)
   (hκ : ∀ y ∈ W ∩ O, κ y ∈ ball (0 : E) r ∧ φ (κ y) = y) (y₀ : W)
 
-/-- The linear chart is `κ`. -/
-theorem linearChart_R74_apply (y : W) :
-    linearChart_R74 W κ φ O r hO hφc hφ hκ y₀ y = κ y.1 :=
+theorem continuousLinearChart_apply (y : W) :
+    continuousLinearChart W κ φ O r hO hφc hφ hκ y₀ y = κ y.1 :=
   rfl
-
-/-- The inverse of the linear chart is `φ` on the ball. -/
-theorem linearChart_R74_symm_val {b : E} (hb : b ∈ ball (0 : E) r) :
-    ((linearChart_R74 W κ φ O r hO hφc hφ hκ y₀).symm b : H) = φ b := by
-  classical
-  change ((if hb : b ∈ ball (0 : E) r then (⟨φ b, (hφ b hb).1.1⟩ : W) else y₀) : W).1 = φ b
-  rw [dite_eq_left hb]
 
 end Chart
 
 variable {ι : Type*}
 
-/-- The covering piece chosen at a point of `W`. -/
-def linearChartIdx_R74 (W : Set H) (O : ι → Set H) (hcov : W ⊆ ⋃ i, O i) (y : W) : ι :=
+def continuousLinearChartIndex (W : Set H) (O : ι → Set H) (hcov : W ⊆ ⋃ i, O i) (y : W) : ι :=
   Classical.choose (mem_iUnion.mp (hcov y.2))
 
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
-theorem mem_linearChartIdx_R74 (W : Set H) (O : ι → Set H) (hcov : W ⊆ ⋃ i, O i) (y : W) :
-    y.1 ∈ O (linearChartIdx_R74 W O hcov y) :=
+theorem mem_continuousLinearChartIndex (W : Set H) (O : ι → Set H) (hcov : W ⊆ ⋃ i, O i) (y : W) :
+    y.1 ∈ O (continuousLinearChartIndex W O hcov y) :=
   Classical.choose_spec (mem_iUnion.mp (hcov y.2))
 
-/-- The chart of `W` at `y`: the linear chart of the covering piece chosen at `y`. -/
-def linearChartAt_R74 (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
+def continuousLinearChartAt (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
     (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) (y : W) : OpenPartialHomeomorph W E :=
-  linearChart_R74 W (κ (linearChartIdx_R74 W O hcov y)) (φ (linearChartIdx_R74 W O hcov y))
-    (O (linearChartIdx_R74 W O hcov y)) r (hO _) (hφs _).continuousOn (hφ _) (hκ _) y
+  continuousLinearChart W (κ (continuousLinearChartIndex W O hcov y)) (φ (continuousLinearChartIndex W O hcov y))
+    (O (continuousLinearChartIndex W O hcov y)) r (hO _) (hφs _).continuousOn (hφ _) (hκ _) y
 
-/-- The inverse of the chart at `y` is the parametrization of the chosen piece on the ball. -/
-theorem linearChartAt_R74_symm_val (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H)
+theorem continuousLinearChartAt_symm_val (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H)
     (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) (y : W) {b : E} (hb : b ∈ ball (0 : E) r) :
-    ((linearChartAt_R74 W κ φ O r hO hφs hφ hκ hcov y).symm b : H) =
-      φ (linearChartIdx_R74 W O hcov y) b :=
-  linearChart_R74_symm_val _ _ _ _ _ _ _ _ _ _ hb
+    ((continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov y).symm b : H) =
+      φ (continuousLinearChartIndex W O hcov y) b := by
+  classical
+  unfold continuousLinearChartAt
+  change ((if hb : b ∈ ball (0 : E) r then
+    (⟨φ (continuousLinearChartIndex W O hcov y) b,
+      (hφ (continuousLinearChartIndex W O hcov y) b hb).1.1⟩ : W) else y) : W).1 =
+    φ (continuousLinearChartIndex W O hcov y) b
+  rw [dite_eq_left hb]
 
-/-- **The charted space of a subset in chart form** (model `E`). -/
 @[reducible]
-def linearChartedSpace_R74 (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
+def continuousLinearChartedSpace (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
     (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) : ChartedSpace E W where
-  atlas := range (linearChartAt_R74 W κ φ O r hO hφs hφ hκ hcov)
-  chartAt := linearChartAt_R74 W κ φ O r hO hφs hφ hκ hcov
-  mem_chart_source y := mem_linearChartIdx_R74 W O hcov y
+  atlas := range (continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov)
+  chartAt := continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov
+  mem_chart_source y := mem_continuousLinearChartIndex W O hcov y
   chart_mem_atlas y := ⟨y, rfl⟩
 
-/-- **A subset in chart form is a smooth manifold** (transition maps `κ i' ∘ φ i`). -/
-theorem linearIsManifold_R74 (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
+theorem continuousLinearIsManifold (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
     (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) :
-    let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+    let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
     IsManifold 𝓘(ℝ, E) ∞ W := by
   dsimp only
-  let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+  let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
   refine { toHasGroupoid := ?_ }
   apply hasGroupoid_of_pregroupoid (contDiffPregroupoid ∞ 𝓘(ℝ, E))
   rintro c c' ⟨x, rfl⟩ ⟨y, rfl⟩
   change ContDiffOn ℝ ∞ (𝓘(ℝ, E) ∘ _ ∘ (𝓘(ℝ, E)).symm) _
   simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
     Function.comp_id, Function.id_comp, Set.preimage_id, Set.range_id, Set.inter_univ]
-  refine ((κ (linearChartIdx_R74 W O hcov y)).contDiff.comp_contDiffOn
-    ((hφs (linearChartIdx_R74 W O hcov x)).mono fun b hb => hb.1)).congr fun b hb => ?_
-  exact congrArg (κ (linearChartIdx_R74 W O hcov y))
-    (linearChartAt_R74_symm_val W κ φ O r hO hφs hφ hκ hcov x hb.1)
+  refine ((κ (continuousLinearChartIndex W O hcov y)).contDiff.comp_contDiffOn
+    ((hφs (continuousLinearChartIndex W O hcov x)).mono fun b hb => by exact hb.1)).congr fun b hb => ?_
+  exact congrArg (κ (continuousLinearChartIndex W O hcov y))
+    (continuousLinearChartAt_symm_val W κ φ O r hO hφs hφ hκ hcov x hb.1)
 
-/-- **The inclusion of a subset in chart form is smooth.** -/
-theorem contMDiff_linearInclusion_R74 (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H)
+theorem contMDiff_subtypeVal_of_continuousLinearChart (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H)
     (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i)) (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) :
-    let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+    let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
     ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, H) ∞ (Subtype.val : W → H) := by
   dsimp only
-  let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+  let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
   intro x
   rw [contMDiffAt_iff_source, ModelWithCorners.range_eq_univ, contMDiffWithinAt_univ]
   change ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, H) ∞
-    (Subtype.val ∘ (linearChartAt_R74 W κ φ O r hO hφs hφ hκ hcov x).symm)
-    ((linearChartAt_R74 W κ φ O r hO hφs hφ hκ hcov x) x)
+    (Subtype.val ∘ (continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov x).symm)
+    ((continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov x) x)
   have hc : ContDiffOn ℝ ∞
-      (Subtype.val ∘ (linearChartAt_R74 W κ φ O r hO hφs hφ hκ hcov x).symm) (ball 0 r) :=
-    (hφs (linearChartIdx_R74 W O hcov x)).congr fun b hb =>
-      linearChartAt_R74_symm_val W κ φ O r hO hφs hφ hκ hcov x hb
+      (Subtype.val ∘ (continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov x).symm) (ball 0 r) :=
+    (hφs (continuousLinearChartIndex W O hcov x)).congr fun b hb =>
+      continuousLinearChartAt_symm_val W κ φ O r hO hφs hφ hκ hcov x hb
   exact hc.contMDiffOn.contMDiffAt (isOpen_ball.mem_nhds
-    ((linearChartAt_R74 W κ φ O r hO hφs hφ hκ hcov x).map_source (mem_chart_source E x)))
+    ((continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov x).map_source (mem_chart_source E x)))
 
-/-- **The inclusion of a subset in chart form has injective differential** (an immersion). -/
-theorem mfderiv_linearInclusion_injective_R74 (W : Set H) (κ : ι → H →L[ℝ] E)
+theorem mfderiv_subtypeVal_injective_of_continuousLinearChart (W : Set H) (κ : ι → H →L[ℝ] E)
     (φ : ι → E → H) (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i))
     (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) (x : W) :
-    let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+    let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
     Function.Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, H) (Subtype.val : W → H) x) := by
   dsimp only
-  let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
-  let _ : IsManifold 𝓘(ℝ, E) ∞ W := linearIsManifold_R74 W κ φ O r hO hφs hφ hκ hcov
+  let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
+  let _ : IsManifold 𝓘(ℝ, E) ∞ W := continuousLinearIsManifold W κ φ O r hO hφs hφ hκ hcov
   let c := chartAt E x
   have hcd : c.MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, E) :=
     ⟨(contMDiffOn_chart (n := ∞)).mdifferentiableOn (by simp),
       (contMDiffOn_chart_symm (n := ∞)).mdifferentiableOn (by simp)⟩
   have hci := hcd.mfderiv_injective (mem_chart_source E x)
-  let gk : H → E := κ (linearChartIdx_R74 W O hcov x)
+  let gk : H → E := κ (continuousLinearChartIndex W O hcov x)
   have hgd : MDifferentiableAt 𝓘(ℝ, H) 𝓘(ℝ, E) gk (x : H) :=
-    (κ (linearChartIdx_R74 W O hcov x)).differentiableAt.mdifferentiableAt
-  have hid := ((contMDiff_linearInclusion_R74 W κ φ O r hO hφs hφ hκ hcov) x).mdifferentiableAt
+    (κ (continuousLinearChartIndex W O hcov x)).differentiableAt.mdifferentiableAt
+  have hid := ((contMDiff_subtypeVal_of_continuousLinearChart W κ φ O r hO hφs hφ hκ hcov) x).mdifferentiableAt
     (by simp)
   have hd : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) c x =
       (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E) gk (x : H)).comp

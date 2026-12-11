@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import Mathlib.Basic.ENNReal.Real
+module
+
+public import Mathlib.Basic.ENNReal.Real
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+
+@[expose] public section
 
 open Filter
 open scoped ENNReal
@@ -13,10 +17,6 @@ variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
 noncomputable def mapEDistortion (f : X → Y) : ℝ≥0∞ :=
   ⨆ x, ⨆ x', ENNReal.ofReal |dist (f x) (f x') - dist x x'|
 
-theorem ofReal_dist_error_le_mapEDistortion (f : X → Y) (x x' : X) :
-    ENNReal.ofReal |dist (f x) (f x') - dist x x'| ≤ mapEDistortion f :=
-  le_iSup_of_le x (le_iSup_of_le x' le_rfl)
-
 theorem mapEDistortion_le_of_dist_error_le (f : X → Y) {ε : ℝ}
     (h : ∀ x x', |dist (f x) (f x') - dist x x'| ≤ ε) :
     mapEDistortion f ≤ ENNReal.ofReal ε :=
@@ -26,11 +26,12 @@ theorem dist_error_lt_of_mapEDistortion_lt (f : X → Y) {ε : ℝ}
     (h : mapEDistortion f < ENNReal.ofReal ε) (x x' : X) :
     |dist (f x) (f x') - dist x x'| < ε :=
   (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (abs_nonneg _)).mp
-    ((ofReal_dist_error_le_mapEDistortion f x x').trans_lt h)
+    ((show ENNReal.ofReal |dist (f x) (f x') - dist x x'| ≤ mapEDistortion f from
+      le_iSup_of_le x (le_iSup_of_le x' le_rfl)).trans_lt h)
 
 end Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
 
@@ -141,4 +142,4 @@ theorem bbiPointedGHConverges_iff_strict_threshold {p : ∀ n, Z n} {q : Y} :
     obtain ⟨N, hN⟩ := h R ε hR hε
     exact eventually_atTop.mpr ⟨N + 1, fun n hn => hN n (by omega)⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

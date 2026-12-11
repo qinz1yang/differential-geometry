@@ -3,13 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
-import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
-import Mathlib.Topology.SeparatedMap
+module
+
+public import Mathlib.Topology.SeparatedMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
+public import DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition
+public import DifferentialGeometry.Topology.Maps.DoublePointSet
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition.Defs
+
+public section
 
 open Set Topology Metric
 
@@ -418,85 +420,8 @@ theorem exists_small_affineIndependent_subsets_relative [FiniteDimensional ℝ F
       ∀ s : Finset ι, s ⊆ V ∪ B → s.card ≤ Module.finrank ℝ F + 1 →
         AffineIndependent ℝ (fun v : (s ∩ B : Finset ι) => φ₀ (v : ι)) →
           AffineIndependent ℝ (fun v : s => φ (v : ι)) := by
-  induction V using Finset.induction_on with
-  | empty =>
-    refine ⟨φ₀, fun _ _ => rfl, fun _ _ => rfl, fun _ => by simpa only [dist_self] using hε, ?_⟩
-    intro s hs _ hind
-    have hsB : s ⊆ B := by simpa only [Finset.empty_union] using hs
-    let e : s ↪ (s ∩ B : Finset ι) :=
-      ⟨fun w => ⟨w, Finset.mem_inter.mpr ⟨w.property, hsB w.property⟩⟩,
-        fun _ _ h => Subtype.ext (congrArg (fun z : (s ∩ B : Finset ι) => (z : ι)) h)⟩
-    exact hind.comp_embedding e
-  | @insert v V hv ih =>
-    have hvB : v ∉ B := fun hvB => Finset.disjoint_left.mp hVB (Finset.mem_insert_self v V) hvB
-    have hVB' : Disjoint V B := hVB.mono_left (Finset.subset_insert v V)
-    obtain ⟨φ, hfix, hfixB, hclose, hgood⟩ := ih hVB'
-    let I := {s : Finset ι // s ⊆ V ∪ B ∧ s.card ≤ Module.finrank ℝ F ∧
-      AffineIndependent ℝ (fun w : (s ∩ B : Finset ι) => φ₀ (w : ι))}
-    have : Finite I := (((V ∪ B).powerset.finite_toSet).subset
-      (fun s hs => Finset.mem_powerset.mpr hs.1)).to_subtype
-    let A : I → AffineSubspace ℝ F := fun s => affineSpan ℝ (s.val.image φ : Set F)
-    have hA : ∀ s, A s ≠ ⊤ := by
-      intro s htop
-      have hs := ((affineIndependent_image_iff s.val φ).mp
-        (hgood s.val s.property.1 (Nat.le_succ_of_le s.property.2.1) s.property.2.2)).2
-      have hrange : range ((↑) : ↥(s.val.image φ : Set F) → F) = (s.val.image φ : Set F) := by
-        ext y
-        simp
-      have htop' : affineSpan ℝ (range ((↑) : ↥(s.val.image φ : Set F) → F)) = ⊤ := by
-        rwa [hrange]
-      have hc := hs.affineSpan_eq_top_iff_card_eq_finrank_add_one.mp htop'
-      rw [Fintype.card_coe] at hc
-      have hle := (Finset.card_image_le (s := s.val) (f := φ)).trans s.property.2.1
-      omega
-    obtain ⟨p, hp, hpA⟩ := exists_mem_ball_notMem_affineSubspaces A hA (x := φ₀ v) hε
-    let ψ := Function.update φ v p
-    have hsame : ∀ w ≠ v, ψ w = φ w := fun w hw => Function.update_of_ne hw p φ
-    have hψv : ψ v = p := Function.update_self v p φ
-    refine ⟨ψ, ?_, ?_, ?_, ?_⟩
-    · intro w hw
-      have hwv : w ≠ v := fun heq => hw (heq ▸ Finset.mem_insert_self v V)
-      exact (hsame w hwv).trans (hfix (fun hwV => hw (Finset.mem_insert_of_mem hwV)))
-    · intro w hw
-      exact (hsame w (ne_of_mem_of_not_mem hw hvB)).trans (hfixB hw)
-    · intro w
-      by_cases hwv : w = v
-      · rw [hwv, hψv]
-        exact hp
-      · rw [hsame w hwv]
-        exact hclose w
-    · intro s hs hcard hfixed
-      by_cases hvs : v ∈ s
-      · have hsub : s.erase v ⊆ V ∪ B := by
-          intro w hw
-          rcases Finset.mem_union.mp (hs (Finset.mem_of_mem_erase hw)) with hwV | hwB
-          · exact Finset.mem_union_left B ((Finset.mem_insert.mp hwV).resolve_left
-              (Finset.ne_of_mem_erase hw))
-          · exact Finset.mem_union_right V hwB
-        have herase : (s.erase v).card ≤ Module.finrank ℝ F := by
-          have h := Finset.card_erase_of_mem hvs
-          omega
-        have hfixed' : AffineIndependent ℝ (fun w : (s.erase v ∩ B : Finset ι) => φ₀ (w : ι)) := by
-          let e : (s.erase v ∩ B : Finset ι) ↪ (s ∩ B : Finset ι) :=
-            ⟨fun w => ⟨w, Finset.mem_inter.mpr
-              ⟨Finset.mem_of_mem_erase (Finset.mem_inter.mp w.property).1, (Finset.mem_inter.mp
-                w.property).2⟩⟩,
-              fun _ _ h => Subtype.ext (congrArg (fun z : (s ∩ B : Finset ι) => (z : ι)) h)⟩
-          exact hfixed.comp_embedding e
-        have h := affineIndependent_update_insert (φ := φ) (Finset.notMem_erase v s)
-          (hgood (s.erase v) hsub (Nat.le_succ_of_le herase) hfixed')
-          (hpA ⟨s.erase v, hsub, herase, hfixed'⟩)
-        rwa [Finset.insert_erase hvs] at h
-      · have hsub : s ⊆ V ∪ B := by
-          intro w hw
-          rcases Finset.mem_union.mp (hs hw) with hwV | hwB
-          · exact Finset.mem_union_left B ((Finset.mem_insert.mp hwV).resolve_left
-              (ne_of_mem_of_not_mem hw hvs))
-          · exact Finset.mem_union_right V hwB
-        have heq : (fun w : s => ψ (w : ι)) = (fun w : s => φ (w : ι)) :=
-          funext fun w => hsame w (ne_of_mem_of_not_mem w.property hvs)
-        rw [heq]
-        exact hgood s hsub hcard hfixed
+  exact DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition.exists_generalPositionOn_relative
+    V B hVB φ₀ hε
 
 open Classical in
 theorem exists_small_affineIndependent_subsets [FiniteDimensional ℝ F] {ι : Type*}
@@ -504,14 +429,12 @@ theorem exists_small_affineIndependent_subsets [FiniteDimensional ℝ F] {ι : T
     ∃ φ : ι → F, EqOn φ φ₀ (V : Set ι)ᶜ ∧ (∀ v, dist (φ v) (φ₀ v) < ε) ∧
       ∀ s : Finset ι, s ⊆ V → s.card ≤ Module.finrank ℝ F + 1 →
         AffineIndependent ℝ (fun v : s => φ (v : ι)) := by
-  obtain ⟨φ, hfix, _, hclose, hgood⟩ :=
-    exists_small_affineIndependent_subsets_relative V ∅ (Finset.disjoint_empty_right V) φ₀ hε
+  obtain ⟨φ, hfix, hclose, -, hgood⟩ :=
+    DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition.exists_generalPositionOn_in_submodule
+      V ∅ (Finset.empty_subset V) ⊤ φ₀ (by simp) hε
   refine ⟨φ, hfix, hclose, ?_⟩
   intro s hs hcard
-  apply hgood s (by simpa only [Finset.union_empty] using hs) hcard
-  have : IsEmpty (s ∩ ∅ : Finset ι) :=
-    ⟨fun v => Finset.notMem_empty (v : ι) (Finset.mem_inter.mp v.property).2⟩
-  exact affineIndependent_of_subsingleton ℝ _
+  exact hgood s hs hcard (by simp)
 
 open Classical in
 theorem vectorSpan_sup_eq_top_of_affineIndependent_subsets_relative [FiniteDimensional ℝ F] {ι :
@@ -648,43 +571,17 @@ theorem exists_small_simplicialMap_self_transverse_of_fiber_encard_le_two
     exact vectorSpan_sup_eq_top_of_affineIndependent_subsets V φ hgeneral
       (hfaces s hs) (hfaces t ht) hdisj hinter
 
-def doublePointSet {X Y : Type*} (f : X → Y) (P : Set X) : Set Y :=
-  {y | ∃ x ∈ P, ∃ z ∈ P, x ≠ z ∧ f x = y ∧ f z = y}
+theorem doublePointSet_mono {X Y : Type*} {f : X → Y} {P Q : Set X} (hQ : Q ⊆ P) :
+    doublePointSet f Q ⊆ doublePointSet f P := by
+  rintro y ⟨x, hx, z, hz, hxz, hxy, hzy⟩
+  exact ⟨x, hQ hx, z, hQ hz, hxz, hxy, hzy⟩
 
 theorem isCompact_doublePointSet_of_isLocallyInjective
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y]
     {P : Set X} (hP : IsCompact P) {f : X → Y} (hf : ContinuousOn f P)
     (hloc : IsLocallyInjective (P.domRestrict f)) : IsCompact (doublePointSet f P) := by
-  have : CompactSpace P := isCompact_iff_compactSpace.mp hP
-  have hcont : Continuous (P.domRestrict f) := continuousOn_iff_continuous_domRestrict.mp hf
-  let R : Set (P × P) := {p | f p.1 = f p.2 ∧ p.1 ≠ p.2}
-  have hR : IsClosed R := by
-    apply isOpen_compl_iff.mp
-    rw [isOpen_iff_mem_nhds]
-    rintro ⟨x, z⟩ hxz
-    by_cases hfxz : f x = f z
-    · have heq : x = z := by
-        by_contra hne
-        exact hxz ⟨hfxz, hne⟩
-      subst z
-      obtain ⟨U, hU, hxU, hinj⟩ := hloc x
-      apply Filter.mem_of_superset ((hU.prod hU).mem_nhds ⟨hxU, hxU⟩)
-      intro p hp hbad
-      exact hbad.2 (hinj hp.1 hp.2 hbad.1)
-    · apply Filter.mem_of_superset
-        ((isClosed_eq (hcont.comp continuous_fst) (hcont.comp
-          continuous_snd)).isOpen_compl.mem_nhds hfxz)
-      intro p hp hbad
-      exact hp hbad.1
-  have himage : (fun p : P × P => f p.1) '' R = doublePointSet f P := by
-    ext y
-    constructor
-    · rintro ⟨⟨a, b⟩, ⟨hab, hne⟩, hfy⟩
-      exact ⟨a, a.property, b, b.property, fun h => hne (Subtype.ext h), hfy, hab.symm.trans hfy⟩
-    · rintro ⟨a, ha, b, hb, hab, hfa, hfb⟩
-      refine ⟨(⟨a, ha⟩, ⟨b, hb⟩), ⟨hfa.trans hfb.symm, ?_⟩, hfa⟩
-      exact fun h => hab (congrArg Subtype.val h)
-  exact himage ▸ hR.isCompact.image (hcont.comp continuous_fst)
+  simpa only [doublePointSet, DoublePointSet.doublePointSet] using
+    DoublePointSet.isCompact hP hf hloc
 
 open Classical in
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] in
@@ -761,10 +658,10 @@ theorem exists_triangulation_doublePointSet [FiniteDimensional ℝ F]
   obtain ⟨G, hfinite, hspace, hcover⟩ := exists_simplicialComplex_of_forall_isHPolytope C hC
   refine ⟨G, hfinite, hspace.trans (doublePointSet_simplicialMap_eq_iUnion K φ hind hinj).symm,
     fun u hu => ?_⟩
-  have huc : u.centroid ℝ id ∈ openSimplex u := centroid_mem_openSimplex (G.nonempty_of_mem_faces
+  have huc : u.centroid ℝ id ∈ Analysis.Convex.openSimplex u := centroid_mem_openSimplex (G.nonempty_of_mem_faces
     hu)
   have hucG : u.centroid ℝ id ∈ G.space := G.convexHull_subset_space hu
-    (openSimplex_subset_convexHull _ huc)
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ huc)
   obtain ⟨p, hp⟩ := mem_iUnion.mp (hspace ▸ hucG)
   rw [hcover p] at hp
   obtain ⟨w, ⟨hw, hwC⟩, hcw⟩ := mem_iUnion₂.mp hp
@@ -851,34 +748,15 @@ theorem exists_triangulation_doublePointSet_card_le_two [FiniteDimensional ℝ F
     exact ⟨s, hs, t, ht, hdisj, hsub⟩
 
 open Classical in
-def faceStarComplex (K : Geometry.SimplicialComplex ℝ E) (s : Finset E) :
-    Geometry.SimplicialComplex ℝ E where
-  faces := {t | t ∈ K.faces ∧ t ∪ s ∈ K.faces}
-  isRelLowerSet_faces := by
-    rintro t ⟨ht, hts⟩
-    refine ⟨K.nonempty_of_mem_faces ht, fun u hut hu => ⟨K.down_closed ht hut hu, ?_⟩⟩
-    exact K.down_closed hts (Finset.union_subset_union_left hut) (hu.mono Finset.subset_union_left)
-  indep ht := K.indep ht.1
-  inter_subset_convexHull ht hu := K.inter_subset_convexHull ht.1 hu.1
-
-theorem faceStarComplex_faces_subset (K : Geometry.SimplicialComplex ℝ E) (s : Finset E) :
-    (faceStarComplex K s).faces ⊆ K.faces := fun _ ht => ht.1
-
-theorem faceStarComplex_faces_finite (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (s :
-  Finset E) :
-    (faceStarComplex K s).faces.Finite := (Set.toFinite K.faces).subset
-      (faceStarComplex_faces_subset K s)
-
-open Classical in
 theorem faceStarComplex_space (K : Geometry.SimplicialComplex ℝ E) {s : Finset E} (hs : s ∈ K.faces)
-    {x : E} (hx : x ∈ openSimplex s) : (faceStarComplex K s).space = closedStar K x := by
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) : (faceStarComplex K s).space = closedStar K x := by
   ext y
   constructor
   · intro hy
     obtain ⟨t, ⟨ht, hts⟩, hyt⟩ := (faceStarComplex K s).mem_space_iff.mp hy
     refine mem_iUnion₂.mpr ⟨t ∪ s, ⟨hts, ?_⟩, ?_⟩
     · exact convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_right)
-        (openSimplex_subset_convexHull s hx)
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
     · exact convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_left) hyt
   · intro hy
     obtain ⟨t, ⟨ht, hxt⟩, hyt⟩ := mem_iUnion₂.mp hy
@@ -888,11 +766,11 @@ theorem faceStarComplex_space (K : Geometry.SimplicialComplex ℝ E) {s : Finset
 
 open Classical in
 theorem coneComplex_starAvoiding_space (K : Geometry.SimplicialComplex ℝ E)
-    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ openSimplex s) :
+    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) :
     (coneComplex (isConeBase_starAvoiding K hs hx)).space = closedStar K x := by
   let hcone := isConeBase_starAvoiding K hs hx
   have hxx : x ∈ closedStar K x := mem_iUnion₂.mpr
-    ⟨s, ⟨hs, openSimplex_subset_convexHull s hx⟩, openSimplex_subset_convexHull s hx⟩
+    ⟨s, ⟨hs, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx⟩
   ext y
   constructor
   · intro hy
@@ -901,7 +779,7 @@ theorem coneComplex_starAvoiding_space (K : Geometry.SimplicialComplex ℝ E)
     · obtain ⟨t, ⟨ht, hts, _⟩, hzt⟩ := (starAvoiding K s).mem_space_iff.mp hz
       have hxu : x ∈ convexHull ℝ ((t ∪ s : Finset E) : Set E) :=
         convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_right)
-          (openSimplex_subset_convexHull s hx)
+          (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
       have hzu : z ∈ convexHull ℝ ((t ∪ s : Finset E) : Set E) :=
         convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_left) hzt
       refine mem_iUnion₂.mpr ⟨t ∪ s, ⟨hts, hxu⟩, ?_⟩
@@ -937,8 +815,8 @@ theorem IsCombinatorialManifoldWithBoundary.isPLBall_faceStarComplex [FiniteDime
     (hK : IsCombinatorialManifoldWithBoundary (n + 1) K) {s : Finset E} (hs : s ∈ K.faces) :
     IsPLBall (n + 1) (faceStarComplex K s).space := by
   let x := s.centroid ℝ id
-  have hx : x ∈ openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
-  have hxK : x ∈ K.space := K.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
+  have hx : x ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
+  have hxK : x ∈ K.space := K.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
   obtain ⟨R, hR, hfinite, hxR⟩ := exists_isSubdivision_singleton_mem K hxK
   have : Finite R.faces := hfinite.to_subtype
   have : Finite (starAvoiding K s).faces := (starAvoiding_faces_finite K s).to_subtype
@@ -978,7 +856,7 @@ open Classical in
 theorem mem_boundaryComplex_faceStarComplex_space_iff [FiniteDimensional ℝ E]
     {n : ℕ} (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (hK : IsCombinatorialManifoldWithBoundary (n + 1) K) {s : Finset E} (hs : s ∈ K.faces)
-    {x : E} (hx : x ∈ openSimplex s) :
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) :
     x ∈ (boundaryComplex (n + 1) (faceStarComplex K s)).space ↔
       x ∈ (boundaryComplex (n + 1) K).space := by
   have hsS : s ∈ (faceStarComplex K s).faces := ⟨hs, by rwa [Finset.union_self]⟩
@@ -990,13 +868,13 @@ theorem mem_boundaryComplex_faceStarComplex_space_iff [FiniteDimensional ℝ E]
       exact notMem_space_of_notMem_faces (boundaryComplex_faces_subset (n + 1) (faceStarComplex K
         s)) hsS hnot hx hxS
     exact (boundaryComplex (n + 1) K).convexHull_subset_space (hface.mp hsB)
-      (openSimplex_subset_convexHull s hx)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
   · intro hxK
     have hsB : s ∈ (boundaryComplex (n + 1) K).faces := by
       by_contra hnot
       exact notMem_space_of_notMem_faces (boundaryComplex_faces_subset (n + 1) K) hs hnot hx hxK
     exact (boundaryComplex (n + 1) (faceStarComplex K s)).convexHull_subset_space (hface.mpr hsB)
-      (openSimplex_subset_convexHull s hx)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
 
 theorem fiber_eq_pair_of_encard_le_two {X Y : Type*} (f : X → Y) (P : Set X)
     {a b : X} {y : Y} (ha : a ∈ P) (hb : b ∈ P) (hab : a ≠ b) (hfa : f a = y) (hfb : f b = y)
@@ -1130,12 +1008,6 @@ theorem exists_simplicialImage_of_faces_subset [FiniteDimensional ℝ E] [Finite
   rw [simplicialImage_space]
   exact heq.symm.image_eq
 
-def HasPLDoubleCrossingAt (f : E → F) (P : Set E) (y : F) : Prop :=
-  ∃ (a b : E) (A B : Set E), a ∈ A ∧ b ∈ B ∧ f a = y ∧ f b = y ∧
-    A ⊆ P ∧ B ⊆ P ∧ Disjoint A B ∧ A ∈ 𝓝[P] a ∧ B ∈ 𝓝[P] b ∧
-      IsPLHomeomorphOn f A (f '' A) ∧ IsPLHomeomorphOn f B (f '' B) ∧
-        HasPLCrossingAt (f '' A) (f '' B) y ∧ ∀ᶠ z in 𝓝 y, P ∩ f ⁻¹' {z} ⊆ A ∪ B
-
 open Classical in
 theorem hasPLDoubleCrossingAt_and_exists_local_intersection [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
@@ -1163,7 +1035,7 @@ theorem hasPLDoubleCrossingAt_and_exists_local_intersection [FiniteDimensional �
   have : Finite T.faces := (faceStarComplex_faces_finite K t).to_subtype
   have hdisj : ∀ u ∈ S.faces, ∀ v ∈ T.faces, Disjoint u v :=
     disjoint_faceStarComplex_faces_of_eq_of_injOn_starComplex K f hinj
-      (openSimplex_subset_convexHull s has) (openSimplex_subset_convexHull t hbt) hab (hfa.trans
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s has) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hbt) hab (hfa.trans
         hfb.symm)
   have hST : Disjoint S.space T.space := disjoint_spaces_of_disjoint_faces K S T hSK hTK hdisj
   have hinjS : InjOn f S.space := by
@@ -1196,9 +1068,9 @@ theorem hasPLDoubleCrossingAt_and_exists_local_intersection [FiniteDimensional �
     obtain ⟨v', hv', rfl⟩ := hNfaces v hv
     exact htrans u' (hSK hu') v' (hTK hv') (hdisj u' hu' v' hv') hinter
   have haS : a ∈ S.space := S.convexHull_subset_space
-    ⟨hs, by rwa [Finset.union_self]⟩ (openSimplex_subset_convexHull s has)
+    ⟨hs, by rwa [Finset.union_self]⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s has)
   have hbT : b ∈ T.space := T.convexHull_subset_space
-    ⟨ht, by rwa [Finset.union_self]⟩ (openSimplex_subset_convexHull t hbt)
+    ⟨ht, by rwa [Finset.union_self]⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hbt)
   have hyMN : y ∈ M.space ∩ N.space := by
     rw [hMspace, hNspace]
     exact ⟨⟨a, haS, hfa⟩, ⟨b, hbT, hfb⟩⟩
@@ -1414,44 +1286,8 @@ theorem exists_small_affineIndependent_subsets_in_submodule [FiniteDimensional �
     ∃ φ : ι → F, EqOn φ φ₀ (V : Set ι)ᶜ ∧ (∀ v, dist (φ v) (φ₀ v) < ε) ∧
       (∀ v ∈ B, φ v ∈ H) ∧ ∀ s : Finset ι, s ⊆ V → s.card ≤ Module.finrank ℝ F + 1 →
         (s ∩ B).card ≤ Module.finrank ℝ H + 1 → AffineIndependent ℝ (fun v : s => φ (v : ι)) := by
-  let b₀ : ι → H := fun v => if hv : v ∈ B then ⟨φ₀ v, hB v hv⟩ else 0
-  obtain ⟨b, _, hbclose, hbgood⟩ := exists_small_affineIndependent_subsets B b₀ (half_pos hε)
-  let ψ₀ : ι → F := fun v => if v ∈ B then (b v : F) else φ₀ v
-  have hψB : ∀ v ∈ B, ψ₀ v = (b v : F) := fun v hv => ite_eq_left hv
-  have hψclose : ∀ v, dist (ψ₀ v) (φ₀ v) < ε / 2 := by
-    intro v
-    by_cases hv : v ∈ B
-    · rw [hψB v hv]
-      have heq : (b₀ v : F) = φ₀ v := by simp only [b₀, dite_eq_left hv]
-      rw [← heq]
-      exact hbclose v
-    · change dist (if v ∈ B then (b v : F) else φ₀ v) (φ₀ v) < ε / 2
-      simpa only [ite_eq_right hv, dist_self] using half_pos hε
-  have hdisj : Disjoint (V \ B) B := Finset.disjoint_left.mpr
-    (fun _ hv hBv => (Finset.mem_sdiff.mp hv).2 hBv)
-  obtain ⟨φ, hfix, hfixB, hclose, hgood⟩ :=
-    exists_small_affineIndependent_subsets_relative (V \ B) B hdisj ψ₀ (half_pos hε)
-  refine ⟨φ, ?_, ?_, ?_, ?_⟩
-  · intro v hv
-    have hvB : v ∉ B := fun h => hv (hBV h)
-    exact (hfix (fun h => hv (Finset.mem_sdiff.mp h).1)).trans (ite_eq_right hvB)
-  · intro v
-    calc dist (φ v) (φ₀ v) ≤ dist (φ v) (ψ₀ v) + dist (ψ₀ v) (φ₀ v) := dist_triangle _ _ _
-      _ < ε / 2 + ε / 2 := add_lt_add (hclose v) (hψclose v)
-      _ = ε := add_halves ε
-  · intro v hv
-    rw [hfixB hv, hψB v hv]
-    exact (b v).property
-  · intro s hs hcard hBcard
-    apply hgood s (by simpa only [Finset.sdiff_union_of_subset hBV] using hs) hcard
-    have hind := (hbgood (s ∩ B) Finset.inter_subset_right hBcard).map'
-      H.subtype.toAffineMap Subtype.val_injective
-    have heq : (fun w : (s ∩ B : Finset ι) => ψ₀ (w : ι)) =
-        H.subtype.toAffineMap ∘ (fun w : (s ∩ B : Finset ι) => b (w : ι)) := by
-      funext w
-      exact hψB w (Finset.mem_inter.mp w.property).2
-    rw [heq]
-    exact hind
+  exact DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition.exists_generalPositionOn_in_submodule
+    V B hBV H φ₀ hB hε
 
 open Classical in
 theorem exists_small_affineIndependent_subsets_in_halfSpace [FiniteDimensional ℝ F] {ι : Type*}
@@ -1584,8 +1420,8 @@ theorem simplicialMap_nonneg_of_nonneg_vertices (K : Geometry.SimplicialComplex 
 open Classical in
 theorem simplicialMap_eq_zero_iff_of_mem_openSimplex (K : Geometry.SimplicialComplex ℝ E)
     (φ : E → ℝ) {s : Finset E} (hs : s ∈ K.faces) (hφ : ∀ v ∈ s, 0 ≤ φ v)
-    {x : E} (hx : x ∈ openSimplex s) : simplicialMap K φ x = 0 ↔ ∀ v ∈ s, φ v = 0 := by
-  have hxs := openSimplex_subset_convexHull s hx
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) : simplicialMap K φ x = 0 ↔ ∀ v ∈ s, φ v = 0 := by
+  have hxs := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx
   have hpos := (mem_openSimplex_self_iff (K.indep hs) hxs).mp hx
   rw [simplicialMap_eq_of_mem K φ hs hxs]
   simp only [smul_eq_mul]
@@ -1765,15 +1601,6 @@ theorem exists_common_inward_vector_of_sup_eq_ker {V : Type*} [AddCommGroup V] [
       (Submodule.mem_sup_left ht)
   · rw [map_sub, ha, hs0, sub_zero]
 
-def HasPLBoundaryCrossingAt (M A B : Set E) (x : E) : Prop :=
-  ∃ (U V : Set E) (h : E → E) (P Q : Submodule ℝ E) (ℓ : E →ₗ[ℝ] ℝ),
-    IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ IsPLHomeomorphOn h U V ∧ h x = 0 ∧
-      Module.finrank ℝ P = 2 ∧ Module.finrank ℝ Q = 2 ∧
-        Module.finrank ℝ (P ⊓ Q : Submodule ℝ E) = 1 ∧ P ⊔ Q = ⊤ ∧
-          (∃ u ∈ P ⊓ Q, ℓ u = 1) ∧ ∀ᶠ y in 𝓝 x,
-            (y ∈ M ↔ 0 ≤ ℓ (h y)) ∧ (y ∈ A ↔ h y ∈ P ∧ 0 ≤ ℓ (h y)) ∧
-              (y ∈ B ↔ h y ∈ Q ∧ 0 ≤ ℓ (h y))
-
 theorem hasPLBoundaryCrossingAt_of_halfSpace_cones [FiniteDimensional ℝ E]
     (hdim : Module.finrank ℝ E = 3) (S T : Submodule ℝ E)
     (hSdim : Module.finrank ℝ S = 1) (hTdim : Module.finrank ℝ T = 1)
@@ -1833,7 +1660,7 @@ open Classical in
 theorem eventually_mem_space_iff_mem_unique_coface_cone [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {s : Finset E} (hs : s ∈ K.faces)
     (hbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1) {a x : E}
-    (hcoface : {w | w ∉ s ∧ insert w s ∈ K.faces} = {a}) (hx : x ∈ openSimplex s) :
+    (hcoface : {w | w ∉ s ∧ insert w s ∈ K.faces} = {a}) (hx : x ∈ Analysis.Convex.openSimplex s) :
     ∀ᶠ y in 𝓝 x, y ∈ K.space ↔ ∃ z ∈ vectorSpan ℝ (s : Set E),
       ∃ r : ℝ, 0 ≤ r ∧ y - x = z + r • (a - x) := by
   have ha : a ∉ s ∧ insert a s ∈ K.faces := by
@@ -1862,7 +1689,7 @@ theorem hasPLBoundaryCrossingAt_of_unique_cofaces [FiniteDimensional ℝ E]
     (hLb : {w | w ∉ t ∧ insert w t ∈ L.faces} = {b})
     (ℓ : E →ₗ[ℝ] ℝ) (hST : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = LinearMap.ker ℓ)
     (ha : 0 < ℓ a) (hb : 0 < ℓ b) (hx : ℓ x = 0)
-    (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) :
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) :
     HasPLBoundaryCrossingAt {y : E | 0 ≤ ℓ y} K.space L.space x := by
   have hrank : ∀ (P : Geometry.SimplicialComplex ℝ E) (u : Finset E), u ∈ P.faces → u.card = 2 →
       Module.finrank ℝ (vectorSpan ℝ (u : Set E)) = 1 := by
@@ -2012,7 +1839,7 @@ theorem eventually_mem_inter_iff_nonneg_ray_of_unique_cofaces [FiniteDimensional
     (hLb : {w | w ∉ t ∧ insert w t ∈ L.faces} = {b})
     (ℓ : E →ₗ[ℝ] ℝ) (hST : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = LinearMap.ker ℓ)
     (ha : 0 < ℓ a) (hb : 0 < ℓ b) (hx : ℓ x = 0)
-    (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) :
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) :
     ∃ w : E, ℓ w = 1 ∧ ∀ᶠ y in 𝓝 x,
       y ∈ K.space ∩ L.space ↔ ∃ r : ℝ, 0 ≤ r ∧ y = x + r • w := by
   have hrank : ∀ (P : Geometry.SimplicialComplex ℝ E) (u : Finset E), u ∈ P.faces → u.card = 2 →
@@ -2044,7 +1871,7 @@ theorem neighbors_singleton_of_unique_cofaces [FiniteDimensional ℝ E]
     (hLb : {w | w ∉ t ∧ insert w t ∈ L.faces} = {b})
     (ℓ : E →ₗ[ℝ] ℝ) (hST : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = LinearMap.ker ℓ)
     (ha : 0 < ℓ a) (hb : 0 < ℓ b) (hx : ℓ x = 0)
-    (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) (hxG : {x} ∈ G.faces) :
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces) :
     ∃ c, {y | y ≠ x ∧ {x, y} ∈ G.faces} = {c} := by
   obtain ⟨w, hw, hlocal⟩ := eventually_mem_inter_iff_nonneg_ray_of_unique_cofaces K L hdim hs ht
     hscard htcard hKbound hLbound hKa hLb ℓ hST ha hb hx hxs hxt
@@ -2058,9 +1885,9 @@ theorem neighbors_singleton_of_unique_cofaces [FiniteDimensional ℝ E]
 open Classical in
 theorem linearMap_eq_zero_iff_of_mem_openSimplex (K : Geometry.SimplicialComplex ℝ E)
     (ℓ : E →ₗ[ℝ] ℝ) {s : Finset E} (hs : s ∈ K.faces) (hℓ : ∀ v ∈ s, 0 ≤ ℓ v)
-    {x : E} (hx : x ∈ openSimplex s) : ℓ x = 0 ↔ ∀ v ∈ s, ℓ v = 0 := by
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) : ℓ x = 0 ↔ ∀ v ∈ s, ℓ v = 0 := by
   have heq := simplicialMap_eqOn_affine K ℓ.toAffineMap
-    (K.convexHull_subset_space hs (openSimplex_subset_convexHull s hx))
+    (K.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx))
   exact heq ▸ simplicialMap_eq_zero_iff_of_mem_openSimplex K ℓ hs hℓ hx
 
 open Classical in
@@ -2190,13 +2017,13 @@ theorem neighbors_of_inter_in_halfSpace_of_boundary_edges [FiniteDimensional ℝ
       rcases Finset.mem_union.mp hv with hv | hv
       · exact hsiff.mp h v hv
       · exact htiff.mp h v hv
-  have hst := htrans s hs t ht ⟨x, openSimplex_subset_convexHull s hxs,
-    openSimplex_subset_convexHull t hxt⟩
+  have hst := htrans s hs t ht ⟨x, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs,
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hxt⟩
   by_cases hx0 : ℓ x = 0
   · rw [ite_eq_left (hzero.mpr hx0)] at hst
     obtain ⟨a, b, hsc, htc, ha, hb, hKa, hLb⟩ := exists_unique_cofaces_of_transverse_boundary_faces
       K L hK hL hdim ℓ hKnonneg hLnonneg hKboundary hLboundary hs ht (hsiff.mp hx0) (htiff.mp hx0)
-      ⟨x, openSimplex_subset_convexHull s hxs, openSimplex_subset_convexHull t hxt⟩ hst
+      ⟨x, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hxt⟩ hst
     refine Or.inl ⟨hx0, neighbors_singleton_of_unique_cofaces K L G hdim hcard hspace hs ht hsc htc
       (fun u hu _ => ?_) (fun u hu _ => ?_) hKa hLb ℓ hst ha hb hx0 hxs hxt hxG⟩
     · rw [hsc]
@@ -2368,14 +2195,6 @@ theorem IsCombinatorialManifoldWithBoundary.mem_boundaryComplex_of_faces_subset 
   exact isPLBall_zero_iff.mpr hsingle
 
 open Classical in
-theorem boundaryComplex_space_of_isPLHomeomorphOn_of_isPLBall [FiniteDimensional ℝ E]
-    [FiniteDimensional ℝ F] {n : ℕ} (K : Geometry.SimplicialComplex ℝ E)
-    (L : Geometry.SimplicialComplex ℝ F) [Finite K.faces] [Finite L.faces]
-    (hK : IsPLBall (n + 1) K.space) {f : E → F} (hf : IsPLHomeomorphOn f K.space L.space) :
-    (boundaryComplex (n + 1) L).space = f '' (boundaryComplex (n + 1) K).space := by
-  exact boundaryComplex_space_of_isPLHomeomorphOn K L hK.isCombinatorialManifoldWithBoundary hf
-
-open Classical in
 theorem IsPLHomeomorphOn.mem_boundaryComplex_image [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {n : ℕ} (K : Geometry.SimplicialComplex ℝ E) (L : Geometry.SimplicialComplex ℝ F)
     [Finite K.faces] [Finite L.faces] (hK : IsPLBall (n + 1) K.space) (φ : E → F)
@@ -2383,8 +2202,8 @@ theorem IsPLHomeomorphOn.mem_boundaryComplex_image [FiniteDimensional ℝ E] [Fi
     (hs : s ∈ (boundaryComplex (n + 1) K).faces) (ht : s.image φ ∈ L.faces) :
     s.image φ ∈ (boundaryComplex (n + 1) L).faces := by
   let y := (s.image φ).centroid ℝ id
-  have hy : y ∈ openSimplex (s.image φ) := centroid_mem_openSimplex (L.nonempty_of_mem_faces ht)
-  have hyHull := openSimplex_subset_convexHull (s.image φ) hy
+  have hy : y ∈ Analysis.Convex.openSimplex (s.image φ) := centroid_mem_openSimplex (L.nonempty_of_mem_faces ht)
+  have hyHull := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull (s.image φ) hy
   rw [← image_convexHull_simplicialMap K φ hs.1
     (injOn_of_injOn_simplicialMap K φ hf.1.injOn hs.1)] at hyHull
   obtain ⟨x, hx, hxy⟩ := hyHull
@@ -2452,7 +2271,7 @@ theorem hasPLCrossingAt_or_hasPLBoundaryCrossingAt_of_transverse_faces [FiniteDi
       · exact hsiff.mp h v hv
       · exact htiff.mp h v hv
   have hinter : (convexHull ℝ (s : Set E) ∩ convexHull ℝ (t : Set E)).Nonempty :=
-    ⟨x, openSimplex_subset_convexHull s hxs, openSimplex_subset_convexHull t hxt⟩
+    ⟨x, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hxt⟩
   have hst := htrans s hs t ht hinter
   by_cases hx0 : ℓ x = 0
   · rw [ite_eq_left (hzero.mpr hx0)] at hst
@@ -2479,12 +2298,6 @@ theorem hasPLCrossingAt_or_hasPLBoundaryCrossingAt_of_transverse_faces [FiniteDi
     exact Or.inr ⟨lt_of_le_of_ne hxnonneg (Ne.symm hx0),
       hasPLCrossingAt_of_transverse_face K L hK hL hdim hs ht hxs hxt hst⟩
 
-def HasPLBoundaryDoubleCrossingAt (f : E → F) (P : Set E) (M : Set F) (y : F) : Prop :=
-  ∃ (a b : E) (A B : Set E), a ∈ A ∧ b ∈ B ∧ f a = y ∧ f b = y ∧
-    A ⊆ P ∧ B ⊆ P ∧ Disjoint A B ∧ A ∈ 𝓝[P] a ∧ B ∈ 𝓝[P] b ∧
-      IsPLHomeomorphOn f A (f '' A) ∧ IsPLHomeomorphOn f B (f '' B) ∧
-        HasPLBoundaryCrossingAt M (f '' A) (f '' B) y ∧ ∀ᶠ z in 𝓝 y, P ∩ f ⁻¹' {z} ⊆ A ∪ B
-
 open Classical in
 theorem neighbors_eq_pair_of_inter_in_halfSpace_of_notMem_boundary [FiniteDimensional ℝ E]
     (K L G : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite L.faces] [Finite G.faces]
@@ -2507,7 +2320,7 @@ theorem neighbors_eq_pair_of_inter_in_halfSpace_of_notMem_boundary [FiniteDimens
   obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex K hx.1
   obtain ⟨t, ht, hxt⟩ := exists_face_mem_openSimplex L hx.2
   have hinter : (convexHull ℝ (s : Set E) ∩ convexHull ℝ (t : Set E)).Nonempty :=
-    ⟨x, openSimplex_subset_convexHull s hxs, openSimplex_subset_convexHull t hxt⟩
+    ⟨x, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hxt⟩
   have hst := htrans s hs t ht hinter
   by_cases hzero : ∀ v ∈ s ∪ t, ℓ v = 0
   · rw [ite_eq_left hzero] at hst
@@ -2516,7 +2329,7 @@ theorem neighbors_eq_pair_of_inter_in_halfSpace_of_notMem_boundary [FiniteDimens
     obtain ⟨a, b, hsc, _, _, _, _, _⟩ := exists_unique_cofaces_of_transverse_boundary_faces
       K L hK hL hdim ℓ hKnonneg hLnonneg hKboundary hLboundary hs ht hszero htzero hinter hst
     exact (hxK ((boundaryComplex 2 K).convexHull_subset_space (hKboundary s hs hsc.ge hszero)
-      (openSimplex_subset_convexHull s hxs))).elim
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs))).elim
   · rw [ite_eq_right hzero] at hst
     exact neighbors_eq_pair_of_transverse_face K L G hK hL hdim hcard hspace hcarrier hs ht hxs hxt
       hxG hst hxK hxL
@@ -2576,11 +2389,13 @@ theorem exists_local_intersection_with_crossings_and_degrees_at_doublePoint_in_h
   let T := faceStarComplex K t
   have hSK : S.faces ⊆ K.faces := faceStarComplex_faces_subset K s
   have hTK : T.faces ⊆ K.faces := faceStarComplex_faces_subset K t
+  have hSsubset : S.space ⊆ K.space := space_mono_of_faces_subset hSK
+  have hTsubset : T.space ⊆ K.space := space_mono_of_faces_subset hTK
   have : Finite S.faces := (faceStarComplex_faces_finite K s).to_subtype
   have : Finite T.faces := (faceStarComplex_faces_finite K t).to_subtype
   have hdisj : ∀ u ∈ S.faces, ∀ v ∈ T.faces, Disjoint u v :=
     disjoint_faceStarComplex_faces_of_eq_of_injOn_starComplex K f hinj
-      (openSimplex_subset_convexHull s has) (openSimplex_subset_convexHull t hbt) hab (hfa.trans
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s has) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hbt) hab (hfa.trans
         hfb.symm)
   have hST : Disjoint S.space T.space := disjoint_spaces_of_disjoint_faces K S T hSK hTK hdisj
   have hinjS : InjOn f S.space := by
@@ -2623,17 +2438,25 @@ theorem exists_local_intersection_with_crossings_and_degrees_at_doublePoint_in_h
     obtain ⟨v', hv', rfl⟩ := hNfaces v hv
     have h := htrans u' (hSK hu') v' (hTK hv') (hdisj u' hu' v' hv') hinter
     simpa only [← Finset.image_union, Finset.forall_mem_image] using h
+  have hMnonneg : ∀ w ∈ M.vertices, 0 ≤ ℓ w := hnonnegImage S M hSK hMfaces
+  have hNnonneg : ∀ w ∈ N.vertices, 0 ≤ ℓ w := hnonnegImage T N hTK hNfaces
+  have hMboundary : ∀ u ∈ M.faces, 2 ≤ u.card → (∀ w ∈ u, ℓ w = 0) →
+      u ∈ (boundaryComplex 2 M).faces :=
+    boundary_faces_of_simplicialImage_of_faces_subset K S M hK hSball hSK φ ℓ hMPL hMfaces
+      hboundary
+  have hNboundary : ∀ u ∈ N.faces, 2 ≤ u.card → (∀ w ∈ u, ℓ w = 0) →
+      u ∈ (boundaryComplex 2 N).faces :=
+    boundary_faces_of_simplicialImage_of_faces_subset K T N hK hTball hTK φ ℓ hNPL hNfaces
+      hboundary
   obtain ⟨H, hHfinite, hHspace, hHman, hHboundary⟩ :=
     exists_isCombinatorialManifoldWithBoundary_inter_in_halfSpace_of_boundary_edges M N hMman hNman
-      hdim ℓ (hnonnegImage S M hSK hMfaces) (hnonnegImage T N hTK hNfaces)
-      (boundary_faces_of_simplicialImage_of_faces_subset K S M hK hSball hSK φ ℓ hMPL hMfaces
-        hboundary)
-      (boundary_faces_of_simplicialImage_of_faces_subset K T N hK hTball hTK φ ℓ hNPL hNfaces
-        hboundary) htransMN
+      hdim ℓ hMnonneg hNnonneg
+      hMboundary
+      hNboundary htransMN
   have haS : a ∈ S.space := S.convexHull_subset_space
-    ⟨hs, by rwa [Finset.union_self]⟩ (openSimplex_subset_convexHull s has)
+    ⟨hs, by rwa [Finset.union_self]⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s has)
   have hbT : b ∈ T.space := T.convexHull_subset_space
-    ⟨ht, by rwa [Finset.union_self]⟩ (openSimplex_subset_convexHull t hbt)
+    ⟨ht, by rwa [Finset.union_self]⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hbt)
   have hyMN : y ∈ M.space ∩ N.space := by
     rw [hMspace, hNspace]
     exact ⟨⟨a, haS, hfa⟩, ⟨b, hbT, hfb⟩⟩
@@ -2648,31 +2471,31 @@ theorem exists_local_intersection_with_crossings_and_degrees_at_doublePoint_in_h
   have hcover : ∀ᶠ z in 𝓝 y, K.space ∩ f ⁻¹' {z} ⊆ S.space ∪ T.space :=
     eventually_preimage_subset_union_of_fiber_eq_pair f (isPolyhedron_space K).isCompact
       (isPiecewiseAffineOn_simplicialMap K φ).continuousOn hfiber hSneigh hTneigh
+  have hdouble : ∀ᶠ z in 𝓝 y,
+      z ∈ doublePointSet f K.space ↔ z ∈ f '' S.space ∩ f '' T.space := by
+    filter_upwards [hcover] with z hz
+    exact mem_doublePointSet_iff_mem_image_inter_of_injOn f hSsubset hTsubset hST hinjS hinjT hz
   have hcross := hasPLCrossingAt_or_hasPLBoundaryCrossingAt_of_transverse_faces M N hMman hNman
     hdim ℓ
-    (hnonnegImage S M hSK hMfaces) (hnonnegImage T N hTK hNfaces)
-    (boundary_faces_of_simplicialImage_of_faces_subset K S M hK hSball hSK φ ℓ hMPL hMfaces
-      hboundary)
-    (boundary_faces_of_simplicialImage_of_faces_subset K T N hK hTball hTK φ ℓ hNPL hNfaces
-      hboundary) htransMN hyMN
+    hMnonneg hNnonneg
+    hMboundary
+    hNboundary htransMN hyMN
   rw [hMspace, hNspace] at hcross
   have hMPL' : IsPLHomeomorphOn f S.space (f '' S.space) := by rwa [hMspace] at hMPL
   have hNPL' : IsPLHomeomorphOn f T.space (f '' T.space) := by rwa [hNspace] at hNPL
   refine ⟨⟨?_, H, hHfinite, hHman, hHspace.symm ▸ hyMN, ?_, hHboundary⟩, ?_⟩
   · rcases hcross with ⟨hy0, hboundaryCross, w, hw, hray⟩ | ⟨hypos, hinteriorCross⟩
     · refine Or.inl ⟨hy0, ⟨a, b, S.space, T.space, haS, hbT, hfa, hfb,
-        space_mono_of_faces_subset hSK, space_mono_of_faces_subset hTK, hST, hSneigh, hTneigh,
+        hSsubset, hTsubset, hST, hSneigh, hTneigh,
         hMPL', hNPL', hboundaryCross, hcover⟩, w, hw, ?_⟩
-      filter_upwards [hcover, hray] with z hz hzr
-      exact (mem_doublePointSet_iff_mem_image_inter_of_injOn f (space_mono_of_faces_subset hSK)
-        (space_mono_of_faces_subset hTK) hST hinjS hinjT hz).trans hzr
+      filter_upwards [hdouble, hray] with z hz hzr
+      exact hz.trans hzr
     · exact Or.inr ⟨hypos, a, b, S.space, T.space, haS, hbT, hfa, hfb,
-        space_mono_of_faces_subset hSK, space_mono_of_faces_subset hTK, hST, hSneigh, hTneigh,
+        hSsubset, hTsubset, hST, hSneigh, hTneigh,
         hMPL', hNPL', hinteriorCross, hcover⟩
-  · filter_upwards [hcover] with z hz
+  · filter_upwards [hdouble] with z hz
     rw [hHspace, hMspace, hNspace]
-    exact mem_doublePointSet_iff_mem_image_inter_of_injOn f (space_mono_of_faces_subset hSK)
-      (space_mono_of_faces_subset hTK) hST hinjS hinjT hz
+    exact hz
   · intro hyB
     have haSnotB : a ∉ (boundaryComplex 2 S).space := by
       intro haB
@@ -2705,25 +2528,20 @@ theorem exists_local_intersection_with_crossings_and_degrees_at_doublePoint_in_h
       exact ⟨p, hp, q, hq, huv.trans hpq⟩
     obtain ⟨hRman, _⟩ := isCombinatorialManifoldWithBoundary_inter_in_halfSpace_of_boundary_edges M
       N R
-      hMman hNman hdim ℓ (hnonnegImage S M hSK hMfaces) (hnonnegImage T N hTK hNfaces)
-      (boundary_faces_of_simplicialImage_of_faces_subset K S M hK hSball hSK φ ℓ hMPL hMfaces
-        hboundary)
-      (boundary_faces_of_simplicialImage_of_faces_subset K T N hK hTball hTK φ ℓ hNPL hNfaces
-        hboundary)
+      hMman hNman hdim ℓ hMnonneg hNnonneg
+      hMboundary
+      hNboundary
       hRspace hRcarrier htransMN
     have hRpair := neighbors_eq_pair_of_inter_in_halfSpace_of_notMem_boundary M N R hMman hNman
       hdim ℓ
-      (hnonnegImage S M hSK hMfaces) (hnonnegImage T N hTK hNfaces)
-      (boundary_faces_of_simplicialImage_of_faces_subset K S M hK hSball hSK φ ℓ hMPL hMfaces
-        hboundary)
-      (boundary_faces_of_simplicialImage_of_faces_subset K T N hK hTball hTK φ ℓ hNPL hNfaces
-        hboundary)
+      hMnonneg hNnonneg
+      hMboundary
+      hNboundary
       (fun u hu => hRman.card_le R hu) hRspace hRcarrier htransMN hyR hyMnotB hyNnotB
     refine ⟨R, hRfinite, hRman, hyR, hRpair, ?_⟩
-    filter_upwards [hcover] with z hz
+    filter_upwards [hdouble] with z hz
     rw [hRspace, hMspace, hNspace]
-    exact mem_doublePointSet_iff_mem_image_inter_of_injOn f (space_mono_of_faces_subset hSK)
-      (space_mono_of_faces_subset hTK) hST hinjS hinjT hz
+    exact hz
 
 open Classical in
 theorem exists_local_intersection_with_crossings_at_doublePoint_in_halfSpace [FiniteDimensional ℝ E]
@@ -2943,12 +2761,12 @@ theorem simplicialMap_indicator_compl_subcomplex_eq_zero_iff
       x ∈ L.space := by
   let S := barycentricSubdivision K
   let c : Finset E → E := fun s => s.centroid ℝ id
-  have hc : ∀ s ∈ K.faces, c s ∈ openSimplex s := centroid_mem_openSimplex_of_mem_faces K
+  have hc : ∀ s ∈ K.faces, c s ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex_of_mem_faces K
   have hxS : x ∈ S.space := (barycentricSubdivision_isSubdivision K).space_eq.symm ▸ hx
   obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex S hxS
   obtain ⟨d, hd, hdne, rfl⟩ := (mem_derived_faces_iff K hc).mp hs
   obtain ⟨u, hu, htop⟩ := hd.exists_top hdne
-  have hxu : x ∈ openSimplex u := mem_openSimplex_top K hc hd hu htop hxs
+  have hxu : x ∈ Analysis.Convex.openSimplex u := mem_openSimplex_top K hc hd hu htop hxs
   rw [simplicialMap_eq_zero_iff_of_mem_openSimplex S _ hs (fun v _ => by split_ifs <;> norm_num)
     hxs]
   constructor
@@ -2959,7 +2777,7 @@ theorem simplicialMap_indicator_compl_subcomplex_eq_zero_iff
     have huL : u ∈ L.faces := by
       by_contra hnot
       exact notMem_space_of_notMem_faces hLK (hd.mem_faces hu) hnot (hc u (hd.mem_faces hu)) hcu
-    exact L.convexHull_subset_space huL (openSimplex_subset_convexHull u hxu)
+    exact L.convexHull_subset_space huL (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hxu)
   · intro hxL v hv
     obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp hv
     have huL : u ∈ L.faces := by
@@ -2967,7 +2785,7 @@ theorem simplicialMap_indicator_compl_subcomplex_eq_zero_iff
       exact notMem_space_of_notMem_faces hLK (hd.mem_faces hu) hnot hxu hxL
     have htL : t ∈ L.faces := L.down_closed huL (htop t ht) (K.nonempty_of_mem_faces (hd.mem_faces
       ht))
-    rw [ite_eq_left (L.convexHull_subset_space htL (openSimplex_subset_convexHull t (hc t (hd.mem_faces
+    rw [ite_eq_left (L.convexHull_subset_space htL (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t (hc t (hd.mem_faces
       ht))))]
 
 open Classical in
@@ -3074,8 +2892,8 @@ theorem exists_small_simplicialMap_in_halfSpace_of_subcomplex [FiniteDimensional
         (fun v hv => hqnonneg v (hVK v (R.down_closed hs (Finset.singleton_subset_iff.mpr hv)
           (Finset.singleton_nonempty v)))) hxs).mp ((hqR hxR).trans ((hqzero x hxK).mpr hxL))
     rw [← heq (hS.space_eq.symm ▸ hxK), simplicialMap_eq_of_mem R φ hs
-      (openSimplex_subset_convexHull s hxs),
-      simplicialMap_eq_of_mem R f hs (openSimplex_subset_convexHull s hxs)]
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs),
+      simplicialMap_eq_of_mem R f hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)]
     apply Finset.sum_congr rfl
     intro v hv
     have hvL := (hqzero v (hVK v (R.down_closed hs (Finset.singleton_subset_iff.mpr hv)
@@ -3103,9 +2921,9 @@ theorem singleton_mem_faces_of_eventually_nonneg_ray (G : Geometry.SimplicialCom
       eventually_mem_openSimplex_of_mem_vectorSpan hxs (Submodule.neg_mem _ hds),
       (htend d).eventually hlocal, (htend (-d)).eventually hlocal] with t hpos hneg hposRay hnegRay
         ht
-    obtain ⟨r, hr, hrx⟩ := hposRay.mp (G.convexHull_subset_space hs (openSimplex_subset_convexHull
+    obtain ⟨r, hr, hrx⟩ := hposRay.mp (G.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull
       s hpos))
-    obtain ⟨q, hq, hqx⟩ := hnegRay.mp (G.convexHull_subset_space hs (openSimplex_subset_convexHull
+    obtain ⟨q, hq, hqx⟩ := hnegRay.mp (G.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull
       s hneg))
     have heqPos : t • d = r • w := add_left_cancel hrx
     have heqNeg : t • (-d) = q • w := add_left_cancel hqx
@@ -3242,8 +3060,8 @@ theorem exists_small_simplicialMap_doublePointSet_with_boundary_in_halfSpace [Fi
     := by
     intro s hs hzero
     let x := s.centroid ℝ id
-    have hx : x ∈ openSimplex s := centroid_mem_openSimplex (R.nonempty_of_mem_faces hs)
-    have hxR : x ∈ R.space := R.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
+    have hx : x ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (R.nonempty_of_mem_faces hs)
+    have hxR : x ∈ R.space := R.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
     have hxzero : ℓ (simplicialMap R φ x) = 0 := by
       rw [linearMap_simplicialMap]
       exact (simplicialMap_eq_zero_iff_of_mem_openSimplex R (ℓ ∘ φ) hs
@@ -3671,7 +3489,7 @@ theorem HasPLBoundaryDoubleCrossingAt.postcomp_openPartialHomeomorph [FiniteDime
     have heq : e (f x) = z := hxz
     exact e.injOn (hf hxP) (e.map_target hzT) (heq.trans (e.right_inv hzT).symm)
 
-theorem HasPLBoundaryCrossingAt.congr {M A B M' A' B' : Set E} {x : E}
+protected theorem HasPLBoundaryCrossingAt.congr {M A B M' A' B' : Set E} {x : E}
     (hAB : HasPLBoundaryCrossingAt M A B x) (hM : ∀ᶠ y in 𝓝 x, y ∈ M ↔ y ∈ M')
     (hA : ∀ᶠ y in 𝓝 x, y ∈ A ↔ y ∈ A') (hB : ∀ᶠ y in 𝓝 x, y ∈ B ↔ y ∈ B') :
     HasPLBoundaryCrossingAt M' A' B' x := by

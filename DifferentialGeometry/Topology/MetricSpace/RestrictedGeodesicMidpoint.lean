@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.Order.Floor.Semiring
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
+public import DifferentialGeometry.Topology.MetricSpace.Geodesic
+
+public section
 
 set_option autoImplicit false
 

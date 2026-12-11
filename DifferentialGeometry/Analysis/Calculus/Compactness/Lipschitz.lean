@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Topology.Separation.Regular
+
+public section
 
 open scoped Topology NNReal
 
@@ -13,7 +17,7 @@ theorem exists_lipschitzOnWith_of_isCompact
     (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U) :
     ∃ L : ℝ≥0, LipschitzOnWith L f K := by
   apply LocallyLipschitzOn.exists_lipschitzOnWith_of_compact hK
-  intro x hx
+  intro _ hx
   obtain ⟨L, s, hs, hL⟩ :=
     (hf.contDiffAt (hU.mem_nhds (hKU hx))).exists_lipschitzOnWith
   exact ⟨L, s, mem_nhdsWithin_of_mem_nhds hs, hL⟩

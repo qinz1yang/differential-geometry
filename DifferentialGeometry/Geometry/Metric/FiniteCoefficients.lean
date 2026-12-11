@@ -1,7 +1,11 @@
-import DifferentialGeometry.Tensor.BilinearForm.Coordinates
-import DifferentialGeometry.Bundle.TangentOpenRestriction
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
+public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
+
+public section
 
 set_option autoImplicit false
 
@@ -15,7 +19,7 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-private theorem symmL_open_model_space_finite (U : Opens E) (x₀ x : U) :
+theorem trivializationAt_symmL_eq_id (U : Opens E) (x₀ x : U) :
     (trivializationAt E (TangentSpace 𝓘(ℝ, E)) x₀).symmL ℝ x =
       (1 : E →L[ℝ] E) := by
   have hx : x ∈ (chartAt E x₀).source := by
@@ -46,7 +50,7 @@ theorem exists_contMDiffMetric_of_contDiffOn_bilinearField
     exact NormedSpace.isVonNBounded_of_isBounded ℝ
       ((hc.isBounded_le 1).subset (fun v hv => show B x.1 v v ≤ 1 from le_of_lt hv))
   · intro x₀
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     have hb : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ) n
         (fun x : U => B x.1) := by
       exact hB.contMDiffOn.comp_contMDiff (contMDiff_subtype_val (I := 𝓘(ℝ, E)) (U := U))
@@ -57,7 +61,7 @@ theorem exists_contMDiffMetric_of_contDiffOn_bilinearField
       (TangentSpace 𝓘(ℝ, E) : U → Type _) x₀)] with x hx
     ext v w
     rw [BilinearForm.trivializationAt_apply x₀ hx,
-      symmL_open_model_space_finite U x₀ x]
+      trivializationAt_symmL_eq_id U x₀ x]
     rfl
 
 end DifferentialGeometry.Geometry

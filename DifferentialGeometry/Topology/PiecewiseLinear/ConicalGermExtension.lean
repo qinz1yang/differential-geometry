@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
+
+@[expose] public section
 
 open Set Topology Metric
 
@@ -44,7 +48,7 @@ theorem exists_pos_radial_eq_of_isPiecewiseAffineOn {f : E → F} {U : Set E}
       rwa [add_sub_cancel_left, smul_smul, div_mul_cancel₀ _ hpos.ne'] at h
     have hlin : ∀ s : ℝ, x + s • v ∈ C i → f (x + s • v) - f x = s • (A i).linear v := by
       intro s hs
-      rw [(hC i).2.2 hs, (hC i).2.2 hxi, ← vsub_eq_sub, ← AffineMap.linearMap_vsub,
+      rw [(hC i).2.2 hs, (hC i).2.2 hxi, ← vsub_eq_sub, ← AffineMap.linear_apply_vsub,
         vsub_eq_sub, add_sub_cancel_left, map_smul]
     rw [hlin s₁ hmem₁, hlin s₂ hi, smul_smul, smul_smul, mul_comm]
   intro v s₁ s₂ hs₁ hs₂ h₁ h₂

@@ -1,44 +1,46 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckScaleStability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonScalarCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonParabolicScaling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonParabolicScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonScalarCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckScaleStability
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
+
+public section
+
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-  [IsManifold I3 ∞ P] [T2Space P] [SigmaCompactSpace P]
-
-private local instance neckLimitC1 : IsManifold I3 1 P :=
-  IsManifold.of_le (n := ∞) (by decide)
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
 theorem StrongNeck.eventually_transport_of_comparisons
-    {Sm : SolutionOn (I := I3) (M := P) ancientTimeInterval} (hSm : IsSolutionOn Sm)
-    {alpha : ℝ} {p : P} (nk : StrongNeck Sm (neckModelTolerance alpha) p 0)
+    {Sm : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := P)} (hSm : IsSolutionOn Sm DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+    {alpha : ℝ} {p : P} (nk : StrongNeck Sm DifferentialGeometry.Geometry.Neck.ancientTimeInterval (Geometry.Neck.neckModelTolerance alpha) p 0)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (U : TopologicalSpace.Opens P) (hUcompact : IsCompact (closure (U : Set P)))
     {K : Set P} (hK : IsCompact K) (hKU : K ⊆ U)
     (houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map y ∈ K)
     {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
-    [∀ i, IsManifold I3 ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
-    {D : ℕ → RealTimeInterval} (S : ∀ i, SolutionOn (I := I3) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (F : ∀ i, PartialDiffeomorph I3 I3 P (M i) ∞)
+    [∀ i, IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
+    {D : ℕ → Analysis.TimeInterval.RealTimeInterval} (S : ∀ i, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (F : ∀ i, PartialDiffeomorph DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P (M i) ∞)
     (hsource : ∀ᶠ i in atTop, (U : Set P) ⊆ (F i).source)
     (htimes : ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
       Icc (-A) 0 ⊆ (D i).carrier ∧ Ioo (-A) 0 ⊆ (D i).regular)
     (hcompare : ∀ A : ℝ, 0 < A → ∀ order : ℕ, ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-      Nonempty (MetricComparisonOn Sm.base.metric (S i).base.metric
+      Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn Sm.metric (S i).metric
         (F i) U (Icc (-A) 0) order delta)) :
-    ∀ᶠ i in atTop, ∃ nk' : StrongNeck (S i) (2 * alpha) (F i p) 0,
-      nk'.map = partialDiffeomorphTransMixed nk.map (F i) := by
+    ∀ᶠ i in atTop, ∃ nk' : StrongNeck (S i) (D i) (2 * alpha) (F i p) 0,
+      nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map (F i) := by
   have hp : p ∈ U := by
     rw [← nk.center_eq]
     apply hKU
@@ -47,8 +49,8 @@ theorem StrongNeck.eventually_transport_of_comparisons
   have hr : 0 < r := nk.Q_pos
   let q (i : ℕ) := (S i).scalar 0 (F i p)
   have hqlim : Tendsto q atTop (𝓝 r) := by
-    have hh := tendsto_metricScalarAt_of_comparisons Sm.base.metric
-      (fun i => (S i).base.metric) F U
+    have hh := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tendsto_metricScalarAt_of_comparisons Sm.metric
+      (fun i => (S i).metric) F U
       (show (0 : ℝ) ∈ Icc (-1 : ℝ) 0 by norm_num) (by norm_num : 2 ≤ 2) hp hsource
       (hcompare 1 zero_lt_one 2)
     exact hh
@@ -102,7 +104,7 @@ theorem StrongNeck.eventually_transport_of_comparisons
     calc
       _ ≤ L * delta := mul_le_mul_of_nonneg_right hweight hd.le
       _ = beta := by dsimp only [delta]; field_simp
-  have Cnorm : MetricComparisonOn (rescaledMetric Sm 0 (q i) hq)
+  have Cnorm : DifferentialGeometry.Geometry.Neck.MetricComparisonOn (rescaledMetric Sm 0 (q i) hq)
       (rescaledMetric (S i) 0 (q i) hq) (F i) U (Icc (-1 : ℝ) 0) order beta :=
     C'.mono (subset_refl _) le_rfl hloss
   apply htransfer (q i) hq hnear (M i) (S i) (hS i)
@@ -118,6 +120,6 @@ theorem StrongNeck.eventually_transport_of_comparisons
     change 0 + s / q i < 0
     simpa only [zero_add] using div_neg_of_neg_of_pos hs.2 hq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

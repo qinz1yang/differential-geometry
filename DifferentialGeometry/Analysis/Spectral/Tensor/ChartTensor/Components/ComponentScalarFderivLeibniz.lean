@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.POUFDerivBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChartAtlasPartitionOfUnityDerivativeBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+
+@[expose] public section
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -7,13 +11,13 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -27,7 +31,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private abbrev EuclN (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+abbrev ComponentScalarFderivLeibniz.EuclN (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -36,32 +40,29 @@ theorem fderiv_chartPushed_tensorChartComponentScalar_eq_leibniz_on_target
     (S : SmoothCcTensor g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {y : EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    {y : ComponentScalarFderivLeibniz.EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     fderiv ℝ
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-          (tensorChartComponentScalar (I := I) (M := M)
+          (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s S α Idx Jdx)) y =
-      chartSmoothExt (I := I) (M := M) α
+      Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y •
           fderiv ℝ
-            (chartSmoothExt (I := I) (M := M) α
-              (tensorChartComponentScalar (I := I) (M := M)
+            (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+              (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                 g r s S α Idx Jdx)) y +
-        chartSmoothExt (I := I) (M := M) α
-            (tensorChartComponentScalar (I := I) (M := M)
+        Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+            (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S α Idx Jdx) y •
           fderiv ℝ
-            (chartSmoothExt (I := I) (M := M) α
+            (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y := by
   classical
-  have hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) :=
-    tensorChartComponentScalar_contMDiff
-      (I := I) (M := M) g r s S α Idx Jdx
   exact fderiv_chartPushed_pou_eq_leibniz_on_target
     (I := I) (M := M) (α := α)
-    (u := tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx)
-    hu_smooth hy
+    (u := Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx)
+    (Estimates.ChartComponent.tensorChartComponentScalar_contMDiff
+      (I := I) (M := M) g r s S α Idx Jdx) hy
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem fderiv_chartPushed_tensorChartComponentScalar_eventuallyEq_leibniz
@@ -69,29 +70,28 @@ theorem fderiv_chartPushed_tensorChartComponentScalar_eventuallyEq_leibniz
     (S : SmoothCcTensor g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {y : EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    (fun z : EuclN E =>
+    {y : ComponentScalarFderivLeibniz.EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    (fun z : ComponentScalarFderivLeibniz.EuclN E =>
         fderiv ℝ
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-            (tensorChartComponentScalar (I := I) (M := M)
+            (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S α Idx Jdx)) z) =ᶠ[nhds y]
-      (fun z : EuclN E =>
-        chartSmoothExt (I := I) (M := M) α
+      (fun z : ComponentScalarFderivLeibniz.EuclN E =>
+        Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z •
             fderiv ℝ
-              (chartSmoothExt (I := I) (M := M) α
-                (tensorChartComponentScalar (I := I) (M := M)
+              (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+                (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                   g r s S α Idx Jdx)) z +
-          chartSmoothExt (I := I) (M := M) α
-              (tensorChartComponentScalar (I := I) (M := M)
+          Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+              (Estimates.ChartComponent.tensorChartComponentScalar (I := I) (M := M)
                 g r s S α Idx Jdx) z •
             fderiv ℝ
-              (chartSmoothExt (I := I) (M := M) α
+              (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
                 ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) z) := by
   classical
-  have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  refine Filter.eventually_of_mem (h_open.mem_nhds hy) ?_
+  refine Filter.eventually_of_mem
+    ((chartTargetEuclid_isOpen (I := I) (M := M) α).mem_nhds hy) ?_
   intro z hz
   exact fderiv_chartPushed_tensorChartComponentScalar_eq_leibniz_on_target
     (I := I) (M := M) g r s α S Idx Jdx hz
@@ -102,37 +102,32 @@ theorem fderiv_chartPushed_tensorChartComponentPou_eq_leibniz_on_target
     (S : SmoothCcTensor g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {y : EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    {y : ComponentScalarFderivLeibniz.EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     fderiv ℝ
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-          (tensorChartComponentPou (I := I) (M := M)
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
             g r s S α Idx Jdx)) y =
-      chartSmoothExt (I := I) (M := M) α
+      Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y •
           fderiv ℝ
-            (chartSmoothExt (I := I) (M := M) α
-              (tensorChartComponentPou (I := I) (M := M)
+            (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+              (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
                 g r s S α Idx Jdx)) y +
-        chartSmoothExt (I := I) (M := M) α
-            (tensorChartComponentPou (I := I) (M := M)
+        Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M)
               g r s S α Idx Jdx) y •
           fderiv ℝ
-            (chartSmoothExt (I := I) (M := M) α
+            (Sobolev.Manifold.Algebra.SmoothExtension.smoothExtension (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y := by
-  have h_eq :
-      tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx =
-        tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx :=
-    tensorChartComponentScalar_def
-      (I := I) (M := M) g r s S α Idx Jdx
-  have h_main :=
-    fderiv_chartPushed_tensorChartComponentScalar_eq_leibniz_on_target
-      (I := I) (M := M) g r s α S Idx Jdx hy
-  rw [h_eq] at h_main
-  exact h_main
+  exact fderiv_chartPushed_pou_eq_leibniz_on_target
+    (I := I) (M := M) (α := α)
+    (u := DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx)
+    (DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentPou_contMDiff
+      (I := I) (M := M) g r s S α Idx Jdx) hy
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components
 
 end

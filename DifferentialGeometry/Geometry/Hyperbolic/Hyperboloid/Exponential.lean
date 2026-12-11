@@ -1,12 +1,48 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Curvature
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
-import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
-import Mathlib.Analysis.SpecialFunctions.Arsinh
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianDistance
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Curvature
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianDistance
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
+public import DifferentialGeometry.Analysis.Calculus.RadialProjection
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,16 +50,16 @@ open scoped _root_.Manifold ContDiff Bundle
 
 namespace DifferentialGeometry.Hyperboloid
 
-open Geometry.Riemannian (IsMetricNorm isMetricNorm_of_riemannianBundle)
-open Geometry.Riemannian.Exponential (intrinsicGeodesic intrinsicGeodesic_isGeodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent (IsMetricNorm isMetricNorm_of_riemannianBundle)
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic (intrinsicGeodesic intrinsicGeodesic_isGeodesic
   intrinsicGeodesic_zero intrinsicGeodesic_mfderiv_zero intrinsicGeodesic_continuous
   isGeodesic_eq_of_initial expMapIntrinsic expMapIntrinsic_def)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem isRiemannianManifold_riemannianMetric :
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem isRiemannianManifold_riemannianMetric :
     letI : Bundle.RiemannianBundle (TangentSpace 𝓘(ℝ, E) : Hyperboloid E → Type _) :=
       ⟨(riemannianMetric (E := E)).toContinuousRiemannianMetric.toRiemannianMetric⟩
     IsRiemannianManifold 𝓘(ℝ, E) (Hyperboloid E) := by
@@ -33,8 +69,8 @@ private theorem isRiemannianManifold_riemannianMetric :
 
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem intrinsicGeodesic_origin (u : E) (t : ℝ) :
     letI : Bundle.RiemannianBundle (TangentSpace 𝓘(ℝ, E) : Hyperboloid E → Type _) :=
       ⟨(riemannianMetric (E := E)).toContinuousRiemannianMetric.toRiemannianMetric⟩
@@ -68,7 +104,7 @@ theorem intrinsicGeodesic_origin (u : E) (t : ℝ) :
   by_cases hu : u = 0
   · have heq : γ = fun _ => (origin : Hyperboloid E) := by
       apply isGeodesic_eq_of_initial riemannianMetric hγgeo
-        (Geometry.Riemannian.Geodesic.isGeodesic_const riemannianMetric origin)
+        (DifferentialGeometry.Geometry.Geodesic.Equation.isGeodesic_const riemannianMetric origin)
         hγcont continuous_const hγ0
       rw [hγv, hu, mfderiv_const]
       rfl
@@ -87,10 +123,10 @@ theorem intrinsicGeodesic_origin (u : E) (t : ℝ) :
       (0, w) = 0 := by simp
   let c := geodesicLine (origin : Hyperboloid E) (0, w) hv ho
   let η : ℝ → Hyperboloid E := fun s => c (‖u‖ * s)
-  have hηgeo : Geometry.Riemannian.Geodesic.IsGeodesic (I := 𝓘(ℝ, E)) riemannianMetric η := by
+  have hηgeo : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic (I := 𝓘(ℝ, E)) riemannianMetric η := by
     intro s
     simpa only [add_zero] using
-      Geometry.Riemannian.Geodesic.hasGeodesicEquationAt_comp_affine
+      DifferentialGeometry.Geometry.Geodesic.Equation.hasGeodesicEquationAt_comp_affine
         (g := riemannianMetric) (c := ‖u‖) (d := 0) (t := s)
         (isGeodesic_geodesicLine origin (0, w) hv ho (‖u‖ * s + 0))
   have hηcont : Continuous η :=
@@ -134,8 +170,8 @@ theorem intrinsicGeodesic_origin (u : E) (t : ℝ) :
   rw [origin_space, smul_zero, zero_add]
   simp only [w, smul_smul, div_eq_mul_inv, mul_comm ‖u‖ t]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem expMapIntrinsic_origin (u : E) :
     letI : Bundle.RiemannianBundle (TangentSpace 𝓘(ℝ, E) : Hyperboloid E → Type _) :=
       ⟨(riemannianMetric (E := E)).toContinuousRiemannianMetric.toRiemannianMetric⟩
@@ -153,56 +189,31 @@ end DifferentialGeometry.Hyperboloid
 
 namespace DifferentialGeometry.Hyperboloid
 
-open scoped Topology
+open scoped _root_.Topology
 
 section Radial
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem norm_radial (f : ℝ → ℝ) (hf : f 0 = 0) (u : F) :
-    ‖(f ‖u‖ / ‖u‖) • u‖ = |f ‖u‖| := by
-  by_cases hu : u = 0
-  · simp only [hu, norm_zero, hf, div_zero, zero_smul, abs_zero]
-  rw [norm_smul, Real.norm_eq_abs, abs_div, abs_of_nonneg (norm_nonneg u),
-    div_mul_cancel₀ _ (norm_ne_zero_iff.mpr hu)]
-
 private theorem continuous_radial (f : ℝ → ℝ) (hf : Continuous f) (hf0 : f 0 = 0) :
-    Continuous (fun u : F => (f ‖u‖ / ‖u‖) • u) := by
-  apply continuous_iff_continuousAt.mpr
-  intro u
-  by_cases hu : u = 0
-  · subst u
-    change Filter.Tendsto (fun u : F => (f ‖u‖ / ‖u‖) • u) (𝓝 0)
-      (𝓝 ((f ‖(0 : F)‖ / ‖(0 : F)‖) • (0 : F)))
-    rw [smul_zero]
-    apply tendsto_iff_dist_tendsto_zero.mpr
-    have h := (hf.comp (continuous_norm : Continuous (norm : F → ℝ))).abs.tendsto (0 : F)
-    simpa only [Function.comp_def, dist_zero_right, norm_radial f hf0, norm_zero, hf0, abs_zero] using h
-  · exact ((hf.continuousAt.comp continuous_norm.continuousAt).div
-      continuous_norm.continuousAt (norm_ne_zero_iff.mpr hu)).smul continuous_id.continuousAt
+    Continuous (fun u : F => (f ‖u‖ / ‖u‖) • u) :=
+  _root_.DifferentialGeometry.continuous_radial hf hf0
 
 private theorem radial_inverse (f g : ℝ → ℝ) (hf0 : f 0 = 0)
     (hfpos : ∀ r : ℝ, 0 < r → 0 < f r) (hgf : ∀ r : ℝ, g (f r) = r) (u : F) :
-    (g ‖(f ‖u‖ / ‖u‖) • u‖ / ‖(f ‖u‖ / ‖u‖) • u‖) • ((f ‖u‖ / ‖u‖) • u) = u := by
-  by_cases hu : u = 0
-  · simp only [hu, smul_zero]
-  have hr : 0 < ‖u‖ := norm_pos_iff.mpr hu
-  have hfr := hfpos ‖u‖ hr
-  rw [norm_radial f hf0, abs_of_pos hfr, hgf, smul_smul]
-  have hcancel : (‖u‖ / f ‖u‖) * (f ‖u‖ / ‖u‖) = 1 := by
-    field_simp [hr.ne', hfr.ne']
-  rw [hcancel, one_smul]
+    (g ‖(f ‖u‖ / ‖u‖) • u‖ / ‖(f ‖u‖ / ‖u‖) • u‖) • ((f ‖u‖ / ‖u‖) • u) = u :=
+  _root_.DifferentialGeometry.radial_inverse hf0 hfpos hgf u
 
 end Radial
 
-open Geometry.Riemannian (isMetricNorm_of_riemannianBundle)
-open Geometry.Riemannian.Exponential (expMapIntrinsic)
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent (isMetricNorm_of_riemannianBundle)
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic (expMapIntrinsic)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 def expMapIntrinsicOriginHomeomorph :
     letI : Bundle.RiemannianBundle (TangentSpace 𝓘(ℝ, E) : Hyperboloid E → Type _) :=
       ⟨(riemannianMetric (E := E)).toContinuousRiemannianMetric.toRiemannianMetric⟩
@@ -230,24 +241,26 @@ def expMapIntrinsicOriginHomeomorph :
   · intro u
     dsimp only
     rw [expMapIntrinsic_origin, space_ofSpace]
-    exact radial_inverse Real.sinh Real.arsinh Real.sinh_zero
+    exact radial_inverse (f := Real.sinh) (g := Real.arsinh) Real.sinh_zero
       (fun _ hr => Real.sinh_pos_iff.mpr hr) Real.arsinh_sinh u
   · intro x
     dsimp only
     rw [expMapIntrinsic_origin]
     apply ext
     rw [space_ofSpace]
-    exact radial_inverse Real.arsinh Real.sinh Real.arsinh_zero
+    exact radial_inverse (f := Real.arsinh) (g := Real.sinh) Real.arsinh_zero
       (fun _ hr => Real.arsinh_pos_iff.mpr hr) Real.sinh_arsinh x.space
   · have heq : (fun u : E => expMapIntrinsic (I := 𝓘(ℝ, E)) riemannianMetric
         (isMetricNorm_of_riemannianBundle riemannianMetric) origin (spaceVectorField u origin)) =
         fun u => ofSpace ((Real.sinh ‖u‖ / ‖u‖) • u) := funext expMapIntrinsic_origin
     rw [heq]
-    exact continuous_ofSpace.comp (continuous_radial Real.sinh Real.continuous_sinh Real.sinh_zero)
-  · exact (continuous_radial Real.arsinh Real.continuous_arsinh Real.arsinh_zero).comp continuous_space
+    exact continuous_ofSpace.comp
+      (continuous_radial (f := Real.sinh) Real.continuous_sinh Real.sinh_zero)
+  · exact (continuous_radial (f := Real.arsinh) Real.continuous_arsinh Real.arsinh_zero).comp
+      continuous_space
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 @[simp] theorem expMapIntrinsicOriginHomeomorph_apply (u : E) :
     letI : Bundle.RiemannianBundle (TangentSpace 𝓘(ℝ, E) : Hyperboloid E → Type _) :=
       ⟨(riemannianMetric (E := E)).toContinuousRiemannianMetric.toRiemannianMetric⟩
@@ -266,9 +279,12 @@ end DifferentialGeometry.Hyperboloid
 
 namespace DifferentialGeometry.Hyperboloid
 
-open Geometry.Riemannian (isMetricNorm_of_riemannianBundle)
-open Geometry.Riemannian.Exponential (expMap expDomain expDomain_eq_univ_of_completeSpace
-  expMap_eq_expMapIntrinsic contMDiffAt_expMap injective_mfderiv_expMap_of_curvature_upper_bound)
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent (isMetricNorm_of_riemannianBundle)
+open DifferentialGeometry.Geometry.Exponential (expMap expDomain)
+open DifferentialGeometry.Geometry.Exponential.Intrinsic (expDomain_eq_univ_of_completeSpace expMap_eq_expMapIntrinsic)
+open DifferentialGeometry.Geometry.Exponential.Smoothness (contMDiffAt_expMap)
+open DifferentialGeometry.Geometry.Exponential.ConjugatePoint (injective_mfderiv_expMap_of_curvature_upper_bound)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -277,21 +293,21 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem inner_riemannOp_self_nonpos (x : Hyperboloid E)
     (v w : TangentSpace 𝓘(ℝ, E) x) :
     riemannianMetric.inner x
-      (Geometry.Curvature.riemannOp (Geometry.Connection.LeviCivita riemannianMetric) x v w w) v ≤ 0 := by
-  have hden := Geometry.Riemannian.sectionalCurvatureDenominator_nonneg riemannianMetric x v w
-  rw [Geometry.Riemannian.sectionalCurvatureDenominator_def] at hden
+      (Geometry.Curvature.riemannOp (Geometry.Connection.leviCivitaConnection riemannianMetric) x v w w) v ≤ 0 := by
+  have hden := DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_nonneg riemannianMetric x v w
+  rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_def] at hden
   calc
     riemannianMetric.inner x
-        (Geometry.Curvature.riemannOp (Geometry.Connection.LeviCivita riemannianMetric) x v w w) v =
+        (Geometry.Curvature.riemannOp (Geometry.Connection.leviCivitaConnection riemannianMetric) x v w w) v =
         Geometry.Curvature.metricRm04StandardAt riemannianMetric x v w w v := by
-      rw [Geometry.Curvature.rm04_eq_inner]
+      rw [Geometry.Curvature.eq_inner]
       exact riemannianMetric.symm x _ _
     _ ≤ 0 := by
       rw [metricRm04StandardAt_riemannianMetric, riemannianMetric.symm x w v]
       nlinarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem isLocalDiffeomorph_expMapIntrinsicOriginHomeomorph :
     IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞
       (expMapIntrinsicOriginHomeomorph (E := E) : E → Hyperboloid E) := by

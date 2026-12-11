@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.ReflectionDegree
-import Mathlib.Basic.Sign.Basic
+module
+
+public import Mathlib.Basic.Sign.Basic
+public import DifferentialGeometry.Topology.LocalDegree.ReflectionDegree
+
+public section
 
 set_option autoImplicit false
 open Metric Submodule
@@ -7,7 +11,6 @@ noncomputable section
 namespace DifferentialGeometry.LocalDegree
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
 
 theorem linearSphereMap_linearIsometryEquiv_mul (A B : E ≃ₗᵢ[ℝ] E) :
     linearSphereMap (A * B).toContinuousLinearEquiv =
@@ -18,7 +21,6 @@ theorem linearSphereMap_linearIsometryEquiv_mul (A B : E ≃ₗᵢ[ℝ] E) :
   apply Subtype.ext
   simp only [ContinuousMap.comp_apply, linearSphereMap_linearIsometryEquiv_apply]
   rfl
-
 
 theorem linearSphereMap_linearIsometryEquiv_one :
     linearSphereMap (1 : E ≃ₗᵢ[ℝ] E).toContinuousLinearEquiv =

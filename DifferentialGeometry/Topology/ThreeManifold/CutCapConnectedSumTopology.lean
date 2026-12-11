@@ -1,10 +1,15 @@
-import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallFinite
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
-import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
-import DifferentialGeometry.Topology.FundamentalGroup.Sigma
-import DifferentialGeometry.Topology.FundamentalGroup.ConnectedComponent
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.ConnectedComponent
+public import DifferentialGeometry.Topology.FundamentalGroup.Sigma
+public import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallFinite
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+public import DifferentialGeometry.Topology.ThreeManifold.CircleFactorTopology
+public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +24,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
 
 theorem nonempty_pairedBall_homeomorph :
-    Nonempty (Quot (fun x y => ∃ a, PairedBallGluing.seamRel E.capped.component E.cutCapVertex
+    Nonempty (Quot (fun x y => ∃ a, ThreeManifold.seamRel E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) E.pairwise_disjoint_capComponentBallChart_image
       a boundaryAttachment x y) ≃ₜ M.Carrier) := by
   obtain ⟨Ψ, ρ, hρ, hzero, hone, hpos, hgerm, hp, hlo, hhi, F, hsurj, hcore, hann, hin, H, hH⟩ :=
@@ -33,7 +38,7 @@ theorem exists_connectedSum_capComponents [ConnectedSpace M.Carrier] :
         (finiteConnectedSum (L.map E.capped.component ++
           List.replicate k (sphereTwoTimesCircleLift.ulift.{0, u}))).Carrier) := by
   obtain ⟨H⟩ := nonempty_pairedBall_homeomorph E
-  let P := Quot (fun x y => ∃ a, PairedBallGluing.seamRel E.capped.component E.cutCapVertex
+  let P := Quot (fun x y => ∃ a, ThreeManifold.seamRel E.capped.component E.cutCapVertex
     (fun a t => E.capComponentBallChart (a, t)) E.pairwise_disjoint_capComponentBallChart_image
     a boundaryAttachment x y)
   let : ConnectedSpace P := (H.connectedSpace_iff).mpr inferInstance
@@ -46,7 +51,7 @@ theorem exists_connectedSum_capComponents [ConnectedSpace M.Carrier] :
   let : Nonempty (ConnectedComponents E.capped.Carrier) :=
     ⟨ConnectedComponents.mk (Classical.choice hcapped)⟩
   obtain ⟨L, k, hn, hcov, ⟨J⟩⟩ :=
-    PairedBallGluing.exists_connectedSum_quotient_of_preconnected E.capped.component E.cutCapVertex
+    ThreeManifold.exists_connectedSum_quotient_of_preconnected E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) E.pairwise_disjoint_capComponentBallChart_image
   exact ⟨L, k, hn, hcov, ⟨H.symm.trans J⟩⟩
 
@@ -60,7 +65,6 @@ theorem simplyConnectedSpace_capComponent [SimplyConnectedSpace M.Carrier]
     (L.map E.capped.component) (sphereTwoTimesCircleLift.ulift.{0, u}) k
     not_simplyConnectedSpace_sphereTwoTimesCircleLift_ulift).mp hsc
   exact h.2 _ (List.mem_map.mpr ⟨K, hcov K, rfl⟩)
-
 
 theorem exists_connectedSum_capComponents_of_simplyConnected [SimplyConnectedSpace M.Carrier] :
     ∃ L : List (ConnectedComponents E.capped.Carrier), L.Nodup ∧ (∀ K, K ∈ L) ∧
@@ -97,7 +101,7 @@ theorem simplyConnectedSpace_capComponent_of_componentwise
   obtain ⟨H⟩ := E.nonempty_pairedBall_homeomorph
   let := E.capped.finite_components
   obtain ⟨W, hW, assign, L, k, hm, hn, hne, ⟨J⟩⟩ :=
-    PairedBallGluing.exists_finite_connectedSum_quotient E.capped.component E.cutCapVertex
+    ThreeManifold.exists_finite_connectedSum_quotient E.capped.component E.cutCapVertex
       (fun a t => E.capComponentBallChart (a, t)) E.pairwise_disjoint_capComponentBallChart_image
   let N := fun w => finiteConnectedSum ((L w).map E.capped.component ++
     List.replicate (k w) (sphereTwoTimesCircleLift.ulift.{0, u}))

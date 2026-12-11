@@ -1,29 +1,104 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.CovariantJetCancellation
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.JointSmoothness
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.LowCoefficient
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetIntegral
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.LieTermChartValue
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.PathOrderSplitting
+
+@[expose] public section
+
+section
+
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Set Bundle Manifold DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open Set Bundle Manifold DifferentialGeometry.Geometry.TensorField ContinuousLinearMap
 open scoped Topology Manifold BigOperators ContDiff
 
-namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates
+open DifferentialGeometry.Geometry.Metric.Perturbation
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
+  [BoundarylessManifold I M]
+
+omit [SigmaCompactSpace M] in
+theorem lieSlope_eq_terms
+    (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
+    {δ : ℝ} (hδ_lt : δ < 1)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    {δ' : ℝ} (hδ'_lt : δ' < 1)
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
+    (s : ℝ) (x : M) (i j : Fin (Module.finrank ℝ E)) :
+    lieDeTurckChartSlope (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g_bg x i j s
+        (extChartAt I x x) =
+      Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
+              (deTurckLieCoeffField (I := I) (M := M) g₀
+                  (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg +
+                lieCorrectionZeroField (I := I) (M := M) g₀
+                  (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0
+                (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) +
+            DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
+              (Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
+                (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1
+                (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) +
+            DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
+              (Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
+                (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2
+                (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))) x
+          ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j] := by
+  classical
+  have hy : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E) :=
+    extChartAt_target_subset_interior_of_boundaryless
+      (I := I) x (mem_extChartAt_target x)
+  have hsplit := lieDeTurckChartSlope_eq_orderSplit (I := I) g₀ T T'
+    hδ_lt hδ hδ'_lt hδ' g_bg x i j s hy
+  have h0 := lie0_order0_eq (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g_bg s x i j
+  have h1 := lieTerm_firstOrder_value_eq_order1Raw_add_tail (I := I) g₀ g_bg T T'
+    hδ_lt hδ hδ'_lt hδ' s x i j
+  have h2 := LieCorrection.lieTop_cov_eq_principalSymbolExprRaw_add_tail (I := I) g₀ T T'
+    hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j
+  rw [LieCorrection.lieTopTail] at h2
+  refine hsplit.trans ?_
+  rw [DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_add (I := I) g₀ 2, DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_add (I := I) g₀ 2,
+    add_apply, add_apply]
+  linear_combination -h0 - h1 - h2
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
+end
+
+end
+
+open DifferentialGeometry.Geometry.Connection
+
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+
+open Set Bundle Manifold DifferentialGeometry.Geometry.TensorField ContinuousLinearMap
+open scoped Topology Manifold BigOperators ContDiff
+
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates
+open DifferentialGeometry.Geometry.Metric.Perturbation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -44,30 +119,14 @@ private theorem tangent_model_pair_eq (x : M) (v w : TangentSpace I x) :
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M]
     [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem unitModel_add_app
-    (g : SmoothRiemannianMetric I M) (A B : SmoothCcTensor g 0 2)
-    (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g 2 (A + B) x v =
-      unitModel (I := I) (M := M) g 2 A x v +
-        unitModel (I := I) (M := M) g 2 B x v := by
-  have hfun : unitModel (I := I) (M := M) g 2 (A + B) x =
-      unitModel (I := I) (M := M) g 2 A x +
-        unitModel (I := I) (M := M) g 2 B x := by
-    simp only [unitModel]
-    rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-      add_apply, Tensor0SSpace.toModel_add]
-  rw [hfun, add_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M]
-    [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem unitModel_smul_app
+theorem unitModel_smul_apply
     (g : SmoothRiemannianMetric I M) (c : ℝ) (A : SmoothCcTensor g 0 2)
     (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g 2 (c • A) x v =
-      c * unitModel (I := I) (M := M) g 2 A x v := by
-  have hfun : unitModel (I := I) (M := M) g 2 (c • A) x =
-      c • unitModel (I := I) (M := M) g 2 A x := by
-    simp only [unitModel]
+    Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2 (c • A) x v =
+      c * Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2 A x v := by
+  have hfun : Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2 (c • A) x =
+      c • Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g 2 A x := by
+    simp only [Tensor.CovGrad.UnitModel.unitModel]
     rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
       smul_apply, Tensor0SSpace.toModel_smul]
   rw [hfun, smul_apply, smul_eq_mul]
@@ -85,12 +144,12 @@ private theorem jointRS_smul {r q : ℕ} {S : Set ℝ} (c : ℝ)
       ((Set.univ : Set M) ×ˢ S) := by
   let _ := tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r q
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
   set e := trivializationAt (TensorRSModel r q ℝ E)
     (fun z : M => TensorRSSpace r q I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := TensorRSModel r q ℝ E)
+  have hA' := (Bundle.contMDiffWithinAt_totalSpace_iff (F := TensorRSModel r q ℝ E)
     (E := fun z : M => TensorRSSpace r q I z)).mp (hA p₀ hp₀)
   refine ((contMDiffWithinAt_const (I := I.prod 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ))
     (c := c)).smul hA'.2).congr_of_eventuallyEq ?_ ?_
@@ -108,11 +167,11 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M]
 private theorem hjoint_smul
     (g : SmoothRiemannianMetric I M) (r : ℕ)
     (Φ : ℝ → SmoothCcTensor g r 2) {δ δ' : ℝ} (c : ℝ)
-    (hΦ : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r Φ
+    (hΦ : Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r Φ
       (δ := δ) (δ' := δ')) :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r
+    Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r
       (fun s => c • Φ s) (δ := δ) (δ' := δ') := by
-  rw [linearizedRicciCovariantJetJointSmoothness] at hΦ ⊢
+  rw [Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness] at hΦ ⊢
   have h := jointRS_smul (I := I) (M := M) c
     (fun p : M × ℝ => (Φ p.2).toSection p.1) hΦ
   refine h.congr (fun p _ => ?_)
@@ -120,63 +179,42 @@ private theorem hjoint_smul
     (E := fun z : M => TensorRSSpace r 2 I z) p.1 t) ?_
   rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M]
-    [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem hjoint_add
-    (g : SmoothRiemannianMetric I M) (r : ℕ)
-    (Φ Ψ : ℝ → SmoothCcTensor g r 2) {δ δ' : ℝ}
-    (hΦ : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r Φ
-      (δ := δ) (δ' := δ'))
-    (hΨ : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r Ψ
-      (δ := δ) (δ' := δ')) :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g r
-      (fun s => Φ s + Ψ s) (δ := δ) (δ' := δ') := by
-  rw [linearizedRicciCovariantJetJointSmoothness] at hΦ hΨ ⊢
-  have h := joint_rs_add (I := I) (r := r) (s := 2)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (fun p : M × ℝ => (Φ p.2).toSection p.1)
-    (fun p : M × ℝ => (Ψ p.2).toSection p.1) hΦ hΨ
-  refine h.congr (fun p _ => ?_)
-  refine congrArg (fun t => TotalSpace.mk' (TensorRSModel r 2 ℝ E)
-    (E := fun z : M => TensorRSSpace r 2 I z) p.1 t) ?_
-  rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]
-
 omit [CompactSpace M] [SigmaCompactSpace M]
     [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem chartLie_symm
     (g g_bg : SmoothRiemannianMetric I M) (x : M)
     (i j : Fin (Module.finrank ℝ E)) (y : E) :
-    chartLieDeTurckComp (I := I) g g_bg x i j y =
-      chartLieDeTurckComp (I := I) g g_bg x j i y := by
+    LieCorrection.chartLieDeTurckComp (I := I) g g_bg x i j y =
+      LieCorrection.chartLieDeTurckComp (I := I) g g_bg x j i y := by
   have hA : (∑ k : Fin (Module.finrank ℝ E),
         chartDeTurckVFComp (I := I) g g_bg x k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g x i j) y) =
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g x i j) y) =
       ∑ k : Fin (Module.finrank ℝ E),
         chartDeTurckVFComp (I := I) g g_bg x k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g x j i) y := by
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g x j i) y := by
     refine Finset.sum_congr rfl (fun k _ => ?_)
     congr 1
-    apply congrArg (fun f : E → ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k f y)
+    apply congrArg (fun f : E → ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k f y)
     funext z
-    exact chartGramOnE_symm (I := I) g x i j z
+    exact DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm (I := I) g x i j z
   have hB : (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g x k j y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartDeTurckVFComp (I := I) g g_bg x k) y) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g x k j y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartDeTurckVFComp (I := I) g g_bg x k) y) =
       ∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g x j k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartDeTurckVFComp (I := I) g g_bg x k) y := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g x j k y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartDeTurckVFComp (I := I) g g_bg x k) y := by
     refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [chartGramOnE_symm (I := I) g x k j y]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm (I := I) g x k j y]
   have hC : (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g x i k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartDeTurckVFComp (I := I) g g_bg x k) y) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g x i k y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartDeTurckVFComp (I := I) g g_bg x k) y) =
       ∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g x k i y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartDeTurckVFComp (I := I) g g_bg x k) y := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g x k i y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartDeTurckVFComp (I := I) g g_bg x k) y := by
     refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [chartGramOnE_symm (I := I) g x i k y]
-  rw [chartLieDeTurckComp_def, chartLieDeTurckComp_def, hA, hB, hC]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm (I := I) g x i k y]
+  rw [LieCorrection.chartLieDeTurckComp_def, LieCorrection.chartLieDeTurckComp_def, hA, hB, hC]
   ring
 
 omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -185,9 +223,9 @@ omit [CompactSpace M] in
 private theorem lieSlope_symm
     (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (x : M) (i j : Fin (Module.finrank ℝ E)) {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) :
     lieDeTurckChartSlope (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
         g_bg x i j s (extChartAt I x x) =
@@ -206,89 +244,89 @@ omit [SigmaCompactSpace M] in
 theorem lieSum_eq_terms
     (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (x : M) (v w : TangentSpace I x) {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) :
     lieSumSlope (I := I) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ' x v w s =
-      unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 2 2
+      Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
               (deTurckLieCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg +
                 lieCorrectionZeroField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-              (iteratedCovGrad (I := I) g₀ 0 2 0
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0
                 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) +
-            operatorFieldApply (I := I) (M := M) g₀ 3 2
-              (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
+            OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
+              (Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-              (iteratedCovGrad (I := I) g₀ 0 2 1
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1
                 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) +
-            operatorFieldApply (I := I) (M := M) g₀ 4 2
-              (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
+            OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
+              (Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
-              (iteratedCovGrad (I := I) g₀ 0 2 2
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2
                 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))) x
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x v,
             tangentSpaceModelContinuousLinearEquiv (I := I) x w] := by
   classical
   let W : SmoothCcTensor g₀ 0 2 :=
-    operatorFieldApply (I := I) (M := M) g₀ 2 2
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
           (deTurckLieCoeffField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg +
             lieCorrectionZeroField (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-          (iteratedCovGrad (I := I) g₀ 0 2 0
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0
             (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) +
-        operatorFieldApply (I := I) (M := M) g₀ 3 2
-          (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
+          (Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-          (iteratedCovGrad (I := I) g₀ 0 2 1
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1
             (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) +
-        operatorFieldApply (I := I) (M := M) g₀ 4 2
-          (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
+        OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
+          (Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
-          (iteratedCovGrad (I := I) g₀ 0 2 2
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2
             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
   unfold lieSumSlope
-  simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_repr, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply]
+  simp only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_repr, DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_apply]
   change (∑ i : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentSpaceModelContinuousLinearEquiv (I := I) x v)) k *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentSpaceModelContinuousLinearEquiv (I := I) x w)) i *
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentSpaceModelContinuousLinearEquiv (I := I) x v)) k *
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentSpaceModelContinuousLinearEquiv (I := I) x w)) i *
         lieDeTurckChartSlope (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
           g_bg x i k s (extChartAt I x x)) =
-    unitModel (I := I) (M := M) g₀ 2 W x
+    Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2 W x
       ![tangentSpaceModelContinuousLinearEquiv (I := I) x v,
         tangentSpaceModelContinuousLinearEquiv (I := I) x w]
   calc
     _ = ∑ i : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentSpaceModelContinuousLinearEquiv (I := I) x v)) k *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentSpaceModelContinuousLinearEquiv (I := I) x w)) i *
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentSpaceModelContinuousLinearEquiv (I := I) x v)) k *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentSpaceModelContinuousLinearEquiv (I := I) x w)) i *
           lieDeTurckChartSlope (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
             g_bg x k i s (extChartAt I x x) := by
       refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun k _ => ?_))
       rw [lieSlope_symm (I := I) g₀ g_bg T T'
         hδ_lt hδ hδ'_lt hδ' x i k hs]
     _ = ∑ i : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentSpaceModelContinuousLinearEquiv (I := I) x v)) k *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentSpaceModelContinuousLinearEquiv (I := I) x w)) i *
-          unitModel (I := I) (M := M) g₀ 2 W x
-            ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i] := by
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentSpaceModelContinuousLinearEquiv (I := I) x v)) k *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentSpaceModelContinuousLinearEquiv (I := I) x w)) i *
+          Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2 W x
+            ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i] := by
       refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun k _ => ?_))
       rw [lieSlope_eq_terms (I := I) g₀ g_bg T T'
         hδ_lt hδ hδ'_lt hδ' s x k i]
-    _ = _ := unitModel_basis_expand_two (I := I) (M := M) g₀ W x
+    _ = _ := Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.unitModel_basis_expand_two (I := I) (M := M) g₀ W x
       ![tangentSpaceModelContinuousLinearEquiv (I := I) x v,
         tangentSpaceModelContinuousLinearEquiv (I := I) x w]
 
 def ricciDeTurckRemainderZeroOrderCoefficient
     (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ}
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ}
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (s : ℝ) : SmoothCcTensor g₀ 2 2 :=
-  (-2 : ℝ) • linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s +
+  (-2 : ℝ) • Parabolic.RicciLinearization.ConnectionDifference.linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s +
     (deTurckLieCoeffField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg +
       lieCorrectionZeroField (I := I) (M := M) g₀
@@ -297,81 +335,108 @@ def ricciDeTurckRemainderZeroOrderCoefficient
 def ricciDeTurckRemainderFirstOrderCoefficient
     (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ}
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ}
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (s : ℝ) : SmoothCcTensor g₀ 3 2 :=
-  (-2 : ℝ) • linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s +
-    deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
+  (-2 : ℝ) • Parabolic.RicciLinearization.ConnectionDifference.linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s +
+    Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg
 
 omit [SigmaCompactSpace M] in
 theorem ricciDeTurckRemainderZeroOrderCoefficient_path_joint
     (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ}
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ}
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ') :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ') :
+    Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
       (fun s => ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s)
       (δ := δ) (δ' := δ') := by
-  have hR := linearizedRicciConnectionDifferenceOrder0Coeff_jointContMDiffOn_smallPerturbationSet
+  have hR := Parabolic.RicciLinearization.ConnectionDifference.Bounds.linearizedRicciConnectionDifferenceOrder0Coeff_jointContMDiffOn_smallPerturbationSet
     (I := I) g₀ T T' hδ hδ'
-  have hL := deTurckLieCoeffField_metricPerturbationPath_jointSmooth
+  have hL := Tensor.CovGrad.RicciDeTurck.deTurckLieCoeffField_metricPerturbationPath_jointSmooth
     (I := I) g₀ T T' hδ hδ' g_bg
   have hC := lieCorrectionZero_path_joint (I := I) g₀ T T' hδ hδ' g_bg
-  have hLC := hjoint_add (I := I) (M := M) g₀ 2 _ _ hL hC
+  have hLC := Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ 2 _ _ hL hC
   have hR' := hjoint_smul (I := I) (M := M) g₀ 2 _ (-2 : ℝ) hR
-  simpa only [ricciDeTurckRemainderZeroOrderCoefficient] using hjoint_add (I := I) (M := M) g₀ 2 _ _ hR' hLC
+  simpa only [ricciDeTurckRemainderZeroOrderCoefficient] using Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ 2 _ _ hR' hLC
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciDeTurckRemainderFirstOrderCoefficient_path_joint
     (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ}
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ}
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ') :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 3
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ') :
+    Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 3
       (fun s => ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s)
       (δ := δ) (δ' := δ') := by
-  have hR := linearizedRicciConnectionDifferenceOrder1Coeff_jointContMDiffOn_smallPerturbationSet
+  have hR := Parabolic.RicciLinearization.ConnectionDifference.Bounds.linearizedRicciConnectionDifferenceOrder1Coeff_jointContMDiffOn_smallPerturbationSet
     (I := I) g₀ T T' hδ hδ'
-  have hL := deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth
+  have hL := Tensor.CovGrad.RicciDeTurck.deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth
     (I := I) g₀ T T' hδ hδ' g_bg
   have hR' := hjoint_smul (I := I) (M := M) g₀ 3 _ (-2 : ℝ) hR
-  simpa only [ricciDeTurckRemainderFirstOrderCoefficient] using hjoint_add (I := I) (M := M) g₀ 3 _ _ hR' hL
+  simpa only [ricciDeTurckRemainderFirstOrderCoefficient] using Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ 3 _ _ hR' hL
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
+theorem ricciDeTurckRemainderFirstOrderCoefficient_sub_eq
+    (g : SmoothRiemannianMetric I M)
+    (T U : SmoothCcTensor g 0 2)
+    {δ : ℝ}
+    (hδT : gFibreOpBound (I := I) (M := M) g
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) δ)
+    (hδU : gFibreOpBound (I := I) (M := M) g
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g U) δ)
+    (hδZ : gFibreOpBound (I := I) (M := M) g
+      (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g
+        (0 : SmoothCcTensor g 0 2)) δ)
+    (s : ℝ) :
+    ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g g T 0 hδT hδZ s -
+        ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g g U 0 hδU hδZ s =
+      (-2 : ℝ) •
+          (Parabolic.RicciLinearization.ConnectionDifference.linearizedRicciConnectionDifferenceOrder1Coeff
+              (I := I) g T 0 hδT hδZ s -
+            Parabolic.RicciLinearization.ConnectionDifference.linearizedRicciConnectionDifferenceOrder1Coeff
+              (I := I) g U 0 hδU hδZ s) +
+        (Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderCoeff (I := I) (M := M) g
+            (metricPerturbationPath (I := I) g T 0 hδT hδZ s) g -
+          Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderCoeff (I := I) (M := M) g
+            (metricPerturbationPath (I := I) g U 0 hδU hδZ s) g) := by
+  simp only [ricciDeTurckRemainderFirstOrderCoefficient, smul_sub]
+  abel
 
 omit [SigmaCompactSpace M] in
 theorem ricciDeTurckRemainderLowOrder_eq_terms
     (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     (hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g₀ T x v w = smoothCcTensorBilinForm (I := I) g₀ T x w v)
+      MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T x v w = MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T x w v)
     (hT'symm : ∀ (x : M) (v w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g₀ T' x v w = smoothCcTensorBilinForm (I := I) g₀ T' x w v)
+      MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T' x v w = MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T' x w v)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (x : M) (v w : TangentSpace I x) {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) :
     rhsLowTerm (I := I) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ' x v w s =
-      unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 2 2
+      Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
             (ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s)
-            (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
-          operatorFieldApply (I := I) (M := M) g₀ 3 2
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
+          OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
             (ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s)
-            (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))) x
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))) x
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x v,
           tangentSpaceModelContinuousLinearEquiv (I := I) x w] := by
   classical
   have hsubsymm : ∀ (y : M) (u z : TangentSpace I y),
-      smoothCcTensorBilinForm (I := I) g₀ (T - T') y u z =
-        smoothCcTensorBilinForm (I := I) g₀ (T - T') y z u := by
+      MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ (T - T') y u z =
+        MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ (T - T') y z u := by
     intro y u z
-    rw [ccTensorBilin_sub, ccTensorBilin_sub, hTsymm y u z, hT'symm y u z]
+    rw [MetricRealization.Perturbation.ccTensorBilin_sub, MetricRealization.Perturbation.ccTensorBilin_sub, hTsymm y u z, hT'symm y u z]
   have hccTensor02Symm : ccTensor02Symm (I := I) (M := M) g₀ (T - T') = T - T' :=
-    ccTensor02Symm_eq_self (I := I) (M := M) g₀ (T - T') hsubsymm
+    DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm_eq_self (I := I) (M := M) g₀ (T - T') hsubsymm
   have hLie := lieSum_eq_terms (I := I) g₀ g_bg T T'
     hδ_lt hδ hδ'_lt hδ' x v w hs
   have hLieSplit := lieSum_eq_split (I := I) g₀ g_bg T T'
@@ -384,64 +449,64 @@ theorem ricciDeTurckRemainderLowOrder_eq_terms
       lieOneSum (I := I) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ' x v w s +
           lieZeroSum (I := I) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ' x v w s -
           lieTopTailSwap (I := I) g₀ T T' hδ hδ' x v w s =
-        unitModel (I := I) (M := M) g₀ 2
-          (operatorFieldApply (I := I) (M := M) g₀ 2 2
+        Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2
+          (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
               (deTurckLieCoeffField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg +
                 lieCorrectionZeroField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-              (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
-            operatorFieldApply (I := I) (M := M) g₀ 3 2
-              (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
+            OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
+              (Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-              (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))) x
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))) x
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x v,
             tangentSpaceModelContinuousLinearEquiv (I := I) x w] := by
-    simp only [unitModel_add_app] at hLie ⊢
+    simp only [Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.unitModel_add2_apply] at hLie ⊢
     linear_combination hLie - hLieSplit - hTop
   have hR0 :
-      linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s +
-          (linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s -
-            linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s) =
-        linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s := by
+      Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s +
+          (Parabolic.RicciLinearization.ConnectionDifference.linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s -
+            Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s) =
+        Parabolic.RicciLinearization.ConnectionDifference.linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s := by
     abel
   have hR1 :
-      linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s +
-          (linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s -
-            linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s) =
-        linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s := by
+      Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s +
+          (Parabolic.RicciLinearization.ConnectionDifference.linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s -
+            Parabolic.RicciLinearization.CovariantJetDecomposition.linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s) =
+        Parabolic.RicciLinearization.ConnectionDifference.linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s := by
     abel
   unfold rhsLowTerm ricciDeTurckRemainderZeroOrderCoefficient ricciDeTurckRemainderFirstOrderCoefficient
   rw [hR0, hR1]
-  simp only [operatorFieldApplication_add_left, unitModel_add_app] at hLower
-  simp only [operatorFieldApplication_add_left, operatorFieldApplication_smul_left, unitModel_add_app,
-    unitModel_smul_app, tangent_model_pair_eq]
+  simp only [OperatorField.Basic.Spectral.operatorFieldApplication_add_left, Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.unitModel_add2_apply] at hLower
+  simp only [OperatorField.Basic.Spectral.operatorFieldApplication_add_left, OperatorField.Basic.Spectral.operatorFieldApplication_smul_left, Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.unitModel_add2_apply,
+    unitModel_smul_apply, tangent_model_pair_eq]
   linear_combination hLower
 
 omit [SigmaCompactSpace M] in
 theorem ricciDeTurckRemainderSlope_eq_terms
     (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     (hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g₀ T x v w = smoothCcTensorBilinForm (I := I) g₀ T x w v)
+      MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T x v w = MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T x w v)
     (hT'symm : ∀ (x : M) (v w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g₀ T' x v w = smoothCcTensorBilinForm (I := I) g₀ T' x w v)
+      MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T' x v w = MetricRealization.Reconstruction.smoothCcTensorBilinForm (I := I) g₀ T' x w v)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (x : M) (v w : TangentSpace I x) {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) :
     rhsSumSlope (I := I) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ' x v w s =
-      unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 2 2
+      Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
             (ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s)
-            (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
-          operatorFieldApply (I := I) (M := M) g₀ 3 2
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 (T - T')) +
+          OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
             (ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s)
-            (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T')) +
-          operatorFieldApply (I := I) (M := M) g₀ 4 2
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (T - T')) +
+          OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
             (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
-            (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x v,
           tangentSpaceModelContinuousLinearEquiv (I := I) x w] := by
   rw [rhsSlope_eq_split (I := I) g₀ g_bg T T' hTsymm hT'symm
@@ -449,7 +514,7 @@ theorem ricciDeTurckRemainderSlope_eq_terms
   rw [ricciDeTurckRemainderLowOrder_eq_terms (I := I) g₀ g_bg T T' hTsymm hT'symm
     hδ_lt hδ hδ'_lt hδ' x v w hs]
   unfold rhsTopTerm
-  simp only [unitModel_add_app, tangent_model_pair_eq]
+  simp only [Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.unitModel_add2_apply, tangent_model_pair_eq]
   ring
 
-end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation

@@ -1,29 +1,29 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
+module
 
-open DifferentialGeometry.TensorMetric (gramMatrixAt tensorInnerPointwise
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (gramMatrixAt tensorInnerPointwise
   tensorInnerPointwise_add_left tensorInnerPointwise_add_right tensorInnerPointwise_smul_left
   tensorInnerPointwise_smul_right)
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -78,16 +78,17 @@ lemma scalarSmul_toFun_apply
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem tensorCovDerivAt_scalarSmul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w : SmoothCcTensor g r s) (x : M) (v : E) :
-    tensorCovDerivAt (I := I) (M := M) g r s
+    CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s
         (scalarSmul (I := I) (M := M) g r s ζ w) x v =
-      (ζ : M → ℝ) x • tensorCovDerivAt (I := I) (M := M) g r s w x v +
+      (ζ : M → ℝ) x • CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x v +
         (mvfderiv (I := I) (ζ : M → ℝ) x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)) •
           w.toSection x := by
-  unfold tensorCovDerivAt
+  unfold CovariantGradient.tensorCovDerivAt
   have hpt : (fun y : M => (scalarSmul (I := I) (M := M) g r s ζ w).toSection y) =
       (fun y : M => (ζ : M → ℝ) y) • (fun y : M => w.toSection y) := by
     funext y
@@ -100,13 +101,13 @@ theorem tensorCovDerivAt_scalarSmul
     (w.toSection.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt (x := x)
   have hcov_leibniz :=
     (tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).isCovariantDerivativeOn.leibniz
+        (leviCivitaConnection (I := I) g)).isCovariantDerivativeOn.leibniz
       (σ := fun y : M => w.toSection y)
       (g := fun y : M => (ζ : M → ℝ) y)
       (hσ := hw_mdiff)
       (hg := hζ_mdiff)
       (hx := (by trivial : x ∈ (Set.univ : Set M)))
-  change (tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)).toFun
+  change (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)).toFun
       ((fun y : M => (ζ : M → ℝ) y) • fun y : M => w.toSection y) x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v) = _
   rw [hcov_leibniz]
@@ -120,10 +121,10 @@ noncomputable def tensorCovDerivCrossLeft
     (gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
       (mvfderiv (I := I) (ζ : M → ℝ) x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) *
         tensorInnerPointwise (I := I) (M := M) g r s x
           (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s w x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))
+            (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))
           (S.toFun x))
 
 noncomputable def tensorCovDerivCrossRight
@@ -133,15 +134,16 @@ noncomputable def tensorCovDerivCrossRight
     (gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
       (mvfderiv (I := I) (ζ : M → ℝ) x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) *
         tensorInnerPointwise (I := I) (M := M) g r s x
           (w.toFun x)
           (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s S x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))))
+            (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))))
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma tensorCovDerivCrossLeft_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w S : SmoothCcTensor g r s) (x : M) :
@@ -150,16 +152,17 @@ lemma tensorCovDerivCrossLeft_def
         (gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
           (mvfderiv (I := I) (ζ : M → ℝ) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) *
             tensorInnerPointwise (I := I) (M := M) g r s x
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s w x
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))
+                (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))
               (S.toFun x)) := rfl
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma tensorCovDerivCrossRight_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w S : SmoothCcTensor g r s) (x : M) :
@@ -168,14 +171,15 @@ lemma tensorCovDerivCrossRight_def
         (gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
           (mvfderiv (I := I) (ζ : M → ℝ) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) *
             tensorInnerPointwise (I := I) (M := M) g r s x
               (w.toFun x)
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s S x
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)))) := rfl
+                (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)))) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma tensorCovDerivPointwiseInner_scalarSmul_left_summand
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w S : SmoothCcTensor g r s) (x : M)
@@ -183,31 +187,31 @@ private lemma tensorCovDerivPointwiseInner_scalarSmul_left_summand
     (gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
         tensorInnerPointwise (I := I) (M := M) g r s x
           (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s
-              (scalarSmul (I := I) (M := M) g r s ζ w) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))
+            (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s
+              (scalarSmul (I := I) (M := M) g r s ζ w) x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))
           (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s S x
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))) =
+            (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))) =
       (ζ : M → ℝ) x *
           ((gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
             tensorInnerPointwise (I := I) (M := M) g r s x
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s w x
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))
+                (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s S x
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)))) +
+                (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)))) +
         (gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
           (mvfderiv (I := I) (ζ : M → ℝ) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)) *
             tensorInnerPointwise (I := I) (M := M) g r s x
               (w.toFun x)
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s S x
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)))) := by
+                (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)))) := by
   rw [tensorCovDerivAt_scalarSmul (I := I) (M := M) g r s ζ w x
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)]
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)]
   simp only [TensorRSSpace.toModel_add, TensorRSSpace.toModel_smul]
   have hwx : TensorRSSpace.toModel (w.toSection x) = w.toFun x := rfl
   rw [hwx]
@@ -216,6 +220,7 @@ private lemma tensorCovDerivPointwiseInner_scalarSmul_left_summand
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma tensorCovDerivPointwiseInner_scalarSmul_right_summand
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w S : SmoothCcTensor g r s) (x : M)
@@ -223,31 +228,31 @@ private lemma tensorCovDerivPointwiseInner_scalarSmul_right_summand
     (gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
         tensorInnerPointwise (I := I) (M := M) g r s x
           (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s w x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))
+            (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))
           (TensorRSSpace.toModel
-            (tensorCovDerivAt (I := I) (M := M) g r s
+            (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s
               (scalarSmul (I := I) (M := M) g r s ζ S) x
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))) =
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))) =
       (ζ : M → ℝ) x *
           ((gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
             tensorInnerPointwise (I := I) (M := M) g r s x
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s w x
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))
+                (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s S x
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)))) +
+                (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)))) +
         (gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
           (mvfderiv (I := I) (ζ : M → ℝ) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) *
             tensorInnerPointwise (I := I) (M := M) g r s x
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s w x
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))
+                (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))
               (S.toFun x)) := by
   rw [tensorCovDerivAt_scalarSmul (I := I) (M := M) g r s ζ S x
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)]
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)]
   simp only [TensorRSSpace.toModel_add, TensorRSSpace.toModel_smul]
   have hSx : TensorRSSpace.toModel (S.toSection x) = S.toFun x := rfl
   rw [hSx]
@@ -257,6 +262,7 @@ private lemma tensorCovDerivPointwiseInner_scalarSmul_right_summand
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma smul_const_tensorCovDerivPointwiseInner
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w S : SmoothCcTensor g r s) (x : M) :
@@ -265,44 +271,45 @@ private lemma smul_const_tensorCovDerivPointwiseInner
           ((gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
             tensorInnerPointwise (I := I) (M := M) g r s x
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s w x
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))
+                (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s S x
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)))) =
+                (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)))) =
       (ζ : M → ℝ) x *
-        tensorCovDerivPointwiseInner (I := I) (M := M) g r s w S x := by
-  rw [tensorCovDerivPointwiseInner_def, Finset.mul_sum]
+        Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s w S x := by
+  rw [Variational.tensorCovDerivPointwiseInner_def, Finset.mul_sum]
   refine Finset.sum_congr rfl ?_
   intro i _
   rw [Finset.mul_sum]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem tensorCovDerivPointwiseInner_scalarSmul_left
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w S : SmoothCcTensor g r s) (x : M) :
-    tensorCovDerivPointwiseInner (I := I) (M := M) g r s
+    Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s
         (scalarSmul (I := I) (M := M) g r s ζ w) S x =
-      tensorCovDerivPointwiseInner (I := I) (M := M) g r s w
+      Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s w
           (scalarSmul (I := I) (M := M) g r s ζ S) x -
         tensorCovDerivCrossLeft (I := I) (M := M) g r s ζ w S x +
         tensorCovDerivCrossRight (I := I) (M := M) g r s ζ w S x := by
   classical
   have hLHS :
-      tensorCovDerivPointwiseInner (I := I) (M := M) g r s
+      Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s
           (scalarSmul (I := I) (M := M) g r s ζ w) S x =
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
             (ζ : M → ℝ) x *
               ((gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
                 tensorInnerPointwise (I := I) (M := M) g r s x
                   (TensorRSSpace.toModel
-                    (tensorCovDerivAt (I := I) (M := M) g r s w x
-                      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))
+                    (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x
+                      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))
                   (TensorRSSpace.toModel
-                    (tensorCovDerivAt (I := I) (M := M) g r s S x
-                      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))))) +
+                    (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x
+                      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))))) +
           tensorCovDerivCrossRight (I := I) (M := M) g r s ζ w S x := by
-    rw [tensorCovDerivPointwiseInner_def, tensorCovDerivCrossRight_def,
+    rw [Variational.tensorCovDerivPointwiseInner_def, tensorCovDerivCrossRight_def,
       ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl ?_
     intro i _
@@ -312,20 +319,20 @@ theorem tensorCovDerivPointwiseInner_scalarSmul_left
     exact tensorCovDerivPointwiseInner_scalarSmul_left_summand
       (I := I) (M := M) g r s ζ w S x i j
   have hRHS :
-      tensorCovDerivPointwiseInner (I := I) (M := M) g r s w
+      Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s w
           (scalarSmul (I := I) (M := M) g r s ζ S) x =
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
             (ζ : M → ℝ) x *
               ((gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
                 tensorInnerPointwise (I := I) (M := M) g r s x
                   (TensorRSSpace.toModel
-                    (tensorCovDerivAt (I := I) (M := M) g r s w x
-                      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)))
+                    (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x
+                      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)))
                   (TensorRSSpace.toModel
-                    (tensorCovDerivAt (I := I) (M := M) g r s S x
-                      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))))) +
+                    (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x
+                      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))))) +
           tensorCovDerivCrossLeft (I := I) (M := M) g r s ζ w S x := by
-    rw [tensorCovDerivPointwiseInner_def, tensorCovDerivCrossLeft_def,
+    rw [Variational.tensorCovDerivPointwiseInner_def, tensorCovDerivCrossLeft_def,
       ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl ?_
     intro i _
@@ -337,9 +344,9 @@ theorem tensorCovDerivPointwiseInner_scalarSmul_left
   rw [hLHS, hRHS]
   ring
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product
 
 end

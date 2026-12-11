@@ -1,7 +1,11 @@
-import Mathlib.Topology.Algebra.Group.Defs
-import Mathlib.Topology.Algebra.MulAction
-import Mathlib.Topology.CompactOpen
-import Mathlib.Topology.MetricSpace.IsometricSMul
+module
+
+public import Mathlib.Topology.Algebra.Group.Defs
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.Topology.CompactOpen
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+
+@[expose] public section
 
 namespace IsometryEquiv
 

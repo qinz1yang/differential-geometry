@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Double.SideHomotopy
-import DifferentialGeometry.Topology.Double.Reflection
-import DifferentialGeometry.Topology.Homeomorph.HeightBand
-import DifferentialGeometry.Topology.Homology.OpenCover
-import Mathlib.Analysis.Convex.Contractible
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.Double.Reflection
+public import DifferentialGeometry.Topology.Double.SideHomotopy
+public import DifferentialGeometry.Topology.Homeomorph.HeightBand
+public import DifferentialGeometry.Topology.Homology.OpenCover
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -39,7 +43,7 @@ theorem finiteHomologyType_and_eulerChar_double_of_collar
     by_cases hz' : -a < h z
     · exact Or.inl hz'
     · exact Or.inr (by linarith)
-  obtain ⟨eU⟩ := exists_doublePositive_neighborhood_homotopyEquiv B r hr hn hz ha haε s hs
+  obtain ⟨eU⟩ := exists_homotopyEquiv_doublePositive_neighborhood B r hr hn hz ha haε s hs
   let eUV : U ≃ₜ V := (doubleReflection B).subtype (fun z => by
     change -a < h z ↔ h (doubleReflection B z) < a
     change -a < doubleHeight B r hr z ↔ doubleHeight B r hr (doubleReflection B z) < a

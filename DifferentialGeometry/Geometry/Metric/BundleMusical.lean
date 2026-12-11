@@ -1,4 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+
+public section
 
 open Bundle
 open scoped Manifold ContDiff
@@ -28,7 +33,7 @@ theorem ContMDiffWithinAt.innerSL_bundle
         (fun x => V x →L[ℝ] ℝ))) s p₀ := by
   obtain ⟨g, hg, heq⟩ :=
     (inferInstance : IsContMDiffRiemannianBundle I n F V).exists_contMDiff
-  have hb := ((contMDiffWithinAt_totalSpace (F := F)).mp hσ).1
+  have hb := ((contMDiffWithinAt_totalSpace_iff (F := F)).mp hσ).1
   have hgc : ContMDiffWithinAt J (I.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun p => (⟨b p, g (b p)⟩ : TotalSpace (F →L[ℝ] F →L[ℝ] ℝ)
         (fun x => V x →L[ℝ] V x →L[ℝ] ℝ))) s p₀ :=

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Matrix.PositiveRankOne
+module
 
+public import DifferentialGeometry.Analysis.Matrix.PositiveRankOne
+
+public section
 
 noncomputable section
 

@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Family.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+
+public section
 
 noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -14,18 +18,18 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem exists_tensor_quadratic_bound_on_compact
     [T2Space M]
     (g : ℝ → SmoothRiemannianMetric I M)
-    (A : (t : ℝ) → (x : M) → Tensor0SBundle.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x)
+    (A : (t : ℝ) → (x : M) → TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x)
     {J : Set ℝ} (hJ : IsCompact J) {K : Set M} (hK : IsCompact K)
     (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J A) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ J, ∀ x ∈ K, ∀ v : TangentSpace I x,
-      |quad02 (I := I) (M := M) (A t x) v| ≤ C * (g t).inner x v v := by
+      |tensorQuadraticForm (I := I) (M := M) (A t x) v| ≤ C * (g t).inner x v v := by
   let U := MetricUnitTangent (I := I) (M := M) (g 0)
   let S : Set U := {p | MetricUnitTangent.base (I := I) (M := M) p ∈ K}
   have hS : IsCompact S := metricUnitOn_compact (I := I) (g 0) hK
   let : CompactSpace J := isCompact_iff_compactSpace.mp hJ
-  let f : J × U → ℝ := fun p => |quad02 (I := I) (M := M) (A p.1.1 p.2.1.proj) p.2.1.2|
+  let f : J × U → ℝ := fun p => |tensorQuadraticForm (I := I) (M := M) (A p.1.1 p.2.1.proj) p.2.1.2|
   let q : J × U → ℝ := fun p => (g p.1.1).inner p.2.1.proj p.2.1.2 p.2.1.2
   have hpull : Continuous (fun p : J × U => (p.1, p.2.1)) :=
     continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
@@ -33,7 +37,7 @@ theorem exists_tensor_quadratic_bound_on_compact
     exact ((tensor0SFamily_quadCont (I := I) (M := M) hA).comp hpull).abs
   have hq : Continuous q := by
     have hcont := (tensor0SFamily_quadCont (I := I) (M := M) hg).comp hpull
-    simpa only [q, quad02, Tensor0SBundle.metricTensorField_apply, Function.comp_def] using hcont
+    simpa only [q, tensorQuadraticForm, Connection.MetricCompatibility.Tensor.metricTensorField_apply, Function.comp_def] using hcont
   have hqpos (p : J × U) : 0 < q p := by
     apply (g p.1.1).pos
     intro hv
@@ -49,7 +53,7 @@ theorem exists_tensor_quadratic_bound_on_compact
   intro t ht x hx v
   by_cases hv : v = 0
   · subst v
-    have hzero : quad02 (I := I) (M := M) (A t x) (0 : TangentSpace I x) = 0 := by
+    have hzero : tensorQuadraticForm (I := I) (M := M) (A t x) (0 : TangentSpace I x) = 0 := by
       with_unfolding_all exact (A t x).map_coord_zero (0 : Fin 2) rfl
     simp only [hzero, abs_zero, map_zero, mul_zero, le_refl]
   have hvpos : 0 < (g 0).inner x v v := (g 0).pos x v hv
@@ -68,19 +72,19 @@ theorem exists_tensor_quadratic_bound_on_compact
   have hratioBound : f z / q z ≤ C :=
     (hB (mem_image_of_mem (fun z => f z / q z) hz)).trans (le_max_left _ _)
   have hbound := (div_le_iff₀ (hqpos z)).1 hratioBound
-  have hfz : f z = (s⁻¹ * s⁻¹) * |quad02 (I := I) (M := M) (A t x) v| := by
+  have hfz : f z = (s⁻¹ * s⁻¹) * |tensorQuadraticForm (I := I) (M := M) (A t x) v| := by
     dsimp [f, z, p]
     rw [tensor02_smul2, abs_mul, abs_of_nonneg (mul_self_nonneg _)]
   have hqz : q z = s⁻¹ * s⁻¹ * (g t).inner x v v := metric_smul2 (g t) s⁻¹ v
   rw [hfz, hqz] at hbound
   have hm := mul_le_mul_of_nonneg_right hbound (mul_self_nonneg s)
-  have hleft : (s⁻¹ * s⁻¹ * |quad02 (I := I) (M := M) (A t x) v|) * (s * s) =
-      |quad02 (I := I) (M := M) (A t x) v| := by field_simp
+  have hleft : (s⁻¹ * s⁻¹ * |tensorQuadraticForm (I := I) (M := M) (A t x) v|) * (s * s) =
+      |tensorQuadraticForm (I := I) (M := M) (A t x) v| := by field_simp
   have hright : (C * (s⁻¹ * s⁻¹ * (g t).inner x v v)) * (s * s) =
       C * (g t).inner x v v := by field_simp
   rwa [hleft, hright] at hm
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family
 
 end
 
@@ -149,14 +153,14 @@ theorem metric_lower_on_compact_time
       rw [hqx]
       exact hx⟩)
 
-theorem Geometry.Curvature.MetricFamilySmoothOn.metric_lower_on_compact_time
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric I M}
-    (hG : Geometry.Curvature.MetricFamilySmoothOn (I := I) (M := M) D G)
+theorem Geometry.Metric.Family.MetricFamilySmoothOn.metric_lower_on_compact_time
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G)
     {J : Set ℝ} (hJ : IsCompact J) (hJD : J ⊆ D.carrier)
     {K : Set M} (hK : IsCompact K) (gRef : SmoothRiemannianMetric I M) :
     ∃ c : ℝ, 0 < c ∧ ∀ t ∈ J, ∀ x ∈ K, ∀ v : TangentSpace I x,
       c * gRef.inner x v v ≤ (G t).inner x v v :=
   DifferentialGeometry.metric_lower_on_compact_time G hJ hK gRef
-    (Geometry.Curvature.metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG hJD)
+    (DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG hJD)
 
 end DifferentialGeometry

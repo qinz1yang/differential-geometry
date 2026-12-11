@@ -2,20 +2,24 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ElementaryEnds
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPoints
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FiniteLocusCompactness
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ElementaryEnds
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPoints
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FiniteLocusCompactness
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.OrbifoldThinRegions
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary HyperbolicFaithful
-open BoundaryStabilizer OrbifoldStrata ElementaryEnds
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary ElementaryEnds
 
 variable {n : ℕ}
 
@@ -150,7 +154,7 @@ theorem thinRegion_ne_univ (hn : 1 ≤ n) (hdim : 2 ≤ n)
   have hx : basepointH ∈ thinRegion hn Γ r S := he.symm ▸ mem_univ _
   let E := Γ ⊓ setStabilizer hn S
   have hE : IsDiscrete (SetLike.coe E) := hΓ.mono inf_le_left
-  obtain ⟨p, hp⟩ := ElementaryThickPoint.finiteLocus_nonempty_of_geometry hn hdim E hE hr
+  obtain ⟨p, hp⟩ := Lattices.finiteLocus_nonempty_of_geometry hn hdim E hE hr
     (geometry_setStabilizer hn Γ hΓ hx.2)
   have hpS : p ∈ thinRegion hn Γ r S := he.symm ▸ mem_univ p
   have hle : closedSmallSubgroup hn Γ r p ≤ E :=
@@ -188,7 +192,7 @@ theorem frontier_nonempty (hn : 1 ≤ n) (hdim : 2 ≤ n)
     {r : ℝ} (hr : 0 ≤ r) {S : Set (BoundaryH n)}
     (hS : (thinRegion hn Γ r S).Nonempty) :
     (frontier (thinRegion hn Γ r S)).Nonempty := by
-  let := HyperbolicGeodesic.pathConnectedSpace hn
+  let := Geodesic.pathConnectedSpace hn
   exact nonempty_frontier_iff.mpr ⟨hS, thinRegion_ne_univ hn hdim Γ hΓ hr S⟩
 
 theorem finiteLocus_nonempty (hn : 1 ≤ n) (hdim : 2 ≤ n)
@@ -288,4 +292,4 @@ theorem exists_finite_parabolic_representatives (hn : 1 ≤ n) (hdim : 2 ≤ n)
   obtain ⟨γ, hγ⟩ := hcover {ξ} ⟨x, hx⟩
   exact ⟨γ, by simpa only [mem_preimage, image_singleton] using hγ⟩
 
-end DifferentialGeometry.OrbifoldThinRegions
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

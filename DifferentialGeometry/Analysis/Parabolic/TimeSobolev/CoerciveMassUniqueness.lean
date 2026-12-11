@@ -1,4 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
+public import DifferentialGeometry.Analysis.Integration.Lp.PointwiseLowerBound
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,13 +19,8 @@ variable {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace
 
 omit [CompleteSpace H] in
 private theorem norm_toFunL2_le_of_initial_zero (hT : 0 ≤ T)
-    (u : timeH1 H T) (hu : u.initial = 0) : ‖u.toFunL2‖ ≤ T * ‖u.deriv‖ := by
-  have hb : ∀ t ∈ Icc (0 : ℝ) T, ‖u.toFun t‖ ≤ Real.sqrt T * ‖u.deriv‖ := by
-    intro t ht
-    simpa only [timeH1.trace0_apply, timeH1.timeDeriv_apply, hu, norm_zero, zero_add] using
-      u.norm_toFun_le ht
-  have h := norm_ofContinuousOn_le_of_bound u.continuousOn_toFun hb
-  simpa only [timeH1.toFunL2, ← mul_assoc, Real.mul_self_sqrt hT] using h
+    (u : timeH1 H T) (hu : u.initial = 0) : ‖u.toFunL2‖ ≤ T * ‖u.deriv‖ :=
+  timeH1.norm_toFunL2_le_of_initial_eq_zero hT u hu
 
 theorem timeL2.eq_zero_of_coercive_mass_dual
     (hT : 0 ≤ T) (J : V →L[ℝ] H) (hJ : Function.Injective J)
@@ -74,10 +76,8 @@ theorem timeL2.eq_zero_of_coercive_mass_dual
     rw [← integral_const_mul]
     apply integral_congr_ae
     filter_upwards [hQd] with t ht
-    change Q.deriv t = 2 * A (U.toFun t) (u t)
-    rw [ht]
-    change A (u t) (U.toFun t) + A (U.toFun t) (u t) = _
-    rw [hAsym]
+    rw [ht, hAsym]
+    change A (U.toFun t) (u t) + A (U.toFun t) (u t) = 2 * A (U.toFun t) (u t)
     ring
   have hAenergy : 2 * (∫ t, A (U.toFun t) (u t) ∂timeMeasure T) =
       A (U.toFun T) (U.toFun T) := by
@@ -105,8 +105,6 @@ theorem timeL2.eq_zero_of_coercive_mass_dual
     apply Lp.norm_le_mul_norm_of_ae_le_mul
     filter_upwards [hr, hJu] with t ht hJt
     simpa only [hJt] using ht
-  have hpnorm : ‖P.toFunL2‖ ≤ T * ‖r‖ :=
-    norm_toFunL2_le_of_initial_zero hT P rfl
   have hcross : (∫ t, inner ℝ (P.toFun t) (J (u t)) ∂timeMeasure T) ≤
       L * T * ‖Ju‖ ^ 2 := by
     have heq : (∫ t, inner ℝ (P.toFun t) (J (u t)) ∂timeMeasure T) =
@@ -122,7 +120,8 @@ theorem timeL2.eq_zero_of_coercive_mass_dual
       inner ℝ P.toFunL2 Ju ≤ ‖P.toFunL2‖ * ‖Ju‖ := real_inner_le_norm _ _
       _ ≤ (T * (L * ‖Ju‖)) * ‖Ju‖ :=
         mul_le_mul_of_nonneg_right
-          (hpnorm.trans (mul_le_mul_of_nonneg_left hrnorm hT)) (norm_nonneg _)
+          ((norm_toFunL2_le_of_initial_zero hT P rfl).trans
+            (mul_le_mul_of_nonneg_left hrnorm hT)) (norm_nonneg _)
       _ = L * T * ‖Ju‖ ^ 2 := by ring
   have hmassint : c * ‖Ju‖ ^ 2 ≤ ∫ t, D.toFun t (u t) ∂timeMeasure T := by
     have hi := integral_mono_ae ((J.comp_memLp' (Lp.memLp u)).norm.integrable_sq.const_mul c)
@@ -134,10 +133,9 @@ theorem timeL2.eq_zero_of_coercive_mass_dual
     simp only [Function.comp_apply] at hi
     rwa [hn] at hi
   have hJunorm : ‖Ju‖ = 0 := by
-    have hb := hmassint.trans (henergy.trans hcross)
     by_contra hn
-    have hp : 0 < ‖Ju‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hn)
-    exact (not_le.mpr hsmall) (le_of_mul_le_mul_right hb (sq_pos_of_pos hp))
+    exact (not_le.mpr hsmall) (le_of_mul_le_mul_right (hmassint.trans (henergy.trans hcross))
+      (sq_pos_of_pos (lt_of_le_of_ne (norm_nonneg _) (Ne.symm hn))))
   have hJuzero : Ju = 0 := norm_eq_zero.mp hJunorm
   apply Lp.ext
   filter_upwards [hJu, Lp.coeFn_zero (E := H) (p := 2) (μ := timeMeasure T),
@@ -148,3 +146,74 @@ theorem timeL2.eq_zero_of_coercive_mass_dual
   rw [map_zero, ← hjt, hJuzero, hht]
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+end
+
+section
+
+noncomputable section
+
+open Filter Manifold MeasureTheory Set
+open scoped ContDiff ENNReal NNReal Topology
+
+namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+
+variable {n : ℕ} [NeZero n]
+variable {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanHalfSpace n) M]
+  [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
+  [T2Space M] [CompactSpace M]
+
+local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
+
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+theorem eq_zero_of_variable_mass_dirichlet_equation
+    (g : SmoothRiemannianMetric I_hs M) {T : ℝ} (hT : 0 ≤ T)
+    (v : ℝ → M → ℝ) {c L : ℝ} (hsmall : L * T < c)
+    (hv : ∀ᵐ t ∂timeMeasure T,
+      ∀ᵐ x ∂riemannianVolumeMeasure (I := I_hs) (M := M) g, c ≤ v t x)
+    (Z : timeL2 (Elliptic.WithBoundary.H1ComplDirichlet g) T)
+    (d r : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) g)) T)
+    (D : timeH1 (Elliptic.WithBoundary.H1ComplDirichlet g →L[ℝ] ℝ) T) (hD0 : D.initial = 0)
+    (hD : ∀ᵐ t ∂timeMeasure T, ∀ z,
+      D.toFun t z = inner ℝ (Elliptic.WithBoundary.H1ComplDirichletToLp g z) (d t))
+    (hDd : ∀ᵐ t ∂timeMeasure T, ∀ z,
+      D.deriv t z = inner ℝ (Elliptic.WithBoundary.H1ComplDirichletToLp g (Z t)) (Elliptic.WithBoundary.H1ComplDirichletToLp g z) -
+        inner ℝ (Z t) z + inner ℝ (r t) (Elliptic.WithBoundary.H1ComplDirichletToLp g z))
+    (hp : ∀ᵐ t ∂timeMeasure T, d t =ᵐ[riemannianVolumeMeasure (I := I_hs) (M := M) g]
+      fun x => v t x * Elliptic.WithBoundary.H1ComplDirichletToLp g (Z t) x)
+    (hr : ∀ᵐ t ∂timeMeasure T, ∀ᵐ x ∂riemannianVolumeMeasure (I := I_hs) (M := M) g,
+      |r t x| ≤ L * |Elliptic.WithBoundary.H1ComplDirichletToLp g (Z t) x|) : Z = 0 := by
+  let μ : Measure M := riemannianVolumeMeasure (I := I_hs) (M := M) g
+  let J : Elliptic.WithBoundary.H1ComplDirichlet g →L[ℝ]
+      Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) g) := Elliptic.WithBoundary.H1ComplDirichletToLp g
+  let A : Elliptic.WithBoundary.H1ComplDirichlet g →L[ℝ] Elliptic.WithBoundary.H1ComplDirichlet g →L[ℝ] ℝ :=
+    innerSL ℝ - (innerSL ℝ).bilinearComp J J
+  have hA (u z : Elliptic.WithBoundary.H1ComplDirichlet g) : A u z = inner ℝ u z - inner ℝ (J u) (J z) := rfl
+  have hApos (u : Elliptic.WithBoundary.H1ComplDirichlet g) : 0 ≤ A u u := by
+    rw [hA, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
+    have hn : ‖J u‖ ≤ ‖u‖ := Elliptic.WithBoundary.norm_H1ComplDirichletToLp_apply_le g u
+    exact sub_nonneg.mpr (pow_le_pow_left₀ (norm_nonneg (J u)) hn 2)
+  apply Z.eq_zero_of_coercive_mass_dual hT J (Elliptic.WithBoundary.H1ComplDirichletToLp_injective g) A
+      (fun u z : Elliptic.WithBoundary.H1ComplDirichlet g => congrArg₂ (fun a b : ℝ => a - b)
+        (real_inner_comm z u) (real_inner_comm (J z) (J u)))
+      hApos r D hD0 ?_ hsmall ?_ ?_
+  · filter_upwards [hDd] with t ht
+    intro z
+    rw [ht z, hA, neg_sub]
+  · filter_upwards [hD, hp, hv] with t ht hpt hvt
+    rw [ht (Z t)]
+    exact DifferentialGeometry.Analysis.mul_norm_sq_le_inner_of_ae_mul (μ := μ) (J (Z t)) (d t) (v t) c hpt hvt
+  · filter_upwards [hr] with t ht
+    exact Lp.norm_le_mul_norm_of_ae_le_mul
+      (show ∀ᵐ x ∂μ, ‖r t x‖ ≤ L * ‖J (Z t) x‖ from by
+        simpa only [Real.norm_eq_abs] using ht)
+
+end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+
+end
+end

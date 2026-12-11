@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+public section
 
 noncomputable section
 
 open Filter MeasureTheory Set
 open scoped Topology
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 theorem integral_contOn_compact
     {P X W : Type*} [TopologicalSpace P] [FirstCountableTopology P]
@@ -76,6 +80,6 @@ theorem continuousOn_intervalIntegral_of_continuousOn_compact
   rw [integral_subtype measurableSet_Icc, integral_Icc_eq_integral_Ioc]
   exact intervalIntegral.integral_of_le hab
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 end

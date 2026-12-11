@@ -1,0 +1,96 @@
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallDefining
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallOrbit
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
+
+public section
+
+set_option autoImplicit false
+noncomputable section
+open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
+open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+private theorem capGhost_target {q : ModelSpace} (hs : ‖q.1‖ ≤ 1)
+    (ht : -3 / 16 < q.2 ∧ q.2 < 0) : q ∈ capTarget := by
+  exact ⟨by linarith only [ht.1], by linarith only [hs]⟩
+
+private theorem capGhost_source (b : Bool) {q : ModelSpace}
+    (ht : -3 / 16 < q.2 ∧ q.2 < 0) : capInv b q ∈ loopBallChart.source := by
+  rw [loopBallChart_source, mem_ball_zero_iff, capInv_norm b q (by linarith only [ht.1])]
+  linarith only [ht.2]
+
+private theorem capGhost_model (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ ≤ 1)
+    (ht : -3 / 16 < q.2 ∧ q.2 < 0) :
+    loopBallChart (capInv b q) = loopHandleChart (neckFlip b q) := by
+  let x := capInv b q
+  have hq := capGhost_target hs ht
+  have hn : ‖x‖ = 1 + q.2 := capInv_norm b q hq.1
+  have hl : 3 / 4 < ‖x‖ := by rw [hn]; linarith only [ht.1]
+  have hu : ‖x‖ ≤ 4 / 3 := by rw [hn]; linarith only [ht.2]
+  have hz : ‖(capMap b x).1‖ < 13 / 10 := by rw [capMap_capInv hq]; linarith only [hs]
+  have hcos : 3 / 5 ≤ capCos ‖q.1‖ := by
+    have hh := capCos_le_capCos (norm_nonneg q.1) hs
+    rw [capCos_one] at hh
+    exact hh
+  have hp := mul_le_mul_of_nonneg_left hcos (show 0 ≤ 1 + q.2 by linarith only [ht.1])
+  have hh : if b then 1 / 4 ≤ (ballCoord x).2 else (ballCoord x).2 ≤ -1 / 4 := by
+    rw [capInv_height]
+    cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> linarith only [ht.1, hp]
+  rw [loopBallChart, modelBallChart_apply, loopHandleChart, modelHandleChart_apply]
+  have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
+  rw [hb, ballSphere, zoneSphere]
+  change cliffordParametrization.{0} 1 (ballMap (1 / 16) 0 x) =
+    cliffordParametrization.{0} 1 (zoneChartMap (1 / 16) 0 (neckFlip b q))
+  have hε : (0 : ℝ) < 1 / 16 := by norm_num
+  have hε' : (1 / 16 : ℝ) ≤ 1 / 8 := by norm_num
+  cases b
+  · change (ballCoord x).2 ≤ -1 / 4 at hh
+    have he := ballMap_eq_zoneChartMap_south hε hε' 0 hl hu hh hz
+    rw [capMap_capInv hq] at he
+    exact congrArg (cliffordParametrization.{0} 1) he
+  · change 1 / 4 ≤ (ballCoord x).2 at hh
+    have he := ballMap_eq_zoneChartMap_north hε hε' 0 hl hu hh hz
+    rw [capMap_capInv hq] at he
+    have hp : cliffordParametrization.{0} 1 (ballMap (1 / 16) (0 + 4) x) =
+        cliffordParametrization.{0} 1 (ballMap (1 / 16) 0 x) := by
+      rw [ballMap_add]
+      simpa only [Nat.cast_one, Int.cast_one, mul_one] using
+        modelSphere_add_period.{0} (by norm_num : 0 < 1) (ballMap (1 / 16) 0 x) (1 : ℤ)
+    exact hp.symm.trans (congrArg (cliffordParametrization.{0} 1) he)
+
+theorem loopCapGhost_ballRange (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ ≤ 1)
+    (ht : -3 / 16 < q.2 ∧ q.2 < 0) : loopHandleChart (neckFlip b q) ∈
+    Set.range (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).map := by
+  let x : ClosedCell 3 := ⟨capInv b q, by
+    rw [capInv_norm b q (by linarith only [ht.1])]
+    linarith only [ht.2]⟩
+  refine ⟨x, ?_⟩
+  rw [← loopBallChart_ball x]
+  exact capGhost_model b hs ht
+
+theorem loopCapGhost_ballDefining (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ ≤ 1)
+    (ht : -3 / 16 < q.2 ∧ q.2 < 0)
+    (hd : loopHandleChart (neckFlip b q) ∈ loopCircleDomain) :
+    0 < loopBallDefining (loopCircleProjection ⟨loopHandleChart (neckFlip b q) , hd⟩) := by
+  let x := capInv b q
+  have hxs := capGhost_source b ht
+  have hp : loopBallChart x = loopHandleChart (neckFlip b q) := capGhost_model b hs ht
+  have hdx : loopBallChart x ∈ loopCircleDomain := by rw [hp]; exact hd
+  let z := loopCircleProjection ⟨loopBallChart x , hdx⟩
+  have hz : loopCircleProjection ⟨loopHandleChart (neckFlip b q) , hd⟩ = z := by
+    apply congrArg loopCircleProjection
+    exact Subtype.ext hp.symm
+  rw [hz]
+  have hct : loopCircleSection z ∈ loopBallChart.target := by
+    rw [loopBallRotation_section hxs hdx]
+    exact loopBallChart.map_source (loopBallRotation_source hxs 1)
+  rw [loopBallDefining_target hct, loopBallRotation_inverse_norm hxs hdx]
+  apply loopBallProfile_pos.mpr
+  rw [capInv_norm b q (by linarith only [ht.1])]
+  linarith only [ht.2]
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

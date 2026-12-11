@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -17,9 +21,9 @@ theorem curvStep_eq_covStep
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 4)) :
     curvCovDerivStep (I := I) g a A =
-      covStep (I := I) g (a + 4) A := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep (I := I) g (a + 4) A := by
   refine DFunLike.ext _ _ (fun x => ?_)
-  rw [covStep_apply]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep_apply]
   rfl
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives

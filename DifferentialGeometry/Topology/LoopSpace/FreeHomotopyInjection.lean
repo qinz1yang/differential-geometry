@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.Homotopy.SquareBoundary
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+module
 
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
+public import DifferentialGeometry.Topology.Homotopy.SquareBoundary
 
+@[expose] public section
 
 noncomputable section
 
@@ -13,14 +15,11 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] {x : X}
 
-
 def basedCircleHomotopyTrack (γ δ : basedCircleLoop x) (H : γ.val.Homotopy δ.val) : Path x x where
   toFun t := H (t, 0)
   continuous_toFun := H.continuous.comp (continuous_id.prodMk continuous_const)
   source' := (H.apply_zero 0).trans γ.property
   target' := (H.apply_one 0).trans δ.property
-
-
 
 theorem basedCircleHomotopyTrack_commutes (γ δ : basedCircleLoop x)
     (H : γ.val.Homotopy δ.val) :
@@ -42,23 +41,20 @@ theorem basedCircleHomotopyTrack_commutes (γ δ : basedCircleLoop x)
     change H (t, ((1 : ℝ) : loopCircle)) = H (t, 0)
     rw [AddCircle.coe_period]
 
-
-
 theorem circleToPath_homotopic_of_free
     (hcomm : ∀ a b : FundamentalGroup X x, a * b = b * a)
     (γ δ : basedCircleLoop x) (h : γ.val.Homotopic δ.val) :
     (circleToPath γ).Homotopic (circleToPath δ) := by
   obtain ⟨H⟩ := h
-  let r : FundamentalGroup X x := Path.Homotopic.Quotient.mk (basedCircleHomotopyTrack γ δ H)
-  let a : FundamentalGroup X x := Path.Homotopic.Quotient.mk (circleToPath γ)
-  let b : FundamentalGroup X x := Path.Homotopic.Quotient.mk (circleToPath δ)
-  have heq := Path.Homotopic.Quotient.eq.mpr (basedCircleHomotopyTrack_commutes γ δ H)
-  change r * a = b * r at heq
+  let r : FundamentalGroup X x :=
+    .fromPath (Path.Homotopic.Quotient.mk (basedCircleHomotopyTrack γ δ H))
+  let a : FundamentalGroup X x := .fromPath (Path.Homotopic.Quotient.mk (circleToPath γ))
+  let b : FundamentalGroup X x := .fromPath (Path.Homotopic.Quotient.mk (circleToPath δ))
+  have heq : r * a = b * r := CategoryTheory.End.ext
+    (Path.Homotopic.Quotient.eq.mpr (basedCircleHomotopyTrack_commutes γ δ H))
   rw [hcomm b r] at heq
   have hab : a = b := mul_left_cancel heq
-  exact Path.Homotopic.Quotient.eq.mp hab
-
-
+  exact Path.Homotopic.Quotient.eq.mp (congrArg CategoryTheory.End.asHom hab)
 
 theorem basedCircle_joined_of_free
     (hcomm : ∀ a b : FundamentalGroup X x, a * b = b * a)

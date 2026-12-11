@@ -1,24 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampEndpoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Continuation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampClosedInterval
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.RampPersistence
+
+public section
 
 noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M] [I.Boundaryless]
-  {D : RealTimeInterval} {a b : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 private theorem extend_solution_Icc
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     {T : ℝ} (haT : a < T) (hTb : T < b)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc a T)) :
@@ -28,7 +30,7 @@ private theorem extend_solution_Icc
   let A : QuotientProductAtlas I M := quotientProductAtlas
   let _ := A.charts
   let _ := A.smoothManifold
-  obtain ⟨D', _, _, hB⟩ := exists_quotientProduct_ricciBackground_on_regular A B
+  obtain ⟨D', _, _, hB⟩ := RicciFlow.Extinction.CurveShortening.exists_quotientProduct_ricciBackground_on_regular A B
   obtain ⟨Bhat, hf, _, _, _, _⟩ := hB lambda hlambda
   have hm : Bhat.family.metric =
       fun τ => quotientProductMetric A (B.family.metric τ) lambda hlambda :=
@@ -44,16 +46,8 @@ private theorem extend_solution_Icc
   exact ⟨u, hTu, hub, extended, hext, fun z t ht =>
     (heq z t ⟨ht.1, ht.2.trans hTu.le⟩).trans (hagree z t ht)⟩
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-  [I.Boundaryless] in
-private theorem smoothOn_singleton (c : ProductCurve M) {J : Set ℝ}
-    (hc : c.SmoothOn (I := I) J) {t : ℝ} (ht : t ∈ J) :
-    c.SmoothOn (I := I) {t} :=
-  ⟨hc.1.mono (Set.prod_mono Subset.rfl (singleton_subset_iff.mpr ht)),
-    hc.2.mono (Set.prod_mono Subset.rfl (singleton_subset_iff.mpr ht))⟩
-
 theorem exists_ramp_extension
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     {T : ℝ} (haT : a < T) (hTb : T < b)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc a T))
@@ -86,4 +80,4 @@ theorem exists_ramp_extension
     · exact hδr.2 x t ⟨(le_of_not_ge htT), ht.2⟩
   · exact heq
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

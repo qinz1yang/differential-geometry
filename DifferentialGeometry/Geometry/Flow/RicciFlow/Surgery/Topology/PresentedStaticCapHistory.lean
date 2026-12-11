@@ -1,41 +1,43 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCapPreservation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCapPreservation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace MetricCutCapEvent.PresentedStaticCap
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
-  {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {E : EventData.MetricCutCapEvent P Q a s}
+  {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
   (S : E.PresentedStaticCap fixed D m ε b)
 
-def window : C(standardCapWindow D, Q.Carrier) := S.inclusion.comp S.witness.window
+def _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap.window : C(DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D, Q.Carrier) := S.inclusion.comp S.witness.window
 
-theorem window_smooth : IsSmoothEmbedding ThreeModel ThreeModel ∞ S.window :=
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap.window_smooth : IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ S.window :=
   S.inclusion_smooth.comp S.witness.window_smooth (by simp)
 
-theorem window_inner (x : standardCapWindow D) (v w : TangentSpace ThreeModel x) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap.window_inner (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     S.witness.windowMetric.inner x v w = S.neck.scale *
       E.outputMetric.inner (S.window x)
-        (mfderiv ThreeModel ThreeModel S.window x v)
-        (mfderiv ThreeModel ThreeModel S.window x w) := by
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window x v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window x w) := by
   rw [S.witness.window_inner, S.inclusion_metric]
   change _ = S.neck.scale * E.outputMetric.inner _
-    (mfderiv ThreeModel ThreeModel (S.inclusion ∘ S.witness.window) x v)
-    (mfderiv ThreeModel ThreeModel (S.inclusion ∘ S.witness.window) x w)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S.inclusion ∘ S.witness.window) x v)
+    (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (S.inclusion ∘ S.witness.window) x w)
   rw [mfderiv_comp x (S.inclusion_smooth.contMDiff.mdifferentiableAt (by simp))
     (S.witness.window_smooth.contMDiff.mdifferentiableAt (by simp))]
   rfl
 
-def toRetained (hOld : E.old = E.transition.trace.retainedCore) :
+def _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap.toRetained (hOld : E.old = E.transition.trace.retainedCore) :
     (E.toRetainedCoreEvent hOld).toMetricCutCapEvent.PresentedStaticCap fixed D m ε b where
   delta := S.delta
   order := S.order
@@ -50,13 +52,13 @@ def toRetained (hOld : E.old = E.transition.trace.retainedCore) :
   retained_point_eq := S.retained_point_eq
   retained_eq := S.retained_eq
 
-@[simp] theorem toRetained_window (hOld : E.old = E.transition.trace.retainedCore) :
+@[simp] theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap.toRetained_window (hOld : E.old = E.transition.trace.retainedCore) :
     (S.toRetained hOld).window = S.window := rfl
 
 end MetricCutCapEvent.PresentedStaticCap
 
-theorem MetricCutCapEvent.range_oldOutput_toRetainedCoreEvent
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.range_oldOutput_toRetainedCoreEvent
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
     (hOld : E.old = E.transition.trace.retainedCore) :
     range (E.toRetainedCoreEvent hOld).toMetricCutCapEvent.oldOutput = range E.oldOutput := by
   let e := E.retainedOldDiffeomorph hOld
@@ -64,11 +66,11 @@ theorem MetricCutCapEvent.range_oldOutput_toRetainedCoreEvent
   exact e.surjective.range_comp E.oldOutput
 
 private theorem exists_static_family_of_event_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    (E : MetricCutCapEvent P Q a s) (E' : MetricCutCapEvent P' Q' a' s')
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) (E' : EventData.MetricCutCapEvent P' Q' a' s')
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s)
     (hE : HEq E' E)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b) :
     ∃ (e : E'.RetainedBoundaryIndex ≃ E.RetainedBoundaryIndex)
       (S' : ∀ b : E'.RetainedBoundaryIndex, E'.PresentedStaticCap fixed D m ε b),
@@ -89,12 +91,12 @@ private theorem exists_static_family_of_event_heq
     fun _ => HEq.rfl, fun _ => HEq.rfl, fun _ => HEq.rfl, HEq.rfl, HEq.rfl⟩
 
 private theorem exists_static_family_of_retainedEvent_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    (E : MetricCutCapEvent P Q a s) (hOld : E.old = E.transition.trace.retainedCore)
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    (E : EventData.MetricCutCapEvent P Q a s) (hOld : E.old = E.transition.trace.retainedCore)
     (E' : RetainedCoreEvent P' Q' a' s')
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s)
     (hE : HEq E' (E.toRetainedCoreEvent hOld))
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b) :
     ∃ (e : E'.toMetricCutCapEvent.RetainedBoundaryIndex ≃ E.RetainedBoundaryIndex)
       (S' : ∀ b : E'.toMetricCutCapEvent.RetainedBoundaryIndex,
@@ -117,39 +119,39 @@ private theorem exists_static_family_of_retainedEvent_heq
     fun _ => HEq.rfl, HEq.rfl, heq_of_eq (E.range_oldOutput_toRetainedCoreEvent hOld)⟩
 
 private theorem exists_window_of_stage_metric_heq
-    {P Q : OrientedThreeStage.{u}} (hP : P = Q)
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (hP : P = Q)
     (gP : P.Metric) (gQ : Q.Metric) (hg : HEq gP gQ)
-    {D q : ℝ} (g : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
-    (J : C(standardCapWindow D, Q.Carrier))
-    (hJ : IsSmoothEmbedding ThreeModel ThreeModel ∞ J)
+    {D q : ℝ} (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D))
+    (J : C(DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D, Q.Carrier))
+    (hJ : IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J)
     (hmetric : ∀ x v w, g.inner x v w = q * gQ.inner (J x)
-      (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x w)) :
-    ∃ K : C(standardCapWindow D, P.Carrier), HEq K J ∧
-      IsSmoothEmbedding ThreeModel ThreeModel ∞ K ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x w)) :
+    ∃ K : C(DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D, P.Carrier), HEq K J ∧
+      IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ K ∧
       ∀ x v w, g.inner x v w = q * gP.inner (K x)
-        (mfderiv ThreeModel ThreeModel K x v) (mfderiv ThreeModel ThreeModel K x w) := by
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel K x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel K x w) := by
   cases hP
   cases eq_of_heq hg
   exact ⟨J, HEq.rfl, hJ, hmetric⟩
 
 theorem RetainedCoreHistory.exists_window_at_appendEvent
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
-    (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    (E : EventData.MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hOld : E.old = E.transition.trace.retainedCore)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
-    {D q : ℝ} (g : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
-    (J : C(standardCapWindow D, Q.Carrier))
-    (hJ : IsSmoothEmbedding ThreeModel ThreeModel ∞ J)
+    {D q : ℝ} (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D))
+    (J : C(DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D, Q.Carrier))
+    (hJ : IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J)
     (hmetric : ∀ x v w, g.inner x v w = q * E.outputMetric.inner (J x)
-      (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x w)) :
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x w)) :
     let K := H.appendEvent E.incoming.lt (E.toRetainedCoreEvent hOld) hinit
-    ∃ J' : C(standardCapWindow D, (K.stage (Fin.last K.eventCount)).Carrier),
-      HEq J' J ∧ IsSmoothEmbedding ThreeModel ThreeModel ∞ J' ∧
+    ∃ J' : C(DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D, (K.stage (Fin.last K.eventCount)).Carrier),
+      HEq J' J ∧ IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J' ∧
       ∀ x v w, g.inner x v w = q *
         (K.initialMetric (Fin.last K.eventCount)).inner (J' x)
-          (mfderiv ThreeModel ThreeModel J' x v) (mfderiv ThreeModel ThreeModel J' x w) := by
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J' x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J' x w) := by
   exact exists_window_of_stage_metric_heq
     (H.appendEvent_stage_last E.incoming.lt (E.toRetainedCoreEvent hOld) hinit)
     _ E.outputMetric
@@ -157,31 +159,31 @@ theorem RetainedCoreHistory.exists_window_at_appendEvent
     g J hJ hmetric
 
 theorem RetainedCoreHistory.exists_static_window_at_appendEvent
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
-    (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    (E : EventData.MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hOld : E.old = E.transition.trace.retainedCore)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) :
     let K := H.appendEvent E.incoming.lt (E.toRetainedCoreEvent hOld) hinit
-    ∃ J : C(standardCapWindow D, (K.stage (Fin.last K.eventCount)).Carrier),
-      HEq J S.window ∧ IsSmoothEmbedding ThreeModel ThreeModel ∞ J ∧
+    ∃ J : C(DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D, (K.stage (Fin.last K.eventCount)).Carrier),
+      HEq J S.window ∧ IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J ∧
       ∀ x v w, S.witness.windowMetric.inner x v w = S.neck.scale *
         (K.initialMetric (Fin.last K.eventCount)).inner (J x)
-          (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x w) := by
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel J x w) := by
   exact H.exists_window_at_appendEvent E hOld hinit
     S.witness.windowMetric S.window S.window_smooth S.window_inner
 
 theorem RetainedCoreHistory.exists_static_cap_family_at_appendEvent
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
-    (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    (E : EventData.MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hOld : E.old = E.transition.trace.retainedCore)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b) :
     let K := H.appendEvent E.incoming.lt (E.toRetainedCoreEvent hOld) hinit
     let i : Fin K.eventCount := Fin.last H.eventCount
@@ -205,7 +207,7 @@ theorem RetainedCoreHistory.exists_static_cap_family_at_appendEvent
     refine (heq_of_eq (H.appendEvent_coreEvent_last E.incoming.lt F hinit)).trans ?_
     change HEq (H.extendCoreEventLast F) F
     unfold RetainedCoreHistory.extendCoreEventLast
-    have ht {P₁ Q₁ P₂ Q₂ : OrientedThreeStage.{u}} {a₁ s₁ a₂ s₂ : ℝ}
+    have ht {P₁ Q₁ P₂ Q₂ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a₁ s₁ a₂ s₂ : ℝ}
         (hP : P₁ = P₂) (hQ : Q₁ = Q₂) (ha : a₁ = a₂) (hs : s₁ = s₂)
         (T : RetainedCoreEvent P₁ Q₁ a₁ s₁) :
         HEq (RetainedCoreEvent.transport hP hQ ha hs T) T := by
@@ -225,14 +227,14 @@ theorem RetainedCoreHistory.exists_static_cap_family_at_appendEvent
     H.appendEvent_initialMetric_last_heq E.incoming.lt F hinit, hold⟩
 
 theorem RetainedCoreHistory.exists_static_cap_family_before_appendEvent
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (i : Fin H.eventCount)
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ b : (H.toHistory.event i).RetainedBoundaryIndex,
       (H.toHistory.event i).PresentedStaticCap fixed D m ε b) :
     let K := H.appendEvent hs E hinit
@@ -263,15 +265,14 @@ theorem RetainedCoreHistory.exists_static_cap_family_before_appendEvent
     (H.appendEvent_time_castSucc hs E hinit i.succ) hE S
   exact ⟨e, S', hE, hrest⟩
 
-
 theorem RetainedCoreHistory.exists_static_cap_families_at_appendEvent
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
-    (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    (E : EventData.MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
     (hOld : E.old = E.transition.trace.retainedCore)
-    (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
-    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
+    {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     (S : ∀ i : Fin H.eventCount, ∀ b : (H.toHistory.event i).RetainedBoundaryIndex,
       (H.toHistory.event i).PresentedStaticCap fixed D m ε b)
     (T : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b) :
@@ -317,10 +318,8 @@ theorem RetainedCoreHistory.exists_static_cap_families_at_appendEvent
   refine ⟨S', ?_, ?_⟩
   · intro i
     refine ⟨eOld i, ?_⟩
-    rw [hOldFamily]
-    exact hold i
+    exact (hOldFamily i).symm ▸ hold i
   · refine ⟨eNew, ?_⟩
-    rw [hNewFamily]
-    exact hnew
+    exact hNewFamily.symm ▸ hnew
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

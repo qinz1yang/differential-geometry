@@ -1,9 +1,13 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.Constructions.SumProd
-import DifferentialGeometry.Topology.CylinderBoundarySide
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CylinderBoundarySide
+
+public section
 
 open Set
 open scoped Topology
@@ -79,7 +83,6 @@ theorem isClopen_preimage_of_outward_collar
     · rintro ⟨z, t⟩ hp ht
       change (z, t) ∈ e.source ∩ (univ ×ˢ Ioo (-r) r) at hp
       exact fun hy => hpos z t ⟨ht, hp.2.2.2⟩ (Or.inr hy)
-
 
 theorem connectedComponent_eq_preimage_of_outward_collar
     [PreconnectedSpace B] {K S : Set X}

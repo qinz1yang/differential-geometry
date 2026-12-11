@@ -1,24 +1,23 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryFold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+module
 
-/-!
-Packaging the actual smooth torus quotient as a compact carrier and its exact torus presentation.
-The orientation ledger is supplied by the surgery orientation construction on the same quotient.
--/
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryBoundary
+public import DifferentialGeometry.Topology.Quotient.SecondCountable
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryFold
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 
 variable {C : CompactCarrier.{u}} (P : TorusPairing C) {k : CarrierModel}
   [ChartedSpace k.Space P.QuotientSpace] [IsManifold k.model ∞ P.QuotientSpace]
@@ -31,7 +30,7 @@ abbrev surgeryCarrier (O : ManifoldOrientation k.model P.QuotientSpace 3) : Comp
   smooth := inferInstance
   hausdorff := inferInstance
   compact := inferInstance
-  secondCountable := P.surgery_quotient_secondCountable
+  secondCountable := secondCountableTopology_quotient_of_isClosed_rel P.gluing.isClosed_setOf_rel
   orientation := O
 
 variable (D : C.Components) {n : ℕ} (E : BoundaryTori C n)
@@ -44,11 +43,11 @@ variable (D : C.Components) {n : ℕ} (E : BoundaryTori C n)
     ContMDiffOn k.model (P.surgeryPatchModel n i) ∞
       (P.surgeryPatch D E hd he hb i).symm (P.surgeryPatch D E hd he hb i).target)
 
-private def surgeryInteriorTarget : Opens P.QuotientSpace :=
+def surgeryInteriorTarget : Opens P.QuotientSpace :=
   ⟨(P.surgeryInteriorPatch D (P.surgeryCoreBoundarySubset E hb)).target,
     (P.surgeryInteriorPatch D (P.surgeryCoreBoundarySubset E hb)).open_target⟩
 
-private def surgeryInteriorEquivalence :
+def surgeryInteriorEquivalence :
     C.interior ≃ₘ⟮C.model, k.model⟯ P.surgeryInteriorTarget D E hb := by
   let d := P.surgeryInteriorDiffeomorphism (k := k) D E hd he hb hpatch
   have hs : d.source = C.interior := P.surgeryInteriorPatch_source D
@@ -79,7 +78,7 @@ private def surgeryInteriorEquivalence :
     exact contMDiffAt_subtype_iff.mpr
       (d.symm.contMDiffOn.contMDiffAt (d.open_target.mem_nhds y.property))
 
-private abbrev surgeryBoundaryTori (O : ManifoldOrientation k.model P.QuotientSpace 3) :
+abbrev surgeryBoundaryTori (O : ManifoldOrientation k.model P.QuotientSpace 3) :
     BoundaryTori (P.surgeryCarrier O) n where
   collar := P.surgeryExternalDiffeomorphism D E hd he hb hpatch
   source_eq := P.surgeryExternalCollar_source E he
@@ -157,4 +156,4 @@ def surgeryPresentation (O : ManifoldOrientation k.model P.QuotientSpace 3)
   externalPiece := external
   external_owned := hex
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing

@@ -1,52 +1,15 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturationBC7C
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
-import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneData
-import DifferentialGeometry.Geometry.Fibration.ActualStageOneCutoff
+module
 
-/-!
-# Boundary route interfaces, part 1: the augmented data `BoundaryAugmentedData` (lane BIFACE)
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturation
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Maps
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StagePlaneData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeAffineComparison
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimZeroComparison
 
-External draft 61 §1.4, §2, §7.6 and dispositions D61-1, D61-2, D61-4, D61-5, D61-6, D64-6. The
-boundary chain is
-
-`BoundarySupply S → BoundaryAugmentedData S Φ → BoundaryGaf02Chain D … → BoundaryGaf02Bases C → …`
-
-and nothing downstream re-chooses `P`, `ρ`, `ĝ`, the family, the planes or the map.
-
-* T3B's two geometric branches as named propositions of the SAME supply (verbatim disjuncts of
-  `BoundarySupply.geometric_cases`): `BoundarySupply.LabelledWholeProduct_BIF`,
-  `BoundarySupply.SeparatedCollarZero_BIF`, `BoundarySupply.geometric_cases_BIF`.
-* The active reference coordinates (definitions on the stored family, never re-chosen):
-  `circleEta_BIF` (rescaled circle chart coordinate), `edgeEta_BIF` (`edgeB.coord_BCG1`),
-  `slimEta_BIF` (`coord_BCG2`), the stage centres `stageCentres_BIF` and the reference-domain
-  constants `stageDomain_BIF = (10, 20Δ, 950000Δ)` (BCG-8's `C_a`).
-* `BoundaryInteriorSlots_BIF S`: the PARAMETER SLOT for the definitions that are not in the tree
-  yet — the interior stage tags, the original stage cores `A_j ⊆ Ã_j` (threshold-7/8 sets of the
-  active family) and the three CFS31 cutoffs `ψ_j` (BAUG-C/D). The interior tag type, `F_int^W`,
-  the scale and `E'` tags are BAUG-A G3's DEFINITIONS (`S.IntTag_BAUGA`, `S.interiorMapW_BAUGA`,
-  `S.scaleTag_BAUGA`, `S.edgeTag_BAUGA`). In the final instance every slot field is a DEFINITION
-  of `S`; it is never a free choice of a producer.
-* Derived definitions: `H^∂ = BoundaryAmbient_BIF`, `F_∂ = S.boundaryOriginalMap` (BAUG-A G3), the
-  stage tags with ALL boundary tags, the stage projections `π_j = blockRestrict`,
-  `Q_j^∂ = range π_j`, the stage clouds `S_j = π_j F_∂(A_j)`, `S̃_j = π_j F_∂(Ã_j)`.
-* `BoundaryStageReferences_BIF Φ st E eta row`: one stage of the augmented reference table — the
-  PLANES data `StagePlaneData_PLN` (plane = (PDEF) `im D(K_a Φ_a)(η_a q)`, radius = the
-  `Cfs15StageOutput` slot), labels in the stage centres, `coord = eta` on centres, model / radius
-  preimages, and the BOUNDARY half of the plane contract: the ONE affine row `A_{a,b}` per listed
-  `b ∈ J_∂(a)` with `‖A‖ = 1` and BOTH (BA) errors on `D_a` (BCG-8 / BCG2-BIND clause shape), the
-  boundary model slots (BM) `Φ^∂_{a,b} = R_a⁻¹ 𝓑(h_{a,b})` on listed `b` and `0` on unlisted `b`,
-  and `K_a = id` on `H_∂`.
-* `BoundaryAugmentedData S Φ`: the separated branch and the three stage
-  tables (circle on `ℝ²`, revised edge `edgeB` on `ℝ`, slim on `ℝ`). TODO(BAUG-C): the enhanced
-  interior plane spec (CS, dimension, rank margin, PP, scale, full marker, whole zero block) is
-  BAUG-C's `BoundaryEnhancedPlaneSpec D st`; it enters through the extension frozen in
-  `docs/geometrization/chapter14/evidence/boundary/TargetsBoundary.lean.txt`, not as a placeholder
-  proposition here.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -55,8 +18,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -64,18 +26,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
-
-/-- The augmented target `H^∂ = H_int ⊕ ⊕_b ℝ²_b` in the `BlockSpace` encoding (interior tags `ι`,
-boundary tags `κ`). -/
-abbrev BoundaryAmbient_BIF (ι κ : Type) : Type :=
-  BlockSpace (fun _ : ι ⊕ κ => ℝ²)
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -83,53 +37,42 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-/-- The reference-domain constants `C_a` of the three stages (BCG-8's `10`, `20Δ`, `950000Δ`;
-`D_a = B(a, C_a ρ(a))`). -/
-def stageDomain_BIF (Δ : ℝ) : Fin 3 → ℝ :=
-  ![10, 20 * Δ, 950000 * Δ]
-
 namespace BoundarySupplyCore
 
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- **T3B's labelled whole-product branch** of the stored supply (the left disjunct of
-`geometric_cases`, verbatim). -/
-def LabelledWholeProduct_BIF : Prop :=
-  ∃ (i j : Fin S.packet.cusp.count), i ≠ j ∧
-    ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
-      (∀ p, D p ∈ S.packet.cusp.component i ↔ p.2.1 = 0) ∧
-        ∀ p, D p ∈ S.packet.cusp.component j ↔ p.2.1 = 1
+def LabelledWholeProduct : Prop :=
+  ∃ (i j : Fin S.boundaryCollar.cusp.count), i ≠ j ∧
+    ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
+      (∀ p, D p ∈ S.boundaryCollar.cusp.component i ↔ p.2.1 = 0) ∧
+        ∀ p, D p ∈ S.boundaryCollar.cusp.component j ↔ p.2.1 = 1
 
-/-- **T3B's separated branch** of the stored supply (the right disjunct of `geometric_cases`,
-verbatim): collars and level sets apart, zero balls off the collars and off every collar block. -/
-def SeparatedCollarZero_BIF : Prop :=
+def SeparatedCollarZero : Prop :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   letI := S.family.instMetricN
   letI := S.family.instChartedN
   letI := S.family.instMetricC
-  (∀ i j : Fin S.packet.cusp.count, i ≠ j →
-    Disjoint ((S.packet.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
-      ((S.packet.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) ∧
-    Disjoint {x | S.packet.level i x ≤ 90} {y | S.packet.level j y ≤ 90} ∧
-    ∀ x y, S.packet.level i x ≤ 90 → S.packet.level j y ≤ 90 →
+  (∀ i j : Fin S.boundaryCollar.cusp.count, i ≠ j →
+    Disjoint ((S.boundaryCollar.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
+      ((S.boundaryCollar.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) ∧
+    Disjoint {x | S.boundaryCollar.level i x ≤ 90} {y | S.boundaryCollar.level j y ≤ 90} ∧
+    ∀ x y, S.boundaryCollar.level i x ≤ 90 → S.boundaryCollar.level j y ≤ 90 →
       ENNReal.ofReal 1 ≤ riemannianEDistOf g x y) ∧
-  (∀ z (hz : z ∈ S.family.zero.centres) (i : Fin S.packet.cusp.count),
+  (∀ z (hz : z ∈ S.family.zero.centres) (i : Fin S.boundaryCollar.cusp.count),
     Disjoint (riemannianBallOf g z.val (S.family.zero.zero z hz).radius)
-      ((S.packet.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
+      ((S.boundaryCollar.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
   Disjoint (⋃ z, ⋃ hz : z ∈ S.family.zero.centres,
       riemannianBallOf g z.val (S.family.zero.zero z hz).radius)
-    (⋃ i, tsupport (S.packet.toBoundaryCollarPacket.block i))
+    (⋃ i, tsupport (S.boundaryCollar.toBoundaryCollar.block i))
 
-/-- T3B's alternative on the stored supply, in the named form. -/
-theorem geometric_cases_BIF : S.LabelledWholeProduct_BIF ∨ S.SeparatedCollarZero_BIF :=
-  S.geometric_cases
+theorem labelledWholeProduct_or_separatedCollarZero : S.LabelledWholeProduct ∨ S.SeparatedCollarZero := by
+  unfold LabelledWholeProduct SeparatedCollarZero
+  exact S.geometric_cases
 
 open Classical in
-/-- The circle reference coordinate `η_j` (the rescaled circle chart coordinate of the stored
-family; `0` off the centres). -/
-def circleEta_BIF (j : W.pieceInterior ⊤) : W.pieceInterior ⊤ → ℝ² :=
+def circleEta (j : W.pieceInterior ⊤) : W.pieceInterior ⊤ → ℝ² :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   if hj : j ∈ S.family.circle.centres then
@@ -140,21 +83,18 @@ def circleEta_BIF (j : W.pieceInterior ⊤) : W.pieceInterior ⊤ → ℝ² :=
   else fun _ => 0
 
 open Classical in
-/-- The revised-edge reference coordinate `η_j = edgeB.coord_BCG1 j` (`0` off the centres). -/
-def edgeEta_BIF (j : W.pieceInterior ⊤) : W.pieceInterior ⊤ → ℝ :=
+def edgeEta (j : W.pieceInterior ⊤) : W.pieceInterior ⊤ → ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
-  if hj : j ∈ S.family.edgeB.centres then S.family.edgeB.coord_BCG1 j hj else fun _ => 0
+  if hj : j ∈ S.family.edgeB.centres then S.family.edgeB.coordOfMem j hj else fun _ => 0
 
 open Classical in
-/-- The slim reference coordinate `η_j = (slim.centre j).coord_BCG2` (`0` off the centres). -/
-def slimEta_BIF (j : W.pieceInterior ⊤) : W.pieceInterior ⊤ → ℝ :=
+def slimEta (j : W.pieceInterior ⊤) : W.pieceInterior ⊤ → ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
-  if hj : j ∈ S.family.slim.centres then (S.family.slim.centre j hj).coord_BCG2 else fun _ => 0
+  if hj : j ∈ S.family.slim.centres then (S.family.slim.centre j hj).coord else fun _ => 0
 
-/-- The centres of the three stage families: circle, the REVISED edge family `edgeB`, slim. -/
-def stageCentres_BIF : Fin 3 → Set (W.pieceInterior ⊤) :=
+def stageCentres : Fin 3 → Set (W.pieceInterior ⊤) :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   ![S.family.circle.centres, S.family.edgeB.centres, S.family.slim.centres]
@@ -167,203 +107,347 @@ variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   θ W g δn n B oM)
 
 open Classical in
-/-- **The ONE circle boundary row** `A_{j,b} = pr₀ ∘ A_b` of the stored (BA) certificate
-`ba_spec` (D61-3: never chosen twice; `0` when `b` is not listed at `j`). -/
-def circleRow_BIF (j : W.pieceInterior ⊤) (i : Fin S.packet.cusp.count) : ℝ² →L[ℝ] ℝ :=
+def circleRow (j : W.pieceInterior ⊤) (i : Fin S.boundaryCollar.cusp.count) : ℝ² →L[ℝ] ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
-  if h : j ∈ S.family.forgetBFR_BFZD.circle.centres ∧
-      ∃ x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i),
+  if h : j ∈ S.family.forgetZeroSublevelTypes.circle.centres ∧
+      ∃ x ∈ tsupport (S.boundaryCollar.toBoundaryCollar.block i),
         riemannianEDistOf g j.val x < ENNReal.ofReal (10 * S.rho j) then
     (EuclideanSpace.proj (0 : Fin 1)).comp (Classical.choose (S.ba_spec.1 j h.1 i h.2))
   else 0
 
 open Classical in
-/-- **The ONE revised-edge boundary row** `A_{j,b} = a • id` (`a = ±1`, the stored sign). -/
-def edgeRow_BIF (j : W.pieceInterior ⊤) (i : Fin S.packet.cusp.count) : ℝ →L[ℝ] ℝ :=
+def edgeRow (j : W.pieceInterior ⊤) (i : Fin S.boundaryCollar.cusp.count) : ℝ →L[ℝ] ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
-  if h : j ∈ S.family.forgetBFR_BFZD.edgeB.centres ∧
-      ∃ x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i),
+  if h : j ∈ S.family.forgetZeroSublevelTypes.edgeB.centres ∧
+      ∃ x ∈ tsupport (S.boundaryCollar.toBoundaryCollar.block i),
         riemannianEDistOf g j.val x < ENNReal.ofReal (20 * Δ * S.rho j) then
     Classical.choose (S.ba_spec.2.1 j h.1 i h.2) • ContinuousLinearMap.id ℝ ℝ
   else 0
 
 open Classical in
-/-- **The ONE slim boundary row** `A_{j,b} = a • id` (`a = ±1`, the stored sign). -/
-def slimRow_BIF (j : W.pieceInterior ⊤) (i : Fin S.packet.cusp.count) : ℝ →L[ℝ] ℝ :=
+def slimRow (j : W.pieceInterior ⊤) (i : Fin S.boundaryCollar.cusp.count) : ℝ →L[ℝ] ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
-  if h : j ∈ S.family.forgetBFR_BFZD.slim.centres ∧
-      ∃ x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i),
+  if h : j ∈ S.family.forgetZeroSublevelTypes.slim.centres ∧
+      ∃ x ∈ tsupport (S.boundaryCollar.toBoundaryCollar.block i),
         riemannianEDistOf g j.val x < ENNReal.ofReal (950000 * Δ * S.rho j) then
     Classical.choose (S.ba_spec.2.2 j h.1 i h.2) • ContinuousLinearMap.id ℝ ℝ
   else 0
 
-/-- The whole boundary support list `J_∂(a)` of the stage-`st` reference `a`:
-`{b : tsupport (P.block b) ∩ B_g(a, C_a ρ(a)) ≠ ∅}` (BCG-8b's two-sided list). -/
-def boundaryList_BIF (st : Fin 3) (a : W.pieceInterior ⊤) : Set (Fin S.packet.cusp.count) :=
-  S.packet.toBoundaryCollarPacket.boundarySupportList_BCG8b a.val (stageDomain_BIF Δ st * S.rho a)
+def boundaryList (st : Fin 3) (a : W.pieceInterior ⊤) : Set (Fin S.boundaryCollar.cusp.count) :=
+  S.boundaryCollar.toBoundaryCollar.boundarySupportList a.val (boundaryStageDomain Δ st * S.rho a)
 
 end BoundarySupply
 
-/-- The interior tag type of BAUG-A G3 has decidable equality (classical; one instance for every
-use of `blockRestrict` on `H^∂`). -/
-noncomputable instance decEqIntTag_BIF (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s'
-    ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM) : DecidableEq S.IntTag_BAUGA :=
+noncomputable instance decEqIntTag (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s'
+    ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM) : DecidableEq S.IntTag :=
   Classical.decEq _
 
-/-- **The parameter slot of the boundary route** (draft 61 §2, D61-4, D61-6; lane BIFACE): the
-definitions the boundary construction reads that are not in the tree yet. The interior tags, the
-interior map `F_int^W`, the scale and `E'` tags are BAUG-A G3's DEFINITIONS (`S.IntTag_BAUGA`,
-`S.interiorMapW_BAUGA`, `S.scaleTag_BAUGA`, `S.edgeTag_BAUGA`) and are not slots; the slot holds
-
-* `stageTags`: the interior tags of the three stage subspaces (closed pattern: all, `Q₂`, `Q₃`);
-* `stageCore`, `stageEnlargement`: the original stage cores `A_j ⊆ Ã_j` on `W°` (threshold-7 /
-  threshold-8 sets of the active family);
-* `cutoff`: the three CFS31 cutoffs `ψ_j` on `H^∂` (source / CFS23 / CFS22 formulas of the active
-  family; BAUG-C/D).
-
-In the final instance every field is a DEFINITION of the supply `S`. -/
-structure BoundaryInteriorSlots_BIF (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc
+structure BoundaryInteriorSlots (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) : Type where
-  /-- The interior tags of the stage subspaces. -/
-  stageTags : Fin 3 → Finset S.IntTag_BAUGA
-  /-- The original stage cores `A_j`. -/
+  stageTags : Fin 3 → Finset S.IntTag
   stageCore : Fin 3 → Set (W.pieceInterior ⊤)
-  /-- The original stage enlargements `Ã_j`. -/
   stageEnlargement : Fin 3 → Set (W.pieceInterior ⊤)
-  /-- The CFS31 stage cutoffs `ψ_j`. -/
-  cutoff : Fin 3 → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ
+  cutoff : Fin 3 → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ
 
-namespace BoundaryInteriorSlots_BIF
+namespace BoundaryInteriorSlots
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-  Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots_BIF S)
+  Λz θ W g δn n B oM} (Φ : Collapse.BoundaryInteriorSlots S)
 
-/-- The augmented stage tags: the interior stage tags and EVERY boundary tag (`Q_j^∂ ⊇ H_∂`). -/
-def stageTagsAug (st : Fin 3) : Finset (S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count) :=
+def stageTagsAug (st : Fin 3) : Finset (S.IntTag ⊕ Fin S.boundaryCollar.cusp.count) :=
   (Φ.stageTags st).disjSum Finset.univ
 
-/-- The stage projection `π_j` onto the blocks of the augmented stage tags. -/
 def stageProj (st : Fin 3) :
-    BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ]
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) :=
-  blockRestrict (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²) (Φ.stageTagsAug st)
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ]
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=
+  DifferentialGeometry.Geometry.Metric.blockRestrict (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) (Φ.stageTagsAug st)
 
-/-- The stage subspace `Q_j^∂ = range π_j`. -/
 def stageQ (st : Fin 3) :
-    Submodule ℝ (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :=
+    Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   LinearMap.range (Φ.stageProj st :
-    BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →ₗ[ℝ]
-    BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ]
+    BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
 
-/-- The actual stage cloud `S_j = π_j F_∂(A_j)`. -/
-def stageCloud (st : Fin 3) : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :=
+def stageCloud (st : Fin 3) : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   (fun p : W.pieceInterior ⊤ => Φ.stageProj st (S.boundaryOriginalMap p.val)) '' Φ.stageCore st
 
-/-- The actual enlarged stage cloud `S̃_j = π_j F_∂(Ã_j)`. -/
 def stageCloudEnlarged (st : Fin 3) :
-    Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :=
+    Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   (fun p : W.pieceInterior ⊤ => Φ.stageProj st (S.boundaryOriginalMap p.val)) ''
     Φ.stageEnlargement st
 
-end BoundaryInteriorSlots_BIF
+end BoundaryInteriorSlots
 
-/-- `J_b ∘ F_∂ = F_{∂,b}` on BAUG-A's augmented map (BCG7-COLLAR's `J_b`). -/
-theorem BoundarySupplyCore.augmentedBoundaryCoord_boundaryOriginalMap_BIF
+theorem BoundarySupplyCore.augmentedBoundaryCoord_boundaryOriginalMap
     (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-      W g δn n B oM) (p : W.Carrier) (i : Fin S.packet.cusp.count) :
-    augmentedBoundaryCoord_BC7C i (S.boundaryOriginalMap p) =
-      S.packet.toBoundaryCollarPacket.block i p :=
-  augmentedBoundaryCoord_boundaryAugmentedMap_BC7C S.interiorMapW_BAUGA
-    S.packet.toBoundaryCollarPacket.block p i
+      W g δn n B oM) (p : W.Carrier) (i : Fin S.boundaryCollar.cusp.count) :
+    augmentedBoundaryCoord i (S.boundaryOriginalMap p) =
+      S.boundaryCollar.toBoundaryCollar.block i p :=
+  augmentedBoundaryCoord_boundaryAugmentedMap S.interiorMapW
+    S.boundaryCollar.toBoundaryCollar.block p i
 
 section References
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM}
 
-/-- **One stage of the augmented reference table** (draft 61 §1.4, D61-5, D61-6) at stage `st`,
-model coordinate space `E`, reference coordinates `eta` and boundary rows `row` (definitions of the
-supply): PLANES' data (the plane is the DEFINITION (PDEF) `im D(K_a Φ_a)(η_a q)`, the radius
-`Σρ(q̂ x)` the slot of `Cfs15StageOutput`), labels in the stage centres, `coord = eta` on centres,
-radius / model preimages (the model preimage in `D_{a(x)}`), the boundary model slots (BM) on the
-listed `b ∈ J_∂(a)` and `0` on unlisted `b`, and `K_a = id` on `H_∂`. -/
-structure BoundaryStageReferences_BIF (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) (E : Type)
+structure BoundaryStageReferences (Φ : BoundaryInteriorSlots S) (st : Fin 3) (E : Type)
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
-    (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ) : Type where
-  /-- PLANES' stage data on the stage clouds. -/
-  planes : StagePlaneData_PLN (W.pieceInterior ⊤) (BoundaryAmbient_BIF S.IntTag_BAUGA
-    (Fin S.packet.cusp.count)) E (W.pieceInterior ⊤) (Φ.stageCloud st) (Φ.stageCloudEnlarged st)
-  /-- Every reference label is a centre of the stage family. -/
-  ref_mem : ∀ x, planes.ref x ∈ S.stageCentres_BIF st
-  /-- The reference coordinates are the stored family's. -/
-  coord_eq : ∀ a ∈ S.stageCentres_BIF st, planes.coord a = eta a
-  /-- The radius preimages are preimages under `π_j F_∂`. -/
+    (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ) : Type where
+  planes : StagePlaneData (W.pieceInterior ⊤) (BoundaryAmbient S.IntTag
+    (Fin S.boundaryCollar.cusp.count)) E (W.pieceInterior ⊤) (Φ.stageCloud st) (Φ.stageCloudEnlarged st)
+  ref_mem : ∀ x, planes.ref x ∈ S.stageCentres st
+  coord_eq : ∀ a ∈ S.stageCentres st, planes.coord a = eta a
   rpre_spec : ∀ x : Φ.stageCloudEnlarged st,
     Φ.stageProj st (S.boundaryOriginalMap (planes.rpre x).val) = x.1
-  /-- The model preimages are preimages under `π_j F_∂` inside `D_{a(x)}`. -/
   pre_spec : ∀ x : Φ.stageCloud st,
     Φ.stageProj st (S.boundaryOriginalMap (planes.pre x).val) = x.1 ∧
       (letI := inducedMetricSpace S.completion.metric
-       dist (planes.pre x) (planes.ref x) < stageDomain_BIF Δ st * S.rho (planes.ref x))
-  /-- (BM) on the listed boundary components: `Φ^∂_{a,b} = R_a⁻¹ 𝓑(h_{a,b})`,
-  `h_{a,b}(z) = η_b(a) + R_a A_{a,b}(z − η_a(a))`. -/
-  model_listed : ∀ a ∈ S.stageCentres_BIF st, ∀ i ∈ S.boundaryList_BIF st a, ∀ z : E,
-    planes.model a z (Sum.inr i) = planeBlockEmbed_BAUGA
-      (boundaryModel_BCG8b (S.packet.height i a) (S.rho a) (row a i) (eta a a) z)
-  /-- Unlisted boundary components: the model slot vanishes. -/
-  model_unlisted : ∀ a ∈ S.stageCentres_BIF st, ∀ i ∉ S.boundaryList_BIF st a, ∀ z : E,
+       dist (planes.pre x) (planes.ref x) < boundaryStageDomain Δ st * S.rho (planes.ref x))
+  model_listed : ∀ a ∈ S.stageCentres st, ∀ i ∈ S.boundaryList st a, ∀ z : E,
+    planes.model a z (Sum.inr i) = planeBlockEmbed
+      (boundaryModel (S.boundaryCollar.height i a) (S.rho a) (row a i) (eta a a) z)
+  model_unlisted : ∀ a ∈ S.stageCentres st, ∀ i ∉ S.boundaryList st a, ∀ z : E,
     planes.model a z (Sum.inr i) = 0
-  /-- The pruning keeps the whole boundary part: `K_a = id` on `H_∂`. -/
-  prune_boundary : ∀ a, ∀ v ∈ (augmentedBoundarySubmodule_BC7C :
-    Submodule ℝ (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))),
+  prune_boundary : ∀ a, ∀ v ∈ (augmentedBoundarySubmodule :
+    Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))),
     planes.prune a v = v
 
 end References
 
-/-- **`BoundaryAugmentedData`** (draft 61 §1.4, D61-2 … D61-6): on the stored supply `S` and the
-parameter slot `Φ`, the separated geometric branch and the three stage tables of the augmented
-model — circle (`ℝ²`, rows `circleRow_BIF`), the REVISED edge family
-`edgeB` (`ℝ`, rows `edgeRow_BIF`), slim (`ℝ`, rows `slimRow_BIF`). The rows, the coordinates, the
-support lists and `F_∂` are DEFINITIONS of `S` and `Φ`; only the PLANES data are stored. The
-smoothness of `F_int^W` is BAUG-A's theorem `contMDiff_interiorMapW_BAUGA` (register parameter
-inequalities), not a field. -/
 structure BoundaryAugmentedData (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
-    Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) (Φ : BoundaryInteriorSlots_BIF S) : Type where
-  /-- The separated branch of T3B. -/
-  separated : S.SeparatedCollarZero_BIF
-  /-- The circle stage table. -/
-  circle : BoundaryStageReferences_BIF Φ 0 ℝ² S.circleEta_BIF S.circleRow_BIF
-  /-- The revised-edge stage table. -/
-  edge : BoundaryStageReferences_BIF Φ 1 ℝ S.edgeEta_BIF S.edgeRow_BIF
-  /-- The slim stage table. -/
-  slim : BoundaryStageReferences_BIF Φ 2 ℝ S.slimEta_BIF S.slimRow_BIF
+    Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) (Φ : BoundaryInteriorSlots S) : Type where
+  separated : S.SeparatedCollarZero
+  circle : BoundaryStageReferences Φ 0 ℝ² S.circleEta S.circleRow
+  edge : BoundaryStageReferences Φ 1 ℝ S.edgeEta S.edgeRow
+  slim : BoundaryStageReferences Φ 2 ℝ S.slimEta S.slimRow
 
 namespace BoundaryAugmentedData
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots_BIF S} (D : BoundaryAugmentedData S Φ)
+  Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} (D : BoundaryAugmentedData S Φ)
 
-/-- The stage planes `L_x^j` ((PDEF) of the stored tables; `⊥` off the cloud). -/
-def stagePlane : Fin 3 → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →
-    Submodule ℝ (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :=
+def stagePlane : Fin 3 → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →
+    Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
   ![D.circle.planes.plane, D.edge.planes.plane, D.slim.planes.plane]
 
-/-- The stage radius selections `q̂` (total: an arbitrary point of `W°` off the enlarged cloud). -/
 def stageSel :
-    Fin 3 → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → W.pieceInterior ⊤ :=
+    Fin 3 → BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤ :=
   ![D.circle.planes.rsel (Classical.arbitrary _), D.edge.planes.rsel (Classical.arbitrary _),
     D.slim.planes.rsel (Classical.arbitrary _)]
 
-/-- The CFS15 stage radius `r_j(x) = Σ_j ρ(q̂_j x)`. -/
 def stageRadius (st : Fin 3) (sg : ℝ)
-    (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :
     ℝ :=
   sg * S.rho (D.stageSel st x)
 
 end BoundaryAugmentedData
 
 end DifferentialGeometry.Geometry.Collapse
+
+section PortEdgeRowsSupplyBody
+
+set_option autoImplicit false
+
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology ENNReal
+open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
+
+theorem BoundarySupplyCore.edgeEta_eq_coord_of_mem {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+    {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
+    {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+    {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+    (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
+      W g δn n B oM) :
+    letI := inducedMetricSpace S.completion.metric
+    letI := S.completion.complete
+    ∀ {i : W.pieceInterior ⊤}, i ∈ S.family.edgeB.centres →
+      S.edgeEta i = S.family.edgeB.coord i := by
+  intro i hi
+  let _ := inducedMetricSpace S.completion.metric
+  let _ := S.completion.complete
+  unfold Collapse.BoundarySupplyCore.edgeEta
+  rw [dite_eq_left hi, EdgeFamilyOn.coord_eq_coordOfMem_of_mem _ hi]
+
+theorem edge_supply {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
+    (hβ₂1 : β₂ < 1 / 1000000) (hθ : 0 < θ) (hθ1 : θ < 1) :
+    ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
+      ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+        {βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+        {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
+        {g : SmoothRiemannianMetric W.model W.Carrier} {δn : ℝ} {n : ℕ}
+        {B : NearlyCuspidalBoundary W g K δn} {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+        (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+          ζ Λz W g δn n B oM),
+        b ≤ η₀ → s < 1 / 1000000 → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ →
+        1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → σc ≤ θ ^ 2 / 10 ^ 8 →
+        μ * Δ < θ / 100 →
+        letI := inducedMetricSpace S.completion.metric
+        letI := S.completion.complete
+        ∀ i ∈ S.family.edgeB.centres,
+          ∀ j ∈ edgeComparisonList S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn i,
+          ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * S.rho i),
+            |S.rho j / S.rho i * S.edgeEta j x -
+              (a * S.edgeEta i x + S.rho j / S.rho i * edgeGraphCoordinate S.family.edgeB j i)| < θ := by
+  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := edge hΔ hβ₂ hβ₂1 hθ hθ1
+  refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
+  intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W _ g δn n B oM S
+    hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ
+  let _ := inducedMetricSpace S.completion.metric
+  let _ := S.completion.complete
+  intro i hi j hj
+  have h := hrow (W.pieceInterior ⊤) S.completion.metric
+    (inducedMetricSpace_hmetric S.completion.metric) (fun x => S.rho x) (fun x => S.rho_pos x) Λ
+    β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs _ _ _ _
+    S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn hb hs hβ1 hLmax hΛ hLΛ hμ hτ
+    hσc hμΔ i hi j hj
+  refine h.elim fun a ha => ⟨a, ha.1, fun x hx => ?_⟩
+  rw [S.edgeEta_eq_coord_of_mem hi, S.edgeEta_eq_coord_of_mem hj.1]
+  exact (ha.2 x hx).1
+
+end DifferentialGeometry.Geometry.Collapse
+
+end PortEdgeRowsSupplyBody
+
+section PortSlimRowsSupplyBody
+
+set_option autoImplicit false
+
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology ENNReal
+open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
+
+theorem BoundarySupplyCore.slimEta_eq_coord_of_mem {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+    {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+    {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
+    {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+    {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+    (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
+      W g δn n B oM) :
+    letI := inducedMetricSpace S.completion.metric
+    letI := S.completion.complete
+    ∀ {i : W.pieceInterior ⊤} (hi : i ∈ S.family.slim.centres),
+      S.slimEta i = (S.family.slim.centre i hi).coord := by
+  intro i hi
+  unfold Collapse.BoundarySupplyCore.slimEta
+  rw [dite_eq_left hi]
+
+theorem slim_value_supply {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+    (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
+    ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
+      ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+        {βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+        {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
+        {g : SmoothRiemannianMetric W.model W.Carrier} {δn : ℝ} {n : ℕ}
+        {B : NearlyCuspidalBoundary W g K δn} {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+        (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+          ζ Λz W g δn n B oM),
+        β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
+        0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
+        letI := inducedMetricSpace S.completion.metric
+        letI := S.completion.complete
+        ∀ i ∈ S.family.slim.centres, ∀ j ∈ slimList S.family.slim i,
+          ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
+            ∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * S.rho i), x ∈ ball j (1000000 * Δ * S.rho j) →
+              |S.rho j / S.rho i * S.slimEta j x -
+                (a * S.slimEta i x + S.rho j / S.rho i * slimRaw S.family.slim j i)| < θ := by
+  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := exists_slim_chart_derivative_comparison hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
+  refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
+  intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W _ g δn n B oM S
+    hβ2 hβ1 hLmax hΛ hLΛ hσs hσθ hvθ
+  let _ := inducedMetricSpace S.completion.metric
+  let _ := S.completion.complete
+  intro i hi j hj
+  have h := hrow (W.pieceInterior ⊤) S.completion.metric
+    (inducedMetricSpace_hmetric S.completion.metric) (fun x => S.rho x) (fun x => S.rho_pos x) Λ
+    β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz _ _ _ _
+    S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn hβ2 hβ1 hLmax hΛ hLΛ hσs hσθ hvθ i hi j hj
+  refine h.elim fun a ha => ⟨a, ha.1, fun x hx hxj => ?_⟩
+  exact (congrArg₂ (fun u v : ℝ =>
+    |S.rho j / S.rho i * v -
+      (a * u + S.rho j / S.rho i * slimRaw S.family.slim j i)| < θ)
+    (congrFun (S.slimEta_eq_coord_of_mem hi) x)
+    (congrFun (S.slimEta_eq_coord_of_mem hj.1) x)).mpr (ha.2.2.2.2 x hx hxj)
+
+theorem zero_value_supply {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+    (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) (hEθ : E < θ ^ 2 / 10 ^ 6) :
+    ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
+      ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+        {βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+        {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
+        {g : SmoothRiemannianMetric W.model W.Carrier} {δn : ℝ} {n : ℕ}
+        {B : NearlyCuspidalBoundary W g K δn} {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+        (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+          ζ Λz W g δn n B oM),
+        β 2 = β₂ → β 1 ≤ η₀ → Lc ≤ Lmax → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 →
+        e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T →
+        0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
+        0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
+        εr < θ / (100 * (1000000 * Δ)) →
+        letI := inducedMetricSpace S.completion.metric
+        letI := S.completion.complete
+        letI := S.family.instMetricN
+        letI := S.family.instChartedN
+        letI := S.family.instMetricC
+        ∀ i ∈ S.family.slim.centres, ∀ k (hk : k ∈ S.family.zero.centres),
+          (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
+            ((S.family.zero.zero k hk).radial y)) ∩
+              ball i (95 / 100 * (1000000 * Δ) * S.rho i)).Nonempty →
+          ∃ a₀ : ℝ, (a₀ = 1 ∨ a₀ = -1) ∧ ∀ x ∈ ball i (95 / 100 * (1000000 * Δ) * S.rho i),
+            |(S.family.zero.zero k hk).radius / S.rho i * (S.family.zero.zero k hk).radial x -
+              (a₀ * S.slimEta i x + (S.family.zero.zero k hk).radius / S.rho i *
+                (S.family.zero.zero k hk).radial i)| < θ := by
+  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := exists_zero_coordinate_comparison hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
+  refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
+  intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W _ g δn n B oM S
+    hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
+  let _ := inducedMetricSpace S.completion.metric
+  let _ := S.completion.complete
+  let _ := S.family.instMetricN
+  let _ := S.family.instChartedN
+  let _ := S.family.instMetricC
+  intro i hi k hk hmeet
+  have h := hrow (W.pieceInterior ⊤) S.completion.metric
+    (inducedMetricSpace_hmetric S.completion.metric) (fun x => S.rho x) (fun x => S.rho_pos x) Λ
+    β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz _ _ _ _
+    S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ
+    hζθ hζL hεr i hi k hk hmeet
+  refine h.elim fun a₀ ha => ⟨a₀, ha.1, fun x hx => ?_⟩
+  exact (congrArg (fun u : ℝ =>
+    |(S.family.zero.zero k hk).radius / S.rho i * (S.family.zero.zero k hk).radial x -
+      (a₀ * u + (S.family.zero.zero k hk).radius / S.rho i *
+        (S.family.zero.zero k hk).radial i)| < θ)
+    (congrFun (S.slimEta_eq_coord_of_mem hi) x)).mpr (ha.2.2.2 x hx)
+
+end DifferentialGeometry.Geometry.Collapse
+
+end PortSlimRowsSupplyBody

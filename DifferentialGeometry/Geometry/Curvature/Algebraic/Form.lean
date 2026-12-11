@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -122,6 +126,24 @@ theorem smul (hB : IsAlgCurvForm B) (c : Real) :
       c * B x y z w + c * B y z x w + c * B z x y w =
           c * (B x y z w + B y z x w + B z x y w) := by ring
       _ = 0 := by rw [h, mul_zero]
+
+theorem apply_eq_zero_of_linearDependent (hB : IsAlgCurvForm B)
+    {v w : V} (h : ¬ LinearIndependent Real ![v, w]) :
+    B v w w v = 0 := by
+  by_cases hv : v = 0
+  · subst v
+    have hzero := hB.smul_left 0 (0 : V) w w 0
+    simpa using hzero
+  · rw [LinearIndependent.pair_iff' hv] at h
+    push Not at h
+    obtain ⟨a, rfl⟩ := h
+    have hdiag : B v v (a • v) v = 0 := by
+      have hskew := hB.anti_first v v (a • v) v
+      linarith
+    have hskew := hB.anti_first v (a • v) (a • v) v
+    have hsmul := hB.smul_left a v v (a • v) v
+    rw [hskew, hsmul, hdiag]
+    ring
 
 theorem zero_of_diag (hB : IsAlgCurvForm B)
     (hdiag : ∀ x y, B x y x y = 0) :

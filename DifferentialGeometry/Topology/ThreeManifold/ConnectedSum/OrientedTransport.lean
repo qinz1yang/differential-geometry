@@ -1,8 +1,19 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TransportDiffeomorphism
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLaws
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChart.NonemptyInterior
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -48,7 +59,7 @@ theorem csTransport_diffeomorph_preservesOrientation
       (isLocalDiffeomorph_csTransport c c' d d' a Φd Ψd hΦ hΨ)
       (csTransport c.toBallChart c'.toBallChart d.toBallChart d'.toBallChart a.1
         Φd.toHomeomorph Ψd.toHomeomorph hΦ hΨ).bijective
-  obtain ⟨x⟩ := ConnectedSumUnit.nonempty_chart_interior c
+  obtain ⟨x⟩ := BallChart.nonempty_interior c.toBallChart
   let IL := ConnectedSumQuotient.interiorLeft c.toBallChart d.toBallChart a.1
   let IL' := ConnectedSumQuotient.interiorLeft c'.toBallChart d'.toBallChart a.1
   let Φloc : c.toBallChart.interior → c'.toBallChart.interior := fun y =>

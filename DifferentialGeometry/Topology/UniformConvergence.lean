@@ -1,13 +1,17 @@
-import Mathlib.Topology.MetricSpace.Cauchy
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.UniformSpace.Compact
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
-import Mathlib.Topology.MetricSpace.Pseudo.Constructions
-import Mathlib.Topology.UniformSpace.Pi
+module
+
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.UniformSpace.Compact
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+public import Mathlib.Topology.UniformSpace.Pi
+
+public section
 
 set_option autoImplicit false
 
@@ -24,7 +28,7 @@ theorem eventually_mapsTo_of_isCompact_image
     ∀ᶠ n in l, MapsTo (X n) K U := by
   obtain ⟨V, hV, _, hball⟩ := lebesgue_number_of_compact_open
     hK hU (mapsTo_iff_image_subset.mp hv)
-  filter_upwards [hX V hV] with n hn z hz
+  filter_upwards [hX _ (symm_le_uniformity hV)] with n hn z hz
   exact hball (v z) (mem_image_of_mem v hz) (hn z hz)
 
 theorem eventually_mapsTo_of_isCompact [TopologicalSpace A]
@@ -206,9 +210,9 @@ theorem exists_isCompact_eventually_range_subset
 
 end TendstoUniformly
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology
 
-open scoped Topology
+open scoped _root_.Topology
 
 theorem exists_tendstoUniformlyOn_of_dist_le_dist
     {J X F Y : Type*} [PseudoMetricSpace F] [CompleteSpace F] [PseudoMetricSpace Y]
@@ -252,4 +256,45 @@ theorem exists_tendstoUniformlyOn_left_endpoint_of_time_modulus
   filter_upwards [hmem] with st hst x hx
   simpa only [Real.dist_eq] using hbound st.1 hst.1 st.2 hst.2 x hx
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology
+
+namespace TendstoUniformlyOn
+
+variable {E ι : Type*} [UniformSpace E] [Finite ι]
+  {S : Set E} {points : ℕ → E → ι → E}
+
+theorem eventually_graph_mem_of_isCompact
+    (hpts : TendstoUniformlyOn points (fun x _ => x) atTop S)
+    {K : Set (E × E)} (hK : IsCompact K) (hfst : MapsTo Prod.fst K S)
+    {V : Set (E × E)} (hV : IsOpen V)
+    (hlim : MapsTo (fun q => (q.2, q.1)) K V) :
+    ∀ᶠ m in atTop, ∀ q ∈ K, ∀ i, (q.2, points m q.1 i) ∈ V := by
+  have hcoord : ∀ i : ι, TendstoUniformlyOn (fun m (q : E × E) => points m q.1 i)
+      (fun q => q.1) atTop K := by
+    intro i
+    have hcomp : TendstoUniformlyOn (fun m (q : E × E) => points m q.1)
+        (fun q => fun _ : ι => q.1) atTop (Prod.fst ⁻¹' S) :=
+      hpts.comp Prod.fst
+    have hcompK : TendstoUniformlyOn (fun m (q : E × E) => points m q.1)
+        (fun q => fun _ : ι => q.1) atTop K :=
+      hcomp.mono fun q hq => hfst hq
+    exact (Pi.uniformContinuous_proj (fun _ : ι => E) i).comp_tendstoUniformlyOn hcompK
+  have hpair : ∀ i : ι, TendstoUniformlyOn
+      (fun m (q : E × E) => (q.2, points m q.1 i))
+      (fun q => (q.2, q.1)) atTop K := by
+    intro i W hW
+    rw [uniformity_prod_eq_comap_prod] at hW
+    obtain ⟨t, ht, htW⟩ := mem_comap.mp hW
+    obtain ⟨U, hU, U', hU', hUt⟩ := mem_prod_iff.mp ht
+    have hUU' : U ∩ U' ∈ uniformity E := inter_mem hU hU'
+    filter_upwards [hcoord i (U ∩ U') hUU'] with m hm q hq
+    exact htW (hUt ⟨refl_mem_uniformity hU, (hm q hq).2⟩)
+  have hmap : ∀ i : ι, ∀ᶠ m in atTop,
+      MapsTo (fun q : E × E => (q.2, points m q.1 i)) K V := by
+    intro i
+    exact (hpair i).eventually_mapsTo_of_isCompact hK
+      (continuous_snd.prodMk continuous_fst).continuousOn hV hlim
+  filter_upwards [Filter.eventually_all.mpr hmap] with m hm q hq i
+  exact hm i hq
+
+end TendstoUniformlyOn

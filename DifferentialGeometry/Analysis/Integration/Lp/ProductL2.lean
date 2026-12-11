@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Product
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Analysis.Integration.Lp.Product
+
+public section
 
 noncomputable section
 

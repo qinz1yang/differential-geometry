@@ -1,5 +1,26 @@
-import DifferentialGeometry.Topology.Circle.Extension
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
+public import DifferentialGeometry.Topology.Circle.Extension
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.Regular
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -23,7 +44,6 @@ theorem exists_smooth_disk_reparametrization
   change (A (ψ (A.symm (A θ))) : ℂ) = (diskBoundary (ψ θ) : ℂ)
   rw [A.symm_apply_apply]
   exact hA (ψ θ)
-
 
 theorem isExteriorSpanningDisk.comp_smooth_disk_reparametrization
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]

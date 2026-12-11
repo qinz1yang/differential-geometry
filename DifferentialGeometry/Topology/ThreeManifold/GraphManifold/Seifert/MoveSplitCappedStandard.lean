@@ -1,33 +1,21 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
+module
 
-/-!
-# Standard product structures near a split seam
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-Lane N2c, tier 0. A product fibred piece of kind `k` of an elementary presentation is
-re-trivialised over any planar base `B` with `k` boundary circles: the bases are identified
-through their embeddings onto `planarModel k` (`baseDiffeo`), which match the boundary circles
-on the nose, so the piece collars and the collars of `B` agree on the zero section
-(`pieceCollar_standardPort_zero`). Collar straightening (`exists_germ_trivialization`) then
-gives a trivialisation over `B` whose collars agree with the piece collars on a sub-collar
-(`exists_standardTriv`). For a split seam this exhibits the solid torus over the round disc
-`discPlanarBase 1` (collar `(t, s) ↦ (3 - 3s/2) t`) and the host over the round pants
-`pantsPlanarBase` (collars `c_l + (r_l ∓ s/4) τ_l t`), near all their boundary tori
-(`exists_standardSplit`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem planarCircleMap_cast {k k' : ℕ} (hk : k = k') (j : Fin k) (t : Circle) :
     planarCircleMap k' (Fin.cast hk j) t = planarCircleMap k j t := by
@@ -40,8 +28,8 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
 
 def baseDiffeo {k : ℕ} (B : PlanarBase.{u} k) (i : Fin E.toTorus.components.count)
     (hk : E.kind i = k) :
-    B.surface.Carrier ≃ₘ⟮SurfaceModel.model B.surface.kind,
-      SurfaceModel.model (E.piece i).base.surface.kind⟯ (E.piece i).base.surface.Carrier :=
+    B.surface.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind,
+      Geometrization.GraphPresentation.SurfaceModel.model (E.piece i).base.surface.kind⟯ (E.piece i).base.surface.Carrier :=
   B.isSmoothEmbedding.diffeomorphOfRangeEq (E.piece i).base.isSmoothEmbedding (by
     rw [B.range_embedding, (E.piece i).base.range_embedding, hk])
 
@@ -52,7 +40,7 @@ theorem embedding_baseDiffeo {k : ℕ} (B : PlanarBase.{u} k)
 
 def standardTriv {k : ℕ} (B : PlanarBase.{u} k) (i : Fin E.toTorus.components.count)
     (hk : E.kind i = k) :
-    (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+    (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       E.toTorus.cutCarrier.model⟯ E.toTorus.components.piece i :=
   ((E.baseDiffeo B i hk).prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)).trans
     (E.piece i).trivialization
@@ -81,7 +69,7 @@ theorem pieceCollar_standardPort_zero {k : ℕ} (B : PlanarBase.{u} k)
 
 theorem exists_standardTriv {k : ℕ} (B : PlanarBase.{u} k)
     (i : Fin E.toTorus.components.count) (hk : E.kind i = k) :
-    ∃ δ > (0 : ℝ), ∃ Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+    ∃ δ > (0 : ℝ), ∃ Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
       B.surface.kind).prod (𝓡 1), E.toTorus.cutCarrier.model⟯ E.toTorus.components.piece i,
         ∀ l p, p ∈ halfCollarSource → p.2.val 0 < δ →
           E.toTorus.pieceCollar i (E.standardPort i hk l) p =
@@ -94,10 +82,10 @@ theorem exists_standardTriv {k : ℕ} (B : PlanarBase.{u} k)
 theorem exists_standardSplit {j : Fin E.toTorus.pairing.count} {b : Bool}
     (h : E.IsSplitSeam j b) :
     ∃ δ > (0 : ℝ),
-      ∃ ΘV : ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+      ∃ ΘV : ((discPlanarBase.{u} 1).surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
         (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1), E.toTorus.cutCarrier.model⟯
           E.toTorus.components.piece (E.seamPiece j b),
-      ∃ ΘH : (pantsPlanarBase.{u}.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model
+      ∃ ΘH : (pantsPlanarBase.{u}.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model
         pantsPlanarBase.{u}.surface.kind).prod (𝓡 1), E.toTorus.cutCarrier.model⟯
           E.toTorus.components.piece (E.hostPiece j b),
         (∀ l p, p ∈ halfCollarSource → p.2.val 0 < δ →
@@ -114,4 +102,4 @@ theorem exists_standardSplit {j : Fin E.toTorus.pairing.count} {b : Bool}
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembraneIteration
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembraneIteration
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -79,10 +83,10 @@ theorem fixed_face_obstacle_mem_roof (R : D.AssignedRefinement)
     (hfix : ∀ x : R.source.space, x.1 ∈ R.fixed.space → g x = R.map x)
     {C : Set (ConeSpace E)} {V B : Finset (ConeSpace E)}
     (hC : D.covered ⊆ C) (hV : convexHull ℝ (V : Set (ConeSpace E)) ⊆ D.membrane)
-    (ha : SimplexAttachment C V B)
+    (ha : DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachment C V B)
     (x : R.source.space) (hx : x.1 ∈ convexHull ℝ (V : Set (ConeSpace E)))
     (hfixed : x.1 ∈ R.fixed.space) (hX : g x ∈ P.obstacle) :
-    x.1 ∈ simplexRoof V B :=
+    x.1 ∈ DifferentialGeometry.Topology.SimplicialComplex.Expansion.simplexRoof V B :=
   ha.inter_subset_roof ⟨hC (R.fixed_obstacle_mem_covered havoid g hfix x (hV hx) hfixed hX), hx⟩
 
 theorem active_face_fixed_avoids_obstacle (R : D.AssignedRefinement)

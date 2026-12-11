@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
-import DifferentialGeometry.Topology.Morse.RegularLevel.Isotopy
+module
 
+public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Isotopy
+
+open DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+
+public section
 
 namespace DifferentialGeometry.Topology.Morse
 
-open Manifold Set ManifoldCellAttachment
-open DifferentialGeometry.Analysis.ODE
-open scoped Manifold ContDiff _root_.Topology
+open _root_.Manifold Set DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 noncomputable section
 
@@ -15,16 +19,16 @@ private theorem morseFunction_value_at_morseChartPoint {m k : ℕ} (hk : k ≤ m
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} {f : M → ℝ}
     (data : MorseChart (m + 1) k hk c I f) : f data.p = c := by
   rw [← data.map_zero]
-  have hnorm := data.normalForm_on 0 (by simpa [CellAttachment.morseNorm] using (le_of_lt data.radius_pos))
+  have hnorm := data.normalForm_on 0 (by simpa [Attachment.ModelCell.morseNorm] using (le_of_lt data.radius_pos))
   rw [hnorm]
-  have hsplit := CellAttachment.morseNormalForm_split hk c (0 : MorseModel (m + 1))
+  have hsplit := Attachment.ModelCell.morseNormalForm_split hk c (0 : MorseModel (m + 1))
   rw [hsplit]
-  have hpos : CellAttachment.posPart hk (0 : MorseModel (m + 1)) = 0 := by
+  have hpos : Attachment.ModelCell.posPart hk (0 : MorseModel (m + 1)) = 0 := by
     ext j
-    simp [CellAttachment.posPart]
-  have hneg : CellAttachment.negPart hk (0 : MorseModel (m + 1)) = 0 := by
+    simp [Attachment.ModelCell.posPart]
+  have hneg : Attachment.ModelCell.negPart hk (0 : MorseModel (m + 1)) = 0 := by
     ext i
-    simp [CellAttachment.negPart]
+    simp [Attachment.ModelCell.negPart]
   rw [hpos, hneg]
   simp
 
@@ -126,11 +130,11 @@ theorem exists_morseRoundedSublevel_diffeomorph_upperSublevel_of_morseChart
     intro x hx
     exact morseSublevelIsotopyFamily_sign_deep hk c ε r δ R₀ R₁ R₁' η data
       (le_of_lt hε) hδ hR₁₂ hR₁₂R hη hx
-  rcases exists_relDiffeomorph_sublevel_of_regularFamily (I := I) F hF ε₀ hε₀
+  rcases exists_relative_sublevel_isotopy_of_regular_homotopy (I := I) F hF ε₀ hε₀
     (isCompact_morseSublevelIsotopyFamily_strip hk c ε r δ R₀ R₁ R₁' a data hf ε₀
       hε hR hR0 hR₁₂ hR₁₂R hR₁₂R' haε hcompact)
     (fun q hq hs => no_critical_morseSublevelIsotopyFamily_strip hk c ε r δ R₀ R₁ R₁' a ε₀ data
-      hε hδ hδr hR hR0 hbig hδR hε₀le hR₁₂ hR₁₂R hR₁₂R' hf haε hunique q.2 hs (x := q.1) hq)
+      hε hδ hR hR0 hbig hδR hε₀le hR₁₂ hR₁₂R hR₁₂R' hf haε hunique q.2 hs (x := q.1) hq)
     D hDcl hDsep hDsign with
     ⟨Φ, Ψ, hΦsm, hΨsm, hDfix, hsub_fwd, hsub_back, hbnd_fwd, hbnd_back,
       hstrict_fwd, hstrict_back, hinv_fwd, hinv_back⟩
@@ -253,7 +257,7 @@ theorem exists_morseRoundedSublevel_diffeomorph_upperSublevel_of_morseChart
     dsimp [d, e, invFun]
     exact (hDfix x hx_global).2
 
-private theorem no_criticalPointAt_above_c_of_uniqueCritical {m : ℕ} {H : Type}
+theorem no_criticalPointAt_above_c_of_uniqueCritical {m : ℕ} {H : Type}
     [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} (f : M → ℝ)
     (p : M) (c : ℝ) (hfp : f p = c) (a hlevel : ℝ)
@@ -457,7 +461,7 @@ private theorem regularFamily_f_sublevel_of_uniqueCritical
       exact le_of_lt h1
     · intro _
       exact le_of_lt h0
-  rcases exists_relDiffeomorph_sublevel_of_regularFamily (I := I) F hF ε₀ hε₀ hstrip hreg
+  rcases exists_relative_sublevel_isotopy_of_regular_homotopy (I := I) F hF ε₀ hε₀ hstrip hreg
     D hDcl hDsep hDsign with
     ⟨Φ, Ψ, hΦsm, hΨsm, hDfix, hsub_fwd, hsub_back, hbnd_fwd, hbnd_back,
       hstrict_fwd, hstrict_back, hinv_fwd, hinv_back⟩
@@ -525,7 +529,6 @@ private theorem regularFamily_f_sublevel_of_uniqueCritical
       dsimp [F]
       simp only [hlevel_one]
       exact sub_nonpos.mpr hy)
-
 
 theorem exists_sublevel_diffeomorph_regularLevels_of_uniqueCriticalPoint
     {m : ℕ} {H : Type} [TopologicalSpace H] {M : Type}
@@ -625,7 +628,6 @@ theorem exists_sublevel_diffeomorph_regularLevels_of_uniqueCriticalPoint
   · intro hy
     dsimp [d, e, invFun]
     exact (hDfix x hx_global).2
-
 
 private theorem morseHandleAdjunction_diffeomorph_upperSublevel_engine
     {m k : ℕ} (hk : k ≤ m + 1)

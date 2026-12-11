@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Analysis.Calculus.SmoothMax
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 

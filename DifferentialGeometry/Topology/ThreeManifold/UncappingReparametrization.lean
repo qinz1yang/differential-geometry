@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.PuncturedUncapping
-import DifferentialGeometry.Topology.ThreeManifold.PuncturedCappingReparametrization
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PuncturedCappingReparametrization
+public import DifferentialGeometry.Topology.ThreeManifold.PuncturedUncapping
+
+@[expose] public section
 
 set_option autoImplicit false
 

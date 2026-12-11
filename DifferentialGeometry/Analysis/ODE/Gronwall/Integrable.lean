@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
+
+public section
+
+section
 
 open MeasureTheory Set
 open scoped Topology

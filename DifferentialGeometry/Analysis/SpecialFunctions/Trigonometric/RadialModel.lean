@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.HyperbolicSine
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import DifferentialGeometry.Analysis.Convex.HyperbolicSine
+
+public section
 
 set_option autoImplicit false
 

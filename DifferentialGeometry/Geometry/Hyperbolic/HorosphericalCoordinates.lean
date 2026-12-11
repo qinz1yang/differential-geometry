@@ -1,18 +1,22 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCoordinates
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCoordinates
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Horospherical
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Hyperbolic
+open DifferentialGeometry.Hyperbolic
 
 local notation "P" => (TopologicalSpace.Opens.mk (Set.Ioi (0 : ℝ)) isOpen_Ioi)
 
-private def positiveLogDiffeomorph (r : ℕ∞ω) : P ≃ₘ^r⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
+def positiveLogDiffeomorph (r : ℕ∞ω) : P ≃ₘ^r⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
   toFun x := Real.log x.val
   invFun t := ⟨Real.exp t, Real.exp_pos t⟩
   left_inv x := Subtype.ext (Real.exp_log x.property)
@@ -25,38 +29,38 @@ private def positiveLogDiffeomorph (r : ℕ∞ω) : P ≃ₘ^r⟮𝓘(ℝ, ℝ),
     exact Real.contDiff_exp.contMDiff
 
 def logCoordsDiffeomorph (m : ℕ) (r : ℕ∞ω := ∞) :
-    HUpper (m + 1) ≃ₘ^r⟮𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))), (𝓘(ℝ, Horizontal m)).prod 𝓘(ℝ, ℝ)⟯ Horizontal m × ℝ :=
-  (coordsDiffeomorph m r).trans
-    ((Diffeomorph.refl (𝓘(ℝ, Horizontal m)) (Horizontal m) r).prodCongr (positiveLogDiffeomorph r))
+    HUpper (m + 1) ≃ₘ^r⟮𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))), (𝓘(ℝ, LorentzModel.Horosphere.Horizontal m)).prod 𝓘(ℝ, ℝ)⟯ LorentzModel.Horosphere.Horizontal m × ℝ :=
+  (LorentzModel.Horosphere.coordsDiffeomorph m r).trans
+    ((Diffeomorph.refl (𝓘(ℝ, LorentzModel.Horosphere.Horizontal m)) (LorentzModel.Horosphere.Horizontal m) r).prodCongr (positiveLogDiffeomorph r))
 
 @[simp] theorem logCoordsDiffeomorph_apply (m : ℕ) (r : ℕ∞ω) (x : HUpper (m + 1)) :
-    logCoordsDiffeomorph m r x = (horizontal x, Real.log (height x)) := rfl
+    logCoordsDiffeomorph m r x = (LorentzModel.Horosphere.horizontal x, Real.log (LorentzModel.Horosphere.height x)) := rfl
 
-@[simp] theorem logCoordsDiffeomorph_symm_apply (m : ℕ) (r : ℕ∞ω) (x : Horizontal m × ℝ) :
-    (logCoordsDiffeomorph m r).symm x = ofCoords x.1 (Real.exp x.2) (Real.exp_pos x.2) := rfl
+@[simp] theorem logCoordsDiffeomorph_symm_apply (m : ℕ) (r : ℕ∞ω) (x : LorentzModel.Horosphere.Horizontal m × ℝ) :
+    (logCoordsDiffeomorph m r).symm x = LorentzModel.Horosphere.ofCoords x.1 (Real.exp x.2) (Real.exp_pos x.2) := rfl
 
-end DifferentialGeometry.Horospherical
+end DifferentialGeometry.Geometry.Hyperbolic
 
 namespace DifferentialGeometry.Hyperboloid
 
-open Horospherical
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
 def horosphericalLogDiffeomorph (m : ℕ) (r : ℕ∞ω := ∞) :
     Hyperboloid (EuclideanSpace ℝ (Fin (m + 1)))
       ≃ₘ^r⟮𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))),
         𝓘(ℝ, Horizontal m × ℝ)⟯ Horizontal m × ℝ where
-  toEquiv := ((hUpperDiffeomorph (m + 1) r).symm.trans (logCoordsDiffeomorph m r)).toEquiv
+  toEquiv := ((hUpperDiffeomorph (m + 1) r).symm.trans (DifferentialGeometry.Geometry.Hyperbolic.logCoordsDiffeomorph m r)).toEquiv
   contMDiff_toFun := by
     rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-    exact ((hUpperDiffeomorph (m + 1) r).symm.trans (logCoordsDiffeomorph m r)).contMDiff
+    exact ((hUpperDiffeomorph (m + 1) r).symm.trans (DifferentialGeometry.Geometry.Hyperbolic.logCoordsDiffeomorph m r)).contMDiff
   contMDiff_invFun := by
     rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-    exact ((hUpperDiffeomorph (m + 1) r).symm.trans (logCoordsDiffeomorph m r)).symm.contMDiff
+    exact ((hUpperDiffeomorph (m + 1) r).symm.trans (DifferentialGeometry.Geometry.Hyperbolic.logCoordsDiffeomorph m r)).symm.contMDiff
 
 @[simp] theorem horosphericalLogDiffeomorph_apply (m : ℕ) (r : ℕ∞ω)
     (x : Hyperboloid (EuclideanSpace ℝ (Fin (m + 1)))) :
     horosphericalLogDiffeomorph m r x =
-      logCoordsDiffeomorph m r ((hUpperDiffeomorph (m + 1) r).symm x) := rfl
+      DifferentialGeometry.Geometry.Hyperbolic.logCoordsDiffeomorph m r ((hUpperDiffeomorph (m + 1) r).symm x) := rfl
 
 @[simp] theorem horosphericalLogDiffeomorph_symm_apply (m : ℕ) (r : ℕ∞ω)
     (p : Horizontal m × ℝ) :
@@ -70,9 +74,17 @@ private theorem horosphericalLogDiffeomorph_symm_time (m : ℕ) (p : Horizontal 
     (ofCoords p.1 (Real.exp p.2) (Real.exp_pos p.2))).time = _
   rw [hUpperIsometryEquiv_time]
   change Hyperbolic.tc (ofCoordsVec p.1 (Real.exp p.2)) = _
-  simp only [ofCoordsVec, Hyperbolic.tc_add, Hyperbolic.tc_smul,
-    MobiusBoundary.tc_horoVec, MobiusBoundary.ptInfty.tc_eq, mul_one,
-    normSq_horizontal, Real.exp_neg]
+  have hleft : Hyperbolic.tc ((Real.exp p.2)⁻¹ • DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.horoVec (fun i => p.1 i)) =
+      (Real.exp p.2)⁻¹ * Hyperbolic.tc (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.horoVec (fun i => p.1 i)) := by
+    simpa only [Hyperbolic.tc, smul_eq_mul] using
+      Pi.smul_apply (Real.exp p.2)⁻¹ (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.horoVec (fun i => p.1 i)) (Sum.inr 0)
+  have hright : Hyperbolic.tc ((Real.exp p.2 / 2) • (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.ptInfty : DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.BoundaryH (m + 1)).val) =
+      (Real.exp p.2 / 2) * Hyperbolic.tc (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.ptInfty : DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.BoundaryH (m + 1)).val := by
+    simpa only [Hyperbolic.tc, smul_eq_mul] using
+      Pi.smul_apply (Real.exp p.2 / 2) (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.ptInfty : DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.BoundaryH (m + 1)).val (Sum.inr 0)
+  rw [ofCoordsVec, Hyperbolic.tc_add, hleft, hright,
+    DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.tc_horoVec, DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.ptInfty.tc_eq, mul_one]
+  simp only [normSq_horizontal, Real.exp_neg]
 
 private theorem horosphericalLogDiffeomorph_symm_space_castSucc (m : ℕ)
     (p : Horizontal m × ℝ) (i : Fin m) :
@@ -81,7 +93,7 @@ private theorem horosphericalLogDiffeomorph_symm_space_castSucc (m : ℕ)
     (ofCoords p.1 (Real.exp p.2) (Real.exp_pos p.2))).space i.castSucc = _
   rw [hUpperIsometryEquiv_space_apply]
   simp only [ofCoords, ofCoordsVec, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-    MobiusBoundary.horoVec_castSucc, MobiusBoundary.ptInfty_val_castSucc,
+    DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.horoVec_castSucc, DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.ptInfty_val_castSucc,
     mul_zero, add_zero, Real.exp_neg]
 
 private theorem horosphericalLogDiffeomorph_symm_space_last (m : ℕ) (p : Horizontal m × ℝ) :
@@ -91,7 +103,7 @@ private theorem horosphericalLogDiffeomorph_symm_space_last (m : ℕ) (p : Horiz
     (ofCoords p.1 (Real.exp p.2) (Real.exp_pos p.2))).space (Fin.last m) = _
   rw [hUpperIsometryEquiv_space_apply]
   simp only [ofCoords, ofCoordsVec, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-    MobiusBoundary.horoVec_last, MobiusBoundary.ptInfty_val_last, mul_one,
+    DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.horoVec_last, DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.ptInfty_val_last, mul_one,
     normSq_horizontal, Real.exp_neg]
 
 private theorem fderiv_horosphericalLogDiffeomorph_symm_space_castSucc (m : ℕ)

@@ -1,8 +1,8 @@
-import Mathlib.Topology.Constructions
+module
 
-/-!
-# ClopenSubtypeFrontier
--/
+public import Mathlib.Topology.Constructions
+
+public section
 
 set_option autoImplicit false
 open Set

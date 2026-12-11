@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import Mathlib.Combinatorics.Graph.Subgraph
-import Mathlib.Combinatorics.Graph.Delete
-import Mathlib.Data.List.Basic
+module
+
+public import Mathlib.Combinatorics.Graph.Subgraph
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Data.List.Basic
+
+@[expose] public section
 
 /-!
 # Walks and paths in a multigraph

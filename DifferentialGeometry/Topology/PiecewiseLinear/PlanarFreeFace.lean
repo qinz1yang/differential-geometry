@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarRelativeDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarRelativeDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
+
+public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise
@@ -88,10 +92,6 @@ theorem iUnion_convexHull_erase_pair_triangle
     _ = segment ℝ (q 0) (q 2) ∪ segment ℝ (q 1) (q 2) := by
       rw [herase0, herase1, Finset.coe_pair, Finset.coe_pair, convexHull_pair,
         convexHull_pair, union_comm]
-
-private theorem mem_planeComplex_cells' (K : PlaneComplex) {s : Finset K.Vertex}
-    (hs : s ∈ K.simplexes) (hcard : s.card = 3) : s ∈ K.cells :=
-  Finset.mem_filter.mpr ⟨hs, hcard⟩
 
 open Classical in
 theorem planeComplexOfSimplicialComplex_eraseTriangle_support
@@ -178,7 +178,7 @@ theorem exists_isPLHomeomorphOn_eraseTriangleComplex_of_frontier_inter
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hr.symm ▸ ht⟩
   have hrcard : r.card = 3 := by rw [← Finset.card_map e, hr, htcard]
   let M := (planeComplexOfSimplicialComplex K).toTriangleMesh
-  let T : M.Triangle := ⟨r, mem_planeComplex_cells' _ hrmem hrcard⟩
+  let T : M.Triangle := ⟨r, mem_planeComplex_cells _ hrmem hrcard⟩
   have hsupport : M.toPlaneComplex.support = K.space :=
     planeComplexOfSimplicialComplex_toTriangleMesh_support K hK
   have hposition : M.position '' (T.1 : Set M.Vertex) = (t : Set Plane) := by
@@ -262,7 +262,7 @@ theorem exists_isPLBall_eraseTriangleComplex_with_intersections
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht₀map.symm ▸ ht₀⟩
   have ht₀card' : t₀'.card = 3 := by rw [← Finset.card_map e, ht₀map, ht₀card]
   let M := (planeComplexOfSimplicialComplex K).toTriangleMesh
-  let T₀ : M.Triangle := ⟨t₀', mem_planeComplex_cells' _ ht₀mem ht₀card'⟩
+  let T₀ : M.Triangle := ⟨t₀', mem_planeComplex_cells _ ht₀mem ht₀card'⟩
   have hsupport : M.toPlaneComplex.support = K.space :=
     planeComplexOfSimplicialComplex_toTriangleMesh_support K hK
   have hcarrier₀ : M.triangleCarrier T₀.1 = convexHull ℝ (t₀ : Set Plane) := by
@@ -342,7 +342,7 @@ theorem exists_isPLBall_eraseTriangleComplex_with_intersections
       change r' ∈ Finset.univ.filter (fun r => r.map e ∈ K.faces)
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hr'.symm ▸ hu⟩
     have hr'card : r'.card = 3 := by rw [← Finset.card_map e, hr', hucard]
-    exact ⟨⟨r', mem_planeComplex_cells' _ hr'simplex hr'card⟩, hr'⟩
+    exact ⟨⟨r', mem_planeComplex_cells _ hr'simplex hr'card⟩, hr'⟩
   let eM : M.Vertex ↪ Plane := ⟨M.position, M.position_injective⟩
   have hintercard (R : M.Triangle) :
       ((R.1.map e) ∩ t).card = (R.1 ∩ T.1).card := by
@@ -378,7 +378,7 @@ theorem exists_isPLBall_eraseTriangleComplex_with_intersections
           simp only [q, TriangleMesh.freeTriangleOrder, Equiv.swap_apply_left]
         rw [hq2, ← hRu]
         exact Finset.mem_map.mpr ⟨M.orderedVertex T hTfree.choose, hv, rfl⟩
-      have hi := TriangleMesh.inter_subset_freeTriangleBaseEdge_of_oneEdgeFree
+      have hi := PiecewiseLinear.inter_subset_freeTriangleBaseEdge_of_oneEdgeFree
         M T hTfree.choose hone R.2 hapex
       refine ⟨?_, ?_⟩
       · rw [← hRu, hintercard]
@@ -408,7 +408,7 @@ theorem exists_isPLBall_eraseTriangleComplex_with_intersections
         change {q 0, q 1} ⊆ u
         rw [← hbaseImage, ← hRu]
         exact Finset.map_subset_map.mpr hbase
-      have hi := TriangleMesh.inter_subset_freeTriangleBaseEdge_of_twoEdgeFree
+      have hi := PiecewiseLinear.inter_subset_freeTriangleBaseEdge_of_twoEdgeFree
         M (hsupport.symm ▸ hK) T hTfree.choose htwo R.2 hbase
       refine ⟨?_, fun _ => ?_⟩
       · rw [← hRu, hintercard]

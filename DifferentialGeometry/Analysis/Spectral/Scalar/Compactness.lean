@@ -1,13 +1,14 @@
-import DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
-import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum
-import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Topology.Sequences
-open DifferentialGeometry.Geometry.Operator
+module
 
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -15,24 +16,21 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis
+
+namespace Spectral.Scalar
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Equivalence
-open DifferentialGeometry.Analysis.Sobolev.EquivalenceReverse
+open DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
@@ -41,14 +39,14 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma eLpNorm_smoothScalar_le_norm_smoothScalar
-    {g : SmoothRiemannianMetric I M} (s : SmoothScalar g) :
+    {g : SmoothRiemannianMetric I M} (s : Elliptic.Regularity.SmoothScalar g) :
     eLpNorm s.toFun 2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤
       ENNReal.ofReal ‖s‖ := by
-  have h_norm_le : ‖smoothToLp (I := I) (M := M) g s‖ ≤ ‖s‖ := s.norm_smoothToLp_le
+  have h_norm_le : ‖Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g s‖ ≤ ‖s‖ := s.norm_smoothToLp_le
   have h_lp_norm_def :
-      ‖smoothToLp (I := I) (M := M) g s‖ =
+      ‖Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g s‖ =
         (eLpNorm s.toFun 2 (riemannianVolumeMeasure (I := I) (M := M) g)).toReal := by
-    rw [smoothToLp_apply]
+    rw [Elliptic.Regularity.LaplacianDomain.smoothToLp_apply]
     rw [Lp.norm_def]
     congr 1
     exact eLpNorm_congr_ae (MemLp.coeFn_toLp s.memLp_two)
@@ -67,8 +65,8 @@ private lemma eLpNorm_smoothScalar_le_norm_smoothScalar
   exact ENNReal.ofReal_le_ofReal h_real
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma SmoothScalar.sqrt_g_inner_grad_memLp_two
-    {g : SmoothRiemannianMetric I M} (s : SmoothScalar g) :
+private lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.sqrt_g_inner_grad_memLp_two
+    {g : SmoothRiemannianMetric I M} (s : Elliptic.Regularity.SmoothScalar g) :
     MemLp (fun x : M => Real.sqrt
         (g.inner x ((gradG (I := I) g ⟨s.toFun, s.smooth⟩ :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
@@ -88,7 +86,7 @@ private lemma SmoothScalar.sqrt_g_inner_grad_memLp_two
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma eLpNorm_sqrt_g_inner_grad_le_norm_smoothScalar
-    {g : SmoothRiemannianMetric I M} (s : SmoothScalar g) :
+    {g : SmoothRiemannianMetric I M} (s : Elliptic.Regularity.SmoothScalar g) :
     eLpNorm (fun x : M => Real.sqrt
         (g.inner x ((gradG (I := I) g ⟨s.toFun, s.smooth⟩ :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
@@ -130,7 +128,7 @@ private lemma eLpNorm_sqrt_g_inner_grad_le_norm_smoothScalar
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
         ((gradG (I := I) g ⟨s.toFun, s.smooth⟩ :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) :=
-      SmoothRiemannianMetric_inner_self_nonneg g x _
+      metric_inner_self_nonneg g x _
     rw [hf_def]
     rw [show Real.sqrt _ * Real.sqrt _ = (Real.sqrt _) ^ 2 from (sq _).symm]
     exact Real.sq_sqrt hnn
@@ -183,33 +181,32 @@ private lemma eLpNorm_sqrt_g_inner_grad_le_norm_smoothScalar
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma exists_smooth_close_to_H1 (g : SmoothRiemannianMetric I M)
-    (v : H1Compl g) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ s : SmoothScalar g, ‖v - smoothToH1Compl (I := I) (M := M) g s‖ < δ := by
-  have h_dense : DenseRange (smoothToH1Compl (I := I) (M := M) g) :=
-    denseRange_smoothToH1Compl (I := I) (M := M) g
+    (v : Elliptic.Regularity.H1Compl g) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ s : Elliptic.Regularity.SmoothScalar g, ‖v - Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g s‖ < δ := by
+  have h_dense : DenseRange (Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g) :=
+    Elliptic.Operator.denseRange_smoothToH1Compl (I := I) (M := M) g
   rw [denseRange_iff_closure_range, Set.eq_univ_iff_forall] at h_dense
-  have hv_in : v ∈ closure (Set.range (smoothToH1Compl (I := I) (M := M) g)) :=
+  have hv_in : v ∈ closure (Set.range (Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g)) :=
     h_dense v
   rw [Metric.mem_closure_iff] at hv_in
   obtain ⟨q, ⟨s, hs_eq⟩, hs_close⟩ := hv_in δ hδ
   refine ⟨s, ?_⟩
-  rw [show smoothToH1Compl (I := I) (M := M) g s = q from hs_eq]
+  rw [show Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g s = q from hs_eq]
   rw [dist_eq_norm] at hs_close
   exact hs_close
 
-
 theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
-    IsCompactOperator (H1ComplToLp (I := I) (M := M) g) := by
+    IsCompactOperator (Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g) := by
   classical
   have h_iff := isCompactOperator_iff_isCompact_closure_image_closedBall
-      (H1ComplToLp (I := I) (M := M) g : H1Compl g →ₗ[ℝ]
+      (Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g : Elliptic.Regularity.H1Compl g →ₗ[ℝ]
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) zero_lt_one
   refine h_iff.mpr ?_
   rw [isCompact_iff_isSeqCompact]
-  set T : H1Compl g →L[ℝ] Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    H1ComplToLp (I := I) (M := M) g with hT_def
+  set T : Elliptic.Regularity.H1Compl g →L[ℝ] Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
+    Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g with hT_def
   intro y hy_in_closure
-  have h_choose_z : ∀ n : ℕ, ∃ z ∈ T '' Metric.closedBall (0 : H1Compl g) 1,
+  have h_choose_z : ∀ n : ℕ, ∃ z ∈ T '' Metric.closedBall (0 : Elliptic.Regularity.H1Compl g) 1,
       dist (y n) z < 1 / (n + 1 : ℝ) := by
     intro n
     have h_pos : (0 : ℝ) < 1 / (n + 1) := by positivity
@@ -218,29 +215,29 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
     exact hy_n _ h_pos
   choose z hz_mem hz_close using h_choose_z
   have h_choose_x : ∀ n : ℕ,
-      ∃ x ∈ Metric.closedBall (0 : H1Compl g) 1, T x = z n := fun n => hz_mem n
+      ∃ x ∈ Metric.closedBall (0 : Elliptic.Regularity.H1Compl g) 1, T x = z n := fun n => hz_mem n
   choose x hx_mem hx_eq using h_choose_x
-  have h_choose_s : ∀ n : ℕ, ∃ s : SmoothScalar g,
-      ‖x n - smoothToH1Compl (I := I) (M := M) g s‖ < 1 / (n + 1 : ℝ) := by
+  have h_choose_s : ∀ n : ℕ, ∃ s : Elliptic.Regularity.SmoothScalar g,
+      ‖x n - Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g s‖ < 1 / (n + 1 : ℝ) := by
     intro n
     have h_pos : (0 : ℝ) < 1 / (n + 1) := by positivity
     exact exists_smooth_close_to_H1 (I := I) (M := M) g (x n) h_pos
   choose s hs_close using h_choose_s
   have h_xn_norm : ∀ n : ℕ, ‖x n‖ ≤ 1 := by
     intro n
-    have hxn_mem : x n ∈ Metric.closedBall (0 : H1Compl g) 1 := hx_mem n
+    have hxn_mem : x n ∈ Metric.closedBall (0 : Elliptic.Regularity.H1Compl g) 1 := hx_mem n
     rw [Metric.mem_closedBall, dist_zero_right] at hxn_mem
     exact hxn_mem
   have h_s_isometric : ∀ n : ℕ,
-      ‖smoothToH1Compl (I := I) (M := M) g (s n)‖ = ‖s n‖ := by
+      ‖Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s n)‖ = ‖s n‖ := by
     intro n
-    rw [smoothToH1Compl_apply]
+    rw [Elliptic.Regularity.smoothToH1Compl_apply]
     exact UniformSpace.Completion.norm_coe (s n)
   have h_sn_norm_le_two : ∀ n : ℕ, ‖s n‖ ≤ 2 := by
     intro n
     have h_iso := h_s_isometric n
-    have h_close : ‖x n - smoothToH1Compl (I := I) (M := M) g (s n)‖ ≤ 1 := by
-      have h_lt : ‖x n - smoothToH1Compl (I := I) (M := M) g (s n)‖ < 1 / (n + 1) :=
+    have h_close : ‖x n - Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s n)‖ ≤ 1 := by
+      have h_lt : ‖x n - Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s n)‖ < 1 / (n + 1) :=
         hs_close n
       have h_inv_le_one : (1 : ℝ) / (n + 1) ≤ 1 := by
         rw [div_le_one (by positivity)]
@@ -248,20 +245,14 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
         linarith
       linarith
     have h_xn_le : ‖x n‖ ≤ 1 := h_xn_norm n
-    have h_tri : ‖smoothToH1Compl (I := I) (M := M) g (s n)‖ ≤
-        ‖x n‖ + ‖x n - smoothToH1Compl (I := I) (M := M) g (s n)‖ := by
-      have h_id : smoothToH1Compl (I := I) (M := M) g (s n) =
-          x n - (x n - smoothToH1Compl (I := I) (M := M) g (s n)) := by
-        abel
-      have h_norm_le : ‖x n - (x n - smoothToH1Compl (I := I) (M := M) g (s n))‖ ≤
-          ‖x n‖ + ‖x n - smoothToH1Compl (I := I) (M := M) g (s n)‖ :=
-        norm_sub_le (x n) (x n - smoothToH1Compl (I := I) (M := M) g (s n))
-      have h_id' : ‖smoothToH1Compl (I := I) (M := M) g (s n)‖ =
-          ‖x n - (x n - smoothToH1Compl (I := I) (M := M) g (s n))‖ := by
-        rw [← h_id]
-      rw [h_id']
-      exact h_norm_le
-    have h_smooth_le : ‖smoothToH1Compl (I := I) (M := M) g (s n)‖ ≤ 2 := by linarith
+    have h_tri : ‖Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s n)‖ ≤
+        ‖x n‖ + ‖x n - Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s n)‖ := by
+      calc ‖Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s n)‖
+          = ‖x n - (x n - Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s n))‖ := by
+              rw [sub_sub_cancel]
+        _ ≤ ‖x n‖ + ‖x n - Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s n)‖ :=
+          norm_sub_le _ _
+    have h_smooth_le : ‖Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s n)‖ ≤ 2 := by linarith
     rw [← h_iso]
     exact h_smooth_le
   have h_two_ne_top : (2 : ℝ≥0∞) ≠ ⊤ := by norm_num
@@ -312,8 +303,7 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
     have h_step :
         wkpNormChart (I := I) (M := M) 1 2 (s n).toFun ≤
           ENNReal.ofReal C₀ * ENNReal.ofReal (2 + 2) := by
-      refine h.trans ?_
-      gcongr
+      exact h.trans (_root_.mul_le_mul_of_nonneg_left h_chain zero_le)
     have h_mul : ENNReal.ofReal C₀ * ENNReal.ofReal (2 + 2) =
         ENNReal.ofReal (C₀ * (2 + 2)) :=
       (ENNReal.ofReal_mul hC₀_nn).symm
@@ -323,16 +313,11 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
     exact h_step
   have h_sn_meas : ∀ n : ℕ, Measurable (s n).toFun := fun n =>
     (s n).smooth.continuous.measurable
-  have h_one_le_ofReal_two : (1 : ℝ≥0∞) ≤ ENNReal.ofReal 2 := by
-    rw [show (1 : ℝ≥0∞) = ENNReal.ofReal 1 by simp]
-    exact ENNReal.ofReal_le_ofReal (by norm_num)
   have h_sn_memWkp : ∀ n : ℕ, MemWkpChart
       (I := I) (M := M) 1 (ENNReal.ofReal 2) (s n).toFun := fun n =>
     MemWkpChart_of_contMDiff
-      (I := I) (M := M) h_one_le_ofReal_two (s n).smooth
+      (I := I) (M := M) (s n).smooth
   have h_two_eq : ENNReal.ofReal (2 : ℝ) = (2 : ℝ≥0∞) := by
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num,
-        ENNReal.ofReal_natCast]
     norm_num
   have h_wkp_bound' : ∀ n : ℕ,
       wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal 2) (s n).toFun ≤
@@ -341,11 +326,11 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
     rw [h_two_eq]
     exact h_wkp_bound n
   obtain ⟨φ, hφ_mono, u_lim, hu_lim_memLp_pou, hu_lim_tendsto_pou⟩ :=
-    rellich_kondrachov_chart_seq
+    Sobolev.Manifold.Rellich.rellich_kondrachov_chart_seq
       (I := I) (M := M) g (p := 2) (by norm_num) h_sn_meas h_sn_memWkp h_wkp_bound'
   have h_pou_eq_g :
-      DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) =
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I) g
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) =
       riemannianVolumeMeasure (I := I) (M := M) g :=
     (riemannianVolumeMeasure_def (I := I) (M := M) g).symm
   rw [h_pou_eq_g] at hu_lim_memLp_pou
@@ -355,7 +340,7 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
   set L : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
     hu_lim_memLp_pou.toLp u_lim with hL_def
   have h_smooth_tendsto :
-      Tendsto (fun k => smoothToLp (I := I) (M := M) g (s (φ k))) atTop (𝓝 L) := by
+      Tendsto (fun k => Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k))) atTop (𝓝 L) := by
     have h := (Lp.tendsto_Lp_iff_tendsto_eLpNorm''
         (f := fun k => (s (φ k)).toFun)
         (f_ℒp := fun k => (s (φ k)).memLp_two)
@@ -363,40 +348,40 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
         (f_lim_ℒp := hu_lim_memLp_pou)).mpr hu_lim_tendsto_pou
     rw [hL_def]
     refine h.congr' (Filter.Eventually.of_forall fun k ↦ ?_)
-    exact smoothToLp_apply (I := I) (M := M) g (s (φ k))
+    exact Elliptic.Regularity.LaplacianDomain.smoothToLp_apply (I := I) (M := M) g (s (φ k))
   have h_y_tendsto : Tendsto (fun k => y (φ k)) atTop (𝓝 L) := by
     rw [tendsto_iff_dist_tendsto_zero]
     refine squeeze_zero (f := fun k : ℕ =>
         dist (y (φ k)) L) (fun k => dist_nonneg)
       (g := fun k : ℕ => 2 * (1 / ((k : ℝ) + 1)) +
-              dist (smoothToLp (I := I) (M := M) g (s (φ k))) L)
+              dist (Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k))) L)
       (fun k => ?_)
       ?_
     · have h_t1 : dist (y (φ k)) L ≤
           dist (y (φ k)) (z (φ k)) + dist (z (φ k)) L := dist_triangle _ _ _
       have h_t2 : dist (z (φ k)) L ≤
-          dist (z (φ k)) (smoothToLp (I := I) (M := M) g (s (φ k))) +
-            dist (smoothToLp (I := I) (M := M) g (s (φ k))) L :=
+          dist (z (φ k)) (Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k))) +
+            dist (Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k))) L :=
         dist_triangle _ _ _
       have h_yz : dist (y (φ k)) (z (φ k)) < 1 / ((φ k : ℝ) + 1) :=
         hz_close (φ k)
-      have hT_s_eq : smoothToLp (I := I) (M := M) g (s (φ k)) =
-          T (smoothToH1Compl (I := I) (M := M) g (s (φ k))) := by
+      have hT_s_eq : Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k)) =
+          T (Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s (φ k))) := by
         rw [hT_def]
-        exact (H1ComplToLp_smoothToH1Compl (I := I) (M := M) g (s (φ k))).symm
-      have h_zS_eq : z (φ k) - smoothToLp (I := I) (M := M) g (s (φ k)) =
-          T (x (φ k) - smoothToH1Compl (I := I) (M := M) g (s (φ k))) := by
+        exact (Elliptic.Regularity.LaplacianDomain.H1ComplToLp_smoothToH1Compl (I := I) (M := M) g (s (φ k))).symm
+      have h_zS_eq : z (φ k) - Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k)) =
+          T (x (φ k) - Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s (φ k))) := by
         rw [← hx_eq (φ k), hT_s_eq, ← T.map_sub]
-      have h_zS_dist : dist (z (φ k)) (smoothToLp (I := I) (M := M) g (s (φ k))) =
-          ‖T (x (φ k) - smoothToH1Compl (I := I) (M := M) g (s (φ k)))‖ := by
+      have h_zS_dist : dist (z (φ k)) (Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k))) =
+          ‖T (x (φ k) - Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s (φ k)))‖ := by
         rw [dist_eq_norm]
         rw [h_zS_eq]
-      have h_zS_le : dist (z (φ k)) (smoothToLp (I := I) (M := M) g (s (φ k))) ≤
-          ‖x (φ k) - smoothToH1Compl (I := I) (M := M) g (s (φ k))‖ := by
+      have h_zS_le : dist (z (φ k)) (Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k))) ≤
+          ‖x (φ k) - Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s (φ k))‖ := by
         rw [h_zS_dist]
         rw [hT_def]
         exact norm_H1ComplToLp_apply_le (I := I) (M := M) g _
-      have h_xs_lt : ‖x (φ k) - smoothToH1Compl (I := I) (M := M) g (s (φ k))‖ <
+      have h_xs_lt : ‖x (φ k) - Elliptic.Regularity.smoothToH1Compl (I := I) (M := M) g (s (φ k))‖ <
           1 / ((φ k : ℝ) + 1) :=
         hs_close (φ k)
       have h_phi_ge : (k : ℝ) + 1 ≤ (φ k : ℝ) + 1 := by
@@ -414,24 +399,24 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
         dist (y (φ k)) L
             ≤ dist (y (φ k)) (z (φ k)) + dist (z (φ k)) L := h_t1
         _ ≤ dist (y (φ k)) (z (φ k)) +
-              (dist (z (φ k)) (smoothToLp (I := I) (M := M) g (s (φ k))) +
-                dist (smoothToLp (I := I) (M := M) g (s (φ k))) L) :=
+              (dist (z (φ k)) (Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k))) +
+                dist (Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k))) L) :=
               add_le_add le_rfl h_t2
         _ ≤ 1 / ((φ k : ℝ) + 1) + 1 / ((φ k : ℝ) + 1) +
-              dist (smoothToLp (I := I) (M := M) g (s (φ k))) L := by
-              have hzS_lt : dist (z (φ k)) (smoothToLp (I := I) (M := M) g (s (φ k))) <
+              dist (Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k))) L := by
+              have hzS_lt : dist (z (φ k)) (Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k))) <
                   1 / ((φ k : ℝ) + 1) := lt_of_le_of_lt h_zS_le h_xs_lt
-              linarith [le_of_lt h_yz, le_of_lt hzS_lt]
+              linarith only [h_yz, hzS_lt]
         _ ≤ 1 / ((k : ℝ) + 1) + 1 / ((k : ℝ) + 1) +
-              dist (smoothToLp (I := I) (M := M) g (s (φ k))) L := by
-              linarith
+              dist (Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k))) L :=
+              _root_.add_le_add (_root_.add_le_add h_inv_le h_inv_le) (le_refl _)
         _ = 2 * (1 / ((k : ℝ) + 1)) +
-              dist (smoothToLp (I := I) (M := M) g (s (φ k))) L := by ring
+              dist (Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k))) L := by ring
     · have h1 : Tendsto (fun k : ℕ => 2 * (1 / ((k : ℝ) + 1))) atTop (𝓝 0) := by
         rw [show (0 : ℝ) = 2 * 0 by ring]
         exact (tendsto_const_nhds (x := (2 : ℝ))).mul tendsto_one_div_add_atTop_nhds_zero_nat
       have h2 : Tendsto (fun k : ℕ =>
-          dist (smoothToLp (I := I) (M := M) g (s (φ k))) L) atTop (𝓝 0) :=
+          dist (Elliptic.Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g (s (φ k))) L) atTop (𝓝 0) :=
         tendsto_iff_dist_tendsto_zero.mp h_smooth_tendsto
       rw [show (0 : ℝ) = 0 + 0 by ring]
       exact h1.add h2
@@ -442,26 +427,26 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
 theorem resolventL2_isCompactOperator (g : SmoothRiemannianMetric I M) :
     IsCompactOperator (resolventL2 (I := I) (M := M) g) := by
   have h_eq : (resolventL2 (I := I) (M := M) g : _ → _) =
-      (H1ComplToLp (I := I) (M := M) g) ∘ (resolvent (I := I) (M := M) g) := by
+      (Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g) ∘ (Elliptic.Operator.resolvent (I := I) (M := M) g) := by
     funext f
     rw [resolventL2_apply]
     rfl
   rw [show (resolventL2 (I := I) (M := M) g : _ → _) =
-        (fun v => (H1ComplToLp (I := I) (M := M) g) v) ∘
-          (fun f => (resolvent (I := I) (M := M) g) f) from h_eq]
+        (fun v => (Elliptic.Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g) v) ∘
+          (fun f => (Elliptic.Operator.resolvent (I := I) (M := M) g) f) from h_eq]
   exact (H1ComplToLp_isCompactOperator (I := I) (M := M) g).comp_clm
-    (resolvent (I := I) (M := M) g)
+    (Elliptic.Operator.resolvent (I := I) (M := M) g)
 
 theorem resolventEigenspace_finiteDim_of_eigenvalue_ne_zero
     (g : SmoothRiemannianMetric I M)
     {μ : ℝ} (hμ : μ ≠ 0) :
-    FiniteDimensional ℝ (resolventEigenspace (I := I) (M := M) g μ) :=
+    FiniteDimensional ℝ (Spectrum.resolventEigenspace (I := I) (M := M) g μ) :=
   resolventEigenspace_finiteDim (I := I) (M := M) g
     (resolventL2_isCompactOperator (I := I) (M := M) g) hμ
 
 theorem resolventEigenspaces_iSup_orthogonal_eq_bot_on_closed
     (g : SmoothRiemannianMetric I M) :
-    (⨆ μ : ℝ, resolventEigenspace (I := I) (M := M) g μ)ᗮ = ⊥ :=
+    (⨆ μ : ℝ, Spectrum.resolventEigenspace (I := I) (M := M) g μ)ᗮ = ⊥ :=
   resolventEigenspaces_iSup_orthogonal_eq_bot (I := I) (M := M) g
     (resolventL2_isCompactOperator (I := I) (M := M) g)
 
@@ -473,8 +458,8 @@ theorem resolvent_eigenvalues_finite_above_on_closed
   resolvent_eigenvalues_finite_above (I := I) (M := M) g
     (resolventL2_isCompactOperator (I := I) (M := M) g) hε
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+end Spectral.Scalar
+
+end DifferentialGeometry.Analysis
 
 end

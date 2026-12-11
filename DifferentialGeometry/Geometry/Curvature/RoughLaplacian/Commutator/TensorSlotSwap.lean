@@ -1,20 +1,21 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.SecondCovariantDerivativeEvaluation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.SecondCovariantDerivativeEvaluation
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.TensorMultilinear
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [normedAddCommGroupE : NormedAddCommGroup E] [normedSpaceE : NormedSpace ℝ E]
   [finiteDimensionalE : FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -23,14 +24,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
-private noncomputable def chooseCcThrough (g : SmoothRiemannianMetric I M) (r a : ℕ) (x : M)
+noncomputable def chooseCcThrough (g : SmoothRiemannianMetric I M) (r a : ℕ) (x : M)
     (T : TensorRSSpace r a I x) : SmoothCcTensor g r a where
   toSection :=
     letI : NormedAddCommGroup (TensorRSModel r a ℝ E) :=
-      Tensor0SBundle.tensorRSModelNormedAddCommGroup r a
-    letI : NormedSpace ℝ (TensorRSModel r a ℝ E) := Tensor0SBundle.tensorRSModelNormedSpace r a
+      TensorField.tensorRSModelNormedAddCommGroup r a
+    letI : NormedSpace ℝ (TensorRSModel r a ℝ E) := TensorField.tensorRSModelNormedSpace r a
     Classical.choose (ContMDiffSection.exists_eq_at (I := I) (F := TensorRSModel r a ℝ E)
       (V := fun z : M => TensorRSSpace r a I z) (n := (⊤ : ℕ∞)) x T)
   hasCompactSupport := HasCompactSupport.of_compactSpace _
@@ -41,17 +42,17 @@ private lemma chooseCcThrough_eq (g : SmoothRiemannianMetric I M) (r a : ℕ) (x
     (T : TensorRSSpace r a I x) :
     (chooseCcThrough (I := I) (M := M) g r a x T).toSection x = T :=
   letI : NormedAddCommGroup (TensorRSModel r a ℝ E) :=
-    Tensor0SBundle.tensorRSModelNormedAddCommGroup r a
-  letI : NormedSpace ℝ (TensorRSModel r a ℝ E) := Tensor0SBundle.tensorRSModelNormedSpace r a
+    TensorField.tensorRSModelNormedAddCommGroup r a
+  letI : NormedSpace ℝ (TensorRSModel r a ℝ E) := TensorField.tensorRSModelNormedSpace r a
   Classical.choose_spec (ContMDiffSection.exists_eq_at (I := I) (F := TensorRSModel r a ℝ E)
     (V := fun z : M => TensorRSSpace r a I z) (n := (⊤ : ℕ∞)) x T)
 
 noncomputable def curryLastTwoTensorSlots (r t : ℕ) (x : M) (T : TensorRSSpace r (t + 2) I x) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TensorRSSpace r t I x :=
-  (((covGradBundleEquiv (I := I) (M := M) r t x).symm :
+  (((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r t x).symm :
       TensorRSSpace r (t + 1) I x ≃L[ℝ] (TangentSpace I x →L[ℝ] TensorRSSpace r t I x))
         : TensorRSSpace r (t + 1) I x →L[ℝ] (TangentSpace I x →L[ℝ] TensorRSSpace r t I x)).comp
-    ((covGradBundleEquiv (I := I) (M := M) r (t + 1) x).symm T)
+    ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r (t + 1) x).symm T)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -64,14 +65,14 @@ lemma twoSlotPeel_eval (r t : ℕ) (x : M) (T : TensorRSSpace r (t + 2) I x)
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (t + 2) I x from T) D)
         (Fin.cons u (Fin.cons w m)) := by
   have h1 : curryLastTwoTensorSlots (I := I) (M := M) r t x T u w =
-      (covGradBundleEquiv (I := I) (M := M) r t x).symm
-        ((covGradBundleEquiv (I := I) (M := M) r (t + 1) x).symm T u) w := by
+      (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r t x).symm
+        ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r (t + 1) x).symm T u) w := by
     rw [curryLastTwoTensorSlots, ContinuousLinearMap.comp_apply]
     rfl
   rw [h1]
-  rw [covGradBundleEquiv_symm_apply_eval (I := I) (M := M) r t x
-    ((covGradBundleEquiv (I := I) (M := M) r (t + 1) x).symm T u) w D m]
-  exact covGradBundleEquiv_symm_apply_eval (I := I) (M := M) r (t + 1) x T u D (Fin.cons w m)
+  rw [Reindexing.covGradBundleEquiv_symm_apply_eval (I := I) (M := M) r t x
+    ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r (t + 1) x).symm T u) w D m]
+  exact Reindexing.covGradBundleEquiv_symm_apply_eval (I := I) (M := M) r (t + 1) x T u D (Fin.cons w m)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -80,7 +81,7 @@ lemma twoSlotPeel_add (r t : ℕ) (x : M) (T T' : TensorRSSpace r (t + 2) I x) :
       curryLastTwoTensorSlots (I := I) (M := M) r t x T + curryLastTwoTensorSlots (I := I) (M := M)
         r t x T' := by
   rw [curryLastTwoTensorSlots, curryLastTwoTensorSlots, curryLastTwoTensorSlots,
-    map_add ((covGradBundleEquiv (I := I) (M := M) r (t + 1) x).symm) T T',
+    map_add ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r (t + 1) x).symm) T T',
     ContinuousLinearMap.comp_add]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -89,7 +90,7 @@ lemma twoSlotPeel_smul (r t : ℕ) (x : M) (c : ℝ) (T : TensorRSSpace r (t + 2
     curryLastTwoTensorSlots (I := I) (M := M) r t x (c • T) =
       c • curryLastTwoTensorSlots (I := I) (M := M) r t x T := by
   rw [curryLastTwoTensorSlots, curryLastTwoTensorSlots,
-    map_smul ((covGradBundleEquiv (I := I) (M := M) r (t + 1) x).symm) c T,
+    map_smul ((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r (t + 1) x).symm) c T,
     ContinuousLinearMap.comp_smul]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -101,23 +102,10 @@ lemma tangentSpaceFiniteDimensional {x : M} :
   unfold TangentSpace
   exact finiteDimensionalE
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-omit [IsManifold I ∞ M] in
-omit finiteDimensionalE in
-lemma tangentSpaceT2 [T2Space E] {x : M} : T2Space (TangentSpace I x) := by
-  exact (tangentSpaceModelContinuousLinearEquiv (I := I) x).toHomeomorph.symm.t2Space
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma tensorRSSpaceFiniteDimensional {r t : ℕ} {x : M} :
     FiniteDimensional ℝ (TensorRSSpace r t I x) := by
-  unfold TensorRSSpace
-  infer_instance
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma tensorRSSpaceT2 {r t : ℕ} {x : M} : T2Space (TensorRSSpace r t I x) := by
   unfold TensorRSSpace
   infer_instance
 
@@ -126,8 +114,6 @@ noncomputable def tangentBilinFlip {r t : ℕ} {x : M}
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TensorRSSpace r t I x :=
   haveI : FiniteDimensional ℝ (TangentSpace I x) :=
     tangentSpaceFiniteDimensional (I := I) (M := M)
-  haveI : T2Space (TangentSpace I x) := tangentSpaceT2 (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r t I x) := tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun a => LinearMap.toContinuousLinearMap
         { toFun := fun b => P b a
@@ -183,46 +169,57 @@ private lemma tangentBilinFlip_smul {r t : ℕ} {x : M} (c : ℝ)
 noncomputable def swapTwoCurryFib (r t : ℕ) (x : M)
     (T : TensorRSSpace r (t + 2) I x) :
     TangentSpace I x →L[ℝ] TensorRSSpace r (t + 1) I x :=
-  (((covGradBundleEquiv (I := I) (M := M) r t x) :
+  (((Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r t x) :
       (TangentSpace I x →L[ℝ] TensorRSSpace r t I x) ≃L[ℝ] TensorRSSpace r (t + 1) I x) :
         (TangentSpace I x →L[ℝ] TensorRSSpace r t I x) →L[ℝ]
           TensorRSSpace r (t + 1) I x).comp
     (tangentBilinFlip (I := I) (M := M)
       (curryLastTwoTensorSlots (I := I) (M := M) r t x T))
 
+private lemma continuousLinearEquiv_comp_apply {A B C : Type*}
+    [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
+    [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C]
+    [Module ℝ A] [Module ℝ B] [Module ℝ C]
+    (e : B ≃L[ℝ] C) (f : A →L[ℝ] B) (v : A) :
+    ((e : B →L[ℝ] C).comp f) v = e (f v) :=
+  ContinuousLinearMap.comp_apply _ _ v
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma swapTwoCurryFib_apply (r t : ℕ) (x : M)
     (T : TensorRSSpace r (t + 2) I x) (v : TangentSpace I x) :
     swapTwoCurryFib (I := I) (M := M) r t x T v =
-      covGradBundleEquiv (I := I) (M := M) r t x
+      Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r t x
         (tangentBilinFlip (I := I) (M := M)
-          (curryLastTwoTensorSlots (I := I) (M := M) r t x T) v) := rfl
+          (curryLastTwoTensorSlots (I := I) (M := M) r t x T) v) := by
+  exact continuousLinearEquiv_comp_apply
+    (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r t x)
+    (tangentBilinFlip (I := I) (M := M)
+      (curryLastTwoTensorSlots (I := I) (M := M) r t x T)) v
 
 noncomputable def swapTwoFib (r t : ℕ) (x : M) :
     TensorRSSpace r (t + 2) I x →L[ℝ] TensorRSSpace r (t + 2) I x :=
   haveI : FiniteDimensional ℝ (TensorRSSpace r (t + 2) I x) :=
     tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r (t + 2) I x) := tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun T =>
-        covGradBundleEquiv (I := I) (M := M) r (t + 1) x
+        Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r (t + 1) x
           (swapTwoCurryFib (I := I) (M := M) r t x T)
       map_add' := fun T T' => by
         rw [swapTwoCurryFib, swapTwoCurryFib, swapTwoCurryFib,
           twoSlotPeel_add, tangentBilinFlip_add, ContinuousLinearMap.comp_add,
-          map_add (covGradBundleEquiv (I := I) (M := M) r (t + 1) x)]
+          map_add (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r (t + 1) x)]
       map_smul' := fun c T => by
         rw [swapTwoCurryFib, swapTwoCurryFib,
           twoSlotPeel_smul, tangentBilinFlip_smul, ContinuousLinearMap.comp_smul,
-          map_smul (covGradBundleEquiv (I := I) (M := M) r (t + 1) x)]
+          map_smul (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r (t + 1) x)]
         rfl }
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma swapTwoFib_apply (r t : ℕ) (x : M) (T : TensorRSSpace r (t + 2) I x) :
     swapTwoFib (I := I) (M := M) r t x T =
-      covGradBundleEquiv (I := I) (M := M) r (t + 1) x
+      Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r (t + 1) x
         (swapTwoCurryFib (I := I) (M := M) r t x T) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -236,17 +233,17 @@ lemma swapTwoFib_eval (r t : ℕ) (x : M) (T : TensorRSSpace r (t + 2) I x)
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (t + 2) I x from T) D)
         (Fin.cons b (Fin.cons a m)) := by
   rw [swapTwoFib_apply]
-  rw [covGradBundleEquiv_apply_eval (I := I) (M := M) r (t + 1) x _ D
+  rw [Reindexing.covGradBundleEquiv_apply_eval (I := I) (M := M) r (t + 1) x _ D
     (Fin.cons a (Fin.cons b m))]
   simp only [Fin.cons_zero]
-  rw [vecTail_cons a (Fin.cons b m)]
-  rw [show swapTwoCurryFib (I := I) (M := M) r t x T a =
-    covGradBundleEquiv (I := I) (M := M) r t x
-      (tangentBilinFlip (I := I) (M := M) (curryLastTwoTensorSlots (I := I) (M := M) r t x T) a)
-    from rfl]
-  rw [covGradBundleEquiv_apply_eval (I := I) (M := M) r t x _ D (Fin.cons b m)]
+  have htail : Matrix.vecTail (Fin.cons a (Fin.cons b m)) = Fin.cons b m :=
+    Matrix.tail_cons a (Fin.cons b m)
+  rw [htail]
+  rw [swapTwoCurryFib_apply]
+  rw [Reindexing.covGradBundleEquiv_apply_eval (I := I) (M := M) r t x _ D (Fin.cons b m)]
   simp only [Fin.cons_zero]
-  rw [vecTail_cons b m]
+  have htail : Matrix.vecTail (Fin.cons b m) = m := Matrix.tail_cons b m
+  rw [htail]
   rw [tangentBilinFlip_apply]
   exact twoSlotPeel_eval (I := I) (M := M) r t x T b a D m
 

@@ -1,16 +1,57 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedGeodesicEquation
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Topology.VectorBundle.Compactness
-import Mathlib.Topology.Sequences
+module
 
-/-!
-# Compact initial tangent extraction for the original converging metrics
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedGeodesicEquation
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+public import DifferentialGeometry.Topology.VectorBundle.Compactness
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Filter.CountablyGenerated
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.Sequences
 
-Covariant order-zero convergence bounds the actual unit vectors in the fixed native bundle norm.
-Compactness and continuity give a genuine unit limit in that same tangent bundle. The inverse
-partial-diffeomorphism adapter retains the original target vectors and derivative-square metric.
--/
+public section
 
 set_option autoImplicit false
 
@@ -19,17 +60,17 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T3Space N] in
 private theorem tangent_firstCountable : FirstCountableTopology (TangentBundle I N) := by
@@ -72,7 +113,7 @@ private theorem metricUnit_quad_tendsto
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_metricUnit_tangent_subsequence
     (hSeq : ℕ → SmoothRiemannianMetric I N) (hInf : SmoothRiemannianMetric I N)
-    (hNorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm hInf)
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm hInf)
     {C : Set N} (hC : IsCompact C)
     (hconv : MetricCPConvergenceOn C 0 hSeq hInf hInf)
     (x : ℕ → TangentBundle I N) (hx : ∀ i, (x i).proj ∈ C)
@@ -105,7 +146,7 @@ theorem exists_inverse_metricUnit_tangent_subsequence
     {M : ℕ → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I ∞ (M i)]
     (hSeq : ℕ → SmoothRiemannianMetric I N) (hInf : SmoothRiemannianMetric I N)
-    (hNorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm hInf)
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm hInf)
     {C : Set N} (hC : IsCompact C)
     (hconv : MetricCPConvergenceOn C 0 hSeq hInf hInf)
     (g : ∀ i, SmoothRiemannianMetric I (M i))
@@ -134,18 +175,6 @@ theorem exists_inverse_metricUnit_tangent_subsequence
       _ = 1 := hunit i
   exact exists_metricUnit_tangent_subsequence hSeq hInf hNorm hC hconv x hqC hxunit
 
-private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
-private theorem realMetricNorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm
-    (euclideanMetric (E := ℝ)) := by
-  intro x v
-  rw [← ofReal_norm, euclideanMetric_inner, real_inner_self_eq_norm_sq,
-    Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg v)]
-
-private instance realRiemannianContinuous :
-    IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  realMetricNorm.isContinuousRiemannianBundle
-
 theorem realUnit_tangent_subsequence :
     let g := euclideanMetric (E := ℝ)
     let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
@@ -158,10 +187,10 @@ theorem realUnit_tangent_subsequence :
   let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
   dsimp only
   refine exists_inverse_metricUnit_tangent_subsequence (M := fun i => ℝ)
-    (fun i => g) g realMetricNorm (show IsCompact ({0} : Set ℝ) from isCompact_singleton)
+    (fun i => g) g isMetricNorm_euclideanMetric (show IsCompact ({0} : Set ℝ) from isCompact_singleton)
     ?_ (fun i => g) (fun i => j) (fun i => 0) (fun i => 1) ?_ ?_ ?_ ?_
   · intro epsilon hepsilon
-    exact ⟨0, fun i hi => by rw [metricDerivNormSupOn_self]; exact hepsilon⟩
+    exact ⟨0, fun i hi => by rw [DerivativeNorm.metricDerivNormSupOn_self]; exact hepsilon⟩
   · intro i
     exact mem_singleton 0
   · intro i
@@ -176,4 +205,4 @@ theorem realUnit_tangent_subsequence :
     rw [real_inner_self_eq_norm_sq]
     norm_num
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

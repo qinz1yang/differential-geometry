@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
+
+public section
 
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped Topology ContDiff Bundle Manifold ENat BigOperators
 
 namespace DifferentialGeometry.Geometry
@@ -78,7 +81,7 @@ theorem diskMapCovariantPartial_trivAt_eq
   have hβ : γ 0 ∈ (chartAt E α).source := by
     rw [hγdef]
     simpa only [zero_smul, add_zero] using hsrc z hz
-  have hcov := covDeriv_chartAt g γ Vf 0 α hγ hβ hVdiff
+  have hcov := Connection.ParallelTransport.Derivative.covDeriv_chartAt g γ Vf 0 α hγ hβ hVdiff
   have hb : γ 0 ∈ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) α).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]; exact hβ
   have hkey : (trivializationAt E (TangentSpace 𝓘(ℝ, E)) α).continuousLinearMapAt ℝ (γ 0)
@@ -112,7 +115,7 @@ theorem diskMapCovariantPartial_trivAt_eq
     rw [hrep.deriv_eq]
     exact deriv_comp_line (hGc2.differentiableAt (by simp))
   have hcurve_eq : chartCurve (I := 𝓘(ℝ, E)) α γ = fun t : ℝ => G (z + t • v) := by
-    funext t; rw [chartCurve_def, hGdef, hγdef]
+    funext t; rw [Connection.ParallelTransport.chartCurve_def, hGdef, hγdef]
   have hderiv_curve : deriv (chartCurve (I := 𝓘(ℝ, E)) α γ) 0 = fderiv ℝ G z v := by
     rw [hcurve_eq]
     exact deriv_comp_line (hGdiffAt.differentiableAt (by simp))
@@ -129,7 +132,7 @@ theorem diskMapCovariantPartial_trivAt_eq
     have hγ0 : γ 0 = U z := by rw [hγdef]; simp
     rw [← hγ0]
     congr 1
-  rw [hLHS, hkey, chartCovDerivAlong_def, hderiv_rep, hderiv_curve, hrep0, hcurve0]
+  rw [hLHS, hkey, Connection.ParallelTransport.chartCovDerivAlong_def, hderiv_rep, hderiv_curve, hrep0, hcurve0]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -164,10 +167,10 @@ theorem contDiffOn_diskMapCovariantPartial_trivAt
       (fderiv ℝ G z v) (fderiv ℝ G z w) (G z)) s := by
     intro z hz
     have hmem : U z ∈ (extChartAt 𝓘(ℝ, E) α).source := by
-      rw [DifferentialGeometry.Tensor.Coordinates.extChartAt_source_eq_chartAt_source (I := 𝓘(ℝ, E))]
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := 𝓘(ℝ, E))]
       exact hsrc z hz
     have hy : G z ∈ interior (extChartAt 𝓘(ℝ, E) α).target := by
-      have h' := DifferentialGeometry.Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+      have h' := DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
         (I := 𝓘(ℝ, E)) α ((extChartAt 𝓘(ℝ, E) α).map_source hmem)
       simpa only [hGdef] using h'
     refine ((contDiffAt_chartChristoffelContraction g α (fderiv ℝ G z v) (fderiv ℝ G z w) (G z) hy).comp
@@ -200,14 +203,13 @@ theorem contDiffAt_trivialized_diskMapTension
       (U z) (diskMapTension g U z)) z₀ :=
   (contDiffOn_diskMapTension_trivAt g hs hU hsrc).contDiffAt (hs.mem_nhds hz₀)
 
-
 theorem contMDiffOn_totalSpace_diskMapTension
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) :
     ContMDiffOn 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun z => TotalSpace.mk' E (U z) (diskMapTension g U z)) s := by
   intro z₀ hz₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨hU z₀ hz₀, ?_⟩
   have hUcont : ContinuousAt U z₀ := (hU.contMDiffAt (hs.mem_nhds hz₀)).continuousAt
   have hpre : U ⁻¹' (chartAt E (U z₀)).source ∈ 𝓝 z₀ :=

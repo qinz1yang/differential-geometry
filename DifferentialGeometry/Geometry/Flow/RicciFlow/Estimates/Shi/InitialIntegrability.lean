@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.TimeWeighted
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.TimeWeighted
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.Bounds
 open MeasureTheory Set
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -18,17 +22,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
 
 theorem exists_integrable_nablaRic_bound_on_initial_interval
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b C : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b C : ℝ}
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioc a b ⊆ D.regular)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric a))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric a))
     (hC : 0 ≤ C)
     (hcurv : ∀ t ∈ Icc a b, ∀ x : M,
-      Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C) :
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ C) :
     ∃ F : ℝ → ℝ, IntervalIntegrable F volume a b ∧
       ∀ t ∈ Ioc a b, ∀ x : M,
-        Real.sqrt (Tensor0SBundle.normSq0S (S.family.metric t) x 3
-          (ricCovTower (S.family.metric t) (S.family.metric t) 1 x)) ≤ F t := by
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) x 3
+          (ricCovTower (S.metric t) (S.metric t) 1 x)) ≤ F t := by
   obtain ⟨A, hA, hbound⟩ := exists_time_weighted_curvature_derivative_bound
     S hS hcarrier hregular hcomplete hC hcurv 1
   let B := (Module.finrank ℝ E : ℝ) ^ 5 * A
@@ -41,13 +45,13 @@ theorem exists_integrable_nablaRic_bound_on_initial_interval
     exact hpow.const_mul (Real.sqrt B)
   · intro t ht x
     have hpos : 0 < t - a := sub_pos.mpr ht.1
-    have htower := ricTower_normSq_le S t 1 x
+    have htower := DifferentialGeometry.Geometry.Metric.Family.ricTower_normSq_le S t 1 x
     have hw := hbound t ht x
     simp only [pow_one] at hw
     have hnonneg : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 5 := by positivity
     have hm := mul_le_mul_of_nonneg_left hw hnonneg
-    have hraw : Tensor0SBundle.normSq0S (S.family.metric t) x 3
-        (ricCovTower (S.family.metric t) (S.family.metric t) 1 x) ≤ B / (t - a) := by
+    have hraw : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (S.metric t) x 3
+        (ricCovTower (S.metric t) (S.metric t) 1 x) ≤ B / (t - a) := by
       apply (le_div_iff₀ hpos).mpr
       calc
         _ ≤ ((Module.finrank ℝ E : ℝ) ^ 5 * nablaKRm04NormSqIntrinsic S 1 t x) *
@@ -59,4 +63,4 @@ theorem exists_integrable_nablaRic_bound_on_initial_interval
         rw [Real.sqrt_div' B hpos.le, Real.rpow_neg hpos.le, ← Real.sqrt_eq_rpow,
           div_eq_mul_inv]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

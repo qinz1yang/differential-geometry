@@ -1,11 +1,17 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeInvarianceObstruction
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.LeftUnitLaw
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeInvarianceObstruction
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors.Examples
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -55,10 +61,6 @@ private theorem nonemptyDiffeomorph_trans {M N P : ClosedOrientedManifold.{u} 3}
     Nonempty (M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ P.Carrier) :=
   h₁.elim fun f => h₂.elim fun g => ⟨f.trans g⟩
 
-private theorem not_subsingleton_multiplicative_int :
-    ¬ Subsingleton (Multiplicative ℤ) := fun h =>
-  Int.zero_ne_one (Multiplicative.ofAdd.injective (h.elim _ _))
-
 theorem exists_orientedDiffeomorph_standardThreeSphere_of_isStandardFactor
     (F : ConnectedClosedOrientedManifold.{u} 3) (p : F.Carrier)
     (hstd : isStandardFactor F) (hsub : Subsingleton (FundamentalGroup F.Carrier p)) :
@@ -80,7 +82,7 @@ theorem exists_orientedDiffeomorph_standardThreeSphere_of_isStandardFactor
     let ziso := (exists_fundamentalGroupMulEquivInt_sphereTwoTimesCircle (f p)).some
     have hprod : Subsingleton (FundamentalGroup SphereTwoTimesCircle (f p)) :=
       @Equiv.subsingleton.symm _ _ eiso.toEquiv hsub
-    exact not_subsingleton_multiplicative_int
+    exact (fun h => Int.zero_ne_one (Multiplicative.ofAdd.injective (h.elim _ _)))
       (@Equiv.subsingleton.symm _ _ ziso.toEquiv hprod)
 
 theorem exists_diffeomorph_finiteConnectedSum_standardThreeSphere
@@ -152,8 +154,6 @@ theorem exists_diffeomorph_standardThreeSphere_of_isOrientedPoincareStandard
       (P.factors.get i) (x i) (P.standard _ hF) (hsub i)
   obtain ⟨s⟩ := exists_diffeomorph_finiteConnectedSum_standardThreeSphere P.factors hL
   exact ⟨P.diffeomorph.1.trans s⟩
-
-
 
 def isOrientedPoincareStandardSumClosed : Prop :=
   ∀ L : List (ConnectedClosedOrientedManifold.{u} 3),

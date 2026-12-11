@@ -1,15 +1,14 @@
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationVolume
-import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.TruncationVolume
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Manifold Filter GC.Endpoint
+open Set Manifold Filter DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
@@ -67,7 +66,7 @@ theorem riemannianBallOf_cuspMap_subset_tail {H : FiniteVolumeHyperbolicModel.{u
       exact q.property
     · simp
   obtain ⟨Φ, hΦs, hΦt, hΦf⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       hlocal hpositive ⟨p, hp⟩ (Tr.cuspEmbedding i).isEmbedding.injective.injOn
   have hΦcoe : (Φ : CuspHalfSpace → H.Carrier) = Tr.cuspMap i := hΦf
   let A : Set H.Carrier := Tr.cuspMap i '' {q : CuspHalfSpace | a < ρ q}
@@ -165,7 +164,7 @@ theorem isCompact_image_cusp_band {H : FiniteVolumeHyperbolicModel.{u}}
   have hhalf : IsCompact {t : EuclideanHalfSpace 1 | t.val 0 ∈ Icc a b} :=
     hheight.isCompact_preimage isCompact_Icc
   have hband : IsCompact {q : CuspHalfSpace | q.2.val 0 ∈ Icc a b} := by
-    convert (isCompact_univ : IsCompact (univ : Set Torus)).prod hhalf using 1
+    convert (isCompact_univ : IsCompact (univ : Set Topology.Torus)).prod hhalf using 1
     ext q
     simp
   exact hband.image (Tr.cuspEmbedding i).contMDiff.continuous
@@ -224,15 +223,23 @@ theorem riemannianClosedBallOf_cuspMap_subset_band {H : FiniteVolumeHyperbolicMo
 theorem volume_riemannianBallOf_cuspMap_le {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) (i : Fin Tr.count) (p : CuspHalfSpace)
     {r : ℝ} (hr : 0 < r) (hrs : r < p.2.val 0) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (riemannianBallOf H.metric (Tr.cuspMap i p) r) ≤
-      Integral.Measure.riemannianVolumeMeasure torusModel Torus
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus
         (Tr.cusp i).torusMetric univ *
           ENNReal.ofReal (Real.exp (r - p.2.val 0)) := by
-  have h := MeasureTheory.measure_mono (μ :=
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric)
-      (Tr.riemannianBallOf_cuspMap_subset_tail i p hr hrs)
-  rw [Tr.volume_image_cusp_tail i (sub_nonneg.mpr hrs.le), neg_sub] at h
-  exact h
+  exact DifferentialGeometry.Geometry.Metric.ExponentialCylindricalEnd.volume_ball_le
+    H.metric (hyperbolicCuspEnd Tr i)
+    (fun p {r} hr hrs => Tr.riemannianBallOf_cuspMap_subset_tail i p hr hrs)
+    (fun {a} ha => by
+      change Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+          (Tr.cuspMap i '' {q : CuspHalfSpace | a < q.2.val 0}) =
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus
+          (Tr.cusp i).torusMetric (Set.univ : Set Topology.Torus) *
+        ENNReal.ofReal (Real.exp (-(1 : ℝ) * a) / 1)
+      rw [Tr.volume_image_cusp_tail i ha]
+      congr 1
+      norm_num)
+    p hr hrs
 
 end DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation

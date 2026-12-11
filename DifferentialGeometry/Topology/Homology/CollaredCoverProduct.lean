@@ -3,10 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.CollaredCover
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.Topology.Homology.MayerVietorisProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarHomotopy
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+public import DifferentialGeometry.Topology.Connected.CollaredCover
+public import DifferentialGeometry.Topology.Homology.MayerVietorisProduct
+public import Mathlib.Topology.Homotopy.Equiv
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryTopology
+
+@[expose] public section
 
 open Set
 open scoped ContinuousMap
@@ -15,7 +21,7 @@ namespace DifferentialGeometry.Topology
 
 private noncomputable def collarZeroHomotopyEquiv
     {C X : Type} [TopologicalSpace C] [TopologicalSpace X] {e : C → X}
-    (c : ThreeManifold.TwoSidedCollar e) : C ≃ₕ c.range := by
+    (c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar e) : C ≃ₕ c.range := by
   let q : (C × ℝ) ≃ₕ C :=
     { toFun := ⟨Prod.fst, continuous_fst⟩
       invFun := ⟨fun x => (x, 0), continuous_id.prodMk continuous_const⟩
@@ -31,7 +37,7 @@ private noncomputable def collarZeroHomotopyEquiv
 
 theorem bijective_integralSingularHomologyMap_pair_of_collared_closed_cover
     {X : Type} [TopologicalSpace X] {P Q C : Set X} [ConnectedSpace C]
-    (c : ThreeManifold.TwoSidedCollar (Subtype.val : C → X))
+    (c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (Subtype.val : C → X))
     (hcover : P ∪ Q = univ) (hmeet : P ∩ Q = C)
     (hPcl : closure (P \ Q) = P) (hQcl : closure (Q \ P) = Q) (n : ℕ)
     (hn : Subsingleton (integralSingularHomology n X))

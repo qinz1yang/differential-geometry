@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TotallyDisconnectedZero
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ConnectedZeroHomology
-import Mathlib.LinearAlgebra.Finsupp.Pi
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TotallyDisconnectedZero
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ConnectedZeroHomology
+public import Mathlib.LinearAlgebra.Finsupp.Pi
+
+@[expose] public section
 
 /-! # The normalized augmentation of actual integral H0 -/
 

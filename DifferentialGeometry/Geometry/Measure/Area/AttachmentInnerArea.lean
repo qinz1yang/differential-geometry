@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
-import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
+public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+public import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
 
+public section
 
 noncomputable section
 
@@ -15,8 +17,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
-
-
 
 theorem riemannianArea_half_disk_dilation (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {K : ℝ≥0}
@@ -45,7 +45,6 @@ theorem riemannianArea_half_disk_dilation (g : SmoothRiemannianMetric 𝓘(ℝ, 
     (fun z _ => hinv z)
   rw [himage] at h
   exact h
-
 
 theorem attachDiskAnnulus_inner_area (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u : ℂ → M} {K : ℝ≥0}

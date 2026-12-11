@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
+
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Analysis.X81Sol
+namespace DifferentialGeometry.Analysis
 
 variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι]
   {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace ℝ (F i)]
@@ -18,7 +22,8 @@ theorem orthogonalBlocks_active_derivative_bounds {f : ∀ i, E → F i}
     ‖fderiv ℝ (orthogonalBlocks f) x‖ ≤ Real.sqrt (s.card : ℝ) * A ∧
       ‖fderiv ℝ (fderiv ℝ (orthogonalBlocks f)) x‖ ≤ Real.sqrt (s.card : ℝ) * B := by
   let W := orthogonalBlocks f
-  have hW := contDiff_orthogonalBlocks hf
+  have hW : ContDiff ℝ 2 (orthogonalBlocks f) :=
+    contDiff_piLp' (p := 2) (fun i => hf i)
   have hWd := hW.differentiable (by norm_num)
   have hWdd : Differentiable ℝ (fderiv ℝ W) :=
     (hW.fderiv_right (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)).differentiable (by norm_num)
@@ -81,7 +86,7 @@ theorem orthogonalBlocks_active_derivative_modulus {f : ∀ i, E → F i}
   refine ⟨hb, ?_⟩
   intro x hx y hy
   exact Convex.norm_image_sub_le_of_norm_fderiv_le
-    (fun z _ => ((contDiff_orthogonalBlocks hf).fderiv_right
+    (fun z _ => ((contDiff_piLp' (p := 2) (f := orthogonalBlocks f) (fun i => hf i)).fderiv_right
       (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)).differentiable (by norm_num) z)
     (fun z hz => (hb z hz).2) hD hx hy
 
@@ -103,4 +108,4 @@ theorem orthogonalBlocks_tsupport_active_derivative_modulus {f : ∀ i, E → F 
   · intro x hx i hi
     exact fderiv_of_notMem_tsupport ℝ (fun h => hinactive x hx i hi (tsupport_fderiv_subset ℝ h))
 
-end DifferentialGeometry.Analysis.X81Sol
+end DifferentialGeometry.Analysis

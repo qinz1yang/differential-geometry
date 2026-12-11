@@ -1,26 +1,14 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+
+public section
 
 set_option autoImplicit false
-namespace GC.MetricGeometry
-
-private theorem rescale_domain_budget {R c ε δ : ℝ}
-    (hR : 0 ≤ R) (hc : 1 / 2 < c) (hε : 0 < ε) (hδ : 0 < δ)
-    (hδone : δ < 1) (hεsmall : ε < δ / 100000) (hRδ : R * δ ≤ 1) :
-    R + δ⁻¹ / c + 2 * ε ≤ ε⁻¹ := by
-  have hc0 : 0 < c := by linarith
-  have hεone : ε < 1 := by linarith
-  have hRi : R ≤ δ⁻¹ := by simpa only [one_div] using (le_div_iff₀ hδ).mpr hRδ
-  have hci : δ⁻¹ / c ≤ 2 * δ⁻¹ := by
-    apply (div_le_iff₀ hc0).mpr
-    nlinarith [inv_pos.mpr hδ]
-  have hdi : 1 < δ⁻¹ := (one_lt_inv₀ hδ).mpr hδone
-  have hei : 100000 * δ⁻¹ < ε⁻¹ := by
-    have h := (inv_lt_inv₀ (div_pos hδ (by norm_num : (0 : ℝ) < 100000)) hε).mpr hεsmall
-    simpa only [div_eq_mul_inv, mul_inv_rev, inv_inv] using h
-  linarith
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem edge_recenter_rescale_budgets {Δ Λ q b s b' s' R D : ℝ}
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hq : 0 < q)
@@ -52,7 +40,19 @@ theorem edge_recenter_rescale_budgets {Δ Λ q b s b' s' R D : ℝ}
   have hbudget : 3 * q⁻¹ * b ≤ b' := by nlinarith [mul_lt_mul_of_pos_right hchigh hb]
   have hbΔ' : b' * (1000000 * Δ) < 1 := (lt_div_iff₀ (by positivity)).mp hbΔ
   have hRδ : R * b' ≤ 1 := by nlinarith [mul_le_mul_of_nonneg_right hRbound hb'.le]
-  have hdomb := rescale_domain_budget hR hclow hb hb' (by linarith) hbb hRδ
+  have hdomb : R + b'⁻¹ / q⁻¹ + 2 * b ≤ b⁻¹ := by
+    have hR0 : 0 ≤ R := hR
+    have hc0 : 0 < q⁻¹ := inv_pos.mpr hq
+    have hRi : R ≤ b'⁻¹ := by simpa only [one_div] using (le_div_iff₀ hb').mpr hRδ
+    have hci : b'⁻¹ / q⁻¹ ≤ 2 * b'⁻¹ := by
+      apply (div_le_iff₀ hc0).mpr
+      nlinarith only [hclow, inv_pos.mpr hb']
+    have hdi : 1 < b'⁻¹ := (one_lt_inv₀ hb').mpr (by linarith)
+    have hei : 100000 * b'⁻¹ < b⁻¹ := by
+      have h := (inv_lt_inv₀ (div_pos hb' (by norm_num : (0 : ℝ) < 100000)) hb).mpr hbb
+      simpa only [div_eq_mul_inv, mul_inv_rev, inv_inv] using h
+    have hεone : b < 1 := by linarith
+    linarith only [hR0, hRi, hci, hdi, hei, hεone]
   have hend' : Λ * (100000000 * Δ ^ 2) < s' := (lt_div_iff₀ (by positivity)).mp hend
   have hinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq.ne'
   have hcontraction : 1 - q⁻¹ ≤ 2 * 101 * Δ * Λ := by
@@ -64,10 +64,21 @@ theorem edge_recenter_rescale_budgets {Δ Λ q b s b' s' R D : ℝ}
     nlinarith
   have hDone : D < 1 := by linarith
   have hDs' : D * s' ≤ 1 := by nlinarith
-  have hdoms := rescale_domain_budget hD hclow hs hs' (by linarith) hss hDs'
+  have hdoms : D + s'⁻¹ / q⁻¹ + 2 * s ≤ s⁻¹ := by
+    have hc0 : 0 < q⁻¹ := inv_pos.mpr hq
+    have hRi : D ≤ s'⁻¹ := by simpa only [one_div] using (le_div_iff₀ hs').mpr hDs'
+    have hci : s'⁻¹ / q⁻¹ ≤ 2 * s'⁻¹ := by
+      apply (div_le_iff₀ hc0).mpr
+      nlinarith only [hclow, inv_pos.mpr hs']
+    have hdi : 1 < s'⁻¹ := (one_lt_inv₀ hs').mpr (by linarith)
+    have hei : 100000 * s'⁻¹ < s⁻¹ := by
+      have h := (inv_lt_inv₀ (div_pos hs' (by norm_num : (0 : ℝ) < 100000)) hs).mpr hss
+      simpa only [div_eq_mul_inv, mul_inv_rev, inv_inv] using h
+    have hεone : s < 1 := by linarith
+    linarith only [hD, hRi, hci, hdi, hei, hεone]
   have hcD : q⁻¹ * D ≤ 2 * D := mul_le_mul_of_nonneg_right hchigh.le hD
   have hcs : q⁻¹ * s < 2 * s := mul_lt_mul_of_pos_right hchigh hs
   have hfinal : 2 * q⁻¹ * D + 3 * q⁻¹ * s ≤ s' / 2 := by nlinarith
   exact ⟨hclow, hchigh, hbudget, hdomb, hendbudget, hdoms, hfinal⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -1,8 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.GaugeCovariance
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.GaugeCovariance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
+public import DifferentialGeometry.Geometry.Metric.Family.Gauge
+public import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +19,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open scoped Bundle Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 section
 
@@ -83,18 +89,20 @@ private theorem fixedMetricCurvatureOperatorGauge_of_eq
   let vNorm : ∀ x, NormedAddCommGroup (V x) := fun x =>
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
   let : ∀ x, SeminormedAddCommGroup (V x) := fun x => (vNorm x).toSeminormedAddCommGroup
-  let : ∀ x, InnerProductSpace ℝ (V x) := fun x => Bundle.instInnerProductSpaceReal x
+  let vInner : ∀ x, InnerProductSpace ℝ (V x) := fun x => Bundle.instInnerProductSpaceReal x
   let : IsContMDiffRiemannianBundle I ∞ F V := ⟨h.inner, h.contMDiff, fun _ _ _ => rfl⟩
   let : RiemannianBundle W := ⟨k.toRiemannianMetric⟩
   let wNorm : ∀ x, NormedAddCommGroup (W x) := fun x =>
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
   let : ∀ x, SeminormedAddCommGroup (W x) := fun x => (wNorm x).toSeminormedAddCommGroup
-  let : ∀ x, InnerProductSpace ℝ (W x) := fun x => Bundle.instInnerProductSpaceReal x
+  let wInner : ∀ x, InnerProductSpace ℝ (W x) := fun x => Bundle.instInnerProductSpaceReal x
   let : IsContMDiffRiemannianBundle I ∞ G W := ⟨k.inner, k.contMDiff, fun _ _ _ => rfl⟩
-  let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-  let : ∀ x, FiniteDimensional ℝ (W x) := fun x => VectorBundle.finiteDimensional ℝ G W x
+  let vFin : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
+  let wFin : ∀ x, FiniteDimensional ℝ (W x) := fun x => VectorBundle.finiteDimensional ℝ G W x
   intro x
-  exact exteriorPower.traceNormalizedCurvatureEndomorphism_pullback_conjugate
+  exact @exteriorPower.traceNormalizedCurvatureEndomorphism_pullback_conjugate
+    (W x) (V x) (TangentSpace I x)
+    (wNorm x) (wInner x) (wFin x) (vNorm x) (vInner x) (vFin x) _ _
     (metricRm04At g x) (mem_algebraicCurvatureTensorSubmodule.mp
       (metricRm04At_mem_algebraicCurvatureTensorSubmodule g x))
     (ι x) (κ x) (φ x) (heq x)
@@ -172,11 +180,11 @@ private theorem exists_uhlenbeck_isometries_gauge
           (hκslice : ContMDiff I (I.prod 𝓘(ℝ, G →L[ℝ] E)) ∞
             (fun x => TotalSpace.mk' (G →L[ℝ] E) x (κ t x).toContinuousLinearMap)),
           pullbackFiberwiseLinearEquiv (fun x => (κ t x).toLinearEquiv)
-            (hκslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (LeviCivita (g t)) =
+            (hκslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (leviCivitaConnection (g t)) =
           pullbackFiberwiseLinearEquiv (fun x => (U x).toLinearEquiv)
             (hUsmooth.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map
             (pullbackFiberwiseLinearEquiv (fun x => (ι t x).toLinearEquiv)
-              (hιslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (LeviCivita (g t))) ∧
+              (hιslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (leviCivitaConnection (g t))) ∧
         ∃ (hUmetric' : ∀ x v w, h'.inner x (U x v) (U x w) = k'.inner x v w),
           fixedMetricCurvatureOperatorGauge (F := F) (G := G) (g t) h' k' (ι t) (κ t) U hUmetric'  := by
   let U := fun x => (κ₀ x).trans (ι₀ x).symm
@@ -189,10 +197,10 @@ private theorem exists_uhlenbeck_isometries_gauge
     apply RiemannianMetric.ext
     exact k₀
   obtain ⟨ι, hιinit, hιsmooth, hιinverse, hιderiv, hιmetric⟩ :=
-    exists_uhlenbeck_isometry_on_interval_of_hasDerivWithinAt
+    DifferentialGeometry.exists_metric_freezing_isometry_of_hasDerivWithinAt_ricci
       hJ ht₀ g hg hflow h ι₀ hι₀ h₀
   obtain ⟨κ, hκinit, hκsmooth, hκinverse, hκderiv, hκmetric⟩ :=
-    exists_uhlenbeck_isometry_on_interval_of_hasDerivWithinAt
+    DifferentialGeometry.exists_metric_freezing_isometry_of_hasDerivWithinAt_ricci
       hJ ht₀ g hg hflow k κ₀ hκ₀ k₀
   refine ⟨h', k', ι, κ, hh', hk', hιinit, hκinit, hιsmooth, hιinverse, hκsmooth, hκinverse,
     hιderiv, hκderiv, hιmetric, hκmetric, ?_⟩
@@ -292,11 +300,11 @@ theorem exists_uhlenbeck_isometries_gauge_covariance
           (hκslice : ContMDiff I (I.prod 𝓘(ℝ, G →L[ℝ] E)) ∞
             (fun x => TotalSpace.mk' (G →L[ℝ] E) x (κ t x).toContinuousLinearMap)),
           pullbackFiberwiseLinearEquiv (fun x => (κ t x).toLinearEquiv)
-            (hκslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (LeviCivita (g t)) =
+            (hκslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (leviCivitaConnection (g t)) =
           pullbackFiberwiseLinearEquiv (fun x => (U x).toLinearEquiv)
             (hUsmooth.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map
             (pullbackFiberwiseLinearEquiv (fun x => (ι t x).toLinearEquiv)
-              (hιslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (LeviCivita (g t))) ∧
+              (hιslice.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map (leviCivitaConnection (g t))) ∧
         ∃ (hUmetric' : ∀ x v w, h'.inner x (U x v) (U x w) = k'.inner x v w),
           (let φ := h'.toRiemannianMetric.toLinearIsometryEquiv k'.toRiemannianMetric id U hUmetric';
             letI : RiemannianBundle V := ⟨h'.toRiemannianMetric⟩;
@@ -327,4 +335,4 @@ theorem exists_uhlenbeck_isometries_gauge_covariance
                       (exteriorPower.mapLinearIsometryEquiv 2 (φ x)).toContinuousLinearEquiv.toContinuousLinearMap))) := by
   exact exists_uhlenbeck_isometries_gauge hJ ht₀ g hg hflow h k ι₀ κ₀ hι₀ hκ₀ h₀ k₀
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

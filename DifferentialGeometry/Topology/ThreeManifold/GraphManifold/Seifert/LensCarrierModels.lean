@@ -1,31 +1,26 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSpacePresentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierIncidence
+module
 
-/-!
-# Canonical solid-piece germs for the actual lens carrier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks
 
-An arbitrary actual solid piece admits a standard unit-disc product diffeomorphism whose
-positive collar germ agrees with the given port. Universe changes preserve the standard collar.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-def lensUnitDiscChangeUniverse : UnitDisc.{u} ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ UnitDisc.{v} :=
+private def lensUnitDiscChangeUniverse : UnitDisc.{u} ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ UnitDisc.{v} :=
   (uliftDiffeomorph (𝓡∂ 2) unitDiscSet).symm.trans
     (uliftDiffeomorph (𝓡∂ 2) unitDiscSet)
 
-theorem lensUnitDiscChangeUniverse_collar (t : Circle) (s : EuclideanHalfSpace 1) :
+private theorem lensUnitDiscChangeUniverse_collar (t : Circle) (s : EuclideanHalfSpace 1) :
     lensUnitDiscChangeUniverse.{u, v} (cliffordDiscCollarMap.{u} (t, s)) =
       cliffordDiscCollarMap.{v} (t, s) := by
   apply ULift.ext
@@ -48,4 +43,4 @@ theorem SolidTorusPiece.exists_lensUnitDisc_germ {W : CompactCarrier.{u}}
     Θ (lensUnitDiscChangeUniverse (cliffordDiscCollarMap (p.1.1, p.2)), p.1.2)
   rw [lensUnitDiscChangeUniverse_collar]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

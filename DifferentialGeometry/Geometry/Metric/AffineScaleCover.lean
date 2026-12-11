@@ -1,17 +1,21 @@
-import DifferentialGeometry.Topology.MetricSpace.CoarseScaleComparison
-import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPacking
-import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPacking
+public import DifferentialGeometry.Topology.MetricSpace.CoarseScaleComparison
+public import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -188,4 +192,4 @@ theorem exists_finite_disjoint_scale_cover_of_hausdorffEDist_le
   simpa only [Metric.infDist, ENNReal.toReal_ofReal
     (mul_nonneg hδ.le (hrmin.trans_le (hlower x x.property)).le)] using hreal
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

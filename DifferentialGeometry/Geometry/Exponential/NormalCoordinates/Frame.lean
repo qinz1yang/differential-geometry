@@ -1,19 +1,23 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
-open Module DifferentialGeometry.Tensor0SBundle
+
+
+
+open Module DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 open scoped Manifold ContDiff RealInnerProductSpace
 
 section Normed
@@ -53,10 +57,10 @@ theorem normalBasis_inner (g : SmoothRiemannianMetric I M) (x : M)
     rfl
   let ob := (stdOrthonormalBasis Real (TangentSpace I x)).reindex (finCongr hdim)
   have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-    MetricFiberData.toCore_inner D (ob i) (ob j)
+    DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (ob i) (ob j)
   have hob := ob.inner_eq_ite i j
   change g.inner x (ob i) (ob j) = if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.inner_eq
+  rw [← MetricData.TangentMetricData.realizes_inner
     (tangentMetricData (I := I) g x) (ob i) (ob j)]
   change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
   rw [← hinner]
@@ -119,7 +123,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
-
 
 noncomputable def normalFrame (g : SmoothRiemannianMetric I M) (x : M) :
     E ≃L[Real] TangentSpace I x := by
@@ -195,7 +198,7 @@ theorem normalFrame_restrictOpen
     (x : U) (v : E) :
     (normalFrame (g.restrictOpen U) x v : E) = (normalFrame g (x : M) v : E) := rfl
 
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.NormalCoordinates

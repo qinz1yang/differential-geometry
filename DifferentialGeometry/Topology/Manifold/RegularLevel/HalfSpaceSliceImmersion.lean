@@ -1,22 +1,28 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
-import Mathlib.Geometry.Manifold.Immersion
+module
 
-/-!
-# Half-space slice manifolds: the inclusion is an immersion
+public import Mathlib.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSlice
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceCharts
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
 
-Lane FC39-G-ARC (A3/A4 of external draft 58 §四). Companion of `HalfSpaceSlice.lean`: for the
-slice charted space `sliceChartedSpace P Bd hP` on `{x // P x}` inside a manifold `M` modelled on
-a normed space `E'` (self model),
-
-* `sliceChart_mem_maximalAtlas_GARC`: EVERY slice chart (not only the chosen ones) lies in the
-  maximal atlas of `{x // P x}`;
-* `slice_isImmersionAtOfComplement_val_GARC`: at a point lying in a slice chart `Φ` whose first
-  coordinate is positive on its whole source, the inclusion is an immersion with complement `F`:
-  the code chart is `Φ` followed by `q ↦ L (q₁ - c e₀, q₂)` (an open partial homeomorphism onto an
-  open subset of `E'`, because `q₁` stays in the open half-space), in which the inclusion reads
-  `u ↦ L (u, 0)`;
-* `slice_isImmersionOfComplement_val_GARC`: the global form when such charts exist at every point.
--/
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -38,7 +44,7 @@ variable {d : ℕ} {E' M F : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
       ((p.1 x).1.1 0 = p.2 ↔ Bd x))
 
 omit [IsManifold 𝓘(ℝ, E') ∞ M] in
-theorem sliceChart_mem_maximalAtlas_GARC
+theorem sliceChart_mem_maximalAtlas
     (Φ : PartialDiffeomorph 𝓘(ℝ, E') ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M
       (EuclideanHalfSpace (d + 1) × F) ∞)
     {c : ℝ} (hc : 0 ≤ c) (hΦ : ∀ y ∈ Φ.source, P y ↔ ((Φ y).2 = 0 ∧ c ≤ (Φ y).1.1 0))
@@ -68,9 +74,7 @@ theorem sliceChart_mem_maximalAtlas_GARC
     · exact sliceChartInv_val P Φ hc hΦ x₀ hw'
     · exact sliceChartInv_val P Φ hc hΦ x₀ hw'
 
-/-- **The slice inclusion is an immersion at every point where a slice chart with positive first
-coordinate is available** (the code chart is the slice chart followed by `q ↦ L (q₁ - c e₀, q₂)`). -/
-theorem slice_isImmersionAtOfComplement_val_GARC
+theorem slice_isImmersionAtOfComplement_val
     (L : (EuclideanSpace ℝ (Fin (d + 1)) × F) ≃L[ℝ] E') (x : {x // P x})
     (Φ : PartialDiffeomorph 𝓘(ℝ, E') ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M
       (EuclideanHalfSpace (d + 1) × F) ∞)
@@ -96,7 +100,7 @@ theorem slice_isImmersionAtOfComplement_val_GARC
       exact ⟨hy, hpos y hy, mem_univ _⟩
   refine IsImmersionAtOfComplement.mk_of_charts L (sliceChart P Φ hc hΦ x)
     ψ.toOpenPartialHomeomorph hx (hψsource ▸ hx)
-    (sliceChart_mem_maximalAtlas_GARC P Bd hP Φ hc hΦ x) ?_ ?_ ?_
+    (sliceChart_mem_maximalAtlas P Bd hP Φ hc hΦ x) ?_ ?_ ?_
   · apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
     · exact ψ.contMDiffOn
     · exact ψ.symm.contMDiffOn
@@ -123,9 +127,7 @@ theorem slice_isImmersionAtOfComplement_val_GARC
     change (sliceShift d c w).1 - c • EuclideanSpace.single 0 1 = y
     rw [sliceShift_val hc w, hwy, add_sub_cancel_right]
 
-/-- **The slice inclusion is an immersion** when a slice chart with positive first coordinate is
-available at every point (one complement `F` for all points). -/
-theorem slice_isImmersionOfComplement_val_GARC
+theorem slice_isImmersionOfComplement_val
     (L : (EuclideanSpace ℝ (Fin (d + 1)) × F) ≃L[ℝ] E')
     (hP' : ∀ x, P x → ∃ p : PartialDiffeomorph 𝓘(ℝ, E') ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M
         (EuclideanHalfSpace (d + 1) × F) ∞ × ℝ,
@@ -137,7 +139,7 @@ theorem slice_isImmersionOfComplement_val_GARC
   let _ := sliceChartedSpace P Bd hP
   intro x
   obtain ⟨p, hc, hx, hΦ, hpos⟩ := hP' x.1 x.2
-  exact slice_isImmersionAtOfComplement_val_GARC P Bd hP L x p.1 hc hΦ hx hpos
+  exact slice_isImmersionAtOfComplement_val P Bd hP L x p.1 hc hΦ hx hpos
 
 end Immersion
 

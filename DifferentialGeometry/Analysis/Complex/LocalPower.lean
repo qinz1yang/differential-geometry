@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+
+public section
 
 section
 
@@ -52,7 +56,7 @@ theorem exists_local_homeomorph_pow_of_analytic
       AnalyticAt ℂ e p ∧ deriv e p ≠ 0 ∧
       ∀ z ∈ e.source, f z = f p + e z ^ m := by
   have hf0 : AnalyticAt ℂ (fun z => f z - f p) p := hf.sub analyticAt_const
-  obtain ⟨m, g, hg, hgp, hfg⟩ := hf0.exists_eventuallyEq_pow_smul_nonzero_iff.mpr
+  obtain ⟨m, g, hg, hgp, hfg⟩ := hf0.exists_eventuallyEq_pow_smul_ne_zero_iff.mpr
     (by simpa only [sub_eq_zero] using hnon)
   have hm : m ≠ 0 := by
     intro h
@@ -85,7 +89,6 @@ theorem exists_local_homeomorph_pow_of_analytic
   refine ⟨m, e', Nat.pos_of_ne_zero hm, he'p, hψp, hψ, hdψ.hasDerivAt.deriv ▸ hrp, ?_⟩
   intro z hz
   exact hUp z ((OpenPartialHomeomorph.restr_source' e U hU.1) ▸ hz).2
-
 
 theorem exists_local_homeomorph_pow_of_analytic_deriv_eq_zero
     {f : ℂ → ℂ} {p : ℂ} (hf : AnalyticAt ℂ f p)

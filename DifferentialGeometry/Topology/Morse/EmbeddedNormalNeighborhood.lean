@@ -1,11 +1,14 @@
-import DifferentialGeometry.Topology.Morse.EmbeddedNormalFormGlobal
-import DifferentialGeometry.Topology.Embedding.GraphNeighborhood
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import Mathlib.Geometry.Manifold.SmoothEmbedding
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Embedding.GraphNeighborhood
+public import DifferentialGeometry.Topology.Morse.EmbeddedNormalFormGlobal
+
+public section
 
 open Set Manifold Metric
 open scoped Manifold ContDiff
-open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 namespace DifferentialGeometry.Topology.Morse
 

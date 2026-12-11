@@ -1,29 +1,32 @@
-import DifferentialGeometry.Analysis.ODE.QuadraticCrossing
-import DifferentialGeometry.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedGoodPointBounds
+module
+
+public import DifferentialGeometry.Analysis.ODE.QuadraticCrossing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedGoodPointBounds
+public import DifferentialGeometry.Topology.Order.IntermediateValue
+
+public section
 
 set_option autoImplicit false
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
 theorem exists_scalar_crossing_time_lower_bound :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D},
-        IsSolutionOn S → ∀ {a b A B : ℝ}, a ≤ b → 0 < A → A < B →
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)},
+        IsSolutionOn S D → ∀ {a b A B : ℝ}, a ≤ b → 0 < A → A < B →
         Icc a b ⊆ D.carrier → ∀ x : M,
         S.scalar a x ≤ A → B ≤ S.scalar b x →
         (∀ t ∈ Ioo a b, A < S.scalar t x →
           ∃ eps kappa : ℝ, eps ≤ 1 / 4 ∧
-            Nonempty (WindowedModelWitness eps kappa S x t) ∧
+            Nonempty (WindowedModelWitness eps kappa S D x t) ∧
             Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular) →
         (A⁻¹ - B⁻¹) / C ≤ b - a := by
   obtain ⟨C, hC, hbound⟩ := exists_windowedModelWitness_scalar_derivative_bounds.{u}
@@ -47,14 +50,14 @@ theorem exists_scalar_crossing_time_lower_bound :
 theorem exists_scalar_first_crossing_time_lower_bound :
     ∃ C : ℝ, 0 < C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M]
-        {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D},
-        IsSolutionOn S → ∀ {a b A B : ℝ}, a ≤ b → 0 < A → A < B →
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
+        {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)},
+        IsSolutionOn S D → ∀ {a b A B : ℝ}, a ≤ b → 0 < A → A < B →
         Icc a b ⊆ D.carrier →
         (∀ x : M, S.scalar a x ≤ A) → (∃ x : M, B ≤ S.scalar b x) →
         (∀ t ∈ Ioo a b, ∀ x : M, A < S.scalar t x →
           ∃ eps kappa : ℝ, eps ≤ 1 / 4 ∧
-            Nonempty (WindowedModelWitness eps kappa S x t) ∧
+            Nonempty (WindowedModelWitness eps kappa S D x t) ∧
             Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular) →
         ∃ t ∈ Ioc a b, ∃ x : M, S.scalar t x = B ∧
           (∀ s ∈ Ico a t, ∀ y : M, S.scalar s y < B) ∧
@@ -73,4 +76,4 @@ theorem exists_scalar_first_crossing_time_lower_bound :
     x (hreset x) heq.symm.le
     (fun s hs hhigh => hcover s ⟨hs.1, hs.2.trans_le ht.2⟩ x hhigh)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

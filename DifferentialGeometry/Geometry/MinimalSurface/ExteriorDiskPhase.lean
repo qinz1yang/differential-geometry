@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.RegularLiftExtension
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskReparametrization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
+module
+
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskReparametrization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
+public import DifferentialGeometry.Topology.Manifold.AddCircle.RegularLiftExtension
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -85,7 +88,7 @@ theorem isExteriorSpanningDisk.exists_exact_trace_of_weakly_monotone_phase
     {σ : C(loopCircle, loopCircle)}
     (hu : isExteriorSpanningDisk W (γ.comp σ) u)
     (hγ : IsSmoothEmbeddedLoop (E := EuclideanSpace ℝ (Fin 3)) γ)
-    (hσ : IsWeaklyMonotoneOnce σ) :
+    (hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ) :
     ∃ (ψ : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) loopCircle loopCircle ∞)
       (Φ : ℂ ≃ₘ[ℝ] ℂ) (φ : closedDisk ≃ₜ closedDisk),
       (∀ θ : loopCircle, ψ θ = σ θ) ∧

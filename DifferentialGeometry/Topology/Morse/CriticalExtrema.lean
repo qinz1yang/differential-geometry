@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Morse.Defs
-import DifferentialGeometry.Topology.Manifold.LocalExtrema
-import Mathlib.Topology.Order.Compact
-import Mathlib.Data.Set.Card
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Topology.Manifold.LocalExtrema
+public import DifferentialGeometry.Topology.Morse.Defs
+
+public section
 
 open Set
 open scoped Manifold Topology
@@ -104,7 +108,6 @@ theorem injOn_criticalPoints_of_ncard_eq_two [CompactSpace M] [Infinite M]
   · exact (hlt.ne hxy).elim
   · exact (hlt.ne' hxy).elim
   · rfl
-
 
 theorem exists_min_max_of_ncard_criticalPoints_eq_two [CompactSpace M]
     {f : M → ℝ} (hf : Continuous f)

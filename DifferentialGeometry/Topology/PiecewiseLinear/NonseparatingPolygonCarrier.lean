@@ -3,18 +3,21 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
-import DifferentialGeometry.Topology.Homotopy.ConvexProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
-import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Frame
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingPolygonDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
+public import DifferentialGeometry.Topology.FundamentalGroup.Carrying
+
+public section
 
 open Set Topology
 open scoped ContinuousMap
@@ -32,14 +35,19 @@ theorem surjective_fundamentalGroup_map_of_homotopy {X Y : Type*} [TopologicalSp
     (((Path.Homotopic.Quotient.mk (H.evalAt x)).symm.trans (FundamentalGroup.toPath γ)).trans
       (Path.Homotopic.Quotient.mk (H.evalAt x))))
   refine ⟨ℓ, ?_⟩
+  obtain ⟨ℓ⟩ := ℓ
   induction ℓ using Path.Homotopic.Quotient.ind with
   | mk ℓ =>
   have hsq : Path.Homotopic.Quotient.mk ((ℓ.map F₀.continuous).trans (H.evalAt x)) =
       Path.Homotopic.Quotient.mk ((H.evalAt x).trans (ℓ.map F₁.continuous)) :=
     Path.Homotopic.Quotient.eq.mpr (Path.Homotopic.map_trans_evalAt H ℓ)
   rw [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_trans] at hsq
-  change Path.Homotopic.Quotient.mk (ℓ.map F₁.continuous) = _ at hℓ
-  change Path.Homotopic.Quotient.mk (ℓ.map F₀.continuous) = γ
+  replace hℓ := congrArg CategoryTheory.End.asHom hℓ
+  change Path.Homotopic.Quotient.mk (ℓ.map F₁.continuous) =
+    ((Path.Homotopic.Quotient.mk (H.evalAt x)).symm.trans (FundamentalGroup.toPath γ)).trans
+      (Path.Homotopic.Quotient.mk (H.evalAt x)) at hℓ
+  apply CategoryTheory.End.ext
+  change Path.Homotopic.Quotient.mk (ℓ.map F₀.continuous) = FundamentalGroup.toPath γ
   rw [hℓ, ← Path.Homotopic.Quotient.trans_assoc, ← Path.Homotopic.Quotient.trans_assoc,
     Path.Homotopic.Quotient.trans_symm, Path.Homotopic.Quotient.refl_trans] at hsq
   calc Path.Homotopic.Quotient.mk (ℓ.map F₀.continuous)
@@ -48,7 +56,7 @@ theorem surjective_fundamentalGroup_map_of_homotopy {X Y : Type*} [TopologicalSp
           (Path.Homotopic.Quotient.mk (H.evalAt x)).symm := by
         rw [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
           Path.Homotopic.Quotient.trans_refl]
-    _ = γ := by
+    _ = FundamentalGroup.toPath γ := by
         rw [hsq, Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
           Path.Homotopic.Quotient.trans_refl]
 
@@ -56,8 +64,8 @@ theorem carriesFundamentalGroupOnto_image_zero_of_image_one {X Y : Type*} [Topol
     [TopologicalSpace Y] [T2Space Y] {C : Set X} (hC : IsCompact C) {T : Set Y}
     {f : X × ℝ → Y} (hf : ContinuousOn f (C ×ˢ Icc 0 1)) (hfT : MapsTo f (C ×ˢ Icc 0 1) T)
     (hinj : InjOn (fun x => f (x, 1)) C)
-    (hcarry : CarriesFundamentalGroupOnto ((fun x => f (x, 1)) '' C) T) :
-    CarriesFundamentalGroupOnto ((fun x => f (x, 0)) '' C) T := by
+    (hcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto ((fun x => f (x, 1)) '' C) T) :
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto ((fun x => f (x, 0)) '' C) T := by
   have hmem : ∀ c ∈ C, ∀ t ∈ Icc (0 : ℝ) 1, f (c, t) ∈ T := fun c hc t ht => hfT ⟨hc, ht⟩
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := left_mem_Icc.mpr zero_le_one
   have h1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := right_mem_Icc.mpr zero_le_one
@@ -94,7 +102,7 @@ theorem carriesFundamentalGroupOnto_image_zero_of_image_one {X Y : Type*} [Topol
   let i₁ : C((fun x => f (x, 1)) '' C, T) := ⟨inclusion hE₁T, continuous_inclusion hE₁T⟩
   have hF₁ : F₁ = i₁.comp ec := ContinuousMap.ext fun _ => rfl
   have hsurj₁ : Function.Surjective (FundamentalGroup.map F₁ c₀') := by
-    rw [hF₁, fundamentalGroup_map_continuousMap_comp, MonoidHom.coe_comp]
+    rw [hF₁, fundamentalGroup_map_comp, MonoidHom.coe_comp]
     exact (hcarry.2 hE₁T (ec c₀')).comp
       (bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse e.symm.toHomotopyEquiv ec
         (fun c => e.symm_apply_apply c) c₀').2
@@ -105,7 +113,7 @@ theorem carriesFundamentalGroupOnto_image_zero_of_image_one {X Y : Type*} [Topol
   obtain ⟨ℓ, hℓ⟩ := hsurj₀ γ
   refine ⟨FundamentalGroup.map g₀ c₀' ℓ, ?_⟩
   rw [← hℓ]
-  exact (DFunLike.congr_fun (fundamentalGroup_map_continuousMap_comp g₀
+  exact (DFunLike.congr_fun (fundamentalGroup_map_comp g₀
     (⟨inclusion hsub, continuous_inclusion hsub⟩ : C((fun x => f (x, 0)) '' C, T)) c₀') ℓ).symm
 
 end Transfer
@@ -134,7 +142,7 @@ theorem IsTopologicalSolidTorus.not_simplyConnectedSpace {E : Type*} [Topologica
   let p : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
     ⟨0, Metric.mem_closedBall_self zero_le_one⟩
   let e : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ≃ₕ S :=
-    ((DifferentialGeometry.HomotopyEquiv.productConvex
+    ((DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1)
       (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) p).symm.trans
       (Homeomorph.prodComm _ _).toHomotopyEquiv).trans φ.symm.toHomotopyEquiv
@@ -148,7 +156,7 @@ theorem IsTopologicalSolidTorus.not_simplyConnectedSpace {E : Type*} [Topologica
         Complex.orthonormalBasisOneI.repr.norm_map]).symm
   have hcirc : SimplyConnectedSpace Circle := c.symm.toHomotopyEquiv.simplyConnectedSpace
   let g := fundamentalGroupCircleEquivInt
-  have hg := (simplyConnectedSpace_iff_fundamentalGroup_eq_one (1 : Circle)).mp hcirc
+  have hg := (DifferentialGeometry.Topology.simplyConnectedSpace_iff_fundamentalGroup_eq_one (1 : Circle)).mp hcirc
     (g.symm (Multiplicative.ofAdd (1 : ℤ)))
   have he := congrArg (fun x => Multiplicative.toAdd (g x)) hg
   simp only [MulEquiv.apply_symm_apply, map_one, toAdd_ofAdd, toAdd_one] at he
@@ -157,51 +165,24 @@ theorem IsTopologicalSolidTorus.not_simplyConnectedSpace {E : Type*} [Topologica
 theorem IsTopologicalSolidTorus.not_carriesFundamentalGroupOnto_of_subset_isPLBall
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {S D K : Set E} {n : ℕ} (hS : IsTopologicalSolidTorus S) (hD : IsPLBall n D)
-    (hDS : D ⊆ S) (hK : K.Nonempty) (hKD : K ⊆ D) : ¬ CarriesFundamentalGroupOnto K S := by
+    (hDS : D ⊆ S) (hK : K.Nonempty) (hKD : K ⊆ D) : ¬ DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K S := by
   rintro ⟨hKS, hcarry⟩
   obtain ⟨b, hb⟩ := hK
   have hsurj := hcarry hKS ⟨b, hb⟩
   have hDsc : SimplyConnectedSpace D := hD.simplyConnectedSpace
   let _ : PathConnectedSpace S := isPathConnected_iff_pathConnectedSpace.mp hS.isPathConnected
   apply hS.not_simplyConnectedSpace
-  refine (simplyConnectedSpace_iff_fundamentalGroup_eq_one (⟨b, hKS hb⟩ : S)).mpr fun g => ?_
+  refine (DifferentialGeometry.Topology.simplyConnectedSpace_iff_fundamentalGroup_eq_one (⟨b, hKS hb⟩ : S)).mpr fun g => ?_
   obtain ⟨a, rfl⟩ := hsurj g
   let iKD : C(K, D) := ⟨inclusion hKD, continuous_inclusion hKD⟩
   let iDS : C(D, S) := ⟨inclusion hDS, continuous_inclusion hDS⟩
-  have hcomp := DFunLike.congr_fun (fundamentalGroup_map_continuousMap_comp iKD iDS ⟨b, hb⟩) a
+  have hcomp := DFunLike.congr_fun (fundamentalGroup_map_comp iKD iDS ⟨b, hb⟩) a
   rw [MonoidHom.comp_apply, Subsingleton.elim (FundamentalGroup.map iKD _ a) 1, map_one] at hcomp
   exact hcomp
 
 end SolidTorus
 
 section Prism
-
-open Classical in
-private theorem isPLSphere_prism_frontier :
-    IsPLSphere 2 (Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ ({0, 1} : Set ℝ) ∪
-      stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) := by
-  have hΔ : IsPLBall 2 (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := isPLBall_stdSimplex 2
-  have hΔpoly : IsPolyhedron (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := hΔ.isPolyhedron
-  obtain ⟨Kd, hKdfin, hKdspace⟩ := hΔpoly.exists_simplicialComplex
-  let _ : Finite Kd.faces := hKdfin.to_subtype
-  have hKd : IsPLBall 2 Kd.space := hKdspace ▸ hΔ
-  have hid : IsPLHomeomorphOn id (Convexity.StdSimplex.coordinateSet ℝ (Fin (1 + 2))) Kd.space := by
-    rw [hKdspace]
-    exact isPLHomeomorphOn_id_of_isHPolytope (isHPolytope_stdSimplex _)
-  have hprism := isPLBall_three_prod hΔ (isPLBall_Icc (zero_lt_one' ℝ))
-  obtain ⟨A, hAfin, hAspace⟩ := hprism.isPolyhedron.exists_simplicialComplex
-  let _ : Finite A.faces := hAfin.to_subtype
-  have hA : IsPLBall 3 A.space := hAspace ▸ hprism
-  have hAbd : (boundaryComplex 3 A).space = Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ {0, 1} ∪
-      stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1 := by
-    have h := boundaryComplex_space_prism Kd hKd (zero_lt_one' ℝ) A (by rw [hAspace, hKdspace])
-    have h2 := boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex (n := 1) Kd hid
-    rw [image_id, simplexBoundary_stdVertices_space] at h2
-    rw [← hKdspace, ← h2]
-    convert h using 5
-  have hS : IsPLSphere 2 (boundaryComplex 3 A).space := by
-    convert isPLSphere_boundaryComplex_space_of_isPLBall A hA
-  rwa [hAbd] at hS
 
 theorem IsPLSphere.exists_disk_or_annulus_of_subset_prism_lateral
     {K : Set ((Fin 3 → ℝ) × ℝ)} (hK : IsPLSphere 1 K)
@@ -215,7 +196,7 @@ theorem IsPLSphere.exists_disk_or_annulus_of_subset_prism_lateral
         ψ '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) ⊆ stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1 ∧
         (∀ x ∈ stdSimplexBoundary 2, ψ (x, 0) = (x, 0)) ∧
         ψ '' (stdSimplexBoundary 2 ×ˢ {1}) = K := by
-  have hSig := isPLSphere_prism_frontier
+  have hSig := isPLSphere_stdSimplex_prism_boundary
   have hΔ : IsPLBall 2 (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := isPLBall_stdSimplex 2
   have hΔpoly : IsPolyhedron (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := hΔ.isPolyhedron
   let _ : Finite (simplexBoundary (stdVertices 1) (stdVertices_affineIndependent 1)).faces :=
@@ -369,9 +350,9 @@ section BoundaryTorus
 open Classical in
 theorem IsCombinatorialSolidTorus.carriesFundamentalGroupOnto_of_isPreconnected_sdiff
     {S K G : Set (EuclideanSpace ℝ (Fin 3))} (hS : IsCombinatorialSolidTorus S)
-    (hK : IsPLSphere 1 K) (hKS : K ⊆ frontier S) (hKgen : CarriesFundamentalGroupOnto K S)
+    (hK : IsPLSphere 1 K) (hKS : K ⊆ frontier S) (hKgen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K S)
     (hG : IsPLSphere 1 G) (hGS : G ⊆ frontier S) (hGK : Disjoint G K)
-    (hnonsep : IsPreconnected (frontier S \ G)) : CarriesFundamentalGroupOnto G S := by
+    (hnonsep : IsPreconnected (frontier S \ G)) : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto G S := by
   have hT : IsPLTorus (frontier S) := hS.isPLTorus_frontier
   have hTS : frontier S ⊆ S := hS.isPolyhedron.isClosed.frontier_subset
   obtain ⟨L, hLfin, hL, hLc, hLT⟩ := hT.exists_combinatorial_triangulation
@@ -452,7 +433,7 @@ theorem IsCombinatorialSolidTorus.carriesFundamentalGroupOnto_of_isPreconnected_
   have hBcpt : IsCompact (stdSimplexBoundary 2) := by
     rw [← simplexBoundary_stdVertices_space 1]
     exact (isPolyhedron_space _).isCompact
-  have hGmcarry : CarriesFundamentalGroupOnto (ρ '' (G ×ˢ {(-1 : ℝ)})) S := by
+  have hGmcarry : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (ρ '' (G ×ˢ {(-1 : ℝ)})) S := by
     rcases hK'.exists_disk_or_annulus_of_subset_prism_lateral hK'A with
       ⟨D, r, hr, hDA, hrb⟩ | ⟨ψ, hψ, hψA, hψ0, hψ1⟩
     · exfalso
@@ -484,8 +465,8 @@ theorem IsCombinatorialSolidTorus.carriesFundamentalGroupOnto_of_isPreconnected_
         rw [← hh0, prod_singleton, image_image]
         exact image_congr fun x hx => by rw [hψ0 x hx]
       have h := carriesFundamentalGroupOnto_image_zero_of_image_one hBcpt hcont hmaps hinj
-        (Eq.subst (motive := fun X => CarriesFundamentalGroupOnto X S) himg1.symm hKgen)
-      exact Eq.subst (motive := fun X => CarriesFundamentalGroupOnto X S) himg0 h
+        (Eq.subst (motive := fun X => DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto X S) himg1.symm hKgen)
+      exact Eq.subst (motive := fun X => DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto X S) himg0 h
   have hGcpt : IsCompact G := hG.isPolyhedron.isCompact
   have hmemρ : ∀ p ∈ G ×ˢ Icc (0 : ℝ) 1, (p.1, -p.2) ∈ G ×ˢ Icc (-1 : ℝ) 1 := by
     rintro p ⟨hp1, hp2, hp3⟩
@@ -511,8 +492,8 @@ theorem IsCombinatorialSolidTorus.carriesFundamentalGroupOnto_of_isPreconnected_
     rw [neg_zero]
     exact (image_congr fun x hx => hzero x hx).trans (image_id' G)
   have hfinal := carriesFundamentalGroupOnto_image_zero_of_image_one hGcpt hcontρ hmapsρ hinjρ
-    (Eq.subst (motive := fun X => CarriesFundamentalGroupOnto X S) himgρ1.symm hGmcarry)
-  exact Eq.subst (motive := fun X => CarriesFundamentalGroupOnto X S) himgρ0 hfinal
+    (Eq.subst (motive := fun X => DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto X S) himgρ1.symm hGmcarry)
+  exact Eq.subst (motive := fun X => DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto X S) himgρ0 hfinal
 
 end BoundaryTorus
 

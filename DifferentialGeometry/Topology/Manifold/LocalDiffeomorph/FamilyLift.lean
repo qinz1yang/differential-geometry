@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+public section
 
 noncomputable section
 namespace DifferentialGeometry.Topology.Manifold

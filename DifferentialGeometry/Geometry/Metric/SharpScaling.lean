@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Matrix.PosDef
+public import DifferentialGeometry.Geometry.Metric.Scaling
+
+public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Metric
 

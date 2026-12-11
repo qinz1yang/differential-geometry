@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
 
 noncomputable section
 
@@ -53,6 +57,10 @@ theorem hasDerivAt_timeCutoff (a b t : ℝ) :
   simpa only [timeCutoff, timeCutoffDeriv, div_eq_mul_inv, one_mul] using!
     houter.comp t hinner
 
+theorem hasDerivAt_timeCutoff_deriv (a b t : ℝ) :
+    HasDerivAt (timeCutoff a b) (deriv (timeCutoff a b) t) t :=
+  ((contDiff_timeCutoff a b).differentiable (by simp) t).hasDerivAt
+
 theorem contDiff_backwardTimeCutoff (a b : ℝ) :
     ContDiff ℝ ∞ (backwardTimeCutoff a b) :=
   contDiff_const.sub (contDiff_timeCutoff a b)
@@ -91,6 +99,57 @@ theorem timeCutoff_eq_one_of_le {a b t : ℝ} (hab : a < b) (ht : b ≤ t) :
   rw [one_le_div (sub_pos.mpr hab)]
   linarith
 
+theorem timeCutoff_switch_cases {a b β β' d s s' : ℝ} (hab : a < b) (hβ : β < β')
+    (h : d < a ∨ β' < s) (h' : d < a ∨ β' < s') :
+    timeCutoff a b d = 0 ∨ (timeCutoff β β' s = 1 ∧ timeCutoff β β' s' = 1) := by
+  rcases h with h | h
+  · exact Or.inl (timeCutoff_eq_zero_of_le hab h.le)
+  rcases h' with h' | h'
+  · exact Or.inl (timeCutoff_eq_zero_of_le hab h'.le)
+  exact Or.inr ⟨timeCutoff_eq_one_of_le hβ h.le, timeCutoff_eq_one_of_le hβ h'.le⟩
+
+theorem monotone_timeCutoff {a b : ℝ} (hab : a < b) : Monotone (timeCutoff a b) := fun s t hst =>
+  Real.smoothTransition.monotone (div_le_div_of_nonneg_right (by linarith) (by linarith))
+
+theorem deriv_timeCutoff_eq_zero_of_lt {a b : ℝ} (hab : a < b) {t : ℝ} (ht : t < a) :
+    deriv (timeCutoff a b) t = 0 := by
+  have h : timeCutoff a b =ᶠ[𝓝 t] fun _ => 0 := by
+    filter_upwards [Iio_mem_nhds ht] with s hs
+    exact timeCutoff_eq_zero_of_le hab (le_of_lt hs)
+  rw [h.deriv_eq]
+  simp
+
+theorem deriv_timeCutoff_eq_zero_of_gt {a b : ℝ} (hab : a < b) {t : ℝ} (ht : b < t) :
+    deriv (timeCutoff a b) t = 0 := by
+  have h : timeCutoff a b =ᶠ[𝓝 t] fun _ => 1 := by
+    filter_upwards [Ioi_mem_nhds ht] with s hs
+    exact timeCutoff_eq_one_of_le hab (le_of_lt hs)
+  rw [h.deriv_eq]
+  simp
+
+theorem timeCutoff_deriv_mul_nonneg {β β' : ℝ} (hβ : β < β') {x y : ℝ}
+    (h : 0 ≤ y ∨ β' < x ∨ x < β) : 0 ≤ deriv (timeCutoff β β') x * y := by
+  rcases h with h | h | h
+  · exact mul_nonneg (monotone_timeCutoff hβ).deriv_nonneg h
+  · have hzero : deriv (timeCutoff β β') x = 0 := by
+      have hconst : timeCutoff β β' =ᶠ[𝓝 x] fun _ => 1 := by
+        filter_upwards [Ioi_mem_nhds h] with s hs
+        exact timeCutoff_eq_one_of_le hβ (le_of_lt hs)
+      rw [hconst.deriv_eq]
+      simp
+    rw [hzero, zero_mul]
+  · rw [deriv_timeCutoff_eq_zero_of_lt hβ h, zero_mul]
+
+theorem timeCutoff_deriv_mul_nonpos {β β' : ℝ} (hβ : β < β') {x y : ℝ}
+    (h : y ≤ 0 ∨ β' < x ∨ x < β) : deriv (timeCutoff β β') x * y ≤ 0 := by
+  rcases h with h | h | h
+  · exact mul_nonpos_of_nonneg_of_nonpos
+      (by
+        rw [(hasDerivAt_timeCutoff β β' x).deriv]
+        exact div_nonneg Real.smoothTransition.monotone.deriv_nonneg (sub_pos.mpr hβ).le) h
+  · rw [deriv_timeCutoff_eq_zero_of_gt hβ h, zero_mul]
+  · rw [deriv_timeCutoff_eq_zero_of_lt hβ h, zero_mul]
+
 theorem backwardTimeCutoff_eq_one_of_le
     {a b t : ℝ} (hab : a < b) (ht : t ≤ a) :
     backwardTimeCutoff a b t = 1 := by
@@ -108,6 +167,11 @@ theorem backwardTimeCutoff_eq_zero (b : ℝ) {a : ℝ} (hab : a < b) :
 theorem timeCutoffDeriv_nonneg {a b : ℝ} (hab : a < b) (t : ℝ) :
     0 ≤ timeCutoffDeriv a b t := by
   exact div_nonneg Real.smoothTransition.monotone.deriv_nonneg (sub_pos.mpr hab).le
+
+theorem deriv_timeCutoff_nonneg {a b : ℝ} (hab : a < b) (t : ℝ) :
+    0 ≤ deriv (timeCutoff a b) t := by
+  rw [(hasDerivAt_timeCutoff a b t).deriv]
+  exact timeCutoffDeriv_nonneg hab t
 
 theorem backwardTimeCutoffDeriv_nonpos {a b : ℝ} (hab : a < b) (t : ℝ) :
     backwardTimeCutoffDeriv a b t ≤ 0 := by
@@ -688,7 +752,6 @@ theorem weight_mul_norm_sq_energy_inequality
     intervalIntegral.integral_mono_on hab (hleft_int.add hdiss_int) hsource_int henergy
   rw [intervalIntegral.integral_add hleft_int hdiss_int, ← hidentity] at hmono
   exact hmono
-
 
 section
 

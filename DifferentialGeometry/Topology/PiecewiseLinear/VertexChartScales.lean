@@ -1,0 +1,65 @@
+/-
+Copyright (c) 2026 Bennett Chow. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Bennett Chow
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+public import DifferentialGeometry.Topology.Manifold.ChartStability
+
+public section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+theorem exists_chart_stability_scales_of_isCompact
+    {X Y ι : Type*} [TopologicalSpace X] [MetricSpace Y]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y]
+    {C : ι → Set X} {h : X → Y} {ε : ι → ℝ}
+    (hC : ∀ i, IsCompact (C i)) (hh : ∀ i, ContinuousOn h (C i))
+    (hε : ∀ i, 0 < ε i)
+    (hchart : ∀ i, ∃ c ∈ (plGroupoid 3).maximalAtlas Y, h '' C i ⊆ c.source) :
+    ∃ (c : ι → OpenPartialHomeomorph Y (EuclideanSpace ℝ (Fin 3))) (δ : ι → ℝ),
+      (∀ i, c i ∈ (plGroupoid 3).maximalAtlas Y) ∧
+      (∀ i, 0 < δ i) ∧ (∀ i, δ i < ε i) ∧
+      ∀ G : ι → X → Y, (∀ i, ∀ x ∈ C i, dist (G i x) (h x) < δ i) →
+        ∀ i, G i '' C i ⊆ (c i).source := by
+  exact _root_.DifferentialGeometry.Topology.Manifold.exists_chart_stability_scales_of_isCompact
+    (n := 3) (charts := (plGroupoid 3).maximalAtlas Y) hC hh hε hchart
+
+universe u
+
+variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
+  {M₁ M₂ : Type u} [TopologicalSpace M₁]
+  [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
+  [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
+  {U : Set M₁} {h : M₁ → M₂} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+
+theorem exists_vertex_chart_stability_scales
+    (hh : Topology.IsEmbedding (U.domRestrict h))
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+      Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :
+    ∃ (c : VertexIndex 𝒦 𝒦' →
+        OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3)))
+      (δ : VertexIndex 𝒦 𝒦' → ℝ),
+      (∀ w, c w ∈ (plGroupoid 3).maximalAtlas M₂) ∧
+      (∀ w, 0 < δ w) ∧ (∀ w, δ w < ε w) ∧
+      ∀ G : VertexIndex 𝒦 𝒦' → M₁ → M₂,
+        (∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < δ w) →
+        ∀ w, G w '' Cc w ⊆ (c w).source := by
+  obtain ⟨hε, hcc, hsubs, hchart, -⟩ := id hprep
+  have hcont : ContinuousOn h U :=
+    continuousOn_iff_continuous_domRestrict.mpr hh.continuous
+  exact exists_chart_stability_scales_of_isCompact (fun w => (hcc w).isCompact)
+    (fun w => hcont.mono (hsubs w).2.2) hε hchart
+
+end DifferentialGeometry.Topology.PiecewiseLinear

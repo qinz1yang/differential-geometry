@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.CurvatureAction
-import DifferentialGeometry.Geometry.Curvature.Riemann.Contractions
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Curvature
+module
 
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Contractions
+
+public section
+
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 
 set_option autoImplicit false
 
@@ -10,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -29,7 +31,7 @@ theorem curvatureAction0SAt_eq_rm04 {s : ℕ}
     (Rm13 : Tensor13Section (I := I) (M := M))
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (hLower : Rm04LowersRm13At (I := I) g x (Rm13 x) Rm04)
-    (S : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
+    (S : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (X Y : TangentSpace I x) (slots : Fin s -> TangentSpace I x) :
     curvatureAction0SAt (I := I) Rm13 S X Y slots =
       -∑ q : Fin s, ∑ p : Idx,
@@ -38,7 +40,7 @@ theorem curvatureAction0SAt_eq_rm04 {s : ℕ}
   unfold curvatureAction0SAt
   congr 1
   refine Finset.sum_congr rfl fun q _ => ?_
-  rw [rm13_oneForm_apply_eq_sum_inv_flat (I := I) g basis gInv hinv (Rm13 x)
+  rw [oneForm_apply_eq_sum_inv_flat (I := I) g basis gInv hinv (Rm13 x)
     (oneFormAtSlot0S (I := I) S slots q) X Y (slots q)]
   refine Finset.sum_congr rfl fun p _ => ?_
   simp only [oneFormAtSlot0S_apply]

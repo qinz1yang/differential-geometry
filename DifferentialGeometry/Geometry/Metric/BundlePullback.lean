@@ -1,5 +1,9 @@
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Analysis.InnerProductSpace.LinearMap
+module
+
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+
+@[expose] public section
 
 noncomputable section
 

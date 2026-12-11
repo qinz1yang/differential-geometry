@@ -1,11 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
+
 
 open scoped Manifold ContDiff Topology
 
@@ -19,24 +24,24 @@ variable [SigmaCompactSpace M]
 
 noncomputable def metricTensorErrorNorm
     (A :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (g : SmoothRiemannianMetric I M) (x : M) : Real :=
   Real.sqrt
-    (Tensor0SBundle.normSq0S (I := I) g x 2
-      (A x - Tensor0SBundle.metricTensorField (I := I) g x))
+    (TensorInner.FiberMetric.normSq0S (I := I) g x 2
+      (A x - Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g x))
 
 noncomputable def metricDiffCovDerivAt
     (a : Nat) (gk gInf gRef : SmoothRiemannianMetric I M) (x : M) :
-    Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+    TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (a + 2) x :=
-  metricCovDeriv (I := I) gk gRef a x -
-    metricCovDeriv (I := I) gInf gRef a x
+  Convergence.CovariantDerivative.metricCovDeriv (I := I) gk gRef a x -
+    Convergence.CovariantDerivative.metricCovDeriv (I := I) gInf gRef a x
 
 noncomputable def metricDerivNorm
     (a : Nat) (gk gInf gRef : SmoothRiemannianMetric I M) (x : M) : Real :=
   Real.sqrt
-    (Tensor0SBundle.normSq0S (I := I) gRef x (a + 2)
+    (TensorInner.FiberMetric.normSq0S (I := I) gRef x (a + 2)
       (metricDiffCovDerivAt (I := I) a gk gInf gRef x))
 
 noncomputable def metricDerivNormSupOn
@@ -46,6 +51,35 @@ noncomputable def metricDerivNormSupOn
     exists a : Nat, a <= p ∧
       exists x : M, x ∈ K ∧
         metricDerivNorm (I := I) a gk gInf gRef x = r}
+
+omit [FiniteDimensional Real E] [SigmaCompactSpace M] in
+theorem derivNorm_congr_left
+    [Module.Finite Real E]
+    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
+    (a : Nat) (g₁ g₂ gI gRef : SmoothRiemannianMetric I M) (x : M)
+    (h : Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g₁
+      = Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g₂) :
+    metricDerivNorm (I := I) a g₁ gI gRef x = metricDerivNorm (I := I) a g₂ gI gRef x := by
+  unfold metricDerivNorm metricDiffCovDerivAt Convergence.CovariantDerivative.metricCovDeriv
+  rw [h]
+
+omit [FiniteDimensional Real E] [SigmaCompactSpace M] in
+theorem supOn_congr_left
+    [Module.Finite Real E]
+    (K : Set M) (p : Nat) (g₁ g₂ gI gRef : SmoothRiemannianMetric I M)
+    (h : forall x, x ∈ K -> forall a : Nat, a <= p ->
+      metricDerivNorm (I := I) a g₁ gI gRef x = metricDerivNorm (I := I) a g₂ gI gRef x) :
+    metricDerivNormSupOn (I := I) K p g₁ gI gRef
+      = metricDerivNormSupOn (I := I) K p g₂ gI gRef := by
+  unfold metricDerivNormSupOn
+  congr 1
+  ext r
+  simp only [Set.mem_ofPred_eq]
+  constructor
+  · rintro ⟨a, ha, x, hx, rfl⟩
+    exact ⟨a, ha, x, hx, (h x hx a ha).symm⟩
+  · rintro ⟨a, ha, x, hx, rfl⟩
+    exact ⟨a, ha, x, hx, h x hx a ha⟩
 
 def MetricCPConvergenceOn
     (K : Set M) (p : Nat)
@@ -71,18 +105,33 @@ structure MetricCInfConvergence
     (I : ModelWithCorners Real E H) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M]
     [T2Space M] [IsManifold I ∞ M]
-    [SigmaCompactSpace M] where
+    where
   gSeq : Nat -> SmoothRiemannianMetric I M
   gInf : SmoothRiemannianMetric I M
   gRef : SmoothRiemannianMetric I M
   converges : MetricCInfConvergenceOnCompacts (I := I) gSeq gInf gRef
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+omit [SigmaCompactSpace M] in
+theorem metricDerivNorm_self_eq_zero
+    (g : SmoothRiemannianMetric I M) (a : Nat) (x : M) :
+    metricDerivNorm (I := I) a g g g x = 0 := by
+  rw [metricDerivNorm, metricDiffCovDerivAt, sub_self]
+  simp [TensorInner.FiberMetric.normSq0S, TensorInner.FiberMetric.inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+omit [SigmaCompactSpace M] in
+theorem metricDerivNormSupOn_self_le_zero
+    (K : Set M) (p : Nat) (g : SmoothRiemannianMetric I M) :
+    metricDerivNormSupOn (I := I) K p g g g ≤ 0 := by
+  rw [metricDerivNormSupOn]
+  exact Real.sSup_le (by
+    rintro r ⟨a, _ha, x, _hx, rfl⟩
+    rw [metricDerivNorm_self_eq_zero]) le_rfl
 
-open DifferentialGeometry.CheegerGromovCompactness
+
+end DifferentialGeometry.Geometry.Metric.Convergence
+
+namespace DifferentialGeometry.Geometry.Metric.Convergence
+
 open scoped Manifold ContDiff
 
 theorem metricDerivNormSupOn_nonneg {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -94,4 +143,4 @@ theorem metricDerivNormSupOn_nonneg {E : Type*} [NormedAddCommGroup E] [NormedSp
   rw [metricDerivNormSupOn]
   exact Real.sSup_nonneg (by rintro r ⟨a, ha, x, hx, rfl⟩; rw [metricDerivNorm]; positivity)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Metric.Convergence

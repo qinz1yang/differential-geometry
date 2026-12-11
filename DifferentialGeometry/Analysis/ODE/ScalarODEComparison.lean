@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Analysis
@@ -13,7 +17,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
 
 theorem scalar_ode_upper_bound_compact
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 ≤ T)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 ≤ T)
     (X : ℝ → (x : M) → TangentSpace I x) (u : ℝ → M → ℝ) (v F : ℝ → ℝ)
     (hF : ContDiff ℝ 1 F)
     (hu : ContinuousOn (fun p : ℝ × M => u p.1 p.2) (Icc 0 T ×ˢ univ))
@@ -68,7 +72,7 @@ theorem scalar_ode_upper_bound_compact
     simpa only [ht0] using hinit x
 
 theorem scalar_quadratic_reaction_bound_compact
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 ≤ T)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 ≤ T)
     (X : ℝ → (x : M) → TangentSpace I x) (u : ℝ → M → ℝ)
     (c A : ℝ) (hc : 0 ≤ c) (hA : 0 ≤ A) (hsmall : c * (A + 1) * T ≤ 1 / 2)
     (hu : ContinuousOn (fun p : ℝ × M => u p.1 p.2) (Icc 0 T ×ˢ univ))
@@ -93,7 +97,7 @@ theorem scalar_quadratic_reaction_bound_compact
         ((hasDerivAt_id t).const_mul (c * (A + 1)))
       simp only [zero_sub, mul_one] at hh
       convert hh using 1
-      all_goals rfl
+      rfl
     have hh := ((hasDerivAt_const t (A + 1)).div hlinear (hden t ht).ne').sub_const 1
     have he : (0 * (1 - c * (A + 1) * t) - (A + 1) * -(c * (A + 1))) /
         (1 - c * (A + 1) * t) ^ 2 = c * (v t + 1) ^ 2 := by

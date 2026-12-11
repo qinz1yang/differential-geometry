@@ -1,22 +1,60 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialGeodesicArc
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierJoinCost
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Minimum.DimensionBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Length
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Minimum.DimensionBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierJoinCost
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialGeodesicArc
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private theorem initialFan_early_algebra
     (Λ Q r b C : ℝ) (hΛ : 0 ≤ Λ) (hQ : 0 ≤ Q)
@@ -82,25 +120,23 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem redLength_initial_ball_early
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hT : 0 < T) (K : ℝ)
     (hsmall : T ≤ compactCurvatureControlTime (Module.finrank ℝ E) K)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hslab : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioo (0 : ℝ) T ⊆ D.regular)
     (hbounded : ∃ B : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B)
     (hinit : ∀ z : M,
-      normSq0S (I := I) (S.base.metric 0) z 4 (S.base.rm04 0 z) ≤ K ^ 2)
+      normSq0S (I := I) (S.metric 0) z 4 (S.rm04 0 z) ≤ K ^ 2)
     (x : M) (r : ℝ) (hr : 0 < r) (y : M)
-    (hy : riemannianEDistOf (I := I) (S.base.metric 0) x y <
+    (hy : riemannianEDistOf (I := I) (S.metric 0) x y <
       ENNReal.ofReal (min r (Real.sqrt T))) :
     redLength S T x y T ≤
       Real.exp (2 * ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt (2 * K ^ 2 + 1)) *
@@ -129,7 +165,7 @@ theorem redLength_initial_ball_early
     exact ⟨by linarith only [hs2, hb2], sub_le_self T (sq_nonneg s)⟩
   obtain ⟨B, hB⟩ := hbounded
   have hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B := by
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B := by
     simpa only [hb2, sub_self] using hB
   have hcostSet := lCost_competitors_bddBelow_of_rm_on_carrier
     S hS B T b hb.le x y hback hRm
@@ -144,22 +180,22 @@ theorem redLength_initial_ball_early
     (initialFan_early_algebra Λ Q R b C (Real.exp_pos _).le hQ hR.le hb
       (min_le_right _ _) (by simpa only [hb2] using hsmall))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_redLength_initial_ball_late [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T K : ℝ)
     (hlate : compactCurvatureControlTime (Module.finrank ℝ E) K ≤ T)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hslab : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
     (hbounded : ∃ B : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B)
     (hinit : ∀ z : M,
-      normSq0S (I := I) (S.base.metric 0) z 4 (S.base.rm04 0 z) ≤ K ^ 2)
+      normSq0S (I := I) (S.metric 0) z 4 (S.rm04 0 z) ≤ K ^ 2)
     (x : M) :
     ∃ q : M, ∀ r : ℝ, 0 < r → ∀ y : M,
-      riemannianEDistOf (I := I) (S.base.metric 0) q y < ENNReal.ofReal r →
+      riemannianEDistOf (I := I) (S.metric 0) q y < ENNReal.ofReal r →
       redLength S T x y T ≤ (Module.finrank ℝ E : ℝ) / 2 +
         Real.exp (2 * ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt (2 * K ^ 2 + 1)) *
           compactCurvatureControlTime (Module.finrank ℝ E) K) * r ^ 2 /
@@ -180,14 +216,14 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
   have hQ : 0 ≤ Q := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
   obtain ⟨B, hB⟩ := hbounded
   have hRic : ∀ t ∈ Icc (0 : ℝ) T, ∀ z : M, ∀ v : TangentSpace I z,
-      |ricciTensor (I := I) (S.base.metric t) z v v| ≤
+      |ricciTensor (I := I) (S.metric t) z v v| ≤
         ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B) *
-          (S.base.metric t).inner z v v :=
-    fun t ht z v ↦ ricci_quadratic_form_bound_of_solution_curvature_bound
+          (S.metric t).inner z v v :=
+    fun t ht z v ↦ DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
       (I := I) S z v (hB t ht z)
-  have hcompleteT : RiemannianMetricComplete (I := I) (S.base.metric T) :=
+  have hcompleteT : RiemannianMetricComplete (I := I) (S.metric T) :=
     complete_of_ricBound S hS hslab hregular
-      (mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg B)) hRic hcomplete ⟨hT.le, le_rfl⟩
+      hRic hcomplete ⟨hT.le, le_rfl⟩
   have hregSigma : Icc (T - sigma) T ⊆ D.regular := by
     intro t ht
     apply hregular
@@ -195,7 +231,7 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
     dsimp only [sigma] at ht
     linarith only [ht.1, hδ]
   have hRmSigma : ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B := by
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B := by
     intro t ht z
     apply hB t ⟨?_, ht.2⟩ z
     dsimp only [sigma] at ht
@@ -212,7 +248,7 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
     (hminimum q0).trans hq0
   let a := Real.sqrt tau
   let b := Real.sqrt T
-  let alpha := lRegularizedCurve S T x Z
+  let alpha := lRegularizedCurve S D T x Z
   have ha : 0 < a := Real.sqrt_pos.mpr htau
   have hb : 0 < b := Real.sqrt_pos.mpr hT
   have ha2 : a ^ 2 = tau := Real.sq_sqrt htau.le
@@ -233,7 +269,7 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
   have hheadEq : lRegularizedAction S T alpha 0 a = lCost S T x q tau := by
     calc
       lRegularizedAction S T alpha 0 a =
-          lLength S T (fun s : ℝ ↦ lExp S T x Z s) 0 tau := by
+          lLength S T (fun s : ℝ ↦ lExp S D T x Z s) 0 tau := by
         change lRegularizedAction S T alpha 0 (Real.sqrt tau) =
           lLength S T (squareRootReparametrization alpha) 0 tau
         exact (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T alpha tau htau.le).symm
@@ -248,7 +284,7 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
     apply hslab
     exact ⟨by linarith only [hs2, hb2], sub_le_self T (sq_nonneg s)⟩
   have hRmBack : ∃ B : ℝ, ∀ t ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B := by
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B := by
     refine ⟨B, ?_⟩
     simpa only [hb2, sub_self] using hB
   refine ⟨q, ?_⟩
@@ -272,6 +308,6 @@ theorem exists_redLength_initial_ball_late [ConnectedSpace M]
     (initialFan_late_algebra (Module.finrank ℝ E) Λ Q r a b δ
       (Nat.cast_nonneg _) (Real.exp_pos _).le hQ ha hab hδ hδeq)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

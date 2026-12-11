@@ -1,10 +1,16 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannHessian
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
-import DifferentialGeometry.Geometry.Metric.Convergence.FiniteOrderNorm
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Connection.Convergence.PointwiseBound
-import DifferentialGeometry.Geometry.Operator.Restriction
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import DifferentialGeometry.Geometry.Connection.Convergence.PointwiseBound
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannHessian
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+public import DifferentialGeometry.Geometry.Metric.Convergence.FiniteOrderNorm
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Operator.Restriction
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+public section
 
 noncomputable section
 
@@ -21,10 +27,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private theorem metricDerivNorm_le_of_metricCkENormOn
     (g h : SmoothRiemannianMetric I M) {K : Set M} {p a : ℕ}
     (ha : a ≤ p) (ha' : a ≤ 1)
-    (hsmall : CheegerGromovCompactness.metricCkENormOn K p h g g ≤ ENNReal.ofReal (1 / 100))
+    (hsmall : DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn K p h g g ≤ ENNReal.ofReal (1 / 100))
     {x : M} (hx : x ∈ K) :
-    CheegerGromovCompactness.metricDerivNorm a h g g x ≤ 1 / 100 := by
-  have hh := (CheegerGromovCompactness.weighted_metricDerivNorm_le_metricCkENormOn
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm a h g g x ≤ 1 / 100 := by
+  have hh := (DifferentialGeometry.Geometry.Metric.Convergence.weighted_metricDerivNorm_le_metricCkENormOn
     K p h g g ha hx).trans hsmall
   have haf : a.factorial = 1 := by interval_cases a <;> rfl
   rw [haf] at hh
@@ -33,17 +39,17 @@ private theorem metricDerivNorm_le_of_metricCkENormOn
 
 private theorem quadratic_bounds_of_metricCkENormOn
     (g h : SmoothRiemannianMetric I M) {K : Set M} {p : ℕ}
-    (hsmall : CheegerGromovCompactness.metricCkENormOn K p h g g ≤ ENNReal.ofReal (1 / 100))
+    (hsmall : DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn K p h g g ≤ ENNReal.ofReal (1 / 100))
     {x : M} (hx : x ∈ K) (v : TangentSpace I x) :
     (9 / 10 : ℝ) * g.inner x v v ≤ h.inner x v v ∧
       h.inner x v v ≤ (11 / 10 : ℝ) * g.inner x v v := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hg : 0 ≤ g.inner x v v := by
     rcases eq_or_ne v 0 with rfl | hv
     · simp
     · exact (g.pos x v hv).le
   have hn := metricDerivNorm_le_of_metricCkENormOn g h (Nat.zero_le p) (by decide) hsmall hx
-  have hd := CheegerGromovCompactness.metricDifference_abs_le h g g x v v
+  have hd := DifferentialGeometry.Geometry.Metric.Convergence.metricDifference_abs_le h g g x v v
   rw [mul_assoc, Real.mul_self_sqrt hg] at hd
   have ha := hd.trans (mul_le_mul_of_nonneg_right hn hg)
   obtain ⟨hl, hu⟩ := abs_le.mp ha
@@ -51,19 +57,19 @@ private theorem quadratic_bounds_of_metricCkENormOn
 
 private theorem connectionDifference_norm_le_of_metricCkENormOn
     (g h : SmoothRiemannianMetric I M) {K : Set M} {p : ℕ} (hp : 1 ≤ p)
-    (hsmall : CheegerGromovCompactness.metricCkENormOn K p h g g ≤ ENNReal.ofReal (1 / 100))
+    (hsmall : DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn K p h g g ≤ ENNReal.ofReal (1 / 100))
     {x : M} (hx : x ∈ K) (v : TangentSpace I x) :
     let A := CovariantDerivative.difference
-      (Geometry.Connection.LeviCivita h) (Geometry.Connection.LeviCivita g) x v v
+      (Geometry.Connection.leviCivitaConnection h) (Geometry.Connection.leviCivitaConnection g) x v v
     Real.sqrt (g.inner x A A) ≤ (5 / 243 : ℝ) * g.inner x v v := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hlow (z : TangentSpace I x) : (9 / 10 : ℝ) * g.inner x z z ≤ h.inner x z z :=
     (quadratic_bounds_of_metricCkENormOn g h hsmall hx z).1
-  have hJet : CheegerGromovCompactness.MetricCovDerivOrderBoundOn K 1 h g (1 / 100) := by
+  have hJet : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricCovDerivOrderBoundOn K 1 h g (1 / 100) := by
     intro y hy
     have hn := metricDerivNorm_le_of_metricCkENormOn g h hp le_rfl hsmall hy
-    have hc := CheegerGromovCompactness.covNorm_le_add 1 h g g y
-    rw [CheegerGromovCompactness.covNorm_self_succ g 0 y, zero_add] at hc
+    have hc := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_le_add 1 h g g y
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covNorm_self_succ g 0 y, zero_add] at hc
     exact hc.trans hn
   have hb := Geometry.Connection.connectionDifference_norm_le_of_metric_lower_bound
     h g x (by norm_num : (0 : ℝ) < 9 / 10) hlow v v
@@ -76,7 +82,7 @@ private theorem connectionDifference_norm_le_of_metricCkENormOn
   have hsmall' := hJet x hx
   calc
     _ ≤ (3 / (2 * (9 / 10 : ℝ))) *
-        CheegerGromovCompactness.metricCovDerivNorm 1 h g x * g.inner x v v := hb
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm 1 h g x * g.inner x v v := hb
     _ ≤ (3 / (2 * (9 / 10 : ℝ))) * (1 / 100) * g.inner x v v := by
       gcongr
     _ ≤ _ := by nlinarith only [hg]
@@ -123,7 +129,7 @@ private theorem hessFun_two_mul_log_time_sub_inner_bounds
     (U : TopologicalSpace.Opens (Hyperboloid E))
     (h : SmoothRiemannianMetric 𝓘(ℝ, E) U) (ξ : Metric.sphere (0 : E) 1)
     {K : Set U} {p : ℕ} (hp : 1 ≤ p)
-    (hsmall : CheegerGromovCompactness.metricCkENormOn K p h
+    (hsmall : DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn K p h
       ((scaleMetric 4 (by norm_num) riemannianMetric).restrictOpen U)
       ((scaleMetric 4 (by norm_num) riemannianMetric).restrictOpen U) ≤ ENNReal.ofReal (1 / 100))
     {x : U} (hx : x ∈ K) (v : TangentSpace 𝓘(ℝ, E) x) (hv : h.inner x v v = 1) :
@@ -133,7 +139,7 @@ private theorem hessFun_two_mul_log_time_sub_inner_bounds
   let g := (scaleMetric 4 (by norm_num) riemannianMetric).restrictOpen U
   let ρ := fun y : U => 2 * Real.log (y.val.time - inner ℝ (ξ : E) y.val.space)
   let A := CovariantDerivative.difference
-    (Geometry.Connection.LeviCivita h) (Geometry.Connection.LeviCivita g) x v v
+    (Geometry.Connection.leviCivitaConnection h) (Geometry.Connection.leviCivitaConnection g) x v v
   have hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ :=
     (contMDiff_const.mul (contMDiff_log_time_sub_inner ξ)).comp contMDiff_subtype_val
   have hbounds := quadratic_bounds_of_metricCkENormOn g h hsmall hx v
@@ -176,7 +182,7 @@ theorem abs_hessFun_two_mul_log_time_sub_inner_le_of_metricCkENormOn
     (U : TopologicalSpace.Opens (Hyperboloid E))
     (h : SmoothRiemannianMetric 𝓘(ℝ, E) U) (ξ : Metric.sphere (0 : E) 1)
     {K : Set U} {p : ℕ} (hp : 1 ≤ p)
-    (hsmall : CheegerGromovCompactness.metricCkENormOn K p h
+    (hsmall : DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn K p h
       ((scaleMetric 4 (by norm_num) riemannianMetric).restrictOpen U)
       ((scaleMetric 4 (by norm_num) riemannianMetric).restrictOpen U) ≤ ENNReal.ofReal (1 / 100))
     {x : U} (hx : x ∈ K) (v : TangentSpace 𝓘(ℝ, E) x) (hv : h.inner x v v = 1) :
@@ -188,7 +194,7 @@ theorem hessFun_two_mul_log_time_sub_inner_lower_bound_of_metricCkENormOn
     (U : TopologicalSpace.Opens (Hyperboloid E))
     (h : SmoothRiemannianMetric 𝓘(ℝ, E) U) (ξ : Metric.sphere (0 : E) 1)
     {K : Set U} {p : ℕ} (hp : 1 ≤ p)
-    (hsmall : CheegerGromovCompactness.metricCkENormOn K p h
+    (hsmall : DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn K p h
       ((scaleMetric 4 (by norm_num) riemannianMetric).restrictOpen U)
       ((scaleMetric 4 (by norm_num) riemannianMetric).restrictOpen U) ≤ ENNReal.ofReal (1 / 100))
     {x : U} (hx : x ∈ K) (v : TangentSpace 𝓘(ℝ, E) x) (hv : h.inner x v v = 1)

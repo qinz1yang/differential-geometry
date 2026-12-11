@@ -1,24 +1,34 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceGluing
+module
 
-/-!
-# Actual orientation of filling comparisons
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
 
-A cut map orientation at a host point transfers to its descended carrier map. On a connected
-carrier this single actual orientation value determines the orientation everywhere, using the
-smooth pullback orientation for possibly different source and target carrier models.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u v
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 variable {W : CompactCarrier.{u}} {W' : CompactCarrier.{v}}
 
 theorem fillingComparison_orientation_at (T : TorusPresentation W)
@@ -70,11 +80,11 @@ theorem fillingComparison_orientation_at (T : TorusPresentation W)
   change Orientation.map (Fin 3) LT (T.cutCarrier.orientation.orientation x) =
     W.orientation.orientation (T.cutMap x) at hoT
   rw [← hoT]
-  exact (orientation_map_trans_fin_three LT LF
+  exact (DifferentialGeometry.Topology.orientation_map_trans LT LF
     (T.cutCarrier.orientation.orientation x)).symm.trans
     ((congrArg (fun L => Orientation.map (Fin 3) L
       (T.cutCarrier.orientation.orientation x)) he).trans
-      ((orientation_map_trans_fin_three LH LD
+      ((DifferentialGeometry.Topology.orientation_map_trans LH LD
         (T.cutCarrier.orientation.orientation x)).trans
           ((congrArg (Orientation.map (Fin 3) LD) hH).trans hoD)))
 
@@ -119,4 +129,4 @@ theorem fillingComparison_oriented_of_cutPoint [PreconnectedSpace W.Carrier]
   fillingDiffeomorph_preservesOrientation_of_eq_at F (T.cutMap x)
     (fillingComparison_orientation_at T D H F hcomm x hx)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

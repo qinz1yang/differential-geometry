@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.Morse.ExtremumIndex
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Morse.Affine
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Morse.Affine
+public import DifferentialGeometry.Topology.Morse.ExtremumIndex
+
+public section
 
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Morse
 
-open Set CellAttachment
+open Set DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 section
 

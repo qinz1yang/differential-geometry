@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+
+@[expose] public section
 
 open Set Topology
 
@@ -13,7 +16,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable (n : ℕ)
 
 theorem mem_openSimplex_stdVertices_iff {x : Fin (n + 2) → ℝ} :
-    x ∈ openSimplex (stdVertices n) ↔ (∀ i, 0 < x i) ∧ ∑ i, x i = 1 := by
+    x ∈ Analysis.Convex.openSimplex (stdVertices n) ↔ (∀ i, 0 < x i) ∧ ∑ i, x i = 1 := by
   classical
   have hsum : ∀ l : Fin (n + 2) → ℝ,
       ∑ i, l i • (Pi.single i (1 : ℝ) : Fin (n + 2) → ℝ) = l := by
@@ -59,13 +62,13 @@ noncomputable def stdLift : EuclideanSpace ℝ (Fin (n + 1)) →ᵃ[ℝ] (Fin (n
 
 theorem stdLift_apply_castSucc (y : EuclideanSpace ℝ (Fin (n + 1))) (i : Fin (n + 1)) :
     stdLift n y i.castSucc = WithLp.ofLp y i := by
-  simp only [stdLift, AffineMap.coe_add, Pi.add_apply, LinearMap.coe_toAffineMap,
+  simp only [stdLift, FunLike.coe_add, Pi.add_apply, LinearMap.coe_toAffineMap,
     AffineMap.const_apply, stdLiftLinear, LinearMap.coe_mk, AddHom.coe_mk, Fin.snoc_castSucc,
     Pi.zero_apply, add_zero]
 
 theorem stdLift_apply_last (y : EuclideanSpace ℝ (Fin (n + 1))) :
     stdLift n y (Fin.last (n + 1)) = 1 - ∑ i, WithLp.ofLp y i := by
-  simp only [stdLift, AffineMap.coe_add, Pi.add_apply, LinearMap.coe_toAffineMap,
+  simp only [stdLift, FunLike.coe_add, Pi.add_apply, LinearMap.coe_toAffineMap,
     AffineMap.const_apply, stdLiftLinear, LinearMap.coe_mk, AddHom.coe_mk, Fin.snoc_last]
   ring
 
@@ -118,7 +121,7 @@ theorem isOpen_stdTarget : IsOpen (stdTarget n) := by
     (PiLp.continuous_ofLp 2 _)
 
 theorem stdLift_mem_openSimplex {y : EuclideanSpace ℝ (Fin (n + 1))} (hy : y ∈ stdTarget n) :
-    stdLift n y ∈ openSimplex (stdVertices n) := by
+    stdLift n y ∈ Analysis.Convex.openSimplex (stdVertices n) := by
   rw [mem_openSimplex_stdVertices_iff]
   refine ⟨fun i => ?_, ?_⟩
   · refine Fin.lastCases ?_ (fun j => ?_) i
@@ -130,7 +133,7 @@ theorem stdLift_mem_openSimplex {y : EuclideanSpace ℝ (Fin (n + 1))} (hy : y �
     simp_rw [stdLift_apply_castSucc]
     ring
 
-theorem stdProj_mem_stdTarget {x : Fin (n + 2) → ℝ} (hx : x ∈ openSimplex (stdVertices n)) :
+theorem stdProj_mem_stdTarget {x : Fin (n + 2) → ℝ} (hx : x ∈ Analysis.Convex.openSimplex (stdVertices n)) :
     stdProj n x ∈ stdTarget n := by
   rw [mem_openSimplex_stdVertices_iff] at hx
   refine ⟨fun i => ?_, ?_⟩
@@ -141,7 +144,7 @@ theorem stdProj_mem_stdTarget {x : Fin (n + 2) → ℝ} (hx : x ∈ openSimplex 
     rw [Fin.sum_univ_castSucc] at h
     linarith [hx.1 (Fin.last (n + 1))]
 
-theorem stdLift_stdProj_of_mem {x : Fin (n + 2) → ℝ} (hx : x ∈ openSimplex (stdVertices n)) :
+theorem stdLift_stdProj_of_mem {x : Fin (n + 2) → ℝ} (hx : x ∈ Analysis.Convex.openSimplex (stdVertices n)) :
     stdLift n (stdProj n x) = x :=
   stdLift_stdProj n ((mem_openSimplex_stdVertices_iff n).mp hx).2
 

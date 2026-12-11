@@ -3,18 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.ArcComplementPrep
-import DifferentialGeometry.External.Schoenflies.Graph.Redrawing
-import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
-import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
-import DifferentialGeometry.Topology.PiecewiseLinear.CellGluingSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.ComplementComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellLocalSides
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellSubdisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSideChaining
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrontierConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellGluingSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellLocalSides
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellSubdisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSideChaining
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrontierConnected
+
+public section
 
 open Set Topology
 
@@ -57,13 +56,6 @@ section Arms
 
 variable {K : Geometry.SimplicialComplex ℝ E3} {N N' : Set E3} {C : E3 → Set E3}
   {D Dbd : Finset E3 → Set E3} {h : E3 → E3}
-
-theorem IsTube.rim_subset_frontier_inter_frontier (ht : IsTube K N C D Dbd h N') {f : Finset E3}
-    (hf : f ∈ K.faces) (hfc : f.card = 2) {a : E3} (ha : a ∈ K.vertices) (haf : a ∈ f) :
-    Dbd f ⊆ frontier (C a) ∩ frontier N := by
-  intro x hx
-  rw [← ht.splitProper f hf hfc] at hx
-  exact ⟨ht.splitDisk_subset_frontier ha hf hfc haf hx.1, hx.2⟩
 
 theorem IsTube.isConnected_frontier_inter_frontier (ht : IsTube K N C D Dbd h N') {v : E3}
     (hv : v ∈ K.vertices) : IsConnected (frontier (C v) ∩ frontier N) :=
@@ -237,7 +229,7 @@ end HandleArms
 
 section Replacement
 
-theorem IsPseudoCell.exists_replacementDisk (h324 : Moise324) {Ec Eint Ebd : Set E3} {P : E3}
+theorem IsPseudoCell.exists_replacementDisk (h324 : PseudoCellLocalDisk) {Ec Eint Ebd : Set E3} {P : E3}
     (hpc : IsPseudoCell Ec Eint Ebd P) {DJ DJint : Set E3}
     (hDJ : IsTopologicalCellWithInterior 2 DJ DJint) (hDJE : DJ ⊆ Ec)
     (hJ : IsPLSphere 1 (DJ \ DJint)) (hJE : DJ \ DJint ⊆ Eint) (hPDJ : P ∈ DJint)
@@ -777,7 +769,7 @@ variable {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {XK : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {AK : EuclideanSpace ℝ (Fin 3) → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
 
-theorem section33_disk_meets_graph (h324 : Moise324)
+theorem disk_inter_graph_nonempty (h324 : PseudoCellLocalDisk)
     (hd : IsHandleDecompositionOfTube K N C D Dbd h N' Ec Eint Ebd Cpp)
     (hend : ∀ v : K.vertices, ((SimplicialComplex.edgeGraph K).neighborSet v).ncard ≠ 1)
     {v₁ : EuclideanSpace ℝ (Fin 3)} (hv₁ : v₁ ∈ K.vertices)
@@ -913,7 +905,7 @@ theorem section33_disk_meets_graph (h324 : Moise324)
       Uo = ⋃ e ∈ {e : Finset E3 | e ∈ K.faces ∧ e.card = 2 ∧ e ≠ e₁}, Ec e := ⟨_, rfl⟩
   have hUoc : IsClosed Uo := by
     rw [hUodef]
-    exact (ht.facesFinite.subset fun e he => he.1).isClosed_biUnion fun e he =>
+    exact (ht.facesFinite.subset fun e he => by exact he.1).isClosed_biUnion fun e he =>
       (hd.pseudoCell e he.1 he.2.1).isClosed
   have hE₁Uo : Disjoint (Ec e₁) Uo := by
     refine Set.disjoint_left.mpr fun z hz hzU => ?_
@@ -1171,7 +1163,7 @@ theorem section33_disk_meets_graph (h324 : Moise324)
   have hrimFr : ∀ f ∈ K.faces, f.card = 2 → v₁ ∈ f →
       Ebd f ⊆ h '' (frontier (C v₁) ∩ frontier N) := fun f hf hfc hvf => by
     rw [hd.rimEq f hf hfc]
-    exact image_mono (ht.rim_subset_frontier_inter_frontier hf hfc hv₁ hvf)
+    exact image_mono (ht.rim_subset_freeFace hf hfc hv₁ hvf)
   obtain ⟨w₂, hw₂⟩ : (Ebd e₂).Nonempty := by
     obtain ⟨φ⟩ := hpc₂.isSphere
     obtain ⟨v, hv⟩ := (NormedSpace.sphere_nonempty (x := (0 : EuclideanSpace ℝ (Fin 2)))

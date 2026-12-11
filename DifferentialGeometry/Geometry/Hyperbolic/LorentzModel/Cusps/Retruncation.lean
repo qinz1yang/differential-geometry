@@ -1,22 +1,27 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Core
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.MatchedTruncations
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.MatchedTruncations
+public import DifferentialGeometry.Topology.Ends.CylindricalCore
+
+@[expose] public section
 
 noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.CuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH)
-open HyperbolicAction (poMulAction)
-open Busemann (busemann horoball horosphere)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (poMulAction)
+open DifferentialGeometry.Busemann (busemann horoball horosphere)
 
 theorem image_truncatedSet {n : ℕ} (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (A : Set (BoundaryH n)) (c : A → ℝ) :
     let π := Quotient.mk
-      (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMap.subAction hn Γ))
+      (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMaps.subAction hn Γ))
     π '' truncatedSet hn Γ A c = (⋃ ξ : A, π '' {p | busemann ξ.val p < c ξ})ᶜ := by
   dsimp only
   ext q
@@ -33,8 +38,8 @@ theorem image_truncatedSet {n : ℕ} (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     obtain ⟨γ, s, hs, hsp⟩ := mem_iUnion.mp hξ
     apply hq
     have hps : Quotient.mk (@MulAction.orbitRel Γ (HUpper n) _
-        (EquivariantMap.subAction hn Γ)) p = Quotient.mk
-        (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMap.subAction hn Γ)) s :=
+        (EquivariantMaps.subAction hn Γ)) p = Quotient.mk
+        (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMaps.subAction hn Γ)) s :=
       Quotient.sound ⟨γ, hsp⟩
     exact mem_iUnion.mpr ⟨ξ, s, hs, hps.symm⟩
 
@@ -51,7 +56,7 @@ variable {n : ℕ} {hn : 1 ≤ n} {Γ : Subgroup (PO n 1)} {r : ℝ}
   (D : FiniteCuspTruncation hn Γ r) (hΓ : IsDiscrete (SetLike.coe Γ))
 
 local notation "πΓ" => Quotient.mk
-  (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMap.subAction hn Γ))
+  (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMaps.subAction hn Γ))
 
 theorem horoballCylinderMap_image_gt (ξ : D.centers) (R : ℝ) (hR : 0 ≤ R) :
     D.horoballCylinderMap hΓ ξ '' {z | R < z.2.val} =
@@ -60,14 +65,14 @@ theorem horoballCylinderMap_image_gt (ξ : D.centers) (R : ℝ) (hR : 0 ≤ R) :
   · rintro _ ⟨⟨⟨q, p, hp, rfl⟩, t⟩, ht, rfl⟩
     refine ⟨AsymptoticRays.rayTo p ξ.val t.val, ?_, rfl⟩
     change busemann ξ.val (AsymptoticRays.rayTo p ξ.val t.val) < D.level ξ - R
-    rw [HorosphereProjection.busemann_rayTo,
+    rw [Horosphere.busemann_rayTo,
       show busemann ξ.val p = D.level ξ from hp]
     exact sub_lt_sub_left ht _
   · rintro _ ⟨p, hp, rfl⟩
     have hp' : busemann ξ.val p < D.level ξ - R := hp
-    let P := CuspCrossSections.endStabilizer hn Γ {ξ.val}
+    let P := CrossSections.endStabilizer hn Γ {ξ.val}
     let πP := Quotient.mk
-      (@MulAction.orbitRel P (HUpper n) _ (EquivariantMap.subAction hn P))
+      (@MulAction.orbitRel P (HUpper n) _ (EquivariantMaps.subAction hn P))
     let q : πP '' horoball ξ.val (D.level ξ) := ⟨πP p, ⟨p, by
       change busemann ξ.val p ≤ D.level ξ
       linarith, rfl⟩⟩
@@ -95,14 +100,14 @@ variable (hdim : 2 ≤ n) [MeasureTheory.HasFundamentalDomain Γ (PO n 1)]
   (hcov : MeasureTheory.covolume Γ (PO n 1) ≠ ⊤)
   {ε : ℝ} (hr : 0 < r) (hre : r < ε)
   (hgeom : ∀ p : HUpper n,
-    BoundaryStabilizer.ElementaryGeometry hn (Margulis.smallSubgroup hn Γ ε p))
+    LorentzModel.Boundary.ElementaryGeometry hn (Margulis.smallSubgroup hn Γ ε p))
 
 def retruncate (c : D.centers → ℝ) (hc : ∀ ξ, c ξ ≤ D.level ξ) :
     FiniteCuspTruncation hn Γ r := by
   classical
-  have hex := MatchedCusps.exists_compact_retruncated_core hn hdim Γ hΓ hcov hr hre hgeom
+  have hex := Cusps.exists_compact_retruncated_core hn hdim Γ hΓ hcov hr hre hgeom
     D D.centers c (fun ξ => ⟨1, by
-      change HyperbolicBoundary.poBoundaryPermHom hn (1 : PO n 1) ξ.val ∈ D.centers
+      change LorentzModel.Boundary.poBoundaryPermHom hn (1 : PO n 1) ξ.val ∈ D.centers
       rw [map_one]
       exact ξ.property⟩)
   let K := Classical.choose hex
@@ -129,4 +134,4 @@ theorem core_subset_retruncate_core (c : D.centers → ℝ) (hc : ∀ ξ, c ξ �
   subset_union_left
 
 end FiniteCuspTruncation
-end DifferentialGeometry.CuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps

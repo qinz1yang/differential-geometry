@@ -1,33 +1,24 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
+module
 
-/-!
-# Lower length bound for images of cusp paths in the carrier (consumer of F-f.P, lower half)
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspProductLength
 
-`CuspEmbedding.frozen_le_pathELength_comp`: for a cusp embedding `e` and a `C¹` path `c` of the cusp
-domain in the slab `|z - z₀| ≤ a`, the `g`-length of `e ∘ c` is at least
-`√(1 - δ) e^{-a/2} √(Δz² + e^{-z₀} d_q²)` (F-f.P lower half and
-`CuspEmbedding.one_sub_mul_le_pullback_inner`). This is the length estimate that the lower
-distortion F-f.L applies to lifts of short curves of the carrier (the lifting itself needs the
-repaired finite interior patch).
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The `g`-length of the image of a slab path of the cusp domain is at least
-`√(1 - δ) e^{-a/2} √(Δz² + e^{-z₀} d_q²)`. -/
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem CuspEmbedding.frozen_le_pathELength_comp {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) {c : ℝ → CuspHalfSpace}
@@ -43,7 +34,7 @@ theorem CuspEmbedding.frozen_le_pathELength_comp {W : CompactCarrier.{u}}
   let : RiemannianBundle (fun x : W.Carrier => TangentSpace W.model x) := ⟨g.toRiemannianMetric⟩
   let : RiemannianBundle (fun x : CuspHalfSpace => TangentSpace halfCollarModel x) :=
     ⟨e.cusp.metric.toRiemannianMetric⟩
-  have hP := HyperbolicCusp.frozen_le_pathELength e.cusp hc hslab
+  have hP := HyperbolicCusp.pathELength_lower_bound e.cusp hc hslab
   have hopen : IsOpen cuspDomain := by
     change IsOpen ((fun q : CuspHalfSpace => q.2.val 0) ⁻¹' Iio cuspDepth)
     apply isOpen_Iio.preimage

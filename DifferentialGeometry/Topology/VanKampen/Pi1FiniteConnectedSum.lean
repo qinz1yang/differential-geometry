@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
-import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct
+module
+
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
+
+public section
 
 set_option autoImplicit false
 
@@ -48,6 +49,5 @@ theorem subsingleton_fundamentalGroup_factor_of_subsingleton_finiteConnectedSum
     (DifferentialGeometry.Algebra.Group.coprodI_subsingleton_iff _).mp hcoprod i
   exact subsingleton_fundamentalGroup_of_joined
     (Joined.somePath (PathConnectedSpace.joined (x i) q)) hx
-
 
 end DifferentialGeometry.Topology

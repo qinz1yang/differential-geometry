@@ -1,38 +1,54 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.TangentCone.Basic
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+module
 
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.TangentCone.Basic
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+
+@[expose] public section
 
 noncomputable section
 
 open Set
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
 
-open DifferentialGeometry.Integral.Measure
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 
 def partialDerivWithin (s : Set E) (i : Fin (Module.finrank ℝ E))
     (u : E → ℝ) (y : E) : ℝ :=
-  fderivWithin ℝ u s y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+  fderivWithin ℝ u s y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
 
 @[simp] lemma partialDerivWithin_def (s : Set E)
     (i : Fin (Module.finrank ℝ E)) (u : E → ℝ) (y : E) :
     partialDerivWithin (E := E) s i u y =
-      fderivWithin ℝ u s y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := rfl
+      fderivWithin ℝ u s y ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) := rfl
 
 section ComparisonWithFDeriv
 
@@ -40,30 +56,24 @@ variable {s : Set E} {i : Fin (Module.finrank ℝ E)} {u : E → ℝ} {y : E}
 
 lemma partialDerivWithin_eq_partialDeriv_of_isOpen
     (hs : IsOpen s) (hy : y ∈ s) :
-    partialDerivWithin (E := E) s i u y = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y := by
-  unfold partialDerivWithin DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    partialDerivWithin (E := E) s i u y = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i u y := by
+  unfold partialDerivWithin DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
   rw [fderivWithin_of_isOpen hs hy]
 
 lemma partialDerivWithin_eq_partialDeriv_of_mem_interior
     (hy : y ∈ interior s) :
-    partialDerivWithin (E := E) s i u y = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y := by
+    partialDerivWithin (E := E) s i u y = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i u y := by
   have hnhds : s ∈ 𝓝 y :=
     Filter.mem_of_superset (isOpen_interior.mem_nhds hy) interior_subset
-  unfold partialDerivWithin DifferentialGeometry.Tensor.Coordinates.partialDeriv
+  unfold partialDerivWithin DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
   rw [fderivWithin_of_mem_nhds hnhds]
-
-lemma partialDerivWithin_congr {u v : E → ℝ}
-    (huv : EqOn u v s) (hy : u y = v y) :
-    partialDerivWithin (E := E) s i u y =
-      partialDerivWithin (E := E) s i v y := by
-  unfold partialDerivWithin
-  rw [fderivWithin_congr huv hy]
 
 lemma partialDerivWithin_congr_of_eqOn_of_mem {u v : E → ℝ}
     (huv : EqOn u v s) (hy : y ∈ s) :
     partialDerivWithin (E := E) s i u y =
-      partialDerivWithin (E := E) s i v y :=
-  partialDerivWithin_congr huv (huv hy)
+      partialDerivWithin (E := E) s i v y := by
+  unfold partialDerivWithin
+  rw [fderivWithin_congr huv (huv hy)]
 
 end ComparisonWithFDeriv
 
@@ -78,7 +88,7 @@ lemma partialDerivWithin_contDiffOn_of_uniqueDiffOn
   have hfderiv : ContDiffOn ℝ m (fderivWithin ℝ u s) s :=
     hu.fderivWithin hs hmn
   have hconst : ContDiffOn ℝ m
-      (fun _ : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) s := contDiffOn_const
+      (fun _ : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) s := contDiffOn_const
   exact hfderiv.clm_apply hconst
 
 lemma partialDerivWithin_contDiffOn_top_of_uniqueDiffOn
@@ -156,12 +166,12 @@ theorem partialDerivWithin_extChartAt_target_eq_partialDeriv
     (α : M) (i : Fin (Module.finrank ℝ E)) (u : E → ℝ)
     {y : E} (hy : y ∈ interior (extChartAt I α).target) :
     partialDerivWithin (E := E) (extChartAt I α).target i u y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y :=
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i u y :=
   partialDerivWithin_eq_partialDeriv_of_mem_interior hy
 
 end ChartTarget
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence

@@ -1,15 +1,21 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC198 port of GrushkoNeumannTheorem ef1f70db49792bb9bdb0c40eeec48168fca53393; Apache-2.0. Exact changes recorded separately. -/
-import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoReductionChain
-import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoUnsafe
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `let`/`have` for `letI`/`haveI` in proofs; `omit ... in` for section instance variables a theorem does not use (its type loses those instance arguments); unused proof-local names prefixed with `_`. See ../MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): the unscoped `maxHeartbeats` option removed (the proofs run within the default limit); proof edits for the remaining compiler warnings. Integration repairs 2026-11-07 (compiled): a call adapted to the removed unused argument `hcard₁` of `exists_removed_of_unfold_fold`. -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoReductionChain
+public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoUnsafe
+
+@[expose] public section
 
 -- Preserve the original standalone port elaboration setting.
 set_option autoImplicit true
 -- GC revision198 compatibility: restore legacy definitional transparency on Lean4.33.1.
 set_option backward.isDefEq.respectTransparency false
-
-set_option maxHeartbeats 1000000
 
 /-!
 ## The full arbitrary-factor reduction
@@ -50,6 +56,7 @@ def ordinaryPathOfSymm : ∀ {a b : Symmetrify V},
   | _, _, Path.cons p e =>
       (ordinaryPathOfSymm p).comp (symmArrowHom e).toPath
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem ordinaryPathOfSymm_read
     (L : BinaryLabelling (G := G) (H := H) (V := V))
     {a b : Symmetrify V}
@@ -81,6 +88,7 @@ def rerootMarkedGraph {n : ℕ}
     labeling := M.labeling
     loops := fun i => t.reverse.comp ((M.loops i).comp t) }
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem rerootMarkedGraph_read {n : ℕ}
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n)
     {r : V} (t : @Quiver.Path V qV M.base r)
@@ -96,6 +104,7 @@ theorem rerootMarkedGraph_read {n : ℕ}
     M.labeling.pathRead (M.loops i)
   rfl
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem rerootMarkedGraph_isGenerating {n : ℕ}
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n)
     {r : V} (t : @Quiver.Path V qV M.base r)
@@ -105,6 +114,7 @@ theorem rerootMarkedGraph_isGenerating {n : ℕ}
   rw [rerootMarkedGraph_read M t ht]
   exact hgen
 
+omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem rerootMarkedGraph_weaklyConnected {n : ℕ}
     (M : MarkedBinaryGraph (G := G) (H := H) (V := V) n)
     {r : V} (t : @Quiver.Path V qV M.base r)
@@ -119,8 +129,8 @@ theorem rerootMarkedGraph_weaklyConnected {n : ℕ}
 
 def HasReducedNullFold : Prop :=
   ∀ (n : ℕ) (W : Type) [Fintype W] [qW : Quiver.{0, 0} W]
-    [hW : HasInvolutiveReverse W]
-    [hHomW : ∀ a b : W, Fintype (@Quiver.Hom W qW a b)]
+    [_hW : HasInvolutiveReverse W]
+    [_hHomW : ∀ a b : W, Fintype (@Quiver.Hom W qW a b)]
     (M : MarkedBinaryGraph (G := G) (H := H) (V := W) n),
     ReverseFree (V := W) → M.IsGenerating → M.WeaklyConnected →
       Fintype.card (AllArrow (V := W)) ≤
@@ -283,35 +293,35 @@ theorem exists_reduced_graph_of_minimal_null_path
     (M := Mroot) e₀ ha₀ q₀ hb₀ hq₀ hread₀ hrootgen hrootconn
   dsimp only at hs
   obtain ⟨e₁, ha₁, q₁, hq₁, hgen₁, hconn₁, hcard₁⟩ := hs
-  letI : Fintype (UnfoldVertex (allArrowSource e₀)) :=
+  let : Fintype (UnfoldVertex (allArrowSource e₀)) :=
     unfoldVertexFintype (allArrowSource e₀)
-  letI : Quiver (UnfoldVertex (allArrowSource e₀)) :=
+  let : Quiver (UnfoldVertex (allArrowSource e₀)) :=
     unfoldQuiver Mroot.labeling e₀
-  letI : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
+  let : HasInvolutiveReverse (UnfoldVertex (allArrowSource e₀)) :=
     unfoldHasReverse Mroot.labeling e₀
-  letI (x y : UnfoldVertex (allArrowSource e₀)) : Fintype (x ⟶ y) :=
+  let (x y : UnfoldVertex (allArrowSource e₀)) : Fintype (x ⟶ y) :=
     unfoldQuiverHomFintype Mroot.labeling e₀ x y
-  letI : Fintype (foldVertex (unfoldNew (allArrowSource e₀))
+  let : Fintype (foldVertex (unfoldNew (allArrowSource e₀))
       (unfoldVertexAt Mroot.labeling (allArrowSource e₀) e₀
         (show V from r.target) (unfoldEdgeColor Mroot.labeling e₀))) :=
     foldVertexFintype (unfoldNew (allArrowSource e₀))
       (unfoldVertexAt Mroot.labeling (allArrowSource e₀) e₀
         (show V from r.target) (unfoldEdgeColor Mroot.labeling e₀))
-  letI : Quiver (foldVertex (unfoldNew (allArrowSource e₀))
+  let : Quiver (foldVertex (unfoldNew (allArrowSource e₀))
       (unfoldVertexAt Mroot.labeling (allArrowSource e₀) e₀
         (show V from r.target) (unfoldEdgeColor Mroot.labeling e₀))) :=
     foldQuiver e₁
-  letI : HasInvolutiveReverse (foldVertex (unfoldNew (allArrowSource e₀))
+  let : HasInvolutiveReverse (foldVertex (unfoldNew (allArrowSource e₀))
       (unfoldVertexAt Mroot.labeling (allArrowSource e₀) e₀
         (show V from r.target) (unfoldEdgeColor Mroot.labeling e₀))) :=
     foldHasReverse e₁
-  letI (x y : foldVertex (unfoldNew (allArrowSource e₀))
+  let (x y : foldVertex (unfoldNew (allArrowSource e₀))
       (unfoldVertexAt Mroot.labeling (allArrowSource e₀) e₀
         (show V from r.target) (unfoldEdgeColor Mroot.labeling e₀))) :
       Fintype (x ⟶ y) :=
     foldQuiverHomFintype e₁ x y
   have hrem := exists_removed_of_unfold_fold
-    (M := Mroot) e₀ ha₀ hb₀ e₁ hcard₁ hfree hEuler
+    (M := Mroot) e₀ ha₀ hb₀ e₁ hfree hEuler
   dsimp only at hrem
   have hrem' := hrem ha₁ q₁ hq₁ hgen₁ hconn₁
   unfold HasRemovedMarkedGraph at hrem'
@@ -354,8 +364,8 @@ theorem exists_reduced_graph_of_minimal_null_path
     exact foldVertexMk_eq_of_not_eq h
       (unfoldOld_ne_new (allArrowSource e₀)) holdb
   refine ⟨RemovedVertex vFold, removedVertexFintype vFold,
-    removeQuiver eₐ haₐ hnₐ, removeHasReverse eₐ haₐ hnₐ,
-    (fun x y => removeQuiverHomFintype eₐ haₐ hnₐ x y), ?_⟩
+    removeQuiver eₐ hnₐ, removeHasReverse eₐ hnₐ,
+    (fun x y => removeQuiverHomFintype eₐ hnₐ x y), ?_⟩
   refine ⟨removedMarkedGraph Nfold hbaseFold eₐ haₐ hnₐ
       (unfoldEdgeColor Mroot.labeling e₀)
       (by
@@ -388,7 +398,7 @@ theorem separated_generators_of_hasReducedNullFold
           Subgroup.closure (Set.range (separatedMap ∘ s)) = ⊤ := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
         intro V hFV qV hV hHom n M hcard hfree hgen hconn hEuler
         by_cases hone : Fintype.card V = 1
         · exact exists_separated_generators_of_euler_bound M hfree hgen
@@ -399,10 +409,10 @@ theorem separated_generators_of_hasReducedNullFold
           obtain ⟨U, hFU, qU, hU, hHomU, hpack⟩ :=
             hred n V M hfree hgen hconn hEuler htwo
           obtain ⟨N, hcardN, hfreeN, hgenN, hconnN, hEulerN⟩ := hpack
-          letI : Fintype U := hFU
-          letI : Quiver.{0, 0} U := qU
-          letI : HasInvolutiveReverse U := hU
-          letI (a b : U) : Fintype (a ⟶ b) := hHomU a b
+          let : Fintype U := hFU
+          let : Quiver.{0, 0} U := qU
+          let : HasInvolutiveReverse U := hU
+          let (a b : U) : Fintype (a ⟶ b) := hHomU a b
           have hcard' : Fintype.card U < k := by
             simpa [hcard] using hcardN
           exact ih (V := U) (Fintype.card U) hcard' n N rfl
@@ -410,18 +420,18 @@ theorem separated_generators_of_hasReducedNullFold
   intro n x hx
   let V : Type := RoseVertex (fun i =>
     binaryReducedLetters (G := G) (H := H) (x i))
-  letI : Fintype V := by
+  let : Fintype V := by
     dsimp [V]
     infer_instance
-  letI : Quiver V := by
+  let : Quiver V := by
     dsimp [V]
     exact roseQuiver (fun i =>
       binaryReducedLetters (G := G) (H := H) (x i))
-  letI : HasInvolutiveReverse V := by
+  let : HasInvolutiveReverse V := by
     dsimp [V]
     exact roseHasReverse (fun i =>
       binaryReducedLetters (G := G) (H := H) (x i))
-  letI (a b : V) : Fintype (a ⟶ b) := by
+  let (a b : V) : Fintype (a ⟶ b) := by
     dsimp [V]
     exact roseHomFintype _ _ _
   let M : MarkedBinaryGraph (G := G) (H := H) (V := V) n :=

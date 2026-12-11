@@ -3,12 +3,16 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmallGermCutoff
-import DifferentialGeometry.Analysis.Calculus.Interpolation.SmallPerturbation
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmallGermCutoff
+public import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+
+public section
 
 open Set Filter Topology
 open scoped ContDiff Manifold NNReal
@@ -43,7 +47,7 @@ theorem exists_diffeomorph_realizing_germ_with_small_displacement
   let h : ℂ → ℂ := fun z => φ (A.symm z + x) - φ x - z
   have hh : ContDiffOn ℝ ∞ h W :=
     ((φ.contMDiffOn.contDiffOn.comp
-      (A.symm.contDiff.add contDiff_const).contDiffOn (fun _ hz => hz.1)).sub
+      (A.symm.contDiff.add contDiff_const).contDiffOn (fun _ hz => by exact hz.1)).sub
         contDiffOn_const).sub contDiffOn_id
   have hh0 : h 0 = 0 := by simp [h]
   have hhd : fderiv ℝ h 0 = 0 := by

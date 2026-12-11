@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Multilinear
-import DifferentialGeometry.Geometry.Metric.BundleMixed
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Multilinear
+public import DifferentialGeometry.Geometry.Metric.BundleMixed
+
+public section
 
 noncomputable section
 
@@ -41,14 +45,14 @@ theorem IsMetricCompatible.mixed_mvfderiv_inner {cov : CovariantDerivative I F V
     mvfderiv (I := I) (fun y =>
       (mixedRiemannianMetric (F := F) (V := V) r s).inner y (A y) (C y)) x X =
       (mixedRiemannianMetric (F := F) (V := V) r s).inner x
-        (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+        (DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen
           I M (ContinuousMultilinearMap ℝ (fun _ : Fin r => F) ℝ)
           (Bundle.continuousMultilinearMap ℝ r F V)
           (ContinuousMultilinearMap ℝ (fun _ : Fin s => F) ℝ)
           (Bundle.continuousMultilinearMap ℝ s F V)
           (cov.multilinear r) (cov.multilinear s) A x X) (C x) +
       (mixedRiemannianMetric (F := F) (V := V) r s).inner x (A x)
-        (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+        (DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen
           I M (ContinuousMultilinearMap ℝ (fun _ : Fin r => F) ℝ)
           (Bundle.continuousMultilinearMap ℝ r F V)
           (ContinuousMultilinearMap ℝ (fun _ : Fin s => F) ℝ)
@@ -76,7 +80,7 @@ theorem IsMetricCompatible.mixed_mvfderiv_inner {cov : CovariantDerivative I F V
   let _ : ∀ y, InnerProductSpace ℝ (W y) := fun y => Bundle.instInnerProductSpaceReal (E := W) y
   let _ : IsContMDiffRiemannianBundle I 1 FW W := ⟨gs.inner, gs.contMDiff, fun _ _ _ => rfl⟩
   have hs : (cov.multilinear s).IsMetricCompatible := hcov.multilinear s
-  have h := DifferentialGeometry.HomConnectionGen.mvfderiv_hilbertSchmidtInner
+  have h := DifferentialGeometry.Geometry.Connection.MetricCompatibility.mvfderiv_hilbertSchmidtInner
     (cov.multilinear r) hr (cov.multilinear s) hs hA hC X
   exact h
 

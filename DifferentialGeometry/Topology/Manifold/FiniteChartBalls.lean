@@ -1,24 +1,18 @@
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
 
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
-
-
-
-
-
+public section
 
 open Set
 open scoped Topology
 
 namespace DifferentialGeometry.Topology
-
-
-
 
 theorem exists_finite_chart_ball_cover
     {E M : Type*} [PseudoMetricSpace E] [TopologicalSpace M]
@@ -100,6 +94,5 @@ theorem exists_finite_extChartAt_cover_with_margin
   · refine ⟨1, zero_lt_one, t, K, fun p _ => hK p, fun q => ?_⟩
     obtain ⟨p, hp, _⟩ := ht q
     exact (htn ⟨p, hp⟩).elim
-
 
 end DifferentialGeometry.Topology

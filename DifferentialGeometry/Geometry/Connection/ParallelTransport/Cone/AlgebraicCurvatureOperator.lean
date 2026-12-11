@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.AlgebraicSectionalNonnegative
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.AlgebraicSectionalNonnegative
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,12 +12,11 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone
 
-open DifferentialGeometry.Tensor0SBundle
+
+
+
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Geometry.Curvature
 
@@ -23,31 +26,13 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-private local instance parallelCurvatureOperatorTensor04NormedAddCommGroup (x : M) :
+local instance parallelCurvatureOperatorTensor04NormedAddCommGroup (x : M) :
     NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
-  Tensor0SBundle.tensor0SSpaceNormedAddCommGroup 4 x
+  TensorField.tensor0SSpaceNormedAddCommGroup 4 x
 
-private local instance parallelCurvatureOperatorTensor04NormedSpace (x : M) :
+local instance parallelCurvatureOperatorTensor04NormedSpace (x : M) :
     NormedSpace Real (Tensor04At (I := I) (M := M) x) :=
-  Tensor0SBundle.tensor0SSpaceNormedSpace 4 x
-
-private local instance parallelCurvatureOperatorTensor04AddCommGroup (x : M) :
-    AddCommGroup (Tensor04At (I := I) (M := M) x) :=
-  @NormedAddCommGroup.toAddCommGroup _
-    (parallelCurvatureOperatorTensor04NormedAddCommGroup (I := I) x)
-
-private local instance parallelCurvatureOperatorTensor04Module (x : M) :
-    Module Real (Tensor04At (I := I) (M := M) x) :=
-  @NormedSpace.toModule _ _ _ _
-    (parallelCurvatureOperatorTensor04NormedSpace (I := I) x)
-
-private local instance parallelCurvatureOperatorTensor04TopologicalSpace (x : M) :
-    TopologicalSpace (Tensor04At (I := I) (M := M) x) :=
-  @UniformSpace.toTopologicalSpace _
-    (@PseudoMetricSpace.toUniformSpace _
-      (@MetricSpace.toPseudoMetricSpace _
-        (@NormedAddCommGroup.toMetricSpace _
-          (parallelCurvatureOperatorTensor04NormedAddCommGroup (I := I) x))))
+  TensorField.tensor0SSpaceNormedSpace 4 x
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallelTransportAlgebraicCurvatureTensorCLEOnIcc_curvatureOperatorQuadraticEval
@@ -61,13 +46,13 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEOnIcc_curvatureOperatorQuadr
     algebraicCurvatureOperatorQuadraticEval (I := I) (M := M)
         (parallelTransportAlgebraicCurvatureTensorCLEOnIcc
           (I := I) g gamma hgamma hL A) c
-        (fun i => parallelTransportLinearEquivOnIcc
+        (fun i => ParallelTransport.Construction.parallelTransportLinearEquivOnIcc
           (I := I) g gamma hgamma hL (v i))
-        (fun i => parallelTransportLinearEquivOnIcc
+        (fun i => ParallelTransport.Construction.parallelTransportLinearEquivOnIcc
           (I := I) g gamma hgamma hL (w i)) =
       algebraicCurvatureOperatorQuadraticEval
         (I := I) (M := M) A c v w := by
-  let e := parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL
   change algebraicCurvatureOperatorQuadraticEval (I := I) (M := M)
       (algebraicCurvatureTensorPullbackCLE
         (I := I) (M := M) e.symm A) c
@@ -88,7 +73,7 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEOnIcc_mem_curvatureOperatorN
         A ∈ algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) :=
   algebraicCurvatureTensorPullbackCLE_mem_curvatureOperatorNonnegativeCone_iff
     (I := I) (M := M)
-      (parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL).symm A
+      (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL).symm A
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem algebraicCurvatureOperatorNonnegativeCone_map_parallelTransportOnIcc
@@ -105,7 +90,7 @@ theorem algebraicCurvatureOperatorNonnegativeCone_map_parallelTransportOnIcc
         ProperCone Real
           (algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma L))) :=
   algebraicCurvatureOperatorNonnegativeCone_map_pullback (I := I) (M := M)
-    (parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL).symm
+    (ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem algebraicCurvatureOperatorNonnegative_dualZeroFace_map_parallelTransportOnIcc
@@ -126,11 +111,11 @@ theorem algebraicCurvatureOperatorNonnegative_dualZeroFace_map_parallelTransport
         ProperCone Real
           (algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma L))).dualZeroFace
             (algebraicCurvatureOperatorQuadraticEvalCLM (I := I) (M := M) c
-              (fun i => parallelTransportLinearEquivOnIcc
+              (fun i => ParallelTransport.Construction.parallelTransportLinearEquivOnIcc
                 (I := I) g gamma hgamma hL (v i))
-              (fun i => parallelTransportLinearEquivOnIcc
+              (fun i => ParallelTransport.Construction.parallelTransportLinearEquivOnIcc
                 (I := I) g gamma hgamma hL (w i)))) := by
-  let e := parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma hL
   change (((algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) :
       ProperCone Real
         (algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma 0))).dualZeroFace
@@ -160,9 +145,9 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEOnIcc_mem_curvatureOperatorD
       (algebraicCurvatureOperatorNonnegativeCone
         (I := I) (M := M)).dualZeroFace
           (algebraicCurvatureOperatorQuadraticEvalCLM (I := I) (M := M) c
-            (fun i => parallelTransportLinearEquivOnIcc
+            (fun i => ParallelTransport.Construction.parallelTransportLinearEquivOnIcc
               (I := I) g gamma hgamma hL (v i))
-            (fun i => parallelTransportLinearEquivOnIcc
+            (fun i => ParallelTransport.Construction.parallelTransportLinearEquivOnIcc
               (I := I) g gamma hgamma hL (w i))) ↔
       A ∈ (algebraicCurvatureOperatorNonnegativeCone
         (I := I) (M := M)).dualZeroFace
@@ -186,13 +171,13 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEBetween_curvatureOperatorQua
     algebraicCurvatureOperatorQuadraticEval (I := I) (M := M)
         (parallelTransportAlgebraicCurvatureTensorCLEBetween
           (I := I) g gamma hgamma hab A) c
-        (fun i => parallelTransportLinearEquivBetween
+        (fun i => ParallelTransport.Construction.parallelTransportLinearEquivBetween
           (I := I) g gamma hgamma hab (v i))
-        (fun i => parallelTransportLinearEquivBetween
+        (fun i => ParallelTransport.Construction.parallelTransportLinearEquivBetween
           (I := I) g gamma hgamma hab (w i)) =
       algebraicCurvatureOperatorQuadraticEval
         (I := I) (M := M) A c v w := by
-  let e := parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab
   change algebraicCurvatureOperatorQuadraticEval (I := I) (M := M)
       (algebraicCurvatureTensorPullbackCLE
         (I := I) (M := M) e.symm A) c
@@ -213,7 +198,7 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEBetween_mem_curvatureOperato
         A ∈ algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) :=
   algebraicCurvatureTensorPullbackCLE_mem_curvatureOperatorNonnegativeCone_iff
     (I := I) (M := M)
-      (parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab).symm A
+      (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab).symm A
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem algebraicCurvatureOperatorNonnegativeCone_map_parallelTransportBetween
@@ -230,7 +215,7 @@ theorem algebraicCurvatureOperatorNonnegativeCone_map_parallelTransportBetween
         ProperCone Real
           (algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma b))) :=
   algebraicCurvatureOperatorNonnegativeCone_map_pullback (I := I) (M := M)
-    (parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab).symm
+    (ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem algebraicCurvatureOperatorNonnegative_dualZeroFace_map_parallelTransportBetween
@@ -251,11 +236,11 @@ theorem algebraicCurvatureOperatorNonnegative_dualZeroFace_map_parallelTransport
         ProperCone Real
           (algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma b))).dualZeroFace
             (algebraicCurvatureOperatorQuadraticEvalCLM (I := I) (M := M) c
-              (fun i => parallelTransportLinearEquivBetween
+              (fun i => ParallelTransport.Construction.parallelTransportLinearEquivBetween
                 (I := I) g gamma hgamma hab (v i))
-              (fun i => parallelTransportLinearEquivBetween
+              (fun i => ParallelTransport.Construction.parallelTransportLinearEquivBetween
                 (I := I) g gamma hgamma hab (w i)))) := by
-  let e := parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivBetween (I := I) g gamma hgamma hab
   change (((algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) :
       ProperCone Real
         (algebraicCurvatureTensorSubmodule (I := I) (M := M) (gamma a))).dualZeroFace
@@ -285,9 +270,9 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEBetween_mem_curvatureOperato
       (algebraicCurvatureOperatorNonnegativeCone
         (I := I) (M := M)).dualZeroFace
           (algebraicCurvatureOperatorQuadraticEvalCLM (I := I) (M := M) c
-            (fun i => parallelTransportLinearEquivBetween
+            (fun i => ParallelTransport.Construction.parallelTransportLinearEquivBetween
               (I := I) g gamma hgamma hab (v i))
-            (fun i => parallelTransportLinearEquivBetween
+            (fun i => ParallelTransport.Construction.parallelTransportLinearEquivBetween
               (I := I) g gamma hgamma hab (w i))) ↔
       A ∈ (algebraicCurvatureOperatorNonnegativeCone
         (I := I) (M := M)).dualZeroFace
@@ -298,7 +283,7 @@ theorem parallelTransportAlgebraicCurvatureTensorCLEBetween_mem_curvatureOperato
   rw [parallelTransportAlgebraicCurvatureTensorCLEBetween_mem_curvatureOperatorNonnegativeCone_iff]
   rw [parallelTransportAlgebraicCurvatureTensorCLEBetween_curvatureOperatorQuadraticEval]
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone

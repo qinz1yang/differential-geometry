@@ -1,21 +1,24 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Componentwise
-import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
+module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Componentwise
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -27,23 +30,14 @@ variable [IsManifold I ∞ M]
 noncomputable def uhlenbeckCurvatureOperatorMatrix
     (pulledRm : FourComp M (Fin 3)) : Real → M → EuclideanSpace ℝ (Fin 3 × Fin 3) :=
   fun t x => WithLp.toLp 2 (fun ij : Fin 3 × Fin 3 =>
-    pulledRm t x (bivectorIndex3 ij.1).1 (bivectorIndex3 ij.1).2
-      (bivectorIndex3 ij.2).2 (bivectorIndex3 ij.2).1)
+    pulledRm t x (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1 (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2
+      (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2 (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1)
 
 noncomputable def uhlenbeckCurvatureOperatorMatrixAsMatrix
     (pulledRm : FourComp M (Fin 3)) : Real → M → Matrix (Fin 3) (Fin 3) Real :=
   fun t x i j => uhlenbeckCurvatureOperatorMatrix pulledRm t x (i, j)
 
-omit [TopologicalSpace M] in
-@[simp] theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_apply
-    (pulledRm : FourComp M (Fin 3)) (t : Real) (x : M)
-    (i j : Fin 3) :
-    uhlenbeckCurvatureOperatorMatrixAsMatrix pulledRm t x i j =
-      uhlenbeckCurvatureOperatorMatrix pulledRm t x (i, j) := by
-  rfl
-
-
-omit [FiniteDimensional Real E] [CompleteSpace E] in
+omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_eq_curvatureOperatorMatrixAt
     {x : M} {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
     {A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x}
@@ -59,8 +53,7 @@ theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_eq_curvatureOperatorMatrixAt
     curvatureOperatorMatrixAt
   simp [hpull]
 
-
-omit [FiniteDimensional Real E] [CompleteSpace E] in
+omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_isHermitian
     {x : M} {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
     {A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x}
@@ -74,37 +67,26 @@ theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_isHermitian
     (I := I) (M := M) (x := x) (basis := basis) (A := A) (pulledRm := pulledRm) (t := t) hpull]
   exact curvatureOperatorMatrixAt_isHermitian (I := I) x basis A
 
-
 noncomputable def uhlenbeckCurvatureOperatorReaction
     (B : FourComp M (Fin 3)) :
     Real → M → EuclideanSpace ℝ (Fin 3 × Fin 3) :=
   fun t x => WithLp.toLp 2 (fun ij : Fin 3 × Fin 3 =>
-    let a := (bivectorIndex3 ij.1).1;
-    let b := (bivectorIndex3 ij.1).2;
-    let c := (bivectorIndex3 ij.2).2;
-    let d := (bivectorIndex3 ij.2).1;
+    let a := (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1;
+    let b := (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2;
+    let c := (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2;
+    let d := (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1;
     -2 * (B t x a b c d - B t x a b d c + B t x a c b d - B t x a d b c))
-
-omit [CompleteSpace E] [TopologicalSpace M] in
-theorem uhlenbeckCurvatureOperatorReaction_lipschitz
-    (B : FourComp M (Fin 3)) (t : Real) (x : M) :
-    LipschitzWith 0 (fun _ : EuclideanSpace ℝ (Fin 3 × Fin 3) =>
-      uhlenbeckCurvatureOperatorReaction B t x) := by
-  refine LipschitzWith.of_dist_le_mul ?_
-  intro a b
-  simp [uhlenbeckCurvatureOperatorReaction, dist_eq_norm]
-
 
 omit [CompleteSpace E] in
 theorem innerProductHeatReactionOn_of_uhlenbeckCurvatureOperator
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (pulledRm roughLapD B : FourComp M (Fin 3))
     (hU : UhlenbeckCurvatureEvolutionInFrameOn (D := D) pulledRm roughLapD B)
     (hlap : ∀ t : Real, t ∈ D.carrier → ∀ x : M, ∀ ij : Fin 3 × Fin 3,
-      roughLapD t x (bivectorIndex3 ij.1).1 (bivectorIndex3 ij.1).2
-          (bivectorIndex3 ij.2).2 (bivectorIndex3 ij.2).1 =
-        laplacianAt (I := I) G t
+      roughLapD t x (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1 (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2
+          (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2 (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1 =
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t
           (fun y : M => uhlenbeckCurvatureOperatorMatrix pulledRm t y ij) x)
     (hjoint : ContinuousOn (fun q : Real × M => uhlenbeckCurvatureOperatorMatrix pulledRm q.1 q.2)
       (D.carrier ×ˢ (Set.univ : Set M)))
@@ -119,16 +101,16 @@ theorem innerProductHeatReactionOn_of_uhlenbeckCurvatureOperator
     (u := uhlenbeckCurvatureOperatorMatrix pulledRm)
     (reaction := fun t x _ => uhlenbeckCurvatureOperatorReaction B t x) hjoint hsmooth ?_
   intro ij t ht x
-  let a := (bivectorIndex3 ij.1).1
-  let b := (bivectorIndex3 ij.1).2
-  let c := (bivectorIndex3 ij.2).2
-  let d := (bivectorIndex3 ij.2).1
+  let a := (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1
+  let b := (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2
+  let c := (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2
+  let d := (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1
   have hU' := hU ⟨t, ht⟩ x a b c d
   have hderivAt : HasDerivAt (fun s : Real => pulledRm s x a b c d)
       (uhlenbeckCurvatureEvolutionRHSInFrame roughLapD B (t : Real) x a b c d) (t : Real) :=
     hU'.hasDerivAt (D.regular_mem_nhds ht)
   have hrhs : uhlenbeckCurvatureEvolutionRHSInFrame roughLapD B (t : Real) x a b c d =
-      laplacianAt (I := I) G (t : Real)
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G (t : Real)
           (fun y : M => uhlenbeckCurvatureOperatorMatrix pulledRm (t : Real) y ij) x +
         uhlenbeckCurvatureOperatorReaction B (t : Real) x ij := by
     unfold uhlenbeckCurvatureEvolutionRHSInFrame uhlenbeckCurvatureOperatorReaction
@@ -159,6 +141,6 @@ theorem inner_uhlenbeckCurvatureOperatorMatrix_eq_matrix
     rfl
   rw [hmatrix, inner_matrixToEuclidean]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

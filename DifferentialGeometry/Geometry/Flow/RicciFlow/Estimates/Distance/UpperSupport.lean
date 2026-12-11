@@ -1,8 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSupport
-import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
-import Mathlib.Topology.Separation.Connected
+module
+
+public import Mathlib.Topology.Separation.Connected
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LengthVariation
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+
+public section
 
 set_option autoImplicit false
 
@@ -10,14 +17,14 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Manifold MeasureTheory Set
+open _root_.Bundle Filter _root_.Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open scoped Manifold ContDiff Topology Bundle ENNReal
+open DifferentialGeometry.Geometry.Comparison.Convexity
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle ENNReal
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -28,15 +35,13 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
-
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem backPath_deriv_le
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {a b T tau A : Real}
     (hab : a ≤ b)
     (ht : T - tau ∈ D.regular)
@@ -45,32 +50,32 @@ private theorem backPath_deriv_le
     (hvel : ∀ u ∈ Icc a b,
       mfderiv 𝓘(Real, Real) I gamma u (1 : Real) ≠ 0)
     (hRic : ∀ u ∈ Icc a b,
-      ricciTensor (I := I) (S.base.metric (T - tau)) (gamma u)
+      ricciTensor (I := I) (S.metric (T - tau)) (gamma u)
           (mfderiv 𝓘(Real, Real) I gamma u (1 : Real))
           (mfderiv 𝓘(Real, Real) I gamma u (1 : Real)) ≤
-        A * (S.base.metric (T - tau)).inner (gamma u)
+        A * (S.metric (T - tau)).inner (gamma u)
           (mfderiv 𝓘(Real, Real) I gamma u (1 : Real))
           (mfderiv 𝓘(Real, Real) I gamma u (1 : Real))) :
     ∃ d : Real,
       HasDerivAt
-        (fun s ↦ Variation.arcLength
-          (I := I) (S.base.metric (T - s)) gamma a b) d tau ∧
-      d ≤ A * Variation.arcLength
-        (I := I) (S.base.metric (T - tau)) gamma a b := by
+        (fun s ↦ DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
+          (I := I) (S.metric (T - s)) gamma a b) d tau ∧
+      d ≤ A * DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
+        (I := I) (S.metric (T - tau)) gamma a b := by
   classical
   let t : Real := T - tau
   let v : (u : Real) → TangentSpace I (gamma u) :=
     fun u ↦ mfderiv 𝓘(Real, Real) I gamma u (1 : Real)
   let G : Real → Real :=
-    fun u ↦ (S.base.metric t).inner (gamma u) (v u) (v u)
+    fun u ↦ (S.metric t).inner (gamma u) (v u) (v u)
   let Ric : Real → Real :=
-    fun u ↦ ricciTensor (I := I) (S.base.metric t) (gamma u) (v u) (v u)
+    fun u ↦ ricciTensor (I := I) (S.metric t) (gamma u) (v u) (v u)
   let Q : Real → Real := fun u ↦ -Ric u / Real.sqrt (G u)
   have hvLift : Continuous (fun u : Real ↦
       TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
         (gamma u) (v u)) := by
     have h :=
-      DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.continuous_tangentMap_unitLift
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.continuous_tangentMap_unitLift
         (I := I) (M := M) (γ := gamma) (by norm_num) hgamma
     simpa only [v, tangentMap] using h
   have hGcont : ContinuousOn G (Icc a b) := by
@@ -92,7 +97,7 @@ private theorem backPath_deriv_le
         (v := fun _i u ↦ v (u : Real))
         hvec
     refine heval.congr (fun u ↦ ?_)
-    rw [Tensor0SBundle.metricTensorField_apply]
+    rw [DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply]
     rfl
   have hRicAtCont :
       ContinuousOn
@@ -116,21 +121,21 @@ private theorem backPath_deriv_le
         (v := fun _i u ↦ v (u : Real))
         hvec
     refine heval.congr (fun u ↦ ?_)
-    simp only [SolutionOn.ricci, SolutionFamily.ricci_apply,
-      SolutionFamily.ricciAt]
+    simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci_apply,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt]
     change
-      metricRicciAt (I := I) (S.base.metric t) (gamma (u : Real))
+      metricRicciAt (I := I) (S.metric t) (gamma (u : Real))
           (fun _i : Fin 2 ↦ v (u : Real)) =
-        metricRicciAt (I := I) (S.base.metric t) (gamma (u : Real))
+        metricRicciAt (I := I) (S.metric t) (gamma (u : Real))
           (vec2 (I := I) (v (u : Real)) (v (u : Real)))
     congr 1
     funext i
     fin_cases i <;> rfl
   have hRicCont : ContinuousOn Ric (Icc a b) := by
     refine hRicAtCont.congr (fun u _hu ↦ ?_)
-    simpa only [Ric, SolutionOn.ricciAt, SolutionFamily.ricciAt] using
+    simpa only [Ric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using
       (metricRicciAt_apply_eq_ricciTensor
-        (I := I) (S.base.metric t) (gamma u) (v u) (v u)).symm
+        (I := I) (S.metric t) (gamma u) (v u) (v u)).symm
   have hspeedCont : ContinuousOn (fun u ↦ Real.sqrt (G u)) (Icc a b) :=
     Real.continuous_sqrt.comp_continuousOn hGcont
   have hQcont : ContinuousOn Q (Icc a b) := by
@@ -138,7 +143,7 @@ private theorem backPath_deriv_le
     apply ContinuousOn.div hRicCont.neg hspeedCont
     intro u hu
     exact ne_of_gt (Real.sqrt_pos.2
-      ((S.base.metric t).pos (gamma u) (v u) (hvel u hu)))
+      ((S.metric t).pos (gamma u) (v u) (hvel u hu)))
   have hleftInt : IntervalIntegrable
       (fun u ↦ -A * Real.sqrt (G u)) volume a b :=
     (continuousOn_const.mul hspeedCont).intervalIntegrable_of_Icc hab
@@ -147,7 +152,7 @@ private theorem backPath_deriv_le
   have hpoint : ∀ u ∈ Icc a b, -A * Real.sqrt (G u) ≤ Q u := by
     intro u hu
     have hGpos : 0 < G u :=
-      (S.base.metric t).pos (gamma u) (v u) (hvel u hu)
+      (S.metric t).pos (gamma u) (v u) (hvel u hu)
     have hRicLe : Ric u ≤ A * G u := by
       simpa only [Ric, G, v, t] using hRic u hu
     dsimp only [Q]
@@ -162,7 +167,7 @@ private theorem backPath_deriv_le
       (I := I) S hS hab (by simpa only [t] using ht) gamma hgamma hvel
   have hforwardQ :
       HasDerivAt
-        (fun s ↦ Variation.arcLength (I := I) (S.base.metric s) gamma a b)
+        (fun s ↦ DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) (S.metric s) gamma a b)
         (∫ u in a..b, Q u) t := by
     simpa only [Q, Ric, G, v, t] using hforward
   have hsub : HasDerivAt (fun s : Real ↦ T - s) (-1) tau := by
@@ -171,46 +176,46 @@ private theorem backPath_deriv_le
   refine ⟨d, ?_, ?_⟩
   · convert! hforwardQ.comp tau hsub using 1
   · have hforwardLower :
-        -A * Variation.arcLength
-            (I := I) (S.base.metric t) gamma a b ≤
+        -A * DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
+            (I := I) (S.metric t) gamma a b ≤
           ∫ u in a..b, Q u := by
-      rw [Variation.arcLength, ← intervalIntegral.integral_const_mul]
+      rw [DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength, ← intervalIntegral.integral_const_mul]
       exact hmono
     dsimp only [d]
     dsimp only [t] at hforwardLower ⊢
     linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_upper_support_riemannianEDistOf_of_lt_two_mul
     [PreconnectedSpace M]
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {T tau K r : Real}
     (ht : T - tau ∈ D.regular)
     (hcomplete : RiemannianMetricComplete
-      (I := I) (S.base.metric (T - tau)))
+      (I := I) (S.metric (T - tau)))
     (hK : 0 ≤ K) (hr : 0 < r)
     (x y : M)
     (hshort :
       (riemannianEDistOf
-        (I := I) (S.base.metric (T - tau)) x y).toReal < 2 * r)
+        (I := I) (S.metric (T - tau)) x y).toReal < 2 * r)
     (hRic : ∀ z : M, ∀ w : TangentSpace I z,
       (riemannianEDistOf
-          (I := I) (S.base.metric (T - tau)) x z < ENNReal.ofReal r ∨
+          (I := I) (S.metric (T - tau)) x z < ENNReal.ofReal r ∨
         riemannianEDistOf
-          (I := I) (S.base.metric (T - tau)) y z < ENNReal.ofReal r) →
-      ricciTensor (I := I) (S.base.metric (T - tau)) z w w ≤
+          (I := I) (S.metric (T - tau)) y z < ENNReal.ofReal r) →
+      ricciTensor (I := I) (S.metric (T - tau)) z w w ≤
         ((Module.finrank Real E : Real) - 1) * K *
-          (S.base.metric (T - tau)).inner z w w) :
+          (S.metric (T - tau)).inner z w w) :
     ∃ phi : Real → Real, ∃ d : Real,
       phi tau =
           (riemannianEDistOf
-            (I := I) (S.base.metric (T - tau)) x y).toReal ∧
+            (I := I) (S.metric (T - tau)) x y).toReal ∧
       (fun s ↦
           (riemannianEDistOf
-            (I := I) (S.base.metric (T - s)) x y).toReal) ≤ᶠ[𝓝[>] tau] phi ∧
+            (I := I) (S.metric (T - s)) x y).toReal) ≤ᶠ[𝓝[>] tau] phi ∧
       HasDerivAt phi d tau ∧
       d ≤ 2 * ((Module.finrank Real E : Real) - 1) * K * r := by
   classical
@@ -227,7 +232,7 @@ theorem exists_upper_support_riemannianEDistOf_of_lt_two_mul
     · exact Filter.Eventually.of_forall (fun _ ↦ by
         simp only [riemannianEDistOf_self, ENNReal.toReal_zero, le_refl])
     · positivity
-  let g : SmoothRiemannianMetric I M := S.base.metric (T - tau)
+  let g : SmoothRiemannianMetric I M := S.metric (T - tau)
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let : T3Space M := inferInstance
   let : RiemannianBundle (fun z : M ↦ TangentSpace I z) :=
@@ -238,7 +243,7 @@ theorem exists_upper_support_riemannianEDistOf_of_lt_two_mul
   let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let : CompleteSpace M := by
     simpa only [g] using hcomplete.complete
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
     intro z w
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     congr 2
@@ -253,7 +258,7 @@ theorem exists_upper_support_riemannianEDistOf_of_lt_two_mul
     intro hv0
     have hexp := minimizingVec_exp (I := I) g hEnorm x y
     dsimp only [v] at hv0
-    rw [hv0, expMapIntrinsic_zero] at hexp
+    rw [hv0, DifferentialGeometry.Geometry.Exponential.expMapIntrinsic_zero] at hexp
     exact hxy hexp
   have hgamma : ContMDiff 𝓘(Real, Real) I 1 gamma :=
     contMDiffOn_univ.mp
@@ -261,7 +266,7 @@ theorem exists_upper_support_riemannianEDistOf_of_lt_two_mul
   have hvel : ∀ u ∈ Icc (0 : Real) 1,
       mfderiv 𝓘(Real, Real) I gamma u (1 : Real) ≠ 0 := by
     intro u _hu
-    exact Exponential.intrinsicGeo_velocity_ne (I := I) g hEnorm x v hv u
+    exact DifferentialGeometry.Geometry.Exponential.intrinsicGeo_velocity_ne (I := I) g hEnorm x v hv u
   have hgamma0 : gamma 0 = x :=
     intrinsicGeodesic_zero (I := I) g hEnorm x v
   have hgamma1 : gamma 1 = y := by
@@ -286,7 +291,7 @@ theorem exists_upper_support_riemannianEDistOf_of_lt_two_mul
         rw [heq]
         linarith
       rw [riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm]
-      have hseg := intrinsicGeodesic_riemannianEDist_le
+      have hseg := DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_riemannianEDist_le
         (I := I) g hEnorm x v (s := u) (t := 1) hu.2
       have hseg' :
           riemannianEDist I (gamma u) (gamma 1) ≤
@@ -312,8 +317,8 @@ theorem exists_upper_support_riemannianEDistOf_of_lt_two_mul
       hRic (gamma u) (mfderiv 𝓘(Real, Real) I gamma u (1 : Real))
         (by simpa only [g] using hcover u hu)
   let phi : Real → Real := fun s ↦
-    Variation.arcLength (I := I) (S.base.metric (T - s)) gamma 0 1
-  have hpath : Variation.arcLength (I := I) g gamma 0 1 = ell := by
+    DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) (S.metric (T - s)) gamma 0 1
+  have hpath : DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g gamma 0 1 = ell := by
     have hgammaMin : gamma = minJoin (I := I) g hEnorm x y := by
       funext u
       rfl
@@ -323,13 +328,13 @@ theorem exists_upper_support_riemannianEDistOf_of_lt_two_mul
   have hupper :
       (fun s ↦
           (riemannianEDistOf
-            (I := I) (S.base.metric (T - s)) x y).toReal) ≤ᶠ[𝓝[>] tau] phi := by
+            (I := I) (S.metric (T - s)) x y).toReal) ≤ᶠ[𝓝[>] tau] phi := by
     exact Filter.Eventually.of_forall (fun s ↦ by
       have hedist := riemannianEDistOf_le_arcLength
-        (I := I) (S.base.metric (T - s)) zero_le_one hgamma.contMDiffOn
+        (I := I) (S.metric (T - s)) zero_le_one hgamma.contMDiffOn
       rw [hgamma0, hgamma1] at hedist
       have hphi_nonneg : 0 ≤ phi s := by
-        dsimp only [phi, Variation.arcLength]
+        dsimp only [phi, DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength]
         exact intervalIntegral.integral_nonneg zero_le_one
           (fun _ _ ↦ Real.sqrt_nonneg _)
       have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hedist
@@ -346,10 +351,10 @@ theorem exists_upper_support_riemannianEDistOf_of_lt_two_mul
       _ = (riemannianEDistOf (I := I) g x y).toReal :=
         congrArg ENNReal.toReal hdist.symm
       _ = (riemannianEDistOf
-          (I := I) (S.base.metric (T - tau)) x y).toReal := rfl
+          (I := I) (S.metric (T - tau)) x y).toReal := rfl
   · simpa only [phi] using hphiDeriv
   · calc
-      d ≤ A * Variation.arcLength (I := I) g gamma 0 1 := by
+      d ≤ A * DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g gamma 0 1 := by
         simpa only [g] using hd
       _ = A * ell := by rw [hpath]
       _ ≤ A * (2 * r) := mul_le_mul_of_nonneg_left hell_short.le hA
@@ -358,38 +363,38 @@ theorem exists_upper_support_riemannianEDistOf_of_lt_two_mul
         ring
 
 omit [NeZero (Module.finrank Real E)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
     [PreconnectedSpace M]
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {T tau K r : Real}
     (ht : T - tau ∈ D.regular)
     (hcomplete : RiemannianMetricComplete
-      (I := I) (S.base.metric (T - tau)))
+      (I := I) (S.metric (T - tau)))
     (hr : 0 < r)
     (x y : M)
     (hlong :
       2 * r ≤
         (riemannianEDistOf
-          (I := I) (S.base.metric (T - tau)) x y).toReal)
+          (I := I) (S.metric (T - tau)) x y).toReal)
     (hRic : ∀ z : M, ∀ w : TangentSpace I z,
       (riemannianEDistOf
-          (I := I) (S.base.metric (T - tau)) x z < ENNReal.ofReal r ∨
+          (I := I) (S.metric (T - tau)) x z < ENNReal.ofReal r ∨
         riemannianEDistOf
-          (I := I) (S.base.metric (T - tau)) y z < ENNReal.ofReal r) →
-      ricciTensor (I := I) (S.base.metric (T - tau)) z w w ≤
+          (I := I) (S.metric (T - tau)) y z < ENNReal.ofReal r) →
+      ricciTensor (I := I) (S.metric (T - tau)) z w w ≤
         ((Module.finrank Real E : Real) - 1) * K *
-          (S.base.metric (T - tau)).inner z w w) :
+          (S.metric (T - tau)).inner z w w) :
     ∃ phi : Real → Real, ∃ d : Real,
       phi tau =
           (riemannianEDistOf
-            (I := I) (S.base.metric (T - tau)) x y).toReal ∧
+            (I := I) (S.metric (T - tau)) x y).toReal ∧
       (fun s ↦
           (riemannianEDistOf
-            (I := I) (S.base.metric (T - s)) x y).toReal) ≤ᶠ[𝓝[>] tau] phi ∧
+            (I := I) (S.metric (T - s)) x y).toReal) ≤ᶠ[𝓝[>] tau] phi ∧
       HasDerivAt phi d tau ∧
       d ≤ 2 * ((Module.finrank Real E : Real) - 1) *
         ((2 / 3 : Real) * K * r + 1 / r) := by
@@ -405,7 +410,7 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
     have hzero := hlong
     rw [Subsingleton.elim x y, riemannianEDistOf_self, ENNReal.toReal_zero] at hzero
     linarith⟩
-  let g : SmoothRiemannianMetric I M := S.base.metric (T - tau)
+  let g : SmoothRiemannianMetric I M := S.metric (T - tau)
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let : T3Space M := inferInstance
   let : RiemannianBundle (fun z : M ↦ TangentSpace I z) :=
@@ -416,7 +421,7 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
   let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let : CompleteSpace M := by
     simpa only [g] using hcomplete.complete
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
     intro z w
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     congr 2
@@ -431,7 +436,7 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
   have hell0 : ell ≠ 0 := ne_of_gt hell_pos
   have hdist_real : riemannianEDist I x y = ENNReal.ofReal ell := by
     have hfin : riemannianEDist I x y ≠ ⊤ :=
-      riemannianEDist_ne_top (I := I) x y
+      DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top (I := I) x y
     simpa only [ell] using (ENNReal.ofReal_toReal hfin).symm
   let v : TangentSpace I x := minimizingVec (I := I) g hEnorm x y
   let w : TangentSpace I x := ell⁻¹ • v
@@ -439,10 +444,10 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
   have hv_len : Real.sqrt (g.inner x v v) = ell := by
     simpa only [v, ell] using minimizingVec_len (I := I) g hEnorm x y
   have hinner_v : g.inner x v v = ell ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g x v), hv_len]
+    rw [← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v), hv_len]
   have hinner_w : g.inner x w w = 1 := by
     dsimp only [w]
-    rw [gInner_smul_self (I := I) g x ell⁻¹ v, hinner_v,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x ell⁻¹ v, hinner_v,
       ← mul_pow, inv_mul_cancel₀ hell0, one_pow]
   have hell_smul : ell • w = v := by
     dsimp only [w]
@@ -460,7 +465,7 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
         simpa only [v] using minimizingVec_exp (I := I) g hEnorm x y
   have hgamma : ContMDiff 𝓘(Real, Real) I ∞ gamma := by
     simpa only [gamma] using
-      isGeodesic_contMDiff
+      DifferentialGeometry.Geometry.Exponential.isGeodesic_contMDiff
         (I := I) g
         (intrinsicGeodesic_isGeodesic (I := I) g hEnorm x w)
         (intrinsicGeodesic_continuous (I := I) g hEnorm x w)
@@ -482,7 +487,7 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
             (intrinsicGeodesic (I := I) g hEnorm x w) t 1)
           (mfderiv 𝓘(Real, Real) I
             (intrinsicGeodesic (I := I) g hEnorm x w) t 1) = 1
-    exact (intrinsicGeodesic_speedSq_eq
+    exact (DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_speedSq_eq
       (I := I) g hEnorm x w t).trans hinner_w
   have hunit : ∀ t ∈ Icc (0 : Real) ell,
       g.inner (gamma t)
@@ -497,8 +502,8 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
     have h01 : (0 : Real) = 1 := by
       simpa only [map_zero] using hone
     exact zero_ne_one h01
-  have hpath : Variation.arcLength (I := I) g gamma 0 ell = ell := by
-    unfold Variation.arcLength
+  have hpath : DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g gamma 0 ell = ell := by
+    unfold DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
     calc
       _ = ∫ _t in (0 : Real)..ell, (1 : Real) := by
         apply intervalIntegral.integral_congr
@@ -511,20 +516,20 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
   have hmin : ∀ eta : Real → M,
       ContMDiffOn 𝓘(Real, Real) I 1 eta (Icc 0 ell) →
       eta 0 = gamma 0 → eta ell = gamma ell →
-      Variation.arcLength (I := I) g gamma 0 ell ≤
-        Variation.arcLength (I := I) g eta 0 ell := by
+      DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g gamma 0 ell ≤
+        DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g eta 0 ell := by
     intro eta heta heta0 hetaL
-    have heta_nonneg : 0 ≤ Variation.arcLength (I := I) g eta 0 ell := by
-      unfold Variation.arcLength
+    have heta_nonneg : 0 ≤ DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g eta 0 ell := by
+      unfold DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
       exact intervalIntegral.integral_nonneg hell_pos.le
         (fun _ _ ↦ Real.sqrt_nonneg _)
     have hed :
         riemannianEDist I (eta 0) (eta ell) ≤
-          ENNReal.ofReal (Variation.arcLength (I := I) g eta 0 ell) :=
-      Geometry.Riemannian.Geodesic.riemannianEDist_le_arcLength
+          ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g eta 0 ell) :=
+      DifferentialGeometry.Geometry.Comparison.Variation.Curve.riemannianEDist_le_arcLength
         (I := I) g hell_pos.le heta (fun t _ht ↦ hEnorm (eta t) _)
     have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hed
-    have hell_le : ell ≤ Variation.arcLength (I := I) g eta 0 ell := by
+    have hell_le : ell ≤ DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g eta 0 ell := by
       rw [heta0, hetaL, hgamma0, hgammaL, hdist_real,
         ENNReal.toReal_ofReal hell_pos.le,
         ENNReal.toReal_ofReal heta_nonneg] at hreal
@@ -548,7 +553,7 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
             riemannianEDist I (gamma 0) (gamma t) ≤
               ENNReal.ofReal (Real.sqrt (g.inner x w w) * (t - 0)) := by
           simpa only [gamma] using
-            intrinsicGeodesic_riemannianEDist_le
+            DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_riemannianEDist_le
               (I := I) g hEnorm x w (s := 0) (t := t) ht.1
         rw [hgamma0, hinner_w, Real.sqrt_one, sub_zero, one_mul] at hseg
         exact hseg.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).2 hleft)
@@ -559,7 +564,7 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
             riemannianEDist I (gamma t) (gamma ell) ≤
               ENNReal.ofReal (Real.sqrt (g.inner x w w) * (ell - t)) := by
           simpa only [gamma] using
-            intrinsicGeodesic_riemannianEDist_le
+            DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_riemannianEDist_le
               (I := I) g hEnorm x w (s := t) (t := ell) ht.2
         rw [hinner_w, Real.sqrt_one, one_mul] at hseg
         rw [riemannianEDist_comm, ← hgammaL]
@@ -578,26 +583,26 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
         (Module.finrank Real E - 1 : Real) * (2 / r) +
           A * (4 * r / 3) := by
     simpa only [R] using
-      Variation.integral_ricciTensor_le_of_endpoint_bound
+      DifferentialGeometry.Geometry.Comparison.Variation.integral_ricciTensor_le_of_endpoint_bound
         (I := I) g gamma
         (L := ell) (r := r) (A := A)
         hr hell_long hgamma hgeo hunit hmin hRicGamma
   let phi : Real → Real := fun s ↦
-    Variation.arcLength
-      (I := I) (S.base.metric (T - s)) gamma 0 ell
+    DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
+      (I := I) (S.metric (T - s)) gamma 0 ell
   have hcontact : phi tau = ell := by
     simpa only [phi, g] using hpath
   have hupper :
       (fun s ↦
         (riemannianEDistOf
-          (I := I) (S.base.metric (T - s)) x y).toReal) ≤ᶠ[𝓝[>] tau] phi := by
+          (I := I) (S.metric (T - s)) x y).toReal) ≤ᶠ[𝓝[>] tau] phi := by
     exact Filter.Eventually.of_forall (fun s ↦ by
       have hed := riemannianEDistOf_le_arcLength
-        (I := I) (S.base.metric (T - s))
+        (I := I) (S.metric (T - s))
         hell_pos.le hgammaOne.contMDiffOn
       rw [hgamma0, hgammaL] at hed
       have hphi_nonneg : 0 ≤ phi s := by
-        dsimp only [phi, Variation.arcLength]
+        dsimp only [phi, DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength]
         exact intervalIntegral.integral_nonneg hell_pos.le
           (fun _ _ ↦ Real.sqrt_nonneg _)
       have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hed
@@ -605,17 +610,17 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
       exact hreal)
   have hforward :
       HasDerivAt
-        (fun s ↦ Variation.arcLength
-          (I := I) (S.base.metric s) gamma 0 ell)
+        (fun s ↦ DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
+          (I := I) (S.metric s) gamma 0 ell)
         (-(∫ t in (0 : Real)..ell, R t)) (T - tau) := by
     have h := pathLength_timeDeriv_of_ricciFlow
       (I := I) S hS hell_pos.le ht gamma hgammaOne hvel
     have hint :
         (∫ u in (0 : Real)..ell,
-          -ricciTensor (I := I) (S.base.metric (T - tau)) (gamma u)
+          -ricciTensor (I := I) (S.metric (T - tau)) (gamma u)
               (mfderiv 𝓘(Real, Real) I gamma u 1)
               (mfderiv 𝓘(Real, Real) I gamma u 1) /
-            Real.sqrt ((S.base.metric (T - tau)).inner (gamma u)
+            Real.sqrt ((S.metric (T - tau)).inner (gamma u)
               (mfderiv 𝓘(Real, Real) I gamma u 1)
               (mfderiv 𝓘(Real, Real) I gamma u 1))) =
           -(∫ u in (0 : Real)..ell, R u) := by
@@ -624,16 +629,16 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
           apply intervalIntegral.integral_congr
           intro u _hu
           change
-            -ricciTensor (I := I) (S.base.metric (T - tau)) (gamma u)
+            -ricciTensor (I := I) (S.metric (T - tau)) (gamma u)
                 (mfderiv 𝓘(Real, Real) I gamma u 1)
                 (mfderiv 𝓘(Real, Real) I gamma u 1) /
-              Real.sqrt ((S.base.metric (T - tau)).inner (gamma u)
+              Real.sqrt ((S.metric (T - tau)).inner (gamma u)
                 (mfderiv 𝓘(Real, Real) I gamma u 1)
                 (mfderiv 𝓘(Real, Real) I gamma u 1)) =
               -R u
           have hu := hunitAll u
           rw [show
-            (S.base.metric (T - tau)).inner (gamma u)
+            (S.metric (T - tau)).inner (gamma u)
                 (mfderiv 𝓘(Real, Real) I gamma u 1)
                 (mfderiv 𝓘(Real, Real) I gamma u 1) = 1 by
               simpa only [g] using hu,
@@ -657,7 +662,7 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
       _ = (riemannianEDistOf (I := I) g x y).toReal :=
         congrArg ENNReal.toReal hdist.symm
       _ = (riemannianEDistOf
-          (I := I) (S.base.metric (T - tau)) x y).toReal := rfl
+          (I := I) (S.metric (T - tau)) x y).toReal := rfl
   · calc
       d = ∫ t in (0 : Real)..ell, R t := hd
       _ ≤ (Module.finrank Real E - 1 : Real) * (2 / r) +
@@ -667,4 +672,4 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
         simp only [A]
         ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

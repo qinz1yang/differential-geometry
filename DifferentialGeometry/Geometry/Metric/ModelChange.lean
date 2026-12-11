@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
+
+@[expose] public section
+
 
 namespace DifferentialGeometry.SmoothRiemannianMetric
 
@@ -17,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 def transContinuousLinearEquiv
     (g : SmoothRiemannianMetric I M) (e : E ≃L[ℝ] F) :
     SmoothRiemannianMetric (I.transContinuousLinearEquiv e) M :=
-  Diffeomorph.pullbackMetricCross g (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm
 
 omit [FiniteDimensional ℝ E] in
 theorem transContinuousLinearEquiv_inner
@@ -25,7 +29,7 @@ theorem transContinuousLinearEquiv_inner
     (x : M) (v w : TangentSpace (I.transContinuousLinearEquiv e) x) :
     (g.transContinuousLinearEquiv e).inner x v w =
       g.inner x (e.symm v) (e.symm w) := by
-  have h := Diffeomorph.pullbackMetricCross_inner g
+  have h := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g
     (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm x v w
   change _ = g.inner x (mfderiv (I.transContinuousLinearEquiv e) I id x v)
     (mfderiv (I.transContinuousLinearEquiv e) I id x w) at h
@@ -34,13 +38,13 @@ theorem transContinuousLinearEquiv_inner
 
 theorem pullback_transContinuousLinearEquiv
     (g : SmoothRiemannianMetric I M) (e : E ≃L[ℝ] F) :
-    Diffeomorph.pullbackMetricCross (g.transContinuousLinearEquiv e)
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.transContinuousLinearEquiv e)
       (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e) = g := by
-  rw [transContinuousLinearEquiv, Diffeomorph.pullbackMetricCross_trans]
+  rw [transContinuousLinearEquiv, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans]
   have hΦ : (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e).trans
       (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M e).symm =
         Diffeomorph.refl I M ∞ := by ext x; rfl
-  rw [hΦ, Diffeomorph.pullbackMetricCross_refl]
+  rw [hΦ, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
 
 theorem restrictOpen_transContinuousLinearEquiv
     (g : SmoothRiemannianMetric I M) (e : E ≃L[ℝ] F) (U : TopologicalSpace.Opens M) :
@@ -70,21 +74,21 @@ variable {E E' F F' : Type*}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
 omit [FiniteDimensional ℝ F] in
-theorem Diffeomorph.pullbackMetricCross_transContinuousLinearEquiv_of_coe_eq
+theorem Geometry.Metric.Diffeomorph.pullbackMetricCross_transContinuousLinearEquiv_of_coe_eq
     (g : SmoothRiemannianMetric J N) (e : E ≃L[ℝ] E') (f : F ≃L[ℝ] F')
     (Phi : M ≃ₘ⟮I, J⟯ N)
     (Psi : M ≃ₘ⟮I.transContinuousLinearEquiv e, J.transContinuousLinearEquiv f⟯ N)
     (h : (Psi : M → N) = Phi) :
-    Diffeomorph.pullbackMetricCross (g.transContinuousLinearEquiv f) Psi =
-      (Diffeomorph.pullbackMetricCross g Phi).transContinuousLinearEquiv e := by
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.transContinuousLinearEquiv f) Psi =
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi).transContinuousLinearEquiv e := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  have hL := Diffeomorph.pullbackMetricCross_inner (g.transContinuousLinearEquiv f) Psi x v w
+  have hL := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g.transContinuousLinearEquiv f) Psi x v w
   have hL' := g.transContinuousLinearEquiv_inner f (Psi x)
     (mfderiv (I.transContinuousLinearEquiv e) (J.transContinuousLinearEquiv f) Psi x v)
     (mfderiv (I.transContinuousLinearEquiv e) (J.transContinuousLinearEquiv f) Psi x w)
-  have hR := (Diffeomorph.pullbackMetricCross g Phi).transContinuousLinearEquiv_inner e x v w
-  have hR' := Diffeomorph.pullbackMetricCross_inner g Phi x (e.symm v) (e.symm w)
+  have hR := (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi).transContinuousLinearEquiv_inner e x v w
+  have hR' := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g Phi x (e.symm v) (e.symm w)
   apply (hL.trans hL').trans
   apply Eq.trans ?_ (hR.trans hR').symm
   rw [h]

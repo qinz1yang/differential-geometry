@@ -1,56 +1,33 @@
-import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereInstances
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FactorInheritance
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
 
-/-!
-# Admission (b), graph branch without tori
+public import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.ZeroCutDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
 
-Lane K17b (chapter 6 design v2, §1 (b), "Zero tori": `.graph`: transport, then
-`GM/Refinement.lean:41`). With `D.boundary.count = 0` K17's carrier diffeomorphism onto `M`
-preserves orientation (`carrierDiffeomorphOfCountEqZero_preservesOrientation`, K17's open item):
-its value is `D.reconstruction` after the quotient map (`carrierDiffeomorphOfCountEqZero_apply`),
-so its differential is that of `D.reconstruction ∘ D.boundary.quotientMap`, which carries the
-carrier orientation to the orientation of `M` (`quotient_oriented` of the assembly, then the
-oriented reconstruction). The only piece of `D` is the whole carrier, and the inclusion of the
-piece followed by that diffeomorphism is an orientation-preserving diffeomorphism of the
-component carrier onto `M` (`componentDiffeomorphOfCountEqZero`, by the same computation through
-`mfderiv_restrict_open`). A raw presentation of the piece is therefore a raw presentation of
-`NoCuts.carrier M` (`rawGraphPresentationOfCountEqZero`).
-
-From there the branch is exactly the closed case of the frozen interface: `M` geometrizes as soon
-as every closed oriented manifold with a raw presentation does
-(`geometrizes_of_zeroCut_graph`), which holds under the existing named inputs of chapters 5 and 6:
-`GraphPrimeStructure` (the interface (S)) and K07's `SeifertRefinement`,
-`ClosedTriangleBlockGeometry`, `GoodBlockUnionGeometry`
-(`geometrizes_of_rawGraphPresentation_of_inputs`), or with (S) replaced by its reduction
-`RawPresentationFactorInheritance`
-(`geometrizes_of_rawGraphPresentation_of_factorInheritance_of_inputs`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Topology.TorusDecomposition
+namespace DifferentialGeometry.Topology.TorusDecomposition
 
 universe u
-
-private def opensDiffeomorphOfForall {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace X] [ChartedSpace H X]
-    [IsManifold I ∞ X] (U : TopologicalSpace.Opens X) (h : ∀ x : X, x ∈ U) :
-    U ≃ₘ⟮I, I⟯ X where
-  toFun := Subtype.val
-  invFun x := ⟨x, h x⟩
-  left_inv := Function.leftInverse_iff_comp.mpr rfl
-  right_inv := Function.rightInverse_iff_comp.mpr rfl
-  contMDiff_toFun := contMDiff_subtype_val
-  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff U _).mp contMDiff_id
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M)
 
@@ -100,7 +77,7 @@ theorem carrierDiffeomorphOfCountEqZero_preservesOrientation (h : D.boundary.cou
 
 def componentDiffeomorphOfCountEqZero (h : D.boundary.count = 0) (i : Fin D.components.count) :
     D.components.piece i ≃ₘ⟮D.carrier.model, 𝓡 3⟯ M.Carrier :=
-  (opensDiffeomorphOfForall (D.components.piece i) (D.mem_piece_of_count_eq_zero h i)).trans
+  (Diffeomorph.opensOfForallMem (D.components.piece i) (D.mem_piece_of_count_eq_zero h i)).trans
     (D.carrierDiffeomorphOfCountEqZero h)
 
 theorem componentDiffeomorphOfCountEqZero_apply (h : D.boundary.count = 0)
@@ -148,40 +125,24 @@ theorem componentDiffeomorphOfCountEqZero_preservesOrientation (h : D.boundary.c
   exact D.reconstruction.property (q x.val)
 
 def rawGraphPresentationOfCountEqZero (h : D.boundary.count = 0) (i : Fin D.components.count)
-    (G : RawGraphPresentation (componentCarrier D.carrier D.components i)) :
-    RawGraphPresentation (NoCuts.carrier M) :=
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (componentCarrier D.carrier D.components i)) :
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier M) :=
   G.transport (D.componentDiffeomorphOfCountEqZero h i)
     (D.componentDiffeomorphOfCountEqZero_preservesOrientation h i)
 
-end GC.Topology.TorusDecomposition
+end DifferentialGeometry.Topology.TorusDecomposition
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
 theorem geometrizes_of_zeroCut_graph
     (hgraph : ∀ N : ConnectedClosedOrientedManifold.{u} 3,
-      RawGraphPresentation (NoCuts.carrier N) → Geometrizes N)
+      Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier N) → Geometrizes N)
     (M : ConnectedClosedOrientedManifold.{u} 3) (D : TorusDecomposition M)
     (h : D.boundary.count = 0) (i : Fin D.components.count)
-    (G : RawGraphPresentation (componentCarrier D.carrier D.components i)) : Geometrizes M :=
+    (G : Geometrization.GraphPresentation.RawGraphPresentation (componentCarrier D.carrier D.components i)) : Geometrizes M :=
   hgraph M (D.rawGraphPresentationOfCountEqZero h i G)
-
-theorem geometrizes_of_rawGraphPresentation_of_inputs (hP : GraphPrimeStructure.{u})
-    (hS : GC.Seifert.SeifertRefinement.{u}) (hT : GC.Seifert.ClosedTriangleBlockGeometry.{u})
-    (hU : GC.Seifert.GoodBlockUnionGeometry.{u}) (N : ConnectedClosedOrientedManifold.{u} 3)
-    (G : RawGraphPresentation (NoCuts.carrier N)) : Geometrizes N :=
-  geometrizes_of_rawGraphPresentation_of_graphPrimeStructure hP
-    (GC.Seifert.exists_geometric_decomposition_of_prime_rawGraphPresentation_of_inputs hS hT hU)
-    N G
-
-theorem geometrizes_of_rawGraphPresentation_of_factorInheritance_of_inputs
-    (hF : RawPresentationFactorInheritance.{u}) (hS : GC.Seifert.SeifertRefinement.{u})
-    (hT : GC.Seifert.ClosedTriangleBlockGeometry.{u})
-    (hU : GC.Seifert.GoodBlockUnionGeometry.{u}) (N : ConnectedClosedOrientedManifold.{u} 3)
-    (G : RawGraphPresentation (NoCuts.carrier N)) : Geometrizes N :=
-  geometrizes_of_rawGraphPresentation_of_inputs (graphPrimeStructure_of_factorInheritance hF)
-    hS hT hU N G
 
 theorem exists_prime_geometric_decomposition_of_geometrizes
     {M : ConnectedClosedOrientedManifold.{u} 3} (hM : Geometrizes M) :
@@ -190,4 +151,4 @@ theorem exists_prime_geometric_decomposition_of_geometrizes
   obtain ⟨C⟩ := hM
   exact ⟨C.primeData, fun j => ⟨C.geometricFactors j⟩⟩
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

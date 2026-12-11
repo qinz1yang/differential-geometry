@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalDiffeomorphism
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AlternatingCross
-import DifferentialGeometry.Analysis.Complex.Beltrami.CriticalCross
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.StreamFunction
+module
+
+public import DifferentialGeometry.Analysis.Complex.AnalyticCoordinates
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceMaximumPrinciple
+
+public section
 
 section
 
@@ -11,7 +13,7 @@ open scoped ContDiff ENNReal Topology
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
@@ -94,7 +96,6 @@ private theorem IsSolution.fderiv_ne_zero_of_coordinate_boundary_of_stream
     simpa only [W, Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
       Complex.I_re, Complex.I_im, mul_zero, zero_mul, sub_self, add_zero, hLp] using hh
 
-
 theorem IsSolution.fderiv_ne_zero_of_coordinate_boundary
     {R : ℝ} (hR : 0 < R) {A : EllipticCoeff 2 (Metric.ball (0 : V) R)} {u v : V → ℝ}
     (hu : IsSolution A u) (B : SmoothEllipticBilinearForm 2 (univ : Set V))
@@ -170,7 +171,7 @@ end DeGiorgi
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
@@ -228,7 +229,6 @@ theorem IsSolution.exists_noncritical_dirichlet_stream_boundary_extension
   exact ⟨v₁, s₁, hv₁, hs₁, hvc, huv₁, hveq, hseq, hbd, hds,
     hu.fderiv_ne_zero_of_coordinate_boundary hR B hAB hdet hvc huv₁ hbd,
     hu.det_fderiv_pos_of_coordinate_boundary_stream hR B hAB hdet hvc huv₁ hbd hds⟩
-
 
 theorem IsSolution.det_fderiv_pos_of_coordinate_trace_stream
     {R r : ℝ} (hr : 0 < r) (hrR : r ≤ R)

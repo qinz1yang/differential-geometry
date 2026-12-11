@@ -1,17 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
-import Mathlib.Analysis.InnerProductSpace.PiL2
-/-!
-# A polyhedral torus with an explicit bicollar
+module
 
-The square donut. Polar coordinates for the max norm `max |re| |im|` on `ℂ` send
-`(k, u) ∈ (0, ∞) × Circle` to `k • u / max |u.re| |u.im|`, with inverse `w ↦ (max norm, w / ‖w‖)`.
-Using them once in the meridian half-plane around `(2, 0)` and once in the horizontal plane gives
-an open partial homeomorphism from `Torus × (-1, 1)` onto the open square shell
-`{x | 1/2 < max |max |x₀| |x₁| - 2| |x₂| < 3/2}` of `ℝ³`. Its zero level is the boundary of the
-solid square donut, a union of sixteen coordinate boxes, hence a polyhedron
-(`exists_polyhedral_bicollar_model`).
--/
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -84,7 +77,7 @@ private theorem sqPolar_toCircle {w : ℂ} (hw : w ≠ 0) : sqPolar (sqN w) (toC
   rw [h, Complex.ofReal_one, one_mul]
 
 private theorem continuousOn_toCircle : ContinuousOn toCircle {0}ᶜ := by
-  have hind : IsInducing ((↑) : Circle → ℂ) := IsInducing.subtypeVal
+  have hind : IsInducing ((↑) : Circle → ℂ) := IsEmbedding.subtypeVal.isInducing
   refine hind.continuousOn_iff.mpr ?_
   refine ContinuousOn.congr (f := fun w : ℂ => ((‖w‖⁻¹ : ℝ) : ℂ) * w) ?_ ?_
   · exact (Complex.continuous_ofReal.comp_continuousOn
@@ -94,7 +87,7 @@ private theorem continuousOn_toCircle : ContinuousOn toCircle {0}ᶜ := by
     exact coe_toCircle hw
 
 private theorem Continuous.sqPolar {X : Type*} [TopologicalSpace X] {f : X → ℝ} {g : X → Circle}
-    (hf : Continuous f) (hg : Continuous g) : Continuous fun x => sqPolar (f x) (g x) := by
+    (hf : Continuous f) (hg : Continuous g) : Continuous fun x => PiecewiseLinear.sqPolar (f x) (g x) := by
   have hg' : Continuous fun x => ((g x : Circle) : ℂ) := continuous_subtype_val.comp hg
   exact (Complex.continuous_ofReal.comp (hf.div (continuous_sqN.comp hg')
     fun x => (sqN_pos (Circle.coe_ne_zero _)).ne')).mul hg'
@@ -112,13 +105,13 @@ private theorem cpx_re_im (w : ℂ) : cpx w.re w.im = w := Complex.ext (by simp)
 private theorem sqN_cpx (a b : ℝ) : sqN (cpx a b) = max |a| |b| := by simp [sqN]
 
 private theorem Continuous.cpx {X : Type*} [TopologicalSpace X] {f g : X → ℝ}
-    (hf : Continuous f) (hg : Continuous g) : Continuous fun x => cpx (f x) (g x) := by
+    (hf : Continuous f) (hg : Continuous g) : Continuous fun x => PiecewiseLinear.cpx (f x) (g x) := by
   unfold PiecewiseLinear.cpx
   fun_prop
 
-private def meridian (p : GC.Topology.Torus × ℝ) : ℂ := sqPolar (1 + p.2 / 2) p.1.2
+private def meridian (p : DifferentialGeometry.Topology.Torus × ℝ) : ℂ := sqPolar (1 + p.2 / 2) p.1.2
 
-private def chartFun (p : GC.Topology.Torus × ℝ) : ℝ³ :=
+private def chartFun (p : DifferentialGeometry.Topology.Torus × ℝ) : ℝ³ :=
   !₂[(sqPolar (2 + (meridian p).re) p.1.1).re, (sqPolar (2 + (meridian p).re) p.1.1).im,
     (meridian p).im]
 
@@ -126,7 +119,7 @@ private def planeOf (x : ℝ³) : ℂ := cpx (x 0) (x 1)
 
 private def merOf (x : ℝ³) : ℂ := cpx (sqN (planeOf x) - 2) (x 2)
 
-private def chartInv (x : ℝ³) : GC.Topology.Torus × ℝ :=
+private def chartInv (x : ℝ³) : DifferentialGeometry.Topology.Torus × ℝ :=
   ((toCircle (planeOf x), toCircle (merOf x)), 2 * (sqN (merOf x) - 1))
 
 private def shell : Set ℝ³ := {x | 1 / 2 < sqN (merOf x) ∧ sqN (merOf x) < 3 / 2}
@@ -145,7 +138,7 @@ private theorem continuous_chartFun : Continuous chartFun := by
   have hm : Continuous meridian :=
     Continuous.sqPolar (continuous_const.add (continuous_snd.div_const 2))
       (continuous_snd.comp continuous_fst)
-  have hw : Continuous fun p : GC.Topology.Torus × ℝ =>
+  have hw : Continuous fun p : DifferentialGeometry.Topology.Torus × ℝ =>
       sqPolar (2 + (meridian p).re) p.1.1 :=
     Continuous.sqPolar (continuous_const.add (Complex.continuous_re.comp hm))
       (continuous_fst.comp continuous_fst)
@@ -155,22 +148,22 @@ private theorem continuous_chartFun : Continuous chartFun := by
   · exact Complex.continuous_im.comp hw
   · exact Complex.continuous_im.comp hm
 
-private theorem sqN_meridian {p : GC.Topology.Torus × ℝ} (hp : -2 ≤ p.2) :
+private theorem sqN_meridian {p : DifferentialGeometry.Topology.Torus × ℝ} (hp : -2 ≤ p.2) :
     sqN (meridian p) = 1 + p.2 / 2 :=
   sqN_sqPolar (by linarith) _
 
-private theorem planeOf_chartFun (p : GC.Topology.Torus × ℝ) :
+private theorem planeOf_chartFun (p : DifferentialGeometry.Topology.Torus × ℝ) :
     planeOf (chartFun p) = sqPolar (2 + (meridian p).re) p.1.1 := by
   rw [planeOf, ← cpx_re_im (sqPolar _ _)]
   rfl
 
-private theorem two_add_re_pos {p : GC.Topology.Torus × ℝ} (hp : -1 < p.2 ∧ p.2 < 1) :
+private theorem two_add_re_pos {p : DifferentialGeometry.Topology.Torus × ℝ} (hp : -1 < p.2 ∧ p.2 < 1) :
     0 < 2 + (meridian p).re := by
   have h1 := sqN_meridian (p := p) (by linarith)
   have h2 := neg_le_of_abs_le (abs_re_le_sqN (meridian p))
   linarith
 
-private theorem merOf_chartFun {p : GC.Topology.Torus × ℝ} (hp : -1 < p.2 ∧ p.2 < 1) :
+private theorem merOf_chartFun {p : DifferentialGeometry.Topology.Torus × ℝ} (hp : -1 < p.2 ∧ p.2 < 1) :
     merOf (chartFun p) = meridian p := by
   apply Complex.ext
   · rw [merOf, cpx_re, planeOf_chartFun, sqN_sqPolar (two_add_re_pos hp).le,
@@ -178,7 +171,7 @@ private theorem merOf_chartFun {p : GC.Topology.Torus × ℝ} (hp : -1 < p.2 ∧
   · rw [merOf, cpx_im]
     rfl
 
-private theorem chartInv_chartFun {p : GC.Topology.Torus × ℝ} (hp : -1 < p.2 ∧ p.2 < 1) :
+private theorem chartInv_chartFun {p : DifferentialGeometry.Topology.Torus × ℝ} (hp : -1 < p.2 ∧ p.2 < 1) :
     chartInv (chartFun p) = p := by
   obtain ⟨⟨u, v⟩, s⟩ := p
   have h1 := sqN_meridian (p := ((u, v), s)) (by simp only at hp ⊢; linarith)
@@ -211,7 +204,7 @@ private theorem chartFun_chartInv {x : ℝ³} (hx : x ∈ shell) : chartFun (cha
   ext i
   fin_cases i <;> simp [planeOf, merOf]
 
-private def chart : OpenPartialHomeomorph (GC.Topology.Torus × ℝ) ℝ³ where
+private def chart : OpenPartialHomeomorph (DifferentialGeometry.Topology.Torus × ℝ) ℝ³ where
   toFun := chartFun
   invFun := chartInv
   source := {p | -1 < p.2 ∧ p.2 < 1}
@@ -369,7 +362,7 @@ private theorem isPolyhedron_level : IsPolyhedron {x : ℝ³ | sqN (merOf x) = 1
 end
 
 theorem exists_polyhedral_bicollar_model :
-    ∃ Φ : OpenPartialHomeomorph (GC.Topology.Torus × ℝ) (EuclideanSpace ℝ (Fin 3)),
+    ∃ Φ : OpenPartialHomeomorph (DifferentialGeometry.Topology.Torus × ℝ) (EuclideanSpace ℝ (Fin 3)),
       Φ.source = {p | -1 < p.2 ∧ p.2 < 1} ∧ IsPolyhedron (Set.range fun t => Φ (t, 0)) := by
   refine ⟨chart, rfl, ?_⟩
   rw [range_chart_level]

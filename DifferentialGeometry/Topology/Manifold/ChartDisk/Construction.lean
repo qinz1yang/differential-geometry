@@ -1,14 +1,18 @@
-import DifferentialGeometry.Topology.Morse.Strip.Defs
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Analysis.Calculus.BumpFunction.Basic
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Analysis.Calculus.BumpFunction.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Manifold.ChartDisk
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
@@ -16,11 +20,6 @@ open scoped Manifold ContDiff
 open Metric Set _root_.Topology
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
-
-def isChartDisk (e : Disk n → M) : Prop :=
-  ∃ (φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (c : EuclideanSpace ℝ (Fin n)) (r : ℝ),
-    φ ∈ atlas (EuclideanSpace ℝ (Fin n)) M ∧ 0 < r ∧ closedBall c r ⊆ φ.target ∧
-      ∀ x : Disk n, e x = φ.symm (c + r • (x : EuclideanSpace ℝ (Fin n)))
 
 theorem add_smul_mem_closedBall {c : EuclideanSpace ℝ (Fin n)} {r : ℝ} (hr : 0 < r) (x : Disk n) :
     c + r • (x : EuclideanSpace ℝ (Fin n)) ∈ closedBall c r := by
@@ -172,127 +171,16 @@ theorem smoothTransition_deriv_pos {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     positivity
   positivity
 
-theorem smoothTransition_strictMonoOn : StrictMonoOn Real.smoothTransition (Icc 0 1) := by
-  refine strictMonoOn_of_deriv_pos (convex_Icc 0 1)
-    Real.smoothTransition.continuous.continuousOn fun x hx => ?_
-  rw [interior_Icc] at hx
-  exact smoothTransition_deriv_pos hx.1 hx.2
-
-theorem smoothTransition_half : Real.smoothTransition (1 / 2) = 1 / 2 := by
-  unfold Real.smoothTransition
-  have : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
-  rw [this]
-  have h := expNegInvGlue.pos_of_pos (show (0 : ℝ) < 1 / 2 by norm_num)
-  field_simp
-  ring
-
-noncomputable def diskProfile (R t : ℝ) : ℝ := Real.smoothTransition ((3 / 2 * R - t) / R)
-
-theorem diskProfile_contDiff (R : ℝ) : ContDiff ℝ ∞ (diskProfile R) :=
-  (Real.smoothTransition.contDiff (n := ⊤)).comp ((contDiff_const.sub contDiff_id).div_const R)
-
-theorem diskProfile_nonneg (R t : ℝ) : 0 ≤ diskProfile R t := Real.smoothTransition.nonneg _
-
-theorem diskProfile_le_one (R t : ℝ) : diskProfile R t ≤ 1 := Real.smoothTransition.le_one _
-
-theorem diskProfile_eq_one {R t : ℝ} (hR : 0 < R) (ht : t ≤ R / 2) : diskProfile R t = 1 := by
-  apply Real.smoothTransition.one_of_one_le
-  rw [le_div_iff₀ hR]
-  linarith
-
-theorem diskProfile_eq_zero {R t : ℝ} (hR : 0 < R) (ht : 3 / 2 * R ≤ t) : diskProfile R t = 0 := by
-  apply Real.smoothTransition.zero_of_nonpos
-  exact div_nonpos_of_nonpos_of_nonneg (by linarith) hR.le
-
-theorem diskProfile_lt_half_iff {R t : ℝ} (hR : 0 < R) : diskProfile R t < 1 / 2 ↔ R < t := by
-  by_cases h1 : t ≤ R / 2
-  · rw [diskProfile_eq_one hR h1]
-    constructor
-    · intro h; norm_num at h
-    · intro h; linarith
-  by_cases h2 : 3 / 2 * R ≤ t
-  · rw [diskProfile_eq_zero hR h2]
-    constructor
-    · intro _; linarith
-    · intro _; norm_num
-  rw [not_le] at h1 h2
-  have hu0 : 0 ≤ (3 / 2 * R - t) / R := div_nonneg (by linarith) hR.le
-  have hu1 : (3 / 2 * R - t) / R ≤ 1 := by rw [div_le_iff₀ hR]; linarith
-  have key : diskProfile R t < 1 / 2 ↔ (3 / 2 * R - t) / R < 1 / 2 := by
-    conv_lhs => rw [← smoothTransition_half]
-    exact smoothTransition_strictMonoOn.lt_iff_lt ⟨hu0, hu1⟩ (by norm_num)
-  rw [key, div_lt_iff₀ hR]
-  constructor <;> intro h <;> linarith
-
-theorem half_lt_diskProfile_iff {R t : ℝ} (hR : 0 < R) : 1 / 2 < diskProfile R t ↔ t < R := by
-  by_cases h1 : t ≤ R / 2
-  · rw [diskProfile_eq_one hR h1]
-    constructor
-    · intro _; linarith
-    · intro _; norm_num
-  by_cases h2 : 3 / 2 * R ≤ t
-  · rw [diskProfile_eq_zero hR h2]
-    constructor
-    · intro h; norm_num at h
-    · intro h; linarith
-  rw [not_le] at h1 h2
-  have hu0 : 0 ≤ (3 / 2 * R - t) / R := div_nonneg (by linarith) hR.le
-  have hu1 : (3 / 2 * R - t) / R ≤ 1 := by rw [div_le_iff₀ hR]; linarith
-  have key : 1 / 2 < diskProfile R t ↔ 1 / 2 < (3 / 2 * R - t) / R := by
-    conv_lhs => rw [← smoothTransition_half]
-    exact smoothTransition_strictMonoOn.lt_iff_lt (by norm_num) ⟨hu0, hu1⟩
-  rw [key, lt_div_iff₀ hR]
-  constructor <;> intro h <;> linarith
-
-theorem diskProfile_eq_half_iff {R t : ℝ} (hR : 0 < R) : diskProfile R t = 1 / 2 ↔ t = R := by
-  constructor
-  · intro h
-    have h1 : ¬ R < t := by rw [← diskProfile_lt_half_iff hR, h]; exact lt_irrefl _
-    have h2 : ¬ t < R := by rw [← half_lt_diskProfile_iff hR, h]; exact lt_irrefl _
-    exact le_antisymm (not_lt.1 h1) (not_lt.1 h2)
-  · intro h
-    have h1 : ¬ diskProfile R t < 1 / 2 := by rw [diskProfile_lt_half_iff hR, h]; exact lt_irrefl _
-    have h2 : ¬ 1 / 2 < diskProfile R t := by
-      rw [half_lt_diskProfile_iff hR, h]; exact lt_irrefl _
-    exact le_antisymm (not_lt.1 h2) (not_lt.1 h1)
-
-theorem half_le_diskProfile_iff {R t : ℝ} (hR : 0 < R) : 1 / 2 ≤ diskProfile R t ↔ t ≤ R := by
-  rw [← not_lt, diskProfile_lt_half_iff hR, not_lt]
-
-theorem diskProfile_le_half_iff {R t : ℝ} (hR : 0 < R) : diskProfile R t ≤ 1 / 2 ↔ R ≤ t := by
-  rw [← not_lt, half_lt_diskProfile_iff hR, not_lt]
-
-theorem diskProfile_hasDerivAt_neg {R : ℝ} (hR : 0 < R) :
-    ∃ d : ℝ, d < 0 ∧ HasDerivAt (diskProfile R) d R := by
-  have hlin : HasDerivAt (fun t : ℝ => (3 / 2 * R - t) / R) ((-1) / R) R :=
-    ((hasDerivAt_id R).const_sub (3 / 2 * R)).div_const R
-  have hpt : (3 / 2 * R - R) / R = 1 / 2 := by field_simp; ring
-  have hD := smoothTransition_hasDerivAt (1 / 2 : ℝ)
-  have hDpos : 0 < deriv Real.smoothTransition (1 / 2) :=
-    smoothTransition_deriv_pos (by norm_num) (by norm_num)
-  rw [hD.deriv] at hDpos
-  have hD' : HasDerivAt Real.smoothTransition
-      ((expNegInvGlue (1 / 2) * expNegInvGlue (1 - 1 / 2) *
-        ((1 / 2 : ℝ)⁻¹ ^ 2 + (1 - 1 / 2)⁻¹ ^ 2)) /
-        (expNegInvGlue (1 / 2) + expNegInvGlue (1 - 1 / 2)) ^ 2)
-      ((fun t : ℝ => (3 / 2 * R - t) / R) R) := by
-    simp only [hpt]
-    exact hD
-  refine ⟨_, ?_, HasDerivAt.comp (h := fun t : ℝ => (3 / 2 * R - t) / R) R hD' hlin⟩
-  have : (-1 : ℝ) / R < 0 := by
-    rw [div_neg_iff]; right; exact ⟨by norm_num, hR⟩
-  exact mul_neg_of_pos_of_neg hDpos this
-
 noncomputable def radialBump (c : EuclideanSpace ℝ (Fin n)) (R : ℝ)
     (y : EuclideanSpace ℝ (Fin n)) : ℝ :=
-  diskProfile R ‖y - c‖
+  DifferentialGeometry.Analysis.twoCenterProfile R ‖y - c‖
 
 theorem radialBump_nonneg (c : EuclideanSpace ℝ (Fin n)) (R : ℝ) (y : EuclideanSpace ℝ (Fin n)) :
-    0 ≤ radialBump c R y := diskProfile_nonneg _ _
+    0 ≤ radialBump c R y := Analysis.twoCenterProfile_nonneg _ _
 
 theorem radialBump_eq_zero {c : EuclideanSpace ℝ (Fin n)} {R : ℝ} (hR : 0 < R)
     {y : EuclideanSpace ℝ (Fin n)} (hy : 3 / 2 * R ≤ ‖y - c‖) : radialBump c R y = 0 :=
-  diskProfile_eq_zero hR hy
+  Analysis.twoCenterProfile_eq_zero hR hy
 
 theorem radialBump_contDiff (c : EuclideanSpace ℝ (Fin n)) {R : ℝ} (hR : 0 < R) :
     ContDiff ℝ ∞ (radialBump c R) := by
@@ -303,10 +191,10 @@ theorem radialBump_contDiff (c : EuclideanSpace ℝ (Fin n)) {R : ℝ} (hR : 0 <
       have hmem : ball c (R / 2) ∈ 𝓝 y := by
         rw [hy]; exact ball_mem_nhds c (by linarith)
       filter_upwards [hmem] with z hz
-      exact diskProfile_eq_one hR (mem_ball_iff_norm.1 hz).le
+      exact Analysis.twoCenterProfile_eq_one hR (mem_ball_iff_norm.1 hz).le
     exact contDiffAt_const.congr_of_eventuallyEq hev
   · have hne : y - c ≠ 0 := sub_ne_zero.2 hy
-    exact (diskProfile_contDiff R).contDiffAt.comp y
+    exact (Analysis.twoCenterProfile_contDiff R).contDiffAt.comp y
       ((contDiffAt_norm ℝ hne).comp y (contDiffAt_id.sub contDiffAt_const))
 
 noncomputable def twoBump (c₀ c₁ : EuclideanSpace ℝ (Fin n)) (R : ℝ)
@@ -323,7 +211,7 @@ theorem twoBump_swap (c₀ c₁ : EuclideanSpace ℝ (Fin n)) (R : ℝ) (y : Euc
 
 theorem twoBump_cases {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} (hR : 0 < R)
     (hsep : 3 * R ≤ ‖c₀ - c₁‖) (y : EuclideanSpace ℝ (Fin n)) :
-    (‖y - c₀‖ ≤ 3 / 2 * R ∧ twoBump c₀ c₁ R y = -diskProfile R ‖y - c₀‖) ∨
+    (‖y - c₀‖ ≤ 3 / 2 * R ∧ twoBump c₀ c₁ R y = -DifferentialGeometry.Analysis.twoCenterProfile R ‖y - c₀‖) ∨
       (3 / 2 * R < ‖y - c₀‖ ∧ 0 ≤ twoBump c₀ c₁ R y) := by
   by_cases h : ‖y - c₀‖ ≤ 3 / 2 * R
   · left
@@ -342,18 +230,16 @@ theorem twoBump_cases {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} (hR : 0
 theorem twoBump_le_neg_half_iff {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} (hR : 0 < R)
     (hsep : 3 * R ≤ ‖c₀ - c₁‖) (y : EuclideanSpace ℝ (Fin n)) :
     twoBump c₀ c₁ R y ≤ -1/2 ↔ ‖y - c₀‖ ≤ R := by
-  rcases twoBump_cases hR hsep y with ⟨_, h⟩ | ⟨h, h'⟩
-  · rw [h, ← half_le_diskProfile_iff hR]
-    constructor <;> intro h <;> linarith
-  · constructor
-    · intro h''; linarith
-    · intro h''; linarith
+  simpa only [twoBump, radialBump, DifferentialGeometry.Analysis.twoCenterProfile, DifferentialGeometry.Analysis.twoCenterBump,
+    DifferentialGeometry.Analysis.twoCenterRadial] using
+    DifferentialGeometry.Analysis.twoCenterBump_le_neg_half_iff
+      (E := EuclideanSpace ℝ (Fin n)) (c₀ := c₀) (c₁ := c₁) (R := R) hR hsep y
 
 theorem twoBump_lt_neg_half_iff {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} (hR : 0 < R)
     (hsep : 3 * R ≤ ‖c₀ - c₁‖) (y : EuclideanSpace ℝ (Fin n)) :
     twoBump c₀ c₁ R y < -1/2 ↔ ‖y - c₀‖ < R := by
   rcases twoBump_cases hR hsep y with ⟨_, h⟩ | ⟨h, h'⟩
-  · rw [h, ← half_lt_diskProfile_iff hR]
+  · rw [h, ← Analysis.twoCenterProfile_half_lt_iff hR]
     constructor <;> intro h <;> linarith
   · constructor
     · intro h''; linarith
@@ -363,7 +249,7 @@ theorem twoBump_eq_neg_half_iff {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : �
     (hsep : 3 * R ≤ ‖c₀ - c₁‖) (y : EuclideanSpace ℝ (Fin n)) :
     twoBump c₀ c₁ R y = -1/2 ↔ ‖y - c₀‖ = R := by
   rcases twoBump_cases hR hsep y with ⟨_, h⟩ | ⟨h, h'⟩
-  · rw [h, ← diskProfile_eq_half_iff hR]
+  · rw [h, ← Analysis.twoCenterProfile_eq_half_iff hR]
     constructor <;> intro h <;> linarith
   · constructor
     · intro h''; linarith
@@ -397,42 +283,13 @@ theorem twoBump_eq_zero {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} (hR :
 theorem twoBump_not_hasFDerivAt_zero {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} (hR : 0 < R)
     (hsep : 3 * R ≤ ‖c₀ - c₁‖) {y : EuclideanSpace ℝ (Fin n)} (hy : ‖y - c₀‖ = R) :
     ¬ HasFDerivAt (twoBump c₀ c₁ R) (0 : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) y := by
-  intro hg
-  set u : EuclideanSpace ℝ (Fin n) := R⁻¹ • (y - c₀) with hu_def
-  have hu : ‖u‖ = 1 := by
-    rw [hu_def, norm_smul, norm_inv, Real.norm_eq_abs, abs_of_pos hR, hy, inv_mul_cancel₀ hR.ne']
-  set γ : ℝ → EuclideanSpace ℝ (Fin n) := fun s => c₀ + (R + s) • u with hγ_def
-  have hγ0 : γ 0 = y := by
-    simp only [hγ_def, hu_def, add_zero, smul_smul, mul_inv_cancel₀ hR.ne', one_smul,
-      add_sub_cancel]
-  have hγ : HasDerivAt γ u 0 := by
-    have := (((hasDerivAt_id (0 : ℝ)).const_add R).smul_const u).const_add c₀
-    simpa [hγ_def] using this
-  have hg' : HasFDerivAt (twoBump c₀ c₁ R) (0 : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) (γ 0) :=
-    hγ0.symm ▸ hg
-  have hcomp : HasDerivAt (twoBump c₀ c₁ R ∘ γ) 0 0 := by
-    have := hg'.comp_hasDerivAt 0 hγ
-    simpa using this
-  have hev : (fun s : ℝ => -diskProfile R (R + s)) =ᶠ[𝓝 0] twoBump c₀ c₁ R ∘ γ := by
-    filter_upwards [Ioo_mem_nhds (show -R < (0 : ℝ) by linarith) (show (0 : ℝ) < R / 2 by linarith)]
-      with s hs
-    have hn0 : ‖γ s - c₀‖ = R + s := by
-      simp only [hγ_def, add_sub_cancel_left, norm_smul, hu, mul_one, Real.norm_eq_abs]
-      exact abs_of_pos (by linarith [hs.1])
-    have htri := norm_sub_le_norm_sub_add_norm_sub c₀ (γ s) c₁
-    rw [norm_sub_rev c₀ (γ s), hn0] at htri
-    have h1 : radialBump c₁ R (γ s) = 0 := radialBump_eq_zero hR (by linarith [hs.2])
-    change -diskProfile R (R + s) = twoBump c₀ c₁ R (γ s)
-    rw [twoBump, h1, zero_sub, radialBump, hn0]
-  have hcomp' : HasDerivAt (fun s : ℝ => -diskProfile R (R + s)) 0 0 :=
-    hcomp.congr_of_eventuallyEq hev
-  obtain ⟨d, hd, hDd⟩ := diskProfile_hasDerivAt_neg hR
-  have hDd' : HasDerivAt (diskProfile R) d ((fun s : ℝ => R + s) 0) := by simpa using hDd
-  have hother : HasDerivAt (fun s : ℝ => -diskProfile R (R + s)) (-(d * 1)) 0 := by
-    have := (hDd'.comp 0 ((hasDerivAt_id (0 : ℝ)).const_add R)).neg
-    exact this
-  have := hcomp'.unique hother
-  linarith
+  have hfun : twoBump c₀ c₁ R = DifferentialGeometry.Analysis.twoCenterBump c₀ c₁ R := by
+    funext x
+    simp only [twoBump, radialBump, DifferentialGeometry.Analysis.twoCenterProfile, DifferentialGeometry.Analysis.twoCenterBump,
+      DifferentialGeometry.Analysis.twoCenterRadial]
+  rw [hfun]
+  exact DifferentialGeometry.Analysis.twoCenterBump_not_hasFDerivAt_zero
+    (E := EuclideanSpace ℝ (Fin n)) (c₀ := c₀) (c₁ := c₁) (R := R) hR hsep hy
 
 section NoChartedSpace
 
@@ -442,28 +299,20 @@ noncomputable def chartTwoBump (φ : OpenPartialHomeomorph M (EuclideanSpace ℝ
     (c₀ c₁ : EuclideanSpace ℝ (Fin n)) (R : ℝ) : M → ℝ :=
   φ.source.indicator (twoBump c₀ c₁ R ∘ φ)
 
-theorem chartTwoBump_apply_of_mem {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
-    {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} {x : M} (hx : x ∈ φ.source) :
-    chartTwoBump φ c₀ c₁ R x = twoBump c₀ c₁ R (φ x) :=
-  Set.indicator_of_mem hx _
-
-theorem chartTwoBump_apply_of_notMem {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
-    {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} {x : M} (hx : x ∉ φ.source) :
-    chartTwoBump φ c₀ c₁ R x = 0 :=
-  Set.indicator_of_notMem hx _
-
 theorem chartTwoBump_symm_apply {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
     {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} {y : EuclideanSpace ℝ (Fin n)} (hy : y ∈ φ.target) :
     chartTwoBump φ c₀ c₁ R (φ.symm y) = twoBump c₀ c₁ R y := by
-  rw [chartTwoBump_apply_of_mem (φ.map_target hy), φ.right_inv hy]
+  rw [show chartTwoBump φ c₀ c₁ R (φ.symm y) = twoBump c₀ c₁ R (φ (φ.symm y)) from
+      Set.indicator_of_mem (φ.map_target hy) _, φ.right_inv hy]
 
 theorem chartTwoBump_pred_iff {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
     {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} {P : ℝ → Prop} (hP : ¬ P 0) (x : M) :
     P (chartTwoBump φ c₀ c₁ R x) ↔ x ∈ φ.source ∧ P (twoBump c₀ c₁ R (φ x)) := by
   by_cases hx : x ∈ φ.source
-  · rw [chartTwoBump_apply_of_mem hx]
+  · rw [show chartTwoBump φ c₀ c₁ R x = twoBump c₀ c₁ R (φ x) from
+      Set.indicator_of_mem hx _]
     exact ⟨fun h => ⟨hx, h⟩, fun h => h.2⟩
-  · rw [chartTwoBump_apply_of_notMem hx]
+  · rw [show chartTwoBump φ c₀ c₁ R x = 0 from Set.indicator_of_notMem hx _]
     exact ⟨fun h => absurd h hP, fun h => absurd h.1 hx⟩
 
 theorem chartTwoBump_support_subset {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
@@ -473,13 +322,14 @@ theorem chartTwoBump_support_subset {φ : OpenPartialHomeomorph M (EuclideanSpac
   intro x hx
   rw [Function.mem_support] at hx
   by_cases hxs : x ∈ φ.source
-  · rw [chartTwoBump_apply_of_mem hxs] at hx
+  · rw [show chartTwoBump φ c₀ c₁ R x = twoBump c₀ c₁ R (φ x) from
+      Set.indicator_of_mem hxs _] at hx
     by_contra hK
     apply hx
     apply twoBump_eq_zero hR
     intro hmem
     exact hK ⟨φ x, hmem, φ.left_inv hxs⟩
-  · exact absurd (chartTwoBump_apply_of_notMem hxs) hx
+  · exact absurd (Set.indicator_of_notMem hxs _) hx
 
 end NoChartedSpace
 
@@ -502,7 +352,7 @@ theorem chartTwoBump_contMDiff [T2Space M] [IsManifold (𝓡 n) ∞ M]
   have hxs : x ∈ φ.source := hts hx
   have hev : chartTwoBump φ c₀ c₁ R =ᶠ[𝓝 x] twoBump c₀ c₁ R ∘ φ := by
     filter_upwards [φ.open_source.mem_nhds hxs] with z hz
-    exact chartTwoBump_apply_of_mem hz
+    exact Set.indicator_of_mem hz _
   refine ContMDiffAt.congr_of_eventuallyEq ?_ hev
   exact ((twoBump_contDiff c₀ c₁ hR).contMDiff.contMDiffAt).comp x
     ((contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas hφ)).contMDiffAt
@@ -544,101 +394,12 @@ theorem exists_chartDisks_and_strip [T2Space M] [IsManifold (𝓡 n) ∞ M] [Non
       f ⁻¹' Iio (-1/2) = e₀ '' diskInterior n ∧ f ⁻¹' Ioi (1/2) = e₁ '' diskInterior n ∧
       f ⁻¹' {-1/2} = e₀ '' diskSphere n ∧ f ⁻¹' {1/2} = e₁ '' diskSphere n ∧
       (∀ x, f x = -1/2 ∨ f x = 1/2 → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt (𝓡 n) f x) := by
-  obtain ⟨p⟩ := ‹Nonempty M›
-  set φ := chartAt (EuclideanSpace ℝ (Fin n)) p with hφ_def
-  have hφ : φ ∈ atlas (EuclideanSpace ℝ (Fin n)) M := chart_mem_atlas _ p
-  obtain ⟨ρ, hρ, hball⟩ :=
-    Metric.mem_nhds_iff.1 (φ.open_target.mem_nhds (mem_chart_target (EuclideanSpace ℝ (Fin n)) p))
-  obtain ⟨v, hv⟩ : ∃ v : EuclideanSpace ℝ (Fin n), ‖v‖ = 1 :=
-    ⟨EuclideanSpace.single (⟨0, hn⟩ : Fin n) (1 : ℝ), by simp⟩
-  set R : ℝ := ρ / 8 with hR_def
-  have hR : 0 < R := by positivity
-  set c₀ : EuclideanSpace ℝ (Fin n) := φ p + (4 * R) • v with hc₀_def
-  set c₁ : EuclideanSpace ℝ (Fin n) := φ p - (4 * R) • v with hc₁_def
-  have hsep : ‖c₀ - c₁‖ = 8 * R := by
-    have : c₀ - c₁ = (8 * R) • v := by
-      rw [hc₀_def, hc₁_def]
-      rw [show (8 * R) • v = (4 * R) • v + (4 * R) • v by rw [← add_smul]; ring_nf]
-      abel
-    rw [this, norm_smul, hv, mul_one, Real.norm_eq_abs, abs_of_pos (by positivity)]
-  have hsep' : 3 * R ≤ ‖c₀ - c₁‖ := by rw [hsep]; linarith
-  have hc₀p : ‖c₀ - φ p‖ = 4 * R := by
-    rw [hc₀_def, add_sub_cancel_left, norm_smul, hv, mul_one, Real.norm_eq_abs,
-      abs_of_pos (by positivity)]
-  have hc₁p : ‖c₁ - φ p‖ = 4 * R := by
-    rw [hc₁_def, sub_sub_cancel_left, norm_neg, norm_smul, hv, mul_one, Real.norm_eq_abs,
-      abs_of_pos (by positivity)]
-  have hsub : closedBall c₀ (3 / 2 * R) ∪ closedBall c₁ (3 / 2 * R) ⊆ φ.target := by
-    intro y hy
-    apply hball
-    rw [mem_ball_iff_norm]
-    rcases hy with hy | hy
-    · rw [mem_closedBall_iff_norm] at hy
-      have := norm_sub_le_norm_sub_add_norm_sub y c₀ (φ p)
-      linarith
-    · rw [mem_closedBall_iff_norm] at hy
-      have := norm_sub_le_norm_sub_add_norm_sub y c₁ (φ p)
-      linarith
-  have hsub₀ : closedBall c₀ R ⊆ φ.target :=
-    (closedBall_subset_closedBall (by linarith)).trans (subset_union_left.trans hsub)
-  have hsub₁ : closedBall c₁ R ⊆ φ.target :=
-    (closedBall_subset_closedBall (by linarith)).trans (subset_union_right.trans hsub)
-  set e₀ : Disk n → M := fun x => φ.symm (c₀ + R • (x : EuclideanSpace ℝ (Fin n))) with he₀_def
-  set e₁ : Disk n → M := fun x => φ.symm (c₁ + R • (x : EuclideanSpace ℝ (Fin n))) with he₁_def
-  have he₀ : ∀ x : Disk n, e₀ x = φ.symm (c₀ + R • (x : EuclideanSpace ℝ (Fin n))) := fun _ => rfl
-  have he₁ : ∀ x : Disk n, e₁ x = φ.symm (c₁ + R • (x : EuclideanSpace ℝ (Fin n))) := fun _ => rfl
-  set f := chartTwoBump φ c₀ c₁ R with hf_def
-  have hsmooth : ContMDiff (𝓡 n) 𝓘(ℝ, ℝ) ∞ f := chartTwoBump_contMDiff hφ hR hsub
-  refine ⟨e₀, e₁, f, ⟨φ, c₀, R, hφ, hR, hsub₀, he₀⟩, ⟨φ, c₁, R, hφ, hR, hsub₁, he₁⟩, ?_,
-    hsmooth, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [Set.disjoint_left]
-    intro x hx₀ hx₁
-    rw [mem_range_chartDisk_iff hR hsub₀ he₀] at hx₀
-    rw [mem_range_chartDisk_iff hR hsub₁ he₁] at hx₁
-    have := norm_sub_le_norm_sub_add_norm_sub c₀ (φ x) c₁
-    rw [norm_sub_rev c₀ (φ x), hsep] at this
-    linarith [hx₀.2, hx₁.2]
-  · ext x
-    rw [mem_preimage, mem_Iic, mem_range_chartDisk_iff hR hsub₀ he₀, hf_def,
-      chartTwoBump_pred_iff (P := fun t => t ≤ -1/2) (by norm_num),
-      twoBump_le_neg_half_iff hR hsep']
-  · ext x
-    rw [mem_preimage, mem_Ici, mem_range_chartDisk_iff hR hsub₁ he₁, hf_def,
-      chartTwoBump_pred_iff (P := fun t => 1/2 ≤ t) (by norm_num),
-      half_le_twoBump_iff hR hsep']
-  · ext x
-    rw [mem_preimage, mem_Iio, mem_image_diskInterior_iff hR hsub₀ he₀, hf_def,
-      chartTwoBump_pred_iff (P := fun t => t < -1/2) (by norm_num),
-      twoBump_lt_neg_half_iff hR hsep']
-  · ext x
-    rw [mem_preimage, mem_Ioi, mem_image_diskInterior_iff hR hsub₁ he₁, hf_def,
-      chartTwoBump_pred_iff (P := fun t => 1/2 < t) (by norm_num),
-      half_lt_twoBump_iff hR hsep']
-  · ext x
-    rw [mem_preimage, mem_singleton_iff, mem_image_diskSphere_iff hR hsub₀ he₀, hf_def,
-      chartTwoBump_pred_iff (P := fun t => t = -1/2) (by norm_num),
-      twoBump_eq_neg_half_iff hR hsep']
-  · ext x
-    rw [mem_preimage, mem_singleton_iff, mem_image_diskSphere_iff hR hsub₁ he₁, hf_def,
-      chartTwoBump_pred_iff (P := fun t => t = 1/2) (by norm_num),
-      twoBump_eq_half_iff hR hsep']
-  · intro x hx
-    have hfg : ∀ y ∈ φ.target, f (φ.symm y) = twoBump c₀ c₁ R y := fun y hy =>
-      chartTwoBump_symm_apply hy
-    rcases hx with hx | hx
-    · rw [hf_def, chartTwoBump_pred_iff (P := fun t => t = -1/2) (by norm_num),
-        twoBump_eq_neg_half_iff hR hsep'] at hx
-      exact not_isCriticalPointAt_of_chart hφ hsmooth hfg hx.1
-        (twoBump_not_hasFDerivAt_zero hR hsep' hx.2)
-    · rw [hf_def, chartTwoBump_pred_iff (P := fun t => t = 1/2) (by norm_num),
-        twoBump_eq_half_iff hR hsep'] at hx
-      refine not_isCriticalPointAt_of_chart hφ hsmooth hfg hx.1 ?_
-      intro hg
-      have hg' : HasFDerivAt (twoBump c₁ c₀ R) (0 : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) (φ x) := by
-        have := hg.neg
-        rw [neg_zero] at this
-        refine this.congr_of_eventuallyEq (Filter.Eventually.of_forall fun y => ?_)
-        exact twoBump_swap c₀ c₁ R y
-      exact twoBump_not_hasFDerivAt_zero hR (by rwa [norm_sub_rev]) hx.2 hg'
+  obtain ⟨e₀, e₁, f, he₀, he₁, hdisj, hsmooth, -, -, -, hle, hge, hio, hioi, hneg, hpos,
+    hcrit⟩ :=
+    exists_chartDisks_and_separating_function (M := M) (n := n) hn (U := Set.univ)
+      isOpen_univ Set.univ_nonempty
+  refine ⟨e₀, e₁, f, he₀, he₁, hdisj, hsmooth, hle, hge, hio, hioi, hneg, hpos, ?_⟩
+  intro x hx
+  simpa only [DifferentialGeometry.Topology.Morse.IsCriticalPointAt] using hcrit x hx
 
 end DifferentialGeometry.Topology

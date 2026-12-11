@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.ProductChartEndpoint
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Topology.Embedding.ProductChartTerminalStrip
+
+public section
 
 noncomputable section
 open Set Topology

@@ -1,24 +1,24 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Uniqueness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ConjugatePoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Algebra
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Integrability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.JacobiCrossTerm
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.LocalVelocity
-import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ConjugatePoint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Algebra
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Integrability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.JacobiCrossTerm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Uniqueness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Set
-open scoped Manifold ContDiff Topology
+open _root_.Bundle Filter Set
+open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -29,20 +29,20 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (x : M) (Z : TangentSpace I x) {sigma tau : Real}
-    (htau : (Z, tau) ∈ lExpPosDom S T x)
-    (hlt : sigma < tau) (hconj : IsLConjugate S T x Z sigma) :
+    (htau : (Z, tau) ∈ lExpPosDom S D T x)
+    (hlt : sigma < tau) (hconj : IsLConjugate S D T x Z sigma) :
     ∃ gamma : Real → M, ∃ Y0 Y1 : Real → E,
-      Set.EqOn gamma (lRegularizedCurve S T x Z)
+      Set.EqOn gamma (lRegularizedCurve S D T x Z)
         (Set.Icc 0 (Real.sqrt tau)) ∧
-      IsLRegularizedCurveOn S T gamma
+      IsLRegularizedCurveOn S D T gamma
         (Set.uIcc 0 (Real.sqrt tau)) x Z ∧
       ContMDiff (modelWithCornersSelf Real Real) I.tangent (8 : Nat)
         (fun s : Real ↦
@@ -57,7 +57,7 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
       lRegularizedIndex S T gamma Y0 Y0 0 (Real.sqrt sigma) +
         lRegularizedIndex S T gamma Y1 Y1
           (Real.sqrt sigma) (Real.sqrt tau) < 0 := by
-  let alpha : Real → M := lRegularizedCurve S T x Z
+  let alpha : Real → M := lRegularizedCurve S D T x Z
   let c : Real := Real.sqrt sigma
   let b : Real := Real.sqrt tau
   obtain ⟨hsdom, V, hVne, hJc⟩ :=
@@ -72,16 +72,16 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
     simpa only [b] using Real.sqrt_pos.2 htpos
   have hcb : c < b := by
     simpa only [c, b] using Real.sqrt_lt_sqrt hspos.le hlt
-  have hcdom : c ∈ lRegularizedDomain S T x Z := by
+  have hcdom : c ∈ lRegularizedDomain S D T x Z := by
     simpa only [c] using
       ((mem_lExpPosDom (I := I) S T x Z sigma).1 hsdom).2.2
-  have hbdom : b ∈ lRegularizedDomain S T x Z := by
+  have hbdom : b ∈ lRegularizedDomain S D T x Z := by
     simpa only [b] using
       ((mem_lExpPosDom (I := I) S T x Z tau).1 htau).2.2
   let J : (s : Real) → TangentSpace I (alpha s) :=
-    lRegularizedJacobiField S T x Z V
+    lRegularizedJacobiField S D T x Z V
   let P : TangentSpace I (alpha c) :=
-    covDerivAlong (I := I) (S.base.metric (T - c ^ 2)) alpha J c
+    covDerivAlong (I := I) (S.metric (T - c ^ 2)) alpha J c
   have hPne : P ≠ 0 := by
     simpa only [P, alpha, J] using
       covDerivAlong_lRegularizedJacobiField_ne_zero (I := I) S hS T x Z V hc0 hcdom hVne
@@ -122,16 +122,16 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
     simpa only [gamma, Jg, alpha, J] using hJgSmooth
   have hgammaSmooth : ContMDiff (modelWithCornersSelf Real Real) I ∞ gamma := by
     intro s
-    exact (Bundle.contMDiffAt_totalSpace.mp hJgSmooth'.contMDiffAt).1
+    exact (Bundle.contMDiffAt_totalSpace_iff.mp hJgSmooth'.contMDiffAt).1
   have hgeoRaw := lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS T x Z hb0 hbdom
-  have hgeo : IsLRegularizedCurveOn S T gamma (Set.uIcc (0 : Real) b) x Z := by
+  have hgeo : IsLRegularizedCurveOn S D T gamma (Set.uIcc (0 : Real) b) x Z := by
     have h0Icc : (0 : Real) ∈ Set.Icc (0 : Real) b := ⟨le_rfl, hb0.le⟩
     have h0germ := hgammaGerm 0 h0Icc
     refine ⟨?_, ?_, ?_⟩
     · exact (h0germ.self_of_nhds).trans hgeoRaw.1
-    · have hvel : lVelocity (I := I) gamma 0 =
-          lVelocity (I := I) alpha 0 := by
-        unfold lVelocity
+    · have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma 0 =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0 := by
+        unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
         rw [h0germ.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)]
         rfl
       exact hvel.trans hgeoRaw.2.1
@@ -141,7 +141,7 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
       exact lRegularizedData_congr S T s (hgammaGerm s hsIcc)
         (hgeoRaw.2.2 s hs)
   obtain ⟨W, hWsmooth, hW0, hWb, hWc⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_contMDiff_vectorFieldAlong_zero_endpoints
+    DifferentialGeometry.Geometry.Metric.VectorField.exists_contMDiff_vectorFieldAlong_zero_endpoints
       (I := I) gamma hgammaSmooth 0 c b P
   have hreg0c : ∀ s ∈ Set.uIcc (0 : Real) c,
       T - s ^ 2 ∈ D.regular := by
@@ -210,7 +210,7 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
     intro s hs
     have hsIcc : s ∈ Set.Icc (0 : Real) c := by
       simpa only [Set.uIcc_of_le hc0.le] using hs
-    have hsdom : s ∈ lRegularizedDomain S T x Z :=
+    have hsdom : s ∈ lRegularizedDomain S D T x Z :=
       lRegularizedDomain_segment S T x Z hcdom hsIcc.1 hsIcc.2
     filter_upwards [(lRegularizedDomain_isOpen S T x Z).mem_nhds hsdom] with r hr
     let z : E := Z
@@ -224,7 +224,7 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
     exact hcurve.mdifferentiableAt (by simp)
   have hA : ∀ s ∈ Set.uIcc (0 : Real) c, DifferentiableAt Real
       (chartRepAt (I := I) alpha
-        (fun r ↦ lVelocity (I := I) alpha r) s) s := by
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s := by
     intro s hs
     have hs' : s ∈ Set.Icc (0 : Real) c := by
       simpa only [Set.uIcc_of_le hc0.le] using hs
@@ -248,11 +248,11 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
     have hs' : s ∈ Set.Icc (0 : Real) c := by
       simpa only [Set.uIcc_of_le hc0.le] using hs
     have hrep :=
-      DifferentialGeometry.Geometry.Riemannian.chartRep_congr_curve
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRep_congr_curve
         (I := I) W W (hgammaGerm s (hprefixIcc hs')).symm
           (Eventually.of_forall fun _ ↦ rfl)
     exact hrep.differentiableAt_iff.mpr
-      (chartRep_diff (I := I) gamma W hWsmooth s)
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRep_diff (I := I) gamma W hWsmooth s)
   have hYY : lRegularizedIndex S T alpha J J 0 c = 0 := by
     have hgreen := lRegularizedIndex_eq_half_boundary_of_isLRegularizedJacobi (I := I) S hS T alpha J J 0 c
       hreg0c hAlphaMdiff hA hJacobian hJdiff hJJInt
@@ -300,10 +300,10 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
       exact Eventually.of_forall fun _ ↦ rfl
   have hJgdiff : ∀ s ∈ Set.uIcc (0 : Real) c,
       DifferentiableAt Real (chartRepAt (I := I) gamma Jg s) s :=
-    fun s _ ↦ chartRep_diff (I := I) gamma Jg hJgSmooth' s
+    fun s _ ↦ DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRep_diff (I := I) gamma Jg hJgSmooth' s
   have hWgdiff : ∀ s ∈ Set.uIcc (0 : Real) c,
       DifferentiableAt Real (chartRepAt (I := I) gamma W s) s :=
-    fun s _ ↦ chartRep_diff (I := I) gamma W hWsmooth s
+    fun s _ ↦ DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRep_diff (I := I) gamma W hWsmooth s
   obtain ⟨k, hk⟩ := exists_lRegularizedIndex_split_lt_zero_of_cross_pos
     (I := I) S T gamma Jg W 0 c b
     hJgdiff hWgdiff hJJgInt hJWgInt hWW0c hWWcb
@@ -345,4 +345,4 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_isLConjugate
     rw [hJgEc, zero_add]
   · with_unfolding_all exact hk
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

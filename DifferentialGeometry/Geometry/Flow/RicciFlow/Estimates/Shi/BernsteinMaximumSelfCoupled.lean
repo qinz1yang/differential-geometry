@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceCutoff
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceCutoff
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.SelfCoupled
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -8,11 +13,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
-open scoped Manifold ContDiff Topology Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -23,10 +28,8 @@ variable [IsManifold I ∞ M]
 
 variable [IsManifold I 1 M]
 
-
-
 structure ShiSelfCoupledCutoff
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T A B Dcoef : Real) (Theta : Real → M → Real) where
   chi : M → Real
   support : Set M
@@ -42,10 +45,10 @@ structure ShiSelfCoupledCutoff
           (fun _ y => chi y) t x)
 
 def ShiInitialDistanceCutoff.toSelfCoupledCutoff
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T r₁ r₂ A B Dcoef : Real} {p : M} {Theta : Real → M → Real}
     (cut : ShiInitialDistanceCutoff (I := I) S T p r₁ r₂ A B Dcoef Theta) :
-    ShiSelfCoupledCutoff (I := I) (flowG (I := I) S) T A B Dcoef Theta where
+    ShiSelfCoupledCutoff (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T A B Dcoef Theta where
   chi := cut.chi
   support := cut.support
   chi_continuous := cut.chi_continuous
@@ -55,7 +58,7 @@ def ShiInitialDistanceCutoff.toSelfCoupledCutoff
   lower_support := cut.lower_support
 
 def _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffLowerSupportAt.toSelfCoupled
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T eps : Real} {χ : Real → M → Real} {t : Real} {x : M}
     (h : ParabolicCutoffLowerSupportAt (I := I) G T eps χ t x) :
     ShiSelfCoupledLowerSupportAt (I := I) G T eps (fun _ _ => eps) χ t x where
@@ -69,17 +72,27 @@ def _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffLowerSupportAt
   parabolic_le := h.parabolic_le
 
 def bernsteinSelfCoupledBound (c C A B Dcoef kappa T : Real) : Real :=
-  polynomialAbsorptionBound (T * Dcoef * kappa) (T * (B + 2 * A)) c C
-
-theorem one_le_bernsteinSelfCoupledBound (c C A B Dcoef kappa T : Real) :
-    1 ≤ bernsteinSelfCoupledBound c C A B Dcoef kappa T :=
-  one_le_polynomialAbsorptionBound _ _ _ _
+  Analysis.polynomialAbsorptionBound (T * Dcoef * kappa) (T * (B + 2 * A)) c C
 
 variable [I.Boundaryless]
 variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 
+private def ShiSelfCoupledLowerSupportAt.toParabolicSelfCoupled
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    {T A : Real} {Λ χ : Real → M → Real} {t : Real} {x : M}
+    (h : ShiSelfCoupledLowerSupportAt (I := I) G T A Λ χ t x) :
+    ParabolicSelfCoupledLowerSupportAt (I := I) G T A Λ χ t x where
+  phi := h.phi
+  eq_at := h.eq_at
+  lower_nhds := h.lower_nhds
+  time_diff := h.time_diff
+  space_diff_nhds := h.space_diff_nhds
+  grad_diff := h.grad_diff
+  grad_sq_le := h.grad_sq_le
+  parabolic_le := h.parabolic_le
+
 theorem bernstein_quadratic_le_at_max_of_selfCoupled_lowerSupport
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T A c C t₀ : Real} {Λ χ F : Real → M → Real} {x₀ : M}
     (low : ShiSelfCoupledLowerSupportAt (I := I) G T A Λ χ t₀ x₀)
     (ht₀ : t₀ ∈ Set.Icc 0 T) (ht₀pos : 0 < t₀) (hC : 0 ≤ C)
@@ -98,185 +111,13 @@ theorem bernstein_quadratic_le_at_max_of_selfCoupled_lowerSupport
     c * (χ t₀ x₀ * F t₀ x₀) ^ 2 ≤
       C + t₀ * (χ t₀ x₀ * F t₀ x₀) * Λ t₀ x₀ +
         2 * A * t₀ * (χ t₀ x₀ * F t₀ x₀) := by
-  have hPhi_max : ∀ᶠ q in 𝓝[spacetimeSlab (M := M) T] (t₀, x₀),
-      low.phi q.1 q.2 * F q.1 q.2 ≤ low.phi t₀ x₀ * F t₀ x₀ := by
-    filter_upwards [low.lower_nhds, self_mem_nhdsWithin] with q hq hqslab
-    have h1 : low.phi q.1 q.2 * F q.1 q.2 ≤ χ q.1 q.2 * F q.1 q.2 :=
-      mul_le_mul_of_nonneg_right hq.2 (hF_nonneg q.1 hqslab.1 q.2)
-    have h2 := hmax q hqslab
-    rw [low.eq_at]
-    linarith
-  have htend_time : Filter.Tendsto (fun s : Real => (s, x₀))
-      (𝓝[Set.Icc 0 T] t₀) (𝓝[spacetimeSlab (M := M) T] (t₀, x₀)) := by
-    rw [tendsto_nhdsWithin_iff]
-    constructor
-    · have hcontmap : Continuous (fun s : Real => (s, x₀)) :=
-        continuous_id.prodMk continuous_const
-      exact (hcontmap.tendsto t₀).mono_left nhdsWithin_le_nhds
-    · filter_upwards [self_mem_nhdsWithin] with s hs
-      exact ⟨hs, Set.mem_univ x₀⟩
-  have htend_space : Filter.Tendsto (fun y : M => (t₀, y))
-      (𝓝 x₀) (𝓝[spacetimeSlab (M := M) T] (t₀, x₀)) := by
-    rw [tendsto_nhdsWithin_iff]
-    refine ⟨(continuous_const.prodMk continuous_id).tendsto x₀, ?_⟩
-    exact Filter.Eventually.of_forall fun y => ⟨ht₀, Set.mem_univ y⟩
-  have htime_max : IsLocalMaxOn (fun s : Real => low.phi s x₀ * F s x₀)
-      (Set.Icc 0 T) t₀ := htend_time.eventually hPhi_max
-  have hspace_max : IsLocalMax (fun y : M => low.phi t₀ y * F t₀ y) x₀ :=
-    htend_space.eventually hPhi_max
-  have hphi_sp : ∀ᶠ y in 𝓝 x₀,
-      MDifferentiableAt I 𝓘(Real, Real) (low.phi t₀) y := low.space_diff_nhds
-  have hprod_sp : ∀ᶠ y in 𝓝 x₀, MDifferentiableAt I 𝓘(Real, Real)
-      (fun z : M => low.phi t₀ z * F t₀ z) y := by
-    filter_upwards [hphi_sp, hF_space] with y hy hFy
-    exact hy.mul hFy
-  have hprod_grad : MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M =>
-      gradientFun (I := I) (G.metric t₀)
-        (fun y : M => low.phi t₀ y * F t₀ y) z) x₀ := by
-    have heq : (fun z : M => gradientFun (I := I) (G.metric t₀)
-          (fun y : M => low.phi t₀ y * F t₀ y) z) =ᶠ[𝓝 x₀]
-        (fun z : M => low.phi t₀ z •
-            gradientFun (I := I) (G.metric t₀) (F t₀) z +
-          F t₀ z • gradientFun (I := I) (G.metric t₀) (low.phi t₀) z) := by
-      filter_upwards [hphi_sp, hF_space] with z hz hFz
-      exact gradientFun_mul (I := I) (G.metric t₀) hz hFz
-    have hsum : MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M =>
-        low.phi t₀ z • gradientFun (I := I) (G.metric t₀) (F t₀) z +
-          F t₀ z • gradientFun (I := I) (G.metric t₀) (low.phi t₀) z) x₀ :=
-      mdifferentiableAt_add_section
-        (hphi_sp.self_of_nhds.smul_section hF_grad)
-        (hF_space.self_of_nhds.smul_section low.grad_diff)
-    refine hsum.congr_of_eventuallyEq ?_
-    filter_upwards [heq] with z hz
-    exact congrArg (fun q =>
-      (⟨z, q⟩ : TotalSpace E (TangentSpace I : M → Type _))) hz
-  have hlap_nonpos : laplacianAt (I := I) G t₀
-      (fun y : M => low.phi t₀ y * F t₀ y) x₀ ≤ 0 :=
-    laplacianAt_nonpos_at_spatial_max_of_isInteriorPoint (I := I) G t₀
-      hspace_max BoundarylessManifold.isInteriorPoint
-      hprod_sp.self_of_nhds hprod_sp hprod_grad
-  have hgrad_zero : gradientFun (I := I) (G.metric t₀)
-      (fun y : M => low.phi t₀ y * F t₀ y) x₀ = 0 := by
-    have hneg : gradientFun (I := I) (G.metric t₀)
-        (fun y : M => -(low.phi t₀ y * F t₀ y)) x₀ = 0 :=
-      gradientFun_eq_zero_at_spatial_min (I := I) (G.metric t₀)
-        hspace_max.neg hprod_sp.self_of_nhds.neg
-    have hrw : gradientFun (I := I) (G.metric t₀)
-        (fun y : M => -(low.phi t₀ y * F t₀ y)) x₀ =
-        -gradientFun (I := I) (G.metric t₀)
-          (fun y : M => low.phi t₀ y * F t₀ y) x₀ :=
-      gradientFun_neg (I := I) (G.metric t₀) hprod_sp.self_of_nhds
-    rw [hrw] at hneg
-    exact neg_eq_zero.mp hneg
-  have htime_diff : DifferentiableWithinAt Real
-      (fun s : Real => low.phi s x₀ * F s x₀) (Set.Icc 0 T) t₀ :=
-    low.time_diff.mul hF_time
-  have hderiv_nonneg : 0 ≤ derivWithin
-      (fun s : Real => low.phi s x₀ * F s x₀) (Set.Icc 0 T) t₀ :=
-    derivWithin_nonneg_at_Icc_max_of_pos htime_max ht₀ ht₀pos
-  have hpara_nonneg : 0 ≤ parabolicOperatorWithDrift (I := I) G T
-      (fun _ y => (0 : TangentSpace I y))
-      (fun s y => low.phi s y * F s y) t₀ x₀ := by
-    have hheat : heatOperatorWithDrift (I := I) G t₀
-        (fun y : M => (0 : TangentSpace I y))
-        (fun y : M => low.phi t₀ y * F t₀ y) x₀ =
-          laplacianAt (I := I) G t₀
-            (fun y : M => low.phi t₀ y * F t₀ y) x₀ := by
-      unfold heatOperatorWithDrift
-      rw [driftTerm_zero_drift]
-      ring
-    rw [parabolicOperatorWithDrift_eq, hheat]
-    linarith
-  have hprod_rule := parabolic_mul_nhds (I := I) (G := G) T
-    (fun _ y => (0 : TangentSpace I y)) low.phi F t₀ x₀
-    low.time_diff hF_time hphi_sp hF_space low.grad_diff hF_grad
-  rw [hprod_rule] at hpara_nonneg
-  simp only [gradientAt_eq] at hpara_nonneg
-  have hpF : low.phi t₀ x₀ • gradientFun (I := I) (G.metric t₀) (F t₀) x₀ =
-      -(F t₀ x₀ • gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀) := by
-    rw [eq_neg_iff_add_eq_zero, ← gradientFun_mul (I := I) (G.metric t₀)
-      hphi_sp.self_of_nhds hF_space.self_of_nhds]
-    exact hgrad_zero
-  have hinner_eq : low.phi t₀ x₀ * (G.metric t₀).inner x₀
-        (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)
-        (gradientFun (I := I) (G.metric t₀) (F t₀) x₀) =
-      -(F t₀ x₀ * (G.metric t₀).inner x₀
-        (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)
-        (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)) := by
-    calc low.phi t₀ x₀ * (G.metric t₀).inner x₀
-            (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)
-            (gradientFun (I := I) (G.metric t₀) (F t₀) x₀)
-        = ((G.metric t₀).inner x₀
-            (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀))
-            (low.phi t₀ x₀ •
-              gradientFun (I := I) (G.metric t₀) (F t₀) x₀) := by
-          rw [map_smul]
-          simp
-      _ = ((G.metric t₀).inner x₀
-            (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀))
-            (-(F t₀ x₀ •
-              gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)) := by
-          rw [hpF]
-      _ = -(F t₀ x₀ * (G.metric t₀).inner x₀
-            (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)
-            (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)) := by
-          rw [map_neg, map_smul]
-          simp
-  have hFnn : 0 ≤ F t₀ x₀ := hF_nonneg t₀ ht₀ x₀
-  have hz0 : 0 ≤ χ t₀ x₀ * F t₀ x₀ := mul_nonneg hchi0 hFnn
-  have hp2 : χ t₀ x₀ ^ 2 ≤ 1 := by nlinarith
-  have hphi_eq : low.phi t₀ x₀ = χ t₀ x₀ := low.eq_at
-  rw [hphi_eq] at hpara_nonneg hinner_eq
-  have hPF' : t₀ * parabolicOperatorWithDrift (I := I) G T
-      (fun _ y => (0 : TangentSpace I y)) F t₀ x₀ ≤
-        -(c * F t₀ x₀ ^ 2) + C := by
-    have h := mul_le_mul_of_nonneg_left hF_evol ht₀pos.le
-    have e1 : t₀ * (-(c / t₀) * F t₀ x₀ ^ 2 + C / t₀) =
-        -(c * F t₀ x₀ ^ 2) + C := by
-      field_simp
-    rw [e1] at h
-    exact h
-  have hmul : 0 ≤ χ t₀ x₀ ^ 2 * parabolicOperatorWithDrift (I := I) G T
-        (fun _ y => (0 : TangentSpace I y)) F t₀ x₀ +
-      χ t₀ x₀ * F t₀ x₀ * parabolicOperatorWithDrift (I := I) G T
-        (fun _ y => (0 : TangentSpace I y)) low.phi t₀ x₀ +
-      2 * (F t₀ x₀ * (G.metric t₀).inner x₀
-        (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)
-        (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)) := by
-    nlinarith [mul_nonneg hchi0 hpara_nonneg, hinner_eq]
-  have hgradsq : (G.metric t₀).inner x₀
-      (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)
-      (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀) ≤
-        A * χ t₀ x₀ := by
-    have h := low.grad_sq_le
-    rw [hphi_eq] at h
-    exact h
-  have t1 : χ t₀ x₀ ^ 2 * (t₀ * parabolicOperatorWithDrift (I := I) G T
-        (fun _ y => (0 : TangentSpace I y)) F t₀ x₀) ≤
-      χ t₀ x₀ ^ 2 * (-(c * F t₀ x₀ ^ 2) + C) :=
-    mul_le_mul_of_nonneg_left hPF' (sq_nonneg _)
-  have t2 : (t₀ * (χ t₀ x₀ * F t₀ x₀)) *
-        parabolicOperatorWithDrift (I := I) G T
-          (fun _ y => (0 : TangentSpace I y)) low.phi t₀ x₀ ≤
-      (t₀ * (χ t₀ x₀ * F t₀ x₀)) * Λ t₀ x₀ :=
-    mul_le_mul_of_nonneg_left low.parabolic_le (mul_nonneg ht₀pos.le hz0)
-  have t3 : (2 * (t₀ * F t₀ x₀)) * (G.metric t₀).inner x₀
-        (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)
-        (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀) ≤
-      (2 * (t₀ * F t₀ x₀)) * (A * χ t₀ x₀) :=
-    mul_le_mul_of_nonneg_left hgradsq (by positivity)
-  have t4 : 0 ≤ t₀ * (χ t₀ x₀ ^ 2 * parabolicOperatorWithDrift (I := I) G T
-        (fun _ y => (0 : TangentSpace I y)) F t₀ x₀ +
-      χ t₀ x₀ * F t₀ x₀ * parabolicOperatorWithDrift (I := I) G T
-        (fun _ y => (0 : TangentSpace I y)) low.phi t₀ x₀ +
-      2 * (F t₀ x₀ * (G.metric t₀).inner x₀
-        (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀)
-        (gradientFun (I := I) (G.metric t₀) (low.phi t₀) x₀))) :=
-    mul_nonneg ht₀pos.le hmul
-  nlinarith [t1, t2, t3, t4, mul_nonneg hC (sub_nonneg.mpr hp2)]
+  simpa only [ShiSelfCoupledLowerSupportAt.toParabolicSelfCoupled] using
+    DifferentialGeometry.Analysis.Parabolic.quadratic_le_at_spacetime_max_of_selfCoupled_cutoff
+      (low := low.toParabolicSelfCoupled) ht₀ ht₀pos hC hchi0 hchi1 hF_nonneg hF_time
+      hF_space hF_grad hmax hF_evol
 
 theorem bernstein_maximum_of_selfCoupled_cutoff
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T A B Dcoef kappa c C : Real} {Theta : Real → M → Real}
     (cut : ShiSelfCoupledCutoff (I := I) G T A B Dcoef Theta)
     (F : Real → M → Real)
@@ -303,7 +144,7 @@ theorem bernstein_maximum_of_selfCoupled_cutoff
       cut.chi x * F t x ≤ bernsteinSelfCoupledBound c C A B Dcoef kappa T := by
   classical
   have hZ1 : (1 : Real) ≤ bernsteinSelfCoupledBound c C A B Dcoef kappa T :=
-    one_le_bernsteinSelfCoupledBound c C A B Dcoef kappa T
+    Analysis.one_le_polynomialAbsorptionBound _ _ _ _
   have hZ0 : (0 : Real) ≤ bernsteinSelfCoupledBound c C A B Dcoef kappa T :=
     le_trans zero_le_one hZ1
   by_cases hsupp : (cut.support).Nonempty
@@ -408,7 +249,7 @@ theorem bernstein_maximum_of_selfCoupled_cutoff
             (T * (B + 2 * A)) * (cut.chi x0 * F t0 x0) + C := by
         rw [hpow]
         nlinarith [hcore, hA1, hA2, hA3, hB1]
-      have habsorb := polynomial_absorption (a := T * Dcoef * kappa)
+      have habsorb := Analysis.le_polynomialAbsorptionBound_of_quadratic_le (a := T * Dcoef * kappa)
         (b := T * (B + 2 * A)) (c := c) (d := C)
         (z := cut.chi x0 * F t0 x0) hz0 hc hquad
       rw [bernsteinSelfCoupledBound] at hbad
@@ -425,9 +266,8 @@ theorem bernstein_maximum_of_selfCoupled_cutoff
     rw [cut.support_zero x hx, zero_mul]
     exact hZ0
 
-
 theorem bernstein_maximum_sq_of_selfCoupled_cutoff
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T A B Dcoef kappa c C : Real} {Theta : Real → M → Real}
     (cut : ShiSelfCoupledCutoff (I := I) G T A B Dcoef Theta)
     (F : Real → M → Real)
@@ -463,6 +303,6 @@ theorem bernstein_maximum_sq_of_selfCoupled_cutoff
     nlinarith [mul_nonneg (sub_nonneg.mpr hrange.2) (mul_nonneg hrange.1 hFnn)]
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

@@ -1,29 +1,12 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
 
-/-!
-# CFS17 / CFS20 for an adjustment, pointwise along a tangent vector (GAF02's stage step)
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
+public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
+public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
 
-Blueprint `master207B.tex`, CFS17 / CFS20 (the cumulative value and derivative bounds of one
-adjustment stage) in the form GAF02 (B:5797) needs on a manifold: the derivative of the previous
-map is a continuous linear map `Df : T →L H` on a tangent space `T` whose norm is NOT the metric
-norm, so every derivative bound is stated pointwise, `‖(·) w‖ ≤ (…) · N` with `N = √g(w, w)`.
-
-For the adjustment `Ψ y = y + ψ(y)(P(π_Q y) − π_Q y)` (`adjustmentMap`):
-* `hasFDerivAt_adjustmentMap_GAF3`: its derivative
-  `DΨ(y) = id + ψ(y)(DP(π_Q y)π_Q − π_Q) + Dψ(y) ⊗ (P(π_Q y) − π_Q y)`.
-* `adjustmentMap_step_value_GAF3`: `‖Ψ(y) − z₀‖ ≤ (E₀ + a)ρ` from `‖y − z₀‖ ≤ E₀ρ` and
-  `‖P(π_Q y) − π_Q y‖ ≤ aρ`, `ψ(y) ∈ [0, 1]`.
-* `adjustmentMap_step_deriv_GAF3`: with a comparison operator `A` (`‖id − A‖ ≤ 1`,
-  `‖DP(π_Q y) − A‖ ≤ d`), the cutoff bound `‖Dψ(y)‖ ≤ b/ρ`, the original derivative
-  `‖DF₀ w‖ ≤ LN`, the normal error `‖(id − A)π_Q DF₀ w‖ ≤ νN` and the prior error
-  `‖Df w − DF₀ w‖ ≤ H₀N`:
-  `‖DΨ(y)(Df w) − DF₀ w‖ ≤ (ab(L + H₀) + d(L + H₀) + ν + 2H₀)N` — exactly CFS20's derivative budget
-  (`projected_cutoff_adjustment_cumulative_le`, pointwise).
-* `mvfderiv_comp_apply_of_differentiableAt_GAF3`: for `f : M → H` and `Ψ : H → H'` differentiable at
-  `f q`, `d(Ψ ∘ f)_q w = DΨ(f q)(df_q w)`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -34,8 +17,7 @@ namespace DifferentialGeometry.Analysis
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- The derivative of an adjustment map. -/
-theorem hasFDerivAt_adjustmentMap_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+theorem hasFDerivAt_adjustmentMap (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     {P : H → H} {ψ : H → ℝ} {y : H} (hP : DifferentiableAt ℝ P (Q.starProjection y))
     (hψ : DifferentiableAt ℝ ψ y) :
     HasFDerivAt (adjustmentMap Q P ψ)
@@ -47,8 +29,7 @@ theorem hasFDerivAt_adjustmentMap_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalPro
     (hP.hasFDerivAt.comp y Q.starProjection.hasFDerivAt).sub Q.starProjection.hasFDerivAt
   exact (hasFDerivAt_id y).add (hψ.hasFDerivAt.smul hv)
 
-/-- CFS20's value step for one adjustment. -/
-theorem adjustmentMap_step_value_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+theorem adjustmentMap_step_value (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     {P : H → H} {ψ : H → ℝ} {y z₀ : H} {a E₀ ρ : ℝ}
     (hψI : ψ y ∈ Icc (0 : ℝ) 1)
     (hvalue : ‖P (Q.starProjection y) - Q.starProjection y‖ ≤ a * ρ)
@@ -67,8 +48,7 @@ theorem adjustmentMap_step_value_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalProj
     _ ≤ E₀ * ρ + a * ρ := add_le_add hprior h1
     _ = (E₀ + a) * ρ := by ring
 
-/-- **CFS20's derivative step for one adjustment, pointwise along a tangent vector.** -/
-theorem adjustmentMap_step_deriv_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+theorem adjustmentMap_step_deriv (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
     {P : H → H} {ψ : H → ℝ} {y : H} (hP : DifferentiableAt ℝ P (Q.starProjection y))
     (hψ : DifferentiableAt ℝ ψ y) (A : H →L[ℝ] H) (Df DF₀ : T →L[ℝ] H) (w : T)
@@ -83,7 +63,7 @@ theorem adjustmentMap_step_deriv_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalProj
     (hprior : ‖Df w - DF₀ w‖ ≤ H₀ * N) :
     ‖fderiv ℝ (adjustmentMap Q P ψ) y (Df w) - DF₀ w‖ ≤
       (a * b * (L + H₀) + d * (L + H₀) + ν + 2 * H₀) * N := by
-  rw [(hasFDerivAt_adjustmentMap_GAF3 Q hP hψ).fderiv]
+  rw [(hasFDerivAt_adjustmentMap Q hP hψ).fderiv]
   set u := Df w with hu
   set D := fderiv ℝ P (Q.starProjection y) with hD
   set v := P (Q.starProjection y) - Q.starProjection y with hv
@@ -93,7 +73,6 @@ theorem adjustmentMap_step_deriv_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalProj
       have := norm_add_le (DF₀ w) (u - DF₀ w)
       rwa [add_sub_cancel] at this
     linarith
-  -- the three pieces of `DΨ(y) u − DF₀ w`
   have hsplit : (ContinuousLinearMap.id ℝ H +
         (ψ y • (D.comp Q.starProjection - Q.starProjection) +
           (fderiv ℝ ψ y).smulRight v)) u - DF₀ w =
@@ -103,7 +82,6 @@ theorem adjustmentMap_step_deriv_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalProj
       ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply, smul_sub]
     abel
   rw [hsplit]
-  -- the normal piece
   have hnorm_u : ‖(ContinuousLinearMap.id ℝ H - A) (Q.starProjection u)‖ ≤ ν * N + H₀ * N := by
     have heq : (ContinuousLinearMap.id ℝ H - A) (Q.starProjection u) =
         (ContinuousLinearMap.id ℝ H - A) (Q.starProjection (DF₀ w)) +
@@ -149,16 +127,88 @@ theorem adjustmentMap_step_deriv_GAF3 (Q : Submodule ℝ H) [Q.HasOrthogonalProj
         add_le_add (add_le_add hprior hmid) hcutu
     _ = (a * b * (L + H₀) + d * (L + H₀) + ν + 2 * H₀) * N := by ring
 
+open Metric
+
+theorem starProjection_comp_and_adjustmentMap_bounds [FiniteDimensional ℝ H] (Q : Submodule ℝ H) (S : Set H) (r : H → ℝ)
+    (plane : H → Submodule ℝ H) (a : H → H) {Ξ : ℝ} (hSQ : ∀ x ∈ S, x ∈ Q)
+    (hplane : ∀ x ∈ S, plane x ≤ Q) (hsm : ContDiffOn ℝ ∞ a (⋃ x ∈ S, ball x (r x)))
+    (hpt : ∀ x ∈ S, ∀ z ∈ ball x (r x),
+      ‖a z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * r x ∧ DifferentiableAt ℝ a z ∧
+        ‖fderiv ℝ a z - (plane x).starProjection‖ ≤ Ξ) :
+    (∀ z, Q.starProjection (a z) ∈ Q) ∧
+      ContDiffOn ℝ ∞ (fun z => Q.starProjection (a z)) (⋃ x ∈ S, ball x (r x)) ∧
+      ∀ x ∈ S, ∀ z ∈ ball x (r x),
+        ‖Q.starProjection (a z) - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * r x ∧
+        DifferentiableAt ℝ (fun z => Q.starProjection (a z)) z ∧
+        ‖fderiv ℝ (fun z => Q.starProjection (a z)) z - (plane x).starProjection‖ ≤ Ξ ∧
+        ∀ (ψ : H → ℝ) (y : H), ψ y ∈ Icc (0 : ℝ) 1 → Q.starProjection y = z →
+          ‖adjustmentMap Q (fun z => Q.starProjection (a z)) ψ y - y‖ ≤ Ξ * r x + ‖z - x‖ := by
+  refine ⟨fun z => Q.starProjection_apply_mem (a z),
+    Q.starProjection.contDiff.comp_contDiffOn hsm, fun x hx z hz => ?_⟩
+  obtain ⟨hv, hd, hD⟩ := hpt x hx z hz
+  have hval :=
+    Submodule.norm_starProjection_comp_sub_le Q (plane x) a (hSQ x hx) (hplane x hx) hv
+  obtain ⟨hdiff, hder⟩ :=
+    Submodule.norm_fderiv_starProjection_comp_sub_le Q (plane x) hd (hplane x hx) hD
+  refine ⟨hval, hdiff, hder, fun ψ y hψ hy => ?_⟩
+  have h1 := Submodule.norm_sub_self_le_of_affine (plane x) hval
+  have h1' : ‖Q.starProjection (a (Q.starProjection y)) - Q.starProjection y‖ ≤
+      (Ξ * r x + ‖z - x‖) * 1 := by
+    rw [hy, mul_one]
+    exact h1
+  have h0 : ‖y - y‖ ≤ 0 * 1 := by simp
+  have h2 := adjustmentMap_step_value Q (P := fun z => Q.starProjection (a z)) hψ h1' h0
+  rw [zero_add, mul_one] at h2
+  exact h2
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {G : Type*} [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
   {H' : Type*} [NormedAddCommGroup H'] [NormedSpace ℝ H']
 
-/-- The chain rule for a vector-valued map on a manifold followed by a map of normed spaces. -/
-theorem mvfderiv_comp_apply_of_differentiableAt_GAF3 {f : M → H} {Ψ : H → H'} {q : M}
+theorem mvfderiv_comp_apply_of_differentiableAt {f : M → H} {Ψ : H → H'} {q : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, H) f q) (hΨ : DifferentiableAt ℝ Ψ (f q))
     (w : TangentSpace I q) :
     mvfderiv I (Ψ ∘ f) q w = fderiv ℝ Ψ (f q) (mvfderiv I f q w) := by
   rw [mvfderiv_comp_apply q hΨ.mdifferentiableAt hf w, mvfderiv_eq_fderiv]
   rfl
+
+theorem starProjection_comp_c1_bounds (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
+    (r : H → ℝ) (plane : H → Submodule ℝ H) [∀ x, (plane x).HasOrthogonalProjection]
+    (hplane : ∀ x ∈ S, plane x ≤ Q) (hSQ : S ⊆ Q) (a : H → H) {Ξ : ℝ}
+    (ha : ∀ x ∈ S, ∀ z ∈ ball x (r x),
+      ‖a z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * r x ∧ DifferentiableAt ℝ a z ∧
+        ‖fderiv ℝ a z - (plane x).starProjection‖ ≤ Ξ) :
+    (∀ z, Q.starProjection (a z) ∈ Q) ∧
+      (∀ z, ContDiffAt ℝ ∞ a z → ContDiffAt ℝ ∞ (fun y => Q.starProjection (a y)) z) ∧
+      ∀ x ∈ S, ∀ z ∈ ball x (r x),
+        ‖Q.starProjection (a z) - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * r x ∧
+        DifferentiableAt ℝ (fun y => Q.starProjection (a y)) z ∧
+        ‖fderiv ℝ (fun y => Q.starProjection (a y)) z - (plane x).starProjection‖ ≤ Ξ := by
+  refine ⟨fun z => Q.starProjection_apply_mem _, fun z hz =>
+    Q.starProjection.contDiff.contDiffAt.comp z hz, fun x hx z hz => ?_⟩
+  obtain ⟨hv, hd, hD⟩ := ha x hx z hz
+  have hfix : ∀ w ∈ Q, Q.starProjection w = w := fun w hw =>
+    Q.starProjection_eq_self_iff.mpr hw
+  have hmem : x + (plane x).starProjection (z - x) ∈ Q :=
+    Q.add_mem (hSQ hx) (hplane x hx ((plane x).starProjection_apply_mem _))
+  have hDcomp : fderiv ℝ (fun y => Q.starProjection (a y)) z =
+      Q.starProjection.comp (fderiv ℝ a z) :=
+    (Q.starProjection.hasFDerivAt.comp z hd.hasFDerivAt).fderiv
+  refine ⟨?_, (Q.starProjection.differentiableAt).comp z hd, ?_⟩
+  · rw [← hfix _ hmem, ← map_sub]
+    exact (Q.norm_starProjection_apply_le _).trans hv
+  · rw [hDcomp]
+    refine ContinuousLinearMap.opNorm_le_bound _ ((norm_nonneg _).trans hD) fun v => ?_
+    have hPi : Q.starProjection ((plane x).starProjection v) = (plane x).starProjection v :=
+      hfix _ (hplane x hx ((plane x).starProjection_apply_mem _))
+    have heq : (Q.starProjection.comp (fderiv ℝ a z) - (plane x).starProjection) v =
+        Q.starProjection ((fderiv ℝ a z - (plane x).starProjection) v) := by
+      simp only [sub_apply, ContinuousLinearMap.comp_apply, map_sub, hPi]
+    rw [heq]
+    calc ‖Q.starProjection ((fderiv ℝ a z - (plane x).starProjection) v)‖ ≤
+        ‖(fderiv ℝ a z - (plane x).starProjection) v‖ := Q.norm_starProjection_apply_le _
+      _ ≤ ‖fderiv ℝ a z - (plane x).starProjection‖ * ‖v‖ :=
+        ContinuousLinearMap.le_opNorm _ _
+      _ ≤ Ξ * ‖v‖ := mul_le_mul_of_nonneg_right hD (norm_nonneg v)
 
 end DifferentialGeometry.Analysis

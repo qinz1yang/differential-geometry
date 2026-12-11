@@ -1,21 +1,24 @@
-import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
-import Mathlib.Topology.Order.Compact
+module
 
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 
-open Set Filter Bundle
-open scoped ContDiff Topology ENNReal
+open Set Filter _root_.Bundle
+open scoped ContDiff _root_.Topology ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RegularSpace M] [PreconnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem eventually_le_radialDistanceCutoff_of_isCompact
     (g : SmoothRiemannianMetric I M) (p : M) {K : Set M} (hK : IsCompact K)
     {ι : Type*} {l : Filter ι} {R : ι → ℝ} (hR : Tendsto R l atTop)
@@ -46,7 +49,6 @@ theorem eventually_le_radialDistanceCutoff_of_isCompact
   exact (by linarith : c ≤ 1 - (riemannianEDistOf g p x).toReal / R i).trans
     (le_max_right _ _)
 
-
 theorem exists_eventually_abs_le_mul_radialDistanceCutoff
     (g : SmoothRiemannianMetric I M) (p : M)
     {ψ : ℝ × M → ℝ} (hψ : Continuous ψ) (hψc : HasCompactSupport ψ)
@@ -70,7 +72,6 @@ theorem exists_eventually_abs_le_mul_radialDistanceCutoff
     dsimp only [C]
     nlinarith [le_max_left (0 : ℝ) B]
   · rw [image_eq_zero_of_notMem_tsupport hz, abs_zero]
-    exact mul_nonneg (by positivity) (mul_nonneg (hη _)
-      (radialDistanceCutoff_mem_Icc g p hRi z.2).1)
+    exact mul_nonneg (by positivity) (mul_nonneg (hη _) (le_max_left _ _))
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff

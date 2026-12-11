@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ayush Khaitan, DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,25 +23,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem metricRm04StandardAt_eq_of_sectionalCurvature_eq
     (g : SmoothRiemannianMetric I M) (K : ℝ) (p : M)
     (hg : ∀ v w : TangentSpace I p,
-      LinearIndependent ℝ ![v, w] → Riemannian.sectionalCurvature g p v w = K)
+      LinearIndependent ℝ ![v, w] → Riemann.SectionalCurvature.sectionalCurvature g p v w = K)
     (v w : TangentSpace I p) :
     metricRm04StandardAt g p v w w v =
       K * (g.inner p v v * g.inner p w w - g.inner p v w * g.inner p v w) := by
   by_cases hvw : LinearIndependent ℝ ![v, w]
-  · have hd := Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent g p v w hvw
+  · have hd := Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g p v w hvw
     have hk := hg v w hvw
-    rw [Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div] at hk
+    rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div] at hk
     have hd' : g.inner p v v * g.inner p w w - (g.inner p v w) ^ 2 ≠ 0 := by
-      simpa only [Riemannian.sectionalCurvatureDenominator_def] using ne_of_gt hd
+      simpa only [Riemann.sectionalCurvatureDenominator_def] using ne_of_gt hd
     simpa only [pow_two] using (div_eq_iff hd').mp hk
   · rw [Geometry.metricRm04StandardAt_eq_zero_of_not_linearIndependent g p v w hvw]
-    have hd : Riemannian.sectionalCurvatureDenominator g p v w = 0 := by
-      apply le_antisymm _ (Riemannian.sectionalCurvatureDenominator_nonneg g p v w)
+    have hd : Riemann.SectionalCurvature.sectionalCurvatureDenominator g p v w = 0 := by
+      apply le_antisymm _ (Riemann.sectionalCurvatureDenominator_nonneg g p v w)
       apply le_of_not_gt
       intro hpos
-      exact hvw (Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
+      exact hvw (Riemann.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
         g p v w hpos)
-    rw [Riemannian.sectionalCurvatureDenominator_def, pow_two] at hd
+    rw [Riemann.sectionalCurvatureDenominator_def, pow_two] at hd
     rw [hd, mul_zero]
 
 end DifferentialGeometry.Geometry.Curvature

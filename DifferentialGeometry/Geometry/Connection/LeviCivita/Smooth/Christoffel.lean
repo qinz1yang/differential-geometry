@@ -1,20 +1,26 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
-open DifferentialGeometry.Geometry.Curvature
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricCoord
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
+
+@[expose] public section
+
+
 
 noncomputable section
 
-
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-variable [FiniteDimensional Real E] [CompleteSpace E]
+variable [FiniteDimensional Real E] [completeSpaceE : CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -27,7 +33,9 @@ theorem metricFlatModelInChart_component_center
     metricFlatModelInChartComponent (I := I) g x₀ i j (extChartAt I x₀ x₀) =
       g.inner x₀ (coordinateFrameAt (I := I) x₀ i x₀)
         (coordinateFrameAt (I := I) x₀ j x₀) := by
-  rw [metricFlatModelInChartComponent, metricFlatModelInChart_center_eq]
+  rw [metricFlatModelInChartComponent]
+  simp only [metricFlatModelInChart]
+  rw [Coordinates.MetricCompatibility.metricFlatModelInChart_center_eq]
   have hsrc : x₀ ∈ (chartAt H x₀).source := mem_chart_source H x₀
   have hframe (k : CoordinateIdx (𝕜 := Real) E) :
       coordinateFrameAt (I := I) x₀ k x₀ =
@@ -37,7 +45,7 @@ theorem metricFlatModelInChart_component_center
     rw [TangentBundle.symmL_trivializationAt (I := I) (𝕜 := Real) hsrc]
     rfl
   rw [hframe i, hframe j]
-  exact metricFlatContinuousEquiv_apply (I := I) g x₀ _ _
+  exact Coordinates.MetricCompatibility.metricFlatContinuousEquiv_apply (I := I) g x₀ _ _
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem metricFlatModelInChart_component_eq_coord_component_comp_eventually_of_mem
@@ -68,7 +76,6 @@ private theorem metricFlatModelInChart_component_eq_coord_component_comp_eventua
   rw [metricFlatModelInChart_apply_of_target (I := I) g x₀ hy,
     ← hframe i, ← hframe j]
 
-
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricFlatModelInChart_component_contDiffWithinAt
     (g : SmoothRiemannianMetric I M) (x₀ : M)
@@ -76,13 +83,13 @@ theorem metricFlatModelInChart_component_contDiffWithinAt
     ContDiffWithinAt Real ∞
       (metricFlatModelInChartComponent (I := I) g x₀ i j)
       (Set.range I) (extChartAt I x₀ x₀) := by
-  have h := metricFlatModelInChart_contDiffWithinAt (I := I) g x₀
+  have h := Coordinates.MetricCompatibility.metricFlatModelInChart_contDiffWithinAt (I := I) g x₀
   have hi :
       ContDiffWithinAt Real ∞
         (fun y : E =>
           metricFlatModelInChart (I := I) g x₀ y ((Module.finBasis Real E) i))
         (Set.range I) (extChartAt I x₀ x₀) := by
-    simpa using h.clm_apply contDiffWithinAt_const
+    simpa only [metricFlatModelInChart] using h.clm_apply contDiffWithinAt_const
   have hj : ContDiffWithinAt Real ∞
       (fun y : E => metricFlatModelInChart (I := I) g x₀ y
         ((Module.finBasis Real E) i) ((Module.finBasis Real E) j))
@@ -100,10 +107,9 @@ theorem metricFlatModelInChart_component_deriv_center
     fderivWithin Real
         (metricFlatModelInChartComponent (I := I) g x₀ i j)
         (Set.range I) (extChartAt I x₀ x₀) ((Module.finBasis Real E) a) =
-      directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x₀ a)
-        (fun y : M =>
+      mvfderiv (I := I) ((fun y : M =>
           g.inner y (coordinateFrameAt (I := I) x₀ i y)
-            (coordinateFrameAt (I := I) x₀ j y)) x₀ := by
+            (coordinateFrameAt (I := I) x₀ j y))) (x₀) (((coordinateFrameAt (I := I) x₀ a)) (x₀)) := by
   let z₀ : E := extChartAt I x₀ x₀
   let f : M -> Real := fun y : M =>
     g.inner y (coordinateFrameAt (I := I) x₀ i y)
@@ -137,7 +143,7 @@ theorem metricFlatModelInChart_component_deriv_center
     rw [← coordinateFrameAt_toBasis_apply (I := I) x₀ a]
     rw [coordinateFrameAt_toBasis_eq_finBasis (I := I) x₀]
     rfl
-  unfold directionalDerivAlong mvfderiv
+  unfold mvfderiv
   change
     fderivWithin Real
         (metricFlatModelInChartComponent (I := I) g x₀ i j)
@@ -165,7 +171,6 @@ theorem metricFlatModelInChart_component_deriv_contDiffWithinAt
     contDiffWithinAt_const
   exact hf.fderivWithin_right_apply hconst I.uniqueDiffOn (by simp)
     (extChartAt_target_subset_range x₀ (mem_extChartAt_target (I := I) x₀))
-
 
 noncomputable def leviCivitaChristoffelModelRHS
     (g : SmoothRiemannianMetric I M) (x₀ : M)
@@ -209,11 +214,12 @@ theorem leviCivitaChristoffelModelRHS_contDiffWithinAt
   exact hinv.mul ((h₁.add h₂).sub h₃)
 
 omit [SigmaCompactSpace M] [T2Space M] in
+omit completeSpaceE in
 theorem leviCivitaChristoffelModelRHS_center_eq_christoffel
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
     leviCivitaChristoffelModelRHS (I := I) g x₀ i j k (extChartAt I x₀ x₀) =
-      christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) g)
+      Connection.christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x₀ i j k := by
   classical
@@ -227,7 +233,7 @@ theorem leviCivitaChristoffelModelRHS_center_eq_christoffel
       (coordinateFrameAtToBasis (I := I) x₀) gInv :=
     inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) g x₀
   have hformula :=
-    leviCivitaConnectionOfMetric_coordinate_christoffel_formula
+    leviCivitaConnection_coordinate_christoffel_formula
       (I := I) g x₀ gInv hinv i j k
   rw [hformula]
   unfold leviCivitaChristoffelModelRHS
@@ -238,43 +244,28 @@ theorem leviCivitaChristoffelModelRHS_center_eq_christoffel
   · have h₁ :
         fderivWithin Real (metricFlatModelInChartComponent (I := I) g x₀ j l)
             (Set.range I) (I ((chartAt H x₀) x₀)) ((Module.finBasis Real E) i) =
-          directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x₀ i)
-            (fun y : M =>
+          mvfderiv (I := I) ((fun y : M =>
               g.inner y (coordinateFrameAt (I := I) x₀ j y)
-                (coordinateFrameAt (I := I) x₀ l y)) x₀ := by
+                (coordinateFrameAt (I := I) x₀ l y))) (x₀) (((coordinateFrameAt (I := I) x₀ i)) (x₀)) := by
         simpa [extChartAt] using
           metricFlatModelInChart_component_deriv_center (I := I) g x₀ i j l
     have h₂ :
         fderivWithin Real (metricFlatModelInChartComponent (I := I) g x₀ i l)
             (Set.range I) (I ((chartAt H x₀) x₀)) ((Module.finBasis Real E) j) =
-          directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x₀ j)
-            (fun y : M =>
+          mvfderiv (I := I) ((fun y : M =>
               g.inner y (coordinateFrameAt (I := I) x₀ i y)
-                (coordinateFrameAt (I := I) x₀ l y)) x₀ := by
+                (coordinateFrameAt (I := I) x₀ l y))) (x₀) (((coordinateFrameAt (I := I) x₀ j)) (x₀)) := by
         simpa [extChartAt] using
           metricFlatModelInChart_component_deriv_center (I := I) g x₀ j i l
     have h₃ :
         fderivWithin Real (metricFlatModelInChartComponent (I := I) g x₀ i j)
             (Set.range I) (I ((chartAt H x₀) x₀)) ((Module.finBasis Real E) l) =
-          directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x₀ l)
-            (fun y : M =>
+          mvfderiv (I := I) ((fun y : M =>
               g.inner y (coordinateFrameAt (I := I) x₀ i y)
-                (coordinateFrameAt (I := I) x₀ j y)) x₀ := by
+                (coordinateFrameAt (I := I) x₀ j y))) (x₀) (((coordinateFrameAt (I := I) x₀ l)) (x₀)) := by
         simpa [extChartAt] using
           metricFlatModelInChart_component_deriv_center (I := I) g x₀ l i j
     rw [h₁, h₂, h₃]
-
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem metricFlatModelInChart_apply_of_mem
-    (g : SmoothRiemannianMetric I M) (x₀ : M) {x : M}
-    (hx : x ∈ coordinateFrameSet (I := I) x₀) (v w : E) :
-    metricFlatModelInChart (I := I) g x₀ (extChartAt I x₀ x) v w =
-      g.inner x
-        ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x v)
-        ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x w) := by
-  exact Tensor.Coordinates.flatChart_apply (I := I) g x₀ hx v w
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricFlatModelInChart_component_of_mem
@@ -309,7 +300,8 @@ theorem metricFlatModelInChart_component_of_mem
     rw [coordinateFrameAt_apply_of_mem (I := I) hx j]
     exact hsymm
   unfold metricFlatModelInChartComponent
-  rw [metricFlatModelInChart_apply_of_mem (I := I) g x₀ hx]
+  simp only [metricFlatModelInChart]
+  rw [Coordinates.MetricCompatibility.flatChart_apply (I := I) g x₀ hx]
   rw [hi, hj]
 
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -345,8 +337,8 @@ private theorem inverseMetricFlatModelInChart_metricInverseInBasis_of_mem
           g.inner x
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x v)
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x w) := by
-            simpa [A] using metricFlatModelInChart_apply_of_mem
-              (I := I) g x₀ hx v w
+            simpa [A, metricFlatModelInChart] using
+              Coordinates.MetricCompatibility.flatChart_apply (I := I) g x₀ hx v w
       _ =
           localMetricFlatBasis (I := I)
             (trivializationAt E (TangentSpace I : M -> Type _) x₀)
@@ -367,8 +359,8 @@ private theorem inverseMetricFlatModelInChart_metricInverseInBasis_of_mem
           g.inner x
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x v)
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x w) := by
-            simpa [A] using metricFlatModelInChart_apply_of_mem
-              (I := I) g x₀ hx v w
+            simpa [A, metricFlatModelInChart] using
+              Coordinates.MetricCompatibility.flatChart_apply (I := I) g x₀ hx v w
       _ =
           g.inner x
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x w)
@@ -376,8 +368,8 @@ private theorem inverseMetricFlatModelInChart_metricInverseInBasis_of_mem
             exact g.symm x _ _
       _ = A w v := by
             symm
-            simpa [A] using metricFlatModelInChart_apply_of_mem
-              (I := I) g x₀ hx w v
+            simpa [A, metricFlatModelInChart] using
+              Coordinates.MetricCompatibility.flatChart_apply (I := I) g x₀ hx w v
   have hcomp (i j : CoordinateIdx (𝕜 := Real) E) :
       A ((Module.finBasis Real E) i) ((Module.finBasis Real E) j) =
         g.inner x ((coordinateFrameAtBasis (I := I) x₀ hx) i)
@@ -478,27 +470,25 @@ private theorem fderivWithin_writtenInExtChartAt_eq_directionalDeriv_of_mem
     (a : CoordinateIdx (𝕜 := Real) E) :
     fderivWithin Real (writtenInExtChartAt I 𝓘(Real, Real) x₀ f)
         (Set.range I) (extChartAt I x₀ x) ((Module.finBasis Real E) a) =
-      directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x₀ a) f x := by
+      mvfderiv (I := I) (f) (x) (((coordinateFrameAt (I := I) x₀ a)) (x)) := by
   have hchart : x ∈ (chartAt H x₀).source := by
     simpa [coordinateFrameSet, coordinateTrivializationAt] using hx
   have hbridge := mvfderiv_tangentConstInChart_eq_fderiv
     (I := I) (f := f) (x := x₀) (p := x) hchart hf
       ((Module.finBasis Real E) a)
   have hfield :
-      TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀
+      TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀
           ((Module.finBasis Real E) a) x =
         coordinateFrameAt (I := I) x₀ a x := by
-    rw [TensorLieDeriv.tangentConstInChart_apply]
+    rw [TensorNabla.tangentConstInChart_apply]
     rw [coordinateFrameAt_apply_of_mem (I := I) hx a]
     rw [TangentBundle.symmL_trivializationAt (I := I) (𝕜 := Real)
       (x₀ := x₀) (x := x) hchart]
     rfl
   rw [fderivWithin_of_mem_nhds]
   · rw [← hbridge, hfield]
-    rfl
   · rw [ModelWithCorners.Boundaryless.range_eq_univ (I := I)]
     exact Filter.univ_mem
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricFlatModelInChart_component_deriv_of_mem
@@ -509,10 +499,9 @@ theorem metricFlatModelInChart_component_deriv_of_mem
     fderivWithin Real
         (metricFlatModelInChartComponent (I := I) g x₀ i j)
         (Set.range I) (extChartAt I x₀ x) ((Module.finBasis Real E) a) =
-      directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x₀ a)
-        (fun y : M =>
+      mvfderiv (I := I) ((fun y : M =>
           g.inner y (coordinateFrameAt (I := I) x₀ i y)
-            (coordinateFrameAt (I := I) x₀ j y)) x := by
+            (coordinateFrameAt (I := I) x₀ j y))) (x) (((coordinateFrameAt (I := I) x₀ a)) (x)) := by
   let z : E := extChartAt I x₀ x
   let f : M -> Real := fun y : M =>
     g.inner y (coordinateFrameAt (I := I) x₀ i y)
@@ -553,18 +542,19 @@ theorem metricFlatModelInChart_component_deriv_of_mem
             (writtenInExtChartAt I 𝓘(Real, Real) x₀ f)
             (Set.range I) z ((Module.finBasis Real E) a) := by
             rw [hfd]
-    _ = directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x₀ a) f x := by
+    _ = mvfderiv (I := I) (f) (x) (((coordinateFrameAt (I := I) x₀ a)) (x)) := by
             exact fderivWithin_writtenInExtChartAt_eq_directionalDeriv_of_mem
               (I := I) hx hf_md a
 
 omit [SigmaCompactSpace M] [T2Space M] in
+omit completeSpaceE in
 theorem leviCivitaChristoffelModelRHS_eq_christoffel_of_mem
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x₀ : M) {x : M}
     (hx : x ∈ coordinateFrameSet (I := I) x₀)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
     leviCivitaChristoffelModelRHS (I := I) g x₀ i j k (extChartAt I x₀ x) =
-      christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) g)
+      Connection.christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x₀)
         (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x i j k := by
   classical
@@ -579,8 +569,8 @@ theorem leviCivitaChristoffelModelRHS_eq_christoffel_of_mem
     inverseMetricFlatModelInChart_metricInverseInBasis_of_mem (I := I) g x₀ hx
   have hformula :=
     coordinateFrame_christoffel_formula_point_of_isLeviCivita
-      (I := I) (cov := leviCivitaConnectionOfMetric (I := I) g) g
-      (leviCivitaConnectionOfMetric_isLeviCivita (I := I) g)
+      (I := I) (cov := leviCivitaConnection (I := I) g) g
+      (leviCivitaConnection_isLeviCivita (I := I) g)
       x₀ hx gInv hinv i j k
   rw [hformula]
   unfold leviCivitaChristoffelModelRHS
@@ -591,28 +581,25 @@ theorem leviCivitaChristoffelModelRHS_eq_christoffel_of_mem
   · have h₁ :
         fderivWithin Real (metricFlatModelInChartComponent (I := I) g x₀ j l)
             (Set.range I) (extChartAt I x₀ x) ((Module.finBasis Real E) i) =
-          directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x₀ i)
-            (fun y : M =>
+          mvfderiv (I := I) ((fun y : M =>
               g.inner y (coordinateFrameAt (I := I) x₀ j y)
-                (coordinateFrameAt (I := I) x₀ l y)) x := by
+                (coordinateFrameAt (I := I) x₀ l y))) (x) (((coordinateFrameAt (I := I) x₀ i)) (x)) := by
         exact metricFlatModelInChart_component_deriv_of_mem
           (I := I) g x₀ hx i j l
     have h₂ :
         fderivWithin Real (metricFlatModelInChartComponent (I := I) g x₀ i l)
             (Set.range I) (extChartAt I x₀ x) ((Module.finBasis Real E) j) =
-          directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x₀ j)
-            (fun y : M =>
+          mvfderiv (I := I) ((fun y : M =>
               g.inner y (coordinateFrameAt (I := I) x₀ i y)
-                (coordinateFrameAt (I := I) x₀ l y)) x := by
+                (coordinateFrameAt (I := I) x₀ l y))) (x) (((coordinateFrameAt (I := I) x₀ j)) (x)) := by
         exact metricFlatModelInChart_component_deriv_of_mem
           (I := I) g x₀ hx j i l
     have h₃ :
         fderivWithin Real (metricFlatModelInChartComponent (I := I) g x₀ i j)
             (Set.range I) (extChartAt I x₀ x) ((Module.finBasis Real E) l) =
-          directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x₀ l)
-            (fun y : M =>
+          mvfderiv (I := I) ((fun y : M =>
               g.inner y (coordinateFrameAt (I := I) x₀ i y)
-                (coordinateFrameAt (I := I) x₀ j y)) x := by
+                (coordinateFrameAt (I := I) x₀ j y))) (x) (((coordinateFrameAt (I := I) x₀ l)) (x)) := by
         exact metricFlatModelInChart_component_deriv_of_mem
           (I := I) g x₀ hx l i j
     simpa [extChartAt] using show
@@ -622,18 +609,15 @@ theorem leviCivitaChristoffelModelRHS_eq_christoffel_of_mem
               (Set.range I) (extChartAt I x₀ x) ((Module.finBasis Real E) j) -
           fderivWithin Real (metricFlatModelInChartComponent (I := I) g x₀ i j)
             (Set.range I) (extChartAt I x₀ x) ((Module.finBasis Real E) l)) =
-        directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x₀ i)
-              (fun y : M =>
+        mvfderiv (I := I) ((fun y : M =>
                 g.inner y (coordinateFrameAt (I := I) x₀ j y)
-                  (coordinateFrameAt (I := I) x₀ l y)) x +
-            directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x₀ j)
-              (fun y : M =>
+                  (coordinateFrameAt (I := I) x₀ l y))) (x) (((coordinateFrameAt (I := I) x₀ i)) (x)) +
+            mvfderiv (I := I) ((fun y : M =>
                 g.inner y (coordinateFrameAt (I := I) x₀ i y)
-                  (coordinateFrameAt (I := I) x₀ l y)) x -
-          directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x₀ l)
-            (fun y : M =>
+                  (coordinateFrameAt (I := I) x₀ l y))) (x) (((coordinateFrameAt (I := I) x₀ j)) (x)) -
+          mvfderiv (I := I) ((fun y : M =>
               g.inner y (coordinateFrameAt (I := I) x₀ i y)
-                (coordinateFrameAt (I := I) x₀ j y)) x by
+                (coordinateFrameAt (I := I) x₀ j y))) (x) (((coordinateFrameAt (I := I) x₀ l)) (x)) by
       rw [h₁, h₂, h₃]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -712,8 +696,8 @@ theorem metricFlatModelInChart_isInvertible_of_mem
           g.inner p
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real p v)
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real p w) := by
-            simpa using metricFlatModelInChart_apply_of_mem
-              (I := I) g x₀ hp_coord v w
+            simpa only [metricFlatModelInChart] using
+              Coordinates.MetricCompatibility.flatChart_apply (I := I) g x₀ hp_coord v w
       _ =
           localMetricFlatBasis (I := I)
             (trivializationAt E (TangentSpace I : M -> Type _) x₀)
@@ -745,17 +729,27 @@ theorem inverseMetricFlatModelInChart_component_contDiffWithinAt_of_mem
     LinearMap.toContinuousLinearMap ((Module.finBasis Real E).coord l)
   let εk : E →L[Real] Real :=
     LinearMap.toContinuousLinearMap ((Module.finBasis Real E).coord k)
+  have hA :
+      ContDiffOn Real ∞ (metricFlatModelInChart (I := I) g x₀)
+        (extChartAt I x₀).target :=
+    fun z hz =>
+      (metricFlatModelInChart_contDiffWithinAt_of_mem (I := I) g x₀ hz).mono
+        (extChartAt_target_subset_range x₀)
+  have hInv :
+      ∀ z ∈ (extChartAt I x₀).target,
+        (metricFlatModelInChart (I := I) g x₀ z).IsInvertible :=
+    fun z hz => metricFlatModelInChart_isInvertible_of_mem (I := I) g x₀ hz
+  have hinvOn :=
+    DifferentialGeometry.Analysis.Calculus.contDiffOn_map_inverse
+      (A := metricFlatModelInChart (I := I) g x₀) hA hInv
   have hinv :
       ContDiffWithinAt Real ∞
         (fun y : E =>
           ContinuousLinearMap.inverse
             (metricFlatModelInChart (I := I) g x₀ y))
-        (Set.range I) y := by
-    exact
-      (metricFlatModelInChart_isInvertible_of_mem (I := I) g x₀ hy).contDiffAt_map_inverse
-        |>.comp_contDiffWithinAt
-          (x := y)
-          (metricFlatModelInChart_contDiffWithinAt_of_mem (I := I) g x₀ hy)
+        (Set.range I) y :=
+    (hinvOn y hy).mono_of_mem_nhdsWithin
+      (extChartAt_target_mem_nhdsWithin_of_mem (I := I) hy)
   have happ :
       ContDiffWithinAt Real ∞
         (fun y : E =>

@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
+
+public section
 
 open Set
 
@@ -180,7 +184,7 @@ theorem exists_face_superset_card_eq_of_isPLSphere [FiniteDimensional ℝ E]
   exists_face_superset_card_eq_of_isPLBall_or_isPLSphere K (Or.inr hK) hs
 
 theorem convexHull_subset_closure_openSimplex {s : Finset E} (hs : s.Nonempty) :
-    convexHull ℝ (s : Set E) ⊆ closure (openSimplex s) := by
+    convexHull ℝ (s : Set E) ⊆ closure (Analysis.Convex.openSimplex s) := by
   intro x hx
   obtain ⟨w, hw₀, hw₁, hwx⟩ := mem_convexHull_iff_exists_weights.mp hx
   have hNpos : (0 : ℝ) < (s.card : ℝ) := Nat.cast_pos.mpr (Finset.card_pos.mpr hs)

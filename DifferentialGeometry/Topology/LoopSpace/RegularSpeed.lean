@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularTopology
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+module
 
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+public import DifferentialGeometry.Topology.LoopSpace.Regular
 
+public section
 
 noncomputable section
 
@@ -16,9 +21,6 @@ variable {K E F : Type*} [TopologicalSpace K] [CompactSpace K]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [Nonempty M]
-
-
-
 
 theorem exists_regular_family_continuous_speed (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)
@@ -63,8 +65,6 @@ theorem exists_regular_family_continuous_speed (g : SmoothRiemannianMetric 𝓘(
     have h := hB (s p) (mem_range_self p)
     rw [Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ s p from Real.sqrt_nonneg _)] at h
     exact h.trans (le_max_left _ _)
-
-
 
 theorem exists_regular_family_speed_length_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)

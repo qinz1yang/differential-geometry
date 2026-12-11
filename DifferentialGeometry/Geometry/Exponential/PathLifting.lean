@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
+module
+
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
+
+public section
 
 set_option autoImplicit false
 
@@ -8,12 +12,11 @@ noncomputable section
 open Bundle Function Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential
 
-open Exponential
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -33,18 +36,18 @@ theorem exists_isLiftOn_framedExpMap
     (hγa : γ a = p)
     (hlen : Manifold.pathELength I γ a b < ENNReal.ofReal R)
     (hdom : ∀ z ∈ Metric.ball (0 : E) R,
-      normalFrame (I := I) g p z ∈ expDomain (I := I) g p)
+      NormalCoordinates.normalFrame (I := I) g p z ∈ expDomain (I := I) g p)
     (hloc : IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
-      (framedExpMap (I := I) g p) (Metric.ball (0 : E) R)) :
+      (NormalCoordinates.framedExpMap (I := I) g p) (Metric.ball (0 : E) R)) :
     ∃ η : Real → E,
-      isLiftOn (framedExpMap (I := I) g p) γ
+      isLiftOn (NormalCoordinates.framedExpMap (I := I) g p) γ
         (Metric.ball (0 : E) R) 0 a b η := by
   let _ : T2Space M :=
     (Function.LeftInverse.isEmbedding
       (show Function.LeftInverse (Bundle.TotalSpace.proj : TangentBundle I M → M)
         (zeroSection E (TangentSpace I)) from fun _ => rfl)
       (FiberBundle.continuous_proj E (TangentSpace I))
-      (continuous_zeroSection Real)).t2Space
+      (Bundle.Trivialization.continuous_zeroSection Real)).t2Space
   have hR : 0 < R := ENNReal.ofReal_pos.mp (zero_le.trans_lt hlen)
   let ell : Real := (Manifold.pathELength I γ a b).toReal
   have hfin : Manifold.pathELength I γ a b ≠ ⊤ := hlen.ne_top
@@ -60,12 +63,12 @@ theorem exists_isLiftOn_framedExpMap
     exact hz.trans_lt hellR
   have hzero : (0 : E) ∈ Metric.ball (0 : E) R := by
     simpa only [Metric.mem_ball, dist_self] using hR
-  have hstart : framedExpMap (I := I) g p 0 = γ a := by
-    rw [framedExpMap_apply, map_zero, expMap_zero, hγa]
+  have hstart : NormalCoordinates.framedExpMap (I := I) g p 0 = γ a := by
+    rw [NormalCoordinates.framedExpMap_apply, map_zero, expMap_zero, hγa]
   have hfence :
       ∀ {t : Real}, t ∈ Set.Icc a b →
         ∀ {η : Real → E},
-          isLiftOn (framedExpMap (I := I) g p) γ
+          isLiftOn (NormalCoordinates.framedExpMap (I := I) g p) γ
               (Metric.ball (0 : E) R) 0 a t η →
             η t ∈ Metric.closedBall (0 : E) ell := by
     intro t ht η hη
@@ -76,13 +79,13 @@ theorem exists_isLiftOn_framedExpMap
     have hrad :
         ENNReal.ofReal ‖η t‖ ≤
           Manifold.pathELength I
-            ((framedExpMap (I := I) g p) ∘ η) a t := by
-      apply norm_le_pathELength_framedExpMap (I := I) g hEnorm p ht.1 hη.2.1 hηcd
+            ((NormalCoordinates.framedExpMap (I := I) g p) ∘ η) a t := by
+      apply GaussLemma.norm_le_pathELength_framedExpMap (I := I) g hEnorm p ht.1 hη.2.1 hηcd
       intro x hx
       exact hdom (η x) (hη.mapsTo hx)
     have hlift :
         Manifold.pathELength I
-            ((framedExpMap (I := I) g p) ∘ η) a t =
+            ((NormalCoordinates.framedExpMap (I := I) g p) ∘ η) a t =
           Manifold.pathELength I γ a t := by
       apply Manifold.pathELength_congr
       intro s hs
@@ -97,7 +100,7 @@ theorem exists_isLiftOn_framedExpMap
       calc
         ENNReal.ofReal ‖η t‖
             ≤ Manifold.pathELength I
-                ((framedExpMap (I := I) g p) ∘ η) a t := hrad
+                ((NormalCoordinates.framedExpMap (I := I) g p) ∘ η) a t := hrad
         _ = Manifold.pathELength I γ a t := hlift
         _ ≤ Manifold.pathELength I γ a b := hmono
     have hreal :=
@@ -108,7 +111,7 @@ theorem exists_isLiftOn_framedExpMap
     isLiftOn.exists_of_compact hab Metric.isOpen_ball hloc hγ.continuousOn
       hzero hstart hK hKU hfence
 
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential

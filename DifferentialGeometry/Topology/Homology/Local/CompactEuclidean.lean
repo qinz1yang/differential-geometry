@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Local.LocalGoodUnion
-import DifferentialGeometry.Topology.Homology.Support
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.LocalGoodUnion
+
+@[expose] public section
 
 open CategoryTheory Limits Metric
 
@@ -7,7 +10,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Local
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -23,9 +26,6 @@ def inclSubSub (K : Set (TopCat.of A)) (hKB : Subtype.val '' K ⊆ B) :
   TopCat.ofHom ⟨fun x => ⟨x.1.1, hKB ⟨x.1, x.2, rfl⟩⟩,
     (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
 
-lemma inclSubSub_inclOfLE (K : Set (TopCat.of A)) (hKB : Subtype.val '' K ⊆ B) (hB : B ⊆ A) :
-    inclSubSub K hKB ≫ inclOfLE hB = incl (TopCat.of A) K := rfl
-
 theorem exists_isCompact_subset_forall_mem_range (X : TopCat.{u}) (A : Set X) (k : ℕ)
     (c : singularHomology R (TopCat.of A) k) :
     ∃ K : Set X, IsCompact K ∧ K ⊆ A ∧ ∀ (B : Set X) (hB : B ⊆ A), K ⊆ B →
@@ -33,7 +33,8 @@ theorem exists_isCompact_subset_forall_mem_range (X : TopCat.{u}) (A : Set X) (k
   obtain ⟨K', hK', w, hw⟩ := exists_isCompact_mem_range_inclMap R (TopCat.of A) k c
   refine ⟨Subtype.val '' K', hK'.image continuous_subtype_val, Subtype.coe_image_subset A K',
     fun B hB hKB => ⟨singularHomologyMap R (inclSubSub K' hKB) k w, ?_⟩⟩
-  rw [← ModuleCat.comp_apply, ← singularHomologyMap_comp, inclSubSub_inclOfLE]
+  rw [← ModuleCat.comp_apply, ← singularHomologyMap_comp,
+    show inclSubSub K' hKB ≫ inclOfLE hB = incl (TopCat.of A) K' from rfl]
   exact hw
 
 end support
@@ -41,8 +42,8 @@ end support
 variable {n : ℕ}
 
 theorem localGood.of_finset_convex (hn : 1 ≤ n) {ι : Type*} (F : Finset ι)
-    (C : ι → Set (EU.{u} n)) (hC : ∀ a ∈ F, Convex ℝ (C a) ∧ IsCompact (C a)) :
-    localGood R (TopCat.of (EU n)) n (⋃ a ∈ F, C a) := by
+    (C : ι → Set (EuclideanSpaceULift.{u} n)) (hC : ∀ a ∈ F, Convex ℝ (C a) ∧ IsCompact (C a)) :
+    localGood R (TopCat.of (EuclideanSpaceULift n)) n (⋃ a ∈ F, C a) := by
   classical
   induction F using Finset.induction_on generalizing C with
   | empty => exact (localGood.empty _ _).of_eq (by simp)
@@ -59,21 +60,21 @@ theorem localGood.of_finset_convex (hn : 1 ≤ n) {ι : Type*} (F : Finset ι)
         (hC a (Finset.mem_insert_self a F)).2.inter_right
           (hC b (Finset.mem_insert_of_mem hb)).2.isClosed⟩
 
-theorem localGood.of_finset_closedBall (hn : 1 ≤ n) (F : Finset (EU.{u} n)) (r : ℝ) :
-    localGood R (TopCat.of (EU n)) n (⋃ a ∈ F, closedBall a r) :=
+theorem localGood.of_finset_closedBall (hn : 1 ≤ n) (F : Finset (EuclideanSpaceULift.{u} n)) (r : ℝ) :
+    localGood R (TopCat.of (EuclideanSpaceULift n)) n (⋃ a ∈ F, closedBall a r) :=
   localGood.of_finset_convex R hn F (fun a => closedBall a r) fun a _ =>
     ⟨convex_closedBall a r, isCompact_closedBall a r⟩
 
-theorem exists_finset_closedBall_relativeHomologyMap_eq {A : Set (EU.{u} n)} (hA : IsCompact A) (j : ℕ)
-    (α : relativeHomology R (TopCat.of (EU n)) Aᶜ (j + 1)) :
-    ∃ (F : Finset (EU.{u} n)) (r : ℝ), 0 < r ∧ (∀ a ∈ F, a ∈ A) ∧
+theorem exists_finset_closedBall_relativeHomologyMap_eq {A : Set (EuclideanSpaceULift.{u} n)} (hA : IsCompact A) (j : ℕ)
+    (α : relativeHomology R (TopCat.of (EuclideanSpaceULift n)) Aᶜ (j + 1)) :
+    ∃ (F : Finset (EuclideanSpaceULift.{u} n)) (r : ℝ), 0 < r ∧ (∀ a ∈ F, a ∈ A) ∧
       ∃ (hsub : A ⊆ ⋃ a ∈ F, closedBall a r)
-        (β : relativeHomology R (TopCat.of (EU n)) (⋃ a ∈ F, closedBall a r)ᶜ (j + 1)),
-        relativeHomologyMap R (𝟙 (TopCat.of (EU n)))
-          (mapsTo_id_of_subset (Set.compl_subset_compl.2 hsub)) (j + 1) β = α := by
+        (β : relativeHomology R (TopCat.of (EuclideanSpaceULift n)) (⋃ a ∈ F, closedBall a r)ᶜ (j + 1)),
+        relativeHomologyMap R (𝟙 (TopCat.of (EuclideanSpaceULift n)))
+          ((by simpa using (Set.mapsTo_id _).mono_right (Set.compl_subset_compl.2 hsub))) (j + 1) β = α := by
   obtain ⟨Kz, hKz, hKzA, hrange⟩ :=
-    exists_isCompact_subset_forall_mem_range R (TopCat.of (EU n)) Aᶜ j
-      (δ R (TopCat.of (EU n)) Aᶜ j α)
+    exists_isCompact_subset_forall_mem_range R (TopCat.of (EuclideanSpaceULift n)) Aᶜ j
+      (δ R (TopCat.of (EuclideanSpaceULift n)) Aᶜ j α)
   have hdisj : Disjoint A Kz := Set.disjoint_left.2 fun a ha haz => hKzA haz ha
   obtain ⟨r, hr, hdisj'⟩ := hdisj.exists_cthickenings hA hKz.isClosed
   obtain ⟨F, hFA, hAF⟩ :=
@@ -88,28 +89,28 @@ theorem exists_finset_closedBall_relativeHomologyMap_eq {A : Set (EU.{u} n)} (hA
       (self_subset_cthickening Kz hz)
   have hKA : (⋃ a ∈ F, closedBall a r)ᶜ ⊆ Aᶜ := Set.compl_subset_compl.2 hsub
   obtain ⟨γ, hγ⟩ := hrange _ hKA hKKz
-  have hγ0 : inclMap R (TopCat.of (EU n)) (⋃ a ∈ F, closedBall a r)ᶜ j γ = 0 := by
-    have h0 : δ R (TopCat.of (EU n)) Aᶜ j ≫ inclMap R (TopCat.of (EU n)) Aᶜ j = 0 :=
-      (pair (TopCat.of (EU n)) Aᶜ).homologyδ_comp R (j + 1) j rfl
+  have hγ0 : inclMap R (TopCat.of (EuclideanSpaceULift n)) (⋃ a ∈ F, closedBall a r)ᶜ j γ = 0 := by
+    have h0 : δ R (TopCat.of (EuclideanSpaceULift n)) Aᶜ j ≫ inclMap R (TopCat.of (EuclideanSpaceULift n)) Aᶜ j = 0 :=
+      (pair (TopCat.of (EuclideanSpaceULift n)) Aᶜ).homologyδ_comp R (j + 1) j rfl
     rw [inclMap_eq_singularHomologyMap, ← inclOfLE_incl hKA, singularHomologyMap_comp, ModuleCat.comp_apply, hγ,
       ← inclMap_eq_singularHomologyMap, ← ModuleCat.comp_apply, h0]
     rfl
   obtain ⟨β, hβ⟩ :=
-    (ShortComplex.moduleCat_exact_iff _).1 (les_exact₁ R (TopCat.of (EU n)) _ j) γ hγ0
+    (ShortComplex.moduleCat_exact_iff _).1 (les_exact₁ R (TopCat.of (EuclideanSpaceULift n)) _ j) γ hγ0
   refine ⟨β, ?_⟩
-  have hmono : Mono (δ R (TopCat.of (EU n)) Aᶜ j) :=
-    (les_exact₃ R (TopCat.of (EU n)) Aᶜ j).mono_g_iff.2
-      ((isZero_singularHomology_EU R n (j + 1) (by omega)).eq_zero_of_src _)
+  have hmono : Mono (δ R (TopCat.of (EuclideanSpaceULift n)) Aᶜ j) :=
+    (les_exact₃ R (TopCat.of (EuclideanSpaceULift n)) Aᶜ j).mono_g_iff.2
+      ((isZero_singularHomology R n (j + 1) (by omega)).eq_zero_of_src _)
   apply (ModuleCat.mono_iff_injective _).1 hmono
-  rw [← ModuleCat.comp_apply, ← δ_natural R (𝟙 (TopCat.of (EU n))) _ j, ModuleCat.comp_apply,
+  rw [← ModuleCat.comp_apply, ← δ_natural R (𝟙 (TopCat.of (EuclideanSpaceULift n))) _ j, ModuleCat.comp_apply,
     hβ]
-  have hrestr : restr (𝟙 (TopCat.of (EU n))) (mapsTo_id_of_subset hKA) = inclOfLE hKA := by
+  have hrestr : restr (𝟙 (TopCat.of (EuclideanSpaceULift n))) ((by simpa using (Set.mapsTo_id _).mono_right hKA)) = inclOfLE hKA := by
     ext x
     rfl
   rw [hrestr, hγ]
 
-theorem localGood.of_isCompact_EU (hn : 1 ≤ n) {A : Set (EU.{u} n)} (hA : IsCompact A) :
-    localGood R (TopCat.of (EU n)) n A := by
+theorem localGood.of_isCompact_euclideanSpace (hn : 1 ≤ n) {A : Set (EuclideanSpaceULift.{u} n)} (hA : IsCompact A) :
+    localGood R (TopCat.of (EuclideanSpaceULift n)) n A := by
   refine ⟨fun i hi => ?_, fun α hα => ?_⟩
   · obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
     refine isZero_of_forall_eq_zero fun α => ?_
@@ -122,22 +123,22 @@ theorem localGood.of_isCompact_EU (hn : 1 ≤ n) {A : Set (EU.{u} n)} (hA : IsCo
       obtain ⟨a, ha, hxa⟩ := Set.mem_iUnion₂.1 hx
       have hD : closedBall a r ⊆ ⋃ a ∈ F, closedBall a r :=
         Set.subset_iUnion₂ (s := fun a (_ : a ∈ F) => closedBall a r) a ha
-      have hβD : relativeHomologyMap R (𝟙 (TopCat.of (EU (j + 1))))
-          (mapsTo_id_of_subset (Set.compl_subset_compl.2 hD)) (j + 1) β = 0 := by
+      have hβD : relativeHomologyMap R (𝟙 (TopCat.of (EuclideanSpaceULift (j + 1))))
+          ((by simpa using (Set.mapsTo_id _).mono_right (Set.compl_subset_compl.2 hD))) (j + 1) β = 0 := by
         have hiso := isIso_ptRes_of_convex R hn (convex_closedBall a r) (isCompact_closedBall a r)
           (mem_closedBall_self hr.le) (j + 1)
-        apply (ModuleCat.mono_iff_injective (relativeHomologyMap R (𝟙 (TopCat.of (EU (j + 1))))
+        apply (ModuleCat.mono_iff_injective (relativeHomologyMap R (𝟙 (TopCat.of (EuclideanSpaceULift (j + 1))))
           (compl_mapsTo (mem_closedBall_self hr.le)) (j + 1))).1 inferInstance
         have ha' : a ∈ closedBall a r := mem_closedBall_self hr.le
         rw [map_zero, relativeHomologyMap_id_apply_relativeHomologyMap_id_apply _ _ (compl_mapsTo (hD ha')),
           ← relativeHomologyMap_id_apply_relativeHomologyMap_id_apply
-            (mapsTo_id_of_subset (Set.compl_subset_compl.2 hsub)) (compl_mapsTo (hF a ha))
+            ((by simpa using (Set.mapsTo_id _).mono_right (Set.compl_subset_compl.2 hsub))) (compl_mapsTo (hF a ha))
             (compl_mapsTo (hD ha'))]
         exact hα a (hF a ha)
-      rw [← relativeHomologyMap_id_apply_relativeHomologyMap_id_apply (mapsTo_id_of_subset (Set.compl_subset_compl.2 hD))
+      rw [← relativeHomologyMap_id_apply_relativeHomologyMap_id_apply ((by simpa using (Set.mapsTo_id _).mono_right (Set.compl_subset_compl.2 hD)))
         (compl_mapsTo hxa) (compl_mapsTo hx), hβD, map_zero]
     rw [hβ, map_zero]
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Local
 
 end

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
+public import DifferentialGeometry.Geometry.Operator.HessianAlgebra
+
+@[expose] public section
 
 noncomputable section
 
@@ -137,7 +142,7 @@ private theorem mvfderiv_mul_log_time_sub_inner
 variable [FiniteDimensional ℝ E]
 
 private theorem cov_spaceVectorField_eq (x : Hyperboloid E) (v w : E) :
-    (Geometry.Connection.LeviCivita riemannianMetric).toFun (spaceVectorField w) x
+    (Geometry.Connection.leviCivitaConnection riemannianMetric).toFun (spaceVectorField w) x
       (spaceVectorField v x) =
         spaceVectorField (-(riemannianMetric.inner x (spaceVectorField v x)
           (spaceVectorField w x)) • x.space) x := by
@@ -166,7 +171,7 @@ private theorem hessFun_log_nullHeight_spaceVectorField
   have hθ := (Geometry.Connection.cotangentCov_mvfderiv_smooth hf x).mdifferentiableAt
     (by simp)
   have hp := Geometry.Connection.cotangentCov_dualPairing
-    (Geometry.Connection.LeviCivita riemannianMetric) hθ
+    (Geometry.Connection.leviCivitaConnection riemannianMetric) hθ
     (mdifferentiableAt_spaceVectorField x w) (spaceVectorField v x)
   have he : (fun y : Hyperboloid E =>
       mvfderiv 𝓘(ℝ, E) (fun z => Real.log (nullHeight (ξ : E) z)) y (spaceVectorField w y)) =
@@ -278,10 +283,7 @@ theorem hessFun_mul_log_time_sub_inner_scaleMetric
       (fun y => Real.log (y.time - inner ℝ (ξ : E) y.space)) x v w =
       Geometry.Operator.hessFun riemannianMetric
         (fun y => Real.log (y.time - inner ℝ (ξ : E) y.space)) x v w := by
-    rw [Geometry.Connection.hessFun_eq_abstract _ hf,
-      Geometry.Connection.hessFun_eq_abstract _ hf]
-    simp only [Geometry.Connection.abstractHessian, Geometry.Connection.LeviCivita,
-      Geometry.Connection.lcConn_scaleMetric]
+    rw [Geometry.Operator.hessFun_scaleMetric]
   change Geometry.Operator.hessFun
     (scaleMetric (c ^ 2) (sq_pos_of_pos hc) riemannianMetric)
     (c • (fun y => Real.log (y.time - inner ℝ (ξ : E) y.space))) x v w = _

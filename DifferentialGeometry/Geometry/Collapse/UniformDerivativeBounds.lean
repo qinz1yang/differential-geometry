@@ -1,9 +1,61 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Collapse.CompactBounds
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeGrowth
+public import DifferentialGeometry.Analysis.Calculus.UniformInversePowerBounds
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Curvature
+
+section
+open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Measure MeasureTheory DifferentialGeometry.Topology.ThreeManifold
+open scoped Bundle ENNReal
+
+namespace DifferentialGeometry.Geometry.Collapse
+universe u
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+@[instance_reducible] private noncomputable def carrierPseudoEMetric (W : CompactCarrier.{u})
+    (g : SmoothRiemannianMetric W.model W.Carrier) : PseudoEMetricSpace W.Carrier :=
+  letI : Bundle.RiemannianBundle (fun x : W.Carrier => TangentSpace W.model x) :=
+    ⟨g.toRiemannianMetric⟩
+  letI : (x : W.Carrier) → InnerProductSpace ℝ (TangentSpace W.model x) := fun x =>
+    InnerProductSpace.ofCoreOfTopology (g.toRiemannianMetric.toCore x)
+      (g.toRiemannianMetric.continuousAt x) (g.toRiemannianMetric.isVonNBounded x)
+  letI : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
+      (fun x : W.Carrier => TangentSpace W.model x) :=
+    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
+  PseudoEMetricSpace.ofRiemannianMetric W.model W.Carrier
+
+theorem exists_radius_bound_of_volume_lower (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
+    (w : ℝ) (hw : 0 < w) :
+    ∃ R : ℝ, 0 < R ∧ ∀ (p : W.Carrier) (r : ℝ), 0 < r →
+      ENNReal.ofReal (w * r ^ 3) ≤ ballVolume g p r → r ≤ R := by
+  let : MeasurableSpace W.Carrier := borel W.Carrier
+  have : BorelSpace W.Carrier := ⟨rfl⟩
+  let μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure W.model W.Carrier g
+  have : IsFiniteMeasure μ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
+  let hPseudo : PseudoEMetricSpace W.Carrier := carrierPseudoEMetric W g
+  have hball (p : W.Carrier) (r : ℝ) : ballVolume g p r =
+      μ (Metric.eball p (ENNReal.ofReal r)) := by
+    change μ (riemannianBallOf g p r) = μ (Metric.eball p (ENNReal.ofReal r))
+    congr 1
+    ext y
+    rw [riemannianBallOf, Metric.mem_eball, edist_comm]
+    rfl
+  obtain ⟨R, hR, hbound⟩ := MeasureTheory.exists_radius_bound_of_volume_lower μ hw
+  refine ⟨R, hR, ?_⟩
+  intro p r hr hvol
+  exact hbound p r hr (by simpa only [hball p r] using hvol)
+
+end DifferentialGeometry.Geometry.Collapse
+end
+
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
@@ -15,63 +67,53 @@ theorem exists_common_curvature_derivative_bound_for_families (K : ℕ)
     (R : ℕ → ℝ → ℝ) (B : ℕ → ℝ)
     (hR : ∀ j w, 0 < R j w) (hB : ∀ j, 0 ≤ B j)
     (radius_bound : ∀ j (i : ι j) (p : (W j i).Carrier) (w r : ℝ), 0 < w →
-      w < euclideanThreeUnitBallVolume → 0 < r →
-      ENNReal.ofReal r < curvatureRadius (g j i) p →
-      ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j i) p r → r ≤ R j w)
+      w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < r →
+      ENNReal.ofReal r < CurvatureRadius.curvatureRadius (g j i) p →
+      ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g j i) p r → r ≤ R j w)
     (derivative_bound : ∀ j (i : ι j) (k : ℕ), k ≤ K → ∀ p : (W j i).Carrier,
       curvatureDerivativeNorm (g j i) k p ≤ B j)
-    (eventual_bound : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
+    (eventual_bound : ∀ w : ℝ, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j, N ≤ j → ∀ (i : ι j) (p : (W j i).Carrier) (r : ℝ), 0 < r →
-          ENNReal.ofReal r < curvatureRadius (g j i) p →
-          ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j i) p r →
+          ENNReal.ofReal r < CurvatureRadius.curvatureRadius (g j i) p →
+          ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g j i) p r →
           ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (g j i) p r,
             curvatureDerivativeNorm (g j i) k q ≤ C * (r ^ (k + 2))⁻¹) :
     ∃ A : ℝ → ℝ,
       (∀ w, 0 < w → 0 < A w) ∧
-      ∀ j (i : ι j) (w₀ : ℝ), 0 < w₀ → curvatureDerivativesControlled (g j i) K A w₀ := by
+      ∀ j (i : ι j) (w₀ : ℝ), 0 < w₀ → CurvatureRadius.VolumeScale.curvatureDerivativesControlled (g j i) K A w₀ := by
   classical
-  choose! N C hCpos hbound using eventual_bound
-  let D : ℕ → ℝ → ℝ := fun j w => B j * (max 1 (R j w)) ^ (K + 2)
-  have hD : ∀ j w, 0 ≤ D j w := fun j w =>
-    mul_nonneg (hB j) (pow_nonneg (le_trans (hR j w).le (le_max_right _ _)) _)
-  let A : ℝ → ℝ := fun w =>
-    if 0 < w ∧ w < euclideanThreeUnitBallVolume then
-      max (C w) (∑ i ∈ Finset.range (N w), D i w) + 1 else 1
-  refine ⟨A, ?_, ?_⟩
-  · intro w hw
-    simp only [A]
-    split_ifs with h
-    · have : 0 ≤ max (C w) (∑ i ∈ Finset.range (N w), D i w) :=
-        le_max_of_le_right (Finset.sum_nonneg fun i _ => hD i w)
-      linarith
-    · exact one_pos
-  · intro j i w₀ hw₀ p w r hw₀w hwc hr hrR hv k hk q hq
-    have hw : 0 < w := lt_of_lt_of_le hw₀ hw₀w
-    have hA : A w = max (C w) (∑ i ∈ Finset.range (N w), D i w) + 1 := by
-      simp only [A, if_pos (And.intro hw hwc)]
-    rw [hA]
-    have hrk : 0 < r ^ (k + 2) := pow_pos hr _
-    rcases le_or_gt (N w) j with hj | hj
-    · have htail := hbound w hw hwc j hj i p r hr hrR hv k hk q hq
-      refine le_trans htail ?_
-      apply mul_le_mul_of_nonneg_right _ (inv_nonneg.2 hrk.le)
-      have : C w ≤ max (C w) (∑ i ∈ Finset.range (N w), D i w) := le_max_left _ _
-      linarith
-    · have h1 := derivative_bound j i k hk q
-      refine le_trans h1 ?_
-      rw [le_mul_inv_iff₀ hrk]
-      have hrR' : r ≤ R j w := radius_bound j i p w r hw hwc hr hrR hv
-      have hr1 : r ≤ max 1 (R j w) := le_trans hrR' (le_max_right _ _)
-      have hpow : r ^ (k + 2) ≤ (max 1 (R j w)) ^ (K + 2) := by
-        calc r ^ (k + 2) ≤ (max 1 (R j w)) ^ (k + 2) := pow_le_pow_left₀ hr.le hr1 _
-          _ ≤ (max 1 (R j w)) ^ (K + 2) := pow_le_pow_right₀ (le_max_left _ _) (by omega)
-      have hDj : B j * r ^ (k + 2) ≤ D j w := mul_le_mul_of_nonneg_left hpow (hB j)
-      have hsum : D j w ≤ ∑ i ∈ Finset.range (N w), D i w :=
-        Finset.single_le_sum (fun i _ => hD i w) (Finset.mem_range.2 hj)
-      have : ∑ i ∈ Finset.range (N w), D i w ≤ max (C w) (∑ i ∈ Finset.range (N w), D i w) :=
-        le_max_right _ _
-      linarith
+  let X : ℕ → Type _ := fun j => Σ i : ι j, (W j i).Carrier × (W j i).Carrier
+  let f : (j : ℕ) → (k : ℕ) → X j → ℝ := fun j k x =>
+    curvatureDerivativeNorm (g j x.1) k x.2.2
+  let P : (j : ℕ) → X j → ℝ → ℝ → Prop := fun j x w r =>
+    0 < R j w ∧ w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume ∧
+      ENNReal.ofReal r < CurvatureRadius.curvatureRadius (g j x.1) x.2.1 ∧
+      ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g j x.1) x.2.1 r ∧
+      x.2.2 ∈ riemannianBallOf (g j x.1) x.2.1 r
+  have hf : ∀ j k, k ≤ K → ∀ x : X j, f j k x ≤ B j := by
+    intro j k hk x
+    exact derivative_bound j x.1 k hk x.2.2
+  have heventual : ∀ w, 0 < w → ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
+      ∀ j, N ≤ j → ∀ k, k ≤ K → ∀ (x : X j) (r : ℝ), 0 < r → r ≤ R j w →
+        P j x w r → f j k x ≤ C * (r ^ (k + 2))⁻¹ := by
+    intro w hw
+    by_cases hwc : w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume
+    · obtain ⟨N, C, hC, h⟩ := eventual_bound w hw hwc
+      refine ⟨N, C, hC, ?_⟩
+      intro j hj k hk x r hr _ hP
+      exact h j hj x.1 x.2.1 r hr hP.2.2.1 hP.2.2.2.1 k hk x.2.2 hP.2.2.2.2
+    · refine ⟨0, 1, by norm_num, ?_⟩
+      intro j _ k hk x r hr hrR hP
+      exact (hwc hP.2.1).elim
+  obtain ⟨A, hApos, hA⟩ :=
+    DifferentialGeometry.Analysis.exists_uniform_inverse_power_bound_of_eventual_on
+      K X f R B P hB hf heventual
+  refine ⟨A, hApos, ?_⟩
+  intro j i w₀ hw₀ p w r hw₀w hwc hr hcurv hvol k hk q hq
+  have hw : 0 < w := lt_of_lt_of_le hw₀ hw₀w
+  have hrR : r ≤ R j w := radius_bound j i p w r hw hwc hr hcurv hvol
+  exact hA w hw j k hk ⟨i, p, q⟩ r hr hrR ⟨hR j w, hwc, hcurv, hvol, hq⟩
 
 theorem exists_common_curvature_derivative_bound_of_volume_tests (K : ℕ)
     (W : ℕ → CompactCarrier.{u})
@@ -79,21 +121,21 @@ theorem exists_common_curvature_derivative_bound_of_volume_tests (K : ℕ)
     (R : ℕ → ℝ → ℝ) (B : ℕ → ℝ)
     (hR : ∀ j w, 0 < R j w) (hB : ∀ j, 0 ≤ B j)
     (radius_bound : ∀ j (p : (W j).Carrier) (w r : ℝ), 0 < w →
-      w < euclideanThreeUnitBallVolume → 0 < r →
-      ENNReal.ofReal r < curvatureRadius (g j) p →
-      ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j) p r → r ≤ R j w)
+      w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume → 0 < r →
+      ENNReal.ofReal r < CurvatureRadius.curvatureRadius (g j) p →
+      ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g j) p r → r ≤ R j w)
     (derivative_bound : ∀ j (k : ℕ), k ≤ K → ∀ p : (W j).Carrier,
       curvatureDerivativeNorm (g j) k p ≤ B j)
-    (eventual_bound : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
+    (eventual_bound : ∀ w : ℝ, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j, N ≤ j → ∀ (p : (W j).Carrier) (r : ℝ), 0 < r →
-          ENNReal.ofReal r < curvatureRadius (g j) p →
-          ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j) p r →
+          ENNReal.ofReal r < CurvatureRadius.curvatureRadius (g j) p →
+          ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g j) p r →
           ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (g j) p r,
             curvatureDerivativeNorm (g j) k q ≤ C * (r ^ (k + 2))⁻¹) :
     ∃ A : ℝ → ℝ,
       (∀ w, 0 < w → 0 < A w) ∧
-      ∀ j (w₀ : ℝ), 0 < w₀ → curvatureDerivativesControlled (g j) K A w₀ := by
+      ∀ j (w₀ : ℝ), 0 < w₀ → CurvatureRadius.VolumeScale.curvatureDerivativesControlled (g j) K A w₀ := by
   exact exists_common_curvature_derivative_bound_for_families K (fun _ => Unit)
     (fun j _ => W j) (fun j _ => g j) R B hR hB
     (fun j _ => radius_bound j) (fun j _ => derivative_bound j)
@@ -107,38 +149,37 @@ theorem exists_common_curvature_derivative_bound (K : ℕ)
     (g : (j : ℕ) → SmoothRiemannianMetric (W j).model (W j).Carrier)
     (R B : ℕ → ℝ) (hR : ∀ j, 0 < R j) (hB : ∀ j, 0 ≤ B j)
     (radius_bound : ∀ j (p : (W j).Carrier) (r : ℝ), 0 < r →
-      ENNReal.ofReal r < curvatureRadius (g j) p → r ≤ R j)
+      ENNReal.ofReal r < CurvatureRadius.curvatureRadius (g j) p → r ≤ R j)
     (derivative_bound : ∀ j (k : ℕ), k ≤ K → ∀ p : (W j).Carrier,
       curvatureDerivativeNorm (g j) k p ≤ B j)
-    (eventual_bound : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
+    (eventual_bound : ∀ w : ℝ, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j, N ≤ j → ∀ (p : (W j).Carrier) (r : ℝ), 0 < r →
-          ENNReal.ofReal r < curvatureRadius (g j) p →
-          ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j) p r →
+          ENNReal.ofReal r < CurvatureRadius.curvatureRadius (g j) p →
+          ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g j) p r →
           ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (g j) p r,
             curvatureDerivativeNorm (g j) k q ≤ C * (r ^ (k + 2))⁻¹) :
     ∃ A : ℝ → ℝ,
       (∀ w, 0 < w → 0 < A w) ∧
-      ∀ j (w₀ : ℝ), 0 < w₀ → curvatureDerivativesControlled (g j) K A w₀ := by
+      ∀ j (w₀ : ℝ), 0 < w₀ → CurvatureRadius.VolumeScale.curvatureDerivativesControlled (g j) K A w₀ := by
   exact exists_common_curvature_derivative_bound_of_volume_tests K W g (fun j _ => R j) B
     (fun j _ => hR j) hB (fun j p _ r _ _ hr hρ _ => radius_bound j p r hr hρ)
     derivative_bound eventual_bound
-
 
 theorem exists_common_curvature_derivative_bound_of_eventual (K : ℕ)
     (ι : ℕ → Type*) [∀ j, Finite (ι j)]
     (W : (j : ℕ) → ι j → CompactCarrier.{u})
     (g : (j : ℕ) → (i : ι j) → SmoothRiemannianMetric (W j i).model (W j i).Carrier)
-    (eventual_bound : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
+    (eventual_bound : ∀ w : ℝ, 0 < w → w < CurvatureRadius.VolumeScale.euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∃ C : ℝ, 0 < C ∧
         ∀ j, N ≤ j → ∀ (i : ι j) (p : (W j i).Carrier) (r : ℝ), 0 < r →
-          ENNReal.ofReal r < curvatureRadius (g j i) p →
-          ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (g j i) p r →
+          ENNReal.ofReal r < CurvatureRadius.curvatureRadius (g j i) p →
+          ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (g j i) p r →
           ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf (g j i) p r,
             curvatureDerivativeNorm (g j i) k q ≤ C * (r ^ (k + 2))⁻¹) :
     ∃ A : ℝ → ℝ,
       (∀ w, 0 < w → 0 < A w) ∧
-      ∀ j (i : ι j) (w₀ : ℝ), 0 < w₀ → curvatureDerivativesControlled (g j i) K A w₀ := by
+      ∀ j (i : ι j) (w₀ : ℝ), 0 < w₀ → CurvatureRadius.VolumeScale.curvatureDerivativesControlled (g j i) K A w₀ := by
   classical
   let _ (j : ℕ) : Fintype (ι j) := Fintype.ofFinite (ι j)
   choose b hbpos hb using fun j i => exists_bound_curvatureDerivativeNorm_of_compactSpace (g j i) K

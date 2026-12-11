@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureModelBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedShiTerminal
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtension
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -17,10 +20,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem exists_high_curvature_rescaled_curvature_derivative_bounds :
     ∃ C : ℝ → ℕ → ℝ, (∀ r m, 0 < C r m) ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-        [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT)),
-        IsSolutionOn S → TangentOrientationSection M →
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+        [T2Space (TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+        IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) → DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M →
         ∀ r A : ℝ, 0 < r → 0 ≤ A →
         ∃ Q0 : ℝ, ∃ hQ0 : 0 < Q0, ∀ x t, t ∈ Ico 0 T →
           ∀ hQ : Q0 ≤ S.scalar t x,
@@ -29,7 +32,7 @@ theorem exists_high_curvature_rescaled_curvature_derivative_bounds :
               riemannianClosedBallOf
                 (rescaledMetric S t (S.scalar t x) (hQ0.trans_le hQ) a) x r,
               ∀ m : ℕ,
-                curvDerivNorm m (rescaledMetric S t (S.scalar t x) (hQ0.trans_le hQ) s) y ≤
+                CurvatureOperator.Derivatives.curvDerivNorm m (rescaledMetric S t (S.scalar t x) (hQ0.trans_le hQ) s) y ≤
                   C r m := by
   obtain ⟨B, hB, hmodel⟩ := KappaSolutions.exists_universal_normalized_ancient_curvature_bounds.{u}
   let K : ℝ → ℝ := fun r => Real.sqrt (B (2 * r + 1))
@@ -60,9 +63,9 @@ theorem exists_high_curvature_rescaled_curvature_derivative_bounds :
     apply (Real.lt_sqrt (by norm_num)).mpr
     linarith
   have hradius : r < Real.sqrt (1 - eps) * (2 * r) := by nlinarith
-  have hregular : interior (RealTimeInterval.closedOpen 0 T hT).carrier ⊆
-      (RealTimeInterval.closedOpen 0 T hT).regular := by
-    simp only [RealTimeInterval.closedOpen, interior_Ico]
+  have hregular : interior (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).carrier ⊆
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular := by
+    simp only [Analysis.TimeInterval.RealTimeInterval.closedOpen, interior_Ico]
     exact subset_rfl
   obtain ⟨kappa, _hkappa, hmodels⟩ := closed_flow_models hT S hS o
   obtain ⟨Q0, hQ0, hQmodel⟩ := hmodels eps heps heps1
@@ -70,7 +73,7 @@ theorem exists_high_curvature_rescaled_curvature_derivative_bounds :
   intro x t ht hQ
   obtain ⟨W, _oN, _horient⟩ := hQmodel x t ht hQ
   have hwindowReg : Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆
-      (RealTimeInterval.closedOpen 0 T hT).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT).regular := by
     simpa only [interior_Icc] using (interior_mono W.window_mem).trans hregular
   constructor
   · intro s hs
@@ -89,7 +92,7 @@ theorem exists_high_curvature_rescaled_curvature_derivative_bounds :
         exact hmodel kappa W.model W.model_ancient W.model_scalar_base (2 * r + 1)
           q hq v (hv.2.trans hs.2)) m (s := s) ⟨by linarith, le_rfl⟩ hz
     have hspan : s - (s - 1) = 1 := by ring
-    have h' : curvDerivNorm m
+    have h' : CurvatureOperator.Derivatives.curvDerivNorm m
         (rescaledMetric S t (S.scalar t x) W.scalar_pos s) (W.embedding z) ≤ C r m := by
       simpa only [hspan, mul_one, Real.sqrt_one, one_pow, div_one, C, K0] using h
     exact h'.trans (le_add_of_nonneg_left zero_le_one)
@@ -97,9 +100,9 @@ theorem exists_high_curvature_rescaled_curvature_derivative_bounds :
 theorem exists_high_curvature_rescaled_curvature_bounds :
     ∃ C : ℝ → ℝ, (∀ r, 0 < C r) ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-        [T2Space (TangentBundle I3 M)] (T : ℝ) (hT : 0 < T)
-        (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT)), IsSolutionOn S → TangentOrientationSection M →
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+        [T2Space (TangentBundle DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)), IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 T hT) → DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M →
         ∀ r A : ℝ, 0 < r → 0 ≤ A →
         ∃ Q0 : ℝ, ∃ hQ0 : 0 < Q0, ∀ x t, t ∈ Ico 0 T →
           ∀ hQ : Q0 ≤ S.scalar t x,
@@ -119,6 +122,6 @@ theorem exists_high_curvature_rescaled_curvature_bounds :
   refine ⟨(hbound x t ht hQ).1, ?_⟩
   intro a ha s hs y hy
   have h := (hbound x t ht hQ).2 a ha s hs y hy 0
-  exact le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) h
+  exact Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

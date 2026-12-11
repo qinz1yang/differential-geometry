@@ -1,6 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedMassTrace
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedMassTrace
+public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
+import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedMassTrace
+
+open DifferentialGeometry.Analysis.Sobolev
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,9 +15,9 @@ open scoped ContDiff ENNReal InnerProductSpace Manifold NNReal RealInnerProductS
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -19,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev EnergyTrace.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -27,7 +33,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_continuous_dirichletHs_zero_representative
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (EnergyTrace.halfSpaceModel n) M)
     {T : ℝ} (hT : 0 < T)
     (u : timeH1 (DirichletHs q (-1)) T)
     (U₁ : timeL2 (DirichletHs q 1) T)
@@ -41,10 +47,10 @@ theorem exists_continuous_dirichletHs_zero_representative
         dirichletHsInclusion (show (-1 : ℝ) ≤ 0 by norm_num) (U t) = u.toFun t) ∧
       ∀ a b, a ∈ Icc (0 : ℝ) T → b ∈ Icc (0 : ℝ) T →
         ‖U b‖ ^ 2 - ‖U a‖ ^ 2 =
-          ∫ t in a..b, 2 * dirichletHsNegOneEquivH1Dual q (u.deriv t)
-            (dirichletHsOneEquivH1Compl q (U₁ t)) := by
-  let L := (dirichletHsOneEquivH1Compl q).toContinuousLinearEquiv.toContinuousLinearMap
-  let R := (dirichletHsNegOneRieszEquivH1Compl q).toContinuousLinearEquiv.toContinuousLinearMap
+          ∫ t in a..b, 2 * DirichletHs.dirichletHsNegOneEquivH1Dual q (u.deriv t)
+            (DirichletHs.dirichletHsOneEquivH1Compl q (U₁ t)) := by
+  let L := (DirichletHs.dirichletHsOneEquivH1Compl q).toContinuousLinearEquiv.toContinuousLinearMap
+  let R := (DirichletHs.dirichletHsNegOneRieszEquivH1Compl q).toContinuousLinearEquiv.toContinuousLinearMap
   let v := L.compLpL 2 (timeMeasure T) U₁
   have hv : v =ᵐ[timeMeasure T] fun t => L (U₁ t) := L.coeFn_compLpL U₁
   obtain ⟨w, hwi, hw, hwd⟩ := exists_timeH1_comp_clm R u
@@ -53,9 +59,9 @@ theorem exists_continuous_dirichletHs_zero_representative
     filter_upwards [hv, hfield, ae_restrict_mem measurableSet_Icc] with t hvt ht htmem
     rw [hvt, hw t htmem]
     change resolventDirichlet q
-      (H1ComplDirichletToLp q (dirichletHsOneEquivH1Compl q (U₁ t))) = R (u.toFun t)
-    rw [H1ComplDirichletToLp_dirichletHsOneEquivH1Compl,
-      ← dirichletHsNegOneRieszEquivH1Compl_inclusion_zero,
+      (H1ComplDirichletToLp q (DirichletHs.dirichletHsOneEquivH1Compl q (U₁ t))) = R (u.toFun t)
+    rw [DirichletHs.H1ComplDirichletToLp_dirichletHsOneEquivH1Compl,
+      ← DirichletHs.dirichletHsNegOneRieszEquivH1Compl_inclusion_zero,
       ← DirichletHs.dirichletHsInclusion_trans_apply, ht]
     rfl
   obtain ⟨V, hVcont, hVae, hVenergy⟩ :=
@@ -69,8 +75,8 @@ theorem exists_continuous_dirichletHs_zero_representative
     change (dirichletHsZeroEquivL2 q).symm (V t) = _
     rw [ht, hvt]
     change (dirichletHsZeroEquivL2 q).symm
-      (H1ComplDirichletToLp q (dirichletHsOneEquivH1Compl q (U₁ t))) = _
-    rw [H1ComplDirichletToLp_dirichletHsOneEquivH1Compl,
+      (H1ComplDirichletToLp q (DirichletHs.dirichletHsOneEquivH1Compl q (U₁ t))) = _
+    rw [DirichletHs.H1ComplDirichletToLp_dirichletHsOneEquivH1Compl,
       LinearIsometryEquiv.symm_apply_apply]
   have heq : (fun t => dirichletHsInclusion (show (-1 : ℝ) ≤ 0 by norm_num) (U t))
       =ᵐ[timeMeasure T] u.toFun := by
@@ -91,7 +97,7 @@ theorem exists_continuous_dirichletHs_zero_representative
       uIoc_subset_uIcc.trans (uIcc_subset_Icc ha hb)
     filter_upwards [ae_mono (Measure.restrict_mono hsub le_rfl) hv,
       ae_mono (Measure.restrict_mono hsub le_rfl) hwd] with t hvt hwt
-    rw [hvt, hwt, dirichletHsNegOneEquivH1Dual_apply, real_inner_comm]
+    rw [hvt, hwt, DirichletHs.dirichletHsNegOneEquivH1Dual_apply, real_inner_comm]
     rfl
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

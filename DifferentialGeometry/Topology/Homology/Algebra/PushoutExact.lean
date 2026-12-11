@@ -1,19 +1,21 @@
-import Mathlib.Algebra.Homology.ShortComplex.ShortExact
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+module
+
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
 noncomputable section
-namespace DifferentialGeometry.ShortComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra
 variable {C : Type*} [Category* C] [Abelian C]
   {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {r : X ⟶ Z} {s : Y ⟶ Z}
   (sq : IsPushout f g r s)
 
-
 abbrev pushoutShortComplex : ShortComplex C :=
   ShortComplex.mk (biprod.lift f (-g)) (biprod.desc r s) (by
     rw [biprod.lift_desc, Preadditive.neg_comp, sq.w, add_neg_cancel])
-
 
 def pushoutSumIsCokernel :
     IsColimit (CokernelCofork.ofπ (pushoutShortComplex sq).g (pushoutShortComplex sq).zero) :=
@@ -37,4 +39,4 @@ theorem pushoutShortExact [Mono f] : (pushoutShortComplex sq).ShortExact where
     exact mono_of_mono_fac (show (pushoutShortComplex sq).f ≫ biprod.fst = f from biprod.lift_fst _ _)
   epi_g := epi_of_isColimit_cofork (pushoutSumIsCokernel sq)
 
-end DifferentialGeometry.ShortComplex
+end DifferentialGeometry.Topology.Homology.Algebra

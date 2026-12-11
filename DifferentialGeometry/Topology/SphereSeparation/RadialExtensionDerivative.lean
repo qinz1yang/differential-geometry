@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.SphereSeparation.GlobalNormalAdjugate
-import DifferentialGeometry.Topology.SphereSeparation.NormalizeDerivative
-import Mathlib.Geometry.Manifold.Algebra.Structures
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import DifferentialGeometry.Topology.SphereSeparation.GlobalNormalAdjugate
+public import DifferentialGeometry.Topology.SphereSeparation.NormalizeDerivative
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.RadialExtension
+
+@[expose] public section
 
 open Function Set
 open scoped ContDiff Manifold Topology Matrix.Norms.Elementwise
@@ -225,21 +230,14 @@ theorem radialExtensionDerivative_eq_comp
         (mfderiv (modelWithCornersSelf ℝ EuclideanThree)
           (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2)))
           puncturedRadialProjection (spherePointInPunctured x)) := by
-  let y := spherePointInPunctured x
-  have he' : MDifferentiableAt
-      (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2)))
-      (modelWithCornersSelf ℝ EuclideanThree)
-      e (puncturedRadialProjection y) :=
-    he.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hp : MDifferentiableAt (modelWithCornersSelf ℝ EuclideanThree)
-      (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2)))
-      puncturedRadialProjection y :=
-    contMDiff_puncturedRadialProjection.contMDiffAt.mdifferentiableAt (by simp)
-  have hcomp := mfderiv_comp y he' hp
-  rw [puncturedRadialProjection_spherePoint] at hcomp
-  rw [radialExtensionDerivative, puncturedRadialExtension]
-  rw [mvfderiv, hcomp]
-  rfl
+  let _ : Fact (Module.finrank ℝ EuclideanThree = 2 + 1) := ⟨by
+    norm_num [EuclideanThree, Module.finrank_fin_fun]⟩
+  change DifferentialGeometry.Geometry.Submanifold.radialExtensionDerivative e x =
+    (mvfderiv (𝓡 2) e x).comp
+      (mfderiv (modelWithCornersSelf ℝ EuclideanThree) (𝓡 2)
+        DifferentialGeometry.Geometry.Submanifold.puncturedRadialProjection
+        (DifferentialGeometry.Geometry.Submanifold.puncturedPoint x))
+  exact DifferentialGeometry.Geometry.Submanifold.radialExtensionDerivative_eq_comp he x
 
 theorem radialExtensionDerivative_apply_self
     {e : SphereTwo → EuclideanThree}
@@ -373,59 +371,27 @@ theorem radialExtensionDerivative_eq_fderiv_total
     (x : SphereTwo) :
     radialExtensionDerivative e x =
       fderiv ℝ (totalRadialExtension e) (x : EuclideanThree) := by
-  let y := spherePointInPunctured x
-  have hdiff : MDifferentiableAt (modelWithCornersSelf ℝ EuclideanThree)
-      (modelWithCornersSelf ℝ EuclideanThree)
-      (puncturedRadialExtension e) y :=
-    (contMDiff_puncturedRadialExtension he).contMDiffAt.mdifferentiableAt
-      (by simp)
-  rw [radialExtensionDerivative]
-  change mvfderiv (modelWithCornersSelf ℝ EuclideanThree)
-    (puncturedRadialExtension e) y = _
-  rw [hdiff.mvfderiv]
-  simp only [writtenInExtChartAt, extChartAt,
-    OpenPartialHomeomorph.extend, modelWithCornersSelf_partialEquiv,
-    PartialEquiv.trans_refl, PartialHomeomorph.toFun_eq_coe,
-    OpenPartialHomeomorph.coe_toPartialHomeomorph,
-    PartialHomeomorph.coe_toPartialEquiv_symm,
-    OpenPartialHomeomorph.coe_toPartialHomeomorph_symm,
-    modelWithCornersSelf_coe, range_id, fderivWithin_univ,
-    chartAt_self_eq]
-  change fderiv ℝ
-      (puncturedRadialExtension e ∘
-        ⇑(chartAt EuclideanThree y).symm)
-      (x : EuclideanThree) =
-        fderiv ℝ (totalRadialExtension e) (x : EuclideanThree)
-  have hchart :
-      (Subtype.val ∘ ⇑(chartAt EuclideanThree y).symm) =ᶠ[
-        nhds (x : EuclideanThree)] id := by
-    have hraw :=
-      (TopologicalSpace.Opens.chartAt_subtype_val_symm_eventuallyEq
-        (H := EuclideanThree) puncturedEuclideanThree (x := y)).symm
-    have hamb : chartAt EuclideanThree (y : EuclideanThree) =
-        OpenPartialHomeomorph.refl EuclideanThree :=
-      @chartAt_self_eq EuclideanThree _ (y : EuclideanThree)
-    rw [hamb] at hraw
-    simpa [OpenPartialHomeomorph.refl_apply, Function.comp_def,
-      y, spherePointInPunctured] using hraw
-  have heq :
-      (puncturedRadialExtension e ∘
-        ⇑(chartAt EuclideanThree y).symm) =ᶠ[
-          nhds (x : EuclideanThree)] totalRadialExtension e := by
-    filter_upwards [hchart] with z hz
-    have hz' : (((chartAt EuclideanThree y).symm z :
-        puncturedEuclideanThree) : EuclideanThree) = z := by
-      simpa [Function.comp_def] using hz
-    have hz0 : z ≠ 0 := by
-      rw [← hz']
-      exact (chartAt EuclideanThree y).symm z |>.property
-    change e (puncturedRadialProjection
-      ((chartAt EuclideanThree y).symm z)) = e (radialProjection z)
-    congr 1
-    apply Subtype.ext
-    rw [coe_radialProjection_of_ne_zero z hz0]
-    exact congrArg NormedSpace.normalize hz'
-  exact heq.fderiv_eq
+  let _ : Fact (Module.finrank ℝ EuclideanThree = 2 + 1) := ⟨by
+    norm_num [EuclideanThree, Module.finrank_fin_fun]⟩
+  have hfun : totalRadialExtension e =ᶠ[𝓝 (x : EuclideanThree)]
+      DifferentialGeometry.Geometry.Submanifold.radialExtension e := by
+    filter_upwards [isOpen_compl_singleton.mem_nhds (ne_zero_of_mem_unit_sphere x)] with z hz
+    have hz0 : z ≠ 0 := by simpa using hz
+    have hsub : radialProjection z =
+        ⟨NormedSpace.normalize z,
+          mem_sphere_zero_iff_norm.mpr (NormedSpace.norm_normalize hz0)⟩ := by
+      apply Subtype.ext
+      exact coe_radialProjection_of_ne_zero z hz0
+    rw [totalRadialExtension, hsub,
+      DifferentialGeometry.Geometry.Submanifold.radialExtension_of_ne_zero e hz0]
+  have h1 : radialExtensionDerivative e x = fderiv ℝ
+      (DifferentialGeometry.Geometry.Submanifold.radialExtension e)
+      (x : EuclideanThree) := by
+    change DifferentialGeometry.Geometry.Submanifold.radialExtensionDerivative e x =
+      fderiv ℝ (DifferentialGeometry.Geometry.Submanifold.radialExtension e)
+        (x : EuclideanThree)
+    exact DifferentialGeometry.Geometry.Submanifold.radialExtensionDerivative_eq_fderiv he x
+  rw [h1, ← hfun.fderiv_eq]
 
 theorem contMDiff_radialExtensionDerivative
     {e : SphereTwo → EuclideanThree}
@@ -504,8 +470,8 @@ theorem contMDiff_coordinateEmbeddedSphereAdjugateNormal
       (fun A : EuclideanThree →L[ℝ] EuclideanThree ↦
         coordinateMatrix A i j) := by
     intro i j
-    exact (contDiff_apply ℝ ℝ j).comp
-      ((contDiff_apply ℝ (Fin 3 → ℝ) i).comp coordinateMatrix.contDiff)
+    exact (contDiff_apply ℝ (fun _ => ℝ) j).comp
+      ((contDiff_apply ℝ (fun _ => (Fin 3 → ℝ)) i).comp coordinateMatrix.contDiff)
   have hadjAmbient : ∀ i j : Fin 3, ContDiff ℝ ∞
       (fun A : EuclideanThree →L[ℝ] EuclideanThree ↦
         (coordinateMatrix A).adjugate i j) := by
@@ -547,7 +513,7 @@ theorem contMDiff_coordinateEmbeddedSphereAdjugateNormal
     exact (hadjAmbient i j).comp_contMDiff
       (contMDiff_radialExtensionDerivative he)
   have hx := contMDiff_sphereCoordinates
-  rw [contMDiff_pi_space]
+  rw [contMDiff_pi_module_iff]
   intro i
   change ContMDiff
     (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2)))
@@ -556,7 +522,7 @@ theorem contMDiff_coordinateEmbeddedSphereAdjugateNormal
       ∑ j, (coordinateMatrix (radialExtensionDerivative e x)).adjugate j i *
         e3coord (x : EuclideanThree) j)
   exact ContMDiff.sum fun j _ ↦
-    (hadj j i).mul ((contDiff_apply ℝ ℝ j).contMDiff.comp hx)
+    (hadj j i).mul ((contDiff_apply ℝ (fun _ => ℝ) j).contMDiff.comp hx)
 
 theorem contMDiff_embeddedSphereAdjugateNormal
     {e : SphereTwo → EuclideanThree}

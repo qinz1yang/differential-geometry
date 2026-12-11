@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+
+public section
 
 open Set
 

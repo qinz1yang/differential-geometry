@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricLink
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
+
+@[expose] public section
 
 open Set Topology
 
@@ -127,14 +130,8 @@ structure IsConeBase (p : E) (L : Geometry.SimplicialComplex ℝ E) : Prop where
   indep : ∀ σ ∈ L.faces, AffineIndependent ℝ ((↑) : (insert p (σ : Set E) : Set E) → E)
   radial : IsRadiallyInjective p L.space
 
-theorem mem_openSimplex_singleton (p : E) : p ∈ openSimplex ({p} : Finset E) :=
+theorem mem_openSimplex_singleton (p : E) : p ∈ Analysis.Convex.openSimplex ({p} : Finset E) :=
   ⟨fun _ => 1, fun _ _ => one_pos, by simp, by simp⟩
-
-theorem mem_of_mem_convexHull_of_singleton_mem (K : Geometry.SimplicialComplex ℝ E) {p : E}
-    (hp : {p} ∈ K.faces) {t : Finset E} (ht : t ∈ K.faces)
-    (h : p ∈ convexHull ℝ (t : Set E)) : p ∈ t :=
-  Finset.singleton_subset_iff.mp
-    (face_subset_of_mem_openSimplex_of_mem_convexHull K hp ht (mem_openSimplex_singleton p) h)
 
 theorem notMem_convexHull_of_affineIndependent_insert [DecidableEq E] {p : E} {σ : Finset E}
     (hpσ : p ∉ σ) (h : AffineIndependent ℝ ((↑) : {x // x ∈ (insert p σ : Finset E)} → E)) :
@@ -192,7 +189,7 @@ theorem not_radial_lt_one_geometricLink {x y : E}
     · exact absurd (h ▸ hv) hpu
     · exact h
   have hyσ : y ∈ convexHull ℝ (σ : Set E) :=
-    convexHull_mono (Finset.coe_subset.mpr huσ) (openSimplex_subset_convexHull u hyu)
+    convexHull_mono (Finset.coe_subset.mpr huσ) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hyu)
   have hzero : weights (insert p σ) y p = 0 :=
     weights_eq_zero_of_subset_of_notMem (K.indep hins) (Finset.subset_insert p σ) hyσ
       (Finset.mem_insert_self p σ) hpσ
@@ -236,7 +233,7 @@ theorem exists_ray_mem_geometricLink_space_of_mem_closedStar (hp : {p} ∈ K.fac
     (hy : y ∈ closedStar K p) (hyp : y ≠ p) :
     ∃ s : ℝ, 0 < s ∧ p + s • (y - p) ∈ (SimplicialComplex.geometricLink K {p}).space := by
   obtain ⟨t, ⟨ht, hpt⟩, hyt⟩ := mem_iUnion₂.mp hy
-  have hpt' : p ∈ t := mem_of_mem_convexHull_of_singleton_mem K hp ht hpt
+  have hpt' : p ∈ t := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hp ht).mp hpt
   rw [← Finset.insert_erase hpt'] at hyt
   obtain ⟨s, hs, hmem⟩ := exists_ray_mem_convexHull_of_mem_convexHull_insert hyt hyp
   refine ⟨s, hs, Geometry.SimplicialComplex.mem_space_iff.mpr ⟨t.erase p, ?_, hmem⟩⟩

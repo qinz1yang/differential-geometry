@@ -1,22 +1,24 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.LocalComposition
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
-import Mathlib.Topology.Order.ProjIcc
+module
+
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.LocalComposition
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Integral.L2
 
 variable {ι : Type*}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 @[simp] theorem scalarH1ToContinuous_one
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
-    scalarH1ToContinuous g (ccTensorToHs g 0 1 (scalarCc g 1)) = 1 := by
+    scalarH1ToContinuous g (TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (scalarCc g 1)) = 1 := by
   ext x
   simp only [scalarH1ToContinuous_apply_ccTensorToHs, scalar0_scalarCc,
     ContinuousMap.one_apply]
@@ -24,57 +26,54 @@ private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 def scalarH1TimeCoordinate
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
-    ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 1) →L[ℝ]
-      PiLp 2 (fun _ : Option ι => TensorHs g 0 0 1) :=
-  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Option ι => TensorHs g 0 0 1)).symm.toContinuousLinearMap.comp
+    ℝ × PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1) →L[ℝ]
+      PiLp 2 (fun _ : Option ι => Tensor.SobolevScale.TensorHs g 0 0 1) :=
+  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Option ι => Tensor.SobolevScale.TensorHs g 0 0 1)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi fun j => match j with
       | none => ((ContinuousLinearMap.id ℝ ℝ).smulRight
-          (ccTensorToHs g 0 1 (scalarCc g 1))).comp (ContinuousLinearMap.fst ℝ ℝ _)
-      | some i => (PiLp.proj 2 (fun _ : ι => TensorHs g 0 0 1) i).comp
+          (TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (scalarCc g 1))).comp (ContinuousLinearMap.fst ℝ ℝ _)
+      | some i => (PiLp.proj 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1) i).comp
         (ContinuousLinearMap.snd ℝ ℝ _))
 
 @[simp] theorem scalarH1TimeCoordinate_none
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
-    (p : ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) :
-    scalarH1TimeCoordinate g p none = p.1 • ccTensorToHs g 0 1 (scalarCc g 1) := rfl
+    (p : ℝ × PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) :
+    scalarH1TimeCoordinate g p none = p.1 • TensorHilbert.CovariantJet.ccTensorToHs g 0 1 (scalarCc g 1) := rfl
 
 @[simp] theorem scalarH1TimeCoordinate_some
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
-    (p : ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) (i : ι) :
+    (p : ℝ × PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) (i : ι) :
     scalarH1TimeCoordinate g p (some i) = p.2 i := rfl
 
 theorem scalarH1TimeCoordinate_eval_none [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
-    (p : ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) (x : M) :
+    (p : ℝ × PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) (x : M) :
     scalarH1PiToContinuous g (scalarH1TimeCoordinate g p) x none = p.1 := by
   simp only [scalarH1PiToContinuous_apply, scalarH1TimeCoordinate_none, map_smul,
     scalarH1ToContinuous_one, ContinuousMap.smul_apply, ContinuousMap.one_apply, smul_eq_mul, mul_one]
 
 theorem scalarH1TimeCoordinate_eval_some [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
-    (p : ℝ × PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) (x : M) (i : ι) :
+    (p : ℝ × PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) (x : M) (i : ι) :
     scalarH1PiToContinuous g (scalarH1TimeCoordinate g p) x (some i) =
       scalarH1ToContinuous g (p.2 i) x := rfl
 
 end DifferentialGeometry.Analysis.Spectral
 
 namespace DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-  [BoundarylessManifold 𝓘(ℝ, ℝ) M]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem exists_scalarH1_time_composition_on_ball
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
     (F : (Option ι → ℝ) → ℝ) {U : Set (Option ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
-    (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1))
+    (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1))
     (hu0 : Set.range (scalarH1PiToContinuous g (scalarH1TimeCoordinate g (t0, u0))) ⊆ U) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ C : ℝ≥0,
-      ∃ N : Metric.ball (t0, u0) δ → TensorHs g 0 0 1,
+      ∃ N : Metric.ball (t0, u0) δ → Tensor.SobolevScale.TensorHs g 0 0 1,
         LipschitzWith C N ∧
         (∀ p ∈ Metric.ball (t0, u0) δ,
           Set.range (scalarH1PiToContinuous g (scalarH1TimeCoordinate g p)) ⊆ U) ∧
@@ -112,31 +111,27 @@ end DifferentialGeometry.Analysis.Spectral
 
 end
 
-
 noncomputable section
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-  [BoundarylessManifold 𝓘(ℝ, ℝ) M]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 theorem exists_scalarH1_time_composition_on_symmetric_time_interval
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
     (F : (Option ι → ℝ) → ℝ) {U : Set (Option ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
-    (t₀ : ℝ) (u₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 1))
+    (t₀ : ℝ) (u₀ : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1))
     (hu₀ : Set.range (scalarH1PiToContinuous g (scalarH1TimeCoordinate g (t₀, u₀))) ⊆ U) :
     ∃ R : ℝ, 0 < R ∧ ∃ C : ℝ≥0,
-      ∃ N : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R →
-        TensorHs g 0 0 1,
+      ∃ N : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R →
+        Tensor.SobolevScale.TensorHs g 0 0 1,
       LipschitzWith C (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R => N p.1 p.2) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R => N p.1 p.2) ∧
       (∀ t ∈ Set.Icc (-R) R,
-        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R,
+        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R,
         Set.range (scalarH1PiToContinuous g (scalarH1TimeCoordinate g (t₀ + t, u₀ + u))) ⊆ U) ∧
       ∀ t ∈ Set.Icc (-R) R, ∀ u x,
         scalarH1ToContinuous g (N t u) x = F (fun j => match j with
@@ -147,7 +142,7 @@ theorem exists_scalarH1_time_composition_on_symmetric_time_interval
   let R := δ / 2
   have hR : 0 < R := half_pos hδ
   have hRR : -R ≤ R := by linarith
-  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R
+  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R
   have hmap (p : ℝ × S) :
       (t₀ + (Set.projIcc (-R) R hRR p.1 : ℝ), u₀ + p.2.1) ∈
         Metric.ball (t₀, u₀) δ := by
@@ -190,20 +185,19 @@ theorem exists_scalarH1_time_composition_on_symmetric_time_interval
         rw [Set.projIcc_of_mem hRR ht]
     | some i => rfl
 
-
 theorem exists_scalarH1_time_composition_on_closedBall
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
     (F : (Option ι → ℝ) → ℝ) {U : Set (Option ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
-    (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1))
+    (t0 : ℝ) (u0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1))
     (hu0 : Set.range (scalarH1PiToContinuous g (scalarH1TimeCoordinate g (t0, u0))) ⊆ U) :
     ∃ R : ℝ, 0 < R ∧ ∃ C : ℝ≥0,
-      ∃ N : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R →
-        TensorHs g 0 0 1,
+      ∃ N : ℝ → Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R →
+        Tensor.SobolevScale.TensorHs g 0 0 1,
       LipschitzWith C (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R => N p.1 p.2) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R => N p.1 p.2) ∧
       (∀ t ∈ Set.Icc (0 : ℝ) R,
-        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R,
+        ∀ u ∈ Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R,
         Set.range (scalarH1PiToContinuous g (scalarH1TimeCoordinate g (t0 + t, u0 + u))) ⊆ U) ∧
       ∀ t ∈ Set.Icc (0 : ℝ) R, ∀ u x,
         scalarH1ToContinuous g (N t u) x = F (fun j => match j with
@@ -212,7 +206,7 @@ theorem exists_scalarH1_time_composition_on_closedBall
   obtain ⟨δ, hδ, C, N, hN, hRange, hNe⟩ := exists_scalarH1_time_composition_on_ball g F hF hU t0 u0 hu0
   let R := δ / 2
   have hR : 0 < R := half_pos hδ
-  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R
+  let S := Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R
   have hmap (p : ℝ × S) :
       (t0 + (Set.projIcc 0 R hR.le p.1 : ℝ), u0 + p.2.1) ∈ Metric.ball (t0, u0) δ := by
     rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]

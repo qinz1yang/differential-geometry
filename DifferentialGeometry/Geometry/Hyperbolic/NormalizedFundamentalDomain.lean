@@ -1,23 +1,25 @@
-import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
-import DifferentialGeometry.Geometry.Hyperbolic.DeckRepresentation
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import DifferentialGeometry.Geometry.Metric.Isometry.Topology
-import DifferentialGeometry.Geometry.Measure.UniversalCover
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverDeckRepresentation
+public import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
+public import DifferentialGeometry.Geometry.Metric.Isometry.Topology
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff Bundle
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
-
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -25,7 +27,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace (Hyperboloid E₃) := borel (Hyperboloid E₃)
+local instance instMeasurableSpaceNormalizedFundamentalDomain : MeasurableSpace (Hyperboloid E₃) := borel (Hyperboloid E₃)
 private local instance : BorelSpace (Hyperboloid E₃) := ⟨rfl⟩
 
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] in
@@ -35,11 +37,11 @@ private theorem lifted_inner_proj [Inhabited M] [LocallyPathConnectedSpace M]
     (UniversalCover.liftedMetric (I := I) g).inner x v w =
       g.inner (UniversalCover.proj x) (mfderiv I I UniversalCover.proj x v)
         (mfderiv I I UniversalCover.proj x w) := by
-  rw [(UniversalCover.hasMFDerivAt_proj (I := I) x).mfderiv]
+  rw [(DifferentialGeometry.Topology.Covering.UniversalCover.proj_hasMFDerivAt_id (I := I) x).mfderiv]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_normalized_universal_cover_fundamental_domain_volume_eq (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -100,12 +102,12 @@ theorem exists_normalized_universal_cover_fundamental_domain_volume_eq (g : Smoo
   let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
   let pH : Hyperboloid E₃ → M := fun z => UniversalCover.proj (e z)
   have heq : (e : Hyperboloid E₃ → UniversalCover M) =
-      Riemannian.Exponential.hyperbolicComparison ĝ hĝ UniversalCover.basePoint i := by
+      DifferentialGeometry.Geometry.Exponential.hyperbolicComparison ĝ hĝ UniversalCover.basePoint i := by
     funext z
     exact normalizedUniversalCoverIsometryEquiv_apply g hg κ hκ x₀ hsec i z
   have helocal : IsLocalDiffeomorph 𝓘(ℝ, E₃) I ∞ e := by
     rw [heq]
-    exact Riemannian.Exponential.isLocalDiffeomorph_hyperbolicComparison ĝ hĝ
+    exact DifferentialGeometry.Geometry.Exponential.isLocalDiffeomorph_hyperbolicComparison ĝ hĝ
       UniversalCover.basePoint (normalized_lifted_riemannOp g κ hκ hsec) i
   have hplocal : IsLocalDiffeomorph 𝓘(ℝ, E₃) I ∞ pH :=
     isLocalDiffeomorph_comp UniversalCover.proj_localDiffeo helocal
@@ -124,7 +126,7 @@ theorem exists_normalized_universal_cover_fundamental_domain_volume_eq (g : Smoo
     have heinner : ĝ.inner (e z) (mfderiv 𝓘(ℝ, E₃) I e z v)
         (mfderiv 𝓘(ℝ, E₃) I e z w) = Hyperboloid.riemannianMetric.inner z v w := by
       rw [heq]
-      exact Riemannian.Exponential.hyperbolicComparison_inner ĝ hĝ UniversalCover.basePoint
+      exact DifferentialGeometry.Geometry.Exponential.hyperbolicComparison_inner ĝ hĝ UniversalCover.basePoint
         (normalized_lifted_riemannOp g κ hκ hsec) i z v w
     have hd (u : TangentSpace 𝓘(ℝ, E₃) z) :
         mfderiv 𝓘(ℝ, E₃) I pH z u =
@@ -177,6 +179,6 @@ theorem exists_normalized_universal_cover_fundamental_domain_volume_eq (g : Smoo
       Hyperboloid.riemannianMetric gN pH hplocal honto hmetric hfiber hfree
   refine ⟨D, hD, hrep, hfund, hvol.trans ?_⟩
   simpa [gN, finrank_euclideanSpace] using
-    Integral.Measure.volume_scale_apply (-κ) (neg_pos.mpr hκ) g Set.univ
+    Analysis.Integration.Measure.Riemannian.volume_scale_apply (-κ) (neg_pos.mpr hκ) g Set.univ
 
 end DifferentialGeometry.Geometry.Hyperbolic

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanLocalSaturation
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotientData
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanLocalSaturation
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotientData
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -58,7 +62,7 @@ theorem exists_newman_problem_of_local_saturation
       F' x ∈ b.chart.source ∧ b.chart (F' x) = a x.1 := hcoords (e x) hx
   have hC_range : C.space ⊆ range (Subtype.val : G.space → E) := by
     intro x hx
-    exact ⟨⟨x, hspace.symm ▸ subcomplex_space_subset K C hCK hx⟩, rfl⟩
+    exact ⟨⟨x, hspace.symm ▸ DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := C) hCK hx⟩, rfl⟩
   have hDset : D.space = localProtectedSet a C.space H.space B.space T.space := hDspace
   have hRset : R.space = localCoveredSet a C.space H.space B.space := hRspace
   have hcovers (x : G.space) (hx : F' x ∈ b.chart.source)
@@ -126,10 +130,10 @@ theorem exists_newman_problem_of_local_saturation
     · rintro ⟨x, hx, rfl⟩
       exact ⟨e.symm x, hx, rfl⟩
   · let : CompactSpace K.space := isCompact_iff_compactSpace.mp
-      (isCompact_space_of_finite_faces K hK)
+      (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
     rw [← hRset, ← hPspace]
-    exact (((isCompact_space_of_finite_faces R (hG.subset hRG)).union
-      (isCompact_space_of_finite_faces P (hG.subset hPG))).isClosed.preimage
+    exact (((PiecewiseLinear.Approximation.isCompact_space_of_finite_faces R (hG.subset hRG)).union
+      (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces P (hG.subset hPG))).isClosed.preimage
         continuous_subtype_val).isCompact
 
 end DifferentialGeometry.Topology.Engulfing

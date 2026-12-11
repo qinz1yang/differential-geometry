@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeNormalizerFixedAxis
-import Mathlib.GroupTheory.Transfer
+module
 
-/-!
-Actual cardinal twelve or twenty-four free positive lattice affine holonomy has a normal
-four- or eight-element two-group complement. Its cubic Sylow normalizer centralizes by the
-compiled affine obstruction, so Burnside's transfer constructs the complement internally.
--/
+public import Mathlib.GroupTheory.Transfer
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeNormalizerFixedAxis
+
+public section
 
 set_option autoImplicit false
 
@@ -13,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -76,4 +74,4 @@ theorem affineFree_large_holonomy_normalTwo_complement (G : Subgroup (E3 ≃ᵃ�
   · exact IsPGroup.of_card (n := 2) (by simpa using h)
   · exact IsPGroup.of_card (n := 3) (by simpa using h)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

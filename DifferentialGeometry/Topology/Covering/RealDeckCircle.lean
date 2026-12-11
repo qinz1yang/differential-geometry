@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.Covering.DeckGroup
-import Mathlib.Analysis.Normed.Affine.MazurUlam
-import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+module
 
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+public import Mathlib.GroupTheory.ArchimedeanDensely
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Covering.DeckGroup
+
+public section
 
 set_option autoImplicit false
 
@@ -21,11 +25,13 @@ private theorem real_isometry_translation_or_reflection (f : ℝ ≃ᵢ ℝ) :
   have hnorm : |L 1| = 1 := by
     rw [← Real.norm_eq_abs]
     exact (L.norm_map (1 : ℝ)).trans (norm_one)
-  rcases abs_eq (by norm_num : (0 : ℝ) ≤ 1) |>.mp hnorm with hpos | hneg
+  rcases abs_eq (zero_le_one : (0 : ℝ) ≤ 1) |>.mp hnorm with hpos | hneg
   · left; intro x; have heq := hL x; rw [hpos, mul_one] at heq
-    change f x - f 0 = x at heq; linarith
+    change f x - f 0 = x at heq
+    exact sub_eq_iff_eq_add.mp heq
   · right; intro x; have heq := hL x; rw [hneg, mul_neg_one] at heq
-    change f x - f 0 = -x at heq; linarith
+    change f x - f 0 = -x at heq
+    exact sub_eq_iff_eq_add.mp heq
 
 theorem coveringDeckGroup_translation_law
     {X : Type*} [TopologicalSpace X] {p : ℝ → X} (hp : IsCoveringMap p)
@@ -36,7 +42,10 @@ theorem coveringDeckGroup_translation_law
   rcases real_isometry_translation_or_reflection e with hpos | hneg
   · exact hpos
   · have hfix : gamma • (e 0 / 2) = e 0 / 2 := by
-      change e (e 0 / 2) = e 0 / 2; rw [hneg]; ring
+      change e (e 0 / 2) = e 0 / 2
+      rw [hneg]
+      exact (neg_add_eq_sub (e 0 / 2) (e 0)).trans
+        (sub_eq_iff_eq_add.mpr (add_halves (e 0)).symm)
     have hidentity := coveringDeckGroup_eq_one_of_apply_eq hp gamma (e 0 / 2) hfix
     subst gamma; simp
 
@@ -55,12 +64,11 @@ theorem coveringDeckGroup_zero_hom
         rw [show Additive.toMul (a + b) = Additive.toMul a * Additive.toMul b by rfl]
         rw [mul_smul, coveringDeckGroup_translation_law hp (Additive.toMul a) (hIso _)]
         rw [coveringDeckGroup_translation_law hp (Additive.toMul b) (hIso _)]
-        ring }
+        simpa only [zero_add] using
+          add_comm ((Additive.toMul b) • (0 : ℝ)) ((Additive.toMul a) • (0 : ℝ)) }
   refine ⟨τ, ?_⟩
   intro gamma x
   exact coveringDeckGroup_translation_law hp gamma (hIso gamma) x
-
-
 
 theorem coveringDeckGroup_translation_range_cyclic
     {X : Type*} [TopologicalSpace X] {p : ℝ → X} (hp : IsCoveringMap p)
@@ -81,16 +89,15 @@ theorem coveringDeckGroup_translation_range_cyclic
     have hmem : gamma' • (0 : ℝ) ∈ U := by
       rw [hzero]
       exact hδU (by simpa [Real.dist_eq, abs_of_pos hy.1] using hy.2)
-    have hinter : ((gamma' • ·) '' U ∩ U).Nonempty :=
+    have hg : gamma' = 1 := hUdisc gamma'
       ⟨gamma' • (0 : ℝ), ⟨0, hU0, rfl⟩, hmem⟩
-    have hg : gamma' = 1 := hUdisc gamma' hinter
-    have hg0 : gamma = 0 := by exact_mod_cast hg
+    have hg0 : gamma = 0 := by
+      exact hg
     subst hg0
     simpa using hy.1
-  obtain ⟨c, hclosure⟩ := AddSubgroup.cyclic_of_isolated_zero hδ hdisj
-  exact ⟨τ, c, hτ, hclosure.trans (AddSubgroup.zmultiples_eq_closure c).symm⟩
-
-
+  obtain ⟨c, hc⟩ := τ.range.isAddCyclic_iff_exists_zmultiples_eq.mp
+    (AddSubgroup.isAddCyclic_of_disjoint_Ioo_zero hδ hdisj)
+  exact ⟨τ, c, hτ, hc.symm⟩
 
 theorem nonzero_translation_period_of_compact_base
     {X : Type*} [TopologicalSpace X] [CompactSpace X]
@@ -119,8 +126,6 @@ theorem nonzero_translation_period_of_compact_base
   have hc : CompactSpace ℝ := eh.symm.compactSpace
   exact (not_compactSpace_iff.mpr inferInstance) hc
 
-
-
 theorem real_cover_fiber_eq_iff_translation_range
     {X : Type*} [TopologicalSpace X] {p : ℝ → X} (hp : IsCoveringMap p)
     (τ : Additive (coveringDeckGroup p) →+ ℝ)
@@ -133,12 +138,12 @@ theorem real_cover_fiber_eq_iff_translation_range
     refine ⟨Additive.ofMul gamma, ?_⟩
     change gamma • y = x at hgam
     rw [hτ] at hgam
-    linarith
+    exact eq_sub_of_add_eq (by rw [add_comm]; exact hgam)
   · rintro ⟨a, ha⟩
     have hgam : (Additive.toMul a) • y = x := by
       rw [hτ]
       change y + τ a = x
-      linarith
+      rw [ha, add_comm, sub_add_cancel]
     rw [← hgam]
     exact coveringDeckGroup_map _ _
 
@@ -202,20 +207,42 @@ theorem exists_addCircle_homeomorph_of_real_cover_isometric_decks
     exists_addCircle_homeomorph_with_translation_range hp hsurj hIso
   exact ⟨c, e, he⟩
 
-
-
 theorem exists_circle_homeomorph_of_compact_real_cover_isometric_decks
     {X : Type*} [TopologicalSpace X] [CompactSpace X]
     {p : ℝ → X} (hp : IsCoveringMap p) (hsurj : Function.Surjective p)
     (hIso : ∀ gamma : coveringDeckGroup p, Isometry (gamma.1 : ℝ → ℝ)) :
     ∃ (c : ℝ) (e : Circle ≃ₜ X) (hc : c ≠ 0),
       ∀ t : ℝ, e (AddCircle.homeomorphCircle hc (t : AddCircle c)) = p t := by
-  obtain ⟨c, e, τ, he, hτ, hcrange⟩ :=
-    exists_addCircle_homeomorph_with_translation_range hp hsurj hIso
+  obtain ⟨c, e, he⟩ :=
+    exists_addCircle_homeomorph_of_real_cover_isometric_decks hp hsurj hIso
+  obtain ⟨τ, hτ⟩ := coveringDeckGroup_zero_hom hp hIso
   have hne : c ≠ 0 := by
     intro hc
-    subst hc
-    exact nonzero_translation_period_of_compact_base hp hsurj τ hτ hcrange
+    subst c
+    have hcircle : Function.Injective (fun t : ℝ => (t : AddCircle (0 : ℝ))) := by
+      intro x y hxy
+      rw [QuotientAddGroup.eq_iff_sub_mem, AddSubgroup.zmultiples_zero_eq_bot] at hxy
+      exact sub_eq_zero.mp hxy
+    have hpinj : Function.Injective p := by
+      intro x y hxy
+      apply hcircle
+      apply e.injective
+      rw [he x, he y]
+      exact hxy
+    have hrange : τ.range = AddSubgroup.zmultiples (0 : ℝ) := by
+      ext a
+      constructor
+      · intro ha
+        have hp_eq : p a = p 0 :=
+          (real_cover_fiber_eq_iff_translation_range hp τ hτ a 0).mpr (by simpa using ha)
+        have ha0 : a = 0 := hpinj hp_eq
+        rw [ha0]
+        exact (AddSubgroup.zmultiples (0 : ℝ)).zero_mem
+      · intro ha
+        have ha0 : a = 0 := by simpa using ha
+        rw [ha0]
+        exact τ.range.zero_mem
+    exact nonzero_translation_period_of_compact_base hp hsurj τ hτ hrange
   let E : Circle ≃ₜ X := (AddCircle.homeomorphCircle hne).symm.trans e
   refine ⟨c, E, hne, ?_⟩
   intro t

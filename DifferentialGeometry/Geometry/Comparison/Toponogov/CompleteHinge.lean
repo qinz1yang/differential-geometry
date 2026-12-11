@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceConvexity
-import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceConvexity
+
+public section
 
 set_option autoImplicit false
 
@@ -11,10 +14,9 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -24,8 +26,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -55,7 +57,7 @@ theorem complete_hinge_sq
     intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm o v
   have hspeed : g.inner (sigma a)
       (curveVelocity (I := I) sigma a) (curveVelocity (I := I) sigma a) = 1 :=
-    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm o u a).trans hu
+    (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm o u a).trans hu
   let W : TangentSpace I (sigma a) := (-a) • curveVelocity (I := I) sigma a
   let rev : ℝ → M := intrinsicGeodesic (I := I) g hEnorm (sigma a) W
   have hrev : rev = fun t => sigma ((-a) * t + a) := by
@@ -65,7 +67,7 @@ theorem complete_hinge_sq
           (curveVelocity (I := I) sigma a) ((-a) * t) :=
         intrinsicGeo_smul_apply (I := I) g hEnorm (sigma a)
           (curveVelocity (I := I) sigma a) (-a) t
-      _ = _ := (congrFun (intrinsicGeodesic_continuation (I := I) g hEnorm o u a)
+      _ = _ := (congrFun (Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm o u a)
         ((-a) * t)).symm
   have htime : (-a) * 1 + a = 0 := by ring
   have hrev1 : rev 1 = o := by
@@ -74,14 +76,14 @@ theorem complete_hinge_sq
     rw [htime, hsigma0]
   have hWnorm : g.inner (sigma a) W W = a ^ 2 := by
     dsimp only [W]
-    rw [gInner_smul_self (I := I) g (sigma a), hspeed, mul_one, neg_sq]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (sigma a), hspeed, mul_one, neg_sq]
   have hWpos : 0 < g.inner (sigma a) W W := hWnorm.symm ▸ sq_pos_of_pos ha
   have hrevMin : Real.sqrt (g.inner (sigma a) W W) =
       (riemannianEDist I (sigma a) (rev 1)).toReal := by
     rw [hWnorm, Real.sqrt_sq_eq_abs, abs_of_pos ha, hrev1, riemannianEDist_comm]
     exact hmin.symm
   have hrevVel : (curveVelocity (I := I) rev 1 : E) = (-a) • (u : E) := by
-    have h := curveVelocity_affine (I := I) sigma (-a) a 1
+    have h := curveVelocity_comp_affine (I := I) sigma (-a) a 1
       (hsigma.contMDiffAt.mdifferentiableAt (by simp))
     rw [htime] at h
     change (curveVelocity (I := I) (fun t => sigma ((-a) * t + a)) 1 : E) =
@@ -166,7 +168,7 @@ theorem complete_equal_arm_norm
     ring
   have hsquare : (a * Real.sqrt (g.inner o (u - v) (u - v))) ^ 2 =
       a ^ 2 + a ^ 2 - 2 * a * a * g.inner o u v := by
-    rw [mul_pow, Real.sq_sqrt (gInner_self_nonneg (I := I) g o (u - v)), hsub]
+    rw [mul_pow, Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g o (u - v)), hsub]
     ring
   rw [← hsquare] at h
   have hnonneg : 0 ≤ a * Real.sqrt (g.inner o (u - v) (u - v)) :=
@@ -190,8 +192,8 @@ theorem complete_equal_arm_angle
     rw [ContinuousLinearMap.map_add₂, map_add, map_add, hu, hv, g.symm o v u]
     ring
   have hc : g.inner o u v ∈ Icc (-1) 1 := by
-    have hplus := gInner_self_nonneg (I := I) g o (u + v)
-    have hminus := gInner_self_nonneg (I := I) g o (u - v)
+    have hplus := DifferentialGeometry.metric_inner_self_nonneg (I := I) g o (u + v)
+    have hminus := DifferentialGeometry.metric_inner_self_nonneg (I := I) g o (u - v)
     rw [hadd] at hplus
     rw [hsub] at hminus
     constructor <;> linarith

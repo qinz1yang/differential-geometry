@@ -1,45 +1,63 @@
-import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
-import DifferentialGeometry.Geometry.Comparison.LineSplitting
-import DifferentialGeometry.Geometry.Curvature.Cylinder.ProductMetric
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Product
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
-import Mathlib.Analysis.Normed.Module.Connected
+module
 
-/-!
-The round sphere cylinder carries its actual intrinsic product metric and a genuine exact
-rank-one metric splitting. Its bounded factor supplies a nondegenerate slim chart.
--/
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
+public import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinity
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ProperSpace
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Product
+public import DifferentialGeometry.Geometry.Curvature.Cylinder.ProductMetric
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ConstCurvature
+public import DifferentialGeometry.Geometry.Metric.Product.Completeness
+import all DifferentialGeometry.Geometry.Comparison.LineSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Riemannian
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-open GC.MetricGeometry
+open DifferentialGeometry.Geometry.Curvature.Riemann
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "M" => S2 × ℝ
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
-local instance sphereDimension : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by simp⟩
-local instance cylinderDimension : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) :=
-  ⟨by simp⟩
 local instance sphereCompact : CompactSpace S2 :=
   isCompact_iff_compactSpace.mp (isCompact_sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
-local instance sphereConnected : ConnectedSpace S2 :=
-  isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
-      (0 : EuclideanSpace ℝ (Fin 3)) zero_le_one)
 def slimSphereMetric : SmoothRiemannianMetric IC M :=
   (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).prod (euclideanMetric (E := ℝ))
 abbrev slimSphereMetricSpace : MetricSpace M := inducedMetricSpace slimSphereMetric
@@ -53,29 +71,31 @@ abbrev slimSphereRiemannianBundle : Bundle.RiemannianBundle (fun x : M => Tangen
 
 local instance intrinsicBundle : Bundle.RiemannianBundle (fun x : M => TangentSpace IC x) :=
   slimSphereRiemannianBundle
-theorem slimSphereMetricNorm : IsMetricNorm slimSphereMetric :=
+theorem slimSphereMetricNorm : TensorInner.Tangent.IsMetricNorm slimSphereMetric :=
   isMetricNorm_of_smoothRiemannianMetric slimSphereMetric
 local instance cylinderRiemannian : IsRiemannianManifold IC M :=
   inducedMetricSpace_isRiemannianManifold slimSphereMetric
 local instance cylinderContinuous :
     IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2) × ℝ)
       (fun x : M => TangentSpace IC x) :=
-  isContinuousRiemannianBundle_of_smoothRiemannianMetric slimSphereMetric
+  Bundle.instIsContinuousRiemannianBundle (slimSphereMetric.toContinuousRiemannianMetric)
 local instance cylinderComplete : CompleteSpace M :=
   ((RiemannianMetricComplete.of_compact
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod
       (euclideanMetric_complete (E := ℝ))).complete
 
 theorem slimSphereMetric_sectional_nonneg (x : M) :
-    SectionalBoundedBelowAt slimSphereMetric x 0 := by
+    Comparison.SectionalBoundedBelowAt slimSphereMetric x 0 := by
   intro v w
   rw [zero_mul]
   let g := roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
   have hnum : Curvature.metricRm04StandardAt slimSphereMetric x v w w v =
-      Curvature.metricRm04StandardAt g x.1 v.1 w.1 w.1 v.1 :=
-    (rm04_eq_inner_riem slimSphereMetric x v w w v).trans
-      ((Curvature.inner_riemannOp_cylinderMetric g x v v w w).trans
-        (rm04_eq_inner_riem g x.1 v.1 w.1 w.1 v.1).symm)
+      Curvature.metricRm04StandardAt g x.1 v.1 w.1 w.1 v.1 := by
+    rw [Curvature.metricRm04StandardAt_apply]
+    rw [Curvature.metricRm04StandardAt_apply g x.1 v.1 w.1 w.1 v.1]
+    rw [slimSphereMetric]
+    exact Curvature.metricRm04At_prod_real_apply
+      g (euclideanMetric (E := ℝ)) x.1 x.2 (Curvature.vec4 v w w v)
   have hval := roundMetric_sec_value x.1 v.1 w.1
   have hden := sectionalCurvatureDenominator_nonneg g x.1 v.1 w.1
   change 0 ≤ g.inner x.1 v.1 v.1 * g.inner x.1 w.1 w.1 - (g.inner x.1 v.1 w.1) ^ 2 at hden
@@ -85,13 +105,13 @@ theorem slimSphereMetric_sectional_nonneg (x : M) :
 
 theorem exists_slimSphere_curvature_bounds (K : ℕ) :
     ∃ A : ℝ, ∀ k ≤ K, ∀ x : M,
-      CheegerGromovCompactness.curvDerivNorm k slimSphereMetric x ≤ A := by
-  obtain ⟨A, hA⟩ := CheegerGromovCompactness.exists_curvDerivNorm_bound_of_isCompact
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k slimSphereMetric x ≤ A := by
+  obtain ⟨A, hA⟩ := Compactness.CheegerGromov.Finite.exists_curvDerivNorm_bound_of_isCompact
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) K
     (isCompact_univ : IsCompact (univ : Set S2))
   refine ⟨A, fun k hk x => ?_⟩
   rw [slimSphereMetric,
-    PDE.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_prod_real]
+    DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_prod_real]
   exact hA k hk x.1 (mem_univ x.1)
 
 def slimSpherePole : S2 :=
@@ -149,20 +169,20 @@ theorem exists_slimSphereChart :
       ∃ (y : Y) (p : M) (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y)) β),
         (∀ a b : Y, dist a b ≤ 10 ^ 3 * Δ) ∧
         Nonempty (SlimChart slimSphereMetric slimSphereMetricNorm Δ (1 / 100) α) := by
-  obtain ⟨hproper, hcomp, hsegments⟩ := model_lcp04_clauses_of_sectional_nonneg
+  obtain ⟨hproper, hcomp, hsegments⟩ := model_clauses_of_sectional_nonneg
     slimSphereMetric slimSphereMetricNorm slimSphereMetric_sectional_nonneg
   let cylinderProper : ProperSpace M := hproper
   obtain ⟨D, hD, hb⟩ := slimSphere_factor_bound
-  let Y := {x : M // Comparison.Toponogov.lineCoordinate slimSphereLine x = 0}
+  let Y := {x : M // DifferentialGeometry.Geometry.Comparison.lineCoordinate slimSphereLine x = 0}
   let y : Y := ⟨slimSphereLine 0,
-    Comparison.Toponogov.lineCoordinate_apply_isometry slimSphereLine_isometry 0⟩
-  let e := Comparison.Toponogov.lineSplitting hcomp slimSphereLine_isometry hsegments
+    DifferentialGeometry.Geometry.Comparison.lineCoordinate_apply_isometry slimSphereLine_isometry 0⟩
+  let e := DifferentialGeometry.Geometry.Comparison.lineSplitting hcomp slimSphereLine_isometry hsegments
   have he : e (slimSphereLine 0) = WithLp.toLp 2 ((0 : ℝ), y) :=
-    Comparison.Toponogov.lineSplitting_apply_line hcomp slimSphereLine_isometry hsegments 0
+    DifferentialGeometry.Geometry.Comparison.lineSplitting_apply_line hcomp slimSphereLine_isometry hsegments 0
   have hheight (a : Y) : |a.val.2| ≤ D := by
-    have hcoord := (Comparison.Toponogov.lipschitzWith_lineCoordinate hcomp
+    have hcoord := (DifferentialGeometry.Geometry.Comparison.lipschitzWith_lineCoordinate hcomp
       slimSphereLine_isometry).dist_le_mul a.val (slimSphereLine a.val.2)
-    rw [a.property, Comparison.Toponogov.lineCoordinate_apply_isometry
+    rw [a.property, DifferentialGeometry.Geometry.Comparison.lineCoordinate_apply_isometry
       slimSphereLine_isometry, Real.dist_eq, zero_sub, abs_neg] at hcoord
     have hupper := slimSphere_dist_upper D hD hb a.val (slimSphereLine a.val.2)
     simp only [slimSphereLine, sub_self, abs_zero, add_zero] at hupper
@@ -173,12 +193,12 @@ theorem exists_slimSphereChart :
     have hab := abs_sub_le a.val.2 0 b.val.2
     rw [sub_zero, zero_sub, abs_neg] at hab
     change dist a.val b.val ≤ _
-    linarith [hheight a, hheight b]
+    linarith only [hupper, hab, hheight a, hheight b]
   let Δ := max 1 (3 * D)
   have hΔ : 1 ≤ Δ := le_max_left _ _
   have hfactor (a b : Y) : dist a b ≤ 10 ^ 3 * Δ := by
     have hDΔ : 3 * D ≤ Δ := le_max_right _ _
-    nlinarith [hybound a b]
+    nlinarith only [hybound a b, hDΔ, hΔ]
   obtain ⟨β₀, hβ₀, hchart⟩ := exists_slimChart hΔ
     (by norm_num : 0 < (1 / 100 : ℝ)) le_rfl
   let β := min β₀ 1 / 2
@@ -196,7 +216,7 @@ theorem exists_slimSphereChart :
       coverage := fun a ha => by
         have hrad : dist (e.symm a) (slimSphereLine 0) < β⁻¹ := by
           rw [← e.dist_eq, e.apply_symm_apply, he]
-          linarith
+          linarith only [ha, hβ]
         have hmem : a ∈ e '' ball (slimSphereLine 0) β⁻¹ :=
           ⟨e.symm a, hrad, e.apply_symm_apply a⟩
         exact (Metric.infDist_le_dist_of_mem hmem).trans (by simpa using hβ.le) }

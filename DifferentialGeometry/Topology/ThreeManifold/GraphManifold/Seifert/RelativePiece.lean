@@ -1,0 +1,270 @@
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LocalModels
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+open Set Function
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open scoped Manifold ContDiff Topology
+
+universe u
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+
+
+
+variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
+
+abbrev recastPiece (k : CarrierModel) (hk : T.cutCarrier.kind = k) (j : Fin T.components.count) :
+    CompactCarrier.{u} :=
+  recastCarrier (T.Component j) k hk
+
+def cutSystemOfKind (k : CarrierModel) (hk : T.cutCarrier.kind = k) : EmbeddedCutSystem W k where
+  count := T.components.count
+  count_pos := T.components.count_pos
+  Piece j := (T.recastPiece k hk j).Carrier
+  topology j := (T.recastPiece k hk j).topology
+  charts j := (T.recastPiece k hk j).charts
+  manifold j := (T.recastPiece k hk j).smooth
+  compact j := (T.recastPiece k hk j).compact
+  hausdorff j := (T.recastPiece k hk j).hausdorff
+  secondCountable j := (T.recastPiece k hk j).secondCountable
+  connected j := T.components.connected j
+  map _ x := T.cutMap x.val
+  smooth j := (recast_contMDiff_iff_left (T.Component j) k hk (fun x => T.cutMap x.val)).mpr
+    (T.quotient_smooth.comp (contMDiff_subtype_val (I := T.cutCarrier.model)
+      (U := T.components.piece j)))
+  mfderiv_bijective j q := by
+    have he := recast_mfderiv_left (T.Component j) k hk
+      (J := W.model) (fun q => T.cutMap q.val) q
+    exact he ▸ T.bijective_mfderiv_cutMap_val j q
+  covers := T.covers_cutMap
+  torusCount j := Fintype.card (T.OwnedSide j)
+  collar j l := recastPD (T.Component j) k hk ((T.pieceBoundaryTori j).collar l)
+  collar_source j l :=
+    (recastPD_source (T.Component j) k hk _).trans ((T.pieceBoundaryTori j).source_eq l)
+  collar_disjoint j a b hab := by
+    have h1 := recastPD_target (T.Component j) k hk ((T.pieceBoundaryTori j).collar a)
+    have h2 := recastPD_target (T.Component j) k hk ((T.pieceBoundaryTori j).collar b)
+    have h : Disjoint ((T.pieceBoundaryTori j).collar a).target
+        ((T.pieceBoundaryTori j).collar b).target := (T.pieceBoundaryTori j).disjoint hab
+    rw [← h1, ← h2] at h
+    exact h
+  boundary_exhausted j := by
+    ext q
+    change (T.recastPiece k hk j).model.IsBoundaryPoint q ↔ _
+    rw [recast_isBoundaryPoint_iff (T.Component j) k hk]
+    have hb := congrArg (fun A : Set (T.Component j).Carrier => q ∈ A)
+      (T.pieceBoundaryTori_image j)
+    dsimp only [Geometrization.GraphPresentation.BoundaryTori.image, Geometrization.GraphPresentation.BoundaryTori.torusMap] at hb
+    have he : (⋃ l, Set.range fun t =>
+        recastPD (T.Component j) k hk ((T.pieceBoundaryTori j).collar l) (t, halfZero)) =
+        (T.pieceBoundaryTori j).image := by
+      apply Set.iUnion_congr
+      intro l
+      apply congrArg Set.range
+      funext t
+      exact recastPD_apply (T.Component j) k hk _ _
+    rw [he]
+    exact Iff.of_eq hb
+  seamCount := T.pairing.count
+  side c b := T.sideEquiv (T.sideSum (.inl (c, b)))
+  externalCount := T.externalCount
+  externalSide i := T.sideEquiv (T.sideSum (.inr i))
+  sides_bijective := T.bijective_cutSides
+  matching := T.pairing.matching
+  seam := T.seam
+  seam_source := T.seam_source
+  seam_neg c t s hs h1 := (T.seam_negative c t s hs h1).trans (congrArg T.cutMap
+    ((congrArg Subtype.val (recastPD_apply (T.Component _) k hk _ _)).trans
+      (T.pieceCollar_sideEquiv (.inl c) (p := (t, halfSpacePoint (-s) (neg_nonneg.2 hs)))
+        (show -s < 1 by linarith))).symm)
+  seam_pos c t s hs h1 := (T.seam_positive c t s hs h1).trans (congrArg T.cutMap
+    ((congrArg Subtype.val (recastPD_apply (T.Component _) k hk _ _)).trans
+      (T.pieceCollar_sideEquiv (.inr (.inl c)) (p := (T.pairing.matching c t, halfSpacePoint s hs))
+        h1)).symm)
+  seam_interior := T.seam_interior
+  external_local i t := by
+    refine (recast_isLocalDiffeomorphAt_iff (T.Component _) k hk _ _).mpr ?_
+    have hv := DifferentialGeometry.isLocalDiffeomorph_subtype_val (I := T.cutCarrier.model)
+      (T.components.piece (T.externalPiece i))
+      ((T.pieceBoundaryTori _).collar (T.sideEquiv (.inr (.inr i))).2 (t, halfZero))
+    have hc : IsLocalDiffeomorphAt T.cutCarrier.model W.model ∞ T.cutMap
+        (Subtype.val ((T.pieceBoundaryTori (T.sideEquiv (.inr (.inr i))).1).collar
+          (T.sideEquiv (.inr (.inr i))).2 (t, halfZero))) := by
+      rw [T.pieceCollar_sideEquiv (.inr (.inr i)) (zero_mem_halfCollarSource t)]
+      exact T.isLocalDiffeomorphAt_cutMap_external i t
+    have h := hv.comp W.model W.Carrier hc
+    rwa [← recastPD_apply (T.Component _) k hk] at h
+  overlap j j' q q' h := by
+    have hq : T.pairing.quotientMap q.val = T.pairing.quotientMap q'.val :=
+      T.reconstruction.injective h
+    rcases (Quotient.exact hq : T.pairing.gluing.rel q.val q'.val) with he | ⟨c, hc, -⟩
+    · left
+      have hjj : j = j' := by
+        by_contra hne
+        exact (T.components.disjoint hne).le_bot ⟨q.property, he ▸ q'.property⟩
+      subst hjj
+      rw [Subtype.ext he]
+    · right
+      rcases hc with hl | hr
+      · refine ⟨c, (T.pairing.leftParam c).symm ⟨q.val, hl⟩, ?_⟩
+        rw [T.seam_zero, Homeomorph.apply_symm_apply]
+        rfl
+      · refine ⟨c, (T.pairing.matching c).symm ((T.pairing.rightParam c).symm ⟨q.val, hr⟩), ?_⟩
+        rw [T.seam_zero]
+        change T.reconstruction (T.pairing.quotientMap q.val) = _
+        rw [T.quotientMap_leftParam_eq_rightParam_matching, Diffeomorph.apply_symm_apply,
+          Homeomorph.apply_symm_apply]
+
+theorem cutSystemOfKind_fold_externalSide (k : CarrierModel) (hk : T.cutCarrier.kind = k)
+    (l : Fin T.externalCount) {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
+    (T.cutSystemOfKind k hk).fold ((T.cutSystemOfKind k hk).sideCollar
+      ((T.cutSystemOfKind k hk).externalSide l) p) = T.external.collar l p := by
+  rw [EmbeddedCutSystem.fold_sideCollar]
+  change T.cutMap (recastPD (T.Component _) k hk
+    ((T.pieceBoundaryTori (T.sideEquiv (.inr (.inr l))).1).collar
+      (T.sideEquiv (.inr (.inr l))).2) p).val = _
+  rw [recastPD_apply (T.Component _) k hk,
+    T.pieceCollar_sideEquiv (.inr (.inr l)) hp]
+  exact T.marked_collar l p hp
+
+namespace LocalCutSystem
+
+variable {T} {k : CarrierModel}
+
+def ofPresentation {i : Fin T.components.count} (R : TorusPresentation (T.Component i))
+    (hk : R.cutCarrier.kind = k) (port : Fin R.externalCount ≃ T.OwnedSide i)
+    (hcollar : ∀ j p, p ∈ halfCollarSource →
+      (R.external.collar j p).val = T.pieceCollar i (port j) p) :
+    T.LocalCutSystem k i R where
+  system := R.cutSystemOfKind k hk
+  seamEquiv := Equiv.refl _
+  seam_eq _ := rfl
+  matching_eq _ := rfl
+  port := port
+  port_collar l p hp := by
+    rw [R.cutSystemOfKind_fold_externalSide k hk l hp, hcollar l p hp, T.pieceCollar_apply i _ hp]
+    rfl
+
+def ofPiece (hT : T.cutCarrier.kind = k) {i : Fin T.components.count}
+    (R : TorusPresentation (T.Component i)) (hR : R.pairing.count = 0) :
+    T.LocalCutSystem k i R where
+  system := (T.ofPiece i).cutSystemOfKind k hT
+  seamEquiv := finCongr hR.symm
+  seam_eq c := c.elim0
+  matching_eq c := c.elim0
+  port := (Fintype.equivFin (T.OwnedSide i)).symm
+  port_collar l p hp := by
+    rw [(T.ofPiece i).cutSystemOfKind_fold_externalSide k hT l hp]
+    exact T.pieceCollar_apply i _ hp
+
+end LocalCutSystem
+
+theorem cutCarrier_kind_eq_withBoundary_of_isBoundaryPoint {x : T.cutCarrier.Carrier}
+    (hx : T.cutCarrier.model.IsBoundaryPoint x) : T.cutCarrier.kind = .withBoundary :=
+  kind_eq_withBoundary_of_isBoundaryPoint hx
+
+theorem cutCarrier_kind_eq_withBoundary_of_externalCount_pos (h : 0 < T.externalCount) :
+    T.cutCarrier.kind = .withBoundary :=
+  T.cutCarrier_kind_eq_withBoundary_of_isBoundaryPoint (T.cutExternal.boundary_zero ⟨0, h⟩ 1)
+
+theorem pairing_count_eq_zero_of_kind_ne (h : T.cutCarrier.kind ≠ .withBoundary) :
+    T.pairing.count = 0 :=
+  Nat.eq_zero_of_not_pos fun hp => h (T.cutCarrier_kind_of_pos hp)
+
+theorem externalCount_eq_zero_of_kind_ne (h : T.cutCarrier.kind ≠ .withBoundary) :
+    T.externalCount = 0 :=
+  Nat.eq_zero_of_not_pos fun hp => h (T.cutCarrier_kind_eq_withBoundary_of_externalCount_pos hp)
+
+section Assembly
+
+variable (R : ∀ i, TorusPresentation (T.Component i))
+  (port : ∀ i, Fin (R i).externalCount ≃ T.OwnedSide i)
+  (hcollar : ∀ i j p, p ∈ halfCollarSource →
+    ((R i).external.collar j p).val = T.pieceCollar i (port i j) p)
+
+include hcollar in
+theorem exists_piecewisePresentation_of_kind (k : CarrierModel)
+    (hk : ∀ i, (R i).cutCarrier.kind = k) :
+    ∃ S : TorusPresentation W, ∃ hc : S.externalCount = T.externalCount,
+      ∃ e : (Fin T.pairing.count ⊕ Σ i, Fin (R i).pairing.count) ≃ Fin S.pairing.count,
+        (∀ j p, p ∈ halfCollarSource →
+          S.external.collar (Fin.cast hc.symm j) p = T.external.collar j p) ∧
+        (∀ j p, p ∈ signedCollarSource → S.seam (e (.inl j)) p = T.seam j p) ∧
+        (∀ i j p, p ∈ signedCollarSource →
+          S.seam (e (.inr ⟨i, j⟩)) p = T.pieceToCarrier i ((R i).seam j p)) ∧
+        (∀ j, S.pairing.matching (e (.inl j)) = T.pairing.matching j) ∧
+        (∀ i j, S.pairing.matching (e (.inr ⟨i, j⟩)) = (R i).pairing.matching j) :=
+  _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.exists_piecewise_presentation fun i =>
+    LocalCutSystem.ofPresentation (R i) (hk i) (port i) (hcollar i)
+
+include hcollar in
+theorem exists_piecewisePresentation_of_withBoundary (hT : T.cutCarrier.kind = .withBoundary) :
+    ∃ S : TorusPresentation W, ∃ hc : S.externalCount = T.externalCount,
+      ∃ e : (Fin T.pairing.count ⊕ Σ i, Fin (R i).pairing.count) ≃ Fin S.pairing.count,
+        (∀ j p, p ∈ halfCollarSource →
+          S.external.collar (Fin.cast hc.symm j) p = T.external.collar j p) ∧
+        (∀ j p, p ∈ signedCollarSource → S.seam (e (.inl j)) p = T.seam j p) ∧
+        (∀ i j p, p ∈ signedCollarSource →
+          S.seam (e (.inr ⟨i, j⟩)) p = T.pieceToCarrier i ((R i).seam j p)) ∧
+        (∀ j, S.pairing.matching (e (.inl j)) = T.pairing.matching j) ∧
+        (∀ i j, S.pairing.matching (e (.inr ⟨i, j⟩)) = (R i).pairing.matching j) := by
+  refine _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.exists_piecewise_presentation (k := .withBoundary) fun i => ?_
+  by_cases h : (R i).cutCarrier.kind = .withBoundary
+  · exact LocalCutSystem.ofPresentation (R i) h (port i) (hcollar i)
+  · exact LocalCutSystem.ofPiece hT (R i) ((R i).pairing_count_eq_zero_of_kind_ne h)
+
+include hcollar in
+theorem exists_piecewisePresentation_of_ownedSide (hside : ∀ i, Nonempty (T.OwnedSide i)) :
+    ∃ S : TorusPresentation W, ∃ hc : S.externalCount = T.externalCount,
+      ∃ e : (Fin T.pairing.count ⊕ Σ i, Fin (R i).pairing.count) ≃ Fin S.pairing.count,
+        (∀ j p, p ∈ halfCollarSource →
+          S.external.collar (Fin.cast hc.symm j) p = T.external.collar j p) ∧
+        (∀ j p, p ∈ signedCollarSource → S.seam (e (.inl j)) p = T.seam j p) ∧
+        (∀ i j p, p ∈ signedCollarSource →
+          S.seam (e (.inr ⟨i, j⟩)) p = T.pieceToCarrier i ((R i).seam j p)) ∧
+        (∀ j, S.pairing.matching (e (.inl j)) = T.pairing.matching j) ∧
+        (∀ i j, S.pairing.matching (e (.inr ⟨i, j⟩)) = (R i).pairing.matching j) := by
+  refine _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.exists_piecewise_presentation
+    (k := .withBoundary) fun i => ?_
+  have h : (R i).cutCarrier.kind = .withBoundary := by
+    obtain ⟨s⟩ := hside i
+    exact (R i).cutCarrier_kind_eq_withBoundary_of_externalCount_pos
+      (Fin.pos ((port i).symm s))
+  exact LocalCutSystem.ofPresentation (R i) h (port i) (hcollar i)
+
+end Assembly
+
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

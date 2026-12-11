@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarCoordinates
-import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.PolarCoordinates
+public import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,18 +12,15 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.Volume
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -29,8 +30,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -42,11 +43,11 @@ def radialJacobianInFrame
     (p : M) (u : TangentSpace I p)
     (v : Fin (Module.finrank ℝ E - 1) → TangentSpace I p)
     (t : ℝ) : ℝ :=
-  curveDensity (I := I) g
+  Variation.Jacobi.Gram.curveDensity (I := I) g
     (intrinsicGeodesic (I := I) g hEnorm p u)
-    (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)) t
+    (fun i => Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u (v i)) t
 
-theorem radialJacobianComparisonInFrame [_hConnected : ConnectedSpace M]
+theorem radialJacobianComparisonInFrame
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (_hn : 2 ≤ Module.finrank ℝ E)
@@ -78,7 +79,7 @@ theorem radialJacobianComparisonInFrame [_hConnected : ConnectedSpace M]
     intro t ht
     exact ⟨ht.1, fun hK => ht.2.trans (hconj hK)⟩
   have hno : ∀ t ∈ Set.Ioo (0 : ℝ) L,
-      ¬ IsConjVec (I := I) g hEnorm p
+      ¬ ConjugatePoint.IsConjVec (I := I) g hEnorm p
         ((t • (u : TangentSpace I p) : TangentSpace I p) : E) := by
     intro t ht
     have htL : ENNReal.ofReal t < ENNReal.ofReal L :=
@@ -86,11 +87,11 @@ theorem radialJacobianComparisonInFrame [_hConnected : ConnectedSpace M]
     have htcut : ENNReal.ofReal t < cutTime (I := I) g hEnorm p u :=
       htL.trans hLcut
     have hseg : t • (u : TangentSpace I p) ∈
-        DifferentialGeometry.Geometry.Riemannian.VolumeComparison.SegmentInt
+        DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.SegmentInt
           (I := I) g hEnorm p :=
       (ofReal_lt_cutTime_iff_smul_mem_segInt
         (I := I) g hEnorm p u ht.1).mp htcut
-    exact DifferentialGeometry.Geometry.Riemannian.VolumeComparison.segmentInt_no_conj
+    exact DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.segmentInt_no_conj
       (I := I) g hEnorm hseg
   have hspeed :
       let γ := intrinsicGeodesic (I := I) g hEnorm p
@@ -113,7 +114,7 @@ theorem radialJacobianComparisonInFrame [_hConnected : ConnectedSpace M]
           (mfderiv 𝓘(ℝ, ℝ) I
             (intrinsicGeodesic (I := I) g hEnorm p u) t 1) =
             g.inner p (u : TangentSpace I p) u
-        exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t
+        exact Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t
       _ = 1 := u.property
   have hRic' :
       let γ := intrinsicGeodesic (I := I) g hEnorm p
@@ -157,7 +158,7 @@ theorem normalPolarJacobian_eq_radialJacobianInFrame
       simpa only [Metric.mem_sphere, dist_zero_right] using u.property
     rw [hunorm, one_pow]
     norm_num
-  have hscale := expDens_scale (I := I) g hEnorm p
+  have hscale := Segment.Polar.expDens_scale (I := I) g hEnorm p
     (normalFrame (I := I) (E := E) g p (u : E)) hu
     (normalBasis (I := I) g p) (normalBasis_inner (I := I) g p)
     v hON hperp ht
@@ -167,7 +168,7 @@ theorem normalPolarJacobian_eq_radialJacobianInFrame
   rw [normalPolarJacobian, normalExpJacobian, radialJacobianInFrame, hmap]
   exact hscale
 
-theorem radialJacobianComparison [_hConnected : ConnectedSpace M]
+theorem radialJacobianComparison
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (_hn : 2 ≤ Module.finrank ℝ E)
@@ -195,7 +196,7 @@ theorem radialJacobianComparison [_hConnected : ConnectedSpace M]
   let uT : TangentSpace I p := normalUnitTangent (I := I) g p u
   have huT : g.inner p uT uT = 1 :=
     (normalUnitTangent (I := I) g p u).property
-  obtain ⟨v, hON, hperp'⟩ := exists_ortho_perp (I := I) g p uT huT
+  obtain ⟨v, hON, hperp'⟩ := Variation.PerpendicularFrame.exists_ortho_perp (I := I) g p uT huT
   have hperp : ∀ i, g.inner p uT (v i) = 0 := by
     intro i
     rw [g.symm p uT (v i)]
@@ -223,4 +224,4 @@ theorem radialJacobianComparison [_hConnected : ConnectedSpace M]
     filter_upwards [self_mem_nhdsWithin] with t ht
     rw [hbridge t ht]
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+module
+
+public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+
+public section
 
 noncomputable section
 
 open Set Manifold MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
-open Exponential NormalCoordinates Variation
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -20,18 +24,18 @@ theorem lintegral_paramDensity_expMap_eq_lintegral_curveDensity_euclideanNormalF
     (hK : MeasurableSet K) (hKdom : K ⊆ expDomain (I := I) g p) :
     (∫⁻ v in K, ENNReal.ofReal (paramDensity (I := I) g
       (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) v)
-      ∂(modelHaar (E := E))) =
+      ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E))) =
     ∫⁻ w in (euclideanNormalFrame (I := I) g p) ⁻¹' K,
       ENNReal.ofReal (curveDensity (I := I) g
         (radialCurve (I := I) g p (euclideanNormalFrame (I := I) g p w))
-        (fun i => radialJacobiField (I := I) g p (euclideanNormalFrame (I := I) g p w)
+        (fun i => Variation.radialJacobiField (I := I) g p (euclideanNormalFrame (I := I) g p w)
           (normalBasis (I := I) g p i)) 1)
       ∂(volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) := by
   let F := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
   let b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E := normalBasis (I := I) g p
   let L : F ≃L[ℝ] E := euclideanNormalFrame (I := I) g p
   let D : E → ℝ := fun v => curveDensity (I := I) g (radialCurve (I := I) g p v)
-    (fun i => radialJacobiField (I := I) g p v (b i)) 1
+    (fun i => Variation.radialJacobiField (I := I) g p v (b i)) 1
   have hbmap :
       (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).toBasis.map L.toLinearEquiv = b := by
     ext i
@@ -51,4 +55,4 @@ theorem lintegral_paramDensity_expMap_eq_lintegral_curveDensity_euclideanNormalF
   exact (hmp.setLIntegral_comp_preimage_emb L.toHomeomorph.toMeasurableEquiv.measurableEmbedding
     (fun v => ENNReal.ofReal (D v)) K).symm
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Exponential.NormalCoordinates

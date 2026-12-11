@@ -1,25 +1,18 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSolid
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierModels
+module
 
-/-!
-# Actual piece maps for filling equivalence
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSolid
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierModels
 
-The canonical product piece map is straightened by an orientation preserving collar correction.
-Its genuine host orientation is retained, and all ports share one positive collar germ width.
--/
-
-set_option autoImplicit false
+public section
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u v
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {W W' : CompactCarrier.{u}} {T : TorusPresentation W} {D : TorusPresentation W'}
     {i : Fin T.components.count} {i' : Fin D.components.count} {k : ℕ}
@@ -57,7 +50,7 @@ theorem ProductFibredPiece.exists_positive_comparison_germ (P : ProductFibredPie
     · apply Q.base.isSmoothEmbedding.isEmbedding.injective
       rw [PlanarBase.embedding_diffeomorph, Q.base.embedding_collar, P.base.embedding_collar]
     · rfl
-  obtain ⟨δ, hδ, Φ, hΦo, hagree, hfix⟩ := exists_boundaryTori_straightening
+  obtain ⟨δ, hδ, Φ, hΦo, hagree, hfix⟩ := Geometrization.GraphPresentation.BoundaryTori.exists_diffeomorph_straightening_collars
     (D.trivBoundaryTori i' P.base Q.port ψ Θ h0) (D.pieceBoundaryTori i')
     (fun r => ψ (Q.port.symm ((Fintype.equivFin _).symm r)))
     (D.trivBoundaryTori_collar_zero i' P.base Q.port ψ Θ h0)
@@ -66,6 +59,7 @@ theorem ProductFibredPiece.exists_positive_comparison_germ (P : ProductFibredPie
   rw [P.collar_eq j p hp]
   change Φ (Θ (P.base.collar j (p.1.1, p.2), p.1.2)) = _
   have hh := hagree (Fintype.equivFin _ (Q.port j)) p hp hlt
+  rw [D.trivBoundaryTori_collar_apply] at hh
   have e1 : Q.port.symm ((Fintype.equivFin _).symm (Fintype.equivFin _ (Q.port j))) = j := by
     simp
   have e2 : (Fintype.equivFin _).symm (Fintype.equivFin _ (Q.port j)) = Q.port j := by
@@ -142,4 +136,4 @@ theorem SolidTorusPiece.exists_comparison_germ_of_mappingClassLinear
 
 end SolidPieces
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

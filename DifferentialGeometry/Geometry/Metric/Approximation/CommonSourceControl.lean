@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RealBallExamples
-import DifferentialGeometry.Geometry.Metric.Approximation.ControlledPointedIsometry
+module
 
-namespace GC.MetricGeometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.ControlledPointedIsometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.RealBallExamples
+
+public section
+
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 open PointedBallApprox
 
@@ -74,4 +78,4 @@ theorem exists_controlled_common_limit_isometry
       ⟨(f (φ i)).toFun x, hxJ⟩) (e ((f (φ i)).toFun x))
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

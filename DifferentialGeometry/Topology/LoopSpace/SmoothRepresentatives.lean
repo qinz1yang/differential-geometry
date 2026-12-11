@@ -1,13 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.ManifoldSmoothing
-import DifferentialGeometry.Topology.LoopSpace.FiniteRegular
+module
 
+public import DifferentialGeometry.Topology.LoopSpace.FiniteRegular
+public import DifferentialGeometry.Topology.LoopSpace.ManifoldSmoothing
 
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -20,9 +16,6 @@ variable {K E : Type*} [TopologicalSpace K] [CompactSpace K]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M] [CompactSpace M] [Nonempty M]
-
-
-
 
 theorem exists_smooth_loop_family (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (Γ : C(K, freeLoop M)) {ε : ℝ} (hε : 0 < ε) :

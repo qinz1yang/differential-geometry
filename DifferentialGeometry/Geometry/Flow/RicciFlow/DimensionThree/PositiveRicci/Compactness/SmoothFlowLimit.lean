@@ -1,34 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SmoothCheegerGromovLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FlowOfMetric
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TracefreeRicciPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Estimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Local
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.UniformEquivalence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.FixedDomain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.NoncollapseInjectivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.BoundedGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.CovariantLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.Bound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.WindowEquivalence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Blowup
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.EarlyTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Scale.Transfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Canonical.Compatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.Basic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.BoundedGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+module
 
-open DifferentialGeometry.PDE.RicciFlow
+public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.Bound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.BoundedGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.UniformEquivalence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Canonical.Compatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Local
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Blowup
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry
 
 set_option autoImplicit false
@@ -37,12 +29,12 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace PDE
-namespace RicciFlow
-namespace HamiltonPositiveRicci
+namespace DifferentialGeometry.RicciFlow.DimensionThree.PositiveRicci.Compactness
+
+
 
 open scoped _root_.Manifold ContDiff
+open DifferentialGeometry.Topology.ThreeManifold
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -55,43 +47,29 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] in
-private theorem srm_eq_of_inner
-    {g g' : SmoothRiemannianMetric I M}
-    (h : ∀ (x : M) (v w : TangentSpace I x),
-      g.inner x v w = g'.inner x v w) :
-    g = g' := by
-  obtain ⟨i₁, s₁, p₁, b₁, c₁⟩ := g
-  obtain ⟨i₂, s₂, p₂, b₂, c₂⟩ := g'
-  have hi : i₁ = i₂ :=
-    funext fun x =>
-      ContinuousLinearMap.ext fun v =>
-        ContinuousLinearMap.ext fun w => h x v w
-  subst hi
-  rfl
-
-private def hamiltonCommonD :
-    DifferentialGeometry.Geometry.Curvature.RealTimeInterval :=
-  DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closed
+def hamiltonCommonD :
+    DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval :=
+  DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closed
     (-(hamiltonReferenceRadius ^ 2)) 0 (neg_nonpos.mpr (sq_nonneg hamiltonReferenceRadius))
 
-private def hamiltonShiLeft : Real :=
+def hamiltonShiLeft : Real :=
   -(2 * hamiltonReferenceRadius ^ 2)
 
-private noncomputable def hamiltonWinStart
+noncomputable def hamiltonWinStart
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (Q : HamiltonBlowup M)
     (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius) : Nat :=
   Classical.choose hwindow
 
-private noncomputable def hamiltonBufStart
+noncomputable def hamiltonBufStart
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q) : Nat :=
   Classical.choose (hsel.2.2.2.1 (2 * hamiltonReferenceRadius ^ 2))
 
-private noncomputable def hamiltonStart
+noncomputable def hamiltonStart
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (Q : HamiltonBlowup M)
@@ -116,7 +94,7 @@ private theorem hamiltonStart_spec
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem hamiltonBuf_spec
+theorem hamiltonBuf_spec
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (Q : HamiltonBlowup M)
@@ -131,19 +109,19 @@ private theorem hamiltonBuf_spec
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem hamilton_car_subset
+theorem hamilton_car_subset
     {omega : Real} (h0omega : 0 < omega)
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
     (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius)
     (i : Nat) :
     hamiltonCommonD.carrier ⊆
-      (DifferentialGeometry.PDE.RicciFlow.parabolicInterval P.D
+      (DifferentialGeometry.RicciFlow.parabolicInterval P.D
         (Q.time (hamiltonStart (I := I) P Q hsel hwindow + i))
         (hamiltonBlowupScale (I := I) P Q
           (hamiltonStart (I := I) P Q hsel hwindow + i))
@@ -155,7 +133,7 @@ private theorem hamilton_car_subset
     simpa only [j] using
       Nat.le_add_right (hamiltonStart (I := I) P Q hsel hwindow) i
   have hw := hamiltonStart_spec (I := I) P Q hsel hwindow j hj s hs.1 hs.2
-  rw [DifferentialGeometry.PDE.RicciFlow.parabolicInterval_carrier]
+  rw [DifferentialGeometry.RicciFlow.parabolicInterval_carrier]
   change hamiltonRescaledTime (I := I) P Q j s ∈ P.D.carrier
   rw [hD]
   have hscale := hsel.1 j
@@ -179,19 +157,19 @@ private theorem hamilton_car_subset
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem hamilton_regularity_subset
+theorem hamilton_regularity_subset
     {omega : Real} (h0omega : 0 < omega)
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
     (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius)
     (i : Nat) :
     hamiltonCommonD.regular ⊆
-      (DifferentialGeometry.PDE.RicciFlow.parabolicInterval P.D
+      (DifferentialGeometry.RicciFlow.parabolicInterval P.D
         (Q.time (hamiltonStart (I := I) P Q hsel hwindow + i))
         (hamiltonBlowupScale (I := I) P Q
           (hamiltonStart (I := I) P Q hsel hwindow + i))
@@ -205,7 +183,7 @@ private theorem hamilton_regularity_subset
   have hw0 :=
     hamiltonStart_spec (I := I) P Q hsel hwindow j hj (-(hamiltonReferenceRadius ^ 2))
       le_rfl (neg_nonpos.mpr (sq_nonneg hamiltonReferenceRadius))
-  rw [DifferentialGeometry.PDE.RicciFlow.parabolicInterval_regular]
+  rw [DifferentialGeometry.RicciFlow.parabolicInterval_regular]
   change hamiltonRescaledTime (I := I) P Q j s ∈ P.D.regular
   rw [hD]
   have hscale := hsel.1 j
@@ -232,7 +210,7 @@ noncomputable def hamiltonSourceSequence
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
@@ -250,10 +228,10 @@ noncomputable def hamiltonSourceSequence
       basepoint := Q.point (hamiltonStart (I := I) P Q hsel hwindow + i)
       S :=
         (hamiltonRescaledSolution (I := I) P Q hsel
-          (hamiltonStart (I := I) P Q hsel hwindow + i)).timeRestrict hamiltonCommonD
+          (hamiltonStart (I := I) P Q hsel hwindow + i))
       isSolution :=
-        DifferentialGeometry.PDE.RicciFlow.isSolutionOn_timeRestrict (I := I)
-          (DifferentialGeometry.PDE.RicciFlow.parabolicSolution_isSolutionOn (I := I) P.S
+        DifferentialGeometry.RicciFlow.isSolutionOn_timeRestrict (I := I)
+          (DifferentialGeometry.RicciFlow.parabolicSolution_isSolutionOn (I := I) P.S
             P.isSmooth.isSolution
             (Q.time (hamiltonStart (I := I) P Q hsel hwindow + i))
             (hamiltonBlowupScale (I := I) P Q
@@ -269,7 +247,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
@@ -284,7 +262,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
@@ -295,19 +273,19 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem hamilton_shi_car
+theorem hamilton_shi_car
     {omega : Real} (h0omega : 0 < omega)
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
     (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius)
     (i : Nat) :
     Set.Icc hamiltonShiLeft 0 ⊆
-      (DifferentialGeometry.PDE.RicciFlow.parabolicInterval P.D
+      (DifferentialGeometry.RicciFlow.parabolicInterval P.D
         (Q.time (hamiltonStart (I := I) P Q hsel hwindow + i))
         (hamiltonBlowupScale (I := I) P Q
           (hamiltonStart (I := I) P Q hsel hwindow + i))
@@ -318,7 +296,7 @@ private theorem hamilton_shi_car
     simpa only [j] using
       Nat.le_add_right (hamiltonStart (I := I) P Q hsel hwindow) i
   have hbuf := hamiltonBuf_spec (I := I) P Q hsel hwindow j hj
-  rw [DifferentialGeometry.PDE.RicciFlow.parabolicInterval_carrier]
+  rw [DifferentialGeometry.RicciFlow.parabolicInterval_carrier]
   change hamiltonRescaledTime (I := I) P Q j s ∈ P.D.carrier
   rw [hD]
   have hscale := hsel.1 j
@@ -344,19 +322,19 @@ private theorem hamilton_shi_car
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem hamilton_shi_regularity
+theorem hamilton_shi_regularity
     {omega : Real} (h0omega : 0 < omega)
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
     (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius)
     (i : Nat) :
     Set.Ioc hamiltonShiLeft 0 ⊆
-      (DifferentialGeometry.PDE.RicciFlow.parabolicInterval P.D
+      (DifferentialGeometry.RicciFlow.parabolicInterval P.D
         (Q.time (hamiltonStart (I := I) P Q hsel hwindow + i))
         (hamiltonBlowupScale (I := I) P Q
           (hamiltonStart (I := I) P Q hsel hwindow + i))
@@ -367,7 +345,7 @@ private theorem hamilton_shi_regularity
     simpa only [j] using
       Nat.le_add_right (hamiltonStart (I := I) P Q hsel hwindow) i
   have hbuf := hamiltonBuf_spec (I := I) P Q hsel hwindow j hj
-  rw [DifferentialGeometry.PDE.RicciFlow.parabolicInterval_regular]
+  rw [DifferentialGeometry.RicciFlow.parabolicInterval_regular]
   change hamiltonRescaledTime (I := I) P Q j s ∈ P.D.regular
   rw [hD]
   have hscale := hsel.1 j
@@ -393,7 +371,7 @@ private theorem hamilton_shi_regularity
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem hamilton_shi_rm
+theorem hamilton_shi_rm
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (Q : HamiltonBlowup M)
@@ -402,11 +380,11 @@ private theorem hamilton_shi_rm
     (hrm : hamiltonRiemannCurvatureBound (I := I) P Q)
     (i : Nat) :
     ∀ s ∈ Set.Icc hamiltonShiLeft 0, ∀ x : M,
-      Tensor0SBundle.normSq0S (I := I)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
           ((hamiltonRescaledSolution (I := I) P Q hsel
-            (hamiltonStart (I := I) P Q hsel hwindow + i)).base.metric s) x 4
+            (hamiltonStart (I := I) P Q hsel hwindow + i)).metric s) x 4
           ((hamiltonRescaledSolution (I := I) P Q hsel
-            (hamiltonStart (I := I) P Q hsel hwindow + i)).base.rm04 s x) ≤
+            (hamiltonStart (I := I) P Q hsel hwindow + i)).rm04 s x) ≤
         (100 : Real) ^ 2 := by
   intro s hs x
   let j := hamiltonStart (I := I) P Q hsel hwindow + i
@@ -421,32 +399,32 @@ private theorem hamilton_shi_rm
     linarith
   have hold := hrm j s x hleft hs.2
   have hold' :
-      Tensor0SBundle.normSq0S (I := I)
-          (P.S.base.metric (DifferentialGeometry.PDE.RicciFlow.parabolicTime
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
+          (P.S.metric (DifferentialGeometry.RicciFlow.parabolicTime
             (Q.time j) (hamiltonBlowupScale (I := I) P Q j) s)) x 4
-          (P.S.base.rm04 (DifferentialGeometry.PDE.RicciFlow.parabolicTime
+          (P.S.rm04 (DifferentialGeometry.RicciFlow.parabolicTime
             (Q.time j) (hamiltonBlowupScale (I := I) P Q j) s) x) ≤
         (100 : Real) ^ 2 *
           (hamiltonBlowupScale (I := I) P Q j) ^ 2 := by
-    rw [show DifferentialGeometry.PDE.RicciFlow.parabolicTime
+    rw [show DifferentialGeometry.RicciFlow.parabolicTime
       (Q.time j) (hamiltonBlowupScale (I := I) P Q j) s =
         Q.time j + s / hamiltonBlowupScale (I := I) P Q j by rfl]
     simpa [hamiltonRiemannNormSq, hamiltonSolution, hamiltonRescaledTime] using hold
   have hscale := hsel.1 j
   have hmul := mul_le_mul_of_nonneg_left hold'
     (sq_nonneg (hamiltonBlowupScale (I := I) P Q j)⁻¹)
-  change Tensor0SBundle.normSq0S (I := I)
-      ((hamiltonRescaledSolution (I := I) P Q hsel j).base.metric s) x 4
-      ((hamiltonRescaledSolution (I := I) P Q hsel j).base.rm04 s x) ≤
+  change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
+      ((hamiltonRescaledSolution (I := I) P Q hsel j).metric s) x 4
+      ((hamiltonRescaledSolution (I := I) P Q hsel j).rm04 s x) ≤
     (100 : Real) ^ 2
   unfold hamiltonRescaledSolution
-  rw [DifferentialGeometry.PDE.RicciFlow.parabolicRmNormSq]
+  rw [DifferentialGeometry.RicciFlow.parabolicRmNormSq]
   calc
     (hamiltonBlowupScale (I := I) P Q j)⁻¹ ^ 2 *
-        Tensor0SBundle.normSq0S (I := I)
-          (P.S.base.metric (DifferentialGeometry.PDE.RicciFlow.parabolicTime
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
+          (P.S.metric (DifferentialGeometry.RicciFlow.parabolicTime
             (Q.time j) (hamiltonBlowupScale (I := I) P Q j) s)) x 4
-          (P.S.base.rm04 (DifferentialGeometry.PDE.RicciFlow.parabolicTime
+          (P.S.rm04 (DifferentialGeometry.RicciFlow.parabolicTime
             (Q.time j) (hamiltonBlowupScale (I := I) P Q j) s) x) ≤
       (hamiltonBlowupScale (I := I) P Q j)⁻¹ ^ 2 *
         ((100 : Real) ^ 2 *
@@ -456,67 +434,12 @@ private theorem hamilton_shi_rm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem hamilton_ball_rm
-    {omega : Real} (h0omega : 0 < omega)
-    {g0 : SmoothRiemannianMetric I M}
-    (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
-        0 omega h0omega)
-    (Q : HamiltonBlowup M)
-    (hsel : hamiltonBlowupPointSelection (I := I) P Q)
-    (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius)
-    (hrm : hamiltonRiemannCurvatureBound (I := I) P Q)
-    {r : Real} (hr : 0 < r) (hrle : r ≤ hamiltonReferenceRadius)
-    (i : Nat) :
-    (hamiltonRescaledBall (I := I) P Q hsel
-      (hamiltonStart (I := I) P Q hsel hwindow + i) r hr).IsRmControlled := by
-  let j := hamiltonStart (I := I) P Q hsel hwindow + i
-  let B := hamiltonRescaledBall (I := I) P Q hsel j r hr
-  change B.IsRmControlled
-  unfold PDE.RicciFlow.Perelman.FlowMetricBall.IsRmControlled
-  dsimp only [B, hamiltonRescaledBall, hamiltonRescaledInitialTime]
-  have hrsq : r ^ 2 ≤ hamiltonReferenceRadius ^ 2 := by
-    nlinarith
-      [mul_nonneg (sub_nonneg.mpr hrle)
-        (add_nonneg hr.le hamilton_reference_radius_pos.le)]
-  constructor
-  · intro t ht
-    apply hamilton_shi_car (I := I) h0omega P hD Q hsel hwindow i
-    refine ⟨?_, ht.2⟩
-    dsimp only [hamiltonShiLeft]
-    nlinarith [ht.1, hrsq, sq_nonneg hamiltonReferenceRadius]
-  · intro t ht x _hx
-    have htShi : t ∈ Set.Icc hamiltonShiLeft 0 := by
-      refine ⟨?_, ht.2⟩
-      dsimp only [hamiltonShiLeft]
-      nlinarith [ht.1, hrsq, sq_nonneg hamiltonReferenceRadius]
-    have hsq :=
-      hamilton_shi_rm (I := I) P Q hsel hwindow hrm i t htShi x
-    change r ^ 4 *
-        Tensor0SBundle.normSq0S (I := I)
-          ((hamiltonRescaledSolution (I := I) P Q hsel j).base.metric t) x 4
-          ((hamiltonRescaledSolution (I := I) P Q hsel j).base.rm04 t x) ≤ 1
-    have hmul :=
-      mul_le_mul_of_nonneg_left hsq (pow_nonneg hr.le 4)
-    calc
-      r ^ 4 *
-            Tensor0SBundle.normSq0S (I := I)
-              ((hamiltonRescaledSolution (I := I) P Q hsel j).base.metric t) x 4
-              ((hamiltonRescaledSolution (I := I) P Q hsel j).base.rm04 t x)
-          ≤ r ^ 4 * (100 : Real) ^ 2 := hmul
-      _ ≤ hamiltonReferenceRadius ^ 4 * (100 : Real) ^ 2 := by
-        gcongr
-      _ = 1 := by
-        norm_num [hamiltonReferenceRadius]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem hamilton_win_equiv
     {omega : Real} (h0omega : 0 < omega)
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
@@ -524,16 +447,16 @@ private theorem hamilton_win_equiv
     (hrm : hamiltonRiemannCurvatureBound (I := I) P Q) :
     ∃ A Bmax : Real, 0 ≤ A ∧ 1 ≤ Bmax ∧
       (∀ t : Real, t ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 →
-        metricEquivalenceFactor 1 A t 0 ≤ Bmax) ∧
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor 1 A t 0 ≤ Bmax) ∧
       ∀ i : Nat,
-        MetricUniformEquivalentOnWindow (I := I) Set.univ
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) Set.univ
           (-(hamiltonReferenceRadius ^ 2)) 0
           ((hamiltonRescaledSolution (I := I) P Q hsel
-            (hamiltonStart (I := I) P Q hsel hwindow + i)).family.metric 0)
+            (hamiltonStart (I := I) P Q hsel hwindow + i)).metric 0)
           (fun _ t ↦
             (hamiltonRescaledSolution (I := I) P Q hsel
-              (hamiltonStart (I := I) P Q hsel hwindow + i)).family.metric t)
-          (fun t ↦ metricEquivalenceFactor 1 A t 0) := by
+              (hamiltonStart (I := I) P Q hsel hwindow + i)).metric t)
+          (fun t ↦ DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor 1 A t 0) := by
   let C : Real := (100 : Real) ^ 2
   let A : Real := (Module.finrank Real E : Real) ^ 2 * Real.sqrt C
   let timeRadius : Real := hamiltonReferenceRadius ^ 2
@@ -558,9 +481,9 @@ private theorem hamilton_win_equiv
     dsimp only [timeRadius]
     nlinarith [ht.1]
   have hB : ∀ t : Real, t ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 →
-      metricEquivalenceFactor 1 A t 0 ≤ Bmax := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor 1 A t 0 ≤ Bmax := by
     intro t ht
-    rw [metricEquivalenceFactor]
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor]
     simp only [one_mul, sub_zero]
     dsimp only [Bmax]
     apply Real.exp_le_exp.mpr
@@ -569,22 +492,22 @@ private theorem hamilton_win_equiv
   refine ⟨A, Bmax, hA, hBmax, hB, ?_⟩
   intro i
   let j := hamiltonStart (I := I) P Q hsel hwindow + i
-  let Draw := DifferentialGeometry.PDE.RicciFlow.parabolicInterval P.D
+  let Draw := DifferentialGeometry.RicciFlow.parabolicInterval P.D
     (Q.time j) (hamiltonBlowupScale (I := I) P Q j)
     (hsel.2.2.1 j)
-  let Sraw : DifferentialGeometry.PDE.RicciFlow.SolutionOn
-      (I := I) (M := M) Draw :=
+  let Sraw : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+      (I := I) (M := M) :=
     hamiltonRescaledSolution (I := I) P Q hsel j
-  have hraw : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn
-      (I := I) Sraw := by
-    exact DifferentialGeometry.PDE.RicciFlow.parabolicSolution_isSolutionOn (I := I) P.S
+  have hraw : DifferentialGeometry.RicciFlow.IsSolutionOn
+      (I := I) Sraw Draw := by
+    exact DifferentialGeometry.RicciFlow.parabolicSolution_isSolutionOn (I := I) P.S
       P.isSmooth.isSolution (Q.time j)
       (hamiltonBlowupScale (I := I) P Q j)
       (hsel.1 j) (hsel.2.2.1 j)
-  let Sseq : Nat → DifferentialGeometry.PDE.RicciFlow.SolutionOn
-      (I := I) (M := M) Draw := fun _ ↦ Sraw
+  let Sseq : Nat → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+      (I := I) (M := M) := fun _ ↦ Sraw
   have hSseq : ∀ n : Nat,
-      DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) (Sseq n) :=
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (Sseq n) _ :=
     fun _ ↦ hraw
   have hcarrier : Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 ⊆ Draw.carrier := by
     intro t ht
@@ -599,7 +522,7 @@ private theorem hamilton_win_equiv
     dsimp only [hamiltonShiLeft]
     nlinarith [sq_pos_of_pos hamilton_reference_radius_pos, ht.1]
   have hquad :=
-    DifferentialGeometry.Geometry.Curvature.twoTensorQuadBound_of_solutions
+    DifferentialGeometry.Geometry.Metric.Family.twoTensorQuadBound_of_solutions
       (I := I)
       Sseq Set.univ (-(hamiltonReferenceRadius ^ 2)) 0 C
     (fun _ t ht x _hx ↦ by
@@ -611,8 +534,8 @@ private theorem hamilton_win_equiv
             nlinarith [sq_pos_of_pos hamilton_reference_radius_pos, ht.1])
           x)
   have hequiv0 : ∀ n : Nat,
-      MetricUniformEquivalentOn (I := I) Set.univ
-        (Sraw.family.metric 0) ((Sseq n).family.metric 0) 1 := by
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ
+        (Sraw.metric 0) ((Sseq n).metric 0) 1 := by
     intro n
     refine ⟨le_rfl, ?_⟩
     intro x _hx v
@@ -621,9 +544,9 @@ private theorem hamilton_win_equiv
   have hzero : (0 : Real) ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 :=
     ⟨neg_nonpos.mpr (sq_nonneg hamiltonReferenceRadius), le_rfl⟩
   have hequiv :=
-    metric_uniform_equivalent_on_window_of_solutions (I := I)
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.metric_uniform_equivalent_on_window_of_solutions (I := I)
       Sseq hSseq Set.univ (-(hamiltonReferenceRadius ^ 2)) 0 0 1 A
-      (Sraw.family.metric 0) hregular hzero le_rfl hA hequiv0 hquad.2
+      (Sraw.metric 0) hregular hzero le_rfl hA hequiv0 hquad.2
   simpa only [Sseq, Sraw, j] using hequiv
 
 private theorem hamilton_win_shi
@@ -632,7 +555,7 @@ private theorem hamilton_win_shi
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
@@ -640,29 +563,29 @@ private theorem hamilton_win_shi
     (hrm : hamiltonRiemannCurvatureBound (I := I) P Q) :
     ∀ N : Nat, ∃ KShi : Real, 0 ≤ KShi ∧
       ∀ i : Nat,
-        MovingShiBoundOn (I := I) Set.univ
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn (I := I) Set.univ
           (-(hamiltonReferenceRadius ^ 2)) 0
           (fun _ t ↦
             (hamiltonRescaledSolution (I := I) P Q hsel
-              (hamiltonStart (I := I) P Q hsel hwindow + i)).family.metric t)
+              (hamiltonStart (I := I) P Q hsel hwindow + i)).metric t)
           N KShi := by
   let : CompactSpace M := hcompact
   intro N
   let KShi : Real :=
-    shiOpenConst (Module.finrank Real E) ((100 : Real) ^ 2)
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.shiOpenConst (Module.finrank Real E) ((100 : Real) ^ 2)
       hamiltonShiLeft (-(hamiltonReferenceRadius ^ 2)) 0 N
-  refine ⟨KShi, shiOpenConst_nonneg _ _ _ _ _ _, ?_⟩
+  refine ⟨KShi, DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.shiOpenConst_nonneg _ _ _ _ _ _, ?_⟩
   intro i
   let j := hamiltonStart (I := I) P Q hsel hwindow + i
-  let Draw := DifferentialGeometry.PDE.RicciFlow.parabolicInterval P.D
+  let Draw := DifferentialGeometry.RicciFlow.parabolicInterval P.D
     (Q.time j) (hamiltonBlowupScale (I := I) P Q j)
     (hsel.2.2.1 j)
-  let Sraw : DifferentialGeometry.PDE.RicciFlow.SolutionOn
-      (I := I) (M := M) Draw :=
+  let Sraw : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+      (I := I) (M := M) :=
     hamiltonRescaledSolution (I := I) P Q hsel j
-  have hraw : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn
-      (I := I) Sraw := by
-    exact DifferentialGeometry.PDE.RicciFlow.parabolicSolution_isSolutionOn (I := I) P.S
+  have hraw : DifferentialGeometry.RicciFlow.IsSolutionOn
+      (I := I) Sraw Draw := by
+    exact DifferentialGeometry.RicciFlow.parabolicSolution_isSolutionOn (I := I) P.S
       P.isSmooth.isSolution (Q.time j)
       (hamiltonBlowupScale (I := I) P Q j)
       (hsel.1 j) (hsel.2.2.1 j)
@@ -678,8 +601,8 @@ private theorem hamilton_win_shi
       S := Sraw
       isSolution := hraw }
   have hcomplete :
-      MetricComplete (I := I) (Fraw.atTime (I := I) hamiltonShiLeft) := by
-    dsimp only [MetricComplete, PointedFlowData.atTime]
+      Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (Fraw.atTime (I := I) hamiltonShiLeft) := by
+    dsimp only [Compactness.CheegerGromov.Pointed.MetricComplete, PointedFlowData.atTime]
     refine @complete_of_compact Fraw.M ?_ ?_
     simpa only [Fraw] using hcompact
   have halphaBeta : hamiltonShiLeft < -(hamiltonReferenceRadius ^ 2) := by
@@ -687,107 +610,20 @@ private theorem hamilton_win_shi
     nlinarith [sq_pos_of_pos hamilton_reference_radius_pos]
   have hbetaZero : -(hamiltonReferenceRadius ^ 2) ≤ (0 : Real) :=
     neg_nonpos.mpr (sq_nonneg hamiltonReferenceRadius)
-  have hShi := movingShi_of_bound (I := I) Fraw
+  have hShi := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.movingShi_of_bound (I := I) Fraw
     halphaBeta hbetaZero
     (hamilton_shi_car (I := I) h0omega P hD Q hsel hwindow i)
     (hamilton_shi_regularity (I := I) h0omega P hD Q hsel hwindow i)
     hcomplete (by positivity : (0 : Real) ≤ (100 : Real) ^ 2)
     (by
       intro t ht x
-      change Tensor0SBundle.normSq0S (I := I)
-          (Sraw.family.metric t) x 4 (Sraw.base.rm04 t x) ≤
+      change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
+          (Sraw.metric t) x 4 (Sraw.rm04 t x) ≤
         (100 : Real) ^ 2
-      simpa only [Sraw, j, DifferentialGeometry.PDE.RicciFlow.SolutionOn.family_metric] using
+      simpa only [Sraw, j, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
         hamilton_shi_rm (I := I) P Q hsel hwindow hrm i t ht x)
     N
   simpa only [Fraw, Sraw, j, KShi] using hShi
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private theorem hamilton_source_rm
-    {omega : Real} (h0omega : 0 < omega)
-    {g0 : SmoothRiemannianMetric I M}
-    (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
-        0 omega h0omega)
-    (Q : HamiltonBlowup M)
-    (hsel : hamiltonBlowupPointSelection (I := I) P Q)
-    (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius)
-    (hrm : hamiltonRiemannCurvatureBound (I := I) P Q)
-    {r : Real} (hr : 0 < r) (hrle : r ≤ hamiltonReferenceRadius)
-    (i : Nat) :
-    let X := hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow
-    let hzero : (0 : Real) ∈ X.D.carrier := by
-      change (0 : Real) ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0
-      exact ⟨neg_nonpos.mpr (sq_nonneg hamiltonReferenceRadius), le_rfl⟩
-    letI : TopologicalSpace (X.term i).M := (X.term i).topology
-    letI : ChartedSpace H (X.term i).M := (X.term i).charted
-    letI : IsManifold I ∞ (X.term i).M := (X.term i).smooth
-    letI : IsManifold I 1 (X.term i).M :=
-      IsManifold.of_le (I := I) (M := (X.term i).M) (n := ∞)
-        (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-    letI : IsManifold I ((∞ : WithTop ℕ∞) + 1) (X.term i).M := by
-      change IsManifold I ∞ (X.term i).M
-      infer_instance
-    letI : SigmaCompactSpace (X.term i).M := (X.term i).sigmaCompact
-    letI : T2Space (X.term i).M := (X.term i).t2
-    (PointedFlowData.baseFlowBall (I := I) (X.term i)
-      hzero r hr).IsRmControlled := by
-  let X := hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow
-  let hzero : (0 : Real) ∈ X.D.carrier := by
-    change (0 : Real) ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0
-    exact ⟨neg_nonpos.mpr (sq_nonneg hamiltonReferenceRadius), le_rfl⟩
-  let : TopologicalSpace (X.term i).M := (X.term i).topology
-  let : ChartedSpace H (X.term i).M := (X.term i).charted
-  let : IsManifold I ∞ (X.term i).M := (X.term i).smooth
-  let : IsManifold I 1 (X.term i).M :=
-    IsManifold.of_le (I := I) (M := (X.term i).M) (n := ∞)
-      (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let : IsManifold I ((∞ : WithTop ℕ∞) + 1) (X.term i).M := by
-    change IsManifold I ∞ (X.term i).M
-    infer_instance
-  let : SigmaCompactSpace (X.term i).M := (X.term i).sigmaCompact
-  let : T2Space (X.term i).M := (X.term i).t2
-  let B := PointedFlowData.baseFlowBall (I := I) (X.term i)
-    hzero r hr
-  change B.IsRmControlled
-  unfold PDE.RicciFlow.Perelman.FlowMetricBall.IsRmControlled
-  have hrsq : r ^ 2 ≤ hamiltonReferenceRadius ^ 2 := by
-    nlinarith
-      [mul_nonneg (sub_nonneg.mpr hrle)
-        (add_nonneg hr.le hamilton_reference_radius_pos.le)]
-  constructor
-  · intro t ht
-    have ht' : t ∈ Set.Icc ((0 : Real) - r ^ 2) 0 := by
-      simpa only [B, PointedFlowData.baseFlowBall] using ht
-    change t ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0
-    exact ⟨by linarith [ht'.1, hrsq], ht'.2⟩
-  · intro t ht x _hx
-    have ht' : t ∈ Set.Icc ((0 : Real) - r ^ 2) 0 := by
-      simpa only [B, PointedFlowData.baseFlowBall] using ht
-    let j := hamiltonStart (I := I) P Q hsel hwindow + i
-    have htShi : t ∈ Set.Icc hamiltonShiLeft 0 := by
-      refine ⟨?_, ht'.2⟩
-      dsimp only [hamiltonShiLeft]
-      linarith [ht'.1, hrsq, sq_nonneg hamiltonReferenceRadius]
-    have hsq :=
-      hamilton_shi_rm (I := I) P Q hsel hwindow hrm i t htShi x
-    change r ^ 4 *
-        Tensor0SBundle.normSq0S (I := I)
-          ((hamiltonRescaledSolution (I := I) P Q hsel j).base.metric t) x 4
-          ((hamiltonRescaledSolution (I := I) P Q hsel j).base.rm04 t x) ≤ 1
-    have hmul :=
-      mul_le_mul_of_nonneg_left hsq (pow_nonneg hr.le 4)
-    calc
-      r ^ 4 *
-            Tensor0SBundle.normSq0S (I := I)
-              ((hamiltonRescaledSolution (I := I) P Q hsel j).base.metric t) x 4
-              ((hamiltonRescaledSolution (I := I) P Q hsel j).base.rm04 t x)
-          ≤ r ^ 4 * (100 : Real) ^ 2 := hmul
-      _ ≤ hamiltonReferenceRadius ^ 4 * (100 : Real) ^ 2 := by
-        gcongr
-      _ = 1 := by
-        norm_num [hamiltonReferenceRadius]
 
 omit [NeZero (Module.finrank Real E)] in
 theorem hamilton_source_chart_jet_bound
@@ -795,12 +631,12 @@ theorem hamilton_source_chart_jet_bound
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
     (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius)
-    {P₀ : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P₀ : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat → Nat}
     (Φ : PointedCGHMaps (I := I)
       (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow) P₀ subseq)
@@ -808,7 +644,7 @@ theorem hamilton_source_chart_jet_bound
       letI : ChartedSpace H P₀.M := P₀.charted
       letI : IsManifold I ∞ P₀.M := P₀.smooth
       SmoothRiemannianMetric I P₀.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.BumpFamily (I := I) Φ} {hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact Φ} (htgt : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact Φ)
     (k r : Nat) (x₀ : P₀.M) (i j : Fin (Module.finrank Real E))
     {C : Set E}
     (hCtarget : letI : TopologicalSpace P₀.M := P₀.topology
@@ -824,8 +660,8 @@ theorem hamilton_source_chart_jet_bound
     ContinuousOn
       (fun p : Real × E =>
         iteratedFDeriv Real r
-          (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-            (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ i j) p.2)
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j) p.2)
       (Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 ×ˢ C) := by
   let X := hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow
   change PointedCGHMaps (I := I) X P₀ subseq at Φ
@@ -904,28 +740,28 @@ theorem hamilton_source_chart_jet_bound
   let : SigmaCompactSpace (TargetDomain (I := I) Φ k) :=
     targetDomSigmaOf (I := I) Φ k (htgt k)
   let j₀ := hamiltonStart (I := I) P Q hsel hwindow + subseq k
-  let Draw := DifferentialGeometry.PDE.RicciFlow.parabolicInterval P.D
+  let Draw := DifferentialGeometry.RicciFlow.parabolicInterval P.D
     (Q.time j₀) (hamiltonBlowupScale (I := I) P Q j₀)
     (hsel.2.2.1 j₀)
-  let Sraw : DifferentialGeometry.PDE.RicciFlow.SolutionOn
-      (I := I) (M := (X.term (subseq k)).M) Draw := by
-    change DifferentialGeometry.PDE.RicciFlow.SolutionOn
-      (I := I) (M := M) Draw
+  let Sraw : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+      (I := I) (M := (X.term (subseq k)).M) := by
+    change DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+      (I := I) (M := M)
     exact hamiltonRescaledSolution (I := I) P Q hsel j₀
-  have hraw : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) Sraw := by
-    change DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I)
-      (hamiltonRescaledSolution (I := I) P Q hsel j₀)
-    exact DifferentialGeometry.PDE.RicciFlow.parabolicSolution_isSolutionOn (I := I) P.S
+  have hraw : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) Sraw Draw := by
+    change DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
+      (hamiltonRescaledSolution (I := I) P Q hsel j₀) _
+    exact DifferentialGeometry.RicciFlow.parabolicSolution_isSolutionOn (I := I) P.S
       P.isSmooth.isSolution (Q.time j₀)
       (hamiltonBlowupScale (I := I) P Q j₀)
       (hsel.1 j₀) (hsel.2.2.1 j₀)
-  let S := DifferentialGeometry.PDE.RicciFlow.solutionOnPullback (I := I)
-    (solutionOnRestrictOpen (I := I) Sraw (targetOpen (I := I) Φ k))
+  let S := DifferentialGeometry.RicciFlow.solutionOnPullback (I := I)
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen (I := I) Sraw (targetOpen (I := I) Φ k))
     (sourceTargetDiff (I := I) Φ k)
-  have hS : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) S := by
-    exact DifferentialGeometry.PDE.RicciFlow.isSolutionOn_pullback (I := I)
-      (solutionOnRestrictOpen (I := I) Sraw (targetOpen (I := I) Φ k))
-      (isSolutionOn_restrictOpen (I := I) Sraw hraw
+  have hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S Draw := by
+    exact DifferentialGeometry.RicciFlow.isSolutionOn_pullback (I := I)
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.solutionOnRestrictOpen (I := I) Sraw (targetOpen (I := I) Φ k))
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_restrictOpen (I := I) Sraw hraw
         (targetOpen (I := I) Φ k))
       (sourceTargetDiff (I := I) Φ k)
   have hreg : Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 ⊆
@@ -936,8 +772,8 @@ theorem hamilton_source_chart_jet_bound
     dsimp only [hamiltonShiLeft]
     have htleft := ht.1
     nlinarith [sq_pos_of_pos hamilton_reference_radius_pos]
-  apply FlowMetricConvergenceData.gSeqJet_of_solution (Φ := Φ) (R := R) (bf := bf)
-    (hsrc := hsrc) (htgt := htgt) k S hS hreg
+  apply DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gSeqJet_of_solution (Φ := Φ) (R := R) (bf := bf)
+    (hsrc := hsrc) k S hS hreg
   · intro t x v w
     rfl
   · exact hCtarget
@@ -949,12 +785,12 @@ theorem hamilton_limit_chart_jets_continuous
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
     (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius)
-    {P₀ : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P₀ : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat → Nat}
     (Φ : PointedCGHMaps (I := I)
       (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow) P₀ subseq)
@@ -962,8 +798,8 @@ theorem hamilton_limit_chart_jets_continuous
       letI : ChartedSpace H P₀.M := P₀.charted
       letI : IsManifold I ∞ P₀.M := P₀.smooth
       SmoothRiemannianMetric I P₀.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0) :
+    {bf : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.BumpFamily (I := I) Φ} {hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact Φ} (htgt : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact Φ)
+    (co : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc (-(hamiltonReferenceRadius ^ 2)) 0) :
     letI : TopologicalSpace P₀.M := P₀.topology
     letI : ChartedSpace H P₀.M := P₀.charted
     letI : T2Space P₀.M := P₀.t2
@@ -972,7 +808,7 @@ theorem hamilton_limit_chart_jets_continuous
       ContinuousOn
         (fun p : Real × E =>
           iteratedFDeriv Real r
-            (DifferentialGeometry.Geometry.Operator.chartGramOnE
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE
               (I := I) (co.gInf p.1) x₀ i j) p.2)
         (Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 ×ˢ
           interior (extChartAt I x₀).target) := by
@@ -981,7 +817,7 @@ theorem hamilton_limit_chart_jets_continuous
   let : T2Space P₀.M := P₀.t2
   let : IsManifold I ∞ P₀.M := P₀.smooth
   let : SigmaCompactSpace P₀.M := P₀.sigmaCompact
-  apply FlowMetricConvergenceData.gramJets_of_stage (I := I) (Φ := Φ) co
+  apply DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramJets_of_stage (I := I) (Φ := Φ) co
   intro r x₀ i j C hCc hCtgt
   let K : Set P₀.M := (extChartAt I x₀).symm '' C
   have hKc : IsCompact K := by
@@ -990,7 +826,7 @@ theorem hamilton_limit_chart_jets_continuous
       ((continuousOn_extChartAt_symm (I := I) x₀).mono hCtgt)
   obtain ⟨kgrow, hkgrow⟩ := bf.grow_cover K hKc
   filter_upwards [Filter.eventually_ge_atTop kgrow] with k hk
-  apply hamilton_source_chart_jet_bound (I := I) h0omega P hD Q hsel hwindow Φ
+  apply hamilton_source_chart_jet_bound (I := I) (htgt := htgt) h0omega P hD Q hsel hwindow Φ
     (co.φ k) r x₀ i j hCtgt
   simpa only [K] using hkgrow (co.φ k) (hk.trans (co.strictMono.id_le k))
 
@@ -1000,12 +836,12 @@ theorem hamilton_limit_chart_gram_smooth
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
     (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius)
-    {P₀ : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P₀ : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat → Nat}
     (Φ : PointedCGHMaps (I := I)
       (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow) P₀ subseq)
@@ -1013,8 +849,8 @@ theorem hamilton_limit_chart_gram_smooth
       letI : ChartedSpace H P₀.M := P₀.charted
       letI : IsManifold I ∞ P₀.M := P₀.smooth
       SmoothRiemannianMetric I P₀.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0) :
+    {bf : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.BumpFamily (I := I) Φ} {hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact Φ} (htgt : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact Φ)
+    (co : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc (-(hamiltonReferenceRadius ^ 2)) 0) :
     letI : TopologicalSpace P₀.M := P₀.topology
     letI : ChartedSpace H P₀.M := P₀.charted
     letI : T2Space P₀.M := P₀.t2
@@ -1022,7 +858,7 @@ theorem hamilton_limit_chart_gram_smooth
     ∀ (x₀ : P₀.M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × P₀.M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
             (I := I) (co.gInf p.1) x₀ p.2 i j)
         (Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 ×ˢ
           (trivializationAt E (TangentSpace I) x₀).baseSet) := by
@@ -1031,11 +867,11 @@ theorem hamilton_limit_chart_gram_smooth
   let : T2Space P₀.M := P₀.t2
   let : IsManifold I ∞ P₀.M := P₀.smooth
   let : SigmaCompactSpace P₀.M := P₀.sigmaCompact
-  apply FlowMetricConvergenceData.gramSmoothIcc (I := I) (Φ := Φ)
+  apply DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.gramSmoothIcc (htgt := htgt) (I := I) (Φ := Φ)
     (neg_lt_zero.mpr (sq_pos_of_pos hamilton_reference_radius_pos))
   · exact Set.Subset.rfl
   · exact Set.Subset.rfl
-  · exact hamilton_limit_chart_jets_continuous (I := I) h0omega P hD Q hsel hwindow Φ co
+  · exact hamilton_limit_chart_jets_continuous (htgt := htgt) (I := I) h0omega P hD Q hsel hwindow Φ co
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hamilton_limit_is_solution
@@ -1043,12 +879,12 @@ theorem hamilton_limit_is_solution
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
     (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius)
-    {P₀ : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P₀ : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat → Nat}
     (Φ : PointedCGHMaps (I := I)
       (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow) P₀ subseq)
@@ -1056,18 +892,17 @@ theorem hamilton_limit_is_solution
       letI : ChartedSpace H P₀.M := P₀.charted
       letI : IsManifold I ∞ P₀.M := P₀.smooth
       SmoothRiemannianMetric I P₀.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0) :
+    {bf : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.BumpFamily (I := I) Φ} {hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact Φ} (htgt : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact Φ)
+    (co : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData (I := I) Φ R bf hsrc (-(hamiltonReferenceRadius ^ 2)) 0) :
     letI : TopologicalSpace P₀.M := P₀.topology
     letI : ChartedSpace H P₀.M := P₀.charted
     letI : T2Space P₀.M := P₀.t2
     letI : IsManifold I ∞ P₀.M := P₀.smooth
     letI : SigmaCompactSpace P₀.M := P₀.sigmaCompact
-    DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I)
-      ({ base := { metric := co.gInf } } :
-        DifferentialGeometry.PDE.RicciFlow.SolutionOn
-          (I := I) (M := P₀.M)
-          (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow).D) := by
+    DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
+      ({ metric := co.gInf } :
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+          (I := I) (M := P₀.M)) (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow).D := by
   let : TopologicalSpace P₀.M := P₀.topology
   let : ChartedSpace H P₀.M := P₀.charted
   let : T2Space P₀.M := P₀.t2
@@ -1084,9 +919,9 @@ theorem hamilton_limit_is_solution
   have hcarrierSub :
       (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow).D.carrier ⊆ J := by
     simpa only [hcarrier] using (Set.Subset.rfl : J ⊆ J)
-  have hjoint := hamilton_limit_chart_gram_smooth (I := I) h0omega P hD Q hsel hwindow Φ co
+  have hjoint := hamilton_limit_chart_gram_smooth (htgt := htgt) (I := I) h0omega P hD Q hsel hwindow Φ co
   have hsmooth :=
-    FlowMetricConvergenceData.metricSmooth (I := I) (Φ := Φ) hcarrier co
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.metricSmooth (htgt := htgt) (I := I) (Φ := Φ) hcarrier co
   have hpde : ∀ t ∈
       (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow).D.regular,
       ∀ (x : P₀.M) (v w : TangentSpace I x),
@@ -1095,7 +930,7 @@ theorem hamilton_limit_is_solution
             DifferentialGeometry.Geometry.Curvature.ricciTensor
               (I := I) (co.gInf t) x v w) t := by
     intro t ht x v w
-    exact FlowMetricConvergenceData.metricPDE_regular (I := I) (Φ := Φ)
+    exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.metricPDE_regular (htgt := htgt) (I := I) (Φ := Φ)
       hcarrierSub co ht x v w
   have hscalarCont :
       ContinuousOn
@@ -1105,8 +940,8 @@ theorem hamilton_limit_is_solution
         ((hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow).D.carrier ×ˢ
           (Set.univ : Set P₀.M)) := by
     simpa only [hcarrier, J] using
-      DifferentialGeometry.PDE.RicciFlow.scalarCont_of_joint
-        (I := I) co.gInf J hJ hjoint
+      DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint
+        (I := I) co.gInf J hjoint
   have hscalarTime : ∀ t ∈
       (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow).D.carrier,
       ∀ x : P₀.M,
@@ -1118,43 +953,18 @@ theorem hamilton_limit_is_solution
     intro t ht x
     have htJ : t ∈ J := hcarrier ▸ ht
     have htime :=
-      DifferentialGeometry.PDE.RicciFlow.scalarTime_of_joint
+      DifferentialGeometry.Geometry.Curvature.scalarTime_of_joint
         (I := I) co.gInf J hJ hjoint t htJ x
     simpa only [hcarrier] using htime
-  have hricciCont := DifferentialGeometry.PDE.RicciFlow.ricciCont_of_joint
-    (I := I) co.gInf J hJ hjoint
-  have hrm04Cont := DifferentialGeometry.PDE.RicciFlow.rm04Cont_of_joint
-    (I := I) co.gInf J hJ hjoint
-  apply DifferentialGeometry.PDE.RicciFlow.isSolutionOn_of_regularity
+  have hricciCont :=
+    (DifferentialGeometry.Geometry.Curvature.continuousOn_ricci_riemann_scalar_of_chartGram
+      (I := I) co.gInf J hjoint).1
+  have hrm04Cont := DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint
+    (I := I) co.gInf J hjoint
+  apply DifferentialGeometry.RicciFlow.isSolutionOn_of_reg
     (I := I) co.gInf hsmooth hpde hscalarCont hscalarTime
   · simpa only [hcarrier] using hricciCont
   · simpa only [hcarrier] using hrm04Cont
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem nablaK_restrict
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := M) D)
-    (k : Nat) (t : Real) (x : M) :
-    DifferentialGeometry.PDE.RicciFlow.nablaKRm04NormSqIntrinsic
-        (I := I) (S.timeRestrict D') k t x =
-      DifferentialGeometry.PDE.RicciFlow.nablaKRm04NormSqIntrinsic
-        (I := I) S k t x := by
-  have hfield :
-      DifferentialGeometry.PDE.RicciFlow.nablaKRm04Field
-          (I := I) (S.timeRestrict D') t k =
-        DifferentialGeometry.PDE.RicciFlow.nablaKRm04Field (I := I) S t k := by
-    induction k with
-    | zero => rfl
-    | succ k ih =>
-        rw [DifferentialGeometry.PDE.RicciFlow.nablaKRm04Field_succ,
-          DifferentialGeometry.PDE.RicciFlow.nablaKRm04Field_succ, ih]
-        simp only [
-          DifferentialGeometry.PDE.RicciFlow.SolutionOn.family_connection,
-          DifferentialGeometry.PDE.RicciFlow.SolutionOn.timeRestrict_base]
-  unfold DifferentialGeometry.PDE.RicciFlow.nablaKRm04NormSqIntrinsic
-  rw [hfield]
-  simp only [
-    DifferentialGeometry.PDE.RicciFlow.SolutionOn.timeRestrict_base]
 
 noncomputable def hamiltonSourceCompactnessBounds
     {omega : Real} (h0omega : 0 < omega)
@@ -1162,7 +972,7 @@ noncomputable def hamiltonSourceCompactnessBounds
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
@@ -1175,7 +985,7 @@ noncomputable def hamiltonSourceCompactnessBounds
   let X := hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow
   let Cderiv : Nat -> Real := fun k =>
     Real.sqrt
-      (rmOpenBound (Module.finrank Real E) ((100 : Real) ^ 2)
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.rmOpenBound (Module.finrank Real E) ((100 : Real) ^ 2)
         hamiltonShiLeft (-(hamiltonReferenceRadius ^ 2)) 0 k k)
   have halphaBeta : hamiltonShiLeft < -(hamiltonReferenceRadius ^ 2) := by
     dsimp only [hamiltonShiLeft]
@@ -1197,15 +1007,15 @@ noncomputable def hamiltonSourceCompactnessBounds
     let : SigmaCompactSpace (X.term i).M := (X.term i).sigmaCompact
     let : T2Space (X.term i).M := (X.term i).t2
     let j := hamiltonStart (I := I) P Q hsel hwindow + i
-    let Draw := DifferentialGeometry.PDE.RicciFlow.parabolicInterval P.D
+    let Draw := DifferentialGeometry.RicciFlow.parabolicInterval P.D
       (Q.time j) (hamiltonBlowupScale (I := I) P Q j)
       (hsel.2.2.1 j)
-    let Sraw : DifferentialGeometry.PDE.RicciFlow.SolutionOn
-        (I := I) (M := M) Draw :=
+    let Sraw : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+        (I := I) (M := M) :=
       hamiltonRescaledSolution (I := I) P Q hsel j
-    have hraw : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn
-        (I := I) Sraw := by
-      exact DifferentialGeometry.PDE.RicciFlow.parabolicSolution_isSolutionOn (I := I) P.S
+    have hraw : DifferentialGeometry.RicciFlow.IsSolutionOn
+        (I := I) Sraw Draw := by
+      exact DifferentialGeometry.RicciFlow.parabolicSolution_isSolutionOn (I := I) P.S
         P.isSmooth.isSolution (Q.time j)
         (hamiltonBlowupScale (I := I) P Q j)
         (hsel.1 j) (hsel.2.2.1 j)
@@ -1221,22 +1031,22 @@ noncomputable def hamiltonSourceCompactnessBounds
         S := Sraw
         isSolution := hraw }
     have hcomplete :
-        MetricComplete (I := I) (Fraw.atTime (I := I) hamiltonShiLeft) := by
-      dsimp only [MetricComplete, PointedFlowData.atTime]
+        Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (Fraw.atTime (I := I) hamiltonShiLeft) := by
+      dsimp only [Compactness.CheegerGromov.Pointed.MetricComplete, PointedFlowData.atTime]
       refine @complete_of_compact Fraw.M ?_ ?_
       simpa only [Fraw] using hcompact
-    have hsq := movingRm_of_bound (I := I) Fraw
+    have hsq := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.movingRm_of_bound (I := I) Fraw
       halphaBeta hbetaZero
       (hamilton_shi_car (I := I) h0omega P hD Q hsel hwindow i)
       (hamilton_shi_regularity (I := I) h0omega P hD Q hsel hwindow i)
       hcomplete (by positivity : (0 : Real) ≤ (100 : Real) ^ 2)
       (by
         intro t ht x
-        change Tensor0SBundle.normSq0S (I := I)
-            (Sraw.family.metric t) x 4 (Sraw.base.rm04 t x) ≤
+        change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I)
+            (Sraw.metric t) x 4 (Sraw.rm04 t x) ≤
           (100 : Real) ^ 2
         simpa only [Sraw, j,
-          DifferentialGeometry.PDE.RicciFlow.SolutionOn.family_metric] using
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
           hamilton_shi_rm (I := I) P Q hsel hwindow hrm i t ht x)
       k
     unfold HasSpacetimeCurvDerivBound
@@ -1244,20 +1054,19 @@ noncomputable def hamiltonSourceCompactnessBounds
     have ht' : t ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 := by
       change t ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 at ht
       exact ht
-    unfold curvDerivNorm Cderiv
+    unfold CurvatureOperator.Derivatives.curvDerivNorm Cderiv
     change Real.sqrt
-        (curvDerivNormSq k ((X.term i).S.base.metric t) x) ≤
+        (CurvatureOperator.Derivatives.curvDerivNormSq k ((X.term i).S.metric t) x) ≤
       Real.sqrt
-        (rmOpenBound (Module.finrank Real E) ((100 : Real) ^ 2)
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.rmOpenBound (Module.finrank Real E) ((100 : Real) ^ 2)
           hamiltonShiLeft (-(hamiltonReferenceRadius ^ 2)) 0 k k)
-    rw [curvNormSq_eq (S := (X.term i).S)]
+    rw [DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.curvNormSq_eq (S := (X.term i).S)]
     apply Real.sqrt_le_sqrt
-    change DifferentialGeometry.PDE.RicciFlow.nablaKRm04NormSqIntrinsic (I := I)
-        (Sraw.timeRestrict hamiltonCommonD)
+    change DifferentialGeometry.RicciFlow.nablaKRm04NormSqIntrinsic (I := I)
+        (Sraw)
         k t x ≤
-      rmOpenBound (Module.finrank Real E) ((100 : Real) ^ 2)
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.rmOpenBound (Module.finrank Real E) ((100 : Real) ^ 2)
         hamiltonShiLeft (-(hamiltonReferenceRadius ^ 2)) 0 k k
-    rw [nablaK_restrict (I := I) Sraw k t x]
     simpa only [Fraw, Sraw, j] using hsq k le_rfl t ht' x
   have hzero : (0 : Real) ∈ X.D.carrier := by
     change (0 : Real) ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0
@@ -1272,12 +1081,12 @@ theorem hamilton_source_covariant_lipschitz_bound
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
     (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius)
-    {P₀ : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P₀ : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat → Nat}
     (Φ : PointedCGHMaps (I := I)
       (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow) P₀ subseq)
@@ -1285,7 +1094,7 @@ theorem hamilton_source_covariant_lipschitz_bound
       letI : ChartedSpace H P₀.M := P₀.charted
       letI : IsManifold I ∞ P₀.M := P₀.smooth
       SmoothRiemannianMetric I P₀.M)
-    (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact Φ) (htgt : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact Φ)
     (Bmax : Real) (hBmax : 1 ≤ Bmax)
     (hequiv :
       letI : TopologicalSpace P₀.M := P₀.topology
@@ -1305,10 +1114,10 @@ theorem hamilton_source_covariant_lipschitz_bound
         letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
           sourceDomSigmaOf (I := I) Φ k (hsrc k)
         ∀ t : Real, t ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 →
-          MetricUniformEquivalentOn (I := I)
+          DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I)
             (Set.univ : Set (SourceDomain (I := I) Φ k))
-            (sourceMetricRestriction (I := I) Φ R k)
-            (sourceMetric (I := I) Φ hsrc htgt k t) Bmax)
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction (I := I) Φ R k)
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric (I := I) Φ k t) Bmax)
     (hShi :
       letI : TopologicalSpace P₀.M := P₀.topology
       letI : ChartedSpace H P₀.M := P₀.charted
@@ -1327,10 +1136,10 @@ theorem hamilton_source_covariant_lipschitz_bound
             sourceDomSmooth (I := I) Φ k
           letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
             sourceDomSigmaOf (I := I) Φ k (hsrc k)
-          MovingShiBoundOn (I := I)
+          DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn (I := I)
             (Set.univ : Set (SourceDomain (I := I) Φ k))
             (-(hamiltonReferenceRadius ^ 2)) 0
-            (fun _ t ↦ sourceMetric (I := I) Φ hsrc htgt k t) N KShi)
+            (fun _ t ↦ DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric (I := I) Φ k t) N KShi)
     (hinit :
       letI : TopologicalSpace P₀.M := P₀.topology
       letI : ChartedSpace H P₀.M := P₀.charted
@@ -1350,27 +1159,27 @@ theorem hamilton_source_covariant_lipschitz_bound
           letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
             sourceDomSigmaOf (I := I) Φ k (hsrc k)
           ∀ y : SourceDomain (I := I) Φ k,
-            metricCovDerivNorm (I := I) q
-                (sourceMetric (I := I) Φ hsrc htgt k 0)
-                (sourceMetricRestriction (I := I) Φ R k) y ≤ Cq) :
-    SourceMetricCovariantLipschitzBounds (I := I) Φ R hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0 := by
-  refine source_metric_covariant_lipschitz_bounds_of_flow (I := I)
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
+                (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric (I := I) Φ k 0)
+                (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction (I := I) Φ R k) y ≤ Cq) :
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.SourceMetricCovariantLipschitzBounds (I := I) Φ R (-(hamiltonReferenceRadius ^ 2)) 0 := by
+  refine DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.source_metric_covariant_lipschitz_bounds_of_flow (I := I)
     (β := -(hamiltonReferenceRadius ^ 2)) (ψ := 0) (t₀ := 0)
-    Φ R hsrc htgt
+    Φ R hsrc
     (fun k ↦
-      DifferentialGeometry.PDE.RicciFlow.parabolicInterval P.D
+      DifferentialGeometry.RicciFlow.parabolicInterval P.D
         (Q.time (hamiltonStart (I := I) P Q hsel hwindow + subseq k))
         (hamiltonBlowupScale (I := I) P Q
           (hamiltonStart (I := I) P Q hsel hwindow + subseq k))
         (hsel.2.2.1
           (hamiltonStart (I := I) P Q hsel hwindow + subseq k)))
-    (fun k ↦ sourceFlowOf (I := I) Φ k (hsrc k) (htgt k)
-      (hamiltonRescaledSolution (I := I) P Q hsel
+    (fun k ↦ DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.sourceFlowOf (I := I) Φ k
+      (hamiltonRescaledSolution (I := I) (M := M) P Q hsel
         (hamiltonStart (I := I) P Q hsel hwindow + subseq k)))
-    (fun k ↦ isSolutionOn_sourceFlowOf (I := I) Φ k (hsrc k) (htgt k)
-      (hamiltonRescaledSolution (I := I) P Q hsel
+    (fun k ↦ DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.isSolutionOn_sourceFlowOf (I := I) Φ k (hsrc k) (htgt k)
+      (hamiltonRescaledSolution (I := I) (M := M) P Q hsel
         (hamiltonStart (I := I) P Q hsel hwindow + subseq k))
-      (DifferentialGeometry.PDE.RicciFlow.parabolicSolution_isSolutionOn (I := I) P.S
+      (DifferentialGeometry.RicciFlow.parabolicSolution_isSolutionOn (I := I) P.S
         P.isSmooth.isSolution
         (Q.time (hamiltonStart (I := I) P Q hsel hwindow + subseq k))
         (hamiltonBlowupScale (I := I) P Q
@@ -1394,36 +1203,36 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
     (hrm : hamiltonRiemannCurvatureBound (I := I) P Q)
     (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius)
-    (canon : CanonicalMetricCompactness (I := I)
+    (canon : Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness (I := I)
       ((hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow).atZero
         (I := I))) :
-    ∃ d : SmoothFlowLimitSubsequence (I := I)
+    ∃ d : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SmoothFlowLimitSubsequence (I := I)
         (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow) canon.compactness,
       ∀ t : Real,
         t ∈ (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow).D.carrier →
-          MetricComplete (I := I) (d.limit.L.atTime (I := I) t) := by
+          Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (d.limit.L.atTime (I := I) t) := by
   classical
   let : CompactSpace M := hcompact
   let X := hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow
   let mc := canon.compactness
-  let Phi := pointedCGHMapsOfManifold (I := I) X
+  let Phi := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.pointedCGHMapsOfManifold (I := I) X
     mc.limit mc.subseq mc.maps
   let : TopologicalSpace mc.limit.M := mc.limit.topology
   let : ChartedSpace H mc.limit.M := mc.limit.charted
   let : T2Space mc.limit.M := mc.limit.t2
   let : IsManifold I ∞ mc.limit.M := mc.limit.smooth
   let : SigmaCompactSpace mc.limit.M := mc.limit.sigmaCompact
-  have hsrc : SourceIsSigmaCompact (I := I) Phi := by
+  have hsrc : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIsSigmaCompact (I := I) Phi := by
     intro k
-    exact Geometry.isSigmaCompact_of_isOpen I
+    exact DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I
       (PointedCGHMaps.source_open (I := I) Phi k)
-  have htgt : TargetIsSigmaCompact (I := I) Phi := by
+  have htgt : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.TargetIsSigmaCompact (I := I) Phi := by
     intro k
     let : TopologicalSpace (X.term (mc.subseq k)).M :=
       (X.term (mc.subseq k)).topology
@@ -1431,9 +1240,9 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
       (X.term (mc.subseq k)).charted
     let : SigmaCompactSpace (X.term (mc.subseq k)).M :=
       (X.term (mc.subseq k)).sigmaCompact
-    exact Geometry.isSigmaCompact_of_isOpen I
+    exact DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I
       (PointedCGHMaps.target_open (I := I) Phi k)
-  let bf := Classical.choice (nonempty_bumpFamily (I := I) Phi)
+  let bf := Classical.choice (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.nonempty_bumpFamily (I := I) Phi)
   let gRefT : ∀ k : Nat,
       letI : TopologicalSpace (X.term (mc.subseq k)).M :=
         (X.term (mc.subseq k)).topology
@@ -1453,24 +1262,9 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
         (X.term (mc.subseq k)).smooth
       letI : SigmaCompactSpace (X.term (mc.subseq k)).M :=
         (X.term (mc.subseq k)).sigmaCompact
-      (X.term (mc.subseq k)).S.family.metric 0
-  have hcanonRel := CanonicalMetricCompactness.metric_uniformly_equivalent (I := I) canon hsrc htgt
-  dsimp only at hcanonRel
+      (X.term (mc.subseq k)).S.metric 0
+  have hcanonRel := Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.metric_uniformly_equivalent (I := I) canon
   obtain ⟨Crel, hCrel, hrelZero⟩ := hcanonRel
-  have hsrcZero (k : Nat) :
-      targetReferenceMetricPullback (I := I) Phi gRefT k =
-        sourceMetric (I := I) Phi hsrc htgt k 0 := by
-    let : TopologicalSpace (X.term (mc.subseq k)).M :=
-      (X.term (mc.subseq k)).topology
-    let : ChartedSpace H (X.term (mc.subseq k)).M :=
-      (X.term (mc.subseq k)).charted
-    let : T2Space (X.term (mc.subseq k)).M :=
-      (X.term (mc.subseq k)).t2
-    let : IsManifold I ∞ (X.term (mc.subseq k)).M :=
-      (X.term (mc.subseq k)).smooth
-    let : SigmaCompactSpace (X.term (mc.subseq k)).M :=
-      (X.term (mc.subseq k)).sigmaCompact
-    rfl
   have hrel : ∀ k : Nat,
       letI : TopologicalSpace (SourceDomain (I := I) Phi k) :=
         sourceDomTop (I := I) Phi k
@@ -1480,20 +1274,18 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
         sourceDomT2 (I := I) Phi k
       letI : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
         sourceDomSmooth (I := I) Phi k
-      MetricUniformEquivalentOn (I := I)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I)
         (Set.univ : Set (SourceDomain (I := I) Phi k))
-        (sourceMetricRestriction (I := I) Phi mc.limit.metric k)
-        (targetReferenceMetricPullback (I := I) Phi gRefT k) Crel := by
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction (I := I) Phi mc.limit.metric k)
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.targetReferenceMetricPullback (I := I) Phi gRefT k) Crel := by
     intro k
-    rw [hsrcZero k]
-    exact hrelZero k
-  have hinit := CanonicalMetricCompactness.metric_covariant_derivatives_bounded (I := I) canon hsrc htgt
-  dsimp only at hinit
-  have hcp := CanonicalMetricCompactness.metric_converges_on_compact_sets (I := I) canon hsrc htgt
-  dsimp only at hcp
+    with_unfolding_all
+      exact hrelZero k
+  have hinit := Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.metric_covariant_derivatives_bounded (I := I) canon
+  have hcp := Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.metric_converges_on_compact_sets (I := I) canon
   obtain ⟨A, Bmax, hA, hBmax, hBmajor, hwindowRaw⟩ :=
     hamilton_win_equiv (I := I) h0omega P hD Q hsel hwindow hrm
-  let B : Real → Real := fun t => metricEquivalenceFactor 1 A t 0
+  let B : Real → Real := fun t => DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricEquivalenceFactor 1 A t 0
   have hequivT : ∀ k : Nat,
       letI : TopologicalSpace (X.term (mc.subseq k)).M :=
         (X.term (mc.subseq k)).topology
@@ -1505,9 +1297,9 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
         (X.term (mc.subseq k)).smooth
       letI : SigmaCompactSpace (X.term (mc.subseq k)).M :=
         (X.term (mc.subseq k)).sigmaCompact
-      MetricUniformEquivalentOnWindow (I := I) (Phi.target k)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) (Phi.target k)
         (-(hamiltonReferenceRadius ^ 2)) 0 (gRefT k)
-        (fun _ t => (X.term (mc.subseq k)).S.family.metric t) B := by
+        (fun _ t => (X.term (mc.subseq k)).S.metric t) B := by
     intro k
     let : TopologicalSpace (X.term (mc.subseq k)).M :=
       (X.term (mc.subseq k)).topology
@@ -1520,29 +1312,11 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
     let : SigmaCompactSpace (X.term (mc.subseq k)).M :=
       (X.term (mc.subseq k)).sigmaCompact
     have hall := hwindowRaw (mc.subseq k)
-    have hmetric (t : Real) :
-        (X.term (mc.subseq k)).S.family.metric t =
-          (hamiltonRescaledSolution (I := I) P Q hsel
-            (hamiltonStart (I := I) P Q hsel hwindow + mc.subseq k)).base.metric t := by
-      rfl
-    have hall' : MetricUniformEquivalentOnWindow (I := I) Set.univ
-        (-(hamiltonReferenceRadius ^ 2)) 0 (gRefT k)
-        (fun _ t => (X.term (mc.subseq k)).S.family.metric t) B := by
-      intro i t ht
-      rw [show gRefT k = (X.term (mc.subseq k)).S.family.metric 0 by rfl]
-      rw [hmetric 0]
-      change MetricUniformEquivalentOn (I := I) Set.univ
-        ((hamiltonRescaledSolution (I := I) P Q hsel
-          (hamiltonStart (I := I) P Q hsel hwindow + mc.subseq k)).base.metric 0)
-        ((X.term (mc.subseq k)).S.family.metric t) (B t)
-      rw [hmetric t]
-      with_unfolding_all
-        simpa only [B,
-          DifferentialGeometry.PDE.RicciFlow.SolutionOn.family_metric] using hall i t ht
     intro i t ht
-    refine ⟨(hall' i t ht).1, ?_⟩
+    refine ⟨(hall i t ht).1, ?_⟩
     intro x _hx v
-    exact (hall' i t ht).2 x (Set.mem_univ x) v
+    with_unfolding_all
+      exact (hall i t ht).2 x (Set.mem_univ x) v
   have hShiT : ∀ N : Nat, ∃ KShi : Real, 0 ≤ KShi ∧
       ∀ k : Nat,
         letI : TopologicalSpace (X.term (mc.subseq k)).M :=
@@ -1555,9 +1329,9 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
           (X.term (mc.subseq k)).smooth
         letI : SigmaCompactSpace (X.term (mc.subseq k)).M :=
           (X.term (mc.subseq k)).sigmaCompact
-        MovingShiBoundOn (I := I) (Phi.target k)
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn (I := I) (Phi.target k)
           (-(hamiltonReferenceRadius ^ 2)) 0
-          (fun _ t => (X.term (mc.subseq k)).S.family.metric t) N KShi := by
+          (fun _ t => (X.term (mc.subseq k)).S.metric t) N KShi := by
     intro N
     obtain ⟨KShi, hKShi, hShiAll⟩ :=
       hamilton_win_shi (I := I) h0omega hcompact P hD Q hsel hwindow hrm N
@@ -1574,31 +1348,8 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
     let : SigmaCompactSpace (X.term (mc.subseq k)).M :=
       (X.term (mc.subseq k)).sigmaCompact
     intro s hs i t ht x _hx
-    have hmetric :
-        (X.term (mc.subseq k)).S.family.metric t =
-          (hamiltonRescaledSolution (I := I) P Q hsel
-            (hamiltonStart (I := I) P Q hsel hwindow + mc.subseq k)).base.metric t := by
-      rfl
-    change Real.sqrt
-        (Tensor0SBundle.normSq0S (I := I)
-          ((X.term (mc.subseq k)).S.family.metric t) x (2 + s)
-          (ricCovTower (I := I) ((X.term (mc.subseq k)).S.family.metric t)
-            ((X.term (mc.subseq k)).S.family.metric t) s x)) ≤ KShi
-    rw [hmetric]
-    have hraw := hShiAll (mc.subseq k) s hs i t ht x (Set.mem_univ x)
     with_unfolding_all
-      change Real.sqrt
-          (Tensor0SBundle.normSq0S (I := I)
-            ((hamiltonRescaledSolution (I := I) P Q hsel
-              (hamiltonStart (I := I) P Q hsel hwindow + mc.subseq k)).base.metric t)
-            x (2 + s)
-            (ricCovTower (I := I)
-              ((hamiltonRescaledSolution (I := I) P Q hsel
-                (hamiltonStart (I := I) P Q hsel hwindow + mc.subseq k)).base.metric t)
-              ((hamiltonRescaledSolution (I := I) P Q hsel
-                (hamiltonStart (I := I) P Q hsel hwindow + mc.subseq k)).base.metric t)
-              s x)) ≤ KShi at hraw
-    exact hraw
+      exact hShiAll (mc.subseq k) s hs i t ht x (Set.mem_univ x)
   have hShiSource : ∀ N : Nat, ∃ KShi : Real, 0 ≤ KShi ∧
       ∀ k : Nat,
         letI : TopologicalSpace (SourceDomain (I := I) Phi k) :=
@@ -1611,14 +1362,14 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
           sourceDomSmooth (I := I) Phi k
         letI : SigmaCompactSpace (SourceDomain (I := I) Phi k) :=
           sourceDomSigmaOf (I := I) Phi k (hsrc k)
-        MovingShiBoundOn (I := I)
+        DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.MovingShiBoundOn (I := I)
           (Set.univ : Set (SourceDomain (I := I) Phi k))
           (-(hamiltonReferenceRadius ^ 2)) 0
-          (fun _ t => sourceMetric (I := I) Phi hsrc htgt k t) N KShi := by
+          (fun _ t => DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric (I := I) Phi k t) N KShi := by
     intro N
     obtain ⟨KShi, hKShi, hShi⟩ := hShiT N
     exact ⟨KShi, hKShi, fun k =>
-      sourceShi (I := I) Phi hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0
+      DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceShi (I := I) Phi hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0
         N KShi hShi k⟩
   have hBsrc : 1 ≤ Crel * Bmax :=
     one_le_mul_of_one_le_of_one_le hCrel hBmax
@@ -1634,10 +1385,10 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
       letI : SigmaCompactSpace (SourceDomain (I := I) Phi k) :=
         sourceDomSigmaOf (I := I) Phi k (hsrc k)
       ∀ t : Real, t ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 →
-        MetricUniformEquivalentOn (I := I)
+        DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I)
           (Set.univ : Set (SourceDomain (I := I) Phi k))
-          (sourceMetricRestriction (I := I) Phi mc.limit.metric k)
-          (sourceMetric (I := I) Phi hsrc htgt k t) (Crel * Bmax) := by
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction (I := I) Phi mc.limit.metric k)
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric (I := I) Phi k t) (Crel * Bmax) := by
     intro k t ht
     let : TopologicalSpace (SourceDomain (I := I) Phi k) :=
       sourceDomTop (I := I) Phi k
@@ -1649,12 +1400,12 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
       sourceDomSmooth (I := I) Phi k
     let : SigmaCompactSpace (SourceDomain (I := I) Phi k) :=
       sourceDomSigmaOf (I := I) Phi k (hsrc k)
-    have hEq := sourceEquivOn (I := I) Phi mc.limit.metric hsrc htgt
+    have hEq := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceEquivOn (I := I) Phi mc.limit.metric hsrc htgt
       (-(hamiltonReferenceRadius ^ 2)) 0 gRefT B Crel hequivT hrel k t ht
-    exact metricUniformEquivalentOn_of_le (I := I) hEq
+    exact DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_of_le (I := I) hEq
       (mul_le_mul_of_nonneg_left (hBmajor t ht)
         (zero_le_one.trans hCrel))
-  have sourceData : SourceMetricCovariantLipschitzBounds (I := I) Phi mc.limit.metric hsrc htgt
+  have sourceData : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.SourceMetricCovariantLipschitzBounds (I := I) Phi mc.limit.metric
       (-(hamiltonReferenceRadius ^ 2)) 0 :=
     hamilton_source_covariant_lipschitz_bound (I := I) h0omega P hD Q hsel hwindow
       Phi mc.limit.metric hsrc htgt (Crel * Bmax) hBsrc
@@ -1680,15 +1431,10 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
               sourceDomCharted (I := I) Phi k
             letI : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
               sourceDomSmooth (I := I) Phi k
-            (sourceMetric (I := I) Phi hsrc htgt k t).inner y v v := by
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric (I := I) Phi k t).inner y v v := by
     intro k t ht y v
-    have href :
-        (sourceMetricRestriction (I := I) Phi mc.limit.metric k).inner y v v =
-          mc.limit.metric.inner (y : mc.limit.M) v v := by
-      rfl
-    rw [← href]
-    simpa only [cLow] using
-      ((hequivSource k t ht).2 y (Set.mem_univ y) v).1
+    with_unfolding_all
+      exact ((hequivSource k t ht).2 y (Set.mem_univ y) v).1
   have hcovTail :
       letI : TopologicalSpace mc.limit.M := mc.limit.topology
       letI : ChartedSpace H mc.limit.M := mc.limit.charted
@@ -1698,8 +1444,8 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
       ∀ q : Nat, ∃ C : Real, ∀ (k : Nat) (t : Real),
         t ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 →
           ∀ z : mc.limit.M, z ∈ bf.grow k →
-            metricCovDerivNorm (I := I) q
-              (gSeqExt (I := I) Phi mc.limit.metric bf hsrc htgt k t)
+            DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
+              (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gSeqExt (I := I) Phi mc.limit.metric bf hsrc k t)
               mc.limit.metric z ≤ C := by
     have hcovSource : ∀ q : Nat, ∃ C : Real, 0 ≤ C ∧
         ∀ (k : Nat) (t : Real), t ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 →
@@ -1715,15 +1461,15 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
                 sourceDomSmooth (I := I) Phi k
               letI : SigmaCompactSpace (SourceDomain (I := I) Phi k) :=
                 sourceDomSigmaOf (I := I) Phi k (hsrc k)
-              metricCovDerivNorm (I := I) q
-                (sourceMetric (I := I) Phi hsrc htgt k t)
-                (sourceMetricRestriction (I := I) Phi mc.limit.metric k) y ≤ C := by
+              DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q
+                (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetric (I := I) Phi k t)
+                (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.sourceMetricRestriction (I := I) Phi mc.limit.metric k) y ≤ C := by
       intro q
       obtain ⟨C, hC, hcov⟩ := sourceData.cov q
       exact ⟨C, hC, fun k t ht y _hy => hcov k t ht y⟩
-    exact covTail_of_bounds (I := I) Phi mc.limit.metric bf hsrc htgt
+    exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.covTail_of_bounds (I := I) Phi mc.limit.metric bf hsrc
       (-(hamiltonReferenceRadius ^ 2)) 0 hcovSource
-  let co := metricConvergenceDataOfSourceCovariantLipschitz (I := I) Phi mc.limit.metric bf hsrc htgt
+  let co := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.metricConvergenceDataOfSourceCovariantLipschitz (I := I) Phi mc.limit.metric bf hsrc
     (neg_nonpos.mpr (sq_nonneg hamiltonReferenceRadius)) hBsrc hequivSource sourceData
   have hcarrier : X.D.carrier ⊆ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 := by
     intro t ht
@@ -1732,25 +1478,25 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
   have hzeroMem : (0 : Real) ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 :=
     ⟨neg_nonpos.mpr (sq_nonneg hamiltonReferenceRadius), le_rfl⟩
   have hzero : co.gInf 0 = mc.limit.metric :=
-    gInf_zero_eq (I := I) Phi mc.limit.metric bf hsrc htgt
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gInf_zero_eq (I := I) Phi mc.limit.metric bf hsrc
       (-(hamiltonReferenceRadius ^ 2)) 0 co hzeroMem mc.limit.metric
-      (conv0_of_cp (I := I) Phi mc.limit.metric hsrc htgt
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.conv0_of_cp (I := I) Phi mc.limit.metric hsrc
         mc.limit.metric hcp)
   have hsol :=
-    hamilton_limit_is_solution (I := I) h0omega P hD Q hsel hwindow Phi co
-  let L := flowOfMetric (I := I) X.D mc.limit co.gInf hsol
+    hamilton_limit_is_solution (I := I) (htgt := htgt) h0omega P hD Q hsel hwindow Phi co
+  let L := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.flowOfMetric (I := I) X.D mc.limit co.gInf hsol
   have hL0 : L.atTime (I := I) 0 = mc.limit :=
-    flowOfMetric_atTime (I := I) X.D mc.limit co.gInf hsol 0 hzero
-  have hscalarRaw := FlowMetricConvergenceData.scalar_convergence (I := I) (Φ := Phi)
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.flowOfMetric_atTime (I := I) X.D mc.limit co.gInf hsol 0 hzero
+  have hscalarRaw := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.scalar_convergence (I := I) (Φ := Phi)
     mc.limit.metric bf hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0 cLow hcLow
     hbound hcovTail co hcarrier
-  have hricciRaw := FlowMetricConvergenceData.ricci_convergence (I := I) (Φ := Phi)
+  have hricciRaw := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.ricci_convergence (I := I) (Φ := Phi)
     mc.limit.metric bf hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0 cLow hcLow
     hbound hcovTail co hcarrier
-  have hricRaw := FlowMetricConvergenceData.ricNorm_convergence (I := I) (Φ := Phi)
+  have hricRaw := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.ricNorm_convergence (I := I) (Φ := Phi)
     mc.limit.metric bf hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0 cLow hcLow
     hbound hcovTail co hcarrier
-  have map_cast {P₁ P₂ : PointedRiemannianManifold (I := I)}
+  have map_cast {P₁ P₂ : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
       {s : Nat → Nat} (h : P₁ = P₂)
       (maps : PointedCGHMaps (I := I) X P₂ s)
       (k : Nat) (x : P₁.M) :
@@ -1765,7 +1511,7 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
         (Phi.compSubseq co.φ co.strictMono).map k x := by
     have hx : hL0 ▸ x = x :=
       eq_of_heq ((eqRec_heq
-        (φ := fun Q₀ : PointedRiemannianManifold (I := I) => Q₀.M) hL0) x)
+        (φ := fun Q₀ : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I) => Q₀.M) hL0) x)
     exact
       (eq_of_heq (map_cast hL0 (Phi.compSubseq co.φ co.strictMono) k x)).trans
         (congrArg (fun y => (Phi.compSubseq co.φ co.strictMono).map k y) hx)
@@ -1809,7 +1555,7 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
     intro t ht x
     change mc.limit.M at x
     change Filter.Tendsto _ Filter.atTop
-      (nhds (Tensor0SBundle.normSq0S (I := I) (co.gInf t) x 2
+      (nhds (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (co.gInf t) x 2
         (DifferentialGeometry.Geometry.Curvature.metricRicci
           (I := I) (co.gInf t) x)))
     refine Filter.Tendsto.congr'
@@ -1832,11 +1578,11 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
       change IsManifold I ∞ (X.term ((mc.subseq ∘ co.φ) k)).M
       infer_instance
     exact congrArg
-      (fun y => DifferentialGeometry.PDE.RicciFlow.ricciNorm
+      (fun y => DifferentialGeometry.Geometry.Metric.Family.ricciNorm
         (I := I) (X.term ((mc.subseq ∘ co.φ) k)).S t y)
       (hmap k x).symm
-  let d := smoothFlowLimitSubsequenceOfMaps (I := I) (X := X) mc L mc.limit rfl hL0
-    Phi mc.limit.metric bf hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0 hcarrier co
+  let d := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.smoothFlowLimitSubsequenceOfMaps (I := I) (X := X) mc L mc.limit rfl hL0
+    Phi mc.limit.metric bf hsrc (-(hamiltonReferenceRadius ^ 2)) 0 hcarrier co
     (fun _ _ => HEq.rfl) scalar hricciRaw ricciNorm
   refine ⟨d, ?_⟩
   intro t ht
@@ -1845,132 +1591,22 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
       s ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0 →
         ∀ (x : mc.limit.M) (v : TangentSpace I x),
           min cLow 1 * mc.limit.metric.inner x v v ≤
-            (gSeqExt (I := I) Phi mc.limit.metric bf hsrc htgt
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gSeqExt (I := I) Phi mc.limit.metric bf hsrc
               (co.φ k) s).inner x v v := by
     intro k s hs x v
-    exact gSeqExt_lower (I := I) Phi mc.limit.metric bf hsrc htgt
+    exact DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.gSeqExt_lower (I := I) Phi mc.limit.metric bf hsrc
       cLow (-(hamiltonReferenceRadius ^ 2)) 0 hcLow hbound (co.φ k) s hs x v
-  have hcomplete := FlowMetricConvergenceData.complete_at (I := I) Phi mc.limit_complete co
+  have hcomplete := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowMetricConvergenceData.complete_at (I := I) Phi mc.limit_complete co
     (lt_min hcLow one_pos) hseq htWindow
   have hdL : d.limit.L = L :=
-    smoothFlowLimitSubsequenceOfMaps_limit (I := I) (X := X) mc L mc.limit rfl hL0
-      Phi mc.limit.metric bf hsrc htgt (-(hamiltonReferenceRadius ^ 2)) 0 hcarrier co
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.smoothFlowLimitSubsequenceOfMaps_limit (I := I) (X := X) mc L mc.limit rfl hL0
+      Phi mc.limit.metric bf hsrc (-(hamiltonReferenceRadius ^ 2)) 0 hcarrier co
       (fun _ _ => HEq.rfl) scalar hricciRaw ricciNorm
   rw [hdL]
-  change MetricComplete (I := I)
+  change Compactness.CheegerGromov.Pointed.MetricComplete (I := I)
     ({ mc.limit with metric := co.gInf t } :
-      PointedRiemannianManifold (I := I))
+      Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I))
   exact hcomplete
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem exists_hamilton_vol
-    {omega : Real} (h0omega : 0 < omega)
-    (hM : isClosedThreeManifold (I := I) (M := M))
-    {g0 : SmoothRiemannianMetric I M}
-    (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
-    (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
-        0 omega h0omega)
-    (Q : HamiltonBlowup M)
-    (hsel : hamiltonBlowupPointSelection (I := I) P Q)
-    (hrm : hamiltonRiemannCurvatureBound (I := I) P Q)
-    (hwindow : hamiltonWindow (I := I) P Q hamiltonReferenceRadius) :
-    ∃ V : FlowNoncollapsingScale (I := I)
-        (hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow),
-      IsFlowNoncollapsingScaleBound (I := I) V := by
-  classical
-  let : CompactSpace M := hM.1
-  let : ConnectedSpace M := hM.2.1
-  let : I.Boundaryless := hM.2.2.1
-  let : NeZero (Module.finrank Real E) := ⟨by
-    rw [hM.2.2.2]
-    norm_num⟩
-  have hsol : PDE.RicciFlow.IsSolutionOn (I := I) P.S :=
-    P.isSmooth.isSolution
-  have hnlc :
-      PDE.RicciFlow.Perelman.NoLocalCollapsing P.S hamiltonReferenceRadius := by
-    have htransport :
-        ∀ (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-          (hD' : D =
-            DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
-              0 omega h0omega)
-          (S : PDE.RicciFlow.SolutionOn (I := I) (M := M) D),
-          PDE.RicciFlow.IsSolutionOn (I := I) S →
-            PDE.RicciFlow.Perelman.NoLocalCollapsing S hamiltonReferenceRadius := by
-      intro D hD' S hS
-      subst D
-      exact PDE.RicciFlow.Perelman.no_local_open
-        (I := I) (M := M) h0omega S hS hM.2.2.2 hamilton_reference_radius_pos
-    exact htransport P.D hD P.S hsol
-  rcases hnlc with ⟨kappa, hkappa, hbelow⟩
-  let X := hamiltonSourceSequence (I := I) h0omega P hD Q hsel hwindow
-  have hzero : (0 : Real) ∈ X.D.carrier := by
-    change (0 : Real) ∈ Set.Icc (-(hamiltonReferenceRadius ^ 2)) 0
-    exact ⟨neg_nonpos.mpr (sq_nonneg hamiltonReferenceRadius), le_rfl⟩
-  let c : Real := (2 * hamiltonReferenceRadius ^ 2) / omega
-  have hc : 0 < c := by
-    dsimp only [c]
-    exact div_pos
-      (mul_pos (by norm_num) (sq_pos_of_pos hamilton_reference_radius_pos)) h0omega
-  let r : Real := min hamiltonReferenceRadius (Real.sqrt c * hamiltonReferenceRadius)
-  have hr : 0 < r := by
-    dsimp only [r]
-    exact lt_min hamilton_reference_radius_pos
-      (mul_pos (Real.sqrt_pos.2 hc) hamilton_reference_radius_pos)
-  have hrle : r ≤ hamiltonReferenceRadius := by
-    exact min_le_left _ _
-  let V : FlowNoncollapsingScale (I := I) X :=
-    { zero_mem := hzero
-      kappa := kappa
-      kappa_pos := hkappa
-      radius := r
-      radius_pos := hr }
-  refine ⟨V, ?_⟩
-  refine ⟨?_, ?_⟩
-  · intro i
-    simpa only [V, X] using
-      (hamilton_source_rm (I := I) h0omega P hD Q hsel hwindow hrm
-        hr hrle i)
-  · intro i
-    let j := hamiltonStart (I := I) P Q hsel hwindow + i
-    have hj : hamiltonStart (I := I) P Q hsel hwindow ≤ j := by
-      simpa only [j] using
-        Nat.le_add_right (hamiltonStart (I := I) P Q hsel hwindow) i
-    have hbuf := hamiltonBuf_spec (I := I) P Q hsel hwindow j hj
-    have hscale : 0 < hamiltonBlowupScale (I := I) P Q j := hsel.1 j
-    have htime := hsel.2.2.1 j
-    rw [hD] at htime
-    have hcscale : c ≤ hamiltonBlowupScale (I := I) P Q j := by
-      apply (div_le_iff₀ h0omega).2
-      have hlt :
-          hamiltonBlowupScale (I := I) P Q j * Q.time j <
-            hamiltonBlowupScale (I := I) P Q j * omega :=
-        mul_lt_mul_of_pos_left htime.2 hscale
-      linarith
-    have hsqrt :
-        Real.sqrt c ≤
-          Real.sqrt (hamiltonBlowupScale (I := I) P Q j) :=
-      Real.sqrt_le_sqrt hcscale
-    have hradius :
-        r ≤ Real.sqrt (hamiltonBlowupScale (I := I) P Q j) * hamiltonReferenceRadius := by
-      exact (min_le_right _ _).trans
-        (mul_le_mul_of_nonneg_right hsqrt hamilton_reference_radius_pos.le)
-    let B := hamiltonRescaledBall (I := I) P Q hsel j r hr
-    have hRmB : B.IsRmControlled := by
-      simpa only [B, j] using
-        (hamilton_ball_rm (I := I) h0omega P hD Q hsel hwindow hrm
-          hr hrle i)
-    have hbelow_i :=
-      PDE.RicciFlow.Perelman.parabolic_noncollapse
-        (I := I) P.S (Q.time j)
-        (hamiltonBlowupScale (I := I) P Q j) hscale (hsel.2.2.1 j)
-        kappa hamiltonReferenceRadius hbelow
-    have hkB : B.IsKappaNoncollapsed kappa :=
-      hbelow_i.2 (hamiltonRescaledInitialTime (I := I) P Q hsel j) B
-        hradius hRmB
-    with_unfolding_all
-      exact hkB
-
 
 structure HamiltonSourceLink
     {g0 : SmoothRiemannianMetric I M}
@@ -1984,7 +1620,7 @@ structure HamiltonSourceLink
     letI : ChartedSpace H (X.term i).M := (X.term i).charted
     (X.term i).M ≃ₘ⟮I, I⟯ M
   time_mem : forall (i : Nat) (t : Real), t ∈ X.D.carrier ->
-    t ∈ (DifferentialGeometry.PDE.RicciFlow.parabolicInterval P.D (Q.time (origIndex i))
+    t ∈ (DifferentialGeometry.RicciFlow.parabolicInterval P.D (Q.time (origIndex i))
       (hamiltonBlowupScale (I := I) P Q (origIndex i))
       (hsel.2.2.1 (origIndex i))).carrier
   basepoint_map : forall i : Nat,
@@ -2001,9 +1637,9 @@ structure HamiltonSourceLink
     letI : SigmaCompactSpace (X.term i).M := (X.term i).sigmaCompact
     letI : T2Space (X.term i).M := (X.term i).t2
     forall t : Real, t ∈ X.D.carrier ->
-      (X.term i).S.base.metric t =
-        Diffeomorph.pullbackMetricCross
-          ((hamiltonRescaledSolution (I := I) P Q hsel (origIndex i)).base.metric t)
+      (X.term i).S.metric t =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+          ((hamiltonRescaledSolution (I := I) P Q hsel (origIndex i)).metric t)
           (toOrig i)
   baseScalar : forall i : Nat,
     letI : TopologicalSpace (X.term i).M := (X.term i).topology
@@ -2022,7 +1658,7 @@ noncomputable def hamiltonSourceLink
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D =
-      DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
+      DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen
         0 omega h0omega)
     (Q : HamiltonBlowup M)
     (hsel : hamiltonBlowupPointSelection (I := I) P Q)
@@ -2046,14 +1682,14 @@ noncomputable def hamiltonSourceLink
   · intro i t _ht
     change
       (hamiltonRescaledSolution (I := I) P Q hsel
-          (hamiltonStart (I := I) P Q hsel hwindow + i)).base.metric t =
-        Diffeomorph.pullbackMetricCross
+          (hamiltonStart (I := I) P Q hsel hwindow + i)).metric t =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
           ((hamiltonRescaledSolution (I := I) P Q hsel
-            (hamiltonStart (I := I) P Q hsel hwindow + i)).base.metric t)
+            (hamiltonStart (I := I) P Q hsel hwindow + i)).metric t)
           (_root_.Diffeomorph.refl I M ∞)
-    apply srm_eq_of_inner
+    apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     have hmfd :
         mfderiv I I
             (_root_.Diffeomorph.refl I M ∞ : M ≃ₘ⟮I, I⟯ M) x =
@@ -2076,13 +1712,10 @@ noncomputable def hamiltonSourceLink
           (hamiltonStart (I := I) P Q hsel hwindow + i) 0
           (Q.point (hamiltonStart (I := I) P Q hsel hwindow + i))
     simp only [hamiltonRescaledSolution,
-      DifferentialGeometry.PDE.RicciFlow.parabolicSolution_scalar,
-      DifferentialGeometry.PDE.RicciFlow.parabolicTime,
+      DifferentialGeometry.RicciFlow.parabolicSolution_scalar,
+      DifferentialGeometry.RicciFlow.parabolicTime,
       hamiltonRescaledScalar, hamiltonRescaledTime, hamiltonScalar, hamiltonSolution]
 
 
 
-end HamiltonPositiveRicci
-end RicciFlow
-end PDE
-end DifferentialGeometry
+end DifferentialGeometry.RicciFlow.DimensionThree.PositiveRicci.Compactness

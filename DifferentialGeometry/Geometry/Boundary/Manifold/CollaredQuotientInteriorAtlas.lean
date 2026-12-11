@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientAtlas
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientAtlas
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff
@@ -9,7 +13,6 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 universe u v
 
@@ -22,10 +25,12 @@ namespace CollaredGluing
 
 variable {G : CollaredGluing I X ι}
 
+omit [Finite ι] in
 theorem iUnion_block_subset_boundary [IsManifold I 1 X] :
     (⋃ i, (G.toBoundaryGluing).block i) ⊆ I.boundary X :=
   Set.iUnion_subset fun i => G.block_subset_boundary i
 
+omit [Finite ι] in
 theorem interior_subset_compl_iUnion_block [IsManifold I 1 X] :
     I.interior X ⊆ (⋃ i, (G.toBoundaryGluing).block i)ᶜ := by
   intro x hx
@@ -36,28 +41,25 @@ theorem interior_subset_compl_iUnion_block [IsManifold I 1 X] :
 theorem isInteriorPoint_of_mem_interior {x : X} (hx : x ∈ I.interior X) : I.IsInteriorPoint x := by
   rwa [ModelWithCorners.interior] at hx
 
+omit [Finite ι] in
 theorem isOpenEmbedding_quotientMk_interior [IsManifold I 1 X] :
     IsOpenEmbedding (fun x : ↥(I.interior X) =>
       Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X)) := by
-  refine IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
-  · exact continuous_quotient_mk'.comp continuous_subtype_val
-  · intro x y hxy
-    refine Subtype.ext (G.toBoundaryGluing.eq_of_rel_of_notMem (fun i hi => ?_)
-      ((Quotient.eq'' (s₁ := G.toBoundaryGluing.setoid)).mp hxy))
-    exact G.interior_subset_compl_iUnion_block x.2 (Set.mem_iUnion.mpr ⟨i, hi⟩)
-  · intro V hV
-    have hopen : IsOpen (I.interior X) := I.isOpen_interior (n := 1) (by norm_num)
-    have hV' : IsOpen (Subtype.val '' V) := hopen.isOpenMap_subtype_val V hV
-    have hdisj : ∀ i, Disjoint (Subtype.val '' V) ((G.toBoundaryGluing).block i) := fun i =>
-      Set.disjoint_left.mpr fun y hy hyb => by
-        obtain ⟨v, hv, rfl⟩ := hy
-        exact G.interior_subset_compl_iUnion_block v.2 (Set.mem_iUnion.mpr ⟨i, hyb⟩)
-    have himg : (fun x : ↥(I.interior X) =>
-        Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X)) '' V
-        = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) '' (Subtype.val '' V) :=
-      Set.image_comp _ _ _
-    rw [himg]
-    exact G.isOpen_quotientMk_image_of_disjoint_blocks hV' hdisj
+  have hsupp : ∀ x y, G.toBoundaryGluing.setoid x y → x ≠ y →
+      x ∈ ⋃ i, (G.toBoundaryGluing).block i ∧
+        y ∈ ⋃ i, (G.toBoundaryGluing).block i := by
+    intro x y hxy hne
+    change (G.toBoundaryGluing).rel x y at hxy
+    rcases hxy with rfl | ⟨i, hx, hy⟩
+    · exact (hne rfl).elim
+    · exact ⟨Set.mem_iUnion.mpr ⟨i, hx⟩,
+        hy ▸ Set.mem_iUnion.mpr ⟨i, (G.toBoundaryGluing).flip_mem_block hx⟩⟩
+  have hUdisj : Disjoint (I.interior X) (⋃ i, (G.toBoundaryGluing).block i) := by
+    rw [Set.disjoint_left]
+    intro x hx hxi
+    exact (G.interior_subset_compl_iUnion_block hx) hxi
+  exact DifferentialGeometry.Topology.isOpenEmbedding_quotientMk_of_disjoint_blocks
+    hsupp (I.isOpen_interior (n := 1) (by norm_num)) hUdisj
 
 noncomputable def interiorPiece (G : CollaredGluing I X ι) [IsManifold I 1 X]
     (hne : Nonempty ↥(I.interior X)) :
@@ -66,11 +68,13 @@ noncomputable def interiorPiece (G : CollaredGluing I X ι) [IsManifold I 1 X]
   exact (G.isOpenEmbedding_quotientMk_interior).toOpenPartialHomeomorph
     (fun x : ↥(I.interior X) => Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X))
 
+omit [Finite ι] in
 theorem interiorPiece_source [IsManifold I 1 X] (hne : Nonempty ↥(I.interior X)) :
     (G.interiorPiece hne).source = univ := by
   rw [interiorPiece]
   exact IsOpenEmbedding.toOpenPartialHomeomorph_source _ _
 
+omit [Finite ι] in
 theorem interiorPiece_target [IsManifold I 1 X] (hne : Nonempty ↥(I.interior X)) :
     (G.interiorPiece hne).target
       = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) '' I.interior X := by
@@ -79,28 +83,24 @@ theorem interiorPiece_target [IsManifold I 1 X] (hne : Nonempty ↥(I.interior X
       = (fun y : X => Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) y) ∘ Subtype.val from rfl,
     Set.range_comp, Subtype.range_coe]
 
+omit [Finite ι] in
 theorem interiorPiece_apply [IsManifold I 1 X] (hne : Nonempty ↥(I.interior X))
     (x : ↥(I.interior X)) :
     G.interiorPiece hne x = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X) := by
   rw [interiorPiece]
   exact congrFun (IsOpenEmbedding.toOpenPartialHomeomorph_apply _ _) x
 
+omit [Finite ι] in
 theorem interiorPiece_target_subset_ungluedLocus [IsManifold I 1 X]
     (hne : Nonempty ↥(I.interior X)) :
     (G.interiorPiece hne).target ⊆ G.ungluedLocus := by
   rw [G.interiorPiece_target hne, ungluedLocus]
   exact Set.image_mono G.interior_subset_compl_iUnion_block
 
-theorem isInteriorPoint_intrinsicInterior [IsManifold I 1 X] (hn : (1 : ℕ∞ω) ≠ 0)
-    (x : DifferentialGeometry.Manifold.intrinsicInterior I 1 hn (M := X)) :
-    I.IsInteriorPoint x :=
-  I.isInteriorPoint_iff_isInteriorPoint_val.mpr x.property
-
 end CollaredGluing
 
 section UnitInterval
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 theorem unitIntervalCollaredGluing_mem_interior :
     (⟨(1 : ℝ) / 2, by norm_num⟩ : Icc (0 : ℝ) 1) ∈ (𝓡∂ 1).interior (Icc (0 : ℝ) 1) := by

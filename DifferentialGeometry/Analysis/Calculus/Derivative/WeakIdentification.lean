@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Integral.LipschitzIntegrationByParts
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import DifferentialGeometry.Analysis.Integration.Integral.LipschitzIntegrationByParts
+
+public section
+
+section
 
 namespace LocallyLipschitzOn
 

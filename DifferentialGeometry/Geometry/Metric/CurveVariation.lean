@@ -1,13 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
-import DifferentialGeometry.Geometry.Metric.CurveDistance
-import DifferentialGeometry.Analysis.Calculus.Variation.Comparison
+module
 
+public import DifferentialGeometry.Analysis.Calculus.Variation.Comparison
+public import DifferentialGeometry.Analysis.Calculus.Variation.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.CurveDistance
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -17,16 +15,13 @@ open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
 variable [FiniteDimensional ℝ E] [CompactSpace M] [PreconnectedSpace M]
-
-
 
 theorem riemannianCurveVariation_eq_elength (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {C : ℝ≥0}
@@ -36,7 +31,7 @@ theorem riemannianCurveVariation_eq_elength (g : SmoothRiemannianMetric 𝓘(ℝ
   let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : M → Type _) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let : EMetricSpace M := .ofRiemannianMetric 𝓘(ℝ, E) M
-  let : MetricSpace M := EMetricSpace.toMetricSpace edist_ne_top_of_preconnected
+  let : MetricSpace M := EMetricSpace.toMetricSpace DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected
   have hγ' : LipschitzWith C γ := hγ
   change eVariationOn γ (Icc a b) = riemannianCurveELength g γ a b
   by_cases hab : a ≤ b
@@ -67,7 +62,7 @@ theorem riemannianCurveVariation_eq_elength (g : SmoothRiemannianMetric 𝓘(ℝ
         simpa only [edist_dist, ENNReal.toReal_ofReal dist_nonneg] using h
       have hvar := eVariationOn_Icc_le_of_dist_le_sub hm hbound a b
       rw [hF, hlen a b hab, riemannianCurveLength,
-        ENNReal.ofReal_toReal (riemannianCurveELength_ne_top_of_lipschitz g hγ a b)] at hvar
+        ENNReal.ofReal_toReal (ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top ENNReal.ofReal_ne_top) (riemannianCurveELength_le_of_lipschitz g hγ a b))] at hvar
       exact hvar
     · let V := variationOnFromTo γ univ a
       have hV : LipschitzWith C V := lipschitz_variationOnFromTo hγ' a
@@ -89,11 +84,10 @@ theorem riemannianCurveVariation_eq_elength (g : SmoothRiemannianMetric 𝓘(ℝ
         rw [variationOnFromTo.self, sub_zero, variationOnFromTo.eq_of_le γ univ hab,
           univ_inter]
       rw [hVvalue] at hle
-      exact (ENNReal.toReal_le_toReal (riemannianCurveELength_ne_top_of_lipschitz g hγ a b)
+      exact (ENNReal.toReal_le_toReal (ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top ENNReal.ofReal_ne_top) (riemannianCurveELength_le_of_lipschitz g hγ a b))
         (eVariationOn_Icc_ne_top_of_lipschitz hγ' a b)).mp hle
   · simp only [riemannianCurveELength, Icc_eq_empty_of_lt (lt_of_not_ge hab),
       eVariationOn.subsingleton γ Set.subsingleton_empty, Measure.restrict_empty, lintegral_zero_measure]
-
 
 theorem riemannianCurveLength_eq_variation (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {C : ℝ≥0}

@@ -1,14 +1,20 @@
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ApplyInput
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ModelBridge
-open DifferentialGeometry.Tensor.Multilinear
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.TensorRS
+public import DifferentialGeometry.Geometry.Coordinates.Connection.Coefficients
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.TensorRSModelComponents
+
+public section
+
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle Set DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart
 open scoped BigOperators Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -22,58 +28,73 @@ variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 theorem nablaRS_coordFrame_slots {r s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s)
     (x₀ : M) (hderiv : ModelDerivEqCoordDerivRSAt (I := I) X x₀ (fun x => T x))
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E)
     (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
     coordComponentRSAt (I := I)
-        (nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+        (Connection.TensorNabla.nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
           r s cov X T x₀)
         upper lower =
       coordDerivRSAt (I := I) (fun x => X x) x₀ (fun x => T x) upper lower
       +
       ∑ a : Fin r, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) k (upper a) *
           coordComponentRSAt (I := I) (T x₀) (Function.update upper a k) lower
       -
       ∑ b : Fin s, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) (lower b) k *
           coordComponentRSAt (I := I) (T x₀) upper (Function.update lower b k) := by
   classical
-  simp only [nablaRSFun, TensorLieDeriv.mcovariantDerivTensorRSFromConnection,
-    TensorLieDeriv.mcovariantDerivTensorRSWithinFromConnection]
+  simp only [Connection.TensorNabla.nablaRSFun, Connection.TensorNabla.mcovariantDerivTensorRSFromConnection,
+    Connection.TensorNabla.mcovariantDerivTensorRSWithinFromConnection]
   rw [← tensorRSModelAt_coordComponentRSAt (I := I) x₀
-    (TensorLieDeriv.mcovariantDerivTensorRSWithin
+    (Connection.TensorNabla.mcovariantDerivTensorRSWithin
       (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s X
-      (connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀)
+      (Connection.TensorNabla.connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀)
       T Set.univ x₀) upper lower]
-  have hmodel := TensorLieDeriv.covariantDeriv_tensorRSModelWithin_apply_basis_slots
+  have hmodel := Connection.TensorNabla.Model.covariantDeriv_tensorRSModelWithin_apply_basis_slots
     (𝕜 := 𝕜) (E := E)
     (basis := Module.finBasis 𝕜 E)
     (X := VectorField.mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm
       (fun x => X x) (Set.range I))
-    (ΓX := connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀)
+    (ΓX := Connection.TensorNabla.connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀)
     (T := tensorRSModelInChart (𝕜 := 𝕜) (E := E) (H := H)
       (I := I) (M := M) r s x₀ (fun x => T x))
     (u := ((extChartAt I x₀).symm ⁻¹' Set.univ) ∩ Set.range I)
     (x := extChartAt I x₀ x₀)
     (upper := upper)
     (lower := lower)
-  unfold TensorLieDeriv.mcovariantDerivTensorRSWithin
-  rw [TensorLieDeriv.tensorRSModelAt_trivializationAt_symm]
+  unfold Connection.TensorNabla.mcovariantDerivTensorRSWithin
+  have hsymm : (letI := DifferentialGeometry.Geometry.TensorField.tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
+      ∀ T : TensorRSModel r s 𝕜 E,
+      Connection.TensorNabla.FixedChart.tensorRSModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+        r s x₀ x₀
+        ((trivializationAt (TensorRSModel r s 𝕜 E)
+          (fun x => TensorRSSpace r s I x) x₀).symm x₀ T) = T) := by
+    let inst := DifferentialGeometry.Geometry.TensorField.tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
+    intro T
+    unfold Connection.TensorNabla.FixedChart.tensorRSModelAt
+    exact congrArg Prod.snd
+      ((trivializationAt (TensorRSModel r s 𝕜 E)
+        (fun x => TensorRSSpace r s I x) x₀).apply_mk_symm
+          (mem_baseSet_trivializationAt (TensorRSModel r s 𝕜 E)
+            (fun x => TensorRSSpace r s I x) x₀)
+          T)
+  rw [hsymm]
   refine hmodel.trans ?_
-  simp_rw [connCoeff_eq_christoffelAlong_coord (I := I) cov (fun x => X x) x₀]
+  simp_rw [Connection.connCoeff_eq_christoffelAlong_coord (I := I) cov (fun x => X x) x₀]
   change
     modelDerivRSAt (I := I) X x₀ (fun x => T x) upper lower
       +
       (∑ a : Fin r, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) k (upper a) *
           (tensorRSModelInChart (𝕜 := 𝕜) (E := E) (H := H)
@@ -85,7 +106,7 @@ theorem nablaRS_coordFrame_slots {r s : ℕ}
             (fun b : Fin s => (Module.finBasis 𝕜 E) (lower b)))
       -
       (∑ b : Fin s, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) (lower b) k *
           (tensorRSModelInChart (𝕜 := 𝕜) (E := E) (H := H)
@@ -99,20 +120,20 @@ theorem nablaRS_coordFrame_slots {r s : ℕ}
       coordDerivRSAt (I := I) (fun x => X x) x₀ (fun x => T x) upper lower
       +
       (∑ a : Fin r, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) k (upper a) *
           coordComponentRSAt (I := I) (T x₀) (Function.update upper a k) lower)
       -
       (∑ b : Fin s, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) (lower b) k *
           coordComponentRSAt (I := I) (T x₀) upper (Function.update lower b k))
   rw [hderiv upper lower]
   have hupperSum :
       (∑ a : Fin r, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) k (upper a) *
           (tensorRSModelInChart (𝕜 := 𝕜) (E := E) (H := H)
@@ -123,7 +144,7 @@ theorem nablaRS_coordFrame_slots {r s : ℕ}
               (Function.update upper a k)))
             (fun b : Fin s => (Module.finBasis 𝕜 E) (lower b))) =
       (∑ a : Fin r, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) k (upper a) *
           coordComponentRSAt (I := I) (T x₀) (Function.update upper a k) lower) := by
@@ -136,7 +157,7 @@ theorem nablaRS_coordFrame_slots {r s : ℕ}
       (Function.update upper a k) lower]
   have hlowerSum :
       (∑ b : Fin s, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) (lower b) k *
           (tensorRSModelInChart (𝕜 := 𝕜) (E := E) (H := H)
@@ -148,7 +169,7 @@ theorem nablaRS_coordFrame_slots {r s : ℕ}
               (fun c : Fin s => (Module.finBasis 𝕜 E) (lower c))
               b ((Module.finBasis 𝕜 E) k))) =
       (∑ b : Fin s, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) (lower b) k *
           coordComponentRSAt (I := I) (T x₀) upper (Function.update lower b k)) := by
@@ -175,30 +196,29 @@ theorem nablaRS_coordFrame_slots {r s : ℕ}
 theorem nablaRS_coordFrame_slots_of_smooth {r s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r s)
     (x₀ : M)
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E)
     (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
     coordComponentRSAt (I := I)
-        (nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+        (Connection.TensorNabla.nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
           r s cov X T x₀)
         upper lower =
       coordDerivRSAt (I := I) (fun x => X x) x₀ (fun x => T x) upper lower
       +
       ∑ a : Fin r, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) k (upper a) *
           coordComponentRSAt (I := I) (T x₀) (Function.update upper a k) lower
       -
       ∑ b : Fin s, ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+        Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) (lower b) k *
           coordComponentRSAt (I := I) (T x₀) upper (Function.update lower b k) := by
   exact nablaRS_coordFrame_slots (I := I) cov X T x₀
     (modelDeriv_eq_coordDerivRSAt (I := I) X x₀ T) upper lower
 
-
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS

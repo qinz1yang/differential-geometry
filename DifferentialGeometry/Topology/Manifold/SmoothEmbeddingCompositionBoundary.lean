@@ -1,7 +1,32 @@
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Order.LatticeIntervals
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -84,7 +109,7 @@ theorem IsImmersionAtOfComplement.comp_of_isInteriorPoint_map
   set ef : (E × F) ≃L[𝕜] E' := hf.equiv with hef
   set eg : (E' × F') ≃L[𝕜] E'' := hg.equiv with heg
   have hfOn : ContMDiffOn I J n f A.source := by
-    rw [hA]; exact hf.contMDiffOn_domChart
+    rw [hA]; exact hf.contMDiffOn
   set s₀ : Set M := A.source ∩ f ⁻¹' C.source with hs₀
   have hs₀open : IsOpen s₀ := by
     rw [hs₀]
@@ -488,12 +513,8 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 theorem IsImmersion.comp_of_boundarylessManifold_middle [BoundarylessManifold J N]
     (hf : IsImmersion I J n f) (hg : IsImmersion J J' n g) (hn : n ≠ 0) :
     IsImmersion I J' n (g ∘ f) := by
-  obtain ⟨F, hFc, hFs, hf⟩ := hf
-  obtain ⟨F', hF'c, hF's, hg⟩ := hg
-  let _ := hFc
-  let _ := hFs
-  let _ := hF'c
-  let _ := hF's
+  obtain ⟨F, _hFc, _hFs, hf⟩ := hf
+  obtain ⟨F', _hF'c, _hF's, hg⟩ := hg
   by_cases hM : IsEmpty M
   · exact ⟨PUnit, inferInstance, inferInstance, fun x => (hM.false x).elim⟩
   · have hne : Nonempty M := not_isEmpty_iff.mp hM
@@ -514,12 +535,6 @@ end CompBoundaryUniverse
 section BoundaryWitness
 
 variable {x y : ℝ} [Fact (x < y)]
-
-theorem not_boundarylessManifold_Icc :
-    ¬ BoundarylessManifold (𝓡∂ 1) (Set.Icc x y) := by
-  intro h
-  exact Set.disjoint_left.mp ((𝓡∂ 1).disjoint_interior_boundary)
-    (h.isInteriorPoint' (⊥ : Set.Icc x y)) Icc_isBoundaryPoint_bot
 
 theorem not_boundaryless_modelWithCornersEuclideanHalfSpace :
     ¬ (𝓡∂ 1).Boundaryless := by

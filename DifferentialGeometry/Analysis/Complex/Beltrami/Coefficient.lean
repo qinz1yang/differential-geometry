@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 section
 
@@ -20,12 +24,12 @@ def beltramiCoefficient (a b c : ℝ) : ℂ :=
 theorem norm_beltramiCoefficient_lt_one {a b c : ℝ}
     (ha : 0 < a) (hdet : 0 < a * b - c ^ 2) :
     ‖beltramiCoefficient a b c‖ < 1 := by
-  have hb : 0 < b := by nlinarith [sq_nonneg c]
+  have : 0 < b := by nlinarith [sq_nonneg c]
   let d := Real.sqrt (a * b - c ^ 2)
   have hd : 0 < d := Real.sqrt_pos.mpr hdet
-  have hd2 : d ^ 2 = a * b - c ^ 2 := Real.sq_sqrt hdet.le
+  have : d ^ 2 = a * b - c ^ 2 := Real.sq_sqrt hdet.le
   have hs : 0 < a + b + 2 * d := by positivity
-  have hn : ‖((a - b : ℝ) : ℂ) + (2 * c : ℝ) * Complex.I‖ ^ 2 =
+  have : ‖((a - b : ℝ) : ℂ) + (2 * c : ℝ) * Complex.I‖ ^ 2 =
       (a - b) ^ 2 + (2 * c) ^ 2 := by
     rw [← Complex.normSq_eq_norm_sq, Complex.normSq_add_mul_I]
   have hsmall : ‖((a - b : ℝ) : ℂ) + (2 * c : ℝ) * Complex.I‖ < a + b + 2 * d := by

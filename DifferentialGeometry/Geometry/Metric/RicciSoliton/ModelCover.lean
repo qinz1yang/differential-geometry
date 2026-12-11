@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+public import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -148,37 +150,16 @@ theorem solitonModelCovering_deck_preserves
     (hπ : solitonModelCovering h Fpot g f cover)
     (γ : N ≃ₘ⟮J, J⟯ N)
     (hγ : ∀ x, cover (γ x) = cover x) :
-    Diffeomorph.pullbackMetricCross h γ = h ∧
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h γ = h ∧
       Fpot.comp γ.toContMDiffMap = Fpot := by
   have hcomp : cover ∘ (γ : N → N) = cover := by
     funext x
     exact hγ x
-  have hderiv (x : N) :
-      mfderiv J I cover (γ x) ∘L mfderiv J J (γ : N → N) x =
-        mfderiv J I cover x := by
-    have h' := mfderiv_comp x
-      ((solitonModelCovering_contMDiff hπ).mdifferentiableAt (by simp))
-      (γ.contMDiff.mdifferentiableAt (by simp))
-    rw [hcomp] at h'
-    exact h'.symm
   constructor
-  · apply SmoothRiemannianMetric.ext_inner
-    intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner]
-    calc
-      h.inner (γ x) (mfderiv J J (γ : N → N) x v)
-          (mfderiv J J (γ : N → N) x w) =
-          g.inner (cover (γ x))
-            (mfderiv J I cover (γ x) (mfderiv J J (γ : N → N) x v))
-            (mfderiv J I cover (γ x) (mfderiv J J (γ : N → N) x w)) :=
-        solitonModelCovering_metric hπ (γ x) _ _
-      _ = g.inner (cover x) (mfderiv J I cover x v)
-            (mfderiv J I cover x w) := by
-        have hv := congrArg (fun L => L v) (hderiv x)
-        have hw := congrArg (fun L => L w) (hderiv x)
-        simp only [ContinuousLinearMap.comp_apply] at hv hw
-        rw [hv, hw, hγ x]
-      _ = h.inner x v w := (solitonModelCovering_metric hπ x v w).symm
+  · rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    exact isometry_of_comp_eq_of_localPullMetric
+      (solitonModelCovering_isLocalDiffeomorph hπ)
+      (solitonModelCovering_metric_eq_localPull hπ).symm γ hcomp
   · apply ContMDiffMap.ext
     intro x
     change Fpot (γ x) = Fpot x
@@ -191,16 +172,24 @@ theorem solitonModelCovering_deckGroup_preserves
     {cover : N → M}
     (hπ : solitonModelCovering h Fpot g f cover)
     (gamma : coveringDeckGroup cover) :
-    Diffeomorph.pullbackMetricCross h
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h
         (coveringDeckGroupDiffeomorph
           (solitonModelCovering_isLocalDiffeomorph hπ) gamma) = h ∧
       Fpot.comp
         (coveringDeckGroupDiffeomorph
-          (solitonModelCovering_isLocalDiffeomorph hπ) gamma).toContMDiffMap = Fpot :=
-  solitonModelCovering_deck_preserves hπ
-    (coveringDeckGroupDiffeomorph
-      (solitonModelCovering_isLocalDiffeomorph hπ) gamma)
-    (coveringDeckGroup_map gamma)
+          (solitonModelCovering_isLocalDiffeomorph hπ) gamma).toContMDiffMap = Fpot := by
+  refine ⟨?_, ?_⟩
+  · exact coveringDeckGroup_isometry_cross
+      (solitonModelCovering_isLocalDiffeomorph hπ)
+      (solitonModelCovering_metric_eq_localPull hπ).symm gamma
+      (coveringDeckGroupDiffeomorph
+        (solitonModelCovering_isLocalDiffeomorph hπ) gamma) (fun _ => rfl)
+  · exact coveringDeckGroup_comp_eq
+      (I := J) (N := N) (M := M)
+      (pi := cover) (Φ := Fpot) (f := f)
+      (fun x => solitonModelCovering_potential hπ x) gamma
+      (coveringDeckGroupDiffeomorph
+        (solitonModelCovering_isLocalDiffeomorph hπ) gamma) (fun _ => rfl)
 
 theorem solitonModelCovering_deckGroup_potential
     {h : SmoothRiemannianMetric J N} {Fpot : C^∞⟮J, N; Real⟯}
@@ -209,9 +198,13 @@ theorem solitonModelCovering_deckGroup_potential
     (hπ : solitonModelCovering h Fpot g f cover)
     (gamma : coveringDeckGroup cover) (x : N) :
     Fpot (gamma • x) = Fpot x := by
-  rw [solitonModelCovering_potential hπ,
-    coveringDeckGroup_map gamma,
-    solitonModelCovering_potential hπ]
+  have h := congrFun (congrArg (fun Φ : C^∞⟮J, N; Real⟯ => (Φ : N → ℝ))
+    (coveringDeckGroup_comp_eq (I := J) (N := N) (M := M)
+      (pi := cover) (Φ := Fpot) (f := f)
+      (fun y => solitonModelCovering_potential hπ y) gamma
+      (coveringDeckGroupDiffeomorph
+        (solitonModelCovering_isLocalDiffeomorph hπ) gamma) (fun _ => rfl))) x
+  simpa [coveringDeckGroupDiffeomorph_apply] using h
 
 theorem solitonModelCovering_deckGroup_isQuotientCoveringMap
     [SimplyConnectedSpace N] [LocallyPathConnectedSpace N]
@@ -244,7 +237,7 @@ theorem solitonModelCovering_deckGroup_data
     (∀ gamma : coveringDeckGroup cover, ∀ x : N,
       gamma • x = x → gamma = 1) ∧
     (∀ gamma : coveringDeckGroup cover,
-      Diffeomorph.pullbackMetricCross h
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h
           (coveringDeckGroupDiffeomorph
             (solitonModelCovering_isLocalDiffeomorph hπ) gamma) = h ∧
         Fpot.comp
@@ -299,16 +292,6 @@ theorem solitonModelCoveringDeckQuotientPotential_apply
     (hπ : solitonModelCovering h Fpot g f cover) (x : N) :
     solitonModelCoveringDeckQuotientPotential hπ (Quotient.mk'' x) = Fpot x :=
   rfl
-
-theorem solitonModelCoveringDeckQuotientPotential_continuous
-    {h : SmoothRiemannianMetric J N} {Fpot : C^∞⟮J, N; Real⟯}
-    {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
-    {cover : N → M}
-    (hπ : solitonModelCovering h Fpot g f cover) :
-    Continuous (solitonModelCoveringDeckQuotientPotential hπ) := by
-  exact Fpot.contMDiff.continuous.quotient_lift (fun x y hxy => by
-    rcases hxy with ⟨gamma, rfl⟩
-    exact solitonModelCovering_deckGroup_potential hπ gamma y)
 
 theorem solitonModelCoveringDeckQuotientPotential_eq_target
     [SimplyConnectedSpace N] [LocallyPathConnectedSpace N]

@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.ChartCorrection
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Charts.ChartCorrection
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

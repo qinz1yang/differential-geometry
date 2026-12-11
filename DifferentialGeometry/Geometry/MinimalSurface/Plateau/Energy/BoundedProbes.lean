@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.MetricTarget.WeakCompactness
-import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import DifferentialGeometry.Analysis.Sobolev.MetricTarget.WeakCompactness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarComposition
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+public section
 
 section
 
@@ -18,8 +22,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_memW1pWitness_bounded_intrinsic_probe_of_ae_tendsto
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Φ : M → ℝ}
     (hΦ : Continuous Φ) {D : ℝ} (hD : ∀ p, ‖Φ p‖ ≤ D) (K : ℝ≥0)
@@ -101,7 +105,7 @@ theorem exists_memW1pWitness_bounded_intrinsic_probe_of_ae_tendsto
     obtain ⟨L, hL⟩ := hf n
     exact ⟨L, by simpa only [f, Function.comp_def, mul_one] using hL.comp e.lipschitzWith⟩
   obtain ⟨_, _, hv, _, _, _, hvbound, _, hvenergy⟩ :=
-    Analysis.Sobolev.Euclidean.exists_memW1pWitness_comp_of_ae_tendsto_of_lipschitz
+    Analysis.Sobolev.MetricTarget.exists_memW1pWitness_comp_of_ae_tendsto_of_lipschitz
       hΦ hD (fun n x => diskExtension (u n) (e x)) (fun x => v (e x))
       hLipe haee hB
   have hL2 := (MeasureTheory.memLp_and_tendsto_eLpNorm_comp_of_ae_tendsto_of_bounded

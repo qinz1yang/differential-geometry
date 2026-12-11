@@ -3,29 +3,33 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FlatCoverProjection
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicTorusExp
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FlatCoverProjection
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicCusp
 
-theorem exists_torus_metric_frame (C : HyperbolicCusp) (p : Torus) :
-    ∃ L : (Fin 2 → ℝ) ≃L[ℝ] TorusCoverVector,
+theorem exists_torus_metric_frame (C : HyperbolicCusp) (p : Topology.Torus) :
+    ∃ L : (Fin 2 → ℝ) ≃L[ℝ] DifferentialGeometry.Geometry.Exponential.Flat.TorusPlane,
       ∀ v w, C.torusMetric.inner p (L v) (L w) =
         v 0 * w 0 + v 1 * w 1 := by
   classical
   change ∃ L : (Fin 2 → ℝ) ≃L[ℝ] TangentSpace torusModel p,
     ∀ v w, C.torusMetric.inner p (L v) (L w) = v 0 * w 0 + v 1 * w 1
-  obtain ⟨b, hb⟩ := Tensor0SBundle.exists_orthonormal_basis C.torusMetric p
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis C.torusMetric p
   have hdim : Module.finrank ℝ (TangentSpace torusModel p) = 2 := by
-    change Module.finrank ℝ TorusCoverVector = 2
-    simp [TorusCoverVector]
+    change Module.finrank ℝ DifferentialGeometry.Geometry.Exponential.Flat.TorusPlane = 2
+    simp [DifferentialGeometry.Geometry.Exponential.Flat.TorusPlane]
   let B : Module.Basis (Fin 2) ℝ (TangentSpace torusModel p) := b.reindex (finCongr hdim)
   have hB (i j : Fin 2) : C.torusMetric.inner p (B i) (B j) =
       if i = j then (1 : ℝ) else 0 := by
@@ -43,7 +47,7 @@ theorem exists_torus_metric_frame (C : HyperbolicCusp) (p : Torus) :
   ring
 
 theorem exists_orthonormal_cover_projection (C : HyperbolicCusp) :
-    ∃ q : (Fin 2 → ℝ) → Torus,
+    ∃ q : (Fin 2 → ℝ) → Topology.Torus,
       IsCoveringMap q ∧ Function.Surjective q ∧
       IsLocalDiffeomorph 𝓘(ℝ, Fin 2 → ℝ) torusModel ∞ q ∧
       ∀ (z v w : Fin 2 → ℝ),
@@ -53,13 +57,13 @@ theorem exists_orthonormal_cover_projection (C : HyperbolicCusp) :
           v 0 * w 0 + v 1 * w 1 := by
   obtain ⟨p, q₀, hcover, hsurj, hlocal, hmetric⟩ := C.exists_flat_cover_projection
   obtain ⟨L, hL⟩ := C.exists_torus_metric_frame p
-  let q : (Fin 2 → ℝ) → Torus := q₀ ∘ L
+  let q : (Fin 2 → ℝ) → Topology.Torus := q₀ ∘ L
   refine ⟨q, hcover.comp_homeomorph L.toHomeomorph, hsurj.comp L.surjective,
     isLocalDiffeomorph_comp hlocal L.toDiffeomorph.isLocalDiffeomorph, ?_⟩
   intro z v w
   have hderiv (a : Fin 2 → ℝ) :
       mfderiv 𝓘(ℝ, Fin 2 → ℝ) torusModel q z a =
-        mfderiv 𝓘(ℝ, TorusCoverVector) torusModel q₀ (L z) (L a) := by
+        mfderiv 𝓘(ℝ, DifferentialGeometry.Geometry.Exponential.Flat.TorusPlane) torusModel q₀ (L z) (L a) := by
     change mfderiv 𝓘(ℝ, Fin 2 → ℝ) torusModel (q₀ ∘ L) z a = _
     have hLd := (L.hasFDerivAt (x := z)).hasMFDerivAt
     rw [mfderiv_comp_apply z

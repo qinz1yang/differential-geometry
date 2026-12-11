@@ -1,14 +1,19 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,10 +22,7 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.SingularBarrier
-
-/-! A fixed scalar barrier, flat through `1 / 20` and singular at `1 / 10`.
-The cutoff is chosen independently of every geometric parameter. -/
+namespace DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
 
 private theorem hasDerivAt_max_pow (n : ℕ) (hn : 2 ≤ n) (x : ℝ) :
     HasDerivAt (fun y : ℝ => (max y 0) ^ n)
@@ -79,14 +81,12 @@ private theorem contDiff_max_fourth :
   rw [h3]
   exact continuous_const.mul ((continuous_id.max continuous_const).pow 2)
 
-private def part (u : ℝ) : ℝ := max (20 * u - 1) 0
+def part (u : ℝ) : ℝ := max (20 * u - 1) 0
 
-private def denominator (u : ℝ) : ℝ := 1 - part u ^ 4
+def denominator (u : ℝ) : ℝ := 1 - part u ^ 4
 
-/-- The universal scalar cutoff; its asserted domain is `u < 1 / 10`. -/
 def value (u : ℝ) : ℝ := (denominator u ^ 4)⁻¹
 
-/-- A uniform differential-barrier constant depending only on the drift bound. -/
 def bound (D : ℝ) : ℝ := 76800 + 640 * D + D ^ 2
 
 private theorem part_mem {u : ℝ} (hu : u < 1 / 10) : part u ∈ Ico 0 1 := by
@@ -104,20 +104,17 @@ private theorem contDiff_denominator : ContDiff ℝ 2 denominator := by
   exact contDiff_const.sub (contDiff_max_fourth.comp
     ((contDiff_const.mul contDiff_id).sub contDiff_const))
 
-/-- The barrier is twice continuously differentiable on its entire open domain,
-including the junction where it leaves its constant plateau. -/
 theorem contDiffOn : ContDiffOn ℝ 2 value (Iio (1 / 10)) := by
   exact (contDiff_denominator.pow 4).contDiffOn.inv fun u hu =>
     (pow_pos (denominator_pos hu) 4).ne'
 
-theorem one_le {u : ℝ} (hu : u < 1 / 10) : 1 ≤ value u := by
+protected theorem one_le {u : ℝ} (hu : u < 1 / 10) : 1 ≤ value u := by
   exact (one_le_inv₀ (pow_pos (denominator_pos hu) 4)).mpr
     (pow_le_one₀ (denominator_pos hu).le (denominator_le_one u))
 
 theorem pos {u : ℝ} (hu : u < 1 / 10) : 0 < value u :=
-  lt_of_lt_of_le zero_lt_one (one_le hu)
+  lt_of_lt_of_le zero_lt_one (SingularBarrier.one_le hu)
 
-/-- The barrier is nondecreasing, with the same fixed plateau and pole. -/
 theorem monotoneOn : MonotoneOn value (Iio (1 / 10)) := by
   intro a ha b hb hab
   have hp : part a ≤ part b := max_le_max (by linarith) le_rfl
@@ -127,11 +124,8 @@ theorem monotoneOn : MonotoneOn value (Iio (1 / 10)) := by
     (pow_pos (denominator_pos hb) 4)).mpr
       (pow_le_pow_left₀ (denominator_pos hb).le hd 4)
 
-private theorem part_eq_zero {u : ℝ} (hu : u ≤ 1 / 20) : part u = 0 := by
-  exact max_eq_right (by linarith)
-
 theorem one_of_le {u : ℝ} (hu : u ≤ 1 / 20) : value u = 1 := by
-  simp only [value, denominator, part_eq_zero hu]
+  simp only [value, denominator, show part u = 0 from max_eq_right (by linarith)]
   norm_num
 
 private theorem hasDerivAt_part_cube (u : ℝ) :
@@ -204,22 +198,19 @@ theorem deriv_pos {u : ℝ} (hlo : 1 / 20 < u) (hu : u < 1 / 10) :
   exact div_pos (mul_pos (by norm_num) (pow_pos hp 3)) (pow_pos (denominator_pos hu) 5)
 
 theorem deriv_zero_of_le {u : ℝ} (hu : u ≤ 1 / 20) : deriv value u = 0 := by
-  rw [deriv_value (by linarith), part_eq_zero hu]
+  rw [deriv_value (by linarith), show part u = 0 from max_eq_right (by linarith)]
   norm_num
 
 theorem deriv2_zero_of_le {u : ℝ} (hu : u ≤ 1 / 20) : deriv (deriv value) u = 0 := by
-  rw [deriv2_value (by linarith), part_eq_zero hu]
+  rw [deriv2_value (by linarith), show part u = 0 from max_eq_right (by linarith)]
   norm_num
 
-/-- This is a scalar identity only; at the junction it does not assert smooth
-composition with an arbitrary nonsmooth spatial distance function. -/
 theorem deriv2_zero_of_deriv_zero {u : ℝ} (hu : u < 1 / 10)
     (hzero : deriv value u = 0) : deriv (deriv value) u = 0 := by
   apply deriv2_zero_of_le
   by_contra hlo
   exact (ne_of_gt (deriv_pos (lt_of_not_ge hlo) hu)) hzero
 
-/-- Approaching the pole from below forces the barrier to infinity. -/
 theorem tendsto_at_pole : Tendsto value (𝓝[<] (1 / 10)) atTop := by
   have hz : denominator (1 / 10) ^ 4 = 0 := by
     norm_num [denominator, part]
@@ -236,8 +227,13 @@ theorem tendsto_at_pole : Tendsto value (𝓝[<] (1 / 10)) atTop := by
 theorem bound_nonneg {D : ℝ} (hD : 0 ≤ D) : 0 ≤ bound D := by
   exact add_nonneg (add_nonneg (by norm_num) (mul_nonneg (by norm_num) hD)) (sq_nonneg D)
 
-/-- The scalar polynomial used by the reciprocal singular cutoff is nonnegative
-for every drift coefficient `D ≥ 0` and every `x ∈ [0, 1]`. -/
+theorem monotoneOn_bound : MonotoneOn bound (Ici 0) := by
+  intro D hD D' hD' hDD
+  have hD0 : 0 ≤ D := hD
+  have hD'0 : 0 ≤ D' := hD'
+  dsimp only [bound]
+  nlinarith [mul_nonneg (sub_nonneg.mpr hDD) (by linarith : (0 : ℝ) ≤ 640 + D' + D)]
+
 private theorem polynomial_nonneg (D x : ℝ) (hD : 0 ≤ D)
     (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     0 ≤ 19200 * x ^ 2 * (5 * x ^ 4 - 1)
@@ -285,9 +281,6 @@ private theorem polynomial_nonneg (D x : ℝ) (hD : 0 ≤ D)
           - 320 * D * x ^ 3 * q + (76800 + 640 * D + D ^ 2) * q ^ 2 := by
         ring
 
-
-/-- The universal cutoff absorbs every nonnegative drift with a constant chosen
-only from that drift. No flow, point, time, or accuracy parameter enters it. -/
 theorem differential_bound {D u : ℝ} (hD : 0 ≤ D) (hu : u < 1 / 10) :
     D * deriv value u - bound D * value u ≤
       2 * (deriv value u) ^ 2 / value u - deriv (deriv value) u := by
@@ -310,11 +303,10 @@ theorem differential_bound {D u : ℝ} (hD : 0 ≤ D) (hu : u < 1 / 10) :
     exact div_nonneg hp (pow_pos hq 6).le
   linarith only [hn]
 
-/-- The existential interface keeps the cutoff fixed before the drift parameter. -/
 theorem exists_constant (D : ℝ) (hD : 0 ≤ D) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u < (1 / 10 : ℝ),
       D * deriv value u - C * value u ≤
         2 * (deriv value u) ^ 2 / value u - deriv (deriv value) u :=
   ⟨bound D, bound_nonneg hD, fun _ hu => differential_bound hD hu⟩
 
-end DifferentialGeometry.Analysis.SingularBarrier
+end DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier

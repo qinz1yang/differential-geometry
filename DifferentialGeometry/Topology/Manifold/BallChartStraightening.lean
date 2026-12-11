@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BallEmbeddingFamilyStraightening
-import DifferentialGeometry.Topology.Manifold.BallChartPalaisTransport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingFamilyStraightening
+
+public section
 
 set_option autoImplicit false
 
@@ -9,31 +12,32 @@ open Bundle Manifold Set Metric Filter Topology
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology (BallChart)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
 theorem ballChartIsotopicAwayFromCompact_of_modelIsotopy {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [T2Space U]
     (b b' : BallChart 3 (𝓡 3) U) (C : Set U)
-    (D : ℝ → Diffeomorph ThreeModel ThreeModel ThreeSpace ThreeSpace ∞)
+    (D : ℝ → Diffeomorph Background.ThreeModel Background.ThreeModel ThreeSpace ThreeSpace ∞)
     (hDc : ContDiff ℝ ∞ (fun q : ℝ × ThreeSpace => D q.1 q.2))
     (hDi : ContDiff ℝ ∞ (fun q : ℝ × ThreeSpace => (D q.1).symm q.2))
-    (hD0 : D 0 = Diffeomorph.refl ThreeModel ThreeSpace ∞)
+    (hD0 : D 0 = Diffeomorph.refl Background.ThreeModel ThreeSpace ∞)
     {K : Set ThreeSpace} (hK : IsCompact K) (hKt : K ⊆ b'.chart.source)
     (hKfix : ∀ t z, z ∉ K → D t z = z ∧ (D t).symm z = z)
     (havoid : Disjoint (b'.chart '' K) C)
     (hover : b.chart '' Metric.closedBall (0 : ThreeSpace) 1 ⊆ b'.chart.target)
     (hact : ∀ x ∈ Metric.closedBall (0 : ThreeSpace) 1,
       D 1 (b'.chart.symm (b.chart x)) = x) :
-    ballChartIsotopicAwayFromCompact b b' C := by
+    ThreeManifold.ballChartIsotopicAwayFromCompact b b' C := by
   obtain ⟨J, hJc, hJi, hJe, hKc, -, hKfixU⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_diffeomorph_extension_of_partial_chart_family
       (P := ℝ) b'.chart.symm.toOpenPartialHomeomorph b'.chart.contMDiffOn_invFun
       b'.chart.contMDiffOn_toFun D hDc hDi hK hKt hKfix
   have hset : (b'.chart.symm.toOpenPartialHomeomorph.symm : OpenPartialHomeomorph ThreeSpace U) '' K
       = b'.chart '' K := rfl
-  have hJ0 : J 0 = Diffeomorph.refl ThreeModel U ∞ := by
+  have hJ0 : J 0 = Diffeomorph.refl Background.ThreeModel U ∞ := by
     apply Diffeomorph.ext
     intro y
     rw [(hJe 0 y).1]
@@ -71,11 +75,11 @@ theorem ballChartIsotopicAwayFromCompact_of_matching_refl {U : Type u} [Topologi
     (b b' : BallChart 3 (𝓡 3) U) (C : Set U)
     (hover : b.chart '' Metric.closedBall (0 : ThreeSpace) 1 ⊆ b'.chart.target)
     (hpoint : ∀ x ∈ Metric.closedBall (0 : ThreeSpace) 1, b'.chart.symm (b.chart x) = x) :
-    ballChartIsotopicAwayFromCompact b b' C := by
+    ThreeManifold.ballChartIsotopicAwayFromCompact b b' C := by
   refine ballChartIsotopicAwayFromCompact_of_modelIsotopy b b' C
-    (fun _ => Diffeomorph.refl ThreeModel ThreeSpace ∞) contDiff_snd contDiff_snd rfl
+    (fun _ => Diffeomorph.refl Background.ThreeModel ThreeSpace ∞) contDiff_snd contDiff_snd rfl
     isCompact_empty (by simp) (fun _ _ _ => ⟨rfl, rfl⟩) (by simp) hover ?_
   intro x hx
   simpa only [Diffeomorph.coe_refl, id_eq] using hpoint x hx
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold

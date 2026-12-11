@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+
+public section
+
 
 set_option autoImplicit false
 
@@ -16,8 +20,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {x : M}
 
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem tensor02_vec2_smul
     (Q : Tensor02At (I := I) (M := M) x) (c : Real) (v : TangentSpace I x) :
     Q (vec2 (I := I) (c • v) (c • v)) = c ^ 2 * Q (vec2 (I := I) v v) := by
@@ -27,7 +30,6 @@ private theorem tensor02_vec2_smul
   rw [hfun]
   have hmap := Q.map_smul_univ (fun _ : Fin 2 => c) (vec2 (I := I) v v)
   simpa [Fin.prod_univ_two, pow_two, smul_eq_mul] using hmap
-
 
 omit [FiniteDimensional ℝ E] in
 private theorem metric_inner_smul_self

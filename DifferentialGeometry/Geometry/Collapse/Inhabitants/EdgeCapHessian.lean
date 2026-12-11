@@ -1,30 +1,82 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapPlane
-import DifferentialGeometry.Geometry.Operator.Pullback
-import DifferentialGeometry.Geometry.Operator.Product
-import DifferentialGeometry.Geometry.Operator.Restriction
-import DifferentialGeometry.Geometry.Connection.Cylinder
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHeight
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRadial
+public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceChart
+public import DifferentialGeometry.Geometry.Collapse.EdgeGeometry
+public import DifferentialGeometry.Geometry.Connection.Cylinder
+public import DifferentialGeometry.Geometry.Operator.Restriction
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedModel
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.ProperAction.Basic
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.Instances.ZMultiples
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Function Manifold Metric Filter
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCylindrical
-open DifferentialGeometry.Geometry.Collapse.EdgeCapRadial
-open DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
-open DifferentialGeometry.Geometry.Collapse.EdgeCapPlane
+open DifferentialGeometry.Geometry.Collapse.Inhabitants
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedModel (PlaneModel)
 open scoped Manifold ContDiff Topology InnerProductSpace
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 attribute [local instance] capPlaneDimensionFact
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapHessian
-abbrev IC := (𝓘(ℝ, ℝ)).prod (𝓘(ℝ, ℝ))
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 abbrev capKappa := scaledCapMetric capExampleEpsilon capExampleEpsilon_pos
 abbrev polar := capPolarPartial capExampleEpsilon capExampleEpsilon_pos
 
@@ -40,16 +92,16 @@ theorem endDomain_source (q : endDomain) : (q : AddCircle (1 : ℝ) × ℝ) ∈ 
 
 def endProjection (q : endDomain) : E2 := polar q.val
 
-theorem endProjection_local : IsLocalDiffeomorph IC (𝓡 2) ∞ endProjection := by
+theorem endProjection_local : IsLocalDiffeomorph PlaneModel (𝓡 2) ∞ endProjection := by
   intro q
-  have hp : IsLocalDiffeomorphAt IC (𝓡 2) ∞
+  have hp : IsLocalDiffeomorphAt PlaneModel (𝓡 2) ∞
       (polar : (AddCircle (1 : ℝ) × ℝ) → E2) q.val :=
     ⟨polar, endDomain_source q, Set.eqOn_refl _ _⟩
-  exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val (I := IC) endDomain q).comp
+  exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val (I := PlaneModel) endDomain q).comp
     (𝓡 2) E2 hp
 
-theorem endProjection_derivative (q : endDomain) (v : TangentSpace IC q) :
-    mfderiv IC (𝓡 2) endProjection q v = mfderiv IC (𝓡 2) polar q.val v := by
+theorem endProjection_derivative (q : endDomain) (v : TangentSpace PlaneModel q) :
+    mfderiv PlaneModel (𝓡 2) endProjection q v = mfderiv PlaneModel (𝓡 2) polar q.val v := by
   have hp := polar.mdifferentiableAt (by simp : (∞ : WithTop ℕ∞) ≠ 0)
     (endDomain_source q)
   rw [show endProjection = (polar : (AddCircle (1 : ℝ) × ℝ) → E2) ∘ Subtype.val from rfl,
@@ -58,15 +110,15 @@ theorem endProjection_derivative (q : endDomain) (v : TangentSpace IC q) :
 
 local instance endDomainSigmaCompact : SigmaCompactSpace endDomain :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (isSigmaCompact_of_isOpen IC endDomain.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen PlaneModel endDomain.isOpen)
 
-def endPullMetric : SmoothRiemannianMetric IC endDomain :=
+def endPullMetric : SmoothRiemannianMetric PlaneModel endDomain :=
   localPullMetric capKappa endProjection endProjection_local
 
-def endFlatMetric : SmoothRiemannianMetric IC endDomain :=
+def endFlatMetric : SmoothRiemannianMetric PlaneModel endDomain :=
   (smallFlatCircleMetric.prod (euclideanMetric (E := ℝ))).restrictOpen endDomain
 
-theorem endMetric_inner (q : endDomain) (v w : TangentSpace IC q) :
+theorem endMetric_inner (q : endDomain) (v w : TangentSpace PlaneModel q) :
     endPullMetric.inner q v w = endFlatMetric.inner q v w := by
   rw [endPullMetric, localPullMetric_inner, endProjection_derivative,
     endProjection_derivative]
@@ -85,7 +137,7 @@ theorem endMetric_eq : endPullMetric = endFlatMetric := by
 theorem endFlatMetric_cylinder : endFlatMetric =
     (cylinderMetric smallFlatCircleMetric).restrictOpen endDomain := rfl
 
-theorem endFlat_hessian (q : endDomain) (v w : TangentSpace IC q) :
+theorem endFlat_hessian (q : endDomain) (v w : TangentSpace PlaneModel q) :
     hessFun endFlatMetric (fun y : endDomain => y.val.2) q v w = 0 := by
   rw [endFlatMetric_cylinder]
   apply (hessFun_restrictOpen_of_contMDiff (cylinderMetric smallFlatCircleMetric)
@@ -107,10 +159,10 @@ theorem endHeight_literal (q : endDomain) : capHeightSmooth (endProjection q) = 
   rw [← he]
   simpa only [capExampleF, planeRay, Diffeomorph.symm_apply_apply] using h
 
-theorem endPull_height_hessian (q : endDomain) (v w : TangentSpace IC q) :
+theorem endPull_height_hessian (q : endDomain) (v w : TangentSpace PlaneModel q) :
     hessFun capKappa capHeightSmooth (endProjection q)
-      (mfderiv IC (𝓡 2) endProjection q v)
-      (mfderiv IC (𝓡 2) endProjection q w) = 0 := by
+      (mfderiv PlaneModel (𝓡 2) endProjection q v)
+      (mfderiv PlaneModel (𝓡 2) endProjection q w) = 0 := by
   have hh := hessFun_localPull capKappa endProjection endProjection_local capHeightSmooth q v w
   have hf : (capHeightSmooth : E2 → ℝ) ∘ endProjection =
       fun y : endDomain => y.val.2 := funext endHeight_literal
@@ -118,7 +170,6 @@ theorem endPull_height_hessian (q : endDomain) (v w : TangentSpace IC q) :
   change hessFun endPullMetric (fun y : endDomain => y.val.2) q v w = _ at hh
   rw [endMetric_eq, endFlat_hessian] at hh
   exact hh.symm
-
 
 theorem endHeight_hessian (q : endDomain) (u v : TangentSpace (𝓡 2) (endProjection q)) :
     hessFun capKappa capHeightSmooth (endProjection q) u v = 0 := by
@@ -128,7 +179,7 @@ theorem endHeight_hessian (q : endDomain) (u v : TangentSpace (𝓡 2) (endProje
   simpa only [e, ContinuousLinearEquiv.coe_coe,
     ContinuousLinearEquiv.apply_symm_apply] using hh
 
-theorem actual_surface_height_hessian (z : E2)
+theorem surface_height_hessian (z : E2)
     (hz : capExampleEpsilon * (transitionEnd + 9) < physicalRadius z)
     (u v : TangentSpace (𝓡 2) z) : hessFun capKappa capHeightSmooth z u v = 0 := by
   have hne : z ≠ 0 := by
@@ -151,11 +202,10 @@ theorem actual_surface_height_hessian (z : E2)
   have hh := congrArg (fun B => B u v) ht
   exact hh
 
-
 def productHeightSmooth : C^∞⟮(𝓘(ℝ, ℝ)).prod (𝓡 2), ℝ × E2; ℝ⟯ :=
   ⟨fun q => capHeightSmooth q.2, capHeightSmooth.contMDiff.comp contMDiff_snd⟩
 
-theorem actual_product_height_hessian (a : ℝ × E2)
+theorem product_height_hessian (a : ℝ × E2)
     (ha : capExampleEpsilon * (transitionEnd + 9) < physicalRadius a.2)
     (u v : TangentSpace ((𝓘(ℝ, ℝ)).prod (𝓡 2)) a) :
     hessFun (capProductMetric capExampleEpsilon capExampleEpsilon_pos)
@@ -172,11 +222,11 @@ theorem actual_product_height_hessian (a : ℝ × E2)
     hessFun (euclideanMetric (E := ℝ)) (fun _ : ℝ => (0 : ℝ)) a.1 u.1 v.1 +
       hessFun capKappa capHeightSmooth a.2 u.2 v.2 at hh
   simp only [zero_add] at hh
-  rw [hzero, actual_surface_height_hessian a.2 ha u.2 v.2] at hh
+  rw [hzero, surface_height_hessian a.2 ha u.2 v.2] at hh
   erw [LinearMap.zero_apply, zero_add] at hh
   exact hh
 
-theorem actual_E3_height_hessian (x : E3)
+theorem edgeCap_E3_height_hessian (x : E3)
     (hx : capExampleEpsilon * (transitionEnd + 9) < axisRadius x)
     (u v : TangentSpace (𝓡 3) x) : hessFun capExampleMetric capExampleF x u v = 0 := by
   have hh := hessFun_pullbackCross
@@ -187,13 +237,12 @@ theorem actual_E3_height_hessian (x : E3)
       (capProductCoordinates.symm x)
       (mfderiv (𝓡 3) ((𝓘(ℝ, ℝ)).prod (𝓡 2)) capProductCoordinates.symm x u)
       (mfderiv (𝓡 3) ((𝓘(ℝ, ℝ)).prod (𝓡 2)) capProductCoordinates.symm x v) at hh
-  rw [actual_product_height_hessian (capProductCoordinates.symm x) hx] at hh
+  rw [product_height_hessian (capProductCoordinates.symm x) hx] at hh
   exact hh
-
 
 theorem realCollarPoint_height_hessian (u v : TangentSpace (𝓡 3) realCollarPoint) :
     hessFun capExampleMetric capExampleF realCollarPoint u v = 0 := by
-  apply actual_E3_height_hessian
+  apply edgeCap_E3_height_hessian
   have h := capF_le_axisRadius realCollarPoint
   rw [realCollarPoint_height] at h
   unfold capExampleDelta at h
@@ -202,4 +251,4 @@ theorem realCollarPoint_height_hessian (u v : TangentSpace (𝓡 3) realCollarPo
   have hp := mul_pos he ht
   nlinarith
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapHessian
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

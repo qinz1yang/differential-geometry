@@ -1,19 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AlmostAncientCollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AnchoredSpatialPointSelection
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AlmostAncientCollapse
+public import DifferentialGeometry.Geometry.Metric.Distance.PointSelection
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle _root_.Manifold Set _root_.MeasureTheory
+open _root_.Bundle _root_.Manifold Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
@@ -22,38 +24,38 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance anchoredFlowTopology {T : RealTimeInterval}
+local instance anchoredFlowTopology {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : TopologicalSpace F.M := F.topology
-private local instance anchoredFlowCharted {T : RealTimeInterval}
+local instance anchoredFlowCharted {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : ChartedSpace H F.M := F.charted
-private local instance anchoredFlowSmooth {T : RealTimeInterval}
+local instance anchoredFlowSmooth {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : IsManifold I ∞ F.M := F.smooth
-private local instance anchoredFlowC1 {T : RealTimeInterval}
+local instance anchoredFlowC1 {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : IsManifold I 1 F.M :=
   IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-private local instance anchoredFlowT2 {T : RealTimeInterval}
+local instance anchoredFlowT2 {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : T2Space F.M := F.t2
-private local instance anchoredFlowSigma {T : RealTimeInterval}
+local instance anchoredFlowSigma {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance anchoredFlowTangentT2 {T : RealTimeInterval}
+private local instance anchoredFlowTangentT2 {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
-private local instance anchoredFlowMeasurable {T : RealTimeInterval}
+private local instance anchoredFlowMeasurable {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : MeasurableSpace F.M := borel F.M
-private local instance anchoredFlowBorel {T : RealTimeInterval}
+private local instance anchoredFlowBorel {T : Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) T) : BorelSpace F.M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_anchored_scalar_bound
     (hdim : Module.finrank ℝ E = 3) (kappa v D : ℝ) (hv : 0 < v) (hD : 0 ≤ D) :
     ∃ C : ℝ, 0 < C ∧
-      ∀ (T : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) T),
+      ∀ (T : Analysis.TimeInterval.RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) T),
         KLim (I := I) kappa F → ∀ p : F.M,
         ENNReal.ofReal v ≤
-          riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
-            (riemannianBallOf (I := I) (F.S.base.metric 0) p 1) →
-        ∀ q : F.M, q ∈ riemannianBallOf (I := I) (F.S.base.metric 0) p D →
+          riemannianVolumeMeasure (I := I) (M := F.M) (F.S.metric 0)
+            (riemannianBallOf (I := I) (F.S.metric 0) p 1) →
+        ∀ q : F.M, q ∈ riemannianBallOf (I := I) (F.S.metric 0) p D →
           F.S.scalar 0 q ≤ C := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -83,14 +85,14 @@ theorem exists_anchored_scalar_bound
   have hqC : C < F.S.scalar 0 q := lt_of_not_ge hqbound
   have hqpos : 0 < F.S.scalar 0 q := hC.trans hqC
   let _ : ConnectedSpace F.M := hK.connected
-  let g := F.S.base.metric 0
+  let g := F.S.metric 0
   have hzero : (0 : ℝ) ∈ T.carrier := by
     simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)
   have hcomplete : RiemannianMetricComplete (I := I) g := ⟨hK.complete 0 hzero⟩
   have hqdist : (riemannianEDistOf (I := I) g p q).toReal < D :=
     ENNReal.toReal_lt_of_lt_ofReal hq
   obtain ⟨w, hw, hsigma, hs, hQ, hweight, hlocal⟩ :=
-    exists_anchoredScalarSpatialPointSelection g hcomplete p hD q hqdist hqpos
+    DifferentialGeometry.Geometry.Metric.Distance.exists_anchoredScalarSpatialPointSelection g hcomplete p hD q hqdist hqpos
   let sigma : ℝ := D + 1 - (riemannianEDistOf (I := I) g p w).toReal
   let s : ℝ := eta * sigma
   let Q : ℝ := F.S.scalar 0 w
@@ -126,7 +128,7 @@ theorem exists_anchored_scalar_bound
     (div_lt_one hsqrt).2 ((Real.lt_sqrt hApos.le).2 hQ_square)
   have hrho_B : rho ≤ B := by dsimp only [B]; linarith only [hrho_one, hD]
   have hpast : ∀ t : ℝ, t ≤ 0 → ∀ z : F.M,
-      z ∈ riemannianBallOf (I := I) (F.S.base.metric 0) w s →
+      z ∈ riemannianBallOf (I := I) (F.S.metric 0) w s →
         F.S.scalar t z ≤ 2 * Q := by
     intro t ht z hz
     exact (hK.scalar_le_terminal ht z).trans (hlocal z hz)
@@ -141,7 +143,7 @@ theorem exists_anchored_scalar_bound
   have hunit_subset : riemannianBallOf (I := I) g p 1 ⊆
       riemannianBallOf (I := I) g w B := by
     intro z hz
-    have hzin := riemannianBallOf_subset_add_distance (I := I) g w p 1 hz
+    have hzin := DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_subset_add_distance (I := I) g w p 1 hz
     have hrad : 1 + (riemannianEDistOf (I := I) g w p).toReal ≤ B := by
       rw [hcomm]
       dsimp only [B]
@@ -156,9 +158,9 @@ theorem exists_anchored_scalar_bound
     apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (I := I) g z).mpr
     intro n c u w
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       hK.nonnegativeCurvatureOperator 0 hzero z n c u w
-  have hbishop := (riemannianBallOf_volume_bishop_nonnegative
+  have hbishop := (DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_volume_bishop_nonnegative
     (I := I) g hcomplete hRic w).1 rho B hrho hrho_B
   simp only [hdim] at hbishop
   have hratio : ENNReal.ofReal (rho ^ 3) * ENNReal.ofReal v ≤
@@ -187,6 +189,6 @@ theorem exists_anchored_scalar_bound
   rw [hepsilon_value] at hbadReal
   linarith only [hbadReal, hv]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

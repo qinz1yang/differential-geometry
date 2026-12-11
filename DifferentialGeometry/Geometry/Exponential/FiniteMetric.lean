@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -51,7 +55,6 @@ theorem contMDiffOn_expMap (hr : 1 ≤ r) :
   have hproj : ContMDiff I.tangent I r (TotalSpace.proj : TangentBundle I M → M) :=
     Bundle.contMDiff_proj (TangentSpace I)
   exact hproj.comp_contMDiffOn hflow
-
 
 end Bundle.ContMDiffRiemannianMetric
 

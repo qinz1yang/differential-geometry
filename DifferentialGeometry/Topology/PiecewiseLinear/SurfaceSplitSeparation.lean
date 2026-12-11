@@ -3,9 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Connected.Separation
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
+module
+
+public import DifferentialGeometry.Topology.Connected.Separation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
+
+public section
 
 open Set Topology
 
@@ -23,8 +26,8 @@ theorem IsCombinatorialManifold.exists_surface_split_preserving_separation
     {r₁ r₂ : (Fin 3 → ℝ) → E}
     (hr₁ : IsPLHomeomorphOn r₁ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₁)
     (hr₂ : IsPLHomeomorphOn r₂ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₂)
-    (hΔintD₁ : Δ ⊆ r₁ '' openSimplex (stdVertices 1))
-    (hΔintD₂ : Δ ⊆ r₂ '' openSimplex (stdVertices 1))
+    (hΔintD₁ : Δ ⊆ r₁ '' Analysis.Convex.openSimplex (stdVertices 1))
+    (hΔintD₂ : Δ ⊆ r₂ '' Analysis.Convex.openSimplex (stdVertices 1))
     (hΔD₁ : Δ ⊆ D₁) (hΔD₂ : Δ ⊆ D₂) (hD₁D₂ : D₁ ∩ D₂ = Δ)
     (hD₁K : D₁ ⊆ K.space) (hD₂K : D₂ ⊆ K.space)
     (hD₁C : D₁ ⊆ C) (hD₂C : D₂ ⊆ C)
@@ -162,8 +165,8 @@ theorem IsCombinatorialManifoldWithBoundary.exists_surface_split_preserving_sepa
     {r₁ r₂ : (Fin 3 → ℝ) → E}
     (hr₁ : IsPLHomeomorphOn r₁ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₁)
     (hr₂ : IsPLHomeomorphOn r₂ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₂)
-    (hΔintD₁ : Δ ⊆ r₁ '' openSimplex (stdVertices 1))
-    (hΔintD₂ : Δ ⊆ r₂ '' openSimplex (stdVertices 1))
+    (hΔintD₁ : Δ ⊆ r₁ '' Analysis.Convex.openSimplex (stdVertices 1))
+    (hΔintD₂ : Δ ⊆ r₂ '' Analysis.Convex.openSimplex (stdVertices 1))
     (hΔD₁ : Δ ⊆ D₁) (hΔD₂ : Δ ⊆ D₂) (hD₁D₂ : D₁ ∩ D₂ = Δ)
     (hD₁K : D₁ ⊆ K.space) (hD₂K : D₂ ⊆ K.space)
     (hD₁C : D₁ ⊆ C) (hD₂C : D₂ ⊆ C)

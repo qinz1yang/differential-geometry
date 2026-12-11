@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
-import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
-import DifferentialGeometry.Topology.MetricSpace.ApproximateMidpoint
+module
 
-namespace GC.MetricGeometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+public import DifferentialGeometry.Topology.MetricSpace.ApproximateMidpoint
+public import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
+
+public section
+
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
@@ -94,4 +98,4 @@ theorem PointedGHConverges.arbitrarily_short_curves
         Metric.approximate_midpoints_of_arbitrarily_short_curves (hcurves n))) a b hε
   exact ⟨c, hc, hca, hcb, hlen⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -1,12 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.SharpCovectorPerturbation
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+module
+
+public import DifferentialGeometry.Geometry.Metric.SharpCovectorPerturbation
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+public section
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -17,13 +19,13 @@ theorem ricciSharp_difference_bound_of_tensor_difference
     [BoundarylessManifold I M]
     (g gRef : SmoothRiemannianMetric I M) (x : M) (δ ρ : ℝ) (hδ : δ < 1)
     (hmetric : metricDerivNorm (I := I) 0 g gRef gRef x ≤ δ)
-    (hRicci : Real.sqrt (normSq0S (I := I) gRef x 2
+    (hRicci : Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gRef x 2
       (metricRicci g x - metricRicci gRef x)) ≤ ρ) (v : TangentSpace I x) :
     let b := ricciSharp gRef x v
     let d := ricciSharp g x v - b
     Real.sqrt (gRef.inner x d d) ≤
       (ρ * Real.sqrt (gRef.inner x v v) + δ * Real.sqrt (gRef.inner x b b)) / (1 - δ) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hρ : 0 ≤ ρ := (Real.sqrt_nonneg _).trans hRicci
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis gRef x
   have hcov (w : TangentSpace I x) :
@@ -33,7 +35,7 @@ theorem ricciSharp_difference_bound_of_tensor_difference
       (metricRicci g x - metricRicci gRef x) (vec2 v w)
     have heq : (metricRicci g x - metricRicci gRef x) (vec2 v w) =
         ricciTensor g x v w - ricciTensor gRef x v w := by
-      rw [Tensor0SSpace.sub_apply]
+      rw [TensorField.Tensor0SSpace.sub_apply]
       change metricRicciAt g x (vec2 v w) - metricRicciAt gRef x (vec2 v w) = _
       rw [metricRicciAt_apply_eq_ricciTensor, metricRicciAt_apply_eq_ricciTensor]
     rw [heq, Fin.prod_univ_two] at h

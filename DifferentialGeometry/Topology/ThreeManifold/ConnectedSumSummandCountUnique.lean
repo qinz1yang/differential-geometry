@@ -1,10 +1,126 @@
-import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalExponentReduction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
-import DifferentialGeometry.Topology.VanKampen.ConnectedSumAbelianization
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
-import Mathlib.RingTheory.Finiteness.Basic
+module
+
+public import Mathlib.RingTheory.Finiteness.Basic
+public import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+
+@[expose] public section
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold Set
+
+namespace DifferentialGeometry.Topology
+
+universe u
+
+
+theorem finiteConnectedSum_additiveInvariant
+    (ι : ConnectedClosedOrientedManifold.{u} 3 → ℕ)
+    (hunit : ι standardThreeSphereLift.{u} = 0)
+    (hadd : ∀ A B : ConnectedClosedOrientedManifold.{u} 3,
+      ι (connectedSum A B) = ι A + ι B)
+    (L : List (ConnectedClosedOrientedManifold.{u} 3)) :
+    ι (finiteConnectedSum L) = (L.map ι).sum := by
+  induction L with
+  | nil => simpa using hunit
+  | cons M L ih =>
+    match L, ih with
+    | [], _ => simp
+    | N :: L', ih =>
+      rw [finiteConnectedSum_cons_cons, hadd, ih]
+      simp [List.map_cons, List.sum_cons]
+
+namespace SphericalCutCapTransition
+
+variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
+
+theorem cutComponentRealization_of_sphericalGraphSumRealization
+    {S : ConnectedClosedOrientedManifold.{u} 3} (hS : isSphereTwoTimesCircleFactor S)
+    (h : E.sphericalGraphSumRealization S) : E.cutComponentRealization := by
+  intro C _ L hL
+  refine ⟨List.replicate (E.incidenceCycleRank C) S, ?_, ?_, ?_⟩
+  · rw [List.length_replicate]
+    have hlen := E.incidenceCycleRank_add_length_of_completeEnumeration hL
+    omega
+  · intro F hF
+    obtain ⟨-, rfl⟩ := List.mem_replicate.mp hF
+    exact hS
+  · obtain ⟨σ⟩ := finiteConnectedSum_perm
+      ((E.completeEnumeration_perm hL (E.completeEnumeration_canonicalEnumeration C)).append_right
+        (List.replicate (E.incidenceCycleRank C) S))
+    exact (h C).map fun ρ => ρ.trans σ.symm
+
+theorem sphericalSummandExponentUnique_of_additiveInvariant
+    {S : ConnectedClosedOrientedManifold.{u} 3}
+    (ι : ConnectedClosedOrientedManifold.{u} 3 → ℕ)
+    (hinv : ∀ {A B : ConnectedClosedOrientedManifold.{u} 3},
+      Nonempty (ClosedOrientedManifold.OrientedDiffeomorph A.toClosedOrientedManifold
+        B.toClosedOrientedManifold) → ι A = ι B)
+    (hunit : ι standardThreeSphereLift.{u} = 0)
+    (hadd : ∀ A B : ConnectedClosedOrientedManifold.{u} 3,
+      ι (connectedSum A B) = ι A + ι B)
+    (hpos : 0 < ι S) : E.sphericalSummandExponentUnique S := by
+  intro C b b' hb hb'
+  have hbI : ι (M.component C) =
+      ι (finiteConnectedSum (E.canonicalEnumeration C ++ List.replicate b S)) := hinv hb
+  have hbI' : ι (M.component C) =
+      ι (finiteConnectedSum (E.canonicalEnumeration C ++ List.replicate b' S)) := hinv hb'
+  rw [finiteConnectedSum_additiveInvariant ι hunit hadd
+      (E.canonicalEnumeration C ++ List.replicate b S)] at hbI
+  rw [finiteConnectedSum_additiveInvariant ι hunit hadd
+      (E.canonicalEnumeration C ++ List.replicate b' S)] at hbI'
+  simp only [List.map_append, List.sum_append, List.map_replicate, List.sum_replicate,
+    nsmul_eq_mul] at hbI hbI'
+  have hmul : b * ι S = b' * ι S := Nat.add_left_cancel (hbI.symm.trans hbI')
+  exact Nat.eq_of_mul_eq_mul_right hpos hmul
+
+theorem not_sphericalSummandExponentUnique_standardThreeSphereLift
+    (C : ConnectedComponents M.Carrier)
+    (h : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+      (M.component C).toClosedOrientedManifold
+      (finiteConnectedSum (E.canonicalEnumeration C)).toClosedOrientedManifold)) :
+    ¬ E.sphericalSummandExponentUnique standardThreeSphereLift.{u} := by
+  intro huniq
+  obtain ⟨σ⟩ := DifferentialGeometry.Topology.finiteConnectedSum_append_standardThreeSphereLift_orientedDiffeomorph (E.canonicalEnumeration C)
+  have hb0 : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+      (M.component C).toClosedOrientedManifold
+      (finiteConnectedSum (E.canonicalEnumeration C ++
+        List.replicate 0 standardThreeSphereLift.{u})).toClosedOrientedManifold) := by
+    simpa using h
+  have hb1 : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+      (M.component C).toClosedOrientedManifold
+      (finiteConnectedSum (E.canonicalEnumeration C ++
+        List.replicate 1 standardThreeSphereLift.{u})).toClosedOrientedManifold) := by
+    simpa using h.map fun ρ => ρ.trans σ.symm
+  exact Nat.zero_ne_one (huniq C 0 1 hb0 hb1)
+
+theorem not_sphericalSummandExponentUnique_standardThreeSphereLift_of_noTubeRealization
+    (hr : E.NoTubeRealization) (C : ConnectedComponents M.Carrier)
+    (hC : E.cutIndices C = ∅) :
+    ¬ E.sphericalSummandExponentUnique standardThreeSphereLift.{u} :=
+  E.not_sphericalSummandExponentUnique_standardThreeSphereLift C
+    (E.noTubeRealization_iff_canonicalEnumeration.mp hr C hC)
+
+theorem not_sphericalSummandExponentUnique_standardThreeSphereLift_of_isEmpty_index
+    [IsEmpty E.tubes.Index] (hr : E.NoTubeRealization) :
+    ¬ E.sphericalSummandExponentUnique standardThreeSphereLift.{u} :=
+  E.not_sphericalSummandExponentUnique_standardThreeSphereLift_of_noTubeRealization hr
+    (ConnectedComponents.mk (Classical.choice E.source_nonempty))
+    (E.cutIndices_eq_empty_of_isEmpty_index _)
+
+end SphericalCutCapTransition
+
+end DifferentialGeometry.Topology
+end
+end
 
 noncomputable section
 
@@ -20,8 +136,8 @@ private noncomputable def abelianizationFundamentalGroupMulEquivOfOrientedDiffeo
     {X Y : ConnectedClosedOrientedManifold.{u} 3}
     (e : ClosedOrientedManifold.OrientedDiffeomorph X.toClosedOrientedManifold
       Y.toClosedOrientedManifold) (x : X.Carrier) (y : Y.Carrier) :
-    Abelianization (FundamentalGroup X.Carrier x) ≃*
-      Abelianization (FundamentalGroup Y.Carrier y) :=
+    Group.Abelianization (FundamentalGroup X.Carrier x) ≃*
+      Group.Abelianization (FundamentalGroup Y.Carrier y) :=
   (MulEquiv.abelianizationCongr
     (fundamentalGroupMulEquivOfHomotopyEquiv e.1.toHomeomorph.toHomotopyEquiv
       x (e.1 x) rfl)).trans
@@ -58,13 +174,13 @@ private noncomputable def tensorProductLinearEquivOfMulEquiv {G H : Type*}
 private noncomputable def abelianizationFundamentalGroupMulEquivIntOfIsSphereTwoTimesCircleFactor
     {F : ConnectedClosedOrientedManifold.{u} 3}
     (hF : isSphereTwoTimesCircleFactor F) (x : F.Carrier) :
-    Abelianization (FundamentalGroup F.Carrier x) ≃* Multiplicative ℤ := by
+    Group.Abelianization (FundamentalGroup F.Carrier x) ≃* Multiplicative ℤ := by
   let f := Classical.choose hF
   exact (MulEquiv.abelianizationCongr
       (fundamentalGroupMulEquivOfHomotopyEquiv f.toHomeomorph.toHomotopyEquiv x (f x) rfl)).trans
     ((MulEquiv.abelianizationCongr
         (exists_fundamentalGroupMulEquivInt_sphereTwoTimesCircle (f x)).some).trans
-      (Abelianization.equivOfComm).symm)
+      (Group.Abelianization.equivOfComm).symm)
 
 private theorem sum_map_eq_length_of_forall_eq_one
     (ι : ConnectedClosedOrientedManifold.{u} 3 → ℕ)
@@ -100,16 +216,16 @@ theorem finiteConnectedSumSummandCountUnique_of_additiveInvariant
 
 theorem abelianization_fundamentalGroup_finiteConnectedSum_append
     (L K : List (ConnectedClosedOrientedManifold.{u} 3)) :
-    Nonempty (Abelianization
+    Nonempty (Group.Abelianization
         (FundamentalGroup (finiteConnectedSum (L ++ K)).Carrier
           (chosenPoint (finiteConnectedSum (L ++ K)))) ≃*
-      Abelianization
+      Group.Abelianization
           (FundamentalGroup (finiteConnectedSum L).Carrier
             (chosenPoint (finiteConnectedSum L))) ×
-        Abelianization
+        Group.Abelianization
           (FundamentalGroup (finiteConnectedSum K).Carrier
             (chosenPoint (finiteConnectedSum K)))) := by
-  obtain ⟨e⟩ := finiteConnectedSum_append L K
+  obtain ⟨e⟩ := finiteConnectedSum_append_orientedDiffeomorph L K
   let q := chosenPoint (connectedSum (finiteConnectedSum L) (finiteConnectedSum K))
   obtain ⟨e'⟩ := abelianization_fundamentalGroup_connectedSum
     (finiteConnectedSum L) (finiteConnectedSum K)
@@ -123,7 +239,7 @@ theorem abelianization_fundamentalGroup_finiteConnectedSum_append
 theorem abelianization_fundamentalGroup_finiteConnectedSum_sphereTwoTimesCircleFactors
     (L : List (ConnectedClosedOrientedManifold.{u} 3))
     (hL : ∀ F ∈ L, isSphereTwoTimesCircleFactor F) :
-    Nonempty (Abelianization
+    Nonempty (Group.Abelianization
         (FundamentalGroup (finiteConnectedSum L).Carrier
           (chosenPoint (finiteConnectedSum L))) ≃*
       (Fin L.length → Multiplicative ℤ)) := by
@@ -136,24 +252,24 @@ theorem abelianization_fundamentalGroup_finiteConnectedSum_sphereTwoTimesCircleF
 
 def finiteConnectedSumAbelianizationModuleFinite
     (L : List (ConnectedClosedOrientedManifold.{u} 3)) : Prop :=
-  Module.Finite ℤ (Additive (Abelianization
+  Module.Finite ℤ (Additive (Group.Abelianization
     (FundamentalGroup (finiteConnectedSum L).Carrier
       (chosenPoint (finiteConnectedSum L)))))
 
 def finiteConnectedSumAbelianizationRationalFinite
     (L : List (ConnectedClosedOrientedManifold.{u} 3)) : Prop :=
-  Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Abelianization
+  Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Group.Abelianization
     (FundamentalGroup (finiteConnectedSum L).Carrier
       (chosenPoint (finiteConnectedSum L)))))
 
 def connectedClosedOrientedManifoldAbelianizationModuleFinite
     (M : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
-  Module.Finite ℤ (Additive (Abelianization
+  Module.Finite ℤ (Additive (Group.Abelianization
     (FundamentalGroup M.Carrier (chosenPoint M))))
 
 def connectedClosedOrientedManifoldAbelianizationRationalFinite
     (M : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
-  Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Abelianization
+  Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Group.Abelianization
     (FundamentalGroup M.Carrier (chosenPoint M))))
 
 theorem finiteConnectedSumAbelianizationRationalFinite_of_moduleFinite
@@ -161,7 +277,7 @@ theorem finiteConnectedSumAbelianizationRationalFinite_of_moduleFinite
     (h : finiteConnectedSumAbelianizationModuleFinite L) :
     finiteConnectedSumAbelianizationRationalFinite L :=
   DifferentialGeometry.Algebra.Module.finite_tensorProduct_baseChange
-    (R := ℤ) (A := ℚ) (M := Additive (Abelianization
+    (R := ℤ) (A := ℚ) (M := Additive (Group.Abelianization
       (FundamentalGroup (finiteConnectedSum L).Carrier
         (chosenPoint (finiteConnectedSum L))))) h
 
@@ -170,7 +286,7 @@ theorem connectedClosedOrientedManifoldAbelianizationRationalFinite_of_moduleFin
     (h : connectedClosedOrientedManifoldAbelianizationModuleFinite M) :
     connectedClosedOrientedManifoldAbelianizationRationalFinite M :=
   DifferentialGeometry.Algebra.Module.finite_tensorProduct_baseChange
-    (R := ℤ) (A := ℚ) (M := Additive (Abelianization
+    (R := ℤ) (A := ℚ) (M := Additive (Group.Abelianization
       (FundamentalGroup M.Carrier (chosenPoint M)))) h
 
 theorem connectedClosedOrientedManifoldAbelianizationModuleFinite_of_isSphereTwoTimesCircleFactor
@@ -199,7 +315,7 @@ theorem finiteConnectedSumAbelianizationModuleFinite_of_forall_factor
     (fun i => chosenPoint (L.get i)) (chosenPoint (finiteConnectedSum L))
   refine (Module.Finite.equiv_iff (additiveAddEquivOfMulEquiv e).toIntLinearEquiv).mpr ?_
   exact @Module.Finite.pi ℤ _ (Fin L.length)
-    (fun i => Additive (Abelianization
+    (fun i => Additive (Group.Abelianization
       (FundamentalGroup (L.get i).Carrier (chosenPoint (L.get i))))) _ _ _ h
 
 theorem finiteConnectedSumAbelianizationRationalFinite_of_forall_factor
@@ -212,10 +328,10 @@ theorem finiteConnectedSumAbelianizationRationalFinite_of_forall_factor
   refine (Module.Finite.equiv_iff (tensorProductLinearEquivOfMulEquiv e)).mpr ?_
   refine (Module.Finite.equiv_iff
     (TensorProduct.piRight ℤ ℚ ℚ
-      (fun i => Additive (Abelianization
+      (fun i => Additive (Group.Abelianization
         (FundamentalGroup (L.get i).Carrier (chosenPoint (L.get i))))))).mpr ?_
   exact @Module.Finite.pi ℚ _ (Fin L.length)
-    (fun i => ℚ ⊗[ℤ] Additive (Abelianization
+    (fun i => ℚ ⊗[ℤ] Additive (Group.Abelianization
       (FundamentalGroup (L.get i).Carrier (chosenPoint (L.get i))))) _ _ _ h
 
 theorem finiteConnectedSumAbelianizationRationalFinite_iff_forall_factor
@@ -228,17 +344,17 @@ theorem finiteConnectedSumAbelianizationRationalFinite_iff_forall_factor
     obtain ⟨e⟩ := abelianization_fundamentalGroup_finiteConnectedSum_freeProduct L
       (fun i => chosenPoint (L.get i)) (chosenPoint (finiteConnectedSum L))
     have hprod : Module.Finite ℚ (ℚ ⊗[ℤ] Additive
-        ((i : Fin L.length) → Abelianization
+        ((i : Fin L.length) → Group.Abelianization
           (FundamentalGroup (L.get i).Carrier (chosenPoint (L.get i))))) :=
       (Module.Finite.equiv_iff (tensorProductLinearEquivOfMulEquiv e)).mp hfin
     have hpi : Module.Finite ℚ ((i : Fin L.length) →
-        ℚ ⊗[ℤ] Additive (Abelianization
+        ℚ ⊗[ℤ] Additive (Group.Abelianization
           (FundamentalGroup (L.get i).Carrier (chosenPoint (L.get i))))) :=
       (Module.Finite.equiv_iff (TensorProduct.piRight ℤ ℚ ℚ
-        (fun i => Additive (Abelianization
+        (fun i => Additive (Group.Abelianization
           (FundamentalGroup (L.get i).Carrier (chosenPoint (L.get i))))))).mp hprod
     exact @Module.Finite.of_pi ℚ _ (Fin L.length)
-      (fun i => ℚ ⊗[ℤ] Additive (Abelianization
+      (fun i => ℚ ⊗[ℤ] Additive (Group.Abelianization
         (FundamentalGroup (L.get i).Carrier (chosenPoint (L.get i))))) _ _ hpi i
   · exact finiteConnectedSumAbelianizationRationalFinite_of_forall_factor L
 
@@ -252,13 +368,13 @@ theorem finiteConnectedSumAbelianizationModuleFinite_iff_forall_factor
     obtain ⟨e⟩ := abelianization_fundamentalGroup_finiteConnectedSum_freeProduct L
       (fun i => chosenPoint (L.get i)) (chosenPoint (finiteConnectedSum L))
     have hprod : Module.Finite ℤ (Additive
-        ((i : Fin L.length) → Abelianization
+        ((i : Fin L.length) → Group.Abelianization
           (FundamentalGroup (L.get i).Carrier (chosenPoint (L.get i))))) :=
       (Module.Finite.equiv_iff (additiveAddEquivOfMulEquiv e).toIntLinearEquiv).mp hfin
-    change Module.Finite ℤ ((i : Fin L.length) → Additive (Abelianization
+    change Module.Finite ℤ ((i : Fin L.length) → Additive (Group.Abelianization
       (FundamentalGroup (L.get i).Carrier (chosenPoint (L.get i))))) at hprod
     exact @Module.Finite.of_pi ℤ _ (Fin L.length)
-      (fun i => Additive (Abelianization
+      (fun i => Additive (Group.Abelianization
         (FundamentalGroup (L.get i).Carrier (chosenPoint (L.get i))))) _ _ hprod i
   · exact finiteConnectedSumAbelianizationModuleFinite_of_forall_factor L
 
@@ -267,10 +383,10 @@ theorem finiteConnectedSumSummandCountUnique_of_abelianizationRationalFinite
     (hfin : finiteConnectedSumAbelianizationRationalFinite L) :
     finiteConnectedSumSummandCountUnique L := by
   intro K K' hK hK' hdiff
-  let A := Abelianization
+  let A := Group.Abelianization
     (FundamentalGroup (finiteConnectedSum L).Carrier
       (chosenPoint (finiteConnectedSum L)))
-  let eK : Abelianization
+  let eK : Group.Abelianization
       (FundamentalGroup (finiteConnectedSum (L ++ K)).Carrier
         (chosenPoint (finiteConnectedSum (L ++ K)))) ≃*
       A × (Fin K.length → Multiplicative ℤ) :=
@@ -278,7 +394,7 @@ theorem finiteConnectedSumSummandCountUnique_of_abelianizationRationalFinite
       ((MulEquiv.refl A).prodCongr
         (abelianization_fundamentalGroup_finiteConnectedSum_sphereTwoTimesCircleFactors
           K hK).some)
-  let eK' : Abelianization
+  let eK' : Group.Abelianization
       (FundamentalGroup (finiteConnectedSum (L ++ K')).Carrier
         (chosenPoint (finiteConnectedSum (L ++ K')))) ≃*
       A × (Fin K'.length → Multiplicative ℤ) :=

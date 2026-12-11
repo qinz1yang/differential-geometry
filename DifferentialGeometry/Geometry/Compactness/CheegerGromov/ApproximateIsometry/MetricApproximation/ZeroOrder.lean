@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -6,7 +10,7 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation
 
 open scoped Manifold ContDiff
 
@@ -45,4 +49,4 @@ def PartialDiffeomorphMetricApproximationBounds.toMetricApproximationZero
   forward := D.forward.toMetricApproximationZero heps0 heps1 hc0
   reverse := D.reverse.toMetricApproximationZero heps0 heps1 hc0
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneAffine
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTransitivity
-import Mathlib.Topology.MetricSpace.Contracting
+module
+
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryPlaneAffine
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTransitivity
+public import DifferentialGeometry.Analysis.Calculus.Contraction
+
+public section
 
 noncomputable section
 
@@ -8,38 +13,7 @@ namespace DifferentialGeometry.Hyperboloid
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private theorem exists_fixedPoint_smul_linearIsometryEquiv_add
-    (L : ℂ ≃ₗᵢ[ℝ] ℂ) (scale : ℝ) (hs : 0 < scale) (hne : scale ≠ 1) (b : ℂ) :
-    ∃ z : ℂ, scale • L z + b = z := by
-  let H (z : ℂ) := scale • L z + b
-  rcases lt_or_gt_of_ne hne with hlt | hgt
-  · have hc : ContractingWith ⟨scale, hs.le⟩ H := by
-      refine ⟨hlt, LipschitzWith.of_dist_le_mul ?_⟩
-      intro z w
-      change dist (scale • L z + b) (scale • L w + b) ≤ scale * dist z w
-      rw [dist_add_right, dist_eq_norm, ← smul_sub, norm_smul,
-        Real.norm_eq_abs, abs_of_pos hs, ← dist_eq_norm, L.dist_map]
-    exact ⟨hc.fixedPoint H, hc.fixedPoint_isFixedPt⟩
-  · let G (z : ℂ) := L.symm (scale⁻¹ • (z - b))
-    have hinv : 0 < scale⁻¹ := inv_pos.mpr hs
-    have hc : ContractingWith ⟨scale⁻¹, hinv.le⟩ G := by
-      refine ⟨(inv_lt_one₀ hs).mpr hgt, LipschitzWith.of_dist_le_mul ?_⟩
-      intro z w
-      change dist (L.symm (scale⁻¹ • (z - b))) (L.symm (scale⁻¹ • (w - b))) ≤
-        scale⁻¹ * dist z w
-      rw [L.symm.dist_map, dist_eq_norm, ← smul_sub,
-        show (z - b) - (w - b) = z - w by abel,
-        norm_smul, Real.norm_eq_abs, abs_of_pos hinv, ← dist_eq_norm]
-    have hinverse (z : ℂ) : H (G z) = z := by
-      change scale • L (L.symm (scale⁻¹ • (z - b))) + b = z
-      rw [L.apply_symm_apply, smul_smul, mul_inv_cancel₀ hs.ne', one_smul, sub_add_cancel]
-    let z := hc.fixedPoint G
-    have hz : G z = z := hc.fixedPoint_isFixedPt
-    refine ⟨z, ?_⟩
-    change H z = z
-    exact (congrArg H hz).symm.trans (hinverse z)
-
-private theorem exists_north_boundary_fixedPoint_ne_of_time_ne_one
+theorem exists_boundary_fixedPoint_ne_northPole_of_lorentzExtension_time_ne_one
     (e : Hyperboloid E3 ≃ᵢ Hyperboloid E3)
     (hn : boundaryHomeomorph e sphereNorthPole = sphereNorthPole)
     (hscale : (lorentzExtension e (1, (sphereNorthPole : E3))).1 ≠ 1) :
@@ -54,7 +28,7 @@ private theorem exists_north_boundary_fixedPoint_ne_of_time_ne_one
         ((boundaryHomeomorph e).injective (hp.trans hn.symm))⟩
   obtain ⟨L, hL⟩ := exists_stereographicComplex_similarity e hn
   change ∀ z : ℂ, H z = scale • L z + H 0 at hL
-  obtain ⟨z, hz⟩ := exists_fixedPoint_smul_linearIsometryEquiv_add L scale hs hscale (H 0)
+  obtain ⟨z, hz⟩ := exists_fixedPoint_affineSimilarity L scale hs hscale (H 0)
   have hfix : H z = z := (hL z).trans hz
   refine ⟨(stereographicComplex.symm z).val, (stereographicComplex.symm z).property, ?_⟩
   have hh := congrArg (fun w : ℂ => (stereographicComplex.symm w).val) hfix
@@ -111,7 +85,7 @@ theorem exists_boundary_fixedPoint_ne_of_lorentzExtension_time_ne_one
     change (lorentzExtension f (1, (sphereNorthPole : E3))).1 = scale * 1 at hh
     rw [mul_one] at hh
     rwa [hh]
-  obtain ⟨ζ, hζne, hζfix⟩ := exists_north_boundary_fixedPoint_ne_of_time_ne_one f hn hfscale
+  obtain ⟨ζ, hζne, hζfix⟩ := exists_boundary_fixedPoint_ne_northPole_of_lorentzExtension_time_ne_one f hn hfscale
   refine ⟨boundaryHomeomorph C.symm ζ, ?_, ?_⟩
   · intro heq
     apply hζne
@@ -122,13 +96,5 @@ theorem exists_boundary_fixedPoint_ne_of_lorentzExtension_time_ne_one
     simp only [f, boundaryHomeomorph_trans, Homeomorph.trans_apply] at hh
     rw [← boundaryHomeomorph_symm, (boundaryHomeomorph C).symm_apply_apply] at hh
     exact hh
-
-theorem exists_fixedPoint_ne_northPole_of_lorentzExtension_time_ne_one
-    (e : Hyperboloid E3 ≃ᵢ Hyperboloid E3)
-    (hn : boundaryHomeomorph e sphereNorthPole = sphereNorthPole)
-    (hscale : (lorentzExtension e (1, (sphereNorthPole : E3))).1 ≠ 1) :
-    ∃ ξ : Metric.sphere (0 : E3) 1,
-      ξ ≠ sphereNorthPole ∧ boundaryHomeomorph e ξ = ξ :=
-  exists_boundary_fixedPoint_ne_of_lorentzExtension_time_ne_one e sphereNorthPole hn hscale
 
 end DifferentialGeometry.Hyperboloid

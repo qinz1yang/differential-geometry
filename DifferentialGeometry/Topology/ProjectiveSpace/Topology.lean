@@ -1,6 +1,13 @@
-import Mathlib.LinearAlgebra.Projectivization.Basic
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Algebra.Module.Equiv
+module
+
+public import Mathlib.LinearAlgebra.Projectivization.Basic
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
+public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,15 +19,12 @@ namespace DifferentialGeometry.ProjectiveSpace
 
 variable (K V : Type*) [DivisionRing K] [AddCommGroup V] [Module K V] [TopologicalSpace V]
 
-
 instance topologicalSpace : TopologicalSpace (Projectivization K V) :=
   inferInstanceAs (TopologicalSpace (Quotient (projectivizationSetoid K V)))
-
 
 theorem isQuotientMap_mk' :
     IsQuotientMap (Projectivization.mk' K : {v : V // v ≠ 0} → Projectivization K V) :=
   isQuotientMap_quotient_mk'
-
 
 @[fun_prop]
 theorem continuous_mk' :

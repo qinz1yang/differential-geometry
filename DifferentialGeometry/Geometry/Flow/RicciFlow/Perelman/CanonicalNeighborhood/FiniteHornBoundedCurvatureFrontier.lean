@@ -1,32 +1,33 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CurvatureEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornStructure
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DistanceCurvatureEscape
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DistanceCurvatureEscape
+public import DifferentialGeometry.Analysis.Pinching.Admissible
+
+@[expose] public section
+
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 theorem subsequenceCurvatureEscape_of_not_boundedAtDistance_of_modelScale
-    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
+    {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel kappa) :
     ∃ epsStar r : ℝ, 0 < epsStar ∧ 0 < r ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ¬ BoundedAtDistance X → SubsequenceCurvatureEscape X := by
   obtain ⟨epsStar, r, heps, hr, hmain⟩ :=
@@ -54,19 +55,19 @@ abbrev CurvatureEscapeRealization.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : 
     ∀ X : NormalizedSequence.{v} eps kappa sigma Phi,
       ¬ BoundedAtDistance X → Nonempty (FiniteControlledRadius X)
 
-abbrev FiniteHornConeLimitProducer.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
+abbrev FiniteHornConeLimitShell.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
     ∀ X : NormalizedSequence.{v} eps kappa sigma Phi,
       Nonempty (RealizedFiniteHorn X.toFlowSequence) →
         Nonempty (ConeFlowLimit X.toFlowSequence)
 
-theorem boundedAtDistance_of_curvatureEscapeRealization_of_finiteHornConstruction_of_coneLimitProducer
+theorem boundedAtDistance_of_curvatureEscapeRealization_of_finiteHornConstruction_of_coneLimit
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hesc : CurvatureEscapeRealization.{u} kappa sigma Phi)
     (hconstruction : ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         Nonempty (FiniteControlledRadius X) → Nonempty (RealizedFiniteHorn X.toFlowSequence))
-    (hcone : FiniteHornConeLimitProducer.{u} kappa sigma Phi) :
+    (hcone : FiniteHornConeLimitShell.{u} kappa sigma Phi) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, BoundedAtDistance X := by
   obtain ⟨e₁, he₁, h₁⟩ := hesc
@@ -91,49 +92,38 @@ theorem curvatureEscapeRealization_of_boundedAtDistance
   obtain ⟨e, he, hb⟩ := h
   exact ⟨e, he, fun eps hp hle X hf => absurd (hb eps hp hle X) hf⟩
 
-
 theorem FiniteControlledRadius.eventually_escape_window
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
     (h : FiniteControlledRadius X) {eta C : ℝ} (heta : 0 < eta) :
     ∀ᶠ i in Filter.atTop,
-      |metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta ∧
+      |DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta ∧
         C < (X.term i).S.scalar 0 (h.points i) := by
   have hdist : ∀ᶠ i in Filter.atTop,
-      |metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta := by
+      |DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta := by
     simpa only [Real.dist_eq] using (Metric.tendsto_nhds.mp h.distance_limit) eta heta
   have hcurv : ∀ᶠ i in Filter.atTop,
       C < (X.term i).S.scalar 0 (h.points i) :=
     h.curvature_limit.eventually_gt_atTop C
   exact hdist.and hcurv
 
-theorem FiniteControlledRadius.exists_source_index_after
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    {X : NormalizedSequence.{u} eps kappa sigma Phi}
-    (h : FiniteControlledRadius X) {eta C : ℝ} (heta : 0 < eta) :
-    ∃ N : ℕ, ∀ i : ℕ, N ≤ i →
-      |metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta ∧
-        C < (X.term i).S.scalar 0 (h.points i) := by
-  exact Filter.eventually_atTop.mp (h.eventually_escape_window heta)
-
-
 theorem FiniteControlledRadius.exists_strictMono_source_escape
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
     (h : FiniteControlledRadius X) :
     ∃ I : ℕ → ℕ, StrictMono I ∧ ∀ k : ℕ,
-      |metricDistance ((X.term (I k)).S.base.metric 0) (X.term (I k)).basepoint (h.points (I k)) - h.radius| <
+      |DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (I k)).S.metric 0) (X.term (I k)).basepoint (h.points (I k)) - h.radius| <
           1 / ((k : ℝ) + 1) ∧
         (k : ℝ) < (X.term (I k)).S.scalar 0 (h.points (I k)) := by
   let N : ℕ → ℕ := fun k => Classical.choose
-    (h.exists_source_index_after (eta := 1 / ((k : ℝ) + 1)) (C := (k : ℝ)) (by positivity))
+    (Filter.eventually_atTop.mp (h.eventually_escape_window (eta := 1 / ((k : ℝ) + 1)) (C := (k : ℝ)) (by positivity)))
   have hN : ∀ k i, N k ≤ i →
-      |metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| <
+      |DifferentialGeometry.Geometry.Neck.metricDistance ((X.term i).S.metric 0) (X.term i).basepoint (h.points i) - h.radius| <
           1 / ((k : ℝ) + 1) ∧
         (k : ℝ) < (X.term i).S.scalar 0 (h.points i) := by
     intro k i hi
     exact Classical.choose_spec
-      (h.exists_source_index_after (eta := 1 / ((k : ℝ) + 1)) (C := (k : ℝ)) (by positivity)) i hi
+      (Filter.eventually_atTop.mp (h.eventually_escape_window (eta := 1 / ((k : ℝ) + 1)) (C := (k : ℝ)) (by positivity))) i hi
   let I : ℕ → ℕ := fun k => Nat.rec (N 0) (fun k prev => max (N (k + 1)) (prev + 1)) k
   have hstep : ∀ k, I k < I (k + 1) := by
     intro k
@@ -147,5 +137,4 @@ theorem FiniteControlledRadius.exists_strictMono_source_escape
       exact le_max_left _ _
   exact hN k (I k) hI
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

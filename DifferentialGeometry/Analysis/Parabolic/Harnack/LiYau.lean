@@ -1,22 +1,15 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Energy
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
-import DifferentialGeometry.Geometry.Operator.TimeLaplacian
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Inequality
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
-import DifferentialGeometry.Analysis.Calculus.Extrema
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import DifferentialGeometry.Geometry.Operator.Family.Basic
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+module
 
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Energy
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
+public import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Inequality
+public import DifferentialGeometry.Geometry.Operator.TimeLaplacian
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Riccati
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,15 +18,15 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Harnack
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Operator.Hessian.Trace
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -41,7 +34,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 variable [I.Boundaryless] [T2Space M]
 
-private abbrev laplacianOfSmooth
+abbrev LiYau.laplacianOfSmooth
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ f) : M → ℝ :=
   ΔG (I := I) g ⟨f, hf⟩
@@ -49,7 +42,7 @@ private abbrev laplacianOfSmooth
 private theorem laplacianOfSmooth_contMDiff
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ f) :
-    ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ (laplacianOfSmooth (I := I) g hf) :=
+    ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ (LiYau.laplacianOfSmooth (I := I) g hf) :=
   Δ_g_contMDiff (I := I) g ⟨f, hf⟩
 
 def liYauQuantity (g : SmoothRiemannianMetric I M) (f : ℝ → M → ℝ) (t : ℝ) (x : M) : ℝ :=
@@ -57,7 +50,7 @@ def liYauQuantity (g : SmoothRiemannianMetric I M) (f : ℝ → M → ℝ) (t : 
     deriv (fun s : ℝ => f s x) t
 
 def smoothScalarSliceOn
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ∀ t : ℝ, t ∈ D.carrier → ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
@@ -67,7 +60,7 @@ def smoothScalarSliceOn
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
 @[simp] lemma smoothScalarSliceOn_toFun
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ∀ t : ℝ, t ∈ D.carrier → ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
@@ -75,7 +68,7 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
     (smoothScalarSliceOn (I := I) g u hu t ht).toFun x = u t x := rfl
 
 theorem heatSolution_log_evolution
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hslice : ∀ t : ℝ, t ∈ D.carrier → ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
@@ -84,9 +77,9 @@ theorem heatSolution_log_evolution
     (hpos : ∀ t : ℝ, t ∈ D.carrier → ∀ x : M, 0 < u t x)
     {t : ℝ} (ht : t ∈ D.regular) {x : M}
     (hpde : HasDerivAt (fun s => u s x)
-      (laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t) :
+      (LiYau.laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t) :
     deriv (fun s => Real.log (u s x)) t =
-      laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x +
+      LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x +
       g.inner x
         (gradientFun (I := I) g (fun y => Real.log (u t y)) x)
         (gradientFun (I := I) g (fun y => Real.log (u t y)) x) := by
@@ -106,7 +99,7 @@ theorem heatSolution_log_evolution
       (T% fun y : M => gradientFun (I := I) g ut.toFun y) x :=
     (gradG (I := I) g ut.toContMDiffMap).mdifferentiable x
   have hlap_raw := laplacian_log (I := I)
-    (LeviCivita (I := I) g) g
+    (leviCivitaConnection (I := I) g) g
     (fun y => ut.smooth.mdifferentiable (by simp) y)
     (fun y => hpos t (D.regular_subset ht) y) hgrad
   have hlap :
@@ -144,7 +137,7 @@ theorem heatSolution_log_evolution
       ring
 
 theorem liYauQuantity_eq_neg_laplacian_log
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hslice : ∀ t : ℝ, t ∈ D.carrier → ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
@@ -153,18 +146,18 @@ theorem liYauQuantity_eq_neg_laplacian_log
     (hpos : ∀ t : ℝ, t ∈ D.carrier → ∀ x : M, 0 < u t x)
     {t : ℝ} (ht : t ∈ D.regular) {x : M}
     (hpde : HasDerivAt (fun s => u s x)
-      (laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t) :
+      (LiYau.laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t) :
     g.inner x
           (gradientFun (I := I) g (fun y : M => Real.log (u t y)) x)
           (gradientFun (I := I) g (fun y : M => Real.log (u t y)) x) -
         deriv (fun s : ℝ => Real.log (u s x)) t =
-      -laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x := by
+      -LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x := by
   have h := heatSolution_log_evolution (I := I) (M := M) (D := D) g u hslice hlogslice hpos ht hpde
   rw [h]
   ring
 
 theorem liYauQuantity_eq_neg_laplacian
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hslice : ∀ t : ℝ, t ∈ D.carrier → ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
@@ -173,15 +166,15 @@ theorem liYauQuantity_eq_neg_laplacian
     (hpos : ∀ t : ℝ, t ∈ D.carrier → ∀ x : M, 0 < u t x)
     {t : ℝ} (ht : t ∈ D.regular) {x : M}
     (hpde : HasDerivAt (fun s => u s x)
-      (laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t) :
+      (LiYau.laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t) :
     liYauQuantity g (fun τ y => Real.log (u τ y)) t x =
-      -laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x := by
+      -LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x := by
   simpa [liYauQuantity] using
     liYauQuantity_eq_neg_laplacian_log (I := I) (M := M) (D := D) g u hslice hlogslice hpos ht hpde
 
 omit [T2Space M] in
 theorem gradientFun_time_deriv
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -250,27 +243,27 @@ theorem gradientFun_time_deriv
     exact (contDiffWithinAt_univ.mp hcd')
   have hpd : ∀ j : Fin (Module.finrank ℝ E),
       HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
           ((extChartAt I α) x))
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
           (fun y : M => deriv (fun s : ℝ => u s y) t)) ((extChartAt I α) x)) t := by
     intro j
     have hc := fderiv_deriv_hasDerivAt_comm
       (fun r : ℝ × E => scalarOnE (I := I) α (u r.1) r.2) t
       ((extChartAt I α) x) (chartModelBasis E j) hΦ
     have hc1 : HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
           ((extChartAt I α) x))
         (fderiv ℝ (fun y : E => deriv (fun s : ℝ => scalarOnE (I := I) α (u s) y) t)
           ((extChartAt I α) x) (chartModelBasis E j)) t := by
       rw [show
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
           ((extChartAt I α) x)) =
           (fun s : ℝ => fderiv ℝ
             (fun y : E => u s ((extChartAt I α).symm y))
             ((extChartAt I α) x) (chartModelBasis E j)) by
               funext s
-              rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv]
+              rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv]
               congr 1]
       exact hc
     have hfun : (fun y : E => deriv (fun s : ℝ => scalarOnE (I := I) α (u s) y) t) =
@@ -279,7 +272,7 @@ theorem gradientFun_time_deriv
       rfl
     have hval : fderiv ℝ (fun y : E => deriv (fun s : ℝ => scalarOnE (I := I) α (u s) y) t)
           ((extChartAt I α) x) (chartModelBasis E j) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
           (fun y : M => deriv (fun s : ℝ => u s y) t)) ((extChartAt I α) x) := by
       rw [hfun]
       rfl
@@ -294,31 +287,31 @@ theorem gradientFun_time_deriv
     have hsum : ∀ j : Fin (Module.finrank ℝ E),
         HasDerivAt
           (fun s : ℝ => chartInvGramMatrix (I := I) g α x i j *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s))
               ((extChartAt I α) x))
           (chartInvGramMatrix (I := I) g α x i j *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
               (fun y : M => deriv (fun s : ℝ => u s y) t)) ((extChartAt I α) x)) t := by
         intro j
         exact (hpd j).const_mul (chartInvGramMatrix (I := I) g α x i j)
     have hsumall : HasDerivAt
         (fun s : ℝ => ∑ j : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g α x i j *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s)) ((extChartAt I α) x))
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (u s)) ((extChartAt I α) x))
         (∑ j : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g α x i j *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
               (fun y : M => deriv (fun s : ℝ => u s y) t)) ((extChartAt I α) x)) t := by
       exact HasDerivAt.fun_sum (u := Finset.univ) (fun j _ => hsum j)
     simpa [gradChartCoeff_def] using hsumall
   have hsum2 : HasDerivAt
       (fun s : ℝ => ∑ i : Fin (Module.finrank ℝ E),
-        gradChartCoeff (I := I) g α (u s) i x • chartBasisVecFiber (I := I) α i x)
+        gradChartCoeff (I := I) g α (u s) i x • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x)
       (∑ i : Fin (Module.finrank ℝ E),
         gradChartCoeff (I := I) g α (fun y : M => deriv (fun s : ℝ => u s y) t) i x •
-          chartBasisVecFiber (I := I) α i x) t := by
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x) t := by
     exact HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
-      (hcoeff i).smul_const (chartBasisVecFiber (I := I) α i x))
+      (hcoeff i).smul_const (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x))
   have hcore : HasDerivAt (fun s : ℝ => gradChartLocal (I := I) g α (u s) x)
       (gradChartLocal (I := I) g α
         (fun y : M => deriv (fun s : ℝ => u s y) t) x) t := by
@@ -430,7 +423,7 @@ variable [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 theorem scalarOnE_jointContDiffAt
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (f : ℝ → M → ℝ)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => f p.1 p.2) (D.regular ×ˢ univ))
@@ -438,12 +431,12 @@ theorem scalarOnE_jointContDiffAt
     (hy : y ∈ (extChartAt I α).target) :
     ContDiffAt ℝ ∞
       (fun r : ℝ × E => scalarOnE (I := I) α (f r.1) r.2) (t, y) := by
-  exact (scalarOnE_contDiffOn_prod α hf).contDiffAt
+  exact (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn_prod α hf).contDiffAt
     ((D.regular_isOpen.prod (isOpen_extChartAt_target (I := I) α)).mem_nhds ⟨ht, hy⟩)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 theorem time_deriv_slice_contMDiff
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (f : ℝ → M → ℝ)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => f p.1 p.2) (D.regular ×ˢ univ))
@@ -530,7 +523,7 @@ theorem time_deriv_slice_contMDiff
 
 omit [T2Space M] [SigmaCompactSpace M] in
 private theorem chartLaplacianTimeDerivOn
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (f : ℝ → M → ℝ)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -554,23 +547,23 @@ private theorem chartLaplacianTimeDerivOn
   have hpd : ∀ (j : Fin (Module.finrank ℝ E)) (y : E),
       y ∈ (extChartAt I α).target →
       HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
           (fun w : M => deriv (fun s : ℝ => f s w) t)) y) t := by
     intro j y hy
     have hc := fderiv_deriv_hasDerivAt_comm
       (fun r : ℝ × E => scalarOnE (I := I) α (f r.1) r.2) t y
       (chartModelBasis E j) (hΦ y hy)
     have hc1 : HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
         (fderiv ℝ (fun z : E => deriv (fun s : ℝ => scalarOnE (I := I) α (f s) z) t)
           y (chartModelBasis E j)) t := by
       rw [show
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y) =
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y) =
           (fun s : ℝ => fderiv ℝ
             (fun z : E => f s ((extChartAt I α).symm z)) y (chartModelBasis E j)) by
               funext s
-              rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv]
+              rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv]
               congr 1]
       exact hc
     have hfun : (fun z : E => deriv (fun s : ℝ => scalarOnE (I := I) α (f s) z) t) =
@@ -579,7 +572,7 @@ private theorem chartLaplacianTimeDerivOn
       rfl
     have hval : fderiv ℝ (fun z : E => deriv (fun s : ℝ => scalarOnE (I := I) α (f s) z) t)
           y (chartModelBasis E j) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
           (fun w : M => deriv (fun s : ℝ => f s w) t)) y := by
       rw [hfun]
       rfl
@@ -595,19 +588,19 @@ private theorem chartLaplacianTimeDerivOn
     have hsum : ∀ j : Fin (Module.finrank ℝ E),
         HasDerivAt
           (fun s : ℝ => chartInvGramOnE (I := I) g α i j y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
           (chartInvGramOnE (I := I) g α i j y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
               (fun w : M => deriv (fun s : ℝ => f s w) t)) y) t := by
         intro j
         exact (hpd j y hy).const_mul (chartInvGramOnE (I := I) g α i j y)
     have hsumall : HasDerivAt
         (fun s : ℝ => ∑ j : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α i j y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f s)) y)
         (∑ j : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α i j y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α
               (fun w : M => deriv (fun s : ℝ => f s w) t)) y) t := by
       exact HasDerivAt.fun_sum (u := Finset.univ) (fun j _ => hsum j)
     simpa [gradChartCoeffOnE_def] using hsumall
@@ -624,7 +617,7 @@ private theorem chartLaplacianTimeDerivOn
   have hpd_joint : ∀ (j : Fin (Module.finrank ℝ E)) (y : E),
       y ∈ (extChartAt I α).target →
       ContDiffAt ℝ ∞
-        (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+        (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
           (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
         (t, y) := by
     intro j y hy
@@ -640,7 +633,7 @@ private theorem chartLaplacianTimeDerivOn
       (f := fun (p : ℝ × E) => fun (z : E) => scalarOnE (I := I) α (f p.1) z)
       (g := fun p : ℝ × E => p.2) hf hg (by simp)
     rw [show
-      (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+      (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
         (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2) =
         (ContinuousLinearMap.apply ℝ ℝ (chartModelBasis E j)) ∘
           (fun p : ℝ × E => fderiv ℝ
@@ -657,7 +650,7 @@ private theorem chartLaplacianTimeDerivOn
     have hsum_cd : ∀ j : Fin (Module.finrank ℝ E),
         ContDiffAt ℝ ∞
           (fun p : ℝ × E => chartInvGramOnE (I := I) g α i j p.2 *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
           (t, y) := by
       intro j
       have hgram : ContDiffAt ℝ ∞ (fun p : ℝ × E => chartInvGramOnE (I := I) g α i j p.2)
@@ -673,7 +666,7 @@ private theorem chartLaplacianTimeDerivOn
     have hsumall_cd : ContDiffAt ℝ ∞
         (fun p : ℝ × E => ∑ j : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α i j p.2 *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
         (t, y) := by
       exact ContDiffAt.sum (s := Finset.univ) (fun j _ => hsum_cd j)
     have hρ : ContDiffAt ℝ ∞ (fun p : ℝ × E => chartDensityOnE (I := I) g α p.2)
@@ -689,7 +682,7 @@ private theorem chartLaplacianTimeDerivOn
         (fun p : ℝ × E =>
           (∑ j : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α i j p.2 *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2) *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2) *
             chartDensityOnE (I := I) g α p.2)
         (t, y) := hsumall_cd.mul hρ
     rw [show
@@ -698,7 +691,7 @@ private theorem chartLaplacianTimeDerivOn
         (fun p : ℝ × E =>
           (∑ j : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α i j p.2 *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
                 (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2) *
             chartDensityOnE (I := I) g α p.2) by
               funext p
@@ -706,9 +699,9 @@ private theorem chartLaplacianTimeDerivOn
     exact hprod_cd
   have hpartial : ∀ i : Fin (Module.finrank ℝ E),
       HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (chartVossWeylIntegrand (I := I) g α (f s) i) ((extChartAt I α) x))
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (chartVossWeylIntegrand (I := I) g α
             (fun w : M => deriv (fun s : ℝ => f s w) t) i) ((extChartAt I α) x)) t := by
     intro i
@@ -718,13 +711,13 @@ private theorem chartLaplacianTimeDerivOn
         chartDensityOnE (I := I) g α p.2) t
       ((extChartAt I α) x) (chartModelBasis E i) (hΨ i ((extChartAt I α) x) hy)
     have hc1 : HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => gradChartCoeffOnE (I := I) g α (f s) i z *
             chartDensityOnE (I := I) g α z) ((extChartAt I α) x))
         (fderiv ℝ (fun z : E => deriv (fun s : ℝ =>
           gradChartCoeffOnE (I := I) g α (f s) i z * chartDensityOnE (I := I) g α z) t)
           ((extChartAt I α) x) (chartModelBasis E i)) t := by
-      simpa [DifferentialGeometry.Tensor.Coordinates.partialDeriv] using hc
+      simpa [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv] using hc
     have hfun : (fun z : E => deriv (fun s : ℝ =>
         gradChartCoeffOnE (I := I) g α (f s) i z * chartDensityOnE (I := I) g α z) t) =ᶠ[𝓝
           ((extChartAt I α) x)]
@@ -745,23 +738,23 @@ private theorem chartLaplacianTimeDerivOn
     have hval2 : (fderiv ℝ (fun z : E => deriv (fun s : ℝ =>
           gradChartCoeffOnE (I := I) g α (f s) i z * chartDensityOnE (I := I) g α z) t)
           ((extChartAt I α) x)) (chartModelBasis E i) =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => gradChartCoeffOnE (I := I) g α
             (fun w : M => deriv (fun s : ℝ => f s w) t) i z *
             chartDensityOnE (I := I) g α z) ((extChartAt I α) x) := by
       rw [Filter.EventuallyEq.fderiv_eq hfun]
-      unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+      unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
       rfl
     have hc1'' : HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => gradChartCoeffOnE (I := I) g α (f s) i z *
             chartDensityOnE (I := I) g α z) ((extChartAt I α) x))
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => gradChartCoeffOnE (I := I) g α
             (fun w : M => deriv (fun s : ℝ => f s w) t) i z *
             chartDensityOnE (I := I) g α z) ((extChartAt I α) x)) t := by
       change HasDerivAt
-        (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => gradChartCoeffOnE (I := I) g α (f s) i z *
             chartDensityOnE (I := I) g α z) ((extChartAt I α) x))
         ((fderiv ℝ (fun z : E => gradChartCoeffOnE (I := I) g α
@@ -775,32 +768,32 @@ private theorem chartLaplacianTimeDerivOn
             (fun w : M => deriv (fun s : ℝ => f s w) t) i z *
             chartDensityOnE (I := I) g α z) ((extChartAt I α) x))
             (chartModelBasis E i) := by
-        simpa [DifferentialGeometry.Tensor.Coordinates.partialDeriv] using hval2
+        simpa [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv] using hval2
       rw [← hval2']
       exact hc1
     change HasDerivAt
-      (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+      (fun s : ℝ => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
         (fun z : E => gradChartCoeffOnE (I := I) g α (f s) i z *
           chartDensityOnE (I := I) g α z) ((extChartAt I α) x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
         (fun z : E => gradChartCoeffOnE (I := I) g α
           (fun w : M => deriv (fun s : ℝ => f s w) t) i z *
           chartDensityOnE (I := I) g α z) ((extChartAt I α) x)) t
     exact hc1''
   have hsumall : HasDerivAt
       (fun s : ℝ => ∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f s) i)
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f s) i)
           ((extChartAt I α) x))
       (∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α
           (fun w : M => deriv (fun s : ℝ => f s w) t) i) ((extChartAt I α) x)) t := by
     exact HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => hpartial i)
   have hdiv : HasDerivAt
       (fun s : ℝ => (∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f s) i)
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f s) i)
           ((extChartAt I α) x)) / chartDensity (I := I) g α x)
       ((∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α
           (fun w : M => deriv (fun s : ℝ => f s w) t) i) ((extChartAt I α) x)) /
         chartDensity (I := I) g α x) t := by
     exact hsumall.div_const (chartDensity (I := I) g α x)
@@ -814,7 +807,7 @@ private theorem chartLaplacianTimeDerivOn
 omit [SigmaCompactSpace M] in
 theorem liYauQuantity_evolution_identity
     [NeZero (Module.finrank ℝ E)]
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -825,12 +818,12 @@ theorem liYauQuantity_evolution_identity
     (hpos : ∀ t : ℝ, t ∈ D.carrier → ∀ x : M, 0 < u t x)
     (hpde : ∀ t : ℝ, (ht : t ∈ D.regular) → ∀ x : M,
       HasDerivAt (fun s => u s x)
-        (laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t)
+        (LiYau.laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t)
     (hqslice : ∀ t : ℝ, t ∈ D.regular → ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun y : M => liYauQuantity g (fun σ z => Real.log (u σ z)) t y))
     {t : ℝ} (ht : t ∈ D.regular) (x : M) :
     deriv (fun s => liYauQuantity g (fun τ y => Real.log (u τ y)) s x) t -
-        laplacianOfSmooth (I := I) g (hqslice t ht) x =
+        LiYau.laplacianOfSmooth (I := I) g (hqslice t ht) x =
       2 * g.inner x
             (gradientFun (I := I) g (fun y => Real.log (u t y)) x)
             (gradientFun (I := I) g (fun y => liYauQuantity g (fun σ z => Real.log
@@ -853,7 +846,7 @@ theorem liYauQuantity_evolution_identity
     simpa [f] using hlogAt.contMDiffWithinAt
   let q : ℝ → M → ℝ := fun τ y => liYauQuantity g f τ y
   have hqid : ∀ (τ : ℝ) (hτ : τ ∈ D.regular) (y : M),
-      q τ y = -laplacianOfSmooth (I := I) g (hlogslice τ (D.regular_subset hτ)) y :=
+      q τ y = -LiYau.laplacianOfSmooth (I := I) g (hlogslice τ (D.regular_subset hτ)) y :=
     fun τ hτ y => liYauQuantity_eq_neg_laplacian (I := I) (M := M)
       (D := D) g u hslice hlogslice hpos hτ (hpde τ hτ y)
   have hftslice : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => deriv (fun s : ℝ => f s y) t) :=
@@ -881,9 +874,9 @@ theorem liYauQuantity_evolution_identity
     refine ⟨D.regular, IsOpen.mem_nhds D.regular_isOpen ht, ?_⟩
     intro s hs
     have hqid_s := hqid s hs x
-    have hvw : laplacianOfSmooth (I := I) g (hlogslice s (D.regular_subset hs)) x =
+    have hvw : LiYau.laplacianOfSmooth (I := I) g (hlogslice s (D.regular_subset hs)) x =
         chartVossWeylLaplacian (I := I) g α (f s) x :=
-      voss_weyl_laplacian_formula_pointwise (I := I) g α
+      voss_weyl_laplacian_formula_of_closed (I := I) g α
         (hlogslice s (D.regular_subset hs)) hxsrc
     change q s x = -chartVossWeylLaplacian (I := I) g α (f s) x
     rw [← hvw]
@@ -894,37 +887,37 @@ theorem liYauQuantity_evolution_identity
   have hdq : deriv (fun s : ℝ => q s x) t =
       -chartVossWeylLaplacian (I := I) g α (fun w : M => deriv (fun s : ℝ => f s w) t) x :=
     hdq_has.deriv
-  have hdq' : deriv (fun s : ℝ => q s x) t = -laplacianOfSmooth (I := I) g hftslice x := by
+  have hdq' : deriv (fun s : ℝ => q s x) t = -LiYau.laplacianOfSmooth (I := I) g hftslice x := by
     have hchart_eq : chartVossWeylLaplacian (I := I) g α
-        (fun w : M => deriv (fun s : ℝ => f s w) t) x = laplacianOfSmooth (I := I) g hftslice x := by
-      exact (voss_weyl_laplacian_formula_pointwise (I := I) g α hftslice hxsrc).symm
+        (fun w : M => deriv (fun s : ℝ => f s w) t) x = LiYau.laplacianOfSmooth (I := I) g hftslice x := by
+      exact (voss_weyl_laplacian_formula_of_closed (I := I) g α hftslice hxsrc).symm
     exact hdq.trans (congrArg Neg.neg hchart_eq)
-  have hdq_laplacian : laplacianOfSmooth (I := I) g (hqslice t ht) x =
-      -laplacianOfSmooth (I := I) g (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t
+  have hdq_laplacian : LiYau.laplacianOfSmooth (I := I) g (hqslice t ht) x =
+      -LiYau.laplacianOfSmooth (I := I) g (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t
         (D.regular_subset ht))) x := by
     have heq : (fun y : M => liYauQuantity g f t y) =ᶠ[𝓝 x]
-        (fun y : M => -laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) := by
+        (fun y : M => -LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) := by
       rw [Filter.eventuallyEq_iff_exists_mem]
       refine ⟨Set.univ, Filter.univ_mem, ?_⟩
       intro y hy
       exact hqid t ht y
     have hneg : ContMDiff I 𝓘(ℝ, ℝ) ∞
-        (fun y : M => -laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) :=
+        (fun y : M => -LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) :=
       ContMDiff.neg (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t (D.regular_subset ht)))
     have hcongr := Δ_g_congr_of_eventuallyEq (I := I) g
       (hqslice t ht) hneg heq
-    unfold laplacianOfSmooth
+    unfold LiYau.laplacianOfSmooth
     rw [hcongr]
     exact Δ_g_neg (I := I) g (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t
       (D.regular_subset ht))) (x := x)
   have hheq : ∀ y, deriv (fun s : ℝ => f s y) t -
-      laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y =
+      LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y =
       normGradSqFun (I := I) g (fun z : M => Real.log (u t z)) y := by
     intro y
     have hle := heatSolution_log_evolution (I := I) (M := M)
       (D := D) g u hslice hlogslice hpos ht (hpde t ht y)
     have hle' : deriv (fun s : ℝ => f s y) t =
-        laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y +
+        LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y +
           g.inner y (gradientFun (I := I) g (f t) y) (gradientFun (I := I) g (f t) y) := by
       simpa [f] using hle
     have hnorm : g.inner y (gradientFun (I := I) g (f t) y) (gradientFun (I := I) g (f t) y) =
@@ -935,27 +928,27 @@ theorem liYauQuantity_evolution_identity
       have hlogeq : (fun z : M => Real.log (u t z)) = f t := rfl
       rw [normGradSqFun, hlogeq, hvec (f t)]
     have hle'' : deriv (fun s : ℝ => f s y) t =
-        laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y +
+        LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y +
           normGradSqFun (I := I) g (fun z : M => Real.log (u t z)) y := by
       rw [← hnorm]
       exact hle'
     linarith
   have hmain : deriv (fun s : ℝ => q s x) t -
-      laplacianOfSmooth (I := I) g (hqslice t ht) x =
-      -laplacianOfSmooth (I := I) g (normGradSqFun_contMDiff (I := I) g
+      LiYau.laplacianOfSmooth (I := I) g (hqslice t ht) x =
+      -LiYau.laplacianOfSmooth (I := I) g (normGradSqFun_contMDiff (I := I) g
         (hlogslice t (D.regular_subset ht))) x := by
     rw [hdq', hdq_laplacian]
     have hsub_fun : (fun y : M => deriv (fun s : ℝ => f s y) t -
-          laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) =ᶠ[𝓝 x]
+          LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) =ᶠ[𝓝 x]
         (fun y : M => normGradSqFun (I := I) g (fun z : M => Real.log (u t z)) y) := by
       rw [Filter.eventuallyEq_iff_exists_mem]
       refine ⟨Set.univ, Filter.univ_mem, ?_⟩
       intro y hy
       exact hheq y
-    have hΔsub : laplacianOfSmooth (I := I) g
+    have hΔsub : LiYau.laplacianOfSmooth (I := I) g
         (hftslice.sub (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t (D.regular_subset ht)))) x =
-        laplacianOfSmooth (I := I) g hftslice x -
-          laplacianOfSmooth (I := I) g (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t
+        LiYau.laplacianOfSmooth (I := I) g hftslice x -
+          LiYau.laplacianOfSmooth (I := I) g (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t
             (D.regular_subset ht))) x := by
       have h1 := Δ_g_add (I := I) g ⟨_, hftslice⟩
         ⟨_, ContMDiff.neg
@@ -963,9 +956,9 @@ theorem liYauQuantity_evolution_identity
       have h2 := Δ_g_neg (I := I) g (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t
         (D.regular_subset ht))) (x := x)
       have hsub_eq : (fun y : M => deriv (fun s : ℝ => f s y) t -
-            laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) =ᶠ[𝓝 x]
+            LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) =ᶠ[𝓝 x]
           (fun y : M => deriv (fun s : ℝ => f s y) t +
-            -(laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y)) := by
+            -(LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y)) := by
         rw [Filter.eventuallyEq_iff_exists_mem]
         refine ⟨Set.univ, Filter.univ_mem, ?_⟩
         intro y hy
@@ -975,24 +968,24 @@ theorem liYauQuantity_evolution_identity
         (hftslice.add (ContMDiff.neg (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t
           (D.regular_subset ht)))))
         hsub_eq
-      unfold laplacianOfSmooth
+      unfold LiYau.laplacianOfSmooth
       rw [hbridge]
       change ΔG (I := I) g
           (⟨_, hftslice⟩ + ⟨_, ContMDiff.neg
             (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t (D.regular_subset ht)))⟩) x = _
       rw [h1, h2]
       ring
-    have hΔnorm : laplacianOfSmooth (I := I) g
+    have hΔnorm : LiYau.laplacianOfSmooth (I := I) g
         (hftslice.sub (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t (D.regular_subset ht)))) x =
-        laplacianOfSmooth (I := I) g (normGradSqFun_contMDiff (I := I) g
+        LiYau.laplacianOfSmooth (I := I) g (normGradSqFun_contMDiff (I := I) g
           (hlogslice t (D.regular_subset ht))) x :=
       Δ_g_congr_of_eventuallyEq (I := I) g
         (hftslice.sub (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t (D.regular_subset ht))))
         (normGradSqFun_contMDiff (I := I) g (hlogslice t (D.regular_subset ht))) hsub_fun
-    have hstep : laplacianOfSmooth (I := I) g hftslice x -
-        laplacianOfSmooth (I := I) g (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t
+    have hstep : LiYau.laplacianOfSmooth (I := I) g hftslice x -
+        LiYau.laplacianOfSmooth (I := I) g (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t
           (D.regular_subset ht))) x =
-        laplacianOfSmooth (I := I) g (normGradSqFun_contMDiff (I := I) g
+        LiYau.laplacianOfSmooth (I := I) g (normGradSqFun_contMDiff (I := I) g
           (hlogslice t (D.regular_subset ht))) x :=
       hΔsub.symm.trans hΔnorm
     linarith
@@ -1005,18 +998,18 @@ theorem liYauQuantity_evolution_identity
         (gradFun (I := I) g (fun y => Real.log (u t y)) x)
         (gradFun (I := I) g (fun y => liYauQuantity g (fun σ z => Real.log (u σ z)) t y) x) =
       2 * g.inner x (gradFun (I := I) g (f t) x)
-         (gradFun (I := I) g (fun y => -laplacianOfSmooth (I := I) g (hlogslice t
+         (gradFun (I := I) g (fun y => -LiYau.laplacianOfSmooth (I := I) g (hlogslice t
            (D.regular_subset ht)) y) x) := by
     simp [f, q, hqid t ht]
   have hmain' : deriv (fun s : ℝ => q s x) t -
-      laplacianOfSmooth (I := I) g (hqslice t ht) x =
+      LiYau.laplacianOfSmooth (I := I) g (hqslice t ht) x =
       -2 * chartHessFrobeniusSq (I := I) g (fun y : M => Real.log (u t y)) x -
         2 * ricciTensor (I := I) g x
           (gradFun (I := I) g (fun y : M => Real.log (u t y)) x)
           (gradFun (I := I) g (fun y : M => Real.log (u t y)) x) -
         2 * g.inner x (gradFun (I := I) g (fun y : M => Real.log (u t y)) x)
-          (gradFun (I := I) g (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht))) x) := by
-    unfold laplacianOfSmooth at hmain ⊢
+          (gradFun (I := I) g (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht))) x) := by
+    unfold LiYau.laplacianOfSmooth at hmain ⊢
     rw [hmain, hbochner]
     ring
   rw [hvecg (fun y : M => Real.log (u t y))]
@@ -1024,33 +1017,33 @@ theorem liYauQuantity_evolution_identity
   rw [hgrad]
   rw [hmain']
   have hinner_eq : 2 * g.inner x (gradFun (I := I) g (f t) x)
-        (gradFun (I := I) g (fun y : M => -laplacianOfSmooth (I := I) g (hlogslice t
+        (gradFun (I := I) g (fun y : M => -LiYau.laplacianOfSmooth (I := I) g (hlogslice t
           (D.regular_subset ht)) y) x) =
       -2 * g.inner x (gradFun (I := I) g (fun y : M => Real.log (u t y)) x)
-        (gradFun (I := I) g (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht))) x) := by
+        (gradFun (I := I) g (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht))) x) := by
     have hfun : (f t) = (fun y : M => Real.log (u t y)) := by
       funext y
       rfl
     have hgradneg : gradFun (I := I) g
-        (fun y : M => -laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) x =
-        -gradFun (I := I) g (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht))) x := by
+        (fun y : M => -LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) x =
+        -gradFun (I := I) g (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht))) x := by
       have hneg : gradientFun (I := I) g
-          (fun y : M => -laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) x =
-          -gradientFun (I := I) g (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht))) x :=
+          (fun y : M => -LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) x =
+          -gradientFun (I := I) g (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht))) x :=
         gradientFun_neg g
           ((laplacianOfSmooth_contMDiff (I := I) g (hlogslice t
             (D.regular_subset ht))).mdifferentiableAt (by simp))
       calc
         gradFun (I := I) g
-            (fun y : M => -laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) x
+            (fun y : M => -LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) x
             = gradientFun (I := I) g
-                (fun y : M => -laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) x :=
-              (hvecg (fun y : M => -laplacianOfSmooth (I := I) g (hlogslice t
+                (fun y : M => -LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) y) x :=
+              (hvecg (fun y : M => -LiYau.laplacianOfSmooth (I := I) g (hlogslice t
                 (D.regular_subset ht)) y)).symm
-        _ = -gradientFun (I := I) g (laplacianOfSmooth (I := I) g (hlogslice t
+        _ = -gradientFun (I := I) g (LiYau.laplacianOfSmooth (I := I) g (hlogslice t
           (D.regular_subset ht))) x := hneg
-        _ = -gradFun (I := I) g (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht))) x := by
-              rw [hvecg (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)))]
+        _ = -gradFun (I := I) g (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht))) x := by
+              rw [hvecg (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)))]
     rw [hfun, hgradneg]
     rw [map_neg]
     ring
@@ -1060,7 +1053,7 @@ theorem liYauQuantity_evolution_identity
 omit [SigmaCompactSpace M] in
 theorem liYauQuantity_evolution_inequality
     [NeZero (Module.finrank ℝ E)]
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M) {K : ℝ}
     (hK : 0 ≤ K)
     (hRic : ∀ x v, -K * g.inner x v v ≤ ricciTensor (I := I) g x v v)
@@ -1073,12 +1066,12 @@ theorem liYauQuantity_evolution_inequality
     (hpos : ∀ t : ℝ, t ∈ D.carrier → ∀ x : M, 0 < u t x)
     (hpde : ∀ t : ℝ, (ht : t ∈ D.regular) → ∀ x : M,
       HasDerivAt (fun s => u s x)
-        (laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t)
+        (LiYau.laplacianOfSmooth (I := I) g (hslice t (D.regular_subset ht)) x) t)
     (hqslice : ∀ t : ℝ, t ∈ D.regular → ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun y : M => liYauQuantity g (fun σ z => Real.log (u σ z)) t y))
     {t : ℝ} (ht : t ∈ D.regular) (x : M) :
     deriv (fun s => liYauQuantity g (fun τ y => Real.log (u τ y)) s x) t -
-        laplacianOfSmooth (I := I) g (hqslice t ht) x ≤
+        LiYau.laplacianOfSmooth (I := I) g (hqslice t ht) x ≤
       2 * g.inner x
             (gradientFun (I := I) g (fun y => Real.log (u t y)) x)
             (gradientFun (I := I) g (fun y => liYauQuantity g (fun σ z => Real.log
@@ -1099,25 +1092,25 @@ theorem liYauQuantity_evolution_inequality
     (hlogslice t (D.regular_subset ht)) x
   have hn : (0 : ℝ) < (Module.finrank ℝ E : ℝ) := by
     exact_mod_cast (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
-  have hle0 : (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 ≤
+  have hle0 : (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 ≤
       chartHessFrobeniusSq (I := I) g logut x *
         (Module.finrank ℝ E : ℝ) := by
     rw [mul_comm] at htrace0
     exact htrace0
-  have hdiv : (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 /
+  have hdiv : (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 /
         (Module.finrank ℝ E : ℝ) ≤ chartHessFrobeniusSq (I := I) g logut x := by
     exact (div_le_iff₀ hn).2 hle0
   have htrace' : -2 * chartHessFrobeniusSq (I := I) g logut x ≤
       -(2 / (Module.finrank ℝ E : ℝ)) *
-        (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 := by
+        (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 := by
     have hstep : -2 * chartHessFrobeniusSq (I := I) g logut x ≤
-        -2 * ((laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 /
+        -2 * ((LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 /
           (Module.finrank ℝ E : ℝ)) := by
       nlinarith [hdiv]
-    have hring : -2 * ((laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 /
+    have hring : -2 * ((LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 /
           (Module.finrank ℝ E : ℝ)) =
         -(2 / (Module.finrank ℝ E : ℝ)) *
-          (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 := by
+          (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 := by
       ring_nf
     rwa [← hring]
   have hRic' : -2 * ricciTensor (I := I) g x (gradFun (I := I) g logut x) (gradFun
@@ -1129,7 +1122,7 @@ theorem liYauQuantity_evolution_inequality
       rw [hvecg logut]
     nlinarith [hr, hin]
   have hqsq : (liYauQuantity g (fun σ z => Real.log (u σ z)) t x)^2 =
-      (laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 := by
+      (LiYau.laplacianOfSmooth (I := I) g (hlogslice t (D.regular_subset ht)) x)^2 := by
     have hqid := liYauQuantity_eq_neg_laplacian (I := I) (M := M)
       (D := D) g u hslice hlogslice hpos ht (hpde t ht x)
     rw [hqid]
@@ -1145,7 +1138,7 @@ theorem partialDeriv_joint_contDiffAt
     (hΦ : ContDiffAt ℝ ∞ (fun p : ℝ × E => Φ p.1 p.2) (t₀, y₀))
     (i : Fin (Module.finrank ℝ E)) :
     ContDiffAt ℝ ∞
-      (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => Φ p.1 z) p.2)
+      (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => Φ p.1 z) p.2)
       (t₀, y₀) := by
   classical
   have hfd := ContDiffAt.fderiv
@@ -1168,7 +1161,7 @@ theorem partialDeriv_joint_contDiffAt
     change ContDiffAt ℝ ∞
         (fun p : ℝ × E => evalMap (fderiv ℝ (fun z : E => Φ p.1 z) p.2)) (t₀, y₀)
     exact hev
-  simpa [DifferentialGeometry.Tensor.Coordinates.partialDeriv] using happly
+  simpa [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv] using happly
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem normGradSqFun_eq_chartInvGram_sum
@@ -1178,8 +1171,8 @@ theorem normGradSqFun_eq_chartInvGram_sum
     normGradSqFun (I := I) g f x =
       ∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g α x k i *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) (extChartAt I α x) := by
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f) (extChartAt I α x) *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α f) (extChartAt I α x) := by
   have hxsrc : x ∈ (chartAt H α).source := by
     simpa only [trivializationAt_baseSet_eq_chartAt_source (I := I) α] using hx
   have hxint : extChartAt I α x ∈ interior (extChartAt I α).target := by
@@ -1221,7 +1214,7 @@ theorem timeDeriv_joint_contDiffAt
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem liYauQuantity_contMDiff
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -1267,7 +1260,7 @@ theorem liYauQuantity_contMDiff
         (fun r : ℝ × E => scalarOnE (I := I) α (f r.1) r.2) (t₀, (extChartAt I α) x₀) :=
       scalarOnE_jointContDiffAt (I := I) (M := M) (D := D) f hlog' α ht₀ hy₀
     have hpd : ∀ i : Fin (Module.finrank ℝ E), ContDiffAt ℝ ∞
-        (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
+        (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
         (t₀, (extChartAt I α) x₀) :=
       fun i => partialDeriv_joint_contDiffAt (fun t z => scalarOnE (I := I) α (f t) z) hΦ i
     have hgram : ∀ (i j : Fin (Module.finrank ℝ E)), ContDiffAt ℝ ∞
@@ -1292,8 +1285,8 @@ theorem liYauQuantity_contMDiff
         normGradSqFun (I := I) g (f t) ((extChartAt I α).symm y) =
           ∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α k i y *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α (f t)) y *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α (f t)) y := by
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α (f t)) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α (f t)) y := by
       intro t ht y hy
       have hx : (extChartAt I α).symm y ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
         simpa [trivializationAt_baseSet_eq_chartAt_source (I := I) α] using
@@ -1312,8 +1305,8 @@ theorem liYauQuantity_contMDiff
         liYauQuantity g f t ((extChartAt I α).symm y) =
           (∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α k i y *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f t) z) y *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f t) z) y) -
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f t) z) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f t) z) y) -
             deriv (fun s : ℝ => f s ((extChartAt I α).symm y)) t := by
       intro t ht y hy
       rw [hly_def t ((extChartAt I α).symm y)]
@@ -1325,8 +1318,8 @@ theorem liYauQuantity_contMDiff
           (fun p : ℝ × E =>
             (∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α k i p.2 *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2 *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2) -
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2 *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2) -
               deriv (fun s : ℝ => f s ((extChartAt I α).symm p.2)) p.1)
           (t₀, (extChartAt I α) x₀) := by
         refine (ContDiffAt.sum (s := Finset.univ) (fun k _ => ?_)).sub hdt
@@ -1408,7 +1401,7 @@ theorem scalarOnE_jointContDiffWithinAt
     ContDiffWithinAt ℝ ∞
       (fun r : ℝ × E => scalarOnE (I := I) α (f r.1) r.2)
       (S ×ˢ (extChartAt I α).target) (t, y) := by
-  exact (scalarOnE_contDiffOn_prod α hf).contDiffWithinAt ⟨ht, hy⟩
+  exact (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn_prod α hf).contDiffWithinAt ⟨ht, hy⟩
 
 theorem partialDeriv_joint_contDiffWithinAt
     (S : Set ℝ) (Φ : ℝ → E → ℝ)
@@ -1417,7 +1410,7 @@ theorem partialDeriv_joint_contDiffWithinAt
       (S ×ˢ Set.univ) (t₀, y₀))
     (i : Fin (Module.finrank ℝ E)) :
     ContDiffWithinAt ℝ ∞
-      (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => Φ p.1 z) p.2)
+      (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => Φ p.1 z) p.2)
       (S ×ˢ Set.univ) (t₀, y₀) := by
   classical
   have hfd := ContDiffWithinAt.fderivWithin
@@ -1471,7 +1464,7 @@ theorem partialDeriv_joint_contDiffWithinAt
     exact hev.congr_of_eventuallyEq heq.symm (by
       dsimp [evalMap]
       rw [fderivWithin_of_mem_nhds (Filter.univ_mem : (Set.univ : Set E) ∈ 𝓝 y₀)])
-  simpa [DifferentialGeometry.Tensor.Coordinates.partialDeriv] using happly
+  simpa [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv] using happly
 
 omit [FiniteDimensional ℝ E] in
 theorem timeDeriv_joint_contDiffWithinAt
@@ -1509,7 +1502,7 @@ theorem timeDeriv_joint_contDiffWithinAt
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem normGradSqFun_contMDiffOn
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (f : ℝ → M → ℝ)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -1531,7 +1524,7 @@ theorem normGradSqFun_contMDiffOn
         (fun r : ℝ × E => scalarOnE (I := I) α (f r.1) r.2) (t₀, (extChartAt I α) x₀) :=
       scalarOnE_jointContDiffAt (I := I) (M := M) (D := D) f hf α ht₀ hy₀
     have hpd : ∀ i : Fin (Module.finrank ℝ E), ContDiffAt ℝ ∞
-        (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
         (t₀, (extChartAt I α) x₀) :=
       fun i => partialDeriv_joint_contDiffAt (fun t z => scalarOnE (I := I) α (f t) z) hΦ i
@@ -1553,8 +1546,8 @@ theorem normGradSqFun_contMDiffOn
           (fun p : ℝ × E =>
             ∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α k i p.2 *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2 *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2 *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
           (t₀, (extChartAt I α) x₀) := by
         refine (ContDiffAt.sum (s := Finset.univ) (fun k _ => ?_))
         refine ContDiffAt.sum (s := Finset.univ) (fun i _ => ?_)
@@ -1574,8 +1567,8 @@ theorem normGradSqFun_contMDiffOn
         change normGradSqFun (I := I) g (f z.1) ((extChartAt I α).symm z.2) =
           (∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α k i z.2 *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2 *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2)
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2 *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2)
         rw [hformula]
         refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun i _ => ?_))
         rw [← (chartInvGramOnE_def (I := I) g α k i z.2)]
@@ -1679,7 +1672,7 @@ theorem normGradSqFun_contMDiffWithinAt
       (S ×ˢ Set.univ) (t₀, (extChartAt I α) x₀) := by
     exact hΦ.mono_of_mem_nhdsWithin htarget_nhd
   have hpd : ∀ i : Fin (Module.finrank ℝ E), ContDiffWithinAt ℝ ∞
-      (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+      (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
         (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
       (S ×ˢ Set.univ) (t₀, (extChartAt I α) x₀) :=
     fun i => partialDeriv_joint_contDiffWithinAt S
@@ -1713,8 +1706,8 @@ theorem normGradSqFun_contMDiffWithinAt
         (fun p : ℝ × E =>
           ∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α k i p.2 *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2 *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2 *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
         (S ×ˢ Set.univ) (t₀, (extChartAt I α) x₀) := by
       refine ContDiffWithinAt.sum (s := Finset.univ) (fun k _ => ?_)
       refine ContDiffWithinAt.sum (s := Finset.univ) (fun i _ => ?_)
@@ -1732,8 +1725,8 @@ theorem normGradSqFun_contMDiffWithinAt
       change normGradSqFun (I := I) g (f z.1) ((extChartAt I α).symm z.2) =
         (∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α k i z.2 *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2 *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2 *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun w : E => scalarOnE (I := I) α (f z.1) w) z.2)
       rw [hformula]
       refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun i _ => ?_))
       rw [← (chartInvGramOnE_def (I := I) g α k i z.2)]
@@ -1741,9 +1734,9 @@ theorem normGradSqFun_contMDiffWithinAt
       change normGradSqFun (I := I) g (f t₀) ((extChartAt I α).symm ((extChartAt I α) x₀)) =
         (∑ k : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α k i ((extChartAt I α) x₀) *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f t₀) z)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (fun z : E => scalarOnE (I := I) α (f t₀) z)
               ((extChartAt I α) x₀) *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f t₀) z)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (fun z : E => scalarOnE (I := I) α (f t₀) z)
               ((extChartAt I α) x₀))
       simpa only [α, chartInvGramOnE_def,
         (extChartAt I α).left_inv (mem_extChartAt_source (I := I) α)] using
@@ -1845,7 +1838,7 @@ theorem normGradSqFun_contMDiffWithinAt
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem timeMulLogDeriv_continuousOn
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -2103,7 +2096,7 @@ theorem timeMulLogDeriv_continuousOn
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem liYauQuantity_mul_time_continuousOn
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -2160,17 +2153,35 @@ theorem liYauQuantity_mul_time_continuousOn
     rw [hly_def p.1 p.2]
     ring)
 
+private theorem liYau_barrier_limit
+    (n t a : ℝ) (ht : 0 < t)
+    (h : ∀ eps : ℝ, 0 < eps → t * a - n / 2 - eps * t ≤ 0) :
+    a ≤ n / (2 * t) := by
+  have htq : t * a - n / 2 ≤ 0 := by
+    by_contra hnot
+    have hpos : 0 < t * a - n / 2 := lt_of_not_ge hnot
+    let eps : ℝ := (t * a - n / 2) / (2 * t)
+    have heps : 0 < eps := div_pos hpos (mul_pos zero_lt_two ht)
+    have hfin := h eps heps
+    have heq : eps * t = (t * a - n / 2) / 2 := by
+      dsimp only [eps]
+      field_simp [ht.ne']
+    rw [heq] at hfin
+    linarith only [hpos, hfin]
+  have hmul : a * (2 * t) ≤ n := by
+    linarith only [htq]
+  exact (le_div_iff₀ (mul_pos zero_lt_two ht)).mpr hmul
+
 omit [SigmaCompactSpace M] in
 theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (hGmetric : ∀ t : ℝ, t ∈ D.carrier → G.metric t = g)
-    (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = LeviCivita (G.metric t))
+    (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = leviCivitaConnection (G.metric t))
     (u : ℝ → M → ℝ)
     (hu : IsHeatOn D G u)
     (huClosed : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -2190,7 +2201,7 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
   let q : ℝ → M → ℝ := fun τ y => liYauQuantity g f τ y
   have hqOn : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => q p.1 p.2) (D.regular ×ˢ univ) := by
-    simpa [f, q] using liYauQuantity_contMDiff (I := I) (M := M) (D := D) g u
+    exact liYauQuantity_contMDiff (I := I) (M := M) (D := D) g u
       hu.jointSmooth hu.sliceSmooth hpos
   have hqslice : ∀ τ : ℝ, τ ∈ D.regular → ContMDiff I 𝓘(ℝ, ℝ) ∞ (q τ) := by
     intro τ hτ x
@@ -2201,22 +2212,25 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
     exact (hqat.comp (x := x) (contMDiffAt_const.prodMk contMDiffAt_id))
   have hpd_all : ∀ (τ : ℝ) (hτ : τ ∈ D.regular) (x : M),
       HasDerivAt (fun s => u s x)
-        (laplacianOfSmooth (I := I) g (hu.sliceSmooth τ (D.regular_subset hτ)) x) τ := by
+        (LiYau.laplacianOfSmooth (I := I) g (hu.sliceSmooth τ (D.regular_subset hτ)) x) τ := by
     intro τ hτ x
     have heq := hu.equation τ hτ x
-    have hbridge : laplacianAt (I := I) G τ (u τ) x =
-        laplacianOfSmooth (I := I) g (hu.sliceSmooth τ (D.regular_subset hτ)) x := by
-      have hconn : G.connection τ = LeviCivita (G.metric τ) :=
+    have hbridge : Family.laplacianAt (I := I) G τ (u τ) x =
+        LiYau.laplacianOfSmooth (I := I) g (hu.sliceSmooth τ (D.regular_subset hτ)) x := by
+      have hconn : G.connection τ = leviCivitaConnection (G.metric τ) :=
         hGconn τ (D.regular_subset hτ)
       rw [laplacianAt_eq_delta (I := I) G τ (hu.sliceSmooth τ (D.regular_subset hτ)) hconn x]
       rw [hGmetric τ (D.regular_subset hτ)]
     have heq0 : HasDerivAt (fun s => u s x)
-        (laplacianAt (I := I) G τ (u τ) x) τ := by
+        (Family.laplacianAt (I := I) G τ (u τ) x) τ := by
       simpa using heq
     exact heq0.congr_deriv hbridge
   let n : ℝ := (Module.finrank ℝ E : ℝ)
+  have hn : 0 < n := by
+    dsimp only [n]
+    exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))
   have hevol : ∀ (τ : ℝ) (hτ : τ ∈ D.regular) (y : M),
-      deriv (fun s => q s y) τ - laplacianOfSmooth (I := I) g (hqslice τ hτ) y ≤
+      deriv (fun s => q s y) τ - LiYau.laplacianOfSmooth (I := I) g (hqslice τ hτ) y ≤
         2 * g.inner y (gradientFun (I := I) g (f τ) y) (gradientFun (I := I) g (q τ) y) -
           (2 / n) * (q τ y)^2 := by
     intro τ hτ y
@@ -2224,330 +2238,75 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
         -(0 : ℝ) * g.inner x v v ≤ ricciTensor (I := I) g x v v := by
       intro x v
       simpa using hRic x v
-    simpa [f, q, n] using liYauQuantity_evolution_inequality (I := I) (M := M) (D := D) g
+    simpa only [mul_zero, zero_mul, add_zero] using
+      liYauQuantity_evolution_inequality (I := I) (M := M) (D := D) g
       (K := 0) le_rfl hric0 u hu.jointSmooth hu.sliceSmooth hlogslice hpos hpd_all hqslice hτ y
-  let H : ℝ → ℝ → M → ℝ := fun eps τ y => τ * q τ y - n / 2 - eps * τ
-  have hH_nonpos : ∀ eps : ℝ, 0 < eps → H eps t x ≤ 0 := by
-    intro eps heps
-    by_contra hH
-    have hHpos : 0 < H eps t x := lt_of_not_ge hH
-    have hslab : IsCompact (Set.Icc 0 t ×ˢ (Set.univ : Set M)) :=
-      (isCompact_Icc : IsCompact (Set.Icc 0 t)).prod isCompact_univ
-    have hcont : ContinuousOn (fun p : ℝ × M => H eps p.1 p.2)
-        (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := by
-      have hsq : ContinuousOn (fun p : ℝ × M => p.1 * q p.1 p.2)
-          (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := by
-        simpa [q] using liYauQuantity_mul_time_continuousOn (I := I) (M := M) (D := D) g u
-          huClosed hu.sliceSmooth hpos ht ht0 hslabCarrier hslabRegular
-      have hfst : ContinuousOn (fun p : ℝ × M => p.1)
-          (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := continuousOn_fst
-      have hmult : ContinuousOn (fun p : ℝ × M => p.1 * q p.1 p.2)
-          (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := hsq
-      have hconst : ContinuousOn (fun p : ℝ × M => n / 2)
-          (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := continuousOn_const
-      have hsub1 : ContinuousOn (fun p : ℝ × M => p.1 * q p.1 p.2 - n / 2)
-          (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := hmult.sub hconst
-      have heps : ContinuousOn (fun p : ℝ × M => eps * p.1)
-          (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := continuousOn_const.mul hfst
-      have hsub : ContinuousOn (fun p : ℝ × M => p.1 * q p.1 p.2 - n / 2 - eps * p.1)
-          (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := hsub1.sub heps
-      exact hsub.congr (by intro p hp; rfl)
-    have hnonempty : (Set.Icc 0 t ×ˢ (Set.univ : Set M)).Nonempty :=
-      ⟨(t, x), ⟨⟨le_of_lt ht0, le_rfl⟩, trivial⟩⟩
-    obtain ⟨sx, hsx, hmax⟩ := hslab.exists_isMaxOn hnonempty hcont
-    rcases sx with ⟨s, x₀⟩
-    have hmax' : ∀ z : ℝ × M, z ∈ Set.Icc 0 t ×ˢ Set.univ → H eps z.1 z.2 ≤ H eps s x₀ :=
-      hmax
-    have hmpos : 0 < H eps s x₀ := lt_of_lt_of_le hHpos (hmax' (t, x) ⟨⟨le_of_lt ht0, le_rfl⟩,
-      trivial⟩)
-    have hsx0 : 0 ≤ s := hsx.1.1
-    have hspos : 0 < s := by
-      have hs_ne0 : s ≠ 0 := by
-        intro hs0
-        have hnnonneg : 0 ≤ n := by
-          dsimp [n]
-          exact_mod_cast Nat.zero_le _
-        have h0 : H eps 0 x₀ ≤ 0 := by
-          simp [H]
-          linarith
-        have : H eps s x₀ ≤ 0 := by
-          simpa [hs0] using h0
-        exact (not_lt_of_ge this) hmpos
-      exact lt_of_le_of_ne hsx0 (Ne.symm hs_ne0)
-    have hzmax : IsMaxOn (fun τ' : ℝ => H eps τ' x₀) (Set.Icc 0 s) s := by
-      intro τ' hτ'
-      exact hmax' (τ', x₀) ⟨⟨hτ'.1, hτ'.2.trans hsx.1.2⟩, trivial⟩
-    have hsreg : s ∈ D.regular := by
-      by_cases hst : s = t
-      · subst s
-        exact ht
-      · exact hslabRegular ⟨hspos, lt_of_le_of_ne hsx.1.2 hst⟩
-    have hqTimeDiff : DifferentiableAt ℝ (fun τ' : ℝ => q τ' x₀) s := by
-      have hnh : D.regular ×ˢ univ ∈ 𝓝 (s, x₀) :=
-        (IsOpen.prod D.regular_isOpen isOpen_univ).mem_nhds ⟨hsreg, trivial⟩
-      have hqat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × M => q p.1 p.2) (s, x₀) := hqOn.contMDiffAt hnh
-      have hsliceAt : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
-          (fun τ' : ℝ => q τ' x₀) s :=
-        hqat.comp (x := s) (contMDiffAt_id.prodMk contMDiffAt_const)
-      exact MDifferentiableAt.differentiableAt
-        (ContMDiffAt.mdifferentiableAt (n := ∞) hsliceAt (by norm_num))
-    have hval : deriv (fun τ' : ℝ => H eps τ' x₀) s =
-        q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s - eps := by
-      have hqτdiff : DifferentiableAt ℝ (fun τ' : ℝ => q τ' x₀) s := hqTimeDiff
-      have hlin : HasDerivAt (fun τ' : ℝ => τ' * q τ' x₀)
-          (q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s) s := by
-        have hraw := (hasDerivAt_id s).mul hqτdiff.hasDerivAt
-        rw [show id * (fun τ' : ℝ => q τ' x₀) =
-          (fun τ' : ℝ => τ' * q τ' x₀) by rfl] at hraw
-        simpa only [one_mul, id_eq] using hraw
-      have hconst : HasDerivAt (fun _ : ℝ => n / 2) 0 s := hasDerivAt_const s (n / 2)
-      have heps : HasDerivAt (fun τ' : ℝ => eps * τ') eps s := by
-        simpa using (hasDerivAt_id s).const_mul eps
-      have hmain : HasDerivAt (fun τ' : ℝ => τ' * q τ' x₀ - n / 2 - eps * τ')
-          (q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s - eps) s := by
-        have hraw := (hlin.sub hconst).sub heps
-        rw [show ((fun τ' : ℝ => τ' * q τ' x₀) - (fun _ : ℝ => n / 2)) -
-          (fun τ' : ℝ => eps * τ') =
-            (fun τ' : ℝ => τ' * q τ' x₀ - n / 2 - eps * τ') by rfl] at hraw
-        simpa only [sub_zero] using hraw
-      simpa [H] using hmain.deriv
-    have hder : HasDerivAt (fun τ' : ℝ => H eps τ' x₀)
-        (deriv (fun τ' : ℝ => H eps τ' x₀) s) s := by
-      have hqτdiff : DifferentiableAt ℝ (fun τ' : ℝ => q τ' x₀) s := hqTimeDiff
-      have hlin : HasDerivAt (fun τ' : ℝ => τ' * q τ' x₀)
-          (q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s) s := by
-        have hraw := (hasDerivAt_id s).mul hqτdiff.hasDerivAt
-        rw [show id * (fun τ' : ℝ => q τ' x₀) =
-          (fun τ' : ℝ => τ' * q τ' x₀) by rfl] at hraw
-        simpa only [one_mul, id_eq] using hraw
-      have hconst : HasDerivAt (fun _ : ℝ => n / 2) 0 s := hasDerivAt_const s (n / 2)
-      have heps : HasDerivAt (fun τ' : ℝ => eps * τ') eps s := by
-        simpa using (hasDerivAt_id s).const_mul eps
-      have hmain : HasDerivAt (fun τ' : ℝ => τ' * q τ' x₀ - n / 2 - eps * τ')
-          (q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s - eps) s := by
-        have hraw := (hlin.sub hconst).sub heps
-        rw [show ((fun τ' : ℝ => τ' * q τ' x₀) - (fun _ : ℝ => n / 2)) -
-          (fun τ' : ℝ => eps * τ') =
-            (fun τ' : ℝ => τ' * q τ' x₀ - n / 2 - eps * τ') by rfl] at hraw
-        simpa only [sub_zero] using hraw
-      simpa [H, hval] using hmain
-    have htime : 0 ≤ deriv (fun τ' : ℝ => H eps τ' x₀) s :=
-      deriv_nonneg_at_right_endpoint_of_isMaxOn_Icc hspos hzmax hder
-    have hxmax : IsLocalMax (H eps s) x₀ := by
-      exact Filter.Eventually.of_forall (fun y => hmax' (s, y) ⟨⟨hsx.1.1, hsx.1.2⟩, trivial⟩)
-    have hslice_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (H eps s) := by
-      have hmain : ContMDiff I 𝓘(ℝ, ℝ) ∞
-          (fun y : M => s * q s y - n / 2 - eps * s) := by
-        exact ((contMDiff_const.mul (hqslice s hsreg)).sub contMDiff_const).sub
-          (contMDiff_const.mul contMDiff_const)
-      simpa [H] using hmain
-    have hlap : laplacianAt (I := I) G s (H eps s) x₀ ≤ 0 :=
-      laplacianAt_nonpos_at_spatial_max (I := I) G s hxmax hslice_smooth
-    have hgrad : gradientFun (I := I) g (H eps s) x₀ = 0 := by
-      exact gradientFun_eq_zero_of_isLocalMax (I := I) g hxmax
-        (hslice_smooth.mdifferentiableAt (x := x₀) (by simp))
-    have hgradq : gradientFun (I := I) g (q s) x₀ = 0 := by
-      have hgradH : gradientFun (I := I) g (H eps s) x₀ = 0 := hgrad
-      have hqs_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) (q s) x₀ :=
-        (hqslice s hsreg).mdifferentiableAt (x := x₀) (by simp)
-      have h1 : gradientFun (I := I) g (fun y : M => s * q s y) x₀ =
-          s • gradientFun (I := I) g (q s) x₀ := by
-        have hsmul : (fun y : M => s * q s y) = s • q s := rfl
-        rw [hsmul]
-        exact gradientFun_const_smul (I := I) g s hqs_mdiff
-      have h2 : gradientFun (I := I) g (fun _ : M => n / 2 + eps * s) x₀ = 0 := by
-        exact gradientFun_const (I := I) g (n / 2 + eps * s) x₀
-      have hsub : gradientFun (I := I) g (fun y : M => s * q s y - (n / 2 + eps * s)) x₀ =
-          gradientFun (I := I) g (fun y : M => s * q s y) x₀ -
-            gradientFun (I := I) g (fun _ : M => n / 2 + eps * s) x₀ :=
-          gradientFun_sub (I := I) g
-            ((contMDiff_const.mul (hqslice s hsreg)).mdifferentiableAt (x := x₀) (by simp))
-            ((contMDiff_const : ContMDiff I 𝓘(ℝ,
-              ℝ) ∞ (fun _ : M => n / 2 + eps * s)).mdifferentiableAt
-              (x := x₀) (by norm_num))
-      have hHdef : (H eps s) = fun y : M => s * q s y - (n / 2 + eps * s) := by
-        funext y
-        simp [H]
-        ring
-      rw [hHdef] at hgradH
-      rw [hsub, h1, h2] at hgradH
-      have hgradH' : s • gradientFun (I := I) g (q s) x₀ = 0 := by
-        exact sub_eq_zero.mp hgradH
-      exact (smul_eq_zero.mp hgradH').resolve_left (ne_of_gt hspos)
-    have hgradq' : g.inner x₀ (gradientFun (I := I) g (f s) x₀) (gradientFun (I := I) g
-      (q s) x₀) = 0 := by
-      rw [hgradq]
-      simp
-    have hconn : G.connection s = LeviCivita (G.metric s) :=
-      hGconn s (D.regular_subset hsreg)
-    have hev0 := hevol s hsreg x₀
-    have hdq_Δq : deriv (fun τ' : ℝ => q τ' x₀) s - laplacianAt (I := I) G s (q s) x₀ ≤
-        -(2 / n) * (q s x₀)^2 := by
-      have hlapeq : laplacianAt (I := I) G s (q s) x₀ = laplacianOfSmooth (I := I) g
-        (hqslice s hsreg) x₀ := by
-        rw [laplacianAt_eq_delta (I := I) G s (hqslice s hsreg) hconn]
-        rw [hGmetric s (D.regular_subset hsreg)]
-      have hcanc : 2 * g.inner x₀ (gradientFun (I := I) g (f s) x₀) (gradientFun (I := I) g
-        (q s) x₀) = 0 := by
-        rw [hgradq']
-        ring
-      have hev0' : deriv (fun τ' : ℝ => q τ' x₀) s - laplacianOfSmooth (I := I) g (hqslice s hsreg) x₀ ≤
-          -(2 / n) * (q s x₀)^2 := by
-        nlinarith [hev0, hcanc]
-      rw [hlapeq]
-      exact hev0'
-    have hlapH : laplacianAt (I := I) G s (H eps s) x₀ =
-        s * laplacianAt (I := I) G s (q s) x₀ := by
-      have hHdef : (H eps s) = fun y : M => s • q s y - (n / 2 + eps * s) := by
-        funext y
-        simp [H]
-        ring
-      have hcq : laplacianAt (I := I) G s (fun _ : M => n / 2 + eps * s) x₀ = 0 := by
-        rw [laplacianAt_eq_delta (I := I) G s contMDiff_const hconn]
-        rw [hGmetric s (D.regular_subset hsreg)]
-        exact Δ_g_const (I := I) g (n / 2 + eps * s) x₀
-      have hsub_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞
-          (fun y : M => s • q s y - (n / 2 + eps * s)) := by
-        have hscd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => s • q s y) := by
-          have hmul : ContMDiff I 𝓘(ℝ, ℝ) ∞ ((fun _ : M => s) * q s) :=
-            contMDiff_const.mul (hqslice s hsreg)
-          rw [← show (fun _ : M => s) * q s = (fun y : M => s • q s y) by
-            funext y
-            simp]
-          exact hmul
-        exact hscd.sub contMDiff_const
-      have hdiff : laplacianAt (I := I) G s
-          (fun y : M => s • q s y - (n / 2 + eps * s)) x₀ =
-          laplacianAt (I := I) G s (s • q s) x₀ - laplacianAt (I := I) G s
-            (fun _ : M => n / 2 + eps * s) x₀ := by
-        rw [laplacianAt_eq_delta (I := I) G s hsub_cd hconn]
-        have hscd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => s • q s y) := by
-          have hmul : ContMDiff I 𝓘(ℝ, ℝ) ∞ ((fun _ : M => s) * q s) :=
-            contMDiff_const.mul (hqslice s hsreg)
-          rw [← show (fun _ : M => s) * q s = (fun y : M => s • q s y) by
-            funext y
-            simp]
-          exact hmul
-        have hc_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M => n / 2 + eps * s) :=
-          contMDiff_const
-        change laplacianOfSmooth (I := I) (G.metric s) hsub_cd x₀ =
-          laplacianAt (I := I) G s (fun y : M => s • q s y) x₀ -
-            laplacianAt (I := I) G s (fun _ : M => n / 2 + eps * s) x₀
-        rw [laplacianAt_eq_delta (I := I) G s hscd hconn]
-        rw [laplacianAt_eq_delta (I := I) G s hc_cd hconn]
-        rw [hGmetric s (D.regular_subset hsreg)]
-        have hsum := Δ_g_add (I := I) g ⟨_, hscd⟩ ⟨_, ContMDiff.neg hc_cd⟩ x₀
-        have hneg := Δ_g_neg (I := I) g hc_cd (x := x₀)
-        have hc_eq : (fun y : M => s • q s y - (n / 2 + eps * s)) =ᶠ[𝓝 x₀]
-            (fun y : M => s • q s y + -(n / 2 + eps * s)) := by
-          rw [Filter.eventuallyEq_iff_exists_mem]
-          refine ⟨Set.univ, Filter.univ_mem, ?_⟩
-          intro y hy
-          ring
-        have hbridge := Δ_g_congr_of_eventuallyEq (I := I) g hsub_cd
-          (hscd.add (ContMDiff.neg hc_cd)) hc_eq
-        unfold laplacianOfSmooth
-        rw [hbridge]
-        change ΔG (I := I) g
-            (⟨_, hscd⟩ + ⟨_, ContMDiff.neg hc_cd⟩) x₀ = _
-        rw [hsum]
-        rw [hneg]
-        ring
-      have hlapS : laplacianAt (I := I) G s (s • q s) x₀ =
-          s * laplacianAt (I := I) G s (q s) x₀ := by
-        exact laplacianAt_smul (I := I) G s s
-          (fun y => (hqslice s hsreg).mdifferentiableAt (x := y) (by simp))
-          (gradientFun_mdiffAt (I := I) (G.metric s) (hqslice s hsreg) x₀)
-      rw [hHdef, hdiff, hcq, hlapS]
-      ring
-    have hineq : deriv (fun τ' : ℝ => H eps τ' x₀) s -
-        laplacianAt (I := I) G s (H eps s) x₀ ≤
-        q s x₀ - (2 * s / n) * (q s x₀)^2 - eps := by
-      rw [hval, hlapH]
-      have hlin2 : s * (deriv (fun τ' : ℝ => q τ' x₀) s - laplacianAt (I := I) G s (q s) x₀) ≤
-          s * (-(2 / n) * (q s x₀)^2) :=
-        mul_le_mul_of_nonneg_left hdq_Δq hspos.le
-      have hrewrite : s * (-(2 / n) * (q s x₀)^2) = -((2 * s / n) * (q s x₀)^2) := by
-        field_simp [n, hspos.ne']
-      rw [hrewrite] at hlin2
-      linarith
-    have hnonneg : 0 ≤ deriv (fun τ' : ℝ => H eps τ' x₀) s -
-        laplacianAt (I := I) G s (H eps s) x₀ := by
-      linarith [htime, hlap]
-    have hqbig : n / (2 * s) < q s x₀ := by
-      have hHpos' : 0 < s * q s x₀ - n / 2 - eps * s := by
-        simpa [H] using hmpos
-      have hn : 0 < n := by
-        dsimp [n]
-        exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))
-      have hs2 : 0 < 2 * s := mul_pos zero_lt_two hspos
-      have hq_gt : n / (2 * s) + eps < q s x₀ := by
-        have hmain : n / 2 + eps * s < s * q s x₀ := by linarith
-        have hmain' : n / 2 + eps * s < q s x₀ * s := by nlinarith [hmain]
-        have hdiv : (n / 2 + eps * s) / s < q s x₀ :=
-          (div_lt_iff₀ hspos).mpr hmain'
-        have hrewrite : (n / 2 + eps * s) / s = n / (2 * s) + eps := by
-          field_simp [hspos.ne']
-        simpa [hrewrite] using hdiv
-      linarith
-    have hneg : q s x₀ - (2 * s / n) * (q s x₀)^2 - eps < 0 := by
-      have hn : 0 < n := by
-        dsimp [n]
-        exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))
-      have hqpos : 0 < q s x₀ := lt_trans
-        (div_pos hn (mul_pos zero_lt_two hspos)) hqbig
-      have h1 : 1 - (2 * s / n) * q s x₀ < 0 := by
-        have hmul : (2 * s / n) * q s x₀ > (2 * s / n) * (n / (2 * s)) :=
-          mul_lt_mul_of_pos_left hqbig
-            (div_pos (mul_pos zero_lt_two hspos) hn)
-        have hcancel : (2 * s / n) * (n / (2 * s)) = 1 := by
-          field_simp [hspos.ne', hn.ne']
-        have hmul' : 1 < (2 * s / n) * q s x₀ := by
-          simpa [hcancel] using hmul
-        linarith
-      have hq_main : q s x₀ - (2 * s / n) * (q s x₀)^2 < 0 := by
-        have hfactor : q s x₀ - (2 * s / n) * (q s x₀)^2 =
-            q s x₀ * (1 - (2 * s / n) * q s x₀) := by ring
-        rw [hfactor]
-        exact mul_neg_of_pos_of_neg hqpos h1
-      linarith
-    exact (lt_irrefl (0 : ℝ))
-      (lt_of_le_of_lt (le_trans hnonneg hineq) hneg)
-  have hfin : ∀ eps : ℝ, 0 < eps → H eps t x ≤ 0 :=
-    fun eps heps => hH_nonpos eps heps
-  have hqt : liYauQuantity g f t x ≤ n / (2 * t) := by
-    have htq_le : t * liYauQuantity g f t x - n / 2 ≤ 0 := by
-      by_contra hnot
-      have hpos : 0 < t * liYauQuantity g f t x - n / 2 := lt_of_not_ge hnot
-      let eps : ℝ := (t * liYauQuantity g f t x - n / 2) / (2 * t)
-      have heps_pos : 0 < eps := div_pos hpos (mul_pos zero_lt_two ht0)
-      have hfin_eps : H eps t x ≤ 0 := hfin eps heps_pos
-      have hle : t * liYauQuantity g f t x - n / 2 ≤ eps * t := by
-        simpa [H, eps] using hfin_eps
-      have hrewrite : eps * t = (t * liYauQuantity g f t x - n / 2) / 2 := by
-        dsimp [eps]
-        field_simp [ht0.ne']
-      have heps_lt : eps * t < t * liYauQuantity g f t x - n / 2 := by
-        rw [hrewrite]
-        linarith
-      exact (not_le_of_gt heps_lt) hle
-    have htle : t * liYauQuantity g f t x ≤ n / 2 := by linarith
-    have hq2 : liYauQuantity g f t x * (2 * t) ≤ n := by
-      have h2tq : 2 * (t * liYauQuantity g f t x) ≤ n := by nlinarith [htle]
-      have hring : liYauQuantity g f t x * (2 * t) = 2 * (t * liYauQuantity g f t x) := by ring
-      rwa [hring]
-    exact (le_div_iff₀ (mul_pos zero_lt_two ht0)).mpr hq2
-  simpa [f, q, n] using hqt
+  have hq_cont : ContinuousOn (fun p : ℝ × M => p.1 * q p.1 p.2)
+      (Icc 0 t ×ˢ univ) := by
+    simpa only [q, f] using
+      liYauQuantity_mul_time_continuousOn (I := I) (M := M) (D := D) g u
+        huClosed hu.sliceSmooth hpos ht ht0 hslabCarrier hslabRegular
+  have hgen : ∀ s, s ∈ Ioo 0 t → ∀ y, q s y ≤ n / (2 * s) := by
+    intro s hs y
+    have h := le_inv_two_mul_time_of_parabolic_riccati
+      (I := I) (M := M) (g := g) (T := t) hq_cont
+      (by
+        intro r hr
+        exact (hqslice r (hslabRegular hr)).of_le (by norm_num))
+      (by
+        intro r hr z
+        have hnh : D.regular ×ˢ univ ∈ 𝓝 (r, z) :=
+          (IsOpen.prod D.regular_isOpen isOpen_univ).mem_nhds
+            ⟨hslabRegular hr, trivial⟩
+        have hqat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+            (fun p : ℝ × M => q p.1 p.2) (r, z) := hqOn.contMDiffAt hnh
+        have hsliceAt : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
+            (fun r' : ℝ => q r' z) r :=
+          hqat.comp (x := r) (contMDiffAt_id.prodMk contMDiffAt_const)
+        exact MDifferentiableAt.differentiableAt
+          (ContMDiffAt.mdifferentiableAt (n := ∞) hsliceAt (by norm_num)))
+      (by
+        intro r hr z
+        have hrreg : r ∈ D.regular := hslabRegular hr
+        have hlap : laplacian (leviCivitaConnection g) g (q r) z =
+            LiYau.laplacianOfSmooth (I := I) g (hqslice r hrreg) z :=
+          laplacian_levi_eq (I := I) g (hqslice r hrreg) z
+        rw [hlap]
+        simpa only [n] using hevol r hrreg z)
+      s hs y
+    simpa only [n] using h
+  have hq_contAt : ContinuousAt (fun r : ℝ => q r x) t := by
+    have hnh : D.regular ×ˢ univ ∈ 𝓝 (t, x) :=
+      (IsOpen.prod D.regular_isOpen isOpen_univ).mem_nhds ⟨ht, trivial⟩
+    have hqat : ContinuousAt (fun p : ℝ × M => q p.1 p.2) (t, x) :=
+      hqOn.continuousOn.continuousAt hnh
+    have hpair : ContinuousAt (fun r : ℝ => (r, x)) t :=
+      ContinuousAt.prodMk continuousAt_id continuousAt_const
+    exact hqat.comp (x := t) (f := fun r : ℝ => (r, x)) hpair
+  have hq_tend : Tendsto (fun r : ℝ => q r x) (𝓝[<] t) (𝓝 (q t x)) :=
+    hq_contAt.tendsto.mono_left nhdsWithin_le_nhds
+  have hlim : Tendsto (fun r : ℝ => n / (2 * r)) (𝓝[<] t) (𝓝 (n / (2 * t))) := by
+    have hden : Tendsto (fun r : ℝ => 2 * r) (𝓝[<] t) (𝓝 (2 * t)) :=
+      (continuous_const.mul continuous_id).continuousAt.tendsto.mono_left
+        nhdsWithin_le_nhds
+    exact tendsto_const_nhds.div hden (by positivity)
+  have hbound : ∀ᶠ r in 𝓝[<] t, q r x ≤ n / (2 * r) := by
+    have hpos_ev : Ioi (0 : ℝ) ∈ 𝓝[<] t :=
+      nhdsWithin_le_nhds (Ioi_mem_nhds ht0)
+    filter_upwards [self_mem_nhdsWithin, hpos_ev] with r hr hrpos
+    exact hgen r ⟨hrpos, hr⟩ x
+  have hnonpos : q t x - n / (2 * t) ≤ 0 :=
+    le_of_tendsto (hq_tend.sub hlim) (hbound.mono fun r hr => sub_nonpos.mpr hr)
+  have hfinal : q t x ≤ n / (2 * t) := sub_nonpos.mp hnonpos
+  simpa only [q, f, n] using hfinal
 
 omit [SigmaCompactSpace M] in
 theorem liYau_estimate_of_nonnegative_ricci_on
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
-    (D : RealTimeInterval)
+    (D : TimeInterval.RealTimeInterval)
     (u : ℝ → M → ℝ)
     (hu : IsHeatOnStationary D g u)
     (huClosed : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -2560,14 +2319,13 @@ theorem liYau_estimate_of_nonnegative_ricci_on
     liYauQuantity g (fun τ y => Real.log (u τ y)) t x ≤
       (Module.finrank ℝ E : ℝ) / (2 * t) := by
   exact liYau_estimate_of_nonnegative_ricci_on_of_metric_family
-    (I := I) (M := M) g hRic D (stationaryMetricFamily (I := I) (M := M) g)
+    (I := I) (M := M) g hRic D (DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g)
     (by intro τ hτ; rfl) (by intro τ hτ; rfl)
     u hu huClosed hpos ht ht0 hslabCarrier hslabRegular x
 
 omit [SigmaCompactSpace M] in
 theorem liYau_estimate_of_nonnegative_ricci
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
@@ -2580,14 +2338,14 @@ theorem liYau_estimate_of_nonnegative_ricci
     liYauQuantity g (fun τ y => Real.log (u τ y)) t x ≤
       (Module.finrank ℝ E : ℝ) / (2 * t) := by
   classical
-  let D : RealTimeInterval := RealTimeInterval.univ 0
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
-    stationaryMetricFamily (I := I) (M := M) g
+  let D : TimeInterval.RealTimeInterval := TimeInterval.RealTimeInterval.univ 0
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
+    DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g
   have hGmetric : ∀ τ : ℝ, G.metric τ = g := by
     intro τ
     dsimp [G]
     rfl
-  have hGconn : ∀ τ : ℝ, G.connection τ = LeviCivita (G.metric τ) := by
+  have hGconn : ∀ τ : ℝ, G.connection τ = leviCivitaConnection (G.metric τ) := by
     intro τ
     dsimp [G]
     rfl
@@ -2602,16 +2360,16 @@ theorem liYau_estimate_of_nonnegative_ricci
         contMDiff_iff_contDiff.mp (hu.comp (contMDiff_id.prodMk contMDiff_const))
       have hder : HasDerivAt (fun s => u s x) (deriv (fun s => u s x) τ) τ :=
         (ContDiff.differentiable hslice_cd (by norm_num) τ).hasDerivAt
-      have hlap : laplacianAt (I := I) G τ (u τ) x =
+      have hlap : Family.laplacianAt (I := I) G τ (u τ) x =
           ΔG (I := I) g (smoothScalarSlice (I := I) g u hu τ).toContMDiffMap x := by
-        change laplacianAt (I := I) G τ (smoothScalarSlice (I := I) g u hu τ).toFun x =
+        change Family.laplacianAt (I := I) G τ (smoothScalarSlice (I := I) g u hu τ).toFun x =
           ΔG (I := I) g
             ⟨(smoothScalarSlice (I := I) g u hu τ).toFun,
               (smoothScalarSlice (I := I) g u hu τ).smooth⟩ x
         rw [laplacianAt_eq_delta (I := I) G τ (smoothScalarSlice (I := I) g u hu τ).smooth
           (hGconn τ) x]
         rw [hGmetric τ]
-      have hderiv : deriv (fun s => u s x) τ = laplacianAt (I := I) G τ (u τ) x := by
+      have hderiv : deriv (fun s => u s x) τ = Family.laplacianAt (I := I) G τ (u τ) x := by
         rw [hpde τ x, ← hlap]
       apply hder.congr_deriv
       simpa only [zero_mul, add_zero] using hderiv
@@ -2623,14 +2381,13 @@ theorem liYau_estimate_of_nonnegative_ricci
 omit [SigmaCompactSpace M] in
 theorem heat_solution_differential_harnack_of_nonnegative_ricci_on_of_metric_family
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (hGmetric : ∀ t : ℝ, t ∈ D.carrier → G.metric t = g)
-    (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = LeviCivita (G.metric t))
+    (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = leviCivitaConnection (G.metric t))
     (u : ℝ → M → ℝ)
     (hu : IsHeatOn D G u)
     (huClosed : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -2678,11 +2435,10 @@ theorem heat_solution_differential_harnack_of_nonnegative_ricci_on_of_metric_fam
 omit [SigmaCompactSpace M] in
 theorem heat_solution_differential_harnack_of_nonnegative_ricci_on
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
-    (D : RealTimeInterval)
+    (D : TimeInterval.RealTimeInterval)
     (u : ℝ → M → ℝ)
     (hu : IsHeatOnStationary D g u)
     (huClosed : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -2697,14 +2453,13 @@ theorem heat_solution_differential_harnack_of_nonnegative_ricci_on
         g.inner x (gradientFun (I := I) g (u t) x)
           (gradientFun (I := I) g (u t) x) / (u t x ^ 2) := by
   exact heat_solution_differential_harnack_of_nonnegative_ricci_on_of_metric_family
-    (I := I) (M := M) g hRic D (stationaryMetricFamily (I := I) (M := M) g)
+    (I := I) (M := M) g hRic D (DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g)
     (by intro τ hτ; rfl) (by intro τ hτ; rfl)
     u hu huClosed hpos ht ht0 hslabCarrier hslabRegular x
 
 omit [SigmaCompactSpace M] in
 theorem heat_solution_differential_harnack_of_nonnegative_ricci
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)

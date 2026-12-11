@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.BallChart.Defs
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -35,7 +39,7 @@ theorem exists_ballChart_of_open_embedding (c : BallChart n I M) (U : Topologica
     have hcg : (fun y => (g y).val) =ᶠ[𝓝 x.val] c.chart := by
       filter_upwards [hW.mem_nhds x.property] with y hy
       rw [hg y hy]
-    have hc := IsLocalDiffeomorphAt.of_eventuallyEq hcg
+    have hc := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq hcg
       (c.chart.isLocalDiffeomorphAt _ _ _ x.property.1)
     have hg' := DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict
       (fun y => (g y).property) hc
@@ -45,7 +49,7 @@ theorem exists_ballChart_of_open_embedding (c : BallChart n I M) (U : Topologica
     have h := congrArg Subtype.val (hinj hxy)
     rw [hg x hx, hg y hy] at h
     exact c.chart.toPartialEquiv.injOn hx.1 hy.1 h
-  obtain ⟨φ, hsrc, _, hφ⟩ := DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨φ, hsrc, _, hφ⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     hloc hW ⟨0, hzero⟩ hi
   refine ⟨⟨φ, hsrc.symm ▸ hKW⟩, ?_, ?_, ?_⟩
   · intro x hx

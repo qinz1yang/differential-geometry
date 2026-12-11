@@ -1,24 +1,21 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.MetricDeckIsometries
+module
 
-/-!
-# Isometric deck coordinates for an actual flat exponential cover
+public import DifferentialGeometry.Geometry.Exponential.Flat.ExpCovering
+public import DifferentialGeometry.Geometry.Exponential.Flat.MetricDeckIsometries
 
-The original tangent metric provides orthonormal coordinates for the exponential covering.
-Its proved pullback metric identity then produces isometries for every actual deck map. No
-isometric action, lattice, or group classification is assumed.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry Bundle Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {E : Type*} [instE : NormedAddCommGroup E] [instER : NormedSpace ℝ E]
   [instFD : FiniteDimensional ℝ E] [instDim : NeZero (Module.finrank ℝ E)]
@@ -27,8 +24,8 @@ variable {E : Type*} [instE : NormedAddCommGroup E] [instER : NormedSpace ℝ E]
   [instCM : ChartedSpace H M] [instMF : IsManifold I ∞ M]
   [instSigma : SigmaCompactSpace M] [instT2 : T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [instR : RiemannianBundle (fun x : M => TangentSpace I x)]
   [instEM : PseudoEMetricSpace M] [instRM : IsRiemannianManifold I M]
@@ -40,7 +37,7 @@ local notation "T" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 theorem exists_isometric_flat_cover (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita g) x X Y Z = 0) :
+    (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (leviCivitaConnection g) x X Y Z = 0) :
     ∃ p : T → M, IsLocalDiffeomorph 𝓘(ℝ, T) I ∞ p ∧ IsCoveringMap p ∧
       Function.Surjective p ∧ ∀ γ : coveringDeckGroup p, Isometry (γ.1 : T → T) := by
   classical
@@ -70,4 +67,4 @@ theorem exists_isometric_flat_cover (g : SmoothRiemannianMetric I M)
   exact ⟨p, hl, hcovF.comp_homeomorph e.symm.toHomeomorph,
     hsurjF.comp e.symm.surjective, deck_isometry_of_metric_derivative g p hl hmetric⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

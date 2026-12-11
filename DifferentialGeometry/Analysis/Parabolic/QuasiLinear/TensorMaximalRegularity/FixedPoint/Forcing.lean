@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
-import Mathlib.Topology.MetricSpace.Contracting
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -19,10 +23,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
@@ -37,17 +38,17 @@ variable {a : ℝ} {T : ℝ}
 section Nemytskii
 
 variable {L : ℝ≥0}
-  {N : TensorHs (I := I) (M := M) g r s (a + 2) →
-    TensorHs (I := I) (M := M) g r s a}
+  {N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+    Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem memLp_comp_nemytskii (hN : LipschitzWith L N)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T) :
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T) :
     MemLp (fun t => N (f t)) 2 (timeMeasure T) := by
   have hshift : LipschitzWith L (fun x => N x - N 0) := by
     have hsubL := hN.sub (LipschitzWith.const (N 0))
     rwa [add_zero] at hsubL
-  have hshift0 : (fun x => N x - N 0) (0 : TensorHs (I := I) (M := M) g r s
+  have hshift0 : (fun x => N x - N 0) (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s
       (a + 2)) = 0 := by simp
   have hcomp : MemLp ((fun x => N x - N 0) ∘ fun t => f t) 2 (timeMeasure T) :=
     hshift.comp_memLp hshift0 (Lp.memLp f)
@@ -62,19 +63,19 @@ theorem memLp_comp_nemytskii (hN : LipschitzWith L N)
   exact hsum
 
 def nemytskii (hN : LipschitzWith L N) :
-    timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T →
-      timeL2 (TensorHs (I := I) (M := M) g r s a) T :=
+    timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T →
+      timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T :=
   fun f => (memLp_comp_nemytskii (I := I) (M := M) hN f).toLp (fun t => N (f t))
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nemytskii_coeFn (hN : LipschitzWith L N)
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T) :
+    (f : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T) :
     nemytskii (I := I) (M := M) hN f =ᵐ[timeMeasure T] fun t => N (f t) :=
   (memLp_comp_nemytskii (I := I) (M := M) hN f).coeFn_toLp
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nemytskii_dist_sq_le (hN : LipschitzWith L N)
-    (f f' : timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T) :
+    (f f' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2)) T) :
     ‖nemytskii (I := I) (M := M) hN f - nemytskii (I := I) (M := M) hN f'‖ ^ 2 ≤
       (L : ℝ) ^ 2 * ‖f - f'‖ ^ 2 := by
   rw [TimeSobolev.norm_sq_eq_integral, TimeSobolev.norm_sq_eq_integral,
@@ -133,7 +134,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularitySolutionField_add (hT : 0 ≤ T)
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
-    (f f' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f f' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     maximalRegularitySolutionField (I := I) (M := M) a hT (f + f') =
       maximalRegularitySolutionField (I := I) (M := M) a hT f +
         maximalRegularitySolutionField (I := I) (M := M) a hT f' := by
@@ -153,7 +154,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularitySolutionField_sub (hT : 0 ≤ T)
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
-    (f f' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (f f' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     maximalRegularitySolutionField (I := I) (M := M) a hT (f - f') =
       maximalRegularitySolutionField (I := I) (M := M) a hT f -
         maximalRegularitySolutionField (I := I) (M := M) a hT f' := by
@@ -166,8 +167,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityDuhamelSolutionField_sub (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (gforce gforce' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (gforce gforce' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ gforce -
         maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ gforce' =
       maximalRegularitySolutionField (I := I) (M := M) a hT.le
@@ -181,8 +182,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityDuhamelSolutionField_dist_le (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (gforce gforce' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
+    (gforce gforce' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ gforce -
         maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ gforce'‖ ≤
       (1 + T) * ‖gforce - gforce'‖ := by
@@ -194,24 +195,24 @@ theorem maximalRegularityDuhamelSolutionField_dist_le (hT : 0 < T)
 section FixedPoint
 
 def quasilinearDuhamelMap (a : ℝ) {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     {L : ℝ≥0}
-    {N : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a}
+    {N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     (hN : LipschitzWith L N) :
-    timeL2 (TensorHs (I := I) (M := M) g r s a) T →
-      timeL2 (TensorHs (I := I) (M := M) g r s a) T :=
+    timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T →
+      timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T :=
   fun gforce => nemytskii (I := I) (M := M) hN
     (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ gforce)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem quasilinearDuhamelMap_apply (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     {L : ℝ≥0}
-    {N : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a}
+    {N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     (hN : LipschitzWith L N)
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (gforce : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     quasilinearDuhamelMap (I := I) (M := M) a hT u₀ hN gforce =
       nemytskii (I := I) (M := M) hN
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ gforce) :=
@@ -221,12 +222,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem quasilinearDuhamelMap_dist_le (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     {L : ℝ≥0}
-    {N : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a}
+    {N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     (hN : LipschitzWith L N)
-    (gforce gforce' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    (gforce gforce' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T) :
     dist (quasilinearDuhamelMap (I := I) (M := M) a hT u₀ hN gforce)
         (quasilinearDuhamelMap (I := I) (M := M) a hT u₀ hN
           gforce') ≤
@@ -267,10 +268,10 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem quasilinearDuhamelMap_contracting (hT : 0 < T) (hT1 : T ≤ 1)
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     {L : ℝ≥0}
-    {N : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a}
+    {N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     (hN : LipschitzWith L N) (hL : 2 * (L : ℝ) < 1) :
     ContractingWith
       (NNReal.mk ((L : ℝ) * (1 + T))
@@ -289,21 +290,21 @@ end FixedPoint
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem quasilinear_strong_existence {L : ℝ≥0}
-    {N : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a}
+    {N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     (hN : LipschitzWith L N) (hL : 2 * (L : ℝ) < 1) :
     ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) a T)
-      (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T),
+      (gforce : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T),
       u = maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce ∧
         gforce = nemytskii (I := I) (M := M) hN
             (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀
               gforce) ∧
         TimeSobolev.timeH1.trace0 _ T u =
-            tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+            Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
               (show a ≤ a + 2 by linarith) u₀ ∧
         TimeSobolev.timeH1.timeDeriv _ T u =
           timeScaleLaplacian (I := I) (M := M) a
@@ -335,14 +336,14 @@ theorem quasilinear_strong_existence {L : ℝ≥0}
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem quasilinear_strong_unique {L : ℝ≥0}
-    {N : TensorHs (I := I) (M := M) g r s (a + 2) →
-      TensorHs (I := I) (M := M) g r s a}
+    {N : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a}
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (u₀ : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s (a + 2))
     (hN : LipschitzWith L N) (hL : 2 * (L : ℝ) < 1)
-    {gforce₁ gforce₂ : timeL2 (TensorHs (I := I) (M := M) g r s a) T}
+    {gforce₁ gforce₂ : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g r s a) T}
     (hg₁ : gforce₁ = nemytskii (I := I) (M := M) hN
       (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u₀ gforce₁))
     (hg₂ : gforce₂ = nemytskii (I := I) (M := M) hN

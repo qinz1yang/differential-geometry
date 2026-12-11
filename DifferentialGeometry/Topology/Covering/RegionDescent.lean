@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Covering.DeckGroup
-import DifferentialGeometry.Topology.Connected.CoverBySides
+module
+
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+public import DifferentialGeometry.Topology.Covering.DeckGroup
+
+public section
 
 section
 
@@ -55,7 +59,7 @@ variable {E M S : Type*} [TopologicalSpace E] [SimplyConnectedSpace E]
   [LocallyPathConnectedSpace E] [TopologicalSpace M] [Nonempty S]
   {p : E → M} {e : S → M} {lift : S → E}
 
-theorem IsCoveringMap.injOn_closure_of_lifted_frontier
+theorem Topology.Covering.IsCoveringMap.injOn_closure_of_lifted_frontier
     (hp : IsCoveringMap p) (he : Function.Injective e) (hlift : ∀ z, p (lift z) = e z)
     {B : Set E} (hBopen : IsOpen B) (hBconn : IsPreconnected B)
     (hfrontier : frontier B = range lift) (havoid : Disjoint B (p ⁻¹' range e)) :

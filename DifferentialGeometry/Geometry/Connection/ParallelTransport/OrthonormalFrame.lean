@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.VectorBundle
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.VectorBundle
+
+public section
 
 noncomputable section
 

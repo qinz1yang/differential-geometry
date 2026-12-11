@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+public section
 
 section
 
@@ -34,7 +38,7 @@ theorem sqrt_regularized_gram_sub_le_of_trace_le
   apply hh.2.trans
   rw [← Real.sqrt_mul hδ]
   apply Real.sqrt_le_sqrt
-  have hmul := mul_le_mul_of_nonneg_left hC hδ
+  have := mul_le_mul_of_nonneg_left hC hδ
   have hsq : δ ^ 2 ≤ δ := by nlinarith
   nlinarith
 

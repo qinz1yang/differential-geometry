@@ -1,14 +1,53 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
-import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
-import DifferentialGeometry.Geometry.Metric.Euclidean
+module
 
-/-!
-# Actual minimizing segments lift inside a buffered source ball
+public import DifferentialGeometry.Geometry.Geodesic.DistanceBound
+public import DifferentialGeometry.Geometry.Comparison.Soul.InwardMinimizingDirections
+public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
 
-The same partial diffeomorphism and its two metric bounds control every point of the original
-intrinsic minimizing geodesic. No confinement or lifted-curve hypothesis is needed.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,10 +56,10 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -28,22 +67,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [CompleteSpace M] in
+omit [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 private theorem edistOf_eq_ofReal_dist (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (x y : M) : riemannianEDistOf g x y = ENNReal.ofReal (dist x y) := by
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (x y : M) : riemannianEDistOf g x y = ENNReal.ofReal (dist x y) := by
   rw [riemannianEDistOf_eq_riemannianEDist g hNorm,
     ← IsRiemannianManifold.out (I := I), edist_dist]
 
 theorem intrinsicMinimizingGeodesic_mem_buffered_image
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
     (hlam0 : 0 ≤ lam) (hlam : lam ≤ 1 / 10)
     (hcpt : IsCompact (riemannianClosedBallOf h n 10))
     (hsrc : riemannianClosedBallOf h n 10 ⊆ j.source)
@@ -107,7 +147,7 @@ theorem intrinsicMinimizingGeodesic_mem_buffered_image
 
 theorem intrinsicMinimizingGeodesic_buffered_inverse
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
     (hlam0 : 0 ≤ lam) (hlam : lam ≤ 1 / 10)
     (hcpt : IsCompact (riemannianClosedBallOf h n 10))
     (hsrc : riemannianClosedBallOf h n 10 ⊆ j.source)
@@ -131,31 +171,29 @@ theorem intrinsicMinimizingGeodesic_buffered_inverse
     (congrArg (j.symm : M → N) heq.symm).trans (j.left_inv hxs)
   exact ⟨hleft.symm ▸ hx, hleft.symm ▸ hxs, (congrArg (j : N → M) hleft).trans heq⟩
 
-private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
-private theorem realMetricNorm : IsMetricNorm (euclideanMetric (E := ℝ)) := by
+theorem isMetricNorm_euclideanMetric : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (euclideanMetric (E := ℝ)) := by
   intro x v
   rw [← ofReal_norm, euclideanMetric_inner, real_inner_self_eq_norm_sq,
     Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg v)]
 
-private instance realRiemannianContinuous :
+instance realRiemannianContinuous :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  realMetricNorm.isContinuousRiemannianBundle
+  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 
 theorem realBuffered_minimizing_lift {q : ℝ} (hq : q ∈ Metric.ball 0 3)
     {w : TangentSpace 𝓘(ℝ, ℝ) q}
-    (hw : w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) realMetricNorm 0 q)
+    (hw : w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) isMetricNorm_euclideanMetric 0 q)
     {t : ℝ} (ht : t ∈ Icc 0 (dist (0 : ℝ) q)) :
     let g := euclideanMetric (E := ℝ)
     let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
-    let y := intrinsicGeodesic g realMetricNorm q w t
+    let y := intrinsicGeodesic g isMetricNorm_euclideanMetric q w t
     j.symm y ∈ riemannianBallOf g 0 4 ∧ j.symm y ∈ j.source ∧ j (j.symm y) = y := by
   let g := euclideanMetric (E := ℝ)
   let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
   have hball : riemannianClosedBallOf g 0 10 = Metric.closedBall (0 : ℝ) 10 := by
     ext x
     change riemannianEDistOf g 0 x ≤ ENNReal.ofReal 10 ↔ dist x 0 ≤ 10
-    rw [edistOf_eq_ofReal_dist g realMetricNorm]
+    rw [edistOf_eq_ofReal_dist g isMetricNorm_euclideanMetric]
     simpa only [dist_comm] using
       (ENNReal.ofReal_le_ofReal_iff (by norm_num : (0 : ℝ) ≤ 10))
   have hsource : riemannianClosedBallOf g 0 10 ⊆ j.source := fun x hx => by trivial
@@ -168,11 +206,11 @@ theorem realBuffered_minimizing_lift {q : ℝ} (hq : q ∈ Metric.ball 0 3)
     rfl
   have hqr : q ∈ riemannianBallOf g 0 3 := by
     change riemannianEDistOf g 0 q < ENNReal.ofReal 3
-    rw [edistOf_eq_ofReal_dist g realMetricNorm]
+    rw [edistOf_eq_ofReal_dist g isMetricNorm_euclideanMetric]
     apply ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg |>.2
     simpa only [Metric.mem_ball, dist_comm] using hq
-  exact intrinsicMinimizingGeodesic_buffered_inverse g g realMetricNorm j 0
+  exact intrinsicMinimizingGeodesic_buffered_inverse g g isMetricNorm_euclideanMetric j 0
     (by norm_num : (0 : ℝ) ≤ 0) (by norm_num) (hball ▸ isCompact_closedBall 0 10) hsource
     (fun x hx v => by rw [heq]; simp) (fun x hx v => by rw [heq]; simp) hqr hw ht
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

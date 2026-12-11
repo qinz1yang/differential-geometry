@@ -1,11 +1,16 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicSlope
+module
+
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicEstimates
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicSlope
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+
+public section
 
 set_option autoImplicit false
 
 open Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem one_add_cos_comparisonAngle_le_excess
     {κ a b c : ℝ} (hκ : 0 ≤ κ) (ha : 0 < a) (hb : 0 < b)
@@ -18,7 +23,7 @@ theorem one_add_cos_comparisonAngle_le_excess
   · subst κ
     simp only [zero_pow (by decide : 2 ≠ 0), comparisonAngleNegCurvature_zero,
       zero_mul, cosh_zero, one_mul]
-    rw [cos_comparisonAngle ha hb hlo hhi]
+    rw [Toponogov.cos_comparisonAngle ha hb hlo hhi]
     apply (le_div_iff₀ (mul_pos ha hb)).mpr
     have hq := div_mul_cancel₀ (a ^ 2 + b ^ 2 - c ^ 2)
       (show 2 * a * b ≠ 0 by positivity)
@@ -74,7 +79,6 @@ theorem one_add_cos_comparisonAngle_equal_le_small
     (mul_nonneg (show 0 ≤ 2 * r - c by linarith) (show 0 ≤ 2 * r by linarith))
   nlinarith
 
-
 theorem pi_sub_lt_comparisonAngle_annular
     {κ r a c δ τ : ℝ} (hκ : 0 ≤ κ) (ha : 0 < a) (har : a ≤ r)
     (hc : 0 ≤ c) (hcr : c ≤ 4 * r / 5) (hκr : κ * r ≤ 1 / 3)
@@ -104,4 +108,4 @@ theorem pi_sub_lt_comparisonAngle_annular
   rw [cos_pi_sub] at hh
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

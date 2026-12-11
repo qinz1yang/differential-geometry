@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialNets
-import DifferentialGeometry.Geometry.Metric.Distance.Completion
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialNets
+public import DifferentialGeometry.Geometry.Metric.Distance.Completion
+
+public section
 
 set_option autoImplicit false
 noncomputable section
-open Filter Set
+open Set
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Toponogov
@@ -19,11 +23,10 @@ theorem exists_radial_sphere_nets_of_totallyBounded_limiting_directions
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
     {q : UniformSpace.Completion M} {r : ℝ} (hr : 0 < r)
     (hcompact : IsCompact (Metric.closedBall q r))
-    (hcover : Metric.closedBall q r ⊆ insert q (range (fun x : M => (x : UniformSpace.Completion M))))
     (hdir : ∀ {ι : Type u} (L : ι → ℝ) (gamma : ι → C(ℝ, UniformSpace.Completion M)),
       (∀ i, 0 < L i) → (∀ i, L i < r / 3) → (∀ i, gamma i 0 = q) →
       (∀ i, ∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|) →
-      ∃ K : AngleKernel ι, (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
+      ∃ K : DifferentialGeometry.Topology.MetricSpace.AngleKernel ι, (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
         let _ := K.metricSpace
         TotallyBounded (univ : Set (Quotient K.setoid)))
     {eps : ℝ} (heps : 0 < eps) :
@@ -61,8 +64,8 @@ theorem exists_radial_sphere_nets_of_totallyBounded_limiting_directions
   · intro s hs x hx
     have hxr : dist (x : UniformSpace.Completion M) q < r / 3 :=
       hx ▸ hs.2.trans_lt hdr
-    obtain ⟨c, hc0, hcx, hcmin⟩ := Geometry.exists_radial_segment_of_punctured_compact_ball
-      g hmetric hcompact hcover x (hxr.trans (by linarith))
+    obtain ⟨c, hc0, hcx, hcmin⟩ := Geometry.exists_radial_segment_of_isCompact_closedBall
+      g hmetric hcompact x (hxr.trans (by linarith))
     let i : Seg := ⟨(dist (x : UniformSpace.Completion M) q, c),
       ⟨by change 0 < dist (x : UniformSpace.Completion M) q; rw [hx]; exact hs.1, hxr, hc0, hcmin⟩⟩
     have hsi : s ≤ L i := by change s ≤ dist (x : UniformSpace.Completion M) q; exact hx.ge
